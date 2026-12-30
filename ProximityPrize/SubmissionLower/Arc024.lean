@@ -256,7 +256,7 @@ variable {J : Finset ι} {P : Polynomial k} {μ : ι → ℕ}
 def congruent (pin msg : ι → k) (μ : ι → ℕ) (H F : Form k) :=
   ∀ i,∃ G,lineX (pin i)^(μ i) ∣ tube (pin i) (msg i) (F-H*G)
 
-def limitAt (d L m e : ℕ) := m*178324-e*(L+178324-d)
+def limitAt (d L m e : ℕ) := m*178315-e*(L+178315-d)
 
 variable [CharP k 2130706433]
 
@@ -273,7 +273,7 @@ theorem read_congruent (hi : Function.Injective pin) (hp : P.natDegree ≤ d)
   rwa [map_sub,map_mul,hz,zero_mul,sub_zero] at hh
 
 theorem regular_vanish (hi : Function.Injective pin) (hp : P.natDegree ≤ d)
-    (hits : ∀ i ∈ J,P.eval (pin i) = msg i) (hc : J.card=178324)
+    (hits : ∀ i ∈ J,P.eval (pin i) = msg i) (hc : J.card=178315)
     (hh : ∀ i,Precision (pin i) (msg i) H (μ i))
     (hF : congruent pin msg (fun i => m-e*μ i) H F)
     (hz : eval (state P) H = 0) (hs : eval (state P) (pderiv 3 H) ≠ 0)
@@ -282,7 +282,7 @@ theorem regular_vanish (hi : Function.Injective pin) (hp : P.natDegree ≤ d)
   have he := regular_sum hi hp hits hh hs
   rw [hc] at he
   have hw := Nat.mul_le_mul_left e
-    (show ∑ i ∈ J,μ i ≤ altitude d H+178324-d by omega)
+    (show ∑ i ∈ J,μ i ≤ altitude d H+178315-d by omega)
   have hx := sum_shortfall J μ e m
   rw [hc] at hx
   apply read_congruent hi hp hits hF hz
@@ -558,6 +558,40 @@ theorem paid (z a n L h δ c x y t s v r C₀ C₁ T₀ T₁ P₀ P₁ E₀ E₁
   ring_nf at hu hv h₃ h₄ h₆ h₇ ⊢
   omega
 
+def sliverStep : ℕ → ℕ → ℕ
+  | 0, _ => 0
+  | k+1, s => if s = 0 then 0 else s + sliverStep k (s - 131071)
+
+theorem sliverStep_eq (K s : ℕ) :
+    sliverStep K s = ∑ k ∈ range K, (s - 131071 * k) := by
+  induction K generalizing s with
+  | zero => simp [sliverStep]
+  | succ K ih =>
+    rw [sliverStep, sum_range_succ']
+    simp only [Nat.mul_zero, Nat.sub_zero]
+    split_ifs with hs
+    · subst hs; simp
+    · rw [ih (s - 131071), add_comm]
+      exact congrArg (· + s) (sum_congr rfl fun k _ => by omega)
+
+def sliverAmt (a b w u n L : ℕ) : ℕ :=
+  momentN 0 (w - u) * sliverStep 96 (L + 131071 * (a - b) - n)
+
+theorem paidSliver (z a n L h δ c S x y t s v r C₀ C₁ T₀ T₁ P₀ P₁ E₀ E₁ : ℕ)
+    (h₁ : (n+h*a)*C₀ ≤ x+(131071+h)*T₀)
+    (h₂ : y+(131071+h)*T₁+L*C₁ ≤ (n+h*a)*C₁+S)
+    (h₃ : t+h*(z*T₀)=h*(z*(a*C₀+P₀)+E₀))
+    (h₄ : s+h*(z*T₁)=h*(z*(a*C₁+P₁)+E₁))
+    (h₅ : x≤262144*δ+v) (h₆ : z*v+s≤t+r)
+    (h₇ : z*(n*C₁+131071*T₀+h*P₀+262144*δ+c)+h*E₀+z*S <
+      z*(n*C₀+L*C₁+131071*T₁+h*P₁)+h*E₁) :
+    z*c+z*y<r := by
+  have hu := Nat.mul_le_mul_left z (h₁.trans (Nat.add_le_add_right h₅ _))
+  have hv := Nat.mul_le_mul_left z h₂
+  clear h₁ h₂ h₅
+  ring_nf at hu hv h₃ h₄ h₆ h₇ ⊢
+  omega
+
 end Aster71.Banner
 end
 end
@@ -585,14 +619,107 @@ variable {ι : Type} {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
 
 open Raw
 
-theorem residual_columns {L : ℕ} (hn : L+131071*(a-b)≤n) (w h : ℕ) :
-    (n+h*a)*sizeBox (a-b) w =
-      columns (a-b) w w (131071+h) (n+h*a-L)+(131071+h)*degBox (a-b) w+L*sizeBox (a-b) w := by
-  have he : (131071+h)*(a-b) ≤ n+h*a-L := by
-    rw [add_mul]
-    have := Nat.mul_le_mul_left h (Nat.sub_le a b)
+theorem slice_card_le {Q : Finset Shape} {w d : ℕ}
+    (hQ : ∀ x ∈ Q, Contact.ord x ≤ w) :
+    (Q.filter (fun x => x.degree = d)).card ≤ momentN 0 w := by
+  have hcard : (sheets w).card = momentN 0 w := by
+    have hm := moment_eq (by decide : 0 ≤ 3) w
+    simpa using hm
+  rw [← hcard]
+  refine Finset.card_le_card_of_injOn (fun x => (x 1, x 2, x 3, w - Contact.ord x)) ?_ ?_
+  · intro x hx
+    simp only [Finset.mem_coe, mem_filter] at hx
+    have hord := hQ x hx.1
+    have hord_eq := Contact.ord_eq x
+    rw [Finset.mem_coe, sheet_mem]
     omega
-  rw [←linear_exact he,←add_mul,Nat.sub_add_cancel (by omega)]
+  · intro x hx y hy hxy
+    simp only [Finset.mem_coe, mem_filter] at hx hy
+    have h1 : x 1 = y 1 := congrArg Prod.fst hxy
+    have h2 : x 2 = y 2 := congrArg (fun p => p.2.1) hxy
+    have h3 : x 3 = y 3 := congrArg (fun p => p.2.2.1) hxy
+    have hd : x.degree = y.degree := hx.2.trans hy.2.symm
+    rw [Contact.deg_eq, Contact.deg_eq] at hd
+    have h0 : x 0 = y 0 := by omega
+    exact Finsupp.ext fun i => by fin_cases i <;> first | exact h0 | exact h1 | exact h2 | exact h3
+
+theorem residual_sliver_any {Q : Finset Shape} {A w n L h a : ℕ}
+    (hQ : ∀ x ∈ Q, x.degree ≤ A ∧ Contact.ord x ≤ w)
+    (hA : A ≤ a) (hL : L ≤ n) (hK : L + 131071 * A ≤ n + 96 * 131071) :
+    (∑ x ∈ Q, ((n + h * a - L) - (131071 + h) * x.degree)) +
+      (131071 + h) * (∑ x ∈ Q, x.degree) + L * Q.card ≤
+      (n + h * a) * Q.card + momentN 0 w * sliverStep 96 (L + 131071 * A - n) := by
+  have hpoint : (∑ x ∈ Q, ((n + h * a - L) - (131071 + h) * x.degree)) +
+      (131071 + h) * (∑ x ∈ Q, x.degree) + L * Q.card =
+      (n + h * a) * Q.card +
+        ∑ x ∈ Q, ((131071 + h) * x.degree - (n + h * a - L)) := by
+    have h1 : L * Q.card = ∑ _ ∈ Q, L := by simp [mul_comm]
+    have h2 : (n + h * a) * Q.card = ∑ _ ∈ Q, (n + h * a) := by simp [mul_comm]
+    rw [h1, h2, mul_sum, ← sum_add_distrib, ← sum_add_distrib, ← sum_add_distrib]
+    refine sum_congr rfl fun x _ => ?_
+    omega
+  rw [hpoint]
+  refine Nat.add_le_add_left ?_ _
+  have hstep1 : ∑ x ∈ Q, ((131071 + h) * x.degree - (n + h * a - L)) ≤
+      ∑ x ∈ Q, ((L + 131071 * A - n) - 131071 * (A - x.degree)) := by
+    refine sum_le_sum fun x hx => ?_
+    have hdeg := (hQ x hx).1
+    have hha := Nat.mul_le_mul_left h (hdeg.trans hA)
+    have h131 := Nat.mul_le_mul_left 131071 hdeg
+    rw [add_mul, Nat.mul_sub]
+    omega
+  refine hstep1.trans ?_
+  have hsub : ∑ x ∈ Q, ((L + 131071 * A - n) - 131071 * (A - x.degree)) =
+      ∑ x ∈ Q.filter (fun x => A - x.degree < 96),
+        ((L + 131071 * A - n) - 131071 * (A - x.degree)) := by
+    symm
+    refine sum_subset (filter_subset _ _) ?_
+    intro x hx hnx
+    simp only [mem_filter, not_and, not_lt] at hnx
+    have h96 := hnx hx
+    have hm := Nat.mul_le_mul_left 131071 h96
+    omega
+  rw [hsub]
+  have hmaps : ∀ x ∈ Q.filter (fun x => A - x.degree < 96), A - x.degree ∈ range 96 :=
+    fun _ hx => mem_range.mpr (mem_filter.mp hx).2
+  rw [← sum_fiberwise_of_maps_to hmaps, sliverStep_eq, mul_sum]
+  refine sum_le_sum fun k _ => ?_
+  have hinner : ∑ x ∈ (Q.filter (fun x => A - x.degree < 96)).filter (fun x => A - x.degree = k),
+      ((L + 131071 * A - n) - 131071 * (A - x.degree)) ≤
+      (Q.filter (fun x => A - x.degree = k)).card * ((L + 131071 * A - n) - 131071 * k) := by
+    calc
+      _ = ∑ _x ∈ (Q.filter (fun x => A - x.degree < 96)).filter (fun x => A - x.degree = k),
+            ((L + 131071 * A - n) - 131071 * k) := by
+          refine sum_congr rfl fun x hx => ?_
+          rw [(mem_filter.mp hx).2]
+      _ = ((Q.filter (fun x => A - x.degree < 96)).filter (fun x => A - x.degree = k)).card *
+            ((L + 131071 * A - n) - 131071 * k) := by
+          rw [sum_const, smul_eq_mul]
+      _ ≤ (Q.filter (fun x => A - x.degree = k)).card * ((L + 131071 * A - n) - 131071 * k) :=
+          Nat.mul_le_mul_right _ (card_le_card (filter_subset_filter _ (filter_subset _ _)))
+  refine hinner.trans (Nat.mul_le_mul_right _ ?_)
+  by_cases hkA : k ≤ A
+  · have hsub2 : Q.filter (fun x => A - x.degree = k) ⊆ Q.filter (fun x => x.degree = A - k) := by
+      intro x hx
+      rw [mem_filter] at hx ⊢
+      have := (hQ x hx.1).1
+      exact ⟨hx.1, by omega⟩
+    exact (card_le_card hsub2).trans (slice_card_le (fun x hx => (hQ x hx).2))
+  · have hemp : Q.filter (fun x => A - x.degree = k) = ∅ := by
+      ext x
+      simp only [mem_filter, notMem_empty, iff_false, not_and]
+      intro hx
+      have := (hQ x hx).1
+      omega
+    rw [hemp, card_empty]
+    exact Nat.zero_le _
+
+theorem residual_columns {L : ℕ} (hn : L ≤ n ∧ L + 131071 * (a - b) ≤ n + 96 * 131071) (w h : ℕ) :
+    columns (a-b) w w (131071+h) (n+h*a-L)+(131071+h)*degBox (a-b) w+L*sizeBox (a-b) w ≤
+      (n+h*a)*sizeBox (a-b) w + momentN 0 w * sliverStep 96 (L + 131071 * (a - b) - n) :=
+  residual_sliver_any (Q := Contact.entries (a-b) w w)
+    (fun x hx => ⟨(Contact.entry.mp hx).1, (Contact.entry.mp hx).2.1⟩)
+    (Nat.sub_le a b) hn.1 hn.2
 
 variable [Fintype ι] [CharP k 2130706433]
 
@@ -601,8 +728,10 @@ theorem archive_surplus (hh : Raw.Atom R H) (hD : 0<D.natDegree)
     (hp : ∀ P ∈ rack k l a w,π P ∈ rack k l a w)
     (hf : ∀ i,Precision (pin i) (msg i) H (μ i)) (hc : Fintype.card ι=262144)
     (hM : Meter H.totalDegree (Raw.index H) a w m e δ)
-    (hn : altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n)
-    (hg : debit l a w H.totalDegree (Raw.index H) n D.natDegree δ c <
+    (hn : altitude (131071+D.natDegree) H ≤ n ∧
+      altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n+96*131071)
+    (hg : debit l a w H.totalDegree (Raw.index H) n D.natDegree δ c +
+      (l+1)*sliverAmt a H.totalDegree w (Raw.index H) n (altitude (131071+D.natDegree) H) <
       credit l a w H.totalDegree (Raw.index H) n (altitude (131071+D.natDegree) H) D.natDegree) :
     (l+1)*c+(l+1)*columns (a-H.totalDegree) (w-Raw.index H) (w-Raw.index H)
       (131071+D.natDegree) (n+D.natDegree*a-altitude (131071+D.natDegree) H) <
@@ -619,7 +748,8 @@ theorem archive_surplus (hh : Raw.Atom R H) (hD : 0<D.natDegree)
   have h₅ := reserve_bound hM hh hf hc (131071+h) (n+h*a)
   have h₆ := archive_rank hh hD hM.size hM.width hp pin msg (fun i => m-e*μ i)
     (131071+h) (n+h*a)
-  exact Aster71.Banner.paid (l+1) a n L h δ c _ _ _ _ _ _ (sizeBox a w) (sizeBox (a-b) (w-u))
+  exact Aster71.Banner.paidSliver (l+1) a n L h δ c (sliverAmt a b w u n L) _ _ _ _ _ _
+    (sizeBox a w) (sizeBox (a-b) (w-u))
     (degBox a w) (degBox (a-b) (w-u)) (derBox a w) (derBox (a-b) (w-u))
     (poleBox a w) (poleBox (a-b) (w-u)) h₁ h₂ h₃ h₄ h₅ h₆ hg
 
@@ -3259,14 +3389,12 @@ def debitC (l a w z b u n h δ c : ℕ) :=
   (l+1)*(n*mass (a-b) (w-u) (z-2)+131071*degC a w z+h*derC a w z+262144*δ+c)+h*poleC a w z
 
 
-theorem residual_columnsC {L : ℕ} (hn : L+131071*(a-b)≤n) (w z h : ℕ) :
-    (n+h*a)*mass (a-b) w z =
-      columns (a-b) w z (131071+h) (n+h*a-L)+(131071+h)*degC (a-b) w z+L*mass (a-b) w z := by
-  have he : (131071+h)*(a-b) ≤ n+h*a-L := by
-    rw [add_mul]
-    have := Nat.mul_le_mul_left h (Nat.sub_le a b)
-    omega
-  rw [←linear_exactC he,←add_mul,Nat.sub_add_cancel (by omega)]
+theorem residual_columnsC {L : ℕ} (hn : L ≤ n ∧ L + 131071 * (a - b) ≤ n + 96 * 131071) (w z h : ℕ) :
+    columns (a-b) w z (131071+h) (n+h*a-L)+(131071+h)*degC (a-b) w z+L*mass (a-b) w z ≤
+      (n+h*a)*mass (a-b) w z + Biv.momentN 0 w * Banner.sliverStep 96 (L + 131071 * (a - b) - n) :=
+  Banner.residual_sliver_any (Q := Contact.entries (a-b) w z)
+    (fun x hx => ⟨(Contact.entry.mp hx).1, (Contact.entry.mp hx).2.1⟩)
+    (Nat.sub_le a b) hn.1 hn.2
 
 variable [Fintype ι] [CharP k 2130706433]
 
@@ -3276,8 +3404,10 @@ theorem archive_surplusC (hh : Raw.Atom R H) (hD : 0<D.natDegree)
     (hp : ∀ P ∈ rackC k l a w z,π P ∈ rackC k l a w z)
     (hf : ∀ i,Precision (pin i) (msg i) H (μ i)) (hc : Fintype.card ι=262144)
     (hM : MeterC H.totalDegree (Raw.index H) a w z m e δ)
-    (hn : altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n)
-    (hg : debitC l a w z H.totalDegree (Raw.index H) n D.natDegree δ c <
+    (hn : altitude (131071+D.natDegree) H ≤ n ∧
+      altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n+96*131071)
+    (hg : debitC l a w z H.totalDegree (Raw.index H) n D.natDegree δ c +
+      (l+1)*Banner.sliverAmt a H.totalDegree w (Raw.index H) n (altitude (131071+D.natDegree) H) <
       creditC l a w z H.totalDegree (Raw.index H) n (altitude (131071+D.natDegree) H) D.natDegree) :
     (l+1)*c+(l+1)*columns (a-H.totalDegree) (w-Raw.index H) (z-2)
       (131071+D.natDegree) (n+D.natDegree*a-altitude (131071+D.natDegree) H) <
@@ -3294,7 +3424,8 @@ theorem archive_surplusC (hh : Raw.Atom R H) (hD : 0<D.natDegree)
   have h₅ := reserve_boundC hM ht hh hf hc (131071+h) (n+h*a)
   have h₆ := store_rank hh hD hM.size hM.width hM.cap ht hp pin msg (fun i => m-e*μ i)
     (131071+h) (n+h*a)
-  exact Aster71.Banner.paid (l+1) a n L h δ c _ _ _ _ _ _ (mass a w z) (mass (a-b) (w-u) (z-2))
+  exact Aster71.Banner.paidSliver (l+1) a n L h δ c (Banner.sliverAmt a b w u n L) _ _ _ _ _ _
+    (mass a w z) (mass (a-b) (w-u) (z-2))
     (degC a w z) (degC (a-b) (w-u) (z-2)) (derC a w z) (derC (a-b) (w-u) (z-2))
     (poleC a w z) (poleC (a-b) (w-u) (z-2)) h₁ h₂ h₃ h₄ h₅ h₆ hg
 

@@ -11,14 +11,9 @@ import ProximityPrize.SubmissionLower.PriceLeaves9
 import ProximityPrize.SubmissionLower.PriceLeaves10
 import ProximityPrize.SubmissionLower.PriceLeaves11
 import ProximityPrize.SubmissionLower.PriceLeaves12
-import ProximityPrize.SubmissionLower.PriceLeaves13
 import ProximityPrize.SubmissionLower.PriceLeaves14
-import ProximityPrize.SubmissionLower.PriceLeaves15
-import ProximityPrize.SubmissionLower.PriceLeaves16
 import ProximityPrize.SubmissionLower.PriceLeaves18
-import ProximityPrize.SubmissionLower.PriceLeaves19
 import ProximityPrize.SubmissionLower.PriceLeaves25
-import ProximityPrize.SubmissionLower.PriceLeaves27
 import ProximityPrize.SubmissionLower.PriceLeaves28
 import ProximityPrize.SubmissionLower.PriceLeaves29
 import ProximityPrize.SubmissionLower.QuinticScene
@@ -36,21 +31,8 @@ namespace Iris71.Certificate.Corridor.Auction
 
 
 def venue0 (_ : Bin) : QuotePanel := panel102
-def venue1 (b : Bin) : QuotePanel :=
-  if b.lo = 0 then panel67 else
-  if b.lo = 2500 then panel93 else
-  if b.lo = 3700 then panel16 else
-  if b.lo = 4500 then panel42 else
-  if b.lo = 5000 then panel68 else
-  if b.lo = 5400 then panel94 else
-  if b.lo = 5700 then panel17 else
-  if b.lo = 6000 then panel43 else
-  if b.lo = 6300 then panel69 else
-  if b.lo = 6600 then panel95 else
-  if b.lo = 6900 then panel18 else
-  if b.lo = 7200 then panel44 else
-  if b.lo = 7500 then panel70 else
-  panel67
+def venue1 (_ : Bin) : QuotePanel := panel102
+
 def venue2 (b : Bin) : QuotePanel :=
   if b.lo = 0 then panel96 else
   if b.lo = 2500 then panel19 else
@@ -106,20 +88,8 @@ set_option maxHeartbeats 40000000
 theorem approved0 : ∀ i ∈ Settlement.lane 0, Quoted 0 i :=
   by simp [Settlement.lane]
 theorem approved1 : ∀ i ∈ Settlement.lane 1, Quoted 1 i :=
-  joinQuoted (k:=1) (i:=b1_0) ⟨rfl,rfl,rfl,validPanel67⟩ <|
-  joinQuoted (k:=1) (i:=b1_1) ⟨rfl,rfl,rfl,validPanel93⟩ <|
-  joinQuoted (k:=1) (i:=b1_2) ⟨rfl,rfl,rfl,validPanel16⟩ <|
-  joinQuoted (k:=1) (i:=b1_3) ⟨rfl,rfl,rfl,validPanel42⟩ <|
-  joinQuoted (k:=1) (i:=b1_4) ⟨rfl,rfl,rfl,validPanel68⟩ <|
-  joinQuoted (k:=1) (i:=b1_5) ⟨rfl,rfl,rfl,validPanel94⟩ <|
-  joinQuoted (k:=1) (i:=b1_6) ⟨rfl,rfl,rfl,validPanel17⟩ <|
-  joinQuoted (k:=1) (i:=b1_7) ⟨rfl,rfl,rfl,validPanel43⟩ <|
-  joinQuoted (k:=1) (i:=b1_8) ⟨rfl,rfl,rfl,validPanel69⟩ <|
-  joinQuoted (k:=1) (i:=b1_9) ⟨rfl,rfl,rfl,validPanel95⟩ <|
-  joinQuoted (k:=1) (i:=b1_10) ⟨rfl,rfl,rfl,validPanel18⟩ <|
-  joinQuoted (k:=1) (i:=b1_11) ⟨rfl,rfl,rfl,validPanel44⟩ <|
-  joinQuoted (k:=1) (i:=b1_12) ⟨rfl,rfl,rfl,validPanel70⟩ <|
-  (by simp)
+  by simp [Settlement.lane]
+
 theorem approved2 : ∀ i ∈ Settlement.lane 2, Quoted 2 i :=
   joinQuoted (k:=2) (i:=b2_0) ⟨rfl,rfl,rfl,validPanel96⟩ <|
   joinQuoted (k:=2) (i:=b2_1) ⟨rfl,rfl,rfl,validPanel19⟩ <|
@@ -197,7 +167,7 @@ theorem expanded {p : WindowRows} {N : Net Ω (Fin 5)} {cost : ℕ → ℕ → P
     exact (Dual.val_le.mpr ha).trans (by norm_num [Dual.val,Dual.unit,rat])
   simp only [hlo,if_false] at hc ⊢
   apply Ribbon.Store.stretch_table
-  · exact clockTable.mono hc
+  · simp only [clockTable,Bool.and_eq_true] at hc; exact hc.1
   intro a ha
   have e := clockTable.sound fourthRoots twoThirdsValid hs hδ hδs
     (by decide) (by decide) hc ha
@@ -290,20 +260,8 @@ set_option maxHeartbeats 40000000
 theorem bills0 : Bundle72.Lane 0 11912438 Interval.bill0 Interval.highBill0 (Settlement.lane 0) :=
   fun u hu => by simp [Settlement.lane] at hu
 theorem bills1 : Bundle72.Lane 1 12176043 Interval.bill1 Interval.highBill1 (Settlement.lane 1) :=
-  Bundle72.cons (k:=1) (M:=12176043) (D:=Interval.bill1) (D':=Interval.highBill1) (i:=b1_0) paid1_0 <|
-  Bundle72.cons (k:=1) (M:=12176043) (D:=Interval.bill1) (D':=Interval.highBill1) (i:=b1_1) paid1_1 <|
-  Bundle72.cons (k:=1) (M:=12176043) (D:=Interval.bill1) (D':=Interval.highBill1) (i:=b1_2) paid1_2 <|
-  Bundle72.cons (k:=1) (M:=12176043) (D:=Interval.bill1) (D':=Interval.highBill1) (i:=b1_3) paid1_3 <|
-  Bundle72.cons (k:=1) (M:=12176043) (D:=Interval.bill1) (D':=Interval.highBill1) (i:=b1_4) paid1_4 <|
-  Bundle72.cons (k:=1) (M:=12176043) (D:=Interval.bill1) (D':=Interval.highBill1) (i:=b1_5) paid1_5 <|
-  Bundle72.cons (k:=1) (M:=12176043) (D:=Interval.bill1) (D':=Interval.highBill1) (i:=b1_6) paid1_6 <|
-  Bundle72.cons (k:=1) (M:=12176043) (D:=Interval.bill1) (D':=Interval.highBill1) (i:=b1_7) paid1_7 <|
-  Bundle72.cons (k:=1) (M:=12176043) (D:=Interval.bill1) (D':=Interval.highBill1) (i:=b1_8) paid1_8 <|
-  Bundle72.cons (k:=1) (M:=12176043) (D:=Interval.bill1) (D':=Interval.highBill1) (i:=b1_9) paid1_9 <|
-  Bundle72.cons (k:=1) (M:=12176043) (D:=Interval.bill1) (D':=Interval.highBill1) (i:=b1_10) paid1_10 <|
-  Bundle72.cons (k:=1) (M:=12176043) (D:=Interval.bill1) (D':=Interval.highBill1) (i:=b1_11) paid1_11 <|
-  Bundle72.cons (k:=1) (M:=12176043) (D:=Interval.bill1) (D':=Interval.highBill1) (i:=b1_12) paid1_12 <|
-  fun u hu => by simp at hu
+  fun _ h => by simp [Settlement.lane] at h
+
 theorem bills2 : Bundle72.Lane 2 12559854 Interval.bill2 Interval.highBill2 (Settlement.lane 2) :=
   Bundle72.cons (k:=2) (M:=12559854) (D:=Interval.bill2) (D':=Interval.highBill2) (i:=b2_0) paid2_0 <|
   Bundle72.cons (k:=2) (M:=12559854) (D:=Interval.bill2) (D':=Interval.highBill2) (i:=b2_1) paid2_1 <|
@@ -317,23 +275,23 @@ theorem bills2 : Bundle72.Lane 2 12559854 Interval.bill2 Interval.highBill2 (Set
   Bundle72.cons (k:=2) (M:=12559854) (D:=Interval.bill2) (D':=Interval.highBill2) (i:=b2_9) paid2_9 <|
   Bundle72.cons (k:=2) (M:=12559854) (D:=Interval.bill2) (D':=Interval.highBill2) (i:=b2_10) paid2_10 <|
   fun u hu => by simp at hu
-theorem bills3 : Bundle72.Lane 3 12087628 Interval.bill3 Interval.highBill3 (Settlement.lane 3) :=
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_0) paid3_0 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_1) paid3_1 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_2) paid3_2 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_3) paid3_3 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_4) paid3_4 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_5) paid3_5 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_6) paid3_6 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_7) paid3_7 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_8) paid3_8 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_9) paid3_9 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_10) paid3_10 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_11) paid3_11 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_12) paid3_12 <|
+theorem bills3 : Bundle72.Lane 3 12096628 Interval.bill3 Interval.highBill3 (Settlement.lane 3) :=
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_0) paid3_0 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_1) paid3_1 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_2) paid3_2 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_3) paid3_3 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_4) paid3_4 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_5) paid3_5 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_6) paid3_6 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_7) paid3_7 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_8) paid3_8 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_9) paid3_9 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_10) paid3_10 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_11) paid3_11 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_12) paid3_12 <|
   fun u hu => by simp at hu
-theorem bills4 : Bundle72.Lane 4 13747660 Interval.bill4 Interval.highBill4 (Settlement.lane 4) :=
-  Bundle72.cons (k:=4) (M:=13747660) (D:=Interval.bill4) (D':=Interval.highBill4) (i:=b4_0) paid4_0 <|
+theorem bills4 : Bundle72.Lane 4 13706000 Interval.bill4 Interval.highBill4 (Settlement.lane 4) :=
+  Bundle72.cons (k:=4) (M:=13706000) (D:=Interval.bill4) (D':=Interval.highBill4) (i:=b4_0) paid4_0 <|
   fun u hu => by simp [lane4] at hu
 end Iris71.Certificate.Corridor.Auction
 end UnitRibbonCases

@@ -934,7 +934,7 @@ theorem sites {a₀ : Fin 4} (h : LiftsPair π p q r.tp r.tq c₀)
     (hreg z hz).unit hw (hsee _ hz)
   have hw' : (translate ρ v (f.g z)).natDegree ≤ 132120 := by
     rw [translate,natDegree_taylor]
-    exact (natDegree_map_le ..).trans (f.degree (hjet.inside hz))
+    exact (natDegree_map_le ..).trans ((f.degree (hjet.inside hz)).trans (by decide))
   exact ⟨_,_,at_regular (hreg z hz) r.orbit.denom hw ho (r.lifted_contact h) hp hq hw' hn⟩
 
 end Reconstruction

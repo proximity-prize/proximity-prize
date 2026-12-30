@@ -663,7 +663,7 @@ structure Concrete (k : Type) [Field k] [Algebra (Polynomial k) E]
   base_eq : base = algebraMap (Polynomial k) E Polynomial.X
   properties : PhysicalBase k d ι 2130706433
   fromFamily : CharP k 2130706433 ∧ ∃ ρ : K →+* k,
-    (∀ z∈f.labels, (f.g z).natDegree ≤ 132120) ∧
+    (∀ z∈f.labels, (f.g z).natDegree ≤ 132075) ∧
     y = fun z i => algebraMap (Polynomial k) E
       (let P := (f.g z).map ρ
        ![P,Polynomial.derivative P,Polynomial.derivative (Polynomial.derivative P),

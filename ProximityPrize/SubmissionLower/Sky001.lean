@@ -941,6 +941,7 @@ structure Motion where
   degree : 0 < «Y»
   constant : 0 < C
   rate : 0 < f
+  gain : ℚ := 1
 structure MotionRate (P : Motion) (W a T : ℚ) : Prop where
   weight : 0 < W
   coefficient : 0 < a

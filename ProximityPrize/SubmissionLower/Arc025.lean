@@ -226,8 +226,9 @@ structure Funding (b u L h l a w m e δ c : ℕ) : Prop where
   large : w≤a
   small : w-u≤a-b
   labels : a≤l
-  whole : L+131071*(a-b)≤limitAt (131071+h) L m e
-  extra : debit l a w b u (limitAt (131071+h) L m e) h δ c <
+  whole : L≤limitAt (131071+h) L m e ∧ L+131071*(a-b)≤limitAt (131071+h) L m e+96*131071
+  extra : debit l a w b u (limitAt (131071+h) L m e) h δ c +
+    (l+1)*sliverAmt a b w u (limitAt (131071+h) L m e) L <
     credit l a w b u (limitAt (131071+h) L m e) L h
 
 variable [Fintype ι] [CharP k 2130706433]
@@ -1858,8 +1859,9 @@ structure Funded (b u L h l a w z m e δ c : ℕ) : Prop where
   large : Fits a w z
   small : Fits (a-b) (w-u) (z-2)
   labels : a≤l
-  whole : L+131071*(a-b)≤limitAt (131071+h) L m e
-  extra : debitC l a w z b u (limitAt (131071+h) L m e) h δ c <
+  whole : L≤limitAt (131071+h) L m e ∧ L+131071*(a-b)≤limitAt (131071+h) L m e+96*131071
+  extra : debitC l a w z b u (limitAt (131071+h) L m e) h δ c +
+    (l+1)*Banner.sliverAmt a b w u (limitAt (131071+h) L m e) L <
     creditC l a w z b u (limitAt (131071+h) L m e) L h
 
 variable [Fintype ι] [CharP k 2130706433]

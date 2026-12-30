@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionLower.RevisedSky083
 import ProximityPrize.SubmissionLower.RevisedScreen
 import ProximityPrize.SubmissionLower.Frost092
 import ProximityPrize.SubmissionLower.QuinticScene
+import ProximityPrize.SubmissionLower.PeakWindow7114
 import ProximityPrize.SubmissionLower.QuinticWind6820
 import ProximityPrize.SubmissionLower.RevisedSale
 import ProximityPrize.SubmissionLower.LinesPhysical7112
@@ -1369,7 +1370,7 @@ end
 
 /- AtlasTracePrice71 -/
 section
-set_option maxHeartbeats 1250000
+set_option maxHeartbeats 4000000
 set_option maxRecDepth 12000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
@@ -1424,7 +1425,7 @@ theorem regular (hw : 1 ≤ w₁) (hd : w₁ ≤ d) (hm : w₁ = 2*m)
     (hF : Bound Q₁ d w₁ (seedCap a₁))
     (hz : ∀ z ∈ Γ', eval (physicalPoint g w₀ z) Q₁ = 0)
     (hv : ∀ z ∈ Γ', eval (physicalPoint g w₀ z) (pderiv 2 Q₁) ≠ 0) :
-    (Γ'.card:ℚ) ≤ 263332*q := by
+    (Γ'.card:ℚ) ≤ 263460*q := by
   have hx : ∀ z ∈ Γ', aeval (point g w₀ z) (includeRaw Q₁) = 0 :=
     fun z h => by rw [raw_eval,hz z h,map_zero]
   have hr : ∀ z ∈ Γ', eval (point g w₀ z) (includeRaw (implicitMotor Q₁).B) ≠ 0 := by
@@ -1441,7 +1442,7 @@ theorem regular (hw : 1 ≤ w₁) (hd : w₁ ≤ d) (hm : w₁ = 2*m)
   have hu : Ruling.Tuned.Coverage tr.J tr.e (2*d) (2*w₁) (fun i => 2*tr.b i) :=
     Ruling.Tuned.Coverage.of_coordinates hd'.positive (hd'.positive.trans hd'.range)
       (fun i => .inl (Nat.mul_pos (by decide) (tr.pos i)))
-  have h₁ : (Γ'.card:ℚ) ≤ 65833^1 * mixed tr.J (List.replicate 1
+  have h₁ : (Γ'.card:ℚ) ≤ 65865^1 * mixed tr.J (List.replicate 1
       (tile tr.e (2*d) (2*w₁) (fun i => 2*tr.b i) 2)) := by
     refine hu.price hd'.range hA (fun i _ => hg i) pk hh (hs.trans hΓ) ?_ ?_
       (tr.inj.mono (Finset.coe_subset.mpr hs)) tr.prime le_rfl tr.size
@@ -1812,7 +1813,7 @@ theorem Trace.payment (tr : Trace g w₀ Γ k d (2*m+2) a₁ q)
     (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5516) (hΓ : Γ ⊆ Δ)
     (hd : 2*m+2 ≤ d) (hl : d < p7000) (hq : 0 ≤ q)
     (hn : q+1 < grantSize d m a₁) (hc : a₁ < Γ.card) :
-    (Γ.card:ℚ) ≤ 263333*q := by
+    (Γ.card:ℚ) ≤ 263461*q := by
   by_cases ht : (Γ.card:ℚ) ≤ q
   · linarith
   obtain ⟨H,hH,hz,hv⟩ := grant_motion (tr.grant (m:=m) (by omega) (by omega) hq hn (lt_of_not_ge ht)) hc hl
@@ -1896,7 +1897,7 @@ theorem jet_trace (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hs : Γ ⊆ Δ) (hp
   exact ⟨f,hf,fun z => jets_eval ..⟩
 theorem jet_count (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5516) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
     (hd : dim (jetIdeal P) = 1) (hz : On g w₀ P Γ) (hc : jetMass P ≤ 2600000) :
-    (Γ.card:ℚ) ≤ 2897452999 * jetMass P := by
+    (Γ.card:ℚ) ≤ 2898861383 * jetMass P := by
   have hx := jetMass_nn P
   rcases Γ.eq_empty_or_nonempty with rfl | h₀
   · simp only [card_empty,Nat.cast_zero]
@@ -1933,7 +1934,7 @@ theorem jet_trace_four (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hs : Γ ⊆ Δ
   exact ⟨f,hf,fun z => jets_eval ..⟩
 theorem jet_count_four (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5516) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
     (hd : dim (jetIdeal P) = 1) (hz : On g w₀ P Γ) (hc : jetMass P ≤ 3160590) :
-    (Γ.card:ℚ) ≤ 5794905998 * jetMass P := by
+    (Γ.card:ℚ) ≤ 5797722766 * jetMass P := by
   have hx := jetMass_nn P
   rcases Γ.eq_empty_or_nonempty with rfl | h₀
   · simp only [card_empty,Nat.cast_zero]
@@ -2180,7 +2181,7 @@ theorem broad_local (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5516) 
     (ha : 0 < a₁) (hn : 0 < u) (hi : a₁ < Γ.card)
     (hy : 88024 * edgeCost T P 1 + (r:ℚ)*(88024/276800)*edgeCost S P 1 ≤ (u:ℚ)*q)
     (hx : 0 ≤ q) (hm : q+1 < grantSize d m a₁) :
-    (Γ.card:ℚ) ≤ 263333*q := by
+    (Γ.card:ℚ) ≤ 263461*q := by
   have bound := broad_bound hp hd hb (box_good ..) (larger_room hd' h₀ h₁ h₂) hn hy
   suffices Nonempty (Trace g w₀ Γ 1 d (2*m+2) a₁ q) by
     exact Trace.payment this.some pk hh hs hd' hc hx hm hi
@@ -2194,10 +2195,10 @@ theorem broad_local (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5516) 
   intro n F hF
   obtain ⟨f,hf,rfl⟩ := lift_cast hF
   exact ⟨f,hf,fun z => (MvPolynomial.eval_rename ..).symm⟩
-set_option maxHeartbeats 4500000 in
+set_option maxHeartbeats 10000000 in
 theorem broad_fee (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5516) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
     (hd : dim P = 2) (ht : dim (jetIdeal P) = 1) (hi : dim (removeOne 3 P) ≠ 2)
-    (hz : On g w₀ P Γ) (hc : edgeCost T P 1 ≤ 31717083) :
+    (hz : On g w₀ P Γ) (hc : edgeCost T P 1 ≤ 35650000) :
     (Γ.card:ℚ) ≤ 14860000000 * edgeCost S P 1 + 29300000 * edgeCost T P 1 := by
   have h₂ := edge_nn (d:=1) S_good hd
   obtain ⟨hb,h₀⟩ := trace_reverse hp hd ht hi
@@ -2206,31 +2207,59 @@ theorem broad_fee (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5516) (h
     have h₃ : (Γ.card:ℚ) ≤ 200000 := by exact_mod_cast (not_lt.mp hΓ)
     linarith only [h₃,h₀,h₂]
   have step (u m d a₁ r : ℕ) (q : ℚ) := broad_local pk hh hs hp hd hb hz u m d a₁ r q
-  by_cases hR : 4074273*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
-  · have hv := step 258 55 341 12023 0 (341179/1000*edgeCost T P 1+0*edgeCost S P 1)
+  by_cases hR : 4346634*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
+  · have hv := step 247 57 356 12631 0 (356372470/1000000*edgeCost T P 1+0/1000000*edgeCost S P 1)
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
         (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
         (by norm_num [grantSize]; linarith only [hc,h₀])
     linarith only [hv,h₀,h₂,hR]
-  have hL : 1000000000*edgeCost S P 1 ≤ 4074273*edgeCost T P 1 := (lt_of_not_ge hR).le
-  by_cases hR : 1664599*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
-  · have hv := step 535 26 164 82660 41103100 (16453085/100000*edgeCost T P 1+2443182/100*edgeCost S P 1)
+  have hL : 1000000000*edgeCost S P 1 ≤ 4346634*edgeCost T P 1 := (lt_of_not_ge hR).le
+  by_cases hR : 1963682*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
+  · have hv := step 497 28 177 78111 35701167 (177110664/1000000*edgeCost T P 1+22843415435/1000000*edgeCost S P 1)
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
         (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
         (by norm_num [grantSize]; linarith only [hc,h₀,hL])
     linarith only [hv,h₀,h₂,hR]
-  have hL : 1000000000*edgeCost S P 1 ≤ 1664599*edgeCost T P 1 := (lt_of_not_ge hR).le
-  by_cases hR : 972885*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
-  · have hv := step 687 20 128 127490 84465630 (12812810/100000*edgeCost T P 1+3909834/100*edgeCost S P 1)
+  have hL : 1000000000*edgeCost S P 1 ≤ 1963682*edgeCost T P 1 := (lt_of_not_ge hR).le
+  by_cases hR : 1395930*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
+  · have hv := step 602 23 146 103684 59297768 (146219270/1000000*edgeCost T P 1+31323975060/1000000*edgeCost S P 1)
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
         (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
         (by norm_num [grantSize]; linarith only [hc,h₀,hL])
     linarith only [hv,h₀,h₂,hR]
-  have hL : 1000000000*edgeCost S P 1 ≤ 972885*edgeCost T P 1 := (lt_of_not_ge hR).le
-  have hv := step 802 17 109 169450 132778900 (10975562/100000*edgeCost T P 1+5264895/100*edgeCost S P 1)
+  have hL : 1000000000*edgeCost S P 1 ≤ 1395930*edgeCost T P 1 := (lt_of_not_ge hR).le
+  by_cases hR : 1156360*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
+  · have hv := step 656 21 134 119651 75371056 (134182927/1000000*edgeCost T P 1+36537243108/1000000*edgeCost S P 1)
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
         (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
         (by norm_num [grantSize]; linarith only [hc,h₀,hL])
+    linarith only [hv,h₀,h₂,hR]
+  have hL : 1000000000*edgeCost S P 1 ≤ 1156360*edgeCost T P 1 := (lt_of_not_ge hR).le
+  by_cases hR : 1021847*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
+  · have hv := step 688 20 127 130413 86604144 (127941861/1000000*edgeCost T P 1+40029968596/1000000*edgeCost S P 1)
+        (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
+        (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
+        (by norm_num [grantSize]; linarith only [hc,h₀,hL])
+    linarith only [hv,h₀,h₂,hR]
+  have hL : 1000000000*edgeCost S P 1 ≤ 1021847*edgeCost T P 1 := (lt_of_not_ge hR).le
+  by_cases hR : 914811*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
+  · have hv := step 687 20 128 123755 81899685 (128128094/1000000*edgeCost T P 1+37910586956/1000000*edgeCost S P 1)
+        (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
+        (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
+        (by norm_num [grantSize]; linarith only [hc,h₀,hL])
+    linarith only [hv,h₀,h₂,hR]
+  have hL : 1000000000*edgeCost S P 1 ≤ 914811*edgeCost T P 1 := (lt_of_not_ge hR).le
+  by_cases hR : 773997*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
+  · have hv := step 758 18 116 161512 119306096 (116126650/1000000*edgeCost T P 1+50052807598/1000000*edgeCost S P 1)
+        (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
+        (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
+        (by norm_num [grantSize]; linarith only [hc,h₀,hL])
+    linarith only [hv,h₀,h₂,hR]
+  have hL : 1000000000*edgeCost S P 1 ≤ 773997*edgeCost T P 1 := (lt_of_not_ge hR).le
+  have hv := step 792 17 111 178485 138240120 (111141415/1000000*edgeCost T P 1+55506511662/1000000*edgeCost S P 1)
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
+      (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
+      (by norm_num [grantSize]; linarith only [hc,h₀,hL])
   linarith only [hv,h₀,h₂]
 theorem trace_forward (hp : P.IsPrime) (hd : dim P = 2) (ht : dim (jetIdeal P) = 1)
     (hi : dim (removeOne 3 P) = 2) : jetMass P ≤ edgeCost S P 1 := by
@@ -2482,7 +2511,7 @@ theorem Late.line_others (hl : Late N C D.gate P 1 median) (ss : WindowSurvey N 
   have hd := le_antisymm ((jet_dimension hl.prime).1.trans hl.dimP.le) hv'
   have hu := jet_cost hl.prime hn (hl.dimP.trans hd.symm)
   rw [hl.dimP] at hu
-  have h₂ : area5 P 1 ≤ 4600000000000 := by
+  have h₂ : area5 P 1 ≤ 8700000000000 := by
     have hh := line_limit (A₀:={P}) ss s hm (by simpa using hl)
     simp only [sum_singleton] at hh
     obtain ⟨_,_,_,_,_,_,_,_,_,hs,_⟩ := s
@@ -2494,7 +2523,7 @@ theorem Late.line_others (hl : Late N C D.gate P 1 median) (ss : WindowSurvey N 
 theorem Assignment.lines (sel : Assignment N C (gateTime j₁) g w₀ Γ cut)
     (ss : WindowSurvey N G C (e/1000) rows) (s : (Settlement.mkFrame M e i₁ j₁).safe cost)
     (pk : Ruling.Tuned.Agreement g w₀ Γ h) (ht : Span72 h) :
-    ((failsLine Γ cut).card:ℚ) ≤ 28/1000*Settlement.scale := by
+    ((failsLine Γ cut).card:ℚ) ≤ 33/1000*Settlement.scale := by
   let D := Settlement.mkFrame M e i₁ j₁
   have hgate : median < D.gate := by
     rw [show median = Settlement.mid by norm_num [median,Settlement.mid,value,rat]]
@@ -2548,8 +2577,8 @@ variable {τ : ℚ} {z₀ : K} {J : Ideal R}
 variable {h : ℕ} {D : Settlement.Frame}
 theorem still_static (hp : P.IsPrime) (hd : dim (jetIdeal P) = 2)
     (hz : On g w₀ P Γ) (hs : Γ ⊆ Δ) (hx : jetMass P < 11)
-    (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hn : 250220000000000000 = Δ.card) (ht : Span72 h) :
-    (Γ.card:ℚ) ≤ Ruling.Tuned.trimRate 84024 * jetMass P ^ 3 := by
+    (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hn : 264940000000000000 = Δ.card) (ht : Span72 h) :
+    (Γ.card:ℚ) ≤ Ruling.Tuned.trimRate 84060 * jetMass P ^ 3 := by
   obtain ⟨f,hf,he⟩ := prime_view hp jet_inj
     (show dim (jetIdeal P) + 1 = Fintype.card (Fin 3) by rw [hd,Fintype.card_fin])
   change Prime (fromJet f) at hf
@@ -2566,7 +2595,7 @@ theorem still_static (hp : P.IsPrime) (hd : dim (jetIdeal P) = 2)
 theorem defective (hp : P.IsPrime) (hd : dim P = 2) (hm : ¬ TwoLight P)
     (hj : dim (jetIdeal P) = 2)
     (hz : On g w₀ P Γ) (hs : Γ ⊆ Δ)
-    (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hn : 250220000000000000 = Δ.card) (ht : Span72 h)
+    (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hn : 264940000000000000 = Δ.card) (ht : Span72 h)
     (h₁ : area5 P 2 ≤ D.surfaces) (h₂ : D.surfaces < 11*Settlement.p) :
     (Γ.card:ℚ) ≤ D.rate * area5 P 2 := by
   have hm' := jet_cost hp hm (hd.trans hj.symm)
@@ -2583,7 +2612,7 @@ theorem defective (hp : P.IsPrime) (hd : dim P = 2) (hm : ¬ TwoLight P)
   rw [←pow_succ] at hb
   have hr : 155/100000*(D.surfaces/Settlement.p)^2*Settlement.scale/Settlement.p ≤ D.rate :=
     le_max_right _ _
-  have hc : Ruling.Tuned.trimRate 84024 ≤ 155/100000*Settlement.scale := by
+  have hc : Ruling.Tuned.trimRate 84060 ≤ 155/100000*Settlement.scale := by
     norm_num [Ruling.Tuned.trimRate,Dual.V,Settlement.scale]
   calc
     _ ≤ _ := hv
@@ -2599,11 +2628,11 @@ def budgetSide (D : Settlement.Frame) (J : Ideal R) :=
   D.rate * area5 J 2 + if includeSide J then bothFees J else 0
 
 theorem surplus (hp : P.IsPrime) (hd : dim P = 2)
-    (pk : Ruling.Tuned.Agreement g w₀ Δ h) (ht : Span72 h) (hn : 250220000000000000 = Δ.card)
+    (pk : Ruling.Tuned.Agreement g w₀ Δ h) (ht : Span72 h) (hn : 264940000000000000 = Δ.card)
     (hs : Γ ⊆ Δ) (hz : On g w₀ P Γ) (hb : ¬ Surface P)
     (ha : area5 P 2 ≤ D.surfaces) (hc : D.surfaces < 11*Settlement.p)
-    (h₅ : includeSide P → edgeCost S P 1 ≤ 2813875)
-    (h₆ : includeSide P → edgeCost T P 1 ≤ 31717083) :
+    (h₅ : includeSide P → edgeCost S P 1 ≤ 3160590)
+    (h₆ : includeSide P → edgeCost T P 1 ≤ 35650000) :
     (Γ.card:ℚ) ≤ budgetSide D P := by
   have h₀ := area5_floor hp hd
   have h₃' := area5_nn P 2
@@ -2687,16 +2716,17 @@ def screen (d : Settlement.Frame) :=
   house*d.slope^2*(1673/10000) ≤
     40000000 * (d.mass-d.gate+1673/10000*(d.gate-d.stop)) * (d.gate-d.stop) ∧ d.surfaces < 11*Settlement.p
 instance (d : Settlement.Frame) : Decidable (screen d) := by unfold screen;infer_instance
-def check (k M e : ℕ) :=
-  (lane k).all fun i => (lane k).all fun j =>
+def checkList (ls : List Bin) (M e : ℕ) :=
+  ls.all fun i => ls.all fun j =>
     if i.lo = j.lo ∨ i.hi = j.lo then decide (screen (mkFrame M e i j)) else true
 set_option maxRecDepth 36000
 set_option maxHeartbeats 4000000
+def check (k M e : ℕ) := checkList (lane k) M e
 theorem certified0 : check 0 11912438 15959 = true := by decide +kernel
 theorem certified1 : check 1 12176043 16374 = true := by decide +kernel
-theorem certified2 : check 2 12559854 17484 = true := by decide +kernel
-theorem certified3 : check 3 12087628 16095 = true := by decide +kernel
-theorem certified4 : check 4 13747660 11070 = true := by decide +kernel
+theorem certified2 : check 2 12559854 17555 = true := by decide +kernel
+theorem certified3 : check 3 12096628 16095 = true := by decide +kernel
+theorem certified4 : check 4 13706000 10751 = true := by decide +kernel
 open Atlas71.Physical.Mixed.Numeric (band panel)
 theorem certified (h m : ℕ) : check (band h m) (panel h m).mass (panel h m).slope = true := by
   unfold Atlas71.Physical.Mixed.Numeric.band Atlas71.Physical.Mixed.Numeric.panel
@@ -2707,16 +2737,17 @@ theorem certified (h m : ℕ) : check (band h m) (panel h m).mass (panel h m).sl
   · exact certified3
   · exact certified4
 variable {k e f : ℕ} {i j : Bin} {L : Layers (value M)}
-theorem envelope (s : Selection N G C ((e:ℚ)/1000) L f (lane k) i j)
-    (hs : (mkFrame M e i j).safe (price k i)) (ok : check k M e = true) :
+variable {ls : List Bin} {limit : ℕ}
+theorem envelope (s : Selection N G C ((e:ℚ)/1000) L f ls i j)
+    (hs : (mkFrame M e i j).safe limit) (ok : checkList ls M e = true) :
     (mkFrame M e i j).surfaces < 11*Settlement.p := by
   have h := List.all_eq_true.mp (List.all_eq_true.mp ok i s.located.row) j s.located.chosen
   have he : i.lo = j.lo ∨ i.hi = j.lo := s.located.adjacent.imp (fun h => congrArg Bin.lo h) id
   have hw : screen (mkFrame M e i j) := by simpa only [ite_eq_left he,decide_eq_true_eq] using h
   exact hw.2
 
-theorem pay_interval (s : Selection N G C ((e:ℚ)/1000) L f (lane k) i j)
-    (hs : (mkFrame M e i j).safe (price k i)) (ok : check k M e = true) :
+theorem pay_interval (s : Selection N G C ((e:ℚ)/1000) L f ls i j)
+    (hs : (mkFrame M e i j).safe limit) (ok : checkList ls M e = true) :
     Interval (gateTime j) (value i.stop) (value M) ((e:ℚ)/1000) := by
   have h := List.all_eq_true.mp (List.all_eq_true.mp ok i s.located.row) j s.located.chosen
   have he : i.lo = j.lo ∨ i.hi = j.lo := s.located.adjacent.imp (fun h => congrArg Bin.lo h) id
@@ -2729,17 +2760,17 @@ def jobs (N : Net Ω (Fin 5)) (C : ℕ) (i : Bin) (Γ : Finset K) (cut : K → I
 
 def paid (d : Settlement.Frame) := d.j*d.blend 0+d.reserve*d.blend d.stop
 
-theorem cost_bound (s : Selection N G C ((e:ℚ)/1000) L f (lane k) i j)
-    (hs : (mkFrame M e i j).safe (price k i)) (ok : check k M e = true)
+theorem cost_bound (s : Selection N G C ((e:ℚ)/1000) L f ls i j)
+    (hs : (mkFrame M e i j).safe limit) (ok : checkList ls M e = true)
     (sel : Assignment N C (gateTime j) g w Γ cut) {h : ℕ}
     (u : Ruling.Tuned.Agreement g w Γ h) (hh : Span72 h)
-    (hn : 250220000000000000 = Γ.card) (loss : ℚ)
+    (hn : 264940000000000000 = Γ.card) (loss : ℚ)
     (hl : (mkFrame M e i j).trim ≤ loss)
     (hw : TagShadow N C (gateTime j) (304/100) → ceilingFee (mkFrame M e i j) ≤ loss) :
     ((pointsOnly Γ cut).card+(drops N C i Γ cut).card+((divisors Γ cut).card:ℚ)+jobs N C i Γ cut)/scale ≤
       paid (mkFrame M e i j)+loss := by
   let d := mkFrame M e i j
-  have hd : d.safe (price k i) := hs
+  have hd : d.safe limit := hs
   have hwin := pay_interval s hs ok
   have hs₀ : median < value i.stop := by
     have h₀ := hd.2.2.1
@@ -2928,10 +2959,11 @@ local notation "unitC" => Atlas71.Physical.factor
 local notation "whole" => AlgHom.id Ω R
 
 variable {τ : ℚ} {z₀ : K} {J : Ideal R}
+variable {ls : List Bin} {limit : ℕ}
 variable {i j : Bin} {k f : ℕ} {p₁ : Projection} {L : Layers (value M)}
 local instance : Infinite (Generic 1) := Infinite.of_injective _ (algebraMap Ω (Generic 1)).injective
 
-theorem clock_control (s : Selection N G C E L f (Settlement.lane k) i j)
+theorem clock_control (s : Selection N G C E L f ls i j)
     (hp : p₁ = firstProjection ∨ p₁ = secondProjection)
     (hF : Focus N p₁.π fourSlots (rest p₁.o Atlas71.Physical.Revised.limits) (unitC C) 4 L)
     (I₀ : Finset (Ideal R)) (u ℓ : Ideal R → ℚ)
@@ -2967,7 +2999,7 @@ theorem span_stop (ht : median < value i.stop) : median-beginAt ≤ value (i.sto
   unfold beginAt value rat
   rw [Nat.cast_sub hc,sub_div]
 
-theorem side_receipt (s : Selection N G C E L f (Settlement.lane k) i j)
+theorem side_receipt (s : Selection N G C E L f ls i j)
     (ht : median < value i.stop) (hp : p₁ = firstProjection ∨ p₁ = secondProjection)
     (hF : Focus N p₁.π fourSlots (rest p₁.o Atlas71.Physical.Revised.limits) (unitC C) 4 L)
     (hs : ∀ a ∈ A₀, Side N C j p₁ a) :
@@ -2983,7 +3015,7 @@ theorem side_receipt (s : Selection N G C E L f (Settlement.lane k) i j)
   rw [he a ha]
   rfl
 
-theorem side_total (s : Selection N G C E L f (Settlement.lane k) i j)
+theorem side_total (s : Selection N G C E L f ls i j)
     (ht : median < value i.stop) (hp : p₁ = firstProjection ∨ p₁ = secondProjection)
     (hF : Focus N p₁.π fourSlots (rest p₁.o Atlas71.Physical.Revised.limits) (unitC C) 4 L)
     (hs : ∀ a ∈ A₀, Side N C j p₁ a) :
@@ -2995,7 +3027,7 @@ theorem side_total (s : Selection N G C E L f (Settlement.lane k) i j)
   rw [mul_comm] at hu
   exact (le_div_iff₀ (sub_pos.mpr begin_lt)).mpr hu
 
-theorem Regular.joined (reg : Regular N C i j g w₀ Γ Δ cut) (s : Selection N G C E L f (Settlement.lane k) i j)
+theorem Regular.joined (reg : Regular N C i j g w₀ Γ Δ cut) (s : Selection N G C E L f ls i j)
     (hs : ∀ a ∈ A₀, Side N C j firstProjection a) (hn : ∀ a ∈ A₀, ¬ Surface a) :
     reg.children.due firstProjection E + (∑ a ∈ A₀, sideRent firstProjection E a) < rat 200 i.hi := by
   let J₀ := kids Δ cut
@@ -3068,6 +3100,7 @@ local notation "unitC" => Atlas71.Physical.factor
 local notation "whole" => AlgHom.id Ω R
 
 variable {τ : ℚ} {z₀ : K} {J : Ideal R}
+variable {ls : List Bin} {limit : ℕ}
 variable {i j : Bin} {k f h e : ℕ} {L : Layers (value M)} {I₀ : Finset (Ideal R)} {box : Ideal R → Finset K}
 def supplement (I₀ : Finset (Ideal R)) := I₀.filter includeSide
 structure Irregular (N : Net Ω (Fin 5)) (C : ℕ) (j : Bin) (I₀ : Finset (Ideal R)) : Prop where
@@ -3086,16 +3119,16 @@ theorem right (h : J ∈ supplement I₀) : Side N C j secondProjection J := by
 theorem late (sd : median < gateTime j) (h : J ∈ I₀) : Late N C (gateTime j) J 2 median := by
   have he := (q₀.pick J h).late sd (q₀.dimP J h).le
   rwa [q₀.dimP J h] at he
-theorem toll (s : Selection N G C ((e:ℚ)/1000) L f (Settlement.lane k) i j)
-    (hd : (Settlement.mkFrame M e i j).safe (Settlement.price k i)) (ok : check k M e = true)
-    (pk : Ruling.Tuned.Agreement g w₀ Γ h) (ht : Span72 h) (hn : 250220000000000000 = Γ.card)
+theorem toll (s : Selection N G C ((e:ℚ)/1000) L f ls i j)
+    (hd : (Settlement.mkFrame M e i j).safe limit) (ok : checkList ls M e = true)
+    (pk : Ruling.Tuned.Agreement g w₀ Γ h) (ht : Span72 h) (hn : 264940000000000000 = Γ.card)
     (hs : ∀ J ∈ I₀, box J ⊆ Γ) (hz : ∀ J ∈ I₀, On g w₀ J (box J)) :
     (∑ J ∈ I₀, ((box J).card:ℚ)) ≤
       ((∑ i' ∈ supplement I₀, sideRent firstProjection ((e:ℚ)/1000) i') +
        (Settlement.mkFrame M e i j).irregular)*Settlement.scale := by
   let D := Settlement.mkFrame M e i j
   have hc := envelope s hd ok
-  have hdt : D.safe (Settlement.price k i) := hd
+  have hdt : D.safe limit := hd
   have h₀ : median = Settlement.mid := by norm_num [median,value,rat,Settlement.mid]
   have h₁ : beginAt = Settlement.start := by norm_num [beginAt,value,rat,Settlement.start]
   have h₂ : firstProjection.β = Settlement.B := by norm_num [firstProjection,Projection.β,Settlement.B]
@@ -3158,9 +3191,9 @@ theorem Assignment.irregular (sel : Assignment N C (gateTime j) g w₀ Γ cut) :
   exact ⟨fun i h => (hh i h).1,fun i h => (hh i h).2.1,fun i h => (hh i h).2.2⟩
 
 theorem Assignment.surfaces (sel : Assignment N C (gateTime j) g w₀ Γ cut)
-    (s : Selection N G C ((e:ℚ)/1000) L f (Settlement.lane k) i j)
-    (hd : (Settlement.mkFrame M e i j).safe (Settlement.price k i)) (ok : check k M e = true)
-    (pk : Ruling.Tuned.Agreement g w₀ Γ h) (ht : Span72 h) (hn : 250220000000000000 = Γ.card) :
+    (s : Selection N G C ((e:ℚ)/1000) L f ls i j)
+    (hd : (Settlement.mkFrame M e i j).safe limit) (ok : checkList ls M e = true)
+    (pk : Ruling.Tuned.Agreement g w₀ Γ h) (ht : Span72 h) (hn : 264940000000000000 = Γ.card) :
     ((failsSurface Γ cut).card:ℚ) ≤
       (spill Γ cut (e/1000) + (Settlement.mkFrame M e i j).irregular)*Settlement.scale := by
   let B₀ := failsSurface Γ cut
@@ -3170,7 +3203,7 @@ theorem Assignment.surfaces (sel : Assignment N C (gateTime j) g w₀ Γ cut)
     (fun _ _ => sel.fiber_on hs)
 
 theorem Regular.net_credit (reg : Regular N C i j g w₀ Γ Δ cut)
-    (s : Selection N G C E L f (Settlement.lane k) i j) :
+    (s : Selection N G C E L f ls i j) :
     0 ≤ spill Γ cut E ∧ reg.children.due firstProjection E + spill Γ cut E < rat 200 i.hi := by
   have h := reg.toAssignment.irregular
   exact ⟨sum_nonneg (fun _ hx => (h.left hx).rent_nn s.survey.scale.large),
@@ -3180,8 +3213,160 @@ end
 end
 end UnitRevisedToll
 
+section UnitRevisedCredit
+set_option autoImplicit false
+section
+set_option maxHeartbeats 3400000
+set_option maxRecDepth 35000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Certificate.Corridor.Auction
+open Finset Settlement Iris71.Dual
+open scoped Classical
+variable {ι : Type} {I : Finset ι} {r : ι → Dual.Entry} {s : Scheme}
+
+def spare (k : ℕ) := (lane k).all fun i => decide (100000000 ≤ (fees k i).main)
+theorem spare_value {k : ℕ} (hk : k ≤ 4) {i : Bin} (hi : i ∈ lane k) : 1 ≤ value (fees k i).main := by
+  have h : spare k = true := by interval_cases k <;> decide +kernel
+  have hv : 100000000 ≤ (fees k i).main := of_decide_eq_true (List.all_eq_true.mp h i hi)
+  exact (show (1:ℚ) ≤ value 100000000 by norm_num [value,rat]).trans (Dual.val_le.mpr hv)
+
+theorem combined {upper : ℕ} {x : ℚ} {y : ℕ} (hc : s.Covers I r)
+    (h₀ : 1 ≤ value s.main) (hx : 0 ≤ x)
+    (hq : (∑ i ∈ I, (r i).Q)+x ≤ rat 200 upper)
+    (hl : (∑ i ∈ I, (s.lots.map (fun a => a.collect (r i))).sum) ≤ budget y) :
+    (∑ i ∈ I, (r i).N) + x ≤ budget (s.main * upper * 500000 + y) := by
+  have hu := sum_le_sum hc.2
+  unfold Scheme.charge at hu
+  rw [sum_add_distrib,←mul_sum] at hu
+  have hh := mul_le_mul_of_nonneg_left hq (show 0 ≤ value s.main from Dual.val_nn s.main)
+  have he := mul_le_mul_of_nonneg_right h₀ hx
+  have hy : value s.main * rat 200 upper + budget y = budget (s.main * upper * 500000 + y) := by
+    unfold budget value rat;push_cast;ring
+  rw [←hy]
+  linarith only [hu,hh,he,hl]
+
+theorem weighted {k M e : ℕ} {i j : Bin} {card : ℕ} {x : ℚ}
+    (hk : k ≤ 4) (hi : i ∈ lane k) (hj : j ∈ lane k) (hadj : i=j ∨ i.hi=j.lo)
+    (hs : (mkFrame M e i j).safe (price k i)) (ok : testWindow k M e = true)
+    (hc : (fees k i).Covers I r)
+    (hx : 0 ≤ x) (hq : (∑ a ∈ I, (r a).Q)+x ≤ rat 200 i.hi)
+    (loss : (card:ℚ)/scale ≤ (∑ a ∈ I, (r a).N) + x + (mkFrame M e i j).bill ∨
+      ((card:ℚ)/scale ≤ (∑ a ∈ I, (r a).N) + x + wide (mkFrame M e i j)) ∧
+      (∀ b ∈ (fees k i).lots, b.Trim (group k i) I r)) :
+    card < 264940000000000000 := by
+  have hv := verified k hk i hi
+  simp only [Scheme.valid,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true] at hv
+  have hu (y : ℕ) := combined (y:=y) hc (spare_value hk hi) hx hq
+  apply (Nat.cast_lt (α:=ℚ)).mp
+  push_cast
+  rcases loss with he|⟨he,ht⟩
+  · obtain ⟨_,_,_,_,_,_,_,_,_,_,hb⟩ := hs
+    have hr : (∑ a ∈ I, (r a).N) + x ≤ budget (price k i) := by
+      rw [← hv.1]
+      exact hu _ (Scheme.total_lots hc.1 hv.2)
+    unfold budget at hr
+    unfold Settlement.scale at he
+    linarith only [hr,hb,he]
+  have hw := adjust_of_test ok hi hj hadj
+  have hr : (∑ a ∈ I, (r a).N) + x ≤ budget ((fees k i).thin (group k i) i.hi) :=
+    hu _ (lots_trim hc.1 hv.2 ht)
+  unfold adjust at hw
+  unfold Settlement.scale at he
+  linarith only [hr,he,hw]
+end Iris71.Certificate.Corridor.Auction
+end
+end
+end UnitRevisedCredit
+
 section UnitRevisedClosing
 set_option autoImplicit false
+section
+set_option maxRecDepth 16000
+noncomputable section
+namespace Atlas71.Lift.Mixed7112
+open Polynomial Finset K1_14 K1_14_1
+open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Koala6971.Order2 (hasse2 hasse2_mul)
+open scoped Classical
+
+open Paired7101
+open Koala73.Slices.Soft.Twist (σ)
+
+variable {r : I → K} {g F : Decoders} {t : Finset K} {B V : Polynomial K} {a h : ℕ} {w : K}
+
+set_option maxHeartbeats 2200000 in
+theorem simultaneous_tight (c : Chord r g t B V F a w)
+    (lo : 951 ≤ h) (hi : h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h ∧ a ≤ B.natDegree) (cap : h ≤ 5516) :
+    ∃ m ≤ h, ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47246+h ≤ τ+2*m →
+      HasMixedLift g w t h τ C := by
+  let nh := min h B.natDegree
+  have hd : nh ≤ h := min_le_left _ _
+  have hh : h ≤ 2*nh := by unfold nh; omega
+  obtain ⟨D,hc,hn,hr,m,hm,b⟩ := lift_charts c (show nh ≤ B.natDegree from min_le_right _ _)
+  have hdeg : ∀ z ∈ t, (g z).natDegree ≤ 131071+(2*nh-h) := by
+    intro z hz
+    have hg := c.degree z hz
+    unfold nh
+    omega
+  refine ⟨m,hm.trans hd,fun C τ hl hu ht =>
+    ⟨by omega,hu,nh,hd,hh,by omega,hdeg,D,hc,hn,hr,nh-m,by omega,?_⟩⟩
+  intro i
+  obtain ⟨R,M,S,h₀,h₁,h₂,h₃,h₄,h₅⟩ := b i
+  exact ⟨R,M,S,h₀,h₁,h₂.trans (by omega),h₃,h₄,h₅⟩
+
+end Atlas71.Lift.Mixed7112
+end
+end
+
+section
+set_option maxHeartbeats 4500000
+set_option maxRecDepth 16000
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic
+open Gauss MvPolynomial Koala73.Geometry Atlas71.Multi Atlas71.Physical Module Finset Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Atlas71.Lift Catalog Atlas71.Physical.Mixed
+open scoped Classical
+variable {g : Decoders} {s : K} {U₀ : Finset K} {h : ℕ}
+variable {r : I → K} {B₀ V : Polynomial K} {f : Decoders} {a : ℕ}
+
+
+theorem joint_peak (ht : h ≤ 1165) (hl : 1024 ≤ h) (hu : h ≤ 5516)
+    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178315 ≤ (marks r (g z)).card)
+    (he : (a+1024 ≤ B₀.natDegree ∧ 1024 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h) :
+    ∃ m ≤ h, Tight5 g s U₀ h m ∧
+      (h ≤ 1165 → 0 ≤ m → Sextic.Catalog.Price6 g s U₀ h m) ∧
+      ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47246+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C := by
+  have hl0 : 1004 ≤ h := by omega
+  have he0 : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h := by omega
+  obtain ⟨m,hm,sharp⟩ := Mixed7112.simultaneous_tight ch (show 951 ≤ h by omega) (by omega) hu
+  have lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47275+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C :=
+    fun C τ h₁ h₂ h₃ => sharp C τ h₁ h₂ (by omega)
+  refine ⟨m,hm,?_,fun _ _ => Sextic.Uniform.Catalog.schedule.components hl ht hm ch agree he0 lif,sharp⟩
+  intro P F H Γ d hs hx hy ha ha' hb hb' on₀ law graph light
+  have hp := samples72 ch agree he0 (show 970 ≤ h by omega) hu hs
+  rw [show tightBand h m = true by unfold tightBand;exact decide_eq_true ⟨ht,Nat.zero_le _⟩]
+  by_cases b : 17 ≤ planeB F
+  · exact Uniform.Catalog.schedule.price hl ht hm hx hy ha ha' b hb' on₀ hp
+      (weight_nn72 h) (weight_ceiling hu) hs ch agree he0 lif law graph light (weight_rate h).le
+  have upper : planeB F ≤ 16 := by omega
+  by_cases small : m ≤ 820
+  · exact Uniform.Catalog.small_price hl ht hm small hx hy ha ha' hb upper on₀ hp
+      (weight_nn72 h) (weight_ceiling hu) hs ch agree he0 lif law graph light (weight_rate h).le
+  by_cases hor : Wide.Orthogonal F H
+  · exact Wide.Catalog.Lane.price hor Wide.Catalog.schedule hl hl0 ht (by omega) hm (by omega)
+      hx hy ha ha' hb upper on₀ hp (weight_nn72 h) (weight_ceiling hu)
+      hs ch agree he0 lif law graph light (weight_rate h).le
+  have narrow := Wide.Catalog.small_price hor hl ht hx hy ha' (by omega) on₀ hs ch agree he law graph light
+  refine lt_of_lt_of_le narrow (Nat.mul_le_mul_right _ ?_)
+  unfold Catalog.charge
+  split_ifs <;> omega
+
+end Iris71.Geo.Radial.Quintic
+end
+end
+
 section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 18000
@@ -3204,14 +3389,16 @@ variable {τ : ℚ} {z₀ : K} {J : Ideal R}
 open Settlement Auction
 variable {i j : Bin} {h e f k : ℕ} {L : Layers (value M)}
 
-def remain (N : Net Ω (Fin 5)) (C : ℕ) (i : Bin) (Γ : Finset K) (cut : K → Ideal R) (count : ℚ) : Prop :=
-  ((keepOnly N C i Γ cut).card:ℚ) ≤ count*scale + (jobs N C i Γ cut + 945/1000*scale)
+def remain (price : ℚ) (N : Net Ω (Fin 5)) (C : ℕ) (i : Bin) (Γ : Finset K) (cut : K → Ideal R) (count : ℚ) : Prop :=
+  ((keepOnly N C i Γ cut).card:ℚ) ≤ count*scale + (jobs N C i Γ cut + price*scale)
 
+variable {ls : List Bin} {limit : ℕ}
 theorem Assignment.balance (sel : Assignment N C (gateTime j) g w₀ Γ cut)
-    (s : Selection N G C ((e:ℚ)/1000) L f (lane k) i j)
-    (hs : (mkFrame M e i j).safe (price k i)) (ok : check k M e = true)
-    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hn : 250220000000000000 = Γ.card)
-    {count : ℚ} (short : remain N C i Γ cut count) :
+    (s : Selection N G C ((e:ℚ)/1000) L f ls i j)
+    (hs : (mkFrame M e i j).safe limit) (ok : checkList ls M e = true)
+    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hn : 264940000000000000 = Γ.card)
+    {count price : ℚ} (short : remain price N C i Γ cut count)
+    (hp : price ≤ (mkFrame M e i j).fixedCharge) :
     (Γ.card:ℚ)/scale ≤ count + spill Γ cut (e/1000) + (mkFrame M e i j).bill ∨
       (TagShadow N C (gateTime j) (304/100) ∧
         (Γ.card:ℚ)/scale ≤ count + spill Γ cut (e/1000) + Auction.wide (mkFrame M e i j)) := by
@@ -3229,7 +3416,8 @@ theorem Assignment.balance (sel : Assignment N C (gateTime j) g w₀ Γ cut)
     unfold paid at charge
     unfold Frame.bill
     change _ ≤ (spill Γ cut (e/1000) + d.irregular)*scale at h₂
-    linarith only [charge,short,cover,h₁,h₂]
+    have hx : price*scale ≤ d.fixedCharge*scale := mul_le_mul_of_nonneg_right hp Frame.scale_pos.le
+    linarith only [charge,short,cover,h₁,h₂,hx]
   by_cases h₀ : TagShadow N C (gateTime j) (304/100)
   · exact Or.inr ⟨h₀,summary _ (le_max_left _ _) (fun _ => le_rfl)⟩
   have hl := summary d.trim le_rfl (fun ht => (h₀ ht).elim)
@@ -3240,7 +3428,7 @@ structure Report (N : Net Ω (Fin 5)) (C e k : ℕ) (i j : Bin) (Γ : Finset K) 
   kept : Finset K
   sub : kept ⊆ keepOnly N C i Γ cut
   pick : Ideal R → Dual.Family
-  debit : remain N C i Γ cut (∑ P ∈ sponsors N C i kept cut, (registerRow N C i (e/1000) kept cut pick P).N)
+  debit : remain (940/1000) N C i Γ cut (∑ P ∈ sponsors N C i kept cut, (registerRow N C i (e/1000) kept cut pick P).N)
   grid : ∀ a ∈ (fees k i).lots, GridBound (sponsors N C i kept cut) (registerRow N C i (e/1000) kept cut pick) a
   quotes : ∀ P ∈ sponsors N C i kept cut, ∃ x : Quote,
     x.Applies (registerRow N C i (e/1000) kept cut pick P) ∧ 10000000000000000 ≤ x.score (fees k i)
@@ -3251,7 +3439,7 @@ theorem Report.bound (r : Report N C e k i j Γ cut) (sel : Assignment N C (gate
     (s : Selection N G C ((e:ℚ)/1000) L f (lane k) i j)
     (hs : (mkFrame M e i j).safe (price k i)) (ok : check k M e = true)
     (hk : k ≤ 4) (hw : testWindow k M e = true)
-    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hn : 250220000000000000 = Γ.card) : False := by
+    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hn : 264940000000000000 = Γ.card) : False := by
   have ht : median < value i.stop := lt_of_eq_of_lt
     (show median=mid by norm_num [median,mid,value,rat]) hs.2.2.1
   have keep := sel.keep ht
@@ -3270,7 +3458,8 @@ theorem Report.bound (r : Report N C e k i j Γ cut) (sel : Assignment N C (gate
   rw [←reg.credit_total _ r.pick] at hq
   apply hn.le.not_gt
   apply weighted hk s.located.row s.located.chosen s.located.adjacent hs hw cover hx hq.le
-  rcases sel.balance s hs ok u hh hn r.debit with h|⟨tag,h⟩
+  rcases sel.balance s hs ok u hh hn r.debit
+    (by unfold Frame.fixedCharge; split <;> norm_num) with h|⟨tag,h⟩
   · exact Or.inl h
   exact Or.inr ⟨h,r.trim tag⟩
 end Iris71.Certificate.Corridor.Section
@@ -3297,14 +3486,81 @@ def Reported72 : Prop :=
     ∀ cut, Assignment N ((panel h m).cost h*1000) (gateTime j) g w t cut →
     Nonempty (Report N ((panel h m).cost h*1000) (panel h m).slope (band h m) i j t cut)
 
+theorem exclude_reported_at (hcol : Reported72) (c : Chord r g t B V f a w)
+    (hn : 264940000000000000 = t.card)
+    (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (hl : 1004 ≤ h) (hu : h ≤ 5516) (he : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h)
+    (hm : m ≤ h) (pr : Catalog.Price5 g w t h m ∧ CommonLift g w t h m) : False := by
+  have hd := passage_at (by omega) hu c agree he hm pr.2
+  obtain ⟨hk,N,L,i,j,hw,hf,hz⟩ := open_five hd
+  have scene : Scene g w t h m N L i j :=
+    ⟨⟨r,B,V,f,a,c,agree,he⟩,hn,by omega,hu,hm,pr,hw,hz⟩
+  obtain ⟨cut,sel⟩ := scene.assignment
+  obtain ⟨ledger⟩ := hcol scene cut sel
+  exact ledger.bound sel hw hf (certified h m) hk (adjusted h m (by omega)) scene.data ⟨by omega,hu⟩ hn
+
+/-- The part of the upper interval left after the four non-peak panels.
+The same index supplies both price bounds and the mixed layer estimate. -/
+def Peak7114 : Prop :=
+  ∃ (g : Decoders) (w : K) (t : Finset K) (h m : ℕ),
+    Iris71.Geo.Ruling.Tuned.Agreement g w t h ∧ 264940000000000000 = t.card ∧
+    1031 ≤ h ∧ h ≤ 1165 ∧ 719 ≤ m ∧ m ≤ h ∧
+    Catalog.Tight5 g w t h m ∧ Iris71.Geo.Radial.Sextic.Catalog.Price6 g w t h m ∧
+    (∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47246+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C) ∧
+    (∃ c : ℕ, View.PeakPicked g w t c)
+
+def Corner7116 : Prop :=
+  ∃ (g : Decoders) (w : K) (t : Finset K) (h m : ℕ),
+    Iris71.Geo.Ruling.Tuned.Agreement g w t h ∧ 264940000000000000 = t.card ∧
+    1031 ≤ h ∧ h ≤ 1042 ∧ h - 35 ≤ m ∧ m ≤ h ∧
+    Catalog.Tight5 g w t h m ∧ Iris71.Geo.Radial.Sextic.Catalog.Price6 g w t h m ∧
+    (∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47246+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C)
+
+theorem reduce_peak (hcol : Reported72) (c : Chord r g t B V f a w)
+    (hn : 264940000000000000 = t.card)
+    (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (lo : a + 1031 ≤ B.natDegree) (liftable : 1031 ≤ B.natDegree+a) (hi : B.natDegree ≤ a + 5516) :
+    Peak7114 ∨ Corner7116 := by
+  let h := max 1031 (B.natDegree-a)
+  have strongBase : 1031 ≤ h := by unfold h; omega
+  have base : 1024 ≤ h := by unfold h; omega
+  have hl : 1004 ≤ h := by unfold h; omega
+  have hu : h ≤ 5516 := by unfold h; omega
+  have he : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h := by unfold h; omega
+  have he24 : (a+1024 ≤ B.natDegree ∧ 1024 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h := by unfold h; omega
+  by_cases clear : 1166 ≤ h
+  · obtain ⟨m,hm,h5,h6,lift⟩ := joint_prices clear hu c agree he
+    exact (exclude_reported_at hcol c hn agree hl hu he hm ⟨h5.relax,.inl clear,lift⟩).elim
+  have ht : h ≤ 1165 := by omega
+  obtain ⟨m,hm,h5,h6,lift⟩ := Iris71.Geo.Radial.Quintic.joint_peak ht base hu c agree he24
+  by_cases small : m < 719
+  · exact (exclude_reported_at hcol c hn agree hl hu he hm
+      ⟨h5.relax,.inr ⟨base,small⟩,fun C τ ha hb hc => lift C τ ha hb (by omega)⟩).elim
+  have hs : 0 ≤ m := Nat.zero_le m
+  by_cases hi1043 : 1043 ≤ h
+  · have ok : peak7114.matches h m := by simp [Panel.matches,peak7114]; omega
+    obtain ⟨nh,U,u⟩ := Panel.obtain_layer peak_valid ok hm c agree he
+      (fun C τ ha hb hc => lift C τ (by omega) hb (by omega))
+    have view : View peak7114 h m nh := ⟨peak_valid,ok,Donor.hi u⟩
+    exact Or.inl ⟨g,w,t,h,m,⟨r,B,V,f,a,c,agree,he⟩,hn,strongBase,ht,by omega,hm,h5,h6 (by omega) hs,lift,
+      ⟨peak7114.cost h, view.selectPeak u⟩⟩
+  by_cases shift12 : 36 + m ≤ h
+  · have ok : peakShift16.matches h m := by simp [Panel.matches,peakShift16]; omega
+    obtain ⟨nh,U,u⟩ := Panel.obtain_layer peak_shift_valid ok hm c agree he
+      (fun C τ ha hb hc => lift C τ (by omega) hb (by omega))
+    have view : View peakShift16 h m nh := ⟨peak_shift_valid,ok,Donor.hi u⟩
+    exact Or.inl ⟨g,w,t,h,m,⟨r,B,V,f,a,c,agree,he⟩,hn,strongBase,ht,by omega,hm,h5,h6 (by omega) hs,lift,
+      ⟨peakShift16.cost h, view.selectPeakShift16 u⟩⟩
+  exact Or.inr ⟨g,w,t,h,m,⟨r,B,V,f,a,c,agree,he⟩,hn,strongBase,by omega,by omega,hm,h5,h6 (by omega) hs,lift⟩
+
 theorem exclude_reported (hcol : Reported72) (c : Chord r g t B V f a w)
-    (hn : 250220000000000000 = t.card)
-    (agree : ∀ z ∈ t, 178324 ≤ (marks r (g z)).card)
-    (lo : a + 1125 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5516) : False := by
+    (hn : 264940000000000000 = t.card)
+    (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (lo : a + 1166 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5516) : False := by
   let h := B.natDegree-a
-  have hl : 1125 ≤ h := by unfold h;omega
+  have hl : 1166 ≤ h := by unfold h;omega
   have hu : h ≤ 5516 := by unfold h;omega
-  have he : a+h=B.natDegree := by unfold h;omega
+  have he : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h := by unfold h;omega
   obtain ⟨m,hm,pr,hd⟩ := passage hl hu c agree he
   obtain ⟨hk,N,L,i,j,hw,hf,hz⟩ := open_five hd
   have scene : Scene g w t h m N L i j :=
@@ -3353,7 +3609,7 @@ theorem Allocation.report {plan : Pricing h M e k}
     (s : Selection N G C ((e:ℚ)/1000) L f (Settlement.lane k) i j)
     (hs : (Settlement.mkFrame M e i j).safe (Settlement.price k i))
     (hk : k ≤ 4) (u : Ruling.Tuned.Agreement g w Γ h) (hh : Span72 h)
-    (hn : 250220000000000000 = Γ.card) :
+    (hn : 264940000000000000 = Γ.card) :
     Nonempty (Report N C e k i j Γ cut) := by
   have ht : median < value i.stop := lt_of_eq_of_lt
     (show median=Settlement.mid by norm_num [median,Settlement.mid,value,rat]) hs.2.2.1
@@ -3366,9 +3622,11 @@ theorem Allocation.report {plan : Pricing h M e k}
   have reg := q.register (e/1000) alloc.pick s.located.gap
   have src := reg.sources s.survey s.located
     (show Screening plan.terms _ _ from ⟨inv,alloc.active.base,alloc.active.projected⟩)
+    (baseProjection.rebate_free (by rw [plan.weakGOne];norm_num))
+    (firstProjection.lens.rebate_free (by rw [plan.weakHOne];norm_num))
   have paid := quoted_at hk s.located.row
   have paidCount := q.net_total s plan.limits hs.2.1 alloc.pick
-  have debit : remain N C i Γ cut
+  have debit : remain (940/1000) N C i Γ cut
       (∑ P ∈ sponsors N C i alloc.remaining cut, (registerRow N C i (e/1000) alloc.remaining cut alloc.pick P).N) := by
     unfold remain jobs
     rw [alloc.full] at paidCount ⊢
@@ -3426,8 +3684,8 @@ structure Pressure72 : Prop where
   first : AllRows 0 11912438
   second : AllRows 1 12176043
   third : AllRows 2 12559854
-  fourth : AllRows 3 12087628
-  last : AllRows 4 13747660
+  fourth : AllRows 3 12096628
+  last : AllRows 4 13706000
 
 theorem Pressure72.applies (u : Pressure72) (h m : ℕ) :
     AllRows (band h m) (panel h m).mass := by
@@ -3519,6 +3777,9 @@ end
 end UnitRevisedField
 
 section UnitRevisedAccord
+
+-- Source module RevisedAccord
+section
 set_option autoImplicit false
 section
 set_option maxHeartbeats 10000000
@@ -3534,48 +3795,23 @@ theorem morePanels {k slope cap : ℕ} {l : List Bin} {i : Bin}
   rcases List.mem_cons.mp hj with rfl|u
   · exact h
   exact next j u
-theorem enablesBand0 : ∀ i ∈ Settlement.lane 0, Enables (venue 0 i) 15959 1124 :=
+theorem enablesBand0 : ∀ i ∈ Settlement.lane 0, Enables (venue 0 i) 15959 1165 :=
   by simp [Settlement.lane]
-theorem enables67 : Enables panel67 16374 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables93 : Enables panel93 16374 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables16 : Enables panel16 16374 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables42 : Enables panel42 16374 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables68 : Enables panel68 16374 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables94 : Enables panel94 16374 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables17 : Enables panel17 16374 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables43 : Enables panel43 16374 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables69 : Enables panel69 16374 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables95 : Enables panel95 16374 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables18 : Enables panel18 16374 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables44 : Enables panel44 16374 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables70 : Enables panel70 16374 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enablesBand1 : ∀ i ∈ Settlement.lane 1, Enables (venue 1 i) 16374 1124 :=
-  morePanels (i:=b1_0) enables67 <|
-  morePanels (i:=b1_1) enables93 <|
-  morePanels (i:=b1_2) enables16 <|
-  morePanels (i:=b1_3) enables42 <|
-  morePanels (i:=b1_4) enables68 <|
-  morePanels (i:=b1_5) enables94 <|
-  morePanels (i:=b1_6) enables17 <|
-  morePanels (i:=b1_7) enables43 <|
-  morePanels (i:=b1_8) enables69 <|
-  morePanels (i:=b1_9) enables95 <|
-  morePanels (i:=b1_10) enables18 <|
-  morePanels (i:=b1_11) enables44 <|
-  morePanels (i:=b1_12) enables70 <|
-  (by simp [Iris71.Certificate.Corridor.lane4])
-theorem enables96 : Enables panel96 17484 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables19 : Enables panel19 17484 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables45 : Enables panel45 17484 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables71 : Enables panel71 17484 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables97 : Enables panel97 17484 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables20 : Enables panel20 17484 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables46 : Enables panel46 17484 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables72 : Enables panel72 17484 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables98 : Enables panel98 17484 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables21 : Enables panel21 17484 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables47 : Enables panel47 17484 1124 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enablesBand2 : ∀ i ∈ Settlement.lane 2, Enables (venue 2 i) 17484 1124 :=
+theorem enablesBand1 : ∀ i ∈ Settlement.lane 1, Enables (venue 1 i) 16374 1165 :=
+  by simp [Settlement.lane]
+
+theorem enables96 : Enables panel96 17555 1165 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables19 : Enables panel19 17555 1165 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables45 : Enables panel45 17555 1165 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables71 : Enables panel71 17555 1165 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables97 : Enables panel97 17555 1165 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables20 : Enables panel20 17555 1165 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables46 : Enables panel46 17555 1165 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables72 : Enables panel72 17555 1165 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables98 : Enables panel98 17555 1165 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables21 : Enables panel21 17555 1165 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables47 : Enables panel47 17555 1165 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enablesBand2 : ∀ i ∈ Settlement.lane 2, Enables (venue 2 i) 17555 1165 :=
   morePanels (i:=b2_0) enables96 <|
   morePanels (i:=b2_1) enables19 <|
   morePanels (i:=b2_2) enables45 <|
@@ -3588,20 +3824,20 @@ theorem enablesBand2 : ∀ i ∈ Settlement.lane 2, Enables (venue 2 i) 17484 11
   morePanels (i:=b2_9) enables21 <|
   morePanels (i:=b2_10) enables47 <|
   (by simp [Iris71.Certificate.Corridor.lane4])
-theorem enables73 : Enables panel73 16095 1589 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables99 : Enables panel99 16095 1589 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables22 : Enables panel22 16095 1589 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables48 : Enables panel48 16095 1589 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables74 : Enables panel74 16095 1589 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables100 : Enables panel100 16095 1589 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables23 : Enables panel23 16095 1589 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables49 : Enables panel49 16095 1589 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables75 : Enables panel75 16095 1589 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables101 : Enables panel101 16095 1589 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables24 : Enables panel24 16095 1589 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables50 : Enables panel50 16095 1589 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables76 : Enables panel76 16095 1589 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enablesBand3 : ∀ i ∈ Settlement.lane 3, Enables (venue 3 i) 16095 1589 :=
+theorem enables73 : Enables panel73 16095 1626 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables99 : Enables panel99 16095 1626 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables22 : Enables panel22 16095 1626 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables48 : Enables panel48 16095 1626 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables74 : Enables panel74 16095 1626 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables100 : Enables panel100 16095 1626 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables23 : Enables panel23 16095 1626 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables49 : Enables panel49 16095 1626 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables75 : Enables panel75 16095 1626 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables101 : Enables panel101 16095 1626 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables24 : Enables panel24 16095 1626 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables50 : Enables panel50 16095 1626 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables76 : Enables panel76 16095 1626 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enablesBand3 : ∀ i ∈ Settlement.lane 3, Enables (venue 3 i) 16095 1626 :=
   morePanels (i:=b3_0) enables73 <|
   morePanels (i:=b3_1) enables99 <|
   morePanels (i:=b3_2) enables22 <|
@@ -3616,8 +3852,8 @@ theorem enablesBand3 : ∀ i ∈ Settlement.lane 3, Enables (venue 3 i) 16095 15
   morePanels (i:=b3_11) enables50 <|
   morePanels (i:=b3_12) enables76 <|
   (by simp [Iris71.Certificate.Corridor.lane4])
-theorem enables102 : Enables panel102 11070 5516 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enablesBand4 : ∀ i ∈ Settlement.lane 4, Enables (venue 4 i) 11070 5516 :=
+theorem enables102 : Enables panel102 10751 5516 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enablesBand4 : ∀ i ∈ Settlement.lane 4, Enables (venue 4 i) 10751 5516 :=
   morePanels (i:=b4_0) enables102 <|
   (by simp [Iris71.Certificate.Corridor.lane4])
 end Iris71.Certificate.Corridor.Auction
@@ -3637,10 +3873,10 @@ theorem bandService (h m : ℕ) (hi : h ≤ 5516) :
       ∀ i ∈ Settlement.lane (band h m), Enables (venue (band h m) i) (panel h m).slope cap := by
   unfold Atlas71.Physical.Mixed.Numeric.panel Atlas71.Physical.Mixed.Numeric.band
   split_ifs
-  · exact ⟨by decide,1124,by omega,enablesBand0⟩
-  · exact ⟨by decide,1124,by omega,enablesBand1⟩
-  · exact ⟨by decide,1124,by omega,enablesBand2⟩
-  · exact ⟨by decide,1589,by omega,enablesBand3⟩
+  · exact ⟨by decide,1165,by omega,enablesBand0⟩
+  · exact ⟨by decide,1165,by omega,enablesBand1⟩
+  · exact ⟨by decide,1165,by omega,enablesBand2⟩
+  · exact ⟨by decide,1626,by omega,enablesBand3⟩
   · exact ⟨by decide,5516,by omega,enablesBand4⟩
 theorem Scene.service {g w t h m N rows i j} (s : Scene g w t h m N rows i j) :
     Service g w t N ((panel h m).cost h*1000) i j ((panel h m).slope/1000)
@@ -3653,6 +3889,7 @@ theorem Scene.service {g w t h m N rows i j} (s : Scene g w t h m N rows i j) :
   exact v.1.service (by have := s.low;omega) s.high hc s.data s.sel
     ⟨hq.ceiling,hq.sheet,hq.stop,a.1,a.2.1,a.2.2,v.2,hq.verified⟩ hm
 end Atlas71.Physical.Mixed.Numeric
+end
 end
 end
 end UnitRevisedAccord
@@ -3712,7 +3949,7 @@ def Early (b : QuotePanel) (r : Entry) : Prop :=
     val b.sheet.law.tax.s * r.Q ≤ r.H ∧ Item b r ∧
     ∀ j ≤ b.sheet.n, r.t ≤ val (b.sheet.tick j) →
       let z := b.sheet.row j
-      r.sG ≤ val z.G ∧ r.sH ≤ val z.H ∧ r.sJ ≤ val z.H ∧ r.g ≤ val z.g ∧
+      r.sG ≤ val z.G ∧ r.sH ≤ val (if r.family = .front then z.J else z.H) ∧ r.sJ ≤ val z.J ∧ r.g ≤ val z.g ∧
       r.h ≤ val z.h ∧ r.H ≤ val z.C ∧ r.J ≤ val z.C
 
 end Iris71.Certificate.Corridor.Section
@@ -3887,7 +4124,7 @@ def PricedEarly (b : QuotePanel) (r : Entry) : Prop :=
     Item b r ∧
     ∀ j ≤ b.sheet.n, r.t ≤ val (b.sheet.tick j) →
       let z := b.sheet.row j
-      r.sG ≤ val z.G ∧ r.sH ≤ val z.H ∧ r.sJ ≤ val z.H ∧ r.g ≤ val z.g ∧
+      r.sG ≤ val z.G ∧ r.sH ≤ val (if r.family = .front then z.J else z.H) ∧ r.sJ ≤ val z.J ∧ r.g ≤ val z.g ∧
       r.h ≤ val z.h ∧ r.H ≤ val z.C ∧ r.J ≤ val z.C
 
 end Iris71.Certificate.Corridor.Section
@@ -3955,7 +4192,7 @@ structure Measured (b : QuotePanel) (r : Entry) : Prop where
   start : val 215000 ≤ r.t
   stop : r.t ≤ val b.stop
   count : 0 ≤ r.N
-  ceiling : r.N ≤ 251
+  ceiling : r.N ≤ 265
   debit : 0 ≤ r.Q
   pay : r.Q ≤ rat 200 b.sheet.law.hi
   degree : 0 ≤ r.G
@@ -3994,7 +4231,7 @@ theorem Measured.minor (h : Measured b r) (a : b.well = true)
 def CapsAt (b : QuotePanel) (r : Entry) : Prop :=
     ∀ j ≤ b.sheet.n, r.t ≤ val (b.sheet.tick j) →
       let z := b.sheet.row j
-      r.sG ≤ val z.G ∧ r.sH ≤ val z.H ∧ r.sJ ≤ val z.H ∧ r.g ≤ val z.g ∧
+      r.sG ≤ val z.G ∧ r.sH ≤ val (if r.family = .front then z.J else z.H) ∧ r.sJ ≤ val z.J ∧ r.g ≤ val z.g ∧
       r.h ≤ val z.h ∧ r.H ≤ val z.C ∧ r.J ≤ val z.C
 
 
@@ -4027,7 +4264,7 @@ theorem Measured.deal (h : Measured b r) (a : b.well = true)
   rcases le_or_gt (val b.free.q*r.N) r.Q with cost|cost
   · exact ⟨.base,base,free cost⟩
   rcases h.stop.eq_or_lt with he|he
-  · let z : Span := ⟨b.stop,b.stop,0,0,0,0,0⟩
+  · let z : Span := ⟨b.stop,b.stop,0,0,0,0,0,0⟩
     obtain ⟨_,_,hu,hc⟩ := QuotePanel.setup a
     have hv := h.plain.local (w:=z) (q:=0) hc h.count h.debit he.ge (fun _ => val_zero.le)
     rw [show z.r=b.stop-215000 from if_neg (not_le.mpr hu)] at hv
@@ -4093,7 +4330,7 @@ variable {b : QuotePanel} {r : Entry} {D : Certificate.Interval.Terms E} {P : Id
 
 theorem Regular.measured (q : Regular N C i j g w Γ Δ cut)
     (s : Selection N G C E L f (lane k) i j)
-    (hn : 250220000000000000 = Γ.card) (hb : b.stop = i.stop)
+    (hn : 264940000000000000 = Γ.card) (hb : b.stop = i.stop)
     (hi : b.sheet.law.hi = i.hi) (hp : P ∈ sponsors N C i Δ cut)
     (srv : Service g w Γ N C i j E b) :
     Measured b (postedRow N C i D Δ cut P) := by
@@ -4117,7 +4354,7 @@ theorem Regular.measured (q : Regular N C i j g w Γ Δ cut)
     nh.trans degree.2.2,degree.2.1,degree.2.2,(q.batch (D:=D) s hp).plain srv⟩
   · rw [hb]; exact reg.stop P hp
   · refine (netSamples_le _ _).trans ?_
-    have hc : (fiber Δ (home N C i cut) P).card ≤ 250220000000000000 :=
+    have hc : (fiber Δ (home N C i cut) P).card ≤ 264940000000000000 :=
       (card_le_card (show fiber Δ (home N C i cut) P ⊆ Γ from
         fun z hz => q.sub (fiber_mem.mp hz).1)).trans_eq hn.symm
     have hc' := (Nat.cast_le (α:=ℚ)).mpr hc
@@ -4127,7 +4364,7 @@ theorem Regular.measured (q : Regular N C i j g w Γ Δ cut)
 
 theorem Regular.negotiate (q : Regular N C i j g w Γ Δ cut)
     (s : Selection N G C E L f (lane k) i j)
-    (hn : 250220000000000000 = Γ.card) (hb : b.stop = i.stop)
+    (hn : 264940000000000000 = Γ.card) (hb : b.stop = i.stop)
     (hi : b.sheet.law.hi = i.hi) (ok : b.well = true) (hl : Auction.Licensed b.sheet.book)
     (ha : b.indexed = true) (srv : Service g w Γ N C i j E b)
     (side : val b.sheet.law.tax.s ≤ Lines.V*E) (fg : D.g.f = 3/100) (fh : D.h.f = 303/10000)
@@ -4156,7 +4393,7 @@ theorem Regular.negotiate (q : Regular N C i j g w Γ Δ cut)
           change closeTime i N C P = value b.stop
           rw [closeTime,if_pos he,hb]
         obtain ⟨_,_,hu,hc⟩ := QuotePanel.setup ok
-        let z : Span := ⟨b.stop,b.stop,0,0,0,0,0⟩
+        let z : Span := ⟨b.stop,b.stop,0,0,0,0,0,0⟩
         have hv := meas.plain.local (w:=z) (q:=0) hc meas.count meas.debit last.ge (fun _ => val_zero.le)
         rw [show z.r=b.stop-215000 from if_neg (not_le.mpr hu)] at hv
         have equ : registerRow N C i E Δ cut (fun _ => if P = ⊥ then .base else v) P =
@@ -4221,3 +4458,478 @@ end Atlas71.Physical.Mixed.Numeric
 end
 end
 end UnitRevisedPool
+
+-- === Weak.Site / Weak.ZSite from #995 RevisedGates ===
+section UnitRevisedGatesWeak
+
+section
+set_option autoImplicit false
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 18000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Atlas71.Multi Iris71.Dual
+theorem first_new (F : R) : firstProjection.rate F =
+    3/4*intrinsic F + planeB F*88024/(4*276800) := by
+  rw [Projection.rate,seed_wt]
+  change 3/4 * intrinsic F + (planeB F:ℚ)*88024 / (4*((276799:ℕ)+1:ℚ)) = _
+  norm_num
+end Iris71.Geo
+end
+end
+
+section
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 32000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Height
+open Atlas71 Atlas71.Multi Koala73.Geometry Module Submodule
+open scoped Classical
+
+private theorem second_le {U V : ℕ → ℤ} {a b : ℤ} {u : ℕ}
+    (hu : ∀ m ≥ u, (U (m+1+1)-U (m+1))-(U (m+1)-U m) = a)
+    (hv : ∀ m ≥ u, (V (m+1+1)-V (m+1))-(V (m+1)-V m) = b)
+    (h : ∀ m, U m ≤ V m) : a ≤ b := by
+  by_contra! hba
+  have hstep (j : ℕ) :
+      V (u+j+1) - V (u+j) + j ≤
+        V (u+1) - V u - (U (u+1) - U u) + (U (u+j+1) - U (u+j)) := by
+    induction j with
+    | zero => simp
+    | succ j ih =>
+      have h₀ := hu (u+j) (by omega)
+      have h₁ := hv (u+j) (by omega)
+      rw [← Nat.add_assoc]
+      omega
+  let t := (V (u+1) - V u - (U (u+1) - U u)).toNat+1
+  have hg (k : ℕ) : V (u+t+k)-U (u+t+k)+k ≤ V (u+t)-U (u+t) := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      have hh := hstep (t+k)
+      rw [← Nat.add_assoc] at hh ⊢
+      have ht : V (u+1) - V u - (U (u+1) - U u) < (t:ℤ) := by unfold t; omega
+      omega
+  let k := (V (u+t)-U (u+t)).toNat+1
+  have hh := hg k
+  have he := h (u+t+k)
+  have hk : V (u+t)-U (u+t) < (k:ℤ) := by unfold k; omega
+  omega
+
+variable {K σ : Type} [Field K] [Infinite K] [Finite σ]
+variable {J : Ideal (MvPolynomial σ K)} {f : MvPolynomial σ K}
+variable {A B : Submodule K (MvPolynomial σ K)}
+
+private theorem second_eq (ha : Good A) (hd : dim J ≤ 2) :
+    ∃ r : ℕ, ∀ i ≥ r, ∀ j ≥ r,
+      let g₀ := fun n : ℕ => col J ((standard σ K)^i * A^n)
+      (g₀ (j+1+1)-g₀ (j+1))-(g₀ (j+1)-g₀ j) = symbol J [A,A] := by
+  obtain ⟨r,hr⟩ := on_pair (l:=[A,A]) (I:=J) (standard_ample σ K)
+    (standard_good σ K) ha (fun _ h => .inr (by simpa using h)) hd
+  refine ⟨r,fun i hi j hj => ?_⟩
+  simpa only [Multi.cell,moves,Multi.move,pow_succ,mul_assoc] using hr i j hi hj
+
+theorem Clear.square (h : Clear J f A B) (hp : J.IsPrime) (hd : dim J ≤ 2)
+    (hn : f ∉ J) (ha : Good A) (hb : Good B) :
+    mixed J [A,A] ≤ mixed J [B,B] := by
+  obtain ⟨a,h₁⟩ := second_eq ha hd
+  obtain ⟨b,h₂⟩ := second_eq hb hd
+  let i := a+b
+  have hi : a ≤ i := Nat.le_add_right _ _
+  have hj : b ≤ i := Nat.le_add_left _ _
+  have hh (j : ℕ) : col J ((standard σ K)^i * A^j) ≤ col J ((standard σ K)^i * B^j) := by
+    have he := (Clear.ident J ((standard σ K)^i)).mul (h.pow j)
+    rw [one_mul] at he
+    exact he.bound hp (by simpa using mt (hp.mem_of_pow_mem (n:=j)) hn)
+      (((standard_good _ _).pow _).mul (hb.pow _))
+  have ht := second_le (u:=i) (U:=fun j => col J ((standard σ K)^i * A^j))
+    (V:=fun j => col J ((standard σ K)^i * B^j))
+    (a:=symbol J [A,A]) (b:=symbol J [B,B])
+    (fun m hm => h₁ i hi m (hi.trans hm)) (fun m hm => h₂ i hj m (hj.trans hm)) hh
+  unfold mixed
+  exact_mod_cast ht
+end Iris71.Height
+
+namespace Iris71.Geo.Weak
+open Atlas71 Atlas71.Multi Koala73.Geometry Module Submodule Iris71.Height
+open scoped Classical
+variable {P : Ideal R} {D : R} {A B : System}
+
+theorem clear_pair (hp : P.IsPrime) (hd : dim P = 3) (hi : seedIdeal P = ⊥)
+    (ha : Good A) (hb : Good B) (hn : D ∉ P) (hc : Clear P D A B) :
+    mixed P [A,A,S] ≤ mixed P [B,B,S] := by
+  let : Infinite (Generic 1) := Infinite.of_injective _ (algebraMap Ω (Generic 1)).injective
+  have hs := independent_slotsS hp (seed_first hi)
+  have he (A₀ : System) (hx : Good A₀) :
+      mixed P [A₀,A₀,S] =
+      mixed (P.map (generic slotsS Ω)) [liftSystem (Generic 1) (generic slotsS Ω) A₀,
+        liftSystem (Generic 1) (generic slotsS Ω) A₀] := by
+    rw [← Flow.rotate3 hd.le S_good hx hx, pane_proj directions_slotsS hp hs
+      (repeat_pair hx hx) (by simp [hd])] <;> rfl
+  rw [he A ha,he B hb]
+  obtain ⟨hj,hc'⟩ := generic_prime slotsS hp hs
+  have hJ := generic_dimension slotsS hp hs
+  rw [Fintype.card_fin,hd] at hJ
+  have hn' : generic slotsS Ω D ∉ P.map (generic slotsS Ω) := by
+    intro hv
+    apply hn
+    rw [← hc']
+    exact hv
+  exact (hc.lift (E:=Generic 1) (generic slotsS Ω)).square hj (by omega) hn'
+    (ha.change_system _ _) (hb.change_system _ _)
+end Iris71.Geo.Weak
+end
+end
+
+section
+set_option maxHeartbeats 4800000
+set_option maxRecDepth 42000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo.Weak
+open Module Submodule Atlas71 Atlas71.Multi Koala73.Geometry
+open Iris71.Geo.Flow Iris71.Geo.Ruling Iris71.Dual
+open MvPolynomial (degreeOf pderiv degreeOf_add_le pderiv_eq_zero_of_notMem_vars mem_vars_iff_degreeOf_ne_zero)
+open scoped Classical
+variable {P P' : Ideal R} {F F' B : R} {H H' : Raw} {d : ℕ} {axis : Bool}
+local notation "U" => axisU
+local notation "B₀" => frame 1 1
+
+private theorem graph_le (v : Graph P H) (v' : Graph P' H')
+    (hb : Prime B) (hd : degreeOf 2 B = 0) (h : B ∈ P) (h' : B ∈ P') : P ≤ P' := by
+  have h₁ : B ∣ includeRaw H :=
+    ((hb.irreducible.dvd_iff.mp ((v.test B hd).mp h)).resolve_left
+      (fun ht => v.prime.ne_top (Ideal.eq_top_of_isUnit_mem _ v.main ht))).dvd
+  have h₂ : B ∣ includeRaw H' :=
+    ((hb.irreducible.dvd_iff.mp ((v'.test B hd).mp h')).resolve_left
+      (fun ht => v'.prime.ne_top (Ideal.eq_top_of_isUnit_mem _ v'.main ht))).dvd
+  have hm : includeRaw H ∈ P' := P'.mem_of_dvd h₁ h'
+  have hl : includeRaw (Flow.move H) ∈ P' := by
+    have ht := v'.tangent (f:=H) hm
+    rw [Motor.turn,pderiv_eq_zero_of_notMem_vars (fun h => mem_vars_iff_degreeOf_ne_zero.mp h v.free),mul_zero,sub_zero] at ht
+    change includeRaw (Flow.slope H' * move H) ∈ P' at ht
+    rw [map_mul] at ht
+    exact (v'.prime.mem_or_mem ht).resolve_left v'.live
+  have hd' : degreeOf 2 (includeRaw (Flow.slope H)) = 0 := by
+    rw [raw_var,Flow.slope,two_mul]
+    have hz : degreeOf 2 (pderiv 1 H) ≤ 0 := (deriv_degree _ _ _).trans v.free.le
+    exact Nat.eq_zero_of_le_zero ((degreeOf_add_le ..).trans (max_le hz hz))
+  have hn : includeRaw (Flow.slope H) ∉ P' :=
+    fun hs => v.live (P.mem_of_dvd (h₂.trans ((v'.test _ hd').mp hs)) h)
+  intro f hf
+  obtain ⟨n,a,b,hf'⟩ := v.eliminate hf
+  have hs : f * includeRaw (Flow.slope H) ^ n ∈ P' := by
+    rw [← map_pow,hf']
+    exact P'.add_mem (P'.mul_mem_left _ hl) (P'.mul_mem_left _ hm)
+  exact (v'.prime.mem_or_mem hs).resolve_right fun hs' => hn (v'.prime.mem_of_pow_mem n hs')
+
+theorem graph_unique (v : Graph P H) (v' : Graph P' H')
+    (hb : Prime B) (hd : degreeOf 2 B = 0) (h : B ∈ P) (h' : B ∈ P') : P = P' :=
+  le_antisymm (graph_le v v' hb hd h h') (graph_le v' v hb hd h' h)
+theorem graph_G (hp : Parent P axis) (q : PlaneLaw P F d) (v : InGraph P F H)
+    (hy : planeY F = 1) (hx : planeX F ≤ 5) : degreeG P ≤ 297/100 := by
+  have h₁ := q.invariant_price hp.prime hp.size hp.seeds
+    ((v.lift.fits q.free).polar q.xy hy.ge) v.graph.law v.graph.live
+  have hd := q.degree_one hp.prime hp.size ((v.lift.fits q.free).polar q.xy hy.ge) v.graph.law v.graph.live
+  have hx' : (planeX F:ℚ) ≤ 5 := by exact_mod_cast hx
+  rw [q.exactG hp.size]
+  norm_num [Plane.curveFee,Plane.fee,Plane.area,θ,hy,hd] at h₁ ⊢
+  linarith only [h₁,hx']
+
+private def box (r s a b : ℕ) := U^r * (slab 4 0 a b * B₀^2)^s
+variable {r s : ℕ}
+private theorem box_good (r s a b : ℕ) : Good (box r s a b) :=
+  (axisU_good.pow r).mul (((slab_good 4 0 a b).mul ((frame_good 1 1).pow 2)).pow s)
+
+private theorem box_pair (hp : Parent P axis) {C : System} (hc : Good C)
+    (hr : (r:ℚ) = 59128) (hs : (s:ℚ) = 14448) (a b : ℕ) :
+    Ruling.pair P (box r s a b) C =
+      116920*Ruling.pair P U C + 28896*Ruling.pair P B₀ C +
+        14448*b*Ruling.pair P T C := by
+  have hl := repeat_pair hc S_good
+  have hz := pair_seed hp hc
+  unfold Ruling.pair at hz ⊢
+  rw [box,mixed_mul hl hp.size.le (axisU_good.pow _) (((slab_good ..).mul ((frame_good ..).pow _)).pow _),
+    mixed_pow hl hp.size.le axisU_good,
+    mixed_pow hl hp.size.le ((slab_good ..).mul ((frame_good ..).pow _)),
+    mixed_mul hl hp.size.le (slab_good ..) ((frame_good ..).pow _),
+    mixed_pow hl hp.size.le (frame_good ..),slab_mixed hl hp.size.le (by decide : 0 ≤ 4),hz,hr,hs]
+  norm_num <;> ring
+
+private theorem box_square (hp : Parent P axis) (hv : dim (planeIdeal P) = 3)
+    (q : PlaneLaw P F 1) (hy : planeY F = 1) (hx : planeX F = 5)
+    (hr : (r:ℚ) = 59128) (hs : (s:ℚ) = 14448) :
+    Ruling.pair P (box r s (planeA F) (planeB F)) (box r s (planeA F) (planeB F)) =
+      15145433856*planeB F := by
+  have hu : Ruling.pair P U U = 0 := pair_zero hp (MvPolynomial.X 0)
+  have ht : Ruling.pair P T T = 0 := by
+    rw [pair_other hp.size T_good,seeds_right hp.prime hp.size hp.seeds]
+  have hz : Ruling.pair P U B₀ = Ruling.pair P B₀ B₀ := (plane_widths hp.prime hp.size hv).1
+  have hb : Ruling.pair P B₀ B₀ = 1*(planeB F:ℚ) := by simpa only [Ruling.pair,Nat.cast_one] using q.first
+  have htu : Ruling.pair P T U = 1 := by
+    rw [pair_other hp.size axisU_good,axisU,q.value,hy]
+    norm_num
+  have htv : Ruling.pair P T B₀ = 5 := by
+    rw [pair_other hp.size (frame_good ..),q.total,hx]
+    norm_num
+  have hh := box_good r s (planeA F) (planeB F)
+  rw [box_pair hp hh hr hs,pair_flip hp.size axisU_good hh,pair_flip hp.size (frame_good ..) hh,
+    pair_flip hp.size T_good hh,box_pair hp axisU_good hr hs,box_pair hp (frame_good ..) hr hs,box_pair hp T_good hr hs,
+    pair_flip hp.size (frame_good ..) axisU_good,pair_flip hp.size axisU_good T_good,
+    pair_flip hp.size (frame_good ..) T_good,hu,ht,hz,hb,htu,htv]
+  ring
+
+theorem graph_I (hp : Parent P axis) (hv : dim (planeIdeal P) = 3)
+    (q : PlaneLaw P F d) (v : InGraph P F H)
+    (hy : planeY F = 1) (hx : planeX F = 5) : degreeI P ≤ 2*planeB F := by
+  have u := (v.lift.fits q.free).polar q.xy hy.ge
+  have hd := q.degree_one hp.prime hp.size u v.graph.law v.graph.live
+  subst d
+  have hr := u.resolve v.graph.law
+  rw [hy,hx] at hr
+  suffices h₀ : ∀ k n : ℕ, n*2 ≤ k → ((k-n*2:ℕ):ℚ) = 59128 → (n:ℚ) = 14448 →
+      frame k (n*2) = «Y» → degreeI P ≤ 2*planeB F by
+    exact h₀ 88024 14448 (by decide) (by norm_num) (by norm_num) rfl
+  intro k n hkn hk hn hframe
+  have h := (Iris71.Height.Clear.ident P (U^(k-n*2))).mul (hr.pow n)
+  have hd' : 1 * includeRaw (Flow.slope H)^n ∉ P := by
+    rw [one_mul]
+    exact fun hz => v.graph.live (hp.prime.mem_of_pow_mem n hz)
+  rw [← jet_split_gen n k hkn,hframe] at h
+  have hm := clear_pair hp.prime hp.size hp.seeds jet_good
+    (box_good (k-n*2) n (planeA F) (planeB F)) hd' h
+  have hb := box_square hp hv q hy hx hk hn
+  unfold Ruling.pair at hb
+  rw [hb] at hm
+  rw [degreeI]
+  linarith only [hm,Nat.cast_nonneg (α:=ℚ) (planeB F)]
+
+theorem graph_H (hp : Parent P axis) (hv : dim (planeIdeal P) = 3)
+    (q : PlaneLaw P F d) (v : InGraph P F H)
+    (hy : planeY F = 1) (hx : planeX F = 5) (hb : planeB F ≤ 2) :
+    degreeG P / 2 + degreeI P / (4*(276800/88024)) ≤ 181/100 := by
+  have h₀ : (planeB F:ℚ) ≤ 2 := by exact_mod_cast hb
+  have h₁ := graph_G hp q v hy hx.le
+  have h₂ := graph_I hp hv q v hy hx
+  apply le_trans (add_le_add (div_le_div_of_nonneg_right h₁ (by norm_num))
+    (div_le_div_of_nonneg_right (h₂.trans (mul_le_mul_of_nonneg_left h₀ (by norm_num))) (by norm_num)))
+  norm_num
+end Iris71.Geo.Weak
+end
+end
+
+section
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 36000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo.Weak
+open Iris71.Geo.Flow Iris71.Geo.Ruling Atlas71 Atlas71.Multi Finset Koala73.Geometry
+open MvPolynomial (degreeOf)
+open scoped Classical
+variable {τ ι ν : Type} [Fintype τ] [Fintype ι] [Fintype ν]
+variable {l : Lens τ ι ν} {Q : Motion} {P : Ideal R}
+variable {pool : Finset (Ideal R)} {w : Ideal R → ℚ} {ax : Ideal R → Bool}
+
+/-- A plane in the small price band must have a graph certificate. -/
+def Site (l : Lens τ ι ν) (Q : Motion) (P : Ideal R) : Prop :=
+  ∃ f d, PlaneLaw P f d ∧ (Q.gain*Q.Y ≤ l.magnitude f ∨
+    ∃ H, InGraph P f H ∧ dim (planeIdeal P) = 3 ∧ planeX f = 5 ∧ planeY f = 1)
+
+theorem Site.of_screen (h : ∃ f d, PlaneLaw P f d ∧ Q.gain*Q.Y ≤ l.magnitude f) :
+    Site l Q P := by
+  obtain ⟨f,d,p,h⟩ := h
+  exact ⟨f,d,p,.inl h⟩
+
+theorem Site.of_graph {f : R} {d : ℕ} {H : Raw} (p : PlaneLaw P f d) (v : InGraph P f H)
+    (hv : dim (planeIdeal P) = 3) (hx : planeX f = 5) (hy : planeY f = 1) :
+    Site l Q P := ⟨f,d,p,.inr ⟨H,v,hv,hx,hy⟩⟩
+
+theorem rebates (ht : Q.gain*Q.Y ≤ l.coeff * topRate)
+    (hs : ∀ P ∈ pool, w P ≠ 0 →
+      Parent P (ax P) ∧ w P = l.bill Q.E (ax P) P ∧ Site l Q P)
+    (hb : ∀ {P : Ideal R} {a : Bool} {f : R} {d : ℕ} {H : Raw}, Parent P a →
+      dim (planeIdeal P) = 3 → PlaneLaw P f d → InGraph P f H →
+      planeX f = 5 → planeY f = 1 → l.magnitude f < Q.gain*Q.Y →
+      l.bill Q.E a P ≤ 2*Q.E*Q.V*Q.Y^2) :
+    l.Rebates Q pool id w := by
+  intro F prime _ _ _ hsmall _ I hI mem
+  have hl := (div_lt_iff₀ Q.degree).mp hsmall
+  have hfree : degreeOf 2 F = 0 := by
+    by_contra hn
+    have h₁ : (1:ℚ) ≤ degreeOf 2 F := by
+      exact_mod_cast Nat.one_le_iff_ne_zero.mpr hn
+    have h₂ : topRate ≤ intrinsic F := (le_mul_of_one_le_right
+      (show 0 ≤ topRate by norm_num [topRate]) h₁).trans (high_factor F)
+    exact hl.not_ge (ht.trans ((mul_le_mul_of_nonneg_left h₂ l.positive.le).trans (l.rel F)))
+  have one (P : Ideal R) (hP : P ∈ I) :
+      F ∈ P ∧ (∃ H, Graph P H) ∧ w P ≤ 2*Q.E*Q.V*Q.Y^2 := by
+    obtain ⟨hm,hw⟩ := mem P hP
+    obtain ⟨hp,he,f,d,p,hr⟩ := hs P (hI hP) hw
+    have hlow := lt_of_le_of_lt (l.dvd ((p.test F hfree).mp hm) prime.ne_zero) hl
+    obtain ⟨H,v,hv,hx,hy⟩ := hr.resolve_left hlow.not_ge
+    exact ⟨hm,⟨H,v.graph⟩,he.le.trans (hb hp hv p v hx hy hlow)⟩
+  rcases I.eq_empty_or_nonempty with he|⟨P,hP⟩
+  · rw [he,sum_empty]
+    have he := zero_lt_one.trans Q.heavy
+    have hv := Q.volume
+    positivity
+  obtain ⟨hm,⟨H,hg⟩,hu⟩ := one P hP
+  rw [sum_eq_single_of_mem P hP]
+  · exact hu
+  intro P' hp' hne
+  obtain ⟨h',⟨H',hg'⟩,_⟩ := one P' hp'
+  exact (hne (graph_unique hg' hg prime hfree h' hm)).elim
+
+private theorem multiplier_le (Q : Motion) (a : Bool) : multiplier a Q.E ≤ Q.E := by
+  cases a
+  · exact Q.heavy.le
+  exact le_rfl
+
+theorem rebates_g (ht : Q.gain*Q.Y ≤ topRate)
+    (hy : Q.Y = weakTop) (hv : Q.V = Dual.V)
+    (hs : ∀ P ∈ pool, w P ≠ 0 →
+      Parent P (ax P) ∧ w P = baseProjection.bill Q.E (ax P) P ∧ Site baseProjection Q P) :
+    baseProjection.Rebates Q pool id w := by
+  apply rebates (ax:=ax) (by change _ ≤ 1*topRate; rwa [one_mul]) hs
+  intro P a f d H hp _ q v hx hy' _
+  change multiplier a Q.E*degreeG P ≤ _
+  have he := zero_lt_one.trans Q.heavy
+  refine (mul_le_mul (multiplier_le Q a) (graph_G hp q v hy' hx.le) (degreeG_nn hp) he.le).trans ?_
+  rw [hy,hv]
+  unfold weakTop Dual.V
+  linarith only [he]
+
+theorem rebates_h (ht : Q.gain*Q.Y ≤ halfTop)
+    (hy : Q.Y = 3389035031273/1149396914400) (hv : Q.V = Dual.V)
+    (hs : ∀ P ∈ pool, w P ≠ 0 →
+      Parent P (ax P) ∧ w P = firstProjection.lens.bill Q.E (ax P) P ∧
+        Site firstProjection.lens Q P) :
+    firstProjection.lens.Rebates Q pool id w := by
+  apply rebates (ax:=ax) (ht.trans (show halfTop ≤ 3/4*topRate by norm_num [halfTop,topRate])) hs
+  intro P a f d H hp hd q v hx hy' hl
+  have hb : planeB f ≤ 2 := by
+    by_contra! hn
+    have h₁ : (3:ℚ) ≤ planeB f := by exact_mod_cast (show 3 ≤ planeB f by omega)
+    have h₂ := hl.trans_le ht
+    change firstProjection.rate f < halfTop at h₂
+    rw [first_new,q.intrinsic_eq,hx,hy'] at h₂
+    norm_num [halfTop,Dual.V] at h₂
+    linarith only [h₁,h₂]
+  change multiplier a Q.E * firstProjection.H P ≤ _
+  have he := zero_lt_one.trans Q.heavy
+  have hh : firstProjection.H P ≤ 181/100 := by
+    rw [Projection.H,show firstProjection.β = 276800/88024 by norm_num [Projection.β,firstProjection]]
+    exact graph_H hp hd q v hy' hx hb
+  refine (mul_le_mul_of_nonneg_left hh (mult_pos he a).le).trans ?_
+  have hm := multiplier_le Q a
+  rw [hy,hv]
+  unfold Dual.V
+  linarith only [he,hm]
+end Iris71.Geo.Weak
+end
+end
+
+section
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 36000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo.Weak
+open Iris71.Geo.Flow Iris71.Geo.Ruling Atlas71 Atlas71.Multi Finset Koala73.Geometry
+open MvPolynomial (degreeOf)
+open scoped Classical
+variable {τ ι ν : Type} [Fintype τ] [Fintype ι] [Fintype ν]
+variable {l : Lens τ ι ν} {Q : Motion} {P : Ideal R}
+variable {pool : Finset (Ideal R)} {w : Ideal R → ℚ} {ax : Ideal R → Bool}
+
+/-- A plane in the small price band must have a graph certificate. -/
+def ZSite (l : Lens τ ι ν) (Q : Motion) (P : Ideal R) : Prop :=
+  ∃ f d, PlaneLaw P f d ∧ (Q.gain*Q.Y ≤ l.magnitude f ∨
+    ∃ H, InGraph P f H ∧ dim (planeIdeal P) = 3 ∧ planeX f ≤ 5 ∧ planeY f = 1)
+
+theorem ZSite.of_screen (h : ∃ f d, PlaneLaw P f d ∧ Q.gain*Q.Y ≤ l.magnitude f) :
+    ZSite l Q P := by
+  obtain ⟨f,d,p,h⟩ := h
+  exact ⟨f,d,p,.inl h⟩
+
+theorem ZSite.of_graph {f : R} {d : ℕ} {H : Raw} (p : PlaneLaw P f d) (v : InGraph P f H)
+    (hv : dim (planeIdeal P) = 3) (hx : planeX f ≤ 5) (hy : planeY f = 1) :
+    ZSite l Q P := ⟨f,d,p,.inr ⟨H,v,hv,hx,hy⟩⟩
+
+theorem rebatesZ (ht : Q.gain*Q.Y ≤ l.coeff * topRate)
+    (hs : ∀ P ∈ pool, w P ≠ 0 →
+      Parent P (ax P) ∧ w P = l.bill Q.E (ax P) P ∧ ZSite l Q P)
+    (hb : ∀ {P : Ideal R} {a : Bool} {f : R} {d : ℕ} {H : Raw}, Parent P a →
+      dim (planeIdeal P) = 3 → PlaneLaw P f d → InGraph P f H →
+      planeX f ≤ 5 → planeY f = 1 → l.magnitude f < Q.gain*Q.Y →
+      l.bill Q.E a P ≤ 2*Q.E*Q.V*Q.Y^2) :
+    l.Rebates Q pool id w := by
+  intro F prime _ _ _ hsmall _ I hI mem
+  have hl := (div_lt_iff₀ Q.degree).mp hsmall
+  have hfree : degreeOf 2 F = 0 := by
+    by_contra hn
+    have h₁ : (1:ℚ) ≤ degreeOf 2 F := by
+      exact_mod_cast Nat.one_le_iff_ne_zero.mpr hn
+    have h₂ : topRate ≤ intrinsic F := (le_mul_of_one_le_right
+      (show 0 ≤ topRate by norm_num [topRate]) h₁).trans (high_factor F)
+    exact hl.not_ge (ht.trans ((mul_le_mul_of_nonneg_left h₂ l.positive.le).trans (l.rel F)))
+  have one (P : Ideal R) (hP : P ∈ I) :
+      F ∈ P ∧ (∃ H, Graph P H) ∧ w P ≤ 2*Q.E*Q.V*Q.Y^2 := by
+    obtain ⟨hm,hw⟩ := mem P hP
+    obtain ⟨hp,he,f,d,p,hr⟩ := hs P (hI hP) hw
+    have hlow := lt_of_le_of_lt (l.dvd ((p.test F hfree).mp hm) prime.ne_zero) hl
+    obtain ⟨H,v,hv,hx,hy⟩ := hr.resolve_left hlow.not_ge
+    exact ⟨hm,⟨H,v.graph⟩,he.le.trans (hb hp hv p v hx hy hlow)⟩
+  rcases I.eq_empty_or_nonempty with he|⟨P,hP⟩
+  · rw [he,sum_empty]
+    have he := zero_lt_one.trans Q.heavy
+    have hv := Q.volume
+    positivity
+  obtain ⟨hm,⟨H,hg⟩,hu⟩ := one P hP
+  rw [sum_eq_single_of_mem P hP]
+  · exact hu
+  intro P' hp' hne
+  obtain ⟨h',⟨H',hg'⟩,_⟩ := one P' hp'
+  exact (hne (graph_unique hg' hg prime hfree h' hm)).elim
+
+theorem rebates_z (ht : Q.gain*Q.Y ≤ topRate)
+    (hy : Q.Y = 34265/10000) (hv : Q.V = Dual.V)
+    (hs : ∀ P ∈ pool, w P ≠ 0 →
+      Parent P (ax P) ∧ w P = baseProjection.bill Q.E (ax P) P ∧ ZSite baseProjection Q P) :
+    baseProjection.Rebates Q pool id w := by
+  apply rebatesZ (ax:=ax) (by change _ ≤ 1*topRate; rwa [one_mul]) hs
+  intro P a f d H hp _ q v hx hy' _
+  change multiplier a Q.E*degreeG P ≤ _
+  have he := zero_lt_one.trans Q.heavy
+  refine (mul_le_mul (multiplier_le Q a) (graph_G hp q v hy' hx) (degreeG_nn hp) he.le).trans ?_
+  rw [hy,hv]
+  unfold Dual.V
+  linarith only [he]
+
+
+theorem ZSite.from_graph {f : R} {d : ℕ} {H : Raw} (p : PlaneLaw P f d) (v : InGraph P f H)
+    (hv : dim (planeIdeal P) = 3) (hy : 1 ≤ planeY f) (ht : Q.gain*Q.Y ≤ weakTop) :
+    ZSite baseProjection Q P := by
+  by_cases hh : weakTop ≤ intrinsic f
+  · exact ZSite.of_screen ⟨f,d,p,ht.trans hh⟩
+  have h := lt_of_not_ge hh
+  rw [p.intrinsic_eq,weakTop,Dual.V] at h
+  have h₁ : (1 : ℚ) ≤ planeY f := by exact_mod_cast hy
+  have h₂ : (planeY f:ℚ) ≤ planeX f := by exact_mod_cast p.xy
+  have h₃ : planeY f = 1 := by
+    by_contra hn
+    have ha : (2 : ℚ) ≤ planeY f := by exact_mod_cast (show 2 ≤ planeY f by omega)
+    linarith only [h,h₂,ha]
+  have hx : planeX f ≤ 5 := by
+    by_contra! hn
+    have ha : (6 : ℚ) ≤ planeX f := by exact_mod_cast (show 6 ≤ planeX f by omega)
+    linarith only [h,h₁,ha]
+  exact ZSite.of_graph p v hv hx h₃
+end Iris71.Geo.Weak
+end
+end
+
+end UnitRevisedGatesWeak

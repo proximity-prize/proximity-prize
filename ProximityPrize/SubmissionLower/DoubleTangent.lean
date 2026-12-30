@@ -1128,14 +1128,12 @@ def debitC (l a w z q₀ r₀ b u n h δ c : ℕ) :=
   (l+1)*(n*count (a-b) (w-u) (z-2) (q₀-r₀)+131071*degree a w z q₀+h*depth a w z q₀+262144*δ+c)+h*poles a w z q₀
 
 
-theorem residual_columnsC {L : ℕ} (hn : L+131071*(a-b)≤n) (w z q₀ h : ℕ) :
-    (n+h*a)*count (a-b) w z q₀ =
-      Hinge.space (a-b) w z q₀ (131071+h) (n+h*a-L)+(131071+h)*degree (a-b) w z q₀+L*count (a-b) w z q₀ := by
-  have he : (131071+h)*(a-b) ≤ n+h*a-L := by
-    rw [add_mul]
-    have := Nat.mul_le_mul_left h (Nat.sub_le a b)
-    omega
-  rw [←linear_exactC he,←add_mul,Nat.sub_add_cancel (by omega)]
+theorem residual_columnsC {L : ℕ} (hn : L ≤ n ∧ L + 131071 * (a - b) ≤ n + 96 * 131071) (w z q₀ h : ℕ) :
+    Hinge.space (a-b) w z q₀ (131071+h) (n+h*a-L)+(131071+h)*degree (a-b) w z q₀+L*count (a-b) w z q₀ ≤
+      (n+h*a)*count (a-b) w z q₀ + Biv.momentN 0 w * Banner.sliverStep 96 (L + 131071 * (a - b) - n) :=
+  Banner.residual_sliver_any (Q := Hinge.pool (a-b) w z q₀)
+    (fun x hx => ⟨(Hinge.inside.mp hx).1, (Hinge.inside.mp hx).2.1⟩)
+    (Nat.sub_le a b) hn.1 hn.2
 
 variable [Fintype ι] [CharP k 2130706433]
 
@@ -1145,8 +1143,10 @@ theorem archive_surplusC (hh : Raw.Atom R H) (hD : 0<D.natDegree)
     (hp : ∀ P ∈ shelf k l a w z q₀,π P ∈ shelf k l a w z q₀)
     (hf : ∀ i,Precision (pin i) (msg i) H (μ i)) (hc : Fintype.card ι=262144)
     (hM : MeterC H.totalDegree (Raw.index H) a w z q₀ r₀ m e δ)
-    (hn : altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n)
-    (hg : debitC l a w z q₀ r₀ H.totalDegree (Raw.index H) n D.natDegree δ c <
+    (hn : altitude (131071+D.natDegree) H ≤ n ∧
+      altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n+96*131071)
+    (hg : debitC l a w z q₀ r₀ H.totalDegree (Raw.index H) n D.natDegree δ c +
+      (l+1)*Banner.sliverAmt a H.totalDegree w (Raw.index H) n (altitude (131071+D.natDegree) H) <
       creditC l a w z q₀ r₀ H.totalDegree (Raw.index H) n (altitude (131071+D.natDegree) H) D.natDegree) :
     (l+1)*c+(l+1)*Hinge.space (a-H.totalDegree) (w-Raw.index H) (z-2) (q₀-r₀)
       (131071+D.natDegree) (n+D.natDegree*a-altitude (131071+D.natDegree) H) <
@@ -1163,7 +1163,8 @@ theorem archive_surplusC (hh : Raw.Atom R H) (hD : 0<D.natDegree)
   have h₅ := reserve_boundC hM ht hh hf hc (131071+h) (n+h*a)
   have h₆ := store_rank hh hD hM.size hM.width hM.cap hM.joint ht hp pin msg (fun i => m-e*μ i)
     (131071+h) (n+h*a)
-  exact Aster71.Banner.paid (l+1) a n L h δ c _ _ _ _ _ _ (count a w z q₀) (count (a-b) (w-u) (z-2) (q₀-r₀))
+  exact Aster71.Banner.paidSliver (l+1) a n L h δ c (Banner.sliverAmt a b w u n L) _ _ _ _ _ _
+    (count a w z q₀) (count (a-b) (w-u) (z-2) (q₀-r₀))
     (degree a w z q₀) (degree (a-b) (w-u) (z-2) (q₀-r₀)) (depth a w z q₀) (depth (a-b) (w-u) (z-2) (q₀-r₀))
     (poles a w z q₀) (poles (a-b) (w-u) (z-2) (q₀-r₀)) h₁ h₂ h₃ h₄ h₅ h₆ hg
 
@@ -1646,8 +1647,9 @@ theorem project_capC (φ : MvPolynomial Coord E →ₐ[E] L) (hP : P ∈ shelf k
 structure Funded (b u L h l a w z q₀ r₀ m e δ c : ℕ) : Prop where
   meter : MeterC b u a w z q₀ r₀ m e δ
   labels : a≤l
-  whole : L+131071*(a-b)≤limitAt (131071+h) L m e
-  extra : debitC l a w z q₀ r₀ b u (limitAt (131071+h) L m e) h δ c <
+  whole : L≤limitAt (131071+h) L m e ∧ L+131071*(a-b)≤limitAt (131071+h) L m e+96*131071
+  extra : debitC l a w z q₀ r₀ b u (limitAt (131071+h) L m e) h δ c +
+    (l+1)*Banner.sliverAmt a b w u (limitAt (131071+h) L m e) L <
     creditC l a w z q₀ r₀ b u (limitAt (131071+h) L m e) L h
 
 variable [Fintype ι] [CharP k 2130706433]

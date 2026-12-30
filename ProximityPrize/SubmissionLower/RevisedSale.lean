@@ -11,7 +11,10 @@ import ProximityPrize.SubmissionLower.PriceAtlas7112
 set_option linter.all false
 set_option Elab.async false
 
-section UnitRevisedSale
+section UnitFarePoint7112
+
+-- Source module RevisedSale
+section
 set_option autoImplicit false
 noncomputable section
 namespace Iris71.Certificate.Corridor.Auction
@@ -23,7 +26,7 @@ variable {e : Entry} {w : Span} {k l u cap top q : ℕ} {p : Tariff} {a : Bounds
 /-- Common constraints for the five possible families of components. -/
 structure Component (p : Tariff) (w : Span) (e : Entry) : Prop where
   points : 0 ≤ e.N
-  ceiling : e.N ≤ 251
+  ceiling : e.N ≤ 265
   late : e.t ≤ val w.time
   pay : e.Q ≤ rat 200 p.hi
   control : val p.tax.s * e.Q ≤ e.H
@@ -66,7 +69,7 @@ structure Curve (p : Tariff) (w : Span) (e : Entry) (k l u cap top q : ℕ) : Pr
   population : e.N ≤ val top
   under : e.G/2 + val u*e.N ≤ e.H
   jet : k ≠ 9 ∧ k ≠ 11 → e.g = e.G ∧ e.G ≤ val (if k=10 then w.g else w.G)
-  front : k ≠ 9 → e.h = e.H ∧ e.H ≤ val (if k=10 then w.h else w.H)
+  front : k ≠ 9 → e.h = e.H ∧ e.H ≤ val (if k=10 then w.h else if k=11 then w.J else w.H)
 
 theorem Curve.base (f : Curve p w e k l u cap top q) (c : Component p w e) :
     val (perDegree l u cap top)*e.N ≤ e.G := by
@@ -118,7 +121,7 @@ theorem Curve.covers (f : Curve p w e k l u cap top q) (c : Component p w e) :
     · rename_i h
       exact ((val_half _).trans hx).trans_eq (f.front h.1).1.symm
     exact val_zero.le.trans c.left.2
-  · change e.N ≤ val (251*unit)
+  · change e.N ≤ val (265*unit)
     rw [val_whole]; norm_num; exact c.ceiling
   · simp only [Tariff.direct]
     split
@@ -141,7 +144,7 @@ structure Axial (p : Tariff) (w : Span) (e : Entry) (a : Bounds) (q : ℕ) : Pro
   front : val a.h*e.N ≤ e.H
   reverse : val a.j*e.N ≤ e.J
   jet : 2 ≤ a.mode → e.g = e.G ∧ e.G ≤ val (if a.mode=2 then w.g else w.G)
-  left : a.mode ≠ 0 → e.h = e.H ∧ e.H ≤ val (if a.mode=2 then w.h else w.H)
+  left : a.mode ≠ 0 → e.h = e.H ∧ e.H ≤ val (if a.mode=2 then w.h else if a.mode=1 then w.J else w.H)
 
 def ratio (p : Tariff) (n b q : ℕ) := max b («over» (times n q) (p.hi*500000))
 
@@ -151,7 +154,7 @@ def axisFace (p : Tariff) (w : Span) (a : Bounds) (q : ℕ) : Price :=
   let j := ratio p a.J a.j q
   ⟨w.time,q,if 2 ≤ a.mode then g else 0,if a.mode=0 then 0 else h,h,j,
     if 2 ≤ a.mode then a.G else 0,if a.mode=0 then 0 else a.H,a.fee,
-    if a.mode=2 then w.g else w.G,if a.mode=2 then w.h else w.H⟩
+    if a.mode=2 then w.g else w.G,if a.mode=2 then w.h else if a.mode=1 then w.J else w.H⟩
 
 theorem Axial.face (f : Axial p w e a q) (c : Component p w e) :
     (axisFace p w a q).Covers e := by
@@ -213,18 +216,18 @@ structure Inputs where
 def numbers (p : Tariff) (w : Span) (k l d v y : ℕ) : Inputs :=
   let f := p.tax
   if k ≤ 11 then
-    ⟨«over» (f.low*reciprocalN (f.L₀*lowDegreeN d)) (lowDegreeN d),
-      if k=9 then w.C else if k=10 then min w.C w.h else w.H,
-      if k=9 then 417619641 else 251*unit,p.project w.r (lowDegreeN d) w.C⟩
+    ⟨«over» (f.lowAt k*reciprocalN (f.L₀*lowDegreeN d)) (lowDegreeN d),
+      if k=9 then w.C else if k=10 then min w.C w.h else if k=11 then w.J else w.H,
+      if k=9 then 417619641 else 265*unit,p.project w.r (lowDegreeN d) w.C⟩
   else
     let h := w.H-l/2
     let n := reciprocalN (f.L₂*d)
     let u := if k=12 then «over» (f.high*n) (areaCostN d) else if k=13 then
       «over» unit (timesUp f.g₁ (timesUp d d)+timesUp f.g₂ (timesUp h h)+timesUp f.g₃ (timesUp d h))
       else 0
-    let top := if k=14 ∧ 0 < n then min (251*unit)
-      (timesUp f.d₁ (timesUp d h)+timesUp f.d₂ y) else 251*unit
-    let q := p.project w.r (if k=12 then jetDegreeN d else Tariff.inv d w.r v) w.H
+    let top := if k=14 ∧ 0 < n then min (265*unit)
+      (timesUp f.d₁ (timesUp d (w.J-l/2))+timesUp f.d₂ y) else 265*unit
+    let q := p.project w.r (if k=12 then Tariff.jetAtN d w.r else Tariff.inv d w.r v) w.H
     ⟨u,w.H,top,q⟩
 
 theorem numbers_eq (p : Tariff) (w : Span) (k l d v y : ℕ) :
@@ -238,14 +241,14 @@ structure FixedData (p : Tariff) (w : Span) (e : Entry) (k : ℕ) : Prop where
     val («over» unit (max 6000000 (timesUp p.tax.proper (w.C+35*unit)))) * e.N ≤ e.H
   second : k=2 → val («over» unit 3030000)*e.N ≤ e.J
   small : k ≠ 1 → k ≠ 2 →
-    let x := max w.G w.H + 38*unit
+    let x := max w.G w.J + 38*unit
     val («over» unit (timesUp p.tax.curve (timesUp x x))) * e.N ≤ e.H ∧
-    e.h = e.H ∧ e.H ≤ val w.H
+    e.h = e.H ∧ e.H ≤ val w.J
 
 theorem FixedData.covers (f : FixedData p w e k) (c : Component p w e) :
     (p.fixed k w).Covers e := by
   have hz : val 0*e.N=0 := by simp
-  have hv : e.N ≤ val (251*unit) := by rw [val_whole];norm_num;exact c.ceiling
+  have hv : e.N ≤ val (265*unit) := by rw [val_whole];norm_num;exact c.ceiling
   have he := c.left
   have h₀ := hz.le.trans he.1
   have h₁ := hz.le.trans he.2
@@ -300,14 +303,14 @@ theorem Assessment.route (u : Assessment m s e P) : RouteData m s.kind P e :=
     (u.rate x v y hx hy).covers (u.component x hx)⟩
 
 def QuotePanel.Assessed (p : QuotePanel) (e : Entry) :=
-  (0 ≤ e.N ∧ e.N ≤ 251 ∧ e.t ≤ val p.stop ∧ value p.free.q*e.N ≤ e.Q ∧
+  (0 ≤ e.N ∧ e.N ≤ 265 ∧ e.t ≤ val p.stop ∧ value p.free.q*e.N ≤ e.Q ∧
    0 ≤ e.g ∧ 0 ≤ e.h ∧ 0 ≤ e.H ∧ 0 ≤ e.J) ∨
   ∃ s ∈ p.scripts, ∃ P, Assessment p.sheet s e P
 
 theorem QuotePanel.Assessed.classified (z : b.Assessed e) : b.Classified e := by
   rcases z with ⟨hn,hm,ht,hq,hg,hh,hH,hJ⟩|⟨v,hv,P,hP⟩
   · have hz : val 0*e.N=0 := by simp
-    have hv : e.N ≤ val (251*unit) := by rw [val_whole];norm_num;exact hm
+    have hv : e.N ≤ val (265*unit) := by rw [val_whole];norm_num;exact hm
     have hh' : val 0*e.N ≤ val 0 := hz.le.trans val_zero.ge
     exact Or.inl ⟨hn,ht,hq,hz.le.trans hg,hz.le.trans hh,hz.le.trans hH,hz.le.trans hJ,
       val_zero.le.trans hg,val_zero.le.trans hh,hv,hh',hh'⟩
@@ -315,9 +318,10 @@ theorem QuotePanel.Assessed.classified (z : b.Assessed e) : b.Classified e := by
 
 end Iris71.Certificate.Corridor.Auction
 end
-end UnitRevisedSale
+end
 
-section UnitFarePoint7112
+-- Source module FarePoint7112
+section
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 32000
@@ -418,7 +422,18 @@ open Iris71.Dual
 set_option maxHeartbeats 2700000
 set_option maxRecDepth 30000
 
-def Span.range (w : Span) : Window := ⟨w.start,w.time,w.G,w.H,w.g,w.h,w.C⟩
+def Span.range (w : Span) : Window := ⟨w.start,w.time,w.G,w.J,w.g,w.h,w.C⟩
+structure Span.Inside (w : Span) (z : Entry) : Prop where
+  left : val w.start ≤ z.t
+  right : z.t ≤ val w.time
+  G : z.sG ≤ val w.G
+  H : z.sH ≤ val (if z.family = .front then w.J else w.H)
+  J : z.sJ ≤ val w.J
+  g : z.g ≤ val w.g
+  h : z.h ≤ val w.h
+  front : z.H ≤ val w.C
+  back : z.J ≤ val w.C
+
 def kinds : List ℕ := [1,2,3,4,5,6,7,9,10,11,12,13,14]
 def QuotePanel.well (p : QuotePanel) : Bool :=
   let m := p.sheet
@@ -429,7 +444,7 @@ structure Observed (b : QuotePanel) (e : Entry) : Prop where
   start : val 215000 ≤ e.t
   stop : e.t ≤ val b.stop
   count : 0 ≤ e.N
-  ceiling : e.N ≤ 251
+  ceiling : e.N ≤ 265
   debit : 0 ≤ e.Q
   pay : e.Q ≤ rat 200 b.sheet.law.hi
   control : val b.sheet.law.tax.s * e.Q ≤ e.H
@@ -441,7 +456,7 @@ structure Observed (b : QuotePanel) (e : Entry) : Prop where
   plain : b.sheet.law.Paid e (fun _ => 0)
   rows : ∀ j ≤ b.sheet.n, e.t ≤ val (b.sheet.tick j) →
     let w := b.sheet.row j
-    e.sG ≤ val w.G ∧ e.sH ≤ val w.H ∧ e.sJ ≤ val w.H ∧ e.g ≤ val w.g ∧
+    e.sG ≤ val w.G ∧ e.sH ≤ val (if e.family = .front then w.J else w.H) ∧ e.sJ ≤ val w.J ∧ e.g ≤ val w.g ∧
     e.h ≤ val w.h ∧ e.H ≤ val w.C ∧ e.J ≤ val w.C
 
 variable {b : QuotePanel} {e : Entry} {s : Script} {k : ℕ} {x : Part} {P : ℕ → Prop}
@@ -456,7 +471,7 @@ theorem QuotePanel.script (h : b.well = true) (hk : k ∈ kinds) : ∃ s ∈ b.s
   exact ⟨s,hs,of_decide_eq_true he⟩
 
 theorem Observed.window (h : Observed b e) (u : x.Holds b.sheet k P e) :
-    (b.sheet.window x).range.Inside e := by
+    (b.sheet.window x).Inside e := by
   obtain ⟨a₀,a₁,a₂,a₃,a₄,a₅,a₆⟩ := h.rows _ u.stop u.after
   exact ⟨u.before,u.after,a₀,a₁,a₂,a₃,a₄,a₅,a₆⟩
 
@@ -466,7 +481,7 @@ theorem Observed.component (h : Observed b e) (u : x.Holds b.sheet k P e) :
 
 theorem Observed.last (h : Observed b e) (a : b.well = true) (t : e.t = val b.stop) :
     b.Assessed e := by
-  let w : Span := ⟨b.stop,b.stop,0,0,0,0,0⟩
+  let w : Span := ⟨b.stop,b.stop,0,0,0,0,0,0⟩
   have u := a
   obtain ⟨_,_,hl,hp⟩ := QuotePanel.setup u
   have hq := h.plain.local (w:=w) (q:=0) hp h.count h.debit t.ge (fun _ => val_zero.le)
@@ -488,7 +503,7 @@ theorem Observed.fixed (h : Observed b e) (a : b.well = true)
     (u : x.Holds b.sheet k P e) (f : FixedCase b.sheet.law e k) :
     FixedData b.sheet.law (b.sheet.window x) e k := by
   let w := (b.sheet.window x).range
-  have hw : w.Inside e := h.window u
+  have hw : (b.sheet.window x).Inside e := h.window u
   have hp := (QuotePanel.setup a).2.2.2
   refine ⟨h.plain.local (w:=b.sheet.window x) hp h.count h.debit u.before (fun _ => val_zero.le),?_,?_,?_⟩
   · intro hk
@@ -499,12 +514,19 @@ theorem Observed.fixed (h : Observed b e) (a : b.well = true)
   intro h₁ h₂
   obtain ⟨hf,he⟩ := f.2.2 h₁ h₂
   have hg := hw.G.trans (val_le.mpr (le_max_left w.G w.H))
-  have hh := hw.H.trans (val_le.mpr (le_max_right w.G w.H))
+  have hfront : e.sH ≤ val w.H := by
+    apply hw.H.trans
+    apply val_le.mpr
+    change _ ≤ (b.sheet.window x).J
+    split
+    · exact le_rfl
+    exact le_max_left _ _
+  have hh := hfront.trans (val_le.mpr (le_max_right w.G w.H))
   have hsmall := (he _ hg hh).trans
     (mul_le_mul_of_nonneg_right (b.sheet.law.phase.curveN_bound w) h.height)
   refine ⟨inverse_charge h.height hsmall,?_,?_⟩
   · rcases hf with u|u <;> simp [Entry.h,u,Family.useH]
-  have hs := hw.H
+  have hs := hfront
   rcases hf with v|v <;> simpa [Entry.sH,v,Family.strongH,w,Span.range] using hs
 
 theorem Observed.minor (h : Observed b e) (a : b.well = true)
@@ -538,15 +560,15 @@ set_option maxHeartbeats 2700000
 set_option maxRecDepth 30000
 variable {b : QuotePanel} {e : Entry} {p : Tariff} {w : Span} {g h l v y r : ℕ}
 
-def Tax.lowRate (f : Tax) (x : ℚ) := f.low*reciprocal (f.L₀*lowDegree x) / lowDegree x
+def Tax.lowRate (f : Tax) (k : ℕ) (x : ℚ) := f.lowAt k*reciprocal (f.L₀*lowDegree x) / lowDegree x
 def Tax.highRate (f : Tax) (x : ℚ) := f.high*reciprocal (f.L₂*x) / areaCost x
 def Tax.graphCost (f : Tax) (x z : ℚ) :=
   val f.g₁*x^2 + val f.g₂*z^2 + val f.g₃*(x*z)
 def Tax.graphN (f : Tax) (g h : ℕ) :=
   timesUp f.g₁ (timesUp g g)+timesUp f.g₂ (timesUp h h)+timesUp f.g₃ (timesUp g h)
 
-theorem Tax.low_bound (f : Tax) (g : ℕ) :
-    val («over» (f.low*reciprocalN (f.L₀*lowDegreeN g)) (lowDegreeN g)) ≤ f.lowRate (val g) := by
+theorem Tax.low_bound (f : Tax) (k g : ℕ) :
+    val («over» (f.lowAt k*reciprocalN (f.L₀*lowDegreeN g)) (lowDegreeN g)) ≤ f.lowRate k (val g) := by
   unfold lowRate
   apply (le_div_iff₀ (lowDegree_pos _)).mpr
   apply le_trans (mul_le_mul_of_nonneg_left (lowDegreeN_bound g) (val_nn _))
@@ -594,12 +616,12 @@ def Tariff.Sleeping (p : Tariff) (e : Entry) :=
     ∀ y ≥ 0, (x^2*z/reciprocal (p.tax.L₂*x))^3 ≤ y^4 →
       e.N ≤ val p.tax.d₁*x*z + val p.tax.d₂*y
 
-theorem Tariff.Sleeping.ceiling (h₀ : p.Sleeping e) (hn : e.N ≤ 251)
+theorem Tariff.Sleeping.ceiling (h₀ : p.Sleeping e) (hn : e.N ≤ 265)
     (hg : e.G ≤ val g) (hh : e.J-e.G/2 ≤ val h)
     (hu : 0 < p.phase.recN g → (p.phase.argument g h)^3*unit ≤ y^4) :
-    e.N ≤ val (if 0 < reciprocalN (p.tax.L₂*g) then min (251*unit)
-      (timesUp p.tax.d₁ (timesUp g h)+timesUp p.tax.d₂ y) else 251*unit) := by
-  have hl : e.N ≤ val (251*unit) := by rw [val_whole];norm_num;exact hn
+    e.N ≤ val (if 0 < reciprocalN (p.tax.L₂*g) then min (265*unit)
+      (timesUp p.tax.d₁ (timesUp g h)+timesUp p.tax.d₂ y) else 265*unit) := by
+  have hl : e.N ≤ val (265*unit) := by rw [val_whole];norm_num;exact hn
   split
   next hp =>
     rw [val_min,val_add]
@@ -615,9 +637,38 @@ theorem Tariff.Sleeping.ceiling (h₀ : p.Sleeping e) (hn : e.N ≤ 251)
   exact hl
 
 def offset (v : ℕ) := (unit+v+1)/2
+def jetAt (x r : ℚ) : ℚ :=
+  if 16 ≤ 5*x*r then val 315000000*x else jetDegree x
+
+theorem jetAt_pos {x : ℚ} (h : 0 < x) (r : ℚ) : 0 < jetAt x r := by
+  unfold jetAt
+  split
+  · exact mul_pos (val_pos (by decide)) h
+  exact jetDegree_pos h
+
+theorem jetAt_min {x : ℚ} (h : 0 ≤ x) (r : ℚ) : 63/20*x ≤ jetAt x r := by
+  unfold jetAt
+  split <;> norm_num [jetDegree,val,Certificate.rat,unit] <;> linarith only [h]
+
+theorem jetAt_fee {x : ℚ} (h : 0 ≤ x) (r : ℚ) : x ≤ jetAt x r*θ := by
+  have h₀ := jetAt_min h r
+  norm_num [θ]
+  linarith only [h,h₀]
+
+theorem jetAt_bound (g r : ℕ) : jetAt (val g) (val r) ≤ val (Tariff.jetAtN g r) := by
+  have h : 16 ≤ 5*val g*val r ↔ 16*unit*unit ≤ 5*g*r := by
+    rw [← Nat.cast_le (α:=ℚ)]
+    norm_num [val,Certificate.rat,unit]
+    constructor <;> intro hh <;> linarith only [hh]
+  unfold jetAt Tariff.jetAtN
+  simp only [h]
+  split
+  · exact le_timesUp _ _
+  exact jetDegreeN_bound g
+
 def inverseDegree (x r z : ℚ) :=
   let t := val 182300000*x
-  max (max (jetDegree x) (2/r)) (max (t+1/r) (t/z+z/r))
+  max (max (jetAt x r) (2/r)) (max (t+1/r) (t/z+z/r))
 
 theorem offset_bound (v : ℕ) : 1+val v ≤ 2*val (offset v) := by
   have hle : unit+v ≤ 2*offset v := by unfold offset;omega
@@ -637,7 +688,7 @@ theorem inverseDegree_bound (g v : ℕ) (hr : 0 < r) :
   rw [val_unit] at b
   unfold inverseDegree Tariff.inv
   rw [if_neg hr.ne',val_max,val_max,val_max,val_add,val_add]
-  exact max_le_max (max_le_max (jetDegreeN_bound g) a)
+  exact max_le_max (max_le_max (jetAt_bound g r) a)
     (max_le_max (add_le_add ht b) (add_le_add
       ((div_le_div_of_nonneg_right ht (val_nn _)).trans (div_over _ hz)) (div_over _ hr)))
 
@@ -663,7 +714,7 @@ theorem Tariff.Large.bill (u : p.Large e)
   intro ha
   have hr : 0 < w.r := Nat.pos_of_ne_zero fun h => ha.2.1.ne' (by rw [h,val_zero])
   refine ⟨?_,inverseDegree_bound g v hr⟩
-  exact (jetDegree_pos hx).trans_le ((le_max_left _ _).trans (le_max_left _ _))
+  exact (jetAt_pos hx _).trans_le ((le_max_left _ _).trans (le_max_left _ _))
 end Iris71.Certificate.Corridor.Auction
 end
 noncomputable section
@@ -682,17 +733,17 @@ structure Profile (p : Tariff) (e : Entry) (k : ℕ) : Prop where
   last : k ≤ 14
   kind : e.family = face k
   minDegree : val 15000000 ≤ e.G
-  low : k ≤ 11 → ∀ x ≥ e.G, e.G/2 + p.tax.lowRate x * e.N ≤ e.H
+  low : k ≤ 11 → ∀ x ≥ e.G, e.G/2 + p.tax.lowRate k x * e.N ≤ e.H
   cheap : k = 9 → e.N ≤ val 417619641
   plane : k = 12 → ∀ x ≥ e.G, e.G/2 + p.tax.highRate x * e.N ≤ e.H
   graph : k = 13 → 0 < p.tax.g₁ ∧
     ∀ x ≥ e.G, ∀ z ≥ e.H-e.G/2, e.G/2 + (1 / p.tax.graphCost x z) * e.N ≤ e.H
   dormant : k = 14 → p.Sleeping e
   lowPaid : k ≤ 11 → ∀ x ≥ e.G, p.Projected e (fun _ => lowDegree x)
-  properPaid : k = 12 → ∀ x ≥ e.G, p.Projected e (fun _ => jetDegree x)
+  properPaid : k = 12 → ∀ x ≥ e.G, p.Projected e (jetAt x)
   large : 13 ≤ k → p.Large e
 
-theorem Profile.jet (u : Profile p e k) (a : w.range.Inside e) (ha : k ≠ 9 ∧ k ≠ 11) :
+theorem Profile.jet (u : Profile p e k) (a : w.Inside e) (ha : k ≠ 9 ∧ k ≠ 11) :
     e.g = e.G ∧ e.G ≤ val (if k=10 then w.g else w.G) := by
   by_cases hb : k=10
   · have hk : e.family = .weak := u.kind.trans (by rw [hb];rfl)
@@ -704,8 +755,8 @@ theorem Profile.jet (u : Profile p e k) (a : w.range.Inside e) (ha : k ≠ 9 ∧
   rw [if_neg hb]
   exact ⟨by simp [Entry.g,hk,Family.useG],he.ge.trans a.G⟩
 
-theorem Profile.front (u : Profile p e k) (a : w.range.Inside e) (ha : k ≠ 9) :
-    e.h = e.H ∧ e.H ≤ val (if k=10 then w.h else w.H) := by
+theorem Profile.front (u : Profile p e k) (a : w.Inside e) (ha : k ≠ 9) :
+    e.h = e.H ∧ e.H ≤ val (if k=10 then w.h else if k=11 then w.J else w.H) := by
   by_cases hb : k=10
   · have hk : e.family = .weak := u.kind.trans (by rw [hb];rfl)
     have he : e.h=e.H := by simp [Entry.h,hk,Family.useH]
@@ -717,16 +768,19 @@ theorem Profile.front (u : Profile p e k) (a : w.range.Inside e) (ha : k ≠ 9) 
     unfold face at ht
     rw [if_neg ha, if_neg hb] at ht
     split at ht <;> simp [Entry.h,Entry.sH,ht,Family.useH,Family.strongH]
-  exact ⟨aux.1,aux.2.ge.trans a.H⟩
+  have hh := aux.2.ge.trans a.H
+  rw [u.kind] at hh
+  by_cases hc : k = 11 <;>
+    simpa [face,ha,hb,hc] using And.intro aux.1 hh
 
-theorem Profile.back (u : Profile p e k) (a : w.range.Inside e) (ha : 12 ≤ k) :
-    e.J ≤ val w.H := by
+theorem Profile.back (u : Profile p e k) (a : w.Inside e) (ha : 12 ≤ k) :
+    e.J ≤ val w.J := by
   have hk : e.family = .full := u.kind.trans (by
     simp only [face];split_ifs <;> first | rfl | omega)
   have he : e.sJ=e.J := by simp [Entry.sJ,hk,Family.strongJ]
   exact he.ge.trans a.J
 
-theorem Profile.cap (u : Profile p e k) (a : w.range.Inside e) (lo : e.G/2 ≤ e.H) :
+theorem Profile.cap (u : Profile p e k) (a : w.Inside e) (lo : e.G/2 ≤ e.H) :
     e.G ≤ val (w.cap k) := by
   have twice {d : ℕ} (hh : e.H ≤ val d) : e.G ≤ val (2*d) := by
     rw [val_scale];norm_num;linarith only [lo,hh]
@@ -741,12 +795,15 @@ theorem Profile.cap (u : Profile p e k) (a : w.range.Inside e) (lo : e.G/2 ≤ e
     next ht =>
       rw [if_neg ht] at hh
       split
-      · exact twice hh
       next hc =>
+        rw [if_pos hc] at hh
+        exact twice hh
+      next hc =>
+        rw [if_neg hc] at hh
         rw [val_min]
         exact le_min (by simpa only [if_neg ht] using (hv ⟨h,hc⟩).2) (twice hh)
 
-theorem Profile.paid (u : Profile p e k) (a : w.range.Inside e) (hn : 0 ≤ e.N) (hq : 0 ≤ e.Q)
+theorem Profile.paid (u : Profile p e k) (a : w.Inside e) (hn : 0 ≤ e.N) (hq : 0 ≤ e.Q)
     (lo : e.G/2 ≤ e.H) (hp : 0 < p.tax.C) (hg : e.G ≤ val g)
     (legal : p.roots w k l g v y = true) :
     val (numbers p w k l g v y).q*e.N ≤ e.Q := by
@@ -763,17 +820,17 @@ theorem Profile.paid (u : Profile p e k) (a : w.range.Inside e) (hn : 0 ≤ e.N)
     exact fun _ => ⟨lowDegree_pos _,lowDegreeN_bound g⟩
   next hw =>
     have hh := (u.front a (by omega)).2
-    rw [if_neg (by omega : k ≠ 10)] at hh
+    rw [if_neg (by omega : k ≠ 10),if_neg (by omega : k ≠ 11)] at hh
     by_cases he : k = 12
     · simp only [if_pos he]
       apply (u.properPaid he _ hg).bill hp hn hq a.left (pos hh) hh
-      exact fun _ => ⟨jetDegree_pos hx,jetDegreeN_bound g⟩
+      exact fun _ => ⟨jetAt_pos hx _,jetAt_bound g _⟩
     have hr : 13 ≤ k := by omega
     simp only [Tariff.roots,decide_eq_true_eq] at legal
     simp only [if_neg he]
     exact (u.large hr).bill hp hn hq a.left (pos hh) hh hg hx (legal.1 hr)
 
-theorem Profile.height (u : Profile p e k) (a : w.range.Inside e) :
+theorem Profile.height (u : Profile p e k) (a : w.Inside e) :
     e.H ≤ val (numbers p w k l g v y).cap := by
   by_cases ht : k=9
   · simp only [numbers,if_pos (show k≤11 by omega),if_pos ht];exact a.front
@@ -785,12 +842,14 @@ theorem Profile.height (u : Profile p e k) (a : w.range.Inside e) :
   rw [if_neg he] at hh
   unfold numbers
   dsimp only
-  split <;> simp only [if_neg ht,if_neg he] <;> exact hh
+  split
+  · simpa only [if_neg ht,if_neg he] using hh
+  next h => simpa only [if_neg (by omega : k ≠ 11)] using hh
 
-theorem Profile.count (u : Profile p e k) (a : w.range.Inside e) (hn : e.N ≤ 251)
+theorem Profile.count (u : Profile p e k) (a : w.Inside e) (hn : e.N ≤ 265)
     (hl : val l ≤ e.G) (hg : e.G ≤ val g) (hs : e.G/2 ≤ e.J)
     (legal : p.roots w k l g v y = true) : e.N ≤ val (numbers p w k l g v y).top := by
-  have ht : e.N ≤ val (251*unit) := by rw [val_whole];norm_num;exact hn
+  have ht : e.N ≤ val (265*unit) := by rw [val_whole];norm_num;exact hn
   by_cases hq : k = 14
   · have hh := (floor_half hl hs (u.back a (by omega))).2
     simp only [Tariff.roots,decide_eq_true_eq] at legal
@@ -812,7 +871,7 @@ set_option maxRecDepth 31000
 variable {b : QuotePanel} {e : Entry} {p : Tariff} {w : Span} {g h l v y r k : ℕ}
 variable {t : Part} {P : ℕ → Prop}
 
-theorem Profile.cost (u : Profile p e k) (a : w.range.Inside e) (hn : 0 ≤ e.N)
+theorem Profile.cost (u : Profile p e k) (a : w.Inside e) (hn : 0 ≤ e.N)
     (hl : val l ≤ e.G) (hg : e.G ≤ val g) (hs : e.G/2 ≤ e.H) :
     e.G/2 + val (numbers p w k l g v y).charge*e.N ≤ e.H := by
   have aux {q : ℕ} {x : ℚ} (h : val q ≤ x) (he : e.G/2 + x*e.N ≤ e.H) :
@@ -821,7 +880,7 @@ theorem Profile.cost (u : Profile p e k) (a : w.range.Inside e) (hn : 0 ≤ e.N)
   unfold numbers
   dsimp only
   split
-  next hw => exact aux (p.tax.low_bound g) (u.low hw _ hg)
+  next hw => exact aux (p.tax.low_bound k g) (u.low hw _ hg)
   next hw =>
     split
     next ha => exact aux (p.tax.high_bound g) (u.plane ha _ hg)
@@ -829,7 +888,7 @@ theorem Profile.cost (u : Profile p e k) (a : w.range.Inside e) (hn : 0 ≤ e.N)
     next ht =>
       obtain ⟨hp,hb⟩ := u.graph ht
       have hh := (u.front a (by omega)).2
-      rw [if_neg (by omega : k ≠ 10)] at hh
+      rw [if_neg (by omega : k ≠ 10),if_neg (by omega : k ≠ 11)] at hh
       have hx := ((val_pos (by decide : 0 < 15000000)).trans_le u.minDegree).trans_le hg
       exact aux (p.tax.graph_price g _ hp hx) (hb _ hg _ (floor_half hl hs hh).2)
     simpa using hs
@@ -838,7 +897,7 @@ theorem Observed.direct (h : Observed b e) (a : b.well = true)
     (u : Profile b.sheet.law e k) (ht : t.Holds b.sheet k P e)
     (legal : b.sheet.legal t k v y = true) : Evaluated b.sheet t k v y e := by
   let w := b.sheet.window t
-  have hw : w.range.Inside e := h.window ht
+  have hw : w.Inside e := h.window ht
   have hk := u.first
   have h₀ : ¬ k ≤ 3 := by omega
   have h₁ : ¬ k < 9 := by omega
@@ -1255,7 +1314,7 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 30000
 variable {a : Bounds} {p : Tariff} {e : Entry} {b : QuotePanel} {w : Span} {k i x v y : ℕ}
 
-theorem PricedAxis.possible (u : PricedAxis p a e) (hw : w.range.Inside e) :
+theorem PricedAxis.possible (u : PricedAxis p a e) (hw : w.Inside e) :
     a.possible w = true := by
   have h := u.kind
   unfold Bounds.family at h
@@ -1269,7 +1328,7 @@ theorem PricedAxis.possible (u : PricedAxis p a e) (hw : w.range.Inside e) :
   split
   next h₃ =>
     rw [if_pos h₃] at h
-    simp only [Entry.sG,Entry.sH,Entry.sJ,h,Family.strongG,Family.strongH,Family.strongJ,if_true] at G H J
+    simp only [Entry.sG,Entry.sH,Entry.sJ,h,Family.strongG,Family.strongH,Family.strongJ,if_true,reduceCtorEq,if_false] at G H J
     exact decide_eq_true ⟨val_le.mp (u.degree.trans G),val_le.mp (u.height.trans H),val_le.mp (u.other.trans J)⟩
   next h₃ =>
     rw [if_neg h₃] at h
@@ -1288,7 +1347,7 @@ theorem PricedAxis.possible (u : PricedAxis p a e) (hw : w.range.Inside e) :
       exact decide_eq_true ⟨val_le.mp (u.height.trans hw.front),back⟩
 
 theorem PricedAxis.jet (u : PricedAxis p a e) (hs : a.ready)
-    (hw : w.range.Inside e) (ha : 2 ≤ a.mode) :
+    (hw : w.Inside e) (ha : 2 ≤ a.mode) :
     e.g = e.G ∧ e.G ≤ val (if a.mode=2 then w.g else w.G) := by
   have hi := hs.2.2
   by_cases he : a.mode=2
@@ -1303,8 +1362,8 @@ theorem PricedAxis.jet (u : PricedAxis p a e) (hs : a.ready)
   exact ⟨by simp [Entry.g,h,Family.useG],hg.ge.trans hw.G⟩
 
 theorem PricedAxis.frontCap (u : PricedAxis p a e) (hs : a.ready)
-    (hw : w.range.Inside e) (ha : a.mode ≠ 0) :
-    e.h = e.H ∧ e.H ≤ val (if a.mode=2 then w.h else w.H) := by
+    (hw : w.Inside e) (ha : a.mode ≠ 0) :
+    e.h = e.H ∧ e.H ≤ val (if a.mode=2 then w.h else if a.mode=1 then w.J else w.H) := by
   have hi := hs.2.2
   by_cases he : a.mode=2
   · have h := u.kind.trans (show a.family=.weak by unfold Bounds.family;rw [he];rfl)
@@ -1318,7 +1377,10 @@ theorem PricedAxis.frontCap (u : PricedAxis p a e) (hs : a.ready)
   have hh : e.h=e.H ∧ e.sH=e.H := by
     rcases h with h|h <;> simp [Entry.h,Entry.sH,h,Family.strongH,Family.useH]
   rw [if_neg he]
-  exact ⟨hh.1,hh.2.ge.trans hw.H⟩
+  have hcap := hh.2.ge.trans hw.H
+  rw [u.kind] at hcap
+  rcases show a.mode=1 ∨ a.mode=3 by omega with ha'|ha' <;>
+    simpa [Bounds.family,ha'] using And.intro hh.1 hcap
 
 def QuotePanel.indexed (b : QuotePanel) :=
   b.scripts.all (fun s => decide (3 < s.kind → s.kind < 9 → s.first = firstTag s.kind))
@@ -1382,6 +1444,8 @@ theorem Item.assessed (u : Item b e) (o : Observed b e) (a : b.well = true)
   | axis hk hu route bound => exact o.axes a l i hk hu route bound
 end Iris71.Certificate.Corridor.Auction
 end
+end
+
 end UnitFarePoint7112
 
 section UnitRevisedSpot
@@ -1410,12 +1474,12 @@ structure Witness (b : QuotePanel) (r : Entry) : Prop where
     val b.sheet.law.tax.s * r.Q ≤ r.H ∧ Item b r ∧
     ∀ j ≤ b.sheet.n, r.t ≤ val (b.sheet.tick j) →
       let z := b.sheet.row j
-      r.sG ≤ val z.G ∧ r.sH ≤ val z.H ∧ r.sJ ≤ val z.H ∧ r.g ≤ val z.g ∧
+      r.sG ≤ val z.G ∧ r.sH ≤ val (if r.family = .front then z.J else z.H) ∧ r.sJ ≤ val z.J ∧ r.g ≤ val z.g ∧
       r.h ≤ val z.h ∧ r.H ≤ val z.C ∧ r.J ≤ val z.C
 
 theorem Witness.apply (ok : b.well = true) (hl : Auction.Licensed b.sheet.book)
     (ha : b.indexed = true) (hs : val 215000 ≤ r.t) (ht : r.t ≤ val b.stop)
-    (hn : 0 ≤ r.N) (hc : r.N ≤ 251) (hq : 0 ≤ r.Q) (hm : r.Q ≤ rat 200 b.sheet.law.hi)
+    (hn : 0 ≤ r.N) (hc : r.N ≤ 265) (hq : 0 ≤ r.Q) (hm : r.Q ≤ rat 200 b.sheet.law.hi)
     (hg : 0 ≤ r.G) (h₁ : r.G/2 ≤ r.H) (h₂ : r.G/2 ≤ r.J)
     (w : 0 < r.N → Witness b r) : b.Assessed r := by
   have hH : 0 ≤ r.H := ((div_nonneg hg (by norm_num : (0:ℚ) ≤ 2))).trans h₁
@@ -1431,7 +1495,7 @@ theorem Witness.apply (ok : b.well = true) (hl : Auction.Licensed b.sheet.book)
   · exact free z
   have a := w u
   rcases ht.eq_or_lt with h|h
-  · let z : Span := ⟨b.stop,b.stop,0,0,0,0,0⟩
+  · let z : Span := ⟨b.stop,b.stop,0,0,0,0,0,0⟩
     obtain ⟨_,_,hu,hc'⟩ := QuotePanel.setup ok
     have hv := a.plain.local (w:=z) (q:=0) hc' hn hq h.ge (fun _ => val_zero.le)
     rw [show z.r=b.stop-215000 from if_neg (not_le.mpr hu)] at hv
@@ -1453,7 +1517,7 @@ theorem second_half (A : Ideal R) (axis : Bool) (he : 0 < E) (hp : Parent A axis
 
 theorem Regular.spot (q : Regular N C i j g w Γ Δ cut)
     (s : Selection N G C E L f (lane k) i j)
-    (hn : 250220000000000000 = Γ.card) (hb : b.stop = i.stop)
+    (hn : 264940000000000000 = Γ.card) (hb : b.stop = i.stop)
     (hi : b.sheet.law.hi = i.hi) (ok : b.well = true) (hl : Auction.Licensed b.sheet.book)
     (ha : b.indexed = true) (hp : P ∈ sponsors N C i Δ cut)
     (hw : 0 < (postedRow N C i D Δ cut P).N → Witness b (postedRow N C i D Δ cut P)) :
@@ -1477,7 +1541,7 @@ theorem Regular.spot (q : Regular N C i j g w Γ Δ cut)
     degree.1 degree.2.1 degree.2.2 hw
   · rw [hb]; exact reg.stop P hp
   · refine (netSamples_le _ _).trans ?_
-    have hc : (fiber Δ (home N C i cut) P).card ≤ 250220000000000000 :=
+    have hc : (fiber Δ (home N C i cut) P).card ≤ 264940000000000000 :=
       (card_le_card (show fiber Δ (home N C i cut) P ⊆ Γ from
         fun z hz => q.sub (fiber_mem.mp hz).1)).trans_eq hn.symm
     have hc' := (Nat.cast_le (α:=ℚ)).mpr hc
@@ -1610,12 +1674,12 @@ def A : ℚ := 3120000/88024
 def B : ℚ := 276800/88024
 def V : ℚ := 92151602049024/682029720077824
 def gap : ℚ := 17/10000
-def v : ℚ := 2507/100000
+def v : ℚ := 25063/1000000
 def c : ℚ := 89/10*v
 def rev (p : Tariff) (E : ℚ) := rat 200 p.hi * 4*A*V*E^2/(gap*field)
 def forward (E : ℚ) := gap*scale/(4*B*V*field*E^2)
-def rect (a : ℚ) := 8900*11/1000000*a
-def off (a : ℚ) := c*(v+1/1000)*a
+def rect (a : ℚ) := 89/10*11/1158*a
+def off (a : ℚ) := c*(v+1/1158)*a
 def unitFee (a u : ℚ) := max (rect a/u) (c+off a/u)
 def tax (u n n' H : ℚ) := 35*n' + n + 710000000*gap*u*H
 def bill (a u n n' H : ℚ) := unitFee a u*field*n + tax u n n' H
@@ -1712,22 +1776,22 @@ structure Caps (a u n n' H : ℚ) : Prop where
 variable {a u n n' H N m j δ : ℚ}
 
 theorem Caps.live (h : Caps a u n n' H) : 0 < u := by linarith only [h.time]
-theorem Caps.loss (h : Caps a u n n' H) : 8900*H ≤ 710000000*gap*u*H := by
+theorem Caps.loss (h : Caps a u n n' H) : (51531/5)*H ≤ 710000000*gap*u*H := by
   apply mul_le_mul_of_nonneg_right _ h.height
   unfold gap
   linarith only [h.time]
 theorem Caps.main (h : Caps a u n n' H) : 0 ≤ unitFee a u*field*n :=
   mul_nonneg (mul_nonneg (c_pos.le.trans (baseFee _ _ h.pos h.live)) field_pos.le) h.degree.le
-theorem Caps.value (h : Caps a u n n' H) : 8900*H ≤ bill a u n n' H := by
+theorem Caps.value (h : Caps a u n n' H) : (51531/5)*H ≤ bill a u n n' H := by
   unfold bill tax
   linarith only [h.main,h.loss,h.reverse,h.degree]
-theorem Caps.seed (h : Caps a u n n' H) : field*3*n/1000+n' ≤ bill a u n n' H := by
-  have hf : 3/1000 ≤ unitFee a u := le_trans (by norm_num [c,v]) (baseFee _ _ h.pos h.live)
+theorem Caps.seed (h : Caps a u n n' H) : field*3*n/1158+n' ≤ bill a u n n' H := by
+  have hf : 3/1158 ≤ unitFee a u := le_trans (by norm_num [c,v]) (baseFee _ _ h.pos h.live)
   have hg := mul_le_mul_of_nonneg_right hf (mul_nonneg field_pos.le h.degree.le)
   unfold bill tax
   linarith only [hg,h.reverse,h.degree,h.loss,h.height]
 
-theorem Caps.small (h : Caps a u n n' H) (he : field*n ≤ n') : n ≤ 1000 := by
+theorem Caps.small (h : Caps a u n n' H) (he : field*n ≤ n') : n ≤ 1158 := by
   have hr := (mul_le_mul_of_nonneg_left he h.live.le).trans
     (h.cap.trans (mul_le_mul_of_nonneg_right h.low field_pos.le))
   have hx := mul_le_mul_of_nonneg_right h.time (mul_nonneg field_pos.le h.degree.le)
@@ -1735,8 +1799,8 @@ theorem Caps.small (h : Caps a u n n' H) (he : field*n ≤ n') : n ≤ 1000 := b
   linarith only [hr,hx]
 
 theorem Caps.rectangle (h : Caps a u n n' H) :
-    8900/1000*(11*n*n'/1000+1000*H) ≤ bill a u n n' H := by
-  have h₀ : 8900/1000*11*n'/1000 ≤ unitFee a u * field := by
+    89/10*(11*n*n'/1158+1158*H) ≤ bill a u n n' H := by
+  have h₀ : 89/10*11*n'/1158 ≤ unitFee a u * field := by
     apply le_trans _ (mul_le_mul_of_nonneg_right (le_max_left _ _) field_pos.le)
     rw [div_mul_eq_mul_div _ u field]
     apply (le_div_iff₀ h.live).mpr
@@ -1746,14 +1810,14 @@ theorem Caps.rectangle (h : Caps a u n n' H) :
   linarith only [mul_le_mul_of_nonneg_right h₀ h.degree.le,h.loss,h.reverse,h.height,h.degree]
 
 theorem Caps.relation_height (h : Caps a u n n' H) (ha : 1 ≤ m) (hj : 1 ≤ j)
-    (hn : Rect.Narrow 11 v 1000 n m j)
+    (hn : Rect.Narrow 11 v 1158 n m j)
     (hd : δ*n ≤ (m*j+m+j)*(m*n'+j*H)) :
-    j*δ ≤ (v+1/1000)*v*n*n' + v*(1000/11)*n' + (5/2)*v*(1000/11)^2*H := by
+    j*δ ≤ (v+1/1158)*v*n*n' + v*(1158/11)*n' + (5/2)*v*(1158/11)^2*H := by
   have hv := test.pos
   have h₀ : 0 ≤ m := by linarith only [ha]
   have h₁ : 0 ≤ j := by linarith only [hj]
-  have h₂ : m*j+m ≤ (v+1/1000)*n := by linarith only [hn.area,hn.horizontal]
-  have h₃ : j ≤ 1000/11 := by linarith only [hn.vertical]
+  have h₂ : m*j+m ≤ (v+1/1158)*n := by linarith only [hn.area,hn.horizontal]
+  have h₃ : j ≤ 1158/11 := by linarith only [hn.vertical]
   have h₄ : m*j+m+j ≤ (5/2)*v*n := by
     have hx := hn.horizontal
     have hu := hn.area
@@ -1769,15 +1833,15 @@ theorem Caps.relation_height (h : Caps a u n n' H) (ha : 1 ≤ m) (hj : 1 ≤ j)
     mul_le_mul_of_nonneg_right h₆ h.reverse,mul_le_mul_of_nonneg_right h₇ h.height]
 
 theorem Caps.relation (h : Caps a u n n' H) (ha : 1 ≤ m) (hj : 1 ≤ j)
-    (hn : Rect.Narrow 11 v 1000 n m j)
+    (hn : Rect.Narrow 11 v 1158 n m j)
     (hd : δ*n ≤ (m*j+m+j)*(m*n'+j*H)) :
     89/10*j*(field*m+δ)+j ≤ bill a u n n' H := by
   have h₀ := h.relation_height ha hj hn hd
   have h₁ := mul_le_mul_of_nonneg_left hn.area field_pos.le
-  have h₂ : off a/u*field ≥ c*(v+1/1000)*n' := by
+  have h₂ : off a/u*field ≥ c*(v+1/1158)*n' := by
     rw [ge_iff_le,div_mul_eq_mul_div]
     apply (le_div_iff₀ h.live).mpr
-    have hx : 0 ≤ c*(v+1/1000) := by norm_num [c,v]
+    have hx : 0 ≤ c*(v+1/1158) := by norm_num [c,v]
     unfold off
     linarith only [mul_le_mul_of_nonneg_left h.cap hx]
   have h₃ : j ≤ n := by
@@ -1847,16 +1911,16 @@ open scoped Polynomial.Bivariate
 variable (k : Type*) {E : Type*} [Field k] [Field E] [Algebra k E] [FiniteDimensional k E]
 structure Receipt (α β : E) (n' H N : ℚ) : Prop where
   generate : Algebra.adjoin k ({α,β} : Set E) = ⊤
-  small : finrank k E ≤ 1000 → N ≤ 8900*H
+  small : finrank k E ≤ 1158 → N ≤ (51531/5)*H
   value : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 → horizontal F = 0 →
-    0 < F.natDegree → F.natDegree ≤ 1000 → N ≤ 8900*H
-  span : let A := breadth 11 (finrank k E) 1000
-    support k α β A 1000 = ⊤ → N ≤ 8900/1000*(A*n'+1000*H)
+    0 < F.natDegree → F.natDegree ≤ 1158 → N ≤ (51531/5)*H
+  span : let A := breadth 11 (finrank k E) 1158
+    support k α β A 1158 = ⊤ → N ≤ 89/10*(A*n'+1158*H)
   seed : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 → F.natDegree = 0 →
     N ≤ field*horizontal F+n' ∨ n' = field*finrank k E
   relation : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 →
     0 < F.natDegree → 0 < horizontal F →
-    Narrow 11 v 1000 (finrank k E) (horizontal F) F.natDegree →
+    Narrow 11 v 1158 (finrank k E) (horizontal F) F.natDegree →
     finrank k (evalGrid k α β (horizontal F) F.natDegree).range =
       horizontal F*F.natDegree+horizontal F+F.natDegree →
     ∃ δ : ℚ, δ*finrank k E ≤
@@ -1866,10 +1930,10 @@ structure Receipt (α β : E) (n' H N : ℚ) : Prop where
 variable {k} {α β : E} {n' H N u a : ℚ}
 theorem Receipt.bound (h : Receipt k α β n' H N)
     (hc : Caps a u (finrank k E) n' H) : N ≤ bill a u (finrank k E) n' H := by
-  rcases test.alternative (by decide : (0:ℕ) < 1000) h.generate with h₀|⟨F,hp,hf,h₀⟩
+  rcases test.alternative (by decide : (0:ℕ) < 1158) h.generate with h₀|⟨F,hp,hf,h₀⟩
   · apply le_trans _ hc.rectangle
     have hh := h.span h₀
-    have hl : (breadth 11 (finrank k E) 1000 : ℚ) ≤ 11*finrank k E/1000 := by
+    have hl : (breadth 11 (finrank k E) 1158 : ℚ) ≤ 11*finrank k E/1158 := by
       unfold breadth
       push_cast
       exact Nat.floor_le (by positivity)
@@ -1884,7 +1948,7 @@ theorem Receipt.bound (h : Receipt k α β n' H N)
   rcases Nat.eq_zero_or_pos (horizontal F) with hz|ha
   · apply le_trans _ hc.value
     apply h.value F hp hf hz hj
-    have hh : (F.natDegree : ℚ) ≤ 1000 := by
+    have hh : (F.natDegree : ℚ) ≤ 1158 := by
       have hv := hn.vertical
       push_cast at hv
       linarith only [hv]
@@ -1984,37 +2048,24 @@ theorem consSurvey {k : ℕ} {l : List Bin} {i : Bin}
   rcases List.mem_cons.mp hj with rfl|h'
   · exact h
   exact ht j h'
-theorem atPanel16 : Surveyed panel16 := ⟨by decide +kernel,audited1,by decide +kernel⟩
-theorem atPanel17 : Surveyed panel17 := ⟨by decide +kernel,audited1,by decide +kernel⟩
-theorem atPanel18 : Surveyed panel18 := ⟨by decide +kernel,audited1,by decide +kernel⟩
 theorem atPanel19 : Surveyed panel19 := ⟨by decide +kernel,audited2,by decide +kernel⟩
 theorem atPanel20 : Surveyed panel20 := ⟨by decide +kernel,audited2,by decide +kernel⟩
 theorem atPanel21 : Surveyed panel21 := ⟨by decide +kernel,audited2,by decide +kernel⟩
 theorem atPanel22 : Surveyed panel22 := ⟨by decide +kernel,audited3,by decide +kernel⟩
 theorem atPanel23 : Surveyed panel23 := ⟨by decide +kernel,audited3,by decide +kernel⟩
 theorem atPanel24 : Surveyed panel24 := ⟨by decide +kernel,audited3,by decide +kernel⟩
-theorem atPanel42 : Surveyed panel42 := ⟨by decide +kernel,audited1,by decide +kernel⟩
-theorem atPanel43 : Surveyed panel43 := ⟨by decide +kernel,audited1,by decide +kernel⟩
-theorem atPanel44 : Surveyed panel44 := ⟨by decide +kernel,audited1,by decide +kernel⟩
 theorem atPanel45 : Surveyed panel45 := ⟨by decide +kernel,audited2,by decide +kernel⟩
 theorem atPanel46 : Surveyed panel46 := ⟨by decide +kernel,audited2,by decide +kernel⟩
 theorem atPanel47 : Surveyed panel47 := ⟨by decide +kernel,audited2,by decide +kernel⟩
 theorem atPanel48 : Surveyed panel48 := ⟨by decide +kernel,audited3,by decide +kernel⟩
 theorem atPanel49 : Surveyed panel49 := ⟨by decide +kernel,audited3,by decide +kernel⟩
 theorem atPanel50 : Surveyed panel50 := ⟨by decide +kernel,audited3,by decide +kernel⟩
-theorem atPanel67 : Surveyed panel67 := ⟨by decide +kernel,audited1,by decide +kernel⟩
-theorem atPanel68 : Surveyed panel68 := ⟨by decide +kernel,audited1,by decide +kernel⟩
-theorem atPanel69 : Surveyed panel69 := ⟨by decide +kernel,audited1,by decide +kernel⟩
-theorem atPanel70 : Surveyed panel70 := ⟨by decide +kernel,audited1,by decide +kernel⟩
 theorem atPanel71 : Surveyed panel71 := ⟨by decide +kernel,audited2,by decide +kernel⟩
 theorem atPanel72 : Surveyed panel72 := ⟨by decide +kernel,audited2,by decide +kernel⟩
 theorem atPanel73 : Surveyed panel73 := ⟨by decide +kernel,audited3,by decide +kernel⟩
 theorem atPanel74 : Surveyed panel74 := ⟨by decide +kernel,audited3,by decide +kernel⟩
 theorem atPanel75 : Surveyed panel75 := ⟨by decide +kernel,audited3,by decide +kernel⟩
 theorem atPanel76 : Surveyed panel76 := ⟨by decide +kernel,audited3,by decide +kernel⟩
-theorem atPanel93 : Surveyed panel93 := ⟨by decide +kernel,audited1,by decide +kernel⟩
-theorem atPanel94 : Surveyed panel94 := ⟨by decide +kernel,audited1,by decide +kernel⟩
-theorem atPanel95 : Surveyed panel95 := ⟨by decide +kernel,audited1,by decide +kernel⟩
 theorem atPanel96 : Surveyed panel96 := ⟨by decide +kernel,audited2,by decide +kernel⟩
 theorem atPanel97 : Surveyed panel97 := ⟨by decide +kernel,audited2,by decide +kernel⟩
 theorem atPanel98 : Surveyed panel98 := ⟨by decide +kernel,audited2,by decide +kernel⟩
@@ -2025,20 +2076,8 @@ theorem atPanel102 : Surveyed panel102 := ⟨by decide +kernel,audited4,by decid
 theorem survey0 : ∀ i ∈ Settlement.lane 0, Surveyed (venue 0 i) :=
   by simp [Settlement.lane]
 theorem survey1 : ∀ i ∈ Settlement.lane 1, Surveyed (venue 1 i) :=
-  consSurvey atPanel67 <|
-  consSurvey atPanel93 <|
-  consSurvey atPanel16 <|
-  consSurvey atPanel42 <|
-  consSurvey atPanel68 <|
-  consSurvey atPanel94 <|
-  consSurvey atPanel17 <|
-  consSurvey atPanel43 <|
-  consSurvey atPanel69 <|
-  consSurvey atPanel95 <|
-  consSurvey atPanel18 <|
-  consSurvey atPanel44 <|
-  consSurvey atPanel70 <|
-  (by simp)
+  by simp [Settlement.lane]
+
 theorem survey2 : ∀ i ∈ Settlement.lane 2, Surveyed (venue 2 i) :=
   consSurvey atPanel96 <|
   consSurvey atPanel19 <|

@@ -869,10 +869,11 @@ theorem rejectB (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
     (page : Basics b u₁ a w l e)
     (hs : Mixed b u₁ a w l e (Banner.width H) n r)
-    (hd : d≤1049) (he : e≤m)
+    (hd : d≤1004) (he : e≤m)
     (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
+  have hd : d≤1049 := hd.trans (by decide)
   rcases hs with hs | hs
   · obtain ⟨k,y,hu,hy,ho⟩ := hs
     obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope page.positive
@@ -1048,10 +1049,11 @@ theorem rejectD {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : C
     (hW : DoubleCut.spanIndex r₂ H = 2*r₂) (h₆ : u₁=6)
     (page : CardD b u₁ a w z₀ p₀ r₂ l e c)
     (hs : Mixed b u₁ a w l e u₁ n r)
-    (hd : d≤1049) (he : e≤m)
+    (hd : d≤1004) (he : e≤m)
     (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
+  have hd : d≤1049 := hd.trans (by decide)
   rcases hs with hs | hs
   · obtain ⟨k,y,hu,hy,ho⟩ := hs
     obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope page.positive
@@ -2593,10 +2595,11 @@ theorem rejectB (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
     (page : Basics b u₁ a w l e)
     (hs : Mixed b u₁ a w l e (Banner.width H) n r)
-    (hd : d≤1049) (he : e≤m)
+    (hd : d≤1004) (he : e≤m)
     (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
+  have hd : d≤1049 := hd.trans (by decide)
   rcases hs with hs | hs
   · obtain ⟨k,y,hu,hy,ho⟩ := hs
     obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope page.positive
@@ -3442,10 +3445,11 @@ theorem rejectB (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
     (page : Basics b u₁ a w l e)
     (hs : Mixed b u₁ a w l e (Banner.width H) n r)
-    (hd : d≤1049) (he : e≤m)
+    (hd : d≤1004) (he : e≤m)
     (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
+  have hd : d≤1049 := hd.trans (by decide)
   rcases hs with hs | hs
   · obtain ⟨k,y,hu,hy,ho⟩ := hs
     obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope page.positive

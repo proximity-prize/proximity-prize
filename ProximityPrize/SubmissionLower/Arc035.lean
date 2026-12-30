@@ -163,13 +163,13 @@ variable {ι : Type} {pin msg : ι → k}
 
 variable [CharP k 2130706433]
 
-theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178324 ≤ altitude d H)
-    (hf : F ≠ 0) (ha : altitude d F < m*178324) (hp : accepts pin msg m F)
+theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178315 ≤ altitude d H)
+    (hf : F ≠ 0) (ha : altitude d F < m*178315) (hp : accepts pin msg m F)
     (hb : F ∈ box k a w w) :
-    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178324 ∧ accepts pin msg n G := by
+    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178315 ∧ accepts pin msg n G := by
   suffices ∀ q,∀ F ∈ box k a w w,F.totalDegree < q → F ≠ 0 →
-      ∀ m,altitude d F < m*178324 → accepts pin msg m F →
-      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178324 ∧ accepts pin msg n G from
+      ∀ m,altitude d F < m*178315 → accepts pin msg m F →
+      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178315 ∧ accepts pin msg n G from
     this (F.totalDegree+1) F hb (Nat.lt_succ_self _) hf m ha hp
   intro q
   induction q with
@@ -234,7 +234,7 @@ def Fits (fam : Family) (d : ℕ) :=
   ∀ z ∈ fam.labels,(fam.g z).natDegree ≤ d
 
 theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
-    ∃ s : Finset I,s.card=178324 ∧
+    ∃ s : Finset I,s.card=178315 ∧
       ∀ i ∈ s,((fam.g z).map ρ).eval (grid ρ i) = word ρ fam i := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine ⟨s,hc,fun i hi => ?_⟩
@@ -242,8 +242,8 @@ theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
   rfl
 
 theorem tall_cost (h : Rich fam jets R H n) (g : Source ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178324 ≤ altitude d H)
-    (hd : d ≤ 132120) (ht : Fits fam d) :
+    (hh : (H.totalDegree+Raw.index H)*178315 ≤ altitude d H)
+    (hd : d ≤ 132075) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
       (275+H.totalDegree) (120+Raw.index H) := by
   obtain ⟨G,hb,hn,t,hg,ha⟩ := remove_tall h.toAtom hh g.seed.ne
@@ -341,8 +341,8 @@ theorem slope_cost (h : Rich fam jets R H n) (g : Nonempty (Concrete k fam jets)
     hs hc hμ he h₁ h₂ hh
 
 def Tight (d b u n a w m : ℕ) :=
-  d ≤ 132120 ∧ a+b ≤ 7652 ∧
-  m*178324+(132120-d)*a+36378096+(a+b+(w+u))*102332 < 2130706433 ∧
+  d ≤ 132075 ∧ a+b ≤ 7652 ∧
+  m*178315+(132120-d)*a+36388635+(a+b+(w+u))*102332 < 2130706433 ∧
   7718000000*mv b u (originRate b u) (a+b) (w+u) < 720*n
 instance : Decidable (Tight d b u n a w m) := by unfold Tight;infer_instance
 
@@ -352,7 +352,7 @@ theorem tight_section (h : Rich fam jets R H n)
     (hz : ∀ z ∈ fam.labels,eval (state ((fam.g z).map ρ)) H = 0 →
       eval (state ((fam.g z).map ρ)) (pderiv 3 H) ≠ 0 →
       eval (state ((fam.g z).map ρ)) F = 0)
-    (hh : altitude d F < m*178324)
+    (hh : altitude d F < m*178315)
     (hc : Tight d H.totalDegree (Raw.index H) n a w m) : False := by
   obtain ⟨hd,hdeg,hg,hnn⟩ := hc
   have hf : toE F ∈ flat.frame E a w := by
@@ -385,7 +385,7 @@ theorem tight_section (h : Rich fam jets R H n)
     · have hG : G ≠ 0 := by
         intro he
         exact hout (by rw [he,map_zero];exact zero_mem _)
-      have hh' : altitude 132120 F ≤ m*178324+(132120-d)*a := by
+      have hh' : altitude 132120 F ≤ m*178315+(132120-d)*a := by
         apply altitude_iff.mpr
         intro i hi
         have h₀ : i.degree ≤ a := (le_totalDegree hi).trans (full_box.mp hb).1
@@ -393,11 +393,11 @@ theorem tight_section (h : Rich fam jets R H n)
         have h₂ := Nat.mul_le_mul_left (132120-d) h₀
         rw [show 132120 = d + (132120-d) by omega,add_mul,←add_assoc,Nat.add_sub_cancel_left]
         exact Nat.add_le_add h₁ h₂
-      have hh'' : Sheet Fin.val (H.totalDegree+Raw.index H) 36378096 H := by
+      have hh'' : Sheet Fin.val (H.totalDegree+Raw.index H) 36388635 H := by
         constructor
         · intro i hi
           have h₀ := (le_totalDegree hi).trans (h.toAtom.degree hr)
-          have h₁ := (ceiling 132120 H i hi).trans (h.toAtom.short_height hr).le
+          have h₁ := (ceiling 132075 H i hi).trans (h.toAtom.short_height hr).le
           omega
         · intro i hi
           exact Nat.add_le_add (le_totalDegree hi) (le_weightedTotalDegree Fin.val hi)
@@ -460,11 +460,11 @@ structure GridCertificate (d b u n : ℕ) : Prop where
 
 theorem grid_reject (g : Source ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
-    (hd : d ≤ 132120) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178324 ≤ altitude d H
+    (hd : d ≤ 132075) (hf : Fits fam d) : False := by
+  by_cases he : (H.totalDegree+Raw.index H)*178315 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   have hs := Aster71.Bevel.slope_range H
-  rcases hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)
+  rcases hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (by omega)
     (Aster71.Bevel.topSlope H) hs.1 hs.2 with ⟨a,w,m,e,δ,hm,hg,hc⟩ | ⟨a,w,y,m,e,δ,hm,hg,hc⟩ | ⟨a,w,m,e,δ,hm,hg,hc⟩
   · exact hc.sound.not_ge (grid_cost h g hf hm hg).le
   · exact hc.sound.not_ge (Aster71.Contact.slope_cost h g.table hf hm hg).le

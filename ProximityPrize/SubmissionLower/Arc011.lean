@@ -195,7 +195,7 @@ theorem pair_deg :
     h.A.natDegree = h.pair.A.natDegree ∧ h.B.natDegree = h.pair.B.natDegree :=
   ⟨back_degree _ _ h.normalizer _,back_degree _ _ h.normalizer _⟩
 
-theorem fit (hx : x ≤ 37236) : Fit 132120 234452 h.num h.den := by
+theorem fit (hx : x ≤ 37236) : Fit 132102 234434 h.num h.den := by
   let g := b.lift ((baseMap φ).comp ι)
   apply g.fitL.combine g.fitR h.A h.B
   · change b.a + h.A.natDegree ≤ _
@@ -218,7 +218,7 @@ theorem physical (hc : ∀ a,d (ι a) = 0) (hu : d u = 1)
   have hq := h.unit hf hn
   have hz : h.den ≠ 0 := fun he => hq (by rw [he,eval_zero])
   have hh := (h.fit hx).den.resolve_left hz
-  exact ⟨h.center hu,ha,hb,hq,h.value hf hn,(h.fit hx).num,by omega⟩
+  exact ⟨h.center hu,ha,hb,hq,h.value hf hn,(h.fit hx).num.trans (by decide),by omega⟩
 
 end Reconstruction
 end Aster71

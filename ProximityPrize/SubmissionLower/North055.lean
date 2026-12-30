@@ -915,7 +915,7 @@ theorem Host.active_affine (q : Host c E P false z g s t Γ h I D sh cv)
   have hc {f : Family} {n k : ℕ} (h₀ : Classified f P) (hk : LowCase f n k) :
       z.N ≤ val n → val k*Dual.A*z.I ≤ Dual.B*z.R → Outcome c A₀ P z :=
     q.direct_low hd hv p hb (hx.trans (by decide)) hy hn h₀ hk
-  have hl : z.N ≤ val (251*unit) := by rw [val_whole];exact q.charged.limit
+  have hl : z.N ≤ val (265*unit) := by rw [val_whole];exact q.charged.limit
   have hr : val 0*Dual.A*z.I ≤ Dual.B*z.R := by
     rw [val_zero,zero_mul,zero_mul]
     exact mul_nonneg Dual.B_pos.le q.charged.R_nn
@@ -2497,8 +2497,11 @@ theorem Tight.cheap_static (th : Tight N t G C) (hf : Force N t G F) :
   norm_num
   omega
 structure Slim (F : R) : Prop where
-  x : wt (jetF slots) F ≤ 6
-  y : wt (idxF slots) F ≤ 1
+  x : wt (jetF slots) F ≤ 8
+  y : wt (idxF slots) F ≤ 2
+  second : 1 < wt (idxF slots) F → (wt (jetF slots) F ≤ 1 ∧
+    wt (seedF slots 0) F + 11 * wt (seedF slots 1) F ≤ 64) ∨
+    (wt (jetF slots) F ≤ 2 ∧ wt (seedF slots 0) F ≤ 20 ∧ wt (seedF slots 1) F = 0)
   a : wt (seedF slots 0) F ≤ 35000
   b : wt (seedF slots 1) F ≤ 30
   rate : 0 < wt (idxF slots) F → wt (jetF slots) F ≤ 3 ∨

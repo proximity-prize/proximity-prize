@@ -4,6 +4,7 @@ import ProximityPrize.SubmissionLower.Tarn7101
 import ProximityPrize.SubmissionLower.RevisedScreen
 import ProximityPrize.SubmissionLower.QuinticScene
 import ProximityPrize.SubmissionLower.RevisedSky083
+import ProximityPrize.SubmissionLower.RevisedSecondOrder
 import ProximityPrize.SubmissionLower.QuinticKinetics
 import ProximityPrize.SubmissionLower.RevisedCeiling
 import ProximityPrize.SubmissionLower.PriceAtlas7112
@@ -481,7 +482,7 @@ theorem Trial.aux [CharP E 2130706433] [Infinite E] (h : Trial B d R v P T j a)
     (by have := hq.budget;omega) hu
 theorem Trial.large [CharP E 2130706433] (h : Trial B d R v P T j a)
     (he : 33000*v*R.totalDegree < (affineHilbertPolynomial P).leadingCoeff)
-    (hg : Tariff B B.a B.b G s) (hx : G ∉ Ideal.span {R}) (hs : s ≤ 1771147224)
+    (hg : Tariff B B.a B.b G s) (hx : G ∉ Ideal.span {R}) (hs : s ≤ 1772662608)
     (ht : Still ((scalarMotion d R).differential d) P 330000 G) :
     Tangent ((scalarMotion d R).differential d) P := by
   have q := h.duty
@@ -498,7 +499,7 @@ theorem Trial.large [CharP E 2130706433] (h : Trial B d R v P T j a)
   refine (coeff_allowed hi q.dim_eq hx (lift_allowed hg.lifts)).trans_lt ?_
   have h₄ := q.grow h.dimension
   have h₅ := mul_lt_mul_of_pos_right he (by exact_mod_cast q.pos : (0:ℚ) < v)
-  have h₆ := mul_le_mul (by exact_mod_cast hs : (s:ℚ) ≤ 1771147224) q.area
+  have h₆ := mul_le_mul (by exact_mod_cast hs : (s:ℚ) ≤ 1772662608) q.area
     (mul_nonneg (by norm_num) (coeff_nonneg q.dim_eq.le)) (by norm_num)
   push_cast
   norm_num only [pow_one] at h₄
@@ -527,11 +528,11 @@ variable {φ : MvPolynomial (Fin 3) E →+* F}
 def width (f : Family) : Rate := ⟨2*f.gap⟩
 def precision : ℕ := 1100000
 def Window (f : Family) (a : ℕ) :=
-  (f.gap = 19079 ∧ a = 76133) ∨ (f.gap = 21042 ∧ a = 84024)
-theorem Window.allow (q : Window f a) : 75184 ≤ a := by rcases q with h|h <;> omega
+  (f.gap = 19048 ∧ a = 76142) ∨ (f.gap = 19107 ∧ a = 76446) ∨ (f.gap = 21051 ∧ a = 84060)
+theorem Window.allow (q : Window f a) : 75184 ≤ a := by rcases q with h|h|h <;> omega
 def ChartWindow (f : Family) (a : ℕ) :=
-  (f.gap = 19079 ∧ a = 76353) ∨ (f.gap = 21042 ∧ a = 84244)
-theorem ChartWindow.allow (q : ChartWindow f a) : 75184 ≤ a := by rcases q with h|h <;> omega
+  (f.gap = 19048 ∧ a = 76362) ∨ (f.gap = 19107 ∧ a = 76666) ∨ (f.gap = 21051 ∧ a = 84280)
+theorem ChartWindow.allow (q : ChartWindow f a) : 75184 ≤ a := by rcases q with h|h|h <;> omega
 theorem width_order (b : f.Basis) : b.d < (width f).x := by
   have := b.range
   have := f.low
@@ -539,14 +540,14 @@ theorem width_order (b : f.Basis) : b.d < (width f).x := by
   omega
 theorem ChartWindow.slack (q : ChartWindow f a) (b : f.Basis) :
     (width f).wt b.d + 330000 ≤ a*((width f).x-f.gap) := by
-  rcases q with ⟨h,rfl⟩|⟨h,rfl⟩ <;> simp only [Rate.wt,width,h] <;> omega
-theorem width_max (b : f.Basis) : (width f).wt b.d ≤ 1771147224 := by
-  have hx : (width f).x ≤ 42084 := by have := f.high; simp only [width];omega
+  rcases q with ⟨h,rfl⟩|⟨h,rfl⟩|⟨h,rfl⟩ <;> simp only [Rate.wt,width,h] <;> omega
+theorem width_max (b : f.Basis) : (width f).wt b.d ≤ 1772662608 := by
+  have hx : (width f).x ≤ 42102 := by have := f.high; simp only [width];omega
   have hh := Nat.mul_le_mul hx hx
   unfold Rate.wt
   omega
 theorem width_valid (b : f.Basis) : (width f).Valid b.d := by
-  have hx : (width f).x ≤ 42084 := by have := f.high; simp only [width];omega
+  have hx : (width f).x ≤ 42102 := by have := f.high; simp only [width];omega
   have hd := b.range.trans f.high
   exact ⟨hd,hx,by have := width_max b;omega⟩
 theorem width_length (f : Family) : 2*(width f).x + 1000000 ≤ precision := by
@@ -1155,9 +1156,10 @@ variable {κ₀ : K →+* k}
 variable [CharP E 2130706433]
 open Iris71 Iris71.Geo Iris71.Dual
 theorem Window.more (w : Window f a) : ChartWindow f (a+220) := by
-  rcases w with ⟨h,rfl⟩|⟨h,rfl⟩
+  rcases w with ⟨h,rfl⟩|⟨h,rfl⟩|⟨h,rfl⟩
   · exact Or.inl ⟨h,rfl⟩
-  exact Or.inr ⟨h,rfl⟩
+  · exact Or.inr (Or.inl ⟨h,rfl⟩)
+  exact Or.inr (Or.inr ⟨h,rfl⟩)
 theorem Window.apportion {U L : ℚ} (w : Window f a) (hu : 0 ≤ U)
     (hc : 10060*U ≤ 10000*L) :
     (↑(a+220:ℕ):ℚ)*((↑(a+220:ℕ):ℚ)+1)*U ≤ (a:ℚ)*(a+1)*L := by
@@ -2208,7 +2210,7 @@ theorem visible_proper (hp : Prime f) (hw : 0 < degreeOf 2 f)
     (hz : ∀ z ∈ Γ,aeval (jets g s z) f = 0)
     (ht : ∀ z ∈ Γ,aeval (jets g s z) Q = 0)
     (hv : ∀ z ∈ Γ,visible e (jets g s z)) :
-    (Γ.card:ℚ) ≤ 65834*500*(16*staticFee slots (fromJet f)^3/V^2) := by
+    (Γ.card:ℚ) ≤ 65866*500*(16*staticFee slots (fromJet f)^3/V^2) := by
   have hi := Ideal.isPrime_span_singleton_of_prime hp
   have hn := surf_dim hp
   have hu : Q ∉ Ideal.span {f} := fun he => hq (Ideal.mem_span_singleton.mp he)
@@ -2218,7 +2220,7 @@ theorem visible_proper (hp : Prime f) (hw : 0 < degreeOf 2 f)
   have hl : ProperList [M] := by simpa [ProperList] using hgood
   have hw' := depth_live hw
   have he' : depth f ≤ extent f := le_max_right ..
-  have hc' : ∀ I ∈ L, mass (jets g s) Γ 1 I ≤ 65834 * mixed I [M] := by
+  have hc' : ∀ I ∈ L, mass (jets g s) Γ 1 I ≤ 65866 * mixed I [M] := by
     intro I h
     obtain ⟨hi',hj,hq',hd'⟩ := hL.has I h
     apply visible_curve hw' he' he hc hi' hd' _ hg hh hs hv
@@ -2262,8 +2264,8 @@ theorem size_floor (hw : 0 < degreeOf 2 f) : (1:ℚ) ≤ f.totalDegree := by
   exact_mod_cast (show 1 ≤ f.totalDegree from hw.trans_le (degreeOf_le_totalDegree ..))
 theorem trim_nums {b x u v : ℚ} (ha : 75184 ≤ a) (hb : 1 ≤ b)
     (he : Link.c θ*b ≤ x)
-    (h : (u ≤ 65834/4*(16*x^3/V^2) + b^2 ∧ v ≤ a*(a+1:ℚ)*(4*x^3/V^2)) ∨
-       (u ≤ 548615*b^2 ∧ v ≤ 65834*500*(16*x^3/V^2))) :
+    (h : (u ≤ 65866/4*(16*x^3/V^2) + b^2 ∧ v ≤ a*(a+1:ℚ)*(4*x^3/V^2)) ∨
+       (u ≤ 548792*b^2 ∧ v ≤ 65866*500*(16*x^3/V^2))) :
     u + v ≤ trimRate a*x^3 := by
   have hh := pow_le_pow_left₀ (mul_nonneg (Link.c_pos Dual.slope).le
     (zero_le_one.trans hb)) he 3
@@ -2275,9 +2277,9 @@ theorem trim_nums {b x u v : ℚ} (ha : 75184 ≤ a) (hb : 1 ≤ b)
   norm_num [trimRate,Link.c,θ,V] at hh h ⊢
   rcases h with h | h <;> linarith only [h.1,h.2,hh,hx,sq_nonneg b,hr]
 theorem proper_num {x : ℚ} (ha : 75184 ≤ a) (hx : 0 ≤ x) :
-    65834*500*(16*x^3/V^2) ≤ a*(a+1:ℚ)*(4*x^3/V^2) := by
+    65866*500*(16*x^3/V^2) ≤ a*(a+1:ℚ)*(4*x^3/V^2) := by
   have hy : (75184:ℚ) ≤ a := by exact_mod_cast ha
-  have hz : (65834*2000:ℚ) ≤ a*(a+1:ℚ) := by nlinarith
+  have hz : (65866*2000:ℚ) ≤ a*(a+1:ℚ) := by nlinarith
   have hh := mul_le_mul_of_nonneg_right hz (show 0 ≤ 4*x^3/V^2 by positivity)
   exact le_trans (le_of_eq (by ring)) hh
 theorem regular_price (hD : D.g = g) (hs : Γ ⊆ D.labels) (hw : Dew71.Window D a)
@@ -2341,7 +2343,7 @@ theorem raw_price (hD : D.g = g) (hs : Γ ⊆ D.labels) (hw : Dew71.Window D a)
   have hl₁ := regular_price hD (hW.trans hs) hw hf hp hv he hg hh
     (fun z h => hz z (hW h)) (fun z h => (mem_filter.mp h).2)
   have hm := hl₀.trans (add_le_add_left
-    (mul_le_mul_of_nonneg_left (large_stage hv) (show (0:ℚ) ≤ 65834/4 by norm_num)) _)
+    (mul_le_mul_of_nonneg_left (large_stage hv) (show (0:ℚ) ≤ 65866/4 by norm_num)) _)
   refine le_trans (le_of_eq ?_) (trim_nums hw.allow (size_floor hv) (static_width_bound f)
     (Or.inl ⟨hm,hl₁⟩))
   exact_mod_cast (card_filter_add_card_filter_not test).symm
@@ -2373,7 +2375,7 @@ local notation "x₀" => (2:BaseField)⁻¹
 theorem plane_price (hg : Agreement g s t h) (hh : Span72 h) (hs : Γ ⊆ t)
     (he : e ≠ 0) (hw : degreeOf 2 e = 0) (hd : e.totalDegree < p7000)
     (hz : ∀ z ∈ Γ,aeval (jets g s z) e = 0) :
-    (Γ.card:ℚ) ≤ 548615*(e.totalDegree:ℚ)^2 := by
+    (Γ.card:ℚ) ≤ 548792*(e.totalDegree:ℚ)^2 := by
   have hn : fromJet e ≠ 0 := (map_ne_zero_iff _ (rename_injective _ jet_inj)).mpr he
   have hw' : degreeOf 2 (fromJet e) = 0 := by
     change degreeOf (xSlot slots 2) (rename (xSlot slots) e) = 0
@@ -2402,7 +2404,7 @@ theorem partial_terminal (he : e ≠ 0) (hd : e.totalDegree < p7000) :
 theorem missing_price (hg : Agreement g s t h) (hh : Span72 h) (hs : Γ ⊆ t)
     (he : e ≠ 0) (hd : e.totalDegree < p7000)
     (hz : ∀ z ∈ Γ,¬ visible e (jets g s z)) :
-    (Γ.card:ℚ) ≤ 548615*(e.totalDegree:ℚ)^2 := by
+    (Γ.card:ℚ) ≤ 548792*(e.totalDegree:ℚ)^2 := by
   obtain ⟨i,hi,hj,hk⟩ := partial_terminal he hd
   refine (plane_price hg hh hs hi hj (hk.trans_lt hd) ?_).trans ?_
   · intro z h
@@ -2468,7 +2470,7 @@ theorem descent_price (hg : Agreement g s t h) (hh : Span72 h) (hs : Γ ⊆ t)
   have hn : e ≠ 0 := fun h => hq (h ▸ dvd_zero _)
   have hl₀ := missing_price hg hh (hU.trans hs) hn
     (hd.trans_lt (static_limit (hf.le.trans (by norm_num)))) (fun _ h => (mem_filter.mp h).2)
-  have hl₀' : (U.card:ℚ) ≤ 548615*(f.totalDegree:ℚ)^2 := hl₀.trans (by gcongr)
+  have hl₀' : (U.card:ℚ) ≤ 548792*(f.totalDegree:ℚ)^2 := hl₀.trans (by gcongr)
   have hl₁ := visible_proper hp hv he hc hq (hd.trans ((short_limits hf).1.trans (by decide)))
     (Or.inr rfl) hg hh.high (hW.trans hs) (fun z h => by rw [←partials_eval];exact hz z (hW h))
     (fun z h => extract_zero l he (hz z (hW h))) (fun z h => not_not.mp (mem_filter.mp h).2)
@@ -2574,31 +2576,31 @@ local notation "ρ₀" => algebraMap K L
 local notation "bX" => algebraMap (Polynomial L) BaseField
 local notation "x₀" => (2:BaseField)⁻¹
 open Iris71.Certificate.Data
-theorem static_choice (p : Agreement g s t h) (ht : 250220000000000000 = t.card)
-    (hw : (h ≤ 1589 ∧ a = 76133) ∨ (h ≤ 5516 ∧ a = 84024)) :
+theorem static_choice (p : Agreement g s t h) (ht : 264940000000000000 = t.card)
+    (hw : (h ≤ 1475 ∧ a = 76142) ∨ (h ≤ 1626 ∧ a = 76446) ∨ (h ≤ 5516 ∧ a = 84060)) :
     ∃ D : Dew71.Family, D.g = g ∧ D.labels = t ∧ Dew71.Window D a := by
   obtain ⟨r,B,U,F,b,q,hm,hd⟩ := p
-  let m := if a = 76133 then 19079 else 21042
-  have hl : 19079 ≤ m := by unfold m;split <;> decide
-  have hu : m ≤ 21042 := by unfold m;split <;> decide
-  have hf : ∀ {z}, z ∈ t → (g z).natDegree ≤ 94503+2*m := by
+  let m := if a = 76142 then 19048 else if a = 76446 then 19107 else 21051
+  have hl : 19048 ≤ m := by unfold m;split_ifs <;> decide
+  have hu : m ≤ 21051 := by unfold m;split_ifs <;> decide
+  have hf : ∀ {z}, z ∈ t → (g z).natDegree ≤ 94485+2*m := by
     intro z hz
     refine (q.degree z hz).trans ?_
     unfold m
-    split <;> omega
+    split_ifs <;> omega
   have htight : ∀ {z}, z ∈ t → (g z).natDegree ≤ 136587 := by
     intro z hz
     exact (q.degree z hz).trans (by omega)
-  refine ⟨⟨r,g,t,ht,hm,m,by omega,hu,hf,q.inj,htight⟩,rfl,rfl,?_⟩
-  change (m = 19079 ∧ a = 76133) ∨ (m = 21042 ∧ a = 84024)
+  refine ⟨⟨r,g,t,ht,hm,m,hl,hu,hf,q.inj,htight⟩,rfl,rfl,?_⟩
+  change (m = 19048 ∧ a = 76142) ∨ (m = 19107 ∧ a = 76446) ∨ (m = 21051 ∧ a = 84060)
   unfold m
-  split <;> omega
+  split_ifs <;> omega
 
-theorem static_tuned (p : Agreement g s t h) (ht : 250220000000000000 = t.card) (hh : Span72 h)
+theorem static_tuned (p : Agreement g s t h) (ht : 264940000000000000 = t.card) (hh : Span72 h)
     {F : R} (hp : Prime F) (hf : Fixed F) (hc : staticFee slots F < 11) (hs : Γ ⊆ t)
     (hz : ∀ z ∈ Γ,aeval (point g s z) F = 0) :
-    (Γ.card:ℚ) ≤ trimRate 84024 * staticFee slots F^3 := by
-  obtain ⟨D,hD,rfl,hw⟩ := static_choice (a:=84024) p ht (.inr ⟨hh.high,rfl⟩)
+    (Γ.card:ℚ) ≤ trimRate 84060 * staticFee slots F^3 := by
+  obtain ⟨D,hD,rfl,hw⟩ := static_choice (a:=84060) p ht (.inr (.inr ⟨hh.high,rfl⟩))
   obtain ⟨f,rfl⟩ := hf.of_jet
   exact static_jet hD hs hw hc hp p hh hz
 end Iris71.Geo.Ruling.Tuned
@@ -2628,9 +2630,9 @@ local notation "whole" => AlgHom.id Ω R
 open Ruling.Tuned
 variable {h : ℕ}
 
-theorem fixed_rate (x y : ℚ) (hx : 0 ≤ x) (hl : x < 93/10) (hy : 95/100 ≤ y) :
-    trimRate 84024 * x^3 ≤ y * (1/20 * (444/100*x)) * Settlement.scale := by
-  have h : 0 ≤ trimRate 84024 := by norm_num [trimRate,Dual.V]
+theorem fixed_rate (x y : ℚ) (hx : 0 ≤ x) (hl : x < 110/10) (hy : 95/100 ≤ y) :
+    trimRate 84060 * x^3 ≤ y * (1/20 * (444/100*x)) * Settlement.scale := by
+  have h : 0 ≤ trimRate 84060 := by norm_num [trimRate,Dual.V]
   have h₁ := mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hx hl.le 2) hx) h
   have h₂ := mul_le_mul_of_nonneg_right hy hx
@@ -2641,7 +2643,7 @@ theorem fixed_budget (hs : Iris71.Geo.DivisorBox.Roots A₀ φ) (he : ∀ P ∈ 
     (th : Bounded N (z*unitC C) G C) (hl : 0 < E) (hu : E ≤ 20)
     (sel : Assignment N C z g w Γ cut) (hs₀ : Δ ⊆ Γ) (hm : ∀ v ∈ Δ, cut v ∈ A₀)
     (hf : ∀ P ∈ A₀, Fixed (φ P)) (u : Agreement g w Γ h) (hh : Span72 h)
-    (hn : 250220000000000000 = Γ.card) (y : ℚ) (hy : 95/100 ≤ y) :
+    (hn : 264940000000000000 = Γ.card) (y : ℚ) (hy : 95/100 ≤ y) :
     (Δ.card:ℚ)/Settlement.scale ≤ y * ∑ P ∈ A₀, divWeight E P := by
   have hx := stationary_sum hs he th
   rw [hs.total] at hx
@@ -2662,7 +2664,7 @@ theorem fixed_budget (hs : Iris71.Geo.DivisorBox.Roots A₀ φ) (he : ∀ P ∈ 
     obtain ⟨h,he⟩ := fiber_mem.mp hv
     rw [←he] at hF
     exact sel.onMark v (hs₀ h) hF
-  have hfit := static_tuned u hn hh (hs.prime P hP) (hf P hP) (hsmall.trans (by norm_num))
+  have hfit := static_tuned u hn hh (hs.prime P hP) (hf P hP) (hsmall.trans_eq (by norm_num))
     (Γ:=fiber Δ cut P) ((filter_subset _ Δ).trans hs₀) (fun v hv => hon v hv _ hin)
   refine (hfit.trans (fixed_rate _ y hz hsmall hy)).trans ?_
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
@@ -2674,7 +2676,7 @@ def loadFour (Γ : Finset K) (cut : K → Ideal R) (E : ℚ) :=
 
 theorem divisor_total (ss : WindowSurvey N G C E rows) (b : Bounded N (z*unitC C) G C)
     (sel : Assignment N C z g w Γ cut) (u : Agreement g w Γ h) (hh : Span72 h)
-    (hn : 250220000000000000 = Γ.card) (hu : E ≤ 20)
+    (hn : 264940000000000000 = Γ.card) (hu : E ≤ 20)
     (d : Settlement.Frame) (hp : 95/100 ≤ d.pay) (loss : ℚ)
     (hl : d.trim ≤ loss) (hw : TagShadow N C z (304/100) → ceilingFee d ≤ loss) :
     ((divisors Γ cut).card:ℚ)/Settlement.scale ≤ d.pay*loadFour Γ cut E + loss := by
@@ -2956,7 +2958,7 @@ theorem child_adjustments (s : Selection N G C E L f (Settlement.lane k) i j)
 theorem sum_charged (s : Selection N G C E L f (Settlement.lane k) i j)
     (h : Limits M k a) (hm : E ≤ 20) :
     (∑ P ∈ sponsors N C i Δ cut, chargedAt N C i E Δ cut P) ≤
-      lineBill (kids Δ cut) (fun A => closeTime i N C (seating N C i A)) + 945/1000*Settlement.scale := by
+      lineBill (kids Δ cut) (fun A => closeTime i N C (seating N C i A)) + 940/1000*Settlement.scale := by
   have seats : ∀ A ∈ kids Δ cut, seating N C i A ∈ sponsors N C i Δ cut := by
     intro A ha
     obtain ⟨z,hz,rfl⟩ := mem_image.mp (mem_filter.mp ha).1
@@ -2971,7 +2973,7 @@ theorem net_total (s : Selection N G C E L f (Settlement.lane k) i j)
     (h : Limits M k a) (hm : E ≤ 20) (pick : Ideal R → Family) :
     (Δ.card : ℚ) ≤
       (∑ P ∈ sponsors N C i Δ cut, (registerRow N C i E Δ cut pick P).N)*Settlement.scale +
-      (lineBill (kids Δ cut) (fun A => closeTime i N C (seating N C i A)) + 945/1000*Settlement.scale) := by
+      (lineBill (kids Δ cut) (fun A => closeTime i N C (seating N C i A)) + 940/1000*Settlement.scale) := by
   apply le_trans _ (add_le_add le_rfl (q.sum_charged s h hm))
   rw [← q.count_bags,Finset.sum_mul,←sum_add_distrib]
   exact sum_le_sum fun P hp => netSamples_paid _ (q.charge_nn s.survey.scale.large P hp)

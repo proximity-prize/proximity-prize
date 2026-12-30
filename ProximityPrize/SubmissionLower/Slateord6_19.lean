@@ -49,7 +49,7 @@ def supplement (m e v j : ℕ) := m + v*(j-9)-e*j
 
 theorem excess_count {L : ℕ} (hs : (∑ i ∈ J, μ i)+δ=L+γ)
     (hr : (∑ i ∈ J,(min (μ i) 9-3))+4*d ≤ L)
-    (hc : J.card=178324) (hd : d+γ=178324) (h₀ : 131071≤d) :
+    (hc : J.card=178315) (hd : d+γ=178315) (h₀ : 131071≤d) :
     36449 ≤ (∑ i∈J,(μ i-9))+δ := by
   have hsum : (∑ i∈J,μ i) ≤ (∑ i∈J,(μ i-9))+(∑ i∈J,(min (μ i) 9-3))+∑ _i∈J,(3:ℕ) := by
     rw [←sum_add_distrib,←sum_add_distrib]
@@ -169,11 +169,11 @@ variable {ι : Type} {pin msg : ι → k}
 variable {μ : ι → ℕ}
 
 def Balance [Fintype ι] (L : ℕ) (μ : ι → ℕ) :=
-  ∀ M, M*178324 ≤ (∑ i, (M-μ i)) + L
+  ∀ M, M*178315 ≤ (∑ i, (M-μ i)) + L
 
 theorem unmarked [CharP k 2130706433] [Fintype ι] (hi : Function.Injective pin)
     {P : Polynomial k} (hp : P.natDegree ≤ d) {J : Finset ι}
-    (hs : ∀ i ∈ J, P.eval (pin i) = msg i) (hc : J.card=178324)
+    (hs : ∀ i ∈ J, P.eval (pin i) = msg i) (hc : J.card=178315)
     (hμ : ∀ i, Precision (pin i) (msg i) H (μ i))
     (hn : eval (state P) H ≠ 0) : Balance (altitude d H) μ := by
   have hr := (roots_bound (J:=J) (μ:=μ) hi hn
@@ -236,7 +236,7 @@ def enhanced (χ b M L₁ g h : ℕ) :=
 
 def spill (χ b M g : ℕ) :=
   let u := if χ≤31 then 6 else 7
-  max (if u=6 ∧ b≤11 then (if M=7 then 1310710 else if M=8 then 1441781 else if M=9 then 1572852 else 0) else 0) (max (if χ%2=1 then M*178324 else 0)
+  max (if u=6 ∧ b≤11 then (if M=7 then 1310710 else if M=8 then 1441781 else if M=9 then 1572852 else 0) else 0) (max (if χ%2=1 then M*178315 else 0)
     (max (if u≤g+1 ∧ b<M+g then 262144+(b+g-u)*131071 else 0)
       (if u=6 ∧ 4≤g ∧ b≤13 ∧ b≤M+3 then 262144+(b-1)*131071 else 0)))
 
@@ -388,8 +388,10 @@ theorem archive_sliding (hh : Raw.Atom R H) (hD : 0<D.natDegree)
     (hM : Sliding χ ξ H.totalDegree (Raw.index H) a w z q₀ L₀ t₀ r₀ L₁ m e δ (altitude (131071+D.natDegree) H) D.natDegree)
     (bal : Savings χ H.totalDegree (Raw.index H) (altitude (131071+D.natDegree) H)
       D.natDegree L₁ (L₀-L₁) (a-H.totalDegree+(w-Raw.index H)) μ)
-    (hn : altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n)
-    (hg : debitC l a w z q₀ L₀ t₀ r₀ L₁ H.totalDegree (Raw.index H) n D.natDegree δ c <
+    (hn : altitude (131071+D.natDegree) H ≤ n ∧
+      altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n+96*131071)
+    (hg : debitC l a w z q₀ L₀ t₀ r₀ L₁ H.totalDegree (Raw.index H) n D.natDegree δ c +
+      (l+1)*Banner.sliverAmt a H.totalDegree w (Raw.index H) n (altitude (131071+D.natDegree) H) <
       creditC l a w z q₀ L₀ t₀ r₀ L₁ H.totalDegree (Raw.index H) n (altitude (131071+D.natDegree) H) D.natDegree) :
     (l+1)*c+(l+1)*volume (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁)
       (131071+D.natDegree) (n+D.natDegree*a-altitude (131071+D.natDegree) H) <
@@ -406,7 +408,8 @@ theorem archive_sliding (hh : Raw.Atom R H) (hD : 0<D.natDegree)
   have h₅ := reserve_sliding hM bal ht hh hf hc (131071+h) (n+h*a)
   have h₆ := store_rank hh hD hM.size hM.width hM.cap hM.joint hM.sloped ht hp pin msg (fun i => payAt m e ξ (μ i))
     (131071+h) (n+h*a)
-  exact Aster71.Banner.paid (l+1) a n L h δ c _ _ _ _ _ _ (count a w z q₀ L₀) (count (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))
+  exact Aster71.Banner.paidSliver (l+1) a n L h δ c (Banner.sliverAmt a b w u n L) _ _ _ _ _ _
+    (count a w z q₀ L₀) (count (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))
     (degree a w z q₀ L₀) (degree (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)) (depth a w z q₀ L₀) (depth (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))
     (poles a w z q₀ L₀) (poles (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)) h₁ h₂ h₃ h₄ h₅ h₆ hg
 
@@ -454,8 +457,9 @@ structure Flexible (χ ξ b u L h l a w z q₀ L₀ t₀ r₀ L₁ m e δ c : �
   labels : a≤l
   root : a≤L₀
   rest : a-b≤L₀-L₁
-  whole : L+131071*(a-b)≤limitAt (131071+h) L m e
-  extra : debitC l a w z q₀ L₀ t₀ r₀ L₁ b u (limitAt (131071+h) L m e) h δ c <
+  whole : L≤limitAt (131071+h) L m e ∧ L+131071*(a-b)≤limitAt (131071+h) L m e+96*131071
+  extra : debitC l a w z q₀ L₀ t₀ r₀ L₁ b u (limitAt (131071+h) L m e) h δ c +
+    (l+1)*Banner.sliverAmt a b w u (limitAt (131071+h) L m e) L <
     creditC l a w z q₀ L₀ t₀ r₀ L₁ b u (limitAt (131071+h) L m e) L h
 
 variable [Fintype ι] [CharP k 2130706433]
@@ -1465,8 +1469,10 @@ theorem archive_vault (hh : Raw.Atom R H) (hD : 0<D.natDegree)
     (hf : ∀ i,Precision (pin i) (msg i) H (μ i)) (hc : Fintype.card ι=262144)
     (hM : VaultSlide χ ξ H.totalDegree (Raw.index H) a w z q₀ L₀ t₀ r₀ L₁ m e δ (altitude (131071+D.natDegree) H) D.natDegree)
     (bal : χ.paid μ)
-    (hn : altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n)
-    (hg : debitC l a w z q₀ L₀ t₀ r₀ L₁ H.totalDegree (Raw.index H) n D.natDegree δ c <
+    (hn : altitude (131071+D.natDegree) H ≤ n ∧
+      altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n+96*131071)
+    (hg : debitC l a w z q₀ L₀ t₀ r₀ L₁ H.totalDegree (Raw.index H) n D.natDegree δ c +
+      (l+1)*Banner.sliverAmt a H.totalDegree w (Raw.index H) n (altitude (131071+D.natDegree) H) <
       creditC l a w z q₀ L₀ t₀ r₀ L₁ H.totalDegree (Raw.index H) n (altitude (131071+D.natDegree) H) D.natDegree) :
     (l+1)*c+(l+1)*volume (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁)
       (131071+D.natDegree) (n+D.natDegree*a-altitude (131071+D.natDegree) H) <
@@ -1483,7 +1489,8 @@ theorem archive_vault (hh : Raw.Atom R H) (hD : 0<D.natDegree)
   have h₅ := reserve_vault hM bal ht hh hf hc (131071+h) (n+h*a)
   have h₆ := store_rank hh hD hM.size hM.width hM.cap hM.joint hM.sloped ht hp pin msg (fun i => payAt m e ξ (μ i))
     (131071+h) (n+h*a)
-  exact Aster71.Banner.paid (l+1) a n L h δ c _ _ _ _ _ _ (count a w z q₀ L₀) (count (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))
+  exact Aster71.Banner.paidSliver (l+1) a n L h δ c (Banner.sliverAmt a b w u n L) _ _ _ _ _ _
+    (count a w z q₀ L₀) (count (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))
     (degree a w z q₀ L₀) (degree (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)) (depth a w z q₀ L₀) (depth (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))
     (poles a w z q₀ L₀) (poles (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)) h₁ h₂ h₃ h₄ h₅ h₆ hg
 
@@ -1531,8 +1538,9 @@ structure VaultPlan (χ : Vault) (ξ b u L h l a w z q₀ L₀ t₀ r₀ L₁ m 
   labels : a≤l
   root : a≤L₀
   rest : a-b≤L₀-L₁
-  whole : L+131071*(a-b)≤limitAt (131071+h) L m e
-  extra : debitC l a w z q₀ L₀ t₀ r₀ L₁ b u (limitAt (131071+h) L m e) h δ c <
+  whole : L≤limitAt (131071+h) L m e ∧ L+131071*(a-b)≤limitAt (131071+h) L m e+96*131071
+  extra : debitC l a w z q₀ L₀ t₀ r₀ L₁ b u (limitAt (131071+h) L m e) h δ c +
+    (l+1)*Banner.sliverAmt a b w u (limitAt (131071+h) L m e) L <
     creditC l a w z q₀ L₀ t₀ r₀ L₁ b u (limitAt (131071+h) L m e) L h
 
 variable [Fintype ι] [CharP k 2130706433]
@@ -2549,7 +2557,7 @@ variable {L δ i' h' k' z cashX cashY cashZ : ℕ}
 /- Couple the two dimension estimates before interpolating on the height interval. -/
 def Cross (b u a w l m e c z cashX cashY cashZ L h : ℕ) :=
   let n := limitAt (131071+h) L m e
-  z*debit l a w b u n h 0 c + (l+1)*(cashX+cashY*L) <
+  z*(debit l a w b u n h 0 c + (l+1)*Banner.sliverAmt a b w u n L) + (l+1)*(cashX+cashY*L) <
     z*credit l a w b u n L h + (l+1)*cashZ
 
 theorem Cross.linear (hp : 0<p+q)
@@ -2566,15 +2574,16 @@ theorem Cross.linear (hp : 0<p+q)
   have hs := (((((ht.right (sizeBox a w)).add (hj.right (sizeBox (a-b) (w-u)))).add
     (OnLine.fixed p q (131071*degBox (a-b) (w-u)))).add
     (hh.right (derBox (a-b) (w-u)))).scale (l+1)).add (hh.right (poleBox (a-b) (w-u)))
-  have hD := (hr.scale z).add (((OnLine.fixed p q cashX).add (hj.scale cashY)).scale (l+1))
+  have hD := ((hr.below.add (belowLine_sliver a b w u l hj ht)).scale z).add
+    (((OnLine.fixed p q cashX).add (hj.scale cashY)).scale (l+1)).below
   have hC := (hs.scale z).add (OnLine.fixed p q ((l+1)*cashZ))
-  exact hD.below.strict hC hp h₀ h₁
+  exact hD.strict hC hp h₀ h₁
 
 theorem Cross.trapezoid (hs : allowed 131071 j m e)
-    (hi : i=131071*b ∨ 132120*b≤ i) (hj : max i (132120*b)≤j)
-    (h₀ : Cross b u a w l m e c z cashX cashY cashZ i 0) (h₁ : Cross b u a w l m e c z cashX cashY cashZ (max i (132120*b)) 1049)
-    (h₂ : Cross b u a w l m e c z cashX cashY cashZ j 0) (h₃ : Cross b u a w l m e c z cashX cashY cashZ j 1049)
-    (hh : h≤1049) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
+    (hi : i=131071*b ∨ 132075*b≤ i) (hj : max i (132075*b)≤j)
+    (h₀ : Cross b u a w l m e c z cashX cashY cashZ i 0) (h₁ : Cross b u a w l m e c z cashX cashY cashZ (max i (132075*b)) 1004)
+    (h₂ : Cross b u a w l m e c z cashX cashY cashZ j 0) (h₃ : Cross b u a w l m e c z cashX cashY cashZ j 1004)
+    (hh : h≤1004) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
     Cross b u a w l m e c z cashX cashY cashZ L h := by
   obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
   have hh₀ := (max_le hl hd)
@@ -2592,7 +2601,7 @@ theorem Cross.trapezoid (hs : allowed 131071 j m e)
 def crossTest (b u a w l m e c z cashX cashY cashZ L h : ℕ) :=
   let n := limitAt (131071+h) L m e
   decide (z*((l+1)*(n*massFast (a-b) (w-u)+131071*degFast a w+h*derFast a w+262144*0+c)
-    +h*poleFast a w) + (l+1)*(cashX+cashY*L) <
+    +h*poleFast a w + (l+1)*Banner.sliverAmt a b w u n L) + (l+1)*(cashX+cashY*L) <
     z*((l+1)*(n*massFast a w+L*massFast (a-b) (w-u)+131071*degFast (a-b) (w-u)+
       h*derFast (a-b) (w-u))+h*poleFast (a-b) (w-u)) + (l+1)*cashZ)
 
@@ -2672,7 +2681,7 @@ variable {B V : Polynomial K} {F : Decoders} {w₀ : K}
 
 theorem exact_trace [IsAlgClosed k] (ρ : K →+* k)
     (h : Chord fam.r fam.g fam.labels B V F a w₀)
-    (lo : a+1≤B.natDegree) (hi : B.natDegree≤a+1049) :
+    (lo : a+1≤B.natDegree) (hi : B.natDegree≤a+1004) :
     ∃ D : Polynomial k,D.natDegree=B.natDegree-a ∧ Trace ρ fam D (axis ρ F V w₀) := by
   have ht : B.natDegree-a ≤ (B.map ρ).natDegree := by
     rw [Polynomial.natDegree_map]

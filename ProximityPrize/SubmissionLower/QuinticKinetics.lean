@@ -1,3 +1,9 @@
+import ProximityPrize.SubmissionLower.SectionScaled
+import ProximityPrize.SubmissionLower.SectionPaid
+import ProximityPrize.SubmissionLower.SectionWeights
+import ProximityPrize.SubmissionLower.SectionDiscount
+import ProximityPrize.SubmissionLower.SectionScaleBox
+import ProximityPrize.SubmissionLower.CardRank
 import ProximityPrize.SubmissionLower.Sky031
 import ProximityPrize.SubmissionLower.TwoPane7112
 import ProximityPrize.SubmissionLower.Cross
@@ -147,6 +153,105 @@ theorem Bill.bound (B : Bill I weight m f E V y «Y» c)
       _ = W * (E*z^2) := by unfold t z; field_simp
       _ ≤ _ := mul_le_mul_of_nonneg_right hm (by positivity)
   exact sub_nonpos.mp (nonpos_of_mul_nonpos_right (hsum.trans (sub_nonpos.mpr hbez)) hd)
+structure Boost (E t A c η : ℚ) : Prop where
+  one : 9/10 ≤ A
+  save : 1 ≤ A*η
+  mid : c^2 ≤ t*(A*c-1)
+  high : 2*E ≤ t*A*(2*A-1)
+  budget : 2*E ≤ t*A
+
+variable {η : ℚ}
+theorem Boost.middle (H : Boost E t A c η) (he : 3 ≤ E) (ht : 0 < t)
+    (hl : c ≤ z) (hu : z ≤ 2) : z^2 ≤ t*(A*z-1) := by
+  have h4 : 4 ≤ t*(2*A-1) := by
+    have h₁ := mul_nonneg ht.le (show 0 ≤ 4*A-3 by linarith only [H.one])
+    linarith only [h₁,H.budget,he]
+  rcases le_total (z+c) (t*A) with h|h
+  · linarith only [mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr h),H.mid]
+  · have hh : t*A ≤ z+2 := by linarith only [hl,hu,h]
+    linarith only [mul_nonneg (sub_nonneg.mpr hu) (sub_nonneg.mpr hh),h4]
+
+theorem Boost.large (H : Boost E t A c η) (ht : 0 < t) (hz : 2 ≤ z) :
+    E*z^2 ≤ t*(A*z*(A*z-1)) := by
+  have ha : 0 < A := by linarith only [H.one]
+  have hz₀ : 0 ≤ z := by linarith only [hz]
+  have h₁ := mul_le_mul_of_nonneg_right H.high (sq_nonneg z)
+  have h₂ := mul_nonneg (sub_nonneg.mpr hz) (show 0 ≤ t*A*z by positivity)
+  linarith only [h₁,h₂]
+
+theorem Boost.support (H : Boost E t A c η) (he₀ : 3 ≤ E) (ht : 0 < t)
+    (hz₀ : c ≤ z) :
+    ∃ d : ℚ, 0 < d ∧ ∀ m f : ℚ, m*(m-1) ≤ f → ((m ≤ z ∧ (z < 2 → m ≤ 1)) ∨ E*(m-1) ≤ f) →
+      d*(m-A*z) ≤ t*f-E*z^2 := by
+  have he : 1 < E := by linarith
+  by_cases hsmall : z < 2
+  · have hh := H.middle he₀ ht hz₀ hsmall.le
+    refine ⟨t*E,mul_pos ht (by linarith),?_⟩
+    intro m f hq hm
+    have hfm : E*(m-1) ≤ f := by
+      rcases hm with hm|hm
+      · have h₀ : 0 ≤ E-m := by linarith only [hm.2 hsmall,he]
+        linarith only [mul_nonneg h₀ (sub_nonneg.mpr (hm.2 hsmall)),hq]
+      exact hm
+    linarith only [mul_le_mul_of_nonneg_left hh (show 0 ≤ E by linarith),
+      mul_le_mul_of_nonneg_left hfm ht.le]
+  have htwo := le_of_not_gt hsmall
+  have hA : 0 < 2*A*z-1 := by
+    linarith only [mul_le_mul htwo H.one (by norm_num : (0:ℚ) ≤ 9/10) (by linarith only [htwo] : 0 ≤ z)]
+  refine ⟨t*(2*A*z-1), mul_pos ht hA, ?_⟩
+  intro m f hq _
+  have h := mul_nonneg ht.le (sq_nonneg (m - A*z))
+  linarith only [H.large ht htwo, mul_le_mul_of_nonneg_left hq ht.le,h]
+
+theorem Bill.boost (B : Bill I weight m f E V y «Y» c)
+    (he : 3 ≤ E) (hV : 0 < V) (hY : 0 < «Y») (hW : 0 < W)
+    (hw : ∀ i ∈ I, 0 ≤ weight i) (hm : W ≤ ∑ i ∈ I, weight i)
+    (H : Boost E (W/(V*«Y»^2)) (a*«Y») c η)
+    (cap : y/«Y» < η → y/«Y» < c → (∑ i ∈ I, weight i*m i) ≤ 2*E*V*«Y»*y) :
+    (∑ i ∈ I, weight i*m i) ≤ (∑ i ∈ I, weight i) * (a*y) := by
+  let t := W/(V*«Y»^2)
+  let z := y/«Y»
+  have ht : 0 < t := by unfold t; positivity
+  have ha : 0 < a := pos_of_mul_pos_left (by linarith only [H.one] : 0 < a*«Y») hY.le
+  have hy := hY.trans_le B.degree
+  by_cases hs : z < η ∧ z < c
+  · apply (cap hs.1 hs.2).trans
+    have hp : 2*E*V*«Y» ≤ W*a := by
+      have hh := H.budget
+      change 2*E ≤ W/(V*«Y»^2)*(a*«Y») at hh
+      field_simp at hh
+      linarith only [hh]
+    exact (mul_le_mul_of_nonneg_right hp hy.le).trans (by
+      rw [mul_assoc]
+      exact mul_le_mul_of_nonneg_right hm (by positivity))
+  by_cases hlow : z < c
+  · have hunit : 1 ≤ a*y := by
+      have hc := H.save.trans (mul_le_mul_of_nonneg_left (le_of_not_gt (fun h => hs ⟨h,hlow⟩))
+        (show 0 ≤ a*«Y» by positivity))
+      have hzy : a*«Y»*z = a*y := by unfold z; field_simp
+      rwa [hzy] at hc
+    rw [sum_mul]
+    exact sum_le_sum fun i hi => mul_le_mul_of_nonneg_left
+      ((B.low hlow i hi).trans hunit) (hw i hi)
+  obtain ⟨d,hd,hs'⟩ := H.support he ht (le_of_not_gt hlow)
+  have hlocal : ∀ i ∈ I, d*(weight i*m i - weight i*(a*y)) ≤
+      t*(weight i*f i) - weight i*(E*z^2) := by
+    intro i hi
+    have h := mul_le_mul_of_nonneg_left (hs' _ _ (B.quad i hi) (B.alt i hi)) (hw i hi)
+    have heq : a*«Y»*z = a*y := by unfold z; field_simp
+    rw [← heq]
+    change weight i * (d*(m i-a*«Y»*z)) ≤ weight i * (t*f i-E*z^2) at h
+    linarith only [h]
+  have hsum := sum_le_sum hlocal
+  simp only [← mul_sum, sum_sub_distrib, ← sum_mul] at hsum
+  have he' : 0 < E := by linarith
+  have hbez : t * (∑ i ∈ I, weight i*f i) ≤ (∑ i ∈ I, weight i) * (E*z^2) := by
+    calc
+      _ ≤ t * (E*V*y^2) := mul_le_mul_of_nonneg_left B.bezout ht.le
+      _ = W * (E*z^2) := by unfold t z; field_simp
+      _ ≤ _ := mul_le_mul_of_nonneg_right hm (by positivity)
+  exact sub_nonpos.mp (nonpos_of_mul_nonpos_right (hsum.trans (sub_nonpos.mpr hbez)) hd)
+
 end Iris71.Gap
 end
 
@@ -432,19 +537,129 @@ set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Finset
 namespace Iris71
+def SectionAt (d : ℕ) (R v z a T : ℚ) : Prop :=
+  ∃ L : ℕ → ℚ, L 0 = R ∧ L 672 = 0 ∧
+    ∀ i < 672, L i ≤ L (i+1) ∨ ∃ x y : ℚ,
+      0 < x ∧ x ≤ (1-(i:ℚ)/672) ∧ 0 ≤ y ∧
+      L i ≤ L (i+1) + (d:ℚ)*(103/69200)*(x*y^(d-2)) ∧
+      (max 0 (v-z-a*((1-(i:ℚ)/672)-x)))^2 ≤ T^2*x*(x-y)
+def SectionLine (d : ℕ) (a T c : ℚ) : Prop :=
+  0 < c ∧ ∀ x y g : ℚ, 0 < x → 0 ≤ y → 0 ≤ g → g^2 ≤ x*(x-y) →
+    (c^(d-1))*(x*y^(d-2)) ≤ (a*x-T*g)^(d-1) ∧ 0 ≤ a*x-T*g
+end Iris71
+
+section
+set_option maxHeartbeats 1000000
+namespace Iris71.SectionAt
+variable {d : ℕ} {a T c D R v z r : ℚ}
+
+private theorem power_step (hd : GoodDim d) {w δ : ℚ} (hw : 0 ≤ w) (hδ : 0 ≤ δ) :
+    w^d + (d:ℚ)*δ*w^(d-1) ≤ (w+δ)^d := by
+  rcases hd with rfl|rfl
+  · norm_num
+    linarith only [show 0 ≤ 3*w*δ^2 + δ^3 by positivity]
+  · norm_num
+    linarith only [show 0 ≤ 6*w^2*δ^2 + 4*w*δ^3 + δ^4 by positivity]
+
+private theorem line_step (hc : SectionLine d a T c) (hT : 0 < T) {x y t : ℚ}
+    (hx : 0 < x) (hy : 0 ≤ y)
+    (hp : (max 0 (v-z-a*(t-x)))^2 ≤ T^2*x*(x-y)) :
+    0 ≤ a*t-(v-z) ∧ c^(d-1)*(x*y^(d-2)) ≤ (a*t-(v-z))^(d-1) := by
+  let g := (max 0 (v-z-a*(t-x)))/T
+  have hg : 0 ≤ g := div_nonneg (le_max_left ..) hT.le
+  have hsq : g^2 ≤ x*(x-y) := by
+    rw [show g=max 0 (v-z-a*(t-x))/T from rfl,div_pow]
+    apply (div_le_iff₀ (sq_pos_of_pos hT)).mpr
+    linarith only [hp]
+  obtain ⟨hb,hn⟩ := hc.2 x y g hx hy hg hsq
+  have hu : a*x-T*g ≤ a*t-(v-z) := by
+    rw [show T*g=max 0 (v-z-a*(t-x)) from mul_div_cancel₀ _ hT.ne']
+    linarith only [le_max_right (0:ℚ) (v-z-a*(t-x))]
+  exact ⟨hn.trans hu,hb.trans (pow_le_pow_left₀ hn hu _)⟩
+
+private theorem area_bound (h : SectionAt d R v z a T) (hd : GoodDim d)
+    (ha : 0 < a) (hT : 0 < T) (hc : SectionLine d a T c) :
+    a*c^(d-1)*R ≤ (672*103/69200:ℚ)*(max 0 ((673/672)*a-(v-z)))^d := by
+  obtain ⟨L,h₀,h₁,hstep⟩ := h
+  let t (i : ℕ) : ℚ := 1-(i:ℚ)/672
+  let u (i : ℕ) := max 0 (a*t i-(v-z)+a/672)
+  have hpos : 0 < a*c^(d-1) := mul_pos ha (pow_pos hc.1 _)
+  have next (i : ℕ) : u (i+1) = max 0 (a*t i-(v-z)) := by
+    unfold u t
+    congr 1
+    push_cast
+    ring
+  have bound (i : ℕ) (hi : i ≤ 672) :
+      a*c^(d-1)*L i ≤ (672*103/69200:ℚ)*(u i)^d := by
+    induction hi using Nat.decreasingInduction with
+    | self =>
+      rw [h₁,mul_zero]
+      exact mul_nonneg (by norm_num) (pow_nonneg (le_max_left ..) _)
+    | of_succ i hi ih =>
+      rw [next] at ih
+      rcases hstep i hi with hl|⟨x,y,hx,_,hy,hl,hp⟩
+      · refine (mul_le_mul_of_nonneg_left hl hpos.le).trans (ih.trans ?_)
+        apply mul_le_mul_of_nonneg_left _ (by norm_num)
+        exact pow_le_pow_left₀ (le_max_left ..)
+          (max_le_max le_rfl (le_add_of_nonneg_right (by positivity))) _
+      obtain ⟨hw,hb⟩ := line_step (t:=t i) hc hT hx hy hp
+      rw [max_eq_right hw] at ih
+      unfold u
+      rw [max_eq_right (add_nonneg hw (show 0 ≤ a/672 by positivity))]
+      have h₁ := mul_le_mul_of_nonneg_left hl hpos.le
+      have h₂ := mul_le_mul_of_nonneg_left hb (show 0 ≤ a*(d:ℚ) by positivity)
+      have h₃ := power_step hd hw (show 0 ≤ a/672 by positivity)
+      linarith only [ih,h₁,h₂,h₃]
+  have hu : u 0 = max 0 ((673/672)*a-(v-z)) := by
+    unfold u t
+    congr 1
+    push_cast
+    ring
+  have hfin := bound 0 (by decide)
+  rwa [h₀,hu] at hfin
+
+theorem height_le (h : SectionAt d R v z a T) (hd : GoodDim d)
+    (ha : 0 < a) (hT : 0 < T) (hD : 0 ≤ D) (hc : SectionLine d a T c)
+    (fit : (672*103/69200:ℚ)*D^d ≤ a*c^(d-1)) (hr : 0 ≤ r)
+    (ht : r^d ≤ R) (hR : 0 < R) : v ≤ z + (673/672)*a - D*r := by
+  have n : d ≠ 0 := by rcases hd with rfl|rfl <;> decide
+  have b := area_bound h hd ha hT hc
+  have hu : 0 < (673/672)*a-(v-z) := by
+    by_contra! h'
+    rw [max_eq_left h',zero_pow n,mul_zero] at b
+    exact (not_lt_of_ge b) (mul_pos (mul_pos ha (pow_pos hc.1 _)) hR)
+  rw [max_eq_right hu.le] at b
+  have hv : D*r ≤ (673/672)*a-(v-z) := by
+    apply le_of_pow_le_pow_left₀ n hu.le
+    apply le_of_mul_le_mul_left _ (show (0:ℚ) < 672*103/69200 by norm_num)
+    rw [mul_pow,←mul_assoc]
+    exact (mul_le_mul fit ht (pow_nonneg hr _) (mul_pos ha (pow_pos hc.1 _)).le).trans b
+  linarith only [hv]
+
+theorem height (h : SectionAt d R v z a T) (hd : GoodDim d)
+    (ha : 0 < a) (hT : 0 < T) (hD : 0 ≤ D) (hc : SectionLine d a T c)
+    (fit : (672*103/69200:ℚ)*D^d ≤ a*c^(d-1)) (hr : 0 ≤ r)
+    (ht : r^d < R) : v ≤ z + (673/672)*a - D*r :=
+  h.height_le hd ha hT hD hc fit hr ht.le ((pow_nonneg hr _).trans_lt ht)
+end Iris71.SectionAt
+end
+
+namespace Iris71
 structure SharpRate (P : Motion) (cut : ℚ) (W a T : ℚ) : Prop where
   heavy : 3 ≤ P.E
   weight : 0 < W
   coefficient : 0 < a
   scale : 0 < T
   second : P.E*P.V ≤ T^2*W
-  moving : Gap.Rate P.E (W/(P.V*P.Y^2)) (a*P.Y) cut
+  moving : Gap.Rate P.E (W/(P.V*P.Y^2)) (a*P.Y) cut ∨
+    Gap.Boost P.E (W/(P.V*P.Y^2)) (a*P.Y) cut P.gain
   fixed : StaticRate P.C P.L P.A P.f W a
 namespace Motion
 variable {ι κ : Type*}
 def SharpFactor (P : Motion) (cut : ℚ) (I : Finset ι) (weight N order : ι → ℚ) (y : ℚ) : Prop :=
   (0 ≤ y ∧ ∀ i ∈ I, order i ≤ 0) ∨
-  (∃ cost, Gap.Bill I weight order cost P.E P.V y P.Y cut) ∨
+  (∃ cost, Gap.Bill I weight order cost P.E P.V y P.Y cut ∧
+    (y/P.Y < P.gain → y/P.Y < cut → (∑ i ∈ I, weight i*order i) ≤ 2*P.E*P.V*P.Y*y)) ∨
   (∃ J ⊆ I, ∃ D : ℚ, 0 ≤ D ∧
     (D < P.L → (∑ i ∈ J, N i) ≤ P.A*D^3) ∧
     P.E*D ≤ P.C*y ∧ (∑ i ∈ I, weight i*order i) ≤ P.E * ∑ i ∈ J, weight i)
@@ -455,15 +670,24 @@ def SharpLayer (κ : Type*) (P : Motion) (cut r₁ r₂ : ℚ) (I : Finset ι) (
     (∑ j ∈ K, mult j * y j) ≤ 1-r₁ ∧
     (∑ i ∈ I, weight i * (max 0 (v - t i - ∑ j ∈ K, mult j * order j i))^2)
       ≤ P.E*P.V*(r₁^2-r₂)
+def ScaledLayer (ρ : ℚ) (κ : Type*) (P : Motion) (cut r₁ r₂ : ℚ) (I : Finset ι) (weight t N : ι → ℚ) (R v : ℚ) : Prop :=
+  Profile P.dim R r₁ r₂ ∧ r₁ ≤ ρ ∧
+  ∃ (K : Finset κ) (mult y : κ → ℚ) (order : κ → ι → ℚ),
+    (∀ j ∈ K, 0 ≤ mult j ∧ P.SharpFactor cut I weight N (order j) (y j)) ∧
+    (∑ j ∈ K, mult j * y j) ≤ ρ-r₁ ∧
+    (∑ i ∈ I, weight i * (max 0 (v - t i - ∑ j ∈ K, mult j * order j i))^2)
+      ≤ P.E*P.V*(r₁^2-r₂)
 variable {cut r₁ r₂ : ℚ} {P : Motion} {I : Finset ι} {weight t N order : ι → ℚ} {y W a T : ℚ}
 theorem SharpFactor.bound (F : P.SharpFactor cut I weight N order y) (H : SharpRate P cut W a T)
     (hw : ∀ i ∈ I, 0 ≤ weight i) (hm : W ≤ ∑ i ∈ I, weight i)
     (hprice : ∀ i ∈ I, P.f*weight i ≤ N i) :
     (∑ i ∈ I, weight i * order i) ≤ (∑ i ∈ I, weight i) * (a*y) := by
-  rcases F with ⟨hy,ho⟩|⟨cost,hc⟩|⟨J,hJ,D,hD,hc,hd,ho⟩
+  rcases F with ⟨hy,ho⟩|⟨cost,hc,hcap⟩|⟨J,hJ,D,hD,hc,hd,ho⟩
   · exact (sum_nonpos fun i hi => mul_nonpos_of_nonneg_of_nonpos (hw i hi) (ho i hi)).trans
       (mul_nonneg (H.weight.le.trans hm) (mul_nonneg H.coefficient.le hy))
-  · exact hc.bound H.heavy P.volume P.degree H.weight hw hm H.moving
+  · rcases H.moving with old|new
+    · exact hc.bound H.heavy P.volume P.degree H.weight hw hm old
+    · exact hc.boost H.heavy P.volume P.degree H.weight hw hm new hcap
   · exact H.fixed.group P.constant P.rate H.coefficient (by linarith only [P.heavy])
       hD H.weight hm hw hJ (fun i hi => hprice i (hJ hi)) hc hd ho
 theorem sum_sharp_order {K : Finset κ} {mult deg : κ → ℚ} {ord : κ → ι → ℚ}
@@ -495,6 +719,30 @@ theorem SharpLayer.moving {R v : ℚ} (F : SharpLayer κ P cut r₁ r₂ I weigh
   obtain ⟨hp,K,mult,deg,ord,hfactor,hdegree,hbill⟩ := F
   let loss := fun i => ∑ j ∈ K, mult j * ord j i
   let z := mean I weight t + a*(1-r₁)
+  have hM := H.weight.trans_le hm
+  have hStatic := sum_sharp_order H hw hm hprice hfactor hdegree
+  have hz : (∑ i ∈ I, weight i*(t i + loss i)) ≤ (∑ i ∈ I, weight i)*z := by
+    unfold z
+    simp only [mul_add, sum_add_distrib, mean_mul hM]
+    exact add_le_add_right hStatic _
+  have hJ := two_cut_jensen (v := v) (d := v) le_rfl hw hz
+  simp only [← sq, ← sub_sub, loss] at hJ
+  have ht := hp.pos
+  have hcost := hJ.trans hbill
+  have hT := H.second.trans (mul_le_mul_of_nonneg_left hm (sq_nonneg _))
+  have hT' := mul_le_mul_of_nonneg_right hT (sub_nonneg.mpr hp.hodge)
+  apply le_of_mul_le_mul_left _ hM
+  unfold z at hcost
+  rw [← sub_sub] at hcost
+  exact (hcost.trans hT').trans_eq (by ring)
+theorem ScaledLayer.moving {ρ : ℚ} {R v : ℚ} (F : ScaledLayer ρ κ P cut r₁ r₂ I weight t N R v)
+    (H : SharpRate P cut W a T)
+    (hw : ∀ i ∈ I, 0 ≤ weight i) (hm : W ≤ ∑ i ∈ I, weight i)
+    (hprice : ∀ i ∈ I, P.f*weight i ≤ N i) :
+    (max 0 (v-mean I weight t-a*(ρ-r₁))) ^ 2 ≤ T ^ 2 * (r₁^2-r₂) := by
+  obtain ⟨hp,_,K,mult,deg,ord,hfactor,hdegree,hbill⟩ := F
+  let loss := fun i => ∑ j ∈ K, mult j * ord j i
+  let z := mean I weight t + a*(ρ-r₁)
   have hM := H.weight.trans_le hm
   have hStatic := sum_sharp_order H hw hm hprice hfactor hdegree
   have hz : (∑ i ∈ I, weight i*(t i + loss i)) ≤ (∑ i ∈ I, weight i)*z := by
@@ -573,7 +821,7 @@ variable {d : ℕ → ℕ} {R v : ℚ} {lim : κ → ℕ}
 variable {cut : ℚ}
 theorem Targets.moving_sharp (p : ℕ) [IsAlgClosed K] [Fact p.Prime] [CharP K p]
     (h : Targets N π J' U P n C D (d 0) W m)
-    (q : Stage D (enlarge (liftSystem F π (N.V t))) ⊥ (n+2) d) (hi : IndexTwo D n)
+    {V₀ : Submodule K A} (q : Stage D (enlarge (liftSystem F π V₀)) ⊥ (n+2) d) (hi : IndexTwo D n)
     (hd : Fintype.card σ = n + 2 + r)
     (hc : ∀ i ∈ U, dim ((J' i).comap π) = n+r)
     {j : σ} (hf : f ≠ 0) (hf' : pderiv j f ≠ 0) (hw : N.w j = C)
@@ -581,6 +829,8 @@ theorem Targets.moving_sharp (p : ℕ) [IsAlgClosed K] [Fact p.Prime] [CharP K p
     (hx : π (pderiv j f) ∈ envelope E (π f))
     (hz : P.Y ≤ rate E D n (d 0) (π f))
     (low : rate E D n (d 0) (π f) / P.Y < cut → ∀ i ∈ U, orders N π J' C f i ≤ 1)
+    (cap : rate E D n (d 0) (π f) / P.Y < P.gain → rate E D n (d 0) (π f) / P.Y < cut →
+      (∑ i ∈ U, W i * orders N π J' C f i) ≤ 2*P.E*P.V*P.Y*rate E D n (d 0) (π f))
     (hl : ∀ i ∈ U, (orders N π J' C f i ≤ rate E D n (d 0) (π f) / P.Y ∧
       (rate E D n (d 0) (π f) / P.Y < 2 → orders N π J' C f i ≤ 1)) ∨
       (Touch N π (J' i) C ∧ (m i:ℚ) = P.E * C * C)) :
@@ -601,7 +851,7 @@ theorem Targets.moving_sharp (p : ℕ) [IsAlgClosed K] [Fact p.Prime] [CharP K p
     (cost:=fun i => van N ((J' i).comap π) f)
     (b:=fun i => m i) (a:=fun i => copies S (J' i)) (val:=fun i => deg (J' i) D)
     (lt_trans zero_lt_one P.heavy) P.volume hD (Nat.cast_pos.mpr h.positive)
-    h.weight (fun i _ => copies_nonneg _ _) h₁ hz ?_ low ?_⟩)
+    h.weight (fun i _ => copies_nonneg _ _) h₁ hz ?_ low ?_,cap⟩)
   · intro i hq
     have ht := (h.probe i).pair h.direct (h.dim_eq _ hq) q.dim_le hS hf hf' hy
     rw [hw] at ht
@@ -650,6 +900,61 @@ theorem layer_sharp (p : LayerData E lim (liftSystem F π (N.V t)) (n+2) R d)
     exact square_normal hg hV h₀ hc hh.nonneg
       (fun i h => cost_le_normal hc (ho ((J' i).comap π)) hv (hz i h))
       (fun _ _ => le_max_left _ _) h hfee
+private theorem section_profile {V₀ : Submodule F B}
+    (p : LayerData E lim V₀ (n+2) R d)
+    (hd : P.dim = n+2) (h : 0 < R) : Iris71.Profile P.dim R (ratio d 1) (ratio d 2) := by
+  rw [hd]
+  have he := P.good
+  unfold Iris71.GoodDim at he
+  rcases he with he|he
+  · have hn : n = 1 := by omega
+    subst n
+    exact p.three.profile h
+  · have hn : n = 2 := by omega
+    subst n
+    exact p.four.profile h
+set_option maxHeartbeats 5600000 in
+theorem section_layer {V : Submodule K A} {ρ₀ : ℚ} (p : LayerData E lim (liftSystem F π V) (n+2) R d)
+    (hh : Targets N π J' U P n C (paddedBox E F lim) (d 0) W m)
+    (hr : 0 < R) (ht : t ≤ N.T) (hv : v ≤ t / ((C:ℚ)*88024))
+    (hz : ∀ i ∈ U, (N.top ((J' i).comap π):ℚ)/((C:ℚ)*88024) ≤ «Z» i)
+    (hg₀ : g ≠ 0) (hsub : V ≤ discount (N.V t) g)
+    (hout : ∀ i ∈ U, g ∉ (J' i).comap π)
+    (hρ : 0 ≤ ρ₀)
+    (hfit : ∀ x ∈ enlarge (liftSystem F π V),
+      (wt (jetF E) x:ℚ) ≤ ρ₀*88024 ∧ (wt (idxF E) x:ℚ) ≤ ρ₀*28896 ∧
+      ∀ i, (wt (seedF E i) x:ℚ) ≤ ρ₀*((lim i:ℚ)+1))
+    (hf : ∀ f : A, Prime f → (∀ x ∈ enlarge (liftSystem F π V), π f ∣ x) →
+      P.SharpFactor cut U W count (orders N π J' C f) (rate E (paddedBox E F lim) n (d 0) (π f))) :
+    P.ScaledLayer ρ₀ ℕ cut (ratio d 1) (ratio d 2) U W «Z» count R v := by
+  let D := paddedBox E F lim
+  have hD : Good D := p.stage.good
+  have hd := p.stage.dim_le
+  have h₀ : (0:ℚ) < d 0 := Nat.cast_pos.mpr (p.stage.positive 0 (by omega))
+  have hc : (0:ℚ) < C := Nat.cast_pos.mpr hh.positive
+  have hg : 0 < P.E := lt_trans zero_lt_one P.heavy
+  have hV := P.volume
+  have hi : IndexTwo D n := p.second
+  obtain ⟨x,hx,hdiv,hprice,S,hS,hfee⟩ := separated_scaled E p.stage p.pos p.sub hi hρ
+    (fun f h => (hfit f h).1) (fun f h => (hfit f h).2.1) (fun f h => (hfit f h).2.2)
+  have ht₁ : ratio d 1 ≤ ρ₀ := by
+    apply (div_le_iff₀ h₀).mpr
+    exact (le_add_of_nonneg_left (price_nonneg E hD hd x)).trans hprice
+  obtain ⟨g,y,hg',he,hy⟩ := hh.direct.clear hx
+  obtain ⟨k,q,hq,hm,ho⟩ := make_factors E N hh.direct hD hd hg'
+  refine ⟨section_profile (P:=P) p hh.size hr,ht₁,range k,fun _ => 1/88024,
+    fun i => rate E D n (d 0) (π (q i)),fun i => orders N π J' C (q i),?_,?_,?_⟩
+  · intro i h
+    obtain ⟨hq₁,hq₂⟩ := hq i (mem_range.mp h)
+    exact ⟨by norm_num,hf _ hq₁ (fun a ha => (map_dvd π hq₂).trans (hy.trans (hdiv a ha)))⟩
+  · have h := hm.trans (price_dvd E hD hd hx hy)
+    exact price_normal_scaled (q:=fun i => price E D (n+1) (π (q i))) h₀
+      ((add_le_add h le_rfl).trans hprice)
+  · have h := section_paid_squares (V:=V) hD hh.dim_eq hh.distinct hh.probe
+      (fun i h => charge_positive hg hV h₀ hc (hh.nonneg i h)) hh.weight hS ht hg' he hg₀ hsub hout
+    exact square_normal hg hV h₀ hc hh.nonneg
+      (fun i h => cost_le_normal hc (ho ((J' i).comap π)) hv (hz i h))
+      (fun _ _ => le_max_left _ _) h hfee
 end Atlas71.Multi
 end
 end
@@ -667,7 +972,7 @@ theorem SharpFactor.inclusion {a : J → ℚ}
     (h : J ⊆ I) (hw : ∀ i ∈ I, i ∉ J → w i = 0)
     (ha : P.SharpFactor cut J.attach (fun i => w i) (fun i => N i) a y) :
     P.SharpFactor cut I w N (liftZero J a) y := by
-  rcases ha with ⟨hy,hm⟩|⟨f,hf⟩|⟨S,hS,D,hD,h₁,h₂,h₃⟩
+  rcases ha with ⟨hy,hm⟩|⟨f,hf,hcap⟩|⟨S,hS,D,hD,h₁,h₂,h₃⟩
   · left
     refine ⟨hy,?_⟩
     intro i hi
@@ -676,7 +981,7 @@ theorem SharpFactor.inclusion {a : J → ℚ}
     next hj => exact hm ⟨i,hj⟩ (mem_attach ..)
     exact le_rfl
   · right;left
-    refine ⟨liftZero J f,hf.degree,?_,?_,?_,?_⟩
+    refine ⟨liftZero J f,⟨hf.degree,?_,?_,?_,?_⟩,?_⟩
     · intro i hi
       by_cases hj : i ∈ J
       · simp only [liftZero,dif_pos hj];exact hf.quad ⟨i,hj⟩ (mem_attach ..)
@@ -691,8 +996,11 @@ theorem SharpFactor.inclusion {a : J → ℚ}
       left
       simp only [liftZero,dif_neg hj]
       exact ⟨div_nonneg (P.degree.le.trans hf.degree) P.degree.le,fun _ => zero_le_one⟩
-    rw [sum_lift h hw]
-    simp only [liftZero_eq];exact hf.bezout
+    · rw [sum_lift h hw]
+      simp only [liftZero_eq];exact hf.bezout
+    · intro hg hc
+      rw [sum_lift h hw]
+      simp only [liftZero_eq];exact hcap hg hc
   right;right
   refine ⟨S.image Subtype.val,?_,D,hD,?_,h₂,?_⟩
   · intro i hi
@@ -707,6 +1015,15 @@ theorem SharpLayer.inclusion (h : J ⊆ I) (hw : ∀ i ∈ I, i ∉ J → w i = 
     P.SharpLayer κ cut r₁ r₂ I w t N R v := by
   obtain ⟨hp,S,m,y,a,hf,hz,hs⟩ := ha
   refine ⟨hp,S,m,y,fun j => liftZero J (a j),
+    fun j hj => ⟨(hf j hj).1,SharpFactor.inclusion h hw (hf j hj).2⟩,hz,?_⟩
+  rw [sum_lift h hw]
+  simp only [liftZero_eq]
+  exact hs
+theorem ScaledLayer.inclusion {ρ : ℚ} (h : J ⊆ I) (hw : ∀ i ∈ I, i ∉ J → w i = 0)
+    (ha : P.ScaledLayer ρ κ cut r₁ r₂ J.attach (fun i => w i) (fun i => t i) (fun i => N i) R v) :
+    P.ScaledLayer ρ κ cut r₁ r₂ I w t N R v := by
+  obtain ⟨hp,hρ,S,m,y,a,hf,hz,hs⟩ := ha
+  refine ⟨hp,hρ,S,m,y,fun j => liftZero J (a j),
     fun j hj => ⟨(hf j hj).1,SharpFactor.inclusion h hw (hf j hj).2⟩,hz,?_⟩
   rw [sum_lift h hw]
   simp only [liftZero_eq]
@@ -742,6 +1059,61 @@ local instance : Infinite (Param Ω ν) := Infinite.of_injective _ (algebraMap �
 variable {κ : Type} {U₀ : Finset κ} {M : κ → Ideal R} {ax : κ → Bool}
 variable {w t count : κ → ℚ} {j₀ : ℕ} {d₀ : ℕ → ℕ}
 def cutoff (Q : Motion) := 109/100*(l₀.coeff * topRate)/Q.Y
+def Rebates (Q : Motion) (U₀ : Finset κ) (M : κ → Ideal R) (w : κ → ℚ) : Prop :=
+  ∀ F : R, Prime F → ¬ Fixed F → SmallFactor F →
+    Q.Y ≤ l₀.magnitude F → l₀.magnitude F / Q.Y < Q.gain →
+    l₀.magnitude F / Q.Y < l₀.cutoff Q →
+    ∀ I ⊆ U₀, (∀ i ∈ I, F ∈ M i ∧ w i ≠ 0) →
+    (∑ i ∈ I, w i) ≤ 2 * Q.E * Q.V * Q.Y ^ 2
+
+theorem rebate_free (h : Q.gain ≤ 1) : l₀.Rebates Q U₀ M w := by
+  intro F _ _ _ hy hs
+  exact ((one_le_div Q.degree).mpr hy).not_gt (hs.trans_le h) |>.elim
+
+theorem rebate_lift {I : Finset κ} (hr : l₀.Rebates Q U₀ M w) (hi : I ⊆ U₀) :
+    l₀.Rebates Q I.attach (fun k => M k) (fun k => w k) := by
+  intro F hf hm hb hy hs hc S _ hS
+  have H : S.image Subtype.val ⊆ U₀ := by
+    intro x hx
+    obtain ⟨j,_,rfl⟩ := mem_image.mp hx
+    exact hi j.property
+  have HH := hr F hf hm hb hy hs hc (S.image Subtype.val) H (by
+    intro x hx
+    obtain ⟨j,hj,rfl⟩ := mem_image.mp hx
+    exact hS j hj)
+  rw [sum_image (fun _ _ _ _ he => Subtype.ext he)] at HH
+  exact HH
+
+theorem rebate_sum (hr : l₀.Rebates Q U₀ M w) (hf : Prime F)
+    (hm : ¬ Fixed F) (hb : SmallFactor F)
+    (hy : Q.Y ≤ l₀.magnitude F) (hs : l₀.magnitude F/Q.Y < Q.gain)
+    (hc : l₀.magnitude F/Q.Y < l₀.cutoff Q)
+    (hp : ∀ i, Parent (M i) (ax i)) (hw : ∀ i ∈ U₀, 0 ≤ w i)
+    (ho : ∀ i ∈ U₀, Multi.orders N l₀.π (fun i => l₀.image (M i)) C F i ≤ 1) :
+    (∑ i ∈ U₀, w i * Multi.orders N l₀.π (fun i => l₀.image (M i)) C F i) ≤
+      2*Q.E*Q.V*Q.Y*l₀.magnitude F := by
+  classical
+  let I := U₀.filter (fun i => F ∈ M i ∧ w i ≠ 0)
+  have hv := hr F hf hm hb hy hs hc I (filter_subset _ _) (fun i hi => (mem_filter.mp hi).2)
+  have hE := lt_trans zero_lt_one Q.heavy
+  have hV := Q.volume
+  have hY := Q.degree
+  refine le_trans (b:=∑ i ∈ I, w i) ?_ (hv.trans ?_)
+  · rw [show I = U₀.filter (fun i => F ∈ M i ∧ w i ≠ 0) from rfl,Finset.sum_filter]
+    apply sum_le_sum
+    intro i hi
+    split
+    · exact mul_le_of_le_one_right (hw i hi) (ho i hi)
+    next h =>
+      by_cases hz : w i = 0
+      · simp [hz]
+      have out : F ∉ M i := fun ht => h ⟨ht,hz⟩
+      rw [Multi.orders,l₀.center (hp i),Nat.eq_zero_of_not_pos
+        (mt (van_pos N (hp i).prime hf.ne_zero).mp out),Nat.cast_zero,zero_div,mul_zero]
+  · rw [sq,← mul_assoc]
+    exact mul_le_mul_of_nonneg_left hy (by positivity)
+
+
 theorem fixed_sharp (q : Weigh N G C) (hs : ScaleEq G C E) (hm : l₀.Compatible Q E)
     (hp : ∀ i, Parent (M i) (ax i)) (hw : ∀ i ∈ U₀, 0 ≤ w i) (hc : Invoices Q U₀ M count)
     (hf : Prime F) (hh : Fixed F) (hb : SmallFactor F) :
@@ -768,7 +1140,7 @@ theorem per_sharp (hthin : l₀.Thin) (hY : l₀.coeff * 3 ≤ Q.Y) (q : Weigh N
     (hp : ∀ i, Parent (M i) (ax i)) (hl : ∀ i ∈ U₀, l₀.Screen Q (M i))
     (hd : Targets N l₀.π (fun i => l₀.image (M i)) U₀ Q l₀.n C l₀.D (d₀ 0) w
       (fun i => normal2 (ax i) G C))
-    (hc : Invoices Q U₀ M count) (hf : Prime F)
+    (hr : l₀.Rebates Q U₀ M w) (hc : Invoices Q U₀ M count) (hf : Prime F)
     (hdiv : ∀ f ∈ enlarge (liftSystem Fν l₀.π (N.V j₀)), l₀.π F ∣ f) :
     Q.SharpFactor (l₀.cutoff Q) U₀ w count (Multi.orders N l₀.π (fun i => l₀.image (M i)) C F)
       (rate l₀.u l₀.D l₀.n (d₀ 0) (l₀.π F)) := by
@@ -790,13 +1162,93 @@ theorem per_sharp (hthin : l₀.Thin) (hY : l₀.coeff * 3 ≤ Q.Y) (q : Weigh N
     have hdim : Fintype.card (Fin 5) = l₀.n + 2 + Fintype.card ν := by
       have := l₀.add;rw [Fintype.card_fin];omega
     refine hd.moving_sharp (E:=l₀.u) p7000 p.stage p.second hdim ?_ hf.ne_zero hj hw hy
-      (generic_deriv l₀.e l₀.u j F) ?_ ?_ ?_
+      (generic_deriv l₀.e l₀.u j F) ?_ ?_ ?_ ?_
     · intro i' _
       rw [l₀.center (hp i'),(hp i').size,l₀.add]
     · rw [he]
       exact (l₀.floor hm (hl i hi) hf.ne_zero hh).1
     · intro hsml k hk
       rw [he,cutoff] at hsml
+      rw [Multi.orders,l₀.center (hp k),div_le_one (Nat.cast_pos.mpr hs.pos)]
+      exact Nat.cast_le.mpr (l₀.simple hthin hY (hl k hk) q (hp k) hf hb h
+        ((div_lt_div_iff_of_pos_right Q.degree).mp hsml))
+    · intro hg hsml
+      rw [he] at hg hsml ⊢
+      apply l₀.rebate_sum hr hf h hb (l₀.floor hm (hl i hi) hf.ne_zero hh).1 hg hsml hp hd.nonneg
+      intro k hk
+      unfold cutoff at hsml
+      rw [Multi.orders,l₀.center (hp k),div_le_one (Nat.cast_pos.mpr hs.pos)]
+      exact Nat.cast_le.mpr (l₀.simple hthin hY (hl k hk) q (hp k) hf hb h
+        ((div_lt_div_iff_of_pos_right Q.degree).mp hsml))
+    intro k hk
+    have hpk := hp k
+    cases hh' : ax k with
+    | true =>
+      rw [hh'] at hpk
+      left
+      rw [Multi.orders,l₀.center hpk,he]
+      exact l₀.axis_integral hm (hl k hk) q hpk hf hb
+    | false =>
+      rw [hh'] at hpk
+      right
+      refine ⟨l₀.touching q hpk,?_⟩
+      simp [normal2,hs.ratio,hm.heavy]
+  push Not at ht
+  left
+  rw [he]
+  refine ⟨l₀.cost_nonneg _,?_⟩
+  intro i hi
+  rw [Multi.orders,l₀.center (hp i),Nat.eq_zero_of_not_pos
+    (mt (van_pos N (hp i).prime hf.ne_zero).mp (ht i hi)),Nat.cast_zero,zero_div]
+theorem per_scaled {V' : System} (hthin : l₀.Thin) (hY : l₀.coeff * 3 ≤ Q.Y) (q : Weigh N G C) (hs : ScaleEq G C E) (hm : l₀.Compatible Q E)
+    (p : LayerData l₀.u l₀.lim (liftSystem Fν l₀.π V') (l₀.n+2) x d₀)
+    (hbox : V' ≤ boxSpace slots Ω 88021 28892 limits)
+    (hp : ∀ i, Parent (M i) (ax i)) (hl : ∀ i ∈ U₀, l₀.Screen Q (M i))
+    (hd : Targets N l₀.π (fun i => l₀.image (M i)) U₀ Q l₀.n C l₀.D (d₀ 0) w
+      (fun i => normal2 (ax i) G C))
+    (hr : l₀.Rebates Q U₀ M w) (hc : Invoices Q U₀ M count) (hf : Prime F)
+    (hdiv : ∀ f ∈ enlarge (liftSystem Fν l₀.π V'), l₀.π F ∣ f) :
+    Q.SharpFactor (l₀.cutoff Q) U₀ w count (Multi.orders N l₀.π (fun i => l₀.image (M i)) C F)
+      (rate l₀.u l₀.D l₀.n (d₀ 0) (l₀.π F)) := by
+  have he : rate l₀.u l₀.D l₀.n (d₀ 0) (l₀.π F) = l₀.magnitude F := by
+    rw [p.volume];exact l₀.price_eq hf.ne_zero
+  by_cases ht : ∃ i ∈ U₀, F ∈ M i
+  · obtain ⟨i,hi,hh⟩ := ht
+    have hu : l₀.π F ∈ l₀.image (M i) := by
+      rw [← Ideal.mem_comap,l₀.center (hp i)]
+      exact hh
+    have hV' : V' ≠ ⊥ := by
+      intro he
+      have h : liftSystem Fν l₀.π V' = ⊥ := by simp [liftSystem,he]
+      apply p.pos
+      rw [h]
+      exact bot_unique (enlarge_le (by intro f hf _ _;rw [Submodule.mem_bot] at hf;simp [hf]))
+    obtain ⟨g,hg,hg',hg''⟩ := incident_factor l₀.e hV' hf
+      (l₀.prime (hp i)).ne_top hu hdiv
+    have hb : SmallFactor F := factorBox hg'' hg' (hbox hg)
+    by_cases h : Fixed F
+    · rw [he]
+      exact l₀.fixed_sharp q hs hm hp hd.nonneg hc hf h hb
+    obtain ⟨j,hj,hw⟩ := moving_deriv q hb h
+    have hy := incident_nz l₀.e hf (l₀.prime (hp i)).ne_top hu hj
+    have hdim : Fintype.card (Fin 5) = l₀.n + 2 + Fintype.card ν := by
+      have := l₀.add;rw [Fintype.card_fin];omega
+    refine hd.moving_sharp (E:=l₀.u) p7000 p.stage p.second hdim ?_ hf.ne_zero hj hw hy
+      (generic_deriv l₀.e l₀.u j F) ?_ ?_ ?_ ?_
+    · intro i' _
+      rw [l₀.center (hp i'),(hp i').size,l₀.add]
+    · rw [he]
+      exact (l₀.floor hm (hl i hi) hf.ne_zero hh).1
+    · intro hsml k hk
+      rw [he,cutoff] at hsml
+      rw [Multi.orders,l₀.center (hp k),div_le_one (Nat.cast_pos.mpr hs.pos)]
+      exact Nat.cast_le.mpr (l₀.simple hthin hY (hl k hk) q (hp k) hf hb h
+        ((div_lt_div_iff_of_pos_right Q.degree).mp hsml))
+    · intro hg hsml
+      rw [he] at hg hsml ⊢
+      apply l₀.rebate_sum hr hf h hb (l₀.floor hm (hl i hi) hf.ne_zero hh).1 hg hsml hp hd.nonneg
+      intro k hk
+      unfold cutoff at hsml
       rw [Multi.orders,l₀.center (hp k),div_le_one (Nat.cast_pos.mpr hs.pos)]
       exact Nat.cast_le.mpr (l₀.simple hthin hY (hl k hk) q (hp k) hf hb h
         ((div_lt_div_iff_of_pos_right Q.degree).mp hsml))
@@ -825,14 +1277,35 @@ theorem layer_tight (hthin : l₀.Thin) (hY : l₀.coeff * 3 ≤ Q.Y) (q : Weigh
     (ht : j₀ ≤ N.T) (hx : 0 < x) (hbox : N.V j₀ ≤ boxSpace slots Ω 88021 28892 limits)
     (hn : Set.InjOn M U₀) (hp : ∀ i, Parent (M i) (ax i))
     (hw : ∀ i ∈ U₀, w i = l₀.bill E (ax i) (M i))
-    (hl : ∀ i ∈ U₀, l₀.Screen Q (M i)) (hc : Invoices Q U₀ M count)
+    (hl : ∀ i ∈ U₀, l₀.Screen Q (M i)) (hr : l₀.Rebates Q U₀ M w) (hc : Invoices Q U₀ M count)
     (hz : ∀ i ∈ U₀, age N C (M i) ≤ t i) :
     Q.SharpLayer ℕ (l₀.cutoff Q) (ratio d₀ 1) (ratio d₀ 2) U₀ w t count x (j₀ / unitC C) := by
   have h := l₀.targets q hs hm hn hp hw
   rw [←l₀.volume_eq p] at h
   exact layer_sharp p h.some hx ht le_rfl
     (by intro i hi; rw [l₀.center (hp i)]; exact hz i hi)
-    (fun _ => l₀.per_sharp hthin hY q hs hm p hbox hp hl h.some hc)
+    (fun _ => l₀.per_sharp hthin hY q hs hm p hbox hp hl h.some hr hc)
+theorem section_tight {V' : System} {ρ₀ : ℚ} {Z₀ : R} (hthin : l₀.Thin) (hY : l₀.coeff * 3 ≤ Q.Y) (q : Weigh N G C) (hs : ScaleEq G C E) (hm : l₀.Compatible Q E)
+    (p : LayerData l₀.u l₀.lim (liftSystem Fν l₀.π V') (l₀.n+2) x d₀)
+    (ht : j₀ ≤ N.T) (hx : 0 < x) (hbox : V' ≤ boxSpace slots Ω 88021 28892 limits)
+    (hg₀ : Z₀ ≠ 0) (hsub : V' ≤ discount (N.V j₀) Z₀)
+    (hout : ∀ i ∈ U₀, Z₀ ∉ M i)
+    (hρ : 0 ≤ ρ₀)
+    (hfit : ∀ f ∈ enlarge (liftSystem Fν l₀.π V'),
+      (wt (jetF l₀.u) f:ℚ) ≤ ρ₀*88024 ∧ (wt (idxF l₀.u) f:ℚ) ≤ ρ₀*28896 ∧
+      ∀ i, (wt (seedF l₀.u i) f:ℚ) ≤ ρ₀*((l₀.lim i:ℚ)+1))
+    (hn : Set.InjOn M U₀) (hp : ∀ i, Parent (M i) (ax i))
+    (hw : ∀ i ∈ U₀, w i = l₀.bill E (ax i) (M i))
+    (hl : ∀ i ∈ U₀, l₀.Screen Q (M i)) (hr : l₀.Rebates Q U₀ M w) (hc : Invoices Q U₀ M count)
+    (hz : ∀ i ∈ U₀, age N C (M i) ≤ t i) :
+    Q.ScaledLayer ρ₀ ℕ (l₀.cutoff Q) (ratio d₀ 1) (ratio d₀ 2) U₀ w t count x (j₀ / unitC C) := by
+  have h := l₀.targets q hs hm hn hp hw
+  have hvol : d₀ 0 = l₀.W := p.volume
+  rw [←hvol] at h
+  exact section_layer p h.some hx ht le_rfl
+    (by intro i hi; rw [l₀.center (hp i)]; exact hz i hi)
+    hg₀ hsub (by intro i hi; rw [l₀.center (hp i)]; exact hout i hi) hρ hfit
+    (fun _ => l₀.per_scaled hthin hY q hs hm p hbox hp hl h.some hr hc)
 end Lens
 end Iris71.Geo
 end
@@ -864,6 +1337,167 @@ local notation "Fν" => Param Ω ν
 local instance : Infinite (Param Ω ν) := Infinite.of_injective _ (algebraMap Ω (Param Ω ν)).injective
 variable {κ : Type} {U₀ : Finset κ} {M : κ → Ideal R} {ax : κ → Bool}
 variable {w t count : κ → ℚ} {j₀ : ℕ} {d₀ : ℕ → ℕ}
+open Koala29.Sections (choose_sections rank_jump_nat prev_le price_height balanced_69200 weight_jet weight_idx weight_seed)
+set_option maxHeartbeats 4700000
+set_option maxRecDepth 30000
+local notation "CapA" => (![3119999,276799] : Fin 2 → ℕ)
+local notation "CapD" => (92151602049024 * ∏ i, ((CapA i:ℚ)+1))
+
+def Coherent (l : Lens τ ι ν) :=
+  ∃ o : (ι ⊕ ν) ≃ Fin 2, Aligned slots l.u l.e o ∧ l.lim = rest o CapA
+
+def localMass (U₁ : System) := 6*(finrank Ω U₁:ℚ)/CapD
+
+private theorem exposed_section
+    {d : ℕ → ℕ} {U₁ U₂ : System} (o : (ι ⊕ ν) ≃ Fin 2)
+    (hlim : l₀.lim = rest o CapA)
+    (p : LayerData l₀.u l₀.lim (liftSystem Fν l₀.π U₁) (l₀.n+2) x d)
+    (hd : 69200 * (l₀.n+1).factorial * finrank Ω U₁ ≤
+          69200 * (l₀.n+1).factorial * finrank Ω U₂ +
+          103 * (∏ i, (gone o CapA i + 1)) * d (l₀.n+1)) :
+    localMass U₁ ≤ localMass U₂ + ((l₀.n+2:ℕ):ℚ)*(103/69200)*ratio d (l₀.n+1) := by
+  have hs : 6*d 0*(∏ i, (gone o CapA i + 1)) =
+    ((l₀.n+1)+1)*(l₀.n+1).factorial*(92151602049024*(∏ i, (CapA i+1))) := by
+    rw [p.volume, hlim, prod_split o CapA,
+      show (l₀.n+2).factorial = (l₀.n+1+1)*(l₀.n+1).factorial from Nat.factorial_succ _]
+    ring
+  have zz := rank_jump_nat (p.stage.positive 0 (Nat.zero_le _)) hd hs
+    (Finset.prod_pos fun _ _ => Nat.succ_pos _)
+  change localMass U₁ ≤ localMass U₂ + ((l₀.n+1+1:ℕ):ℚ)*(103/69200)*ratio d (l₀.n+1)
+  rw [Nat.cast_add, Nat.cast_one]
+  simpa only [localMass, ratio, Nat.cast_prod, Nat.cast_add, Nat.cast_one] using zz
+
+theorem section_bound (hco : l₀.Coherent)
+    (thin : l₀.Thin) (minY : l₀.coeff * 3 ≤ Q.Y) (q : Weigh N G C)
+    (hs : ScaleEq G C E) (hm : l₀.Compatible Q E)
+    (hbox : N.V j₀ ≤ boxSpace slots Ω 88021 28892 CapA) (hjt : j₀ ≤ N.T)
+    (hx : 0 < x) (hrank : x ≤ localMass (N.V j₀))
+    (hw : ∀ i ∈ U₀, 0 ≤ w i)
+    (hprice : ∀ i ∈ U₀, Q.f*w i ≤ count i)
+    (hn : ∀ i ∈ U₀, w i ≠ 0 → ∀ j ∈ U₀, w j ≠ 0 → M i = M j → i = j)
+    (hp : ∀ i ∈ U₀, w i ≠ 0 → Parent (M i) (ax i) ∧ w i = l₀.bill E (ax i) (M i) ∧
+      l₀.Screen Q (M i) ∧ age N C (M i) ≤ t i)
+    (hc : Invoices Q U₀ M count) (hr : l₀.Rebates Q U₀ M w)
+    {W a₀ T : ℚ} {I : Finset κ} (rate : SharpRate Q (l₀.cutoff Q) W a₀ T)
+    (hI : I ⊆ U₀) (hw₀ : W ≤ ∑ i ∈ I, w i) :
+    SectionAt (l₀.n+2) x (j₀ / unitC C) (mean I w t) a₀ T := by
+  let J := I.filter (fun k => w k ≠ 0)
+  have hj' : J ⊆ I := filter_subset _ _
+  have hU := hj'.trans hI
+  have hne (k : J) : w k ≠ 0 := (mem_filter.mp k.property).2
+  have hp' (k : J) := hp k (hU k.property) (hne k)
+  obtain ⟨o,hA,hlim⟩ := hco
+  have hhlim : ∀ i, CapA i + 1 = 3120000 ∨ CapA i + 1 = 276800 := by
+    intro i;fin_cases i <;> decide
+  let r : τ → ℕ := fun x => Sum.elim (fun i : Fin 3 => ![88,43,0] i)
+    (fun j => if CapA (o (.inl j))+1 = 3120000 then 4643 else 412) (l₀.u.symm x)
+  have rx (i : Fin 3) : r (xSlot l₀.u i) = ![88,43,0] i := by simp [r,xSlot]
+  have rs (i : ι) : r (seedSlot l₀.u i) =
+      if CapA (o (.inl i))+1 = 3120000 then 4643 else 412 := by simp [r,seedSlot]
+  obtain ⟨s,j,c,pair,mults,hg,hout,weights⟩ := choose_sections l₀.e r (J.image M)
+    (by intro p h;obtain ⟨k,hk,rfl⟩ := mem_image.mp h;exact (hp' ⟨k,hk⟩).1.prime)
+  let g : R := ∏ i ∈ s, Koala29.Sections.factor (l₀.e (.inl (j i))) (c i)
+  have gj : wt (jetF slots) g = 131 := by
+    unfold g
+    rw [weights _ (jetF_add slots), weight_jet hA r, rx, rx, rx];rfl
+  have gi : wt (idxF slots) g = 43 := by
+    unfold g
+    rw [weights _ (idxF_add slots), weight_idx hA r, rx, rx];rfl
+  have gs (i : ι) : wt (seedF slots (o (.inl i))) g =
+      if CapA (o (.inl i))+1 = 3120000 then 4643 else 412 := by
+    unfold g
+    rw [weights _ (seedF_add slots _), weight_seed hA r i]
+    exact rs i
+  let V := fun k : ℕ => discount (N.V j₀) (g^k)
+  let L := fun k : ℕ => if k = 0 then x else localMass (V k)
+  refine ⟨L,if_pos rfl,?_,?_⟩
+  · have hzero : V 672 = ⊥ := (hA.box_scaled hhlim hg gj gi gs hbox (le_refl 672)).2.1 rfl
+    change localMass (V 672) = 0
+    rw [hzero,localMass,finrank_bot,Nat.cast_zero,mul_zero,zero_div]
+  intro k hk
+  by_cases h : L k ≤ L (k+1)
+  · exact Or.inl h
+  right
+  have hL : L k ≤ localMass (V k) := by
+    by_cases he : k = 0
+    · subst k
+      have hz : V 0 = N.V j₀ := by
+        ext f
+        change g^0*f ∈ N.V j₀ ↔ f ∈ N.V j₀
+        simp
+      simpa only [L,if_pos rfl,hz] using hrank
+    simp [L,he]
+  have hN : L (k+1) = localMass (V (k+1)) := by simp [L]
+  have hM : 0 < localMass (V k) := by
+    apply lt_of_le_of_lt _ ((lt_of_not_ge h).trans_le hL)
+    rw [hN]
+    unfold localMass
+    exact div_nonneg (by positivity) (by positivity)
+  obtain ⟨hv,_,hfit⟩ := hA.box_scaled hhlim hg gj gi gs hbox hk.le
+  letI := (box_good slots Ω 88021 28892 CapA).2
+  letI : Module.Finite Ω (V k) := Submodule.finiteDimensional_of_le hv
+  let _ : LinearOrder τ := LinearOrder.lift' (Fintype.equivFin τ) (Fintype.equivFin τ).injective
+  obtain ⟨d,hd⟩ := hA.data MonomialOrder.lex l₀.card hv hM le_rfl
+  have discountAB (a b : ℕ) (h₁ : a*(88+43+0) ≤ b*88024)
+      (h₂ : a*(43+2*0) ≤ b*28896)
+      (h₃ : ∀ i, a*(if CapA (o (.inl i))+1 = 3120000 then 4643 else 412) ≤ b*(CapA (o (.inl i))+1)) :
+      a*(l₀.n+1).factorial * finrank Ω (V k) ≤
+        a*(l₀.n+1).factorial * finrank Ω (discount (V k) g) +
+        b*(∏ i, (gone o CapA i + 1)) * d (l₀.n+1) := by
+    have hab := Koala29.Sections.balanced l₀.u (rest o CapA) s j
+      (fun i => algebraMap Ω Fν (c i)) (a:=a) (b:=b)
+      (by rw [mults,mults,mults,rx,rx,rx];exact h₁)
+      (by rw [mults,mults,rx,rx];exact h₂)
+      (by intro i;rw [mults,rs];exact h₃ i)
+    exact hA.discount_rank (n:=l₀.n+1) (a:=a) (b:=b)
+      (V:=V k) (H:=paddedBox l₀.u Fν (rest o CapA)) (d:=d)
+      MonomialOrder.lex hv s j c l₀.card hd.stage pair hab
+  have dh := discountAB 69200 103 (by decide) (by decide)
+    (by intro i;rcases hhlim (o (.inl i)) with hi|hi <;> rw [hi] <;> decide)
+  have hnext : discount (V k) g = V (k+1) := by
+    ext f
+    change g^k*(g*f) ∈ N.V j₀ ↔ g^(k+1)*f ∈ N.V j₀
+    rw [pow_succ,mul_assoc]
+  change 69200 * (l₀.n+1).factorial * finrank Ω (V k) ≤
+    69200 * (l₀.n+1).factorial * finrank Ω (discount (V k) g) +
+    103 * (∏ i, (gone o CapA i + 1)) * d (l₀.n+1) at dh
+  rw [hnext] at dh
+  have p : LayerData l₀.u l₀.lim (liftSystem Fν l₀.π (V k))
+      (l₀.n+2) (localMass (V k)) d := by rw [hlim]; exact hd
+  have step := l₀.exposed_section o hlim p dh
+  have inside : V k ≤ boxSpace slots Ω 88021 28892 limits := by
+    intro f hf
+    obtain ⟨ha,hb,he⟩ := (box_mem slots).mp (hv hf)
+    refine (box_mem slots).mpr ⟨ha,hb,fun n => (he n).trans ?_⟩
+    fin_cases n <;> decide
+  have hpw (i : J) : g^k ∉ M i := fun z =>
+    hout (M i) (mem_image_of_mem M i.property) ((hp' i).1.prime.mem_of_pow_mem k z)
+  have scaled : Q.ScaledLayer (1-(k:ℚ)/672) ℕ (l₀.cutoff Q) (ratio d 1) (ratio d 2)
+      I w t count (localMass (V k)) (j₀ / unitC C) := by
+    apply Motion.ScaledLayer.inclusion hj' (fun i hi hn => by
+      by_contra hh;exact hn (mem_filter.mpr ⟨hi,hh⟩))
+    exact l₀.section_tight (M:=fun i : J => M i) (ax:=fun i => ax i)
+      thin minY q hs hm p hjt hM inside (pow_ne_zero k hg) le_rfl
+      (fun i _ => hpw i)
+      (by have hkk : (k:ℚ) < 672 := by exact_mod_cast hk
+          linarith only [hkk])
+      (by rw [hlim];exact hfit)
+      (fun i _ m _ he => Subtype.ext (hn i (hU i.property) (hne i)
+        m (hU m.property) (hne m) he))
+      (fun i => (hp' i).1) (fun i _ => (hp' i).2.1) (fun i _ => (hp' i).2.2.1)
+      (l₀.rebate_lift hr hU) (hc.lift hU) (fun i _ => (hp' i).2.2.2)
+  have hz := scaled.moving rate (fun i hi => hw i (hI hi)) hw₀ (fun i hi => hprice i (hI hi))
+  have hkx := scaled.1.pos
+  have hd' := Q.good
+  rw [hm.size] at hd'
+  unfold GoodDim at hd'
+  have hpr := prev_le (n:=l₀.n+2) (q:=ratio d) hd' hkx (p.hodge 1 (by omega))
+  refine ⟨ratio d 1, ratio d 2 / ratio d 1, hkx, scaled.2.1,
+    div_nonneg scaled.1.nonneg hkx.le, ?_, price_height hkx hz⟩
+  rw [hN]
+  exact hL.trans (step.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left hpr (by positivity))))
+
+
 structure TightSource (l₀ : Lens τ ι ν) (N : Net Ω (Fin 5)) (C : ℕ) (Q : Motion)
     {μ : ℚ} (rows : Layers μ) {κ : Type} (U₀ : Finset κ) (w t count : κ → ℚ) : Prop where
   nonneg : ∀ i ∈ U₀, 0 ≤ w i
@@ -874,6 +1508,14 @@ structure TightSource (l₀ : Lens τ ι ν) (N : Net Ω (Fin 5)) (C : ℕ) (Q :
       LayerData l₀.u l₀.lim (liftSystem Fν l₀.π (N.V j)) (l₀.n+2) (rows.R i) d →
         Q.SharpLayer ℕ (l₀.cutoff Q) (ratio d 1) (ratio d 2) I w t count (rows.R i) (rows.level i)
 
+  sectioned : l₀.Coherent →
+    (∀ j, N.V j ≤ boxSpace slots Ω 88021 28892 CapA) →
+    (∀ i < rows.n, 0 < rows.R i → ∃ j : ℕ, j ≤ N.T ∧ (j:ℚ)/unitC C = rows.level i ∧
+      rows.R i ≤ localMass (N.V j)) →
+    ∀ {W a T : ℚ} {I : Finset κ}, SharpRate Q (l₀.cutoff Q) W a T →
+      I ⊆ U₀ → W ≤ ∑ i ∈ I, w i → ∀ i < rows.n, 0 < rows.R i →
+      SectionAt (l₀.n+2) (rows.R i) (rows.level i) (mean I w t) a T
+
 theorem source_tight (thin : l₀.Thin) (minY : l₀.coeff * 3 ≤ Q.Y) (q : Weigh N G C) (hs : ScaleEq G C E) (hm : l₀.Compatible Q E)
     (hbox : ∀ j, N.V j ≤ boxSpace slots Ω 88021 28892 limits)
     (hw : ∀ i ∈ U₀, 0 ≤ w i) (ht : ∀ i ∈ U₀, 0 ≤ t i)
@@ -881,8 +1523,8 @@ theorem source_tight (thin : l₀.Thin) (minY : l₀.coeff * 3 ≤ Q.Y) (q : Wei
     (hn : ∀ i ∈ U₀, w i ≠ 0 → ∀ j ∈ U₀, w j ≠ 0 → M i = M j → i = j)
     (hp : ∀ i ∈ U₀, w i ≠ 0 → Parent (M i) (ax i) ∧ w i = l₀.bill E (ax i) (M i) ∧
       l₀.Screen Q (M i) ∧ age N C (M i) ≤ t i)
-    (hc : Invoices Q U₀ M count) : l₀.TightSource N C Q rows U₀ w t count := by
-  refine ⟨hw,ht,hprice,?_⟩
+    (hc : Invoices Q U₀ M count) (hr : l₀.Rebates Q U₀ M w) : l₀.TightSource N C Q rows U₀ w t count := by
+  refine ⟨hw,ht,hprice,?_,?_⟩
   intro I hI _ i hi hR
   intro j d hj he hd
   let J := I.filter (fun k => w k ≠ 0)
@@ -896,7 +1538,12 @@ theorem source_tight (thin : l₀.Thin) (minY : l₀.coeff * 3 ≤ Q.Y) (q : Wei
   exact l₀.layer_tight (M:=fun k : J => M k) (ax:=fun k => ax k) thin minY q hs hm hd hj hR (hbox j)
     (fun k _ i _ h => Subtype.ext (hn k (hU k.property) (hne k) i (hU i.property) (hne i) h))
     (fun k => (hp' k).1) (fun k _ => (hp' k).2.1) (fun k _ => (hp' k).2.2.1)
-    (hc.lift hU) (fun k _ => (hp' k).2.2.2)
+    (l₀.rebate_lift hr hU) (hc.lift hU) (fun k _ => (hp' k).2.2.2)
+  intro hco hb hl W a T I rate hI hw₀ i hi hR
+  obtain ⟨j,hj,he,hj'⟩ := hl i hi hR
+  rw [←he]
+  exact l₀.section_bound hco thin minY q hs hm (hb j) hj hR hj'
+    hw hprice hn hp hc hr rate hI hw₀
 end Lens
 end Iris71.Geo
 end
@@ -918,6 +1565,7 @@ structure DualRate where
   cross : ℕ
   base : ℕ
   static : ℕ
+  gain : ℕ := 1000
 structure DualRate.Valid (C : DualRate) (P : Motion) (S : ℕ) (cut : ℚ) : Prop where
   den : 0 < C.d
   volume : P.E*P.V ≤ rat C.d C.second
@@ -933,6 +1581,8 @@ structure DualRate.Valid (C : DualRate) (P : Motion) (S : ℕ) (cut : ℚ) : Pro
   limit : P.C ≤ rat C.d C.base * P.L
   length : 0 ≤ P.L
   cubic : P.A*P.C^3 ≤ P.f * rat C.d C.static
+  save : rat 1000 C.gain ≤ P.gain
+  ceiling : 2*P.E*P.V*P.Y ≤ 2 * rat C.d C.second * rat C.d (C.y+1)
 -- [ag1 esp_quinticrows_nat: dualRate]
 private theorem dr_add (a b : ℕ) : Nat.add a b = a + b := rfl
 private theorem dr_mul (a b : ℕ) : Nat.mul a b = a * b := rfl
@@ -946,11 +1596,16 @@ def DualRate.check (C : DualRate) (S W a T : ℕ) : Bool :=
   let ay := Nat.mul a C.y
   Nat.ble 1 W && Nat.ble 1 a && Nat.ble 1 T &&
   Nat.ble (Nat.mul C.second s3) (Nat.mul (Nat.mul T T) wcd) &&
-  Nat.ble (Nat.mul S C.d) ay &&
-  Nat.ble (Nat.mul C.quad s3) (Nat.mul wcd a2) &&
-  ((Nat.ble (Nat.add (Nat.mul C.u W) C.v) aw &&
-    Nat.ble (Nat.add (Nat.mul C.m W) C.b) aw) ||
-   Nat.ble (Nat.mul C.cross S) ay) &&
+  ((Nat.ble (Nat.mul S C.d) ay &&
+    Nat.ble (Nat.mul C.quad s3) (Nat.mul wcd a2) &&
+    ((Nat.ble (Nat.add (Nat.mul C.u W) C.v) aw &&
+      Nat.ble (Nat.add (Nat.mul C.m W) C.b) aw) ||
+     Nat.ble (Nat.mul C.cross S) ay)) ||
+   (Nat.ble (9*S*C.d) (10*a*C.y) &&
+    Nat.ble (1000*S*C.d) (a*C.y*C.gain) &&
+    Nat.ble (Nat.add (Nat.mul C.m W) C.b) aw &&
+    Nat.ble (2*C.second*S^3*C.y + W*a*S*C.d^2) (2*W*a^2*C.y*C.d) &&
+    Nat.ble (2*C.second*(C.y+1)*S^2) (W*a*C.d^2))) &&
   Nat.ble (Nat.mul C.base S) (Nat.mul a C.d) &&
   Nat.ble (Nat.mul C.static (Nat.mul s3 S)) (Nat.mul (Nat.mul a2 a) wcd)
 variable {C : DualRate} {S W a T : ℕ} {P : Motion} {cut : ℚ}
@@ -962,6 +1617,73 @@ theorem slope_bound {u v : ℕ} (hS : 0 < S) (h : u*W+v ≤ a*W) :
   push_cast at hv ⊢
   field_simp
   linarith only [hv]
+private theorem DualRate.check_boost (hS : 0 < S) (HC : C.Valid P S cut)
+    (hW : 0 < W) (ha : 0 < a)
+    (h : 9*S*C.d ≤ 10*a*C.y ∧ 1000*S*C.d ≤ a*C.y*C.gain ∧
+      C.m*W+C.b ≤ a*W ∧
+      2*C.second*S^3*C.y + W*a*S*C.d^2 ≤ 2*W*a^2*C.y*C.d ∧
+      2*C.second*(C.y+1)*S^2 ≤ W*a*C.d^2) :
+    Gap.Boost P.E (rat S W/(P.V*P.Y^2)) (rat S a*P.Y) cut P.gain := by
+  obtain ⟨ho,hs,hm,hx,hb⟩ := h
+  have hS' : 0 < (S : ℚ) := by exact_mod_cast hS
+  have hd : 0 < (C.d : ℚ) := by exact_mod_cast HC.den
+  have hy := P.degree
+  have hv := P.volume
+  have hA := rat_pos hS ha
+  have hW' := rat_pos hS hW
+  have hy₀ := mul_le_mul_of_nonneg_left HC.degree hA.le
+  have one : (9:ℚ)/10 ≤ rat S a * rat C.d C.y := by
+    unfold rat
+    field_simp
+    have hh := Nat.cast_le (α := ℚ) |>.mpr ho
+    push_cast at hh
+    linarith only [hh]
+  refine ⟨one.trans hy₀, ?_, ?_, ?_, ?_⟩
+  · calc
+      1 ≤ rat S a * rat C.d C.y * rat 1000 C.gain := by
+        unfold rat
+        field_simp
+        have hh := Nat.cast_le (α := ℚ) |>.mpr hs
+        push_cast at hh ⊢
+        linarith only [hh]
+      _ ≤ _ := mul_le_mul hy₀ HC.save (by unfold rat; positivity) (mul_nonneg hA.le hy.le)
+  · have hc := HC.positive
+    have hu := slope_bound hS hm
+    have h₀ := mul_le_mul_of_nonneg_right HC.intercept' hW'.le
+    have h₁ := mul_le_mul_of_nonneg_right hu (show 0 ≤ P.Y*cut by positivity)
+    field_simp
+    linarith only [h₀,h₁,HC.slope']
+  · have hx' : 2 * rat C.d C.second * rat C.d C.y + rat S W * rat S a ≤
+        2 * rat S W * rat S a ^ 2 * rat C.d C.y := by
+      unfold rat
+      field_simp
+      have hh := Nat.cast_le (α := ℚ) |>.mpr hx
+      push_cast at hh
+      linarith only [hh]
+    have hCy : 0 < rat C.d C.y := by
+      by_contra! hn
+      linarith only [one, mul_nonpos_of_nonneg_of_nonpos hA.le hn]
+    have h₁ : 2 * P.E * P.V * rat C.d C.y + rat S W * rat S a ≤
+        2 * rat S W * rat S a ^ 2 * rat C.d C.y := by
+      linarith only [hx',mul_le_mul_of_nonneg_right HC.volume hCy.le]
+    have hbase : 2*P.E*P.V ≤ 2 * rat S W * rat S a ^ 2 := by
+      apply le_of_mul_le_mul_right _ hCy
+      linarith only [h₁,mul_nonneg hW'.le hA.le]
+    have step := mul_nonneg (sub_nonneg.mpr hbase) (sub_nonneg.mpr HC.degree)
+    have hY : 2*P.E*P.V*P.Y + rat S W*rat S a ≤ 2*rat S W*rat S a^2*P.Y := by
+      linarith only [step,h₁]
+    rw [div_mul_eq_mul_div,div_mul_eq_mul_div,le_div_iff₀ (show 0 < P.V * P.Y^2 by positivity)]
+    linarith only [mul_le_mul_of_nonneg_right hY hy.le]
+  · have hb' : 2 * rat C.d C.second * rat C.d (C.y+1) ≤ rat S W * rat S a := by
+      unfold rat
+      field_simp
+      have hh := Nat.cast_le (α := ℚ) |>.mpr hb
+      push_cast at hh ⊢
+      linarith only [hh]
+    have hY : 2*P.E*P.V*P.Y ≤ rat S W * rat S a := by
+      exact le_trans (by linarith only [HC.ceiling]) hb'
+    rw [div_mul_eq_mul_div,le_div_iff₀ (show 0 < P.V * P.Y^2 by positivity)]
+    linarith only [mul_le_mul_of_nonneg_right hY hy.le]
 theorem DualRate.check.sound (hS : 0 < S) (HC : C.Valid P S cut)
     (h : C.check S W a T = true) : SharpRate P cut (rat S W) (rat S a) (rat S T) := by
   have hS' : 0 < (S : ℚ) := by exact_mod_cast hS
@@ -971,68 +1693,72 @@ theorem DualRate.check.sound (hS : 0 < S) (HC : C.Valid P S cut)
   have hv := P.volume
   unfold DualRate.check at h
   dsimp only at h
-  simp only [Bool.and_eq_true, Bool.or_eq_true, Nat.ble_eq, dr_add, dr_mul] at h
-  obtain ⟨⟨⟨⟨⟨⟨⟨⟨hW1, ha1⟩, hT1⟩, hq0⟩, hy'⟩, hq'0⟩, hl⟩, hb⟩, hc0⟩ := h
+  simp only [Bool.and_eq_true, Bool.or_eq_true, Nat.ble_eq, dr_add, dr_mul, and_assoc] at h
+  obtain ⟨hW1,ha1,hT1,hq0,hcase,hb,hc0⟩ := h
   have hW : 0 < W := by omega
   have ha : 0 < a := by omega
   have hT : 0 < T := by omega
   have hq : C.second * S ^ 3 ≤ T ^ 2 * W * C.d := by
     rw [show C.second * S ^ 3 = C.second * (S * S * S) by ring,
         show T ^ 2 * W * C.d = T * T * (W * C.d) by ring]; exact hq0
-  have hq' : C.quad * S ^ 3 ≤ W * a ^ 2 * C.d := by
-    rw [show C.quad * S ^ 3 = C.quad * (S * S * S) by ring,
-        show W * a ^ 2 * C.d = W * C.d * (a * a) by ring]; exact hq'0
   have hc : C.static * S ^ 4 ≤ a ^ 3 * W * C.d := by
     rw [show C.static * S ^ 4 = C.static * (S * S * S * S) by ring,
         show a ^ 3 * W * C.d = a * a * a * (W * C.d) by ring]; exact hc0
   have hA := rat_pos hS ha
   have hW' := rat_pos hS hW
   have hy₀ := mul_le_mul_of_nonneg_left HC.degree hA.le
-  refine ⟨HC.heavy,hW',hA,rat_pos hS hT, HC.volume.trans ?_, ⟨?_,?_,?_⟩,⟨?_,?_⟩⟩
+  refine ⟨HC.heavy,hW',hA,rat_pos hS hT, HC.volume.trans ?_, ?_,⟨?_,?_⟩⟩
   · unfold rat
     field_simp
     have hh := Nat.cast_le (α := ℚ) |>.mpr hq
     push_cast at hh
     linarith only [hh]
-  · apply le_trans _ hy₀
-    unfold rat
-    field_simp
-    have hh := Nat.cast_le (α := ℚ) |>.mpr hy'
-    push_cast at hh
-    linarith only [hh]
-  · have h₁ : rat C.d C.quad ≤ rat S W * rat S a^2 := by
-      unfold rat
-      field_simp
-      have hh := Nat.cast_le (α := ℚ) |>.mpr hq'
-      push_cast at hh
-      linarith only [hh]
-    have hh := HC.quadratic.trans (mul_le_mul_of_nonneg_right h₁ he.le)
-    calc
-      P.E^2 ≤ rat S W * rat S a^2 * (P.E-1) / P.V := (le_div_iff₀ hv).mpr hh
-      _ = _ := by field_simp
-  · rcases hl with hl|hl
+  · rcases hcase with ⟨hy',hq'0,hl⟩|boost
     · left
-      have hE : 0 < P.E := lt_trans zero_lt_one P.heavy
-      have hc := HC.positive
-      constructor
-      · have hu := slope_bound hS hl.1
-        have h₀ := mul_le_mul_of_nonneg_right HC.intercept hW'.le
-        have h₁ := mul_le_mul_of_nonneg_right hu (show 0 ≤ P.Y*(P.E+1) by positivity)
-        field_simp
-        linarith only [h₀,h₁,HC.slope]
-      have hu := slope_bound hS hl.2
-      have h₀ := mul_le_mul_of_nonneg_right HC.intercept' hW'.le
-      have h₁ := mul_le_mul_of_nonneg_right hu (show 0 ≤ P.Y*cut by positivity)
-      field_simp
-      linarith only [h₀,h₁,HC.slope']
-    · right
-      have h₁ : rat C.d C.cross ≤ rat S a * rat C.d C.y := by
+      have hq' : C.quad * S ^ 3 ≤ W * a ^ 2 * C.d := by
+        rw [show C.quad * S ^ 3 = C.quad * (S * S * S) by ring,
+            show W * a ^ 2 * C.d = W * C.d * (a * a) by ring]; exact hq'0
+      refine ⟨?_,?_,?_⟩
+      · apply le_trans _ hy₀
         unfold rat
         field_simp
-        have hh := Nat.cast_le (α := ℚ) |>.mpr hl
+        have hh := Nat.cast_le (α := ℚ) |>.mpr hy'
         push_cast at hh
         linarith only [hh]
-      exact HC.transition.trans (mul_le_mul_of_nonneg_right (h₁.trans hy₀) he.le)
+      · have h₁ : rat C.d C.quad ≤ rat S W * rat S a^2 := by
+          unfold rat
+          field_simp
+          have hh := Nat.cast_le (α := ℚ) |>.mpr hq'
+          push_cast at hh
+          linarith only [hh]
+        have hh := HC.quadratic.trans (mul_le_mul_of_nonneg_right h₁ he.le)
+        calc
+          P.E^2 ≤ rat S W * rat S a^2 * (P.E-1) / P.V := (le_div_iff₀ hv).mpr hh
+          _ = _ := by field_simp
+      · rcases hl with hl|hl
+        · left
+          have hE : 0 < P.E := lt_trans zero_lt_one P.heavy
+          have hc := HC.positive
+          constructor
+          · have hu := slope_bound hS hl.1
+            have h₀ := mul_le_mul_of_nonneg_right HC.intercept hW'.le
+            have h₁ := mul_le_mul_of_nonneg_right hu (show 0 ≤ P.Y*(P.E+1) by positivity)
+            field_simp
+            linarith only [h₀,h₁,HC.slope]
+          have hu := slope_bound hS hl.2
+          have h₀ := mul_le_mul_of_nonneg_right HC.intercept' hW'.le
+          have h₁ := mul_le_mul_of_nonneg_right hu (show 0 ≤ P.Y*cut by positivity)
+          field_simp
+          linarith only [h₀,h₁,HC.slope']
+        · right
+          have h₁ : rat C.d C.cross ≤ rat S a * rat C.d C.y := by
+            unfold rat
+            field_simp
+            have hh := Nat.cast_le (α := ℚ) |>.mpr hl
+            push_cast at hh
+            linarith only [hh]
+          exact HC.transition.trans (mul_le_mul_of_nonneg_right (h₁.trans hy₀) he.le)
+    · exact Or.inr (DualRate.check_boost hS HC hW ha boost)
   · have h₁ : rat C.d C.base ≤ rat S a := by
       exact (div_le_div_iff₀ hd hS').mpr (by exact_mod_cast hb)
     exact HC.limit.trans (mul_le_mul_of_nonneg_right h₁ HC.length)
@@ -1050,71 +1776,71 @@ namespace Iris71.Certificate.Interval
 
 def mg0 : Motion :=
   ⟨3,(15959/1000),(179983597752/1332089297027),(95307986/24914673),(359044779565521/166511162128375),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dg0 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2156280545857391139494,2300426581411732414946,24599787,9727676534956444,22587668,5981749139843208,1069589422407794015310,196025504168853739954,424589783367142790636⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dg0 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2156280545857391139494,2300426581411732414946,24599787,9727676534956444,22587668,5981749139843208,1069589422407794015310,196025504168853739954,424589783367142790636,1000⟩
 theorem okg0 : dg0.Valid mg0 100000000 (1002473/866200) := by
   constructor <;> norm_num [dg0,mg0,rat]
 
 def mh0 : Motion :=
   ⟨4,(15959/1000),(179983597752/1332089297027),(3389035031273/1149396914400),(478726372754028/166511162128375),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dh0 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2156280545857391139494,2300426581411732414946,31915335,7497924297152249,30116891,4486311854882406,1069589422407794015310,261367338891804986606,996470338668761958221⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dh0 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2156280545857391139494,2300426581411732414946,31915335,7497924297152249,30116891,4486311854882406,1069589422407794015310,261367338891804986606,996470338668761958221,1000⟩
 theorem okh0 : dh0.Valid mh0 100000000 (346855658/308010091) := by
   constructor <;> norm_num [dh0,mh0,rat]
 
 def mg1 : Motion :=
   ⟨3,(8187/500),(179983597752/1332089297027),(95307986/24914673),(368381428698906/166511162128375),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dg1 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2212352757558050160917,2356254979332347686669,24636606,9742236211465211,22587668,5981749139843208,1065044880967867828802,201122977959822741902,458581862446623207292⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dg1 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2212352757558050160917,2356254979332347686669,24636606,9742236211465211,22587668,5981749139843208,1065044880967867828802,201122977959822741902,458581862446623207292,1000⟩
 theorem okg1 : dg1.Valid mg1 100000000 (1002473/866200) := by
   constructor <;> norm_num [dg1,mg1,rat]
 
 def mh1 : Motion :=
   ⟨4,(8187/500),(179983597752/1332089297027),(3389035031273/1149396914400),(491175238265208/166511162128375),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dh1 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2212352757558050160917,2356254979332347686669,31963104,7509146643193616,30116891,4486311854882406,1065044880967867828802,268163970613096989202,1076246395180927219166⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dh1 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2212352757558050160917,2356254979332347686669,31963104,7509146643193616,30116891,4486311854882406,1065044880967867828802,268163970613096989202,1076246395180927219166,1000⟩
 theorem okh1 : dh1.Valid mh1 100000000 (346855658/308010091) := by
   constructor <;> norm_num [dh1,mh1,rat]
 
 def mg2 : Motion :=
-  ⟨3,(4371/250),(179983597752/1332089297027),(95307986/24914673),(393354152886996/166511162128375),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dg2 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2362329034636921278458,2505639458965780856137,24726961,9777966036392601,22587668,5981749139843208,1060664887163309876244,214757184966992843497,558309360331308065293⟩
+  ⟨3,(3511/200),(179983597752/1332089297027),(95307986/24914673),(78990301463409/33302232425675),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dg2 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2371922111819443665256,2515197382844478015316,24732373,9780105993736776,22587668,5981749139843208,1060404711567502265177,215629282892676696842,565138659345063893521,1000⟩
 theorem okg2 : dg2.Valid mg2 100000000 (1002473/866200) := by
   constructor <;> norm_num [dg2,mg2,rat]
 
 def mh2 : Motion :=
-  ⟨4,(4371/250),(179983597752/1332089297027),(3389035031273/1149396914400),(524472203849328/166511162128375),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dh2 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2362329034636921278458,2505639458965780856137,32080329,7536686572332231,30116891,4486311854882406,1060664887163309876244,286342913289323791329,1310296995276997292949⟩
+  ⟨4,(3511/200),(179983597752/1332089297027),(3389035031273/1149396914400),(105320401951212/33302232425675),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dh2 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2371922111819443665256,2515197382844478015316,32087350,7538336014324684,30116891,4486311854882406,1060404711567502265177,287505710523568929122,1326324686398389775773,1000⟩
 theorem okh2 : dh2.Valid mh2 100000000 (346855658/308010091) := by
   constructor <;> norm_num [dh2,mh2,rat]
 
 def mg3 : Motion :=
-  ⟨3,(3219/200),(179983597752/1332089297027),(95307986/24914673),(72420900145461/33302232425675),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dg3 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2174656017643631204346,2318720675983719392775,24612050,9732525770162146,22587668,5981749139843208,1066247101689301093078,197696001603966473123,435537404482674506908⟩
+  ⟨3,(3219/200),(179983597752/1332089297027),(95307986/24914673),(72420900145461/33302232425675),11,(1280599063616191/1000000000000000000),(3/100),Or.inl rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dg3 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2174656017643631204346,2318720675983719392775,24612050,9732525770162146,22587668,5981749139843208,1066247101689301093078,197696001603966473123,438999108311547900270,1000⟩
 theorem okg3 : dg3.Valid mg3 100000000 (1002473/866200) := by
   constructor <;> norm_num [dg3,mg3,rat]
 
 def mh3 : Motion :=
-  ⟨4,(3219/200),(179983597752/1332089297027),(3389035031273/1149396914400),(96561200193948/33302232425675),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dh3 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2174656017643631204346,2318720675983719392775,31931245,7501662003514172,30116891,4486311854882406,1066247101689301093078,263594668805288630830,1022163325518561365680⟩
+  ⟨4,(3219/200),(179983597752/1332089297027),(3389035031273/1149396914400),(96561200193948/33302232425675),11,(1280599063616191/1000000000000000000),(303/10000),Or.inr rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dh3 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2174656017643631204346,2318720675983719392775,31931245,7501662003514172,30116891,4486311854882406,1066247101689301093078,263594668805288630830,1030287602931392211854,1000⟩
 theorem okh3 : dh3.Valid mh3 100000000 (346855658/308010091) := by
   constructor <;> norm_num [dh3,mh3,rat]
 
 def mg4 : Motion :=
-  ⟨3,(1107/100),(179983597752/1332089297027),(95307986/24914673),(49810460677866/33302232425675),11,(154705/100000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dg4 : DualRate := ⟨1000000000000000000000,3825375753476676173915,1495709357894687631694,1644240575163276274364,23975422,9480779307271759,22587668,5981749139843208,1099304865938430983119,135973577990426148336,172553879494133597662⟩
+  ⟨3,(10751/1000),(179983597752/1332089297027),(95307986/24914673),(241875457428969/166511162128375),11,(1553570959901679/1000000000000000000),(3/100),Or.inl rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dg4 : DualRate := ⟨1000000000000000000000,3825375753476676173915,1452608067454903950166,1601578231279630024432,23916628,9457529879238536,22587668,5981749139843208,1102553584247769459543,132055278859536722743,158728603486371476629,1000⟩
 theorem okg4 : dg4.Valid mg4 100000000 (1002473/866200) := by
   constructor <;> norm_num [dg4,mg4,rat]
 
 def mh4 : Motion :=
-  ⟨4,(1107/100),(179983597752/1332089297027),(3389035031273/1149396914400),(66413947570488/33302232425675),11,(154705/100000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dh4 : DualRate := ⟨1000000000000000000000,2948533260194212332748,1495709357894687631694,1644240575163276274364,31105295,7307620197740208,30116891,4486311854882406,1099304865938430983119,181298103987234864448,404966933906290804925⟩
+  ⟨4,(10751/1000),(179983597752/1332089297027),(3389035031273/1149396914400),(322500609905292/166511162128375),11,(1553570959901679/1000000000000000000),(303/10000),Or.inr rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dh4 : DualRate := ⟨1000000000000000000000,2948533260194212332748,1452608067454903950166,1601578231279630024432,31029017,7289699941991699,30116891,4486311854882406,1102553584247769459543,176073705146048963657,372520374885506949184,1000⟩
 theorem okh4 : dh4.Valid mh4 100000000 (346855658/308010091) := by
   constructor <;> norm_num [dh4,mh4,rat]
 end Iris71.Certificate.Interval
@@ -1367,10 +2093,11 @@ theorem tight (reg : Register N C E i pool b r) (ss : WindowSurvey N G C E rows)
     (thin : l₀.Thin) (minY : l₀.coeff * 3 ≤ F.Y) (hc : l₀.Compatible F E)
     (hz : Lens.Invoices F pool id (fun P => (r P).N))
     (w : Entry → ℚ)
+    (reb : l₀.Rebates F pool id (fun P => w (r P)))
     (ha : ∀ P ∈ pool, w (r P) ≠ 0 → P ≠ ⊥ ∧ w (r P) = l₀.bill E (b P) P ∧
       l₀.Screen F P ∧ F.f * w (r P) ≤ (r P).N) :
     l₀.TightSource N C F rows pool (fun P => w (r P)) (fun P => (r P).t) (fun P => (r P).N) := by
-  apply l₀.source_tight (M:=id) (ax:=b) thin minY ss.weights ss.scale hc ss.inside _ _ _ _ _ hz
+  apply l₀.source_tight (M:=id) (ax:=b) thin minY ss.weights ss.scale hc ss.inside _ _ _ _ _ hz reb
   · intro P hp
     by_cases hw : w (r P) = 0
     · exact hw.ge
@@ -1430,6 +2157,10 @@ structure Timed (F : Motion) (cut : ℚ) (mode : ℕ) {m : ℚ}
       Alignment P mode U ∧
       F.SharpLayer ℕ cut U.r₁ U.r₂ J w t n (L.R i) (L.level i)
 
+  sectionAt : ∀ {W a T : ℚ} {J : Finset ι}, SharpRate F cut W a T →
+    J ⊆ I → W ≤ (∑ i ∈ J, w i) → ∀ i < L.n, 0 < L.R i →
+      SectionAt ((if mode = 3 then 2 else 3)+1) (L.R i) (L.level i) (mean J w t) a T
+
 end Motion
 end Iris71
 noncomputable section
@@ -1445,11 +2176,23 @@ local instance tightBothInf : Infinite (Generic 1) := Infinite.of_injective _ (a
 
 variable {z s c b Q : ℚ} {κ : Type} {I : Finset κ} {w t n : κ → ℚ} {F : Motion}
 
+theorem WindowSurvey.massWitness (ss : WindowSurvey N G C E tab) :
+    ∀ i < tab.n, 0 < tab.R i → ∃ j : ℕ, j ≤ N.T ∧ (j:ℚ)/unitC C = tab.level i ∧
+      tab.R i ≤ Lens.localMass (N.V j) := by
+  intro i hi hR
+  obtain ⟨j,he,hr⟩ := ss.raw i hi
+  obtain ⟨k,d,hk,hk',_⟩ := ss.base.layer i hi hR
+  have heq := he.trans hk'.symm
+  rw [div_eq_div_iff ss.scale.fac.ne' ss.scale.fac.ne'] at heq
+  have hjk : j = k := Nat.cast_injective (R:=ℚ) (mul_right_cancel₀ ss.scale.fac.ne' heq)
+  exact ⟨j,hjk.symm ▸ hk,he,hr⟩
+
 theorem WindowSurvey.tightBase (ss : WindowSurvey N G C E tab)
     (hp : EitherPane N C tab z s c b Q)
     (h : baseProjection.TightSource N C F tab I w t n) :
     F.Timed (baseProjection.cutoff F) 3 tab I w t n z s c b Q := by
-  refine ⟨h.nonneg,h.time,h.price,?_⟩
+  refine ⟨h.nonneg,h.time,h.price,?_,h.sectioned
+    ⟨orderBoth,alignBoth,rfl⟩ ss.box ss.massWitness⟩
   intro J hJ hpos i hi hR
   rcases hp with hp | hp
   · obtain ⟨j,d,f,hj,he,q,u,hc⟩ := ss.synchronized hi hR
@@ -1463,7 +2206,8 @@ theorem WindowSurvey.tightLeft (ss : WindowSurvey N G C E tab)
     (hp : EitherPane N C tab z s c b Q)
     (h : firstProjection.lens.TightSource N C F tab I w t n) :
     F.Timed (firstProjection.lens.cutoff F) 5 tab I w t n z s c b Q := by
-  refine ⟨h.nonneg,h.time,h.price,?_⟩
+  refine ⟨h.nonneg,h.time,h.price,?_,h.sectioned
+    ⟨orderS,alignS,rfl⟩ ss.box ss.massWitness⟩
   intro J hJ hpos i hi hR
   rcases hp with hp | hp
   · obtain ⟨j,d,hj,he,u⟩ := ss.left.layer i hi hR
@@ -1613,7 +2357,7 @@ def bill1 : Terms (16374/1000) where
     convert okh1 using 1
     norm_num [Lens.cutoff,Projection.lens,topRate,mh1]
 
-def bill2 : Terms (17484/1000) where
+def bill2 : Terms (17555/1000) where
   g := mg2
   h := mh2
   gl := dg2
@@ -1649,7 +2393,7 @@ def bill3 : Terms (16095/1000) where
     convert okh3 using 1
     norm_num [Lens.cutoff,Projection.lens,topRate,mh3]
 
-def bill4 : Terms (11070/1000) where
+def bill4 : Terms (10751/1000) where
   g := mg4
   h := mh4
   gl := dg4
@@ -1711,9 +2455,11 @@ structure FourSources {E : ℚ} (a : Certificate.Interval.Terms E) (N : Net Ω (
     (value 215000) (value i.gap) (value (i.stop-215000)) (value 170000) (rat 200 i.lo)
 
 theorem Register.sources (reg : Register N C E i pool b r) (ss : WindowSurvey N G C E rows)
-    (loc : Located N C rows fees l i j) (bill : Screening a pool r) :
+    (loc : Located N C rows fees l i j) (bill : Screening a pool r)
+    (sg : baseProjection.Rebates a.g pool id (fun P => (r P).g))
+    (sh : firstProjection.lens.Rebates a.h pool id (fun P => (r P).h)) :
     FourSources a N C rows i pool r := by
-  have hg := reg.tight ss Lens.flight_thin a.gm a.gc bill.invoices Entry.g (by
+  have hg := reg.tight ss Lens.flight_thin a.gm a.gc bill.invoices Entry.g sg (by
     intro P hp hw
     have hn : P ≠ ⊥ := by
       intro he
@@ -1730,7 +2476,7 @@ theorem Register.sources (reg : Register N C E i pool b r) (ss : WindowSurvey N 
     rw [a.amount]
     rw [a.limits] at hcost
     exact bill.invoices F hf hu hs hcost I hI hi
-  have hh := reg.tight ss (Lens.project_thin firstProjection) a.hm a.hc inv Entry.h (by
+  have hh := reg.tight ss (Lens.project_thin firstProjection) a.hm a.hc inv Entry.h sh (by
     intro P hp hw
     have hn : P ≠ ⊥ := by
       intro he
@@ -1984,7 +2730,7 @@ lemma atClock.restrict (hP : P.atClock u s d b Q) (hd : 0 < d) (hdD : d ≤ D)
     (hD : D ≤ h) (hs : h ≤ s) (hb : 0 < b) (hq : 0 < q) (hQ : q ≤ Q)
     (hρ : 0 ≤ ρ) (hR : ρ < R) (hz : z^3 ≤ ρ^2) (hz₁ : z ≤ 1) (hz₂ : ρ ≤ z)
     (hx : 0 ≤ x) (hu : x < u)
-    (hpre : x < s → preUpper (b/(x+b)) z ρ ≤ q*x^2*min x D/D) :
+    (hpre : x < s → earlyUpper (clockBand D b x) (b/(x+b)) z ρ ≤ q*x^2*min x D/D) :
     P.atClock u h D b Q := by
   have h₀ := hd.trans_le hdD
   have h₁ := h₀.trans_le hD
@@ -1995,12 +2741,8 @@ lemma atClock.restrict (hP : P.atClock u s d b Q) (hd : 0 < d) (hdD : d ≤ D)
   · exact clock_short hd' h₀ hs hD hb hh
   unfold atClock at hd'
   rw [min_eq_left hh,ite_eq_left hh] at hd'
-  have hub : 0 < u+b := by positivity
-  have hy : 0 ≤ b/(u+b) := by positivity
-  have hy' : b/(u+b) ≤ 1 := (div_le_one hub).mpr (by linarith)
-  have hyy : b/(u+b) ≤ b/(x+b) := by gcongr
-  have hP' := (hd'.trans (P.pre_le hρ hR hz hz₁ hy hy')).trans
-      ((preUpper_mono hz₂ hyy).trans (hpre (hu.trans_le hh)))
+  have hP' := (hd'.trans (P.early_cap hρ hR hz hz₁ hz₂ hx hu h₀ hb)).trans
+    (hpre (hu.trans_le hh))
   exfalso
   apply hP'.not_gt
   apply (div_lt_div_iff_of_pos_right h₀).mpr
@@ -2072,7 +2814,8 @@ lemma cap (h : Valid r s d Q z) (hZ : rankTest r.n 100000000 root = true)
     (hc : before r w (root i) i) :
     P.atClock (l-value 215000) (value r.first) (value (r.top-215000)) (value 170000) Q ∧
     (value (w.x-215000) < value r.first →
-      preUpper (value 170000 / (value (w.x-215000)+value 170000)) (value (root i)) (strip r.n i) ≤
+      earlyUpper (clockBand (value (r.top-215000)) (value 170000) (value (w.x-215000)))
+        (value 170000 / (value (w.x-215000)+value 170000)) (value (root i)) (strip r.n i) ≤
       rat 200 r.q * value (w.x-215000)^2 * min (value (w.x-215000)) (value (r.top-215000)) /
         value (r.top-215000)) := by
   have hS : 0 < (100000000:ℕ) := by decide
@@ -2081,7 +2824,8 @@ lemma cap (h : Valid r s d Q z) (hZ : rankTest r.n 100000000 root = true)
   have hg := (rat_le hS).mpr h.good
   obtain ⟨hz,hz₁,hz₂⟩ := rankTest.sound h.count hS hZ hi
   have pre : value (w.x-215000) < s →
-      preUpper (value 170000 / (value (w.x-215000)+value 170000)) (value (root i)) (strip r.n i) ≤
+      earlyUpper (clockBand (value (r.top-215000)) (value 170000) (value (w.x-215000)))
+        (value 170000 / (value (w.x-215000)+value 170000)) (value (root i)) (strip r.n i) ≤
       rat 200 r.q * value (w.x-215000)^2 * min (value (w.x-215000)) (value (r.top-215000)) /
         value (r.top-215000) := by
     intro hlt
@@ -2342,6 +3086,7 @@ theorem Complete.moment (hc : Complete r M root J) (sv : WindowSurvey N G C E L)
 
 end Iris71.Certificate.Corridor.ExtraJet
 end
+
 end UnitQuinticFlight
 
 section UnitQuinticBase
@@ -2394,12 +3139,13 @@ def lines := H*d.slope^3*d.blend last/((start-last)*(mid-last)*(d.cut-last))
 def rate := max 14175 (155/100000*(d.surfaces/p)^2*scale/p)
 def extra := max 0 (14860000000-(mid-start)*scale/(4*B*V*d.slope^2))*d.left
 def irregular := (29300000*d.right+d.rate*d.surfaces+d.extra)/scale
-def bill := d.j*d.blend 0+d.reserve*d.blend d.stop+d.trim+d.irregular+973/1000
+def fixedCharge : ℚ := if d.slope = 15255/1000 then 965/1000 else 940/1000
+def bill := d.j*d.blend 0+d.reserve*d.blend d.stop+d.trim+d.irregular+(d.fixedCharge+33/1000)
 def safe (cost : ℕ) : Prop :=
   0 < d.slope ∧ d.slope ≤ 20 ∧ mid < d.stop ∧ d.stop < d.cut ∧ d.gate < d.mass ∧
-  95/100 ≤ d.pay ∧ d.left ≤ 2813875 ∧ d.right ≤ 31717083 ∧
-  d.surfaces ≤ 11*p ∧ 61/10*d.lines ≤ 28/1000*scale ∧
-  (cost:ℚ)/10000000000000000 + d.bill < 25022/100
+  95/100 ≤ d.pay ∧ d.left ≤ 3160590 ∧ d.right ≤ 35650000 ∧
+  d.surfaces ≤ 11*p ∧ 61/10*d.lines ≤ 33/1000*scale ∧
+  (cost:ℚ)/10000000000000000 + d.bill < 26494/100
 instance (cost : ℕ) : Decidable (d.safe cost) := by unfold safe;infer_instance
 end Frame
 end Settlement
@@ -2425,7 +3171,7 @@ theorem audit.safe {M E : ℕ} {cost : Bin → ℕ} {l : List Bin}
 
 def lane : ℕ → List Bin
   | 0 => []
-  | 1 => b1_0::lane1
+  | 1 => []
   | 2 => b2_0::lane2
   | 3 => b3_0::lane3
   | 4 => b4_0::lane4
@@ -2496,53 +3242,53 @@ def price0 (i : Bin) : ℕ :=
   0
 theorem audited0 : audit 11912438 15959 price0 (lane 0) = true := by decide +kernel
 def price1 (i : Bin) : ℕ :=
-  if i.lo = 0 then 1806159226435476537 else
-  if i.lo = 2500 then 2039775743562224740 else
-  if i.lo = 3700 then 2185734007607926252 else
-  if i.lo = 4500 then 2244173450008501269 else
-  if i.lo = 5000 then 2274311684844131290 else
-  if i.lo = 5400 then 2272918301028491428 else
-  if i.lo = 5700 then 2276139479254041119 else
-  if i.lo = 6000 then 2269153273726108115 else
-  if i.lo = 6300 then 2268236487777414093 else
-  if i.lo = 6600 then 2194689892405652533 else
-  if i.lo = 6900 then 2123963875175845939 else
-  if i.lo = 7200 then 1901291637265151996 else
-  if i.lo = 7500 then 1401719359967257280 else
+  if i.lo = 0 then 1909110305197872769 else
+  if i.lo = 2500 then 2156042963403686527 else
+  if i.lo = 3700 then 2310320847954496948 else
+  if i.lo = 4500 then 2372091339420444358 else
+  if i.lo = 5000 then 2403947454323119289 else
+  if i.lo = 5400 then 2402474646962995505 else
+  if i.lo = 5700 then 2405879433240781472 else
+  if i.lo = 6000 then 2398495011855641820 else
+  if i.lo = 6300 then 2397525970506952728 else
+  if i.lo = 6600 then 2319787218238301920 else
+  if i.lo = 6900 then 2245029817749626123 else
+  if i.lo = 7200 then 2009665261617661813 else
+  if i.lo = 7500 then 1481617363927935696 else
   0
 theorem audited1 : audit 12176043 16374 price1 (lane 1) = true := by decide +kernel
 def price2 (i : Bin) : ℕ :=
-  if i.lo = 0 then 1743261209704147399 else
-  if i.lo = 2500 then 1966372008862068381 else
-  if i.lo = 3700 then 2127389876727761653 else
-  if i.lo = 4500 then 2174045602863129826 else
-  if i.lo = 5000 then 2155331652215080040 else
-  if i.lo = 5400 then 2171102412026357117 else
-  if i.lo = 5700 then 2133130935265905428 else
-  if i.lo = 6000 then 2092447480226909963 else
-  if i.lo = 6300 then 2044376315576775224 else
-  if i.lo = 6600 then 1826231569660409532 else
-  if i.lo = 6900 then 1469650237606451040 else
+  if i.lo = 0 then 1845179429756741846 else
+  if i.lo = 2500 then 2080734691142889476 else
+  if i.lo = 3700 then 2250865909115257835 else
+  if i.lo = 4500 then 2300079520270654108 else
+  if i.lo = 5000 then 2280127171113216079 else
+  if i.lo = 5400 then 2296560983268128549 else
+  if i.lo = 5700 then 2257299954507161728 else
+  if i.lo = 6000 then 2214043118653298897 else
+  if i.lo = 6300 then 2162735038303650563 else
+  if i.lo = 6600 then 1931915761916935160 else
+  if i.lo = 6900 then 1553424805352037095 else
   0
-theorem audited2 : audit 12559854 17484 price2 (lane 2) = true := by decide +kernel
+theorem audited2 : audit 12559854 17555 price2 (lane 2) = true := by decide +kernel
 def price3 (i : Bin) : ℕ :=
-  if i.lo = 0 then 1838539367360186319 else
-  if i.lo = 2500 then 2071416542957323967 else
-  if i.lo = 3700 then 2196736508295232311 else
-  if i.lo = 4500 then 2267900277676305566 else
-  if i.lo = 5000 then 2319356684759974412 else
-  if i.lo = 5400 then 2299266758816845627 else
-  if i.lo = 5700 then 2299095448410905414 else
-  if i.lo = 6000 then 2305523617302904787 else
-  if i.lo = 6300 then 2296234186954761615 else
-  if i.lo = 6600 then 2234710210301004574 else
-  if i.lo = 6900 then 2166910242943280210 else
-  if i.lo = 7200 then 2054134413349357084 else
-  if i.lo = 7500 then 1356974195360361264 else
+  if i.lo = 0 then 1943336112980918697 else
+  if i.lo = 2500 then 2189487287297946772 else
+  if i.lo = 3700 then 2321950490927330345 else
+  if i.lo = 4500 then 2397170595186930660 else
+  if i.lo = 5000 then 2451560019122768708 else
+  if i.lo = 5400 then 2430324965106989970 else
+  if i.lo = 5700 then 2430143891890804236 else
+  if i.lo = 6000 then 2436938466125136041 else
+  if i.lo = 6300 then 2427119539348004027 else
+  if i.lo = 6600 then 2362088696274946081 else
+  if i.lo = 6900 then 2290424131457790329 else
+  if i.lo = 7200 then 2171220079227773515 else
+  if i.lo = 7500 then 1434321727370460064 else
   0
-theorem audited3 : audit 12087628 16095 price3 (lane 3) = true := by decide +kernel
-def price4 (_ : Bin) : ℕ := 2248239419901270561
-theorem audited4 : audit 13747660 11070 price4 (lane 4) = true := by decide +kernel
+theorem audited3 : audit 12096628 16095 price3 (lane 3) = true := by decide +kernel
+def price4 (_ : Bin) : ℕ := 2537474575885438349
+theorem audited4 : audit 13706000 10751 price4 (lane 4) = true := by decide +kernel
 
 def price (k : ℕ) : Bin → ℕ :=
   match k with
@@ -2699,7 +3445,7 @@ theorem below {i j : Bin} {limit M E : ℕ} (hs : s.valid i.hi limit = true)
     (hf : (Settlement.mkFrame M E i j).safe limit)
     {card : ℕ} (he : (card:ℚ)/Settlement.scale ≤
         (∑ a ∈ I, (r a).N) + (Settlement.mkFrame M E i j).bill) :
-    card < 250220000000000000 := by
+    card < 264940000000000000 := by
   obtain ⟨_,_,_,_,_,_,_,_,_,_,hb⟩ := hf
   have hu := total hs hc hq
   apply (Nat.cast_lt (α:=ℚ)).mp
@@ -2717,903 +3463,903 @@ set_option maxHeartbeats 3200000
 set_option autoImplicit false
 namespace Iris71.Certificate.Corridor.Auction
 open Settlement
-def a0_0 : Scheme := ⟨447785031,[
-    ⟨1,5000000,0,2263949055,16651941234060000⟩,
-    ⟨2,4900000,0,259647984,45141062143419083⟩,
-    ⟨2,5000000,0,183248517,47197159817011832⟩,
-    ⟨3,4900000,0,29025445,45141062143419083⟩,
-    ⟨3,5000000,0,81861226,47197159817011832⟩,
-    ⟨0,4200000,4,178003684,18505479590680000⟩,
-    ⟨0,4400000,1,28898577,19434236408280000⟩,
-    ⟨0,4600000,2,734351965,20362993225880000⟩,
-    ⟨0,4600000,4,540190797,20362993225880000⟩,
-    ⟨0,4600000,5,578939479,20362993225880000⟩,
-    ⟨0,4800000,6,200545459,21291750043480000⟩,
-    ⟨0,5000000,4,435452843,22220506861080000⟩,
-    ⟨0,5000000,5,625586014,22220506861080000⟩,
-    ⟨0,5000000,7,36138721,22220506861080000⟩,
-    ⟨0,5000000,8,1195520239,22220506861080000⟩,
-    ⟨0,5200000,2,954770529,23149263678680000⟩,
-    ⟨0,5200000,4,217727174,23149263678680000⟩,
-    ⟨0,5200000,6,535761393,23149263678680000⟩,
-    ⟨0,5200000,7,993145729,23149263678680000⟩,
-    ⟨0,5200000,8,148865248,23149263678680000⟩]⟩
-def a0_1 : Scheme := ⟨431926554,[
-    ⟨0,5300000,0,1724050976,23613642087480000⟩,
-    ⟨1,5100000,0,2210194977,17145909888064902⟩,
-    ⟨2,5000000,0,47887076,46188798725857469⟩,
-    ⟨2,5100000,0,344577688,48344428846897692⟩,
-    ⟨3,4900000,0,157389002,44272157556493426⟩,
-    ⟨0,4600000,2,719464367,20362993225880000⟩,
-    ⟨0,4600000,3,156724514,20362993225880000⟩,
-    ⟨0,4800000,2,225574984,21291750043480000⟩,
-    ⟨0,5000000,2,85438288,22220506861080000⟩,
-    ⟨0,5000000,3,579659187,22220506861080000⟩,
-    ⟨0,5200000,2,429823367,23149263678680000⟩,
-    ⟨0,5200000,5,999685694,23149263678680000⟩,
-    ⟨0,5200000,8,279356238,23149263678680000⟩,
-    ⟨0,5400000,7,111832716,24947000348508192⟩]⟩
-def a0_2 : Scheme := ⟨429324667,[
-    ⟨0,5400000,0,1072893616,24095347748147286⟩,
-    ⟨1,5100000,0,2210195002,17093714262914751⟩,
-    ⟨2,5000000,0,289222468,45462882901756598⟩,
-    ⟨2,5100000,0,108988327,47495071160716158⟩,
-    ⟨3,4900000,0,139932111,43644981546151948⟩,
-    ⟨3,5000000,0,17031177,45462882901756598⟩,
-    ⟨0,4200000,1,102454207,18505479590680000⟩,
-    ⟨0,4400000,4,696660920,19434236408280000⟩,
-    ⟨0,4600000,8,515033228,20362993225880000⟩,
-    ⟨0,5200000,3,587177225,23149263678680000⟩,
-    ⟨0,5400000,2,1450166570,24095347748147286⟩,
-    ⟨0,5400000,4,1120538440,24095347748147286⟩,
-    ⟨0,5400000,8,486876843,24095347748147286⟩]⟩
-def a0_3 : Scheme := ⟨425414186,[
-    ⟨0,5400000,0,1265785414,24095347748147286⟩,
-    ⟨1,5100000,0,2210194994,17071240477066182⟩,
-    ⟨2,5000000,0,269691446,44767984414574048⟩,
-    ⟨2,5100000,0,128054341,46685880889139289⟩,
-    ⟨3,5000000,0,153550288,44767984414574048⟩,
-    ⟨0,4800000,7,327455051,21291750043480000⟩,
-    ⟨0,4800000,8,380455586,21291750043480000⟩,
-    ⟨0,5200000,1,358826850,23149263678680000⟩,
-    ⟨0,5200000,4,503887954,23149263678680000⟩,
-    ⟨0,5400000,2,1235837628,24095347748147286⟩,
-    ⟨0,5400000,3,80222036,24095347748147286⟩,
-    ⟨0,5400000,4,118573928,24095347748147286⟩,
-    ⟨0,5400000,5,487745991,24095347748147286⟩,
-    ⟨0,5400000,6,505680212,24095347748147286⟩,
-    ⟨0,5400000,7,527005637,24095347748147286⟩]⟩
-def a0_4 : Scheme := ⟨411309410,[
-    ⟨0,5500000,0,1411282105,24519414095268010⟩,
-    ⟨1,5200000,0,2158795091,17557262509097421⟩,
-    ⟨2,5100000,0,328022518,46067766635380443⟩,
-    ⟨2,5200000,0,61829915,48112051446269671⟩,
-    ⟨3,5100000,0,149894310,46067766635380443⟩,
-    ⟨0,5000000,1,230489246,22036671529785000⟩,
-    ⟨0,5200000,1,39948487,22958831329136246⟩,
-    ⟨0,5200000,2,149333999,22958831329136246⟩,
-    ⟨0,5400000,1,20664672,23967750681001512⟩,
-    ⟨0,5400000,2,760964696,23967750681001512⟩,
-    ⟨0,5400000,4,1773278146,23967750681001512⟩,
-    ⟨0,5400000,8,1217106235,23967750681001512⟩]⟩
-def a0_5 : Scheme := ⟨404822945,[
-    ⟨0,5500000,0,1790553373,24003376889108413⟩,
-    ⟨1,5200000,0,2159139624,17409133461354076⟩,
-    ⟨2,5100000,0,281013554,45597317162927382⟩,
-    ⟨2,5200000,0,107033440,47582344426374289⟩,
-    ⟨3,5100000,0,150780301,45597317162927382⟩,
-    ⟨0,5200000,2,59151942,22532983358586482⟩,
-    ⟨0,5400000,1,372135056,23490426403117206⟩,
-    ⟨0,5400000,2,667508100,23490426403117206⟩,
-    ⟨0,5400000,4,1273638983,23490426403117206⟩,
-    ⟨0,5600000,1,101558499,25920143944193367⟩,
-    ⟨0,5600000,2,467442841,25920143944193367⟩,
-    ⟨0,5600000,4,235661231,25920143944193367⟩]⟩
-def a0_6 : Scheme := ⟨403292178,[
-    ⟨0,5500000,0,1095604420,23637844368954454⟩,
-    ⟨1,5200000,0,2162080377,17265957091079405⟩,
-    ⟨2,5100000,0,154339101,45157759605731025⟩,
-    ⟨2,5200000,0,224682928,47073759692298701⟩,
-    ⟨3,4900000,0,29805425,41838622950820814⟩,
-    ⟨3,5000000,0,89131557,43422184628459078⟩,
-    ⟨3,5100000,0,42947172,45157759605731025⟩,
-    ⟨0,5000000,2,603887431,21311699557995000⟩,
-    ⟨0,5200000,6,724126679,22202470699395000⟩,
-    ⟨0,5400000,2,282515671,23144076402642267⟩,
-    ⟨0,5400000,6,812206625,23144076402642267⟩,
-    ⟨0,5400000,8,105821909,23144076402642267⟩,
-    ⟨0,5600000,1,198412013,24692944419673479⟩,
-    ⟨0,5600000,2,852378165,24692944419673479⟩,
-    ⟨0,5600000,4,260513368,24692944419673479⟩,
-    ⟨0,5600000,6,369352228,24692944419673479⟩,
-    ⟨0,5600000,8,317457594,24692944419673479⟩]⟩
-def a0_7 : Scheme := ⟨401713874,[
-    ⟨0,5600000,0,777312862,23849322610369018⟩,
-    ⟨1,5200000,0,2175132332,17135020711309424⟩,
-    ⟨2,5200000,0,348452086,46663473395185969⟩,
-    ⟨3,5000000,0,136439332,43103309390026693⟩,
-    ⟨3,5100000,0,58715968,44796063634494372⟩,
-    ⟨0,4600000,4,75222303,19294309633620000⟩,
-    ⟨0,4800000,1,11971338,20174323756020000⟩,
-    ⟨0,4800000,2,432257142,20174323756020000⟩,
-    ⟨0,5000000,2,434366833,21054337878420000⟩,
-    ⟨0,5000000,4,162296257,21054337878420000⟩,
-    ⟨0,5200000,2,346786054,21938401237943813⟩,
-    ⟨0,5400000,6,248972731,22862170126297467⟩,
-    ⟨0,5600000,1,247489649,23849322610369018⟩,
-    ⟨0,5600000,2,464199818,23849322610369018⟩,
-    ⟨0,5600000,4,16812022,23849322610369018⟩,
-    ⟨0,5600000,6,2067925394,23849322610369018⟩,
-    ⟨0,5600000,8,553517115,23849322610369018⟩]⟩
-def a0_8 : Scheme := ⟨393675973,[
-    ⟨0,5600000,0,894231425,23596314807399761⟩,
-    ⟨1,5200000,0,641541627,17017141040412487⟩,
-    ⟨1,5300000,0,1498871587,18107775224269654⟩,
-    ⟨2,5200000,0,164263211,46656735320216714⟩,
-    ⟨2,5300000,0,179723232,48727117636421553⟩,
-    ⟨3,5100000,0,192262570,44791446235181247⟩,
-    ⟨0,4800000,2,82095222,19971642859000000⟩,
-    ⟨0,5200000,1,40127939,21714235177670929⟩,
-    ⟨0,5200000,2,800919465,21714235177670929⟩,
-    ⟨0,5400000,1,148526220,22622076920353362⟩,
-    ⟨0,5400000,8,251538878,22622076920353362⟩,
-    ⟨0,5600000,1,45360584,23596314807399761⟩,
-    ⟨0,5600000,2,784324475,23596314807399761⟩,
-    ⟨0,5600000,4,103433504,23596314807399761⟩,
-    ⟨0,5600000,6,2297351897,23596314807399761⟩,
-    ⟨0,5600000,8,251538878,23596314807399761⟩]⟩
-def a0_9 : Scheme := ⟨388813680,[
-    ⟨0,5600000,0,844001526,23346748220921817⟩,
-    ⟨1,5300000,0,2122401057,17315825888580476⟩,
-    ⟨2,5200000,0,118458050,46198207586257189⟩,
-    ⟨2,5300000,0,231581207,48205063416693003⟩,
-    ⟨3,5100000,0,174669142,44385537835357247⟩,
-    ⟨3,5200000,0,8364277,46198207586257189⟩,
-    ⟨0,5000000,2,668935953,20623803842895000⟩,
-    ⟨0,5200000,1,53928398,21485822812295000⟩,
-    ⟨0,5200000,2,219896747,21485822812295000⟩,
-    ⟨0,5400000,6,158298936,22381877417665601⟩,
-    ⟨0,5400000,8,245187088,22381877417665601⟩,
-    ⟨0,5600000,1,163672749,23346748220921817⟩,
-    ⟨0,5600000,2,739360332,23346748220921817⟩,
-    ⟨0,5600000,4,434039510,23346748220921817⟩,
-    ⟨0,5600000,6,2028915217,23346748220921817⟩,
-    ⟨0,5600000,8,245187088,23346748220921817⟩]⟩
-def a0_10 : Scheme := ⟨388283488,[
-    ⟨0,5600000,0,753324462,23149611545790150⟩,
-    ⟨1,5300000,0,2120170738,17218072862841839⟩,
-    ⟨2,5200000,0,111369756,45965335453266380⟩,
-    ⟨2,5300000,0,243118861,47937617940700811⟩,
-    ⟨3,5000000,0,47626564,42553584006438079⟩,
-    ⟨3,5100000,0,116752139,44180768979447098⟩,
-    ⟨3,5200000,0,13790669,45965335453266380⟩,
-    ⟨0,4800000,2,57915915,19589247742610000⟩,
-    ⟨0,5200000,1,56697718,21298252242288847⟩,
-    ⟨0,5200000,2,894848147,21298252242288847⟩,
-    ⟨0,5400000,1,116285512,22190861354161395⟩,
-    ⟨0,5400000,2,349876701,22190861354161395⟩,
-    ⟨0,5400000,6,227476372,22190861354161395⟩,
-    ⟨0,5400000,8,252641733,22190861354161395⟩,
-    ⟨0,5600000,1,48294302,23149611545790150⟩,
-    ⟨0,5600000,2,244413397,23149611545790150⟩,
-    ⟨0,5600000,4,443828832,23149611545790150⟩,
-    ⟨0,5600000,6,2242120632,23149611545790150⟩,
-    ⟨0,5600000,8,230644742,23149611545790150⟩]⟩
-def a0_11 : Scheme := ⟨387350003,[
-    ⟨0,5600000,0,626008461,22963988230702299⟩,
-    ⟨1,5300000,0,2127690903,17125046580358913⟩,
-    ⟨2,5200000,0,24915786,45801256296381444⟩,
-    ⟨2,5300000,0,312062480,47750361998603162⟩,
-    ⟨3,5100000,0,177310182,44036484133491832⟩,
-    ⟨3,5200000,0,19380532,45801256296381444⟩,
-    ⟨0,5200000,2,650654329,21123147790522683⟩,
-    ⟨0,5400000,2,71590797,22011649082835481⟩,
-    ⟨0,5400000,3,248792685,22011649082835481⟩,
-    ⟨0,5400000,6,619518609,22011649082835481⟩,
-    ⟨0,5600000,2,856979929,22963988230702299⟩,
-    ⟨0,5600000,3,501038061,22963988230702299⟩,
-    ⟨0,5600000,4,1406221234,22963988230702299⟩,
-    ⟨0,5600000,6,509933273,22963988230702299⟩,
-    ⟨0,5600000,8,545330771,22963988230702299⟩]⟩
-def a0_12 : Scheme := ⟨393394220,[
-    ⟨0,5600000,0,521197378,22795551963510377⟩,
-    ⟨1,5300000,0,1835824317,17038006934841785⟩,
-    ⟨2,5300000,0,336610184,47648799716468915⟩,
-    ⟨3,5100000,0,196899877,43959559336880057⟩,
-    ⟨0,4200000,2,185724520,16756542344360000⟩,
-    ⟨0,5200000,2,802567600,20964763671192183⟩,
-    ⟨0,5200000,3,222401684,20964763671192183⟩,
-    ⟨0,5400000,3,129766132,21849822791703845⟩,
-    ⟨0,5400000,8,316413838,21849822791703845⟩,
-    ⟨0,5600000,2,444835046,22795551963510377⟩,
-    ⟨0,5600000,3,217415099,22795551963510377⟩,
-    ⟨0,5600000,6,2403546216,22795551963510377⟩,
-    ⟨0,5600000,7,702787219,22795551963510377⟩,
-    ⟨0,5600000,8,421885118,22795551963510377⟩]⟩
-def a0_13 : Scheme := ⟨393161654,[
-    ⟨0,5600000,0,536431413,22643771734952666⟩,
-    ⟨1,5300000,0,1824332635,16959837482569933⟩,
-    ⟨2,5300000,0,340657140,47552263835579300⟩,
-    ⟨3,5100000,0,191748363,43887276644780449⟩,
-    ⟨0,5000000,2,877500085,19984444335075000⟩,
-    ⟨0,5400000,2,324647805,21703777113889455⟩,
-    ⟨0,5400000,3,626142473,21703777113889455⟩,
-    ⟨0,5400000,8,209918870,21703777113889455⟩,
-    ⟨0,5600000,2,288302800,22643771734952666⟩,
-    ⟨0,5600000,4,33147337,22643771734952666⟩,
-    ⟨0,5600000,6,2458615335,22643771734952666⟩,
-    ⟨0,5600000,7,563513244,22643771734952666⟩,
-    ⟨0,5600000,8,419837740,22643771734952666⟩]⟩
-def a0_14 : Scheme := ⟨391857807,[
-    ⟨0,5600000,0,530537432,22485162884186537⟩,
-    ⟨1,5300000,0,1818249075,16869823188949310⟩,
-    ⟨2,5300000,0,346304786,47342602958733686⟩,
-    ⟨3,5100000,0,184559274,43718585921712807⟩,
-    ⟨0,5200000,2,1024025526,20674686570650517⟩,
-    ⟨0,5400000,1,12262012,21550194824723532⟩,
-    ⟨0,5400000,6,399654509,21550194824723532⟩,
-    ⟨0,5400000,8,270424265,21550194824723532⟩,
-    ⟨0,5600000,2,392023890,22485162884186537⟩,
-    ⟨0,5600000,3,831947237,22485162884186537⟩,
-    ⟨0,5600000,6,2541232079,22485162884186537⟩,
-    ⟨0,5600000,8,330663963,22485162884186537⟩]⟩
-def a0_15 : Scheme := ⟨391632926,[
-    ⟨0,5600000,0,429594470,22377979697340351⟩,
-    ⟨1,5300000,0,1815393927,16813977327361628⟩,
-    ⟨2,5200000,0,7718469,45359314565682909⟩,
-    ⟨2,5300000,0,340032224,47246233931215495⟩,
-    ⟨3,5100000,0,182942027,43644226147068537⟩,
-    ⟨0,5400000,6,1551725610,21446810777498225⟩,
-    ⟨0,5400000,8,211695274,21446810777498225⟩,
-    ⟨0,5600000,2,1530793569,22377979697340351⟩,
-    ⟨0,5600000,3,710870870,22377979697340351⟩,
-    ⟨0,5600000,6,1071673021,22377979697340351⟩,
-    ⟨0,5600000,7,520528258,22377979697340351⟩,
-    ⟨0,5600000,8,409031545,22377979697340351⟩]⟩
-def a0_16 : Scheme := ⟨392198708,[
-    ⟨0,5600000,0,464215034,22251716810158640⟩,
-    ⟨1,5300000,0,1812502472,16746104311891239⟩,
-    ⟨2,5200000,0,280881353,45224987759419699⟩,
-    ⟨2,5300000,0,71533246,47094575604857070⟩,
-    ⟨3,5100000,0,184907876,43524237913486659⟩,
-    ⟨0,5200000,2,392020554,20456039566203982⟩,
-    ⟨0,5200000,3,356232211,20456039566203982⟩,
-    ⟨0,5400000,2,230351934,21325080316008462⟩,
-    ⟨0,5600000,1,114207814,22251716810158640⟩,
-    ⟨0,5600000,3,245381432,22251716810158640⟩,
-    ⟨0,5600000,6,495965442,22251716810158640⟩,
-    ⟨0,5600000,8,4034498954,22251716810158640⟩]⟩
-def a0_17 : Scheme := ⟨391961808,[
-    ⟨0,5600000,0,395040727,22167105687135733⟩,
-    ⟨1,5300000,0,1810957131,16701089666523545⟩,
-    ⟨2,5200000,0,270353103,45223986806773775⟩,
-    ⟨2,5300000,0,81246763,47092394783925415⟩,
-    ⟨3,5100000,0,185640391,43523134397098419⟩,
-    ⟨0,5200000,3,424744563,20376305130780934⟩,
-    ⟨0,5400000,2,684637983,21243893324636070⟩,
-    ⟨0,5400000,3,227235675,21243893324636070⟩,
-    ⟨0,5400000,8,994362680,21243893324636070⟩,
-    ⟨0,5600000,3,310168217,22167105687135733⟩,
-    ⟨0,5600000,4,506651046,22167105687135733⟩,
-    ⟨0,5600000,8,2864088403,22167105687135733⟩]⟩
-def a0_18 : Scheme := ⟨391770196,[
-    ⟨0,5600000,0,336724863,22080004632929284⟩,
-    ⟨1,5300000,0,1808310509,16656380064391171⟩,
-    ⟨2,5200000,0,262809626,45136311181377868⟩,
-    ⟨2,5300000,0,88323329,46993012672733699⟩,
-    ⟨3,5100000,0,186016505,43446317252694213⟩,
-    ⟨0,5000000,2,598448789,19474514675055000⟩,
-    ⟨0,5200000,1,131723332,20292782377000048⟩,
-    ⟨0,5400000,3,158898502,21159258671025264⟩,
-    ⟨0,5600000,3,475717441,22080004632929284⟩,
-    ⟨0,5600000,6,565863070,22080004632929284⟩,
-    ⟨0,5600000,8,4194220822,22080004632929284⟩]⟩
-def a0_19 : Scheme := ⟨390447361,[
-    ⟨0,5600000,0,410793733,22031707637401368⟩,
-    ⟨1,5300000,0,1807583917,16630684136611835⟩,
-    ⟨2,5300000,0,346990889,46991975176002185⟩,
-    ⟨3,5100000,0,183685909,43445307451619562⟩,
-    ⟨0,4800000,6,110620400,18618331604285000⟩,
-    ⟨0,5200000,2,75128630,20247558031871599⟩,
-    ⟨0,5200000,3,317929503,20247558031871599⟩,
-    ⟨0,5400000,2,25935435,21112592602592145⟩,
-    ⟨0,5400000,3,385256111,21112592602592145⟩,
-    ⟨0,5400000,8,2728425830,21112592602592145⟩,
-    ⟨0,5600000,1,77149316,22031707637401368⟩,
-    ⟨0,5600000,2,517027635,22031707637401368⟩,
-    ⟨0,5600000,3,90282798,22031707637401368⟩,
-    ⟨0,5600000,6,406874222,22031707637401368⟩,
-    ⟨0,5600000,8,1224376662,22031707637401368⟩]⟩
-def a0_20 : Scheme := ⟨390203061,[
-    ⟨0,5600000,0,374891087,21979216595184695⟩,
-    ⟨1,5300000,0,1806556842,16603356094704756⟩,
-    ⟨2,5300000,0,347526370,46888010211951821⟩,
-    ⟨3,5100000,0,132266583,43364340443362959⟩,
-    ⟨3,5200000,0,49557748,45043704368349963⟩,
-    ⟨0,5000000,2,617991219,19378640706810000⟩,
-    ⟨0,5000000,8,126432119,19378640706810000⟩,
-    ⟨0,5200000,3,45990520,20197367234296247⟩,
-    ⟨0,5400000,6,1496005812,21060531504516816⟩,
-    ⟨0,5400000,8,406545097,21060531504516816⟩,
-    ⟨0,5600000,2,560057711,21979216595184695⟩,
-    ⟨0,5600000,3,702047915,21979216595184695⟩,
-    ⟨0,5600000,7,712250956,21979216595184695⟩,
-    ⟨0,5600000,8,1362602972,21979216595184695⟩]⟩
-def a0_21 : Scheme := ⟨389638442,[
-    ⟨0,5600000,0,384998493,21930334971045865⟩,
-    ⟨1,5300000,0,1806382488,16577299728812574⟩,
-    ⟨2,5300000,0,218326549,46886605105158646⟩,
-    ⟨2,5400000,0,125639913,48927120900888777⟩,
-    ⟨3,5100000,0,183901003,43363695199040550⟩,
-    ⟨0,5000000,2,634912471,19333400182635000⟩,
-    ⟨0,5200000,3,321340980,20151076960074859⟩,
-    ⟨0,5400000,3,382178647,21013211880337050⟩,
-    ⟨0,5600000,3,324536443,21930334971045865⟩,
-    ⟨0,5600000,6,984258915,21930334971045865⟩,
-    ⟨0,5600000,8,3361388511,21930334971045865⟩]⟩
-def a0_22 : Scheme := ⟨388477429,[
-    ⟨0,5600000,0,412121784,21878816778358151⟩,
-    ⟨1,5300000,0,1806012368,16549894528089666⟩,
-    ⟨2,5300000,0,26487919,46885766593355856⟩,
-    ⟨2,5400000,0,313959921,48925328654401578⟩,
-    ⟨3,5100000,0,108965282,43363144224120564⟩,
-    ⟨3,5200000,0,72246383,45042922181299973⟩,
-    ⟨0,5000000,2,476149442,19286362010520000⟩,
-    ⟨0,5400000,3,703948108,20964035755266060⟩,
-    ⟨0,5400000,6,1576287882,20964035755266060⟩,
-    ⟨0,5400000,8,1100129876,20964035755266060⟩,
-    ⟨0,5600000,2,658433201,21878816778358151⟩,
-    ⟨0,5600000,3,327190509,21878816778358151⟩,
-    ⟨0,5600000,6,716134933,21878816778358151⟩,
-    ⟨0,5600000,8,387517075,21878816778358151⟩]⟩
-def a0_23 : Scheme := ⟨387992256,[
-    ⟨0,5600000,0,349730756,21822505661790638⟩,
-    ⟨1,5300000,0,1804799473,16522976265400161⟩,
-    ⟨2,5400000,0,341096101,48803291075118042⟩,
-    ⟨3,5200000,0,177104780,44949293967242765⟩,
-    ⟨0,4800000,2,6516446,18430291964840000⟩,
-    ⟨0,5000000,2,769468604,19234230545640000⟩,
-    ⟨0,5200000,2,159908706,20049482280777012⟩,
-    ⟨0,5200000,3,323092368,20049482280777012⟩,
-    ⟨0,5400000,3,394916459,20911908704629929⟩,
-    ⟨0,5600000,2,81334944,21822505661790638⟩,
-    ⟨0,5600000,3,89975331,21822505661790638⟩,
-    ⟨0,5600000,6,1108435844,21822505661790638⟩,
-    ⟨0,5600000,7,567439385,21822505661790638⟩,
-    ⟨0,5600000,8,2573640109,21822505661790638⟩]⟩
-def a0_24 : Scheme := ⟨387880370,[
-    ⟨0,5600000,0,302434519,21770398782713672⟩,
-    ⟨1,5300000,0,1803893335,16496425991582438⟩,
-    ⟨2,5400000,0,341012172,48801495049694910⟩,
-    ⟨3,5200000,0,177211503,44948609906089596⟩,
-    ⟨0,5000000,2,740861369,19187491991085000⟩,
-    ⟨0,5200000,3,338124095,20001315308991990⟩,
-    ⟨0,5400000,2,171347758,20862679092180354⟩,
-    ⟨0,5600000,2,466555181,21770398782713672⟩,
-    ⟨0,5600000,3,515472070,21770398782713672⟩,
-    ⟨0,5600000,6,2326363079,21770398782713672⟩,
-    ⟨0,5600000,7,533968362,21770398782713672⟩,
-    ⟨0,5600000,8,1075825271,21770398782713672⟩]⟩
-def a0_25 : Scheme := ⟨387768616,[
-    ⟨0,5600000,0,275794873,21717894115961162⟩,
-    ⟨1,5300000,0,1802968628,16469852984790309⟩,
-    ⟨2,5400000,0,340928461,48799608354281502⟩,
-    ⟨3,5200000,0,177317950,44948246023026719⟩,
-    ⟨0,5200000,3,292856292,19952481355464171⟩,
-    ⟨0,5400000,2,789559929,20812664494910718⟩,
-    ⟨0,5400000,3,472483374,20812664494910718⟩,
-    ⟨0,5600000,3,341084942,21717894115961162⟩,
-    ⟨0,5600000,6,1383729679,21717894115961162⟩,
-    ⟨0,5600000,8,2934770607,21717894115961162⟩]⟩
-def a0_26 : Scheme := ⟨389635857,[
-    ⟨0,5600000,0,974629246,21659614537509975⟩,
-    ⟨1,5300000,0,1801333912,16442441556696345⟩,
-    ⟨2,5300000,0,346352836,46672647490744814⟩,
-    ⟨3,5100000,0,184498110,43196071025580834⟩,
-    ⟨0,4200000,2,18240462,15896463261310000⟩,
-    ⟨0,5000000,2,46291394,19087723138110000⟩,
-    ⟨0,5000000,3,29508197,19087723138110000⟩,
-    ⟨0,5200000,2,115974938,19895632475125764⟩,
-    ⟨0,5200000,3,273129277,19895632475125764⟩,
-    ⟨0,5400000,1,94937370,20755023952428231⟩,
-    ⟨0,5400000,8,173919034,20755023952428231⟩,
-    ⟨0,5600000,1,78992371,21659614537509975⟩,
-    ⟨0,5600000,2,603242506,21659614537509975⟩,
-    ⟨0,5600000,3,47828854,21659614537509975⟩,
-    ⟨0,5600000,4,2124203066,21659614537509975⟩,
-    ⟨0,5600000,6,644217431,21659614537509975⟩,
-    ⟨0,5600000,8,324806269,21659614537509975⟩]⟩
-def a0_27 : Scheme := ⟨389509977,[
-    ⟨0,5600000,0,948924224,21605009471396455⟩,
-    ⟨1,5300000,0,1800385908,16414171379431420⟩,
-    ⟨2,5300000,0,346247731,46671463490199068⟩,
-    ⟨3,5100000,0,184631901,43195598691644646⟩,
-    ⟨0,4400000,2,9022501,16650779930595000⟩,
-    ⟨0,5000000,1,45794916,19037988522795000⟩,
-    ⟨0,5200000,3,144259607,19844530617293986⟩,
-    ⟨0,5400000,1,45188845,20701482971538954⟩,
-    ⟨0,5400000,2,199571864,20701482971538954⟩,
-    ⟨0,5400000,3,190966463,20701482971538954⟩,
-    ⟨0,5600000,1,95936670,21605009471396455⟩,
-    ⟨0,5600000,2,638976311,21605009471396455⟩,
-    ⟨0,5600000,4,2112596522,21605009471396455⟩,
-    ⟨0,5600000,6,700768944,21605009471396455⟩,
-    ⟨0,5600000,8,439628050,21605009471396455⟩]⟩
-def a0_28 : Scheme := ⟨389458856,[
-    ⟨0,5600000,0,920326682,21551661574623124⟩,
-    ⟨1,5300000,0,1797144078,16386982407658322⟩,
-    ⟨2,5300000,0,346136082,46670344304131813⟩,
-    ⟨3,5100000,0,184774024,43195115259442542⟩,
-    ⟨0,5000000,8,104589252,18989452325085000⟩,
-    ⟨0,5200000,1,48538177,19794043927386078⟩,
-    ⟨0,5400000,3,351295145,20649332894929452⟩,
-    ⟨0,5400000,4,77230372,20649332894929452⟩,
-    ⟨0,5400000,8,523448377,20649332894929452⟩,
-    ⟨0,5600000,1,141456579,21551661574623124⟩,
-    ⟨0,5600000,2,722676675,21551661574623124⟩,
-    ⟨0,5600000,4,2049787249,21551661574623124⟩,
-    ⟨0,5600000,6,322946519,21551661574623124⟩,
-    ⟨0,5600000,8,335605997,21551661574623124⟩]⟩
-def a0_29 : Scheme := ⟨388851381,[
-    ⟨0,5600000,0,901773662,21483328985930104⟩,
-    ⟨1,5300000,0,1796405201,16353423990077695⟩,
-    ⟨2,5300000,0,348393902,46560182265928946⟩,
-    ⟨3,5200000,0,177669731,44756563551578333⟩,
-    ⟨0,5000000,8,79333164,18926235426780000⟩,
-    ⟨0,5200000,1,33851763,19728930819935874⟩,
-    ⟨0,5200000,3,102447696,19728930819935874⟩,
-    ⟨0,5200000,6,129741405,19728930819935874⟩,
-    ⟨0,5400000,1,149347863,20582221919184744⟩,
-    ⟨0,5400000,8,394630627,20582221919184744⟩,
-    ⟨0,5600000,2,777224100,21483328985930104⟩,
-    ⟨0,5600000,3,323260847,21483328985930104⟩,
-    ⟨0,5600000,4,2111553226,21483328985930104⟩,
-    ⟨0,5600000,6,301097105,21483328985930104⟩,
-    ⟨0,5600000,8,302860836,21483328985930104⟩]⟩
-def a0_30 : Scheme := ⟨388651475,[
-    ⟨0,5600000,0,867792235,21384116848991599⟩,
-    ⟨1,5300000,0,1793937874,16303347479676473⟩,
-    ⟨2,5300000,0,348289402,46558336686119182⟩,
-    ⟨3,5200000,0,177799661,44755159311532488⟩,
-    ⟨0,5400000,1,83892653,20485463330490660⟩,
-    ⟨0,5400000,3,438300111,20485463330490660⟩,
-    ⟨0,5400000,8,268288897,20485463330490660⟩,
-    ⟨0,5600000,2,895265508,21384116848991599⟩,
-    ⟨0,5600000,3,297963486,21384116848991599⟩,
-    ⟨0,5600000,4,1756765105,21384116848991599⟩,
-    ⟨0,5600000,6,218242294,21384116848991599⟩,
-    ⟨0,5600000,8,809888388,21384116848991599⟩]⟩
-def a0_31 : Scheme := ⟨386882492,[
-    ⟨0,5600000,0,840690842,21277134143689581⟩,
-    ⟨1,5300000,0,1792967673,16252953154322780⟩,
-    ⟨2,5400000,0,340243896,48417887912318847⟩,
-    ⟨3,5200000,0,178188436,44653571023179429⟩,
-    ⟨0,5200000,3,263688825,19533492140240449⟩,
-    ⟨0,5400000,2,68056761,20382234796048092⟩,
-    ⟨0,5400000,3,272337742,20382234796048092⟩,
-    ⟨0,5400000,6,179794681,20382234796048092⟩,
-    ⟨0,5600000,1,157717847,21277134143689581⟩,
-    ⟨0,5600000,2,783469645,21277134143689581⟩,
-    ⟨0,5600000,4,2091037977,21277134143689581⟩,
-    ⟨0,5600000,6,500456922,21277134143689581⟩,
-    ⟨0,5600000,8,505220202,21277134143689581⟩]⟩
-def a0_32 : Scheme := ⟨386751641,[
-    ⟨0,5600000,0,788820228,21167043063486662⟩,
-    ⟨1,5300000,0,1787631454,16201748514633590⟩,
-    ⟨2,5400000,0,340065209,48287775095739471⟩,
-    ⟨3,5200000,0,178415652,44554127661531157⟩,
-    ⟨0,5400000,2,34787926,20276581236641376⟩,
-    ⟨0,5400000,4,483350037,20276581236641376⟩,
-    ⟨0,5400000,6,299620769,20276581236641376⟩,
-    ⟨0,5600000,1,153997075,21167043063486662⟩,
-    ⟨0,5600000,2,850348018,21167043063486662⟩,
-    ⟨0,5600000,3,596329547,21167043063486662⟩,
-    ⟨0,5600000,4,1623731161,21167043063486662⟩,
-    ⟨0,5600000,6,392550850,21167043063486662⟩,
-    ⟨0,5600000,8,480416719,21167043063486662⟩]⟩
-def a0_33 : Scheme := ⟨386565169,[
-    ⟨0,5700000,0,659663452,21666980475019407⟩,
-    ⟨1,5300000,0,1784073029,16149855385523074⟩,
-    ⟨2,5400000,0,339891707,48284502624091188⟩,
-    ⟨3,5200000,0,178636276,44552681044084357⟩,
-    ⟨0,5000000,3,131537894,18536972805780000⟩,
-    ⟨0,5200000,3,224295376,19331509526347110⟩,
-    ⟨0,5200000,6,141510659,19331509526347110⟩,
-    ⟨0,5200000,8,118488710,19331509526347110⟩,
-    ⟨0,5400000,1,128735606,20173800812358528⟩,
-    ⟨0,5400000,2,4515697,20173800812358528⟩,
-    ⟨0,5400000,3,72780870,20173800812358528⟩,
-    ⟨0,5400000,8,128654102,20173800812358528⟩,
-    ⟨0,5600000,2,861215527,21059744163893175⟩,
-    ⟨0,5600000,3,319636378,21059744163893175⟩,
-    ⟨0,5600000,4,2107413491,21059744163893175⟩,
-    ⟨0,5600000,6,504476950,21059744163893175⟩,
-    ⟨0,5600000,8,385967501,21059744163893175⟩]⟩
-def a0_34 : Scheme := ⟨386471440,[
-    ⟨0,5700000,0,588982124,21477229656496335⟩,
-    ⟨1,5300000,0,1780262399,16114312876788311⟩,
-    ⟨2,5400000,0,339728844,48150438354693045⟩,
-    ⟨3,5200000,0,178843371,44447839877404229⟩,
-    ⟨0,5200000,6,146273134,19257234670335461⟩,
-    ⟨0,5400000,1,35706575,20100027075873921⟩,
-    ⟨0,5400000,4,672251677,20100027075873921⟩,
-    ⟨0,5600000,2,763883321,20979568292562269⟩,
-    ⟨0,5600000,3,1083842972,20979568292562269⟩,
-    ⟨0,5600000,4,1406678300,20979568292562269⟩,
-    ⟨0,5600000,6,576872085,20979568292562269⟩,
-    ⟨0,5600000,8,578136052,20979568292562269⟩]⟩
-def a0_35 : Scheme := ⟨386319257,[
-    ⟨0,5700000,0,556405465,21362239739567727⟩,
-    ⟨1,5300000,0,1779288920,16079839397941905⟩,
-    ⟨2,5400000,0,339641039,48148351698930984⟩,
-    ⟨3,5200000,0,178955023,44446932259489331⟩,
-    ⟨0,4200000,2,54616296,15324516893460000⟩,
-    ⟨0,4600000,4,44469781,16862736907860000⟩,
-    ⟨0,5000000,4,128336855,18400956922260000⟩,
-    ⟨0,5400000,3,854291310,20030841455175246⟩,
-    ⟨0,5600000,2,1090474136,20904717790630100⟩,
-    ⟨0,5600000,3,363527028,20904717790630100⟩,
-    ⟨0,5600000,4,1480982349,20904717790630100⟩,
-    ⟨0,5600000,6,765701770,20904717790630100⟩,
-    ⟨0,5600000,8,542400325,20904717790630100⟩]⟩
-def a0_36 : Scheme := ⟨386224986,[
-    ⟨0,5700000,0,536510653,21288140076086217⟩,
-    ⟨1,5300000,0,1775281509,16043675344897328⟩,
-    ⟨2,5400000,0,339539228,48146443053243174⟩,
-    ⟨3,5200000,0,179084484,44446615694399698⟩,
-    ⟨0,4800000,4,244217331,17565284214240000⟩,
-    ⟨0,5200000,3,305872699,19122024531452073⟩,
-    ⟨0,5400000,1,121910398,19956653335796115⟩,
-    ⟨0,5400000,3,202482407,19956653335796115⟩,
-    ⟨0,5600000,2,956617808,20831510592476238⟩,
-    ⟨0,5600000,3,366323656,20831510592476238⟩,
-    ⟨0,5600000,4,1890352617,20831510592476238⟩,
-    ⟨0,5600000,6,768058388,20831510592476238⟩,
-    ⟨0,5600000,8,503052507,20831510592476238⟩]⟩
-def a0_37 : Scheme := ⟨386132117,[
-    ⟨0,5700000,0,456965035,21203633288497869⟩,
-    ⟨1,5300000,0,1771174071,16006370928945362⟩,
-    ⟨2,5400000,0,339375256,48008438921507409⟩,
-    ⟨3,5200000,0,179292990,44339014389111190⟩,
-    ⟨0,5200000,3,527899120,19039144355187616⟩,
-    ⟨0,5200000,8,490056383,19039144355187616⟩,
-    ⟨0,5400000,1,97728169,19875738805499616⟩,
-    ⟨0,5400000,3,102956986,19875738805499616⟩,
-    ⟨0,5400000,4,98759424,19875738805499616⟩,
-    ⟨0,5600000,2,845489918,20749124320828528⟩,
-    ⟨0,5600000,3,375671584,20749124320828528⟩,
-    ⟨0,5600000,4,2009191227,20749124320828528⟩,
-    ⟨0,5600000,6,389867831,20749124320828528⟩,
-    ⟨0,5600000,8,572565817,20749124320828528⟩]⟩
-def a0_38 : Scheme := ⟨385974854,[
-    ⟨0,5700000,0,404689666,21135484410385683⟩,
-    ⟨1,5300000,0,1770116073,15970960315862208⟩,
-    ⟨2,5400000,0,339285979,48005952200436468⟩,
-    ⟨3,5200000,0,179406513,44338273665076237⟩,
-    ⟨0,5600000,2,277268977,20672031928692821⟩,
-    ⟨0,5600000,4,1780564016,20672031928692821⟩,
-    ⟨0,5600000,5,2190359722,20672031928692821⟩,
-    ⟨0,5600000,6,769715295,20672031928692821⟩,
-    ⟨0,5600000,8,590015753,20672031928692821⟩]⟩
-def a0_39 : Scheme := ⟨385822536,[
-    ⟨0,5700000,0,334989163,21059672440720977⟩,
-    ⟨1,5300000,0,1765729472,15933287999867392⟩,
-    ⟨2,5400000,0,339482090,47868177498038712⟩,
-    ⟨3,5200000,0,153629769,44230090152860308⟩,
-    ⟨3,5300000,0,24947204,45963834928659626⟩,
-    ⟨0,4800000,4,244552274,17347812166825000⟩,
-    ⟨0,5200000,1,70143364,18890205989897522⟩,
-    ⟨0,5400000,4,383857615,19717464910423446⟩,
-    ⟨0,5600000,2,145996045,20586039901486243⟩,
-    ⟨0,5600000,4,1457387797,20586039901486243⟩,
-    ⟨0,5600000,5,1964697108,20586039901486243⟩,
-    ⟨0,5600000,6,576655742,20586039901486243⟩,
-    ⟨0,5600000,8,898210702,20586039901486243⟩]⟩
-def a0_40 : Scheme := ⟨385791162,[
-    ⟨0,5700000,0,261374350,20986397267201604⟩,
-    ⟨1,5300000,0,1761449441,15895909220007641⟩,
-    ⟨2,5400000,0,338925891,47866174744789935⟩,
-    ⟨3,5200000,0,179864397,44229838429174941⟩,
-    ⟨0,4200000,2,12694816,15015824570995000⟩,
-    ⟨0,5200000,8,624877149,18813517669308630⟩,
-    ⟨0,5400000,4,815983340,19641535270046844⟩,
-    ⟨0,5600000,4,1094796699,20507093882075493⟩,
-    ⟨0,5600000,5,2339445200,20507093882075493⟩,
-    ⟨0,5600000,6,346302815,20507093882075493⟩,
-    ⟨0,5600000,8,650061147,20507093882075493⟩]⟩
-def a0_41 : Scheme := ⟨385634794,[
-    ⟨0,5700000,0,117451357,20915515897637064⟩,
-    ⟨1,5300000,0,1760521339,15859479487144424⟩,
-    ⟨2,5400000,0,338389357,47864186749524996⟩,
-    ⟨3,5200000,0,180546649,44228895970249249⟩,
-    ⟨0,5600000,2,83774085,20427679808502071⟩,
-    ⟨0,5600000,4,2027136349,20427679808502071⟩,
-    ⟨0,5600000,5,2430158112,20427679808502071⟩,
-    ⟨0,5600000,6,864382193,20427679808502071⟩,
-    ⟨0,5600000,8,755895964,20427679808502071⟩]⟩
-def a0_42 : Scheme := ⟨384557924,[
-    ⟨0,5700000,0,106543873,20835256388891295⟩,
-    ⟨1,5300000,0,1757270634,15819505289245438⟩,
-    ⟨2,5400000,0,117977341,47719046881515372⟩,
-    ⟨2,5500000,0,215024135,49805897292476417⟩,
-    ⟨3,5200000,0,181321767,44114660335959246⟩,
-    ⟨0,4800000,4,233248439,17129832005125000⟩,
-    ⟨0,5000000,3,123935878,17877885528811831⟩,
-    ⟨0,5400000,3,922955314,19478388829269933⟩,
-    ⟨0,5400000,4,758673954,19478388829269933⟩,
-    ⟨0,5400000,8,111714622,19478388829269933⟩,
-    ⟨0,5600000,2,1041160854,20336245534803132⟩,
-    ⟨0,5600000,3,413807924,20336245534803132⟩,
-    ⟨0,5600000,4,1086024266,20336245534803132⟩,
-    ⟨0,5600000,6,865634032,20336245534803132⟩,
-    ⟨0,5600000,8,623831013,20336245534803132⟩]⟩
-def a0_43 : Scheme := ⟨383324114,[
-    ⟨0,5700000,0,22806051,20758846164622707⟩,
-    ⟨1,5300000,0,1777978854,15782258902037365⟩,
-    ⟨2,5500000,0,331175326,49802534729337723⟩,
-    ⟨3,5200000,0,180361731,44113839583615109⟩,
-    ⟨0,5200000,4,685472957,18578508140832520⟩,
-    ⟨0,5600000,2,6777333,20253492000433969⟩,
-    ⟨0,5600000,4,1419130631,20253492000433969⟩,
-    ⟨0,5600000,5,2517519287,20253492000433969⟩,
-    ⟨0,5600000,6,845893411,20253492000433969⟩,
-    ⟨0,5600000,8,847996104,20253492000433969⟩]⟩
-def a0_44 : Scheme := ⟨384922710,[
-    ⟨0,5700000,0,214379469,20675003677378245⟩,
-    ⟨1,5300000,0,1745354602,15738781476069897⟩,
-    ⟨2,5400000,0,341110501,47568331090272069⟩,
-    ⟨3,5300000,0,173061777,45700784159533206⟩,
-    ⟨0,5000000,4,108773238,17709261899456787⟩,
-    ⟨0,5000000,5,218435866,17709261899456787⟩,
-    ⟨0,5200000,5,758407179,18483870425184453⟩,
-    ⟨0,5400000,3,430932218,19305847113875802⟩,
-    ⟨0,5600000,2,783674487,20157479968567326⟩,
-    ⟨0,5600000,3,407251453,20157479968567326⟩,
-    ⟨0,5600000,4,1218109073,20157479968567326⟩,
-    ⟨0,5600000,6,1074028955,20157479968567326⟩,
-    ⟨0,5600000,8,873860600,20157479968567326⟩]⟩
-def a0_45 : Scheme := ⟨384743092,[
-    ⟨0,5700000,0,77818409,20599559419863996⟩,
-    ⟨1,5300000,0,1744623527,15704119328785693⟩,
-    ⟨2,5400000,0,340999602,47566515940157907⟩,
-    ⟨3,5300000,0,173199590,45699846508758762⟩,
-    ⟨0,4800000,4,56964386,16895846319100000⟩,
-    ⟨0,5000000,5,234313400,17634447753312474⟩,
-    ⟨0,5200000,5,779772640,18407474075164649⟩,
-    ⟨0,5400000,1,146245222,19225097492078142⟩,
-    ⟨0,5400000,3,7986813,19225097492078142⟩,
-    ⟨0,5400000,6,995917468,19225097492078142⟩,
-    ⟨0,5400000,8,117313512,19225097492078142⟩,
-    ⟨0,5600000,2,797275518,20074749197892516⟩,
-    ⟨0,5600000,3,421519397,20074749197892516⟩,
-    ⟨0,5600000,4,449991165,20074749197892516⟩,
-    ⟨0,5600000,6,1260966858,20074749197892516⟩,
-    ⟨0,5600000,8,860812586,20074749197892516⟩]⟩
-def a0_46 : Scheme := ⟨376768489,[
-    ⟨0,5700000,0,261897112,20500383680366382⟩,
-    ⟨1,5400000,0,1707458237,16953341609326044⟩,
-    ⟨2,5400000,0,340011961,47563919345579490⟩,
-    ⟨3,5300000,0,174426921,45699046399146071⟩,
-    ⟨0,5200000,5,684412754,18306620111688846⟩,
-    ⟨0,5400000,1,3602981,19116391808016090⟩,
-    ⟨0,5600000,2,62386036,19967391574221811⟩,
-    ⟨0,5600000,4,1370201734,19967391574221811⟩,
-    ⟨0,5600000,5,1640129145,19967391574221811⟩,
-    ⟨0,5600000,6,1061848227,19967391574221811⟩,
-    ⟨0,5600000,8,978892355,19967391574221811⟩]⟩
-def a0_47 : Scheme := ⟨375151171,[
-    ⟨0,5700000,0,227652386,20386934949202194⟩,
-    ⟨1,5400000,0,1705467721,16722963977421858⟩,
-    ⟨2,5400000,0,13359401,47409253080934482⟩,
-    ⟨2,5500000,0,319255486,49448065644284219⟩,
-    ⟨3,5300000,0,174802842,45562420296480327⟩,
-    ⟨0,4400000,2,90673494,15233307524055000⟩,
-    ⟨0,5000000,2,51811036,17420673163713144⟩,
-    ⟨0,5400000,1,9115501,18991928293032033⟩,
-    ⟨0,5400000,4,251082982,18991928293032033⟩,
-    ⟨0,5400000,6,648183810,18991928293032033⟩,
-    ⟨0,5400000,8,169782200,18991928293032033⟩,
-    ⟨0,5600000,4,851814393,19840210053363772⟩,
-    ⟨0,5600000,5,2321983546,19840210053363772⟩,
-    ⟨0,5600000,6,708713828,19840210053363772⟩,
-    ⟨0,5600000,8,753739612,19840210053363772⟩]⟩
-def a0_48 : Scheme := ⟨375408990,[
-    ⟨1,5400000,0,1694095002,16596592469238968⟩,
-    ⟨2,5500000,0,333493799,49317380023736160⟩,
-    ⟨3,5300000,0,173317431,45464269177714555⟩,
-    ⟨0,5200000,3,207402925,18043211146514314⟩,
-    ⟨0,5200000,5,640446568,18043211146514314⟩,
-    ⟨0,5400000,1,67647461,18843426347269625⟩,
-    ⟨0,5400000,5,260083403,18843426347269625⟩,
-    ⟨0,5400000,6,1269649788,18843426347269625⟩,
-    ⟨0,5400000,7,218584266,18843426347269625⟩,
-    ⟨0,5600000,1,87553046,19692079002826476⟩,
-    ⟨0,5600000,2,405499483,19692079002826476⟩,
-    ⟨0,5600000,4,1162600739,19692079002826476⟩,
-    ⟨0,5600000,6,532429967,19692079002826476⟩,
-    ⟨0,5600000,7,352370120,19692079002826476⟩,
-    ⟨0,5600000,8,1086346675,19692079002826476⟩]⟩
-def a0_49 : Scheme := ⟨375254092,[
-    ⟨1,5400000,0,1686784977,16374818577638884⟩,
-    ⟨2,5500000,0,334656491,49312984297401510⟩,
-    ⟨3,5300000,0,171840457,45462523605737078⟩,
-    ⟨0,5000000,1,46009905,17155765034177522⟩,
-    ⟨0,5000000,3,56817260,17155765034177522⟩,
-    ⟨0,5200000,3,224879779,17916992495972482⟩,
-    ⟨0,5200000,5,357953768,17916992495972482⟩,
-    ⟨0,5400000,4,643917557,18712920239101634⟩,
-    ⟨0,5400000,5,411549967,18712920239101634⟩,
-    ⟨0,5400000,6,458168973,18712920239101634⟩,
-    ⟨0,5400000,7,565404946,18712920239101634⟩,
-    ⟨0,5600000,1,36046796,19557752049135938⟩,
-    ⟨0,5600000,2,406695190,19557752049135938⟩,
-    ⟨0,5600000,4,844865444,19557752049135938⟩,
-    ⟨0,5600000,6,599197965,19557752049135938⟩,
-    ⟨0,5600000,7,757097582,19557752049135938⟩,
-    ⟨0,5600000,8,860223629,19557752049135938⟩]⟩
-def a0_50 : Scheme := ⟨374569182,[
-    ⟨0,5700000,0,44080610,19987982741356265⟩,
-    ⟨1,5400000,0,1697770312,16062882192042542⟩,
-    ⟨2,5500000,0,333712524,49123679924101429⟩,
-    ⟨3,5300000,0,173039584,45316702261487800⟩,
-    ⟨0,5200000,7,374955794,17753485148205950⟩,
-    ⟨0,5400000,1,140984677,18541753610319688⟩,
-    ⟨0,5400000,5,597056795,18541753610319688⟩,
-    ⟨0,5400000,6,1406965539,18541753610319688⟩,
-    ⟨0,5400000,7,219067811,18541753610319688⟩,
-    ⟨0,5400000,8,124260261,18541753610319688⟩,
-    ⟨0,5600000,2,300448080,19387760381010900⟩,
-    ⟨0,5600000,4,676026926,19387760381010900⟩,
-    ⟨0,5600000,5,690046971,19387760381010900⟩,
-    ⟨0,5600000,6,660941008,19387760381010900⟩,
-    ⟨0,5600000,8,882826464,19387760381010900⟩]⟩
-def a0_51 : Scheme := ⟨372543700,[
-    ⟨1,5400000,0,1711359901,16070507790403488⟩,
-    ⟨2,5600000,0,343660259,51242823240202524⟩,
-    ⟨3,5400000,0,147559012,47060698275882328⟩,
-    ⟨0,5200000,3,262282190,17560425495170663⟩,
-    ⟨0,5200000,8,1101176764,17560425495170663⟩,
-    ⟨0,5400000,1,89169153,18343832194645542⟩,
-    ⟨0,5400000,7,84684897,18343832194645542⟩,
-    ⟨0,5400000,8,196129022,18343832194645542⟩,
-    ⟨0,5600000,4,1386595678,19189508443914096⟩,
-    ⟨0,5600000,5,1445212400,19189508443914096⟩,
-    ⟨0,5600000,6,579628631,19189508443914096⟩,
-    ⟨0,5600000,8,997778216,19189508443914096⟩]⟩
-def a0_52 : Scheme := ⟨370417999,[
-    ⟨1,5400000,0,1781034964,15885045483645792⟩,
-    ⟨2,5600000,0,349694172,51231429545371383⟩,
-    ⟨3,5300000,0,143081086,45255438703913396⟩,
-    ⟨0,5000000,6,171263841,16531980856990882⟩,
-    ⟨0,5000000,7,123813208,16531980856990882⟩,
-    ⟨0,5200000,6,587333674,17268559419456289⟩,
-    ⟨0,5400000,1,79058991,18048150635368809⟩,
-    ⟨0,5400000,6,717307681,18048150635368809⟩,
-    ⟨0,5400000,8,199287517,18048150635368809⟩,
-    ⟨0,5600000,6,589419563,18893290896137630⟩,
-    ⟨0,5600000,7,3440510778,18893290896137630⟩,
-    ⟨0,5600000,8,175557455,18893290896137630⟩]⟩
-def a0_53 : Scheme := ⟨368040388,[
-    ⟨1,5400000,0,1789529430,15729458367063541⟩,
-    ⟨2,5700000,0,342408876,53183938409390801⟩,
-    ⟨3,5300000,0,143081085,44972812411399215⟩,
-    ⟨0,5000000,2,137820205,16165985737406904⟩,
-    ⟨0,5000000,3,578040260,16165985737406904⟩,
-    ⟨0,5200000,2,197454264,16900087999081260⟩,
-    ⟨0,5200000,3,274650165,16900087999081260⟩,
-    ⟨0,5400000,1,87380869,17660551336734999⟩,
-    ⟨0,5400000,4,267452459,17660551336734999⟩,
-    ⟨0,5400000,5,785008015,17660551336734999⟩,
-    ⟨0,5600000,4,379767175,18510214444953629⟩,
-    ⟨0,5600000,5,537214159,18510214444953629⟩,
-    ⟨0,5600000,6,2142929597,18510214444953629⟩,
-    ⟨0,5800000,1,12577348,21863870758910130⟩,
-    ⟨0,5800000,4,675936702,21863870758910130⟩]⟩
-def a0_54 : Scheme := ⟨367874361,[
-    ⟨1,5400000,0,1759014728,15587457798353341⟩,
-    ⟨2,5700000,0,342408874,53158792342818093⟩,
-    ⟨3,5300000,0,143081087,44968908341403218⟩,
-    ⟨0,5200000,6,232958081,16577711311691034⟩,
-    ⟨0,5400000,5,819570127,17332358776090917⟩,
-    ⟨0,5400000,7,3524119184,17332358776090917⟩,
-    ⟨0,5400000,8,1012680146,17332358776090917⟩,
-    ⟨0,5600000,1,138498584,18180209560363899⟩,
-    ⟨0,5600000,4,56716979,18180209560363899⟩,
-    ⟨0,5600000,7,317989138,18180209560363899⟩]⟩
-def a0_55 : Scheme := ⟨366483457,[
-    ⟨1,5400000,0,1778905573,15462307103191335⟩,
-    ⟨2,5700000,0,342408875,52677343587624471⟩,
-    ⟨3,5400000,0,139901506,46411016330334702⟩,
-    ⟨0,4200000,4,368249551,12940515792795000⟩,
-    ⟨0,5000000,6,143269259,15559790166359307⟩,
-    ⟨0,5000000,7,860322569,15559790166359307⟩,
-    ⟨0,5400000,7,1006865796,17014491903082986⟩,
-    ⟨0,5600000,6,1000744785,17864393572957145⟩,
-    ⟨0,5600000,7,2705936098,17864393572957145⟩]⟩
-def a0_56 : Scheme := ⟨365869289,[
-    ⟨1,5400000,0,1782509474,15359991811348502⟩,
-    ⟨2,5700000,0,342408875,52660805458325112⟩,
-    ⟨3,5400000,0,139901505,46407483110468637⟩,
-    ⟨0,4800000,8,136065044,14666582552167847⟩,
-    ⟨0,5000000,5,773834320,15327715973547638⟩,
-    ⟨0,5000000,7,506251818,15327715973547638⟩,
-    ⟨0,5200000,4,283323827,16032150418969958⟩,
-    ⟨0,5400000,2,178849500,16777150515752543⟩,
-    ⟨0,5400000,7,820923608,16777150515752543⟩,
-    ⟨0,5400000,8,671291192,16777150515752543⟩,
-    ⟨0,5600000,2,295843815,17624969720646273⟩,
-    ⟨0,5600000,3,1002089690,17624969720646273⟩,
-    ⟨0,5600000,5,234080182,17624969720646273⟩,
-    ⟨0,5600000,6,185280704,17624969720646273⟩,
-    ⟨0,5800000,2,427158536,19944773826889654⟩,
-    ⟨0,5800000,3,457346541,19944773826889654⟩,
-    ⟨0,6000000,1,109943035,29710443084523292⟩]⟩
-def a0_57 : Scheme := ⟨366122775,[
-    ⟨1,5400000,0,1902480260,15332515569774711⟩,
-    ⟨2,5600000,0,348522386,50546489410609205⟩,
-    ⟨3,5300000,0,144601971,44822413675562410⟩,
-    ⟨0,5200000,2,18449402,15821136518478223⟩,
-    ⟨0,5400000,1,255290141,16562223806500125⟩,
-    ⟨0,5400000,2,178791728,16562223806500125⟩,
-    ⟨0,5400000,4,304577400,16562223806500125⟩,
-    ⟨0,5600000,1,50056466,17412090822022820⟩,
-    ⟨0,5600000,4,466628367,17412090822022820⟩,
-    ⟨0,5600000,6,1451654364,17412090822022820⟩,
-    ⟨0,5600000,7,1296385114,17412090822022820⟩,
-    ⟨0,5600000,8,900850542,17412090822022820⟩,
-    ⟨0,5800000,4,287805900,19844455667430573⟩]⟩
-def a0_58 : Scheme := ⟨366002372,[
-    ⟨1,5400000,0,2011658598,15243660643454793⟩,
-    ⟨2,5600000,0,350738856,50407993563982376⟩,
-    ⟨3,5400000,0,138575721,46485716737145220⟩,
-    ⟨0,5200000,1,17693245,15076826155487886⟩,
-    ⟨0,5200000,4,306638845,15076826155487886⟩,
-    ⟨0,5400000,2,211296314,15823613234954088⟩,
-    ⟨0,5400000,6,491410324,15823613234954088⟩,
-    ⟨0,5400000,8,556378766,15823613234954088⟩,
-    ⟨0,5600000,1,210314824,16681136752600856⟩,
-    ⟨0,5600000,4,966402401,16681136752600856⟩,
-    ⟨0,5600000,6,253904659,16681136752600856⟩,
-    ⟨0,5600000,7,1031541409,16681136752600856⟩,
-    ⟨0,5600000,8,584314396,16681136752600856⟩,
-    ⟨0,5800000,1,222947631,19375491405479391⟩,
-    ⟨1,5400000,3,19421072,15243660643454793⟩]⟩
-def a0_59 : Scheme := ⟨364427176,[
-    ⟨1,5400000,0,1892809339,14624782819747440⟩,
-    ⟨2,5700000,0,321139896,51490284549445287⟩,
-    ⟨3,5400000,0,167467799,45711076698694926⟩,
-    ⟨0,5400000,1,46399276,14567811947605000⟩,
-    ⟨0,5400000,4,464383030,14567811947605000⟩,
-    ⟨0,5400000,6,599907959,14567811947605000⟩,
-    ⟨0,5400000,7,290152478,14567811947605000⟩,
-    ⟨0,5600000,1,162666922,15139049584417000⟩,
-    ⟨0,5600000,2,453194751,15139049584417000⟩,
-    ⟨0,5600000,3,190491611,15139049584417000⟩,
-    ⟨0,5600000,4,390343653,15139049584417000⟩,
-    ⟨0,5600000,6,881541365,15139049584417000⟩,
-    ⟨0,5600000,8,663208112,15139049584417000⟩,
-    ⟨0,5800000,4,301235973,17479961244743749⟩]⟩
-def a0_60 : Scheme := ⟨352698537,[
-    ⟨1,5400000,0,1197742804,13155703601796294⟩,
-    ⟨1,5500000,0,675909059,14641419867439566⟩,
-    ⟨2,5800000,0,365560843,51680734864381712⟩,
-    ⟨3,5600000,0,95767618,47840638429861044⟩,
-    ⟨0,5200000,2,283689758,12209172908080000⟩,
-    ⟨0,5400000,1,113028890,12699009333680000⟩,
-    ⟨0,5400000,2,63066485,12699009333680000⟩,
-    ⟨0,5600000,1,143597839,13188845759280000⟩,
-    ⟨0,5600000,2,689958163,13188845759280000⟩,
-    ⟨0,5800000,1,230470826,13678682184880000⟩,
-    ⟨0,5800000,2,406497096,13678682184880000⟩,
-    ⟨0,5800000,4,1431956865,13678682184880000⟩,
-    ⟨0,5800000,6,135178451,13678682184880000⟩,
-    ⟨0,6000000,2,201883940,17127187737346557⟩]⟩
-def a0_61 : Scheme := ⟨342148507,[
-    ⟨1,5400000,0,120180341,6926612464609188⟩,
-    ⟨1,5500000,0,564468124,7862562314143386⟩,
-    ⟨2,3000000,0,499827665,14046348981480018⟩,
-    ⟨2,6300000,0,148037022,56386773540264804⟩,
-    ⟨3,6200000,0,71677188,54408676832167334⟩]⟩
+def a0_0 : Scheme := ⟨473308778,[
+    ⟨1,5000000,0,2392994152,16651941234060000⟩,
+    ⟨2,4900000,0,274447920,45141062143419083⟩,
+    ⟨2,5000000,0,193693683,47197159817011832⟩,
+    ⟨3,4900000,0,30679896,45141062143419083⟩,
+    ⟨3,5000000,0,86527316,47197159817011832⟩,
+    ⟨0,4200000,4,188149894,18505479590680000⟩,
+    ⟨0,4400000,1,30545796,19434236408280000⟩,
+    ⟨0,4600000,2,776210028,20362993225880000⟩,
+    ⟨0,4600000,4,570981673,20362993225880000⟩,
+    ⟨0,4600000,5,611939030,20362993225880000⟩,
+    ⟨0,4800000,6,211976551,21291750043480000⟩,
+    ⟨0,5000000,4,460273656,22220506861080000⟩,
+    ⟨0,5000000,5,661244417,22220506861080000⟩,
+    ⟨0,5000000,7,38198629,22220506861080000⟩,
+    ⟨0,5000000,8,1263664893,22220506861080000⟩,
+    ⟨0,5200000,2,1009192450,23149263678680000⟩,
+    ⟨0,5200000,4,230137623,23149263678680000⟩,
+    ⟨0,5200000,6,566299793,23149263678680000⟩,
+    ⟨0,5200000,7,1049755036,23149263678680000⟩,
+    ⟨0,5200000,8,157350568,23149263678680000⟩]⟩
+def a0_1 : Scheme := ⟨456546368,[
+    ⟨0,5300000,0,1822321882,23613642087480000⟩,
+    ⟨1,5100000,0,2336176091,17145909888064902⟩,
+    ⟨2,5000000,0,50616640,46188798725857469⟩,
+    ⟨2,5100000,0,364218617,48344428846897692⟩,
+    ⟨3,4900000,0,166360176,44272157556493426⟩,
+    ⟨0,4600000,2,760473836,20362993225880000⟩,
+    ⟨0,4600000,3,165657812,20362993225880000⟩,
+    ⟨0,4800000,2,238432759,21291750043480000⟩,
+    ⟨0,5000000,2,90308271,22220506861080000⟩,
+    ⟨0,5000000,3,612699761,22220506861080000⟩,
+    ⟨0,5200000,2,454323299,23149263678680000⟩,
+    ⟨0,5200000,5,1056667779,23149263678680000⟩,
+    ⟨0,5200000,8,295279544,23149263678680000⟩,
+    ⟨0,5400000,7,118207181,24947000348508192⟩]⟩
+def a0_2 : Scheme := ⟨453796174,[
+    ⟨0,5400000,0,1134048553,24095347748147286⟩,
+    ⟨1,5100000,0,2336176118,17093714262914751⟩,
+    ⟨2,5000000,0,305708149,45462882901756598⟩,
+    ⟨2,5100000,0,115200662,47495071160716158⟩,
+    ⟨3,4900000,0,147908242,43644981546151948⟩,
+    ⟨3,5000000,0,18001955,45462882901756598⟩,
+    ⟨0,4200000,1,108294097,18505479590680000⟩,
+    ⟨0,4400000,4,736370593,19434236408280000⟩,
+    ⟨0,4600000,8,544390122,20362993225880000⟩,
+    ⟨0,5200000,3,620646327,23149263678680000⟩,
+    ⟨0,5400000,2,1532826065,24095347748147286⟩,
+    ⟨0,5400000,4,1184409132,24095347748147286⟩,
+    ⟨0,5400000,8,514628824,24095347748147286⟩]⟩
+def a0_3 : Scheme := ⟨449662795,[
+    ⟨0,5400000,0,1337935183,24095347748147286⟩,
+    ⟨1,5100000,0,2336176109,17071240477066182⟩,
+    ⟨2,5000000,0,285063859,44767984414574048⟩,
+    ⟨2,5100000,0,135353439,46685880889139289⟩,
+    ⟨3,5000000,0,162302655,44767984414574048⟩,
+    ⟨0,4800000,7,346119989,21291750043480000⟩,
+    ⟨0,4800000,8,402141555,21291750043480000⟩,
+    ⟨0,5200000,1,379279981,23149263678680000⟩,
+    ⟨0,5200000,4,532609568,23149263678680000⟩,
+    ⟨0,5400000,2,1306280373,24095347748147286⟩,
+    ⟨0,5400000,3,84794693,24095347748147286⟩,
+    ⟨0,5400000,4,125332642,24095347748147286⟩,
+    ⟨0,5400000,5,515547513,24095347748147286⟩,
+    ⟨0,5400000,6,534503985,24095347748147286⟩,
+    ⟨0,5400000,7,557044959,24095347748147286⟩]⟩
+def a0_4 : Scheme := ⟨434754047,[
+    ⟨0,5500000,0,1491725185,24519414095268010⟩,
+    ⟨1,5200000,0,2281846412,17557262509097421⟩,
+    ⟨2,5100000,0,346719802,46067766635380443⟩,
+    ⟨2,5200000,0,65354221,48112051446269671⟩,
+    ⟨3,5100000,0,158438286,46067766635380443⟩,
+    ⟨0,5000000,1,243627134,22036671529785000⟩,
+    ⟨0,5200000,1,42225551,22958831329136246⟩,
+    ⟨0,5200000,2,157846037,22958831329136246⟩,
+    ⟨0,5400000,1,21842559,23967750681001512⟩,
+    ⟨0,5400000,2,804339684,23967750681001512⟩,
+    ⟨0,5400000,4,1874355001,23967750681001512⟩,
+    ⟨0,5400000,8,1286481291,23967750681001512⟩]⟩
+def a0_5 : Scheme := ⟨427897853,[
+    ⟨0,5500000,0,1892614916,24003376889108413⟩,
+    ⟨1,5200000,0,2282210583,17409133461354076⟩,
+    ⟨2,5100000,0,297031327,45597317162927382⟩,
+    ⟨2,5200000,0,113134347,47582344426374289⟩,
+    ⟨3,5100000,0,159374779,45597317162927382⟩,
+    ⟨0,5200000,2,62523603,22532983358586482⟩,
+    ⟨0,5400000,1,393346755,23490426403117206⟩,
+    ⟨0,5400000,2,705556062,23490426403117206⟩,
+    ⟨0,5400000,4,1346236406,23490426403117206⟩,
+    ⟨0,5600000,1,107347334,25920143944193367⟩,
+    ⟨0,5600000,2,494087083,25920143944193367⟩,
+    ⟨0,5600000,4,249093922,25920143944193367⟩]⟩
+def a0_6 : Scheme := ⟨426279833,[
+    ⟨0,5500000,0,1158053872,23637844368954454⟩,
+    ⟨1,5200000,0,2285318959,17265957091079405⟩,
+    ⟨2,5100000,0,163136430,45157759605731025⟩,
+    ⟨2,5200000,0,237489855,47073759692298701⟩,
+    ⟨3,4900000,0,31504335,41838622950820814⟩,
+    ⟨3,5000000,0,94212056,43422184628459078⟩,
+    ⟨3,5100000,0,45395161,45157759605731025⟩,
+    ⟨0,5000000,2,638309015,21311699557995000⟩,
+    ⟨0,5200000,6,765401900,22202470699395000⟩,
+    ⟨0,5400000,2,298619065,23144076402642267⟩,
+    ⟨0,5400000,6,858502403,23144076402642267⟩,
+    ⟨0,5400000,8,111853758,23144076402642267⟩,
+    ⟨0,5600000,1,209721498,24692944419673479⟩,
+    ⟨0,5600000,2,900963721,24692944419673479⟩,
+    ⟨0,5600000,4,275362630,24692944419673479⟩,
+    ⟨0,5600000,6,390405305,24692944419673479⟩,
+    ⟨0,5600000,8,335552677,24692944419673479⟩]⟩
+def a0_7 : Scheme := ⟨424611565,[
+    ⟨0,5600000,0,821619696,23849322610369018⟩,
+    ⟨1,5200000,0,2299114875,17135020711309424⟩,
+    ⟨2,5200000,0,368313855,46663473395185969⟩,
+    ⟨3,5000000,0,144216374,43103309390026693⟩,
+    ⟨3,5100000,0,62062779,44796063634494372⟩,
+    ⟨0,4600000,4,79509975,19294309633620000⟩,
+    ⟨0,4800000,1,12653705,20174323756020000⟩,
+    ⟨0,4800000,2,456895800,20174323756020000⟩,
+    ⟨0,5000000,2,459125743,21054337878420000⟩,
+    ⟨0,5000000,4,171547144,21054337878420000⟩,
+    ⟨0,5200000,2,366552860,21938401237943813⟩,
+    ⟨0,5400000,6,263164177,22862170126297467⟩,
+    ⟨0,5600000,1,261596559,23849322610369018⟩,
+    ⟨0,5600000,2,490659208,23849322610369018⟩,
+    ⟨0,5600000,4,17770308,23849322610369018⟩,
+    ⟨0,5600000,6,2185797142,23849322610369018⟩,
+    ⟨0,5600000,8,585067591,23849322610369018⟩]⟩
+def a0_8 : Scheme := ⟨416115504,[
+    ⟨0,5600000,0,945202617,23596314807399761⟩,
+    ⟨1,5200000,0,678109500,17017141040412487⟩,
+    ⟨1,5300000,0,1584307268,18107775224269654⟩,
+    ⟨2,5200000,0,173626215,46656735320216714⟩,
+    ⟨2,5300000,0,189967457,48727117636421553⟩,
+    ⟨3,5100000,0,203221537,44791446235181247⟩,
+    ⟨0,4800000,2,86774650,19971642859000000⟩,
+    ⟨0,5200000,1,42415232,21714235177670929⟩,
+    ⟨0,5200000,2,846571875,21714235177670929⟩,
+    ⟨0,5400000,1,156992215,22622076920353362⟩,
+    ⟨0,5400000,8,265876595,22622076920353362⟩,
+    ⟨0,5600000,1,47946138,23596314807399761⟩,
+    ⟨0,5600000,2,829030971,23596314807399761⟩,
+    ⟨0,5600000,4,109329214,23596314807399761⟩,
+    ⟨0,5600000,6,2428300956,23596314807399761⟩,
+    ⟨0,5600000,8,265876595,23596314807399761⟩]⟩
+def a0_9 : Scheme := ⟨410976060,[
+    ⟨0,5600000,0,892109613,23346748220921817⟩,
+    ⟨1,5300000,0,2243377918,17315825888580476⟩,
+    ⟨2,5200000,0,125210159,46198207586257189⟩,
+    ⟨2,5300000,0,244781336,48205063416693003⟩,
+    ⟨3,5100000,0,184625284,44385537835357247⟩,
+    ⟨3,5200000,0,8841041,46198207586257189⟩,
+    ⟨0,5000000,2,707065303,20623803842895000⟩,
+    ⟨0,5200000,1,57002317,21485822812295000⟩,
+    ⟨0,5200000,2,232430862,21485822812295000⟩,
+    ⟨0,5400000,6,167321976,22381877417665601⟩,
+    ⟨0,5400000,8,259162753,22381877417665601⟩,
+    ⟨0,5600000,1,173002096,23346748220921817⟩,
+    ⟨0,5600000,2,781503871,23346748220921817⟩,
+    ⟨0,5600000,4,458779763,23346748220921817⟩,
+    ⟨0,5600000,6,2144563385,23346748220921817⟩,
+    ⟨0,5600000,8,259162753,23346748220921817⟩]⟩
+def a0_10 : Scheme := ⟨410415647,[
+    ⟨0,5600000,0,796263957,23149611545790150⟩,
+    ⟨1,5300000,0,2241020471,17218072862841839⟩,
+    ⟨2,5200000,0,117717833,45965335453266380⟩,
+    ⟨2,5300000,0,256976637,47937617940700811⟩,
+    ⟨3,5000000,0,50341279,42553584006438079⟩,
+    ⟨3,5100000,0,123407011,44180768979447098⟩,
+    ⟨3,5200000,0,14576738,45965335453266380⟩,
+    ⟨0,4800000,2,61217123,19589247742610000⟩,
+    ⟨0,5200000,1,59929488,21298252242288847⟩,
+    ⟨0,5200000,2,945854492,21298252242288847⟩,
+    ⟨0,5400000,1,122913787,22190861354161395⟩,
+    ⟨0,5400000,2,369819673,22190861354161395⟩,
+    ⟨0,5400000,6,240442526,22190861354161395⟩,
+    ⟨0,5400000,8,267042312,22190861354161395⟩,
+    ⟨0,5600000,1,51047078,23149611545790150⟩,
+    ⟨0,5600000,2,258344961,23149611545790150⟩,
+    ⟨0,5600000,4,469127076,23149611545790150⟩,
+    ⟨0,5600000,6,2369921509,23149611545790150⟩,
+    ⟨0,5600000,8,243791493,23149611545790150⟩]⟩
+def a0_11 : Scheme := ⟨409428954,[
+    ⟨0,5600000,0,661690944,22963988230702299⟩,
+    ⟨1,5300000,0,2248969285,17125046580358913⟩,
+    ⟨2,5200000,0,26335986,45801256296381444⟩,
+    ⟨2,5300000,0,329850042,47750361998603162⟩,
+    ⟨3,5100000,0,187416863,44036484133491832⟩,
+    ⟨3,5200000,0,20485223,45801256296381444⟩,
+    ⟨0,5200000,2,687741626,21123147790522683⟩,
+    ⟨0,5400000,2,75671473,22011649082835481⟩,
+    ⟨0,5400000,3,262973869,22011649082835481⟩,
+    ⟨0,5400000,6,654831170,22011649082835481⟩,
+    ⟨0,5600000,2,905827785,22963988230702299⟩,
+    ⟨0,5600000,3,529597231,22963988230702299⟩,
+    ⟨0,5600000,4,1486375845,22963988230702299⟩,
+    ⟨0,5600000,6,538999470,22963988230702299⟩,
+    ⟨0,5600000,8,576414625,22963988230702299⟩]⟩
+def a0_12 : Scheme := ⟨415817691,[
+    ⟨0,5600000,0,550905629,22795551963510377⟩,
+    ⟨1,5300000,0,1940466304,17038006934841785⟩,
+    ⟨2,5300000,0,355796965,47648799716468915⟩,
+    ⟨3,5100000,0,208123170,43959559336880057⟩,
+    ⟨0,4200000,2,196310818,16756542344360000⟩,
+    ⟨0,5200000,2,848313954,20964763671192183⟩,
+    ⟨0,5200000,3,235078580,20964763671192183⟩,
+    ⟨0,5400000,3,137162802,21849822791703845⟩,
+    ⟨0,5400000,8,334449427,21849822791703845⟩,
+    ⟨0,5600000,2,470190644,22795551963510377⟩,
+    ⟨0,5600000,3,229807760,22795551963510377⟩,
+    ⟨0,5600000,6,2540548351,22795551963510377⟩,
+    ⟨0,5600000,7,742846091,22795551963510377⟩,
+    ⟨0,5600000,8,445932570,22795551963510377⟩]⟩
+def a0_13 : Scheme := ⟨415571869,[
+    ⟨0,5600000,0,567008004,22643771734952666⟩,
+    ⟨1,5300000,0,1928319596,16959837482569933⟩,
+    ⟨2,5300000,0,360074597,47552263835579300⟩,
+    ⟨3,5100000,0,202678020,43887276644780449⟩,
+    ⟨0,5000000,2,927517590,19984444335075000⟩,
+    ⟨0,5400000,2,343152730,21703777113889455⟩,
+    ⟨0,5400000,3,661832594,21703777113889455⟩,
+    ⟨0,5400000,8,221884246,21703777113889455⟩,
+    ⟨0,5600000,2,304736060,22643771734952666⟩,
+    ⟨0,5600000,4,35036736,22643771734952666⟩,
+    ⟨0,5600000,6,2598756410,22643771734952666⟩,
+    ⟨0,5600000,7,595633499,22643771734952666⟩,
+    ⟨0,5600000,8,443768492,22643771734952666⟩]⟩
+def a0_14 : Scheme := ⟨414193702,[
+    ⟨0,5600000,0,560778066,22485162884186537⟩,
+    ⟨1,5300000,0,1921889273,16869823188949310⟩,
+    ⟨2,5300000,0,366044159,47342602958733686⟩,
+    ⟨3,5100000,0,195079153,43718585921712807⟩,
+    ⟨0,5200000,2,1082394981,20674686570650517⟩,
+    ⟨0,5400000,1,12960947,21550194824723532⟩,
+    ⟨0,5400000,6,422434817,21550194824723532⟩,
+    ⟨0,5400000,8,285838449,21550194824723532⟩,
+    ⟨0,5600000,2,414369252,22485162884186537⟩,
+    ⟨0,5600000,3,879368230,22485162884186537⟩,
+    ⟨0,5600000,6,2686082308,22485162884186537⟩,
+    ⟨0,5600000,8,349511809,22485162884186537⟩]⟩
+def a0_15 : Scheme := ⟨413956003,[
+    ⟨0,5600000,0,454081355,22377979697340351⟩,
+    ⟨1,5300000,0,1918871381,16813977327361628⟩,
+    ⟨2,5200000,0,8158422,45359314565682909⟩,
+    ⟨2,5300000,0,359414061,47246233931215495⟩,
+    ⟨3,5100000,0,193369723,43644226147068537⟩,
+    ⟨0,5400000,6,1640173970,21446810777498225⟩,
+    ⟨0,5400000,8,223761905,21446810777498225⟩,
+    ⟨0,5600000,2,1618048803,22377979697340351⟩,
+    ⟨0,5600000,3,751390510,22377979697340351⟩,
+    ⟨0,5600000,6,1132758384,22377979697340351⟩,
+    ⟨0,5600000,7,550198369,22377979697340351⟩,
+    ⟨0,5600000,8,432346344,22377979697340351⟩]⟩
+def a0_16 : Scheme := ⟨414554035,[
+    ⟨0,5600000,0,490675291,22251716810158640⟩,
+    ⟨1,5300000,0,1915815113,16746104311891239⟩,
+    ⟨2,5200000,0,296891591,45224987759419699⟩,
+    ⟨2,5300000,0,75610642,47094575604857070⟩,
+    ⟨3,5100000,0,195447625,43524237913486659⟩,
+    ⟨0,5200000,2,414365726,20456039566203982⟩,
+    ⟨0,5200000,3,376537448,20456039566203982⟩,
+    ⟨0,5400000,2,243481995,21325080316008462⟩,
+    ⟨0,5600000,1,120717660,22251716810158640⟩,
+    ⟨0,5600000,3,259368174,22251716810158640⟩,
+    ⟨0,5600000,6,524235473,22251716810158640⟩,
+    ⟨0,5600000,8,4264465395,22251716810158640⟩]⟩
+def a0_17 : Scheme := ⟨414303632,[
+    ⟨0,5600000,0,417558049,22167105687135733⟩,
+    ⟨1,5300000,0,1914181688,16701089666523545⟩,
+    ⟨2,5200000,0,285763230,45223986806773775⟩,
+    ⟨2,5300000,0,85877829,47092394783925415⟩,
+    ⟨3,5100000,0,196221894,43523134397098419⟩,
+    ⟨0,5200000,3,448955004,20376305130780934⟩,
+    ⟨0,5400000,2,723662349,21243893324636070⟩,
+    ⟨0,5400000,3,240188109,21243893324636070⟩,
+    ⟨0,5400000,8,1051041353,21243893324636070⟩,
+    ⟨0,5600000,3,327847806,22167105687135733⟩,
+    ⟨0,5600000,4,535530156,22167105687135733⟩,
+    ⟨0,5600000,8,3027341442,22167105687135733⟩]⟩
+def a0_18 : Scheme := ⟨414101098,[
+    ⟨0,5600000,0,355918181,22080004632929284⟩,
+    ⟨1,5300000,0,1911384209,16656380064391171⟩,
+    ⟨2,5200000,0,277789775,45136311181377868⟩,
+    ⟨2,5300000,0,93357759,46993012672733699⟩,
+    ⟨3,5100000,0,196619446,43446317252694213⟩,
+    ⟨0,5000000,2,632560370,19474514675055000⟩,
+    ⟨0,5200000,1,139231562,20292782377000048⟩,
+    ⟨0,5400000,3,167955717,21159258671025264⟩,
+    ⟨0,5600000,3,502833336,22080004632929284⟩,
+    ⟨0,5600000,6,598117265,22080004632929284⟩,
+    ⟨0,5600000,8,4433291409,22080004632929284⟩]⟩
+def a0_19 : Scheme := ⟨412702861,[
+    ⟨0,5600000,0,434208976,22031707637401368⟩,
+    ⟨1,5300000,0,1910616201,16630684136611835⟩,
+    ⟨2,5300000,0,366769370,46991975176002185⟩,
+    ⟨3,5100000,0,194156006,43445307451619562⟩,
+    ⟨0,4800000,6,116925763,18618331604285000⟩,
+    ⟨0,5200000,2,79410962,20247558031871599⟩,
+    ⟨0,5200000,3,336051485,20247558031871599⟩,
+    ⟨0,5400000,2,27413755,21112592602592145⟩,
+    ⟨0,5400000,3,407215710,21112592602592145⟩,
+    ⟨0,5400000,8,2883946103,21112592602592145⟩,
+    ⟨0,5600000,1,81546828,22031707637401368⟩,
+    ⟨0,5600000,2,546498211,22031707637401368⟩,
+    ⟨0,5600000,3,95428918,22031707637401368⟩,
+    ⟨0,5600000,6,430066053,22031707637401368⟩,
+    ⟨0,5600000,8,1294166132,22031707637401368⟩]⟩
+def a0_20 : Scheme := ⟨412444636,[
+    ⟨0,5600000,0,396259879,21979216595184695⟩,
+    ⟨1,5300000,0,1909530582,16603356094704756⟩,
+    ⟨2,5300000,0,367335374,46888010211951821⟩,
+    ⟨3,5100000,0,139805779,43364340443362959⟩,
+    ⟨3,5200000,0,52382540,45043704368349963⟩,
+    ⟨0,5000000,2,653216719,19378640706810000⟩,
+    ⟨0,5000000,8,133638750,19378640706810000⟩,
+    ⟨0,5200000,3,48611980,20197367234296247⟩,
+    ⟨0,5400000,6,1581278144,21060531504516816⟩,
+    ⟨0,5400000,8,429718168,21060531504516816⟩,
+    ⟨0,5600000,2,591981001,21979216595184695⟩,
+    ⟨0,5600000,3,742064647,21979216595184695⟩,
+    ⟨0,5600000,7,752849261,21979216595184695⟩,
+    ⟨0,5600000,8,1440271342,21979216595184695⟩]⟩
+def a0_21 : Scheme := ⟨411847834,[
+    ⟨0,5600000,0,406943408,21930334971045865⟩,
+    ⟨1,5300000,0,1909346290,16577299728812574⟩,
+    ⟨2,5300000,0,230771163,46886605105158646⟩,
+    ⟨2,5400000,0,132801389,48927120900888777⟩,
+    ⟨3,5100000,0,194383361,43363695199040550⟩,
+    ⟨0,5000000,2,671102482,19333400182635000⟩,
+    ⟨0,5200000,3,339657416,20151076960074859⟩,
+    ⟨0,5400000,3,403962830,21013211880337050⟩,
+    ⟨0,5600000,3,343035021,21930334971045865⟩,
+    ⟨0,5600000,6,1040361674,21930334971045865⟩,
+    ⟨0,5600000,8,3552987657,21930334971045865⟩]⟩
+def a0_22 : Scheme := ⟨410620643,[
+    ⟨0,5600000,0,435612726,21878816778358151⟩,
+    ⟨1,5300000,0,1908955073,16549894528089666⟩,
+    ⟨2,5300000,0,27997731,46885766593355856⟩,
+    ⟨2,5400000,0,331855637,48925328654401578⟩,
+    ⟨3,5100000,0,115176304,43363144224120564⟩,
+    ⟨3,5200000,0,76364427,45042922181299973⟩,
+    ⟨0,5000000,2,503289961,19286362010520000⟩,
+    ⟨0,5400000,3,744073151,20964035755266060⟩,
+    ⟨0,5400000,6,1666136292,20964035755266060⟩,
+    ⟨0,5400000,8,1162837279,20964035755266060⟩,
+    ⟨0,5600000,2,695963894,21878816778358151⟩,
+    ⟨0,5600000,3,345840369,21878816778358151⟩,
+    ⟨0,5600000,6,756954625,21878816778358151⟩,
+    ⟨0,5600000,8,409605549,21878816778358151⟩]⟩
+def a0_23 : Scheme := ⟨410107815,[
+    ⟨0,5600000,0,369665410,21822505661790638⟩,
+    ⟨1,5300000,0,1907673043,16522976265400161⟩,
+    ⟨2,5400000,0,360538579,48803291075118042⟩,
+    ⟨3,5200000,0,187199753,44949293967242765⟩,
+    ⟨0,4800000,2,6887884,18430291964840000⟩,
+    ⟨0,5000000,2,813328315,19234230545640000⟩,
+    ⟨0,5200000,2,169023503,20049482280777012⟩,
+    ⟨0,5200000,3,341508633,20049482280777012⟩,
+    ⟨0,5400000,3,417426698,20911908704629929⟩,
+    ⟨0,5600000,2,85971036,21822505661790638⟩,
+    ⟨0,5600000,3,95103925,21822505661790638⟩,
+    ⟨0,5600000,6,1171616688,21822505661790638⟩,
+    ⟨0,5600000,7,599783430,21822505661790638⟩,
+    ⟨0,5600000,8,2720337596,21822505661790638⟩]⟩
+def a0_24 : Scheme := ⟨409989552,[
+    ⟨0,5600000,0,319673287,21770398782713672⟩,
+    ⟨1,5300000,0,1906715256,16496425991582438⟩,
+    ⟨2,5400000,0,360449866,48801495049694910⟩,
+    ⟨3,5200000,0,187312559,44948609906089596⟩,
+    ⟨0,5000000,2,783090468,19187491991085000⟩,
+    ⟨0,5200000,3,357397169,20001315308991990⟩,
+    ⟨0,5400000,2,181114581,20862679092180354⟩,
+    ⟨0,5600000,2,493148827,21770398782713672⟩,
+    ⟨0,5600000,3,544853978,21770398782713672⟩,
+    ⟨0,5600000,6,2458965775,21770398782713672⟩,
+    ⟨0,5600000,7,564404559,21770398782713672⟩,
+    ⟨0,5600000,8,1137147312,21770398782713672⟩]⟩
+def a0_25 : Scheme := ⟨409871428,[
+    ⟨0,5600000,0,291515181,21717894115961162⟩,
+    ⟨1,5300000,0,1905737840,16469852984790309⟩,
+    ⟨2,5400000,0,360361384,48799608354281502⟩,
+    ⟨3,5200000,0,187425074,44948246023026719⟩,
+    ⟨0,5200000,3,309549101,19952481355464171⟩,
+    ⟨0,5400000,2,834564845,20812664494910718⟩,
+    ⟨0,5400000,3,499414927,20812664494910718⟩,
+    ⟨0,5600000,3,360526784,21717894115961162⟩,
+    ⟨0,5600000,6,1462602271,21717894115961162⟩,
+    ⟨0,5600000,8,3102052532,21717894115961162⟩]⟩
+def a0_26 : Scheme := ⟨411845101,[
+    ⟨0,5600000,0,1030183114,21659614537509975⟩,
+    ⟨1,5300000,0,1904009945,16442441556696345⟩,
+    ⟨2,5300000,0,366094948,46672647490744814⟩,
+    ⟨3,5100000,0,195014503,43196071025580834⟩,
+    ⟨0,4200000,2,19280169,15896463261310000⟩,
+    ⟨0,5000000,2,48930004,19087723138110000⟩,
+    ⟨0,5000000,3,31190165,19087723138110000⟩,
+    ⟨0,5200000,2,122585510,19895632475125764⟩,
+    ⟨0,5200000,3,288697646,19895632475125764⟩,
+    ⟨0,5400000,1,100348801,20755023952428231⟩,
+    ⟨0,5400000,8,183832419,20755023952428231⟩,
+    ⟨0,5600000,1,83494937,21659614537509975⟩,
+    ⟨0,5600000,2,637627329,21659614537509975⟩,
+    ⟨0,5600000,3,50555099,21659614537509975⟩,
+    ⟨0,5600000,4,2245282641,21659614537509975⟩,
+    ⟨0,5600000,6,680937825,21659614537509975⟩,
+    ⟨0,5600000,8,343320227,21659614537509975⟩]⟩
+def a0_27 : Scheme := ⟨411712046,[
+    ⟨0,5600000,0,1003012905,21605009471396455⟩,
+    ⟨1,5300000,0,1903007905,16414171379431420⟩,
+    ⟨2,5300000,0,365983852,46671463490199068⟩,
+    ⟨3,5100000,0,195155920,43195598691644646⟩,
+    ⟨0,4400000,2,9536784,16650779930595000⟩,
+    ⟨0,5000000,1,48405227,19037988522795000⟩,
+    ⟨0,5200000,3,152482405,19844530617293986⟩,
+    ⟨0,5400000,1,47764610,20701482971538954⟩,
+    ⟨0,5400000,2,210947461,20701482971538954⟩,
+    ⟨0,5400000,3,201851552,20701482971538954⟩,
+    ⟨0,5600000,1,101405061,21605009471396455⟩,
+    ⟨0,5600000,2,675397961,21605009471396455⟩,
+    ⟨0,5600000,4,2233014524,21605009471396455⟩,
+    ⟨0,5600000,6,740712774,21605009471396455⟩,
+    ⟨0,5600000,8,464686849,21605009471396455⟩]⟩
+def a0_28 : Scheme := ⟨411658011,[
+    ⟨0,5600000,0,972785303,21551661574623124⟩,
+    ⟨1,5300000,0,1899581291,16386982407658322⟩,
+    ⟨2,5300000,0,365865839,46670344304131813⟩,
+    ⟨3,5100000,0,195306144,43195115259442542⟩,
+    ⟨0,5000000,8,110550840,18989452325085000⟩,
+    ⟨0,5200000,1,51304854,19794043927386078⟩,
+    ⟨0,5400000,3,371318969,20649332894929452⟩,
+    ⟨0,5400000,4,81632504,20649332894929452⟩,
+    ⟨0,5400000,8,553284935,20649332894929452⟩,
+    ⟨0,5600000,1,149519605,21551661574623124⟩,
+    ⟨0,5600000,2,763869246,21551661574623124⟩,
+    ⟨0,5600000,4,2166625123,21551661574623124⟩,
+    ⟨0,5600000,6,341354471,21551661574623124⟩,
+    ⟨0,5600000,8,354735539,21551661574623124⟩]⟩
+def a0_29 : Scheme := ⟨411015910,[
+    ⟨0,5600000,0,953174761,21483328985930104⟩,
+    ⟨1,5300000,0,1898800298,16353423990077695⟩,
+    ⟨2,5300000,0,368252355,46560182265928946⟩,
+    ⟨3,5200000,0,187796906,44756563551578333⟩,
+    ⟨0,5000000,8,83855155,18926235426780000⟩,
+    ⟨0,5200000,1,35781314,19728930819935874⟩,
+    ⟨0,5200000,3,108287215,19728930819935874⟩,
+    ⟨0,5200000,6,137136666,19728930819935874⟩,
+    ⟨0,5400000,1,157860692,20582221919184744⟩,
+    ⟨0,5400000,8,417124573,20582221919184744⟩,
+    ⟨0,5600000,2,821525874,21483328985930104⟩,
+    ⟨0,5600000,3,341686716,21483328985930104⟩,
+    ⟨0,5600000,4,2231911760,21483328985930104⟩,
+    ⟨0,5600000,6,318259640,21483328985930104⟩,
+    ⟨0,5600000,8,320123904,21483328985930104⟩]⟩
+def a0_30 : Scheme := ⟨410804610,[
+    ⟨0,5600000,0,917256393,21384116848991599⟩,
+    ⟨1,5300000,0,1896192333,16303347479676473⟩,
+    ⟨2,5300000,0,368141898,46558336686119182⟩,
+    ⟨3,5200000,0,187934242,44755159311532488⟩,
+    ⟨0,5400000,1,88674535,20485463330490660⟩,
+    ⟨0,5400000,3,463283218,20485463330490660⟩,
+    ⟨0,5400000,8,283581365,20485463330490660⟩,
+    ⟨0,5600000,2,946295642,21384116848991599⟩,
+    ⟨0,5600000,3,314947405,21384116848991599⟩,
+    ⟨0,5600000,4,1856900716,21384116848991599⟩,
+    ⟨0,5600000,6,230682105,21384116848991599⟩,
+    ⟨0,5600000,8,856052027,21384116848991599⟩]⟩
+def a0_31 : Scheme := ⟨408934795,[
+    ⟨0,5600000,0,888610220,21277134143689581⟩,
+    ⟨1,5300000,0,1895166831,16252953154322780⟩,
+    ⟨2,5400000,0,359637799,48417887912318847⟩,
+    ⟨3,5200000,0,188345177,44653571023179429⟩,
+    ⟨0,5200000,3,278719089,19533492140240449⟩,
+    ⟨0,5400000,2,71935997,20382234796048092⟩,
+    ⟨0,5400000,3,287860994,20382234796048092⟩,
+    ⟨0,5400000,6,190042978,20382234796048092⟩,
+    ⟨0,5600000,1,166707765,21277134143689581⟩,
+    ⟨0,5600000,2,828127415,21277134143689581⟩,
+    ⟨0,5600000,4,2210227142,21277134143689581⟩,
+    ⟨0,5600000,6,528982967,21277134143689581⟩,
+    ⟨0,5600000,8,534017754,21277134143689581⟩]⟩
+def a0_32 : Scheme := ⟨408796485,[
+    ⟨0,5600000,0,833782981,21167043063486662⟩,
+    ⟨1,5300000,0,1889526447,16201748514633590⟩,
+    ⟨2,5400000,0,359448926,48287775095739471⟩,
+    ⟨3,5200000,0,188585345,44554127661531157⟩,
+    ⟨0,5400000,2,36770838,20276581236641376⟩,
+    ⟨0,5400000,4,510900990,20276581236641376⟩,
+    ⟨0,5400000,6,316699153,20276581236641376⟩,
+    ⟨0,5600000,1,162774909,21167043063486662⟩,
+    ⟨0,5600000,2,898817856,21167043063486662⟩,
+    ⟨0,5600000,3,630320332,21167043063486662⟩,
+    ⟨0,5600000,4,1716283838,21167043063486662⟩,
+    ⟨0,5600000,6,414926249,21167043063486662⟩,
+    ⟨0,5600000,8,507800472,21167043063486662⟩]⟩
+def a0_33 : Scheme := ⟨408599384,[
+    ⟨0,5700000,0,697264269,21666980475019407⟩,
+    ⟨1,5300000,0,1885765192,16149855385523074⟩,
+    ⟨2,5400000,0,359265535,48284502624091188⟩,
+    ⟨3,5200000,0,188818544,44552681044084357⟩,
+    ⟨0,5000000,3,139035554,18536972805780000⟩,
+    ⟨0,5200000,3,237080213,19331509526347110⟩,
+    ⟨0,5200000,6,149576767,19331509526347110⟩,
+    ⟨0,5200000,8,125242567,19331509526347110⟩,
+    ⟨0,5400000,1,136073536,20173800812358528⟩,
+    ⟨0,5400000,2,4773092,20173800812358528⟩,
+    ⟨0,5400000,3,76929380,20173800812358528⟩,
+    ⟨0,5400000,8,135987386,20173800812358528⟩,
+    ⟨0,5600000,2,910304813,21059744163893175⟩,
+    ⟨0,5600000,3,337855652,21059744163893175⟩,
+    ⟨0,5600000,4,2227536060,21059744163893175⟩,
+    ⟨0,5600000,6,533232137,21059744163893175⟩,
+    ⟨0,5600000,8,407967649,21059744163893175⟩]⟩
+def a0_34 : Scheme := ⟨408500313,[
+    ⟨0,5700000,0,622554106,21477229656496335⟩,
+    ⟨1,5300000,0,1881737356,16114312876788311⟩,
+    ⟨2,5400000,0,359093389,48150438354693045⟩,
+    ⟨3,5200000,0,189037444,44447839877404229⟩,
+    ⟨0,5200000,6,154610703,19257234670335461⟩,
+    ⟨0,5400000,1,37741850,20100027075873921⟩,
+    ⟨0,5400000,4,710570023,20100027075873921⟩,
+    ⟨0,5600000,2,807424671,20979568292562269⟩,
+    ⟨0,5600000,3,1145622022,20979568292562269⟩,
+    ⟨0,5600000,4,1486858964,20979568292562269⟩,
+    ⟨0,5600000,6,609753794,20979568292562269⟩,
+    ⟨0,5600000,8,611089807,20979568292562269⟩]⟩
+def a0_35 : Scheme := ⟨408339455,[
+    ⟨0,5700000,0,588120577,21362239739567727⟩,
+    ⟨1,5300000,0,1880708389,16079839397941905⟩,
+    ⟨2,5400000,0,359000579,48148351698930984⟩,
+    ⟨3,5200000,0,189155460,44446932259489331⟩,
+    ⟨0,4200000,2,57729425,15324516893460000⟩,
+    ⟨0,4600000,4,47004559,16862736907860000⟩,
+    ⟨0,5000000,4,135652056,18400956922260000⟩,
+    ⟨0,5400000,3,902985915,20030841455175246⟩,
+    ⟨0,5600000,2,1152631162,20904717790630100⟩,
+    ⟨0,5600000,3,384248069,20904717790630100⟩,
+    ⟨0,5600000,4,1565398343,20904717790630100⟩,
+    ⟨0,5600000,6,809346771,20904717790630100⟩,
+    ⟨0,5600000,8,573317144,20904717790630100⟩]⟩
+def a0_36 : Scheme := ⟨408239811,[
+    ⟨0,5700000,0,567091761,21288140076086217⟩,
+    ⟨1,5300000,0,1876472556,16043675344897328⟩,
+    ⟨2,5400000,0,358892964,48146443053243174⟩,
+    ⟨3,5200000,0,189292300,44446615694399698⟩,
+    ⟨0,4800000,4,258137719,17565284214240000⟩,
+    ⟨0,5200000,3,323307443,19122024531452073⟩,
+    ⟨0,5400000,1,128859291,19956653335796115⟩,
+    ⟨0,5400000,3,214023905,19956653335796115⟩,
+    ⟨0,5600000,2,1011145024,20831510592476238⟩,
+    ⟨0,5600000,3,387204105,20831510592476238⟩,
+    ⟨0,5600000,4,1998102717,20831510592476238⟩,
+    ⟨0,5600000,6,811837717,20831510592476238⟩,
+    ⟨0,5600000,8,531726500,20831510592476238⟩]⟩
+def a0_37 : Scheme := ⟨408141648,[
+    ⟨0,5700000,0,483012042,21203633288497869⟩,
+    ⟨1,5300000,0,1872130994,16006370928945362⟩,
+    ⟨2,5400000,0,358719646,48008438921507409⟩,
+    ⟨3,5200000,0,189512691,44339014389111190⟩,
+    ⟨0,5200000,3,557989370,19039144355187616⟩,
+    ⟨0,5200000,8,517989597,19039144355187616⟩,
+    ⟨0,5400000,1,103298675,19875738805499616⟩,
+    ⟨0,5400000,3,108825535,19875738805499616⟩,
+    ⟨0,5400000,4,104388712,19875738805499616⟩,
+    ⟨0,5600000,2,893682844,20749124320828528⟩,
+    ⟨0,5600000,3,397084865,20749124320828528⟩,
+    ⟨0,5600000,4,2123715127,20749124320828528⟩,
+    ⟨0,5600000,6,412090298,20749124320828528⟩,
+    ⟨0,5600000,8,605202069,20749124320828528⟩]⟩
+def a0_38 : Scheme := ⟨407975421,[
+    ⟨0,5700000,0,427756977,21135484410385683⟩,
+    ⟨1,5300000,0,1871012690,15970960315862208⟩,
+    ⟨2,5400000,0,358625280,48005952200436468⟩,
+    ⟨3,5200000,0,189632685,44338273665076237⟩,
+    ⟨0,5600000,2,293073309,20672031928692821⟩,
+    ⟨0,5600000,4,1882056165,20672031928692821⟩,
+    ⟨0,5600000,5,2315210227,20672031928692821⟩,
+    ⟨0,5600000,6,813589067,20672031928692821⟩,
+    ⟨0,5600000,8,623646651,20672031928692821⟩]⟩
+def a0_39 : Scheme := ⟨407814421,[
+    ⟨0,5700000,0,354083546,21059672440720977⟩,
+    ⟨1,5300000,0,1866376052,15933287999867392⟩,
+    ⟨2,5400000,0,358832570,47868177498038712⟩,
+    ⟨3,5200000,0,162386666,44230090152860308⟩,
+    ⟨3,5300000,0,26369195,45963834928659626⟩,
+    ⟨0,4800000,4,258491754,17347812166825000⟩,
+    ⟨0,5200000,1,74141536,18890205989897522⟩,
+    ⟨0,5400000,4,405737500,19717464910423446⟩,
+    ⟨0,5600000,2,154317820,20586039901486243⟩,
+    ⟨0,5600000,4,1540458902,20586039901486243⟩,
+    ⟨0,5600000,5,2076684844,20586039901486243⟩,
+    ⟨0,5600000,6,609525120,20586039901486243⟩,
+    ⟨0,5600000,8,949408713,20586039901486243⟩]⟩
+def a0_40 : Scheme := ⟨407781259,[
+    ⟨0,5700000,0,276272688,20986397267201604⟩,
+    ⟨1,5300000,0,1861852060,15895909220007641⟩,
+    ⟨2,5400000,0,358244667,47866174744789935⟩,
+    ⟨3,5200000,0,190116668,44229838429174941⟩,
+    ⟨0,4200000,2,13418421,15015824570995000⟩,
+    ⟨0,5200000,8,660495147,18813517669308630⟩,
+    ⟨0,5400000,4,862494391,19641535270046844⟩,
+    ⟨0,5600000,4,1157200111,20507093882075493⟩,
+    ⟨0,5600000,5,2472793577,20507093882075493⟩,
+    ⟨0,5600000,6,366042076,20507093882075493⟩,
+    ⟨0,5600000,8,687114633,20507093882075493⟩]⟩
+def a0_41 : Scheme := ⟨407615978,[
+    ⟨0,5700000,0,124146085,20915515897637064⟩,
+    ⟨1,5300000,0,1860871056,15859479487144424⟩,
+    ⟨2,5400000,0,357677551,47864186749524996⟩,
+    ⟨3,5200000,0,190837808,44228895970249249⟩,
+    ⟨0,5600000,2,88549208,20427679808502071⟩,
+    ⟨0,5600000,4,2142683121,20427679808502071⟩,
+    ⟨0,5600000,5,2568677125,20427679808502071⟩,
+    ⟨0,5600000,6,913651979,20427679808502071⟩,
+    ⟨0,5600000,8,798982034,20427679808502071⟩]⟩
+def a0_42 : Scheme := ⟨406477726,[
+    ⟨0,5700000,0,112616874,20835256388891295⟩,
+    ⟨1,5300000,0,1857435061,15819505289245438⟩,
+    ⟨2,5400000,0,124702050,47719046881515372⟩,
+    ⟨2,5500000,0,227280511,49805897292476417⟩,
+    ⟨3,5200000,0,191657108,44114660335959246⟩,
+    ⟨0,4800000,4,246543601,17129832005125000⟩,
+    ⟨0,5000000,3,131000224,17877885528811831⟩,
+    ⟨0,5400000,3,975563767,19478388829269933⟩,
+    ⟨0,5400000,4,801918370,19478388829269933⟩,
+    ⟨0,5400000,8,118082356,19478388829269933⟩,
+    ⟨0,5600000,2,1100507023,20336245534803132⟩,
+    ⟨0,5600000,3,437394976,20336245534803132⟩,
+    ⟨0,5600000,4,1147927650,20336245534803132⟩,
+    ⟨0,5600000,6,914975172,20336245534803132⟩,
+    ⟨0,5600000,8,659389381,20336245534803132⟩]⟩
+def a0_43 : Scheme := ⟨405173589,[
+    ⟨0,5700000,0,24105996,20758846164622707⟩,
+    ⟨1,5300000,0,1879323649,15782258902037365⟩,
+    ⟨2,5500000,0,350052320,49802534729337723⟩,
+    ⟨3,5200000,0,190642350,44113839583615109⟩,
+    ⟨0,5200000,4,724544916,18578508140832520⟩,
+    ⟨0,5600000,2,7163641,20253492000433969⟩,
+    ⟨0,5600000,4,1500021077,20253492000433969⟩,
+    ⟨0,5600000,5,2661017887,20253492000433969⟩,
+    ⟨0,5600000,6,894109336,20253492000433969⟩,
+    ⟨0,5600000,8,896331882,20253492000433969⟩]⟩
+def a0_44 : Scheme := ⟨406863305,[
+    ⟨0,5700000,0,226599099,20675003677378245⟩,
+    ⟨1,5300000,0,1844839815,15738781476069897⟩,
+    ⟨2,5400000,0,360553800,47568331090272069⟩,
+    ⟨3,5300000,0,182926299,45700784159533206⟩,
+    ⟨0,5000000,4,114973313,17709261899456787⟩,
+    ⟨0,5000000,5,230886711,17709261899456787⟩,
+    ⟨0,5200000,5,801636389,18483870425184453⟩,
+    ⟨0,5400000,3,455495355,19305847113875802⟩,
+    ⟨0,5600000,2,828343933,20157479968567326⟩,
+    ⟨0,5600000,3,430464786,20157479968567326⟩,
+    ⟨0,5600000,4,1287541291,20157479968567326⟩,
+    ⟨0,5600000,6,1135248606,20157479968567326⟩,
+    ⟨0,5600000,8,923670655,20157479968567326⟩]⟩
+def a0_45 : Scheme := ⟨406673449,[
+    ⟨0,5700000,0,82254059,20599559419863996⟩,
+    ⟨1,5300000,0,1844067069,15704119328785693⟩,
+    ⟨2,5400000,0,360436580,47566515940157907⟩,
+    ⟨3,5300000,0,183071967,45699846508758762⟩,
+    ⟨0,4800000,4,60211357,16895846319100000⟩,
+    ⟨0,5000000,5,247669264,17634447753312474⟩,
+    ⟨0,5200000,5,824219681,18407474075164649⟩,
+    ⟨0,5400000,1,154581200,19225097492078142⟩,
+    ⟨0,5400000,3,8442062,19225097492078142⟩,
+    ⟨0,5400000,6,1052684764,19225097492078142⟩,
+    ⟨0,5400000,8,124000383,19225097492078142⟩,
+    ⟨0,5600000,2,842720223,20074749197892516⟩,
+    ⟨0,5600000,3,445546003,20074749197892516⟩,
+    ⟨0,5600000,4,475640662,20074749197892516⟩,
+    ⟨0,5600000,6,1332841969,20074749197892516⟩,
+    ⟨0,5600000,8,909878904,20074749197892516⟩]⟩
+def a0_46 : Scheme := ⟨398244293,[
+    ⟨0,5700000,0,276825248,20500383680366382⟩,
+    ⟨1,5400000,0,1804783357,16953341609326044⟩,
+    ⟨2,5400000,0,359392643,47563919345579490⟩,
+    ⟨3,5300000,0,184369256,45699046399146071⟩,
+    ⟨0,5200000,5,723424281,18306620111688846⟩,
+    ⟨0,5400000,1,3808351,19116391808016090⟩,
+    ⟨0,5600000,2,65942041,19967391574221811⟩,
+    ⟨0,5600000,4,1448303233,19967391574221811⟩,
+    ⟨0,5600000,5,1733616507,19967391574221811⟩,
+    ⟨0,5600000,6,1122373576,19967391574221811⟩,
+    ⟨0,5600000,8,1034689220,19967391574221811⟩]⟩
+def a0_47 : Scheme := ⟨396534788,[
+    ⟨0,5700000,0,240628573,20386934949202194⟩,
+    ⟨1,5400000,0,1802679382,16722963977421858⟩,
+    ⟨2,5400000,0,14120887,47409253080934482⟩,
+    ⟨2,5500000,0,337453049,49448065644284219⟩,
+    ⟨3,5300000,0,184766604,45562420296480327⟩,
+    ⟨0,4400000,2,95841884,15233307524055000⟩,
+    ⟨0,5000000,2,54764266,17420673163713144⟩,
+    ⟨0,5400000,1,9635085,18991928293032033⟩,
+    ⟨0,5400000,4,265394712,18991928293032033⟩,
+    ⟨0,5400000,6,685130288,18991928293032033⟩,
+    ⟨0,5400000,8,179459786,18991928293032033⟩,
+    ⟨0,5600000,4,900367814,19840210053363772⟩,
+    ⟨0,5600000,5,2454336609,19840210053363772⟩,
+    ⟨0,5600000,6,749110517,19840210053363772⟩,
+    ⟨0,5600000,8,796702770,19840210053363772⟩]⟩
+def a0_48 : Scheme := ⟨396807303,[
+    ⟨1,5400000,0,1790658418,16596592469238968⟩,
+    ⟨2,5500000,0,352502946,49317380023736160⟩,
+    ⟨3,5300000,0,183196525,45464269177714555⟩,
+    ⟨0,5200000,3,219224892,18043211146514314⟩,
+    ⟨0,5200000,5,676952023,18043211146514314⟩,
+    ⟨0,5400000,1,71503367,18843426347269625⟩,
+    ⟨0,5400000,5,274908157,18843426347269625⟩,
+    ⟨0,5400000,6,1342019826,18843426347269625⟩,
+    ⟨0,5400000,7,231043570,18843426347269625⟩,
+    ⟨0,5600000,1,92543570,19692079002826476⟩,
+    ⟨0,5600000,2,428612954,19692079002826476⟩,
+    ⟨0,5600000,4,1228868982,19692079002826476⟩,
+    ⟨0,5600000,6,562778476,19692079002826476⟩,
+    ⟨0,5600000,7,372455217,19692079002826476⟩,
+    ⟨0,5600000,8,1148268436,19692079002826476⟩]⟩
+def a0_49 : Scheme := ⟨396643576,[
+    ⟨1,5400000,0,1782931721,16374818577638884⟩,
+    ⟨2,5500000,0,353731911,49312984297401510⟩,
+    ⟨3,5300000,0,181635364,45462523605737078⟩,
+    ⟨0,5000000,1,48632470,17155765034177522⟩,
+    ⟨0,5000000,3,60055844,17155765034177522⟩,
+    ⟨0,5200000,3,237697927,17916992495972482⟩,
+    ⟨0,5200000,5,378357133,17916992495972482⟩,
+    ⟨0,5400000,4,680620858,18712920239101634⟩,
+    ⟨0,5400000,5,435008316,18712920239101634⟩,
+    ⟨0,5400000,6,484284605,18712920239101634⟩,
+    ⟨0,5400000,7,597633028,18712920239101634⟩,
+    ⟨0,5600000,1,38101464,19557752049135938⟩,
+    ⟨0,5600000,2,429876816,19557752049135938⟩,
+    ⟨0,5600000,4,893022775,19557752049135938⟩,
+    ⟨0,5600000,6,633352250,19557752049135938⟩,
+    ⟨0,5600000,7,800252145,19557752049135938⟩,
+    ⟨0,5600000,8,909256376,19557752049135938⟩]⟩
+def a0_50 : Scheme := ⟨395919626,[
+    ⟨0,5700000,0,46593205,19987982741356265⟩,
+    ⟨1,5400000,0,1794543220,16062882192042542⟩,
+    ⟨2,5500000,0,352734138,49123679924101429⟩,
+    ⟨3,5300000,0,182902841,45316702261487800⟩,
+    ⟨0,5200000,7,396328275,17753485148205950⟩,
+    ⟨0,5400000,1,149020804,18541753610319688⟩,
+    ⟨0,5400000,5,631089033,18541753610319688⟩,
+    ⟨0,5400000,6,1487162575,18541753610319688⟩,
+    ⟨0,5400000,7,231554677,18541753610319688⟩,
+    ⟨0,5400000,8,131343096,18541753610319688⟩,
+    ⟨0,5600000,2,317573621,19387760381010900⟩,
+    ⟨0,5600000,4,714560461,19387760381010900⟩,
+    ⟨0,5600000,5,729379649,19387760381010900⟩,
+    ⟨0,5600000,6,698614646,19387760381010900⟩,
+    ⟨0,5600000,8,933147573,19387760381010900⟩]⟩
+def a0_51 : Scheme := ⟨393778691,[
+    ⟨1,5400000,0,1808907416,16070507790403488⟩,
+    ⟨2,5600000,0,363248894,51242823240202524⟩,
+    ⟨3,5400000,0,155969876,47060698275882328⟩,
+    ⟨0,5200000,3,277232275,17560425495170663⟩,
+    ⟨0,5200000,8,1163943840,17560425495170663⟩,
+    ⟨0,5400000,1,94251795,18343832194645542⟩,
+    ⟨0,5400000,7,89511937,18343832194645542⟩,
+    ⟨0,5400000,8,207308377,18343832194645542⟩,
+    ⟨0,5600000,4,1465631632,19189508443914096⟩,
+    ⟨0,5600000,5,1527589507,19189508443914096⟩,
+    ⟨0,5600000,6,612667463,19189508443914096⟩,
+    ⟨0,5600000,8,1054651575,19189508443914096⟩]⟩
+def a0_52 : Scheme := ⟨391531825,[
+    ⟨1,5400000,0,1882553957,15885045483645792⟩,
+    ⟨2,5600000,0,369626740,51231429545371383⟩,
+    ⟨3,5300000,0,151236708,45255438703913396⟩,
+    ⟨0,5000000,6,181025880,16531980856990882⟩,
+    ⟨0,5000000,7,130870561,16531980856990882⟩,
+    ⟨0,5200000,6,620811694,17268559419456289⟩,
+    ⟨0,5400000,1,83565354,18048150635368809⟩,
+    ⟨0,5400000,6,758194219,18048150635368809⟩,
+    ⟨0,5400000,8,210646906,18048150635368809⟩,
+    ⟨0,5600000,6,623016479,18893290896137630⟩,
+    ⟨0,5600000,7,3636619893,18893290896137630⟩,
+    ⟨0,5600000,8,185564230,18893290896137630⟩]⟩
+def a0_53 : Scheme := ⟨389018691,[
+    ⟨1,5400000,0,1891532608,15729458367063541⟩,
+    ⟨2,5700000,0,361926182,53183938409390801⟩,
+    ⟨3,5300000,0,151236707,44972812411399215⟩,
+    ⟨0,5000000,2,145675957,16165985737406904⟩,
+    ⟨0,5000000,3,610988555,16165985737406904⟩,
+    ⟨0,5200000,2,208709158,16900087999081260⟩,
+    ⟨0,5200000,3,290305225,16900087999081260⟩,
+    ⟨0,5400000,1,92361579,17660551336734999⟩,
+    ⟨0,5400000,4,282697250,17660551336734999⟩,
+    ⟨0,5400000,5,829753472,17660551336734999⟩,
+    ⟨0,5600000,4,401413904,18510214444953629⟩,
+    ⟨0,5600000,5,567835367,18510214444953629⟩,
+    ⟨0,5600000,6,2265076585,18510214444953629⟩,
+    ⟨0,5800000,1,13294257,21863870758910130⟩,
+    ⟨0,5800000,4,714465095,21863870758910130⟩]⟩
+def a0_54 : Scheme := ⟨388843200,[
+    ⟨1,5400000,0,1859278568,15587457798353341⟩,
+    ⟨2,5700000,0,361926180,53158792342818093⟩,
+    ⟨3,5300000,0,151236709,44968908341403218⟩,
+    ⟨0,5200000,6,246236692,16577711311691034⟩,
+    ⟨0,5400000,5,866285625,17332358776090917⟩,
+    ⟨0,5400000,7,3724993978,17332358776090917⟩,
+    ⟨0,5400000,8,1070402915,17332358776090917⟩,
+    ⟨0,5600000,1,146393004,18180209560363899⟩,
+    ⟨0,5600000,4,59949847,18180209560363899⟩,
+    ⟨0,5600000,7,336114519,18180209560363899⟩]⟩
+def a0_55 : Scheme := ⟨387373015,[
+    ⟨1,5400000,0,1880303191,15462307103191335⟩,
+    ⟨2,5700000,0,361926181,52677343587624471⟩,
+    ⟨3,5400000,0,147875892,46411016330334702⟩,
+    ⟨0,4200000,4,389239776,12940515792795000⟩,
+    ⟨0,5000000,6,151435607,15559790166359307⟩,
+    ⟨0,5000000,7,909360956,15559790166359307⟩,
+    ⟨0,5400000,7,1064257147,17014491903082986⟩,
+    ⟨0,5600000,6,1057787238,17864393572957145⟩,
+    ⟨0,5600000,7,2860174456,17864393572957145⟩]⟩
+def a0_56 : Scheme := ⟨386723839,[
+    ⟨1,5400000,0,1884112515,15359991811348502⟩,
+    ⟨2,5700000,0,361926181,52660805458325112⟩,
+    ⟨3,5400000,0,147875891,46407483110468637⟩,
+    ⟨0,4800000,8,143820752,14666582552167847⟩,
+    ⟨0,5000000,5,817942877,15327715973547638⟩,
+    ⟨0,5000000,7,535108172,15327715973547638⟩,
+    ⟨0,5200000,4,299473286,16032150418969958⟩,
+    ⟨0,5400000,2,189043922,16777150515752543⟩,
+    ⟨0,5400000,7,867716254,16777150515752543⟩,
+    ⟨0,5400000,8,709554790,16777150515752543⟩,
+    ⟨0,5600000,2,312706913,17624969720646273⟩,
+    ⟨0,5600000,3,1059208803,17624969720646273⟩,
+    ⟨0,5600000,5,247422753,17624969720646273⟩,
+    ⟨0,5600000,6,195841705,17624969720646273⟩,
+    ⟨0,5800000,2,451506573,19944773826889654⟩,
+    ⟨0,5800000,3,483415294,19944773826889654⟩,
+    ⟨0,6000000,1,116209788,29710443084523292⟩]⟩
+def a0_57 : Scheme := ⟨386991774,[
+    ⟨1,5400000,0,2010921635,15332515569774711⟩,
+    ⟨2,5600000,0,368388163,50546489410609205⟩,
+    ⟨3,5300000,0,152844284,44822413675562410⟩,
+    ⟨0,5200000,2,19501018,15821136518478223⟩,
+    ⟨0,5400000,1,269841680,16562223806500125⟩,
+    ⟨0,5400000,2,188982857,16562223806500125⟩,
+    ⟨0,5400000,4,321938312,16562223806500125⟩,
+    ⟨0,5600000,1,52909685,17412090822022820⟩,
+    ⟨0,5600000,4,493226184,17412090822022820⟩,
+    ⟨0,5600000,6,1534398663,17412090822022820⟩,
+    ⟨0,5600000,7,1370279066,17412090822022820⟩,
+    ⟨0,5600000,8,952199023,17412090822022820⟩,
+    ⟨0,5800000,4,304210837,19844455667430573⟩]⟩
+def a0_58 : Scheme := ⟨386864508,[
+    ⟨1,5400000,0,2126323139,15243660643454793⟩,
+    ⟨2,5600000,0,370730971,50407993563982376⟩,
+    ⟨3,5400000,0,146474538,46485716737145220⟩,
+    ⟨0,5200000,1,18701760,15076826155487886⟩,
+    ⟨0,5200000,4,324117260,15076826155487886⟩,
+    ⟨0,5400000,2,223340204,15823613234954088⟩,
+    ⟨0,5400000,6,519420713,15823613234954088⟩,
+    ⟨0,5400000,8,588092356,15823613234954088⟩,
+    ⟨0,5600000,1,222302769,16681136752600856⟩,
+    ⟨0,5600000,4,1021487338,16681136752600856⟩,
+    ⟨0,5600000,6,268377225,16681136752600856⟩,
+    ⟨0,5600000,7,1090339270,16681136752600856⟩,
+    ⟨0,5600000,8,617620317,16681136752600856⟩,
+    ⟨0,5800000,1,235655646,19375491405479391⟩,
+    ⟨1,5400000,3,20528074,15243660643454793⟩]⟩
+def a0_59 : Scheme := ⟨385199526,[
+    ⟨1,5400000,0,2000699472,14624782819747440⟩,
+    ⟨2,5700000,0,339444871,51490284549445287⟩,
+    ⟨3,5400000,0,177013464,45711076698694926⟩,
+    ⟨0,5400000,1,49044035,14567811947605000⟩,
+    ⟨0,5400000,4,490852863,14567811947605000⟩,
+    ⟨0,5400000,6,634102713,14567811947605000⟩,
+    ⟨0,5400000,7,306691170,14567811947605000⟩,
+    ⟨0,5600000,1,171938937,15139049584417000⟩,
+    ⟨0,5600000,2,479026852,15139049584417000⟩,
+    ⟨0,5600000,3,201349633,15139049584417000⟩,
+    ⟨0,5600000,4,412593242,15139049584417000⟩,
+    ⟨0,5600000,6,931789223,15139049584417000⟩,
+    ⟨0,5600000,8,701010975,15139049584417000⟩,
+    ⟨0,5800000,4,318406424,17479961244743749⟩]⟩
+def a0_60 : Scheme := ⟨372802354,[
+    ⟨1,5400000,0,1266014144,13155703601796294⟩,
+    ⟨1,5500000,0,714435876,14641419867439566⟩,
+    ⟨2,5800000,0,386397812,51680734864381712⟩,
+    ⟨3,5600000,0,101226373,47840638429861044⟩,
+    ⟨0,5200000,2,299860075,12209172908080000⟩,
+    ⟨0,5400000,1,119471537,12699009333680000⟩,
+    ⟨0,5400000,2,66661275,12699009333680000⟩,
+    ⟨0,5600000,1,151782916,13188845759280000⟩,
+    ⟨0,5600000,2,729285779,13188845759280000⟩,
+    ⟨0,5800000,1,243607664,13678682184880000⟩,
+    ⟨0,5800000,2,429667431,13678682184880000⟩,
+    ⟨0,5800000,4,1513578407,13678682184880000⟩,
+    ⟨0,5800000,6,142883623,13678682184880000⟩,
+    ⟨0,6000000,2,213391325,17127187737346557⟩]⟩
+def a0_61 : Scheme := ⟨361650972,[
+    ⟨1,5400000,0,127030621,6926612464609188⟩,
+    ⟨1,5500000,0,596642808,7862562314143386⟩,
+    ⟨2,3000000,0,528317842,14046348981480018⟩,
+    ⟨2,6300000,0,156475133,56386773540264804⟩,
+    ⟨3,6200000,0,75762788,54408676832167334⟩]⟩
 def fees0 (b : Bin) : Scheme :=
   if b.lo = 0 then a0_0 else
   if b.lo = 1900 then a0_1 else
@@ -3678,202 +4424,202 @@ def fees0 (b : Bin) : Scheme :=
   if b.lo = 7500 then a0_60 else
   if b.lo = 7800 then a0_61 else
   ⟨0,[]⟩
-def a1_0 : Scheme := ⟨430797388,[
-    ⟨0,5500000,0,429875851,23941116834110000⟩,
-    ⟨1,5300000,0,1699977715,17223189589305000⟩,
-    ⟨2,5200000,0,355783618,48694823836807122⟩,
-    ⟨3,5000000,0,150428811,44618918514874938⟩,
-    ⟨3,5100000,0,20088742,46536171472579327⟩,
-    ⟨0,4400000,1,16073245,18958102923510000⟩,
-    ⟨0,5000000,3,432935158,21676110511110000⟩,
-    ⟨0,5000000,4,473893992,21676110511110000⟩,
-    ⟨0,5000000,5,552656645,21676110511110000⟩,
-    ⟨0,5200000,2,1238493157,22582113040310000⟩,
-    ⟨0,5200000,3,135457968,22582113040310000⟩,
-    ⟨0,5200000,6,1497797681,22582113040310000⟩,
-    ⟨0,5400000,2,362643434,23488115569510000⟩,
-    ⟨0,5400000,3,270917009,23488115569510000⟩,
-    ⟨0,5400000,6,570744709,23488115569510000⟩,
-    ⟨0,5600000,2,184859131,25469423147134140⟩,
-    ⟨0,5600000,4,485913671,25469423147134140⟩]⟩
-def a1_1 : Scheme := ⟨404927253,[
-    ⟨0,5600000,0,710146093,24402480818267545⟩,
-    ⟨1,5400000,0,1895111312,17772164126003457⟩,
-    ⟨2,5300000,0,10077831,49213044962989799⟩,
-    ⟨2,5400000,0,310263259,51673997819104878⟩,
-    ⟨3,5100000,0,114369798,45126941231579102⟩,
-    ⟨3,5200000,0,76589629,47051246596735134⟩,
-    ⟨0,4600000,1,32890965,19864105452710000⟩,
-    ⟨0,5200000,1,83976176,22582113040310000⟩,
-    ⟨0,5400000,2,1048058429,23488115569510000⟩,
-    ⟨0,5400000,4,801055728,23488115569510000⟩,
-    ⟨0,5600000,3,143262708,24402480818267545⟩,
-    ⟨0,5600000,5,821444694,24402480818267545⟩,
-    ⟨0,5600000,6,2345628924,24402480818267545⟩]⟩
-def a1_2 : Scheme := ⟨395083699,[
-    ⟨0,5700000,0,1047346627,24919601197575776⟩,
-    ⟨1,5400000,0,1989319880,17685296823036654⟩,
-    ⟨2,5400000,0,78122860,50207860449903906⟩,
-    ⟨2,5500000,0,228442372,52748322204914634⟩,
-    ⟨3,5200000,0,184698332,45993535316940174⟩,
-    ⟨3,5300000,0,14051788,47980334781186428⟩,
-    ⟨0,5200000,2,145843838,22582113040310000⟩,
-    ⟨0,5400000,4,679807293,23488115569510000⟩,
-    ⟨0,5600000,1,71270410,24402480818267545⟩,
-    ⟨0,5600000,2,1027708471,24402480818267545⟩,
-    ⟨0,5600000,4,243312702,24402480818267545⟩,
-    ⟨0,5600000,6,1904608367,24402480818267545⟩,
-    ⟨0,5800000,1,166297184,27004680168267403⟩,
-    ⟨1,5400000,3,86844058,17685296823036654⟩]⟩
-def a1_3 : Scheme := ⟨387032483,[
-    ⟨0,5800000,0,1125548074,25017709074881474⟩,
-    ⟨1,5500000,0,1790033247,18114468981365216⟩,
-    ⟨2,5500000,0,312262648,51379970445735756⟩,
-    ⟨3,5200000,0,26052635,45141140243202061⟩,
-    ⟨3,5300000,0,159697053,46998611965830573⟩,
-    ⟨0,5200000,2,425713014,22155027108445000⟩,
-    ⟨0,5400000,2,80996870,23045796848761148⟩,
-    ⟨0,5600000,1,208550625,23993492546365653⟩,
-    ⟨0,5600000,2,196808328,23993492546365653⟩,
-    ⟨0,5800000,1,23172256,25017709074881474⟩,
-    ⟨0,5800000,2,451537532,25017709074881474⟩,
-    ⟨0,5800000,4,651530127,25017709074881474⟩,
-    ⟨0,5800000,6,2196636955,25017709074881474⟩]⟩
-def a1_4 : Scheme := ⟨387816529,[
-    ⟨0,5800000,0,787495725,24099820003801437⟩,
-    ⟨1,5500000,0,1636783358,17711742718784592⟩,
-    ⟨2,5500000,0,170112821,50402223559707633⟩,
-    ⟨2,5600000,0,116594868,52861781011452600⟩,
-    ⟨3,5300000,0,214400377,46277638085231673⟩,
-    ⟨0,5200000,2,207739823,21391247766170000⟩,
-    ⟨0,5600000,3,261936946,23148656957295489⟩,
-    ⟨0,5800000,2,846337643,24099820003801437⟩,
-    ⟨0,5800000,3,712579147,24099820003801437⟩,
-    ⟨0,5800000,4,527996922,24099820003801437⟩,
-    ⟨0,5800000,6,2451199991,24099820003801437⟩,
-    ⟨1,5400000,3,1458989,17292408752025174⟩]⟩
-def a1_5 : Scheme := ⟨385832518,[
-    ⟨0,5900000,0,917249150,23515700636702447⟩,
-    ⟨1,5600000,0,1558184524,17889503802010242⟩,
-    ⟨2,5500000,0,179427021,49228276485418573⟩,
-    ⟨2,5600000,0,100849775,51489431664396555⟩,
-    ⟨3,5300000,0,223004382,45378051002096748⟩,
-    ⟨0,5600000,1,3673933,22133942303210654⟩,
-    ⟨0,5600000,3,732691556,22133942303210654⟩,
-    ⟨0,5600000,6,417502094,22133942303210654⟩,
-    ⟨0,5800000,2,299410433,23043787858125972⟩,
-    ⟨0,5800000,3,171480783,23043787858125972⟩,
-    ⟨0,5800000,4,1642288543,23043787858125972⟩,
-    ⟨0,5800000,6,274754114,23043787858125972⟩,
-    ⟨0,5800000,7,185743637,23043787858125972⟩,
-    ⟨0,6000000,2,646412210,26433314552601477⟩]⟩
-def a1_6 : Scheme := ⟨368375935,[
-    ⟨0,5900000,0,556027858,22551957799498009⟩,
-    ⟨1,5600000,0,1644995974,17041392119527497⟩,
-    ⟨2,5600000,0,33077357,50653501665855725⟩,
-    ⟨2,5700000,0,237923074,53063551190918909⟩,
-    ⟨3,5400000,0,218552010,46583812093111293⟩,
-    ⟨0,5600000,3,459924984,21225771076728888⟩,
-    ⟨0,5800000,1,24324570,22101944309040435⟩,
-    ⟨0,5800000,2,893797119,22101944309040435⟩,
-    ⟨0,5800000,3,348315651,22101944309040435⟩,
-    ⟨0,5800000,4,612226580,22101944309040435⟩,
-    ⟨0,5800000,6,535509541,22101944309040435⟩,
-    ⟨0,6000000,2,207005541,24323000798451870⟩,
-    ⟨0,6000000,3,480689452,24323000798451870⟩,
-    ⟨0,6000000,6,1608219064,24323000798451870⟩,
-    ⟨1,5600000,3,34699111,17041392119527497⟩]⟩
-def a1_7 : Scheme := ⟨361023892,[
-    ⟨0,5900000,0,742148111,21351143386124803⟩,
-    ⟨1,5600000,0,1802163227,16459228618438804⟩,
-    ⟨2,5700000,0,223375319,51984159014446049⟩,
-    ⟨2,5800000,0,49396749,54539998256279914⟩,
-    ⟨3,5500000,0,209376087,47716690728941753⟩,
-    ⟨0,5400000,1,81100927,19279114805804391⟩,
-    ⟨0,5400000,5,48306406,19279114805804391⟩,
-    ⟨0,5600000,7,505738467,20085134997475323⟩,
-    ⟨0,5800000,2,584475233,20919355280776281⟩,
-    ⟨0,5800000,3,928023877,20919355280776281⟩,
-    ⟨0,6000000,2,512426822,22112272029360969⟩,
-    ⟨0,6000000,5,232830750,22112272029360969⟩,
-    ⟨0,6000000,6,1445903839,22112272029360969⟩]⟩
-def a1_8 : Scheme := ⟨359146191,[
-    ⟨1,5700000,0,1448436755,16975454836304811⟩,
-    ⟨2,5600000,0,69258185,48697289955348068⟩,
-    ⟨2,5700000,0,235856654,50782232637058819⟩,
-    ⟨3,4700000,0,9706844,36058689033966774⟩,
-    ⟨3,5300000,0,51993793,43502430514952889⟩,
-    ⟨3,5400000,0,61657058,45089393555418424⟩,
-    ⟨3,5500000,0,53434210,46813944810660855⟩,
-    ⟨0,5200000,4,368929448,17121438261587834⟩,
-    ⟨0,5400000,4,579594536,17840162563541514⟩,
-    ⟨0,5600000,4,219769807,18599571478615734⟩,
-    ⟨0,5600000,5,1184294071,18599571478615734⟩,
-    ⟨0,5600000,6,311895672,18599571478615734⟩,
-    ⟨0,5800000,2,149698926,19396627750510395⟩,
-    ⟨0,5800000,4,460790444,19396627750510395⟩,
-    ⟨0,5800000,5,621903076,19396627750510395⟩,
-    ⟨0,5800000,6,622570688,19396627750510395⟩,
-    ⟨0,6000000,4,299526994,20390685286380420⟩,
-    ⟨0,6000000,5,440470120,20390685286380420⟩,
-    ⟨0,6000000,6,666305860,20390685286380420⟩,
-    ⟨1,5000000,1,58730567,13687416816498463⟩,
-    ⟨1,5400000,1,62929948,14949571394430801⟩]⟩
-def a1_9 : Scheme := ⟨359146191,[
-    ⟨0,6000000,0,1171115899,18368160698100693⟩,
-    ⟨1,5700000,0,1265548537,15543674352424994⟩,
-    ⟨2,5600000,0,257940342,47520613750934241⟩,
-    ⟨2,5700000,0,62724463,49431493134471472⟩,
-    ⟨3,5400000,0,107883224,44163413956057194⟩,
-    ⟨3,5500000,0,51232964,45775440970443063⟩,
-    ⟨0,5600000,1,33775843,16573155207411933⟩,
-    ⟨0,5600000,2,84809357,16573155207411933⟩,
-    ⟨0,5800000,6,484303771,17362131866351454⟩,
-    ⟨0,5800000,7,404089760,17362131866351454⟩,
-    ⟨0,6000000,1,271727476,18368160698100693⟩,
-    ⟨0,6000000,2,243671839,18368160698100693⟩,
-    ⟨0,6000000,4,871312458,18368160698100693⟩,
-    ⟨0,6000000,6,361276918,18368160698100693⟩,
-    ⟨1,5400000,2,240083688,13862312438297672⟩,
-    ⟨1,5600000,3,126366320,14816569494223302⟩,
-    ⟨1,5600000,4,69910937,14816569494223302⟩]⟩
-def a1_10 : Scheme := ⟨359146191,[
-    ⟨1,5600000,0,25740182,13406720960010906⟩,
-    ⟨1,5700000,0,1099852059,14168693486961036⟩,
-    ⟨2,5600000,0,322204751,46028634806592361⟩,
-    ⟨3,5400000,0,107609239,42962447088172417⟩,
-    ⟨3,5500000,0,51246011,44443062541458024⟩,
-    ⟨0,5200000,2,252218913,13485970639130000⟩,
-    ⟨0,5400000,2,10660704,14027032650730000⟩,
-    ⟨0,5600000,1,11262834,14568094662330000⟩,
-    ⟨0,5600000,2,297672922,14568094662330000⟩,
-    ⟨0,5600000,3,150972675,14568094662330000⟩,
-    ⟨0,5800000,1,256714821,15109156673930000⟩,
-    ⟨0,5800000,2,346689112,15109156673930000⟩,
-    ⟨0,5800000,4,385651383,15109156673930000⟩,
-    ⟨0,5800000,6,154063187,15109156673930000⟩,
-    ⟨0,6000000,1,273300227,15650218685530000⟩,
-    ⟨0,6000000,2,273504418,15650218685530000⟩,
-    ⟨0,6000000,4,573101628,15650218685530000⟩,
-    ⟨0,6000000,6,1070663593,15650218685530000⟩,
-    ⟨1,5400000,1,60070130,12305138103975000⟩,
-    ⟨1,5600000,1,99071648,13406720960010906⟩,
-    ⟨1,5600000,2,244486407,13406720960010906⟩,
-    ⟨1,5800000,2,84282382,15448144735571562⟩]⟩
-def a1_11 : Scheme := ⟨359146191,[
-    ⟨1,5600000,0,744892929,10473230700630000⟩,
-    ⟨2,5500000,0,381370468,42601557473918685⟩,
-    ⟨3,5800000,0,87433874,47030048565656520⟩,
-    ⟨0,6800000,3,28811731,14093282586600000⟩,
-    ⟨0,8000000,1,1721754690,24025880466084255⟩,
-    ⟨1,5400000,6,463469463,10084252773030000⟩,
-    ⟨1,5600000,7,19277136,10473230700630000⟩,
-    ⟨1,5800000,4,286510028,12416811629887098⟩,
-    ⟨1,5800000,6,20757532,12416811629887098⟩,
-    ⟨1,5800000,7,188310547,12416811629887098⟩]⟩
-def a1_12 : Scheme := ⟨359146191,[
-    ⟨2,8600000,0,83140558,838523184525000⟩,
-    ⟨3,8600000,0,41985982,838523184525000⟩]⟩
+def a1_0 : Scheme := ⟨455352840,[
+    ⟨0,5500000,0,454378775,23941116834110000⟩,
+    ⟨1,5300000,0,1796876445,17223189589305000⟩,
+    ⟨2,5200000,0,376063285,48694823836807122⟩,
+    ⟨3,5000000,0,159003254,44618918514874938⟩,
+    ⟨3,5100000,0,21233801,46536171472579327⟩,
+    ⟨0,4400000,1,16989420,18958102923510000⟩,
+    ⟨0,5000000,3,457612463,21676110511110000⟩,
+    ⟨0,5000000,4,500905950,21676110511110000⟩,
+    ⟨0,5000000,5,584158074,21676110511110000⟩,
+    ⟨0,5200000,2,1309087267,22582113040310000⟩,
+    ⟨0,5200000,3,143179073,22582113040310000⟩,
+    ⟨0,5200000,6,1583172149,22582113040310000⟩,
+    ⟨0,5400000,2,383314110,23488115569510000⟩,
+    ⟨0,5400000,3,286359279,23488115569510000⟩,
+    ⟨0,5400000,6,603277158,23488115569510000⟩,
+    ⟨0,5600000,2,195396102,25469423147134140⟩,
+    ⟨0,5600000,4,513610751,25469423147134140⟩]⟩
+def a1_1 : Scheme := ⟨428008107,[
+    ⟨0,5600000,0,750624421,24402480818267545⟩,
+    ⟨1,5400000,0,2003132657,17772164126003457⟩,
+    ⟨2,5300000,0,10652268,49213044962989799⟩,
+    ⟨2,5400000,0,327948265,51673997819104878⟩,
+    ⟨3,5100000,0,120888877,45126941231579102⟩,
+    ⟨3,5200000,0,80955238,47051246596735134⟩,
+    ⟨0,4600000,1,34765751,19864105452710000⟩,
+    ⟨0,5200000,1,88762819,22582113040310000⟩,
+    ⟨0,5400000,2,1107797760,23488115569510000⟩,
+    ⟨0,5400000,4,846715905,23488115569510000⟩,
+    ⟨0,5600000,3,151428683,24402480818267545⟩,
+    ⟨0,5600000,5,868267042,24402480818267545⟩,
+    ⟨0,5600000,6,2479329773,24402480818267545⟩]⟩
+def a1_2 : Scheme := ⟨417603470,[
+    ⟨0,5700000,0,1107045385,24919601197575776⟩,
+    ⟨1,5400000,0,2102711114,17685296823036654⟩,
+    ⟨2,5400000,0,82575864,50207860449903906⟩,
+    ⟨2,5500000,0,241463588,52748322204914634⟩,
+    ⟨3,5200000,0,195226137,45993535316940174⟩,
+    ⟨3,5300000,0,14852740,47980334781186428⟩,
+    ⟨0,5200000,2,154156937,22582113040310000⟩,
+    ⟨0,5400000,4,718556309,23488115569510000⟩,
+    ⟨0,5600000,1,75332824,24402480818267545⟩,
+    ⟨0,5600000,2,1086287854,24402480818267545⟩,
+    ⟨0,5600000,4,257181527,24402480818267545⟩,
+    ⟨0,5600000,6,2013171044,24402480818267545⟩,
+    ⟨0,5800000,1,175776124,27004680168267403⟩,
+    ⟨1,5400000,3,91794170,17685296823036654⟩]⟩
+def a1_3 : Scheme := ⟨409093335,[
+    ⟨0,5800000,0,1189704315,25017709074881474⟩,
+    ⟨1,5500000,0,1892065143,18114468981365216⟩,
+    ⟨2,5500000,0,330061619,51379970445735756⟩,
+    ⟨3,5200000,0,27537636,45141140243202061⟩,
+    ⟨3,5300000,0,168799786,46998611965830573⟩,
+    ⟨0,5200000,2,449978656,22155027108445000⟩,
+    ⟨0,5400000,2,85613692,23045796848761148⟩,
+    ⟨0,5600000,1,220438011,23993492546365653⟩,
+    ⟨0,5600000,2,208026403,23993492546365653⟩,
+    ⟨0,5800000,1,24493075,25017709074881474⟩,
+    ⟨0,5800000,2,477275172,25017709074881474⟩,
+    ⟨0,5800000,4,688667345,25017709074881474⟩,
+    ⟨0,5800000,6,2321845262,25017709074881474⟩]⟩
+def a1_4 : Scheme := ⟨409922072,[
+    ⟨0,5800000,0,832382982,24099820003801437⟩,
+    ⟨1,5500000,0,1730080010,17711742718784592⟩,
+    ⟨2,5500000,0,179809252,50402223559707633⟩,
+    ⟨2,5600000,0,123240776,52861781011452600⟩,
+    ⟨3,5300000,0,226621199,46277638085231673⟩,
+    ⟨0,5200000,2,219580993,21391247766170000⟩,
+    ⟨0,5600000,3,276867352,23148656957295489⟩,
+    ⟨0,5800000,2,894578889,24099820003801437⟩,
+    ⟨0,5800000,3,753196159,24099820003801437⟩,
+    ⟨0,5800000,4,558092747,24099820003801437⟩,
+    ⟨0,5800000,6,2590918391,24099820003801437⟩,
+    ⟨1,5400000,3,1542152,17292408752025174⟩]⟩
+def a1_5 : Scheme := ⟨407824972,[
+    ⟨0,5900000,0,969532352,23515700636702447⟩,
+    ⟨1,5600000,0,1647001042,17889503802010242⟩,
+    ⟨2,5500000,0,189654362,49228276485418573⟩,
+    ⟨2,5600000,0,106598213,51489431664396555⟩,
+    ⟨3,5300000,0,235715632,45378051002096748⟩,
+    ⟨0,5600000,1,3883348,22133942303210654⟩,
+    ⟨0,5600000,3,774454975,22133942303210654⟩,
+    ⟨0,5600000,6,441299714,22133942303210654⟩,
+    ⟨0,5800000,2,316476828,23043787858125972⟩,
+    ⟨0,5800000,3,181255188,23043787858125972⟩,
+    ⟨0,5800000,4,1735898990,23043787858125972⟩,
+    ⟨0,5800000,6,290415099,23043787858125972⟩,
+    ⟨0,5800000,7,196331025,23043787858125972⟩,
+    ⟨0,6000000,2,683257706,26433314552601477⟩]⟩
+def a1_6 : Scheme := ⟨389373364,[
+    ⟨0,5900000,0,587721446,22551957799498009⟩,
+    ⟨1,5600000,0,1738760745,17041392119527497⟩,
+    ⟨2,5600000,0,34962767,50653501665855725⟩,
+    ⟨2,5700000,0,251484690,53063551190918909⟩,
+    ⟨3,5400000,0,231009475,46583812093111293⟩,
+    ⟨0,5600000,3,486140709,21225771076728888⟩,
+    ⟨0,5800000,1,25711071,22101944309040435⟩,
+    ⟨0,5800000,2,944743555,22101944309040435⟩,
+    ⟨0,5800000,3,368169644,22101944309040435⟩,
+    ⟨0,5800000,4,647123496,22101944309040435⟩,
+    ⟨0,5800000,6,566033585,22101944309040435⟩,
+    ⟨0,6000000,2,218804857,24323000798451870⟩,
+    ⟨0,6000000,3,508088751,24323000798451870⟩,
+    ⟨0,6000000,6,1699887551,24323000798451870⟩,
+    ⟨1,5600000,3,36676961,17041392119527497⟩]⟩
+def a1_7 : Scheme := ⟨381602254,[
+    ⟨0,5900000,0,784450554,21351143386124803⟩,
+    ⟨1,5600000,0,1904886531,16459228618438804⟩,
+    ⟨2,5700000,0,236107713,51984159014446049⟩,
+    ⟨2,5800000,0,52212364,54539998256279914⟩,
+    ⟨3,5500000,0,221310524,47716690728941753⟩,
+    ⟨0,5400000,1,85723680,19279114805804391⟩,
+    ⟨0,5400000,5,51059872,19279114805804391⟩,
+    ⟨0,5600000,7,534565560,20085134997475323⟩,
+    ⟨0,5800000,2,617790322,20919355280776281⟩,
+    ⟨0,5800000,3,980921238,20919355280776281⟩,
+    ⟨0,6000000,2,541635151,22112272029360969⟩,
+    ⟨0,6000000,5,246102103,22112272029360969⟩,
+    ⟨0,6000000,6,1528320358,22112272029360969⟩]⟩
+def a1_8 : Scheme := ⟨379617524,[
+    ⟨1,5700000,0,1530997651,16975454836304811⟩,
+    ⟨2,5600000,0,73205902,48697289955348068⟩,
+    ⟨2,5700000,0,249300484,50782232637058819⟩,
+    ⟨3,4700000,0,10260135,36058689033966774⟩,
+    ⟨3,5300000,0,54957440,43502430514952889⟩,
+    ⟨3,5400000,0,65171511,45089393555418424⟩,
+    ⟨3,5500000,0,56479960,46813944810660855⟩,
+    ⟨0,5200000,4,389958427,17121438261587834⟩,
+    ⟨0,5400000,4,612631425,17840162563541514⟩,
+    ⟨0,5600000,4,232296686,18599571478615734⟩,
+    ⟨0,5600000,5,1251798834,18599571478615734⟩,
+    ⟨0,5600000,6,329673726,18599571478615734⟩,
+    ⟨0,5800000,2,158231765,19396627750510395⟩,
+    ⟨0,5800000,4,487055500,19396627750510395⟩,
+    ⟨0,5800000,5,657351552,19396627750510395⟩,
+    ⟨0,5800000,6,658057218,19396627750510395⟩,
+    ⟨0,6000000,4,316600033,20390685286380420⟩,
+    ⟨0,6000000,5,465576917,20390685286380420⟩,
+    ⟨0,6000000,6,704285295,20390685286380420⟩,
+    ⟨1,5000000,1,62078210,13687416816498463⟩,
+    ⟨1,5400000,1,66516956,14949571394430801⟩]⟩
+def a1_9 : Scheme := ⟨379617524,[
+    ⟨0,6000000,0,1237869506,18368160698100693⟩,
+    ⟨1,5700000,0,1337684804,15543674352424994⟩,
+    ⟨2,5600000,0,272642942,47520613750934241⟩,
+    ⟨2,5700000,0,66299758,49431493134471472⟩,
+    ⟨3,5400000,0,114032568,44163413956057194⟩,
+    ⟨3,5500000,0,54153243,45775440970443063⟩,
+    ⟨0,5600000,1,35701067,16573155207411933⟩,
+    ⟨0,5600000,2,89643491,16573155207411933⟩,
+    ⟨0,5800000,6,511909086,17362131866351454⟩,
+    ⟨0,5800000,7,427122877,17362131866351454⟩,
+    ⟨0,6000000,1,287215943,18368160698100693⟩,
+    ⟨0,6000000,2,257561134,18368160698100693⟩,
+    ⟨0,6000000,4,920977269,18368160698100693⟩,
+    ⟨0,6000000,6,381869703,18368160698100693⟩,
+    ⟨1,5400000,2,253768459,13862312438297672⟩,
+    ⟨1,5600000,3,133569201,14816569494223302⟩,
+    ⟨1,5600000,4,73895861,14816569494223302⟩]⟩
+def a1_10 : Scheme := ⟨379617524,[
+    ⟨1,5600000,0,27207373,13406720960010906⟩,
+    ⟨1,5700000,0,1162543627,14168693486961036⟩,
+    ⟨2,5600000,0,340570422,46028634806592361⟩,
+    ⟨3,5400000,0,113742966,42962447088172417⟩,
+    ⟨3,5500000,0,54167034,44443062541458024⟩,
+    ⟨0,5200000,2,266595392,13485970639130000⟩,
+    ⟨0,5400000,2,11268365,14027032650730000⟩,
+    ⟨0,5600000,1,11904816,14568094662330000⟩,
+    ⟨0,5600000,2,314640279,14568094662330000⟩,
+    ⟨0,5600000,3,159578118,14568094662330000⟩,
+    ⟨0,5800000,1,271347566,15109156673930000⟩,
+    ⟨0,5800000,2,366450392,15109156673930000⟩,
+    ⟨0,5800000,4,407633512,15109156673930000⟩,
+    ⟨0,5800000,6,162844789,15109156673930000⟩,
+    ⟨0,6000000,1,288878340,15650218685530000⟩,
+    ⟨0,6000000,2,289094170,15650218685530000⟩,
+    ⟨0,6000000,4,605768421,15650218685530000⟩,
+    ⟨0,6000000,6,1131691418,15650218685530000⟩,
+    ⟨1,5400000,1,63494128,12305138103975000⟩,
+    ⟨1,5600000,1,104718732,13406720960010906⟩,
+    ⟨1,5600000,2,258422133,13406720960010906⟩,
+    ⟨1,5800000,2,89086478,15448144735571562⟩]⟩
+def a1_11 : Scheme := ⟨379617524,[
+    ⟨1,5600000,0,787351826,10473230700630000⟩,
+    ⟨2,5500000,0,403108585,42601557473918685⟩,
+    ⟨3,5800000,0,92417605,47030048565656520⟩,
+    ⟨0,6800000,3,30454000,14093282586600000⟩,
+    ⟨0,8000000,1,1819894708,24025880466084255⟩,
+    ⟨1,5400000,6,489887223,10084252773030000⟩,
+    ⟨1,5600000,7,20375933,10473230700630000⟩,
+    ⟨1,5800000,4,302841100,12416811629887098⟩,
+    ⟨1,5800000,6,21940712,12416811629887098⟩,
+    ⟨1,5800000,7,199044249,12416811629887098⟩]⟩
+def a1_12 : Scheme := ⟨379617524,[
+    ⟨2,8600000,0,87879570,838523184525000⟩,
+    ⟨3,8600000,0,44379183,838523184525000⟩]⟩
 def fees1 (b : Bin) : Scheme :=
   if b.lo = 0 then a1_0 else
   if b.lo = 2500 then a1_1 else
@@ -3889,235 +4635,235 @@ def fees1 (b : Bin) : Scheme :=
   if b.lo = 7200 then a1_11 else
   if b.lo = 7500 then a1_12 else
   ⟨0,[]⟩
-def a2_0 : Scheme := ⟨421062770,[
-    ⟨0,5900000,0,275011047,25634456306342901⟩,
-    ⟨1,5700000,0,1540124831,18475545205897986⟩,
-    ⟨2,5600000,0,336698920,55105729529879458⟩,
-    ⟨3,5500000,0,103189374,52372237107059901⟩,
-    ⟨0,4200000,2,90746272,17966386913745000⟩,
-    ⟨0,4400000,2,260407596,18868087637145000⟩,
-    ⟨0,4600000,2,189931730,19769788360545000⟩,
-    ⟨0,5400000,4,424463450,23376591254145000⟩,
-    ⟨0,5400000,6,547764588,23376591254145000⟩,
-    ⟨0,5600000,2,978541982,24278291977545000⟩,
-    ⟨0,5800000,2,19652993,25179992700945000⟩,
-    ⟨0,5800000,3,794772721,25179992700945000⟩,
-    ⟨0,5800000,6,524590695,25179992700945000⟩,
-    ⟨0,6000000,4,1029234137,27082229231470707⟩,
-    ⟨0,6000000,6,461873753,27082229231470707⟩,
-    ⟨0,6000000,7,901077276,27082229231470707⟩]⟩
-def a2_1 : Scheme := ⟨407944717,[
-    ⟨0,6100000,0,112384083,26694278998833451⟩,
-    ⟨1,5800000,0,1406897334,18988408515708828⟩,
-    ⟨2,5700000,0,327054334,55095094880203257⟩,
-    ⟨3,5500000,0,82756246,50165530552835811⟩,
-    ⟨3,5600000,0,23262049,52470440428263465⟩,
-    ⟨0,4600000,2,266546973,19769788360545000⟩,
-    ⟨0,5200000,3,86028986,22474890530745000⟩,
-    ⟨0,5200000,6,436141260,22474890530745000⟩,
-    ⟨0,5400000,2,68740987,23376591254145000⟩,
-    ⟨0,5600000,2,261051478,24278291977545000⟩,
-    ⟨0,5800000,2,291298292,25179992700945000⟩,
-    ⟨0,5800000,4,1393426082,25179992700945000⟩,
-    ⟨0,5800000,7,731512087,25179992700945000⟩,
-    ⟨0,6000000,2,258912855,26131007364048285⟩,
-    ⟨0,6000000,3,1029965761,26131007364048285⟩,
-    ⟨0,6000000,4,184136934,26131007364048285⟩,
-    ⟨0,6000000,6,1104819572,26131007364048285⟩,
-    ⟨0,6200000,2,151752597,29359029487492811⟩,
-    ⟨0,6200000,6,541816558,29359029487492811⟩]⟩
-def a2_2 : Scheme := ⟨407944717,[
-    ⟨1,5700000,0,1579736036,18446336704506282⟩,
-    ⟨2,5600000,0,210315681,50801156424010305⟩,
-    ⟨2,5700000,0,128239631,53117050651991489⟩,
-    ⟨3,5700000,0,93434889,53117050651991489⟩,
-    ⟨0,4200000,4,208719966,17919018940265000⟩,
-    ⟨0,4600000,2,465625818,19717665759865000⟩,
-    ⟨0,4800000,2,251270621,20616989169665000⟩,
-    ⟨0,5400000,2,132293367,23314959399065000⟩,
-    ⟨0,5400000,3,320331743,23314959399065000⟩,
-    ⟨0,5600000,3,168839710,24214282808865000⟩,
-    ⟨0,5800000,3,349901253,25119774688841462⟩,
-    ⟨0,6000000,4,1080383980,26127132522444514⟩,
-    ⟨0,6000000,6,1721233291,26127132522444514⟩,
-    ⟨0,6000000,7,885512633,26127132522444514⟩,
-    ⟨0,6200000,2,962354017,27259745349875521⟩,
-    ⟨0,6200000,3,225228234,27259745349875521⟩,
-    ⟨0,6200000,6,163516050,27259745349875521⟩]⟩
-def a2_3 : Scheme := ⟨407944717,[
-    ⟨1,5900000,0,1451322625,18918593008634202⟩,
-    ⟨2,5600000,0,256628823,49448073632642244⟩,
-    ⟨2,5700000,0,82891346,51540943991980193⟩,
-    ⟨3,5700000,0,93434889,51540943991980193⟩,
-    ⟨0,4200000,5,21427692,17095384057040000⟩,
-    ⟨0,4400000,3,38985893,17953370709840000⟩,
-    ⟨0,4600000,6,65459620,18811357362640000⟩,
-    ⟨0,5200000,2,748527567,21385317321040000⟩,
-    ⟨0,5200000,4,252285550,21385317321040000⟩,
-    ⟨0,5400000,4,480641841,22243303973840000⟩,
-    ⟨0,5400000,7,103551459,22243303973840000⟩,
-    ⟨0,5600000,1,199740371,23101290626640000⟩,
-    ⟨0,5600000,2,148793605,23101290626640000⟩,
-    ⟨0,5600000,4,329422572,23101290626640000⟩,
-    ⟨0,5800000,2,8958509,23979846641367596⟩,
-    ⟨0,6000000,2,312977440,24896549682376155⟩,
-    ⟨0,6000000,4,265038329,24896549682376155⟩,
-    ⟨0,6000000,7,506538232,24896549682376155⟩,
-    ⟨0,6200000,3,239950291,25854442046843434⟩,
-    ⟨0,6200000,4,453811083,25854442046843434⟩,
-    ⟨0,6200000,6,392548030,25854442046843434⟩,
-    ⟨0,6400000,1,80727627,28027804219682337⟩,
-    ⟨0,6400000,2,113638872,28027804219682337⟩,
-    ⟨0,6400000,6,578123967,28027804219682337⟩,
-    ⟨0,6400000,7,965622756,28027804219682337⟩,
-    ⟨0,6600000,2,186498169,33417771752282337⟩,
-    ⟨0,6800000,2,50337976,38807739284882337⟩,
-    ⟨1,4200000,1,10888353,13111887764910000⟩,
-    ⟨1,4600000,1,63861924,14428012007310000⟩]⟩
-def a2_4 : Scheme := ⟨407944717,[
-    ⟨0,6300000,0,80202160,24819749001593712⟩,
-    ⟨1,6000000,0,1153738468,18565266476366607⟩,
-    ⟨2,5700000,0,207377583,50374415400782462⟩,
-    ⟨2,5800000,0,78467077,52518835088842605⟩,
-    ⟨3,5400000,0,89916722,45035954835746088⟩,
-    ⟨3,5500000,0,68739214,46663103496906243⟩,
-    ⟨0,5000000,2,277391826,19354971823935000⟩,
-    ⟨0,5200000,2,80186383,20163957062135000⟩,
-    ⟨0,5400000,4,527698342,20972942300335000⟩,
-    ⟨0,5600000,4,5465285,21781927538535000⟩,
-    ⟨0,5800000,1,262104629,22597057993882561⟩,
-    ⟨0,5800000,7,227718006,22597057993882561⟩,
-    ⟨0,6000000,1,86999408,23454747723491955⟩,
-    ⟨0,6000000,6,286831416,23454747723491955⟩,
-    ⟨0,6000000,7,480945352,23454747723491955⟩,
-    ⟨0,6200000,1,53560949,24358583636802630⟩,
-    ⟨0,6200000,6,295260380,24358583636802630⟩,
-    ⟨0,6200000,7,509183842,24358583636802630⟩,
-    ⟨0,6400000,2,898228811,25481642309517297⟩,
-    ⟨0,6400000,4,761669839,25481642309517297⟩,
-    ⟨0,6400000,6,363466446,25481642309517297⟩,
-    ⟨0,6600000,2,642693942,30381962850117297⟩,
-    ⟨0,6800000,2,124857134,35282283390717297⟩,
-    ⟨1,5400000,1,123210186,16470655170195000⟩,
-    ⟨1,5600000,1,7871575,17121060451555018⟩]⟩
-def a2_5 : Scheme := ⟨407944717,[
-    ⟨0,6200000,0,243147070,22648841282934172⟩,
-    ⟨1,6100000,0,716518390,18233471390880499⟩,
-    ⟨2,5600000,0,30388675,47238666510103176⟩,
-    ⟨2,5700000,0,254637274,49025198201737828⟩,
-    ⟨3,5300000,0,42292890,42660279983081037⟩,
-    ⟨3,5400000,0,65101961,44073309477112058⟩,
-    ⟨3,5500000,0,56473892,45594042966288344⟩,
-    ⟨0,5200000,2,301877590,18721209040005000⟩,
-    ⟨0,5200000,7,214588782,18721209040005000⟩,
-    ⟨0,5800000,4,321001134,20994090126441712⟩,
-    ⟨0,5800000,5,2271789867,20994090126441712⟩,
-    ⟨0,5800000,6,769897093,20994090126441712⟩,
-    ⟨0,6000000,4,227245338,21809160893470905⟩,
-    ⟨0,6000000,5,337919983,21809160893470905⟩,
-    ⟨0,6200000,2,46154639,22648841282934172⟩,
-    ⟨0,6200000,3,172373756,22648841282934172⟩,
-    ⟨0,6200000,4,108702433,22648841282934172⟩,
-    ⟨0,6400000,1,51631180,23538923864808264⟩,
-    ⟨0,6400000,5,415835384,23538923864808264⟩,
-    ⟨0,6400000,6,164071495,23538923864808264⟩,
-    ⟨0,6400000,7,92039399,23538923864808264⟩,
-    ⟨0,6600000,4,139062444,27243022371802950⟩,
-    ⟨1,4600000,1,39174679,13382771629215000⟩,
-    ⟨1,5400000,1,333363836,15824326316415000⟩,
-    ⟨1,6200000,1,103956776,20697457340980499⟩]⟩
-def a2_6 : Scheme := ⟨407944717,[
-    ⟨0,6100000,0,229681991,20604173567743927⟩,
-    ⟨1,6100000,0,668100931,17266210688210000⟩,
-    ⟨2,5600000,0,139593257,46399780546653467⟩,
-    ⟨2,5700000,0,157441190,48084297278388228⟩,
-    ⟨3,5300000,0,29390915,42041991653809483⟩,
-    ⟨3,5400000,0,65101961,43392535110131725⟩,
-    ⟨3,5500000,0,56473892,44839838735388984⟩,
-    ⟨0,4400000,2,17850714,14535809179920000⟩,
-    ⟨0,4400000,7,10531194,14535809179920000⟩,
-    ⟨0,4800000,1,48298708,15925133832720000⟩,
-    ⟨0,5000000,1,11815080,16619796159120000⟩,
-    ⟨0,5400000,3,167052404,18009120811920000⟩,
-    ⟨0,5600000,3,33129202,18713308781350986⟩,
-    ⟨0,5800000,2,142361058,19449686632411882⟩,
-    ⟨0,6000000,2,25531881,20213496630798550⟩,
-    ⟨0,6000000,3,180513604,20213496630798550⟩,
-    ⟨0,6000000,6,368194538,20213496630798550⟩,
-    ⟨0,6200000,3,295381322,21013695648598572⟩,
-    ⟨0,6200000,4,1262642453,21013695648598572⟩,
-    ⟨0,6200000,6,613285571,21013695648598572⟩,
-    ⟨0,6200000,7,210564696,21013695648598572⟩,
-    ⟨0,6400000,5,1002981807,21917317158024673⟩,
-    ⟨0,6600000,5,249809535,24868105793059800⟩,
-    ⟨0,6600000,6,287234121,24868105793059800⟩,
-    ⟨0,6600000,7,89264367,24868105793059800⟩,
-    ⟨1,4800000,1,138937410,13452094478410000⟩,
-    ⟨1,5000000,1,229337488,14038881587610000⟩,
-    ⟨1,5400000,1,17411040,15212455806010000⟩]⟩
-def a2_7 : Scheme := ⟨407944717,[
-    ⟨0,6200000,0,196787419,18871356610890000⟩,
-    ⟨1,6100000,0,610860320,16372038385780000⟩,
-    ⟨2,5600000,0,161173540,45448927811784755⟩,
-    ⟨2,5700000,0,119613328,47025260911920948⟩,
-    ⟨3,5400000,0,118058376,42615249856563318⟩,
-    ⟨3,5500000,0,53952158,43982888688643023⟩,
-    ⟨0,5400000,7,2438082,16348869511690000⟩,
-    ⟨0,5800000,2,18138280,17610113061290000⟩,
-    ⟨0,5800000,4,431970797,17610113061290000⟩,
-    ⟨0,6000000,1,137638053,18240734836090000⟩,
-    ⟨0,6000000,2,233945299,18240734836090000⟩,
-    ⟨0,6000000,3,107992700,18240734836090000⟩,
-    ⟨0,6000000,4,286587342,18240734836090000⟩,
-    ⟨0,6000000,5,179987832,18240734836090000⟩,
-    ⟨0,6000000,6,505361257,18240734836090000⟩,
-    ⟨0,6200000,1,148837580,18871356610890000⟩,
-    ⟨0,6200000,2,234435042,18871356610890000⟩,
-    ⟨0,6200000,3,215802992,18871356610890000⟩,
-    ⟨0,6200000,4,287981886,18871356610890000⟩,
-    ⟨0,6200000,6,578224767,18871356610890000⟩,
-    ⟨0,6200000,7,260699397,18871356610890000⟩,
-    ⟨0,6400000,1,153459558,19774702689606155⟩,
-    ⟨0,6400000,6,242507616,19774702689606155⟩,
-    ⟨0,6600000,3,107992700,21994896938005584⟩,
-    ⟨0,6800000,2,143990266,25542463821205584⟩,
-    ⟨1,5000000,1,40369108,13311844294980000⟩,
-    ⟨1,5200000,1,169258766,13868243220580000⟩,
-    ⟨1,5600000,1,179722325,14981041071780000⟩]⟩
-def a2_8 : Scheme := ⟨407944717,[
-    ⟨0,6600000,0,182526308,18057440093509001⟩,
-    ⟨1,6200000,0,468316894,15518679667948737⟩,
-    ⟨2,5700000,0,256265983,45690910598082384⟩,
-    ⟨3,5500000,0,196276830,42883679970866284⟩,
-    ⟨0,5600000,2,106838564,15198163324020000⟩,
-    ⟨0,5800000,2,329391493,15762626214420000⟩,
-    ⟨0,6000000,1,48110379,16327089104820000⟩,
-    ⟨0,6000000,2,291042392,16327089104820000⟩,
-    ⟨0,6200000,1,198834482,16891551995220000⟩,
-    ⟨0,6600000,4,320034815,18057440093509001⟩,
-    ⟨0,6600000,5,483364446,18057440093509001⟩,
-    ⟨0,6600000,6,715340146,18057440093509001⟩,
-    ⟨0,6600000,7,180293671,18057440093509001⟩,
-    ⟨0,6800000,2,117075590,20953202979234493⟩,
-    ⟨0,6800000,3,291035859,20953202979234493⟩,
-    ⟨0,7000000,2,252090378,23863372080634493⟩,
-    ⟨0,7000000,3,220420759,23863372080634493⟩,
-    ⟨0,7200000,2,175058550,26773541182034493⟩,
-    ⟨1,5800000,1,36736794,14340409577915000⟩,
-    ⟨1,6000000,1,110210719,14853942597715000⟩,
-    ⟨1,6200000,1,36736794,15518679667948737⟩]⟩
-def a2_9 : Scheme := ⟨407944717,[
-    ⟨0,7500000,0,124145367,16881418142663163⟩,
-    ⟨1,6300000,0,388964067,13455470381662736⟩,
-    ⟨2,5500000,0,284609560,41232259543024562⟩,
-    ⟨3,5800000,0,164638345,45090449715310237⟩,
-    ⟨0,7000000,2,502385682,15517830037960000⟩,
-    ⟨0,7200000,2,639082405,15975245809160000⟩,
-    ⟨0,7400000,3,117343704,16432661580360000⟩,
-    ⟨0,7400000,5,280595505,16432661580360000⟩]⟩
-def a2_10 : Scheme := ⟨407944717,[
-    ⟨2,8600000,0,83143834,838523184525000⟩,
-    ⟨3,8600000,0,41987636,838523184525000⟩]⟩
+def a2_0 : Scheme := ⟨445063348,[
+    ⟨0,5900000,0,290686677,25738554086464617⟩,
+    ⟨1,5700000,0,1627911947,18550571719150088⟩,
+    ⟨2,5600000,0,355890759,55329505594365058⟩,
+    ⟨3,5500000,0,109071169,52584913069933794⟩,
+    ⟨0,4200000,2,95918810,18039345293980000⟩,
+    ⟨0,4400000,2,275250829,18944707667580000⟩,
+    ⟨0,4600000,2,200757839,19850070041180000⟩,
+    ⟨0,5400000,4,448657867,23471519535580000⟩,
+    ⟨0,5400000,6,578987170,23471519535580000⟩,
+    ⟨0,5600000,2,1034318875,24376881909180000⟩,
+    ⟨0,5800000,2,20773214,25282244282780000⟩,
+    ⟨0,5800000,3,840074767,25282244282780000⟩,
+    ⟨0,5800000,6,554492365,25282244282780000⟩,
+    ⟨0,6000000,4,1087900483,27192205671418260⟩,
+    ⟨0,6000000,6,488200557,27192205671418260⟩,
+    ⟨0,6000000,7,952438681,27192205671418260⟩]⟩
+def a2_1 : Scheme := ⟨431197566,[
+    ⟨0,6100000,0,118789976,26802680607260309⟩,
+    ⟨1,5800000,0,1487090483,19065517674748615⟩,
+    ⟨2,5700000,0,345696432,55318827788119572⟩,
+    ⟨3,5500000,0,87473353,50369245087277534⟩,
+    ⟨3,5600000,0,24587986,52683513831962554⟩,
+    ⟨0,4600000,2,281740151,19850070041180000⟩,
+    ⟨0,5200000,3,90932639,22566157161980000⟩,
+    ⟨0,5200000,6,461001312,22566157161980000⟩,
+    ⟨0,5400000,2,72659224,23471519535580000⟩,
+    ⟨0,5600000,2,275931413,24376881909180000⟩,
+    ⟨0,5800000,2,307902295,25282244972462247⟩,
+    ⟨0,5800000,4,1472851369,25282244972462247⟩,
+    ⟨0,5800000,7,773208276,25282244972462247⟩,
+    ⟨0,6000000,2,273670888,26237121577159051⟩,
+    ⟨0,6000000,3,1088673810,26237121577159051⟩,
+    ⟨0,6000000,4,194632740,26237121577159051⟩,
+    ⟨0,6000000,6,1167794288,26237121577159051⟩,
+    ⟨0,6200000,2,160402496,29478250498017015⟩,
+    ⟨0,6200000,6,572700102,29478250498017015⟩]⟩
+def a2_2 : Scheme := ⟨431197566,[
+    ⟨1,5700000,0,1669780991,18521244605546496⟩,
+    ⟨2,5600000,0,222303675,51007452583075512⟩,
+    ⟨2,5700000,0,135549290,53332750595800682⟩,
+    ⟨3,5700000,0,98760678,53332750595800682⟩,
+    ⟨0,4200000,4,220617005,17991784737405000⟩,
+    ⟨0,4600000,2,492166490,19797735526605000⟩,
+    ⟨0,4800000,2,265593047,20700710921205000⟩,
+    ⟨0,5400000,2,139834089,23409637105005000⟩,
+    ⟨0,5400000,3,338590653,23409637105005000⟩,
+    ⟨0,5600000,3,178463574,24312612499605000⟩,
+    ⟨0,5800000,3,369845625,25221782440723869⟩,
+    ⟨0,6000000,4,1141965867,26233230977526875⟩,
+    ⟨0,6000000,6,1819343589,26233230977526875⟩,
+    ⟨0,6000000,7,935986854,26233230977526875⟩,
+    ⟨0,6200000,2,1017208196,27370443070171747⟩,
+    ⟨0,6200000,3,238066244,27370443070171747⟩,
+    ⟨0,6200000,6,172836465,27370443070171747⟩]⟩
+def a2_3 : Scheme := ⟨431197566,[
+    ⟨1,5900000,0,1534048015,18995418652147449⟩,
+    ⟨2,5600000,0,271256666,49648875110533306⟩,
+    ⟨2,5700000,0,87616153,51750244043569152⟩,
+    ⟨3,5700000,0,98760678,51750244043569152⟩,
+    ⟨0,4200000,5,22649071,17164805367215000⟩,
+    ⟨0,4400000,3,41208089,18026276151015000⟩,
+    ⟨0,4600000,6,69190819,18887746934815000⟩,
+    ⟨0,5200000,2,791193639,21472159286215000⟩,
+    ⟨0,5200000,4,266665827,21472159286215000⟩,
+    ⟨0,5400000,4,508038426,22333630070015000⟩,
+    ⟨0,5400000,7,109453893,22333630070015000⟩,
+    ⟨0,5600000,1,211125573,23195101134440949⟩,
+    ⟨0,5600000,2,157274841,23195101134440949⟩,
+    ⟨0,5600000,4,348199659,23195101134440949⟩,
+    ⟨0,5800000,2,9469145,24077224918185978⟩,
+    ⟨0,6000000,2,330817155,24997650833149247⟩,
+    ⟨0,6000000,4,280145514,24997650833149247⟩,
+    ⟨0,6000000,7,535410912,24997650833149247⟩,
+    ⟨0,6200000,3,253627458,25959433130545215⟩,
+    ⟨0,6200000,4,479678315,25959433130545215⟩,
+    ⟨0,6200000,6,414923268,25959433130545215⟩,
+    ⟨0,6400000,1,85329102,28141621010156696⟩,
+    ⟨0,6400000,2,120116288,28141621010156696⟩,
+    ⟨0,6400000,6,611077034,28141621010156696⟩,
+    ⟨0,6400000,7,1020663254,28141621010156696⟩,
+    ⟨0,6600000,2,197128565,33553470585287706⟩,
+    ⟨0,6800000,2,53207241,38965329974674217⟩,
+    ⟨1,4200000,1,11508990,13165132864210000⟩,
+    ⟨1,4600000,1,67502054,14486601909649254⟩]⟩
+def a2_4 : Scheme := ⟨431197566,[
+    ⟨0,6300000,0,84773684,24920538325217626⟩,
+    ⟨1,6000000,0,1219501561,18640657207767966⟩,
+    ⟨2,5700000,0,219198106,50578976831327956⟩,
+    ⟨2,5800000,0,82939701,52732106398213704⟩,
+    ⟨3,5400000,0,95041976,45218839192717077⟩,
+    ⟨3,5500000,0,72657350,46852593953004421⟩,
+    ⟨0,5000000,2,293203161,19433568353430000⟩,
+    ⟨0,5200000,2,84757007,20245838713030000⟩,
+    ⟨0,5400000,4,557777148,21058109072630000⟩,
+    ⟨0,5600000,4,5776807,21870379432230000⟩,
+    ⟨0,5800000,1,277044593,22688820626134803⟩,
+    ⟨0,5800000,7,240697933,22688820626134803⟩,
+    ⟨0,6000000,1,91958375,23549993505395256⟩,
+    ⟨0,6000000,6,303180807,23549993505395256⟩,
+    ⟨0,6000000,7,508359238,23549993505395256⟩,
+    ⟨0,6200000,1,56613924,24457500125321616⟩,
+    ⟨0,6200000,6,312090222,24457500125321616⟩,
+    ⟨0,6200000,7,538207321,24457500125321616⟩,
+    ⟨0,6400000,2,949427854,25585119502846904⟩,
+    ⟨0,6400000,4,805085020,25585119502846904⟩,
+    ⟨0,6400000,6,384184034,25585119502846904⟩,
+    ⟨0,6600000,2,679327497,30505337016861921⟩,
+    ⟨0,6800000,2,131973991,35425556632661921⟩,
+    ⟨1,5400000,1,130233167,16672125528781008⟩,
+    ⟨1,5600000,1,8320255,17321351727181008⟩]⟩
+def a2_5 : Scheme := ⟨431197566,[
+    ⟨0,6200000,0,257006453,22740814869981816⟩,
+    ⟨1,6100000,0,757359939,18307514830388823⟩,
+    ⟨2,5600000,0,32120830,47430495563048698⟩,
+    ⟨2,5700000,0,269151599,49224282396067608⟩,
+    ⟨3,5300000,0,44703585,42833516773058901⟩,
+    ⟨3,5400000,0,68812773,44252284808395890⟩,
+    ⟨3,5500000,0,59692904,45779193133896068⟩,
+    ⟨0,5200000,2,319084613,18797232726578480⟩,
+    ⟨0,5200000,7,226820343,18797232726578480⟩,
+    ⟨0,5800000,4,339298199,21079343993919666⟩,
+    ⟨0,5800000,5,2401281890,21079343993919666⟩,
+    ⟨0,5800000,6,813781228,21079343993919666⟩,
+    ⟨0,6000000,4,240198323,21897724745258095⟩,
+    ⟨0,6000000,5,357181423,21897724745258095⟩,
+    ⟨0,6200000,2,48785454,22740814869981816⟩,
+    ⟨0,6200000,3,182199061,22740814869981816⟩,
+    ⟨0,6200000,4,114898472,22740814869981816⟩,
+    ⟨0,6400000,1,54574158,23634512030492230⟩,
+    ⟨0,6400000,5,439538001,23634512030492230⟩,
+    ⟨0,6400000,6,173423571,23634512030492230⟩,
+    ⟨0,6400000,7,97285645,23634512030492230⟩,
+    ⟨0,6600000,4,146989004,27353651583263997⟩,
+    ⟨1,4600000,1,41407636,13546469958535000⟩,
+    ⟨1,5400000,1,352365575,16017890754631278⟩,
+    ⟨1,6200000,1,109882313,20781505694642816⟩]⟩
+def a2_6 : Scheme := ⟨431197566,[
+    ⟨0,6100000,0,242773865,20687844010550733⟩,
+    ⟨1,6100000,0,706182685,17477412692245000⟩,
+    ⟨2,5600000,0,147550073,46588202197567683⟩,
+    ⟨2,5700000,0,166415338,48279560637181509⟩,
+    ⟨3,5300000,0,31066198,42212717999237565⟩,
+    ⟨3,5400000,0,68812773,43568745589310697⟩,
+    ⟨3,5500000,0,59692904,45021926626528794⟩,
+    ⟨0,4400000,2,18868205,14594836349205000⟩,
+    ⟨0,4400000,7,11131473,14594836349205000⟩,
+    ⟨0,4800000,1,51051735,15989802786405000⟩,
+    ⟨0,5000000,1,12488540,16687286005005000⟩,
+    ⟨0,5400000,3,176574392,18082252674782294⟩,
+    ⟨0,5600000,3,35017567,18789300538616103⟩,
+    ⟨0,5800000,2,150475639,19528668862075737⟩,
+    ⟨0,6000000,2,26987199,20295580359143913⟩,
+    ⟨0,6000000,3,190802880,20295580359143913⟩,
+    ⟨0,6000000,6,389181627,20295580359143913⟩,
+    ⟨0,6200000,3,312218058,21099028886720721⟩,
+    ⟨0,6200000,4,1334613073,21099028886720721⟩,
+    ⟨0,6200000,6,648242849,21099028886720721⟩,
+    ⟨0,6200000,7,222566884,21099028886720721⟩,
+    ⟨0,6400000,5,1060151770,22006320168394767⟩,
+    ⟨0,6600000,5,264048679,24969091380642410⟩,
+    ⟨0,6600000,6,303606466,24969091380642410⟩,
+    ⟨0,6600000,7,94352436,24969091380642410⟩,
+    ⟨1,4800000,1,146856843,13616641834145000⟩,
+    ⟨1,5000000,1,242409725,14210606581545000⟩,
+    ⟨1,5400000,1,18403470,15398536076345000⟩]⟩
+def a2_7 : Scheme := ⟨431197566,[
+    ⟨0,6200000,0,208004302,18947990458829671⟩,
+    ⟨1,6100000,0,645679359,16572302872617456⟩,
+    ⟨2,5600000,0,170360432,45633488975333977⟩,
+    ⟨2,5700000,0,126431288,47216223451657104⟩,
+    ⟨3,5400000,0,124787704,42788304153780390⟩,
+    ⟨3,5500000,0,57027432,44161496396727164⟩,
+    ⟨0,5400000,7,2577053,16415258879075000⟩,
+    ⟨0,5800000,2,19172162,17681624077075000⟩,
+    ⟨0,5800000,4,456593133,17681624077075000⟩,
+    ⟨0,6000000,1,145483423,18314806676075000⟩,
+    ⟨0,6000000,2,247280182,18314806676075000⟩,
+    ⟨0,6000000,3,114148284,18314806676075000⟩,
+    ⟨0,6000000,4,302922821,18314806676075000⟩,
+    ⟨0,6000000,5,190247139,18314806676075000⟩,
+    ⟨0,6000000,6,534166849,18314806676075000⟩,
+    ⟨0,6200000,1,157321323,18947990458829671⟩,
+    ⟨0,6200000,2,247797840,18947990458829671⟩,
+    ⟨0,6200000,3,228103763,18947990458829671⟩,
+    ⟨0,6200000,4,304396854,18947990458829671⟩,
+    ⟨0,6200000,6,611183579,18947990458829671⟩,
+    ⟨0,6200000,7,275559263,18947990458829671⟩,
+    ⟨0,6400000,1,162206753,19855004808030861⟩,
+    ⟨0,6400000,6,256330551,19855004808030861⟩,
+    ⟨0,6600000,3,114148284,22084214510247450⟩,
+    ⟨0,6800000,2,152197712,25646187633882678⟩,
+    ⟨1,5000000,1,42670148,13474675854420000⟩,
+    ⟨1,5200000,1,178906516,14037880696820000⟩,
+    ⟨1,5600000,1,189966498,15164290381620000⟩]⟩
+def a2_8 : Scheme := ⟨431197566,[
+    ⟨0,6600000,0,192930308,18130768696025902⟩,
+    ⟨1,6200000,0,495010957,15685124543341534⟩,
+    ⟨2,5700000,0,270873145,45876454679485118⟩,
+    ⟨3,5500000,0,207464610,43057824219552110⟩,
+    ⟨0,5600000,2,112928363,15259880572080000⟩,
+    ⟨0,5800000,2,348166809,15826635653680000⟩,
+    ⟨0,6000000,1,50852671,16393390735280000⟩,
+    ⟨0,6000000,2,307631809,16393390735280000⟩,
+    ⟨0,6200000,1,210168048,16960146098448256⟩,
+    ⟨0,6600000,4,338276800,18130768696025902⟩,
+    ⟨0,6600000,5,510916220,18130768696025902⟩,
+    ⟨0,6600000,6,756114535,18130768696025902⟩,
+    ⟨0,6600000,7,190570411,18130768696025902⟩,
+    ⟨0,6800000,2,123748899,21038290792145693⟩,
+    ⟨0,6800000,3,307624903,21038290792145693⟩,
+    ⟨0,7000000,2,266459530,23960277653545693⟩,
+    ⟨0,7000000,3,232984743,23960277653545693⟩,
+    ⟨0,7200000,2,185036888,26882264514945693⟩,
+    ⟨1,5800000,1,38830792,14515822727340000⟩,
+    ⟨1,6000000,1,116492730,15035637582891017⟩,
+    ⟨1,6200000,1,38830792,15685124543341534⟩]⟩
+def a2_9 : Scheme := ⟨431197566,[
+    ⟨0,7500000,0,131221653,16949971127595887⟩,
+    ⟨1,6300000,0,411135019,13620059092134081⟩,
+    ⟨2,5500000,0,300832305,41399697737734395⟩,
+    ⟨3,5800000,0,174022731,45273555408010720⟩,
+    ⟨0,7000000,2,531021666,15580845311575000⟩,
+    ⟨0,7200000,2,675510103,16040118570575000⟩,
+    ⟨0,7400000,3,124032296,16499392197007200⟩,
+    ⟨0,7400000,5,296589449,16499392197007200⟩]⟩
+def a2_10 : Scheme := ⟨431197566,[
+    ⟨2,8600000,0,87883033,841928299485000⟩,
+    ⟨3,8600000,0,44380932,841928299485000⟩]⟩
 def fees2 (b : Bin) : Scheme :=
   if b.lo = 0 then a2_0 else
   if b.lo = 2500 then a2_1 else
@@ -4131,181 +4877,181 @@ def fees2 (b : Bin) : Scheme :=
   if b.lo = 6600 then a2_9 else
   if b.lo = 6900 then a2_10 else
   ⟨0,[]⟩
-def a3_0 : Scheme := ⟨426726137,[
-    ⟨0,5400000,0,2156092577,23479677873830000⟩,
-    ⟨1,5200000,0,1919216828,16890350423165000⟩,
-    ⟨2,5100000,0,242459564,46192290215293145⟩,
-    ⟨2,5200000,0,108037724,48343855083753185⟩,
-    ⟨3,5000000,0,195753360,44282409224482884⟩,
-    ⟨0,4200000,1,103552197,18045615492230000⟩,
-    ⟨0,4200000,2,199748504,18045615492230000⟩,
-    ⟨0,4400000,2,168257943,18951292555830000⟩,
-    ⟨0,4800000,2,194768480,20762646683030000⟩,
-    ⟨0,5000000,1,19417223,21668323746630000⟩,
-    ⟨0,5200000,2,317913242,22574000810230000⟩,
-    ⟨0,5200000,5,153683960,22574000810230000⟩,
-    ⟨0,5400000,1,403458453,23479677873830000⟩,
-    ⟨0,5400000,2,677341240,23479677873830000⟩]⟩
-def a3_1 : Scheme := ⟨403627350,[
-    ⟨0,5500000,0,1954628870,23934691347407139⟩,
-    ⟨1,5300000,0,1968878417,17405489825104212⟩,
-    ⟨2,5200000,0,64267734,46682572508348256⟩,
-    ⟨2,5300000,0,274213893,48830666267950008⟩,
-    ⟨3,5000000,0,67355021,43043938844855724⟩,
-    ⟨3,5100000,0,125341232,44768745545300322⟩,
-    ⟨0,5000000,1,19374502,21668323746630000⟩,
-    ⟨0,5400000,1,213001942,23479677873830000⟩,
-    ⟨0,5400000,2,688467202,23479677873830000⟩,
-    ⟨0,5600000,2,1066930998,24723702778309948⟩,
-    ⟨0,5600000,3,249730441,24723702778309948⟩,
-    ⟨0,5600000,4,126028644,24723702778309948⟩,
-    ⟨1,5200000,4,288169965,16890350423165000⟩]⟩
-def a3_2 : Scheme := ⟨399419256,[
-    ⟨0,5600000,0,1303483601,24435403629036027⟩,
-    ⟨1,5300000,0,2054935310,17337893641782912⟩,
-    ⟨2,5300000,0,337021012,47605066935499926⟩,
-    ⟨3,5000000,0,49660419,42236953614967485⟩,
-    ⟨3,5100000,0,119387349,43853098073470602⟩,
-    ⟨3,5200000,0,22686997,45630193585431093⟩,
-    ⟨0,5200000,1,92697327,22574000810230000⟩,
-    ⟨0,5600000,2,1564557726,24435403629036027⟩,
-    ⟨0,5600000,3,295766121,24435403629036027⟩,
-    ⟨0,5600000,6,1838257865,24435403629036027⟩]⟩
-def a3_3 : Scheme := ⟨388648877,[
-    ⟨0,5700000,0,1106254020,24675760284314295⟩,
-    ⟨1,5400000,0,1889921858,17786272363142631⟩,
-    ⟨2,5300000,0,109501531,46627185751269096⟩,
-    ⟨2,5400000,0,222463500,48677780657312265⟩,
-    ⟨3,5100000,0,84761030,43108075362211251⟩,
-    ⟨3,5200000,0,103858673,44783325190122039⟩,
-    ⟨0,5400000,7,277253914,23153367644482095⟩,
-    ⟨0,5600000,1,85948766,24148404631893586⟩,
-    ⟨0,5600000,2,895657930,24148404631893586⟩,
-    ⟨0,5600000,4,196519995,24148404631893586⟩,
-    ⟨0,5600000,5,477489977,24148404631893586⟩,
-    ⟨0,5600000,6,2387165726,24148404631893586⟩,
-    ⟨0,5800000,4,127532213,29652651298217521⟩]⟩
-def a3_4 : Scheme := ⟨383983178,[
-    ⟨0,5700000,0,889298814,23854209816560034⟩,
-    ⟨1,5400000,0,1934557332,17498951886396024⟩,
-    ⟨2,5400000,0,324897309,47854518202543688⟩,
-    ⟨2,5500000,0,4533613,50018407233512425⟩,
-    ⟨3,5100000,0,17099954,42556277062012266⟩,
-    ⟨3,5200000,0,169946228,44157944595499004⟩,
-    ⟨0,5000000,2,168573196,20690016806745000⟩,
-    ⟨0,5600000,1,159961642,23367499528202943⟩,
-    ⟨0,5600000,2,499421294,23367499528202943⟩,
-    ⟨0,5600000,6,3219598673,23367499528202943⟩,
-    ⟨0,5600000,7,600545126,23367499528202943⟩,
-    ⟨0,5800000,4,270621001,26052089017732211⟩]⟩
-def a3_5 : Scheme := ⟨382075140,[
-    ⟨0,5800000,0,828846902,23359689524527762⟩,
-    ⟨1,5400000,0,1209737303,16992241476050971⟩,
-    ⟨1,5500000,0,446869491,18195333470672307⟩,
-    ⟨2,5400000,0,146769569,46850047564834797⟩,
-    ⟨2,5500000,0,143853980,48862555533369400⟩,
-    ⟨3,5200000,0,232058717,43366549223150657⟩,
-    ⟨0,5400000,3,56343907,21528108529827399⟩,
-    ⟨0,5600000,6,1629460732,22416973124653564⟩,
-    ⟨0,5800000,2,1350946638,23359689524527762⟩,
-    ⟨0,5800000,3,870778829,23359689524527762⟩,
-    ⟨0,5800000,6,892925570,23359689524527762⟩,
-    ⟨1,5400000,3,101318986,16992241476050971⟩]⟩
-def a3_6 : Scheme := ⟨372343357,[
-    ⟨0,5800000,0,811038120,22484454104709891⟩,
-    ⟨1,5500000,0,1687593611,16940516629499947⟩,
-    ⟨2,5500000,0,251743201,48156204358852188⟩,
-    ⟨2,5600000,0,33872120,50290595614154870⟩,
-    ⟨3,5300000,0,228158151,44489020291629343⟩,
-    ⟨0,5400000,3,416775959,20711432436921492⟩,
-    ⟨0,5600000,1,68540271,21575517648412163⟩,
-    ⟨0,5600000,4,286527668,21575517648412163⟩,
-    ⟨0,5800000,2,1083965574,22484454104709891⟩,
-    ⟨0,5800000,3,574303265,22484454104709891⟩,
-    ⟨0,5800000,4,441462044,22484454104709891⟩,
-    ⟨0,5800000,6,1868935397,22484454104709891⟩]⟩
-def a3_7 : Scheme := ⟨366058677,[
-    ⟨0,5800000,0,696970355,21380926286073263⟩,
-    ⟨1,5500000,0,1798276554,16403688346108444⟩,
-    ⟨2,5500000,0,88390826,47378371451084289⟩,
-    ⟨2,5600000,0,193645979,49388665573783641⟩,
-    ⟨3,5300000,0,222525712,43887715141519869⟩,
-    ⟨3,5400000,0,5637904,45556358613534055⟩,
-    ⟨0,5800000,2,89127957,21380926286073263⟩,
-    ⟨0,5800000,4,1155252958,21380926286073263⟩,
-    ⟨0,5800000,5,2453603942,21380926286073263⟩,
-    ⟨0,5800000,6,1008907252,21380926286073263⟩]⟩
-def a3_8 : Scheme := ⟨358985668,[
-    ⟨0,5800000,0,105622911,19981943702816627⟩,
-    ⟨1,5500000,0,1947237319,15761421088763735⟩,
-    ⟨2,5600000,0,285606084,48365280391171136⟩,
-    ⟨3,5400000,0,216302204,44765853751837991⟩,
-    ⟨0,5400000,5,1011102102,18351332633207121⟩,
-    ⟨0,5400000,6,390415453,18351332633207121⟩,
-    ⟨0,5600000,4,589694981,19142384773536666⟩,
-    ⟨0,5600000,5,530446270,19142384773536666⟩,
-    ⟨0,5800000,1,70814311,19981943702816627⟩,
-    ⟨0,5800000,2,222105091,19981943702816627⟩,
-    ⟨0,5800000,6,1178161210,19981943702816627⟩,
-    ⟨0,5800000,7,1493260446,19981943702816627⟩]⟩
-def a3_9 : Scheme := ⟨347673145,[
-    ⟨0,5900000,0,383598632,18822142549334570⟩,
-    ⟨1,5600000,0,1800593492,15683106112088955⟩,
-    ⟨2,5700000,0,276342296,49167527085085887⟩,
-    ⟨3,5400000,0,157315926,43894280827781872⟩,
-    ⟨3,5500000,0,61905371,45507112748471825⟩,
-    ⟨0,5400000,2,60112323,16550905176622848⟩,
-    ⟨0,5600000,2,38823186,17293401077077884⟩,
-    ⟨0,5600000,4,421228611,17293401077077884⟩,
-    ⟨0,5800000,1,42199156,18138737816042858⟩,
-    ⟨0,5800000,2,163258774,18138737816042858⟩,
-    ⟨0,5800000,4,574389236,18138737816042858⟩,
-    ⟨0,5800000,6,1195704922,18138737816042858⟩,
-    ⟨0,5800000,7,1231440909,18138737816042858⟩,
-    ⟨0,6000000,1,261420883,20691550102682448⟩,
-    ⟨0,6000000,6,124046373,20691550102682448⟩,
-    ⟨1,5600000,3,362902369,15683106112088955⟩]⟩
-def a3_10 : Scheme := ⟨347673145,[
-    ⟨0,5900000,0,171362094,16114256724502275⟩,
-    ⟨1,5600000,0,1603205508,14547591394752318⟩,
-    ⟨2,5600000,0,200518300,46033449544807890⟩,
-    ⟨2,5700000,0,99870850,47781986480503023⟩,
-    ⟨3,5400000,0,144243160,42919242711104727⟩,
-    ⟨3,5500000,0,49501469,44418490345558703⟩,
-    ⟨0,5000000,2,92168188,13379834288205000⟩,
-    ⟨0,5400000,1,43946521,14498315733405000⟩,
-    ⟨0,5400000,4,43491154,14498315733405000⟩,
-    ⟨0,5600000,1,121678040,15057556456005000⟩,
-    ⟨0,5600000,2,315164822,15057556456005000⟩,
-    ⟨0,5600000,3,193785125,15057556456005000⟩,
-    ⟨0,5800000,1,98046621,15616797178605000⟩,
-    ⟨0,5800000,2,315966429,15616797178605000⟩,
-    ⟨0,5800000,4,481914326,15616797178605000⟩,
-    ⟨0,5800000,6,1412647900,15616797178605000⟩,
-    ⟨0,6000000,3,158125139,17330517097156890⟩,
-    ⟨0,6000000,4,624019174,17330517097156890⟩,
-    ⟨1,5200000,2,194759739,12282239949084381⟩,
-    ⟨1,5400000,2,122889798,13160342439551898⟩,
-    ⟨1,5400000,3,36237385,13160342439551898⟩,
-    ⟨1,5600000,3,50397264,14547591394752318⟩]⟩
-def a3_11 : Scheme := ⟨347673145,[
-    ⟨1,5400000,0,382257021,11084599097357853⟩,
-    ⟨1,5500000,0,1725143860,11793697712882613⟩,
-    ⟨2,5500000,0,343434025,43145502894744339⟩,
-    ⟨2,5600000,0,38535597,44613650157527843⟩,
-    ⟨3,5600000,0,98887637,44613650157527843⟩,
-    ⟨0,5600000,2,172188046,12648234026145000⟩,
-    ⟨0,5800000,2,524986676,13117992021545000⟩,
-    ⟨0,5800000,3,499555518,13117992021545000⟩,
-    ⟨0,6000000,1,93645631,13587750016945000⟩,
-    ⟨0,6000000,2,156236447,13587750016945000⟩,
-    ⟨0,6000000,3,509591060,13587750016945000⟩,
-    ⟨0,6000000,4,651520832,13587750016945000⟩,
-    ⟨0,6200000,1,141633938,14580693013091463⟩,
-    ⟨0,6400000,1,201085349,18052290720491463⟩]⟩
-def a3_12 : Scheme := ⟨347673145,[
-    ⟨2,8600000,0,83117958,838523184525000⟩,
-    ⟨3,8600000,0,41974569,838523184525000⟩]⟩
+def a3_0 : Scheme := ⟨451049527,[
+    ⟨0,5400000,0,2278989854,23479677873830000⟩,
+    ⟨1,5200000,0,2028612188,16890350423165000⟩,
+    ⟨2,5100000,0,256279760,46192290215293145⟩,
+    ⟨2,5200000,0,114195875,48343855083753185⟩,
+    ⟨3,5000000,0,206911302,44282409224482884⟩,
+    ⟨0,4200000,1,109454673,18045615492230000⟩,
+    ⟨0,4200000,2,211134169,18045615492230000⟩,
+    ⟨0,4400000,2,177848646,18951292555830000⟩,
+    ⟨0,4800000,2,205870284,20762646683030000⟩,
+    ⟨0,5000000,1,20524005,21668323746630000⟩,
+    ⟨0,5200000,2,336034297,22574000810230000⟩,
+    ⟨0,5200000,5,162443946,22574000810230000⟩,
+    ⟨0,5400000,1,426455585,23479677873830000⟩,
+    ⟨0,5400000,2,715949691,23479677873830000⟩]⟩
+def a3_1 : Scheme := ⟨426634109,[
+    ⟨0,5500000,0,2066042716,23934691347407139⟩,
+    ⟨1,5300000,0,2081104487,17405489825104212⟩,
+    ⟨2,5200000,0,67930995,46682572508348256⟩,
+    ⟨2,5300000,0,289844085,48830666267950008⟩,
+    ⟨3,5000000,0,71194258,43043938844855724⟩,
+    ⟨3,5100000,0,132485683,44768745545300322⟩,
+    ⟨0,5000000,1,20478849,21668323746630000⟩,
+    ⟨0,5400000,1,225143053,23479677873830000⟩,
+    ⟨0,5400000,2,727709833,23479677873830000⟩,
+    ⟨0,5600000,2,1127746065,24723702778309948⟩,
+    ⟨0,5600000,3,263965077,24723702778309948⟩,
+    ⟨0,5600000,4,133212277,24723702778309948⟩,
+    ⟨1,5200000,4,304595654,16890350423165000⟩]⟩
+def a3_2 : Scheme := ⟨422186154,[
+    ⟨0,5600000,0,1377782167,24435403629036027⟩,
+    ⟨1,5300000,0,2172066623,17337893641782912⟩,
+    ⟨2,5300000,0,356231210,47605066935499926⟩,
+    ⟨3,5000000,0,52491063,42236953614967485⟩,
+    ⟨3,5100000,0,126192428,43853098073470602⟩,
+    ⟨3,5200000,0,23980156,45630193585431093⟩,
+    ⟨0,5200000,1,97981075,22574000810230000⟩,
+    ⟨0,5600000,2,1653737517,24435403629036027⟩,
+    ⟨0,5600000,3,312624790,24435403629036027⟩,
+    ⟨0,5600000,6,1943038564,24435403629036027⟩]⟩
+def a3_3 : Scheme := ⟨410801863,[
+    ⟨0,5700000,0,1169310500,24675760284314295⟩,
+    ⟨1,5400000,0,1997647404,17786272363142631⟩,
+    ⟨2,5300000,0,115743119,46627185751269096⟩,
+    ⟨2,5400000,0,235143920,48677780657312265⟩,
+    ⟨3,5100000,0,89592409,43108075362211251⟩,
+    ⟨3,5200000,0,109778618,44783325190122039⟩,
+    ⟨0,5400000,7,293057388,23153367644482095⟩,
+    ⟨0,5600000,1,90847846,24148404631893586⟩,
+    ⟨0,5600000,2,946710433,24148404631893586⟩,
+    ⟨0,5600000,4,207721635,24148404631893586⟩,
+    ⟨0,5600000,5,504706906,24148404631893586⟩,
+    ⟨0,5600000,6,2523234173,24148404631893586⟩,
+    ⟨0,5800000,4,134801550,29652651298217521⟩]⟩
+def a3_4 : Scheme := ⟨405870220,[
+    ⟨0,5700000,0,939988847,23854209816560034⟩,
+    ⟨1,5400000,0,2044827100,17498951886396024⟩,
+    ⟨2,5400000,0,343416456,47854518202543688⟩,
+    ⟨2,5500000,0,4792029,50018407233512425⟩,
+    ⟨3,5100000,0,18074652,42556277062012266⟩,
+    ⟨3,5200000,0,179633163,44157944595499004⟩,
+    ⟨0,5000000,2,178181869,20690016806745000⟩,
+    ⟨0,5600000,1,169079456,23367499528202943⟩,
+    ⟨0,5600000,2,527888308,23367499528202943⟩,
+    ⟨0,5600000,6,3403115798,23367499528202943⟩,
+    ⟨0,5600000,7,634776199,23367499528202943⟩,
+    ⟨0,5800000,4,286046399,26052089017732211⟩]⟩
+def a3_5 : Scheme := ⟨403853423,[
+    ⟨0,5800000,0,876091176,23359689524527762⟩,
+    ⟨1,5400000,0,1278692330,16992241476050971⟩,
+    ⟨1,5500000,0,472341052,18195333470672307⟩,
+    ⟨2,5400000,0,155135435,46850047564834797⟩,
+    ⟨2,5500000,0,152053657,48862555533369400⟩,
+    ⟨3,5200000,0,245286064,43366549223150657⟩,
+    ⟨0,5400000,3,59555510,21528108529827399⟩,
+    ⟨0,5600000,6,1722339994,22416973124653564⟩,
+    ⟨0,5800000,2,1427950597,23359689524527762⟩,
+    ⟨0,5800000,3,920413223,23359689524527762⟩,
+    ⟨0,5800000,6,943822328,23359689524527762⟩,
+    ⟨1,5400000,3,107094169,16992241476050971⟩]⟩
+def a3_6 : Scheme := ⟨393566929,[
+    ⟨0,5800000,0,857267293,22484454104709891⟩,
+    ⟨1,5500000,0,1783786447,16940516629499947⟩,
+    ⟨2,5500000,0,266092564,48156204358852188⟩,
+    ⟨2,5600000,0,35802831,50290595614154870⟩,
+    ⟨3,5300000,0,241163166,44489020291629343⟩,
+    ⟨0,5400000,3,440532189,20711432436921492⟩,
+    ⟨0,5600000,1,72447067,21575517648412163⟩,
+    ⟨0,5600000,4,302859746,21575517648412163⟩,
+    ⟨0,5800000,2,1145751612,22484454104709891⟩,
+    ⟨0,5800000,3,607038552,22484454104709891⟩,
+    ⟨0,5800000,4,466625381,22484454104709891⟩,
+    ⟨0,5800000,6,1975464715,22484454104709891⟩]⟩
+def a3_7 : Scheme := ⟨386924022,[
+    ⟨0,5800000,0,736697666,21380926286073263⟩,
+    ⟨1,5500000,0,1900778318,16403688346108444⟩,
+    ⟨2,5500000,0,93429104,47378371451084289⟩,
+    ⟨2,5600000,0,204683800,49388665573783641⟩,
+    ⟨3,5300000,0,235209678,43887715141519869⟩,
+    ⟨3,5400000,0,5959265,45556358613534055⟩,
+    ⟨0,5800000,2,94208251,21380926286073263⟩,
+    ⟨0,5800000,4,1221102377,21380926286073263⟩,
+    ⟨0,5800000,5,2593459367,21380926286073263⟩,
+    ⟨0,5800000,6,1066414966,21380926286073263⟩]⟩
+def a3_8 : Scheme := ⟨379447852,[
+    ⟨0,5800000,0,111643417,19981943702816627⟩,
+    ⟨1,5500000,0,2058229847,15761421088763735⟩,
+    ⟨2,5600000,0,301885631,48365280391171136⟩,
+    ⟨3,5400000,0,228631430,44765853751837991⟩,
+    ⟨0,5400000,5,1068734922,18351332633207121⟩,
+    ⟨0,5400000,6,412669134,18351332633207121⟩,
+    ⟨0,5600000,4,623307595,19142384773536666⟩,
+    ⟨0,5600000,5,560681708,19142384773536666⟩,
+    ⟨0,5800000,1,74850727,19981943702816627⟩,
+    ⟨0,5800000,2,234765082,19981943702816627⟩,
+    ⟨0,5800000,6,1245316399,19981943702816627⟩,
+    ⟨0,5800000,7,1578376292,19981943702816627⟩]⟩
+def a3_9 : Scheme := ⟨367490515,[
+    ⟨0,5900000,0,405463755,18822142549334570⟩,
+    ⟨1,5600000,0,1903227322,15683106112088955⟩,
+    ⟨2,5700000,0,292093807,49167527085085887⟩,
+    ⟨3,5400000,0,166282934,43894280827781872⟩,
+    ⟨3,5500000,0,65433978,45507112748471825⟩,
+    ⟨0,5400000,2,63538726,16550905176622848⟩,
+    ⟨0,5600000,2,41036108,17293401077077884⟩,
+    ⟨0,5600000,4,445238642,17293401077077884⟩,
+    ⟨0,5800000,1,44604508,18138737816042858⟩,
+    ⟨0,5800000,2,172564525,18138737816042858⟩,
+    ⟨0,5800000,4,607129423,18138737816042858⟩,
+    ⟨0,5800000,6,1263860103,18138737816042858⟩,
+    ⟨0,5800000,7,1301633041,18138737816042858⟩,
+    ⟨0,6000000,1,276321874,20691550102682448⟩,
+    ⟨0,6000000,6,131117017,20691550102682448⟩,
+    ⟨1,5600000,3,383587805,15683106112088955⟩]⟩
+def a3_10 : Scheme := ⟨367490515,[
+    ⟨0,5900000,0,181129734,16114256724502275⟩,
+    ⟨1,5600000,0,1694588222,14547591394752318⟩,
+    ⟨2,5600000,0,211947844,46033449544807890⟩,
+    ⟨2,5700000,0,105563489,47781986480503023⟩,
+    ⟨3,5400000,0,152465021,42919242711104727⟩,
+    ⟨3,5500000,0,52323053,44418490345558703⟩,
+    ⟨0,5000000,2,97421775,13379834288205000⟩,
+    ⟨0,5400000,1,46451473,14498315733405000⟩,
+    ⟨0,5400000,4,45970150,14498315733405000⟩,
+    ⟨0,5600000,1,128613689,15057556456005000⟩,
+    ⟨0,5600000,2,333129217,15057556456005000⟩,
+    ⟨0,5600000,3,204830878,15057556456005000⟩,
+    ⟨0,5800000,1,103635279,15616797178605000⟩,
+    ⟨0,5800000,2,333976516,15616797178605000⟩,
+    ⟨0,5800000,4,509383443,15616797178605000⟩,
+    ⟨0,5800000,6,1493168831,15616797178605000⟩,
+    ⟨0,6000000,3,167138272,17330517097156890⟩,
+    ⟨0,6000000,4,659588267,17330517097156890⟩,
+    ⟨1,5200000,2,205861045,12282239949084381⟩,
+    ⟨1,5400000,2,129894517,13160342439551898⟩,
+    ⟨1,5400000,3,38302916,13160342439551898⟩,
+    ⟨1,5600000,3,53269909,14547591394752318⟩]⟩
+def a3_11 : Scheme := ⟨367490515,[
+    ⟨1,5400000,0,404045672,11084599097357853⟩,
+    ⟨1,5500000,0,1823477061,11793697712882613⟩,
+    ⟨2,5500000,0,363009765,43145502894744339⟩,
+    ⟨2,5600000,0,40732127,44613650157527843⟩,
+    ⟨3,5600000,0,104524233,44613650157527843⟩,
+    ⟨0,5600000,2,182002765,12648234026145000⟩,
+    ⟨0,5800000,2,554910917,13117992021545000⟩,
+    ⟨0,5800000,3,528030183,13117992021545000⟩,
+    ⟨0,6000000,1,98983432,13587750016945000⟩,
+    ⟨0,6000000,2,165141925,13587750016945000⟩,
+    ⟨0,6000000,3,538637751,13587750016945000⟩,
+    ⟨0,6000000,4,688657520,13587750016945000⟩,
+    ⟨0,6200000,1,149707073,14580693013091463⟩,
+    ⟨0,6400000,1,212547214,18052290720491463⟩]⟩
+def a3_12 : Scheme := ⟨367490515,[
+    ⟨2,8600000,0,87855682,838523184525000⟩,
+    ⟨3,8600000,0,44367120,838523184525000⟩]⟩
 def fees3 (b : Bin) : Scheme :=
   if b.lo = 0 then a3_0 else
   if b.lo = 2500 then a3_1 else
@@ -4321,31 +5067,31 @@ def fees3 (b : Bin) : Scheme :=
   if b.lo = 7200 then a3_11 else
   if b.lo = 7500 then a3_12 else
   ⟨0,[]⟩
-def a4_0 : Scheme := ⟨294047426,[
-    ⟨0,7000000,0,154404727,17679265561265000⟩,
-    ⟨2,5500000,0,823492731,24730066475170000⟩,
-    ⟨2,5600000,0,146295420,25197995831370000⟩,
-    ⟨3,5900000,0,127858486,26601783899970000⟩,
-    ⟨0,4200000,1,1290481832,10383474320065000⟩,
-    ⟨0,4400000,1,281787260,10904602265865000⟩,
-    ⟨0,4800000,1,814078798,11946858157465000⟩,
-    ⟨0,5400000,1,963606124,13510241994865000⟩,
-    ⟨0,5800000,1,452567266,14552497886465000⟩,
-    ⟨0,6200000,7,442269549,15594753778065000⟩,
-    ⟨0,6600000,4,333476829,16637009669665000⟩,
-    ⟨0,6600000,5,315906822,16637009669665000⟩,
-    ⟨0,6600000,7,442269549,16637009669665000⟩,
-    ⟨0,6800000,5,317046173,17158137615465000⟩,
-    ⟨0,6800000,7,442267939,17158137615465000⟩,
-    ⟨0,7000000,5,390319904,17679265561265000⟩,
-    ⟨0,7200000,5,403411332,18200393507065000⟩,
-    ⟨0,7200000,6,1137264554,18200393507065000⟩,
-    ⟨0,7800000,5,1147092245,21618792351394728⟩,
-    ⟨1,6600000,1,1445809006,12346161669570000⟩,
-    ⟨1,6600000,2,3161990,12346161669570000⟩,
-    ⟨1,6800000,2,9833571,12732885605970000⟩,
-    ⟨1,7000000,1,24393092,13119609542370000⟩,
-    ⟨1,7000000,2,15091588,13119609542370000⟩]⟩
+def a4_0 : Scheme := ⟨331010659,[
+    ⟨0,7000000,0,173814174,17679265561265000⟩,
+    ⟨2,5500000,0,927009886,24730066475170000⟩,
+    ⟨2,5600000,0,164685487,25197995831370000⟩,
+    ⟨3,5900000,0,143930938,26601783899970000⟩,
+    ⟨0,4200000,1,1452701852,10383474320065000⟩,
+    ⟨0,4400000,1,317209328,10904602265865000⟩,
+    ⟨0,4800000,1,916412574,11946858157465000⟩,
+    ⟨0,5400000,1,1084736233,13510241994865000⟩,
+    ⟨0,5800000,1,509457235,14552497886465000⟩,
+    ⟨0,6200000,7,497865043,15594753778065000⟩,
+    ⟨0,6600000,4,375396534,16637009669665000⟩,
+    ⟨0,6600000,5,355617890,16637009669665000⟩,
+    ⟨0,6600000,7,497865043,16637009669665000⟩,
+    ⟨0,6800000,5,356900463,17158137615465000⟩,
+    ⟨0,6800000,7,497863232,17158137615465000⟩,
+    ⟨0,7000000,5,439385068,17679265561265000⟩,
+    ⟨0,7200000,5,454122154,18200393507065000⟩,
+    ⟨0,7200000,6,1280224396,18200393507065000⟩,
+    ⟨0,7800000,5,1291287476,21618792351394728⟩,
+    ⟨1,6600000,1,1627554428,12346161669570000⟩,
+    ⟨1,6600000,2,3559469,12346161669570000⟩,
+    ⟨1,6800000,2,11069701,12732885605970000⟩,
+    ⟨1,7000000,1,27459426,13119609542370000⟩,
+    ⟨1,7000000,2,16988677,13119609542370000⟩]⟩
 def fees4 (_ : Bin) : Scheme := a4_0
 
 def fees (k : ℕ) :=
@@ -4502,7 +5248,7 @@ theorem complete {ι : Type*} {I : Finset ι} {r : ι → Entry}
     (hgrid : ∀ a ∈ (fees k i).lots, a.Full I r)
     (hrow : ∀ a ∈ I, ∃ x : Quote, x.Applies (r a) ∧ 10000000000000000 ≤ x.score (fees k i))
     (he : (card:ℚ)/Settlement.scale ≤ (∑ a ∈ I, (r a).N)+(Settlement.mkFrame M E i j).bill) :
-    card < 250220000000000000 := by
+    card < 264940000000000000 := by
   have hv := verified k hk i hi
   refine Scheme.below hv ⟨hgrid,?_⟩ hq hf he
   intro a ha
@@ -4566,7 +5312,7 @@ structure Ledger (N : Net Ω (Fin 5)) (C M slope k : ℕ) (E : ℚ) (i j : Bin) 
 theorem Ledger.bound {slope card : ℕ} (a : Ledger N C M slope k E i j card) (hk : k ≤ 4)
     (s : Selection N G C E L f (Settlement.lane k) i j)
     (hf : (Settlement.mkFrame M slope i j).safe (Settlement.price k i)) :
-    card < 250220000000000000 := by
+    card < 264940000000000000 := by
   have hq := (max_lt_iff.mp (a.children.both s)).1
   refine complete hk s.located.row hf (a.credit.trans hq.le) ?_ a.quotes a.loss
   intro b hb
@@ -4933,7 +5679,7 @@ def parcel3_12 : WindowRows :=
 ⟨⟨0,entry 27 0x5f5ebcd,entry 23 0x29485c8347d8⟩,entry 28 0x8ca2397,entry 34 0x2e9f7a891,entry 15 0x4001⟩,
 (fun i : ℕ => Nat.land (Nat.shiftRight 0x2ddd5d447b770dcf5addad3a90b76513bdedd793df2b7571740add3de68eb747815e2dcfcdaceb736a03e2dcb70da3b724a4bdadc6d206cb711b0d96dc1f8796b6fdddd4edbce9bd3b6e93f56adb7aa361b6d3e52c6db23d77eb6bddc5eadaca67e3b6a72fe52da6e7d0fb68fe921eda1039e6b67810366d9afbcd2b65fac442d94d20a1b646c39aad8e87d26b62d5bdbad881e7b9b6137a17ed819739cb5f922e46d7af3248b5de5a6cad74333adb5c32480ad6d58667b5a784a0ed66637eab58b7e08ad5f554a3b56f13b5ed582e81bb55248702d50efd0bb5351ecded4999d75b517993b2d422d2b9b4f9b9fc6d3aaa5a0b4db8332ed3311e6eb4bcf6dfed2b644ecb49e16e76d23a2074b47ee5132d1bcb7fbb45f63146d13e1219b43f92866d0be3512b41f74efed03d26d8b3ff0bc42cfbaed16b3de58656cf378d33b3bd5c252ceb30c57b39c18462ce2d6f70b37a8dfd6cda6bb38b358be726cd1ef433b336aac02cc961eb7b31453f6ecc0c3eeeb2f1bb1bacb8158d8b2cee1296caf5704db2abc711aca688903b2886dbd6c9daa68bb264d60cac94bcc56b24100d82c8bbfdb7b21ceef06c82b3de2b1f8a11f2c7998ff0b1d418276c706f6e1b1af54c5ec673759ab18a57b12c5df0eecb165219a2c549c58eb13fb32c6c4b39c23b11a0d0dac41c953ab0f42fdfac384b34fb0ce1c3eac2ebf8cab0a7d2c2ac2526803b08153ff6c1b8033fb05aa0842c11cccb5b033b8dcac080c68bb00c9d90ebfe3f2dbafe54f252bf4653aeafbdce1a2bea7eb00af961aed2be08bac0af6e36186bd68c4d1af462012ebcc80b09af1dd9512bc268f35aef56244ebb845314aeccbb5c2bae1585caea3e5036ba3da0b7ae7adfa3ab9992dc6ae51aba46b8f3f2dcae283c8aeb84dacb4adfe88aaeb7a65445add4906dab6fdeb31adaa543a2b654730ead7fd4756b5a9ed6ead5511826b4fe5bd7ad2a0bc1eb451bfc9acfec3932b3a41abeacd339536b2f56e27aca76d5e6b245bb6fac7b600dab19503faac4f11b96b0e34924ac2282b86b0308c46abf5b35f6af7cceafabc8a401aaec811aaab9b54f12ae12567cab6dc67eaad5b9e65ab3ff8f92aca3ea9eab11ecae6abeb3c5baae3a1eaaab3194cbaab518f8eaa76f518aa8652236a9bb5e67aa574db26a8fed1d8aa280bedaa8415086a9f88d1aea782db88a9c8d17fea6c373f1a998d9602a6031acea968a4feea541d128a938349daa47f9805a907887d6a3bc7066a8d6a0ddea2f85b48a8a57dfe2a23359a6a874201c2a16d6c74a84287746a0a694a4a810b44329fded325a7dea6c369f1628e1a7ac5f2fa9e4c96c0a779ddc129d821da5a74722b029cb6be71a7142e34e9bea7a01a6e10085e9b1d5130a6ad99d9a9a4f44d4a679fa652998055c1a646225d298b084c8a61211f5a97dfd2b7a5ddc9616970e4059a5a948d32963bce77a574907ca95687dd6a53fa08ee94944f3aa50a793aa93bf4363a4d51aaf692e95b0fa49f851c2921296f8a469b8afa9139c62fa4331b882905eda99a3fc42e928f830148a3c52ee3a8ea63a7da38ddf87a8dc88679a35654e5a8ce9e57ca31e8f0ce8c0a57c2a2e68e0c28b29dd85a2ae51f228a4876ffa275dacc689662466a23d28a8e8882e5efa2043b946879ebbcea1cb139b286b9a632a191b0c9685d3a54ba158132a684ecb945a11e3ac968404e24da0e427b12831c208da0a9d9eba8232742ca06f5182e8147dd4fa0348e7fa805c5c1b9ff990eb27f6ff0b49fbe58cde7e829b399f82e62fa7d945bca9f47391827ca532849f0b518ea7bb51f849ecf2f99a7ac422e49e92d340279d23cbd9e563c87a78df6d259e196b75a77ebb4339ddc600fa76f711fa9d9f1a5a67601868d9d619a5a2750b11fc9d23e01327413b4589ce5eb88e731b6dae9ca7bcbee72223e0b9c6953b827128257a9c2ab076e702d24049bebd2fda6f3139b29bacbb4e66e34668b9b6d696a66d36aa939b2ddd52a6c3805cf9aee1708a6b3878429aae168c26a3801ec9a6ddbdda6936a2cd9a2d66fca68345ae499ecb7e8e67312a2e99abcea16662d10a7996aab24e65280e4999294d71e6422230d98e7b5866631b4eeb98a5e3606621391da9863d6fd6610aebd09821905a660015cbf97df0f7425ef6e49a979c544725deb835397595ecfa5cdf38da97162f0965bd2051d96d2c4f025ac3e80b968f207f259b4e190964b41b1658a4f1979607288125794180a95c2d4e96568254d2957e46e3a556fa7d695397e69a545c10fc94f47b74e5347902994af3dfea523225419469c5ff2511bd0269424136f2500490ba93de264724eec66de9397fe7ee4dd3526f93519c0da4cb9534c930afeeb24b9e695192c4270de4a82945a927d146d24965d4419235c6ff2484828e091ee3eb9e4729920d91a67b936460a0fa1915e7d80e44e9a16f91164477e43c8474d90cdd06ce42a6010d9085215524182ce82903c37246405eaf7c8ff311cf23f39a3cb8fa9b148e3e13ab3e8f60158563cecc5a28f163e77a3bc4f2c38ecc2c12a3a9c326c8e81de48a397284668e37550c23847e87a8dec904f6371c5e718da19003e35efe60f8d56541ae34c27f1a8d0adc85a339429578cbf293563264e4888c733a1a23134b06e8c270f24630038cc98bdaa843e2ed1795a8b8e056862d9e75dd8b41268162c6a82118af40b7de2b359db08aa6b44ca29ffc8758a5920dc228c9021a8a0b511aa27914a5789bd44f5e2658a0e2896efc5ba251f057189207738e23e477b988d1b57aa22a8f76c8882b70da216c843e88337bdea202f1ddf87e403d921ef0c3fe87944ee921db1764b87445cfa21c71347186f42df721b2ffe1e86a3c1cb219edd2fc86531860a18aab2b4860231a1e17669cef85b10d78a16219154855fabcea14db8f89850e0c8d61394973284bc2f9d6124ca7f2846a14e761103c16b8417bc53e0fb9e33e83c525cae0e6f0d0a83725133e0d233e6e831f3e7660bd6770582cbed7960a88b66c82785e23a0939fc3d8224905b607ea481181d08406e0699997f817c390be0547f01e8127af4fa03f54b8280d2e6b7202a1ab3e807ddf26e014d0ee5802898839fff776087fd312b15fea0e0367f7d4d935fd494cfc7f27490d5fbf0bbe87ed10501dfa972c847e7a81541f93c9e5b7e23bde5df7e110f57dccba995f68483d87d75774fdf526f68a7d1df3ea9f3c8688f7cc6304a9f268d96a7c6e2c501f108489b7c15e7db1efa6b5a37bbd62cbdee441fff7b649d011ece0872c7b0b9659deb7beaa47ab24eb4dea1649e27a58c5f01e8afa45d79fefbe9de747f98c79a4f07ede5df48e2794aa38c1e47591d378f014ee9e30ad3d2789544825e19f0e4d783a32231e03240b477deddac9dec46a73778346f95dd558af577276de41dbe5a1a376cb5246dda74ade5766ef3fb5d902af20761252da9d78fa4b875b56ebd9d61b8e117558477d1d4a66a8b74fadcf09d3303985749d2eefdd1b8fa5b743f3d515d040ac6973e107ec5cec74f0873828e969cd4ce1917323d1261cbd1635972c4cf6fdca54d3b4726589489c8d731f37205fe845c7587d6671a62ef71c5d8b55c71461a741c457d92070e5c0cddc2d5e7fd708521d6dc152e13a70243d60dbfcec41e6fc3133d1be498fec6f61a33c1bcc343e76effed2e5bb3bdf4d6e9df0e31b9b3615d6e3bae29db829c9516dd924d0db69f16646d7654a69b51347cc6d133d785b3865cbe6cafdf129b1f8546c6c4c39425b0692e076be84bd31aed8e8bd6b84168fdad4783b86b1f99435abb4fe236abad3b79aa2157236a55c5b5da88c8dde69f06f071a6f6a175698acf735a55f91076924e6c1da3c75bb168beb4ba1a22e008e68583921da0937eb567f173bed9ef7d53b678a6455d9d5b033267230aab59bbd07aa66bb668299a1de1af6653779e9987d904c65eb3dc1996dc12886582b8acd953967676519e821193958dea64b0cbde591f08510644763a3d904a4bd563ddaf3058ea2e1316373ae4118cfa44196309609398b507381629ec5e3d89a56e566233dded187f9338561c8a869d864bc1f6615d2513d849d188e60f153a4182ed3630608533d29813c19ba6018c556d7f89c2075fac07e697dd62dee5f3efb3797c215c445ed19efe57a6b4bd85e63f2ee978b3fb785df5f6bad76fb69ec5d87aa14d754195f95d190cad573867e605caa1e34571ca21df5c3ade585700c7f2e5bcb4cc756e4d95035b5b692dd6c8d620f5aeb333816acbe4ff5a7aaa90569091c7b5a09cee056745072759989fd05657fa3a359271d07d63b8f08958b5462d161f0ec7258431ae55602795ee57d09ad415e5ceb8b575dc59c15c90ebd056ea9aded5ac3954156771a3c958f4e65d5603435455724dd9d558f15c3d55537975551a912755380b85454a5b519d51ac98a35430813514fd718c653baf51154e00371b5345104514c27f1fa52ced265d4a4e47b652583b07d4873369c51e149bd54696bcf25169fe17144b8d8f950f257a4542d988eb507a55f3140f8cafb5001f88f13f169d554f893f02d3d32fe224f1028d753b4deb804e96b5935396763874e1ce4bc1377f64494da2b5d4d3595ebcf4d28285f533aaf81d4cad3bdb931be872e4c31efc6d2fd096f34bb6439cd2de125584b3a36d792bf030414abdc8ef129fdb5894a40f95892809b30149c3c787926142672494632ed5241d0d9e48c83af8d2224663b4849df16d202a2df847cb1eb191e2e6279474bf93111c31015946cc6dfa91a320828464c7c7111831746d45cc23f4d162f43a4454b63e39142b733e44ca3b981122600a04448aa6a5101ee92543c6afaf90e162a1d43444aba50c0bc0ca42c17ad9909ffaa63423e3f59907f1e41341ba9783505e26af74136829c903d13c1f40b1ffe7901be548d402d0ea2cffa9b1353fa7ae0a0fd934eff3f21dd550fb7b2ac03e9b9bb74f96141413e14e8610f7458f3b3d8dc27e8f52811553d0629378f308c4273c7e1bb00f0e7a4383bf599074eec4adfc3b6ca0584ec9fddd73ae330b9cea7930193a59493d0e850a0fe39cee8eece6262caf39440ed6ce3f9cf4138b8b9f7ce1cb84b4382ce94ecdf9b48f037a09bd34dd6917c93713d0770db34ecfb368686264d8fec42835f8bbc64d6c698db356a7036cd48c668434dba2504d250287a344c50e54d011d9f633bc7ac04cdd17617332c1ea58cb8ef7db329b3b508c94a5a243209cf760c70397b33177d9c20c4baab2730e558d80c26f8efe30524b530c0223d912fbeafc4cbdd2b1142f2a84b54bb80e3942e95c8a30b92ccef62e007a020b6d66cf62d6a973bcb47db7212cd41eae0b222a6da2c3d0eab4afc535522ba56579cad655b882b0d21530ab0312482a7440634a89e522829dac0c88a63713822940a0928a3cd4e7828a5ddc18a160faeb280a764609ef2107b276e67ff49c80868326d1b0bb49a0c541626344e35497956ffb25963e150951bd0a724f77ded8929f6c3c24580b3c09020388223b7e36708d9e2ae3231703bd08b193866227569724889155a621d311a00860676d1212ff943083788f9c208c1d39080e7933f1fe77a3fc7e53746c1f420cf1c7bbc25451e9bd1c50792197551df4c50807683bb811d4ce2de873e282011ca427400713dda531bfa8df2c6e95b32a1b50128906be9fa5f1aa4b05c8693a9ce419f8628ac668786ac194b23eec63d0a298189cef1c46115da6017edbe5a05e571678173d8b9985b943df1168c506fc58cd365a15da060c45601e3961526a52f0533227b51472261c4505de2bc13bc808f44d84f2721305ababc4aa7321a124d9dea847c47a2511944d06444dc9fdb10d9ade1041ef74eb101db46883efcc6f00f60537303c045ed70ea17c954390600260de11fef83601681b0d1f2bef032f64c950c5b8d0042fe45ab60b962d2c82ccb35280acef39b429aa71dc0a05c3eec26819719093a7d69423501780086cf9c1820154c8a079d0b8141cd06eb306ca7ba58198089dc05f50606416246b44051c5399012ba83c3043ff09b40f40b296035f3a0e40bb3daa3027935930080ee300018c23a7404476808009388d8800000000 (Nat.mul 34 i)) 17179869183)⟩
 
-theorem spot3_12 : WindowRows.Booked 3 12087628 Interval.bill3 b3_12 :=
+theorem spot3_12 : WindowRows.Booked 3 12096628 Interval.bill3 b3_12 :=
   ⟨parcel3_12,by decide +kernel⟩
 
 end Iris71.Certificate.Corridor.Auction
@@ -4947,6 +5693,6 @@ namespace Iris71.Certificate.Corridor.Auction
 open Iris71.Certificate.Data
 def record3_12 : Docket :=
   ⟨parcel3_12, Sequence72.packed 0 0 0 0 0, Sequence72.packed 0 0 0 0 0⟩
-theorem aligned3_12 : record3_12.ok 3 12087628 b3_12 Interval.bill3 = true := by decide +kernel
+theorem aligned3_12 : record3_12.ok 3 12096628 b3_12 Interval.bill3 = true := by decide +kernel
 end Iris71.Certificate.Corridor.Auction
 end UnitQuinticCut3N2
