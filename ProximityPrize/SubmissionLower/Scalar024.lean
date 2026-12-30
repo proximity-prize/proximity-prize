@@ -5,12 +5,9 @@ import Mathlib.Algebra.Polynomial.Homogenize
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 import ProximityPrize.SubmissionLower.Scalar023
-
-set_option linter.all false
 set_option Elab.async false
-
+set_option linter.all false
 -- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
-
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
@@ -208,11 +205,11 @@ theorem index_factor (hr : R ≠ 0) (h : H ∣ R) : index H ≤ index R := by
 structure Seed (f : Family) (y : K → Coord → E)
     (R : MvPolynomial Coord (Polynomial k)) : Prop where
   ne : R ≠ 0
-  degree : R.totalDegree ≤ 94
+  degree : R.totalDegree ≤ 97
   order : index R ≤ 39
-  height : altitude 131071 R < 70*178324
+  height : altitude 131071 R < 72*178315
   vanishes : ∀ z ∈ f.labels,eval (y z) (toE R) = 0
-  count : 24720000000000000 = f.labels.card
+  count : 10000000000000000 = f.labels.card
 
 structure Atom (R H : MvPolynomial Coord (Polynomial k)) : Prop where
   prime : Prime H
@@ -231,13 +228,13 @@ theorem degree_pos : 0 < H.totalDegree := by
 theorem typeCap : TypeCap (toE H) H.totalDegree (index H) :=
   ⟨local_prime h.prime h.degree_pos,base_degree _,base_index _⟩
 
-theorem short_height (hr : Seed f y R) : altitude 131071 H < 70*178324 :=
+theorem short_height (hr : Seed f y R) : altitude 131071 H < 72*178315 :=
   (altitude_factors _ hr.ne h.divides).trans_lt hr.height
 
-theorem box (hr : Seed f y R) : PolyBox k (70*178324) (toE H) :=
+theorem box (hr : Seed f y R) : PolyBox k (72*178315) (toE H) :=
   polyBox_map (altitude_iff.mp (h.short_height hr).le)
 
-theorem degree (hr : Seed f y R) : H.totalDegree ≤ 94 :=
+theorem degree (hr : Seed f y R) : H.totalDegree ≤ 97 :=
   (degree_factor hr.ne h.divides).trans hr.degree
 
 theorem bound (hr : Seed f y R) : index H ≤ 39 :=
@@ -296,7 +293,7 @@ theorem primary_cost : Contact.cost 7619 3284 3284 5645 = 9319634408498572 := by
   rewrite [cost_fast (by decide)]
   decide +kernel
 
-theorem reserve_cost : Contact.cost 150000 63000 63000 111543 = 25964231906668225051526 := by
+theorem reserve_cost : Contact.cost 148213 63000 63000 110383 = 25301482121723087055195 := by
   rewrite [cost_fast (by decide)]
   decide +kernel
 
@@ -436,7 +433,7 @@ theorem sum_rest (f : Family) (y : K → Coord → E) (D : MvPolynomial Coord (P
 structure Reserve (f : Family) (y : K → Coord → E)
     (R D : MvPolynomial Coord (Polynomial k)) (W : Trial) : Prop where
   divides : D ∣ R
-  prior : Prior (toE D) f.labels y 150000 63000 W.r W.t W.z
+  prior : Prior (toE D) f.labels y 144500 63000 W.r W.t W.z
 
 structure Excess (f : Family) (y : K → Coord → E)
     (R D H : MvPolynomial Coord (Polynomial k)) (W : Trial) : Prop extends Atom R H where
@@ -444,7 +441,7 @@ structure Excess (f : Family) (y : K → Coord → E)
   large : W.price (index H) < (sites f y D H).card
 
 theorem Seed.search (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : 94 + W.price (39-index D) < (rest f y D).card) :
+    (hl : 97 + W.price (39-index D) < (rest f y D).card) :
     ∃ H, Excess f y R D H W := by
   obtain ⟨F,rfl⟩ := hd
   have hn := h.ne
@@ -497,7 +494,7 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   [CharP E 2130706433] [Infinite E]
 
 def Offset (b u n z : ℕ) :=
-  slice b u 150000 63000 < ((z:ℚ)+1)*((n:ℚ)-discard b u)
+  slice b u 144500 63000 < ((z:ℚ)+1)*((n:ℚ)-discard b u)
 
 structure Rich (f : Family) (y : K → Coord → E) (R H : MvPolynomial Coord (Polynomial k))
     (n : ℕ) : Prop extends Atom R H where
@@ -543,7 +540,7 @@ variable (h : Rich f y R H n)
 include h
 
 theorem prior (g : Setup f y) {z : ℕ} (ho : Offset H.totalDegree (index H) n z) :
-    Prior (toE H) f.labels y 150000 63000 H.totalDegree (index H) z := by
+    Prior (toE H) f.labels y 144500 63000 H.totalDegree (index H) z := by
   apply h.full.prior g
   exact lt_of_lt_of_le ho (mul_le_mul_of_nonneg_left
     (sub_le_sub (Nat.cast_le.mpr h.large.le) le_rfl) (by positivity))
@@ -579,10 +576,10 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-def target : ℕ := 24720000000000000
+def target : ℕ := 10000000000000000
 
 theorem Seed.retry (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : (hits f y D).card + 94 + W.price (39-index D) < target) :
+    (hl : (hits f y D).card + 97 + W.price (39-index D) < target) :
     ∃ H, Excess f y R D H W := by
   apply h.search g hd
   have he := sum_rest f y D
@@ -612,7 +609,7 @@ theorem Seed.retry_two {V : Trial}
     (hr : Seed f y R) (g : Setup f y)
     (h : Excess f y R D H W) (hD : Rich f y R D n)
     (hl : (hits f y D).card ≤ i) (hh : (hits f y H).card ≤ j)
-    (he : i+j+94+V.price (39-index D-index H) < target) :
+    (he : i+j+97+V.price (39-index D-index H) < target) :
     ∃ G,Excess f y R (D*H) G V := by
   apply hr.retry g h.joint
   rw [hits,locus_mul,index_mul hD.prime.ne_zero h.prime.ne_zero,←Nat.sub_sub]

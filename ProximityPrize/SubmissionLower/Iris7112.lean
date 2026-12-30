@@ -1,16 +1,28 @@
-import ProximityPrize.SubmissionLower.LegacyPart175
-import ProximityPrize.SubmissionLower.CropLocal
+import Mathlib.Tactic
+import Mathlib.Algebra.Polynomial.FieldDivision
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.LinearAlgebra.Dimension.DivisionRing
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+import Mathlib.RingTheory.Polynomial.GaussLemma
+import Mathlib.RingTheory.Polynomial.UniqueFactorization
+import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+import Mathlib.RingTheory.Localization.FractionRing
+import ProximityPrize.SubmissionLower.PricePages7114
+import ProximityPrize.SubmissionLower.Bend7114
+import ProximityPrize.SubmissionLower.Sky007
+import ProximityPrize.SubmissionLower.CropPoleMass
 import ProximityPrize.SubmissionLower.SkyMass
-import ProximityPrize.SubmissionLower.LegacyPart165
-import ProximityPrize.SubmissionLower.PluckerCentered
-import ProximityPrize.SubmissionLower.LegacyPart174
-import ProximityPrize.SubmissionLower.Sky103
+import ProximityPrize.SubmissionLower.PluckerBlocks
+import ProximityPrize.SubmissionLower.PluckerShear
+import ProximityPrize.SubmissionLower.PluckerMobius
+import ProximityPrize.SubmissionLower.LegacyPart178
+import ProximityPrize.SubmissionLower.Sky105
 import ProximityPrize.SubmissionLower.JetVolume7111
 import ProximityPrize.SubmissionLower.LiftOrder
-
+import ProximityPrize.SubmissionLower.LegacyPart177
 set_option linter.all false
 set_option Elab.async false
-
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
 
@@ -203,7 +215,7 @@ lemma mixed_pole_order {g : ℕ} (m₀ : Motion (Dpole.block 0) (C) q) (m₁ : M
     (hres : MarkResidues Dpole z f)
     (h0 : P ∈ thinBlockPoleSliceSpace Crt 0 n g)
     (h1 : P ∈ singleBlockPoleSliceSpace Crt 1 n 0)
-    (hu : m₀.M*m₁.M ∣ U) (hg : v ≤ g) (hl : 7 ≤ 2*h) (hsplit : 2*h ≤ C) (hc : C ≤ τ) (hcost : τ*j+2*h*a+C*b ≤ v)
+    (hu : m₀.M*m₁.M ∣ U) (hg : v ≤ g) (hl : 6 ≤ 2*h) (hsplit : 2*h ≤ C) (hc : C ≤ τ) (hcost : τ*j+2*h*a+C*b ≤ v)
     (ih : ∀ r < j, ∀ l d, τ*r+2*h*l+C*d ≤ v →
       atL ((tangent U)^[r] (mixed l d P)) z (liftPoly f) = 0) :
     ((Dpole.block 0)^(n-2*a) * (Dpole.block 1)^n) ∣
@@ -242,7 +254,7 @@ theorem order_mixed_motion {g : ℕ} (m₀ : Motion (Dpole.block 0) (C) q) (m₁
     (hres : MarkResidues Dpole z f) (hnode : ∀ i j, (Dpole.block i).eval (nodeL j) ≠ 0)
     (h0 : P ∈ thinBlockPoleSliceSpace Crt 0 n g)
     (h1 : P ∈ singleBlockPoleSliceSpace Crt 1 n 0)
-    (hsize : T+2*q+2 ≤ k+τ) (hg : v ≤ g) (hl : 7 ≤ 2*h) (hsplit : 2*h ≤ C) (hc : C ≤ τ) (hv : v < 7*p)
+    (hsize : T+2*q+2 ≤ k+τ) (hg : v ≤ g) (hl : 6 ≤ 2*h) (hsplit : 2*h ≤ C) (hc : C ≤ τ) (hv : v < 6*p)
     (hbase : W+v ≤ S*T + 2*h*n)
     (hcost : τ*m+2*h*a+C*b ≤ v) :
     OrderAt (specialize (mixed a b P) z) (liftPoly f) (m+1) := by
@@ -2400,6 +2412,1314 @@ theorem total {F : R} {H : Flow.Raw} {G : Root F} [Fact (Irreducible (plane F))]
   exact g.level law l reg tag hc₀ ht hc he hY hi hprice hμ (hU n) (hon n) hend b hpay
 end Iris71.Geo.Radial.Quintic
 end
+end
+
+section
+set_option linter.all false
+set_option Elab.async false
+set_option maxHeartbeats 1100000
+set_option autoImplicit false
+
+namespace Koala29.Vertical
+open Polynomial
+open scoped Polynomial Classical
+
+variable {K : Type*} [Field K] {L T den : (Polynomial K)} {d w j : ℕ}
+
+/-- Divide in one variable and use the exact top degree on the first factor. -/
+private lemma tight_split {u v N : ℕ} {A B P : (Polynomial K)} (ha : A ≠ 0)
+    (hc : IsCoprime A B) (hu : A.natDegree = u) (hv : B.natDegree ≤ v)
+    (hm : u + v ≤ N) (hp : P.natDegree ≤ N) :
+    ∃ U V : (Polynomial K), U.natDegree + u ≤ N ∧ V.natDegree + v ≤ N ∧ P = A*U+B*V := by
+  obtain ⟨a,b,hab⟩ := hc
+  let V := (P*b) % A
+  let U := P*a + B * ((P*b)/A)
+  have heq : P = A*U+B*V := by
+    dsimp only [U,V]
+    linear_combination -P * hab - B * (EuclideanDomain.mod_add_div (P*b) A)
+  have hV : V.natDegree ≤ u := by
+    rw [←hu]
+    exact natDegree_le_natDegree (Polynomial.degree_mod_lt (P*b) ha).le
+  refine ⟨U,V,?_,by omega,heq⟩
+  by_cases hU : U = 0
+  · rw [hU,natDegree_zero]; omega
+  have hprod : (B*V).natDegree ≤ N :=
+    natDegree_mul_le.trans ((Nat.add_le_add hv hV).trans (by omega))
+  have hA : (A*U).natDegree ≤ N := by
+    rw [show A*U = P - B*V by linear_combination -heq]
+    exact natDegree_sub_le _ _ |>.trans (max_le hp hprod)
+  rw [natDegree_mul ha hU,hu] at hA
+  omega
+
+private lemma projection_split (hl : L≠0) (ht : T≠0) (hc : IsCoprime L T)
+    (hl4 : L.natDegree ≤ 4) (ht5 : T.natDegree ≤ 5)
+    (hu : L.natDegree = 4 ∨ T.natDegree = 5) (hd : w+1+4 ≤ d)
+    {P : (Polynomial K)} (hp : P.natDegree ≤ d+4*(w+1)) :
+    ∃ U V : (Polynomial K), U.natDegree ≤ d+4*w ∧ V.natDegree ≤ d-1+4*w ∧ P = L*U+T*V := by
+  rcases hu with h|h
+  · obtain ⟨U,V,h₁,h₂,h₃⟩ := tight_split hl hc h ht5 (by omega) hp
+    exact ⟨U,V,by omega,by omega,h₃⟩
+  obtain ⟨V,U,h₁,h₂,h₃⟩ := tight_split ht hc.symm h hl4 (by omega) hp
+  exact ⟨U,V,by omega,by omega,h₃.trans (add_comm ..)⟩
+
+/-- The Y-polynomials at any fixed vertical level include the whole degree
+interval. The statement permits applying a linear map before taking the span. -/
+theorem projection_mem {V : Type*} [AddCommGroup V] [Module K V]
+    (hl : L≠0) (ht : T≠0) (hc : IsCoprime L T)
+    (hl4 : L.natDegree ≤ 4) (ht5 : T.natDegree ≤ 5)
+    (hu : L.natDegree = 4 ∨ T.natDegree = 5) (hd : w+4 ≤ d)
+    (q : (Polynomial K) →ₗ[K] V) (S : Submodule K V)
+    (hgen : ∀ m n : ℕ, n ≤ w → m+n ≤ d → q (Polynomial.X^m*T^n*L^(w-n)) ∈ S)
+    (P : (Polynomial K)) (hp : P.natDegree ≤ d+4*w) : q P ∈ S := by
+  induction w generalizing d q P with
+  | zero =>
+    rw [P.as_sum_range_C_mul_X_pow]
+    rw [map_sum]
+    refine Submodule.sum_mem _ fun i hi => ?_
+    have hi' := Finset.mem_range.mp hi
+    have hx : q (Polynomial.X^i) ∈ S := by simpa using hgen i 0 le_rfl (by omega)
+    rw [C_mul',map_smul]
+    exact S.smul_mem _ hx
+  | succ w ih =>
+    obtain ⟨U,V,hU,hV,rfl⟩ := projection_split hl ht hc hl4 ht5 hu hd hp
+    rw [map_add]
+    apply S.add_mem
+    · apply ih (d:=d) (by omega) (q.comp (Algebra.lmul K (Polynomial K) L)) _ U hU
+      intro m n hn hmn
+      change q (L * (Polynomial.X^m*T^n*L^(w-n))) ∈ S
+      have h := hgen m n (by omega) hmn
+      rwa [show w+1-n=w-n+1 by omega,pow_succ,←mul_assoc,
+        mul_comm _ L] at h
+    · apply ih (d:=d-1) (by omega) (q.comp (Algebra.lmul K (Polynomial K) T)) _ V hV
+      intro m n hn hmn
+      change q (T * (Polynomial.X^m*T^n*L^(w-n))) ∈ S
+      have h := hgen m (n+1) (by omega) (by omega)
+      rw [show w+1-(n+1)=w-n by omega,pow_succ] at h
+      convert h using 2
+      ring
+
+/-- At vertical level w we attain the entire degree bound. -/
+theorem projection_span (hl : L ≠ 0) (ht : T ≠ 0) (hc : IsCoprime L T)
+    (hl4 : L.natDegree ≤ 4) (ht5 : T.natDegree ≤ 5)
+    (hu : L.natDegree = 4 ∨ T.natDegree = 5) (hd : w+4 ≤ d) :
+    Submodule.span K {P : (Polynomial K) | ∃ m n : ℕ, n ≤ w ∧ m+n ≤ d ∧ P = Polynomial.X^m*T^n*L^(w-n)} =
+      degreeLE K (↑(d+4*w) : WithBot ℕ) := by
+  refine le_antisymm (Submodule.span_le.mpr ?_) ?_
+  · rintro _ ⟨m,n,hn,hmn,rfl⟩
+    apply mem_degreeLE.mpr
+    apply natDegree_le_iff_degree_le.mp
+    refine natDegree_mul_le.trans ?_
+    have h₁ := natDegree_mul_le (p := (Polynomial.X:(Polynomial K))^m) (q := T^n)
+    rw [natDegree_pow,natDegree_pow,natDegree_X,mul_one] at h₁
+    rw [natDegree_pow]
+    have h₂ := Nat.mul_le_mul_left n ht5
+    have h₃ := Nat.mul_le_mul_left (w-n) hl4
+    omega
+  · intro P hp
+    apply projection_mem hl ht hc hl4 ht5 hu hd (LinearMap.id : (Polynomial K) →ₗ[K] (Polynomial K)) _ _ P
+    · exact natDegree_le_iff_degree_le.mpr (mem_degreeLE.mp hp)
+    · exact fun m n hn hmn => Submodule.subset_span ⟨m,n,hn,hmn,rfl⟩
+
+/-- Select exactly the desired number of original indices. -/
+private lemma select_indices {ι V : Type*} [AddCommGroup V] [Module K V]
+    (A : Finset ι) (f : ι → V) {n : ℕ}
+    (hr : n ≤ Module.finrank K (Submodule.span K (Set.range fun z : A => f z.val))) :
+    ∃ I : Finset ι, I.card = n ∧ I ⊆ A ∧ LinearIndependent K (fun z : I => f z.val) := by
+  obtain ⟨κ,a,ha,he,hli⟩ := exists_linearIndependent' K (fun z : A => f z.val)
+  letI : Finite κ := Finite.of_injective _ ha
+  letI : Fintype κ := Fintype.ofFinite _
+  rw [←he,finrank_span_eq_card hli] at hr
+  obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le
+    (show Fintype.card (Fin n) ≤ Fintype.card κ by simpa using hr)
+  let g : Fin n ↪ ι :=
+    ⟨fun i => (a (e i)).val,Subtype.val_injective.comp (ha.comp e.injective)⟩
+  let I := Finset.univ.map g
+  have hx : ∀ z : I, ∃ i : Fin n, g i = z.val := by
+    intro z
+    obtain ⟨i,_,hi⟩ := Finset.mem_map.mp z.property
+    exact ⟨i,hi⟩
+  choose b hb using hx
+  have hinj : Function.Injective b := by
+    intro i j hij
+    exact Subtype.ext ((hb i).symm.trans ((congrArg g hij).trans (hb j)))
+  refine ⟨I,by simp [I],?_,?_⟩
+  · intro z hz
+    obtain ⟨i,_,rfl⟩ := Finset.mem_map.mp hz
+    exact (a (e i)).property
+  · have h := (hli.comp e e.injective).comp b hinj
+    change LinearIndependent K (fun z : I => f (g (b z))) at h
+    simpa only [hb] using h
+
+theorem projection_independent (hl : L≠0) (ht : T≠0) (hc : IsCoprime L T)
+    (hl4 : L.natDegree ≤ 4) (ht5 : T.natDegree ≤ 5)
+    (hu : L.natDegree = 4 ∨ T.natDegree = 5) (hd : w+4 ≤ d)
+    (hden : 3 ≤ den.natDegree) :
+    ∃ I : Finset (ℕ × ℕ), I.card = min (3*j) (d+4*w+1) ∧
+      (∀ z ∈ I, z.2 ≤ w ∧ z.1+z.2 ≤ d) ∧
+      LinearIndependent K (fun z : I => Ideal.Quotient.mk (Ideal.span {den^j})
+        (Polynomial.X^z.val.1*T^z.val.2*L^(w-z.val.2))) := by
+  let n := min (3*j) (d+4*w+1)
+  let J := Ideal.span ({den^j} : Set (Polynomial K))
+  let q : (Polynomial K) →ₗ[K] ((Polynomial K) ⧸ J) := (Ideal.Quotient.mkₐ K J).toLinearMap
+  let f := fun z : ℕ × ℕ => q (Polynomial.X^z.1*T^z.2*L^(w-z.2))
+  let A := ((Finset.range (d+1)).product (Finset.range (w+1))).filter
+    (fun z => z.1+z.2 ≤ d)
+  have hA (z : ℕ × ℕ) : z ∈ A ↔ z.2 ≤ w ∧ z.1+z.2 ≤ d := by
+    constructor
+    · intro hz
+      obtain ⟨hzl,hzg⟩ := Finset.mem_filter.mp hz
+      have hzr := Finset.mem_range.mp (Finset.mem_product.mp hzl).2
+      exact ⟨Nat.le_of_lt_succ hzr,hzg⟩
+    · rintro ⟨ht,h⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_product.mpr
+        ⟨Finset.mem_range.mpr (by omega),Finset.mem_range.mpr (by omega)⟩,h⟩
+  let S := Submodule.span K (Set.range fun z : A => f z.val)
+  have hgen : ∀ m t : ℕ, t ≤ w → m+t ≤ d → q (Polynomial.X^m*T^t*L^(w-t)) ∈ S := by
+    intro m t ht hm
+    exact Submodule.subset_span ⟨⟨(m,t),(hA _).mpr ⟨ht,hm⟩⟩,rfl⟩
+  have hmem : ∀ p : degreeLT K n, q p.val ∈ S := by
+    intro p
+    apply projection_mem hl ht hc hl4 ht5 hu hd q S hgen
+    by_cases hp : p.val = 0
+    · rw [hp,natDegree_zero]; omega
+    have hu := (natDegree_lt_iff_degree_lt hp).mpr (mem_degreeLT.mp p.property)
+    unfold n at hu
+    omega
+  let φ : degreeLT K n →ₗ[K] S := (q.comp (degreeLT K n).subtype).codRestrict S hmem
+  have hinj : Function.Injective φ := by
+    rw [injective_iff_map_eq_zero]
+    intro P hP
+    apply Subtype.ext
+    change P.val = 0
+    by_contra hne
+    have hv : Ideal.Quotient.mk J P.val = 0 := congrArg Subtype.val hP
+    have hdvd : den^j ∣ P.val := Ideal.mem_span_singleton.mp
+      ((Ideal.Quotient.eq_zero_iff_mem).mp hv)
+    have he := natDegree_le_of_dvd hdvd hne
+    rw [natDegree_pow] at he
+    have hm := Nat.mul_le_mul_left j hden
+    rw [Nat.mul_comm j 3] at hm
+    have hp := (natDegree_lt_iff_degree_lt hne).mpr (mem_degreeLT.mp P.property)
+    unfold n at hp
+    omega
+  haveI : FiniteDimensional K S := Module.Finite.span_of_finite K (Set.finite_range _)
+  have hr := LinearMap.finrank_le_finrank_of_injective hinj
+  rw [(degreeLTEquiv K n).finrank_eq, Module.finrank_pi_fintype] at hr
+  have hn : n ≤ Module.finrank K S := by simpa using hr
+  obtain ⟨I,hI,hsub,hind⟩ := select_indices A f hn
+  exact ⟨I,hI,fun z hz => (hA z).mp (hsub hz),hind⟩
+
+end Koala29.Vertical
+end
+
+section
+set_option autoImplicit false
+set_option linter.all false
+set_option maxHeartbeats 1200000
+set_option Elab.async false
+noncomputable section
+namespace Koala29.Vertical
+
+section
+open Polynomial IsLocalization
+open scoped nonZeroDivisors Polynomial
+
+private theorem coprime_of_common_degree_zero {R K : Type*} [CommRing R] [IsDomain R]
+    [NormalizedGCDMonoid R] [Field K] [Algebra R K] [IsFractionRing R K] {L T : (Polynomial R)}
+    (hl : L ≠ 0) (hcop : ∀ D, D ∣ L → D ∣ T → D.natDegree = 0) :
+    IsCoprime (L.map (algebraMap R K)) (T.map (algebraMap R K)) := by
+  have inj := IsFractionRing.injective R K
+  apply IsRelPrime.isCoprime
+  intro p hp hq
+  have hp₀ : p ≠ 0 := by
+    intro hz
+    rw [hz,zero_dvd_iff] at hp
+    apply hl
+    apply Polynomial.map_injective _ inj
+    rw [Polynomial.map_zero]
+    exact hp
+  let q := integerNormalization R⁰ p
+  obtain ⟨c,hc,(he : q.map _ = _)⟩ := integerNormalization_spec R⁰ p
+  rw [Algebra.smul_def,Polynomial.algebraMap_apply] at he
+  have hc₀ : algebraMap R K c ≠ 0 := by
+    intro h
+    exact nonZeroDivisors.ne_zero hc (inj (h.trans (map_zero _).symm))
+  have hc₁ : IsUnit (C (algebraMap R K c)) := (isUnit_iff_ne_zero.mpr hc₀).map _
+  have hd : q.primPart.map (algebraMap R K) ∣ p := by
+    apply hc₁.dvd_mul_left.mp
+    rw [← he]
+    conv_rhs => rw [q.eq_C_content_mul_primPart,Polynomial.map_mul]
+    exact dvd_mul_left _ _
+  have hq₀ := hcop _ ((q.isPrimitive_primPart.dvd_iff_fraction_map_dvd_fraction_map K).mpr
+      (hd.trans hp)) ((q.isPrimitive_primPart.dvd_iff_fraction_map_dvd_fraction_map K).mpr
+      (hd.trans hq))
+  rw [natDegree_primPart] at hq₀
+  apply Polynomial.isUnit_or_eq_zero_of_isUnit_integerNormalization_primPart (R:=R) hp₀
+  change IsUnit q.primPart
+  rw [eq_C_of_natDegree_eq_zero hq₀]
+  exact isUnit_primPart_C _
+end
+
+open MvPolynomial
+private def seedSum {Ω : Type*} [Field Ω] {A B : ℕ} (f : Fin A → Fin B → Ω) :
+    MvPolynomial (Fin 2) Ω :=
+  ∑ a, ∑ b, C (f a b) * (MvPolynomial.X 0 ^ a.val * MvPolynomial.X 1 ^ b.val)
+
+private theorem seedSum_zero {Ω : Type*} [Field Ω] {A B : ℕ} (f : Fin A → Fin B → Ω)
+    (h : seedSum f = 0) : ∀ a b, f a b = 0 := by
+  classical
+  let M (a : Fin A) (b : Fin B) : Fin 2 →₀ ℕ :=
+    Finsupp.single 0 a.val + Finsupp.single 1 b.val
+  intro a b
+  have hi (u : Fin A) (v : Fin B) : M u v = M a b ↔ u = a ∧ v = b := by
+    constructor
+    · intro he
+      have h₀ := DFunLike.congr_fun he 0
+      have h₁ := DFunLike.congr_fun he 1
+      simp [M,Finsupp.single_apply] at h₀ h₁
+      exact ⟨Fin.ext h₀,Fin.ext h₁⟩
+    · rintro ⟨rfl,rfl⟩
+      rfl
+  have hc := congrArg (fun (P : MvPolynomial (Fin 2) Ω) => P.coeff (M a b)) h
+  simp only [seedSum, coeff_sum,coeff_C_mul,X_pow_eq_monomial,monomial_mul,one_mul,
+    coeff_monomial] at hc
+  change (∑ u, ∑ v, f u v * if M u v = M a b then 1 else 0) = 0 at hc
+  simpa [hi,ite_and] using hc
+
+private theorem image_seedSum {Ω K : Type*} [Field Ω] [Field K] {A B : ℕ}
+    (κ : MvPolynomial (Fin 2) Ω →+* K)
+    (L T : MvPolynomial (Fin 3) Ω) (f : Fin A → Fin B → Ω) (m n w : ℕ) :
+    let ρ := (Polynomial.mapRingHom κ).comp (MvPolynomial.finSuccEquiv Ω 2).toRingHom
+    ρ (∑ a, ∑ b, C (f a b) *
+      (MvPolynomial.X 0 ^ m * T ^ n * MvPolynomial.X 1 ^ a.val * MvPolynomial.X 2 ^ b.val * L ^ (w-n))) =
+      κ (seedSum f) • (Polynomial.X ^ m * ρ T ^ n * ρ L ^ (w-n)) := by
+  intro ρ
+  have h₀ : ρ (MvPolynomial.X 0) = Polynomial.X := by
+    change ((MvPolynomial.finSuccEquiv Ω 2 (MvPolynomial.X 0)).map κ) = _
+    rw [finSuccEquiv_X_zero,Polynomial.map_X]
+  have h₁ (i : Fin 2) : ρ (MvPolynomial.X i.succ) = Polynomial.C (κ (MvPolynomial.X i)) := by
+    change ((MvPolynomial.finSuccEquiv Ω 2 (MvPolynomial.X i.succ)).map κ) = _
+    rw [finSuccEquiv_X_succ,Polynomial.map_C]
+  have hc (c : Ω) : ρ (C c) = Polynomial.C (κ (C c)) := by
+    change ((MvPolynomial.finSuccEquiv Ω 2 (C c)).map κ) = _
+    rw [finSuccEquiv_apply, eval₂Hom_C, RingHom.comp_apply, Polynomial.map_C]
+  rw [Polynomial.smul_eq_C_mul]
+  simp only [seedSum,map_sum,Finset.sum_mul,map_mul,map_pow,hc,h₀]
+  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+  rw [show (1 : Fin 3) = (0 : Fin 2).succ from rfl,
+      show (2 : Fin 3) = (1 : Fin 2).succ from rfl,h₁,h₁]
+  ring
+
+section
+open scoped Polynomial
+private theorem quotient_coefficients {K ι : Type*} [Field K] [Fintype ι]
+    {M : ι → (Polynomial K)} {q : (Polynomial K)}
+    (hi : LinearIndependent K (fun i => Ideal.Quotient.mk (Ideal.span {q}) (M i)))
+    (f : ι → K) (hd : q ∣ ∑ i, f i • M i) : ∀ i, f i = 0 := by
+  apply Fintype.linearIndependent_iff.mp hi
+  have hz : Ideal.Quotient.mkₐ K (Ideal.span {q}) (∑ i, f i • M i) = 0 :=
+    Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton.mpr hd)
+  simpa only [map_sum,map_smul,Ideal.Quotient.mkₐ_eq_mk] using hz
+end
+theorem lift_independent {Ω : Type*} [Field Ω] {L T den : MvPolynomial (Fin 3) Ω}
+    {d w j : ℕ} (hl : L ≠ 0) (ht : T ≠ 0)
+    (hcop : ∀ D, D ∣ L → D ∣ T → degreeOf 0 D = 0)
+    (hl4 : degreeOf 0 L ≤ 4) (ht5 : degreeOf 0 T ≤ 5)
+    (hu : degreeOf 0 L = 4 ∨ degreeOf 0 T = 5) (hd : w+4 ≤ d)
+    (hden : 3 ≤ degreeOf 0 den) :
+    ∃ I : Fin (min (3*j) (d+4*w+1)) → ℕ × ℕ,
+      (∀ i, (I i).2 ≤ w ∧ (I i).1 + (I i).2 ≤ d) ∧
+      ∀ A B : ℕ, ∀ f : Fin (min (3*j) (d+4*w+1)) → Fin A → Fin B → Ω,
+        den^j ∣ ∑ i, ∑ a, ∑ b, C (f i a b) *
+          (MvPolynomial.X 0 ^ (I i).1 * T ^ (I i).2 * MvPolynomial.X 1 ^ a.val * MvPolynomial.X 2 ^ b.val * L ^ (w-(I i).2)) →
+        ∀ i a b, f i a b = 0 := by
+  classical
+  let R := MvPolynomial (Fin 2) Ω
+  let K := FractionRing R
+  let κ := algebraMap R K
+  have inj : Function.Injective κ := IsFractionRing.injective _ _
+  let E := MvPolynomial.finSuccEquiv Ω 2
+  let ρ := (Polynomial.mapRingHom κ).comp E.toRingHom
+  have deg (P : MvPolynomial (Fin 3) Ω) : (ρ P).natDegree = degreeOf 0 P := by
+    change ((E P).map κ).natDegree = _
+    rw [Polynomial.natDegree_map_eq_of_injective inj]
+    exact MvPolynomial.natDegree_finSuccEquiv P
+  have nonzero (P : MvPolynomial (Fin 3) Ω) (hp : P ≠ 0) : ρ P ≠ 0 := by
+    intro h
+    apply hp
+    apply E.injective
+    apply Polynomial.map_injective κ inj
+    change ρ P = ρ 0
+    rw [map_zero,h]
+  have hc : IsCoprime (ρ L) (ρ T) := by
+    letI : NormalizedGCDMonoid R := Classical.choice inferInstance
+    apply coprime_of_common_degree_zero (show E L ≠ 0 from (map_ne_zero_iff _ E.injective).mpr hl)
+    intro D hL hT
+    have hd (P : MvPolynomial (Fin 3) Ω) (h : D ∣ E P) : E.symm D ∣ P := by
+      simpa using map_dvd E.symm h
+    have h := hcop _ (hd L hL) (hd T hT)
+    rw [← MvPolynomial.natDegree_finSuccEquiv] at h
+    exact (congrArg Polynomial.natDegree (E.apply_symm_apply D)).symm.trans h
+  obtain ⟨S,hS,hb,hi⟩ :=
+    projection_independent (K:=K) (L:=ρ L) (T:=ρ T) (d:=d) (w:=w) (j:=j) (den:=ρ den)
+      (nonzero L hl) (nonzero T ht) hc
+      (by rw [deg]; exact hl4) (by rw [deg]; exact ht5)
+      (by rw [deg,deg]; exact hu) hd (by rw [deg]; exact hden)
+  let e := (Finset.equivFinOfCardEq hS).symm
+  let I := fun i => (e i).val
+  refine ⟨I,fun i => hb _ (e i).property,?_⟩
+  intro A B f hf
+  have hf' := map_dvd ρ hf
+  rw [map_pow,map_sum] at hf'
+  have hrel : ρ den ^ j ∣ ∑ i, κ (seedSum (f i)) •
+      (Polynomial.X ^ (I i).1 * ρ T ^ (I i).2 * ρ L ^ (w-(I i).2)) := by
+    convert hf' using 1
+    refine Finset.sum_congr rfl fun i _ => ?_
+    exact (image_seedSum κ L T (f i) _ _ _).symm
+  have hzero := quotient_coefficients (hi.comp e e.injective) _ hrel
+  intro i
+  exact seedSum_zero _ (inj ((hzero i).trans (map_zero κ).symm))
+
+end Koala29.Vertical
+end
+
+end
+
+section
+section
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 15000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic
+open MvPolynomial
+open scoped Classical
+
+/-- A rational presentation over the three base coordinates must retain the full
+plane width. Cancelling a common divisor cannot decrease that width. -/
+private theorem free_core_of_width {k E : Type} [Field k] [Field E]
+    (b : Fin 3 → Fin 5) (hb : Function.Injective b) (hzero : b 0 = 0)
+    (hskip : ∀ i, b i ≠ 1 ∧ b i ≠ 2)
+    (p : MvPolynomial (Fin 5) k →+* E)
+    (hbase : ∀ A : MvPolynomial (Fin 3) k, A ≠ 0 → p (rename b A) ≠ 0)
+    (hwidth : ∀ Q, degreeOf 2 Q = 0 → Q ≠ 0 → p Q = 0 →
+      5 ≤ Q.support.sup (fun m => m 0 + m 1 + m 2))
+    {L T : MvPolynomial (Fin 3) k}
+    (hL : L ≠ 0)
+    (hr : p (rename b L) * p (MvPolynomial.X 1) = p (rename b T))
+    (hl : degreeOf 0 L ≤ 4) (ht : degreeOf 0 T ≤ 5) :
+    T ≠ 0 ∧ (∀ D, D ∣ L → D ∣ T → degreeOf 0 D = 0) ∧
+      (degreeOf 0 L = 4 ∨ degreeOf 0 T = 5) := by
+  have missing (A : MvPolynomial (Fin 3) k) (j : Fin 5) (hj : j = 1 ∨ j = 2) :
+      degreeOf j (rename b A) = 0 := by
+    by_contra hn
+    obtain ⟨i,_,hi⟩ := mem_vars_rename b A (mem_vars_iff_degreeOf_ne_zero.mpr hn)
+    rcases hj with rfl | rfl
+    · exact (hskip i).1 hi
+    exact (hskip i).2 hi
+  have d₀ (A : MvPolynomial (Fin 3) k) :
+      degreeOf 0 (rename b A) = degreeOf 0 A :=
+    hzero ▸ degreeOf_rename_of_injective (p:=A) hb 0
+  have d₁ (A : MvPolynomial (Fin 3) k) := missing A 1 (Or.inl rfl)
+  have d₂ (A : MvPolynomial (Fin 3) k) := missing A 2 (Or.inr rfl)
+  have lower (A B : MvPolynomial (Fin 3) k) (ha : A ≠ 0)
+      (he : p (rename b A) * p (MvPolynomial.X 1) = p (rename b B)) :
+      5 ≤ max (degreeOf 0 A + 1) (degreeOf 0 B) := by
+    let U := rename b A * MvPolynomial.X 1
+    have hA : rename b A ≠ 0 := (map_ne_zero_iff _ (rename_injective _ hb)).mpr ha
+    have degree (j : Fin 5) :
+        degreeOf j U = degreeOf j (rename b A) + (if j = 1 then 1 else 0) := by
+      unfold U
+      rw [degreeOf_mul_eq hA (X_ne_zero _),degreeOf_X]
+    have hu₀ : degreeOf 0 U = degreeOf 0 A := by rw [degree,d₀,if_neg (by decide),add_zero]
+    have hu₁ : degreeOf 1 U = 1 := by rw [degree,d₁,if_pos rfl,zero_add]
+    have hu₂ : degreeOf 2 U = 0 := by rw [degree,d₂,if_neg (by decide)]
+    have hn : U - rename b B ≠ 0 := by
+      intro h
+      rw [sub_eq_zero.mp h,d₁] at hu₁
+      contradiction
+    have hfree : degreeOf 2 (U - rename b B) = 0 := by
+      apply Nat.eq_zero_of_le_zero
+      exact (degreeOf_sub_le _ _ _).trans (max_le hu₂.le (d₂ B).le)
+    have hz : p (U - rename b B) = 0 := by
+      change p (rename b A * MvPolynomial.X 1 - rename b B) = 0
+      rw [map_sub,map_mul,he,sub_self]
+    refine (hwidth _ hfree hn hz).trans (Finset.sup_le ?_)
+    intro m hm
+    rcases Finset.mem_union.mp (MvPolynomial.support_sub _ _ _ hm) with hm | hm
+    · have h₀ := (monomial_le_degreeOf 0 hm).trans hu₀.le
+      have h₁ := (monomial_le_degreeOf 1 hm).trans hu₁.le
+      have h₂ := (monomial_le_degreeOf 2 hm).trans hu₂.le
+      exact le_max_of_le_left (by omega)
+    have h₀ := (monomial_le_degreeOf 0 hm).trans (d₀ B).le
+    have h₁ := (monomial_le_degreeOf 1 hm).trans (d₁ B).le
+    have h₂ := (monomial_le_degreeOf 2 hm).trans (d₂ B).le
+    exact le_max_of_le_right (by omega)
+  have hT : T ≠ 0 := by
+    intro h
+    rw [h,map_zero,map_zero] at hr
+    have hu := (mul_eq_zero.mp hr).resolve_left (hbase L hL)
+    have hw := lower 1 0 one_ne_zero (by rw [hu,mul_zero,map_zero,map_zero])
+    rw [degreeOf_one,degreeOf_zero] at hw
+    omega
+  refine ⟨hT,?_,?_⟩
+  · rintro D ⟨A,rfl⟩ ⟨B,rfl⟩
+    have hd := left_ne_zero_of_mul hL
+    have ha := right_ne_zero_of_mul hL
+    have hb' := right_ne_zero_of_mul hT
+    simp only [map_mul,mul_assoc] at hr
+    have hw := lower A B ha (mul_left_cancel₀ (hbase D hd) hr)
+    rw [degreeOf_mul_eq hd ha] at hl
+    rw [degreeOf_mul_eq hd hb'] at ht
+    omega
+  have hw := lower L T hL hr
+  omega
+end Iris71.Geo.Radial.Quintic
+end
+end
+
+section
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 15000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic
+open Gauss MvPolynomial Koala73.Geometry Atlas71.Multi
+open scoped Classical
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+variable {P : Ideal R} {F : R} {H : Flow.Raw} {G : Root F}
+  [Fact (Irreducible (plane F))] {L T den num : V₃} {d : ℕ}
+
+/-- The two coefficients are coprime in the horizontal variable, and one
+of them attains its full degree. Seed-only common factors are allowed. -/
+theorem Data.free_core (g : Data F H G (planeA F) (planeB F) L T den num)
+    (l : PlaneLaw P F d) (hx : planeX F = 5) (hy : planeY F = 1) :
+    T ≠ 0 ∧ (∀ D, D ∣ L → D ∣ T → degreeOf 0 D = 0) ∧
+      (degreeOf 0 L = 4 ∨ degreeOf 0 T = 5) := by
+  refine free_core_of_width baseSlots base_inj rfl (by decide) (residue F) ?_ ?_
+    g.lead ?_ (g.lead_bound 0) (g.top_bound 0)
+  · intro A ha
+    rw [residue_base]
+    exact inject_ne ha
+  · intro Q hfree hn hz
+    change 5 ≤ planeX Q
+    have hf := residue_dvd l.prime l.free (by omega : 0 < planeY F) hfree hz
+    exact hx.ge.trans (Flow.width_dvd hf hn)
+  · have he : residue F (MvPolynomial.X 1) = AdjoinRoot.root (plane F) := by
+      change AdjoinRoot.mk (plane F) (plane (MvPolynomial.X 1)) = _
+      rw [plane_X]
+      rfl
+    rw [residue_base,residue_base,he]
+    exact g.root
+end Iris71.Geo.Radial.Quintic
+end
+end
+end
+
+section
+set_option linter.all false
+set_option Elab.async false
+set_option autoImplicit false
+set_option maxHeartbeats 3500000
+set_option synthInstance.maxHeartbeats 180000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace JetVolume7111.Graph
+open Polynomial Module Finset
+open scoped Polynomial
+section Filtration
+variable {k R V : Type} [Field k] [CommRing R] [IsDomain R] [IsGCDMonoid R] [Algebra k R]
+variable [AddCommGroup V] [Module k V] [Module.Finite k V]
+local notation "F" => FractionRing R
+local notation "ι" => algebraMap R F
+
+theorem finish_partial_jet {h : ℕ} {P : R[X]} {D N : R}
+    (hd : P.natDegree ≤ h) (hz : ∀ i < h+1, jet D N i P = 0) : P = 0 := by
+  have hzero : taylor (ι N / ι D) (P.map ι) = 0 := by
+    ext i
+    rw [coeff_zero]
+    by_cases hi : i < h+1
+    · exact hz i hi
+    apply coeff_eq_zero_of_natDegree_lt
+    rw [natDegree_taylor]
+    exact (natDegree_map_le.trans hd).trans_lt (by omega)
+  exact (Polynomial.map_eq_zero_iff (IsFractionRing.injective R F)).mp
+    ((taylor_eq_zero _ _).mp hzero)
+
+/-- Summing the bounds for the successive kernels does not charge the
+ambient system again. Only the dimension of its polynomial image enters. -/
+theorem filtered_prefix {D N : R} (hD : D ≠ 0) (hc : IsRelPrime D N)
+    (P : V →ₗ[k] R[X]) {h H : ℕ} (hh : h ≤ H) (hd : ∀ z, (P z).natDegree ≤ H)
+    (hend : ∀ z, (∀ i < h+1, jet D N i (P z) = 0) → P z = 0)
+    (L : ℕ → ℚ) (step : ∀ j ≤ h, ∀ (U : Type) [AddCommGroup U] [Module k U] [Module.Finite k U]
+      (G : U →ₗ[k] R[X]), (∀ z, G z ∈ LinearMap.range P) →
+      (∀ z, ∀ i < j, jet D N i (G z) = 0) →
+      ∀ (W : Submodule k U), (∀ z, z ∈ W ↔ ∀ i < j+1, jet D N i (G z) = 0) →
+      (finrank k U:ℚ) ≤ finrank k W + L j) :
+    (finrank k (LinearMap.range P):ℚ) ≤ ∑ j ∈ range (h+1), L j := by
+  have go (a : ℕ) : ∀ j, j+a = h+1 →
+      ∀ (U : Type) [AddCommGroup U] [Module k U] [Module.Finite k U]
+        (G : U →ₗ[k] R[X]), Function.Injective G →
+        (∀ z, G z ∈ LinearMap.range P) → (∀ z, ∀ i < j, jet D N i (G z) = 0) →
+        (finrank k U:ℚ) ≤ ∑ i ∈ range a, L (h-i) := by
+    induction a with
+    | zero =>
+      intro j hj U _ _ _ G hi hp hz
+      have he (z : U) : G z = 0 := by
+        obtain ⟨y,hy⟩ := hp z
+        rw [← hy]
+        apply hend
+        intro i hi
+        rw [hy]
+        exact hz z i (by omega)
+      letI : Subsingleton U := ⟨fun z w => hi ((he z).trans (he w).symm)⟩
+      simp [Module.finrank_zero_of_subsingleton]
+    | succ a ih =>
+      intro j hj U _ _ _ G hi hp hz
+      have he (z : U) : (G z).natDegree ≤ j+(H-j) := by
+        obtain ⟨y,hy⟩ := hp z
+        rw [←hy]
+        exact (hd y).trans (by omega)
+      obtain ⟨Q,_,hk⟩ := project hD hc G he hz
+      let W := LinearMap.ker Q
+      have hw : ∀ z, z ∈ W ↔ ∀ i < j+1, jet D N i (G z) = 0 := hk
+      have ht := step j (by omega) U G hp hz W hw
+      rw [sum_range_succ,show h-a=j by omega]
+      refine ht.trans (add_le_add_left ?_ _)
+      exact ih (j+1) (by omega) W (G.comp W.subtype) (hi.comp W.subtype_injective)
+        (fun z => hp z.val) (fun z => (hw _).mp z.property)
+  rw [← Finset.sum_range_reflect]
+  simp only [Nat.add_sub_cancel]
+  exact go (h+1) 0 (by omega) _ (LinearMap.range P).subtype
+    (LinearMap.range P).subtype_injective (fun z => z.property) (fun _ _ h => by omega)
+end Filtration
+end JetVolume7111.Graph
+end
+
+noncomputable section
+namespace Iris71.Geo.Radial
+open MvPolynomial Koala73.Geometry Module JetVolume7111.Graph
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+theorem joint_slice_prefix {V : Type} [AddCommGroup V] [Module Ω V] [Module.Finite Ω V]
+    {D N : V₃} {k K₀ p : ℕ} {μ : ℚ} {m : ℕ → ℕ} {u s : ℕ → ℚ}
+    {Δ : Finset K} {Z₅ : K → Fin 5 → Ω} {Y₂ : K → Fin 2 → Ω}
+    (hD : D ≠ 0) (hc : IsRelPrime D N)
+    (P : V →ₗ[Ω] Polynomial V₃) (hp : ∀ z, (P z).natDegree ≤ K₀)
+    (hh : k ≤ K₀) (hend : ∀ z, (∀ i < k+1, JetVolume7111.Graph.jet D N i (P z) = 0) → P z = 0)
+    (a b w : Fin 3 → ℕ) (r : ℕ → Fin 3 → ℕ)
+    (hd : ∀ x, degreeOf x D ≤ w x)
+    (hn : ∀ x, degreeOf x N ≤ degreeOf x D + a x)
+    (hb : ∀ z x i, (P z).coeff i ≠ 0 → degreeOf x ((P z).coeff i) + i*a x ≤ b x)
+    (hr : ∀ j ≤ k, ∀ x, b x-j*a x+(K₀-j-j)*w x ≤ r j x)
+    (ha : ∀ j ≤ k, r j 1 < p)
+    (he : ∀ t ∈ Δ, Z₅ t 4 = Z₅ t 3^p) (hy : ∀ t ∈ Δ, Y₂ t = ![Z₅ t 3,Z₅ t 0])
+    (hreg : ∀ t ∈ Δ, aeval (basePoint (Z₅ t)) D ≠ 0)
+    (hvan : ∀ j ≤ k, ∀ z, (∀ i < j, JetVolume7111.Graph.jet D N i (P z) = 0) → ∀ t ∈ Δ,
+      JetVolume7111.Graph.clear D N (K₀-j) (Polynomial.hasseDeriv j (P z)) ∈
+        thick (basePoint (Z₅ t)) (m j))
+    (hi : Set.InjOn Y₂ (Δ:Set K)) (hprice : PointPrice Y₂ Δ μ)
+    (hm : 0 ≤ μ) (hm' : ∀ j ≤ k, 0 < m j)
+    (hu : ∀ j ≤ k, 0 ≤ u j) (hl : ∀ j ≤ k, u j < 1)
+    (hs : ∀ j ≤ k, μ*((1-(s j)^2)*r j 0) ≤ u j*m j)
+    (hcut : ∀ j ≤ k, JetVolume7111.Enhanced (r j 0) ↑(r j 1+p*r j 2) (m j) (s j) (cost (u j)) Δ.card (u j)) :
+    (finrank Ω (LinearMap.range P):ℚ) ≤ ∑ j ∈ Finset.range (k+1),
+      ticket (r j 0) (r j 1+p*r j 2) (s j) := by
+  refine JetVolume7111.Graph.filtered_prefix hD hc P hh hp hend _ ?_
+  intro j hj U _ _ _ G hG hz W hW
+  refine joint_layer (δ:=K₀-j) (p:=p) (m:=m j) (s:=s j) (u:=u j) hD hc G W ?_ hz hW a b w (r j) hd hn ?_
+    (hr j hj) (ha j hj) he hy hreg ?_ hi hprice hm (hm' j hj) (hu j hj) (hl j hj)
+    (hs j hj) (hcut j hj)
+  · intro y
+    obtain ⟨z,he'⟩ := hG y
+    rw [← he',Nat.add_sub_of_le (hj.trans hh)]
+    exact hp z
+  · intro y x i _
+    obtain ⟨z,he'⟩ := hG y
+    rw [← he']
+    exact hb _ _ _
+  · intro y t ht
+    obtain ⟨z,he'⟩ := hG y
+    rw [← he']
+    exact hvan j hj z (by rw [he'];exact hz y) t ht
+
+end Iris71.Geo.Radial
+end
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic
+open Gauss MvPolynomial Koala73.Geometry Atlas71 Atlas71.Multi Atlas71.Physical Module Finset
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+def wideCharge (d w A B a b K₀ k p : ℕ) (s : ℕ → ℚ) :=
+  ∑ j ∈ Finset.range (k+1), let r := dims d w A B a b K₀ j;
+                             ticket (r 0) (r 1+p*r 2) (s j)
+
+theorem Data.slice_prefix {V : Type} [AddCommGroup V] [Module Ω V] [Module.Finite Ω V]
+    {F : R} {H : Flow.Raw} {G : Root F} [Fact (Irreducible (plane F))]
+    {den num L T : V₃} {p i τ t c n k K₀ d w A B a b : ℕ} {μ : ℚ}
+    {m : ℕ → ℕ} {u s : ℕ → ℚ} {Δ : Finset K} {Z₅ : K → Fin 5 → Ω} {Y₂ : K → Fin 2 → Ω}
+    (g : Data F H G a b L T den num)
+    (law : Law F (jetH H) (topH H) (botH H) G)
+    (reg : ∀ z ∈ Δ, Regular F (jetH H) (botH H) (Z₅ z))
+    (tag : ∀ z ∈ Δ, aeval (Z₅ z) (pderiv 3 F) ≠ 0)
+    (ht : t ≤ c) (hc : c ≤ τ) (hm : ∀ j ≤ k, t*i+c*j+τ*(m j-1) < n)
+    (hcap : k ≤ K₀) (hd : K₀ ≤ d) (hw : 2*K₀ ≤ w)
+    (hfact : ∀ j ≤ k, (j.factorial : Ω) ≠ 0)
+    (Q : V →ₗ[Ω] R) (hq : ∀ v, Dims (Q v) d w A B) (hk : ∀ v, degreeOf 2 (Q v) ≤ K₀)
+    (hon : ∀ v, ∃ q, vertical F q = vertical F (Q v) ∧
+      ∀ z ∈ Δ, WOrd (jetWeights τ t c) (Z₅ z) (F^i*q) n)
+    (ha : ∀ j ≤ k, A + a*width d w j (K₀-j) < p)
+    (he : ∀ z ∈ Δ, Z₅ z 4 = Z₅ z 3^p)
+    (hy : ∀ z ∈ Δ, Y₂ z = ![Z₅ z 3,Z₅ z 0])
+    (hi : Set.InjOn Y₂ (Δ:Set K)) (hprice : PointPrice Y₂ Δ μ)
+    (hμ : 0 ≤ μ) (hm' : ∀ j ≤ k, 0 < m j)
+    (hu : ∀ j ≤ k, 0 ≤ u j) (hl : ∀ j ≤ k, u j < 1)
+    (hs : ∀ j ≤ k, μ*((1-(s j)^2)*(dims d w A B a b K₀ j 0)) ≤ u j*m j)
+    (hend : ∀ v, (∀ i < k+1, JetVolume7111.Graph.jet den num i (project L T (min w (d+K₀)) (Q v)) = 0) → project L T (min w (d+K₀)) (Q v) = 0)
+    (hcut : ∀ j ≤ k, let r := dims d w A B a b K₀ j;
+                      JetVolume7111.Enhanced (r 0) ↑(r 1+p*r 2) (m j) (s j) (cost (u j)) Δ.card (u j)) :
+    let P := (project L T (min w (d+K₀))).comp Q
+    (finrank Ω (LinearMap.range P):ℚ) ≤ wideCharge d w A B a b K₀ k p s := by
+  let P := (project L T (min w (d+K₀))).comp Q
+  have hp (v) : (P v).natDegree ≤ K₀ := (project_degree _ _ _ (Q v)).trans (hk v)
+  refine joint_slice_prefix (p:=p) (s:=s) (u:=u) (m:=m) g.live g.cop P hp hcap hend (increment a b)
+    (ceiling d (min w (d+K₀)) A B a b) (divisor a b) (dims d w A B a b K₀)
+    g.den_bound g.num_bound ?_ ?_ ha he hy (fun z hz => g.regular _ (reg z hz)) ?_
+    hi hprice hμ hm' hu hl hs hcut
+  · intro v x l
+    simpa only [P,LinearMap.comp_apply,clearing,Nat.add_zero,Nat.zero_add] using
+      project_bound (j:=0) (δ:=K₀) (hq v) (by simpa using hk v) g.lead_bound g.top_bound x l
+  · intro j hj x
+    have h := size (δ:=K₀-j) ((hj.trans hcap).trans hd) (by omega : 2*j ≤ w) A B a b x
+    rw [clearing,add_assoc d j _,Nat.add_sub_of_le (hj.trans hcap)] at h
+    exact h
+  intro j hj v hjets z hz
+  have hk' : degreeOf 2 (Q v) ≤ 0+K₀ := by simpa using hk v
+  obtain ⟨M,hM⟩ := g.divides (j:=0) (δ:=K₀) (k:=j) (hq v) hk'
+    (by simpa only [P,LinearMap.comp_apply,clearing,Nat.add_zero] using hjets)
+  have hscale := project_eq (j:=0) (δ:=K₀) (hq v) hk' g.lead g.root
+  simp only [clearing,Nat.add_zero] at hscale
+  obtain ⟨q,heq,hwq⟩ := hon v
+  rw [←heq] at hscale hM
+  exact law.scaled_order (reg z hz) (tag z hz) ht hc (hwq z hz) (hm j hj)
+    (le_max_left (degreeOf 2 q) K₀) hM ((hj.trans hcap).trans (le_max_right _ _))
+    (hfact j hj) g.live g.lead ((hp v).trans (Nat.add_sub_of_le (hj.trans hcap)).symm.le)
+    (le_min (by omega) (by omega) : 2*j ≤ min w (d+K₀)) g.graph hscale
+
+
+end Iris71.Geo.Radial.Quintic
+end
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic
+open Gauss MvPolynomial Koala73.Geometry Atlas71 Atlas71.Multi Atlas71.Physical Module Finset
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+structure WideRow (q : Tray) (i τ t c n p M : ℕ) (μ : ℚ) where
+  k : ℕ
+  m : ℕ → ℕ
+  u : ℕ → ℚ
+  s : ℕ → ℚ
+  hd : k ≤ q.depth i
+  hw : 2*k ≤ q.room i
+  hx : ∀ j ≤ k, (j.factorial : Ω) ≠ 0
+  ht : ∀ j ≤ k, t*i+c*j+τ*(m j-1) < n
+  ha : ∀ j ≤ k, q.sizes i (limit q i) j 1 < p
+  hm : ∀ j ≤ k, 0 < m j
+  hu : ∀ j ≤ k, 0 ≤ u j
+  hl : ∀ j ≤ k, u j < 1
+  hs : ∀ j ≤ k, μ*((1-(s j)^2)*(q.sizes i (limit q i) j 0)) ≤ u j*m j
+  cut : ∀ j ≤ k, let r := q.sizes i (limit q i) j;
+    JetVolume7111.Enhanced (r 0) ↑(r 1+p*r 2) (m j) (s j) (cost (u j)) M (u j)
+
+variable {F : R} {H : Flow.Raw} {G : Root F} [Fact (Irreducible (plane F))]
+variable {L T den num : V₃} {d A B i τ t c n p M d₀ w₀ k : ℕ}
+variable {μ : ℚ} {q : Tray} {U : System} {P : Ideal R}
+variable {Δ : Finset K} {Z₅ : K → Fin 5 → Ω} {Y₂ : K → Fin 2 → Ω}
+
+def WideRow.pay (r : WideRow q i τ t c n p M μ) :=
+  wideCharge (q.depth i) (q.room i) (q.left i) (q.right i) q.a q.b (limit q i) r.k p r.s
+
+
+end Iris71.Geo.Radial.Quintic
+end
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic
+open Gauss MvPolynomial Koala73.Geometry Atlas71 Atlas71.Multi Atlas71.Physical Module Finset
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+structure WidePricing (q : Tray) (i τ t c cut p M R₀ : ℕ) (μ : ℚ) (B : ℕ → ℕ → ℚ) : Prop where
+  nonneg : ∀ j ≤ limit q i, ∀ m < R₀, 0 ≤ B j m
+  rows : ∀ n, start i τ t cut ≤ n → ∃ r : WideRow q i τ t c (n+1) p M μ,
+    r.k = min (limit q i) ((n-start i τ t cut)/c) ∧ r.pay ≤ residual q i τ t c cut R₀ n B
+
+
+end Iris71.Geo.Radial.Quintic
+end
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic
+open Gauss MvPolynomial Koala73.Geometry Atlas71 Atlas71.Multi Atlas71.Physical Module Finset
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+def cutWeight (q : Tray) (i j k : ℕ) : ℕ :=
+  if j ≤ k ∧ q.room i - 2*k + 4 ≤ q.depth i - k then
+    min (3*j) (q.depth i - k + 4*(q.room i - 2*k) + 1) * (q.A - q.a*i) * (q.B - q.b*i)
+  else 0
+
+def discount (q : Tray) (i j : ℕ) : ℕ :=
+  ∑ k ∈ range (limit q i+1), cutWeight q i j k
+
+def saving (q : Tray) (I₀ : ℕ) : ℕ :=
+  ∑ i ∈ range I₀, ∑ j ∈ range (limit q 0), discount q i (j+1)
+
+def Pivots (L T den : V₃) : Prop :=
+  ∀ {d w j : ℕ}, w+4 ≤ d →
+    ∃ I : Fin (min (3*j) (d+4*w+1)) → ℕ × ℕ,
+      (∀ i, (I i).2 ≤ w ∧ (I i).1 + (I i).2 ≤ d) ∧
+      ∀ A B : ℕ, ∀ f : Fin (min (3*j) (d+4*w+1)) → Fin A → Fin B → Ω,
+        den^j ∣ ∑ i, ∑ a, ∑ b, C (f i a b) *
+          (MvPolynomial.X 0 ^ (I i).1 * T ^ (I i).2 * MvPolynomial.X 1 ^ a.val * MvPolynomial.X 2 ^ b.val * L ^ (w-(I i).2)) →
+        ∀ i a b, f i a b = 0
+
+variable {q : Tray} {i j k m A B : ℕ} {L T den num : V₃}
+
+def sizeCap (q : Tray) (i : ℕ) := min (q.room i) (q.depth i + limit q i)
+
+def powers (I : Fin m → ℕ × ℕ) (k : ℕ) (z : Fin m) (a : Fin A) (b : Fin B) : Vector5 :=
+  Finsupp.equivFunOnFinite.symm ![(I z).1, (I z).2, k, a.val, b.val]
+
+def block (I : Fin m → ℕ × ℕ) (k A B : ℕ) :
+    (Fin m → Fin A → Fin B → Ω) →ₗ[Ω] R where
+  toFun f := ∑ z, ∑ a, ∑ b, monomial (powers I k z a b) (f z a b)
+  map_add' := by
+    intro f g
+    simp only [Pi.add_apply,map_add,sum_add_distrib]
+  map_smul' := by
+    intro c f
+    simp only [RingHom.id_apply,Pi.smul_apply,smul_sum,smul_monomial]
+
+theorem block_coeff (L T : V₃) (I : Fin m → ℕ × ℕ) (k U : ℕ)
+    (f : Fin m → Fin A → Fin B → Ω) :
+    (project L T U (block I k A B f)).coeff k =
+      ∑ z, ∑ a, ∑ b, C (f z a b) * (MvPolynomial.X 0 ^ (I z).1 * T ^ (I z).2 * MvPolynomial.X 1 ^ a.val *
+        MvPolynomial.X 2 ^ b.val * L ^ (U-2*k-(I z).2)) := by
+  change (project L T U (∑ z, ∑ a, ∑ b, monomial (powers I k z a b) (f z a b))).coeff k = _
+  simp only [map_sum,Polynomial.finsetSum_coeff]
+  refine sum_congr rfl fun z _ => sum_congr rfl fun a _ => sum_congr rfl fun b _ => ?_
+  rw [monomial_project]
+  change (Polynomial.C (C (f z a b) * (MvPolynomial.X 0 ^ (I z).1 * T ^ (I z).2 * MvPolynomial.X 1 ^ a.val *
+        MvPolynomial.X 2 ^ b.val * L ^ (U-((I z).2+2*k)))) * Polynomial.X ^ k).coeff k = _
+  rw [Polynomial.coeff_C_mul_X_pow,if_pos rfl,add_comm (I z).2, ← Nat.sub_sub]
+
+theorem block_mem (I : Fin m → ℕ × ℕ) (k : ℕ)
+    (hI : ∀ z, (I z).2 + 2*k + q.y*i ≤ q.capW ∧ (I z).1 + (I z).2 + k + q.x*i ≤ q.capD)
+    (f : Fin m → Fin (q.A-q.a*i) → Fin (q.B-q.b*i) → Ω) :
+    block I k _ _ f ∈ fringe q i (k+1) := by
+  change (∑ z, ∑ a, ∑ b, monomial (powers I k z a b) (f z a b)) ∈ fringe q i (k+1)
+  apply Submodule.sum_mem
+  intro z _
+  apply Submodule.sum_mem
+  intro a _
+  apply Submodule.sum_mem
+  intro b _
+  constructor
+  · apply mono_bin
+    change (I z).1 + (I z).2 + k + q.x*i + 0 ≤ q.capD ∧
+      (I z).2+2*k+q.y*i+2*0 ≤ q.capW ∧ a.val + q.a*i < q.A ∧ b.val + q.b*i < q.B
+    have := hI z
+    omega
+  apply (mem_restrictSupport_iff Ω).mpr
+  intro e he
+  rw [mem_singleton.mp (support_monomial_subset he)]
+  exact Nat.lt_succ_self k
+
+theorem block_exists (hp : Pivots L T den) (q : Tray) (i j k : ℕ) (hj : 0 < j) (hk : k ≤ limit q i) :
+    ∃ V : System, V ≤ fringe q i (k+1) ∧ cutWeight q i j k ≤ finrank Ω V ∧
+      (∀ v ∈ V, den^j ∣ (project L T (sizeCap q i) v).coeff k → v = 0) := by
+  by_cases h : j ≤ k ∧ q.room i - 2*k + 4 ≤ q.depth i - k
+  · obtain ⟨I,hI,hf⟩ := hp (j:=j) h.2
+    let Φ := block I k (q.A-q.a*i) (q.B-q.b*i)
+    have hsize : sizeCap q i = q.room i := by unfold sizeCap; omega
+    have elim : ∀ f, den^j ∣ (project L T (sizeCap q i) (Φ f)).coeff k → f = 0 := by
+      intro f hdiv
+      rw [hsize,show Φ f = block I k _ _ f from rfl,block_coeff] at hdiv
+      funext z a b
+      exact hf _ _ f hdiv z a b
+    have hinj : Function.Injective Φ := by
+      apply (injective_iff_map_eq_zero Φ).mpr
+      intro f he
+      exact elim f (by rw [he,map_zero,Polynomial.coeff_zero];exact dvd_zero _)
+    refine ⟨LinearMap.range Φ,?_,?_,?_⟩
+    · rintro _ ⟨f,rfl⟩
+      apply block_mem
+      intro z
+      have := hI z
+      unfold limit Tray.depth Tray.room at *
+      omega
+    · rw [cutWeight,if_pos h,LinearMap.finrank_range_of_inj hinj]
+      rw [Module.finrank_pi_fintype,Module.finrank_pi_fintype,Module.finrank_pi]
+      simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_id]
+      exact le_of_eq (by ring)
+    · rintro _ ⟨f,rfl⟩ hd
+      rw [elim f hd,map_zero]
+  refine ⟨⊥,bot_le,by simp [cutWeight,h],?_⟩
+  intro v hv _
+  simpa only [Submodule.mem_bot] using hv
+
+theorem project_below {v : R} (hv : v ∈ fringe q i k) (L T : V₃) (U : ℕ) :
+    (project L T U v).coeff k = 0 := by
+  by_cases h : v = 0
+  · rw [h,map_zero,Polynomial.coeff_zero]
+  exact Polynomial.coeff_eq_zero_of_natDegree_lt
+    ((project_degree ..).trans_lt (low_degree h hv))
+
+theorem fringe_mono (q : Tray) (i : ℕ) (h : j ≤ k) : fringe q i j ≤ fringe q i k := by
+  intro v hv
+  refine ⟨hv.1,(mem_restrictSupport_iff Ω).mpr ?_⟩
+  intro e he
+  exact lt_of_lt_of_le ((mem_restrictSupport_iff Ω).mp hv.2 he) h
+
+
+abbrev divisorLine (den num : V₃) :=
+  Polynomial.C den * Polynomial.X - Polynomial.C num
+
+theorem top_divisible {P : Polynomial V₃} (hn : den ≠ 0)
+    (hp : P.natDegree ≤ k) (hv : divisorLine den num ^ j ∣ P) :
+    den^j ∣ P.coeff k := by
+  rcases lt_or_eq_of_le hp with h|h
+  · rw [Polynomial.coeff_eq_zero_of_natDegree_lt h]
+    exact dvd_zero _
+  rw [← h]
+  change den^j ∣ P.leadingCoeff
+  obtain ⟨Q,rfl⟩ := hv
+  rw [Polynomial.leadingCoeff_mul,Polynomial.leadingCoeff_pow,
+    divisorLine,Polynomial.leadingCoeff_sub_of_degree_lt
+      (Polynomial.degree_C_lt_degree_C_mul_X hn),Polynomial.leadingCoeff_C_mul_X]
+  exact dvd_mul_right _ _
+
+lemma full_space (v : R) (hv : v ∈ bin q i 0) : v ∈ fringe q i (limit q i+1) := by
+  refine ⟨hv,(mem_restrictSupport_iff Ω).mpr ?_⟩
+  intro e he
+  have ha := mem_bin.mp hv e he
+  change e 2 < limit q i + 1
+  unfold limit Tray.depth Tray.room
+  unfold allowed at ha
+  omega
+
+lemma selected_space_partial (hp : Pivots L T den) (hn : den ≠ 0)
+    (num : V₃) (q : Tray) (i j : ℕ) (hj : 0 < j)
+    (N : ℕ) (hN : N ≤ limit q i+1) :
+    ∃ E : System, E ≤ fringe q i (max j N) ∧ fringe q i j ≤ E ∧
+      finrank Ω (fringe q i j) + ∑ k ∈ range N, cutWeight q i j k ≤ finrank Ω E ∧
+      (∀ v ∈ E, divisorLine den num ^ j ∣ project L T (sizeCap q i) v → v ∈ fringe q i j) := by
+  induction N with
+  | zero =>
+    refine ⟨fringe q i j, fringe_mono q i (le_max_left ..), le_rfl, ?_, fun v hv _ => hv⟩
+    simp
+  | succ k ih =>
+    obtain ⟨E,hE,hsmall,hsize,hh⟩ := ih (by omega)
+    rw [sum_range_succ]
+    by_cases h : k < j
+    · refine ⟨E, hE.trans (fringe_mono q i (by omega)), hsmall, ?_, hh⟩
+      simpa [cutWeight,not_le.mpr h] using hsize
+    have hlow : E ≤ fringe q i k := by rwa [max_eq_right (by omega : j ≤ k)] at hE
+    obtain ⟨V,hV,hgain,helim⟩ := block_exists hp q i j k hj (by omega)
+    have hEV : E ⊔ V ≤ fringe q i (k+1) :=
+      sup_le (hlow.trans (fringe_mono q i (Nat.le_succ k))) hV
+    have finE := Submodule.finiteDimensional_of_le hlow
+    have finV := Submodule.finiteDimensional_of_le hV
+    have hd : E ⊓ V = ⊥ := by
+      apply le_bot_iff.mp
+      intro v hv
+      rw [Submodule.mem_bot]
+      exact helim v hv.2 (by rw [project_below (hlow hv.1)];exact dvd_zero _)
+    refine ⟨E ⊔ V,hEV.trans (fringe_mono q i (le_max_right ..)),hsmall.trans le_sup_left,?_,?_⟩
+    · have hr := Submodule.finrank_sup_add_finrank_inf_eq E V
+      rw [hd,finrank_bot,add_zero] at hr
+      omega
+    intro v hv hdiv
+    have hdeg : degreeOf 2 v ≤ k := (fringe_size (hEV hv)).2
+    have ht := top_divisible hn ((project_degree ..).trans hdeg) hdiv
+    obtain ⟨u,hu,w,hw,rfl⟩ := Submodule.mem_sup.mp hv
+    rw [map_add,Polynomial.coeff_add,project_below (hlow hu),zero_add] at ht
+    have hz := helim w hw ht
+    rw [hz,add_zero] at hdiv ⊢
+    exact hh u hu hdiv
+
+lemma selected_space (hp : Pivots L T den) (hn : den ≠ 0)
+    (num : V₃) (q : Tray) (i j : ℕ) (hj : 0 < j) :
+    ∃ E : System, E ≤ bin q i 0 ∧ fringe q i j ≤ E ∧
+      finrank Ω (fringe q i j) + discount q i j ≤ finrank Ω E ∧
+      (∀ v ∈ E, divisorLine den num ^ j ∣ project L T (sizeCap q i) v → v ∈ fringe q i j) := by
+  obtain ⟨E,hE,hsmall,hsize,hh⟩ := selected_space_partial hp hn num q i j hj (limit q i+1) le_rfl
+  exact ⟨E,hE.trans inf_le_left,hsmall,hsize,hh⟩
+
+
+end Iris71.Geo.Radial.Quintic
+end
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic
+open Gauss MvPolynomial Koala73.Geometry Atlas71 Atlas71.Multi Atlas71.Physical Module Finset
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+variable {F : R} {H : Flow.Raw} {G : Root F} [Fact (Irreducible (plane F))]
+variable {P : Ideal R} {L T den num : V₃} {A B d₀ w₀ d : ℕ} {U : System}
+
+def netStrip (q : Tray) (i j : ℕ) : ℚ := strip q i j - discount q i j
+
+theorem Data.project_ann (g : Data F H G (planeA F) (planeB F) L T den num)
+    (law : Law F (jetH H) (topH H) (botH H) G)
+    {q : Tray} {i : ℕ} {v : R} (hv : v ∈ bin q i 0) (hf : F ∣ v) :
+    project L T (sizeCap q i) v = 0 := by
+  have hq := fringe_size (full_space _ hv)
+  have eq := project_eq (j:=0) (δ:=limit q i) hq.1 (by simpa using hq.2) g.lead g.root
+  have hz : vertical F v = 0 := by
+    obtain ⟨u,rfl⟩ := hf
+    have hzero : residue F F = 0 := AdjoinRoot.mk_eq_zero.mpr (dvd_refl _)
+    rw [map_mul,vertical_free _ law.free,hzero,map_zero,zero_mul]
+  rw [hz, Polynomial.zero_comp, mul_zero] at eq
+  simp only [clearing,Nat.add_zero] at eq
+  exact (Polynomial.map_eq_zero_iff (IsFractionRing.injective V₃ Scalar)).mp
+    ((Polynomial.map_eq_zero_iff (AdjoinRoot.of (plane F)).injective).mp eq)
+
+theorem Data.room (g : Data F H G (planeA F) (planeB F) L T den num)
+    (law : Law F (jetH H) (topH H) (botH H) G) (l : PlaneLaw P F d)
+    (hp : Pivots L T den) (A B d₀ w₀ i j : ℕ) (hj : 0 < j) :
+    let q := tray F A B d₀ w₀
+    let V := times (MvPolynomial.X 2 ^ j) (bin q (i+1) j)
+    ∃ E : System, E ≤ bin q i 0 ∧
+      (∀ v ∈ E, divisorLine den num ^ j ∣ project L T (sizeCap q i) v → v ∈ fringe q i j) ∧
+      E ⊓ times F V = ⊥ ∧ E ⊔ times F V ≤ bin q i 0 ∧
+      (finrank Ω (bin q i 0):ℚ) ≤ finrank Ω ↥(E ⊔ times F V) + netStrip q i j := by
+  let q := tray F A B d₀ w₀
+  let V := times (MvPolynomial.X 2 ^ j) (bin q (i+1) j)
+  obtain ⟨E,hE,_,hsize,hh⟩ := selected_space hp g.live num q i j hj
+  have finE := Submodule.finiteDimensional_of_le hE
+  have h₀ : times F V ≤ times (MvPolynomial.X 2 ^ j) (bin q i j) := by
+    rintro _ ⟨_,⟨Q,hQ,rfl⟩,rfl⟩
+    exact ⟨F*Q,(mul_bin l).mpr hQ,mul_left_comm ..⟩
+  have h₁ : E ⊔ times F V ≤ bin q i 0 :=
+    sup_le hE (h₀.trans (le_sup_right.trans_eq (split_jet q i j)))
+  have h₇ : E ⊓ times F V = ⊥ := by
+    apply le_bot_iff.mp
+    intro v hv
+    have hF : F ∣ v := by
+      obtain ⟨w,_,hw⟩ := hv.2
+      exact ⟨w,hw.symm⟩
+    have hlow := hh v hv.1 (by rw [g.project_ann law (hE hv.1) hF];exact dvd_zero _)
+    exact (le_of_eq (cut_disjoint q i j (bin q i j))) (show v ∈ _ from ⟨hlow,h₀ hv.2⟩)
+  refine ⟨E,hE,hh,h₇,h₁,?_⟩
+  have h₅ := Submodule.finrank_sup_add_finrank_inf_eq E (times F V)
+  have h₆ := Submodule.finrank_sup_add_finrank_inf_eq (fringe q i j)
+    (times (MvPolynomial.X 2 ^ j) (bin q i j))
+  have hw : (MvPolynomial.X 2 : R)^j ≠ 0 := pow_ne_zero _ (X_ne_zero _)
+  rw [h₇,finrank_bot,add_zero,rank_times law.prime.ne_zero] at h₅
+  rw [cut_disjoint,finrank_bot,add_zero,split_jet,rank_times hw] at h₆
+  have h₈ : finrank Ω V = finrank Ω (bin q (i+1) j) := rank_times hw _
+  have hdim : finrank Ω (bin q i 0) + finrank Ω (bin q (i+1) j) + discount q i j ≤
+      finrank Ω ↥(E ⊔ times F V) + finrank Ω (bin q i j) := by omega
+  have hr := Nat.cast_le (α:=ℚ) |>.mpr hdim
+  simp only [Nat.cast_add] at hr
+  change (finrank Ω (bin q i 0):ℚ) ≤ finrank Ω ↥(E ⊔ times F V) + netStrip q i j
+  unfold netStrip strip
+  linarith only [hr]
+
+theorem Data.net_nonneg (g : Data F H G (planeA F) (planeB F) L T den num)
+    (law : Law F (jetH H) (topH H) (botH H) G) (l : PlaneLaw P F d)
+    (hp : Pivots L T den) (A B d₀ w₀ i k : ℕ) :
+    0 ≤ netStrip (tray F A B d₀ w₀) i (k+1) := by
+  obtain ⟨E,_,_,_,h₁,hr⟩ := g.room law l hp A B d₀ w₀ i (k+1) (by omega)
+  have hf := Submodule.finiteDimensional_of_le h₁
+  have h₂ := Nat.cast_le (α:=ℚ) |>.mpr (Submodule.finrank_mono h₁)
+  exact nonneg_of_le_add_right (h₂.trans hr)
+
+theorem Data.wide_bound (g : Data F H G (planeA F) (planeB F) L T den num)
+    (law : Law F (jetH H) (topH H) (botH H) G) (l : PlaneLaw P F d)
+    (hp : Pivots L T den)
+    (hu : U ≤ bin (tray F A B d₀ w₀) 0 0) (i k : ℕ) (M : ℚ)
+    (hcost : ∀ (S : System) [Module.Finite Ω S], S ≤ successive U F i →
+      ∀ Q : S →ₗ[Ω] R, (∀ v, Q v ∈ fringe (tray F A B d₀ w₀) i (limit (tray F A B d₀ w₀) i+1)) →
+      (∀ v : S, vertical F (v:R) = vertical F (Q v)) →
+      (∀ v : S, (∀ j < k+1, JetVolume7111.Graph.jet den num j
+          (project L T (sizeCap (tray F A B d₀ w₀) i) (Q v)) = 0) →
+        project L T (sizeCap (tray F A B d₀ w₀) i) (Q v) = 0) →
+      (finrank Ω S:ℚ) ≤ finrank Ω (successive U F (i+1)) + M) :
+    (finrank Ω (successive U F i):ℚ) - finrank Ω (successive U F (i+1)) ≤
+      netStrip (tray F A B d₀ w₀) i (k+1) + M := by
+  let q := tray F A B d₀ w₀
+  let V := times (MvPolynomial.X 2 ^ (k+1)) (bin q (i+1) (k+1))
+  obtain ⟨E,hE,hred,hd,hsub,hr⟩ := g.room law l hp A B d₀ w₀ i (k+1) (by omega)
+  let S := (E ⊔ times F V) ⊓ successive U F i
+  have hi := success_le l hu i
+  have hu₀ := Submodule.finiteDimensional_of_le hi
+  have hu₁ := Submodule.finiteDimensional_of_le (success_le l hu (i+1))
+  have finE := Submodule.finiteDimensional_of_le hE
+  have h₁ : (E ⊔ times F V) ⊔ successive U F i ≤ bin q i 0 := sup_le hsub hi
+  have h₂ := Submodule.finrank_mono h₁
+  have h₄ := Submodule.finrank_sup_add_finrank_inf_eq (E ⊔ times F V) (successive U F i)
+  obtain ⟨Q,hQ⟩ := take_left _ _ S hd inf_le_left
+  have h₃ := hcost S inf_le_right Q (fun v => full_space _ (hE (hQ v).1))
+    (fun v => vertical_sub law (hQ v).2) (by
+      intro v hz
+      have hdiv := JetVolume7111.Graph.factor (P:=project L T (sizeCap q i) (Q v))
+        (j:=k+1) g.live g.cop hz
+      have hsmall := hred _ (hQ v).1 hdiv
+      exact JetVolume7111.Graph.finish_partial_jet
+        ((project_degree ..).trans (fringe_size hsmall).2) hz)
+  have hdim : finrank Ω ↥(E ⊔ times F V) + finrank Ω (successive U F i) ≤
+      finrank Ω (bin q i 0) + finrank Ω S := by
+    dsimp only [S]
+    omega
+  have hc := Nat.cast_le (α:=ℚ) |>.mpr hdim
+  simp only [Nat.cast_add] at hc
+  change (finrank Ω (bin q i 0):ℚ) ≤ finrank Ω ↥(E ⊔ times F V) + netStrip q i (k+1) at hr
+  change (finrank Ω (successive U F i):ℚ) - finrank Ω (successive U F (i+1)) ≤
+      netStrip q i (k+1) + M
+  linarith only [hr,hc,h₃]
+
+
+end Iris71.Geo.Radial.Quintic
+end
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic
+open Gauss MvPolynomial Koala73.Geometry Atlas71 Atlas71.Multi Atlas71.Physical Module Finset
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+variable {F : R} {H : Flow.Raw} {G : Root F} [Fact (Irreducible (plane F))]
+variable {L T den num : V₃} {d A B i τ t c n p M d₀ w₀ k : ℕ}
+variable {μ : ℚ} {q : Tray} {U : System} {P : Ideal R}
+variable {Δ : Finset K} {Z₅ : K → Fin 5 → Ω} {Y₂ : K → Fin 2 → Ω}
+
+theorem Data.wide_step (g : Data F H G (planeA F) (planeB F) L T den num)
+    (law : Law F (jetH H) (topH H) (botH H) G) (l : PlaneLaw P F d)
+    (hp : Pivots L T den) (reg : ∀ z ∈ Δ, Regular F (jetH H) (botH H) (Z₅ z))
+    (tag : ∀ z ∈ Δ, aeval (Z₅ z) (pderiv 3 F) ≠ 0)
+    (ht : t ≤ c) (hc : c ≤ τ) (he : ∀ z ∈ Δ, Z₅ z 4 = Z₅ z 3^p)
+    (hy : ∀ z ∈ Δ, Y₂ z = ![Z₅ z 3,Z₅ z 0]) (hi : Set.InjOn Y₂ (Δ:Set K))
+    (hprice : PointPrice Y₂ Δ μ) (hμ : 0 ≤ μ)
+    (hU : U ≤ bin (tray F A B d₀ w₀) 0 0)
+    (hon : ∀ v ∈ U, ∀ z ∈ Δ, WOrd (jetWeights τ t c) (Z₅ z) v n)
+    (r : WideRow (tray F A B d₀ w₀) i τ t c n p Δ.card μ) :
+    (finrank Ω (successive U F i):ℚ) - finrank Ω (successive U F (i+1)) ≤
+      netStrip (tray F A B d₀ w₀) i (r.k+1) + r.pay := by
+  have hfin := Submodule.finiteDimensional_of_le (success_le l hU (i+1))
+  refine g.wide_bound law l hp hU i r.k r.pay ?_
+  intro S inst hs Q hq hv hdone
+  have hd := fun v => (fringe_size (hq v)).1
+  have hk := fun v => (fringe_size (hq v)).2
+  let q := tray F A B d₀ w₀
+  have hlim : r.k ≤ limit q i := le_min r.hd (by have := r.hw; change 2*r.k ≤ q.room i at this;omega)
+  have hcap : 2*limit q i ≤ q.room i := by unfold limit; omega
+  have hproj := g.slice_prefix law reg tag ht hc r.ht hlim (min_le_left ..) hcap r.hx Q hd hk
+    (fun v => ⟨(v:R),hv v,hon _ (hs v.property)⟩) r.ha he hy hi hprice hμ r.hm r.hu r.hl r.hs hdone r.cut
+  have hker := Nat.cast_le (α:=ℚ) |>.mpr (g.kernel_bound law S hs Q hd hk hv)
+  rw [Nat.cast_add] at hker
+  exact hker.trans (add_le_add (le_refl _) hproj)
+
+
+end Iris71.Geo.Radial.Quintic
+end
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic
+open Gauss MvPolynomial Koala73.Geometry Atlas71 Atlas71.Multi Atlas71.Physical Module Finset
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+def netUpfront (q : Tray) (i a c n : ℕ) :=
+  pulse 0 a n 0 (strip q i 0) + course a c (limit q i) n (fun j => netStrip q i (j+1))
+
+lemma net_early {q : Tray} {i a c n : ℕ} (hpos : ∀ j, 0 ≤ netStrip q i (j+1)) (h : n < a) :
+    strip q i 0 ≤ netUpfront q i a c n := by
+  unfold netUpfront
+  have h₁ := course_nn (N:=limit q i) (x:=fun j => netStrip q i (j+1))
+    (fun j _ => hpos j) a c n
+  exact le_add_of_le_of_nonneg (by simp [pulse,h]) h₁
+
+lemma net_late {q : Tray} {i a c n : ℕ} (hpos : ∀ j, 0 ≤ netStrip q i (j+1)) (hc : 0 < c) (h : a ≤ n) :
+    netStrip q i (min (limit q i) ((n-a)/c)+1) ≤ netUpfront q i a c n := by
+  unfold netUpfront
+  refine le_add_of_nonneg_of_le (pulse_nn (strip_nn ..) ..) ?_
+  by_cases h₀ : limit q i ≤ (n-a)/c
+  · rw [min_eq_left h₀,netStrip,strip_end q i _ le_rfl]
+    refine le_trans (sub_le_self _ (Nat.cast_nonneg _)) ?_
+    exact course_nn (fun j _ => hpos j) _ _ _
+  rw [min_eq_right (le_of_not_ge h₀)]
+  refine course_le (fun j _ => hpos j) (lt_of_not_ge h₀) ?_ ?_
+  · have := Nat.mul_div_le (n-a) c
+    omega
+  have ha := Nat.mod_add_div (n-a) c
+  have hb := Nat.mod_lt (n-a) hc
+  rw [Nat.mul_succ]
+  omega
+
+
+end Iris71.Geo.Radial.Quintic
+end
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic
+open Gauss MvPolynomial Koala73.Geometry Atlas71 Atlas71.Multi Atlas71.Physical Module Finset
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+variable {F : R} {H : Flow.Raw} {G : Root F} [Fact (Irreducible (plane F))]
+variable {L T den num : V₃} {d A B i τ t c n p M d₀ w₀ k cut R₀ I₀ : ℕ}
+variable {μ : ℚ} {q : Tray} {U : System} {P : Ideal R}
+variable {Δ : Finset K} {Z₅ : K → Fin 5 → Ω} {Y₂ : K → Fin 2 → Ω}
+
+def netAmount (q : Tray) (i τ t c cut R₀ n : ℕ) (B : ℕ → ℕ → ℚ) :=
+  netUpfront q i (start i τ t cut) c n + residual q i τ t c cut R₀ n B
+
+theorem Data.wide_level (g : Data F H G (planeA F) (planeB F) L T den num)
+    (law : Law F (jetH H) (topH H) (botH H) G) (l : PlaneLaw P F d)
+    (hp : Pivots L T den) (reg : ∀ z ∈ Δ, Regular F (jetH H) (botH H) (Z₅ z))
+    (tag : ∀ z ∈ Δ, aeval (Z₅ z) (pderiv 3 F) ≠ 0)
+    (hc₀ : 0 < c) (ht : t ≤ c) (hc : c ≤ τ) (he : ∀ z ∈ Δ, Z₅ z 4 = Z₅ z 3^p)
+    (hy : ∀ z ∈ Δ, Y₂ z = ![Z₅ z 3,Z₅ z 0]) (hi : Set.InjOn Y₂ (Δ:Set K))
+    (hprice : PointPrice Y₂ Δ μ) (hμ : 0 ≤ μ)
+    (hU : U ≤ bin (tray F A B d₀ w₀) 0 0)
+    (hon : ∀ v ∈ U, ∀ z ∈ Δ, WOrd (jetWeights τ t c) (Z₅ z) v (n+1))
+    (hend : bin (tray F A B d₀ w₀) I₀ 0 = ⊥)
+    (b : ℕ → ℕ → ℕ → ℚ)
+    (hpay : ∀ i < I₀, WidePricing (tray F A B d₀ w₀) i τ t c cut p Δ.card R₀ μ (b i)) :
+    (finrank Ω U:ℚ) ≤ ∑ i ∈ range I₀, netAmount (tray F A B d₀ w₀) i τ t c cut R₀ n (b i) := by
+  have hs := le_bot_iff.mp ((success_le l hU I₀).trans_eq hend)
+  let rank := fun i => (finrank Ω (successive U F i):ℚ)
+  have ht₀ : (finrank Ω U:ℚ) = ∑ i ∈ range I₀, (rank i - rank (i+1)) := by
+    rw [sum_range_sub']
+    unfold rank
+    rw [success_zero,hs,finrank_bot,Nat.cast_zero,sub_zero]
+  rw [ht₀]
+  apply sum_le_sum
+  intro i hi'
+  have pr := hpay i (mem_range.mp hi')
+  unfold netAmount
+  by_cases h : n < start i τ t cut
+  · refine (empty_step law l hU i).trans (le_add_of_le_of_nonneg (net_early (g.net_nonneg law l hp A B d₀ w₀ i) h) ?_)
+    exact sum_nonneg fun j hj =>
+      course_nn (pr.nonneg j (Nat.le_of_lt_succ (mem_range.mp hj))) _ _ _
+  obtain ⟨r,hk',hr⟩ := pr.rows n (le_of_not_gt h)
+  refine (g.wide_step law l hp reg tag ht hc he hy hi hprice hμ hU hon r).trans (add_le_add ?_ hr)
+  rw [hk']
+  exact net_late (g.net_nonneg law l hp A B d₀ w₀ i) hc₀ (le_of_not_gt h)
+
+
+end Iris71.Geo.Radial.Quintic
+end
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic
+open Gauss MvPolynomial Koala73.Geometry Atlas71 Atlas71.Multi Atlas71.Physical Module Finset
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+lemma net_amount_sum {q : Tray} {i τ t c cut p M R₀ : ℕ} {μ : ℚ} {b : ℕ → ℕ → ℚ}
+    (hpos : ∀ j, 0 ≤ netStrip q i (j+1))
+    (pr : WidePricing q i τ t c cut p M R₀ μ b) (H₀ : ℕ) :
+    (∑ n ∈ range H₀, netAmount q i τ t c cut R₀ n b) ≤
+      (start i τ t cut:ℚ) * strip q i 0 +
+      c * (∑ j ∈ range (limit q 0), netStrip q i (j+1)) + τ * volume q i R₀ b := by
+  have hlim : limit q i ≤ limit q 0 := by unfold limit Tray.depth Tray.room; omega
+  unfold netAmount netUpfront residual volume
+  rw [sum_add_distrib,sum_add_distrib]
+  refine add_le_add (add_le_add (pulse_sum (strip_nn ..) ..) ?_) ?_
+  · refine (course_sum (x:=fun j => netStrip q i (j+1)) (N:=limit q i)
+      (fun j _ => hpos j) _ _ _).trans ?_
+    exact mul_le_mul_of_nonneg_left (sum_le_sum_of_subset_of_nonneg
+      (range_mono hlim) (fun j _ _ => hpos j)) (Nat.cast_nonneg _)
+  rw [sum_comm,mul_sum]
+  exact sum_le_sum fun j hj =>
+    course_sum (pr.nonneg j (Nat.le_of_lt_succ (mem_range.mp hj))) _ _ _
+
+
+end Iris71.Geo.Radial.Quintic
+end
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic
+open Gauss MvPolynomial Koala73.Geometry Atlas71 Atlas71.Multi Atlas71.Physical Module Finset
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+lemma net_charges_sum {q : Tray} {τ t c cut p M I₀ R₀ : ℕ} {μ : ℚ} {b : ℕ → ℕ → ℕ → ℚ}
+    (hpos : ∀ i j, 0 ≤ netStrip q i (j+1))
+    (pr : ∀ i < I₀, WidePricing q i τ t c cut p M R₀ μ (b i)) (H₀ : ℕ) :
+    (∑ n ∈ range H₀, ∑ i ∈ range I₀, netAmount q i τ t c cut R₀ n (b i)) ≤
+      bill q τ t c cut I₀ R₀ b - (c:ℚ) * saving q I₀ := by
+  rw [sum_comm]
+  refine (sum_le_sum (fun i hi => net_amount_sum (hpos i) (pr i (mem_range.mp hi)) H₀)).trans ?_
+  unfold bill start saving
+  simp only [netStrip,Nat.cast_add,Nat.cast_mul,Nat.cast_sum,add_mul,sum_sub_distrib,
+    sum_add_distrib,mul_assoc,←mul_sum]
+  rw [mul_sub, ← add_sub_assoc, sub_add_eq_add_sub]
+  apply sub_le_sub_right
+  refine add_le_add (add_le_add (add_le_add ?_ ?_) ?_) le_rfl
+  · exact mul_le_mul_of_nonneg_left (weighted_tail ..) (Nat.cast_nonneg _)
+  · exact mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left (tail_sum ..) (Nat.cast_nonneg _)) (Nat.cast_nonneg _)
+  rw [sum_comm]
+  exact mul_le_mul_of_nonneg_left (sum_le_sum fun _ _ => tail_sum ..) (Nat.cast_nonneg _)
+
+theorem total_pivots {F : R} {H : Flow.Raw} {G : Root F} [Fact (Irreducible (plane F))]
+    {d A B τ t c p d₀ w₀ cut R₀ I₀ : ℕ} {μ : ℚ} {P : Ideal R}
+    {Δ : Finset K} {Z₅ : K → Fin 5 → Ω} {Y₂ : K → Fin 2 → Ω}
+    (law : Law F (jetH H) (topH H) (botH H) G) (l : PlaneLaw P F d) {L T den num : V₃}
+    (g : Data F H G (planeA F) (planeB F) L T den num) (hp : Pivots L T den)
+    
+    (reg : ∀ z ∈ Δ, Regular F (jetH H) (botH H) (Z₅ z))
+    (tag : ∀ z ∈ Δ, aeval (Z₅ z) (pderiv 3 F) ≠ 0)
+    (hc₀ : 0 < c) (ht : t ≤ c) (hc : c ≤ τ) (he : ∀ z ∈ Δ, Z₅ z 4 = Z₅ z 3^p)
+    (hY : ∀ z ∈ Δ, Y₂ z = ![Z₅ z 3,Z₅ z 0]) (hi : Set.InjOn Y₂ (Δ:Set K))
+    (hprice : PointPrice Y₂ Δ μ) (hμ : 0 ≤ μ)
+    (U : ℕ → System) (hU : ∀ n, U n ≤ bin (tray F A B d₀ w₀) 0 0)
+    (hon : ∀ n, ∀ v ∈ U n, ∀ z ∈ Δ, WOrd (jetWeights τ t c) (Z₅ z) v (n+1))
+    (hend : bin (tray F A B d₀ w₀) I₀ 0 = ⊥)
+    (b : ℕ → ℕ → ℕ → ℚ)
+    (hpay : ∀ i < I₀, WidePricing (tray F A B d₀ w₀) i τ t c cut p Δ.card R₀ μ (b i)) (H₀ : ℕ) :
+    (∑ n ∈ range H₀, (finrank Ω (U n):ℚ)) ≤ bill (tray F A B d₀ w₀) τ t c cut I₀ R₀ b - (c:ℚ) * saving (tray F A B d₀ w₀) I₀ := by
+  refine le_trans (sum_le_sum ?_) (net_charges_sum (g.net_nonneg law l hp A B d₀ w₀) hpay H₀)
+  intro n _
+  exact g.wide_level law l hp reg tag hc₀ ht hc he hY hi hprice hμ (hU n) (hon n) hend b hpay
+
+end Iris71.Geo.Radial.Quintic
+end
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic
+open Gauss MvPolynomial Koala73.Geometry Atlas71 Atlas71.Multi Atlas71.Physical Module Finset
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open scoped Classical Pointwise
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+theorem total_orthogonal {F : R} {H : Flow.Raw} {G : Root F} [Fact (Irreducible (plane F))]
+    {d A B τ t c p d₀ w₀ cut R₀ I₀ : ℕ} {μ : ℚ} {P : Ideal R}
+    {Δ : Finset K} {Z₅ : K → Fin 5 → Ω} {Y₂ : K → Fin 2 → Ω}
+    (law : Law F (jetH H) (topH H) (botH H) G) (l : PlaneLaw P F d) {L T den num : V₃}
+    (g : Data F H G (planeA F) (planeB F) L T den num) (hx : planeX F = 5) (hy : planeY F = 1) (hden : 3 ≤ degreeOf 0 den)
+    
+    (reg : ∀ z ∈ Δ, Regular F (jetH H) (botH H) (Z₅ z))
+    (tag : ∀ z ∈ Δ, aeval (Z₅ z) (pderiv 3 F) ≠ 0)
+    (hc₀ : 0 < c) (ht : t ≤ c) (hc : c ≤ τ) (he : ∀ z ∈ Δ, Z₅ z 4 = Z₅ z 3^p)
+    (hY : ∀ z ∈ Δ, Y₂ z = ![Z₅ z 3,Z₅ z 0]) (hi : Set.InjOn Y₂ (Δ:Set K))
+    (hprice : PointPrice Y₂ Δ μ) (hμ : 0 ≤ μ)
+    (U : ℕ → System) (hU : ∀ n, U n ≤ bin (tray F A B d₀ w₀) 0 0)
+    (hon : ∀ n, ∀ v ∈ U n, ∀ z ∈ Δ, WOrd (jetWeights τ t c) (Z₅ z) v (n+1))
+    (hend : bin (tray F A B d₀ w₀) I₀ 0 = ⊥)
+    (b : ℕ → ℕ → ℕ → ℚ)
+    (hpay : ∀ i < I₀, WidePricing (tray F A B d₀ w₀) i τ t c cut p Δ.card R₀ μ (b i)) (H₀ : ℕ) :
+    (∑ n ∈ range H₀, (finrank Ω (U n):ℚ)) ≤ bill (tray F A B d₀ w₀) τ t c cut I₀ R₀ b - (c:ℚ) * saving (tray F A B d₀ w₀) I₀ := by
+  obtain ⟨htop,hcop,hfull⟩ := g.free_core l hx hy
+  have hp : Pivots L T den := by
+    intro d w j hd
+    exact Koala29.Vertical.lift_independent (d:=d) (w:=w) (j:=j) (den:=den) g.lead htop hcop
+      (g.lead_bound 0) (g.top_bound 0) hfull hd hden
+  exact total_pivots law l g hp reg tag hc₀ ht hc he hY hi hprice hμ U hU hon hend b hpay H₀
+
+end Iris71.Geo.Radial.Quintic
+end
+
 end
 
 section
@@ -5333,9 +6653,10 @@ open K1_14_1 (PoleData CRTLift nodeL MarkResidues)
 
 def HasMixedLift (g : Decoders) (w : K) (t : Finset K) (h τ C : ℕ) : Prop :=
   6 ≤ C ∧ C ≤ τ ∧
-    ∃ D : PoleData h, Nonempty (CRTLift D) ∧ (∀ j i, (D.block j).eval (nodeL i) ≠ 0) ∧
+    ∃ nh ≤ h, h ≤ 2*nh ∧ 6 ≤ 2*nh ∧ (∀ z ∈ t, (g z).natDegree ≤ 131071+(2*nh-h)) ∧
+    ∃ D : PoleData nh, Nonempty (CRTLift D) ∧ (∀ j i, (D.block j).eval (nodeL i) ≠ 0) ∧
       (∀ z ∈ t, MarkResidues D (z-w) (g z)) ∧
-      ∃ b, 178324+2*b+2 ≤ 131071+h+τ ∧ ∀ i, SplitAt (D.block i) C b
+      ∃ b, 178315+2*b+2 ≤ 131071+(2*nh-h)+τ ∧ ∀ i, SplitAt (D.block i) C b
 
 end Atlas71.Lift
 end
@@ -5364,56 +6685,83 @@ variable {a h τ C : ℕ} {w : K} {U : Submodule L Source2}
 variable {A₀ B₀ : ℕ}
 structure Donor (D₀ W₀ H₀ A₀ B₀ : ℕ) (g : Decoders) (w : K) (t : Finset K) (h τ C₀ C₁ : ℕ)
     (amount : ℤ) (U : Submodule L Source2) : Prop where
-  lo : 7 ≤ C₀
+  lo : 6 ≤ C₀
   le : C₀ ≤ C₁
   cap : C₁ ≤ τ
-  hi : H₀ ≤ 7*K1.p
+  hi : H₀ ≤ 6*K1.p
   rank : amount ≤ 36 * (finrank L (layer D₀ W₀ H₀ A₀ B₀ U h 0) : ℤ)
   contact : ∀ i < H₀, ∀ P ∈ layer D₀ W₀ H₀ A₀ B₀ U h i, ∀ z ∈ t,
     ∀ a b m : ℕ, τ*m+C₀*a+C₁*b ≤ i →
       OrderAt (specialize (mixed a b P) (z-w)) (liftPoly (g z)) (m+1)
 
 open Atlas71.Crop Atlas71.Crop.Diag Koala7000.Plucker
-def altitude (S D w h : ℕ) := S*178324+2*h*(D+w)
+def altitude (S D w h : ℕ) := S*178315+2*h*(D+w)
 /-- The bound is scaled by 36 to avoid taking a floor on the diagonal refund. -/
 def income (S D w P A B h : ℕ) : ℤ :=
-  36 * (balance h S 178324 (131071+h) D w w (w/2) 0 0 A B -
+  36 * (balance h S 178315 (131071+h) D w w (w/2) 0 0 A B -
         ((B:ℤ)+1)*h*((A:ℤ)+1+D)*(thinLoss D w:ℤ)) +
-      ((A:ℤ)+1)*(B+1)*rebate S D w P (131071+h-2*h) (S*178324) 0
+      ((A:ℤ)+1)*(B+1)*rebate S D w P (131071+h-2*h) (S*178315) 0
 
 structure Fits (S D w P h : ℕ) : Prop where
-  low : 7 ≤ 2*h
-  high : altitude S D w h ≤ 7*K1.p
+  low : 6 ≤ 2*h
+  high : altitude S D w h ≤ 6*K1.p
   width : 2*P ≤ w
   diameter : w + 2*P ≤ D
   size : 2*S + 8*P ≤ w + 2*D
-  start : D*(131071+h-2*h) ≤ S*178324+w
+  start : D*(131071+h-2*h) ≤ S*178315+w
   stop : 2*h ≤ 131071+h
 
+/-- Lowering the pole degree by one and the degree bound by two preserves
+    the main rank term. Only the nonnegative Plücker loss decreases. -/
+theorem balance_trim {h nh : ℕ} (hd : nh ≤ h) (hh : h ≤ 2*nh)
+    (S T D w A B : ℕ) :
+    balance h S T (131071+h) D w w (w/2) 0 0 A B ≤
+    balance nh S T (131071+(2*nh-h)) D w w (w/2) 0 0 A B := by
+  unfold balance
+  rw [Koala7054.Columns.units]
+  push_cast [Nat.cast_sub hh]
+  have H := mul_le_mul_of_nonneg_right (Int.ofNat_le.mpr hd)
+    (show 0 ≤ ((A:ℤ)+B+2)*pluckerG D w w (w/2) (D+w) 0 by positivity)
+  linarith only [H]
+
+theorem altitude_le {h nh : ℕ} (S D w : ℕ) (hd : nh ≤ h) :
+    altitude S D w nh ≤ altitude S D w h := by
+  unfold altitude
+  gcongr
+
 theorem obtain_mixed (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
-    (agree : ∀ z ∈ t, 178324 ≤ (marks r (g z)).card)
-    (he : a+h = B.natDegree) (hlift : HasMixedLift g w t h τ C)
+    (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h) (hlift : HasMixedLift g w t h τ C)
     {S D W P : ℕ} (fit : Fits S D W P h) (hsplitC : 2*h ≤ C) :
-    ∃ U, Donor D W (altitude S D W h) A₀ B₀ g w t h τ (2*h) C (income S D W P A₀ B₀ h) U := by
-  obtain ⟨_,hcap,Dpole,⟨Crt⟩,hnode,hres,q,hsize,hsplit⟩ := hlift
+    ∃ nh U, Donor D W (altitude S D W nh) A₀ B₀ g w t (2*nh-h) τ (2*h) C (income S D W P A₀ B₀ h) U := by
+  obtain ⟨_,hcap,nh,hd,hh,hlower,hdegAll,Dpole,⟨Crt⟩,hnode,hres,q,hsize,hsplit⟩ := hlift
+  have hshift : 131071+(2*nh-h)-2*nh = 131071+h-2*h := by omega
   obtain ⟨m₀⟩ := (hsplit 0).motion
   obtain ⟨m₁⟩ := (hsplit 1).motion
   let word : I → L := fun i => algebraMap K L (r i)
   have low := fit.low
-  have hi := fit.high
-  refine ⟨thinImpose Crt word S D W (altitude S D W h) 0,low,hsplitC,hcap,hi,?_,?_⟩
+  have hi := (altitude_le S D W hd).trans fit.high
+  refine ⟨nh,thinImpose Crt word S D W (altitude S D W nh) 0,low,hsplitC,hcap,hi,?_,?_⟩
   · have hk := fit.stop
-    have hp : h < K1.p := by change h < 2130706433; omega
-    have hr := mixed_rank_up (by omega : 0 < h) hp Dpole Crt word S 178324 (131071+h)
-      D W (altitude S D W h) 0 A₀ B₀ P fit.width fit.diameter fit.size fit.start fit.stop
-    have hearn := thinBalance_bound h S 178324 (131071+h) D W W (W/2) (altitude S D W h) A₀ B₀
+    have hp : nh < K1.p := by change nh < 2130706433; omega
+    have hr := mixed_rank_up (by omega : 0 < nh) hp Dpole Crt word S 178315 (131071+(2*nh-h))
+      D W (altitude S D W nh) 0 A₀ B₀ P fit.width fit.diameter fit.size
+        (by rw [hshift]; exact fit.start) (by omega)
+    have hearn := thinBalance_bound nh S 178315 (131071+(2*nh-h)) D W W (W/2)
+      (altitude S D W nh) A₀ B₀
+    have hbalance := balance_trim hd hh S 178315 D W A₀ B₀
+    have hcost : ((B₀:ℤ)+1)*nh*((A₀:ℤ)+1+D)*(thinLoss D W:ℤ) ≤
+        ((B₀:ℤ)+1)*h*((A₀:ℤ)+1+D)*(thinLoss D W:ℤ) := by
+      gcongr
+    rw [hshift] at hr
     refine le_trans ?_ hr
-    exact add_le_add (mul_le_mul_of_nonneg_left hearn (by decide : (0:ℤ) ≤ 36)) le_rfl
+    unfold income
+    exact add_le_add (mul_le_mul_of_nonneg_left ((sub_le_sub hbalance hcost).trans hearn)
+      (by decide : (0:ℤ) ≤ 36)) le_rfl
   intro i ih P hP z hz u v m hm
-  have hdeg : (liftPoly (g z)).natDegree ≤ 131071+h := by
+  have hdeg : (liftPoly (g z)).natDegree ≤ 131071+(2*nh-h) := by
     rw [liftPoly,Polynomial.natDegree_map]
-    have hh := c.degree z hz
-    omega
+    exact hdegAll z hz
   have hit : ∀ j ∈ marks r (g z), (liftPoly (g z)).eval (nodeL j) = word j := by
     intro j hj
     have hj' := (Finset.mem_filter.mp hj).2
@@ -5421,8 +6769,10 @@ theorem obtain_mixed (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
     rw [Polynomial.eval_map_apply,hj']
   obtain ⟨ha,⟨hp,h₀⟩,h₁⟩ := hP
   exact order_mixed_motion m₀ m₁ ha (by omega) (by omega) hp hdeg (marks r (g z)) (agree z hz)
-    hit (hres z hz) hnode h₀ h₁ hsize ih.le low hsplitC hcap (ih.trans_le hi)
-    (Nat.sub_add_cancel ih.le).le hm
+    hit (hres z hz) hnode h₀ h₁ hsize ih.le hlower (by omega) hcap (ih.trans_le hi)
+    (Nat.sub_add_cancel ih.le).le
+    ((Nat.add_le_add_right (Nat.add_le_add_left
+      (Nat.mul_le_mul_right u (Nat.mul_le_mul_left 2 hd)) _) _).trans hm)
 
 
 end Atlas71.Physical.Mixed
@@ -5471,9 +6821,9 @@ theorem Donor.tag_support (s : Donor D₀ W₀ H₀ A B g w t h τ C₀ C₁ R U
     (hp : P ∈ layer D₀ W₀ H₀ A B U h i) (hz : z ∈ t) (ht : tailSize d = m)
     (hm : τ*headSize d + C₀*(d 3+a) + C₁*(d 4+b) ≤ i)
     (hd : d ∈ (around (physicalPoint g w z) (entry (mixed a b P))).support) : False := by
-  have hx : i < 7*p7000 := hi.trans_le s.hi
-  have hh : 7 ≤ C₀ := s.lo
-  have hh' : 7 ≤ C₁ := hh.trans s.le
+  have hx : i < 6*p7000 := hi.trans_le s.hi
+  have hh : 6 ≤ C₀ := s.lo
+  have hh' : 6 ≤ C₁ := hh.trans s.le
   induction m generalizing a b d with
   | zero =>
     have hm' : headSize d < p7000 := by
@@ -5604,6 +6954,13 @@ theorem Donor.sum_rank (s : Donor D₀ W₀ H₀ (A-1) (B-1) g w t h τ C₀ C�
   have hz := hx.trans (mul_le_mul_of_nonneg_left (Int.ofNat_le.mpr hy) (by decide))
   exact_mod_cast hz
 
+theorem Donor.sum_rank_upper (s : Donor D₀ W₀ H₀ (A-1) (B-1) g w t h τ C₀ C₁ R₀ U)
+    {H₁ : ℕ} (hu : H₀ ≤ H₁) :
+    (R₀:ℚ) ≤ 36 * ∑ n ∈ range H₁, (finrank Ω (bundle g w t A B D₀ W₀ τ C₀ C₁ n):ℚ) := by
+  refine s.sum_rank.trans (mul_le_mul_of_nonneg_left ?_ (by norm_num))
+  exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hu)
+    (fun _ _ _ => Nat.cast_nonneg _)
+
 set_option maxHeartbeats 250000 in
 private lemma coordinate_bound {F : R} {e : Vector5} (ha : 0 < A) (hb : 0 < B)
     (hc : e ∈ box slots D₀ W₀ ![A-1,B-1]) :
@@ -5648,8 +7005,8 @@ theorem count (l : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (ch : Chord r g Γ B₀ V f a s) (agree : ∀ z ∈ Γ, 178324 ≤ (marks r (g z)).card)
-    (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s Γ h τ c)
+    (ch : Chord r g Γ B₀ V f a s) (agree : ∀ z ∈ Γ, 178315 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h) (hlift : HasMixedLift g s Γ h τ c)
     (fit : Mixed.Fits S d₀ w₀ J h) (ht : 2*h ≤ c) (hA : 0 < A) (hB : 0 < B)
     (hi : d₀ < 5*I₀ ∨ w₀ < I₀ ∨ A ≤ planeA F*I₀ ∨ B ≤ planeB F*I₀)
     (b : ℕ → ℕ → ℕ → ℚ)
@@ -5657,11 +7014,11 @@ theorem count (l : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
     (hsurplus : 36 * bill (tray F A B d₀ w₀) τ (2*h) c cut I₀ R₀ b <
       (income S d₀ w₀ J (A-1) (B-1) h:ℚ)) :
     Γ.card < M + 2900*p7000*planeB F := by
-  obtain ⟨U,u⟩ := obtain_mixed (A-1) (B-1) ch agree he hlift fit ht
+  obtain ⟨nh,U,u⟩ := obtain_mixed (A-1) (B-1) ch agree he hlift fit ht
   have hh := fit.low
   refine bound l graph light hx hy ha ha' hb on₀ hprice hμ hr (by omega) ht u.cap
     (bundle g s Γ A B d₀ w₀ τ (2*h) c) (fun _ => bundle_box F hA hB)
-    (fun _ _ hv _ hz => bundle_contact _ hv _ hz) ?_ b hpay (altitude S d₀ w₀ h) ?_
+    (fun _ _ hv _ hz => bundle_contact _ hv _ hz) ?_ b hpay (altitude S d₀ w₀ nh) ?_
   · apply bin_empty
     simpa only [tray,hx,hy,one_mul,mul_zero,add_zero] using hi
   · exact lt_of_mul_lt_mul_left (hsurplus.trans_le u.sum_rank) (by norm_num)
@@ -5811,7 +7168,7 @@ lemma Voucher.apply (a : Voucher μ D E m M v u s z) (hn : m ≤ n) (hd : d ≤ 
         (Nat.cast_pos.mpr a.positive) hn' sharp)
       gcongr
     · refine Or.inr ⟨hsmall,hpos,hy,?_⟩
-      have hf := JetVolume7111.Third.factor_nonneg hx hy
+      have hf : 0 ≤ JetVolume7111.Third.factor s := mul_nonneg hw (by nlinarith [sq_nonneg s])
       rw [mul_assoc (3:ℚ) (m:ℚ) _,mul_left_comm (3:ℚ) (m:ℚ) _] at cut
       rw [mul_assoc (3:ℚ) (n:ℚ) _,mul_left_comm (3:ℚ) (n:ℚ) _]
       refine lt_of_le_of_lt ?_ (continue_cut (by positivity) (by positivity)
@@ -5837,7 +7194,7 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 open scoped Classical
 variable {D T m M p h l q K : ℕ}
 
-def rate (p h : ℕ) : ℚ := ((9882+h:ℚ)*1000)/(129*p)
+def rate (p h : ℕ) : ℚ := ((9961+quoteHeight71 h:ℚ)*1000)/(129*p)
 def units (D T l : ℕ) : ℕ :=
   if l = 0 then 0 else D*T*l*l+(T+1)*1024^2
 
@@ -5850,12 +7207,12 @@ structure Stamp (D T m M p h l q K : ℕ) : Prop where
   distance : q < 10000
   floor : 8900 ≤ K
   ceil : 10000*(4000*10000+4001*(10000-q)) ≤ K*(10000-q)^2
-  small : (9882+h)*1000*D*(1024^2-l^2)*10000 ≤ q*129*p*m*1024^2
+  small : (9961+quoteHeight71 h)*1000*D*(1024^2-l^2)*10000 ≤ q*129*p*m*1024^2
   test : (D*T*(1024-l)*(K*1024+2000*l)+(T+1)*m*1000*1024^2 < M*m*m*1000*1024^2 ∨
     D*T*(1024-l)*(K*1024+1127*l)+(T+1)*m*3000*1024^2 < M*m*m*1000*1024^2) ∨
     (q ≤ 680 ∧ 0 < l ∧
-      D*T*(1024-l)*(8900*1024^4+4300*l^3*1024)+3*((T+1)*m*1000*1024^2)*1024^3 <
-        M*m*m*1000*1024^2*1024^3+D*T*(1024-l)*(5200*l*1024^3+2100*l^2*1024^2+1200*l^4))
+      D*T*(1024-l)*(8900*1024^2+1000*l^2)+3*((T+1)*m*1000*1024^2)*1024 <
+        M*m*m*1000*1024^2*1024+D*T*(1024-l)*(5200*l*1024))
 
 lemma Stamp.cost_le (a : Stamp D T m M p h l q K) :
     cost (q/10000) ≤ (K:ℚ)/1000 := by
@@ -6168,8 +7525,8 @@ theorem count_of_receipt (l : PlaneLaw P F d) (graph : InGraph P F H) (light : T
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (ch : Chord r g Γ B₀ V f a s) (agree : ∀ z ∈ Γ, 178324 ≤ (marks r (g z)).card)
-    (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s Γ h τ c)
+    (ch : Chord r g Γ B₀ V f a s) (agree : ∀ z ∈ Γ, 178315 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h) (hlift : HasMixedLift g s Γ h τ c)
     (fit : Mixed.Fits S d₀ w₀ J h) (ht : 2*h ≤ c)
     (b : ℕ → ℕ → ℕ → ℕ) (hprice' : μ ≤ rate p7000 top)
     (rc : Receipt (tray F A B d₀ w₀) τ (2*h) c S J h cut I₀ R₀ M τ₀ c₀ lo hi top fee b) :
@@ -6184,84 +7541,6 @@ theorem count_of_receipt (l : PlaneLaw P F d) (graph : InGraph P F H) (light : T
     hμ hprice' (b i) (rc.cover i hi')).pricing hc hτ rc.char (2*h)
 end Iris71.Geo.Radial.Quintic
 end
-end
-
-section
-set_option maxHeartbeats 2000000
-set_option maxRecDepth 20000
-namespace Iris71.Geo.Radial.Quintic
-open Finset
-structure Page where
-  D : ℕ
-  W : ℕ
-  B : ℕ
-  lo : ℕ
-  hi : ℕ
-  M : ℕ
-  top : ℕ
-  τ : ℕ
-  c : ℕ
-  cut : ℕ
-  step : ℕ
-  di : ℕ
-  dj : ℕ
-  stop : ℕ
-
-namespace Page
-def reject : ℕ := 1000000000000000000000000000000000000000000
-def divUp (x y : ℕ) := (x+y-1)/y
-def stampTest (a : Page) (D T m l : ℕ) : Bool :=
-  let q := divUp ((9882+a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
-  let y := 10000-q
-  let K := max 8900 (divUp (10000*(4000*10000+4001*y)) (y^2))
-  let target := a.M*m*m*1000*1024^2
-  let cross := D*T*(1024-l)
-  let edge := (T+1)*m*1000*1024^2
-  decide (D < 2130706433) && decide (l ≤ 1024) && decide (q < 10000) &&
-    ((decide (cross*(K*1024+2000*l)+edge < target) ||
-      decide (cross*(K*1024+1127*l)+3*edge < target)) ||
-     decide (q ≤ 680 ∧ 0 < l ∧ cross*(8900*1024^4+4300*l^3*1024)+3*edge*1024^3 <
-       target*1024^3+cross*(5200*l*1024^3+2100*l^2*1024^2+1200*l^4)))
-
-def slot (a : Page) (i j m δ l : ℕ) : ℕ :=
-  let x := a.D-5*i-j
-  let y := a.W-i-2*j
-  let g := min (y+(δ-j)) (x+2*δ)
-  let D := x+4*g
-  let T := a.B+a.hi*(g-i)-a.lo*(i-g)
-  if stampTest a D T (a.cut+m+1) l then
-    if l = 0 then 0 else D*T*l*l+(T+1)*1024^2
-  else reject
-
-/-- The next 11-bit angle is explicit or predicted from the previous two.
-Correctness uses the checked angle at each slot independently. -/
-def advance (z prior : ℕ) : ℕ :=
-  let w := z/2048
-  if w = 1 then 1 else
-    let u := w%8
-    if u = 7 then w/8 else
-      (w/8)*2048 + (if u = 6 then 0 else 2*(z%2048)+1-prior-u)
-
-def scan (a : Page) (i j : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ
-  | 0,_,_,_ => reject
-  | n+1,m,z,prior =>
-    let cap := min (a.D-5*i) ((a.W-i)/2)-j
-    if z = 1 then slot a i j m cap 0
-    else
-      let δ := min cap ((a.τ*(m+a.step)-1)/a.c)
-      a.step*slot a i j m δ (z%2048) + scan a i j n (m+a.step) (advance z prior) (z%2048)
-
-def row (a : Page) (i : ℕ) : ℕ → List ℕ → ℕ
-  | j,[] => if min (a.D-5*i) ((a.W-i)/2) < j then 0 else reject
-  | j,z::zs =>
-    let nx := min a.di (a.stop-i)
-    let ny := min a.dj (min (a.D-5*i) ((a.W-i)/2)+1-j)
-    a.scan i j 144 0 z 0*nx*ny+a.row i (j+a.dj) zs
-def rows (a : Page) : ℕ → List (List ℕ) → ℕ
-  | _,[] => 0
-  | i,z::zs => a.row i 0 z + a.rows (i+a.di) zs
-end Page
-end Iris71.Geo.Radial.Quintic
 end
 
 section
@@ -6283,7 +7562,7 @@ theorem divUp_mul (x y : ℕ) (hy : 0 < y) : x ≤ divUp x y * y := by
 
 theorem stamp_ok (hm : 0 < m) (ht : a.stampTest D T m l = true) :
     ∃ q K : ℕ, Stamp D T m a.M p7000 a.top l q K := by
-  let q := divUp ((9882+a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
+  let q := divUp ((9961+quoteHeight71 a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
   let y := 10000-q
   let K := max 8900 (divUp (10000*(4000*10000+4001*y)) (y^2))
   simp only [stampTest,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at ht
@@ -6291,7 +7570,7 @@ theorem stamp_ok (hm : 0 < m) (ht : a.stampTest D T m l = true) :
   refine ⟨q,K,hm,hd,hl,hq,le_max_left _ _,?_,?_,?_⟩
   · have hy : 0 < y := Nat.sub_pos_of_lt hq
     exact le_trans (divUp_mul _ (y^2) (by positivity)) (Nat.mul_le_mul_right _ (le_max_right _ _))
-  · have hx := divUp_mul ((9882+a.top)*1000*D*(1024^2-l^2)*10000)
+  · have hx := divUp_mul ((9961+quoteHeight71 a.top)*1000*D*(1024^2-l^2)*10000)
       (129*2130706433*m*1024^2) (by positivity)
     change _ ≤ q*129*2130706433*m*1024^2
     simpa only [q,mul_assoc] using hx
@@ -6572,6 +7851,11 @@ theorem Audit.append (h : a.Audit i j u) (h' : a.Audit j k v) : a.Audit i k (u+v
   rw [← sum_Ico_consecutive _ h.1 h'.1]
   exact Nat.add_le_add (h.2 q hq) (h'.2 q hq)
 
+theorem Stamped.audit (h : a.Stamped i j v) : a.Audit i j v := by
+  induction h with
+  | gather w ht => exact Page.gather w ht
+  | append _ _ hl hr => exact hl.append hr
+
 end Iris71.Geo.Radial.Quintic.Page
 end
 end
@@ -6646,1325 +7930,4 @@ theorem Audit.receipt (ok : a.Audit 0 a.stop v) (hv : v < reject) (fit : a.Withi
   exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left (Int.ofNat_le.mpr hh) (by decide)) hs
 end Iris71.Geo.Radial.Quintic.Page
 end
-end
-
-set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 22000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Geo.Radial.Quintic.Page
-open Finset
-open scoped Classical
-variable {a : Page} {q : Tray} {i j k u v : ℕ}
-private def letN (n : ℕ) (k : ℕ → ℕ) : ℕ :=
-  match n with | 0 => k 0 | m + 1 => k (Nat.add m 1)
-private def minN (x y : ℕ) : ℕ :=
-  match Nat.ble x y with | true => x | false => y
-
-private theorem letN_eq (n : ℕ) (k : ℕ → ℕ) : letN n k = k n := by
-  cases n <;> rfl
-
-private theorem minN_eq (x y : ℕ) : minN x y = min x y := by
-  unfold minN
-  cases h : Nat.ble x y
-  · have hnot : ¬ x ≤ y := fun hle => by rw [Nat.ble_eq.mpr hle] at h; cases h
-    exact (Nat.min_eq_right (Nat.le_of_not_ge hnot)).symm
-  · exact (Nat.min_eq_left (Nat.ble_eq.mp h)).symm
-
-private theorem qg_div (x y : ℕ) : Nat.div x y = x / y := rfl
-private theorem qg_mod (x y : ℕ) : Nat.mod x y = x % y := rfl
-private theorem cond_eq_ite (b : Bool) (x y : ℕ) :
-    cond b x y = if b = true then x else y := by
-  cases b <;> rfl
-private theorem cond_or_eq (b1 b2 : Bool) (x y : ℕ) :
-    cond b1 x (cond b2 x y) = if (b1 || b2) = true then x else y := by
-  cases b1 <;> cases b2 <;> rfl
-private theorem ite_then_eq {b : Bool} {x y z : ℕ} (h : x = y) :
-    (if b = true then x else z) = (if b = true then y else z) := by
-  rw [h]
-
-private theorem divUp_le_iff {x y k : ℕ} (hy : 0 < y) : divUp x y ≤ k ↔ x ≤ k * y := by
-  unfold divUp
-  constructor
-  · intro h
-    have h1 : x + y - 1 < k * y + y := by
-      have := (Nat.div_lt_iff_lt_mul hy).mp (Nat.lt_succ_of_le h)
-      rwa [Nat.succ_mul] at this
-    have hpos : 1 ≤ x + y := Nat.le_trans hy (Nat.le_add_left y x)
-    have h2 : x + y ≤ k * y + y :=
-      Nat.le_of_lt_succ (by rw [← Nat.sub_add_cancel hpos]; exact Nat.succ_lt_succ h1)
-    exact Nat.le_of_add_le_add_right h2
-  · intro h
-    have hle : x + y ≤ k * y + y := Nat.add_le_add_right h y
-    have hpos : 0 < x + y := Nat.lt_of_lt_of_le hy (Nat.le_add_left y x)
-    have h1 : x + y - 1 < (k + 1) * y := by
-      rw [Nat.succ_mul]
-      exact Nat.lt_of_lt_of_le (Nat.sub_lt hpos (Nat.zero_lt_one)) hle
-    exact Nat.le_of_lt_succ ((Nat.div_lt_iff_lt_mul hy).mpr h1)
-
-private theorem q_le_680_iff (top D l m : ℕ) (hm : 0 < m) :
-    divUp ((9882 + top) * 1000 * D * (1024 ^ 2 - l ^ 2) * 10000) (129 * 2130706433 * m * 1024 ^ 2) ≤ 680 ↔
-      (9882 + top) * 78125 * D * (1048576 - l * l) ≤ 1531130415536209920 * m := by
-  have hd : 0 < 129 * 2130706433 * m * 1024 ^ 2 :=
-    Nat.mul_pos (Nat.mul_pos (Nat.blt_eq.mp rfl) hm) (Nat.blt_eq.mp rfl)
-  rw [divUp_le_iff hd]
-  have hsq : 1024 ^ 2 - l ^ 2 = 1048576 - l * l := by
-    rw [show (1024 : ℕ) ^ 2 = 1048576 from rfl, Nat.pow_two]
-  have hlhs : (9882 + top) * 1000 * D * (1024 ^ 2 - l ^ 2) * 10000 =
-      ((9882 + top) * 78125 * D * (1048576 - l * l)) * 128 := by
-    rw [hsq]
-    calc (9882 + top) * 1000 * D * (1048576 - l * l) * 10000
-        = (9882 + top) * D * (1048576 - l * l) * (1000 * 10000) := by ac_rfl
-      _ = (9882 + top) * D * (1048576 - l * l) * (78125 * 128) := by rw [show (1000 : ℕ) * 10000 = 78125 * 128 from rfl]
-      _ = ((9882 + top) * 78125 * D * (1048576 - l * l)) * 128 := by ac_rfl
-  have hrhs : 680 * (129 * 2130706433 * m * 1024 ^ 2) =
-      (1531130415536209920 * m) * 128 := by
-    calc 680 * (129 * 2130706433 * m * 1024 ^ 2)
-        = (680 * (129 * 2130706433 * 1024 ^ 2)) * m := by ac_rfl
-      _ = (1531130415536209920 * 128) * m := by rw [show (680 : ℕ) * (129 * 2130706433 * 1024 ^ 2) = 1531130415536209920 * 128 from rfl]
-      _ = (1531130415536209920 * m) * 128 := by ac_rfl
-  rw [hlhs, hrhs]
-  exact ⟨fun h => Nat.le_of_mul_le_mul_right h (Nat.blt_eq.mp rfl), fun h => Nat.mul_le_mul_right 128 h⟩
-
-private theorem K_eq_8900_of_q_le_681 {q : ℕ} (hq : q ≤ 681) :
-    max 8900 (divUp (10000 * (4000 * 10000 + 4001 * (10000 - q))) ((10000 - q) ^ 2)) = 8900 := by
-  apply Nat.max_eq_left
-  have hy : 9319 ≤ 10000 - q := by omega
-  have hypos : 0 < 10000 - q := Nat.lt_of_lt_of_le (Nat.blt_eq.mp rfl) hy
-  have hy2 : 0 < (10000 - q) ^ 2 := by rw [Nat.pow_two]; exact Nat.mul_pos hypos hypos
-  rw [divUp_le_iff hy2, Nat.pow_two]
-  obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le hy
-  rw [hk]
-  have h1 : 10000 * (4000 * 10000 + 4001 * (9319 + k)) = 772853190000 + 40010000 * k := by
-    rw [Nat.mul_add 4001, Nat.mul_add 10000, Nat.mul_add 10000, ← Nat.mul_assoc 10000 4001 k]
-    have c1 : 10000 * (4000 * 10000) + 10000 * (4001 * 9319) = 772853190000 := rfl
-    have c2 : 10000 * 4001 = 40010000 := rfl
-    rw [← Nat.add_assoc, c1, c2]
-  have h2 : 8900 * ((9319 + k) * (9319 + k)) =
-      772909472900 + 165878200 * k + 8900 * (k * k) := by
-    have hs : (9319 + k) * (9319 + k) = 86843761 + 18638 * k + k * k := by
-      rw [Nat.add_mul, Nat.mul_add, Nat.mul_add]
-      have c1 : 9319 * 9319 = 86843761 := rfl
-      have c2 : 9319 * k + k * 9319 = 18638 * k := by
-        rw [Nat.mul_comm k 9319, ← Nat.add_mul]
-      rw [c1, Nat.add_assoc, ← Nat.add_assoc (9319 * k), c2, ← Nat.add_assoc]
-    rw [hs, Nat.mul_add, Nat.mul_add, ← Nat.mul_assoc 8900 18638 k]
-  rw [h1, h2]
-  have hk_le : 40010000 * k ≤ 165878200 * k := Nat.mul_le_mul_right k (Nat.ble_eq.mp rfl)
-  have hbase : 772853190000 ≤ 772909472900 := Nat.ble_eq.mp rfl
-  exact Nat.le_trans (Nat.add_le_add hbase hk_le) (Nat.le_add_right _ _)
-
-private theorem decide_lt_eq_blt (x y : ℕ) : decide (x < y) = Nat.blt x y := by
-  cases hb : Nat.blt x y
-  · rw [decide_eq_false_iff_not]; intro hlt; have := Nat.blt_eq.mpr hlt; rw [hb] at this; cases this
-  · rw [decide_eq_true_eq]; exact Nat.blt_eq.mp hb
-
-private theorem decAnd116 (P Q : Prop) [Decidable P] [Decidable Q] :
-    decide (P ∧ Q) = (decide P && decide Q) := by
-  by_cases p : P <;> simp [p]
-
-private def short113 (cM DT T1 m l ll : ℕ) : Bool :=
-  let cross := Nat.mul DT (Nat.sub 1024 l)
-  let edge := Nat.mul T1 m
-  let target := Nat.mul (Nat.mul cM m) m
-  (Nat.blt 0 l && Nat.blt
-    (Nat.add (Nat.mul cross (Nat.add 9785653487206400 (Nat.mul 4403200 (Nat.mul ll l)))) (Nat.mul 3221225472 edge))
-    (Nat.add (Nat.mul 1073741824 target) (Nat.mul cross
-      (Nat.add (Nat.add (Nat.mul 5583457484800 l) (Nat.mul 2202009600 ll)) (Nat.mul 1200 (Nat.mul ll ll)))))) ||
-  (Nat.blt (Nat.add (Nat.mul cross (Nat.add 9113600 (Nat.mul 2000 l))) edge) target ||
-    Nat.blt (Nat.add (Nat.mul cross (Nat.add 9113600 (Nat.mul 1127 l))) (Nat.mul 3 edge)) target)
-
-private theorem short113_eq (a : Page) {D T m l : ℕ} (hm : 0 < m)
-    (hD : D < 2130706433) (hl : l ≤ 1024)
-    (hq : (9882 + a.top) * 78125 * D * (1048576 - l * l) ≤ 1531130415536209920 * m) :
-    short113 (a.M*1048576000) (D*T) ((T+1)*1048576000) m l (l*l) = a.stampTest D T m l := by
-  have hq' := (q_le_680_iff a.top D l m hm).mpr hq
-  have hK := K_eq_8900_of_q_le_681 (hq'.trans (by decide))
-  have hqlt : divUp ((9882 + a.top) * 1000 * D * (1024 ^ 2 - l ^ 2) * 10000) (129 * 2130706433 * m * 1024 ^ 2) < 10000 :=
-    Nat.lt_of_le_of_lt hq' (by decide)
-  unfold stampTest short113
-  dsimp only
-  rw [hK, decide_eq_true hD, decide_eq_true hl, decide_eq_true hqlt]
-  have he : (T+1)*m*1000*1024^2 = (T+1)*1048576000*m := by
-    rw [show (1024 : ℕ)^2 = 1048576 from rfl,show (1048576000 : ℕ) = 1000*1048576 from rfl]
-    ac_rfl
-  have ht : a.M*m*m*1000*1024^2 = a.M*1048576000*m*m := by
-    rw [show (1024 : ℕ)^2 = 1048576 from rfl,show (1048576000 : ℕ) = 1000*1048576 from rfl]
-    ac_rfl
-  have he3 (x : ℕ) : 3*x*1024^3 = 3221225472*x := by ring
-  have ht3 (x : ℕ) : x*1024^3 = 1073741824*x := by ring
-  have hl3 : 4300*l^3*1024 = 4403200*(l*l*l) := by ring
-  have hl4 : 5200*l*1024^3+2100*l^2*1024^2+1200*l^4 =
-      5583457484800*l+2202009600*(l*l)+1200*(l*l*(l*l)) := by ring
-  rw [he,ht,he3,ht3 (a.M*1048576000*m*m),hl3,hl4]
-  simp only [Bool.true_and,Nat.add_eq,Nat.mul_eq,Nat.sub_eq,hq',true_and,
-    decAnd116,decide_lt_eq_blt,show (8900:ℕ)*1024 = 9113600 from rfl,
-    show (8900:ℕ)*1024^4 = 9785653487206400 from rfl]
-  rw [Bool.or_comm]
-
-private def slotConstDT (a : Page) (cM D T cTopD DT T1_1048 T1_sq m l : ℕ) : ℕ :=
-  letN (Nat.mul l l) fun ll =>
-    cond (cond (Nat.ble l 1024 && Nat.ble (Nat.mul cTopD (Nat.sub 1048576 ll)) (Nat.mul 1531130415536209920 m))
-      (short113 cM DT T1_1048 m l ll) (a.stampTest D T m l))
-      (cond (Nat.beq l 0) 0 (Nat.add (Nat.mul DT ll) T1_sq))
-      reject
-
-private theorem slotConstDT_eq (a : Page) {D T m l : ℕ} (hm : 0 < m) (hD : D < 2130706433) :
-    slotConstDT a (a.M * 1048576000) D T ((9882 + a.top) * 78125 * D) (D * T)
-      ((T + 1) * 1048576000) ((T + 1) * 1048576) m l =
-      if a.stampTest D T m l then (if l = 0 then 0 else D * T * l * l + (T + 1) * 1024 ^ 2) else reject := by
-  unfold slotConstDT
-  rw [letN_eq]
-  simp only [Nat.add_eq,Nat.mul_eq,Nat.sub_eq]
-  have hs (x y t : ℕ) (i : ℕ) : cond (Nat.beq i 0) 0 (x*(i*i)+y*t) =
-        (if i=0 then 0 else x*i*i+y*t) := by
-    rw [Nat.mul_assoc x]
-    cases i with
-    | zero => rfl
-    | succ k => rw [if_neg (Nat.succ_ne_zero _)];rfl
-  have hl (x y a b : Bool) (h : x = true → y = true → a = b) :
-      cond (x && y) a b = b := by
-    cases x <;> cases y <;> first | rfl | exact h rfl rfl
-  rw [show (1024:ℕ)^2=1048576 from rfl,hs]
-  have ha := hl (Nat.ble l 1024)
-      (Nat.ble ((9882+a.top)*78125*D*(1048576-l*l)) (1531130415536209920*m))
-      _ _ (fun u v => short113_eq a (T:=T) hm hD (Nat.ble_eq.mp u) (Nat.ble_eq.mp v))
-  rw [ha]
-  exact cond_eq_ite _ _ _
-
-private def slotFast (a : Page) (cTop cM B lo hi i j x y0 m δ l : ℕ) : ℕ :=
-  letN (minN (Nat.add y0 (Nat.sub δ j)) (Nat.add x (Nat.mul 2 δ))) fun g =>
-  letN (Nat.add x (Nat.mul 4 g)) fun D =>
-  match Nat.blt D 2130706433 with
-  | false => reject
-  | true =>
-    letN (Nat.sub (Nat.add B (Nat.mul hi (Nat.sub g i))) (Nat.mul lo (Nat.sub i g))) fun T =>
-    letN (Nat.mul cTop D) fun cTopD =>
-    letN (Nat.mul D T) fun DT =>
-    letN (Nat.mul 1048576000 (Nat.add T 1)) fun T1_1048 =>
-    letN (Nat.mul 1048576 (Nat.add T 1)) fun T1_sq =>
-    slotConstDT a cM D T cTopD DT T1_1048 T1_sq m l
-
-private theorem slotFast_eq (a : Page) (i j m δ l : ℕ) :
-    slotFast a ((9882 + a.top) * 78125) (a.M * 1048576000) a.B a.lo a.hi i j
-      (a.D - 5 * i - j) (a.W - i - 2 * j) (a.cut + m + 1) δ l = a.slot i j m δ l := by
-  unfold slotFast slot
-  dsimp only
-  rw [letN_eq, letN_eq, minN_eq]
-  simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq]
-  let g := min (a.W - i - 2 * j + (δ - j)) (a.D - 5 * i - j + 2 * δ)
-  let D := a.D - 5 * i - j + 4 * g
-  cases hD : Nat.blt D 2130706433
-  · have hnot : ¬ D < 2130706433 := fun h => by rw [Nat.blt_eq.mpr h] at hD; cases hD
-    have hst : a.stampTest D (a.B + a.hi * (g - i) - a.lo * (i - g)) (a.cut + m + 1) l = false := by
-      unfold stampTest; dsimp only; rw [decide_eq_false hnot]; simp only [Bool.false_and]
-    rw [hst]; rfl
-  · have hD' : D < 2130706433 := Nat.blt_eq.mp hD
-    rw [letN_eq, letN_eq, letN_eq, letN_eq, letN_eq]
-    simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq, Nat.mul_comm 1048576000, Nat.mul_comm 1048576]
-    exact slotConstDT_eq a (Nat.succ_pos _) hD'
-
-private def stepNext (l rest prior : ℕ) : ℕ × ℕ :=
-  match Nat.beq rest 1 with
-  | true => (1, 0)
-  | false =>
-    let u := Nat.mod rest 8
-    let rest' := Nat.div rest 8
-    match Nat.beq u 7 with
-    | true => (Nat.mod rest' 2048, Nat.div rest' 2048)
-    | false =>
-      let nl := match Nat.beq u 6 with
-        | true => 0
-        | false => Nat.sub (Nat.sub (Nat.add (Nat.mul 2 l) 1) prior) u
-      match Nat.blt nl 2048 with
-      | true => (nl, rest')
-      | false => (Nat.mod nl 2048, Nat.add rest' (Nat.div nl 2048))
-
-private theorem stepNext_eq {l rest prior : ℕ} (hl : l < 2048) :
-    let p := stepNext l rest prior
-    p.1 < 2048 ∧ p.2 * 2048 + p.1 = advance (rest * 2048 + l) prior := by
-  have hzdiv : (rest * 2048 + l) / 2048 = rest := by omega
-  have hzmod : (rest * 2048 + l) % 2048 = l := by omega
-  unfold stepNext advance
-  dsimp only
-  rw [hzdiv, hzmod]
-  cases hr1 : Nat.beq rest 1
-  · have hne1 : rest ≠ 1 := fun h => by rw [h] at hr1; cases hr1
-    rw [if_neg hne1]
-    simp only [qg_mod, qg_div]
-    cases hu7 : Nat.beq (rest % 8) 7
-    · have hne7 : rest % 8 ≠ 7 := fun h => by rw [h] at hu7; cases hu7
-      rw [if_neg hne7]
-      dsimp only
-      cases hu6 : Nat.beq (rest % 8) 6
-      · have hne6 : rest % 8 ≠ 6 := fun h => by rw [h] at hu6; cases hu6
-        rw [if_neg hne6]
-        dsimp only
-        simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq]
-        let nl := 2 * l + 1 - prior - rest % 8
-        cases hlt : Nat.blt nl 2048
-        · dsimp only
-          refine ⟨Nat.mod_lt _ (by decide), ?_⟩
-          rw [Nat.add_mul, Nat.add_assoc, Nat.mul_comm (nl / 2048) 2048, Nat.div_add_mod]
-        · have hlt' : nl < 2048 := Nat.blt_eq.mp hlt
-          dsimp only; exact ⟨hlt', rfl⟩
-      · have heq6 : rest % 8 = 6 := Nat.beq_eq.mp hu6
-        rw [if_pos heq6]
-        dsimp only
-        rw [show Nat.blt 0 2048 = true from rfl]
-        dsimp only
-        exact ⟨by decide, by rw [Nat.add_zero]⟩
-    · have heq7 : rest % 8 = 7 := Nat.beq_eq.mp hu7
-      rw [if_pos heq7]
-      dsimp only
-      refine ⟨Nat.mod_lt _ (by decide), ?_⟩
-      rw [Nat.mul_comm ((rest / 8) / 2048) 2048, Nat.div_add_mod]
-  · have heq1 : rest = 1 := Nat.beq_eq.mp hr1
-    rw [if_pos heq1]
-    dsimp only
-    exact ⟨by decide, rfl⟩
-
-private def scanConst (a : Page) (cM step D T cTopD DT T1_1048 T1_sq : ℕ) :
-    ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
-  | 0, _, _, _, _, acc => Nat.add (Nat.mul step acc) reject
-  | n + 1, m1, l, rest, prior, acc =>
-    match rest with
-    | 0 =>
-      match Nat.beq l 1 with
-      | true =>
-        letN (slotConstDT a cM D T cTopD DT T1_1048 T1_sq m1 0) fun s =>
-        Nat.add (Nat.mul step acc) s
-      | false =>
-        letN (slotConstDT a cM D T cTopD DT T1_1048 T1_sq m1 l) fun s =>
-        let nl := Nat.sub (Nat.add (Nat.mul 2 l) 1) prior
-        match Nat.blt nl 2048 with
-        | true => scanConst a cM step D T cTopD DT T1_1048 T1_sq n (Nat.add m1 step) nl 0 l (Nat.add acc s)
-        | false => scanConst a cM step D T cTopD DT T1_1048 T1_sq n (Nat.add m1 step) (Nat.mod nl 2048) (Nat.div nl 2048) l (Nat.add acc s)
-    | r' + 1 =>
-      let rest := r' + 1
-      letN (slotConstDT a cM D T cTopD DT T1_1048 T1_sq m1 l) fun s =>
-      match Nat.beq rest 1 with
-      | true =>
-        scanConst a cM step D T cTopD DT T1_1048 T1_sq n (Nat.add m1 step) 1 0 l (Nat.add acc s)
-      | false =>
-        letN (Nat.mod rest 8) fun u =>
-        letN (Nat.div rest 8) fun rest' =>
-        match Nat.beq u 7 with
-        | true =>
-          letN (Nat.mod rest' 2048) fun nl =>
-          letN (Nat.div rest' 2048) fun nr =>
-          scanConst a cM step D T cTopD DT T1_1048 T1_sq n (Nat.add m1 step) nl nr l (Nat.add acc s)
-        | false =>
-          let nl := match Nat.beq u 6 with | true => 0 | false => Nat.sub (Nat.sub (Nat.add (Nat.mul 2 l) 1) prior) u
-          match Nat.blt nl 2048 with
-          | true => scanConst a cM step D T cTopD DT T1_1048 T1_sq n (Nat.add m1 step) nl rest' l (Nat.add acc s)
-          | false => scanConst a cM step D T cTopD DT T1_1048 T1_sq n (Nat.add m1 step) (Nat.mod nl 2048) (Nat.add rest' (Nat.div nl 2048)) l (Nat.add acc s)
-
-def scanD850 (a : Page) (i j rad : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ
-  | 0,_,_,_ => reject
-  | n+1,m,z,prior =>
-    if z = 1 then slot a i j m rad 0
-    else
-      let δ := min rad ((a.τ*(m+a.step)-1)/a.c)
-      a.step*slot a i j m δ (z%2048) + scanD850 a i j rad n (m+a.step) (advance z prior) (z%2048)
-
-theorem scanD850_basic (a : Page) (i j n m z l : ℕ) :
-    a.scanD850 i j (min (a.D-5*i) ((a.W-i)/2)-j) n m z l = a.scan i j n m z l := by
-  induction n generalizing m z l with
-  | zero => rfl
-  | succ n ih =>
-    rw [scanD850,scan]
-    dsimp only
-    rw [ih]
-
-private theorem scanConst_eq (a : Page) (hc : 0 < a.c) (rad : ℕ) (i j : ℕ)
-    (n m l rest prior acc : ℕ) (hl : l < 2048)
-    (hcap : (rad) * a.c < a.τ * (m + a.step))
-    (hD : let cap := rad
-          let x := a.D - 5 * i - j
-          let y0 := a.W - i - 2 * j
-          let g := min (y0 + (cap - j)) (x + 2 * cap)
-          x + 4 * g < 2130706433) :
-    let cap := rad
-    let x := a.D - 5 * i - j
-    let y0 := a.W - i - 2 * j
-    let g := min (y0 + (cap - j)) (x + 2 * cap)
-    let D := x + 4 * g
-    let T := a.B + a.hi * (g - i) - a.lo * (i - g)
-    scanConst a (a.M * 1048576000) a.step D T ((9882 + a.top) * 78125 * D) (D * T)
-      ((T + 1) * 1048576000) ((T + 1) * 1048576) n (a.cut + m + 1) l rest prior acc =
-      a.step * acc + a.scanD850 i j rad n m (rest * 2048 + l) prior := by
-  induction n generalizing m l rest prior acc with
-  | zero =>
-    dsimp only [scanConst, scanD850]
-    simp only [Nat.add_eq, Nat.mul_eq]
-  | succ n ih =>
-    dsimp only
-    let cap := rad
-    let x := a.D - 5 * i - j
-    let y0 := a.W - i - 2 * j
-    let g := min (y0 + (cap - j)) (x + 2 * cap)
-    let D := x + 4 * g
-    let T := a.B + a.hi * (g - i) - a.lo * (i - g)
-    have hδ : min cap ((a.τ * (m + a.step) - 1) / a.c) = cap := by
-      apply Nat.min_eq_left
-      exact (Nat.le_div_iff_mul_le hc).mpr (Nat.le_sub_one_of_lt hcap)
-    have hcap_next : cap * a.c < a.τ * (m + a.step + a.step) :=
-      Nat.lt_of_lt_of_le hcap (Nat.mul_le_mul_left _ (Nat.le_add_right _ _))
-    have hm_next : Nat.add (a.cut + m + 1) a.step = a.cut + (m + a.step) + 1 := by
-      simp only [Nat.add_eq]; omega
-    have hslot (ll : ℕ) :
-        slotConstDT a (a.M * 1048576000) D T ((9882 + a.top) * 78125 * D) (D * T)
-          ((T + 1) * 1048576000) ((T + 1) * 1048576) (a.cut + m + 1) ll =
-        a.slot i j m cap ll := by
-      rw [slotConstDT_eq a (Nat.succ_pos _) hD]; rfl
-    cases rest with
-    | zero =>
-      rw [scanConst, scanD850]
-      dsimp only
-      cases hl1 : Nat.beq l 1
-      · have hne1 : l ≠ 1 := fun h => by rw [h] at hl1; cases hl1
-        have hz1 : 0 * 2048 + l ≠ 1 := by omega
-        have hzmod : (0 * 2048 + l) % 2048 = l := by omega
-        rw [if_neg hz1, hδ, hzmod]
-        dsimp only
-        rw [letN_eq, hslot, hm_next]
-        have hadv : advance (0 * 2048 + l) prior =
-            (match Nat.blt (2 * l + 1 - prior) 2048 with
-             | true => 0 * 2048 + (2 * l + 1 - prior)
-             | false => ((2 * l + 1 - prior) / 2048) * 2048 + (2 * l + 1 - prior) % 2048) := by
-          unfold advance
-          have h0 : (0 * 2048 + l) / 2048 = 0 := by omega
-          rw [h0, hzmod]
-          dsimp only
-          simp only [show (0 : ℕ) ≠ 1 by decide, show (0 : ℕ) % 8 ≠ 7 by decide,
-            show (0 : ℕ) % 8 ≠ 6 by decide, if_false, Nat.zero_div, Nat.zero_mod,
-            Nat.zero_mul, Nat.zero_add, Nat.sub_zero]
-          cases Nat.blt (2 * l + 1 - prior) 2048
-          · dsimp only; rw [Nat.mul_comm _ 2048, Nat.div_add_mod]
-          · rfl
-        simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq, qg_mod, qg_div]
-        cases hlt : Nat.blt (2 * l + 1 - prior) 2048
-        · dsimp only
-          rw [ih (m + a.step) _ _ l _ (Nat.mod_lt _ (by decide)) hcap_next]
-          rw [hadv, hlt]; dsimp only; rw [Nat.mul_add, Nat.add_assoc]
-        · dsimp only
-          rw [ih (m + a.step) _ _ l _ (Nat.blt_eq.mp hlt) hcap_next]
-          rw [hadv, hlt]; dsimp only; rw [Nat.mul_add, Nat.add_assoc]
-      · have heq1 : l = 1 := Nat.beq_eq.mp hl1
-        have hz1 : 0 * 2048 + l = 1 := by omega
-        rw [if_pos hz1]
-        dsimp only
-        rw [letN_eq, hslot]
-        simp only [Nat.add_eq, Nat.mul_eq]
-        rfl
-    | succ r' =>
-      have hz1 : (r' + 1) * 2048 + l ≠ 1 := by omega
-      have hzmod : ((r' + 1) * 2048 + l) % 2048 = l := by omega
-      rw [scanConst, scanD850]
-      dsimp only
-      rw [if_neg hz1, hδ, hzmod, letN_eq, hslot, hm_next]
-      have hst := stepNext_eq (l := l) (rest := r' + 1) (prior := prior) hl
-      unfold stepNext at hst
-      dsimp only at hst
-      cases hr1 : Nat.beq (r' + 1) 1
-      · rw [hr1] at hst; dsimp only at hst
-        dsimp only; rw [letN_eq, letN_eq]
-        cases hu7 : Nat.beq (Nat.mod (r' + 1) 8) 7
-        · rw [hu7] at hst; dsimp only at hst
-          dsimp only
-          cases hu6 : Nat.beq (Nat.mod (r' + 1) 8) 6
-          · rw [hu6] at hst; dsimp only at hst
-            dsimp only
-            cases hlt : Nat.blt (Nat.sub (Nat.sub (Nat.add (Nat.mul 2 l) 1) prior) (Nat.mod (r' + 1) 8)) 2048
-            · rw [hlt] at hst; dsimp only at hst
-              dsimp only; rw [ih (m + a.step) _ _ l _ hst.1 hcap_next, hst.2]; simp only [Nat.add_eq]; rw [Nat.mul_add, Nat.add_assoc]
-            · rw [hlt] at hst; dsimp only at hst
-              dsimp only; rw [ih (m + a.step) _ _ l _ hst.1 hcap_next, hst.2]; simp only [Nat.add_eq]; rw [Nat.mul_add, Nat.add_assoc]
-          · rw [hu6] at hst; dsimp only at hst
-            dsimp only
-            rw [show Nat.blt 0 2048 = true from rfl] at hst ⊢; dsimp only at hst ⊢
-            rw [ih (m + a.step) _ _ l _ hst.1 hcap_next, hst.2]; simp only [Nat.add_eq]; rw [Nat.mul_add, Nat.add_assoc]
-        · rw [hu7] at hst; dsimp only at hst
-          dsimp only; rw [letN_eq, letN_eq]
-          rw [ih (m + a.step) _ _ l _ hst.1 hcap_next, hst.2]; simp only [Nat.add_eq]; rw [Nat.mul_add, Nat.add_assoc]
-      · rw [hr1] at hst; dsimp only at hst
-        dsimp only
-        rw [ih (m + a.step) _ _ l _ hst.1 hcap_next, hst.2]; simp only [Nat.add_eq]; rw [Nat.mul_add, Nat.add_assoc]
-
-private def scanLoop (a : Page) (cTop cM B lo hi c step i j x y0 cap capC tStep : ℕ) :
-    ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
-  | 0, _, _, _, _, _, acc => Nat.add (Nat.mul step acc) reject
-  | n + 1, m1, tm, l, rest, prior, acc =>
-    match Nat.blt capC tm with
-    | true =>
-      letN (minN (Nat.add y0 (Nat.sub cap j)) (Nat.add x (Nat.mul 2 cap))) fun g =>
-      letN (Nat.add x (Nat.mul 4 g)) fun D =>
-      match Nat.blt D 2130706433 with
-      | true =>
-        letN (Nat.sub (Nat.add B (Nat.mul hi (Nat.sub g i))) (Nat.mul lo (Nat.sub i g))) fun T =>
-        letN (Nat.mul cTop D) fun cTopD =>
-        letN (Nat.mul D T) fun DT =>
-        letN (Nat.mul 1048576000 (Nat.add T 1)) fun T1_1048 =>
-        letN (Nat.mul 1048576 (Nat.add T 1)) fun T1_sq =>
-        scanConst a cM step D T cTopD DT T1_1048 T1_sq (Nat.add n 1) m1 l rest prior acc
-      | false =>
-        Nat.add (Nat.mul step acc) (a.scanD850 i j cap (Nat.add n 1) (Nat.sub (Nat.sub m1 a.cut) 1) (Nat.add (Nat.mul 2048 rest) l) prior)
-    | false =>
-      match rest with
-      | 0 =>
-        match Nat.beq l 1 with
-        | true =>
-          letN (slotFast a cTop cM B lo hi i j x y0 m1 cap 0) fun s =>
-          Nat.add (Nat.mul step acc) s
-        | false =>
-          letN (Nat.div (Nat.sub tm 1) c) fun δ =>
-          letN (slotFast a cTop cM B lo hi i j x y0 m1 δ l) fun s =>
-          let nl := Nat.sub (Nat.add (Nat.mul 2 l) 1) prior
-          match Nat.blt nl 2048 with
-          | true => scanLoop a cTop cM B lo hi c step i j x y0 cap capC tStep n (Nat.add m1 step) (Nat.add tm tStep) nl 0 l (Nat.add acc s)
-          | false => scanLoop a cTop cM B lo hi c step i j x y0 cap capC tStep n (Nat.add m1 step) (Nat.add tm tStep) (Nat.mod nl 2048) (Nat.div nl 2048) l (Nat.add acc s)
-      | r' + 1 =>
-        let rest := r' + 1
-        letN (Nat.div (Nat.sub tm 1) c) fun δ =>
-        letN (slotFast a cTop cM B lo hi i j x y0 m1 δ l) fun s =>
-        match Nat.beq rest 1 with
-        | true =>
-          scanLoop a cTop cM B lo hi c step i j x y0 cap capC tStep n (Nat.add m1 step) (Nat.add tm tStep) 1 0 l (Nat.add acc s)
-        | false =>
-          letN (Nat.mod rest 8) fun u =>
-          letN (Nat.div rest 8) fun rest' =>
-          match Nat.beq u 7 with
-          | true =>
-            letN (Nat.mod rest' 2048) fun nl =>
-            letN (Nat.div rest' 2048) fun nr =>
-            scanLoop a cTop cM B lo hi c step i j x y0 cap capC tStep n (Nat.add m1 step) (Nat.add tm tStep) nl nr l (Nat.add acc s)
-          | false =>
-            let nl := match Nat.beq u 6 with | true => 0 | false => Nat.sub (Nat.sub (Nat.add (Nat.mul 2 l) 1) prior) u
-            match Nat.blt nl 2048 with
-            | true => scanLoop a cTop cM B lo hi c step i j x y0 cap capC tStep n (Nat.add m1 step) (Nat.add tm tStep) nl rest' l (Nat.add acc s)
-            | false => scanLoop a cTop cM B lo hi c step i j x y0 cap capC tStep n (Nat.add m1 step) (Nat.add tm tStep) (Nat.mod nl 2048) (Nat.add rest' (Nat.div nl 2048)) l (Nat.add acc s)
-
-private theorem scanLoop_eq (a : Page) (hc : 0 < a.c) (rad : ℕ) (i j : ℕ)
-    (n m l rest prior acc : ℕ) (hl : l < 2048) :
-    let cap := rad
-    scanLoop a ((9882 + a.top) * 78125) (a.M * 1048576000) a.B a.lo a.hi a.c a.step
-      i j (a.D - 5 * i - j) (a.W - i - 2 * j) cap (cap * a.c) (a.τ * a.step)
-      n (a.cut + m + 1) (a.τ * (m + a.step)) l rest prior acc =
-      a.step * acc + a.scanD850 i j rad n m (rest * 2048 + l) prior := by
-  induction n generalizing m l rest prior acc with
-  | zero =>
-    dsimp only [scanLoop, scanD850]
-    simp only [Nat.add_eq, Nat.mul_eq]
-  | succ n ih =>
-    dsimp only
-    let cap := rad
-    rw [scanLoop.eq_def]
-    dsimp only
-    cases hblt : Nat.blt (cap * a.c) (a.τ * (m + a.step))
-    · have hle : a.τ * (m + a.step) ≤ cap * a.c :=
-        Nat.le_of_not_lt fun h => by rw [Nat.blt_eq.mpr h] at hblt; cases hblt
-      have hδ : min cap ((a.τ * (m + a.step) - 1) / a.c) = (a.τ * (m + a.step) - 1) / a.c := by
-        apply Nat.min_eq_right
-        exact Nat.div_le_of_le_mul (Nat.le_trans (Nat.sub_le _ _) (Nat.mul_comm cap a.c ▸ hle))
-      have hm_next : Nat.add (a.cut + m + 1) a.step = a.cut + (m + a.step) + 1 := by
-        simp only [Nat.add_eq]; omega
-      have htm_next : Nat.add (a.τ * (m + a.step)) (a.τ * a.step) = a.τ * (m + a.step + a.step) := by
-        simp only [Nat.add_eq, Nat.mul_add]
-      dsimp only
-      cases rest with
-      | zero =>
-        rw [scanD850]
-        dsimp only
-        cases hl1 : Nat.beq l 1
-        · dsimp only
-          have hne1 : l ≠ 1 := fun h => by rw [h] at hl1; cases hl1
-          have hz1 : 0 * 2048 + l ≠ 1 := by omega
-          have hzmod : (0 * 2048 + l) % 2048 = l := by omega
-          rw [if_neg hz1, hδ, hzmod, letN_eq, letN_eq, slotFast_eq, hm_next, htm_next]
-          have hadv : advance (0 * 2048 + l) prior =
-              (match Nat.blt (2 * l + 1 - prior) 2048 with
-               | true => 0 * 2048 + (2 * l + 1 - prior)
-               | false => ((2 * l + 1 - prior) / 2048) * 2048 + (2 * l + 1 - prior) % 2048) := by
-            unfold advance
-            have h0 : (0 * 2048 + l) / 2048 = 0 := by omega
-            rw [h0, hzmod]; dsimp only
-            simp only [show (0 : ℕ) ≠ 1 by decide, show (0 : ℕ) % 8 ≠ 7 by decide,
-              show (0 : ℕ) % 8 ≠ 6 by decide, if_false, Nat.zero_div, Nat.zero_mod,
-              Nat.zero_mul, Nat.zero_add, Nat.sub_zero]
-            cases Nat.blt (2 * l + 1 - prior) 2048
-            · dsimp only; rw [Nat.mul_comm _ 2048, Nat.div_add_mod]
-            · rfl
-          simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq, qg_mod, qg_div]
-          cases hlt : Nat.blt (2 * l + 1 - prior) 2048
-          · dsimp only; rw [ih (m + a.step) _ _ l _ (Nat.mod_lt _ (by decide)), hadv, hlt]; dsimp only; rw [Nat.mul_add, Nat.add_assoc]
-          · dsimp only; rw [ih (m + a.step) _ _ l _ (Nat.blt_eq.mp hlt), hadv, hlt]; dsimp only; rw [Nat.mul_add, Nat.add_assoc]
-        · dsimp only
-          have heq1 : l = 1 := Nat.beq_eq.mp hl1
-          have hz1 : 0 * 2048 + l = 1 := by omega
-          rw [if_pos hz1, letN_eq, slotFast_eq]
-          simp only [Nat.add_eq, Nat.mul_eq]
-      | succ r' =>
-        have hz1 : (r' + 1) * 2048 + l ≠ 1 := by omega
-        have hzmod : ((r' + 1) * 2048 + l) % 2048 = l := by omega
-        rw [scanD850]
-        dsimp only
-        rw [if_neg hz1, hδ, hzmod, letN_eq, letN_eq, slotFast_eq, hm_next, htm_next]
-        have hst := stepNext_eq (l := l) (rest := r' + 1) (prior := prior) hl
-        unfold stepNext at hst
-        dsimp only at hst
-        cases hr1 : Nat.beq (r' + 1) 1
-        · rw [hr1] at hst; dsimp only at hst
-          dsimp only; rw [letN_eq, letN_eq]
-          cases hu7 : Nat.beq (Nat.mod (r' + 1) 8) 7
-          · rw [hu7] at hst; dsimp only at hst
-            dsimp only
-            cases hu6 : Nat.beq (Nat.mod (r' + 1) 8) 6
-            · rw [hu6] at hst; dsimp only at hst
-              dsimp only
-              cases hlt : Nat.blt (Nat.sub (Nat.sub (Nat.add (Nat.mul 2 l) 1) prior) (Nat.mod (r' + 1) 8)) 2048
-              · rw [hlt] at hst; dsimp only at hst
-                dsimp only; rw [ih (m + a.step) _ _ l _ hst.1, hst.2]; simp only [Nat.add_eq, Nat.sub_eq, qg_div]; rw [Nat.mul_add, Nat.add_assoc]
-              · rw [hlt] at hst; dsimp only at hst
-                dsimp only; rw [ih (m + a.step) _ _ l _ hst.1, hst.2]; simp only [Nat.add_eq, Nat.sub_eq, qg_div]; rw [Nat.mul_add, Nat.add_assoc]
-            · rw [hu6] at hst; dsimp only at hst
-              dsimp only
-              rw [show Nat.blt 0 2048 = true from rfl] at hst ⊢; dsimp only at hst ⊢
-              rw [ih (m + a.step) _ _ l _ hst.1, hst.2]; simp only [Nat.add_eq, Nat.sub_eq, qg_div]; rw [Nat.mul_add, Nat.add_assoc]
-          · rw [hu7] at hst; dsimp only at hst
-            dsimp only; rw [letN_eq, letN_eq]
-            rw [ih (m + a.step) _ _ l _ hst.1, hst.2]; simp only [Nat.add_eq, Nat.sub_eq, qg_div]; rw [Nat.mul_add, Nat.add_assoc]
-        · rw [hr1] at hst; dsimp only at hst
-          dsimp only
-          rw [ih (m + a.step) _ _ l _ hst.1, hst.2]; simp only [Nat.add_eq, Nat.sub_eq, qg_div]; rw [Nat.mul_add, Nat.add_assoc]
-    · have hcap' : cap * a.c < a.τ * (m + a.step) := Nat.blt_eq.mp hblt
-      dsimp only
-      rw [letN_eq, letN_eq, minN_eq]
-      simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq]
-      cases hD : Nat.blt (a.D - 5 * i - j + 4 * min (a.W - i - 2 * j + (cap - j)) (a.D - 5 * i - j + 2 * cap)) 2130706433
-      · dsimp only
-        have hm0 : a.cut + m + 1 - a.cut - 1 = m := by omega
-        rw [hm0, Nat.mul_comm 2048 rest]
-      · have hD' := Nat.blt_eq.mp hD
-        dsimp only
-        rw [letN_eq, letN_eq, letN_eq, letN_eq, letN_eq]
-        simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq, Nat.mul_comm 1048576000, Nat.mul_comm 1048576]
-        exact scanConst_eq a hc rad i j (n + 1) m l rest prior acc hl hcap' hD'
-
-private def scanFlat20 (a : Page) (last : ℕ → ℕ) (cM step D T cTopD DT T1_1048 T1_sq : ℕ) :
-    ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
-  | 0, _, _, _, _, acc => Nat.add (Nat.mul step acc) reject
-  | n + 1, m1, l, rest, prior, acc =>
-    match rest with
-    | 0 =>
-      match Nat.beq l 1 with
-      | true =>
-        letN (last m1) fun s =>
-        Nat.add (Nat.mul step acc) s
-      | false =>
-        letN (slotConstDT a cM D T cTopD DT T1_1048 T1_sq m1 l) fun s =>
-        let nl := Nat.sub (Nat.add (Nat.mul 2 l) 1) prior
-        match Nat.blt nl 2048 with
-        | true => scanFlat20 a last cM step D T cTopD DT T1_1048 T1_sq n (Nat.add m1 step) nl 0 l (Nat.add acc s)
-        | false => scanFlat20 a last cM step D T cTopD DT T1_1048 T1_sq n (Nat.add m1 step) (Nat.mod nl 2048) (Nat.div nl 2048) l (Nat.add acc s)
-    | r' + 1 =>
-      let rest := r' + 1
-      letN (slotConstDT a cM D T cTopD DT T1_1048 T1_sq m1 l) fun s =>
-      match Nat.beq rest 1 with
-      | true =>
-        scanFlat20 a last cM step D T cTopD DT T1_1048 T1_sq n (Nat.add m1 step) 1 0 l (Nat.add acc s)
-      | false =>
-        letN (Nat.mod rest 8) fun u =>
-        letN (Nat.div rest 8) fun rest' =>
-        match Nat.beq u 7 with
-        | true =>
-          letN (Nat.mod rest' 2048) fun nl =>
-          letN (Nat.div rest' 2048) fun nr =>
-          scanFlat20 a last cM step D T cTopD DT T1_1048 T1_sq n (Nat.add m1 step) nl nr l (Nat.add acc s)
-        | false =>
-          let nl := match Nat.beq u 6 with | true => 0 | false => Nat.sub (Nat.sub (Nat.add (Nat.mul 2 l) 1) prior) u
-          match Nat.blt nl 2048 with
-          | true => scanFlat20 a last cM step D T cTopD DT T1_1048 T1_sq n (Nat.add m1 step) nl rest' l (Nat.add acc s)
-          | false => scanFlat20 a last cM step D T cTopD DT T1_1048 T1_sq n (Nat.add m1 step) (Nat.mod nl 2048) (Nat.add rest' (Nat.div nl 2048)) l (Nat.add acc s)
-
-private theorem scanFlat20_eq (a : Page) (hc : 0 < a.c) (rad : ℕ) (i j : ℕ)
-    (n m l rest prior acc : ℕ) (hl : l < 2048)
-    (hx : a.W-i-2*j ≤ a.D-5*i-j)
-    (good : rad ≤ j ∨ a.τ*(144*a.step) ≤ (j+1)*a.c)
-    (hd : a.D-5*i-j + 4*(a.W-i-2*j) < 2130706433)
-    (hcap : m+n*a.step ≤ 144*a.step) :
-    let cap := rad
-    let x := a.D - 5 * i - j
-    let y0 := a.W - i - 2 * j
-    let g := y0
-    let D := x + 4 * g
-    let T := a.B + a.hi * (g - i) - a.lo * (i - g)
-    scanFlat20 a (fun mm => slotFast a ((9882+a.top)*78125) (a.M*1048576000) a.B a.lo a.hi i j x y0 mm cap 0) (a.M * 1048576000) a.step D T ((9882 + a.top) * 78125 * D) (D * T)
-      ((T + 1) * 1048576000) ((T + 1) * 1048576) n (a.cut + m + 1) l rest prior acc =
-      a.step * acc + a.scanD850 i j rad n m (rest * 2048 + l) prior := by
-  induction n generalizing m l rest prior acc with
-  | zero =>
-    dsimp only [scanFlat20, scanD850]
-    simp only [Nat.add_eq, Nat.mul_eq]
-  | succ n ih =>
-    dsimp only
-    let cap := rad
-    let x := a.D - 5 * i - j
-    let y0 := a.W - i - 2 * j
-    let g := y0
-    let D := x + 4 * g
-    let T := a.B + a.hi * (g - i) - a.lo * (i - g)
-    rw [Nat.succ_mul] at hcap
-    have hcap_next : m + a.step + n*a.step ≤ 144*a.step := by omega
-    have hδ : min cap ((a.τ*(m+a.step)-1)/a.c) ≤ j := by
-      rcases good with hc'|hh
-      · exact (min_le_left ..).trans hc'
-      apply (min_le_right ..).trans
-      apply Nat.le_of_lt_succ
-      apply (Nat.div_lt_iff_lt_mul hc).mpr
-      have h1 := (Nat.mul_le_mul_left a.τ (show m+a.step ≤ 144*a.step by omega)).trans hh
-      change a.τ*(m+a.step)-1 < (j+1)*a.c
-      have h2 : 0 < (j+1)*a.c := Nat.mul_pos (Nat.succ_pos j) hc
-      omega
-    have hm_next : Nat.add (a.cut + m + 1) a.step = a.cut + (m + a.step) + 1 := by
-      simp only [Nat.add_eq]; omega
-    have hslot (ll : ℕ) :
-        slotConstDT a (a.M * 1048576000) D T ((9882 + a.top) * 78125 * D) (D * T)
-          ((T + 1) * 1048576000) ((T + 1) * 1048576) (a.cut + m + 1) ll =
-        a.slot i j m (min cap ((a.τ*(m+a.step)-1)/a.c)) ll := by
-      rw [slotConstDT_eq a (Nat.succ_pos _) hd]
-      have hfix : min (y0+(min cap ((a.τ*(m+a.step)-1)/a.c)-j))
-          (x+2*min cap ((a.τ*(m+a.step)-1)/a.c)) = y0 := by
-        have : y0 ≤ x := hx
-        omega
-      unfold slot
-      dsimp only
-      rw [hfix]
-    cases rest with
-    | zero =>
-      rw [scanFlat20, scanD850]
-      dsimp only
-      cases hl1 : Nat.beq l 1
-      · have hne1 : l ≠ 1 := fun h => by rw [h] at hl1; cases hl1
-        have hz1 : 0 * 2048 + l ≠ 1 := by omega
-        have hzmod : (0 * 2048 + l) % 2048 = l := by omega
-        rw [if_neg hz1, hzmod]
-        dsimp only
-        rw [letN_eq, hslot, hm_next]
-        have hadv : advance (0 * 2048 + l) prior =
-            (match Nat.blt (2 * l + 1 - prior) 2048 with
-             | true => 0 * 2048 + (2 * l + 1 - prior)
-             | false => ((2 * l + 1 - prior) / 2048) * 2048 + (2 * l + 1 - prior) % 2048) := by
-          unfold advance
-          have h0 : (0 * 2048 + l) / 2048 = 0 := by omega
-          rw [h0, hzmod]
-          dsimp only
-          simp only [show (0 : ℕ) ≠ 1 by decide, show (0 : ℕ) % 8 ≠ 7 by decide,
-            show (0 : ℕ) % 8 ≠ 6 by decide, if_false, Nat.zero_div, Nat.zero_mod,
-            Nat.zero_mul, Nat.zero_add, Nat.sub_zero]
-          cases Nat.blt (2 * l + 1 - prior) 2048
-          · dsimp only; rw [Nat.mul_comm _ 2048, Nat.div_add_mod]
-          · rfl
-        simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq, qg_mod, qg_div]
-        cases hlt : Nat.blt (2 * l + 1 - prior) 2048
-        · dsimp only
-          rw [ih (m + a.step) _ _ l _ (Nat.mod_lt _ (by decide)) hcap_next]
-          rw [hadv, hlt]; dsimp only; rw [Nat.mul_add, Nat.add_assoc]
-        · dsimp only
-          rw [ih (m + a.step) _ _ l _ (Nat.blt_eq.mp hlt) hcap_next]
-          rw [hadv, hlt]; dsimp only; rw [Nat.mul_add, Nat.add_assoc]
-      · have heq1 : l = 1 := Nat.beq_eq.mp hl1
-        have hz1 : 0 * 2048 + l = 1 := by omega
-        rw [if_pos hz1]
-        dsimp only
-        rw [letN_eq, slotFast_eq]
-        simp only [Nat.add_eq, Nat.mul_eq]
-    | succ r' =>
-      have hz1 : (r' + 1) * 2048 + l ≠ 1 := by omega
-      have hzmod : ((r' + 1) * 2048 + l) % 2048 = l := by omega
-      rw [scanFlat20, scanD850]
-      dsimp only
-      rw [if_neg hz1, hzmod, letN_eq, hslot, hm_next]
-      have hst := stepNext_eq (l := l) (rest := r' + 1) (prior := prior) hl
-      unfold stepNext at hst
-      dsimp only at hst
-      cases hr1 : Nat.beq (r' + 1) 1
-      · rw [hr1] at hst; dsimp only at hst
-        dsimp only; rw [letN_eq, letN_eq]
-        cases hu7 : Nat.beq (Nat.mod (r' + 1) 8) 7
-        · rw [hu7] at hst; dsimp only at hst
-          dsimp only
-          cases hu6 : Nat.beq (Nat.mod (r' + 1) 8) 6
-          · rw [hu6] at hst; dsimp only at hst
-            dsimp only
-            cases hlt : Nat.blt (Nat.sub (Nat.sub (Nat.add (Nat.mul 2 l) 1) prior) (Nat.mod (r' + 1) 8)) 2048
-            · rw [hlt] at hst; dsimp only at hst
-              dsimp only; rw [ih (m + a.step) _ _ l _ hst.1 hcap_next, hst.2]; simp only [Nat.add_eq]; rw [Nat.mul_add, Nat.add_assoc]
-            · rw [hlt] at hst; dsimp only at hst
-              dsimp only; rw [ih (m + a.step) _ _ l _ hst.1 hcap_next, hst.2]; simp only [Nat.add_eq]; rw [Nat.mul_add, Nat.add_assoc]
-          · rw [hu6] at hst; dsimp only at hst
-            dsimp only
-            rw [show Nat.blt 0 2048 = true from rfl] at hst ⊢; dsimp only at hst ⊢
-            rw [ih (m + a.step) _ _ l _ hst.1 hcap_next, hst.2]; simp only [Nat.add_eq]; rw [Nat.mul_add, Nat.add_assoc]
-        · rw [hu7] at hst; dsimp only at hst
-          dsimp only; rw [letN_eq, letN_eq]
-          rw [ih (m + a.step) _ _ l _ hst.1 hcap_next, hst.2]; simp only [Nat.add_eq]; rw [Nat.mul_add, Nat.add_assoc]
-      · rw [hr1] at hst; dsimp only at hst
-        dsimp only
-        rw [ih (m + a.step) _ _ l _ hst.1 hcap_next, hst.2]; simp only [Nat.add_eq]; rw [Nat.mul_add, Nat.add_assoc]
-
-private def scanStart20 (a : Page) (cTop cM tStep i j x y cap capC l r : ℕ) : ℕ :=
-  let old := fun _ : Unit => scanLoop a cTop cM a.B a.lo a.hi a.c a.step i j x y cap capC tStep 144 (Nat.add a.cut 1) tStep l r 0 0
-  match Nat.ble y x &&
-      (Nat.ble cap j || Nat.ble (Nat.mul 144 tStep) (Nat.mul (Nat.add j 1) a.c)) &&
-      Nat.blt (Nat.add x (Nat.mul 4 y)) 2130706433 with
-  | false => old ()
-  | true =>
-    letN (Nat.add x (Nat.mul 4 y)) fun D =>
-    letN (Nat.sub (Nat.add a.B (Nat.mul a.hi (Nat.sub y i))) (Nat.mul a.lo (Nat.sub i y))) fun T =>
-    letN (Nat.mul cTop D) fun cTopD =>
-    letN (Nat.mul D T) fun DT =>
-    letN (Nat.mul 1048576000 (Nat.add T 1)) fun T1_1048 =>
-    letN (Nat.mul 1048576 (Nat.add T 1)) fun T1_sq =>
-    scanFlat20 a (fun mm => slotFast a cTop cM a.B a.lo a.hi i j x y mm cap 0)
-      cM a.step D T cTopD DT T1_1048 T1_sq 144 (Nat.add a.cut 1) l r 0 0
-
-private theorem scanStart20_eq (a : Page) (hc : 0 < a.c) (rad : ℕ) (i j l r : ℕ) (hl : l < 2048) :
-    let cap := rad
-    scanStart20 a ((9882+a.top)*78125) (a.M * 1048576000) (a.τ*a.step) i j
-      (a.D - 5*i - j) (a.W - i - 2*j) cap (cap*a.c) l r = a.scanD850 i j rad 144 0 (r*2048+l) 0 := by
-  dsimp only
-  unfold scanStart20
-  dsimp only
-  split
-  · have h := scanLoop_eq a hc rad i j 144 0 l r 0 0 hl
-    dsimp only at h
-    rw [Nat.zero_add,Nat.mul_zero,Nat.zero_add,show a.cut+0+1=a.cut+1 by omega] at h
-    exact h
-  · rename_i hy
-    simp only [Bool.and_eq_true,Bool.or_eq_true,Nat.blt_eq,Nat.ble_eq,
-      Nat.add_eq,Nat.mul_eq,Nat.sub_eq] at hy
-    have ok := hy.1.2
-    rw [←Nat.mul_assoc,Nat.mul_comm 144 a.τ,Nat.mul_assoc] at ok
-    have h := scanFlat20_eq a hc rad i j 144 0 l r 0 0 hl hy.1.1 ok hy.2 (by omega)
-    dsimp only at h
-    rw [Nat.mul_zero,Nat.zero_add,show a.cut+0+1=a.cut+1 by omega] at h
-    rw [letN_eq,letN_eq,letN_eq,letN_eq,letN_eq,letN_eq]
-    simp only [Nat.add_eq,Nat.sub_eq,Nat.mul_eq,Nat.mul_comm 1048576000,Nat.mul_comm 1048576]
-    exact h
-
-def evalD850 (a : Page) (i j rad z : ℕ) : ℕ :=
-  scanStart20 a ((9882 + a.top) * 78125) (a.M * 1048576000) (a.τ * a.step)
-    i j (a.D - 5*i - j) (a.W - i - 2*j) rad (rad*a.c) (z%2048) (z/2048)
-
-theorem evalD850_eq (a : Page) (hc : 0 < a.c) (i j rad z : ℕ) :
-    a.evalD850 i j rad z = a.scanD850 i j rad 144 0 z 0 := by
-  have h := scanStart20_eq a hc rad i j (z%2048) (z/2048) (Nat.mod_lt z (by decide))
-  dsimp only at h
-  rw [show z / 2048 * 2048 + z % 2048 = z by omega] at h
-  exact h
-#print axioms evalD850_eq
-
-end Iris71.Geo.Radial.Quintic.Page
-end
-
-noncomputable section
-namespace Iris71.Geo.Radial.Quintic.Page
-open Finset
-open scoped Classical
-variable {a : Page} {q : Tray} {i j m n z r δ s u v l : ℕ}
-
-/-- The three stamp inequalities and the price are monotone in both sizes. -/
-theorem shrink850 {d e D E m M p h l Q K : ℕ}
-    (h₁ : d ≤ D) (h₂ : e ≤ E) (ht : Stamp D E m M p h l Q K) :
-    Stamp d e m M p h l Q K ∧ units d e l ≤ units D E l := by
-  have prod := Nat.mul_le_mul h₁ h₂
-  have plus := Nat.add_le_add_right h₂ 1
-  have cross := Nat.mul_le_mul_right (1024-l) prod
-  have edge := Nat.mul_le_mul_right m plus
-  constructor
-  · refine ⟨ht.positive,h₁.trans_lt ht.power,ht.angle,ht.distance,ht.floor,ht.ceil,?_,?_⟩
-    · exact (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h₁))).trans ht.small
-    · rcases ht.test with (h|h)|⟨hq,hl,h⟩
-      · exact Or.inl (Or.inl (lt_of_le_of_lt (Nat.add_le_add (Nat.mul_le_mul_right _ cross)
-          (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ edge))) h))
-      · exact Or.inl (Or.inr (lt_of_le_of_lt (Nat.add_le_add (Nat.mul_le_mul_right _ cross)
-          (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ edge))) h))
-      · refine Or.inr ⟨hq,hl,?_⟩
-        have hcoef : 5200*l*1024^3+2100*l^2*1024^2+1200*l^4 ≤
-            8900*1024^4+4300*l^3*1024 := by
-          apply le_trans _ (Nat.le_add_right (8900*1024^4) _)
-          apply le_trans (b := 5200*1024*1024^3+2100*1024^2*1024^2+1200*1024^4)
-          · have := ht.angle
-            gcongr
-          · decide
-        have bound := Nat.mul_le_mul_left (D*E*(1024-l)-d*e*(1024-l)) hcoef
-        rw [Nat.sub_mul, Nat.sub_mul] at bound
-        have ha := Nat.mul_le_mul_right (8900*1024^4+4300*l^3*1024) cross
-        have hb := Nat.mul_le_mul_right (5200*l*1024^3+2100*l^2*1024^2+1200*l^4) cross
-        have hc := Nat.mul_le_mul_right (1024^3) (Nat.mul_le_mul_left 3
-          (Nat.mul_le_mul_right (1024^2) (Nat.mul_le_mul_right 1000 edge)))
-        omega
-  · unfold units
-    split
-    · exact le_rfl
-    exact Nat.add_le_add (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ prod)) (Nat.mul_le_mul_right _ plus)
-
-/-- s bounds the sum i+j from below. v and u separately bound i and j.
-The bounds can apply to different corners of a diagonal strip. -/
-def surface850 (a : Page) (s v u : ℕ) : Page :=
-  {a with D := a.D-s-4*v+5*v+u, W := a.W+v-2*s+v+2*u}
-
-def radius850 (a : Page) (s v u : ℕ) : ℕ :=
-  min (a.D-s-4*v) ((a.W-s-u)/2)
-
-theorem cap_diag850 (hs : s ≤ i+j) (hi : v ≤ i) (hj : u ≤ j) :
-    a.cap i-j ≤ a.radius850 s v u := by
-  unfold cap radius850
-  omega
-
-theorem diag_geom850 (h : a.Matches q) (hj0 : 5*i+j ≤ a.D ∧ i+2*j ≤ a.W) (hs : s ≤ i+j)
-    (hi : v ≤ i) (hj : u ≤ j) (δ : ℕ) :
-    let x := a.D-s-4*v
-    let y := a.W+v-2*s
-    let g := min (y+(δ-u)) (x+2*δ)
-    jetCap q i j δ ≤ x+4*g ∧ tagCap q.B a.lo a.hi i (reach q i j δ) ≤
-      a.B+a.hi*(g-v)-a.lo*(v-g) := by
-  let x := a.D-s-4*v
-  let y := a.W+v-2*s
-  let g := min (y+(δ-u)) (x+2*δ)
-  have hh : reach q i j δ + v ≤ g+i := by
-    unfold reach width
-    rw [h.max]
-    simp only [Tray.room,Tray.depth,h.five,h.linear,h.total,h.room,one_mul]
-    unfold g x y
-    omega
-  constructor
-  · unfold jetCap
-    simp only [Tray.depth,h.five,h.total]
-    change a.D-5*i-j + 4*reach q i j δ ≤ x+4*g
-    unfold x
-    omega
-  · rw [tagCap,h.tags]
-    change _ ≤ a.B+a.hi*(g-v)-a.lo*(v-g)
-    have h₁ := Nat.mul_le_mul_left a.hi (show reach q i j δ-i ≤ g-v by omega)
-    have h₂ := Nat.mul_le_mul_left a.lo (show v-g ≤ i-reach q i j δ by omega)
-    omega
-
-theorem diag_slot850 (h : a.Matches q) (hj0 : 5*i+j ≤ a.D ∧ i+2*j ≤ a.W) (hs : s ≤ i+j)
-    (hi : v ≤ i) (hj : u ≤ j) (hm : m ≤ n)
-    (hd : δ ≤ a.radius850 s v u)
-    (hd' : shift a.τ a.c n ≤ δ ∨ a.radius850 s v u ≤ δ)
-    (ht : (a.surface850 s v u).slot v u m δ l < reject) :
-    a.paysAt q i j n ((a.surface850 s v u).slot v u m δ l) := by
-  let b := a.surface850 s v u
-  let x := a.D-s-4*v
-  let y := a.W+v-2*s
-  let g := min (y+(δ-u)) (x+2*δ)
-  let D := x+4*g
-  let E := a.B+a.hi*(g-v)-a.lo*(v-g)
-  have heq : (a.surface850 s v u).slot v u m δ l =
-      if b.stampTest D E (a.cut+m+1) l then units D E l else reject := by
-    have hx : b.D-5*v-u=x := by unfold b surface850 x;dsimp only;omega
-    have hy : b.W-v-2*u=y := by unfold b surface850 y;dsimp only;omega
-    change b.slot v u m δ l = _
-    rw [slot,hx,hy]
-    rfl
-  rw [heq] at ht ⊢
-  have good : b.stampTest D E (a.cut+m+1) l = true := by
-    split at ht
-    · assumption
-    exact False.elim ((lt_irrefl reject) ht)
-  rw [ite_eq_left good]
-  obtain ⟨Q,K,cert⟩ := stamp_ok (Nat.succ_pos _) good
-  refine ⟨i,j,m,δ,l,Q,K,le_rfl,le_rfl,hm,?_,?_⟩
-  · rw [h.max]
-    exact hd'.imp_right (fun hh => (cap_diag850 hs hi hj).trans hh)
-  obtain ⟨hd,he⟩ := diag_geom850 h hj0 hs hi hj δ
-  exact shrink850 hd he cert
-
-theorem scanD850_paid (h : a.Matches q) (hj0 : 5*i+j ≤ a.D ∧ i+2*j ≤ a.W) (hs : s ≤ i+j)
-    (hi : v ≤ i) (hj : u ≤ j) (ha : 0 < a.step)
-    (f m z prior : ℕ) (hm : m+f*a.step ≤ a.length)
-    (ht : (a.surface850 s v u).scanD850 v u (a.radius850 s v u) f m z prior < reject) :
-    a.Paid q i j m ((a.surface850 s v u).scanD850 v u (a.radius850 s v u) f m z prior) := by
-  induction f generalizing m z prior with
-  | zero => rw [scanD850] at ht;exact False.elim ((lt_irrefl _) ht)
-  | succ f ih =>
-    let b := a.surface850 s v u
-    let t := a.radius850 s v u
-    let δ := min t ((a.τ*(m+a.step)-1)/a.c)
-    rw [scanD850] at ht ⊢
-    by_cases hz : z = 1
-    · simp only [hz,ite_true] at ht ⊢
-      refine ⟨fun _ => 0,by simp,?_⟩
-      intro k hk
-      simp only [ite_self]
-      have hy := diag_slot850 h hj0 hs hi hj hk (le_rfl : t ≤ a.radius850 s v u) (Or.inr le_rfl) ht
-      have he : b.slot v u m t 0 = 0 := by
-        change b.slot v u m t 0 < reject at ht
-        simp only [slot,ite_true] at ht ⊢
-        split at ht
-        next hx => simp only [hx,ite_true]
-        exact False.elim ((lt_irrefl _) ht)
-      change a.paysAt q i j k (b.slot v u m t 0) at hy
-      rwa [he] at hy
-    · simp only [hz,ite_false] at ht ⊢
-      rw [Nat.succ_mul] at hm
-      change a.step*b.slot v u m δ (z%2048) +
-        b.scanD850 v u t f (m+a.step) (advance z prior) (z%2048) < reject at ht
-      have ht₀ : b.slot v u m δ (z%2048) < reject :=
-        lt_of_le_of_lt (Nat.le_mul_of_pos_left _ ha) ((Nat.le_add_right _ _).trans_lt ht)
-      refine Paid.extend (ih (m+a.step) (advance z prior) (z%2048) (by omega) ((Nat.le_add_left _ _).trans_lt ht))
-        (by omega) ?_
-      intro k hk hk'
-      refine diag_slot850 h hj0 hs hi hj hk (min_le_left _ _) ?_ ht₀
-      have hh : shift a.τ a.c k ≤ (a.τ*(m+a.step)-1)/a.c :=
-        Nat.div_le_div_right (Nat.sub_le_sub_right (Nat.mul_le_mul_left a.τ hk') _)
-      change shift a.τ a.c k ≤ δ ∨ t ≤ δ
-      omega
-
-def pointD850 (a : Page) (s v u z : ℕ) : ℕ :=
-  (a.surface850 s v u).evalD850 v u (a.radius850 s v u) z
-
-theorem leastD850 (h : a.Matches q) (hj0 : 5*i+j ≤ a.D ∧ i+2*j ≤ a.W) (hs : s ≤ i+j)
-    (hi : v ≤ i) (hj : u ≤ j) (ha : 0 < a.step) (hc : 0 < a.c) (z : ℕ) :
-    a.least q i j ≤ a.pointD850 s v u z := by
-  rw [pointD850, evalD850_eq (a.surface850 s v u) hc]
-  apply Nat.sInf_le
-  by_cases hn : (a.surface850 s v u).scanD850 v u (a.radius850 s v u) 144 0 z 0 < reject
-  · exact Or.inl (scanD850_paid h hj0 hs hi hj ha 144 0 z 0 (by unfold length;omega) hn)
-  exact Or.inr (le_of_not_gt hn)
-
-#print axioms leastD850
-end Iris71.Geo.Radial.Quintic.Page
-end
-
-noncomputable section
-namespace Iris71.Geo.Radial.Quintic.Page
-open Finset
-open scoped Classical
-variable {a : Page} {q : Tray} {s e x h l i j k u v : ℕ}
-
-def low850 (a : Page) (s : ℕ) : ℕ := max (s+1-a.stop) ((5*s+3-a.D)/4)
-def high850 (a : Page) (s e : ℕ) : ℕ := min e (a.W+1-s)
-def maxD850 (a : Page) := (a.D+4*a.W)/9+1
-def lineD850 (a : Page) (q : Tray) (s : ℕ) :=
-  ∑ j ∈ Ico (a.low850 s) (a.high850 s (s+1)), a.least q (s-j) j
-
-theorem reindex850 (a : Page) (q : Tray)
-    (ht : a.stop ≤ min (a.D/5) a.W + 1) :
-    ∑ i ∈ Ico 0 a.stop, a.line q i = ∑ s ∈ Ico 0 a.maxD850, a.lineD850 q s := by
-  unfold line lineD850
-  rw [Finset.sum_sigma' (σ := fun _ : ℕ => ℕ),Finset.sum_sigma' (σ := fun _ : ℕ => ℕ)]
-  refine Finset.sum_bij' (fun p _ => ⟨p.1+p.2,p.2⟩) (fun p _ => ⟨p.1-p.2,p.2⟩) ?_ ?_ ?_ ?_ ?_
-  · rintro ⟨i,j⟩ hp
-    simp only [mem_sigma,mem_Ico,mem_range,low850,high850,cap,maxD850] at hp ⊢
-    omega
-  · rintro ⟨s,j⟩ hp
-    simp only [mem_sigma,mem_Ico,mem_range,low850,high850,cap,maxD850] at hp ⊢
-    omega
-  · rintro ⟨i,j⟩ hp
-    simp only [Nat.add_sub_cancel]
-  · rintro ⟨s,j⟩ hp
-    simp only [mem_sigma,mem_Ico,high850] at hp
-    simp only [Nat.sub_add_cancel (show j ≤ s by omega)]
-  · rintro ⟨i,j⟩ hp
-    simp only [Nat.add_sub_cancel]
-
-/-- A strip covers s ≤ i+j < e. Its columns have flexible exclusive endpoints.
-Every column is charged its full rectangular area including the boundary slack. -/
-def rowD850 (a : Page) (s h : ℕ) : ℕ → List (ℕ × ℕ) → ℕ
-  | l,[] => if h ≤ l then 0 else reject
-  | l,(b,z)::xs =>
-    if l ≤ b then (b-l)*a.pointD850 s (s+1-b) l z + rowD850 a s h b xs else reject
-
-theorem rowD850_ok (hm : a.Matches q) (ha : 0 < a.step) (hc : 0 < a.c)
-    (hs : s ≤ x) (hh : a.high850 x (x+1) ≤ h) (w : List (ℕ × ℕ))
-    (hr : a.rowD850 s h l w < reject) :
-    ∑ j ∈ Ico (max l (a.low850 x)) (a.high850 x (x+1)), a.least q (x-j) j ≤
-      a.rowD850 s h l w := by
-  induction w generalizing l with
-  | nil =>
-    rw [rowD850] at hr
-    split at hr
-    · rw [Ico_eq_empty_of_le (by omega),sum_empty]
-      exact Nat.zero_le _
-    exact False.elim ((lt_irrefl _) hr)
-  | cons w ws ih =>
-    rcases w with ⟨b,z⟩
-    rw [rowD850] at hr ⊢
-    have hb : l ≤ b := by
-      by_contra hb
-      rw [if_neg hb] at hr
-      exact (lt_irrefl _) hr
-    rw [if_pos hb] at hr ⊢
-    have htail := ih ((Nat.le_add_left _ _).trans_lt hr)
-    let lns := max l (a.low850 x)
-    let hnx := a.high850 x (x+1)
-    let yn := max b (a.low850 x)
-    change ∑ j ∈ Ico lns hnx, a.least q (x-j) j ≤ _
-    by_cases hL : hnx ≤ lns
-    · rw [Ico_eq_empty_of_le hL,sum_empty]
-      exact Nat.zero_le _
-    have hLY : lns ≤ yn := max_le_max_right _ hb
-    rw [← sum_Ico_consecutive _ (show lns ≤ min yn hnx by omega) (min_le_right _ _)]
-    apply Nat.add_le_add
-    · calc
-        _ ≤ ∑ _ ∈ Ico lns (min yn hnx), a.pointD850 s (s+1-b) l z := by
-          apply sum_le_sum
-          intro j hj
-          simp only [mem_Ico,lns,yn,hnx,low850,high850] at hj
-          exact leastD850 hm (by omega) (by omega) (by omega) (by omega) ha hc z
-        _ ≤ _ := by
-          rw [sum_const,Nat.card_Ico,smul_eq_mul]
-          exact Nat.mul_le_mul_right _ (by unfold lns yn;omega)
-    · by_cases hy : yn ≤ hnx
-      · rw [min_eq_left hy]
-        exact htail
-      rw [min_eq_right (le_of_not_ge hy),Ico_self,sum_empty]
-      exact Nat.zero_le _
-
-def DiagAudit (a : Page) (i j v : ℕ) : Prop :=
-  i ≤ j ∧ ∀ q, a.Matches q → ∑ x ∈ Ico i j, a.lineD850 q x ≤ v
-
-theorem gatherD850 (w : List (ℕ × ℕ))
-    (cert : 0 < a.step ∧ 0 < a.c ∧ s < e ∧ v < reject ∧
-      (e-s)*a.rowD850 s (a.high850 s e) (a.low850 s) w ≤ v) : a.DiagAudit s e v := by
-  obtain ⟨ha,hc,hs,hv,hw⟩ := cert
-  have hr := (Nat.le_mul_of_pos_left _ (Nat.sub_pos_of_lt hs)).trans_lt (hw.trans_lt hv)
-  refine ⟨hs.le,fun q hm => ?_⟩
-  calc
-    _ ≤ ∑ _ ∈ Ico s e, a.rowD850 s (a.high850 s e) (a.low850 s) w := by
-      apply sum_le_sum
-      intro x hx
-      obtain ⟨h₁,h₂⟩ := mem_Ico.mp hx
-      have he : a.low850 s ≤ a.low850 x := by unfold low850;omega
-      have h₃ : a.high850 x (x+1) ≤ a.high850 s e := by unfold high850;omega
-      have hrow := rowD850_ok hm ha hc h₁ h₃ w hr
-      rw [max_eq_right he] at hrow
-      exact hrow
-    _ ≤ v := by rw [sum_const,Nat.card_Ico,smul_eq_mul];exact hw
-
-theorem DiagAudit.append (h : a.DiagAudit i j u) (h' : a.DiagAudit j k v) :
-    a.DiagAudit i k (u+v) := by
-  refine ⟨h.1.trans h'.1,fun q hq => ?_⟩
-  rw [← sum_Ico_consecutive _ h.1 h'.1]
-  exact Nat.add_le_add (h.2 q hq) (h'.2 q hq)
-
-theorem DiagAudit.done (h : a.DiagAudit 0 j u)
-    (ok : a.stop ≤ min (a.D/5) a.W + 1 ∧ j = a.maxD850 ∧ u ≤ v) :
-    a.Audit 0 a.stop v := by
-  refine ⟨Nat.zero_le _,fun q hm => ?_⟩
-  rw [reindex850 a q ok.1,← ok.2.1]
-  exact (h.2 q hm).trans ok.2.2
-
-#print axioms gatherD850
-#print axioms DiagAudit.done
-end Iris71.Geo.Radial.Quintic.Page
-end
-
-noncomputable section
-namespace Iris71.Geo.Radial.Quintic.Page
-open Finset
-open scoped Classical
-variable {a : Page} {s e v : ℕ}
-
-def packD850 (a : Page) (e ds : ℕ) : ℕ → List (List (ℕ × ℕ)) → ℕ
-  | s,[] => if e ≤ s then 0 else reject
-  | s,w::ws =>
-    let t := min (s+ds) e
-    (t-s)*a.rowD850 s (a.high850 s t) (a.low850 s) w + packD850 a e ds t ws
-
-theorem packD850_ok (ds : ℕ) (xs : List (List (ℕ × ℕ)))
-    (cert : 0 < a.step ∧ 0 < a.c ∧ s ≤ e ∧ 0 < ds ∧ v < reject ∧
-      a.packD850 e ds s xs ≤ v) : a.DiagAudit s e v := by
-  induction xs generalizing s v with
-  | nil =>
-    obtain ⟨_,_,hs,_,hv,hw⟩ := cert
-    rw [packD850] at hw
-    split at hw
-    · exact ⟨hs,fun _ _ => by rw [Ico_eq_empty_of_le (by omega),sum_empty];exact Nat.zero_le _⟩
-    exact False.elim ((not_lt_of_ge hw) hv)
-  | cons w ws ih =>
-    obtain ⟨ha,hc,hs,hd,hv,hw⟩ := cert
-    by_cases he : e ≤ s
-    · exact ⟨hs,fun _ _ => by rw [Ico_eq_empty_of_le he,sum_empty];exact Nat.zero_le _⟩
-    rw [packD850] at hw
-    let t := min (s+ds) e
-    let b := (t-s)*a.rowD850 s (a.high850 s t) (a.low850 s) w
-    let u := a.packD850 e ds t ws
-    change b+u ≤ v at hw
-    have hb : a.DiagAudit s t b :=
-      gatherD850 w ⟨ha,hc,by unfold t;omega,by omega,le_rfl⟩
-    have hu : a.DiagAudit t e u :=
-      ih ⟨ha,hc,min_le_right _ _,hd,by omega,le_rfl⟩
-    exact ⟨hs,fun q hq => ((hb.append hu).2 q hq).trans hw⟩
-
-#print axioms packD850_ok
-end Iris71.Geo.Radial.Quintic.Page
-end
-
-set_option autoImplicit false
-set_option maxHeartbeats 3600000
-set_option maxRecDepth 24000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Geo.Radial.Quintic.Page
-open Finset
-open scoped Classical
-variable {a : Page} {q : Tray} {s e x h l b i j k v : ℕ}
-
-def tri101 (n : ℕ) : ℕ := n*(n-1)/2
-
-theorem triStep101 (n : ℕ) : tri101 (n+1) = tri101 n + n := by
-  have hn : n ≤ n*n := by
-    by_cases hz : n = 0
-    · simp [hz]
-    exact Nat.le_mul_of_pos_right n (by omega)
-  unfold tri101
-  rw [Nat.succ_sub_one, Nat.succ_mul, Nat.mul_sub, Nat.mul_one]
-  omega
-
-def clip101 (s e k : ℕ) : ℕ := tri101 (k-s) - tri101 (k-e)
-
-theorem sumClip101 (k : ℕ) (h : s ≤ e) :
-    clip101 s e k = ∑ x ∈ Ico s e, (k-(x+1)) := by
-  have ht : tri101 (k-s) = (∑ x ∈ Ico s e, (k-(x+1))) + tri101 (k-e) := by
-    induction e, h using Nat.le_induction with
-    | base => simp
-    | succ e he ih =>
-      rw [sum_Ico_succ_top he]
-      by_cases hk : e < k
-      · rw [show k-e = k-(e+1)+1 by omega, triStep101] at ih
-        omega
-      rw [show k-e = 0 by omega] at ih
-      rw [show k-(e+1) = 0 by omega]
-      omega
-  unfold clip101
-  omega
-
-def weight101 (s e l b : ℕ) : ℕ :=
-  (e-s)*(b-l)+clip101 s e l-clip101 s e b
-
-theorem weight_eq101 (h : s ≤ e) (hl : l ≤ b) :
-    weight101 s e l b = ∑ x ∈ Ico s e, (min b (x+1)-l) := by
-  have ht : (e-s)*(b-l)+clip101 s e l =
-      (∑ x ∈ Ico s e, (min b (x+1)-l)) + clip101 s e b := by
-    rw [sumClip101 l h, sumClip101 b h, ← sum_add_distrib,
-      show (e-s)*(b-l) = ∑ _x ∈ Ico s e, (b-l) by rw [sum_const,Nat.card_Ico,smul_eq_mul],
-      ← sum_add_distrib]
-    exact sum_congr rfl (fun x _ => by omega)
-  unfold weight101
-  omega
-
-def rowT101 (a : Page) (s e h : ℕ) : ℕ → List (ℕ × ℕ) → ℕ
-  | l,[] => if h ≤ l then 0 else reject
-  | l,(b,z)::xs =>
-    if l ≤ b then weight101 s e l b * a.pointD850 s (s+1-b) l z + rowT101 a s e h b xs else reject
-
-theorem rowT101_ok (hm : a.Matches q) (ha : 0 < a.step) (hc : 0 < a.c)
-    (hs : s ≤ e) (w : List (ℕ × ℕ))
-    (hr : a.rowT101 s e (a.high850 s e) l w < reject) :
-    ∑ x ∈ Ico s e, ∑ j ∈ Ico (max l (a.low850 x)) (a.high850 x (x+1)), a.least q (x-j) j ≤
-      a.rowT101 s e (a.high850 s e) l w := by
-  induction w generalizing l with
-  | nil =>
-    rw [rowT101] at hr
-    split at hr
-    · have he : ∀ x ∈ Ico s e, a.high850 x (x+1) ≤ max l (a.low850 x) := by
-        intro x hx
-        rw [mem_Ico] at hx
-        unfold high850 at *
-        omega
-      rw [sum_eq_zero (fun x hx => by rw [Ico_eq_empty_of_le (he x hx),sum_empty])]
-      exact Nat.zero_le _
-    exact False.elim ((lt_irrefl _) hr)
-  | cons w ws ih =>
-    rcases w with ⟨b,z⟩
-    rw [rowT101] at hr ⊢
-    have hb : l ≤ b := by
-      by_contra hb
-      rw [if_neg hb] at hr
-      exact (lt_irrefl _) hr
-    rw [if_pos hb] at hr ⊢
-    have htail := ih ((Nat.le_add_left _ _).trans_lt hr)
-    refine le_trans ?_ (Nat.add_le_add le_rfl htail)
-    rw [weight_eq101 hs hb, sum_mul, ← sum_add_distrib]
-    apply sum_le_sum
-    intro x hx
-    rw [mem_Ico] at hx
-    let lns := max l (a.low850 x)
-    let hnx := a.high850 x (x+1)
-    let yn := max b (a.low850 x)
-    change ∑ j ∈ Ico lns hnx, a.least q (x-j) j ≤ _
-    by_cases hL : hnx ≤ lns
-    · rw [Ico_eq_empty_of_le hL,sum_empty]
-      exact Nat.zero_le _
-    have hLY : lns ≤ yn := max_le_max_right _ hb
-    rw [← sum_Ico_consecutive _ (show lns ≤ min yn hnx by omega) (min_le_right _ _)]
-    apply Nat.add_le_add
-    · calc
-        _ ≤ ∑ _ ∈ Ico lns (min yn hnx), a.pointD850 s (s+1-b) l z := by
-          apply sum_le_sum
-          intro j hj
-          simp only [mem_Ico,lns,yn,hnx,low850,high850] at hj
-          exact leastD850 hm (by omega) (by omega) (by omega) (by omega) ha hc z
-        _ ≤ _ := by
-          rw [sum_const,Nat.card_Ico,smul_eq_mul]
-          exact Nat.mul_le_mul_right _ (by unfold lns yn hnx high850;omega)
-    · by_cases hy : yn ≤ hnx
-      · rw [min_eq_left hy]
-      rw [min_eq_right (le_of_not_ge hy),Ico_self,sum_empty]
-      exact Nat.zero_le _
-
-theorem gatherT101 (w : List (ℕ × ℕ))
-    (cert : 0 < a.step ∧ 0 < a.c ∧ s < e ∧ v < reject ∧
-      a.rowT101 s e (a.high850 s e) (a.low850 s) w ≤ v) : a.DiagAudit s e v := by
-  obtain ⟨ha,hc,hs,hv,hw⟩ := cert
-  refine ⟨hs.le,fun q hm => le_trans ?_ hw⟩
-  refine le_trans ?_ (rowT101_ok hm ha hc hs.le w (hw.trans_lt hv))
-  apply sum_le_sum
-  intro x hx
-  rw [mem_Ico] at hx
-  have he : a.low850 s ≤ a.low850 x := by unfold low850;omega
-  rw [max_eq_right he]
-  exact le_rfl
-
-def packT101 (a : Page) (e ds : ℕ) : ℕ → List (List (ℕ × ℕ)) → ℕ
-  | s,[] => if e ≤ s then 0 else reject
-  | s,w::ws =>
-    let t := min (s+ds) e
-    a.rowT101 s t (a.high850 s t) (a.low850 s) w + packT101 a e ds t ws
-
-theorem packT101_ok (ds : ℕ) (xs : List (List (ℕ × ℕ)))
-    (cert : 0 < a.step ∧ 0 < a.c ∧ s ≤ e ∧ 0 < ds ∧ v < reject ∧
-      a.packT101 e ds s xs ≤ v) : a.DiagAudit s e v := by
-  induction xs generalizing s v with
-  | nil =>
-    obtain ⟨_,_,hs,_,hv,hw⟩ := cert
-    rw [packT101] at hw
-    split at hw
-    · exact ⟨hs,fun _ _ => by rw [Ico_eq_empty_of_le (by omega),sum_empty];exact Nat.zero_le _⟩
-    exact False.elim ((not_lt_of_ge hw) hv)
-  | cons w ws ih =>
-    obtain ⟨ha,hc,hs,hd,hv,hw⟩ := cert
-    by_cases he : e ≤ s
-    · exact ⟨hs,fun _ _ => by rw [Ico_eq_empty_of_le he,sum_empty];exact Nat.zero_le _⟩
-    rw [packT101] at hw
-    let t := min (s+ds) e
-    let b := a.rowT101 s t (a.high850 s t) (a.low850 s) w
-    let u := a.packT101 e ds t ws
-    change b+u ≤ v at hw
-    have hb : a.DiagAudit s t b :=
-      gatherT101 w ⟨ha,hc,by unfold t;omega,by omega,le_rfl⟩
-    have hu : a.DiagAudit t e u :=
-      ih ⟨ha,hc,min_le_right _ _,hd,by omega,le_rfl⟩
-    exact ⟨hs,fun q hq => ((hb.append hu).2 q hq).trans hw⟩
-
-#print axioms weight_eq101
-#print axioms gatherT101
-#print axioms packT101_ok
-end Iris71.Geo.Radial.Quintic.Page
 end

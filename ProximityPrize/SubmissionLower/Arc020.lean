@@ -1,16 +1,12 @@
-import ProximityPrize.SubmissionLower.Slateord7_8
-import ProximityPrize.SubmissionLower.PlaneGuard
+import ProximityPrize.SubmissionLower.FourthCompare
+import ProximityPrize.SubmissionLower.PlaneCurve
 import ProximityPrize.SubmissionLower.SurfaceReduced
-import ProximityPrize.SubmissionLower.Arc018
+-- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
+import ProximityPrize.SubmissionLower.MidBound
 import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.RingTheory.Localization.Ideal
-
 set_option linter.all false
 set_option Elab.async false
-
-section UnitArc020
--- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-
 section
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -211,7 +207,7 @@ structure Gate (a w b u r t z n m L₀ : ℕ) (s f κ ε τ σ : ℚ) : Prop whe
   cap : costM b u s b u ≤ κ
   horizontal : ((a+3:ℕ):ℚ)*20 ≤ τ*s
   vertical : ((w+3:ℕ):ℚ) ≤ τ*vRate u
-  margin : 117790*costM b u s (a+3) (w+3)*τ*min (density f n+κ/2) (2*density f n+κ/6) ≤ ε^2*f
+  margin : 117576*costM b u s (a+3) (w+3)*τ*min (density f n+κ/2) (2*density f n+κ/6) ≤ ε^2*f
   valid : Valid (costH b u s) (costM b u s b u) (costM b u s r t)
     (costM b u s (a+3) (w+3) + ε + z*costM b u s r t) (density f n)
     (depthBound a r z L₀) m (occupancy a w b u r t z a) κ σ
@@ -243,8 +239,8 @@ theorem blend (h₁ : Gate a w l u r t z n m L₀ s₁ f κ ε τ σ)
 variable (h : Gate a w b u r t z n m L₀ s f κ ε τ σ)
 include h
 
-theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 275)
-    (hl : 1 ≤ l) (hl' : l ≤ 275) (he : l*s = j) :
+theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 251)
+    (hl : 1 ≤ l) (hl' : l ≤ 251) (he : l*s = j) :
     ∃ B : Box Coord,∃ l, Gauge B b u l s := by
   apply gauge hu hb h.first _ hl hl' he
   rcases b with _|b
@@ -299,9 +295,9 @@ def Licensed (a w b u r t z n : ℕ) (f σ : ℚ) : Prop :=
   ∃ (B : Box Coord) (l m L₀ : ℕ) (s κ ε τ : ℚ),
     b ≤ m ∧ 0 < L₀ ∧ L₀ ≤ b ∧ 0 < ε ∧ 0 ≤ τ ∧ Gauge B b u l s ∧ Gate a w b u r t z n m L₀ s f κ ε τ σ
 
-theorem bracket {s₁ s₂ : ℕ} (hl : l ≤ b) (hv : b ≤ v) (hc : v ≤ 275) :
+theorem bracket {s₁ s₂ : ℕ} (hl : l ≤ b) (hv : b ≤ v) (hc : v ≤ 251) :
     ∃ (p q : ℚ) (i j : ℕ),0 ≤ p ∧ 0 ≤ q ∧ p+q=1 ∧ (b:ℚ)=p*l+q*v ∧
-      1 ≤ i ∧ i ≤ 275 ∧ i*(p*s₁+q*s₂) = (j:ℚ) := by
+      1 ≤ i ∧ i ≤ 251 ∧ i*(p*s₁+q*s₂) = (j:ℚ) := by
   rcases lt_or_eq_of_le (hl.trans hv) with ht|ht
   · have h₀ : (0:ℚ) < (v:ℚ)-l := sub_pos.mpr (by exact_mod_cast ht)
     have h₁ : (l:ℚ) ≤ b := by exact_mod_cast hl
@@ -324,14 +320,14 @@ theorem Licensed.between {s₁ s₂ : ℕ} (hl₀ : 0 < l)
     (h₁ : Gate a w l u r t z n v l (s₁:ℚ) f κ ε τ σ)
     (h₂ : Gate a w v u r t z n v l (s₂:ℚ) f κ ε τ σ)
     (hε : 0 < ε) (hτ : 0 ≤ τ)
-    (hu : 3 ≤ u) (hc : v ≤ 275) (hl : l ≤ b) (hv : b ≤ v) :
+    (hu : 3 ≤ u) (hc : v ≤ 251) (hl : l ≤ b) (hv : b ≤ v) :
     Licensed a w b u r t z n f σ := by
   obtain ⟨p,q,i,j,hp,hq,hs,hb,hi,hi',he⟩ := bracket (s₁:=s₁) (s₂:=s₂) hl hv hc
   have hh := Gate.blend h₁ h₂ hp hq hs hb rfl
   obtain ⟨B,l,hg⟩ := hh.gauge_for hu (hv.trans hc) hi hi' he
   exact ⟨B,l,_,_,_,_,_,_,hv,hl₀,hl,hε,hτ,hg,hh⟩
 
-theorem origin_gauge (hu : 3 ≤ u) (hb : b ≤ 275) :
+theorem origin_gauge (hu : 3 ≤ u) (hb : b ≤ 251) :
     ∃ B : Box Coord,∃ l,Gauge B b u l (originRate b u) := by
   have h₁ : 33*vRate u ≤ originRate b u := le_max_left ..
   have h₂ : 40*(b-1) ≤ originRate b u := le_max_right ..
@@ -391,7 +387,7 @@ theorem Licensed.deny (h : Licensed a w b u r t z n f σ)
     (hX : ∀ x ∈ S,eval (y x) H = 0)
     (hc : ∀ {B : Box Coord} {l : ℕ}, Band B H b u (sRate b u) (vRate u) l →
       ∀ e : J → ℕ, (∀ x ∈ S,H ∈ thick (y x) (e x)) → 0 < ∑ x ∈ S,e x →
-        B.Scene H S y e (f/(l:ℚ)^2) (117790/(l:ℚ))) : False := by
+        B.Scene H S y e (f/(l:ℚ)^2) (117576/(l:ℚ))) : False := by
   obtain ⟨B,l,m,L₀,s,κ,ε,τ,hm,hl₀,hb₀,hε,hτ,hg,ha'⟩ := h
   choose e he using fun x => Exact.of_ne (y x) hH.prime.ne_zero
   have hv (x) (hx : x ∈ S) : 0 < e x := (he x).vanishes.mp (hX x hx)
@@ -600,7 +596,7 @@ theorem TypeCap.lower_count
     (hr : r.Valid b.d) (hd : PhysicalBase k d ι n) (h₀ : ShortEq k R)
     (ht : T.Nonempty) (he : ∀ z ∈ T,eval (j₀ z) R = 0)
     (hu : 0 < u₀) (h3 : 3 ∉ R.vars)
-    (hb : b₀ ≤ y) (hdeg : y ≤ 275) (hs : 2*(y-1) ≤ s)
+    (hb : b₀ ≤ y) (hdeg : y ≤ 251) (hs : 2*(y-1) ≤ s)
     (hv : 2*u₀-1 ≤ v₀) (hw : v₀ < s) :
     (T.card:ℚ) ≤ projectedCost y u₀ s v₀ := by
   obtain ⟨i,hi,ha⟩ := hc.active_last
@@ -645,8 +641,8 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 
 local notation "ν" => algebraMap (Polynomial k) E
 
-def longSum : ℚ := 36424127570857747791725512/46204
-def shortSum : ℚ := 13585919402752646752/46204
+def longSum : ℚ := 39309206005659250002803894/46237
+def shortSum : ℚ := 14850110451521139454/46237
 
 structure Setup (f : Family) (y : K → Coord → E) where
   basis : f.Basis
@@ -662,12 +658,6 @@ structure Concrete (k : Type) [Field k] [Algebra (Polynomial k) E]
     (f : Family) (y : K → Coord → E) extends Setup f y where
   base_eq : base = algebraMap (Polynomial k) E Polynomial.X
   properties : PhysicalBase k d ι 2130706433
-  fromFamily : CharP k 2130706433 ∧ ∃ ρ : K →+* k,
-    (∀ z∈f.labels, (f.g z).natDegree ≤ 132120) ∧
-    y = fun z i => algebraMap (Polynomial k) E
-      (let P := (f.g z).map ρ
-       ![P,Polynomial.derivative P,Polynomial.derivative (Polynomial.derivative P),
-         Polynomial.derivative (Polynomial.derivative (Polynomial.derivative P))] i)
   supply' : Supply f.labels y 7619 3284 7619 (brief k f.labels y 7619) shortSum
 
 structure Incidence (f : Family) (y : K → Coord → E)
@@ -680,7 +670,7 @@ structure Full (f : Family) (y : K → Coord → E)
     (H : MvPolynomial Coord E) (b u : ℕ) (S : Finset K) : Prop
     extends Incidence f y H b u S where
   active : 3 ∈ H.vars
-  small : b ≤ 275
+  small : b ≤ 251
 
 theorem Incidence.restrict (h : Incidence f y H b u T) (hS : S ⊆ T) (hne : S.Nonempty) :
     Incidence f y H b u S :=
@@ -693,7 +683,7 @@ theorem Concrete.jets_at (g : Concrete k f y) (hS : S ⊆ f.labels) :
 
 theorem Incidence.projected (h : Incidence f y H b u T) (g : Concrete k f y)
     (hpoly : PolyBox k q H) (hq : q ≤ 1100000000)
-    (hu : 0 < u) (h₀ : 3 ∉ H.vars) (hb : b ≤ m) (hm : m ≤ 275)
+    (hu : 0 < u) (h₀ : 3 ∉ H.vars) (hb : b ≤ m) (hm : m ≤ 251)
     (hw : 2*u-1 < 2*(m-1)) :
     (T.card:ℚ) ≤ projectedCost m u (↑(2*(m-1):ℕ)) (↑(2*u-1:ℕ)) :=
   h.toTypeCap.lower_count (g.jets_at h.inside) g.rates g.properties
@@ -710,10 +700,10 @@ theorem restrict (hS : S ⊆ T) (hne : S.Nonempty) : Full f y H b u S :=
 theorem low : 3 ≤ u := h.mem_index h.active
 
 theorem derivative : pderiv 3 H ≠ 0 :=
-  active_partial (h.degree.le.trans_lt (h.small.trans_lt (by decide : 275 < 2130706433))) h.active
+  active_partial (h.degree.le.trans_lt (h.small.trans_lt (by decide : 251 < 2130706433))) h.active
 
 theorem unit (g : Setup f y) (hg : Gauge B b u l s) :
-    B.Scene H T y (fun _ => 1) (117790^2/(l:ℚ)^2) (117790/(l:ℚ)) :=
+    B.Scene H T y (fun _ => 1) (117576^2/(l:ℚ)^2) (117576/(l:ℚ)) :=
   (hg.band h.toTypeCap h.active).unit g.rates (by decide)
     (g.jets.sub h.inside le_rfl) h.vanishes h.nonempty
 
@@ -744,16 +734,16 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 local notation "ν" => algebraMap (Polynomial k) E
 
 def slice (b u a w : ℕ) : ℚ :=
-  (117790^2/720)*costM b u (originRate b u) a w
+  (117576^2/720)*costM b u (originRate b u) a w
 
 def discard (b u : ℕ) : ℚ := slice b u b u
 
 theorem Gauge.convert (h : Gauge B b u l (originRate b u)) (a w : ℕ) :
-    (117790^2/(l:ℚ)^2)*mixed B.a B.b b u a w = slice b u a w := by
+    (117576^2/(l:ℚ)^2)*mixed B.a B.b b u a w = slice b u a w := by
   rw [slice,←h.mixed_eq,←renormalize h.speed.pos]
   ring
 
-theorem slice_pos (hu : 3 ≤ u) (hb : b ≤ 275) (a w : ℕ) : 0 ≤ slice b u a w := by
+theorem slice_pos (hu : 3 ≤ u) (hb : b ≤ 251) (a w : ℕ) : 0 ≤ slice b u a w := by
   obtain ⟨B,l,hg⟩ := origin_gauge hu hb
   rw [slice,←hg.mixed_eq]
   exact mul_nonneg (by positivity) (charge_nonneg hg.toRoom ..)
@@ -787,10 +777,10 @@ theorem prior (g : Setup f y)
   exact hh
 
 theorem graph_count (g : Concrete k f y) (hF : ShortEq k H) (hu : u = v+2)
-    (hs : m ≤ 18) (hv : 0 < v) (hv' : v ≤ 3) (hy : b ≤ m+1) (hw : v ≤ m)
+    (hs : m ≤ 19) (hv : 0 < v) (hv' : v ≤ 3) (hy : b ≤ m+1) (hw : v ≤ m)
     (h₁ : firstCost m v ≤ A)
     (h₂ : pderiv 2 (pderiv 3 H) ≠ 0 → 3 ≤ v → secondCost m v ≤ A) :
-    (T.card:ℚ) ≤ 568400000000000*A + discard b u := by
+    (T.card:ℚ) ≤ 566000000000000*A + discard b u := by
   subst u
   obtain ⟨B,l,hg⟩ := origin_gauge h.low h.small
   rw [discard,←hg.convert]
@@ -824,31 +814,22 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 local notation "ν" => algebraMap (Polynomial k) E
 
 def Plain (b u r t z n : ℕ) :=
-  Licensed 144500 63000 b u r t z n (117790^2) longSum
+  Licensed 144500 63000 b u r t z n (117576^2) longSum
 
-def tierFee (y u : ℕ) : ℕ :=
-  if y ≤ 248 ∧ 15 ≤ u ∧ u ≤ 107 then max (Trace.price (vRate u)) 6102549800 else 7718000000
+def tierFee (u : ℕ) : ℕ :=
+  if 15 ≤ u ∧ u ≤ 98 then max (Trace.price (vRate u)) 6102549800 else 7702000000
 
-theorem tier_pos (y u : ℕ) : 0 < (tierFee y u:ℚ) := by
+theorem tier_pos (u : ℕ) : 0 < (tierFee u:ℚ) := by
   unfold tierFee
   split
   · unfold Trace.price Trace.buffer
     positivity
   norm_num
 
-def Supplemental (b u r t z n : ℕ) : Prop :=
-  ∀ {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
-    {k : Type} [Field k] [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
-    {f : Family} {T : Finset K} {y : K → Coord → E}
-    {H D : MvPolynomial Coord E} {m : ℕ},
-    Full f y H b u T → Concrete k f y → Prior D f.labels y 144500 63000 r t z →
-      (∀ x ∈ T,eval (y x) D ≠ 0) → Accessible (Ideal.span {H}) → PolyBox k m H →
-      m ≤ 1100000000 → 0 < n → T.card < n
-
 def Afford (b u r t z n : ℕ) :=
-  Supplemental b u r t z n ∨ Plain b u r t z n ∨
+  Plain b u r t z n ∨
     ((occupancy 7619 3284 b u r t z 7619:ℚ) < shortSum ∧
-      ∃ y, b ≤ y ∧ Licensed 144500 63000 b u r t z n (tierFee y u) longSum)
+      Licensed 144500 63000 b u r t z n (if b ≤ 229 then tierFee u else 7702000000) longSum)
 
 theorem Incidence.coprime (h : Incidence f y H b u T)
     (hd : ∀ z ∈ T,eval (y z) D ≠ 0) : IsRelPrime D H := by
@@ -881,35 +862,44 @@ theorem afford (g : Concrete k f y) (hp : Prior D f.labels y 144500 63000 r t z)
     (ha : Accessible (Ideal.span {H})) (hR : PolyBox k m H)
     (hm : m ≤ 1100000000) (h₀ : 0 < n) (he : Afford b u r t z n) :
     T.card < n := by
-  rcases he with he|he|⟨hs₀,y₁,hy₁,he⟩
-  · exact he h g hp hd ha hR hm h₀
+  rcases he with he|⟨hs₀,he⟩
   · exact h.plain g.toSetup hp hd ha h₀ he
+  let cost : ℚ := if b ≤ 229 then tierFee u else 7702000000
+  have hc : 0 < (cost:ℚ) := by
+    unfold cost
+    split
+    · exact tier_pos u
+    · norm_num
   have hx := g.supply'.auxiliary (hp.narrow (by decide) (by decide) le_rfl le_rfl le_rfl)
     h.toTypeCap h.derivative (h.coprime hd) (by decide) hs₀
   by_contra! hn
   obtain ⟨S,hS,hs⟩ := exists_subset_card_eq hn
   refine Licensed.deny he g.supply hp h.toTypeCap h.active h.derivative ha
-    (tier_pos y₁ u) (hS.trans h.inside) hs (card_pos.mp (hs.symm ▸ h₀))
+    hc (hS.trans h.inside) hs (card_pos.mp (hs.symm ▸ h₀))
     (fun x hx => hd x (hS hx)) (fun x hx => h.vanishes x (hS hx)) ?_
   intro B l hb e ho hw
   have hj := g.jets_at (hS.trans h.inside)
   obtain ⟨F,hF,hdeg,hfw,hsf,hv⟩ := hx.subset (hS.trans h.inside)
-  refine hb.scene g.rates (by decide) hj ho hw (tier_pos y₁ u).le ?_
-  unfold tierFee
+  refine hb.scene g.rates (by decide) hj ho hw hc.le ?_
   split
-  · rename_i hu
-    obtain ⟨κ₀,hι⟩ := g.properties.inclusion
-    have hn' := g.properties.length
-    have hx' := g.rates.bounds.2.2.1
-    have hs' := hb.small
-    refine (hj.wide_reduced (cut:=false) hb.speed hι g.properties.deriv g.properties.char g.rates
-      (by omega) g.properties.upper g.rates.ceiling hb.scale hb.multiple
-      (hb.speed.vertical.trans hb.room.flat.le)
-      (by unfold sRate vRate;omega) (by unfold vRate;omega) (by unfold sRate vRate;omega)
-      hb.law hb.deg hb.indexSpeed (by unfold sRate vRate;omega) hb.active (hy₁.trans hu.1) hu.2.2 hb.prime hR hm
-      ⟨F,hF,hdeg.trans (by decide),hfw,(by simp),hsf,hv⟩).mono ?_
-    exact div_le_div_of_nonneg_right (Nat.cast_le.mpr ((Trace.fresh_le _ _).trans (le_max_left _ _))) (by positivity)
-  exact hb.solid g.rates g.properties hj hR hm ⟨F,hF,hdeg.trans (by decide),hsf,hv⟩
+  · rename_i hcap
+    unfold tierFee
+    split
+    · rename_i hu
+      obtain ⟨κ₀,hι⟩ := g.properties.inclusion
+      have hn' := g.properties.length
+      have hx' := g.rates.bounds.2.2.1
+      have hs' := hcap
+      refine (hj.wide_reduced (cut:=false) hb.speed hι g.properties.deriv g.properties.char g.rates
+        (by omega) g.properties.upper g.rates.ceiling hb.scale hb.multiple
+        (hb.speed.vertical.trans hb.room.flat.le)
+        (by unfold sRate vRate;omega) (by unfold vRate;omega) (by unfold sRate vRate;omega)
+        hb.law hb.deg hb.indexSpeed (by unfold sRate vRate;omega) hb.active hcap hu.2 hb.prime hR hm
+        ⟨F,hF,hdeg.trans (by decide),hfw,(by simp),hsf,hv⟩).mono ?_
+      exact div_le_div_of_nonneg_right (Nat.cast_le.mpr ((Trace.fresh_le _ _).trans (le_max_left _ _))) (by positivity)
+    exact hb.solid g.rates g.properties hj hR hm ⟨F,hF,hdeg.trans (by decide),hsf,hv⟩
+  
+  · exact hb.solid g.rates g.properties hj hR hm ⟨F,hF,hdeg.trans (by decide),hsf,hv⟩
 
 end Full
 end Aster71.Layers
@@ -1327,19 +1317,19 @@ variable {W : Trial}
 
 def price (W : Trial) (u : ℕ) := W.c*u*1000000000000
 def limit (W : Trial) (u : ℕ) := W.limits[u-3]?.getD 0
-def width (W : Trial) := 275-W.r
+def width (W : Trial) := 251-W.r
 
 def Conditions (W : Trial) (b u : ℕ) :=
-  3 ≤ u ∧ u ≤ 3*b ∧ b+W.r ≤ 275 ∧ u+W.t ≤ 120
+  3 ≤ u ∧ u ≤ 3*b ∧ b+W.r ≤ 251 ∧ u+W.t ≤ 109
 
 structure Checked (W : Trial) : Prop where
   rate : 0 < W.c
-  project : ∀ u : ℕ,0 < u → u+W.t ≤ 120 →
+  project : ∀ u : ℕ,0 < u → u+W.t ≤ 109 →
     2*u-1 < 2*(W.width-1) ∧
     projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u
   localPrice : ∀ b u, W.Conditions b u → W.limit u < b →
     Afford b u W.r W.t W.z (W.price u)
-  foreign : ∀ b u,3 ≤ u → u ≤ 3*b → 2*b+W.r ≤ 275 → 2*u+W.t ≤ 120 →
+  foreign : ∀ b u,3 ≤ u → u ≤ 3*b → 2*b+W.r ≤ 251 → 2*u+W.t ≤ 109 →
     discard b u < W.price (2*u) ∨ Plain b u W.r W.t W.z (W.price (2*u))
 
 theorem price_mono (W : Trial) (hu : u ≤ v) : W.price u ≤ W.price v :=
@@ -1357,7 +1347,7 @@ theorem Checked.positive (h : Checked W) (hu : 0 < u) : 0 < W.price u := by
 theorem Checked.full (h : Checked W) (g : Concrete k f y)
     (hF : PolyBox k m H) (hm : m ≤ 1100000000)
     (hh : Incidence f y H b u T) (hu : 0 < u)
-    (hb : b+W.r ≤ 275) (hw : u+W.t ≤ 120) (hx : W.price u ≤ T.card) :
+    (hb : b+W.r ≤ 251) (hw : u+W.t ≤ 109) (hx : W.price u ≤ T.card) :
     Full f y H b u T := by
   refine ⟨hh,?_,by omega⟩
   by_contra hn
@@ -1402,7 +1392,7 @@ local notation "ρ" => MvPolynomial.map (σ:=Coord) (algebraMap E L)
 theorem descent (h : W.Checked) (g : Setup f y) (hh : Full f y H b u T)
     (hp : Prior D f.labels y 144500 63000 W.r W.t W.z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
-    (hb : b+W.r ≤ 275) (hw : u+W.t ≤ 120) (hx : W.price u ≤ T.card) :
+    (hb : b+W.r ≤ 251) (hw : u+W.t ≤ 109) (hx : W.price u ≤ T.card) :
     Prime (ρ H) := by
   by_contra hn
   obtain ⟨P,hP,hp'⟩ := first_factor (L:=L) hh.toTypeCap
@@ -1422,7 +1412,7 @@ theorem descent (h : W.Checked) (g : Setup f y) (hh : Full f y H b u T)
 theorem focus (h : W.Checked) (g : Concrete k f y) (hh : Incidence f y H b u T)
     (hp : Prior D f.labels y 144500 63000 W.r W.t W.z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
-    (hu : 0 < u) (hb : b+W.r ≤ 275) (hw : u+W.t ≤ 120)
+    (hu : 0 < u) (hb : b+W.r ≤ 251) (hw : u+W.t ≤ 109)
     (hF : PolyBox k m H) (hm : m ≤ 1100000000)
     (hx : W.price u ≤ T.card) :
     Full f y H b u T ∧ Accessible (Ideal.span {H}) ∧ b ≤ W.limit u := by
@@ -1588,888 +1578,3 @@ end
 end
 
 end
-end UnitArc020
-
-section UnitMidGate
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 18000
-set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace Aster71.Layers
-open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
-open scoped Classical Pointwise
-
-local notation "Coord" => Fin 4
-variable {E J : Type} [Field E]
-  {H F G D : MvPolynomial Coord E} {x : Coord → E}
-  {B : Box Coord} {V : Submodule E (MvPolynomial Coord E)}
-  {b u i j m n a w q r t z : ℕ}
-  {T S : Finset J} {y : J → Coord → E} {e : J → ℕ}
-  {A C : ℚ}
-
-variable {s : ℚ} {l : ℕ}
-
-def MidvRate (u : ℕ) := if u ≤ 40 then 76 else max 95 (2*u-5)
-def MidsRate (b u : ℕ) := max (33*MidvRate u/20) (2*(b-1))
-
-def MidcostH (b u : ℕ) (s : ℚ) : ℚ :=
-  let v : ℚ := MidvRate u
-  ((6*b-11*u)*20*v+18*u*s)*v^2
-
-def MidcostM (b u : ℕ) (s : ℚ) (a w : ℕ) : ℚ :=
-  let v : ℚ := MidvRate u
-  v*(20*v*(6*u*a+6*w*b-11*u*w)+12*u*w*s)
-
-structure MidGauge (B : Box Coord) (b u l : ℕ) (s : ℚ) : Prop extends Room B where
-  speed : Speeds B l (MidsRate b u) (MidvRate u)
-  scale : l ≤ 22000
-  multiple : 3 ∣ l
-  hor : (B.a:ℚ)*20 = l*s
-  vert : B.b = l*MidvRate u
-  low : 3 ≤ u
-  high : b ≤ 275
-
-namespace MidGauge
-variable (h : MidGauge B b u l s)
-include h
-
-theorem volume_eq : strength B l b u = MidcostH b u s := by
-  have hl : 0 < (l:ℚ) := Nat.cast_pos.mpr h.speed.pos
-  have he : (B.a:ℚ) = l*s/20 := by linarith only [h.hor]
-  unfold strength Census.volume MidcostH
-  rw [he,h.vert,Nat.cast_mul]
-  field_simp
-  ring
-
-theorem mixed_eq (a w : ℕ) : charge B l b u a w = MidcostM b u s a w := by
-  have hl : 0 < (l:ℚ) := Nat.cast_pos.mpr h.speed.pos
-  have he : (B.a:ℚ) = l*s/20 := by linarith only [h.hor]
-  unfold charge mixed MidcostM
-  rw [he,h.vert,Nat.cast_mul]
-  field_simp
-  ring
-
-end MidGauge
-
-theorem Midgauge {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 275)
-    (hv : 33*(MidvRate u:ℚ) ≤ s) (hs : 40*((b-1:ℕ):ℚ) ≤ s)
-    (hl : 1 ≤ l) (hl' : l ≤ 275) (he : l*s = j) :
-    ∃ B : Box Coord,∃ l, MidGauge B b u l s := by
-  have h₁ : 33*(l*MidvRate u) ≤ j := by
-    have hh := mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg l)
-    exact_mod_cast (show 33*((l:ℚ)*MidvRate u) ≤ (j:ℚ) by linarith only [hh,he])
-  have h₂ : 40*(l*(b-1)) ≤ j := by
-    have hh := mul_le_mul_of_nonneg_left hs (Nat.cast_nonneg l)
-    exact_mod_cast (show 40*((l:ℚ)*((b-1:ℕ):ℚ)) ≤ (j:ℚ) by linarith only [hh,he])
-  have hv' : 0 < MidvRate u := by unfold MidvRate;split <;> omega
-  have hp : 0 < l*MidvRate u := by positivity
-  have hm : 60*l*MidvRate u < 3*j := by rw [mul_assoc];omega
-  have hn : 6*(10*l*MidvRate u) = 60*l*MidvRate u := by ring
-  have hd : 6*(10*l*MidvRate u) ≤ 3*j := hn.le.trans hm.le
-  have hq : 60*l*MidsRate b u ≤ 3*j := by
-    unfold MidsRate
-    rw [mul_max_of_nonneg _ _ (show 0 ≤ 60*l by omega)]
-    refine max_le ?_ ?_
-    · have h₃ : 20*(33*MidvRate u/20) ≤ 33*MidvRate u := by omega
-      have h₄ := Nat.mul_le_mul_left l h₃
-      rw [show 60*l*(33*MidvRate u/20) = 3*(l*(20*(33*MidvRate u/20))) by ring]
-      rw [show l*(33*MidvRate u) = 33*(l*MidvRate u) by ring] at h₄
-      omega
-    rw [show 60*l*(2*(b-1))=120*(l*(b-1)) by ring]
-    omega
-  have h₀ := standard (show 0 < 10*l*MidvRate u by positivity) hd
-  refine ⟨scalarBox _ _ (by positivity) hd,60*l,
-    ⟨h₀,hn.trans_lt hm,dvd_mul_right ..⟩,
-    ⟨h₀.first,h₀.second,by positivity,by unfold MidsRate;omega,hv',hq,hn.ge⟩,
-    by omega,by omega,?_,hn,hu,hb⟩
-  change ((3*j:ℕ):ℚ)*20 = ((60*l:ℕ):ℚ)*s
-  push_cast
-  linarith only [he]
-variable {v : ℕ} {p₀ q₀ s₁ s₂ h k h₁ h₂ k₁ k₂ : ℚ}
-variable (hp : 0 ≤ p₀) (hq : 0 ≤ q₀) (hs : p₀+q₀ = 1)
-  (hb : (b:ℚ) = p₀*l+q₀*v) (he : s = p₀*s₁+q₀*s₂)
-
-include hs hb he
-
-
-theorem MidcostH_blend (u : ℕ) :
-    MidcostH b u s = p₀*MidcostH l u s₁+q₀*MidcostH v u s₂ := by
-  unfold MidcostH
-  rw [hb,he]
-  linear_combination -220*(u:ℚ)*(MidvRate u:ℚ)^3*hs.symm
-
-theorem MidcostM_blend (u a w : ℕ) :
-    MidcostM b u s a w = p₀*MidcostM l u s₁ a w+q₀*MidcostM v u s₂ a w := by
-  unfold MidcostM
-  rw [hb,he]
-  linear_combination 20*(MidvRate u:ℚ)^2*(6*(u:ℚ)*a-11*(u:ℚ)*w)*hs.symm
-
-theorem Midself_blend (u : ℕ) :
-    MidcostM b u s b u = p₀*MidcostM l u s₁ l u+q₀*MidcostM v u s₂ v u := by
-  unfold MidcostM
-  rw [hb,he]
-  linear_combination -220*(u:ℚ)^2*(MidvRate u:ℚ)^2*hs.symm
-
-theorem Midcenter_blend (u a w r t z : ℕ) (ε : ℚ) :
-    MidcostM b u s (a+3) (w+3) + ε + z*MidcostM b u s r t =
-      p₀*(MidcostM l u s₁ (a+3) (w+3) + ε + z*MidcostM l u s₁ r t)+
-      q₀*(MidcostM v u s₂ (a+3) (w+3) + ε + z*MidcostM v u s₂ r t) := by
-  rw [MidcostM_blend hs hb he,MidcostM_blend hs hb he]
-  linear_combination ε*hs.symm
-
-end Aster71.Layers
-end
-noncomputable section
-namespace Aster71.Layers
-open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
-open scoped Classical Pointwise
-
-local notation "Coord" => Fin 4
-variable {E J : Type} [Field E]
-  {H F G D : MvPolynomial Coord E} {x : Coord → E}
-  {B : Box Coord} {V : Submodule E (MvPolynomial Coord E)}
-  {b u i j m n a w q r t z : ℕ}
-  {T S : Finset J} {y : J → Coord → E} {e : J → ℕ}
-  {A C : ℚ}
-
-variable {p₀ q₀ s s₁ s₂ κ ε τ f σ : ℚ} {l v : ℕ}
-
-variable {L₀ : ℕ}
-
-structure MidGate (a w b u r t z n m L₀ : ℕ) (s f κ ε τ σ : ℚ) : Prop where
-  first : 33*(MidvRate u:ℚ) ≤ s
-  second : 40*(b:ℚ) ≤ s+40
-  pos : 0 < MidcostH b u s
-  cap : MidcostM b u s b u ≤ κ
-  horizontal : ((a+3:ℕ):ℚ)*20 ≤ τ*s
-  vertical : ((w+3:ℕ):ℚ) ≤ τ*MidvRate u
-  margin : 117790*MidcostM b u s (a+3) (w+3)*τ*min (density f n+κ/2) (2*density f n+κ/6) ≤ ε^2*f
-  valid : Valid (MidcostH b u s) (MidcostM b u s b u) (MidcostM b u s r t)
-    (MidcostM b u s (a+3) (w+3) + ε + z*MidcostM b u s r t) (density f n)
-    (depthBound a r z L₀) m (occupancy a w b u r t z a) κ σ
-  size : a ≤ 144500
-
-namespace MidGate
-
-theorem blend (h₁ : MidGate a w l u r t z n m L₀ s₁ f κ ε τ σ)
-    (h₂ : MidGate a w v u r t z n m L₀ s₂ f κ ε τ σ)
-    (hp : 0 ≤ p₀) (hq : 0 ≤ q₀) (hs : p₀+q₀ = 1)
-    (hb : (b:ℚ) = p₀*l+q₀*v) (he : s = p₀*s₁+q₀*s₂) :
-    MidGate a w b u r t z n m L₀ s f κ ε τ σ := by
-  have hh := MidcostH_blend hs hb he u
-  have hk := Midself_blend hs hb he u
-  have hm := MidcostM_blend hs hb he u (a+3) (w+3)
-  have h₀ := blend_pos h₁.pos h₂.pos hp hq hs hh
-  refine ⟨blend_le h₁.first h₂.first hp hq (blend_const hs _) he,
-    blend_le h₁.second h₂.second hp hq ?_ ?_,h₀,
-    blend_le h₁.cap h₂.cap hp hq hk (blend_const hs _),
-    blend_le h₁.horizontal h₂.horizontal hp hq (blend_const hs _) ?_,h₁.vertical,
-    blend_le h₁.margin h₂.margin hp hq ?_ (blend_const hs _),
-    Valid.blend h₁.valid h₂.valid hp hq hs h₀ h₁.pos h₂.pos hh hk
-      (MidcostM_blend hs hb he ..) (Midcenter_blend hs hb he ..) (occupancy_blend hp hq hs hb ..),h₁.size⟩
-  · rw [hb];ring
-  · rw [he];linarith only [hs]
-  · rw [he];ring
-  rw [hm];ring
-
-variable (h : MidGate a w b u r t z n m L₀ s f κ ε τ σ)
-include h
-
-theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 275)
-    (hl : 1 ≤ l) (hl' : l ≤ 275) (he : l*s = j) :
-    ∃ B : Box Coord,∃ l, MidGauge B b u l s := by
-  apply Midgauge hu hb h.first _ hl hl' he
-  rcases b with _|b
-  · simp only [Nat.zero_sub,Nat.cast_zero,mul_zero]
-    exact le_trans (by positivity) h.first
-  have hh := h.second
-  rw [Nat.add_sub_cancel]
-  push_cast at hh
-  linarith only [hh]
-
-theorem fit (hg : MidGauge B b u l s) (ht : 0 ≤ τ) (hε : 0 < ε) :
-    Margin B b u l a w n f κ ε := by
-  have hl : 0 < (l:ℚ) := Nat.cast_pos.mpr hg.speed.pos
-  refine ⟨hε,τ,ht,?_,?_,?_⟩
-  · rw [div_mul_eq_mul_div,le_div_iff₀ hl]
-    have h₁ := mul_le_mul_of_nonneg_left h.horizontal hl.le
-    have h₂ := congrArg (fun x => τ*x) hg.hor
-    linarith only [h₁,h₂]
-  · rw [hg.vert,Nat.cast_mul,←mul_assoc,div_mul_cancel₀ _ hl.ne']
-    exact h.vertical
-  rw [hg.mixed_eq]
-  exact h.margin
-
-end MidGate
-
-end Aster71.Layers
-end
-noncomputable section
-namespace Aster71.Layers
-open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
-open scoped Classical Pointwise
-
-local notation "Coord" => Fin 4
-variable {E J : Type} [Field E]
-  {H F G D : MvPolynomial Coord E} {x : Coord → E}
-  {B : Box Coord} {V : Submodule E (MvPolynomial Coord E)}
-  {b u i j m n a w q r t z : ℕ}
-  {T S : Finset J} {y : J → Coord → E} {e : J → ℕ}
-  {A C : ℚ}
-
-variable {s κ ε τ f σ : ℚ} {l v : ℕ}
-
-def MidLicensed (a w b u r t z n : ℕ) (f σ : ℚ) : Prop :=
-  ∃ (B : Box Coord) (l m L₀ : ℕ) (s κ ε τ : ℚ),
-    b ≤ m ∧ 0 < L₀ ∧ L₀ ≤ b ∧ 0 < ε ∧ 0 ≤ τ ∧ MidGauge B b u l s ∧ MidGate a w b u r t z n m L₀ s f κ ε τ σ
-theorem MidLicensed.between {s₁ s₂ : ℕ} (hl₀ : 0 < l)
-    (h₁ : MidGate a w l u r t z n v l (s₁:ℚ) f κ ε τ σ)
-    (h₂ : MidGate a w v u r t z n v l (s₂:ℚ) f κ ε τ σ)
-    (hε : 0 < ε) (hτ : 0 ≤ τ)
-    (hu : 3 ≤ u) (hc : v ≤ 275) (hl : l ≤ b) (hv : b ≤ v) :
-    MidLicensed a w b u r t z n f σ := by
-  obtain ⟨p,q,i,j,hp,hq,hs,hb,hi,hi',he⟩ := bracket (s₁:=s₁) (s₂:=s₂) hl hv hc
-  have hh := MidGate.blend h₁ h₂ hp hq hs hb rfl
-  obtain ⟨B,l,hg⟩ := hh.gauge_for hu (hv.trans hc) hi hi' he
-  exact ⟨B,l,_,_,_,_,_,_,hv,hl₀,hl,hε,hτ,hg,hh⟩
-
-end Aster71.Layers
-end
-noncomputable section
-namespace Aster71.Layers
-open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
-open scoped Classical Pointwise
-
-local notation "Coord" => Fin 4
-variable {E J : Type} [Field E]
-  {H F G D : MvPolynomial Coord E} {x : Coord → E}
-  {B : Box Coord} {V : Submodule E (MvPolynomial Coord E)}
-  {b u i j m n a w q r t z : ℕ}
-  {T S : Finset J} {y : J → Coord → E} {e : J → ℕ}
-  {A C : ℚ}
-
-variable {s κ ε τ f σ : ℚ} {l : ℕ} {P : ℕ → MvPolynomial Coord E → Prop}
-  [Infinite E]
-
-theorem MidGate.deny {L₀ : ℕ} (h : MidGate a w b u r t z n m L₀ s f κ ε τ σ)
-    (hh : Supply T y a w a P σ) (hp : Prior D T y a w r t z)
-    (he : 0 < ε) (hτ : 0 ≤ τ) (hm : b ≤ m) (hl₀ : 0 < L₀) (hb₀ : L₀ ≤ b)
-    (hg : MidGauge B b u l s)
-    (ht : Tested B H b u l S y e f κ)
-    (hS : S ⊆ T) (hn : S.card = n) (hS' : S.Nonempty)
-    (hD : ∀ x ∈ S,eval (y x) D ≠ 0) : False := by
-  subst n
-  have h₀ : 0 < strength B l b u := hg.volume_eq.symm ▸ h.pos
-  have h₁ := hh.account hl₀ hb₀ h.size ht hp hS hD (h.fit hg hτ he) hS' h₀
-  have h₂ := h.valid S e hS' (fun x hx =>
-    ⟨ht.positive x hx,(ht.orders x hx).upper.trans (le_trans (by
-      have hd := ht.model.degree
-      rw [hg.first,one_weight] at hd
-      exact hd.le) hm)⟩) ht.budget
-  simp only [center,hg.volume_eq,hg.mixed_eq] at h₁
-  exact h₂.not_ge h₁
-
-theorem MidLicensed.deny (h : MidLicensed a w b u r t z n f σ)
-    (hh : Supply T y a w a P σ) (hp : Prior D T y a w r t z)
-    (hH : TypeCap H b u) (hi : 3 ∈ H.vars) (hd : pderiv 3 H ≠ 0)
-    (ha : Accessible (Ideal.span {H})) (hf : 0 < f)
-    (hS : S ⊆ T) (hn : S.card = n) (hS' : S.Nonempty)
-    (hD : ∀ x ∈ S,eval (y x) D ≠ 0)
-    (hX : ∀ x ∈ S,eval (y x) H = 0)
-    (hc : ∀ {B : Box Coord} {l : ℕ} {s : ℚ}, MidGauge B b u l s →
-      ∀ e : J → ℕ, (∀ x ∈ S,H ∈ thick (y x) (e x)) → 0 < ∑ x ∈ S,e x →
-        B.Scene H S y e (f/(l:ℚ)^2) (117790/(l:ℚ))) : False := by
-  obtain ⟨B,l,m,L₀,s,κ,ε,τ,hm,hl₀,hb₀,hε,hτ,hg,ha'⟩ := h
-  choose e he using fun x => Exact.of_ne (y x) hH.prime.ne_zero
-  have hv (x) (hx : x ∈ S) : 0 < e x := (he x).vanishes.mp (hX x hx)
-  have hsum : 0 < ∑ x ∈ S,e x := sum_pos hv hS'
-  have ht : Tested B H b u l S y e f κ :=
-    ⟨hH.model hg.toRoom,ha,hd,hg.speed.pos,hf,
-      hc hg e (fun x _ => (he x).contact) hsum,fun x _ => he x,hv,
-      (hg.mixed_eq _ _).le.trans ha'.cap⟩
-  exact ha'.deny hh hp hε hτ hm hl₀ hb₀ hg ht hS hn hS' hD
-
-end Aster71.Layers
-end
-end UnitMidGate
-
-section UnitFourthGate
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 18000
-set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace Aster71.Layers
-open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
-open scoped Classical Pointwise
-
-local notation "Coord" => Fin 4
-variable {E J : Type} [Field E]
-  {H F G D : MvPolynomial Coord E} {x : Coord → E}
-  {B : Box Coord} {V : Submodule E (MvPolynomial Coord E)}
-  {b u i j m n a w q r t z : ℕ}
-  {T S : Finset J} {y : J → Coord → E} {e : J → ℕ}
-  {A C : ℚ}
-
-variable {s : ℚ} {l : ℕ}
-
-def FastvRate (u : ℕ) := if u ≤ 95 then 185 else 187
-def FastsRate (_ _ : ℕ) := 442
-
-def FastcostH (b u : ℕ) (s : ℚ) : ℚ :=
-  let v : ℚ := FastvRate u
-  ((6*b-11*u)*20*v+18*u*s)*v^2
-
-def FastcostM (b u : ℕ) (s : ℚ) (a w : ℕ) : ℚ :=
-  let v : ℚ := FastvRate u
-  v*(20*v*(6*u*a+6*w*b-11*u*w)+12*u*w*s)
-
-structure FastGauge (B : Box Coord) (b u l : ℕ) (s : ℚ) : Prop extends Room B where
-  speed : Speeds B l (FastsRate b u) (FastvRate u)
-  scale : l ≤ 22000
-  multiple : 3 ∣ l
-  hor : (B.a:ℚ)*20 = l*s
-  vert : B.b = l*FastvRate u
-  low : 3 ≤ u
-  high : b ≤ 275
-
-namespace FastGauge
-variable (h : FastGauge B b u l s)
-include h
-
-theorem volume_eq : strength B l b u = FastcostH b u s := by
-  have hl : 0 < (l:ℚ) := Nat.cast_pos.mpr h.speed.pos
-  have he : (B.a:ℚ) = l*s/20 := by linarith only [h.hor]
-  unfold strength Census.volume FastcostH
-  rw [he,h.vert,Nat.cast_mul]
-  field_simp
-  ring
-
-theorem mixed_eq (a w : ℕ) : charge B l b u a w = FastcostM b u s a w := by
-  have hl : 0 < (l:ℚ) := Nat.cast_pos.mpr h.speed.pos
-  have he : (B.a:ℚ) = l*s/20 := by linarith only [h.hor]
-  unfold charge mixed FastcostM
-  rw [he,h.vert,Nat.cast_mul]
-  field_simp
-  ring
-
-end FastGauge
-
-theorem Fastgauge {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 275)
-    (hv : 33*(FastvRate u:ℚ) ≤ s) (hs : 8840 ≤ s)
-    (hl : 1 ≤ l) (hl' : l ≤ 275) (he : l*s = j) :
-    ∃ B : Box Coord,∃ l, FastGauge B b u l s := by
-  have h₁ : 33*(l*FastvRate u) ≤ j := by
-    have hh := mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg l)
-    exact_mod_cast (show 33*((l:ℚ)*FastvRate u) ≤ (j:ℚ) by linarith only [hh,he])
-  have h₂ : 8840*l ≤ j := by
-    have hh := mul_le_mul_of_nonneg_left hs (Nat.cast_nonneg l)
-    exact_mod_cast (show 8840*(l:ℚ) ≤ (j:ℚ) by linarith only [hh,he])
-  have hv' : 0 < FastvRate u := by unfold FastvRate;split <;> omega
-  have hp : 0 < l*FastvRate u := by positivity
-  have hm : 60*l*FastvRate u < 3*j := by rw [mul_assoc];omega
-  have hn : 6*(10*l*FastvRate u) = 60*l*FastvRate u := by ring
-  have hd : 6*(10*l*FastvRate u) ≤ 3*j := hn.le.trans hm.le
-  have hq : 60*l*FastsRate b u ≤ 3*j := by
-    unfold FastsRate
-    omega
-  have h₀ := standard (show 0 < 10*l*FastvRate u by positivity) hd
-  refine ⟨scalarBox _ _ (by positivity) hd,60*l,
-    ⟨h₀,hn.trans_lt hm,dvd_mul_right ..⟩,
-    ⟨h₀.first,h₀.second,by positivity,by unfold FastsRate;omega,hv',hq,hn.ge⟩,
-    by omega,by omega,?_,hn,hu,hb⟩
-  change ((3*j:ℕ):ℚ)*20 = ((60*l:ℕ):ℚ)*s
-  push_cast
-  linarith only [he]
-variable {v : ℕ} {p₀ q₀ s₁ s₂ h k h₁ h₂ k₁ k₂ : ℚ}
-variable (hp : 0 ≤ p₀) (hq : 0 ≤ q₀) (hs : p₀+q₀ = 1)
-  (hb : (b:ℚ) = p₀*l+q₀*v) (he : s = p₀*s₁+q₀*s₂)
-
-include hs hb he
-
-
-theorem FastcostH_blend (u : ℕ) :
-    FastcostH b u s = p₀*FastcostH l u s₁+q₀*FastcostH v u s₂ := by
-  unfold FastcostH
-  rw [hb,he]
-  linear_combination -220*(u:ℚ)*(FastvRate u:ℚ)^3*hs.symm
-
-theorem FastcostM_blend (u a w : ℕ) :
-    FastcostM b u s a w = p₀*FastcostM l u s₁ a w+q₀*FastcostM v u s₂ a w := by
-  unfold FastcostM
-  rw [hb,he]
-  linear_combination 20*(FastvRate u:ℚ)^2*(6*(u:ℚ)*a-11*(u:ℚ)*w)*hs.symm
-
-theorem Fastself_blend (u : ℕ) :
-    FastcostM b u s b u = p₀*FastcostM l u s₁ l u+q₀*FastcostM v u s₂ v u := by
-  unfold FastcostM
-  rw [hb,he]
-  linear_combination -220*(u:ℚ)^2*(FastvRate u:ℚ)^2*hs.symm
-
-theorem Fastcenter_blend (u a w r t z : ℕ) (ε : ℚ) :
-    FastcostM b u s (a+3) (w+3) + ε + z*FastcostM b u s r t =
-      p₀*(FastcostM l u s₁ (a+3) (w+3) + ε + z*FastcostM l u s₁ r t)+
-      q₀*(FastcostM v u s₂ (a+3) (w+3) + ε + z*FastcostM v u s₂ r t) := by
-  rw [FastcostM_blend hs hb he,FastcostM_blend hs hb he]
-  linear_combination ε*hs.symm
-
-end Aster71.Layers
-end
-noncomputable section
-namespace Aster71.Layers
-open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
-open scoped Classical Pointwise
-
-local notation "Coord" => Fin 4
-variable {E J : Type} [Field E]
-  {H F G D : MvPolynomial Coord E} {x : Coord → E}
-  {B : Box Coord} {V : Submodule E (MvPolynomial Coord E)}
-  {b u i j m n a w q r t z : ℕ}
-  {T S : Finset J} {y : J → Coord → E} {e : J → ℕ}
-  {A C : ℚ}
-
-variable {p₀ q₀ s s₁ s₂ κ ε τ f σ : ℚ} {l v : ℕ}
-
-variable {L₀ : ℕ}
-
-structure FastGate (a w b u r t z n m L₀ : ℕ) (s f κ ε τ σ : ℚ) : Prop where
-  first : 33*(FastvRate u:ℚ) ≤ s
-  second : 8840 ≤ s
-  pos : 0 < FastcostH b u s
-  cap : FastcostM b u s b u ≤ κ
-  horizontal : ((a+3:ℕ):ℚ)*20 ≤ τ*s
-  vertical : ((w+3:ℕ):ℚ) ≤ τ*FastvRate u
-  margin : 117790*FastcostM b u s (a+3) (w+3)*τ*min (density f n+κ/2) (2*density f n+κ/6) ≤ ε^2*f
-  valid : Valid (FastcostH b u s) (FastcostM b u s b u) (FastcostM b u s r t)
-    (FastcostM b u s (a+3) (w+3) + ε + z*FastcostM b u s r t) (density f n)
-    (depthBound a r z L₀) m (occupancy a w b u r t z a) κ σ
-  size : a ≤ 144500
-
-namespace FastGate
-
-theorem blend (h₁ : FastGate a w l u r t z n m L₀ s₁ f κ ε τ σ)
-    (h₂ : FastGate a w v u r t z n m L₀ s₂ f κ ε τ σ)
-    (hp : 0 ≤ p₀) (hq : 0 ≤ q₀) (hs : p₀+q₀ = 1)
-    (hb : (b:ℚ) = p₀*l+q₀*v) (he : s = p₀*s₁+q₀*s₂) :
-    FastGate a w b u r t z n m L₀ s f κ ε τ σ := by
-  have hh := FastcostH_blend hs hb he u
-  have hk := Fastself_blend hs hb he u
-  have hm := FastcostM_blend hs hb he u (a+3) (w+3)
-  have h₀ := blend_pos h₁.pos h₂.pos hp hq hs hh
-  refine ⟨blend_le h₁.first h₂.first hp hq (blend_const hs _) he,
-    blend_le h₁.second h₂.second hp hq (blend_const hs _) he,h₀,
-    blend_le h₁.cap h₂.cap hp hq hk (blend_const hs _),
-    blend_le h₁.horizontal h₂.horizontal hp hq (blend_const hs _) ?_,h₁.vertical,
-    blend_le h₁.margin h₂.margin hp hq ?_ (blend_const hs _),
-    Valid.blend h₁.valid h₂.valid hp hq hs h₀ h₁.pos h₂.pos hh hk
-      (FastcostM_blend hs hb he ..) (Fastcenter_blend hs hb he ..) (occupancy_blend hp hq hs hb ..),h₁.size⟩
-  · rw [he];ring
-  rw [hm];ring
-
-variable (h : FastGate a w b u r t z n m L₀ s f κ ε τ σ)
-include h
-
-theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 275)
-    (hl : 1 ≤ l) (hl' : l ≤ 275) (he : l*s = j) :
-    ∃ B : Box Coord,∃ l, FastGauge B b u l s := by
-  exact Fastgauge hu hb h.first h.second hl hl' he
-
-theorem fit (hg : FastGauge B b u l s) (ht : 0 ≤ τ) (hε : 0 < ε) :
-    Margin B b u l a w n f κ ε := by
-  have hl : 0 < (l:ℚ) := Nat.cast_pos.mpr hg.speed.pos
-  refine ⟨hε,τ,ht,?_,?_,?_⟩
-  · rw [div_mul_eq_mul_div,le_div_iff₀ hl]
-    have h₁ := mul_le_mul_of_nonneg_left h.horizontal hl.le
-    have h₂ := congrArg (fun x => τ*x) hg.hor
-    linarith only [h₁,h₂]
-  · rw [hg.vert,Nat.cast_mul,←mul_assoc,div_mul_cancel₀ _ hl.ne']
-    exact h.vertical
-  rw [hg.mixed_eq]
-  exact h.margin
-
-end FastGate
-
-end Aster71.Layers
-end
-noncomputable section
-namespace Aster71.Layers
-open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
-open scoped Classical Pointwise
-
-local notation "Coord" => Fin 4
-variable {E J : Type} [Field E]
-  {H F G D : MvPolynomial Coord E} {x : Coord → E}
-  {B : Box Coord} {V : Submodule E (MvPolynomial Coord E)}
-  {b u i j m n a w q r t z : ℕ}
-  {T S : Finset J} {y : J → Coord → E} {e : J → ℕ}
-  {A C : ℚ}
-
-variable {s κ ε τ f σ : ℚ} {l v : ℕ}
-
-def FastLicensed (a w b u r t z n : ℕ) (f σ : ℚ) : Prop :=
-  ∃ (B : Box Coord) (l m L₀ : ℕ) (s κ ε τ : ℚ),
-    b ≤ m ∧ 0 < L₀ ∧ L₀ ≤ b ∧ 0 < ε ∧ 0 ≤ τ ∧ FastGauge B b u l s ∧ FastGate a w b u r t z n m L₀ s f κ ε τ σ
-theorem FastLicensed.between {s₁ s₂ : ℕ} (hl₀ : 0 < l)
-    (h₁ : FastGate a w l u r t z n v l (s₁:ℚ) f κ ε τ σ)
-    (h₂ : FastGate a w v u r t z n v l (s₂:ℚ) f κ ε τ σ)
-    (hε : 0 < ε) (hτ : 0 ≤ τ)
-    (hu : 3 ≤ u) (hc : v ≤ 275) (hl : l ≤ b) (hv : b ≤ v) :
-    FastLicensed a w b u r t z n f σ := by
-  obtain ⟨p,q,i,j,hp,hq,hs,hb,hi,hi',he⟩ := bracket (s₁:=s₁) (s₂:=s₂) hl hv hc
-  have hh := FastGate.blend h₁ h₂ hp hq hs hb rfl
-  obtain ⟨B,l,hg⟩ := hh.gauge_for hu (hv.trans hc) hi hi' he
-  exact ⟨B,l,_,_,_,_,_,_,hv,hl₀,hl,hε,hτ,hg,hh⟩
-
-end Aster71.Layers
-end
-noncomputable section
-namespace Aster71.Layers
-open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
-open scoped Classical Pointwise
-
-local notation "Coord" => Fin 4
-variable {E J : Type} [Field E]
-  {H F G D : MvPolynomial Coord E} {x : Coord → E}
-  {B : Box Coord} {V : Submodule E (MvPolynomial Coord E)}
-  {b u i j m n a w q r t z : ℕ}
-  {T S : Finset J} {y : J → Coord → E} {e : J → ℕ}
-  {A C : ℚ}
-
-variable {s κ ε τ f σ : ℚ} {l : ℕ} {P : ℕ → MvPolynomial Coord E → Prop}
-  [Infinite E]
-
-theorem FastGate.deny {L₀ : ℕ} (h : FastGate a w b u r t z n m L₀ s f κ ε τ σ)
-    (hh : Supply T y a w a P σ) (hp : Prior D T y a w r t z)
-    (he : 0 < ε) (hτ : 0 ≤ τ) (hm : b ≤ m) (hl₀ : 0 < L₀) (hb₀ : L₀ ≤ b)
-    (hg : FastGauge B b u l s)
-    (ht : Tested B H b u l S y e f κ)
-    (hS : S ⊆ T) (hn : S.card = n) (hS' : S.Nonempty)
-    (hD : ∀ x ∈ S,eval (y x) D ≠ 0) : False := by
-  subst n
-  have h₀ : 0 < strength B l b u := hg.volume_eq.symm ▸ h.pos
-  have h₁ := hh.account hl₀ hb₀ h.size ht hp hS hD (h.fit hg hτ he) hS' h₀
-  have h₂ := h.valid S e hS' (fun x hx =>
-    ⟨ht.positive x hx,(ht.orders x hx).upper.trans (le_trans (by
-      have hd := ht.model.degree
-      rw [hg.first,one_weight] at hd
-      exact hd.le) hm)⟩) ht.budget
-  simp only [center,hg.volume_eq,hg.mixed_eq] at h₁
-  exact h₂.not_ge h₁
-
-theorem FastLicensed.deny (h : FastLicensed a w b u r t z n f σ)
-    (hh : Supply T y a w a P σ) (hp : Prior D T y a w r t z)
-    (hH : TypeCap H b u) (hi : 3 ∈ H.vars) (hd : pderiv 3 H ≠ 0)
-    (ha : Accessible (Ideal.span {H})) (hf : 0 < f)
-    (hS : S ⊆ T) (hn : S.card = n) (hS' : S.Nonempty)
-    (hD : ∀ x ∈ S,eval (y x) D ≠ 0)
-    (hX : ∀ x ∈ S,eval (y x) H = 0)
-    (hc : ∀ {B : Box Coord} {l : ℕ} {s : ℚ}, FastGauge B b u l s →
-      ∀ e : J → ℕ, (∀ x ∈ S,H ∈ thick (y x) (e x)) → 0 < ∑ x ∈ S,e x →
-        B.Scene H S y e (f/(l:ℚ)^2) (117790/(l:ℚ))) : False := by
-  obtain ⟨B,l,m,L₀,s,κ,ε,τ,hm,hl₀,hb₀,hε,hτ,hg,ha'⟩ := h
-  choose e he using fun x => Exact.of_ne (y x) hH.prime.ne_zero
-  have hv (x) (hx : x ∈ S) : 0 < e x := (he x).vanishes.mp (hX x hx)
-  have hsum : 0 < ∑ x ∈ S,e x := sum_pos hv hS'
-  have ht : Tested B H b u l S y e f κ :=
-    ⟨hH.model hg.toRoom,ha,hd,hg.speed.pos,hf,
-      hc hg e (fun x _ => (he x).contact) hsum,fun x _ => he x,hv,
-      (hg.mixed_eq _ _).le.trans ha'.cap⟩
-  exact ha'.deny hh hp hε hτ hm hl₀ hb₀ hg ht hS hn hS' hD
-
-end Aster71.Layers
-end
-end UnitFourthGate
-
-section UnitBasinGate
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 18000
-set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace Aster71.Layers
-open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
-open scoped Classical Pointwise
-
-local notation "Coord" => Fin 4
-variable {E J : Type} [Field E]
-  {H F G D : MvPolynomial Coord E} {x : Coord → E}
-  {B : Box Coord} {V : Submodule E (MvPolynomial Coord E)}
-  {b u i j m n a w q r t z : ℕ}
-  {T S : Finset J} {y : J → Coord → E} {e : J → ℕ}
-  {A C : ℚ}
-
-variable {s : ℚ} {l : ℕ}
-
-def DeepvRate (u : ℕ) := if u ≤ 95 then 193 else 193
-def DeepsRate (_ _ : ℕ) := 444
-
-def DeepcostH (b u : ℕ) (s : ℚ) : ℚ :=
-  let v : ℚ := DeepvRate u
-  ((6*b-11*u)*20*v+18*u*s)*v^2
-
-def DeepcostM (b u : ℕ) (s : ℚ) (a w : ℕ) : ℚ :=
-  let v : ℚ := DeepvRate u
-  v*(20*v*(6*u*a+6*w*b-11*u*w)+12*u*w*s)
-
-structure DeepGauge (B : Box Coord) (b u l : ℕ) (s : ℚ) : Prop extends Room B where
-  speed : Speeds B l (DeepsRate b u) (DeepvRate u)
-  scale : l ≤ 22000
-  multiple : 3 ∣ l
-  hor : (B.a:ℚ)*20 = l*s
-  vert : B.b = l*DeepvRate u
-  low : 3 ≤ u
-  high : b ≤ 275
-
-namespace DeepGauge
-variable (h : DeepGauge B b u l s)
-include h
-
-theorem volume_eq : strength B l b u = DeepcostH b u s := by
-  have hl : 0 < (l:ℚ) := Nat.cast_pos.mpr h.speed.pos
-  have he : (B.a:ℚ) = l*s/20 := by linarith only [h.hor]
-  unfold strength Census.volume DeepcostH
-  rw [he,h.vert,Nat.cast_mul]
-  field_simp
-  ring
-
-theorem mixed_eq (a w : ℕ) : charge B l b u a w = DeepcostM b u s a w := by
-  have hl : 0 < (l:ℚ) := Nat.cast_pos.mpr h.speed.pos
-  have he : (B.a:ℚ) = l*s/20 := by linarith only [h.hor]
-  unfold charge mixed DeepcostM
-  rw [he,h.vert,Nat.cast_mul]
-  field_simp
-  ring
-
-end DeepGauge
-
-theorem Deepgauge {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 275)
-    (hv : 33*(DeepvRate u:ℚ) ≤ s) (hs : 8880 ≤ s)
-    (hl : 1 ≤ l) (hl' : l ≤ 275) (he : l*s = j) :
-    ∃ B : Box Coord,∃ l, DeepGauge B b u l s := by
-  have h₁ : 33*(l*DeepvRate u) ≤ j := by
-    have hh := mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg l)
-    exact_mod_cast (show 33*((l:ℚ)*DeepvRate u) ≤ (j:ℚ) by linarith only [hh,he])
-  have h₂ : 8880*l ≤ j := by
-    have hh := mul_le_mul_of_nonneg_left hs (Nat.cast_nonneg l)
-    exact_mod_cast (show 8880*(l:ℚ) ≤ (j:ℚ) by linarith only [hh,he])
-  have hv' : 0 < DeepvRate u := by unfold DeepvRate;split <;> omega
-  have hp : 0 < l*DeepvRate u := by positivity
-  have hm : 60*l*DeepvRate u < 3*j := by rw [mul_assoc];omega
-  have hn : 6*(10*l*DeepvRate u) = 60*l*DeepvRate u := by ring
-  have hd : 6*(10*l*DeepvRate u) ≤ 3*j := hn.le.trans hm.le
-  have hq : 60*l*DeepsRate b u ≤ 3*j := by
-    unfold DeepsRate
-    omega
-  have h₀ := standard (show 0 < 10*l*DeepvRate u by positivity) hd
-  refine ⟨scalarBox _ _ (by positivity) hd,60*l,
-    ⟨h₀,hn.trans_lt hm,dvd_mul_right ..⟩,
-    ⟨h₀.first,h₀.second,by positivity,by unfold DeepsRate;omega,hv',hq,hn.ge⟩,
-    by omega,by omega,?_,hn,hu,hb⟩
-  change ((3*j:ℕ):ℚ)*20 = ((60*l:ℕ):ℚ)*s
-  push_cast
-  linarith only [he]
-variable {v : ℕ} {p₀ q₀ s₁ s₂ h k h₁ h₂ k₁ k₂ : ℚ}
-variable (hp : 0 ≤ p₀) (hq : 0 ≤ q₀) (hs : p₀+q₀ = 1)
-  (hb : (b:ℚ) = p₀*l+q₀*v) (he : s = p₀*s₁+q₀*s₂)
-
-include hs hb he
-
-
-theorem DeepcostH_blend (u : ℕ) :
-    DeepcostH b u s = p₀*DeepcostH l u s₁+q₀*DeepcostH v u s₂ := by
-  unfold DeepcostH
-  rw [hb,he]
-  linear_combination -220*(u:ℚ)*(DeepvRate u:ℚ)^3*hs.symm
-
-theorem DeepcostM_blend (u a w : ℕ) :
-    DeepcostM b u s a w = p₀*DeepcostM l u s₁ a w+q₀*DeepcostM v u s₂ a w := by
-  unfold DeepcostM
-  rw [hb,he]
-  linear_combination 20*(DeepvRate u:ℚ)^2*(6*(u:ℚ)*a-11*(u:ℚ)*w)*hs.symm
-
-theorem Deepself_blend (u : ℕ) :
-    DeepcostM b u s b u = p₀*DeepcostM l u s₁ l u+q₀*DeepcostM v u s₂ v u := by
-  unfold DeepcostM
-  rw [hb,he]
-  linear_combination -220*(u:ℚ)^2*(DeepvRate u:ℚ)^2*hs.symm
-
-theorem Deepcenter_blend (u a w r t z : ℕ) (ε : ℚ) :
-    DeepcostM b u s (a+3) (w+3) + ε + z*DeepcostM b u s r t =
-      p₀*(DeepcostM l u s₁ (a+3) (w+3) + ε + z*DeepcostM l u s₁ r t)+
-      q₀*(DeepcostM v u s₂ (a+3) (w+3) + ε + z*DeepcostM v u s₂ r t) := by
-  rw [DeepcostM_blend hs hb he,DeepcostM_blend hs hb he]
-  linear_combination ε*hs.symm
-
-end Aster71.Layers
-end
-noncomputable section
-namespace Aster71.Layers
-open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
-open scoped Classical Pointwise
-
-local notation "Coord" => Fin 4
-variable {E J : Type} [Field E]
-  {H F G D : MvPolynomial Coord E} {x : Coord → E}
-  {B : Box Coord} {V : Submodule E (MvPolynomial Coord E)}
-  {b u i j m n a w q r t z : ℕ}
-  {T S : Finset J} {y : J → Coord → E} {e : J → ℕ}
-  {A C : ℚ}
-
-variable {p₀ q₀ s s₁ s₂ κ ε τ f σ : ℚ} {l v : ℕ}
-
-variable {L₀ : ℕ}
-
-structure DeepGate (a w b u r t z n m L₀ : ℕ) (s f κ ε τ σ : ℚ) : Prop where
-  first : 33*(DeepvRate u:ℚ) ≤ s
-  second : 8880 ≤ s
-  pos : 0 < DeepcostH b u s
-  cap : DeepcostM b u s b u ≤ κ
-  horizontal : ((a+3:ℕ):ℚ)*20 ≤ τ*s
-  vertical : ((w+3:ℕ):ℚ) ≤ τ*DeepvRate u
-  margin : 117790*DeepcostM b u s (a+3) (w+3)*τ*min (density f n+κ/2) (2*density f n+κ/6) ≤ ε^2*f
-  valid : Valid (DeepcostH b u s) (DeepcostM b u s b u) (DeepcostM b u s r t)
-    (DeepcostM b u s (a+3) (w+3) + ε + z*DeepcostM b u s r t) (density f n)
-    (depthBound a r z L₀) m (occupancy a w b u r t z a) κ σ
-  size : a ≤ 144500
-
-namespace DeepGate
-
-theorem blend (h₁ : DeepGate a w l u r t z n m L₀ s₁ f κ ε τ σ)
-    (h₂ : DeepGate a w v u r t z n m L₀ s₂ f κ ε τ σ)
-    (hp : 0 ≤ p₀) (hq : 0 ≤ q₀) (hs : p₀+q₀ = 1)
-    (hb : (b:ℚ) = p₀*l+q₀*v) (he : s = p₀*s₁+q₀*s₂) :
-    DeepGate a w b u r t z n m L₀ s f κ ε τ σ := by
-  have hh := DeepcostH_blend hs hb he u
-  have hk := Deepself_blend hs hb he u
-  have hm := DeepcostM_blend hs hb he u (a+3) (w+3)
-  have h₀ := blend_pos h₁.pos h₂.pos hp hq hs hh
-  refine ⟨blend_le h₁.first h₂.first hp hq (blend_const hs _) he,
-    blend_le h₁.second h₂.second hp hq (blend_const hs _) he,h₀,
-    blend_le h₁.cap h₂.cap hp hq hk (blend_const hs _),
-    blend_le h₁.horizontal h₂.horizontal hp hq (blend_const hs _) ?_,h₁.vertical,
-    blend_le h₁.margin h₂.margin hp hq ?_ (blend_const hs _),
-    Valid.blend h₁.valid h₂.valid hp hq hs h₀ h₁.pos h₂.pos hh hk
-      (DeepcostM_blend hs hb he ..) (Deepcenter_blend hs hb he ..) (occupancy_blend hp hq hs hb ..),h₁.size⟩
-  · rw [he];ring
-  rw [hm];ring
-
-variable (h : DeepGate a w b u r t z n m L₀ s f κ ε τ σ)
-include h
-
-theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 275)
-    (hl : 1 ≤ l) (hl' : l ≤ 275) (he : l*s = j) :
-    ∃ B : Box Coord,∃ l, DeepGauge B b u l s := by
-  exact Deepgauge hu hb h.first h.second hl hl' he
-
-theorem fit (hg : DeepGauge B b u l s) (ht : 0 ≤ τ) (hε : 0 < ε) :
-    Margin B b u l a w n f κ ε := by
-  have hl : 0 < (l:ℚ) := Nat.cast_pos.mpr hg.speed.pos
-  refine ⟨hε,τ,ht,?_,?_,?_⟩
-  · rw [div_mul_eq_mul_div,le_div_iff₀ hl]
-    have h₁ := mul_le_mul_of_nonneg_left h.horizontal hl.le
-    have h₂ := congrArg (fun x => τ*x) hg.hor
-    linarith only [h₁,h₂]
-  · rw [hg.vert,Nat.cast_mul,←mul_assoc,div_mul_cancel₀ _ hl.ne']
-    exact h.vertical
-  rw [hg.mixed_eq]
-  exact h.margin
-
-end DeepGate
-
-end Aster71.Layers
-end
-noncomputable section
-namespace Aster71.Layers
-open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
-open scoped Classical Pointwise
-
-local notation "Coord" => Fin 4
-variable {E J : Type} [Field E]
-  {H F G D : MvPolynomial Coord E} {x : Coord → E}
-  {B : Box Coord} {V : Submodule E (MvPolynomial Coord E)}
-  {b u i j m n a w q r t z : ℕ}
-  {T S : Finset J} {y : J → Coord → E} {e : J → ℕ}
-  {A C : ℚ}
-
-variable {s κ ε τ f σ : ℚ} {l v : ℕ}
-
-def DeepLicensed (a w b u r t z n : ℕ) (f σ : ℚ) : Prop :=
-  ∃ (B : Box Coord) (l m L₀ : ℕ) (s κ ε τ : ℚ),
-    b ≤ m ∧ 0 < L₀ ∧ L₀ ≤ b ∧ 0 < ε ∧ 0 ≤ τ ∧ DeepGauge B b u l s ∧ DeepGate a w b u r t z n m L₀ s f κ ε τ σ
-theorem DeepLicensed.between {s₁ s₂ : ℕ} (hl₀ : 0 < l)
-    (h₁ : DeepGate a w l u r t z n v l (s₁:ℚ) f κ ε τ σ)
-    (h₂ : DeepGate a w v u r t z n v l (s₂:ℚ) f κ ε τ σ)
-    (hε : 0 < ε) (hτ : 0 ≤ τ)
-    (hu : 3 ≤ u) (hc : v ≤ 275) (hl : l ≤ b) (hv : b ≤ v) :
-    DeepLicensed a w b u r t z n f σ := by
-  obtain ⟨p,q,i,j,hp,hq,hs,hb,hi,hi',he⟩ := bracket (s₁:=s₁) (s₂:=s₂) hl hv hc
-  have hh := DeepGate.blend h₁ h₂ hp hq hs hb rfl
-  obtain ⟨B,l,hg⟩ := hh.gauge_for hu (hv.trans hc) hi hi' he
-  exact ⟨B,l,_,_,_,_,_,_,hv,hl₀,hl,hε,hτ,hg,hh⟩
-
-end Aster71.Layers
-end
-noncomputable section
-namespace Aster71.Layers
-open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census
-open scoped Classical Pointwise
-
-local notation "Coord" => Fin 4
-variable {E J : Type} [Field E]
-  {H F G D : MvPolynomial Coord E} {x : Coord → E}
-  {B : Box Coord} {V : Submodule E (MvPolynomial Coord E)}
-  {b u i j m n a w q r t z : ℕ}
-  {T S : Finset J} {y : J → Coord → E} {e : J → ℕ}
-  {A C : ℚ}
-
-variable {s κ ε τ f σ : ℚ} {l : ℕ} {P : ℕ → MvPolynomial Coord E → Prop}
-  [Infinite E]
-
-theorem DeepGate.deny {L₀ : ℕ} (h : DeepGate a w b u r t z n m L₀ s f κ ε τ σ)
-    (hh : Supply T y a w a P σ) (hp : Prior D T y a w r t z)
-    (he : 0 < ε) (hτ : 0 ≤ τ) (hm : b ≤ m) (hl₀ : 0 < L₀) (hb₀ : L₀ ≤ b)
-    (hg : DeepGauge B b u l s)
-    (ht : Tested B H b u l S y e f κ)
-    (hS : S ⊆ T) (hn : S.card = n) (hS' : S.Nonempty)
-    (hD : ∀ x ∈ S,eval (y x) D ≠ 0) : False := by
-  subst n
-  have h₀ : 0 < strength B l b u := hg.volume_eq.symm ▸ h.pos
-  have h₁ := hh.account hl₀ hb₀ h.size ht hp hS hD (h.fit hg hτ he) hS' h₀
-  have h₂ := h.valid S e hS' (fun x hx =>
-    ⟨ht.positive x hx,(ht.orders x hx).upper.trans (le_trans (by
-      have hd := ht.model.degree
-      rw [hg.first,one_weight] at hd
-      exact hd.le) hm)⟩) ht.budget
-  simp only [center,hg.volume_eq,hg.mixed_eq] at h₁
-  exact h₂.not_ge h₁
-
-theorem DeepLicensed.deny (h : DeepLicensed a w b u r t z n f σ)
-    (hh : Supply T y a w a P σ) (hp : Prior D T y a w r t z)
-    (hH : TypeCap H b u) (hi : 3 ∈ H.vars) (hd : pderiv 3 H ≠ 0)
-    (ha : Accessible (Ideal.span {H})) (hf : 0 < f)
-    (hS : S ⊆ T) (hn : S.card = n) (hS' : S.Nonempty)
-    (hD : ∀ x ∈ S,eval (y x) D ≠ 0)
-    (hX : ∀ x ∈ S,eval (y x) H = 0)
-    (hc : ∀ {B : Box Coord} {l : ℕ} {s : ℚ}, DeepGauge B b u l s →
-      ∀ e : J → ℕ, (∀ x ∈ S,H ∈ thick (y x) (e x)) → 0 < ∑ x ∈ S,e x →
-        B.Scene H S y e (f/(l:ℚ)^2) (117790/(l:ℚ))) : False := by
-  obtain ⟨B,l,m,L₀,s,κ,ε,τ,hm,hl₀,hb₀,hε,hτ,hg,ha'⟩ := h
-  choose e he using fun x => Exact.of_ne (y x) hH.prime.ne_zero
-  have hv (x) (hx : x ∈ S) : 0 < e x := (he x).vanishes.mp (hX x hx)
-  have hsum : 0 < ∑ x ∈ S,e x := sum_pos hv hS'
-  have ht : Tested B H b u l S y e f κ :=
-    ⟨hH.model hg.toRoom,ha,hd,hg.speed.pos,hf,
-      hc hg e (fun x _ => (he x).contact) hsum,fun x _ => he x,hv,
-      (hg.mixed_eq _ _).le.trans ha'.cap⟩
-  exact ha'.deny hh hp hε hτ hm hl₀ hb₀ hg ht hS hn hS' hD
-
-end Aster71.Layers
-end
-end UnitBasinGate

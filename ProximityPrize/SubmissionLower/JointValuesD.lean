@@ -1,167 +1,15 @@
-import ProximityPrize.SubmissionLower.JointBridge
-import ProximityPrize.SubmissionLower.JointValuesB
-import ProximityPrize.SubmissionLower.JointValuesC
-
-set_option linter.all false
+import ProximityPrize.SubmissionLower.JointReduce
+import ProximityPrize.SubmissionLower.Arc029
 set_option Elab.async false
+set_option linter.all false
 
-section UnitJointValuesD
-set_option autoImplicit false
-set_option maxHeartbeats 12000000
-set_option maxRecDepth 16000
-noncomputable section
-namespace Aster71.Contact.JointSeed
-open Finset
-open scoped Classical
-
-theorem sum3 : subtotal capacity 3 = 9917393110560 ∧ subtotal demand 3 = 34317134 := by decide +kernel
-theorem sum4 : subtotal capacity 4 = 9450488417592 ∧ subtotal demand 4 = 33097025 := by decide +kernel
-theorem sum8 : subtotal capacity 8 = 7668935349480 ∧ subtotal demand 8 = 28238289 := by decide +kernel
-theorem sum15 : subtotal capacity 15 = 4906350969456 ∧ subtotal demand 15 = 19836910 := by decide +kernel
-theorem sum19 : subtotal capacity 19 = 3554359752048 ∧ subtotal demand 19 = 15191203 := by decide +kernel
-theorem sum20 : subtotal capacity 20 = 3247988353200 ∧ subtotal demand 20 = 14079317 := by decide +kernel
-theorem sum24 : subtotal capacity 24 = 2147594818440 ∧ subtotal demand 24 = 9858805 := by decide +kernel
-theorem sum31 : subtotal capacity 31 = 742929067440 ∧ subtotal demand 31 = 3795025 := by decide +kernel
-
-end Aster71.Contact.JointSeed
-end
-end UnitJointValuesD
-
-section UnitJointTable
-set_option autoImplicit false
-set_option maxHeartbeats 3900000
-set_option maxRecDepth 16000
-noncomputable section
-namespace Aster71.Contact.JointSeed
-open Finset
-open scoped Classical
-
-def subtotals : List (ℕ × ℕ) := [
-  (11367275907336,37995825),
-  (10875941274456,36765990),
-  (10392595535856,35539961),
-  (9917393110560,34317134),
-  (9450488417592,33097025),
-  (8992035875976,31879270),
-  (8542189904736,30663625),
-  (8101104922896,29449966),
-  (7668935349480,28238289),
-  (7245835603512,27028710),
-  (6831960104016,25821465),
-  (6427463270016,24616910),
-  (6032499520536,23415521),
-  (5647223274600,22217894),
-  (5271788951232,21024745),
-  (4906350969456,19836910),
-  (4551063748296,18655345),
-  (4206081706776,17481126),
-  (3874898834520,16330922),
-  (3554359752048,15191203),
-  (3247988353200,14079317),
-  (2952599750640,12981585),
-  (2671747874544,11916052),
-  (2402218197600,10868872),
-  (2147594818440,9858805),
-  (1904633437656,8871820),
-  (1676948454456,7927410),
-  (1461265752240,7011342),
-  (1261231432680,6143872),
-  (1073544594408,5310573),
-  (901886086656,4532502),
-  (742929067440,3795025),
-  (600389310768,3120018),
-  (470913901920,2492622),
-  (0,0),
-  (0,0),
-  (0,0),
-  (0,0),
-  (0,0),
-  (0,0),
-  (0,0)]
-
-def cols (i : ℕ) := (subtotals[i]?.getD (0,0)).1
-def fees (i : ℕ) := (subtotals[i]?.getD (0,0)).2
-
-theorem read_sums (i : ℕ) (hi : i<41) :
-    subtotal capacity i = cols i ∧ subtotal demand i = fees i := by
-  interval_cases i
-  · exact sum0
-  · exact sum1
-  · exact sum2
-  · exact sum3
-  · exact sum4
-  · exact sum5
-  · exact sum6
-  · exact sum7
-  · exact sum8
-  · exact sum9
-  · exact sum10
-  · exact sum11
-  · exact sum12
-  · exact sum13
-  · exact sum14
-  · exact sum15
-  · exact sum16
-  · exact sum17
-  · exact sum18
-  · exact sum19
-  · exact sum20
-  · exact sum21
-  · exact sum22
-  · exact sum23
-  · exact sum24
-  · exact sum25
-  · exact sum26
-  · exact sum27
-  · exact sum28
-  · exact sum29
-  · exact sum30
-  · exact sum31
-  · exact sum32
-  · exact sum33
-  · exact sum34
-  · exact sum35
-  · exact sum36
-  · exact sum37
-  · exact sum38
-  · exact sum39
-  · exact sum40
-
-theorem table (g : ℕ → ℕ → ℕ → ℕ) (data : ℕ → ℕ) (h : ∀ i : ℕ,i<41 → subtotal g i = data i) :
-    rows 120 33 g = loop data 41 := by
-  unfold rows
-  rw [show 120/3+1=41 by decide,loop_eq,loop_eq]
-  exact sum_congr rfl fun i hi => h i (mem_range.mp hi)
-
-theorem join {a b c d : ℕ} (ha : a=c) (hb : b=d) (he : c=262144*d+291722800) :
-    a = 262144*b+291722800 := by rw [ha,hb,he]
-
-theorem surplus :
-    heightSum 132120 (204*178324) = 262144 * bill 204 + 291722800 := by
-  have hc := table capacity cols (fun i hi => (read_sums i hi).1)
-  have hf := table demand fees (fun i hi => (read_sums i hi).2)
-  have ha := (col_rows (show 0 < 132120 by decide) (204*178324)).symm.trans hc
-  have hb := (fee_rows 204).symm.trans hf
-  exact join ha hb (by decide +kernel)
-
-theorem small_pick {k ι : Type} [Field k] [Fintype ι] (pin msg : ι → k)
-    (hn : Fintype.card ι = 262144) :
-    ∃ F ∈ vault pin msg 204 275 120 33 132120 (204*178324),F ≠ 0 := by
-  apply pick_tile
-  rewrite [hn,surplus]
-  exact Nat.lt_add_of_pos_right (by decide)
-
-end Aster71.Contact.JointSeed
-end
-end UnitJointTable
-
-section UnitFourthRight
+section
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Aster71.Contact.JointSeed.FourthRight
+namespace Aster71.Contact.JointSeed
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
 open Layers Raw Census Koala73.Geometry.Halyard71
 open scoped Classical Pointwise
@@ -171,31 +19,31 @@ variable {k : Type} [Field k] {a b c d e f h i j l m n p q r t u v w : ℕ}
 local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
 local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
-/-- Retain the exponents with n + b + c + d ≤ 277. Decreasing the first
+/-- Retain the exponents with n + b + c + d ≤ 314. Decreasing the first
 exponent preserves this inequality, as required by translation. -/
-def topCap (n : ℕ) := 277-n
+def topCap (n : ℕ) := 314-n
 
 theorem top_anti : Antitone topCap := by
   intro i j hij
   unfold topCap
   omega
 
-def offset (n : ℕ) := if n ≤ 185 then 0 else n-topCap n
+def offset (n : ℕ) := if n ≤ 205 then 0 else n-topCap n
 
-def headroom (n g : ℕ) : Prop := n ≤ 185 ∨ g ≤ topCap n
+def headroom (n g : ℕ) : Prop := n ≤ 205 ∨ g ≤ topCap n
 instance : Decidable (headroom n m) := by unfold headroom; infer_instance
 
-def tiles := (entries 221 92 25).filter
-  (fun x => x 2 + x 3 ≤ 40 ∧ headroom x.degree (x 1+x 2+x 3))
+def tiles := (entries 251 109 30).filter
+  (fun x => x 2 + x 3 ≤ 47 ∧ headroom x.degree (x 1+x 2+x 3))
 
-theorem tile : x ∈ tiles ↔ x.degree ≤ 221 ∧ ord x ≤ 92 ∧
-    x 3 ≤ 25 ∧ x 2 + x 3 ≤ 40 ∧ headroom x.degree (x 1+x 2+x 3) := by
+theorem tile : x ∈ tiles ↔ x.degree ≤ 251 ∧ ord x ≤ 109 ∧
+    x 3 ≤ 30 ∧ x 2 + x 3 ≤ 47 ∧ headroom x.degree (x 1+x 2+x 3) := by
   rw [tiles,mem_filter,entry]
   tauto
 
 def charge (m : ℕ) (x : Shape) :=
   let i := offset x.degree
-  Tickets.Joint.fee 92 25 40 (m-i) (x 0-i) (x 1) (x 2) (x 3)
+  Tickets.Joint.fee 109 30 47 (m-i) (x 0-i) (x 1) (x 2) (x 3)
 
 def bill (m : ℕ) := ∑ x ∈ tiles,charge m x
 def keys (m : ℕ) := tiles.sigma (fun x => range (charge m x))
@@ -220,8 +68,8 @@ theorem key_mem (hx : x ∈ tiles) (hi : i < charge m x) (α : k) :
   Submodule.subset_span (Set.mem_range.mpr
     ⟨⟨⟨x,i⟩,mem_sigma.mpr ⟨hx,mem_range.mpr hi⟩⟩,rfl⟩)
 
-theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 221) (hw : b+2*c+3*d ≤ 92)
-    (hd : d ≤ 25) (hc : c+d ≤ 40) (htop : headroom (a+b+c+d) (b+c+d)) : project α m ((unitJet α).raw h a b c d) ∈ targets α m := by
+theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 251) (hw : b+2*c+3*d ≤ 109)
+    (hd : d ≤ 30) (hc : c+d ≤ 47) (htop : headroom (a+b+c+d) (b+c+d)) : project α m ((unitJet α).raw h a b c d) ∈ targets α m := by
 
   let q := a+b+c+d
   let i := offset q
@@ -254,8 +102,8 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 221) (hw : b+2*c+3*d ≤
       exact dvd_zero _
     rw [hh]
     exact Submodule.zero_mem _
-  have hs : ∀ h a b c d,b+2*c+3*d ≤ 92 → d ≤ 25 → c+d ≤ 40 →
-      h < Tickets.Joint.fee 92 25 40 (m-i) a b c d →
+  have hs : ∀ h a b c d,b+2*c+3*d ≤ 109 → d ≤ 30 → c+d ≤ 47 →
+      h < Tickets.Joint.fee 109 30 47 (m-i) a b c d →
       J.raw h a b c d ∈ coveredSubspace := by
     intro h a b c d hw hd hc hh
     change project α m (homogeneousComponent q (J.u^i * J.raw h a b c d)) ∈ targets α m
@@ -265,15 +113,15 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 221) (hw : b+2*c+3*d ≤
       have heq : i+a+b+c+d = q := by omega
       refine key_mem (x:=vec (i+a) b c d) (tile.mpr ?_) ?_ α
       · have he' : headroom (i+a+b+c+d) (b+c+d) := by
-          have : q ≤ 185 ∨ i = q-topCap q := by unfold i offset;split <;> omega
+          have : q ≤ 205 ∨ i = q-topCap q := by unfold i offset;split <;> omega
           unfold headroom
           rw [heq]
           omega
-        have hq : q ≤ 221 := ha
+        have hq : q ≤ 251 := ha
         rw [deg_eq,ord_eq]
-        exact ⟨show i+a+b+c+d ≤ 221 by omega,hw,hd,hc,he'⟩
+        exact ⟨show i+a+b+c+d ≤ 251 by omega,hw,hd,hc,he'⟩
       rw [charge,deg_eq]
-      change h < Tickets.Joint.fee 92 25 40 (m-offset (i+a+b+c+d)) (i+a-offset (i+a+b+c+d)) b c d
+      change h < Tickets.Joint.fee 109 30 47 (m-offset (i+a+b+c+d)) (i+a-offset (i+a+b+c+d)) b c d
       rw [heq,show offset q = i by rfl,Nat.add_sub_cancel_left]
       exact hh
     rw [map_zero]
@@ -283,8 +131,8 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 221) (hw : b+2*c+3*d ≤
   rw [raw,Nat.add_sub_of_le hi] at hh
   rwa [homogeneousComponent_eq_self (raw_hom ..)] at hh
 
-theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 221) (hw : b+2*c+3*d ≤ 92)
-    (hd : d ≤ 25) (hc : c+d ≤ 40) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
+theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 251) (hw : b+2*c+3*d ≤ 109)
+    (hd : d ≤ 30) (hc : c+d ≤ 47) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
     project α m (cc P*(unitJet α).raw h a b c d) ∈ targets α m := by
   induction P using Polynomial.induction_on generalizing h with
   | C x =>
@@ -302,14 +150,14 @@ theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 221) (hw : b+2*c+3*d �
     rw [he,map_add,map_smul]
     exact Submodule.add_mem _ (ih _) (Submodule.smul_mem _ _ (ih _))
 
-theorem shifted_times (α β : k) (m : ℕ) (ha : a+b+c+d ≤ 221) (hw : b+2*c+3*d ≤ 92)
-    (hd : d ≤ 25) (hc : c+d ≤ 40) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
+theorem shifted_times (α β : k) (m : ℕ) (ha : a+b+c+d ≤ 251) (hw : b+2*c+3*d ≤ 109)
+    (hd : d ≤ 30) (hc : c+d ≤ 47) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
     project α m (cc P*(cc (Polynomial.C β)+lead α)^a*(xx 0)^b*(-xx 1)^c*(xx 2)^d) ∈
       targets α m := by
   rw [add_comm _ (lead α),add_pow,mul_sum,sum_mul,sum_mul,sum_mul,map_sum]
   refine Submodule.sum_mem _ fun i hi => ?_
   have hi' : i ≤ a := Nat.le_of_lt_succ (mem_range.mp hi)
-  have ht := raw_times α 0 m (a:=i) (by omega : i+b+c+d ≤ 221) hw hd hc
+  have ht := raw_times α 0 m (a:=i) (by omega : i+b+c+d ≤ 251) hw hd hc
     (by
       rcases htop with hl|hg
       · exact Or.inl (by omega)
@@ -344,7 +192,7 @@ def collect (k : Type) [Field k] (d n : ℕ) :=
 def heightSum (d n : ℕ) := ∑ x ∈ tiles,(n-d*x.degree)
 instance collect_finite : Module.Finite k (collect k d n) := space_finite
 
-theorem collect_physical : collect k d n ≤ physical k 221 92 25 d n := by
+theorem collect_physical : collect k d n ≤ physical k 251 109 30 d n := by
   intro F hF
   apply series_mem.mpr
   intro x hx
@@ -357,9 +205,356 @@ theorem collected (α β : k) (m d n : ℕ) :
   rw [F.as_sum,map_sum]
   exact Submodule.sum_mem _ fun x hx => mono_tile α β m (series_mem.mp hF x hx).1 _
 
-end Aster71.Contact.JointSeed.FourthRight
+theorem estimate [Fintype ι] (pin msg : ι → k) (m d n : ℕ) :
+    heightSum d n ≤ Fintype.card ι * bill m + finrank k (vault pin msg m 251 109 30 d n) := by
+  rw [show heightSum d n = finrank k (collect k d n) from (series_dim ..).symm]
+  refine (simultaneous (P:=fun i => Image (pin i) m) (V:=collect k d n)
+    (W:=vault pin msg m 251 109 30 d n) (fun i => channel (pin i) (msg i) m)
+    (fun G hG he => mem_vault.mpr
+      ⟨collect_physical hG,fun i => channel_ker.mp (LinearMap.mem_ker.mpr (he i))⟩)).trans ?_
+  apply Nat.add_le_add_right
+  rw [←card_univ,←smul_eq_mul,←sum_const]
+  exact sum_le_sum fun i _ =>
+    (Submodule.finrank_mono (collected ..)).trans (targets_bound ..)
+
+theorem pick_tile [Fintype ι] (pin msg : ι → k) (hh : Fintype.card ι * bill m < heightSum d n) :
+    ∃ F ∈ vault pin msg m 251 109 30 d n,F ≠ 0 := by
+  by_contra! he
+  have hz : vault pin msg m 251 109 30 d n = ⊥ :=
+    eq_bot_iff.mpr fun F hF => (Submodule.mem_bot _).mpr (he F hF)
+  have ht := estimate pin msg m d n
+  rw [hz,finrank_bot,Nat.add_zero] at ht
+  exact hh.not_ge ht
+
+end Aster71.Contact.JointSeed
+end
 end
 
+section
+-- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+/- AsterLimits71 -/
+section
+/-! A finite interval checker for all admissible degrees and indices, bounded by each test's list. -/
+set_option maxHeartbeats 900000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Tests
+open Layers Raw Census Finset
+variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
+
+def check (p : ℕ → Bool) : ℕ → Bool
+  | 0 => true
+  | n+1 => p n && check p n
+
+theorem checked {p : ℕ → Bool} (h : check p n = true) (hi : i < n) : p i = true := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    rw [check,Bool.and_eq_true] at h
+    rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hi) with rfl|he
+    · exact h.1
+    exact ih h.2 he
+
+def limits (W : Trial) (p : ℕ → ℕ → Bool) :=
+  check (fun i =>
+    let u := i+3
+    check (fun j => if u ≤ 3*(j+1) then p (j+1) u else true) (W.limit u)) 111
+
+theorem limits_sound {p : ℕ → ℕ → Bool} (h : limits W p = true)
+    (ha : possible W b u) : p b u = true := by
+  obtain ⟨hu,hv,ht,hb⟩ := ha
+  obtain ⟨i,rfl⟩ : ∃ i,u = i+3 := ⟨u-3,by omega⟩
+  obtain ⟨j,rfl⟩ : ∃ j,b = j+1 := ⟨b-1,by omega⟩
+  have hh := checked h (show i < 111 by omega)
+  have he := checked hh (show j < W.limit (i+3) from hb)
+  exact (ite_eq_left ht).symm.trans he
+
+def checkProjection (W : Trial) :=
+  check (fun i =>
+    let u := i+1
+    let s := 2*(W.width-1)
+    let v := 2*u-1
+    decide (v < s ∧ projectedI W.width u s v (W.price u))) (109-W.t)
+
+theorem projection_sound (h : checkProjection W = true)
+    (hu : 0 < u) (hv : u+W.t ≤ 109) :
+    2*u-1 < 2*(W.width-1) ∧
+    projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u := by
+  obtain ⟨i,rfl⟩ : ∃ i,u=i+1 := ⟨u-1,by omega⟩
+  have hh := checked h (show i < 109-W.t by omega)
+  dsimp only at hh
+  exact ⟨(of_decide_eq_true hh).1,projected_sound (of_decide_eq_true hh).2⟩
+
+def pairI (W V : Trial) (b u n a v : ℕ) :=
+  let burden := n+251+V.price (109-u-v)
+  let m := target-burden-1
+  V.r ≤ b+a ∧ V.t ≤ u+v ∧ Ahead b u (primary.price u) V.z ∧
+    Ahead a v (W.price v) V.z ∧ burden < target ∧
+    (graphI a v m true ∨ u ≤ 4 ∧ 5 ≤ v ∧ primary.price v ≤ m)
+
+instance : Decidable (pairI W V b u n a v) := by
+  unfold pairI
+  dsimp only
+  infer_instance
+
+theorem pair_sound (h : pairI W V b u n a v) : Pair W V b u n a v := by
+  obtain ⟨hb,ht,h₁,h₂,h₃,h₄⟩ := h
+  refine ⟨hb,ht,h₁.sound,h₂.sound,target-(n+251+V.price (109-u-v))-1,by omega,?_⟩
+  exact h₄.imp_left graph_sound
+
+end Aster71.Tests
+end
+end
+
+/- AsterAllocation71 -/
+section
+/-! Integer certificates for the two complementary tests and the terminal small-factor ranges. -/
+set_option maxHeartbeats 900000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Tests
+open Layers Raw Census Finset
+variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
+
+def trial76 : Trial := ⟨760,17,8,4,[]⟩
+def trial78 : Trial := ⟨780,13,5,2,[6]⟩
+def trial80 : Trial := ⟨800,12,5,1,[7]⟩
+def trial88 : Trial := ⟨900,12,8,4,[]⟩
+def trial97 : Trial := ⟨970,6,9,6,[]⟩
+def trial99 : Trial := ⟨990,8,5,1,[11,5]⟩
+def trial107a : Trial := ⟨1070,3,7,6,[4]⟩
+def trial107b : Trial := ⟨1070,3,8,8,[]⟩
+def trial111 : Trial := ⟨1110,2,6,6,[12,5]⟩
+def trial135a : Trial := ⟨1350,2,5,1,[17,11,3]⟩
+def trial135b : Trial := ⟨1350,4,8,4,[]⟩
+def trial145a : Trial := ⟨1450,7,7,4,[]⟩
+def trial145b : Trial := ⟨1450,12,6,4,[2]⟩
+def trial160a : Trial := ⟨1600,5,4,2,[18,14,8]⟩
+def trial160b : Trial := ⟨1600,11,3,2,[15,12,8,2]⟩
+
+def trials := [primary,trial76,trial78,trial80,trial88,trial97,trial99,trial107a,
+  trial107b,trial111,trial135a,trial135b,trial145a,trial145b,trial160a,trial160b]
+
+def Complete := ∀ W ∈ trials,W.Checked
+
+def cascadeI (W V : Trial) (b u n : ℕ) :=
+  W ∈ trials ∧ V ∈ trials ∧ W.r ≤ b ∧ W.t ≤ u ∧ Ahead b u (primary.price u) W.z ∧
+    n+251+W.price (109-u) < target ∧
+    limits W (fun e v => decide (graphI e v (W.price v) true ∨ pairI W V b u n e v)) = true ∧
+    limits V (fun e v => decide (graphI e v (V.price v) true)) = true
+
+instance : Decidable (cascadeI W V b u n) := by unfold cascadeI;infer_instance
+
+theorem cascade_sound (h : cascadeI W V b u n) (hc : Complete) :
+    W.Checked ∧ V.Checked ∧ Cascade W V b u n := by
+  obtain ⟨hw,hv,hb,hu,h₁,h₂,h₃,h₄⟩ := h
+  refine ⟨hc W hw,hc V hv,hb,hu,h₁.sound,h₂,fun e v he => ?_,fun e v he => ?_⟩
+  · exact (of_decide_eq_true (limits_sound h₃ he)).imp graph_sound pair_sound
+  exact graph_sound (of_decide_eq_true (limits_sound h₄ he))
+
+def reduced (u : ℕ) : ℕ := ([13,15,17,19,20,20] : List ℕ)[u-3]?.getD 0
+
+def threshold (u : ℕ) : ℕ :=
+  millionBillion (([129,111,113,114] : List ℕ)[u-5]?.getD 0)
+
+def terminal (b u : ℕ) :=
+  (u=5 ∧ 13 ≤ b ∧ b ≤ 17) ∨ (u=6 ∧ 2 ≤ b ∧ b ≤ 19) ∨
+    (u=7 ∧ 3 ≤ b ∧ b ≤ 20) ∨ (u=8 ∧ 3 ≤ b ∧ b ≤ 20)
+
+instance : Decidable (terminal b u) := by unfold terminal;infer_instance
+
+def terminalI (b u n : ℕ) :=
+  terminal b u ∧ n = threshold u ∧
+  (u=5 → graphI b u n false) ∧ Below b u (251+b) (109+u) n
+
+instance : Decidable (terminalI b u n) := by unfold terminalI;infer_instance
+
+def allocation (b u : ℕ) : Trial × Trial × ℕ :=
+  if u=3 then (trial160b,trial145b,millionBillion 40)
+  else if u=4 then (trial160a,trial145a,millionBillion 45)
+  else if u=5 then
+    if b≤7 then (trial135a,trial135b,millionBillion 65)
+    else if b≤11 then (trial99,trial88,millionBillion 116)
+    else if b=12 then (trial80,trial76,threshold 5)
+    else (trial78,trial76,threshold 5)
+  else if u=6 then (trial111,trial97,threshold 6)
+  else if u=7 then (trial107a,trial76,threshold 7)
+  else (trial107b,trial76,threshold 8)
+
+def doneI (b u : ℕ) :=
+  let p := allocation b u
+  let n := p.2.2
+  graphI b u (primary.price u) true ∨
+    (cascadeI p.1 p.2.1 b u n ∧ (graphI b u n true ∨ terminalI b u n))
+
+instance : Decidable (doneI b u) := by unfold doneI;dsimp only;infer_instance
+
+def finalI (b u : ℕ) : Bool :=
+  if b ≤ reduced u then decide (doneI b u) else true
+
+end Aster71.Tests
+end
+end
+
+/- AsterAllocationTable71 -/
+section
+/-! Closed integer checks for every projected test and the complete complementary allocation. -/
+set_option maxHeartbeats 900000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Tests
+open Layers Raw Census Finset
+variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
+
+theorem complete_projection (ht : trials.all checkProjection = true) (hw : W ∈ trials) :
+    ∀ u : ℕ, 0 < u → u+W.t ≤ 109 →
+      2*u-1 < 2*(W.width-1) ∧
+      projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u :=
+  fun _ hu hv => projection_sound (List.all_eq_true.mp ht W hw) hu hv
+
+end Aster71.Tests
+end
+end
+
+/- AsterRampSum71 -/
+section
+/-! Exact sum of a positive-part descending arithmetic progression, with no case omitted at a zero endpoint. -/
+set_option maxHeartbeats 1000000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+def ramp (m s n : ℕ) :=
+  let j := min n (m/s+1)
+  (2*j*m-j*(j-1)*s)/2
+
+theorem ramp_raw (m s n : ℕ) (h : ∀ i : ℕ,i<n → i*s ≤ m) :
+    (2*n*m-n*(n-1)*s)/2 = ∑ i ∈ range n,(m-i*s) := by
+  have he : (∑ i ∈ range n,(m-i*s))+(∑ i ∈ range n,i)*s=n*m := by
+    rw [sum_mul,←sum_add_distrib]
+    conv_rhs => rw [←card_range n,←smul_eq_mul,←sum_const]
+    exact sum_congr rfl (fun i hi => Nat.sub_add_cancel (h i (mem_range.mp hi)))
+  have hf := congrArg (fun z => z*s) (sum_range_id_mul_two n)
+  have hg : 2*n*m = 2*(∑ i ∈ range n,(m-i*s))+n*(n-1)*s := by
+    linarith only [he,hf]
+  rw [hg,Nat.add_sub_cancel,Nat.mul_div_cancel_left _ (by decide)]
+
+theorem ramp_eq (hs : 0 < s) (m n : ℕ) :
+    ramp m s n = ∑ i ∈ range n,(m-i*s) := by
+  let j := min n (m/s+1)
+  have he (i : ℕ) : i < j ↔ i<n ∧ i*s ≤ m := by
+    rw [show j=min n (m/s+1) from rfl,lt_min_iff,Nat.lt_succ_iff,Nat.le_div_iff_mul_le hs]
+  refine (ramp_raw m s j (fun i hi => ((he i).mp hi).2)).trans ?_
+  refine sum_subset (range_mono (min_le_left ..)) fun i hi hn => ?_
+  rw [mem_range] at hi hn
+  rw [he] at hn
+  omega
+
+theorem cut_range (f : ℕ → ℕ) (hl : l ≤ m) (hm : m ≤ n) :
+    ∑ i ∈ range n,f i = ((∑ i ∈ range l,f i)+(∑ i ∈ range (m-l),f (l+i)))+
+      ∑ i ∈ range (n-m),f (m+i) := by
+  rw [←sum_range_add,Nat.add_sub_of_le hl,←sum_range_add,Nat.add_sub_of_le hm]
+
+end Aster71.Contact
+end
+end
+
+/- AsterFeeRamp71 -/
+section
+/-! The bounded contact fee splits into three arithmetic progressions with slopes four, three and one. -/
+set_option maxHeartbeats 1000000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+open Koala73.Geometry.Halyard71
+
+def rowCharge (m n e u : ℕ) :=
+  let l := min n (min e (u/3)+1)
+  let h := min n (max l ((u-e)/2+1))
+  ramp m 4 l + ramp (m-e-3*l) 3 (h-l) + ramp (m-u-h) 1 (n-h)
+
+theorem rowCharge_eq (m n e u : ℕ) :
+    rowCharge m n e u = ∑ i ∈ range n,(m-(i+min (min (3*i) (2*i+e)) u)) := by
+  let l := min n (min e (u/3)+1)
+  let h := min n (max l ((u-e)/2+1))
+  have hl : l ≤ h := by unfold h l;omega
+  have hh : h ≤ n := by unfold h;omega
+  unfold rowCharge
+  dsimp only
+  rw [ramp_eq (by decide),ramp_eq (by decide),ramp_eq (by decide),cut_range _ hl hh]
+  refine congrArg₂ Nat.add (congrArg₂ Nat.add ?_ ?_) ?_
+  · refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    unfold l at *
+    omega
+  · refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    unfold h l at *
+    omega
+  refine sum_congr rfl fun i hi => ?_
+  rw [mem_range] at hi
+  unfold h l at *
+  omega
+
+def rowFee (a w l m b c d : ℕ) :=
+  rowCharge m (a+1-(b+c+d)) (l-d) (Tickets.limit b c (w-(b+2*c+3*d)) (l-d))
+
+def rowCols (a d n b c r : ℕ) :=
+  ramp (n-(b+c+r)*d) d (a+1-(b+c+r))
+
+theorem rows_fee (a w l m : ℕ) :
+    rows w l (rowFee a w l m) = cost a w l m := by
+  refine rows_eq fun b c d _ _ => ?_
+  rw [rowFee,rowCharge_eq]
+  rfl
+
+theorem rows_cols (hd : 0 < d) (a w l n : ℕ) :
+    rows w l (rowCols a d n) = columns a w l d n := by
+  refine rows_eq fun b c r _ _ => ?_
+  rw [rowCols,ramp_eq hd]
+  refine sum_congr rfl fun i _ => ?_
+  rw [deg_eq,←Nat.sub_add_eq]
+  change n-((b+c+r)*d+i*d)=n-d*(i+b+c+r)
+  rw [show (b+c+r)*d+i*d=d*(i+b+c+r) by ring]
+
+end Aster71.Contact
+end
+end
+
+/- AsterSmallRows71 -/
+end
+end
+
+section
+section
 set_option autoImplicit false
 
 section JointRamp
@@ -367,26 +562,182 @@ set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 16000
 noncomputable section
-namespace Aster71.Contact.JointSeed.FourthRight
+namespace Aster71.Contact.JointSeed
 open Finset Koala73.Geometry.Halyard71 Koala73.Geometry Koala73.Pivot7101
 open scoped Classical
 
+/-- The cap on c+d adds the segment of slope two to the original row. -/
+def clippedRamp (m n r f u : ℕ) :=
+  let l := min n (min r (u/3)+1)
+  let h := min n (max l (min f ((u-r)/2)+1))
+  let j := min n (max h (u-(f+r)+1))
+  ramp m 4 l + ramp (m-r-3*l) 3 (h-l) +
+    ramp (m-(f+r)-2*h) 2 (j-h) + ramp (m-u-j) 1 (n-j)
+
+theorem by_ranges (m n r f u : ℕ) (hr : r ≤ f) (l h j : ℕ)
+    (hl : l ≤ h) (hh : h ≤ j) (hj : j ≤ n)
+    (el : ∀ a, a < n → (a < l ↔ a ≤ r ∧ 3*a ≤ u))
+    (eh : ∀ a, a < n → l ≤ a → (a < h ↔ a ≤ f ∧ 2*a ≤ u-r))
+    (ej : ∀ a, a < n → h ≤ a → (a < j ↔ a ≤ u-(f+r))) :
+    ramp m 4 l + ramp (m-r-3*l) 3 (h-l) +
+      ramp (m-(f+r)-2*h) 2 (j-h) + ramp (m-u-j) 1 (n-j) =
+      ∑ i ∈ range n,(m-(i+min (min (3*i) (2*i+r)) (min (i+f+r) u))) := by
+  rw [ramp_eq (by decide),ramp_eq (by decide),ramp_eq (by decide),ramp_eq (by decide)]
+  conv_rhs => rw [← Nat.add_sub_of_le hj, sum_range_add,cut_range _ hl hh]
+  refine congrArg₂ Nat.add (congrArg₂ Nat.add (congrArg₂ Nat.add ?_ ?_) ?_) ?_
+  · refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    obtain ⟨h1,h2⟩ := (el i (hi.trans_le (hl.trans (hh.trans hj)))).mp hi
+    rw [min_eq_left (show 3*i ≤ 2*i+r by omega),
+      min_eq_left (le_min (show 3*i ≤ i+f+r by omega) h2)]
+    omega
+  · refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    have hn : l+i < n := by omega
+    have h1 := mt (el (l+i) hn).mpr (by omega)
+    obtain ⟨h2,h3⟩ := (eh (l+i) hn (by omega)).mp (by omega)
+    rw [min_eq_right (show 2*(l+i)+r ≤ 3*(l+i) by omega),
+      min_eq_left (le_min (show 2*(l+i)+r ≤ l+i+f+r by omega) (show 2*(l+i)+r ≤ u by omega))]
+    omega
+  · refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    have hn : h+i < n := by omega
+    have h1 := mt (el (h+i) hn).mpr (by omega)
+    have h2 := mt (eh (h+i) hn (by omega)).mpr (by omega)
+    have h3 := (ej (h+i) hn (by omega)).mp (by omega)
+    rw [min_eq_left (show h+i+f+r ≤ u by omega),
+        min_eq_right (le_min (show h+i+f+r ≤ 3*(h+i) by omega) (show h+i+f+r ≤ 2*(h+i)+r by omega))]
+    omega
+  refine sum_congr rfl fun i hi => ?_
+  rw [mem_range] at hi
+  have hn : j+i < n := by omega
+  have h1 := mt (el (j+i) hn).mpr (by omega)
+  have h2 := mt (eh (j+i) hn (by omega)).mpr (by omega)
+  have h3 := mt (ej (j+i) hn (by omega)).mpr (by omega)
+  rw [min_eq_right (show u ≤ j+i+f+r by omega),
+      min_eq_right (le_min (show u ≤ 3*(j+i) by omega) (show u ≤ 2*(j+i)+r by omega))]
+  omega
+
+theorem clipped_eq (m n r f u : ℕ) (hr : r ≤ f) :
+    clippedRamp m n r f u =
+      ∑ i ∈ range n,(m-(i+min (min (3*i) (2*i+r)) (min (i+f+r) u))) := by
+  let l := min n (min r (u/3)+1)
+  let h := min n (max l (min f ((u-r)/2)+1))
+  let j := min n (max h (u-(f+r)+1))
+  have hl : l ≤ h := le_min (min_le_left ..) (le_max_left ..)
+  have hh : h ≤ j := le_min (min_le_left ..) (le_max_left ..)
+  have hj : j ≤ n := min_le_left ..
+  have el (a : ℕ) (ha : a < n) : a < l ↔ a ≤ r ∧ 3*a ≤ u := by
+    unfold l
+    rw [lt_min_iff, and_iff_right ha,Nat.lt_succ_iff,le_min_iff,
+      Nat.le_div_iff_mul_le (by decide),mul_comm]
+  have eh (a : ℕ) (ha : a < n) (hb : l ≤ a) : a < h ↔ a ≤ f ∧ 2*a ≤ u-r := by
+    unfold h
+    rw [lt_min_iff,and_iff_right ha,lt_max_iff,
+      or_iff_right (not_lt.mpr hb),Nat.lt_succ_iff,le_min_iff,
+      Nat.le_div_iff_mul_le (by decide),mul_comm]
+  have ej (a : ℕ) (ha : a < n) (hb : h ≤ a) : a < j ↔ a ≤ u-(f+r) := by
+    unfold j
+    rw [lt_min_iff,and_iff_right ha,lt_max_iff,
+      or_iff_right (not_lt.mpr hb),Nat.lt_succ_iff]
+  exact by_ranges m n r f u hr l h j hl hh hj el eh ej
+
+/-- On the inclined boundary the available room for tickets runs backwards.
+The first two pieces decrease, the third is constant, and the last increases. -/
+def reverseRamp (m z n r f u : ℕ) :=
+  let l := min n (min r (u/3)+1)
+  let h := min n (max l (min f ((u-r)/2)+1))
+  let j := min n (max h (u-(f+r)+1))
+  ramp (m-z) 2 l + ramp (m-z-r-l) 1 (h-l) +
+    (j-h)*(m-z-(f+r)) + ramp (m+n-1-z-u) 1 (n-j)
+
+theorem reverse_ranges (m z n r f u : ℕ) (hr : r ≤ f) (l h j : ℕ)
+    (hl : l ≤ h) (hh : h ≤ j) (hj : j ≤ n)
+    (el : ∀ a, a < n → (a < l ↔ a ≤ r ∧ 3*a ≤ u))
+    (eh : ∀ a, a < n → l ≤ a → (a < h ↔ a ≤ f ∧ 2*a ≤ u-r))
+    (ej : ∀ a, a < n → h ≤ a → (a < j ↔ a ≤ u-(f+r))) :
+    ramp (m-z) 2 l + ramp (m-z-r-l) 1 (h-l) +
+      (j-h)*(m-z-(f+r)) + ramp (m+n-1-z-u) 1 (n-j) =
+      ∑ i ∈ range n,(m+i-(z+min (min (3*i) (2*i+r)) (min (i+f+r) u))) := by
+  rw [ramp_eq (by decide),ramp_eq (by decide),ramp_eq (by decide)]
+  conv_rhs => rw [← Nat.add_sub_of_le hj, sum_range_add,cut_range _ hl hh]
+  refine congrArg₂ Nat.add (congrArg₂ Nat.add (congrArg₂ Nat.add ?_ ?_) ?_) ?_
+  · refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    obtain ⟨h1,h2⟩ := (el i (hi.trans_le (hl.trans (hh.trans hj)))).mp hi
+    rw [min_eq_left (show 3*i ≤ 2*i+r by omega),
+      min_eq_left (le_min (show 3*i ≤ i+f+r by omega) h2)]
+    omega
+  · refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    have hn : l+i < n := by omega
+    have h1 := mt (el (l+i) hn).mpr (by omega)
+    obtain ⟨h2,h3⟩ := (eh (l+i) hn (by omega)).mp (by omega)
+    rw [min_eq_right (show 2*(l+i)+r ≤ 3*(l+i) by omega),
+      min_eq_left (le_min (show 2*(l+i)+r ≤ l+i+f+r by omega) (show 2*(l+i)+r ≤ u by omega))]
+    omega
+  · have st (x y : ℕ) : x*y = ∑ _i ∈ range x, y := by simp
+    rw [st]
+    refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    have hn : h+i < n := by omega
+    have h1 := mt (el (h+i) hn).mpr (by omega)
+    have h2 := mt (eh (h+i) hn (by omega)).mpr (by omega)
+    have h3 := (ej (h+i) hn (by omega)).mp (by omega)
+    rw [min_eq_left (show h+i+f+r ≤ u by omega),
+        min_eq_right (le_min (show h+i+f+r ≤ 3*(h+i) by omega) (show h+i+f+r ≤ 2*(h+i)+r by omega))]
+    omega
+  conv_lhs => rw [← sum_range_reflect]
+  refine sum_congr rfl fun i hi => ?_
+  rw [mem_range] at hi
+  have hn : j+i < n := by omega
+  have h1 := mt (el (j+i) hn).mpr (by omega)
+  have h2 := mt (eh (j+i) hn (by omega)).mpr (by omega)
+  have h3 := mt (ej (j+i) hn (by omega)).mpr (by omega)
+  rw [min_eq_right (show u ≤ j+i+f+r by omega),
+      min_eq_right (le_min (show u ≤ 3*(j+i) by omega) (show u ≤ 2*(j+i)+r by omega))]
+  omega
+
+theorem reverse_eq (m z n r f u : ℕ) (hr : r ≤ f) :
+    reverseRamp m z n r f u =
+      ∑ i ∈ range n,(m+i-(z+min (min (3*i) (2*i+r)) (min (i+f+r) u))) := by
+  let l := min n (min r (u/3)+1)
+  let h := min n (max l (min f ((u-r)/2)+1))
+  let j := min n (max h (u-(f+r)+1))
+  have hl : l ≤ h := le_min (min_le_left ..) (le_max_left ..)
+  have hh : h ≤ j := le_min (min_le_left ..) (le_max_left ..)
+  have hj : j ≤ n := min_le_left ..
+  have el (a : ℕ) (ha : a < n) : a < l ↔ a ≤ r ∧ 3*a ≤ u := by
+    unfold l
+    rw [lt_min_iff, and_iff_right ha,Nat.lt_succ_iff,le_min_iff,
+      Nat.le_div_iff_mul_le (by decide),mul_comm]
+  have eh (a : ℕ) (ha : a < n) (hb : l ≤ a) : a < h ↔ a ≤ f ∧ 2*a ≤ u-r := by
+    unfold h
+    rw [lt_min_iff,and_iff_right ha,lt_max_iff,
+      or_iff_right (not_lt.mpr hb),Nat.lt_succ_iff,le_min_iff,
+      Nat.le_div_iff_mul_le (by decide),mul_comm]
+  have ej (a : ℕ) (ha : a < n) (hb : h ≤ a) : a < j ↔ a ≤ u-(f+r) := by
+    unfold j
+    rw [lt_min_iff,and_iff_right ha,lt_max_iff,
+      or_iff_right (not_lt.mpr hb),Nat.lt_succ_iff]
+  exact reverse_ranges m z n r f u hr l h j hl hh hj el eh ej
+
 def baseFee (m b c d : ℕ) :=
-  let s := 92-(b+2*c+3*d)
-  let f := 40-(c+d)
-  let r := min (25-d) f
+  let s := 109-(b+2*c+3*d)
+  let f := 47-(c+d)
+  let r := min (30-d) f
   let u := min (Tickets.limit b c s r) (min (s+f+r) ((2*s+b+f+r)/2))
-  clippedRamp m (186-(b+c+d)) r f u
+  clippedRamp m (206-(b+c+d)) r f u
 
 theorem base_eq (m b c d : ℕ) :
-    baseFee m b c d = ∑ i ∈ range (186-(b+c+d)),Tickets.Joint.fee 92 25 40 m i b c d := by
+    baseFee m b c d = ∑ i ∈ range (206-(b+c+d)),Tickets.Joint.fee 109 30 47 m i b c d := by
   dsimp only [baseFee]
   rw [clipped_eq _ _ _ _ _ (min_le_right ..)]
   refine sum_congr rfl fun i _ => ?_
   dsimp only [Tickets.Joint.fee,Tickets.Joint.saved,Tickets.pairedGain,Tickets.gain]
   simp only [min_assoc,min_comm,min_left_comm]
 
-end Aster71.Contact.JointSeed.FourthRight
+end Aster71.Contact.JointSeed
 end
 end JointRamp
 
@@ -396,30 +747,30 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Aster71.Contact.JointSeed.FourthRight
+namespace Aster71.Contact.JointSeed
 open Finset Koala73.Geometry.Halyard71 Koala73.Geometry Koala73.Pivot7101
 open scoped Classical
 
-/-- Above degree 185 the edge n + b + c + d = 277 cuts each row once. -/
-def tailLen (g : ℕ) := min (221-185) (92-g)
+/-- Above degree 205 the edge n + b + c + d = 314 cuts each row once. -/
+def tailLen (g : ℕ) := min (251-205) (109-g)
 def clipped (row : ℕ → ℕ → ℕ → ℕ) (b c d : ℕ) :=
-  if c+d ≤ 40 then row b c d else 0
+  if c+d ≤ 47 then row b c d else 0
 
 theorem count_rows (F : Shape → ℕ) (row : ℕ → ℕ → ℕ → ℕ)
-    (hs : ∀ b c d, b+2*c+3*d ≤ 92 →
-      row b c d = ∑ i ∈ range (186-(b+c+d)+tailLen (b+c+d)), F (vec i b c d)) :
-    rows 92 25 (clipped row) = ∑ x ∈ tiles,F x := by
+    (hs : ∀ b c d, b+2*c+3*d ≤ 109 →
+      row b c d = ∑ i ∈ range (206-(b+c+d)+tailLen (b+c+d)), F (vec i b c d)) :
+    rows 109 30 (clipped row) = ∑ x ∈ tiles,F x := by
   rw [tiles,sum_filter]
   refine rows_eq fun b c d hw _ => ?_
   have h0 : ∀ a, (vec a b c d).degree = a+b+c+d := by intro a;rw [deg_eq];rfl
   have h1 : ∀ a, (vec a b c d) 1+(vec a b c d) 2+(vec a b c d) 3 = b+c+d := fun _ => rfl
   have h2 : ∀ a, (vec a b c d) 2+(vec a b c d) 3 = c+d := fun _ => rfl
   simp only [h0,h1,h2,clipped]
-  by_cases hc : c+d ≤ 40
+  by_cases hc : c+d ≤ 47
   · simp only [hc,true_and,ite_true,hs b c d hw]
-    let t := 186-(b+c+d)+tailLen (b+c+d)
-    have ht : t ≤ 221+1-(b+c+d) := by unfold t tailLen; omega
-    have eq (i : ℕ) (hi : i < 221+1-(b+c+d)) :
+    let t := 206-(b+c+d)+tailLen (b+c+d)
+    have ht : t ≤ 251+1-(b+c+d) := by unfold t tailLen; omega
+    have eq (i : ℕ) (hi : i < 251+1-(b+c+d)) :
         headroom (i+b+c+d) (b+c+d) ↔ i < t := by
       unfold t tailLen headroom topCap
       omega
@@ -431,10 +782,10 @@ theorem count_rows (F : Shape → ℕ) (row : ℕ → ℕ → ℕ → ℕ)
   simp only [hc,false_and,ite_false,sum_const_zero]
 
 def rowArea (p q b c d : ℕ) :=
-  ramp (q-(b+c+d)*p) p (186-(b+c+d)+tailLen (b+c+d))
+  ramp (q-(b+c+d)*p) p (206-(b+c+d)+tailLen (b+c+d))
 
 theorem col_rows {p : ℕ} (hp : 0 < p) (q : ℕ) :
-    rows 92 25 (clipped (rowArea p q)) = heightSum p q := by
+    rows 109 30 (clipped (rowArea p q)) = heightSum p q := by
   refine count_rows _ _ ?_
   intro b c d hw
   rw [rowArea,ramp_eq hp]
@@ -456,50 +807,50 @@ theorem endSum (F : ℕ → ℕ) {t n : ℕ} (h : t ≤ n) :
 
 def edgeFee (m b c d : ℕ) :=
   let g := b+c+d
-  let s := 92-(b+2*c+3*d)
-  let f := 40-(c+d)
-  let r := min (25-d) f
+  let s := 109-(b+2*c+3*d)
+  let f := 47-(c+d)
+  let r := min (30-d) f
   let u := min (Tickets.limit b c s r) (min (s+f+r) ((2*s+b+f+r)/2))
-  reverseRamp (m+2*g) 277 (92-g) r f u -
-    reverseRamp (m+2*g) 277 (92-g-tailLen g) r f u
+  reverseRamp (m+2*g) 314 (109-g) r f u -
+    reverseRamp (m+2*g) 314 (109-g-tailLen g) r f u
 
-theorem edge_eq (m b c d : ℕ) (hw : b+2*c+3*d ≤ 92) :
+theorem edge_eq (m b c d : ℕ) (hw : b+2*c+3*d ≤ 109) :
     edgeFee m b c d =
-      ∑ j ∈ range (tailLen (b+c+d)), charge m (vec (186-(b+c+d)+j) b c d) := by
+      ∑ j ∈ range (tailLen (b+c+d)), charge m (vec (206-(b+c+d)+j) b c d) := by
   let g := b+c+d
-  let s := 92-(b+2*c+3*d)
-  let f := 40-(c+d)
-  let r := min (25-d) f
+  let s := 109-(b+2*c+3*d)
+  let f := 47-(c+d)
+  let r := min (30-d) f
   let u := min (Tickets.limit b c s r) (min (s+f+r) ((2*s+b+f+r)/2))
-  change reverseRamp (m+2*g) 277 (92-g) r f u - reverseRamp (m+2*g) 277 (92-g-tailLen g) r f u = _
+  change reverseRamp (m+2*g) 314 (109-g) r f u - reverseRamp (m+2*g) 314 (109-g-tailLen g) r f u = _
   have hr : r ≤ f := min_le_right ..
-  have hlen : tailLen g ≤ 92-g := min_le_right ..
+  have hlen : tailLen g ≤ 109-g := min_le_right ..
   rw [reverse_eq _ _ _ _ _ _ hr, reverse_eq _ _ _ _ _ _ hr, endSum _ hlen]
   refine sum_congr rfl fun j hj => ?_
   have hj' : j < tailLen g := mem_range.mp hj
-  have hg : g ≤ 92 := by unfold g;omega
-  let i := 92-g-1-j
-  let a := 186-g+j
-  have he : a+b+c+d=186+j := by unfold a g; omega
-  have ho : offset (a+b+c+d) = 2*(186+j)-277 := by
+  have hg : g ≤ 109 := by unfold g;omega
+  let i := 109-g-1-j
+  let a := 206-g+j
+  have he : a+b+c+d=206+j := by unfold a g; omega
+  have ho : offset (a+b+c+d) = 2*(206+j)-314 := by
     rw [offset,he,ite_eq_right (by omega),topCap]
     omega
-  have hi : a - (2*(186+j)-277) = i := by unfold a i; omega
-  have hg' : Tickets.pairedGain i b c s (25-d) f =
+  have hi : a - (2*(206+j)-314) = i := by unfold a i; omega
+  have hg' : Tickets.pairedGain i b c s (30-d) f =
       min (min (3*i) (2*i+r)) (min (i+f+r) u) := by
     dsimp only [Tickets.pairedGain,Tickets.gain,r,u]
     simp only [min_assoc,min_comm,min_left_comm]
   rw [charge,deg_eq]
-  change m+2*g+i-(277+min (min (3*i) (2*i+r)) (min (i+f+r) u)) =
-    Tickets.Joint.fee 92 25 40 (m-offset (a+b+c+d)) (a-offset (a+b+c+d)) b c d
+  change m+2*g+i-(314+min (min (3*i) (2*i+r)) (min (i+f+r) u)) =
+    Tickets.Joint.fee 109 30 47 (m-offset (a+b+c+d)) (a-offset (a+b+c+d)) b c d
   rw [ho,hi,Tickets.Joint.fee,Tickets.Joint.saved,← hg']
-  have hrel : 2*g+i+(2*(186+j)-277)+i=277 := by unfold i; omega
-  generalize Tickets.pairedGain i b c s (25-d) f = v
+  have hrel : 2*g+i+(2*(206+j)-314)+i=314 := by unfold i; omega
+  generalize Tickets.pairedGain i b c s (30-d) f = v
   omega
 
 def rowBill (m b c d : ℕ) := baseFee m b c d + edgeFee m b c d
 
-theorem fee_rows (m : ℕ) : rows 92 25 (clipped (rowBill m)) = bill m := by
+theorem fee_rows (m : ℕ) : rows 109 30 (clipped (rowBill m)) = bill m := by
   refine count_rows _ _ ?_
   intro b c d hw
   rw [rowBill,base_eq,edge_eq m b c d hw,sum_range_add]
@@ -507,16 +858,110 @@ theorem fee_rows (m : ℕ) : rows 92 25 (clipped (rowBill m)) = bill m := by
   refine sum_congr rfl fun i hi => ?_
   rw [mem_range] at hi
   rw [charge,deg_eq]
-  change _ = Tickets.Joint.fee 92 25 40 (m-offset (i+b+c+d)) (i-offset (i+b+c+d)) b c d
+  change _ = Tickets.Joint.fee 109 30 47 (m-offset (i+b+c+d)) (i-offset (i+b+c+d)) b c d
   rw [offset,ite_eq_left (by omega),Nat.sub_zero,Nat.sub_zero]
 
 def subtotal (g : ℕ → ℕ → ℕ → ℕ) (d : ℕ) :=
-  if d ≤ 25 then
-    loop (fun c => loop (fun b => g b c d) (92-3*d-2*c+1)) ((92-3*d)/2+1) else 0
-def capacity := clipped (rowArea 132120 (165*178324-132120))
-def demand (m : ℕ) := clipped (rowBill m)
+  if d ≤ 30 then
+    loop (fun c => loop (fun b => g b c d) (109-3*d-2*c+1)) ((109-3*d)/2+1) else 0
+def capacity := clipped (rowArea 132078 (186*178315))
+def demand := clipped (rowBill 186)
 
-end Aster71.Contact.JointSeed.FourthRight
+end Aster71.Contact.JointSeed
 end
 end JointRows
-end UnitFourthRight
+end
+
+section
+set_option autoImplicit false
+set_option maxHeartbeats 3900000
+set_option maxRecDepth 16000
+noncomputable section
+namespace Aster71.Contact.JointSeed
+open Finset
+open scoped Classical
+
+theorem sum2 : subtotal capacity 2 = 7100006851062 ∧ subtotal demand 2 = 24357465 := by decide +kernel
+theorem sum6 : subtotal capacity 6 = 5708177010522 ∧ subtotal demand 6 = 20660561 := by decide +kernel
+theorem sum10 : subtotal capacity 10 = 4434847337886 ∧ subtotal demand 10 = 16994633 := by decide +kernel
+theorem sum14 : subtotal capacity 14 = 3289008361410 ∧ subtotal demand 14 = 13376321 := by decide +kernel
+theorem sum18 : subtotal capacity 18 = 2285261671314 ∧ subtotal demand 18 = 9879616 := by decide +kernel
+theorem sum22 : subtotal capacity 22 = 1450088826318 ∧ subtotal demand 22 = 6675463 := by decide +kernel
+theorem sum26 : subtotal capacity 26 = 793818857232 ∧ subtotal demand 26 = 3901001 := by decide +kernel
+theorem sum30 : subtotal capacity 30 = 326967912480 ∧ subtotal demand 30 = 1729090 := by decide +kernel
+theorem sum34 : subtotal capacity 34 = 0 ∧ subtotal demand 34 = 0 := by decide +kernel
+
+end Aster71.Contact.JointSeed
+end
+end
+
+section
+set_option autoImplicit false
+set_option maxHeartbeats 3900000
+set_option maxRecDepth 16000
+noncomputable section
+namespace Aster71.Contact.JointSeed
+open Finset
+open scoped Classical
+
+theorem sum1 : subtotal capacity 1 = 7465426384902 ∧ subtotal demand 1 = 25287506 := by decide +kernel
+theorem sum5 : subtotal capacity 5 = 6045376272426 ∧ subtotal demand 5 = 21581858 := by decide +kernel
+theorem sum9 : subtotal capacity 9 = 4741578695790 ∧ subtotal demand 9 = 17907826 := by decide +kernel
+theorem sum13 : subtotal capacity 13 = 3563024183250 ∧ subtotal demand 13 = 14274370 := by decide +kernel
+theorem sum17 : subtotal capacity 17 = 2521495182504 ∧ subtotal demand 17 = 10734196 := by decide +kernel
+theorem sum21 : subtotal capacity 21 = 1643225735070 ∧ subtotal demand 21 = 7445600 := by decide +kernel
+theorem sum25 : subtotal capacity 25 = 941271622758 ∧ subtotal demand 25 = 4549173 := by decide +kernel
+theorem sum29 : subtotal capacity 29 = 426069075096 ∧ subtotal demand 29 = 2208591 := by decide +kernel
+theorem sum33 : subtotal capacity 33 = 0 ∧ subtotal demand 33 = 0 := by decide +kernel
+
+end Aster71.Contact.JointSeed
+end
+end
+
+section
+set_option autoImplicit false
+set_option maxHeartbeats 3900000
+set_option maxRecDepth 16000
+noncomputable section
+namespace Aster71.Contact.JointSeed
+open Finset
+open scoped Classical
+
+theorem sum0 : subtotal capacity 0 = 7837549794216 ∧ subtotal demand 0 = 26220733 := by decide +kernel
+theorem sum4 : subtotal capacity 4 = 6389841317820 ∧ subtotal demand 4 = 22504981 := by decide +kernel
+theorem sum8 : subtotal capacity 8 = 5056137745200 ∧ subtotal demand 8 = 18823405 := by decide +kernel
+theorem sum12 : subtotal capacity 12 = 3845429604612 ∧ subtotal demand 12 = 15177285 := by decide +kernel
+theorem sum16 : subtotal capacity 16 = 2766707424312 ∧ subtotal demand 16 = 11598621 := by decide +kernel
+theorem sum20 : subtotal capacity 20 = 1845958917318 ∧ subtotal demand 20 = 8233210 := by decide +kernel
+theorem sum24 : subtotal capacity 24 = 1098942911400 ∧ subtotal demand 24 = 5224591 := by decide +kernel
+theorem sum28 : subtotal capacity 28 = 536040691914 ∧ subtotal demand 28 = 2727446 := by decide +kernel
+theorem sum32 : subtotal capacity 32 = 0 ∧ subtotal demand 32 = 0 := by decide +kernel
+theorem sum36 : subtotal capacity 36 = 0 ∧ subtotal demand 36 = 0 := by decide +kernel
+
+end Aster71.Contact.JointSeed
+end
+end
+
+section
+set_option autoImplicit false
+set_option maxHeartbeats 3900000
+set_option maxRecDepth 16000
+noncomputable section
+namespace Aster71.Contact.JointSeed
+open Finset
+open scoped Classical
+
+theorem sum3 : subtotal capacity 3 = 6741431669700 ∧ subtotal demand 3 = 23430090 := by decide +kernel
+theorem sum7 : subtotal capacity 7 = 5378384009112 ∧ subtotal demand 7 = 19741050 := by decide +kernel
+theorem sum11 : subtotal capacity 11 = 4136084148492 ∧ subtotal demand 11 = 16084266 := by decide +kernel
+theorem sum15 : subtotal capacity 15 = 3023522616096 ∧ subtotal demand 15 = 12484058 := by decide +kernel
+theorem sum19 : subtotal capacity 19 = 2060966642346 ∧ subtotal demand 19 = 9049716 := by decide +kernel
+theorem sum23 : subtotal capacity 23 = 1269563049216 ∧ subtotal demand 23 = 5938986 := by decide +kernel
+theorem sum27 : subtotal capacity 27 = 659659742550 ∧ subtotal demand 27 = 3297722 := by decide +kernel
+theorem sum31 : subtotal capacity 31 = 0 ∧ subtotal demand 31 = 0 := by decide +kernel
+theorem sum35 : subtotal capacity 35 = 0 ∧ subtotal demand 35 = 0 := by decide +kernel
+
+end Aster71.Contact.JointSeed
+end
+end
+end

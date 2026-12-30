@@ -1,3 +1,4 @@
+-- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import Mathlib.Tactic
 import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.Algebra.MvPolynomial.Eval
@@ -47,11 +48,8 @@ import Mathlib.RingTheory.PowerSeries.Order
 import Mathlib.RingTheory.Regular.Free
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
-
 set_option linter.all false
 set_option Elab.async false
-
--- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 section
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

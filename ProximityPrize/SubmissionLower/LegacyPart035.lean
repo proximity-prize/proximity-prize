@@ -1,3 +1,4 @@
+-- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart031
 import ProximityPrize.SubmissionLower.LegacyPart034
 import Mathlib.Algebra.Polynomial.Derivative
@@ -8,11 +9,8 @@ import Mathlib.RingTheory.Jacobson.Ring
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.NoetherNormalization
 import Mathlib.RingTheory.Valuation.ValuationSubring
-
 set_option linter.all false
 set_option Elab.async false
-
--- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 set_option maxHeartbeats 1600000
 
 section
