@@ -14,14 +14,14 @@ namespace Aster71.Contact.JointSeed
 open Finset
 open scoped Classical
 
-theorem sum3 : subtotal capacity 3 = 9917393110560 ∧ subtotal demand 3 = 34317134 := by decide +kernel
-theorem sum4 : subtotal capacity 4 = 9450488417592 ∧ subtotal demand 4 = 33097025 := by decide +kernel
-theorem sum8 : subtotal capacity 8 = 7668935349480 ∧ subtotal demand 8 = 28238289 := by decide +kernel
-theorem sum15 : subtotal capacity 15 = 4906350969456 ∧ subtotal demand 15 = 19836910 := by decide +kernel
-theorem sum19 : subtotal capacity 19 = 3554359752048 ∧ subtotal demand 19 = 15191203 := by decide +kernel
-theorem sum20 : subtotal capacity 20 = 3247988353200 ∧ subtotal demand 20 = 14079317 := by decide +kernel
-theorem sum24 : subtotal capacity 24 = 2147594818440 ∧ subtotal demand 24 = 9858805 := by decide +kernel
-theorem sum31 : subtotal capacity 31 = 742929067440 ∧ subtotal demand 31 = 3795025 := by decide +kernel
+theorem sum3 : subtotal capacity 3 = 9917910832440 ∧ subtotal demand 3 = 34317134 := by decide +kernel
+theorem sum4 : subtotal capacity 4 = 9450981749688 ∧ subtotal demand 4 = 33097025 := by decide +kernel
+theorem sum8 : subtotal capacity 8 = 7669334857440 ∧ subtotal demand 8 = 28238289 := by decide +kernel
+theorem sum15 : subtotal capacity 15 = 4906603324816 ∧ subtotal demand 15 = 19836910 := by decide +kernel
+theorem sum19 : subtotal capacity 19 = 3554540003428 ∧ subtotal demand 19 = 15191203 := by decide +kernel
+theorem sum20 : subtotal capacity 20 = 3248152331360 ∧ subtotal demand 20 = 14079317 := by decide +kernel
+theorem sum24 : subtotal capacity 24 = 2147700862880 ∧ subtotal demand 24 = 9858805 := by decide +kernel
+theorem sum31 : subtotal capacity 31 = 742964011580 ∧ subtotal demand 31 = 3795025 := by decide +kernel
 
 end Aster71.Contact.JointSeed
 end
@@ -37,40 +37,40 @@ open Finset
 open scoped Classical
 
 def subtotals : List (ℕ × ℕ) := [
-  (11367275907336,37995825),
-  (10875941274456,36765990),
-  (10392595535856,35539961),
-  (9917393110560,34317134),
-  (9450488417592,33097025),
-  (8992035875976,31879270),
-  (8542189904736,30663625),
-  (8101104922896,29449966),
-  (7668935349480,28238289),
-  (7245835603512,27028710),
-  (6831960104016,25821465),
-  (6427463270016,24616910),
-  (6032499520536,23415521),
-  (5647223274600,22217894),
-  (5271788951232,21024745),
-  (4906350969456,19836910),
-  (4551063748296,18655345),
-  (4206081706776,17481126),
-  (3874898834520,16330922),
-  (3554359752048,15191203),
-  (3247988353200,14079317),
-  (2952599750640,12981585),
-  (2671747874544,11916052),
-  (2402218197600,10868872),
-  (2147594818440,9858805),
-  (1904633437656,8871820),
-  (1676948454456,7927410),
-  (1461265752240,7011342),
-  (1261231432680,6143872),
-  (1073544594408,5310573),
-  (901886086656,4532502),
-  (742929067440,3795025),
-  (600389310768,3120018),
-  (470913901920,2492622),
+  (11367868763216,37995825),
+  (10876508775500,36765990),
+  (10393137986476,35539961),
+  (9917910832440,34317134),
+  (9450981749688,33097025),
+  (8992505174516,31879270),
+  (8542635543220,30663625),
+  (8101527292096,29449966),
+  (7669334857440,28238289),
+  (7246212675548,27028710),
+  (6832315182716,25821465),
+  (6427796815240,24616910),
+  (6032812009416,23415521),
+  (5647515201540,22217894),
+  (5272060827908,21024745),
+  (4906603324816,19836910),
+  (4551297128560,18655345),
+  (4206296675436,17481126),
+  (3875096146040,16330922),
+  (3554540003428,15191203),
+  (3248152331360,14079317),
+  (2952748086040,12981585),
+  (2671881386496,11916052),
+  (2402337549976,10868872),
+  (2147700862880,9858805),
+  (1904726871396,8871820),
+  (1677030161400,7927410),
+  (1461336460360,7011342),
+  (1261292037360,6143872),
+  (1073595817788,5310573),
+  (901928814080,4532502),
+  (742964011580,3795025),
+  (600417345840,3120018),
+  (470935730056,2492622),
   (0,0),
   (0,0),
   (0,0),
@@ -133,20 +133,20 @@ theorem table (g : ℕ → ℕ → ℕ → ℕ) (data : ℕ → ℕ) (h : ∀ i 
   rw [show 120/3+1=41 by decide,loop_eq,loop_eq]
   exact sum_congr rfl fun i hi => h i (mem_range.mp hi)
 
-theorem join {a b c d : ℕ} (ha : a=c) (hb : b=d) (he : c=262144*d+291722800) :
-    a = 262144*b+291722800 := by rw [ha,hb,he]
+theorem join {a b c d : ℕ} (ha : a=c) (hb : b=d) (he : c=262144*d+8919088108) :
+    a = 262144*b+8919088108 := by rw [ha,hb,he]
 
 theorem surplus :
-    heightSum 132120 (204*178324) = 262144 * bill 204 + 291722800 := by
+    heightSum 132104 (204*178315) = 262144 * bill 204 + 8919088108 := by
   have hc := table capacity cols (fun i hi => (read_sums i hi).1)
   have hf := table demand fees (fun i hi => (read_sums i hi).2)
-  have ha := (col_rows (show 0 < 132120 by decide) (204*178324)).symm.trans hc
+  have ha := (col_rows (show 0 < 132104 by decide) (204*178315)).symm.trans hc
   have hb := (fee_rows 204).symm.trans hf
   exact join ha hb (by decide +kernel)
 
 theorem small_pick {k ι : Type} [Field k] [Fintype ι] (pin msg : ι → k)
     (hn : Fintype.card ι = 262144) :
-    ∃ F ∈ vault pin msg 204 275 120 33 132120 (204*178324),F ≠ 0 := by
+    ∃ F ∈ vault pin msg 204 275 120 33 132104 (204*178315),F ≠ 0 := by
   apply pick_tile
   rewrite [hn,surplus]
   exact Nat.lt_add_of_pos_right (by decide)
@@ -513,7 +513,7 @@ theorem fee_rows (m : ℕ) : rows 92 25 (clipped (rowBill m)) = bill m := by
 def subtotal (g : ℕ → ℕ → ℕ → ℕ) (d : ℕ) :=
   if d ≤ 25 then
     loop (fun c => loop (fun b => g b c d) (92-3*d-2*c+1)) ((92-3*d)/2+1) else 0
-def capacity := clipped (rowArea 132120 (165*178324-132120))
+def capacity := clipped (rowArea 132104 (165*178315-132104))
 def demand (m : ℕ) := clipped (rowBill m)
 
 end Aster71.Contact.JointSeed.FourthRight

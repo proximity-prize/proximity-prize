@@ -10,37 +10,36 @@ set_option linter.all false
 set_option Elab.async false
 
 section UnitQuery7108
--- Query7109
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
-namespace Koala7112
+namespace Koala7114
 open ProximityPrize.Benchmark
 open scoped NNReal
 noncomputable section
 
-def radius : ℝ≥0 := claimedRadius 102 319
+def radius : ℝ≥0 := claimedRadius 417 1304
 
-theorem admissible : claimedRadius 102 319 ∈ Set.Ioo (0 : ℝ≥0) IRSProfile.minRelativeDistance := by
+theorem admissible : claimedRadius 417 1304 ∈ Set.Ioo (0 : ℝ≥0) IRSProfile.minRelativeDistance := by
   constructor <;> norm_num [claimedRadius, IRSProfile.minRelativeDistance]
 
-theorem errors : ⌊radius * 262144⌋₊ = 83820 := by
+theorem errors : ⌊radius * 262144⌋₊ = 83829 := by
   rw [Nat.floor_eq_iff zero_le]
   norm_num [radius, claimedRadius]
   rw [le_div_iff₀ (by positivity)]
   norm_num
 
-theorem threshold {s : ℕ} (h : 262144 * (1 - (radius : ℝ)) ≤ s) : 178324 ≤ s := by
-  have strict : (178323 : ℝ) < 262144 * (1 - (radius : ℝ)) := by
+theorem threshold {s : ℕ} (h : 262144 * (1 - (radius : ℝ)) ≤ s) : 178315 ≤ s := by
+  have strict : (178314 : ℝ) < 262144 * (1 - (radius : ℝ)) := by
     norm_num [radius, claimedRadius]
-  exact (show 178323 < s by exact_mod_cast strict.trans_le h)
+  exact (show 178314 < s by exact_mod_cast strict.trans_le h)
 
-theorem power : (217 : ℕ) ^ 12800 * 2 ^ 7115 ≤ 319 ^ 12800 := by decide +kernel
+theorem power : (887 : ℕ) ^ 12800 * 2 ^ 7116 ≤ 1304 ^ 12800 := by decide +kernel
 
-theorem query_score : (1 - radius) ^ IRSProfile.repetitions ≤ claimedError 7115 := by
+theorem query_score : (1 - radius) ^ IRSProfile.repetitions ≤ claimedError 7116 := by
   have small : radius ≤ 1 := by
     unfold radius claimedRadius
     exact (div_le_one (by positivity)).mpr (by norm_num)
-  have diff : 1 - radius = (217 : ℝ≥0) / 319 := by
+  have diff : 1 - radius = (887 : ℝ≥0) / 1304 := by
     apply NNReal.coe_injective
     rw [NNReal.coe_sub small]
     norm_num [radius, claimedRadius]
@@ -48,7 +47,7 @@ theorem query_score : (1 - radius) ^ IRSProfile.repetitions ≤ claimedError 711
   apply (NNReal.rpow_le_rpow_iff h).mp
   rw [claimedError, ← NNReal.rpow_mul, neg_mul, Nat.cast_ofNat, div_mul_cancel₀ _ (by norm_num),
       NNReal.rpow_neg, NNReal.rpow_natCast, ← one_div, diff]
-  change (((217 : ℝ≥0) / 319) ^ (128 : ℕ)) ^ (100 : ℝ) ≤ _
+  change (((887 : ℝ≥0) / 1304) ^ (128 : ℕ)) ^ (100 : ℝ) ≤ _
   rw [show (100 : ℝ) = ((100 : ℕ) : ℝ) by norm_num, NNReal.rpow_natCast, ← pow_mul,
       div_pow, div_le_div_iff₀ (by positivity) (by positivity), one_mul]
   have hp := Nat.cast_le (α := ℝ≥0) |>.mpr power
@@ -59,9 +58,9 @@ theorem query_score : (1 - radius) ^ IRSProfile.repetitions ≤ claimedError 711
 theorem from_reduction
     (h : ToyProblem.Impl.IRS.certifiedGammaError IRSProfile.totalDimension
       IRSProfile.interleaving IRSProfile.domain radius ≤ reductionTarget) :
-    ProtocolClaim 7115 102 319 := ⟨admissible, h, query_score⟩
+    ProtocolClaim 7116 417 1304 := ⟨admissible, h, query_score⟩
 end
-end Koala7112
+end Koala7114
 end UnitQuery7108
 
 section UnitFrontier7101
@@ -77,18 +76,18 @@ open Code CoreDefinitions LinearCode ToyProblem FrobeniusLocator ProximityPrize.
 open Sol1.OneCount Sol1.FiniteRowProjection
 open scoped NNReal
 noncomputable section
-abbrev A : ℕ := 178324
+abbrev A : ℕ := 178315
 abbrev I := P1.I
 abbrev K := P1.K
 abbrev Words := P1.Words
-def queryRadius : ℝ≥0 := Koala7112.radius
+def queryRadius : ℝ≥0 := Koala7114.radius
 def radius : ℝ := queryRadius
 abbrev countBudget : ℕ := 274980728111395087
 theorem threshold {s : ℕ} (h : (Fintype.card I : ℝ) * (1 - radius) ≤ s) : A ≤ s := by
   rw [IRSProfile.card_index] at h
-  exact Koala7112.threshold h
-theorem query_score : (1 - queryRadius) ^ IRSProfile.repetitions ≤ claimedError 7115 :=
-  Koala7112.query_score
+  exact Koala7114.threshold h
+theorem query_score : (1 - queryRadius) ^ IRSProfile.repetitions ≤ claimedError 7116 :=
+  Koala7114.query_score
 private theorem close_agreement_ge (f w : I → A16) (hd : (δᵣ(w, f) : ℝ) ≤ radius) :
     A ≤ agreementCard f w := by
   classical
@@ -147,7 +146,7 @@ private theorem mca_bound {cap : ℕ} (room : cap + 1 ≤ Fintype.card K)
 theorem claim_of_list_and_marks {lCap mCap : ℕ}
     (budget : mCap + lCap ≤ countBudget)
     (hList : CJ0.ScalarList A lCap) (hMarks : MarkBound mCap) :
-    ProtocolClaim 7115 102 319 := by
+    ProtocolClaim 7116 417 1304 := by
   have scalarRoom : mCap + 1 ≤ Fintype.card K := by
     rw [Sol1.C64.native_field_card]
     have h : mCap ≤ countBudget := by omega
@@ -173,7 +172,7 @@ theorem claim_of_list_and_marks {lCap mCap : ℕ}
       ENNReal.ofReal_natCast, ENNReal.ofReal_div_of_pos (by positivity)] at h
     simpa using h
   refine ⟨?_, ?_, query_score⟩
-  · exact Koala7112.admissible
+  · exact Koala7114.admissible
   · change ToyProblem.certifiedGammaError IRSProfile.code queryRadius ≤ reductionTarget
     rw [← ENNReal.coe_le_coe, ToyProblem.coe_certifiedGammaError]
     calc
@@ -186,9 +185,9 @@ theorem claim_of_list_and_marks {lCap mCap : ℕ}
 
 /-- The two remaining combinatorial estimates for the 71.11 profile. -/
 theorem frontier
-    (hl : CJ0.ScalarList 178324 24719999999999999)
-    (hm : MarkBound 250260728111395088) :
-    ProtocolClaim 7115 102 319 :=
+    (hl : CJ0.ScalarList 178315 9999999999999999)
+    (hm : MarkBound 264980728111395088) :
+    ProtocolClaim 7116 417 1304 :=
   claim_of_list_and_marks (by decide +kernel) hl hm
 
 end
@@ -256,10 +255,10 @@ open Twin
 variable {P Q R : Form3} {z : K} {i : I}
 variable {E : Type} [CommRing E]
 open Koala73.Square
-theorem glen_second_cost7101 {m n : ℕ} (hs : 173500000000000000 ≤ m) (hj : n ≤ 83820) :
+theorem glen_second_cost7101 {m n : ℕ} (hs : 173500000000000000 ≤ m) (hj : n ≤ 83829) :
     8+p*8+n*(1+p*1) ≤ m-173316889118321015 :=
   le_trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ hj) _)
-      ((show 8+p*8+83820*(1+p*1) ≤ 173500000000000000-173316889118321015 by decide +kernel).trans
+      ((show 8+p*8+83829*(1+p*1) ≤ 173500000000000000-173316889118321015 by decide +kernel).trans
         (Nat.sub_le_sub_right hs 173316889118321015))
 end Koala73.Slices.Orbit
 end
@@ -280,7 +279,7 @@ open Koala73.Square
 theorem glen_twice7101 (h₀ : Koala7101.Slices.Family u f s) (hsize : 173500000000000000 ≤ s.card) :
     ∃ t ⊆ s, ∃ P Q R, 173316889118321015 ≤ t.card ∧ Marked u f t P Q R := by
   have h : Family u f s :=
-    ⟨h₀.deg,fun z hz => (show 176547 ≤ 178324 by decide).trans (h₀.mass z hz),h₀.bad⟩
+    ⟨h₀.deg,fun z hz => (show 176547 ≤ 178315 by decide).trans (h₀.mass z hz),h₀.bad⟩
   obtain ⟨e,he,hcard⟩ := Finset.exists_subset_card_eq
     (show criticalSize ≤ s.card from le_trans (by decide) hsize)
   have hh : Critical u f e := critical_of_size (h.sub he) hcard
@@ -290,10 +289,10 @@ theorem glen_twice7101 (h₀ : Koala7101.Slices.Family u f s) (hsize : 173500000
     hbase le_rfl (fun i ↦ hr.cost u i s)
   obtain ⟨z,hz⟩ := card_pos.mp (lt_of_lt_of_le (by decide) hv)
   let J := univ \ zeros u f z
-  have hj : J.card ≤ 83820 := by
+  have hj : J.card ≤ 83829 := by
     unfold J
     rw [card_sdiff_of_subset (subset_univ _),card_univ,IRSProfile.card_index]
-    have hv : 178324 ≤ (zeros u f z).card := h₀.mass z (hvsub hz)
+    have hv : 178315 ≤ (zeros u f z).card := h₀.mass z (hvsub hz)
     exact (Nat.sub_le_sub_left hv 262144).trans (by decide +kernel)
   have hs (i : I) (hi : defect u P Q R i ≠ 0) : i ∈ J :=
     mem_sdiff.mpr ⟨mem_univ _,fun hm ↦ hi (h₁.marked z hz i hm)⟩
@@ -324,9 +323,9 @@ theorem restrict_works {P : Post K} {c : ℕ} {Y₀ : Finset K}
   have hw : nodes Y₀ ∣ nodes arena := prod_dvd_prod_of_subset _ _ _ hy
   exact ⟨h.nonzero,h.free.of_isCoprime_of_dvd_right hw,h.first,h.second,h.clean,h.residue⟩
 theorem on_grid (h : Chord r g t B V F a w)
-    (hp : ∀ z ∈ t, 178324 ≤ (S ∩ marks r (g z)).card)
+    (hp : ∀ z ∈ t, 178315 ≤ (S ∩ marks r (g z)).card)
     {Y₀ L : Finset K} (hy : S.image (P1.node : I → K) ⊆ Y₀) (hl : L ⊆ t) :
-    ∃ U : Polynomial K, Instance Y₀ U g L 178324 (131071+B.natDegree-a) := by
+    ∃ U : Polynomial K, Instance Y₀ U g L 178315 (131071+B.natDegree-a) := by
   let U := Lagrange.interpolate univ (P1.node : I → K) r
   refine ⟨U,h.inj.mono hl,fun z hz => h.degree z (hl hz),?_⟩
   intro z hz
@@ -340,7 +339,7 @@ theorem on_grid (h : Chord r g t B V F a w)
     (Lagrange.eval_interpolate_at_node r P1.node.injective.injOn (mem_univ _)).symm
 theorem large_pole {e : ℕ} (h : Chord r g t B V F a w)
     (ht : 173268438984718289 ≤ t.card)
-    (hp : ∀ z ∈ t, 178324 ≤ (S ∩ marks r (g z)).card)
+    (hp : ∀ z ∈ t, 178315 ≤ (S ∩ marks r (g z)).card)
     (hb : 4368 ≤ B.natDegree) (hb' : B.natDegree+a ≤ 15091)
     (hd : 127607 ≤ 131071+B.natDegree-a)
     (he : e = 0)
@@ -356,8 +355,8 @@ theorem large_pole {e : ℕ} (h : Chord r g t B V F a w)
     turn_degree _
   have hT : L.Nonempty := card_pos.mp (by omega)
   have hq' : Pin71.Profile p (Fintype.card K) L.card Y₀.card
-      (primary B V F w).D.natDegree 178324 (131071+B.natDegree-a)
-      39 54 (39*178324+108*B.natDegree) H 600000000 q := by
+      (primary B V F w).D.natDegree 178315 (131071+B.natDegree-a)
+      39 54 (39*178315+108*B.natDegree) H 600000000 q := by
     rw [hv,hcard,hc]
     exact hq
   have hI : Pin71.Impossible K p := Pin71.impossible
@@ -386,7 +385,7 @@ namespace Hemlock7101
 local instance (priority := high) : DecidableEq I := Classical.typeDecidableEq _
 theorem joint {r : I → K} {F : Decoders} {B V : Polynomial K} {a : ℕ}
     (h : Chord r g t B V F a w) (ht : 173268438984718289 ≤ t.card)
-    (hm : ∀ z ∈ t, 178324 ≤ (zeros u f z).card)
+    (hm : ∀ z ∈ t, 178315 ≤ (zeros u f z).card)
     (hx : ∀ z ∈ t, zeros u f z ⊆ marks r (g z))
     (ho : ∀ z ∈ t, zeros u f z ⊆ univ \ J) :
     J.card + a ≤ 14643 ∧ B.natDegree + a ≤ 15091 := by
@@ -425,9 +424,9 @@ variable {w : K} {J : Finset I}
 namespace Hemlock7101
 local instance (priority := high) mereDecidableI : DecidableEq I := Classical.typeDecidableEq _
 theorem mere_pass (hf : Koala7101.Slices.Family u f s)
-    (hsize : 250260728111395089 ≤ s.card) :
+    (hsize : 264980728111395089 ≤ s.card) :
     ∃ S ⊆ s, ∃ P Q R, Marked u f S P Q R ∧
-      ∃ U ⊆ S, 250220000000000000 ≤ U.card ∧ ∀ z ∈ U, Clear P Q z := by
+      ∃ U ⊆ S, 264940000000000000 ≤ U.card ∧ ∀ z ∈ U, Clear P Q z := by
   obtain ⟨s',hs',P,Q,R,hm,h₁⟩ := glen_twice7101 hf (by omega)
   obtain ⟨t,ht,ht',hc⟩ := glen_clear_many71 h₁ hm
   obtain ⟨w,hw⟩ := card_pos.mp (lt_of_lt_of_le (by decide) ht')
@@ -451,7 +450,7 @@ theorem mere_pass (hf : Koala7101.Slices.Family u f s)
     rw [width_eq h₁]
     omega
   have h : Family u f s :=
-    ⟨hf.deg,fun z hz => (show 176547 ≤ 178324 by decide).trans (hf.mass z hz),hf.bad⟩
+    ⟨hf.deg,fun z hz => (show 176547 ≤ 178315 by decide).trans (hf.mass z hz),hf.bad⟩
   obtain ⟨S,hS,hcard,hmark⟩ := Challis71.restore_marked h₁ h (by omega) hJ hj'
   obtain ⟨U,hU,hcost,hgood⟩ := Challis71.clear_cost G S
   refine ⟨S,hS,P,Q,R,hmark,U,hU,?_,hgood⟩
@@ -460,9 +459,9 @@ theorem mere_pass (hf : Koala7101.Slices.Family u f s)
   omega
 end Hemlock7101
 theorem mere_chord_large7101 (h : Koala7101.Slices.Family u f s)
-    (hsize : 250260728111395089 ≤ s.card) :
-    ∃ r g t B V F a w, Chord r g t B V F a w ∧ 250220000000000000 ≤ t.card ∧
-      ∀ z ∈ t, 178324 ≤ (marks r (g z)).card := by
+    (hsize : 264980728111395089 ≤ s.card) :
+    ∃ r g t B V F a w, Chord r g t B V F a w ∧ 264940000000000000 ≤ t.card ∧
+      ∀ z ∈ t, 178315 ≤ (marks r (g z)).card := by
   obtain ⟨s',hs',P,Q,R,h₁,t,ht,ht',hc⟩ := Hemlock7101.mere_pass h hsize
   obtain ⟨w,hw⟩ := card_pos.mp (lt_of_lt_of_le (by decide) ht')
   let T : Tower u f s' t P Q R w :=
@@ -492,16 +491,16 @@ set_option maxRecDepth 22000
 open Finset
 def scan (u q : ℕ) : Bool :=
   (List.range 45).all fun k => (List.range (45-k)).all fun j =>
-    decide (k*(k*262144 + 2*u*k + 2*k*(30*178324-j*(131071-u))
+    decide (k*(k*262144 + 2*u*k + 2*k*(30*178315-j*(131071-u))
       - k*k*(131071-u) - 262144*Quota71.loss k (30-j)) ≤ q)
 theorem of_scan {u q : ℕ} (h : scan u q = true) :
-    Pin71.Quota 44 30 262144 u 178324 (131071-u) q := by
+    Pin71.Quota 44 30 262144 u 178315 (131071-u) q := by
   intro k j _ hkj
   have h₁ := List.all_eq_true.mp h k (List.mem_range.mpr (by omega))
   exact of_decide_eq_true (List.all_eq_true.mp h₁ j (List.mem_range.mpr (by omega)))
 theorem below {u q b a : ℕ} (hu : b+a ≤ u)
-    (hc : Pin71.Quota 44 30 262144 u 178324 (131071-u) q) :
-    Pin71.Quota 44 30 262144 b 178324 (131071+b-a-2*b) q := by
+    (hc : Pin71.Quota 44 30 262144 u 178315 (131071-u) q) :
+    Pin71.Quota 44 30 262144 b 178315 (131071+b-a-2*b) q := by
   have hb : b ≤ u := by omega
   have hd : 131071-u ≤ 131071+b-a-2*b := by omega
   intro k j hk hkj
@@ -509,7 +508,7 @@ theorem below {u q b a : ℕ} (hu : b+a ≤ u)
   apply Nat.mul_le_mul_left
   have h₁ := Nat.mul_le_mul_right k (Nat.mul_le_mul_left 2 hb)
   have h₂ := Nat.mul_le_mul_left (2*k)
-    (Nat.sub_le_sub_left (Nat.mul_le_mul_left j hd) (30*178324))
+    (Nat.sub_le_sub_left (Nat.mul_le_mul_left j hd) (30*178315))
   have h₃ := Nat.mul_le_mul_left (k*k) hd
   omega
 theorem toll_c (n H : ℕ) : toll 44 H n 30 0 = 465*n*(H+1) := by
@@ -524,29 +523,29 @@ theorem room_enough (b a H : ℕ)
     (hh : 44*2130706433 ≤ H)
     (hc : 465*262144*(H+1)+(990*b*(H+1)+15180*b*1+
        (990*b*(H+1)+15180*b*2130706433))+990*(131071+b-a)*(H+1) <
-        45*(30*178324+2*44*b)*(H+1)) :
-    fastSpace 44 (30*178324+2*44*b) (131071+b-a) H 262144 30 b 44 1 b 2130706433 := by
+        45*(30*178315+2*44*b)*(H+1)) :
+    fastSpace 44 (30*178315+2*44*b) (131071+b-a) H 262144 30 b 44 1 b 2130706433 := by
   rw [fastSpace,toll_c,toll_p b H 1 (by omega),toll_p b H _ hh]
   exact Nat.add_lt_add_iff_right.mp (hc.trans_le (supply_lower ..))
-theorem scan11300 : Pin71.Quota 44 30 262144 11358 178324 (131071-11358) 1672500000 :=
+theorem scan11305 : Pin71.Quota 44 30 262144 11305 178315 (131071-11305) 1665481224 :=
   of_scan (by decide +kernel)
-theorem scan12500 : Pin71.Quota 44 30 262144 12500 178324 (131071-12500) 1742860119 :=
+theorem scan11381 : Pin71.Quota 44 30 262144 11381 178315 (131071-11381) 1670198772 :=
   of_scan (by decide +kernel)
-theorem scan15091 : Pin71.Quota 44 30 262144 15091 178324 (131071-15091) 1904786216 :=
+theorem scan15091 : Pin71.Quota 44 30 262144 15091 178315 (131071-15091) 1901387576 :=
   of_scan (by decide +kernel)
-theorem covers {b a : ℕ} (hl : 11325 ≤ b+a) (hu : b+a ≤ 15091) :
-    ∃ H q, Pin71.Profile 2130706433 Box71.fieldSize73 245700000000000000 262144 b 178324
-      (131071+b-a) 30 44 (30*178324+2*44*b) H 500000000 q := by
-  by_cases case12501 : 12501 ≤ b+a
-  · refine ⟨280000000000,1904786216,room_enough _ _ _ (by decide) ?_,?_,?_,by decide,
+theorem covers {b a : ℕ} (hl : 11304 ≤ b+a) (hu : b+a ≤ 15091) :
+    ∃ H q, Pin71.Profile 2130706433 Box71.fieldSize73 264940000000000000 262144 b 178315
+      (131071+b-a) 30 44 (30*178315+2*44*b) H 500000000 q := by
+  by_cases case11382 : 11382 ≤ b+a
+  · refine ⟨1105000000000,1901387576,room_enough _ _ _ (by decide) ?_,?_,?_,by decide,
       ?_,?_,by decide,?_,?_,below (by omega) scan15091,by decide,?_,?_,?_,?_⟩ <;>
       (try simp only [Box71.fieldSize73]) <;> omega
-  by_cases case11320 : 11359 ≤ b+a
-  · refine ⟨1200000000000,1742860119,room_enough _ _ _ (by decide) ?_,?_,?_,by decide,
-        ?_,?_,by decide,?_,?_,below (by omega) scan12500,by decide,?_,?_,?_,?_⟩ <;>
-        (try simp only [Box71.fieldSize73]) <;> omega
-  refine ⟨1280000000000,1672500000,room_enough _ _ _ (by decide) ?_,?_,?_,by decide,
-      ?_,?_,by decide,?_,?_,below (by omega) scan11300,by decide,?_,?_,?_,?_⟩ <;>
+  by_cases case11306 : 11306 ≤ b+a
+  · refine ⟨1411000000000,1670198772,room_enough _ _ _ (by decide) ?_,?_,?_,by decide,
+      ?_,?_,by decide,?_,?_,below (by omega) scan11381,by decide,?_,?_,?_,?_⟩ <;>
+      (try simp only [Box71.fieldSize73]) <;> omega
+  refine ⟨1415000000000,1665481224,room_enough _ _ _ (by decide) ?_,?_,?_,by decide,
+      ?_,?_,by decide,?_,?_,below (by omega) scan11305,by decide,?_,?_,?_,?_⟩ <;>
       (try simp only [Box71.fieldSize73]) <;> omega
 end Koala73.Polar.Full7101
 end Upper7101
@@ -570,30 +569,30 @@ variable {g F : Decoders} {t : Finset K} {a : ℕ}
 variable {w : K} {B V : Polynomial K} {r : I → K}
 
 theorem upper (h : Chord r g t B V F a w)
-    (ht : 245700000000000000 ≤ t.card)
-    (hm : ∀ z ∈ t, 178324 ≤ (marks r (g z)).card) :
-    B.natDegree + a ≤ 11324 := by
+    (ht : 264940000000000000 ≤ t.card)
+    (hm : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card) :
+    B.natDegree + a ≤ 11303 := by
   by_contra! hbig
-  obtain ⟨H,q,hq⟩ := Full7101.covers hbig (h.scale_joint (by omega))
+  obtain ⟨H,q,hq⟩ := Full7101.covers (by omega) (h.scale_joint (by omega))
   obtain ⟨L,hl,hcard⟩ := exists_subset_card_eq ht
-  have hp : ∀ z ∈ t, 178324 ≤ (univ ∩ marks r (g z)).card := by simpa using hm
+  have hp : ∀ z ∈ t, 178315 ≤ (univ ∩ marks r (g z)).card := by simpa using hm
   obtain ⟨U,hU⟩ := on_grid h hp (Y₀:=arena) (by exact Subset.rfl) hl
   have hv : Fintype.card K = Box71.fieldSize73 := Sol1.C64.native_field_card
   have hD : (secondary B V F w).D.natDegree = (primary B V F w).D.natDegree :=
     turn_degree _
   have hT : L.Nonempty := card_pos.mp (by omega)
   have hc : Pin71.Profile p (Fintype.card K) L.card arena.card
-      (primary B V F w).D.natDegree 178324 (131071+B.natDegree-a)
-      30 44 (30*178324+2*44*B.natDegree) H 500000000 q := by
+      (primary B V F w).D.natDegree 178315 (131071+B.natDegree-a)
+      30 44 (30*178315+2*44*B.natDegree) H 500000000 q := by
     rw [hv,hcard,size_arena]
     exact hq
   have hI : Pin71.Impossible K p := Pin71.impossible
   exact hI hU (h.primary_works hl) (h.secondary_works hl) h.sep h.primary_fast h.secondary_fast
     hD (by decide : 0 < 44) hT hc
 
-theorem positive (hl : CJ0.ScalarList 178324 24719999999999999)
-    (h : Chord r g t B V F a w) (ht : 245700000000000000 ≤ t.card)
-    (hm : ∀ z ∈ t, 178324 ≤ (marks r (g z)).card) :
+theorem positive (hl : CJ0.ScalarList 178315 9999999999999999)
+    (h : Chord r g t B V F a w) (ht : 264940000000000000 ≤ t.card)
+    (hm : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card) :
     a < B.natDegree := by
   by_contra! he
   obtain ⟨hf,hs⟩ := hl r
@@ -609,12 +608,12 @@ theorem positive (hl : CJ0.ScalarList 178324 24719999999999999)
 
 def Exclusion : Prop :=
   ∀ (r : I → K) (g : Decoders) (t : Finset K) (B V : Polynomial K) (F : Decoders)
-    (a : ℕ) (w : K), Chord r g t B V F a w → 250220000000000000 ≤ t.card →
-    (∀ z ∈ t, 178324 ≤ (marks r (g z)).card) →
-    a < B.natDegree → B.natDegree + a ≤ 11324 → False
+    (a : ℕ) (w : K), Chord r g t B V F a w → 264940000000000000 ≤ t.card →
+    (∀ z ∈ t, 178315 ≤ (marks r (g z)).card) →
+    a < B.natDegree → B.natDegree + a ≤ 11303 → False
 
-theorem reduction (hl : CJ0.ScalarList 178324 24719999999999999)
-    (hc : Exclusion) : ProtocolClaim 7115 102 319 := by
+theorem reduction (hl : CJ0.ScalarList 178315 9999999999999999)
+    (hc : Exclusion) : ProtocolClaim 7116 417 1304 := by
   apply Koala7101.Protocol.frontier hl
   intro u s hs
   by_contra! hcard
@@ -629,7 +628,7 @@ end Reduction7101
 end UnitUpper7101
 
 section UnitPaired7101
-/- Adapted from eylonyogev’s 71.00 proof for the 178324 agreement threshold. -/
+/- Adapted from eylonyogev’s 71.00 proof for the 178315 agreement threshold. -/
 set_option linter.unusedSectionVars false
 
 section
@@ -702,7 +701,7 @@ open Polynomial Koala73.Protocol
 open scoped Classical
 variable {r : I → K} {g F : Decoders} {t : Finset K} {B V : Polynomial K} {a b c : ℕ} {w : K}
 structure Realizes (r : I → K) (B V : Polynomial K) (F : Decoders) (a : ℕ) (w : K)
-    {u : Words} (M : P1.ModelAt 11324 u ∅) : Prop where
+    {u : Words} (M : P1.ModelAt 11304 u ∅) : Prop where
   start : M.shift = w
   plane₀ : M.pencil₀ = 0
   plane₁ : M.pencil₁ = 0
@@ -711,8 +710,8 @@ structure Realizes (r : I → K) (B V : Polynomial K) (F : Decoders) (a : ℕ) (
   residue : M.Q + M.E * (V / M.E) = V
   amplitude : ∀ z, M.factor * M.amplitude z = F z
   fee : M.factor.natDegree + P0.amplitudeDegree M.A₀ M.A₁ = a
-theorem model (h : Chord r g t B V F a w) (hb : B.natDegree+a ≤ 11324) :
-    ∃ (u : Words) (M : P1.ModelAt 11324 u ∅), Realizes r B V F a w M := by
+theorem model (h : Chord r g t B V F a w) (hb : B.natDegree+a ≤ 11304) :
+    ∃ (u : Words) (M : P1.ModelAt 11304 u ∅), Realizes r B V F a w M := by
   obtain ⟨R,A,D,hcop,hA,hD,hfee⟩ := amplitude h
   let E := normalize B
   let Q := V % E
@@ -744,7 +743,7 @@ theorem model (h : Chord r g t B V F a w) (hb : B.natDegree+a ≤ 11324) :
     rw [eval_zero,sub_zero]
     exact mul_div_cancel₀ _ (he i)
   have hE : E.natDegree = B.natDegree := natDegree_normalize
-  let M : P1.ModelAt 11324 u ∅ := {
+  let M : P1.ModelAt 11304 u ∅ := {
     shift := w, pencil₀ := 0, pencil₁ := 0
     pencil₀_degree := by rw [degree_zero]; exact WithBot.bot_lt_coe _
     pencil₁_degree := by rw [degree_zero]; exact WithBot.bot_lt_coe _
@@ -780,17 +779,17 @@ namespace Koala73.Slices.Orbit.Paired7101
 open Polynomial Koala73.Protocol FrobeniusLocator
 open scoped Classical
 variable {r : I → K} {g F : Decoders} {t : Finset K} {B V : Polynomial K} {a b c : ℕ} {w : K}
-variable {u : Words} {M : P1.ModelAt 11324 u ∅}
+variable {u : Words} {M : P1.ModelAt 11304 u ∅}
 theorem code_bound {P : Polynomial K} (hp : P.degree < P0.k) : P.natDegree ≤ 131071 := by
   by_cases he : P = 0
   · rw [he,natDegree_zero]; decide
   exact Nat.le_of_lt_succ ((natDegree_lt_iff_degree_lt he).mpr hp)
-theorem reduced_bound (M : P1.ModelAt 11324 u ∅) : M.Q.natDegree ≤ M.E.natDegree := by
+theorem reduced_bound (M : P1.ModelAt 11304 u ∅) : M.Q.natDegree ≤ M.E.natDegree := by
   by_cases he : M.Q = 0
   · rw [he,natDegree_zero]; exact Nat.zero_le _
   exact (natDegree_lt_natDegree he M.offset_proper).le
 theorem nojoint (H : Realizes r B V F a w M) (hb : 0 < B.natDegree)
-    {S : Finset I} (hs : 178324 ≤ S.card) :
+    {S : Finset I} (hs : 178315 ≤ S.card) :
     ¬(ExtendsOn P1.node (u 0) P0.k S ∧ ExtendsOn P1.node (u 1) P0.k S) := by
   rintro ⟨⟨P,hp,hx⟩,⟨Q,hq,hy⟩⟩
   let W := M.A₀ * Q - M.A₁ * (P + C M.shift * Q)
@@ -810,12 +809,12 @@ theorem nojoint (H : Realizes r B V F a w M) (hb : 0 < B.natDegree)
     unfold P0.amplitudeDegree at hmax
     have hc : (P + C M.shift * Q).natDegree ≤ 131071 :=
       (natDegree_add_le ..).trans (max_le (code_bound hp) ((natDegree_C_mul_le ..).trans (code_bound hq)))
-    have hW : W.natDegree ≤ 142395 := by
+    have hW : W.natDegree ≤ 142375 := by
       apply (natDegree_sub_le ..).trans
       exact max_le (natDegree_mul_le.trans (by have := code_bound hq; omega))
         (natDegree_mul_le.trans (by omega))
     have hq' := reduced_bound M
-    have hu : (M.E * W - M.A₀ * M.Q).natDegree ≤ 153719 := by
+    have hu : (M.E * W - M.A₀ * M.Q).natDegree ≤ 153679 := by
       apply (natDegree_sub_le ..).trans
       exact max_le (natDegree_mul_le.trans (by omega)) (natDegree_mul_le.trans (by omega))
     omega
@@ -839,7 +838,7 @@ namespace Koala73.Slices.Orbit.Paired7101
 open Polynomial Koala73.Protocol
 open scoped Classical
 variable {r : I → K} {g F : Decoders} {t : Finset K} {B V : Polynomial K} {a b c : ℕ} {w z : K}
-variable {u : Words} {M : P1.ModelAt 11324 u ∅}
+variable {u : Words} {M : P1.ModelAt 11304 u ∅}
 variable (h : Chord r g t B V F a w) (H : Realizes r B V F a w M)
 include H in
 theorem overhead : M.overhead = (B.natDegree : ℤ) - a := by
@@ -875,8 +874,8 @@ theorem quotient (hz : z ∈ t) :
   apply (natDegree_lt_iff_degree_lt hn).mp
   change P.natDegree < 131072
   omega
-theorem mark (hz : z ∈ t) (hm : 178324 ≤ (marks r (g z)).card) :
-    Nonempty (P1.MarkAt (A:=178324) M z (g z)) := by
+theorem mark (hz : z ∈ t) (hm : 178315 ≤ (marks r (g z)).card) :
+    Nonempty (P1.MarkAt (A:=178315) M z (g z)) := by
   obtain ⟨P,hP,hk⟩ := quotient h H hz
   have hh (i : I) (hi : i ∈ marks r (g z)) : (g z).eval (P1.node i) = M.word i := by
     rw [H.word]
@@ -890,7 +889,7 @@ theorem mark (hz : z ∈ t) (hm : 178324 ≤ (marks r (g z)).card) :
     rw [H.plane₀,eval_zero,sub_zero] at h0
     rw [H.plane₁,eval_zero,sub_zero] at h1
     linear_combination he - h0 - (z-M.shift) * h1
-  let bad : P1.BadMarkAt 178324 u z := ⟨marks r (g z),P,hm,hk,hh',nojoint H h.width hm⟩
+  let bad : P1.BadMarkAt 178315 u z := ⟨marks r (g z),P,hm,hk,hh',nojoint H h.width hm⟩
   refine ⟨bad,by simp,h.fixed z hz,Or.inr ?_,hh,?_,?_⟩
   · rw [overhead H]
     change _ ≤ (131072 : ℤ) - 1 + _
@@ -914,13 +913,13 @@ namespace Koala73.Slices.Orbit.Paired7101
 open Koala73.Protocol
 open scoped Classical
 variable {r : I → K} {g F : Decoders} {t : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
-theorem family (h : Chord r g t B V F a w) (hb : B.natDegree+a ≤ 11324)
-    (hm : ∀ z ∈ t, 178324 ≤ (marks r (g z)).card) :
-    ∃ (u : Words) (M : P1.ModelAt 11324 u ∅) (U : P1.FamilyAt 178324 M t),
+theorem family (h : Chord r g t B V F a w) (hb : B.natDegree+a ≤ 11303)
+    (hm : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card) :
+    ∃ (u : Words) (M : P1.ModelAt 11304 u ∅) (U : P1.FamilyAt 178315 M t),
     Realizes r B V F a w M ∧ M.E.natDegree = B.natDegree ∧
     M.overhead = (B.natDegree : ℤ)-a ∧ U.scalar = g ∧ M.word = r := by
   obtain ⟨u,M,H⟩ := model h (by omega)
-  let U : P1.FamilyAt 178324 M t :=
+  let U : P1.FamilyAt 178315 M t :=
     ⟨g,fun z hz => (mark h H hz (hm z hz)).some,h.inj⟩
   exact ⟨u,M,U,H,by rw [H.norm,Polynomial.natDegree_normalize],overhead H,rfl,H.word⟩
 end Koala73.Slices.Orbit.Paired7101
@@ -1196,7 +1195,7 @@ end
 end UnitSummitChart7101
 
 section UnitSummit7101
-/- Adapted from eylonyogev’s 71.00 proof for the 178324 agreement threshold. -/
+/- Adapted from eylonyogev’s 71.00 proof for the 178315 agreement threshold. -/
 set_option linter.unusedSectionVars false
 /- RangeGeometry71 -/
 section
@@ -1273,7 +1272,7 @@ structure Rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
   fixedMoving : ∀ i, FixedPart (out.helper^copies i) (movingShape i)
 theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.E.natDegree} (Crt : CRTLift D)
-    (lo : 5517≤M.E.natDegree) (hi : M.E.natDegree≤11324)
+    (lo : 5506≤M.E.natDegree) (hi : M.E.natDegree≤11303)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     Nonempty (Rows F Crt) := by
@@ -1296,8 +1295,8 @@ theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     · exact contact_at_mark F Crt noPole residues (inside i) (FarSummitFreeSource.cutoff_fit lo (by omega) i) γ mem
     · intro H hm
       have wh := FarSummitHelperSource.helper_width lo (by omega)
-      have width : helperCutoff M.E.natDegree+2*M.E.natDegree*10 < helperBank.shape.m*178324 :=
-        FreeSource.buffered_fit helperBank 178324 _ 10 wh
+      have width : helperCutoff M.E.natDegree+2*M.E.natDegree*10 < helperBank.shape.m*178315 :=
+        FreeSource.buffered_fit helperBank 178315 _ 10 wh
       exact contact_at_mark F Crt noPole residues hm width γ mem
   · intro i
     exact Classical.choice (K1_14_2_2_1.proof _ _ (out.free_ne i) (out.free_caps i))
@@ -1743,7 +1742,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     apply zero_of_contact (r:=0)
     exact contact_at_mark R.family Crt noPole
       (fun δ hd=>residues δ (mem_filter.mp hd).1) inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178324)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178315)) (by decide : 0<1)) γ hγ
 theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.E.natDegree} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
@@ -1841,22 +1840,22 @@ open scoped Classical BigOperators
 def initialMass : Mass := fun k=>initialCap k
 private def historyTable : List Mass :=
   [![6256, 69615, 328497, 1663319],
-  ![(8545 : ℚ) / 2, (253297 : ℚ) / 4, 282878, 1580308],
-  ![(20057 : ℚ) / 9, 31897, 226250, 819025],
-  ![(13715 : ℚ) / 32, (212323 : ℚ) / 32, (557968 : ℚ) / 9, (2990968 : ℚ) / 9],
-  ![(13715 : ℚ) / 32, (212323 : ℚ) / 32, (557968 : ℚ) / 9, (2990968 : ℚ) / 9],
-  ![(13715 : ℚ) / 32, (212323 : ℚ) / 32, (557968 : ℚ) / 9, (2990968 : ℚ) / 9],
-  ![(34803 : ℚ) / 121, (518075 : ℚ) / 121, 48312, (849623 : ℚ) / 4],
-  ![(34803 : ℚ) / 121, (518075 : ℚ) / 121, 48312, (849623 : ℚ) / 4],
-  ![(34803 : ℚ) / 121, (518075 : ℚ) / 121, 48312, (849623 : ℚ) / 4],
-  ![(34803 : ℚ) / 121, (518075 : ℚ) / 121, 48312, (849623 : ℚ) / 4],
-  ![(167295 : ℚ) / 676, (518075 : ℚ) / 121, (1221268 : ℚ) / 27, (849623 : ℚ) / 4],
-  ![(167295 : ℚ) / 676, (518075 : ℚ) / 121, (9779024 : ℚ) / 225, (1157571 : ℚ) / 8],
-  ![(230982 : ℚ) / 961, (3560886 : ℚ) / 961, (3986412 : ℚ) / 121, (1157571 : ℚ) / 8],
-  ![(105151 : ℚ) / 600, (3560886 : ℚ) / 961, (3986412 : ℚ) / 121, (1157571 : ℚ) / 8],
-  ![(425180 : ℚ) / 2601, (3560886 : ℚ) / 961, (3986412 : ℚ) / 121, (1157571 : ℚ) / 8],
-  ![(425180 : ℚ) / 2601, (3560886 : ℚ) / 961, (3986412 : ℚ) / 121, (1157571 : ℚ) / 8],
-  ![(425180 : ℚ) / 2601, (17594275 : ℚ) / 5202, (6156461 : ℚ) / 216, (1157571 : ℚ) / 8]]
+![(8545 : ℚ) / 2, (253297 : ℚ) / 4, 282878, 1580308],
+![(20057 : ℚ) / 9, 31897, 226250, 819025],
+![(13715 : ℚ) / 32, (212323 : ℚ) / 32, (557968 : ℚ) / 9, (2990968 : ℚ) / 9],
+![(13715 : ℚ) / 32, (212323 : ℚ) / 32, (557968 : ℚ) / 9, (2990968 : ℚ) / 9],
+![(13715 : ℚ) / 32, (212323 : ℚ) / 32, (557968 : ℚ) / 9, (2990968 : ℚ) / 9],
+![(34803 : ℚ) / 121, (518075 : ℚ) / 121, 48312, (849623 : ℚ) / 4],
+![(34803 : ℚ) / 121, (518075 : ℚ) / 121, 48312, (849623 : ℚ) / 4],
+![(34803 : ℚ) / 121, (518075 : ℚ) / 121, 48312, (849623 : ℚ) / 4],
+![(34803 : ℚ) / 121, (518075 : ℚ) / 121, 48312, (849623 : ℚ) / 4],
+![(167295 : ℚ) / 676, (518075 : ℚ) / 121, (1221268 : ℚ) / 27, (849623 : ℚ) / 4],
+![(167295 : ℚ) / 676, (518075 : ℚ) / 121, (9779024 : ℚ) / 225, (1157571 : ℚ) / 8],
+![(230982 : ℚ) / 961, (3560886 : ℚ) / 961, (3986412 : ℚ) / 121, (1157571 : ℚ) / 8],
+![(105151 : ℚ) / 600, (3560886 : ℚ) / 961, (3986412 : ℚ) / 121, (1157571 : ℚ) / 8],
+![(425180 : ℚ) / 2601, (3560886 : ℚ) / 961, (3986412 : ℚ) / 121, (1157571 : ℚ) / 8],
+![(425180 : ℚ) / 2601, (3560886 : ℚ) / 961, (3986412 : ℚ) / 121, (1157571 : ℚ) / 8],
+![(425180 : ℚ) / 2601, (17681495 : ℚ) / 5202, (39481020 : ℚ) / 1369, (1157571 : ℚ) / 8]]
 def history (i : ℕ) : Mass := historyTable.getD i initialMass
 theorem history_zero (k : Fin 4) : history 0 k=initialMass k := by
   fin_cases k <;> decide +kernel
@@ -1926,7 +1925,7 @@ theorem Initial.content_count {u deleted} {M : Model u deleted} {Γ} {F : Family
     (R.marks.filter (fun γ=>graphEval (M.label γ) ini.content=0)).card≤(K1.p+1)*ini.content.totalDegree)
     |>.trans (Nat.mul_le_mul_left _ ini.content_cap)
 theorem Rows.fixed_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.E.natDegree} {Crt : CRTLift D} (R : Rows F Crt) (hi : M.E.natDegree≤11324) :
+    {D : PoleData M.E.natDegree} {Crt : CRTLift D} (R : Rows F Crt) (hi : M.E.natDegree≤11303) :
     R.fixedMarks.card≤fixedLimit := by
   calc
     _ ≤ ∑ i : Fin 17, (R.fixedMarksOf (R.fixedFree i).equation ∪ R.fixedMarksOf (R.fixedMoving i).equation).card :=
@@ -2043,7 +2042,7 @@ open scoped Classical BigOperators
 def degreeRates : List ℕ :=
   [97587674, 97587674, 97587674, 97587674, 97587674, 97587674, 130451360, 130451360, 129133644, 86967573, 130451360, 86967573, 57923378, 94698021, 146945168, 94698021, 200279402]
 def heightRates : List ℕ :=
-  [4362413, 4362413, 4362413, 4362413, 4362413, 4362413, 3203998, 3203998, 3235068, 4912795, 3203998, 4912795, 7489284, 4493570, 2815100, 4493570, 2007964]
+  [4361997, 4361997, 4361997, 4361997, 4361997, 4361997, 3203692, 3203692, 3234759, 4912325, 3203692, 4912325, 7488568, 4493141, 2814832, 4493141, 2007772]
 def degreeRate (i : ℕ) : ℕ := degreeRates.getD i 0
 def heightRate (i : ℕ) : ℕ := heightRates.getD i 0
 private theorem main_running_eq_table (v : ℕ → Mass) (T : List Mass)
@@ -2087,14 +2086,14 @@ private def mainSeedRunTable : List Mass := [![0, 0, 0, 0],
 ![271272, 3190, 890, 0],
 ![271272, 3190, 890, 0],
 ![271272, 3190, 890, 0],
-![420000, 3190, 890, 0]]
+![550000, 3190, 890, 0]]
 private theorem mainSeedRun_zero (k : Fin 4) : mainSeedRunTable.getD 0 (fun _ => 0) k = 0 := by
   fin_cases k <;> decide +kernel
 private theorem mainSeedRun_step (i : Fin 17) (k : Fin 4) :
     max (mainSeedRunTable.getD i.val (fun _ => 0) k) (cutWeight 0 i.val k) =
       mainSeedRunTable.getD (i.val + 1) (fun _ => 0) k := by
   fin_cases i <;> fin_cases k <;> decide +kernel
-private def mainSeedLimitVal : ℚ := (2135393385150592871 : ℚ) / 10081562700
+private def mainSeedLimitVal : ℚ := (7048904777991778613 : ℚ) / 30244688100
 private theorem main_seedLimit_eq : seedLimit = mainSeedLimitVal := by
   have hlen : mainSeedRunTable.length = 18 := rfl
   have hR : ∀ i ≤ 17, ∀ k, P1_7_4.running (cutWeight 0) i k = mainSeedRunTable.getD i (fun _ => 0) k :=
@@ -2132,23 +2131,23 @@ def mainFee : ℕ := lossLimit.ceil.toNat+pointLimit.ceil.toNat+initialSeedLimit
   fixedLimit+contentLimit
 private def mainLossRunTable : List Mass := [![0, 0, 0, 0],
 ![0, (rankWeight 1), (rankWeight 2), 0],
-![719806683424, (rankWeight 1), (rankWeight 2), 388254757],
-![719806683424, (rankWeight 1), (rankWeight 2), 388254757],
-![719806683424, (rankWeight 1), (rankWeight 2), 388254757],
-![719806683424, (rankWeight 1), (rankWeight 2), 388254757],
-![719806683424, (rankWeight 1), (rankWeight 2), 388254757],
-![719806683424, (rankWeight 1), (rankWeight 2), 388254757],
-![1924418462720, 130493346176, (rankWeight 2), 570311644],
-![1924418462720, 130493346176, (rankWeight 2), 570311644],
-![1924418462720, 130493346176, (rankWeight 2), 575842104],
-![1924418462720, 191938295121, (rankWeight 2), 1311716265],
-![1924418462720, 191938295121, (rankWeight 2), 1311716265],
-![1924418462720, 191938295121, (rankWeight 2), 1311716265],
-![2950269335052, 492324536748, 30931083852, 3999277656],
-![25688921552712, 1521066408030, 84281238690, 3999277656],
-![25688921552712, 1521066408030, 84281238690, 3999277656],
-![25688921552712, 1521066408030, 84281238690, 3999277656],
-![84117348840000, 1521066408030, 132785243526, 3999277656]]
+![719806683424, (rankWeight 1), (rankWeight 2), 388217733],
+![719806683424, (rankWeight 1), (rankWeight 2), 388217733],
+![719806683424, (rankWeight 1), (rankWeight 2), 388217733],
+![719806683424, (rankWeight 1), (rankWeight 2), 388217733],
+![719806683424, (rankWeight 1), (rankWeight 2), 388217733],
+![719806683424, (rankWeight 1), (rankWeight 2), 388217733],
+![1924418462720, 130488832064, (rankWeight 2), 570257176],
+![1924418462720, 130488832064, (rankWeight 2), 570257176],
+![1924418462720, 130488832064, (rankWeight 2), 575787102],
+![1924418462720, 191927894961, (rankWeight 2), 1311590775],
+![1924418462720, 191927894961, (rankWeight 2), 1311590775],
+![1924418462720, 191927894961, (rankWeight 2), 1311590775],
+![2950269335052, 492288068004, 30931083852, 3998895312],
+![25688921552712, 1520950032342, 84281238690, 3998895490],
+![25688921552712, 1520950032342, 84281238690, 3998895490],
+![25688921552712, 1520950032342, 84281238690, 3998895490],
+![110153671100000, 1652439323274, 132785243526, 3998895490]]
 private def mainPointRunTable : List Mass := [![0, 0, 0, 0],
 ![0, 0, 7376, 408],
 ![0, 0, 7376, 408],
@@ -2166,7 +2165,7 @@ private def mainPointRunTable : List Mass := [![0, 0, 0, 0],
 ![0, 0, 271272, 4080],
 ![0, 0, 271272, 4080],
 ![0, 0, 271272, 4080],
-![0, 0, 420000, 4080]]
+![0, 0, 550000, 4080]]
 private theorem mainLossRun_zero (k : Fin 4) : mainLossRunTable.getD 0 (fun _ => 0) k = 0 := by
   fin_cases k <;> decide +kernel
 private theorem mainLossRun_step (i : Fin 18) (k : Fin 4) :
@@ -2202,7 +2201,7 @@ private theorem main_pointLimit_eq :
     fun i hi k => main_running_eq_table _ mainPointRunTable mainPointRun_zero
       (fun j hj => mainPointRun_step ⟨j, by omega⟩) i (by omega) k
   exact main_weightedBill_eq_of_tables 17 _ _ mainPointRunTable hR
-theorem main_fee_bound : mainFee ≤ 47500000000000000 := by
+theorem main_fee_bound : mainFee ≤ 53000000000000000 := by
   unfold mainFee
   rw [main_lossLimit_eq, main_pointLimit_eq]
   decide +kernel
@@ -2236,7 +2235,7 @@ def Initial.rankMarks {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.E.natDegree} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R) : Finset K :=
   R.marks.filter (fun γ=>∃ J∈ini.rankExit,OnMark R.family J γ)
 theorem Initial.rank_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.E.natDegree} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R) (hi : M.E.natDegree≤11324) :
+    {D : PoleData M.E.natDegree} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R) (hi : M.E.natDegree≤11303) :
     (ini.rankMarks.card : ℚ)≤dotQ rankWeight (massQ ini.rankExit)+rankRound := by
   let S := ini.rankExit
   let B := max 2 (mass S 2)
@@ -2287,7 +2286,7 @@ private theorem card_round {a : ℕ} {q : ℚ} (bound : (a : ℚ)≤q) : a≤q.c
   exact_mod_cast bound.trans (Rat.le_ceil.trans ceil_cast)
 theorem CutBooks.curve_bin_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.E.natDegree} {Crt : CRTLift D} {R : Rows F Crt} {ini : Initial R}
-    (C : CutBooks ini) (hiM : M.E.natDegree≤11324) {i : ℕ} (hi : i<17) :
+    (C : CutBooks ini) (hiM : M.E.natDegree≤11303) {i : ℕ} (hi : i<17) :
     ((curveMarks R.family (C.cover i)).card : ℚ)≤
       dotQ (lossWeight i) (massQ (ini.lost i))+((C.cover i).cost 0 : ℚ) := by
   have global : ((C.cover i).cost 0 : ℚ)≤seedLimit :=
@@ -2314,7 +2313,7 @@ def CutBooks.lossMarks {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     Finset K := ini.rankMarks ∪ (range 17).biUnion (fun i=>curveMarks R.family (C.cover i))
 theorem CutBooks.loss_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.E.natDegree} {Crt : CRTLift D} {R : Rows F Crt} {ini : Initial R}
-    (C : CutBooks ini) (hi : M.E.natDegree≤11324) : C.lossMarks.card ≤ (lossLimit).ceil.toNat := by
+    (C : CutBooks ini) (hi : M.E.natDegree≤11303) : C.lossMarks.card ≤ (lossLimit).ceil.toNat := by
   apply card_round
   have cum : (C.lossMarks.card : ℚ) ≤ (ini.rankMarks.card : ℚ) +
       ∑ i∈range 17,((curveMarks R.family (C.cover i)).card : ℚ) := by
@@ -2345,7 +2344,7 @@ def CutBooks.paid {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
   (C.lossMarks ∪ C.pointMarks) ∪ (ini.seedMarks ∪ ini.ordinateMarks) ∪ (R.fixedMarks ∪ ini.contentMarks)
 theorem CutBooks.paid_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.E.natDegree} {Crt : CRTLift D} {R : Rows F Crt} {ini : Initial R}
-    (C : CutBooks ini) (hi : M.E.natDegree≤11324) : C.paid.card≤mainFee := by
+    (C : CutBooks ini) (hi : M.E.natDegree≤11303) : C.paid.card≤mainFee := by
   have combined := card_union_le
     ((C.lossMarks ∪ C.pointMarks) ∪ (ini.seedMarks ∪ ini.ordinateMarks)) (R.fixedMarks ∪ ini.contentMarks)
   have left := card_union_le (C.lossMarks ∪ C.pointMarks) (ini.seedMarks ∪ ini.ordinateMarks)
@@ -2362,10 +2361,10 @@ theorem CutBooks.paid_count {u deleted} {M : Model u deleted} {Γ} {F : Family M
   omega
 theorem Rows.main_prefix {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.E.natDegree} {Crt : CRTLift D} (R : Rows F Crt)
-    (hi : M.E.natDegree≤11324) (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
+    (hi : M.E.natDegree≤11303) (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ (paid : Finset K) (S : Finset Surface),
-      paid.card≤47500000000000000 ∧ (∀ q∈S,Parent q ∧ SurfacePass Crt (word M) q) ∧
+      paid.card≤53000000000000000 ∧ (∀ q∈S,Parent q ∧ SurfacePass Crt (word M) q) ∧
       ∀ γ∈R.marks,γ∈paid ∨ ∃ q∈S,OnSurface F q γ := by
   obtain ⟨ini⟩ := R.initial_cover
   obtain ⟨C⟩ := ini.cutBooks noPole residues
@@ -2402,10 +2401,10 @@ open K1_14_1 (PoleData CRTLift MarkResidues nodeL)
 open K1_14_3 (Surface Parent ProjectedProduct)
 open FarSummitRescueGeometry (Model Family OnSurface SurfacePass word exceptional_prefix)
 open scoped Classical
-def prefixCap : ℕ := 112000000000000000
+def prefixCap : ℕ := 94000000000000000
 theorem Rows.combined_prefix {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.E.natDegree} {Crt : CRTLift D} (R : Rows F Crt)
-    (lo : 5517≤M.E.natDegree) (hi : M.E.natDegree≤11324)
+    (lo : 5506≤M.E.natDegree) (hi : M.E.natDegree≤11303)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ (paid : Finset K) (S : Finset Surface),paid.card≤prefixCap ∧
@@ -2437,7 +2436,7 @@ theorem Rows.combined_prefix {u deleted} {M : Model u deleted} {Γ} {F : Family 
           (cover γ (mem_filter.mpr ⟨hγ,e⟩))
 theorem combined_prefix {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.E.natDegree} (Crt : CRTLift D)
-    (lo : 5517≤M.E.natDegree) (hi : M.E.natDegree≤11324)
+    (lo : 5506≤M.E.natDegree) (hi : M.E.natDegree≤11303)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ (paid : Finset K) (S : Finset Surface),paid.card≤prefixCap ∧
@@ -2469,18 +2468,18 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 10000
 private theorem reject {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : K1.I→L)
-    (lo : 5517≤h) (hi : h≤11324) {S : Finset Surface}
+    (lo : 5506≤h) (hi : h≤11303) {S : Finset Surface}
     (parents : ∀ q∈S, Parent q ∧ SurfacePass Crt w q)
     {f : Equation} (product : ProjectedProduct S f) (e : ℕ)
     (ep : 0<e) (en : e≤f.natDegree) (U d : Fin 2→ℕ)
     (box : U 0+U 1≤terminalShape.U)
     (gain : rectDebit h terminalBank.nodeRows terminalBank.poleMoment U <
-      rectGain 178324 h terminalShape e U d)
+      rectGain 178315 h terminalShape e U d)
     (slots : ∀ r,rectSlots U (axisDegree f) r≤rectSlots U d r) : False := by
-  have width : terminalShape.B*(131071-h)≤terminalShape.m*178324 :=
+  have width : terminalShape.B*(131071-h)≤terminalShape.m*178315 :=
     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left lo 131071)).trans (by decide +kernel)
   exact (not_le_of_gt gain) (KoalaRect.rectLoss (h:=h) (by omega) (by omega)
-    (lt_of_le_of_lt hi (by decide)) Crt w 178324 terminalShape U d (by decide) (by decide)
+    (lt_of_le_of_lt hi (by decide)) Crt w 178315 terminalShape U d (by decide) (by decide)
     box bank_checked.moment.2 width bank_checked.nodes.le bank_checked.moment.1 ep
     (fun q hq=>(parents q hq).1) (fun q hq=>(parents q hq).2.original)
     product.primitive.ne_zero en product slots)
@@ -2489,7 +2488,7 @@ private theorem box_guard (i : Fin 75) : (witness i.val).U 0+(witness i.val).U 1
 private theorem one_sided (i : Fin 75) : (witness i.val).order 0=0 := by
   fin_cases i <;> decide +kernel
 theorem degrees {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : K1.I→L)
-    (lo : 5517≤h) (hi : h≤11324) {S : Finset Surface}
+    (lo : 5506≤h) (hi : h≤11303) {S : Finset Surface}
     (parents : ∀ q∈S, Parent q ∧ SurfacePass Crt w q) {f : Equation} (product : ProjectedProduct S f) :
     f.natDegree<74 ∧ ∀ j : Fin 2, axisDegree f j<(witness f.natDegree).order 1 := by
   have rule (i : Fin 75) (ip : 0 < i.val) (e : i.val≤f.natDegree) :
@@ -2528,12 +2527,12 @@ theorem degrees {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : K1.I→L)
     apply Nat.mul_le_mul _ (Nat.sub_le_sub_left (Nat.mul_le_mul_left r bad) _)
     change _≤_+1-r*t.order 0
     rw [z0,Nat.mul_zero,Nat.sub_zero]; exact Nat.sub_le _ _
-theorem count {u deleted} (M : P1.ModelAt 11324 u deleted) {Γ : Finset K} (F : P1.FamilyAt 178324 M Γ)
-    (lo : 5517≤M.E.natDegree) (hi : M.E.natDegree≤11324) :
-    Γ.card≤227000000000000000 := by
+theorem count {u deleted} (M : P1.ModelAt 11304 u deleted) {Γ : Finset K} (F : P1.FamilyAt 178315 M Γ)
+    (lo : 5506≤M.E.natDegree) (hi : M.E.natDegree≤11303) :
+    Γ.card≤250000000000000000 := by
   classical
-  have hlo : 5517≤M.E.natDegree := by omega
-  have hhi : M.E.natDegree≤11324 := by omega
+  have hlo : 5506≤M.E.natDegree := by omega
+  have hhi : M.E.natDegree≤11303 := by omega
   obtain ⟨D,⟨Crt⟩,regular,residues⟩ := SummitPoleChart.of_family M F
   obtain ⟨paid,S,fee,geom,prod,cover⟩ := FarSummitMainGeometry.combined_prefix F Crt hlo hhi regular residues
   by_cases surfaces : S.Nonempty
@@ -2541,7 +2540,7 @@ theorem count {u deleted} (M : P1.ModelAt 11324 u deleted) {Γ : Finset K} (F : 
     obtain ⟨grade,axes⟩ := degrees Crt (word M) hlo hhi geom project
     let T := Γ\paid
     have sub : T⊆Γ := sdiff_subset
-    have words : RetainedShortening.Word 178324 142395 M.word F.scalar T := by
+    have words : RetainedShortening.Word 178315 142375 M.word F.scalar T := by
       refine ⟨F.distinct.mono sub,?_,?_⟩
       · intro γ hγ
         rcases (F.mark γ (sub hγ)).scalar_degree with zero|degree
@@ -2577,9 +2576,9 @@ open Koala73.Protocol
 open scoped Classical
 theorem pole_bound {r : I → K} {g F : Decoders} {t : Finset K}
     {B V : Polynomial K} {a : ℕ} {w : K} (h : Chord r g t B V F a w)
-    (ht : 227000000000000001 ≤ t.card)
-    (hm : ∀ z ∈ t, 178324 ≤ (marks r (g z)).card)
-    (hb : B.natDegree+a ≤ 11324) : B.natDegree ≤ 5516 := by
+    (ht : 250000000000000001 ≤ t.card)
+    (hm : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (hb : B.natDegree+a ≤ 11303) : B.natDegree ≤ 5505 := by
   obtain ⟨u,M,U,_,he,_⟩ := Paired7101.family h hb hm
   by_contra! hwide
   have hc := Research7000.FarSummitTerminalCount.count M U (by omega) (by omega)

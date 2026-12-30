@@ -22,13 +22,13 @@ local notation "sitesK" => fieldJet extK embedK
 def Inner : Prop :=
   ∃ (fam : Family) (D : Polynomial baseK) (S : Banner.Axis baseK)
     (R H : Form baseK), Swell.Trace embedK fam D S ∧
-    Source embedK fam R extK ∧ Fits fam 132120 ∧
+    Source embedK fam R extK ∧ Fits fam 132104 ∧
     PrimeCase fam (sitesK fam) R H ∧ Raw.index H ≤ 12 ∧ (Raw.index H = 12 → H.totalDegree ≤ 27)
 
 theorem low (inside : ¬ Inner) :
-    GoalPacket7101.ExcludeAt 250220000000000000 1 1049 := by
+    GoalPacket7101.ExcludeAt 250220000000000000 1 1032 := by
   intro r g t B V F a w h hn hm lo hi
-  have hd : 131071+B.natDegree-a≤132120 := by omega
+  have hd : 131071+B.natDegree-a≤132104 := by omega
   let fam : Family := ⟨r,g,t,by rw [← hn];decide,hm,fun {_} hz =>
     (h.degree _ hz).trans (hd.trans (by decide)),h.inj⟩
   let k := AlgebraicClosure K
@@ -40,7 +40,7 @@ theorem low (inside : ¬ Inner) :
   let _ : Infinite E := Infinite.of_injective (algebraMap (Polynomial k) E)
     (IsFractionRing.injective ..)
   obtain ⟨D,hD,τ⟩ := Swell.exact_trace (fam:=fam) ρ h lo hi
-  have hs : Fits fam 132120 := fun z hz => (h.degree z hz).trans hd
+  have hs : Fits fam 132104 := fun z hz => (h.degree z hz).trans hd
   obtain ⟨f,R,src,fit,τ',hit⟩ := entryPoint (E:=E) ρ fam hs hn.symm τ (fun src fit tr hh => Swell.closePeak src fit tr hh)
   have inlet : Inlet ρ f R E := ⟨src.seed,fit,src.table⟩
   obtain ⟨q⟩ := src.table

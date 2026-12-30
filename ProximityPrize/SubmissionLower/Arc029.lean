@@ -1653,9 +1653,9 @@ theorem Heavy.FifthsimpleFresh [CharP E 2130706433]
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ Q (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
-  have hw : 18808 < r.x := by omega
+  have hw : 18809 < r.x := by omega
   have he := spec.room
-  generalize hδ : (18808:ℕ) = δ₁ at hw he
+  generalize hδ : (18809:ℕ) = δ₁ at hw he
   have hc := Motion.controlled h₁ h₂ hm
   have hQ : Still (M₀.differential d) D steps Q := h.still hfee
     (t:=r.x-δ₁) (by omega) he (hJ.check hm rfl b hδ hw.le hn)
@@ -1736,7 +1736,7 @@ theorem JetData.Fifthsimple_surface [CharP E 2130706433]
       exact (Nat.mul_le_mul_right _ h₄).trans (by decide)
     · rw [Nat.mul_add,Nat.mul_comm _ r.surface]
       apply Nat.add_le_add hr.charges.1.le
-      exact (show steps≤(31008-18808)*1000 by decide).trans
+      exact (show steps≤(31008-18809)*1000 by decide).trans
         (Nat.mul_le_mul (Nat.sub_le_sub_right hr.bounds.2.1 _) (le_max_left ..))
   refine RateCap.mono ?_ (spec.money (l:=6))
   intro D hD hp hd
@@ -2394,7 +2394,7 @@ theorem JetData.timber_surface [CharP E 2130706433]
       exact (Nat.mul_le_mul_right _ h₄).trans (by decide)
     · rw [Nat.mul_add,Nat.mul_comm _ r.surface]
       apply Nat.add_le_add hr.charges.1.le
-      exact (show steps≤(31008-18808)*1000 by decide).trans
+      exact (show steps≤(31008-18809)*1000 by decide).trans
         (Nat.mul_le_mul (Nat.sub_le_sub_right hr.bounds.2.1 _) (le_max_left ..))
   refine RateCap.mono ?_ (spec.money (l:=6))
   intro D hD hp hd

@@ -388,7 +388,7 @@ def modest (b u : ℕ) : ℕ :=
   if (u=3 ∧ b≤14) ∨ (u=4 ∧ b≤17) then firstDue b u else primary.price u
 
 theorem early {b u : ℕ} (hu : 3≤u) (hv : u≤4) (hb : b≤45 ∧ (u=4 → b≤42)) :
-    graphI b u (modest b u) true ∨ Contact.GridCertificate 132120 b u (modest b u) := by
+    graphI b u (modest b u) true ∨ Contact.GridCertificate 132104 b u (modest b u) := by
   interval_cases u
   · have hx := hb.1
     by_cases he : b ≤ 14
@@ -579,7 +579,7 @@ def boostPrice (b u : ℕ) := openingPrice b u
 def wideGarden (b u : ℕ) := garden b u ∧ 5 ≤ u
 
 theorem reduce_pairs {b u : ℕ} (hg : garden b u) (hu : 5 ≤ u) :
-    wideGarden b u ∨ Contact.GridCertificate 132120 b u (boostPrice b u) :=
+    wideGarden b u ∨ Contact.GridCertificate 132104 b u (boostPrice b u) :=
   .inl ⟨hg,hu⟩
 
 end Aster71.Tests
@@ -644,8 +644,8 @@ theorem grid_cost (h : Rich fam jets R H n) (g : Inlet ρ fam R E)
 
 theorem grid_reject (g : Inlet ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
-    (hd : d ≤ 132120) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178324 ≤ altitude d H
+    (hd : d ≤ 132104) (hf : Fits fam d) : False := by
+  by_cases he : (H.totalDegree+Raw.index H)*178315 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   have hs := Aster71.Bevel.slope_range H
   rcases hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)
@@ -918,7 +918,7 @@ variable {p q : ℕ}
 
 variable {W : Trial} {A U floor : ℕ}
 
-theorem recoverTax (src : Source ρ fam R E) (fit : Fits fam 132120)
+theorem recoverTax (src : Source ρ fam R E) (fit : Fits fam 132104)
     (h : Rich fam jets R H floor) (hn : (hits fam jets H).card ≤ n)
     (hs : 0<A ∧ 0<U ∧ ∃ F, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U) (hw : Taxed W A U)
     (h₁ : W.r≤H.totalDegree) (h₂ : W.t≤Raw.index H)
@@ -953,7 +953,7 @@ theorem recoverTax (src : Source ρ fam R E) (fit : Fits fam 132120)
 
 variable {D : Polynomial k} {S : Banner.Axis k}
 
-theorem finalCost_sound {floor m : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132120)
+theorem finalCost_sound {floor m : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132104)
     (τ : Swell.Trace ρ fam D S)
     (h : Rich fam jets R H floor) (pick : Ranked fam jets R H)
     (halt : ¬∃ G, PrimeCase fam jets R G)
@@ -991,7 +991,7 @@ theorem finalCost_sound {floor m : ℕ} (src : Source ρ fam R E) (fit : Fits fa
   · exact hr.reject src fit hh
   exact grid_reject src ⟨hg.toAtom,hg.full,lt_of_le_of_lt (hsp hr.1) hhuge⟩ hr.2.grid le_rfl fit
 
-theorem advanceTax {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132120)
+theorem advanceTax {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132104)
     (τ : Swell.Trace ρ fam D S)
     (h : Rich fam jets R H floor) (pick : Ranked fam jets R H)
     (halt : ¬∃ G, PrimeCase fam jets R G)
@@ -1182,7 +1182,7 @@ variable {W : Trial} {A U floor : ℕ}
 
 variable {D : Polynomial k} {S : Banner.Axis k}
 
-theorem raiseCount {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132120)
+theorem raiseCount {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132104)
     (τ : Swell.Trace ρ fam D S)
     (h : Rich fam jets R H floor)
     (bill : OpenBill H.totalDegree (Raw.index H) n floor) :
@@ -3132,17 +3132,17 @@ theorem valid : Taxed start6_17_214000 117 47 :=
 end Passstart6_17_214000
 theorem launchstart6_17_214000 : Contact.JointSeed 17 6 214000000000000000 117 47 :=
   Contact.bridged (j:=4101453) (Contact.bandOf [
-  ⟨2709893,69000,30567,213900,59285,554,126,3,1000000,22345480864504436,896171539386178701959824,213947068839,⟨8427745,12712270,17991414,23333431,28675628,34019418⟩⟩,
-  ⟨2941820,69000,30567,213900,59504,524,133,3,1000000,21703622231371076,943928491995317858417984,213947068839,⟨8427745,12766480,18103547,23445440,28787566,34131313⟩⟩,
-  ⟨3173746,69000,30567,213900,59970,512,137,3,1000000,21420419333881060,980005661408859851123740,213947068839,⟨8427745,12815128,18152079,23493917,28836014,34179743⟩⟩,
-  ⟨3405673,69000,30567,213900,60405,500,141,3,1000000,21170443067986528,1016329006925575052123296,213947068839,⟨8427745,12866110,18202938,23544721,28886787,34230496⟩⟩,
-  ⟨3637599,69000,30567,213900,60746,485,145,3,1000000,21083457960777728,1053879864285743489220928,213947068839,⟨8427745,12933381,18270050,23611761,28953786,34297470⟩⟩,
-  ⟨3695581,69000,30567,213900,70559,945,120,3,1000000,0,903662270016252944000000,213947068839,⟨8427745,12712270,17497859,22523866,27866598,33210723⟩⟩,
-  ⟨3753563,69000,30567,213900,70270,917,120,3,1000000,0,913018714547650549000000,213947068839,⟨8427745,12712270,17497859,22558894,27901602,33245711⟩⟩,
-  ⟨3811545,69000,30567,213900,70612,919,120,3,1000000,0,922439542629186099000000,213947068839,⟨8427745,12712270,17497859,22556321,27899031,33243141⟩⟩,
-  ⟨3869526,69000,30567,213900,70977,922,120,3,1000000,0,931969260766037032000000,213947068839,⟨8427745,12712270,17497859,22552483,27895195,33239308⟩⟩,
-  ⟨3985489,69000,30567,213900,71034,898,120,3,1000000,0,950741547471647577000000,213947068839,⟨8427745,12712270,17497859,22583906,27926597,33270696⟩⟩,
-  ⟨4101452,69000,30567,213900,71759,904,120,3,1000000,0,969915049320926933000000,213947068839,⟨8427745,12712270,17497859,22575894,27918591,33262693⟩⟩] (by decide +kernel)) (by decide +kernel)
+  ⟨2709893,69000,30567,213900,59288,554,126,3,1000000,22345480864504436,896258359902246321959824,213947068839,⟨8327041,12534137,17699847,22955292,28210913,33468103⟩⟩,
+  ⟨2941820,69000,30567,213900,59507,524,133,3,1000000,21703622231371076,944022998990397425417984,213947068839,⟨8327041,12559587,17810163,23065485,28321038,33578184⟩⟩,
+  ⟨3173746,69000,30567,213900,59973,512,137,3,1000000,21420419333881060,980101061127129864087200,213947068839,⟨8327041,12607447,17857908,23113177,28368700,33625829⟩⟩,
+  ⟨3405673,69000,30567,213900,60408,500,141,3,1000000,21170443067986528,1016425239408653816123296,213947068839,⟨8327041,12657603,17907943,23163158,28418651,33675760⟩⟩,
+  ⟨3637599,69000,30567,213900,60749,485,145,3,1000000,21083457960777728,1053976877692917029220928,213947068839,⟨8327041,12723783,17973968,23229111,28484564,33741648⟩⟩,
+  ⟨3695581,69000,30567,213900,70563,945,120,3,1000000,0,903787220721059966000000,213947068839,⟨8327041,12534137,17235922,22166789,27414995,32672513⟩⟩,
+  ⟨3753563,69000,30567,213900,70274,917,120,3,1000000,0,913144108499669225000000,213947068839,⟨8327041,12534137,17235922,22193306,27449431,32706934⟩⟩,
+  ⟨3811545,69000,30567,213900,70615,919,120,3,1000000,0,922533916856401907000000,213947068839,⟨8327041,12534137,17235922,22190775,27446902,32704406⟩⟩,
+  ⟨3869526,69000,30567,213900,70981,922,120,3,1000000,0,932097199330785600000000,213947068839,⟨8327041,12534137,17235922,22186999,27443128,32700634⟩⟩,
+  ⟨3985489,69000,30567,213900,71038,898,120,3,1000000,0,950870325742896757000000,213947068839,⟨8327041,12534137,17235922,22217914,27474021,32731514⟩⟩,
+  ⟨4101452,69000,30567,213900,71762,904,120,3,1000000,0,970013556438913841000000,213947068839,⟨8327041,12534137,17235922,22210031,27466144,32723640⟩⟩] (by decide +kernel)) (by decide +kernel)
 end Aster71.Tests
 end
 end UnitRoseStart

@@ -9,7 +9,7 @@ set_option maxHeartbeats 48000000
 set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Biv
-theorem box15_13 : Contact.GridCertificate 132120 13 15 26975000000000000 :=
+theorem box15_13 : Contact.GridCertificate 132104 13 15 26975000000000000 :=
   tight_grid_sound (xs:=[
     ⟨823,313,684,6,2126999,16481599571⟩,
     ⟨1102,419,921,8,2331719,54254293091⟩,
@@ -44,7 +44,7 @@ theorem box15_13 : Contact.GridCertificate 132120 13 15 26975000000000000 :=
     ⟨844,388,772,6,4378914,33513174781⟩,
     ⟨1003,461,921,7,4583633,68620541617⟩,
     ⟨959,480,902,7,4993072,70562542396⟩]) (by decide +kernel)
-theorem box17_7 : Contact.GridCertificate 132120 7 17 29025000000000000 :=
+theorem box17_7 : Contact.GridCertificate 132104 7 17 29025000000000000 :=
   tight_grid_sound (xs:=[
     ⟨853,324,680,6,1344207,18963375900⟩,
     ⟨888,346,714,6,1763574,23946003014⟩,
@@ -59,52 +59,52 @@ theorem box17_7 : Contact.GridCertificate 132120 7 17 29025000000000000 :=
     ⟨835,334,727,5,3860409,24701839876⟩,
     ⟨817,343,720,5,4070093,25384042789⟩,
     ⟨800,352,713,5,4279776,26052657546⟩]) (by decide +kernel)
-theorem box9_32 : Contact.GridCertificate 132120 32 9 (Raw.primary.price 9) :=
+theorem box9_32 : Contact.GridCertificate 132104 32 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨1293,724,1317,14,4613270,241229722896⟩,
     ⟨1168,736,1192,12,4998701,214940348874⟩,
     ⟨1168,736,1202,11,5769562,232849156018⟩,
     ⟨1071,744,1180,10,7311284,241545000041⟩]) (by decide +kernel)
-theorem box9_33 : Contact.GridCertificate 132120 33 9 (Raw.primary.price 9) :=
+theorem box9_33 : Contact.GridCertificate 132104 33 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨1253,702,1293,13,5142372,226026228420⟩,
     ⟨1130,712,1188,11,5924784,210168275033⟩,
     ⟨1036,720,1118,9,7489608,211873072991⟩]) (by decide +kernel)
-theorem box10_41 : Contact.GridCertificate 132120 41 10 (Raw.primary.price 10) :=
+theorem box10_41 : Contact.GridCertificate 132104 41 10 (Raw.primary.price 10) :=
   tight_grid_sound (xs:=[
     ⟨852,477,867,7,6336321,55333917812⟩,
     ⟨769,484,801,6,7255722,51825984963⟩,
     ⟨704,489,766,5,9094524,53444466717⟩]) (by decide +kernel)
-theorem box6_39 : Contact.GridCertificate 132120 39 6 (Raw.primary.price 6) :=
+theorem box6_39 : Contact.GridCertificate 132104 39 6 (Raw.primary.price 6) :=
   tight_grid_sound (xs:=[
     ⟨1699,1181,1941,19,6588630,1395235365133⟩,
     ⟨1582,1186,1816,15,8024580,1425437448783⟩]) (by decide +kernel)
-theorem box6_47 : Contact.GridCertificate 132120 47 6 (Raw.primary.price 6) :=
+theorem box6_47 : Contact.GridCertificate 132104 47 6 (Raw.primary.price 6) :=
   tight_grid_sound (xs:=[
     ⟨1400,973,1584,13,7830406,727780302838⟩,
     ⟨1302,976,1463,10,9451172,736655711056⟩]) (by decide +kernel)
-theorem box6_49 : Contact.GridCertificate 132120 49 6 (Raw.primary.price 6) :=
+theorem box6_49 : Contact.GridCertificate 132104 49 6 (Raw.primary.price 6) :=
   tight_grid_sound (xs:=[
     ⟨1341,932,1517,12,8140850,630989100437⟩,
     ⟨1247,935,1386,9,9807820,634968588224⟩]) (by decide +kernel)
-theorem box8_46 : Contact.GridCertificate 132120 46 8 (Raw.primary.price 8) :=
+theorem box8_46 : Contact.GridCertificate 132104 46 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨957,603,1040,8,7853508,128189881615⟩,
     ⟨814,610,911,6,9629496,116058020888⟩]) (by decide +kernel)
-theorem box9_47 : Contact.GridCertificate 132120 47 9 (Raw.primary.price 9) :=
+theorem box9_47 : Contact.GridCertificate 132104 47 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨778,490,830,6,8097892,57268164931⟩,
     ⟨711,494,797,5,9986144,59672061813⟩]) (by decide +kernel)
-theorem box6_50 : Contact.GridCertificate 132120 50 6 (Raw.primary.price 6) :=
+theorem box6_50 : Contact.GridCertificate 132104 50 6 (Raw.primary.price 6) :=
   tight_grid_sound (xs:=[
     ⟨1148,918,1390,10,9986144,566065506071⟩]) (by decide +kernel)
-theorem box3_49 : Contact.GridCertificate 132120 49 3 (Raw.primary.price 3) :=
+theorem box3_49 : Contact.GridCertificate 132104 49 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨5420,4336,6754,54,9272848,262176965288789⟩]) (by decide +kernel)
-theorem box4_50 : Contact.GridCertificate 132120 50 4 (Raw.primary.price 4) :=
+theorem box4_50 : Contact.GridCertificate 132104 50 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨1615,1292,1976,15,9629496,2108046038116⟩]) (by decide +kernel)
-theorem box5_44 : Contact.GridCertificate 132120 44 5 (Raw.primary.price 5) :=
+theorem box5_44 : Contact.GridCertificate 132104 44 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨1118,838,1341,11,8737876,377482119224⟩]) (by decide +kernel)
 end Aster71.Biv
@@ -117,7 +117,7 @@ set_option maxHeartbeats 48000000
 set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Biv
-theorem box14_7 : Contact.GridCertificate 132120 7 14 24150000000000000 :=
+theorem box14_7 : Contact.GridCertificate 132104 7 14 24150000000000000 :=
   tight_grid_sound (xs:=[
     ⟨1330,532,1076,12,1277335,105230598492⟩,
     ⟨1414,551,1154,12,1629831,133267545682⟩,
@@ -145,7 +145,7 @@ theorem box14_7 : Contact.GridCertificate 132120 7 14 24150000000000000 :=
     ⟨1300,546,1160,10,3480433,140787141047⟩,
     ⟨1312,604,1195,11,3568557,177111738528⟩,
     ⟨1273,560,1152,10,3744804,145343924105⟩]) (by decide +kernel)
-theorem box17_8 : Contact.GridCertificate 132120 8 17 29225000000000000 :=
+theorem box17_8 : Contact.GridCertificate 132104 8 17 29225000000000000 :=
   tight_grid_sound (xs:=[
     ⟨881,344,713,6,1907245,23620438826⟩,
     ⟨881,344,732,6,2332388,25212814147⟩,
@@ -160,7 +160,7 @@ theorem box17_8 : Contact.GridCertificate 132120 8 17 29225000000000000 :=
     ⟨811,341,714,5,4032958,24580692277⟩,
     ⟨794,349,708,5,4245529,25170583202⟩,
     ⟨853,358,756,5,4458100,31178345944⟩]) (by decide +kernel)
-theorem box12_38 : Contact.GridCertificate 132120 38 12 (Raw.primary.price 12) :=
+theorem box12_38 : Contact.GridCertificate 132104 38 12 (Raw.primary.price 12) :=
   tight_grid_sound (xs:=[
     ⟨781,390,753,6,5264037,29175230140⟩,
     ⟨781,390,762,6,5507515,30044874909⟩,
@@ -168,52 +168,52 @@ theorem box12_38 : Contact.GridCertificate 132120 38 12 (Raw.primary.price 12) :
     ⟨711,398,709,5,6968380,29222508666⟩,
     ⟨592,411,608,4,7942290,24412558126⟩,
     ⟨592,411,635,4,8916200,27112772985⟩]) (by decide +kernel)
-theorem box11_39 : Contact.GridCertificate 132120 39 11 (Raw.primary.price 11) :=
+theorem box11_39 : Contact.GridCertificate 132104 39 11 (Raw.primary.price 11) :=
   tight_grid_sound (xs:=[
     ⟨861,430,855,7,5623120,43802450130⟩,
     ⟨783,438,776,6,6093560,39360353838⟩,
     ⟨707,445,705,5,7034440,36009780301⟩,
     ⟨648,450,723,5,8916200,38924932951⟩]) (by decide +kernel)
-theorem box9_36 : Contact.GridCertificate 132120 36 9 (Raw.primary.price 9) :=
+theorem box9_36 : Contact.GridCertificate 132104 36 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨1030,649,1062,10,5573385,138467172775⟩,
     ⟨1030,649,1068,9,6390450,150961019370⟩,
     ⟨944,656,1037,8,8024580,155141064304⟩]) (by decide +kernel)
-theorem box10_39 : Contact.GridCertificate 132120 39 10 (Raw.primary.price 10) :=
+theorem box10_39 : Contact.GridCertificate 132104 39 10 (Raw.primary.price 10) :=
   tight_grid_sound (xs:=[
     ⟨899,503,930,8,6048979,67885161146⟩,
     ⟨743,516,772,6,6945278,54302339280⟩,
     ⟨743,516,833,6,8737876,65370355476⟩]) (by decide +kernel)
-theorem box6_45 : Contact.GridCertificate 132120 45 6 (Raw.primary.price 6) :=
+theorem box6_45 : Contact.GridCertificate 132104 45 6 (Raw.primary.price 6) :=
   tight_grid_sound (xs:=[
     ⟨1465,1018,1650,14,7519962,842146399046⟩,
     ⟨1362,1022,1539,11,9094524,860475247588⟩]) (by decide +kernel)
-theorem box8_40 : Contact.GridCertificate 132120 40 8 (Raw.primary.price 8) :=
+theorem box8_40 : Contact.GridCertificate 132104 40 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨1012,703,1124,10,6922176,186385920370⟩,
     ⟨1012,703,1108,8,8559552,211065022654⟩]) (by decide +kernel)
-theorem box7_47 : Contact.GridCertificate 132120 47 7 (Raw.primary.price 7) :=
+theorem box7_47 : Contact.GridCertificate 132104 47 7 (Raw.primary.price 7) :=
   tight_grid_sound (xs:=[
     ⟨1064,739,1163,9,7919568,241769695779⟩,
     ⟨1064,739,1194,8,9629496,282007121336⟩]) (by decide +kernel)
-theorem box8_43 : Contact.GridCertificate 132120 43 8 (Raw.primary.price 8) :=
+theorem box8_43 : Contact.GridCertificate 132104 43 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨937,651,1059,9,7387842,146349498914⟩,
     ⟨873,655,986,7,9094524,147976314709⟩]) (by decide +kernel)
-theorem box9_45 : Contact.GridCertificate 132120 45 9 (Raw.primary.price 9) :=
+theorem box9_45 : Contact.GridCertificate 132104 45 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨744,517,796,6,7787448,58061174271⟩,
     ⟨694,520,775,5,9629496,62253001019⟩]) (by decide +kernel)
-theorem box3_54 : Contact.GridCertificate 132120 54 3 (Raw.primary.price 3) :=
+theorem box3_54 : Contact.GridCertificate 132104 54 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨4908,3926,6135,45,10164468,192156764132171⟩]) (by decide +kernel)
-theorem box4_55 : Contact.GridCertificate 132120 55 4 (Raw.primary.price 4) :=
+theorem box4_55 : Contact.GridCertificate 132104 55 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨1464,1171,1757,12,10521116,1507996922277⟩]) (by decide +kernel)
-theorem box4_45 : Contact.GridCertificate 132120 45 4 (Raw.primary.price 4) :=
+theorem box4_45 : Contact.GridCertificate 132104 45 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨1800,1440,2178,18,8737876,2955789244098⟩]) (by decide +kernel)
-theorem box5_49 : Contact.GridCertificate 132120 49 5 (Raw.primary.price 5) :=
+theorem box5_49 : Contact.GridCertificate 132104 49 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨1000,750,1205,9,9629496,263714630936⟩]) (by decide +kernel)
 end Aster71.Biv
@@ -226,7 +226,7 @@ set_option maxHeartbeats 48000000
 set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Biv
-theorem box15_11 : Contact.GridCertificate 132120 11 15 26575000000000000 :=
+theorem box15_11 : Contact.GridCertificate 132104 11 15 26575000000000000 :=
   tight_grid_sound (xs:=[
     ⟨1162,453,955,9,1851208,66251875014⟩,
     ⟨1162,453,967,9,2050152,68337986661⟩,
@@ -255,7 +255,7 @@ theorem box15_11 : Contact.GridCertificate 132120 11 15 26575000000000000 :=
     ⟨1072,493,985,8,4238536,87238896066⟩,
     ⟨1028,514,961,8,4437480,88940324647⟩,
     ⟨1028,514,971,8,4636424,91205462709⟩]) (by decide +kernel)
-theorem box17_10 : Contact.GridCertificate 132120 10 17 29625000000000000 :=
+theorem box17_10 : Contact.GridCertificate 132104 10 17 29625000000000000 :=
   tight_grid_sound (xs:=[
     ⟨869,339,706,6,1757893,22468049347⟩,
     ⟨764,290,630,5,2194587,13358489263⟩,
@@ -271,59 +271,59 @@ theorem box17_10 : Contact.GridCertificate 132120 10 17 29625000000000000 :=
     ⟨840,353,744,5,4378055,29140561856⟩,
     ⟨840,353,752,5,4596402,29913773120⟩,
     ⟨805,370,731,5,4814748,30595817149⟩]) (by decide +kernel)
-theorem box9_31 : Contact.GridCertificate 132120 31 9 (Raw.primary.price 9) :=
+theorem box9_31 : Contact.GridCertificate 132104 31 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨1311,708,1306,14,4285547,225068747637⟩,
     ⟨1338,749,1338,14,4475375,269898612650⟩,
     ⟨1338,749,1365,14,4855030,283674018061⟩,
     ⟨1208,761,1256,12,5614340,263328778821⟩,
     ⟨1108,770,1192,10,7132960,267733414035⟩]) (by decide +kernel)
-theorem box10_34 : Contact.GridCertificate 132120 34 10 (Raw.primary.price 10) :=
+theorem box10_34 : Contact.GridCertificate 132104 34 10 (Raw.primary.price 10) :=
   tight_grid_sound (xs:=[
     ⟨1038,581,1039,10,4911352,106096554667⟩,
     ⟨938,591,957,9,5330624,95613672325⟩,
     ⟨938,591,954,8,6169168,102541279672⟩,
     ⟨861,598,927,7,7846256,106581215549⟩]) (by decide +kernel)
-theorem box9_37 : Contact.GridCertificate 132120 37 9 (Raw.primary.price 9) :=
+theorem box9_37 : Contact.GridCertificate 132104 37 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨1002,631,1055,10,5717056,128179050743⟩,
     ⟨1002,631,1058,9,6545672,138548078504⟩,
     ⟨856,642,938,7,8202904,126219368928⟩]) (by decide +kernel)
-theorem box10_38 : Contact.GridCertificate 132120 38 10 (Raw.primary.price 10) :=
+theorem box10_38 : Contact.GridCertificate 132104 38 10 (Raw.primary.price 10) :=
   tight_grid_sound (xs:=[
     ⟨924,517,937,8,5905308,73406629597⟩,
     ⟨834,525,872,7,6790056,69067739979⟩,
     ⟨764,531,841,6,8559552,71373866679⟩]) (by decide +kernel)
-theorem box6_44 : Contact.GridCertificate 132120 44 6 (Raw.primary.price 6) :=
+theorem box6_44 : Contact.GridCertificate 132104 44 6 (Raw.primary.price 6) :=
   tight_grid_sound (xs:=[
     ⟨1500,1042,1709,15,7364740,919230141205⟩,
     ⟨1395,1046,1605,12,8916200,939819371097⟩]) (by decide +kernel)
-theorem box8_38 : Contact.GridCertificate 132120 38 8 (Raw.primary.price 8) :=
+theorem box8_38 : Contact.GridCertificate 132104 38 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨1068,742,1185,11,6611732,223820903709⟩,
     ⟨1068,742,1179,9,8202904,254839647391⟩]) (by decide +kernel)
-theorem box7_51 : Contact.GridCertificate 132120 51 7 (Raw.primary.price 7) :=
+theorem box7_51 : Contact.GridCertificate 132104 51 7 (Raw.primary.price 7) :=
   tight_grid_sound (xs:=[
     ⟨976,678,1087,8,8540456,184083459008⟩,
     ⟨976,678,1107,7,10342792,212661218842⟩]) (by decide +kernel)
-theorem box8_42 : Contact.GridCertificate 132120 42 8 (Raw.primary.price 8) :=
+theorem box8_42 : Contact.GridCertificate 132104 42 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨961,668,1062,9,7232620,155775122461⟩,
     ⟨895,671,993,7,8916200,159099861664⟩]) (by decide +kernel)
-theorem box9_44 : Contact.GridCertificate 132120 44 9 (Raw.primary.price 9) :=
+theorem box9_44 : Contact.GridCertificate 132104 44 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨834,525,901,7,7632226,73608219339⟩,
     ⟨711,533,781,5,9451172,67132528967⟩]) (by decide +kernel)
-theorem box3_53 : Contact.GridCertificate 132120 53 3 (Raw.primary.price 3) :=
+theorem box3_53 : Contact.GridCertificate 132104 53 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨5003,4002,6274,47,9986144,204656906729903⟩]) (by decide +kernel)
-theorem box4_54 : Contact.GridCertificate 132120 54 4 (Raw.primary.price 4) :=
+theorem box4_54 : Contact.GridCertificate 132104 54 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨1493,1194,1833,13,10342792,1644226150909⟩]) (by decide +kernel)
-theorem box4_44 : Contact.GridCertificate 132120 44 4 (Raw.primary.price 4) :=
+theorem box4_44 : Contact.GridCertificate 132104 44 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨1843,1474,2241,19,8559552,3202450237007⟩]) (by decide +kernel)
-theorem box5_48 : Contact.GridCertificate 132120 48 5 (Raw.primary.price 5) :=
+theorem box5_48 : Contact.GridCertificate 132104 48 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨1022,766,1207,9,9451172,277304887288⟩]) (by decide +kernel)
 end Aster71.Biv
@@ -336,7 +336,7 @@ set_option maxHeartbeats 48000000
 set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Biv
-theorem box15_12 : Contact.GridCertificate 132120 12 15 26775000000000000 :=
+theorem box15_12 : Contact.GridCertificate 132104 12 15 26775000000000000 :=
   tight_grid_sound (xs:=[
     ⟨1154,450,959,9,1989103,66159906552⟩,
     ⟨1109,421,918,8,2190935,54291890112⟩,
@@ -365,7 +365,7 @@ theorem box15_12 : Contact.GridCertificate 132120 12 15 26775000000000000 :=
     ⟨851,391,778,6,4411085,34701238284⟩,
     ⟨1018,509,963,8,4612917,87596936754⟩,
     ⟨958,536,928,8,4814748,88058375871⟩]) (by decide +kernel)
-theorem box17_11 : Contact.GridCertificate 132120 11 17 29825000000000000 :=
+theorem box17_11 : Contact.GridCertificate 132104 11 17 29825000000000000 :=
   tight_grid_sound (xs:=[
     ⟨862,336,706,6,1895789,22127126755⟩,
     ⟨742,297,616,5,2338258,13166581422⟩,
@@ -381,7 +381,7 @@ theorem box17_11 : Contact.GridCertificate 132120 11 17 29825000000000000 :=
     ⟨834,350,746,5,4550603,28834036170⟩,
     ⟨798,367,725,5,4771838,29485150858⟩,
     ⟨798,367,732,5,4993072,30185972943⟩]) (by decide +kernel)
-theorem box11_36 : Contact.GridCertificate 132120 36 11 (Raw.primary.price 11) :=
+theorem box11_36 : Contact.GridCertificate 132104 36 11 (Raw.primary.price 11) :=
   tight_grid_sound (xs:=[
     ⟨936,468,915,8,4982876,57442690851⟩,
     ⟨851,477,829,7,5209433,50684483180⟩,
@@ -389,52 +389,52 @@ theorem box11_36 : Contact.GridCertificate 132120 36 11 (Raw.primary.price 11) :
     ⟨770,485,777,6,6568774,49169604532⟩,
     ⟨707,491,719,5,7475001,46857479234⟩,
     ⟨707,491,750,5,8381228,51899383029⟩]) (by decide +kernel)
-theorem box11_38 : Contact.GridCertificate 132120 38 11 (Raw.primary.price 11) :=
+theorem box11_38 : Contact.GridCertificate 132104 38 11 (Raw.primary.price 11) :=
   tight_grid_sound (xs:=[
     ⟨804,450,809,7,5485224,42078415550⟩,
     ⟨727,458,732,6,5949889,37392972610⟩,
     ⟨727,458,762,6,6879218,41299633147⟩,
     ⟨666,463,730,5,8737876,42484823589⟩]) (by decide +kernel)
-theorem box9_38 : Contact.GridCertificate 132120 38 9 (Raw.primary.price 9) :=
+theorem box9_38 : Contact.GridCertificate 132104 38 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨973,613,1002,9,5860727,113537401940⟩,
     ⟨891,619,948,8,6700894,109305743400⟩,
     ⟨891,619,969,7,8381228,126710435273⟩]) (by decide +kernel)
-theorem box10_37 : Contact.GridCertificate 132120 37 10 (Raw.primary.price 10) :=
+theorem box10_37 : Contact.GridCertificate 132104 37 10 (Raw.primary.price 10) :=
   tight_grid_sound (xs:=[
     ⟨857,540,884,8,5761637,69655864216⟩,
     ⟨857,540,880,7,6634834,75194949606⟩,
     ⟨734,550,813,6,8381228,70582922197⟩]) (by decide +kernel)
-theorem box7_41 : Contact.GridCertificate 132120 41 7 (Raw.primary.price 7) :=
+theorem box7_41 : Contact.GridCertificate 132104 41 7 (Raw.primary.price 7) :=
   tight_grid_sound (xs:=[
     ⟨1226,852,1356,12,6988236,393247520796⟩,
     ⟨1226,852,1357,10,8559552,451620243396⟩]) (by decide +kernel)
-theorem box8_37 : Contact.GridCertificate 132120 37 8 (Raw.primary.price 8) :=
+theorem box8_37 : Contact.GridCertificate 132104 37 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨1202,757,1303,12,6456510,278931840778⟩,
     ⟨1024,768,1141,9,8024580,252687271891⟩]) (by decide +kernel)
-theorem box7_50 : Contact.GridCertificate 132120 50 7 (Raw.primary.price 7) :=
+theorem box7_50 : Contact.GridCertificate 132104 50 7 (Raw.primary.price 7) :=
   tight_grid_sound (xs:=[
     ⟨997,693,1091,8,8385234,194976021174⟩,
     ⟨997,693,1114,7,10164468,227097351514⟩]) (by decide +kernel)
-theorem box8_49 : Contact.GridCertificate 132120 49 8 (Raw.primary.price 8) :=
+theorem box8_49 : Contact.GridCertificate 132104 49 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨896,564,968,7,8319174,101635297097⟩,
     ⟨760,570,836,5,10164468,92045340445⟩]) (by decide +kernel)
-theorem box9_43 : Contact.GridCertificate 132120 43 9 (Raw.primary.price 9) :=
+theorem box9_43 : Contact.GridCertificate 132104 43 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨782,543,864,7,7477004,71410798507⟩,
     ⟨782,543,878,6,9272848,82447332789⟩]) (by decide +kernel)
-theorem box3_52 : Contact.GridCertificate 132120 52 3 (Raw.primary.price 3) :=
+theorem box3_52 : Contact.GridCertificate 132104 52 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨5101,4081,6349,48,9807820,216303925957335⟩]) (by decide +kernel)
-theorem box4_53 : Contact.GridCertificate 132120 53 4 (Raw.primary.price 4) :=
+theorem box4_53 : Contact.GridCertificate 132104 53 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨1521,1217,1833,13,10164468,1713644377094⟩]) (by decide +kernel)
-theorem box4_43 : Contact.GridCertificate 132120 43 4 (Raw.primary.price 4) :=
+theorem box4_43 : Contact.GridCertificate 132104 43 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨1886,1509,2302,20,8381228,3463899109418⟩]) (by decide +kernel)
-theorem box5_51 : Contact.GridCertificate 132120 51 5 (Raw.primary.price 5) :=
+theorem box5_51 : Contact.GridCertificate 132104 51 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨959,719,1135,8,9986144,226153757625⟩]) (by decide +kernel)
 end Aster71.Biv
@@ -447,7 +447,7 @@ set_option maxHeartbeats 48000000
 set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Biv
-theorem box14_6 : Contact.GridCertificate 132120 6 14 23950000000000000 :=
+theorem box14_6 : Contact.GridCertificate 132104 6 14 23950000000000000 :=
   tight_grid_sound (xs:=[
     ⟨1426,556,1145,13,1139440,130660541134⟩,
     ⟨1442,548,1164,12,1486160,134909845379⟩,
@@ -471,7 +471,7 @@ theorem box14_6 : Contact.GridCertificate 132120 6 14 23950000000000000 :=
     ⟨1353,595,1214,11,3393120,179128675462⟩,
     ⟨1353,595,1219,11,3479800,180939671528⟩,
     ⟨1325,610,1204,11,3566480,184029081745⟩]) (by decide +kernel)
-theorem box16_6 : Contact.GridCertificate 132120 6 16 27200000000000000 :=
+theorem box16_6 : Contact.GridCertificate 132104 6 16 27200000000000000 :=
   tight_grid_sound (xs:=[
     ⟨1034,403,841,8,1575322,42381355425⟩,
     ⟨993,377,810,7,1966623,35290114032⟩,
@@ -487,7 +487,7 @@ theorem box16_6 : Contact.GridCertificate 132120 6 16 27200000000000000 :=
     ⟨981,432,876,7,3727478,55013929184⟩,
     ⟨961,442,865,7,3825303,55669928625⟩,
     ⟨961,442,869,7,3923128,56301475436⟩]) (by decide +kernel)
-theorem box17_9 : Contact.GridCertificate 132120 9 17 29425000000000000 :=
+theorem box17_9 : Contact.GridCertificate 132104 9 17 29425000000000000 :=
   tight_grid_sound (xs:=[
     ⟨875,341,719,6,2050916,23750977009⟩,
     ⟨753,301,626,5,2481834,14037187301⟩,
@@ -501,49 +501,49 @@ theorem box17_9 : Contact.GridCertificate 132120 9 17 29425000000000000 :=
     ⟨787,346,702,5,4205506,24228071159⟩,
     ⟨846,355,750,5,4420965,30061913861⟩,
     ⟨846,355,757,5,4636424,30752274520⟩]) (by decide +kernel)
-theorem box8_34 : Contact.GridCertificate 132120 34 8 (Raw.primary.price 8) :=
+theorem box8_34 : Contact.GridCertificate 132104 34 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨1313,827,1369,14,5241462,344047778404⟩,
     ⟨1202,835,1277,12,5990844,328564892675⟩,
     ⟨1202,835,1324,11,7489608,382364297220⟩]) (by decide +kernel)
-theorem box10_44 : Contact.GridCertificate 132120 44 10 (Raw.primary.price 10) :=
+theorem box10_44 : Contact.GridCertificate 132104 44 10 (Raw.primary.price 10) :=
   tight_grid_sound (xs:=[
     ⟨713,449,751,6,6767334,37474207607⟩,
     ⟨713,449,730,5,7721388,39409713300⟩,
     ⟨608,456,661,4,9629496,36818885477⟩]) (by decide +kernel)
-theorem box6_41 : Contact.GridCertificate 132120 41 6 (Raw.primary.price 6) :=
+theorem box6_41 : Contact.GridCertificate 132104 41 6 (Raw.primary.price 6) :=
   tight_grid_sound (xs:=[
     ⟨1614,1122,1830,17,6899074,1168711866901⟩,
     ⟨1501,1126,1689,13,8381228,1184942755430⟩]) (by decide +kernel)
-theorem box7_38 : Contact.GridCertificate 132120 38 7 (Raw.primary.price 7) :=
+theorem box7_38 : Contact.GridCertificate 132104 38 7 (Raw.primary.price 7) :=
   tight_grid_sound (xs:=[
     ⟨1328,923,1475,14,6522570,517207572678⟩,
     ⟨1236,927,1383,11,8024580,530738626997⟩]) (by decide +kernel)
-theorem box7_44 : Contact.GridCertificate 132120 44 7 (Raw.primary.price 7) :=
+theorem box7_44 : Contact.GridCertificate 132104 44 7 (Raw.primary.price 7) :=
   tight_grid_sound (xs:=[
     ⟨1139,792,1288,11,7453902,314028620095⟩,
     ⟨1060,795,1165,8,9094524,312630146522⟩]) (by decide +kernel)
-theorem box8_41 : Contact.GridCertificate 132120 41 8 (Raw.primary.price 8) :=
+theorem box8_41 : Contact.GridCertificate 132104 41 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨986,685,1066,9,7077398,166121739383⟩,
     ⟨986,685,1099,8,8737876,194946990105⟩]) (by decide +kernel)
-theorem box5_42 : Contact.GridCertificate 132120 42 5 (Raw.primary.price 5) :=
+theorem box5_42 : Contact.GridCertificate 132104 42 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨1263,878,1419,13,6965134,423255739963⟩,
     ⟨1174,880,1310,10,8381228,428652336398⟩]) (by decide +kernel)
-theorem box6_51 : Contact.GridCertificate 132120 51 6 (Raw.primary.price 6) :=
+theorem box6_51 : Contact.GridCertificate 132104 51 6 (Raw.primary.price 6) :=
   tight_grid_sound (xs:=[
     ⟨1196,897,1426,10,10164468,571571488581⟩]) (by decide +kernel)
-theorem box3_55 : Contact.GridCertificate 132120 55 3 (Raw.primary.price 3) :=
+theorem box3_55 : Contact.GridCertificate 132104 55 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨4818,3854,5993,43,10342792,180519879161100⟩]) (by decide +kernel)
-theorem box4_56 : Contact.GridCertificate 132120 56 4 (Raw.primary.price 4) :=
+theorem box4_56 : Contact.GridCertificate 132104 56 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨1438,1150,1757,12,10699440,1449933915363⟩]) (by decide +kernel)
-theorem box4_47 : Contact.GridCertificate 132120 47 4 (Raw.primary.price 4) :=
+theorem box4_47 : Contact.GridCertificate 132104 47 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨1721,1377,2111,17,9094524,2592570040881⟩]) (by decide +kernel)
-theorem box5_53 : Contact.GridCertificate 132120 53 5 (Raw.primary.price 5) :=
+theorem box5_53 : Contact.GridCertificate 132104 53 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨865,692,1028,7,10342792,180353945018⟩]) (by decide +kernel)
 end Aster71.Biv
@@ -556,7 +556,7 @@ set_option maxHeartbeats 48000000
 set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Biv
-theorem box15_10 : Contact.GridCertificate 132120 10 15 26375000000000000 :=
+theorem box15_10 : Contact.GridCertificate 132104 10 15 26375000000000000 :=
   tight_grid_sound (xs:=[
     ⟨1170,456,950,9,1713312,66170769976⟩,
     ⟨1170,456,972,9,2105425,70041855634⟩,
@@ -581,7 +581,7 @@ theorem box15_10 : Contact.GridCertificate 132120 10 15 26375000000000000 :=
     ⟨1106,487,1001,8,4065988,88725266868⟩,
     ⟨1082,498,993,8,4262044,90826995720⟩,
     ⟨1037,518,968,8,4458100,91998706275⟩]) (by decide +kernel)
-theorem box15_5 : Contact.GridCertificate 132120 5 15 25375000000000000 :=
+theorem box15_5 : Contact.GridCertificate 132104 5 15 25375000000000000 :=
   tight_grid_sound (xs:=[
     ⟨1217,475,976,10,1387070,74264216147⟩,
     ⟨1169,444,951,9,1750305,63296780448⟩,
@@ -597,7 +597,7 @@ theorem box15_5 : Contact.GridCertificate 132120 5 15 25375000000000000 :=
     ⟨1144,458,996,8,3294054,77812426240⟩,
     ⟨1144,458,1001,8,3384863,78772883005⟩,
     ⟨1121,471,989,8,3566480,80693415357⟩]) (by decide +kernel)
-theorem box18_8 : Contact.GridCertificate 132120 8 18 30850000000000000 :=
+theorem box18_8 : Contact.GridCertificate 132104 8 18 30850000000000000 :=
   tight_grid_sound (xs:=[
     ⟨770,300,628,5,1951826,14668129888⟩,
     ⟨677,257,555,4,2399259,8587988891⟩,
@@ -610,51 +610,51 @@ theorem box18_8 : Contact.GridCertificate 132120 8 18 30850000000000000 :=
     ⟨708,297,618,4,4188991,14693315684⟩,
     ⟨708,297,625,4,4412708,15104987368⟩,
     ⟨745,313,654,4,4636424,18759652886⟩]) (by decide +kernel)
-theorem box8_36 : Contact.GridCertificate 132120 36 8 (Raw.primary.price 8) :=
+theorem box8_36 : Contact.GridCertificate 132104 36 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨1237,779,1307,13,5528804,283088052192⟩,
     ⟨1131,786,1211,11,6301288,267980847402⟩,
     ⟨1131,786,1251,10,7846256,310959504341⟩]) (by decide +kernel)
-theorem box11_42 : Contact.GridCertificate 132120 42 11 (Raw.primary.price 11) :=
+theorem box11_42 : Contact.GridCertificate 132104 42 11 (Raw.primary.price 11) :=
   tight_grid_sound (xs:=[
     ⟨653,411,655,5,6524573,25151183737⟩,
     ⟨653,411,687,5,7500106,28313253150⟩,
     ⟨599,416,651,4,9451172,29257395362⟩]) (by decide +kernel)
-theorem box10_36 : Contact.GridCertificate 132120 36 10 (Raw.primary.price 10) :=
+theorem box10_36 : Contact.GridCertificate 132104 36 10 (Raw.primary.price 10) :=
   tight_grid_sound (xs:=[
     ⟨977,547,998,9,5617966,90039457569⟩,
     ⟨883,556,935,8,6479612,85275637612⟩,
     ⟨756,567,823,6,8202904,77941936683⟩]) (by decide +kernel)
-theorem box7_39 : Contact.GridCertificate 132120 39 7 (Raw.primary.price 7) :=
+theorem box7_39 : Contact.GridCertificate 132104 39 7 (Raw.primary.price 7) :=
   tight_grid_sound (xs:=[
     ⟨1292,898,1420,13,6677792,467290610077⟩,
     ⟨1292,898,1431,11,8202904,539768733809⟩]) (by decide +kernel)
-theorem box7_45 : Contact.GridCertificate 132120 45 7 (Raw.primary.price 7) :=
+theorem box7_45 : Contact.GridCertificate 132104 45 7 (Raw.primary.price 7) :=
   tight_grid_sound (xs:=[
     ⟨1112,773,1228,10,7609124,283087926386⟩,
     ⟨1035,776,1158,8,9272848,291257227459⟩]) (by decide +kernel)
-theorem box7_48 : Contact.GridCertificate 132120 48 7 (Raw.primary.price 7) :=
+theorem box7_48 : Contact.GridCertificate 132104 48 7 (Raw.primary.price 7) :=
   tight_grid_sound (xs:=[
     ⟨1041,723,1159,9,8074790,228408212716⟩,
     ⟨968,726,1079,7,9807820,232686008372⟩]) (by decide +kernel)
-theorem box8_45 : Contact.GridCertificate 132120 45 8 (Raw.primary.price 8) :=
+theorem box8_45 : Contact.GridCertificate 132104 45 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨894,621,995,8,7698286,122640119565⟩,
     ⟨832,624,918,6,9451172,124569019608⟩]) (by decide +kernel)
-theorem box9_41 : Contact.GridCertificate 132120 41 9 (Raw.primary.price 9) :=
+theorem box9_41 : Contact.GridCertificate 132104 41 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨899,566,971,8,7166560,95513846864⟩,
     ⟨767,575,855,6,8916200,87413512335⟩]) (by decide +kernel)
-theorem box3_50 : Contact.GridCertificate 132120 50 3 (Raw.primary.price 3) :=
+theorem box3_50 : Contact.GridCertificate 132104 50 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨5310,4248,6621,52,9451172,245876664570010⟩]) (by decide +kernel)
-theorem box4_51 : Contact.GridCertificate 132120 51 4 (Raw.primary.price 4) :=
+theorem box4_51 : Contact.GridCertificate 132104 51 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨1583,1266,1906,14,9807820,1944068317693⟩]) (by decide +kernel)
-theorem box5_45 : Contact.GridCertificate 132120 45 5 (Raw.primary.price 5) :=
+theorem box5_45 : Contact.GridCertificate 132104 45 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨1026,821,1241,10,8916200,320832337401⟩]) (by decide +kernel)
-theorem box5_47 : Contact.GridCertificate 132120 47 5 (Raw.primary.price 5) :=
+theorem box5_47 : Contact.GridCertificate 132104 47 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨980,784,1173,9,9272848,272736088400⟩]) (by decide +kernel)
 end Aster71.Biv
@@ -667,7 +667,7 @@ set_option maxHeartbeats 48000000
 set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Biv
-theorem box16_13 : Contact.GridCertificate 132120 13 16 28600000000000000 :=
+theorem box16_13 : Contact.GridCertificate 132104 13 16 28600000000000000 :=
   tight_grid_sound (xs:=[
     ⟨983,383,816,7,2149289,36957066989⟩,
     ⟨983,383,825,7,2365154,37973812498⟩,
@@ -692,7 +692,7 @@ theorem box16_13 : Contact.GridCertificate 132120 13 16 28600000000000000 :=
     ⟨948,398,854,6,4523802,46816703587⟩,
     ⟨906,417,830,6,4739667,47842119349⟩,
     ⟨867,434,813,6,5171396,49143429948⟩]) (by decide +kernel)
-theorem box17_12 : Contact.GridCertificate 132120 12 17 30025000000000000 :=
+theorem box17_12 : Contact.GridCertificate 132104 12 17 30025000000000000 :=
   tight_grid_sound (xs:=[
     ⟨827,347,685,6,2033684,21672658005⟩,
     ⟨736,294,612,5,2257807,12724079209⟩,
@@ -710,7 +710,7 @@ theorem box17_12 : Contact.GridCertificate 132120 12 17 30025000000000000 :=
     ⟨792,364,720,5,4723152,28507760410⟩,
     ⟨792,364,727,5,4947274,29189758038⟩,
     ⟨758,379,708,5,5171396,29560674514⟩]) (by decide +kernel)
-theorem box18_6 : Contact.GridCertificate 132120 6 18 30450000000000000 :=
+theorem box18_6 : Contact.GridCertificate 132104 6 18 30450000000000000 :=
   tight_grid_sound (xs:=[
     ⟨781,305,620,5,1664484,14617280591⟩,
     ⟨781,305,638,5,2100366,15696246376⟩,
@@ -722,51 +722,51 @@ theorem box18_6 : Contact.GridCertificate 132120 6 18 30450000000000000 :=
     ⟨750,285,642,4,3843894,14910566282⟩,
     ⟨734,294,634,4,4061835,15352484521⟩,
     ⟨734,294,640,4,4279776,15710499775⟩]) (by decide +kernel)
-theorem box11_37 : Contact.GridCertificate 132120 37 11 (Raw.primary.price 11) :=
+theorem box11_37 : Contact.GridCertificate 132104 37 11 (Raw.primary.price 11) :=
   tight_grid_sound (xs:=[
     ⟨827,463,815,7,5347329,45551934095⟩,
     ⟨827,463,836,7,5806218,48529300610⟩,
     ⟨748,471,769,6,6723996,44917603134⟩,
     ⟨687,477,739,5,8559552,46851574213⟩]) (by decide +kernel)
-theorem box11_40 : Contact.GridCertificate 132120 40 11 (Raw.primary.price 11) :=
+theorem box11_40 : Contact.GridCertificate 132104 40 11 (Raw.primary.price 11) :=
   tight_grid_sound (xs:=[
     ⟨761,426,762,6,6237231,35403176784⟩,
     ⟨688,433,698,5,7189662,33045631322⟩,
     ⟨590,442,637,4,9094524,31599938226⟩]) (by decide +kernel)
-theorem box6_42 : Contact.GridCertificate 132120 42 6 (Raw.primary.price 6) :=
+theorem box6_42 : Contact.GridCertificate 132104 42 6 (Raw.primary.price 6) :=
   tight_grid_sound (xs:=[
     ⟨1574,1094,1774,16,7054296,1070186181702⟩,
     ⟨1464,1098,1679,13,8559552,1102038540683⟩]) (by decide +kernel)
-theorem box7_40 : Contact.GridCertificate 132120 40 7 (Raw.primary.price 7) :=
+theorem box7_40 : Contact.GridCertificate 132104 40 7 (Raw.primary.price 7) :=
   tight_grid_sound (xs:=[
     ⟨1259,875,1413,13,6833014,436152496627⟩,
     ⟨1172,879,1311,10,8381228,443275617797⟩]) (by decide +kernel)
-theorem box7_46 : Contact.GridCertificate 132120 46 7 (Raw.primary.price 7) :=
+theorem box7_46 : Contact.GridCertificate 132104 46 7 (Raw.primary.price 7) :=
   tight_grid_sound (xs:=[
     ⟨1088,756,1225,10,7764346,268040718630⟩,
     ⟨1088,756,1202,8,9451172,302096503894⟩]) (by decide +kernel)
-theorem box7_49 : Contact.GridCertificate 132120 49 7 (Raw.primary.price 7) :=
+theorem box7_49 : Contact.GridCertificate 132104 49 7 (Raw.primary.price 7) :=
   tight_grid_sound (xs:=[
     ⟨1017,707,1155,9,8230012,215724546439⟩,
     ⟨947,710,1073,7,9986144,218070164562⟩]) (by decide +kernel)
-theorem box8_47 : Contact.GridCertificate 132120 47 8 (Raw.primary.price 8) :=
+theorem box8_47 : Contact.GridCertificate 132104 47 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨853,593,927,7,8008730,102027777053⟩,
     ⟨853,593,945,6,9807820,119627489971⟩]) (by decide +kernel)
-theorem box9_42 : Contact.GridCertificate 132120 42 9 (Raw.primary.price 9) :=
+theorem box9_42 : Contact.GridCertificate 132104 42 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨802,557,866,7,7321782,75887882049⟩,
     ⟨802,557,885,6,9094524,89071025356⟩]) (by decide +kernel)
-theorem box3_51 : Contact.GridCertificate 132120 51 3 (Raw.primary.price 3) :=
+theorem box3_51 : Contact.GridCertificate 132104 51 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨5204,4163,6486,50,9629496,230605033504062⟩]) (by decide +kernel)
-theorem box4_52 : Contact.GridCertificate 132120 52 4 (Raw.primary.price 4) :=
+theorem box4_52 : Contact.GridCertificate 132104 52 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨1551,1241,1905,14,9986144,1859371363271⟩]) (by decide +kernel)
-theorem box5_46 : Contact.GridCertificate 132120 46 5 (Raw.primary.price 5) :=
+theorem box5_46 : Contact.GridCertificate 132104 46 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨1067,800,1274,10,9094524,322378263841⟩]) (by decide +kernel)
-theorem box5_50 : Contact.GridCertificate 132120 50 5 (Raw.primary.price 5) :=
+theorem box5_50 : Contact.GridCertificate 132104 50 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨919,735,1103,8,9807820,221951236987⟩]) (by decide +kernel)
 end Aster71.Biv
@@ -779,7 +779,7 @@ set_option maxHeartbeats 48000000
 set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Biv
-theorem box16_12 : Contact.GridCertificate 132120 12 16 28400000000000000 :=
+theorem box16_12 : Contact.GridCertificate 132104 12 16 28400000000000000 :=
   tight_grid_sound (xs:=[
     ⟨989,386,810,7,2011394,36798220814⟩,
     ⟨989,386,829,7,2437348,38974581205⟩,
@@ -803,7 +803,7 @@ theorem box16_12 : Contact.GridCertificate 132120 12 16 28400000000000000 :=
     ⟨955,401,854,6,4354141,47535447369⟩,
     ⟨955,401,861,6,4567118,48493756480⟩,
     ⟨914,420,841,6,4993072,50151586112⟩]) (by decide +kernel)
-theorem box15_6 : Contact.GridCertificate 132120 6 15 25575000000000000 :=
+theorem box15_6 : Contact.GridCertificate 132104 6 15 25575000000000000 :=
   tight_grid_sound (xs:=[
     ⟨1207,471,984,10,1530741,74711056468⟩,
     ⟨1159,440,954,9,1899752,62790880658⟩,
@@ -821,7 +821,7 @@ theorem box15_6 : Contact.GridCertificate 132120 6 15 25575000000000000 :=
     ⟨1135,454,994,8,3375794,76115366869⟩,
     ⟨1111,467,982,8,3560299,77972407727⟩,
     ⟨1111,467,991,8,3744804,79733217921⟩]) (by decide +kernel)
-theorem box18_7 : Contact.GridCertificate 132120 7 18 30650000000000000 :=
+theorem box18_7 : Contact.GridCertificate 132104 7 18 30650000000000000 :=
   tight_grid_sound (xs:=[
     ⟨775,302,624,5,1808155,14602654473⟩,
     ⟨682,259,553,4,2249813,8630832541⟩,
@@ -834,50 +834,50 @@ theorem box18_7 : Contact.GridCertificate 132120 7 18 30650000000000000 :=
     ⟨728,291,629,4,4016443,14756232626⟩,
     ⟨713,299,623,4,4237272,15189113680⟩,
     ⟨713,299,629,4,4458100,15549897145⟩]) (by decide +kernel)
-theorem box8_35 : Contact.GridCertificate 132120 35 8 (Raw.primary.price 8) :=
+theorem box8_35 : Contact.GridCertificate 132104 35 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨1273,802,1357,14,5385133,314937374648⟩,
     ⟨1166,810,1265,12,6146066,300039790907⟩,
     ⟨1087,815,1211,10,7667932,309663565715⟩]) (by decide +kernel)
-theorem box11_41 : Contact.GridCertificate 132120 41 11 (Raw.primary.price 11) :=
+theorem box11_41 : Contact.GridCertificate 132104 41 11 (Raw.primary.price 11) :=
   tight_grid_sound (xs:=[
     ⟨741,415,757,6,6380902,32910749566⟩,
     ⟨670,422,692,5,7344884,30549679232⟩,
     ⟨574,430,629,4,9272848,28764581008⟩]) (by decide +kernel)
-theorem box9_39 : Contact.GridCertificate 132120 39 9 (Raw.primary.price 9) :=
+theorem box9_39 : Contact.GridCertificate 132104 39 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨948,597,996,9,6004398,105610882537⟩,
     ⟨948,597,994,8,6856116,113872136031⟩,
     ⟨866,602,959,7,8559552,115914220923⟩]) (by decide +kernel)
-theorem box7_37 : Contact.GridCertificate 132120 37 7 (Raw.primary.price 7) :=
+theorem box7_37 : Contact.GridCertificate 132104 37 7 (Raw.primary.price 7) :=
   tight_grid_sound (xs:=[
     ⟨1366,949,1530,15,6367348,573134237520⟩,
     ⟨1272,954,1445,12,7846256,590626972086⟩]) (by decide +kernel)
-theorem box7_43 : Contact.GridCertificate 132120 43 7 (Raw.primary.price 7) :=
+theorem box7_43 : Contact.GridCertificate 132104 43 7 (Raw.primary.price 7) :=
   tight_grid_sound (xs:=[
     ⟨1167,811,1293,11,7298680,333831199047⟩,
     ⟨1086,814,1231,9,8916200,345169536269⟩]) (by decide +kernel)
-theorem box10_45 : Contact.GridCertificate 132120 45 10 (Raw.primary.price 10) :=
+theorem box10_45 : Contact.GridCertificate 132104 45 10 (Raw.primary.price 10) :=
   tight_grid_sound (xs:=[
     ⟨636,442,680,5,7876610,31834865280⟩,
     ⟨593,445,656,4,9807820,34164953789⟩]) (by decide +kernel)
-theorem box5_41 : Contact.GridCertificate 132120 41 5 (Raw.primary.price 5) :=
+theorem box5_41 : Contact.GridCertificate 132104 41 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨1295,900,1473,14,6809912,463952950326⟩,
     ⟨1203,902,1371,11,8202904,470340769254⟩]) (by decide +kernel)
-theorem box6_52 : Contact.GridCertificate 132120 52 6 (Raw.primary.price 6) :=
+theorem box6_52 : Contact.GridCertificate 132104 52 6 (Raw.primary.price 6) :=
   tight_grid_sound (xs:=[
     ⟨1101,881,1313,9,10342792,485466968085⟩]) (by decide +kernel)
-theorem box3_56 : Contact.GridCertificate 132120 56 3 (Raw.primary.price 3) :=
+theorem box3_56 : Contact.GridCertificate 132104 56 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨4729,3783,5916,42,10521116,171041238503121⟩]) (by decide +kernel)
-theorem box3_46 : Contact.GridCertificate 132120 46 3 (Raw.primary.price 3) :=
+theorem box3_46 : Contact.GridCertificate 132104 46 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨5783,4626,7259,62,8737876,323760859556944⟩]) (by decide +kernel)
-theorem box4_46 : Contact.GridCertificate 132120 46 4 (Raw.primary.price 4) :=
+theorem box4_46 : Contact.GridCertificate 132104 46 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨1760,1408,2176,18,8916200,2809104412488⟩]) (by decide +kernel)
-theorem box5_52 : Contact.GridCertificate 132120 52 5 (Raw.primary.price 5) :=
+theorem box5_52 : Contact.GridCertificate 132104 52 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨940,705,1132,8,10164468,215255699687⟩]) (by decide +kernel)
 end Aster71.Biv
@@ -890,7 +890,7 @@ set_option maxHeartbeats 48000000
 set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Biv
-theorem box14_5 : Contact.GridCertificate 132120 5 14 23750000000000000 :=
+theorem box14_5 : Contact.GridCertificate 132104 5 14 23750000000000000 :=
   tight_grid_sound (xs:=[
     ⟨1439,561,1169,13,1342489,139668970322⟩,
     ⟨1453,552,1185,12,1683434,142854717134⟩,
@@ -911,7 +911,7 @@ theorem box14_5 : Contact.GridCertificate 132120 5 14 23750000000000000 :=
     ⟨1394,585,1233,11,3217684,180309049140⟩,
     ⟨1394,585,1238,11,3302920,182104764492⟩,
     ⟨1394,585,1244,11,3388156,184278033943⟩]) (by decide +kernel)
-theorem box15_7 : Contact.GridCertificate 132120 7 15 25775000000000000 :=
+theorem box15_7 : Contact.GridCertificate 132104 7 15 25775000000000000 :=
   tight_grid_sound (xs:=[
     ⟨1198,467,965,10,1299626,70159673148⟩,
     ⟨1150,437,937,9,1674412,59342711479⟩,
@@ -930,7 +930,7 @@ theorem box15_7 : Contact.GridCertificate 132120 7 15 25775000000000000 :=
     ⟨1102,463,978,8,3548342,75893839315⟩,
     ⟨1078,474,966,8,3735735,76991887793⟩,
     ⟨1056,486,958,8,3923128,79129349636⟩]) (by decide +kernel)
-theorem box17_6 : Contact.GridCertificate 132120 6 17 28825000000000000 :=
+theorem box17_6 : Contact.GridCertificate 132104 6 17 28825000000000000 :=
   tight_grid_sound (xs:=[
     ⟨859,326,680,6,1206311,19157136525⟩,
     ⟨895,349,712,6,1619903,24144741541⟩,
@@ -944,47 +944,47 @@ theorem box17_6 : Contact.GridCertificate 132120 6 17 28825000000000000 :=
     ⟨841,336,726,5,3687861,24908810092⟩,
     ⟨841,336,732,5,3894657,25416320963⟩,
     ⟨823,346,724,5,4101452,26180846722⟩]) (by decide +kernel)
-theorem box9_34 : Contact.GridCertificate 132120 34 9 (Raw.primary.price 9) :=
+theorem box9_34 : Contact.GridCertificate 132104 34 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨1215,680,1242,12,5286043,201032464394⟩,
     ⟨1096,690,1135,10,6080006,186975108078⟩,
     ⟨1003,697,1108,9,7667932,192479253197⟩]) (by decide +kernel)
-theorem box10_42 : Contact.GridCertificate 132120 42 10 (Raw.primary.price 10) :=
+theorem box10_42 : Contact.GridCertificate 132104 42 10 (Raw.primary.price 10) :=
   tight_grid_sound (xs:=[
     ⟨831,465,863,7,6479992,51747483104⟩,
     ⟨749,472,795,6,7410944,48123954906⟩,
     ⟨685,476,758,5,9272848,48982674034⟩]) (by decide +kernel)
-theorem box6_40 : Contact.GridCertificate 132120 40 6 (Raw.primary.price 6) :=
+theorem box6_40 : Contact.GridCertificate 132104 40 6 (Raw.primary.price 6) :=
   tight_grid_sound (xs:=[
     ⟨1656,1151,1886,18,6743852,1277387063886⟩,
     ⟨1540,1155,1753,14,8202904,1298298316662⟩]) (by decide +kernel)
-theorem box6_48 : Contact.GridCertificate 132120 48 6 (Raw.primary.price 6) :=
+theorem box6_48 : Contact.GridCertificate 132104 48 6 (Raw.primary.price 6) :=
   tight_grid_sound (xs:=[
     ⟨1370,952,1523,12,7985628,667845113672⟩,
     ⟨1273,955,1455,10,9629496,691239776850⟩]) (by decide +kernel)
-theorem box7_42 : Contact.GridCertificate 132120 42 7 (Raw.primary.price 7) :=
+theorem box7_42 : Contact.GridCertificate 132104 42 7 (Raw.primary.price 7) :=
   tight_grid_sound (xs:=[
     ⟨1196,831,1351,12,7143458,369061426191⟩,
     ⟨1113,835,1238,9,8737876,371094630573⟩]) (by decide +kernel)
-theorem box10_43 : Contact.GridCertificate 132120 43 10 (Raw.primary.price 10) :=
+theorem box10_43 : Contact.GridCertificate 132104 43 10 (Raw.primary.price 10) :=
   tight_grid_sound (xs:=[
     ⟨730,460,783,6,7566166,43806500354⟩,
     ⟨669,465,753,5,9451172,45724855547⟩]) (by decide +kernel)
-theorem box8_48 : Contact.GridCertificate 132120 48 8 (Raw.primary.price 8) :=
+theorem box8_48 : Contact.GridCertificate 132104 48 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨835,580,925,7,8163952,96684668251⟩,
     ⟨835,580,939,6,9986144,111956610745⟩]) (by decide +kernel)
-theorem box9_40 : Contact.GridCertificate 132120 40 9 (Raw.primary.price 9) :=
+theorem box9_40 : Contact.GridCertificate 132104 40 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨843,586,929,8,7011338,92251090762⟩,
     ⟨787,590,863,6,8737876,94857135950⟩]) (by decide +kernel)
-theorem box3_48 : Contact.GridCertificate 132120 48 3 (Raw.primary.price 3) :=
+theorem box3_48 : Contact.GridCertificate 132104 48 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨5536,4429,6944,57,9094524,281882685644591⟩]) (by decide +kernel)
-theorem box4_49 : Contact.GridCertificate 132120 49 4 (Raw.primary.price 4) :=
+theorem box4_49 : Contact.GridCertificate 132104 49 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨1649,1319,1978,15,9451172,2210923747500⟩]) (by decide +kernel)
-theorem box5_43 : Contact.GridCertificate 132120 43 5 (Raw.primary.price 5) :=
+theorem box5_43 : Contact.GridCertificate 132104 43 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨1075,860,1306,11,8559552,375343447932⟩]) (by decide +kernel)
 end Aster71.Biv
@@ -997,7 +997,7 @@ set_option maxHeartbeats 48000000
 set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Biv
-theorem box15_9 : Contact.GridCertificate 132120 9 15 26175000000000000 :=
+theorem box15_9 : Contact.GridCertificate 132104 9 15 26175000000000000 :=
   tight_grid_sound (xs:=[
     ⟨1037,394,842,8,1575417,38911402828⟩,
     ⟨1193,453,980,9,1961754,70666994336⟩,
@@ -1019,7 +1019,7 @@ theorem box15_9 : Contact.GridCertificate 132120 9 15 26175000000000000 :=
     ⟨1140,479,1018,8,3893439,89602613668⟩,
     ⟨1140,479,1028,8,4086608,91771283303⟩,
     ⟨1092,502,1000,8,4279776,93935793709⟩]) (by decide +kernel)
-theorem box15_8 : Contact.GridCertificate 132120 8 15 25975000000000000 :=
+theorem box15_8 : Contact.GridCertificate 132104 8 15 25975000000000000 :=
   tight_grid_sound (xs:=[
     ⟨1188,463,965,10,1437521,69164473219⟩,
     ⟨1045,397,856,8,1818083,41078730369⟩,
@@ -1039,7 +1039,7 @@ theorem box15_8 : Contact.GridCertificate 132120 8 15 25975000000000000 :=
     ⟨1068,470,961,8,3720891,74742050941⟩,
     ⟨1149,483,1025,8,3911172,92650353514⟩,
     ⟨1149,483,1035,8,4101452,94878625895⟩]) (by decide +kernel)
-theorem box12_39 : Contact.GridCertificate 132120 39 12 (Raw.primary.price 12) :=
+theorem box12_39 : Contact.GridCertificate 132104 39 12 (Raw.primary.price 12) :=
   tight_grid_sound (xs:=[
     ⟨661,330,640,5,5399045,15109878642⟩,
     ⟨691,387,665,5,5645410,23434411214⟩,
@@ -1047,52 +1047,52 @@ theorem box12_39 : Contact.GridCertificate 132120 39 12 (Raw.primary.price 12) :
     ⟨691,387,702,5,7123602,26807562100⟩,
     ⟨626,394,635,4,8109063,24914363705⟩,
     ⟨626,394,662,4,9094524,27590923157⟩]) (by decide +kernel)
-theorem box10_35 : Contact.GridCertificate 132120 35 10 (Raw.primary.price 10) :=
+theorem box10_35 : Contact.GridCertificate 132104 35 10 (Raw.primary.price 10) :=
   tight_grid_sound (xs:=[
     ⟨1109,554,1098,10,5049247,109973277396⟩,
     ⟨1007,564,1014,9,5474295,100095997196⟩,
     ⟨910,573,944,8,6324390,93286566700⟩,
     ⟨835,580,917,7,8024580,96827949440⟩]) (by decide +kernel)
-theorem box9_35 : Contact.GridCertificate 132120 35 9 (Raw.primary.price 9) :=
+theorem box9_35 : Contact.GridCertificate 132104 35 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨1062,669,1113,11,5429714,156098088634⟩,
     ⟨1062,669,1122,10,6235228,169674303046⟩,
     ⟨908,681,1005,8,7846256,155204707445⟩]) (by decide +kernel)
-theorem box10_40 : Contact.GridCertificate 132120 40 10 (Raw.primary.price 10) :=
+theorem box10_40 : Contact.GridCertificate 132104 40 10 (Raw.primary.price 10) :=
   tight_grid_sound (xs:=[
     ⟨789,497,820,7,6192650,52610553273⟩,
     ⟨789,497,808,6,7100500,56177586999⟩,
     ⟨675,506,741,5,8916200,52855717887⟩]) (by decide +kernel)
-theorem box6_43 : Contact.GridCertificate 132120 43 6 (Raw.primary.price 6) :=
+theorem box6_43 : Contact.GridCertificate 132104 43 6 (Raw.primary.price 6) :=
   tight_grid_sound (xs:=[
     ⟨1535,1067,1715,15,7209518,976833164208⟩,
     ⟨1428,1071,1614,12,8737876,1005873997793⟩]) (by decide +kernel)
-theorem box6_46 : Contact.GridCertificate 132120 46 6 (Raw.primary.price 6) :=
+theorem box6_46 : Contact.GridCertificate 132104 46 6 (Raw.primary.price 6) :=
   tight_grid_sound (xs:=[
     ⟨1432,995,1645,14,7675184,795180523879⟩,
     ⟨1331,998,1531,11,9272848,804388673488⟩]) (by decide +kernel)
-theorem box8_39 : Contact.GridCertificate 132120 39 8 (Raw.primary.price 8) :=
+theorem box8_39 : Contact.GridCertificate 132104 39 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨1039,722,1129,10,6766954,199707297860⟩,
     ⟨968,726,1070,8,8381228,207218475148⟩]) (by decide +kernel)
-theorem box8_44 : Contact.GridCertificate 132120 44 8 (Raw.primary.price 8) :=
+theorem box8_44 : Contact.GridCertificate 132104 44 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
     ⟨915,636,997,8,7543064,129825998543⟩,
     ⟨915,636,1022,7,9272848,151914378063⟩]) (by decide +kernel)
-theorem box9_46 : Contact.GridCertificate 132120 46 9 (Raw.primary.price 9) :=
+theorem box9_46 : Contact.GridCertificate 132104 46 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
     ⟨727,505,794,6,7942670,54816260336⟩,
     ⟨727,505,802,5,9807820,63710930118⟩]) (by decide +kernel)
-theorem box3_57 : Contact.GridCertificate 132120 57 3 (Raw.primary.price 3) :=
+theorem box3_57 : Contact.GridCertificate 132104 57 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨4645,3716,5771,40,10699440,160782864701323⟩]) (by decide +kernel)
-theorem box3_47 : Contact.GridCertificate 132120 47 3 (Raw.primary.price 3) :=
+theorem box3_47 : Contact.GridCertificate 132104 47 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨5656,4525,7074,59,8916200,300949227554156⟩]) (by decide +kernel)
-theorem box4_48 : Contact.GridCertificate 132120 48 4 (Raw.primary.price 4) :=
+theorem box4_48 : Contact.GridCertificate 132104 48 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨1684,1347,2045,16,9272848,2392057546461⟩]) (by decide +kernel)
-theorem box5_54 : Contact.GridCertificate 132120 54 5 (Raw.primary.price 5) :=
+theorem box5_54 : Contact.GridCertificate 132104 54 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨904,678,1062,7,10521116,186191086034⟩]) (by decide +kernel)
 end Aster71.Biv

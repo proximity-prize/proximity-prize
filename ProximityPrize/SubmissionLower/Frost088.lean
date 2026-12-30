@@ -417,8 +417,8 @@ structure Rate where
   x : ℕ
 def Rate.wt (r : Rate) (d : ℕ) := r.x*r.x + 2*r.x - d*d
 structure Rate.Valid (r : Rate) (d : ℕ) : Prop where
-  degree : d ≤ 21042
-  upper : r.x ≤ 42084
+  degree : d ≤ 21051
+  upper : r.x ≤ 42102
   charges : (r.x+d+2)*1000000 + r.wt d ≤ 65000000000
 end Dew71
 end
@@ -708,7 +708,7 @@ variable (h : Reconstruction φ b ι u M d n x)
 theorem pair_deg :
     h.A.natDegree = h.pair.A.natDegree ∧ h.B.natDegree = h.pair.B.natDegree :=
   ⟨back_degree _ _ h.normalizer _,back_degree _ _ h.normalizer _⟩
-theorem fit (hx : x ≤ 2*f.gap) : Fit (94504+2*f.gap) (178324+f.gap+2*f.gap) h.num h.den := by
+theorem fit (hx : x ≤ 2*f.gap) : Fit (94486+2*f.gap) (178315+f.gap+2*f.gap) h.num h.den := by
   let g := b.lift ((baseMap φ).comp ι)
   apply g.fitL.combine g.fitR h.A h.B
   · change b.a + h.A.natDegree ≤ _

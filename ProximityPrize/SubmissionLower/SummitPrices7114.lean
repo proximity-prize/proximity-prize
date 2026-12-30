@@ -1,8 +1,7 @@
+-- 71.16 Peak prices (splitCheck + price42_all + price52_all; mode=⟨1033,0,45630⟩, hi=1165, m≥827)
 import ProximityPrize.SubmissionLower.SummitCoupons7114
 import ProximityPrize.SubmissionLower.SummitSorted7114
 import ProximityPrize.SubmissionLower.SummitRule7114
-set_option Elab.async false
-set_option linter.all false
 set_option Elab.async false
 set_option linter.all false
 section
@@ -83,33 +82,50 @@ theorem coverage {x y a b : ℕ} (ok : Radial.Site x y a b) :
   obtain ⟨i,hi,hc⟩ := Book.cover linkedPeak ok
   exact ⟨i,hi,hc⟩
 
-theorem site (pk : Packet72 g w t h) (lo : 1049 ≤ h) (hi : h ≤ 1124)
-    (hs : 883 ≤ m) (hm : m ≤ h)
+theorem site (pk : Packet72 g w t h) (lo : 1033 ≤ h) (hi : h ≤ 1165)
+    (hs : 827 ≤ m) (hm : m ≤ h)
     (lf : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C) :
     @Sea.Site mode g w t h := by
   refine ⟨pk,by change 970 ≤ h+0; omega,by change h+0 ≤ 5516; omega,lo,by change 2*(h+0) ≤ 3*h; omega,?_⟩
-  change Atlas71.Lift.HasMixedLift g w t (h+0) (45518+h) (3*h)
+  change Atlas71.Lift.HasMixedLift g w t (h+0) (45630+h) (3*h)
   exact lf _ _ (by omega) (by omega) (by omega)
 
 theorem price {j : ℕ} (hj : j < desk0.book.size)
-    (st : @Sea.Site mode g w t h) (hi : h ≤ 1124)
-    (hs : 883 ≤ m) (p5 : Quintic.Catalog.Tight5 g w t h m) (p6 : Sextic.Catalog.Price6 g w t h m)
+    (st : @Sea.Site mode g w t h) (hi : h ≤ 1165)
+    (hs : 827 ≤ m) (p5 : Quintic.Catalog.Tight5 g w t h m) (p6 : Sextic.Catalog.Price6 g w t h m)
     (sub : Γ ⊆ t) (hon : On g w P Γ)
     (p : PlaneLaw P F 1) (v : InGraph P F H) (lt : TwoLight P)
     (cov : (offer j).covers (planeX F) (planeY F) (planeA F) (planeB F))
     (ha0 : 0 < planeA F) (ha1 : planeA F ≤ 11000) (hb0 : 0 < planeB F)
-    (hn : 0 ≤ N) (hu : N ≤ 251) (hc : N*Census.scale ≤ Γ.card)
+    (hn : 0 ≤ N) (hu : N ≤ 265) (hc : N*Census.scale ≤ Γ.card)
     (q₄ : planeX F = 4 → planeY F = 1 →
        Γ.card ≤ 392000*(2130706433*planeB F+30100))
     (q₃ : 3 ≤ planeY F → 0 < tinyFee (planeX F) (planeY F) →
-       Γ.card ≤ smallCost 1049 (planeX F) (planeY F) (planeB F)) :
+       Γ.card ≤ smallCost 1033 (planeX F) (planeY F) (planeB F)) :
     N ≤ Dual.val (offer j).rate := by
   letI : Sea.Mode := mode
   obtain ⟨hx,hy,ha,ha',hb,hb'⟩ := cov
   have byRow : N ≤ val (offer j).rate := by
     have ok := allN_eq.mp paid j hj
-    simp only [inspect,readPeak,Bool.or_eq_true] at ok
-    have use (c : (offer j).validSea mode.start 1124) : N ≤ val (offer j).rate :=
+    rw [inspect,Bool.or_eq_true] at ok
+    rcases ok with ok|ok
+    · rw [splitCheck] at ok
+      have complete := (Bool.and_eq_true_iff.mp ok).2
+      let k := planeB F - (offer j).bl
+      have hk : k < (offer j).bh+1-(offer j).bl := by unfold k; omega
+      have eq : (offer j).bl + k = planeB F := Nat.add_sub_of_le hb
+      have payment := allN_eq.mp complete k hk
+      have use (c : (sliceOffer j k).validSea mode.start 1165) : N ≤ val (offer j).rate :=
+        c st st.2.2.2.1 (by omega) sub hon p v lt hx hy ha ha' (Nat.le_of_eq eq) (Nat.le_of_eq eq.symm) hn hu hc
+          (fun x y _ => q₄ x y) q₃
+      simp only [segmentCheck] at payment
+      split at payment
+      · exact use (Sea.Cue.tilt_valid (Sea.trim_price Sea.wide_price)
+          (Sea.bad_price Sea.wide_price) Sea.donor_price payment)
+      exact use (Sea.Cue.valid (Sea.order_price Sea.wide_price)
+        (Sea.bad_price Sea.wide_price) Sea.donor_price payment)
+    simp only [readPeak,Bool.or_eq_true] at ok
+    have use (c : (offer j).validSea mode.start 1165) : N ≤ val (offer j).rate :=
       c st st.2.2.2.1 (by omega) sub hon p v lt hx hy ha ha' hb hb' hn hu hc (fun x y _ => q₄ x y) q₃
     rcases ok with hq | ((ok | ok) | ok)
     · obtain ⟨px,py,pr⟩ := of_decide_eq_true hq
@@ -162,7 +178,7 @@ theorem cash {n k : ℕ} (h : N*Census.scale ≤ k) (hu : k ≤ n*10000000) :
   norm_num [Census.scale,Dual.val,Dual.unit,rat] at h ht ⊢
   linarith only [h,ht]
 
-theorem cap_price {r : Ticket} (hi : h ≤ 1124) (hs : 883 ≤ m)
+theorem cap_price {r : Ticket} (hi : h ≤ 1165) (hs : 827 ≤ m)
     (p5 : Quintic.Catalog.Tight5 g w t h m) (p6 : Sextic.Catalog.Price6 g w t h m)
     (sub : Γ ⊆ t) (hon : On g w P Γ)
     (p : PlaneLaw P F 1) (v : InGraph P F H) (lt : TwoLight P)
@@ -171,7 +187,8 @@ theorem cap_price {r : Ticket} (hi : h ≤ 1124) (hs : 883 ≤ m)
     (hc : N*Census.scale ≤ Γ.card)
     (q₄ : planeX F = 4 → planeY F = 1 →
        Γ.card ≤ 392000*(2130706433*planeB F+30100))
-    (q₄₂ : planeX F = 4 → planeY F = 2 → planeB F ≤ 9 → Γ.card ≤ 68000000000000000)
+    (q₄₂ : planeX F = 4 → planeY F = 2 → ∀ b : ℕ, planeB F ≤ b → Γ.card ≤ 100000*(2130706433*b+4011010)+826400000000000)
+    (q₅₂ : planeX F = 5 → planeY F = 2 → ∀ b : ℕ, planeB F ≤ b → Γ.card ≤ 1800000*(2130706433*b+4011010)+826400000000000)
     (base : N ≤ Dual.val r.rate) : N ≤ Dual.val (discount r) := by
   obtain ⟨hx,hy,ha,ha',hb,hb'⟩ := cov
   have cheap (n : ℕ) (q : Γ.card ≤ n*10000000) : N ≤ Dual.val (min r.rate n) := by
@@ -208,28 +225,31 @@ theorem cap_price {r : Ticket} (hi : h ≤ 1124) (hs : 883 ≤ m)
     exact cap.le.trans (Nat.mul_le_mul_right _ mono)
   split
   · rename_i u
-    obtain ⟨px,py,pb⟩ := u
-    exact cheap 6800000000 (q₄₂ (hx.trans px) (hy.trans py) (hb'.trans pb))
+    exact cheap _ ((q₄₂ (hx.trans u.1) (hy.trans u.2) r.bh hb').trans (round_bound _))
+  split
+  · rename_i u
+    exact cheap _ ((q₅₂ (hx.trans u.1) (hy.trans u.2) r.bh hb').trans (round_bound _))
   exact base
 
 theorem to_forest {j : ℕ} (hj : j < desk0.book.size)
-    (st : @Sea.Site mode g w t h) (hi : h ≤ 1124)
-    (hs : 883 ≤ m) (p5 : Quintic.Catalog.Tight5 g w t h m) (p6 : Sextic.Catalog.Price6 g w t h m)
+    (st : @Sea.Site mode g w t h) (hi : h ≤ 1165)
+    (hs : 827 ≤ m) (p5 : Quintic.Catalog.Tight5 g w t h m) (p6 : Sextic.Catalog.Price6 g w t h m)
     (sub : Γ ⊆ t) (hon : On g w P Γ)
     (p : PlaneLaw P F 1) (v : InGraph P F H) (lt : TwoLight P)
     (cov : (offer j).covers (planeX F) (planeY F) (planeA F) (planeB F))
     (ha0 : 0 < planeA F) (ha1 : planeA F ≤ 11000) (hb0 : 0 < planeB F)
-    (hn : 0 ≤ N) (hu : N ≤ 251) (hc : N*Census.scale ≤ Γ.card)
+    (hn : 0 ≤ N) (hu : N ≤ 265) (hc : N*Census.scale ≤ Γ.card)
     (q₄ : planeX F = 4 → planeY F = 1 →
        Γ.card ≤ 392000*(2130706433*planeB F+30100))
-    (q₄₂ : planeX F = 4 → planeY F = 2 → planeB F ≤ 9 → Γ.card ≤ 68000000000000000)
+    (q₄₂ : planeX F = 4 → planeY F = 2 → ∀ b : ℕ, planeB F ≤ b → Γ.card ≤ 100000*(2130706433*b+4011010)+826400000000000)
+    (q₅₂ : planeX F = 5 → planeY F = 2 → ∀ b : ℕ, planeB F ≤ b → Γ.card ≤ 1800000*(2130706433*b+4011010)+826400000000000)
     (q₃ : 3 ≤ planeY F → 0 < tinyFee (planeX F) (planeY F) →
-       Γ.card ≤ smallCost 1049 (planeX F) (planeY F) (planeB F)) :
+       Γ.card ≤ smallCost 1033 (planeX F) (planeY F) (planeB F)) :
     CoveredPeak (planeX F) (planeY F) (planeA F) (planeB F) N := by
   have paid := price hj st hi hs p5 p6 sub hon p v lt cov ha0 ha1 hb0 hn hu hc q₄ q₃
   apply transport hj cov
   intro r hr he
-  exact cap_price hi hs p5 p6 sub hon p v lt hr ha0 ha1 hb0 hc q₄ q₄₂ (he.symm ▸ paid)
+  exact cap_price hi hs p5 p6 sub hon p v lt hr ha0 ha1 hb0 hc q₄ q₄₂ q₅₂ (he.symm ▸ paid)
 end Iris71.Certificate.Corridor.Auction.Port.Peak
 end
 
@@ -244,10 +264,18 @@ variable {g : Decoders} {w : K} {t Γ : Finset K} {h : ℕ} {H : Raw}
 
 theorem Live72.pair42Bound (q : Live72 g w t Γ h P r) (p : PlaneLaw P F d) (v : InGraph P F H)
     (ha : planeA F ≤ 11000) (hx : planeX F = 4) (hy : planeY F = 2)
-    (hb : planeB F ≤ 9) : Γ.card ≤ 68000000000000000 := by
+    (b : ℕ) (hb : planeB F ≤ b) : Γ.card ≤ 100000*(2130706433*b+4011010)+826400000000000 := by
   obtain ⟨G,l⟩ := Slope.represent v.lift v.proportional p q.cover
   obtain ⟨_,_,_,_,_,u⟩ := q.input72
-  exact Quartz72.Pressure.Tiny.price42 u q.subset l.irred (l.width.trans hx) (l.slope.trans hy)
+  exact Quartz72.Pressure.Tiny.price42_all u q.subset l.irred (l.width.trans hx) (l.slope.trans hy)
+    (l.first.trans_le ha) (l.second.trans_le hb) l.samples
+
+theorem Live72.pair52Bound (q : Live72 g w t Γ h P r) (p : PlaneLaw P F d) (v : InGraph P F H)
+    (ha : planeA F ≤ 11000) (hx : planeX F = 5) (hy : planeY F = 2)
+    (b : ℕ) (hb : planeB F ≤ b) : Γ.card ≤ 1800000*(2130706433*b+4011010)+826400000000000 := by
+  obtain ⟨G,l⟩ := Slope.represent v.lift v.proportional p q.cover
+  obtain ⟨_,_,_,_,_,u⟩ := q.input72
+  exact Quartz72.Pressure.Tiny.price52_all u q.subset l.irred (l.width.trans hx) (l.slope.trans hy)
     (l.first.trans_le ha) (l.second.trans_le hb) l.samples
 end Iris71.Certificate.Corridor.Section
 end

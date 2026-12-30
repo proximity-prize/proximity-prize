@@ -97,17 +97,17 @@ theorem component_forced (h : Rich fam jets R H n) (g : Setup fam jets)
 structure JointCertificate (d b u n c v p : ℕ) : Prop where
   left : Below b u (275+b) (120+u) n
   right : Below c v (275+c) (120+v) p
-  supply : ∀ L : ℕ,d*(b+c) ≤ L → L ≤ (b+c+(u+v))*178324 →
+  supply : ∀ L : ℕ,d*(b+c) ≤ L → L ≤ (b+c+(u+v))*178315 →
     ∃ a w m e δ,Meter (b+c) (u+v) a w m e δ ∧ Gain d L (b+c) (u+v) a w m e δ ∧
       Below b u (a+c+b) (w+v+u) n ∧ Below c v (a+b+c) (w+u+v) p
 
 theorem joint_reject (src : Source ρ fam R E) (h : Rich fam jets R H n)
     (g : Rich fam jets R G p) (hc : IsRelPrime (toE H) (toE G))
     (hs : JointCertificate d H.totalDegree (Raw.index H) n G.totalDegree (Raw.index G) p)
-    (hd : d ≤ 132120) (hf : Fits fam d) : False := by
-  by_cases ht : (H.totalDegree+Raw.index H)*178324 ≤ altitude d H
+    (hd : d ≤ 132104) (hf : Fits fam d) : False := by
+  by_cases ht : (H.totalDegree+Raw.index H)*178315 ≤ altitude d H
   · exact hs.left.sound.not_ge (tall_cost h src ht hd hf).le
-  by_cases hv : (G.totalDegree+Raw.index G)*178324 ≤ altitude d G
+  by_cases hv : (G.totalDegree+Raw.index G)*178315 ≤ altitude d G
   · exact hs.right.sound.not_ge (tall_cost g src hv hd hf).le
   have h0 := h.prime.ne_zero
   have g0 := g.prime.ne_zero
@@ -633,7 +633,7 @@ theorem Trace.stair (τ : Trace ρ fam D S) (hu : Raw.index H ≤ 8)
       (S.swap l) l a w (131071+D.natDegree) b)
     (hy : y ∈ fleet E (project k φ) (layer V H l a w (131071+D.natDegree) b r))
     (hz : z ∈ visible (toE H) (toE G) jets (hits fam jets H))
-    (h₁ : 47253*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e) :
+    (h₁ : 47244*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e) :
     y ∈ Sprig.touch φ (jets z) (algebraMap E Φ (lifted E (ρ z))) i (j+1) := by
   obtain ⟨hz₀,hg⟩ := mem_filter.mp hz
   obtain ⟨hz',hr⟩ := mem_filter.mp hz₀
@@ -650,7 +650,7 @@ theorem Trace.stair (τ : Trace ρ fam D S) (hu : Raw.index H ≤ 8)
       (μ:=η) (J:=J) ?_).trans (read_degree ctx.degree G)
     exact fun i hi => read_order (ctx.hits i hi) (hη i).divides
   have he : b+e*(altitude (131071+D.natDegree) H+altitude (131071+D.natDegree) G+
-      (178324-(131071+D.natDegree))) = m*J.card+D.natDegree*a := by
+      (178315-(131071+D.natDegree))) = m*J.card+D.natDegree*a := by
     rw [hb,hc,←Nat.add_sub_assoc ha.1]
     unfold limitAt
     have := ha.fee
@@ -1118,18 +1118,18 @@ def plainDrift (b u l : ℕ) := l*plainBillRate b u
 
 structure plainOffer (b u a w l e p : ℕ) (k y : ℚ) : Prop where
   step : 0≤k
-  above : 1049*k<y
-  cap : y≤1049*l
+  above : 1032*k<y
+  cap : y≤1032*l
   gain : Cut p (plainBoth b u a w l) (plainDrift b u l)
-    (1049*plainBoth b u a w l*47253) (k+1) (y-1049*k) y (y/1049)
+    (1032*plainBoth b u a w l*47244) (k+1) (y-1032*k) y (y/1032)
   bend : Cut p (plainBoth b u a w l) (plainDrift b u l)
-    (1049*plainBoth b u a w l*hazard u) (k+1) (y-1049*k) e (y/1049)
+    (1032*plainBoth b u a w l*hazard u) (k+1) (y-1032*k) e (y/1032)
 def plainNodeTest (b u a w l e p k y : ℕ) :=
   let m := plainBoth b u a w l
   let n := plainDrift b u l
-  decide (1049*k<y ∧ y≤1049*l) &&
-    cutTest p m n (1049*m*47253) (k+1) (y-1049*k) y y &&
-    cutTest p m n (1049*m*hazard u) (k+1) (y-1049*k) e y
+  decide (1032*k<y ∧ y≤1032*l) &&
+    cutTest p m n (1032*m*47244) (k+1) (y-1032*k) y y &&
+    cutTest p m n (1032*m*hazard u) (k+1) (y-1032*k) e y
 
 theorem plainNode_sound (he : 0<e) (h : plainNodeTest b u a w l e p k j=true) :
     plainOffer b u a w l e p k j := by
@@ -1142,16 +1142,16 @@ theorem plainNode_sound (he : 0<e) (h : plainNodeTest b u a w l e p k j=true) :
   exact ⟨Nat.cast_nonneg _,by exact_mod_cast ha,by exact_mod_cast hb,hx,hy⟩
 
 theorem plainOffer.slope {y : ℚ} (he : 0<e) (h : plainOffer b u a w l e p k y) :
-    ∃ κ μ τ : ℚ,47253≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1049=κ*μ ∧
+    ∃ κ μ τ : ℚ,47244≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1032=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       Slash p (plainBoth b u a w l) (plainDrift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47253 ((hazard u:ℚ)*y/e)
-  have hk : 47253≤κ := le_max_left ..
+  let κ : ℚ := max 47244 ((hazard u:ℚ)*y/e)
+  have hk : 47244≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,1049/κ,y/1049,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+  refine ⟨κ,1032/κ,y/1032,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slash hy he h.gain h.bend⟩
   · field_simp
   · field_simp
@@ -1283,8 +1283,8 @@ theorem Tiers.reject {o : Tiers} (hh : Full family J H b u I₀) (g : Concrete k
     (he : ∀ z∈I₀,eval (J z) (pderiv 3 H)≠0)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (ρ : K→+*k₀) (hroof : h∈Banner.roof φ l a w (n+1)) (hn' : n≤w)
-    (hd : d≤1049) (hm : e≤m)
-    (ht : ∀z∈I₀,∀ i' j' : ℕ,47253*j'+d*i'≤o.rowFee i j n → hazard u*j'≤m →
+    (hd : d≤1032) (hm : e≤m)
+    (ht : ∀z∈I₀,∀ i' j' : ℕ,47244*j'+d*i'≤o.rowFee i j n → hazard u*j'≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i' (j'+1)) :
     h=0 := by
   by_contra h₀
@@ -1299,7 +1299,7 @@ theorem Tiers.reject {o : Tiers} (hh : Full family J H b u I₀) (g : Concrete k
   have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
   have h₃ : κ*(μ*τ)<o.rowFee i j n+1 := hb.trans_lt (by linarith)
   have h₄ : hazard u*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr hm)
-  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
+  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47244:ℕ)≤κ)
     h₂ hμ.le h₃ h₄ hij
   exact ht z hz i' j' h₅ h₆
 
@@ -1506,7 +1506,7 @@ open Tests
 variable {h L δ : ℕ}
 
 theorem coupon {z : Block} (ht : a≤l) (hx : z.passes b u a w l 0 c i=true)
-    (hh : h≤1049) (hl : i≤L) (hr : L≤z.top)
+    (hh : h≤1032) (hl : i≤L) (hr : L≤z.top)
     (hd : (131071+h)*b≤L) :
     allowed (131071+h) L z.depth z.scale ∧
     Funding b u L h l a w z.depth z.scale z.charge c := by
@@ -1516,7 +1516,7 @@ theorem coupon {z : Block} (ht : a≤l) (hx : z.passes b u a w l 0 c i=true)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178315-(131071+h)≤j+178315-131071 by omega)
     unfold limitAt
     omega
   have hV := hm
@@ -1542,7 +1542,7 @@ structure Coupon where
   snd : Tiers
 
 def ready (b u : ℕ) : ℕ → List Coupon → Bool
-  | i,[] => decide ((b+u)*178324 ≤ i)
+  | i,[] => decide ((b+u)*178315 ≤ i)
   | i,z::zs => decide (z.a≤z.l) && z.block.passes b u z.a z.w z.l 0 z.c i &&
       ready b u z.block.top zs
 
@@ -1555,7 +1555,7 @@ def fitsOne (b u c v x y : ℕ) (z : Coupon) :=
 
 theorem available {zs : List Coupon} (hr : ready (b+c) (u+v) i zs=true)
     (hf : zs.all (fitsOne b u c v x y)=true) (hx : Allows b u c v n x) (hy : Allows c v b u p y)
-    (hh : h≤1049) (hl : i≤L) (ht : L<(b+c+(u+v))*178324) (hd : (131071+h)*(b+c)≤L) :
+    (hh : h≤1032) (hl : i≤L) (ht : L<(b+c+(u+v))*178315) (hd : (131071+h)*(b+c)≤L) :
     Twins b u n c v p L h := by
   induction zs generalizing i with
   | nil => rw [ready,decide_eq_true_eq] at hr;omega
@@ -1571,7 +1571,7 @@ theorem available {zs : List Coupon} (hr : ready (b+c) (u+v) i zs=true)
 
 def JointPlan (b u n c v p : ℕ) :=
   Below b u (275+b) (120+u) n ∧ Below c v (275+c) (120+v) p ∧
-    ∀ L h : ℕ,h≤1049 → (131071+h)*(b+c)≤L → L<(b+c+(u+v))*178324 →
+    ∀ L h : ℕ,h≤1032 → (131071+h)*(b+c)≤L → L<(b+c+(u+v))*178315 →
       Twins b u n c v p L h
 
 theorem planned {zs : List Coupon} (hr : ready (b+c) (u+v) (131071*(b+c)) zs=true)
@@ -1766,8 +1766,8 @@ theorem Fine.reject {o : Fine} (hh : Full family J H b u I₀) (g : Concrete k�
     (he : ∀ z∈I₀,eval (J z) (pderiv 3 H)≠0)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (ρ : K→+*k₀) (hroof : h∈Banner.roof φ l a w (n+1)) (hn' : n≤w)
-    (hd : d≤1049) (hm : e≤m)
-    (ht : ∀z∈I₀,∀ i' j' : ℕ,47253*j'+d*i'≤o.rowFee w u (Banner.width H) n → hazard u*j'≤m →
+    (hd : d≤1032) (hm : e≤m)
+    (ht : ∀z∈I₀,∀ i' j' : ℕ,47244*j'+d*i'≤o.rowFee w u (Banner.width H) n → hazard u*j'≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i' (j'+1)) :
     h=0 := by
   by_contra h₀
@@ -1782,7 +1782,7 @@ theorem Fine.reject {o : Fine} (hh : Full family J H b u I₀) (g : Concrete k�
   have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
   have h₃ : κ*(μ*τ)<o.rowFee w u (Banner.width H) n+1 := hb.trans_lt (by linarith)
   have h₄ : hazard u*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr hm)
-  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
+  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47244:ℕ)≤κ)
     h₂ hμ.le h₃ h₄ hij
   exact ht z hz i' j' h₅ h₆
 
@@ -1997,7 +1997,7 @@ variable {h L δ : ℕ}
 
 def DuetPlan (b u n c v p : ℕ) :=
   Below b u (275+b) (120+u) n ∧ Below c v (275+c) (120+v) p ∧
-    ∀ L h : ℕ,h≤1049 → (131071+h)*(b+c)≤L → L<(b+c+(u+v))*178324 →
+    ∀ L h : ℕ,h≤1032 → (131071+h)*(b+c)≤L → L<(b+c+(u+v))*178315 →
       Duet b u n c v p L h
 
 end Aster71.Swell
@@ -2105,7 +2105,7 @@ structure TwinMeter (b u a w m e A U M r p q δ : ℕ) : Prop where
 def TwinGain (d L b u a w m e A U M r p q δ : ℕ) :=
   let n := limitAt d L m e
   262144*δ + p*columns (a-b) (w-u) (w-u) d (n-L)
-    < p*columns a w w d n + q*columns A U U d (M*178324-r*L)
+    < p*columns a w w d n + q*columns A U U d (M*178315-r*L)
 
 theorem TwinMeter.cover {μ : ι → ℕ}
     (h : TwinMeter H.totalDegree (Raw.index H) a w m e A U M r p q δ)
@@ -2114,7 +2114,7 @@ theorem TwinMeter.cover {μ : ι → ℕ}
     (hg : TwinGain d (altitude d H) H.totalDegree (Raw.index H) a w m e A U M r p q δ) :
     (∃ F ∈ physical k a w w d (limitAt d (altitude d H) m e),
       ¬ H ∣ F ∧ congruent pin msg (fun i => m-e*μ i) H F) ∨
-    (∃ F ∈ physical k A U U d (M*178324-r*altitude d H),F ≠ 0 ∧
+    (∃ F ∈ physical k A U U d (M*178315-r*altitude d H),F ≠ 0 ∧
       ∀ i,lineX (pin i)^(M-r*μ i) ∣ tube (pin i) (msg i) F) := by
   let n := limitAt d (altitude d H) m e
   let rankCost (i : ι) := leftRank H a w d n (m-e*μ i) (pin i) (msg i)
@@ -2131,7 +2131,7 @@ theorem TwinMeter.cover {μ : ι → ℕ}
     have hx := (Nat.add_le_add_right (Nat.mul_le_mul_left p hr) (q*rightCost i)).trans hl
     rw [mul_add,add_right_comm] at hx
     exact Nat.le_of_add_le_add_right hx
-  by_cases he : (∑ i,rightCost i) < columns A U U d (M*178324-r*altitude d H)
+  by_cases he : (∑ i,rightCost i) < columns A U U d (M*178315-r*altitude d H)
   · exact Or.inr (split_right (r₀:=fun i => M-r*μ i) he)
   left
   apply split_pick (r₀:=fun i => m-e*μ i)
@@ -2185,18 +2185,18 @@ variable {A U M L : ℕ}
 def TwinUsable (L b u n A U : ℕ) :=
   ∃ a w m e M r p q δ, 0<r ∧
     TwinMeter b u a w m e A U M r p q δ ∧
-    TwinGain 132120 L b u a w m e A U M r p q δ ∧
+    TwinGain 132104 L b u a w m e A U M r p q δ ∧
     Below b u (a+b) (w+u) n ∧ M≤204
 
 structure TwinPlan (b u n A U : ℕ) : Prop where
   reduced : A+b≤275 ∧ U+u≤120
   tall : Below b u (275+b) (120+u) n
-  care : ∀ L,132120*b≤L → L≤(b+u)*178324 → TwinUsable L b u n A U
+  care : ∀ L,132104*b≤L → L≤(b+u)*178315 → TwinUsable L b u n A U
 
 theorem TwinPlan.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
-    (fit : Fits fam 132120) (s : TwinPlan H.totalDegree (Raw.index H) n A U) :
+    (fit : Fits fam 132104) (s : TwinPlan H.totalDegree (Raw.index H) n A U) :
     ∃ F : Form k, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U := by
-  by_cases ht : (H.totalDegree+Raw.index H)*178324 ≤ altitude 132120 H
+  by_cases ht : (H.totalDegree+Raw.index H)*178315 ≤ altitude 132104 H
   · exact False.elim (s.tall.sound.not_ge (tall_cost h src ht le_rfl fit).le)
   obtain ⟨a,w,m,e,M,r,p,q,δ,hr,hm,hg,hb,hM⟩ :=
     s.care _ (altitude_degree _ h.prime.ne_zero) (le_of_not_ge ht)
@@ -2219,19 +2219,19 @@ theorem TwinPlan.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
   obtain ⟨ha,hh⟩ := (physical_iff hp).mp hF
   obtain ⟨ht,hu⟩ := full_box.mp ha
   have hH := h.prime.ne_zero
-  have hx (j : ℕ) : altitude 132120 (H^j*F) = j*altitude 132120 H + altitude 132120 F := by
+  have hx (j : ℕ) : altitude 132104 (H^j*F) = j*altitude 132104 H + altitude 132104 F := by
     induction j with
     | zero => simp
     | succ j ih =>
       rw [pow_succ',mul_assoc,altitude_mul hH (mul_ne_zero (pow_ne_zero _ hH) h0),
         ih, Nat.succ_mul]
       omega
-  have hf : altitude 132120 (H^r*F) < M*178324 := by
+  have hf : altitude 132104 (H^r*F) < M*178315 := by
     rw [hx]
     omega
-  have hk : altitude 132120 (H*F) < M*178324 := by
+  have hk : altitude 132104 (H*F) < M*178315 := by
     rw [altitude_mul hH h0]
-    have := Nat.mul_le_mul_right (altitude 132120 H) (show 1≤r from hr)
+    have := Nat.mul_le_mul_right (altitude 132104 H) (show 1≤r from hr)
     omega
   have had : accepts (grid ρ) (word ρ fam) M (H^r*F) := by
     intro i
@@ -2249,7 +2249,7 @@ theorem TwinPlan.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
   intro z hz
   have hv : eval (jets z) (toE (H^r*F)) = 0 := by
     rw [←aeval_eq_eval,←thick_one]
-    exact sample_order (j:=0) (g:=46204) hz (fit z hz) (by decide)
+    exact sample_order (j:=0) (g:=46211) hz (fit z hz) (by decide)
       (by rw [mul_zero,add_zero];exact hf) had
   rw [map_mul,map_pow,eval_mul,eval_pow] at hv
   rw [map_mul,eval_mul]
@@ -2405,7 +2405,7 @@ structure Voucher (b u floor : ℕ) where
   weight : ℕ
   amount : ℕ
   proof : Swell.JointPlan b u floor degree weight amount ∨
-    Contact.JointCertificate 132120 b u floor degree weight amount ∨
+    Contact.JointCertificate 132104 b u floor degree weight amount ∨
     Swell.DuetPlan b u floor degree weight amount
 
 def listed {b u floor : ℕ} (xs : List (Voucher b u floor)) (e v p : ℕ) :=
@@ -2480,10 +2480,10 @@ theorem voucher_reject (τ : Trace ρ fam D S) (src : Source ρ fam R E)
   have hg : Rich fam jets R G m := ⟨g.toAtom,g.full,hm.trans_lt g.large⟩
   rcases hp with hp|hp|hp
   · let d := 131071+D.natDegree
-    have hd : d≤132120 := Nat.add_le_add_left τ.short _
-    by_cases ht : (H.totalDegree+Raw.index H)*178324≤altitude d H
+    have hd : d≤132104 := (Nat.add_le_add_left τ.short 131071).trans (by decide : 131071+1032≤132104)
+    by_cases ht : (H.totalDegree+Raw.index H)*178315≤altitude d H
     · exact hp.1.sound.not_ge (tall_cost h src ht hd τ.fits).le
-    by_cases ht' : (G.totalDegree+Raw.index G)*178324≤altitude d G
+    by_cases ht' : (G.totalDegree+Raw.index G)*178315≤altitude d G
     · exact hp.2.1.sound.not_ge (tall_cost hg src ht' hd τ.fits).le
     obtain ⟨q⟩ := src.table
     apply τ.joint h hg hc q
@@ -2496,14 +2496,14 @@ theorem voucher_reject (τ : Trace ρ fam D S) (src : Source ρ fam R E)
       rw [show H.totalDegree + G.totalDegree + (Raw.index H + Raw.index G) =
           H.totalDegree + Raw.index H + (G.totalDegree + Raw.index G) by omega]
       exact hlt
-  · have hf : Contact.Fits fam 132120 :=
-      fun z hz => (τ.fits z hz).trans (Nat.add_le_add_left τ.short _)
+  · have hf : Contact.Fits fam 132104 :=
+      fun z hz => (τ.fits z hz).trans ((Nat.add_le_add_left τ.short 131071).trans (by decide : 131071+1032≤132104))
     exact joint_reject src h hg hc hp le_rfl hf
   · let d := 131071+D.natDegree
-    have hd : d≤132120 := Nat.add_le_add_left τ.short _
-    by_cases ht : (H.totalDegree+Raw.index H)*178324≤altitude d H
+    have hd : d≤132104 := (Nat.add_le_add_left τ.short 131071).trans (by decide : 131071+1032≤132104)
+    by_cases ht : (H.totalDegree+Raw.index H)*178315≤altitude d H
     · exact hp.1.sound.not_ge (tall_cost h src ht hd τ.fits).le
-    by_cases ht' : (G.totalDegree+Raw.index G)*178324≤altitude d G
+    by_cases ht' : (G.totalDegree+Raw.index G)*178315≤altitude d G
     · exact hp.2.1.sound.not_ge (tall_cost hg src ht' hd τ.fits).le
     obtain ⟨q⟩ := src.table
     apply τ.duet h hg hc q
@@ -2553,7 +2553,7 @@ variable {p q : ℕ}
 
 variable {W : Trial} {A U floor : ℕ}
 
-theorem getSecond (src : Source ρ fam R E) (fit : Fits fam 132120)
+theorem getSecond (src : Source ρ fam R E) (fit : Fits fam 132104)
     (h : Rich fam jets R H floor) (hn : (hits fam jets H).card ≤ n)
     (hs : Support H.totalDegree (Raw.index H) floor A U) (hw : Trimmed W A U)
     (h₁ : W.r≤H.totalDegree) (h₂ : W.t≤Raw.index H)
@@ -2714,7 +2714,7 @@ variable {p q : ℕ}
 
 variable {D : Polynomial k} {S : Banner.Axis k}
 
-theorem advance {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132120)
+theorem advance {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132104)
     (τ : Swell.Trace ρ fam D S)
     (h : Rich fam jets R H floor) (pick : ShortPick fam jets R H)
     (early : ∀ {G : Form k} {n : ℕ}, Rich fam jets R G n → Raw.index G ≤ 4 →
@@ -3001,7 +3001,7 @@ variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 structure Inlet (ρ : K →+* k) (fam : Family) (R : Form k) (E : Type)
     [Field E] [Algebra (Polynomial k) E] : Prop where
   seed : Seed fam (fieldJet E ρ fam) R
-  small : Fits fam 132120
+  small : Fits fam 132104
   table : Nonempty (Concrete k fam (fieldJet E ρ fam))
 
 namespace Inlet
@@ -3009,8 +3009,8 @@ variable {δ : ℕ}
 local notation "jets" => fieldJet E ρ fam
 open Tests
 theorem tall_cost (h : Rich fam jets R H n) (g : Inlet ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178324 ≤ altitude d H)
-    (hd : d ≤ 132120) (ht : Fits fam d) :
+    (hh : (H.totalDegree+Raw.index H)*178315 ≤ altitude d H)
+    (hd : d ≤ 132104) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
       (275+H.totalDegree) (120+Raw.index H) := by
   obtain ⟨P₀,hs,h₀⟩ := new_seed (E:=E) ρ fam (fun {_} hz => g.small _ hz) g.seed.count
@@ -3104,8 +3104,8 @@ theorem Trace.haltB (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
     (hp : PlanB H.totalDegree (Raw.index H)) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132120 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178324 := by
+  have hd : d≤132104 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178315 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,l,d₀,c,p,hfund⟩ := hp
@@ -3129,8 +3129,8 @@ theorem Trace.haltC (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight H = 2)
     (hp : Bevel.PlanC H.totalDegree (Raw.index H)) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132120 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178324 := by
+  have hd : d≤132104 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178315 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,z₀,l,d₀,c,p,hfund⟩ := hp
@@ -3155,8 +3155,8 @@ theorem Trace.haltD {r₂ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight H = 2)
     (hpair : DoubleCut.topPair H=r₂) (hp : PlanD H.totalDegree (Raw.index H) r₂) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132120 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178324 := by
+  have hd : d≤132104 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178315 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,z₀,p₀,l,d₀,c,p,hfund⟩ := hp
@@ -3187,8 +3187,8 @@ theorem Trace.haltM (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight (toE H) ≤ 1)
     (hmix : pderiv 2 (pderiv 3 (toE H))≠0) (hp : PlanM H.totalDegree (Raw.index H)) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132120 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178324 := by
+  have hd : d≤132104 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178315 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,l,d₀,c,p,hfund⟩ := hp
@@ -3270,7 +3270,7 @@ def entryFee (d L b u a w y r m e δ : ℕ) :=
   volumeTest b u a w y r d (Contact.limitAt d L m e) L δ
 
 def interval (b u d r n i l a w y m e δ : ℕ) :=
-  decide ((d≤178324 ∧ e*(l+178324-d)+l≤m*178324) ∧ d*a≤Contact.limitAt d l m e ∧ Tests.Below b u (a+b) (w+u) n) &&
+  decide ((d≤178315 ∧ e*(l+178315-d)+l≤m*178315) ∧ d*a≤Contact.limitAt d l m e ∧ Tests.Below b u (a+b) (w+u) n) &&
   meter b u a w y r m e δ &&
   entryFee d i b u a w y r m e δ && entryFee d l b u a w y r m e δ
 

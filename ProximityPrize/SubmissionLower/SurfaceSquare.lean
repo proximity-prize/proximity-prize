@@ -352,19 +352,19 @@ theorem Trace.graph_long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ 
     (hU : Prime U) (hU' : U ∈ G) (hU'' : pderiv 3 U ≠ 0) (hdeg : U.totalDegree ≤ 275)
     (hR : R ∈ G) (hR' : pderiv 3 R ∉ G)
     (hcheck : M.check d b ι u n r.x ∉ G)
-    (hstill : Still (M.differential d) D (646*(r.x-18808)) (M.check d b ι u n r.x)) :
+    (hstill : Still (M.differential d) D (646*(r.x-18809)) (M.check d b ι u n r.x)) :
     M.check d b ι u n r.x ∈ D ∧
       Tangent (M.differential d) D := by
   let H := M.check d b ι u n r.x
   obtain ⟨hb,hx,hx',_⟩ := hr.bounds
-  change b.d ≤ 18808 at hb
+  change b.d ≤ 18809 at hb
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ H (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
   have hc := Motion.controlled h₁ h₂ hreg
   have hc' := hr.charges.1
-  change r.wt b.d < r.surface * (r.x - 18808) at hc'
-  generalize hδ : (18808:ℕ) = δ at hc' hb hstill
+  change r.wt b.d < r.surface * (r.x - 18809) at hc'
+  generalize hδ : (18809:ℕ) = δ at hc' hb hstill
   let t := r.x-δ
   have ht' : 0 < t := by unfold t;omega
   have hlen : 646*t < 2130706433 := by unfold t;omega
@@ -574,7 +574,7 @@ theorem Trace.graph_absurd [CharP E 2130706433]
     (hcheck : (scalarMotion d R).check d b ι (ν Polynomial.X) n r.x ∉ G)
     (hle : G ≤ D) (h : Trace B₀ D (incident D T j₀) j₀ l s v₀ 37500)
     (hnc : M.check d b ι (ν Polynomial.X) n r.x ∉ G)
-    (hstill : Still (M.differential d) D (646*(r.x-18808))
+    (hstill : Still (M.differential d) D (646*(r.x-18809))
       (M.check d b ι (ν Polynomial.X) n r.x)) :
     False := by
   let U₁ := incident D T j₀

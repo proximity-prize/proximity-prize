@@ -16,82 +16,82 @@ set_option maxHeartbeats 42000000
 set_option maxRecDepth 32000
 namespace Aster71.Bevel
 open Swell
-private def ns_Shore7x19p1q7k0 : List Node := [⟨1988,12457587⟩,⟨2599,12660178⟩,⟨3209,12930637⟩,⟨4023,13350570⟩,⟨4633,13694462⟩,⟨5447,14181721⟩,⟨6261,14695022⟩,⟨7347,15413409⟩,⟨7861,15437685⟩,⟨8547,15567749⟩,⟨9232,15785953⟩,⟨9624,15943251⟩,⟨10147,16184064⟩,⟨10832,16545046⟩,⟨11747,17093219⟩,⟨12662,17701772⟩,⟨13882,18586291⟩,⟨15167,19587723⟩,⟨15902,20186085⟩,⟨16882,21007635⟩,⟨17617,21639091⟩,⟨18597,22498433⟩,⟨19577,23374891⟩,⟨20884,24566217⟩,⟨22598,26160404⟩,⟨23578,27085365⟩,⟨24885,28331729⟩,⟨27171,30540791⟩,⟨28477,31816577⟩,⟨30220,33532048⟩,⟨32149,35444970⟩,⟨34721,38014785⟩,⟨37293,40602401⟩,⟨40723,44075053⟩,⟨44152,47566272⟩,⟨46111,49567914⟩,⟨48725,52245525⟩,⟨53012,56650668⟩,⟨53502,57155113⟩,⟨54727,58439254⟩,⟨68731,73125071⟩,⟨87404,92709468⟩]
-theorem card_Shore7x19p1q7k0 : Timber.StreamCard 19 7 1 7 165000 74918 21726 1000840 2420 23122313166919567478419 := by
-  have hp : Timber.pageMix 19 7 165000 74918 1000840 2420 1531 12394485 ns_Shore7x19p1q7k0=true := by decide +kernel
+private def qL0 : List Node := [⟨1988,12348448⟩,⟨2599,12547734⟩,⟨3209,12813757⟩,⟨4023,13226751⟩,⟨4633,13564921⟩,⟨5447,14044020⟩,⟨6261,14591648⟩,⟨7347,15293106⟩,⟨7861,15309498⟩,⟨8547,15428946⟩,⟨9232,15636468⟩,⟨9624,15787626⟩,⟨10147,16020221⟩,⟨10832,16370405⟩,⟨11747,16904109⟩,⟨12662,17498153⟩,⟨13882,18363286⟩,⟨15167,19344263⟩,⟨15902,19930914⟩,⟨16882,20736840⟩,⟨17617,21356572⟩,⟨18597,22200276⟩,⟨19577,23061090⟩,⟨20884,24231546⟩,⟨22598,25798354⟩,⟨23578,26707657⟩,⟨24885,27933136⟩,⟨27171,30105661⟩,⟨28477,31360570⟩,⟨30220,33048176⟩,⟨32149,34930256⟩,⟨34721,37458944⟩,⟨37293,40005430⟩,⟨40723,43423226⟩,⟨44152,46859602⟩,⟨46111,48829910⟩,⟨48725,51465709⟩,⟨53012,55802278⟩,⟨53502,56298885⟩,⟨54727,57547903⟩,⟨68731,72009722⟩,⟨87404,91295406⟩]
+theorem card_Shore7x19p1q7k0 : Timber.StreamCard 19 7 1 7 165000 74918 21726 1000840 2420 22959729647679507567005 := by
+  have hp : Timber.pageMix 19 7 165000 74918 1000840 2420 1531 12286372 qL0=true := by decide +kernel
   refine Timber.streamCard hp (by decide +kernel) (by decide +kernel) (by decide) ?_
   intro q hq ht
   change 3≤q at hq
   change q≤7 at ht
   interval_cases q <;> decide +kernel
 
-private theorem pass_Shore7x19p1q7k0_0 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 23122313166919567478419 2490349 2530280 0 0 :=
-  shoreAgree (xs:=[⟨156850,2461,2530279,26002003664456147916,30338⟩]) (by decide +kernel)
+private theorem qL1 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 22959729647679507567005 2490349 2530280 0 0 :=
+  shoreAgree (xs:=[⟨156858,2461,2530279,26005266676420715125,30338⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k0_1 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 23122313166919567478419 2490349 2530280 1 1 :=
-  shoreAgree (xs:=[⟨156807,2458,2530279,26011569006368549097,30338⟩]) (by decide +kernel)
+private theorem qL2 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 22959729647679507567005 2490349 2530280 1 1 :=
+  shoreAgree (xs:=[⟨156815,2458,2530279,26014818049114182901,30338⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k0_2 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 23122313166919567478419 2490349 2530280 2 2 :=
-  shoreAgree (xs:=[⟨156749,2454,2530279,26020727188866537227,30338⟩]) (by decide +kernel)
+private theorem qL3 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 22959729647679507567005 2490349 2530280 2 2 :=
+  shoreAgree (xs:=[⟨156757,2454,2530279,26024002832689374835,30338⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k0_3 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 23122313166919567478419 2490349 2530280 3 3 :=
-  shoreAgree (xs:=[⟨156706,2451,2530279,26030290441179789310,30338⟩]) (by decide +kernel)
+private theorem qL4 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 22959729647679507567005 2490349 2530280 3 3 :=
+  shoreAgree (xs:=[⟨156713,2451,2530279,26033141419282259937,30338⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k0_4 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 23122313166919567478419 2490349 2530280 4 4 :=
-  shoreAgree (xs:=[⟨156648,2447,2530279,26039459841879536725,30338⟩]) (by decide +kernel)
+private theorem qL5 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 22959729647679507567005 2490349 2530280 4 4 :=
+  shoreAgree (xs:=[⟨156656,2447,2530279,26042750400088427805,30338⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k0_5 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 23122313166919567478419 2490349 2530280 5 5 :=
+private theorem qL6 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 22959729647679507567005 2490349 2530280 5 5 :=
   shoreAgree (xs:=[⟨156789,2445,2530279,26118485324948678005,30338⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k0_6 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 23122313166919567478419 2490349 2530280 6 6 :=
+private theorem qL7 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 22959729647679507567005 2490349 2530280 6 6 :=
   shoreAgree (xs:=[⟨157067,2444,2530279,26248271988389193525,30338⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k0_7 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 23122313166919567478419 2490349 2530280 7 7 :=
+private theorem qL8 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 22959729647679507567005 2490349 2530280 7 7 :=
   shoreAgree (xs:=[⟨157345,2443,2530279,26378663866717608073,30338⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k0_8 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 23122313166919567478419 2530280 2780280 0 7 :=
-  shoreAgree (xs:=[⟨158345,2460,2639654,26702284717255201269,0⟩,⟨159413,2420,2762701,27403106484894223514,0⟩,⟨159652,2420,2780279,27504228660895446901,0⟩]) (by decide +kernel)
+private theorem qL9 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 22959729647679507567005 2530280 2780280 0 7 :=
+  shoreAgree (xs:=[⟨157539,2456,2584967,26392433842438678269,0⟩,⟨158353,2460,2639654,26705599197091353705,0⟩,⟨159421,2420,2762701,27406488521551985581,0⟩,⟨159660,2420,2780279,27507616503040401118,0⟩]) (by decide +kernel)
 
-theorem edge_Shore7x19p1q7k0 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 23122313166919567478419 2490349 2780280 0 7 :=
-  (CoverF.join (CoverF.stack (CoverF.stack (CoverF.stack pass_Shore7x19p1q7k0_0 pass_Shore7x19p1q7k0_1) (CoverF.stack pass_Shore7x19p1q7k0_2 pass_Shore7x19p1q7k0_3)) (CoverF.stack (CoverF.stack pass_Shore7x19p1q7k0_4 pass_Shore7x19p1q7k0_5) (CoverF.stack pass_Shore7x19p1q7k0_6 pass_Shore7x19p1q7k0_7))) pass_Shore7x19p1q7k0_8)
-private def ns_Shore7x19p1q7k1 : List Node := [⟨2026,12698710⟩,⟨2649,12905244⟩,⟨3271,13181039⟩,⟨4101,13609278⟩,⟨4723,13959982⟩,⟨5553,14456885⟩,⟨6383,14980344⟩,⟨7490,15712709⟩,⟨8050,15741438⟩,⟨8797,15892208⟩,⟨9544,16143091⟩,⟨10540,16596487⟩,⟨11287,17005960⟩,⟨12283,17623733⟩,⟨13279,18306522⟩,⟨14607,19294855⟩,⟨16007,20410565⟩,⟨16807,21074901⟩,⟨17874,21985673⟩,⟨18674,22684390⟩,⟨19741,23634263⟩,⟨20808,24601736⟩,⟨22232,25915887⟩,⟨24099,27671388⟩,⟨25166,28688336⟩,⟨26589,30057495⟩,⟨29079,32482643⟩,⟨30502,33882398⟩,⟨32400,35762205⟩,⟨33800,37156849⟩,⟨35667,39025802⟩,⟨37534,40903721⟩,⟨40025,43421061⟩,⟨41892,45315308⟩,⟨44382,47850101⟩,⟨46872,50393137⟩,⟨50193,53795569⟩,⟨52527,56193625⟩,⟨52916,56601500⟩,⟨56548,60409860⟩,⟨72889,77546399⟩,⟨94678,100399033⟩]
-theorem card_Shore7x19p1q7k1 : Timber.StreamCard 19 7 1 7 165000 81153 23534 976452 2377 29718589725916831911658 := by
-  have hp : Timber.pageMix 19 7 165000 81153 976452 2377 1560 12634503 ns_Shore7x19p1q7k1=true := by decide +kernel
+theorem edge_Shore7x19p1q7k0 : CoverF 19 7 165000 74918 21726 74918 1 7 1000840 2420 22959729647679507567005 2490349 2780280 0 7 :=
+  (CoverF.join (CoverF.stack (CoverF.stack (CoverF.stack qL1 qL2) (CoverF.stack qL3 qL4)) (CoverF.stack (CoverF.stack qL5 qL6) (CoverF.stack qL7 qL8))) qL9)
+private def qL10 : List Node := [⟨2026,12587459⟩,⟨2649,12790624⟩,⟨3271,13061896⟩,⟨4101,13483060⟩,⟨4723,13827929⟩,⟨5553,14316510⟩,⟨6383,14874956⟩,⟨7490,15590065⟩,⟨8050,15610202⟩,⟨8797,15749403⟩,⟨9544,15988627⟩,⟨10540,16426377⟩,⟨11287,16824064⟩,⟨12283,17426072⟩,⟨13279,18093056⟩,⟨14607,19060273⟩,⟨16007,20153687⟩,⟨16807,20805271⟩,⟨17874,21699026⟩,⟨18674,22384978⟩,⟨19741,23317820⟩,⟨20808,24268256⟩,⟨22232,25559664⟩,⟨24099,27285337⟩,⟨25166,28285235⟩,⟨26589,29631651⟩,⟨29079,32016998⟩,⟨30502,33394003⟩,⟨32400,35243465⟩,⟨33800,36615723⟩,⟨35667,38454822⟩,⟨37534,40302885⟩,⟨40025,42780387⟩,⟨41892,44644775⟩,⟨44382,47139743⟩,⟨46872,49642952⟩,⟨50193,52992263⟩,⟨52527,55352335⟩,⟨52916,55746119⟩,⟨56548,59488452⟩,⟨72889,76363614⟩,⟨94678,98867685⟩]
+theorem card_Shore7x19p1q7k1 : Timber.StreamCard 19 7 1 7 165000 81153 23534 976452 2377 29509609330835903660842 := by
+  have hp : Timber.pageMix 19 7 165000 81153 976452 2377 1560 12524296 qL10=true := by decide +kernel
   refine Timber.streamCard hp (by decide +kernel) (by decide +kernel) (by decide) ?_
   intro q hq ht
   change 3≤q at hq
   change q≤7 at ht
   interval_cases q <;> decide +kernel
 
-private theorem pass_Shore7x19p1q7k1_0 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29718589725916831911658 2780280 2790280 0 0 :=
-  shoreAgree (xs:=[⟨161029,2498,2790279,32532240507601394797,25609⟩]) (by decide +kernel)
+private theorem qL11 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29509609330835903660842 2780280 2790280 0 0 :=
+  shoreAgree (xs:=[⟨161037,2498,2790279,32536252302231974097,25609⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k1_1 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29718589725916831911658 2780280 2790280 1 1 :=
-  shoreAgree (xs:=[⟨160997,2496,2790279,32540777008409216714,25609⟩]) (by decide +kernel)
+private theorem qL12 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29509609330835903660842 2780280 2790280 1 1 :=
+  shoreAgree (xs:=[⟨161005,2496,2790279,32544791600717274428,25609⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k1_2 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29718589725916831911658 2780280 2790280 2 2 :=
-  shoreAgree (xs:=[⟨160965,2494,2790279,32549314684326809648,25609⟩]) (by decide +kernel)
+private theorem qL13 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29509609330835903660842 2780280 2790280 2 2 :=
+  shoreAgree (xs:=[⟨160973,2494,2790279,32553332074640153788,25609⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k1_3 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29718589725916831911658 2780280 2790280 3 3 :=
-  shoreAgree (xs:=[⟨160949,2493,2790279,32557852835930982300,25609⟩]) (by decide +kernel)
+private theorem qL14 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29509609330835903660842 2780280 2790280 3 3 :=
+  shoreAgree (xs:=[⟨160957,2493,2790279,32561873024577446484,25609⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k1_4 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29718589725916831911658 2780280 2790280 4 4 :=
-  shoreAgree (xs:=[⟨160917,2491,2790279,32566392162801186584,25609⟩]) (by decide +kernel)
+private theorem qL15 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29509609330835903660842 2780280 2790280 4 4 :=
+  shoreAgree (xs:=[⟨160925,2491,2790279,32570415150108630036,25609⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k1_5 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29718589725916831911658 2780280 2790280 5 5 :=
-  shoreAgree (xs:=[⟨160885,2489,2790279,32574931965268339684,25609⟩]) (by decide +kernel)
+private theorem qL16 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29509609330835903660842 2780280 2790280 5 5 :=
+  shoreAgree (xs:=[⟨160893,2489,2790279,32578957751564647236,25609⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k1_6 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29718589725916831911658 2780280 2790280 6 6 :=
-  shoreAgree (xs:=[⟨160854,2487,2790279,32583976154340677625,25609⟩]) (by decide +kernel)
+private theorem qL17 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29509609330835903660842 2780280 2790280 6 6 :=
+  shoreAgree (xs:=[⟨160862,2487,2790279,32588004767620176067,25609⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k1_7 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29718589725916831911658 2780280 2790280 7 7 :=
-  shoreAgree (xs:=[⟨160838,2486,2790279,32592518307771551740,25609⟩]) (by decide +kernel)
+private theorem qL18 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29509609330835903660842 2780280 2790280 7 7 :=
+  shoreAgree (xs:=[⟨160846,2486,2790279,32596549720695760772,25609⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p1q7k1_8 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29718589725916831911658 2790280 2840280 0 7 :=
-  shoreAgree (xs:=[⟨161713,2497,2840279,32954560396728803625,0⟩]) (by decide +kernel)
+private theorem qL19 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29509609330835903660842 2790280 2840280 0 7 :=
+  shoreAgree (xs:=[⟨161721,2497,2840279,32958611111826861707,0⟩]) (by decide +kernel)
 
-theorem edge_Shore7x19p1q7k1 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29718589725916831911658 2780280 2840280 0 7 :=
-  (CoverF.join (CoverF.stack (CoverF.stack (CoverF.stack pass_Shore7x19p1q7k1_0 pass_Shore7x19p1q7k1_1) (CoverF.stack pass_Shore7x19p1q7k1_2 pass_Shore7x19p1q7k1_3)) (CoverF.stack (CoverF.stack pass_Shore7x19p1q7k1_4 pass_Shore7x19p1q7k1_5) (CoverF.stack pass_Shore7x19p1q7k1_6 pass_Shore7x19p1q7k1_7))) pass_Shore7x19p1q7k1_8)
+theorem edge_Shore7x19p1q7k1 : CoverF 19 7 165000 81153 23534 81153 1 7 976452 2377 29509609330835903660842 2780280 2840280 0 7 :=
+  (CoverF.join (CoverF.stack (CoverF.stack (CoverF.stack qL11 qL12) (CoverF.stack qL13 qL14)) (CoverF.stack (CoverF.stack qL15 qL16) (CoverF.stack qL17 qL18))) qL19)
 end Aster71.Bevel
 end UnitShore7x19p1q7
 
@@ -101,82 +101,82 @@ set_option maxHeartbeats 42000000
 set_option maxRecDepth 32000
 namespace Aster71.Bevel
 open Swell
-private def ns_Shore7x19p2q6k0 : List Node := [⟨3287,20590086⟩,⟨4295,20923575⟩,⟨5303,21369503⟩,⟨6647,22061456⟩,⟨7655,22628668⟩,⟨8999,23431813⟩,⟨10343,24278001⟩,⟨12137,25463070⟩,⟨12605,25470927⟩,⟨13229,25535132⟩,⟨13853,25652930⟩,⟨14685,25881584⟩,⟨15309,26099485⟩,⟨16141,26443129⟩,⟨16973,26839281⟩,⟨18083,27436985⟩,⟨18707,27802937⟩,⟨19539,28319973⟩,⟨20371,28866508⟩,⟨21481,29635614⟩,⟨22312,30237555⟩,⟨23422,31071930⟩,⟨24532,31936646⟩,⟨26012,33130011⟩,⟨27467,34341536⟩,⟨29409,36007829⟩,⟨31350,37719850⟩,⟨32460,38716576⟩,⟨33940,40062844⟩,⟨35881,41854593⟩,⟨38470,44283383⟩,⟨41059,46748809⟩,⟨42538,48171055⟩,⟨44512,50082834⟩,⟨47154,52662599⟩,⟨50678,56134996⟩,⟨51001,56463297⟩,⟨52943,58493459⟩,⟨58768,64585900⟩,⟨66535,72714752⟩,⟨75596,82203061⟩,⟨87679,94861540⟩]
-theorem card_Shore7x19p2q6k0 : StreamCard 19 7 2 6 165000 75154 17440 783489 2383 24018793346642331291938 := by
-  have hp : pageMix 19 7 165000 75154 783489 2383 2531 20485871 ns_Shore7x19p2q6k0=true := by decide +kernel
+private def qL20 : List Node := [⟨3287,20409695⟩,⟨4295,20737738⟩,⟨5303,21176344⟩,⟨6647,21856853⟩,⟨7655,22414618⟩,⟨8999,23204300⟩,⟨10343,24107228⟩,⟨12137,25264333⟩,⟨12605,25265025⟩,⟨13229,25319625⟩,⟨13853,25427766⟩,⟨14685,25643479⟩,⟨15309,25851633⟩,⟨16141,26182236⟩,⟨16973,26565305⟩,⟨18083,27145502⟩,⟨18707,27501591⟩,⟨19539,28005457⟩,⟨20371,28538804⟩,⟨21481,29290291⟩,⟨22312,29879027⟩,⟨23422,30695748⟩,⟨24532,31542795⟩,⟨26012,32712584⟩,⟨27467,33900915⟩,⟨29409,35536231⟩,⟨31350,37217276⟩,⟨32460,38196282⟩,⟨33940,39518918⟩,⟨35881,41279666⟩,⟨38470,43667094⟩,⟨41059,46091150⟩,⟨42538,47489759⟩,⟨44512,49369986⟩,⟨47154,51907518⟩,⟨50678,55323576⟩,⟨51001,55638247⟩,⟨52943,57601281⟩,⟨58768,63600796⟩,⟨66535,71605662⟩,⟨75596,80949249⟩,⟨87679,93414653⟩]
+theorem card_Shore7x19p2q6k0 : StreamCard 19 7 2 6 165000 75154 17440 783489 2383 23849889776447024050032 := by
+  have hp : pageMix 19 7 165000 75154 783489 2383 2531 20307177 qL20=true := by decide +kernel
   refine streamCard hp (by decide +kernel) (by decide +kernel) (by decide) ?_
   intro q hq ht
   change 3≤q at hq
   change q≤6 at ht
   interval_cases q <;> decide +kernel
 
-private theorem pass_Shore7x19p2q6k0_0 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 24018793346642331291938 2490349 2580280 0 0 :=
-  shoreAgree (xs:=[⟨157069,2429,2580279,26051113274191033451,29571⟩]) (by decide +kernel)
+private theorem qL21 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 23849889776447024050032 2490349 2580280 0 0 :=
+  shoreAgree (xs:=[⟨157077,2429,2580279,26054360983631046169,29571⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k0_1 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 24018793346642331291938 2490349 2580280 1 1 :=
-  shoreAgree (xs:=[⟨157010,2425,2580279,26059953878563003729,29571⟩]) (by decide +kernel)
+private theorem qL22 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 23849889776447024050032 2490349 2580280 1 1 :=
+  shoreAgree (xs:=[⟨157018,2425,2580279,26063232034971208360,29571⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k0_2 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 24018793346642331291938 2490349 2580280 2 2 :=
-  shoreAgree (xs:=[⟨156966,2422,2580279,26068983607178444407,29571⟩]) (by decide +kernel)
+private theorem qL23 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 23849889776447024050032 2490349 2580280 2 2 :=
+  shoreAgree (xs:=[⟨156974,2422,2580279,26072266096341818802,29571⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k0_3 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 24018793346642331291938 2490349 2580280 3 3 :=
-  shoreAgree (xs:=[⟨156922,2419,2580279,26078042340027653970,29571⟩]) (by decide +kernel)
+private theorem qL24 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 23849889776447024050032 2490349 2580280 3 3 :=
+  shoreAgree (xs:=[⟨156929,2419,2580279,26080895231221508331,29571⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k0_4 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 24018793346642331291938 2490349 2580280 4 4 :=
-  shoreAgree (xs:=[⟨156877,2416,2580279,26086742768534083173,29571⟩]) (by decide +kernel)
+private theorem qL25 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 23849889776447024050032 2490349 2580280 4 4 :=
+  shoreAgree (xs:=[⟨156885,2416,2580279,26090007462449019763,29571⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k0_5 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 24018793346642331291938 2490349 2580280 5 5 :=
-  shoreAgree (xs:=[⟨156833,2413,2580279,26095849874595501541,29571⟩]) (by decide +kernel)
+private theorem qL26 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 23849889776447024050032 2490349 2580280 5 5 :=
+  shoreAgree (xs:=[⟨156841,2413,2580279,26099118828174719517,29571⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k0_6 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 24018793346642331291938 2490349 2580280 6 6 :=
+private theorem qL27 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 23849889776447024050032 2490349 2580280 6 6 :=
   shoreAgree (xs:=[⟨156864,2410,2580279,26135649775929601261,29571⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k0_7 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 24018793346642331291938 2490349 2580280 7 7 :=
+private theorem qL28 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 23849889776447024050032 2490349 2580280 7 7 :=
   shoreAgree (xs:=[⟨156978,2408,2580279,26203852110338280518,29571⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k0_8 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 24018793346642331291938 2580280 2780280 0 7 :=
-  shoreAgree (xs:=[⟨158015,2424,2655279,26546474901618860957,0⟩,⟨158856,2383,2764654,27155581843201251299,0⟩,⟨159065,2383,2780279,27243545952132025720,0⟩]) (by decide +kernel)
+private theorem qL29 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 23849889776447024050032 2580280 2780280 0 7 :=
+  shoreAgree (xs:=[⟨157483,2422,2617779,26338767129828732861,0⟩,⟨158023,2424,2655279,26549803944622022748,0⟩,⟨158133,2383,2709967,26852311173278096837,0⟩,⟨158864,2383,2764654,27158946443951892890,0⟩,⟨159073,2383,2780279,27246915639832924807,0⟩]) (by decide +kernel)
 
-theorem edge_Shore7x19p2q6k0 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 24018793346642331291938 2490349 2780280 0 7 :=
-  (CoverF.join (CoverF.stack (CoverF.stack (CoverF.stack pass_Shore7x19p2q6k0_0 pass_Shore7x19p2q6k0_1) (CoverF.stack pass_Shore7x19p2q6k0_2 pass_Shore7x19p2q6k0_3)) (CoverF.stack (CoverF.stack pass_Shore7x19p2q6k0_4 pass_Shore7x19p2q6k0_5) (CoverF.stack pass_Shore7x19p2q6k0_6 pass_Shore7x19p2q6k0_7))) pass_Shore7x19p2q6k0_8)
-private def ns_Shore7x19p2q6k1 : List Node := [⟨3385,21209802⟩,⟨3830,21337450⟩,⟨4424,21553499⟩,⟨5462,22012734⟩,⟨6848,22726421⟩,⟨7886,23310619⟩,⟨9271,24138398⟩,⟨10656,25010538⟩,⟨12503,26230778⟩,⟨13012,26240362⟩,⟨13691,26314560⟩,⟨14369,26449294⟩,⟨15275,26709951⟩,⟨15953,26956796⟩,⟨16859,27345629⟩,⟨17764,27791935⟩,⟨18971,28462865⟩,⟨19649,28872278⟩,⟨20555,29450914⟩,⟨21460,30060731⟩,⟨22667,30916894⟩,⟨23572,31586818⟩,⟨24779,32512566⟩,⟨25986,33470437⟩,⟨27596,34790758⟩,⟨29180,36130058⟩,⟨31292,37967304⟩,⟨33404,39853063⟩,⟨34610,40948178⟩,⟨36220,42428031⟩,⟨38332,44396276⟩,⟨41148,47060564⟩,⟨43964,49762386⟩,⟨45573,51320292⟩,⟨47720,53412903⟩,⟨49772,55425917⟩,⟨50594,56272793⟩,⟨54428,60279025⟩,⟨61820,68009004⟩,⟨71678,78326047⟩,⟨81535,88648199⟩,⟨94678,102417499⟩]
-theorem card_Shore7x19p2q6k1 : StreamCard 19 7 2 6 165000 81153 20404 781672 2354 30661808974880648052768 := by
-  have hp : pageMix 19 7 165000 81153 781672 2354 2607 21102672 ns_Shore7x19p2q6k1=true := by decide +kernel
+theorem edge_Shore7x19p2q6k0 : CoverF 19 7 165000 75154 17440 75154 2 7 783489 2383 23849889776447024050032 2490349 2780280 0 7 :=
+  (CoverF.join (CoverF.stack (CoverF.stack (CoverF.stack qL21 qL22) (CoverF.stack qL23 qL24)) (CoverF.stack (CoverF.stack qL25 qL26) (CoverF.stack qL27 qL28))) qL29)
+private def qL30 : List Node := [⟨3385,21023984⟩,⟨3830,21149551⟩,⟨4424,21362068⟩,⟨5462,21813763⟩,⟨6848,22515648⟩,⟨7886,23090117⟩,⟨9271,23904021⟩,⟨10656,24834598⟩,⟨12503,26026048⟩,⟨13012,26027839⟩,⟨13691,26091581⟩,⟨14369,26215816⟩,⟨15275,26462370⟩,⟨15953,26698616⟩,⟨16859,27073236⟩,⟨17764,27505299⟩,⟨18971,28157177⟩,⟨19649,28555866⟩,⟨20555,29120151⟩,⟨21460,29715613⟩,⟨22667,30552606⟩,⟨23572,31208141⟩,⟨24779,32114684⟩,⟨25986,33053334⟩,⟨27596,34347998⟩,⟨29180,35662040⟩,⟨31292,37465589⟩,⟨33404,39317635⟩,⟨34610,40393494⟩,⟨36220,41847634⟩,⟨38332,43782142⟩,⟨41148,46401436⟩,⟨43964,49058255⟩,⟨45573,50590444⟩,⟨47720,52648736⟩,⟨49772,54628946⟩,⟨50594,55425385⟩,⟨54428,59359612⟩,⟨61820,66971689⟩,⟨71678,77131370⟩,⟨81535,87296082⟩,⟨94678,100855364⟩]
+theorem card_Shore7x19p2q6k1 : StreamCard 19 7 2 6 165000 81153 20404 781672 2354 30446171503335073574197 := by
+  have hp : pageMix 19 7 165000 81153 781672 2354 2607 20918597 qL30=true := by decide +kernel
   refine streamCard hp (by decide +kernel) (by decide +kernel) (by decide) ?_
   intro q hq ht
   change 3≤q at hq
   change q≤6 at ht
   interval_cases q <;> decide +kernel
 
-private theorem pass_Shore7x19p2q6k1_0 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30661808974880648052768 2780280 2790280 0 0 :=
-  shoreAgree (xs:=[⟨160647,2474,2790279,32309330706013690728,26175⟩]) (by decide +kernel)
+private theorem qL31 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30446171503335073574197 2780280 2790280 0 0 :=
+  shoreAgree (xs:=[⟨160655,2474,2790279,32313297295289364247,26175⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k1_1 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30661808974880648052768 2780280 2790280 1 1 :=
-  shoreAgree (xs:=[⟨160615,2472,2790279,32318314239134054052,26175⟩]) (by decide +kernel)
+private theorem qL32 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30446171503335073574197 2780280 2790280 1 1 :=
+  shoreAgree (xs:=[⟨160623,2472,2790279,32322310570027846432,26175⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k1_2 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30661808974880648052768 2780280 2790280 2 2 :=
-  shoreAgree (xs:=[⟨160583,2470,2790279,32327325746176430952,26175⟩]) (by decide +kernel)
+private theorem qL33 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30446171503335073574197 2780280 2790280 2 2 :=
+  shoreAgree (xs:=[⟨160591,2470,2790279,32331325064753748982,26175⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k1_3 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30661808974880648052768 2780280 2790280 3 3 :=
-  shoreAgree (xs:=[⟨160551,2468,2790279,32336337726021824208,26175⟩]) (by decide +kernel)
+private theorem qL34 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30446171503335073574197 2780280 2790280 3 3 :=
+  shoreAgree (xs:=[⟨160559,2468,2790279,32340340032625154680,26175⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k1_4 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30661808974880648052768 2780280 2790280 4 4 :=
-  shoreAgree (xs:=[⟨160519,2466,2790279,32345350925670053256,26175⟩]) (by decide +kernel)
+private theorem qL35 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30446171503335073574197 2780280 2790280 4 4 :=
+  shoreAgree (xs:=[⟨160527,2466,2790279,32349356220641909134,26175⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k1_5 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30661808974880648052768 2780280 2790280 5 5 :=
-  shoreAgree (xs:=[⟨160488,2464,2790279,32354865621364775221,26175⟩]) (by decide +kernel)
+private theorem qL36 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30446171503335073574197 2780280 2790280 5 5 :=
+  shoreAgree (xs:=[⟨160496,2464,2790279,32358873932745497109,26175⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k1_6 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30661808974880648052768 2780280 2790280 6 6 :=
-  shoreAgree (xs:=[⟨160456,2462,2790279,32363880513677732069,26175⟩]) (by decide +kernel)
+private theorem qL37 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30446171503335073574197 2780280 2790280 6 6 :=
+  shoreAgree (xs:=[⟨160464,2462,2790279,32367891814112083813,26175⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k1_7 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30661808974880648052768 2780280 2790280 7 7 :=
-  shoreAgree (xs:=[⟨160440,2461,2790279,32372930460888650814,26175⟩]) (by decide +kernel)
+private theorem qL38 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30446171503335073574197 2780280 2790280 7 7 :=
+  shoreAgree (xs:=[⟨160448,2461,2790279,32376910915903743573,26175⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x19p2q6k1_8 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30661808974880648052768 2790280 2840280 0 7 :=
-  shoreAgree (xs:=[⟨161308,2472,2840279,32730733302109594628,0⟩]) (by decide +kernel)
+private theorem qL39 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30446171503335073574197 2790280 2840280 0 7 :=
+  shoreAgree (xs:=[⟨161316,2472,2840279,32734766722897799860,0⟩]) (by decide +kernel)
 
-theorem edge_Shore7x19p2q6k1 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30661808974880648052768 2780280 2840280 0 7 :=
-  (CoverF.join (CoverF.stack (CoverF.stack (CoverF.stack pass_Shore7x19p2q6k1_0 pass_Shore7x19p2q6k1_1) (CoverF.stack pass_Shore7x19p2q6k1_2 pass_Shore7x19p2q6k1_3)) (CoverF.stack (CoverF.stack pass_Shore7x19p2q6k1_4 pass_Shore7x19p2q6k1_5) (CoverF.stack pass_Shore7x19p2q6k1_6 pass_Shore7x19p2q6k1_7))) pass_Shore7x19p2q6k1_8)
+theorem edge_Shore7x19p2q6k1 : CoverF 19 7 165000 81153 20404 81153 2 7 781672 2354 30446171503335073574197 2780280 2840280 0 7 :=
+  (CoverF.join (CoverF.stack (CoverF.stack (CoverF.stack qL31 qL32) (CoverF.stack qL33 qL34)) (CoverF.stack (CoverF.stack qL35 qL36) (CoverF.stack qL37 qL38))) qL39)
 end Aster71.Bevel
 end UnitShore7x19p2q6
 
@@ -224,12 +224,12 @@ def budget (b u : ℕ) := if b=9 then 212000000000000000 else 198000000000000000
 def fuel (b u : ℕ) := budget b u/1000000 - (Tests.fee b u b u+719999999)/720000000 - 4
 
 def cutTest (c m n t x y z r : ℕ) :=
-  decide (1049*(m+n*x)*(y*z)+t*(x*r)<c*(x*r)*(y*z))
+  decide (1032*(m+n*x)*(y*z)+t*(x*r)<c*(x*r)*(y*z))
 
 theorem cut_sound (hi : 0 < i) (hj : 0<j) (hk : 0<k) (hr : 0<r)
-    (h : cutTest c m n t i j k r=true) : Cut c m n t i j k ((r:ℚ)/1049) := by
+    (h : cutTest c m n t i j k r=true) : Cut c m n t i j k ((r:ℚ)/1032) := by
   simp only [cutTest,decide_eq_true_eq] at h
-  have he : 1049*((m:ℚ)+n*i)*(j*k)+(t:ℚ)*(i*r)<(c:ℚ)*(i*r)*(j*k) := by exact_mod_cast h
+  have he : 1032*((m:ℚ)+n*i)*(j*k)+(t:ℚ)*(i*r)<(c:ℚ)*(i*r)*(j*k) := by exact_mod_cast h
   have h₁ : (0:ℚ) < i := by exact_mod_cast hi
   have h₂ : (0:ℚ)<j := by exact_mod_cast hj
   have h₃ : (0:ℚ)<k := by exact_mod_cast hk
@@ -240,12 +240,12 @@ theorem cut_sound (hi : 0 < i) (hj : 0<j) (hk : 0<k) (hr : 0<r)
 
 structure Offer (b u a w l e : ℕ) (k y : ℚ) : Prop where
   step : 0≤k
-  above : 1049*k<y
-  cap : y≤1049*l
+  above : 1032*k<y
+  cap : y≤1032*l
   gain : Cut (fuel b u) (timberBoth b u a w l) (timberDrift b u l)
-    (1049*timberBoth b u a w l*47253) (k+1) (y-1049*k) y (y/1049)
+    (1032*timberBoth b u a w l*47244) (k+1) (y-1032*k) y (y/1032)
   bend : Cut (fuel b u) (timberBoth b u a w l) (timberDrift b u l)
-    (1049*timberBoth b u a w l*hazard u) (k+1) (y-1049*k) e (y/1049)
+    (1032*timberBoth b u a w l*hazard u) (k+1) (y-1032*k) e (y/1032)
 
 theorem Offer.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
     (h₀ : Offer b u a w l e x y) (h₁ : Offer b u a w l e x' y') :
@@ -259,9 +259,9 @@ theorem Offer.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
   have ht : 0<x+1 := by linarith only [hx]
   have ht' : 0<x'+1 := by linarith only [hx']
   have hz : (0:ℚ)<e := by exact_mod_cast he
-  have hY : blend θ (y/1049) (y'/1049)=blend θ y y'/1049 := by unfold blend;ring
+  have hY : blend θ (y/1032) (y'/1032)=blend θ y y'/1032 := by unfold blend;ring
   have hS : blend θ (x+1) (x'+1)=blend θ x x'+1 := by unfold blend;ring
-  have hD : blend θ (y-1049*x) (y'-1049*x') = blend θ y y'-1049*blend θ x x' := by unfold blend;ring
+  have hD : blend θ (y-1032*x) (y'-1032*x') = blend θ y y'-1032*blend θ x x' := by unfold blend;ring
   constructor
   · exact (blend.self θ 0).symm.le.trans (blend.mono h h' hx hx')
   · have hd := blend.pos h h' (sub_pos.mpr hy) (sub_pos.mpr hy')
@@ -294,9 +294,9 @@ variable {μ τ κ y : ℚ}
 def nodeTest (b u a w l e k y : ℕ) :=
   let m := timberBoth b u a w l
   let n := timberDrift b u l
-  decide (1049*k<y ∧ y≤1049*l) &&
-    cutTest (fuel b u) m n (1049*m*47253) (k+1) (y-1049*k) y y &&
-    cutTest (fuel b u) m n (1049*m*hazard u) (k+1) (y-1049*k) e y
+  decide (1032*k<y ∧ y≤1032*l) &&
+    cutTest (fuel b u) m n (1032*m*47244) (k+1) (y-1032*k) y y &&
+    cutTest (fuel b u) m n (1032*m*hazard u) (k+1) (y-1032*k) e y
 
 theorem node_sound (he : 0<e) (h : nodeTest b u a w l e k j=true) :
     Offer b u a w l e k j := by
@@ -312,13 +312,13 @@ def Slash (c m n k : ℕ) (μ τ : ℚ) :=
   (m:ℚ)/((k+1:ℚ)*τ)+n/τ+m/(μ*τ*(τ-k))<c
 
 theorem slash (hp : 0<y) (he : 0<e)
-    (hc : Cut c m n (1049*m*47253) (k+1:ℚ) (y-1049*k) y (y/1049))
-    (hd : Cut c m n (1049*m*t) (k+1:ℚ) (y-1049*k) e (y/1049)) :
-    Slash c m n k (1049/max 47253 ((t:ℚ)*y/e)) (y/1049) := by
+    (hc : Cut c m n (1032*m*47244) (k+1:ℚ) (y-1032*k) y (y/1032))
+    (hd : Cut c m n (1032*m*t) (k+1:ℚ) (y-1032*k) e (y/1032)) :
+    Slash c m n k (1032/max 47244 ((t:ℚ)*y/e)) (y/1032) := by
   unfold Cut at hc hd
   unfold Slash
   have he' : (0:ℚ)<e := by exact_mod_cast he
-  have hR : y/1049-k=(y-1049*k)/1049 := by ring
+  have hR : y/1032-k=(y-1032*k)/1032 := by ring
   rw [hR,max_def]
   split
   · rename_i h
@@ -328,27 +328,27 @@ theorem slash (hp : 0<y) (he : 0<e)
       rw [h',zero_mul,zero_div] at hq
       exact hq.false
     refine lt_of_eq_of_lt (congrArg₂ (·+·) rfl ?_) hd
-    by_cases hz : y-1049*k=0
+    by_cases hz : y-1032*k=0
     · simp [hz]
     · push_cast
       field_simp
   · refine lt_of_eq_of_lt (congrArg₂ (·+·) rfl ?_) hc
-    by_cases hz : y-1049*k=0
+    by_cases hz : y-1032*k=0
     · simp [hz]
     · push_cast
       field_simp
 
 theorem Offer.slope (he : 0<e) (h : Offer b u a w l e k y) :
-    ∃ κ μ τ : ℚ,47253≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1049=κ*μ ∧
+    ∃ κ μ τ : ℚ,47244≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1032=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       Slash (fuel b u) (timberBoth b u a w l) (timberDrift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47253 ((hazard u:ℚ)*y/e)
-  have hk : 47253≤κ := le_max_left ..
+  let κ : ℚ := max 47244 ((hazard u:ℚ)*y/e)
+  have hk : 47244≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,1049/κ,y/1049,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+  refine ⟨κ,1032/κ,y/1032,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slash hy he h.gain h.bend⟩
   · field_simp
   · field_simp
@@ -466,9 +466,9 @@ open scoped Classical
 variable {a b c d e f g h i j k l m n p q r s t u v w : ℕ}
 variable {θ x y z x' y' z' R R' : ℚ}
 
--- In the second regime, split y / (2*k*(y-1049*k)) into two convex terms.
+-- In the second regime, split y / (2*k*(y-1032*k)) into two convex terms.
 def Turn (c m n t : ℕ) (x y z r : ℚ) :=
-  (m:ℚ)/((x+1)*r)+n/r+(t/(2*x*z)+(1049/2:ℚ)*t/(y*z))<c
+  (m:ℚ)/((x+1)*r)+n/r+(t/(2*x*z)+(1032/2:ℚ)*t/(y*z))<c
 
 theorem Turn.interpolate (h : 0≤θ) (h' : θ≤1)
     (hx : 0<x) (hx' : 0<x') (hy : 0<y) (hy' : 0<y') (hz : 0<z) (hz' : 0<z')
@@ -483,38 +483,38 @@ theorem Turn.interpolate (h : 0≤θ) (h' : θ≤1)
   rw [blend.self,mul_one,mul_one,mul_one] at hn
   have ht := fraction h h' (show 0<2*x by positivity) (show 0<2*x' by positivity)
     hz hz' (Nat.cast_nonneg t)
-  have hu := fraction h h' hy hy' hz hz' (show (0:ℚ)≤(1049/2:ℚ)*t by positivity)
+  have hu := fraction h h' hy hy' hz hz' (show (0:ℚ)≤(1032/2:ℚ)*t by positivity)
   have hs := add_le_add (add_le_add hm hn) (add_le_add ht hu)
   rw [hP,hT,blend.add,blend.add,blend.add] at hs
   exact hs.trans_lt (blend.lt h h' h₀ h₁)
 
-theorem turn_sound (hi : 0 < i) (he : 0<e) (hj : 1049*i<j)
-    (h : cutTest c m n (t*j) (i+1) (j-1049*i) (2*i*e) j=true) :
-    Turn c m n t i (j-1049*i) e (j/1049) := by
+theorem turn_sound (hi : 0 < i) (he : 0<e) (hj : 1032*i<j)
+    (h : cutTest c m n (t*j) (i+1) (j-1032*i) (2*i*e) j=true) :
+    Turn c m n t i (j-1032*i) e (j/1032) := by
   have hs := cut_sound (Nat.succ_pos i) (Nat.sub_pos_of_lt hj)
     (Nat.mul_pos (Nat.mul_pos (by decide : 0<2) hi) he) ((Nat.zero_le _).trans_lt hj) h
   have ha : (0:ℚ) < i := by exact_mod_cast hi
   have hb : (0:ℚ)<e := by exact_mod_cast he
-  have hc : (1049:ℚ)*i<j := by exact_mod_cast hj
+  have hc : (1032:ℚ)*i<j := by exact_mod_cast hj
   have hd := sub_pos.mpr hc
   unfold Cut at hs
   rw [Nat.cast_sub hj.le] at hs
   push_cast at hs
   unfold Turn
   refine lt_of_eq_of_lt (congrArg₂ (·+·) rfl ?_) hs
-  generalize hD : (j:ℚ)-1049*i=D at hd ⊢
+  generalize hD : (j:ℚ)-1032*i=D at hd ⊢
   field_simp
   rw [←hD]
   ring
 
 structure OfferF (b u a w l e : ℕ) (k y : ℚ) : Prop where
   step : 0<k
-  above : 1049*k<y
-  cap : y≤1049*l
+  above : 1032*k<y
+  cap : y≤1032*l
   gain : Cut (fuel b u) (timberBoth b u a w l) (timberDrift b u l)
-    (1049*timberBoth b u a w l*47253) (k+1) (y-1049*k) (2098*k) (y/1049)
+    (1032*timberBoth b u a w l*47244) (k+1) (y-1032*k) (2064*k) (y/1032)
   bend : Turn (fuel b u) (timberBoth b u a w l) (timberDrift b u l)
-    (timberBoth b u a w l*hazard u) k (y-1049*k) e (y/1049)
+    (timberBoth b u a w l*hazard u) k (y-1032*k) e (y/1032)
 
 theorem OfferF.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
     (h₀ : OfferF b u a w l e x y) (h₁ : OfferF b u a w l e x' y') :
@@ -528,18 +528,18 @@ theorem OfferF.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
   have ht : 0<x+1 := by linarith only [hx]
   have ht' : 0<x'+1 := by linarith only [hx']
   have hz : (0:ℚ)<e := by exact_mod_cast he
-  have hY : blend θ (y/1049) (y'/1049)=blend θ y y'/1049 := by unfold blend;ring
+  have hY : blend θ (y/1032) (y'/1032)=blend θ y y'/1032 := by unfold blend;ring
   have hS : blend θ (x+1) (x'+1)=blend θ x x'+1 := by unfold blend;ring
-  have hD : blend θ (y-1049*x) (y'-1049*x') = blend θ y y'-1049*blend θ x x' := by unfold blend;ring
+  have hD : blend θ (y-1032*x) (y'-1032*x') = blend θ y y'-1032*blend θ x x' := by unfold blend;ring
   constructor
   · exact blend.pos h h' hx hx'
   · have hd := blend.pos h h' (sub_pos.mpr hy) (sub_pos.mpr hy')
     rw [hD] at hd
     exact sub_pos.mp hd
   · exact (blend.mono h h' h₀.cap h₁.cap).trans_eq (blend.self ..)
-  · have hZ : blend θ (2098*x) (2098*x')=2098*blend θ x x' := by unfold blend;ring
+  · have hZ : blend θ (2064*x) (2064*x')=2064*blend θ x x' := by unfold blend;ring
     have hr := Cut.interpolate h h' ht ht' (sub_pos.mpr hy) (sub_pos.mpr hy')
-      (show 0<2098*x by positivity) (show 0<2098*x' by positivity) (by positivity) (by positivity) h₀.gain h₁.gain
+      (show 0<2064*x by positivity) (show 0<2064*x' by positivity) (by positivity) (by positivity) h₀.gain h₁.gain
     rwa [hZ,hY,hS,hD] at hr
   · have hr := Turn.interpolate h h' hx hx' (sub_pos.mpr hy) (sub_pos.mpr hy') hz hz (by positivity) (by positivity) h₀.bend h₁.bend
     rwa [hY,hD,blend.self] at hr
@@ -548,16 +548,16 @@ theorem OfferF.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
 def nodeTestF (b u a w l e k y : ℕ) :=
   let m := timberBoth b u a w l
   let n := timberDrift b u l
-  decide (0<k ∧ 1049*k<y ∧ y≤1049*l) &&
-    cutTest (fuel b u) m n (1049*m*47253) (k+1) (y-1049*k) (2098*k) y &&
-    cutTest (fuel b u) m n (m*hazard u*y) (k+1) (y-1049*k) (2*k*e) y
+  decide (0<k ∧ 1032*k<y ∧ y≤1032*l) &&
+    cutTest (fuel b u) m n (1032*m*47244) (k+1) (y-1032*k) (2064*k) y &&
+    cutTest (fuel b u) m n (m*hazard u*y) (k+1) (y-1032*k) (2*k*e) y
 
 theorem node_soundF (he : 0<e) (h : nodeTestF b u a w l e k j=true) :
     OfferF b u a w l e k j := by
   simp only [nodeTestF,Bool.and_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨⟨hk,ha,hb⟩,h₀⟩,h₁⟩ := h
   have hx := cut_sound (Nat.succ_pos k) (Nat.sub_pos_of_lt ha)
-    (Nat.mul_pos (by decide : 0<2098) hk) ((Nat.zero_le _).trans_lt ha) h₀
+    (Nat.mul_pos (by decide : 0<2064) hk) ((Nat.zero_le _).trans_lt ha) h₀
   rw [Nat.cast_succ,Nat.cast_sub ha.le] at hx
   push_cast at hx
   exact ⟨by exact_mod_cast hk,by exact_mod_cast ha,by exact_mod_cast hb,hx,turn_sound hk he ha h₁⟩
@@ -565,17 +565,17 @@ theorem node_soundF (he : 0<e) (h : nodeTestF b u a w l e k j=true) :
 def SlashF (c m n k : ℕ) (μ τ : ℚ) :=
   (m:ℚ)/((k+1:ℚ)*τ)+n/τ+m/(μ*(2*k)*(τ-k))<c
 
-theorem slashF (hk : (0:ℚ)<k) (hp : 1049*k<y) (he : 0<e)
-    (hc : Cut c m n (1049*m*47253) (k+1:ℚ) (y-1049*k) (2098*k) (y/1049))
-    (hd : Turn c m n (m*t) (k:ℚ) (y-1049*k) e (y/1049)) :
-    SlashF c m n k (1049/max 47253 ((t:ℚ)*y/e)) (y/1049) := by
+theorem slashF (hk : (0:ℚ)<k) (hp : 1032*k<y) (he : 0<e)
+    (hc : Cut c m n (1032*m*47244) (k+1:ℚ) (y-1032*k) (2064*k) (y/1032))
+    (hd : Turn c m n (m*t) (k:ℚ) (y-1032*k) e (y/1032)) :
+    SlashF c m n k (1032/max 47244 ((t:ℚ)*y/e)) (y/1032) := by
   unfold Cut at hc
   unfold Turn at hd
   unfold SlashF
   have hh : 0<y := by linarith
   have hf := sub_pos.mpr hp
   have he' : (0:ℚ)<e := by exact_mod_cast he
-  have hR : y/1049-k=(y-1049*k)/1049 := by ring
+  have hR : y/1032-k=(y-1032*k)/1032 := by ring
   rw [hR,max_def]
   split
   · rename_i h
@@ -594,16 +594,16 @@ theorem slashF (hk : (0:ℚ)<k) (hp : 1049*k<y) (he : 0<e)
     <;> ring
 
 theorem OfferF.slope (he : 0<e) (h : OfferF b u a w l e k y) :
-    ∃ κ μ τ : ℚ,47253≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1049=κ*μ ∧
+    ∃ κ μ τ : ℚ,47244≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1032=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       SlashF (fuel b u) (timberBoth b u a w l) (timberDrift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47253 ((hazard u:ℚ)*y/e)
-  have hk : 47253≤κ := le_max_left ..
+  let κ : ℚ := max 47244 ((hazard u:ℚ)*y/e)
+  have hk : 47244≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,1049/κ,y/1049,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+  refine ⟨κ,1032/κ,y/1032,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slashF h.step h.above he h.gain h.bend⟩
   · field_simp
   · field_simp
@@ -1078,8 +1078,8 @@ theorem rejectB (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
     (page : Basics b u₁ a w l e)
     (hs : Mixed b u₁ a w l e (Banner.width H) n r)
-    (hd : d≤1049) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤1032) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47244*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   rcases hs with hs | hs
@@ -1093,7 +1093,7 @@ theorem rejectB (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47244:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
   · obtain ⟨k,y,hu,hy,ho⟩ := hs
@@ -1107,7 +1107,7 @@ theorem rejectB (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47244:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
 
@@ -1158,10 +1158,12 @@ variable {f z₀ i' : ℕ}
 
 open Bevel.Tilt Bevel.Tilt.Four
 def CedarLane (b u r f q i j : ℕ) :=
-  ∀ h L g, h≤1049 → (131071+h)*b≤L → i≤L → L<j → g≤u →
-  (∃ a w z₀ p l d c v t, ∃ x : Bevel.Window,
+  ∀ h L g, h≤1032 → (131071+h)*b≤L → i≤L → L<j → g≤u → ∀ allHit : Bool,
+  (∃ a w z₀ p l d c v t, ∃ (x : Bevel.Window) (fund : Bevel.Stipend),
     r=2 ∧ u≤7 ∧ 6≤q ∧ q≤v ∧ Cedar.Page b u f v a w z₀ p l d c ∧
-    x.quad Hemlock.empty b u t a w z₀ p (2*z₀) f l d c=true ∧
+    (2500000≤l → allHit=true) ∧
+    (fund=Hemlock.empty ∨ allHit=false ∧ fund=Hemlock.agreementPay) ∧
+    x.quad fund b u t a w z₀ p (2*z₀) f l d c=true ∧
     x.lower≤L ∧ L≤x.upper ∧ g≤t ∧ (t=g ∨ t=u ∧ x.trim=0)) ∨
   (  (∃ a w z₀ l d c, ((PoleShape r f q ∧ Wind b u r q a w z₀ l d c) ∨
      (b≤20 ∧ 6≤u ∧ u≤7 ∧ 90000000000≤Timber.Fir.fuel b u) ∧ r≤1 ∧ Timber.Fir.StreamCard b u r q a w z₀ l d c) ∧
@@ -1179,24 +1181,43 @@ def CedarPlan (b u : ℕ) :=
 theorem CedarLane.wind (hc : Wind b u r q a w z₀ l d c)
     (hx : Bevel.CoverF b u a w z₀ w r u l d c i j 0 u)
     (hh' : PoleShape r f q) : CedarLane b u r f q i j := by
-  intro h L g hh hd hl hr hg
+  intro h L g hh hd hl hr hg allHit
   exact .inr (.inl ⟨a,w,z₀,l,d,c,.inl ⟨hh',hc⟩,hx h L g hh hd hl hr (Nat.zero_le _) hg⟩)
 
 theorem CedarLane.line (hc : Timber.Fir.StreamCard b u r v a w z₀ l d c)
     (hx : Bevel.CoverF b u a w z₀ w r u l d c i j 0 u) (hq : q≤v)
     (ht : b≤20 ∧ 6≤u ∧ u≤7 ∧ 90000000000≤Timber.Fir.fuel b u) (hr' : r≤1) :
     CedarLane b u r f q i j := by
-  intro h L g hh hd hl hr hg
+  intro h L g hh hd hl hr hg allHit
   have hk : Timber.Fir.StreamCard b u r q a w z₀ l d c := ⟨hc.toBasics,fun q' hh' ht' =>
     hc.supply q' hh' (ht'.trans (min_le_min le_rfl hq))⟩
   exact .inr (.inl ⟨a,w,z₀,l,d,c,.inr ⟨ht,hr',hk⟩,hx h L g hh hd hl hr (Nat.zero_le _) hg⟩)
 
 theorem CedarLane.card (hc : Cedar.Page b u f v a w z₀ p l d c)
-    (hx : Hemlock.Block b u a w z₀ p f l d c i j) (h : r=2 ∧ u≤7 ∧ 6≤q ∧ q≤v) :
+    (hx : Hemlock.Block Hemlock.empty b u a w z₀ p f l d c i j) (hlow : l<2500000) (h : r=2 ∧ u≤7 ∧ 6≤q ∧ q≤v) :
     CedarLane b u r f q i j := by
-  intro h₀ L g hh hd hl hr hg
+  intro h₀ L g hh hd hl hr hg allHit
   obtain ⟨t,x,hm⟩ := hx L g hl hr hg
-  exact .inl ⟨a,w,z₀,p,l,d,c,v,t,x,h.1,h.2.1,h.2.2.1,h.2.2.2,hc,hm⟩
+  exact .inl ⟨a,w,z₀,p,l,d,c,v,t,x,Hemlock.empty,h.1,h.2.1,h.2.2.1,h.2.2.2,hc,
+    fun hle => False.elim (Nat.not_le_of_lt hlow hle),Or.inl rfl,hm⟩
+
+theorem CedarLane.both {c' : ℕ} (hc : Cedar.Page b u f v a w z₀ p l d c)
+    (hx : Hemlock.Block Hemlock.agreementPay b u a w z₀ p f l d c i j)
+    (hc' : Cedar.Page b u f v a w z₀ p 2500000 d c')
+    (hx' : Hemlock.Block Hemlock.empty b u a w z₀ p f 2500000 d c' i j)
+    (hlow : l<2500000) (h : r=2 ∧ u≤7 ∧ 6≤q ∧ q≤v) :
+    CedarLane b u r f q i j := by
+  intro h₀ L g hh hd hl hr hg allHit
+  cases allHit with
+  | false =>
+    obtain ⟨t,x,hm⟩ := hx L g hl hr hg
+    exact .inl ⟨a,w,z₀,p,l,d,c,v,t,x,Hemlock.agreementPay,h.1,h.2.1,h.2.2.1,h.2.2.2,hc,
+      fun hle => False.elim (Nat.not_le_of_lt hlow hle),Or.inr ⟨rfl,rfl⟩,hm⟩
+  | true =>
+    obtain ⟨t,x,hm⟩ := hx' L g hl hr hg
+    exact .inl ⟨a,w,z₀,p,2500000,d,c',v,t,x,Hemlock.empty,h.1,h.2.1,h.2.2.1,h.2.2.2,hc',
+      fun _ => rfl,Or.inl rfl,hm⟩
+
 theorem CedarLane.join (p : CedarLane b u r f q i j) (h : CedarLane b u r f q j i') :
     CedarLane b u r f q i i' := by
   intro h' L g hh hd hl hr hg
@@ -1210,8 +1231,8 @@ theorem Trace.haltCedar (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hextra : Cedar.budget H.totalDegree (Raw.index H)<(hits fam jets H).card)
     (hp : CedarPlan H.totalDegree (Raw.index H)) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132120 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178324 := by
+  have hd : d≤132104 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178315 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨hl,hr⟩ := ends hh
@@ -1223,17 +1244,45 @@ theorem Trace.haltCedar (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   have ⟨hs,ht⟩ := slope_range H
   have hsix := widthSix _ hh.full.prime.ne_zero
   rw [base_top] at hsix
+  choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
+  have splitLabel : ∃ allHit : Bool,
+      (allHit=false → Hemlock.agreementPay.met (altitude d H) D.natDegree μ) ∧
+      (allHit=true → 250140000000000000 < (hits fam jets H).card) := by
+    by_cases miss : ∃ z ∈ fam.labels, eval (jets z) (toE H) ≠ 0
+    · refine ⟨false,?_,by simp⟩
+      obtain ⟨z,hz,hne⟩ := miss
+      obtain ⟨J,hc,hs'⟩ := chosen ρ fam hz
+      intro _ M
+      have hv := Bevel.unmarked (grid_inj ρ) ((Polynomial.natDegree_map_le ..).trans (τ.fits z hz))
+        hs' hc hμ (fun he => hne (read_zero.mpr he)) M
+      simpa only [Hemlock.agreementPay,zero_mul,add_zero,d] using hv
+    refine ⟨true,by simp,?_⟩
+    intro _
+    push Not at miss
+    refine lt_of_lt_of_le (show 250140000000000000 < fam.labels.card by
+      rw [←g.seed.count]; decide) (Finset.card_le_card ?_)
+    intro z hz
+    exact mem_filter.mpr ⟨hz,miss z hz⟩
+  obtain ⟨allHit,whenMiss,whenFull⟩ := splitLabel
   have hchoose := hp _ _ _ hl hr hm hw hspan.1 hspan.2.1 hspan.2.2 hsix D.natDegree (altitude d H)
     (topSlope H-H.totalDegree) τ.short hd'
-    ((Nat.mul_le_mul_right _ (Nat.le_add_right ..)).trans hd') (Nat.lt_succ_of_le hL) (by omega)
+    ((Nat.mul_le_mul_right _ (Nat.le_add_right ..)).trans hd') (Nat.lt_succ_of_le (Nat.le_trans hL (Nat.mul_le_mul_left _ (by decide : 178315 ≤ 178324)))) (by omega) allHit
   obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
-  choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
   obtain ⟨table⟩ := g.table
-  rcases hchoose with ⟨a,w,z₀,p,l,d₀,c,v,t,x,hz,hu₇,h₆,hv,page,hwin,hlo,hhi,hg,he⟩|hchoose
+  rcases hchoose with ⟨a,w,z₀,p,l,d₀,c,v,t,x,fund,hz,hu₇,h₆,hv,page,hbudget,hfundMode,hwin,hlo,hhi,hg,he⟩|hchoose
   · have hpair : Bevel.topPair H = DoubleCut.topPair H := rfl
     have ht₄ := hemlockTag hz hu₇
     obtain ⟨hguard,hstep,hallow,plan⟩ := Bevel.Window.quad_sound hwin τ.short hlo hhi hd'
-    have hpay := Bevel.Window.licensed hguard hhi (h:=D.natDegree) (μ:=μ) (fun _ => Nat.zero_le _)
+    have hmet : fund.met (altitude d H) D.natDegree μ := by
+      rcases hfundMode with rfl|⟨hm,rfl⟩
+      · exact fun _ => Nat.zero_le _
+      exact whenMiss hm
+    have hpay := Bevel.Window.licensed hguard hhi hmet
+    have hCedarCount : Cedar.pageBudget H.totalDegree (Raw.index H) l < (hits fam jets H).card := by
+      unfold Cedar.pageBudget
+      split
+      · exact whenFull (hbudget (by assumption))
+      exact hextra
     let A : FourthMotion.FrameBounds := ⟨a,w,z₀,p,2*z₀⟩
     have hA : A.allows (toE H) := by
       unfold FourthMotion.FrameBounds.allows
@@ -1265,7 +1314,7 @@ theorem Trace.haltCedar (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
       funext i
       simp [payAt,Sprig.supplement]
     rw [hoff] at hy
-    exact Cedar.rejectB hh.full table hextra hh.band (hh.toAtom.short g.seed) hh.mixed hφ hf
+    exact Cedar.rejectB hh.full table hCedarCount hh.band (hh.toAtom.short g.seed) hh.mixed hφ hf
       ρ h₀ (FourthMotion.ordinary hroof) page.toBasics (hval n hn) τ.short hstep
       (fun z hz i j h₁ h₂ => τ.further hh (hu.trans (by decide)) hμ hφ hallow hy hz h₁ h₂)
   rcases hchoose with ⟨a,w,z₀,l,d₀,c,⟨hshape,p⟩|⟨hx',htop,p⟩,hfund⟩|⟨a,w,z₀,x,t,s,l,d₀,c,hchoice⟩
@@ -1352,15 +1401,15 @@ variable {θ x y z x' y' z' R R' : ℚ}
 
 
 def budget (b u : ℕ) := 220800000000000000
-def fuel (b u : ℕ) := budget b u/1000000 - (Tests.fee b u b u+719999999)/720000000 - 4
+def fuel (b u : ℕ) := budget b u/1000000 - (Tests.fee b u b u+719999999)/720000000 - 16
 
 def cutTest (c m n t x y z r : ℕ) :=
-  decide (1049*(m+n*x)*(y*z)+t*(x*r)<c*(x*r)*(y*z))
+  decide (1032*(m+n*x)*(y*z)+t*(x*r)<c*(x*r)*(y*z))
 
 theorem cut_sound (hi : 0 < i) (hj : 0<j) (hk : 0<k) (hr : 0<r)
-    (h : cutTest c m n t i j k r=true) : Cut c m n t i j k ((r:ℚ)/1049) := by
+    (h : cutTest c m n t i j k r=true) : Cut c m n t i j k ((r:ℚ)/1032) := by
   simp only [cutTest,decide_eq_true_eq] at h
-  have he : 1049*((m:ℚ)+n*i)*(j*k)+(t:ℚ)*(i*r)<(c:ℚ)*(i*r)*(j*k) := by exact_mod_cast h
+  have he : 1032*((m:ℚ)+n*i)*(j*k)+(t:ℚ)*(i*r)<(c:ℚ)*(i*r)*(j*k) := by exact_mod_cast h
   have h₁ : (0:ℚ) < i := by exact_mod_cast hi
   have h₂ : (0:ℚ)<j := by exact_mod_cast hj
   have h₃ : (0:ℚ)<k := by exact_mod_cast hk
@@ -1371,12 +1420,12 @@ theorem cut_sound (hi : 0 < i) (hj : 0<j) (hk : 0<k) (hr : 0<r)
 
 structure Offer (b u a w l e : ℕ) (k y : ℚ) : Prop where
   step : 0≤k
-  above : 1049*k<y
-  cap : y≤1049*l
+  above : 1032*k<y
+  cap : y≤1032*l
   gain : Cut (fuel b u) (both b u a w l) (drift b u l)
-    (1049*both b u a w l*47253) (k+1) (y-1049*k) y (y/1049)
+    (1032*both b u a w l*47244) (k+1) (y-1032*k) y (y/1032)
   bend : Cut (fuel b u) (both b u a w l) (drift b u l)
-    (1049*both b u a w l*hazard u) (k+1) (y-1049*k) e (y/1049)
+    (1032*both b u a w l*hazard u) (k+1) (y-1032*k) e (y/1032)
 
 theorem Offer.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
     (h₀ : Offer b u a w l e x y) (h₁ : Offer b u a w l e x' y') :
@@ -1390,9 +1439,9 @@ theorem Offer.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
   have ht : 0<x+1 := by linarith only [hx]
   have ht' : 0<x'+1 := by linarith only [hx']
   have hz : (0:ℚ)<e := by exact_mod_cast he
-  have hY : blend θ (y/1049) (y'/1049)=blend θ y y'/1049 := by unfold blend;ring
+  have hY : blend θ (y/1032) (y'/1032)=blend θ y y'/1032 := by unfold blend;ring
   have hS : blend θ (x+1) (x'+1)=blend θ x x'+1 := by unfold blend;ring
-  have hD : blend θ (y-1049*x) (y'-1049*x') = blend θ y y'-1049*blend θ x x' := by unfold blend;ring
+  have hD : blend θ (y-1032*x) (y'-1032*x') = blend θ y y'-1032*blend θ x x' := by unfold blend;ring
   constructor
   · exact (blend.self θ 0).symm.le.trans (blend.mono h h' hx hx')
   · have hd := blend.pos h h' (sub_pos.mpr hy) (sub_pos.mpr hy')
@@ -1425,9 +1474,9 @@ variable {μ τ κ y : ℚ}
 def nodeTest (b u a w l e k y : ℕ) :=
   let m := both b u a w l
   let n := drift b u l
-  decide (1049*k<y ∧ y≤1049*l) &&
-    cutTest (fuel b u) m n (1049*m*47253) (k+1) (y-1049*k) y y &&
-    cutTest (fuel b u) m n (1049*m*hazard u) (k+1) (y-1049*k) e y
+  decide (1032*k<y ∧ y≤1032*l) &&
+    cutTest (fuel b u) m n (1032*m*47244) (k+1) (y-1032*k) y y &&
+    cutTest (fuel b u) m n (1032*m*hazard u) (k+1) (y-1032*k) e y
 
 theorem node_sound (he : 0<e) (h : nodeTest b u a w l e k j=true) :
     Offer b u a w l e k j := by
@@ -1443,13 +1492,13 @@ def Slash (c m n k : ℕ) (μ τ : ℚ) :=
   (m:ℚ)/((k+1:ℚ)*τ)+n/τ+m/(μ*τ*(τ-k))<c
 
 theorem slash (hp : 0<y) (he : 0<e)
-    (hc : Cut c m n (1049*m*47253) (k+1:ℚ) (y-1049*k) y (y/1049))
-    (hd : Cut c m n (1049*m*t) (k+1:ℚ) (y-1049*k) e (y/1049)) :
-    Slash c m n k (1049/max 47253 ((t:ℚ)*y/e)) (y/1049) := by
+    (hc : Cut c m n (1032*m*47244) (k+1:ℚ) (y-1032*k) y (y/1032))
+    (hd : Cut c m n (1032*m*t) (k+1:ℚ) (y-1032*k) e (y/1032)) :
+    Slash c m n k (1032/max 47244 ((t:ℚ)*y/e)) (y/1032) := by
   unfold Cut at hc hd
   unfold Slash
   have he' : (0:ℚ)<e := by exact_mod_cast he
-  have hR : y/1049-k=(y-1049*k)/1049 := by ring
+  have hR : y/1032-k=(y-1032*k)/1032 := by ring
   rw [hR,max_def]
   split
   · rename_i h
@@ -1459,27 +1508,27 @@ theorem slash (hp : 0<y) (he : 0<e)
       rw [h',zero_mul,zero_div] at hq
       exact hq.false
     refine lt_of_eq_of_lt (congrArg₂ (·+·) rfl ?_) hd
-    by_cases hz : y-1049*k=0
+    by_cases hz : y-1032*k=0
     · simp [hz]
     · push_cast
       field_simp
   · refine lt_of_eq_of_lt (congrArg₂ (·+·) rfl ?_) hc
-    by_cases hz : y-1049*k=0
+    by_cases hz : y-1032*k=0
     · simp [hz]
     · push_cast
       field_simp
 
 theorem Offer.slope (he : 0<e) (h : Offer b u a w l e k y) :
-    ∃ κ μ τ : ℚ,47253≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1049=κ*μ ∧
+    ∃ κ μ τ : ℚ,47244≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1032=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       Slash (fuel b u) (both b u a w l) (drift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47253 ((hazard u:ℚ)*y/e)
-  have hk : 47253≤κ := le_max_left ..
+  let κ : ℚ := max 47244 ((hazard u:ℚ)*y/e)
+  have hk : 47244≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,1049/κ,y/1049,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+  refine ⟨κ,1032/κ,y/1032,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slash hy he h.gain h.bend⟩
   · field_simp
   · field_simp
@@ -1507,10 +1556,10 @@ variable {a b c d e f g h i j k l m n p q r s t u v w : ℕ}
 open Tests
 variable {μ τ : ℚ}
 
-theorem Slash.toll (hp : core b u) (hl : l<4000000) (hμ : 0<μ) (hk : k<τ)
+theorem Slash.toll (hp : core b u) (hl : l<16000000) (hμ : 0<μ) (hk : k<τ)
     (hh : Slash (fuel b u) (both b u a w l) (drift b u l) k μ τ) :
     Deck.shared l k μ τ (price b u a w) (price b u (b-1) (u-2)) ≤
-      1000000*((fuel b u:ℚ)+4) := by
+      1000000*((fuel b u:ℚ)+16) := by
   let x := (k:ℚ)+1
   let D := μ*τ*(τ-k)
   have hx : 0<x := by unfold x;positivity
@@ -1526,7 +1575,7 @@ theorem Slash.toll (hp : core b u) (hl : l<4000000) (hμ : 0<μ) (hk : k<τ)
     push_cast
     linarith only [mul_le_mul_of_nonneg_left (price_le hp (b-1) (u-2))
       (show (0:ℚ)≤x*l by positivity)]
-  have h₂ : (l:ℚ)≤4000000 := by exact_mod_cast hl.le
+  have h₂ : (l:ℚ)≤16000000 := by exact_mod_cast hl.le
   have h₃ := add_le_add (add_le_add h₂ (div_le_div_of_nonneg_right h₀ hD.le))
     (div_le_div_of_nonneg_right (add_le_add h₀ h₁) (mul_nonneg hx.le hτ.le))
   refine h₃.trans ?_
@@ -1597,9 +1646,9 @@ open scoped Classical
 variable {a b c d e f g h i j k l m n p q r s t u v w : ℕ}
 variable {θ x y z x' y' z' R R' : ℚ}
 
--- In the second regime, split y / (2*k*(y-1049*k)) into two convex terms.
+-- In the second regime, split y / (2*k*(y-1032*k)) into two convex terms.
 def Turn (c m n t : ℕ) (x y z r : ℚ) :=
-  (m:ℚ)/((x+1)*r)+n/r+(t/(2*x*z)+(1049/2:ℚ)*t/(y*z))<c
+  (m:ℚ)/((x+1)*r)+n/r+(t/(2*x*z)+(1032/2:ℚ)*t/(y*z))<c
 
 theorem Turn.interpolate (h : 0≤θ) (h' : θ≤1)
     (hx : 0<x) (hx' : 0<x') (hy : 0<y) (hy' : 0<y') (hz : 0<z) (hz' : 0<z')
@@ -1614,38 +1663,38 @@ theorem Turn.interpolate (h : 0≤θ) (h' : θ≤1)
   rw [blend.self,mul_one,mul_one,mul_one] at hn
   have ht := fraction h h' (show 0<2*x by positivity) (show 0<2*x' by positivity)
     hz hz' (Nat.cast_nonneg t)
-  have hu := fraction h h' hy hy' hz hz' (show (0:ℚ)≤(1049/2:ℚ)*t by positivity)
+  have hu := fraction h h' hy hy' hz hz' (show (0:ℚ)≤(1032/2:ℚ)*t by positivity)
   have hs := add_le_add (add_le_add hm hn) (add_le_add ht hu)
   rw [hP,hT,blend.add,blend.add,blend.add] at hs
   exact hs.trans_lt (blend.lt h h' h₀ h₁)
 
-theorem turn_sound (hi : 0 < i) (he : 0<e) (hj : 1049*i<j)
-    (h : cutTest c m n (t*j) (i+1) (j-1049*i) (2*i*e) j=true) :
-    Turn c m n t i (j-1049*i) e (j/1049) := by
+theorem turn_sound (hi : 0 < i) (he : 0<e) (hj : 1032*i<j)
+    (h : cutTest c m n (t*j) (i+1) (j-1032*i) (2*i*e) j=true) :
+    Turn c m n t i (j-1032*i) e (j/1032) := by
   have hs := cut_sound (Nat.succ_pos i) (Nat.sub_pos_of_lt hj)
     (Nat.mul_pos (Nat.mul_pos (by decide : 0<2) hi) he) ((Nat.zero_le _).trans_lt hj) h
   have ha : (0:ℚ) < i := by exact_mod_cast hi
   have hb : (0:ℚ)<e := by exact_mod_cast he
-  have hc : (1049:ℚ)*i<j := by exact_mod_cast hj
+  have hc : (1032:ℚ)*i<j := by exact_mod_cast hj
   have hd := sub_pos.mpr hc
   unfold Cut at hs
   rw [Nat.cast_sub hj.le] at hs
   push_cast at hs
   unfold Turn
   refine lt_of_eq_of_lt (congrArg₂ (·+·) rfl ?_) hs
-  generalize hD : (j:ℚ)-1049*i=D at hd ⊢
+  generalize hD : (j:ℚ)-1032*i=D at hd ⊢
   field_simp
   rw [←hD]
   ring
 
 structure OfferF (b u a w l e : ℕ) (k y : ℚ) : Prop where
   step : 0<k
-  above : 1049*k<y
-  cap : y≤1049*l
+  above : 1032*k<y
+  cap : y≤1032*l
   gain : Cut (fuel b u) (both b u a w l) (drift b u l)
-    (1049*both b u a w l*47253) (k+1) (y-1049*k) (2098*k) (y/1049)
+    (1032*both b u a w l*47244) (k+1) (y-1032*k) (2064*k) (y/1032)
   bend : Turn (fuel b u) (both b u a w l) (drift b u l)
-    (both b u a w l*hazard u) k (y-1049*k) e (y/1049)
+    (both b u a w l*hazard u) k (y-1032*k) e (y/1032)
 
 theorem OfferF.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
     (h₀ : OfferF b u a w l e x y) (h₁ : OfferF b u a w l e x' y') :
@@ -1659,18 +1708,18 @@ theorem OfferF.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
   have ht : 0<x+1 := by linarith only [hx]
   have ht' : 0<x'+1 := by linarith only [hx']
   have hz : (0:ℚ)<e := by exact_mod_cast he
-  have hY : blend θ (y/1049) (y'/1049)=blend θ y y'/1049 := by unfold blend;ring
+  have hY : blend θ (y/1032) (y'/1032)=blend θ y y'/1032 := by unfold blend;ring
   have hS : blend θ (x+1) (x'+1)=blend θ x x'+1 := by unfold blend;ring
-  have hD : blend θ (y-1049*x) (y'-1049*x') = blend θ y y'-1049*blend θ x x' := by unfold blend;ring
+  have hD : blend θ (y-1032*x) (y'-1032*x') = blend θ y y'-1032*blend θ x x' := by unfold blend;ring
   constructor
   · exact blend.pos h h' hx hx'
   · have hd := blend.pos h h' (sub_pos.mpr hy) (sub_pos.mpr hy')
     rw [hD] at hd
     exact sub_pos.mp hd
   · exact (blend.mono h h' h₀.cap h₁.cap).trans_eq (blend.self ..)
-  · have hZ : blend θ (2098*x) (2098*x')=2098*blend θ x x' := by unfold blend;ring
+  · have hZ : blend θ (2064*x) (2064*x')=2064*blend θ x x' := by unfold blend;ring
     have hr := Cut.interpolate h h' ht ht' (sub_pos.mpr hy) (sub_pos.mpr hy')
-      (show 0<2098*x by positivity) (show 0<2098*x' by positivity) (by positivity) (by positivity) h₀.gain h₁.gain
+      (show 0<2064*x by positivity) (show 0<2064*x' by positivity) (by positivity) (by positivity) h₀.gain h₁.gain
     rwa [hZ,hY,hS,hD] at hr
   · have hr := Turn.interpolate h h' hx hx' (sub_pos.mpr hy) (sub_pos.mpr hy') hz hz (by positivity) (by positivity) h₀.bend h₁.bend
     rwa [hY,hD,blend.self] at hr
@@ -1679,16 +1728,16 @@ theorem OfferF.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
 def nodeTestF (b u a w l e k y : ℕ) :=
   let m := both b u a w l
   let n := drift b u l
-  decide (0<k ∧ 1049*k<y ∧ y≤1049*l) &&
-    cutTest (fuel b u) m n (1049*m*47253) (k+1) (y-1049*k) (2098*k) y &&
-    cutTest (fuel b u) m n (m*hazard u*y) (k+1) (y-1049*k) (2*k*e) y
+  decide (0<k ∧ 1032*k<y ∧ y≤1032*l) &&
+    cutTest (fuel b u) m n (1032*m*47244) (k+1) (y-1032*k) (2064*k) y &&
+    cutTest (fuel b u) m n (m*hazard u*y) (k+1) (y-1032*k) (2*k*e) y
 
 theorem node_soundF (he : 0<e) (h : nodeTestF b u a w l e k j=true) :
     OfferF b u a w l e k j := by
   simp only [nodeTestF,Bool.and_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨⟨hk,ha,hb⟩,h₀⟩,h₁⟩ := h
   have hx := cut_sound (Nat.succ_pos k) (Nat.sub_pos_of_lt ha)
-    (Nat.mul_pos (by decide : 0<2098) hk) ((Nat.zero_le _).trans_lt ha) h₀
+    (Nat.mul_pos (by decide : 0<2064) hk) ((Nat.zero_le _).trans_lt ha) h₀
   rw [Nat.cast_succ,Nat.cast_sub ha.le] at hx
   push_cast at hx
   exact ⟨by exact_mod_cast hk,by exact_mod_cast ha,by exact_mod_cast hb,hx,turn_sound hk he ha h₁⟩
@@ -1696,17 +1745,17 @@ theorem node_soundF (he : 0<e) (h : nodeTestF b u a w l e k j=true) :
 def SlashF (c m n k : ℕ) (μ τ : ℚ) :=
   (m:ℚ)/((k+1:ℚ)*τ)+n/τ+m/(μ*(2*k)*(τ-k))<c
 
-theorem slashF (hk : (0:ℚ)<k) (hp : 1049*k<y) (he : 0<e)
-    (hc : Cut c m n (1049*m*47253) (k+1:ℚ) (y-1049*k) (2098*k) (y/1049))
-    (hd : Turn c m n (m*t) (k:ℚ) (y-1049*k) e (y/1049)) :
-    SlashF c m n k (1049/max 47253 ((t:ℚ)*y/e)) (y/1049) := by
+theorem slashF (hk : (0:ℚ)<k) (hp : 1032*k<y) (he : 0<e)
+    (hc : Cut c m n (1032*m*47244) (k+1:ℚ) (y-1032*k) (2064*k) (y/1032))
+    (hd : Turn c m n (m*t) (k:ℚ) (y-1032*k) e (y/1032)) :
+    SlashF c m n k (1032/max 47244 ((t:ℚ)*y/e)) (y/1032) := by
   unfold Cut at hc
   unfold Turn at hd
   unfold SlashF
   have hh : 0<y := by linarith
   have hf := sub_pos.mpr hp
   have he' : (0:ℚ)<e := by exact_mod_cast he
-  have hR : y/1049-k=(y-1049*k)/1049 := by ring
+  have hR : y/1032-k=(y-1032*k)/1032 := by ring
   rw [hR,max_def]
   split
   · rename_i h
@@ -1725,16 +1774,16 @@ theorem slashF (hk : (0:ℚ)<k) (hp : 1049*k<y) (he : 0<e)
     <;> ring
 
 theorem OfferF.slope (he : 0<e) (h : OfferF b u a w l e k y) :
-    ∃ κ μ τ : ℚ,47253≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1049=κ*μ ∧
+    ∃ κ μ τ : ℚ,47244≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1032=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       SlashF (fuel b u) (both b u a w l) (drift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47253 ((hazard u:ℚ)*y/e)
-  have hk : 47253≤κ := le_max_left ..
+  let κ : ℚ := max 47244 ((hazard u:ℚ)*y/e)
+  have hk : 47244≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,1049/κ,y/1049,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+  refine ⟨κ,1032/κ,y/1032,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slashF h.step h.above he h.gain h.bend⟩
   · field_simp
   · field_simp
@@ -1746,10 +1795,10 @@ theorem OfferF.slope (he : 0<e) (h : OfferF b u a w l e k y) :
 
 open Tests
 variable {μ τ : ℚ}
-theorem SlashF.toll (hp : core b u) (hl : l<4000000) (hμ : 0<μ) (hk₀ : 0<k) (hk : k<τ)
+theorem SlashF.toll (hp : core b u) (hl : l<16000000) (hμ : 0<μ) (hk₀ : 0<k) (hk : k<τ)
     (hh : SlashF (fuel b u) (both b u a w l) (drift b u l) k μ τ) :
     Deck.sharpened l k μ τ (price b u a w) (price b u (b-1) (u-2)) ≤
-      1000000*((fuel b u:ℚ)+4) := by
+      1000000*((fuel b u:ℚ)+16) := by
   let x := (k:ℚ)+1
   let D := μ*(2*k)*(τ-k)
   have hx : 0<x := by unfold x;positivity
@@ -1765,7 +1814,7 @@ theorem SlashF.toll (hp : core b u) (hl : l<4000000) (hμ : 0<μ) (hk₀ : 0<k) 
     push_cast
     linarith only [mul_le_mul_of_nonneg_left (price_le hp (b-1) (u-2))
       (show (0:ℚ)≤x*l by positivity)]
-  have h₂ : (l:ℚ)≤4000000 := by exact_mod_cast hl.le
+  have h₂ : (l:ℚ)≤16000000 := by exact_mod_cast hl.le
   have h₃ := add_le_add (add_le_add h₂ (div_le_div_of_nonneg_right h₀ hD.le))
     (div_le_div_of_nonneg_right (add_le_add h₀ h₁) (mul_nonneg hx.le hτ.le))
   refine h₃.trans ?_
@@ -1889,7 +1938,7 @@ theorem bdr_mix (he : 0<e) (hq : q≤u) (ht : t≤w)
   exact hh.imp (fun h => ⟨s,z,hx,hz,h⟩) (fun h => ⟨s,z,hx,hz,h⟩)
 
 def pageMix (b u a w l e i x : ℕ) (xs : List Node) :=
-  decide (floorCash u≤fuel b u ∧ b*a<2130706433 ∧ a≤l ∧ l<4000000 ∧
+  decide (floorCash u≤fuel b u ∧ b*a<2130706433 ∧ a≤l ∧ l<16000000 ∧
     0<e ∧ w≤a ∧ w-u≤a-b) && chainMix b u a w l e i x xs
 
 end Aster71.Swell.Pear
@@ -1910,7 +1959,7 @@ structure Basics (b u a w l e : ℕ) : Prop where
   floor : floorCash u≤fuel b u
   small : b*a<2130706433
   labels : a≤l
-  bound : l<4000000
+  bound : l<16000000
   positive : 0<e
   large : w≤a
   residual : w-u≤a-b
@@ -2038,12 +2087,12 @@ variable {k₀ : Type} [Field k₀] [Algebra (Polynomial k₀) E]
 local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k₀) E)
 
 theorem fuel_le (hx : floorCash u₁≤fuel b u₁) :
-    1000000*((fuel b u₁:ℚ)+4)+Layers.discard b u₁ ≤ budget b u₁ := by
-  have h : 720*(1000000*(fuel b u₁+4))+Tests.fee b u₁ b u₁≤720*budget b u₁ := by
+    1000000*((fuel b u₁:ℚ)+16)+Layers.discard b u₁ ≤ budget b u₁ := by
+  have h : 720*(1000000*(fuel b u₁+16))+Tests.fee b u₁ b u₁≤720*budget b u₁ := by
     unfold fuel at *
     unfold floorCash at hx
     split_ifs at hx <;> omega
-  have h' : 720*(1000000*((fuel b u₁:ℚ)+4))+(Tests.fee b u₁ b u₁:ℚ)≤720*(budget b u₁:ℚ) := by
+  have h' : 720*(1000000*((fuel b u₁:ℚ)+16))+(Tests.fee b u₁ b u₁:ℚ)≤720*(budget b u₁:ℚ) := by
     exact_mod_cast h
   rw [fee_eq] at h'
   unfold Layers.discard
@@ -2051,7 +2100,7 @@ theorem fuel_le (hx : floorCash u₁≤fuel b u₁) :
 
 theorem clear_price (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (hn : budget b u₁<I₀.card) (hx : floorCash u₁≤fuel b u₁) :
-    1000000*((fuel b u₁:ℚ)+4) < (clearSet H J I₀).card ∧
+    1000000*((fuel b u₁:ℚ)+16) < (clearSet H J I₀).card ∧
     60000000000000000 ≤ (clearSet H J I₀).card ∧
       (vertical u₁ ≤ 7 ∨ vertical u₁ ≤ 13 ∧ 90000000000000000 ≤ (clearSet H J I₀).card ∨ vertical u₁ ≤ 19 ∧ 155000000000000000 ≤ (clearSet H J I₀).card ∨ 185000000000000000 ≤ (clearSet H J I₀).card) := by
   have hs := h.singular g.toSetup
@@ -2059,10 +2108,10 @@ theorem clear_price (h : Full family J H b u₁ I₀) (g : Concrete k₀ family 
       (clearSet H J I₀).card = I₀.card := by
     exact_mod_cast card_filter_add_card_filter_not (s:=I₀)
       (fun z => eval (J z) (pderiv 3 H)=0)
-  have ht : 1000000*((fuel b u₁:ℚ)+4) < (clearSet H J I₀).card := by
+  have ht : 1000000*((fuel b u₁:ℚ)+16) < (clearSet H J I₀).card := by
     linarith only [hs,hc,fuel_le hx,(Nat.cast_lt.mpr hn : (budget b u₁:ℚ)<I₀.card)]
   refine ⟨ht,?_⟩
-  have h₁ : 1000000*(fuel b u₁+4) < (clearSet H J I₀).card := by exact_mod_cast ht
+  have h₁ : 1000000*(fuel b u₁+16) < (clearSet H J I₀).card := by exact_mod_cast ht
   unfold floorCash at hx
   split at hx
   next he => exact ⟨by omega,Or.inl (by rw [he];decide)⟩
@@ -2095,11 +2144,11 @@ theorem select (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (hm : u₁=5→ pderiv 2 (pderiv 3 H)≠0)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
-    (hsmall : b*a<2130706433) (hl : l<4000000)
+    (hsmall : b*a<2130706433) (hl : l<16000000)
     (hμ : 0<μ) (hk : (k:ℚ)<τ) (hτ : τ≤l)
     (hu : Banner.width H*n<6*radius u₁*(k+1))
     (hslant : ∀z∈clearSet H J I₀,slanted φ (J z) μ τ (algebraMap E Φ (lifted E (ρ z))) h) :
-    1000000*((fuel b u₁:ℚ)+4) < shared l k μ τ (price b u₁ a w)
+    1000000*((fuel b u₁:ℚ)+16) < shared l k μ τ (price b u₁ a w)
       (price b u₁ (b-1) (u₁-2)) := by
   let _ : CharP Φ 2130706433 := charP_of_injective_ringHom (algebraMap E Φ).injective _
   have hsep : φ (pderiv 3 H)≠0 := fun he =>
@@ -2131,11 +2180,11 @@ theorem selectBF (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (hm : u₁=5→ pderiv 2 (pderiv 3 H)≠0)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
-    (hsmall : b*a<2130706433) (hl : l<4000000)
+    (hsmall : b*a<2130706433) (hl : l<16000000)
     (hμ : 0<μ) (hk₀ : 0<k) (hk : (k:ℚ)<τ) (hτ : τ≤l)
     (hu : Banner.width H*n<6*radius u₁*(k+1))
     (hslant : ∀z∈clearSet H J I₀,slanted φ (J z) μ τ (algebraMap E Φ (lifted E (ρ z))) h) :
-    1000000*((fuel b u₁:ℚ)+4) < sharpened l k μ τ (price b u₁ a w)
+    1000000*((fuel b u₁:ℚ)+16) < sharpened l k μ τ (price b u₁ a w)
       (price b u₁ (b-1) (u₁-2)) := by
   let _ : CharP Φ 2130706433 := charP_of_injective_ringHom (algebraMap E Φ).injective _
   have hsep : φ (pderiv 3 H)≠0 := fun he =>
@@ -2168,8 +2217,8 @@ theorem rejectB (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
     (page : Basics b u₁ a w l e)
     (hs : Mixed b u₁ a w l e (Banner.width H) n r)
-    (hd : d≤1049) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤1032) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47244*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   rcases hs with hs | hs
@@ -2183,7 +2232,7 @@ theorem rejectB (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47244:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
   · obtain ⟨k,y,hu,hy,ho⟩ := hs
@@ -2197,7 +2246,7 @@ theorem rejectB (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47244:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
 
@@ -2246,7 +2295,7 @@ variable {f z₀ i' : ℕ}
 
 
 def PearLane (b u r f q i j : ℕ) :=
-  ∀ h L g, h≤1049 → (131071+h)*b≤L → i≤L → L<j → g≤u →
+  ∀ h L g, h≤1032 → (131071+h)*b≤L → i≤L → L<j → g≤u →
   (∃ a w z₀ l d c, (Pear.StreamCard b u r q a w z₀ l d c ∨
      (b≤20 ∧ 6≤u ∧ u≤7 ∧ 90000000000≤Timber.fuel b u) ∧ r≤1 ∧ Timber.StreamCard b u r q a w z₀ l d c) ∧
      FundsBF b u a w z₀ w r u l d c g L h) ∨
@@ -2303,8 +2352,8 @@ theorem Trace.haltPear (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hextra : Pear.budget H.totalDegree (Raw.index H)<(hits fam jets H).card)
     (hp : PearPlan H.totalDegree (Raw.index H)) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132120 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178324 := by
+  have hd : d≤132104 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178315 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨hl,hr⟩ := ends hh
@@ -2316,7 +2365,7 @@ theorem Trace.haltPear (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   have ⟨hs,ht⟩ := slope_range H
   have hchoose := hp _ _ _ hl hr hm hw hspan.1 hspan.2.1 hspan.2.2 D.natDegree (altitude d H)
     (topSlope H-H.totalDegree) τ.short hd'
-    ((Nat.mul_le_mul_right _ (Nat.le_add_right ..)).trans hd') (Nat.lt_succ_of_le hL) (by omega)
+    ((Nat.mul_le_mul_right _ (Nat.le_add_right ..)).trans hd') (Nat.lt_succ_of_le (Nat.le_trans hL (Nat.mul_le_mul_left _ (by decide : 178315 ≤ 178324)))) (by omega)
   obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
   choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
   obtain ⟨table⟩ := g.table
@@ -2387,81 +2436,81 @@ set_option maxHeartbeats 42000000
 set_option maxRecDepth 32000
 namespace Aster71.Bevel
 open Swell
-private def ns_Shore7x18p1q7k0 : List Node := [⟨1941,12162897⟩,⟨2537,12360496⟩,⟨3133,12624735⟩,⟨3928,13034888⟩,⟨4523,13370334⟩,⟨5318,13846227⟩,⟨6113,14347563⟩,⟨7173,15048772⟩,⟨7673,15072423⟩,⟨8341,15198646⟩,⟨9009,15410952⟩,⟨9390,15563539⟩,⟨9900,15797945⟩,⟨10568,16149460⟩,⟨11459,16682598⟩,⟨12350,17274531⟩,⟨13538,18135005⟩,⟨14790,19109901⟩,⟨15505,19691543⟩,⟨16460,20491578⟩,⟨17175,21105459⟩,⟨18130,21942383⟩,⟨19084,22795129⟩,⟨20358,23955817⟩,⟨22028,25508437⟩,⟨22982,26408524⟩,⟨24255,27622048⟩,⟨26482,29773449⟩,⟨27755,31016673⟩,⟨29453,32687461⟩,⟨31331,34549412⟩,⟨33837,37052814⟩,⟨36342,39572612⟩,⟨39683,42954681⟩,⟨42188,45503283⟩,⟨45529,48916053⟩,⟨48869,52340421⟩,⟨53324,56923474⟩,⟨54623,58265774⟩,⟨57871,61671852⟩,⟨69563,73933758⟩,⟨85153,90284993⟩]
-theorem card_Shore7x18p1q7k0 : Timber.StreamCard 18 7 1 7 165000 72989 21167 1014415 2458 20761998384001284473318 := by
-  have hp : Timber.pageMix 18 7 165000 72989 1014415 2458 1495 12101273 ns_Shore7x18p1q7k0=true := by decide +kernel
+private def qL40 : List Node := [⟨1941,12056340⟩,⟨2537,12250715⟩,⟨3133,12510620⟩,⟨3928,12913997⟩,⟨4523,13243861⟩,⟨5318,13711784⟩,⟨6113,14246632⟩,⟨7173,14931318⟩,⟨7673,14947300⟩,⟨8341,15063185⟩,⟨9009,15265076⟩,⟨9390,15411695⟩,⟨9900,15638088⟩,⟨10568,15979073⟩,⟨11459,16498121⟩,⟨12350,17075927⟩,⟨13538,17917523⟩,⟨14790,18872491⟩,⟨15505,19442741⟩,⟨16460,20227550⟩,⟨17175,20830026⟩,⟨18130,21651711⟩,⟨19084,22489229⟩,⟨20358,23629573⟩,⟨22028,25155518⟩,⟨22982,26040363⟩,⟨24255,27233544⟩,⟨26482,29349352⟩,⟨27755,30572226⟩,⟨29453,32215869⟩,⟨31331,34047793⟩,⟨33837,36511124⟩,⟨36342,38990863⟩,⟨39683,42319500⟩,⟨42188,44828037⟩,⟨45529,48187369⟩,⟨48869,51558312⟩,⟨53324,56070102⟩,⟨54623,57388442⟩,⟨57871,60731195⟩,⟨69563,72806075⟩,⟨85153,88907911⟩]
+theorem card_Shore7x18p1q7k0 : Timber.StreamCard 18 7 1 7 165000 72989 21167 1014415 2458 20616011082352885462915 := by
+  have hp : Timber.pageMix 18 7 165000 72989 1014415 2458 1495 11995717 qL40=true := by decide +kernel
   refine Timber.streamCard hp (by decide +kernel) (by decide +kernel) (by decide) ?_
   intro q hq ht
   change 3≤q at hq
   change q≤7 at ht
   interval_cases q <;> decide +kernel
 
-private theorem pass_Shore7x18p1q7k0_0 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20761998384001284473318 2359278 2523160 0 0 :=
-  shoreAgree (xs:=[⟨156368,2505,2450659,24220043101279957617,28719⟩,⟨156584,2458,2514096,24554452874363856457,28719⟩,⟨156709,2458,2523159,24602465603793247947,28719⟩]) (by decide +kernel)
+private theorem qL41 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20616011082352885462915 2359278 2523160 0 0 :=
+  shoreAgree (xs:=[⟨155864,2505,2414265,24029634017080056267,28719⟩,⟨156376,2505,2450659,24223071514621277003,28719⟩,⟨156155,2458,2482378,24390018778749450814,28719⟩,⟨156592,2458,2514096,24557524328764014120,28719⟩,⟨156717,2458,2523159,24605539964505756016,28719⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k0_1 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20761998384001284473318 2359278 2523160 1 1 :=
-  shoreAgree (xs:=[⟨156467,2503,2459721,24276045140768946610,28719⟩,⟨156709,2458,2523159,24610322623879821906,28719⟩]) (by decide +kernel)
+private theorem qL42 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20616011082352885462915 2359278 2523160 1 1 :=
+  shoreAgree (xs:=[⟨155900,2503,2418796,24061398716688715540,28719⟩,⟨156475,2503,2459721,24279080450830943300,28719⟩,⟨156280,2458,2491440,24445520449492927397,28719⟩,⟨156717,2458,2523159,24613400930550925029,28719⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k0_2 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20761998384001284473318 2359278 2523160 2 2 :=
-  shoreAgree (xs:=[⟨156411,2499,2459721,24283330228739319682,28719⟩,⟨156709,2458,2523159,24618179724978553623,28719⟩]) (by decide +kernel)
+private theorem qL43 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20616011082352885462915 2359278 2523160 2 2 :=
+  shoreAgree (xs:=[⟨155845,2499,2418796,24068646528019511421,28719⟩,⟨156419,2499,2459721,24286392178073954307,28719⟩,⟨156280,2458,2491440,24453166419750078483,28719⟩,⟨156717,2458,2523159,24621261978020527412,28719⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k0_3 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20761998384001284473318 2359278 2523160 3 3 :=
-  shoreAgree (xs:=[⟨156510,2497,2468784,24339450831966940359,28719⟩,⟨156709,2458,2523159,24626037893636269007,28719⟩]) (by decide +kernel)
+private theorem qL44 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20616011082352885462915 2359278 2523160 3 3 :=
+  shoreAgree (xs:=[⟨155881,2497,2423328,24100514060924300208,28719⟩,⟨156518,2497,2468784,24342519689383941446,28719⟩,⟨156717,2458,2523159,24629124093461417790,28719⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k0_4 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20761998384001284473318 2359278 2523160 4 4 :=
-  shoreAgree (xs:=[⟨156467,2494,2468784,24346617970020264969,28719⟩,⟨156709,2458,2523159,24633896143111261015,28719⟩]) (by decide +kernel)
+private theorem qL45 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20616011082352885462915 2359278 2523160 4 4 :=
+  shoreAgree (xs:=[⟨155825,2493,2423328,24107409386099318479,28719⟩,⟨156475,2494,2468784,24349667881441332025,28719⟩,⟨156717,2458,2523159,24636986290131917836,28719⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k0_5 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20761998384001284473318 2359278 2523160 5 5 :=
-  shoreAgree (xs:=[⟨156693,2492,2486909,24451826259877108636,28719⟩,⟨156709,2458,2523159,24641755460259577015,28719⟩]) (by decide +kernel)
+private theorem qL46 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20616011082352885462915 2359278 2523160 5 5 :=
+  shoreAgree (xs:=[⟨155910,2490,2432390,24162947197465403875,28719⟩,⟨156700,2492,2486909,24454523072541553703,28719⟩,⟨156717,2458,2523159,24644849554888103636,28719⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k0_6 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20761998384001284473318 2359278 2523160 6 6 :=
-  shoreAgree (xs:=[⟨156932,2491,2505034,24557146624372261596,28719⟩,⟨156709,2458,2523159,24649614858236427095,28719⟩]) (by decide +kernel)
+private theorem qL47 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20616011082352885462915 2359278 2523160 6 6 :=
+  shoreAgree (xs:=[⟨155995,2487,2441453,24218652947083896875,28719⟩,⟨156495,2491,2473244,24389677336394969291,28719⟩,⟨156940,2491,2505034,24560239108918809979,28719⟩,⟨156717,2458,2523159,24652712900885213996,28719⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k0_7 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20761998384001284473318 2359278 2523160 7 7 :=
-  shoreAgree (xs:=[⟨156889,2488,2505034,24564508386648656834,28719⟩,⟨156709,2458,2523159,24657475324000956635,28719⟩]) (by decide +kernel)
+private theorem qL48 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20616011082352885462915 2359278 2523160 7 7 :=
+  shoreAgree (xs:=[⟨155953,2484,2441453,24226043858013287373,28719⟩,⟨156439,2487,2473244,24396902499060238011,28719⟩,⟨156839,2484,2505034,24566824379536004206,28719⟩,⟨156717,2458,2523159,24660577315082423016,28719⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k0_8 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20761998384001284473318 2523160 2648160 0 7 :=
-  shoreAgree (xs:=[⟨157194,2458,2558315,24856501253790811802,0⟩,⟨157814,2458,2603237,25098328190438301472,0⟩,⟨158433,2458,2648159,25340874410651327339,0⟩]) (by decide +kernel)
+private theorem qL49 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20616011082352885462915 2523160 2648160 0 7 :=
+  shoreAgree (xs:=[⟨156960,2458,2540737,24765520709913158211,0⟩,⟨157202,2458,2558315,24859614507868334347,0⟩,⟨157512,2458,2580776,24980395987143707130,0⟩,⟨157821,2458,2603237,25101064848216507710,0⟩,⟨158131,2458,2625698,25222401771194044373,0⟩,⟨158441,2458,2648159,25344016338204952230,0⟩]) (by decide +kernel)
 
-theorem edge_Shore7x18p1q7k0 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20761998384001284473318 2359278 2648160 0 7 :=
-  (CoverF.join (CoverF.stack (CoverF.stack (CoverF.stack pass_Shore7x18p1q7k0_0 pass_Shore7x18p1q7k0_1) (CoverF.stack pass_Shore7x18p1q7k0_2 pass_Shore7x18p1q7k0_3)) (CoverF.stack (CoverF.stack pass_Shore7x18p1q7k0_4 pass_Shore7x18p1q7k0_5) (CoverF.stack pass_Shore7x18p1q7k0_6 pass_Shore7x18p1q7k0_7))) pass_Shore7x18p1q7k0_8)
-private def ns_Shore7x18p1q7k1 : List Node := [⟨1979,12404559⟩,⟨2587,12606083⟩,⟨3195,12875648⟩,⟨4006,13294095⟩,⟨4613,13636345⟩,⟨5424,14121874⟩,⟨6234,14632714⟩,⟨7316,15348534⟩,⟨7863,15376925⟩,⟨8593,15524195⟩,⟨9322,15768960⟩,⟨9739,15944400⟩,⟨10296,16212289⟩,⟨11025,16611881⟩,⟨11999,17216006⟩,⟨12972,17883061⟩,⟨14270,18849123⟩,⟨15638,19939404⟩,⟨16420,20588836⟩,⟨17463,21479186⟩,⟨18244,22161351⟩,⟨19287,23089909⟩,⟨20330,24035674⟩,⟨21721,25319435⟩,⟨23545,27034573⟩,⟨24588,28028683⟩,⟨25979,29367101⟩,⟨28412,31736812⟩,⟨29802,33104145⟩,⟨31657,34941410⟩,⟨34393,37672792⟩,⟨35957,39243696⟩,⟨38043,41347882⟩,⟨41692,45049024⟩,⟨43777,47173345⟩,⟨46559,50016617⟩,⟨49296,52822198⟩,⟨52946,56574240⟩,⟨53630,57278529⟩,⟨57737,61583671⟩,⟨72640,77212871⟩,⟨92512,98055299⟩]
-theorem card_Shore7x18p1q7k1 : Timber.StreamCard 18 7 1 7 165000 79296 22996 989697 2428 26871617121712687982356 := by
-  have hp : Timber.pageMix 18 7 165000 79296 989697 2428 1524 12341848 ns_Shore7x18p1q7k1=true := by decide +kernel
+theorem edge_Shore7x18p1q7k0 : CoverF 18 7 165000 72989 21167 72989 1 7 1014415 2458 20616011082352885462915 2359278 2648160 0 7 :=
+  (CoverF.join (CoverF.stack (CoverF.stack (CoverF.stack qL41 qL42) (CoverF.stack qL43 qL44)) (CoverF.stack (CoverF.stack qL45 qL46) (CoverF.stack qL47 qL48))) qL49)
+private def qL50 : List Node := [⟨1979,12295885⟩,⟨2587,12494122⟩,⟨3195,12759266⟩,⟨4006,13170800⟩,⟨4613,13507356⟩,⟨5424,13984754⟩,⟨6234,14529785⟩,⟨7316,15228739⟩,⟨7863,15248737⟩,⟨8593,15384701⟩,⟨9322,15618088⟩,⟨9739,15786989⟩,⟨10296,16046117⟩,⟨11025,16434207⟩,⟨11999,17022915⟩,⟨12972,17674530⟩,⟨14270,18619953⟩,⟨15638,19688448⟩,⟨16420,20325415⟩,⟨17463,21199130⟩,⟨18244,21868834⟩,⟨19287,22780744⟩,⟨20330,23709855⟩,⟨21721,24971400⟩,⟨23545,26657397⟩,⟨24588,27634840⟩,⟨25979,28951027⟩,⟨28412,31281848⟩,⟨29802,32626959⟩,⟨31657,34434565⟩,⟨34393,37122199⟩,⟨35957,38668093⟩,⟨38043,40738919⟩,⟨41692,44381701⟩,⟨43777,46472675⟩,⟨46559,49271449⟩,⟨49296,52033251⟩,⟨52946,55726907⟩,⟨53630,56420255⟩,⟨57737,60644359⟩,⟨72640,76035173⟩,⟨92512,96559699⟩]
+theorem card_Shore7x18p1q7k1 : Timber.StreamCard 18 7 1 7 165000 79296 22996 989697 2428 26682683254515361525339 := by
+  have hp : Timber.pageMix 18 7 165000 79296 989697 2428 1524 12234194 qL50=true := by decide +kernel
   refine Timber.streamCard hp (by decide +kernel) (by decide +kernel) (by decide) ?_
   intro q hq ht
   change 3≤q at hq
   change q≤7 at ht
   interval_cases q <;> decide +kernel
 
-private theorem pass_Shore7x18p1q7k1_0 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26871617121712687982356 2648160 2658160 0 0 :=
-  shoreAgree (xs:=[⟨158571,2458,2658159,30112675237965958976,25576⟩]) (by decide +kernel)
+private theorem qL51 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26682683254515361525339 2648160 2658160 0 0 :=
+  shoreAgree (xs:=[⟨158579,2458,2658159,30116428725167850746,25576⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k1_1 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26871617121712687982356 2648160 2658160 1 1 :=
-  shoreAgree (xs:=[⟨158556,2457,2658159,30120760569542549251,25576⟩]) (by decide +kernel)
+private theorem qL52 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26682683254515361525339 2648160 2658160 1 1 :=
+  shoreAgree (xs:=[⟨158564,2457,2658159,30124494287001332143,25576⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k1_2 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26871617121712687982356 2648160 2658160 2 2 :=
-  shoreAgree (xs:=[⟨158525,2455,2658159,30128379627195089966,25576⟩]) (by decide +kernel)
+private theorem qL53 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26682683254515361525339 2648160 2658160 2 2 :=
+  shoreAgree (xs:=[⟨158533,2455,2658159,30132116105387162238,25576⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k1_3 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26871617121712687982356 2648160 2658160 3 3 :=
-  shoreAgree (xs:=[⟨158495,2453,2658159,30136466507631531599,25576⟩]) (by decide +kernel)
+private theorem qL54 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26682683254515361525339 2648160 2658160 3 3 :=
+  shoreAgree (xs:=[⟨158503,2453,2658159,30140205773351728777,25576⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k1_4 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26871617121712687982356 2648160 2658160 4 4 :=
-  shoreAgree (xs:=[⟨158465,2451,2658159,30144553814004669477,25576⟩]) (by decide +kernel)
+private theorem qL55 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26682683254515361525339 2648160 2658160 4 4 :=
+  shoreAgree (xs:=[⟨158473,2451,2658159,30148295867580006299,25576⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k1_5 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26871617121712687982356 2648160 2658160 5 5 :=
-  shoreAgree (xs:=[⟨158434,2449,2658159,30152174153102901036,25576⟩]) (by decide +kernel)
+private theorem qL56 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26682683254515361525339 2648160 2658160 5 5 :=
+  shoreAgree (xs:=[⟨158442,2449,2658159,30155918968392427448,25576⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k1_6 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26871617121712687982356 2648160 2658160 6 6 :=
-  shoreAgree (xs:=[⟨158404,2447,2658159,30160302220567698671,25576⟩]) (by decide +kernel)
+private theorem qL57 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26682683254515361525339 2648160 2658160 6 6 :=
+  shoreAgree (xs:=[⟨158412,2447,2658159,30164088883970339904,25576⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k1_7 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26871617121712687982356 2648160 2658160 7 7 :=
-  shoreAgree (xs:=[⟨158389,2446,2658159,30168352289678243820,25576⟩]) (by decide +kernel)
+private theorem qL58 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26682683254515361525339 2648160 2658160 7 7 :=
+  shoreAgree (xs:=[⟨158397,2446,2658159,30172102682313353384,25576⟩]) (by decide +kernel)
 
-private theorem pass_Shore7x18p1q7k1_8 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26871617121712687982356 2658160 2708160 0 7 :=
-  shoreAgree (xs:=[⟨159245,2457,2708159,30502012531267666494,0⟩]) (by decide +kernel)
+private theorem qL59 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26682683254515361525339 2658160 2708160 0 7 :=
+  shoreAgree (xs:=[⟨159253,2457,2708159,30505819817621215855,0⟩]) (by decide +kernel)
 
-theorem edge_Shore7x18p1q7k1 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26871617121712687982356 2648160 2708160 0 7 :=
-  (CoverF.join (CoverF.stack (CoverF.stack (CoverF.stack pass_Shore7x18p1q7k1_0 pass_Shore7x18p1q7k1_1) (CoverF.stack pass_Shore7x18p1q7k1_2 pass_Shore7x18p1q7k1_3)) (CoverF.stack (CoverF.stack pass_Shore7x18p1q7k1_4 pass_Shore7x18p1q7k1_5) (CoverF.stack pass_Shore7x18p1q7k1_6 pass_Shore7x18p1q7k1_7))) pass_Shore7x18p1q7k1_8)
+theorem edge_Shore7x18p1q7k1 : CoverF 18 7 165000 79296 22996 79296 1 7 989697 2428 26682683254515361525339 2648160 2708160 0 7 :=
+  (CoverF.join (CoverF.stack (CoverF.stack (CoverF.stack qL51 qL52) (CoverF.stack qL53 qL54)) (CoverF.stack (CoverF.stack qL55 qL56) (CoverF.stack qL57 qL58))) qL59)
 end Aster71.Bevel
 end UnitShore7x18p1q7

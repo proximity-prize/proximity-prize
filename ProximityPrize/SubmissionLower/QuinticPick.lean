@@ -27,12 +27,12 @@ local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
 
 abbrev tranche (k : Type) [Field k] (i : ℕ) :=
-  Bevel.stock k (deg i) (wt i) (third i) (lastTwo i) (cap i) 132120 (ceiling i)
+  Bevel.stock k (deg i) (wt i) (third i) (lastTwo i) (cap i) 132104 (ceiling i)
 
 abbrev Inputs (k : Type) [Field k] := ∀ i : Fin 6, ↥(tranche k i)
 
 theorem surplus :
-    (∑ i ∈ range 6,size i) = 262144*(∑ i ∈ range 6,total i) + 5941205808 := by
+    (∑ i ∈ range 6,size i) = 262144*(∑ i ∈ range 6,total i) + 7240497416 := by
   simp only [sum_range_succ,sum_range_zero,layer0.1,layer1.1,layer2.1,layer3.1,layer4.1,
     layer5.1,layer0.2,layer1.2,layer2.2,layer3.2,layer4.2,layer5.2]
   decide
@@ -168,14 +168,14 @@ theorem read_five (hp : P.eval α = β)
   conv_rhs => lhs;rw [show 5=i.val+(5-i.val) by omega,pow_add]
   ring
 
-theorem vanishing (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120)
-    (hV : ∀ i : Fin 6,altitude 132120 (V i) < ceiling i)
+theorem vanishing (ρ : K →+* k) (fam : Family) (fit : Fits fam 132104)
+    (hV : ∀ i : Fin 6,altitude 132104 (V i) < ceiling i)
     (h : ∀ a (y : Form k), lineX (grid ρ a)^102 ∣ ∑ i : Fin 6,
         (xx 3+lineX (grid ρ a)*y)^i.val * tube (grid ρ a) (word ρ fam a) (V i))
     {z : K} (hz : z ∈ fam.labels) : evaluate ((fam.g z).map ρ) V = 0 := by
   let P := (fam.g z).map ρ
-  have hd : P.natDegree ≤ 132120 := (Polynomial.natDegree_map_le ..).trans (fit z hz)
-  have he : (-(Fourth.last P)).natDegree ≤ 132120 := by
+  have hd : P.natDegree ≤ 132104 := (Polynomial.natDegree_map_le ..).trans (fit z hz)
+  have he : (-(Fourth.last P)).natDegree ≤ 132104 := by
     rw [Polynomial.natDegree_neg]
     exact (Polynomial.natDegree_derivative_le ..).trans ((Nat.sub_le ..).trans (state_deg hd 3))
   by_contra ht
@@ -183,7 +183,7 @@ theorem vanishing (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120)
   have hb := roots_bound (J:=s) (μ:=fun _ => 102) (grid_inj ρ) ht
     (fun i hi => read_five (hq i hi) (h i))
   rw [sum_const,hs,smul_eq_mul] at hb
-  have ha : (evaluate P V).natDegree ≤ 102*178324-1 := by
+  have ha : (evaluate P V).natDegree ≤ 102*178315-1 := by
     apply Polynomial.natDegree_sum_le_of_forall_le
     intro i _
     have h₀ : (24:Polynomial k).natDegree ≤ 0 := by
@@ -199,10 +199,10 @@ theorem vanishing (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120)
 structure Result (ρ : K →+* k) (fam : Family) (V : Fin 6 → Form k) : Prop where
   live : ∃ i,V i ≠ 0
   bounds : ∀ i : Fin 6, (V i).totalDegree ≤ deg i ∧ Raw.index (V i) ≤ wt i
-  heights : ∀ i : Fin 6, altitude 132120 (V i) < ceiling i
+  heights : ∀ i : Fin 6, altitude 132104 (V i) < ceiling i
   hits : ∀ z ∈ fam.labels, evaluate ((fam.g z).map ρ) V = 0
 
-theorem exists_equation (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120) :
+theorem exists_equation (ρ : K →+* k) (fam : Family) (fit : Fits fam 132104) :
     ∃ V, Result ρ fam V := by
   obtain ⟨V,hV,ne,hit⟩ := interpolate (grid ρ) (word ρ fam) IRSProfile.card_index
   have hc (i : Fin 6) : 0 < ceiling i := by unfold ceiling;omega

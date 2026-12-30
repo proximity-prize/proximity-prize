@@ -1669,7 +1669,7 @@ variable {steps extra price : ℕ}
 /-- Price the tangent degree at this row's actual weight. -/
 structure RapidReserve (r : Rate) (d b s price extra steps : ℕ) : Prop where
   upper : (r.c+1)*(r.surface+extra) ≤ price^2
-  room : r.wt d + steps ≤ (r.x-18808)*(r.surface+extra)
+  room : r.wt d + steps ≤ (r.x-18809)*(r.surface+extra)
   size : steps < 2130706433
   positive : 0 < steps
   tangent : b*(r.wt d*s) ≤ steps*43200
@@ -1687,7 +1687,7 @@ theorem reserveWide (hr : r.Valid b.d) (hb : b₀≤17) (hs : s≤3*b₀-5)
   let t := b₀*s
   let a := r.surface*t/43200+1
   let e := max a (65000-r.surface)
-  let x := r.x-18808
+  let x := r.x-18809
   have hx : 0<x := by have := hr.bounds;unfold x;omega
   have hstep : r.surface*t ≤ a*43200 := by unfold a;omega
   have hcut : a*43200 ≤ r.surface*t+43200 := by unfold a;omega
@@ -1748,9 +1748,9 @@ theorem Heavy.rapidFresh [CharP E 2130706433]
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ Q (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
-  have hw : 18808 < r.x := by omega
+  have hw : 18809 < r.x := by omega
   have he := spec.room
-  generalize hδ : (18808:ℕ) = δ₁ at hw he
+  generalize hδ : (18809:ℕ) = δ₁ at hw he
   have hc := Motion.controlled h₁ h₂ hm
   have hQ : Still (M₀.differential d) D steps Q := h.still hfee
     (t:=r.x-δ₁) (by omega) he (hJ.check hm rfl b hδ hw.le hn)
@@ -2196,8 +2196,8 @@ theorem rejectBase {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g 
     (hW : DoubleCut.spanIndex r₂ H = 2*r₂) (h₆ : u₁=6)
     (page : Basics σ b u₁ a w l e) (hr₂ : r₂=2 ∨ r₂=3)
     (hs : Mixed σ b u₁ a w l e u₁ n r)
-    (hd : d≤1049) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤1032) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47244*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   rcases hs with hs | hs
@@ -2211,7 +2211,7 @@ theorem rejectBase {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g 
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47244:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
   · obtain ⟨k,y,hu,hy,ho⟩ := hs
@@ -2225,7 +2225,7 @@ theorem rejectBase {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g 
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47244:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
 
@@ -2239,8 +2239,8 @@ theorem rejectD {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : C
     (hW : DoubleCut.spanIndex r₂ H = 2*r₂) (h₆ : u₁=6)
     (page : CardD σ b u₁ a w z₀ p₀ r₂ l e c)
     (hs : Mixed σ b u₁ a w l e u₁ n r)
-    (hd : d≤1049) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤1032) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47244*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   exact rejectBase hh g hn hp hr hpath he₂ hφ hf ρ h₀ hroof hW h₆ page.toBasics page.rule hs hd he ht

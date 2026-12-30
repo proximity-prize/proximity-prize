@@ -194,9 +194,9 @@ def fixed (p : Tariff) (k : ℕ) (w : Span) : Price :=
   let u := «over» unit (timesUp p.tax.curve (timesUp x x))
   let proper := «over» unit (max 6000000 (timesUp p.tax.proper (w.C+35*unit)))
   let q := p.pay w.r 0
-  if k=1 then ⟨w.time,q,0,0,proper,0,0,0,251*unit,0,0⟩
-  else if k=2 then ⟨w.time,q,0,0,0,«over» unit 3030000,0,0,251*unit,0,0⟩
-  else ⟨w.time,q,0,u,u,0,0,0,251*unit,0,w.H⟩
+  if k=1 then ⟨w.time,q,0,0,proper,0,0,0,265*unit,0,0⟩
+  else if k=2 then ⟨w.time,q,0,0,0,«over» unit 3030000,0,0,265*unit,0,0⟩
+  else ⟨w.time,q,0,u,u,0,0,0,265*unit,0,w.H⟩
 
 def direct (p : Tariff) (w : Span) (k l u cap top q : ℕ) : Price :=
   let a := perDegree l u cap top
@@ -204,7 +204,7 @@ def direct (p : Tariff) (w : Span) (k l u cap top q : ℕ) : Price :=
   let jet := k ≠ 9 ∧ k ≠ 11
   ⟨w.time,q,if jet then a else 0,if k=9 then 0 else b,b,a/2,
     if jet ∧ 0 < a then l else 0,if k ≠ 9 ∧ 0 < b then l/2 else 0,
-    251*unit,if k=10 then w.g else w.G,if k=10 then w.h else w.H⟩
+    265*unit,if k=10 then w.g else w.G,if k=10 then w.h else w.H⟩
 
 def inv (d r v : ℕ) :=
   let z := (unit+v+1)/2
@@ -218,15 +218,15 @@ def curvePrice (p : Tariff) (w : Span) (k l d v y : ℕ) : Price :=
     let u := «over» (f.low*reciprocalN (f.L₀*lowDegreeN d)) (lowDegreeN d)
     let q := p.project w.r (lowDegreeN d) w.C
     p.direct w k l u (if k=9 then w.C else if k=10 then min w.C w.h else w.H)
-      (if k=9 then 417619641 else 251*unit) q
+      (if k=9 then 417619641 else 265*unit) q
   else
     let h := w.H-l/2
     let n := reciprocalN (f.L₂*d)
     let u := if k=12 then «over» (f.high*n) (areaCostN d) else if k=13 then
       «over» unit (timesUp f.g₁ (timesUp d d)+timesUp f.g₂ (timesUp h h)+timesUp f.g₃ (timesUp d h))
       else 0
-    let top := if k=14 ∧ 0 < n then min (251*unit)
-      (timesUp f.d₁ (timesUp d h)+timesUp f.d₂ y) else 251*unit
+    let top := if k=14 ∧ 0 < n then min (265*unit)
+      (timesUp f.d₁ (timesUp d h)+timesUp f.d₂ y) else 265*unit
     let q := p.project w.r (if k=12 then jetDegreeN d else inv d w.r v) w.H
     p.direct w k l u w.H top q
 
@@ -371,7 +371,7 @@ private theorem pr_pow4 (x : Nat) : x ^ 4 = (x * x) * (x * x) := by
 private theorem pr_52152 : 52152 * unit = 5215200000000 := by decide
 private theorem pr_c35 : (3500000000 : Nat) = 35 * unit := by decide
 private theorem pr_c38 : (3800000000 : Nat) = 38 * unit := by decide
-private theorem pr_c251 : (25100000000 : Nat) = 251 * unit := by decide
+private theorem pr_c251 : (26500000000 : Nat) = 265 * unit := by decide
 private theorem pr_c303 : (3300330033 : Nat) = «over» unit 3030000 := by decide
 
 private theorem ble_eq_decide (a b : Nat) : Nat.ble a b = decide (a ≤ b) := by
@@ -833,7 +833,7 @@ private def directEarnedF (rate : Scheme) (hiV s_tax tj wG wH wg wh k l u cap to
   let frontVal := match k9 with | true => 0 | false => (match Nat.ble 1 b with | true => Nat.div l 2 | false => 0)
   let firstVal := match Nat.beq k 10 with | true => wg | false => wG
   let secondVal := match Nat.beq k 10 with | true => wh | false => wH
-  earnedFast rate hiV tj q gVal hVal b (Nat.div a 2) jetVal frontVal 25100000000 firstVal secondVal
+  earnedFast rate hiV tj q gVal hVal b (Nat.div a 2) jetVal frontVal 26500000000 firstVal secondVal
 
 private theorem directEarnedF_eq (m : Sheet) (w : Span) (k l u cap top q : Nat) :
     directEarnedF m.rate (m.law.hi * 500000) m.law.tax.s w.time w.G w.H w.g w.h k l u cap top q =
@@ -849,13 +849,13 @@ private theorem directEarnedF_eq (m : Sheet) (w : Span) (k l u cap top q : Nat) 
         (match Nat.beq k 9 with | true => 0 | false => b) b (Nat.div a 2)
         (match (match Nat.beq k 9 with | true => false | false => !(Nat.beq k 11)) with | true => (match Nat.ble 1 a with | true => l | false => 0) | false => 0)
         (match Nat.beq k 9 with | true => 0 | false => (match Nat.ble 1 b with | true => Nat.div l 2 | false => 0))
-        25100000000
+        26500000000
         (match Nat.beq k 10 with | true => w.g | false => w.G)
         (match Nat.beq k 10 with | true => w.h | false => w.H) =
       earnedFast m.rate (m.law.hi * 500000) w.time q
         (if k ≠ 9 ∧ k ≠ 11 then a else 0) (if k = 9 then 0 else b) b (a / 2)
         (if (k ≠ 9 ∧ k ≠ 11) ∧ 0 < a then l else 0) (if k ≠ 9 ∧ 0 < b then l / 2 else 0)
-        (251 * unit) (if k = 10 then w.g else w.G) (if k = 10 then w.h else w.H) by
+        (265 * unit) (if k = 10 then w.g else w.G) (if k = 10 then w.h else w.H) by
     exact this _ _
   intro a b
   have h1 : (match Nat.beq k 9 with | true => false | false => !(Nat.beq k 11)) = decide (k ≠ 9 ∧ k ≠ 11) := by
@@ -896,7 +896,7 @@ private theorem directEarnedF_eq (m : Sheet) (w : Span) (k l u cap top q : Nat) 
     | false =>
       have hne : ¬(1 ≤ b) := by intro h1; rw [Nat.ble_eq.mpr h1] at h; exact Bool.noConfusion h
       exact (decide_eq_false (by omega)).symm
-  have hfee : (25100000000 : Nat) = 251 * unit := by decide
+  have hfee : (26500000000 : Nat) = 265 * unit := by decide
   have hg : (match (match Nat.beq k 9 with | true => false | false => !(Nat.beq k 11)) with | true => a | false => 0) =
       (if k ≠ 9 ∧ k ≠ 11 then a else 0) := by
     rw [h1]; cases hc : decide (k ≠ 9 ∧ k ≠ 11) with
@@ -943,15 +943,15 @@ private def fixedEarnedF (m : Sheet) (hiV rectM slope10 relM tj wr wG wH wC k : 
   match Nat.beq k 1 with
   | true =>
     cbvNB (overF 100000000 (maxN 6000000 (timesUpF f.proper (Nat.add wC 3500000000)))) fun proper =>
-      earnedFast m.rate hiV tj q 0 0 proper 0 0 0 25100000000 0 0
+      earnedFast m.rate hiV tj q 0 0 proper 0 0 0 26500000000 0 0
   | false =>
     match Nat.beq k 2 with
     | true =>
-      earnedFast m.rate hiV tj q 0 0 0 3300330033 0 0 25100000000 0 0
+      earnedFast m.rate hiV tj q 0 0 0 3300330033 0 0 26500000000 0 0
     | false =>
       cbvNB (Nat.add (maxN wG wH) 3800000000) fun x =>
       cbvNB (overF 100000000 (timesUpF f.curve (timesUpF x x))) fun u =>
-        earnedFast m.rate hiV tj q 0 u u 0 0 0 25100000000 0 wH
+        earnedFast m.rate hiV tj q 0 u u 0 0 0 26500000000 0 wH
 
 private theorem fixedEarnedF_eq (m : Sheet) (w : Span) (k : Nat) :
     fixedEarnedF m (m.law.hi * 500000) (m.law.rect * 1000000) (10 * m.law.slope) (1000000 * m.law.rel)
@@ -1302,7 +1302,7 @@ private def curveLeafF (m : Sheet) (hiV rectM slope10 relM : Nat)
       cbvNB (overF (Nat.mul f.low (recipF (Nat.mul f.L₀ ld))) ld) fun u =>
       cbvNB (projectF f.base f.L f.C m.law.goal rectM slope10 relM wr ld wC) fun q =>
       let cap := match Nat.beq k 9 with | true => wC | false => match Nat.beq k 10 with | true => minN wC wh | false => wH
-      let top := match Nat.beq k 9 with | true => 417619641 | false => 25100000000
+      let top := match Nat.beq k 9 with | true => 417619641 | false => 26500000000
       directEarnedF m.rate hiV f.s tj wG wH wg wh k plo u cap top q
     | false =>
       cbvNB (Nat.sub wH (Nat.div plo 2)) fun h =>
@@ -1321,9 +1321,9 @@ private def curveLeafF (m : Sheet) (hiV rectM slope10 relM : Nat)
         cbvNB (match Nat.beq k 14 with
           | true =>
             match Nat.ble 1 n with
-            | true => minN 25100000000 (Nat.add (timesUpF f.d₁ (timesUpF d h)) (timesUpF f.d₂ y))
-            | false => 25100000000
-          | false => 25100000000) fun top =>
+            | true => minN 26500000000 (Nat.add (timesUpF f.d₁ (timesUpF d h)) (timesUpF f.d₂ y))
+            | false => 26500000000
+          | false => 26500000000) fun top =>
         cbvNB (projectF f.base f.L f.C m.law.goal rectM slope10 relM wr
           (match Nat.beq k 12 with | true => jetDegF d | false => invF d wr v) wH) fun q =>
         directEarnedF m.rate hiV f.s tj wG wH wg wh k plo u wH top q
@@ -1393,9 +1393,9 @@ private theorem curveLeafF_gt11_eq (m : Sheet) (w : Span) (lo d k v y h n : Nat)
        cbvNB (match Nat.beq k 14 with
          | true =>
            match Nat.ble 1 n with
-           | true => minN 25100000000 (Nat.add (timesUpF m.law.tax.d₁ (timesUpF d h)) (timesUpF m.law.tax.d₂ y))
-           | false => 25100000000
-         | false => 25100000000) fun top =>
+           | true => minN 26500000000 (Nat.add (timesUpF m.law.tax.d₁ (timesUpF d h)) (timesUpF m.law.tax.d₂ y))
+           | false => 26500000000
+         | false => 26500000000) fun top =>
        cbvNB (projectF m.law.tax.base m.law.tax.L m.law.tax.C m.law.goal (m.law.rect * 1000000) (10 * m.law.slope) (1000000 * m.law.rel) w.r
          (match Nat.beq k 12 with | true => jetDegF d | false => invF d w.r v) w.H) fun q =>
        directEarnedF m.rate (m.law.hi * 500000) m.law.tax.s w.time w.G w.H w.g w.h k lo u w.H top q) =
@@ -1406,7 +1406,7 @@ private theorem curveLeafF_gt11_eq (m : Sheet) (w : Span) (lo d k v y h n : Nat)
           «over» unit (timesUp m.law.tax.g₁ (timesUp d d) + timesUp m.law.tax.g₂ (timesUp h h) + timesUp m.law.tax.g₃ (timesUp d h))
           else 0)
         w.H
-        (if k = 14 ∧ 0 < n then min (251 * unit) (timesUp m.law.tax.d₁ (timesUp d h) + timesUp m.law.tax.d₂ y) else 251 * unit)
+        (if k = 14 ∧ 0 < n then min (265 * unit) (timesUp m.law.tax.d₁ (timesUp d h) + timesUp m.law.tax.d₂ y) else 265 * unit)
         (m.law.project w.r (if k = 12 then jetDegreeN d else Tariff.inv d w.r v) w.H))) := by
   have hrt :
       curveRootsF k 100000000 (timesUpF 119700000 d) v y n (overUpF (timesUpF (timesUp d d) h) n) =
@@ -1440,9 +1440,9 @@ private theorem curveLeafF_gt11_eq (m : Sheet) (w : Span) (lo d k v y h n : Nat)
         dsimp only; simp only [hn13, ↓reduceIte]
   have htopGen : ∀ (e : Nat),
       (match Nat.beq k 14 with
-       | true => match Nat.ble 1 n with | true => minN 25100000000 e | false => 25100000000
-       | false => 25100000000) =
-      (if k = 14 ∧ 0 < n then min (251 * unit) e else 251 * unit) := by
+       | true => match Nat.ble 1 n with | true => minN 26500000000 e | false => 26500000000
+       | false => 26500000000) =
+      (if k = 14 ∧ 0 < n then min (265 * unit) e else 265 * unit) := by
     intro e
     cases h14 : Nat.beq k 14 with
     | false =>
@@ -1464,10 +1464,10 @@ private theorem curveLeafF_gt11_eq (m : Sheet) (w : Span) (lo d k v y h n : Nat)
       (match Nat.beq k 14 with
        | true =>
          match Nat.ble 1 n with
-         | true => minN 25100000000 (Nat.add (timesUpF m.law.tax.d₁ (timesUpF d h)) (timesUpF m.law.tax.d₂ y))
-         | false => 25100000000
-       | false => 25100000000) =
-      (if k = 14 ∧ 0 < n then min (251 * unit) (timesUp m.law.tax.d₁ (timesUp d h) + timesUp m.law.tax.d₂ y) else 251 * unit) := by
+         | true => minN 26500000000 (Nat.add (timesUpF m.law.tax.d₁ (timesUpF d h)) (timesUpF m.law.tax.d₂ y))
+         | false => 26500000000
+       | false => 26500000000) =
+      (if k = 14 ∧ 0 < n then min (265 * unit) (timesUp m.law.tax.d₁ (timesUp d h) + timesUp m.law.tax.d₂ y) else 265 * unit) := by
     rw [htopGen, timesUpF_eq, timesUpF_eq, timesUpF_eq, pr_add]
   have harg :
       (match Nat.beq k 12 with | true => jetDegF d | false => invF d w.r v) =
@@ -1537,8 +1537,8 @@ private theorem curveLeafF_eq (m : Sheet) (p : Part) (k v y : Nat) (hk : 9 ≤ k
             have hn10 : k ≠ 10 := by intro h; subst h; exact Bool.noConfusion h10
             dsimp only; simp only [hn10, ↓reduceIte]
       have htop :
-          (match Nat.beq k 9 with | true => 417619641 | false => 25100000000) =
-          (if k = 9 then 417619641 else 251 * unit) := by
+          (match Nat.beq k 9 with | true => 417619641 | false => 26500000000) =
+          (if k = 9 then 417619641 else 265 * unit) := by
         cases h9 : Nat.beq k 9 with
         | true => dsimp only; simp only [Nat.eq_of_beq_eq_true h9, ↓reduceIte]
         | false =>
@@ -1923,7 +1923,7 @@ structure QuotePanel where
   scripts : List Script
 
 def QuotePanel.free (p : QuotePanel) : Price :=
-  ⟨p.stop,p.sheet.law.pay (p.stop-215000) 0,0,0,0,0,0,0,251*unit,0,0⟩
+  ⟨p.stop,p.sheet.law.pay (p.stop-215000) 0,0,0,0,0,0,0,265*unit,0,0⟩
 
 structure Verified (p : QuotePanel) : Prop where
   free : p.sheet.earned p.free = true

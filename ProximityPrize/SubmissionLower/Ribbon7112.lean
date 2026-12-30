@@ -1051,8 +1051,113 @@ def Card.overhead (c : Card) (R P A : ℕ → ℕ) (b : Bool) : ℕ :=
   let bill := (c.fans b).bill (c.rays b) R P
   diff A 0 c.o + bill c.o c.l + bill c.h c.e + diff A c.e c.f + bill c.f N
 
+namespace RibbonRapid
+private def lo (a b : ℕ) := match Nat.ble a b with
+  | true => a
+  | false => b
+private def hi (a b : ℕ) := match Nat.ble a b with
+  | true => b
+  | false => a
+private theorem lo_eq (a b : ℕ) : lo a b = min a b := by
+  by_cases h : a ≤ b
+  · rw [lo,Nat.ble_eq.mpr h,min_eq_left h]
+  · have hh : Nat.ble a b=false := Bool.eq_false_iff.mpr fun t => h (Nat.ble_eq.mp t)
+    rw [lo,hh,min_eq_right (by omega)]
+private theorem hi_eq (a b : ℕ) : hi a b = max a b := by
+  by_cases h : a ≤ b
+  · rw [hi,Nat.ble_eq.mpr h,max_eq_right h]
+  · have hh : Nat.ble a b=false := Bool.eq_false_iff.mpr fun t => h (Nat.ble_eq.mp t)
+    rw [hi,hh,max_eq_left (by omega)]
+private def ceilN (a b : ℕ) := Nat.div (Nat.sub (Nat.add a b) 1) b
+private def high (f : Table) := hi (hi (f false false) (f false true)) (hi (f true false) (f true true))
+private def low (f : Table) := lo (lo (f false false) (f false true)) (lo (f true false) (f true true))
+private def feeN («X» : Table) (a : ℕ) («Y» «Z» F : Table) : Table :=
+  let H := fun i j => ceilN (Nat.mul a (Nat.sub (Nat.add (Nat.add («Y» i j) 1) (F i j)) («Z» i j))) («X» i j)
+  let fee := ceilN (Nat.mul (Nat.sub (high «X») (low «X»)) (Nat.sub (high H) (low H))) (Nat.mul 4 (low «X»))
+  fun i j => Nat.add (H i j) fee
+private theorem fee_eq («X» : Table) (a : ℕ) («Y» «Z» F : Table) : feeN «X» a «Y» «Z» F = tax «X» a «Y» «Z» F := by
+  simp only [feeN,high,low,hi_eq,lo_eq]
+  rfl
+private def planeN (d : ℕ) (r : Ray) (k b : ℕ) : Plane :=
+  let m := Nat.sub (ceilN (Nat.mul r.T (Nat.add (Nat.mul (Nat.add d 1) (Nat.pow S 2))
+    (Nat.mul (Nat.sub d 1) (Nat.pow k 2)))) (Nat.mul (Nat.mul (Nat.mul 2 d) k) S)) r.a
+  ⟨k,m,hi b (ceilN m (Nat.add d 1))⟩
+private theorem plane_eq (d : ℕ) (r : Ray) (k b : ℕ) : planeN d r k b = plane d r k b := by
+  simp only [planeN,hi_eq]
+  rfl
+private def fieldN (slot width data : ℕ) := Nat.mod (Nat.shiftRight data slot) (Nat.shiftLeft 1 width)
+private def slotN (i j : Bool) : ℕ := Nat.add (if i then 118 else 0) (if j then 59 else 0)
+private def pointN (w : ℕ) (i j : Bool) := Nat.mul (fieldN (slotN i j) 20 w) 100
+private def rootN (w : ℕ) (i j : Bool) := fieldN (Nat.add (slotN i j) 20) 20 w
+private def widthN (w : ℕ) (i j : Bool) := Nat.mul (fieldN (Nat.add (slotN i j) 40) 19 w) 100
+private def pieceN (d w : ℕ) (r : Bool → Ray) (i : Bool) :=
+  planeN d (r i) (Nat.mul (fieldN (which i) 17 w) 1000)
+    (Nat.mul (fieldN (Nat.add (which i) 17) 22 w) 1000)
+private theorem piece_eq (d w : ℕ) (r : Bool → Ray) : pieceN d w r = piece d w r := by
+  funext b
+  rw [pieceN,plane_eq]
+  rfl
+private def fixN (d : ℕ) (a b : Plane) (g h : ℕ) :=
+  ceilN (Nat.mul (lhs d) (Nat.sub (Nat.add (Nat.mul a.α h) (Nat.mul b.α g))
+    (Nat.add (Nat.mul a.α g) (Nat.mul b.α h)))) (Nat.mul 12 S)
+private def powerN (d : ℕ) (r : Ray) (p : Plane) (j g v e : ℕ) : Bool :=
+  let k := Nat.mul 2 p.k
+  let xi := Nat.sub (Nat.mul (Nat.mul k (Nat.add r.a p.α)) S)
+    (Nat.mul r.T (Nat.add (Nat.pow S 2) (Nat.pow p.k 2)))
+  let eta := Nat.mul (Nat.mul k p.β) S
+  let num := Nat.sub (Nat.add (Nat.mul (Nat.add (Nat.add (Nat.add r.z r.a) p.β) e) (Nat.mul 3 S))
+    (Nat.mul (Nat.mul p.α (lhs d)) g)) (Nat.add (Nat.mul v (Nat.mul 3 S)) (Nat.mul (Nat.mul p.α (rhs d)) S))
+  let t := Nat.add d 2
+  Nat.ble (Nat.mul (Nat.mul (Nat.mul (Nat.pow (Nat.mul k num) t) (Nat.pow d d)) (Nat.pow S 4)) N)
+    (Nat.mul (Nat.mul (Nat.mul (Nat.mul (Nat.mul (Nat.pow t t) xi) eta) (Nat.pow r.T d)) j)
+      (Nat.pow (Nat.mul S (Nat.mul 3 S)) t))
+private theorem power_eq (d : ℕ) (r : Ray) (p : Plane) (j g v e : ℕ) :
+    powerN d r p j g v e = testPower d r p j g v e := by
+  unfold powerN testPower
+  apply Bool.eq_iff_iff.mpr
+  rw [Nat.ble_eq,decide_eq_true_iff]
+  rfl
+def strip (m : Env) (r : Bool → Ray) (l w : ℕ) : Output :=
+  let j := fun b : Bool => if b then right w else l
+  let p := pieceN m.d w r
+  let g := pointN w
+  let u := rootN w
+  let «X» := fun i b => Nat.add (widthN w i b) B
+  let R : Table := fun _ b => Nat.div (Nat.mul (j b) S) N
+  let «Y» : Table := fun i b => Nat.div (Nat.mul (g i b) (u i b)) W
+  let «Z» : Table := fun i b => Nat.div (Nat.mul (g i b) (Nat.pow (u i b) 2)) (Nat.pow W 2)
+  let U := feeN «X» B «Z» R (fun _ _ => 0)
+  let V := feeN «X» (Nat.add m.δ B) «Y» «Z» U
+  let H := feeN «X» (Nat.add m.s B) g «Y» V
+  let y := fun i b => Nat.add T₀ (hi (widthN w i b)
+    (ceilN (Nat.mul (Nat.mul 200 S) (Nat.sub (Nat.add S (H i b)) (g i b))) (Nat.mul m.v m.s)))
+  let e := fun b => fixN m.d (p false) (p true) (g false b) (g true b)
+  let test := decide (l < right w ∧ right w ≤ N) && forBoth fun i =>
+    testPlane m.d (r i) (p i) && forBoth fun b =>
+      decide (m.s ≤ widthN w i b ∧ 0 < g i b ∧ 0 < u i b ∧
+        Nat.mul (Nat.mul (g i b) (Nat.pow (u i b) 3)) N ≤ Nat.mul (Nat.mul (j b) S) (Nat.pow W 3)) &&
+        powerN m.d (r i) (p i) (j b) (g i b) (y i b) (e b)
+  let cost := fun i => Nat.add (Nat.mul (Nat.add (Nat.sub (right w) l) 1) (y i false))
+    (Nat.mul (Nat.sub (Nat.sub (right w) l) 1) (y i true))
+  ⟨test,cost false,cost true⟩
+theorem strip_eq (m : Env) (r : Bool → Ray) (l w : ℕ) : strip m r l w = check m r l w := by
+  simp only [strip,piece_eq,fee_eq,hi_eq,power_eq]
+  rfl
+def flow (m : Env) (r : Bool → Ray) (h : ℕ) : ℕ → List ℕ → Output
+  | l,[] => ⟨decide (l=h),0,0⟩
+  | l,w::ws =>
+    let o := strip m r l w
+    let t := flow m r h (right w) ws
+    ⟨o.accept && t.accept,Nat.add o.left t.left,Nat.add o.right t.right⟩
+theorem flow_eq (m : Env) (r : Bool → Ray) (h l : ℕ) (ws : List ℕ) :
+    flow m r h l ws = cascade m r h l ws := by
+  induction ws generalizing l with
+  | nil => rfl
+  | cons w ws ih => simp only [flow,cascade,strip_eq,ih] <;> rfl
+end RibbonRapid
+
 def Card.cert (c : Card) (m : Env) (M : ℕ) (R P A : ℕ → ℕ) : Bool :=
-  let cost := cascade m c.rays c.h c.l c.tape
+  let cost := RibbonRapid.flow m c.rays c.h c.l c.tape
   decide (c.o ≤ c.l ∧ c.l ≤ c.h ∧ c.h ≤ c.e ∧ c.e ≤ c.f ∧ c.f ≤ N ∧
     (0 < m.v ∨ c.l=c.h)) &&
     forBoth (fun b => (c.fans b).audit (m.d+1) (c.rays b) P) &&
@@ -1080,7 +1185,7 @@ theorem Card.bound {m : Env} {M : ℕ} {z a T : ℚ}
     (ht : T ≤ t.side (speed c.rays)) (hT : 0 < T)
     (H : Moving L (m.d+1) z a T)
     (hi : 0 < m.v → ∀ i < N, ∀ w, Admits m m.d z a T (rank i) w → L.density N i ≤ w) : False := by
-  simp only [cert,Bool.and_eq_true,forBoth_iff,decide_eq_true_eq] at ok
+  simp only [cert,RibbonRapid.flow_eq,Bool.and_eq_true,forBoth_iff,decide_eq_true_eq] at ok
   obtain ⟨⟨⟨⟨ho,hl,hh,he,hf,hv⟩,hok⟩,hc⟩,hA,hB⟩ := ok
   let J := cascade m c.rays c.h c.l c.tape
   have hj : 2*segment c.l c.h (L.density N) ≤ J.cost t := by
@@ -1565,15 +1670,15 @@ def highBill2 : Terms (17484/1000) where
     convert okH2 using 1
     norm_num [Lens.cutoff,Projection.lens,topRate,mH2]
 def mG3 : Motion :=
-  ⟨3,(3219/200),(179983597752/1332089297027),(88024/21672),(72420900145461/33302232425675),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
+  ⟨3,(3219/200),(179983597752/1332089297027),(88024/21672),(72420900145461/33302232425675),11,(127445/100000000),(3/100),Or.inl rfl,
     by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dG3 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2174656017643631204346,2318720675983719392775,23180339,10333645752503031,22587668,5981749139843208,1066247101689301093078,197696001603966473123,435537404482674506908⟩
+def dG3 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2174656017643631204346,2318720675983719392775,23180339,10333645752503031,22587668,5981749139843208,1066247101689301093078,197696001603966473123,436891162490600556681⟩
 theorem okG3 : dG3.Valid mG3 100000000 (109/100) := by
   constructor <;> norm_num [dG3,mG3,rat]
 def mH3 : Motion :=
-  ⟨4,(3219/200),(179983597752/1332089297027),(88024/28896),(96561200193948/33302232425675),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
+  ⟨4,(3219/200),(179983597752/1332089297027),(88024/28896),(96561200193948/33302232425675),11,(127445/100000000),(303/10000),Or.inr rfl,
     by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dH3 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2174656017643631204346,2318720675983719392775,30907118,7750234314377273,30116891,4486311854882406,1066247101689301093078,263594668805288630830,1022163325518561365680⟩
+def dH3 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2174656017643631204346,2318720675983719392775,30907118,7750234314377273,30116891,4486311854882406,1066247101689301093078,263594668805288630830,1025340462024145054183⟩
 theorem okH3 : dH3.Valid mH3 100000000 (109/100) := by
   constructor <;> norm_num [dH3,mH3,rat]
 def highBill3 : Terms (16095/1000) where

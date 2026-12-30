@@ -32,10 +32,10 @@ abbrev currents : ℕ → Sea.Mode
   | _ => rowMode4
 
 def finish : ℕ → ℕ
-  | 0 => 1124
-  | 1 => 1081
-  | 2 => 1050
-  | 3 => 1589
+  | 0 => 1165
+  | 1 => 1096
+  | 2 => 1066
+  | 3 => 1643
   | _ => 5516
 
 def Received (k : ℕ) (j : ℕ) :=
@@ -61,7 +61,7 @@ theorem fee {k j : ℕ} (hk : k ≤ 4) (hj : j < (desk k).book.size)
     (sub : Γ ⊆ t) (hon : On g w P Γ)
     (p : PlaneLaw P F 1) (v : InGraph P F H) (lt : TwoLight P)
     (cov : ((desk k).book.row j).covers (planeX F) (planeY F) (planeA F) (planeB F))
-    (hn : 0 ≤ N) (hu : N ≤ 251) (hc : N*Census.scale ≤ Γ.card)
+    (hn : 0 ≤ N) (hu : N ≤ 265) (hc : N*Census.scale ≤ Γ.card)
     (q₄ : planeX F = 4 → planeY F = 1 → planeB F ≤ 30 →
        Γ.card ≤ 392000*(2130706433*planeB F+30100))
     (q₃ : 3 ≤ planeY F → 0 < tinyFee (planeX F) (planeY F) →
@@ -92,13 +92,13 @@ theorem fee {k j : ℕ} (hk : k ≤ 4) (hj : j < (desk k).book.size)
 
 open Atlas71.Physical.Mixed.Numeric
 
-theorem sailing (pk : Packet72 g w t h) (hl : 1049 ≤ h) (hu : h ≤ 5516)
-    (hm : m ≤ h) (clr : 1125 ≤ h ∨ m < 908) (lf : CommonLift g w t h m) :
+theorem sailing (pk : Packet72 g w t h) (hl : 1033 ≤ h) (hu : h ≤ 5516)
+    (hm : m ≤ h) (clr : 1166 ≤ h ∨ m < 827) (lf : CommonLift g w t h m) :
     let k := Atlas71.Physical.Mixed.Numeric.band h m
     let z := currents k
     @Sea.Site z g w t (h-z.shift) ∧ h-z.shift ≤ finish k ∧
     Quintic.Catalog.mainBand h m = decide (k = 0) ∧
-    (z.start = 1590 → ((factor72 k:ℚ)/1000) < 1595/100) := by
+    (z.start = 1644 → ((factor72 k:ℚ)/1000) < 1595/100) := by
   let k := Atlas71.Physical.Mixed.Numeric.band h m
   let z := currents k
   have ht : z.shift ≤ h := z.small.trans (by omega)
@@ -106,7 +106,7 @@ theorem sailing (pk : Packet72 g w t h) (hl : 1049 ≤ h) (hu : h ≤ 5516)
   have a : z.start ≤ h-z.shift ∧ h-z.shift ≤ finish k ∧
       2*h+m ≤ 3*(h-z.shift) ∧ 3*(h-z.shift) ≤ z.tip+(h-z.shift) ∧
       47284+h ≤ z.tip+(h-z.shift)+2*m ∧
-      Quintic.Catalog.mainBand h m = decide (k = 0) ∧ (z.start = 1590 → k = 4) := by
+      Quintic.Catalog.mainBand h m = decide (k = 0) ∧ (z.start = 1644 → k = 4) := by
     have hk : k ≤ 4 := by unfold k Atlas71.Physical.Mixed.Numeric.band;split_ifs <;> decide
     have hw : k = Atlas71.Physical.Mixed.Numeric.band h m := rfl
     unfold z
@@ -114,25 +114,25 @@ theorem sailing (pk : Packet72 g w t h) (hl : 1049 ≤ h) (hu : h ≤ 5516)
     unfold Atlas71.Physical.Mixed.Numeric.band at hw
     unfold Quintic.Catalog.mainBand
     interval_cases n
-    · change 1091 ≤ h-0 ∧ h-0 ≤ 1124 ∧ 2*h+m ≤ 3*(h-0) ∧
-        3*(h-0) ≤ 45468+(h-0) ∧ 47284+h ≤ 45468+(h-0)+2*m ∧
-        decide (h ≤ 1124 ∧ 908 ≤ m) = decide (0 = 0) ∧ (1091 = 1590 → 0 = 4)
+    · change 1135 ≤ h-0 ∧ h-0 ≤ 1165 ∧ 2*h+m ≤ 3*(h-0) ∧
+        3*(h-0) ≤ 45630+(h-0) ∧ 47284+h ≤ 45630+(h-0)+2*m ∧
+        decide (h ≤ 1165 ∧ 827 ≤ m) = decide (0 = 0) ∧ (1135 = 1644 → 0 = 4)
       split_ifs at hw <;> norm_num at hw <;> norm_num <;> omega
-    · change 1006 ≤ h-43 ∧ h-43 ≤ 1081 ∧ 2*h+m ≤ 3*(h-43) ∧
-        3*(h-43) ≤ 45689+(h-43) ∧ 47284+h ≤ 45689+(h-43)+2*m ∧
-        decide (h ≤ 1124 ∧ 908 ≤ m) = decide (1 = 0) ∧ (1006 = 1590 → 1 = 4)
+    · change 964 ≤ h-69 ∧ h-69 ≤ 1096 ∧ 2*h+m ≤ 3*(h-69) ∧
+        3*(h-69) ≤ 45879+(h-69) ∧ 47284+h ≤ 45879+(h-69)+2*m ∧
+        decide (h ≤ 1165 ∧ 827 ≤ m) = decide (1 = 0) ∧ (964 = 1644 → 1 = 4)
       split_ifs at hw <;> norm_num at hw <;> norm_num <;> omega
-    · change 975 ≤ h-74 ∧ h-74 ≤ 1050 ∧ 2*h+m ≤ 3*(h-74) ∧
-        3*(h-74) ≤ 47358+(h-74) ∧ 47284+h ≤ 47358+(h-74)+2*m ∧
-        decide (h ≤ 1124 ∧ 908 ≤ m) = decide (2 = 0) ∧ (975 = 1590 → 2 = 4)
+    · change 934 ≤ h-99 ∧ h-99 ≤ 1066 ∧ 2*h+m ≤ 3*(h-99) ∧
+        3*(h-99) ≤ 47383+(h-99) ∧ 47284+h ≤ 47383+(h-99)+2*m ∧
+        decide (h ≤ 1165 ∧ 827 ≤ m) = decide (2 = 0) ∧ (934 = 1644 → 2 = 4)
       split_ifs at hw <;> norm_num at hw <;> norm_num <;> omega
-    · change 1125 ≤ h-0 ∧ h-0 ≤ 1589 ∧ 2*h+m ≤ 3*(h-0) ∧
+    · change 1166 ≤ h-0 ∧ h-0 ≤ 1643 ∧ 2*h+m ≤ 3*(h-0) ∧
         3*(h-0) ≤ 47284+(h-0) ∧ 47284+h ≤ 47284+(h-0)+2*m ∧
-        decide (h ≤ 1124 ∧ 908 ≤ m) = decide (3 = 0) ∧ (1125 = 1590 → 3 = 4)
+        decide (h ≤ 1165 ∧ 827 ≤ m) = decide (3 = 0) ∧ (1166 = 1644 → 3 = 4)
       split_ifs at hw <;> norm_num at hw <;> norm_num <;> omega
-    · change 1590 ≤ h-0 ∧ h-0 ≤ 5516 ∧ 2*h+m ≤ 3*(h-0) ∧
+    · change 1644 ≤ h-0 ∧ h-0 ≤ 5516 ∧ 2*h+m ≤ 3*(h-0) ∧
         3*(h-0) ≤ 47284+(h-0) ∧ 47284+h ≤ 47284+(h-0)+2*m ∧
-        decide (h ≤ 1124 ∧ 908 ≤ m) = decide (4 = 0) ∧ (1590 = 1590 → 4 = 4)
+        decide (h ≤ 1165 ∧ 827 ≤ m) = decide (4 = 0) ∧ (1644 = 1644 → 4 = 4)
       split_ifs at hw <;> norm_num at hw <;> norm_num <;> omega
   obtain ⟨ha,hb,hc,hd,he,hf,hg⟩ := a
   refine ⟨⟨hh.symm ▸ pk,by omega,by omega,ha,by have := z.small;omega,?_⟩,hb,hf,?_⟩
@@ -222,7 +222,7 @@ theorem more72 (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d) (v : InGraph P
   have h₂ : (planeB F:ℚ) < 18 := by exact_mod_cast Nat.lt_of_not_ge h
   linarith only [hh,he,hb',hf',h₁,h₂,a.size,hm]
 
-theorem budget72 (tot : 250220000000000000 = t.card) : 0 ≤ r.N ∧ r.N ≤ 251 := by
+theorem budget72 (tot : 264940000000000000 = t.card) : 0 ≤ r.N ∧ r.N ≤ 265 := by
   have h₁ := (mul_nonneg (val_nn _) q.degrees.2.2.1).trans q.high.le
   have h₂ := q.count.trans (Nat.cast_le (α:=ℚ) |>.mpr (Finset.card_le_card q.subset))
   rw [← tot] at h₂
@@ -301,8 +301,8 @@ variable {g : Decoders} {w : K} {t Γ : Finset K} {h m : ℕ} {H : Raw}
 theorem Live72.lastGraph (q : Live72 g w t Γ h P r)
     (f : Fence72 r P ((Port.factor72 (Atlas71.Physical.Mixed.Numeric.band h m):ℚ)/1000))
     (hk : Atlas71.Physical.Mixed.Numeric.band h m ≤ 4) (hi : i ∈ Settlement.lane (Atlas71.Physical.Mixed.Numeric.band h m))
-    (hm : m ≤ h) (tot : 250220000000000000 = t.card)
-    (pr : Quintic.Catalog.Price5 g w t h m) (clr : 1125 ≤ h ∨ m < 908) (lf : CommonLift g w t h m)
+    (hm : m ≤ h) (tot : 264940000000000000 = t.card)
+    (pr : Quintic.Catalog.Price5 g w t h m) (clr : 1166 ≤ h ∨ m < 827) (lf : CommonLift g w t h m)
     (pay : Physical72 (venue (Atlas71.Physical.Mixed.Numeric.band h m) i) P r)
     (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F 1)
     (hy : 1 ≤ planeY F) (hx : planeY F = 1 → 4 ≤ planeX F) (v : InGraph P F H) :
@@ -332,8 +332,8 @@ theorem Live72.axisRoute (q : Live72 g w t Γ h P r)
     (axis : isAxis P = true)
     (f : Fence72 r P ((Port.factor72 (Atlas71.Physical.Mixed.Numeric.band h m):ℚ)/1000))
     (hk : Atlas71.Physical.Mixed.Numeric.band h m ≤ 4) (hi : i ∈ Settlement.lane (Atlas71.Physical.Mixed.Numeric.band h m))
-    (hm : m ≤ h) (tot : 250220000000000000 = t.card)
-    (pr : Quintic.Catalog.Price5 g w t h m) (clr : 1125 ≤ h ∨ m < 908) (lf : CommonLift g w t h m)
+    (hm : m ≤ h) (tot : 264940000000000000 = t.card)
+    (pr : Quintic.Catalog.Price5 g w t h m) (clr : 1166 ≤ h ∨ m < 827) (lf : CommonLift g w t h m)
     (pay : Physical72 (venue (Atlas71.Physical.Mixed.Numeric.band h m) i) P r)
     (tune : Tuning72 (venue (Atlas71.Physical.Mixed.Numeric.band h m) i).sheet.law.phase h) :
     Live72.Outlet72 (venue (Atlas71.Physical.Mixed.Numeric.band h m) i) P r := by
@@ -430,7 +430,7 @@ end
 
 namespace ProximityPrize.Benchmark
 open Atlas71.Physical.Mixed.Numeric
-theorem upper15 : GoalPacket7101.ExcludeAt 250220000000000000 1125 5516 := by
+theorem upper15 : GoalPacket7101.ExcludeAt 264940000000000000 1166 5516 := by
   have col : Reported72 := reported (group_allocated (classified_groups (shaped finalShape)))
   intro r g t B V F a w c n u lo hi
   exact exclude_reported col c n u lo hi

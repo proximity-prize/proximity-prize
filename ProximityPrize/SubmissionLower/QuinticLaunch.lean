@@ -49,7 +49,7 @@ theorem small_range {u : ℕ} (h : 3≤u) (hi : u≤59) :
   exact of_decide_eq_true (checked hc (show i < 57 by omega))
 
 theorem Launch.fast_first (h : Launch ρ fam F E) (hc : fam.labels.card = 250220000000000000)
-    (fit : Fits fam 132120) (g : Concrete k fam jets)
+    (fit : Fits fam 132104) (g : Concrete k fam jets)
     (mode : (F.totalDegree ≤ 137 ∧ Raw.index F ≤ 61) ∨ (MoreData (ρ:=ρ) g ∧
         ((F.totalDegree ≤ 222 ∧ Raw.index F ≤ 96) ∨ MotionData (ρ:=ρ) g))) :
     ∃ H, Atom F H ∧ ((Raw.index H ≤ 12 ∧ H.totalDegree ≤ broad.limit (Raw.index H)) ∨
@@ -70,7 +70,7 @@ theorem Launch.fast_first (h : Launch ρ fam F E) (hc : fam.labels.card = 250220
     have hq := fun x hx => (site_mem.mp (show x ∈ sites fam jets 1 H from hx)).1.2
     have hx := (degree_factor h.ne hH.divides).trans h.low
     have hi := (index_factor h.ne hH.divides).trans h.thin
-    have hu : PolyBox k (204*178324) (toE H) :=
+    have hu : PolyBox k (204*178315) (toE H) :=
       polyBox_map (altitude_iff.mp ((altitude_factors _ h.ne hH.divides).trans h.head.le))
     have bill : bill15 (Raw.index H) ≤ (sites fam jets 1 H).card := by
       rw [sites_one]

@@ -672,7 +672,7 @@ theorem pass6x12r2p2q6m4h1 : Credit ⟨1000000,16,18000512,12468366464000⟩ 12 
   intro n hn hm
   interval_cases n
   · exact cliff6x12m16r18000512z12468366464000p2
-theorem tax6x12r2p2q6m4q6a0 : Fee 12 6 2 2 6 1 345000 136975 29587 59170 4227027 4004 166086203469082208592586 := by
+theorem tax6x12r2p2q6m4q6a0 : Fee 12 6 2 2 6 1 345000 136975 29587 59170 4227027 4004 163608985481603202053183 := by
   intro σ hs
   rw [Affine.Stage,if_neg (by decide : ¬(1:ℕ)=0),if_pos rfl] at hs
   obtain ⟨fast,x,rfl⟩ := hs
@@ -681,14 +681,14 @@ theorem tax6x12r2p2q6m4q6a0 : Fee 12 6 2 2 6 1 345000 136975 29587 59170 4227027
   · exact Affine.leaf6x12r2p2q6m4a0e2
   · exact Affine.leaf6x12r2p2q6m4a0e1
   · exact Affine.leaf6x12r2p2q6m4a0e0
-theorem place6x12r2p2q6m4h0q6 : Glade 12 6 2 2 6 2 2 1 1572852 1723071 := glade pass6x12r2p2q6m4h0 tax6x12r2p2q6m4q6a0 grove6x12r2p2q6m4h0
-theorem place6x12r2p2q6m4h1q6 : Glade 12 6 2 2 6 2 2 1 1723071 2155440 := glade pass6x12r2p2q6m4h1 tax6x12r2p2q6m4q6a0 grove6x12r2p2q6m4h1
+theorem place6x12r2p2q6m4h0q6 : Glade 12 6 2 2 6 2 2 1 1572852 1715605 := glade pass6x12r2p2q6m4h0 tax6x12r2p2q6m4q6a0 grove6x12r2p2q6m4h0
+theorem place6x12r2p2q6m4h1q6 : Glade 12 6 2 2 6 2 2 1 1715605 2155440 := glade pass6x12r2p2q6m4h1 tax6x12r2p2q6m4q6a0 grove6x12r2p2q6m4h1
 theorem glade6x12r2p2q6m4w6 : Glade 12 6 2 2 6 2 2 1 1572852 2155440 := (Glade.join place6x12r2p2q6m4h0q6 place6x12r2p2q6m4h1q6)
 theorem pass6x12r2p3q6m7h0 : Credit ⟨1000000,16,20000512,13719822464000⟩ 12 6 2 3 3 3 := by
   intro n hn hm
   interval_cases n
   · exact cliff6x12m16r20000512z13719822464000p3
-theorem tax6x12r2p3q6m7q6a0 : Fee 12 6 2 3 6 1 345000 138000 30912 61821 3849268 4101 182800938286734205649196 := by
+theorem tax6x12r2p3q6m7q6a0 : Fee 12 6 2 3 6 1 345000 138000 30912 61821 3849268 4101 180081939622625141325134 := by
   intro σ hs
   rw [Affine.Stage,if_neg (by decide : ¬(1:ℕ)=0),if_pos rfl] at hs
   obtain ⟨fast,x,rfl⟩ := hs
@@ -706,7 +706,7 @@ theorem pass6x12r1p2q5m4h0 : Credit ⟨1000000,16,21000512,13341634464000⟩ 12 
   · exact cliff6x12m16r21000512z13341634464000p4
   · exact cliff6x12m16r21000512z13341634464000p5
   · exact cliff6x12m16r21000512z13341634464000p6
-theorem tax6x12r1p2q5m4q5a0 : Fee 12 6 1 2 5 5 345000 141329 40985 64587 3508650 4657 110756258337115783890955 := by
+theorem tax6x12r1p2q5m4q5a0 : Fee 12 6 1 2 5 5 345000 143729 40985 64587 3508650 4657 113681388795234705274226 := by
   exact Timber.leaf6x12r1p2q5m4a0q5
 theorem place6x12r1p2q5m4h0q5 : Glade 12 6 1 2 5 3 6 5 1572852 2155440 := glade pass6x12r1p2q5m4h0 tax6x12r1p2q5m4q5a0 grove6x12r1p2q5m4h0
 theorem glade6x12r1p2q5m4w5 : Glade 12 6 1 2 5 3 6 5 1572852 2155440 := place6x12r1p2q5m4h0q5
@@ -714,7 +714,7 @@ theorem pass6x12r1p3q6m4h0 : Credit ⟨1000000,16,20000512,13719822464000⟩ 12 
   intro n hn hm
   interval_cases n
   · exact cliff6x12m16r20000512z13719822464000p3
-theorem tax6x12r1p3q6m4q6a0 : Fee 12 6 1 3 6 5 345000 141329 37756 56673 3577067 4587 114514006490852348694102 := by
+theorem tax6x12r1p3q6m4q6a0 : Fee 12 6 1 3 6 5 345000 141329 37756 56673 3577067 4587 112952239598822962588715 := by
   exact Timber.leaf6x12r1p3q6m4a0q6
 theorem place6x12r1p3q6m4h0q6 : Glade 12 6 1 3 6 3 3 5 1572852 2155440 := glade pass6x12r1p3q6m4h0 tax6x12r1p3q6m4q6a0 grove6x12r1p3q6m4h0
 theorem glade6x12r1p3q6m4w6 : Glade 12 6 1 3 6 3 3 5 1572852 2155440 := place6x12r1p3q6m4h0q6

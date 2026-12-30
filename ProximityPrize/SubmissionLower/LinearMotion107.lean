@@ -276,8 +276,8 @@ theorem rejectPairExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ fa
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈DoubleCut.roofC φ l a w w w 2 (2*n+1))
     (page : Affine.Basics (Affine.lane χ) b u₁ a w l e)
     (hs : Affine.MixedPair χ b u₁ z₀ 0 l e n r)
-    (hd : d≤1049) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤1032) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47244*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   obtain ⟨k,y,hu,hy,ho|ho⟩ := hs
@@ -290,7 +290,7 @@ theorem rejectPairExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ fa
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47244:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
   · obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope page.positive
@@ -303,7 +303,7 @@ theorem rejectPairExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ fa
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47244:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
 
@@ -360,8 +360,8 @@ theorem rejectWide {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g 
     (hW : DoubleCut.spanIndex r₂ H = 2*r₂) (h₆ : u₁=6)
     (page : Basics σ b u₁ a w l e) (hRule : r₂=2 ∨ r₂=3)
     (hs : Mixed σ b u₁ a w l e u₁ n r)
-    (hd : d≤1049) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤1032) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47244*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   rcases hs with hs | hs
@@ -375,7 +375,7 @@ theorem rejectWide {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g 
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47244:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
   · obtain ⟨k,y,hu,hy,ho⟩ := hs
@@ -389,7 +389,7 @@ theorem rejectWide {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g 
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47244:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
 
@@ -548,7 +548,7 @@ variable {a b w z p r u i j t l y g d c q v χ L h M : ℕ}
 variable {k : Info} {s : Sheet} {x : Window}
 
 def Info.common (k : Info) (M : ℕ) :=
-  if k.gap=1 then M*178324 else 0
+  if k.gap=1 then M*178315 else 0
 def Info.double (k : Info) (M : ℕ) :=
   if k.u=6 ∧ k.b≤9 ∧ M=7 then 1284933 else
   if k.u=6 ∧ k.b≤10 ∧ M=8 then 1441783 else 0
@@ -687,14 +687,17 @@ theorem page {xs : List Node} (h : pageMix b u a w l d i j xs=true)
   exact (RowPlan.scaled_sound (FourthMotion.sound ok.1 ok.2.1 hn) (Nat.zero_le _) (by omega) ha).trans
     (of_decide_eq_true he)
 
-def steps (mask : Bool) (b u a w z p f l d c g i j : ℕ) : List Bevel.Window → Bool
+def agreementPay : Stipend := ⟨fun M => M*178315, fun _ => 0⟩
+
+def steps (fund : Stipend) (mask : Bool) (b u a w z p f l d c g i j : ℕ) : List Bevel.Window → Bool
   | [] => decide (j≤ i)
-  | y :: ys => decide (y.lower≤ i ∧ i≤y.upper ∧ (mask=true → y.trim=0)) && y.quad empty b u g a w z p (2*z) f l d c &&
-    steps mask b u a w z p f l d c g (y.upper+1) j ys
-def Reach (mask : Bool) (b u a w z p f l d c g i j : ℕ) :=
-  ∀ L, i≤L → L<j → ∃ x : Bevel.Window, x.quad empty b u g a w z p (2*z) f l d c=true ∧ x.lower≤L ∧ L≤x.upper ∧ (mask=true → x.trim=0)
-theorem reach {mask : Bool} {xs : List Bevel.Window} (h : steps mask b u a w z₀ p f l d c g i j xs=true) :
-    Reach mask b u a w z₀ p f l d c g i j := by
+  | y :: ys => decide (y.lower≤ i ∧ i≤y.upper ∧ (mask=true → y.trim=0)) && y.quad fund b u g a w z p (2*z) f l d c &&
+    steps fund mask b u a w z p f l d c g (y.upper+1) j ys
+def Reach (fund : Stipend) (mask : Bool) (b u a w z p f l d c g i j : ℕ) :=
+  ∀ L, i≤L → L<j → ∃ x : Bevel.Window, x.quad fund b u g a w z p (2*z) f l d c=true ∧ x.lower≤L ∧ L≤x.upper ∧ (mask=true → x.trim=0)
+variable {fund : Stipend}
+theorem reach {mask : Bool} {xs : List Bevel.Window} (h : steps fund mask b u a w z₀ p f l d c g i j xs=true) :
+    Reach fund mask b u a w z₀ p f l d c g i j := by
   intro L hl hr
   induction xs generalizing i with
   | nil => simp only [steps,decide_eq_true_eq] at h;omega
@@ -704,22 +707,22 @@ theorem reach {mask : Bool} {xs : List Bevel.Window} (h : steps mask b u a w z�
     · exact ⟨y,h.1.2,h.1.1.1.trans hl,hm,h.1.1.2.2⟩
     exact ih h.2 (by omega)
 
-def Block (b u a w z p f l d c i j : ℕ) :=
-  ∀ L g, i≤L → L<j → g≤u → ∃ (t : ℕ) (x : Bevel.Window), x.quad empty b u t a w z p (2*z) f l d c=true ∧
+def Block (fund : Stipend) (b u a w z p f l d c i j : ℕ) :=
+  ∀ L g, i≤L → L<j → g≤u → ∃ (t : ℕ) (x : Bevel.Window), x.quad fund b u t a w z p (2*z) f l d c=true ∧
     x.lower≤L ∧ L≤x.upper ∧ g≤t ∧ (t=g ∨ t=u ∧ x.trim=0)
 
-theorem wide (h : Reach true b u a w z₀ p f l d c u i j) :
-    Block b u a w z₀ p f l d c i j := by
+theorem wide (h : Reach fund true b u a w z₀ p f l d c u i j) :
+    Block fund b u a w z₀ p f l d c i j := by
   intro L g hl hr hg
   obtain ⟨x,hx,h₁,h₂,h₃⟩ := h L hl hr
   exact ⟨u,x,hx,h₁,h₂,hg,.inr ⟨rfl,h₃ rfl⟩⟩
-theorem narrow (h : ∀ g≤u,Reach false b u a w z₀ p f l d c g i j) :
-    Block b u a w z₀ p f l d c i j := by
+theorem narrow (h : ∀ g≤u,Reach fund false b u a w z₀ p f l d c g i j) :
+    Block fund b u a w z₀ p f l d c i j := by
   intro L g hl hr hg
   obtain ⟨x,hx,h₁,h₂,_⟩ := h g hg L hl hr
   exact ⟨g,x,hx,h₁,h₂,le_rfl,.inl rfl⟩
-theorem glue (ha : Block b u a w z₀ p f l d c i j) (hb : Block b u a w z₀ p f l d c j i') :
-    Block b u a w z₀ p f l d c i i' := by
+theorem glue (ha : Block fund b u a w z₀ p f l d c i j) (hb : Block fund b u a w z₀ p f l d c j i') :
+    Block fund b u a w z₀ p f l d c i i' := by
   intro L g hl hr hg
   rcases lt_or_ge L j with he|he
   · exact ha L g hl he hg
@@ -798,7 +801,7 @@ theorem widthSix (P : MvPolynomial Coord E) (hh : P≠0) :
   omega
 
 def HemlockLane (b u r f q i j : ℕ) :=
-  ∀ h L g, h≤1049 → (131071+h)*b≤L → i≤L → L<j → g≤u →
+  ∀ h L g, h≤1032 → (131071+h)*b≤L → i≤L → L<j → g≤u →
   (∃ a w z₀ p l d c v t, ∃ x : Bevel.Window,
     r=2 ∧ u≤7 ∧ 6≤q ∧ q≤v ∧ Hemlock.Page b u f v a w z₀ p l d c ∧
     x.quad Hemlock.empty b u t a w z₀ p (2*z₀) f l d c=true ∧
@@ -820,7 +823,7 @@ theorem HemlockLane.lift (t : ShoreLane b u r f q i j) : HemlockLane b u r f q i
   fun h L g hh hd hl hr hg => .inr (t h L g hh hd hl hr hg)
 
 theorem HemlockLane.card (hc : Hemlock.Page b u f v a w z₀ p l d c)
-    (hx : Hemlock.Block b u a w z₀ p f l d c i j) (h : r=2 ∧ u≤7 ∧ 6≤q ∧ q≤v) :
+    (hx : Hemlock.Block Hemlock.empty b u a w z₀ p f l d c i j) (h : r=2 ∧ u≤7 ∧ 6≤q ∧ q≤v) :
     HemlockLane b u r f q i j := by
   intro h₀ L g hh hd hl hr hg
   obtain ⟨t,x,hm⟩ := hx L g hl hr hg
@@ -836,8 +839,8 @@ theorem Trace.haltHemlock (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
     (hp : HemlockPlan H.totalDegree (Raw.index H)) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132120 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178324 := by
+  have hd : d≤132104 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178315 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨hl,hr⟩ := ends hh
@@ -851,7 +854,7 @@ theorem Trace.haltHemlock (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   rw [base_top] at hsix
   have hchoose := hp _ _ _ hl hr hm hw hspan.1 hspan.2.1 hspan.2.2 hsix D.natDegree (altitude d H)
     (topSlope H-H.totalDegree) τ.short hd'
-    ((Nat.mul_le_mul_right _ (Nat.le_add_right ..)).trans hd') (Nat.lt_succ_of_le hL) (by omega)
+    ((Nat.mul_le_mul_right _ (Nat.le_add_right ..)).trans hd') (Nat.lt_succ_of_le (Nat.le_trans hL (Nat.mul_le_mul_left _ (by decide : 178315 ≤ 178324)))) (by omega)
   obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
   choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
   obtain ⟨table⟩ := g.table

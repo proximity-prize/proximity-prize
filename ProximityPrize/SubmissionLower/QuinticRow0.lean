@@ -12,14 +12,14 @@ namespace Aster71.Contact.JointSeed.Quintic
 open Finset
 open scoped Classical
 section
-private theorem data0_0r0 : subtotal 0 (capacity 0) 0 = 752215903992 := by decide +kernel
-private theorem data0_0r1 : subtotal 0 (capacity 0) 1 = 689995751016 := by decide +kernel
-private theorem data0_0r2 : subtotal 0 (capacity 0) 2 = 629767172688 := by decide +kernel
-private theorem data0_0r3 : subtotal 0 (capacity 0) 3 = 571607378520 ∧ subtotal 0 (capacity 0) 4 = 515593578024 ∧ subtotal 0 (capacity 0) 5 = 461802980712 := by decide +kernel
-private theorem data0_0r6 : subtotal 0 (capacity 0) 6 = 410312796096 ∧ subtotal 0 (capacity 0) 7 = 361200233688 ∧ subtotal 0 (capacity 0) 8 = 314542503000 ∧ subtotal 0 (capacity 0) 9 = 270416813544 := by decide +kernel
-private theorem data0_0r10 : subtotal 0 (capacity 0) 10 = 228900374832 ∧ subtotal 0 (capacity 0) 11 = 190916464440 ∧ subtotal 0 (capacity 0) 12 = 155711241984 ∧ subtotal 0 (capacity 0) 13 = 124223135328 ∧ subtotal 0 (capacity 0) 14 = 95683550160 := by decide +kernel
-private theorem data0_0r15 : subtotal 0 (capacity 0) 15 = 71046502920 ∧ subtotal 0 (capacity 0) 16 = 49530446784 ∧ subtotal 0 (capacity 0) 17 = 32108554008 ∧ subtotal 0 (capacity 0) 18 = 0 ∧ subtotal 0 (capacity 0) 19 = 0 ∧ subtotal 0 (capacity 0) 20 = 0 := by decide +kernel
-private def data0_0 (d : ℕ) := ([752215903992,689995751016,629767172688,571607378520,515593578024,461802980712,410312796096,361200233688,314542503000,270416813544,228900374832,190916464440,155711241984,124223135328,95683550160,71046502920,49530446784,32108554008,0,0,0] : List ℕ)[d]?.getD 0
+private theorem data0_0r0 : subtotal 0 (capacity 0) 0 = 752254841844 := by decide +kernel
+private theorem data0_0r1 : subtotal 0 (capacity 0) 1 = 690031506632 := by decide +kernel
+private theorem data0_0r2 : subtotal 0 (capacity 0) 2 = 629799820928 := by decide +kernel
+private theorem data0_0r3 : subtotal 0 (capacity 0) 3 = 571637002880 ∧ subtotal 0 (capacity 0) 4 = 515620270636 ∧ subtotal 0 (capacity 0) 5 = 461826842344 := by decide +kernel
+private theorem data0_0r6 : subtotal 0 (capacity 0) 6 = 410333936152 ∧ subtotal 0 (capacity 0) 7 = 361218770208 ∧ subtotal 0 (capacity 0) 8 = 314558562660 ∧ subtotal 0 (capacity 0) 9 = 270430531656 := by decide +kernel
+private theorem data0_0r10 : subtotal 0 (capacity 0) 10 = 228911895344 ∧ subtotal 0 (capacity 0) 11 = 190925982650 ∧ subtotal 0 (capacity 0) 12 = 155718918578 ∧ subtotal 0 (capacity 0) 13 = 124229181792 ∧ subtotal 0 (capacity 0) 14 = 95688143870 := by decide +kernel
+private theorem data0_0r15 : subtotal 0 (capacity 0) 15 = 71049866310 ∧ subtotal 0 (capacity 0) 16 = 49532758184 ∧ subtotal 0 (capacity 0) 17 = 32110030632 ∧ subtotal 0 (capacity 0) 18 = 0 ∧ subtotal 0 (capacity 0) 19 = 0 ∧ subtotal 0 (capacity 0) 20 = 0 := by decide +kernel
+private def data0_0 (d : ℕ) := ([752254841844,690031506632,629799820928,571637002880,515620270636,461826842344,410333936152,361218770208,314558562660,270430531656,228911895344,190925982650,155718918578,124229181792,95688143870,71049866310,49532758184,32110030632,0,0,0] : List ℕ)[d]?.getD 0
 private theorem test0_0 (d : ℕ) (hd : d<wt 0/3+1) : subtotal 0 (capacity 0) d = data0_0 d := by
   change d < 21 at hd
   interval_cases d
@@ -44,7 +44,7 @@ private theorem test0_0 (d : ℕ) (hd : d<wt 0/3+1) : subtotal 0 (capacity 0) d 
   · exact data0_0r15.2.2.2.1
   · exact data0_0r15.2.2.2.2.1
   · exact data0_0r15.2.2.2.2.2
-private theorem calc0_0 : size 0 = 5925575381736 := by
+private theorem calc0_0 : size 0 = 5925878863300 := by
   rw [← col_rows 0]
   refine Eq.trans (table 0 (capacity 0) data0_0 test0_0) ?_
   decide +kernel
@@ -84,7 +84,7 @@ private theorem calc0_1 : bill 0 102 = 22740223 := by
   rw [← fee_rows 0 102]
   refine Eq.trans (table 0 (demand 0 102) data0_1 test0_1) ?_
   decide +kernel
-theorem layer0 : size 0 = 5925575381736 ∧ total 0 = 22740223 := by
+theorem layer0 : size 0 = 5925878863300 ∧ total 0 = 22740223 := by
   refine ⟨calc0_0,?_⟩
   simp only [total,sum_range_succ,sum_range_zero,Nat.reduceMul,Nat.reduceSub,calc0_1]
   <;> decide +kernel
@@ -102,14 +102,14 @@ namespace Aster71.Contact.JointSeed.Quintic
 open Finset
 open scoped Classical
 section
-private theorem data1_0r0 : subtotal 1 (capacity 1) 0 = 689995751016 := by decide +kernel
-private theorem data1_0r1 : subtotal 1 (capacity 1) 1 = 629767172688 := by decide +kernel
-private theorem data1_0r2 : subtotal 1 (capacity 1) 2 = 571607378520 := by decide +kernel
-private theorem data1_0r3 : subtotal 1 (capacity 1) 3 = 515593578024 ∧ subtotal 1 (capacity 1) 4 = 461802980712 ∧ subtotal 1 (capacity 1) 5 = 410312796096 := by decide +kernel
-private theorem data1_0r6 : subtotal 1 (capacity 1) 6 = 361200233688 ∧ subtotal 1 (capacity 1) 7 = 314542503000 ∧ subtotal 1 (capacity 1) 8 = 270416813544 ∧ subtotal 1 (capacity 1) 9 = 228900374832 := by decide +kernel
-private theorem data1_0r10 : subtotal 1 (capacity 1) 10 = 190916464440 ∧ subtotal 1 (capacity 1) 11 = 155711241984 ∧ subtotal 1 (capacity 1) 12 = 124223135328 ∧ subtotal 1 (capacity 1) 13 = 95683550160 ∧ subtotal 1 (capacity 1) 14 = 71046502920 := by decide +kernel
-private theorem data1_0r15 : subtotal 1 (capacity 1) 15 = 49530446784 ∧ subtotal 1 (capacity 1) 16 = 32108554008 ∧ subtotal 1 (capacity 1) 17 = 0 ∧ subtotal 1 (capacity 1) 18 = 0 ∧ subtotal 1 (capacity 1) 19 = 0 := by decide +kernel
-private def data1_0 (d : ℕ) := ([689995751016,629767172688,571607378520,515593578024,461802980712,410312796096,361200233688,314542503000,270416813544,228900374832,190916464440,155711241984,124223135328,95683550160,71046502920,49530446784,32108554008,0,0,0] : List ℕ)[d]?.getD 0
+private theorem data1_0r0 : subtotal 1 (capacity 1) 0 = 690031506632 := by decide +kernel
+private theorem data1_0r1 : subtotal 1 (capacity 1) 1 = 629799820928 := by decide +kernel
+private theorem data1_0r2 : subtotal 1 (capacity 1) 2 = 571637002880 := by decide +kernel
+private theorem data1_0r3 : subtotal 1 (capacity 1) 3 = 515620270636 ∧ subtotal 1 (capacity 1) 4 = 461826842344 ∧ subtotal 1 (capacity 1) 5 = 410333936152 := by decide +kernel
+private theorem data1_0r6 : subtotal 1 (capacity 1) 6 = 361218770208 ∧ subtotal 1 (capacity 1) 7 = 314558562660 ∧ subtotal 1 (capacity 1) 8 = 270430531656 ∧ subtotal 1 (capacity 1) 9 = 228911895344 := by decide +kernel
+private theorem data1_0r10 : subtotal 1 (capacity 1) 10 = 190925982650 ∧ subtotal 1 (capacity 1) 11 = 155718918578 ∧ subtotal 1 (capacity 1) 12 = 124229181792 ∧ subtotal 1 (capacity 1) 13 = 95688143870 ∧ subtotal 1 (capacity 1) 14 = 71049866310 := by decide +kernel
+private theorem data1_0r15 : subtotal 1 (capacity 1) 15 = 49532758184 ∧ subtotal 1 (capacity 1) 16 = 32110030632 ∧ subtotal 1 (capacity 1) 17 = 0 ∧ subtotal 1 (capacity 1) 18 = 0 ∧ subtotal 1 (capacity 1) 19 = 0 := by decide +kernel
+private def data1_0 (d : ℕ) := ([690031506632,629799820928,571637002880,515620270636,461826842344,410333936152,361218770208,314558562660,270430531656,228911895344,190925982650,155718918578,124229181792,95688143870,71049866310,49532758184,32110030632,0,0,0] : List ℕ)[d]?.getD 0
 private theorem test1_0 (d : ℕ) (hd : d<wt 1/3+1) : subtotal 1 (capacity 1) d = data1_0 d := by
   change d < 20 at hd
   interval_cases d
@@ -133,7 +133,7 @@ private theorem test1_0 (d : ℕ) (hd : d<wt 1/3+1) : subtotal 1 (capacity 1) d 
   · exact data1_0r15.2.2.1
   · exact data1_0r15.2.2.2.1
   · exact data1_0r15.2.2.2.2
-private theorem calc1_0 : size 1 = 5173359477744 := by
+private theorem calc1_0 : size 1 = 5173624021456 := by
   rw [← col_rows 1]
   refine Eq.trans (table 1 (capacity 1) data1_0 test1_0) ?_
   decide +kernel
@@ -242,7 +242,7 @@ private theorem calc1_3 : bill 1 98 = 18341618 := by
   rw [← fee_rows 1 98]
   refine Eq.trans (table 1 (demand 1 98) data1_3 test1_3) ?_
   decide +kernel
-theorem layer1 : size 1 = 5173359477744 ∧ total 1 = 19754864 := by
+theorem layer1 : size 1 = 5173624021456 ∧ total 1 = 19754864 := by
   refine ⟨calc1_0,?_⟩
   simp only [total,sum_range_succ,sum_range_zero,Nat.reduceMul,Nat.reduceSub,calc1_1,calc1_2,calc1_3]
   <;> decide +kernel

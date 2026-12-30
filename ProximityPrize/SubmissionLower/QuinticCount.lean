@@ -27,8 +27,8 @@ def third (i : ℕ) := 17-i
 def lastTwo (i : ℕ) := 26-i
 def half (i : ℕ) := 86-i
 def cap (i : ℕ) := 2*half i
-def ceiling (i : ℕ) := 102*178324-i*132120
-def size (i : ℕ) := Bevel.volume (deg i) (wt i) (third i) (lastTwo i) (cap i) 132120 (ceiling i)
+def ceiling (i : ℕ) := 102*178315-i*132104
+def size (i : ℕ) := Bevel.volume (deg i) (wt i) (third i) (lastTwo i) (cap i) 132104 (ceiling i)
 def bill (i : ℕ) := Bevel.bill (deg i) (wt i) (third i) (lastTwo i) (cap i)
 def fee (i : ℕ) := Bevel.charge (wt i) (third i) (lastTwo i) (cap i)
 def total (i : ℕ) := bill i (102-5*i) +
@@ -67,17 +67,17 @@ theorem count_rows (i : ℕ) (F : Shape → ℕ) (row : ℕ → ℕ → ℕ → 
   simp only [hc,false_and,ite_false,sum_const_zero]
 
 def rowArea (i b c d : ℕ) :=
-  ramp (ceiling i-(b+c+d)*132120) 132120 (half i+1-(b+c+d)+tailLen i (b+c+d))
+  ramp (ceiling i-(b+c+d)*132104) 132104 (half i+1-(b+c+d)+tailLen i (b+c+d))
 
 theorem col_rows (i : ℕ) :
     rows (wt i) (third i) (clipped i (rowArea i)) = size i := by
   refine count_rows i _ _ ?_
   intro b c d hw
-  rw [rowArea,ramp_eq (by decide : 0 < 132120)]
+  rw [rowArea,ramp_eq (by decide : 0 < 132104)]
   refine sum_congr rfl fun j _ => ?_
   rw [deg_eq,←Nat.sub_add_eq]
-  change ceiling i-((b+c+d)*132120+j*132120)=ceiling i-132120*(j+b+c+d)
-  rw [show (b+c+d)*132120+j*132120=132120*(j+b+c+d) by ring]
+  change ceiling i-((b+c+d)*132104+j*132104)=ceiling i-132104*(j+b+c+d)
+  rw [show (b+c+d)*132104+j*132104=132104*(j+b+c+d) by ring]
 
 def baseFee (i m b c d : ℕ) :=
   let s := wt i-(b+2*c+3*d)

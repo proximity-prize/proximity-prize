@@ -55,8 +55,8 @@ variable {g : Decoders} {w : K} {Γ Δ : Finset K} {cut : K → Ideal R} {i j : 
 /-- A single fixed form can occur at several parents. Their assigned sets
     are disjoint, so the fixed-form estimate is paid only once. -/
 theorem Regular.invoices (q : Regular N C i j g w Γ Δ cut)
-    (p : Agreement g w Γ h) (ht : 250220000000000000 = Γ.card) (hh : Span72 h)
-    (choice : (h ≤ 1589 ∧ d = 76133) ∨ (h ≤ 5516 ∧ d = 84024))
+    (p : Agreement g w Γ h) (ht : 264940000000000000 = Γ.card) (hh : Span72 h)
+    (choice : (h ≤ 1165 ∧ d = 76133) ∨ (h ≤ 1643 ∧ d = 76262) ∨ (h ≤ 5516 ∧ d = 84024))
     (a : Motion) (hl : a.L ≤ 11) (ha : trimRate d ≤ a.A*Settlement.scale)
     (E : ℚ) (pick : Ideal R → Dual.Family) :
     Lens.Invoices a (sponsors N C i Δ cut) id (fun P => (registerRow N C i E Δ cut pick P).N) := by
@@ -105,7 +105,7 @@ structure Pricing (h M slope k : ℕ) where
   booked : Auction.WindowRows.Scheduled k M terms (Settlement.lane k)
   ordered : ∀ i ∈ Settlement.lane k, (Auction.book72 k i).ok k M i terms = true
   limit : terms.g.L ≤ 11
-  bound : ∃ d, ((h ≤ 1589 ∧ d = 76133) ∨ (h ≤ 5516 ∧ d = 84024)) ∧
+  bound : ∃ d, ((h ≤ 1165 ∧ d = 76133) ∨ (h ≤ 1643 ∧ d = 76262) ∨ (h ≤ 5516 ∧ d = 84024)) ∧
     trimRate d ≤ terms.g.A*Settlement.scale
   trim : ∀ {N : Net Ω (Fin 5)} {C G : ℕ} {rows : Layers (value M)} {i j : Bin}
     {fees : ℕ → ℕ → Prop} {pool : Finset (Ideal R)} {row : Ideal R → Dual.Entry},
@@ -153,12 +153,12 @@ def pricing72 (h m : ℕ) (hh : h ≤ 5516) :
     intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ a _ hq
     simp [group,quota] at hq
   · refine ⟨Interval.bill3, Interval.highBill3, Iris71.Certificate.Corridor.Auction.bills3, ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩, ⟨rfl,rfl⟩, ⟨rfl,rfl⟩, limits3, schedule3, ordered3, by norm_num [Interval.bill3,Interval.mg3], ?_, ?_⟩
-    · refine ⟨76133, Or.inl ⟨by omega, rfl⟩, ?_⟩
+    · refine ⟨76262, Or.inr (Or.inl ⟨by omega, rfl⟩), ?_⟩
       norm_num [trimRate,Dual.V,Interval.bill3,Interval.mg3,Settlement.scale]
     intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ a _ hq
     simp [group,quota] at hq
   · refine ⟨Interval.bill4, Interval.highBill4, Iris71.Certificate.Corridor.Auction.bills4, ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩, ⟨rfl,rfl⟩, ⟨rfl,rfl⟩, limits4, schedule4, ordered4, by norm_num [Interval.bill4,Interval.mg4], ?_, ?_⟩
-    · refine ⟨84024, Or.inr ⟨by omega, rfl⟩, ?_⟩
+    · refine ⟨84024, Or.inr (Or.inr ⟨by omega, rfl⟩), ?_⟩
       norm_num [trimRate,Dual.V,Interval.bill4,Interval.mg4,Settlement.scale]
     intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ a _ hq
     simp [group,quota] at hq

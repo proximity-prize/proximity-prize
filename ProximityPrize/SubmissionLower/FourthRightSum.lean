@@ -21,7 +21,7 @@ theorem table (g : ℕ → ℕ → ℕ → ℕ) (data : ℕ → ℕ) (h : ∀ i 
   rw [show 92/3+1=31 by decide,loop_eq,loop_eq]
   exact sum_congr rfl fun i hi => h i (mem_range.mp hi)
 
-def value0 (i : ℕ) := ([4499940554160,4246497527400,3998601110460,3756375210180,3519943733400,3289430586960,3064959677700,2846654912460,2634640198080,2429039441400,2229976549260,2037575428500,1851959985960,1673254128480,1503798943320,1341525427680,1188799071720,1043526866100,908098836000,780397833420,662838840000,553282336800,454171829160,363347623080,283282383120,211796108100,0,0,0,0,0] : List ℕ)[i]?.getD 0
+def value0 (i : ℕ) := ([4500172889188,4246716720640,3998807394241,3756568830921,3520124951610,3289599677238,3065116928735,2846800627031,2634774693056,2429163047740,2230089612013,2037678306805,1852053053046,1673337771666,1503873675828,1341591664148,1188857351812,1043577631725,908142653200,780435171327,662870282622,553308355240,454192999708,363364409486,283295352868,211805716515,0,0,0,0,0] : List ℕ)[i]?.getD 0
 def value1 (i : ℕ) := ([15321511,14670696,14021851,13374714,12729143,12085116,11442731,10802206,10163879,9528208,8895771,8267266,7643511,7025444,6424485,5831969,5259926,4699611,4163682,3643296,3151758,2680121,2242381,1829489,1456155,1113210,0,0,0,0,0] : List ℕ)[i]?.getD 0
 def value2 (i : ℕ) := ([14403219,13791993,13183197,12576465,11971551,11368329,10766793,10167057,9569355,8974041,8381589,7792593,7207767,6627945,6063885,5507360,4969726,4442688,3938218,3447936,2984460,2539333,2125857,1735485,1382221,1057410,0,0,0,0,0] : List ℕ)[i]?.getD 0
 def value3 (i : ℕ) := ([14178750,13577124,12978051,12381139,11786116,11192830,10601249,10011461,9423674,8838216,8255535,7676199,7100896,6530434,5975408,5427698,4898494,4379611,3882852,3399951,2943358,2504736,2097216,1712374,1364040,1043685,0,0,0,0,0] : List ℕ)[i]?.getD 0
@@ -59,8 +59,8 @@ theorem values (i : ℕ) (hi : i<31) :
   · exact sum28
   · exact sum29
   · exact sum30
-theorem calc0 : heightSum 132120 (165*178324-132120) = 51373715142900 := by
-  rw [← col_rows (show 0<132120 by decide) _]
+theorem calc0 : heightSum 132104 (165*178315-132104) = 51376319768409 := by
+  rw [← col_rows (show 0<132104 by decide) _]
   refine Eq.trans (table capacity value0 (fun i hi => (values i hi).1)) ?_
   decide +kernel
 theorem calc1 : bill 165 = 198468130 := by
@@ -235,8 +235,8 @@ theorem signal_val (α β : k) (F G : Form k) :
   change (((project α 165 (tube α β F),0) : Pair α) + rhs α (tube α β G)) = _
   rw [rhs_val,Prod.mk_add_mk,zero_add]
 
-abbrev Left (k : Type) [Field k] := FourthLeft.collect k 132120 (165*178324-0)
-abbrev Right (k : Type) [Field k] := FourthRight.collect k 132120 (165*178324-132120)
+abbrev Left (k : Type) [Field k] := FourthLeft.collect k 132104 (165*178315-0)
+abbrev Right (k : Type) [Field k] := FourthRight.collect k 132104 (165*178315-132104)
 abbrev Both (k : Type) [Field k] := ↥(Left k) × ↥(Right k)
 
 def send (α β : k) : Both k →ₗ[k] Pair α :=
@@ -245,8 +245,8 @@ def send (α β : k) : Both k →ₗ[k] Pair α :=
 theorem sent (α β : k) :
     (⊤ : Submodule k (Both k)).map (send α β) ≤ together α := by
   rintro _ ⟨⟨F,G⟩,_,rfl⟩
-  have L := FourthLeft.collected α β 165 132120 (165*178324-0) ⟨F.1,F.2,rfl⟩
-  have H := FourthRight.collected α β 165 132120 (165*178324-132120) ⟨G.1,G.2,rfl⟩
+  have L := FourthLeft.collected α β 165 132104 (165*178315-0) ⟨F.1,F.2,rfl⟩
+  have H := FourthRight.collected α β 165 132104 (165*178315-132104) ⟨G.1,G.2,rfl⟩
   exact Submodule.add_mem _ (from_left L) (descend_targets α H)
 
 theorem sent_bound (α β : k) :
@@ -256,9 +256,9 @@ theorem sent_bound (α β : k) :
 
 
 theorem combined_surplus :
-    FourthLeft.heightSum 132120 (165*178324-0) +
-      FourthRight.heightSum 132120 (165*178324-132120) =
-      262144*(FourthLeft.bill 165 + FourthRight.bill 160 + earlyKeys.card) + 2463509408 := by
+    FourthLeft.heightSum 132104 (165*178315-0) +
+      FourthRight.heightSum 132104 (165*178315-132104) =
+      262144*(FourthLeft.bill 165 + FourthRight.bill 160 + earlyKeys.card) + 8000100244 := by
   have he := early_count
   rw [FourthRight.calc2, FourthRight.calc1] at he
   rw [FourthLeft.calc0, FourthRight.calc0, FourthLeft.calc1, FourthRight.calc3]
@@ -289,11 +289,11 @@ theorem interpolate {ι : Type} [Fintype ι] (pin msg : ι → k)
   let : ∀ i : ι, Module k (Pair (pin i)) := fun i => inferInstanceAs (Module k (Pair (pin i)))
   have H := simultaneous (k:=k) (M:=Both k) (V:=⊤) (W:=⊥) (I:=ι) (P:=fun i => Pair (pin i)) (fun i => send (pin i) (msg i)) hk
   have h₀ : finrank k (Both k) =
-      FourthLeft.heightSum 132120 (165*178324-0) +
-      FourthRight.heightSum 132120 (165*178324-132120) := by
+      FourthLeft.heightSum 132104 (165*178315-0) +
+      FourthRight.heightSum 132104 (165*178315-132104) := by
     exact (pair_dimension (k:=k) (U:=↥(Left k)) (V:=↥(Right k))).trans
-      (congrArg₂ Nat.add (series_dim k FourthLeft.tiles (fun x => 165*178324-0-132120*x.degree))
-        (series_dim k FourthRight.tiles (fun x => 165*178324-132120-132120*x.degree)))
+      (congrArg₂ Nat.add (series_dim k FourthLeft.tiles (fun x => 165*178315-0-132104*x.degree))
+        (series_dim k FourthRight.tiles (fun x => 165*178315-132104-132104*x.degree)))
   rw [finrank_bot,Nat.add_zero,finrank_top,h₀,combined_surplus] at H
   have ht := H.trans (sum_le_sum (fun i _ => sent_bound (pin i) (msg i)))
   rw [sum_const,card_univ,hn,smul_eq_mul] at ht
@@ -358,9 +358,9 @@ theorem read_four (hp : P.eval α = β)
   convert dvd_sub (dvd_mul_of_dvd_right hy 24) hh using 1
   ring
 
-theorem vanishing (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120)
-    (hF : altitude 132120 F < 165*178324)
-    (hG : altitude 132120 G < 165*178324-132120)
+theorem vanishing (ρ : K →+* k) (fam : Family) (fit : Fits fam 132104)
+    (hF : altitude 132104 F < 165*178315)
+    (hG : altitude 132104 G < 165*178315-132104)
     (h : ∀ i, lineX (grid ρ i)^165 ∣ tube (grid ρ i) (word ρ fam i) F +
         xx 3 * tube (grid ρ i) (word ρ fam i) G ∧
         lineX (grid ρ i)^164 ∣ tube (grid ρ i) (word ρ fam i) G)
@@ -368,8 +368,8 @@ theorem vanishing (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120)
     let P := (fam.g z).map ρ
     24 * eval (state P) F = last P * eval (state P) G := by
   intro P
-  have hd : P.natDegree ≤ 132120 := (Polynomial.natDegree_map_le ..).trans (fit z hz)
-  have he : (last P).natDegree ≤ 132120 :=
+  have hd : P.natDegree ≤ 132104 := (Polynomial.natDegree_map_le ..).trans (fit z hz)
+  have he : (last P).natDegree ≤ 132104 :=
     (Polynomial.natDegree_derivative_le ..).trans ((Nat.sub_le ..).trans (state_deg hd 3))
   by_contra ht
   obtain ⟨s,hs,hq⟩ := chosen ρ fam hz
@@ -389,16 +389,16 @@ structure Result (ρ : K →+* k) (fam : Family) (F G : Form k) : Prop where
   live : F ≠ 0 ∨ G ≠ 0
   left : F.totalDegree ≤ 222 ∧ Raw.index F ≤ 96
   right : G.totalDegree ≤ 221 ∧ Raw.index G ≤ 92
-  fh : altitude 132120 F < 165*178324
-  gh : altitude 132120 G < 165*178324-132120
+  fh : altitude 132104 F < 165*178315
+  gh : altitude 132104 G < 165*178315-132104
   hits : ∀ z ∈ fam.labels, let P := (fam.g z).map ρ
     24 * eval (state P) F = last P * eval (state P) G
 
-theorem exists_equation (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120) :
+theorem exists_equation (ρ : K →+* k) (fam : Family) (fit : Fits fam 132104) :
     ∃ F G, Result ρ fam F G := by
   obtain ⟨F,hF,G,hG,ne,hit⟩ := interpolate (grid ρ) (word ρ fam) IRSProfile.card_index
-  obtain ⟨hf,ha⟩ := (physical_iff (by decide : 0 < 165*178324-0)).mp (FourthLeft.collect_physical hF)
-  obtain ⟨hg,hb⟩ := (physical_iff (by decide : 0 < 165*178324-132120)).mp (FourthRight.collect_physical hG)
+  obtain ⟨hf,ha⟩ := (physical_iff (by decide : 0 < 165*178315-0)).mp (FourthLeft.collect_physical hF)
+  obtain ⟨hg,hb⟩ := (physical_iff (by decide : 0 < 165*178315-132104)).mp (FourthRight.collect_physical hG)
   exact ⟨F,G,ne,full_box.mp (box_mono le_rfl le_rfl (by decide : 26 ≤ 96) hf),
     full_box.mp (box_mono le_rfl le_rfl (by decide : 25 ≤ 92) hg),
     ha,hb,fun _ hz => vanishing ρ fam fit ha hb hit hz⟩

@@ -183,7 +183,7 @@ theorem into_core {b u : ℕ} (hg : wideGarden b u) (htall : u=5 → 15≤b) : c
   have hu : u ≤ 12 := by unfold wideGarden garden at hg;omega
   interval_cases u <;> simp [wideGarden,garden,core,narrow] at hg htall ⊢ <;> omega
 
-theorem settle (src : Source ρ fam R E) (fit : Fits fam 132120)
+theorem settle (src : Source ρ fam R E) (fit : Fits fam 132104)
     (τ : Swell.Trace ρ fam D S)
     (h : First15 fam jets R H) (pick : Ranked fam jets R H)
     (hg : wideGarden H.totalDegree (Raw.index H)) :

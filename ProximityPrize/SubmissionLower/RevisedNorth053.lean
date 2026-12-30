@@ -2288,15 +2288,15 @@ theorem finrank_lower (C D h : ℕ) :
   rw [sum_add_distrib,← mul_sum,hs,sum_const,card_univ,Fintype.card_fin,smul_eq_mul] at h₀
   exact h₀
 theorem slack (e f : ℕ) (hf : f ≤ 262144) :
-    262144*(65*(22*e+700*e/1000+1)+50*e) + f*(121*(22*e+700*e/1000+1)+5*e) + (22*e+700*e/1000+1)*(136587*276) <
-      (22*e+700*e/1000+1)*(24*(178324*13+f*5)) := by
+    262144*(65*(22*e+725*e/1000+1)+50*e) + f*(121*(22*e+725*e/1000+1)+5*e) + (22*e+725*e/1000+1)*(136587*276) <
+      (22*e+725*e/1000+1)*(24*(178315*13+f*5)) := by
   have hn := Nat.mul_le_mul_right e hf
-  have hm := Nat.mul_le_mul_right (700*e/1000) hf
-  have hb : 700*e ≤ (700*e/1000)*1000+999 := by omega
+  have hm := Nat.mul_le_mul_right (725*e/1000) hf
+  have hb : 725*e ≤ (725*e/1000)*1000+999 := by omega
   linarith only [hn,hf,hm,hb,Nat.zero_le e]
 theorem budget (A : I → Station 2 1 e) :
-    ∑ i, (A i).bill 23 (22*e+700*e/1000) 136587 (178324*13+residue A*5) 13 5 <
-      finrank L (Series 23 (22*e+700*e/1000) 136587 (178324*13+residue A*5)) := by
+    ∑ i, (A i).bill 23 (22*e+725*e/1000) 136587 (178315*13+residue A*5) 13 5 <
+      finrank L (Series 23 (22*e+725*e/1000) 136587 (178315*13+residue A*5)) := by
   have hw : residue A ≤ 262144 := by
     unfold residue
     exact (card_filter_le _ _).trans (by rw [card_univ,IRSProfile.card_index])
@@ -2323,10 +2323,10 @@ variable {e : ℕ}
 theorem Input.station_count (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (A : I → Station 2 1 e) (hx : ∀ i, (A i).x = anchor i) (hy : ∀ i, (A i).y = symbol r i)
     (hw : ∀ z ∈ Γ, ∀ i, (A i).covers (liftPoly (g z)) (algebraMap K L z)) :
-    Γ.card ≤ 4468*e+23 := by
+    Γ.card ≤ 4473*e+23 := by
   have hinj : Function.Injective (fun i => (A i).x) := by
     exact (fun i j hij => anch_injective ((hx i).symm.trans (hij.trans (hx j))))
-  obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := interpolation A hinj 23 (22*e+700*e/1000) 136587 13 5 178324 (budget A)
+  obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := interpolation A hinj 23 (22*e+725*e/1000) 136587 13 5 178315 (budget A)
   have he : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz
     apply hh g z _ _ (hw z hz)
@@ -2877,7 +2877,7 @@ theorem cubic_slack {e b D f : ℕ} (he : 42614129160 ≤ e) (hb : 1000 ≤ b)
     (hd : D ≤ 131071 + b) (hf : f ≤ 262144) :
     262144*(192*(27*e+1)+252*e) + f*(7569*e+285) +
       (Pole.size 41 (27*e) 1 b + Pole.size 41 (27*e) p b) + (27*e+1)*(D*861) <
-      (27*e+1)*(42*(41*b+41*b+(178324*23+f*6))) := by
+      (27*e+1)*(42*(41*b+41*b+(178315*23+f*6))) := by
   rw [size41,size41]
   unfold Soft.Twist.p
   have hde := Nat.mul_le_mul_right e hd
@@ -2888,7 +2888,7 @@ theorem cubic_slack {e b D f : ℕ} (he : 42614129160 ≤ e) (hb : 1000 ≤ b)
   have hm₂ := Nat.mul_le_mul_right e hb
   have hprod : b*42614129160 + 1000*e ≤ b*e + 1000*42614129160 := by omega
   linarith only [hd,hde,hf,hfe,hprod,he,hb]
-def budgetHeight (b f : ℕ) := 41*b+41*b+(178324*23+f*6)
+def budgetHeight (b f : ℕ) := 41*b+41*b+(178315*23+f*6)
 theorem cubic_budget (A : I → Station 2 2 e) {b D : ℕ} (he : 42614129160 ≤ e)
     (hb : 1000 ≤ b) (hd : D ≤ 131071 + b) :
     (∑ i, (A i).bill 41 (27*e) D (budgetHeight b (residue A)) 23 6) +
@@ -2938,7 +2938,7 @@ theorem Input.cubic_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   let D := 131071 + B.natDegree - a
   let L₀ := budgetHeight B.natDegree (residue A)
   obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := interpolation_poles P R A hinj hp hr hpr 41 (27*e) D 23 6
-    178324 L₀ (by rw [hP,hR]; exact le_rfl)
+    178315 L₀ (by rw [hP,hR]; exact le_rfl)
     (by rw [hP,hR]; exact cubic_budget A he hb (Nat.sub_le ..))
   have he' : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz'
@@ -3618,7 +3618,7 @@ theorem cost (pk : Agreement g s Γ h) (hh : h ≤ 5516) (hs : Δ ⊆ Γ)
     (hm : Bound M 5 0 ![325,0]) (hn : Bound N 5 0 ![325,0])
     (hz : ∀ z ∈ Δ, eval (short g 0 z) N + eval (short g 0 z) M * dX (short g 0 z 0) = 0)
     (hb : ∀ z ∈ Δ, eval (short g 0 z) M ≠ 0) :
-    Δ.card ≤ 225368000000000 := by
+    Δ.card ≤ 225505000000000 := by
   have hd : ∀ z ∈ Δ, eval (Still.pair g 0 z) (down (includeRaw (den M))) ≠ 0 := by
     intro z he
     rw [short_eval,map_ne_zero_iff _ (algebraMap BaseField Ω).injective,den,map_pow]
@@ -3626,8 +3626,8 @@ theorem cost (pk : Agreement g s Γ h) (hh : h ≤ 5516) (hs : Δ ⊆ Γ)
   have h₁ := (ladder hm hn (by decide) (by decide)).total pk hh hs (senses hz hd)
     hd (Still.pair_inj g 0).injOn (J:=⊥) (by infer_instance) le_rfl (n:=2)
     (by simp) (fun z _ => by simp)
-  change (Δ.card:ℚ) ≤ 65833^2 * mixed ⊥ [panel 5 325,panel 5 325] at h₁
-  have hu : (Δ.card:ℚ) ≤ 225368000000000 := by linarith only [h₁,panel_cost]
+  change (Δ.card:ℚ) ≤ 65853^2 * mixed ⊥ [panel 5 325,panel 5 325] at h₁
+  have hu : (Δ.card:ℚ) ≤ 225505000000000 := by linarith only [h₁,panel_cost]
   exact_mod_cast hu
 end Iris71.Geo.Ruling.Tuned.Quill
 end
@@ -3814,14 +3814,14 @@ theorem scalar (q : Input r g Γ B₁ V₁ J a s) (hs : Δ ⊆ Γ) (hn : G ≠ 0
 theorem active (q : Input r g Γ B₁ V₁ J a s) (pk : Agreement g s Γ h) (hh : h ≤ 5516)
     (hs : Δ ⊆ Γ) (hu : degreeOf 0 G ≤ 5) (hv : degreeOf 1 G = 1)
     (ha : degreeOf 2 G ≤ 325) (hb : degreeOf 3 G = 0) (hc : Counts g Δ G) :
-    Δ.card ≤ 225918000000000 := by
+    Δ.card ≤ 226055000000000 := by
   let A := Δ.filter (fun z => eval (Quartz72.point g z) (slopeQ G) = 0)
   let U := Δ.filter (fun z => ¬ eval (Quartz72.point g z) (slopeQ G) = 0)
   have hm : degreeOf 3 (slopeQ G) = 0 := Nat.eq_zero_of_le_zero ((slope_cap 3 G).trans hb.le)
   have ht : A.card ≤ 550000000000 :=
     scalar q ((filter_subset ..).trans hs) (slope_ne hv) ((slope_cap 0 G).trans hu) (slope_low hv.le)
       ((slope_cap 2 G).trans ha) (hm.le.trans (by decide)) (fun _ hz => (mem_filter.mp hz).2)
-  have hU : U.card ≤ 225368000000000 := by
+  have hU : U.card ≤ 225505000000000 := by
     refine cost pk hh ((filter_subset ..).trans hs)
       (bring_bound ((slope_cap 0 G).trans hu) (slope_low hv.le) ((slope_cap 2 G).trans ha) hm)
       (bring_bound ((bias_cap (by decide) G).trans hu) (bias_low hv.le) ((bias_cap (by decide) G).trans ha)
@@ -4355,7 +4355,7 @@ theorem strength₄_sum (A : I → Frame) (f : Polynomial L) (z : L) (q : I → 
 theorem tip_cap₅ (hh : Exact A P q) (ha : Function.Injective fun i => (A i).α)
     (hf : f.natDegree ≤ d₀) (hn : sample f z (tip P) ≠ 0)
     (hv : degreeOf 1 P ≤ 1) (hs : target ≤ score A f z) (hl : lost₄ A f z q ≤ μ) :
-    cnt q 3 + cnt q 5 ≤ 214891 + μ + (ht P - 4*d₀) := by
+    cnt q 3 + cnt q 5 ≤ 214900 + μ + (ht P - 4*d₀) := by
   have hu : ∑ i, strength₄ A f z q i ≤ ht (tip P) := by
     apply degree_floor ha hf hn
     intro i
@@ -4635,8 +4635,8 @@ theorem area₂ : area 96 23 73 = 49000 := by decide +kernel
 theorem area₃ : area 96 23 72 = 47524 := by decide +kernel
 theorem area₄ : area 96 23 71 = 46072 := by decide +kernel
 theorem area₅ : area 96 23 70 = 44644 := by decide +kernel
-theorem depth_large : layers 100 24 depth = 13511567050 := by decide +kernel
-theorem depth_small : layers 96 23 (depth-4*d₀) = 11987122712 := by decide +kernel
+theorem depth_large : layers 100 24 depth = 13510065175 := by decide +kernel
+theorem depth_small : layers 96 23 (depth-4*d₀) = 11985737612 := by decide +kernel
 theorem cols_small : cols 96 23 = 2052 := by decide +kernel
 end Wide
 end Pressure
@@ -4667,8 +4667,8 @@ theorem slide {B w L x : ℕ} (h : x + d₀*B ≤ L) :
   have hu : i ≤ B := Nat.le_of_lt_succ (mem_range.mp hi)
   have hd := Nat.mul_le_mul_left d₀ hu
   exact congrArg (fun r => (min i w + 1)*r) (by omega : L-x-d₀*i+x = L-d₀*i)
-theorem depth_linear {x : ℕ} (hx : x ≤ 267200) :
-    layers 96 23 (depth-(4*d₀+x)) + 2052*x = 11987122712 := by
+theorem depth_linear {x : ℕ} (hx : x ≤ 266525) :
+    layers 96 23 (depth-(4*d₀+x)) + 2052*x = 11985737612 := by
   have he := slide (B := 96) (w := 23) (L := depth-4*d₀)
     (x := x) (by unfold depth target d₀; omega)
   rw [cols_small,depth_small,Nat.sub_sub] at he

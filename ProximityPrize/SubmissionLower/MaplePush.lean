@@ -86,7 +86,7 @@ def peakGate (b u floor A U : ℕ) (W : Trial) :=
 structure Pushed (b u : ℕ) : Prop where
   proof : ∃ floor A U W, Rise b u floor ∧ TwinPlan b u floor A U ∧ Taxed W A U ∧ peakGate b u floor A U W = true
 
-theorem Pushed.sound (src : Source ρ fam R E) (fit : Fits fam 132120)
+theorem Pushed.sound (src : Source ρ fam R E) (fit : Fits fam 132104)
     (h₀ : Rich fam jets R H (openingPrice H.totalDegree (Raw.index H)))
     (d : Pushed H.totalDegree (Raw.index H)) :
     Rich fam jets R H 245000000000000000 := by

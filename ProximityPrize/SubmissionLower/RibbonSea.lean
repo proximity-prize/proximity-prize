@@ -16,9 +16,9 @@ class Mode where
   tip : ℕ
   low : 910 ≤ start
   long : 40000 ≤ tip
-  small : shift ≤ 74
+  small : shift ≤ 99
 variable [band : Mode]
-def principal (l : ℕ) := 779906530890254092*l-258340586054278923388
+def principal (l : ℕ) := 779906530890254092*l-267231053150479110268
 def opening := band.start+band.shift
 def baseCost := opening*15246162770275635472368
 noncomputable def density (_h a b : ℕ) : ℚ :=
@@ -653,7 +653,7 @@ namespace Radial
 variable [band : Sea.Mode]
 def smallCost (lo x y b : ℕ) : ℕ :=
   Quartz72.Pressure.Tiny.whole x y
-    (2130706433*(min b (if lo = 1590 then 120 else 2000))+11010+2000000*y)
+    (2130706433*(min b (if lo = 1644 then 120 else 2000))+11010+2000000*y)
 
 theorem small_mono {b B : ℕ} (lo x y : ℕ) (hb : b ≤ B) :
     smallCost lo x y b ≤ smallCost lo x y B := by
@@ -667,7 +667,7 @@ def Ticket.validSea (r : Ticket) (lo hi : ℕ) : Prop :=
     PlaneLaw P F 1 → InGraph P F H → TwoLight P →
     planeX F = r.x → planeY F = r.y →
     r.al ≤ planeA F → planeA F ≤ r.ah → r.bl ≤ planeB F → planeB F ≤ r.bh →
-    0 ≤ N → N ≤ 251 → N*Census.scale ≤ Γ.card →
+    0 ≤ N → N ≤ 265 → N*Census.scale ≤ Γ.card →
     (planeX F = 4 → planeY F = 1 → planeB F ≤ 30 →
        Γ.card ≤ 392000*(2130706433*planeB F+30100)) →
     (3 ≤ planeY F → 0 < tinyFee (planeX F) (planeY F) →
@@ -699,7 +699,7 @@ structure Cue where
   num : ℕ
   alt : Bool := false
 def scale12 : ℕ := 1000000000000
-def quoteTop (hi : ℕ) := if hi=1124 then 1038 else hi
+def quoteTop (hi : ℕ) := if hi=1165 then 1109 else hi
 def capL (hi : ℕ) := (9950+band.shift+quoteTop hi)*1000*scale12/(129*p7000)+1
 def Cue.slope (_u : Cue) (hi : ℕ) := capL hi
 def capE (lo : ℕ) := (band.tip+lo)*scale12/(3*lo)+1
@@ -1419,7 +1419,7 @@ def Cue.test (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
   u.pre r lo hi && d.good q u.step u.num &&
     costCheck lo (r.al*u.A) (r.bl*u.B) (d.units q u.step u.num) (wall q)
 def easyCheck (lo : ℕ) (r : Ticket) : Bool :=
-  decide (251*Dual.unit ≤ r.rate) ||
+  decide (265*Dual.unit ≤ r.rate) ||
   decide (r.x = 4 ∧ r.y = 1 ∧ r.bh ≤ 30 ∧
     392000*(2130706433*r.bh+30100) ≤ r.rate*10000000) ||
   decide (3 ≤ r.y ∧ 0 < tinyFee r.x r.y ∧
@@ -3470,12 +3470,12 @@ variable {r : I → K} {g F : Decoders} {t : Finset K} {B V : Polynomial K}
 variable {a h τ C : ℕ} {w : K}
 
 def credit (A B h : ℕ) : ℤ :=
-  36*((A:ℤ)*B*(779906530890254092*h-258340586054278923388) -
+  36*((A:ℤ)*B*(779906530890254092*h-267231053150479110268) -
     ((A:ℤ)+B)*h*15246162770275635472368)
 
 theorem full_credit (A B h : ℕ) (ha : 0 < A) (hb : 0 < B) (hh : 2*h ≤ 131071+h) :
-    credit A B h ≤ 36*balance h 64485 178324 (131071+h) 88021 28892 28892 (28892/2) 0 0 (A-1) (B-1) +
-      (((A-1:ℕ):ℤ)+1)*(((B-1:ℕ):ℤ)+1)*rebate 64485 88021 28892 4836 (131071+h-2*h) (64485*178324) 0 := by
+    credit A B h ≤ 36*balance h 64485 178315 (131071+h) 88021 28892 28892 (28892/2) 0 0 (A-1) (B-1) +
+      (((A-1:ℕ):ℤ)+1)*(((B-1:ℕ):ℤ)+1)*rebate 64485 88021 28892 4836 (131071+h-2*h) (64485*178315) 0 := by
   have hc : Fintype.card I = 262144 := Fintype.card_fin _
   have hx := valid88021_64485
   obtain ⟨ct,cd,ci,cg,cr,_⟩ := hx
@@ -3489,7 +3489,7 @@ theorem full_credit (A B h : ℕ) (ha : 0 < A) (hb : 0 < B) (hh : 2*h ≤ 131071
   linarith only [hl,show 0 ≤ (A:ℤ)*B by positivity]
 
 theorem obtain_full (A₀ B₀ : ℕ) (ha : 0 < A₀) (hb : 0 < B₀) (c : Chord r g t B V F a w)
-    (agree : ∀ z ∈ t, 178324 ≤ (marks r (g z)).card)
+    (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
     (he : a+h = B.natDegree) (hlift : HasMixedLift g w t h τ C)
     (hC : 7 ≤ C) (hlo : 970 ≤ h) (hhi : h ≤ 5516) :
     ∃ U, Donor 88021 28892 (altitude 64485 88021 28892 h) (A₀-1) (B₀-1) g w t h τ C C
@@ -3504,7 +3504,7 @@ theorem obtain_full (A₀ B₀ : ℕ) (ha : 0 < A₀) (hb : 0 < B₀) (c : Chord
     omega
   refine ⟨impose Crt word 64485 88021 28892 0 0,hC,le_rfl,hcap,hi,?_,?_⟩
   · have hp : h < K1.p := by change h < 2130706433; omega
-    have hr := Diag.physical_rank_up (by omega : 0 < h) hp Dpole Crt word 64485 178324
+    have hr := Diag.physical_rank_up (by omega : 0 < h) hp Dpole Crt word 64485 178315
       (131071+h) 88021 28892 0 0 (A₀-1) (B₀-1) 4836 (by decide) (by decide) (by decide)
       (by omega) (by omega)
     exact (full_credit A₀ B₀ h ha hb (by omega)).trans hr
@@ -3532,13 +3532,13 @@ theorem cover_price {h A B : ℕ} (hh : band.start ≤ h) (ha : 0 < A) (hb : 0 <
     36*(density h A B * (h*88021) * (A*B*15356474362984)) ≤ (credit A B (h+band.shift):ℚ) := by
   have h0 := band.low
   have hd := band.small
-  have hp : 258340586054278923388 ≤ 779906530890254092*opening := by unfold opening;omega
+  have hp : 267231053150479110268 ≤ 779906530890254092*opening := by unfold opening;omega
   have hi : (band.start:ℚ) ≤ h := by exact_mod_cast hh
   have ha' : (0:ℚ) < A := by exact_mod_cast ha
   have hb' : (0:ℚ) < B := by exact_mod_cast hb
   have hl' : (0:ℚ) < band.start := by exact_mod_cast (show 0 < band.start by omega)
-  have hc : 0 ≤ 258340586054278923388 - 779906530890254092*(band.shift:ℚ) := by
-    have : (band.shift:ℚ) ≤ 74 := by exact_mod_cast hd
+  have hc : 0 ≤ 267231053150479110268 - 779906530890254092*(band.shift:ℚ) := by
+    have : (band.shift:ℚ) ≤ 99 := by exact_mod_cast hd
     linarith
   unfold density baseCost principal credit
   push_cast [Nat.cast_sub hp]

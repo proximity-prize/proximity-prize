@@ -9,7 +9,7 @@ import ProximityPrize.SubmissionLower.TrimRange
 import ProximityPrize.SubmissionLower.BevelRank
 import ProximityPrize.SubmissionLower.HingeStack
 import ProximityPrize.SubmissionLower.BevelSpan
-import ProximityPrize.SubmissionLower.ScalarGrid
+import ProximityPrize.SubmissionLower.LowFlat
 import ProximityPrize.SubmissionLower.DoubleTangent
 
 set_option linter.all false
@@ -160,13 +160,13 @@ theorem OnLine.columns (h : OnLine p q i j l) (a w d : ℕ) :
   exact sum_le_sum fun x _ => h.cut (OnLine.fixed p q (d*x.degree))
 
 def allowed (d L m e : ℕ) :=
-  d≤178324 ∧ e*(L+178324-d)+L≤m*178324
+  d≤178315 ∧ e*(L+178315-d)+L≤m*178315
 
 theorem allowed.mono (h : allowed d L m e) (hi : i≤L) : allowed d i m e := by
   exact ⟨h.1,(Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
     (Nat.add_le_add_right hi _) _)) hi).trans h.2⟩
 
-theorem allowed.fee (h : allowed d L m e) : e*(L+178324-d)≤m*178324 :=
+theorem allowed.fee (h : allowed d L m e) : e*(L+178315-d)≤m*178315 :=
   (Nat.le_add_right _ _).trans h.2
 
 theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
@@ -177,7 +177,7 @@ theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
 theorem OnLine.limits (h : OnLine p q i j l) (g : OnLine p q a b c)
     (hi : allowed a i m e) (hj : allowed b j m e) (hl : allowed c l m e) :
     OnLine p q (Contact.limitAt a i m e) (Contact.limitAt b j m e) (Contact.limitAt c l m e) := by
-  have he := (h.add (OnLine.fixed p q 178324)).sub g (hi.1.trans (Nat.le_add_left _ _))
+  have he := (h.add (OnLine.fixed p q 178315)).sub g (hi.1.trans (Nat.le_add_left _ _))
     (hj.1.trans (Nat.le_add_left _ _)) (hl.1.trans (Nat.le_add_left _ _))
   exact (OnLine.fixed p q _).sub (he.scale e) hi.fee hj.fee hl.fee
 
@@ -247,7 +247,7 @@ def Step.passes (d b u n i : ℕ) (x : Step) :=
   let e := x.step
   let j := x.high
   let δ := x.toll
-  decide (d≤178324 ∧ e*(j+178324-d)+j ≤ m*178324 ∧ Tests.Below b u (a+b) (w+u) n) &&
+  decide (d≤178315 ∧ e*(j+178315-d)+j ≤ m*178315 ∧ Tests.Below b u (a+b) (w+u) n) &&
     endTest d i b u a w m e δ && endTest d j b u a w m e δ && meterTest b u a w m e δ
 
 def usable (d b u n L : ℕ) :=
@@ -261,11 +261,11 @@ theorem Step.sound {x : Step} (h : x.passes d b u n i=true) (hi : i≤L) (hl : L
   exact ⟨_,_,_,_,_,meter_sound hm,interpolate (end_sound h₁) (end_sound h₂) ⟨hd,he⟩ hi hl,hb⟩
 
 def schedule (d b u n : ℕ) : ℕ → List Step → Bool
-  | i,[] => decide ((b+u)*178324 < i)
+  | i,[] => decide ((b+u)*178315 < i)
   | i,x::xs => x.passes d b u n i && schedule d b u n (x.high+1) xs
 
 theorem schedule_sound {xs : List Step} (h : schedule d b u n i xs=true)
-    (hi : i≤L) (hl : L≤(b+u)*178324) : usable d b u n L := by
+    (hi : i≤L) (hl : L≤(b+u)*178315) : usable d b u n L := by
   induction xs generalizing i with
   | nil =>
     rw [schedule,decide_eq_true_eq] at h
@@ -954,12 +954,12 @@ theorem Cut.interpolate (h : 0≤θ) (h' : θ≤1)
   exact hs.trans_lt (blend.lt h h' h₀ h₁)
 
 def cutTest (c m n t x y z r : ℕ) :=
-  decide (1049*(m+n*x)*(y*z)+t*(x*r)<c*(x*r)*(y*z))
+  decide (1032*(m+n*x)*(y*z)+t*(x*r)<c*(x*r)*(y*z))
 
 theorem cut_sound (hi : 0 < i) (hj : 0<j) (hk : 0<k) (hr : 0<r)
-    (h : cutTest c m n t i j k r=true) : Cut c m n t i j k ((r:ℚ)/1049) := by
+    (h : cutTest c m n t i j k r=true) : Cut c m n t i j k ((r:ℚ)/1032) := by
   simp only [cutTest,decide_eq_true_eq] at h
-  have he : 1049*((m:ℚ)+n*i)*(j*k)+(t:ℚ)*(i*r)<(c:ℚ)*(i*r)*(j*k) := by exact_mod_cast h
+  have he : 1032*((m:ℚ)+n*i)*(j*k)+(t:ℚ)*(i*r)<(c:ℚ)*(i*r)*(j*k) := by exact_mod_cast h
   have h₁ : (0:ℚ) < i := by exact_mod_cast hi
   have h₂ : (0:ℚ)<j := by exact_mod_cast hj
   have h₃ : (0:ℚ)<k := by exact_mod_cast hk
@@ -973,12 +973,12 @@ def drift (b u l : ℕ) := l*billRate b u
 
 structure Offer (b u a w l e : ℕ) (k y : ℚ) : Prop where
   step : 0≤k
-  above : 1049*k<y
-  cap : y≤1049*l
+  above : 1032*k<y
+  cap : y≤1032*l
   gain : Cut (cash b u) (both b u a w l) (drift b u l)
-    (1049*both b u a w l*47253) (k+1) (y-1049*k) y (y/1049)
+    (1032*both b u a w l*47244) (k+1) (y-1032*k) y (y/1032)
   bend : Cut (cash b u) (both b u a w l) (drift b u l)
-    (1049*both b u a w l*hazard u) (k+1) (y-1049*k) e (y/1049)
+    (1032*both b u a w l*hazard u) (k+1) (y-1032*k) e (y/1032)
 
 theorem Offer.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
     (h₀ : Offer b u a w l e x y) (h₁ : Offer b u a w l e x' y') :
@@ -992,9 +992,9 @@ theorem Offer.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
   have ht : 0<x+1 := by linarith only [hx]
   have ht' : 0<x'+1 := by linarith only [hx']
   have hz : (0:ℚ)<e := by exact_mod_cast he
-  have hY : blend θ (y/1049) (y'/1049)=blend θ y y'/1049 := by unfold blend;ring
+  have hY : blend θ (y/1032) (y'/1032)=blend θ y y'/1032 := by unfold blend;ring
   have hS : blend θ (x+1) (x'+1)=blend θ x x'+1 := by unfold blend;ring
-  have hD : blend θ (y-1049*x) (y'-1049*x') = blend θ y y'-1049*blend θ x x' := by unfold blend;ring
+  have hD : blend θ (y-1032*x) (y'-1032*x') = blend θ y y'-1032*blend θ x x' := by unfold blend;ring
   constructor
   · exact (blend.self θ 0).symm.le.trans (blend.mono h h' hx hx')
   · have hd := blend.pos h h' (sub_pos.mpr hy) (sub_pos.mpr hy')
@@ -1027,9 +1027,9 @@ variable {μ τ κ y : ℚ}
 def nodeTest (b u a w l e k y : ℕ) :=
   let m := both b u a w l
   let n := drift b u l
-  decide (1049*k<y ∧ y≤1049*l) &&
-    cutTest (cash b u) m n (1049*m*47253) (k+1) (y-1049*k) y y &&
-    cutTest (cash b u) m n (1049*m*hazard u) (k+1) (y-1049*k) e y
+  decide (1032*k<y ∧ y≤1032*l) &&
+    cutTest (cash b u) m n (1032*m*47244) (k+1) (y-1032*k) y y &&
+    cutTest (cash b u) m n (1032*m*hazard u) (k+1) (y-1032*k) e y
 
 theorem node_sound (he : 0<e) (h : nodeTest b u a w l e k j=true) :
     Offer b u a w l e k j := by
@@ -1045,13 +1045,13 @@ def Slash (c m n k : ℕ) (μ τ : ℚ) :=
   (m:ℚ)/((k+1:ℚ)*τ)+n/τ+m/(μ*τ*(τ-k))<c
 
 theorem slash (hp : 0<y) (he : 0<e)
-    (hc : Cut c m n (1049*m*47253) (k+1:ℚ) (y-1049*k) y (y/1049))
-    (hd : Cut c m n (1049*m*t) (k+1:ℚ) (y-1049*k) e (y/1049)) :
-    Slash c m n k (1049/max 47253 ((t:ℚ)*y/e)) (y/1049) := by
+    (hc : Cut c m n (1032*m*47244) (k+1:ℚ) (y-1032*k) y (y/1032))
+    (hd : Cut c m n (1032*m*t) (k+1:ℚ) (y-1032*k) e (y/1032)) :
+    Slash c m n k (1032/max 47244 ((t:ℚ)*y/e)) (y/1032) := by
   unfold Cut at hc hd
   unfold Slash
   have he' : (0:ℚ)<e := by exact_mod_cast he
-  have hR : y/1049-k=(y-1049*k)/1049 := by ring
+  have hR : y/1032-k=(y-1032*k)/1032 := by ring
   rw [hR,max_def]
   split
   · rename_i h
@@ -1061,27 +1061,27 @@ theorem slash (hp : 0<y) (he : 0<e)
       rw [h',zero_mul,zero_div] at hq
       exact hq.false
     refine lt_of_eq_of_lt (congrArg₂ (·+·) rfl ?_) hd
-    by_cases hz : y-1049*k=0
+    by_cases hz : y-1032*k=0
     · simp [hz]
     · push_cast
       field_simp
   · refine lt_of_eq_of_lt (congrArg₂ (·+·) rfl ?_) hc
-    by_cases hz : y-1049*k=0
+    by_cases hz : y-1032*k=0
     · simp [hz]
     · push_cast
       field_simp
 
 theorem Offer.slope (he : 0<e) (h : Offer b u a w l e k y) :
-    ∃ κ μ τ : ℚ,47253≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1049=κ*μ ∧
+    ∃ κ μ τ : ℚ,47244≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1032=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       Slash (cash b u) (both b u a w l) (drift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47253 ((hazard u:ℚ)*y/e)
-  have hk : 47253≤κ := le_max_left ..
+  let κ : ℚ := max 47244 ((hazard u:ℚ)*y/e)
+  have hk : 47244≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,1049/κ,y/1049,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+  refine ⟨κ,1032/κ,y/1032,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slash hy he h.gain h.bend⟩
   · field_simp
   · field_simp
@@ -1503,8 +1503,8 @@ theorem reject (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
     (page : Page b u₁ a w l e c)
     (hs : Suitable b u₁ a w l e (Banner.width H) n r)
-    (hd : d≤1049) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤1032) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47244*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   obtain ⟨k,y,hu,hy,ho⟩ := hs
@@ -1517,7 +1517,7 @@ theorem reject (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
   have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
   have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
   have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
+  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47244:ℕ)≤κ)
     h₂ hμ.le h₃ h₄ hij
   exact ht z hz i j h₅ h₆
 
@@ -1561,7 +1561,7 @@ local notation "jets" => fieldJet E ρ fam
 
 structure Trace (ρ : K →+* k) (fam : Family) (D : Polynomial k) (S : Axis k) : Prop where
   positive : 0<D.natDegree
-  short : D.natDegree≤1049
+  short : D.natDegree≤1032
   fits : Contact.Fits fam (131071+D.natDegree)
   sites : ∀ i,IsCoprime D (localX (grid ρ i))
   clean : IsCoprime D S.determinant
@@ -1576,15 +1576,15 @@ theorem nonzero : D≠0 := fun he => τ.positive.ne' (by rw [he,Polynomial.natDe
 theorem hit (hz : z∈fam.labels) (hμ : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i))
     (hv : eval (state ((fam.g z).map ρ)) H=0)
     (hr : eval (state ((fam.g z).map ρ)) (pderiv 3 H)≠0) :
-    ∃ J : Finset I,∃ δ : ℕ,J.card=178324 ∧
+    ∃ J : Finset I,∃ δ : ℕ,J.card=178315 ∧
       Sprig.Hit (grid ρ) (word ρ fam) J μ H ((fam.g z).map ρ) (locator (grid ρ) J*D)
-        (131071+D.natDegree) (178324-(131071+D.natDegree)) δ 47253 := by
+        (131071+D.natDegree) (178315-(131071+D.natDegree)) δ 47244 := by
   obtain ⟨J,hJ,hits⟩ := chosen ρ fam hz
   have hp : ((fam.g z).map ρ).natDegree ≤ 131071+D.natDegree := (Polynomial.natDegree_map_le ..).trans (τ.fits z hz)
   have hs := regular_sum (grid_inj ρ) hp hits hμ hr
   change (∑ i ∈ J,μ i)+(131071+D.natDegree) ≤ altitude (131071+D.natDegree) H+J.card at hs
   have hn := τ.short
-  have hh : (∑ i ∈ J,μ i)≤altitude (131071+D.natDegree) H+(178324-(131071+D.natDegree)) := by
+  have hh : (∑ i ∈ J,μ i)≤altitude (131071+D.natDegree) H+(178315-(131071+D.natDegree)) := by
     omega
   obtain ⟨δ,he⟩ := Nat.exists_eq_add_of_le hh
   refine ⟨J,δ,hJ,grid_inj ρ,by omega,hp,?_,hits,?_,hμ,he.symm,hv,hr⟩
@@ -1595,9 +1595,9 @@ theorem hit (hz : z∈fam.labels) (hμ : ∀ i,Precision (grid ρ i) (word ρ fa
     rw [Polynomial.eval_mul,(locator_eval _ _ (grid_inj ρ) i).mpr hi,zero_mul]
 
 theorem cost_eq (ha : Biv.allowed (131071+D.natDegree)
-    (altitude (131071+D.natDegree) H) m e) (hc : J.card=178324) (a : ℕ) :
+    (altitude (131071+D.natDegree) H) m e) (hc : J.card=178315) (a : ℕ) :
     limitAt (131071+D.natDegree) (altitude (131071+D.natDegree) H) m e + D.natDegree*a +
-      e*(altitude (131071+D.natDegree) H+(178324-(131071+D.natDegree))) =
+      e*(altitude (131071+D.natDegree) H+(178315-(131071+D.natDegree))) =
       m*J.card+D.natDegree*a := by
   rw [hc,←Nat.add_sub_assoc ha.1]
   unfold limitAt
@@ -1678,18 +1678,18 @@ theorem Good.linear (hp : 0<p+q)
     (hh.right (derBox (a-b) (w-u)))).scale (l+1)).add (hh.right (poleBox (a-b) (w-u)))
   exact hr.below.strict hs hp h₀ h₁
 
-theorem allowed_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤1049) :
+theorem allowed_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤1032) :
     allowed (131071+h) L m e := by
-  have hx := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
+  have hx := Nat.mul_le_mul_left e (show L+178315-(131071+h)≤j+178315-131071 by omega)
   exact ⟨by omega,(Nat.add_le_add hx hl).trans ha.2⟩
 
-theorem lower_line (hh : h≤1049) (hline : OnLine p q 0 h 1049) (hi : i=131071*b ∨ 132120*b≤ i) :
-    OnLine p q i (max i ((131071+h)*b)) (max i (132120*b)) := by
+theorem lower_line (hh : h≤1032) (hline : OnLine p q 0 h 1032) (hi : i=131071*b ∨ 132103*b≤ i) :
+    OnLine p q i (max i ((131071+h)*b)) (max i (132103*b)) := by
   rcases hi with hi|hi
   · rw [hi,max_eq_right (Nat.mul_le_mul_right b (Nat.le_add_right ..)),
-      max_eq_right (Nat.mul_le_mul_right b (by decide : 131071≤132120))]
+      max_eq_right (Nat.mul_le_mul_right b (by decide : 131071≤132103))]
     exact ((OnLine.fixed p q 131071).add hline).right b
-  · have hx := (Nat.mul_le_mul_right b (show 131071+h≤132120 by omega)).trans hi
+  · have hx := (Nat.mul_le_mul_right b (show 131071+h≤132103 by omega)).trans hi
     rw [max_eq_left hx,max_eq_left hi]
     exact OnLine.fixed ..
 
@@ -1713,10 +1713,10 @@ open Biv Banner Contact
 variable {L δ : ℕ}
 
 theorem Good.trapezoid (hs : allowed 131071 j m e)
-    (hi : i=131071*b ∨ 132120*b≤ i) (hj : max i (132120*b)≤j)
-    (h₀ : Good b u a w l m e δ c i 0) (h₁ : Good b u a w l m e δ c (max i (132120*b)) 1049)
-    (h₂ : Good b u a w l m e δ c j 0) (h₃ : Good b u a w l m e δ c j 1049)
-    (hh : h≤1049) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
+    (hi : i=131071*b ∨ 132103*b≤ i) (hj : max i (132103*b)≤j)
+    (h₀ : Good b u a w l m e δ c i 0) (h₁ : Good b u a w l m e δ c (max i (132103*b)) 1032)
+    (h₂ : Good b u a w l m e δ c j 0) (h₃ : Good b u a w l m e δ c j 1032)
+    (hh : h≤1032) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
     Good b u a w l m e δ c L h := by
   obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
   have hh₀ := (max_le hl hd)
@@ -1776,17 +1776,17 @@ def Block.passes (b u a w l d c i : ℕ) (x : Block) :=
   let e := x.scale
   let j := x.top
   let δ := x.charge
-  decide (d≤e ∧ (i=131071*b ∨ 132120*b≤ i) ∧ max i (132120*b)≤j ∧
-    e*(j+178324-131071)+j+131071*(a-b)≤m*178324) &&
-    corner b u a w l m e δ c i 0 && corner b u a w l m e δ c (max i (132120*b)) 1049 &&
-    corner b u a w l m e δ c j 0 && corner b u a w l m e δ c j 1049 &&
+  decide (d≤e ∧ (i=131071*b ∨ 132103*b≤ i) ∧ max i (132103*b)≤j ∧
+    e*(j+178315-131071)+j+131071*(a-b)≤m*178315) &&
+    corner b u a w l m e δ c i 0 && corner b u a w l m e δ c (max i (132103*b)) 1032 &&
+    corner b u a w l m e δ c j 0 && corner b u a w l m e δ c j 1032 &&
     meterTest b u a w m e δ
 
 def Funds (b u a w l d c L h : ℕ) :=
   ∃ m e δ,d≤e ∧ allowed (131071+h) L m e ∧ Funding b u L h l a w m e δ c
 
 theorem Block.sound {x : Block} (p : Page b u a w l d c)
-    (hx : x.passes b u a w l d c i=true) (hh : h≤1049) (hl : i≤L) (hr : L≤x.top)
+    (hx : x.passes b u a w l d c i=true) (hh : h≤1032) (hl : i≤L) (hr : L≤x.top)
     (hd : (131071+h)*b≤L) :
     Funds b u a w l d c L h := by
   rcases x with ⟨m,e,j,δ⟩
@@ -1795,7 +1795,7 @@ theorem Block.sound {x : Block} (p : Page b u a w l d c)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178315-(131071+h)≤j+178315-131071 by omega)
     unfold limitAt
     omega
   exact ⟨m,e,δ,he,allowed_down ha hr hh,meter_sound hm,p.large,p.residual,p.labels,hw,
@@ -1804,11 +1804,11 @@ theorem Block.sound {x : Block} (p : Page b u a w l d c)
       (corner_sound p.large p.residual h₃) hh hl hr hd⟩
 
 def finance (b u a w l d c : ℕ) : ℕ → List Block → Bool
-  | i,[] => decide ((b+u)*178324< i)
+  | i,[] => decide ((b+u)*178315< i)
   | i,x::xs => x.passes b u a w l d c i && finance b u a w l d c (x.top+1) xs
 
 def Plan (b u : ℕ) := ∃ a w l d c,Page b u a w l d c ∧
-  ∀ h L,h≤1049 → (131071+h)*b≤L → L≤(b+u)*178324 → Funds b u a w l d c L h
+  ∀ h L,h≤1032 → (131071+h)*b≤L → L≤(b+u)*178315 → Funds b u a w l d c L h
 
 end Aster71.Swell
 end
@@ -1990,7 +1990,7 @@ open scoped Classical
 variable {a b c d e f g h i j k l m n p q r s t u v w : ℕ}
 
 def Coverage (b u a w l d c i j : ℕ) :=
-  ∀ h L,h≤1049 → (131071+h)*b≤L → i≤L → L<j → Funds b u a w l d c L h
+  ∀ h L,h≤1032 → (131071+h)*b≤L → i≤L → L<j → Funds b u a w l d c L h
 
 def pack (b u a w l d c j : ℕ) : ℕ → List Block → Bool
   | i,[] => decide (j≤ i)
@@ -2019,7 +2019,7 @@ theorem Coverage.join (h₀ : Coverage b u a w l d c i j) (h₁ : Coverage b u a
 
 theorem assemble (p : Page b u a w l d c)
     (hg : Coverage b u a w l d c (131071*b) ((b+u)*178324+1)) : Plan b u := by
-  refine ⟨a,w,l,d,c,p,fun h L hh hd hr => hg h L hh hd ?_ (Nat.lt_succ_of_le hr)⟩
+  refine ⟨a,w,l,d,c,p,fun h L hh hd hr => hg h L hh hd ?_ (Nat.lt_succ_of_le (Nat.le_trans hr (Nat.mul_le_mul_left _ (by decide : 178315 ≤ 178324))))⟩
   exact (Nat.mul_le_mul_right b (Nat.le_add_right ..)).trans hd
 
 end Aster71.Swell
@@ -2191,10 +2191,10 @@ theorem GoodC.linear (hp : 0<p+q)
   exact hr.below.strict hs hp h₀ h₁
 
 theorem GoodC.trapezoid (hs : allowed 131071 j m e)
-    (hi : i=131071*b ∨ 132120*b≤ i) (hj : max i (132120*b)≤j)
-    (h₀ : GoodC b u a w z l m e δ c i 0) (h₁ : GoodC b u a w z l m e δ c (max i (132120*b)) 1049)
-    (h₂ : GoodC b u a w z l m e δ c j 0) (h₃ : GoodC b u a w z l m e δ c j 1049)
-    (hh : h≤1049) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
+    (hi : i=131071*b ∨ 132103*b≤ i) (hj : max i (132103*b)≤j)
+    (h₀ : GoodC b u a w z l m e δ c i 0) (h₁ : GoodC b u a w z l m e δ c (max i (132103*b)) 1032)
+    (h₂ : GoodC b u a w z l m e δ c j 0) (h₃ : GoodC b u a w z l m e δ c j 1032)
+    (hh : h≤1032) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
     GoodC b u a w z l m e δ c L h := by
   obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
   have hh₀ := (max_le hl hd)
@@ -2245,17 +2245,17 @@ def Block.passesC (b u a w z l d c i : ℕ) (x : Block) :=
   let e := x.scale
   let j := x.top
   let δ := x.charge
-  decide (d≤e ∧ (i=131071*b ∨ 132120*b≤ i) ∧ max i (132120*b)≤j ∧
-    e*(j+178324-131071)+j+131071*(a-b)≤m*178324) &&
-    cornerC b u a w z l m e δ c i 0 && cornerC b u a w z l m e δ c (max i (132120*b)) 1049 &&
-    cornerC b u a w z l m e δ c j 0 && cornerC b u a w z l m e δ c j 1049 &&
+  decide (d≤e ∧ (i=131071*b ∨ 132103*b≤ i) ∧ max i (132103*b)≤j ∧
+    e*(j+178315-131071)+j+131071*(a-b)≤m*178315) &&
+    cornerC b u a w z l m e δ c i 0 && cornerC b u a w z l m e δ c (max i (132103*b)) 1032 &&
+    cornerC b u a w z l m e δ c j 0 && cornerC b u a w z l m e δ c j 1032 &&
     meterTestC b u a w z m e δ
 
 def FundsC (b u a w z l d c L h : ℕ) :=
   ∃ m e δ,d≤e ∧ allowed (131071+h) L m e ∧ Funded b u L h l a w z m e δ c
 
 theorem Block.soundC {x : Block} (p : PageC b u a w z l d c)
-    (hx : x.passesC b u a w z l d c i=true) (hh : h≤1049) (hl : i≤L) (hr : L≤x.top)
+    (hx : x.passesC b u a w z l d c i=true) (hh : h≤1032) (hl : i≤L) (hr : L≤x.top)
     (hd : (131071+h)*b≤L) :
     FundsC b u a w z l d c L h := by
   rcases x with ⟨m,e,j,δ⟩
@@ -2264,7 +2264,7 @@ theorem Block.soundC {x : Block} (p : PageC b u a w z l d c)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178315-(131071+h)≤j+178315-131071 by omega)
     unfold limitAt
     omega
   exact ⟨m,e,δ,he,allowed_down ha hr hh,meter_soundC hm,p.large,p.residual,p.labels,hw,
@@ -2273,10 +2273,10 @@ theorem Block.soundC {x : Block} (p : PageC b u a w z l d c)
       (corner_soundC p.large p.residual h₃) hh hl hr hd⟩
 
 def PlanC (b u : ℕ) := ∃ a w z l d c,PageC b u a w z l d c ∧
-  ∀ h L,h≤1049 → (131071+h)*b≤L → L≤(b+u)*178324 → FundsC b u a w z l d c L h
+  ∀ h L,h≤1032 → (131071+h)*b≤L → L≤(b+u)*178315 → FundsC b u a w z l d c L h
 
 def CoverageC (b u a w z l d c i j : ℕ) :=
-  ∀ h L,h≤1049 → (131071+h)*b≤L → i≤L → L<j → FundsC b u a w z l d c L h
+  ∀ h L,h≤1032 → (131071+h)*b≤L → i≤L → L<j → FundsC b u a w z l d c L h
 
 def packC (b u a w z l d c j : ℕ) : ℕ → List Block → Bool
   | i,[] => decide (j≤ i)
@@ -2305,7 +2305,7 @@ theorem CoverageC.join (h₀ : CoverageC b u a w z l d c i j) (h₁ : CoverageC 
 
 theorem assembleC (p : PageC b u a w z l d c)
     (hg : CoverageC b u a w z l d c (131071*b) ((b+u)*178324+1)) : PlanC b u := by
-  refine ⟨a,w,z,l,d,c,p,fun h L hh hd hr => hg h L hh hd ?_ (Nat.lt_succ_of_le hr)⟩
+  refine ⟨a,w,z,l,d,c,p,fun h L hh hd hr => hg h L hh hd ?_ (Nat.lt_succ_of_le (Nat.le_trans hr (Nat.mul_le_mul_left _ (by decide : 178315 ≤ 178324))))⟩
   exact (Nat.mul_le_mul_right b (Nat.le_add_right ..)).trans hd
 
 end Aster71.Swell
@@ -2364,8 +2364,8 @@ theorem rejectC {z₀ : ℕ} (hh : Full family J H b u₁ I₀) (g : Concrete k�
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
     (page : PageC b u₁ a w z₀ l e c)
     (hs : Suitable b u₁ a w l e (Banner.width H) n r)
-    (hd : d≤1049) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤1032) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47244*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   obtain ⟨k,y,hu,hy,ho⟩ := hs
@@ -2378,7 +2378,7 @@ theorem rejectC {z₀ : ℕ} (hh : Full family J H b u₁ I₀) (g : Concrete k�
   have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
   have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
   have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
+  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47244:ℕ)≤κ)
     h₂ hμ.le h₃ h₄ hij
   exact ht z hz i j h₅ h₆
 
@@ -2842,10 +2842,10 @@ theorem GoodB.linear (hp : 0<p+q)
   exact hr.below.strict hs hp h₀ h₁
 
 theorem GoodB.trapezoid (hs : allowed 131071 j m e)
-    (hi : i=131071*b ∨ 132120*b≤ i) (hj : max i (132120*b)≤j)
-    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0) (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132120*b)) 1049)
-    (h₂ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0) (h₃ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 1049)
-    (hh : h≤1049) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
+    (hi : i=131071*b ∨ 132103*b≤ i) (hj : max i (132103*b)≤j)
+    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0) (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132103*b)) 1032)
+    (h₂ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0) (h₃ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 1032)
+    (hh : h≤1032) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
     GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h := by
   obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
   have hh₀ := (max_le hl hd)
@@ -2934,10 +2934,10 @@ def Ticket.check (b u a w z q₀ t₀ r₀ l d c g₀ g₁ i : ℕ) (x : Ticket)
   let δ := x.charge
   decide (a≤l ∧ a≤L₀ ∧ a-b≤L₀-L₁ ∧ (g₀=g₁ ∨ a-b+(w-u)≤L₀-L₁)) &&
   ready a w z q₀ L₀ && ready (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) &&
-  decide (d≤e ∧ (i=131071*b ∨ 132120*b≤ i) ∧ max i (132120*b)≤j ∧
-    e*(j+178324-131071)+j+131071*(a-b)≤m*178324) &&
-    cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0 && cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132120*b)) 1049 &&
-    cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0 && cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 1049 &&
+  decide (d≤e ∧ (i=131071*b ∨ 132103*b≤ i) ∧ max i (132103*b)≤j ∧
+    e*(j+178315-131071)+j+131071*(a-b)≤m*178315) &&
+    cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0 && cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132103*b)) 1032 &&
+    cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0 && cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 1032 &&
     ticketMeter b u a w z q₀ L₀ t₀ r₀ L₁ m e δ
 
 
@@ -2947,7 +2947,7 @@ def FundsB (b u a w z q₀ t₀ r₀ l d c g L h : ℕ) :=
 
 theorem Ticket.sound (x : Ticket) (hg : g₀≤g) (hg' : g≤g₁)
     (hx : x.check b u a w z q₀ t₀ r₀ l d c g₀ g₁ i=true)
-    (hh : h≤1049) (hl : i≤L) (hr : L≤x.top) (hd : (131071+h)*b≤L) :
+    (hh : h≤1032) (hl : i≤L) (hr : L≤x.top) (hd : (131071+h)*b≤L) :
     FundsB b u a w z q₀ t₀ r₀ l d c g L h := by
   rcases x with ⟨m,e,j,δ,localY₀⟩
   simp only [check,Bool.and_eq_true,decide_eq_true_eq] at hx
@@ -2958,7 +2958,7 @@ theorem Ticket.sound (x : Ticket) (hg : g₀≤g) (hg' : g≤g₁)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178315-(131071+h)≤j+178315-131071 by omega)
     unfold limitAt
     omega
   exact ⟨a+w-localY₀,b+g₁,m,e,δ,Nat.add_le_add_left hg' _,hg₁.imp_left
@@ -2998,7 +2998,7 @@ variable {L₀ L₁ t₀ δ localY₀ localY₁ X₀ : ℕ}
 variable {g₀ g₁ g₂ i' : ℕ}
 
 def Coverage (b u a w z q₀ t₀ r₀ l d c i j g₀ g₁ : ℕ) :=
-  ∀ h L g,h≤1049 → (131071+h)*b≤L → i≤L → L<j → g₀≤g → g≤g₁ →
+  ∀ h L g,h≤1032 → (131071+h)*b≤L → i≤L → L<j → g₀≤g → g≤g₁ →
     FundsB b u a w z q₀ t₀ r₀ l d c g L h
 
 def pack (b u a w z q₀ t₀ r₀ l d c g₀ g₁ j : ℕ) : ℕ → List Ticket → Bool
@@ -3041,7 +3041,7 @@ def MapReady (b u a w z q₀ t₀ r₀ l d c : ℕ) :=
   Coverage b u a w z q₀ t₀ r₀ l d c (131071*b) ((b+u)*178324+1) 0 u
 
 theorem choose_funds (hm : MapReady b u a w z q₀ t₀ r₀ l d c)
-    (hh : h≤1049) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178324) (H : Form k)
+    (hh : h≤1032) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178315) (H : Form k)
     (hb : H.totalDegree=b) (hu : Raw.index H=u) :
     ∃ L₀ L₁ m e δ,topSlope H≤L₁ ∧ (topSlope H=L₁ ∨ a-b+(w-u)≤L₀-L₁) ∧ d≤e ∧
       allowed (131071+h) L m e ∧ Funded b u L h l a w z q₀ L₀ t₀ r₀ L₁ m e δ c := by
@@ -3049,7 +3049,7 @@ theorem choose_funds (hm : MapReady b u a w z q₀ t₀ r₀ l d c)
   rw [hb] at hs
   rw [hb,hu] at ht
   have hx := hm h L (topSlope H-b) hh hd ((Nat.mul_le_mul_right b (Nat.le_add_right ..)).trans hd)
-    (Nat.lt_succ_of_le hr) (Nat.zero_le _) (by omega)
+    (Nat.lt_succ_of_le (Nat.le_trans hr (Nat.mul_le_mul_left _ (by decide : 178315 ≤ 178324)))) (Nat.zero_le _) (by omega)
   rwa [FundsB,Nat.add_sub_of_le hs] at hx
 
 end Aster71.Bevel
@@ -3137,9 +3137,9 @@ open scoped Classical
 variable {a b c d e f g h i j k l m n p q r s t u v w : ℕ}
 variable {θ x y z x' y' z' R R' : ℚ}
 
--- In the second regime, split y / (2*k*(y-1049*k)) into two convex terms.
+-- In the second regime, split y / (2*k*(y-1032*k)) into two convex terms.
 def Turn (c m n t : ℕ) (x y z r : ℚ) :=
-  (m:ℚ)/((x+1)*r)+n/r+(t/(2*x*z)+(1049/2:ℚ)*t/(y*z))<c
+  (m:ℚ)/((x+1)*r)+n/r+(t/(2*x*z)+(1032/2:ℚ)*t/(y*z))<c
 
 theorem Turn.interpolate (h : 0≤θ) (h' : θ≤1)
     (hx : 0<x) (hx' : 0<x') (hy : 0<y) (hy' : 0<y') (hz : 0<z) (hz' : 0<z')
@@ -3154,38 +3154,38 @@ theorem Turn.interpolate (h : 0≤θ) (h' : θ≤1)
   rw [blend.self,mul_one,mul_one,mul_one] at hn
   have ht := fraction h h' (show 0<2*x by positivity) (show 0<2*x' by positivity)
     hz hz' (Nat.cast_nonneg t)
-  have hu := fraction h h' hy hy' hz hz' (show (0:ℚ)≤(1049/2:ℚ)*t by positivity)
+  have hu := fraction h h' hy hy' hz hz' (show (0:ℚ)≤(1032/2:ℚ)*t by positivity)
   have hs := add_le_add (add_le_add hm hn) (add_le_add ht hu)
   rw [hP,hT,blend.add,blend.add,blend.add] at hs
   exact hs.trans_lt (blend.lt h h' h₀ h₁)
 
-theorem turn_sound (hi : 0 < i) (he : 0<e) (hj : 1049*i<j)
-    (h : cutTest c m n (t*j) (i+1) (j-1049*i) (2*i*e) j=true) :
-    Turn c m n t i (j-1049*i) e (j/1049) := by
+theorem turn_sound (hi : 0 < i) (he : 0<e) (hj : 1032*i<j)
+    (h : cutTest c m n (t*j) (i+1) (j-1032*i) (2*i*e) j=true) :
+    Turn c m n t i (j-1032*i) e (j/1032) := by
   have hs := cut_sound (Nat.succ_pos i) (Nat.sub_pos_of_lt hj)
     (Nat.mul_pos (Nat.mul_pos (by decide : 0<2) hi) he) ((Nat.zero_le _).trans_lt hj) h
   have ha : (0:ℚ) < i := by exact_mod_cast hi
   have hb : (0:ℚ)<e := by exact_mod_cast he
-  have hc : (1049:ℚ)*i<j := by exact_mod_cast hj
+  have hc : (1032:ℚ)*i<j := by exact_mod_cast hj
   have hd := sub_pos.mpr hc
   unfold Cut at hs
   rw [Nat.cast_sub hj.le] at hs
   push_cast at hs
   unfold Turn
   refine lt_of_eq_of_lt (congrArg₂ (·+·) rfl ?_) hs
-  generalize hD : (j:ℚ)-1049*i=D at hd ⊢
+  generalize hD : (j:ℚ)-1032*i=D at hd ⊢
   field_simp
   rw [←hD]
   ring
 
 structure OfferF (b u a w l e : ℕ) (k y : ℚ) : Prop where
   step : 0<k
-  above : 1049*k<y
-  cap : y≤1049*l
+  above : 1032*k<y
+  cap : y≤1032*l
   gain : Cut (cash b u) (both b u a w l) (drift b u l)
-    (1049*both b u a w l*47253) (k+1) (y-1049*k) (2098*k) (y/1049)
+    (1032*both b u a w l*47244) (k+1) (y-1032*k) (2064*k) (y/1032)
   bend : Turn (cash b u) (both b u a w l) (drift b u l)
-    (both b u a w l*hazard u) k (y-1049*k) e (y/1049)
+    (both b u a w l*hazard u) k (y-1032*k) e (y/1032)
 
 theorem OfferF.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
     (h₀ : OfferF b u a w l e x y) (h₁ : OfferF b u a w l e x' y') :
@@ -3199,18 +3199,18 @@ theorem OfferF.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
   have ht : 0<x+1 := by linarith only [hx]
   have ht' : 0<x'+1 := by linarith only [hx']
   have hz : (0:ℚ)<e := by exact_mod_cast he
-  have hY : blend θ (y/1049) (y'/1049)=blend θ y y'/1049 := by unfold blend;ring
+  have hY : blend θ (y/1032) (y'/1032)=blend θ y y'/1032 := by unfold blend;ring
   have hS : blend θ (x+1) (x'+1)=blend θ x x'+1 := by unfold blend;ring
-  have hD : blend θ (y-1049*x) (y'-1049*x') = blend θ y y'-1049*blend θ x x' := by unfold blend;ring
+  have hD : blend θ (y-1032*x) (y'-1032*x') = blend θ y y'-1032*blend θ x x' := by unfold blend;ring
   constructor
   · exact blend.pos h h' hx hx'
   · have hd := blend.pos h h' (sub_pos.mpr hy) (sub_pos.mpr hy')
     rw [hD] at hd
     exact sub_pos.mp hd
   · exact (blend.mono h h' h₀.cap h₁.cap).trans_eq (blend.self ..)
-  · have hZ : blend θ (2098*x) (2098*x')=2098*blend θ x x' := by unfold blend;ring
+  · have hZ : blend θ (2064*x) (2064*x')=2064*blend θ x x' := by unfold blend;ring
     have hr := Cut.interpolate h h' ht ht' (sub_pos.mpr hy) (sub_pos.mpr hy')
-      (show 0<2098*x by positivity) (show 0<2098*x' by positivity) (by positivity) (by positivity) h₀.gain h₁.gain
+      (show 0<2064*x by positivity) (show 0<2064*x' by positivity) (by positivity) (by positivity) h₀.gain h₁.gain
     rwa [hZ,hY,hS,hD] at hr
   · have hr := Turn.interpolate h h' hx hx' (sub_pos.mpr hy) (sub_pos.mpr hy') hz hz (by positivity) (by positivity) h₀.bend h₁.bend
     rwa [hY,hD,blend.self] at hr
@@ -3219,16 +3219,16 @@ theorem OfferF.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
 def nodeTestF (b u a w l e k y : ℕ) :=
   let m := both b u a w l
   let n := drift b u l
-  decide (0<k ∧ 1049*k<y ∧ y≤1049*l) &&
-    cutTest (cash b u) m n (1049*m*47253) (k+1) (y-1049*k) (2098*k) y &&
-    cutTest (cash b u) m n (m*hazard u*y) (k+1) (y-1049*k) (2*k*e) y
+  decide (0<k ∧ 1032*k<y ∧ y≤1032*l) &&
+    cutTest (cash b u) m n (1032*m*47244) (k+1) (y-1032*k) (2064*k) y &&
+    cutTest (cash b u) m n (m*hazard u*y) (k+1) (y-1032*k) (2*k*e) y
 
 theorem node_soundF (he : 0<e) (h : nodeTestF b u a w l e k j=true) :
     OfferF b u a w l e k j := by
   simp only [nodeTestF,Bool.and_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨⟨hk,ha,hb⟩,h₀⟩,h₁⟩ := h
   have hx := cut_sound (Nat.succ_pos k) (Nat.sub_pos_of_lt ha)
-    (Nat.mul_pos (by decide : 0<2098) hk) ((Nat.zero_le _).trans_lt ha) h₀
+    (Nat.mul_pos (by decide : 0<2064) hk) ((Nat.zero_le _).trans_lt ha) h₀
   rw [Nat.cast_succ,Nat.cast_sub ha.le] at hx
   push_cast at hx
   exact ⟨by exact_mod_cast hk,by exact_mod_cast ha,by exact_mod_cast hb,hx,turn_sound hk he ha h₁⟩
@@ -3236,17 +3236,17 @@ theorem node_soundF (he : 0<e) (h : nodeTestF b u a w l e k j=true) :
 def SlashF (c m n k : ℕ) (μ τ : ℚ) :=
   (m:ℚ)/((k+1:ℚ)*τ)+n/τ+m/(μ*(2*k)*(τ-k))<c
 
-theorem slashF (hk : (0:ℚ)<k) (hp : 1049*k<y) (he : 0<e)
-    (hc : Cut c m n (1049*m*47253) (k+1:ℚ) (y-1049*k) (2098*k) (y/1049))
-    (hd : Turn c m n (m*t) (k:ℚ) (y-1049*k) e (y/1049)) :
-    SlashF c m n k (1049/max 47253 ((t:ℚ)*y/e)) (y/1049) := by
+theorem slashF (hk : (0:ℚ)<k) (hp : 1032*k<y) (he : 0<e)
+    (hc : Cut c m n (1032*m*47244) (k+1:ℚ) (y-1032*k) (2064*k) (y/1032))
+    (hd : Turn c m n (m*t) (k:ℚ) (y-1032*k) e (y/1032)) :
+    SlashF c m n k (1032/max 47244 ((t:ℚ)*y/e)) (y/1032) := by
   unfold Cut at hc
   unfold Turn at hd
   unfold SlashF
   have hh : 0<y := by linarith
   have hf := sub_pos.mpr hp
   have he' : (0:ℚ)<e := by exact_mod_cast he
-  have hR : y/1049-k=(y-1049*k)/1049 := by ring
+  have hR : y/1032-k=(y-1032*k)/1032 := by ring
   rw [hR,max_def]
   split
   · rename_i h
@@ -3265,16 +3265,16 @@ theorem slashF (hk : (0:ℚ)<k) (hp : 1049*k<y) (he : 0<e)
     <;> ring
 
 theorem OfferF.slope (he : 0<e) (h : OfferF b u a w l e k y) :
-    ∃ κ μ τ : ℚ,47253≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1049=κ*μ ∧
+    ∃ κ μ τ : ℚ,47244≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1032=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       SlashF (cash b u) (both b u a w l) (drift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47253 ((hazard u:ℚ)*y/e)
-  have hk : 47253≤κ := le_max_left ..
+  let κ : ℚ := max 47244 ((hazard u:ℚ)*y/e)
+  have hk : 47244≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,1049/κ,y/1049,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+  refine ⟨κ,1032/κ,y/1032,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slashF h.step h.above he h.gain h.bend⟩
   · field_simp
   · field_simp

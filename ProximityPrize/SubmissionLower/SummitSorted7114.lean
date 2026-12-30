@@ -3,8 +3,6 @@ import ProximityPrize.SubmissionLower.SummitCoupons7114
 import ProximityPrize.SubmissionLower.RibbonParents
 set_option Elab.async false
 set_option linter.all false
-set_option Elab.async false
-set_option linter.all false
 section
 set_option autoImplicit false
 set_option maxRecDepth 36000
@@ -22,7 +20,7 @@ structure Subflags (a b : ℕ) : Prop where
   pair : a.testBit 3 = true → b.testBit 3 = true
 
 def nodeBelow (i j : ℕ) :=
-  j < 9920 ∧ (boundsPeak i).coarser (boundsPeak j) ∧
+  j < 9928 ∧ (boundsPeak i).coarser (boundsPeak j) ∧
   ((flagsPeak i).testBit 1 = true → (flagsPeak j).testBit 1 = true) ∧
   ((flagsPeak i).testBit 2 = true → (flagsPeak j).testBit 2 = true) ∧
   ((flagsPeak i).testBit 3 = true → (flagsPeak j).testBit 3 = true)
@@ -79,15 +77,15 @@ private theorem sortedPeakup8960 : allN 8960 orderly = true := sortedPeakjoin 87
 private theorem sortedPeakup9216 : allN 9216 orderly = true := sortedPeakjoin 8960 256 sortedPeakup8960 (by decide +kernel)
 private theorem sortedPeakup9472 : allN 9472 orderly = true := sortedPeakjoin 9216 256 sortedPeakup9216 (by decide +kernel)
 private theorem sortedPeakup9728 : allN 9728 orderly = true := sortedPeakjoin 9472 256 sortedPeakup9472 (by decide +kernel)
-private theorem sortedPeakup9920 : allN 9920 orderly = true := sortedPeakjoin 9728 192 sortedPeakup9728 (by decide +kernel)
-theorem sortedPeak : allN 9920 orderly = true := sortedPeakup9920
+private theorem sortedPeakup9928 : allN 9928 orderly = true := sortedPeakjoin 9728 200 sortedPeakup9728 (by decide +kernel)
+theorem sortedPeak : allN 9928 orderly = true := sortedPeakup9928
 
-theorem child {x y : ℕ} (h : Path boundsPeak x y) (hy : y < 9920) :
+theorem child {x y : ℕ} (h : Path boundsPeak x y) (hy : y < 9928) :
     (boundsPeak y).ready ∧ (boundsPeak y).coarser (boundsPeak x) ∧
     Subflags (flagsPeak y) (flagsPeak x) := by
-  have sound (i : ℕ) (hi : i < 9920) := of_decide_eq_true (allN_eq.mp sortedPeak i hi)
-  have step {a b : ℕ} (ha : a < 9920) (p : nodeBelow a b)
-      (ih : b < 9920 → (boundsPeak b).ready ∧ (boundsPeak b).coarser (boundsPeak x) ∧
+  have sound (i : ℕ) (hi : i < 9928) := of_decide_eq_true (allN_eq.mp sortedPeak i hi)
+  have step {a b : ℕ} (ha : a < 9928) (p : nodeBelow a b)
+      (ih : b < 9928 → (boundsPeak b).ready ∧ (boundsPeak b).coarser (boundsPeak x) ∧
         Subflags (flagsPeak b) (flagsPeak x)) :
       (boundsPeak a).ready ∧ (boundsPeak a).coarser (boundsPeak x) ∧
         Subflags (flagsPeak a) (flagsPeak x) := by
@@ -116,7 +114,10 @@ def discount (r : Ticket) :=
     min r.rate (Quintic.Catalog.peakCharge true r.ah r.bh*10000000)
   else if r.x = 6 ∧ r.y = 1 ∧ r.bh ≤ 24 then
     min r.rate (Sextic.Catalog.charge r.ah*10000000)
-  else if r.x = 4 ∧ r.y = 2 ∧ r.bh ≤ 9 then min r.rate 6800000000
+  else if r.x = 4 ∧ r.y = 2 then
+    min r.rate ((100000*(2130706433*r.bh+4011010)+826400000000000+9999999)/10000000)
+  else if r.x = 5 ∧ r.y = 2 then
+    min r.rate ((1800000*(2130706433*r.bh+4011010)+826400000000000+9999999)/10000000)
   else r.rate
 
 def five (r : Ticket) := r.x = 5 ∧ r.y = 1 ∧ r.bl = 58 ∧ r.bh = 100
@@ -138,7 +139,7 @@ def visible (f : ℕ) (r : Ticket) :=
   (f.testBit 3 = true → r.x = 4 ∧ r.y = 2)
 instance (f : ℕ) (r : Ticket) : Decidable (visible f r) := by unfold visible; infer_instance
 def takePath (r : Ticket) (m : ℕ) :=
-  traverse (fun j => test (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j) {r with rate := discount r} 15386 &&
+  traverse (fun j => test (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j) {r with rate := discount r} 15058 &&
     decide (visible (flagsPeak j) r)) 16 (rootOf (4+m%4)) (m/4)
 
 def alternative (r : Ticket) (m : ℕ) :=
@@ -213,10 +214,24 @@ private theorem trafficup4704 : allN 4704 switch = true := trafficjoin 4608 96 t
 private theorem trafficup4800 : allN 4800 switch = true := trafficjoin 4704 96 trafficup4704 (by decide +kernel)
 private theorem trafficup4873 : allN 4873 switch = true := trafficjoin 4800 73 trafficup4800 (by decide +kernel)
 theorem traffic : allN 4873 switch = true := trafficup4873
-theorem boundary : traverse (fun j => test (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j) edgeRow 15386 &&
-    decide (visible (flagsPeak j) edgeRow ∧ 25 ≤ (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j).tick)) 16 (rootOf 7) 8 = true := by decide +kernel
-theorem outside : traverse (fun j => test (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j) (guardRow true) 15386 &&
-    decide (visible (flagsPeak j) (guardRow true) ∧ (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j).z = 0)) 16 (rootOf 7) 0 = true := by decide +kernel
+def band22 : Ticket := ⟨6,6,1,1,1,1,26500000000⟩
+theorem edge22 : traverse (fun j => test (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j) band22 15058 &&
+    decide (visible (flagsPeak j) band22 ∧ 25 ≤ (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j).tick)) 16 (rootOf 7) 8 = true := by decide +kernel
+def band23 : Ticket := ⟨21,1,1,1,1,1,26500000000⟩
+theorem edge23 : traverse (fun j => test (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j) band23 15058 &&
+    decide (visible (flagsPeak j) band23 ∧ 25 ≤ (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j).tick)) 16 (rootOf 7) 16392 = true := by decide +kernel
+def band24 : Ticket := ⟨22,1,1,1,1,1,26500000000⟩
+theorem edge24 : traverse (fun j => test (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j) band24 15058 &&
+    decide (visible (flagsPeak j) band24 ∧ 26 ≤ (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j).tick)) 16 (rootOf 7) 8200 = true := by decide +kernel
+def band25 : Ticket := ⟨23,1,1,1,1,1,26500000000⟩
+theorem edge25 : traverse (fun j => test (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j) band25 15058 &&
+    decide (visible (flagsPeak j) band25 ∧ 27 ≤ (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j).tick)) 16 (rootOf 7) 4104 = true := by decide +kernel
+def band26 : Ticket := ⟨24,1,1,1,1,1,26500000000⟩
+theorem edge26 : traverse (fun j => test (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j) band26 15058 &&
+    decide (visible (flagsPeak j) band26 ∧ 28 ≤ (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j).tick)) 16 (rootOf 7) 12296 = true := by decide +kernel
+def outsideRow : Ticket := ⟨25,1,1,1,1,1,26500000000⟩
+theorem outside : traverse (fun j => test (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j) outsideRow 15058 &&
+    decide (visible (flagsPeak j) outsideRow ∧ (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak j).z = 0)) 16 (rootOf 7) 0 = true := by decide +kernel
 end Iris71.Certificate.Corridor.Auction.Port.Peak
 end
 end
@@ -237,7 +252,7 @@ def OpenFlags (f x y a b : ℕ) : Prop :=
 
 def CoveredPeak (x y a b : ℕ) (N : ℚ) : Prop :=
   ∃ k i, 4 ≤ k ∧ k ≤ 7 ∧ Path Iris71.Certificate.Corridor.Auction.Peak.boundsPeak i (rootOf k) ∧
-    Bid (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak i) (15386/1000) x y a b N ∧ OpenFlags (flagsPeak i) x y a b
+    Bid (Iris71.Certificate.Corridor.Auction.Peak.boundsPeak i) (15058/1000) x y a b N ∧ OpenFlags (flagsPeak i) x y a b
 
 theorem traverse_ok {ok : ℕ → Bool} (q : traverse ok d j m = true) :
     ∃ i, Path Iris71.Certificate.Corridor.Auction.Peak.boundsPeak i j ∧ ok i = true := by

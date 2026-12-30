@@ -206,15 +206,15 @@ theorem Data.jet72 {keep : Keep} {s : Cap4} (c : Data J g y (point4 keep G) Γ)
     {v : Ω} (hv : seed E = src E v) (hn : finrank (FieldOf Ω) E < p7000)
     (h0 : Transcendental BaseField (y 0))
     (hk : Admissible keep s) (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (heps : 1000 * lamMode1 178324 (131071 + (B.natDegree-a)) s < 129*p7000)
+    (heps : 1000 * lamMode1 178315 (131071 + (B.natDegree-a)) s < 129*p7000)
     (hy : ∀ i, y i = 0 ∨ Finsupp.single i 1 ∈ Quartz71.Census.Slice s)
     (hW : Good W) (hw : ∀ m ∈ Quartz71.Census.Slice s, value y m ∈ W.map g.toLinearMap)
     (hspan : ∀ p, aeval (R:=FieldOf Ω) y p ∈ space (FieldOf Ω) y (Quartz71.Census.Slice s)) :
-    (10000 : ℚ) * Γ.card ≤ (Kcost1 178324 (131071 + (B.natDegree-a)) s : ℚ) * mixed J [W] := by
+    (10000 : ℚ) * Γ.card ≤ (Kcost1 178315 (131071 + (B.natDegree-a)) s : ℚ) * mixed J [W] := by
   rcases c.alternative hv hn h0 (zero_mem_Support4Cap3 ..) (Support4Cap3_finite ..) hy hW hw hspan
     with hl|hr
-  · have hmin : (89000:ℚ) ≤ Kcost1 178324 (131071 + (B.natDegree-a)) s := by
-      exact_mod_cast (le_max_left _ _ : 89000 ≤ Kcost1 178324 (131071 + (B.natDegree-a)) s)
+  · have hmin : (89000:ℚ) ≤ Kcost1 178315 (131071 + (B.natDegree-a)) s := by
+      exact_mod_cast (le_max_left _ _ : 89000 ≤ Kcost1 178315 (131071 + (B.natDegree-a)) s)
     have hh := mixed_nonneg (l:=[W]) (I:=J) (by simpa [ProperList] using hW) c.small
     linarith only [hl,hh,mul_le_mul_of_nonneg_right hmin hh]
   · have he := h.spanning hΓ ⟨keep.first,keep.second⟩ hk hch hp heps (reviseCore hr.core) hr.spans c.evaluation
@@ -258,9 +258,9 @@ namespace Iris71.Geo
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 def Packet72 (g : Decoders) (w : K) (t : Finset K) (h : ℕ) : Prop :=
   ∃ (r : I → K) (B V : Polynomial K) (F : Decoders) (a : ℕ),
-    Chord r g t B V F a w ∧ (∀ z ∈ t, 178324 ≤ (marks r (g z)).card) ∧ a+h=B.natDegree
+    Chord r g t B V F a w ∧ (∀ z ∈ t, 178315 ≤ (marks r (g z)).card) ∧ a+h=B.natDegree
 variable {g : Decoders} {w : K} {t : Finset K} {h : ℕ}
-theorem Packet72.input (p : Packet72 g w t h) (hl : 1049 ≤ h) (hu : h ≤ 5516) :
+theorem Packet72.input (p : Packet72 g w t h) (hl : 1033 ≤ h) (hu : h ≤ 5516) :
     ∃ r B V F a, Quartz72.Input r g t B V F a w ∧ B.natDegree - a = h := by
   obtain ⟨r,B,V,F,a,hc,hh,he⟩ := p
   exact ⟨r,B,V,F,a,⟨hc,hh,by omega,by omega⟩,by omega⟩
@@ -283,14 +283,14 @@ variable {J : Ideal R} {E : Type} [Field E] [Algebra Ω E]
 variable {f : R →ₐ[Ω] E} {w : K} {G : Decoders} {Γ t : Finset K} {h : ℕ}
 variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
 theorem Fibre.jet_price72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
-    (hz : On G w J Γ) (p : Packet72 G w t h) (hl : 1049 ≤ h) (hh : h ≤ 5516) (hΓ : Γ ⊆ t)
+    (hz : On G w J Γ) (p : Packet72 G w t h) (hl : 1033 ≤ h) (hh : h ≤ 5516) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (heps : 1000 * lamMode1 178324 (131071 + h) s < 129*p7000)
+    (heps : 1000 * lamMode1 178315 (131071 + h) s < 129*p7000)
     {W : System} (hW : Good W)
     (hw : ∀ m ∈ Quartz71.Census.Slice s, Physical.value (jet f (pick s)) m ∈ W.map f.toLinearMap)
     (hspan : ∀ q, aeval (R:=Generic 1) (jet f (pick s)) q ∈
       space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :
-    (10000 : ℚ)*Γ.card ≤ (Kcost1 178324 (131071 + h) s : ℚ)*mixed J [W] := by
+    (10000 : ℚ)*Γ.card ≤ (Kcost1 178315 (131071 + h) s : ℚ)*mixed J [W] := by
   obtain ⟨r,B,V,F,a,hI,he⟩ := p.input hl hh
   rw [← he] at heps ⊢
   rw [hf.degree] at hn
@@ -302,7 +302,7 @@ theorem Fibre.jet_price72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant 
     (pick_ok s) hch hp heps (pick_coords f hch hp) hW hw hspan
 theorem Fibre.rectangle_price72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (ht : Nonconstant J 4) (hz : On G w J Γ) (p : Packet72 G w t h)
-    (hl : 1049 ≤ h) (hh : h ≤ 5516) (hΓ : Γ ⊆ t)
+    (hl : 1033 ≤ h) (hh : h ≤ 5516) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {b : ℕ} (hb : 1 ≤ b)
     (hspan : ∀ q, aeval (R:=Generic 1) (pair f w) q ∈
       space (Generic 1) (pair f w) (Rectangle 1000 b)) :
@@ -318,13 +318,13 @@ theorem Fibre.rectangle_price72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Noncon
   exact (hf.rect_data hd hz hs).rectangle72 hI hΓ hs (by exact_mod_cast hn) hb h0 h1 rfl
     (varied_good _) (value_mem f) (box_good ..) (conjugate_mem f w) hspan
 theorem Fibre.direct72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
-    (hz : On G w J Γ) (p : Packet72 G w t h) (hl : 1049 ≤ h) (hh : h ≤ 5516) (hΓ : Γ ⊆ t)
+    (hz : On G w J Γ) (p : Packet72 G w t h) (hl : 1033 ≤ h) (hh : h ≤ 5516) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (heps : 1000 * lamMode1 178324 (131071 + h) s < 129*p7000) {q : ℕ}
+    (heps : 1000 * lamMode1 178315 (131071 + h) s < 129*p7000) {q : ℕ}
     (hD : s.1 ≤ q) (hW : 88024*s.2.2.2 ≤ 28896*q)
     (hspan : ∀ p, aeval (R:=Generic 1) (jet f (pick s)) p ∈
       space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :
-    (10000 : ℚ)*Γ.card ≤ (Kcost1 178324 (131071 + h) s : ℚ)*(q*lineH J) :=
+    (10000 : ℚ)*Γ.card ≤ (Kcost1 178315 (131071 + h) s : ℚ)*(q*lineH J) :=
   (hf.jet_price72 hd hu hz p hl hh hΓ hn hch hp heps (frame_good ..) (frame_value f s) hspan).trans
     (mul_le_mul_of_nonneg_left (frame_degree hd hD hW) (Nat.cast_nonneg _))
 end Iris71.Geo
@@ -344,12 +344,12 @@ variable {J : Ideal R} [Algebra Ω E] [Algebra (Generic 1) E] [IsScalarTower Ω 
 variable [Module.Finite (Generic 1) E]
 variable {f : R →ₐ[Ω] E} {w : K} {G : Decoders} {Γ t : Finset K} {h : ℕ}
 theorem Fibre.scalar_price72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
-    (hz : On G w J Γ) (p : Packet72 G w t h) (hl : 1049 ≤ h) (hh : h ≤ 5516) (hΓ : Γ ⊆ t)
+    (hz : On G w J Γ) (p : Packet72 G w t h) (hl : 1033 ≤ h) (hh : h ≤ 5516) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000)
     (hs : (minpoly (Generic 1) (f (MvPolynomial.X 0))).natDegree ≤ 1001) :
     (Γ.card : ℚ) ≤ 8900*lineH J := by
   obtain ⟨he,hK⟩ := Quartz72.Curve.cost_rectangle
-    ((Quartz72.Curve.lam_mono (T:=178324) (L0:=(1000,0,0,0))
+    ((Quartz72.Curve.lam_mono (T:=178315) (L0:=(1000,0,0,0))
       (show 131071 + h ≤ 136587 by omega)).trans (by decide))
   have hspan : ∀ q, MvPolynomial.aeval (R:=Generic 1) (jet f (pick (1000,0,0,0))) q ∈
       space (Generic 1) (jet f (pick (1000,0,0,0))) (Quartz71.Census.Slice (1000,0,0,0)) := by
@@ -361,7 +361,7 @@ theorem Fibre.scalar_price72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconsta
     (by norm_num)
   have h₁ := hf.direct72 hd hu hz p hl hh hΓ hn (by unfold Chamber4;decide) (by decide)
     he (q:=1000) le_rfl (by decide) hspan
-  have hk : (Kcost1 178324 (131071 + h) (1000,0,0,0) : ℚ) ≤ 89000 := by exact_mod_cast hK
+  have hk : (Kcost1 178315 (131071 + h) (1000,0,0,0) : ℚ) ≤ 89000 := by exact_mod_cast hK
   norm_num at h₁
   linarith only [h₁,h₀,mul_le_mul_of_nonneg_right hk h₀]
 end Iris71.Geo
@@ -378,7 +378,7 @@ open Quartz71.Curve (toBase_point scalarPoint point4 value)
 open Bezoutian3Cap7000 (baseFieldEquivRatFunc)
 open scoped Polynomial.Bivariate
 variable {w : K} {G : Decoders} {Γ t : Finset K} {h d u : ℕ}
-theorem Packet72.value_price (p : Packet72 G w t h) (hl : 1049 ≤ h) (hh : h ≤ 5516)
+theorem Packet72.value_price (p : Packet72 G w t h) (hl : 1033 ≤ h) (hh : h ≤ 5516)
     (hΓ : Γ ⊆ t) {P : Polynomial (Polynomial Ω)} (hP : P ≠ 0) (hg : Iris71.Rect.Grid P d u)
     (hd : 1 ≤ d) (hu : 1 ≤ u) (ht : u ≤ 448)
     (hv : ∀ z ∈ Γ, Polynomial.aevalAeval (label z) (point G w z 0) P = 0) :
@@ -428,7 +428,7 @@ structure Marked72 (J : Ideal R) (G : Decoders) (w : K) (Γ : Finset K) : Prop w
   reverse : Nonconstant J 4
   small : lineN J < p7000
   samples : On G w J Γ
-  input : ∃ t h, Packet72 G w t h ∧ 1049 ≤ h ∧ h ≤ 5516 ∧ Γ ⊆ t
+  input : ∃ t h, Packet72 G w t h ∧ 1033 ≤ h ∧ h ≤ 5516 ∧ Γ ⊆ t
 theorem Marked72.nonnegative (h : Marked72 J G w Γ) :
     0 ≤ lineH J ∧ 0 ≤ lineR J := by
   constructor
@@ -641,7 +641,7 @@ def adjusted (J : Ideal R) (τ : ℚ) (Γ : Finset K) :=
   max 0 (((Γ.card:ℚ)-charge J τ)/scale)
 theorem value_eq : value 170000 = gap := by norm_num [value,rat,gap]
 theorem regular (hr : Ready p.sheet.law E) (hp : Packet72 g w t h)
-    (lo : 1049 ≤ h) (hi : h ≤ 5516) (hg : Γ ⊆ t)
+    (lo : 1033 ≤ h) (hi : h ≤ 5516) (hg : Γ ⊆ t)
     (hl : Line J) (hon : On g w J Γ) (ht : value 900000 ≤ τ+value 215000)
     (hf : due firstProjection E τ J ≤ rat 200 p.sheet.law.hi)
     (hb : due secondProjection E τ J ≤ rat 200 p.sheet.law.hi)
@@ -681,7 +681,7 @@ def LinePaid (g : Decoders) (w : K) (t : Finset K) (N : Net Ω (Fin 5)) (C : ℕ
     ∀ r, 0 < r → r ≤ c.hours J →
     p.sheet.law.limit r * adjusted J (c.hours J) Γ ≤ due firstProjection E (c.hours J) J
 
-theorem priced (hp : Packet72 g w t h) (lo : 1049 ≤ h) (hi : h ≤ 5516)
+theorem priced (hp : Packet72 g w t h) (lo : 1033 ≤ h) (hi : h ≤ 5516)
     (s : Selection N G C E L f (Settlement.lane laneNo) i j) (fit : Fitted p i base E) :
     LinePaid g w t N C i j E p := by
   obtain ⟨hh,_,_,_,_,_,hr,_⟩ := fit
@@ -702,7 +702,7 @@ theorem priced (hp : Packet72 g w t h) (lo : 1049 ≤ h) (hi : h ≤ 5516)
     exact hy
   obtain ⟨hf,hb⟩ := max_lt_iff.mp (c.both s)
   exact regular hr hp lo hi hg hl hon ht (bound _ hf) (bound _ hb) hr₀ hr₁
-theorem pricedList {ls : List Bin} (hp : Packet72 g w t h) (lo : 1049 ≤ h) (hi : h ≤ 5516)
+theorem pricedList {ls : List Bin} (hp : Packet72 g w t h) (lo : 1033 ≤ h) (hi : h ≤ 5516)
     (s : Selection N G C E L f ls i j) (hh : p.sheet.law.hi = i.hi) (hr : Ready p.sheet.law E) :
     LinePaid g w t N C i j E p := by
   intro c J hj hd Γ hg hon ht r hr₀ hr₁
@@ -860,37 +860,37 @@ namespace Koala7014.RevisedJet22J
 open Koala7014.Bezout4Cap (Cap4)
 
 /-- Absorb rounding at large degrees. At small degrees the fixed charge suffices. -/
-theorem lam_upper {s : Cap4} (hs : s.2.1 ≤ s.1) {h : ℕ} (hl : 1049 ≤ h) (hh : h ≤ 5516) :
-    lamMode1 178324 (131071+h) s ≤ max 18720360 (((max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))))*s.1 + 122880*s.2.1) := by
-  have hx : (131071+h-121305)*(s.1-s.2.1)+(if 1000 ≤ s.1-s.2.1 then 114100 else 140839)+(131071+h)*s.2.1 =
-      (9766+h)*s.1+121305*s.2.1+(if 1000 ≤ s.1-s.2.1 then 114100 else 140839) := by
-    rw [show 131071+h-121305=9766+h by omega]
-    nlinarith only [congrArg (fun x => (9766+h)*x) (Nat.sub_add_cancel hs)]
+theorem lam_upper {s : Cap4} (hs : s.2.1 ≤ s.1) {h : ℕ} (hl : 1033 ≤ h) (hh : h ≤ 5516) :
+    lamMode1 178315 (131071+h) s ≤ max 18720360 (((max (9846+h) (max (9850+h-(1165-h)) (9901+h-(1694-h)))))*s.1 + 122880*s.2.1) := by
+  have hx : (131071+h-121293)*(s.1-s.2.1)+(if 1000 ≤ s.1-s.2.1 then 114103 else 140851)+(131071+h)*s.2.1 =
+      (9778+h)*s.1+121293*s.2.1+(if 1000 ≤ s.1-s.2.1 then 114103 else 140851) := by
+    rw [show 131071+h-121293=9778+h by omega]
+    nlinarith only [congrArg (fun x => (9778+h)*x) (Nat.sub_add_cancel hs)]
   unfold lamMode1
   rw [hx]
-  rcases le_or_gt ((9766+h)*s.1+121305*s.2.1+(if 1000 ≤ s.1-s.2.1 then 114100 else 140839)) 18720360 with he|he
+  rcases le_or_gt ((9778+h)*s.1+121293*s.2.1+(if 1000 ≤ s.1-s.2.1 then 114103 else 140851)) 18720360 with he|he
   · exact le_max_of_le_left he
   apply le_max_of_le_right
-  by_cases ht : h ≤ 1130
-  · have hu := Nat.mul_le_mul_right s.1 (show 9766+h ≤ 10896 by omega)
-    have hc : (if 1000 ≤ s.1-s.2.1 then 114100 else 140839) ≤ 68*s.1+1575*s.2.1 := by
+  by_cases ht : h ≤ 1165
+  · have hu := Nat.mul_le_mul_right s.1 (show 9778+h ≤ 10943 by omega)
+    have hc : (if 1000 ≤ s.1-s.2.1 then 114103 else 140851) ≤ 68*s.1+1587*s.2.1 := by
       split_ifs at * <;> omega
-    have hv := Nat.mul_le_mul_right s.1 (le_max_left (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h))))
+    have hv := Nat.mul_le_mul_right s.1 (le_max_left (9846+h) (max (9850+h-(1165-h)) (9901+h-(1694-h))))
     linarith only [hc,hv]
-  by_cases ht' : h ≤ 1640
-  · have hu := Nat.mul_le_mul_right s.1 (show 9766+h ≤ 11406 by omega)
-    have hc : (if 1000 ≤ s.1-s.2.1 then 114100 else 140839) ≤ 72*s.1+1575*s.2.1 := by
+  by_cases ht' : h ≤ 1694
+  · have hu := Nat.mul_le_mul_right s.1 (show 9778+h ≤ 11472 by omega)
+    have hc : (if 1000 ≤ s.1-s.2.1 then 114103 else 140851) ≤ 72*s.1+1587*s.2.1 := by
       split_ifs at * <;> omega
-    have hv := Nat.mul_le_mul_right s.1 (show 9838+h ≤ max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h))) by omega)
+    have hv := Nat.mul_le_mul_right s.1 (show 9850+h ≤ max (9846+h) (max (9850+h-(1165-h)) (9901+h-(1694-h))) by omega)
     linarith only [hc,hv]
-  have hu := Nat.mul_le_mul_right s.1 (show 9766+h ≤ 15282 by omega)
-  have hc : (if 1000 ≤ s.1-s.2.1 then 114100 else 140839) ≤ 123*s.1+1575*s.2.1 := by
+  have hu := Nat.mul_le_mul_right s.1 (show 9778+h ≤ 15294 by omega)
+  have hc : (if 1000 ≤ s.1-s.2.1 then 114103 else 140851) ≤ 123*s.1+1587*s.2.1 := by
     split_ifs at * <;> omega
-  have hv := Nat.mul_le_mul_right s.1 (show 9889+h ≤ max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h))) by omega)
+  have hv := Nat.mul_le_mul_right s.1 (show 9901+h ≤ max (9846+h) (max (9850+h-(1165-h)) (9901+h-(1694-h))) by omega)
   linarith only [hc,hv]
 
-theorem lam_scale {s : Cap4} (hs : s.2.1 ≤ s.1) {h : ℕ} (hl : 1049 ≤ h) (hh : h ≤ 5516) :
-    (lamMode1 178324 (131071+h) s:ℚ) ≤ max 18720360 (((((max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))):ℕ):ℚ))*s.1 + 122880*s.2.1) := by
+theorem lam_scale {s : Cap4} (hs : s.2.1 ≤ s.1) {h : ℕ} (hl : 1033 ≤ h) (hh : h ≤ 5516) :
+    (lamMode1 178315 (131071+h) s:ℚ) ≤ max 18720360 (((((max (9846+h) (max (9850+h-(1165-h)) (9901+h-(1694-h)))):ℕ):ℚ))*s.1 + 122880*s.2.1) := by
   exact_mod_cast lam_upper hs hl hh
 
 end Koala7014.RevisedJet22J
@@ -939,28 +939,28 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 open Koala7014.Bezout4Cap (Cap4 Chamber4)
 open Koala7014.RevisedJet22J (lamMode1 Kcost1)
 structure Tuning72 (P : Phase) (h : ℕ) : Prop where
-  low : 1049 ≤ h
+  low : 1033 ≤ h
   high : h ≤ 5516
-  value : (max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))) ≤ P.L₀
-  jet : 88024*((max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))))+122880*28896 ≤ 88024*P.L
+  value : (max (9846+h) (max (9850+h-(1165-h)) (9901+h-(1694-h)))) ≤ P.L₀
+  jet : 88024*((max (9846+h) (max (9850+h-(1165-h)) (9901+h-(1694-h)))))+122880*28896 ≤ 88024*P.L
   doubled : 2*(131071+h) ≤ P.L₂
 variable {P : Phase} {h : ℕ} {d w : ℕ} {D x : ℚ}
 theorem Tuning72.jet_lam (ht : Tuning72 P h) {s : Cap4} (hs : s.2.1 ≤ s.1)
     (hd : (s.1:ℚ) ≤ D) (hw : 88024*(s.2.1:ℚ) ≤ 28896*D) :
-    (lamMode1 178324 (131071+h) s : ℚ) ≤ max 18720360 (P.L*D) := by
+    (lamMode1 178315 (131071+h) s : ℚ) ≤ max 18720360 (P.L*D) := by
   apply (Koala7014.RevisedJet22J.lam_scale hs ht.low ht.high).trans
   apply max_le_max le_rfl
   have hn := (Nat.cast_nonneg _).trans hd
-  have hk : 88024*((((max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))):ℕ):ℚ))+122880*28896 ≤ 88024*P.L := by exact_mod_cast ht.jet
+  have hk : 88024*((((max (9846+h) (max (9850+h-(1165-h)) (9901+h-(1694-h)))):ℕ):ℚ))+122880*28896 ≤ 88024*P.L := by exact_mod_cast ht.jet
   linarith only [mul_le_mul_of_nonneg_right hk hn,
-    mul_le_mul_of_nonneg_left hd (show (0:ℚ) ≤ (((max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))):ℕ):ℚ) by positivity),hw]
+    mul_le_mul_of_nonneg_left hd (show (0:ℚ) ≤ (((max (9846+h) (max (9850+h-(1165-h)) (9901+h-(1694-h)))):ℕ):ℚ) by positivity),hw]
 variable {J : Ideal R} {E : Type} [Field E] [Algebra Ω E] [Algebra (Generic 1) E]
 variable [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
 variable {f : R →ₐ[Ω] E} {b : K} {G : Decoders} {Γ t : Finset K}
 theorem Fibre.weighted72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (hz : On G b J Γ) (p : Packet72 G b t h) (ht : Tuning72 P h) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (hx : (lamMode1 178324 (131071+h) s:ℚ) ≤ max 18720360 x) {W : System} (hW : Good W)
+    (hx : (lamMode1 178315 (131071+h) s:ℚ) ≤ max 18720360 x) {W : System} (hW : Good W)
     (hw : ∀ m ∈ Quartz71.Census.Slice s, Physical.value (jet f (pick s)) m ∈ W.map f.toLinearMap)
     (hspan : ∀ q, MvPolynomial.aeval (R:=Generic 1) (jet f (pick s)) q ∈
       space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :
@@ -969,10 +969,10 @@ theorem Fibre.weighted72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J
   rcases (reciprocal_nn x).eq_or_lt with he|he
   · rw [← he,zero_mul];exact h₀
   rcases le_max_iff.mp hx with hx|hx
-  · have hl : lamMode1 178324 (131071+h) s ≤ 18720360 := by exact_mod_cast hx
+  · have hl : lamMode1 178315 (131071+h) s ≤ 18720360 := by exact_mod_cast hx
     obtain ⟨hl,hk⟩ := Quartz72.Curve.cost_low hl
     have hh := hf.jet_price72 hd hu hz p ht.low ht.high hΓ hn hch hp hl hW hw hspan
-    have hg : (Kcost1 178324 (131071+h) s : ℚ) ≤ 89000 := by exact_mod_cast hk
+    have hg : (Kcost1 178315 (131071+h) s : ℚ) ≤ 89000 := by exact_mod_cast hk
     have hc : reciprocal x ≤ 10/89 := min_le_left _ _
     linarith only [mul_le_mul_of_nonneg_left (hh.trans (mul_le_mul_of_nonneg_right hg h₀)) he.le,
       mul_le_mul_of_nonneg_right hc h₀]
@@ -1518,12 +1518,12 @@ variable {e : Entry} {c : Children N C i j}
 def Qualified (p : QuotePanel) (E : ℚ) (height : ℕ) : Prop :=
   let P := p.sheet.law.phase
   Sheets.GoodFrame P E ∧ p.sheet.law.hi ≤ 8100 ∧
-  (max (9834+height) (max (9838+height-(1130-height)) (9889+height-(1640-height)))) ≤ P.L₀ ∧ 88024*(max (9834+height) (max (9838+height-(1130-height)) (9889+height-(1640-height))))+122880*28896 ≤ 88024*P.L ∧
+  (max (9846+height) (max (9850+height-(1165-height)) (9901+height-(1694-height)))) ≤ P.L₀ ∧ 88024*(max (9846+height) (max (9850+height-(1165-height)) (9901+height-(1694-height))))+122880*28896 ≤ 88024*P.L ∧
   2*(131071+height) ≤ P.L₂
 instance (p : QuotePanel) (E : ℚ) (height : ℕ) : Decidable (Qualified p E height) := by
   unfold Qualified;dsimp only;infer_instance
 
-theorem Qualified.service (u : Qualified p E height) (lo : 1049 ≤ h)
+theorem Qualified.service (u : Qualified p E height) (lo : 1033 ≤ h)
     (hi : h ≤ 5516) (hh : h ≤ height) (pk : Packet72 g w t h)
     (s : Selection N G C E L f (Settlement.lane laneNo) i j) (fit : Fitted p i base E)
     (hM : 5411000 ≤ M) : Service g w t N C i j E p := by

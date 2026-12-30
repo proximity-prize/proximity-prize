@@ -13,26 +13,24 @@ open Iris71.Geo Iris71.Geo.Radial Iris71.Dual Iris71.Certificate.Corridor.Auctio
 variable {x y a k : ℕ} {N : ℚ}
 
 theorem remote (hy : 1 ≤ y) (hx : y ≤ x)
-    (ha : 1 ≤ a) (hb : 1 ≤ k) (hn : N ≤ 251)
+    (ha : 1 ≤ a) (hb : 1 ≤ k) (hn : N ≤ 265)
     (hout : ¬(x+2*y ≤ 18 ∧ y ≤ 5)) : CoveredPeak x y a k N := by
-
   have hf : family x y k = Family.full := by
     unfold family
     rw [ite_eq_left (by omega : y ≥ 2 ∨ x ≥ 6)]
-  by_cases ht : x+2*y ≤ 22
-  · obtain ⟨i,hp,hc⟩ := traverse_ok boundary
+  by_cases ht22 : x+2*y ≤ 22
+  · obtain ⟨i,hp,hc⟩ := traverse_ok edge22
     obtain ⟨hc,hh⟩ := Bool.and_eq_true_iff.mp hc
     obtain ⟨hf₀,hh⟩ := of_decide_eq_true hh
     have b := (test.sound hc).1
     refine ⟨7,i,by decide,by decide,hp,
       b.relax (by positivity) ?_ ?_ ha hb ?_ (.inr (.inr ?_)),?_⟩
-    · rw [hf]
-      exact b.cls
+    · rw [hf]; exact b.cls
     · change Plane.fee θ (↑(6 : ℕ)) (↑(6 : ℕ)) ≤ Plane.fee θ x y
       rw [fee_num,fee_num]
       apply div_le_div_of_nonneg_right _ (by norm_num)
       exact_mod_cast (show numeratorF 6 6 ≤ numeratorF x y by unfold numeratorF; omega)
-    · exact hn.trans (by norm_num [edgeRow,val,rat,unit])
+    · exact hn.trans (by norm_num [band22,val,rat,unit])
     · apply le_trans _ (Nat.cast_le.mpr hh)
       rw [fee_num]
       have hv : numeratorF x y ≤ 24*28896 := by unfold numeratorF; omega
@@ -41,7 +39,99 @@ theorem remote (hy : 1 ≤ y) (hx : y ≤ x)
       change (numeratorF x y:ℚ) ≤ ↑(24*28896:ℕ) at hq
       norm_num only [Nat.cast_mul,Nat.cast_ofNat] at hq
       linarith only [hq]
-    simp [visible,edgeRow] at hf₀
+    simp [visible,band22] at hf₀
+    simp [OpenFlags,hf₀]
+  by_cases ht23 : x+2*y ≤ 23
+  · obtain ⟨i,hp,hc⟩ := traverse_ok edge23
+    obtain ⟨hc,hh⟩ := Bool.and_eq_true_iff.mp hc
+    obtain ⟨hf₀,hh⟩ := of_decide_eq_true hh
+    have b := (test.sound hc).1
+    refine ⟨7,i,by decide,by decide,hp,
+      b.relax (by positivity) ?_ ?_ ha hb ?_ (.inr (.inr ?_)),?_⟩
+    · rw [hf]; exact b.cls
+    · change Plane.fee θ (↑(21 : ℕ)) (↑(1 : ℕ)) ≤ Plane.fee θ x y
+      rw [fee_num,fee_num]
+      apply div_le_div_of_nonneg_right _ (by norm_num)
+      exact_mod_cast (show numeratorF 21 1 ≤ numeratorF x y by unfold numeratorF; omega)
+    · exact hn.trans (by norm_num [band23,val,rat,unit])
+    · apply le_trans _ (Nat.cast_le.mpr hh)
+      rw [fee_num]
+      have hv : numeratorF x y ≤ 24*28896 := by unfold numeratorF; omega
+      have hq := Nat.cast_le (α:=ℚ) |>.mpr hv
+      norm_num [θ]
+      change (numeratorF x y:ℚ) ≤ ↑(24*28896:ℕ) at hq
+      norm_num only [Nat.cast_mul,Nat.cast_ofNat] at hq
+      linarith only [hq]
+    simp [visible,band23] at hf₀
+    simp [OpenFlags,hf₀]
+  by_cases ht24 : x+2*y ≤ 24
+  · obtain ⟨i,hp,hc⟩ := traverse_ok edge24
+    obtain ⟨hc,hh⟩ := Bool.and_eq_true_iff.mp hc
+    obtain ⟨hf₀,hh⟩ := of_decide_eq_true hh
+    have b := (test.sound hc).1
+    refine ⟨7,i,by decide,by decide,hp,
+      b.relax (by positivity) ?_ ?_ ha hb ?_ (.inr (.inr ?_)),?_⟩
+    · rw [hf]; exact b.cls
+    · change Plane.fee θ (↑(22 : ℕ)) (↑(1 : ℕ)) ≤ Plane.fee θ x y
+      rw [fee_num,fee_num]
+      apply div_le_div_of_nonneg_right _ (by norm_num)
+      exact_mod_cast (show numeratorF 22 1 ≤ numeratorF x y by unfold numeratorF; omega)
+    · exact hn.trans (by norm_num [band24,val,rat,unit])
+    · apply le_trans _ (Nat.cast_le.mpr hh)
+      rw [fee_num]
+      have hv : numeratorF x y ≤ 25*28896 := by unfold numeratorF; omega
+      have hq := Nat.cast_le (α:=ℚ) |>.mpr hv
+      norm_num [θ]
+      change (numeratorF x y:ℚ) ≤ ↑(25*28896:ℕ) at hq
+      norm_num only [Nat.cast_mul,Nat.cast_ofNat] at hq
+      linarith only [hq]
+    simp [visible,band24] at hf₀
+    simp [OpenFlags,hf₀]
+  by_cases ht25 : x+2*y ≤ 25
+  · obtain ⟨i,hp,hc⟩ := traverse_ok edge25
+    obtain ⟨hc,hh⟩ := Bool.and_eq_true_iff.mp hc
+    obtain ⟨hf₀,hh⟩ := of_decide_eq_true hh
+    have b := (test.sound hc).1
+    refine ⟨7,i,by decide,by decide,hp,
+      b.relax (by positivity) ?_ ?_ ha hb ?_ (.inr (.inr ?_)),?_⟩
+    · rw [hf]; exact b.cls
+    · change Plane.fee θ (↑(23 : ℕ)) (↑(1 : ℕ)) ≤ Plane.fee θ x y
+      rw [fee_num,fee_num]
+      apply div_le_div_of_nonneg_right _ (by norm_num)
+      exact_mod_cast (show numeratorF 23 1 ≤ numeratorF x y by unfold numeratorF; omega)
+    · exact hn.trans (by norm_num [band25,val,rat,unit])
+    · apply le_trans _ (Nat.cast_le.mpr hh)
+      rw [fee_num]
+      have hv : numeratorF x y ≤ 26*28896 := by unfold numeratorF; omega
+      have hq := Nat.cast_le (α:=ℚ) |>.mpr hv
+      norm_num [θ]
+      change (numeratorF x y:ℚ) ≤ ↑(26*28896:ℕ) at hq
+      norm_num only [Nat.cast_mul,Nat.cast_ofNat] at hq
+      linarith only [hq]
+    simp [visible,band25] at hf₀
+    simp [OpenFlags,hf₀]
+  by_cases ht26 : x+2*y ≤ 26
+  · obtain ⟨i,hp,hc⟩ := traverse_ok edge26
+    obtain ⟨hc,hh⟩ := Bool.and_eq_true_iff.mp hc
+    obtain ⟨hf₀,hh⟩ := of_decide_eq_true hh
+    have b := (test.sound hc).1
+    refine ⟨7,i,by decide,by decide,hp,
+      b.relax (by positivity) ?_ ?_ ha hb ?_ (.inr (.inr ?_)),?_⟩
+    · rw [hf]; exact b.cls
+    · change Plane.fee θ (↑(24 : ℕ)) (↑(1 : ℕ)) ≤ Plane.fee θ x y
+      rw [fee_num,fee_num]
+      apply div_le_div_of_nonneg_right _ (by norm_num)
+      exact_mod_cast (show numeratorF 24 1 ≤ numeratorF x y by unfold numeratorF; omega)
+    · exact hn.trans (by norm_num [band26,val,rat,unit])
+    · apply le_trans _ (Nat.cast_le.mpr hh)
+      rw [fee_num]
+      have hv : numeratorF x y ≤ 27*28896 := by unfold numeratorF; omega
+      have hq := Nat.cast_le (α:=ℚ) |>.mpr hv
+      norm_num [θ]
+      change (numeratorF x y:ℚ) ≤ ↑(27*28896:ℕ) at hq
+      norm_num only [Nat.cast_mul,Nat.cast_ofNat] at hq
+      linarith only [hq]
+    simp [visible,band26] at hf₀
     simp [OpenFlags,hf₀]
   obtain ⟨i,hp,hc⟩ := traverse_ok outside
   obtain ⟨hc,hh⟩ := Bool.and_eq_true_iff.mp hc
@@ -49,14 +139,13 @@ theorem remote (hy : 1 ≤ y) (hx : y ≤ x)
   have b := (test.sound hc).1
   refine ⟨7,i,by decide,by decide,hp,
     b.relax (by positivity) ?_ ?_ ha hb ?_ (.inl hh),?_⟩
-  · rw [hf]
-    exact b.cls
-  · change Plane.fee θ (↑(21 : ℕ)) (↑(1 : ℕ)) ≤ Plane.fee θ x y
+  · rw [hf]; exact b.cls
+  · change Plane.fee θ (↑(25 : ℕ)) (↑(1 : ℕ)) ≤ Plane.fee θ x y
     rw [fee_num,fee_num]
     apply div_le_div_of_nonneg_right _ (by norm_num)
-    exact_mod_cast (show numeratorF 21 1 ≤ numeratorF x y by unfold numeratorF; omega)
-  · exact hn.trans (by norm_num [guardRow,val,rat,unit])
-  simp [visible,guardRow] at hf₀
+    exact_mod_cast (show numeratorF 25 1 ≤ numeratorF x y by unfold numeratorF; omega)
+  · exact hn.trans (by norm_num [outsideRow,val,rat,unit])
+  simp [visible,outsideRow] at hf₀
   simp [OpenFlags,hf₀]
 
 end Iris71.Certificate.Corridor.Auction.Port.Peak
@@ -125,9 +214,9 @@ theorem PeakFence.byProbe {k : ℕ} (f : PeakFence r P E) (q : Live72 g w t Γ h
 
 variable {m : ℕ}
 theorem Live72.peakGraphRoute (q : Live72 g w t Γ h P r)
-    (f : PeakFence r P (15386/1000))
-    (hl : 1049 ≤ h) (hu : h ≤ 1124) (hs : 883 ≤ m) (hm : m ≤ h)
-    (tot : 250220000000000000 = t.card)
+    (f : PeakFence r P (15058/1000))
+    (hl : 1033 ≤ h) (hu : h ≤ 1165) (hs : 827 ≤ m) (hm : m ≤ h)
+    (tot : 264940000000000000 = t.card)
     (pr : Quintic.Catalog.Tight5 g w t h m) (pr6 : Sextic.Catalog.Price6 g w t h m)
     (lf : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C)
     (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F 1)
@@ -147,10 +236,10 @@ theorem Live72.peakGraphRoute (q : Live72 g w t Γ h P r)
     obtain ⟨j,hj,cov⟩ := Port.Peak.coverage st
     have site := Port.Peak.site q.data hl hu hs hm lf
     refine Port.Peak.to_forest hj site hu hs pr pr6 q.subset q.cover p v lt cov ha ha' hb hn ht q.count
-      (q.quartic72 p v ha' hb) (q.pair42Bound p v ha') ?_
+      (q.quartic72 p v ha' hb) (q.pair42Bound p v ha') (q.pair52Bound p v ha') ?_
     intro _ hf
     unfold smallCost
-    rw [min_eq_left (by rw [if_neg (by decide : ¬ 1049 = 1590)]; exact hb')]
+    rw [min_eq_left (by rw [if_neg (by decide : ¬ 1033 = 1644)]; exact hb')]
     exact q.tiny72 p v ha' hb hf
   exact Port.Peak.remote hy p.xy ha hb ht hbr
 end Iris71.Certificate.Corridor.Section
@@ -173,7 +262,7 @@ open Live72 Iris71.Certificate.Interval
 
 theorem peakClosed {c : Peak.Concert} (cfg : Peak.Layout c) (ok : c.panel.well = true)
     (q : Live72 g w t Γ h P r)
-    (f : PeakFence r P (15386/1000))
+    (f : PeakFence r P (15058/1000))
     (hne : P ≠ ⊥) (o : OpenGroup c.panel r) (meas : Measured c.panel r)
     (ctr : val c.core.sheet.law.tax.s*r.Q ≤ r.H) (caps : AllGrades72 c.panel P r)
     (pay : Physical72 c.panel P r)
@@ -213,12 +302,20 @@ theorem peakClosed {c : Peak.Concert} (cfg : Peak.Layout c) (ok : c.panel.well =
     intro _ he
     rw [cfg.direct] at he
     contradiction
-  exact chooseFrom hne o meas elig.1 (z:=r.G)
-    (fun _ => ⟨rfl,F,1,p,p.peak_z (by omega)⟩) (Peak.axis obs ok cfg hk ht path fee alert)
+  have anchor : fam = .weak → Weak.Site baseProjection billPeakB.g P := by
+    intro he
+    have hxy : planeX F = 5 ∧ planeY F = 1 := by
+      unfold fam Radial.family at he
+      split_ifs at he <;> first | contradiction | omega
+    exact Weak.Site.of_graph p v hv hxy.1 hxy.2
+  have site : Weak.ZSite baseProjection mZPeakB P :=
+    Weak.ZSite.from_graph p v hv hy (by norm_num [mZPeakB,mZPeak,weakTop])
+  exact chooseFrom hne o meas elig.1 anchor (z:=r.G)
+    (fun _ => ⟨rfl,⟨F,1,p,p.peak_z (by omega)⟩,site⟩) (Peak.axis obs ok cfg hk ht path fee alert)
 
-theorem PeakFence.endpoints {i : Bin} (cfg : Peak.Last i) (last : Ends72 (Peak.venue i).panel)
+theorem PeakFence.endpoints {i : Bin} (cfg : Peak.Last i) (last : Peak.EndsPeak72 (Peak.venue i).panel)
     (o : OpenGroup (Peak.venue i).panel r) (cap : AllGrades72 (Peak.venue i).panel P r) :
-    r.H ≤ 1200 ∧ r.J ≤ 1200 ∧ (Iris71.Geo.Classified .full P → r.G ≤ 350) := by
+    r.H ≤ 1200 ∧ r.J ≤ 1200 ∧ (Iris71.Geo.Classified .full P → r.G ≤ 425) := by
   have ht := o.2.1.le.trans (val_le.mpr last.1)
   obtain ⟨hc,hg⟩ := cfg
   have u := cap .base trivial (by simp) _ le_rfl ht
@@ -239,7 +336,7 @@ open scoped Classical
 open Iris71.Certificate.Corridor.Section.Live72
 open Iris71.Dual Iris71.Certificate.Interval Iris71.Geo.Ruling Iris71.Geo.Flow
 theorem peakAxes : PeakAxes := by
-  intro g w t h m u hn hl hu hs hm h5 h6 lift N tab i j s safe hits cut chosen P hp hne r o axis meas live caps
+  intro g w t h m u hn hl hu hs hm h5 h6 lift N tab i j s safe hits _narrow cut chosen P hp hne r o axis meas live caps
   let C := 3*h*1000
   let Δ := keepOnly N C i t cut
   have ht : median < value i.stop := lt_of_eq_of_lt
@@ -252,18 +349,18 @@ theorem peakAxes : PeakAxes := by
   have cfg := Peak.physical i loc
   have tune := terms.tuning hl hu
   have ctr := q.controlPeak (D:=billPeak) s hp hne terms.frame.2.2.1
-  have lid := lids prices.2 o caps
+  have lid := lidsPeak prices.2 o caps
   obtain ⟨left,right,full⟩ := PeakFence.endpoints (Peak.last i loc) prices.2 o caps
-  have f : PeakFence r P (15386/1000) := by
+  have f : PeakFence r P (15058/1000) := by
     refine ⟨?_,by norm_num,?_,?_,?_,left,right,le_rfl,full,lid.front,lid.back⟩
     · simpa only [axis] using live.parent
     · simp only [r,postedRow,registerRow,ite_eq_right hne,axis]
       rfl
     · simp only [r,postedRow,registerRow,ite_eq_right hne,axis]
-      change 15386/1000*degreeI P = 4*Lines.B*(15386/1000*(degreeG P/2+degreeI P/(4*Lines.B))-15386/1000*degreeG P/2)
+      change 15058/1000*degreeI P = 4*Lines.B*(15058/1000*(degreeG P/2+degreeI P/(4*Lines.B))-15058/1000*degreeG P/2)
       norm_num [Lines.B];ring
     simp only [r,postedRow,registerRow,ite_eq_right hne,axis]
-    change 15386/1000*degreeJ P = 4*Lines.A*(15386/1000*(degreeG P/2+degreeJ P/(4*Lines.A))-15386/1000*degreeG P/2)
+    change 15058/1000*degreeJ P = 4*Lines.A*(15058/1000*(degreeG P/2+degreeJ P/(4*Lines.A))-15058/1000*degreeG P/2)
     norm_num [Lines.A];ring
   have pay : Physical72 (Peak.venue i).panel P r := by
     intro F d p hy b hx hz
@@ -282,7 +379,14 @@ theorem peakAxes : PeakAxes := by
       (show (4:ℚ)*2920 < p7000 by norm_num [p7000])
   rcases p.branch f.par.prime (p.xy.trans_lt hx₀) with hn|⟨H,v⟩
   · obtain ⟨v,hv,small⟩ := f.byProbe live hv p hy hx hn cfg tune
-    exact chooseFrom hne o meas hv.1 (z:=0) (fun h => (h rfl).elim)
+    have hnw : v ≠ .weak := by
+      intro he
+      subst v
+      cases small with
+      | front hf _ => contradiction
+      | back hf _ => contradiction
+      | proper hf _ => rcases hf with hf|hf <;> contradiction
+    exact chooseFrom hne o meas hv.1 (fun h => (hnw h).elim) (z:=0) (fun h => (h rfl).elim)
       (Peak.small (fullObservation meas ctr caps hv) terms.ok small)
   have he := p.degree_one f.par.prime f.par.size ((v.lift.fits p.free).polar p.xy hy) v.graph.law v.graph.live
   subst d
@@ -294,9 +398,9 @@ end
 
 namespace ProximityPrize.Benchmark
 open Atlas71.Physical.Mixed.Numeric
-theorem upper15full : GoalPacket7101.ExcludeAt 250220000000000000 1049 5516 := by
+theorem upper15full : GoalPacket7101.ExcludeAt 264940000000000000 1033 5516 := by
   intro r g t B V F a w c n u lo hi
-  by_cases hh : a+1125 ≤ B.natDegree
+  by_cases hh : a+1166 ≤ B.natDegree
   · exact upper15 c n u hh hi
   have col : Reported72 := reported (group_allocated (classified_groups (shaped finalShape)))
   exact no_peak (peak_report (peak_of_groups (groups_of_axes peakAxes)))

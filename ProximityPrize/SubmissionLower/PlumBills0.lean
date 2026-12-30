@@ -1144,7 +1144,7 @@ variable {W : Trial} {A U floor : ℕ}
 variable {D : Polynomial k} {S : Banner.Axis k}
 
 
-theorem closePear (src : Source ρ fam R E) (fit : Fits fam 132120)
+theorem closePear (src : Source ρ fam R E) (fit : Fits fam 132104)
     (g : Inlet ρ fam R E)
     (τ : Swell.Trace ρ fam D S)
     (h : PrimeCase fam jets R H) (hb : H.totalDegree=18) (hu : Raw.index H=7) : False := by
@@ -2395,7 +2395,7 @@ variable {W : Trial} {A U floor : ℕ}
 
 variable {D : Polynomial k} {S : Banner.Axis k}
 
-theorem closeFive (src : Source ρ fam R E) (fit : Fits fam 132120)
+theorem closeFive (src : Source ρ fam R E) (fit : Fits fam 132104)
     (τ : Swell.Trace ρ fam D S)
     (h : PrimeCase fam jets R H)
     (hb : H.totalDegree=15) (hu : Raw.index H=5) : False := by

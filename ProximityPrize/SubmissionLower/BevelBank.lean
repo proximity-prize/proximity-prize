@@ -623,14 +623,14 @@ namespace Aster71.Contact.BriefTrim
 open Aster71.Biv
 
 theorem brief_178382 :
-    3*columns 7619 1137 1137 132120 (5684*178324) +
-      3*columns 7434 931 931 132120 (5684*178324) +
-      3*columns 7224 683 683 132120 (5684*178324) +
-        262144*cost 7619 3284 3284 5684 + 13585919402752646752 ≤
-    columns 7619 3284 3284 132120 (5684*178324) +
-        3*columns 7434 1137 1137 132120 (5684*178324) +
-      3*columns 7224 931 931 132120 (5684*178324) +
-      3*columns 6972 683 683 132120 (5684*178324) +
+    3*columns 7619 1137 1137 132104 (5684*178315) +
+      3*columns 7434 931 931 132104 (5684*178315) +
+      3*columns 7224 683 683 132104 (5684*178315) +
+        262144*cost 7619 3284 3284 5684 + 13712536182502284532 ≤
+    columns 7619 3284 3284 132104 (5684*178315) +
+        3*columns 7434 1137 1137 132104 (5684*178315) +
+      3*columns 7224 931 931 132104 (5684*178315) +
+      3*columns 6972 683 683 132104 (5684*178315) +
         262144*8812806547418 := by
   rewrite [primary_cost,linear_fast (by decide) (by decide),
     linear_fast (by decide) (by decide),
@@ -641,14 +641,14 @@ theorem brief_178382 :
   decide +kernel
 
 theorem brief_178373 :
-    3*columns 7619 1137 1137 132120 (5684*178324) +
-      3*columns 7434 931 931 132120 (5684*178324) +
-      3*columns 7224 683 683 132120 (5684*178324) +
-        262144*cost 7619 3284 3284 5684 + 13585919402752646752 ≤
-    columns 7619 3284 3284 132120 (5684*178324) +
-        3*columns 7434 1137 1137 132120 (5684*178324) +
-      3*columns 7224 931 931 132120 (5684*178324) +
-      3*columns 6972 683 683 132120 (5684*178324) +
+    3*columns 7619 1137 1137 132104 (5684*178315) +
+      3*columns 7434 931 931 132104 (5684*178315) +
+      3*columns 7224 683 683 132104 (5684*178315) +
+        262144*cost 7619 3284 3284 5684 + 13712536182502284532 ≤
+    columns 7619 3284 3284 132104 (5684*178315) +
+        3*columns 7434 1137 1137 132104 (5684*178315) +
+      3*columns 7224 931 931 132104 (5684*178315) +
+      3*columns 6972 683 683 132104 (5684*178315) +
         262144*8812806547418 := by
   rewrite [primary_cost,linear_fast (by decide) (by decide),
     linear_fast (by decide) (by decide),
@@ -674,15 +674,15 @@ private theorem subtract_common {x y u v p q : ℕ}
 
 theorem rank178382 {k ι : Type} [Field k] [Fintype ι]
     (pin msg : ι → k) (hc : Fintype.card ι = 262144) :
-    13585919402752646752 ≤ finrank k (vault pin msg 5684 7619 3284 3284 132120 (5684*178324)) := by
-  have h := corner_bound pin msg 132120 (5684*178324)
+    13712536182502284532 ≤ finrank k (vault pin msg 5684 7619 3284 3284 132104 (5684*178315)) := by
+  have h := corner_bound pin msg 132104 (5684*178315)
   rw [hc] at h
   exact subtract_common brief_178382 h
 
 theorem rank178373 {k ι : Type} [Field k] [Fintype ι]
     (pin msg : ι → k) (hc : Fintype.card ι = 262144) :
-    13585919402752646752 ≤ finrank k (vault pin msg 5684 7619 3284 3284 132120 (5684*178324)) := by
-  have h := corner_bound pin msg 132120 (5684*178324)
+    13712536182502284532 ≤ finrank k (vault pin msg 5684 7619 3284 3284 132104 (5684*178315)) := by
+  have h := corner_bound pin msg 132104 (5684*178315)
   rw [hc] at h
   exact subtract_common brief_178373 h
 end Aster71.Contact.BriefTrim
@@ -736,8 +736,8 @@ theorem grid_inj (ρ : K →+* k) : Function.Injective (grid ρ) :=
 variable [CharP k 2130706433]
 
 theorem sample_order {g : ℕ} (hz : z ∈ fam.labels)
-    (hp : (fam.g z).natDegree ≤ d) (hg : d+g = 178324)
-    (hf : altitude d F + g*j < m*178324) (ha : accepts (grid ρ) (word ρ fam) m F) :
+    (hp : (fam.g z).natDegree ≤ d) (hg : d+g = 178315)
+    (hf : altitude d F + g*j < m*178315) (ha : accepts (grid ρ) (word ρ fam) m F) :
     toE F ∈ thick (fieldJet E ρ fam z) (j+1) := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine order_at (grid_inj ρ) ((Polynomial.natDegree_map_le ..).trans hp)
@@ -747,7 +747,7 @@ theorem sample_order {g : ℕ} (hz : z ∈ fam.labels)
   rfl
 
 theorem new_seed (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132120) (hcount : 250150000000000000 = fam.labels.card) :
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132104) (hcount : 250150000000000000 = fam.labels.card) :
     ∃ F : Form k,Seed fam (fieldJet E ρ fam) F ∧ accepts (grid ρ) (word ρ fam) 204 F := by
   obtain ⟨F,hF,hn⟩ := JointSeed.small_pick (grid ρ) (word ρ fam) IRSProfile.card_index
   obtain ⟨hp,ha⟩ := mem_vault.mp hF
@@ -755,7 +755,7 @@ theorem new_seed (ρ : K →+* k) (fam : Family)
   obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 33 ≤ 120) hb)
   refine ⟨F,⟨hn,hd,hi,hh,fun z hz => ?_,hcount⟩,ha⟩
   rw [←aeval_eq_eval,←thick_one]
-  exact sample_order (j:=0) (g:=46204) hz (hdeg hz) (by decide)
+  exact sample_order (j:=0) (g:=46211) hz (hdeg hz) (by decide)
     (by rw [mul_zero,add_zero];exact hh) ha
 
 end Aster71.Contact
@@ -993,15 +993,15 @@ local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
 open ProximityPrize.Benchmark Koala73.Protocol
 variable {fam : Family} {ρ : K →+* k} {z : K}
 
-def heightAt (m j : ℕ) := m*178324-46204*j
+def heightAt (m j : ℕ) := m*178315-46211*j
 
 def tier (E : Type) [Field E] [Algebra (Polynomial k) E] (ρ : K →+* k)
     (fam : Family) (m a w j : ℕ) :=
-  strata E (grid ρ) (word ρ fam) m a w 132120 (heightAt m j)
+  strata E (grid ρ) (word ρ fam) m a w 132104 (heightAt m j)
 
-theorem short_row (hf : F ∈ physical k 7619 3284 3284 132120 n)
-    (hn : n ≤ 5684*178324) : ShortEq k (toE F) := by
-  refine ⟨F,10903,5684*178324+50*7619,⟨?_,?_⟩,by decide,rfl⟩
+theorem short_row (hf : F ∈ physical k 7619 3284 3284 132104 n)
+    (hn : n ≤ 5684*178315) : ShortEq k (toE F) := by
+  refine ⟨F,10903,5684*178315+50*7619,⟨?_,?_⟩,by decide,rfl⟩
   · intro x hx
     obtain ⟨he,ht⟩ := phys_mem.mp hf x hx
     have hd := (entry.mp he).1
@@ -1012,19 +1012,19 @@ theorem short_row (hf : F ∈ physical k 7619 3284 3284 132120 n)
 
 variable [CharP k 2130706433]
 
-theorem vault_order (hf : F ∈ vault (grid ρ) (word ρ fam) m a w w 132120 (heightAt m j))
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132120)
+theorem vault_order (hf : F ∈ vault (grid ρ) (word ρ fam) m a w w 132104 (heightAt m j))
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132104)
     (hz : z ∈ fam.labels) : toE F ∈ thick (fieldJet E ρ fam z) (j+1) := by
   by_cases hh : 0 < heightAt m j
   · obtain ⟨hp,ha⟩ := mem_vault.mp hf
     have ht := ((physical_iff hh).mp hp).2
-    exact sample_order (g:=46204) hz (hdeg hz) (by decide) (Nat.lt_sub_iff_add_lt.mp ht) ha
+    exact sample_order (g:=46211) hz (hdeg hz) (by decide) (Nat.lt_sub_iff_add_lt.mp ht) ha
   rw [Nat.eq_zero_of_not_pos hh,vault_zero,Submodule.mem_bot] at hf
   rw [hf,map_zero]
   exact zero_mem _
 
 theorem tier_stage (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132120) (m a w j : ℕ) :
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132104) (m a w j : ℕ) :
     Stage fam.labels (fieldJet E ρ fam) a w (j+1) (tier E ρ fam m a w j) := by
   refine ⟨strata_cap,?_⟩
   intro R hR z hz
@@ -1035,7 +1035,7 @@ theorem tier_stage (ρ : K →+* k) (fam : Family)
   exact hs hR
 
 theorem tier_short (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132120) (j : ℕ) :
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132104) (j : ℕ) :
     tier E ρ fam 5684 7619 3284 j ≤
       Submodule.span E {F | brief k fam.labels (fieldJet E ρ fam) 7619 (j+1) F} := by
   apply Submodule.span_mono
@@ -1105,11 +1105,11 @@ variable {fam : Family} {ρ : K →+* k} {z : K}
 variable [CharP k 2130706433]
 
 theorem tier_bill (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132120) (m a w : ℕ) :
-    finrank k (vault (grid ρ) (word ρ fam) m a w w 132120 (m*178324)) ≤
-      46204*∑ j ∈ range a,finrank E (tier E ρ fam m a w j) := by
-  apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) m a w w 132120 n))
-    (fun j => finrank E (tier E ρ fam m a w j)) (m*178324) 46204 a
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132104) (m a w : ℕ) :
+    finrank k (vault (grid ρ) (word ρ fam) m a w w 132104 (m*178315)) ≤
+      46211*∑ j ∈ range a,finrank E (tier E ρ fam m a w j) := by
+  apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) m a w w 132104 n))
+    (fun j => finrank E (tier E ρ fam m a w j)) (m*178315) 46211 a
   · rw [vault_zero,finrank_bot]
   · exact fun j i hi => strata_step hi
   obtain ⟨z,hz,_⟩ := fam.pair
@@ -1234,50 +1234,50 @@ variable {fam : Family} {ρ : K →+* k} {z : K}
 structure TwoSurpluses : Prop where
   one : ∀ {K₀ I : Type} [Field K₀] [Fintype I] (pin msg : I → K₀),
     Fintype.card I = 262144 →
-      13585919402752646752 ≤ finrank K₀ (vault pin msg 5684 7619 3284 3284 132120 (5684*178324))
-  two : 3*columns 144500 22367 22367 132120 (107530*178324) +
-      3*columns 140415 17885 17885 132120 (107530*178324) +
-      3*columns 135677 12414 12414 132120 (107530*178324) +
-        262144*cost 144500 63000 63000 107530 + 36424127570857747791725512 ≤
-    columns 144500 63000 63000 132120 (107530*178324) +
-        3*columns 140415 22367 22367 132120 (107530*178324) +
-      3*columns 135677 17885 17885 132120 (107530*178324) +
-      3*columns 129667 12414 12414 132120 (107530*178324) +
+      13712536182502284532 ≤ finrank K₀ (vault pin msg 5684 7619 3284 3284 132104 (5684*178315))
+  two : 3*columns 144500 22367 22367 132104 (107530*178315) +
+      3*columns 140415 17885 17885 132104 (107530*178315) +
+      3*columns 135677 12414 12414 132104 (107530*178315) +
+        262144*cost 144500 63000 63000 107530 + 36746216010266658174496646 ≤
+    columns 144500 63000 63000 132104 (107530*178315) +
+        3*columns 140415 22367 22367 132104 (107530*178315) +
+      3*columns 135677 17885 17885 132104 (107530*178315) +
+      3*columns 129667 12414 12414 132104 (107530*178315) +
         262144*28345171074405416078
 
-theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 46204*s≤(r:ℚ))
-    (hh : a+r ≤ b) (ht : b ≤ a+46204*n) : s ≤ (n:ℚ) := by
-  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46204)
+theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 46211*s≤(r:ℚ))
+    (hh : a+r ≤ b) (ht : b ≤ a+46211*n) : s ≤ (n:ℚ) := by
+  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46211)
   apply he.trans
-  have hx : r ≤ 46204*n := Nat.le_of_add_le_add_left (hh.trans ht)
+  have hx : r ≤ 46211*n := Nat.le_of_add_le_add_left (hh.trans ht)
   exact_mod_cast hx
 
 variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 
 theorem long_bill (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132120) :
-    columns 144500 63000 63000 132120 (107530*178324) +
-        3*columns 140415 22367 22367 132120 (107530*178324) +
-      3*columns 135677 17885 17885 132120 (107530*178324) +
-      3*columns 129667 12414 12414 132120 (107530*178324) +
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132104) :
+    columns 144500 63000 63000 132104 (107530*178315) +
+        3*columns 140415 22367 22367 132104 (107530*178315) +
+      3*columns 135677 17885 17885 132104 (107530*178315) +
+      3*columns 129667 12414 12414 132104 (107530*178315) +
         262144*28345171074405416078 ≤
-      3*columns 144500 22367 22367 132120 (107530*178324) +
-      3*columns 140415 17885 17885 132120 (107530*178324) +
-      3*columns 135677 12414 12414 132120 (107530*178324) +
+      3*columns 144500 22367 22367 132104 (107530*178315) +
+      3*columns 140415 17885 17885 132104 (107530*178315) +
+      3*columns 135677 12414 12414 132104 (107530*178315) +
         262144*cost 144500 63000 63000 107530 +
-        46204*∑ j ∈ range 144500,finrank E (tier E ρ fam 107530 144500 63000 j) := by
-  have h := UpperCut.corner_bound (grid ρ) (word ρ fam) 132120 (107530*178324)
+        46211*∑ j ∈ range 144500,finrank E (tier E ρ fam 107530 144500 63000 j) := by
+  have h := UpperCut.corner_bound (grid ρ) (word ρ fam) 132104 (107530*178315)
   rw [IRSProfile.card_index] at h
   refine h.trans (Nat.add_le_add_left ?_ _)
-  apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) 107530 144500 63000 63000 132120 n))
-    (fun j => finrank E (tier E ρ fam 107530 144500 63000 j)) (107530*178324) 46204 144500
+  apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) 107530 144500 63000 63000 132104 n))
+    (fun j => finrank E (tier E ρ fam 107530 144500 63000 j)) (107530*178315) 46211 144500
   · rw [vault_zero,finrank_bot]
   · exact fun j i hi => strata_step hi
   obtain ⟨z,hz,_⟩ := fam.pair
   rw [(tier_stage ρ fam hdeg 107530 144500 63000 144500).small (Nat.lt_succ_self _) ⟨z,hz⟩,finrank_bot]
 
 def long_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132120) :
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132104) :
     Supply fam.labels (fieldJet E ρ fam) 144500 63000 144500 (fun _ _ => True) longSum where
   spaces := tier E ρ fam 107530 144500 63000
   proper := fun j _ => tier_stage ρ fam hdeg 107530 144500 63000 j
@@ -1285,7 +1285,7 @@ def long_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
   lower := step_scalar (by unfold longSum;norm_num) h.two (long_bill ρ fam hdeg)
 
 def short_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132120) :
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132104) :
     Supply fam.labels (fieldJet E ρ fam) 7619 3284 7619
       (brief k fam.labels (fieldJet E ρ fam) 7619) shortSum where
   spaces := tier E ρ fam 5684 7619 3284
@@ -1294,13 +1294,13 @@ def short_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
   lower := by
     have hr := (h.one (grid ρ) (word ρ fam) IRSProfile.card_index).trans
       (tier_bill (E:=E) ρ fam hdeg 5684 7619 3284)
-    apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46204)
+    apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46211)
     unfold shortSum
-    rw [mul_div_cancel₀ _ (by decide : (46204:ℚ) ≠ 0)]
+    rw [mul_div_cancel₀ _ (by decide : (46211:ℚ) ≠ 0)]
     exact_mod_cast hr
 
 theorem realized (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132120) :
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132104) :
     Nonempty (Concrete k fam (fieldJet E ρ fam)) := by
   obtain ⟨δ,hd⟩ := natural_exists k E
   obtain ⟨B⟩ := fam.basis
@@ -2893,7 +2893,14 @@ theorem occupancy_unshifted {a w b u z : ℕ}
   rw [if_neg hp]
   simp only [Nat.mul_zero,Nat.zero_add,if_neg hq]
 
-private theorem cheapArc032 (l : ℕ) (hi : l*46204 < 13585919402752646752) : l*46204 < 13585919402752646752 := hi
+private theorem cheapArc032 (l : ℕ) (hi : l*46204 < 13585919402752646752) : l*46211 < 13712536182502284532 := by
+  have h1 : l < 294042061352971 := by
+    by_contra h
+    have : 294042061352971*46204 ≤ l*46204 := Nat.mul_le_mul_right _ (Nat.le_of_not_lt h)
+    have h2 : 13585919402752646752 ≤ 294042061352971*46204 := by decide
+    exact absurd hi (Nat.not_lt.mpr (h2.trans this))
+  calc l*46211 < 294042061352971*46211 := Nat.mul_lt_mul_of_pos_right h1 (by decide)
+    _ ≤ 13712536182502284532 := by decide
 
 def light (l u r t z : ℕ) :=
   0 < l ∧ 0 < u ∧

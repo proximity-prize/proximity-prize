@@ -287,12 +287,12 @@ variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite
 theorem Fibre.slab_weighted72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (hz : On G s J Γ) (p : Packet72 G s t h) (ht : Tuning72 P h) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) (hw : w ≤ d) (hp : 1 ≤ d)
-    (hx : (((max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))):ℕ):ℚ)*d+122880*w ≤ x)
+    (hx : (((max (9846+h) (max (9850+h-(1165-h)) (9901+h-(1694-h)))):ℕ):ℚ)*d+122880*w ≤ x)
     (hspan : ∀ q, aeval (R:=Generic 1) (jet f (pick (d,w,0,w))) q ∈
       space (Generic 1) (jet f (pick (d,w,0,w))) (Quartz71.Census.Slice (d,w,0,w))) :
     reciprocal x * Γ.card ≤ ((d:ℚ)-w)*mixed J [axisU]+w*mixed J [frame 1 1] := by
   have hh : Chamber4 (d,w,0,w) := flat_chamber true hw
-  have hx' : (lamMode1 178324 (131071+h) (d,w,0,w):ℚ) ≤ max 18720360 x := by
+  have hx' : (lamMode1 178315 (131071+h) (d,w,0,w):ℚ) ≤ max 18720360 x := by
     apply (Koala7014.RevisedJet22J.lam_scale (s:=(d,w,0,w)) hw ht.low ht.high).trans
     apply max_le_max le_rfl
     simpa only [Nat.cast_add,Nat.cast_ofNat] using hx
@@ -302,7 +302,7 @@ theorem Fibre.slab_weighted72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconst
 theorem Fibre.value_weighted72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (hz : On G s J Γ) (p : Packet72 G s t h) (ht : Tuning72 P h) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) (hd' : 1 ≤ d)
-    (hx : (((max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))):ℕ):ℚ)*d ≤ x)
+    (hx : (((max (9846+h) (max (9850+h-(1165-h)) (9901+h-(1694-h)))):ℕ):ℚ)*d ≤ x)
     (hs : (minpoly (Generic 1) (f (MvPolynomial.X 0))).natDegree ≤ d+1) :
     reciprocal x * Γ.card ≤ d*mixed J [axisU] := by
   have hy : jet f (pick (d,0,0,0)) = ![f (MvPolynomial.X 0),0,0] := by simp [jet,pick]
@@ -318,8 +318,8 @@ theorem scalar_line72 (hp : J.IsPrime) (hd : dim J = 1) (hs : Nonconstant J 3)
   have h₂ := Nat.floor_le (by linarith only [h₀] : 0 ≤ D)
   apply via_line hp hd hs
   intro E _ _ _ _ _ f hf
-  have hx : (((max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))):ℕ):ℚ)*⌊D⌋₊ ≤ P.L*D := by
-    have h₃ : (max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))) ≤ P.L := by have := ht.jet;omega
+  have hx : (((max (9846+h) (max (9850+h-(1165-h)) (9901+h-(1694-h)))):ℕ):ℚ)*⌊D⌋₊ ≤ P.L*D := by
+    have h₃ : (max (9846+h) (max (9850+h-(1165-h)) (9901+h-(1694-h)))) ≤ P.L := by have := ht.jet;omega
     exact mul_le_mul (Nat.cast_le.mpr h₃) h₂ (Nat.cast_nonneg _) (Nat.cast_nonneg _)
   rw [hf.degree] at hD
   have h₄ := Nat.le_floor hD
@@ -449,7 +449,7 @@ variable {J : Ideal R} {τ E r : ℚ} {g : Decoders} {w : K} {t Γ : Finset K}
 variable {e : Dual.Entry} {c : Children N C i j}
 
 theorem Batch.panel (u : Batch c g w t E e) (s : Selection N G C E L f (Settlement.lane laneNo) i j)
-    (ok : Qualified p E height) (hh : h ≤ height) (lo : 1049 ≤ h) (hi : h ≤ 5516)
+    (ok : Qualified p E height) (hh : h ≤ height) (lo : 1033 ≤ h) (hi : h ≤ 5516)
     (pk : Packet72 g w t h) (fit : Fitted p i base E) (hM : 5411000 ≤ M)
     (hj : J ∈ u.nodes) (hd : c.dim J = 1) (ht : value 900000 < e.t) :
     Panel72 J p.sheet.law.phase g w (u.fibre J) := by
@@ -804,7 +804,7 @@ theorem Regular.projection_limits (q : Regular N C i j g w Γ Δ cut)
 
 theorem Regular.parentItem (q : Regular N C i j g w Γ Δ cut)
     (s : Selection N G C E L f (Settlement.lane k) i j) (hp : P ∈ sponsors N C i Δ cut) (hn : P ≠ ⊥)
-    (ok : Qualified p E top) (hh : h ≤ top) (lo : 1049 ≤ h) (hi : h ≤ 5516)
+    (ok : Qualified p E top) (hh : h ≤ top) (lo : 1033 ≤ h) (hi : h ≤ 5516)
     (pk : Packet72 g w Γ h) (fit : Fitted p i base E) (hM : 5411000 ≤ M)
     (cz : Limits M k D)
     (a : ParentCase p (WithGrade (postedRow N C i D Δ cut P) v) P) :

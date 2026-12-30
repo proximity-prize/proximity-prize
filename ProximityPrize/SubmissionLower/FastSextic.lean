@@ -50,7 +50,7 @@ private theorem branchN_eq (p : Bool) (x y : ℕ) :
 private def upN (x y : ℕ) := Nat.div (Nat.sub (Nat.add x y) 1) y
 
 private def stampN (a : Page) (D T m l : ℕ) : Bool :=
-  let q := upN (Nat.mul (Nat.mul (Nat.mul (Nat.mul (Nat.add 9849 a.top) 1000) D)
+  let q := upN (Nat.mul (Nat.mul (Nat.mul (Nat.mul (Nat.add 9861 a.top) 1000) D)
     (Nat.sub (Nat.pow 1024 2) (Nat.pow l 2))) 10000)
     (Nat.mul (Nat.mul (Nat.mul 129 2130706433) m) (Nat.pow 1024 2))
   let y := Nat.sub 10000 q

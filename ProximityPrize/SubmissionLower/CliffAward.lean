@@ -18,7 +18,7 @@ variable {ι : Type} [Fintype ι] {μ : ι → ℕ} {S : Split ι}
 variable {xs : List Band} {p q : Band} {A K M η F : ℕ}
 
 theorem aggregate (h : S.Valid b u w d L μ)
-    (hd : d≤132120) (ha : L ≤ 132120*b+A)
+    (hd : d≤132104) (ha : L ≤ 132104*b+A)
     (hx : xs.map key = scheme S)
     (he : ∀ p∈xs,drift b u xs p ≤ η*p.times) :
     (∑ i,pile xs (fare (obs S w i) xs (μ i))) ≤
@@ -50,7 +50,7 @@ def weight (xs : List Band) := pile xs fun p => p.times*p.rank
 def Ledger.ready (y : Ledger) (P : Pay) (b u w v : ℕ) :=
   let xs := y.terms
   decide (0<P.K ∧ y.η + pile xs Band.slope ≤ P.rate ∧
-    P.floor + y.η*(132120*(b-(weight xs+w))) + pile xs (flat b u xs) ≤ 262144*y.goal ∧
+    P.floor + y.η*(132104*(b-(weight xs+w))) + pile xs (flat b u xs) ≤ 262144*y.goal ∧
     ∀ p∈xs, drift b u xs p ≤ y.η*p.times) &&
   hike P.K P.M y.η w xs [] w v (adjThree w) 0 y.goal
 
@@ -67,17 +67,17 @@ theorem award_of {y : Ledger} {P : Pay}
     (h : S.Valid b u w d L μ)
     (h₂ : ∀ i,μ i ≤ 2*S.vertical i+S.full i+v)
     (hn : Fintype.card ι=262144)
-    (hd : d≤132120)
+    (hd : d≤132104)
     (hx : y.terms.map key = scheme S) (hr : y.ready P b u w v=true) :
     award P b L d μ := by
   simp only [Ledger.ready,Bool.and_eq_true,decide_eq_true_eq] at hr
   obtain ⟨⟨hk,he,hf,hq⟩,ht⟩ := hr
-  have ha : L ≤ 132120*b+(L-d*b) := by have := Nat.mul_le_mul_right b hd;omega
+  have ha : L ≤ 132104*b+(L-d*b) := by have := Nat.mul_le_mul_right b hd;omega
   have hv := aggregate h hd ha hx hq
   have hj := sum_le_sum (s:=univ) (fun i _ => visit_ok h h₂ hk hx ht i)
   rw [sum_const,card_univ,hn,smul_eq_mul,sum_add_distrib,sum_add_distrib,←mul_sum,←mul_sum] at hj
   rw [mass_eq hx] at hf
-  have hc : (∑ i,S.vertical i) + (∑ j∈S.S,j*S.slack j) ≤ (L-d*b)+132120*(b-(S.mass+w)) := by
+  have hc : (∑ i,S.vertical i) + (∑ j∈S.S,j*S.slack j) ≤ (L-d*b)+132104*(b-(S.mass+w)) := by
     have hu := h.cap
     have hh := Nat.mul_le_mul_right (b-(S.mass+w)) hd
     rw [Nat.mul_sub_left_distrib] at hh
