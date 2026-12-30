@@ -13,31 +13,31 @@ local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "jK" => (algebraMap K L)
 local notation "emb" => (algebraMap BF64 K)
-attribute [local irreducible] Ndom
-variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
-theorem uASU
-  (flat71:∀ {S:Source K} {a:K[X]}, Frame S 128 16384 (linear emb high5) (linear emb low5) a ->
-    S.e.natDegree=0 -> S.U.natDegree=2048 -> Cut S 1800 \/ S.J.derivative.natDegree=0)
-  (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+attribute [local irreducible] LY
+variable {D:Mt} {s:Ra D} {p q:K[X]} {R T:E}
+theorem IAq
+  (K2:∀ {S:Source K} {a:K[X]},Frame S 128 16384 (linear emb AHY) (linear emb ZN) a ->
+    S.e.natDegree=0 ->S.U.natDegree=2048 ->Cut S 1800 \/S.J.derivative.natDegree=0)
+  (A:Ym s p q R T)
+  (B:AHk (C A.eta) (C A.gamma) A.nu LY A.Ow.next A.Q)
   (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
-  (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j))
+  (gd:A.WT B=J^(2^j)) (ed:B.den=e^(2^j))
   (num:2^j*J.natDegree=524288+B.den.natDegree)
-  (sites:Finset L):
-  let U:=alphaY (C A.eta) B.num B.den
-  ((2^j:ℕ):ℤ)=32 -> (U.natDegree:ℤ)=2048 -> (B.den.natDegree:ℤ)=0 ->
-  Mass (A.secondG B) U sites<=1800 \/ (∑ x∈sites,uf0 j J x)<=0:=by
+  (ON:Finset L):
+  let U:=ACN (C A.eta) B.num B.den
+  ((2^j:ℕ):ℤ)=32 ->(U.natDegree:ℤ)=2048 ->(B.den.natDegree:ℤ)=0 ->
+  AM7 (A.WT B) U ON<=1800 \/(∑ x∈ON,uf0 j J x)<=0:=by
  intro U hj hy hz
  have hp:j=5:=Nat.pow_right_injective (by decide:2>(1:ℕ))
     (show (2:ℕ)^j=2^5 by norm_num;omega)
  subst j
- obtain ⟨S,a,f,ej,_,dy,sep,dz,bound⟩:=uAHP A B 5 J e Jn en gd ed num sites low5 high5 16384
-   (by decide) (udv emb low5 6 unQ.1 unQ.2) split5
+ obtain ⟨S,a,f,ej,_,dy,sep,dz,bound⟩:=GBI A B 5 J e Jn en gd ed num ON ZN AHY 16384
+   (by decide) (udv emb ZN 6 unQ.1 unQ.2) CRg
  change S.U.natDegree=U.natDegree at dy
- change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
- rcases flat71 f (by omega) (by omega) with cut|deg
+ change ∀ M:ℕ,Witness S M->AM7 (A.WT B) U ON<=(M:ℤ) at bound
+ rcases K2 f (by omega) (by omega) with MG|deg
  .left
-  exact bound 1800 (f.witness cut)
+  exact bound 1800 (f.witness MG)
  right
  rw[ej] at deg
  have he:e.natDegree=0:=by rw[ed,natDegree_pow] at hz;omega
@@ -50,13 +50,13 @@ theorem uASU
  have J0:=(Polynomial.map_ne_zero_iff hjK).mpr Jn
  have e0:=(Polynomial.map_ne_zero_iff hjK).mpr en
  have diff:(J.map jK*e.map jK).derivative=((J*e).derivative).map jK:=by
-  rw[<- Polynomial.map_mul,derivative_map]
+  rw[<-Polynomial.map_mul,derivative_map]
  have nz:(J.map jK*e.map jK).derivative≠0:=by
-  rw[diff]; exact (Polynomial.map_ne_zero_iff hjK).mpr df
- have hmass:=uAd5 (J.map jK) (e.map jK) J0 e0 nz sites
- rw[diff,natDegree_map_eq_of_injective hjK,dd,Nat.cast_zero] at hmass
+  rw[diff];exact (Polynomial.map_ne_zero_iff hjK).mpr df
+ have Etz:=HC7 (J.map jK) (e.map jK) J0 e0 nz ON
+ rw[diff,natDegree_map_eq_of_injective hjK,dd,Nat.cast_zero] at Etz
  unfold uf0
- rw[<- Finset.mul_sum]
- exact mul_nonpos_of_nonneg_of_nonpos (by positivity) hmass
+ rw[<-Finset.mul_sum]
+ exact mul_nonpos_of_nonneg_of_nonpos (by positivity) Etz
 end
 end ProximityPrize.SubmissionBinaryLower.ucG

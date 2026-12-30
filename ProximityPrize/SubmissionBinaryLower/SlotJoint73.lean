@@ -5,18 +5,18 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 7000000
 namespace ProximityPrize.SubmissionBinaryLower.ucG.utT
 open ucw Polynomial
-variable {F:Type} [Field F] [CharP F 2] (η:BF64 →+* F) (x y:F)
-abbrev I := Fin 5 ⊕ Fin 3
-noncomputable def orb (q:F[X]):I -> F[X]:=
- orbit 4 2 (linear η low7+q^(2^9)) (linear η high7+q)
+variable {F:Type} [Field F] [CharP F 2] (η:BF64→+*F) (x y:F)
+abbrev I:=Fin 5 ⊕ Fin 3
+noncomputable def orb (q:F[X]):I ->F[X]:=
+ orbit 4 2 (linear η AHr+q^(2^9)) (linear η AG6+q)
 def err (i j:ℕ):F:=
- (if i=j then x^(2^j) else 0) + (if i=j+1 then y^(2^j) else 0)
+ (if i=j then x^(2^j) else 0)+(if i=j+1 then y^(2^j) else 0)
 theorem extract (q:F[X]) (dq:q.natDegree<=2) (i j:ℕ):
- ((q^(2^9))^(2^j)).coeff (2^(9+i)) =
+ ((q^(2^9))^(2^j)).coeff (2^(9+i))=
  err (q.coeff 1^(2^9)) (q.coeff 2^(2^9)) i j:=by
  unfold err
  rw[<-pow_mul,<-pow_add]
- have co (n:ℕ): (q^(2^(9+j))).coeff (n*2^(9+j)) = q.coeff n^(2^(9+j)):=by
+ have co (n:ℕ):(q^(2^(9+j))).coeff (n*2^(9+j))=q.coeff n^(2^(9+j)):=by
   rw[<-map_iterateFrobenius_expand 2,coeff_map,coeff_expand_mul (by positivity),
    iterateFrobenius_def]
  by_cases h:i=j
@@ -49,21 +49,21 @@ theorem quiet (q:F[X]) (dq:q.natDegree<=2) (j:Fin 3) (k:ℕ) (le:4<=k):
  have b:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) le
  have:=Nat.mul_le_mul a dq
  omega
-theorem base (q:F[X]) (dq:q.natDegree<=2) (v:I -> F)
+theorem base (q:F[X]) (dq:q.natDegree<=2) (v:I ->F)
  (hz:(∑ j,C (v j)*orb η q j)=0)
  (w:List BF64) (len:w.length=5):
- ∑ j,v j*η (dot 4 w (labels 4 2 low7 high7 j))=0:=by
- have h:=congrArg (readVec η 4 w) hz
- rw[read_zero,read_sum] at h
+ ∑ j,v j*η (dot 4 w (ABT 4 2 AHr AG6 j))=0:=by
+ have h:=congrArg (AUS η 4 w) hz
+ rw[B4v,IfS] at h
  refine Eq.trans (Finset.sum_congr rfl ?_) h
  intro j _
- rw[read_scale,<-ui0]
+ rw[BQg,<-ui0]
  congr 1
- apply read_agree
+ apply B88
  intro k lo hi
  symm
  rcases j with j|j
- .rw[orb,orbit,labels,<-ujc,add_pow_char_pow _ _ 2,coeff_add,add_eq_left]
+ .rw[orb,orbit,ABT,<-ujc,add_pow_char_pow _ _ 2,coeff_add,add_eq_left]
   by_contra ne
   rw[<-pow_mul,Nat.mul_comm,pow_mul] at ne
   obtain ⟨r,hr,_⟩:=uiL _ _ _ ne
@@ -71,28 +71,28 @@ theorem base (q:F[X]) (dq:q.natDegree<=2) (v:I -> F)
   have:=Nat.le_mul_of_pos_left (2^9) (Nat.pos_of_ne_zero nz)
   have low:=Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) (show k<9 by omega)
   omega
- .rw[orb,orbit,labels,<-ujc,add_pow_char_pow _ _ 2,coeff_add,quiet q dq j k lo,add_zero]
-def offset : I -> ℕ -> F
- | .inl j,k => err x y k j.val
- | .inr _,_ => 0
-def fixTerm (k:ℕ) (w:List BF64) (j:I):BF64 :=
- dot 4 w (labels 4 2 low7 high7 j) + atIndex (labels 4 2 low7 high7 j) (9+k)
-theorem late (q:F[X]) (dq:q.natDegree<=2) (v:I -> F)
+ .rw[orb,orbit,ABT,<-ujc,add_pow_char_pow _ _ 2,coeff_add,quiet q dq j k lo,add_zero]
+def offset:I ->ℕ ->F
+ | .inl j,k=>err x y k j.val
+ | .inr _,_=>0
+def ALd (k:ℕ) (w:List BF64) (j:I):BF64:=
+ dot 4 w (ABT 4 2 AHr AG6 j)+pI (ABT 4 2 AHr AG6 j) (9+k)
+theorem BN9 (q:F[X]) (dq:q.natDegree<=2) (v:I ->F)
  (hz:(∑ j,C (v j)*orb η q j)=0)
  (w:List BF64) (len:w.length=5) (k:ℕ):
- ∑ j,v j*(η (fixTerm k w j)+offset (q.coeff 1^(2^9)) (q.coeff 2^(2^9)) j k)=0:=by
- have h:=congrArg (fun p:F[X] => p.coeff (2^(9+k))) hz
+ ∑ j,v j*(η (ALd k w j)+offset (q.coeff 1^(2^9)) (q.coeff 2^(2^9)) j k)=0:=by
+ have h:=congrArg (fun p:F[X]=>p.coeff (2^(9+k))) hz
  rw[coeff_zero,finsetSum_coeff] at h
  have h0:=base η q dq v hz w len
  have h1:=congrArg₂ (·+·) h0 h
  rw[zero_add,<-Finset.sum_add_distrib] at h1
  refine Eq.trans (Finset.sum_congr rfl ?_) h1
  intro j _
- rw[coeff_C_mul,<-mul_add,fixTerm,map_add,add_assoc]
+ rw[coeff_C_mul,<-mul_add,ALd,map_add,add_assoc]
  congr 2
  rcases j with j|j
- .rw[orb,orbit,labels,add_pow_char_pow _ _ 2,coeff_add,ujc,uek,
+ .rw[orb,orbit,ABT,add_pow_char_pow _ _ 2,coeff_add,ujc,uek,
     extract q dq,offset]
- .rw[orb,orbit,labels,add_pow_char_pow _ _ 2,coeff_add,ujc,uek,
+ .rw[orb,orbit,ABT,add_pow_char_pow _ _ 2,coeff_add,ujc,uek,
     quiet q dq j (9+k) (by omega),offset]
 end ProximityPrize.SubmissionBinaryLower.ucG.utT

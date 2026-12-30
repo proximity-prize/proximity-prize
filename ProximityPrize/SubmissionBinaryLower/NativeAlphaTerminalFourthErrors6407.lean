@@ -14,30 +14,30 @@ local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
 local notation "ι" => algebraMap L[X] EL
 local notation (priority := high) "X" => Polynomial.X
-private theorem nz (f:K[X]) (h:f≠0):planeMap f≠0:=
+private theorem nz (f:K[X]) (h:f≠0):KT f≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-namespace NativeAlphaData
-variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
-variable {A:NativeAlphaData s p q R T}
-variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-noncomputable def terminalY (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):E:=
- planeMap (alphaY (C A.eta) B.num B.den)
-theorem ulL (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):
-  A.terminalY B≠0:=nz _ (uic (c:=C A.eta) B.coprime).ne_zero
-noncomputable def TerminalData.fourthErrA (data:TerminalData A B r):E:=
- (planeMap B.den*((planeMap (C A.gamma))^2*planeMap (D.gj 2)))*
-  (A.terminalZ B)^2*data.S^2/(A.terminalV B)
-noncomputable def TerminalData.fourthErrB (data:TerminalData A B r):E:=
- (planeMap (A.secondG B)/(A.terminalD B))*data.S*A.terminalY B*
-  planeMap A.layer.den*B.next*(A.terminalV B)
-theorem TerminalData.fourthErrA_ne (data:TerminalData A B r):data.fourthErrA≠0:=
+namespace Ym
+variable {D:Mt} {s:Ra D} {p q r:K[X]} {R T:E}
+variable {A:Ym s p q R T}
+variable {B:AHk (C A.eta) (C A.gamma) A.nu LY A.Ow.next A.Q}
+noncomputable def AHp (A:Ym s p q R T)
+  (B:AHk (C A.eta) (C A.gamma) A.nu LY A.Ow.next A.Q):E:=
+ KT (ACN (C A.eta) B.num B.den)
+theorem ulL (A:Ym s p q R T)
+  (B:AHk (C A.eta) (C A.gamma) A.nu LY A.Ow.next A.Q):
+  A.AHp B≠0:=nz _ (uic (c:=C A.eta) B.coprime).ne_zero
+noncomputable def AFC.fourthErrA (data:AFC A B r):E:=
+ (KT B.den*((KT (C A.gamma))^2*KT (D.gj 2)))*
+  (A.DED B)^2*data.S^2/(A.BAv B)
+noncomputable def AFC.fourthErrB (data:AFC A B r):E:=
+ (KT (A.WT B)/(A.AZE B))*data.S*A.AHp B*
+  KT A.Ow.den*B.next*(A.BAv B)
+theorem AFC.fourthErrA_ne (data:AFC A B r):data.fourthErrA≠0:=
  div_ne_zero (mul_ne_zero (mul_ne_zero
-  (mul_ne_zero (nz _ B.den_ne) (mul_ne_zero (pow_ne_zero _ (nz _ (C_ne_zero.mpr A.gamma_ne))) (nz _ D.ucc)))
+  (mul_ne_zero (nz _ B.ASI) (mul_ne_zero (pow_ne_zero _ (nz _ (C_ne_zero.mpr A.AoP))) (nz _ D.ucc)))
   (pow_ne_zero _ data.terminalZ_ne)) (pow_ne_zero _ data.S_ne)) data.terminalV_ne
-theorem TerminalData.fourth_error_identity (data:TerminalData A B r):
-  A.terminalV B*data.S*A.terminalY B+planeMap B.den*(A.terminalD B*A.terminalV B)^4=
+theorem AFC.fourth_error_identity (data:AFC A B r):
+  A.BAv B*data.S*A.AHp B+KT B.den*(A.AZE B*A.BAv B)^4=
    data.fourthErrA+data.fourthErrB:=by
- unfold TerminalData.fourthErrA TerminalData.fourthErrB terminalY
- exact data.companion
+ unfold AFC.fourthErrA AFC.fourthErrB AHp
+ exact data.ADp

@@ -14,15 +14,15 @@ namespace Blend
 local notation "Fr" => FractionRing L[X]
 local notation "φ" => algebraMap L[X] Fr
 local notation "V("y")" => eval₂RingHom φ y
-variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
+variable {d:AEP (FractionRing L[X])} (N:Native (F:=L) d)
 include N in
-theorem jetVar {A h f J:BiPoly L} {y:Fr} (s:ℕ) (c:L) (ah:h=C X*A+J)
-  (yy:high 0 y) (hit:high 1 (y+φ (C c)))
+theorem O11 {A h f J:Nd L} {y:Fr} (s:ℕ) (c:L) (ah:h=C X*A+J)
+  (yy:high 0 y) (UZ:high 1 (y+φ (C c)))
   (ord:high (s+1) (V(y) h)) (res:high (s+2) (V(y) J))
   (slope:V(y) h*d.d1 y=V(y) f):
-  high (3*s+4) (V(y) h^3*d.d2 y+V(y) (modQ A f h c)):=by
+  high (3*s+4) (V(y) h^3*d.d2 y+V(y) (Gzn A f h c)):=by
   have two:=(usU N yy).2
-  have t:=markTaylor N c hit
+  have t:=HS2 N c UZ
   have he:V(y) h=φ X*V(y) A+V(y) J:=by
    simpa only [map_add,map_mul,coe_eval₂RingHom,eval₂_C] using congrArg (V(y)) ah
   have hi:high s (V(y) A):=by
@@ -35,48 +35,48 @@ theorem jetVar {A h f J:BiPoly L} {y:Fr} (s:ℕ) (c:L) (ah:h=C X*A+J)
   have z:=high.mul ord (high.add (high.down rs (show s*2+3<=(s+2)*2+0 by omega)) hs)
   rw[show s+1+(s*2+3)=3*s+4 by omega] at z
   convert z using 1
-  rw[modQ,map_mul,map_pow,map_add,map_mul,map_mul,map_add]
-  simp only[coe_eval₂RingHom,eval₂_C,eval₂_X] at *
+  rw[Gzn,map_mul,map_pow,map_add,map_mul,map_mul,map_add]
+  simp only[coe_eval₂RingHom,eval₂_C,eval₂_X] at*
   rw[<-slope,he]
   linear_combination (φ X*eval₂ φ y A*eval₂ φ y J*
    (φ X*eval₂ φ y A+eval₂ φ y J)*d.d2 y)*CharTwo.two_eq_zero (R:=Fr)
-variable {h f B g:BiPoly L} {a b c:L[X]} {α:L} {m e:ℕ}
-theorem peak3 [Fintype I] (src:h=C a*X^4+C b*X^2+C c) (hd:h.natDegree<=4)
- (b0:X∣b) (tag:I-> Prop) (y:I-> Fr) (r:I->ℕ)
- (hy:∀i,tag i-> high 0 (y i)/\high 1 (y i+φ (C α)))
- (ord:∀i,tag i-> high (r i) (V(y i) h)) (pos:∀i,tag i-> 3<=r i)
- (i:I) (hi:tag i) (exact3:¬high 4 (V(y i) h)):
- ∃A J:BiPoly L,A.natDegree<=4/\h=C X*A+J/\∀j,tag j-> high (r j+1) (V(y j) J):=by
+variable {h f B g:Nd L} {a b c:L[X]} {α:L} {m e:ℕ}
+theorem PdN [Fintype I] (src:h=C a*X^4+C b*X^2+C c) (hd:h.natDegree<=4)
+ (b0:X∣b) (tag:I->Prop) (y:I->Fr) (r:I->ℕ)
+ (hy:∀i,tag i->high 0 (y i)/\high 1 (y i+φ (C α)))
+ (ord:∀i,tag i->high (r i) (V(y i) h)) (pos:∀i,tag i->3<=r i)
+ (i:I) (hi:tag i) (K3:¬high 4 (V(y i) h)):
+ ∃A J:Nd L,A.natDegree<=4/\h=C X*A+J/\∀j,tag j->high (r j+1) (V(y j) J):=by
  have h0:X∣h.eval (C α):=by
-  have t:=valSum src 1 (hy i hi).2 ((ord i hi).down (by have:=pos i hi;omega))
-  rw[scalarVal src] at t
-  simpa only [pow_one] using unpoly t
- have m3:X^2∣b-> ¬X^4∣h.eval (C α):=by
+  have t:=Ind src 1 (hy i hi).2 ((ord i hi).down (by have:=pos i hi;omega))
+  rw[HTs src] at t
+  simpa only [pow_one] using Cx5 t
+ have m3:X^2∣b->¬X^4∣h.eval (C α):=by
   intro b2 z
-  apply exact3
-  have p1:=(hpoly b2).mul ((hy i hi).2.pow 2)
+  apply K3
+  have p1:=(ByL b2).mul ((hy i hi).2.pow 2)
   have p2:=(high.basic a).mul ((hy i hi).2.pow 4)
   have p:=(p1.down (show 4<=_ by decide)).add (p2.down (by decide))
-  rw[crossSum src,scalarVal src] at p
-  have w:=p.add (hpoly z)
+  rw[GUR src,HTs src] at p
+  have w:=p.add (ByL z)
   rwa [add_assoc,CharTwo.add_self_eq_zero,add_zero] at w
- obtain ⟨T,te,peak⟩:=valPeak src b0 m3 tag y r hy ord
- obtain ⟨A,ad,eq⟩:=uA22 src hd b0 h0 te
+ obtain ⟨T,te,AY9⟩:=LS6 src b0 m3 tag y r hy ord
+ obtain ⟨A,ad,eq⟩:=MpZ src hd b0 h0 te
  refine ⟨A,_,ad,eq,?_⟩
  intro j hj
- have q:=(high.basic a).mul (peak j hj)
+ have q:=(high.basic a).mul (AY9 j hj)
  rw[zero_add] at q
- simpa only [liftRest,map_mul,map_add,map_pow,coe_eval₂RingHom,eval₂_X,eval₂_C] using q
-theorem peak1 (src:h=C a*X^4+C b*X^2+C c) (hd:h.natDegree<=4)
- (tag:I-> Prop) (y:I-> Fr) (r:I->ℕ)
- (hy:∀i,tag i-> high 0 (y i)/\high 1 (y i+φ (C α)))
- (ord:∀i,tag i-> high (r i) (V(y i) h)) (pos:∀i,tag i-> 1<=r i)
- (i:I) (hi:tag i) (exact1:¬high 2 (V(y i) h)):
- ∃A J:BiPoly L,A.natDegree<=4/\h=C X*A+J/\∀j,tag j-> high (r j+1) (V(y j) J):=by
+ simpa only [EqV,map_mul,map_add,map_pow,coe_eval₂RingHom,eval₂_X,eval₂_C] using q
+theorem PdM (src:h=C a*X^4+C b*X^2+C c) (hd:h.natDegree<=4)
+ (tag:I->Prop) (y:I->Fr) (r:I->ℕ)
+ (hy:∀i,tag i->high 0 (y i)/\high 1 (y i+φ (C α)))
+ (ord:∀i,tag i->high (r i) (V(y i) h)) (pos:∀i,tag i->1<=r i)
+ (i:I) (hi:tag i) (K2:¬high 2 (V(y i) h)):
+ ∃A J:Nd L,A.natDegree<=4/\h=C X*A+J/\∀j,tag j->high (r j+1) (V(y j) J):=by
  have h0:X∣h.eval (C α):=by
-  have t:=valSum src 1 (hy i hi).2 ((ord i hi).down (pos i hi))
-  rw[scalarVal src] at t
-  simpa only [pow_one] using unpoly t
+  have t:=Ind src 1 (hy i hi).2 ((ord i hi).down (pos i hi))
+  rw[HTs src] at t
+  simpa only [pow_one] using Cx5 t
  have t:h.map (evalRingHom 0)=(C (a.eval 0))*(X+C α)^4+C (b.eval 0)*(X+C α)^2:=by
   rw[X_dvd_iff,coeff_zero_eq_eval_zero,src] at h0
   simp only[eval_add,eval_mul,eval_C,eval_X,eval_pow] at h0
@@ -88,20 +88,20 @@ theorem peak1 (src:h=C a*X^4+C b*X^2+C c) (hd:h.natDegree<=4)
   have sq (p q:L[X]):(p+q)^2=p^2+q^2:=by
    linear_combination (p*q)*CharTwo.two_eq_zero (R:=L[X])
   rw[show (X+C α)^4=((X+C α)^2)^2 by ring,sq,sq,map_add,map_mul,map_mul,map_pow,map_pow];ring
- obtain ⟨A,ad,eq⟩:=uBOF hd
+ obtain ⟨A,ad,eq⟩:=M5i hd
  refine ⟨A,_,ad,eq,?_⟩
  intro j hj
  have lo:r j<=1:=by
   by_contra! z
-  apply exact1
+  apply K2
   have v:high 1 (y i+y j):=by
    have k:=(hy i hi).2.add (hy j hj).2
    rwa [add_add_add_comm,CharTwo.add_self_eq_zero,add_zero] at k
   have u:=((high.basic b).mul (v.pow 2)).add (((high.basic a).mul (v.pow 4)).down (by decide))
-  rw[crossSum src] at u
+  rw[GUR src] at u
   have k:=u.add ((ord j hj).down (by omega))
   rwa [add_assoc,CharTwo.add_self_eq_zero,add_zero] at k
- rw[splitH,<-Polynomial.map_map,t]
+ rw[CHJ,<-Polynomial.map_map,t]
  simp only[Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_X,map_C,
    map_mul,map_pow,map_add,coe_eval₂RingHom,eval₂_X,eval₂_C]
  exact (((high.basic (C (a.eval 0))).mul ((hy j hj).2.pow 4)).down (by omega)).add
@@ -124,20 +124,20 @@ namespace Blend
 local notation "Fr" => FractionRing L[X]
 local notation "φ" => algebraMap L[X] Fr
 local notation "V("y")" => eval₂RingHom φ y
-variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
-variable {h f B g:BiPoly L} {a b c:L[X]} {m e:ℕ}
+variable {d:AEP (FractionRing L[X])} (N:Native (F:=L) d)
+variable {h f B g:Nd L} {a b c:L[X]} {m e:ℕ}
 include N in
-theorem markPaid [Fintype I] (α:L) (P Q:I-> L[X]) (y:I-> Fr) (r:I->ℕ) (w:ℕ)
+theorem On2 [Fintype I] (α:L) (P Q:I->L[X]) (y:I->Fr) (r:I->ℕ) (w:ℕ)
  (src:h=C a*X^4+C b*X^2+C c) (hd:h.natDegree<=4) (fd:f.natDegree<=5)
  (qn:∀i,(Q i).eval 0≠0) (rep:∀i,φ (Q i)*y i=φ (P i))
  (slo:∀i,V(y i) h*d.d1 (y i)=V(y i) f)
  (val:∀i,high (r i) (V(y i) h)) (top:∀i,¬ high (r i+1) (V(y i) h))
- (wd:w=0\/w=2\/w=4/\X∣b)
- (win:∀i,(P i).eval 0=α*(Q i).eval 0-> w<=r i+1):
- ∃J:BiPoly L,J.natDegree<=13/\∀i,(P i).eval 0=α*(Q i).eval 0->
+ (wd:w=0\/w=2\/w=4/\X∣b\/w=5)
+ (win:∀i,(P i).eval 0=α*(Q i).eval 0->w<=r i+1/\(w=5->5<=r i)):
+ ∃J:Nd L,J.natDegree<=13/\∀i,(P i).eval 0=α*(Q i).eval 0->
   high (2*r i+w) (V(y i) h^3*d.d2 (y i)+V(y i) J):=by
  let tag:=fun i=>(P i).eval 0=α*(Q i).eval 0
- have hy (i:I) (hi:tag i):high 0 (y i)/\high 1 (y i+φ (C α)):=finiteHit (Or.inr (qn i)) hi (rep i)
+ have hy (i:I) (hi:tag i):high 0 (y i)/\high 1 (y i+φ (C α)):=Ep6 (Or.inr (qn i)) hi (rep i)
  by_cases ex:∃i,tag i/\r i<w
  case neg=>
   refine ⟨0,by simp,fun i hi=>?_⟩
@@ -146,56 +146,57 @@ theorem markPaid [Fintype I] (α:L) (P Q:I-> L[X]) (y:I-> Fr) (r:I->ℕ) (w:ℕ)
   exact (((val i).pow 3).mul (usU N (hy i hi).1).2).down (by omega)
  obtain ⟨i,hi,lt⟩:=ex
  have u:=win i hi
- have patch:∃A J:BiPoly L,A.natDegree<=4/\h=C X*A+J/\∀j,tag j-> high (r j+1) (V(y j) J):=by
-  rcases wd with rfl|rfl|⟨rfl,b0⟩
+ have patch:∃A J:Nd L,A.natDegree<=4/\h=C X*A+J/\∀j,tag j->high (r j+1) (V(y j) J):=by
+  rcases wd with rfl|rfl|⟨rfl,b0⟩|rfl
   .omega
-  .exact peak1 src hd tag y r hy (fun j _=>val j) (fun j ht=>by have:=win j ht;omega) i hi
+  .exact PdM src hd tag y r hy (fun j _=>val j) (fun j ht=>by have:=win j ht;omega) i hi
     (by simpa only [show r i+1=2 by omega] using top i)
-  .exact peak3 src hd b0 tag y r hy (fun j _=>val j) (fun j ht=>by have:=win j ht;omega) i hi
+  .exact PdN src hd b0 tag y r hy (fun j _=>val j) (fun j ht=>by have:=win j ht;omega) i hi
     (by simpa only [show r i+1=4 by omega] using top i)
+  .omega
  obtain ⟨A,J,ad,eq,res⟩:=patch
- refine ⟨_,uAiW α ad fd hd,?_⟩
+ refine ⟨_,JpW α ad fd hd,?_⟩
  intro j hj
  have z:=win j hj
  have lo:2<=w:=by rcases wd with h|h|h<;>omega
- exact (jetVar N (r j-1) α eq (hy j hj).1 (hy j hj).2 ((val j).down (by omega))
+ exact (O11 N (r j-1) α eq (hy j hj).1 (hy j hj).2 ((val j).down (by omega))
     ((res j hj).down (by omega)) (slo j)).down (by omega)
 include N in
-theorem corr [Fintype I] (α:L) (P Q:I-> L[X]) (y:I-> Fr) (r k:I->ℕ) (w:ℕ)
+theorem DSH [Fintype I] (α:L) (P Q:I->L[X]) (y:I->Fr) (r k:I->ℕ) (w:ℕ)
  (src:h=C a*X^4+C b*X^2+C c) (hd:h.natDegree<=4) (fd:f.natDegree<=5)
- (gd:g.natDegree<=m) (bd:B.natDegree<=e) (room:2*m+14<=e)
+ (gd:g.natDegree<=m) (bd:B.natDegree<=e) (vK:2*m+14<=e)
  (qn:∀i,(Q i).eval 0≠0) (rep:∀i,φ (Q i)*y i=φ (P i))
  (slo:∀i,V(y i) h*d.d1 (y i)=V(y i) f)
- (recov:∀i,V(y i) B=V(y i) g^2*(V(y i) h^3*d.d2 (y i)))
+ (Abh:∀i,V(y i) B=V(y i) g^2*(V(y i) h^3*d.d2 (y i)))
  (val:∀i,high (r i) (V(y i) h)) (top:∀i,¬ high (r i+1) (V(y i) h))
- (wd:w=0\/w=2\/w=4/\X∣b)
- (win:∀i,(P i).eval 0=α*(Q i).eval 0-> w<=r i+1)
+ (wd:w=0\/w=2\/w=4/\X∣b\/w=5)
+ (win:∀i,(P i).eval 0=α*(Q i).eval 0->w<=r i+1/\(w=5->5<=r i))
  (ke:∀i,k i=2*r i+(if (P i).eval 0=α*(Q i).eval 0 then w else 0)):
- Corrections g B m e P Q (fun i=>rootMultiplicity 0 (form g m (P i) (Q i))) k:=by
- obtain ⟨J,jd,bill⟩:=markPaid N α P Q y r w src hd fd qn rep slo val top wd win
+ HSW g B m e P Q (fun i=>rootMultiplicity 0 (form g m (P i) (Q i))) k:=by
+ obtain ⟨J,jd,AAO⟩:=On2 N α P Q y r w src hd fd qn rep slo val top wd win
  have hn (i:I):Q i≠0:=by intro z;exact qn i (by rw[z,eval_zero])
  have dv (i:I):X^(rootMultiplicity 0 (form g m (P i) (Q i)))∣form g m (P i) (Q i):=by
   simpa only [map_zero,sub_zero] using pow_rootMultiplicity_dvd (form g m (P i) (Q i)) 0
  intro i
- by_cases hit:(P i).eval 0=α*(Q i).eval 0
- .obtain ⟨sz,dv1,be⟩:=patchSize gd bd room jd
+ by_cases UZ:(P i).eval 0=α*(Q i).eval 0
+ .obtain ⟨sz,dv1,be⟩:=IdZ gd bd vK jd
   refine ⟨_,sz,dv1,be,?_⟩
   intro j cr
-  have h:=sameHit (Or.inr (qn i)) hit cr
+  have h:=HXZ (Or.inr (qn i)) UZ cr
   rw[ke,ite_eq_left h]
-  exact chargeBound gd bd room jd (hn j) (rep j) (recov j) (dv j) (bill _ h)
- have zd:(0:BiPoly L).natDegree<=13:=by simp
- obtain ⟨sz,dv1,be⟩:=patchSize gd bd room zd
+  exact Ia2 gd bd vK jd (hn j) (rep j) (Abh j) (dv j) (AAO _ h)
+ have zd:(0:Nd L).natDegree<=13:=by simp
+ obtain ⟨sz,dv1,be⟩:=IdZ gd bd vK zd
  refine ⟨_,sz,dv1,be,?_⟩
  intro j cr
  have h:(P j).eval 0≠α*(Q j).eval 0:=by
   intro u
-  refine hit (sameHit (Or.inr (qn j)) u ?_)
+  refine UZ (HXZ (Or.inr (qn j)) u ?_)
   rw[eval_sub,eval_mul,eval_mul,sub_eq_zero] at cr ⊢
   rw[mul_comm,<-cr,mul_comm]
- have h0:high 0 (y j):=by apply divreg (qn j);rw[rep];exact high.basic _
+ have h0:high 0 (y j):=by apply Bx9 (qn j);rw[rep];exact high.basic _
  rw[ke,ite_eq_right h,add_zero]
- apply chargeBound gd bd room zd (hn j) (rep j) (recov j) (dv j)
+ apply Ia2 gd bd vK zd (hn j) (rep j) (Abh j) (dv j)
  rw[map_zero,add_zero]
  exact (((val j).pow 3).mul (usU N h0).2).down (by omega)
 end Blend
@@ -206,7 +207,7 @@ section
 namespace ProximityPrize.SubmissionBinaryLower.ucD.uc3
 open Polynomial ucn ubi ubY ubl
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open N47 ubQ.ub2 ubQ.ub2.ubr
+open N47 ubQ.ub2 ubQ.ub2.Wz
 open scoped Classical BigOperators
 set_option maxHeartbeats 1850000
 set_option maxRecDepth 6300
@@ -215,61 +216,61 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
 noncomputable section
-variable {D:ubN}
+variable {D:Mt}
 open Jet49
 open ucH.uco.Grove ucH.uco.ufD
 local notation "φ" => algebraMap K[X] (FractionRing K[X])
 local notation "ψ" => algebraMap L[X] (FractionRing L[X])
 open ubQ ucH FifthJet ucH.uco
-open Twin.Cool.Link.Root
+open Yx.AUq.ATM.AeS
 namespace ugI
 local notation "EL" => FractionRing L[X]
 local notation "V("y")" => eval₂RingHom ψ y
-variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
-variable {d:Hasse (FractionRing K[X])} (N:Native (F:=K) d)
+variable {dL:AEP (FractionRing L[X])} (NL:Native (F:=L) dL)
+variable {d:AEP (FractionRing K[X])} (N:Native (F:=K) d)
 local notation "EK" => FractionRing K[X]
 local notation "E("y")" => eval₂RingHom φ y
 open ucH.uco.ug1
 open ucH.Push
 open ucH.Push.Blend
 local notation "μ" => mapRingHom ι
-variable {U:Finset K} {w H G J m e:ℕ} {g A:BiPoly L} {P Q:K-> K[X]}
+variable {U:Finset K} {w H G J m e:ℕ} {g A:Nd L} {P Q:K->K[X]}
 local notation "p₀" => (fun i:↥U=>μ (P i))
 local notation "q₀" => (fun i:↥U=>μ (Q i))
-def bill60 (D:ubN) (P Q:K[X]) (v:L):ℕ:=
+def EYF (D:Mt) (P Q:K[X]) (v:L):ℕ:=
   2*r51 D P Q v+(if (μ P).eval v=u3w D v*(μ Q).eval v then uvq D v else 0)
-theorem uAFt (D:ubN) (P Q:K[X]) (qn:Q≠0):
- Push.form (h D) 4 (μ P) (μ Q)=μ (liftH D P Q):=by
+theorem G2m (D:Mt) (P Q:K[X]) (qn:Q≠0):
+ Push.form (h D) 4 (μ P) (μ Q)=μ (ATn D P Q):=by
  have q:φ Q≠0:=(_root_.map_ne_zero_iff φ (IsFractionRing.injective _ _)).mpr qn
  have b:φ Q*(φ P/φ Q)=φ P:=mul_div_cancel₀ _ q
- have k:Push.form D.f1 4 P Q=liftH D P Q:=by
+ have k:Push.form D.f1 4 P Q=ATn D P Q:=by
   apply IsFractionRing.injective K[X] EK
-  rw[frmRat _ _ D.uhq.le qn b,(hom51 D _ _ _ b.symm).1]
- rw[<-k,Push.form_map]
-theorem uDBL (P Q:K[X]):
- liftRat K L (φ P/φ Q)=ψ (μ P)/ψ (μ Q):=by
+  rw[CWz _ _ D.uhq.le qn b,(Et2 D _ _ _ b.symm).1]
+ rw[<-k,Push.B1A]
+theorem SgM (P Q:K[X]):
+ BU8 K L (φ P/φ Q)=ψ (μ P)/ψ (μ Q):=by
  rw[map_div₀,unS,unS]
-theorem uAjJ (D:ubN) (P Q:K[X]) (v:L) (qn:(μ Q).eval v≠0)
- (nn:liftH D P Q≠0) (hd:(h D).natDegree<=4):
+theorem IEg (D:Mt) (P Q:K[X]) (v:L) (qn:(μ Q).eval v≠0)
+ (nn:ATn D P Q≠0) (hd:(h D).natDegree<=4):
  let y:=move v (ψ (μ P)/ψ (μ Q))
- let z:=V(y) ((h D).map (shifted v))
+ let z:=V(y) ((h D).map (AHX v))
  high (r51 D P Q v) z/\¬high (r51 D P Q v+1) z:=by
  intro y z
  have n:μ Q≠0:=fun e=>qn (by rw[e,eval_zero])
  have b:Q≠0:=fun e=>n (by rw[e,map_zero])
- have nv:μ (liftH D P Q)≠0:=udI.mapped nn
- have a:=congrArg (move v) (formFrac (h D) (μ P) (μ Q) n hd)
- rw[uAFt _ _ _ b,map_mul,map_pow,move_eval,move_map v (μ Q),<-map_pow ψ] at a
- change move v (ψ (μ (liftH D P Q)))=ψ ((taylor v (μ Q))^4)*z at a
+ have nv:μ (ATn D P Q)≠0:=udI.mapped nn
+ have a:=congrArg (move v) (GUu (h D) (μ P) (μ Q) n hd)
+ rw[G2m _ _ _ b,map_mul,map_pow,CRH,Ccj v (μ Q),<-map_pow ψ] at a
+ change move v (ψ (μ (ATn D P Q)))=ψ ((taylor v (μ Q))^4)*z at a
  constructor
- .apply divreg (Q:=(taylor v (μ Q))^4) (by rw[eval_pow,taylor_eval,zero_add];exact pow_ne_zero _ qn)
-  rw[<-a,move_map]
-  exact hpoly ((uqU _ _ _).mpr (pow_rootMultiplicity_dvd _ _))
+ .apply Bx9 (Q:=(taylor v (μ Q))^4) (by rw[eval_pow,taylor_eval,zero_add];exact pow_ne_zero _ qn)
+  rw[<-a,Ccj]
+  exact ByL ((uqU _ _ _).mpr (pow_rootMultiplicity_dvd _ _))
  intro r
- have h₁:=high.mul (high.basic ((taylor v (μ Q))^4)) r
- rw[zero_add,<-a] at h₁
- have ord:rootMultiplicity v (μ (liftH D P Q))+1<=rootMultiplicity v (μ (liftH D P Q)):=
-  (le_rootMultiplicity_iff nv).mpr (high_power v h₁)
+ have ACX:=high.mul (high.basic ((taylor v (μ Q))^4)) r
+ rw[zero_add,<-a] at ACX
+ have ord:rootMultiplicity v (μ (ATn D P Q))+1<=rootMultiplicity v (μ (ATn D P Q)):=
+  (le_rootMultiplicity_iff nv).mpr (LHP v ACX)
  omega
 end ugI
 end
@@ -281,7 +282,7 @@ section
 namespace ProximityPrize.SubmissionBinaryLower.ucD.uc3
 open Polynomial ucn ubi ubY ubl
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open N47 ubQ.ub2 ubQ.ub2.ubr
+open N47 ubQ.ub2 ubQ.ub2.Wz
 open scoped Classical BigOperators
 set_option maxHeartbeats 1850000
 set_option maxRecDepth 6300
@@ -290,43 +291,43 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
 noncomputable section
-variable {D:ubN}
+variable {D:Mt}
 open Jet49
 open ucH.uco.Grove ucH.uco.ufD
 local notation "φ" => algebraMap K[X] (FractionRing K[X])
 local notation "ψ" => algebraMap L[X] (FractionRing L[X])
 open ubQ ucH FifthJet ucH.uco
-open Twin.Cool.Link.Root
+open Yx.AUq.ATM.AeS
 namespace ugI
 local notation "EL" => FractionRing L[X]
 local notation "V("y")" => eval₂RingHom ψ y
-variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
-variable {d:Hasse (FractionRing K[X])} (N:Native (F:=K) d)
+variable {dL:AEP (FractionRing L[X])} (NL:Native (F:=L) dL)
+variable {d:AEP (FractionRing K[X])} (N:Native (F:=K) d)
 local notation "EK" => FractionRing K[X]
 local notation "E("y")" => eval₂RingHom φ y
 open ucH.uco.ug1
 open ucH.Push
 open ucH.Push.Blend
 local notation "μ" => mapRingHom ι
-variable {U:Finset K} {w H G J m e:ℕ} {g A:BiPoly L} {P Q:K-> K[X]}
+variable {U:Finset K} {w H G J m e:ℕ} {g A:Nd L} {P Q:K->K[X]}
 local notation "p₀" => (fun i:↥U=>μ (P i))
 local notation "q₀" => (fun i:↥U=>μ (Q i))
 include NL in
-theorem uBT7 (ct:ChartNative47 D) (S:ubh D) (kcap:∀i,D.k i<=3)
- (sh:Sheet w G J m e g A p₀ q₀) (room:2*m+14<=e)
+theorem Rhr (ct:AYY D) (S:Ra D) (US:∀i,D.k i<=3)
+ (sh:A95 w G J m e g A p₀ q₀) (vK:2*m+14<=e)
  (eq:∀i:↥U,let y:=ψ (μ (P i))/ψ (μ (Q i))
     V(y) (f D)=V(y) (h D)*dL.d1 y/\V(y) A=(V(y) g)^2*(V(y) (h D))^3*dL.d2 y)
  (v:L) (qn:∀j∈U,(μ (Q j)).eval v≠0)
- (sol:∀j∈U,liftC D (P j) (Q j)=0/\liftH D (P j) (Q j)≠0)
- (k:Option L→↥U->ℕ) (ke:∀i:↥U,k (some v) i=bill60 D (P i) (Q i) v):
- fixes w G J m e g A p₀ q₀ k (some v) /\
- covers w G m g p₀ q₀ k (some v) (4*(rootMultiplicity v (uho D):ℝ)+ur3 D v):=by
+ (sol:∀j∈U,AV2 D (P j) (Q j)=0/\ATn D (P j) (Q j)≠0)
+ (k:Option L→↥U->ℕ) (ke:∀i:↥U,k (some v) i=EYF D (P i) (Q i) v):
+ Etm w G J m e g A p₀ q₀ k (some v)/\
+ D1t w G m g p₀ q₀ k (some v) (4*(rootMultiplicity v (uho D):ℝ)+ur3 D v):=by
  let z:=u3w D v
  let r (i:K):=r51 D (P i) (Q i) v
  let B:=U.sup r
- obtain ⟨c,an,hp,rn,rs,cf,ch,sect⟩:=uArd ct v z U P Q B qn sol (fun i hi=>Finset.le_sup (f:=r) hi)
- obtain ⟨grid,n,o,inp,fee,cap,wd,mx⟩:=uDd7 ct S kcap v c an hp rn (near51 cf) (near51 ch)
- choose s sr sy st sm using fun j:↥U=>sect j j.property
+ obtain ⟨c,an,hp,rn,rs,cf,ch,G0a⟩:=Mvf ct v z U P Q B qn sol (fun i hi=>Finset.le_sup (f:=r) hi)
+ obtain ⟨oD,n,o,inp,MO,Kw,wd,mx⟩:=SyB ct S US v c an hp rn (Er5 cf) (Er5 ch)
+ choose s sr sy st sm using fun j:↥U=>G0a j j.property
  let y (i:↥U):=move v (ψ (μ (P i))/ψ (μ (Q i)))
  let p:=up w p₀ q₀ (some v)
  let q:=dn q₀ (some v)
@@ -336,31 +337,31 @@ theorem uBT7 (ct:ChartNative47 D) (S:ubh D) (kcap:∀i,D.k i<=3)
  have rep (i:↥U):ψ (q i)*y i=ψ (p i):=by
   have b:ψ (μ (Q i))≠0:=(_root_.map_ne_zero_iff ψ (IsFractionRing.injective _ _)).mpr (sh.qn i)
   have t:=congrArg (move v) (mul_div_cancel₀ (ψ (μ (P i))) b)
-  rw[map_mul,move_map,move_map] at t
+  rw[map_mul,Ccj,Ccj] at t
   exact t
- have hit (i:↥U):(p i).eval 0=z*(q i).eval 0↔(μ (P i)).eval v=z*(μ (Q i)).eval v:=by
+ have UZ (i:↥U):(p i).eval 0=z*(q i).eval 0↔(μ (P i)).eval v=z*(μ (Q i)).eval v:=by
   change (taylor v (μ (P i))).eval 0=z*(taylor v (μ (Q i))).eval 0↔_
   rw[taylor_eval,taylor_eval,zero_add]
- have ex (i:↥U):high (r i) (V(y i) ((h D).map (shifted v)))/\
-    ¬high (r i+1) (V(y i) ((h D).map (shifted v))):=
-  uAjJ D _ _ v (qn i i.property) (sol i i.property).2 ct.hc.le
+ have ex (i:↥U):high (r i) (V(y i) ((h D).map (AHX v)))/\
+    ¬high (r i+1) (V(y i) ((h D).map (AHX v))):=
+  IEg D _ _ v (qn i i.property) (sol i i.property).2 ct.hc.le
  constructor
- .refine Blend.corr (f:=(f D).map (shifted v)) (g:=g.map (shifted v)) (B:=A.map (shifted v)) NL z p q y (fun i=>r i) (k (some v)) (uvq D v) (uBPT D v)
+ .refine Blend.DSH (f:=(f D).map (AHX v)) (g:=g.map (AHX v)) (B:=A.map (AHX v)) NL z p q y (fun i=>r i) (k (some v)) (uvq D v) (M6Z D v)
     (natDegree_map_le.trans ct.hc.le) (natDegree_map_le.trans ct.fc)
-    (natDegree_map_le.trans sh.gd) (natDegree_map_le.trans sh.bd) room qq rep ?_ ?_
+    (natDegree_map_le.trans sh.gd) (natDegree_map_le.trans sh.bd) vK qq rep ?_ ?_
     (fun i=>(ex i).1) (fun i=>(ex i).2) wd ?_ ?_
   .intro i
-   have h₁:=congrArg (move v) (eq i).1
-   rw[map_mul,move_eval,move_eval,(u4s NL v _).1] at h₁
-   exact h₁.symm
+   have ACX:=congrArg (move v) (eq i).1
+   rw[map_mul,CRH,CRH,(u4s NL v _).1] at ACX
+   exact ACX.symm
   .intro i
-   have h₁:=congrArg (move v) (eq i).2
-   rw[map_mul,map_mul,map_pow,map_pow,move_eval,move_eval,move_eval,(u4s NL v _).2,
-    mul_assoc] at h₁
-   exact h₁
+   have ACX:=congrArg (move v) (eq i).2
+   rw[map_mul,map_mul,map_pow,map_pow,CRH,CRH,CRH,(u4s NL v _).2,
+    mul_assoc] at ACX
+   exact ACX
   .intro i hi
    by_cases pos:0<uvq D v
-   .have eq:=(inp.2.2.2 (mx pos).1).1.first (s i) ((st i).mpr ((hit i).mp hi))
+   .have eq:=(inp.2.2.2 (mx pos).1).1.first (s i) ((st i).mpr ((UZ i).mp hi))
     have t:=(s i).step 0
     rw[(s i).zero,eq,zero_add] at t
     have a:=(s i).leR (0+1)
@@ -369,18 +370,18 @@ theorem uBT7 (ct:ChartNative47 D) (S:ubh D) (kcap:∀i,D.k i<=3)
     omega
    omega
   .intro i
-   rw[ke,bill60,if_congr (hit i) rfl rfl]
+   rw[ke,EYF,if_congr (UZ i) rfl rfl]
  refine Blend.span inp s p q y (C z) qq rep ?_ _ _ ?_ ?_ _ ?_
  .intro i
   have a:=sy i
-  rw[uDBL] at a
+  rw[SgM] at a
   exact a
  .intro i
-  rw[ke,bill60,fee,sr,if_congr (st i) rfl rfl]
+  rw[ke,EYF,MO,sr,if_congr (st i) rfl rfl]
   rfl
  .intro i;exact Nat.le_add_left _ _
  rw[rs]
- exact add_le_add le_rfl (by exact_mod_cast cap)
+ exact add_le_add le_rfl (by exact_mod_cast Kw)
 end ugI
 end
 end ProximityPrize.SubmissionBinaryLower.ucD.uc3

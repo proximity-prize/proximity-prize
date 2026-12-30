@@ -13,17 +13,17 @@ local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 noncomputable section
-theorem uAkK (t:K[X]) (tn:t≠0) (V:Finset L) :
- (∑ x∈V,25*max (2*ord x (ext (planeMap t))-2) 0)<=(ukG t:ℤ):=by
+theorem Jqg (t:K[X]) (tn:t≠0) (V:Finset L):
+ (∑ x∈V,25*max (2*ord x (ext (KT t))-2) 0)<=(ukG t:ℤ):=by
  let p:=t.map jK
  have pn:p≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr tn
  let S:=p.roots.toFinset
- have one (x:L):25*max (2*ord x (ext (planeMap t))-2) 0=
+ have one (x:L):25*max (2*ord x (ext (KT t))-2) 0=
      50*((p.rootMultiplicity x:ℤ)-if x∈S then 1 else 0):=by
   rw[ucj]
   change 25*max (2*(p.rootMultiplicity x:ℤ)-2) 0=_
   simp only[S,Multiset.mem_toFinset,Polynomial.mem_roots pn,<-rootMultiplicity_pos pn]
-  split <;> omega
+  split<;>omega
  simp_rw[one]
  rw[<-Finset.mul_sum]
  have sub:(∑x∈V,((p.rootMultiplicity x:ℤ)-if x∈S then 1 else 0))<=
@@ -32,13 +32,13 @@ theorem uAkK (t:K[X]) (tn:t≠0) (V:Finset L) :
   .apply Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_union_left)
    intro x hx _
    simp only[S,Multiset.mem_toFinset,Polynomial.mem_roots pn,<-rootMultiplicity_pos pn]
-   split <;> omega
+   split<;>omega
   apply le_of_eq
   symm
   apply Finset.sum_subset (Finset.subset_union_right)
   intro x hx hn
   simp only[S,Multiset.mem_toFinset,Polynomial.mem_roots pn,<-rootMultiplicity_pos pn] at hn ⊢
-  split <;> omega
+  split<;>omega
  have s:(∑x∈S,p.rootMultiplicity x)=t.natDegree:=by
   simp only[<-count_roots,S,Multiset.toFinset_sum_count_eq,<-(IsAlgClosed.splits p).natDegree_eq_card_roots]
   exact natDegree_map _
@@ -51,31 +51,31 @@ theorem uAkK (t:K[X]) (tn:t≠0) (V:Finset L) :
 end
 end ProximityPrize.SubmissionBinaryLower.ubQ
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
-open Polynomial ucn ubl ubi ubY ubY.ubN
+open Polynomial ucn ubl ubi ubY ubY.Mt
 open ueP ucP udk uef uby
-open ucD ube ubw N47 ucD.uc3 ubr
+open ucD ube ubw N47 ucD.uc3 Wz
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 namespace ugW
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
-variable {D:ubN} {t:K[X]}
-theorem uBVz (ct:ChartNative47 D) (tp:uh7 D t) :
-    ukG t<=50*udI.Ledger.tCut50 D t:=by
+variable {D:Mt} {t:K[X]}
+theorem Rjm (ct:AYY D) (tp:uh7 D t):
+    ukG t<=50*udI.AOj.Cx3 D t:=by
  let r:=EuclideanDomain.gcd t (D.gj 0)
  have rt:r∣t:=EuclideanDomain.gcd_dvd_left _ _
  have rc:r∣D.gj 0:=EuclideanDomain.gcd_dvd_right _ _
- obtain ⟨m2,m1,a,b,ea,eb,_⟩:=tp.charges
+ obtain ⟨m2,m1,a,b,ea,eb,_⟩:=tp.Au5
  have sep:r.Separable:=by
-  apply (zcop _ _).mpr
+  apply (A19 _ _).mpr
   intro x
-  by_cases h:zmap x r=0
+  by_cases h:ALf x r=0
   .right
-   have van {p:K[X]} (rp:r∣p):zmap x p=0:=by obtain ⟨w,rfl⟩:=rp; rw[map_mul,h,zero_mul]
+   have van {p:K[X]} (rp:r∣p):ALf x p=0:=by obtain ⟨w,rfl⟩:=rp;rw[map_mul,h,zero_mul]
    have ht:=van rt
-   have n:zmap x (D.gj 0).derivative≠0:=by
-    refine uAHS ct x ?_ ?_ (van rc) ?_ ?_ (van (rt.trans m1))
+   have n:ALf x (D.gj 0).derivative≠0:=by
+    refine G3p ct x ?_ ?_ (van rc) ?_ ?_ (van (rt.trans m1))
      (van (rt.trans ((dvd_pow_self _ (by decide:3≠0)).trans m2)))
     .rw[ea,map_mul,map_pow,ht];simp
     .rw[eb,map_mul,map_pow,ht];simp
@@ -105,7 +105,7 @@ open scoped Classical
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
-theorem uAp3 {g t:K[X]} (sep:g.Separable) (gt:g∣t) (tn:t≠0):
+theorem GBq {g t:K[X]} (sep:g.Separable) (gt:g∣t) (tn:t≠0):
    50*g.natDegree+ukG t<=50*t.natDegree:=by
  have sub:(g.map jK).roots.toFinset⊆(t.map jK).roots.toFinset:=by
   intro x hx

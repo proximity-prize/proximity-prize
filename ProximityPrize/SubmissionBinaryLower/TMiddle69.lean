@@ -9,7 +9,7 @@ section
 open ube ucP
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-attribute [local irreducible] Ndom
+attribute [local irreducible] LY
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
@@ -17,134 +17,134 @@ local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
-variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
-variable {A:NativeAlphaData s p q R T}
-variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-structure Middle69 (i v k r e w g a:ℤ) : Prop where
-  shift : a+2*g-2*w<=k \/ r-2*w<=2*k
-  three : g=0 -> v=1 -> k=1-2*w \/ 2+r-2*w<=2*k
-  small : g=0 -> r=1 -> w=1 -> False
-  large : w<=r+i \/ 2*w+e<=r+2*g+2*i \/ 10*w+4*e<=8*r+8*g+10*i+4
-private theorem uCXR {i r w g e q t m f c j b:ℤ}
+variable {D:Mt} {s:Ra D} {p q r:K[X]} {R T:E}
+variable {A:Ym s p q R T}
+variable {B:AHk (C A.eta) (C A.gamma) A.nu LY A.Ow.next A.Q}
+structure AZh (i v k r e w g a:ℤ):Prop where
+  shift:a+2*g-2*w<=k \/r-2*w<=2*k
+  three:g=0 ->v=1 ->k=1-2*w \/2+r-2*w<=2*k
+  small:g=0 ->r=1 ->w=1 ->False
+  ZU:w<=r+i \/2*w+e<=r+2*g+2*i \/10*w+4*e<=8*r+8*g+10*i+4
+private theorem K5 {i r w g e q t m f c j b:ℤ}
     (h1:t=2*j+e) (h2:q=t+2*f) (h3:r=t+2*c) (h4:-i<=b)
     (h5:2*w-r<=max 0 (2*m-q)+2*i)
     (h6:f-i-(g-w)-(max 0 (q-(m+1)/2-b-i)+1)/2<=j+2*c)
-    (full:r<=q) (spill:r+2*i<2*w) :
-    2*w+e<=r+2*g+2*i \/ 10*w+4*e<=8*r+8*g+10*i+4:=by
+    (full:r<=q) (Hg6:r+2*i<2*w):
+    2*w+e<=r+2*g+2*i \/10*w+4*e<=8*r+8*g+10*i+4:=by
   have h:2*w-r<=2*m-q+2*i:=by omega
   clear h5
   by_cases hm:q<=(m+1)/2+b+i
   .left;omega
   right;omega
-private theorem uCXS {b:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
-    (p:TerminalPointRows kind n)
-    (st:ugh.Site kind.lowAllowance b kind.threeCredit n.determinantRoot
-       (2*n.terminalDenominator+n.finalSource) n.finalSource (n.secondNumerator-n.firstDirection))
-    (far:2*n.terminalDenominator+n.finalSource+kind.lowAllowance<n.secondNumerator-n.firstDirection ->
-       n.secondNumerator-n.firstDirection=2*n.secondNumerator+n.leading-(2*n.terminalDenominator+n.finalSource)) :
-    Middle69 kind.lowAllowance kind.threeCredit n.determinantRoot (2*n.terminalDenominator+n.finalSource)
-      n.finalSource (n.secondNumerator-n.firstDirection) n.secondNumerator n.leading:=by
-  let r:=2*n.terminalDenominator+n.finalSource
-  let w:=n.secondNumerator-n.firstDirection
-  have sr:r=n.firstCoefficient+2*n.crossPolynomial:=by
-    have h:=p.second_factor
-    have z:=p.D_eq
+private theorem K6 {b:ℤ} {kind:ZR} {n:lI}
+    (p:AIk kind n)
+    (st:ugh.YC kind.lowAllowance b kind.threeCredit n.tE
+       (2*n.Xq+n.RE) n.RE (n.Np-n.W4))
+    (X4:2*n.Xq+n.RE+kind.lowAllowance<n.Np-n.W4 ->
+       n.Np-n.W4=2*n.Np+n.leading-(2*n.Xq+n.RE)):
+    AZh kind.lowAllowance kind.threeCredit n.tE (2*n.Xq+n.RE)
+      n.RE (n.Np-n.W4) n.Np n.leading:=by
+  let r:=2*n.Xq+n.RE
+  let w:=n.Np-n.W4
+  have sr:r=n.AVK+2*n.ABa:=by
+    have h:=p.Zd
+    have z:=p.AmH
     unfold r
     omega
-  have pair:2*n.shiftedRoot=r+n.wronskianOrder-2*w:=by
-    have u:=p.w_eq
-    have v:=p.phi_eq
-    have q:=p.wronskian
+  have pair:2*n.BQf=r+n.AI5-2*w:=by
+    have u:=p.Cfw
+    have v:=p.BJv
+    have q:=p.tX
     unfold w;omega
-  have pm:n.polarOrder=n.leading+2*n.secondNumerator-2*w:=by
-    have a:=p.polar_eq
+  have pm:n.BMB=n.leading+2*n.Np-2*w:=by
+    have a:=p.CCq
     unfold w;omega
-  have nq:0<=n.wronskianOrder:=by
-    have u:=p.effective_pole_nonneg
-    have v:=p.effective_pole_cap
+  have nq:0<=n.AI5:=by
+    have u:=p.Bxn
+    have v:=p.CQ7
     omega
-  have shift:2*w-r<=max 0 (2*n.effectivePole-n.wronskianOrder)+2*kind.lowAllowance:=by
-    have h:=p.shift_cap
-    have l:=p.loss
-    have v:=p.phi_eq
+  have shift:2*w-r<=max 0 (2*n.AGU-n.AI5)+2*kind.lowAllowance:=by
+    have h:=p.CLx
+    have l:=p.XC
+    have v:=p.BJv
     unfold w
     omega
-  have cost:=p.middle_plane
-  unfold TerminalPointNumbers.middlePayment TerminalPointNumbers.halfPole at cost
+  have cost:=p.B84
+  unfold lI.AXk lI.ATJ at cost
   rw [p.umD] at cost
-  have fee : n.firstNumerator-kind.lowAllowance-(n.secondNumerator-w)-
-      (max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-kind.lowAllowance)+1)/2<=n.secondCoefficient+2*n.crossPolynomial:=by
-    have eq:n.secondNumerator-w=n.firstDirection:=by unfold w;omega
+  have MO:n.Ajb-kind.lowAllowance-(n.Np-w)-
+      (max 0 (n.AI5-(n.AGU+1)/2-n.middle-kind.lowAllowance)+1)/2<=n.Aiw+2*n.ABa:=by
+    have eq:n.Np-w=n.W4:=by unfold w;omega
     rwa [eq]
-  have apply_cost:=uCXR p.second_factor p.wronskian sr p.middle_lower shift fee
-  have tri:=p.root_triangle
-  change Middle69 _ _ _ r _ w _ _
+  have K3:=K5 p.Zd p.tX sr p.Avg shift MO
+  have tri:=p.Epa
+  change AZh _ _ _ r _ w _ _
   constructor
   .omega
   .intro g v
-   have kt:kind=.three:=by clear * - v;cases kind <;> simp_all [TerminalSiteKind.threeCredit]
-   have tp:=p.polar_triangle
-   have a:=p.three_leading kt
-   have cap:=p.three_effective_pole_cap kt
-   have m:=p.effective_pole_nonneg
+   have kt:kind=.three:=by clear * - v;cases kind <;> simp_all [ZR.threeCredit]
+   have tp:=p.Cwn
+   have a:=p.CWL kt
+   have Kw:=p.GRK kt
+   have m:=p.Bxn
    omega
   .intro g er ew
-   have en:n.finalSource=1:=by
-    have v:=p.second_source_simple
+   have en:n.RE=1:=by
+    have v:=p.A7M
     unfold r at er
     omega
    have ho:kind.isNode=0:=by
     by_contra hn
-    have ok:kind.isNode=1:=by clear * - hn;cases kind <;> simp_all [TerminalSiteKind.isNode]
-    have he:=p.originY1 ok
+    have ok:kind.isNode=1:=by clear * - hn;cases kind <;> simp_all [ZR.isNode]
+    have he:=p.BO2 ok
     rw[if_neg (by omega)] at he
     omega
    have iz:kind.lowAllowance=0:=by
-    clear * - ho;cases kind <;> simp_all [TerminalSiteKind.isNode,TerminalSiteKind.lowAllowance]
-   have qr:r<=n.wronskianOrder:=by
+    clear * - ho;cases kind <;> simp_all [ZR.isNode,ZR.lowAllowance]
+   have qr:r<=n.AI5:=by
     have u:=p.uiX
-    have a:=p.first_numerator_nonneg
-    have b:=p.second_factor
-    have q:=p.wronskian
+    have a:=p.BmB
+    have b:=p.Zd
+    have q:=p.tX
     omega
-   have c:=apply_cost qr (by omega)
+   have c:=K3 qr (by omega)
    omega
   .by_cases z:w<=r+kind.lowAllowance
    .exact Or.inl z
    right
-   have u:=far (by exact lt_of_not_ge z)
-   change w=2*n.secondNumerator+n.leading-r at u
+   have u:=X4 (by exact lt_of_not_ge z)
+   change w=2*n.Np+n.leading-r at u
    have ki:=st.k
    have ii:=st.ii
    have rn:=st.rn
    change 0<=r at rn
-   have h:=p.shift_triangle
-   exact apply_cost (by omega) (by omega)
-theorem uqy {strong:Bool} (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
+   have h:=p.DO5
+   exact K3 (by omega) (by omega)
+theorem uqy {AA0:Bool} (data:A.AFC B r) (input:AaX A r) (x:L)
     {j l:ℕ} {z u a d:ℤ}
-    (fr:EFrame strong j l (ucY D x) (uem D x) (udQ D x)
-      (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+ord x (ext (A.terminalY B)))
-      (ord x (ext (A.terminalY B))) (ord x (ext (planeMap (A.secondG B)))-ord x (ext R))
-      (ord x (ext (planeMap (A.secondG B)))) (ord x (ext (planeMap (D.gj 2)))) z u a d) :
-    Middle69 (ucY D x) (udQ D x) (ord x (ext A.terminalK))
-      (2*ord x (ext (A.terminalD B))+ord x (ext (A.terminalY B))) (ord x (ext (A.terminalY B)))
-      (ord x (ext (planeMap (A.secondG B)))-ord x (ext R))
-      (ord x (ext (planeMap (A.secondG B)))) (ord x (ext (planeMap (D.gj 2)))):=by
-  obtain ⟨kind,h⟩:=ujT D input.cap x
+    (fr:Bc3 AA0 j l (oM D x) (uem D x) (udQ D x)
+      (ord x (ext A.AY2)) (2*ord x (ext (A.AZE B))+ord x (ext (A.AHp B)))
+      (ord x (ext (A.AHp B))) (ord x (ext (KT (A.WT B)))-ord x (ext R))
+      (ord x (ext (KT (A.WT B)))) (ord x (ext (KT (D.gj 2)))) z u a d):
+    AZh (oM D x) (udQ D x) (ord x (ext A.AY2))
+      (2*ord x (ext (A.AZE B))+ord x (ext (A.AHp B))) (ord x (ext (A.AHp B)))
+      (ord x (ext (KT (A.WT B)))-ord x (ext R))
+      (ord x (ext (KT (A.WT B)))) (ord x (ext (KT (D.gj 2)))):=by
+  obtain ⟨kind,h⟩:=ujT D input.Kw x
   obtain ⟨m,p⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
-    input.Tn input.norm input.width input.cap input.primitive x h
+    input.Tn input.norm input.width input.Kw input.ADn x h
   obtain ⟨_,ai,av⟩:=h.site_values
   rw[ai,av] at fr ⊢
-  apply uCXS p fr.st
+  apply K6 p fr.st
   have kn:=fr.st.k
   have cs:=fr.cases
   dsimp only at cs
-  change 2*ord x (ext (A.terminalD B))+ord x (ext (A.terminalY B))+kind.lowAllowance <
-    ord x (ext (planeMap (A.secondG B)))-ord x (ext R) -> _
+  change 2*ord x (ext (A.AZE B))+ord x (ext (A.AHp B))+kind.lowAllowance<
+    ord x (ext (KT (A.WT B)))-ord x (ext R) ->_
   intro z0
-  change ord x (ext (planeMap (A.secondG B)))-ord x (ext R) =
-    2*ord x (ext (planeMap (A.secondG B)))+ord x (ext (planeMap (D.gj 2)))-
-     (2*ord x (ext (A.terminalD B))+ord x (ext (A.terminalY B)))
+  change ord x (ext (KT (A.WT B)))-ord x (ext R)=
+    2*ord x (ext (KT (A.WT B)))+ord x (ext (KT (D.gj 2)))-
+     (2*ord x (ext (A.AZE B))+ord x (ext (A.AHp B)))
   rcases cs with ⟨_,u,_⟩|⟨_,_,_,⟨_,_,_,u,_⟩|⟨u,_⟩|⟨u,_⟩⟩
   .omega
   .exact u.resolve_left (not_le.mpr z0)
@@ -161,55 +161,55 @@ open Polynomial ubQ
 open scoped BigOperators Classical
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 7000
-variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
+variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-local notation "∂" => rationalDerivative
-structure Split (Y₀ : E) : Prop where
- nz : Y₀ ≠ 0
- dy : ∂ Y₀ ≠ 0
- simple : ∀ l : ℕ, l < 4 -> ∃ V : E, ∂ V = 0 /\ ∂ Y₀ = V^(2^l)
- split : ∀ l : ℕ, l < 4 -> ∃ P V : E, P ≠ 0 /\ (∀ x, 0 <= ord x P) /\
-   spatialDegree P < 2*(2:ℤ)^l /\ Y₀/∂ Y₀ = P + (V^2)^(2^l)
-lemma nz {A:E} (d : ∂ A ≠ 0) : A ≠ 0 := by
+local notation "∂" => Ou
+structure Split (Ws:E):Prop where
+ nz:Ws ≠ 0
+ dy:∂ Ws ≠ 0
+ simple:∀ l:ℕ,l<4 ->∃ V:E,∂ V=0/\ ∂ Ws=V^(2^l)
+ split:∀ l:ℕ,l<4 ->∃ P V:E,P ≠ 0/\ (∀ x,0<=ord x P)/\
+   Mb P<2*(2:ℤ)^l/\ Ws/∂ Ws=P+(V^2)^(2^l)
+lemma nz {A:E} (d:∂ A ≠ 0):A ≠ 0:=by
  intro h
  apply d
- rw[h, umm]
-lemma uzS (A:E) : ∂ (A^2) = 0 := by
- rw[pow_two, ugO, mul_comm A, CharTwo.add_self_eq_zero]
-lemma add_zero (A:E) : A + A = 0 := CharTwo.add_self_eq_zero _
-lemma cancel_pow (a b:E) (d:ℕ) :
- (a+b)^(2^d) = a^(2^d)+b^(2^d) :=
+ rw[h,umm]
+lemma uzS (A:E):∂ (A^2)=0:=by
+ rw[pow_two,ugO,mul_comm A,CharTwo.add_self_eq_zero]
+lemma add_zero (A:E):A+A=0:=CharTwo.add_self_eq_zero _
+lemma DZU (a b:E) (d:ℕ):
+ (a+b)^(2^d)=a^(2^d)+b^(2^d):=
  add_pow_char_pow _ _ 2 d
-lemma ds_shift {A V:E} (dv:∂ V=0) : ∂ (A+V)=∂ A := by
- rw[ufR,dv, _root_.add_zero]
-lemma uDIR {l:ℕ} (small:l<4) {p n a b:ℤ} (power:p=(2:ℤ)^l)
- (low:n-n%2 <= p*a) (hi:a-a%2 <= b) : max (n-n%16) (n+2-(n+2)%16-4) <= p*b := by
+lemma Dz5 {A V:E} (dv:∂ V=0):∂ (A+V)=∂ A:=by
+ rw[ufR,dv,_root_.add_zero]
+lemma Sj2 {l:ℕ} (small:l<4) {p n a b:ℤ} (AEK:p=(2:ℤ)^l)
+ (low:n-n%2<=p*a) (hi:a-a%2<=b):max (n-n%16) (n+2-(n+2)%16-4)<=p*b:=by
  rw[max_le_iff]
  subst p
- interval_cases l <;> norm_num at * <;> omega
-lemma uAk3 {A:E} (an:A≠0) (da:∂ A≠0) (x:F) :
- ord x (A/∂ A)<=ord x A%2 := by
- rw[ord_div x an da]
+ interval_cases l<;>norm_num at* <;>omega
+lemma IEi {A:E} (an:A≠0) (da:∂ A≠0) (x:F):
+ ord x (A/∂ A)<=ord x A%2:=by
+ rw[AOi x an da]
  have:=ugV x an da
  omega
-lemma uAk0 {A:E} (an:A≠0) (da:∂ A≠0) :
- 1 <= spatialDegree (A/∂ A) := by
+lemma JqT {A:E} (an:A≠0) (da:∂ A≠0):
+ 1<=Mb (A/∂ A):=by
  rw[ufz an da]
  have:=ujh A da
  omega
-variable {Y₀ M U:FractionRing (Polynomial F)} {l:Nat}
-lemma shifted (s:Split Y₀) (A:E) (sm:l<4)
- (eq:A+Y₀/∂ Y₀=U^(2^l)) (du:∂ U≠0) :
- ∃ P W:E, P≠0 /\ (∀x,0<=ord x P) /\ spatialDegree P<2*(2:ℤ)^l /\
-  W≠0 /\ ∂ W=∂ U /\ A+P=W^(2^l) := by
+variable {Ws M U:FractionRing (Polynomial F)} {l:Nat}
+lemma AHX (s:Split Ws) (A:E) (sm:l<4)
+ (eq:A+Ws/∂ Ws=U^(2^l)) (du:∂ U≠0):
+ ∃ P W:E,P≠0/\ (∀x,0<=ord x P)/\ Mb P<2*(2:ℤ)^l/\
+  W≠0/\ ∂ W=∂ U/\ A+P=W^(2^l):=by
  obtain ⟨P,V,pn,reg,hd,de⟩:=s.split l sm
  have ds:∂ (U+V^2)=∂ U:=by rw[ufR,uzS,_root_.add_zero]
  refine ⟨P,U+V^2,pn,reg,hd,nz (by rw[ds];exact du),ds,?_⟩
- rw[cancel_pow,<-eq,de,<-add_assoc,add_assoc (A+P),add_zero,_root_.add_zero]
-lemma uBDf (s:Split Y₀) (mn:M≠0) (dm:∂ M≠0) (sm:l<4)
- (eq:M/∂ M+Y₀/∂ Y₀=U^(2^l)) (du:∂ U≠0) :
- spatialDegree ((∂ U)^(2^l)/(M/∂ M)^2) <= 0 := by
- obtain ⟨P,W,pn,_,hd,wn,dw,e⟩:=shifted s _ sm eq du
+ rw[DZU,<-eq,de,<-add_assoc,add_assoc (A+P),add_zero,_root_.add_zero]
+lemma M3L (s:Split Ws) (mn:M≠0) (dm:∂ M≠0) (sm:l<4)
+ (eq:M/∂ M+Ws/∂ Ws=U^(2^l)) (du:∂ U≠0):
+ Mb ((∂ U)^(2^l)/(M/∂ M)^2)<=0:=by
+ obtain ⟨P,W,pn,_,hd,wn,dw,e⟩:=AHX s _ sm eq du
  have an:=div_ne_zero mn dm
  have sn:M/∂ M+P≠0:=by rw[e];exact pow_ne_zero _ wn
  have deg:=ukm sn
@@ -217,223 +217,223 @@ lemma uBDf (s:Split Y₀) (mn:M≠0) (dm:∂ M≠0) (sm:l<4)
  have dw':∂ W≠0:=by rw[dw];exact du
  have b:=ujh W dw'
  rw[dw] at b
- have lo:=uAk0 mn dm
+ have lo:=JqT mn dm
  rw[ufz (pow_ne_zero _ du) (pow_ne_zero _ an),udA du,
    udA an,Nat.cast_pow,Nat.cast_ofNat]
  clear * - sm hd deg b lo
- interval_cases l <;> norm_num at * <;> omega
-lemma uAkz (s:Split Y₀) (mn:M≠0) (dm:∂ M≠0) (sm:l<4)
- (eq:M/∂ M+Y₀/∂ Y₀=U^(2^l)) (du:∂ U≠0) (x:F) :
- -2*(ord x M%2) <= ord x ((∂ U)^(2^l)/(M/∂ M)^2) := by
- obtain ⟨P,W,pn,reg,_,wn,dw,e⟩:=shifted s _ sm eq du
+ interval_cases l<;>norm_num at* <;>omega
+lemma JrC (s:Split Ws) (mn:M≠0) (dm:∂ M≠0) (sm:l<4)
+ (eq:M/∂ M+Ws/∂ Ws=U^(2^l)) (du:∂ U≠0) (x:F):
+ -2*(ord x M%2)<=ord x ((∂ U)^(2^l)/(M/∂ M)^2):=by
+ obtain ⟨P,W,pn,reg,_,wn,dw,e⟩:=AHX s _ sm eq du
  have an:=div_ne_zero mn dm
  have sn:M/∂ M+P≠0:=by rw[e];exact pow_ne_zero _ wn
  have tr:=ulG x an pn sn
- rw[e,ord_pow x wn,Nat.cast_pow,Nat.cast_ofNat] at tr
+ rw[e,Vj x wn,Nat.cast_pow,Nat.cast_ofNat] at tr
  have dw':∂ W≠0:=by rw[dw];exact du
  have b:=ugV x wn dw'
  rw[dw] at b
- have lo:=uAk3 mn dm x
+ have lo:=IEi mn dm x
  have r:=reg x
- rw[ord_div x (pow_ne_zero _ du) (pow_ne_zero _ an),ord_pow x du,
-   ord_pow x an,Nat.cast_pow,Nat.cast_ofNat]
+ rw[AOi x (pow_ne_zero _ du) (pow_ne_zero _ an),Vj x du,
+   Vj x an,Nat.cast_pow,Nat.cast_ofNat]
  clear * - sm tr b lo r
- interval_cases l <;> norm_num at * <;> omega
+ interval_cases l<;>norm_num at* <;>omega
 variable {f:FractionRing (Polynomial F)}
-lemma derivative_one : ∂ (1:E) = 0 := by
+lemma derivative_one:∂ (1:E)=0:=by
  rw[<-one_pow (2:ℕ),uzS]
-lemma near_order (df:∂ f≠0) (x:F) :
- ord x (f+1)-ord x (f+1)%2 <= ord x (∂ f) := by
- have dz:∂ (f+1)=∂ f:=ds_shift derivative_one
+lemma LHb (df:∂ f≠0) (x:F):
+ ord x (f+1)-ord x (f+1)%2<=ord x (∂ f):=by
+ have dz:∂ (f+1)=∂ f:=Dz5 derivative_one
  have dn:∂ (f+1)≠0:=by rw[dz];exact df
  have b:=ugV x (nz dn) dn
  rwa[dz] at b
-lemma near_unit (s:Split Y₀) (df:∂ f≠0) (x:F)
- (ey:0<=ord x Y₀) (uy:ord x (∂ Y₀)=0) (fu:ord x f=0)
- (nh:12<=ord x (f+1)) :
- ord x (∂ (Y₀*f))=0 := by
- have lo:=near_order df x
+lemma OjO (s:Split Ws) (df:∂ f≠0) (x:F)
+ (ey:0<=ord x Ws) (uy:ord x (∂ Ws)=0) (fu:ord x f=0)
+ (nh:12<=ord x (f+1)):
+ ord x (∂ (Ws*f))=0:=by
+ have lo:=LHb df x
  have h:=uiJ x (mul_ne_zero s.dy (nz df)) (mul_ne_zero s.nz df) (by
-   rw[ord_mul x s.dy (nz df),ord_mul x s.nz df]
+   rw[Tp x s.dy (nz df),Tp x s.nz df]
    omega)
- rw[ugO,h.2,ord_mul x s.dy (nz df),uy,fu,_root_.add_zero]
-lemma uAWf (s:Split Y₀) (df:∂ f≠0) (dm:∂ (Y₀*f)≠0) (x:F)
- (uy:ord x (∂ Y₀)=0) (fu:ord x f=0) (pos:0<ord x Y₀+ord x (∂ f/f)) :
- ord x (∂ (Y₀*f))=0 /\
- ord x (Y₀*f/∂ (Y₀*f)+Y₀/∂ Y₀)=ord x (∂ f/f)+2*ord x Y₀ := by
- rw[ord_div x df (nz df),fu,sub_zero] at pos ⊢
+ rw[ugO,h.2,Tp x s.dy (nz df),uy,fu,_root_.add_zero]
+lemma HCx (s:Split Ws) (df:∂ f≠0) (dm:∂ (Ws*f)≠0) (x:F)
+ (uy:ord x (∂ Ws)=0) (fu:ord x f=0) (pos:0<ord x Ws+ord x (∂ f/f)):
+ ord x (∂ (Ws*f))=0/\
+ ord x (Ws*f/∂ (Ws*f)+Ws/∂ Ws)=ord x (∂ f/f)+2*ord x Ws:=by
+ rw[AOi x df (nz df),fu,sub_zero] at pos ⊢
  have h:=uiJ x (mul_ne_zero s.dy (nz df)) (mul_ne_zero s.nz df) (by
-   rw[ord_mul x s.dy (nz df),ord_mul x s.nz df,uy,fu]
+   rw[Tp x s.dy (nz df),Tp x s.nz df,uy,fu]
    omega)
- have unit:ord x (∂ (Y₀*f))=0:=by
-  rw[ugO,h.2,ord_mul x s.dy (nz df),uy,fu,_root_.add_zero]
+ have unit:ord x (∂ (Ws*f))=0:=by
+  rw[ugO,h.2,Tp x s.dy (nz df),uy,fu,_root_.add_zero]
  refine ⟨unit,?_⟩
- have eq:Y₀*f/∂ (Y₀*f)+Y₀/∂ Y₀=Y₀^2*∂ f/(∂ (Y₀*f)*∂ Y₀):=by
+ have eq:Ws*f/∂ (Ws*f)+Ws/∂ Ws=Ws^2*∂ f/(∂ (Ws*f)*∂ Ws):=by
   rw[div_add_div _ _ dm s.dy]
   congr 1
   rw[ugO]
-  linear_combination (Y₀*f*∂ Y₀)*CharTwo.two_eq_zero (R:=E)
- rw[eq,ord_div x (mul_ne_zero (pow_ne_zero 2 s.nz) df) (mul_ne_zero dm s.dy),
-   ord_mul x (pow_ne_zero 2 s.nz) df,ord_pow x s.nz,ord_mul x dm s.dy,unit,uy]
+  linear_combination (Ws*f*∂ Ws)*CharTwo.two_eq_zero (R:=E)
+ rw[eq,AOi x (mul_ne_zero (pow_ne_zero 2 s.nz) df) (mul_ne_zero dm s.dy),
+   Tp x (pow_ne_zero 2 s.nz) df,Vj x s.nz,Tp x dm s.dy,unit,uy]
  norm_num
  omega
-lemma uCa8 (df:∂ f≠0) (x:F) (fu:ord x f=0) (on1:ord x (f+1)%2=1) :
+lemma Jtz (df:∂ f≠0) (x:F) (fu:ord x f=0) (K7:ord x (f+1)%2=1):
  ord x (∂ f/f)=ord x (f+1)-1:=by
- have dz:∂ (f+1)=∂ f:=ds_shift derivative_one
+ have dz:∂ (f+1)=∂ f:=Dz5 derivative_one
  have dn:∂ (f+1)≠0:=by rw[dz];exact df
- rw[ord_div x df (nz df),fu,sub_zero,<-dz]
- exact (uq2 x (nz dn) on1).2
-lemma near_D (df:∂ f≠0) (x:F) (fu:ord x f=0) :
+ rw[AOi x df (nz df),fu,sub_zero,<-dz]
+ exact (uq2 x (nz dn) K7).2
+lemma DE8 (df:∂ f≠0) (x:F) (fu:ord x f=0):
  ord x (f+1)-ord x (f+1)%2<=ord x (∂ f/f):=by
- rw[ord_div x df (nz df),fu,sub_zero]
- exact near_order df x
-lemma uDF4 {g e D c b p:ℤ} (sm:l<4) (hp:p=(2:ℤ)^l) (gd:32∣g)
- (ord:p*c=D+2*e) (der:c-c%2<=b) :
- D-8<=p*b-2*e /\ (g-2*e<=p*b-2*e \/ 2*D-g+2*e<=p*b-2*e) := by
+ rw[AOi x df (nz df),fu,sub_zero]
+ exact LHb df x
+lemma SiM {g e D c b p:ℤ} (sm:l<4) (hp:p=(2:ℤ)^l) (gd:32∣g)
+ (ord:p*c=D+2*e) (der:c-c%2<=b):
+ D-8<=p*b-2*e/\ (g-2*e<=p*b-2*e \/2*D-g+2*e<=p*b-2*e):=by
  subst p
- interval_cases l <;> norm_num at * <;> omega
-def uAoj (e D y:ℤ) : Prop :=
- ∀g:ℤ, 32∣g -> D-8<=y /\ (g-2*e<=y \/ 2*D-g+2*e<=y)
-lemma ratio_near (s:Split Y₀) (df:∂ f≠0) (dm:∂ (Y₀*f)≠0) (sm:l<4)
- (eq:Y₀*f/∂ (Y₀*f)+Y₀/∂ Y₀=U^(2^l)) (du:∂ U≠0) (x:F)
- (ey:0<=ord x Y₀) (uy:ord x (∂ Y₀)=0) (fu:ord x f=0)
- (nh:0<ord x (f+1)) :
- uAoj (ord x Y₀) (ord x (∂ f/f)) (ord x ((∂ U)^(2^l)/(Y₀*f/∂ (Y₀*f))^2)) := by
+ interval_cases l<;>norm_num at* <;>omega
+def Ms6 (e D y:ℤ):Prop:=
+ ∀g:ℤ,32∣g ->D-8<=y/\ (g-2*e<=y \/2*D-g+2*e<=y)
+lemma LHi (s:Split Ws) (df:∂ f≠0) (dm:∂ (Ws*f)≠0) (sm:l<4)
+ (eq:Ws*f/∂ (Ws*f)+Ws/∂ Ws=U^(2^l)) (du:∂ U≠0) (x:F)
+ (ey:0<=ord x Ws) (uy:ord x (∂ Ws)=0) (fu:ord x f=0)
+ (nh:0<ord x (f+1)):
+ Ms6 (ord x Ws) (ord x (∂ f/f)) (ord x ((∂ U)^(2^l)/(Ws*f/∂ (Ws*f))^2)):=by
  have mn:=mul_ne_zero s.nz (nz df)
  intro g gd
- by_cases pos:0<ord x Y₀+ord x (∂ f/f)
- .obtain ⟨unit,ord⟩:=uAWf s df dm x uy fu pos
-  rw[eq,ord_pow x (nz du),Nat.cast_pow,Nat.cast_ofNat] at ord
-  rw[ord_div x (pow_ne_zero _ du) (pow_ne_zero _ (div_ne_zero mn dm)),
-     ord_pow x du,ord_pow x (div_ne_zero mn dm),ord_div x mn dm,unit,
-     ord_mul x s.nz (nz df),fu,_root_.add_zero,sub_zero,Nat.cast_pow,Nat.cast_ofNat]
-  exact uDF4 sm rfl gd ord (ugV x (nz du) du)
- have lo:=near_D df x fu
- have bound:=uAkz s mn dm sm eq du x
- rw[ord_mul x s.nz (nz df),fu,_root_.add_zero] at bound
+ by_cases pos:0<ord x Ws+ord x (∂ f/f)
+ .obtain ⟨unit,ord⟩:=HCx s df dm x uy fu pos
+  rw[eq,Vj x (nz du),Nat.cast_pow,Nat.cast_ofNat] at ord
+  rw[AOi x (pow_ne_zero _ du) (pow_ne_zero _ (div_ne_zero mn dm)),
+     Vj x du,Vj x (div_ne_zero mn dm),AOi x mn dm,unit,
+     Tp x s.nz (nz df),fu,_root_.add_zero,sub_zero,Nat.cast_pow,Nat.cast_ofNat]
+  exact SiM sm rfl gd ord (ugV x (nz du) du)
+ have lo:=DE8 df x fu
+ have bound:=JrC s mn dm sm eq du x
+ rw[Tp x s.nz (nz df),fu,_root_.add_zero] at bound
  omega
-lemma uA8Q (s:Split Y₀) (df:∂ f≠0) (dm:∂ (Y₀*f)≠0)
- (R:E) (eq:Y₀*f/∂ (Y₀*f)+Y₀/∂ Y₀=R^(16:ℕ)) (x:F)
- (ey:0<=ord x Y₀) (uy:ord x (∂ Y₀)=0) (fu:ord x f=0)
- (nh:0<ord x (f+1)) :
- (ord x (∂ f/f)+2*ord x Y₀)%16=0 := by
- by_cases pos:0<ord x Y₀+ord x (∂ f/f)
- .have h:=(uAWf s df dm x uy fu pos).2
+lemma MrF (s:Split Ws) (df:∂ f≠0) (dm:∂ (Ws*f)≠0)
+ (R:E) (eq:Ws*f/∂ (Ws*f)+Ws/∂ Ws=R^(16:ℕ)) (x:F)
+ (ey:0<=ord x Ws) (uy:ord x (∂ Ws)=0) (fu:ord x f=0)
+ (nh:0<ord x (f+1)):
+ (ord x (∂ f/f)+2*ord x Ws)%16=0:=by
+ by_cases pos:0<ord x Ws+ord x (∂ f/f)
+ .have h:=(HCx s df dm x uy fu pos).2
   have rn:R≠0:=by
    intro rz
    have z:ord x (0:E)=0:=by simp[ord]
-   rw[eq,rz,zero_pow (by decide : (16:ℕ)≠0), z] at h
+   rw[eq,rz,zero_pow (by decide:(16:ℕ)≠0),z] at h
    omega
-  rw[eq,ord_pow x rn] at h
+  rw[eq,Vj x rn] at h
   norm_num at h
   omega
- have lo:=near_D df x fu
+ have lo:=DE8 df x fu
  omega
-lemma uDLl (s:Split Y₀) (df:∂ f≠0) (sm:l<4)
- (eq:∂ (Y₀*f)=U^(2^l)) (du:∂ U≠0) (x:F)
- (ey:0<=ord x Y₀) (nh:12<=ord x (f+1)) :
- max (ord x Y₀+ord x (f+1)-(ord x Y₀+ord x (f+1))%16) (ord x Y₀+ord x (f+1)+2-(ord x Y₀+ord x (f+1)+2)%16-4) <= (2:ℤ)^l*ord x (∂ U) := by
+lemma SlO (s:Split Ws) (df:∂ f≠0) (sm:l<4)
+ (eq:∂ (Ws*f)=U^(2^l)) (du:∂ U≠0) (x:F)
+ (ey:0<=ord x Ws) (nh:12<=ord x (f+1)):
+ max (ord x Ws+ord x (f+1)-(ord x Ws+ord x (f+1))%16) (ord x Ws+ord x (f+1)+2-(ord x Ws+ord x (f+1)+2)%16-4)<=(2:ℤ)^l*ord x (∂ U):=by
  obtain ⟨V,dv,hv⟩:=s.simple l sm
- have de:∂ (Y₀*(f+1))=(U+V)^(2^l):=by
-  rw[cancel_pow,<-hv,<-eq,mul_add,mul_one,ufR]
- have dz:∂ (U+V)=∂ U:=ds_shift dv
+ have de:∂ (Ws*(f+1))=(U+V)^(2^l):=by
+  rw[DZU,<-hv,<-eq,mul_add,mul_one,ufR]
+ have dz:∂ (U+V)=∂ U:=Dz5 dv
  have dn:∂ (U+V)≠0:=by rw[dz];exact du
  have fn:∂ (f+1)≠0:=by rw[ufR,derivative_one,_root_.add_zero];exact df
  have nn:=nz dn
- have d0:∂ (Y₀*(f+1))≠0:=by rw[de];exact pow_ne_zero _ nn
+ have d0:∂ (Ws*(f+1))≠0:=by rw[de];exact pow_ne_zero _ nn
  have h:=ugV x (mul_ne_zero s.nz (nz fn)) d0
- rw[de,ord_pow x nn,Nat.cast_pow,Nat.cast_ofNat,ord_mul x s.nz (nz fn)] at h
+ rw[de,Vj x nn,Nat.cast_pow,Nat.cast_ofNat,Tp x s.nz (nz fn)] at h
  have q:=ugV x nn dn
  rw[dz] at q
- exact uDIR sm rfl (by omega:ord x Y₀+ord x (f+1)-(ord x Y₀+ord x (f+1))%2 <= (2:ℤ)^l*ord x (U+V)) q
-lemma uDPn (s:Split Y₀) (A R:E) (eq:A+Y₀/∂ Y₀=R^(16:ℕ))
- (an:A≠0) (x:F) (neg:ord x A<0) : 16 ∣ ord x A := by
+ exact Sj2 sm rfl (by omega:ord x Ws+ord x (f+1)-(ord x Ws+ord x (f+1))%2<=(2:ℤ)^l*ord x (U+V)) q
+lemma M8s (s:Split Ws) (A R:E) (eq:A+Ws/∂ Ws=R^(16:ℕ))
+ (an:A≠0) (x:F) (neg:ord x A<0):16∣ord x A:=by
  obtain ⟨P,V,pn,reg,_,de⟩:=s.split 3 (by decide)
  have h:A+P=(R+V)^(2^4):=by
-  rw[cancel_pow,show 2^4=(16:ℕ) by decide,<-eq,de,<-add_assoc,
+  rw[DZU,show 2^4=(16:ℕ) by decide,<-eq,de,<-add_assoc,
    add_assoc (A+P),<-pow_mul,show 2*2^3=(16:ℕ) by decide,add_zero,_root_.add_zero]
  have z:=uiJ x an pn (neg.trans_le (reg x))
  have n:R+V≠0:=by
-  intro hn; apply z.1
-  rw[h,hn,zero_pow (by decide : 2^4≠(0:ℕ))]
- rw[<-z.2,h,ord_pow x n]
+  intro hn;apply z.1
+  rw[h,hn,zero_pow (by decide:2^4≠(0:ℕ))]
+ rw[<-z.2,h,Vj x n]
  norm_num
-def tariff (m:ℤ):ℤ := if 8<=m%16 then -8 else if 4<=m%16 then -4 else 0
-lemma floor_log {a b t p:ℤ} (pos:0<l) (sm:l<4) (hp:p=(2:ℤ)^l) (h:t%4<=1)
- (lo:a-a%2<=b) (bd:t-p*a<=t%2) (dv:t-p*a<0 -> 16 ∣ t-p*a) :
- tariff t<=p*(b-a) := by
- have alt:t-p*a=0 \/ t-p*a=1 \/ 16 ∣ t-p*a:=by
+def Ci2 (m:ℤ):ℤ:=if 8<=m%16 then -8 else if 4<=m%16 then -4 else 0
+lemma Oio {a b t p:ℤ} (pos:0<l) (sm:l<4) (hp:p=(2:ℤ)^l) (h:t%4<=1)
+ (lo:a-a%2<=b) (bd:t-p*a<=t%2) (dv:t-p*a<0 ->16∣t-p*a):
+ Ci2 t<=p*(b-a):=by
+ have alt:t-p*a=0 \/t-p*a=1 \/16∣t-p*a:=by
   by_cases n:t-p*a<0
   .exact .inr (.inr (dv n))
   omega
  clear dv
- unfold tariff
+ unfold Ci2
  subst p
- interval_cases l <;> norm_num at * <;> split_ifs <;> omega
-lemma uA8P (s:Split Y₀) (mn:M≠0) (dm:∂ M≠0)
- (R:E) (eq:M/∂ M+Y₀/∂ Y₀=R^(16:ℕ)) (sm:l<4) (de:∂ M=U^(2^l)) (du:∂ U≠0)
- (x:F) (tw:ord x M%4<=1) :
- tariff (ord x M) <= ord x ((∂ U/U)^(2^l)) := by
+ interval_cases l<;>norm_num at* <;>split_ifs<;>omega
+lemma MrE (s:Split Ws) (mn:M≠0) (dm:∂ M≠0)
+ (R:E) (eq:M/∂ M+Ws/∂ Ws=R^(16:ℕ)) (sm:l<4) (de:∂ M=U^(2^l)) (du:∂ U≠0)
+ (x:F) (tw:ord x M%4<=1):
+ Ci2 (ord x M)<=ord x ((∂ U/U)^(2^l)):=by
  have un:=nz du
- have b:=uAk3 mn dm x
- have d:=uDPn s _ R eq (div_ne_zero mn dm) x
- rw[ord_div x mn dm,de,ord_pow x un,Nat.cast_pow,Nat.cast_ofNat] at b d
- rw[ord_pow x (div_ne_zero du un),ord_div x du un,Nat.cast_pow,Nat.cast_ofNat]
+ have b:=IEi mn dm x
+ have d:=M8s s _ R eq (div_ne_zero mn dm) x
+ rw[AOi x mn dm,de,Vj x un,Nat.cast_pow,Nat.cast_ofNat] at b d
+ rw[Vj x (div_ne_zero du un),AOi x du un,Nat.cast_pow,Nat.cast_ofNat]
  have pos:0<l:=by
   by_contra! h
   have zl:l=0:=by omega
   rw[zl,pow_zero,pow_one] at de
   apply du
   rw[<-de]
-  exact uzS (rationalOdd M)
- exact floor_log pos sm rfl tw (ugV x un du) b d
-lemma log_near (s:Split Y₀) (df:∂ f≠0) (dm:∂ (Y₀*f)≠0) (sm:l<4)
- (de:∂ (Y₀*f)=U^(2^l)) (du:∂ U≠0) (x:F)
- (ey:0<=ord x Y₀) (eu:ord x Y₀<=1) (uy:ord x (∂ Y₀)=0)
+  exact uzS (ABB M)
+ exact Oio pos sm rfl tw (ugV x un du) b d
+lemma LKH (s:Split Ws) (df:∂ f≠0) (dm:∂ (Ws*f)≠0) (sm:l<4)
+ (de:∂ (Ws*f)=U^(2^l)) (du:∂ U≠0) (x:F)
+ (ey:0<=ord x Ws) (eu:ord x Ws<=1) (uy:ord x (∂ Ws)=0)
  (fu:ord x f=0) (nh:0<ord x (f+1))
- (lo:tariff (ord x (Y₀*f))<=ord x ((∂ U/U)^(2^l))) :
- max (ord x Y₀+ord x (f+1)-(ord x Y₀+ord x (f+1))%16) (ord x Y₀+ord x (f+1)+2-(ord x Y₀+ord x (f+1)+2)%16-4)<=ord x ((∂ U/U)^(2^l)) := by
- by_cases h:ord x Y₀+ord x (f+1)<14
- .rw[ord_mul x s.nz (nz df),fu,_root_.add_zero] at lo
-  unfold tariff at lo
+ (lo:Ci2 (ord x (Ws*f))<=ord x ((∂ U/U)^(2^l))):
+ max (ord x Ws+ord x (f+1)-(ord x Ws+ord x (f+1))%16) (ord x Ws+ord x (f+1)+2-(ord x Ws+ord x (f+1)+2)%16-4)<=ord x ((∂ U/U)^(2^l)):=by
+ by_cases h:ord x Ws+ord x (f+1)<14
+ .rw[Tp x s.nz (nz df),fu,_root_.add_zero] at lo
+  unfold Ci2 at lo
   rw[max_le_iff]
-  split_ifs at lo <;> omega
- have q:=uDLl s df sm de du x ey (by omega)
- have z:=near_unit s df x ey uy fu (by omega)
- rw[de,ord_pow x (nz du),Nat.cast_pow,Nat.cast_ofNat] at z
- rw[ord_pow x (div_ne_zero du (nz du)),ord_div x du (nz du),Nat.cast_pow,Nat.cast_ofNat,mul_sub,z,sub_zero]
+  split_ifs at lo<;>omega
+ have q:=SlO s df sm de du x ey (by omega)
+ have z:=OjO s df x ey uy fu (by omega)
+ rw[de,Vj x (nz du),Nat.cast_pow,Nat.cast_ofNat] at z
+ rw[Vj x (div_ne_zero du (nz du)),AOi x du (nz du),Nat.cast_pow,Nat.cast_ofNat,mul_sub,z,sub_zero]
  exact q
-def Near (Y₀ f:E) (x:F) : Prop :=
-  0<=ord x Y₀ /\ ord x Y₀<=1 /\ ord x (∂ Y₀)=0 /\ ord x f=0 /\ 0<ord x (f+1)
-def First (Y₀ f T:E) : Prop :=
-  (∀x:F,-2*(ord x (Y₀*f)%2)<=ord x T) /\
-  ∀x:F, Near Y₀ f x -> uAoj (ord x Y₀) (ord x (∂ f/f)) (ord x T)
-def Second (Y₀ f T:E) : Prop :=
-  (∀x:F,tariff (ord x (Y₀*f))<=ord x T) /\
-  ∀x:F, Near Y₀ f x -> (ord x (∂ f/f)+2*ord x Y₀)%16=0 /\
-   max (ord x (f+1)+ord x Y₀-(ord x (f+1)+ord x Y₀)%16) (ord x (f+1)+ord x Y₀+2-(ord x (f+1)+ord x Y₀+2)%16-4)<=ord x T
-theorem three (s:Split Y₀) (df:∂ f≠0) (tw:∀x:F,ord x (Y₀*f)%4<=1) :
- (∃R:E,∂ (Y₀*f)=R^(2^4)) \/
- ∃ T:E, spatialDegree T<=0 /\ (First Y₀ f T \/ Second Y₀ f T) := by
+def BHH (Ws f:E) (x:F):Prop:=
+  0<=ord x Ws/\ ord x Ws<=1/\ ord x (∂ Ws)=0/\ ord x f=0/\ 0<ord x (f+1)
+def Lbj (Ws f T:E):Prop:=
+  (∀x:F,-2*(ord x (Ws*f)%2)<=ord x T)/\
+  ∀x:F,BHH Ws f x ->Ms6 (ord x Ws) (ord x (∂ f/f)) (ord x T)
+def Second (Ws f T:E):Prop:=
+  (∀x:F,Ci2 (ord x (Ws*f))<=ord x T)/\
+  ∀x:F,BHH Ws f x ->(ord x (∂ f/f)+2*ord x Ws)%16=0/\
+   max (ord x (f+1)+ord x Ws-(ord x (f+1)+ord x Ws)%16) (ord x (f+1)+ord x Ws+2-(ord x (f+1)+ord x Ws+2)%16-4)<=ord x T
+theorem three (s:Split Ws) (df:∂ f≠0) (tw:∀x:F,ord x (Ws*f)%4<=1):
+ (∃R:E,∂ (Ws*f)=R^(2^4)) \/
+ ∃ T:E,Mb T<=0/\ (Lbj Ws f T \/Second Ws f T):=by
  have mn:=mul_ne_zero s.nz (nz df)
- rcases u84 (∂ (Y₀*f)) 4 with ⟨R,dr⟩|⟨l,sm,W,dw,de⟩
+ rcases u84 (∂ (Ws*f)) 4 with ⟨R,dr⟩|⟨l,sm,W,dw,de⟩
  .exact Or.inl ⟨R,dr⟩
- have dm:∂ (Y₀*f)≠0:=by rw[de];exact pow_ne_zero _ (nz dw)
+ have dm:∂ (Ws*f)≠0:=by rw[de];exact pow_ne_zero _ (nz dw)
  right
- rcases u84 (Y₀*f/∂ (Y₀*f)+Y₀/∂ Y₀) 4 with ⟨R,dr⟩|⟨h,hs,U,du,eq⟩
+ rcases u84 (Ws*f/∂ (Ws*f)+Ws/∂ Ws) 4 with ⟨R,dr⟩|⟨h,hs,U,du,eq⟩
  .have bound:=utG (nz dw) dw
   have wn:=div_ne_zero dw (nz dw)
-  have pay:=fun x=>uA8P s mn dm R dr sm de dw x (tw x)
-  refine ⟨_,?_,Or.inr ⟨pay,?_⟩⟩
+  have KX:=fun x=>MrE s mn dm R dr sm de dw x (tw x)
+  refine ⟨_,?_,Or.inr ⟨KX,?_⟩⟩
   .rw[udA wn]
    exact mul_nonpos_of_nonneg_of_nonpos (by positivity) (by omega)
   rintro x ⟨ey,eu,uy,fu,nh⟩
-  refine ⟨uA8Q s df dm R dr x ey uy fu nh,?_⟩
+  refine ⟨MrF s df dm R dr x ey uy fu nh,?_⟩
   rw[add_comm (ord x (f+1))]
-  exact log_near s df dm sm de dw x ey eu uy fu nh (pay x)
- refine ⟨_,uBDf s mn dm hs eq du,Or.inl ⟨uAkz s mn dm hs eq du,?_⟩⟩
+  exact LKH s df dm sm de dw x ey eu uy fu nh (KX x)
+ refine ⟨_,M3L s mn dm hs eq du,Or.inl ⟨JrC s mn dm hs eq du,?_⟩⟩
  rintro x ⟨ey,_,uy,fu,nh⟩
- exact ratio_near s df dm hs eq du x ey uy fu nh
+ exact LHi s df dm hs eq du x ey uy fu nh
 end ProximityPrize.SubmissionBinaryLower.T60.Z5
 end EarlierProof
 namespace ProximityPrize.SubmissionBinaryLower.T60
@@ -443,7 +443,7 @@ section
 open ube ufC
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-attribute [local irreducible] Ndom
+attribute [local irreducible] LY
 set_option maxHeartbeats 720000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
@@ -451,78 +451,78 @@ local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
-variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
-variable {A:NativeAlphaData s p q R T}
-variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
+variable {D:Mt} {s:Ra D} {p q r:K[X]} {R T:E}
+variable {A:Ym s p q R T}
+variable {B:AHk (C A.eta) (C A.gamma) A.nu LY A.Ow.next A.Q}
 local notation "jK" => algebraMap K L
-private lemma uAju {a:K[X]} (ha:a≠0) : planeMap a≠0 :=
- (_root_.map_ne_zero_iff planeMap (IsFractionRing.injective K[X] E)).mpr ha
-theorem extN5 {a:K[X]} (ha:a≠0) : ext (planeMap a)≠0 :=
- (_root_.map_ne_zero_iff ext (ext).injective).mpr (uAju ha)
-theorem z5dy67 : rationalDerivative (ext (A.terminalY B))=(ext (planeMap B.den))^4:=by
+private lemma K2 {a:K[X]} (ha:a≠0):KT a≠0:=
+ (_root_.map_ne_zero_iff KT (IsFractionRing.injective K[X] E)).mpr ha
+theorem At2 {a:K[X]} (ha:a≠0):ext (KT a)≠0:=
+ (_root_.map_ne_zero_iff ext (ext).injective).mpr (K2 ha)
+theorem EYt:Ou (ext (A.AHp B))=(ext (KT B.den))^4:=by
  have der₂ (p:K[X]):(p^2).derivative=0:=by
   rw[pow_two,derivative_mul,mul_comm (derivative p) p]
   exact CharTwo.add_self_eq_zero _
  have der₄ (p:K[X]):(p^4).derivative=0:=by rw[show (4:ℕ)=2*2 by decide,pow_mul,der₂]
- have dy₀:(alphaY (C A.eta) B.num B.den).derivative=B.den^4:=by
-  simp only[alphaY,derivative_add,derivative_mul,der₄,derivative_X,der₂,mul_zero,zero_mul,add_zero,zero_add,mul_one]
- change rationalDerivative (ext (algebraMap K[X] E (alphaY (C A.eta) B.num B.den)))=_
- rw[uh8,ufU,dy₀,map_pow,map_pow]
-private lemma ratio5 {F:Type*} [Field F] [CharP F 2] {u v a b c:F}
- (an:a≠0) (bn:b≠0) (h:u*b^128=a^4*v+c^128) :
- v / b^128=(u+(c/b)^128)/a^4:=by
+ have Gbp:(ACN (C A.eta) B.num B.den).derivative=B.den^4:=by
+  simp only[ACN,derivative_add,derivative_mul,der₄,derivative_X,der₂,mul_zero,zero_mul,add_zero,zero_add,mul_one]
+ change Ou (ext (algebraMap K[X] E (ACN (C A.eta) B.num B.den)))=_
+ rw[uh8,ufU,Gbp,map_pow,map_pow]
+private lemma K4 {F:Type*} [Field F] [CharP F 2] {u v a b c:F}
+ (an:a≠0) (bn:b≠0) (h:u*b^128=a^4*v+c^128):
+ v/b^128=(u+(c/b)^128)/a^4:=by
  have nb:=pow_ne_zero 128 bn
  rw[div_pow,div_eq_div_iff nb (pow_ne_zero 4 an),add_mul,div_mul_cancel₀ _ nb,h,
     add_assoc,CharTwo.add_self_eq_zero,add_zero,mul_comm]
-theorem uAX9 (J e:K[X]) (en:e≠0) (gPow:A.secondG B=J^(2^5)) (dPow:B.den=e^(2^5)) :
- Z5.Split (ext (A.terminalY B)) := by
- let j₀:=ext (planeMap J)
- let e₀:=ext (planeMap e)
- let a₀:=ext (planeMap (C A.gamma))
- let y₀:=ext (A.terminalY B)
- have an:=extN5 (C_ne_zero.mpr A.gamma_ne)
- have ee:=extN5 en
- have dy:rationalDerivative y₀=e₀^128:=by
-  dsimp only[y₀,e₀]
-  rw[z5dy67,dPow,map_pow,map_pow,<-pow_mul]
+theorem GBh (J e:K[X]) (en:e≠0) (lB:A.WT B=J^(2^5)) (Zm:B.den=e^(2^5)):
+ Z5.Split (ext (A.AHp B)):=by
+ let BPm:=ext (KT J)
+ let AeD:=ext (KT e)
+ let XY:=ext (KT (C A.gamma))
+ let y₀:=ext (A.AHp B)
+ have an:=At2 (C_ne_zero.mpr A.AoP)
+ have ee:=At2 en
+ have dy:Ou y₀=AeD^128:=by
+  dsimp only[y₀,AeD]
+  rw[EYt,Zm,map_pow,map_pow,<-pow_mul]
   rfl
  refine ⟨(_root_.map_ne_zero_iff ext (ext).injective).mpr (A.ulL B),?_,?_,?_⟩
  .rw[dy]
   exact pow_ne_zero _ ee
  .intro l sm
-  refine ⟨(e₀^(2^(6-l)))^2,Z5.uzS _,?_⟩
-  rw[dy,<-pow_mul,<-pow_mul,show (2:ℕ)^(6-l)*(2*2^l)=128 by interval_cases l <;> decide]
+  refine ⟨(AeD^(2^(6-l)))^2,Z5.uzS _,?_⟩
+  rw[dy,<-pow_mul,<-pow_mul,show (2:ℕ)^(6-l)*(2*2^l)=128 by interval_cases l<;>decide]
  intro l sm
- have loc:Ndom*B.den^4=(C A.gamma)^4*alphaY (C A.eta) B.num B.den+(A.secondG B)^4:=B.locator
- rw[gPow,dPow,<-pow_mul e,<-pow_mul J,show (2:ℕ)^5*4=128 from rfl] at loc
- have h:=congrArg (fun p:K[X]=>ext (planeMap p)) loc
+ have loc:LY*B.den^4=(C A.gamma)^4*ACN (C A.eta) B.num B.den+(A.WT B)^4:=B.A1h
+ rw[lB,Zm,<-pow_mul e,<-pow_mul J,show (2:ℕ)^5*4=128 from rfl] at loc
+ have h:=congrArg (fun p:K[X]=>ext (KT p)) loc
  simp only[map_mul,map_pow,map_add] at h
- have eq:y₀/rationalDerivative y₀=(ext (planeMap Ndom)+(j₀/e₀)^128)/a₀^4:=by
+ have eq:y₀/Ou y₀=(ext (KT LY)+(BPm/AeD)^128)/XY^4:=by
   rw[dy]
-  apply ratio5 (a:=a₀) (b:=e₀) (c:=j₀) an ee
-  dsimp only[y₀,NativeAlphaData.terminalY,j₀,a₀,e₀]
-  rw[dPow]
+  apply K4 (a:=XY) (b:=AeD) (c:=BPm) an ee
+  dsimp only[y₀,Ym.AHp,BPm,XY,AeD]
+  rw[Zm]
   exact h
  obtain ⟨low,high,pos,deg,_,rep⟩:=usP (l+1) (by omega)
  have ln:low≠0:=by intro hz;rw[hz,natDegree_zero] at pos;omega
  obtain ⟨t,ht⟩:=IsAlgClosed.exists_pow_nat_eq ((jK A.gamma)^4) (n:=2^(l+1)) (by positivity)
  let c:=algebraMap L[X] EL (C t)
- have hc:c^(2^(l+1))=a₀^4:=by
+ have hc:c^(2^(l+1))=XY^4:=by
   change (algebraMap L[X] EL (C t))^_=(ext (algebraMap K[X] E (C A.gamma)))^4
-  rw[extend_algebraMap,Polynomial.map_C,<-map_pow,<-map_pow,ht,map_pow,map_pow]
- let V:=(ext (planeMap high)+(j₀/e₀)^(2^(6-l)))/c
- refine ⟨ext (planeMap low)/a₀^4,V,div_ne_zero (extN5 ln) (pow_ne_zero 4 an),?_,?_,?_⟩
+  rw[BJl,Polynomial.map_C,<-map_pow,<-map_pow,ht,map_pow,map_pow]
+ let V:=(ext (KT high)+(BPm/AeD)^(2^(6-l)))/c
+ refine ⟨ext (KT low)/XY^4,V,div_ne_zero (At2 ln) (pow_ne_zero 4 an),?_,?_,?_⟩
  .intro x
-  rw[ord_div x (extN5 ln) (pow_ne_zero 4 an),ord_pow x an,uiZ,ucj]
+  rw[AOi x (At2 ln) (pow_ne_zero 4 an),Vj x an,uiZ,ucj]
   simp
- .rw[ufz (extN5 ln) (pow_ne_zero 4 an),udA an,
-     uec jK _ (uAju ln),uec jK _ (uAju (C_ne_zero.mpr A.gamma_ne))]
-  simp only[planeMap,spatialDegree_algebraMap,natDegree_C,Nat.cast_zero,mul_zero,sub_zero]
+ .rw[ufz (At2 ln) (pow_ne_zero 4 an),udA an,
+     uec jK _ (K2 ln),uec jK _ (K2 (C_ne_zero.mpr A.AoP))]
+  simp only[KT,AAJ,natDegree_C,Nat.cast_zero,mul_zero,sub_zero]
   rw[pow_succ'] at deg
   exact_mod_cast deg
  .rw[eq,rep,map_add,map_add,map_pow,map_pow,<-pow_mul V,<-pow_succ' (2:ℕ)]
   dsimp only[V]
-  rw[div_pow _ c,hc,Z5.cancel_pow,<-pow_mul (j₀/e₀),show (2:ℕ)^(6-l)*2^(l+1)=128 by interval_cases l <;> decide,
+  rw[div_pow _ c,hc,Z5.DZU,<-pow_mul (BPm/AeD),show (2:ℕ)^(6-l)*2^(l+1)=128 by interval_cases l<;>decide,
       <-add_div,add_assoc]
 end
 end ProximityPrize.SubmissionBinaryLower.T60

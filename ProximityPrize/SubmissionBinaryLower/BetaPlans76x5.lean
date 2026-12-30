@@ -2,1125 +2,927 @@ import ProximityPrize.SubmissionBinaryLower.BetaReceiptDefs76
 import ProximityPrize.SubmissionBinaryLower.BetaDirectBase6436
 import ProximityPrize.SubmissionBinaryLower.BetaPlans76x0
 import ProximityPrize.SubmissionBinaryLower.BetaLocal9bStep63
+local notation "OC" a:arg => (by clear * - a;omega)
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ufn.uADfEarlynewdirectrefund076
 open ubl (wY N)
-open udo (CapWitness)
+open udo (AQc)
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open ucb ubx ucV ucT.Weighted ucZ udR uzs uld ueS ucK
-open ucF (cut)
-open udH (diagonalTop)
+open ucF (MG)
+open udH (AOD)
 open udj (three)
-open udD (G_val)
+open udD (VJ)
 open ucg (count)
-open ucu (exceptionalCount)
+open ucu (VF)
 set_option maxRecDepth 6500
 set_option maxHeartbeats 1950000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-private theorem ufcStep0:
-  affineMoments 1048575 3044 6080 3045 = ![4637535,9411104360,0,9868244048734820,22531668224273777765,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ufcStep1:
-  affineMoments 1048575 3044 6080 6081 = ![13880637,51582757994,0,54088371692315522,231730571968808904869,0,0,0]:=udB_m ufcStep0 (by decide +kernel)
-private theorem ufcStep2:
-  affineMoments 1048575 3044 6080 9125 = ![18513605,84454439130,4703235696,88556785337659820,478790499144229642020,37491972211727405311,35755175308040,7159502276360]:=udB_t ufcStep1 (by decide +kernel)
+private theorem Bcu:
+  PU 1048575 3044 6080 3045=![4637535,9411104360,0,9868244048734820,22531668224273777765,0,0,0]:=
+ AGC (by decide+kernel)
+private theorem Bcv:
+  PU 1048575 3044 6080 6081=![13880637,51582757994,0,54088371692315522,231730571968808904869,0,0,0]:=AGB Bcu (by decide+kernel)
+private theorem Bcw:
+  PU 1048575 3044 6080 9125=![18513605,84454439130,4703235696,88556785337659820,478790499144229642020,37491972211727405311,35755175308040,7159502276360]:=AI6 Bcv (by decide+kernel)
 theorem ufc:
-  affineMoments 1048575 3044 6080 9125 = ![18513605,84454439130,4703235696,88556785337659820,478790499144229642020,37491972211727405311,35755175308040,7159502276360]:=
- ufcStep2
-private theorem ufaStep0:
-  affineMoments 1048575 3043 6076 3044 = ![4634490,9401835380,0,9858524832665810,22502082930559711325,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ufaStep1:
-  affineMoments 1048575 3043 6076 6076 = ![13862382,51476409712,0,53976857574911626,231072370413562503833,0,0,0]:=udB_m ufaStep0 (by decide +kernel)
-private theorem ufaStep2:
-  affineMoments 1048575 3043 6076 6077 = ![13865425,51494898980,0,53996244954476323,231190168131797602805,0,0,0]:=udB_s ufaStep1 (by decide +kernel)
-private theorem ufaStep3:
-  affineMoments 1048575 3043 6076 9119 = ![18495349,84324916889,4698599685,88420971590833510,477787647693285873332,37432840518982002315,35698782864147,7150091178087]:=udB_t ufaStep2 (by decide +kernel)
-private theorem ufaStep4:
-  affineMoments 1048575 3043 6076 9120 = ![18495350,84324926008,4698602728,88420981152785892,477787734888729644790,37432869616003100741,35698810613264,7150100437936]:=udB_s ufaStep3 (by decide +kernel)
+  PU 1048575 3044 6080 9125=![18513605,84454439130,4703235696,88556785337659820,478790499144229642020,37491972211727405311,35755175308040,7159502276360]:=
+ Bcw
+private theorem Bcq:
+  PU 1048575 3043 6076 3044=![4634490,9401835380,0,9858524832665810,22502082930559711325,0,0,0]:=
+ AGC (by decide+kernel)
+private theorem Bcr:
+  PU 1048575 3043 6076 6076=![13862382,51476409712,0,53976857574911626,231072370413562503833,0,0,0]:=AGB Bcq (by decide+kernel)
+private theorem Bcs:
+  PU 1048575 3043 6076 6077=![13865425,51494898980,0,53996244954476323,231190168131797602805,0,0,0]:=AG9 Bcr (by decide+kernel)
+private theorem Bct:
+  PU 1048575 3043 6076 9119=![18495349,84324916889,4698599685,88420971590833510,477787647693285873332,37432840518982002315,35698782864147,7150091178087]:=AI6 Bcs (by decide+kernel)
+private theorem CCs:
+  PU 1048575 3043 6076 9120=![18495350,84324926008,4698602728,88420981152785892,477787734888729644790,37432869616003100741,35698810613264,7150100437936]:=AG9 Bct (by decide+kernel)
 theorem ufa:
-  affineMoments 1048575 3043 6076 9120 = ![18495350,84324926008,4698602728,88420981152785892,477787734888729644790,37432869616003100741,35698810613264,7150100437936]:=
- ufaStep4
-private abbrev cfg : BP76Core.Cfg :=
- ⟨1887,3044,1157,700,79,6080,18256,19779772139,159309999,992555972,992683820,5939915999411919616,
-  ⟨true,581,10819583580,117,203,427962,5983181059,16800667487,0,0⟩,⟨true,581,10819583580,117,203,427962,5983181059,30610830747,0,0⟩,
+  PU 1048575 3043 6076 9120=![18495350,84324926008,4698602728,88420981152785892,477787734888729644790,37432869616003100741,35698810613264,7150100437936]:=
+ CCs
+private abbrev cfg:BP76Core.SG:=
+ ⟨1887,3044,1157,700,79,6080,18256,19787423183,159309999,992371789,992499637,5939915999411919616,
+  ⟨true,582,11307094602,112,202,427883,5984282366,17289279816,0,0⟩,⟨true,582,11307094602,112,202,427883,5984282366,31587504767,0,0⟩,
   18513605,84454439130,4703235696,88556785337659820,478790499144229642020,37491972211727405311,35755175308040,7159502276360,
   18495350,84324926008,4698602728,88420981152785892,477787734888729644790,37432869616003100741,35698810613264,7150100437936,
   4851301,78138888204,
   6527181960,16606329425205,6534700499,16629236778376,6542223968,16652165579512,6544005296,16659827665016,18780516573,60700683032067,18812939740,60836930919625,13078987246,38685061617241,13041997100,38546203557730,7154175700,18540742408510,7136414950,18483024954395,7144326040,18507663126545⟩
-private theorem cert : BP76Core.Cert cfg :=
- ⟨ufc,ufa,by decide +kernel,by decide +kernel,by decide,by decide +kernel,
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel)⟩
-abbrev AffinePassFor {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (tau:ℕ) (marks:Bool:=true):Prop:=
- cfg.AffinePassFor f tau marks
-abbrev NativeSurplus {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (d:K[X][X]) (marks:Bool:=true):Prop:=
- cfg.NativeSurplus f d marks
-theorem uzX {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2) (f:Model u₀ u₁ q)
-  (wfLo:5242874<= f.WF) (height:mixed q f.F<=42*q) (cap: ∀ i,f.k i<=3)
+private theorem cert:BP76Core.Cert cfg:=
+ ⟨ufc,ufa,by decide+kernel,by decide+kernel,by decide,by decide+kernel,
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel)⟩
+abbrev Aek {Kc Kl:I->K} {q:ℕ} (f:Model Kc Kl q) (MW:ℕ) (marks:Bool:=true):Prop:=
+ cfg.Aek f MW marks
+abbrev AYk {Kc Kl:I->K} {q:ℕ} (f:Model Kc Kl q) (d:K[X][X]) (marks:Bool:=true):Prop:=
+ cfg.AYk f d marks
+theorem uzX {Kc Kl:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2) (f:Model Kc Kl q)
+  (ACs:5242874<=f.WF) (height:UT q f.F<=42*q) (Kw:∀ i,f.k i<=3)
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
-  (pass:AffinePassFor f d.natDegree marks):NativeSurplus f d marks:=
- BP76Core.uzX cert hq f wfLo height cap d red pass
-private theorem _aw : cfg.checkAW 9567198300 3044 9561955425 3043 10426026487 (-2314) (-914) 158 = true := by decide +kernel
-private theorem _rm10 : cfg.checkRM 1 5 0 (-4812728615354380269022) 18357585697822792 28530179633979112 13595297379555400 (-15996367037103822) (-1329798315919762) 311892364719300 979521727962564 (-4598447189436728) = true := by decide +kernel
-private theorem _rm11 : cfg.checkRM 1 42 0 (-4814075227943613671392) 18357585013494842 28530594517413638 13595712819726632 (-15995475077751064) (-1329382319376644) 311783035750300 979521727962564 (-4598621037737664) = true := by decide +kernel
-private theorem _rm12 : cfg.checkRM 1 42 37 (-4814587124007071717638) 18357411165193906 28530991182867862 13596109485180856 (-15995318400039240) (-1328985653922420) 311755951419372 979521727962564 (-4598273169715976) = true := by decide +kernel
-private theorem _rm20 : cfg.checkRM 2 10 0 (-9625457225860010112834) 36715171377150234 57060359239214014 27190594745413528 (-31992734058091218) (-2659596630499718) 623784729124338 1959043454938260 (-9196894374240488) = true := by decide +kernel
-private theorem _rm21 : cfg.checkRM 2 84 0 (-9628150451038476917574) 36715170008494334 57061189006083066 27191425625755992 (-31990950139385702) (-2658764637413482) 623566071186338 1959043454938260 (-9197242070842360) = true := by decide +kernel
-private theorem _rm22 : cfg.checkRM 2 84 74 (-9629174243165393010066) 36714822311892462 57061982336991514 27192218956664440 (-31990636783962054) (-2657971306505034) 623511902524482 1959043454938260 (-9196546334798984) = true := by decide +kernel
-theorem paid_oneBoost76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGeo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁)
-  (hGlo:2*n₃+265920<=t+4*n₀+2*n₁)
-  (hG:t+4*n₀+2*n₁<=2*n₃+285920)
-  (hn0:0<=n₀)
-  (hn1:0<=n₁)
+  (pass:Aek f d.natDegree marks):AYk f d marks:=
+ BP76Core.uzX cert hq f ACs height Kw d red pass
+private theorem _aw:cfg.checkAW 9567198300 3044 9561955425 3043 10425724567 (-2314) (-914) 158=true:=by decide+kernel
+private theorem AKD:cfg.checkRM 1 5 0 (-4817305053115018165352) 18354179168773742 28524885439148682 13592774574906624 (-15993398665413864) (-1329551546431264) 311834483001354 979339963653720 (-4597593875491584)=true:=by decide+kernel
+private theorem AKE:cfg.checkRM 1 42 0 (-4818651872316546231722) 18354178484445792 28525300322583208 13593190015077856 (-15992506706061106) (-1329135549888146) 311725154032354 979339963653720 (-4597767723792520)=true:=by decide+kernel
+private theorem AKF:cfg.checkRM 1 42 37 (-4819163716624933431248) 18354004636144856 28525696988037432 13593586680532080 (-15992350028349282) (-1328738884433922) 311698069701426 979339963653720 (-4597419855770832)=true:=by decide+kernel
+private theorem AKG:cfg.checkRM 2 10 0 (-9634610101375774355894) 36708358319052134 57049770849553154 27185549136115976 (-31986797314711302) (-2659103091522722) 623668965688446 1958679926320572 (-9195187746350200)=true:=by decide+kernel
+private theorem AKH:cfg.checkRM 2 84 0 (-9637303739778830488634) 36708356950396234 57050600616422206 27186380016458440 (-31985013396005786) (-2658271098436486) 623450307750446 1958679926320572 (-9195535442952072)=true:=by decide+kernel
+private theorem AKI:cfg.checkRM 2 84 74 (-9638327428395604887686) 36708009253794362 57051393947330654 27187173347366888 (-31984700040582138) (-2657477767528038) 623396139088590 1958679926320572 (-9194839706908696)=true:=by decide+kernel
+theorem Dyx (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (hNo:1000000*t+2284487*n₀+1142110*LG<=1125920*Lc+108072*MW+285001999999)
+  (C1K:16*Lc+E+2097176<=8*t+12*n₀+7*LG)
+  (CEl:2*Lc+265680<=t+4*n₀+2*LG)
+  (hG:t+4*n₀+2*LG<=2*Lc+285680)
+  (Sf:0<=n₀)
+  (TI:0<=LG)
   (hf:0<=f)
-  (hr:0<=r₄)
-  (hEhi:E<=0+45000)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hInvoice:3936928*n₃+279000*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hTrade:3936928*n₃+271000*E+979588*tau+1053202355840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hFourthCount:r₄<=n₁)
-  (hBXone0:393693*n₃+728414*E+850122*tau+1101014800000<=4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXone1:393693*n₃+38338*E+1250057*tau+1101013489280<=4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  (hr:0<=Ts)
+  (DIa:E<=0+45000)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (BNX:3936928*Lc+279000*E+1003588*MW+1049008051840<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (BQp:3936928*Lc+271000*E+979588*MW+1053202355840<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (C5z:Ts<=LG)
+  (GWR:393693*Lc+728414*E+850122*MW+1101014800000<=4000000*t+11839362*n₀+5727531*LG+107903*f+426875*Ts)
+  (GWS:393693*Lc+38338*E+1250057*MW+1101013489280<=4000000*t+11839362*n₀+5727531*LG+107903*f+426875*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGeo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGeo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGeo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGeo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGeo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGeo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGeo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGeo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-theorem paid_j0Boost76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hr_le:r₄<=f)
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGeo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁)
-  (hGlo:2*n₃+265920<=t+4*n₀+2*n₁)
-  (hG:t+4*n₀+2*n₁<=2*n₃+285920)
-  (hn0:0<=n₀)
-  (hn1:0<=n₁)
-  (hn3:0<=n₃)
-  (hEhi:E<=0+45000)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hInvoice:3936928*n₃+283376*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hTrade:3936928*n₃+280376*E+989188*tau+1050266343040<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hFourthCount:r₄<=n₁)
-  (hBPzero0:393693*n₃+586210*E+1659760*tau+1101014013568<=4000000*t+11839362*n₀+4862060*n₁+107903*f+426875*r₄)
-  (hBPzero1:393693*n₃+38338*E+763068*tau+1101014013568<=4000000*t+6350769*n₀+2779489*n₁+5679*f+22467*r₄)
-  (hBPzero2:393693*n₃+38338*E+1689698*tau+1101014800000<=4000000*t+7440737*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXzero0:393693*n₃+38338*E+100359*tau+1101014537856<=4000000*t+5516103*n₀+2257692*n₁+107903*f+426875*r₄)
-  (hBXzero1:393693*n₃+38338*E+100359*tau+1101015062144<=4000000*t+5189310*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXzero2:7480163*n₃+38338*E+100359*tau+1101014013568<=4000000*t+5419336*n₀+3014291*n₁+107903*f+426875*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem FDB (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (BDv:Ts<=f)
+  (hNo:1000000*t+2284487*n₀+1142110*LG<=1125920*Lc+108072*MW+285001999999)
+  (C1K:16*Lc+E+2097176<=8*t+12*n₀+7*LG)
+  (CEl:2*Lc+265680<=t+4*n₀+2*LG)
+  (hG:t+4*n₀+2*LG<=2*Lc+285680)
+  (Sf:0<=n₀)
+  (TI:0<=LG)
+  (hn3:0<=Lc)
+  (DIa:E<=0+45000)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (BNX:3936928*Lc+283376*E+1003588*MW+1049008051840<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (BQp:3936928*Lc+280376*E+989188*MW+1050266343040<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (C5z:Ts<=LG)
+  (HUd:393693*Lc+586210*E+1659760*MW+1101014013568<=4000000*t+11839362*n₀+4862060*LG+107903*f+426875*Ts)
+  (HUe:393693*Lc+38338*E+763068*MW+1101014013568<=4000000*t+6350769*n₀+2779489*LG+5679*f+22467*Ts)
+  (HUf:393693*Lc+38338*E+1689698*MW+1101014800000<=4000000*t+7440737*n₀+5727531*LG+107903*f+426875*Ts)
+  (GUy:393693*Lc+38338*E+100359*MW+1101014537856<=4000000*t+5516103*n₀+2257692*LG+107903*f+426875*Ts)
+  (GUz:393693*Lc+38338*E+100359*MW+1101015062144<=4000000*t+5189310*n₀+5727531*LG+107903*f+426875*Ts)
+  (GU0:7480163*Lc+38338*E+100359*MW+1101014013568<=4000000*t+5419336*n₀+3014291*LG+107903*f+426875*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGeo,hGlo,hG,hn0,hn1,hn3,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGeo,hGlo,hG,hn0,hn1,hn3,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hr_le,hNo,hGeo,hGlo,hG,hn0,hn1,hn3,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hr_le,hNo,hGeo,hGlo,hG,hn0,hn1,hn3,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hr_le,hNo,hGeo,hGlo,hG,hn0,hn1,hn3,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hr_le,hNo,hGeo,hGlo,hG,hn0,hn1,hn3,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hr_le,hNo,hGeo,hGlo,hG,hn0,hn1,hn3,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hr_le,hNo,hGeo,hGlo,hG,hn0,hn1,hn3,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-theorem paid_j1All76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hr_le:r₄<=f)
-  (hGeo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁)
-  (hG:t+4*n₀+2*n₁<=2*n₃+285920)
-  (hn0:0<=n₀)
-  (hn3:0<=n₃)
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem FDQ (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (BDv:Ts<=f)
+  (C1K:16*Lc+E+2097176<=8*t+12*n₀+7*LG)
+  (hG:t+4*n₀+2*LG<=2*Lc+285680)
+  (Sf:0<=n₀)
+  (hn3:0<=Lc)
   (hf:0<=f)
-  (hr:0<=r₄)
-  (hEhi:E<=0+45000)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hThird:3936928*n₃+271000*E+979588*tau+1051105203840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hFourth:3856928*n₃+194000*E+1083588*tau+1049008051840<=4000250*t+6371493*n₀+3094740*n₁+56791*f+224671*r₄)
-  (hBPj10:393693*n₃+728414*E+1782685*tau+1101015586432<=4000000*t+7271588*n₀+4827139*n₁+5679*f+22467*r₄)
-  (hBXj10:393693*n₃+38338*E+611756*tau+1101013751424<=4000000*t+11839362*n₀+1850984*n₁+107903*f+426875*r₄)
-  (hBXj11:7480163*n₃+38338*E+100359*tau+1101014275712<=4000000*t+5530656*n₀+1514610*n₁+107903*f+426875*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  (hr:0<=Ts)
+  (DIa:E<=0+45000)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (CMF:3936928*Lc+271000*E+979588*MW+1051105203840<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (CL8:3856928*Lc+194000*E+1083588*MW+1049008051840<=4000250*t+6371493*n₀+3094740*LG+56791*f+224671*Ts)
+  (HZ4:393693*Lc+728414*E+1782685*MW+1101015586432<=4000000*t+7271588*n₀+4827139*LG+5679*f+22467*Ts)
+  (GYH:393693*Lc+38338*E+611756*MW+1101013751424<=4000000*t+11839362*n₀+1850984*LG+107903*f+426875*Ts)
+  (GYI:7480163*Lc+38338*E+100359*MW+1101014275712<=4000000*t+5530656*n₀+1514610*LG+107903*f+426875*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hr_le,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hr_le,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hr_le,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hr_le,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hr_le,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hr_le,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hr_le,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hr_le,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
-theorem paid_deepY76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hr_le:r₄<=f)
-  (hGeo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁)
-  (hn0:0<=n₀)
-  (hn3:0<=n₃)
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem FDP (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (BDv:Ts<=f)
+  (C1K:16*Lc+E+2097176<=8*t+12*n₀+7*LG)
+  (Sf:0<=n₀)
+  (hn3:0<=Lc)
   (hf:0<=f)
-  (hr:0<=r₄)
-  (hElo:0+8000<=E)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hThird:3936928*n₃+383376*E+954588*tau+1048483763840<=4000125*t+6226368*n₀+2925615*n₁+76791*f+244671*r₄)
-  (hFourth:3936928*n₃+158376*E+1173588*tau+1048483763840<=4000125*t+6226368*n₀+3144615*n₁+56791*f+224671*r₄)
-  (hBPdeep0:4364467*n₃+38338*E+1088896*tau+1048580494976<=4000000*t+5816317*n₀+2909609*n₁+107903*f+426875*r₄)
-  (hBPdeep1:393693*n₃+728414*E+1906817*tau+1048580757120<=4000000*t+6939399*n₀+4130273*n₁+107903*f+22467*r₄)
-  (hBXdeep0:4477129*n₃+728414*E+1015240*tau+1048580232832<=4000000*t+5761439*n₀+2880727*n₁+107903*f+22467*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  (hr:0<=Ts)
+  (EzR:0+8000<=E)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (CMF:3936928*Lc+383376*E+954588*MW+1048483763840<=4000125*t+6226368*n₀+2925615*LG+76791*f+244671*Ts)
+  (CL8:3936928*Lc+158376*E+1173588*MW+1048483763840<=4000125*t+6226368*n₀+3144615*LG+56791*f+224671*Ts)
+  (HUb:4364467*Lc+38338*E+1088896*MW+1048580494976<=4000000*t+5816317*n₀+2909609*LG+107903*f+426875*Ts)
+  (HUc:393693*Lc+728414*E+1906817*MW+1048580757120<=4000000*t+6939399*n₀+4130273*LG+107903*f+22467*Ts)
+  (GUx:4477129*Lc+728414*E+1015240*MW+1048580232832<=4000000*t+5761439*n₀+2880727*LG+107903*f+22467*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hr_le,hGeo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hr_le,hGeo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hr_le,hGeo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hr_le,hGeo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hr_le,hGeo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hr_le,hGeo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hr_le,hGeo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hr_le,hGeo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
-theorem uzB {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5669469)
-  (height:mixed q f.F<=42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=285945)
-  (smallOnes:count f.k 1<=262535) (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
-  (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (credit: ∀ z∈S,(3044:ℤ)*G_val f.WF f.k (Az z)+2*(79:ℤ)*(((uhD f).card:ℤ)-(Az z ∩ uhD f).card)<=159309999+1)
-  (surplus:NativeSurplus f den marks):
-  FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q):=
- BP76Core.uzB_credit cert hq f wfLo wfHi height den red cap ev smallOnes S P Az native credit surplus
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem uzB {Kc Kl:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
+  (f:Model Kc Kl q) (ACs:5242874<=f.WF) (ALl:f.WF<=5671550)
+  (height:UT q f.F<=42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
+  (Kw:∀ i,f.k i<=3) (ev:VF f+3*(three f).card<=289413)
+  (BIY:count f.k 1<=262535) (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
+  (native:∀ z∈S,Nonempty (yK f z (P z) (Az z)))
+  (AFp:∀ z∈S,(3044:ℤ)*VJ f.WF f.k (Az z)+2*(79:ℤ)*(((uhD f).card:ℤ)-(Az z ∩ uhD f).card)<=159309999+1)
+  (AN3:AYk f den marks):
+  AFe Kc Kl q S P Az (5940000000000000000*q-500000000*q-ASq q-ASp q):=
+ BP76Core.Dmd cert hq f ACs ALl height den red Kw ev BIY S P Az native AFp AN3
 end ProximityPrize.SubmissionBinaryLower.ufn.uADfEarlynewdirectrefund076
 namespace ProximityPrize.SubmissionBinaryLower.ufn.uADfEarlynewdirectrefund176
 open ubl (wY N)
-open udo (CapWitness)
+open udo (AQc)
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open ucb ubx ucV ucT.Weighted ucZ udR uzs uld ueS ucK
-open ucF (cut)
-open udH (diagonalTop)
+open ucF (MG)
+open udH (AOD)
 open udj (three)
-open udD (G_val)
+open udD (VJ)
 open ucg (count)
-open ucu (exceptionalCount)
+open ucu (VF)
 set_option maxRecDepth 6500
 set_option maxHeartbeats 1950000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-private theorem ufcStep0:
-  affineMoments 1048575 2872 5751 2873 = ![4128501,7904703248,0,8288670255919976,17855867898815608298,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ufcStep1:
-  affineMoments 1048575 2872 5751 5751 = ![12395556,43548111600,0,45663445299193800,184980649154053808670,0,0,0]:=udB_m ufcStep0 (by decide +kernel)
-private theorem ufcStep2:
-  affineMoments 1048575 2872 5751 5752 = ![12398428,43564628472,0,45680764474128444,185080251729102946314,0,0,0]:=udB_s ufcStep1 (by decide +kernel)
-private theorem ufcStep3:
-  affineMoments 1048575 2872 5751 8624 = ![16522620,71233144756,3950288092,74693271040170316,381702003250701914888,29770826260292162702,28391707573344,5673600756252]:=udB_t ufcStep2 (by decide +kernel)
+private theorem Bcu:
+  PU 1048575 2934 5811 2935=![4308580,8427582480,0,8836948085174760,19447913498448353070,0,0,0]:=
+ AGC (by decide+kernel)
+private theorem Bcv:
+  PU 1048575 2934 5811 5811=![12748202,45329830394,0,47531710312781382,194740611882654589344,0,0,0]:=AGB Bcu (by decide+kernel)
+private theorem Bcw:
+  PU 1048575 2934 5811 5812=![12751136,45346879868,0,47549587960678221,194844498894583120773,0,0,0]:=AG9 Bcv (by decide+kernel)
+private theorem D0m:
+  PU 1048575 2934 5811 8746=![17055314,74570095910,4211637684,78192313302945714,405051704572465047270,32142328713965524674,30653351435184,6179524853460]:=AI6 Bcw (by decide+kernel)
 theorem ufc:
-  affineMoments 1048575 2872 5751 8624 = ![16522620,71233144756,3950288092,74693271040170316,381702003250701914888,29770826260292162702,28391707573344,5673600756252]:=
- ufcStep3
-private theorem ufaStep0:
-  affineMoments 1048575 2871 5747 2872 = ![4125628,7896451992,0,8280018199285404,17831019192161117514,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ufaStep1:
-  affineMoments 1048575 2871 5747 5748 = ![12384062,43486174034,0,45598499136557796,184623907289679119064,0,0,0]:=udB_m ufaStep0 (by decide +kernel)
-private theorem ufaStep2:
-  affineMoments 1048575 2871 5747 8618 = ![16505382,71117563974,3946163900,74572075954686816,380856177777081669234,29721124513615072230,28344308237560,5665704304260]:=udB_t ufaStep1 (by decide +kernel)
-private theorem ufaStep3:
-  affineMoments 1048575 2871 5747 8619 = ![16505382,71117563974,3946163900,74572075954686816,380856177777081669234,29721124513615072230,28344308237560,5665704304260]:=udB_s ufaStep2 (by decide +kernel)
+  PU 1048575 2934 5811 8746=![17055314,74570095910,4211637684,78192313302945714,405051704572465047270,32142328713965524674,30653351435184,6179524853460]:=
+ D0m
+private theorem Bcq:
+  PU 1048575 2933 5807 2934=![4305645,8418971190,0,8827918506068655,19421420713351041000,0,0,0]:=
+ AGC (by decide+kernel)
+private theorem Bcr:
+  PU 1048575 2933 5807 5808=![12736524,45266128578,0,47464914202414062,194369469768183879033,0,0,0]:=AGB Bcq (by decide+kernel)
+private theorem Bcs:
+  PU 1048575 2933 5807 8740=![17037768,74450785992,4207333506,78067207939933344,404166616971133670544,32089627469175320937,30603091551612,6171105882270]:=AI6 Bcr (by decide+kernel)
+private theorem Bct:
+  PU 1048575 2933 5807 8741=![17037768,74450785992,4207333506,78067207939933344,404166616971133670544,32089627469175320937,30603091551612,6171105882270]:=AG9 Bcs (by decide+kernel)
 theorem ufa:
-  affineMoments 1048575 2871 5747 8619 = ![16505382,71117563974,3946163900,74572075954686816,380856177777081669234,29721124513615072230,28344308237560,5665704304260]:=
- ufaStep3
-private abbrev cfg : BP76Core.Cfg :=
- ⟨1789,2872,1082,857,91,5751,17239,18726546069,194869999,811933435,812054059,5939915999411919616,
-  ⟨true,706,10700867877,112,169,427996,7314054167,18012824892,0,0⟩,⟨true,706,10700867877,112,169,427996,7314054167,32369706994,0,0⟩,
-  16522620,71233144756,3950288092,74693271040170316,381702003250701914888,29770826260292162702,28391707573344,5673600756252,
-  16505382,71117563974,3946163900,74572075954686816,380856177777081669234,29721124513615072230,28344308237560,5665704304260,
-  4287966,65214664847,
-  5539335452,13323718244733,5546068166,13343121092379,5552805540,13362543127575,5554406695,13369050221495,15759933420,48048097014225,15788781228,48162443057718,13148771328,38314863612018,13111989956,38177925973059,6187311240,15219010732530,6171216611,15169307992644,6178377480,15190502763150⟩
-private theorem cert : BP76Core.Cert cfg :=
- ⟨ufc,ufa,by decide +kernel,by decide +kernel,by decide,by decide +kernel,
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel)⟩
-abbrev AffinePassFor {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (tau:ℕ) (marks:Bool:=true):Prop:=
- cfg.AffinePassFor f tau marks
-abbrev NativeSurplus {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (d:K[X][X]) (marks:Bool:=true):Prop:=
- cfg.NativeSurplus f d marks
-theorem uzX {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2) (f:Model u₀ u₁ q)
-  (wfLo:5242874<= f.WF) (height:mixed q f.F<=42*q) (cap: ∀ i,f.k i<=3)
+  PU 1048575 2933 5807 8741=![17037768,74450785992,4207333506,78067207939933344,404166616971133670544,32089627469175320937,30603091551612,6171105882270]:=
+ Bct
+private abbrev cfg:BP76Core.SG:=
+ ⟨1807,2934,1133,679,134,5811,17547,19043528441,202769999,780233484,780356712,5939915999411919616,
+  ⟨true,741,10691060144,114,162,427923,7611123039,18300086031,0,0⟩,⟨true,741,10691060144,114,162,427923,7611123039,32795695441,0,0⟩,
+  17055314,74570095910,4211637684,78192313302945714,405051704572465047270,32142328713965524674,30653351435184,6179524853460,
+  17037768,74450785992,4207333506,78067207939933344,404166616971133670544,32089627469175320937,30603091551612,6171105882270,
+  4529734,70188166015,
+  5762292830,14090760780740,5769221549,14111037814601,5776155008,14131334640332,5777788536,14138094179196,16893950963,52690389531295,16924160925,52812908417815,11633746630,33114367508475,11599523208,32990767381845,6750406565,17042763077040,6733371400,16988712646045,6740944190,17011743545195⟩
+private theorem cert:BP76Core.Cert cfg:=
+ ⟨ufc,ufa,by decide+kernel,by decide+kernel,by decide,by decide+kernel,
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel)⟩
+abbrev Aek {Kc Kl:I->K} {q:ℕ} (f:Model Kc Kl q) (MW:ℕ) (marks:Bool:=true):Prop:=
+ cfg.Aek f MW marks
+abbrev AYk {Kc Kl:I->K} {q:ℕ} (f:Model Kc Kl q) (d:K[X][X]) (marks:Bool:=true):Prop:=
+ cfg.AYk f d marks
+theorem uzX {Kc Kl:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2) (f:Model Kc Kl q)
+  (ACs:5242874<=f.WF) (height:UT q f.F<=42*q) (Kw:∀ i,f.k i<=3)
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
-  (pass:AffinePassFor f d.natDegree marks):NativeSurplus f d marks:=
- BP76Core.uzX cert hq f wfLo height cap d red pass
-private theorem _aw : cfg.checkAW 9041862225 2872 9036619350 2871 9822012647 (-2164) (-450) 182 = true := by decide +kernel
-private theorem _rm10 : cfg.checkRM 1 5 0 (-3515017290452214000790) 13401200319661668 20920394813276304 9979835281846308 (-12218135419303258) (-953157068381868) 267140153623980 875696192595952 (-3348541712767428) = true := by decide +kernel
-private theorem _rm11 : cfg.checkRM 1 42 0 (-3516138298219185445588) 13401199708962534 20920739900651496 9980180867787176 (-12217302973259174) (-952810984220164) 267025179301244 875696192595952 (-3348687720831728) = true := by decide +kernel
-private theorem _rm12 : cfg.checkRM 1 42 37 (-3516563626371744707416) 13401053700898234 20921070116456552 9980511083592232 (-12217234305462374) (-952480768415108) 266997406992316 875696192595952 (-3348395552108024) = true := by decide +kernel
-private theorem _rm20 : cfg.checkRM 2 10 0 (-7030034576575308755494) 26802400622817954 41840789600786402 19959670551401158 (-24436270823558220) (-1906314135589766) 534280306918904 1751392384113372 (-6697083421410664) = true := by decide +kernel
-private theorem _rm21 : cfg.checkRM 2 84 0 (-7032276592109251645090) 26802399401419686 41841479775536786 19960361723282894 (-24434605931470052) (-1905621967266358) 534050358273432 1751392384113372 (-6697375437539264) = true := by decide +kernel
-private theorem _rm22 : cfg.checkRM 2 84 74 (-7033127248414370168746) 26802107385291086 41842140207146898 19961022154893006 (-24434468595876452) (-1904961535656246) 533994813655576 1751392384113372 (-6696791100091856) = true := by decide +kernel
-theorem paid_oneBoost76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+285920<=t+4*n₀+2*n₁)
-  (hn0:0<=n₀)
-  (hn1:0<=n₁)
+  (pass:Aek f d.natDegree marks):AYk f d marks:=
+ BP76Core.uzX cert hq f ACs height Kw d red pass
+private theorem _aw:cfg.checkAW 9169788375 2934 9164545500 2933 10088795671 (-2266) (-908) 268=true:=by decide+kernel
+private theorem AKD:cfg.checkRM 1 5 0 (-3487198581518255524316) 13293362567286648 20639543905744016 9820150811380838 (-11624791729621576) (-991845709175680) 347061162415026 1283053393941280 (-3358234577784288)=true:=by decide+kernel
+private theorem AKE:cfg.checkRM 1 42 0 (-3488414684411576230372) 13293361936889232 20639921619827174 9820529038539962 (-11623988865094290) (-991466969291350) 346875706069976 1283053393941280 (-3358390249124010)=true:=by decide+kernel
+private theorem AKF:cfg.checkRM 1 42 37 (-3488887590396223945201) 13293206265549510 20640282490719050 9820889909431838 (-11623844261930202) (-991106098399474) 346833025840928 1283053393941280 (-3358078747189980)=true:=by decide+kernel
+private theorem AKG:cfg.checkRM 2 10 0 (-6974397158567164833054) 26586725117535528 41279087785034932 19640301610175494 (-23249583444343932) (-1983691417080104) 694122324385172 2566106786238112 (-6716469151264398)=true:=by decide+kernel
+private theorem AKH:cfg.checkRM 2 84 0 (-6976829364353806245166) 26586723856740696 41279843213201248 19641058064493742 (-23247977715289360) (-1982933937311444) 693751411695072 2566106786238112 (-6716780493943842)=true:=by decide+kernel
+private theorem AKI:cfg.checkRM 2 84 74 (-6977775176323101674824) 26586412514061252 41280564954985000 19641779806277494 (-23247688508961184) (-1982212195527692) 693666051236976 2566106786238112 (-6716157490075782)=true:=by decide+kernel
+theorem Dyx (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (K3:1*t+4*n₀+2*LG-2*Lc-300680<=0)
+  (hNo:1000000*t+2284487*n₀+1142110*LG<=1125920*Lc+108072*MW+285001999999)
+  (CEl:2*Lc+285680<=t+4*n₀+2*LG)
+  (Sf:0<=n₀)
+  (TI:0<=LG)
   (hf:0<=f)
-  (hr:0<=r₄)
-  (hEhi:E<=0+45000)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hTrade:3936928*n₃+271000*E+979588*tau+1053202355840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hFourthCount:r₄<=n₁)
-  (hBXone0:393693*n₃+728414*E+850122*tau+1101014800000<=4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXone1:393693*n₃+38338*E+1250057*tau+1101013489280<=4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  (hr:0<=Ts)
+  (DIa:E<=0+45000)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (BQp:3936928*Lc+271000*E+979588*MW+1053202355840<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (C5z:Ts<=LG)
+  (GWR:393693*Lc+728414*E+850122*MW+1101014800000<=4000000*t+11839362*n₀+5727531*LG+107903*f+426875*Ts)
+  (GWS:393693*Lc+38338*E+1250057*MW+1101013489280<=4000000*t+11839362*n₀+5727531*LG+107903*f+426875*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hn0,hn1,hf,hr,hEhi,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hn0,hn1,hf,hr,hEhi,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGlo,hn0,hn1,hf,hr,hEhi,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGlo,hn0,hn1,hf,hr,hEhi,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGlo,hn0,hn1,hf,hr,hEhi,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGlo,hn0,hn1,hf,hr,hEhi,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGlo,hn0,hn1,hf,hr,hEhi,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hn0,hn1,hf,hr,hEhi,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1]
-theorem paid_j0Boost76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+285920<=t+4*n₀+2*n₁)
-  (hG:t+4*n₀+2*n₁<=2*n₃+300920)
-  (hn0:0<=n₀)
-  (hn1:0<=n₁)
-  (hn3:0<=n₃)
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem FDB (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (hNo:1000000*t+2284487*n₀+1142110*LG<=1125920*Lc+108072*MW+285001999999)
+  (CEl:2*Lc+285680<=t+4*n₀+2*LG)
+  (hG:t+4*n₀+2*LG<=2*Lc+300680)
+  (Sf:0<=n₀)
+  (TI:0<=LG)
+  (hn3:0<=Lc)
   (hf:0<=f)
-  (hr:0<=r₄)
-  (hEhi:E<=0+45000)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hInvoice:3936928*n₃+283376*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hTrade:3936928*n₃+280376*E+989188*tau+1050266343040<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hFourthCount:r₄<=n₁)
-  (hBPzero0:393693*n₃+586210*E+1659760*tau+1101014013568<=4000000*t+11839362*n₀+4862060*n₁+107903*f+426875*r₄)
-  (hBPzero1:393693*n₃+38338*E+763068*tau+1101014013568<=4000000*t+6350769*n₀+2779489*n₁+5679*f+22467*r₄)
-  (hBPzero2:393693*n₃+38338*E+1689698*tau+1101014800000<=4000000*t+7440737*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXzero0:393693*n₃+38338*E+100359*tau+1101014537856<=4000000*t+5516103*n₀+2257692*n₁+107903*f+426875*r₄)
-  (hBXzero1:393693*n₃+38338*E+100359*tau+1101015062144<=4000000*t+5189310*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXzero2:7480163*n₃+38338*E+100359*tau+1101014013568<=4000000*t+5419336*n₀+3014291*n₁+107903*f+426875*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  (hr:0<=Ts)
+  (DIa:E<=0+45000)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (BNX:3936928*Lc+283376*E+1003588*MW+1049008051840<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (BQp:3936928*Lc+280376*E+989188*MW+1050266343040<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (C5z:Ts<=LG)
+  (HUd:393693*Lc+586210*E+1659760*MW+1101014013568<=4000000*t+11839362*n₀+4862060*LG+107903*f+426875*Ts)
+  (HUe:393693*Lc+38338*E+763068*MW+1101014013568<=4000000*t+6350769*n₀+2779489*LG+5679*f+22467*Ts)
+  (HUf:393693*Lc+38338*E+1689698*MW+1101014800000<=4000000*t+7440737*n₀+5727531*LG+107903*f+426875*Ts)
+  (GUy:393693*Lc+38338*E+100359*MW+1101014537856<=4000000*t+5516103*n₀+2257692*LG+107903*f+426875*Ts)
+  (GUz:393693*Lc+38338*E+100359*MW+1101015062144<=4000000*t+5189310*n₀+5727531*LG+107903*f+426875*Ts)
+  (GU0:7480163*Lc+38338*E+100359*MW+1101014013568<=4000000*t+5419336*n₀+3014291*LG+107903*f+426875*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-theorem paid_j1All76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGeo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁)
-  (hG:t+4*n₀+2*n₁<=2*n₃+300920)
-  (hn0:0<=n₀)
-  (hn3:0<=n₃)
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem FDQ (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (hNo:1000000*t+2284487*n₀+1142110*LG<=1125920*Lc+108072*MW+285001999999)
+  (C1K:16*Lc+E+2097176<=8*t+12*n₀+7*LG)
+  (hG:t+4*n₀+2*LG<=2*Lc+300680)
+  (Sf:0<=n₀)
+  (hn3:0<=Lc)
   (hf:0<=f)
-  (hr:0<=r₄)
-  (hEhi:E<=0+45000)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hThird:3936928*n₃+271000*E+979588*tau+1051105203840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hFourth:3856928*n₃+194000*E+1083588*tau+1049008051840<=4000250*t+6371493*n₀+3094740*n₁+56791*f+224671*r₄)
-  (hBPj10:393693*n₃+728414*E+1782685*tau+1101015586432<=4000000*t+7271588*n₀+4827139*n₁+5679*f+22467*r₄)
-  (hBXj10:393693*n₃+38338*E+611756*tau+1101013751424<=4000000*t+11839362*n₀+1850984*n₁+107903*f+426875*r₄)
-  (hBXj11:7480163*n₃+38338*E+100359*tau+1101014275712<=4000000*t+5530656*n₀+1514610*n₁+107903*f+426875*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  (hr:0<=Ts)
+  (DIa:E<=0+45000)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (CMF:3936928*Lc+271000*E+979588*MW+1051105203840<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (CL8:3856928*Lc+194000*E+1083588*MW+1049008051840<=4000250*t+6371493*n₀+3094740*LG+56791*f+224671*Ts)
+  (HZ4:393693*Lc+728414*E+1782685*MW+1101015586432<=4000000*t+7271588*n₀+4827139*LG+5679*f+22467*Ts)
+  (GYH:393693*Lc+38338*E+611756*MW+1101013751424<=4000000*t+11839362*n₀+1850984*LG+107903*f+426875*Ts)
+  (GYI:7480163*Lc+38338*E+100359*MW+1101014275712<=4000000*t+5530656*n₀+1514610*LG+107903*f+426875*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGeo,hG,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
-theorem paid_deepY76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hGeo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁)
-  (hGlo:2*n₃+285920<=t+4*n₀+2*n₁)
-  (hn0:0<=n₀)
-  (hn3:0<=n₃)
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem FDP (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (K4:-1*LG-1*E+1*f<=0)
+  (C1K:16*Lc+E+2097176<=8*t+12*n₀+7*LG)
+  (CEl:2*Lc+285680<=t+4*n₀+2*LG)
+  (Sf:0<=n₀)
+  (hn3:0<=Lc)
   (hE:0<=E)
   (hf:0<=f)
-  (hr:0<=r₄)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hThird:3936928*n₃+383376*E+954588*tau+1048483763840<=4000125*t+6226368*n₀+2925615*n₁+76791*f+244671*r₄)
-  (hFourth:3936928*n₃+158376*E+1173588*tau+1048483763840<=4000125*t+6226368*n₀+3144615*n₁+56791*f+224671*r₄)
-  (hBPdeep0:4364467*n₃+38338*E+1088896*tau+1048580494976<=4000000*t+5816317*n₀+2909609*n₁+107903*f+426875*r₄)
-  (hBPdeep1:393693*n₃+728414*E+1906817*tau+1048580757120<=4000000*t+6939399*n₀+4130273*n₁+107903*f+22467*r₄)
-  (hBXdeep0:4477129*n₃+728414*E+1015240*tau+1048580232832<=4000000*t+5761439*n₀+2880727*n₁+107903*f+22467*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  (hr:0<=Ts)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (CMF:3936928*Lc+383376*E+954588*MW+1048483763840<=4000125*t+6226368*n₀+2925615*LG+76791*f+244671*Ts)
+  (CL8:3936928*Lc+158376*E+1173588*MW+1048483763840<=4000125*t+6226368*n₀+3144615*LG+56791*f+224671*Ts)
+  (HUb:4364467*Lc+38338*E+1088896*MW+1048580494976<=4000000*t+5816317*n₀+2909609*LG+107903*f+426875*Ts)
+  (HUc:393693*Lc+728414*E+1906817*MW+1048580757120<=4000000*t+6939399*n₀+4130273*LG+107903*f+22467*Ts)
+  (GUx:4477129*Lc+728414*E+1015240*MW+1048580232832<=4000000*t+5761439*n₀+2880727*LG+107903*f+22467*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hGeo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hGeo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hGeo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hGeo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hGeo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hGeo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hGeo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hGeo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
-theorem uzB {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5669469)
-  (height:mixed q f.F<=42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=285945)
-  (smallOnes:count f.k 1<=262535) (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
-  (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (credit: ∀ z∈S,(2872:ℤ)*G_val f.WF f.k (Az z)+2*(91:ℤ)*(((uhD f).card:ℤ)-(Az z ∩ uhD f).card)<=194869999+1)
-  (surplus:NativeSurplus f den marks):
-  FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q):=
- BP76Core.uzB_credit cert hq f wfLo wfHi height den red cap ev smallOnes S P Az native credit surplus
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem uzB {Kc Kl:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
+  (f:Model Kc Kl q) (ACs:5242874<=f.WF) (ALl:f.WF<=5671550)
+  (height:UT q f.F<=42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
+  (Kw:∀ i,f.k i<=3) (ev:VF f+3*(three f).card<=289413)
+  (BIY:count f.k 1<=262535) (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
+  (native:∀ z∈S,Nonempty (yK f z (P z) (Az z)))
+  (AFp:∀ z∈S,(2934:ℤ)*VJ f.WF f.k (Az z)+2*(134:ℤ)*(((uhD f).card:ℤ)-(Az z ∩ uhD f).card)<=202769999+1)
+  (AN3:AYk f den marks):
+  AFe Kc Kl q S P Az (5940000000000000000*q-500000000*q-ASq q-ASp q):=
+ BP76Core.Dmd cert hq f ACs ALl height den red Kw ev BIY S P Az native AFp AN3
 end ProximityPrize.SubmissionBinaryLower.ufn.uADfEarlynewdirectrefund176
 namespace ProximityPrize.SubmissionBinaryLower.ufn.uADfEarlynewdirectrefund276
 open ubl (wY N)
-open udo (CapWitness)
+open udo (AQc)
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open ucb ubx ucV ucT.Weighted ucZ udR uzs uld ueS ucK
-open ucF (cut)
-open udH (diagonalTop)
+open ucF (MG)
+open udH (AOD)
 open udj (three)
-open udD (G_val)
+open udD (VJ)
 open ucg (count)
-open ucu (exceptionalCount)
+open ucu (VF)
 set_option maxRecDepth 6500
 set_option maxHeartbeats 1950000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-private theorem ufcStep0:
-  affineMoments 1048575 2808 5646 2809 = ![3946645,7388119440,0,7746993647738280,16317105370548752250,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ufcStep1:
-  affineMoments 1048575 2808 5646 5647 = ![11917168,41083506132,0,43079122559680164,171293256447480871734,0,0,0]:=udB_m ufcStep0 (by decide +kernel)
-private theorem ufcStep2:
-  affineMoments 1048575 2808 5646 8455 = ![15859600,67034565708,3692088504,70290747474351192,352224645856249808100,27294555140536312278,26030148454440,5184616760856]:=udB_t ufcStep1 (by decide +kernel)
+private theorem Bcu:
+  PU 1048575 2646 5428 2647=![3504628,6182163792,0,6482459307114504,12866061109795511814,0,0,0]:=
+ AGC (by decide+kernel)
+private theorem Bcv:
+  PU 1048575 2646 5428 5429=![10867191,35908512600,0,37652755769632548,143695357819796661321,0,0,0]:=AGB Bcu (by decide+kernel)
+private theorem Bcw:
+  PU 1048575 2646 5428 8075=![14367849,57999415791,3089331567,60816718407974220,291299313485441142660,21869966464725885723,20856851055117,4087959309441]:=AI6 Bcv (by decide+kernel)
 theorem ufc:
-  affineMoments 1048575 2808 5646 8455 = ![15859600,67034565708,3692088504,70290747474351192,352224645856249808100,27294555140536312278,26030148454440,5184616760856]:=
- ufcStep2
-private theorem ufaStep0:
-  affineMoments 1048575 2807 5642 2808 = ![3943836,7380231768,0,7738722836014716,16293880931228984538,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ufaStep1:
-  affineMoments 1048575 2807 5642 5642 = ![11900291,40992276624,0,42983461605999083,170769181326675365070,0,0,0]:=udB_m ufaStep0 (by decide +kernel)
-private theorem ufaStep2:
-  affineMoments 1048575 2807 5642 5643 = ![11903098,41008113718,0,43000067982901912,170862874505161126288,0,0,0]:=udB_s ufaStep1 (by decide +kernel)
-private theorem ufaStep3:
-  affineMoments 1048575 2807 5642 8449 = ![15842722,66923615591,3688143265,70174407987033175,351428482970585780480,27247982162116068346,25985732948161,5177228647031]:=udB_t ufaStep2 (by decide +kernel)
-private theorem ufaStep4:
-  affineMoments 1048575 2807 5642 8450 = ![15842723,66923624040,3688146072,70174416846440543,351428557823718632712,27248007030472550322,25985756664504,5177236526280]:=udB_s ufaStep3 (by decide +kernel)
+  PU 1048575 2646 5428 8075=![14367849,57999415791,3089331567,60816718407974220,291299313485441142660,21869966464725885723,20856851055117,4087959309441]:=
+ Bcw
+private theorem Bcq:
+  PU 1048575 2645 5424 2646=![3501981,6175159830,0,6475115131162335,12846628420226072640,0,0,0]:=
+ AGC (by decide+kernel)
+private theorem Bcr:
+  PU 1048575 2645 5424 5424=![10851180,35825503890,0,37565714936398110,143237558009806051425,0,0,0]:=AGB Bcq (by decide+kernel)
+private theorem Bcs:
+  PU 1048575 2645 5424 5425=![10853825,35839850370,0,37580758293167420,143319153176922788865,0,0,0]:=AG9 Bcr (by decide+kernel)
+private theorem Bct:
+  PU 1048575 2645 5424 8069=![14351837,57898895722,3085828264,60711315604979660,290609897536428545860,21830601500236167235,20819309654876,4081777150940]:=AI6 Bcs (by decide+kernel)
+private theorem CCs:
+  PU 1048575 2645 5424 8070=![14351838,57898903791,3085830909,60711324065928690,290609965807826268930,21830623879446351585,20819330997381,4081784146965]:=AG9 Bct (by decide+kernel)
 theorem ufa:
-  affineMoments 1048575 2807 5642 8450 = ![15842723,66923624040,3688146072,70174416846440543,351428557823718632712,27248007030472550322,25985756664504,5177236526280]:=
- ufaStep4
-private abbrev cfg : BP76Core.Cfg :=
- ⟨1766,2808,1042,566,74,5646,16878,18305875419,237281039,667127559,667245495,5939915999411919616,
-  ⟨true,855,11265093948,104,141,428024,8901322837,20164319633,0,0⟩,⟨true,855,11265093948,104,141,428024,8901322837,35879061338,0,0⟩,
-  15859600,67034565708,3692088504,70290747474351192,352224645856249808100,27294555140536312278,26030148454440,5184616760856,
-  15842723,66923624040,3688146072,70174416846440543,351428557823718632712,27248007030472550322,25985756664504,5177236526280,
-  4042960,60207197119,
-  5286136170,12482722271145,5292649020,12501166852965,5299166443,12519629960008,5300726704,12525847080006,14740761203,43947506053388,14768351208,44054452424970,9754916908,26298577274607,9724413440,26194416970190,5795909840,13944910804020,5780503567,13898368764514,5787357520,13918213880620⟩
-private theorem cert : BP76Core.Cert cfg :=
- ⟨ufc,ufa,by decide +kernel,by decide +kernel,by decide,by decide +kernel,
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel)⟩
-abbrev AffinePassFor {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (tau:ℕ) (marks:Bool:=true):Prop:=
- cfg.AffinePassFor f tau marks
-abbrev NativeSurplus {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (d:K[X][X]) (marks:Bool:=true):Prop:=
- cfg.NativeSurplus f d marks
-theorem uzX {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2) (f:Model u₀ u₁ q)
-  (wfLo:5242874<= f.WF) (height:mixed q f.F<=42*q) (cap: ∀ i,f.k i<=3)
+  PU 1048575 2645 5424 8070=![14351838,57898903791,3085830909,60711324065928690,290609965807826268930,21830623879446351585,20819330997381,4081784146965]:=
+ CCs
+private abbrev cfg:BP76Core.SG:=
+ ⟨1688,2646,957,335,119,5428,16012,17292944225,230312123,687155642,687266774,5939915999411919616,
+  ⟨true,841,10745073863,103,143,427942,8642074820,19385051531,0,0⟩,⟨true,841,10745073863,103,143,427942,8642074820,34450147211,0,0⟩,
+  14367849,57999415791,3089331567,60816718407974220,291299313485441142660,21869966464725885723,20856851055117,4087959309441,
+  14351838,57898903791,3085830909,60711324065928690,290609965807826268930,21830623879446351585,20819330997381,4081784146965,
+  3580137,50484219698,
+  4561754281,10213278618655,4567640224,10229105696698,4573530500,10244949469790,4574956016,10250324615454,12322335560,34608819712205,12346820325,34698230083440,6799003596,16567430555214,6774775990,16493200312495,5307332472,12258857431548,5292877310,12216775788980,5299285901,12234663094745⟩
+private theorem cert:BP76Core.Cert cfg:=
+ ⟨ufc,ufa,by decide+kernel,by decide+kernel,by decide,by decide+kernel,
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel)⟩
+abbrev Aek {Kc Kl:I->K} {q:ℕ} (f:Model Kc Kl q) (MW:ℕ) (marks:Bool:=true):Prop:=
+ cfg.Aek f MW marks
+abbrev AYk {Kc Kl:I->K} {q:ℕ} (f:Model Kc Kl q) (d:K[X][X]) (marks:Bool:=true):Prop:=
+ cfg.AYk f d marks
+theorem uzX {Kc Kl:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2) (f:Model Kc Kl q)
+  (ACs:5242874<=f.WF) (height:UT q f.F<=42*q) (Kw:∀ i,f.k i<=3)
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
-  (pass:AffinePassFor f d.natDegree marks):NativeSurplus f d marks:=
- BP76Core.uzX cert hq f wfLo height cap d red pass
-private theorem _aw : cfg.checkAW 8864653050 2808 8859410175 2807 9586310447 (-2084) (-952) 148 = true := by decide +kernel
-private theorem _rm10 : cfg.checkRM 1 5 0 (-2774875668512827681982) 10569050135908225 16660622420903846 7964754405336402 (-9211569398627282) (-725012098663458) 179377005526874 569107841864320 (-2630079089566344) = true := by decide +kernel
-private theorem _rm11 : cfg.checkRM 1 42 0 (-2775905298568932055232) 10569049549727474 16660939592975322 7965072059697180 (-9210916138223452) (-724693962351780) 179289068189718 569107841864320 (-2630215550971008) = true := by decide +kernel
-private theorem _rm12 : cfg.checkRM 1 42 37 (-2776296823262296615364) 10568913088322810 16661243586021978 7965376052743836 (-9210777269998684) (-724389969305124) 179267479432086 569107841864320 (-2629942482291696) = true := by decide +kernel
-private theorem _rm20 : cfg.checkRM 2 10 0 (-5549751332866301916030) 21138100255973727 33321244816833952 15929508798733910 (-18423138783446654) (-1450024196240110) 358754010784832 1138215682875568 (-5260158175190256) = true := by decide +kernel
-private theorem _rm21 : cfg.checkRM 2 84 0 (-5551810592978510662530) 21138099083612225 33321879160976904 15930144107455466 (-18421832262638994) (-1449387923616754) 358578136110520 1138215682875568 (-5260431097999584) = true := by decide +kernel
-private theorem _rm22 : cfg.checkRM 2 84 74 (-5552593642365239782794) 21137826160802897 33322487147070216 15930752093548778 (-18421554526189458) (-1448779937523442) 358534958595256 1138215682875568 (-5259884960640960) = true := by decide +kernel
-theorem paid_oneBoost76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+300920<=t+4*n₀+2*n₁)
-  (hn0:0<=n₀)
-  (hn3:0<=n₃)
+  (pass:Aek f d.natDegree marks):AYk f d marks:=
+ BP76Core.uzX cert hq f ACs height Kw d red pass
+private theorem _aw:cfg.checkAW 8466194550 2646 8460951675 2645 8999153087 (-1914) (-1244) 238=true:=by decide+kernel
+private theorem AKD:cfg.checkRM 1 5 0 (-2595275153545681389049) 9861888498458853 15552845258234096 7457804220228104 (-8412855109748224) (-631281960409078) 257543938900444 904393027978020 (-2405474808009903)=true:=by decide+kernel
+private theorem AKE:cfg.checkRM 1 42 0 (-2596127952598925896665) 9861887967440847 15553103306490200 7458062704364632 (-8412404171594360) (-631023040712768) 257407905749764 904393027978020 (-2405588983753536)=true:=by decide+kernel
+private theorem AKF:cfg.checkRM 1 42 37 (-2596436495285408591616) 9861773791697214 15553351216088444 7458310613962876 (-8412243043307936) (-630775131114524) 257377078955416 904393027978020 (-2405360502741924)=true:=by decide+kernel
+private theorem AKG:cfg.checkRM 2 10 0 (-5190550303314594056902) 19723776982565868 31105690493834474 14915608429603042 (-16825710207253356) (-1262563919899436) 515087877426038 1808786054639900 (-4810949612519148)=true:=by decide+kernel
+private theorem AKH:cfg.checkRM 2 84 0 (-5192255901421083072134) 19723775920529856 31106206590346682 14916125397876098 (-16824808330945628) (-1262046080506816) 514815811124678 1808786054639900 (-4811177964006414)=true:=by decide+kernel
+private theorem AKI:cfg.checkRM 2 84 74 (-5192872986794048462036) 19723547569042590 31106702409543170 14916621217072586 (-16824486074372780) (-1261550261310328) 514754157535982 1808786054639900 (-4810721001983190)=true:=by decide+kernel
+theorem Dyx (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (hNo:1000000*t+2284487*n₀+1142110*LG<=1125920*Lc+108072*MW+285001999999)
+  (CEl:2*Lc+300680<=t+4*n₀+2*LG)
+  (Sf:0<=n₀)
+  (hn3:0<=Lc)
   (hE:0<=E)
   (hf:0<=f)
-  (hr:0<=r₄)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hTrade:3936928*n₃+271000*E+979588*tau+1053202355840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hBXone0:393693*n₃+728414*E+850122*tau+1101014800000<=4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXone1:393693*n₃+38338*E+1250057*tau+1101013489280<=4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  (hr:0<=Ts)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (BQp:3936928*Lc+271000*E+979588*MW+1053202355840<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (GWR:393693*Lc+728414*E+850122*MW+1101014800000<=4000000*t+11839362*n₀+5727531*LG+107903*f+426875*Ts)
+  (GWS:393693*Lc+38338*E+1250057*MW+1101013489280<=4000000*t+11839362*n₀+5727531*LG+107903*f+426875*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1]
-theorem paid_j0Boost76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hr_le:r₄<=f)
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+300920<=t+4*n₀+2*n₁)
-  (hn0:0<=n₀)
-  (hn3:0<=n₃)
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem FDB (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (BDv:Ts<=f)
+  (hNo:1000000*t+2284487*n₀+1142110*LG<=1125920*Lc+108072*MW+285001999999)
+  (CEl:2*Lc+300680<=t+4*n₀+2*LG)
+  (Sf:0<=n₀)
+  (hn3:0<=Lc)
   (hE:0<=E)
   (hf:0<=f)
-  (hEhi:E<=0+45000)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hInvoice:3936928*n₃+283376*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hTrade:3936928*n₃+280376*E+989188*tau+1050266343040<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hBPzero0:393693*n₃+586210*E+1659760*tau+1101014013568<=4000000*t+11839362*n₀+4862060*n₁+107903*f+426875*r₄)
-  (hBPzero1:393693*n₃+38338*E+763068*tau+1101014013568<=4000000*t+6350769*n₀+2779489*n₁+5679*f+22467*r₄)
-  (hBPzero2:393693*n₃+38338*E+1689698*tau+1101014800000<=4000000*t+7440737*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXzero0:393693*n₃+38338*E+100359*tau+1101014537856<=4000000*t+5516103*n₀+2257692*n₁+107903*f+426875*r₄)
-  (hBXzero1:393693*n₃+38338*E+100359*tau+1101015062144<=4000000*t+5189310*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXzero2:7480163*n₃+38338*E+100359*tau+1101014013568<=4000000*t+5419336*n₀+3014291*n₁+107903*f+426875*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  (DIa:E<=0+45000)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (BNX:3936928*Lc+283376*E+1003588*MW+1049008051840<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (BQp:3936928*Lc+280376*E+989188*MW+1050266343040<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (HUd:393693*Lc+586210*E+1659760*MW+1101014013568<=4000000*t+11839362*n₀+4862060*LG+107903*f+426875*Ts)
+  (HUe:393693*Lc+38338*E+763068*MW+1101014013568<=4000000*t+6350769*n₀+2779489*LG+5679*f+22467*Ts)
+  (HUf:393693*Lc+38338*E+1689698*MW+1101014800000<=4000000*t+7440737*n₀+5727531*LG+107903*f+426875*Ts)
+  (GUy:393693*Lc+38338*E+100359*MW+1101014537856<=4000000*t+5516103*n₀+2257692*LG+107903*f+426875*Ts)
+  (GUz:393693*Lc+38338*E+100359*MW+1101015062144<=4000000*t+5189310*n₀+5727531*LG+107903*f+426875*Ts)
+  (GU0:7480163*Lc+38338*E+100359*MW+1101014013568<=4000000*t+5419336*n₀+3014291*LG+107903*f+426875*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGlo,hn0,hn3,hE,hf,hEhi,hNoDirect,hInvoice,hTrade,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGlo,hn0,hn3,hE,hf,hEhi,hNoDirect,hInvoice,hTrade,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hE,hf,hEhi,hNoDirect,hInvoice,hTrade,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hE,hf,hEhi,hNoDirect,hInvoice,hTrade,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hE,hf,hEhi,hNoDirect,hInvoice,hTrade,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hE,hf,hEhi,hNoDirect,hInvoice,hTrade,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hE,hf,hEhi,hNoDirect,hInvoice,hTrade,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hE,hf,hEhi,hNoDirect,hInvoice,hTrade,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-theorem paid_j1All76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hr_le:r₄<=f)
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+300920<=t+4*n₀+2*n₁)
-  (hn0:0<=n₀)
-  (hn3:0<=n₃)
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem FDQ (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (BDv:Ts<=f)
+  (hNo:1000000*t+2284487*n₀+1142110*LG<=1125920*Lc+108072*MW+285001999999)
+  (CEl:2*Lc+300680<=t+4*n₀+2*LG)
+  (Sf:0<=n₀)
+  (hn3:0<=Lc)
   (hf:0<=f)
-  (hr:0<=r₄)
-  (hEhi:E<=0+45000)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hThird:3936928*n₃+271000*E+979588*tau+1051105203840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hFourth:3856928*n₃+194000*E+1083588*tau+1049008051840<=4000250*t+6371493*n₀+3094740*n₁+56791*f+224671*r₄)
-  (hBPj10:393693*n₃+728414*E+1782685*tau+1101015586432<=4000000*t+7271588*n₀+4827139*n₁+5679*f+22467*r₄)
-  (hBXj10:393693*n₃+38338*E+611756*tau+1101013751424<=4000000*t+11839362*n₀+1850984*n₁+107903*f+426875*r₄)
-  (hBXj11:7480163*n₃+38338*E+100359*tau+1101014275712<=4000000*t+5530656*n₀+1514610*n₁+107903*f+426875*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  (hr:0<=Ts)
+  (DIa:E<=0+45000)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (CMF:3936928*Lc+271000*E+979588*MW+1051105203840<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (CL8:3856928*Lc+194000*E+1083588*MW+1049008051840<=4000250*t+6371493*n₀+3094740*LG+56791*f+224671*Ts)
+  (HZ4:393693*Lc+728414*E+1782685*MW+1101015586432<=4000000*t+7271588*n₀+4827139*LG+5679*f+22467*Ts)
+  (GYH:393693*Lc+38338*E+611756*MW+1101013751424<=4000000*t+11839362*n₀+1850984*LG+107903*f+426875*Ts)
+  (GYI:7480163*Lc+38338*E+100359*MW+1101014275712<=4000000*t+5530656*n₀+1514610*LG+107903*f+426875*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hEhi,hNoDirect,hThird,hFourth,hBPj10,hBXj10,hBXj11]
-theorem paid_deepY76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hr_le:r₄<=f)
-  (hGlo:2*n₃+300920<=t+4*n₀+2*n₁)
-  (hn0:0<=n₀)
-  (hn3:0<=n₃)
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem FDP (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (BDv:Ts<=f)
+  (CEl:2*Lc+300680<=t+4*n₀+2*LG)
+  (Sf:0<=n₀)
+  (hn3:0<=Lc)
   (hE:0<=E)
   (hf:0<=f)
-  (hr:0<=r₄)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hThird:3936928*n₃+383376*E+954588*tau+1048483763840<=4000125*t+6226368*n₀+2925615*n₁+76791*f+244671*r₄)
-  (hFourth:3936928*n₃+158376*E+1173588*tau+1048483763840<=4000125*t+6226368*n₀+3144615*n₁+56791*f+224671*r₄)
-  (hBPdeep0:4364467*n₃+38338*E+1088896*tau+1048580494976<=4000000*t+5816317*n₀+2909609*n₁+107903*f+426875*r₄)
-  (hBPdeep1:393693*n₃+728414*E+1906817*tau+1048580757120<=4000000*t+6939399*n₀+4130273*n₁+107903*f+22467*r₄)
-  (hBXdeep0:4477129*n₃+728414*E+1015240*tau+1048580232832<=4000000*t+5761439*n₀+2880727*n₁+107903*f+22467*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  (hr:0<=Ts)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (CMF:3936928*Lc+383376*E+954588*MW+1048483763840<=4000125*t+6226368*n₀+2925615*LG+76791*f+244671*Ts)
+  (CL8:3936928*Lc+158376*E+1173588*MW+1048483763840<=4000125*t+6226368*n₀+3144615*LG+56791*f+224671*Ts)
+  (HUb:4364467*Lc+38338*E+1088896*MW+1048580494976<=4000000*t+5816317*n₀+2909609*LG+107903*f+426875*Ts)
+  (HUc:393693*Lc+728414*E+1906817*MW+1048580757120<=4000000*t+6939399*n₀+4130273*LG+107903*f+22467*Ts)
+  (GUx:4477129*Lc+728414*E+1015240*MW+1048580232832<=4000000*t+5761439*n₀+2880727*LG+107903*f+22467*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hr_le,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hr_le,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hr_le,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hr_le,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hr_le,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hr_le,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hr_le,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hr_le,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBPdeep0,hBPdeep1,hBXdeep0]
-theorem uzB {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5669469)
-  (height:mixed q f.F<=42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=285945)
-  (smallOnes:count f.k 1<=262535) (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
-  (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (credit: ∀ z∈S,(2808:ℤ)*G_val f.WF f.k (Az z)+2*(74:ℤ)*(((uhD f).card:ℤ)-(Az z ∩ uhD f).card)<=237281039+1)
-  (surplus:NativeSurplus f den marks):
-  FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q):=
- BP76Core.uzB_credit cert hq f wfLo wfHi height den red cap ev smallOnes S P Az native credit surplus
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem uzB {Kc Kl:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
+  (f:Model Kc Kl q) (ACs:5242874<=f.WF) (ALl:f.WF<=5671550)
+  (height:UT q f.F<=42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
+  (Kw:∀ i,f.k i<=3) (ev:VF f+3*(three f).card<=289413)
+  (BIY:count f.k 1<=262535) (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
+  (native:∀ z∈S,Nonempty (yK f z (P z) (Az z)))
+  (AFp:∀ z∈S,(2646:ℤ)*VJ f.WF f.k (Az z)+2*(119:ℤ)*(((uhD f).card:ℤ)-(Az z ∩ uhD f).card)<=230312123+1)
+  (AN3:AYk f den marks):
+  AFe Kc Kl q S P Az (5940000000000000000*q-500000000*q-ASq q-ASp q):=
+ BP76Core.Dmd cert hq f ACs ALl height den red Kw ev BIY S P Az native AFp AN3
 end ProximityPrize.SubmissionBinaryLower.ufn.uADfEarlynewdirectrefund276
-namespace ProximityPrize.SubmissionBinaryLower.ufn.uADfEarlynewdirectrefund376
-open ubl (wY N)
-open udo (CapWitness)
-open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open ucb ubx ucV ucT.Weighted ucZ udR uzs uld ueS ucK
-open ucF (cut)
-open udH (diagonalTop)
-open udj (three)
-open udD (G_val)
-open ucg (count)
-open ucu (exceptionalCount)
-set_option maxRecDepth 6500
-set_option maxHeartbeats 1950000
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-private theorem ufcStep0:
-  affineMoments 1048575 2948 6783 2949 = ![4349775,8548757800,0,8964009435756100,19821665864815676125,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ufcStep1:
-  affineMoments 1048575 2948 6783 6783 = ![15654324,63551041918,0,66638012844708382,314954837415585360763,0,0,0]:=udB_m ufcStep0 (by decide +kernel)
-private theorem ufcStep2:
-  affineMoments 1048575 2948 6783 6784 = ![15657272,63571038202,0,66658980443859804,315097060640629456189,0,0,0]:=udB_s ufcStep1 (by decide +kernel)
-private theorem ufcStep3:
-  affineMoments 1048575 2948 6783 9732 = ![20002624,97317765568,4272204750,102044946551597632,592110285295391225088,36990216545976081575,35276662128400,6298297309150]:=udB_t ufcStep2 (by decide +kernel)
-theorem ufc:
-  affineMoments 1048575 2948 6783 9732 = ![20002624,97317765568,4272204750,102044946551597632,592110285295391225088,36990216545976081575,35276662128400,6298297309150]:=
- ufcStep3
-private theorem ufaStep0:
-  affineMoments 1048575 2947 6779 2948 = ![4346826,8540064148,0,8954893493957026,19794792068392005973,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ufaStep1:
-  affineMoments 1048575 2947 6779 6780 = ![15641646,63472422176,0,66555574173073082,314428381944895161953,0,0,0]:=udB_m ufaStep0 (by decide +kernel)
-private theorem ufaStep2:
-  affineMoments 1048575 2947 6779 9726 = ![19984050,97177438290,4267859398,101897802913434240,590945805306598365930,36932454730794913895,35221576104044,6289757245002]:=udB_t ufaStep1 (by decide +kernel)
-private theorem ufaStep3:
-  affineMoments 1048575 2947 6779 9727 = ![19984050,97177438290,4267859398,101897802913434240,590945805306598365930,36932454730794913895,35221576104044,6289757245002]:=udB_s ufaStep2 (by decide +kernel)
-theorem ufa:
-  affineMoments 1048575 2947 6779 9727 = ![19984050,97177438290,4267859398,101897802913434240,590945805306598365930,36932454730794913895,35221576104044,6289757245002]:=
- ufaStep3
-private abbrev cfg : BP76Core.Cfg :=
- ⟨2135,2948,1241,483,27,6783,18575,20022582549,244549239,647326453,647450269,5939915999411919616,
-  ⟨true,881,10859692866,118,139,428026,9173387248,20030982962,0,0⟩,⟨true,881,10859692866,118,139,428026,9173387248,35476359065,0,0⟩,
-  20002624,97317765568,4272204750,102044946551597632,592110285295391225088,36990216545976081575,35276662128400,6298297309150,
-  19984050,97177438290,4267859398,101897802913434240,590945805306598365930,36932454730794913895,35221576104044,6289757245002,
-  5237020,85911612930,
-  8326799712,22009202635959,8335366655,22036745761030,8343938680,22064312641910,8346218860,22074278548630,23173363199,78629335879927,23210264770,78793567369077,13100566248,38411165355255,13063724120,38273563174990,8579646208,22827904726837,8559893880,22761241329060,8568598388,22789430186698⟩
-private theorem cert : BP76Core.Cert cfg :=
- ⟨ufc,ufa,by decide +kernel,by decide +kernel,by decide,by decide +kernel,
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel)⟩
-abbrev AffinePassFor {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (tau:ℕ) (marks:Bool:=true):Prop:=
- cfg.AffinePassFor f tau marks
-abbrev NativeSurplus {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (d:K[X][X]) (marks:Bool:=true):Prop:=
- cfg.NativeSurplus f d marks
-theorem uzX {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2) (f:Model u₀ u₁ q)
-  (wfLo:5242874<= f.WF) (height:mixed q f.F<=42*q) (cap: ∀ i,f.k i<=3)
-  (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
-  (pass:AffinePassFor f d.natDegree marks):NativeSurplus f d marks:=
- BP76Core.uzX cert hq f wfLo height cap d red pass
-private theorem _aw : cfg.checkAW 10203683325 2948 10198440450 2947 11510811063 (-2482) (-1516) 54 = true := by decide +kernel
-private theorem _rm10 : cfg.checkRM 1 5 0 (-3437421779123390138794) 12936106945700160 21760548383385482 10662806509168792 (-11370364515783924) (-428355986531880) 84022799131620 207985989670200 (-2812827554814442) = true := by decide +kernel
-private theorem _rm11 : cfg.checkRM 1 42 0 (-3438676849857912518756) 12936106206290310 21760953011939228 10663211772052388 (-11369594881437638) (-427950089694502) 83987000500086 207985989670200 (-2812985465612168) = true := by decide +kernel
-private theorem _rm12 : cfg.checkRM 1 42 37 (-3439218254411522678930) 12935948295492584 21761352062994796 10663610823107956 (-11369351141953254) (-427551038638934) 83978318486790 207985989670200 (-2812669483238692) = true := by decide +kernel
-private theorem _rm20 : cfg.checkRM 2 10 0 (-6874843552936722206918) 25872213871416270 43521096733154810 21325613001865480 (-22740729014002590) (-856711972401978) 168045598133424 415971979019100 (-5625655105283532) = true := by decide +kernel
-private theorem _rm21 : cfg.checkRM 2 84 0 (-6877353694405766966842) 25872212392596570 43521905990262302 21326423527632672 (-22739189745310018) (-855900178727222) 167974000870356 415971979019100 (-5625970926878984) = true := by decide +kernel
-private theorem _rm22 : cfg.checkRM 2 84 74 (-6878436503512987287190) 25871896571001118 43522704092373438 21327221629743808 (-22738702266341250) (-855102076616086) 167956636843764 415971979019100 (-5625338962132032) = true := by decide +kernel
-theorem paid_oneBoost76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+285920<=t+4*n₀+2*n₁)
-  (hn0:0<=n₀)
-  (hn1:0<=n₁)
-  (hf:0<=f)
-  (hr:0<=r₄)
-  (hElo:0+45000<=E)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hTrade:3936928*n₃+271000*E+979588*tau+1053202355840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hFourthCount:r₄<=n₁)
-  (hBXone0:393693*n₃+728414*E+850122*tau+1101014800000<=4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXone1:393693*n₃+38338*E+1250057*tau+1101013489280<=4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
- refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hn0,hn1,hf,hr,hElo,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hn0,hn1,hf,hr,hElo,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1])
- rcases hq with rfl | rfl
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGlo,hn0,hn1,hf,hr,hElo,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGlo,hn0,hn1,hf,hr,hElo,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGlo,hn0,hn1,hf,hr,hElo,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1]
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGlo,hn0,hn1,hf,hr,hElo,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGlo,hn0,hn1,hf,hr,hElo,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hn0,hn1,hf,hr,hElo,hNoDirect,hTrade,hFourthCount,hBXone0,hBXone1]
-theorem paid_j0Boost76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hr_le:r₄<=f)
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hSites:2*E<=t+tau)
-  (hGlo:2*n₃+285920<=t+4*n₀+2*n₁)
-  (hn0:0<=n₀)
-  (hn1:0<=n₁)
-  (hn3:0<=n₃)
-  (hr:0<=r₄)
-  (hElo:0+45000<=E)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hInvoice:3936928*n₃+283376*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hTrade:3936928*n₃+280376*E+989188*tau+1050266343040<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hFourthCount:r₄<=n₁)
-  (hBXzero0:393693*n₃+38338*E+100359*tau+1101014537856<=4000000*t+5516103*n₀+2257692*n₁+107903*f+426875*r₄)
-  (hBXzero1:393693*n₃+38338*E+100359*tau+1101015062144<=4000000*t+5189310*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXzero2:7480163*n₃+38338*E+100359*tau+1101014013568<=4000000*t+5419336*n₀+3014291*n₁+107903*f+426875*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
- refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hSites,hGlo,hn0,hn1,hn3,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXzero0,hBXzero1,hBXzero2])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hSites,hGlo,hn0,hn1,hn3,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXzero0,hBXzero1,hBXzero2])
- rcases hq with rfl | rfl
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hr_le,hNo,hSites,hGlo,hn0,hn1,hn3,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hr_le,hNo,hSites,hGlo,hn0,hn1,hn3,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hr_le,hNo,hSites,hGlo,hn0,hn1,hn3,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXzero0,hBXzero1,hBXzero2]
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hr_le,hNo,hSites,hGlo,hn0,hn1,hn3,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hr_le,hNo,hSites,hGlo,hn0,hn1,hn3,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hr_le,hNo,hSites,hGlo,hn0,hn1,hn3,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXzero0,hBXzero1,hBXzero2]
-theorem paid_j1All76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+285920<=t+4*n₀+2*n₁)
-  (hn0:0<=n₀)
-  (hn1:0<=n₁)
-  (hn3:0<=n₃)
-  (hf:0<=f)
-  (hr:0<=r₄)
-  (hElo:0+45000<=E)
-  (hLegacy:3936928*n₃+283376*E+1003588*tau+1047959475840<=4000000*t+6291243*n₀+3002490*n₁+56791*f+224671*r₄)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hTrade:3936928*n₃+344000*E+913588*tau+1049008051840<=4000250*t+6291493*n₀+2984740*n₁+76791*f+244671*r₄)
-  (hThird:3936928*n₃+271000*E+979588*tau+1051105203840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hFourthCount:r₄<=n₁)
-  (hBXj10:393693*n₃+38338*E+611756*tau+1101013751424<=4000000*t+11839362*n₀+1850984*n₁+107903*f+426875*r₄)
-  (hBXj11:7480163*n₃+38338*E+100359*tau+1101014275712<=4000000*t+5530656*n₀+1514610*n₁+107903*f+426875*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
- refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hn0,hn1,hn3,hf,hr,hElo,hLegacy,hNoDirect,hTrade,hThird,hFourthCount,hBXj10,hBXj11])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hn0,hn1,hn3,hf,hr,hElo,hLegacy,hNoDirect,hTrade,hThird,hFourthCount,hBXj10,hBXj11])
- rcases hq with rfl | rfl
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGlo,hn0,hn1,hn3,hf,hr,hElo,hLegacy,hNoDirect,hTrade,hThird,hFourthCount,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGlo,hn0,hn1,hn3,hf,hr,hElo,hLegacy,hNoDirect,hTrade,hThird,hFourthCount,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGlo,hn0,hn1,hn3,hf,hr,hElo,hLegacy,hNoDirect,hTrade,hThird,hFourthCount,hBXj10,hBXj11]
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGlo,hn0,hn1,hn3,hf,hr,hElo,hLegacy,hNoDirect,hTrade,hThird,hFourthCount,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGlo,hn0,hn1,hn3,hf,hr,hElo,hLegacy,hNoDirect,hTrade,hThird,hFourthCount,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hn0,hn1,hn3,hf,hr,hElo,hLegacy,hNoDirect,hTrade,hThird,hFourthCount,hBXj10,hBXj11]
-theorem paid_deepY76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hGlo:2*n₃+285920<=t+4*n₀+2*n₁)
-  (hn0:0<=n₀)
-  (hn3:0<=n₃)
-  (hf:0<=f)
-  (hr:0<=r₄)
-  (hElo:0+45000<=E)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hThird:3936928*n₃+383376*E+954588*tau+1048483763840<=4000125*t+6226368*n₀+2925615*n₁+76791*f+244671*r₄)
-  (hFourth:3936928*n₃+158376*E+1173588*tau+1048483763840<=4000125*t+6226368*n₀+3144615*n₁+56791*f+224671*r₄)
-  (hBXdeep0:4477129*n₃+728414*E+1015240*tau+1048580232832<=4000000*t+5761439*n₀+2880727*n₁+107903*f+22467*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
- refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hGlo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBXdeep0])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hGlo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBXdeep0])
- rcases hq with rfl | rfl
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hGlo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hGlo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hGlo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBXdeep0]
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hGlo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hGlo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hGlo,hn0,hn3,hf,hr,hElo,hNoDirect,hThird,hFourth,hBXdeep0]
-theorem uzB {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5669469)
-  (height:mixed q f.F<=42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=285945)
-  (smallOnes:count f.k 1<=262535) (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
-  (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (credit: ∀ z∈S,(2948:ℤ)*G_val f.WF f.k (Az z)+2*(27:ℤ)*(((uhD f).card:ℤ)-(Az z ∩ uhD f).card)<=244549239+1)
-  (surplus:NativeSurplus f den marks):
-  FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q):=
- BP76Core.uzB_credit cert hq f wfLo wfHi height den red cap ev smallOnes S P Az native credit surplus
-end ProximityPrize.SubmissionBinaryLower.ufn.uADfEarlynewdirectrefund376
+
 namespace ProximityPrize.SubmissionBinaryLower.ufn.uADfEarlynewdirecthigh476
 open ubl (wY N)
-open udo (CapWitness)
+open udo (AQc)
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open ucb ubx ucV ucT.Weighted ucZ udR uzs uld ueS ucK
-open ucF (cut)
-open udH (diagonalTop)
+open ucF (MG)
+open udH (AOD)
 open udj (three)
-open udD (G_val)
+open udD (VJ)
 open ucg (count)
-open ucu (exceptionalCount)
+open ucu (VF)
 set_option maxRecDepth 6500
 set_option maxHeartbeats 1950000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-private theorem ufcStep0:
-  affineMoments 1048575 2624 6702 2625 = ![3446625,6029296000,0,6322166038552000,12443603305379974000,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ufcStep1:
-  affineMoments 1048575 2624 6702 6703 = ![14149336,55941389768,0,58658725722050936,272067878494118029568,0,0,0]:=udB_m ufcStep0 (by decide +kernel)
-private theorem ufcStep2:
-  affineMoments 1048575 2624 6702 9327 = ![17592024,82027211400,3012926656,86011660117416024,480706496517567400400,25319251705712551056,24146348744512,3953714296000]:=udB_t ufcStep1 (by decide +kernel)
+private theorem Bcu:
+  PU 1048575 2624 6702 2625=![3446625,6029296000,0,6322166038552000,12443603305379974000,0,0,0]:=
+ AGC (by decide+kernel)
+private theorem Bcv:
+  PU 1048575 2624 6702 6703=![14149336,55941389768,0,58658725722050936,272067878494118029568,0,0,0]:=AGB Bcu (by decide+kernel)
+private theorem Bcw:
+  PU 1048575 2624 6702 9327=![17592024,82027211400,3012926656,86011660117416024,480706496517567400400,25319251705712551056,24146348744512,3953714296000]:=AI6 Bcv (by decide+kernel)
 theorem ufc:
-  affineMoments 1048575 2624 6702 9327 = ![17592024,82027211400,3012926656,86011660117416024,480706496517567400400,25319251705712551056,24146348744512,3953714296000]:=
- ufcStep2
-private theorem ufaStep0:
-  affineMoments 1048575 2623 6698 2624 = ![3444000,6022408000,0,6314943457396000,12424651252426630000,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ufaStep1:
-  affineMoments 1048575 2623 6698 6698 = ![14132139,55834480828,0,58546623708193327,271351496736113654308,0,0,0]:=udB_m ufaStep0 (by decide +kernel)
-private theorem ufaStep2:
-  affineMoments 1048575 2623 6698 6699 = ![14134762,55852049682,0,58565045965837624,271474889017815155614,0,0,0]:=udB_s ufaStep1 (by decide +kernel)
-private theorem ufaStep3:
-  affineMoments 1048575 2623 6698 9321 = ![17574826,81903079699,3009481345,85881498750388151,479716584558217058300,25276094789482472840,24105191054057,3947685005247]:=udB_t ufaStep2 (by decide +kernel)
-private theorem ufaStep4:
-  affineMoments 1048575 2623 6698 9322 = ![17574827,81903089020,3009483968,85881508524153103,479716675659480175892,25276120426067941936,24105215503040,3947691885376]:=udB_s ufaStep3 (by decide +kernel)
+  PU 1048575 2624 6702 9327=![17592024,82027211400,3012926656,86011660117416024,480706496517567400400,25319251705712551056,24146348744512,3953714296000]:=
+ Bcw
+private theorem Bcq:
+  PU 1048575 2623 6698 2624=![3444000,6022408000,0,6314943457396000,12424651252426630000,0,0,0]:=
+ AGC (by decide+kernel)
+private theorem Bcr:
+  PU 1048575 2623 6698 6698=![14132139,55834480828,0,58546623708193327,271351496736113654308,0,0,0]:=AGB Bcq (by decide+kernel)
+private theorem Bcs:
+  PU 1048575 2623 6698 6699=![14134762,55852049682,0,58565045965837624,271474889017815155614,0,0,0]:=AG9 Bcr (by decide+kernel)
+private theorem Bct:
+  PU 1048575 2623 6698 9321=![17574826,81903079699,3009481345,85881498750388151,479716584558217058300,25276094789482472840,24105191054057,3947685005247]:=AI6 Bcs (by decide+kernel)
+private theorem CCs:
+  PU 1048575 2623 6698 9322=![17574827,81903089020,3009483968,85881508524153103,479716675659480175892,25276120426067941936,24105215503040,3947691885376]:=AG9 Bct (by decide+kernel)
 theorem ufa:
-  affineMoments 1048575 2623 6698 9322 = ![17574827,81903089020,3009483968,85881508524153103,479716675659480175892,25276120426067941936,24105215503040,3947691885376]:=
- ufaStep4
-private abbrev cfg : BP76Core.Cfg :=
- ⟨2147,2624,1329,1064,87,6702,17198,18677010359,223339119,708683612,708793820,5939915999411919616,
-  ⟨true,803,10966296407,109,150,428015,8379554610,19343753865,0,0⟩,⟨true,803,10966296407,109,150,428015,8379554610,34498814624,0,0⟩,
+  PU 1048575 2623 6698 9322=![17574827,81903089020,3009483968,85881508524153103,479716675659480175892,25276120426067941936,24105215503040,3947691885376]:=
+ CCs
+private abbrev cfg:BP76Core.SG:=
+ ⟨2147,2624,1329,1064,87,6702,17198,18684587351,225606255,701450745,701560953,5939915999411919616,
+  ⟨true,824,11388693787,105,146,427939,8465931404,19852528039,0,0⟩,⟨true,824,11388693787,105,146,427939,8465931404,35473174590,0,0⟩,
   17592024,82027211400,3012926656,86011660117416024,480706496517567400400,25319251705712551056,24146348744512,3953714296000,
   17574827,81903089020,3009483968,85881508524153103,479716675659480175892,25276120426067941936,24105215503040,3947691885376,
   4921287,75135769429,
   7684225120,19198232441960,7692157809,19222633252761,7700095268,19247055674047,7702401146,19256405240711,22723707925,75312374885150,22759703474,75470119614100,19020909634,59911256722760,18975375708,59724012503880,8411523820,21466133061625,8392319628,21403193247282,8400671048,21429518209330⟩
-private theorem cert : BP76Core.Cert cfg :=
- ⟨ufc,ufa,by decide +kernel,by decide +kernel,by decide,by decide +kernel,
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel)⟩
-abbrev AffinePassFor {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (tau:ℕ) (marks:Bool:=true):Prop:=
- cfg.AffinePassFor f tau marks
-abbrev NativeSurplus {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (d:K[X][X]) (marks:Bool:=true):Prop:=
- cfg.NativeSurplus f d marks
-theorem uzX {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2) (f:Model u₀ u₁ q)
-  (wfLo:5242874<= f.WF) (height:mixed q f.F<=42*q) (cap: ∀ i,f.k i<=3)
+private theorem cert:BP76Core.Cert cfg:=
+ ⟨ufc,ufa,by decide+kernel,by decide+kernel,by decide,by decide+kernel,
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel),
+  ubt.O3 (by decide+kernel)⟩
+abbrev Aek {Kc Kl:I->K} {q:ℕ} (f:Model Kc Kl q) (MW:ℕ) (marks:Bool:=true):Prop:=
+ cfg.Aek f MW marks
+abbrev AYk {Kc Kl:I->K} {q:ℕ} (f:Model Kc Kl q) (d:K[X][X]) (marks:Bool:=true):Prop:=
+ cfg.AYk f d marks
+theorem uzX {Kc Kl:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2) (f:Model Kc Kl q)
+  (ACs:5242874<=f.WF) (height:UT q f.F<=42*q) (Kw:∀ i,f.k i<=3)
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
-  (pass:AffinePassFor f d.natDegree marks):NativeSurplus f d marks:=
- BP76Core.uzX cert hq f wfLo height cap d red pass
-private theorem _aw : cfg.checkAW 9779010450 2624 9773767575 2623 11915351575 (-2658) (-530) 174 = true := by decide +kernel
-private theorem _rm10 : cfg.checkRM 1 5 0 (-3343892937782323875272) 12454909905246796 22332172187773000 11081926867671428 (-13003250497751768) (-161557654030794) 253866718187378 668591963645364 (-2439750484450112) = true := by decide +kernel
-private theorem _rm11 : cfg.checkRM 1 42 0 (-3344856288736699403210) 12454909254978197 22332511116997988 11082266384268382 (-13002362167700668) (-161217550414854) 253758577974728 668591963645364 (-2439861835356928) = true := by decide +kernel
-private theorem _rm12 : cfg.checkRM 1 42 37 (-3345362001054519610794) 12454797904071381 22332849691592036 11082604958862430 (-13002294656588988) (-160878975820806) 253736413949384 668591963645364 (-2439639006163840) = true := by decide +kernel
-private theorem _rm20 : cfg.checkRM 2 10 0 (-6687785870846292595922) 24909819792918765 44664344344033710 22163853719705484 (-26006500977154946) (-323115307833582) 507733436016490 1337183926347300 (-4879500965457536) = true := by decide +kernel
-private theorem _rm21 : cfg.checkRM 2 84 0 (-6689712572755043651798) 24909818492381567 44665022202483686 22164532752899392 (-26004724317052746) (-322435100601702) 507517155591190 1337183926347300 (-4879723667271168) = true := by decide +kernel
-private theorem _rm22 : cfg.checkRM 2 84 74 (-6690723997390684066966) 24909595790567935 44665699351671782 22165209902087488 (-26004589294829386) (-321757951413606) 507472827540502 1337183926347300 (-4879278008884992) = true := by decide +kernel
-theorem paid_oneBoost76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+317220<=t+4*n₀+2*n₁)
-  (hn0:0<=n₀)
-  (hn3:0<=n₃)
+  (pass:Aek f d.natDegree marks):AYk f d marks:=
+ BP76Core.uzX cert hq f ACs height Kw d red pass
+private theorem _aw:cfg.checkAW 9779010450 2624 9773767575 2623 11915008055 (-2658) (-530) 174=true:=by decide+kernel
+private theorem AKD:cfg.checkRM 1 5 0 (-3313909519747674417838) 12327793519007787 22104247985337570 10968823835765904 (-12870537586644238) (-159908516957592) 251275427858756 661768274397288 (-2414849980023616)=true:=by decide+kernel
+private theorem AKE:cfg.checkRM 1 42 0 (-3314873094082319074256) 12327792868739188 22104586914562558 10969163352362858 (-12869649256593138) (-159568413341652) 251167287646106 661768274397288 (-2414961330930432)=true:=by decide+kernel
+private theorem AKF:cfg.checkRM 1 42 37 (-3315378762642748556720) 12327681517832372 22104925489156606 10969501926956906 (-12869581745481458) (-159229838747604) 251145123620762 661768274397288 (-2414738501737344)=true:=by decide+kernel
+private theorem AKG:cfg.checkRM 2 10 0 (-6627819034771086167614) 24655587020440747 44208495939162850 21937647655894436 (-25741075154939886) (-319817033687178) 502550855359246 1323536547851148 (-4829699956604544)=true:=by decide+kernel
+private theorem AKH:cfg.checkRM 2 84 0 (-6629746183440375480450) 24655585719903549 44209173797612826 21938326689088344 (-25739298494837686) (-319136826455298) 502334574933946 1323536547851148 (-4829922658418176)=true:=by decide+kernel
+private theorem AKI:cfg.checkRM 2 84 74 (-6630757520561234445378) 24655363018089917 44209850946800922 21939003838276440 (-25739163472614326) (-318459677267202) 502290246883258 1323536547851148 (-4829477000032000)=true:=by decide+kernel
+theorem Dyx (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (hNo:1000000*t+2284487*n₀+1142110*LG<=1125920*Lc+108072*MW+285001999999)
+  (CEl:2*Lc+318674<=t+4*n₀+2*LG)
+  (Sf:0<=n₀)
+  (hn3:0<=Lc)
   (hE:0<=E)
   (hf:0<=f)
-  (hr:0<=r₄)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hTrade:3936928*n₃+271000*E+979588*tau+1053202355840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hBXone0:393693*n₃+728414*E+850122*tau+1101014800000<=4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXone1:393693*n₃+38338*E+1250057*tau+1101013489280<=4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  (hr:0<=Ts)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (BQp:3936928*Lc+271000*E+979588*MW+1053202355840<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (GWR:393693*Lc+728414*E+850122*MW+1101014800000<=4000000*t+11839362*n₀+5727531*LG+107903*f+426875*Ts)
+  (GWS:393693*Lc+38338*E+1250057*MW+1101013489280<=4000000*t+11839362*n₀+5727531*LG+107903*f+426875*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXone0,hBXone1]
-theorem paid_j0Boost76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+317220<=t+4*n₀+2*n₁)
-  (hn0:0<=n₀)
-  (hn3:0<=n₃)
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem FDB (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (hNo:1000000*t+2284487*n₀+1142110*LG<=1125920*Lc+108072*MW+285001999999)
+  (CEl:2*Lc+318674<=t+4*n₀+2*LG)
+  (Sf:0<=n₀)
+  (hn3:0<=Lc)
   (hE:0<=E)
   (hf:0<=f)
-  (hr:0<=r₄)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hTrade:3936928*n₃+280376*E+989188*tau+1050266343040<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hBXzero0:393693*n₃+38338*E+100359*tau+1101014537856<=4000000*t+5516103*n₀+2257692*n₁+107903*f+426875*r₄)
-  (hBXzero1:393693*n₃+38338*E+100359*tau+1101015062144<=4000000*t+5189310*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXzero2:7480163*n₃+38338*E+100359*tau+1101014013568<=4000000*t+5419336*n₀+3014291*n₁+107903*f+426875*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  (hr:0<=Ts)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (BQp:3936928*Lc+280376*E+989188*MW+1050266343040<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (GUy:393693*Lc+38338*E+100359*MW+1101014537856<=4000000*t+5516103*n₀+2257692*LG+107903*f+426875*Ts)
+  (GUz:393693*Lc+38338*E+100359*MW+1101015062144<=4000000*t+5189310*n₀+5727531*LG+107903*f+426875*Ts)
+  (GU0:7480163*Lc+38338*E+100359*MW+1101014013568<=4000000*t+5419336*n₀+3014291*LG+107903*f+426875*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXzero0,hBXzero1,hBXzero2])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXzero0,hBXzero1,hBXzero2])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXzero0,hBXzero1,hBXzero2]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hTrade,hBXzero0,hBXzero1,hBXzero2]
-theorem paid_j1All76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hr_le:r₄<=f)
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+317220<=t+4*n₀+2*n₁)
-  (hn0:0<=n₀)
-  (hn3:0<=n₃)
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem FDQ (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (K2:-1*LG<=0)
+  (BDv:Ts<=f)
+  (hNo:1000000*t+2284487*n₀+1142110*LG<=1125920*Lc+108072*MW+285001999999)
+  (CEl:2*Lc+318674<=t+4*n₀+2*LG)
+  (Sf:0<=n₀)
+  (hn3:0<=Lc)
   (hf:0<=f)
-  (hr:0<=r₄)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hTrade:3936928*n₃+344000*E+913588*tau+1049008051840<=4000250*t+6291493*n₀+2984740*n₁+76791*f+244671*r₄)
-  (hThird:3936928*n₃+271000*E+979588*tau+1051105203840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hFourth:3856928*n₃+194000*E+1083588*tau+1049008051840<=4000250*t+6371493*n₀+3094740*n₁+56791*f+224671*r₄)
-  (hBXj10:393693*n₃+38338*E+611756*tau+1101013751424<=4000000*t+11839362*n₀+1850984*n₁+107903*f+426875*r₄)
-  (hBXj11:7480163*n₃+38338*E+100359*tau+1101014275712<=4000000*t+5530656*n₀+1514610*n₁+107903*f+426875*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  (hr:0<=Ts)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (BQp:3936928*Lc+344000*E+913588*MW+1049008051840<=4000250*t+6291493*n₀+2984740*LG+76791*f+244671*Ts)
+  (CMF:3936928*Lc+271000*E+979588*MW+1051105203840<=4000250*t+6291493*n₀+3014740*LG+56791*f+224671*Ts)
+  (CL8:3856928*Lc+194000*E+1083588*MW+1049008051840<=4000250*t+6371493*n₀+3094740*LG+56791*f+224671*Ts)
+  (GYH:393693*Lc+38338*E+611756*MW+1101013751424<=4000000*t+11839362*n₀+1850984*LG+107903*f+426875*Ts)
+  (GYI:7480163*Lc+38338*E+100359*MW+1101014275712<=4000000*t+5530656*n₀+1514610*LG+107903*f+426875*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hNoDirect,hTrade,hThird,hFourth,hBXj10,hBXj11])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hNoDirect,hTrade,hThird,hFourth,hBXj10,hBXj11])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hNoDirect,hTrade,hThird,hFourth,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hNoDirect,hTrade,hThird,hFourth,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hNoDirect,hTrade,hThird,hFourth,hBXj10,hBXj11]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hNoDirect,hTrade,hThird,hFourth,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hNoDirect,hTrade,hThird,hFourth,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hr_le,hNo,hGlo,hn0,hn3,hf,hr,hNoDirect,hTrade,hThird,hFourth,hBXj10,hBXj11]
-theorem paid_deepY76 (q:ℕ) (hq:q=1\/q=2)
-  {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hGlo:2*n₃+317220<=t+4*n₀+2*n₁)
-  (hn0:0<=n₀)
-  (hn3:0<=n₃)
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem FDP (q:ℕ) (hq:q=1\/q=2)
+  {t n₀ LG Lc E f Ts MW:ℤ}
+  (CEl:2*Lc+318674<=t+4*n₀+2*LG)
+  (Sf:0<=n₀)
+  (hn3:0<=Lc)
   (hE:0<=E)
   (hf:0<=f)
-  (hr:0<=r₄)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hThird:3936928*n₃+383376*E+954588*tau+1048483763840<=4000125*t+6226368*n₀+2925615*n₁+76791*f+244671*r₄)
-  (hFourth:3936928*n₃+158376*E+1173588*tau+1048483763840<=4000125*t+6226368*n₀+3144615*n₁+56791*f+224671*r₄)
-  (hBXdeep0:4477129*n₃+728414*E+1015240*tau+1048580232832<=4000000*t+5761439*n₀+2880727*n₁+107903*f+22467*r₄):
-  cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
- unfold BP76Core.Cfg.AffinePass
+  (hr:0<=Ts)
+  (BNW:4000000*t+6291243*n₀+3002490*LG+113582*f+449342*Ts<=3936928*Lc+283376*E+1003588*MW+1051556877951)
+  (CMF:3936928*Lc+383376*E+954588*MW+1048483763840<=4000125*t+6226368*n₀+2925615*LG+76791*f+244671*Ts)
+  (CL8:3936928*Lc+158376*E+1173588*MW+1048483763840<=4000125*t+6226368*n₀+3144615*LG+56791*f+224671*Ts)
+  (GUx:4477129*Lc+728414*E+1015240*MW+1048580232832<=4000000*t+5761439*n₀+2880727*LG+107903*f+22467*Ts):
+  cfg.AVA q t n₀ LG Lc E f Ts MW:=by
+ unfold BP76Core.SG.AVA
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBXdeep0])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBXdeep0])
+ .exact BP76Core.AVy _aw n₀ LG Lc E f MW (by linarith)
+ .exact BP76Core.AVz _aw t n₀ LG Lc E f MW (by linarith)
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBXdeep0]
+  .rw [BP76Core.UH AKD];linarith
+  .rw [BP76Core.UH AKE];linarith
+  .rw [BP76Core.UH AKF];linarith
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hGlo,hn0,hn3,hE,hf,hr,hNoDirect,hThird,hFourth,hBXdeep0]
-theorem uzB {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5669469)
-  (height:mixed q f.F<=42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=285945)
-  (smallOnes:count f.k 1<=262535) (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
-  (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<82131)
-  (surplus:NativeSurplus f den marks):
-  FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q):=
- BP76Core.uzB_gap cert 82131 (by decide) hq f wfLo wfHi height den red cap ev smallOnes S P Az native gap surplus
+  .rw [BP76Core.UH AKG];linarith
+  .rw [BP76Core.UH AKH];linarith
+  .rw [BP76Core.UH AKI];linarith
+theorem uzB {Kc Kl:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
+  (f:Model Kc Kl q) (ACs:5242874<=f.WF) (ALl:f.WF<=5671550)
+  (height:UT q f.F<=42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
+  (Kw:∀ i,f.k i<=3) (ev:VF f+3*(three f).card<=289413)
+  (BIY:count f.k 1<=262535) (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
+  (native:∀ z∈S,Nonempty (yK f z (P z) (Az z)))
+  (O1:∀ z∈S,VJ f.WF f.k (Az z)<82995)
+  (AN3:AYk f den marks):
+  AFe Kc Kl q S P Az (5940000000000000000*q-500000000*q-ASq q-ASp q):=
+ BP76Core.DPj cert 82995 (by decide) hq f ACs ALl height den red Kw ev BIY S P Az native O1 AN3
 end ProximityPrize.SubmissionBinaryLower.ufn.uADfEarlynewdirecthigh476
-namespace ProximityPrize.SubmissionBinaryLower.ufn.J60
+namespace ProximityPrize.SubmissionBinaryLower.ufn.vA
 open ubQ.Jet60
 set_option maxHeartbeats 12500000
 set_option maxRecDepth 7000
-def f4Rdeep0 : Rate:=⟨13184858,2103729,39369,190682,10790,1383987,42687⟩
-theorem f4Ldeep0k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:bpHdeep0 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ) :
+def Dmx:SK:=⟨13184858,2103729,39369,190682,10790,1383987,42687⟩
+theorem Odz (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:Flp H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ):
  0<=2392831*H+1607169*a+10790*i+42687*m-190682*x0+3223410*xC-305855*y+4082680*ρ-3999994*τ+13184858:=by
- obtain ⟨⟨_,f4_1⟩,f5,_,f7,f9,f10,_,_,f13,f14,f15,f16,_,⟨_,f19_1⟩,f20,_,f22,f23,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_⟩:=hh
- by_contra! bad0
- have bad : 0<=-2392831*H-1607169*a-10790*i-42687*m+190682*x0-3223410*xC+305855*y-4082680*ρ+3999994*τ-13184859:=by clear * - bad0;omega
- rcases f23 with f23|f23|f23<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(rcases f22 with f22|f22<;>linarith);linarith]);linarith;linarith]
-theorem f4Sdeep0k0 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 0 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2<= j) :
- 0<=204134*((8*a+20*ρ-8*τ))+2392831*(H)-25903*(a)-305855*(y)-2366922*(τ)+3223410*(ucQ76 2 τ)+10790*(i)+42687*(m)-190682*((a%2))+13184858:=by
- have hL:=f4Ldeep0k0 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bpFdeep0 s dv info lev)
+ obtain ⟨⟨_,f4_1⟩,f5,_,f7,f9,MX,_,_,Mv,Qf,Rc,TZ,_,⟨_,f19_1⟩,Ko,_,RF,Uw,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_⟩:=hh
+ by_contra! lY
+ have KG:0<=-2392831*H-1607169*a-10790*i-42687*m+190682*x0-3223410*xC+305855*y-4082680*ρ+3999994*τ-13184859:=OC lY
+ rcases Uw with Uw|Uw|Uw<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(rcases RF with RF|RF<;>linarith);linarith]);linarith;linarith]
+theorem Od9 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
+ (s:YC 0 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
+ (info:AJC j a ρ τ y t φ) (OA:2<=j):
+ 0<=204134*((8*a+20*ρ-8*τ))+2392831*(H)-25903*(a)-305855*(y)-2366922*(τ)+3223410*(SB 2 τ)+10790*(i)+42687*(m)-190682*((a%2))+13184858:=by
+ have hL:=Odz _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (HUB s dv info OA)
  linarith only[hL]
-theorem f4Ldeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpHdeep1 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ) :
+theorem Od0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:Flq H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ):
  0<=2392831*H+1607169*a+10790*i+42687*m-190682*x0+3223410*xC-305855*y+4082680*ρ-3999994*τ+2103729:=by
- obtain ⟨⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨f11,f11_1⟩,f13,f14,f15,f16,f17,f18,⟨f19,f19_1⟩,f20,f21,f22,f26,⟨f31,f31_1⟩,⟨f32,f32_1⟩,⟨f33,f33_1⟩,⟨f35,f35_1⟩,f42,f43,f97,⟨f111,_⟩,_,⟨gdv,_⟩,⟨gC,_⟩,⟨g1,g1_1⟩,⟨g2,g2_1⟩,⟨g3,_⟩,_,⟨g7,g7_1⟩,⟨g8,_⟩⟩:=hh
- by_contra! bad0
- have bad : 0<=-2392831*H-1607169*a-10790*i-42687*m+190682*x0-3223410*xC+305855*y-4082680*ρ+3999994*τ-2103730:=by clear * - bad0;omega
- rcases f26 with f26|⟨f26,f26_1⟩<;>[(rcases f21 with f21|f21|f21|f21<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(rcases f22 with f22|f22<;>[linarith;(cases bpT x1 2<;>[(cases bpT x4 1<;>[(cases bpT x5 0<;>[linarith;(cases bpT x6 0<;>[linarith;(cases bpT ρ 0<;>linarith)])]);linarith]);(cases bpT x6 1<;>[linarith;(cases bpT x3 2<;>[linarith;(cases bpT x4 2<;>[linarith;(cases bpT x6 2<;>[linarith;(cases bpT x3 3<;>[linarith;(cases bpT x1 5<;>[linarith;(cases bpT x4 3<;>[linarith;(cases bpT x5 7<;>[linarith;(cases bpT ρ (-5)<;>linarith)])])])])])])])])])]);linarith]);(rcases f42 with f42|f42|f42|f42|f42|f42|f42|f42<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases bpT ρ 0<;>[linarith;(cases bpT t 0<;>linarith)]);linarith]);linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases bpT ρ 0<;>[linarith;(cases bpT t 0<;>linarith)]);linarith]);linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith;(rcases f43 with f43|f43|f43|f43|f43|f43|f43|f43<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases bpT x5 0<;>[linarith;(cases bpT x6 0<;>[linarith;(cases bpT ρ 0<;>linarith)])]);linarith]);linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases bpT x5 0<;>[linarith;(cases bpT x6 0<;>[linarith;(cases bpT ρ 0<;>linarith)])]);linarith]);linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith;(cases bpT x1 1<;>[(cases bpT x6 0<;>[linarith;(cases bpT t 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases bpT ρ 0<;>linarith);(cases bpT x2 1<;>linarith)]);(cases bpT x3 0<;>[linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases bpT x2 1<;>linarith)])])])]);(cases bpT x3 0<;>[(rcases f17 with f17|f17|f17<;>[(cases bpT x2 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);(cases bpT x2 3<;>linarith);linarith]);(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases bpT x2 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases bpT t 1<;>linarith);linarith]);linarith]);(cases bpT x2 2<;>linarith);(cases bpT x4 1<;>linarith);(cases bpT x1 3<;>[(cases bpT x4 2<;>linarith);(cases bpT x4 2<;>[linarith;(cases bpT x1 4<;>[(cases bpT x3 2<;>linarith);(cases bpT x5 4<;>[(cases bpT x3 2<;>linarith);(cases bpT x6 2<;>[linarith;(cases bpT ρ (-1)<;>linarith)])])])])]);(cases bpT x4 1<;>[linarith;(cases bpT x5 1<;>[linarith;(cases bpT x2 1<;>linarith)])]);(cases bpT x1 2<;>[linarith;(cases bpT ρ 0<;>[(cases bpT x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases bpT x1 3<;>[(cases bpT x4 2<;>linarith);(cases bpT t 4<;>linarith)])]);(cases bpT x5 4<;>[linarith;(cases bpT x6 2<;>[linarith;(cases bpT x1 4<;>[linarith;(cases bpT x0 1<;>[(cases bpT a 9<;>[(cases bpT ρ (-1)<;>linarith);linarith]);(cases bpT t 5<;>linarith)])])])])]);(cases bpT x5 1<;>[linarith;(cases bpT xC 1<;>[(cases bpT x3 1<;>[linarith;(cases bpT t 3<;>[(cases bpT x5 2<;>[linarith;(cases bpT x6 1<;>[linarith;(cases bpT τ 2<;>linarith)])]);linarith])]);(cases bpT x2 2<;>linarith)])])])]);(cases bpT x4 1<;>linarith);(cases bpT x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases bpT x1 3<;>[(cases bpT x4 2<;>linarith);(cases bpT t 4<;>linarith)])]);(cases bpT x5 4<;>[linarith;(cases bpT x6 2<;>[linarith;(cases bpT x1 4<;>[linarith;(cases bpT x0 1<;>[(cases bpT a 9<;>[(cases bpT ρ (-1)<;>linarith);linarith]);(cases bpT t 5<;>linarith)])])])])]);linarith;linarith])])]);(cases bpT x1 1<;>[(cases bpT x5 0<;>[linarith;(cases bpT t 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases bpT ρ 0<;>linarith);(cases bpT x2 1<;>linarith)]);(cases bpT x3 0<;>[linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases bpT x2 1<;>linarith)])])])]);(cases bpT x3 0<;>[(rcases f17 with f17|f17|f17<;>[(cases bpT x2 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);(cases bpT x2 3<;>linarith);linarith]);(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases bpT x2 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases bpT t 1<;>linarith);linarith]);linarith]);(cases bpT x2 2<;>linarith);(cases bpT x4 1<;>linarith);(cases bpT x1 3<;>[(cases bpT x4 2<;>linarith);(cases bpT x4 2<;>[linarith;(cases bpT x1 4<;>[(cases bpT x6 2<;>linarith);(cases bpT x5 4<;>[(cases bpT x3 2<;>linarith);(cases bpT ρ (-1)<;>linarith)])])])]);(cases bpT x4 1<;>[linarith;(cases bpT x5 1<;>[linarith;(cases bpT x6 1<;>linarith)])]);(cases bpT x1 2<;>[linarith;(cases bpT x6 1<;>[linarith;(cases bpT t 3<;>[(cases bpT x2 1<;>linarith);(cases bpT x1 3<;>[(cases bpT x4 2<;>linarith);(cases bpT x4 2<;>[linarith;(cases bpT x1 4<;>[(cases bpT x6 2<;>linarith);(cases bpT x5 4<;>[(cases bpT x3 2<;>linarith);(cases bpT ρ (-1)<;>linarith)])])])])])])]);(cases bpT x4 1<;>linarith);(cases bpT x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases bpT x1 3<;>[(cases bpT x4 2<;>linarith);(cases bpT t 4<;>linarith)])]);(cases bpT x5 4<;>[linarith;(cases bpT x1 4<;>[linarith;(cases bpT x0 1<;>[(cases bpT a 9<;>[(cases bpT ρ (-1)<;>linarith);linarith]);(cases bpT t 5<;>linarith)])])])]);linarith;linarith])])])]);(rcases f43 with f43|f43|f43|f43|f43|f43|f43|f43<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases bpT ρ 0<;>[linarith;(cases bpT t 0<;>linarith)]);linarith]);linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases bpT ρ 0<;>[linarith;(cases bpT t 0<;>linarith)]);linarith]);linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith;(cases bpT x1 1<;>[(cases bpT x6 0<;>[linarith;(cases bpT t 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases bpT ρ 0<;>linarith);(cases bpT x2 1<;>linarith)]);(cases bpT x3 0<;>[linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases bpT x2 1<;>linarith)])])])]);(cases bpT x3 0<;>[(rcases f17 with f17|f17|f17<;>[(cases bpT x2 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);(cases bpT x2 3<;>linarith);linarith]);(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases bpT x2 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases bpT t 1<;>linarith);linarith]);linarith]);(cases bpT x2 2<;>linarith);(cases bpT x4 1<;>linarith);(cases bpT x1 3<;>[(cases bpT x4 2<;>linarith);(cases bpT x4 2<;>[linarith;(cases bpT x1 4<;>[(cases bpT x3 2<;>linarith);(cases bpT x6 2<;>[linarith;(cases bpT ρ (-1)<;>linarith)])])])]);(cases bpT x4 1<;>[linarith;(cases bpT x2 1<;>linarith)]);(cases bpT x1 2<;>[linarith;(cases bpT ρ 0<;>[(cases bpT x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases bpT x1 3<;>[(cases bpT x4 2<;>linarith);(cases bpT t 4<;>linarith)])]);(cases bpT x6 2<;>[linarith;(cases bpT x1 4<;>[linarith;(cases bpT x0 1<;>[(cases bpT a 9<;>[(cases bpT ρ (-1)<;>linarith);linarith]);(cases bpT t 5<;>linarith)])])])]);(cases bpT xC 1<;>[(cases bpT x3 1<;>[linarith;(cases bpT t 3<;>[(cases bpT x6 1<;>[linarith;(cases bpT τ 2<;>linarith)]);linarith])]);(cases bpT x2 2<;>linarith)])])]);(cases bpT x4 1<;>linarith);(cases bpT x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases bpT x1 3<;>[(cases bpT x4 2<;>linarith);(cases bpT t 4<;>linarith)])]);(cases bpT x6 2<;>[linarith;(cases bpT x1 4<;>[linarith;(cases bpT x0 1<;>[(cases bpT a 9<;>[(cases bpT ρ (-1)<;>linarith);linarith]);(cases bpT t 5<;>linarith)])])])]);linarith;linarith])])]);(cases bpT x6 0<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases bpT x2 2<;>[linarith;(rcases f17 with f17|f17|f17<;>[linarith;(cases bpT x2 3<;>[linarith;(cases bpT x3 (-4)<;>[(cases bpT x6 (-2)<;>[(rcases f18 with f18|f18|f18<;>[linarith;(cases bpT x2 5<;>linarith);linarith]);linarith]);(cases bpT t 1<;>[linarith;(cases bpT x1 1<;>[linarith;(cases bpT x4 1<;>[linarith;(cases bpT x1 2<;>[linarith;(cases bpT ρ 2<;>linarith)])])])])])]);linarith])])]);(cases bpT x1 1<;>[(cases bpT t 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases bpT ρ 0<;>linarith);(cases bpT x2 1<;>linarith)]);(cases bpT x3 0<;>[linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases bpT x2 1<;>linarith)])])]);(cases bpT x3 0<;>[(rcases f17 with f17|f17|f17<;>[(cases bpT x2 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);(cases bpT x2 3<;>linarith);linarith]);(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases bpT x2 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases bpT t 1<;>linarith);linarith]);linarith]);(cases bpT x2 2<;>linarith);(cases bpT x4 1<;>linarith);(cases bpT x1 3<;>[(cases bpT x4 2<;>linarith);(cases bpT x4 2<;>[linarith;(cases bpT x1 4<;>[(cases bpT x3 2<;>linarith);(cases bpT ρ (-1)<;>[linarith;(cases bpT x3 2<;>linarith)])])])]);(cases bpT x4 1<;>[linarith;(cases bpT x6 1<;>linarith)]);(cases bpT x1 2<;>[linarith;(cases bpT ρ 0<;>[(cases bpT x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases bpT x1 3<;>[(cases bpT x4 2<;>linarith);(cases bpT t 4<;>linarith)])]);(cases bpT x1 4<;>[(cases bpT t 4<;>linarith);(cases bpT x0 1<;>[(cases bpT a 9<;>[(cases bpT ρ (-1)<;>linarith);linarith]);(cases bpT t 5<;>linarith)])])]);(cases bpT x6 1<;>[linarith;(cases bpT x0 1<;>[(cases bpT x1 3<;>[(cases bpT τ 2<;>linarith);linarith]);(cases bpT t 3<;>linarith)])])])]);(cases bpT x4 1<;>linarith);(cases bpT x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases bpT x1 3<;>[(cases bpT x4 2<;>linarith);(cases bpT t 4<;>linarith)])]);(cases bpT x1 4<;>[(cases bpT t 4<;>linarith);(cases bpT x0 1<;>[(cases bpT a 9<;>[(cases bpT ρ (-1)<;>linarith);linarith]);(cases bpT t 5<;>linarith)])])]);linarith;linarith])])])])])]);(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(rcases f22 with f22|f22<;>[linarith;(cases bpT x1 2<;>[(cases bpT x4 1<;>[(cases bpT x5 0<;>[linarith;(cases bpT x6 0<;>[linarith;(cases bpT ρ 0<;>linarith)])]);linarith]);(cases bpT x6 1<;>[linarith;(cases bpT x3 2<;>[linarith;(cases bpT x4 2<;>[linarith;(cases bpT x6 2<;>[linarith;(cases bpT x3 3<;>[linarith;(cases bpT x1 5<;>[linarith;(cases bpT x4 3<;>[linarith;(cases bpT x5 7<;>[linarith;(cases bpT ρ (-5)<;>linarith)])])])])])])])])])]);(rcases f43 with f43|f43|f43|f43|f43|f43|f43|f43<;>[linarith;linarith;linarith;linarith;linarith;linarith;(cases bpT x2 1<;>[linarith;(cases bpT x6 0<;>[linarith;(cases bpT t 1<;>[linarith;(cases bpT x1 1<;>[linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[linarith;linarith;(cases bpT x4 1<;>linarith);(cases bpT x1 3<;>[linarith;(cases bpT t 4<;>[(cases bpT x4 2<;>linarith);(cases bpT x1 4<;>[linarith;(cases bpT t 5<;>[(cases bpT x5 4<;>linarith);(cases bpT x1 5<;>linarith)])])])]);(cases bpT x4 1<;>linarith);(cases bpT x1 2<;>[linarith;(cases bpT t 3<;>[(cases bpT x3 1<;>linarith);(cases bpT x1 3<;>[linarith;(cases bpT t 4<;>[(cases bpT x4 2<;>linarith);(cases bpT x1 4<;>[linarith;(cases bpT t 5<;>[(cases bpT x5 4<;>linarith);(cases bpT x1 5<;>linarith)])])])])])]);(cases bpT x4 1<;>linarith);(cases bpT x1 4<;>[linarith;(cases bpT t 5<;>[(cases bpT x5 4<;>linarith);(cases bpT x1 5<;>linarith)])]);linarith;linarith])])])])]);(cases bpT x2 1<;>[linarith;(rcases f42 with f42|f42|f42|f42|f42|f42|f42|f42<;>[linarith;linarith;linarith;linarith;linarith;linarith;(cases bpT x5 0<;>[linarith;(cases bpT t 1<;>[linarith;(cases bpT x1 1<;>[linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[linarith;linarith;(cases bpT x4 1<;>linarith);(cases bpT x1 3<;>[linarith;(cases bpT t 4<;>[(cases bpT x4 2<;>linarith);(cases bpT x1 4<;>[linarith;(cases bpT t 5<;>[(cases bpT x5 4<;>linarith);(cases bpT x1 5<;>linarith)])])])]);(cases bpT x4 1<;>linarith);(cases bpT x1 2<;>[linarith;(cases bpT t 3<;>[(cases bpT x6 1<;>linarith);(cases bpT x1 3<;>[linarith;(cases bpT t 4<;>[(cases bpT x4 2<;>linarith);(cases bpT x1 4<;>[linarith;(cases bpT t 5<;>[(cases bpT x5 4<;>linarith);(cases bpT x1 5<;>linarith)])])])])])]);(cases bpT x4 1<;>linarith);(cases bpT x6 2<;>[linarith;(cases bpT x1 4<;>[linarith;(cases bpT t 5<;>[linarith;(cases bpT x1 5<;>linarith)])])]);linarith;linarith])])])]);(cases bpT t 1<;>[(cases bpT x3 0<;>linarith);(cases bpT x1 1<;>[linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[linarith;linarith;(cases bpT x4 1<;>linarith);(cases bpT x1 3<;>[linarith;(cases bpT t 4<;>[(cases bpT x4 2<;>linarith);(cases bpT x1 4<;>[linarith;(cases bpT t 5<;>[(cases bpT ρ (-1)<;>linarith);(cases bpT x1 5<;>linarith)])])])]);(cases bpT x4 1<;>linarith);(cases bpT x1 2<;>[linarith;(cases bpT t 3<;>[(cases bpT x3 1<;>linarith);(cases bpT x1 3<;>[linarith;(cases bpT t 4<;>[(cases bpT x4 2<;>linarith);(cases bpT x1 4<;>[linarith;(cases bpT t 5<;>[(cases bpT ρ (-1)<;>linarith);(cases bpT x1 5<;>linarith)])])])])])]);(cases bpT x4 1<;>linarith);(cases bpT x1 4<;>[linarith;(cases bpT t 5<;>[(cases bpT ρ (-1)<;>linarith);(cases bpT x1 5<;>linarith)])]);linarith;linarith])])])])])])]);(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases bpT x5 1<;>[(cases bpT x6 0<;>[linarith;(cases bpT x1 1<;>[(cases bpT ρ 0<;>linarith);linarith])]);(cases bpT x4 1<;>[linarith;(cases bpT x3 2<;>linarith)])]);linarith])]);(rcases f43 with f43|f43|f43|f43|f43|f43|f43|f43<;>[linarith;linarith;linarith;linarith;linarith;linarith;linarith;(rcases f42 with f42|f42|f42|f42|f42|f42|f42|f42<;>[linarith;linarith;linarith;linarith;linarith;linarith;linarith;(cases bpT x4 1<;>linarith)])])]
-theorem f4Sdeep0k1 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 1 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2<= j) :
- 0<=204134*((8*a+20*ρ-8*τ))+2392831*(H)-25903*(a)-305855*(y)-2366922*(τ)+3223410*(ucQ76 2 τ)+10790*(i)+42687*(m)-190682*((a%2))+2103729:=by
- have hL:=f4Ldeep0k1 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bpFdeep1 s dv info lev)
+ obtain ⟨⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,MX,⟨Pt,f11_1⟩,Mv,Qf,Rc,TZ,OO,W8,⟨MQ,f19_1⟩,Ko,Om,RF,PA,⟨Rm,f31_1⟩,⟨yQ,f32_1⟩,⟨XJ,f33_1⟩,⟨Xc,f35_1⟩,qG,XW,Pl,⟨ALO,_⟩,_,⟨gdv,_⟩,⟨gC,_⟩,⟨g1,g1_1⟩,⟨g2,g2_1⟩,⟨g3,_⟩,_,⟨g7,g7_1⟩,⟨g8,_⟩⟩:=hh
+ by_contra! lY
+ have KG:0<=-2392831*H-1607169*a-10790*i-42687*m+190682*x0-3223410*xC+305855*y-4082680*ρ+3999994*τ-2103730:=OC lY
+ rcases PA with PA|⟨PA,f26_1⟩<;>[(rcases Om with Om|Om|Om|Om<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(rcases RF with RF|RF<;>[linarith;(cases KO x1 2<;>[(cases KO x4 1<;>[(cases KO x5 0<;>[linarith;(cases KO x6 0<;>[linarith;(cases KO ρ 0<;>linarith)])]);linarith]);(cases KO x6 1<;>[linarith;(cases KO x3 2<;>[linarith;(cases KO x4 2<;>[linarith;(cases KO x6 2<;>[linarith;(cases KO x3 3<;>[linarith;(cases KO x1 5<;>[linarith;(cases KO x4 3<;>[linarith;(cases KO x5 7<;>[linarith;(cases KO ρ (-5)<;>linarith)])])])])])])])])])]);linarith]);(rcases qG with qG|qG|qG|qG|qG|qG|qG|qG<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(cases KO ρ 0<;>[linarith;(cases KO t 0<;>linarith)]);linarith]);linarith;(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(cases KO ρ 0<;>[linarith;(cases KO t 0<;>linarith)]);linarith]);linarith;(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>linarith);linarith;(rcases XW with XW|XW|XW|XW|XW|XW|XW|XW<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(cases KO x5 0<;>[linarith;(cases KO x6 0<;>[linarith;(cases KO ρ 0<;>linarith)])]);linarith]);linarith;(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(cases KO x5 0<;>[linarith;(cases KO x6 0<;>[linarith;(cases KO ρ 0<;>linarith)])]);linarith]);linarith;(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>linarith);linarith;(cases KO x1 1<;>[(cases KO x6 0<;>[linarith;(cases KO t 1<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(cases KO ρ 0<;>linarith);(cases KO x2 1<;>linarith)]);(cases KO x3 0<;>[linarith;(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[linarith;(cases KO x2 1<;>linarith)])])])]);(cases KO x3 0<;>[(rcases OO with OO|OO|OO<;>[(cases KO x2 2<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>linarith);linarith]);(cases KO x2 3<;>linarith);linarith]);(rcases Pl with Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl<;>[(cases KO x2 1<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(cases KO t 1<;>linarith);linarith]);linarith]);(cases KO x2 2<;>linarith);(cases KO x4 1<;>linarith);(cases KO x1 3<;>[(cases KO x4 2<;>linarith);(cases KO x4 2<;>[linarith;(cases KO x1 4<;>[(cases KO x3 2<;>linarith);(cases KO x5 4<;>[(cases KO x3 2<;>linarith);(cases KO x6 2<;>[linarith;(cases KO ρ (-1)<;>linarith)])])])])]);(cases KO x4 1<;>[linarith;(cases KO x5 1<;>[linarith;(cases KO x2 1<;>linarith)])]);(cases KO x1 2<;>[linarith;(cases KO ρ 0<;>[(cases KO x3 2<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[linarith;(cases KO x1 3<;>[(cases KO x4 2<;>linarith);(cases KO t 4<;>linarith)])]);(cases KO x5 4<;>[linarith;(cases KO x6 2<;>[linarith;(cases KO x1 4<;>[linarith;(cases KO x0 1<;>[(cases KO a 9<;>[(cases KO ρ (-1)<;>linarith);linarith]);(cases KO t 5<;>linarith)])])])])]);(cases KO x5 1<;>[linarith;(cases KO xC 1<;>[(cases KO x3 1<;>[linarith;(cases KO t 3<;>[(cases KO x5 2<;>[linarith;(cases KO x6 1<;>[linarith;(cases KO τ 2<;>linarith)])]);linarith])]);(cases KO x2 2<;>linarith)])])])]);(cases KO x4 1<;>linarith);(cases KO x3 2<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[linarith;(cases KO x1 3<;>[(cases KO x4 2<;>linarith);(cases KO t 4<;>linarith)])]);(cases KO x5 4<;>[linarith;(cases KO x6 2<;>[linarith;(cases KO x1 4<;>[linarith;(cases KO x0 1<;>[(cases KO a 9<;>[(cases KO ρ (-1)<;>linarith);linarith]);(cases KO t 5<;>linarith)])])])])]);linarith;linarith])])]);(cases KO x1 1<;>[(cases KO x5 0<;>[linarith;(cases KO t 1<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(cases KO ρ 0<;>linarith);(cases KO x2 1<;>linarith)]);(cases KO x3 0<;>[linarith;(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[linarith;(cases KO x2 1<;>linarith)])])])]);(cases KO x3 0<;>[(rcases OO with OO|OO|OO<;>[(cases KO x2 2<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>linarith);linarith]);(cases KO x2 3<;>linarith);linarith]);(rcases Pl with Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl<;>[(cases KO x2 1<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(cases KO t 1<;>linarith);linarith]);linarith]);(cases KO x2 2<;>linarith);(cases KO x4 1<;>linarith);(cases KO x1 3<;>[(cases KO x4 2<;>linarith);(cases KO x4 2<;>[linarith;(cases KO x1 4<;>[(cases KO x6 2<;>linarith);(cases KO x5 4<;>[(cases KO x3 2<;>linarith);(cases KO ρ (-1)<;>linarith)])])])]);(cases KO x4 1<;>[linarith;(cases KO x5 1<;>[linarith;(cases KO x6 1<;>linarith)])]);(cases KO x1 2<;>[linarith;(cases KO x6 1<;>[linarith;(cases KO t 3<;>[(cases KO x2 1<;>linarith);(cases KO x1 3<;>[(cases KO x4 2<;>linarith);(cases KO x4 2<;>[linarith;(cases KO x1 4<;>[(cases KO x6 2<;>linarith);(cases KO x5 4<;>[(cases KO x3 2<;>linarith);(cases KO ρ (-1)<;>linarith)])])])])])])]);(cases KO x4 1<;>linarith);(cases KO x3 2<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[linarith;(cases KO x1 3<;>[(cases KO x4 2<;>linarith);(cases KO t 4<;>linarith)])]);(cases KO x5 4<;>[linarith;(cases KO x1 4<;>[linarith;(cases KO x0 1<;>[(cases KO a 9<;>[(cases KO ρ (-1)<;>linarith);linarith]);(cases KO t 5<;>linarith)])])])]);linarith;linarith])])])]);(rcases XW with XW|XW|XW|XW|XW|XW|XW|XW<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(cases KO ρ 0<;>[linarith;(cases KO t 0<;>linarith)]);linarith]);linarith;(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(cases KO ρ 0<;>[linarith;(cases KO t 0<;>linarith)]);linarith]);linarith;(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>linarith);linarith;(cases KO x1 1<;>[(cases KO x6 0<;>[linarith;(cases KO t 1<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(cases KO ρ 0<;>linarith);(cases KO x2 1<;>linarith)]);(cases KO x3 0<;>[linarith;(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[linarith;(cases KO x2 1<;>linarith)])])])]);(cases KO x3 0<;>[(rcases OO with OO|OO|OO<;>[(cases KO x2 2<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>linarith);linarith]);(cases KO x2 3<;>linarith);linarith]);(rcases Pl with Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl<;>[(cases KO x2 1<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(cases KO t 1<;>linarith);linarith]);linarith]);(cases KO x2 2<;>linarith);(cases KO x4 1<;>linarith);(cases KO x1 3<;>[(cases KO x4 2<;>linarith);(cases KO x4 2<;>[linarith;(cases KO x1 4<;>[(cases KO x3 2<;>linarith);(cases KO x6 2<;>[linarith;(cases KO ρ (-1)<;>linarith)])])])]);(cases KO x4 1<;>[linarith;(cases KO x2 1<;>linarith)]);(cases KO x1 2<;>[linarith;(cases KO ρ 0<;>[(cases KO x3 2<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[linarith;(cases KO x1 3<;>[(cases KO x4 2<;>linarith);(cases KO t 4<;>linarith)])]);(cases KO x6 2<;>[linarith;(cases KO x1 4<;>[linarith;(cases KO x0 1<;>[(cases KO a 9<;>[(cases KO ρ (-1)<;>linarith);linarith]);(cases KO t 5<;>linarith)])])])]);(cases KO xC 1<;>[(cases KO x3 1<;>[linarith;(cases KO t 3<;>[(cases KO x6 1<;>[linarith;(cases KO τ 2<;>linarith)]);linarith])]);(cases KO x2 2<;>linarith)])])]);(cases KO x4 1<;>linarith);(cases KO x3 2<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[linarith;(cases KO x1 3<;>[(cases KO x4 2<;>linarith);(cases KO t 4<;>linarith)])]);(cases KO x6 2<;>[linarith;(cases KO x1 4<;>[linarith;(cases KO x0 1<;>[(cases KO a 9<;>[(cases KO ρ (-1)<;>linarith);linarith]);(cases KO t 5<;>linarith)])])])]);linarith;linarith])])]);(cases KO x6 0<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[linarith;(cases KO x2 2<;>[linarith;(rcases OO with OO|OO|OO<;>[linarith;(cases KO x2 3<;>[linarith;(cases KO x3 (-4)<;>[(cases KO x6 (-2)<;>[(rcases W8 with W8|W8|W8<;>[linarith;(cases KO x2 5<;>linarith);linarith]);linarith]);(cases KO t 1<;>[linarith;(cases KO x1 1<;>[linarith;(cases KO x4 1<;>[linarith;(cases KO x1 2<;>[linarith;(cases KO ρ 2<;>linarith)])])])])])]);linarith])])]);(cases KO x1 1<;>[(cases KO t 1<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(cases KO ρ 0<;>linarith);(cases KO x2 1<;>linarith)]);(cases KO x3 0<;>[linarith;(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[linarith;(cases KO x2 1<;>linarith)])])]);(cases KO x3 0<;>[(rcases OO with OO|OO|OO<;>[(cases KO x2 2<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>linarith);linarith]);(cases KO x2 3<;>linarith);linarith]);(rcases Pl with Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl<;>[(cases KO x2 1<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(cases KO t 1<;>linarith);linarith]);linarith]);(cases KO x2 2<;>linarith);(cases KO x4 1<;>linarith);(cases KO x1 3<;>[(cases KO x4 2<;>linarith);(cases KO x4 2<;>[linarith;(cases KO x1 4<;>[(cases KO x3 2<;>linarith);(cases KO ρ (-1)<;>[linarith;(cases KO x3 2<;>linarith)])])])]);(cases KO x4 1<;>[linarith;(cases KO x6 1<;>linarith)]);(cases KO x1 2<;>[linarith;(cases KO ρ 0<;>[(cases KO x3 2<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[linarith;(cases KO x1 3<;>[(cases KO x4 2<;>linarith);(cases KO t 4<;>linarith)])]);(cases KO x1 4<;>[(cases KO t 4<;>linarith);(cases KO x0 1<;>[(cases KO a 9<;>[(cases KO ρ (-1)<;>linarith);linarith]);(cases KO t 5<;>linarith)])])]);(cases KO x6 1<;>[linarith;(cases KO x0 1<;>[(cases KO x1 3<;>[(cases KO τ 2<;>linarith);linarith]);(cases KO t 3<;>linarith)])])])]);(cases KO x4 1<;>linarith);(cases KO x3 2<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[linarith;(cases KO x1 3<;>[(cases KO x4 2<;>linarith);(cases KO t 4<;>linarith)])]);(cases KO x1 4<;>[(cases KO t 4<;>linarith);(cases KO x0 1<;>[(cases KO a 9<;>[(cases KO ρ (-1)<;>linarith);linarith]);(cases KO t 5<;>linarith)])])]);linarith;linarith])])])])])]);(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(rcases RF with RF|RF<;>[linarith;(cases KO x1 2<;>[(cases KO x4 1<;>[(cases KO x5 0<;>[linarith;(cases KO x6 0<;>[linarith;(cases KO ρ 0<;>linarith)])]);linarith]);(cases KO x6 1<;>[linarith;(cases KO x3 2<;>[linarith;(cases KO x4 2<;>[linarith;(cases KO x6 2<;>[linarith;(cases KO x3 3<;>[linarith;(cases KO x1 5<;>[linarith;(cases KO x4 3<;>[linarith;(cases KO x5 7<;>[linarith;(cases KO ρ (-5)<;>linarith)])])])])])])])])])]);(rcases XW with XW|XW|XW|XW|XW|XW|XW|XW<;>[linarith;linarith;linarith;linarith;linarith;linarith;(cases KO x2 1<;>[linarith;(cases KO x6 0<;>[linarith;(cases KO t 1<;>[linarith;(cases KO x1 1<;>[linarith;(rcases Pl with Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl<;>[linarith;linarith;(cases KO x4 1<;>linarith);(cases KO x1 3<;>[linarith;(cases KO t 4<;>[(cases KO x4 2<;>linarith);(cases KO x1 4<;>[linarith;(cases KO t 5<;>[(cases KO x5 4<;>linarith);(cases KO x1 5<;>linarith)])])])]);(cases KO x4 1<;>linarith);(cases KO x1 2<;>[linarith;(cases KO t 3<;>[(cases KO x3 1<;>linarith);(cases KO x1 3<;>[linarith;(cases KO t 4<;>[(cases KO x4 2<;>linarith);(cases KO x1 4<;>[linarith;(cases KO t 5<;>[(cases KO x5 4<;>linarith);(cases KO x1 5<;>linarith)])])])])])]);(cases KO x4 1<;>linarith);(cases KO x1 4<;>[linarith;(cases KO t 5<;>[(cases KO x5 4<;>linarith);(cases KO x1 5<;>linarith)])]);linarith;linarith])])])])]);(cases KO x2 1<;>[linarith;(rcases qG with qG|qG|qG|qG|qG|qG|qG|qG<;>[linarith;linarith;linarith;linarith;linarith;linarith;(cases KO x5 0<;>[linarith;(cases KO t 1<;>[linarith;(cases KO x1 1<;>[linarith;(rcases Pl with Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl<;>[linarith;linarith;(cases KO x4 1<;>linarith);(cases KO x1 3<;>[linarith;(cases KO t 4<;>[(cases KO x4 2<;>linarith);(cases KO x1 4<;>[linarith;(cases KO t 5<;>[(cases KO x5 4<;>linarith);(cases KO x1 5<;>linarith)])])])]);(cases KO x4 1<;>linarith);(cases KO x1 2<;>[linarith;(cases KO t 3<;>[(cases KO x6 1<;>linarith);(cases KO x1 3<;>[linarith;(cases KO t 4<;>[(cases KO x4 2<;>linarith);(cases KO x1 4<;>[linarith;(cases KO t 5<;>[(cases KO x5 4<;>linarith);(cases KO x1 5<;>linarith)])])])])])]);(cases KO x4 1<;>linarith);(cases KO x6 2<;>[linarith;(cases KO x1 4<;>[linarith;(cases KO t 5<;>[linarith;(cases KO x1 5<;>linarith)])])]);linarith;linarith])])])]);(cases KO t 1<;>[(cases KO x3 0<;>linarith);(cases KO x1 1<;>[linarith;(rcases Pl with Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl<;>[linarith;linarith;(cases KO x4 1<;>linarith);(cases KO x1 3<;>[linarith;(cases KO t 4<;>[(cases KO x4 2<;>linarith);(cases KO x1 4<;>[linarith;(cases KO t 5<;>[(cases KO ρ (-1)<;>linarith);(cases KO x1 5<;>linarith)])])])]);(cases KO x4 1<;>linarith);(cases KO x1 2<;>[linarith;(cases KO t 3<;>[(cases KO x3 1<;>linarith);(cases KO x1 3<;>[linarith;(cases KO t 4<;>[(cases KO x4 2<;>linarith);(cases KO x1 4<;>[linarith;(cases KO t 5<;>[(cases KO ρ (-1)<;>linarith);(cases KO x1 5<;>linarith)])])])])])]);(cases KO x4 1<;>linarith);(cases KO x1 4<;>[linarith;(cases KO t 5<;>[(cases KO ρ (-1)<;>linarith);(cases KO x1 5<;>linarith)])]);linarith;linarith])])])])])])]);(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(cases KO x5 1<;>[(cases KO x6 0<;>[linarith;(cases KO x1 1<;>[(cases KO ρ 0<;>linarith);linarith])]);(cases KO x4 1<;>[linarith;(cases KO x3 2<;>linarith)])]);linarith])]);(rcases XW with XW|XW|XW|XW|XW|XW|XW|XW<;>[linarith;linarith;linarith;linarith;linarith;linarith;linarith;(rcases qG with qG|qG|qG|qG|qG|qG|qG|qG<;>[linarith;linarith;linarith;linarith;linarith;linarith;linarith;(cases KO x4 1<;>linarith)])])]
+theorem OeA {j:ℕ} {a H ρ τ y t φ i m:ℤ}
+ (s:YC 1 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
+ (info:AJC j a ρ τ y t φ) (OA:2<=j):
+ 0<=204134*((8*a+20*ρ-8*τ))+2392831*(H)-25903*(a)-305855*(y)-2366922*(τ)+3223410*(SB 2 τ)+10790*(i)+42687*(m)-190682*((a%2))+2103729:=by
+ have hL:=Od0 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (HUC s dv info OA)
  linarith only[hL]
-theorem f4Ldeep0k2 (H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ) (hh:bpHdeep2 H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ) :
+theorem Od1 (H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ) (hh:Flr H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ):
  0<=2392831*H+1607169*a+10790*i+42687*m-190682*x0-1383987*xA+3223410*xC-305855*y+4082680*ρ-3999994*τ:=by
- obtain ⟨⟨f3,f3_1⟩,⟨_,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,f10,f13,f14,f15,f16,f17,⟨f19,f19_1⟩,f20,f21,f22,f26,f27,⟨f36,f36_1⟩,f97,⟨f110,f110_1⟩,_,f112,⟨f113,f113_1⟩,_,⟨gdv,_⟩,⟨g1,_⟩,⟨g2,g2_1⟩,⟨g4,_⟩⟩:=hh
- by_contra! bad0
- have bad : 0<=-2392831*H-1607169*a-10790*i-42687*m+190682*x0+1383987*xA-3223410*xC+305855*y-4082680*ρ+3999994*τ-1:=by clear * - bad0;omega
- rcases f21 with f21|f21|f21|f21<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(rcases f22 with f22|f22<;>[linarith;(cases bpT t 1<;>[(rcases f26 with ⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩<;>linarith);(cases bpT x1 1<;>[linarith;(cases bpT t 2<;>[(cases bpT x2 1<;>linarith);(cases bpT x1 2<;>[linarith;(cases bpT t 3<;>[(cases bpT ρ (-1)<;>linarith);(cases bpT x1 3<;>[linarith;(cases bpT t 4<;>[(cases bpT x2 2<;>linarith);(cases bpT x1 4<;>linarith)])])])])])])])]);linarith]);(rcases f26 with ⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩<;>[(cases bpT t 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);(cases bpT x2 1<;>linarith)]);(cases bpT x2 1<;>[linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases bpT x3 1<;>linarith);(cases bpT x3 2<;>[linarith;(rcases f17 with f17|f17|f17<;>[linarith;(cases bpT x3 3<;>linarith);linarith])]);linarith;(cases bpT x2 2<;>[linarith;(cases bpT ρ 0<;>linarith)]);(cases bpT x1 1<;>[(cases bpT ρ 1<;>[linarith;(rcases f17 with f17|f17|f17<;>[(cases bpT x3 2<;>linarith);linarith;linarith])]);(cases bpT ρ 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases bpT x3 1<;>linarith)]);(rcases f17 with f17|f17|f17<;>[(cases bpT x3 2<;>linarith);linarith;linarith])])]);(cases bpT x1 2<;>[linarith;(cases bpT t 3<;>[linarith;(cases bpT x2 2<;>[linarith;(cases bpT ρ 0<;>linarith)])])]);(rcases f17 with f17|f17|f17<;>[(cases bpT x3 2<;>[(cases bpT x4 1<;>[(cases bpT x1 1<;>linarith);linarith]);linarith]);(cases bpT x3 3<;>linarith);linarith]);linarith;linarith;linarith])])]);(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(rcases f22 with f22|f22<;>[linarith;(cases bpT t 1<;>[(rcases f26 with ⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩<;>linarith);(cases bpT x1 1<;>[linarith;(cases bpT t 2<;>[(cases bpT x2 1<;>linarith);(cases bpT x1 2<;>[linarith;(cases bpT t 3<;>[(cases bpT ρ (-1)<;>linarith);(cases bpT x1 3<;>[linarith;(cases bpT t 4<;>[(cases bpT x2 2<;>linarith);(cases bpT x1 4<;>linarith)])])])])])])])]);(cases bpT x2 1<;>[linarith;(cases bpT x3 1<;>[linarith;(cases bpT x4 1<;>linarith)])])]);(rcases f26 with ⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(rcases f22 with f22|f22<;>[linarith;(cases bpT t 1<;>[linarith;(cases bpT x1 1<;>[linarith;(cases bpT x0 1<;>[(cases bpT x2 1<;>[linarith;(cases bpT x4 2<;>linarith)]);(cases bpT t 2<;>[linarith;(cases bpT x1 2<;>linarith)])])])])]);linarith])])]
-theorem f4Sdeep0k2 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 2 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2<= j) :
- 0<=204134*((8*a+20*ρ-8*τ))+2392831*(H)-25903*(a)-305855*(y)-2366922*(τ)+3223410*(ucQ76 2 τ)+10790*(i)+42687*(m)-190682*((a%2))-1383987*(if (1:ℤ)<= a then (1:ℤ) else 0)+0:=by
- have hL:=f4Ldeep0k2 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bpFdeep2 s dv info lev)
+ obtain ⟨⟨f3,f3_1⟩,⟨_,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,MX,Mv,Qf,Rc,TZ,OO,⟨MQ,f19_1⟩,Ko,Om,RF,PA,Vu,⟨WH,f36_1⟩,Pl,⟨AZZ,f110_1⟩,_,ANa,⟨AT7,f113_1⟩,_,⟨gdv,_⟩,⟨g1,_⟩,⟨g2,g2_1⟩,⟨g4,_⟩⟩:=hh
+ by_contra! lY
+ have KG:0<=-2392831*H-1607169*a-10790*i-42687*m+190682*x0+1383987*xA-3223410*xC+305855*y-4082680*ρ+3999994*τ-1:=OC lY
+ rcases Om with Om|Om|Om|Om<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(rcases RF with RF|RF<;>[linarith;(cases KO t 1<;>[(rcases PA with ⟨PA,f26_1⟩|⟨PA,f26_1,f26_2⟩<;>linarith);(cases KO x1 1<;>[linarith;(cases KO t 2<;>[(cases KO x2 1<;>linarith);(cases KO x1 2<;>[linarith;(cases KO t 3<;>[(cases KO ρ (-1)<;>linarith);(cases KO x1 3<;>[linarith;(cases KO t 4<;>[(cases KO x2 2<;>linarith);(cases KO x1 4<;>linarith)])])])])])])])]);linarith]);(rcases PA with ⟨PA,f26_1⟩|⟨PA,f26_1,f26_2⟩<;>[(cases KO t 1<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>linarith);(cases KO x2 1<;>linarith)]);(cases KO x2 1<;>[linarith;(rcases Pl with Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl<;>[(cases KO x3 1<;>linarith);(cases KO x3 2<;>[linarith;(rcases OO with OO|OO|OO<;>[linarith;(cases KO x3 3<;>linarith);linarith])]);linarith;(cases KO x2 2<;>[linarith;(cases KO ρ 0<;>linarith)]);(cases KO x1 1<;>[(cases KO ρ 1<;>[linarith;(rcases OO with OO|OO|OO<;>[(cases KO x3 2<;>linarith);linarith;linarith])]);(cases KO ρ 1<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[linarith;(cases KO x3 1<;>linarith)]);(rcases OO with OO|OO|OO<;>[(cases KO x3 2<;>linarith);linarith;linarith])])]);(cases KO x1 2<;>[linarith;(cases KO t 3<;>[linarith;(cases KO x2 2<;>[linarith;(cases KO ρ 0<;>linarith)])])]);(rcases OO with OO|OO|OO<;>[(cases KO x3 2<;>[(cases KO x4 1<;>[(cases KO x1 1<;>linarith);linarith]);linarith]);(cases KO x3 3<;>linarith);linarith]);linarith;linarith;linarith])])]);(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(rcases RF with RF|RF<;>[linarith;(cases KO t 1<;>[(rcases PA with ⟨PA,f26_1⟩|⟨PA,f26_1,f26_2⟩<;>linarith);(cases KO x1 1<;>[linarith;(cases KO t 2<;>[(cases KO x2 1<;>linarith);(cases KO x1 2<;>[linarith;(cases KO t 3<;>[(cases KO ρ (-1)<;>linarith);(cases KO x1 3<;>[linarith;(cases KO t 4<;>[(cases KO x2 2<;>linarith);(cases KO x1 4<;>linarith)])])])])])])])]);(cases KO x2 1<;>[linarith;(cases KO x3 1<;>[linarith;(cases KO x4 1<;>linarith)])])]);(rcases PA with ⟨PA,f26_1⟩|⟨PA,f26_1,f26_2⟩<;>[(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>linarith);(rcases Ko with ⟨Ko,f20_1⟩|⟨Ko,f20_1⟩<;>[(rcases RF with RF|RF<;>[linarith;(cases KO t 1<;>[linarith;(cases KO x1 1<;>[linarith;(cases KO x0 1<;>[(cases KO x2 1<;>[linarith;(cases KO x4 2<;>linarith)]);(cases KO t 2<;>[linarith;(cases KO x1 2<;>linarith)])])])])]);linarith])])]
+theorem OeB {j:ℕ} {a H ρ τ y t φ i m:ℤ}
+ (s:YC 2 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
+ (info:AJC j a ρ τ y t φ) (OA:2<=j):
+ 0<=204134*((8*a+20*ρ-8*τ))+2392831*(H)-25903*(a)-305855*(y)-2366922*(τ)+3223410*(SB 2 τ)+10790*(i)+42687*(m)-190682*((a%2))-1383987*(if (1:ℤ)<=a then (1:ℤ) else 0)+0:=by
+ have hL:=Od1 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (HUD s dv info OA)
  linarith only[hL]
-theorem f4Ldeep0k3 (H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ:ℤ) (hh:bpHdeep3 H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ) :
+theorem Od2 (H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ:ℤ) (hh:Fls H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ):
  0<=2392831*H+1607169*a+10790*i+42687*m-190682*x0+3223410*xC-305855*y+4082680*ρ-3999994*τ-39369:=by
- obtain ⟨⟨f6,f6_1⟩,f9,f10,_,f13,f14,f15,f16,⟨f19,f19_1⟩,⟨f22,f22_1⟩,⟨f25,f25_1⟩,_,_,_,⟨g1,_⟩,⟨_,g6_1⟩⟩:=hh
- by_contra! bad0
- have bad : 0<=-2392831*H-1607169*a-10790*i-42687*m+190682*x0-3223410*xC+305855*y-4082680*ρ+3999994*τ+39368:=by clear * - bad0;omega
- cases bpT x2 1<;>linarith
-theorem f4Sdeep0k3 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2<= j) :
- 0<=204134*((8*a+20*ρ-8*τ))+2392831*(H)-25903*(a)-305855*(y)-2366922*(τ)+3223410*(ucQ76 2 τ)+10790*(i)+42687*(m)-190682*((a%2))-39369:=by
- have hL:=f4Ldeep0k3 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bpFdeep3 s dv info lev)
+ obtain ⟨⟨f6,f6_1⟩,f9,MX,_,Mv,Qf,Rc,TZ,⟨MQ,f19_1⟩,⟨RF,f22_1⟩,⟨Xt,f25_1⟩,_,_,_,⟨g1,_⟩,⟨_,g6_1⟩⟩:=hh
+ by_contra! lY
+ have KG:0<=-2392831*H-1607169*a-10790*i-42687*m+190682*x0-3223410*xC+305855*y-4082680*ρ+3999994*τ+39368:=OC lY
+ cases KO x2 1<;>linarith
+theorem OeC {j:ℕ} {a H ρ τ y t φ i m:ℤ}
+ (s:YC 3 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
+ (info:AJC j a ρ τ y t φ) (OA:2<=j):
+ 0<=204134*((8*a+20*ρ-8*τ))+2392831*(H)-25903*(a)-305855*(y)-2366922*(τ)+3223410*(SB 2 τ)+10790*(i)+42687*(m)-190682*((a%2))-39369:=by
+ have hL:=Od2 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (HUE s dv info OA)
  linarith only[hL]
-theorem f4Ldeep0k4 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:bpHdeep4 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ) :
+theorem Od3 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:Flt H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ):
  0<=2392831*H+1607169*a+10790*i+42687*m-190682*x0+3223410*xC-305855*y+4082680*ρ-3999994*τ:=by
- obtain ⟨⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨f11,f11_1⟩,⟨f12,f12_1⟩,f13,f14,f15,f16,f17,f18,⟨f19,f19_1⟩,f20,f24,f31,⟨f33,f33_1⟩,⟨f34,f34_1⟩,⟨f35,f35_1⟩,⟨f37,f37_1⟩,f44,f45,f97,_,⟨_,f113_1⟩,⟨_,f114_1⟩,⟨gdv,_⟩,⟨gC,_⟩,⟨g1,g1_1⟩,⟨g2,g2_1⟩,⟨g4,g4_1⟩,⟨g8,g8_1⟩,⟨g9,_⟩⟩:=hh
- by_contra! bad0
- have bad : 0<=-2392831*H-1607169*a-10790*i-42687*m+190682*x0-3223410*xC+305855*y-4082680*ρ+3999994*τ-1:=by clear * - bad0;omega
- rcases f31 with f31|f31|f31<;>[(rcases f44 with f44|f44|f44|f44|f44|f44|f44|f44<;>[linarith;linarith;(cases bpT x6 0<;>[linarith;(rcases f20 with f20|f20<;>[linarith;(rcases f24 with f24|f24|f24|⟨f24,f24_1⟩<;>[linarith;(cases bpT x7 0<;>[linarith;(cases bpT x0 1<;>[(cases bpT a 1<;>linarith);linarith])]);(cases bpT x7 0<;>[linarith;(cases bpT a 1<;>linarith)]);linarith])])]);linarith;linarith;linarith;(rcases f20 with f20|f20<;>[linarith;(rcases f45 with f45|f45|f45|f45|f45|f45|f45|f45<;>[linarith;linarith;(rcases f24 with f24|f24|f24|⟨f24,f24_1⟩<;>[linarith;(cases bpT x6 0<;>[linarith;(cases bpT x7 0<;>[linarith;(cases bpT x0 1<;>[(cases bpT a 1<;>linarith);linarith])])]);(cases bpT x6 0<;>[linarith;(cases bpT x7 0<;>[linarith;(cases bpT a 1<;>linarith)])]);linarith]);linarith;linarith;linarith;(cases bpT x7 0<;>[linarith;(cases bpT a 3<;>[(cases bpT x1 1<;>[(cases bpT t 1<;>[linarith;(rcases f24 with f24|f24|f24|⟨f24,f24_1⟩<;>[linarith;(cases bpT x4 0<;>linarith);linarith;linarith])]);(cases bpT x4 0<;>[linarith;(cases bpT x2 1<;>linarith)])]);(cases bpT t 2<;>[linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[linarith;(cases bpT x1 2<;>[linarith;(cases bpT x2 2<;>linarith)]);linarith;(cases bpT x1 3<;>linarith);(cases bpT x4 0<;>[(cases bpT xC 1<;>linarith);linarith]);(cases bpT t 3<;>[linarith;(cases bpT x1 3<;>linarith)]);linarith;linarith;linarith;linarith])])])]);(cases bpT x6 0<;>[linarith;(cases bpT a 3<;>[(cases bpT x1 1<;>[(cases bpT t 1<;>[linarith;(rcases f24 with f24|f24|f24|⟨f24,f24_1⟩<;>[linarith;(cases bpT x4 0<;>linarith);linarith;linarith])]);(cases bpT x4 0<;>[linarith;(cases bpT x2 1<;>linarith)])]);(cases bpT t 2<;>[linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[linarith;(cases bpT x1 2<;>[linarith;(cases bpT x2 2<;>linarith)]);linarith;(cases bpT x1 3<;>linarith);(cases bpT x4 0<;>[(cases bpT xC 1<;>linarith);linarith]);(cases bpT t 3<;>[linarith;(cases bpT x1 3<;>linarith)]);linarith;linarith;linarith;linarith])])])])])]);(rcases f45 with f45|f45|f45|f45|f45|f45|f45|f45<;>[linarith;linarith;(cases bpT x7 0<;>[linarith;(rcases f20 with f20|f20<;>[linarith;(rcases f24 with f24|f24|f24|⟨f24,f24_1⟩<;>[linarith;(cases bpT x0 1<;>[(cases bpT a 1<;>linarith);linarith]);(cases bpT a 1<;>linarith);linarith])])]);linarith;linarith;linarith;(rcases f20 with f20|f20<;>[linarith;(cases bpT x7 0<;>[linarith;(cases bpT a 3<;>[(cases bpT x1 1<;>[(cases bpT t 1<;>[linarith;(rcases f24 with f24|f24|f24|⟨f24,f24_1⟩<;>[linarith;(cases bpT x4 0<;>linarith);linarith;linarith])]);(cases bpT x4 0<;>[linarith;(cases bpT x2 1<;>linarith)])]);(cases bpT t 2<;>[linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[linarith;(cases bpT x1 2<;>[linarith;(cases bpT x2 2<;>linarith)]);linarith;(cases bpT x1 3<;>linarith);(cases bpT x4 0<;>[(cases bpT xC 1<;>linarith);linarith]);(cases bpT t 3<;>[linarith;(cases bpT x1 3<;>linarith)]);linarith;linarith;linarith;linarith])])])])]);(cases bpT x3 1<;>[(cases bpT x4 (-1)<;>[(cases bpT xC 1<;>[linarith;(cases bpT x2 2<;>[linarith;(rcases f17 with f17|f17|f17<;>linarith)])]);(rcases f20 with f20|f20<;>[linarith;(cases bpT a 2<;>[(cases bpT t 1<;>[(cases bpT x7 0<;>linarith);(rcases f24 with f24|f24|f24|⟨f24,f24_1⟩<;>[linarith;(cases bpT x5 1<;>linarith);(cases bpT x1 1<;>linarith);linarith])]);(cases bpT x1 1<;>[linarith;(cases bpT x5 1<;>[linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[linarith;(cases bpT x1 2<;>[linarith;(cases bpT x2 2<;>linarith)]);linarith;(cases bpT x1 3<;>linarith);(cases bpT x3 0<;>[linarith;(cases bpT x4 0<;>[(cases bpT xC 1<;>linarith);linarith])]);(cases bpT t 3<;>[linarith;(cases bpT x1 3<;>linarith)]);linarith;linarith;linarith;linarith])])])])])]);(cases bpT x2 3<;>[(rcases f20 with f20|f20<;>[linarith;(rcases f17 with f17|f17|f17<;>[(cases bpT x2 2<;>linarith);linarith;linarith])]);(cases bpT x7 (-2)<;>[(rcases f18 with f18|f18|f18<;>linarith);(rcases f20 with f20|f20<;>[linarith;(cases bpT t 1<;>linarith)])])])])])]);(rcases f20 with f20|f20<;>[(cases bpT x7 1<;>[(cases bpT ρ 0<;>[linarith;(cases bpT x4 1<;>linarith)]);(cases bpT x3 0<;>[(cases bpT x4 2<;>[linarith;(cases bpT x5 2<;>linarith)]);linarith])]);(cases bpT t 1<;>linarith)]);(rcases f20 with f20|f20<;>[(cases bpT x5 1<;>linarith);linarith])]
-theorem f4Sdeep0k4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2<= j) :
- 0<=204134*((8*a+20*ρ-8*τ))+2392831*(H)-25903*(a)-305855*(y)-2366922*(τ)+3223410*(ucQ76 2 τ)+10790*(i)+42687*(m)-190682*((a%2))+0:=by
- have hL:=f4Ldeep0k4 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bpFdeep4 s dv info lev)
+ obtain ⟨⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,MX,⟨Pt,f11_1⟩,⟨ZO,f12_1⟩,Mv,Qf,Rc,TZ,OO,W8,⟨MQ,f19_1⟩,Ko,VQ,Rm,⟨XJ,f33_1⟩,⟨Zc,f34_1⟩,⟨Xc,f35_1⟩,⟨ZC,f37_1⟩,f44,Sc,Pl,_,⟨_,f113_1⟩,⟨_,f114_1⟩,⟨gdv,_⟩,⟨gC,_⟩,⟨g1,g1_1⟩,⟨g2,g2_1⟩,⟨g4,g4_1⟩,⟨g8,g8_1⟩,⟨g9,_⟩⟩:=hh
+ by_contra! lY
+ have KG:0<=-2392831*H-1607169*a-10790*i-42687*m+190682*x0-3223410*xC+305855*y-4082680*ρ+3999994*τ-1:=OC lY
+ rcases Rm with Rm|Rm|Rm<;>[(rcases f44 with f44|f44|f44|f44|f44|f44|f44|f44<;>[linarith;linarith;(cases KO x6 0<;>[linarith;(rcases Ko with Ko|Ko<;>[linarith;(rcases VQ with VQ|VQ|VQ|⟨VQ,f24_1⟩<;>[linarith;(cases KO x7 0<;>[linarith;(cases KO x0 1<;>[(cases KO a 1<;>linarith);linarith])]);(cases KO x7 0<;>[linarith;(cases KO a 1<;>linarith)]);linarith])])]);linarith;linarith;linarith;(rcases Ko with Ko|Ko<;>[linarith;(rcases Sc with Sc|Sc|Sc|Sc|Sc|Sc|Sc|Sc<;>[linarith;linarith;(rcases VQ with VQ|VQ|VQ|⟨VQ,f24_1⟩<;>[linarith;(cases KO x6 0<;>[linarith;(cases KO x7 0<;>[linarith;(cases KO x0 1<;>[(cases KO a 1<;>linarith);linarith])])]);(cases KO x6 0<;>[linarith;(cases KO x7 0<;>[linarith;(cases KO a 1<;>linarith)])]);linarith]);linarith;linarith;linarith;(cases KO x7 0<;>[linarith;(cases KO a 3<;>[(cases KO x1 1<;>[(cases KO t 1<;>[linarith;(rcases VQ with VQ|VQ|VQ|⟨VQ,f24_1⟩<;>[linarith;(cases KO x4 0<;>linarith);linarith;linarith])]);(cases KO x4 0<;>[linarith;(cases KO x2 1<;>linarith)])]);(cases KO t 2<;>[linarith;(rcases Pl with Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl<;>[linarith;(cases KO x1 2<;>[linarith;(cases KO x2 2<;>linarith)]);linarith;(cases KO x1 3<;>linarith);(cases KO x4 0<;>[(cases KO xC 1<;>linarith);linarith]);(cases KO t 3<;>[linarith;(cases KO x1 3<;>linarith)]);linarith;linarith;linarith;linarith])])])]);(cases KO x6 0<;>[linarith;(cases KO a 3<;>[(cases KO x1 1<;>[(cases KO t 1<;>[linarith;(rcases VQ with VQ|VQ|VQ|⟨VQ,f24_1⟩<;>[linarith;(cases KO x4 0<;>linarith);linarith;linarith])]);(cases KO x4 0<;>[linarith;(cases KO x2 1<;>linarith)])]);(cases KO t 2<;>[linarith;(rcases Pl with Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl<;>[linarith;(cases KO x1 2<;>[linarith;(cases KO x2 2<;>linarith)]);linarith;(cases KO x1 3<;>linarith);(cases KO x4 0<;>[(cases KO xC 1<;>linarith);linarith]);(cases KO t 3<;>[linarith;(cases KO x1 3<;>linarith)]);linarith;linarith;linarith;linarith])])])])])]);(rcases Sc with Sc|Sc|Sc|Sc|Sc|Sc|Sc|Sc<;>[linarith;linarith;(cases KO x7 0<;>[linarith;(rcases Ko with Ko|Ko<;>[linarith;(rcases VQ with VQ|VQ|VQ|⟨VQ,f24_1⟩<;>[linarith;(cases KO x0 1<;>[(cases KO a 1<;>linarith);linarith]);(cases KO a 1<;>linarith);linarith])])]);linarith;linarith;linarith;(rcases Ko with Ko|Ko<;>[linarith;(cases KO x7 0<;>[linarith;(cases KO a 3<;>[(cases KO x1 1<;>[(cases KO t 1<;>[linarith;(rcases VQ with VQ|VQ|VQ|⟨VQ,f24_1⟩<;>[linarith;(cases KO x4 0<;>linarith);linarith;linarith])]);(cases KO x4 0<;>[linarith;(cases KO x2 1<;>linarith)])]);(cases KO t 2<;>[linarith;(rcases Pl with Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl<;>[linarith;(cases KO x1 2<;>[linarith;(cases KO x2 2<;>linarith)]);linarith;(cases KO x1 3<;>linarith);(cases KO x4 0<;>[(cases KO xC 1<;>linarith);linarith]);(cases KO t 3<;>[linarith;(cases KO x1 3<;>linarith)]);linarith;linarith;linarith;linarith])])])])]);(cases KO x3 1<;>[(cases KO x4 (-1)<;>[(cases KO xC 1<;>[linarith;(cases KO x2 2<;>[linarith;(rcases OO with OO|OO|OO<;>linarith)])]);(rcases Ko with Ko|Ko<;>[linarith;(cases KO a 2<;>[(cases KO t 1<;>[(cases KO x7 0<;>linarith);(rcases VQ with VQ|VQ|VQ|⟨VQ,f24_1⟩<;>[linarith;(cases KO x5 1<;>linarith);(cases KO x1 1<;>linarith);linarith])]);(cases KO x1 1<;>[linarith;(cases KO x5 1<;>[linarith;(rcases Pl with Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl|Pl<;>[linarith;(cases KO x1 2<;>[linarith;(cases KO x2 2<;>linarith)]);linarith;(cases KO x1 3<;>linarith);(cases KO x3 0<;>[linarith;(cases KO x4 0<;>[(cases KO xC 1<;>linarith);linarith])]);(cases KO t 3<;>[linarith;(cases KO x1 3<;>linarith)]);linarith;linarith;linarith;linarith])])])])])]);(cases KO x2 3<;>[(rcases Ko with Ko|Ko<;>[linarith;(rcases OO with OO|OO|OO<;>[(cases KO x2 2<;>linarith);linarith;linarith])]);(cases KO x7 (-2)<;>[(rcases W8 with W8|W8|W8<;>linarith);(rcases Ko with Ko|Ko<;>[linarith;(cases KO t 1<;>linarith)])])])])])]);(rcases Ko with Ko|Ko<;>[(cases KO x7 1<;>[(cases KO ρ 0<;>[linarith;(cases KO x4 1<;>linarith)]);(cases KO x3 0<;>[(cases KO x4 2<;>[linarith;(cases KO x5 2<;>linarith)]);linarith])]);(cases KO t 1<;>linarith)]);(rcases Ko with Ko|Ko<;>[(cases KO x5 1<;>linarith);linarith])]
+theorem OeD {j:ℕ} {a H ρ τ y t φ i m:ℤ}
+ (s:YC 4 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
+ (info:AJC j a ρ τ y t φ) (OA:2<=j):
+ 0<=204134*((8*a+20*ρ-8*τ))+2392831*(H)-25903*(a)-305855*(y)-2366922*(τ)+3223410*(SB 2 τ)+10790*(i)+42687*(m)-190682*((a%2))+0:=by
+ have hL:=Od3 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (HUF s dv info OA)
  linarith only[hL]
-theorem f4Cdeep0 {j:ℕ} (lev:2<=j) :
- uAC676 ⟨204134,2392831,-25903,-305855,-2366922,3223410,0⟩ f4Rdeep0 2 5 j:=by
+theorem OnE {j:ℕ} (OA:2<=j):
+ Brp ⟨204134,2392831,-25903,-305855,-2366922,3223410,0⟩ Dmx 2 5 j:=by
  intro k a H ρ τ y t φ i m s div _ info
- have cap:=s.kind
+ have Kw:=s.kind
  interval_cases k
- .have v:=f4Sdeep0k0 s div info lev
-  norm_num [f4Rdeep0,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ .have v:=Od9 s div info OA
+  norm_num [Dmx,SK.pen,SK.node,lK.eval] at v ⊢
   linarith only[v]
- .have v:=f4Sdeep0k1 s div info lev
-  norm_num [f4Rdeep0,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ .have v:=OeA s div info OA
+  norm_num [Dmx,SK.pen,SK.node,lK.eval] at v ⊢
   linarith only[v]
- .have v:=f4Sdeep0k2 s div info lev
-  by_cases ap : (1:ℤ)<= a <;> norm_num [f4Rdeep0,Rate.pen,Rate.node,Mix.eval,ap] at v ⊢ <;> linarith only[v]
- .have v:=f4Sdeep0k3 s div info lev
-  norm_num [f4Rdeep0,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ .have v:=OeB s div info OA
+  by_cases ap:(1:ℤ)<=a<;>norm_num [Dmx,SK.pen,SK.node,lK.eval,ap] at v ⊢<;>linarith only[v]
+ .have v:=OeC s div info OA
+  norm_num [Dmx,SK.pen,SK.node,lK.eval] at v ⊢
   linarith only[v]
- .have v:=f4Sdeep0k4 s div info lev
-  norm_num [f4Rdeep0,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ .have v:=OeD s div info OA
+  norm_num [Dmx,SK.pen,SK.node,lK.eval] at v ⊢
   linarith only[v]
-theorem f4Edeep0 {W A R H Y₀ S U C B n0 n1 v den E i m:ℤ}
- (b:Bounds W A R H Y₀ S U C B) (uc:4*U<=W+n0+n1)
- (paid:f4Rdeep0.total
-  ((⟨204134,2392831,-25903,-305855,-2366922,3223410,0⟩:Mix).eval
-   (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m):
-  boostedPaid76 f4Rdeep0
+theorem OnG {W A R H Ws S U C B n0 n1 v den E i m:ℤ}
+ (b:Bounds W A R H Ws S U C B) (uc:4*U<=W+n0+n1)
+ (RA:Dmx.total
+  ((⟨204134,2392831,-25903,-305855,-2366922,3223410,0⟩:lK).eval
+   (8*A+20*R-8*(262144+U)) H A Ws (262144+U) C B) n0 n1 v den E i m):
+  ABs Dmx
    3999991 0 W n0 n1 v den E i m:=by
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
- unfold boostedPaid76
- simp only[f4Rdeep0,Rate.total, Mix.eval] at paid ⊢
+ unfold ABs
+ simp only[Dmx,SK.total,lK.eval] at RA ⊢
  norm_num
- rcases ha with ha|ha <;> linarith only[hm,hu,hy,he,hc,hn,hb,ha,paid,uc]
-end ProximityPrize.SubmissionBinaryLower.ufn.J60
+ rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,ha,RA,uc]
+end ProximityPrize.SubmissionBinaryLower.ufn.vA

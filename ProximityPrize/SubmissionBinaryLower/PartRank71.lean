@@ -8,306 +8,306 @@ namespace ProximityPrize.SubmissionBinaryLower.ucG.u57
 open Polynomial ucw
 open scoped Classical BigOperators
 noncomputable section
-variable {F:Type} [Field F] [CharP F 2] {S:Source F} {η:BF64 →+* F} {p:F[X]}
-local notation "Split" => Frame S 256 8192 (linear η high6) (linear η low6) p
-private def uAWA:uk4.Certificate 6 2 high6:=
- ⟨[elt 16159883573197050522,elt 2523204786373641144],
-  [elt 2822645208414217044,elt 15326909119535608888],by decide,by decide,by decide +kernel,by decide +kernel⟩
+variable {F:Type} [Field F] [CharP F 2] {S:Source F} {η:BF64→+*F} {p:F[X]}
+local notation "Split" => Frame S 256 8192 (linear η AAZ) (linear η ABx) p
+private def IC7:uk4.CiG 6 2 AAZ:=
+ ⟨[HE 16159883573197050522,HE 2523204786373641144],
+  [HE 2822645208414217044,HE 15326909119535608888],by decide,by decide,by decide+kernel,by decide+kernel⟩
 section
 local notation "Ix" => Fin 7 ⊕ Fin 1
-private def u1u : Ix -> List BF64
- | .inl i => ![[elt 1755029020406503782,elt 15341711093751884515,elt 3143369414483615700,elt 17344805658557047837,elt 14647932296012973736,elt 11576394446380191065,elt 4645547364422150104,elt 16878559248780369285],[elt 3827705028021219111,elt 6287981856266035454,elt 10703782271181743194,elt 5416384878375478752,elt 17846895346129217924,elt 7268324610825121795,elt 15374072779644044465,elt 5210574168466443437],[elt 5729199218428611749,elt 8356934364424386094,elt 10984243933363637879,elt 2538816544740873094,elt 7689191404764477199,elt 18326148426560370767,elt 15569356132411352181,elt 5213212181580557316],[elt 5680882086366689568,elt 11497327113438383771,elt 10483401617453125529,elt 4317901822024886779,elt 18246849726866051993,elt 10182353150098838857,elt 6758879551781666005,elt 18400184163034041858],[elt 4776697128394716657,elt 17641744744283856181,elt 6523979863239861295,elt 17350526979886978597,elt 17850834065187818932,elt 707356056669598061,elt 15036793471707077965,elt 7322175919422186265],[elt 7871234737455174496,elt 15174407751536766101,elt 8793740930550802919,elt 6002725212497147512,elt 17716980620806966538,elt 13055760788282055473,elt 12593425856249910599,elt 2092153252407406048],[elt 4497225256895841303,elt 12828149282552778959,elt 12077923688387487026,elt 2966087533398515328,elt 4341404933325689264,elt 13970817603294702347,elt 16361782146334651696,elt 13766388176962521556]] i
- | .inr _ => [elt 665309554630065546,elt 4315104880140167719,elt 11052144572562863162,elt 2968395111522618869,elt 15093155046155802309,elt 5312233008951927207,elt 14995247885048463146,elt 11485792377949079542]
-private theorem col0_0: labels 6 0 low6 high6 (Sum.inl 0)=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987]:=by decide +kernel
-private theorem col0_1: labels 6 0 low6 high6 (Sum.inl 1)=[elt 0,elt 9158326827523393227,elt 6482736654892209697,elt 15876300802673912100,elt 13381561737605908189,elt 16992344487832168176,elt 9497451841950448962,elt 13830569347276752923,elt 2927571725181025902]:=by decide +kernel
-private theorem col0_2: labels 6 0 low6 high6 (Sum.inl 2)=[elt 0,elt 0,elt 13853645106257191410,elt 17908870440224204909,elt 2969542794763813517,elt 11875116620339056907,elt 789391445589156737,elt 15286385353061923909,elt 13060815038639359912,elt 7752938063327597967]:=by decide +kernel
-private theorem col0_3: labels 6 0 low6 high6 (Sum.inl 3)=[elt 0,elt 0,elt 0,elt 8090118790907838002,elt 4959244458758202839,elt 8853641157121574737,elt 12242529151800618435,elt 1728827783438920413,elt 4512669367666593824,elt 13240499667915595434,elt 14980625566574664329]:=by decide +kernel
-private theorem col0_4: labels 6 0 low6 high6 (Sum.inl 4)=[elt 0,elt 0,elt 0,elt 0,elt 15421980679815327348,elt 11593156244546491913,elt 15127147055285575873,elt 13514467798652784003,elt 6616145302695307258,elt 7303409578921105435,elt 16394756586811552425,elt 8574937998528191147]:=by decide +kernel
-private theorem col0_5: labels 6 0 low6 high6 (Sum.inl 5)=[elt 0,elt 0,elt 0,elt 0,elt 0,elt 7754372533180802193,elt 13264873530831956743,elt 3101026369605225883,elt 13021247369752489007,elt 13592192480479955076,elt 15684627645196249669,elt 6369380413215208448,elt 15246391253545447221]:=by decide +kernel
-private theorem col0_6: labels 6 0 low6 high6 (Sum.inl 6)=[elt 0,elt 0,elt 0,elt 0,elt 0,elt 0,elt 15776615452011589994,elt 13079965823420167971,elt 3162111720077805102,elt 12007431837923591187,elt 16458379890823481085,elt 7825478973355827276,elt 13655157781928194160,elt 4496245923136216656]:=by decide +kernel
-private theorem col0_7: labels 6 0 low6 high6 (Sum.inr 0)=[elt 90132330843689587,elt 10350846048616532803,elt 6408802207450598605,elt 1394355242559128147,elt 3108625154537852106,elt 4073375863315135197,elt 6610380169721169096,elt 7445710693482303179,elt 7143937695300394226,elt 4990726079222186732,elt 11060270376076309754,elt 1950452029663107071,elt 840203972272512263,elt 1]:=by decide +kernel
-private theorem row0_0:∀ t:Ix,dot 0 (u1u (Sum.inl 0)) (labels 6 0 low6 high6 t)=
+private def K2:Ix ->List BF64
+ | .inl i=>![[HE 1755029020406503782,HE 15341711093751884515,HE 3143369414483615700,HE 17344805658557047837,HE 14647932296012973736,HE 11576394446380191065,HE 4645547364422150104,HE 16878559248780369285],[HE 3827705028021219111,HE 6287981856266035454,HE 10703782271181743194,HE 5416384878375478752,HE 17846895346129217924,HE 7268324610825121795,HE 15374072779644044465,HE 5210574168466443437],[HE 5729199218428611749,HE 8356934364424386094,HE 10984243933363637879,HE 2538816544740873094,HE 7689191404764477199,HE 18326148426560370767,HE 15569356132411352181,HE 5213212181580557316],[HE 5680882086366689568,HE 11497327113438383771,HE 10483401617453125529,HE 4317901822024886779,HE 18246849726866051993,HE 10182353150098838857,HE 6758879551781666005,HE 18400184163034041858],[HE 4776697128394716657,HE 17641744744283856181,HE 6523979863239861295,HE 17350526979886978597,HE 17850834065187818932,HE 707356056669598061,HE 15036793471707077965,HE 7322175919422186265],[HE 7871234737455174496,HE 15174407751536766101,HE 8793740930550802919,HE 6002725212497147512,HE 17716980620806966538,HE 13055760788282055473,HE 12593425856249910599,HE 2092153252407406048],[HE 4497225256895841303,HE 12828149282552778959,HE 12077923688387487026,HE 2966087533398515328,HE 4341404933325689264,HE 13970817603294702347,HE 16361782146334651696,HE 13766388176962521556]] i
+ | .inr _=>[HE 665309554630065546,HE 4315104880140167719,HE 11052144572562863162,HE 2968395111522618869,HE 15093155046155802309,HE 5312233008951927207,HE 14995247885048463146,HE 11485792377949079542]
+private theorem K3:ABT 6 0 ABx AAZ (Sum.inl 0)=[HE 15106501456131604877,HE 16495366075478174036,HE 6968005807143142718,HE 6599959795977431681,HE 6318006798845402184,HE 9920348466408400594,HE 12386826283731707369,HE 2627256842609167987]:=by decide+kernel
+private theorem K4:ABT 6 0 ABx AAZ (Sum.inl 1)=[HE 0,HE 9158326827523393227,HE 6482736654892209697,HE 15876300802673912100,HE 13381561737605908189,HE 16992344487832168176,HE 9497451841950448962,HE 13830569347276752923,HE 2927571725181025902]:=by decide+kernel
+private theorem K5:ABT 6 0 ABx AAZ (Sum.inl 2)=[HE 0,HE 0,HE 13853645106257191410,HE 17908870440224204909,HE 2969542794763813517,HE 11875116620339056907,HE 789391445589156737,HE 15286385353061923909,HE 13060815038639359912,HE 7752938063327597967]:=by decide+kernel
+private theorem K6:ABT 6 0 ABx AAZ (Sum.inl 3)=[HE 0,HE 0,HE 0,HE 8090118790907838002,HE 4959244458758202839,HE 8853641157121574737,HE 12242529151800618435,HE 1728827783438920413,HE 4512669367666593824,HE 13240499667915595434,HE 14980625566574664329]:=by decide+kernel
+private theorem K7:ABT 6 0 ABx AAZ (Sum.inl 4)=[HE 0,HE 0,HE 0,HE 0,HE 15421980679815327348,HE 11593156244546491913,HE 15127147055285575873,HE 13514467798652784003,HE 6616145302695307258,HE 7303409578921105435,HE 16394756586811552425,HE 8574937998528191147]:=by decide+kernel
+private theorem K8:ABT 6 0 ABx AAZ (Sum.inl 5)=[HE 0,HE 0,HE 0,HE 0,HE 0,HE 7754372533180802193,HE 13264873530831956743,HE 3101026369605225883,HE 13021247369752489007,HE 13592192480479955076,HE 15684627645196249669,HE 6369380413215208448,HE 15246391253545447221]:=by decide+kernel
+private theorem K9:ABT 6 0 ABx AAZ (Sum.inl 6)=[HE 0,HE 0,HE 0,HE 0,HE 0,HE 0,HE 15776615452011589994,HE 13079965823420167971,HE 3162111720077805102,HE 12007431837923591187,HE 16458379890823481085,HE 7825478973355827276,HE 13655157781928194160,HE 4496245923136216656]:=by decide+kernel
+private theorem Kj:ABT 6 0 ABx AAZ (Sum.inr 0)=[HE 90132330843689587,HE 10350846048616532803,HE 6408802207450598605,HE 1394355242559128147,HE 3108625154537852106,HE 4073375863315135197,HE 6610380169721169096,HE 7445710693482303179,HE 7143937695300394226,HE 4990726079222186732,HE 11060270376076309754,HE 1950452029663107071,HE 840203972272512263,HE 1]:=by decide+kernel
+private theorem Lw:∀ t:Ix,dot 0 (K2 (Sum.inl 0)) (ABT 6 0 ABx AAZ t)=
   if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col0_0];decide +kernel
- .erw[col0_1];decide +kernel
- .erw[col0_2];decide +kernel
- .erw[col0_3];decide +kernel
- .erw[col0_4];decide +kernel
- .erw[col0_5];decide +kernel
- .erw[col0_6];decide +kernel
- .erw[col0_7];decide +kernel
-private theorem row0_1:∀ t:Ix,dot 0 (u1u (Sum.inl 1)) (labels 6 0 low6 high6 t)=
+ .erw[K3];decide+kernel
+ .erw[K4];decide+kernel
+ .erw[K5];decide+kernel
+ .erw[K6];decide+kernel
+ .erw[K7];decide+kernel
+ .erw[K8];decide+kernel
+ .erw[K9];decide+kernel
+ .erw[Kj];decide+kernel
+private theorem Lx:∀ t:Ix,dot 0 (K2 (Sum.inl 1)) (ABT 6 0 ABx AAZ t)=
   if (Sum.inl 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col0_0];decide +kernel
- .erw[col0_1];decide +kernel
- .erw[col0_2];decide +kernel
- .erw[col0_3];decide +kernel
- .erw[col0_4];decide +kernel
- .erw[col0_5];decide +kernel
- .erw[col0_6];decide +kernel
- .erw[col0_7];decide +kernel
-private theorem row0_2:∀ t:Ix,dot 0 (u1u (Sum.inl 2)) (labels 6 0 low6 high6 t)=
+ .erw[K3];decide+kernel
+ .erw[K4];decide+kernel
+ .erw[K5];decide+kernel
+ .erw[K6];decide+kernel
+ .erw[K7];decide+kernel
+ .erw[K8];decide+kernel
+ .erw[K9];decide+kernel
+ .erw[Kj];decide+kernel
+private theorem M5:∀ t:Ix,dot 0 (K2 (Sum.inl 2)) (ABT 6 0 ABx AAZ t)=
   if (Sum.inl 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col0_0];decide +kernel
- .erw[col0_1];decide +kernel
- .erw[col0_2];decide +kernel
- .erw[col0_3];decide +kernel
- .erw[col0_4];decide +kernel
- .erw[col0_5];decide +kernel
- .erw[col0_6];decide +kernel
- .erw[col0_7];decide +kernel
-private theorem row0_3:∀ t:Ix,dot 0 (u1u (Sum.inl 3)) (labels 6 0 low6 high6 t)=
+ .erw[K3];decide+kernel
+ .erw[K4];decide+kernel
+ .erw[K5];decide+kernel
+ .erw[K6];decide+kernel
+ .erw[K7];decide+kernel
+ .erw[K8];decide+kernel
+ .erw[K9];decide+kernel
+ .erw[Kj];decide+kernel
+private theorem M8:∀ t:Ix,dot 0 (K2 (Sum.inl 3)) (ABT 6 0 ABx AAZ t)=
   if (Sum.inl 3)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col0_0];decide +kernel
- .erw[col0_1];decide +kernel
- .erw[col0_2];decide +kernel
- .erw[col0_3];decide +kernel
- .erw[col0_4];decide +kernel
- .erw[col0_5];decide +kernel
- .erw[col0_6];decide +kernel
- .erw[col0_7];decide +kernel
-private theorem row0_4:∀ t:Ix,dot 0 (u1u (Sum.inl 4)) (labels 6 0 low6 high6 t)=
+ .erw[K3];decide+kernel
+ .erw[K4];decide+kernel
+ .erw[K5];decide+kernel
+ .erw[K6];decide+kernel
+ .erw[K7];decide+kernel
+ .erw[K8];decide+kernel
+ .erw[K9];decide+kernel
+ .erw[Kj];decide+kernel
+private theorem M9:∀ t:Ix,dot 0 (K2 (Sum.inl 4)) (ABT 6 0 ABx AAZ t)=
   if (Sum.inl 4)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col0_0];decide +kernel
- .erw[col0_1];decide +kernel
- .erw[col0_2];decide +kernel
- .erw[col0_3];decide +kernel
- .erw[col0_4];decide +kernel
- .erw[col0_5];decide +kernel
- .erw[col0_6];decide +kernel
- .erw[col0_7];decide +kernel
-private theorem row0_5:∀ t:Ix,dot 0 (u1u (Sum.inl 5)) (labels 6 0 low6 high6 t)=
+ .erw[K3];decide+kernel
+ .erw[K4];decide+kernel
+ .erw[K5];decide+kernel
+ .erw[K6];decide+kernel
+ .erw[K7];decide+kernel
+ .erw[K8];decide+kernel
+ .erw[K9];decide+kernel
+ .erw[Kj];decide+kernel
+private theorem MM:∀ t:Ix,dot 0 (K2 (Sum.inl 5)) (ABT 6 0 ABx AAZ t)=
   if (Sum.inl 5)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col0_0];decide +kernel
- .erw[col0_1];decide +kernel
- .erw[col0_2];decide +kernel
- .erw[col0_3];decide +kernel
- .erw[col0_4];decide +kernel
- .erw[col0_5];decide +kernel
- .erw[col0_6];decide +kernel
- .erw[col0_7];decide +kernel
-private theorem row0_6:∀ t:Ix,dot 0 (u1u (Sum.inl 6)) (labels 6 0 low6 high6 t)=
+ .erw[K3];decide+kernel
+ .erw[K4];decide+kernel
+ .erw[K5];decide+kernel
+ .erw[K6];decide+kernel
+ .erw[K7];decide+kernel
+ .erw[K8];decide+kernel
+ .erw[K9];decide+kernel
+ .erw[Kj];decide+kernel
+private theorem MN:∀ t:Ix,dot 0 (K2 (Sum.inl 6)) (ABT 6 0 ABx AAZ t)=
   if (Sum.inl 6)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col0_0];decide +kernel
- .erw[col0_1];decide +kernel
- .erw[col0_2];decide +kernel
- .erw[col0_3];decide +kernel
- .erw[col0_4];decide +kernel
- .erw[col0_5];decide +kernel
- .erw[col0_6];decide +kernel
- .erw[col0_7];decide +kernel
-private theorem row0_7:∀ t:Ix,dot 0 (u1u (Sum.inr 0)) (labels 6 0 low6 high6 t)=
+ .erw[K3];decide+kernel
+ .erw[K4];decide+kernel
+ .erw[K5];decide+kernel
+ .erw[K6];decide+kernel
+ .erw[K7];decide+kernel
+ .erw[K8];decide+kernel
+ .erw[K9];decide+kernel
+ .erw[Kj];decide+kernel
+private theorem MP:∀ t:Ix,dot 0 (K2 (Sum.inr 0)) (ABT 6 0 ABx AAZ t)=
   if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col0_0];decide +kernel
- .erw[col0_1];decide +kernel
- .erw[col0_2];decide +kernel
- .erw[col0_3];decide +kernel
- .erw[col0_4];decide +kernel
- .erw[col0_5];decide +kernel
- .erw[col0_6];decide +kernel
- .erw[col0_7];decide +kernel
-theorem uDCP (f:Split) (ed:S.e.natDegree=0)
+ .erw[K3];decide+kernel
+ .erw[K4];decide+kernel
+ .erw[K5];decide+kernel
+ .erw[K6];decide+kernel
+ .erw[K7];decide+kernel
+ .erw[K8];decide+kernel
+ .erw[K9];decide+kernel
+ .erw[Kj];decide+kernel
+theorem ShF (f:Split) (ed:S.e.natDegree=0)
  (dy:S.U.natDegree=128):Cut S 64:=by
  have d:=f.jd
  have t:=f.top
- apply u1d η low6 high6 6 0 6 7 0 8 f ed (by omega)
-  (by omega) (by omega) (by omega) (by decide) u1u
+ apply u1d η ABx AAZ 6 0 6 7 0 8 f ed (by omega)
+  (by omega) (by omega) (by omega) (by decide) K2
  .rintro (i|i)<;>fin_cases i<;>decide
  rintro (i|i)<;>fin_cases i
- .exact row0_0
- .exact row0_1
- .exact row0_2
- .exact row0_3
- .exact row0_4
- .exact row0_5
- .exact row0_6
- .exact row0_7
+ .exact Lw
+ .exact Lx
+ .exact M5
+ .exact M8
+ .exact M9
+ .exact MM
+ .exact MN
+ .exact MP
 end
 section
 local notation "Ix" => Fin 6 ⊕ Fin 1
-private def u4B : Ix -> List BF64
- | .inl i => ![[elt 6736393810202086886,elt 8311297914451883041,elt 10033307929111365249,elt 14574629822792930296,elt 17197044537677558985,elt 9605458220090728560,elt 5845024278467622758],[elt 8867384298636864778,elt 13627108787008144591,elt 8607209258985993577,elt 10549583493339807214,elt 11551925670555033260,elt 1691421038950043619,elt 9446569360386464832],[elt 1594677063303495993,elt 9663596446941684262,elt 5548563542900148031,elt 16230991040276896248,elt 490681035911159321,elt 13485422180901934896,elt 17283843628355885497],[elt 13651154399251106475,elt 15079139548606692400,elt 10091534019034411321,elt 452855375202366080,elt 8139350562254618078,elt 17098475938302044483,elt 6562243828262270547],[elt 11937941058427195781,elt 17876363453156243554,elt 13042154238755948891,elt 14129125363751476551,elt 142720619602914915,elt 6131777417606393179,elt 8658854884093097678],[elt 17623872621440833931,elt 4197738889901324168,elt 4884278077803564913,elt 1994082294693873279,elt 4132780946271589308,elt 13284660539506268363,elt 12902970251470251219]] i
- | .inr _ => [elt 16538063718298588416,elt 16813990185631116642,elt 12865328522677603674,elt 11649516603296088280,elt 4066481474204996239,elt 16730147995757697607,elt 1545298236945172633]
-private theorem col1_0: labels 5 0 low6 high6 (Sum.inl 0)=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987]:=by decide +kernel
-private theorem col1_1: labels 5 0 low6 high6 (Sum.inl 1)=[elt 0,elt 9158326827523393227,elt 6482736654892209697,elt 15876300802673912100,elt 13381561737605908189,elt 16992344487832168176,elt 9497451841950448962,elt 13830569347276752923,elt 2927571725181025902]:=by decide +kernel
-private theorem col1_2: labels 5 0 low6 high6 (Sum.inl 2)=[elt 0,elt 0,elt 13853645106257191410,elt 17908870440224204909,elt 2969542794763813517,elt 11875116620339056907,elt 789391445589156737,elt 15286385353061923909,elt 13060815038639359912,elt 7752938063327597967]:=by decide +kernel
-private theorem col1_3: labels 5 0 low6 high6 (Sum.inl 3)=[elt 0,elt 0,elt 0,elt 8090118790907838002,elt 4959244458758202839,elt 8853641157121574737,elt 12242529151800618435,elt 1728827783438920413,elt 4512669367666593824,elt 13240499667915595434,elt 14980625566574664329]:=by decide +kernel
-private theorem col1_4: labels 5 0 low6 high6 (Sum.inl 4)=[elt 0,elt 0,elt 0,elt 0,elt 15421980679815327348,elt 11593156244546491913,elt 15127147055285575873,elt 13514467798652784003,elt 6616145302695307258,elt 7303409578921105435,elt 16394756586811552425,elt 8574937998528191147]:=by decide +kernel
-private theorem col1_5: labels 5 0 low6 high6 (Sum.inl 5)=[elt 0,elt 0,elt 0,elt 0,elt 0,elt 7754372533180802193,elt 13264873530831956743,elt 3101026369605225883,elt 13021247369752489007,elt 13592192480479955076,elt 15684627645196249669,elt 6369380413215208448,elt 15246391253545447221]:=by decide +kernel
-private theorem col1_6: labels 5 0 low6 high6 (Sum.inr 0)=[elt 90132330843689587,elt 10350846048616532803,elt 6408802207450598605,elt 1394355242559128147,elt 3108625154537852106,elt 4073375863315135197,elt 6610380169721169096,elt 7445710693482303179,elt 7143937695300394226,elt 4990726079222186732,elt 11060270376076309754,elt 1950452029663107071,elt 840203972272512263,elt 1]:=by decide +kernel
-private theorem row1_0:∀ t:Ix,dot 1 (u4B (Sum.inl 0)) (labels 5 0 low6 high6 t)=
+private def L5:Ix ->List BF64
+ | .inl i=>![[HE 6736393810202086886,HE 8311297914451883041,HE 10033307929111365249,HE 14574629822792930296,HE 17197044537677558985,HE 9605458220090728560,HE 5845024278467622758],[HE 8867384298636864778,HE 13627108787008144591,HE 8607209258985993577,HE 10549583493339807214,HE 11551925670555033260,HE 1691421038950043619,HE 9446569360386464832],[HE 1594677063303495993,HE 9663596446941684262,HE 5548563542900148031,HE 16230991040276896248,HE 490681035911159321,HE 13485422180901934896,HE 17283843628355885497],[HE 13651154399251106475,HE 15079139548606692400,HE 10091534019034411321,HE 452855375202366080,HE 8139350562254618078,HE 17098475938302044483,HE 6562243828262270547],[HE 11937941058427195781,HE 17876363453156243554,HE 13042154238755948891,HE 14129125363751476551,HE 142720619602914915,HE 6131777417606393179,HE 8658854884093097678],[HE 17623872621440833931,HE 4197738889901324168,HE 4884278077803564913,HE 1994082294693873279,HE 4132780946271589308,HE 13284660539506268363,HE 12902970251470251219]] i
+ | .inr _=>[HE 16538063718298588416,HE 16813990185631116642,HE 12865328522677603674,HE 11649516603296088280,HE 4066481474204996239,HE 16730147995757697607,HE 1545298236945172633]
+private theorem L6:ABT 5 0 ABx AAZ (Sum.inl 0)=[HE 15106501456131604877,HE 16495366075478174036,HE 6968005807143142718,HE 6599959795977431681,HE 6318006798845402184,HE 9920348466408400594,HE 12386826283731707369,HE 2627256842609167987]:=by decide+kernel
+private theorem L7:ABT 5 0 ABx AAZ (Sum.inl 1)=[HE 0,HE 9158326827523393227,HE 6482736654892209697,HE 15876300802673912100,HE 13381561737605908189,HE 16992344487832168176,HE 9497451841950448962,HE 13830569347276752923,HE 2927571725181025902]:=by decide+kernel
+private theorem L8:ABT 5 0 ABx AAZ (Sum.inl 2)=[HE 0,HE 0,HE 13853645106257191410,HE 17908870440224204909,HE 2969542794763813517,HE 11875116620339056907,HE 789391445589156737,HE 15286385353061923909,HE 13060815038639359912,HE 7752938063327597967]:=by decide+kernel
+private theorem L9:ABT 5 0 ABx AAZ (Sum.inl 3)=[HE 0,HE 0,HE 0,HE 8090118790907838002,HE 4959244458758202839,HE 8853641157121574737,HE 12242529151800618435,HE 1728827783438920413,HE 4512669367666593824,HE 13240499667915595434,HE 14980625566574664329]:=by decide+kernel
+private theorem LC:ABT 5 0 ABx AAZ (Sum.inl 4)=[HE 0,HE 0,HE 0,HE 0,HE 15421980679815327348,HE 11593156244546491913,HE 15127147055285575873,HE 13514467798652784003,HE 6616145302695307258,HE 7303409578921105435,HE 16394756586811552425,HE 8574937998528191147]:=by decide+kernel
+private theorem LI:ABT 5 0 ABx AAZ (Sum.inl 5)=[HE 0,HE 0,HE 0,HE 0,HE 0,HE 7754372533180802193,HE 13264873530831956743,HE 3101026369605225883,HE 13021247369752489007,HE 13592192480479955076,HE 15684627645196249669,HE 6369380413215208448,HE 15246391253545447221]:=by decide+kernel
+private theorem LL:ABT 5 0 ABx AAZ (Sum.inr 0)=[HE 90132330843689587,HE 10350846048616532803,HE 6408802207450598605,HE 1394355242559128147,HE 3108625154537852106,HE 4073375863315135197,HE 6610380169721169096,HE 7445710693482303179,HE 7143937695300394226,HE 4990726079222186732,HE 11060270376076309754,HE 1950452029663107071,HE 840203972272512263,HE 1]:=by decide+kernel
+private theorem MT:∀ t:Ix,dot 1 (L5 (Sum.inl 0)) (ABT 5 0 ABx AAZ t)=
   if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col1_0];decide +kernel
- .erw[col1_1];decide +kernel
- .erw[col1_2];decide +kernel
- .erw[col1_3];decide +kernel
- .erw[col1_4];decide +kernel
- .erw[col1_5];decide +kernel
- .erw[col1_6];decide +kernel
-private theorem row1_1:∀ t:Ix,dot 1 (u4B (Sum.inl 1)) (labels 5 0 low6 high6 t)=
+ .erw[L6];decide+kernel
+ .erw[L7];decide+kernel
+ .erw[L8];decide+kernel
+ .erw[L9];decide+kernel
+ .erw[LC];decide+kernel
+ .erw[LI];decide+kernel
+ .erw[LL];decide+kernel
+private theorem MZ:∀ t:Ix,dot 1 (L5 (Sum.inl 1)) (ABT 5 0 ABx AAZ t)=
   if (Sum.inl 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col1_0];decide +kernel
- .erw[col1_1];decide +kernel
- .erw[col1_2];decide +kernel
- .erw[col1_3];decide +kernel
- .erw[col1_4];decide +kernel
- .erw[col1_5];decide +kernel
- .erw[col1_6];decide +kernel
-private theorem row1_2:∀ t:Ix,dot 1 (u4B (Sum.inl 2)) (labels 5 0 low6 high6 t)=
+ .erw[L6];decide+kernel
+ .erw[L7];decide+kernel
+ .erw[L8];decide+kernel
+ .erw[L9];decide+kernel
+ .erw[LC];decide+kernel
+ .erw[LI];decide+kernel
+ .erw[LL];decide+kernel
+private theorem Mc:∀ t:Ix,dot 1 (L5 (Sum.inl 2)) (ABT 5 0 ABx AAZ t)=
   if (Sum.inl 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col1_0];decide +kernel
- .erw[col1_1];decide +kernel
- .erw[col1_2];decide +kernel
- .erw[col1_3];decide +kernel
- .erw[col1_4];decide +kernel
- .erw[col1_5];decide +kernel
- .erw[col1_6];decide +kernel
-private theorem row1_3:∀ t:Ix,dot 1 (u4B (Sum.inl 3)) (labels 5 0 low6 high6 t)=
+ .erw[L6];decide+kernel
+ .erw[L7];decide+kernel
+ .erw[L8];decide+kernel
+ .erw[L9];decide+kernel
+ .erw[LC];decide+kernel
+ .erw[LI];decide+kernel
+ .erw[LL];decide+kernel
+private theorem Md:∀ t:Ix,dot 1 (L5 (Sum.inl 3)) (ABT 5 0 ABx AAZ t)=
   if (Sum.inl 3)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col1_0];decide +kernel
- .erw[col1_1];decide +kernel
- .erw[col1_2];decide +kernel
- .erw[col1_3];decide +kernel
- .erw[col1_4];decide +kernel
- .erw[col1_5];decide +kernel
- .erw[col1_6];decide +kernel
-private theorem row1_4:∀ t:Ix,dot 1 (u4B (Sum.inl 4)) (labels 5 0 low6 high6 t)=
+ .erw[L6];decide+kernel
+ .erw[L7];decide+kernel
+ .erw[L8];decide+kernel
+ .erw[L9];decide+kernel
+ .erw[LC];decide+kernel
+ .erw[LI];decide+kernel
+ .erw[LL];decide+kernel
+private theorem Mo:∀ t:Ix,dot 1 (L5 (Sum.inl 4)) (ABT 5 0 ABx AAZ t)=
   if (Sum.inl 4)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col1_0];decide +kernel
- .erw[col1_1];decide +kernel
- .erw[col1_2];decide +kernel
- .erw[col1_3];decide +kernel
- .erw[col1_4];decide +kernel
- .erw[col1_5];decide +kernel
- .erw[col1_6];decide +kernel
-private theorem row1_5:∀ t:Ix,dot 1 (u4B (Sum.inl 5)) (labels 5 0 low6 high6 t)=
+ .erw[L6];decide+kernel
+ .erw[L7];decide+kernel
+ .erw[L8];decide+kernel
+ .erw[L9];decide+kernel
+ .erw[LC];decide+kernel
+ .erw[LI];decide+kernel
+ .erw[LL];decide+kernel
+private theorem Mp:∀ t:Ix,dot 1 (L5 (Sum.inl 5)) (ABT 5 0 ABx AAZ t)=
   if (Sum.inl 5)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col1_0];decide +kernel
- .erw[col1_1];decide +kernel
- .erw[col1_2];decide +kernel
- .erw[col1_3];decide +kernel
- .erw[col1_4];decide +kernel
- .erw[col1_5];decide +kernel
- .erw[col1_6];decide +kernel
-private theorem row1_6:∀ t:Ix,dot 1 (u4B (Sum.inr 0)) (labels 5 0 low6 high6 t)=
+ .erw[L6];decide+kernel
+ .erw[L7];decide+kernel
+ .erw[L8];decide+kernel
+ .erw[L9];decide+kernel
+ .erw[LC];decide+kernel
+ .erw[LI];decide+kernel
+ .erw[LL];decide+kernel
+private theorem Mr:∀ t:Ix,dot 1 (L5 (Sum.inr 0)) (ABT 5 0 ABx AAZ t)=
   if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col1_0];decide +kernel
- .erw[col1_1];decide +kernel
- .erw[col1_2];decide +kernel
- .erw[col1_3];decide +kernel
- .erw[col1_4];decide +kernel
- .erw[col1_5];decide +kernel
- .erw[col1_6];decide +kernel
-theorem uDCQ (f:Split) (ed:S.e.natDegree=0)
+ .erw[L6];decide+kernel
+ .erw[L7];decide+kernel
+ .erw[L8];decide+kernel
+ .erw[L9];decide+kernel
+ .erw[LC];decide+kernel
+ .erw[LI];decide+kernel
+ .erw[LL];decide+kernel
+theorem ShG (f:Split) (ed:S.e.natDegree=0)
  (dy:S.U.natDegree=256):Cut S 128:=by
  have d:=f.jd
  have t:=f.top
- apply u1d η low6 high6 5 0 7 6 1 8 f ed (by omega)
-  (by omega) (by omega) (by omega) (by decide) u4B
+ apply u1d η ABx AAZ 5 0 7 6 1 8 f ed (by omega)
+  (by omega) (by omega) (by omega) (by decide) L5
  .rintro (i|i)<;>fin_cases i<;>decide
  rintro (i|i)<;>fin_cases i
- .exact row1_0
- .exact row1_1
- .exact row1_2
- .exact row1_3
- .exact row1_4
- .exact row1_5
- .exact row1_6
+ .exact MT
+ .exact MZ
+ .exact Mc
+ .exact Md
+ .exact Mo
+ .exact Mp
+ .exact Mr
 end
 section
 local notation "Ix" => Fin 5 ⊕ Fin 1
-private def u6k : Ix -> List BF64
- | .inl i => ![[elt 7548012946397591874,elt 3146818054856677360,elt 3974376491732711629,elt 2119841691888023001,elt 2881572167551433817,elt 4805457762297204069],[elt 11381539782633061792,elt 10096189401647473398,elt 16298117534263507980,elt 10374229965228714499,elt 10299360081702070324,elt 12951619389264602387],[elt 13376285407316520654,elt 2490283002620467675,elt 2423464286201964986,elt 4111666300314412192,elt 14494214577158548744,elt 14930582903831405874],[elt 15897755270485650152,elt 3948281479700305625,elt 16747096104299577235,elt 35428644035635686,elt 7735767993066376809,elt 5807412761854251570],[elt 6831391775791181838,elt 9739100247080155765,elt 7626856923278150026,elt 8511696888656916651,elt 517971162337416757,elt 18033888041891604481]] i
- | .inr _ => [elt 4183763225015151051,elt 12507501737347223700,elt 16338232559713589772,elt 7300931363471704305,elt 1134002607058734183,elt 16105675902424709766]
-private theorem col2_0: labels 4 0 low6 high6 (Sum.inl 0)=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987]:=by decide +kernel
-private theorem col2_1: labels 4 0 low6 high6 (Sum.inl 1)=[elt 0,elt 9158326827523393227,elt 6482736654892209697,elt 15876300802673912100,elt 13381561737605908189,elt 16992344487832168176,elt 9497451841950448962,elt 13830569347276752923,elt 2927571725181025902]:=by decide +kernel
-private theorem col2_2: labels 4 0 low6 high6 (Sum.inl 2)=[elt 0,elt 0,elt 13853645106257191410,elt 17908870440224204909,elt 2969542794763813517,elt 11875116620339056907,elt 789391445589156737,elt 15286385353061923909,elt 13060815038639359912,elt 7752938063327597967]:=by decide +kernel
-private theorem col2_3: labels 4 0 low6 high6 (Sum.inl 3)=[elt 0,elt 0,elt 0,elt 8090118790907838002,elt 4959244458758202839,elt 8853641157121574737,elt 12242529151800618435,elt 1728827783438920413,elt 4512669367666593824,elt 13240499667915595434,elt 14980625566574664329]:=by decide +kernel
-private theorem col2_4: labels 4 0 low6 high6 (Sum.inl 4)=[elt 0,elt 0,elt 0,elt 0,elt 15421980679815327348,elt 11593156244546491913,elt 15127147055285575873,elt 13514467798652784003,elt 6616145302695307258,elt 7303409578921105435,elt 16394756586811552425,elt 8574937998528191147]:=by decide +kernel
-private theorem col2_5: labels 4 0 low6 high6 (Sum.inr 0)=[elt 90132330843689587,elt 10350846048616532803,elt 6408802207450598605,elt 1394355242559128147,elt 3108625154537852106,elt 4073375863315135197,elt 6610380169721169096,elt 7445710693482303179,elt 7143937695300394226,elt 4990726079222186732,elt 11060270376076309754,elt 1950452029663107071,elt 840203972272512263,elt 1]:=by decide +kernel
-private theorem row2_0:∀ t:Ix,dot 2 (u6k (Sum.inl 0)) (labels 4 0 low6 high6 t)=
+private def LP:Ix ->List BF64
+ | .inl i=>![[HE 7548012946397591874,HE 3146818054856677360,HE 3974376491732711629,HE 2119841691888023001,HE 2881572167551433817,HE 4805457762297204069],[HE 11381539782633061792,HE 10096189401647473398,HE 16298117534263507980,HE 10374229965228714499,HE 10299360081702070324,HE 12951619389264602387],[HE 13376285407316520654,HE 2490283002620467675,HE 2423464286201964986,HE 4111666300314412192,HE 14494214577158548744,HE 14930582903831405874],[HE 15897755270485650152,HE 3948281479700305625,HE 16747096104299577235,HE 35428644035635686,HE 7735767993066376809,HE 5807412761854251570],[HE 6831391775791181838,HE 9739100247080155765,HE 7626856923278150026,HE 8511696888656916651,HE 517971162337416757,HE 18033888041891604481]] i
+ | .inr _=>[HE 4183763225015151051,HE 12507501737347223700,HE 16338232559713589772,HE 7300931363471704305,HE 1134002607058734183,HE 16105675902424709766]
+private theorem LR:ABT 4 0 ABx AAZ (Sum.inl 0)=[HE 15106501456131604877,HE 16495366075478174036,HE 6968005807143142718,HE 6599959795977431681,HE 6318006798845402184,HE 9920348466408400594,HE 12386826283731707369,HE 2627256842609167987]:=by decide+kernel
+private theorem Lg:ABT 4 0 ABx AAZ (Sum.inl 1)=[HE 0,HE 9158326827523393227,HE 6482736654892209697,HE 15876300802673912100,HE 13381561737605908189,HE 16992344487832168176,HE 9497451841950448962,HE 13830569347276752923,HE 2927571725181025902]:=by decide+kernel
+private theorem Ln:ABT 4 0 ABx AAZ (Sum.inl 2)=[HE 0,HE 0,HE 13853645106257191410,HE 17908870440224204909,HE 2969542794763813517,HE 11875116620339056907,HE 789391445589156737,HE 15286385353061923909,HE 13060815038639359912,HE 7752938063327597967]:=by decide+kernel
+private theorem Lo:ABT 4 0 ABx AAZ (Sum.inl 3)=[HE 0,HE 0,HE 0,HE 8090118790907838002,HE 4959244458758202839,HE 8853641157121574737,HE 12242529151800618435,HE 1728827783438920413,HE 4512669367666593824,HE 13240499667915595434,HE 14980625566574664329]:=by decide+kernel
+private theorem Lq:ABT 4 0 ABx AAZ (Sum.inl 4)=[HE 0,HE 0,HE 0,HE 0,HE 15421980679815327348,HE 11593156244546491913,HE 15127147055285575873,HE 13514467798652784003,HE 6616145302695307258,HE 7303409578921105435,HE 16394756586811552425,HE 8574937998528191147]:=by decide+kernel
+private theorem Ls:ABT 4 0 ABx AAZ (Sum.inr 0)=[HE 90132330843689587,HE 10350846048616532803,HE 6408802207450598605,HE 1394355242559128147,HE 3108625154537852106,HE 4073375863315135197,HE 6610380169721169096,HE 7445710693482303179,HE 7143937695300394226,HE 4990726079222186732,HE 11060270376076309754,HE 1950452029663107071,HE 840203972272512263,HE 1]:=by decide+kernel
+private theorem Mx:∀ t:Ix,dot 2 (LP (Sum.inl 0)) (ABT 4 0 ABx AAZ t)=
   if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col2_0];decide +kernel
- .erw[col2_1];decide +kernel
- .erw[col2_2];decide +kernel
- .erw[col2_3];decide +kernel
- .erw[col2_4];decide +kernel
- .erw[col2_5];decide +kernel
-private theorem row2_1:∀ t:Ix,dot 2 (u6k (Sum.inl 1)) (labels 4 0 low6 high6 t)=
+ .erw[LR];decide+kernel
+ .erw[Lg];decide+kernel
+ .erw[Ln];decide+kernel
+ .erw[Lo];decide+kernel
+ .erw[Lq];decide+kernel
+ .erw[Ls];decide+kernel
+private theorem N0:∀ t:Ix,dot 2 (LP (Sum.inl 1)) (ABT 4 0 ABx AAZ t)=
   if (Sum.inl 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col2_0];decide +kernel
- .erw[col2_1];decide +kernel
- .erw[col2_2];decide +kernel
- .erw[col2_3];decide +kernel
- .erw[col2_4];decide +kernel
- .erw[col2_5];decide +kernel
-private theorem row2_2:∀ t:Ix,dot 2 (u6k (Sum.inl 2)) (labels 4 0 low6 high6 t)=
+ .erw[LR];decide+kernel
+ .erw[Lg];decide+kernel
+ .erw[Ln];decide+kernel
+ .erw[Lo];decide+kernel
+ .erw[Lq];decide+kernel
+ .erw[Ls];decide+kernel
+private theorem N1:∀ t:Ix,dot 2 (LP (Sum.inl 2)) (ABT 4 0 ABx AAZ t)=
   if (Sum.inl 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col2_0];decide +kernel
- .erw[col2_1];decide +kernel
- .erw[col2_2];decide +kernel
- .erw[col2_3];decide +kernel
- .erw[col2_4];decide +kernel
- .erw[col2_5];decide +kernel
-private theorem row2_3:∀ t:Ix,dot 2 (u6k (Sum.inl 3)) (labels 4 0 low6 high6 t)=
+ .erw[LR];decide+kernel
+ .erw[Lg];decide+kernel
+ .erw[Ln];decide+kernel
+ .erw[Lo];decide+kernel
+ .erw[Lq];decide+kernel
+ .erw[Ls];decide+kernel
+private theorem N2:∀ t:Ix,dot 2 (LP (Sum.inl 3)) (ABT 4 0 ABx AAZ t)=
   if (Sum.inl 3)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col2_0];decide +kernel
- .erw[col2_1];decide +kernel
- .erw[col2_2];decide +kernel
- .erw[col2_3];decide +kernel
- .erw[col2_4];decide +kernel
- .erw[col2_5];decide +kernel
-private theorem row2_4:∀ t:Ix,dot 2 (u6k (Sum.inl 4)) (labels 4 0 low6 high6 t)=
+ .erw[LR];decide+kernel
+ .erw[Lg];decide+kernel
+ .erw[Ln];decide+kernel
+ .erw[Lo];decide+kernel
+ .erw[Lq];decide+kernel
+ .erw[Ls];decide+kernel
+private theorem N4:∀ t:Ix,dot 2 (LP (Sum.inl 4)) (ABT 4 0 ABx AAZ t)=
   if (Sum.inl 4)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col2_0];decide +kernel
- .erw[col2_1];decide +kernel
- .erw[col2_2];decide +kernel
- .erw[col2_3];decide +kernel
- .erw[col2_4];decide +kernel
- .erw[col2_5];decide +kernel
-private theorem row2_5:∀ t:Ix,dot 2 (u6k (Sum.inr 0)) (labels 4 0 low6 high6 t)=
+ .erw[LR];decide+kernel
+ .erw[Lg];decide+kernel
+ .erw[Ln];decide+kernel
+ .erw[Lo];decide+kernel
+ .erw[Lq];decide+kernel
+ .erw[Ls];decide+kernel
+private theorem N5:∀ t:Ix,dot 2 (LP (Sum.inr 0)) (ABT 4 0 ABx AAZ t)=
   if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- .erw[col2_0];decide +kernel
- .erw[col2_1];decide +kernel
- .erw[col2_2];decide +kernel
- .erw[col2_3];decide +kernel
- .erw[col2_4];decide +kernel
- .erw[col2_5];decide +kernel
-theorem uDCT (f:Split) (ed:S.e.natDegree=0)
+ .erw[LR];decide+kernel
+ .erw[Lg];decide+kernel
+ .erw[Ln];decide+kernel
+ .erw[Lo];decide+kernel
+ .erw[Lq];decide+kernel
+ .erw[Ls];decide+kernel
+theorem ShJ (f:Split) (ed:S.e.natDegree=0)
  (dy:S.U.natDegree=512):Cut S 256:=by
  have d:=f.jd
  have t:=f.top
- apply u1d η low6 high6 4 0 8 5 2 8 f ed (by omega)
-  (by omega) (by omega) (by omega) (by decide) u6k
+ apply u1d η ABx AAZ 4 0 8 5 2 8 f ed (by omega)
+  (by omega) (by omega) (by omega) (by decide) LP
  .rintro (i|i)<;>fin_cases i<;>decide
  rintro (i|i)<;>fin_cases i
- .exact row2_0
- .exact row2_1
- .exact row2_2
- .exact row2_3
- .exact row2_4
- .exact row2_5
+ .exact Mx
+ .exact N0
+ .exact N1
+ .exact N2
+ .exact N4
+ .exact N5
 end
 end
 end ProximityPrize.SubmissionBinaryLower.ucG.u57

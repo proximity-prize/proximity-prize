@@ -12,43 +12,43 @@ set_option maxRecDepth 8000
 noncomputable section
 variable {K:Type*} [Field K]
 local notation "R" => Polynomial K
-local notation "LP" => LocalPoly (Polynomial K)
+local notation "LP" => AHu (Polynomial K)
 open uAYL
-theorem uDzU {s m M k J r q T T1:ℕ} (hr:1<=r)
-    (f:LP) (hk:twOrdGE f k) (he:∃a b,a+b=k/\twCoeff f a b≠0)
-    (hf:r<s -> f.coeff 0≠0 /\ ∀j,WtLE 1 0 0 (2*(j+1)) (f.coeff (j+1)))
-    (v:Pick m (M-k) (s-1) r (J-5) q T->K)
-    (hc:twOrdGE (0-f*evalV (includeV v)) M /\
-      ∀ _ : r<s, ∀i,i<=J -> Bounds ((0-f*evalV (includeV v)).coeff i) (r+2*i) J T1) : v=0:=by
-  let c:=decode (localWidth q T) (includeV v)
-  have hprod:=uxQ (u3K (A:=Polynomial K) M) hc.1
-  rw[sub_sub_cancel (G:=LocalPoly (Polynomial K))] at hprod
-  have hz:twOrdGE (multiplier c) (M-k):=by
+theorem S77 {s m M k J r q T T1:ℕ} (hr:1<=r)
+    (f:LP) (hk:AHM f k) (he:∃a b,a+b=k/\AVm f a b≠0)
+    (hf:r<s ->f.coeff 0≠0/\ ∀j,At9 1 0 0 (2*(j+1)) (f.coeff (j+1)))
+    (v:BQv m (M-k) (s-1) r (J-5) q T->K)
+    (hc:AHM (0-f*DQM (DPR v)) M/\
+      ∀ _:r<s,∀i,i<=J ->Bounds ((0-f*DQM (DPR v)).coeff i) (r+2*i) J T1):v=0:=by
+  let c:=decode (A4u q T) (DPR v)
+  have BCl:=uxQ (u3K (A:=Polynomial K) M) hc.1
+  rw[sub_sub_cancel (G:=AHu (Polynomial K))] at BCl
+  have hz:AHM (Ayv c) (M-k):=by
     by_cases le:k<=M
     . by_contra hn
-      have bad:=uAGt hk he hn
-      rw [Nat.add_sub_cancel' le] at bad
-      exact bad hprod
+      have KG:=G3S hk he hn
+      rw [Nat.add_sub_cancel' le] at KG
+      exact KG BCl
     . rw [show M-k=0 by omega]
       exact unY _
-  apply uCOA
-  refine uBUp (J:=J-5) hr c (uAhN v) hz ?_
+  apply SLm
+  refine Ri2 (J:=J-5) hr c (Jov v) hz ?_
   intro i hi
   by_cases h:r<s
-  . refine uDa9 (hf h).1 (hf h).2 i ?_
+  . refine Swp (hf h).1 (hf h).2 i ?_
     intro j hj
     have b:=hc.2 h j (by omega)
-    have hzero:Bounds (0:Fibre K) (r+2*j) J T1:=(in_box _ _ _ _).mp (Submodule.zero_mem _)
+    have hzero:Bounds (0:AEG K) (r+2*j) J T1:=(B5D _ _ _ _).mp (Submodule.zero_mem _)
     have cb:=hzero.sub b
-    rw[coeff_sub,coeff_zero,sub_sub_cancel (G:=Fibre K)] at cb
+    rw[coeff_sub,coeff_zero,sub_sub_cancel (G:=AEG K)] at cb
     exact cb.slope
-  . have bv:Series (multiplier c) r (J-5) T:=by
-      apply uAi9
+  . have bv:BQl (Ayv c) r (J-5) T:=by
+      apply JpM
       intro j hn
       have le:j.1.1+j.1.2.1<=s-1:=((ujg _ _ _ _ _ _).mp j.2).1
-      have bd:=u0F (fun e:LocalBasisIdx m (s-1) => q*localWeight e.1)
-        T (includeV v) j hn
-      exact ⟨by omega,(uAhN v j hn).2,(Nat.le_add_right _ _).trans bd⟩
+      have bd:=u0F (fun e:AAY m (s-1)=>q*A1d e.1)
+        T (DPR v) j hn
+      exact ⟨by omega,(Jov v j hn).2,(Nat.le_add_right _ _).trans bd⟩
     exact (bv i).slope
 end
 end ProximityPrize.SubmissionBinaryLower.uia
@@ -62,52 +62,52 @@ set_option maxRecDepth 8000
 noncomputable section
 variable {K:Type*} [Field K]
 local notation "R" => Polynomial K
-local notation "LP" => LocalPoly (Polynomial K)
-noncomputable local instance : CommRing (Polynomial K) := AddMonoidAlgebra.commRing
-noncomputable local instance : CommRing (Polynomial (Polynomial K)) := AddMonoidAlgebra.commRing
-noncomputable local instance : CommRing (Fibre K) := AddMonoidAlgebra.commRing
+local notation "LP" => AHu (Polynomial K)
+noncomputable local instance:CommRing (Polynomial K):=AddMonoidAlgebra.commRing
+noncomputable local instance:CommRing (Polynomial (Polynomial K)):=AddMonoidAlgebra.commRing
+noncomputable local instance:CommRing (AEG K):=AddMonoidAlgebra.commRing
 open scoped Classical
 variable {m n s q T:ℕ}
-def emb (h:m<=n) (i:LocalBasisIdx m s):LocalBasisIdx n s:=
+def emb (h:m<=n) (i:AAY m s):AAY n s:=
   ⟨i.1,by
     obtain ⟨hu,hv,hw⟩:=(ujg _ _ _ _ _ _).mp i.2
     exact (ujg _ _ _ _ _ _).mpr ⟨hu,lt_of_lt_of_le hv h,hw⟩⟩
-def restrictV (h:m<=n) (v:Seeds n s q T -> K) : Seeds m s q T -> K :=
+def GTt (h:m<=n) (v:sS n s q T ->K):sS m s q T ->K:=
   fun a=>v ⟨emb h a.1,a.2⟩
-theorem trim (h:m<=n) (v:Seeds n s q T->K) :
-    twOrdGE (evalV v - evalV (restrictV h v)) m := by
-  let a:=decode (localWidth q T) v
-  let B:Finset (LocalBasisIdx n s):=Finset.univ.filter (fun i=>depth i.1<m)
-  let f (i:LocalBasisIdx n s):LP:=locC (a i)*udE i.1
-  have sub:evalV (restrictV h v)=∑i∈B,f i:=by
-    change multiplier (decode (localWidth q T) (restrictV h v))=_
-    unfold multiplier
+theorem trim (h:m<=n) (v:sS n s q T->K):
+    AHM (DQM v -DQM (GTt h v)) m:=by
+  let a:=decode (A4u q T) v
+  let B:Finset (AAY n s):=Finset.univ.filter (fun i=>depth i.1<m)
+  let f (i:AAY n s):LP:=YS (a i)*udE i.1
+  have sub:DQM (GTt h v)=∑i∈B,f i:=by
+    change Ayv (decode (A4u q T) (GTt h v))=_
+    unfold Ayv
     apply Finset.sum_bij (fun i _=>emb h i)
     . intro i _
       exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,((ujg _ _ _ _ _ _).mp i.2).2.1⟩
     . intro i _ j _ he
-      exact Subtype.ext (congrArg (fun x:LocalBasisIdx n s => x.val) he)
+      exact Subtype.ext (congrArg (fun x:AAY n s=>x.val) he)
     . intro i hi
       obtain ⟨hu,hv,hw⟩:=(ujg _ _ _ _ _ _).mp i.2
-      have mem:i.1∈uvv m s :=
+      have mem:i.1∈uvv m s:=
         (ujg _ _ _ _ _ _).mpr ⟨hu,(Finset.mem_filter.mp hi).2,hw⟩
       exact ⟨⟨i.1,mem⟩,Finset.mem_univ _,rfl⟩
     . intro i _
       rfl
   rw[sub]
-  let c (i:LocalBasisIdx n s):K[X]:= if depth i.1<m then 0 else a i
-  have eq:evalV v - ∑i∈B,f i=multiplier c:=by
+  let c (i:AAY n s):K[X]:=if depth i.1<m then 0 else a i
+  have eq:DQM v -∑i∈B,f i=Ayv c:=by
     change (∑i,f i)-∑i∈B,f i=_
-    unfold B multiplier
+    unfold B Ayv
     rw [Finset.sum_filter,<-Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
     intro i _
-    by_cases hi:depth i.1<m <;> simp [c,f,hi,locC]
+    by_cases hi:depth i.1<m<;>simp [c,f,hi,YS]
   rw[eq]
-  exact uBAF c (fun i hh=>le_of_not_gt fun hz=>hh (if_pos hz))
-theorem uDyq {M k:ℕ} (h:M<=n) (v:Seeds (n-k) s q T->K)
-    (G F:LP) (ho:twOrdGE F k) (hp:twOrdGE (G-F*evalV v) M) :
-    twOrdGE (G-F*evalV (restrictV (Nat.sub_le_sub_right h k) v)) M := by
+  exact M1h c (fun i hh=>le_of_not_gt fun hz=>hh (if_pos hz))
+theorem S7k {M k:ℕ} (h:M<=n) (v:sS (n-k) s q T->K)
+    (G F:LP) (ho:AHM F k) (hp:AHM (G-F*DQM v) M):
+    AHM (G-F*DQM (GTt (Nat.sub_le_sub_right h k) v)) M:=by
   have hm:=u1J (show M<=k+(M-k) by omega)
     (ulc ho (trim (Nat.sub_le_sub_right h k) v))
   have hc:=uwI hp hm
@@ -128,16 +128,16 @@ set_option maxHeartbeats 950000
 set_option maxRecDepth 5500
 open uia
 open scoped Classical
-theorem uBPQ {K:Type} [Field K] {w W s J:ℕ}
-    (hw:0<w) (c:KerDIdx w W s->K[X])
-    (hc:totalDegree (∑e,cC (c e)*ucS e.1)<=J) :
-    ∀e,c e≠0 -> uck.grade e.1<=J:=by
+theorem M6X {K:Type} [Field K] {w W s J:ℕ}
+    (hw:0<w) (c:UK w W s->K[X])
+    (hc:totalDegree (∑e,cC (c e)*ucS e.1)<=J):
+    ∀e,c e≠0 ->uck.ABY e.1<=J:=by
   intro e hn
   by_contra h
-  unfold uck.grade at h
+  unfold uck.ABY at h
   have he:=upw.mp hc e.1.1 (2*e.1.2.2.1+e.1.2.1) (by omega)
   apply hn
-  rw[<-coord_sum hw c e]
+  rw[<-EGl hw c e]
   simp only[coord,he,coeff_zero]
 variable {K:Type} [Field K] [CharP K 2] {I R B:Type*} [Fintype I] [Fintype R] [Fintype B]
 section

@@ -4,66 +4,66 @@ set_option Elab.async false
 set_option linter.all false
 section ProofsGapSignal63
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
-open ubY ubY.ubN ubl udD
+open ubY ubY.Mt ubl udD
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
 set_option maxHeartbeats 1100000
 set_option maxRecDepth 4000
 local notation "I" => BinaryIRSProfile.Index
-noncomputable def u0P (D:ubN) :=
- min D.n0 ((318051 + 2*D.n3 - (D.W_F + 1 - 5*wY))/4)
-theorem uAe6 (D:ubN) : u0P D <= D.n0 := min_le_left _ _
-theorem uCHw (D:ubN) :
-  u0P D=0 \/ 4*u0P D + (D.W_F + 1 - 5*wY) <= 318051 + 2*D.n3 := by
+noncomputable def u0P (D:Mt):=
+ min D.n0 ((318675+2*D.n3 -(D.Mg+1 -5*wY))/4)
+theorem Jmo (D:Mt):u0P D<=D.n0:=min_le_left _ _
+theorem SGy (D:Mt):
+  u0P D=0 \/4*u0P D+(D.Mg+1 -5*wY)<=318675+2*D.n3:=by
  unfold u0P
  omega
-def uzw (D:ubN) (F:Finset I):Prop:=
- 1476740<=(F \ (Finset.univ.filter fun i=>D.k i=0)).card+u0P D /\
- ∃A:Finset I,1476740<=A.card /\ G_val D.W_F D.k A<82131 /\
+def uzw (D:Mt) (F:Finset I):Prop:=
+ 1476660<=(F \ (Finset.univ.filter fun i=>D.k i=0)).card+u0P D/\
+ ∃A:Finset I,1476660<=A.card/\ VJ D.Mg D.k A<82995/\
   ∀i∈A,D.k i≠0→i∈F
-theorem uAe8 (D:ubN) (A F:Finset I)
-  (many:1476740<=A.card)
-  (gap:G_val D.W_F D.k A<82131)
-  (covers:∀i∈A,D.k i≠0→i∈F):
+theorem Jmp (D:Mt) (A F:Finset I)
+  (many:1476660<=A.card)
+  (O1:VJ D.Mg D.k A<82995)
+  (D1t:∀i∈A,D.k i≠0→i∈F):
   uzw D F:=by
- refine ⟨?_,A,many,gap,covers⟩
+ refine ⟨?_,A,many,O1,D1t⟩
  classical
- let Z₀:=Finset.univ.filter fun i=>D.k i=0
- let A₀:=A.filter fun i=>D.k i=0
- let A₁:=A.filter fun i=>D.k i=1
- let A₂:=A.filter fun i=>D.k i=2
- let A₃:=A.filter fun i=>3<=D.k i
- have a0:A₀.card<=D.n0:=by
-  unfold n0 <;> apply Finset.card_le_card <;> intro i hi <;> exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩
- have a3:A₃.card<=D.n3:=by
-  unfold n3 <;> apply Finset.card_le_card <;> intro i hi <;> exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩
- have ss:A₁∪A₂∪A₃⊆F\Z₀:=by
+ let ABn:=Finset.univ.filter fun i=>D.k i=0
+ let AmG:=A.filter fun i=>D.k i=0
+ let BXT:=A.filter fun i=>D.k i=1
+ let A8U:=A.filter fun i=>D.k i=2
+ let CMy:=A.filter fun i=>3<=D.k i
+ have a0:AmG.card<=D.n0:=by
+  unfold n0<;>apply Finset.card_le_card<;>intro i hi<;>exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩
+ have a3:CMy.card<=D.n3:=by
+  unfold n3<;>apply Finset.card_le_card<;>intro i hi<;>exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩
+ have ss:BXT∪A8U∪CMy⊆F\ABn:=by
   intro i hi
-  simp only [A₁,A₂,A₃,Finset.mem_union,Finset.mem_filter] at hi
+  simp only [BXT,A8U,CMy,Finset.mem_union,Finset.mem_filter] at hi
   have g:i∈A/\D.k i≠0:=by rcases hi with (⟨m,k⟩|⟨m,k⟩)|⟨m,k⟩<;>exact ⟨m,by omega⟩
-  exact Finset.mem_sdiff.mpr ⟨covers i g.1 g.2,fun h=>g.2 (Finset.mem_filter.mp h).2⟩
- have dj:Disjoint A₁ A₂:=by
+  exact Finset.mem_sdiff.mpr ⟨D1t i g.1 g.2,fun h=>g.2 (Finset.mem_filter.mp h).2⟩
+ have dj:Disjoint BXT A8U:=by
   apply Finset.disjoint_left.mpr
   intro i a b
   have x:=(Finset.mem_filter.mp a).2
   have y:=(Finset.mem_filter.mp b).2
   omega
- have dk:Disjoint (A₁∪A₂) A₃:=by
+ have dk:Disjoint (BXT∪A8U) CMy:=by
   apply Finset.disjoint_left.mpr
   intro i a b
   have y:=(Finset.mem_filter.mp b).2
-  rcases Finset.mem_union.mp a with a|a <;>have x:=(Finset.mem_filter.mp a).2 <;>omega
+  rcases Finset.mem_union.mp a with a|a<;>have x:=(Finset.mem_filter.mp a).2<;>omega
  have le:=Finset.card_le_card ss
  rw[Finset.card_union_of_disjoint dk,Finset.card_union_of_disjoint dj] at le
- have whole:A⊆A₀∪(F\Z₀):=by
+ have FLy:A⊆AmG∪(F\ABn):=by
   intro i hi
   by_cases h:D.k i=0
   .exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hi,h⟩)
-  exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨covers i hi h,fun g=>h (Finset.mem_filter.mp g).2⟩)
- have n:=many.trans ((Finset.card_le_card whole).trans (Finset.card_union_le _ _))
- change (D.W_F:ℤ)-((1048574:ℕ):ℤ)-((A₁.card+3*A₂.card+5*A₃.card:ℕ):ℤ)+(A₀.card:ℤ)<82131 at gap
- change 1476740<=(F\Z₀).card + min D.n0 ((318051 + 2*D.n3 - (D.W_F+1-5*1048575))/4)
- have hw:D.W_F+1>=5*1048575:=D.hWF_lo
+  exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨D1t i hi h,fun g=>h (Finset.mem_filter.mp g).2⟩)
+ have n:=many.trans ((Finset.card_le_card FLy).trans (Finset.card_union_le _ _))
+ change (D.Mg:ℤ)-((1048574:ℕ):ℤ)-((BXT.card+3*A8U.card+5*CMy.card:ℕ):ℤ)+(AmG.card:ℤ)<82995 at O1
+ change 1476660<=(F\ABn).card+min D.n0 ((318675+2*D.n3 -(D.Mg+1-5*1048575))/4)
+ have hw:D.Mg+1>=5*1048575:=D.ARc
  omega
 end ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 end ProofsGapSignal63
@@ -71,629 +71,548 @@ section ProofsUnitTickets72x0
 namespace ProximityPrize.SubmissionBinaryLower.ucD.uc3
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 6000
-private theorem uDza : ulC 457695 505876 12000000000000000 0:=by
- refine unroll77 8334 458 676 42382 ?_
- refine unroll77 16500 443 742 61186 ?_
+private theorem Lw:ulC 457695 505876 12000000000000000 0:=by
+ refine Nj 8663 457 679 43242 ?_
+ refine Nj 16500 442 748 62831 ?_
  exact unZ
-private theorem uDzb : ulC 458514 504476 12000000000000000 0:=by
- refine unroll77 8143 459 673 41509 ?_
- refine unroll77 16500 444 737 59741 ?_
+private theorem Lx:ulC 458514 504476 12000000000000000 0:=by
+ refine Nj 8475 458 676 42388 ?_
+ refine Nj 16500 443 743 61432 ?_
  exact unZ
-private theorem uDzc : ulC 459522 502822 12000000000000000 0:=by
- refine unroll77 8004 460 670 40615 ?_
- refine unroll77 16500 446 727 57163 ?_
+private theorem M5:ulC 459522 502822 12000000000000000 0:=by
+ refine Nj 8340 459 672 41339 ?_
+ refine Nj 16500 444 737 59853 ?_
  exact unZ
-private theorem uDzcr : ulC 460566 500785 12000000000000000 0:=by
- refine unroll77 7946 461 666 39682 ?_
- refine unroll77 16500 447 723 55914 ?_
+private theorem L7:ulC 460566 500785 12000000000000000 0:=by
+ refine Nj 8285 460 669 40480 ?_
+ refine Nj 16500 445 733 58704 ?_
  exact unZ
-private theorem uDzcrx77 : ulC 461602 498676 12000000000000000 0:=by
- refine unroll77 7900 462 663 38754 ?_
- refine unroll77 16500 448 718 54695 ?_
+private theorem K4:ulC 461602 498676 12000000000000000 0:=by
+ refine Nj 8242 461 665 39430 ?_
+ refine Nj 16500 446 728 57363 ?_
  exact unZ
-theorem uDzV {l c:ℕ} (lo:0<=c) (hi:c<=118) (s:3*l<=c):uvC l c 12000000000000000:=by
- refine ⟨⟨_,?_,_,uAmr,by unfold uxU;omega⟩,?_⟩
+theorem S78 {l c:ℕ} (lo:0<=c) (hi:c<=118) (s:3*l<=c):uvC l c 12000000000000000:=by
+ refine ⟨⟨_,?_,_,Dtl,by unfold uxU;omega⟩,?_⟩
  .decide
- intro cap
+ intro Kw
  refine ⟨(-3302),39,by omega,by omega,?_,?_,?_,?_,?_⟩
- .exact una (by exact_mod_cast lo) uDza
- .exact una (by exact_mod_cast lo) uDzb
- .exact una (by exact_mod_cast lo) uDzc
- .exact una (by exact_mod_cast lo) uDzcr
- .exact una (by exact_mod_cast lo) uDzcrx77
-private theorem uDzd : ulC 454393 505826 8000000000000000 0:=by
- refine unroll77 298 455 710 50828 ?_
- refine unroll77 874 454 713 51816 ?_
- refine unroll77 1556 453 717 53002 ?_
- refine unroll77 2276 452 722 54280 ?_
- refine unroll77 3009 451 726 55604 ?_
- refine unroll77 4191 449 734 57825 ?_
- refine unroll77 5539 447 743 60440 ?_
- refine unroll77 6942 445 753 63273 ?_
- refine unroll77 8796 442 766 67223 ?_
- refine unroll77 10809 439 782 71746 ?_
- refine unroll77 13305 435 803 77760 ?_
- refine unroll77 15974 431 827 84672 ?_
- refine unroll77 16500 426 869 96497 ?_
+ .exact una (by exact_mod_cast lo) Lw
+ .exact una (by exact_mod_cast lo) Lx
+ .exact una (by exact_mod_cast lo) M5
+ .exact una (by exact_mod_cast lo) L7
+ .exact una (by exact_mod_cast lo) K4
+private theorem M8:ulC 454393 505826 8000000000000000 0:=by
+ refine Nj 580 454 713 51737 ?_
+ refine Nj 1264 453 717 52913 ?_
+ refine Nj 1986 452 721 54114 ?_
+ refine Nj 3169 450 729 56400 ?_
+ refine Nj 4523 448 738 59002 ?_
+ refine Nj 5933 446 747 61662 ?_
+ refine Nj 7796 443 761 65663 ?_
+ refine Nj 9816 440 776 70022 ?_
+ refine Nj 12320 436 797 76021 ?_
+ refine Nj 14994 432 820 82660 ?_
+ refine Nj 16500 427 858 93321 ?_
  exact unZ
-private theorem uDze : ulC 455212 504426 8000000000000000 0:=by
- refine unroll77 162 456 706 49822 ?_
- refine unroll77 686 455 709 50709 ?_
- refine unroll77 1350 454 713 51843 ?_
- refine unroll77 2067 453 717 53087 ?_
- refine unroll77 2801 452 722 54389 ?_
- refine unroll77 3538 451 726 55728 ?_
- refine unroll77 4722 449 734 57955 ?_
- refine unroll77 6069 447 743 60577 ?_
- refine unroll77 7472 445 753 63413 ?_
- refine unroll77 9324 442 767 67371 ?_
- refine unroll77 11336 439 782 71903 ?_
- refine unroll77 13832 435 803 77927 ?_
- refine unroll77 16500 431 828 84854 ?_
+private theorem M9:ulC 455212 504426 8000000000000000 0:=by
+ refine Nj 446 455 709 50642 ?_
+ refine Nj 1080 454 713 51787 ?_
+ refine Nj 1785 453 717 52973 ?_
+ refine Nj 2965 451 725 55246 ?_
+ refine Nj 4323 449 733 57634 ?_
+ refine Nj 5739 447 743 60486 ?_
+ refine Nj 7608 444 756 64268 ?_
+ refine Nj 9636 441 771 68608 ?_
+ refine Nj 12145 437 791 74377 ?_
+ refine Nj 14823 433 814 80986 ?_
+ refine Nj 16500 428 851 91352 ?_
  exact unZ
-private theorem uDzf : ulC 456220 502772 8000000000000000 0:=by
- refine unroll77 82 457 703 48790 ?_
- refine unroll77 116 457 703 48842 ?_
- refine unroll77 129 457 703 48862 ?_
- refine unroll77 594 456 705 49644 ?_
- refine unroll77 780 456 706 49939 ?_
- refine unroll77 1312 455 710 50842 ?_
- refine unroll77 1979 454 713 51983 ?_
- refine unroll77 2696 453 718 53234 ?_
- refine unroll77 3430 452 722 54538 ?_
- refine unroll77 4168 451 727 55878 ?_
- refine unroll77 5350 449 735 58113 ?_
- refine unroll77 6696 447 744 60739 ?_
- refine unroll77 8097 445 753 63580 ?_
- refine unroll77 9948 442 767 67545 ?_
- refine unroll77 11959 439 783 72086 ?_
- refine unroll77 14453 435 804 78126 ?_
- refine unroll77 16500 431 831 85691 ?_
+private theorem MM:ulC 456220 502772 8000000000000000 0:=by
+ refine Nj 368 456 706 49744 ?_
+ refine Nj 973 455 709 50670 ?_
+ refine Nj 1670 454 713 51845 ?_
+ refine Nj 2399 453 718 53244 ?_
+ refine Nj 3588 451 725 55323 ?_
+ refine Nj 4948 449 734 57914 ?_
+ refine Nj 6365 447 743 60564 ?_
+ refine Nj 8233 444 756 64348 ?_
+ refine Nj 10260 441 772 68892 ?_
+ refine Nj 12768 437 792 74663 ?_
+ refine Nj 15444 433 815 81275 ?_
+ refine Nj 16500 428 854 92199 ?_
  exact unZ
-private theorem uDzfr : ulC 457264 500735 8000000000000000 0:=by
- refine unroll77 87 458 699 47713 ?_
- refine unroll77 122 458 699 47768 ?_
- refine unroll77 137 458 699 47789 ?_
- refine unroll77 143 458 699 47798 ?_
- refine unroll77 146 458 699 47802 ?_
- refine unroll77 609 457 702 48565 ?_
- refine unroll77 794 457 703 48855 ?_
- refine unroll77 1328 456 706 49744 ?_
- refine unroll77 1999 455 709 50869 ?_
- refine unroll77 2720 454 714 52103 ?_
- refine unroll77 3459 453 718 53390 ?_
- refine unroll77 4200 452 723 54713 ?_
- refine unroll77 5388 450 730 56915 ?_
- refine unroll77 6740 448 739 59506 ?_
- refine unroll77 8148 446 749 62308 ?_
- refine unroll77 10005 443 762 66216 ?_
- refine unroll77 12022 440 778 70691 ?_
- refine unroll77 14520 436 799 76640 ?_
- refine unroll77 16500 432 825 84154 ?_
+private theorem L8:ulC 457264 500735 8000000000000000 0:=by
+ refine Nj 376 457 702 48642 ?_
+ refine Nj 987 456 705 49565 ?_
+ refine Nj 1688 455 709 50736 ?_
+ refine Nj 2422 454 713 51931 ?_
+ refine Nj 3618 452 721 54201 ?_
+ refine Nj 4985 450 729 56582 ?_
+ refine Nj 6408 448 739 59423 ?_
+ refine Nj 8284 445 752 63191 ?_
+ refine Nj 10318 442 767 67515 ?_
+ refine Nj 12832 438 787 73262 ?_
+ refine Nj 15514 434 810 79847 ?_
+ refine Nj 16500 429 848 90529 ?_
  exact unZ
-private theorem uDzfrx77 : ulC 458300 498626 8000000000000000 0:=by
- refine unroll77 106 459 695 46643 ?_
- refine unroll77 149 459 695 46707 ?_
- refine unroll77 166 459 695 46735 ?_
- refine unroll77 638 458 698 47494 ?_
- refine unroll77 828 458 699 47784 ?_
- refine unroll77 1366 457 702 48664 ?_
- refine unroll77 2042 456 705 49774 ?_
- refine unroll77 2768 455 710 50992 ?_
- refine unroll77 3511 454 714 52262 ?_
- refine unroll77 4708 452 721 54395 ?_
- refine unroll77 6074 450 730 56906 ?_
- refine unroll77 7496 448 739 59625 ?_
- refine unroll77 9369 445 752 63413 ?_
- refine unroll77 11400 442 767 67749 ?_
- refine unroll77 13912 438 788 73505 ?_
- refine unroll77 16500 434 811 80198 ?_
+private theorem K5:ulC 458300 498626 8000000000000000 0:=by
+ refine Nj 396 458 698 47543 ?_
+ refine Nj 1018 457 701 48466 ?_
+ refine Nj 1728 456 705 49634 ?_
+ refine Nj 2468 455 709 50825 ?_
+ refine Nj 3671 453 717 53086 ?_
+ refine Nj 5046 451 725 55459 ?_
+ refine Nj 6476 449 734 58089 ?_
+ refine Nj 8359 446 747 61841 ?_
+ refine Nj 10400 443 762 66147 ?_
+ refine Nj 12921 439 782 71871 ?_
+ refine Nj 15608 435 804 78221 ?_
+ refine Nj 16500 430 842 88874 ?_
  exact unZ
-theorem uAnC {l c:ℕ} (lo:0<=c) (hi:c<=118) (s:8*l<=c):uvC l c 8000000000000000:=by
- refine ⟨⟨_,?_,_,uBPJ,by unfold uxU;omega⟩,?_⟩
+theorem JsS {l c:ℕ} (lo:0<=c) (hi:c<=118) (s:8*l<=c):uvC l c 8000000000000000:=by
+ refine ⟨⟨_,?_,_,JtZ,by unfold uxU;omega⟩,?_⟩
  .decide
- intro cap
+ intro Kw
  refine ⟨(0),14,by omega,by omega,?_,?_,?_,?_,?_⟩
- .exact una (by exact_mod_cast lo) uDzd
- .exact una (by exact_mod_cast lo) uDze
- .exact una (by exact_mod_cast lo) uDzf
- .exact una (by exact_mod_cast lo) uDzfr
- .exact una (by exact_mod_cast lo) uDzfrx77
-private theorem uDzX : ulC 454393 505804 8000000000000000 0:=by
- refine unroll77 304 455 710 50824 ?_
- refine unroll77 881 454 713 51816 ?_
- refine unroll77 1564 453 717 53003 ?_
- refine unroll77 2285 452 722 54280 ?_
- refine unroll77 3018 451 726 55607 ?_
- refine unroll77 4200 449 734 57829 ?_
- refine unroll77 5548 447 743 60444 ?_
- refine unroll77 6951 445 753 63275 ?_
- refine unroll77 8805 442 766 67224 ?_
- refine unroll77 10818 439 782 71749 ?_
- refine unroll77 13314 435 803 77763 ?_
- refine unroll77 15983 431 827 84674 ?_
- refine unroll77 16500 426 869 96510 ?_
+ .exact una (by exact_mod_cast lo) M8
+ .exact una (by exact_mod_cast lo) M9
+ .exact una (by exact_mod_cast lo) MM
+ .exact una (by exact_mod_cast lo) L8
+ .exact una (by exact_mod_cast lo) K5
+private theorem Lo:ulC 454393 505804 8000000000000000 0:=by
+ refine Nj 585 454 713 51736 ?_
+ refine Nj 1272 453 717 52913 ?_
+ refine Nj 1994 452 721 54115 ?_
+ refine Nj 3177 450 729 56401 ?_
+ refine Nj 4531 448 738 59003 ?_
+ refine Nj 5942 446 747 61663 ?_
+ refine Nj 7804 443 761 65664 ?_
+ refine Nj 9826 440 776 70022 ?_
+ refine Nj 12328 436 797 76022 ?_
+ refine Nj 15002 432 820 82661 ?_
+ refine Nj 16500 427 858 93324 ?_
  exact unZ
-private theorem uDzY : ulC 455212 504404 8000000000000000 0:=by
- refine unroll77 167 456 706 49817 ?_
- refine unroll77 692 455 709 50709 ?_
- refine unroll77 1358 454 713 51843 ?_
- refine unroll77 2075 453 717 53089 ?_
- refine unroll77 2809 452 722 54391 ?_
- refine unroll77 3547 451 726 55728 ?_
- refine unroll77 4730 449 734 57958 ?_
- refine unroll77 6078 447 743 60579 ?_
- refine unroll77 7480 445 753 63416 ?_
- refine unroll77 9333 442 767 67372 ?_
- refine unroll77 11345 439 782 71904 ?_
- refine unroll77 13840 435 803 77931 ?_
- refine unroll77 16500 431 828 84865 ?_
+private theorem Lq:ulC 455212 504404 8000000000000000 0:=by
+ refine Nj 451 455 709 50641 ?_
+ refine Nj 1087 454 713 51787 ?_
+ refine Nj 1792 453 717 52974 ?_
+ refine Nj 2973 451 725 55247 ?_
+ refine Nj 4331 449 733 57635 ?_
+ refine Nj 5747 447 743 60487 ?_
+ refine Nj 7616 444 756 64269 ?_
+ refine Nj 9644 441 771 68609 ?_
+ refine Nj 12154 437 791 74378 ?_
+ refine Nj 14832 433 815 81195 ?_
+ refine Nj 16500 428 851 91355 ?_
  exact unZ
-private theorem uDzZ : ulC 456220 502750 8000000000000000 0:=by
- refine unroll77 87 457 703 48786 ?_
- refine unroll77 122 457 703 48841 ?_
- refine unroll77 597 456 705 49635 ?_
- refine unroll77 786 456 706 49937 ?_
- refine unroll77 1320 455 710 50843 ?_
- refine unroll77 1987 454 713 51985 ?_
- refine unroll77 2704 453 718 53236 ?_
- refine unroll77 3438 452 722 54540 ?_
- refine unroll77 4176 451 727 55880 ?_
- refine unroll77 5358 449 735 58115 ?_
- refine unroll77 6704 447 744 60741 ?_
- refine unroll77 8105 445 753 63582 ?_
- refine unroll77 9956 442 767 67548 ?_
- refine unroll77 11967 439 783 72088 ?_
- refine unroll77 14461 435 804 78128 ?_
- refine unroll77 16500 431 831 85702 ?_
+private theorem Ls:ulC 456220 502750 8000000000000000 0:=by
+ refine Nj 373 456 706 49743 ?_
+ refine Nj 980 455 709 50670 ?_
+ refine Nj 1678 454 713 51846 ?_
+ refine Nj 2408 453 718 53245 ?_
+ refine Nj 3597 451 725 55324 ?_
+ refine Nj 4957 449 734 57915 ?_
+ refine Nj 6373 447 743 60566 ?_
+ refine Nj 8241 444 756 64349 ?_
+ refine Nj 10268 441 772 68893 ?_
+ refine Nj 12776 437 792 74664 ?_
+ refine Nj 15453 433 815 81276 ?_
+ refine Nj 16500 428 854 92202 ?_
  exact unZ
-private theorem uDzZr : ulC 457264 500713 8000000000000000 0:=by
- refine unroll77 92 458 699 47711 ?_
- refine unroll77 130 458 699 47767 ?_
- refine unroll77 145 458 699 47790 ?_
- refine unroll77 151 458 699 47800 ?_
- refine unroll77 616 457 702 48564 ?_
- refine unroll77 802 457 703 48856 ?_
- refine unroll77 1337 456 706 49745 ?_
- refine unroll77 2008 455 709 50871 ?_
- refine unroll77 2729 454 714 52104 ?_
- refine unroll77 3468 453 718 53392 ?_
- refine unroll77 4209 452 723 54715 ?_
- refine unroll77 5396 450 730 56918 ?_
- refine unroll77 6749 448 739 59507 ?_
- refine unroll77 8156 446 749 62311 ?_
- refine unroll77 10013 443 762 66218 ?_
- refine unroll77 12030 440 778 70693 ?_
- refine unroll77 14528 436 799 76642 ?_
- refine unroll77 16500 432 825 84165 ?_
+private theorem L6:ulC 457264 500713 8000000000000000 0:=by
+ refine Nj 380 457 702 48641 ?_
+ refine Nj 993 456 705 49565 ?_
+ refine Nj 1696 455 709 50737 ?_
+ refine Nj 2430 454 713 51932 ?_
+ refine Nj 3626 452 721 54202 ?_
+ refine Nj 4993 450 729 56583 ?_
+ refine Nj 6416 448 739 59424 ?_
+ refine Nj 8292 445 752 63193 ?_
+ refine Nj 10326 442 767 67516 ?_
+ refine Nj 12840 438 787 73263 ?_
+ refine Nj 15522 434 810 79848 ?_
+ refine Nj 16500 429 848 90532 ?_
  exact unZ
-private theorem uDzZrx77 : ulC 458300 498604 8000000000000000 0:=by
- refine unroll77 111 459 695 46639 ?_
- refine unroll77 156 459 695 46708 ?_
- refine unroll77 174 459 695 46735 ?_
- refine unroll77 646 458 698 47496 ?_
- refine unroll77 836 458 699 47785 ?_
- refine unroll77 1374 457 702 48666 ?_
- refine unroll77 2050 456 705 49776 ?_
- refine unroll77 2776 455 710 50994 ?_
- refine unroll77 3520 454 714 52265 ?_
- refine unroll77 4717 452 721 54396 ?_
- refine unroll77 6083 450 730 56907 ?_
- refine unroll77 7504 448 739 59628 ?_
- refine unroll77 9377 445 752 63415 ?_
- refine unroll77 11408 442 767 67752 ?_
- refine unroll77 13920 438 788 73508 ?_
- refine unroll77 16500 434 811 80208 ?_
+private theorem K3:ulC 458300 498604 8000000000000000 0:=by
+ refine Nj 402 458 698 47542 ?_
+ refine Nj 1026 457 701 48466 ?_
+ refine Nj 1736 456 705 49635 ?_
+ refine Nj 2476 455 709 50826 ?_
+ refine Nj 3679 453 717 53087 ?_
+ refine Nj 5054 451 725 55460 ?_
+ refine Nj 6484 449 734 58090 ?_
+ refine Nj 8368 446 747 61842 ?_
+ refine Nj 10409 443 762 66148 ?_
+ refine Nj 12930 439 782 71872 ?_
+ refine Nj 15616 435 804 78223 ?_
+ refine Nj 16500 430 842 88877 ?_
  exact unZ
-theorem uDzW {l c:ℕ} (lo:0<=c) (hi:c<=118) (s:36*l<=c):uvC l c 8000000000000000:=by
- refine ⟨⟨_,?_,_,uBPJ,by unfold uxU;omega⟩,?_⟩
+theorem S79 {l c:ℕ} (lo:0<=c) (hi:c<=118) (s:36*l<=c):uvC l c 8000000000000000:=by
+ refine ⟨⟨_,?_,_,JtZ,by unfold uxU;omega⟩,?_⟩
  .decide
- intro cap
+ intro Kw
  refine ⟨(0),3,by omega,by omega,?_,?_,?_,?_,?_⟩
- .exact una (by exact_mod_cast lo) uDzX
- .exact una (by exact_mod_cast lo) uDzY
- .exact una (by exact_mod_cast lo) uDzZ
- .exact una (by exact_mod_cast lo) uDzZr
- .exact una (by exact_mod_cast lo) uDzZrx77
-private theorem uDzl : ulC 459345 505916 12000000000000000 119:=by
- refine unroll77 7376 460 672 41097 ?_
- refine unroll77 16500 447 721 55358 ?_
+ .exact una (by exact_mod_cast lo) Lo
+ .exact una (by exact_mod_cast lo) Lq
+ .exact una (by exact_mod_cast lo) Ls
+ .exact una (by exact_mod_cast lo) L6
+ .exact una (by exact_mod_cast lo) K3
+private theorem MZ:ulC 459345 505916 12000000000000000 119:=by
+ refine Nj 7710 459 674 41814 ?_
+ refine Nj 16500 445 731 58154 ?_
  exact unZ
-private theorem uDzm : ulC 460164 504516 12000000000000000 119:=by
- refine unroll77 7684 460 671 40908 ?_
- refine unroll77 16500 447 722 55659 ?_
+private theorem Mc:ulC 460164 504516 12000000000000000 119:=by
+ refine Nj 8018 459 673 41590 ?_
+ refine Nj 16500 445 732 58434 ?_
  exact unZ
-private theorem uDzn : ulC 461172 502862 12000000000000000 119:=by
- refine unroll77 7543 461 668 40021 ?_
- refine unroll77 16500 448 717 54352 ?_
+private theorem Md:ulC 461172 502862 12000000000000000 119:=by
+ refine Nj 7880 460 670 40737 ?_
+ refine Nj 16500 446 727 57070 ?_
  exact unZ
-private theorem uDznr : ulC 462216 500825 12000000000000000 119:=by
- refine unroll77 6973 463 662 38451 ?_
- refine unroll77 16286 450 707 51682 ?_
- refine unroll77 16500 433 828 84899 ?_
+private theorem LC:ulC 462216 500825 12000000000000000 119:=by
+ refine Nj 7316 462 665 39261 ?_
+ refine Nj 16500 449 712 52984 ?_
  exact unZ
-private theorem uDznrx77 : ulC 463252 498716 12000000000000000 119:=by
- refine unroll77 6921 464 659 37541 ?_
- refine unroll77 16260 451 703 50537 ?_
- refine unroll77 16500 434 822 83252 ?_
+private theorem K7:ulC 463252 498716 12000000000000000 119:=by
+ refine Nj 7268 463 661 38216 ?_
+ refine Nj 16500 450 708 51867 ?_
  exact unZ
-theorem uDzg {l c:ℕ} (lo:119<=c) (hi:c<=177) (s:3*l<=c):uvC l c 12000000000000000:=by
- refine ⟨⟨_,?_,_,uAmr,by unfold uxU;omega⟩,?_⟩
+theorem S8A {l c:ℕ} (lo:119<=c) (hi:c<=177) (s:3*l<=c):uvC l c 12000000000000000:=by
+ refine ⟨⟨_,?_,_,Dtl,by unfold uxU;omega⟩,?_⟩
  .decide
- intro cap
+ intro Kw
  refine ⟨(-4952),59,by omega,by omega,?_,?_,?_,?_,?_⟩
- .exact una (by exact_mod_cast lo) uDzl
- .exact una (by exact_mod_cast lo) uDzm
- .exact una (by exact_mod_cast lo) uDzn
- .exact una (by exact_mod_cast lo) uDznr
- .exact una (by exact_mod_cast lo) uDznrx77
-private theorem uDzp : ulC 437500 505842 6300000000000000 119:=by
- refine unroll77 2089 438 780 70644 ?_
- refine unroll77 4501 434 801 76586 ?_
- refine unroll77 7063 430 824 83371 ?_
- refine unroll77 10095 425 855 92123 ?_
- refine unroll77 13306 420 890 102264 ?_
- refine unroll77 16500 414 938 116001 ?_
+ .exact una (by exact_mod_cast lo) MZ
+ .exact una (by exact_mod_cast lo) Mc
+ .exact una (by exact_mod_cast lo) Md
+ .exact una (by exact_mod_cast lo) LC
+ .exact una (by exact_mod_cast lo) K7
+private theorem Mo:ulC 437500 505842 6300000000000000 119:=by
+ refine Nj 2331 437 784 71758 ?_
+ refine Nj 4829 433 806 78083 ?_
+ refine Nj 7840 428 834 86184 ?_
+ refine Nj 11037 423 868 95878 ?_
+ refine Nj 14738 417 910 107949 ?_
+ refine Nj 16500 410 980 127811 ?_
  exact unZ
-private theorem uDzq : ulC 438319 504442 6300000000000000 119:=by
- refine unroll77 1998 439 776 69343 ?_
- refine unroll77 4380 435 796 75115 ?_
- refine unroll77 6933 431 819 81760 ?_
- refine unroll77 9962 426 848 90355 ?_
- refine unroll77 13168 421 883 100313 ?_
- refine unroll77 16500 415 930 113604 ?_
+private theorem Mp:ulC 438319 504442 6300000000000000 119:=by
+ refine Nj 2241 438 780 70577 ?_
+ refine Nj 4709 434 801 76648 ?_
+ refine Nj 7711 429 829 84707 ?_
+ refine Nj 10903 424 861 93935 ?_
+ refine Nj 14599 418 903 105949 ?_
+ refine Nj 16500 412 963 122952 ?_
  exact unZ
-private theorem uDzr : ulC 439327 502788 6300000000000000 119:=by
- refine unroll77 1966 440 771 68010 ?_
- refine unroll77 4340 436 790 73665 ?_
- refine unroll77 6893 432 813 80195 ?_
- refine unroll77 9922 427 842 88646 ?_
- refine unroll77 13126 422 877 98432 ?_
- refine unroll77 16500 416 922 111421 ?_
+private theorem Mr:ulC 439327 502788 6300000000000000 119:=by
+ refine Nj 2210 439 775 69186 ?_
+ refine Nj 4670 435 795 75016 ?_
+ refine Nj 7671 430 823 83037 ?_
+ refine Nj 10863 425 855 92223 ?_
+ refine Nj 14554 419 896 103971 ?_
+ refine Nj 16500 413 954 120442 ?_
  exact unZ
-private theorem uDzrr : ulC 440371 500751 6300000000000000 119:=by
- refine unroll77 2025 441 766 66620 ?_
- refine unroll77 4424 437 785 72234 ?_
- refine unroll77 6988 433 808 78683 ?_
- refine unroll77 10022 428 837 87007 ?_
- refine unroll77 13228 423 870 96634 ?_
- refine unroll77 16500 417 915 109523 ?_
+private theorem LI:ulC 440371 500751 6300000000000000 119:=by
+ refine Nj 2270 440 770 67787 ?_
+ refine Nj 4756 436 790 73605 ?_
+ refine Nj 7768 431 817 81389 ?_
+ refine Nj 10964 426 849 90536 ?_
+ refine Nj 14654 420 889 102020 ?_
+ refine Nj 16500 413 955 120703 ?_
  exact unZ
-private theorem uDzrrx77 : ulC 441407 498642 6300000000000000 119:=by
- refine unroll77 2099 442 761 65240 ?_
- refine unroll77 4530 438 780 70824 ?_
- refine unroll77 7110 434 802 77197 ?_
- refine unroll77 10150 429 831 85403 ?_
- refine unroll77 13356 424 864 94880 ?_
- refine unroll77 16500 418 909 107700 ?_
+private theorem K8:ulC 441407 498642 6300000000000000 119:=by
+ refine Nj 2345 441 765 66393 ?_
+ refine Nj 4863 437 785 72201 ?_
+ refine Nj 7890 432 812 79958 ?_
+ refine Nj 11092 427 843 88861 ?_
+ refine Nj 14781 421 883 100296 ?_
+ refine Nj 16500 414 948 118712 ?_
  exact unZ
-theorem uDzo {l c:ℕ} (lo:119<=c) (hi:c<=177) (s:8*l<=c):uvC l c 6300000000000000:=by
- refine ⟨⟨_,?_,_,uDim,by unfold uxU;omega⟩,?_⟩
+theorem S8C {l c:ℕ} (lo:119<=c) (hi:c<=177) (s:8*l<=c):uvC l c 6300000000000000:=by
+ refine ⟨⟨_,?_,_,S2h,by unfold uxU;omega⟩,?_⟩
  .decide
- intro cap
+ intro Kw
  refine ⟨(16893),22,by omega,by omega,?_,?_,?_,?_,?_⟩
- .exact una (by exact_mod_cast lo) uDzp
- .exact una (by exact_mod_cast lo) uDzq
- .exact una (by exact_mod_cast lo) uDzr
- .exact una (by exact_mod_cast lo) uDzrr
- .exact una (by exact_mod_cast lo) uDzrrx77
-private theorem uDzi : ulC 428023 505806 5064000000000000 119:=by
- refine unroll77 895 428 838 86849 ?_
- refine unroll77 1578 427 845 88880 ?_
- refine unroll77 2228 426 852 90854 ?_
- refine unroll77 2867 425 859 92832 ?_
- refine unroll77 3910 423 870 96183 ?_
- refine unroll77 5098 421 884 100106 ?_
- refine unroll77 6340 419 899 104353 ?_
- refine unroll77 7606 417 914 108841 ?_
- refine unroll77 8886 415 931 113549 ?_
- refine unroll77 10176 413 948 118481 ?_
- refine unroll77 11896 410 972 125396 ?_
- refine unroll77 13789 407 1000 133384 ?_
- refine unroll77 15769 404 1031 142201 ?_
- refine unroll77 16500 400 1082 157004 ?_
+ .exact una (by exact_mod_cast lo) Mo
+ .exact una (by exact_mod_cast lo) Mp
+ .exact una (by exact_mod_cast lo) Mr
+ .exact una (by exact_mod_cast lo) LI
+ .exact una (by exact_mod_cast lo) K8
+private theorem MN:ulC 428023 505806 5064000000000000 119:=by
+ refine Nj 1118 427 843 88284 ?_
+ refine Nj 1881 426 851 90588 ?_
+ refine Nj 2968 424 863 94041 ?_
+ refine Nj 4170 422 876 97827 ?_
+ refine Nj 5416 420 891 102112 ?_
+ refine Nj 6681 418 906 106450 ?_
+ refine Nj 8370 415 927 112524 ?_
+ refine Nj 10222 412 952 119686 ?_
+ refine Nj 12150 409 979 127443 ?_
+ refine Nj 14126 406 1009 136005 ?_
+ refine Nj 16500 402 1048 147201 ?_
  exact unZ
-private theorem uDzj : ulC 428842 504406 5064000000000000 119:=by
- refine unroll77 826 429 833 85291 ?_
- refine unroll77 1484 428 839 87220 ?_
- refine unroll77 2126 427 846 89135 ?_
- refine unroll77 2762 426 853 91072 ?_
- refine unroll77 3803 424 864 94360 ?_
- refine unroll77 4990 422 877 98212 ?_
- refine unroll77 6230 420 892 102384 ?_
- refine unroll77 7494 418 907 106787 ?_
- refine unroll77 8770 416 923 111407 ?_
- refine unroll77 10056 414 940 116243 ?_
- refine unroll77 11770 411 964 123020 ?_
- refine unroll77 13655 408 991 130842 ?_
- refine unroll77 15625 405 1021 139469 ?_
- refine unroll77 16500 401 1071 153679 ?_
+private theorem MP:ulC 428842 504406 5064000000000000 119:=by
+ refine Nj 1050 428 837 86609 ?_
+ refine Nj 2195 426 849 90074 ?_
+ refine Nj 3418 424 863 94053 ?_
+ refine Nj 4669 422 877 98091 ?_
+ refine Nj 5932 420 891 102176 ?_
+ refine Nj 7204 418 907 106735 ?_
+ refine Nj 8895 415 928 112813 ?_
+ refine Nj 10749 412 953 119977 ?_
+ refine Nj 12678 409 980 127738 ?_
+ refine Nj 14656 406 1010 136302 ?_
+ refine Nj 16500 402 1053 148585 ?_
  exact unZ
-private theorem uDzk : ulC 429850 502752 5064000000000000 119:=by
- refine unroll77 818 430 827 83696 ?_
- refine unroll77 1475 429 833 85584 ?_
- refine unroll77 2116 428 840 87468 ?_
- refine unroll77 2750 427 847 89373 ?_
- refine unroll77 3791 425 858 92603 ?_
- refine unroll77 4569 424 866 95041 ?_
- refine unroll77 5662 422 879 98626 ?_
- refine unroll77 6870 420 893 102704 ?_
- refine unroll77 8122 418 908 107084 ?_
- refine unroll77 9394 416 924 111705 ?_
- refine unroll77 11094 413 947 118197 ?_
- refine unroll77 12962 410 973 125686 ?_
- refine unroll77 14912 407 1002 133927 ?_
- refine unroll77 16500 404 1035 143541 ?_
+private theorem MT:ulC 429850 502752 5064000000000000 119:=by
+ refine Nj 1042 429 832 85142 ?_
+ refine Nj 2185 427 843 88377 ?_
+ refine Nj 3406 425 856 92126 ?_
+ refine Nj 4656 423 870 96145 ?_
+ refine Nj 5918 421 885 100425 ?_
+ refine Nj 7188 419 900 104749 ?_
+ refine Nj 8875 416 921 110799 ?_
+ refine Nj 10724 413 945 117713 ?_
+ refine Nj 12646 410 972 125437 ?_
+ refine Nj 14614 407 1001 133740 ?_
+ refine Nj 16500 403 1043 145721 ?_
  exact unZ
-private theorem uDzkr : ulC 430894 500715 5064000000000000 119:=by
- refine unroll77 903 431 821 82037 ?_
- refine unroll77 1590 430 828 83977 ?_
- refine unroll77 2242 429 834 85858 ?_
- refine unroll77 3288 427 845 88995 ?_
- refine unroll77 4475 425 858 92651 ?_
- refine unroll77 5712 423 871 96603 ?_
- refine unroll77 6970 421 886 100769 ?_
- refine unroll77 8238 419 901 105132 ?_
- refine unroll77 9514 417 917 109691 ?_
- refine unroll77 11212 414 939 116074 ?_
- refine unroll77 13076 411 965 123423 ?_
- refine unroll77 15018 408 993 131508 ?_
- refine unroll77 16500 404 1036 143778 ?_
+private theorem L9:ulC 430894 500715 5064000000000000 119:=by
+ refine Nj 1127 430 826 83452 ?_
+ refine Nj 2301 428 838 86906 ?_
+ refine Nj 3532 426 850 90435 ?_
+ refine Nj 4785 424 864 94439 ?_
+ refine Nj 6048 422 878 98487 ?_
+ refine Nj 7316 420 893 102792 ?_
+ refine Nj 9000 417 914 108815 ?_
+ refine Nj 10844 414 938 115698 ?_
+ refine Nj 12760 411 964 123167 ?_
+ refine Nj 15143 407 999 133183 ?_
+ refine Nj 16500 403 1047 146876 ?_
  exact unZ
-private theorem uDzkrx77 : ulC 431930 498606 5064000000000000 119:=by
- refine unroll77 1005 432 815 80388 ?_
- refine unroll77 1729 431 822 82392 ?_
- refine unroll77 2801 429 833 85487 ?_
- refine unroll77 3997 427 845 89042 ?_
- refine unroll77 5236 425 858 92864 ?_
- refine unroll77 6493 423 872 96881 ?_
- refine unroll77 7758 421 887 101085 ?_
- refine unroll77 9440 418 907 106963 ?_
- refine unroll77 11279 415 931 113713 ?_
- refine unroll77 13189 412 957 121108 ?_
- refine unroll77 15142 409 985 129107 ?_
- refine unroll77 16500 405 1028 141349 ?_
+private theorem K6:ulC 431930 498606 5064000000000000 119:=by
+ refine Nj 1229 431 820 81768 ?_
+ refine Nj 2440 429 832 85232 ?_
+ refine Nj 3685 427 845 88966 ?_
+ refine Nj 4942 425 858 92745 ?_
+ refine Nj 6205 423 872 96776 ?_
+ refine Nj 7881 420 891 102286 ?_
+ refine Nj 9712 417 914 108855 ?_
+ refine Nj 11608 414 939 116000 ?_
+ refine Nj 13544 411 965 123488 ?_
+ refine Nj 15936 407 1000 133514 ?_
+ refine Nj 16500 403 1053 148614 ?_
  exact unZ
-theorem uDzh {l c:ℕ} (lo:119<=c) (hi:c<=177) (s:36*l<=c):uvC l c 5064000000000000:=by
- refine ⟨⟨_,?_,_,uDio,by unfold uxU;omega⟩,?_⟩
+theorem S8B {l c:ℕ} (lo:119<=c) (hi:c<=177) (s:36*l<=c):uvC l c 5064000000000000:=by
+ refine ⟨⟨_,?_,_,S2i,by unfold uxU;omega⟩,?_⟩
  .decide
- intro cap
+ intro Kw
  refine ⟨(26370),4,by omega,by omega,?_,?_,?_,?_,?_⟩
- .exact una (by exact_mod_cast lo) uDzi
- .exact una (by exact_mod_cast lo) uDzj
- .exact una (by exact_mod_cast lo) uDzk
- .exact una (by exact_mod_cast lo) uDzkr
- .exact una (by exact_mod_cast lo) uDzkrx77
-private theorem uDzx : ulC 460576 505944 12000000000000000 178:=by
- refine unroll77 6892 461 670 40466 ?_
- refine unroll77 15582 449 713 53240 ?_
- refine unroll77 16500 433 825 83959 ?_
+ .exact una (by exact_mod_cast lo) MN
+ .exact una (by exact_mod_cast lo) MP
+ .exact una (by exact_mod_cast lo) MT
+ .exact una (by exact_mod_cast lo) L9
+ .exact una (by exact_mod_cast lo) K6
+private theorem N2:ulC 460576 505944 12000000000000000 178:=by
+ refine Nj 7228 460 672 41200 ?_
+ refine Nj 16494 447 720 55187 ?_
+ refine Nj 16500 430 847 90227 ?_
  exact unZ
-private theorem uDzy : ulC 461395 504544 12000000000000000 178:=by
- refine unroll77 6694 462 666 39620 ?_
- refine unroll77 15339 450 709 52090 ?_
- refine unroll77 16500 434 818 82044 ?_
+private theorem N4:ulC 461395 504544 12000000000000000 178:=by
+ refine Nj 7033 461 669 40354 ?_
+ refine Nj 16256 448 716 54054 ?_
+ refine Nj 16500 432 834 86575 ?_
  exact unZ
-private theorem uDzz : ulC 462403 502890 12000000000000000 178:=by
- refine unroll77 6548 463 663 38752 ?_
- refine unroll77 15172 451 705 50951 ?_
- refine unroll77 16500 436 806 78726 ?_
+private theorem N5:ulC 462403 502890 12000000000000000 178:=by
+ refine Nj 6890 462 666 39505 ?_
+ refine Nj 16096 449 712 52928 ?_
+ refine Nj 16500 433 827 84646 ?_
  exact unZ
-private theorem uDzzr : ulC 463447 500853 12000000000000000 178:=by
- refine unroll77 6480 464 660 37848 ?_
- refine unroll77 15120 452 701 49820 ?_
- refine unroll77 16500 437 800 77149 ?_
+private theorem LP:ulC 463447 500853 12000000000000000 178:=by
+ refine Nj 6826 463 663 38653 ?_
+ refine Nj 15573 451 705 50967 ?_
+ refine Nj 16500 435 813 80754 ?_
  exact unZ
-private theorem uDzzrx77 : ulC 464483 498744 12000000000000000 178:=by
- refine unroll77 6426 465 657 36946 ?_
- refine unroll77 15088 453 697 48703 ?_
- refine unroll77 16500 438 795 75620 ?_
+private theorem Kj:ulC 464483 498744 12000000000000000 178:=by
+ refine Nj 6775 464 659 37611 ?_
+ refine Nj 15544 452 701 49862 ?_
+ refine Nj 16500 436 807 79105 ?_
  exact unZ
-theorem uDzs {l c:ℕ} (lo:178<=c) (hi:c<=221) (s:3*l<=c):uvC l c 12000000000000000:=by
- refine ⟨⟨_,?_,_,uAmr,by unfold uxU;omega⟩,?_⟩
+theorem S8D {l c:ℕ} (lo:178<=c) (hi:c<=221) (s:3*l<=c):uvC l c 12000000000000000:=by
+ refine ⟨⟨_,?_,_,Dtl,by unfold uxU;omega⟩,?_⟩
  .decide
- intro cap
+ intro Kw
  refine ⟨(-6183),73,by omega,by omega,?_,?_,?_,?_,?_⟩
- .exact una (by exact_mod_cast lo) uDzx
- .exact una (by exact_mod_cast lo) uDzy
- .exact una (by exact_mod_cast lo) uDzz
- .exact una (by exact_mod_cast lo) uDzzr
- .exact una (by exact_mod_cast lo) uDzzrx77
-private theorem uDz1 : ulC 429133 505852 5250000000000000 178:=by
- refine unroll77 1384 429 831 84819 ?_
- refine unroll77 2634 427 843 88477 ?_
- refine unroll77 3899 425 857 92323 ?_
- refine unroll77 5171 423 871 96338 ?_
- refine unroll77 6858 420 890 101946 ?_
- refine unroll77 8700 417 912 108375 ?_
- refine unroll77 10609 414 937 115406 ?_
- refine unroll77 12557 411 963 122991 ?_
- refine unroll77 14963 407 998 133016 ?_
- refine unroll77 16500 403 1045 146411 ?_
+ .exact una (by exact_mod_cast lo) N2
+ .exact una (by exact_mod_cast lo) N4
+ .exact una (by exact_mod_cast lo) N5
+ .exact una (by exact_mod_cast lo) LP
+ .exact una (by exact_mod_cast lo) Kj
+private theorem LR:ulC 429133 505852 5250000000000000 178:=by
+ refine Nj 1610 428 836 86306 ?_
+ refine Nj 2941 426 849 90110 ?_
+ refine Nj 4644 423 868 95555 ?_
+ refine Nj 6486 420 889 101605 ?_
+ refine Nj 8384 417 912 108214 ?_
+ refine Nj 10312 414 936 115154 ?_
+ refine Nj 12686 410 969 124587 ?_
+ refine Nj 15256 406 1007 135449 ?_
+ refine Nj 16500 401 1068 152873 ?_
  exact unZ
-private theorem uDz2 : ulC 429952 504452 5250000000000000 178:=by
- refine unroll77 1312 430 825 83294 ?_
- refine unroll77 2537 428 838 86821 ?_
- refine unroll77 3793 426 851 90577 ?_
- refine unroll77 5060 424 864 94516 ?_
- refine unroll77 6744 421 883 100018 ?_
- refine unroll77 8583 418 905 106327 ?_
- refine unroll77 10487 415 929 113224 ?_
- refine unroll77 12428 412 955 120662 ?_
- refine unroll77 14825 408 990 130478 ?_
- refine unroll77 16500 404 1035 143348 ?_
+private theorem Lg:ulC 429952 504452 5250000000000000 178:=by
+ refine Nj 1538 429 830 84642 ?_
+ refine Nj 2843 427 843 88410 ?_
+ refine Nj 4538 424 861 93611 ?_
+ refine Nj 6374 421 882 99632 ?_
+ refine Nj 8267 418 904 105993 ?_
+ refine Nj 10190 415 929 113116 ?_
+ refine Nj 12557 411 961 122288 ?_
+ refine Nj 15116 407 998 132879 ?_
+ refine Nj 16500 402 1056 149488 ?_
  exact unZ
-private theorem uDz3 : ulC 430960 502798 5250000000000000 178:=by
- refine unroll77 1302 431 820 81731 ?_
- refine unroll77 2523 429 832 85193 ?_
- refine unroll77 3778 427 845 88883 ?_
- refine unroll77 5044 425 858 92754 ?_
- refine unroll77 6726 422 877 98161 ?_
- refine unroll77 8562 419 898 104359 ?_
- refine unroll77 10462 416 922 111129 ?_
- refine unroll77 12398 413 947 118423 ?_
- refine unroll77 14786 409 981 128048 ?_
- refine unroll77 16500 405 1025 140572 ?_
+private theorem Ln:ulC 430960 502798 5250000000000000 178:=by
+ refine Nj 1528 430 825 83184 ?_
+ refine Nj 2830 428 837 86722 ?_
+ refine Nj 4522 425 855 91900 ?_
+ refine Nj 6356 422 875 97680 ?_
+ refine Nj 8246 419 898 104227 ?_
+ refine Nj 10166 416 921 110885 ?_
+ refine Nj 12526 412 953 120014 ?_
+ refine Nj 15074 408 989 130335 ?_
+ refine Nj 16500 403 1046 146618 ?_
  exact unZ
-private theorem uDz3r : ulC 432004 500761 5250000000000000 178:=by
- refine unroll77 1383 432 814 80107 ?_
- refine unroll77 2634 430 826 83589 ?_
- refine unroll77 3900 428 839 87248 ?_
- refine unroll77 5579 425 856 92361 ?_
- refine unroll77 7409 422 877 98211 ?_
- refine unroll77 9298 419 899 104591 ?_
- refine unroll77 11218 416 923 111447 ?_
- refine unroll77 13580 412 954 120473 ?_
- refine unroll77 16130 408 991 130914 ?_
- refine unroll77 16500 403 1055 149095 ?_
+private theorem L5:ulC 432004 500761 5250000000000000 178:=by
+ refine Nj 1610 431 819 81505 ?_
+ refine Nj 2941 429 832 85259 ?_
+ refine Nj 4644 426 849 90210 ?_
+ refine Nj 6481 423 869 95967 ?_
+ refine Nj 8370 420 891 102273 ?_
+ refine Nj 10700 416 920 110579 ?_
+ refine Nj 13208 412 953 120047 ?_
+ refine Nj 15812 408 990 130635 ?_
+ refine Nj 16500 403 1052 148328 ?_
  exact unZ
-private theorem uDz3rx77 : ulC 433040 498652 5250000000000000 178:=by
- refine unroll77 1482 433 808 78494 ?_
- refine unroll77 2768 431 820 82012 ?_
- refine unroll77 4047 429 833 85644 ?_
- refine unroll77 5731 426 851 90688 ?_
- refine unroll77 7561 423 871 96448 ?_
- refine unroll77 9448 420 892 102722 ?_
- refine unroll77 11364 417 916 109459 ?_
- refine unroll77 13720 413 947 118322 ?_
- refine unroll77 16262 409 983 128565 ?_
- refine unroll77 16500 404 1046 146587 ?_
+private theorem K2:ulC 433040 498652 5250000000000000 178:=by
+ refine Nj 1708 432 813 79832 ?_
+ refine Nj 3484 429 830 84763 ?_
+ refine Nj 5347 426 849 90248 ?_
+ refine Nj 7241 423 870 96262 ?_
+ refine Nj 9150 420 892 102586 ?_
+ refine Nj 11488 416 921 110901 ?_
+ refine Nj 14001 412 954 120374 ?_
+ refine Nj 16500 407 1001 133768 ?_
  exact unZ
-theorem uDz0 {l c:ℕ} (lo:178<=c) (hi:c<=221) (s:8*l<=c):uvC l c 5250000000000000:=by
- refine ⟨⟨_,?_,_,uDin,by unfold uxU;omega⟩,?_⟩
+theorem S7r {l c:ℕ} (lo:178<=c) (hi:c<=221) (s:8*l<=c):uvC l c 5250000000000000:=by
+ refine ⟨⟨_,?_,_,M8w,by unfold uxU;omega⟩,?_⟩
  .decide
- intro cap
+ intro Kw
  refine ⟨(25260),27,by omega,by omega,?_,?_,?_,?_,?_⟩
- .exact una (by exact_mod_cast lo) uDz1
- .exact una (by exact_mod_cast lo) uDz2
- .exact una (by exact_mod_cast lo) uDz3
- .exact una (by exact_mod_cast lo) uDz3r
- .exact una (by exact_mod_cast lo) uDz3rx77
-private theorem uDzu : ulC 414879 505810 4020000000000000 178:=by
- refine unroll77 430 415 924 111335 ?_
- refine unroll77 518 415 925 111657 ?_
- refine unroll77 949 414 931 113348 ?_
- refine unroll77 1100 414 933 113906 ?_
- refine unroll77 1553 413 939 115716 ?_
- refine unroll77 1712 413 941 116314 ?_
- refine unroll77 2169 412 948 118174 ?_
- refine unroll77 2732 411 956 120473 ?_
- refine unroll77 3334 410 964 122965 ?_
- refine unroll77 3952 409 973 125565 ?_
- refine unroll77 4577 408 982 128245 ?_
- refine unroll77 5206 407 992 131000 ?_
- refine unroll77 5840 406 1002 133819 ?_
- refine unroll77 6478 405 1012 136712 ?_
- refine unroll77 7120 404 1022 139678 ?_
- refine unroll77 7766 403 1033 142720 ?_
- refine unroll77 8834 401 1051 147940 ?_
- refine unroll77 10068 399 1072 154115 ?_
- refine unroll77 11374 397 1096 160895 ?_
- refine unroll77 12724 395 1121 168155 ?_
- refine unroll77 14548 392 1157 178486 ?_
- refine unroll77 16500 389 1200 190842 ?_
+ .exact una (by exact_mod_cast lo) LR
+ .exact una (by exact_mod_cast lo) Lg
+ .exact una (by exact_mod_cast lo) Ln
+ .exact una (by exact_mod_cast lo) L5
+ .exact una (by exact_mod_cast lo) K2
+private theorem Mx:ulC 414879 505810 4020000000000000 178:=by
+ refine Nj 644 414 930 113087 ?_
+ refine Nj 1207 413 938 115378 ?_
+ refine Nj 1806 412 946 117709 ?_
+ refine Nj 2419 411 955 120282 ?_
+ refine Nj 3038 410 964 122873 ?_
+ refine Nj 3662 409 973 125478 ?_
+ refine Nj 4289 408 982 128097 ?_
+ refine Nj 4919 407 991 130730 ?_
+ refine Nj 5553 406 1001 133600 ?_
+ refine Nj 6603 404 1018 138489 ?_
+ refine Nj 7811 402 1038 144242 ?_
+ refine Nj 9088 400 1059 150333 ?_
+ refine Nj 10402 398 1083 157191 ?_
+ refine Nj 11746 396 1107 164129 ?_
+ refine Nj 13554 393 1142 174178 ?_
+ refine Nj 15576 390 1183 185943 ?_
+ refine Nj 16500 386 1253 206109 ?_
  exact unZ
-private theorem uDzv : ulC 415698 504410 4020000000000000 178:=by
- refine unroll77 374 416 917 109364 ?_
- refine unroll77 443 416 918 109608 ?_
- refine unroll77 866 415 924 111248 ?_
- refine unroll77 1013 415 925 111785 ?_
- refine unroll77 1464 414 932 113558 ?_
- refine unroll77 1622 414 934 114142 ?_
- refine unroll77 2078 413 940 115967 ?_
- refine unroll77 2640 412 948 118220 ?_
- refine unroll77 3240 411 956 120664 ?_
- refine unroll77 3855 410 965 123212 ?_
- refine unroll77 4477 409 974 125839 ?_
- refine unroll77 5104 408 983 128533 ?_
- refine unroll77 5735 407 993 131294 ?_
- refine unroll77 6369 406 1003 134126 ?_
- refine unroll77 7008 405 1013 137029 ?_
- refine unroll77 7650 404 1023 140006 ?_
- refine unroll77 8713 402 1041 145108 ?_
- refine unroll77 9518 401 1054 149004 ?_
- refine unroll77 10656 399 1075 154764 ?_
- refine unroll77 11929 397 1098 161395 ?_
- refine unroll77 13268 395 1123 168621 ?_
- refine unroll77 15090 392 1159 178969 ?_
- refine unroll77 16500 389 1206 192529 ?_
+private theorem N0:ulC 415698 504410 4020000000000000 178:=by
+ refine Nj 587 415 923 111080 ?_
+ refine Nj 1130 414 931 113344 ?_
+ refine Nj 1720 413 939 115658 ?_
+ refine Nj 2328 412 947 117998 ?_
+ refine Nj 2944 411 956 120576 ?_
+ refine Nj 3565 410 964 122946 ?_
+ refine Nj 4189 409 974 125774 ?_
+ refine Nj 4816 408 983 128395 ?_
+ refine Nj 5447 407 992 131028 ?_
+ refine Nj 6493 405 1009 135894 ?_
+ refine Nj 7280 404 1021 139383 ?_
+ refine Nj 8395 402 1040 144824 ?_
+ refine Nj 9639 400 1061 150884 ?_
+ refine Nj 10943 398 1084 157504 ?_
+ refine Nj 12716 395 1117 166989 ?_
+ refine Nj 14698 392 1156 178171 ?_
+ refine Nj 16500 389 1202 191362 ?_
  exact unZ
-private theorem uDzw : ulC 416706 502756 4020000000000000 178:=by
- refine unroll77 381 417 910 107351 ?_
- refine unroll77 452 417 911 107602 ?_
- refine unroll77 875 416 917 109213 ?_
- refine unroll77 1022 416 918 109742 ?_
- refine unroll77 1472 415 924 111484 ?_
- refine unroll77 1630 415 926 112054 ?_
- refine unroll77 2085 414 933 113846 ?_
- refine unroll77 2644 413 940 116060 ?_
- refine unroll77 3242 412 948 118456 ?_
- refine unroll77 3856 411 957 120954 ?_
- refine unroll77 4476 410 966 123530 ?_
- refine unroll77 5100 409 975 126172 ?_
- refine unroll77 5728 408 985 128878 ?_
- refine unroll77 6360 407 994 131651 ?_
- refine unroll77 6995 406 1004 134492 ?_
- refine unroll77 7634 405 1014 137406 ?_
- refine unroll77 8692 403 1032 142404 ?_
- refine unroll77 9492 402 1045 146211 ?_
- refine unroll77 10623 400 1064 151844 ?_
- refine unroll77 11888 398 1087 158328 ?_
- refine unroll77 13216 396 1111 165386 ?_
- refine unroll77 15024 393 1147 175484 ?_
- refine unroll77 16500 390 1192 188531 ?_
+private theorem N1:ulC 416706 502756 4020000000000000 178:=by
+ refine Nj 593 416 916 109067 ?_
+ refine Nj 1137 415 923 111104 ?_
+ refine Nj 1727 414 931 113408 ?_
+ refine Nj 2334 413 939 115737 ?_
+ refine Nj 2948 412 948 118303 ?_
+ refine Nj 3566 411 957 120883 ?_
+ refine Nj 4188 410 966 123477 ?_
+ refine Nj 4813 409 975 126084 ?_
+ refine Nj 5442 408 984 128705 ?_
+ refine Nj 6482 406 1000 133327 ?_
+ refine Nj 7265 405 1012 136798 ?_
+ refine Nj 8374 403 1030 141989 ?_
+ refine Nj 9611 401 1051 148019 ?_
+ refine Nj 10906 399 1074 154608 ?_
+ refine Nj 12238 397 1098 161510 ?_
+ refine Nj 14034 394 1132 171284 ?_
+ refine Nj 16040 391 1172 182765 ?_
+ refine Nj 16500 387 1244 203517 ?_
  exact unZ
-private theorem uDzwr : ulC 417750 500719 4020000000000000 178:=by
- refine unroll77 482 418 903 105264 ?_
- refine unroll77 986 417 909 107129 ?_
- refine unroll77 1560 416 917 109273 ?_
- refine unroll77 2159 415 924 111547 ?_
- refine unroll77 2768 414 933 113904 ?_
- refine unroll77 3382 413 941 116322 ?_
- refine unroll77 4000 412 950 118799 ?_
- refine unroll77 4620 411 958 121335 ?_
- refine unroll77 5242 410 967 123930 ?_
- refine unroll77 5868 409 977 126584 ?_
- refine unroll77 6497 408 986 129303 ?_
- refine unroll77 7129 407 996 132089 ?_
- refine unroll77 8176 405 1012 136873 ?_
- refine unroll77 8966 404 1025 140504 ?_
- refine unroll77 10084 402 1044 145882 ?_
- refine unroll77 11332 400 1065 152062 ?_
- refine unroll77 12640 398 1088 158776 ?_
- refine unroll77 14420 395 1122 168375 ?_
- refine unroll77 16410 392 1161 179652 ?_
- refine unroll77 16500 389 1220 196712 ?_
+private theorem LL:ulC 417750 500719 4020000000000000 178:=by
+ refine Nj 694 417 909 107040 ?_
+ refine Nj 1272 416 916 109098 ?_
+ refine Nj 1872 415 924 111402 ?_
+ refine Nj 2482 414 932 113724 ?_
+ refine Nj 3096 413 941 116280 ?_
+ refine Nj 3713 412 949 118629 ?_
+ refine Nj 4333 411 958 121210 ?_
+ refine Nj 5361 409 973 125545 ?_
+ refine Nj 6132 408 984 128741 ?_
+ refine Nj 7224 406 1001 133634 ?_
+ refine Nj 8440 404 1021 139352 ?_
+ refine Nj 9710 402 1042 145393 ?_
+ refine Nj 11012 400 1064 151739 ?_
+ refine Nj 12767 397 1096 160911 ?_
+ refine Nj 14721 394 1133 171531 ?_
+ refine Nj 16500 391 1176 183896 ?_
  exact unZ
-private theorem uDzwrx77 : ulC 418786 498610 4020000000000000 178:=by
- refine unroll77 602 419 895 103193 ?_
- refine unroll77 1147 418 902 105165 ?_
- refine unroll77 1734 417 910 107324 ?_
- refine unroll77 2337 416 918 109576 ?_
- refine unroll77 2946 415 926 111898 ?_
- refine unroll77 3560 414 934 114274 ?_
- refine unroll77 4175 413 942 116707 ?_
- refine unroll77 4793 412 951 119195 ?_
- refine unroll77 5414 411 960 121742 ?_
- refine unroll77 6037 410 969 124348 ?_
- refine unroll77 7070 408 984 128825 ?_
- refine unroll77 7846 407 996 132211 ?_
- refine unroll77 8946 405 1013 137225 ?_
- refine unroll77 10170 403 1033 142980 ?_
- refine unroll77 11451 401 1055 149208 ?_
- refine unroll77 12766 399 1078 155846 ?_
- refine unroll77 14539 396 1111 165261 ?_
- refine unroll77 16500 393 1150 176323 ?_
+private theorem K9:ulC 418786 498610 4020000000000000 178:=by
+ refine Nj 814 418 901 104803 ?_
+ refine Nj 1432 417 909 107103 ?_
+ refine Nj 2046 416 917 109409 ?_
+ refine Nj 2659 415 925 111725 ?_
+ refine Nj 3674 413 939 115759 ?_
+ refine Nj 4432 412 949 118671 ?_
+ refine Nj 5506 410 965 123250 ?_
+ refine Nj 6697 408 983 128415 ?_
+ refine Nj 7938 406 1002 133892 ?_
+ refine Nj 9208 404 1022 139662 ?_
+ refine Nj 10498 402 1043 145724 ?_
+ refine Nj 12232 399 1073 154356 ?_
+ refine Nj 14158 396 1109 164643 ?_
+ refine Nj 16191 393 1148 175842 ?_
+ refine Nj 16500 389 1218 196005 ?_
  exact unZ
-theorem uDzt {l c:ℕ} (lo:178<=c) (hi:c<=221) (s:36*l<=c):uvC l c 4020000000000000:=by
- refine ⟨⟨_,?_,_,uDip,by unfold uxU;omega⟩,?_⟩
+theorem S8E {l c:ℕ} (lo:178<=c) (hi:c<=221) (s:36*l<=c):uvC l c 4020000000000000:=by
+ refine ⟨⟨_,?_,_,M8x,by unfold uxU;omega⟩,?_⟩
  .decide
- intro cap
+ intro Kw
  refine ⟨(39514),6,by omega,by omega,?_,?_,?_,?_,?_⟩
- .exact una (by exact_mod_cast lo) uDzu
- .exact una (by exact_mod_cast lo) uDzv
- .exact una (by exact_mod_cast lo) uDzw
- .exact una (by exact_mod_cast lo) uDzwr
- .exact una (by exact_mod_cast lo) uDzwrx77
+ .exact una (by exact_mod_cast lo) Mx
+ .exact una (by exact_mod_cast lo) N0
+ .exact una (by exact_mod_cast lo) N1
+ .exact una (by exact_mod_cast lo) LL
+ .exact una (by exact_mod_cast lo) K9
 end ProximityPrize.SubmissionBinaryLower.ucD.uc3
 end ProofsUnitTickets72x0

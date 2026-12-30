@@ -11,22 +11,22 @@ open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 variable {I:Type} [Fintype I] [Nonempty I] [Infinite L]
-variable {h H B f:L[X][X]} {e g d w:ℕ} {P Q:I-> L[X]} {a p:I->ℕ} {x:L}
-def uqx (h B:L[X][X]) (e:ℕ) (P Q:I-> L[X]) (a p:I->ℕ) (g:ℕ):ℝ:=
+variable {h H B f:L[X][X]} {e g d w:ℕ} {P Q:I->L[X]} {a p:I->ℕ} {x:L}
+def uqx (h B:L[X][X]) (e:ℕ) (P Q:I->L[X]) (a p:I->ℕ) (g:ℕ):ℝ:=
  let z:ℝ:=ueJ e/Fintype.card I
  6*z*∑i,(a i:ℝ)+6*z*ue3 e*∑i,(p i:ℝ)+uhc e*g-
  ((resultant h B 4 e).rootMultiplicity 0:ℝ)-
- 3*z^2*(∑i,∑j,kernel P Q (capW a p g 0) i j)
-theorem uCV4 (e:ℕ) (u:13<=e) (v:e<=15):
- 6*ueJ e-(e:ℝ)-(if e=13 then (11:ℝ) else if e=14 then 107/5 else 123/10)<=(if e=13 then (18:ℝ) else if e=14 then 18 else 27):=by
+ 3*z^2*(∑i,∑j,kernel P Q (AW3 a p g 0) i j)
+theorem SO7 (e:ℕ) (u:13<=e) (v:e<=15):
+ 6*ueJ e-(e:ℝ)-(if e=13 then (12:ℝ) else if e=14 then 22 else 123/10)<=(if e=13 then (69:ℝ)/4 else if e=14 then 81/5 else 27):=by
  interval_cases e<;>norm_num[ueJ]
-private theorem uAzs {S R T A U ρ F:ℝ} (he:13<=e) (hi:e<=15) (hd:0<d) (rn:0<=R)
+private theorem K2 {S R T A U ρ F:ℝ} (he:13<=e) (hi:e<=15) (hd:0<d) (rn:0<=R)
  (nn:0<=F) (ar:A<=R) (aw:A<=w) (ut:U<=T) (uo:U<=ρ)
- (kind:(w=1/\ρ=1)\/(w=4/\ρ=1/2)) (atZero:g=0→A<=2)
+ (kind:(w=1/\ρ=1)\/(w=4/\ρ=1/2)) (CWt:g=0→A<=2)
  (vol:3*R+(2*(g:ℝ)+3*d)*T<=(if g=0 then (15:ℝ) else e))
  (bd:∀l:ℝ,S<=3*(ue3 e)^2*ρ+6*ue3 e*A+uhc e*g-
      (2*(g:ℝ)+3*d)*R+6*l*(R-ueJ e+ue3 e*U)+3*l^2*T):
- S+(if e=13 then (11:ℝ) else if e=14 then 107/5 else 123/10)*d<=unT e+F:=by
+ S+(if e=13 then (12:ℝ) else if e=14 then 22 else 123/10)*d<=unT e+F:=by
  have ev:(if g=0 then (15:ℝ) else e)<=15:=by split<;>norm_cast<;>omega
  have vn:0<=2*(g:ℝ)+3*d:=by positivity
  have box:=vol.trans ev
@@ -37,17 +37,24 @@ private theorem uAzs {S R T A U ρ F:ℝ} (he:13<=e) (hi:e<=15) (hd:0<d) (rn:0<=
  have gn:0<=(g:ℝ):=by positivity
  have ru:ρ<=1:=by rcases kind with ⟨_,rfl⟩|⟨_,rfl⟩<;>norm_num
  have b:=bd ((2*(g:ℝ)+3*d)/3)
- by_cases large:4<=g
- .have h:(4:ℝ)<=g:=by exact_mod_cast large
+ by_cases ZU:4<=g
+ .have h:(4:ℝ)<=g:=by exact_mod_cast ZU
   rw[if_neg (by omega:¬g=0)] at vol
   have bx:=mul_le_mul_of_nonneg_left vol vn
   have box:=vol
-  interval_cases e<;>norm_num[unT,uhc,ueJ,ue3] at b bx box ⊢<;>
-    linarith only[b,ar,bx,box,vu,ru,nn,h,gd]
+  by_cases edge78:e=14∧g=4∧d=1
+  .obtain ⟨rfl,rfl,rfl⟩:=edge78
+   rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
+   all_goals have b':=bd (117/25)
+   all_goals norm_num[unT,uhc,ueJ,ue3] at b b' vol aw uo ⊢
+   all_goals linarith only[b,b',ar,vol,ut,uo,nn,aw]
+  have K3:e=14→(5:ℝ)≤g∨(2:ℝ)≤d:=by intro he;exact_mod_cast (by omega:5≤g∨2≤d)
+  interval_cases e<;>norm_num[unT,uhc,ueJ,ue3] at b bx box ⊢
+  all_goals first|linarith only[b,ar,bx,box,vu,ru,nn,h,gd]|(rcases K3 rfl with inc|inc<;>linarith only[b,ar,bx,box,vu,ru,nn,h,gd,inc])
  have gh:(g:ℝ)<=3:=by exact_mod_cast (by omega:g<=3)
  rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
- .by_cases edge:e=14/\g≠0
-  .obtain ⟨rfl,gp⟩:=edge
+ .by_cases A5B:e=14/\g≠0
+  .obtain ⟨rfl,gp⟩:=A5B
    rw[if_neg gp] at vol
    have c:=mul_le_mul_of_nonneg_left vol vn
    norm_num[unT,uhc,ueJ,ue3] at c b vp aw vol ⊢
@@ -62,11 +69,11 @@ private theorem uAzs {S R T A U ρ F:ℝ} (he:13<=e) (hi:e<=15) (hd:0<d) (rn:0<=
     linarith only[b,aw,bx,vp,nn,gh,gd,gn,vu,box,ar]
  by_cases zero:g=0
  .have eq:(g:ℝ)=0:=by rw[zero,Nat.cast_zero]
-  have marked:=atZero zero
+  have Au9:=CWt zero
   have r:=bd ((if e=13 then (2:ℝ)/3 else 7/10)*(2*(g:ℝ)+3*d))
   have floor:=mul_le_mul_of_nonneg_right (show 3<=2*(g:ℝ)+3*d by linarith only[gn,gd]) rn
   interval_cases e<;>norm_num[unT,uhc,ueJ,ue3] at r vp aw ⊢<;>
-    linarith only[r,ar,marked,bx,vp,nn,eq,gd,floor]
+    linarith only[r,ar,Au9,bx,vp,nn,eq,gd,floor]
  have go:(1:ℝ)<=g:=by exact_mod_cast (by omega:1<=g)
  rw[if_neg zero] at vol
  have bx:=mul_le_mul_of_nonneg_left vol vn
@@ -74,40 +81,40 @@ private theorem uAzs {S R T A U ρ F:ℝ} (he:13<=e) (hi:e<=15) (hd:0<d) (rn:0<=
  have floor:=mul_le_mul_of_nonneg_right (show 5<=2*(g:ℝ)+3*d by linarith only[go,gd]) rn
  interval_cases e<;>norm_num[unT,uhc,ueJ,ue3] at r bx vp aw ⊢<;>
    linarith only[r,ar,aw,bx,vp,nn,go,gd,gh,floor]
-theorem Bench.uAGP (v:Bench h B e P Q a p x g)
+theorem CC9.uAGP (v:CC9 h B e P Q a p x g)
   (he:e<=15) (fac:h=C (X^d)*H) (pr:H.map (evalRingHom 0)≠0)
-  (tr:Trial H 4 P Q p w) (pos:0<d\/0<g)
+  (tr:ABt H 4 P Q p w) (pos:0<d\/0<g)
   {ρ F:ℝ} (nn:0<=F)
-  (kind:(w=1/\ρ=1)\/(w=2/\ρ=3/4/\d=0/\fan54 P Q p 3) \/
+  (kind:(w=1/\ρ=1)\/(w=2/\ρ=3/4/\d=0/\ByJ P Q p 3) \/
    (w=4/\ρ=1/2/\uwB P Q p))
   (fd:f.natDegree<=5)
   (fp:0<d→f.map (evalRingHom 0)≠0)
   (fa:0<d\/w=4->∀i,X^(a i)∣form f 5 (P i) (Q i))
-  (via:w=4->Trial f 5 P Q p 2):
-  uqx h B e P Q a p g<=unT e+F+(if e=13 then (18:ℝ) else if e=14 then 18 else 27)*d:=by
- obtain ⟨u,eq,rc⟩:=v.toWall.reduce fac
- let M:=capW a p g 0
+  (via:w=4->ABt f 5 P Q p 2):
+  uqx h B e P Q a p g<=unT e+F+(if e=13 then (69:ℝ)/4 else if e=14 then 81/5 else 27)*d:=by
+ obtain ⟨u,eq,rc⟩:=v.toCjw.reduce fac
+ let M:=AW3 a p g 0
  let V:=2*g+3*d
- have pm (i:I):2*p i<=M i:=by unfold M capW capV;omega
- have mp (i:I):0<M i:=by unfold M capW capV;have:=eq i;omega
- have raw (i:I):X^(3*shade a d i+V)∣form B e (P i) (Q i):=by
+ have pm (i:I):2*p i<=M i:=by unfold M AW3 AzB;omega
+ have mp (i:I):0<M i:=by unfold M AW3 AzB;have:=eq i;omega
+ have raw (i:I):X^(3*BIo a d i+V)∣form B e (P i) (Q i):=by
   apply dvd_trans _ (v.raw i)
   apply pow_dvd_pow
   unfold V
   have:=eq i
   omega
- have data:Inputs H B 4 e P Q (shade a d) (fun i=>shade a d i+V) M:=by
+ have data:AqX H B 4 e P Q (BIo a d) (fun i=>BIo a d i+V) M:=by
   refine ⟨u.hd.le,u.hn,u.bd,u.rn,.inl pr,u.qn,u.pq,u.fn,u.eq,?_,?_⟩
   .intro i
-   unfold M capW capV V
+   unfold M AW3 AzB V
    have:=eq i
    omega
   intro i
   refine ⟨B,v.bd,by simp,fun _=>rfl,?_⟩
   intro j _
-  rw[show 2*shade a d j+(shade a d j+V)=3*shade a d j+V by omega]
+  rw[show 2*BIo a d j+(BIo a d j+V)=3*BIo a d j+V by omega]
   exact raw j
- have cov:uAGQ p ρ (kernel P Q M):=by
+ have cov:G2z p ρ (kernel P Q M):=by
   intro η
   rcases kind with ⟨_,rfl⟩|⟨_,rfl,_,fan⟩|⟨_,rfl,sh⟩
   .simpa using tr.covered v.pq (fun i=>show p i<=M i by have:=pm i;omega) η
@@ -117,13 +124,13 @@ theorem Bench.uAGP (v:Bench h B e P Q a p x g)
    have r:=ux5 tr v.pq pm sh.fan (.inl rfl) η
    norm_num at r ⊢;exact r
  let z:ℝ:=ueJ e/Fintype.card I
- let S:=6*z*∑i,(shade a d i:ℝ)+6*z*ue3 e*∑i,(p i:ℝ)-
+ let S:=6*z*∑i,(BIo a d i:ℝ)+6*z*ue3 e*∑i,(p i:ℝ)-
    ((resultant H B 4 e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j+uhc e*g
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  have zn:z*Fintype.card I=ueJ e:=div_mul_cancel₀ _ n
- have transfer (r:S+(if e=13 then (11:ℝ) else if e=14 then 107/5 else 123/10)*d<=unT e+F):uqx h B e P Q a p g<=
-    unT e+F+(if e=13 then (18:ℝ) else if e=14 then 18 else 27)*d:=by
-  have ss:(∑i,(a i:ℝ))=∑i,((shade a d i:ℝ)+(d:ℝ)):=by
+ have transfer (r:S+(if e=13 then (12:ℝ) else if e=14 then 22 else 123/10)*d<=unT e+F):uqx h B e P Q a p g<=
+    unT e+F+(if e=13 then (69:ℝ)/4 else if e=14 then 81/5 else 27)*d:=by
+  have ss:(∑i,(a i:ℝ))=∑i,((BIo a d i:ℝ)+(d:ℝ)):=by
    apply Finset.sum_congr rfl
    intro i _
    exact_mod_cast eq i
@@ -133,18 +140,18 @@ theorem Bench.uAGP (v:Bench h B e P Q a p x g)
   dsimp only[S,z,M] at r
   unfold z at zn
   linarith only[r,congrArg (fun t:ℝ=>t*d) zn,mul_le_mul_of_nonneg_right
-    (uCV4 e v.room he) (Nat.cast_nonneg (α:=ℝ) d)]
+    (SO7 e v.vK he) (Nat.cast_nonneg (α:=ℝ) d)]
  apply transfer
- have ks (i:I):shade a d i+V=shade a d i+V:=rfl
+ have ks (i:I):BIo a d i+V=BIo a d i+V:=rfl
  have en:(0:ℝ)<=6*ue3 e:=by unfold ue3;split_ifs<;>norm_num
  by_cases gg:0<g
- .obtain ⟨R,T,A,U,rn,tn,an,_,ar,aw,via2,ut,uo,vol,bd⟩:=data.uAiK mp tr ks (.inr rfl)
+ .obtain ⟨R,T,A,U,rn,tn,an,_,ar,aw,via2,ut,uo,vol,bd⟩:=data.JpO mp tr ks (.inr rfl)
    (le_refl V) v.bd (v.prim gg) raw (ue3 e) ρ en cov
   unfold V at vol bd
   push_cast at vol bd
   have vo:3*R+2*(g:ℝ)*T<=e:=by linarith only[vol,mul_nonneg (Nat.cast_nonneg (α:=ℝ) d) tn]
-  by_cases wide:0<d
-  .refine uAzs (g:=g) v.room he wide rn nn ar aw ut uo ?_ (by intro;omega) (by rw[if_neg (by omega)];exact vol) ?_
+  by_cases Yw:0<d
+  .refine K2 (g:=g) v.vK he Yw rn nn ar aw ut uo ?_ (by intro;omega) (by rw[if_neg (by omega)];exact vol) ?_
    .rcases kind with h|⟨_,_,h,_⟩|⟨u,r,_⟩
     .exact .inl h
     .omega
@@ -154,7 +161,7 @@ theorem Bench.uAGP (v:Bench h B e P Q a p x g)
    rw[zn] at b
    unfold S
    linarith only[b]
-  have flat:(if e=13 then (11:ℝ) else if e=14 then 107/5 else 123/10)*d=0:=by
+  have flat:(if e=13 then (12:ℝ) else if e=14 then 22 else 123/10)*d=0:=by
    rw[show d=0 by omega]
    simp
   rw[flat,add_zero]
@@ -164,23 +171,23 @@ theorem Bench.uAGP (v:Bench h B e P Q a p x g)
    .exact ⟨2,3/4,by simpa using aw,le_rfl,.inr ⟨rfl,rfl⟩⟩
    refine ⟨2,3/4,via2 ⟨f,fd,?_,via u⟩,by norm_num,.inr ⟨rfl,rfl⟩⟩
    intro i
-   exact dvd_trans (pow_dvd_pow _ (by have:=eq i;omega:shade a d i<=a i)) (fa (.inr u) i)
+   exact dvd_trans (pow_dvd_pow _ (by have:=eq i;omega:BIo a d i<=a i)) (fa (.inr u) i)
   obtain ⟨W,ρ',aw',wide',case'⟩:=lim
-  refine uCV9 gg v.room he rn an ar tn ut (D:=3*d) (by positivity) vo aw' (uo.trans wide') nn case' ?_
+  refine SPB gg v.vK he rn an ar tn ut (D:=3*d) (by positivity) vo aw' (uo.trans wide') nn case' ?_
   intro l
   have b:=bd z l
   rw[zn] at b
   unfold S
   linarith only[b,mul_le_mul_of_nonneg_left wide' (show 0<=3*(ue3 e)^2 by positivity)]
  have hd:0<d:=by omega
- have pay(i:I):X^(1*shade a d i+d)∣form f 5 (P i) (Q i):=by
+ have KX(i:I):X^(1*BIo a d i+d)∣form f 5 (P i) (Q i):=by
   apply dvd_trans _ (fa (.inl hd) i)
   exact pow_dvd_pow _ (by have:=eq i;omega)
- obtain ⟨R,T,A,U,rn,tn,an,_,ar,aw,via2,ut,uo,vol,bd⟩:=data.uAiK mp tr ks (.inl rfl)
-   (show d<=V by unfold V;omega) fd (fp hd) pay (ue3 e) ρ en cov
+ obtain ⟨R,T,A,U,rn,tn,an,_,ar,aw,via2,ut,uo,vol,bd⟩:=data.JpO mp tr ks (.inl rfl)
+   (show d<=V by unfold V;omega) fd (fp hd) KX (ue3 e) ρ en cov
  have g0:g=0:=by omega
- have he':=v.room
- refine uAzs (g:=g) he' he hd rn nn ar aw ut uo ?_ ?_ ?_ ?_
+ have he':=v.vK
+ refine K2 (g:=g) he' he hd rn nn ar aw ut uo ?_ ?_ ?_ ?_
  .rcases kind with h|⟨_,_,h,_⟩|⟨u,r,_⟩
   .exact .inl h
   .omega
@@ -193,7 +200,7 @@ theorem Bench.uAGP (v:Bench h B e P Q a p x g)
   .omega
   refine via2 ⟨f,fd,?_,via u⟩
   intro i
-  exact dvd_trans (pow_dvd_pow _ (by have:=eq i;omega:shade a d i<=a i)) (fa (.inl hd) i)
+  exact dvd_trans (pow_dvd_pow _ (by have:=eq i;omega:BIo a d i<=a i)) (fa (.inl hd) i)
  .rw[g0]
   norm_num at vol ⊢
   linarith only[vol]
@@ -218,54 +225,54 @@ variable {L:Type} [Field L] [CharP L 2]
 local notation "E" => FractionRing L[X]
 local notation "φ" => algebraMap L[X] E
 local notation "V("y")" => eval₂RingHom φ y
-variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
-variable {I:Type} [Fintype I] {h H f B:L[X][X]} {e d₀ g w c:ℕ} {P Q:I-> L[X]}
+variable {d:AEP (FractionRing L[X])} (N:Native (F:=L) d)
+variable {I:Type} [Fintype I] {h H f B:L[X][X]} {e APg g w c:ℕ} {P Q:I->L[X]}
   {a p:I->ℕ} {x:L} {z:ℝ}
-theorem uDa7 {A B D:L[X]} (src:h=C A*X^4+C B*X^2+C D)
+theorem Swn {A B D:L[X]} (src:h=C A*X^4+C B*X^2+C D)
   (thin:¬(X∣B/\X∣h.eval (C x))):
   ∃T:L[X],T.eval 0=x/\¬X^3∣h.eval T:=by
- by_cases bad:X^3∣h.eval (C x)
- case neg=>exact ⟨C x,eval_C,bad⟩
- refine ⟨C x+X,by simp,fun dv=>thin ⟨?_,dvd_trans (dvd_pow_self _ (by decide)) bad⟩⟩
- rw[walk51 src] at dv
+ by_cases KG:X^3∣h.eval (C x)
+ case neg=>exact ⟨C x,eval_C,KG⟩
+ refine ⟨C x+X,by simp,fun dv=>thin ⟨?_,dvd_trans (dvd_pow_self _ (by decide)) KG⟩⟩
+ rw[HbA src] at dv
  have q:(X:L[X])^3∣B*X^2:=
-  (dvd_add_right (dvd_mul_of_dvd_right (pow_dvd_pow _ (by decide:3<=4)) A)).mp ((dvd_add_right bad).mp dv)
+  (dvd_add_right (dvd_mul_of_dvd_right (pow_dvd_pow _ (by decide:3<=4)) A)).mp ((dvd_add_right KG).mp dv)
  rw[show (3:ℕ)=1+2 by decide,pow_add,pow_one] at q
  exact (mul_dvd_mul_iff_right (pow_ne_zero _ X_ne_zero)).mp q
 variable [Nonempty I] [Infinite L]
-theorem uCV8 (r:Repair h B e P Q a p 1 0 0 0):
+theorem SPA (r:Bjt h B e P Q a p 1 0 0 0):
  uqx h B e P Q a p 0<=unT e:=by
- have cap (i:I):3*a i+0+0*p i<=capW a p 0 0 i:=by unfold capW capV;omega
- have pm (i:I):p i<=capW a p 0 0 i:=by unfold capW capV;omega
- have q:=r.tariff cap pm (ue3 e) (ueJ e/Fintype.card I) (by unfold ue3;split_ifs<;>norm_num)
+ have Kw (i:I):3*a i+0+0*p i<=AW3 a p 0 0 i:=by unfold AW3 AzB;omega
+ have pm (i:I):p i<=AW3 a p 0 0 i:=by unfold AW3 AzB;omega
+ have q:=r.Ci2 Kw pm (ue3 e) (ueJ e/Fintype.card I) (by unfold ue3;split_ifs<;>norm_num)
  unfold uqx unT
  by_cases he:e=13
  .simp only[if_pos he,ue3,ueJ] at q ⊢;norm_num at q ⊢;linarith only[q]
  .unfold ue3 ueJ at q ⊢;split_ifs at q ⊢<;>norm_num at q ⊢<;>linarith only[q]
-theorem uCWG {k:ℕ} {W F:ℝ} {u:ℕ}
- (r:Repair h B e P Q a p w 0 c u) (hc:c<=2)
- (fan:fan54 P Q p k) (nk:k=1\/k=5\/k=3\/k=2)
- (route:u3j h 4 P Q p w W)
- (fee:3*(ue3 e)^2*((k:ℝ)/(k+1))+(6*ue3 e-(c:ℝ))*W+4*u<=F):
+theorem SPV {k:ℕ} {W F:ℝ} {u:ℕ}
+ (r:Bjt h B e P Q a p w 0 c u) (hc:c<=2)
+ (fan:ByJ P Q p k) (nk:k=1\/k=5\/k=3\/k=2)
+ (kM:u3j h 4 P Q p w W)
+ (MO:3*(ue3 e)^2*((k:ℝ)/(k+1))+(6*ue3 e-(c:ℝ))*W+4*u<=F):
  uqx h B e P Q a p 0<=F:=by
- have cap (i:I):3*a i+0+c*p i<=capW a p 0 0 i:=by
-  unfold capW capV
+ have Kw (i:I):3*a i+0+c*p i<=AW3 a p 0 0 i:=by
+  unfold AW3 AzB
   have:=Nat.mul_le_mul_right (p i) hc
   omega
- have pm (i:I):2*p i<=capW a p 0 0 i:=by unfold capW capV;omega
- have q:=r.uBO5 cap pm fan nk route (ue3 e) (ueJ e/Fintype.card I)
+ have pm (i:I):2*p i<=AW3 a p 0 0 i:=by unfold AW3 AzB;omega
+ have q:=r.M5d Kw pm fan nk kM (ue3 e) (ueJ e/Fintype.card I)
   (by unfold ue3;split_ifs<;>linarith only[show (c:ℝ)<=2 by exact_mod_cast hc])
  norm_num[uqx] at q ⊢
- linarith only[q,fee]
-theorem uCWC (r:Repair h B e P Q a p 2 0 0 0)
- (fan:fan54 P Q p 3) (bd:∀i,p i=1→a i<=2):
+ linarith only[q,MO]
+theorem SPS (r:Bjt h B e P Q a p 2 0 0 0)
+ (fan:ByJ P Q p 3) (bd:∀i,p i=1→a i<=2):
  uqx h B e P Q a p 0<=unT e:=by
- have cap (i:I):3*a i+0+0*p i<=capW a p 0 0 i:=by unfold capW capV;omega
- have pm (i:I):2*p i<=capW a p 0 0 i:=by unfold capW capV;omega
- have v:Inputs h B 4 e P Q a a (capW a p 0 0):=by
-  have same:demand a p 0 0=a:=by funext i;simp[demand]
-  simpa only [same,pow_zero,map_one,one_mul] using r.inputs cap
- have q:=v.uCCy pm fan bd r.trial (c:=0) (V:=0) (fun i=>by simp) (by omega)
+ have Kw (i:I):3*a i+0+0*p i<=AW3 a p 0 0 i:=by unfold AW3 AzB;omega
+ have pm (i:I):2*p i<=AW3 a p 0 0 i:=by unfold AW3 AzB;omega
+ have v:AqX h B 4 e P Q a a (AW3 a p 0 0):=by
+  have oY:BQo a p 0 0=a:=by funext i;simp[BQo]
+  simpa only [oY,pow_zero,map_one,one_mul] using r.inputs Kw
+ have q:=v.SDQ pm fan bd r.AUK (c:=0) (V:=0) (fun i=>by simp) (by omega)
   (ue3 e) (ueJ e/Fintype.card I) (by unfold ue3;split_ifs<;>norm_num)
  have k:3*(ue3 e)^2*(3/4)+6*ue3 e*(3/4*2)<=unT e:=by
   unfold ue3 unT;split_ifs<;>norm_num

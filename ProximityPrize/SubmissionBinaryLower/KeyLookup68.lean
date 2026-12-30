@@ -3,117 +3,117 @@ set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.uje
 open uke
-def uBDk (c:T3Cert):Bool:=
- c.d2 == 6 && c.dg == 6 && c.d1 == 7 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 8388598 && c.cLoDen == 1048575 && c.cHiNum == 89 && c.cHiDen == 10
-def uBDl (c:T3Cert):Bool:=
- c.d2 == 8 && c.dg == 4 && c.d1 == 10 && c.hasDStar && c.dStar == 11 && c.mode == 0 && c.cLoNum == 11534323 && c.cLoDen == 1048575 && c.cHiNum == 11508 && c.cHiDen == 1000
-def uBDw (c:T3Cert):Bool:=
- c.d2 == 8 && c.dg == 8 && c.d1 == 9 && c.hasDStar && c.dStar == 10 && c.mode == 1 && c.cLoNum == 10485748 && c.cLoDen == 1048575 && c.cHiNum == 74448821 && c.cHiDen == 4194300
-def uBD7 (c:T3Cert):Bool:=
- c.d2 == 6 && c.dg == 6 && c.d1 == 8 && c.hasDStar && c.dStar == 9 && c.mode == 0 && c.cLoNum == 9437173 && c.cLoDen == 1048575 && c.cHiNum == 19 && c.cHiDen == 2
-def uBEI (c:T3Cert):Bool:=
- c.d2 == 8 && c.dg == 4 && c.d1 == 8 && c.hasDStar && c.dStar == 10 && c.mode == 0 && c.cLoNum == 10485748 && c.cLoDen == 1048575 && c.cHiNum == 21 && c.cHiDen == 2
-def uBET (c:T3Cert):Bool:=
- c.d2 == 8 && c.dg == 4 && c.d1 == 9 && c.hasDStar && c.dStar == 10 && c.mode == 0 && c.cLoNum == 10485748 && c.cLoDen == 1048575 && c.cHiNum == 107 && c.cHiDen == 10
-def uBEX (c:T3Cert):Bool:=
- c.d2 == 6 && c.dg == 4 && c.d1 == 8 && c.hasDStar && c.dStar == 9 && c.mode == 0 && c.cLoNum == 9437173 && c.cLoDen == 1048575 && c.cHiNum == 9508 && c.cHiDen == 1000
-def uBEY (c:T3Cert):Bool:=
- c.d2 == 6 && c.dg == 4 && c.d1 == 6 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 8388598 && c.cLoDen == 1048575 && c.cHiNum == 17 && c.cHiDen == 2
-def uBEZ (c:T3Cert):Bool:=
- c.d2 == 6 && c.dg == 4 && c.d1 == 7 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 8388598 && c.cLoDen == 1048575 && c.cHiNum == 17 && c.cHiDen == 2
-def uBEa (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 6 && c.d1 == 10 && c.hasDStar && c.dStar == 12 && c.mode == 0 && c.cLoNum == 12582898 && c.cLoDen == 1048575 && c.cHiNum == 25 && c.cHiDen == 2
-def uBDm (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 6 && c.d1 == 11 && c.hasDStar && c.dStar == 12 && c.mode == 0 && c.cLoNum == 12582898 && c.cLoDen == 1048575 && c.cHiNum == 25 && c.cHiDen == 2
-def uBDn (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 8 && c.d1 == 10 && c.hasDStar && c.dStar == 12 && c.mode == 1 && c.cLoNum == 12582898 && c.cLoDen == 1048575 && c.cHiNum == 25 && c.cHiDen == 2
-def uBDo (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 8 && c.d1 == 11 && c.hasDStar && c.dStar == 12 && c.mode == 1 && c.cLoNum == 12582898 && c.cLoDen == 1048575 && c.cHiNum == 25 && c.cHiDen == 2
-def uBDp (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 10 && c.d1 == 11 && c.hasDStar && c.dStar == 12 && c.mode == 1 && c.cLoNum == 12582898 && c.cLoDen == 1048575 && c.cHiNum == 25 && c.cHiDen == 2
-def uBDq (c:T3Cert):Bool:=
- c.d2 == 8 && c.dg == 6 && c.d1 == 8 && c.hasDStar && c.dStar == 10 && c.mode == 1 && c.cLoNum == 10485748 && c.cLoDen == 1048575 && c.cHiNum == 21 && c.cHiDen == 2
-def uBDr (c:T3Cert):Bool:=
- c.d2 == 8 && c.dg == 6 && c.d1 == 9 && c.hasDStar && c.dStar == 10 && c.mode == 1 && c.cLoNum == 10485748 && c.cLoDen == 1048575 && c.cHiNum == 10510 && c.cHiDen == 1000
-def uBDs (c:T3Cert):Bool:=
- c.d2 == 4 && c.dg == 4 && c.d1 == 5 && c.hasDStar && c.dStar == 6 && c.mode == 0 && c.cLoNum == 6291448 && c.cLoDen == 1048575 && c.cHiNum == 151 && c.cHiDen == 16
-def uBDt (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 4 && c.d1 == 10 && c.hasDStar && c.dStar == 12 && c.mode == 0 && c.cLoNum == 12582898 && c.cLoDen == 1048575 && c.cHiNum == 25 && c.cHiDen == 2
-def uBDu (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 4 && c.d1 == 11 && c.hasDStar && c.dStar == 12 && c.mode == 0 && c.cLoNum == 12582898 && c.cLoDen == 1048575 && c.cHiNum == 25 && c.cHiDen == 2
-def uBDv (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 4 && c.d1 == 9 && c.hasDStar && c.dStar == 12 && c.mode == 0 && c.cLoNum == 12582898 && c.cLoDen == 1048575 && c.cHiNum == 25 && c.cHiDen == 2
-def uBDx (c:T3Cert):Bool:=
- c.d2 == 4 && c.dg == 4 && c.d1 == 6 && c.hasDStar && c.dStar == 7 && c.mode == 0 && c.cLoNum == 7340023 && c.cLoDen == 1048575 && c.cHiNum == 71 && c.cHiDen == 10
-def uBDy (c:T3Cert):Bool:=
- c.d2 == 8 && c.dg == 6 && c.d1 == 10 && c.hasDStar && c.dStar == 11 && c.mode == 0 && c.cLoNum == 11534323 && c.cLoDen == 1048575 && c.cHiNum == 577 && c.cHiDen == 50
-def uBDz (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 8 && c.d1 == 12 && c.hasDStar && c.dStar == 13 && c.mode == 0 && c.cLoNum == 13631473 && c.cLoDen == 1048575 && c.cHiNum == 13200 && c.cHiDen == 1000
-def uBD0 (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 10 && c.d1 == 11 && c.hasDStar && c.dStar == 12 && c.mode == 1 && c.cLoNum == 25 && c.cLoDen == 2 && c.cHiNum == 1261 && c.cHiDen == 100
-def uBD1 (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 6 && c.d1 == 9 && c.hasDStar && c.dStar == 12 && c.mode == 0 && c.cLoNum == 12582898 && c.cLoDen == 1048575 && c.cHiNum == 601 && c.cHiDen == 50
-def uBD2 (c:T3Cert):Bool:=
- c.d2 == 6 && c.dg == 2 && c.d1 == 7 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 8388598 && c.cLoDen == 1048575 && c.cHiNum == 202 && c.cHiDen == 25
-def uBD3 (c:T3Cert):Bool:=
- c.d2 == 8 && c.dg == 6 && c.d1 == 9 && c.hasDStar && c.dStar == 10 && c.mode == 1 && c.cLoNum == 10510 && c.cLoDen == 1000 && c.cHiNum == 263 && c.cHiDen == 25
-def uBD4 (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 8 && c.d1 == 12 && c.hasDStar && c.dStar == 13 && c.mode == 0 && c.cLoNum == 13200 && c.cLoDen == 1000 && c.cHiNum == 1321 && c.cHiDen == 100
-def uBD5 (c:T3Cert):Bool:=
- c.d2 == 6 && c.dg == 2 && c.d1 == 6 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 8388598 && c.cLoDen == 1048575 && c.cHiNum == 403 && c.cHiDen == 50
-def uBD6 (c:T3Cert):Bool:=
- c.d2 == 6 && c.dg == 2 && c.d1 == 7 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 202 && c.cLoDen == 25 && c.cHiNum == 809 && c.cHiDen == 100
-def uBD8 (c:T3Cert):Bool:=
- c.d2 == 12 && c.dg == 12 && c.d1 == 13 && c.hasDStar && c.dStar == 14 && c.mode == 0 && c.cLoNum == 14680048 && c.cLoDen == 1048575 && c.cHiNum == 701 && c.cHiDen == 50
-def uBD9 (c:T3Cert):Bool:=
- c.d2 == 8 && c.dg == 6 && c.d1 == 9 && c.hasDStar && c.dStar == 10 && c.mode == 1 && c.cLoNum == 263 && c.cLoDen == 25 && c.cHiNum == 527 && c.cHiDen == 50
-def uBEA (c:T3Cert):Bool:=
- c.d2 == 6 && c.dg == 2 && c.d1 == 7 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 809 && c.cLoDen == 100 && c.cHiNum == 81 && c.cHiDen == 10
-def uBEB (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 6 && c.d1 == 9 && c.hasDStar && c.dStar == 12 && c.mode == 0 && c.cLoNum == 601 && c.cLoDen == 50 && c.cHiNum == 1203 && c.cHiDen == 100
-def uBEC (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 8 && c.d1 == 12 && c.hasDStar && c.dStar == 13 && c.mode == 0 && c.cLoNum == 1321 && c.cLoDen == 100 && c.cHiNum == 661 && c.cHiDen == 50
-def uBED (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 10 && c.d1 == 11 && c.hasDStar && c.dStar == 12 && c.mode == 1 && c.cLoNum == 1261 && c.cLoDen == 100 && c.cHiNum == 631 && c.cHiDen == 50
-def uBEE (c:T3Cert):Bool:=
- c.d2 == 6 && c.dg == 2 && c.d1 == 6 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 403 && c.cLoDen == 50 && c.cHiNum == 811 && c.cHiDen == 100
-def uBEF (c:T3Cert):Bool:=
- c.d2 == 6 && c.dg == 2 && c.d1 == 7 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 81 && c.cLoDen == 10 && c.cHiNum == 1979 && c.cHiDen == 100
-def uBEG (c:T3Cert):Bool:=
- c.d2 == 8 && c.dg == 4 && c.d1 == 7 && c.hasDStar && c.dStar == 10 && c.mode == 0 && c.cLoNum == 10485748 && c.cLoDen == 1048575 && c.cHiNum == 1979 && c.cHiDen == 100
-def uBEH (c:T3Cert):Bool:=
- c.d2 == 8 && c.dg == 6 && c.d1 == 9 && c.hasDStar && c.dStar == 10 && c.mode == 1 && c.cLoNum == 527 && c.cLoDen == 50 && c.cHiNum == 74448821 && c.cHiDen == 4194300
-def uBEJ (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 6 && c.d1 == 12 && c.hasDStar && c.dStar == 13 && c.mode == 0 && c.cLoNum == 13631473 && c.cLoDen == 1048575 && c.cHiNum == 80740271 && c.cHiDen == 4194300
-def uBEK (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 8 && c.d1 == 12 && c.hasDStar && c.dStar == 13 && c.mode == 0 && c.cLoNum == 661 && c.cLoDen == 50 && c.cHiNum == 45088721 && c.cHiDen == 2796200
-def uBEL (c:T3Cert):Bool:=
- c.d2 == 12 && c.dg == 12 && c.d1 == 13 && c.hasDStar && c.dStar == 14 && c.mode == 0 && c.cLoNum == 701 && c.cLoDen == 50 && c.cHiNum == 141 && c.cHiDen == 10
-def uBEM (c:T3Cert):Bool:=
- c.d2 == 12 && c.dg == 12 && c.d1 == 13 && c.hasDStar && c.dStar == 14 && c.mode == 0 && c.cLoNum == 141 && c.cLoDen == 10 && c.cHiNum == 47185871 && c.cHiDen == 2796200
-def uBEN (c:T3Cert):Bool:=
- c.d2 == 8 && c.dg == 6 && c.d1 == 10 && c.hasDStar && c.dStar == 11 && c.mode == 0 && c.cLoNum == 577 && c.cLoDen == 50 && c.cHiNum == 26633801 && c.cHiDen == 2236960
-def uBEO (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 10 && c.d1 == 11 && c.hasDStar && c.dStar == 12 && c.mode == 1 && c.cLoNum == 631 && c.cLoDen == 50 && c.cHiNum == 229637897 && c.cHiDen == 16777200
-def uBEP (c:T3Cert):Bool:=
- c.d2 == 12 && c.dg == 10 && c.d1 == 13 && c.hasDStar && c.dStar == 14 && c.mode == 0 && c.cLoNum == 14680048 && c.cLoDen == 1048575 && c.cHiNum == 82837421 && c.cHiDen == 4194300
-def uBEQ (c:T3Cert):Bool:=
- c.d2 == 4 && c.dg == 4 && c.d1 == 6 && c.hasDStar && c.dStar == 7 && c.mode == 0 && c.cLoNum == 71 && c.cLoDen == 10 && c.cHiNum == 1979 && c.cHiDen == 100
-def uBER (c:T3Cert):Bool:=
- c.d2 == 8 && c.dg == 4 && c.d1 == 8 && c.hasDStar && c.dStar == 10 && c.mode == 0 && c.cLoNum == 21 && c.cLoDen == 2 && c.cHiNum == 1979 && c.cHiDen == 100
-def uBES (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 6 && c.d1 == 9 && c.hasDStar && c.dStar == 12 && c.mode == 0 && c.cLoNum == 1203 && c.cLoDen == 100 && c.cHiNum == 1979 && c.cHiDen == 100
-def uBEU (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 10 && c.d1 == 12 && c.hasDStar && c.dStar == 13 && c.mode == 1 && c.cLoNum == 13631473 && c.cLoDen == 1048575 && c.cHiNum == 45088721 && c.cHiDen == 2796200
-def uBEV (c:T3Cert):Bool:=
- c.d2 == 12 && c.dg == 10 && c.d1 == 12 && c.hasDStar && c.dStar == 14 && c.mode == 1 && c.cLoNum == 14680048 && c.cLoDen == 1048575 && c.cHiNum == 29569811 && c.cHiDen == 2097150
-def uBEW (c:T3Cert):Bool:=
- c.d2 == 8 && c.dg == 8 && c.d1 == 10 && c.hasDStar && c.dStar == 11 && c.mode == 1 && c.cLoNum == 11534323 && c.cLoDen == 1048575 && c.cHiNum == 23278361 && c.cHiDen == 2097150
-def win3 (c:T3Cert):Bool:=
- c.cLoNum == 516 && c.cLoDen == 100 && c.cHiNum == 526 && c.cHiDen == 100
-def recoveryRow (c:T3Cert):Bool:=
- win3 c || (
- uBDk c || (uBDl c || (uBDw c || (uBD7 c || (uBEI c || (uBET c || (uBEX c || (uBEY c || (uBEZ c || (uBEa c || (uBDm c || (uBDn c || (uBDo c || (uBDp c || (uBDq c || (uBDr c || (uBDs c || (uBDt c || (uBDu c || (uBDv c || (uBDx c || (uBDy c || (uBDz c || (uBD0 c || (uBD1 c || (uBD2 c || (uBD3 c || (uBD4 c || (uBD5 c || (uBD6 c || (uBD8 c || (uBD9 c || (uBEA c || (uBEB c || (uBEC c || (uBED c || (uBEE c || (uBEF c || (uBEG c || (uBEH c || (uBEJ c || (uBEK c || (uBEL c || (uBEM c || (uBEN c || (uBEO c || (uBEP c || (uBEQ c || (uBER c || (uBES c || (uBEU c || (uBEV c || (uBEW c)))))))))))))))))))))))))))))))))))))))))))))))))))))
-def window76 (c:T2Cert):Bool:=
- c.cLoNum == 516 && c.cLoDen == 100 && c.cHiNum == 526 && c.cHiDen == 100
+def M3Q (c:AX2):Bool:=
+ c.d2==6 && c.dg==6 && c.d1==7 && c.APQ && c.AGg==8 && c.mode==0 && c.AP8==8388598 && c.ANo==1048575 && c.AIs==89 && c.AGM==10
+def M3R (c:AX2):Bool:=
+ c.d2==8 && c.dg==4 && c.d1==10 && c.APQ && c.AGg==11 && c.mode==0 && c.AP8==11534323 && c.ANo==1048575 && c.AIs==11508 && c.AGM==1000
+def M3c (c:AX2):Bool:=
+ c.d2==8 && c.dg==8 && c.d1==9 && c.APQ && c.AGg==10 && c.mode==1 && c.AP8==10485748 && c.ANo==1048575 && c.AIs==74448821 && c.AGM==4194300
+def M3B (c:AX2):Bool:=
+ c.d2==6 && c.dg==6 && c.d1==8 && c.APQ && c.AGg==9 && c.mode==0 && c.AP8==9437173 && c.ANo==1048575 && c.AIs==19 && c.AGM==2
+def M3t (c:AX2):Bool:=
+ c.d2==8 && c.dg==4 && c.d1==8 && c.APQ && c.AGg==10 && c.mode==0 && c.AP8==10485748 && c.ANo==1048575 && c.AIs==21 && c.AGM==2
+def M34 (c:AX2):Bool:=
+ c.d2==8 && c.dg==4 && c.d1==9 && c.APQ && c.AGg==10 && c.mode==0 && c.AP8==10485748 && c.ANo==1048575 && c.AIs==107 && c.AGM==10
+def M38 (c:AX2):Bool:=
+ c.d2==6 && c.dg==4 && c.d1==8 && c.APQ && c.AGg==9 && c.mode==0 && c.AP8==9437173 && c.ANo==1048575 && c.AIs==9508 && c.AGM==1000
+def M39 (c:AX2):Bool:=
+ c.d2==6 && c.dg==4 && c.d1==6 && c.APQ && c.AGg==8 && c.mode==0 && c.AP8==8388598 && c.ANo==1048575 && c.AIs==17 && c.AGM==2
+def M4A (c:AX2):Bool:=
+ c.d2==6 && c.dg==4 && c.d1==7 && c.APQ && c.AGg==8 && c.mode==0 && c.AP8==8388598 && c.ANo==1048575 && c.AIs==17 && c.AGM==2
+def M4B (c:AX2):Bool:=
+ c.d2==10 && c.dg==6 && c.d1==10 && c.APQ && c.AGg==12 && c.mode==0 && c.AP8==12582898 && c.ANo==1048575 && c.AIs==25 && c.AGM==2
+def M3S (c:AX2):Bool:=
+ c.d2==10 && c.dg==6 && c.d1==11 && c.APQ && c.AGg==12 && c.mode==0 && c.AP8==12582898 && c.ANo==1048575 && c.AIs==25 && c.AGM==2
+def M3T (c:AX2):Bool:=
+ c.d2==10 && c.dg==8 && c.d1==10 && c.APQ && c.AGg==12 && c.mode==1 && c.AP8==12582898 && c.ANo==1048575 && c.AIs==25 && c.AGM==2
+def M3U (c:AX2):Bool:=
+ c.d2==10 && c.dg==8 && c.d1==11 && c.APQ && c.AGg==12 && c.mode==1 && c.AP8==12582898 && c.ANo==1048575 && c.AIs==25 && c.AGM==2
+def M3V (c:AX2):Bool:=
+ c.d2==10 && c.dg==10 && c.d1==11 && c.APQ && c.AGg==12 && c.mode==1 && c.AP8==12582898 && c.ANo==1048575 && c.AIs==25 && c.AGM==2
+def M3W (c:AX2):Bool:=
+ c.d2==8 && c.dg==6 && c.d1==8 && c.APQ && c.AGg==10 && c.mode==1 && c.AP8==10485748 && c.ANo==1048575 && c.AIs==21 && c.AGM==2
+def M3X (c:AX2):Bool:=
+ c.d2==8 && c.dg==6 && c.d1==9 && c.APQ && c.AGg==10 && c.mode==1 && c.AP8==10485748 && c.ANo==1048575 && c.AIs==10510 && c.AGM==1000
+def M3Y (c:AX2):Bool:=
+ c.d2==4 && c.dg==4 && c.d1==5 && c.APQ && c.AGg==6 && c.mode==0 && c.AP8==6291448 && c.ANo==1048575 && c.AIs==151 && c.AGM==16
+def M3Z (c:AX2):Bool:=
+ c.d2==10 && c.dg==4 && c.d1==10 && c.APQ && c.AGg==12 && c.mode==0 && c.AP8==12582898 && c.ANo==1048575 && c.AIs==25 && c.AGM==2
+def M3a (c:AX2):Bool:=
+ c.d2==10 && c.dg==4 && c.d1==11 && c.APQ && c.AGg==12 && c.mode==0 && c.AP8==12582898 && c.ANo==1048575 && c.AIs==25 && c.AGM==2
+def M3b (c:AX2):Bool:=
+ c.d2==10 && c.dg==4 && c.d1==9 && c.APQ && c.AGg==12 && c.mode==0 && c.AP8==12582898 && c.ANo==1048575 && c.AIs==25 && c.AGM==2
+def M3d (c:AX2):Bool:=
+ c.d2==4 && c.dg==4 && c.d1==6 && c.APQ && c.AGg==7 && c.mode==0 && c.AP8==7340023 && c.ANo==1048575 && c.AIs==71 && c.AGM==10
+def M3e (c:AX2):Bool:=
+ c.d2==8 && c.dg==6 && c.d1==10 && c.APQ && c.AGg==11 && c.mode==0 && c.AP8==11534323 && c.ANo==1048575 && c.AIs==577 && c.AGM==50
+def M3f (c:AX2):Bool:=
+ c.d2==10 && c.dg==8 && c.d1==12 && c.APQ && c.AGg==13 && c.mode==0 && c.AP8==13631473 && c.ANo==1048575 && c.AIs==13200 && c.AGM==1000
+def M24 (c:AX2):Bool:=
+ c.d2==10 && c.dg==10 && c.d1==11 && c.APQ && c.AGg==12 && c.mode==1 && c.AP8==25 && c.ANo==2 && c.AIs==1261 && c.AGM==100
+def M25 (c:AX2):Bool:=
+ c.d2==10 && c.dg==6 && c.d1==9 && c.APQ && c.AGg==12 && c.mode==0 && c.AP8==12582898 && c.ANo==1048575 && c.AIs==601 && c.AGM==50
+def M26 (c:AX2):Bool:=
+ c.d2==6 && c.dg==2 && c.d1==7 && c.APQ && c.AGg==8 && c.mode==0 && c.AP8==8388598 && c.ANo==1048575 && c.AIs==202 && c.AGM==25
+def M27 (c:AX2):Bool:=
+ c.d2==8 && c.dg==6 && c.d1==9 && c.APQ && c.AGg==10 && c.mode==1 && c.AP8==10510 && c.ANo==1000 && c.AIs==263 && c.AGM==25
+def M28 (c:AX2):Bool:=
+ c.d2==10 && c.dg==8 && c.d1==12 && c.APQ && c.AGg==13 && c.mode==0 && c.AP8==13200 && c.ANo==1000 && c.AIs==1321 && c.AGM==100
+def M29 (c:AX2):Bool:=
+ c.d2==6 && c.dg==2 && c.d1==6 && c.APQ && c.AGg==8 && c.mode==0 && c.AP8==8388598 && c.ANo==1048575 && c.AIs==403 && c.AGM==50
+def M3A (c:AX2):Bool:=
+ c.d2==6 && c.dg==2 && c.d1==7 && c.APQ && c.AGg==8 && c.mode==0 && c.AP8==202 && c.ANo==25 && c.AIs==809 && c.AGM==100
+def M3C (c:AX2):Bool:=
+ c.d2==12 && c.dg==12 && c.d1==13 && c.APQ && c.AGg==14 && c.mode==0 && c.AP8==14680048 && c.ANo==1048575 && c.AIs==701 && c.AGM==50
+def M3D (c:AX2):Bool:=
+ c.d2==8 && c.dg==6 && c.d1==9 && c.APQ && c.AGg==10 && c.mode==1 && c.AP8==263 && c.ANo==25 && c.AIs==527 && c.AGM==50
+def M3l (c:AX2):Bool:=
+ c.d2==6 && c.dg==2 && c.d1==7 && c.APQ && c.AGg==8 && c.mode==0 && c.AP8==809 && c.ANo==100 && c.AIs==81 && c.AGM==10
+def M3m (c:AX2):Bool:=
+ c.d2==10 && c.dg==6 && c.d1==9 && c.APQ && c.AGg==12 && c.mode==0 && c.AP8==601 && c.ANo==50 && c.AIs==1203 && c.AGM==100
+def M3n (c:AX2):Bool:=
+ c.d2==10 && c.dg==8 && c.d1==12 && c.APQ && c.AGg==13 && c.mode==0 && c.AP8==1321 && c.ANo==100 && c.AIs==661 && c.AGM==50
+def M3o (c:AX2):Bool:=
+ c.d2==10 && c.dg==10 && c.d1==11 && c.APQ && c.AGg==12 && c.mode==1 && c.AP8==1261 && c.ANo==100 && c.AIs==631 && c.AGM==50
+def M3p (c:AX2):Bool:=
+ c.d2==6 && c.dg==2 && c.d1==6 && c.APQ && c.AGg==8 && c.mode==0 && c.AP8==403 && c.ANo==50 && c.AIs==812 && c.AGM==100
+def M3q (c:AX2):Bool:=
+ c.d2==6 && c.dg==2 && c.d1==7 && c.APQ && c.AGg==8 && c.mode==0 && c.AP8==81 && c.ANo==10 && c.AIs==1979 && c.AGM==100
+def M3r (c:AX2):Bool:=
+ c.d2==8 && c.dg==4 && c.d1==7 && c.APQ && c.AGg==10 && c.mode==0 && c.AP8==10485748 && c.ANo==1048575 && c.AIs==1979 && c.AGM==100
+def M3s (c:AX2):Bool:=
+ c.d2==8 && c.dg==6 && c.d1==9 && c.APQ && c.AGg==10 && c.mode==1 && c.AP8==527 && c.ANo==50 && c.AIs==74448821 && c.AGM==4194300
+def M3u (c:AX2):Bool:=
+ c.d2==10 && c.dg==6 && c.d1==12 && c.APQ && c.AGg==13 && c.mode==0 && c.AP8==13631473 && c.ANo==1048575 && c.AIs==80740271 && c.AGM==4194300
+def M3v (c:AX2):Bool:=
+ c.d2==10 && c.dg==8 && c.d1==12 && c.APQ && c.AGg==13 && c.mode==0 && c.AP8==661 && c.ANo==50 && c.AIs==45088721 && c.AGM==2796200
+def M3w (c:AX2):Bool:=
+ c.d2==12 && c.dg==12 && c.d1==13 && c.APQ && c.AGg==14 && c.mode==0 && c.AP8==701 && c.ANo==50 && c.AIs==141 && c.AGM==10
+def M3x (c:AX2):Bool:=
+ c.d2==12 && c.dg==12 && c.d1==13 && c.APQ && c.AGg==14 && c.mode==0 && c.AP8==141 && c.ANo==10 && c.AIs==47185871 && c.AGM==2796200
+def M3y (c:AX2):Bool:=
+ c.d2==8 && c.dg==6 && c.d1==10 && c.APQ && c.AGg==11 && c.mode==0 && c.AP8==577 && c.ANo==50 && c.AIs==26633801 && c.AGM==2236960
+def M3z (c:AX2):Bool:=
+ c.d2==10 && c.dg==10 && c.d1==11 && c.APQ && c.AGg==12 && c.mode==1 && c.AP8==631 && c.ANo==50 && c.AIs==229637897 && c.AGM==16777200
+def M30 (c:AX2):Bool:=
+ c.d2==12 && c.dg==10 && c.d1==13 && c.APQ && c.AGg==14 && c.mode==0 && c.AP8==14680048 && c.ANo==1048575 && c.AIs==82837421 && c.AGM==4194300
+def M31 (c:AX2):Bool:=
+ c.d2==4 && c.dg==4 && c.d1==6 && c.APQ && c.AGg==7 && c.mode==0 && c.AP8==71 && c.ANo==10 && c.AIs==1979 && c.AGM==100
+def M32 (c:AX2):Bool:=
+ c.d2==8 && c.dg==4 && c.d1==8 && c.APQ && c.AGg==10 && c.mode==0 && c.AP8==21 && c.ANo==2 && c.AIs==1979 && c.AGM==100
+def M33 (c:AX2):Bool:=
+ c.d2==10 && c.dg==6 && c.d1==9 && c.APQ && c.AGg==12 && c.mode==0 && c.AP8==1203 && c.ANo==100 && c.AIs==1979 && c.AGM==100
+def M35 (c:AX2):Bool:=
+ c.d2==10 && c.dg==10 && c.d1==12 && c.APQ && c.AGg==13 && c.mode==1 && c.AP8==13631473 && c.ANo==1048575 && c.AIs==45088721 && c.AGM==2796200
+def M36 (c:AX2):Bool:=
+ c.d2==12 && c.dg==10 && c.d1==12 && c.APQ && c.AGg==14 && c.mode==1 && c.AP8==14680048 && c.ANo==1048575 && c.AIs==29569811 && c.AGM==2097150
+def M37 (c:AX2):Bool:=
+ c.d2==8 && c.dg==8 && c.d1==10 && c.APQ && c.AGg==11 && c.mode==1 && c.AP8==11534323 && c.ANo==1048575 && c.AIs==23278361 && c.AGM==2097150
+def M86 (c:AX2):Bool:=
+ c.AP8==513 && c.ANo==100 && c.AIs==526 && c.AGM==100
+def HSp (c:AX2):Bool:=
+ M86 c || (
+ M3Q c || (M3R c || (M3c c || (M3B c || (M3t c || (M34 c || (M38 c || (M39 c || (M4A c || (M4B c || (M3S c || (M3T c || (M3U c || (M3V c || (M3W c || (M3X c || (M3Y c || (M3Z c || (M3a c || (M3b c || (M3d c || (M3e c || (M3f c || (M24 c || (M25 c || (M26 c || (M27 c || (M28 c || (M29 c || (M3A c || (M3C c || (M3D c || (M3l c || (M3m c || (M3n c || (M3o c || (M3p c || (M3q c || (M3r c || (M3s c || (M3u c || (M3v c || (M3w c || (M3x c || (M3y c || (M3z c || (M30 c || (M31 c || (M32 c || (M33 c || (M35 c || (M36 c || (M37 c)))))))))))))))))))))))))))))))))))))))))))))))))))))
+def LLJ (c:BQm):Bool:=
+ c.AP8==513 && c.ANo==100 && c.AIs==526 && c.AGM==100
 end ProximityPrize.SubmissionBinaryLower.uje

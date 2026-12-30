@@ -5,20 +5,20 @@ set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ucl
 open ube BetaKernel.Table
-theorem MoveBare69.withCorrection {x:ℕ->ℚ} {z ee db dt du ix sl back:ℚ}
- (m:MoveBare69 x z ee db dt du ix sl back) (cor:url x) {raw:ℚ} (hr:0<=raw) :
- Move48 x z ee db dt du ix sl raw :=
- ⟨⟨m.core.row,m.core.hz,m.core.short39,m.core.tight42,cor,m.core.op1,m.core.op2,m.core.op3⟩,
-  m.tail,m.roof,m.dn,m.tn,m.un,m.sn,m.si,m.ht,m.ha,m.hb,m.hm,hr⟩
+theorem BfK.withCorrection {x:ℕ->ℚ} {z ee db dt du ix sl back:ℚ}
+ (m:BfK x z ee db dt du ix sl back) (cor:url x) {raw:ℚ} (hr:0<=raw):
+ A1i x z ee db dt du ix sl raw:=
+ ⟨⟨m.core.row,m.core.hz,m.core.Ac6,m.core.Rl,cor,m.core.op1,m.core.op2,m.core.op3⟩,
+  m.tail,m.AAS,m.dn,m.tn,m.un,m.sn,m.si,m.ht,m.ha,m.hb,m.hm,hr⟩
 end ProximityPrize.SubmissionBinaryLower.ucl
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl ube BetaKernel.Table
-class MoveProof69 : Prop where
- fit {x:ℕ->ℚ} {z:ℚ} (base:BareCore69 x z) (gate:StableGuard63 x z)
-   {cash:ℚ} (pay:uAYz x z 0 0 0 cash) : FitsBare69 x z
- price {x:ℕ->ℚ} {z ee db dt du ix sl back:ℚ}
-   (gate:StableGuard63 x z) (fit:FitsBare69 x z)
-   (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du<=db)
-   {cash:ℚ} (pay:uAYz x z db (2*dt+du) dt cash) (paid:cash<=back) :
+class CiH:Prop where
+ SP {x:ℕ->ℚ} {z:ℚ} (base:Baz x z) (gate:AMn x z)
+   {O7:ℚ} (KX:JiV x z 0 0 0 O7):Ayu x z
+ X7 {x:ℕ->ℚ} {z ee db dt du ix sl back:ℚ}
+   (gate:AMn x z) (SP:Ayu x z)
+   (mv:BfK x z ee db dt du ix sl back) (bound:du<=db)
+   {O7:ℚ} (KX:JiV x z db (2*dt+du) dt O7) (RA:O7<=back):
    Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back
 end ProximityPrize.SubmissionBinaryLower.T60

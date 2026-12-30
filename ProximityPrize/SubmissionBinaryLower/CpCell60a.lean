@@ -1,243 +1,247 @@
 import ProximityPrize.SubmissionBinaryLower.CpTree60b
 import ProximityPrize.SubmissionBinaryLower.CpPrior60
+local notation "OB" a:arg => (by clear * - a;omega)
+local notation "OA" => (by clear * - ;omega)
+local notation "OC" a:arg b:arg => (by clear * - a b;omega)
+local notation "OD" a:arg b:arg c:arg => (by clear * - a b c;omega)
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 set_option maxRecDepth 9200
 set_option maxHeartbeats 7350000
 open ucs
-variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
-theorem row_a (r:Cell .pa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .pa k l s a d o i b yy P R H T v):
- 0<=grade .pa k l s a d o (a%2) i b yy P R H T v w:=by
+variable {o g a h y m k Q l R T θ KI f d s KZ zd i e b H yy P v w:ℤ}
+theorem PeJ (r:Cell .pa o g a h y m k Q l R T θ KI f d s KZ zd i e b H yy P v w) (pr:AHb .pa k l s a d o i b yy P R H T v):
+ 0<=ABY .pa k l s a d o (a%2) i b yy P R H T v w:=by
  have r0:=r.data.site
  have r3:=r.bs
  have r5:=r.data.leading
  have r6:=r.data.middle
  have r7:=r.data.factor
- have r8:=r.data.wronskian
- have r9:=r.data.plane
- have r10:=r.data.plane_upper
- have r11:=r.data.determinant
- have r12:=r.data.companion
- have r13:=r.data.source
- have r15:=r.data.second_source
- have r17:=r.data.denominator
- have r18:=r.data.second_factor
- have r19:=r.data.second_wronskian
- have r20:=r.data.polar
- have r21:=r.data.polar_lower
- have r22:=r.data.leading_odd
- have r23:=r.data.quartic
- have r24:=r.data.fourth
- have r25:=r.data.second_companion
- have r26:=r.data.parity37
- have r27:=r.g0
- have r28:=r.g1
- have r29:=r.node
- have r30:=r.par
- have r31:=r.s0
- have r32:=r.ke
- have r33:=r.boost
- have r34:=r.h0
- have r35:=r.hc
- have r38:=r.tp
- have r39:=r.ro
- have r40:=r.one
- have r41:=r.sharp
- have r42:=r.sharper
+ have r8:=r.data.tX
+ have r9:=r.data.Sk
+ have NG:=r.data.AD6
+ have NZ:=r.data.oA
+ have OI:=r.data.ADp
+ have OZ:=r.data.source
+ have Nu:=r.data.ABq
+ have OP:=r.data.Px
+ have LQ:=r.data.Zd
+ have Oc:=r.data.ADu
+ have Ot:=r.data.polar
+ have O6:=r.data.AEc
+ have PM:=r.data.AJY
+ have Oo:=r.data.Uu
+ have Pr:=r.data.mX
+ have PN:=r.data.AFy
+ have VR:=r.data.ALS
+ have UW:=r.g0
+ have Qo:=r.g1
+ have PT:=r.node
+ have My:=r.par
+ have TS:=r.s0
+ have NA:=r.ke
+ have Vo:=r.Ov
+ have Vg:=r.h0
+ have WK:=r.hc
+ have Sj:=r.tp
+ have XZ:=r.ro
+ have Tw:=r.one
+ have Rk:=r.WW
+ have RC:=r.AIl
  have tr:=r.tr
  have red:=r.red
  have yr0:=r.yr
  have hh:=r.hh
- have la:=r.large
- obtain ⟨r43,r44,r45,r46,r47,dy⟩:=r.ze rfl
- obtain ⟨J,W,je,we,op⟩:=loc_old r.raw rfl
- simp only[Tag.route,Route.point] at op
+ have la:=r.ZU
+ obtain ⟨Sl,PZ,Oe,Rb,TM,dy⟩:=r.ze rfl
+ obtain ⟨J,W,je,we,op⟩:=Amr r.raw rfl
+ simp only[Tag.kM,AML.jJ] at op
  obtain ⟨previous,Ext,old₁,old₂⟩:=pr.2 rfl
  obtain ⟨pb,pc⟩:=old₁ true
  obtain ⟨pa,pd⟩:=old₁ false
- simp only[Tag.route,score,ufZ,ite_true,ite_false,Bool.false_eq_true] at pa pb pc pd
- have pe:=old₂ (by simp[Tag.route])
- simp only[Tag.route,uey] at pe
- obtain ⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.atPlace
+ simp only[Tag.kM,score,ufZ,ite_true,ite_false,Bool.false_eq_true] at pa pb pc pd
+ have pe:=old₂ (by simp[Tag.kM])
+ simp only[Tag.kM,uey] at pe
+ obtain ⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.AHq
  have he:=spec.new
  simp only[Tag.extra] at he
  obtain ⟨na,nb,nc⟩:=he
  subst zd
- clear * - eu ex ey ez hh je la na nb nc op pa pb pc pd pe previous r0 r10 r11 r12 r13 r15 r17 r18 r19 r20 r21 r23 r24 r25 r26 r27 r29 r3 r30 r31 r32 r33 r34 r35 r38 r39 r40 r42 r43 r44 r45 r47 r5 r6 r7 r8 r9 red tr tu tv tw tx ty tz we yr0
- refine tree_a (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((R+T)%2)) (rB:=((uu)%2)) (rC:=((xr)%2)) (rD:=((zz)%2)) (rE:=((yr)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- .clear * - r0;omega
- .clear * - r3;omega
- .clear * - r3;omega
- .clear * - r0;omega
- .clear * - r0;omega
- .clear * - r34;omega
- .clear * - r35;omega
- .clear * - hh;omega
- .clear * - r5;omega
- .clear * - r5;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r9;omega
- .clear * - r10 r8;omega
- .clear * - r11;omega
- .clear * - r11 r9;omega
- .clear * - r15 r18;omega
- .clear * - r15 r18;omega
- .clear * - r18 r44 r6 r7;omega
- .clear * - r27;omega
- .clear * - r31;omega
- .clear * - r17;omega
- .clear * - yr0;omega
- .clear * - red;omega
- .clear * - r45;omega
- .clear * - r47;omega
- .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- .clear * - r38;omega
- .clear * - r39;omega
- .clear * - r24;omega
- .clear * - r18 r23 r44 r7;omega
- .clear * - r18 r23 r44 r6 r7 r9;omega
- .clear * - r12 r8;omega
- .clear * - r10 r12 r8 r9;omega
- .clear * - r10 r21 r8 r9;omega
- .clear * - r20 r8;omega
- .clear * - r0 r18 r27 r29 r43 r44 r7;omega
- .clear * - r0 r3 r33 r5;omega
- .clear * - r0 r3 r33;omega
- .clear * - r0 r11 r3 r40 r9;omega
- .clear * - r0 r26 r5;omega
- .clear * - r18 r25 r43;omega
- .clear * - r18 r19 r42 r43;omega
- .clear * - r8 tr;omega
- .clear * - ex;omega
- .clear * - ex;omega
- .clear * - ey;omega
- .clear * - ey;omega
- .clear * - eu;omega
- .clear * - eu;omega
- .clear * - ez;omega
- .clear * - ez;omega
- .clear * - tx;omega
- .clear * - ty;omega
- .clear * - tz;omega
- .clear * - tu;omega
- .clear * - tv;omega
- .clear * - tw;omega
- .clear * - la;omega
- .clear * - la;omega
+ clear * - eu ex ey ez hh je la na nb nc op pa pb pc pd pe previous r0 NG NZ OI OZ Nu OP LQ Oc Ot O6 Oo Pr PN VR UW PT r3 My TS NA Vo Vg WK Sj XZ Tw RC Sl PZ Oe TM r5 r6 r7 r8 r9 red tr tu tv tw tx ty tz we yr0
+ refine O4t (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (w:=w) (g:=g) (e:=e) (m:=m) (KZ:=KZ) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((R+T)%2)) (rB:=((uu)%2)) (rC:=((xr)%2)) (rD:=((zz)%2)) (rE:=((yr)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+ .exact OB r0
+ .exact OB r3
+ .exact OB r3
+ .exact OB r0
+ .exact OB r0
+ .exact OB Vg
+ .exact OB WK
+ .exact OB hh
+ .exact OB r5
+ .exact OB r5
+ .exact OA
+ .exact OA
+ .exact OB r9
+ .exact OC NG r8
+ .exact OB NZ
+ .exact OC NZ r9
+ .exact OC Nu LQ
+ .exact OC Nu LQ
+ .clear * - LQ PZ r6 r7;omega
+ .exact OB UW
+ .exact OB TS
+ .exact OB OP
+ .exact OB yr0
+ .exact OB red
+ .exact OB Oe
+ .exact OB TM
+ .clear * - r0 OZ Nu LQ PZ r5 r6 r7;omega
+ .clear * - r0 OZ Nu LQ PZ r5 r6 r7;omega
+ .clear * - r0 OZ Nu LQ PZ r5 r6 r7;omega
+ .exact OB Sj
+ .exact OB XZ
+ .exact OB Pr
+ .clear * - LQ Oo PZ r7;omega
+ .clear * - LQ Oo PZ r6 r7 r9;omega
+ .exact OC OI r8
+ .clear * - NG OI r8 r9;omega
+ .clear * - NG O6 r8 r9;omega
+ .exact OC Ot r8
+ .clear * - r0 LQ UW PT Sl PZ r7;omega
+ .clear * - r0 r3 Vo r5;omega
+ .exact OD r0 r3 Vo
+ .clear * - r0 NZ r3 Tw r9;omega
+ .exact OD r0 VR r5
+ .exact OD LQ PN Sl
+ .clear * - LQ Oc RC Sl;omega
+ .exact OC r8 tr
+ .exact OB ex
+ .exact OB ex
+ .exact OB ey
+ .exact OB ey
+ .exact OB eu
+ .exact OB eu
+ .exact OB ez
+ .exact OB ez
+ .exact OB tx
+ .exact OB ty
+ .exact OB tz
+ .exact OB tu
+ .exact OB tv
+ .exact OB tw
+ .exact OB la
+ .exact OB la
  .clear * - ex ey je op we;omega
- .clear * - na;omega
- .clear * - nb;omega
- .clear * - previous;omega
- .clear * - pa;omega
- .clear * - pb;omega
- .clear * - pc;omega
- .clear * - pd;omega
- .clear * - pe;omega
- .clear * - ;omega
- .clear * - ;omega
+ .exact OB na
+ .exact OB nb
+ .exact OB previous
+ .exact OB pa
+ .exact OB pb
+ .exact OB pc
+ .exact OB pd
+ .exact OB pe
+ .exact OA
+ .exact OA
  .clear * - ex ey je op we;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - na;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - nb;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - nc;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r18 r30 r32;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - r32;omega
- .clear * - ex;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - r32;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - eu;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - r18 r30 r32;omega
- .clear * - r18 r30 r32;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - eu r18 r30;omega
- .clear * - r32;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - eu r18 r30;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - r0 r26 r5;omega
- .clear * - ;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - r18 r30;omega
- .clear * - eu r18 r30;omega
- .clear * - eu r18 r30;omega
- .clear * - eu;omega
+ .exact OA
+ .exact OA
+ .exact OB na
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OB nb
+ .exact OA
+ .exact OA
+ .exact OB nc
+ .exact OB NA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OC LQ My
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OB ex
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OD LQ My NA
+ .exact OB NA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OB NA
+ .exact OA
+ .exact OA
+ .exact OB ex
+ .exact OB ex
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OB ex
+ .exact OB NA
+ .exact OB ex
+ .exact OC LQ My
+ .exact OA
+ .exact OB NA
+ .exact OB NA
+ .exact OB NA
+ .exact OA
+ .exact OB NA
+ .exact OB eu
+ .exact OA
+ .exact OA
+ .exact OB NA
+ .exact OB NA
+ .exact OA
+ .exact OD LQ My NA
+ .exact OD LQ My NA
+ .exact OA
+ .exact OB NA
+ .exact OB NA
+ .exact OA
+ .exact OD eu LQ My
+ .exact OB NA
+ .exact OB ex
+ .exact OA
+ .exact OA
+ .exact OB ex
+ .exact OD eu LQ My
+ .exact OA
+ .exact OB NA
+ .exact OA
+ .exact OD r0 VR r5
+ .exact OA
+ .exact OC LQ My
+ .exact OA
+ .exact OB NA
+ .exact OB NA
+ .exact OA
+ .exact OC LQ My
+ .exact OD eu LQ My
+ .exact OD eu LQ My
+ .exact OB eu

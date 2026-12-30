@@ -1,5 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.CrossArithmeticNq67
 import ProximityPrize.SubmissionBinaryLower.CpBoost62
+local notation "OB" a:arg => (by clear * - a;omega)
+local notation "OA" => (by clear * - ;omega)
+local notation "OC" a:arg b:arg => (by clear * - a b;omega)
 set_option Elab.async false
 set_option linter.all false
 open ProximityPrize.SubmissionBinaryLower.IntSum67
@@ -8,141 +11,141 @@ set_option linter.unusedVariables false
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 open ucs
 set_option maxRecDepth 19000
-variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
+variable {o g a h y m k Q l R T θ KI f d s KZ zd i e b H yy P v w MO:ℤ}
 set_option maxHeartbeats 7000000 in
-theorem uBCl (r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .nq k l s a d o i b yy P R H T v)
- (exc:ℤ) (exc0:0<=exc) (exc1:e=1→i=0->H=0->0<a->1<=exc)
- (common67:d+2*min g g₁<=P)
- (pole66:e=1→i=0→a=1->h=0→m<=1):
+theorem M2q (r:Cell .nq o g a h y m k Q l R T θ KI f d s KZ zd i e b H yy P v w) (pr:AHb .nq k l s a d o i b yy P R H T v)
+ (ZJ:ℤ) (AD2:0<=ZJ) (AFG:e=1→i=0->H=0->0<a->1<=ZJ)
+ (AZS:d+2*min g KI<=P)
+ (Bjx:e=1→i=0→a=1->h=0→m<=1):
  0<=5*k-3*l-6*s+4*a+3*o-4*(a%2)+20*i-1*b+6*P-4*R+2*H+4*w:=by
- have old62:=row_q r pr
- simp only[grade] at old62
- have score62:=row62q r pr
+ have OD:=CdV r pr
+ simp only[ABY] at OD
+ have Od:=CqM r pr
  have r0:=r.data.site
  have r3:=r.bs
  have r5:=r.data.leading
  have r6:=r.data.middle
  have r7:=r.data.factor
- have r8:=r.data.wronskian
- have r9:=r.data.plane
- have r10:=r.data.plane_upper
- have r11:=r.data.determinant
- have r12:=r.data.companion
- have r13:=r.data.source
- have r15:=r.data.second_source
- have r17:=r.data.denominator
- have r18:=r.data.second_factor
- have r19:=r.data.second_wronskian
- have r20:=r.data.polar
- have r21:=r.data.polar_lower
- have r22:=r.data.leading_odd
- have r23:=r.data.quartic
- have r24:=r.data.fourth
- have r25:=r.data.second_companion
- have r26:=r.data.parity37
- have r27:=r.g0
- have r28:=r.g1
- have r29:=r.node
- have r30:=r.par
- have r31:=r.s0
- have r32:=r.ke
- have r33:=r.boost
- have r34:=r.h0
- have r35:=r.hc
- have r38:=r.tp
- have r39:=r.ro
- have r40:=r.one
- have r41:=r.sharp
- have r42:=r.sharper
+ have r8:=r.data.tX
+ have r9:=r.data.Sk
+ have NG:=r.data.AD6
+ have NZ:=r.data.oA
+ have OI:=r.data.ADp
+ have OZ:=r.data.source
+ have Nu:=r.data.ABq
+ have OP:=r.data.Px
+ have LQ:=r.data.Zd
+ have Oc:=r.data.ADu
+ have Ot:=r.data.polar
+ have O6:=r.data.AEc
+ have PM:=r.data.AJY
+ have Oo:=r.data.Uu
+ have Pr:=r.data.mX
+ have PN:=r.data.AFy
+ have VR:=r.data.ALS
+ have UW:=r.g0
+ have Qo:=r.g1
+ have PT:=r.node
+ have My:=r.par
+ have TS:=r.s0
+ have NA:=r.ke
+ have Vo:=r.Ov
+ have Vg:=r.h0
+ have WK:=r.hc
+ have Sj:=r.tp
+ have XZ:=r.ro
+ have Tw:=r.one
+ have Rk:=r.WW
+ have RC:=r.AIl
  have tr:=r.tr
  have red:=r.red
  have yr0:=r.yr
  have hh:=r.hh
- have la:=r.large
- obtain ⟨r43,r44,r45,r46⟩:=r.nz rfl
+ have la:=r.ZU
+ obtain ⟨Sl,PZ,Oe,Rb⟩:=r.nz rfl
  have nonzero:=pr.1 rfl
- obtain ⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.atPlace
+ obtain ⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.AHq
  have he:=spec.new
  simp only[Tag.extra] at he
  obtain ⟨na,nb,⟨nc,nd,ne,nf,ng⟩⟩:=he
- refine uDkh (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (y:=y) (g₁:=g₁) (zd:=zd) (P:=P) (rA:=((xr+uu)%2)) (rB:=((xr)%2)) (rC:=((-yy+g)%2)) (rD:=((yr)%2)) (rE:=((-yy+g+xr+yr)%2)) (exc:=exc) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- .clear * - r0;omega
- .clear * - r3;omega
- .clear * - r0;omega
- .clear * - r0;omega
- .clear * - r34;omega
- .clear * - r35;omega
- .clear * - hh;omega
- .clear * - r5;omega
- .clear * - r5;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r9;omega
- .clear * - r10 r8;omega
- .clear * - r11;omega
- .clear * - r15 r18;omega
- .clear * - r15 r18;omega
- .clear * - r13;omega
- .clear * - r28;omega
- .clear * - r6 r7;omega
- .clear * - r27;omega
- .clear * - r31;omega
- .clear * - r17;omega
- .clear * - yr0;omega
- .clear * - r43;omega
- .clear * - r44;omega
- .clear * - r38;omega
- .clear * - r39;omega
- .clear * - r24;omega
- .clear * - r23 r6 r7 r9;omega
- .clear * - r10 r12 r8 r9;omega
- .clear * - r10 r21 r8 r9;omega
- .clear * - r18 r25;omega
- .clear * - r18 r19 r41 r8;omega
- .clear * - r18 r19 r42;omega
- .clear * - ex;omega
- .clear * - ex;omega
- .clear * - ey;omega
- .clear * - ey;omega
- .clear * - eu;omega
- .clear * - eu;omega
- .clear * - ez;omega
- .clear * - tx;omega
- .clear * - tw;omega
- .clear * - nb;omega
- .clear * - nonzero;omega
- .clear * - ;omega
- .clear * - nb;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - nd;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
+ refine S3P (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (w:=w) (g:=g) (e:=e) (m:=m) (KZ:=KZ) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (y:=y) (KI:=KI) (zd:=zd) (P:=P) (rA:=((xr+uu)%2)) (rB:=((xr)%2)) (rC:=((-yy+g)%2)) (rD:=((yr)%2)) (rE:=((-yy+g+xr+yr)%2)) (ZJ:=ZJ) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+ .exact OB r0
+ .exact OB r3
+ .exact OB r0
+ .exact OB r0
+ .exact OB Vg
+ .exact OB WK
+ .exact OB hh
+ .exact OB r5
+ .exact OB r5
+ .exact OA
+ .exact OA
+ .exact OB r9
+ .exact OC NG r8
+ .exact OB NZ
+ .exact OC Nu LQ
+ .exact OC Nu LQ
+ .exact OB OZ
+ .exact OB Qo
+ .exact OC r6 r7
+ .exact OB UW
+ .exact OB TS
+ .exact OB OP
+ .exact OB yr0
+ .exact OB Sl
+ .exact OB PZ
+ .exact OB Sj
+ .exact OB XZ
+ .exact OB Pr
+ .clear * - Oo r6 r7 r9;omega
+ .clear * - NG OI r8 r9;omega
+ .clear * - NG O6 r8 r9;omega
+ .exact OC LQ PN
+ .clear * - LQ Oc Rk r8;omega
+ .clear * - LQ Oc RC;omega
+ .exact OB ex
+ .exact OB ex
+ .exact OB ey
+ .exact OB ey
+ .exact OB eu
+ .exact OB eu
+ .exact OB ez
+ .exact OB tx
+ .exact OB tw
+ .exact OB nb
+ .exact OB nonzero
+ .exact OA
+ .exact OB nb
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OB nd
+ .exact OC LQ My
+ .exact OA
+ .exact OA
+ .exact OA
  .clear * - eu ex na;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ex r45;omega
- .clear * - r45;omega
- .clear * - r32;omega
- .clear * - ex;omega
- .clear * - old62;omega
- .clear * - score62;omega
- .clear * - r26 r32 r0 r11;omega
- .clear * - r0;omega
- .clear * - r3 r0;omega
- .clear * - r3 r0;omega
- .clear * - r29 r18 r0;omega
- .clear * - r29 r18 r0;omega
- .clear * - r32 r30 r18 r45 na nb nc nd ne nf ng;omega
- .clear * - r0 r7 r6 r5 r13;omega
- .clear * - r33 r0 r3 r5 r11;omega
- .clear * - common67;omega
- .clear * - pole66 r0 r7;omega
- .clear * - r20 r8;omega
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OA
+ .exact OC ex Oe
+ .exact OB Oe
+ .exact OB NA
+ .exact OB ex
+ .exact OB OD
+ .exact OB Od
+ .clear * - VR NA r0 NZ;omega
+ .exact OB r0
+ .exact OC r3 r0
+ .exact OC r3 r0
+ .clear * - PT LQ r0;omega
+ .clear * - PT LQ r0;omega
+ .clear * - NA My LQ Oe na nb nc nd ne nf ng;omega
+ .clear * - r0 r7 r6 r5 OZ;omega
+ .clear * - Vo r0 r3 r5 NZ;omega
+ .exact OB AZS
+ .clear * - Bjx r0 r7;omega
+ .exact OC Ot r8
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60

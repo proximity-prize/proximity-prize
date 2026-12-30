@@ -5,45 +5,45 @@ namespace ProximityPrize.SubmissionBinaryLower.ucD.uc3
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 6000
 def ulC (a w:ℤ) (B:ℕ) (lo:ℤ):Prop:=
- ∀z:ℤ,lo<=z -> z<=16500 ->
-  ∃ (N:ℕ),2097152<=(N:ℤ)+z /\ ∃ (s d m e:ℤ) (x y p:ℝ),m<=765000/\s<=516/\2*d+z<=872794 /\
-   1000*w+1000*s+2726*z<=m*1000/\10000*s<=e+7*z /\
-   10*a-18*z<=10000*s /\
+ ∀z:ℤ,lo<=z ->z<=16500 ->
+  ∃ (N:ℕ),2097152<=(N:ℤ)+z/\ ∃ (s d m e:ℤ) (x y p:ℝ),m<=765000/\s<=516/\2*d+z<=872794/\
+   1000*w+760000+1000*s+2726*z<=m*1000/\10000*s<=e+7*z/\
+   10*a-10000-18*z<=10000*s/\
    umd.level (B-7651) d ((e:ℝ)/10000) m x y p N
-def uAot (l c B:ℕ):Prop:=
- ∃ (a:ℤ) (r:ℕ),l<=r /\ 8100000*(l:ℤ)+10000*a<=2420250*(c:ℤ) /\
- ulC (454393-a) (505798+2*r) B c /\
- ulC (455212-a) (504398+2*r) B c /\
- ulC (456220-a) (502744+2*r) B c /\
- ulC (457264-a) (500707+2*r) B c /\
+def MtD (l c B:ℕ):Prop:=
+ ∃ (a:ℤ) (r:ℕ),l<=r/\ 8100000*(l:ℤ)+10000*a<=2420250*(c:ℤ)/\
+ ulC (454393-a) (505798+2*r) B c/\
+ ulC (455212-a) (504398+2*r) B c/\
+ ulC (456220-a) (502744+2*r) B c/\
+ ulC (457264-a) (500707+2*r) B c/\
  ulC (458300-a) (498598+2*r) B c
 def uvC (l c B:ℕ):Prop:=
- (∃B'≤B,uBRB l c B') /\ (c<=16500 -> uAot l c B)
+ (∃B'≤B,RgF l c B')/\ (c<=16500 ->MtD l c B)
 theorem unZ {a w:ℤ} {B:ℕ}:ulC a w B 16501:=by
- intro z l h; omega
+ intro z l h;omega
 theorem una {a w c c':ℤ} {B:ℕ} (lo:c<=c') (t:ulC a w B c):ulC a w B c':=
  fun z l h=>t z (lo.trans l) h
-def uBPq (N:ℕ) (a w:ℤ) (B:ℕ) (lo hi s d m e x y p:ℤ):Bool :=
+def IFH (N:ℕ) (a w:ℤ) (B:ℕ) (lo hi s d m e x y p:ℤ):Bool:=
  let c4:=2*x*10000-e
  let c3:=(x^2+2*y+p)*10000-2*x*e
  let c2:=2*x*y*10000-e*(x^2+2*y)+p*c4
  let c1:=y^2*10000-2*x*y*e+p*c3
- decide (2097152<=(N:ℤ)+lo/\m<=765000/\s<=516/\2*d+hi<=872794 /\
-  1000*w+1000*s+2726*hi<=m*1000/\10000*s<=e+7*lo /\
-  10*a-18*lo<=10000*s /\
-  0<d/\0<=e/\0<=m/\0<=x/\0<=y/\((N:ℤ)+2)*p<=3*d^2 /\
-  0<=c4/\0<=c3/\0<=c2/\0<=c1 /\
+ decide (2097152<=(N:ℤ)+lo/\m<=765000/\s<=516/\2*d+hi<=872794/\
+  1000*w+760000+1000*s+2726*hi<=m*1000/\10000*s<=e+7*lo/\
+  10*a-10000-18*lo<=10000*s/\
+  0<d/\0<=e/\0<=m/\0<=x/\0<=y/\((N:ℤ)+2)*p<=3*d^2/\
+  0<=c4/\0<=c3/\0<=c2/\0<=c1/\
   (N:ℤ)*(m*(m^2+x*m+y)^2)*10000<((B-7651:ℕ):ℤ)*(c2*d^2-(N:ℤ)*e*y^2))
 set_option maxHeartbeats 3500000 in
 theorem udZ {a w:ℤ} {B:ℕ} {lo:ℤ} (N:ℕ) (hi s d m e x y p:ℤ)
-  (v:uBPq N a w B lo hi s d m e x y p=true) (t:ulC a w B (hi+1)):ulC a w B lo:=by
+  (v:IFH N a w B lo hi s d m e x y p=true) (t:ulC a w B (hi+1)):ulC a w B lo:=by
  intro z hz zu
  by_cases h:z<=hi
  case neg=>exact t z (by omega) zu
- simp only[uBPq,decide_eq_true_eq] at v
+ simp only[IFH,decide_eq_true_eq] at v
  obtain ⟨u0,u1,u2,u3,u4,u5,u6,dt,en,mn,xn,yn,pp,c4,c3,c2,c1,top⟩:=v
  refine ⟨N,by omega,s,d,m,e,x,y,p,u1,u2,by omega,by omega,by omega,by clear * - hz u6;omega,?_⟩
- unfold umd.level umd.cap umd.c1 umd.c2 umd.c3 umd.c4
+ unfold umd.level umd.Kw umd.c1 umd.c2 umd.c3 umd.c4
  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
  .exact_mod_cast dt
  .exact div_nonneg (by exact_mod_cast en) (by norm_num)
@@ -66,15 +66,15 @@ theorem udZ {a w:ℤ} {B:ℕ} {lo:ℤ} (N:ℕ) (hi s d m e x y p:ℤ)
  .have hc:=(Int.cast_lt (R:=ℝ)).mpr top
   push_cast at hc
   linarith only[hc]
-theorem unroll77 {a w:ℤ} {B:ℕ} {lo:ℤ} (hi s x y:ℤ)
+theorem Nj {a w:ℤ} {B:ℕ} {lo:ℤ} (hi s x y:ℤ)
   (t:ulC a w B (hi+1))
   (v:let N:ℕ:=2097152-lo.toNat
      let d:ℤ:=(872794-hi)/2
-     let m:=w+s+(2726*hi+999)/1000
+     let m:=w+760+s+(2726*hi+999)/1000
      let e:=10000*s-7*lo
      let p:=3*d^2/((N:ℤ)+2)
-     uBPq N a w B lo hi s d m e x y p=true:=by decide +kernel):
+     IFH N a w B lo hi s d m e x y p=true:=by decide+kernel):
   ulC a w B lo:=
- udZ (2097152-lo.toNat) hi s ((872794-hi)/2) (w+s+(2726*hi+999)/1000)
+ udZ (2097152-lo.toNat) hi s ((872794-hi)/2) (w+760+s+(2726*hi+999)/1000)
   (10000*s-7*lo) x y (3*((872794-hi)/2)^2/(((2097152-lo.toNat:ℕ):ℤ)+2)) v t
 end ProximityPrize.SubmissionBinaryLower.ucD.uc3

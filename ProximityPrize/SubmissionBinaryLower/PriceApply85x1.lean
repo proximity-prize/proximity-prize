@@ -34,414 +34,414 @@ import ProximityPrize.SubmissionBinaryLower.SpGlobalF73
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ucl
-open ube ube.ubf BetaKernel.Table uga.Frame
+open ube ube.MY BetaKernel.Table uga.Frame
 set_option maxRecDepth 16000
 set_option maxHeartbeats 90000000
-private theorem shift76 (d:Line53) (g:ℤ): d.total g 0 0 = d.total g 0 (2*0+0):=by norm_num
-theorem sta512 {x:ℕ->ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
- (b:Plain53 x z)
- (ri:ufj x) (le:lossE x)
- (w:uiR .a 512 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) 0 (x 23)):Fits60 x z:=by
- obtain ⟨joint,cr,xr,sr,band,fee,tight,_,prices,spprices⟩:=w
- let q:Site74:=⟨0,back,0,0,cr,0,0,0,0,0,0,joint,0,0,0,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
- have _s:=by simpa only [q,shift76] using prices
+private theorem AAl (d:Ka) (g:ℤ):d.total g 0 0=d.total g 0 (2*0+0):=by norm_num
+theorem O4U {x:ℕ->ℚ} {z back:ℚ} (RU:Geo74 x) (gate:AMn x z)
+ (b:BAw x z)
+ (ri:ufj x) (le:AfX x)
+ (w:uiR .a 512 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) 0 (x 23)):AZj x z:=by
+ obtain ⟨joint,cr,xr,sr,LN,MO,AD1,bprices,Mh,spprices⟩:=w
+ let q:KP:=⟨0,back,0,0,cr,0,0,0,0,0,0,joint,0,0,0,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+ have _s:=by simpa only [q,AAl] using Mh
  have ht:(0:ℚ)=0:=rfl
- have mn:=band.mn
+ have mn:=LN.mn
  norm_num at mn
- have cut:=band.cutAll73 (by decide)
- norm_num at cut
- have e2:=atom11 q gate.crossFour73
- have d1:=atom13 q gate.crossEven73
- have d6:=atom18 q gate.short63
- have e0:=atom19 q gate.short41b
- have e1:=atom20 q gate.wr72
- have c0:=udf q b.p15
- have c1:=udr q b.p10
- have b0:=ueo q b.p11
- have b1:=ueR q b.p17
+ have MG:=LN.AKC (by decide)
+ norm_num at MG
+ have e2:=ALT q gate.AEZ
+ have d1:=A5e q gate.ATI
+ have d6:=BCf q gate.AP7
+ have e0:=ATK q gate.AAk
+ have e1:=A4G q gate.AM3
+ have c0:=udf q b.NI
+ have c1:=udr q b.Nh
+ have b0:=ueo q b.Ns
+ have b1:=ueR q b.Oa
  have d4:=uiy q b.r0
  have d7:=uiz q b.r3
- have b2:=um3 q cut
+ have b2:=um3 q MG
  have c2:=un3 q mn
- have d2:=uej q band.cc
+ have d2:=uej q LN.cc
  have b3:=udW q (le_refl 0)
  have c7:=uf5 q (le_refl 0)
  have c6:=ui6 q ht
  have b4:=udy q (le_refl 0)
- have b5:=um6 q fee
+ have b5:=um6 q MO
  have b6:=udX q b.p9
- have d5:=udY q b.p16
+ have d5:=udY q b.Ox
  have c3:=ud3 q b.p8
- have d8:=uhS q b.p13
- have c4:=ueC q b.p14
+ have d8:=uhS q b.PE
+ have c4:=ueC q b.OY
  have b7:=udh q b.n0
  have c5:=ueh q b.n1
  have c8:=udt q b.n3
- have b9:=give56 q _s
- have c9:=uAwl q _s
- have d3:=uAwm q _s
- have d0:=uCLl q _s
- have b8:=uAT9 q _s
- have d9:=uCFa q band
+ have b9:=IlV q _s
+ have c9:=MzS q _s
+ have d3:=MzT q _s
+ have d0:=SJx q _s
+ have b8:=IBN q _s
+ have d9:=SFH q LN
  constructor
- .by_contra! bad
-  exact uB0i (z:=q) e0 c0 c1 b0 b1 b2 c2 (ugS q bad) b3 c7 b4 b5 b6 c3 c4 b7 c8 b9 b8
- .by_contra! bad
-  exact uB0j (z:=q) (BF9046 q band) d6 c7 (LF5159 q _s) d2 e1 c0 c1 b0 b1 b2 c2 (uf9 q bad) b3 c6 b4 b5 b6 c3 c4 b7 c5 b9 c9 d3 b8 d9
- .by_contra! bad
-  exact uB0k (z:=q) d1 (atom34 q bad) c0 c1 b0 b1 b2 d2 b3 c6 b4 b5 b6 c3 c4 b7 c8 b9 d0 b8
- .by_contra! bad
-  exact uB0l (z:=q) c5 (LF5159 q _s) d6 c0 c1 b0 b1 b2 c2 (ugA q bad) b3 c7 b4 b5 b6 c3 c4 b7 b9 c9 b8
- .by_contra! bad
-  exact uB0m (z:=q) d2 (uCFL q band) (atom12 q gate.cross3) c7 c5 (by have h:=prices ⟨0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by constructor <;> intros <;> (have u:= ‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Line53.price,Line53.val];first | exact u.q.hc | done)⟩;norm_num [Line53.total] at h;change (-1)*q.cr<=0;dsimp only [q];linarith only [h]) (LF5159 q _s) (atom11 q gate.crossFour73) d1 c0 c1 b0 b1 b2 c2 (ugL q bad) b3 c6 b4 b5 b6 c3 c4 b7 b9 c9 b8
- .by_contra! bad
-  exact uB0n (z:=q) (atom11130 q gate.crossEven73x77) c5 (LF5159 q _s) d1 c0 c1 b0 b1 b2 (ugK q bad) d2 b3 c6 b4 b5 b6 c3 c4 b7 b9 d3 d0 b8
- .by_contra! bad
-  exact uB0o (z:=q) d1 c0 c1 b0 b1 b2 c2 (ugJ q bad) b3 c6 b4 b5 b6 c3 c4 b7 c8 b9 d0 b8
- .by_contra! bad
-  exact uB0p (z:=q) c5 (LF5159 q _s) d6 c0 c1 b0 b1 b2 c2 (ugC q bad) b3 c7 b4 b5 b6 c3 c4 b7 b9 c9 b8
- .by_contra! bad
-  exact uB0q (z:=q) d1 b0 b1 d4 d7 b2 c2 (ugE q bad) b3 c6 b4 b5 b6 d5 d8 b7 c5 c8 b9 d0 b8
- .by_contra! bad
-  exact uBtF (z:=q) c7 (by have h:=prices ⟨0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by constructor <;> intros <;> (have u:= ‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Line53.price,Line53.val];first | exact u.q.he.1 | done)⟩;norm_num [Line53.total] at h;change (-1)*q.joint<=0;dsimp only [q];linarith only [h]) e0 c0 c1 b0 b1 d4 b2 c2 (ugB q bad) b3 b4 b5 b6 d5 b7 c5 c8 b9 d3 b8
- .by_contra! bad
-  have badx23:=le_trans (add_le_add (le_refl _) (le_trans (le_max_right (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
-  have bad75:=le_trans (add_le_add (le_refl _) (le_max_right _ _)) bad
-  have badx6:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
-  exact uB0r (z:=q) d6 c7 c4 b8 (by change ((-1048576)+(1024*q.joint+((-1)*q.x18+q.x19)))<=0;dsimp only [q];linarith only [band.fine512 (by decide)]) (by change (q.joint+((-1)*q.x15+2*q.x19))<=0;dsimp only [q];linarith only [band.cap]) (LF5160 q (by simpa only [q,shift76] using spprices)) (by change (5242880+((-4)*q.x10+((-2)*q.x14+((-10)*q.x15+((-8)*q.x17+(q.x18+(11*q.x19+(2*q.x23+((-20)*q.x4+((-20)*q.x5+10*q.x6))))))))))<=0;dsimp only [q];linarith only [bad75,b.n3]) e1 c0 c1 b0 b1 b2 c2 (uhRWide q b.n3 badx6) b3 c6 b4 b5 b6 c3 b7 c5 c9 d3
- .by_contra! bad
-  obtain ⟨badL,badR⟩:=bad
-  exact uB0s (z:=q) d1 b0 b1 d4 d7 b2 c2 (ugj q badL) b3 c6 b4 b5 b6 d5 d8 b7 c5 c8 b9 d0 b8
-theorem uCXt {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
- (fit:Fits60 x z) (mv:Move48 x z ee db dt du ix sl back) (bound:du<=db) (boost0:0<=boost) (boostT:boost<=50*dt)
- (ri:ufj x) (le:lossE x)
- (w:uiR .a 512 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) boost (x 23)):Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back boost:=by
+ .by_contra! KG
+  exact RW9 (z:=q) e0 c0 c1 b0 b1 b2 c2 (ugS q KG) b3 c7 b4 b5 b6 c3 c4 b7 c8 b9 b8
+ .by_contra! KG
+  exact RXA (z:=q) (EHe q LN) d6 c7 (ErN q _s) d2 e1 c0 c1 b0 b1 b2 c2 (uf9 q KG) b3 c6 b4 b5 b6 c3 c4 b7 c5 b9 c9 d3 b8 d9
+ .by_contra! KG
+  exact RXB (z:=q) d1 (AmE q KG) c0 c1 b0 b1 b2 d2 b3 c6 b4 b5 b6 c3 c4 b7 c8 b9 d0 b8
+ .by_contra! KG
+  exact RXC (z:=q) c5 (ErN q _s) d6 c0 c1 b0 b1 b2 c2 (ugA q KG) b3 c7 b4 b5 b6 c3 c4 b7 b9 c9 b8
+ .by_contra! KG
+  exact RXD (z:=q) d2 (Dgr q LN) (Avh q gate.APS) c7 c5 (by have h:=Mh ⟨0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by constructor<;>intros<;>(have u:=‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Ka.X7,Ka.val];first | exact u.q.hc | done)⟩;norm_num [Ka.total] at h;change (-1)*q.cr<=0;dsimp only [q];linarith only [h]) (ErN q _s) (ALT q gate.AEZ) d1 c0 c1 b0 b1 b2 c2 (ugL q KG) b3 c6 b4 b5 b6 c3 c4 b7 b9 c9 b8
+ .by_contra! KG
+  exact RXE (z:=q) (BJq q gate.AY1) c5 (ErN q _s) d1 c0 c1 b0 b1 b2 (ugK q KG) d2 b3 c6 b4 b5 b6 c3 c4 b7 b9 d3 d0 b8
+ .by_contra! KG
+  exact RXF (z:=q) d1 c0 c1 b0 b1 b2 c2 (ugJ q KG) b3 c6 b4 b5 b6 c3 c4 b7 c8 b9 d0 b8
+ .by_contra! KG
+  exact RXG (z:=q) c5 (ErN q _s) d6 c0 c1 b0 b1 b2 c2 (ugC q KG) b3 c7 b4 b5 b6 c3 c4 b7 b9 c9 b8
+ .by_contra! KG
+  exact RXH (z:=q) d1 b0 b1 d4 d7 b2 c2 (ugE q KG) b3 c6 b4 b5 b6 d5 d8 b7 c5 c8 b9 d0 b8
+ .by_contra! KG
+  exact R1M (z:=q) c7 (by have h:=Mh ⟨0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by constructor<;>intros<;>(have u:=‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Ka.X7,Ka.val];first | exact u.q.he.1 | done)⟩;norm_num [Ka.total] at h;change (-1)*q.joint<=0;dsimp only [q];linarith only [h]) e0 c0 c1 b0 b1 d4 b2 c2 (ugB q KG) b3 b4 b5 b6 d5 b7 c5 c8 b9 d3 b8
+ .by_contra! KG
+  have ARS:=le_trans (add_le_add (le_refl _) (le_trans (le_max_right (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) KG)
+  have AQ9:=le_trans (add_le_add (le_refl _) (le_max_right _ _)) KG
+  have AQd:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) KG)
+  exact RXI (z:=q) d4 d2 (ujr q (by change x 8-z-(2*0+0)≤x 8-z;simp)) d5 (uiN q b.Ox) (ug5 q rfl) (IlV q _s) (CLr q RU.degrees.AHX rfl) (GRS q LN) (DzH q LN) (BYo q RU.tr.1) (BIb q RU.tr.2) d6 c7 c4 b8 (by change ((-1048576)+(1024*q.joint+((-1)*q.KV+q.KL)))<=0;dsimp only [q];linarith only [LN.AWJ (by decide)]) (by change (q.joint+((-1)*q.KN+2*q.KL))<=0;dsimp only [q];linarith only [LN.Kw]) (OxB q (by simpa only [q,AAl] using spprices)) (by change (5242880+((-4)*q.KW+((-2)*q.Kp+((-10)*q.KN+((-8)*q.Ku+(q.KV+(11*q.KL+(2*q.MD+((-20)*q.x4+((-20)*q.x5+10*q.x6))))))))))<=0;dsimp only [q];linarith only [AQ9,b.n3]) e1 c0 c1 b0 b1 b2 c2 (Atx q b.n3 AQd) b3 c6 b4 b5 b6 c3 b7 c5 c9 d3
+ .by_contra! KG
+  obtain ⟨AMA,Aeu⟩:=KG
+  exact RXJ (z:=q) d1 b0 b1 d4 d7 b2 c2 (ugj q AMA) b3 c6 b4 b5 b6 d5 d8 b7 c5 c8 b9 d0 b8
+theorem SQa {x:ℕ->ℚ} {z ee db dt du ix sl back Ov:ℚ} (RU:Geo74 x) (gate:AMn x z)
+ (SP:AZj x z) (mv:A1i x z ee db dt du ix sl back) (bound:du<=db) (AIg:0<=Ov) (ASk:Ov<=50*dt)
+ (ri:ufj x) (le:AfX x)
+ (w:uiR .a 512 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) Ov (x 23)):Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back Ov:=by
  have b:=mv.core.uii
- have r:=mv.base53
- obtain ⟨joint,cr,xr,sr,band,fee,tight,_,prices,spprices⟩:=w
- let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,0,ix,0,joint,0,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
- have mn:=band.mn
+ have r:=mv.A90
+ obtain ⟨joint,cr,xr,sr,LN,MO,AD1,bprices,Mh,spprices⟩:=w
+ let q:KP:=⟨0,back,Ov,0,cr,db,dt,du,0,ix,0,joint,0,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+ have mn:=LN.mn
  norm_num at mn
- have cut:=band.cutAll73 (by decide)
- norm_num at cut
- have fine512:=band.fine512 (by decide)
- have hoff:x 8-z-(2*dt+du)<=x 8-z:=sub_le_self _ (add_nonneg (mul_nonneg (by norm_num) mv.tn) mv.un)
- have g1:=atom11 q gate.crossFour73
- have e3:=atom19 q gate.short41b
- have d2:=atom30 q fine512
- have b0:=udf q b.p15
+ have MG:=LN.AKC (by decide)
+ norm_num at MG
+ have AWJ:=LN.AWJ (by decide)
+ have Ado:x 8-z-(2*dt+du)<=x 8-z:=sub_le_self _ (add_nonneg (mul_nonneg (by norm_num) mv.tn) mv.un)
+ have g1:=ALT q gate.AEZ
+ have e3:=ATK q gate.AAk
+ have d2:=BK7 q AWJ
+ have b0:=udf q b.NI
  have b9:=ue8 q r.r3
- have e0:=udr q b.p10
+ have e0:=udr q b.Nh
  have c0:=ud8 q r.r0
  have c1:=uen q r.r4
- have e1:=ueo q b.p11
- have e2:=ueR q b.p17
+ have e1:=ueo q b.Ns
+ have e2:=ueR q b.Oa
  have c2:=ueE q r.r6
- have b1:=um3 q cut
+ have b1:=um3 q MG
  have c3:=un3 q mn
- have c8:=uej q band.cc
+ have c8:=uej q LN.cc
  have b2:=udW q r.dn
- have e7:=ujr q hoff
+ have e7:=ujr q Ado
  have c9:=uf5 q r.tn
  have e9:=ugu q r.ht
  have c4:=udy q r.un
  have f1:=ufd q r.ha
  have f5:=ufe q r.sn
- have b3:=um6 q fee
+ have b3:=um6 q MO
  have b4:=udX q b.p9
- have b7:=udY q b.p16
+ have b7:=udY q b.Ox
  have d0:=ud3 q b.p8
- have c5:=ueI q band.xx
- have b5:=ueC q b.p14
+ have c5:=ueI q LN.xx
+ have b5:=ueC q b.OY
  have f6:=ug5 q rfl
  have b8:=udh q b.n0
  have d5:=ueh q b.n1
  have c6:=udt q b.n3
- have d6:=give56 q prices
- have f7:=uAwl q prices
- have f8:=uAwm q prices
- have c7:=uAgc q prices
- have d8:=uAy4 q prices
- have b6:=uAT9 q prices
- have d1:=uATb q band
- have f9:=uAvj q
+ have d6:=IlV q Mh
+ have f7:=MzS q Mh
+ have f8:=MzT q Mh
+ have c7:=JoO q Mh
+ have d8:=M0W q Mh
+ have b6:=IBN q Mh
+ have d1:=GBU q LN
+ have f9:=Myc q
  constructor
- .by_contra! bad
-  exact done25 (z:=q) (guard77x9640 q gate.nqFour76) (LF5159 q prices) (by have h:=prices ⟨0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by constructor <;> intros <;> (have u:= ‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Line53.price,Line53.val];first | exact u.q.he.1 | done)⟩;norm_num [Line53.total] at h;change (-1)*q.joint<=0;dsimp only [q];linarith only [h]) c8 d1 (atom11 q gate.crossFour73) b0 b9 c0 c1 c2 b1 c3 (ugDOld77 q mv.tn bad) b2 e9 c4 f1 f5 b3 b4 b7 b5 b8 d5 c6 d6 b6
- .by_contra! bad
-  exact done26 (z:=q) e3 b0 e0 e1 e2 b1 c3 (ugb q bad) b2 c9 c4 b3 b4 d0 b5 d5 c6 d6 b6
+ .by_contra! KG
+  exact OzO (z:=q) (Fki q gate.Fk8) (OWt q bprices) (Ah4 q gate.AMw) (ErN q Mh) (by have h:=Mh ⟨0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by constructor<;>intros<;>(have u:=‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Ka.X7,Ka.val];first | exact u.q.he.1 | done)⟩;norm_num [Ka.total] at h;change (-1)*q.joint<=0;dsimp only [q];linarith only [h]) c8 d1 (ALT q gate.AEZ) b0 b9 c0 c1 c2 b1 c3 (AlP q mv.tn KG) b2 e9 c4 f1 f5 b3 b4 b7 b5 b8 d5 c6 d6 b6
+ .by_contra! KG
+  exact OzP (z:=q) e3 b0 e0 e1 e2 b1 c3 (ugb q KG) b2 c9 c4 b3 b4 d0 b5 d5 c6 d6 b6
  .intro hd ht hu hi
-  by_contra bad0
-  obtain ⟨h1,h2⟩:=not_or.mp bad0
-  have bad:=And.intro (lt_of_not_ge h1) ((not_and_or.mp h2).imp (fun h=>lt_of_not_ge h) (fun h=>(not_and_or.mp h).imp (fun y=>lt_of_not_ge y) (fun y=>lt_of_not_ge y)))
-  exact done27 (z:=q) e3 (ug9 q b.p12) (LF6106 q prices) (by change ((-1)*q.x13+(q.x15+2*q.x16))<=0;dsimp only [q];linarith only [b.p13]) (by change (q.x11+((-2)*q.x14+((-2)*q.x15+((-2)*q.x16+((-1)*q.x17+q.x18)))))<=0;dsimp only [q];linarith only [b.p16]) (LF6108 q prices) (BF9002 q geo.tr.1) (BF9041 q band) b8 (LF5257 q prices) (LF5159 q prices) (LF5258 q prices) (uiy q b.r0) (uiY q bound) b7 d2 b0 e0 e1 e2 b1 c3 c8 b2 e7 c9 c4 b3 b4 d0 c5 b5 f6 d5 c6 d6 f7 f8 c7 d8 b6 d1 f9 (uhm q ⟨ht,bad⟩)
+  by_contra lY
+  obtain ⟨h1,h2⟩:=not_or.mp lY
+  have KG:=And.intro (lt_of_not_ge h1) ((not_and_or.mp h2).imp (fun h=>lt_of_not_ge h) (fun h=>(not_and_or.mp h).imp (fun y=>lt_of_not_ge y) (fun y=>lt_of_not_ge y)))
+  exact OzQ (z:=q) e3 (ug9 q b.Tb) (LUy q Mh) (by change ((-1)*q.LU+(q.KN+2*q.La))<=0;dsimp only [q];linarith only [b.PE]) (by change (q.LH+((-2)*q.Kp+((-2)*q.KN+((-2)*q.La+((-1)*q.Ku+q.KV)))))<=0;dsimp only [q];linarith only [b.Ox]) (LUz q Mh) (BO5 q RU.tr.1) (FHC q LN) b8 (LUd q Mh) (ErN q Mh) (LUe q Mh) (uiy q b.r0) (uiY q bound) b7 d2 b0 e0 e1 e2 b1 c3 c8 b2 e7 c9 c4 b3 b4 d0 c5 b5 f6 d5 c6 d6 f7 f8 c7 d8 b6 d1 f9 (uhm q ⟨ht,KG⟩)
  .intro j l g jn jt jo ln lm gn gm failB
   constructor
-  .let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
-   have mn:=band.mn
+  .let q:KP:=⟨0,back,Ov,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+   have mn:=LN.mn
    norm_num at mn
-   have cut:=band.cutAll73 (by decide)
-   norm_num at cut
-   have fine512:=band.fine512 (by decide)
-   have d9:=atom17 q failB
-   have d2:=atom30 q fine512
-   have b0:=udf q b.p15
+   have MG:=LN.AKC (by decide)
+   norm_num at MG
+   have AWJ:=LN.AWJ (by decide)
+   have d9:=AYa q failB
+   have d2:=BK7 q AWJ
+   have b0:=udf q b.NI
    have b9:=ue8 q r.r3
    have c0:=ud8 q r.r0
    have c1:=uen q r.r4
    have c2:=ueE q r.r6
-   have b1:=um3 q cut
+   have b1:=um3 q MG
    have c3:=un3 q mn
    have e4:=ury q ri
-   have d3:=uft q boost0
-   have c8:=uej q band.cc
+   have d3:=uft q AIg
+   have c8:=uej q LN.cc
    have b2:=udW q r.dn
    have e5:=uiY q bound
    have e6:=uid q gm
    have f2:=ug3 q jn
    have f4:=umJ q ln
    have d4:=uge q lm
-   have b3:=um6 q fee
+   have b3:=um6 q MO
    have b4:=udX q b.p9
-   have b7:=udY q b.p16
+   have b7:=udY q b.Ox
    have d0:=ud3 q b.p8
-   have c5:=ueI q band.xx
-   have b5:=ueC q b.p14
+   have c5:=ueI q LN.xx
+   have b5:=ueC q b.OY
    have b8:=udh q b.n0
    have c6:=udt q b.n3
-   have d7:=uAwU q prices
-   have c7:=uAgc q prices
-   have d8:=uAy4 q prices
-   have b6:=uAT9 q prices
-   have d1:=uATb q band
-   by_contra! bad
-   obtain ⟨bad0,bad1,bad2,bad3,bad4,bad5,bad6,bad7,bad8,bad9,bad10,bad11⟩:=bad
-   exact done28 (z:=q) (atom4817 q failB) (LF6106 q prices) (LF6107 q prices) (LF6108 q prices) (BF9002 q geo.tr.1) (BF9041 q band) (udr q b.p10) (ug9 q b.p12) (ueh q b.n1) (by change ((-1)*q.x13+(q.x15+2*q.x16))<=0;dsimp only [q];linarith only [b.p13]) (by change (q.x11+((-2)*q.x14+((-2)*q.x15+((-2)*q.x16+((-1)*q.x17+q.x18)))))<=0;dsimp only [q];linarith only [b.p16]) (LF5257 q prices) (ufd q r.ha) (ufe q r.sn) (atom3 q bad4) (by change (-1)*q.g<=0;dsimp only [q];linarith only [gn]) (LF5258 q prices) (LF5159 q prices) (BF8003 q geo.tr.1) (atom2 q bad3) (atom6 q bad6) (atom7 q bad7) d9 d2 b0 b9 c0 c1 c2 b1 c3 e4 d3 c8 b2 e5 e6 f2 f4 d4 b3 b4 b7 d0 c5 b5 b8 c6 d7 c7 d8 b6 d1
-  .let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
-   have cut:=band.cutAll73 (by decide)
-   norm_num at cut
-   have fine512:=band.fine512 (by decide)
-   have d9:=atom17 q failB
-   have g0:=atom20 q gate.wr72
-   have d2:=atom30 q fine512
-   have b0:=udf q b.p15
+   have d7:=MzD q Mh
+   have c7:=JoO q Mh
+   have d8:=M0W q Mh
+   have b6:=IBN q Mh
+   have d1:=GBU q LN
+   by_contra! KG
+   obtain ⟨lY,bad1,bad2,bad3,AYq,bad5,bad6,bad7,Aa6,bad9,bad10,bad11⟩:=KG
+   exact OzR (z:=q) (BIZ q Aa6) (Ayw q failB) (OWF q Mh) (Agu q failB) (LUy q Mh) (OxS q Mh) (LUz q Mh) (BO5 q RU.tr.1) (FHC q LN) (udr q b.Nh) (ug9 q b.Tb) (ueh q b.n1) (by change ((-1)*q.LU+(q.KN+2*q.La))<=0;dsimp only [q];linarith only [b.PE]) (by change (q.LH+((-2)*q.Kp+((-2)*q.KN+((-2)*q.La+((-1)*q.Ku+q.KV)))))<=0;dsimp only [q];linarith only [b.Ox]) (LUd q Mh) (ufd q r.ha) (ufe q r.sn) (A6b q AYq) (by change (-1)*q.g<=0;dsimp only [q];linarith only [gn]) (LUe q Mh) (ErN q Mh) (DPl q RU.tr.1) (At0 q bad3) (ArN q bad6) (Aru q bad7) d9 d2 b0 b9 c0 c1 c2 b1 c3 e4 d3 c8 b2 e5 e6 f2 f4 d4 b3 b4 b7 d0 c5 b5 b8 c6 d7 c7 d8 b6 d1
+  .let q:KP:=⟨0,back,Ov,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+   have MG:=LN.AKC (by decide)
+   norm_num at MG
+   have AWJ:=LN.AWJ (by decide)
+   have d9:=AYa q failB
+   have g0:=A4G q gate.AM3
+   have d2:=BK7 q AWJ
+   have b0:=udf q b.NI
    have b9:=ue8 q r.r3
    have c0:=ud8 q r.r0
    have c1:=uen q r.r4
    have c2:=ueE q r.r6
-   have b1:=um3 q cut
-   have d3:=uft q boost0
+   have b1:=um3 q MG
+   have d3:=uft q AIg
    have b2:=udW q r.dn
    have c9:=uf5 q r.tn
    have e8:=ulq q jt
    have c4:=udy q r.un
    have f0:=uiE q gn
-   have f3:=ueb q band.cap
+   have f3:=ueb q LN.Kw
    have d4:=uge q lm
-   have b3:=um6 q fee
+   have b3:=um6 q MO
    have b4:=udX q b.p9
-   have b7:=udY q b.p16
-   have c5:=ueI q band.xx
-   have b5:=ueC q b.p14
+   have b7:=udY q b.Ox
+   have c5:=ueI q LN.xx
+   have b5:=ueC q b.OY
    have b8:=udh q b.n0
-   have d7:=uAwU q prices
-   have c7:=uAgc q prices
-   have b6:=uAT9 q prices
-   by_contra! bad
-   exact done29 (z:=q) (un3 q (by have v75:=band.mn;norm_num at v75;exact v75)) (atom19 q gate.short41b) (ufd q r.ha) (ufe q r.sn) (udt q b.n3) (by change ((-348200)+(q.x1+(3*q.x4+3*q.x5)))<=0;dsimp only [q];linarith only [fit.range]) (by have h:=prices ⟨0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by constructor <;> intros <;> (have u:= ‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Line53.price,Line53.val];first | exact u.q.he.1 | done)⟩;norm_num [Line53.total] at h;change (-1)*q.joint<=0;dsimp only [q];linarith only [h]) d9 g0 d2 b0 b9 c0 c1 c2 b1 (ugM q bad) d3 b2 c9 e8 c4 f0 f3 d4 b3 b4 b7 c5 b5 b8 d7 c7 b6
-theorem sta64 {x:ℕ->ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
- (b:Plain53 x z)
- (ri:ufj x) (le:lossE x)
- (w:uiR .a 64 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) 0 (x 23)):Fits60 x z:=by
- obtain ⟨joint,cr,xr,sr,band,fee,tight,_,prices,spprices⟩:=w
- let q:Site74:=⟨0,back,0,0,cr,0,0,0,0,0,0,joint,0,0,0,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
- have _s:=by simpa only [q,shift76] using prices
- have _g:=atom11130 q gate.crossEven73x77
- have _g0:=guard77x9642 q gate.cross22
+   have d7:=MzD q Mh
+   have c7:=JoO q Mh
+   have b6:=IBN q Mh
+   by_contra! KG
+   exact OzS (z:=q) (un3 q (by have v75:=LN.mn;norm_num at v75;exact v75)) (ATK q gate.AAk) (ufd q r.ha) (ufe q r.sn) (udt q b.n3) (by change ((-348500)+(q.x1+(3*q.x4+3*q.x5)))<=0;dsimp only [q];linarith only [SP.range]) (by have h:=Mh ⟨0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by constructor<;>intros<;>(have u:=‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Ka.X7,Ka.val];first | exact u.q.he.1 | done)⟩;norm_num [Ka.total] at h;change (-1)*q.joint<=0;dsimp only [q];linarith only [h]) d9 g0 d2 b0 b9 c0 c1 c2 b1 (ugM q KG) d3 b2 c9 e8 c4 f0 f3 d4 b3 b4 b7 c5 b5 b8 d7 c7 b6
+theorem PeW {x:ℕ->ℚ} {z back:ℚ} (RU:Geo74 x) (gate:AMn x z)
+ (b:BAw x z)
+ (ri:ufj x) (le:AfX x)
+ (w:uiR .a 64 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) 0 (x 23)):AZj x z:=by
+ obtain ⟨joint,cr,xr,sr,LN,MO,AD1,bprices,Mh,spprices⟩:=w
+ let q:KP:=⟨0,back,0,0,cr,0,0,0,0,0,0,joint,0,0,0,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+ have _s:=by simpa only [q,AAl] using Mh
+ have _g:=BJq q gate.AY1
+ have _g0:=BrY q gate.Asj
  have ht:(0:ℚ)=0:=rfl
- have mn:=band.mn
+ have mn:=LN.mn
  norm_num at mn
- have cut:=band.cutAll73 (by decide)
- norm_num at cut
- have cutX:=(band.cut64x73 rfl).2
- have triple:=band.triple64x73 rfl
- have a9:=atom9 q gate.crossPlus73
- have e7:=atom11 q gate.crossFour73
- have d6:=atom12 q gate.cross3
- have d7:=atom13 q gate.crossEven73
- have e2:=atom19 q gate.short41b
- have e3:=atom20 q gate.wr72
- have c5:=atom65 q triple
- have c0:=udf q b.p15
- have c1:=udr q b.p10
- have b0:=ueo q b.p11
- have b1:=ueR q b.p17
+ have MG:=LN.AKC (by decide)
+ norm_num at MG
+ have AvK:=(LN.CWc rfl).2
+ have triple:=LN.BmI rfl
+ have a9:=Aso q gate.AOL
+ have e7:=ALT q gate.AEZ
+ have d6:=Avh q gate.APS
+ have d7:=A5e q gate.ATI
+ have e2:=ATK q gate.AAk
+ have e3:=A4G q gate.AM3
+ have c5:=Bup q triple
+ have c0:=udf q b.NI
+ have c1:=udr q b.Nh
+ have b0:=ueo q b.Ns
+ have b1:=ueR q b.Oa
  have d2:=uiy q b.r0
  have d8:=uiz q b.r3
- have b2:=ume q cut
+ have b2:=ume q MG
  have c8:=uph q mn
- have d3:=usm q cutX
+ have d3:=usm q AvK
  have e4:=u1h q b.cor
- have b9:=uej q band.cc
+ have b9:=uej q LN.cc
  have b3:=udW q (le_refl 0)
  have b4:=ui6 q ht
  have b5:=udy q (le_refl 0)
- have c7:=ueb q band.cap
- have b6:=um6 q fee
+ have c7:=ueb q LN.Kw
+ have b6:=um6 q MO
  have b7:=udX q b.p9
- have d4:=udY q b.p16
+ have d4:=udY q b.Ox
  have c3:=ud3 q b.p8
- have d9:=uhS q b.p13
- have c9:=ueI q band.xx
- have e0:=ueC q b.p14
+ have d9:=uhS q b.PE
+ have c9:=ueI q LN.xx
+ have e0:=ueC q b.OY
  have e5:=ug5 q rfl
  have b8:=udh q b.n0
  have e1:=ueh q b.n1
  have c6:=udt q b.n3
- have c4:=give24 q _s
- have d0:=uCIi q _s
- have e6:=uCJ0 q _s rfl
- have d5:=uAw5 q _s
- have c2:=uAxp q _s
- have d1:=uAyE q _s
+ have c4:=IlP q _s
+ have d0:=Jth q _s
+ have e6:=SHp q _s rfl
+ have d5:=Myt q _s
+ have c2:=JtA q _s
+ have d1:=M0b q _s
  constructor
- .by_contra! bad
-  exact uB0t (z:=q) e2 c5 c0 c1 b0 b1 b2 (ugS q bad) b9 b3 b4 b5 c7 b6 b7 c3 b8 c6 c4
- .by_contra! bad
-  exact uB0u (z:=q) a9 c5 c0 c1 b0 b1 b2 (uf9 q bad) b9 b3 b4 b5 c7 b6 b7 c3 c9 b8 d0 d5 c2
- .by_contra! bad
-  exact uB0v (z:=q) c5 (LF6027 q _s) _g d6 d7 (atom34 q bad) c0 c1 b0 b1 b2 b9 b3 b4 b5 b6 b7 c3 b8 c6 c2 d1
- .by_contra! bad
-  exact uB0w (z:=q) a9 e3 c5 c0 c1 b0 b1 b2 (ugA q bad) b9 b3 b4 b5 c7 b6 b7 c3 b8 c4 d5
- .by_contra! bad
-  exact uB0x (z:=q) (LF6140 q _s) c8 (LF6027 q _s) (BF9015 q band) (BF9016 q band) (BF9008 q band) d6 b9 c5 c4 (atom11 q gate.crossFour73) d7 c0 c1 b0 b1 b2 d3 (ugL q bad) b3 b4 b5 c7 b6 b7 c3 c9 e0 b8 d0 c2
- .by_contra! bad
-  exact uB0y (z:=q) _g d2 d4 c5 (LF6027 q _s) c6 c4 (BF9017 q gate.crossEven75) d6 d7 c0 c1 b0 b1 b2 (ugK q bad) b9 b3 b4 b5 b6 b7 c3 e0 b8 c2 d1
- .by_contra! bad
-  exact uB0z (z:=q) _g c5 (LF6027 q _s) d6 c0 c1 b0 b1 b2 (ugJ q bad) b9 b3 b4 b5 c7 b6 b7 c3 b8 c6 c4 c2 d1
- .by_contra! bad
-  exact uB00 (z:=q) e2 c6 c2 (BF9015 q band) (BF9016 q band) a9 e3 c5 c0 c1 b0 b1 b2 (ugC q bad) b9 b3 b4 b5 c7 b6 b7 c3 b8 c4 d5
- .by_contra! bad
-  exact uB01 (z:=q) d7 b0 b1 d2 d8 b2 c8 e4 (ugE q bad) b3 b4 b5 b6 b7 d4 d9 b8 e1 c2 d1
- .by_contra! bad
-  exact uBtH (z:=q) c4 _g0 (back77x140397 q _s) d8 d9 (uqA q b.hz) (uCJ1 q _s) (LF6027 q _s) b9 c9 (atom10 q gate.crossFour68) (BF9019 q band) e2 c5 c0 c1 b0 b1 d2 b2 c8 d3 (ugB q bad) b3 b4 b5 b6 b7 d4 b8 c6 d0 c2
- .by_contra! bad
-  have badx23:=le_trans (add_le_add (le_refl _) (le_trans (le_max_right (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
-  have bad75:=le_trans (add_le_add (le_refl _) (le_max_right _ _)) bad
-  have badx6:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
-  exact uB02 (z:=q) (atom4822 q badx23) _g0 e2 c2 (by change (q.x11+((-2)*q.x14+((-2)*q.x15+((-2)*q.x16+((-1)*q.x17+q.x18)))))<=0;dsimp only [q];linarith only [b.p16]) (LF6139 q _s) (LF6140 q _s) b2 c8 d3 (by change (-1)*q.dt<=0;norm_num[q]) (BF9002 q geo.tr.1) (BF9003 q geo.tr.2) (BF9005 q band) (ulDWide q b.n3 badx23) e0 e1 (uCJ1 q _s) (LF5161 q (by simpa only [q,shift76] using spprices)) a9 e3 c5 c0 c1 b0 b1 (uhRWide q b.n3 badx6) b9 b3 b4 b5 b6 b7 c3 c9 e5 b8 c4 d0 e6 d5
- .by_contra! bad
-  obtain ⟨badL,badR⟩:=bad
-  exact uB03 (z:=q) (umf q badR) (LF6140 q _s) _g d6 e1 (LF6027 q _s) b9 c9 c4 (BF9019 q band) d7 c5 b0 b1 d2 d8 b2 c8 d3 (ugj q badL) b3 b4 b5 b6 b7 d4 d9 b8 c6 d0 c2 d1
-theorem mova64 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
- (fit:Fits60 x z) (mv:Move48 x z ee db dt du ix sl back) (bound:du<=db) (boost0:0<=boost) (boostT:boost<=50*dt)
- (ri:ufj x) (le:lossE x)
- (w:uiR .a 64 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) boost (x 23)):Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back boost:=by
+ .by_contra! KG
+  exact RXK (z:=q) e2 c5 c0 c1 b0 b1 b2 (ugS q KG) b9 b3 b4 b5 c7 b6 b7 c3 b8 c6 c4
+ .by_contra! KG
+  exact RXL (z:=q) a9 c5 c0 c1 b0 b1 b2 (uf9 q KG) b9 b3 b4 b5 c7 b6 b7 c3 c9 b8 d0 d5 c2
+ .by_contra! KG
+  exact RXM (z:=q) d2 d4 c9 e0 (IlP q _s) (GSb q _s) (IbO q _s) c5 (ErT q _s) _g d6 d7 (AmE q KG) c0 c1 b0 b1 b2 b9 b3 b4 b5 b6 b7 c3 b8 c6 c2 d1
+ .by_contra! KG
+  exact RXN (z:=q) e0 (BhQ q gate.Bce) (FCt q LN) (Fj5 q LN) a9 e3 c5 c0 c1 b0 b1 b2 (ugA q KG) b9 b3 b4 b5 c7 b6 b7 c3 b8 c4 d5
+ .by_contra! KG
+  exact RXO (z:=q) (FoZ q _s) c8 (ErT q _s) (BfV q LN) (BfW q LN) (Dng q LN) d6 b9 c5 c4 (ALT q gate.AEZ) d7 c0 c1 b0 b1 b2 d3 (ugL q KG) b3 b4 b5 c7 b6 b7 c3 c9 e0 b8 d0 c2
+ .by_contra! KG
+  exact RXP (z:=q) c9 e1 (FoZ q _s) (BmF q gate.BmK) (IbO q _s) _g d2 d4 c5 (ErT q _s) c6 c4 (Cp5 q gate.BTg) d6 d7 c0 c1 b0 b1 b2 (ugK q KG) b9 b3 b4 b5 b6 b7 c3 e0 b8 c2 d1
+ .by_contra! KG
+  exact RXQ (z:=q) d2 d4 e0 (IbO q _s) _g c5 (ErT q _s) d6 c0 c1 b0 b1 b2 (ugJ q KG) b9 b3 b4 b5 c7 b6 b7 c3 b8 c6 c4 c2 d1
+ .by_contra! KG
+  exact RWR (z:=q) e2 c6 c2 (BfV q LN) (BfW q LN) a9 e3 c5 c0 c1 b0 b1 b2 (ugC q KG) b9 b3 b4 b5 c7 b6 b7 c3 b8 c4 d5
+ .by_contra! KG
+  exact RWS (z:=q) d7 b0 b1 d2 d8 b2 c8 e4 (ugE q KG) b3 b4 b5 b6 b7 d4 d9 b8 e1 c2 d1
+ .by_contra! KG
+  exact R1O (z:=q) c4 _g0 (LE3 q _s) d8 d9 (uqA q b.hz) (Jti q _s) (ErT q _s) b9 c9 (Ac7 q gate.AMo) (C6c q LN) e2 c5 c0 c1 b0 b1 d2 b2 c8 d3 (ugB q KG) b3 b4 b5 b6 b7 d4 b8 c6 d0 c2
+ .by_contra! KG
+  have ARS:=le_trans (add_le_add (le_refl _) (le_trans (le_max_right (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) KG)
+  have AQ9:=le_trans (add_le_add (le_refl _) (le_max_right _ _)) KG
+  have AQd:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) KG)
+  exact RWT (z:=q) (BfN q ARS) _g0 e2 c2 (by change (q.LH+((-2)*q.Kp+((-2)*q.KN+((-2)*q.La+((-1)*q.Ku+q.KV)))))<=0;dsimp only [q];linarith only [b.Ox]) (Ij9 q _s) (FoZ q _s) b2 c8 d3 (by change (-1)*q.dt<=0;norm_num[q]) (BO5 q RU.tr.1) (BMG q RU.tr.2) (EHd q LN) (A4F q b.n3 ARS) e0 e1 (Jti q _s) (OxC q (by simpa only [q,AAl] using spprices)) a9 e3 c5 c0 c1 b0 b1 (Atx q b.n3 AQd) b9 b3 b4 b5 b6 b7 c3 c9 e5 b8 c4 d0 e6 d5
+ .by_contra! KG
+  obtain ⟨AMA,Aeu⟩:=KG
+  exact RWU (z:=q) (LE3 q _s) (A0J q gate.AhO) (Fkh q gate.Fk7) (DzQ q gate.DzX) (GSb q _s) (OWw q rfl rfl (by simpa only [q,AAl] using Mh)) (umf q Aeu) (FoZ q _s) _g d6 e1 (ErT q _s) b9 c9 c4 (C6c q LN) d7 c5 b0 b1 d2 d8 b2 c8 d3 (ugj q AMA) b3 b4 b5 b6 b7 d4 d9 b8 c6 d0 c2 d1
+theorem O2N {x:ℕ->ℚ} {z ee db dt du ix sl back Ov:ℚ} (RU:Geo74 x) (gate:AMn x z)
+ (SP:AZj x z) (mv:A1i x z ee db dt du ix sl back) (bound:du<=db) (AIg:0<=Ov) (ASk:Ov<=50*dt)
+ (ri:ufj x) (le:AfX x)
+ (w:uiR .a 64 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) Ov (x 23)):Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back Ov:=by
  have b:=mv.core.uii
- have r:=mv.base53
- obtain ⟨joint,cr,xr,sr,band,fee,tight,_,prices,spprices⟩:=w
- let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,0,ix,0,joint,0,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
- have _g:=atom19 q gate.short41b
- have cut:=band.cutAll73 (by decide)
- norm_num at cut
- have triple:=band.triple64x73 rfl
- have a8:=atom8 q gate.cross15
- have f3:=atom10 q gate.crossFour68
- have f5:=atom11 q gate.crossFour73
- have d9:=atom35 q fit.volume
- have b8:=atom65 q triple
- have b0:=udf q b.p15
+ have r:=mv.A90
+ obtain ⟨joint,cr,xr,sr,LN,MO,AD1,bprices,Mh,spprices⟩:=w
+ let q:KP:=⟨0,back,Ov,0,cr,db,dt,du,0,ix,0,joint,0,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+ have _g:=ATK q gate.AAk
+ have MG:=LN.AKC (by decide)
+ norm_num at MG
+ have triple:=LN.BmI rfl
+ have a8:=A0M q gate.AZF
+ have f3:=Ac7 q gate.AMo
+ have f5:=ALT q gate.AEZ
+ have d9:=CRa q SP.volume
+ have b8:=Bup q triple
+ have b0:=udf q b.NI
  have b9:=ue8 q r.r3
- have e0:=udr q b.p10
+ have e0:=udr q b.Nh
  have c0:=ud8 q r.r0
  have c1:=uen q r.r4
- have e1:=ueo q b.p11
- have e2:=ueR q b.p17
+ have e1:=ueo q b.Ns
+ have e2:=ueR q b.Oa
  have c7:=ueE q r.r6
- have b1:=ume q cut
- have b2:=uej q band.cc
+ have b1:=ume q MG
+ have b2:=uej q LN.cc
  have b3:=udW q r.dn
  have c9:=ugu q r.ht
  have c2:=udy q r.un
  have d0:=ufd q r.ha
- have f2:=ueb q band.cap
+ have f2:=ueb q LN.Kw
  have d2:=ufe q r.sn
- have b4:=um6 q fee
+ have b4:=um6 q MO
  have b5:=udX q b.p9
- have c6:=udY q b.p16
+ have c6:=udY q b.Ox
  have c3:=ud3 q b.p8
- have c4:=ueI q band.xx
+ have c4:=ueI q LN.xx
  have b7:=udh q b.n0
  have c5:=ueh q b.n1
  have b6:=udt q b.n3
- have e3:=uCJ1 q prices
- have e4:=uAw5 q prices
- have d3:=uCKi q prices
- have d4:=uAxp q prices
- have e5:=uAyE q prices
- have d5:=uAyU q prices
- have d6:=uAy3 q prices
- have d7:=uAzI q prices
+ have e3:=Jti q Mh
+ have e4:=Myt q Mh
+ have d3:=SJC q Mh
+ have d4:=JtA q Mh
+ have e5:=M0b q Mh
+ have d5:=JtG q Mh
+ have d6:=M0V q Mh
+ have d7:=M1F q Mh
  constructor
- .by_contra! bad
-  exact done30 (z:=q) (LF6139 q prices) (LF6140 q prices) (guard77x9640 q gate.nqFour76) (by change ((-348200)+(q.x1+(3*q.x4+3*q.x5)))<=0;dsimp only [q];linarith only [fit.range]) (LF6032 q prices) (LF6027 q prices) _g b3 c3 (ueC q b.p14) b6 d4 (by change ((-20272)+(q.x4+q.x5))<=0;dsimp only [q];linarith only [fit.low]) (LF5259 q prices) a8 (BF8022 q band) (BF8030 q band) f3 (atom11 q gate.crossFour73) d9 b8 b0 b9 c0 c1 c7 b1 (ugDOld77 q mv.tn bad) b2 c9 c2 d0 d2 b4 b5 c6 c4 b7 c5 e3 d3
- .by_contra! bad
-  exact done31 (z:=q) _g (LF6139 q prices) (uCFM q band) (BF8018 q band) (BF8021 q band) (BF8022 q band) (stairPrice77 q band) a8 b8 b0 e0 e1 e2 b1 (ugb q bad) b2 b3 c2 b4 b5 c3 c4 c5 b6 e4 d3 d4 e5
+ .by_contra! KG
+  exact OzT (z:=q) (CWR q gate.CWW) (GSb q Mh) (LGP q Mh) (Ij9 q Mh) (FoZ q Mh) (Ah4 q gate.AMw) (by change ((-348500)+(q.x1+(3*q.x4+3*q.x5)))<=0;dsimp only [q];linarith only [SP.range]) (Ij2 q Mh) (ErT q Mh) _g b3 c3 (ueC q b.OY) b6 d4 (by change ((-20272)+(q.x4+q.x5))<=0;dsimp only [q];linarith only [SP.low]) (OxI q Mh) a8 (Bo6 q LN) (FG9 q LN) f3 (ALT q gate.AEZ) d9 b8 b0 b9 c0 c1 c7 b1 (AlP q mv.tn KG) b2 c9 c2 d0 d2 b4 b5 c6 c4 b7 c5 e3 d3
+ .by_contra! KG
+  exact OzU (z:=q) c9 (ueC q mv.core.uii.OY) (Bax q gate.BQn) (GSb q Mh) (LGP q Mh) _g (Ij9 q Mh) (CJl q LN) (GXH q LN) (HXv q LN) (Bo6 q LN) (FDV q LN) a8 b8 b0 e0 e1 e2 b1 (ugb q KG) b2 b3 c2 b4 b5 c3 c4 c5 b6 e4 d3 d4 e5
  .intro hd ht hu hi
-  by_contra bad0
-  obtain ⟨h1,h2⟩:=not_or.mp bad0
-  have bad:=And.intro (lt_of_not_ge h1) ((not_and_or.mp h2).imp (fun h=>lt_of_not_ge h) (fun h=>(not_and_or.mp h).imp (fun y=>lt_of_not_ge y) (fun y=>lt_of_not_ge y)))
-  exact done32 (z:=q) (ueC q b.p14) (LF6033 q prices) (ug9 q b.p12) (uoP q b.r1) c6 (LF6032 q prices) (LF6035 q prices) (uwd q b.r2) (uiy q b.r0) (by change (384+((-3)*q.x15+(6*q.x19+4*q.xr)))<=0;dsimp only [q];linarith only [(band.cut64x73 rfl).2]) (by change (q.x11+((-2)*q.x14+((-2)*q.x15+((-2)*q.x16+((-1)*q.x17+q.x18)))))<=0;dsimp only [q];linarith only [b.p16]) (by have mn75:=band.mn;norm_num at mn75;change (128+((-1)*q.x15+2*q.x18))<=0;dsimp only [q];linarith only [mn75]) (by change ((-1)*q.x13+(q.x15+2*q.x16))<=0;dsimp only [q];linarith only [b.p13]) (by change (q.x13+((-1)*q.x15+(-2)*q.x16))<=0;dsimp only [q];linarith only [b.p13]) (BF9001 q (by rcases geo.degrees.shifted with e|e;left;unfold terminalSmall.ut8 at e;linarith only[e];right;unfold terminalSmall.umR at e;linarith only[e])) (BF9002 q geo.tr.1) (BF9003 q geo.tr.2) (BF9015 q band) (BF9016 q band) (BF9008 q band) (BF9021 q band) (BF9004 q band) e4 (uCIi q prices) b8 b0 e0 e1 e2 b1 b2 b3 c2 f2 b4 b5 c3 c4 b7 c5 b6 e3 d3 d4 e5 d5 d6 d7 (utf q ⟨ht,bad⟩)
+  by_contra lY
+  obtain ⟨h1,h2⟩:=not_or.mp lY
+  have KG:=And.intro (lt_of_not_ge h1) ((not_and_or.mp h2).imp (fun h=>lt_of_not_ge h) (fun h=>(not_and_or.mp h).imp (fun y=>lt_of_not_ge y) (fun y=>lt_of_not_ge y)))
+  exact OzV (z:=q) (ueC q b.OY) (LUn q Mh) (ug9 q b.Tb) (uoP q b.r1) c6 (Ij2 q Mh) (LUo q Mh) (uwd q b.r2) (uiy q b.r0) (by change (384+((-3)*q.KN+(6*q.KL+4*q.xr)))<=0;dsimp only [q];linarith only [(LN.CWc rfl).2]) (by change (q.LH+((-2)*q.Kp+((-2)*q.KN+((-2)*q.La+((-1)*q.Ku+q.KV)))))<=0;dsimp only [q];linarith only [b.Ox]) (by have Cfq:=LN.mn;norm_num at Cfq;change (128+((-1)*q.KN+2*q.KV))<=0;dsimp only [q];linarith only [Cfq]) (by change ((-1)*q.LU+(q.KN+2*q.La))<=0;dsimp only [q];linarith only [b.PE]) (by change (q.LU+((-1)*q.KN+(-2)*q.La))<=0;dsimp only [q];linarith only [b.PE]) (Bjs q (by rcases RU.degrees.AHX with e|e;left;unfold terminalSmall.ut8 at e;linarith only[e];right;unfold terminalSmall.umR at e;linarith only[e])) (BO5 q RU.tr.1) (BMG q RU.tr.2) (BfV q LN) (BfW q LN) (Dng q LN) (Ijb q LN) (Fn0 q LN) e4 (Jth q Mh) b8 b0 e0 e1 e2 b1 b2 b3 c2 f2 b4 b5 c3 c4 b7 c5 b6 e3 d3 d4 e5 d5 d6 d7 (utf q ⟨ht,KG⟩)
  .intro j l g jn jt jo ln lm gn gm failB
   constructor
-  .let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
-   have cut:=band.cutAll73 (by decide)
-   norm_num at cut
-   have triple:=band.triple64x73 rfl
-   have d8:=atom17 q failB
-   have b8:=atom65 q triple
-   have b0:=udf q b.p15
+  .let q:KP:=⟨0,back,Ov,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+   have MG:=LN.AKC (by decide)
+   norm_num at MG
+   have triple:=LN.BmI rfl
+   have d8:=AYa q failB
+   have b8:=Bup q triple
+   have b0:=udf q b.NI
    have b9:=ue8 q r.r3
    have c0:=ud8 q r.r0
    have c1:=uen q r.r4
-   have b1:=ume q cut
+   have b1:=ume q MG
    have e6:=ury q ri
-   have c8:=uft q boost0
-   have b2:=uej q band.cc
+   have c8:=uft q AIg
+   have b2:=uej q LN.cc
    have b3:=udW q r.dn
    have e7:=uiY q bound
    have e8:=uid q gm
    have f1:=ug3 q jn
    have d1:=uge q lm
-   have b4:=um6 q fee
+   have b4:=um6 q MO
    have b5:=udX q b.p9
    have c3:=ud3 q b.p8
-   have c4:=ueI q band.xx
+   have c4:=ueI q LN.xx
    have b7:=udh q b.n0
    have c5:=ueh q b.n1
    have b6:=udt q b.n3
-   have d6:=uAy3 q prices
-   have d7:=uAzI q prices
-   by_contra! bad
-   obtain ⟨bad0,bad1,bad2,bad3,bad4,bad5,bad6,bad7,bad8,bad9,bad10,bad11⟩:=bad
-   exact done33 (z:=q) (uk5 q r.r7) (uf5 q r.tn) (uCIi q prices) (LF6140 q prices) (LF6032 q prices) (LF6027 q prices) (LF6033 q prices) (by change (q.x13+((-1)*q.x15+(-2)*q.x16))<=0;dsimp only [q];linarith only [b.p13]) (LF6034 q prices) (ueR q b.p17) (LF6035 q prices) (atom4817 q failB) (atom4818 q bad8) (uAyU q prices) (ueC q b.p14) (by change (-1)*q.g<=0;dsimp only [q];linarith only [gn]) (atom4819 q bad9) (atom0 q bad5) (BF9001 q (by rcases geo.degrees.shifted with e|e;left;unfold terminalSmall.ut8 at e;linarith only[e];right;unfold terminalSmall.umR at e;linarith only[e])) (BF9002 q geo.tr.1) (BF9003 q geo.tr.2) (BF9016 q band) (BF9008 q band) (BF9021 q band) (BF9004 q band) (BF9019 q band) (udr q b.p10) (ueE q r.r6) (udY q b.p16) (atom6 q bad6) (LF5260 q prices) (ug9 q b.p12) (by change ((-1)*q.x13+(q.x15+2*q.x16))<=0;dsimp only [q];linarith only [b.p13]) (by change (q.x11+((-2)*q.x14+((-2)*q.x15+((-2)*q.x16+((-1)*q.x17+q.x18)))))<=0;dsimp only [q];linarith only [b.p16]) (by change (-1)*q.l<=0;dsimp only [q];linarith only [ln]) (LF5261 q prices) (ufd q r.ha) (ufe q r.sn) (by have mn75:=band.mn;norm_num at mn75;change (128+((-1)*q.x15+2*q.x18))<=0;dsimp only [q];linarith only [mn75]) (by change (384+((-3)*q.x15+(6*q.x19+4*q.xr)))<=0;dsimp only [q];linarith only [(band.cut64x73 rfl).2]) (BF8003 q geo.tr.1) (BF8023 q band) (atom2 q bad3) (atom7 q bad7) d8 b8 b0 b9 c0 c1 b1 e6 c8 b2 b3 e7 e8 f1 d1 b4 b5 c3 c4 b7 c5 b6 d6 d7
-  .let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
-   have cut:=band.cutAll73 (by decide)
-   norm_num at cut
-   have triple:=band.triple64x73 rfl
-   have a8:=atom8 q gate.cross15
-   have d8:=atom17 q failB
-   have d9:=atom35 q fit.volume
-   have f4:=atom43 q fit.area
-   have b8:=atom65 q triple
-   have b0:=udf q b.p15
+   have d6:=M0V q Mh
+   have d7:=M1F q Mh
+   by_contra! KG
+   obtain ⟨lY,bad1,bad2,bad3,AYq,bad5,bad6,bad7,Aa6,bad9,bad10,bad11⟩:=KG
+   exact OzW (z:=q) (IlP q Mh) (JtA q Mh) (Ayw q failB) (GSb q Mh) (Bxv q mv.AAS.sh) (ONL q LN) (FCt q LN) (LEl q LN) (Fj5 q LN) (OJZ q LN) (BIb q RU.tr.2) (uk5 q r.r7) (uf5 q r.tn) (Jth q Mh) (FoZ q Mh) (Ij2 q Mh) (ErT q Mh) (LUn q Mh) (by change (q.LU+((-1)*q.KN+(-2)*q.La))<=0;dsimp only [q];linarith only [b.PE]) (OxP q Mh) (ueR q b.Oa) (LUo q Mh) (Agu q failB) (BIZ q Aa6) (JtG q Mh) (ueC q b.OY) (by change (-1)*q.g<=0;dsimp only [q];linarith only [gn]) (CWa q bad9) (BLA q bad5) (Bjs q (by rcases RU.degrees.AHX with e|e;left;unfold terminalSmall.ut8 at e;linarith only[e];right;unfold terminalSmall.umR at e;linarith only[e])) (BO5 q RU.tr.1) (BMG q RU.tr.2) (BfW q LN) (Dng q LN) (Ijb q LN) (Fn0 q LN) (C6c q LN) (udr q b.Nh) (ueE q r.r6) (udY q b.Ox) (ArN q bad6) (OxJ q Mh) (ug9 q b.Tb) (by change ((-1)*q.LU+(q.KN+2*q.La))<=0;dsimp only [q];linarith only [b.PE]) (by change (q.LH+((-2)*q.Kp+((-2)*q.KN+((-2)*q.La+((-1)*q.Ku+q.KV)))))<=0;dsimp only [q];linarith only [b.Ox]) (by change (-1)*q.l<=0;dsimp only [q];linarith only [ln]) (OxK q Mh) (ufd q r.ha) (ufe q r.sn) (by have Cfq:=LN.mn;norm_num at Cfq;change (128+((-1)*q.KN+2*q.KV))<=0;dsimp only [q];linarith only [Cfq]) (by change (384+((-3)*q.KN+(6*q.KL+4*q.xr)))<=0;dsimp only [q];linarith only [(LN.CWc rfl).2]) (DPl q RU.tr.1) (IjW q LN) (At0 q bad3) (Aru q bad7) d8 b8 b0 b9 c0 c1 b1 e6 c8 b2 b3 e7 e8 f1 d1 b4 b5 c3 c4 b7 c5 b6 d6 d7
+  .let q:KP:=⟨0,back,Ov,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+   have MG:=LN.AKC (by decide)
+   norm_num at MG
+   have triple:=LN.BmI rfl
+   have a8:=A0M q gate.AZF
+   have d8:=AYa q failB
+   have d9:=CRa q SP.volume
+   have f4:=BfY q SP.Ay6
+   have b8:=Bup q triple
+   have b0:=udf q b.NI
    have b9:=ue8 q r.r3
    have c0:=ud8 q r.r0
    have c1:=uen q r.r4
    have c7:=ueE q r.r6
-   have b1:=ume q cut
-   have c8:=uft q boost0
-   have b2:=uej q band.cc
+   have b1:=ume q MG
+   have c8:=uft q AIg
+   have b2:=uej q LN.cc
    have b3:=udW q r.dn
    have e9:=ulq q jt
    have c9:=ugu q r.ht
@@ -450,123 +450,123 @@ theorem mova64 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (
    have d0:=ufd q r.ha
    have d1:=uge q lm
    have d2:=ufe q r.sn
-   have b4:=um6 q fee
+   have b4:=um6 q MO
    have b5:=udX q b.p9
-   have c6:=udY q b.p16
+   have c6:=udY q b.Ox
    have b7:=udh q b.n0
    have b6:=udt q b.n3
-   have d5:=uAyU q prices
-   by_contra! bad
-   exact done34 (z:=q) a8 d8 d9 f4 b8 b0 b9 c0 c1 c7 b1 (ugM q bad) c8 b2 b3 e9 c9 c2 f0 d0 d1 d2 b4 b5 c6 b7 b6 d5
-theorem uDfO {x:ℕ->ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
- (b:Plain53 x z)
+   have d5:=JtG q Mh
+   by_contra! KG
+   exact OzX (z:=q) a8 d8 d9 f4 b8 b0 b9 c0 c1 c7 b1 (ugM q KG) c8 b2 b3 e9 c9 c2 f0 d0 d1 d2 b4 b5 c6 b7 b6 d5
+theorem Sz0 {x:ℕ->ℚ} {z back:ℚ} (RU:Geo74 x) (gate:AMn x z)
+ (b:BAw x z)
  (ri:upy x) (le:uo1 x)
- (w:upH .even 1024 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Fits60 x z:=by
- obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
- let q:Site74:=⟨0,back,0,0,cr,0,0,0,0,0,0,joint,0,0,0,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
- have _s:=by simpa only [q,shift76] using prices
- have _g:=atom11130 q gate.crossEven73x77
- have _g0:=atom11 q gate.crossFour73
+ (w:upH .even 1024 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):AZj x z:=by
+ obtain ⟨joint,cr,xr,sr,LN,MO,Mh⟩:=w
+ let q:KP:=⟨0,back,0,0,cr,0,0,0,0,0,0,joint,0,0,0,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+ have _s:=by simpa only [q,AAl] using Mh
+ have _g:=BJq q gate.AY1
+ have _g0:=ALT q gate.AEZ
  have ht:(0:ℚ)=0:=rfl
  have shift:x 11+4<=x 1+x 13\/x 11+2<=2*x 12+2*x 13:=by
-  rcases geo.degrees.shifted with e|e
+  rcases RU.degrees.AHX with e|e
   .left
    unfold terminalSmall.ut8 at e
    linear_combination e
   .right
    unfold terminalSmall.umR at e
    linear_combination e
- have mn:=band.mn
+ have mn:=LN.mn
  norm_num at mn
- have cut:=band.cutAll73 (by decide)
- norm_num at cut
- have fine512:=band.fine512 (by decide)
- have a8:=atom8 q gate.cross15
- have a9:=atom9 q gate.crossPlus73
- have e0:=atom10 q gate.crossFour68
- have f4:=atom11 q gate.crossFour73
- have d4:=atom12 q gate.cross3
- have d6:=atom13 q gate.crossEven73
- have e1:=atom19 q gate.short41b
- have e7:=atom20 q gate.wr72
- have c5:=atom30 q fine512
- have e8:=udf q b.p15
- have e9:=udr q b.p10
- have e2:=ug9 q b.p12
- have b5:=ueo q b.p11
- have b0:=ueR q b.p17
+ have MG:=LN.AKC (by decide)
+ norm_num at MG
+ have AWJ:=LN.AWJ (by decide)
+ have a8:=A0M q gate.AZF
+ have a9:=Aso q gate.AOL
+ have e0:=Ac7 q gate.AMo
+ have f4:=ALT q gate.AEZ
+ have d4:=Avh q gate.APS
+ have d6:=A5e q gate.ATI
+ have e1:=ATK q gate.AAk
+ have e7:=A4G q gate.AM3
+ have c5:=BK7 q AWJ
+ have e8:=udf q b.NI
+ have e9:=udr q b.Nh
+ have e2:=ug9 q b.Tb
+ have b5:=ueo q b.Ns
+ have b0:=ueR q b.Oa
  have b6:=uiy q b.r0
  have d0:=uoP q b.r1
  have b7:=uiz q b.r3
- have b8:=um4 q cut
+ have b8:=um4 q MG
  have c3:=unM q mn
- have e3:=uAZo q le
- have d1:=uej q band.cc
+ have e3:=Ji7 q le
+ have d1:=uej q LN.cc
  have b1:=udW q (le_refl 0)
  have d7:=uf5 q (le_refl 0)
  have b2:=ui6 q ht
  have b3:=udy q (le_refl 0)
  have c1:=udX q b.p9
- have b4:=udY q b.p16
- have b9:=uhS q b.p13
- have c2:=ueC q b.p14
+ have b4:=udY q b.Ox
+ have b9:=uhS q b.PE
+ have c2:=ueC q b.OY
  have f0:=uuE q rfl
  have c6:=ug5 q rfl
  have c0:=udh q b.n0
  have c9:=udt q b.n3
- have d8:=give29 q _s
- have e4:=give60 q _s
- have c4:=give76 q _s
- have e5:=uCI8 q _s rfl (by norm_num [q])
- have c7:=uCJQ q _s rfl
- have d9:=uCJU q _s rfl
- have d5:=uAwv q _s
- have d2:=uAyZ q _s
- have c8:=uAyu q _s
- have f1:=uAzL q _s
+ have d8:=LWv q _s
+ have e4:=O1I q _s
+ have c4:=IlZ q _s
+ have e5:=SG5 q _s rfl (by norm_num [q])
+ have c7:=SH6 q _s rfl
+ have d9:=SH9 q _s rfl
+ have d5:=MzZ q _s
+ have d2:=JtH q _s
+ have c8:=M04 q _s
+ have f1:=M1H q _s
  have f2:=uwv q shift
- have e6:=u4T q geo.tr.1
- have f3:=uyj q geo.tr.1
- have d3:=uCFb q band
+ have e6:=u4T q RU.tr.1
+ have f3:=uyj q RU.tr.1
+ have d3:=CBL q LN
  constructor
- .by_contra! bad
-  exact uB04 (z:=q) d2 a8 e0 c5 b5 b0 b6 b7 b8 (ugS q bad) d1 b1 b2 b3 c1 b4 b9 c6 c9 d8 c4 c7
- .by_contra! bad
-  exact uB05 (z:=q) (LF6068 q _s) (LF6269 q _s) d7 c0 (ueh q b.n1) (by have h:=prices ⟨0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨rfl,rfl,by constructor <;> intros <;> (have u:= ‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Line53.price,Line53.val];first | exact u.q.hc | done)⟩⟩;norm_num [Line53.total] at h;change (-1)*q.cr<=0;dsimp only [q];linarith only [h]) (LF5162 q _s) (LF5163 q _s) a9 c5 b5 b0 b6 b7 b8 c3 (uf9 q bad) b1 b2 b3 c1 b4 b9 c2 c6 e4 c4 c7 d9
- .by_contra! bad
-  exact uB06 (z:=q) (ueh q b.n1) (LF6068 q _s) d3 d6 c0 d2 (LF5165 q _s) d4 c5 (atom34 q bad) b5 b0 b6 d0 b7 b8 c3 b1 b2 b3 b4 b9 c2 c9 c4 d5 c8
- .by_contra! bad
-  exact uB07 (z:=q) c5 d8 (by have h:=prices ⟨0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨rfl,rfl,by constructor <;> intros <;> (have u:= ‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Line53.price,Line53.val];first | exact u.q.hc | done)⟩⟩;norm_num [Line53.total] at h;change (-1)*q.cr<=0;dsimp only [q];linarith only [h]) (LF5162 q _s) (LF5164 q _s) a9 e7 b5 b0 b6 b7 b8 c3 (ugA q bad) b1 b2 b3 c1 b4 b9 c2 c6 c0 c4 c7 c8
- .by_contra! bad
-  exact uB08 (z:=q) (LF6068 q _s) d4 d6 c5 c1 d5 (by have h:=prices ⟨0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨rfl,rfl,by constructor <;> intros <;> (have u:= ‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Line53.price,Line53.val];first | exact u.q.hc | done)⟩⟩;norm_num [Line53.total] at h;change (-1)*q.cr<=0;dsimp only [q];linarith only [h]) (LF5162 q _s) (LF5165 q _s) a9 _g0 b5 b0 b6 d0 b7 b8 c3 (ugL q bad) b1 b2 b3 b4 b9 c2 f0 c0 c4 e5 c8
- .by_contra! bad
-  exact uB09 (z:=q) d2 _g (LF6068 q _s) (ueh q b.n1) (LF5162 q _s) (LF5165 q _s) d3 d4 d6 c5 b5 b0 b6 d0 b7 b8 c3 (ugK q bad) b1 b2 b3 b4 b9 c2 c0 c9 d5
- .by_contra! bad
-  exact uB1A (z:=q) _g (boost77x151043 q (by simpa only [q,mul_zero,add_zero] using prices)) (LF6068 q _s) d0 d1 c0 (LF5165 q _s) d4 c5 b5 b0 b6 b7 b8 c3 (ugJ q bad) b1 b2 b3 c1 b4 b9 c2 c9 c4 d5 c8
- .by_contra! bad
-  exact uB1B (z:=q) a8 (LF5164 q _s) a9 e1 c5 b5 b0 b6 b7 b8 (ugC q bad) d1 b1 b2 b3 c1 b4 b9 c6 c0 d8 c4 c7
- .by_contra! bad
-  exact uB1C (z:=q) d4 c5 c9 (LF5162 q _s) (LF5165 q _s) e3 e6 a9 e0 d6 e1 e2 b5 b0 b6 d0 b7 b8 c3 (ugE q bad) d1 b1 d7 b2 b3 c1 b4 b9 c2 c6 c0 e5 c7 d2 c8 d3 f3
- .by_contra! bad
-  exact uBtI (z:=q) b6 c5 c4 a8 (LF5164 q _s) d1 e0 _g0 d4 d6 e1 e2 b5 b0 d0 b7 b8 c3 (ugB q bad) e3 b1 b2 b3 c1 b4 b9 c2 c6 c0 c9 c7 d9 d2 c8 f1 f2 e6
- .by_contra! bad
-  have badx23:=le_trans (add_le_add (le_refl _) (le_trans (le_max_right (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
-  have bad75:=le_trans (add_le_add (le_refl _) (le_max_right _ _)) bad
-  have badx6:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
-  exact uB1D (z:=q) (atom4823 q badx6) (LF6268 q _s) (atom18 q gate.short63) (ud3 q b.p8) (LF6068 q _s) (LF6269 q _s) (LF6270 q _s) e4 (LF6271 q _s) e7 d7 c5 (LF5163 q _s) (ueh q b.n1) (LF5164 q _s) d3 a9 e8 e9 b5 b0 b6 b8 c3 (uhRWide q b.n3 badx6) b1 b2 b3 c1 b4 c2 c6 c0 c4 c7 d9 c8
- .by_contra! bad
-  obtain ⟨badL,badR⟩:=bad
-  exact uB1E (z:=q) d6 c9 d4 c5 b0 b7 (umf q badR) (ugj q badL) d1 b1 b2 b3 c1 b4 b9 c2 c6 c0 c7 d5 d2 c8
-theorem uCX8 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
- (fit:Fits60 x z) (mv:Move48 x z ee db dt du ix sl back) (bound:du<=db) (boost0:0<=boost) (boostT:boost<=50*dt)
+ .by_contra! KG
+  exact RWV (z:=q) d2 a8 e0 c5 b5 b0 b6 b7 b8 (ugS q KG) d1 b1 b2 b3 c1 b4 b9 c6 c9 d8 c4 c7
+ .by_contra! KG
+  exact RWW (z:=q) (D1g q _s) (LVY q _s) d7 c0 (ueh q b.n1) (by have h:=Mh ⟨0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨rfl,rfl,by constructor<;>intros<;>(have u:=‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Ka.X7,Ka.val];first | exact u.q.hc | done)⟩⟩;norm_num [Ka.total] at h;change (-1)*q.cr<=0;dsimp only [q];linarith only [h]) (EX1 q _s) (LT8 q _s) a9 c5 b5 b0 b6 b7 b8 c3 (uf9 q KG) b1 b2 b3 c1 b4 b9 c2 c6 e4 c4 c7 d9
+ .by_contra! KG
+  exact RWX (z:=q) _g (HRu q _s) (ueh q b.n1) (D1g q _s) d3 d6 c0 d2 (ErO q _s) d4 c5 (AmE q KG) b5 b0 b6 d0 b7 b8 c3 b1 b2 b3 b4 b9 c2 c9 c4 d5 c8
+ .by_contra! KG
+  exact RWY (z:=q) (D1g q _s) (BJo q gate.A5f) c5 d8 (by have h:=Mh ⟨0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨rfl,rfl,by constructor<;>intros<;>(have u:=‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Ka.X7,Ka.val];first | exact u.q.hc | done)⟩⟩;norm_num [Ka.total] at h;change (-1)*q.cr<=0;dsimp only [q];linarith only [h]) (EX1 q _s) (HYO q _s) a9 e7 b5 b0 b6 b7 b8 c3 (ugA q KG) b1 b2 b3 c1 b4 b9 c2 c6 c0 c4 c7 c8
+ .by_contra! KG
+  exact RWZ (z:=q) (LU3 q _s) (A0J q gate.AhO) (D1g q _s) d4 d6 c5 c1 d5 (by have h:=Mh ⟨0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨rfl,rfl,by constructor<;>intros<;>(have u:=‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Ka.X7,Ka.val];first | exact u.q.hc | done)⟩⟩;norm_num [Ka.total] at h;change (-1)*q.cr<=0;dsimp only [q];linarith only [h]) (EX1 q _s) (ErO q _s) a9 _g0 b5 b0 b6 d0 b7 b8 c3 (ugL q KG) b1 b2 b3 b4 b9 c2 f0 c0 c4 e5 c8
+ .by_contra! KG
+  exact RWa (z:=q) c1 (HRu q _s) (BmF q gate.BmK) (CLr q RU.degrees.AHX rfl) (BmM q RU.degrees.polar) (DY7 q LN) d2 _g (D1g q _s) (ueh q b.n1) (EX1 q _s) (ErO q _s) d3 d4 d6 c5 b5 b0 b6 d0 b7 b8 c3 (ugK q KG) b1 b2 b3 b4 b9 c2 c0 c9 d5
+ .by_contra! KG
+  exact RXb (z:=q) (ueh q b.n1) (JtH q _s) (EX1 q _s) (BmF q gate.BmK) (OW7 q rfl rfl (by simpa only [q,AAl] using Mh)) _g (HRu q (by simpa only [q,mul_zero,add_zero] using Mh)) (D1g q _s) d0 d1 c0 (ErO q _s) d4 c5 b5 b0 b6 b7 b8 c3 (ugJ q KG) b1 b2 b3 c1 b4 b9 c2 c9 c4 d5 c8
+ .by_contra! KG
+  exact RXc (z:=q) a8 (HYO q _s) a9 e1 c5 b5 b0 b6 b7 b8 (ugC q KG) d1 b1 b2 b3 c1 b4 b9 c6 c0 d8 c4 c7
+ .by_contra! KG
+  exact RXd (z:=q) d4 c5 c9 (EX1 q _s) (ErO q _s) e3 e6 a9 e0 d6 e1 e2 b5 b0 b6 d0 b7 b8 c3 (ugE q KG) d1 b1 d7 b2 b3 c1 b4 b9 c2 c6 c0 e5 c7 d2 c8 d3 f3
+ .by_contra! KG
+  exact R1P (z:=q) b6 c5 c4 a8 (HYO q _s) d1 e0 _g0 d4 d6 e1 e2 b5 b0 d0 b7 b8 c3 (ugB q KG) e3 b1 b2 b3 c1 b4 b9 c2 c6 c0 c9 c7 d9 d2 c8 f1 f2 e6
+ .by_contra! KG
+  have ARS:=le_trans (add_le_add (le_refl _) (le_trans (le_max_right (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) KG)
+  have AQ9:=le_trans (add_le_add (le_refl _) (le_max_right _ _)) KG
+  have AQd:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) KG)
+  exact RXe (z:=q) (B9C q AQd) (Oxz q _s) (BCf q gate.AP7) (ud3 q b.p8) (D1g q _s) (LVY q _s) (Ox0 q _s) e4 (Ox1 q _s) e7 d7 c5 (LT8 q _s) (ueh q b.n1) (HYO q _s) d3 a9 e8 e9 b5 b0 b6 b8 c3 (Atx q b.n3 AQd) b1 b2 b3 c1 b4 c2 c6 c0 c4 c7 d9 c8
+ .by_contra! KG
+  obtain ⟨AMA,Aeu⟩:=KG
+  exact RXf (z:=q) d6 c9 d4 c5 b0 b7 (umf q Aeu) (ugj q AMA) d1 b1 b2 b3 c1 b4 b9 c2 c6 c0 c7 d5 d2 c8
+theorem SP4 {x:ℕ->ℚ} {z ee db dt du ix sl back Ov:ℚ} (RU:Geo74 x) (gate:AMn x z)
+ (SP:AZj x z) (mv:A1i x z ee db dt du ix sl back) (bound:du<=db) (AIg:0<=Ov) (ASk:Ov<=50*dt)
  (ri:upy x) (le:uo1 x)
- (w:upH .even 1024 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back boost:=by
+ (w:upH .even 1024 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back Ov:=by
  have b:=mv.core.uii
- have r:=mv.base53
- obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
- let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,0,ix,0,joint,0,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+ have r:=mv.A90
+ obtain ⟨joint,cr,xr,sr,LN,MO,Mh⟩:=w
+ let q:KP:=⟨0,back,Ov,0,cr,db,dt,du,0,ix,0,joint,0,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
  have shift:x 11+4<=x 1+x 13\/x 11+2<=2*x 12+2*x 13:=by
-  rcases geo.degrees.shifted with e|e
+  rcases RU.degrees.AHX with e|e
   .left
    unfold terminalSmall.ut8 at e
    linear_combination e
@@ -574,34 +574,34 @@ theorem uCX8 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (ga
    unfold terminalSmall.umR at e
    linear_combination e
  have fst:2*(x 17+x 14)<=2*x 16+x 1-4\/4*(x 17+x 14)<=4*x 16+2*(x 9+x 1-x 13)-x 12-7:=by
-  rcases mv.roof.fst with e|e
+  rcases mv.AAS.fst with e|e
   .left
-   linear_combination e+mv.roof.low
+   linear_combination e+mv.AAS.low
   .right
-   linear_combination e+3*mv.roof.low
- have mn:=band.mn
+   linear_combination e+3*mv.AAS.low
+ have mn:=LN.mn
  norm_num at mn
- have cut:=band.cutAll73 (by decide)
- norm_num at cut
- have fine512:=band.fine512 (by decide)
- have a8:=atom8 q gate.cross15
- have d8:=atom10 q gate.crossFour68
- have h0:=atom11 q gate.crossFour73
- have d9:=atom13 q gate.crossEven73
- have g6:=atom19 q gate.short41b
- have g7:=atom21 q fit.spread
- have e1:=atom30 q fine512
- have g8:=atom35 q fit.volume
- have e4:=udf q b.p15
- have d0:=udr q b.p10
- have d1:=ug9 q b.p12
+ have MG:=LN.AKC (by decide)
+ norm_num at MG
+ have AWJ:=LN.AWJ (by decide)
+ have a8:=A0M q gate.AZF
+ have d8:=Ac7 q gate.AMo
+ have h0:=ALT q gate.AEZ
+ have d9:=A5e q gate.ATI
+ have g6:=ATK q gate.AAk
+ have g7:=HZc q SP.Bjy
+ have e1:=BK7 q AWJ
+ have g8:=CRa q SP.volume
+ have e4:=udf q b.NI
+ have d0:=udr q b.Nh
+ have d1:=ug9 q b.Tb
  have b7:=ud8 q r.r0
  have c6:=uen q r.r4
- have c7:=ueo q b.p11
- have c0:=ueR q b.p17
+ have c7:=ueo q b.Ns
+ have c0:=ueR q b.Oa
  have b0:=ueE q r.r6
  have b1:=uk5 q r.r7
- have b2:=um4 q cut
+ have b2:=um4 q MG
  have c1:=unM q mn
  have e7:=u3r q ri
  have b3:=udW q r.dn
@@ -611,59 +611,59 @@ theorem uCX8 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (ga
  have b8:=ufd q r.ha
  have b9:=ufe q r.sn
  have c2:=udX q b.p9
- have b5:=udY q b.p16
- have c3:=uhS q b.p13
- have b6:=ueC q b.p14
+ have b5:=udY q b.Ox
+ have c3:=uhS q b.PE
+ have b6:=ueC q b.OY
  have c9:=udh q b.n0
  have c4:=ueh q b.n1
  have c5:=udt q b.n3
- have f5:=give29 q prices
- have d5:=uAwh q prices
- have f6:=uAwv q prices
- have f8:=uCLC q prices
- have d6:=uAyR q prices
- have g0:=uAyZ q prices
- have e3:=uAyu q prices
- have g1:=uAzL q prices
+ have f5:=LWv q Mh
+ have d5:=MzP q Mh
+ have f6:=MzZ q Mh
+ have f8:=SJa q Mh
+ have d6:=JtF q Mh
+ have g0:=JtH q Mh
+ have e3:=M04 q Mh
+ have g1:=M1H q Mh
  have d7:=uwu q fst
  have g2:=uwv q shift
- have g3:=uCGC q geo.tr.1
+ have g3:=SFq q RU.tr.1
  constructor
- .by_contra! bad
-  exact done35 (z:=q) c4 (guard77x9640 q gate.nqFour76) (ugD77 q bad) c2 c5 (LF5162 q prices) (LF6272 q prices) (LF6068 q prices) (BF9010 q band) d8 (atom11 q gate.crossFour73) e1 b7 c6 c0 b0 b1 b2 c1 (ugDOld77 q mv.tn bad) b3 c8 b4 b8 b9 b5 c3 b6 c9 g0 g1
- .by_contra! bad
-  exact done36 (z:=q) (uiy q b.r0) (uiz q b.r3) e1 c4 (by change (-1)*q.dt<=0;dsimp only [q];linarith only [mv.tn]) (LF5162 q prices) a8 g6 c7 c0 b0 b1 b2 c1 (ugb q bad) e7 b3 c8 b4 e2 c2 b5 c3 b6 c5 d5 e3
+ .by_contra! KG
+  exact OzY (z:=q) (CWR q gate.CWW) (OW8 q Mh) c4 (Ah4 q gate.AMw) (HhA q mv.tn KG) c2 c5 (EX1 q Mh) (Ox2 q Mh) (D1g q Mh) (Cio q LN) d8 (ALT q gate.AEZ) e1 b7 c6 c0 b0 b1 b2 c1 (AlP q mv.tn KG) b3 c8 b4 b8 b9 b5 c3 b6 c9 g0 g1
+ .by_contra! KG
+  exact OzZ (z:=q) (uiy q b.r0) (uiz q b.r3) e1 c4 (by change (-1)*q.dt<=0;dsimp only [q];linarith only [mv.tn]) (EX1 q Mh) a8 g6 c7 c0 b0 b1 b2 c1 (ugb q KG) e7 b3 c8 b4 e2 c2 b5 c3 b6 c5 d5 e3
  .intro hd ht hu hi
-  by_contra bad0
-  obtain ⟨h1,h2⟩:=not_or.mp bad0
-  have bad:=And.intro (lt_of_not_ge h1) ((not_and_or.mp h2).imp (fun h=>lt_of_not_ge h) (fun h=>(not_and_or.mp h).imp (fun y=>lt_of_not_ge y) (fun y=>lt_of_not_ge y)))
-  exact done37 (z:=q) (atom12 q gate.cross3) (uf5 q r.tn) (give76 q prices) (atom11130 q gate.crossEven73x77) (LF5165 q prices) (LF5263 q prices) (uej q band.cc) (LF5262 q prices) (LF6068 q prices) (uiy q b.r0) (uiz q b.r3) (by change ((-108829)+(q.x1+((-1)*q.x27+(q.x4+q.x5))))<=0;dsimp only [q];linarith only [fit.gap]) (ue8 q r.r3) c6 (uft q boost0) (uiY q bound) b8 b9 (by change (q.boost+(-50)*q.dt)<=0;dsimp only [q];linarith only [boostT]) b7 (uADr q r.r1) (BF8033 q band) d8 d9 g7 e1 g8 e4 d0 d1 c7 c0 b0 b1 b2 c1 b3 b4 e2 c2 b5 c3 b6 c9 c4 c5 f5 f6 f8 d6 e3 d7 g2 g3 (uhm q ⟨ht,bad⟩)
+  by_contra lY
+  obtain ⟨h1,h2⟩:=not_or.mp lY
+  have KG:=And.intro (lt_of_not_ge h1) ((not_and_or.mp h2).imp (fun h=>lt_of_not_ge h) (fun h=>(not_and_or.mp h).imp (fun y=>lt_of_not_ge y) (fun y=>lt_of_not_ge y)))
+  exact Oza (z:=q) (Avh q gate.APS) (uf5 q r.tn) (IlZ q Mh) (BJq q gate.AY1) (ErO q Mh) (Ijx q Mh) (uej q LN.cc) (LUf q Mh) (D1g q Mh) (uiy q b.r0) (uiz q b.r3) (by change ((-110229)+(q.x1+((-1)*q.Lr+(q.x4+q.x5))))<=0;dsimp only [q];linarith only [SP.O1]) (ue8 q r.r3) c6 (uft q AIg) (uiY q bound) b8 b9 (by change (q.Ov+(-50)*q.dt)<=0;dsimp only [q];linarith only [ASk]) b7 (Cfu q r.r1) (Cxs q LN) d8 d9 g7 e1 g8 e4 d0 d1 c7 c0 b0 b1 b2 c1 b3 b4 e2 c2 b5 c3 b6 c9 c4 c5 f5 f6 f8 d6 e3 d7 g2 g3 (uhm q ⟨ht,KG⟩)
  .intro j l g jn jt jo ln lm gn gm failB
   constructor
-  .let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+  .let q:KP:=⟨0,back,Ov,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
    have fst:2*(x 17+x 14)<=2*x 16+x 1-4\/4*(x 17+x 14)<=4*x 16+2*(x 9+x 1-x 13)-x 12-7:=by
-    rcases mv.roof.fst with e|e
+    rcases mv.AAS.fst with e|e
     .left
-     linear_combination e+mv.roof.low
+     linear_combination e+mv.AAS.low
     .right
-     linear_combination e+3*mv.roof.low
-   have cut:=band.cutAll73 (by decide)
-   norm_num at cut
-   have g5:=atom12 q gate.cross3
-   have d9:=atom13 q gate.crossEven73
-   have e0:=atom17 q failB
+     linear_combination e+3*mv.AAS.low
+   have MG:=LN.AKC (by decide)
+   norm_num at MG
+   have g5:=Avh q gate.APS
+   have d9:=A5e q gate.ATI
+   have e0:=AYa q failB
    have e5:=ue8 q r.r3
-   have d0:=udr q b.p10
-   have e6:=uADr q r.r1
-   have d1:=ug9 q b.p12
+   have d0:=udr q b.Nh
+   have e6:=Cfu q r.r1
+   have d1:=ug9 q b.Tb
    have b7:=ud8 q r.r0
-   have c7:=ueo q b.p11
-   have c0:=ueR q b.p17
+   have c7:=ueo q b.Ns
+   have c0:=ueR q b.Oa
    have b0:=ueE q r.r6
    have b1:=uk5 q r.r7
-   have b2:=um4 q cut
-   have d2:=uft q boost0
-   have e8:=uej q band.cc
+   have b2:=um4 q MG
+   have d2:=uft q AIg
+   have e8:=uej q LN.cc
    have b3:=udW q r.dn
    have e9:=uiY q bound
    have f0:=uid q gm
@@ -673,35 +673,35 @@ theorem uCX8 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (ga
    have d3:=umJ q ln
    have b9:=ufe q r.sn
    have c2:=udX q b.p9
-   have b5:=udY q b.p16
-   have b6:=ueC q b.p14
+   have b5:=udY q b.Ox
+   have b6:=ueC q b.OY
    have c9:=udh q b.n0
    have c4:=ueh q b.n1
    have c5:=udt q b.n3
-   have d4:=give21 q prices
-   have f9:=uCLE q prices
-   have d6:=uAyR q prices
+   have d4:=LWu q Mh
+   have f9:=SJc q Mh
+   have d6:=JtF q Mh
    have d7:=uwu q fst
-   have g4:=uCGD q band
-   by_contra! bad
-   obtain ⟨bad0,bad1,bad2,bad3,bad4,bad5,bad6,bad7,bad8,bad9,bad10,bad11⟩:=bad
-   exact done38 (z:=q) (uge q lm) (atom140972 q gate.crossRear9) (boost77x158327 q prices) (half77 q band) (atom4817 q failB) (LF6068 q prices) (uiy q b.r0) (atom30 q fine512) (LF5262 q prices) (unM q (by have v75:=band.mn;norm_num at v75;exact v75)) (atom3 q bad4) (LF5263 q prices) (LF5165 q prices) (atom2 q bad3) (atom6 q bad6) (atom7 q bad7) g5 d9 e0 e5 d0 e6 d1 b7 c7 c0 b0 b1 b2 d2 e8 b3 e9 f0 b4 b8 f3 d3 b9 c2 b5 b6 c9 c4 c5 d4 f9 d6 d7 g4
-  .let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
-   have mn:=band.mn
+   have g4:=M7l q LN
+   by_contra! KG
+   obtain ⟨lY,bad1,bad2,bad3,AYq,bad5,bad6,bad7,Aa6,bad9,bad10,bad11⟩:=KG
+   exact Ozb (z:=q) (ugu q mv.ht) (Ayw q failB) (LGm q Mh) (uge q lm) (A0J q gate.AhO) (OL5 q Mh) (LXM q LN) (Agu q failB) (D1g q Mh) (uiy q b.r0) (BK7 q AWJ) (LUf q Mh) (unM q (by have v75:=LN.mn;norm_num at v75;exact v75)) (A6b q AYq) (Ijx q Mh) (ErO q Mh) (At0 q bad3) (ArN q bad6) (Aru q bad7) g5 d9 e0 e5 d0 e6 d1 b7 c7 c0 b0 b1 b2 d2 e8 b3 e9 f0 b4 b8 f3 d3 b9 c2 b5 b6 c9 c4 c5 d4 f9 d6 d7 g4
+  .let q:KP:=⟨0,back,Ov,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+   have mn:=LN.mn
    norm_num at mn
-   have cut:=band.cutAll73 (by decide)
-   norm_num at cut
-   have a9:=atom9 q gate.crossPlus73
-   have d8:=atom10 q gate.crossFour68
-   have e0:=atom17 q failB
-   have g9:=atom43 q fit.area
+   have MG:=LN.AKC (by decide)
+   norm_num at MG
+   have a9:=Aso q gate.AOL
+   have d8:=Ac7 q gate.AMo
+   have e0:=AYa q failB
+   have g9:=BfY q SP.Ay6
    have b7:=ud8 q r.r0
    have c6:=uen q r.r4
    have b0:=ueE q r.r6
    have b1:=uk5 q r.r7
-   have b2:=um4 q cut
+   have b2:=um4 q MG
    have c1:=unM q mn
-   have d2:=uft q boost0
+   have d2:=uft q AIg
    have b3:=udW q r.dn
    have f1:=ulq q jt
    have c8:=ugu q r.ht
@@ -711,133 +711,133 @@ theorem uCX8 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (ga
    have d3:=umJ q ln
    have f4:=uge q lm
    have b9:=ufe q r.sn
-   have b5:=udY q b.p16
-   have c3:=uhS q b.p13
-   have b6:=ueC q b.p14
-   have d4:=give21 q prices
-   have d5:=uAwh q prices
-   have f7:=uCK5 q prices
-   by_contra! bad
-   exact done39 (z:=q) (uz4 q r.r5) (atom4817 q failB) (guard77x9640 q gate.nqFour76) (half77 q band) (atom12 q gate.cross3) (udh q b.n0) (give76 q prices) (LF6068 q prices) (LF6136 q prices) (uADr q r.r1) (uej q band.cc) (by change ((-1)*q.x13+(q.x15+2*q.x16))<=0;dsimp only [q];linarith only [b.p13]) (LF5263 q prices) (ue8 q r.r3) (uwu q fst) (uwv q shift) (uCGD q band) (uwd q b.r2) (uiY q bound) (atom30 q fine512) (uAyR q prices) (by change ((-20272)+(q.x4+q.x5))<=0;dsimp only [q];linarith only [fit.low]) (by change ((-348200)+(q.x1+(3*q.x4+3*q.x5)))<=0;dsimp only [q];linarith only [fit.range]) (LF5162 q prices) (LF5165 q prices) (by change (-1)*q.j<=0;dsimp only [q];linarith only [jn]) a9 d8 e0 g9 b7 c6 b0 b1 b2 c1 (ugM q bad) d2 b3 f1 c8 b4 f2 b8 d3 f4 b9 b5 c3 b6 d4 d5 f7
-theorem uDfP {x:ℕ->ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
- (b:Plain53 x z)
+   have b5:=udY q b.Ox
+   have c3:=uhS q b.PE
+   have b6:=ueC q b.OY
+   have d4:=LWu q Mh
+   have d5:=MzP q Mh
+   have f7:=SIf q Mh
+   by_contra! KG
+   exact Ozc (z:=q) (uqA q mv.core.uii.hz) (HRu q Mh) (LGm q Mh) (uz4 q r.r5) (Agu q failB) (Ah4 q gate.AMw) (LXM q LN) (Avh q gate.APS) (udh q b.n0) (IlZ q Mh) (D1g q Mh) (LU3 q Mh) (Cfu q r.r1) (uej q LN.cc) (by change ((-1)*q.LU+(q.KN+2*q.La))<=0;dsimp only [q];linarith only [b.PE]) (Ijx q Mh) (ue8 q r.r3) (uwu q fst) (uwv q shift) (M7l q LN) (uwd q b.r2) (uiY q bound) (BK7 q AWJ) (JtF q Mh) (by change ((-20272)+(q.x4+q.x5))<=0;dsimp only [q];linarith only [SP.low]) (by change ((-348500)+(q.x1+(3*q.x4+3*q.x5)))<=0;dsimp only [q];linarith only [SP.range]) (EX1 q Mh) (ErO q Mh) (by change (-1)*q.j<=0;dsimp only [q];linarith only [jn]) a9 d8 e0 g9 b7 c6 b0 b1 b2 c1 (ugM q KG) d2 b3 f1 c8 b4 f2 b8 d3 f4 b9 b5 c3 b6 d4 d5 f7
+theorem Sz1 {x:ℕ->ℚ} {z back:ℚ} (RU:Geo74 x) (gate:AMn x z)
+ (b:BAw x z)
  (ri:upy x) (le:uo1 x)
- (aux:T60.uAYk 128 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) z (x 15) (x 16) (x 17) (x 19))
- (w:upH .even 128 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Fits60 x z:=by
- obtain ⟨joint,cr,band,⟨flat,bill⟩,prices⟩:=aux.2 (by decide)
+ (aux:T60.FXB 128 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) z (x 15) (x 16) (x 17) (x 19))
+ (w:upH .even 128 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):AZj x z:=by
+ obtain ⟨joint,cr,LN,⟨flat,AAO⟩,Mh⟩:=aux.2 (by decide)
  let xr:ℚ:=0
  let sr:ℚ:=0
- have fee:Fee53 .even ((x 18-x 19)/2) (x 15-2*x 19) 0 sr:=rfl
- let q:Site74:=⟨0,back,0,0,cr,0,0,0,0,0,0,joint,0,0,0,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
- have _s:=by simpa only [q,shift76] using prices
- have _g:=atom11130 q gate.crossEven73x77
- have _g0:=BF9017 q gate.crossEven75
- have _g1:=atom18 q gate.short63
- have eb76:F9045 q:=by cases flat with | false => right;have e:=bill ⟨0,0,0,50000000,0,0,0,0,-50000000,50000000,50000000,-100000000⟩ (by exact ⟨by intro h;first | contradiction | decide,rfl⟩);norm_num [T60.EvenLine74.total] at e;change (1048578+((-4)*q.x15+((-2)*q.x16+((-3)*q.x17+(2*q.x18+(q.x19+((-2)*q.x27+((-4)*q.x4+((-4)*q.x5+2*q.x8)))))))))<=0;dsimp only [q];linarith only [e] | true => left;have e:=bill ⟨-100000000,0,25000000,25000000,0,-25000000,25000000,0,0,0,-50000000,0⟩ (by exact ⟨by intro h;first | contradiction | decide,rfl⟩);norm_num [T60.EvenLine74.total] at e;change (1048576+((-2)*q.cr+((-1)*q.x10+((-2)*q.x14+((-2)*q.x15+((-2)*q.x17+(q.x18+(q.x19+(4*q.x27+(-8)*q.x4)))))))))<=0;dsimp only [q];linarith only [e]
+ have MO:CXC .even ((x 18-x 19)/2) (x 15-2*x 19) 0 sr:=rfl
+ let q:KP:=⟨0,back,0,0,cr,0,0,0,0,0,0,joint,0,0,0,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+ have _s:=by simpa only [q,AAl] using Mh
+ have _g:=BJq q gate.AY1
+ have _g0:=Cp5 q gate.BTg
+ have _g1:=BCf q gate.AP7
+ have C1A:C7A q:=by cases flat with | false=>right;have e:=AAO ⟨0,0,0,50000000,0,0,0,0,-50000000,50000000,50000000,-100000000⟩ (by exact ⟨by intro h;first | contradiction | decide,rfl⟩);norm_num [T60.A8M.total] at e;change (1048578+((-4)*q.KN+((-2)*q.La+((-3)*q.Ku+(2*q.KV+(q.KL+((-2)*q.Lr+((-4)*q.x4+((-4)*q.x5+2*q.x8)))))))))<=0;dsimp only [q];linarith only [e] | true=>left;have e:=AAO ⟨-100000000,0,25000000,25000000,0,-25000000,25000000,0,0,0,-50000000,0⟩ (by exact ⟨by intro h;first | contradiction | decide,rfl⟩);norm_num [T60.A8M.total] at e;change (1048576+((-2)*q.cr+((-1)*q.KW+((-2)*q.Kp+((-2)*q.KN+((-2)*q.Ku+(q.KV+(q.KL+(4*q.Lr+(-8)*q.x4)))))))))<=0;dsimp only [q];linarith only [e]
  have ht:(0:ℚ)=0:=rfl
  have shift:x 11+4<=x 1+x 13\/x 11+2<=2*x 12+2*x 13:=by
-  rcases geo.degrees.shifted with e|e
+  rcases RU.degrees.AHX with e|e
   .left
    unfold terminalSmall.ut8 at e
    linear_combination e
   .right
    unfold terminalSmall.umR at e
    linear_combination e
- have mn:=band.mn
+ have mn:=LN.mn
  norm_num at mn
- have cut:=band.cutAll73 (by decide)
- norm_num at cut
- have fine128:=band.fine (by decide)
- have a9:=atom9 q gate.crossPlus73
- have e7:=atom10 q gate.crossFour68
- have f2:=atom11 q gate.crossFour73
- have e3:=atom12 q gate.cross3
- have d4:=atom13 q gate.crossEven73
- have e8:=atom19 q gate.short41b
- have e9:=atom20 q gate.wr72
- have c5:=atom28 q fine128
- have d7:=udf q b.p15
- have d8:=udr q b.p10
- have d1:=ug9 q b.p12
- have b0:=ueo q b.p11
- have b1:=ueR q b.p17
+ have MG:=LN.AKC (by decide)
+ norm_num at MG
+ have BF1:=LN.ABP (by decide)
+ have a9:=Aso q gate.AOL
+ have e7:=Ac7 q gate.AMo
+ have f2:=ALT q gate.AEZ
+ have e3:=Avh q gate.APS
+ have d4:=A5e q gate.ATI
+ have e8:=ATK q gate.AAk
+ have e9:=A4G q gate.AM3
+ have c5:=Bun q BF1
+ have d7:=udf q b.NI
+ have d8:=udr q b.Nh
+ have d1:=ug9 q b.Tb
+ have b0:=ueo q b.Ns
+ have b1:=ueR q b.Oa
  have b2:=uiy q b.r0
  have d9:=uoP q b.r1
  have c2:=uiz q b.r3
- have b3:=umS q cut
+ have b3:=umS q MG
  have c6:=uoQ q mn
  have e0:=u3r q ri
- have c0:=uej q band.cc
+ have c0:=uej q LN.cc
  have b4:=udW q (le_refl 0)
  have b5:=ui6 q ht
  have b6:=udy q (le_refl 0)
- have c7:=ueb q band.cap
+ have c7:=ueb q LN.Kw
  have b7:=udX q b.p9
- have b8:=udY q b.p16
- have c1:=uhS q b.p13
- have c3:=ueC q b.p14
+ have b8:=udY q b.Ox
+ have c1:=uhS q b.PE
+ have c3:=ueC q b.OY
  have f0:=uqA q b.hz
  have b9:=udh q b.n0
  have d5:=ueh q b.n1
  have c8:=udt q b.n3
- have c9:=give75 q _s
- have d0:=uAwQ q _s
- have e4:=uCLK q _s
- have d2:=uAxx q _s
- have c4:=uAx9 q _s
- have e1:=uCLs q _s
- have e2:=uAzD q _s
+ have c9:=LXC q _s
+ have d0:=My9 q _s
+ have e4:=SJh q _s
+ have d2:=M0Q q _s
+ have c4:=Mzl q _s
+ have e1:=SJ2 q _s
+ have e2:=M1D q _s
  have d6:=uwv q shift
- have e5:=u4T q geo.tr.1
- have f1:=uyj q geo.tr.1
- have e6:=uAAm q band
- have d3:=uCFc q band
+ have e5:=u4T q RU.tr.1
+ have f1:=uyj q RU.tr.1
+ have e6:=E1t q LN
+ have d3:=SFI q LN
  constructor
- .by_contra! bad
-  exact uB1F (z:=q) e7 e8 c5 b0 b1 b2 c2 b3 (ugS q bad) c0 b4 b5 b6 b7 b8 c1 b9 c8 c9 c4
- .by_contra! bad
-  exact uB1G (z:=q) _g1 (uf5 q (le_refl 0)) (LF6207 q _s) b9 (LF5166 q _s) c3 c4 d5 (BF9028 q band) a9 e9 c5 b0 b1 b2 c2 b3 (uf9 q bad) c0 b4 b5 b6 c7 b7 b8 c1 c9 d0 e4
- .by_contra! bad
-  exact uB1H (z:=q) (uiN q b.p16) (uuE q rfl) (LF6207 q _s) _g (boost77x20933 q (by simpa only [q,mul_zero,add_zero] using prices) rfl (by norm_num [q])) (usA q geo.tr.2) (u2A q geo.tr.1) (uCEl q band) (uCEm q band) (uAvb q band) e6 (uAeu q geo.tr.1) (BF8048 q band) (BF9039 q band) (by change (-1)*q.dt<=0;norm_num[q]) (LF6145 q _s) (LF6144 q _s) d5 e0 d7 d8 (ud3 q b.p8) (LF6204 q _s) e2 (LF6205 q _s) _g0 eb76 e3 c6 b7 (LF5036 q _s) (LF5035 q _s) c7 (LF5038 q _s) d1 c3 c9 d6 d3 d4 c5 (atom34 q bad) b0 b1 b2 d9 c2 b3 c0 b4 b5 b6 b8 c1 b9 c8 d0 d2 e1
- .by_contra! bad
-  exact uB1I (z:=q) a9 e9 b0 b1 b2 c2 b3 (ugA q bad) c0 b4 b5 b6 c7 b7 b8 c1 b9 c9 e4 c4
- .by_contra! bad
-  exact uB1J (z:=q) (atom11 q gate.crossFour73) e3 b0 b1 b2 c2 b3 c6 (ugL q bad) b4 b5 b6 c7 b7 b8 c1 c3 b9 d0 c4
- .by_contra! bad
-  exact uB1K (z:=q) _g (LF6144 q _s) e0 c9 (LF6145 q _s) _g0 eb76 d8 e3 c6 (by change (q.x11+((-2)*q.x14+((-2)*q.x15+((-2)*q.x16+((-1)*q.x17+q.x18)))))<=0;dsimp only [q];linarith only [b.p16]) (LF5035 q _s) c7 (by change (-1)*q.dt<=0;norm_num[q]) (LF5038 q _s) (LF5036 q _s) d1 (LF5039 q _s) d7 b7 (ud3 q b.p8) d5 c3 (uwd q b.r2) d6 d3 (BF8003 q geo.tr.1) (BF8004 q geo.tr.2) (BF8034 q band) (BF8039 q band) (BF8037 q band) d4 c5 b0 b1 b2 d9 c2 b3 (ugK q bad) c0 b4 b5 b6 b8 c1 b9 c8 d0 d2 e1
- .by_contra! bad
-  exact uB1L (z:=q) d7 d8 d6 e0 b7 d5 (LF6205 q _s) (LF6144 q _s) d1 c7 c3 c9 d0 e2 (by change ((-1)*q.x13+(q.x15+2*q.x16))<=0;dsimp only [q];linarith only [b.p13]) eb76 e3 d4 c5 b0 b1 b2 d9 c2 b3 (ugJ q bad) c0 b4 b5 b6 b8 c1 b9 c8 d2 e1
- .by_contra! bad
-  exact uB1M (z:=q) e7 e8 c5 b0 b1 b2 c2 b3 (ugC q bad) c0 b4 b5 b6 b7 b8 c1 b9 c8 c9 c4
- .by_contra! bad
-  exact uB1N (z:=q) d4 c5 d1 b0 b1 b2 c2 b3 c6 (ugE q bad) e0 c0 b4 b5 b6 b7 b8 c3 b9 d2 c4 e2 f1
- .by_contra! bad
-  exact uBtJ (z:=q) e7 d4 e8 c5 d1 b0 b1 b2 d9 b3 c6 (ugB q bad) c0 b4 b5 b6 b7 b8 c1 c3 f0 b9 c8 d2 c4 e2 d6 e5
- .by_contra! bad
-  have badx23:=le_trans (add_le_add (le_refl _) (le_trans (le_max_right (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
-  have bad75:=le_trans (add_le_add (le_refl _) (le_max_right _ _)) bad
-  have badx6:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
-  exact uB1O (z:=q) c7 (guard77x9642 q gate.cross22) (LF6207 q _s) d4 (LF5038 q _s) (by change (q.x11+((-2)*q.x14+((-2)*q.x15+((-2)*q.x16+((-1)*q.x17+q.x18)))))<=0;dsimp only [q];linarith only [b.p16]) c1 (atom4823 q badx6) _g1 c4 (LF6208 q _s) d6 e5 (BF9002 q geo.tr.1) (BF9003 q geo.tr.2) (BF9028 q band) (BF9048 q band) (BF9044 q band) (BF9018 q band) eb76 d0 (by change (-1)*q.dt<=0;norm_num[q]) (LF5166 q _s) (ud3 q b.p8) c0 d3 (BF8039 q band) a9 e9 c5 d7 d8 b0 b1 b2 b3 c6 (uhRWide q b.n3 badx6) b4 b5 b6 b7 b8 c3 b9 d5 e4 d3 e6
- .by_contra! bad
-  obtain ⟨badL,badR⟩:=bad
-  exact uB1P (z:=q) (uuE q rfl) _g (boost77x20933 q (by simpa only [q,mul_zero,add_zero] using prices) rfl (by norm_num [q])) e3 b0 b2 b3 c6 c4 (LF5036 q _s) d1 e5 d4 c5 b1 c2 (umf q badR) (ugj q badL) c0 b4 b5 b6 b7 b8 c1 c3 b9 c8 d0 d2 e1
-theorem uCX9 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
- (fit:Fits60 x z) (mv:Move48 x z ee db dt du ix sl back) (bound:du<=db) (boost0:0<=boost) (boostT:boost<=50*dt)
+ .by_contra! KG
+  exact RXg (z:=q) e7 e8 c5 b0 b1 b2 c2 b3 (ugS q KG) c0 b4 b5 b6 b7 b8 c1 b9 c8 c9 c4
+ .by_contra! KG
+  exact RXh (z:=q) _g1 (uf5 q (le_refl 0)) (FHR q _s) b9 (LT9 q _s) c3 c4 d5 (DPn q LN) a9 e9 c5 b0 b1 b2 c2 b3 (uf9 q KG) c0 b4 b5 b6 c7 b7 b8 c1 c9 d0 e4
+ .by_contra! KG
+  exact RXi (z:=q) (ujr q (by change x 8-z-(2*0+0)≤x 8-z;simp)) (BmF q gate.BmK) (LIk q flat AAO) (uiN q b.Ox) (uuE q rfl) (FHR q _s) _g (LFB q (by simpa only [q,mul_zero,add_zero] using Mh) rfl (by norm_num [q])) (usA q RU.tr.2) (u2A q RU.tr.1) (EOm q LN) (E2A q LN) (DUV q LN) e6 (DUU q RU.tr.1) (Fny q LN) (Daj q LN) (by change (-1)*q.dt<=0;norm_num[q]) (HY9 q _s) (IkA q _s) d5 e0 d7 d8 (ud3 q b.p8) (LVJ q _s) e2 (IkK q _s) _g0 C1A e3 c6 b7 (FoA q _s) (HYC q _s) c7 (HYD q _s) d1 c3 c9 d6 d3 d4 c5 (AmE q KG) b0 b1 b2 d9 c2 b3 c0 b4 b5 b6 b8 c1 b9 c8 d0 d2 e1
+ .by_contra! KG
+  exact RXj (z:=q) e8 c5 c6 c3 (FHR q _s) (BJo q gate.A5f) (BhQ q gate.Bce) (Dyv q LN) (EGM q LN) a9 e9 b0 b1 b2 c2 b3 (ugA q KG) c0 b4 b5 b6 c7 b7 b8 c1 b9 c9 e4 c4
+ .by_contra! KG
+  exact RXk (z:=q) d9 c0 (LXC q _s) (Ah4 q gate.AMw) (BJo q gate.A5f) (ALT q gate.AEZ) e3 b0 b1 b2 c2 b3 c6 (ugL q KG) b4 b5 b6 c7 b7 b8 c1 c3 b9 d0 c4
+ .by_contra! KG
+  exact RXl (z:=q) (Fkh q gate.Fk7) (DzQ q gate.DzX) (LIk q flat AAO) _g (IkA q _s) e0 c9 (HY9 q _s) _g0 C1A d8 e3 c6 (by change (q.LH+((-2)*q.Kp+((-2)*q.KN+((-2)*q.La+((-1)*q.Ku+q.KV)))))<=0;dsimp only [q];linarith only [b.Ox]) (HYC q _s) c7 (by change (-1)*q.dt<=0;norm_num[q]) (HYD q _s) (FoA q _s) d1 (LTk q _s) d7 b7 (ud3 q b.p8) d5 c3 (uwd q b.r2) d6 d3 (DPl q RU.tr.1) (CHE q RU.tr.2) (HXw q LN) (HXy q LN) (Fnx q LN) d4 c5 b0 b1 b2 d9 c2 b3 (ugK q KG) c0 b4 b5 b6 b8 c1 b9 c8 d0 d2 e1
+ .by_contra! KG
+  exact RXm (z:=q) (Epe q gate.Epq) d7 d8 d6 e0 b7 d5 (IkK q _s) (IkA q _s) d1 c7 c3 c9 d0 e2 (by change ((-1)*q.LU+(q.KN+2*q.La))<=0;dsimp only [q];linarith only [b.PE]) C1A e3 d4 c5 b0 b1 b2 d9 c2 b3 (ugJ q KG) c0 b4 b5 b6 b8 c1 b9 c8 d2 e1
+ .by_contra! KG
+  exact RXn (z:=q) e9 (BhQ q gate.Bce) (OW9 q rfl rfl (by simpa only [q,AAl] using Mh)) e7 e8 c5 b0 b1 b2 c2 b3 (ugC q KG) c0 b4 b5 b6 b7 b8 c1 b9 c8 c9 c4
+ .by_contra! KG
+  exact RXo (z:=q) d4 c5 d1 b0 b1 b2 c2 b3 c6 (ugE q KG) e0 c0 b4 b5 b6 b7 b8 c3 b9 d2 c4 e2 f1
+ .by_contra! KG
+  exact R1Q (z:=q) e7 d4 e8 c5 d1 b0 b1 b2 d9 b3 c6 (ugB q KG) c0 b4 b5 b6 b7 b8 c1 c3 f0 b9 c8 d2 c4 e2 d6 e5
+ .by_contra! KG
+  have ARS:=le_trans (add_le_add (le_refl _) (le_trans (le_max_right (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) KG)
+  have AQ9:=le_trans (add_le_add (le_refl _) (le_max_right _ _)) KG
+  have AQd:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) KG)
+  exact RXp (z:=q) c7 (BrY q gate.Asj) (FHR q _s) d4 (HYD q _s) (by change (q.LH+((-2)*q.Kp+((-2)*q.KN+((-2)*q.La+((-1)*q.Ku+q.KV)))))<=0;dsimp only [q];linarith only [b.Ox]) c1 (B9C q AQd) _g1 c4 (Oxc q _s) d6 e5 (BO5 q RU.tr.1) (BMG q RU.tr.2) (DPn q LN) (FHD q LN) (Fn3 q LN) (ErH q LN) C1A d0 (by change (-1)*q.dt<=0;norm_num[q]) (LT9 q _s) (ud3 q b.p8) c0 d3 (HXy q LN) a9 e9 c5 d7 d8 b0 b1 b2 b3 c6 (Atx q b.n3 AQd) b4 b5 b6 b7 b8 c3 b9 d5 e4 d3 e6
+ .by_contra! KG
+  obtain ⟨AMA,Aeu⟩:=KG
+  exact RXq (z:=q) d8 d9 d5 (FHR q _s) (Fkh q gate.Fk7) (DzQ q gate.DzX) (OXG q rfl rfl (by simpa only [q,AAl] using Mh)) (CLr q RU.degrees.AHX rfl) (BIb q RU.tr.2) (uuE q rfl) _g (LFB q (by simpa only [q,mul_zero,add_zero] using Mh) rfl (by norm_num [q])) e3 b0 b2 b3 c6 c4 (FoA q _s) d1 e5 d4 c5 b1 c2 (umf q Aeu) (ugj q AMA) c0 b4 b5 b6 b7 b8 c1 c3 b9 c8 d0 d2 e1
+theorem SP5 {x:ℕ->ℚ} {z ee db dt du ix sl back Ov:ℚ} (RU:Geo74 x) (gate:AMn x z)
+ (SP:AZj x z) (mv:A1i x z ee db dt du ix sl back) (bound:du<=db) (AIg:0<=Ov) (ASk:Ov<=50*dt)
  (ri:upy x) (le:uo1 x)
- (aux:T60.uAYk 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) z (x 15) (x 16) (x 17) (x 19))
- (w:upH .even 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back boost:=by
+ (aux:T60.FXB 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) z (x 15) (x 16) (x 17) (x 19))
+ (w:upH .even 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back Ov:=by
  have b:=mv.core.uii
- have r:=mv.base53
- obtain ⟨joint,cr,band,⟨flat,bill⟩,prices⟩:=aux.2 (by decide)
+ have r:=mv.A90
+ obtain ⟨joint,cr,LN,⟨flat,AAO⟩,Mh⟩:=aux.2 (by decide)
  let xr:ℚ:=0
  let sr:ℚ:=0
- have fee:Fee53 .even ((x 18-x 19)/2) (x 15-2*x 19) 0 sr:=rfl
- let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,0,ix,0,joint,0,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
- have _g:=guard77x9640 q gate.nqFour76
- have _g0:=atom11 q gate.crossFour73
- have eb76:F9045 q:=by cases flat with | false => right;have e:=bill ⟨0,0,0,50000000,0,0,0,0,-50000000,50000000,50000000,-100000000⟩ (by exact ⟨by intro h;first | contradiction | decide,rfl⟩);norm_num [T60.EvenLine74.total] at e;change (1048578+((-4)*q.x15+((-2)*q.x16+((-3)*q.x17+(2*q.x18+(q.x19+((-2)*q.x27+((-4)*q.x4+((-4)*q.x5+2*q.x8)))))))))<=0;dsimp only [q];linarith only [e] | true => left;have e:=bill ⟨-100000000,0,25000000,25000000,0,-25000000,25000000,0,0,0,-50000000,0⟩ (by exact ⟨by intro h;first | contradiction | decide,rfl⟩);norm_num [T60.EvenLine74.total] at e;change (1048576+((-2)*q.cr+((-1)*q.x10+((-2)*q.x14+((-2)*q.x15+((-2)*q.x17+(q.x18+(q.x19+(4*q.x27+(-8)*q.x4)))))))))<=0;dsimp only [q];linarith only [e]
+ have MO:CXC .even ((x 18-x 19)/2) (x 15-2*x 19) 0 sr:=rfl
+ let q:KP:=⟨0,back,Ov,0,cr,db,dt,du,0,ix,0,joint,0,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+ have _g:=Ah4 q gate.AMw
+ have _g0:=ALT q gate.AEZ
+ have C1A:C7A q:=by cases flat with | false=>right;have e:=AAO ⟨0,0,0,50000000,0,0,0,0,-50000000,50000000,50000000,-100000000⟩ (by exact ⟨by intro h;first | contradiction | decide,rfl⟩);norm_num [T60.A8M.total] at e;change (1048578+((-4)*q.KN+((-2)*q.La+((-3)*q.Ku+(2*q.KV+(q.KL+((-2)*q.Lr+((-4)*q.x4+((-4)*q.x5+2*q.x8)))))))))<=0;dsimp only [q];linarith only [e] | true=>left;have e:=AAO ⟨-100000000,0,25000000,25000000,0,-25000000,25000000,0,0,0,-50000000,0⟩ (by exact ⟨by intro h;first | contradiction | decide,rfl⟩);norm_num [T60.A8M.total] at e;change (1048576+((-2)*q.cr+((-1)*q.KW+((-2)*q.Kp+((-2)*q.KN+((-2)*q.Ku+(q.KV+(q.KL+(4*q.Lr+(-8)*q.x4)))))))))<=0;dsimp only [q];linarith only [e]
  have shift:x 11+4<=x 1+x 13\/x 11+2<=2*x 12+2*x 13:=by
-  rcases geo.degrees.shifted with e|e
+  rcases RU.degrees.AHX with e|e
   .left
    unfold terminalSmall.ut8 at e
    linear_combination e
@@ -845,113 +845,113 @@ theorem uCX9 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (ga
    unfold terminalSmall.umR at e
    linear_combination e
  have fst:2*(x 17+x 14)<=2*x 16+x 1-4\/4*(x 17+x 14)<=4*x 16+2*(x 9+x 1-x 13)-x 12-7:=by
-  rcases mv.roof.fst with e|e
+  rcases mv.AAS.fst with e|e
   .left
-   linear_combination e+mv.roof.low
+   linear_combination e+mv.AAS.low
   .right
-   linear_combination e+3*mv.roof.low
- have mn:=band.mn
+   linear_combination e+3*mv.AAS.low
+ have mn:=LN.mn
  norm_num at mn
- have cut:=band.cutAll73 (by decide)
- norm_num at cut
- have fine128:=band.fine (by decide)
- have a8:=atom8 q gate.cross15
- have e3:=atom10 q gate.crossFour68
- have h6:=atom11 q gate.crossFour73
- have h7:=atom12 q gate.cross3
- have e6:=atom13 q gate.crossEven73
- have h8:=atom19 q gate.short41b
- have e8:=atom21 q fit.spread
- have d1:=atom28 q fine128
- have e4:=atom35 q fit.volume
- have e5:=atom43 q fit.area
- have f7:=udf q b.p15
- have d2:=udr q b.p10
- have d3:=ug9 q b.p12
+ have MG:=LN.AKC (by decide)
+ norm_num at MG
+ have BF1:=LN.ABP (by decide)
+ have a8:=A0M q gate.AZF
+ have e3:=Ac7 q gate.AMo
+ have h6:=ALT q gate.AEZ
+ have h7:=Avh q gate.APS
+ have e6:=A5e q gate.ATI
+ have h8:=ATK q gate.AAk
+ have e8:=HZc q SP.Bjy
+ have d1:=Bun q BF1
+ have e4:=CRa q SP.volume
+ have e5:=BfY q SP.Ay6
+ have f7:=udf q b.NI
+ have d2:=udr q b.Nh
+ have d3:=ug9 q b.Tb
  have c1:=ud8 q r.r0
  have d4:=uen q r.r4
- have c8:=ueo q b.p11
- have c2:=ueR q b.p17
+ have c8:=ueo q b.Ns
+ have c2:=ueR q b.Oa
  have b0:=ueE q r.r6
  have b1:=uk5 q r.r7
- have b2:=umS q cut
+ have b2:=umS q MG
  have c3:=uoQ q mn
  have e9:=u3r q ri
- have b3:=uej q band.cc
+ have b3:=uej q LN.cc
  have b4:=udW q r.dn
  have f0:=uf5 q r.tn
  have d6:=ugu q r.ht
  have b5:=udy q r.un
  have f1:=ujs q r.ixn
  have c4:=ufd q r.ha
- have f2:=ueb q band.cap
+ have f2:=ueb q LN.Kw
  have c5:=ufe q r.sn
  have c9:=udX q b.p9
- have b6:=udY q b.p16
- have g3:=ujf q b.p13
- have b7:=uhS q b.p13
- have b8:=ueC q b.p14
+ have b6:=udY q b.Ox
+ have g3:=ujf q b.PE
+ have b7:=uhS q b.PE
+ have b8:=ueC q b.OY
  have c0:=udh q b.n0
  have c6:=ueh q b.n1
  have b9:=udt q b.n3
- have g4:=uAwQ q prices
- have d9:=uAwY q prices
- have c7:=uAfh q prices
- have e0:=uAwt q prices
- have e1:=uAxm q prices
- have f3:=uAxx q prices
- have g7:=uAzD q prices
- have f4:=uAez q band
- have e2:=u0O q band
+ have g4:=My9 q Mh
+ have d9:=MzH q Mh
+ have c7:=Jnf q Mh
+ have e0:=MzY q Mh
+ have e1:=M0J q Mh
+ have f3:=M0Q q Mh
+ have g7:=M1D q Mh
+ have f4:=JnT q LN
+ have e2:=u0O q LN
  have d0:=uwu q fst
  have f5:=uwv q shift
- have f6:=uCGE q band
- have g8:=uCGF q band
- have g9:=u4T q geo.tr.1
- have h0:=uAAn q geo.tr.2
+ have f6:=SFr q LN
+ have g8:=SFs q LN
+ have g9:=u4T q RU.tr.1
+ have h0:=CUN q RU.tr.2
  constructor
- .by_contra! bad
-  exact done40 (z:=q) _g b9 (LF6205 q prices) (LF6204 q prices) (LF6260 q prices) (BF9028 q band) c3 c6 (LF5264 q prices) (LF5265 q prices) (LF5266 q prices) (uADr q r.r1) (atom9 q gate.crossPlus73) (by change (3+(7*q.ix+((-2)*q.x1+2*q.x13)))<=0;dsimp only [q];linarith only [mv.roof.lq]) (LF5036 q prices) b8 (ue8 q r.r3) f4 d0 f5 f6 (BF8037 q band) e3 _g0 d1 e4 e5 c1 d4 c2 b0 b1 b2 (ugDOld77 q mv.tn bad) b3 b4 d6 b5 c4 c5 b6 b7 c0 g7
- .by_contra! bad
-  exact done41 (z:=q) f0 b8 (LF6145 q prices) (LF6207 q prices) (uCEl q band) (uiy q b.r0) (uiz q b.r3) b2 d1 b3 b4 b5 f2 c6 f3 a8 (LF5265 q prices) h8 e5 c8 c2 b0 b1 c3 (ugb q bad) e9 f1 c9 b6 b7 b9
+ .by_contra! KG
+  exact Ozd (z:=q) (CWR q gate.CWW) (OXA q Mh) _g b9 (IkK q Mh) (LVJ q Mh) (Oxx q Mh) (DPn q LN) c3 c6 (OxL q Mh) (LUg q Mh) (OxM q Mh) (Cfu q r.r1) (Aso q gate.AOL) (by change (3+(7*q.ix+((-2)*q.x1+2*q.LU)))<=0;dsimp only [q];linarith only [mv.AAS.lq]) (FoA q Mh) b8 (ue8 q r.r3) f4 d0 f5 f6 (Fnx q LN) e3 _g0 d1 e4 e5 c1 d4 c2 b0 b1 b2 (AlP q mv.tn KG) b3 b4 d6 b5 c4 c5 b6 b7 c0 g7
+ .by_contra! KG
+  exact Oze (z:=q) f0 b8 (HY9 q Mh) (FHR q Mh) (EOm q LN) (uiy q b.r0) (uiz q b.r3) b2 d1 b3 b4 b5 f2 c6 f3 a8 (LUg q Mh) h8 e5 c8 c2 b0 b1 c3 (ugb q KG) e9 f1 c9 b6 b7 b9
  .intro hd ht hu hi
-  by_contra bad0
-  obtain ⟨h1,h2⟩:=not_or.mp bad0
-  have bad:=And.intro (lt_of_not_ge h1) ((not_and_or.mp h2).imp (fun h=>lt_of_not_ge h) (fun h=>(not_and_or.mp h).imp (fun y=>lt_of_not_ge y) (fun y=>lt_of_not_ge y)))
-  exact done42 (z:=q) (LF6145 q prices) (LF6207 q prices) _g (guard77x9642 q gate.cross22) (atom11130 q gate.crossEven73x77) c3 (uiz q b.r3) (uiy q b.r0) (by change ((-108829)+(q.x1+((-1)*q.x27+(q.x4+q.x5))))<=0;dsimp only [q];linarith only [fit.gap]) (LF5035 q prices) a8 e3 _g0 h7 e6 e8 d1 e4 f7 d2 d3 c8 c2 b0 b1 b2 e9 b3 b4 f0 b5 f1 f2 c9 b6 g3 b7 b8 c0 c6 b9 g4 d9 c7 e0 e1 f3 d0 f5 f6 f4 g8 e2 g9 h0 (utf q ⟨ht,bad⟩)
+  by_contra lY
+  obtain ⟨h1,h2⟩:=not_or.mp lY
+  have KG:=And.intro (lt_of_not_ge h1) ((not_and_or.mp h2).imp (fun h=>lt_of_not_ge h) (fun h=>(not_and_or.mp h).imp (fun y=>lt_of_not_ge y) (fun y=>lt_of_not_ge y)))
+  exact Ozf (z:=q) (HY9 q Mh) (FHR q Mh) _g (BrY q gate.Asj) (BJq q gate.AY1) c3 (uiz q b.r3) (uiy q b.r0) (by change ((-110229)+(q.x1+((-1)*q.Lr+(q.x4+q.x5))))<=0;dsimp only [q];linarith only [SP.O1]) (HYC q Mh) a8 e3 _g0 h7 e6 e8 d1 e4 f7 d2 d3 c8 c2 b0 b1 b2 e9 b3 b4 f0 b5 f1 f2 c9 b6 g3 b7 b8 c0 c6 b9 g4 d9 c7 e0 e1 f3 d0 f5 f6 f4 g8 e2 g9 h0 (utf q ⟨ht,KG⟩)
  .intro j l g jn jt jo ln lm gn gm failB
   constructor
-  .let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+  .let q:KP:=⟨0,back,Ov,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
    have fst:2*(x 17+x 14)<=2*x 16+x 1-4\/4*(x 17+x 14)<=4*x 16+2*(x 9+x 1-x 13)-x 12-7:=by
-    rcases mv.roof.fst with e|e
+    rcases mv.AAS.fst with e|e
     .left
-     linear_combination e+mv.roof.low
+     linear_combination e+mv.AAS.low
     .right
-     linear_combination e+3*mv.roof.low
-   have mn:=band.mn
+     linear_combination e+3*mv.AAS.low
+   have mn:=LN.mn
    norm_num at mn
-   have cut:=band.cutAll73 (by decide)
-   norm_num at cut
-   have fine128:=band.fine (by decide)
-   have h6:=atom11 q gate.crossFour73
-   have e6:=atom13 q gate.crossEven73
-   have e7:=atom17 q failB
-   have e8:=atom21 q fit.spread
-   have d1:=atom28 q fine128
-   have e4:=atom35 q fit.volume
+   have MG:=LN.AKC (by decide)
+   norm_num at MG
+   have BF1:=LN.ABP (by decide)
+   have h6:=ALT q gate.AEZ
+   have e6:=A5e q gate.ATI
+   have e7:=AYa q failB
+   have e8:=HZc q SP.Bjy
+   have d1:=Bun q BF1
+   have e4:=CRa q SP.volume
    have f8:=ue8 q r.r3
-   have d2:=udr q b.p10
-   have f9:=uADr q r.r1
-   have d3:=ug9 q b.p12
+   have d2:=udr q b.Nh
+   have f9:=Cfu q r.r1
+   have d3:=ug9 q b.Tb
    have c1:=ud8 q r.r0
-   have c8:=ueo q b.p11
-   have c2:=ueR q b.p17
+   have c8:=ueo q b.Ns
+   have c2:=ueR q b.Oa
    have b0:=ueE q r.r6
    have b1:=uk5 q r.r7
-   have b2:=umS q cut
+   have b2:=umS q MG
    have c3:=uoQ q mn
-   have d5:=uft q boost0
-   have b3:=uej q band.cc
+   have d5:=uft q AIg
+   have b3:=uej q LN.cc
    have b4:=udW q r.dn
    have g0:=uid q gm
    have b5:=udy q r.un
@@ -961,37 +961,37 @@ theorem uCX9 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (ga
    have d8:=uge q lm
    have c5:=ufe q r.sn
    have c9:=udX q b.p9
-   have b6:=udY q b.p16
-   have b7:=uhS q b.p13
-   have b8:=ueC q b.p14
+   have b6:=udY q b.Ox
+   have b7:=uhS q b.PE
+   have b8:=ueC q b.OY
    have c0:=udh q b.n0
    have c6:=ueh q b.n1
    have b9:=udt q b.n3
-   have d9:=uAwY q prices
-   have c7:=uAfh q prices
-   have e0:=uAwt q prices
-   have e1:=uAxm q prices
-   have e2:=u0O q band
+   have d9:=MzH q Mh
+   have c7:=Jnf q Mh
+   have e0:=MzY q Mh
+   have e1:=M0J q Mh
+   have e2:=u0O q LN
    have d0:=uwu q fst
-   have h3:=uAvk q band
-   have h4:=uAvl q band
-   have h5:=uCGG q band
-   by_contra! bad
-   obtain ⟨bad0,bad1,bad2,bad3,bad4,bad5,bad6,bad7,bad8,bad9,bad10,bad11⟩:=bad
-   exact done43 (z:=q) (uwd q b.r2) (atom4818 q bad8) (LF5035 q prices) (guard77x9640 q gate.nqFour76) (atom11130 q gate.crossEven73x77) (boost77x20425 q prices) (boost77x25472 q prices) (boost77x39601 q prices) (atom140972 q gate.crossRear9) (boost77x160522 q prices) (uAet q band) (span128x77 q band) (LF6244 q prices) (atom4817 q failB) (LF6245 q prices) (udf q b.p15) (atom43 q fit.area) (by change ((-108829)+(q.x1+((-1)*q.x27+(q.x4+q.x5))))<=0;dsimp only [q];linarith only [fit.gap]) (by change ((-32500)+(2*q.x1+((-3)*q.x27+(4*q.x4+4*q.x5))))<0;dsimp only [q];linarith only [fit.width]) (ugu q r.ht) (BF9039 q band) (BF9060 q band) (BF9057 q band) (BF9020 q band) eb76 (atom12 q gate.cross3) (uiy q b.r0) (uiz q b.r3) (ujs q r.ixn) (by change ((-1)*q.db+q.du)<=0;dsimp only [q];linarith only [bound]) (LF5036 q prices) (LF5037 q prices) (atom3 q bad4) (atom0 q bad5) (LF5038 q prices) (LF5039 q prices) (BF8004 q geo.tr.2) (BF8009 q band) (BF8010 q band) (BF8011 q band) (atom2 q bad3) (atom5 q bad0) (atom6 q bad6) (atom7 q bad7) (atom11 q gate.crossFour73) e6 e7 e8 d1 e4 f8 d2 f9 d3 c1 c8 c2 b0 b1 b2 c3 d5 b3 b4 g0 b5 c4 d7 g2 d8 c5 c9 b6 b7 b8 c0 c6 b9 d9 c7 e0 e1 d0 h3 h4 h5 e2
-  .let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
-   have cut:=band.cutAll73 (by decide)
-   norm_num at cut
-   have e3:=atom10 q gate.crossFour68
-   have e7:=atom17 q failB
-   have e5:=atom43 q fit.area
+   have h3:=Js4 q LN
+   have h4:=Myd q LN
+   have h5:=SFt q LN
+   by_contra! KG
+   obtain ⟨lY,bad1,bad2,bad3,AYq,bad5,bad6,bad7,Aa6,bad9,bad10,bad11⟩:=KG
+   exact Ozg (z:=q) (Ayw q failB) (OWE q Mh) (uwd q b.r2) (BIZ q Aa6) (HYC q Mh) (Ah4 q gate.AMw) (BJq q gate.AY1) (OOX q Mh) (OOe q Mh) (OOf q Mh) (A0J q gate.AhO) (OL8 q Mh) (GBl q LN) (Ofm q LN) (Oxo q Mh) (Agu q failB) (Oxp q Mh) (udf q b.NI) (BfY q SP.Ay6) (by change ((-110229)+(q.x1+((-1)*q.Lr+(q.x4+q.x5))))<=0;dsimp only [q];linarith only [SP.O1]) (by change ((-37100)+(2*q.x1+((-3)*q.Lr+(4*q.x4+4*q.x5))))<0;dsimp only [q];linarith only [SP.width]) (ugu q r.ht) (Daj q LN) (LTL q LN) (HX3 q LN) (CHF q LN) C1A (Avh q gate.APS) (uiy q b.r0) (uiz q b.r3) (ujs q r.ixn) (by change ((-1)*q.db+q.du)<=0;dsimp only [q];linarith only [bound]) (FoA q Mh) (Ow4 q Mh) (A6b q AYq) (BLA q bad5) (HYD q Mh) (LTk q Mh) (CHE q RU.tr.2) (Owj q LN) (HXs q LN) (LTE q LN) (At0 q bad3) (CRq q lY) (ArN q bad6) (Aru q bad7) (ALT q gate.AEZ) e6 e7 e8 d1 e4 f8 d2 f9 d3 c1 c8 c2 b0 b1 b2 c3 d5 b3 b4 g0 b5 c4 d7 g2 d8 c5 c9 b6 b7 b8 c0 c6 b9 d9 c7 e0 e1 d0 h3 h4 h5 e2
+  .let q:KP:=⟨0,back,Ov,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+   have MG:=LN.AKC (by decide)
+   norm_num at MG
+   have e3:=Ac7 q gate.AMo
+   have e7:=AYa q failB
+   have e5:=BfY q SP.Ay6
    have c1:=ud8 q r.r0
    have d4:=uen q r.r4
    have b0:=ueE q r.r6
    have b1:=uk5 q r.r7
-   have b2:=umS q cut
-   have d5:=uft q boost0
-   have b3:=uej q band.cc
+   have b2:=umS q MG
+   have d5:=uft q AIg
+   have b3:=uej q LN.cc
    have b4:=udW q r.dn
    have d6:=ugu q r.ht
    have b5:=udy q r.un
@@ -1000,125 +1000,125 @@ theorem uCX9 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (ga
    have d7:=ug3 q jn
    have d8:=uge q lm
    have c5:=ufe q r.sn
-   have b6:=udY q b.p16
-   have b7:=uhS q b.p13
-   have b8:=ueC q b.p14
+   have b6:=udY q b.Ox
+   have b7:=uhS q b.PE
+   have b8:=ueC q b.OY
    have c0:=udh q b.n0
    have b9:=udt q b.n3
-   have g5:=uCIm q prices
-   have c7:=uAfh q prices
-   have g6:=uAx9 q prices
-   by_contra! bad
-   exact done44 (z:=q) (ueR q b.p17) (uiz q b.r3) (atom28 q fine128) (ueb q band.cap) (udX q b.p9) (by change ((-20272)+(q.x4+q.x5))<=0;dsimp only [q];linarith only [fit.low]) (by change ((-348200)+(q.x1+(3*q.x4+3*q.x5)))<=0;dsimp only [q];linarith only [fit.range]) (LF5036 q prices) e3 e7 e5 c1 d4 b0 b1 b2 (ugM q bad) d5 b3 b4 d6 b5 g1 c4 d7 d8 c5 b6 b7 b8 c0 b9 g5 c7 g6
-theorem uDfQ {x:ℕ->ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
- (b:Plain53 x z)
+   have g5:=SHc q Mh
+   have c7:=Jnf q Mh
+   have g6:=Mzl q Mh
+   by_contra! KG
+   exact Ozh (z:=q) (ueR q b.Oa) (uiz q b.r3) (Bun q BF1) (ueb q LN.Kw) (udX q b.p9) (by change ((-20272)+(q.x4+q.x5))<=0;dsimp only [q];linarith only [SP.low]) (by change ((-348500)+(q.x1+(3*q.x4+3*q.x5)))<=0;dsimp only [q];linarith only [SP.range]) (FoA q Mh) e3 e7 e5 c1 d4 b0 b1 b2 (ugM q KG) d5 b3 b4 d6 b5 g1 c4 d7 d8 c5 b6 b7 b8 c0 b9 g5 c7 g6
+theorem Sz2 {x:ℕ->ℚ} {z back:ℚ} (RU:Geo74 x) (gate:AMn x z)
+ (b:BAw x z)
  (ri:upy x) (le:uo1 x)
- (w:upH .even 2048 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Fits60 x z:=by
- obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
- let q:Site74:=⟨0,back,0,0,cr,0,0,0,0,0,0,joint,0,0,0,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
- have _s:=by simpa only [q,shift76] using prices
- have _g:=atom11 q gate.crossFour73
- have _g0:=atom18 q gate.short63
- have _g1:=BF9002 q geo.tr.1
+ (w:upH .even 2048 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):AZj x z:=by
+ obtain ⟨joint,cr,xr,sr,LN,MO,Mh⟩:=w
+ let q:KP:=⟨0,back,0,0,cr,0,0,0,0,0,0,joint,0,0,0,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+ have _s:=by simpa only [q,AAl] using Mh
+ have _g:=ALT q gate.AEZ
+ have _g0:=BCf q gate.AP7
+ have _g1:=BO5 q RU.tr.1
  have ht:(0:ℚ)=0:=rfl
- have mn:=band.mn
+ have mn:=LN.mn
  norm_num at mn
- have cut:=band.cutAll73 (by decide)
- norm_num at cut
- have fine2048:=band.fine2048 (by decide)
- have a9:=atom9 q gate.crossPlus73
- have e1:=atom10 q gate.crossFour68
- have e4:=atom11 q gate.crossFour73
- have c9:=atom12 q gate.cross3
- have d7:=atom13 q gate.crossEven73
- have d8:=atom19 q gate.short41b
- have d9:=atom20 q gate.wr72
- have c4:=atom31 q fine2048
- have e2:=udf q b.p15
- have e0:=udr q b.p10
- have b7:=ueo q b.p11
- have b0:=ueR q b.p17
+ have MG:=LN.AKC (by decide)
+ norm_num at MG
+ have AyG:=LN.AyG (by decide)
+ have a9:=Aso q gate.AOL
+ have e1:=Ac7 q gate.AMo
+ have e4:=ALT q gate.AEZ
+ have c9:=Avh q gate.APS
+ have d7:=A5e q gate.ATI
+ have d8:=ATK q gate.AAk
+ have d9:=A4G q gate.AM3
+ have c4:=B9J q AyG
+ have e2:=udf q b.NI
+ have e0:=udr q b.Nh
+ have b7:=ueo q b.Ns
+ have b0:=ueR q b.Oa
  have c1:=uiy q b.r0
  have d4:=uoP q b.r1
  have b8:=uiz q b.r3
- have b1:=um5 q cut
+ have b1:=um5 q MG
  have c2:=unN q mn
- have d0:=uej q band.cc
+ have d0:=uej q LN.cc
  have b2:=udW q (le_refl 0)
  have b3:=ui6 q ht
  have b4:=udy q (le_refl 0)
  have c3:=udX q b.p9
- have b5:=udY q b.p16
- have b9:=uhS q b.p13
- have c0:=ueC q b.p14
+ have b5:=udY q b.Ox
+ have b9:=uhS q b.PE
+ have c0:=ueC q b.OY
  have d1:=ug5 q rfl
  have e3:=uqA q b.hz
  have b6:=udh q b.n0
  have c7:=ueh q b.n1
  have c5:=udt q b.n3
- have d5:=give30 q _s
- have d6:=give46 q _s
- have d2:=give85 q _s rfl
- have c6:=uAww q _s
- have d3:=uCLQ q _s
- have c8:=uAyA q _s
+ have d5:=O1E q _s
+ have d6:=LW3 q _s
+ have d2:=O1R q _s rfl
+ have c6:=Mza q _s
+ have d3:=M7y q _s
+ have c8:=M0Y q _s
  constructor
- .by_contra! bad
-  exact uB1Q (z:=q) e1 d8 c4 b7 b0 c1 b8 b1 (ugS q bad) d0 b2 b3 b4 c3 b5 b9 b6 c5 d5 c8
- .by_contra! bad
-  exact uB1R (z:=q) _g0 c7 (by change (-1)*q.dt<=0;norm_num[q]) (LF6017 q _s) _g c4 b7 b0 c1 b8 b1 c2 (uf9 q bad) b2 b3 b4 c3 b5 b9 c0 d1 b6 d2 c6 c8
- .by_contra! bad
-  exact uB1S (z:=q) b6 c7 (LF6017 q _s) (LF6143 q _s) d7 d4 (by have h:=prices ⟨0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨rfl,rfl,by constructor <;> intros <;> (have u:= ‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Line53.price,Line53.val];first | exact u.q.hc | done)⟩⟩;norm_num [Line53.total] at h;change (-1)*q.cr<=0;dsimp only [q];linarith only [h]) (LF5045 q _s) c9 c4 (atom34 q bad) b7 b0 c1 b8 b1 c2 b2 b3 b4 c3 b5 b9 c0 c5 d6 c6 d3
- .by_contra! bad
-  exact uB1T (z:=q) d9 b6 (LF6017 q _s) a9 d8 c4 b7 b0 c1 b8 b1 c2 (ugA q bad) b2 b3 b4 c3 b5 b9 c0 d5 d3 c8
- .by_contra! bad
-  exact uB1U (z:=q) c9 d7 c5 (by change (-1)*q.dt<=0;norm_num[q]) (LF5045 q _s) a9 c4 b7 b0 c1 b8 b1 c2 (ugL q bad) b2 b3 b4 c3 b5 b9 c0 d1 b6 d2 c6 c8
- .by_contra! bad
-  exact uB1V (z:=q) (LF6017 q _s) (LF6143 q _s) c9 d7 c4 b7 b0 c1 d4 b8 b1 c2 (ugK q bad) b2 b3 b4 b5 b9 c0 b6 c5 c6
- .by_contra! bad
-  exact uB1W (z:=q) e0 (ug9 q b.p12) c7 (atom11130 q gate.crossEven73x77) (usA q geo.tr.2) (u2A q geo.tr.1) (uAeu q geo.tr.1) (BF8012 q band) d4 d0 b6 (LF6143 q _s) (by have h:=prices ⟨0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨rfl,rfl,by constructor <;> intros <;> (have u:= ‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Line53.price,Line53.val];first | exact u.q.hc | done)⟩⟩;norm_num [Line53.total] at h;change (-1)*q.cr<=0;dsimp only [q];linarith only [h]) (LF5045 q _s) c9 c4 b7 b0 c1 b8 b1 c2 (ugJ q bad) b2 b3 b4 c3 b5 b9 c0 c5 d5 c6 d3
- .by_contra! bad
-  exact uB1X (z:=q) a9 d9 c4 b7 b0 c1 b8 b1 c2 (ugC q bad) b2 b3 b4 c3 b5 b9 c0 d1 b6 d5 d2
- .by_contra! bad
-  exact uB1Y (z:=q) c9 (ug9 q b.p12) b7 c1 d0 c8 (LF6017 q _s) (LF6143 q _s) _g1 c6 _g c4 b0 b8 b1 c2 (ugE q bad) b2 b3 b4 c3 b5 b9 c0 b6 c7 c5 d6 d3
- .by_contra! bad
-  exact uBtK (z:=q) c9 (ug9 q b.p12) b7 d4 d0 d1 d2 c8 (LF6017 q _s) _g1 e1 d8 c4 b0 b8 b1 c2 (ugB q bad) b2 b3 b4 b5 b9 c0 e3 b6 c7 c5 d3
- .by_contra! bad
-  have badx23:=le_trans (add_le_add (le_refl _) (le_trans (le_max_right (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
-  have bad75:=le_trans (add_le_add (le_refl _) (le_max_right _ _)) bad
-  have badx6:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
-  exact uB1Z (z:=q) (atom4823 q badx6) _g0 (LF6017 q _s) c4 (by change (-1)*q.dt<=0;norm_num[q]) (LF5045 q _s) (ud3 q b.p8) (BF8013 q band) a9 d9 e2 e0 b7 b0 c1 b1 c2 (uhRWide q b.n3 badx6) b2 b3 b4 c3 b5 c0 d1 b6 c7 d2
- .by_contra! bad
-  obtain ⟨badL,badR⟩:=bad
-  exact uB1a (z:=q) c9 d7 c4 b0 b8 b1 (umf q badR) d0 b2 b3 b4 c3 b5 b9 c0 b6 c5 d6 c6
-theorem uCYA {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
- (fit:Fits60 x z) (mv:Move48 x z ee db dt du ix sl back) (bound:du<=db) (boost0:0<=boost) (boostT:boost<=50*dt)
+ .by_contra! KG
+  exact RXr (z:=q) e1 d8 c4 b7 b0 c1 b8 b1 (ugS q KG) d0 b2 b3 b4 c3 b5 b9 b6 c5 d5 c8
+ .by_contra! KG
+  exact RXs (z:=q) _g0 c7 (by change (-1)*q.dt<=0;norm_num[q]) (D1d q _s) _g c4 b7 b0 c1 b8 b1 c2 (uf9 q KG) b2 b3 b4 c3 b5 b9 c0 d1 b6 d2 c6 c8
+ .by_contra! KG
+  exact RXt (z:=q) b6 c7 (D1d q _s) (Foa q _s) d7 d4 (by have h:=Mh ⟨0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨rfl,rfl,by constructor<;>intros<;>(have u:=‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Ka.X7,Ka.val];first | exact u.q.hc | done)⟩⟩;norm_num [Ka.total] at h;change (-1)*q.cr<=0;dsimp only [q];linarith only [h]) (GXQ q _s) c9 c4 (AmE q KG) b7 b0 c1 b8 b1 c2 b2 b3 b4 c3 b5 b9 c0 c5 d6 c6 d3
+ .by_contra! KG
+  exact RXu (z:=q) d9 b6 (D1d q _s) a9 d8 c4 b7 b0 c1 b8 b1 c2 (ugA q KG) b2 b3 b4 c3 b5 b9 c0 d5 d3 c8
+ .by_contra! KG
+  exact RXv (z:=q) c9 d7 c5 (by change (-1)*q.dt<=0;norm_num[q]) (GXQ q _s) a9 c4 b7 b0 c1 b8 b1 c2 (ugL q KG) b2 b3 b4 c3 b5 b9 c0 d1 b6 d2 c6 c8
+ .by_contra! KG
+  exact RXw (z:=q) (D1d q _s) (Foa q _s) c9 d7 c4 b7 b0 c1 d4 b8 b1 c2 (ugK q KG) b2 b3 b4 b5 b9 c0 b6 c5 c6
+ .by_contra! KG
+  exact RXx (z:=q) (ujr q (by change x 8-z-(2*0+0)≤x 8-z;simp)) (uf5 q le_rfl) d1 (IbD q gate.Ibx) (BmF q gate.BmK) (CLr q RU.degrees.AHX rfl) (IZQ q LN) e0 (ug9 q b.Tb) c7 (BJq q gate.AY1) (usA q RU.tr.2) (u2A q RU.tr.1) (DUU q RU.tr.1) (HXt q LN) d4 d0 b6 (Foa q _s) (by have h:=Mh ⟨0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨rfl,rfl,by constructor<;>intros<;>(have u:=‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Ka.X7,Ka.val];first | exact u.q.hc | done)⟩⟩;norm_num [Ka.total] at h;change (-1)*q.cr<=0;dsimp only [q];linarith only [h]) (GXQ q _s) c9 c4 b7 b0 c1 b8 b1 c2 (ugJ q KG) b2 b3 b4 c3 b5 b9 c0 c5 d5 c6 d3
+ .by_contra! KG
+  exact RXy (z:=q) a9 d9 c4 b7 b0 c1 b8 b1 c2 (ugC q KG) b2 b3 b4 c3 b5 b9 c0 d1 b6 d5 d2
+ .by_contra! KG
+  exact RXz (z:=q) c9 (ug9 q b.Tb) b7 c1 d0 c8 (D1d q _s) (Foa q _s) _g1 c6 _g c4 b0 b8 b1 c2 (ugE q KG) b2 b3 b4 c3 b5 b9 c0 b6 c7 c5 d6 d3
+ .by_contra! KG
+  exact R1R (z:=q) c9 (ug9 q b.Tb) b7 d4 d0 d1 d2 c8 (D1d q _s) _g1 e1 d8 c4 b0 b8 b1 c2 (ugB q KG) b2 b3 b4 b5 b9 c0 e3 b6 c7 c5 d3
+ .by_contra! KG
+  have ARS:=le_trans (add_le_add (le_refl _) (le_trans (le_max_right (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) KG)
+  have AQ9:=le_trans (add_le_add (le_refl _) (le_max_right _ _)) KG
+  have AQd:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) KG)
+  exact RX0 (z:=q) (B9C q AQd) _g0 (D1d q _s) c4 (by change (-1)*q.dt<=0;norm_num[q]) (GXQ q _s) (ud3 q b.p8) (D1a q LN) a9 d9 e2 e0 b7 b0 c1 b1 c2 (Atx q b.n3 AQd) b2 b3 b4 c3 b5 c0 d1 b6 c7 d2
+ .by_contra! KG
+  obtain ⟨AMA,Aeu⟩:=KG
+  exact RX1 (z:=q) c7 (M7y q _s) (Ah4 q gate.AMw) (A0J q gate.AhO) c9 d7 c4 b0 b8 b1 (umf q Aeu) d0 b2 b3 b4 c3 b5 b9 c0 b6 c5 d6 c6
+theorem SQo {x:ℕ->ℚ} {z ee db dt du ix sl back Ov:ℚ} (RU:Geo74 x) (gate:AMn x z)
+ (SP:AZj x z) (mv:A1i x z ee db dt du ix sl back) (bound:du<=db) (AIg:0<=Ov) (ASk:Ov<=50*dt)
  (ri:upy x) (le:uo1 x)
- (w:upH .even 2048 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back boost:=by
+ (w:upH .even 2048 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back Ov:=by
  have b:=mv.core.uii
- have r:=mv.base53
- obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
- let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,0,ix,0,joint,0,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
- have mn:=band.mn
+ have r:=mv.A90
+ obtain ⟨joint,cr,xr,sr,LN,MO,Mh⟩:=w
+ let q:KP:=⟨0,back,Ov,0,cr,db,dt,du,0,ix,0,joint,0,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+ have mn:=LN.mn
  norm_num at mn
- have cut:=band.cutAll73 (by decide)
- norm_num at cut
- have fine2048:=band.fine2048 (by decide)
- have f4:=atom10 q gate.crossFour68
- have f5:=atom11 q gate.crossFour73
- have f7:=atom13 q gate.crossEven73
- have f8:=atom19 q gate.short41b
- have f9:=atom27 q fit.size
- have d7:=atom31 q fine2048
- have d5:=atom43 q fit.area
- have e3:=ug9 q b.p12
+ have MG:=LN.AKC (by decide)
+ norm_num at MG
+ have AyG:=LN.AyG (by decide)
+ have f4:=Ac7 q gate.AMo
+ have f5:=ALT q gate.AEZ
+ have f7:=A5e q gate.ATI
+ have f8:=ATK q gate.AAk
+ have f9:=D1r q SP.size
+ have d7:=B9J q AyG
+ have d5:=BfY q SP.Ay6
+ have e3:=ug9 q b.Tb
  have c8:=ud8 q r.r0
  have b8:=uen q r.r4
- have c5:=ueo q b.p11
- have c9:=ueR q b.p17
+ have c5:=ueo q b.Ns
+ have c9:=ueR q b.Oa
  have b0:=ueE q r.r6
  have b9:=uk5 q r.r7
- have b1:=um5 q cut
+ have b1:=um5 q MG
  have b2:=unN q mn
  have d8:=u3r q ri
  have b3:=udW q r.dn
@@ -1128,33 +1128,33 @@ theorem uCYA {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (ga
  have c0:=ufd q r.ha
  have c1:=ufe q r.sn
  have c7:=udX q b.p9
- have b5:=udY q b.p16
- have b6:=uhS q b.p13
- have b7:=ueC q b.p14
+ have b5:=udY q b.Ox
+ have b6:=uhS q b.PE
+ have b7:=ueC q b.OY
  have c2:=udh q b.n0
  have d9:=udt q b.n3
- have e6:=give46 q prices
- have e7:=uAww q prices
- have c3:=uAfs q prices
- have c4:=uAf4 q prices
- have d4:=uAyo q prices
- have f0:=uAvj q
- have f3:=uyj q geo.tr.1
+ have e6:=LW3 q Mh
+ have e7:=Mza q Mh
+ have c3:=Jno q Mh
+ have c4:=JnY q Mh
+ have d4:=M0y q Mh
+ have f0:=Myc q
+ have f3:=uyj q RU.tr.1
  constructor
- .by_contra! bad
-  exact done45 (z:=q) (ueh q b.n1) d9 (LF6017 q prices) f4 (atom11 q gate.crossFour73) d7 d5 c8 b8 c9 b0 b9 b1 b2 (ugDOld77 q mv.tn bad) b3 d1 b4 c0 c1 b5 b6 b7 c2 e6
- .by_contra! bad
-  exact done46 (z:=q) (uiy q b.r0) (uiz q b.r3) b1 b3 b4 d7 b7 (ueh q b.n1) (by change (-1)*q.dt<=0;dsimp only [q];linarith only [mv.tn]) (LF6017 q prices) f8 d5 c5 c9 b0 b9 b2 (ugb q bad) d8 c6 c7 b5 b6 d9
+ .by_contra! KG
+  exact Ozi (z:=q) (ue8 q mv.AAS.lbs) (uej q LN.cc) (Ah4 q gate.AMw) (CWR q gate.CWW) (CG1 q mv.AAS.fst) (Bxv q mv.AAS.sh) (BmM q RU.degrees.polar) (LED q LN) (BIb q RU.tr.2) (ueh q b.n1) d9 (D1d q Mh) f4 (ALT q gate.AEZ) d7 d5 c8 b8 c9 b0 b9 b1 b2 (AlP q mv.tn KG) b3 d1 b4 c0 c1 b5 b6 b7 c2 e6
+ .by_contra! KG
+  exact Ozj (z:=q) (uiy q b.r0) (uiz q b.r3) b1 b3 b4 d7 b7 (ueh q b.n1) (by change (-1)*q.dt<=0;dsimp only [q];linarith only [mv.tn]) (D1d q Mh) f8 d5 c5 c9 b0 b9 b2 (ugb q KG) d8 c6 c7 b5 b6 d9
  .intro hd ht hu hi
-  by_contra bad0
-  obtain ⟨h1,h2⟩:=not_or.mp bad0
-  have bad:=And.intro (lt_of_not_ge h1) ((not_and_or.mp h2).imp (fun h=>lt_of_not_ge h) (fun h=>(not_and_or.mp h).imp (fun y=>lt_of_not_ge y) (fun y=>lt_of_not_ge y)))
-  exact done47 (z:=q) (atom12 q gate.cross3) (uiy q b.r0) (uiz q b.r3) (uf5 q r.tn) b6 (ueh q b.n1) (LF5044 q prices) (LF6017 q prices) (LF6143 q prices) (guard77x9640 q gate.nqFour76) (atom11130 q gate.crossEven73x77) f7 f9 d7 e3 c5 c9 b0 b9 b1 b2 d8 b3 b4 c6 c7 b5 b7 e7 c3 c4 d4 f3 f0 (uhm q ⟨ht,bad⟩)
+  by_contra lY
+  obtain ⟨h1,h2⟩:=not_or.mp lY
+  have KG:=And.intro (lt_of_not_ge h1) ((not_and_or.mp h2).imp (fun h=>lt_of_not_ge h) (fun h=>(not_and_or.mp h).imp (fun y=>lt_of_not_ge y) (fun y=>lt_of_not_ge y)))
+  exact Ozk (z:=q) (Avh q gate.APS) (uiy q b.r0) (uiz q b.r3) (uf5 q r.tn) b6 (ueh q b.n1) (LTl q Mh) (D1d q Mh) (Foa q Mh) (Ah4 q gate.AMw) (BJq q gate.AY1) f7 f9 d7 e3 c5 c9 b0 b9 b1 b2 d8 b3 b4 c6 c7 b5 b7 e7 c3 c4 d4 f3 f0 (uhm q ⟨ht,KG⟩)
  .intro j l g jn jt jo ln lm gn gm failB
   constructor
-  .let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+  .let q:KP:=⟨0,back,Ov,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
    have shift:x 11+4<=x 1+x 13\/x 11+2<=2*x 12+2*x 13:=by
-    rcases geo.degrees.shifted with e|e
+    rcases RU.degrees.AHX with e|e
     .left
      unfold terminalSmall.ut8 at e
      linear_combination e
@@ -1162,27 +1162,27 @@ theorem uCYA {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (ga
      unfold terminalSmall.umR at e
      linear_combination e
    have fst:2*(x 17+x 14)<=2*x 16+x 1-4\/4*(x 17+x 14)<=4*x 16+2*(x 9+x 1-x 13)-x 12-7:=by
-    rcases mv.roof.fst with e|e
+    rcases mv.AAS.fst with e|e
     .left
-     linear_combination e+mv.roof.low
+     linear_combination e+mv.AAS.low
     .right
-     linear_combination e+3*mv.roof.low
-   have mn:=band.mn
+     linear_combination e+3*mv.AAS.low
+   have mn:=LN.mn
    norm_num at mn
-   have cut:=band.cutAll73 (by decide)
-   norm_num at cut
-   have f5:=atom11 q gate.crossFour73
-   have f6:=atom12 q gate.cross3
-   have d6:=atom17 q failB
-   have e0:=udf q b.p15
-   have e1:=uADq q r.hb
-   have e2:=uADr q r.r1
+   have MG:=LN.AKC (by decide)
+   norm_num at MG
+   have f5:=ALT q gate.AEZ
+   have f6:=Avh q gate.APS
+   have d6:=AYa q failB
+   have e0:=udf q b.NI
+   have e1:=G1b q r.hb
+   have e2:=Cfu q r.r1
    have b8:=uen q r.r4
-   have c5:=ueo q b.p11
+   have c5:=ueo q b.Ns
    have b0:=ueE q r.r6
-   have b1:=um5 q cut
+   have b1:=um5 q MG
    have b2:=unN q mn
-   have d0:=uft q boost0
+   have d0:=uft q AIg
    have b3:=udW q r.dn
    have e4:=uid q gm
    have b4:=udy q r.un
@@ -1192,33 +1192,33 @@ theorem uCYA {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (ga
    have d3:=uge q lm
    have c1:=ufe q r.sn
    have c7:=udX q b.p9
-   have b5:=udY q b.p16
-   have b6:=uhS q b.p13
-   have b7:=ueC q b.p14
+   have b5:=udY q b.Ox
+   have b6:=uhS q b.PE
+   have b7:=ueC q b.OY
    have c2:=udh q b.n0
-   have c3:=uAfs q prices
-   have c4:=uAf4 q prices
-   have d4:=uAyo q prices
+   have c3:=Jno q Mh
+   have c4:=JnY q Mh
+   have d4:=M0y q Mh
    have f1:=uwu q fst
    have f2:=uwv q shift
-   by_contra! bad
-   obtain ⟨bad0,bad1,bad2,bad3,bad4,bad5,bad6,bad7,bad8,bad9,bad10,bad11⟩:=bad
-   exact done48 (z:=q) (uiz q b.r3) (atom4817 q failB) (atom4818 q bad8) (atom4821 q bad11) (guard77x9640 q gate.nqFour76) (atom11130 q gate.crossEven73x77) (udt q b.n3) (atom7 q bad7) (by change (-1)*q.l<=0;dsimp only [q];linarith only [ln]) (BF9022 q band) (ud8 q r.r0) (ueR q b.p17) (atom27 q fit.size) (atom31 q fine2048) (LF5044 q prices) (by change (-1)*q.g<=0;dsimp only [q];linarith only [gn]) (uk5 q r.r7) (ueh q b.n1) (ug9 q b.p12) (by change (4*q.cr+((-1)*q.x15+((-2)*q.x18+4*q.x19)))<=0;dsimp only [q];linarith only [band.cc]) (by change (2+(2*q.ix+((-1)*q.x1+q.x9)))<=0;dsimp only [q];linarith only [mv.roof.lbs]) (BF8012 q band) (BF8013 q band) (atom0 q bad5) (atom2 q bad3) (atom11 q gate.crossFour73) f6 d6 e0 e1 e2 b8 c5 b0 b1 b2 d0 b3 e4 b4 c6 c0 d2 d3 c1 c7 b5 b6 b7 c2 c3 c4 d4 f1 f2
-  .let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
-   have mn:=band.mn
+   by_contra! KG
+   obtain ⟨lY,bad1,bad2,bad3,AYq,bad5,bad6,bad7,Aa6,bad9,bad10,bad11⟩:=KG
+   exact Ozl (z:=q) (A6b q AYq) (udr q mv.core.uii.Nh) (uiy q mv.core.uii.r0) (uiY q bound) (GT9 q bad10) (D1d q Mh) (Foa q Mh) (Ayw q failB) (GSW q gate.Fk9) (OXT q Mh) (uiz q b.r3) (Agu q failB) (BIZ q Aa6) (Bxw q bad11) (Ah4 q gate.AMw) (BJq q gate.AY1) (udt q b.n3) (Aru q bad7) (by change (-1)*q.l<=0;dsimp only [q];linarith only [ln]) (D1b q LN) (ud8 q r.r0) (ueR q b.Oa) (D1r q SP.size) (B9J q AyG) (LTl q Mh) (by change (-1)*q.g<=0;dsimp only [q];linarith only [gn]) (uk5 q r.r7) (ueh q b.n1) (ug9 q b.Tb) (by change (4*q.cr+((-1)*q.KN+((-2)*q.KV+4*q.KL)))<=0;dsimp only [q];linarith only [LN.cc]) (by change (2+(2*q.ix+((-1)*q.x1+q.x9)))<=0;dsimp only [q];linarith only [mv.AAS.lbs]) (HXt q LN) (D1a q LN) (BLA q bad5) (At0 q bad3) (ALT q gate.AEZ) f6 d6 e0 e1 e2 b8 c5 b0 b1 b2 d0 b3 e4 b4 c6 c0 d2 d3 c1 c7 b5 b6 b7 c2 c3 c4 d4 f1 f2
+  .let q:KP:=⟨0,back,Ov,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
+   have mn:=LN.mn
    norm_num at mn
-   have cut:=band.cutAll73 (by decide)
-   norm_num at cut
-   have a9:=atom9 q gate.crossPlus73
-   have d6:=atom17 q failB
-   have d5:=atom43 q fit.area
+   have MG:=LN.AKC (by decide)
+   norm_num at MG
+   have a9:=Aso q gate.AOL
+   have d6:=AYa q failB
+   have d5:=BfY q SP.Ay6
    have c8:=ud8 q r.r0
    have b8:=uen q r.r4
    have b0:=ueE q r.r6
    have b9:=uk5 q r.r7
-   have b1:=um5 q cut
+   have b1:=um5 q MG
    have b2:=unN q mn
-   have d0:=uft q boost0
+   have d0:=uft q AIg
    have b3:=udW q r.dn
    have d1:=ugu q r.ht
    have b4:=udy q r.un
@@ -1227,14 +1227,14 @@ theorem uCYA {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (ga
    have d2:=ug3 q jn
    have d3:=uge q lm
    have c1:=ufe q r.sn
-   have b5:=udY q b.p16
-   have b6:=uhS q b.p13
-   have b7:=ueC q b.p14
+   have b5:=udY q b.Ox
+   have b6:=uhS q b.PE
+   have b7:=ueC q b.OY
    have c2:=udh q b.n0
-   have c3:=uAfs q prices
-   have e8:=uCK3 q prices
-   have c4:=uAf4 q prices
-   have e9:=uAyA q prices
-   by_contra! bad
-   exact done49 (z:=q) (atom12 q gate.cross3) (uwd q b.r2) (atom31 q fine2048) (by change ((-20272)+(q.x4+q.x5))<=0;dsimp only [q];linarith only [fit.low]) (by change ((-348200)+(q.x1+(3*q.x4+3*q.x5)))<=0;dsimp only [q];linarith only [fit.range]) (by change (-1)*q.dt<=0;dsimp only [q];linarith only [mv.tn]) (LF5045 q prices) a9 d6 d5 c8 b8 b0 b9 b1 b2 (ugM q bad) d0 b3 d1 b4 e5 c0 d2 d3 c1 b5 b6 b7 c2 c3 e8 c4 e9
+   have c3:=Jno q Mh
+   have e8:=SId q Mh
+   have c4:=JnY q Mh
+   have e9:=M0Y q Mh
+   by_contra! KG
+   exact Ozm (z:=q) (Avh q gate.APS) (uwd q b.r2) (B9J q AyG) (by change ((-20272)+(q.x4+q.x5))<=0;dsimp only [q];linarith only [SP.low]) (by change ((-348500)+(q.x1+(3*q.x4+3*q.x5)))<=0;dsimp only [q];linarith only [SP.range]) (by change (-1)*q.dt<=0;dsimp only [q];linarith only [mv.tn]) (GXQ q Mh) a9 d6 d5 c8 b8 b0 b9 b1 b2 (ugM q KG) d0 b3 d1 b4 e5 c0 d2 d3 c1 b5 b6 b7 c2 c3 e8 c4 e9
 end ProximityPrize.SubmissionBinaryLower.ucl

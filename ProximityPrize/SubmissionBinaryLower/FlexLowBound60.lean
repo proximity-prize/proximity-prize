@@ -13,17 +13,17 @@ variable {L:Type} [Field L] [CharP L 2]
 local notation "E" => FractionRing L[X]
 local notation "φ" => algebraMap L[X] E
 local notation "V("y")" => eval₂RingHom φ y
-variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
-variable {h f:BiPoly L} {x:L} {a b c:L[X]}
-theorem uAeN
+variable {d:AEP (FractionRing L[X])} (N:Native (F:=L) d)
+variable {h f:Nd L} {x:L} {a b c:L[X]}
+theorem Jm1
   (src:h=C a*X^4+C b*X^2+C c)
   (cc:X^2∣h.eval (C x)) (small:¬(X∣b/\X^3∣h.eval (C x)))
   (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
   (fd:f.natDegree<=5) (hd:h.natDegree<=4):
-  ∃G:BiPoly L,G.natDegree<=5/\(∃k,¬X^3∣G.coeff k) /\
+  ∃G:Nd L,G.natDegree<=5/\(∃k,¬X^3∣G.coeff k)/\
     (∀i:ℕ,3< i->X^3∣G.coeff i)/\
     G=(f.comp (C (C x)+X)).comp (C X*X)+X*(h.comp (C (C x)+X)).comp (C X*X)/\∀v y:E,y=φ (C x)+φ X*v->V(v) G=V(y) f+v*V(y) h:=by
- let R:=C (C x)+(X:BiPoly L)
+ let R:=C (C x)+(X:Nd L)
  let F:=f.comp R
  let H:=h.comp R
  have hh:H=C a*X^4+C b*X^2+C (h.eval (C x)):=by
@@ -32,20 +32,20 @@ theorem uAeN
    show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,add_pow_char _ _ 2]
   simp only[eval_add,eval_C,eval_mul,eval_pow,eval_X,map_add,map_mul,map_pow]
   ring
- have deg(g:BiPoly L):(blow (g.comp R)).natDegree<=g.natDegree:=by
+ have deg(g:Nd L):(Afb (g.comp R)).natDegree<=g.natDegree:=by
   change ((g.comp R).comp (C X*X)).natDegree<=_
   have small:R.natDegree<=1:=(natDegree_add_le _ _).trans (by simp)
   rw[natDegree_comp,natDegree_C_mul X_ne_zero,natDegree_X,mul_one,natDegree_comp]
   exact (Nat.mul_le_mul_left _ small).trans_eq (mul_one _)
- refine ⟨blow F+X*blow H,(natDegree_add_le _ _).trans (max_le ((deg f).trans fd)
+ refine ⟨Afb F+X*Afb H,(natDegree_add_le _ _).trans (max_le ((deg f).trans fd)
    (natDegree_mul_le.trans ?_)),?_,?_,rfl,?_⟩
- .rw[natDegree_X];have h':(blow H).natDegree<=4:=(deg h).trans hd
+ .rw[natDegree_X];have h':(Afb H).natDegree<=4:=(deg h).trans hd
   omega
  .by_cases bb:X∣b
   .refine ⟨1,?_⟩
    have hc:H.coeff 0=h.eval (C x):=by rw[hh];simp[coeff_C_mul,coeff_X_pow,coeff_C]
    have hef:F.coeff 1=(H.coeff 0).derivative:=fe
-   rw[coeff_add,show (1:ℕ)=0+1 from rfl,coeff_X_mul,blow_coeff,blow_coeff,hef,hc,
+   rw[coeff_add,show (1:ℕ)=0+1 from rfl,coeff_X_mul,CWU,CWU,hef,hc,
     pow_zero,pow_one,one_mul]
    intro z
    apply small
@@ -59,51 +59,51 @@ theorem uAeN
    .simpa [coeff_X_mul,coeff_derivative,CharTwo.add_self_eq_zero] using a
   refine ⟨3,?_⟩
   have hc:H.coeff 2=b:=by rw[hh];simp[coeff_C_mul,coeff_X_pow,coeff_C]
-  rw[coeff_add,show (3:ℕ)=2+1 from rfl,coeff_X_mul,blow_coeff,blow_coeff,hc]
+  rw[coeff_add,show (3:ℕ)=2+1 from rfl,coeff_X_mul,CWU,CWU,hc]
   intro z
   have d:=(dvd_add_right (dvd_mul_right _ _)).mp z
   rw[pow_succ,mul_dvd_mul_iff_left (pow_ne_zero _ X_ne_zero)] at d
   exact bb d
  .intro i hi
   obtain ⟨k,rfl⟩:=Nat.exists_eq_succ_of_ne_zero (show i≠0 by omega)
-  rw[coeff_add,coeff_X_mul,blow_coeff,blow_coeff]
+  rw[coeff_add,coeff_X_mul,CWU,CWU]
   exact dvd_add (dvd_mul_of_dvd_left (pow_dvd_pow _ (by omega)) _)
     (dvd_mul_of_dvd_left (pow_dvd_pow _ (by omega)) _)
  intro v y e
  change eval₂ φ v (F.comp (C X*X)+X*H.comp (C X*X))=_
  unfold F H R
  simp only[eval₂_comp,eval₂_mul,eval₂_add,eval₂_C,eval₂_X,<-e,coe_eval₂RingHom]
-theorem uAE8 {G T:BiPoly L} {j:ℕ} {Q R:L[X]} {v:E}
+theorem G1n {G T:Nd L} {j:ℕ} {Q R:L[X]} {v:E}
   (pr:T.map (evalRingHom 0)≠0) (td:T.natDegree<=5)
   (je:G=C (X^j)*T) (jl:j<3) (qn:Q.eval 0≠0)
   (ve:φ Q*v=φ R) (hv:high 3 (V(v) G)):
   R.eval 0/Q.eval 0∈(T.map (evalRingHom 0)).roots.toFinset:=by
  have dv:X^3∣X^j*form T 5 R Q:=by
-  apply unpoly
+  apply Cx5
   have eq:φ (X^j*form T 5 R Q)=φ Q^5*V(v) G:=by
-   rw[map_mul,frmRat T 5 td (by intro z;apply qn;rw[z,eval_zero]) ve,je,map_mul]
+   rw[map_mul,CWz T 5 td (by intro z;apply qn;rw[z,eval_zero]) ve,je,map_mul]
    rw[show V(v) (C (X^j))=φ (X^j) from eval₂_C _ _]
    exact mul_left_comm _ _ _
   rw[eq]
   have a:=((high.basic Q).pow 5).mul hv
   simpa only [zero_mul,mul_zero,zero_add] using a
- have w: X^j*X∣X^j*form T 5 R Q:=by
+ have w:X^j*X∣X^j*form T 5 R Q:=by
   rw[<-pow_succ];exact (pow_dvd_pow _ jl).trans dv
  have zm:=(mul_dvd_mul_iff_left (pow_ne_zero _ X_ne_zero)).mp w
- rw[X_dvd_iff,coeff_zero_eq_eval_zero,<-coe_evalRingHom,form_map,coe_evalRingHom,
-    form_eval _ _ _ _ qn (natDegree_map_le.trans td)] at zm
+ rw[X_dvd_iff,coeff_zero_eq_eval_zero,<-coe_evalRingHom,B1A,coe_evalRingHom,
+    C6B _ _ _ _ qn (natDegree_map_le.trans td)] at zm
  exact Multiset.mem_toFinset.mpr ((mem_roots pr).mpr ((mul_eq_zero.mp zm).resolve_left (pow_ne_zero _ qn)))
 include N in
-theorem uAeM {v y:E}
+theorem Jm0 {v y:E}
   (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
   (yv:y=φ (C x)+φ X*v) (hv:high 0 v) (slo:V(y) f=V(y) h*d.d1 y):
   high 3 (V(y) f+v*V(y) h):=by
- have hX:high 1 (φ X):=by simpa only [pow_one] using (high.axis (K:=L) 1)
+ have hX:high 1 (φ X):=by simpa only [pow_one] using (high.ApB (K:=L) 1)
  have he:high 2 (V(y) h):=by
   have hi:=high.mul hX hv
   rw[Nat.add_zero,<-show y-φ (C x)=φ X*v by rw[yv,add_sub_cancel_left]] at hi
-  apply high.chartOrder (P:=C x) (k:=1) _ hi
-  have hb:OrdinaryOrder (h.comp (C (C x)+X)) 2:=by
+  apply high.DzW (P:=C x) (k:=1) _ hi
+  have hb:AE8 (h.comp (C (C x)+X)) 2:=by
    rw[src,add_comp,add_comp,mul_comp,mul_comp,pow_comp,pow_comp,X_comp,C_comp,C_comp,C_comp,
     show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,add_pow_char _ _ 2]
    intro i j ij
@@ -111,21 +111,21 @@ theorem uAeM {v y:E}
    interval_cases j<;>simp[coeff_C_mul,coeff_X_pow,coeff_C]
    have e:=X_pow_dvd_iff.mp cc i (by omega)
    simpa [src,coeff_zero_eq_eval_zero] using e
-   have cp (n:ℕ):((C (C x):BiPoly L)^n).coeff 1=0:=by rw[<-map_pow,coeff_C];rfl
+   have cp (n:ℕ):((C (C x):Nd L)^n).coeff 1=0:=by rw[<-map_pow,coeff_C];rfl
    rw[cp,cp];simp
   have r:=upL _ _ hb
   change C (X:L[X])^2∣(h.comp (C (C x)+X)).comp (C X*X) at r
   rw[comp_assoc,add_comp,C_comp,X_comp,<-map_pow] at r
-  rw[order,chartApply,pow_one]
+  rw[order,CLo,pow_one]
   exact r
  have dy:d.d1 y=φ X*d.d1 v+v:=by
-  rw[yv,map_add,d.m1,N.map1,N.map1,hasseDeriv_one,derivative_C,derivative_X,map_zero,map_one,one_mul,zero_add]
+  rw[yv,map_add,d.m1,N.ApW,N.ApW,hasseDeriv_one,derivative_C,derivative_X,map_zero,map_one,one_mul,zero_add]
  rw[slo,dy,mul_add,add_assoc,mul_comm v,CharTwo.add_self_eq_zero,add_zero]
  have der:high 0 (d.d1 v):=(usU N hv).1
  have ra:=high.mul he (high.mul hX der)
  norm_num only [Nat.add_zero,show (2:ℕ)+1=3 from rfl] at ra
  exact ra
-theorem uAs0 {L:Type} [Field L] {p:L[X]} (nz:p≠0)
+theorem Mvu {L:Type} [Field L] {p:L[X]} (nz:p≠0)
   (deg:p.natDegree<=3) (v:L) (hv:v∈p.roots.toFinset) (dz:p.derivative.eval v=0):
   p.roots.toFinset.card<=2:=by
  have vr:IsRoot p v:=(mem_roots nz).mp (Multiset.mem_toFinset.mp hv)
@@ -144,24 +144,24 @@ theorem uAs0 {L:Type} [Field L] {p:L[X]} (nz:p≠0)
   rw[hq,natDegree_mul (X_sub_C_ne_zero _) qn,natDegree_X_sub_C] at deg
   omega
  exact (Finset.card_le_card sub).trans ((Multiset.toFinset_card_le _).trans ((card_roots' _).trans qd))
-theorem uAtC {v y:E}
+theorem Mwm {v y:E}
  (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
  (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
  (yv:y=φ (C x)+φ X*v) (hv:high 0 v)
  (he:high 3 (V(y) h)):
  high 3 (V(v) (derivative ((f.comp (C (C x)+X)).comp (C X*X)+
     X*(h.comp (C (C x)+X)).comp (C X*X)))):=by
- have hX:high 1 (φ X):=by simpa only [pow_one] using (high.axis (K:=L) 1)
+ have hX:high 1 (φ X):=by simpa only [pow_one] using (high.ApB (K:=L) 1)
  have hy:h.derivative=0:=by
   rw[src,derivative_add,derivative_add,derivative_mul,derivative_mul,derivative_C,derivative_C,
     derivative_C,show (4:ℕ)=2*2 from rfl,pow_mul]
-  have dy(p:BiPoly L):derivative (p^2)=0:=by rw[pow_two,derivative_mul,mul_comm p,CharTwo.add_self_eq_zero]
+  have dy(p:Nd L):derivative (p^2)=0:=by rw[pow_two,derivative_mul,mul_comm p,CharTwo.add_self_eq_zero]
   simp only[dy,mul_zero,zero_mul,add_zero]
  have fh:high 2 (V(y) f.derivative):=by
   have hi:=high.mul hX hv
   rw[Nat.add_zero,<-show y-φ (C x)=φ X*v by rw[yv,add_sub_cancel_left]] at hi
-  apply high.chartOrder (P:=C x) (k:=1) _ hi
-  have hb:OrdinaryOrder (f.derivative.comp (C (C x)+X)) 2:=by
+  apply high.DzW (P:=C x) (k:=1) _ hi
+  have hb:AE8 (f.derivative.comp (C (C x)+X)) 2:=by
    have co:(h.comp (C (C x)+X)).coeff 0=h.eval (C x):=by
     rw[coeff_zero_eq_eval_zero,eval_comp,eval_add,eval_C,eval_X,add_zero]
    have eq:derivative (f.comp (C (C x)+X))=f.derivative.comp (C (C x)+X):=by
@@ -174,20 +174,20 @@ theorem uAtC {v y:E}
     rw[coeff_derivative]
     rcases show i=0\/i=1 by omega with rfl|rfl
     .rw[X_pow_dvd_iff.mp cc 1 (by decide),zero_mul]
-    .norm_num;right;rw[<- one_add_one_eq_two];exact CharTwo.add_self_eq_zero _
+    .norm_num;right;rw[<-one_add_one_eq_two];exact CharTwo.add_self_eq_zero _
    .rw[coeff_derivative]
-    norm_num;right;rw[<- one_add_one_eq_two];exact CharTwo.add_self_eq_zero _
+    norm_num;right;rw[<-one_add_one_eq_two];exact CharTwo.add_self_eq_zero _
   have r:=upL _ _ hb
   change C (X:L[X])^2∣(f.derivative.comp (C (C x)+X)).comp (C X*X) at r
   rw[comp_assoc,add_comp,C_comp,X_comp,<-map_pow] at r
-  rw[order,chartApply,pow_one]
+  rw[order,CLo,pow_one]
   exact r
  have hs:high 3 (φ X*V(y) f.derivative+V(y) h):=(hX.mul fh).add he
  simpa only [derivative_add,derivative_mul,derivative_comp,derivative_C,derivative_X,hy,
    zero_mul,one_mul,zero_add,add_zero,mul_zero,zero_comp,comp_zero,coe_eval₂RingHom,
    eval₂_add,eval₂_mul,eval₂_C,eval₂_X,eval₂_one,mul_one,eval₂_comp,yv] using hs
 include N in
-theorem uDa1 {I:Type} {P Q:I-> L[X]} {p:I->ℕ} {y:I-> E}
+theorem Swi {I:Type} {P Q:I->L[X]} {p:I->ℕ} {y:I->E}
   (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
   (small:¬(X∣b/\X^3∣h.eval (C x)))
   (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
@@ -195,22 +195,22 @@ theorem uDa1 {I:Type} {P Q:I-> L[X]} {p:I->ℕ} {y:I-> E}
   (pq:∀i,(P i).eval 0≠0\/(Q i).eval 0≠0)
   (ye:∀i,φ (Q i)*y i=φ (P i))
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
-  (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0)
-  (tall:∃i,p i=1/\high 3 (V(y i) h)):
-  fan54 P Q p 2:=by
- obtain ⟨G,gd,⟨k,gg⟩,ge⟩:=uAeN src cc small fe fd hd
+  (UZ:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0)
+  (Avx:∃i,p i=1/\high 3 (V(y i) h)):
+  ByJ P Q p 2:=by
+ obtain ⟨G,gd,⟨k,gg⟩,ge⟩:=Jm1 src cc small fe fd hd
  have gn:G≠0:=fun z=>gg (by rw[z,coeff_zero];exact dvd_zero _)
- obtain ⟨j,T,fac,tn⟩:=primitiveFactor gn
+ obtain ⟨j,T,fac,tn⟩:=CQ8 gn
  have td:T.natDegree<=5:=by rw[fac,natDegree_C_mul (pow_ne_zero _ X_ne_zero)] at gd;exact gd
  have jl:j<3:=by
-  by_contra! bad
+  by_contra! KG
   apply gg
   rw[fac,coeff_C_mul]
-  exact dvd_mul_of_dvd_left (pow_dvd_pow _ bad) _
+  exact dvd_mul_of_dvd_left (pow_dvd_pow _ KG) _
  have dec (i:I):∃R:L[X],p i=1->(Q i).eval 0≠0/\P i=C x*Q i+X*R:=by
   by_cases ip:p i=1
   case neg=>exact ⟨0,fun u=>False.elim (ip u)⟩
-  have e:(P i).eval 0=x*(Q i).eval 0:=by by_contra ne;simp[hit,ne] at ip
+  have e:(P i).eval 0=x*(Q i).eval 0:=by by_contra ne;simp[UZ,ne] at ip
   have qn:(Q i).eval 0≠0:=by
    rcases pq i with o|o
    .exact right_ne_zero_of_mul (e ▸ o)
@@ -233,15 +233,15 @@ theorem uDa1 {I:Type} {P Q:I-> L[X]} {p:I->ℕ} {y:I-> E}
     (by intro z;apply qn;rw[z,eval_zero])
   let v:=φ (R i)/φ (Q i)
   have ve:φ (Q i)*v=φ (R i):=mul_div_cancel₀ _ n
-  have hv:high 0 v:=divreg qn (by rw[ve];exact high.basic _)
+  have hv:high 0 v:=Bx9 qn (by rw[ve];exact high.basic _)
   have yv:y i=φ (C x)+φ X*v:=by
    apply mul_left_cancel₀ n
    rw[ye,e,map_add,map_mul,map_mul,mul_add,<-ve]
    ring
-  apply uAE8 tn td fac jl qn ve
+  apply G1n tn td fac jl qn ve
   rw[ge.2.2 v _ yv]
-  exact uAeM N src cc yv hv (slo i)
- obtain ⟨i,ip,he⟩:=tall
+  exact Jm0 N src cc yv hv (slo i)
+ obtain ⟨i,ip,he⟩:=Avx
  have der:(derivative (T.map (evalRingHom 0))).eval ((R i).eval 0/(Q i).eval 0)=0:=by
   rw[derivative_map]
   by_cases nz:T.derivative.map (evalRingHom 0)=0
@@ -251,7 +251,7 @@ theorem uDa1 {I:Type} {P Q:I-> L[X]} {p:I->ℕ} {y:I-> E}
     (by intro z;apply qn;rw[z,eval_zero])
   let v:=φ (R i)/φ (Q i)
   have ve:φ (Q i)*v=φ (R i):=mul_div_cancel₀ _ n
-  have hv:high 0 v:=divreg qn (by rw[ve];exact high.basic _)
+  have hv:high 0 v:=Bx9 qn (by rw[ve];exact high.basic _)
   have yv:y i=φ (C x)+φ X*v:=by
    apply mul_left_cancel₀ n
    rw[ye,e,map_add,map_mul,map_mul,mul_add,<-ve]
@@ -261,20 +261,20 @@ theorem uDa1 {I:Type} {P Q:I-> L[X]} {p:I->ℕ} {y:I-> E}
    rw[fac,derivative_mul,derivative_C,zero_mul,zero_add]
   have hg:high 3 (V(v) G.derivative):=by
    rw[ge.2.1]
-   exact uAtC src cc fe yv hv he
-  exact (mem_roots nz).mp (Multiset.mem_toFinset.mp (uAE8 nz jt je jl qn ve hg))
- refine ⟨(T.map (evalRingHom 0)).roots.toFinset,uAs0 tn deg _ (root i ip) der,
+   exact Mwm src cc fe yv hv he
+  exact (mem_roots nz).mp (Multiset.mem_toFinset.mp (G1n nz jt je jl qn ve hg))
+ refine ⟨(T.map (evalRingHom 0)).roots.toFinset,Mvu tn deg _ (root i ip) der,
    fun i=>(R i).eval 0/(Q i).eval 0,root,?_⟩
- intro i l ip lp same
+ intro i l ip lp oY
  obtain ⟨n,e⟩:=de i ip
  obtain ⟨m,a⟩:=de l lp
  have d:X∣R i*Q l-Q i*R l:=by
   rw[X_dvd_iff,coeff_zero_eq_eval_zero,eval_sub,eval_mul,eval_mul,sub_eq_zero,mul_comm ((Q i).eval 0)]
-  exact (div_eq_div_iff n m).mp same
+  exact (div_eq_div_iff n m).mp oY
  rw[e,a,show (C x*Q i+X*R i)*Q l-Q i*(C x*Q l+X*R l)=X*(R i*Q l-Q i*R l) by ring,sq]
  exact mul_dvd_mul dvd_rfl d
 include N in
-theorem uDa0 {I:Type} {P Q:I-> L[X]} {p:I->ℕ} {y:I-> E}
+theorem Swh {I:Type} {P Q:I->L[X]} {p:I->ℕ} {y:I->E}
   (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
   (small:¬(X∣b/\X^3∣h.eval (C x)))
   (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
@@ -282,21 +282,21 @@ theorem uDa0 {I:Type} {P Q:I-> L[X]} {p:I->ℕ} {y:I-> E}
   (pq:∀i,(P i).eval 0≠0\/(Q i).eval 0≠0)
   (ye:∀i,φ (Q i)*y i=φ (P i))
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
-  (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0):
-  fan54 P Q p 3:=by
- obtain ⟨G,gd,⟨k,gg⟩,ge⟩:=uAeN src cc small fe fd hd
+  (UZ:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0):
+  ByJ P Q p 3:=by
+ obtain ⟨G,gd,⟨k,gg⟩,ge⟩:=Jm1 src cc small fe fd hd
  have gn:G≠0:=fun z=>gg (by rw[z,coeff_zero];exact dvd_zero _)
- obtain ⟨j,T,fac,tn⟩:=primitiveFactor gn
+ obtain ⟨j,T,fac,tn⟩:=CQ8 gn
  have td:T.natDegree<=5:=by rw[fac,natDegree_C_mul (pow_ne_zero _ X_ne_zero)] at gd;exact gd
  have jl:j<3:=by
-  by_contra! bad
+  by_contra! KG
   apply gg
   rw[fac,coeff_C_mul]
-  exact dvd_mul_of_dvd_left (pow_dvd_pow _ bad) _
+  exact dvd_mul_of_dvd_left (pow_dvd_pow _ KG) _
  have dec (i:I):∃R:L[X],p i=1->(Q i).eval 0≠0/\P i=C x*Q i+X*R:=by
   by_cases ip:p i=1
   case neg=>exact ⟨0,fun u=>False.elim (ip u)⟩
-  have e:(P i).eval 0=x*(Q i).eval 0:=by by_contra ne;simp[hit,ne] at ip
+  have e:(P i).eval 0=x*(Q i).eval 0:=by by_contra ne;simp[UZ,ne] at ip
   have qn:(Q i).eval 0≠0:=by
    rcases pq i with o|o
    .exact right_ne_zero_of_mul (e ▸ o)
@@ -320,20 +320,20 @@ theorem uDa0 {I:Type} {P Q:I-> L[X]} {p:I->ℕ} {y:I-> E}
     (by intro z;apply qn;rw[z,eval_zero])
   let v:=φ (R i)/φ (Q i)
   have ve:φ (Q i)*v=φ (R i):=mul_div_cancel₀ _ n
-  have hv:high 0 v:=divreg qn (by rw[ve];exact high.basic _)
+  have hv:high 0 v:=Bx9 qn (by rw[ve];exact high.basic _)
   have yv:y i=φ (C x)+φ X*v:=by
    apply mul_left_cancel₀ n
    rw[ye,e,map_add,map_mul,map_mul,mul_add,<-ve]
    ring
-  apply uAE8 tn td fac jl qn ve
+  apply G1n tn td fac jl qn ve
   rw[ge.2.2 v _ yv]
-  exact uAeM N src cc yv hv (slo i)
- intro i l ip lp same
+  exact Jm0 N src cc yv hv (slo i)
+ intro i l ip lp oY
  obtain ⟨n,e⟩:=de i ip
  obtain ⟨m,a⟩:=de l lp
  have d:X∣R i*Q l-Q i*R l:=by
   rw[X_dvd_iff,coeff_zero_eq_eval_zero,eval_sub,eval_mul,eval_mul,sub_eq_zero,mul_comm ((Q i).eval 0)]
-  exact (div_eq_div_iff n m).mp same
+  exact (div_eq_div_iff n m).mp oY
  rw[e,a,show (C x*Q i+X*R i)*Q l-Q i*(C x*Q l+X*R l)=X*(R i*Q l-Q i*R l) by ring,sq]
  exact mul_dvd_mul dvd_rfl d
 end ProximityPrize.SubmissionBinaryLower.ucH.Push
@@ -350,9 +350,9 @@ variable {L:Type} [Field L] [CharP L 2]
 local notation "ι" => emb L
 variable {I:Type} [Fintype I]
 section
-def uiI (e:ℕ):ℝ:=if e=13 then 2721/100 else if e=14 then 135/2 else 70
-def unT (e:ℕ):ℝ:=if e=13 then 2621/100 else if e=14 then 135/2 else 69
-theorem uCV9 {e g:ℕ} {S D R T H U:ℝ}
+def uiI (e:ℕ):ℝ:=if e=13 then 2753/100 else if e=14 then 64 else 70
+def unT (e:ℕ):ℝ:=if e=13 then 2647/100 else if e=14 then 64 else 69
+theorem SPB {e g:ℕ} {S D R T H U:ℝ}
  (hg:0<g) (he:13<=e) (hi:e<=15) (rn:0<=R) (hn:0<=H) (hr:H<=R) (tn:0<=T)
  (ut:U<=T) (dn:0<=D) (vol:3*R+2*(g:ℝ)*T<=e)
  {W ρ F:ℝ} (hw:H<=W) (hu:U<=ρ) (fn:0<=F)
@@ -367,8 +367,8 @@ theorem uCV9 {e g:ℕ} {S D R T H U:ℝ}
  have gr:=mul_le_mul_of_nonneg_left hr gn
  have gv:=mul_le_mul_of_nonneg_left vol gn
  have gl:(1:ℝ)<=g:=by exact_mod_cast hg
- by_cases large:6<=g
- .have gg:(6:ℝ)<=g:=by exact_mod_cast large
+ by_cases ZU:6<=g
+ .have gg:(6:ℝ)<=g:=by exact_mod_cast ZU
   have ru:ρ<=1:=by rcases kind with ⟨_,rfl⟩|⟨_,rfl⟩<;>norm_num
   have r:=bd (2/3*g)
   have rr:=mul_nonneg gn rn

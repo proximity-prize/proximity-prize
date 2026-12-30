@@ -6,12 +6,12 @@ namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial ubY uby
 open ucF (ueT)
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-def upf (D:ubN):Prop:=
- 1000*(D.W_F-5242874)+1177*(D.n0+D.n1) <=
-   292500000+1094*D.n3+83*(denominator (D.gj 2)).natDegree
-theorem uBGF {K:Type*} [Field K] [CharP K 2]
+def upf (D:Mt):Prop:=
+ 1000*(D.Mg-5242874)+1177*(D.n0+D.n1)<=
+   292500000+1094*D.n3+83*(Px (D.gj 2)).natDegree
+theorem M5F {K:Type*} [Field K] [CharP K 2]
     (a e h:K[X]) (u:K) (an:a≠0) (un:u≠0) (sq:C u*a*e=h^2):
-    denominator a ∣ e:=by
+    Px a∣e:=by
  have der:(a*e).derivative=0:=by
   rw[mul_assoc] at sq
   have ds:=congrArg derivative sq
@@ -23,5 +23,5 @@ theorem uBGF {K:Type*} [Field K] [CharP K 2]
  apply (ueT a an).dvd_of_dvd_mul_left
  refine ⟨-e.derivative,?_⟩
  apply mul_left_cancel₀ an
- linear_combination denominator a * der - e * rel
+ linear_combination Px a*der -e*rel
 end ProximityPrize.SubmissionBinaryLower.ubQ

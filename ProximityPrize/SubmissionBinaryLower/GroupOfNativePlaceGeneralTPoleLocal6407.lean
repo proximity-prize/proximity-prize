@@ -9,44 +9,44 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 5800
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-theorem uATl (x:F) {q v p M J:E}
+theorem IBd (x:F) {q v p M J:E}
   (qn:q≠0) (vn:v≠0) (Mn:M≠0) (line:M*J=q*v+p)
-  (dominates:p=0\/ord x q+ord x v< ord x p) :
+  (Dzl:p=0\/ord x q+ord x v<ord x p):
   J≠0/\ord x J=ord x q+ord x v-ord x M:=by
  have qvn:=mul_ne_zero qn vn
  have low:q*v+p≠0/\ord x (q*v+p)=ord x q+ord x v:=by
   by_cases z:p=0
-  .rw[z,add_zero,ord_mul x qn vn]
+  .rw[z,add_zero,Tp x qn vn]
    exact ⟨qvn,rfl⟩
-  have h:=dominates.resolve_left z
-  rw[<-ord_mul x qn vn] at h
+  have h:=Dzl.resolve_left z
+  rw[<-Tp x qn vn] at h
   obtain ⟨n,o⟩:=uiJ x qvn z h
-  exact ⟨n,o.trans (ord_mul x qn vn)⟩
- have Jn:J≠0:=fun e => low.1 (by rw[<-line,e,mul_zero])
+  exact ⟨n,o.trans (Tp x qn vn)⟩
+ have Jn:J≠0:=fun e=>low.1 (by rw[<-line,e,mul_zero])
  have o:=low.2
- rw[<-line,ord_mul x Mn Jn] at o
+ rw[<-line,Tp x Mn Jn] at o
  exact ⟨Jn,by omega⟩
-theorem uAwJ (x:F) {q v r M U:E}
+theorem My3 (x:F) {q v r M U:E}
   (qn:q≠0) (Mn:M≠0) (Un:U≠0) (M1:ord x M=1)
-  (q0:0<= ord x q) (r2:r=0\/2<= ord x r) (fit:v=0\/1<= ord x v)
-  (quot:M^2*U=r+q*v^2):0<= ord x U:=by
- have qv:q*v^2=0\/2<= ord x (q*v^2):=by
+  (q0:0<=ord x q) (r2:r=0\/2<=ord x r) (SP:v=0\/1<=ord x v)
+  (quot:M^2*U=r+q*v^2):0<=ord x U:=by
+ have qv:q*v^2=0\/2<=ord x (q*v^2):=by
   by_cases z:v=0
   .exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
-  rw[ord_mul x qn (pow_ne_zero _ z),ord_pow x z]
-  exact Or.inr (by have h:=fit.resolve_left z; omega)
+  rw[Tp x qn (pow_ne_zero _ z),Vj x z]
+  exact Or.inr (by have h:=SP.resolve_left z;omega)
  have h:=uhn x (quot ▸ mul_ne_zero (pow_ne_zero _ Mn) Un) r2 qv
- rw[min_self,<-quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,M1] at h
+ rw[min_self,<-quot,Tp x (pow_ne_zero _ Mn) Un,Vj x Mn,M1] at h
  omega
-theorem uAwK (x:F) {q v r M U:E}
+theorem My4 (x:F) {q v r M U:E}
   (qn:q≠0) (vn:v≠0) (Mn:M≠0) (Un:U≠0) (M1:ord x M=1)
-  (r2:r=0\/2<= ord x r) (quot:M^2*U=r+q*v^2) :
-  min 0 (ord x q+2*ord x v-2)<= ord x U:=by
- have qv:q*v^2=0\/ord x q+2*ord x v<= ord x (q*v^2):=by
-  rw[ord_mul x qn (pow_ne_zero _ vn),ord_pow x vn]
+  (r2:r=0\/2<=ord x r) (quot:M^2*U=r+q*v^2):
+  min 0 (ord x q+2*ord x v-2)<=ord x U:=by
+ have qv:q*v^2=0\/ord x q+2*ord x v<=ord x (q*v^2):=by
+  rw[Tp x qn (pow_ne_zero _ vn),Vj x vn]
   exact Or.inr (by omega)
  have h:=uhn x (quot ▸ mul_ne_zero (pow_ne_zero _ Mn) Un) r2 qv
- rw[<-quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,M1] at h
+ rw[<-quot,Tp x (pow_ne_zero _ Mn) Un,Vj x Mn,M1] at h
  rcases le_total (2:ℤ) (ord x q+2*ord x v) with a|a
  .rw[min_eq_left a] at h
   rw[min_eq_left (by omega)]
@@ -54,24 +54,24 @@ theorem uAwK (x:F) {q v r M U:E}
  .rw[min_eq_right a] at h
   rw[min_eq_right (by omega)]
   omega
-theorem uCIK (x:F) {p q r v M J k U:E}
+theorem SHG (x:F) {p q r v M J k U:E}
   (qn:q≠0) (Mn:M≠0) (Un:U≠0)
   (line:M*J=q*v+p) (quot:M^2*U=r+q*v^2)
-  (e:ℤ) (e0:0<= e) (me:ord x M=e)
-  (p0:0<= ord x p) (q0:0<= ord x q) (r0:0<= ord x r)
-  (km:max 0 (-ord x v)-2*e<= ord x k) :
-  -4*e<= ord x k+max 0 (-ord x J)+ord x U:=by
+  (e:ℤ) (e0:0<=e) (me:ord x M=e)
+  (p0:0<=ord x p) (q0:0<=ord x q) (r0:0<=ord x r)
+  (km:max 0 (-ord x v)-2*e<=ord x k):
+  -4*e<=ord x k+max 0 (-ord x J)+ord x U:=by
  let m:=max 0 (-ord x v)
  let θ:=ord x q
- have m0:0<= m:=le_max_left _ _
+ have m0:0<=m:=le_max_left _ _
  have eq0:ord x q=θ:=rfl
- have eU:=uATm x qn Mn Un quot (le_max_right _ _) (Or.inr r0)
+ have eU:=IBe x qn Mn Un quot (le_max_right _ _) (Or.inr r0)
  rw[me] at eU
- change min 0 (θ-2*m)-2*e<= ord x U at eU
- change m-2*e<= ord x k at km
- have J0:0<= max 0 (-ord x J):=le_max_left _ _
- by_cases case:θ< m
- .have pos:0< m:=lt_of_le_of_lt q0 case
+ change min 0 (θ-2*m)-2*e<=ord x U at eU
+ change m-2*e<=ord x k at km
+ have J0:0<=max 0 (-ord x J):=le_max_left _ _
+ by_cases case:θ<m
+ .have pos:0<m:=lt_of_le_of_lt q0 case
   have vo:ord x v= -m:=by
    unfold m at pos ⊢
    have neg:ord x v<0:=by
@@ -79,8 +79,8 @@ theorem uCIK (x:F) {p q r v M J k U:E}
     rw[max_eq_left (by omega)] at pos
     omega
    rw[max_eq_right (by omega),neg_neg]
-  have vn:v≠0:=fun z => by rw[z,uli] at vo; omega
-  have j:=(uATl x qn vn Mn line (Or.inr (by rw[eq0,vo]; omega))).2
+  have vn:v≠0:=fun z=>by rw[z,uli] at vo;omega
+  have j:=(IBd x qn vn Mn line (Or.inr (by rw[eq0,vo];omega))).2
   rw[me,eq0,vo] at j
   rw[max_eq_right (by omega)] at J0 ⊢
   rw[min_eq_right (by omega)] at eU
@@ -90,24 +90,24 @@ theorem uCIK (x:F) {p q r v M J k U:E}
    omega
   .rw[min_eq_right g] at eU
    omega
-theorem uCIL (x:F) {p q r v M J k U:E}
+theorem SHH (x:F) {p q r v M J k U:E}
   (qn:q≠0) (Mn:M≠0) (Un:U≠0)
   (line:M*J=q*v+p) (quot:M^2*U=r+q*v^2)
   (me:ord x M=1)
-  (p0:0<= ord x p) (q0:0<= ord x q) (r0:0<= ord x r)
-  (km:max 0 (-ord x v)-2<= ord x k)
-  (jneg:ord x J<0) :
-  -3<= ord x k+(-ord x J)+ord x U:=by
+  (p0:0<=ord x p) (q0:0<=ord x q) (r0:0<=ord x r)
+  (km:max 0 (-ord x v)-2<=ord x k)
+  (Moz:ord x J<0):
+  -3<=ord x k+(-ord x J)+ord x U:=by
  let m:=max 0 (-ord x v)
  let θ:=ord x q
- have m0:0<= m:=le_max_left _ _
+ have m0:0<=m:=le_max_left _ _
  have eq0:ord x q=θ:=rfl
- have eU:=uATm x qn Mn Un quot (le_max_right _ _) (Or.inr r0)
+ have eU:=IBe x qn Mn Un quot (le_max_right _ _) (Or.inr r0)
  rw[me] at eU
- change min 0 (θ-2*m)-2<= ord x U at eU
- change m-2<= ord x k at km
- by_cases case:θ< m
- .have pos:0< m:=lt_of_le_of_lt q0 case
+ change min 0 (θ-2*m)-2<=ord x U at eU
+ change m-2<=ord x k at km
+ by_cases case:θ<m
+ .have pos:0<m:=lt_of_le_of_lt q0 case
   have vo:ord x v= -m:=by
    unfold m at pos ⊢
    have neg:ord x v<0:=by
@@ -115,8 +115,8 @@ theorem uCIL (x:F) {p q r v M J k U:E}
     rw[max_eq_left (by omega)] at pos
     omega
    rw[max_eq_right (by omega),neg_neg]
-  have vn:v≠0:=fun z => by rw[z,uli] at vo; omega
-  have j:=(uATl x qn vn Mn line (Or.inr (by rw[eq0,vo]; omega))).2
+  have vn:v≠0:=fun z=>by rw[z,uli] at vo;omega
+  have j:=(IBd x qn vn Mn line (Or.inr (by rw[eq0,vo];omega))).2
   rw[me,eq0,vo] at j
   rw[min_eq_right (by omega)] at eU
   omega
@@ -125,22 +125,22 @@ theorem uCIL (x:F) {p q r v M J k U:E}
    omega
   .rw[min_eq_right g] at eU
    omega
-theorem uCIJ (x:F) {p q r V M J k U:E}
+theorem SHF (x:F) {p q r V M J k U:E}
   (qn:q≠0) (Mn:M≠0) (Un:U≠0)
   (line:M*J=q*V+p) (quot:M^2*U=r+q*V^2) (M1:ord x M=1)
-  (q0:0<= ord x q) (r2:r=0\/2<= ord x r) (k0:0<= ord x k)
-  (mixed:V≠0 -> ord x V<=0 -> (p=0\/3<=2*ord x p+ord x V)/\1-ord x V<= ord x k) :
-  0<= ord x k+max 0 (-ord x J)+ord x U:=by
- have J0:0<= max 0 (-ord x J):=le_max_left _ _
- by_cases fit:V=0\/1<= ord x V
- .have U0:=uAwJ x qn Mn Un M1 q0 r2 fit quot
+  (q0:0<=ord x q) (r2:r=0\/2<=ord x r) (k0:0<=ord x k)
+  (UT:V≠0 ->ord x V<=0 ->(p=0\/3<=2*ord x p+ord x V)/\1-ord x V<=ord x k):
+  0<=ord x k+max 0 (-ord x J)+ord x U:=by
+ have J0:0<=max 0 (-ord x J):=le_max_left _ _
+ by_cases SP:V=0\/1<=ord x V
+ .have U0:=My3 x qn Mn Un M1 q0 r2 SP quot
   omega
- have vn:V≠0:=fun z => fit (Or.inl z)
- have vo:ord x V<=0:=by by_contra! h; exact fit (Or.inr (by omega))
- obtain ⟨pp,kk⟩:=mixed vn vo
- have oo:=uAwK x qn vn Mn Un M1 r2 quot
+ have vn:V≠0:=fun z=>SP (Or.inl z)
+ have vo:ord x V<=0:=by by_contra! h;exact SP (Or.inr (by omega))
+ obtain ⟨pp,kk⟩:=UT vn vo
+ have oo:=My4 x qn vn Mn Un M1 r2 quot
  by_cases h:ord x q+ord x V<=0
- .have j:=(uATl x qn vn Mn line (pp.imp_right (by omega))).2
+ .have j:=(IBd x qn vn Mn line (pp.imp_right (by omega))).2
   rw[M1] at j
   rw[max_eq_right (by omega)]
   rw[min_eq_right (by omega)] at oo
@@ -159,9 +159,9 @@ set_option maxHeartbeats 3300000
 set_option maxRecDepth 6300
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-private theorem uAPt (x:F) {u v w:E} {s:ℤ} (nz:u+v+w≠0)
-  (a:u=0\/s<= ord x u) (b:v=0\/s<= ord x v) (c:w=0\/s<= ord x w) :
-  s<= ord x (u+v+w):=by
+private theorem K2 (x:F) {u v w:E} {s:ℤ} (nz:u+v+w≠0)
+  (a:u=0\/s<=ord x u) (b:v=0\/s<=ord x v) (c:w=0\/s<=ord x w):
+  s<=ord x (u+v+w):=by
  by_cases e:u+v=0
  .rw[e,zero_add] at nz ⊢
   exact c.resolve_left nz
@@ -170,18 +170,18 @@ private theorem uAPt (x:F) {u v w:E} {s:ℤ} (nz:u+v+w≠0)
  simpa only [min_self] using uhn x nz (Or.inr h) c
 theorem u4a (x:F) {a H M R T:E}
   (an:a≠0) (Mn:M≠0) (Tn:T≠0)
-  (Md:rationalDerivative M≠0) (unit:ord x (rationalDerivative M)=0)
-  (normal:H/a=M^3*R^4+M^4*T^4) :
+  (Md:Ou M≠0) (unit:ord x (Ou M)=0)
+  (normal:H/a=M^3*R^4+M^4*T^4):
   H≠0/\ord x H-ord x a<=3*ord x M+4*ord x T+1:=by
  let W:=(R/T)^4+M
- have wD:rationalDerivative W=rationalDerivative M:=by
+ have wD:Ou W=Ou M:=by
   unfold W
   rw[ufR,u5L,zero_add]
- have wDn:rationalDerivative W≠0:=wD.symm ▸ Md
- have wn:W≠0:=fun z => wDn (by rw[z,umm])
+ have K4:Ou W≠0:=wD.symm ▸ Md
+ have wn:W≠0:=fun z=>K4 (by rw[z,umm])
  have upper:ord x W<=1:=by
   by_contra! h
-  have b:=usS x wn wDn 2 (by omega)
+  have b:=usS x wn K4 2 (by omega)
   rw[wD,unit] at b
   omega
  have form:H/a=M^3*T^4*W:=by
@@ -189,57 +189,57 @@ theorem u4a (x:F) {a H M R T:E}
   unfold W
   rw[div_pow,mul_add,mul_assoc (M^3),mul_comm (T^4),div_mul_cancel₀ _ (pow_ne_zero _ Tn)]
   ring
- have hN:H≠0:=fun z => (mul_ne_zero (mul_ne_zero (pow_ne_zero _ Mn) (pow_ne_zero _ Tn)) wn)
+ have hN:H≠0:=fun z=>(mul_ne_zero (mul_ne_zero (pow_ne_zero _ Mn) (pow_ne_zero _ Tn)) wn)
   (by rw[<-form,z,zero_div])
  have o:=congrArg (ord x) form
- rw[ord_div x hN an,ord_mul x (mul_ne_zero (pow_ne_zero _ Mn) (pow_ne_zero _ Tn)) wn,
-  ord_mul x (pow_ne_zero _ Mn) (pow_ne_zero _ Tn),ord_pow x Mn,ord_pow x Tn] at o
+ rw[AOi x hN an,Tp x (mul_ne_zero (pow_ne_zero _ Mn) (pow_ne_zero _ Tn)) wn,
+  Tp x (pow_ne_zero _ Mn) (pow_ne_zero _ Tn),Vj x Mn,Vj x Tn] at o
  exact ⟨hN,by omega⟩
-private theorem uAWa (x:F) {a b c v H:E}
-  (an:a≠0) (Hn:H≠0) (Hform:H=a*v^4+b*v^2+c)
-  (b0:0<= ord x b) (c0:0<= ord x c) :
+private theorem K3 (x:F) {a b c v H:E}
+  (an:a≠0) (Hn:H≠0) (A3S:H=a*v^4+b*v^2+c)
+  (b0:0<=ord x b) (c0:0<=ord x c):
   let m:=max 0 (-ord x v)
-  min (ord x a-4*m) (-2*m)<= ord x H:=by
+  min (ord x a-4*m) (-2*m)<=ord x H:=by
  let m:=max 0 (-ord x v)
  let s:=min (ord x a-4*m) (-2*m)
- have m0:0<= m:=le_max_left _ _
- have vBound : -ord x v<= m:=le_max_right _ _
- have aV:a*v^4=0\/s<= ord x (a*v^4):=by
+ have m0:0<=m:=le_max_left _ _
+ have GZn: -ord x v<=m:=le_max_right _ _
+ have aV:a*v^4=0\/s<=ord x (a*v^4):=by
   by_cases z:v=0
   .exact Or.inl (by rw[z,zero_pow (by decide:(4:ℕ)≠0),mul_zero])
-  rw[ord_mul x an (pow_ne_zero _ z),ord_pow x z]
-  have h:s<= ord x a-4*m:=min_le_left _ _
+  rw[Tp x an (pow_ne_zero _ z),Vj x z]
+  have h:s<=ord x a-4*m:=min_le_left _ _
   exact Or.inr (by omega)
- have bV:b*v^2=0\/s<= ord x (b*v^2):=by
+ have bV:b*v^2=0\/s<=ord x (b*v^2):=by
   by_cases z:v=0
   .exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
   by_cases zb:b=0
   .exact Or.inl (by rw[zb,zero_mul])
-  rw[ord_mul x zb (pow_ne_zero _ z),ord_pow x z]
+  rw[Tp x zb (pow_ne_zero _ z),Vj x z]
   have h:s<=-2*m:=min_le_right _ _
   exact Or.inr (by omega)
- have cB:c=0\/s<= ord x c:=by
+ have cB:c=0\/s<=ord x c:=by
   have h:s<=-2*m:=min_le_right _ _
   exact Or.inr (by omega)
- change s<= ord x H
- rw[Hform]
- exact uAPt x (Hform ▸ Hn) aV bV cB
-theorem uCIG (x:F) {a b c v H M R T k:E}
-  (an:a≠0) (Mn:M≠0) (Tn:T≠0) (Md:rationalDerivative M≠0)
-  (unit:ord x (rationalDerivative M)=0)
-  (normal:H/a=M^3*R^4+M^4*T^4) (Hform:H=a*v^4+b*v^2+c)
-  (a0:0<= ord x a) (b0:0<= ord x b) (c0:0<= ord x c)
+ change s<=ord x H
+ rw[A3S]
+ exact K2 x (A3S ▸ Hn) aV bV cB
+theorem SHC (x:F) {a b c v H M R T k:E}
+  (an:a≠0) (Mn:M≠0) (Tn:T≠0) (Md:Ou M≠0)
+  (unit:ord x (Ou M)=0)
+  (normal:H/a=M^3*R^4+M^4*T^4) (A3S:H=a*v^4+b*v^2+c)
+  (a0:0<=ord x a) (b0:0<=ord x b) (c0:0<=ord x c)
   (e:ℤ) (e01:e=0\/e=1) (me:ord x M=e)
-  (kmin:max 0 (-ord x v)-2*e<= ord x k) :
+  (C2X:max 0 (-ord x v)-2*e<=ord x k):
   2*max 0 (-ord x T)<=2*ord x k+ord x a+6*e:=by
  let m:=max 0 (-ord x v)
- have m0:0<= m:=le_max_left _ _
- change m-2*e<= ord x k at kmin
- obtain ⟨Hn,cap⟩:=u4a x an Mn Tn Md unit normal
- rw[me] at cap
- have loc:=uAWa x an Hn Hform b0 c0
- change min (ord x a-4*m) (-2*m)<= ord x H at loc
- by_cases pole:ord x T<0
+ have m0:0<=m:=le_max_left _ _
+ change m-2*e<=ord x k at C2X
+ obtain ⟨Hn,Kw⟩:=u4a x an Mn Tn Md unit normal
+ rw[me] at Kw
+ have loc:=K3 x an Hn A3S b0 c0
+ change min (ord x a-4*m) (-2*m)<=ord x H at loc
+ by_cases Qw:ord x T<0
  .rw[max_eq_right (by omega)]
   obtain low|low:=le_total (ord x a-4*m) (-2*m)
   .rw[min_eq_left low] at loc
@@ -248,40 +248,40 @@ theorem uCIG (x:F) {a b c v H M R T k:E}
    rcases e01 with rfl|rfl<;>omega
  .rw[max_eq_left (by omega),mul_zero]
   rcases e01 with rfl|rfl<;>omega
-theorem uCID (x:F) {a b c V H M R T k:E}
-  (an:a≠0) (Mn:M≠0) (Tn:T≠0) (Md:rationalDerivative M≠0)
-  (unit:ord x (rationalDerivative M)=0)
-  (normal:H/a=M^3*R^4+M^4*T^4) (Hform:H=a*V^4+b*V^2+c)
-  (a0:0<= ord x a) (b1:1<= ord x b) (c3:c=0\/3<= ord x c)
-  (me:ord x M=1) (k0:0<= ord x k)
-  (km:V≠0 -> ord x V<=0 -> 1-ord x V<= ord x k) :
+theorem SG9 (x:F) {a b c V H M R T k:E}
+  (an:a≠0) (Mn:M≠0) (Tn:T≠0) (Md:Ou M≠0)
+  (unit:ord x (Ou M)=0)
+  (normal:H/a=M^3*R^4+M^4*T^4) (A3S:H=a*V^4+b*V^2+c)
+  (a0:0<=ord x a) (b1:1<=ord x b) (c3:c=0\/3<=ord x c)
+  (me:ord x M=1) (k0:0<=ord x k)
+  (km:V≠0 ->ord x V<=0 ->1-ord x V<=ord x k):
   2*max 0 (-ord x T)<=2*ord x k+ord x a:=by
- obtain ⟨Hn,cap⟩:=u4a x an Mn Tn Md unit normal
- rw[me] at cap
- have c0:0<= ord x c:=by
+ obtain ⟨Hn,Kw⟩:=u4a x an Mn Tn Md unit normal
+ rw[me] at Kw
+ have c0:0<=ord x c:=by
   obtain z|z:=c3
   .rw[z,uli]
   .omega
  by_cases tp:ord x T<0
  .rw[max_eq_right (by omega)]
-  by_cases fit:V=0\/1<= ord x V
-  .have aV:a*V^4=0\/3<= ord x (a*V^4):=by
+  by_cases SP:V=0\/1<=ord x V
+  .have aV:a*V^4=0\/3<=ord x (a*V^4):=by
     by_cases z:V=0
     .exact Or.inl (by rw[z,zero_pow (by decide:(4:ℕ)≠0),mul_zero])
-    rw[ord_mul x an (pow_ne_zero _ z),ord_pow x z]
-    exact Or.inr (by have v:=fit.resolve_left z; omega)
-   have bn:b≠0:=fun z => by rw[z,uli] at b1; omega
-   have bV:b*V^2=0\/3<= ord x (b*V^2):=by
+    rw[Tp x an (pow_ne_zero _ z),Vj x z]
+    exact Or.inr (by have v:=SP.resolve_left z;omega)
+   have bn:b≠0:=fun z=>by rw[z,uli] at b1;omega
+   have bV:b*V^2=0\/3<=ord x (b*V^2):=by
     by_cases z:V=0
     .exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
-    rw[ord_mul x bn (pow_ne_zero _ z),ord_pow x z]
-    exact Or.inr (by have v:=fit.resolve_left z; omega)
-   have o:=uAPt x (Hform ▸ Hn) aV bV c3
-   rw[<-Hform] at o
+    rw[Tp x bn (pow_ne_zero _ z),Vj x z]
+    exact Or.inr (by have v:=SP.resolve_left z;omega)
+   have o:=K2 x (A3S ▸ Hn) aV bV c3
+   rw[<-A3S] at o
    omega
-  .have Vn:V≠0:=fun z => fit (Or.inl z)
-   have v0:ord x V<=0:=by by_contra! h; exact fit (Or.inr (by omega))
-   have loc:=uAWa x an Hn Hform (by omega) c0
+  .have Vn:V≠0:=fun z=>SP (Or.inl z)
+   have v0:ord x V<=0:=by by_contra! h;exact SP (Or.inr (by omega))
+   have loc:=K3 x an Hn A3S (by omega) c0
    dsimp only at loc
    rw[max_eq_right (by omega)] at loc
    have ks:=km Vn v0
@@ -292,38 +292,38 @@ theorem uCID (x:F) {a b c V H M R T k:E}
     omega
  .rw[max_eq_left (by omega),mul_zero]
   omega
-theorem uCII (x:F) {a b c p q r v H M J k U R T:E}
+theorem SHE (x:F) {a b c p q r v H M J k U R T:E}
   (an:a≠0) (qn:q≠0) (Mn:M≠0) (Tn:T≠0) (Un:U≠0)
-  (Md:rationalDerivative M≠0) (unit:ord x (rationalDerivative M)=0)
-  (normal:H/a=M^3*R^4+M^4*T^4) (Hform:H=a*v^4+b*v^2+c)
+  (Md:Ou M≠0) (unit:ord x (Ou M)=0)
+  (normal:H/a=M^3*R^4+M^4*T^4) (A3S:H=a*v^4+b*v^2+c)
   (line:M*J=q*v+p) (quot:M^2*U=r+q*v^2)
-  (a0:0<= ord x a) (b0:0<= ord x b) (c0:0<= ord x c)
-  (p0:0<= ord x p) (q0:0<= ord x q) (r0:0<= ord x r)
+  (a0:0<=ord x a) (b0:0<=ord x b) (c0:0<=ord x c)
+  (p0:0<=ord x p) (q0:0<=ord x q) (r0:0<=ord x r)
   (e:ℤ) (e01:e=0\/e=1) (me:ord x M=e)
-  (kmin:max 0 (-ord x v)-2*ord x M<= ord x k) :
-  -4*e<= ord x k+max 0 (-ord x J)+ord x U /\
+  (C2X:max 0 (-ord x v)-2*ord x M<=ord x k):
+  -4*e<=ord x k+max 0 (-ord x J)+ord x U/\
   2*max 0 (-ord x T)<=2*ord x k+ord x a+6*e:=by
- rw[me] at kmin
- have nn:0<= e:=by rcases e01 with h|h<;>omega
- exact ⟨uCIK x qn Mn Un line quot e nn me p0 q0 r0 kmin,
-  uCIG x an Mn Tn Md unit normal Hform a0 b0 c0 e e01 me kmin⟩
-theorem uCIH (x:F) {a b c v H M R T k:E}
-  (an:a≠0) (Mn:M≠0) (Tn:T≠0) (Md:rationalDerivative M≠0)
-  (unit:ord x (rationalDerivative M)=0)
-  (normal:H/a=M^3*R^4+M^4*T^4) (Hform:H=a*v^4+b*v^2+c)
-  (a0:0<= ord x a) (b0:0<= ord x b) (c0:0<= ord x c)
+ rw[me] at C2X
+ have nn:0<=e:=by rcases e01 with h|h<;>omega
+ exact ⟨SHG x qn Mn Un line quot e nn me p0 q0 r0 C2X,
+  SHC x an Mn Tn Md unit normal A3S a0 b0 c0 e e01 me C2X⟩
+theorem SHD (x:F) {a b c v H M R T k:E}
+  (an:a≠0) (Mn:M≠0) (Tn:T≠0) (Md:Ou M≠0)
+  (unit:ord x (Ou M)=0)
+  (normal:H/a=M^3*R^4+M^4*T^4) (A3S:H=a*v^4+b*v^2+c)
+  (a0:0<=ord x a) (b0:0<=ord x b) (c0:0<=ord x c)
   (e:ℤ) (e01:e=0\/e=1) (me:ord x M=e)
-  (kmin:max 0 (-ord x v)-2*e<= ord x k)
-  (ka:ord x a/2-2*e<= ord x k) :
-  max 0 (-ord x T)<= ord x k+3*e:=by
+  (C2X:max 0 (-ord x v)-2*e<=ord x k)
+  (ka:ord x a/2-2*e<=ord x k):
+  max 0 (-ord x T)<=ord x k+3*e:=by
  let m:=max 0 (-ord x v)
- have m0:0<= m:=le_max_left _ _
- change m-2*e<= ord x k at kmin
- obtain ⟨Hn,cap⟩:=u4a x an Mn Tn Md unit normal
- rw[me] at cap
- have loc:=uAWa x an Hn Hform b0 c0
- change min (ord x a-4*m) (-2*m)<= ord x H at loc
- by_cases pole:ord x T<0
+ have m0:0<=m:=le_max_left _ _
+ change m-2*e<=ord x k at C2X
+ obtain ⟨Hn,Kw⟩:=u4a x an Mn Tn Md unit normal
+ rw[me] at Kw
+ have loc:=K3 x an Hn A3S b0 c0
+ change min (ord x a-4*m) (-2*m)<=ord x H at loc
+ by_cases Qw:ord x T<0
  .rw[max_eq_right (by omega)]
   obtain low|low:=le_total (ord x a-4*m) (-2*m)
   .rw[min_eq_left low] at loc
@@ -332,41 +332,41 @@ theorem uCIH (x:F) {a b c v H M R T k:E}
    rcases e01 with rfl|rfl<;>omega
  .rw[max_eq_left (by omega)]
   rcases e01 with rfl|rfl<;>omega
-theorem uCIE (x:F) {a b c V H M R T k:E}
-  (an:a≠0) (Mn:M≠0) (Tn:T≠0) (Md:rationalDerivative M≠0)
-  (unit:ord x (rationalDerivative M)=0)
-  (normal:H/a=M^3*R^4+M^4*T^4) (Hform:H=a*V^4+b*V^2+c)
-  (a0:0<= ord x a) (b1:1<= ord x b) (c3:c=0\/3<= ord x c)
-  (me:ord x M=1) (k0:0<= ord x k)
-  (km:V≠0 -> ord x V<=0 -> 1-ord x V<= ord x k)
-  (ka:(ord x a+1)/2<= ord x k) :
-  max 0 (-ord x T)<= ord x k:=by
- obtain ⟨Hn,cap⟩:=u4a x an Mn Tn Md unit normal
- rw[me] at cap
- have c0:0<= ord x c:=by
+theorem SHA (x:F) {a b c V H M R T k:E}
+  (an:a≠0) (Mn:M≠0) (Tn:T≠0) (Md:Ou M≠0)
+  (unit:ord x (Ou M)=0)
+  (normal:H/a=M^3*R^4+M^4*T^4) (A3S:H=a*V^4+b*V^2+c)
+  (a0:0<=ord x a) (b1:1<=ord x b) (c3:c=0\/3<=ord x c)
+  (me:ord x M=1) (k0:0<=ord x k)
+  (km:V≠0 ->ord x V<=0 ->1-ord x V<=ord x k)
+  (ka:(ord x a+1)/2<=ord x k):
+  max 0 (-ord x T)<=ord x k:=by
+ obtain ⟨Hn,Kw⟩:=u4a x an Mn Tn Md unit normal
+ rw[me] at Kw
+ have c0:0<=ord x c:=by
   obtain z|z:=c3
   .rw[z,uli]
   .omega
  by_cases tp:ord x T<0
  .rw[max_eq_right (by omega)]
-  by_cases fit:V=0\/1<= ord x V
-  .have aV:a*V^4=0\/3<= ord x (a*V^4):=by
+  by_cases SP:V=0\/1<=ord x V
+  .have aV:a*V^4=0\/3<=ord x (a*V^4):=by
     by_cases z:V=0
     .exact Or.inl (by rw[z,zero_pow (by decide:(4:ℕ)≠0),mul_zero])
-    rw[ord_mul x an (pow_ne_zero _ z),ord_pow x z]
-    exact Or.inr (by have v:=fit.resolve_left z; omega)
-   have bn:b≠0:=fun z => by rw[z,uli] at b1; omega
-   have bV:b*V^2=0\/3<= ord x (b*V^2):=by
+    rw[Tp x an (pow_ne_zero _ z),Vj x z]
+    exact Or.inr (by have v:=SP.resolve_left z;omega)
+   have bn:b≠0:=fun z=>by rw[z,uli] at b1;omega
+   have bV:b*V^2=0\/3<=ord x (b*V^2):=by
     by_cases z:V=0
     .exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
-    rw[ord_mul x bn (pow_ne_zero _ z),ord_pow x z]
-    exact Or.inr (by have v:=fit.resolve_left z; omega)
-   have o:=uAPt x (Hform ▸ Hn) aV bV c3
-   rw[<-Hform] at o
+    rw[Tp x bn (pow_ne_zero _ z),Vj x z]
+    exact Or.inr (by have v:=SP.resolve_left z;omega)
+   have o:=K2 x (A3S ▸ Hn) aV bV c3
+   rw[<-A3S] at o
    omega
-  .have Vn:V≠0:=fun z => fit (Or.inl z)
-   have v0:ord x V<=0:=by by_contra! h; exact fit (Or.inr (by omega))
-   have loc:=uAWa x an Hn Hform (by omega) c0
+  .have Vn:V≠0:=fun z=>SP (Or.inl z)
+   have v0:ord x V<=0:=by by_contra! h;exact SP (Or.inr (by omega))
+   have loc:=K3 x an Hn A3S (by omega) c0
    dsimp only at loc
    rw[max_eq_right (by omega)] at loc
    have ks:=km Vn v0
@@ -377,52 +377,52 @@ theorem uCIE (x:F) {a b c V H M R T k:E}
     omega
  .rw[max_eq_left (by omega)]
   omega
-theorem uCIF (x:F) {a b c V H M R T k:E}
-  (an:a≠0) (Mn:M≠0) (Tn:T≠0) (Md:rationalDerivative M≠0)
-  (unit:ord x (rationalDerivative M)=0)
-  (normal:H/a=M^3*R^4+M^4*T^4) (Hform:H=a*V^4+b*V^2+c)
-  (a1:1<= ord x a) (b3:3<= ord x b) (c5:c=0\/5<= ord x c)
-  (me:ord x M=1) (k4:4<= ord x k)
-  (km:V≠0 -> ord x V<=0 -> 5-ord x V<= ord x k)
-  (ka:(ord x a+3)/2+2<= ord x k) :
-  max 0 (-ord x T)<= ord x k-4:=by
- obtain ⟨Hn,cap⟩:=u4a x an Mn Tn Md unit normal
- rw[me] at cap
- have bn:b≠0:=fun z => by rw[z,uli] at b3; omega
+theorem SHB (x:F) {a b c V H M R T k:E}
+  (an:a≠0) (Mn:M≠0) (Tn:T≠0) (Md:Ou M≠0)
+  (unit:ord x (Ou M)=0)
+  (normal:H/a=M^3*R^4+M^4*T^4) (A3S:H=a*V^4+b*V^2+c)
+  (a1:1<=ord x a) (b3:3<=ord x b) (c5:c=0\/5<=ord x c)
+  (me:ord x M=1) (k4:4<=ord x k)
+  (km:V≠0 ->ord x V<=0 ->5-ord x V<=ord x k)
+  (ka:(ord x a+3)/2+2<=ord x k):
+  max 0 (-ord x T)<=ord x k-4:=by
+ obtain ⟨Hn,Kw⟩:=u4a x an Mn Tn Md unit normal
+ rw[me] at Kw
+ have bn:b≠0:=fun z=>by rw[z,uli] at b3;omega
  by_cases tp:ord x T<0
  .rw[max_eq_right (by omega)]
-  by_cases fit:V=0\/1<= ord x V
-  .have aV:a*V^4=0\/5<= ord x (a*V^4):=by
+  by_cases SP:V=0\/1<=ord x V
+  .have aV:a*V^4=0\/5<=ord x (a*V^4):=by
     by_cases z:V=0
     .exact Or.inl (by rw[z,zero_pow (by decide:(4:ℕ)≠0),mul_zero])
-    rw[ord_mul x an (pow_ne_zero _ z),ord_pow x z]
-    exact Or.inr (by have v:=fit.resolve_left z; omega)
-   have bV:b*V^2=0\/5<= ord x (b*V^2):=by
+    rw[Tp x an (pow_ne_zero _ z),Vj x z]
+    exact Or.inr (by have v:=SP.resolve_left z;omega)
+   have bV:b*V^2=0\/5<=ord x (b*V^2):=by
     by_cases z:V=0
     .exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
-    rw[ord_mul x bn (pow_ne_zero _ z),ord_pow x z]
-    exact Or.inr (by have v:=fit.resolve_left z; omega)
-   have o:=uAPt x (Hform ▸ Hn) aV bV c5
-   rw[<-Hform] at o
+    rw[Tp x bn (pow_ne_zero _ z),Vj x z]
+    exact Or.inr (by have v:=SP.resolve_left z;omega)
+   have o:=K2 x (A3S ▸ Hn) aV bV c5
+   rw[<-A3S] at o
    omega
-  .have Vn:V≠0:=fun z => fit (Or.inl z)
-   have v0:ord x V<=0:=by by_contra! h; exact fit (Or.inr (by omega))
+  .have Vn:V≠0:=fun z=>SP (Or.inl z)
+   have v0:ord x V<=0:=by by_contra! h;exact SP (Or.inr (by omega))
    let s:=min (ord x a+4*ord x V) (3+2*ord x V)
-   have aV:a*V^4=0\/s<= ord x (a*V^4):=by
-    rw[ord_mul x an (pow_ne_zero _ Vn),ord_pow x Vn]
-    have hs:s<= ord x a+4*ord x V:=min_le_left _ _
+   have aV:a*V^4=0\/s<=ord x (a*V^4):=by
+    rw[Tp x an (pow_ne_zero _ Vn),Vj x Vn]
+    have hs:s<=ord x a+4*ord x V:=min_le_left _ _
     exact Or.inr (by omega)
-   have bV:b*V^2=0\/s<= ord x (b*V^2):=by
-    rw[ord_mul x bn (pow_ne_zero _ Vn),ord_pow x Vn]
+   have bV:b*V^2=0\/s<=ord x (b*V^2):=by
+    rw[Tp x bn (pow_ne_zero _ Vn),Vj x Vn]
     have hs:s<=3+2*ord x V:=min_le_right _ _
     exact Or.inr (by omega)
-   have cB:c=0\/s<= ord x c :=
-    c5.imp_right (fun hc => by
+   have cB:c=0\/s<=ord x c:=
+    c5.imp_right (fun hc=>by
      have hs:s<=3+2*ord x V:=min_le_right _ _
      omega)
-   have loc:s<= ord x H:=by
-    rw[Hform]
-    exact uAPt x (Hform ▸ Hn) aV bV cB
+   have loc:s<=ord x H:=by
+    rw[A3S]
+    exact K2 x (A3S ▸ Hn) aV bV cB
    have ks:=km Vn v0
    obtain low|low:=le_total (ord x a+4*ord x V) (3+2*ord x V)
    .have hs:s=ord x a+4*ord x V:=min_eq_left low
@@ -447,62 +447,62 @@ local notation "E" => FractionRing K[X]
 local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-attribute [local irreducible] Ndom
-noncomputable def ukS {D:ubN} (S:ubh D) (p q:K[X]):E :=
- (planeMap q*planeValue S+planeMap p)/planeMap Ndom
-noncomputable def uCZX {D:ubN} (S:ubh D) (p q:K[X]):ℕ :=
+attribute [local irreducible] LY
+noncomputable def ukS {D:Mt} (S:Ra D) (p q:K[X]):E:=
+ (KT q*iV S+KT p)/KT LY
+noncomputable def SR5 {D:Mt} (S:Ra D) (p q:K[X]):ℕ:=
  (ratModel (ext (ukS S p q))).denom.natDegree
-private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0 :=
- fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-private theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
+private theorem nz (p:K[X]) (pn:p≠0):KT p≠0:=
+ fun z=>pn ((IsFractionRing.injective K[X] E) (by simpa [KT] using z))
+private theorem Mn:KT LY≠0:=nz _ (fun z=>by
  have h:=udu
  rw[z,natDegree_zero] at h
  omega)
-theorem uCaT {D:ubN} (S:ubh D)
+theorem SSr {D:Mt} (S:Ra D)
   (p q r:K[X]) (bn:D.gj 1≠0) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (cap:∀ i,D.k i<=3) (x:L) :
+  (Kw:∀ i,D.k i<=3) (x:L):
   2*max 0 (-ord x (ext (ukS S p q)))<=
-   ord x (ext (udG p q r))+4*ucY D x:=by
- let P:=ext (planeMap p)
- let Q:=ext (planeMap q)
- let R:=ext (planeMap r)
- let M:=ext (planeMap Ndom)
+   ord x (ext (udG p q r))+4*oM D x:=by
+ let P:=ext (KT p)
+ let Q:=ext (KT q)
+ let R:=ext (KT r)
+ let M:=ext (KT LY)
  let J:=ext (ukS S p q)
- let v:=ext (planeValue S)
+ let v:=ext (iV S)
  let k:=ext (udG p q r)
  have Qn:Q≠0:=(_root_.map_ne_zero ext).mpr (nz _ qn)
  have Mne:M≠0:=(_root_.map_ne_zero ext).mpr Mn
  have kn:k≠0:=(_root_.map_ne_zero ext).mpr (ukF S p q r p2 q2 r2)
  have line:M*J=Q*v+P:=by
-  have h:planeMap Ndom*ukS S p q=planeMap q*planeValue S+planeMap p:=by
+  have h:KT LY*ukS S p q=KT q*iV S+KT p:=by
    unfold ukS
-   rw[mul_comm (planeMap Ndom),div_mul_cancel₀ _ Mn]
+   rw[mul_comm (KT LY),div_mul_cancel₀ _ Mn]
   simpa only [M,J,Q,P,v,map_mul,map_add] using congrArg ext h
  have det:M^2*k=P^2+Q*R:=by
-  have h:(planeMap Ndom)^2*udG p q r=
-    (planeMap p)^2+planeMap q*planeMap r:=by
+  have h:(KT LY)^2*udG p q r=
+    (KT p)^2+KT q*KT r:=by
    unfold udG
-   rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
+   rw[mul_comm ((KT LY)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
   simpa only [M,k,P,Q,R,map_mul,map_pow,map_add] using congrArg ext h
- have P0:0<= ord x P:=by dsimp only[P]; rw[ucj]; positivity
- have Q0:0<= ord x Q:=by dsimp only[Q]; rw[ucj]; positivity
- have R0:0<= ord x R:=by dsimp only[R]; rw[ucj]; positivity
- have Pv:0<= ord x (P^2*v):=umt S 2 0 p p2 x
- have Qv:0<= ord x (Q^2*v):=umt S 2 1 q q2 x
- have Rv:0<= ord x (R^2*v):=umt S 1 0 r r2 x
- change 2*max 0 (-ord x J)<= ord x k+4*ucY D x
- have off (e:ℤ) (e0:0<= e) (me:ord x M=e) (p:ucY D x=e) :
-   2*max 0 (-ord x J)<= ord x k+4*ucY D x:=by
+ have P0:0<=ord x P:=by dsimp only[P];rw[ucj];positivity
+ have Q0:0<=ord x Q:=by dsimp only[Q];rw[ucj];positivity
+ have R0:0<=ord x R:=by dsimp only[R];rw[ucj];positivity
+ have Pv:0<=ord x (P^2*v):=umt S 2 0 p p2 x
+ have Qv:0<=ord x (Q^2*v):=umt S 2 1 q q2 x
+ have Rv:0<=ord x (R^2*v):=umt S 1 0 r r2 x
+ change 2*max 0 (-ord x J)<=ord x k+4*oM D x
+ have off (e:ℤ) (e0:0<=e) (me:ord x M=e) (p:oM D x=e):
+   2*max 0 (-ord x J)<=ord x k+4*oM D x:=by
   rw[p]
-  exact uCIP x Qn Mne kn line det e e0 me P0 Q0 R0 Pv Qv Rv
+  exact SHL x Qn Mne kn line det e e0 me P0 Q0 R0 Pv Qv Rv
  by_cases loc:∃ i:I,x=jK (BinaryIRSProfile.domain i)
  .obtain ⟨i,ix⟩:=loc
   have Mo:ord x M=1:=ulo x ⟨i,ix⟩
-  by_cases hi:2<= D.k i
-  .have al:ucY D x=0:=by
-    unfold ucY
+  by_cases hi:2<=D.k i
+  .have al:oM D x=0:=by
+    unfold oM
     apply if_neg
     intro hx
     obtain ⟨n,h,eq⟩:=Finset.mem_map.mp hx
@@ -512,32 +512,32 @@ theorem uCaT {D:ubN} (S:ubh D)
     rw[ni] at t
     omega
    let y:=C (D.y i)
-   let V:=ext (planeValue S+planeMap y)
-   let P₀:=ext (planeMap (p+q*y))
-   let R₀:=ext (planeMap (r+q*y^2))
-   have Ve:V=v+ext (planeMap y):=by simp only[V,v,map_add]
-   have Pe:P₀=P+Q*ext (planeMap y):=by simp only[P₀,P,Q,map_add,map_mul]
-   have Re:R₀=R+Q*(ext (planeMap y))^2:=by simp only[R₀,R,Q,map_add,map_mul,map_pow]
-   obtain ⟨e₁,e₂,_⟩:=uuy Q P R v (ext (planeMap y))
-   have line':M*J=Q*V+P₀:=by rw[Ve,Pe,e₁]; exact line
-   have det':M^2*k=P₀^2+Q*R₀:=by rw[Pe,Re,e₂]; exact det
-   have P1:P₀=0\/1<= ord x P₀:=by
+   let V:=ext (iV S+KT y)
+   let lN:=ext (KT (p+q*y))
+   let AIv:=ext (KT (r+q*y^2))
+   have Ve:V=v+ext (KT y):=by simp only[V,v,map_add]
+   have Pe:lN=P+Q*ext (KT y):=by simp only[lN,P,Q,map_add,map_mul]
+   have Re:AIv=R+Q*(ext (KT y))^2:=by simp only[AIv,R,Q,map_add,map_mul,map_pow]
+   obtain ⟨AdM,Af5,_⟩:=uuy Q P R v (ext (KT y))
+   have DQZ:M*J=Q*V+lN:=by rw[Ve,Pe,AdM];exact line
+   have CIw:M^2*k=lN^2+Q*AIv:=by rw[Pe,Re,Af5];exact det
+   have P1:lN=0\/1<=ord x lN:=by
     rw[ix]
     apply uqD _ _ 1
-    have d:=(uAGg i hi p q r p2 q2 r2).1
-    exact d.imp (by intro z; rw[z,map_zero]) (by intro z; rw[ord_algebraMap]; exact_mod_cast z)
-   obtain ⟨R2,mixed⟩:=uAH0 S p q r qn bn p2 q2 r2 i hi (cap i) x ix
-   have h:=uCIO x Qn Mne kn line' det' Mo Q0 P1 R2 mixed
+    have d:=(G3L i hi p q r p2 q2 r2).1
+    exact d.imp (by intro z;rw[z,map_zero]) (by intro z;rw[AKm];exact_mod_cast z)
+   obtain ⟨R2,UT⟩:=G3X S p q r qn bn p2 q2 r2 i hi (Kw i) x ix
+   have h:=SHK x Qn Mne kn DQZ CIw Mo Q0 P1 R2 UT
    rw[al,mul_zero,add_zero]
    exact h
-  .have al:ucY D x=1:=by
-    unfold ucY
+  .have al:oM D x=1:=by
+    unfold oM
     apply if_pos
     exact Finset.mem_map.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,by omega⟩,ix.symm⟩
    exact off 1 (by decide) Mo al
  .have Mo:=usX x loc
-  have al:ucY D x=0:=by
-   unfold ucY
+  have al:oM D x=0:=by
+   unfold oM
    apply if_neg
    intro h
    obtain ⟨n,_,eq⟩:=Finset.mem_map.mp h

@@ -11,105 +11,105 @@ open Polynomial ubl
 local notation (priority := high) "X" => Polynomial.X
 local notation "emb" => (algebraMap BF64 Fld)
 section
-def low5:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369]
-theorem unQ : low5.length <= 6+1 /\ atIndex low5 6 ≠ 0 := by decide +kernel
-def high5:List BF64:=[elt 14420655465752952238,elt 4710471732561905925,elt 10831700162888645672,elt 12520946048692256141,elt 6499741950313146293,elt 3163616784797158899,elt 8108592117424070881,elt 16764069514853605424,elt 15602645750351760181,elt 10193398186043413672,elt 11578650651619446560,elt 11082109901165224450,elt 644677884509234062,elt 4824954489184847634,1]
-theorem uhw : high5.length <= 14+1 /\ atIndex high5 14 ≠ 0 := by decide +kernel
-private theorem uDJr:row21=plus low5 (shift 7 high5):=by decide +kernel
-theorem split5:Ndom=linear emb low5+(linear emb high5)^(2^7):=by
- have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
- rw[tower_row,uDJr,lplus,lshift,upX] at t
+def ZN:List BF64:=[HE 15106501456131604877,HE 16495366075478174036,HE 6968005807143142718,HE 6599959795977431681,HE 6318006798845402184,HE 9920348466408400594,HE 12386826283731707369]
+theorem unQ:ZN.length<=6+1/\ pI ZN 6 ≠ 0:=by decide+kernel
+def AHY:List BF64:=[HE 14420655465752952238,HE 4710471732561905925,HE 10831700162888645672,HE 12520946048692256141,HE 6499741950313146293,HE 3163616784797158899,HE 8108592117424070881,HE 16764069514853605424,HE 15602645750351760181,HE 10193398186043413672,HE 11578650651619446560,HE 11082109901165224450,HE 644677884509234062,HE 4824954489184847634,1]
+theorem uhw:AHY.length<=14+1/\ pI AHY 14 ≠ 0:=by decide+kernel
+private theorem P8:Ai1=plus ZN (shift 7 AHY):=by decide+kernel
+theorem CRg:LY=linear emb ZN+(linear emb AHY)^(2^7):=by
+ have t:=DnC (φ:=C) 21 le_rfl (X:Fld[X])
+ rw[Dmq,P8,Agc,BXK,upX] at t
  simpa only [linear,eval₂_C_X] using t.symm
 end
 section
-private theorem uDJs:row21=plus low6 (shift 8 high6):=by decide +kernel
-theorem split6:Ndom=linear emb low6+(linear emb high6)^(2^8):=by
- have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
- rw[tower_row,uDJs,lplus,lshift,upX] at t
+private theorem P9:Ai1=plus ABx (shift 8 AAZ):=by decide+kernel
+theorem Ci1:LY=linear emb ABx+(linear emb AAZ)^(2^8):=by
+ have t:=DnC (φ:=C) 21 le_rfl (X:Fld[X])
+ rw[Dmq,P9,Agc,BXK,upX] at t
  simpa only [linear,eval₂_C_X] using t.symm
 end
 section
-def low10:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149,elt 6281003321732852859,elt 92055202510182831]
-def high10:List BF64:=[elt 2774053160146792314,elt 8031593149098091057,elt 1626954117443241611,elt 6945055332103790914,elt 9896383770254419902,elt 16930338137087454346,elt 9184863446473525817,elt 16213640378404798014,elt 18050574894283569328,1]
-private theorem uDJn:row21=plus low10 (shift 12 high10):=by decide +kernel
-theorem uBOD:Ndom=linear emb low10+(linear emb high10)^(2^12):=by
- have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
- rw[tower_row,uDJn,lplus,lshift,upX] at t
+def FsD:List BF64:=[HE 15106501456131604877,HE 16495366075478174036,HE 6968005807143142718,HE 6599959795977431681,HE 6318006798845402184,HE 9920348466408400594,HE 12386826283731707369,HE 2627256842609167987,HE 16505615542411941983,HE 2605943247650469149,HE 6281003321732852859,HE 92055202510182831]
+def EHx:List BF64:=[HE 2774053160146792314,HE 8031593149098091057,HE 1626954117443241611,HE 6945055332103790914,HE 9896383770254419902,HE 16930338137087454346,HE 9184863446473525817,HE 16213640378404798014,HE 18050574894283569328,1]
+private theorem P7:Ai1=plus FsD (shift 12 EHx):=by decide+kernel
+theorem Rfj:LY=linear emb FsD+(linear emb EHx)^(2^12):=by
+ have t:=DnC (φ:=C) 21 le_rfl (X:Fld[X])
+ rw[Dmq,P7,Agc,BXK,upX] at t
  simpa only [linear,eval₂_C_X] using t.symm
-private def uAfA:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 11574401892022233803,elt 2108078730378459559,elt 11438190535924210690,elt 15275790936761994251,elt 8469060716251034310,elt 12063681978009456417,elt 8515907019988231526,elt 5635760456252365029,elt 12412441098559120999]
-private theorem uBYu:combine 2 (elt 1) (elt 92055202510182831) low10 high10=uAfA ++ List.replicate 1 0:=by decide +kernel
-private def uAfB:List BF64:=[elt 15106501456131604877,elt 7124804034204327684,elt 3234641838310750879,elt 9433053213226626093,elt 4325410607961985624,elt 13832377014660227425,elt 9897450749005147222,elt 8817285262794231202,elt 11919089773744121040,elt 1111810239747428149]
-private theorem uBYv:combine 1 (elt 1) (elt 12412441098559120999) uAfA high10=uAfB ++ List.replicate 1 0:=by decide +kernel
-private def uAFO:List BF64:=[elt 11579477031882040919,elt 17360612124067773409,elt 3797436788002331968,elt 13487322730764239111,elt 7055588858752974632,elt 9070047192346661771,elt 17526184174358562435,elt 11840774068290235230,elt 12961414941658779264]
-private theorem uBY5:combine 0 (elt 1) (elt 1111810239747428149) uAfB high10=uAFO ++ List.replicate 1 0:=by decide +kernel
-private def uAfG:List BF64:=[elt 14902943033509586186,elt 13797141072923418356,elt 4944842786214453160,elt 2007571657942919189,elt 13558017685939116038,elt 11758972932360618947,elt 11284361489917888672,elt 3908569931081327986,elt 7766647661374004176]
-private theorem uBY6:combine 1 (elt 17811767336050898589) (elt 1) high10 uAFO=uAfG ++ List.replicate 1 0:=by decide +kernel
-private def uAFP:List BF64:=[elt 10653401315805079864,elt 17456263073716726999,elt 15838640618491087408,elt 692652909312153618,elt 1979597791382204002,elt 11037417051152128585,elt 10552502876277498381,elt 11409570852173069963]
-private theorem uBY7:combine 0 (elt 12961414941658779264) (elt 7766647661374004176) uAfG uAFO=uAFP ++ List.replicate 1 0:=by decide +kernel
-private def uAfH:List BF64:=[elt 9926005949493934419,elt 18090284580025002531,elt 466497180568729894,elt 14340569901356207211,elt 10755566916232857102,elt 4384081159749788811,elt 3462783209426229395,elt 16548571530320616105]
-private theorem uBY8:combine 1 (elt 14778771677170118772) (elt 12961414941658779264) uAFO uAFP=uAfH ++ List.replicate 1 0:=by decide +kernel
-private def uAFQ:List BF64:=[elt 11197720745953492859,elt 2235277437319214854,elt 6152668505707452235,elt 290874265094782238,elt 15271731085557254782,elt 16209667634290487131,elt 11000268974075111052]
-private theorem uBY9:combine 0 (elt 11409570852173069963) (elt 16548571530320616105) uAfH uAFP=uAFQ ++ List.replicate 1 0:=by decide +kernel
-private def uAfI:List BF64:=[elt 1218505136521308399,elt 10484223484821529908,elt 7038505555832668223,elt 18281194298149350427,elt 17082541683468548578,elt 14577270053302096649,elt 9789378885795694530]
-private theorem uBZA:combine 1 (elt 11279194427220422097) (elt 11409570852173069963) uAFP uAFQ=uAfI ++ List.replicate 1 0:=by decide +kernel
-private def uAFR:List BF64:=[elt 9648753053925498673,elt 6560081467284649759,elt 11638172211914379532,elt 18357219537349130137,elt 17125401210568660849,elt 17988623407375778777]
-private theorem uBZB:combine 0 (elt 11000268974075111052) (elt 9789378885795694530) uAfI uAFQ=uAFR ++ List.replicate 1 0:=by decide +kernel
-private def uAfJ:List BF64:=[elt 2863179423434439215,elt 9724984166955498838,elt 12479630699809232925,elt 2668732703780546686,elt 4275617587294419153,elt 3900528810415749755]
-private theorem uBZC:combine 1 (elt 1574564357611256348) (elt 11000268974075111052) uAFQ uAFR=uAfJ ++ List.replicate 1 0:=by decide +kernel
-private def uAFL:List BF64:=[elt 9108607607494433800,elt 474442185236120812,elt 12333471540327899469,elt 4739889345649281520,elt 2894309947108183271]
-private theorem uBYw:combine 0 (elt 17988623407375778777) (elt 3900528810415749755) uAfJ uAFR=uAFL ++ List.replicate 1 0:=by decide +kernel
-private def uAfC:List BF64:=[elt 14774922568411780327,elt 11908034960259720339,elt 5658127925660448160,elt 13030502387401586416,elt 3039074390627488984]
-private theorem uBYx:combine 1 (elt 4505141897472348946) (elt 17988623407375778777) uAFR uAFL=uAfC ++ List.replicate 1 0:=by decide +kernel
-private def uAFM:List BF64:=[elt 18149698032873847905,elt 17211414058697298123,elt 4144920916635827874,elt 2099366104733923130]
-private theorem uBYy:combine 0 (elt 2894309947108183271) (elt 3039074390627488984) uAfC uAFL=uAFM ++ List.replicate 1 0:=by decide +kernel
-private def uAfD:List BF64:=[elt 15676750667439580677,elt 12976673097829699270,elt 3677181656200922041,elt 4158727106741047420]
-private theorem uBYz:combine 1 (elt 594308217286731935) (elt 2894309947108183271) uAFL uAFM=uAfD ++ List.replicate 1 0:=by decide +kernel
-private def uAFN:List BF64:=[elt 7828194763663490404,elt 15800407742037503785,elt 1113633499674186179]
-private theorem uBY0:combine 0 (elt 2099366104733923130) (elt 4158727106741047420) uAfD uAFM=uAFN ++ List.replicate 1 0:=by decide +kernel
-private def uAfE:List BF64:=[elt 10731328771540574292,elt 1352771873953751502,elt 14052102283484052147]
-private theorem uBY1:combine 1 (elt 5121374416809304501) (elt 2099366104733923130) uAFM uAFN=uAfE ++ List.replicate 1 0:=by decide +kernel
-private def uATh:List BF64:=[elt 4850549991168089363,elt 3596471797603527668]
-private theorem uBY2:combine 0 (elt 1113633499674186179) (elt 14052102283484052147) uAfE uAFN=uATh ++ List.replicate 1 0:=by decide +kernel
-private def uAfF:List BF64:=[elt 3317653127565298790,elt 12037782153829849111]
-private theorem uBY3:combine 1 (elt 3966628451040187303) (elt 1113633499674186179) uAFN uATh=uAfF ++ List.replicate 1 0:=by decide +kernel
-private def uAwE:List BF64:=[elt 2627299341764893037]
-private theorem uBY4:combine 0 (elt 3596471797603527668) (elt 12037782153829849111) uAfF uATh=uAwE ++ List.replicate 1 0:=by decide +kernel
-theorem uCOS {E:Type*} [Field E] [CharP E 2] (ι:BF64 →+* E)
-  (x:E) (xlow10:leval ι low10 x=0) (xhigh10:leval ι high10 x=0):x=0:=by
- have xgcd10_0:=lcombine ι 2 1 (elt 1) (elt 92055202510182831) uAfA uBYu xlow10 xhigh10
- have xgcd10_1:=lcombine ι 1 1 (elt 1) (elt 12412441098559120999) uAfB uBYv xgcd10_0 xhigh10
- have xgcd10_2:=lcombine ι 0 1 (elt 1) (elt 1111810239747428149) uAFO uBY5 xgcd10_1 xhigh10
- have xgcd10_3:=lcombine ι 1 1 (elt 17811767336050898589) (elt 1) uAfG uBY6 xhigh10 xgcd10_2
- have xgcd10_4:=lcombine ι 0 1 (elt 12961414941658779264) (elt 7766647661374004176) uAFP uBY7 xgcd10_3 xgcd10_2
- have xgcd10_5:=lcombine ι 1 1 (elt 14778771677170118772) (elt 12961414941658779264) uAfH uBY8 xgcd10_2 xgcd10_4
- have xgcd10_6:=lcombine ι 0 1 (elt 11409570852173069963) (elt 16548571530320616105) uAFQ uBY9 xgcd10_5 xgcd10_4
- have xgcd10_7:=lcombine ι 1 1 (elt 11279194427220422097) (elt 11409570852173069963) uAfI uBZA xgcd10_4 xgcd10_6
- have xgcd10_8:=lcombine ι 0 1 (elt 11000268974075111052) (elt 9789378885795694530) uAFR uBZB xgcd10_7 xgcd10_6
- have xgcd10_9:=lcombine ι 1 1 (elt 1574564357611256348) (elt 11000268974075111052) uAfJ uBZC xgcd10_6 xgcd10_8
- have xgcd10_10:=lcombine ι 0 1 (elt 17988623407375778777) (elt 3900528810415749755) uAFL uBYw xgcd10_9 xgcd10_8
- have xgcd10_11:=lcombine ι 1 1 (elt 4505141897472348946) (elt 17988623407375778777) uAfC uBYx xgcd10_8 xgcd10_10
- have xgcd10_12:=lcombine ι 0 1 (elt 2894309947108183271) (elt 3039074390627488984) uAFM uBYy xgcd10_11 xgcd10_10
- have xgcd10_13:=lcombine ι 1 1 (elt 594308217286731935) (elt 2894309947108183271) uAfD uBYz xgcd10_10 xgcd10_12
- have xgcd10_14:=lcombine ι 0 1 (elt 2099366104733923130) (elt 4158727106741047420) uAFN uBY0 xgcd10_13 xgcd10_12
- have xgcd10_15:=lcombine ι 1 1 (elt 5121374416809304501) (elt 2099366104733923130) uAfE uBY1 xgcd10_12 xgcd10_14
- have xgcd10_16:=lcombine ι 0 1 (elt 1113633499674186179) (elt 14052102283484052147) uATh uBY2 xgcd10_15 xgcd10_14
- have xgcd10_17:=lcombine ι 1 1 (elt 3966628451040187303) (elt 1113633499674186179) uAfF uBY3 xgcd10_14 xgcd10_16
- have xgcd10_18:=lcombine ι 0 1 (elt 3596471797603527668) (elt 12037782153829849111) uAwE uBY4 xgcd10_17 xgcd10_16
- have nz:ι (elt 2627299341764893037)≠0:=(_root_.map_ne_zero ι).mpr (by decide +kernel)
- change ι (elt 2627299341764893037)*x+0=0 at xgcd10_18
- exact (mul_eq_zero.mp (by simpa using xgcd10_18:ι (elt 2627299341764893037)*x=0)).resolve_left nz
+private def LL:List BF64:=[HE 15106501456131604877,HE 16495366075478174036,HE 11574401892022233803,HE 2108078730378459559,HE 11438190535924210690,HE 15275790936761994251,HE 8469060716251034310,HE 12063681978009456417,HE 8515907019988231526,HE 5635760456252365029,HE 12412441098559120999]
+private theorem Nn:combine 2 (HE 1) (HE 92055202510182831) FsD EHx=LL++List.replicate 1 0:=by decide+kernel
+private def LP:List BF64:=[HE 15106501456131604877,HE 7124804034204327684,HE 3234641838310750879,HE 9433053213226626093,HE 4325410607961985624,HE 13832377014660227425,HE 9897450749005147222,HE 8817285262794231202,HE 11919089773744121040,HE 1111810239747428149]
+private theorem Nr:combine 1 (HE 1) (HE 12412441098559120999) LL EHx=LP++List.replicate 1 0:=by decide+kernel
+private def K5:List BF64:=[HE 11579477031882040919,HE 17360612124067773409,HE 3797436788002331968,HE 13487322730764239111,HE 7055588858752974632,HE 9070047192346661771,HE 17526184174358562435,HE 11840774068290235230,HE 12961414941658779264]
+private theorem N6:combine 0 (HE 1) (HE 1111810239747428149) LP EHx=K5++List.replicate 1 0:=by decide+kernel
+private def Lq:List BF64:=[HE 14902943033509586186,HE 13797141072923418356,HE 4944842786214453160,HE 2007571657942919189,HE 13558017685939116038,HE 11758972932360618947,HE 11284361489917888672,HE 3908569931081327986,HE 7766647661374004176]
+private theorem N7:combine 1 (HE 17811767336050898589) (HE 1) EHx K5=Lq++List.replicate 1 0:=by decide+kernel
+private def K6:List BF64:=[HE 10653401315805079864,HE 17456263073716726999,HE 15838640618491087408,HE 692652909312153618,HE 1979597791382204002,HE 11037417051152128585,HE 10552502876277498381,HE 11409570852173069963]
+private theorem N8:combine 0 (HE 12961414941658779264) (HE 7766647661374004176) Lq K5=K6++List.replicate 1 0:=by decide+kernel
+private def Ls:List BF64:=[HE 9926005949493934419,HE 18090284580025002531,HE 466497180568729894,HE 14340569901356207211,HE 10755566916232857102,HE 4384081159749788811,HE 3462783209426229395,HE 16548571530320616105]
+private theorem N9:combine 1 (HE 14778771677170118772) (HE 12961414941658779264) K5 K6=Ls++List.replicate 1 0:=by decide+kernel
+private def K7:List BF64:=[HE 11197720745953492859,HE 2235277437319214854,HE 6152668505707452235,HE 290874265094782238,HE 15271731085557254782,HE 16209667634290487131,HE 11000268974075111052]
+private theorem NL:combine 0 (HE 11409570852173069963) (HE 16548571530320616105) Ls K6=K7++List.replicate 1 0:=by decide+kernel
+private def Lw:List BF64:=[HE 1218505136521308399,HE 10484223484821529908,HE 7038505555832668223,HE 18281194298149350427,HE 17082541683468548578,HE 14577270053302096649,HE 9789378885795694530]
+private theorem On:combine 1 (HE 11279194427220422097) (HE 11409570852173069963) K6 K7=Lw++List.replicate 1 0:=by decide+kernel
+private def K8:List BF64:=[HE 9648753053925498673,HE 6560081467284649759,HE 11638172211914379532,HE 18357219537349130137,HE 17125401210568660849,HE 17988623407375778777]
+private theorem P5:combine 0 (HE 11000268974075111052) (HE 9789378885795694530) Lw K7=K8++List.replicate 1 0:=by decide+kernel
+private def Lx:List BF64:=[HE 2863179423434439215,HE 9724984166955498838,HE 12479630699809232925,HE 2668732703780546686,HE 4275617587294419153,HE 3900528810415749755]
+private theorem P6:combine 1 (HE 1574564357611256348) (HE 11000268974075111052) K7 K8=Lx++List.replicate 1 0:=by decide+kernel
+private def K2:List BF64:=[HE 9108607607494433800,HE 474442185236120812,HE 12333471540327899469,HE 4739889345649281520,HE 2894309947108183271]
+private theorem Nt:combine 0 (HE 17988623407375778777) (HE 3900528810415749755) Lx K8=K2++List.replicate 1 0:=by decide+kernel
+private def LR:List BF64:=[HE 14774922568411780327,HE 11908034960259720339,HE 5658127925660448160,HE 13030502387401586416,HE 3039074390627488984]
+private theorem Nz:combine 1 (HE 4505141897472348946) (HE 17988623407375778777) K8 K2=LR++List.replicate 1 0:=by decide+kernel
+private def K3:List BF64:=[HE 18149698032873847905,HE 17211414058697298123,HE 4144920916635827874,HE 2099366104733923130]
+private theorem O0:combine 0 (HE 2894309947108183271) (HE 3039074390627488984) LR K2=K3++List.replicate 1 0:=by decide+kernel
+private def Lg:List BF64:=[HE 15676750667439580677,HE 12976673097829699270,HE 3677181656200922041,HE 4158727106741047420]
+private theorem O2:combine 1 (HE 594308217286731935) (HE 2894309947108183271) K2 K3=Lg++List.replicate 1 0:=by decide+kernel
+private def K4:List BF64:=[HE 7828194763663490404,HE 15800407742037503785,HE 1113633499674186179]
+private theorem N0:combine 0 (HE 2099366104733923130) (HE 4158727106741047420) Lg K3=K4++List.replicate 1 0:=by decide+kernel
+private def Ln:List BF64:=[HE 10731328771540574292,HE 1352771873953751502,HE 14052102283484052147]
+private theorem N1:combine 1 (HE 5121374416809304501) (HE 2099366104733923130) K3 K4=Ln++List.replicate 1 0:=by decide+kernel
+private def Kj:List BF64:=[HE 4850549991168089363,HE 3596471797603527668]
+private theorem N2:combine 0 (HE 1113633499674186179) (HE 14052102283484052147) Ln K4=Kj++List.replicate 1 0:=by decide+kernel
+private def Lo:List BF64:=[HE 3317653127565298790,HE 12037782153829849111]
+private theorem N4:combine 1 (HE 3966628451040187303) (HE 1113633499674186179) K4 Kj=Lo++List.replicate 1 0:=by decide+kernel
+private def M9:List BF64:=[HE 2627299341764893037]
+private theorem N5:combine 0 (HE 3596471797603527668) (HE 12037782153829849111) Lo Kj=M9++List.replicate 1 0:=by decide+kernel
+theorem SLz {E:Type*} [Field E] [CharP E 2] (ι:BF64→+*E)
+  (x:E) (Mx:leval ι FsD x=0) (K9:leval ι EHx x=0):x=0:=by
+ have MZ:=Akr ι 2 1 (HE 1) (HE 92055202510182831) LL Nn Mx K9
+ have Mc:=Akr ι 1 1 (HE 1) (HE 12412441098559120999) LP Nr MZ K9
+ have L8:=Akr ι 0 1 (HE 1) (HE 1111810239747428149) K5 N6 Mc K9
+ have Md:=Akr ι 1 1 (HE 17811767336050898589) (HE 1) Lq N7 K9 L8
+ have L9:=Akr ι 0 1 (HE 12961414941658779264) (HE 7766647661374004176) K6 N8 Md L8
+ have Mo:=Akr ι 1 1 (HE 14778771677170118772) (HE 12961414941658779264) Ls N9 L8 L9
+ have LC:=Akr ι 0 1 (HE 11409570852173069963) (HE 16548571530320616105) K7 NL Mo L9
+ have Mp:=Akr ι 1 1 (HE 11279194427220422097) (HE 11409570852173069963) Lw On L9 LC
+ have LI:=Akr ι 0 1 (HE 11000268974075111052) (HE 9789378885795694530) K8 P5 Mp LC
+ have Mr:=Akr ι 1 1 (HE 1574564357611256348) (HE 11000268974075111052) Lx P6 LC LI
+ have L5:=Akr ι 0 1 (HE 17988623407375778777) (HE 3900528810415749755) K2 Nt Mr LI
+ have MM:=Akr ι 1 1 (HE 4505141897472348946) (HE 17988623407375778777) LR Nz LI L5
+ have L6:=Akr ι 0 1 (HE 2894309947108183271) (HE 3039074390627488984) K3 O0 MM L5
+ have MN:=Akr ι 1 1 (HE 594308217286731935) (HE 2894309947108183271) Lg O2 L5 L6
+ have L7:=Akr ι 0 1 (HE 2099366104733923130) (HE 4158727106741047420) K4 N0 MN L6
+ have MP:=Akr ι 1 1 (HE 5121374416809304501) (HE 2099366104733923130) Ln N1 L6 L7
+ have M5:=Akr ι 0 1 (HE 1113633499674186179) (HE 14052102283484052147) Kj N2 MP L7
+ have MT:=Akr ι 1 1 (HE 3966628451040187303) (HE 1113633499674186179) Lo N4 L7 M5
+ have M8:=Akr ι 0 1 (HE 3596471797603527668) (HE 12037782153829849111) M9 N5 MT M5
+ have nz:ι (HE 2627299341764893037)≠0:=(_root_.map_ne_zero ι).mpr (by decide+kernel)
+ change ι (HE 2627299341764893037)*x+0=0 at M8
+ exact (mul_eq_zero.mp (by simpa using M8:ι (HE 2627299341764893037)*x=0)).resolve_left nz
 end
 end ProximityPrize.SubmissionBinaryLower.ucw
 end
 namespace ProximityPrize.SubmissionBinaryLower.umy
 open uqc ufC
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open ubl (wY N Ndom)
+open ubl (wY N LY)
 open ubi ubw ucn
-open ubY ubY.ubN ubY.ubh
+open ubY ubY.Mt ubY.Ra
 open ucP ucB ueD ujV
 open ubQ (uj9 ujo)
-open ucu (nativeExceptional)
+open ucu (sK)
 open scoped Classical BigOperators
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5000
@@ -119,257 +119,257 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 section
-theorem uACm {D:ubN} (S:ubh D)
-  (mid:D.gj 1=0) (cap:∀ i,D.k i<=3)
+theorem GBA {D:Mt} (S:Ra D)
+  (mid:D.gj 1=0) (Kw:∀ i,D.k i<=3)
   (R T:E)
-  (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
-   (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (i:I) :
+  (normal:(D.f1.map KT).eval (iV S)/KT (D.gj 2)=
+   (KT LY) ^ 3*R ^ 4+(KT LY) ^ 4*T ^ 4)
+  (i:I):
   let A:=((D.gj 2).map ι).rootMultiplicity (ufu i)
-  let f:=(D.ResY.map ι).rootMultiplicity (ufu i)
+  let f:=(D.APd.map ι).rootMultiplicity (ufu i)
   let w:=((D.gj 2*D.gj 0).derivative.map ι).rootMultiplicity (ufu i)
-  (A+11+u1M D i<=f+(if D.k i=0 then 12 else 0)+(if D.k i=1 then 7 else 0)) /\
-  (D.k i=1 -> f=A+4 -> ∀ m,2*A+10+m=5*w+8 -> uACn A m):=by
+  (A+11+u1M D i<=f+(if D.k i=0 then 12 else 0)+(if D.k i=1 then 7 else 0))/\
+  (D.k i=1 ->f=A+4 ->∀ m,2*A+10+m=5*w+8 ->FWr A m):=by
  dsimp only
- have hmap_ne:∀ p:K[X],p≠0 -> p.map ι≠0 :=
-  fun p hp => (Polynomial.map_ne_zero_iff ι.injective).mpr hp
+ have A2P:∀ p:K[X],p≠0 ->p.map ι≠0:=
+  fun p hp=>(Polynomial.map_ne_zero_iff ι.injective).mpr hp
  have hu:=u1L S mid R T normal (D.y i) (ufu i)
  dsimp only at hu
- have hM:(Ndom.map ι).rootMultiplicity (ufu i)=1:=uup i
+ have hM:(LY.map ι).rootMultiplicity (ufu i)=1:=uup i
  rw[hM,mul_one] at hu
- obtain ⟨hmod,hm_ge,h1,hform⟩:=hu
- have hnode:ufu i=ι (BinaryIRSProfile.domain i):=rfl
- have hL:(X-C (ufu i)) ^ (2*D.k i)∣((D.A0sh (D.y i) 0).comp (X ^ 2)).map ι:=by
-  rw[hnode]
+ obtain ⟨Axs,Brw,h1,CdD⟩:=hu
+ have BdI:ufu i=ι (BinaryIRSProfile.domain i):=rfl
+ have hL:(X-C (ufu i)) ^ (2*D.k i)∣((D.AlS (D.y i) 0).comp (X ^ 2)).map ι:=by
+  rw[BdI]
   simpa only [Fin.val_zero,Nat.sub_zero] using
    u8D (D.upQ i 0).1
- have hB:(X-C (ufu i)) ^ (2*(D.k i-2))∣((D.A0sh (D.y i) 2).comp (X ^ 2)).map ι :=
+ have hB:(X-C (ufu i)) ^ (2*(D.k i-2))∣((D.AlS (D.y i) 2).comp (X ^ 2)).map ι:=
   u8D (D.upQ i 2).1
- have hord:=uABS S mid (D.y i) (ufu i) (2*D.k i) (2*(D.k i-2)) hL hB
- have hC_dvd:(X-C (ufu i)) ^ (2*D.k i-1)∣(D.gj 0+D.gj 2*C ((D.y i) ^ 4)).map ι:=by
+ have AdN:=GAK S mid (D.y i) (ufu i) (2*D.k i) (2*(D.k i-2)) hL hB
+ have DE2:(X-C (ufu i)) ^ (2*D.k i-1)∣(D.gj 0+D.gj 2*C ((D.y i) ^ 4)).map ι:=by
   have hrec:=u2U D mid i
   have heq:D.gj 2*C (D.y i) ^ 4+D.gj 0=D.gj 0+D.gj 2*C ((D.y i) ^ 4):=by
-   rw[<- map_pow]; ring
+   rw[<-map_pow];ring
   rw[heq] at hrec
   have hm:=_root_.map_dvd (Polynomial.mapRingHom ι) hrec
-  rw[hnode]
+  rw[BdI]
   simpa only [Polynomial.coe_mapRingHom,Polynomial.map_pow,
    Polynomial.map_sub,Polynomial.map_X,Polynomial.map_C] using hm
- have hCne:(D.gj 0+D.gj 2*C ((D.y i) ^ 4)).map ι≠0 :=
-  hmap_ne _ (uoi S mid (D.y i)).2.2.2.1
- have hCge:2*D.k i-1<=((D.gj 0+D.gj 2*C ((D.y i) ^ 4)).map ι).rootMultiplicity (ufu i) :=
-  (Polynomial.le_rootMultiplicity_iff hCne).mpr hC_dvd
- have hcap:=cap i
- let exc (i:I):=D.k i=2/\D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0
- have hcases:D.k i=0\/D.k i=1\/D.k i=2\/D.k i=3:=by omega
- rcases hcases with hk | hk | hk | hk
+ have Csx:(D.gj 0+D.gj 2*C ((D.y i) ^ 4)).map ι≠0:=
+  A2P _ (uoi S mid (D.y i)).2.2.2.1
+ have Csw:2*D.k i-1<=((D.gj 0+D.gj 2*C ((D.y i) ^ 4)).map ι).rootMultiplicity (ufu i):=
+  (Polynomial.le_rootMultiplicity_iff Csx).mpr DE2
+ have Abb:=Kw i
+ let ZJ (i:I):=D.k i=2/\D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0
+ have BVB:D.k i=0\/D.k i=1\/D.k i=2\/D.k i=3:=by omega
+ rcases BVB with hk | hk | hk | hk
  .simp[u1M,hk]
-  have ha:=uApA _ _ _ hm_ge
-  rw[hk] at hord
+  have ha:=MtO _ _ _ Brw
+  rw[hk] at AdN
   omega
  .simp[u1M,hk]
-  rw[hk] at hord hCge
-  have ha:=uApB _ _ _ (by omega) hm_ge hmod h1
+  rw[hk] at AdN Csw
+  have ha:=MtP _ _ _ (by omega) Brw Axs h1
   refine ⟨by omega,?_⟩
   intro hf m hm
-  exact uD15 _ _ _ _ _ hmod hm_ge h1 hform (by omega) (by omega) hf (by simpa using hm)
+  exact SeW _ _ _ _ _ Axs Brw h1 CdD (by omega) (by omega) hf (by simpa using hm)
  .simp[u1M,hk]
-  rw[hk] at hord hCge
-  by_cases he:exc i
+  rw[hk] at AdN Csw
+  by_cases he:ZJ i
   .rw[ite_eq_left he.2]
    have hAz:((D.gj 2).map ι).IsRoot (ufu i):=by
-    rw[IsRoot,hnode,eval_map_apply,uAnh D mid i he.2,map_zero]
-   have hAge:1<=((D.gj 2).map ι).rootMultiplicity (ufu i) :=
-    (rootMultiplicity_pos (hmap_ne _ D.ucc)).mpr hAz
-   have ha:=uApD _ _ _ hAge (by omega) hm_ge hmod
+    rw[IsRoot,BdI,eval_map_apply,Jsr D mid i he.2,map_zero]
+   have FRb:1<=((D.gj 2).map ι).rootMultiplicity (ufu i):=
+    (rootMultiplicity_pos (A2P _ D.ucc)).mpr hAz
+   have ha:=MtR _ _ _ FRb (by omega) Brw Axs
    omega
-  .rw[ite_eq_right (show D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0 from fun z => he ⟨hk,z⟩)]
-   have ha:=uApC _ _ _ (by omega) hm_ge hmod
+  .rw[ite_eq_right (show D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0 from fun z=>he ⟨hk,z⟩)]
+   have ha:=MtQ _ _ _ (by omega) Brw Axs
    omega
  .simp[u1M,hk]
-  rw[hk] at hord hCge
+  rw[hk] at AdN Csw
   have hAz:((D.gj 2).map ι).IsRoot (ufu i):=by
-   rw[IsRoot,hnode,eval_map_apply,uBQa D mid i hk,map_zero]
-  have hAge:1<=((D.gj 2).map ι).rootMultiplicity (ufu i) :=
-   (rootMultiplicity_pos (hmap_ne _ D.ucc)).mpr hAz
-  have ha:=uApE _ _ _ hAge (by omega) hm_ge hmod
+   rw[IsRoot,BdI,eval_map_apply,M7H D mid i hk,map_zero]
+  have FRb:1<=((D.gj 2).map ι).rootMultiplicity (ufu i):=
+   (rootMultiplicity_pos (A2P _ D.ucc)).mpr hAz
+  have ha:=MtS _ _ _ FRb (by omega) Brw Axs
   omega
 end
 section
-theorem u5y {x:L} (away:∀ i,ufu i≠x) (D:ubN) (k:ℕ) :
+theorem u5y {x:L} (away:∀ i,ufu i≠x) (D:Mt) (k:ℕ):
   x ∉ ufV D k:=by
  intro hx
  obtain ⟨i,_,e⟩:=Finset.mem_map.mp hx
  exact away i e
-theorem uxS (D:ubN) (k:ℕ) (i:I) :
+theorem uxS (D:Mt) (k:ℕ) (i:I):
   (uhp (ufV D k)).rootMultiplicity (ufu i)=if D.k i=k then 1 else 0:=by
  simp only[uqa,utL]
-noncomputable abbrev uof (D:ubN):=(D.gj 2).map ι*(Ndom.map ι)^11
-noncomputable abbrev uog (D:ubN):=(D.ResY.map ι) *
+noncomputable abbrev uof (D:Mt):=(D.gj 2).map ι*(LY.map ι)^11
+noncomputable abbrev uog (D:Mt):=(D.APd.map ι)*
  (uhp (ufV D 0))^12*(uhp (ufV D 1))^7
-theorem z43_an (D:ubN):(D.gj 2).map ι≠0 :=
+theorem DP8 (D:Mt):(D.gj 2).map ι≠0:=
  (Polynomial.map_ne_zero_iff ι.injective).mpr D.ucc
-theorem z43_mn:Ndom.map ι≠0 :=
- (Polynomial.map_ne_zero_iff ι.injective).mpr Ndom_ne_zero
-theorem z43_fn (D:ubN):D.ResY.map ι≠0 :=
- (Polynomial.map_ne_zero_iff ι.injective).mpr D.ResY_ne_zero
-theorem z43_ln (D:ubN):uof D≠0 :=
- mul_ne_zero (z43_an D) (pow_ne_zero _ z43_mn)
-theorem z43_rn (D:ubN):uog D≠0 :=
- mul_ne_zero (mul_ne_zero (z43_fn D) (pow_ne_zero _ (ulM _))) (pow_ne_zero _ (ulM _))
-theorem uBQV (D:ubN) (x:L) :
-  (uof D).rootMultiplicity x=((D.gj 2).map ι).rootMultiplicity x +
-   11*(Ndom.map ι).rootMultiplicity x:=by
+theorem CHK:LY.map ι≠0:=
+ (Polynomial.map_ne_zero_iff ι.injective).mpr FDL
+theorem FIj (D:Mt):D.APd.map ι≠0:=
+ (Polynomial.map_ne_zero_iff ι.injective).mpr D.CLi
+theorem HbD (D:Mt):uof D≠0:=
+ mul_ne_zero (DP8 D) (pow_ne_zero _ CHK)
+theorem Inl (D:Mt):uog D≠0:=
+ mul_ne_zero (mul_ne_zero (FIj D) (pow_ne_zero _ (ulM _))) (pow_ne_zero _ (ulM _))
+theorem M7C (D:Mt) (x:L):
+  (uof D).rootMultiplicity x=((D.gj 2).map ι).rootMultiplicity x+
+   11*(LY.map ι).rootMultiplicity x:=by
  unfold uof
- rw[rootMultiplicity_mul (z43_ln D),uiK _ z43_mn]
-theorem uBQY (D:ubN) (x:L) :
-  (uog D).rootMultiplicity x=(D.ResY.map ι).rootMultiplicity x +
+ rw[rootMultiplicity_mul (HbD D),uiK _ CHK]
+theorem M7F (D:Mt) (x:L):
+  (uog D).rootMultiplicity x=(D.APd.map ι).rootMultiplicity x+
    (if x∈ufV D 0 then 12 else 0)+(if x∈ufV D 1 then 7 else 0):=by
  unfold uog
- rw[rootMultiplicity_mul (z43_rn D),rootMultiplicity_mul (mul_ne_zero (z43_fn D)
+ rw[rootMultiplicity_mul (Inl D),rootMultiplicity_mul (mul_ne_zero (FIj D)
   (pow_ne_zero _ (ulM _))),uiK _ (ulM _),
   uiK _ (ulM _),uqa,uqa]
  split_ifs<;>omega
-theorem uBQT {D:ubN} (S:ubh D)
-  (mid:D.gj 1=0) (cap:∀ i,D.k i<=3)
+theorem M7A {D:Mt} (S:Ra D)
+  (mid:D.gj 1=0) (Kw:∀ i,D.k i<=3)
   (R T:E)
-  (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
-   (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  : ∃ H:L[X],H≠0/\uog D=uof D*H:=by
+  (normal:(D.f1.map KT).eval (iV S)/KT (D.gj 2)=
+   (KT LY) ^ 3*R ^ 4+(KT LY) ^ 4*T ^ 4)
+  :∃ H:L[X],H≠0/\uog D=uof D*H:=by
  have dv:uof D∣uog D:=by
-  apply uAX8 (z43_ln D) (z43_rn D)
+  apply IDh (HbD D) (Inl D)
   intro x
-  rw[uBQV,uBQY]
+  rw[M7C,M7F]
   by_cases h:∃ i,ufu i=x
   .obtain ⟨i,rfl⟩:=h
-   rw[show (Ndom.map ι).rootMultiplicity (ufu i)=1 from uup i,
+   rw[show (LY.map ι).rootMultiplicity (ufu i)=1 from uup i,
     mul_one]
    simp only[utL]
-   have h:=(uACm S mid cap R T normal i).1
+   have h:=(GBA S mid Kw R T normal i).1
    omega
   .push Not at h
    rw[u5P x h,ite_eq_right (u5y h D 0),
     ite_eq_right (u5y h D 1),mul_zero,add_zero,add_zero,add_zero]
-   exact (uBQX S mid R T normal x h).1
+   exact (M7E S mid R T normal x h).1
  obtain ⟨H,eq⟩:=dv
- exact ⟨H,fun hn => z43_rn D (by rw[eq,hn,mul_zero]),eq⟩
-theorem u5z (D:ubN) {H:L[X]} (hn:H≠0)
-  (eq:uog D=uof D*H) :
-  H.natDegree+2097176<=8*(D.W_F-5242874)+12*D.n0+7*D.n1:=by
+ exact ⟨H,fun hn=>Inl D (by rw[eq,hn,mul_zero]),eq⟩
+theorem u5z (D:Mt) {H:L[X]} (hn:H≠0)
+  (eq:uog D=uof D*H):
+  H.natDegree+2097176<=8*(D.Mg-5242874)+12*D.n0+7*D.n1:=by
  have hh:=congrArg natDegree eq
  unfold uog uof at hh
- rw[natDegree_mul (mul_ne_zero (z43_fn D) (pow_ne_zero _ (ulM _))) (pow_ne_zero _ (ulM _)),
-  natDegree_mul (z43_fn D) (pow_ne_zero _ (ulM _)),
-  natDegree_mul (z43_ln D) hn,natDegree_mul (z43_an D) (pow_ne_zero _ z43_mn),
-  natDegree_pow,natDegree_pow,natDegree_pow,z43_M,urI,urI,u3S,utz,
+ rw[natDegree_mul (mul_ne_zero (FIj D) (pow_ne_zero _ (ulM _))) (pow_ne_zero _ (ulM _)),
+  natDegree_mul (FIj D) (pow_ne_zero _ (ulM _)),
+  natDegree_mul (HbD D) hn,natDegree_mul (DP8 D) (pow_ne_zero _ CHK),
+  natDegree_pow,natDegree_pow,natDegree_pow,DcP,urI,urI,u3S,utz,
   natDegree_map_eq_of_injective ι.injective,natDegree_map_eq_of_injective ι.injective] at hh
- have hRes:=D.uAGZ
- have hlo:=D.hWF_lo
- change 5*1048575<=D.W_F+1 at hlo
- change D.ResY.natDegree<=8*D.W_F-20*1048575+4+(D.gj 2).natDegree at hRes
+ have D7H:=D.G3F
+ have hlo:=D.ARc
+ change 5*1048575<=D.Mg+1 at hlo
+ change D.APd.natDegree<=8*D.Mg-20*1048575+4+(D.gj 2).natDegree at D7H
  omega
-theorem uAnc (D:ubN) {H:L[X]} (hn:H≠0)
-  (eq:uog D=uof D*H) (x:L) :
-  (D.ResY.map ι).rootMultiplicity x +
-   (if x∈ufV D 0 then 12 else 0)+(if x∈ufV D 1 then 7 else 0) =
-  ((D.gj 2).map ι).rootMultiplicity x+11*(Ndom.map ι).rootMultiplicity x +
+theorem Jsm (D:Mt) {H:L[X]} (hn:H≠0)
+  (eq:uog D=uof D*H) (x:L):
+  (D.APd.map ι).rootMultiplicity x+
+   (if x∈ufV D 0 then 12 else 0)+(if x∈ufV D 1 then 7 else 0)=
+  ((D.gj 2).map ι).rootMultiplicity x+11*(LY.map ι).rootMultiplicity x+
    H.rootMultiplicity x:=by
- rw[<-uBQY,<-uBQV,eq,rootMultiplicity_mul (mul_ne_zero (z43_ln D) hn)]
-theorem uACl (D:ubN) {H:L[X]} (hn:H≠0)
-  (eq:uog D=uof D*H) (i:I) :
-  (D.ResY.map ι).rootMultiplicity (ufu i) +
-   (if D.k i=0 then 12 else 0)+(if D.k i=1 then 7 else 0) =
+ rw[<-M7F,<-M7C,eq,rootMultiplicity_mul (mul_ne_zero (HbD D) hn)]
+theorem GA9 (D:Mt) {H:L[X]} (hn:H≠0)
+  (eq:uog D=uof D*H) (i:I):
+  (D.APd.map ι).rootMultiplicity (ufu i)+
+   (if D.k i=0 then 12 else 0)+(if D.k i=1 then 7 else 0)=
   ((D.gj 2).map ι).rootMultiplicity (ufu i)+11+H.rootMultiplicity (ufu i):=by
- have h:=uAnc D hn eq (ufu i)
- simpa only [utL,show (Ndom.map ι).rootMultiplicity (ufu i)=1 from
+ have h:=Jsm D hn eq (ufu i)
+ simpa only [utL,show (LY.map ι).rootMultiplicity (ufu i)=1 from
    uup i,mul_one] using h
-noncomputable abbrev z43J (D:ubN) (H:L[X]) :=
- (Ndom.map ι*(H*uhp (ufV D 1))).derivative
-noncomputable abbrev z43W (D:ubN) :=
+noncomputable abbrev B3G (D:Mt) (H:L[X]):=
+ (LY.map ι*(H*uhp (ufV D 1))).derivative
+noncomputable abbrev DKn (D:Mt):=
  (D.gj 2*D.gj 0).derivative.map ι
-theorem uzj {D:ubN} (S:ubh D)
-  (mid:D.gj 1=0) {H:L[X]} (fac:uog D=uof D*H) :
-  (z43J D H≠0)/\(∀ x:L,
-   2*((D.gj 2).map ι).rootMultiplicity x+10*(Ndom.map ι).rootMultiplicity x +
-   (z43J D H).rootMultiplicity x =
-   5*(z43W D).rootMultiplicity x+(if x∈ufV D 0 then 12 else 0) +
+theorem uzj {D:Mt} (S:Ra D)
+  (mid:D.gj 1=0) {H:L[X]} (fac:uog D=uof D*H):
+  (B3G D H≠0)/\(∀ x:L,
+   2*((D.gj 2).map ι).rootMultiplicity x+10*(LY.map ι).rootMultiplicity x+
+   (B3G D H).rootMultiplicity x=
+   5*(DKn D).rootMultiplicity x+(if x∈ufV D 0 then 12 else 0)+
     (if x∈ufV D 1 then 8 else 0)):=by
  obtain ⟨_,hg,wn,_,_,fr⟩:=uoi S mid 0
- let V:=(D.gj 2*(D.A0sh 0 0).comp (X^2) +
-  (D.gj 0+D.gj 2*C ((0:K)^4))*(D.A0sh 0 2).comp (X^2))
- have g:((D.gj 2).map ι*(D.gj 0+D.gj 2*C ((0:K)^4)).map ι).derivative=z43W D:=by
+ let V:=(D.gj 2*(D.AlS 0 0).comp (X^2)+
+  (D.gj 0+D.gj 2*C ((0:K)^4))*(D.AlS 0 2).comp (X^2))
+ have g:((D.gj 2).map ι*(D.gj 0+D.gj 2*C ((0:K)^4)).map ι).derivative=DKn D:=by
   rw[<-Polynomial.map_mul,derivative_map,hg]
- have fr':D.ResY.map ι =
-   (D.gj 2).map ι*(V.map ι)^4+(D.gj 0+D.gj 2*C ((0:K)^4)).map ι*(z43W D)^4:=by
+ have PL:D.APd.map ι=
+   (D.gj 2).map ι*(V.map ι)^4+(D.gj 0+D.gj 2*C ((0:K)^4)).map ι*(DKn D)^4:=by
   rw[fr,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_mul,Polynomial.map_pow,
     Polynomial.map_pow]
- have w:z43W D≠0:=(Polynomial.map_ne_zero_iff ι.injective).mpr wn
- have eq:=u9K _ _ (Ndom.map ι) _ _ _ (uhp (ufV D 0))
-  (uhp (ufV D 1)) H fr' g fac
+ have w:DKn D≠0:=(Polynomial.map_ne_zero_iff ι.injective).mpr wn
+ have eq:=u9K _ _ (LY.map ι) _ _ _ (uhp (ufV D 0))
+  (uhp (ufV D 1)) H PL g fac
  have n:=mul_ne_zero (mul_ne_zero (pow_ne_zero 5 w)
   (pow_ne_zero 12 (ulM (ufV D 0)))) (pow_ne_zero 8 (ulM (ufV D 1)))
- have jn:z43J D H≠0:=by
+ have jn:B3G D H≠0:=by
   intro z
   apply n
-  unfold z43J at z
+  unfold B3G at z
   rw[<-eq,z,mul_zero]
  refine ⟨jn,?_⟩
  intro x
- have he:=congrArg (fun p:L[X] => p.rootMultiplicity x) eq
- have am:=mul_ne_zero (pow_ne_zero 2 (z43_an D)) (pow_ne_zero 10 z43_mn)
+ have he:=congrArg (fun p:L[X]=>p.rootMultiplicity x) eq
+ have am:=mul_ne_zero (pow_ne_zero 2 (DP8 D)) (pow_ne_zero 10 CHK)
  rw[rootMultiplicity_mul (mul_ne_zero am jn),rootMultiplicity_mul am,
-  uiK _ (z43_an D),uiK _ z43_mn,
+  uiK _ (DP8 D),uiK _ CHK,
   rootMultiplicity_mul n,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero 5 w) (pow_ne_zero 12 (ulM _))),
   uiK _ w,uiK _ (ulM _),
   uiK _ (ulM _),uqa,uqa] at he
- unfold z43J
+ unfold B3G
  split_ifs at he ⊢<;>omega
 end
 section
-theorem z43_t (D:ubN):((D.gj 2).map ι).natDegree<=D.W_F-5242874:=by
+theorem HhE (D:Mt):((D.gj 2).map ι).natDegree<=D.Mg-5242874:=by
  rw[natDegree_map_eq_of_injective ι.injective]
  have h:=D.uh3 2
  have hw5:(2*((2:Fin 3):ℕ)+1)*wY=5242875:=by decide
  rw[hw5] at h
- have hsub:D.W_F+1-5242875=D.W_F-5242874:=Nat.succ_sub_succ D.W_F 5242874
- exact hsub ▸ h
-theorem uBQU {D:ubN} (S:ubh D)
-  (mid:D.gj 1=0) (cap:∀ i,D.k i<=3)
+ have AQ2:D.Mg+1-5242875=D.Mg-5242874:=Nat.succ_sub_succ D.Mg 5242874
+ exact AQ2 ▸ h
+theorem M7B {D:Mt} (S:Ra D)
+  (mid:D.gj 1=0) (Kw:∀ i,D.k i<=3)
   (R T:E)
-  (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
-   (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
+  (normal:(D.f1.map KT).eval (iV S)/KT (D.gj 2)=
+   (KT LY) ^ 3*R ^ 4+(KT LY) ^ 4*T ^ 4)
   {H:L[X]} (hn:H≠0) (eq:uog D=uof D*H)
-  (x:L) (hx:x∈ufV D 1) (he:H.rootMultiplicity x=0) :
-  uACn (((D.gj 2).map ι).rootMultiplicity x) ((z43J D H).rootMultiplicity x):=by
+  (x:L) (hx:x∈ufV D 1) (he:H.rootMultiplicity x=0):
+  FWr (((D.gj 2).map ι).rootMultiplicity x) ((B3G D H).rootMultiplicity x):=by
  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp hx
  have hk:=(Finset.mem_filter.mp hi).2
- have r:=uACl D hn eq i
+ have r:=GA9 D hn eq i
  have g:=(uzj S mid eq).2 (ufu i)
- have hm:(Ndom.map ι).rootMultiplicity (ufu i)=1:=uup i
+ have hm:(LY.map ι).rootMultiplicity (ufu i)=1:=uup i
  simp only[utL,hk,one_ne_zero,↓reduceIte,hm,mul_one,add_zero] at r g
- exact (uACm S mid cap R T normal i).2 hk (by omega) _ g
-theorem uD17 {D:ubN} (S:ubh D)
+ exact (GBA S mid Kw R T normal i).2 hk (by omega) _ g
+theorem SeY {D:Mt} (S:Ra D)
   (mid:D.gj 1=0)
   (R T:E)
-  (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
-   (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
+  (normal:(D.f1.map KT).eval (iV S)/KT (D.gj 2)=
+   (KT LY) ^ 3*R ^ 4+(KT LY) ^ 4*T ^ 4)
   {H:L[X]} (hn:H≠0) (eq:uog D=uof D*H)
-  (x:L) (hx:x ∉ ufV D 1) (he:H.rootMultiplicity x=0) :
-  uACo (((D.gj 2).map ι).rootMultiplicity x) ((z43J D H).rootMultiplicity x):=by
- by_cases hit:∃ i,ufu i=x
- .obtain ⟨i,rfl⟩:=hit
-  have hm:(Ndom.map ι).rootMultiplicity (ufu i)=1:=uup i
+  (x:L) (hx:x ∉ ufV D 1) (he:H.rootMultiplicity x=0):
+  GBB (((D.gj 2).map ι).rootMultiplicity x) ((B3G D H).rootMultiplicity x):=by
+ by_cases UZ:∃ i,ufu i=x
+ .obtain ⟨i,rfl⟩:=UZ
+  have hm:(LY.map ι).rootMultiplicity (ufu i)=1:=uup i
   have hb:=mul_ne_zero hn (ulM (ufV D 1))
-  have n:=mul_ne_zero z43_mn hb
-  have h1:=uAlQ _ (ufu i) n
+  have n:=mul_ne_zero CHK hb
+  have h1:=JrT _ (ufu i) n
    (by rw[rootMultiplicity_mul n,rootMultiplicity_mul hb,uqa,ite_eq_right hx,hm,he])
   exact Or.inl (h1.le.trans (Nat.zero_le _))
- .push Not at hit
-  have n0:=u5y hit D 0
+ .push Not at UZ
+  have n0:=u5y UZ D 0
   have g:=(uzj S mid eq).2 x
-  have r:=uAnc D hn eq x
-  simp only[u5P x hit,n0,hx,he,↓reduceIte,mul_zero,add_zero] at g r
-  exact (uBQX S mid R T normal x hit).2 r.symm _ g
+  have r:=Jsm D hn eq x
+  simp only[u5P x UZ,n0,hx,he,↓reduceIte,mul_zero,add_zero] at g r
+  exact (M7E S mid R T normal x UZ).2 r.symm _ g
 end
 end ProximityPrize.SubmissionBinaryLower.umy
 section
@@ -398,21 +398,21 @@ section
 variable {F:Type} [Field F] [CharP F 2]
 section
 omit [CharP F 2] in
-theorem uDAX {p:F[X]} (k:ℕ) (hk:0< k)
+theorem Sfq {p:F[X]} (k:ℕ) (hk:0<k)
   (dv:p∣hasseDeriv k p):hasseDeriv k p=0:=by
  by_contra ne
  have sm:=Polynomial.natDegree_hasseDeriv_le p k
  have ge:=natDegree_le_of_dvd dv ne
  exact ne (hasseDeriv_eq_zero_of_lt_natDegree _ _ (by omega))
 omit [CharP F 2] in
-theorem mult_pow (p:F[X]) (pn:p≠0) (x:F) (k:ℕ) :
+theorem DPS (p:F[X]) (pn:p≠0) (x:F) (k:ℕ):
   (p^k).rootMultiplicity x=k*p.rootMultiplicity x:=by
  induction k with
- | zero => simp
- | succ k ih =>
+ | zero=>simp
+ | succ k ih=>
   rw[pow_succ,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero _ pn) pn),ih,Nat.succ_mul]
 omit [CharP F 2] in
-theorem uDIN [IsAlgClosed F] {p:F[X]} (pd:p.natDegree≠0) :
+theorem Sjy [IsAlgClosed F] {p:F[X]} (pd:p.natDegree≠0):
   ∃ x:F,p.IsRoot x:=by
  apply IsAlgClosed.exists_root
  intro eq
@@ -420,41 +420,41 @@ theorem uDIN [IsAlgClosed F] {p:F[X]} (pd:p.natDegree≠0) :
  simp[natDegree,eq]
 end
 section
-private def A (i:ℕ):=atIndex high5 (i+7)
-private def B (i:ℕ):=(atIndex low5 i)^(2^7)
-private def D (i:ℕ):=(atIndex high5 i)^(2^7)
+private def A (i:ℕ):=pI AHY (i+7)
+private def B (i:ℕ):=(pI ZN i)^(2^7)
+private def D (i:ℕ):=(pI AHY i)^(2^7)
 end
 section
-variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
-abbrev Split (S:Source F) (η:BF64 →+* F) (p:F[X]) :=
- Frame S 128 16384 (linear η high5) (linear η low5) p
+variable {S:Source F} {η:BF64→+*F} {p:F[X]}
+abbrev Split (S:Source F) (η:BF64→+*F) (p:F[X]):=
+ Frame S 128 16384 (linear η AHY) (linear η ZN) p
 end
 section
 omit [CharP F 2] in
-theorem extract [IsAlgClosed F] (p:F[X]) (k:ℕ) (kp:0< k)
+theorem extract [IsAlgClosed F] (p:F[X]) (k:ℕ) (kp:0<k)
   (pn:p≠0) (h:∀ x:F,k∣p.rootMultiplicity x):∃ q:F[X],p=q^k:=by
  by_cases pd:p.natDegree=0
  .obtain ⟨z,hz⟩:=natDegree_eq_zero.mp pd
   obtain ⟨v,hv⟩:=IsAlgClosed.exists_pow_nat_eq z kp
   exact ⟨C v,by rw[<-map_pow,hv,hz]⟩
- obtain ⟨x,hx⟩:=uDIN pd
+ obtain ⟨x,hx⟩:=Sjy pd
  have pos:=(rootMultiplicity_pos pn).mpr hx
- have le:k<= p.rootMultiplicity x:=Nat.le_of_dvd pos (h x)
+ have le:k<=p.rootMultiplicity x:=Nat.le_of_dvd pos (h x)
  obtain ⟨r,hr⟩:=(le_rootMultiplicity_iff pn).mp le
  have rn:r≠0:=by intro z;apply pn;rw[hr,z,mul_zero]
  have xn:(Polynomial.X-C x)≠0:=X_sub_C_ne_zero _
- have red:r.natDegree< p.natDegree:=by
+ have red:r.natDegree<p.natDegree:=by
   rw[hr,natDegree_mul (pow_ne_zero _ xn) rn,natDegree_pow,natDegree_X_sub_C]
   omega
  have rh (y:F):k∣r.rootMultiplicity y:=by
   have hh:=h y
-  rw[hr,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero _ xn) rn),mult_pow _ xn] at hh
+  rw[hr,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero _ xn) rn),DPS _ xn] at hh
   exact (Nat.dvd_add_right (dvd_mul_right _ _)).mp hh
  obtain ⟨s,hs⟩:=extract r k kp rn rh
  exact ⟨(Polynomial.X-C x)*s,by rw[mul_pow,<-hs,hr]⟩
 termination_by p.natDegree
 omit [CharP F 2] in
-theorem uDGt (a b:F[X]) (an:a≠0) :
+theorem SjE (a b:F[X]) (an:a≠0):
   ∃ (g u v:F[X]),g≠0/\u≠0/\IsCoprime u v/\a=g*u/\b=g*v:=by
  let g:=gcd b a
  let u:=a/g
@@ -464,25 +464,25 @@ theorem uDGt (a b:F[X]) (an:a≠0) :
  have eb:b=g*v:=(EuclideanDomain.mul_div_cancel' ng (gcd_dvd_left b a)).symm
  have gn:=(mul_ne_zero_iff.mp (show g*u≠0 by rwa [<-ea]))
  exact ⟨g,u,v,gn.1,gn.2,(isCoprime_div_gcd_div_gcd an).symm,ea,eb⟩
-def PowerPair (a b:F[X]):Prop :=
+def LIA (a b:F[X]):Prop:=
  ∃ (g d w:F[X]),g≠0/\d≠0/\IsCoprime d w/\a=g*d^128/\b=g*w^128
 omit [CharP F 2] in
-theorem PowerPair.orders {a b:F[X]} (h:PowerPair a b) (bn:b≠0) (x:F) :
+theorem LIA.orders {a b:F[X]} (h:LIA a b) (bn:b≠0) (x:F):
   a.rootMultiplicity x % 128=b.rootMultiplicity x % 128:=by
  obtain ⟨g,d,w,gn,dn,_,ha,hb⟩:=h
  have wn:w≠0:=by intro z;apply bn;rw[hb,z,zero_pow (by decide:(128:ℕ)≠0),mul_zero]
  rw[ha,hb,rootMultiplicity_mul (mul_ne_zero gn (pow_ne_zero _ dn)),
-  rootMultiplicity_mul (mul_ne_zero gn (pow_ne_zero _ wn)),mult_pow _ dn,mult_pow _ wn]
+  rootMultiplicity_mul (mul_ne_zero gn (pow_ne_zero _ wn)),DPS _ dn,DPS _ wn]
  omega
 end
 section
-theorem uCel [IsAlgClosed F] (u v:F[X]) (un:u≠0) (vn:v≠0)
-  (cop:IsCoprime u v) (eq:v*u.derivative+u*v.derivative=0) :
+theorem SVt [IsAlgClosed F] (u v:F[X]) (un:u≠0) (vn:v≠0)
+  (WU:IsCoprime u v) (eq:v*u.derivative+u*v.derivative=0):
   ∃ r s:F[X],u=r^2/\v=s^2:=by
  have up:u.derivative=0:=by
   rw[<-hasseDeriv_one]
-  apply uDAX _ (by decide)
-  apply cop.dvd_of_dvd_mul_left
+  apply Sfq _ (by decide)
+  apply WU.dvd_of_dvd_mul_left
   refine ⟨-v.derivative,?_⟩
   rw[hasseDeriv_one]
   linear_combination eq
@@ -492,26 +492,26 @@ theorem uCel [IsAlgClosed F] (u v:F[X]) (un:u≠0) (vn:v≠0)
  have sq (p:F[X]) (pn:p≠0) (dp:p.derivative=0):∃ q,p=q^2:=by
   apply extract p _ (by decide) pn
   intro x
-  refine uAV1 x p 1 pn (by simp) 1 ?_
+  refine ICR x p 1 pn (by simp) 1 ?_
   intro i hi
   have iz:i=0:=by omega
-  rw[iz,pow_zero,hasseD,hasseDeriv_one,dp,derivative_one,mul_zero,mul_zero,add_zero]
+  rw[iz,pow_zero,AFK,hasseDeriv_one,dp,derivative_one,mul_zero,mul_zero,add_zero]
  obtain ⟨r,hr⟩:=sq u un up
  obtain ⟨s,hs⟩:=sq v vn vp
  exact ⟨r,s,hr,hs⟩
-theorem pair_frob [IsAlgClosed F] (J D:F[X]) (jn:J≠0) (dn:D≠0)
-  (k:ℕ) (hz:∀ i,i<k -> hasseD (2^i) J D=0) :
-  ∃ g u v:F[X],g≠0/\u≠0/\v≠0/\IsCoprime u v /\
+theorem Ojb [IsAlgClosed F] (J D:F[X]) (jn:J≠0) (dn:D≠0)
+  (k:ℕ) (hz:∀ i,i<k ->AFK (2^i) J D=0):
+  ∃ g u v:F[X],g≠0/\u≠0/\v≠0/\IsCoprime u v/\
     J=g*u^(2^k)/\D=g*v^(2^k):=by
  induction k with
- | zero =>
-  obtain ⟨g,u,v,gn,un,cop,hj,hd⟩:=uDGt J D jn
+ | zero=>
+  obtain ⟨g,u,v,gn,un,WU,hj,hd⟩:=SjE J D jn
   have vn:v≠0:=by intro n;apply dn;rw[hd,n,mul_zero]
-  exact ⟨g,u,v,gn,un,vn,cop,by simpa using hj,by simpa using hd⟩
- | succ k ih =>
-  obtain ⟨g,u,v,gn,un,vn,cop,hj,hd⟩:=ih (fun i hi => hz i (by omega))
+  exact ⟨g,u,v,gn,un,vn,WU,by simpa using hj,by simpa using hd⟩
+ | succ k ih=>
+  obtain ⟨g,u,v,gn,un,vn,WU,hj,hd⟩:=ih (fun i hi=>hz i (by omega))
   have top:=hz k (by omega)
-  rw[hasseD,hj,hd,mul_comm g (u^_),mul_comm g (v^_),u2a u g k _ le_rfl,
+  rw[AFK,hj,hd,mul_comm g (u^_),mul_comm g (v^_),u2a u g k _ le_rfl,
    u2a v g k _ le_rfl,ite_eq_left rfl,ite_eq_left rfl] at top
   have root:(v*u.derivative+u*v.derivative)^(2^k)=0:=by
    apply mul_left_cancel₀ (pow_ne_zero 2 gn)
@@ -519,19 +519,19 @@ theorem pair_frob [IsAlgClosed F] (J D:F[X]) (jn:J≠0) (dn:D≠0)
    linear_combination top -
     u^(2^k)*v^(2^k)*g*(hasseDeriv (2^k) g)*CharTwo.two_eq_zero (R:=F[X])
   have eq:=eq_zero_of_pow_eq_zero root
-  obtain ⟨r,s,hr,hs⟩:=uCel u v un vn cop eq
+  obtain ⟨r,s,hr,hs⟩:=SVt u v un vn WU eq
   have rn:r≠0:=by intro z;apply un;rw[hr,z,_root_.sq,zero_mul]
   have sn:s≠0:=by intro z;apply vn;rw[hs,z,_root_.sq,zero_mul]
-  rw[hr,hs] at cop
-  refine ⟨g,r,s,gn,rn,sn,(IsCoprime.pow_iff (by decide) (by decide)).mp cop,?_,?_⟩
+  rw[hr,hs] at WU
+  refine ⟨g,r,s,gn,rn,sn,(IsCoprime.pow_iff (by decide) (by decide)).mp WU,?_,?_⟩
   .rw[hj,hr,<-pow_mul,pow_succ']
   .rw[hd,hs,<-pow_mul,pow_succ']
 end
 section
 end
 section
-variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
-structure Link (S:Source F) (a b c Zp W:F[X]):Prop where
+variable {S:Source F} {η:BF64→+*F} {p:F[X]}
+structure ATM (S:Source F) (a b c Zp W:F[X]):Prop where
  an:a≠0
  bn:b≠0
  cn:c≠0
@@ -545,13 +545,13 @@ structure Link (S:Source F) (a b c Zp W:F[X]):Prop where
  eqZ:Zp*S.J= -(c*S.e*S.U)
  eqW:W*S.U= -(b*S.J)
  eqP:Zp*W=b*c*S.e
- large:15104<= S.U.natDegree
+ ZU:15104<=S.U.natDegree
 variable {a b c Zp W:F[X]}
 end
 section
 end
 section
-variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
+variable {S:Source F} {η:BF64→+*F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open ubQ (uj9 ujo)
 end
@@ -559,57 +559,57 @@ end
 section
 variable {F:Type} [Field F] [CharP F 2]
 section
-variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
+variable {S:Source F} {η:BF64→+*F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open ubQ (uj9 ujo)
 end
 section
-variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
+variable {S:Source F} {η:BF64→+*F} {p:F[X]}
 end
 section
-variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
+variable {S:Source F} {η:BF64→+*F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open ubQ (uj9 ujo)
 end
 section
-variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
+variable {S:Source F} {η:BF64→+*F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open ubQ (uj9 ujo)
-def Joint (S:Source F) (R:Finset F):Prop:=
+def A0L (S:Source F) (R:Finset F):Prop:=
  ∀ x∈R,S.J.eval x=0/\S.U.eval x=0/\S.e.eval x≠0
 omit [CharP F 2] in
-theorem vanish_on (r:F[X]) (R:Finset F)
-  (small:r.natDegree<R.card) (z: ∀ x∈R,r.eval x=0):r=0:=by
+theorem Dzu (r:F[X]) (R:Finset F)
+  (small:r.natDegree<R.card) (z:∀ x∈R,r.eval x=0):r=0:=by
  by_contra rn
  have sub:R ⊆ r.roots.toFinset:=by
   intro x hx
   exact Multiset.mem_toFinset.mpr ((mem_roots rn).mpr (z x hx))
- have cut:=(Finset.card_le_card sub).trans
+ have MG:=(Finset.card_le_card sub).trans
   ((Multiset.toFinset_card_le _).trans (card_roots' r))
  omega
 end
 section
-variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
+variable {S:Source F} {η:BF64→+*F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open ubQ (uj9 ujo)
 end
 section
-variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
+variable {S:Source F} {η:BF64→+*F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open ubQ (uj9 ujo)
-theorem cut_card {M:ℕ} (a:Cut S M) {R:Finset F} (rt:Joint S R):R.card<= M:=by
+theorem BMD {M:ℕ} (a:Cut S M) {R:Finset F} (rt:A0L S R):R.card<=M:=by
  obtain ⟨r,rp,q,qn,qd,eq⟩:=a
- have cut (x:F) (hx:x∈R):r<=q.rootMultiplicity x:=by
+ have MG (x:F) (hx:x∈R):r<=q.rootMultiplicity x:=by
   obtain ⟨j,u,e⟩:=rt x hx
   apply (le_rootMultiplicity_iff qn).mpr
-  have d:=Universal.mul S r q eq (RingHom.id F) x
+  have d:=Cwz.mul S r q eq (RingHom.id F) x
    (by simpa using j) (by simpa using u) (by simpa using e)
   simpa using d
- have a:=(Finset.sum_le_sum cut).trans (uj9 q R)
+ have a:=(Finset.sum_le_sum MG).trans (uj9 q R)
  rw[Finset.sum_const,smul_eq_mul] at a
  exact Nat.le_of_lt_succ (Nat.lt_of_mul_lt_mul_right (a.trans_lt qd))
 end
 section
-variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
+variable {S:Source F} {η:BF64→+*F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open ubQ (uj9 ujo)

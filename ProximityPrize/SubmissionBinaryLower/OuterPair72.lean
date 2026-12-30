@@ -12,26 +12,26 @@ noncomputable section
 variable {K:Type} [Field K] [CharP K 2]
 local notation "A" => Polynomial K
 local notation "B" => Polynomial (Polynomial K)
-local notation "P" => ContactPoly (Polynomial K)
+local notation "P" => Wa (Polynomial K)
 local notation (priority:=high) "X" => Polynomial.X
 open u3V udR
 local notation "ι" => algebraMap (Polynomial K) (RatFunc K)
 def Rel (a b:B):Prop:=IsRelPrime (a.map ι) (b.map ι)
-theorem peak.dvd {p r:B} {H:ℕ} (hp:peak p H) (pn:p≠0) (dv:r∣p):peak r H:=by
+theorem AY9.dvd {p r:B} {H:ℕ} (hp:AY9 p H) (pn:p≠0) (dv:r∣p):AY9 r H:=by
  obtain ⟨t,rt⟩:=dv
- have h:seedDegree p<=H:=(uur ..).mpr hp
+ have h:AND p<=H:=(uur ..).mpr hp
  have m:=rt ▸ pn
- rw[rt,uAWx (left_ne_zero_of_mul m) (right_ne_zero_of_mul m)] at h
+ rw[rt,IDb (left_ne_zero_of_mul m) (right_ne_zero_of_mul m)] at h
  exact (uur ..).mp ((Nat.le_add_right _ _).trans h)
-theorem rel_good {a b:B} {H:ℕ} (an:a≠0) (bn:b≠0) (pa:peak a H) (pb:peak b H)
- (cop:Rel a b):
- ∃ E:Finset K,E.card<=(a.natDegree+b.natDegree+2)*H /\ ∀ z∉E,
-  atSeed a z≠0 /\ (atSeed a z).natDegree=a.natDegree /\ IsCoprime (atSeed a z) (atSeed b z):=by
+theorem LKk {a b:B} {H:ℕ} (an:a≠0) (bn:b≠0) (pa:AY9 a H) (pb:AY9 b H)
+ (WU:Rel a b):
+ ∃ E:Finset K,E.card<=(a.natDegree+b.natDegree+2)*H/\ ∀ z∉E,
+  BG3 a z≠0/\ (BG3 a z).natDegree=a.natDegree/\ IsCoprime (BG3 a z) (BG3 b z):=by
  let r:=resultant a b a.natDegree b.natDegree
  let d:=a.leadingCoeff*b.leadingCoeff*r
- have rn:r≠0:=u8Z a b an bn cop
+ have rn:r≠0:=u8Z a b an bn WU
  have dn:d≠0:=mul_ne_zero (mul_ne_zero (leadingCoeff_ne_zero.mpr an) (leadingCoeff_ne_zero.mpr bn)) rn
- have dx (p:B) (hp:peak p H):ukp.wdegBi 0 p<=H:=by
+ have dx (p:B) (hp:AY9 p H):ukp.Arr 0 p<=H:=by
   apply (ukp.uoe 0 H p).mpr
   intro j i nz
   simpa only [Nat.mul_zero,Nat.add_zero] using (le_natDegree_of_ne_zero nz).trans (hp j)
@@ -45,7 +45,7 @@ theorem rel_good {a b:B} {H:ℕ} (an:a≠0) (bn:b≠0) (pa:peak a H) (pb:peak b 
   exact natDegree_mul_le.trans (by omega)
  refine ⟨d.roots.toFinset,(Multiset.toFinset_card_le _).trans ((card_roots' _).trans size),?_⟩
  intro z hz
- have ne:d.eval z≠0:=fun zz => hz (Multiset.mem_toFinset.mpr ((mem_roots dn).mpr zz))
+ have ne:d.eval z≠0:=fun zz=>hz (Multiset.mem_toFinset.mpr ((mem_roots dn).mpr zz))
  simp only[d,eval_mul,mul_ne_zero_iff] at ne
  let j:=evalRingHom z
  have au:a.map j≠0:=leadingCoeff_ne_zero.mp (by rw[leadingCoeff_map_of_leadingCoeff_ne_zero j ne.1.1];exact ne.1.1)
@@ -57,7 +57,7 @@ theorem rel_good {a b:B} {H:ℕ} (an:a≠0) (bn:b≠0) (pa:peak a H) (pb:peak b 
  change j (resultant a b a.natDegree b.natDegree)=0
  rw[<-resultant_map_map,<-ad,<-bd]
  exact resultant_eq_zero_iff.mpr ⟨Or.inl au,no⟩
-theorem split_rel {a b:B} (an:a≠0):∃g u v:B,g≠0 /\ a=g*u/\b=g*v/\Rel u v:=by
+theorem OkE {a b:B} (an:a≠0):∃g u v:B,g≠0/\ a=g*u/\b=g*v/\Rel u v:=by
  have inj:=IsFractionRing.injective K[X] (RatFunc K)
  let c:=EuclideanDomain.gcd (a.map ι) (b.map ι)
  have cn:c≠0:=fun z=>(Polynomial.map_ne_zero_iff inj).mpr an (EuclideanDomain.gcd_eq_zero_iff.mp z).1
@@ -75,33 +75,33 @@ theorem split_rel {a b:B} (an:a≠0):∃g u v:B,g≠0 /\ a=g*u/\b=g*v/\Rel u v:=
  apply isUnit_iff_exists_inv.mpr
  refine ⟨w,mul_left_cancel₀ gn' ?_⟩
  rw[<-mul_assoc,mul_one];exact e.symm
-theorem pair {a b:B} {H:ℕ} (an:a≠0) (pa:peak a H) (pb:peak b H):
- ∃ (g:B) (E:Finset K),g≠0 /\ g∣a /\ g∣b /\ E.card<=(a.natDegree+b.natDegree+2)*H /\
+theorem pair {a b:B} {H:ℕ} (an:a≠0) (pa:AY9 a H) (pb:AY9 b H):
+ ∃ (g:B) (E:Finset K),g≠0/\ g∣a/\ g∣b/\ E.card<=(a.natDegree+b.natDegree+2)*H/\
  ∀ z∉E,∀ (l:A→+*AlgebraicClosure K),
-   l (atSeed a z)=0→l (atSeed b z)=0→l (atSeed g z)=0:=by
+   l (BG3 a z)=0→l (BG3 b z)=0→l (BG3 g z)=0:=by
  by_cases bn:b=0
  .refine ⟨a,∅,an,dvd_refl _,bn.symm ▸ dvd_zero _,by simp,?_⟩
   exact fun _ _ _ e _=>e
- obtain ⟨g,u,v,gn,e,d,c⟩:=split_rel (b:=b) an
+ obtain ⟨g,u,v,gn,e,d,c⟩:=OkE (b:=b) an
  have du:u∣a:=e.symm ▸ dvd_mul_left _ _
  have dv:v∣b:=d.symm ▸ dvd_mul_left _ _
  have un:u≠0:=right_ne_zero_of_mul (e ▸ an)
  have vn:v≠0:=right_ne_zero_of_mul (d ▸ bn)
- obtain ⟨E,ec,cp⟩:=rel_good un vn (pa.dvd an du) (pb.dvd bn dv) c
+ obtain ⟨E,ec,cp⟩:=LKk un vn (pa.dvd an du) (pb.dvd bn dv) c
  refine ⟨g,E,gn,⟨u,e⟩,⟨v,d⟩,ec.trans (Nat.mul_le_mul_right _ ?_),?_⟩
  .have:=natDegree_le_of_dvd du an;have:=natDegree_le_of_dvd dv bn;omega
  intro z hz l r t
- by_contra bad
- unfold atSeed at r t bad
+ by_contra KG
+ unfold BG3 at r t KG
  rw[e,Polynomial.map_mul,map_mul] at r
  rw[d,Polynomial.map_mul,map_mul] at t
  have q:=(cp z hz).2.2.map l
- unfold atSeed at q
- rw[(mul_eq_zero.mp r).resolve_left bad,(mul_eq_zero.mp t).resolve_left bad] at q
+ unfold BG3 at q
+ rw[(mul_eq_zero.mp r).resolve_left KG,(mul_eq_zero.mp t).resolve_left KG] at q
  exact not_isCoprime_zero_zero q
-theorem leave {g d:B} (gn:g≠0) :
+theorem leave {g d:B} (gn:g≠0):
  ∃ h:B,h≠0/\h∣g/\Rel h d/\∀ z:K,∀ l:A→+*AlgebraicClosure K,
-  l (atSeed d z)≠0→l (atSeed g z)=0→l (atSeed h z)=0:=by
+  l (BG3 d z)≠0→l (BG3 g z)=0→l (BG3 h z)=0:=by
  induction g using (measure (fun p:B=>p.natDegree)).wf.induction with
  | _ g ih=>
   by_cases cp:Rel g d
@@ -113,7 +113,7 @@ theorem leave {g d:B} (gn:g≠0) :
    rintro rfl
    exact (Polynomial.map_ne_zero_iff (IsFractionRing.injective K[X] (RatFunc K))).mpr gn (zero_dvd_iff.mp tg)
   have tp:0<t.natDegree:=by
-   by_contra! bad;apply non
+   by_contra! KG;apply non
    rw[Polynomial.isUnit_iff_degree_eq_zero,degree_eq_natDegree tn,show t.natDegree=0 by omega];rfl
   obtain ⟨u,up,un,ud,ua⟩:=u4M t tn
   obtain ⟨v,e⟩:=up.dvd_of_fraction_map_dvd_fraction_map (ua.dvd.trans tg)
@@ -124,7 +124,7 @@ theorem leave {g d:B} (gn:g≠0) :
   refine ⟨h,hn,dv.trans (e.symm ▸ dvd_mul_left _ _),rel,?_⟩
   intro z l hz he
   refine safe z l hz ?_
-  unfold atSeed at *
+  unfold BG3 at*
   rw[o,Polynomial.map_mul,map_mul] at hz
   rw[e,Polynomial.map_mul,map_mul] at he
   exact (mul_eq_zero.mp he).resolve_left (left_ne_zero_of_mul hz)

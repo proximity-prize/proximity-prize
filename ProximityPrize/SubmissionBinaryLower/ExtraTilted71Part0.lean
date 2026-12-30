@@ -4,7 +4,7 @@ set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.uje
 open ubl
 open ubi uke
-open ukM (A mult mult_le)
+open ukM (A mult Bc1)
 open scoped BigOperators
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 2000
@@ -13,9 +13,9 @@ open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open ubl
 open ubi ubw ucq
 open ubt unw ueS uck ucK
-open ukq (localWeight)
+open ukq (A1d)
 open up4 (Model)
-open ukM (A mult mult_le)
+open ukM (A mult Bc1)
 open ubx (ufs)
 open BCHKSSubstitutionVanish
 open scoped BigOperators
@@ -24,510 +24,510 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
-def uAL0:Plan:=⟨(13631473/1048575),(14081312651/1073740800),2,10,10,6,12,13,0,95687263,13751282,899754083,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,4277986846,0,0⟩⟩
-private theorem uBKJ : Valid uAL0 /\ Priced uAL0 :=
-  ub9 uAL0 (by decide +kernel) (ub8 uAL0 ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDVq:Covers 10 6 12 13 0 (13631473/1048575) (14081312651/1073740800):=
-  cover_leaf uAL0 uBKJ.1 uBKJ.2
-def uAL1:Plan:=⟨(14081312651/1073740800),(6773/512),2,10,10,6,12,13,0,95447645,13871091,899754083,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
-private theorem uBKK : Valid uAL1 /\ Priced uAL1 :=
-  ub9 uAL1 (by decide +kernel) (ub8 uAL1 ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDVr:Covers 10 6 12 13 0 (14081312651/1073740800) (6773/512):=
-  cover_leaf uAL1 uBKK.1 uBKK.2
-theorem uDVp:Covers 10 6 12 13 0 (13631473/1048575) (6773/512):= (join uDVq uDVr)
-def uAMM:Plan:=⟨(6773/512),(6829/512),2,10,10,6,12,13,0,95218269,13985779,896440069,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
-private theorem uBKf : Valid uAMM /\ Priced uAMM :=
-  ub9 uAMM (by decide +kernel) (ub8 uAMM ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDWN:Covers 10 6 12 13 0 (6773/512) (6829/512):=
-  cover_leaf uAMM uBKf.1 uBKf.2
-def uAMN:Plan:=⟨(6829/512),(6885/512),2,10,10,6,12,13,0,94988893,14100467,896440069,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
-private theorem uBKg : Valid uAMN /\ Priced uAMN :=
-  ub9 uAMN (by decide +kernel) (ub8 uAMN ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDWO:Covers 10 6 12 13 0 (6829/512) (6885/512):=
-  cover_leaf uAMN uBKg.1 uBKg.2
-theorem uDWM:Covers 10 6 12 13 0 (6773/512) (6885/512):= (join uDWN uDWO)
-def uAMX:Plan:=⟨(6885/512),(3469/256),2,10,10,6,12,13,0,94771805,14209011,893150378,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
-private theorem uBKq : Valid uAMX /\ Priced uAMX :=
-  ub9 uAMX (by decide +kernel) (ub8 uAMX ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDWd:Covers 10 6 12 13 0 (6885/512) (3469/256):=
-  cover_leaf uAMX uBKq.1 uBKq.2
-def uAMY:Plan:=⟨(3469/256),(6991/512),2,10,10,6,12,13,0,94554717,14317555,893150378,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
-private theorem uBKr : Valid uAMY /\ Priced uAMY :=
-  ub9 uAMY (by decide +kernel) (ub8 uAMY ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDWe:Covers 10 6 12 13 0 (3469/256) (6991/512):=
-  cover_leaf uAMY uBKr.1 uBKr.2
-theorem uDWc:Covers 10 6 12 13 0 (6885/512) (6991/512):= (join uDWd uDWe)
-def uAMZ:Plan:=⟨(6991/512),(14081/1024),2,10,10,6,12,13,0,94351965,14418931,893150378,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
-private theorem uBKs : Valid uAMZ /\ Priced uAMZ :=
-  ub9 uAMZ (by decide +kernel) (ub8 uAMZ ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDWg:Covers 10 6 12 13 0 (6991/512) (14081/1024):=
-  cover_leaf uAMZ uBKs.1 uBKs.2
-def uAMa:Plan:=⟨(14081/1024),(3545/256),2,10,10,6,12,13,0,94149213,14520307,889884743,10000000000,35260000007744,(1/1000),⟨0,0,0,0,37522401,37522401,0,0⟩⟩
-private theorem uBKt : Valid uAMa /\ Priced uAMa :=
-  ub9 uAMa (by decide +kernel) (ub8 uAMa ⟨0,0,37522401,0,37522401⟩ ⟨0,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDWh:Covers 10 6 12 13 0 (14081/1024) (3545/256):=
-  cover_leaf uAMa uBKt.1 uBKt.2
-theorem uDWf:Covers 10 6 12 13 0 (6991/512) (3545/256):= (join uDWg uDWh)
-def uAMb:Plan:=⟨(3545/256),(7139/512),2,12,10,6,12,13,0,105762429,14620659,820854837,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKu : Valid uAMb /\ Priced uAMb :=
-  ub9 uAMb (by decide +kernel) (ub8 uAMb ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDWj:Covers 10 6 12 13 0 (3545/256) (7139/512):=
-  cover_leaf uAMb uBKu.1 uBKu.2
-def uAMc:Plan:=⟨(7139/512),(1797/128),2,12,10,6,12,13,0,105561727,14721010,820854837,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKv : Valid uAMc /\ Priced uAMc :=
-  ub9 uAMc (by decide +kernel) (ub8 uAMc ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDWk:Covers 10 6 12 13 0 (7139/512) (1797/128):=
-  cover_leaf uAMc uBKv.1 uBKv.2
-theorem uDWi:Covers 10 6 12 13 0 (3545/256) (1797/128):= (join uDWj uDWk)
-def uAMd:Plan:=⟨(1797/128),(1809/128),2,12,10,6,12,13,0,105365119,14819314,818095658,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKw : Valid uAMd /\ Priced uAMd :=
-  ub9 uAMd (by decide +kernel) (ub8 uAMd ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDWm:Covers 10 6 12 13 0 (1797/128) (1809/128):=
-  cover_leaf uAMd uBKw.1 uBKw.2
-def uAMe:Plan:=⟨(1809/128),(1821/128),2,12,10,6,12,13,0,105168511,14917618,818095658,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKx : Valid uAMe /\ Priced uAMe :=
-  ub9 uAMe (by decide +kernel) (ub8 uAMe ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDWn:Covers 10 6 12 13 0 (1809/128) (1821/128):=
-  cover_leaf uAMe uBKx.1 uBKx.2
-theorem uDWl:Covers 10 6 12 13 0 (1797/128) (1821/128):= (join uDWm uDWn)
-def uAMf:Plan:=⟨(1821/128),(14661/1024),2,12,10,6,12,13,0,104978047,15012850,818095658,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKy : Valid uAMf /\ Priced uAMf :=
-  ub9 uAMf (by decide +kernel) (ub8 uAMf ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDWp:Covers 10 6 12 13 0 (1821/128) (14661/1024):=
-  cover_leaf uAMf uBKy.1 uBKy.2
-def uAMg:Plan:=⟨(14661/1024),(7377/512),2,12,10,6,12,13,0,104787583,15108082,815354966,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKz : Valid uAMg /\ Priced uAMg :=
-  ub9 uAMg (by decide +kernel) (ub8 uAMg ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDWq:Covers 10 6 12 13 0 (14661/1024) (7377/512):=
-  cover_leaf uAMg uBKz.1 uBKz.2
-theorem uDWo:Covers 10 6 12 13 0 (1821/128) (7377/512):= (join uDWp uDWq)
-def uAMh:Plan:=⟨(7377/512),(14845/1024),2,12,10,6,12,13,0,104601215,15201266,815354966,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBK0 : Valid uAMh /\ Priced uAMh :=
-  ub9 uAMh (by decide +kernel) (ub8 uAMh ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDWs:Covers 10 6 12 13 0 (7377/512) (14845/1024):=
-  cover_leaf uAMh uBK0.1 uBK0.2
-def uAMi:Plan:=⟨(14845/1024),(1867/128),2,12,10,6,12,13,0,104414847,15294450,815354966,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBK1 : Valid uAMi /\ Priced uAMi :=
-  ub9 uAMi (by decide +kernel) (ub8 uAMi ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDWt:Covers 10 6 12 13 0 (14845/1024) (1867/128):=
-  cover_leaf uAMi uBK1.1 uBK1.2
-theorem uDWr:Covers 10 6 12 13 0 (7377/512) (1867/128):= (join uDWs uDWt)
-def uAMj:Plan:=⟨(1867/128),(15023/1024),2,12,10,6,12,13,0,104236671,15383538,812632577,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBK2 : Valid uAMj /\ Priced uAMj :=
-  ub9 uAMj (by decide +kernel) (ub8 uAMj ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDWv:Covers 10 6 12 13 0 (1867/128) (15023/1024):=
-  cover_leaf uAMj uBK2.1 uBK2.2
-def uAMk:Plan:=⟨(15023/1024),(7555/512),2,12,10,6,12,13,0,104058495,15472626,812632577,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBK3 : Valid uAMk /\ Priced uAMk :=
-  ub9 uAMk (by decide +kernel) (ub8 uAMk ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDWw:Covers 10 6 12 13 0 (15023/1024) (7555/512):=
-  cover_leaf uAMk uBK3.1 uBK3.2
-theorem uDWu:Covers 10 6 12 13 0 (1867/128) (7555/512):= (join uDWv uDWw)
-def uAMl:Plan:=⟨(7555/512),(1899/128),2,12,10,6,12,13,0,103890559,15556594,812632577,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBK4 : Valid uAMl /\ Priced uAMl :=
-  ub9 uAMl (by decide +kernel) (ub8 uAMl ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDWy:Covers 10 6 12 13 0 (7555/512) (1899/128):=
-  cover_leaf uAMl uBK4.1 uBK4.2
-def uAMm:Plan:=⟨(1899/128),(7637/512),2,12,10,6,12,13,0,103722623,15640562,809928306,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBK5 : Valid uAMm /\ Priced uAMm :=
-  ub9 uAMm (by decide +kernel) (ub8 uAMm ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDWz:Covers 10 6 12 13 0 (1899/128) (7637/512):=
-  cover_leaf uAMm uBK5.1 uBK5.2
-theorem uDWx:Covers 10 6 12 13 0 (7555/512) (7637/512):= (join uDWy uDWz)
-def uAL2:Plan:=⟨(7637/512),(15353/1024),2,12,10,6,12,13,0,103560831,15721458,809928306,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKL : Valid uAL2 /\ Priced uAL2 :=
-  ub9 uAL2 (by decide +kernel) (ub8 uAL2 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDVt:Covers 10 6 12 13 0 (7637/512) (15353/1024):=
-  cover_leaf uAL2 uBKL.1 uBKL.2
-def uAL3:Plan:=⟨(15353/1024),(1929/128),2,12,10,6,12,13,0,103399041,15802353,809928306,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKM : Valid uAL3 /\ Priced uAL3 :=
-  ub9 uAL3 (by decide +kernel) (ub8 uAL3 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDVu:Covers 10 6 12 13 0 (15353/1024) (1929/128):=
-  cover_leaf uAL3 uBKM.1 uBKM.2
-theorem uDVs:Covers 10 6 12 13 0 (7637/512) (1929/128):= (join uDVt uDVu)
-def uAL4:Plan:=⟨(1929/128),(7753/512),2,12,10,6,12,13,0,103247489,15878129,807241974,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKN : Valid uAL4 /\ Priced uAL4 :=
-  ub9 uAL4 (by decide +kernel) (ub8 uAL4 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDVw:Covers 10 6 12 13 0 (1929/128) (7753/512):=
-  cover_leaf uAL4 uBKN.1 uBKN.2
-def uAL5:Plan:=⟨(7753/512),(3895/256),2,12,10,6,12,13,0,103095937,15953905,807241974,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKO : Valid uAL5 /\ Priced uAL5 :=
-  ub9 uAL5 (by decide +kernel) (ub8 uAL5 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDVx:Covers 10 6 12 13 0 (7753/512) (3895/256):=
-  cover_leaf uAL5 uBKO.1 uBKO.2
-theorem uDVv:Covers 10 6 12 13 0 (1929/128) (3895/256):= (join uDVw uDVx)
-def uAL6:Plan:=⟨(3895/256),(489/32),2,12,10,6,12,13,0,102956673,16023537,807241974,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKP : Valid uAL6 /\ Priced uAL6 :=
-  ub9 uAL6 (by decide +kernel) (ub8 uAL6 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDVz:Covers 10 6 12 13 0 (3895/256) (489/32):=
-  cover_leaf uAL6 uBKP.1 uBKP.2
-def uAL7:Plan:=⟨(489/32),(3929/256),2,12,10,6,12,13,0,102817409,16093169,807241974,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKQ : Valid uAL7 /\ Priced uAL7 :=
-  ub9 uAL7 (by decide +kernel) (ub8 uAL7 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDV0:Covers 10 6 12 13 0 (489/32) (3929/256):=
-  cover_leaf uAL7 uBKQ.1 uBKQ.2
-theorem uDVy:Covers 10 6 12 13 0 (3895/256) (3929/256):= (join uDVz uDV0)
-def uAL8:Plan:=⟨(3929/256),(15779/1024),2,12,10,6,12,13,0,102688385,16157681,804573403,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKR : Valid uAL8 /\ Priced uAL8 :=
-  ub9 uAL8 (by decide +kernel) (ub8 uAL8 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDV2:Covers 10 6 12 13 0 (3929/256) (15779/1024):=
-  cover_leaf uAL8 uBKR.1 uBKR.2
-def uAL9:Plan:=⟨(15779/1024),(7921/512),2,12,10,6,12,13,0,102559361,16222193,804573403,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKS : Valid uAL9 /\ Priced uAL9 :=
-  ub9 uAL9 (by decide +kernel) (ub8 uAL9 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDV3:Covers 10 6 12 13 0 (15779/1024) (7921/512):=
-  cover_leaf uAL9 uBKS.1 uBKS.2
-theorem uDV1:Covers 10 6 12 13 0 (3929/256) (7921/512):= (join uDV2 uDV3)
-def uAMA:Plan:=⟨(7921/512),(15901/1024),2,12,10,6,12,13,0,102438529,16282609,804573403,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKT : Valid uAMA /\ Priced uAMA :=
-  ub9 uAMA (by decide +kernel) (ub8 uAMA ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDV5:Covers 10 6 12 13 0 (7921/512) (15901/1024):=
-  cover_leaf uAMA uBKT.1 uBKT.2
-def uAMB:Plan:=⟨(15901/1024),(1995/128),2,12,10,6,12,13,0,102317697,16343025,804573403,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKU : Valid uAMB /\ Priced uAMB :=
-  ub9 uAMB (by decide +kernel) (ub8 uAMB ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDV6:Covers 10 6 12 13 0 (15901/1024) (1995/128):=
-  cover_leaf uAMB uBKU.1 uBKU.2
-theorem uDV4:Covers 10 6 12 13 0 (7921/512) (1995/128):= (join uDV5 uDV6)
-def uAMC:Plan:=⟨(1995/128),(8007/512),2,12,10,6,12,13,0,102207105,16398321,801922417,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKV : Valid uAMC /\ Priced uAMC :=
-  ub9 uAMC (by decide +kernel) (ub8 uAMC ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDV8:Covers 10 6 12 13 0 (1995/128) (8007/512):=
-  cover_leaf uAMC uBKV.1 uBKV.2
-def uAMD:Plan:=⟨(8007/512),(4017/256),2,12,10,6,12,13,0,102096513,16453617,801922417,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBKW : Valid uAMD /\ Priced uAMD :=
-  ub9 uAMD (by decide +kernel) (ub8 uAMD ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDV9:Covers 10 6 12 13 0 (8007/512) (4017/256):=
-  cover_leaf uAMD uBKW.1 uBKW.2
-theorem uDV7:Covers 10 6 12 13 0 (1995/128) (4017/256):= (join uDV8 uDV9)
-def uAME:Plan:=⟨(4017/256),(16129/1024),1,10,10,6,12,13,0,80520592,16516081,927175184,10000000000,27979473682816,(1/1000),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
-private theorem uBKX : Valid uAME /\ Priced uAME :=
-  ub9 uAME (by decide +kernel) (ub8 uAME ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWB:Covers 10 6 12 13 0 (4017/256) (16129/1024):=
-  cover_leaf uAME uBKX.1 uBKX.2
-def uAMF:Plan:=⟨(16129/1024),(8095/512),1,10,10,6,12,13,0,80458128,16578545,927175184,10000000000,27979473682816,(1/1000),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
-private theorem uBKY : Valid uAMF /\ Priced uAMF :=
-  ub9 uAMF (by decide +kernel) (ub8 uAMF ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWC:Covers 10 6 12 13 0 (16129/1024) (8095/512):=
-  cover_leaf uAMF uBKY.1 uBKY.2
-theorem uDWA:Covers 10 6 12 13 0 (4017/256) (8095/512):= (join uDWB uDWC)
-def uAMG:Plan:=⟨(8095/512),(4065/256),1,10,10,6,12,13,0,80386448,16650225,923656490,10000000000,27979473682816,(1/1000),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
-private theorem uBKZ : Valid uAMG /\ Priced uAMG :=
-  ub9 uAMG (by decide +kernel) (ub8 uAMG ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWE:Covers 10 6 12 13 0 (8095/512) (4065/256):=
-  cover_leaf uAMG uBKZ.1 uBKZ.2
-def uAMH:Plan:=⟨(4065/256),(8165/512),1,10,10,6,12,13,0,80314768,16721905,923656490,10000000000,27979473682816,(1/1000),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
-private theorem uBKa : Valid uAMH /\ Priced uAMH :=
-  ub9 uAMH (by decide +kernel) (ub8 uAMH ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWF:Covers 10 6 12 13 0 (4065/256) (8165/512):=
-  cover_leaf uAMH uBKa.1 uBKa.2
-theorem uDWD:Covers 10 6 12 13 0 (8095/512) (8165/512):= (join uDWE uDWF)
-def uAMI:Plan:=⟨(8165/512),(8205/512),1,10,10,6,12,13,0,80232849,16803824,920164402,10000000000,27979473682816,(1/1000),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
-private theorem uBKb : Valid uAMI /\ Priced uAMI :=
-  ub9 uAMI (by decide +kernel) (ub8 uAMI ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWH:Covers 10 6 12 13 0 (8165/512) (8205/512):=
-  cover_leaf uAMI uBKb.1 uBKb.2
-def uAMJ:Plan:=⟨(8205/512),(8245/512),1,10,10,6,12,13,0,80150929,16885744,920164402,10000000000,27979473682816,(1/1000),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
-private theorem uBKc : Valid uAMJ /\ Priced uAMJ :=
-  ub9 uAMJ (by decide +kernel) (ub8 uAMJ ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWI:Covers 10 6 12 13 0 (8205/512) (8245/512):=
-  cover_leaf uAMJ uBKc.1 uBKc.2
-theorem uDWG:Covers 10 6 12 13 0 (8165/512) (8245/512):= (join uDWH uDWI)
-def uAMK:Plan:=⟨(8245/512),(16579/1024),1,10,10,6,12,13,0,80059793,16976880,916698619,10000000000,27979473682816,(1/1000),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
-private theorem uBKd : Valid uAMK /\ Priced uAMK :=
-  ub9 uAMK (by decide +kernel) (ub8 uAMK ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWK:Covers 10 6 12 13 0 (8245/512) (16579/1024):=
-  cover_leaf uAMK uBKd.1 uBKd.2
-def uAML:Plan:=⟨(16579/1024),(4167/256),1,10,10,6,12,13,0,79968657,17068016,916698619,10000000000,27979473682816,(1/1000),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
-private theorem uBKe : Valid uAML /\ Priced uAML :=
-  ub9 uAML (by decide +kernel) (ub8 uAML ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWL:Covers 10 6 12 13 0 (16579/1024) (4167/256):=
-  cover_leaf uAML uBKe.1 uBKe.2
-theorem uDWJ:Covers 10 6 12 13 0 (8245/512) (4167/256):= (join uDWK uDWL)
-def uAMO:Plan:=⟨(4167/256),(8383/512),1,10,10,6,12,13,0,79868305,17168368,913258847,10000000000,27979473682816,(1/1000),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
-private theorem uBKh : Valid uAMO /\ Priced uAMO :=
-  ub9 uAMO (by decide +kernel) (ub8 uAMO ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWQ:Covers 10 6 12 13 0 (4167/256) (8383/512):=
-  cover_leaf uAMO uBKh.1 uBKh.2
-def uAMP:Plan:=⟨(8383/512),(527/32),1,10,10,6,12,13,0,79767953,17268720,913258847,10000000000,27979473682816,(1/1000),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
-private theorem uBKi : Valid uAMP /\ Priced uAMP :=
-  ub9 uAMP (by decide +kernel) (ub8 uAMP ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWR:Covers 10 6 12 13 0 (8383/512) (527/32):=
-  cover_leaf uAMP uBKi.1 uBKi.2
-theorem uDWP:Covers 10 6 12 13 0 (4167/256) (527/32):= (join uDWQ uDWR)
-def uAMQ:Plan:=⟨(527/32),(4243/256),1,10,10,6,12,13,0,79657361,17379312,909844792,10000000000,27979473682816,(1/1000),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
-private theorem uBKj : Valid uAMQ /\ Priced uAMQ :=
-  ub9 uAMQ (by decide +kernel) (ub8 uAMQ ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWT:Covers 10 6 12 13 0 (527/32) (4243/256):=
-  cover_leaf uAMQ uBKj.1 uBKj.2
-def uAMR:Plan:=⟨(4243/256),(2135/128),1,10,10,6,12,13,0,79546769,17489904,906456168,10000000000,27979473682816,(1/1000),⟨0,0,0,0,0,0,448419225,34493787⟩⟩
-private theorem uBKk : Valid uAMR /\ Priced uAMR :=
-  ub9 uAMR (by decide +kernel) (ub8 uAMR ⟨0,0,0,448419225,0⟩ ⟨0,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWU:Covers 10 6 12 13 0 (4243/256) (2135/128):=
-  cover_leaf uAMR uBKk.1 uBKk.2
-theorem uDWS:Covers 10 6 12 13 0 (527/32) (2135/128):= (join uDWT uDWU)
-def uAMS:Plan:=⟨(2135/128),(17209/1024),1,10,10,6,12,13,0,79414673,17622000,906456168,10000000000,27979473682816,(1/1000),⟨0,0,0,0,0,0,448419225,34493787⟩⟩
-private theorem uBKl : Valid uAMS /\ Priced uAMS :=
-  ub9 uAMS (by decide +kernel) (ub8 uAMS ⟨0,0,0,448419225,0⟩ ⟨0,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWW:Covers 10 6 12 13 0 (2135/128) (17209/1024):=
-  cover_leaf uAMS uBKl.1 uBKl.2
-def uAMT:Plan:=⟨(17209/1024),(8669/512),1,10,10,6,12,13,0,79282577,17754096,903092691,10000000000,27979473682816,(1/1000),⟨0,0,0,0,0,0,448419225,34493787⟩⟩
-private theorem uBKm : Valid uAMT /\ Priced uAMT :=
-  ub9 uAMT (by decide +kernel) (ub8 uAMT ⟨0,0,0,448419225,0⟩ ⟨0,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWX:Covers 10 6 12 13 0 (17209/1024) (8669/512):=
-  cover_leaf uAMT uBKm.1 uBKm.2
-theorem uDWV:Covers 10 6 12 13 0 (2135/128) (8669/512):= (join uDWW uDWX)
-def uAMU:Plan:=⟨(8669/512),(8745/512),1,10,10,6,12,13,0,79126930,17909743,899754083,10000000000,27979473682816,(1/1000),⟨0,0,0,0,0,0,448419225,34493787⟩⟩
-private theorem uBKn : Valid uAMU /\ Priced uAMU :=
-  ub9 uAMU (by decide +kernel) (ub8 uAMU ⟨0,0,0,448419225,0⟩ ⟨0,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWZ:Covers 10 6 12 13 0 (8669/512) (8745/512):=
-  cover_leaf uAMU uBKn.1 uBKn.2
-def uAMV:Plan:=⟨(8745/512),(8821/512),1,10,10,6,12,13,0,78971282,18065391,896440069,10000000000,27979473682816,(1/1000),⟨0,0,0,0,0,0,448419225,34493787⟩⟩
-private theorem uBKo : Valid uAMV /\ Priced uAMV :=
-  ub9 uAMV (by decide +kernel) (ub8 uAMV ⟨0,0,0,448419225,0⟩ ⟨0,0,0,448419225,0⟩ (by decide +kernel))
-theorem uDWa:Covers 10 6 12 13 0 (8745/512) (8821/512):=
-  cover_leaf uAMV uBKo.1 uBKo.2
-theorem uDWY:Covers 10 6 12 13 0 (8669/512) (8821/512):= (join uDWZ uDWa)
-def uAMW:Plan:=⟨(8821/512),(80740271/4194300),0,6,10,6,12,13,0,70883519,20185068,893150378,10000000000,20364210557440,(1/1000),⟨0,0,0,0,0,0,1265076754,97313596⟩⟩
-private theorem uBKp : Valid uAMW /\ Priced uAMW :=
-  ub9 uAMW (by decide +kernel) (ub8 uAMW ⟨0,0,0,1265076748,0⟩ ⟨0,0,0,1265076748,0⟩ (by decide +kernel))
-theorem uDWb:Covers 10 6 12 13 0 (8821/512) (80740271/4194300):=
-  cover_leaf uAMW uBKp.1 uBKp.2
-theorem uBiq:Covers 10 6 12 13 0 (13631473/1048575) (80740271/4194300):= (join (join (join (join uDVp (join uDWM uDWc)) (join uDWf (join uDWi uDWl))) (join (join uDWo (join uDWr uDWu)) (join uDWx (join uDVs uDVv)))) (join (join (join uDVy (join uDV1 uDV4)) (join uDV7 (join uDWA uDWD))) (join (join uDWG (join uDWJ uDWP)) (join (join uDWS uDWV) (join uDWY uDWb)))))
-def uAMn:Plan:=⟨(661/50),(341241/25600),2,10,10,8,12,13,0,95235389,13977219,896440069,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
-private theorem uBK6 : Valid uAMn /\ Priced uAMn :=
-  ub9 uAMn (by decide +kernel) (ub8 uAMn ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDW1:Covers 10 8 12 13 0 (661/50) (341241/25600):=
-  cover_leaf uAMn uBK6.1 uBK6.2
-def uAMo:Plan:=⟨(341241/25600),(6881/512),2,10,10,8,12,13,0,95005277,14092275,896440069,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
-private theorem uBK7 : Valid uAMo /\ Priced uAMo :=
-  ub9 uAMo (by decide +kernel) (ub8 uAMo ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDW2:Covers 10 8 12 13 0 (341241/25600) (6881/512):=
-  cover_leaf uAMo uBK7.1 uBK7.2
-theorem uDW0:Covers 10 8 12 13 0 (661/50) (6881/512):= (join uDW1 uDW2)
-def uAMs:Plan:=⟨(6881/512),(3467/256),2,10,10,8,12,13,0,94788189,14200819,893150378,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
-private theorem uBLB : Valid uAMs /\ Priced uAMs :=
-  ub9 uAMs (by decide +kernel) (ub8 uAMs ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDW8:Covers 10 8 12 13 0 (6881/512) (3467/256):=
-  cover_leaf uAMs uBLB.1 uBLB.2
-def uAMt:Plan:=⟨(3467/256),(6987/512),2,10,10,8,12,13,0,94571101,14309363,893150378,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
-private theorem uBLC : Valid uAMt /\ Priced uAMt :=
-  ub9 uAMt (by decide +kernel) (ub8 uAMt ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDW9:Covers 10 8 12 13 0 (3467/256) (6987/512):=
-  cover_leaf uAMt uBLC.1 uBLC.2
-theorem uDW7:Covers 10 8 12 13 0 (6881/512) (6987/512):= (join uDW8 uDW9)
-def uAMu:Plan:=⟨(6987/512),(14073/1024),2,10,10,8,12,13,0,94368349,14410739,893150378,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
-private theorem uBLD : Valid uAMu /\ Priced uAMu :=
-  ub9 uAMu (by decide +kernel) (ub8 uAMu ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDXB:Covers 10 8 12 13 0 (6987/512) (14073/1024):=
-  cover_leaf uAMu uBLD.1 uBLD.2
-def uAMv:Plan:=⟨(14073/1024),(3543/256),2,10,10,8,12,13,0,94165597,14512115,889884743,10000000000,35260000007744,(1/1000),⟨0,0,0,0,37522401,37522401,0,0⟩⟩
-private theorem uBLE : Valid uAMv /\ Priced uAMv :=
-  ub9 uAMv (by decide +kernel) (ub8 uAMv ⟨0,0,37522401,0,37522401⟩ ⟨0,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDXC:Covers 10 8 12 13 0 (14073/1024) (3543/256):=
-  cover_leaf uAMv uBLE.1 uBLE.2
-theorem uDXA:Covers 10 8 12 13 0 (6987/512) (3543/256):= (join uDXB uDXC)
-def uAMw:Plan:=⟨(3543/256),(7135/512),2,12,10,8,12,13,0,105778813,14612467,820854837,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLF : Valid uAMw /\ Priced uAMw :=
-  ub9 uAMw (by decide +kernel) (ub8 uAMw ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXE:Covers 10 8 12 13 0 (3543/256) (7135/512):=
-  cover_leaf uAMw uBLF.1 uBLF.2
-def uAMx:Plan:=⟨(7135/512),(449/32),2,12,10,8,12,13,0,105578111,14712818,820854837,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLG : Valid uAMx /\ Priced uAMx :=
-  ub9 uAMx (by decide +kernel) (ub8 uAMx ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXF:Covers 10 8 12 13 0 (7135/512) (449/32):=
-  cover_leaf uAMx uBLG.1 uBLG.2
-theorem uDXD:Covers 10 8 12 13 0 (3543/256) (449/32):= (join uDXE uDXF)
-def uAMy:Plan:=⟨(449/32),(113/8),2,12,10,8,12,13,0,105381503,14811122,820854837,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLH : Valid uAMy /\ Priced uAMy :=
-  ub9 uAMy (by decide +kernel) (ub8 uAMy ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXH:Covers 10 8 12 13 0 (449/32) (113/8):=
-  cover_leaf uAMy uBLH.1 uBLH.2
-def uAMz:Plan:=⟨(113/8),(455/32),2,12,10,8,12,13,0,105184895,14909426,818095658,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLI : Valid uAMz /\ Priced uAMz :=
-  ub9 uAMz (by decide +kernel) (ub8 uAMz ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXI:Covers 10 8 12 13 0 (113/8) (455/32):=
-  cover_leaf uAMz uBLI.1 uBLI.2
-theorem uDXG:Covers 10 8 12 13 0 (449/32) (455/32):= (join uDXH uDXI)
-def uAM0:Plan:=⟨(455/32),(14653/1024),2,12,10,8,12,13,0,104994431,15004658,818095658,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLJ : Valid uAM0 /\ Priced uAM0 :=
-  ub9 uAM0 (by decide +kernel) (ub8 uAM0 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXK:Covers 10 8 12 13 0 (455/32) (14653/1024):=
-  cover_leaf uAM0 uBLJ.1 uBLJ.2
-def uAM1:Plan:=⟨(14653/1024),(7373/512),2,12,10,8,12,13,0,104803967,15099890,815354966,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLK : Valid uAM1 /\ Priced uAM1 :=
-  ub9 uAM1 (by decide +kernel) (ub8 uAM1 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXL:Covers 10 8 12 13 0 (14653/1024) (7373/512):=
-  cover_leaf uAM1 uBLK.1 uBLK.2
-theorem uDXJ:Covers 10 8 12 13 0 (455/32) (7373/512):= (join uDXK uDXL)
-def uAM2:Plan:=⟨(7373/512),(14837/1024),2,12,10,8,12,13,0,104617599,15193074,815354966,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLL : Valid uAM2 /\ Priced uAM2 :=
-  ub9 uAM2 (by decide +kernel) (ub8 uAM2 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXN:Covers 10 8 12 13 0 (7373/512) (14837/1024):=
-  cover_leaf uAM2 uBLL.1 uBLL.2
-def uAM3:Plan:=⟨(14837/1024),(933/64),2,12,10,8,12,13,0,104431231,15286258,815354966,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLM : Valid uAM3 /\ Priced uAM3 :=
-  ub9 uAM3 (by decide +kernel) (ub8 uAM3 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXO:Covers 10 8 12 13 0 (14837/1024) (933/64):=
-  cover_leaf uAM3 uBLM.1 uBLM.2
-theorem uDXM:Covers 10 8 12 13 0 (7373/512) (933/64):= (join uDXN uDXO)
-def uAM4:Plan:=⟨(933/64),(15015/1024),2,12,10,8,12,13,0,104253055,15375346,812632577,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLN : Valid uAM4 /\ Priced uAM4 :=
-  ub9 uAM4 (by decide +kernel) (ub8 uAM4 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXQ:Covers 10 8 12 13 0 (933/64) (15015/1024):=
-  cover_leaf uAM4 uBLN.1 uBLN.2
-def uAM5:Plan:=⟨(15015/1024),(7551/512),2,12,10,8,12,13,0,104074879,15464434,812632577,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLO : Valid uAM5 /\ Priced uAM5 :=
-  ub9 uAM5 (by decide +kernel) (ub8 uAM5 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXR:Covers 10 8 12 13 0 (15015/1024) (7551/512):=
-  cover_leaf uAM5 uBLO.1 uBLO.2
-theorem uDXP:Covers 10 8 12 13 0 (933/64) (7551/512):= (join uDXQ uDXR)
-def uAM6:Plan:=⟨(7551/512),(15203/1024),1,10,10,8,12,13,0,81468815,15567858,945178601,10000000000,27055714296832,(1/1000),⟨0,0,0,0,0,0,553488757,42576058⟩⟩
-private theorem uBLP : Valid uAM6 /\ Priced uAM6 :=
-  ub9 uAM6 (by decide +kernel) (ub8 uAM6 ⟨0,0,0,553488754,0⟩ ⟨0,0,0,553488754,0⟩ (by decide +kernel))
-theorem uDXT:Covers 10 8 12 13 0 (7551/512) (15203/1024):=
-  cover_leaf uAM6 uBLP.1 uBLP.2
-def uAM7:Plan:=⟨(15203/1024),(1913/128),1,10,10,8,12,13,0,81365391,15671282,945178601,10000000000,27055714296832,(1/1000),⟨0,0,0,0,0,0,553488757,42576058⟩⟩
-private theorem uBLQ : Valid uAM7 /\ Priced uAM7 :=
-  ub9 uAM7 (by decide +kernel) (ub8 uAM7 ⟨0,0,0,553488754,0⟩ ⟨0,0,0,553488754,0⟩ (by decide +kernel))
-theorem uDXU:Covers 10 8 12 13 0 (15203/1024) (1913/128):=
-  cover_leaf uAM7 uBLQ.1 uBLQ.2
-theorem uDXS:Covers 10 8 12 13 0 (7551/512) (1913/128):= (join uDXT uDXU)
-def uAM8:Plan:=⟨(1913/128),(7713/512),1,10,10,8,12,13,0,81240464,15796209,941522201,10000000000,27055714296832,(1/1000),⟨0,0,0,0,0,0,553488757,42576058⟩⟩
-private theorem uBLR : Valid uAM8 /\ Priced uAM8 :=
-  ub9 uAM8 (by decide +kernel) (ub8 uAM8 ⟨0,0,0,553488754,0⟩ ⟨0,0,0,553488754,0⟩ (by decide +kernel))
-theorem uDXW:Covers 10 8 12 13 0 (1913/128) (7713/512):=
-  cover_leaf uAM8 uBLR.1 uBLR.2
-def uAM9:Plan:=⟨(7713/512),(3887/256),1,10,10,8,12,13,0,81115536,15921137,937893981,10000000000,27055714296832,(1/1000),⟨0,0,0,0,0,0,553488757,42576058⟩⟩
-private theorem uBLS : Valid uAM9 /\ Priced uAM9 :=
-  ub9 uAM9 (by decide +kernel) (ub8 uAM9 ⟨0,0,0,553488754,0⟩ ⟨0,0,0,553488754,0⟩ (by decide +kernel))
-theorem uDXX:Covers 10 8 12 13 0 (7713/512) (3887/256):=
-  cover_leaf uAM9 uBLS.1 uBLS.2
-theorem uDXV:Covers 10 8 12 13 0 (1913/128) (3887/256):= (join uDXW uDXX)
-def uAMp:Plan:=⟨(3887/256),(15693/1024),1,10,10,8,12,13,0,80967056,16069617,934293618,10000000000,27055714296832,(1/1000),⟨0,0,0,0,0,0,553488757,42576058⟩⟩
-private theorem uBK8 : Valid uAMp /\ Priced uAMp :=
-  ub9 uAMp (by decide +kernel) (ub8 uAMp ⟨0,0,0,553488754,0⟩ ⟨0,0,0,553488754,0⟩ (by decide +kernel))
-theorem uDW4:Covers 10 8 12 13 0 (3887/256) (15693/1024):=
-  cover_leaf uAMp uBK8.1 uBK8.2
-def uAMq:Plan:=⟨(15693/1024),(7919/512),1,10,10,8,12,13,0,80818576,16218097,934293618,10000000000,27055714296832,(1/1000),⟨0,0,0,0,0,0,553488757,42576058⟩⟩
-private theorem uBK9 : Valid uAMq /\ Priced uAMq :=
-  ub9 uAMq (by decide +kernel) (ub8 uAMq ⟨0,0,0,553488754,0⟩ ⟨0,0,0,553488754,0⟩ (by decide +kernel))
-theorem uDW5:Covers 10 8 12 13 0 (15693/1024) (7919/512):=
-  cover_leaf uAMq uBK9.1 uBK9.2
-theorem uDW3:Covers 10 8 12 13 0 (3887/256) (7919/512):= (join uDW4 uDW5)
-def uAMr:Plan:=⟨(7919/512),(45088721/2796200),0,6,10,8,12,13,0,70883519,16908271,983367667,10000000000,19234285723648,(1/1000),⟨0,0,0,0,0,0,1214451058,93419312⟩⟩
-private theorem uBLA : Valid uAMr /\ Priced uAMr :=
-  ub9 uAMr (by decide +kernel) (ub8 uAMr ⟨0,0,0,1214451056,0⟩ ⟨0,0,0,1214451056,0⟩ (by decide +kernel))
-theorem uDW6:Covers 10 8 12 13 0 (7919/512) (45088721/2796200):=
-  cover_leaf uAMr uBLA.1 uBLA.2
-theorem uBir:Covers 10 8 12 13 0 (661/50) (45088721/2796200):= (join (join (join uDW0 (join uDW7 uDXA)) (join uDXD (join uDXG uDXJ))) (join (join uDXM (join uDXP uDXS)) (join uDXV (join uDW3 uDW6))))
-def uANA:Plan:=⟨(701/50),(141/10),2,10,12,12,13,14,0,93620011,14784908,886642901,10000000000,35260000002560,(1/1000),⟨0,0,0,0,38773148,38773148,0,0⟩⟩
-private theorem uBLT : Valid uANA /\ Priced uANA :=
-  ub9 uANA (by decide +kernel) (ub8 uANA ⟨0,0,38773148,0,38773148⟩ ⟨0,0,38773148,0,38773148⟩ (by decide +kernel))
-theorem uDXY:Covers 12 12 13 14 0 (701/50) (141/10):=
-  cover_leaf uANA uBLT.1 uBLT.2
-theorem uBis:Covers 12 12 13 14 0 (701/50) (141/10):= uDXY
-def uANB:Plan:=⟨(141/10),(36333/2560),2,12,12,12,13,14,0,105239781,14881983,818095658,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLU : Valid uANB /\ Priced uANB :=
-  ub9 uANB (by decide +kernel) (ub8 uANB ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXa:Covers 12 12 13 14 0 (141/10) (36333/2560):=
-  cover_leaf uANB uBLU.1 uBLU.2
-def uANC:Plan:=⟨(36333/2560),(3657/256),2,12,12,12,13,14,0,105045631,14979058,818095658,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLV : Valid uANC /\ Priced uANC :=
-  ub9 uANC (by decide +kernel) (ub8 uANC ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXb:Covers 12 12 13 14 0 (36333/2560) (3657/256):=
-  cover_leaf uANC uBLV.1 uBLV.2
-theorem uDXZ:Covers 12 12 13 14 0 (141/10) (3657/256):= (join uDXa uDXb)
-def uAND:Plan:=⟨(3657/256),(14721/1024),2,12,12,12,13,14,0,104855167,15074290,815354966,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLW : Valid uAND /\ Priced uAND :=
-  ub9 uAND (by decide +kernel) (ub8 uAND ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXd:Covers 12 12 13 14 0 (3657/256) (14721/1024):=
-  cover_leaf uAND uBLW.1 uBLW.2
-def uANE:Plan:=⟨(14721/1024),(7407/512),2,12,12,12,13,14,0,104664703,15169522,815354966,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLX : Valid uANE /\ Priced uANE :=
-  ub9 uANE (by decide +kernel) (ub8 uANE ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXe:Covers 12 12 13 14 0 (14721/1024) (7407/512):=
-  cover_leaf uANE uBLX.1 uBLX.2
-theorem uDXc:Covers 12 12 13 14 0 (3657/256) (7407/512):= (join uDXd uDXe)
-def uANF:Plan:=⟨(7407/512),(1863/128),2,12,12,12,13,14,0,104480383,15261682,815354966,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLY : Valid uANF /\ Priced uANF :=
-  ub9 uANF (by decide +kernel) (ub8 uANF ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXg:Covers 12 12 13 14 0 (7407/512) (1863/128):=
-  cover_leaf uANF uBLY.1 uBLY.2
-def uANG:Plan:=⟨(1863/128),(7497/512),2,12,12,12,13,14,0,104296063,15353842,812632577,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLZ : Valid uANG /\ Priced uANG :=
-  ub9 uANG (by decide +kernel) (ub8 uANG ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXh:Covers 12 12 13 14 0 (1863/128) (7497/512):=
-  cover_leaf uANG uBLZ.1 uBLZ.2
-theorem uDXf:Covers 12 12 13 14 0 (7407/512) (7497/512):= (join uDXg uDXh)
-def uANH:Plan:=⟨(7497/512),(1885/128),2,12,12,12,13,14,0,104119935,15441906,812632577,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLa : Valid uANH /\ Priced uANH :=
-  ub9 uANH (by decide +kernel) (ub8 uANH ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXj:Covers 12 12 13 14 0 (7497/512) (1885/128):=
-  cover_leaf uANH uBLa.1 uBLa.2
-def uANI:Plan:=⟨(1885/128),(7583/512),2,12,12,12,13,14,0,103943807,15529970,812632577,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLb : Valid uANI /\ Priced uANI :=
-  ub9 uANI (by decide +kernel) (ub8 uANI ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDXk:Covers 12 12 13 14 0 (1885/128) (7583/512):=
-  cover_leaf uANI uBLb.1 uBLb.2
-theorem uDXi:Covers 12 12 13 14 0 (7497/512) (7583/512):= (join uDXj uDXk)
-def uANJ:Plan:=⟨(7583/512),(15251/1024),1,10,12,12,13,14,0,81419663,15617010,945178601,10000000000,27725769230848,(1/1000),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
-private theorem uBLc : Valid uANJ /\ Priced uANJ :=
-  ub9 uANJ (by decide +kernel) (ub8 uANJ ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide +kernel))
-theorem uDXm:Covers 12 12 13 14 0 (7583/512) (15251/1024):=
-  cover_leaf uANJ uBLc.1 uBLc.2
-def uANK:Plan:=⟨(15251/1024),(1917/128),1,10,12,12,13,14,0,81332623,15704050,945178601,10000000000,27725769230848,(1/1000),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
-private theorem uBLd : Valid uANK /\ Priced uANK :=
-  ub9 uANK (by decide +kernel) (ub8 uANK ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide +kernel))
-theorem uDXn:Covers 12 12 13 14 0 (15251/1024) (1917/128):=
-  cover_leaf uANK uBLd.1 uBLd.2
-theorem uDXl:Covers 12 12 13 14 0 (7583/512) (1917/128):= (join uDXm uDXn)
-def uANL:Plan:=⟨(1917/128),(965/64),1,10,12,12,13,14,0,81226128,15810545,941522201,10000000000,27725769230848,(1/1000),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
-private theorem uBLe : Valid uANL /\ Priced uANL :=
-  ub9 uANL (by decide +kernel) (ub8 uANL ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide +kernel))
-theorem uDXp:Covers 12 12 13 14 0 (1917/128) (965/64):=
-  cover_leaf uANL uBLe.1 uBLe.2
-def uANM:Plan:=⟨(965/64),(1943/128),1,10,12,12,13,14,0,81119632,15917041,937893981,10000000000,27725769230848,(1/1000),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
-private theorem uBLf : Valid uANM /\ Priced uANM :=
-  ub9 uANM (by decide +kernel) (ub8 uANM ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide +kernel))
-theorem uDXq:Covers 12 12 13 14 0 (965/64) (1943/128):=
-  cover_leaf uANM uBLf.1 uBLf.2
-theorem uDXo:Covers 12 12 13 14 0 (1917/128) (1943/128):= (join uDXp uDXq)
-def uANN:Plan:=⟨(1943/128),(15667/1024),1,10,12,12,13,14,0,80993680,16042993,937893981,10000000000,27725769230848,(1/1000),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
-private theorem uBLg : Valid uANN /\ Priced uANN :=
-  ub9 uANN (by decide +kernel) (ub8 uANN ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide +kernel))
-theorem uDXs:Covers 12 12 13 14 0 (1943/128) (15667/1024):=
-  cover_leaf uANN uBLg.1 uBLg.2
-def uANO:Plan:=⟨(15667/1024),(7895/512),1,10,12,12,13,14,0,80867728,16168945,934293618,10000000000,27725769230848,(1/1000),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
-private theorem uBLh : Valid uANO /\ Priced uANO :=
-  ub9 uANO (by decide +kernel) (ub8 uANO ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide +kernel))
-theorem uDXt:Covers 12 12 13 14 0 (15667/1024) (7895/512):=
-  cover_leaf uANO uBLh.1 uBLh.2
-theorem uDXr:Covers 12 12 13 14 0 (1943/128) (7895/512):= (join uDXs uDXt)
-def uANP:Plan:=⟨(7895/512),(15935/1024),1,10,12,12,13,14,0,80719248,16317425,930720790,10000000000,27725769230848,(1/1000),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
-private theorem uBLi : Valid uANP /\ Priced uANP :=
-  ub9 uANP (by decide +kernel) (ub8 uANP ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide +kernel))
-theorem uDXv:Covers 12 12 13 14 0 (7895/512) (15935/1024):=
-  cover_leaf uANP uBLi.1 uBLi.2
-def uANQ:Plan:=⟨(15935/1024),(1005/64),1,10,12,12,13,14,0,80570768,16465905,927175184,10000000000,27725769230848,(1/1000),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
-private theorem uBLj : Valid uANQ /\ Priced uANQ :=
-  ub9 uANQ (by decide +kernel) (ub8 uANQ ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide +kernel))
-theorem uDXw:Covers 12 12 13 14 0 (15935/1024) (1005/64):=
-  cover_leaf uANQ uBLj.1 uBLj.2
-theorem uDXu:Covers 12 12 13 14 0 (7895/512) (1005/64):= (join uDXv uDXw)
-def uANR:Plan:=⟨(1005/64),(47185871/2796200),0,6,12,12,13,14,0,70883519,17694702,960092674,10000000000,19648461543424,(1/1000),⟨1241319444,112847222,112847222,0,0,995592949,0,71113782⟩⟩
-private theorem uBLk : Valid uANR /\ Priced uANR :=
-  ub9 uANR (by decide +kernel) (ub8 uANR ⟨0,0,995592948,0,0⟩ ⟨112847222,0,995592948,0,0⟩ (by decide +kernel))
-theorem uDXx:Covers 12 12 13 14 0 (1005/64) (47185871/2796200):=
-  cover_leaf uANR uBLk.1 uBLk.2
-theorem uBit:Covers 12 12 13 14 0 (141/10) (47185871/2796200):= (join (join (join uDXZ uDXc) (join uDXf uDXi)) (join (join uDXl uDXo) (join uDXr (join uDXu uDXx))))
+def G7r:Yf:=⟨(13631473/1048575),(14081312651/1073740800),2,10,10,6,12,13,0,95680703,13751282,899585970,10000000000,35260000007744,(2724420132931/362221155102228480),⟨78125000,8680556,8680556,0,37522401,4277986846,0,0⟩⟩
+private theorem U6:Valid G7r/\ jE G7r:=
+  jV G7r (by decide+kernel) (jT G7r ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem SsT:UO 10 6 12 13 0 (13631473/1048575) (14081312651/1073740800):=
+  jR G7r U6.1 U6.2
+def G7s:Yf:=⟨(14081312651/1073740800),(6773/512),2,10,10,6,12,13,0,95441085,13871091,899585970,10000000000,35260000007744,(47749025933/6354757107056640),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
+private theorem U7:Valid G7s/\ jE G7s:=
+  jV G7s (by decide+kernel) (jT G7s ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem SsU:UO 10 6 12 13 0 (14081312651/1073740800) (6773/512):=
+  jR G7s U7.1 U7.2
+theorem SsS:UO 10 6 12 13 0 (13631473/1048575) (6773/512):=(join SsT SsU)
+def G9X:Yf:=⟨(6773/512),(6829/512),2,10,10,6,12,13,0,95211709,13985779,896272575,10000000000,35260000007744,(4070116824533/541330509083443200),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
+private theorem Us:Valid G9X/\ jE G9X:=
+  jV G9X (by decide+kernel) (jT G9X ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem Ss0:UO 10 6 12 13 0 (6773/512) (6829/512):=
+  jR G9X Us.1 Us.2
+def G9Y:Yf:=⟨(6829/512),(6885/512),2,10,10,6,12,13,0,94982333,14100467,896272575,10000000000,35260000007744,(4066287392213/541330509083443200),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
+private theorem Ut:Valid G9Y/\ jE G9Y:=
+  jV G9Y (by decide+kernel) (jT G9Y ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem Ss1:UO 10 6 12 13 0 (6829/512) (6885/512):=
+  jR G9Y Ut.1 Ut.2
+theorem Ssz:UO 10 6 12 13 0 (6773/512) (6885/512):=(join Ss0 Ss1)
+def G9i:Yf:=⟨(6885/512),(3469/256),2,10,10,6,12,13,0,94765245,14209011,892983498,10000000000,35260000007744,(369333009823/49031270281248768),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
+private theorem W2:Valid G9i/\ jE G9i:=
+  jV G9i (by decide+kernel) (jT G9i ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem StG:UO 10 6 12 13 0 (6885/512) (3469/256):=
+  jR G9i W2.1 W2.2
+def G9j:Yf:=⟨(3469/256),(6991/512),2,10,10,6,12,13,0,94548157,14317555,892983498,10000000000,35260000007744,(4059038823893/539343973093736448),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
+private theorem WC:Valid G9j/\ jE G9j:=
+  jV G9j (by decide+kernel) (jT G9j ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem StH:UO 10 6 12 13 0 (3469/256) (6991/512):=
+  jR G9j WC.1 WC.2
+theorem StF:UO 10 6 12 13 0 (6885/512) (6991/512):=(join StG StH)
+def G9k:Yf:=⟨(6991/512),(14081/1024),2,10,10,6,12,13,0,94345405,14418931,892983498,10000000000,35260000007744,(8094541442401/1078687946187472896),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
+private theorem Wd:Valid G9k/\ jE G9k:=
+  jV G9k (by decide+kernel) (jT G9k ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem StJ:UO 10 6 12 13 0 (6991/512) (14081/1024):=
+  jR G9k Wd.1 Wd.2
+def G9l:Yf:=⟨(14081/1024),(3545/256),2,10,10,6,12,13,0,94142653,14520307,889718473,10000000000,35260000007744,(1155418282327/153534846864457728),⟨0,0,0,0,37522401,37522401,0,0⟩⟩
+private theorem Wf:Valid G9l/\ jE G9l:=
+  jV G9l (by decide+kernel) (jT G9l ⟨0,0,37522401,0,37522401⟩ ⟨0,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem StK:UO 10 6 12 13 0 (14081/1024) (3545/256):=
+  jR G9l Wf.1 Wf.2
+theorem StI:UO 10 6 12 13 0 (6991/512) (3545/256):=(join StJ StK)
+def G9m:Yf:=⟨(3545/256),(7139/512),2,12,10,6,12,13,0,105755229,14620659,820701465,10000000000,42780000000000,(643613834573/61960885874196480),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Wg:Valid G9m/\ jE G9m:=
+  jV G9m (by decide+kernel) (jT G9m ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem StM:UO 10 6 12 13 0 (3545/256) (7139/512):=
+  jR G9m Wg.1 Wg.2
+def G9n:Yf:=⟨(7139/512),(1797/128),2,12,10,6,12,13,0,105554527,14721010,820701465,10000000000,42780000000000,(857460193789/82614514498928640),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Wl:Valid G9n/\ jE G9n:=
+  jV G9n (by decide+kernel) (jT G9n ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem StN:UO 10 6 12 13 0 (7139/512) (1797/128):=
+  jR G9n Wl.1 Wl.2
+theorem StL:UO 10 6 12 13 0 (3545/256) (1797/128):=(join StM StN)
+def G9o:Yf:=⟨(1797/128),(1809/128),2,12,10,6,12,13,0,105357919,14819314,817942802,10000000000,42780000000000,(285594238463/27445606129598464),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem X3:Valid G9o/\ jE G9o:=
+  jV G9o (by decide+kernel) (jT G9o ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem StP:UO 10 6 12 13 0 (1797/128) (1809/128):=
+  jR G9o X3.1 X3.2
+def G9p:Yf:=⟨(1809/128),(1821/128),2,12,10,6,12,13,0,105161311,14917618,817942802,10000000000,42780000000000,(856105236989/82336818388795392),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem XX:Valid G9p/\ jE G9p:=
+  jV G9p (by decide+kernel) (jT G9p ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem StQ:UO 10 6 12 13 0 (1809/128) (1821/128):=
+  jR G9p XX.1 XX.2
+theorem StO:UO 10 6 12 13 0 (1797/128) (1821/128):=(join StP StQ)
+def G9q:Yf:=⟨(1821/128),(14661/1024),2,12,10,6,12,13,0,104970847,15012850,817942802,10000000000,42780000000000,(285149643263/27445606129598464),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Xb:Valid G9q/\ jE G9q:=
+  jV G9q (by decide+kernel) (jT G9q ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem StS:UO 10 6 12 13 0 (1821/128) (14661/1024):=
+  jR G9q Xb.1 Xb.2
+def G9r:Yf:=⟨(14661/1024),(7377/512),2,12,10,6,12,13,0,104780383,15108082,815202622,10000000000,42780000000000,(1137411292259/109414643784482816),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Xf:Valid G9r/\ jE G9r:=
+  jV G9r (by decide+kernel) (jT G9r ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem StT:UO 10 6 12 13 0 (14661/1024) (7377/512):=
+  jR G9r Xf.1 Xf.2
+theorem StR:UO 10 6 12 13 0 (1821/128) (7377/512):=(join StS StT)
+def G9s:Yf:=⟨(7377/512),(14845/1024),2,12,10,6,12,13,0,104594015,15201266,815202622,10000000000,42780000000000,(1136572822627/109414643784482816),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Sq:Valid G9s/\ jE G9s:=
+  jV G9s (by decide+kernel) (jT G9s ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem StV:UO 10 6 12 13 0 (7377/512) (14845/1024):=
+  jR G9s Sq.1 Sq.2
+def G9t:Yf:=⟨(14845/1024),(1867/128),2,12,10,6,12,13,0,104407647,15294450,815202622,10000000000,42780000000000,(1135734352995/109414643784482816),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Su:Valid G9t/\ jE G9t:=
+  jV G9t (by decide+kernel) (jT G9t ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem StW:UO 10 6 12 13 0 (14845/1024) (1867/128):=
+  jR G9t Su.1 Su.2
+theorem StU:UO 10 6 12 13 0 (7377/512) (1867/128):=(join StV StW)
+def G9u:Yf:=⟨(1867/128),(15023/1024),2,12,10,6,12,13,0,104229471,15383538,812480741,10000000000,42780000000000,(1134932739171/109049319100776448),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Sz:Valid G9u/\ jE G9u:=
+  jV G9u (by decide+kernel) (jT G9u ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem StY:UO 10 6 12 13 0 (1867/128) (15023/1024):=
+  jR G9u Sz.1 Sz.2
+def G9v:Yf:=⟨(15023/1024),(7555/512),2,12,10,6,12,13,0,104051295,15472626,812480741,10000000000,42780000000000,(1134131125347/109049319100776448),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem T2:Valid G9v/\ jE G9v:=
+  jV G9v (by decide+kernel) (jT G9v ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem StZ:UO 10 6 12 13 0 (15023/1024) (7555/512):=
+  jR G9v T2.1 T2.2
+theorem StX:UO 10 6 12 13 0 (1867/128) (7555/512):=(join StY StZ)
+def G9w:Yf:=⟨(7555/512),(1899/128),2,12,10,6,12,13,0,103883359,15556594,812480741,10000000000,42780000000000,(1133375581283/109049319100776448),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem T4:Valid G9w/\ jE G9w:=
+  jV G9w (by decide+kernel) (jT G9w ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Stb:UO 10 6 12 13 0 (7555/512) (1899/128):=
+  jR G9w T4.1 T4.2
+def G9x:Yf:=⟨(1899/128),(7637/512),2,12,10,6,12,13,0,103715423,15640562,809776976,10000000000,42780000000000,(5086604006749/489088916574437376),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem T7:Valid G9x/\ jE G9x:=
+  jV G9x (by decide+kernel) (jT G9x ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Stc:UO 10 6 12 13 0 (1899/128) (7637/512):=
+  jR G9x T7.1 T7.2
+theorem Sta:UO 10 6 12 13 0 (7555/512) (7637/512):=(join Stb Stc)
+def G7t:Yf:=⟨(7637/512),(15353/1024),2,12,10,6,12,13,0,103553631,15721458,809776976,10000000000,42780000000000,(5083393244509/489088916574437376),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem UD:Valid G7t/\ jE G7t:=
+  jV G7t (by decide+kernel) (jT G7t ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SsW:UO 10 6 12 13 0 (7637/512) (15353/1024):=
+  jR G7t UD.1 UD.2
+def G7u:Yf:=⟨(15353/1024),(1929/128),2,12,10,6,12,13,0,103391841,15802353,809776976,10000000000,42780000000000,(5080182521959/489088916574437376),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem UE:Valid G7u/\ jE G7u:=
+  jV G7u (by decide+kernel) (jT G7u ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SsX:UO 10 6 12 13 0 (15353/1024) (1929/128):=
+  jR G7u UE.1 UE.2
+theorem SsV:UO 10 6 12 13 0 (7637/512) (1929/128):=(join SsW SsX)
+def G7v:Yf:=⟨(1929/128),(7753/512),2,12,10,6,12,13,0,103240289,15878129,807091145,10000000000,42780000000000,(5077174972519/487466728968683520),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem UN:Valid G7v/\ jE G7v:=
+  jV G7v (by decide+kernel) (jT G7v ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SsZ:UO 10 6 12 13 0 (1929/128) (7753/512):=
+  jR G7v UN.1 UN.2
+def G7w:Yf:=⟨(7753/512),(3895/256),2,12,10,6,12,13,0,103088737,15953905,807091145,10000000000,42780000000000,(5074167423079/487466728968683520),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem UR:Valid G7w/\ jE G7w:=
+  jV G7w (by decide+kernel) (jT G7w ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Ssa:UO 10 6 12 13 0 (7753/512) (3895/256):=
+  jR G7w UR.1 UR.2
+theorem SsY:UO 10 6 12 13 0 (1929/128) (3895/256):=(join SsZ Ssa)
+def G7x:Yf:=⟨(3895/256),(489/32),2,12,10,6,12,13,0,102949473,16023537,807091145,10000000000,42780000000000,(5071403728999/487466728968683520),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Ua:Valid G7x/\ jE G7x:=
+  jV G7x (by decide+kernel) (jT G7x ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Ssc:UO 10 6 12 13 0 (3895/256) (489/32):=
+  jR G7x Ua.1 Ua.2
+def G7y:Yf:=⟨(489/32),(3929/256),2,12,10,6,12,13,0,102810209,16093169,807091145,10000000000,42780000000000,(5068640034919/487466728968683520),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Ub:Valid G7y/\ jE G7y:=
+  jV G7y (by decide+kernel) (jT G7y ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Srd:UO 10 6 12 13 0 (489/32) (3929/256):=
+  jR G7y Ub.1 Ub.2
+theorem Ssb:UO 10 6 12 13 0 (3895/256) (3929/256):=(join Ssc Srd)
+def G7z:Yf:=⟨(3929/256),(15779/1024),2,12,10,6,12,13,0,102681185,16157681,804423073,10000000000,42780000000000,(10112203180529/971710534879543296),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Uc:Valid G7z/\ jE G7z:=
+  jV G7z (by decide+kernel) (jT G7z ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Srf:UO 10 6 12 13 0 (3929/256) (15779/1024):=
+  jR G7z Uc.1 Uc.2
+def G8A:Yf:=⟨(15779/1024),(7921/512),2,12,10,6,12,13,0,102552161,16222193,804423073,10000000000,42780000000000,(10107190791665/971710534879543296),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Ud:Valid G8A/\ jE G8A:=
+  jV G8A (by decide+kernel) (jT G8A ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Srg:UO 10 6 12 13 0 (15779/1024) (7921/512):=
+  jR G8A Ud.1 Ud.2
+theorem Sre:UO 10 6 12 13 0 (3929/256) (7921/512):=(join Srf Srg)
+def G9L:Yf:=⟨(7921/512),(15901/1024),2,12,10,6,12,13,0,102431329,16282609,804423073,10000000000,42780000000000,(10102496649713/971710534879543296),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Ue:Valid G9L/\ jE G9L:=
+  jV G9L (by decide+kernel) (jT G9L ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Sri:UO 10 6 12 13 0 (7921/512) (15901/1024):=
+  jR G9L Ue.1 Ue.2
+def G9M:Yf:=⟨(15901/1024),(1995/128),2,12,10,6,12,13,0,102310497,16343025,804423073,10000000000,42780000000000,(10097802507761/971710534879543296),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Ug:Valid G9M/\ jE G9M:=
+  jV G9M (by decide+kernel) (jT G9M ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Srj:UO 10 6 12 13 0 (15901/1024) (1995/128):=
+  jR G9M Ug.1 Ug.2
+theorem Srh:UO 10 6 12 13 0 (7921/512) (1995/128):=(join Sri Srj)
+def G9N:Yf:=⟨(1995/128),(8007/512),2,12,10,6,12,13,0,102199905,16398321,801772582,10000000000,42780000000000,(10093506174449/968508848958603264),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Uh:Valid G9N/\ jE G9N:=
+  jV G9N (by decide+kernel) (jT G9N ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Srl:UO 10 6 12 13 0 (1995/128) (8007/512):=
+  jR G9N Uh.1 Uh.2
+def G9O:Yf:=⟨(8007/512),(4017/256),2,12,10,6,12,13,0,102089313,16453617,801772582,10000000000,42780000000000,(10089209841137/968508848958603264),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Uj:Valid G9O/\ jE G9O:=
+  jV G9O (by decide+kernel) (jT G9O ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Srm:UO 10 6 12 13 0 (8007/512) (4017/256):=
+  jR G9O Uj.1 Uj.2
+theorem Srk:UO 10 6 12 13 0 (1995/128) (4017/256):=(join Srl Srm)
+def G9P:Yf:=⟨(4017/256),(16129/1024),1,10,10,6,12,13,0,80515392,16516081,927001947,10000000000,27979473682816,(97665112061/23328767845859328),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
+private theorem Uk:Valid G9P/\ jE G9P:=
+  jV G9P (by decide+kernel) (jT G9P ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide+kernel))
+theorem Sso:UO 10 6 12 13 0 (4017/256) (16129/1024):=
+  jR G9P Uk.1 Uk.2
+def G9Q:Yf:=⟨(16129/1024),(8095/512),1,10,10,6,12,13,0,80452928,16578545,927001947,10000000000,27979473682816,(292902912887/69986303537577984),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
+private theorem Ul:Valid G9Q/\ jE G9Q:=
+  jV G9Q (by decide+kernel) (jT G9Q ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide+kernel))
+theorem Ssp:UO 10 6 12 13 0 (16129/1024) (8095/512):=
+  jR G9Q Ul.1 Ul.2
+theorem Ssn:UO 10 6 12 13 0 (4017/256) (8095/512):=(join Sso Ssp)
+def G9R:Yf:=⟨(8095/512),(4065/256),1,10,10,6,12,13,0,80381248,16650225,923483910,10000000000,27979473682816,(292796853367/69720700637675520),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
+private theorem Um:Valid G9R/\ jE G9R:=
+  jV G9R (by decide+kernel) (jT G9R ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide+kernel))
+theorem Ssr:UO 10 6 12 13 0 (8095/512) (4065/256):=
+  jR G9R Um.1 Um.2
+def G9S:Yf:=⟨(4065/256),(8165/512),1,10,10,6,12,13,0,80309568,16721905,923483910,10000000000,27979473682816,(97563597949/23240233545891840),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
+private theorem Un:Valid G9S/\ jE G9S:=
+  jV G9S (by decide+kernel) (jT G9S ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide+kernel))
+theorem Sss:UO 10 6 12 13 0 (4065/256) (8165/512):=
+  jR G9S Un.1 Un.2
+theorem Ssq:UO 10 6 12 13 0 (8095/512) (8165/512):=(join Ssr Sss)
+def G9T:Yf:=⟨(8165/512),(8205/512),1,10,10,6,12,13,0,80227649,16803824,919992474,10000000000,27979473682816,(146284792177/34728553023012864),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
+private theorem Uo:Valid G9T/\ jE G9T:=
+  jV G9T (by decide+kernel) (jT G9T ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide+kernel))
+theorem Ssu:UO 10 6 12 13 0 (8165/512) (8205/512):=
+  jR G9T Uo.1 Uo.2
+def G9U:Yf:=⟨(8205/512),(8245/512),1,10,10,6,12,13,0,80145729,16885744,919992474,10000000000,27979473682816,(48741395579/11576184341004288),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
+private theorem Up:Valid G9U/\ jE G9U:=
+  jV G9U (by decide+kernel) (jT G9U ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide+kernel))
+theorem Ssv:UO 10 6 12 13 0 (8205/512) (8245/512):=
+  jR G9U Up.1 Up.2
+theorem Sst:UO 10 6 12 13 0 (8165/512) (8245/512):=(join Ssu Ssv)
+def G9V:Yf:=⟨(8245/512),(16579/1024),1,10,10,6,12,13,0,80054593,16976880,916527340,10000000000,27979473682816,(29231352637/6919549718888448),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
+private theorem Uq:Valid G9V/\ jE G9V:=
+  jV G9V (by decide+kernel) (jT G9V ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide+kernel))
+theorem Ssx:UO 10 6 12 13 0 (8245/512) (16579/1024):=
+  jR G9V Uq.1 Uq.2
+def G9W:Yf:=⟨(16579/1024),(4167/256),1,10,10,6,12,13,0,79963457,17068016,916527340,10000000000,27979473682816,(146089339633/34597748594442240),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
+private theorem Ur:Valid G9W/\ jE G9W:=
+  jV G9W (by decide+kernel) (jT G9W ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide+kernel))
+theorem Ssy:UO 10 6 12 13 0 (16579/1024) (4167/256):=
+  jR G9W Ur.1 Ur.2
+theorem Ssw:UO 10 6 12 13 0 (8245/512) (4167/256):=(join Ssx Ssy)
+def G9Z:Yf:=⟨(4167/256),(8383/512),1,10,10,6,12,13,0,79863105,17168368,913088210,10000000000,27979473682816,(48671699323/11489308594667520),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
+private theorem Uv:Valid G9Z/\ jE G9Z:=
+  jV G9Z (by decide+kernel) (jT G9Z ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide+kernel))
+theorem Ss3:UO 10 6 12 13 0 (4167/256) (8383/512):=
+  jR G9Z Uv.1 Uv.2
+def G9a:Yf:=⟨(8383/512),(527/32),1,10,10,6,12,13,0,79762753,17268720,913088210,10000000000,27979473682816,(29188171261/6893585156800512),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
+private theorem V1:Valid G9a/\ jE G9a:=
+  jV G9a (by decide+kernel) (jT G9a ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide+kernel))
+theorem Ss4:UO 10 6 12 13 0 (8383/512) (527/32):=
+  jR G9a V1.1 V1.2
+theorem Ss2:UO 10 6 12 13 0 (4167/256) (527/32):=(join Ss3 Ss4)
+def G9b:Yf:=⟨(527/32),(4243/256),1,10,10,6,12,13,0,79652161,17379312,909674793,10000000000,27979473682816,(4655704803895/1098850355417972736),⟨2625868056,238715278,238715278,0,0,0,448419225,34493787⟩⟩
+private theorem V2:Valid G9b/\ jE G9b:=
+  jV G9b (by decide+kernel) (jT G9b ⟨0,0,0,448419225,0⟩ ⟨238715278,0,0,448419225,0⟩ (by decide+kernel))
+theorem Ss6:UO 10 6 12 13 0 (527/32) (4243/256):=
+  jR G9b V2.1 V2.2
+def G9c:Yf:=⟨(4243/256),(2135/128),1,10,10,6,12,13,0,79541569,17489904,906286802,10000000000,27979473682816,(4653158423095/1094757799327432704),⟨0,0,0,0,0,0,448419225,34493787⟩⟩
+private theorem V3:Valid G9c/\ jE G9c:=
+  jV G9c (by decide+kernel) (jT G9c ⟨0,0,0,448419225,0⟩ ⟨0,0,0,448419225,0⟩ (by decide+kernel))
+theorem Ss7:UO 10 6 12 13 0 (4243/256) (2135/128):=
+  jR G9c V3.1 V3.2
+theorem Ss5:UO 10 6 12 13 0 (527/32) (2135/128):=(join Ss6 Ss7)
+def G9d:Yf:=⟨(2135/128),(17209/1024),1,10,10,6,12,13,0,79409473,17622000,906286802,10000000000,27979473682816,(4650116912695/1094757799327432704),⟨0,0,0,0,0,0,448419225,34493787⟩⟩
+private theorem Ve:Valid G9d/\ jE G9d:=
+  jV G9d (by decide+kernel) (jT G9d ⟨0,0,0,448419225,0⟩ ⟨0,0,0,448419225,0⟩ (by decide+kernel))
+theorem Ss9:UO 10 6 12 13 0 (2135/128) (17209/1024):=
+  jR G9d Ve.1 Ve.2
+def G9e:Yf:=⟨(17209/1024),(8669/512),1,10,10,6,12,13,0,79277377,17754096,902923954,10000000000,27979473682816,(4647075402295/1090695614963908608),⟨0,0,0,0,0,0,448419225,34493787⟩⟩
+private theorem Vn:Valid G9e/\ jE G9e:=
+  jV G9e (by decide+kernel) (jT G9e ⟨0,0,0,448419225,0⟩ ⟨0,0,0,448419225,0⟩ (by decide+kernel))
+theorem StA:UO 10 6 12 13 0 (17209/1024) (8669/512):=
+  jR G9e Vn.1 Vn.2
+theorem Ss8:UO 10 6 12 13 0 (2135/128) (8669/512):=(join Ss9 StA)
+def G9f:Yf:=⟨(8669/512),(8745/512),1,10,10,6,12,13,0,79121730,17909743,899585970,10000000000,27979473682816,(928698326309/217332693061337088),⟨0,0,0,0,0,0,448419225,34493787⟩⟩
+private theorem Vq:Valid G9f/\ jE G9f:=
+  jV G9f (by decide+kernel) (jT G9f ⟨0,0,0,448419225,0⟩ ⟨0,0,0,448419225,0⟩ (by decide+kernel))
+theorem StC:UO 10 6 12 13 0 (8669/512) (8745/512):=
+  jR G9f Vq.1 Vq.2
+def G9g:Yf:=⟨(8745/512),(8821/512),1,10,10,6,12,13,0,78966082,18065391,896272575,10000000000,27979473682816,(927981567269/216532203633377280),⟨0,0,0,0,0,0,448419225,34493787⟩⟩
+private theorem Vv:Valid G9g/\ jE G9g:=
+  jV G9g (by decide+kernel) (jT G9g ⟨0,0,0,448419225,0⟩ ⟨0,0,0,448419225,0⟩ (by decide+kernel))
+theorem StD:UO 10 6 12 13 0 (8745/512) (8821/512):=
+  jR G9g Vv.1 Vv.2
+theorem StB:UO 10 6 12 13 0 (8669/512) (8821/512):=(join StC StD)
+def G9h:Yf:=⟨(8821/512),(80740271/4194300),0,6,10,6,12,13,0,70879679,20185068,892983498,10000000000,20364210557440,(90359075913/39951405414350848),⟨0,0,0,0,0,0,1265076754,97313596⟩⟩
+private theorem W1:Valid G9h/\ jE G9h:=
+  jV G9h (by decide+kernel) (jT G9h ⟨0,0,0,1265076748,0⟩ ⟨0,0,0,1265076748,0⟩ (by decide+kernel))
+theorem StE:UO 10 6 12 13 0 (8821/512) (80740271/4194300):=
+  jR G9h W1.1 W1.2
+theorem Rrk:UO 10 6 12 13 0 (13631473/1048575) (80740271/4194300):=(join (join (join (join SsS (join Ssz StF)) (join StI (join StL StO))) (join (join StR (join StU StX)) (join Sta (join SsV SsY)))) (join (join (join Ssb (join Sre Srh)) (join Srk (join Ssn Ssq))) (join (join Sst (join Ssw Ss2)) (join (join Ss5 Ss8) (join StB StE)))))
+def G9y:Yf:=⟨(661/50),(341241/25600),2,10,10,8,12,13,0,95228829,13977219,896272575,10000000000,35260000007744,(370036603903/49211864462131200),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
+private theorem T8:Valid G9y/\ jE G9y:=
+  jV G9y (by decide+kernel) (jT G9y ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem Sse:UO 10 8 12 13 0 (661/50) (341241/25600):=
+  jR G9y T8.1 T8.2
+def G9z:Yf:=⟨(341241/25600),(6881/512),2,10,10,8,12,13,0,94998717,14092275,896272575,10000000000,35260000007744,(4066560923093/541330509083443200),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
+private theorem T9:Valid G9z/\ jE G9z:=
+  jV G9z (by decide+kernel) (jT G9z ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem Ssf:UO 10 8 12 13 0 (341241/25600) (6881/512):=
+  jR G9z T9.1 T9.2
+theorem Ssd:UO 10 8 12 13 0 (661/50) (6881/512):=(join Sse Ssf)
+def HAD:Yf:=⟨(6881/512),(3467/256),2,10,10,8,12,13,0,94781629,14200819,892983498,10000000000,35260000007744,(4062936638933/539343973093736448),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
+private theorem YT:Valid HAD/\ jE HAD:=
+  jV HAD (by decide+kernel) (jT HAD ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem Ssl:UO 10 8 12 13 0 (6881/512) (3467/256):=
+  jR HAD YT.1 YT.2
+def HAE:Yf:=⟨(3467/256),(6987/512),2,10,10,8,12,13,0,94564541,14309363,892983498,10000000000,35260000007744,(4059312354773/539343973093736448),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
+private theorem YY:Valid HAE/\ jE HAE:=
+  jV HAE (by decide+kernel) (jT HAE ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem Ssm:UO 10 8 12 13 0 (3467/256) (6987/512):=
+  jR HAE YY.1 YY.2
+theorem Ssk:UO 10 8 12 13 0 (6881/512) (6987/512):=(join Ssl Ssm)
+def HAF:Yf:=⟨(6987/512),(14073/1024),2,10,10,8,12,13,0,94361789,14410739,892983498,10000000000,35260000007744,(8095075863905/1078687946187472896),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
+private theorem YZ:Valid HAF/\ jE HAF:=
+  jV HAF (by decide+kernel) (jT HAF ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem Stp:UO 10 8 12 13 0 (6987/512) (14073/1024):=
+  jR HAF YZ.1 YZ.2
+def HAG:Yf:=⟨(14073/1024),(3543/256),2,10,10,8,12,13,0,94159037,14512115,889718473,10000000000,35260000007744,(8088462397793/1074743928051204096),⟨0,0,0,0,37522401,37522401,0,0⟩⟩
+private theorem Yd:Valid HAG/\ jE HAG:=
+  jV HAG (by decide+kernel) (jT HAG ⟨0,0,37522401,0,37522401⟩ ⟨0,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem Stq:UO 10 8 12 13 0 (14073/1024) (3543/256):=
+  jR HAG Yd.1 Yd.2
+theorem Sto:UO 10 8 12 13 0 (6987/512) (3543/256):=(join Stp Stq)
+def HAH:Yf:=⟨(3543/256),(7135/512),2,12,10,8,12,13,0,105771613,14612467,820701465,10000000000,42780000000000,(71517352997/6884542874910720),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Yn:Valid HAH/\ jE HAH:=
+  jV HAH (by decide+kernel) (jT HAH ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Sts:UO 10 8 12 13 0 (3543/256) (7135/512):=
+  jR HAH Yn.1 Yn.2
+def HAI:Yf:=⟨(7135/512),(449/32),2,12,10,8,12,13,0,105570911,14712818,820701465,10000000000,42780000000000,(2572549950967/247843543496785920),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Yt:Valid HAI/\ jE HAI:=
+  jV HAI (by decide+kernel) (jT HAI ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Stt:UO 10 8 12 13 0 (7135/512) (449/32):=
+  jR HAI Yt.1 Yt.2
+theorem Str:UO 10 8 12 13 0 (3543/256) (449/32):=(join Sts Stt)
+def HAJ:Yf:=⟨(449/32),(113/8),2,12,10,8,12,13,0,105374303,14811122,820701465,10000000000,42780000000000,(2570517515767/247843543496785920),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Yz:Valid HAJ/\ jE HAJ:=
+  jV HAJ (by decide+kernel) (jT HAJ ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Stv:UO 10 8 12 13 0 (449/32) (113/8):=
+  jR HAJ Yz.1 Yz.2
+def HAK:Yf:=⟨(113/8),(455/32),2,12,10,8,12,13,0,105177695,14909426,817942802,10000000000,42780000000000,(2568485080567/247010455166386176),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Z2:Valid HAK/\ jE HAK:=
+  jV HAK (by decide+kernel) (jT HAK ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Stw:UO 10 8 12 13 0 (113/8) (455/32):=
+  jR HAK Z2.1 Z2.2
+theorem Stu:UO 10 8 12 13 0 (449/32) (455/32):=(join Stv Stw)
+def G9B:Yf:=⟨(455/32),(14653/1024),2,12,10,8,12,13,0,104987231,15004658,817942802,10000000000,42780000000000,(2566516158967/247010455166386176),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Z3:Valid G9B/\ jE G9B:=
+  jV G9B (by decide+kernel) (jT G9B ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Sty:UO 10 8 12 13 0 (455/32) (14653/1024):=
+  jR G9B Z3.1 Z3.2
+def G9C:Yf:=⟨(14653/1024),(7373/512),2,12,10,8,12,13,0,104796767,15099890,815202622,10000000000,42780000000000,(1137485003875/109414643784482816),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Z5:Valid G9C/\ jE G9C:=
+  jV G9C (by decide+kernel) (jT G9C ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Stz:UO 10 8 12 13 0 (14653/1024) (7373/512):=
+  jR G9C Z5.1 Z5.2
+theorem Stx:UO 10 8 12 13 0 (455/32) (7373/512):=(join Sty Stz)
+def G9D:Yf:=⟨(7373/512),(14837/1024),2,12,10,8,12,13,0,104610399,15193074,815202622,10000000000,42780000000000,(1136646534243/109414643784482816),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem ZB:Valid G9D/\ jE G9D:=
+  jV G9D (by decide+kernel) (jT G9D ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem St1:UO 10 8 12 13 0 (7373/512) (14837/1024):=
+  jR G9D ZB.1 ZB.2
+def G9E:Yf:=⟨(14837/1024),(933/64),2,12,10,8,12,13,0,104424031,15286258,815202622,10000000000,42780000000000,(1135808064611/109414643784482816),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem ZH:Valid G9E/\ jE G9E:=
+  jV G9E (by decide+kernel) (jT G9E ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem St2:UO 10 8 12 13 0 (14837/1024) (933/64):=
+  jR G9E ZH.1 ZH.2
+theorem St0:UO 10 8 12 13 0 (7373/512) (933/64):=(join St1 St2)
+def G9F:Yf:=⟨(933/64),(15015/1024),2,12,10,8,12,13,0,104245855,15375346,812480741,10000000000,42780000000000,(1135006450787/109049319100776448),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem ZT:Valid G9F/\ jE G9F:=
+  jV G9F (by decide+kernel) (jT G9F ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem St4:UO 10 8 12 13 0 (933/64) (15015/1024):=
+  jR G9F ZT.1 ZT.2
+def G9G:Yf:=⟨(15015/1024),(7551/512),2,12,10,8,12,13,0,104067679,15464434,812480741,10000000000,42780000000000,(1134204836963/109049319100776448),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Zh:Valid G9G/\ jE G9G:=
+  jV G9G (by decide+kernel) (jT G9G ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem St5:UO 10 8 12 13 0 (15015/1024) (7551/512):=
+  jR G9G Zh.1 Zh.2
+theorem St3:UO 10 8 12 13 0 (933/64) (7551/512):=(join St4 St5)
+def G9H:Yf:=⟨(7551/512),(15203/1024),1,10,10,8,12,13,0,81463615,15567858,945002000,10000000000,27055714296832,(4722958452361/1141524192559104000),⟨0,0,0,0,0,0,553488757,42576058⟩⟩
+private theorem Zk:Valid G9H/\ jE G9H:=
+  jV G9H (by decide+kernel) (jT G9H ⟨0,0,0,553488754,0⟩ ⟨0,0,0,553488754,0⟩ (by decide+kernel))
+theorem St7:UO 10 8 12 13 0 (7551/512) (15203/1024):=
+  jR G9H Zk.1 Zk.2
+def G9I:Yf:=⟨(15203/1024),(1913/128),1,10,10,8,12,13,0,81360191,15671282,945002000,10000000000,27055714296832,(4720445921417/1141524192559104000),⟨0,0,0,0,0,0,553488757,42576058⟩⟩
+private theorem Zn:Valid G9I/\ jE G9I:=
+  jV G9I (by decide+kernel) (jT G9I ⟨0,0,0,553488754,0⟩ ⟨0,0,0,553488754,0⟩ (by decide+kernel))
+theorem St8:UO 10 8 12 13 0 (15203/1024) (1913/128):=
+  jR G9I Zn.1 Zn.2
+theorem St6:UO 10 8 12 13 0 (7551/512) (1913/128):=(join St7 St8)
+def G9J:Yf:=⟨(1913/128),(7713/512),1,10,10,8,12,13,0,81235264,15796209,941346283,10000000000,27055714296832,(1179352752211/284277058572386304),⟨0,0,0,0,0,0,553488757,42576058⟩⟩
+private theorem Zo:Valid G9J/\ jE G9J:=
+  jV G9J (by decide+kernel) (jT G9J ⟨0,0,0,553488754,0⟩ ⟨0,0,0,553488754,0⟩ (by decide+kernel))
+theorem SuA:UO 10 8 12 13 0 (1913/128) (7713/512):=
+  jR G9J Zo.1 Zo.2
+def G9K:Yf:=⟨(7713/512),(3887/256),1,10,10,8,12,13,0,81110336,15921137,937718742,10000000000,27055714296832,(1178594017619/283181577872080896),⟨0,0,0,0,0,0,553488757,42576058⟩⟩
+private theorem Zp:Valid G9K/\ jE G9K:=
+  jV G9K (by decide+kernel) (jT G9K ⟨0,0,0,553488754,0⟩ ⟨0,0,0,553488754,0⟩ (by decide+kernel))
+theorem SuB:UO 10 8 12 13 0 (7713/512) (3887/256):=
+  jR G9K Zp.1 Zp.2
+theorem St9:UO 10 8 12 13 0 (1913/128) (3887/256):=(join SuA SuB)
+def HAA:Yf:=⟨(3887/256),(15693/1024),1,10,10,8,12,13,0,80961856,16069617,934119050,10000000000,27055714296832,(1177692242899/282094507288166400),⟨0,0,0,0,0,0,553488757,42576058⟩⟩
+private theorem TH:Valid HAA/\ jE HAA:=
+  jV HAA (by decide+kernel) (jT HAA ⟨0,0,0,553488754,0⟩ ⟨0,0,0,553488754,0⟩ (by decide+kernel))
+theorem Ssh:UO 10 8 12 13 0 (3887/256) (15693/1024):=
+  jR HAA TH.1 TH.2
+def HAB:Yf:=⟨(15693/1024),(7919/512),1,10,10,8,12,13,0,80813376,16218097,934119050,10000000000,27055714296832,(392263489393/94031502429388800),⟨0,0,0,0,0,0,553488757,42576058⟩⟩
+private theorem TR:Valid HAB/\ jE HAB:=
+  jV HAB (by decide+kernel) (jT HAB ⟨0,0,0,553488754,0⟩ ⟨0,0,0,553488754,0⟩ (by decide+kernel))
+theorem Ssi:UO 10 8 12 13 0 (15693/1024) (7919/512):=
+  jR HAB TR.1 TR.2
+theorem Ssg:UO 10 8 12 13 0 (3887/256) (7919/512):=(join Ssh Ssi)
+def HAC:Yf:=⟨(7919/512),(45088721/2796200),0,6,10,8,12,13,0,70879679,16908271,983183931,10000000000,19234285723648,(30119691971/14662301491658752),⟨0,0,0,0,0,0,1214451058,93419312⟩⟩
+private theorem YN:Valid HAC/\ jE HAC:=
+  jV HAC (by decide+kernel) (jT HAC ⟨0,0,0,1214451056,0⟩ ⟨0,0,0,1214451056,0⟩ (by decide+kernel))
+theorem Ssj:UO 10 8 12 13 0 (7919/512) (45088721/2796200):=
+  jR HAC YN.1 YN.2
+theorem Rrl:UO 10 8 12 13 0 (661/50) (45088721/2796200):=(join (join (join Ssd (join Ssk Sto)) (join Str (join Stu Stx))) (join (join St0 (join St3 St6)) (join St9 (join Ssg Ssj))))
+def HAV:Yf:=⟨(701/50),(141/10),2,10,12,12,13,14,0,93613451,14784908,886477237,10000000000,35260000002560,(2017666550213/267707161516179456),⟨0,0,0,0,38773148,38773148,0,0⟩⟩
+private theorem Zq:Valid HAV/\ jE HAV:=
+  jV HAV (by decide+kernel) (jT HAV ⟨0,0,38773148,0,38773148⟩ ⟨0,0,38773148,0,38773148⟩ (by decide+kernel))
+theorem SuC:UO 12 12 13 14 0 (701/50) (141/10):=
+  jR HAV Zq.1 Zq.2
+theorem Rrm:UO 12 12 13 14 0 (701/50) (141/10):=SuC
+def HAW:Yf:=⟨(141/10),(36333/2560),2,12,12,12,13,14,0,105232581,14881983,817942802,10000000000,42780000000000,(160565779037/15438153447899136),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem Zz:Valid HAW/\ jE HAW:=
+  jV HAW (by decide+kernel) (jT HAW ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SuE:UO 12 12 13 14 0 (141/10) (36333/2560):=
+  jR HAW Zz.1 Zz.2
+def HAX:Yf:=⟨(36333/2560),(3657/256),2,12,12,12,13,14,0,105038431,14979058,817942802,10000000000,42780000000000,(855681812989/82336818388795392),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem ft:Valid HAX/\ jE HAX:=
+  jV HAX (by decide+kernel) (jT HAX ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SuF:UO 12 12 13 14 0 (36333/2560) (3657/256):=
+  jR HAX ft.1 ft.2
+theorem SuD:UO 12 12 13 14 0 (141/10) (3657/256):=(join SuE SuF)
+def HAY:Yf:=⟨(3657/256),(14721/1024),2,12,12,12,13,14,0,104847967,15074290,815354966,10000000000,42780000000000,(1137715352675/109435091050037248),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem i2:Valid HAY/\ jE HAY:=
+  jV HAY (by decide+kernel) (jT HAY ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SuH:UO 12 12 13 14 0 (3657/256) (14721/1024):=
+  jR HAY i2.1 i2.2
+def HAZ:Yf:=⟨(14721/1024),(7407/512),2,12,12,12,13,14,0,104657503,15169522,815202622,10000000000,42780000000000,(1136858455139/109414643784482816),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem i3:Valid HAZ/\ jE HAZ:=
+  jV HAZ (by decide+kernel) (jT HAZ ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SuI:UO 12 12 13 14 0 (14721/1024) (7407/512):=
+  jR HAZ i3.1 i3.2
+theorem SuG:UO 12 12 13 14 0 (3657/256) (7407/512):=(join SuH SuI)
+def HAa:Yf:=⟨(7407/512),(1863/128),2,12,12,12,13,14,0,104473183,15261682,815202622,10000000000,42780000000000,(1136029199459/109414643784482816),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem i4:Valid HAa/\ jE HAa:=
+  jV HAa (by decide+kernel) (jT HAa ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SuK:UO 12 12 13 14 0 (7407/512) (1863/128):=
+  jR HAa i4.1 i4.2
+def HAb:Yf:=⟨(1863/128),(7497/512),2,12,12,12,13,14,0,104288863,15353842,812480741,10000000000,42780000000000,(1135199943779/109049319100776448),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem i5:Valid HAb/\ jE HAb:=
+  jV HAb (by decide+kernel) (jT HAb ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SuL:UO 12 12 13 14 0 (1863/128) (7497/512):=
+  jR HAb i5.1 i5.2
+theorem SuJ:UO 12 12 13 14 0 (7407/512) (7497/512):=(join SuK SuL)
+def HAc:Yf:=⟨(7497/512),(1885/128),2,12,12,12,13,14,0,104112735,15441906,812480741,10000000000,42780000000000,(1134407543907/109049319100776448),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem i6:Valid HAc/\ jE HAc:=
+  jV HAc (by decide+kernel) (jT HAc ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SuN:UO 12 12 13 14 0 (7497/512) (1885/128):=
+  jR HAc i6.1 i6.2
+def HAd:Yf:=⟨(1885/128),(7583/512),2,12,12,12,13,14,0,103936607,15529970,812480741,10000000000,42780000000000,(1133615144035/109049319100776448),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem i7:Valid HAd/\ jE HAd:=
+  jV HAd (by decide+kernel) (jT HAd ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SuO:UO 12 12 13 14 0 (1885/128) (7583/512):=
+  jR HAd i7.1 i7.2
+theorem SuM:UO 12 12 13 14 0 (7497/512) (7583/512):=(join SuN SuO)
+def HAe:Yf:=⟨(7583/512),(15251/1024),1,10,12,12,13,14,0,81414463,15617010,945002000,10000000000,27725769230848,(4721764378249/1141524192559104000),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
+private theorem i8:Valid HAe/\ jE HAe:=
+  jV HAe (by decide+kernel) (jT HAe ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide+kernel))
+theorem SuQ:UO 12 12 13 14 0 (7583/512) (15251/1024):=
+  jR HAe i8.1 i8.2
+def HAf:Yf:=⟨(15251/1024),(1917/128),1,10,12,12,13,14,0,81327423,15704050,945002000,10000000000,27725769230848,(1573216624003/380508064186368000),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
+private theorem i9:Valid HAf/\ jE HAf:=
+  jV HAf (by decide+kernel) (jT HAf ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide+kernel))
+theorem SuR:UO 12 12 13 14 0 (15251/1024) (1917/128):=
+  jR HAf i9.1 i9.2
+theorem SuP:UO 12 12 13 14 0 (7583/512) (1917/128):=(join SuQ SuR)
+def HAg:Yf:=⟨(1917/128),(965/64),1,10,12,12,13,14,0,81220928,15810545,941346283,10000000000,27725769230848,(1179265684307/284277058572386304),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
+private theorem j3:Valid HAg/\ jE HAg:=
+  jV HAg (by decide+kernel) (jT HAg ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide+kernel))
+theorem SuT:UO 12 12 13 14 0 (1917/128) (965/64):=
+  jR HAg j3.1 j3.2
+def HAh:Yf:=⟨(965/64),(1943/128),1,10,12,12,13,14,0,81114432,15917041,937718742,10000000000,27725769230848,(6892508153/1656032619134976),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
+private theorem j5:Valid HAh/\ jE HAh:=
+  jV HAh (by decide+kernel) (jT HAh ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide+kernel))
+theorem SuU:UO 12 12 13 14 0 (965/64) (1943/128):=
+  jR HAh j5.1 j5.2
+theorem SuS:UO 12 12 13 14 0 (1917/128) (1943/128):=(join SuT SuU)
+def HAi:Yf:=⟨(1943/128),(15667/1024),1,10,12,12,13,14,0,80988480,16042993,937718742,10000000000,27725769230848,(392617980145/94393859290693632),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
+private theorem j6:Valid HAi/\ jE HAi:=
+  jV HAi (by decide+kernel) (jT HAi ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide+kernel))
+theorem SuW:UO 12 12 13 14 0 (1943/128) (15667/1024):=
+  jR HAi j6.1 j6.2
+def HAj:Yf:=⟨(15667/1024),(7895/512),1,10,12,12,13,14,0,80862528,16168945,934119050,10000000000,27725769230848,(392362995569/94031502429388800),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
+private theorem j7:Valid HAj/\ jE HAj:=
+  jV HAj (by decide+kernel) (jT HAj ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide+kernel))
+theorem SuX:UO 12 12 13 14 0 (15667/1024) (7895/512):=
+  jR HAj j7.1 j7.2
+theorem SuV:UO 12 12 13 14 0 (1943/128) (7895/512):=(join SuW SuX)
+def HAk:Yf:=⟨(7895/512),(15935/1024),1,10,12,12,13,14,0,80714048,16317425,930546890,10000000000,27725769230848,(293289272567/70253937772462080),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
+private theorem j8:Valid HAk/\ jE HAk:=
+  jV HAk (by decide+kernel) (jT HAk ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide+kernel))
+theorem SuZ:UO 12 12 13 14 0 (7895/512) (15935/1024):=
+  jR HAk j8.1 j8.2
+def HAl:Yf:=⟨(15935/1024),(1005/64),1,10,12,12,13,14,0,80565568,16465905,927001947,10000000000,27725769230848,(293069577847/69986303537577984),⟨2625868056,238715278,238715278,0,0,352897970,0,25206998⟩⟩
+private theorem j9:Valid HAl/\ jE HAl:=
+  jV HAl (by decide+kernel) (jT HAl ⟨0,0,352897970,0,0⟩ ⟨238715278,0,352897970,0,0⟩ (by decide+kernel))
+theorem Sua:UO 12 12 13 14 0 (15935/1024) (1005/64):=
+  jR HAl j9.1 j9.2
+theorem SuY:UO 12 12 13 14 0 (7895/512) (1005/64):=(join SuZ Sua)
+def HAm:Yf:=⟨(1005/64),(47185871/2796200),0,6,12,12,13,14,0,70879679,17694702,959913287,10000000000,19648461543424,(271077227739/128837380458151936),⟨1241319444,112847222,112847222,0,0,995592949,0,71113782⟩⟩
+private theorem jG:Valid HAm/\ jE HAm:=
+  jV HAm (by decide+kernel) (jT HAm ⟨0,0,995592948,0,0⟩ ⟨112847222,0,995592948,0,0⟩ (by decide+kernel))
+theorem Suc:UO 12 12 13 14 0 (1005/64) (47185871/2796200):=
+  jR HAm jG.1 jG.2
+theorem Rrn:UO 12 12 13 14 0 (141/10) (47185871/2796200):=(join (join (join SuD SuG) (join SuJ SuM)) (join (join SuP SuS) (join SuV (join SuY Suc))))
 end ProximityPrize.SubmissionBinaryLower.uje
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.uje
 open ubl
 open ubi uke
-open ukM (A mult mult_le)
+open ukM (A mult Bc1)
 open scoped BigOperators
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 2000
@@ -536,9 +536,9 @@ open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open ubl
 open ubi ubw ucq
 open ubt unw ueS uck ucK
-open ukq (localWeight)
+open ukq (A1d)
 open up4 (Model)
-open ukM (A mult mult_le)
+open ukM (A mult Bc1)
 open ubx (ufs)
 open BCHKSSubstitutionVanish
 open scoped BigOperators
@@ -547,329 +547,335 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
-def uAH8:Plan:=⟨(8388598/1048575),(2165307119/268435200),2,10,6,6,7,8,0,106273365,8458231,971590799,10000000000,34392857146368,(1/1000),⟨2374751984,425347222,673363095,0,0,4280396469,0,31001984⟩⟩
-private theorem uBGR : Valid uAH8 /\ Priced uAH8 :=
-  ub9 uAH8 (by decide +kernel) (ub8 uAH8 ⟨0,0,248015872,0,0⟩ ⟨673363094,0,0,0,0⟩ (by decide +kernel))
-theorem uDQJ:Covers 6 6 7 8 0 (8388598/1048575) (2165307119/268435200):=
-  cover_leaf uAH8 uBGR.1 uBGR.2
-def uAH9:Plan:=⟨(2165307119/268435200),(1041/128),2,10,6,6,7,8,0,106134099,8527864,971590799,10000000000,34392857146944,(1/1000),⟨248015873,0,248015873,0,0,248015873,0,31001984⟩⟩
-private theorem uBGS : Valid uAH9 /\ Priced uAH9 :=
-  ub9 uAH9 (by decide +kernel) (ub8 uAH9 ⟨0,0,248015872,0,0⟩ ⟨248015872,0,0,0,0⟩ (by decide +kernel))
-theorem uDQK:Covers 6 6 7 8 0 (2165307119/268435200) (1041/128):=
-  cover_leaf uAH9 uBGS.1 uBGS.2
-theorem uDQI:Covers 6 6 7 8 0 (8388598/1048575) (1041/128):= (join uDQJ uDQK)
-def uAIA:Plan:=⟨(1041/128),(4199/512),2,10,6,6,7,8,0,105990739,8599544,971590799,10000000000,34392857146944,(1/1000),⟨248015873,0,248015873,0,0,248015873,0,31001984⟩⟩
-private theorem uBGT : Valid uAIA /\ Priced uAIA :=
-  ub9 uAIA (by decide +kernel) (ub8 uAIA ⟨0,0,248015872,0,0⟩ ⟨248015872,0,0,0,0⟩ (by decide +kernel))
-theorem uDQM:Covers 6 6 7 8 0 (1041/128) (4199/512):=
-  cover_leaf uAIA uBGT.1 uBGT.2
-def uAIB:Plan:=⟨(4199/512),(2117/256),2,10,6,6,7,8,0,105847379,8671224,967727612,10000000000,34392857146944,(1/1000),⟨248015873,0,248015873,0,0,248015873,0,31001984⟩⟩
-private theorem uBGU : Valid uAIB /\ Priced uAIB :=
-  ub9 uAIB (by decide +kernel) (ub8 uAIB ⟨0,0,248015872,0,0⟩ ⟨248015872,0,0,0,0⟩ (by decide +kernel))
-theorem uDQN:Covers 6 6 7 8 0 (4199/512) (2117/256):=
-  cover_leaf uAIB uBGU.1 uBGU.2
-theorem uDQL:Covers 6 6 7 8 0 (1041/128) (2117/256):= (join uDQM uDQN)
-def uAIC:Plan:=⟨(2117/256),(4271/512),2,10,6,6,7,8,0,105695827,8747000,967727612,10000000000,34392857146944,(1/1000),⟨248015873,0,248015873,0,0,248015873,0,31001984⟩⟩
-private theorem uBGV : Valid uAIC /\ Priced uAIC :=
-  ub9 uAIC (by decide +kernel) (ub8 uAIC ⟨0,0,248015872,0,0⟩ ⟨248015872,0,0,0,0⟩ (by decide +kernel))
-theorem uDQP:Covers 6 6 7 8 0 (2117/256) (4271/512):=
-  cover_leaf uAIC uBGV.1 uBGV.2
-def uAID:Plan:=⟨(4271/512),(1077/128),2,10,6,6,7,8,0,105544275,8822776,967727612,10000000000,34392857146944,(1/1000),⟨248015873,0,248015873,0,0,248015873,0,31001984⟩⟩
-private theorem uBGW : Valid uAID /\ Priced uAID :=
-  ub9 uAID (by decide +kernel) (ub8 uAID ⟨0,0,248015872,0,0⟩ ⟨248015872,0,0,0,0⟩ (by decide +kernel))
-theorem uDQQ:Covers 6 6 7 8 0 (4271/512) (1077/128):=
-  cover_leaf uAID uBGW.1 uBGW.2
-theorem uDQO:Covers 6 6 7 8 0 (2117/256) (1077/128):= (join uDQP uDQQ)
-def uAIE:Plan:=⟨(1077/128),(8693/1024),2,10,6,6,7,8,0,105386579,8901624,967727612,10000000000,34392857146368,(1/1000),⟨0,0,0,0,0,248015873,0,31001984⟩⟩
-private theorem uBGX : Valid uAIE /\ Priced uAIE :=
-  ub9 uAIE (by decide +kernel) (ub8 uAIE ⟨0,0,248015872,0,0⟩ ⟨0,0,248015872,0,0⟩ (by decide +kernel))
-theorem uDQS:Covers 6 6 7 8 0 (1077/128) (8693/1024):=
-  cover_leaf uAIE uBGX.1 uBGX.2
-def uAIF:Plan:=⟨(8693/1024),(4385/512),2,10,6,6,7,8,0,105228883,8980472,963895025,10000000000,34392857146368,(1/1000),⟨0,0,0,0,0,248015873,0,31001984⟩⟩
-private theorem uBGY : Valid uAIF /\ Priced uAIF :=
-  ub9 uAIF (by decide +kernel) (ub8 uAIF ⟨0,0,248015872,0,0⟩ ⟨0,0,248015872,0,0⟩ (by decide +kernel))
-theorem uDQT:Covers 6 6 7 8 0 (8693/1024) (4385/512):=
-  cover_leaf uAIF uBGY.1 uBGY.2
-theorem uDQR:Covers 6 6 7 8 0 (1077/128) (4385/512):= (join uDQS uDQT)
-def uAIG:Plan:=⟨(4385/512),(4427/512),2,10,6,6,7,8,0,105056851,9066488,963895025,10000000000,34392857146368,(1/1000),⟨0,0,0,0,0,248015873,0,31001984⟩⟩
-private theorem uBGZ : Valid uAIG /\ Priced uAIG :=
-  ub9 uAIG (by decide +kernel) (ub8 uAIG ⟨0,0,248015872,0,0⟩ ⟨0,0,248015872,0,0⟩ (by decide +kernel))
-theorem uDQV:Covers 6 6 7 8 0 (4385/512) (4427/512):=
-  cover_leaf uAIG uBGZ.1 uBGZ.2
-def uAIH:Plan:=⟨(4427/512),(4469/512),2,10,6,6,7,8,0,104884819,9152504,963895025,10000000000,34392857146368,(1/1000),⟨0,0,0,0,0,248015873,0,31001984⟩⟩
-private theorem uBGa : Valid uAIH /\ Priced uAIH :=
-  ub9 uAIH (by decide +kernel) (ub8 uAIH ⟨0,0,248015872,0,0⟩ ⟨0,0,248015872,0,0⟩ (by decide +kernel))
-theorem uDQW:Covers 6 6 7 8 0 (4427/512) (4469/512):=
-  cover_leaf uAIH uBGa.1 uBGa.2
-theorem uDQU:Covers 6 6 7 8 0 (4385/512) (4469/512):= (join uDQV uDQW)
-def uAII:Plan:=⟨(4469/512),(89/10),2,9,6,6,7,8,0,98618231,9332318,1003643305,10000000000,31144285722624,(1/10000),⟨0,0,0,0,0,198412698,0,24801587⟩⟩
-private theorem uBGb : Valid uAII /\ Priced uAII :=
-  ub9 uAII (by decide +kernel) (ub8 uAII ⟨0,0,198412696,0,0⟩ ⟨0,0,198412696,0,0⟩ (by decide +kernel))
-theorem uDQX:Covers 6 6 7 8 0 (4469/512) (89/10):=
-  cover_leaf uAII uBGb.1 uBGb.2
-theorem cover0:Covers 6 6 7 8 0 (8388598/1048575) (89/10):= (join (join uDQI (join uDQL uDQO)) (join uDQR (join uDQU uDQX)))
-def uAJN:Plan:=⟨(11534323/1048575),(5956954063/536870400),2,10,8,4,10,11,0,99920475,11634676,927175184,10000000000,35250333330624,(1/1000),⟨38194444,0,6365741,0,26304714,4619145821,0,578704⟩⟩
-private theorem uBHg : Valid uAJN /\ Priced uAJN :=
-  ub9 uAJN (by decide +kernel) (ub8 uAJN ⟨0,0,32670458,0,26304714⟩ ⟨6365741,0,26304717,0,26304714⟩ (by decide +kernel))
-theorem uDR5:Covers 8 4 10 11 0 (11534323/1048575) (5956954063/536870400):=
-  cover_leaf uAJN uBHg.1 uBHg.2
-def uAJO:Plan:=⟨(5956954063/536870400),(2865/256),2,10,8,4,10,11,0,99719769,11735029,927175184,10000000000,35250333330624,(1/1000),⟨38194444,0,6365741,0,26304714,32670455,0,578704⟩⟩
-private theorem uBHh : Valid uAJO /\ Priced uAJO :=
-  ub9 uAJO (by decide +kernel) (ub8 uAJO ⟨0,0,32670455,0,26304711⟩ ⟨6365741,0,26304717,0,26304714⟩ (by decide +kernel))
-theorem uDR6:Covers 8 4 10 11 0 (5956954063/536870400) (2865/256):=
-  cover_leaf uAJO uBHh.1 uBHh.2
-theorem uDR4:Covers 8 4 10 11 0 (11534323/1048575) (2865/256):= (join uDR5 uDR6)
-def uAJP:Plan:=⟨(2865/256),(2891/256),2,10,8,4,10,11,0,99506777,11841525,923656490,10000000000,35250333330624,(1/1000),⟨38194444,0,6365741,0,26304714,32670455,0,578704⟩⟩
-private theorem uBHi : Valid uAJP /\ Priced uAJP :=
-  ub9 uAJP (by decide +kernel) (ub8 uAJP ⟨0,0,32670455,0,26304711⟩ ⟨6365741,0,26304717,0,26304714⟩ (by decide +kernel))
-theorem uDR8:Covers 8 4 10 11 0 (2865/256) (2891/256):=
-  cover_leaf uAJP uBHi.1 uBHi.2
-def uAJQ:Plan:=⟨(2891/256),(2917/256),2,10,8,4,10,11,0,99293785,11948021,923656490,10000000000,35250333330624,(1/1000),⟨38194444,0,6365741,0,26304714,32670455,0,578704⟩⟩
-private theorem uBHj : Valid uAJQ /\ Priced uAJQ :=
-  ub9 uAJQ (by decide +kernel) (ub8 uAJQ ⟨0,0,32670455,0,26304711⟩ ⟨6365741,0,26304717,0,26304714⟩ (by decide +kernel))
-theorem uDR9:Covers 8 4 10 11 0 (2891/256) (2917/256):=
-  cover_leaf uAJQ uBHj.1 uBHj.2
-theorem uDR7:Covers 8 4 10 11 0 (2865/256) (2917/256):= (join uDR8 uDR9)
-def uAJR:Plan:=⟨(2917/256),(2877/250),2,10,8,4,10,11,0,99055823,12067002,923656490,10000000000,35250333330624,(1/1000),⟨38194444,0,6365741,0,26304714,32670455,0,578704⟩⟩
-private theorem uBHk : Valid uAJR /\ Priced uAJR :=
-  ub9 uAJR (by decide +kernel) (ub8 uAJR ⟨0,0,32670455,0,26304711⟩ ⟨6365741,0,26304717,0,26304714⟩ (by decide +kernel))
-theorem uDSA:Covers 8 4 10 11 0 (2917/256) (2877/250):=
-  cover_leaf uAJR uBHk.1 uBHk.2
-theorem cover1:Covers 8 4 10 11 0 (11534323/1048575) (2877/250):= (join uDR4 (join uDR7 uDSA))
-def uAJg:Plan:=⟨(10485748/1048575),(2723149019/268435200),1,10,8,8,9,10,1,86399372,10637301,1065135723,10000000000,25313333333056,(1/1000),⟨5358796296,570023148,1938657407,0,1102430556,1484166613,0,66550926⟩⟩
-private theorem uBHz : Valid uAJg /\ Priced uAJg :=
-  ub9 uAJg (by decide +kernel) (ub8 uAJg ⟨0,0,1484166613,0,818657353⟩ ⟨1938657407,0,399305557,0,1102430556⟩ (by decide +kernel))
-theorem uDSS:Covers 8 8 9 10 1 (10485748/1048575) (2723149019/268435200):=
-  cover_leaf uAJg uBHz.1 uBHz.2
-def uAJh:Plan:=⟨(2723149019/268435200),(1317/128),2,8,8,8,9,10,1,89798199,10788854,1029105735,10000000000,28570000000000,(1/1000),⟨2083333333,260416667,520833333,0,441984954,441984954,0,0⟩⟩
-private theorem uBH0 : Valid uAJh /\ Priced uAJh :=
-  ub9 uAJh (by decide +kernel) (ub8 uAJh ⟨0,0,441984954,0,441984954⟩ ⟨520833333,0,181568288,0,441984954⟩ (by decide +kernel))
-theorem uDST:Covers 8 8 9 10 1 (2723149019/268435200) (1317/128):=
-  cover_leaf uAJh uBH0.1 uBH0.2
-theorem uDSR:Covers 8 8 9 10 1 (10485748/1048575) (1317/128):= (join uDSS uDST)
-def uAJt:Plan:=⟨(1317/128),(10623/1024),2,8,8,8,9,10,1,89620023,10877942,1029105735,10000000000,28098571505664,(1/1000),⟨223214286,0,223214286,0,148809524,265273644,0,18601190⟩⟩
-private theorem uBIC : Valid uAJt /\ Priced uAJt :=
-  ub9 uAJt (by decide +kernel) (ub8 uAJt ⟨0,0,265273644,0,79261744⟩ ⟨223214286,0,111607138,0,148809524⟩ (by decide +kernel))
-theorem uDSl:Covers 8 8 9 10 1 (1317/128) (10623/1024):=
-  cover_leaf uAJt uBIC.1 uBIC.2
-def uAJu:Plan:=⟨(10623/1024),(5355/512),2,8,8,8,9,10,1,89441847,10967030,1024772655,10000000000,28098571505664,(1/1000),⟨223214286,0,223214286,0,148809524,265273644,0,18601190⟩⟩
-private theorem uBID : Valid uAJu /\ Priced uAJu :=
-  ub9 uAJu (by decide +kernel) (ub8 uAJu ⟨0,0,265273644,0,79261744⟩ ⟨223214286,0,111607138,0,148809524⟩ (by decide +kernel))
-theorem uDSm:Covers 8 8 9 10 1 (10623/1024) (5355/512):=
-  cover_leaf uAJu uBID.1 uBID.2
-theorem uDSk:Covers 8 8 9 10 1 (1317/128) (5355/512):= (join uDSl uDSm)
-def uAJv:Plan:=⟨(5355/512),(10791/1024),2,8,8,8,9,10,1,89275959,11049974,1024772655,10000000000,28098571574784,(1/1000),⟨0,0,0,0,79261739,265273644,0,18601190⟩⟩
-private theorem uBIE : Valid uAJv /\ Priced uAJv :=
-  ub9 uAJv (by decide +kernel) (ub8 uAJv ⟨0,0,265273639,0,79261739⟩ ⟨0,0,265273639,0,79261739⟩ (by decide +kernel))
-theorem uDSo:Covers 8 8 9 10 1 (5355/512) (10791/1024):=
-  cover_leaf uAJv uBIE.1 uBIE.2
-def uAJw:Plan:=⟨(10791/1024),(1359/128),2,8,8,8,9,10,1,89110071,11132918,1024772655,10000000000,28098571574784,(1/1000),⟨0,0,0,0,79261739,265273644,0,18601190⟩⟩
-private theorem uBIF : Valid uAJw /\ Priced uAJw :=
-  ub9 uAJw (by decide +kernel) (ub8 uAJw ⟨0,0,265273639,0,79261739⟩ ⟨0,0,265273639,0,79261739⟩ (by decide +kernel))
-theorem uDSp:Covers 8 8 9 10 1 (10791/1024) (1359/128):=
-  cover_leaf uAJw uBIF.1 uBIF.2
-theorem uDSn:Covers 8 8 9 10 1 (5355/512) (1359/128):= (join uDSo uDSp)
-def uAJx:Plan:=⟨(1359/128),(10955/1024),2,10,8,8,9,10,1,100754007,11217910,934293618,10000000000,35203827160320,(1/1000),⟨2859653635,408521948,408521948,0,0,18218450,0,1821845⟩⟩
-private theorem uBIG : Valid uAJx /\ Priced uAJx :=
-  ub9 uAJx (by decide +kernel) (ub8 uAJx ⟨0,0,18218450,0,0⟩ ⟨408521948,0,18218450,0,0⟩ (by decide +kernel))
-theorem uDSr:Covers 8 8 9 10 1 (1359/128) (10955/1024):=
-  cover_leaf uAJx uBIG.1 uBIG.2
-def uAJy:Plan:=⟨(10955/1024),(5519/512),2,10,8,8,9,10,1,100584023,11302902,930720790,10000000000,35203827160320,(1/1000),⟨2859653635,408521948,408521948,0,0,18218450,0,1821845⟩⟩
-private theorem uBIH : Valid uAJy /\ Priced uAJy :=
-  ub9 uAJy (by decide +kernel) (ub8 uAJy ⟨0,0,18218450,0,0⟩ ⟨408521948,0,18218450,0,0⟩ (by decide +kernel))
-theorem uDSs:Covers 8 8 9 10 1 (10955/1024) (5519/512):=
-  cover_leaf uAJy uBIH.1 uBIH.2
-theorem uDSq:Covers 8 8 9 10 1 (1359/128) (5519/512):= (join uDSr uDSs)
-def uAJz:Plan:=⟨(5519/512),(1391/128),2,10,8,8,9,10,1,100399703,11395062,930720790,10000000000,35203827160320,(1/1000),⟨2859653635,408521948,408521948,0,0,18218450,0,1821845⟩⟩
-private theorem uBII : Valid uAJz /\ Priced uAJz :=
-  ub9 uAJz (by decide +kernel) (ub8 uAJz ⟨0,0,18218450,0,0⟩ ⟨408521948,0,18218450,0,0⟩ (by decide +kernel))
-theorem uDSu:Covers 8 8 9 10 1 (5519/512) (1391/128):=
-  cover_leaf uAJz uBII.1 uBII.2
-def uAJ0:Plan:=⟨(1391/128),(5609/512),2,10,8,8,9,10,1,100215383,11487222,930720790,10000000000,35203827160320,(1/1000),⟨0,0,0,0,0,18218450,0,1821845⟩⟩
-private theorem uBIJ : Valid uAJ0 /\ Priced uAJ0 :=
-  ub9 uAJ0 (by decide +kernel) (ub8 uAJ0 ⟨0,0,18218450,0,0⟩ ⟨0,0,18218450,0,0⟩ (by decide +kernel))
-theorem uDSv:Covers 8 8 9 10 1 (1391/128) (5609/512):=
-  cover_leaf uAJ0 uBIJ.1 uBIJ.2
-theorem uDSt:Covers 8 8 9 10 1 (5519/512) (5609/512):= (join uDSu uDSv)
-def uAJ1:Plan:=⟨(5609/512),(5657/512),2,10,8,8,9,10,1,100018777,11585525,927175184,10000000000,35203827160320,(1/1000),⟨0,0,0,0,0,18218450,0,1821845⟩⟩
-private theorem uBIK : Valid uAJ1 /\ Priced uAJ1 :=
-  ub9 uAJ1 (by decide +kernel) (ub8 uAJ1 ⟨0,0,18218450,0,0⟩ ⟨0,0,18218450,0,0⟩ (by decide +kernel))
-theorem uDSx:Covers 8 8 9 10 1 (5609/512) (5657/512):=
-  cover_leaf uAJ1 uBIK.1 uBIK.2
-def uAJ2:Plan:=⟨(5657/512),(5705/512),2,10,8,8,9,10,1,99822169,11683829,927175184,10000000000,35203827160320,(1/1000),⟨0,0,0,0,0,18218450,0,1821845⟩⟩
-private theorem uBIL : Valid uAJ2 /\ Priced uAJ2 :=
-  ub9 uAJ2 (by decide +kernel) (ub8 uAJ2 ⟨0,0,18218450,0,0⟩ ⟨0,0,18218450,0,0⟩ (by decide +kernel))
-theorem uDSy:Covers 8 8 9 10 1 (5657/512) (5705/512):=
-  cover_leaf uAJ2 uBIL.1 uBIL.2
-theorem uDSw:Covers 8 8 9 10 1 (5609/512) (5705/512):= (join uDSx uDSy)
-def uAJ3:Plan:=⟨(5705/512),(11525/1024),1,8,8,8,9,10,1,79328124,11801589,1084113656,10000000000,22513333350400,(1/1000),⟨0,0,0,0,0,578703704,0,57870370⟩⟩
-private theorem uBIM : Valid uAJ3 /\ Priced uAJ3 :=
-  ub9 uAJ3 (by decide +kernel) (ub8 uAJ3 ⟨0,0,578703700,0,0⟩ ⟨0,0,578703700,0,0⟩ (by decide +kernel))
-theorem uDS0:Covers 8 8 9 10 1 (5705/512) (11525/1024):=
-  cover_leaf uAJ3 uBIM.1 uBIM.2
-def uAJ4:Plan:=⟨(11525/1024),(1455/128),1,8,8,8,9,10,1,79210364,11919349,1079306053,10000000000,22513333350400,(1/1000),⟨0,0,0,0,0,578703704,0,57870370⟩⟩
-private theorem uBIN : Valid uAJ4 /\ Priced uAJ4 :=
-  ub9 uAJ4 (by decide +kernel) (ub8 uAJ4 ⟨0,0,578703700,0,0⟩ ⟨0,0,578703700,0,0⟩ (by decide +kernel))
-theorem uDS1:Covers 8 8 9 10 1 (11525/1024) (1455/128):=
-  cover_leaf uAJ4 uBIN.1 uBIN.2
-theorem uDSz:Covers 8 8 9 10 1 (5705/512) (1455/128):= (join uDS0 uDS1)
-def uAJ5:Plan:=⟨(1455/128),(11793/1024),1,8,8,8,9,10,1,79053692,12076021,1079306053,10000000000,22513333350400,(1/1000),⟨0,0,0,0,0,578703704,0,57870370⟩⟩
-private theorem uBIO : Valid uAJ5 /\ Priced uAJ5 :=
-  ub9 uAJ5 (by decide +kernel) (ub8 uAJ5 ⟨0,0,578703700,0,0⟩ ⟨0,0,578703700,0,0⟩ (by decide +kernel))
-theorem uDS3:Covers 8 8 9 10 1 (1455/128) (11793/1024):=
-  cover_leaf uAJ5 uBIO.1 uBIO.2
-def uAJ6:Plan:=⟨(11793/1024),(5973/512),1,8,8,8,9,10,1,78897020,12232693,1074540901,10000000000,22513333350400,(1/1000),⟨0,0,0,0,0,578703704,0,57870370⟩⟩
-private theorem uBIP : Valid uAJ6 /\ Priced uAJ6 :=
-  ub9 uAJ6 (by decide +kernel) (ub8 uAJ6 ⟨0,0,578703700,0,0⟩ ⟨0,0,578703700,0,0⟩ (by decide +kernel))
-theorem uDS4:Covers 8 8 9 10 1 (11793/1024) (5973/512):=
-  cover_leaf uAJ6 uBIP.1 uBIP.2
-theorem uDS2:Covers 8 8 9 10 1 (1455/128) (5973/512):= (join uDS3 uDS4)
-def uAJ7:Plan:=⟨(5973/512),(12147/1024),1,8,8,8,9,10,1,78691196,12438517,1069817641,10000000000,22513333350400,(1/1000),⟨0,0,0,0,0,578703704,0,57870370⟩⟩
-private theorem uBIQ : Valid uAJ7 /\ Priced uAJ7 :=
-  ub9 uAJ7 (by decide +kernel) (ub8 uAJ7 ⟨0,0,578703700,0,0⟩ ⟨0,0,578703700,0,0⟩ (by decide +kernel))
-theorem uDS6:Covers 8 8 9 10 1 (5973/512) (12147/1024):=
-  cover_leaf uAJ7 uBIQ.1 uBIQ.2
-def uAJ8:Plan:=⟨(12147/1024),(3087/256),1,8,8,8,9,10,1,78485373,12644340,1060494605,10000000000,22513333350400,(1/1000),⟨0,0,0,0,0,578703704,0,57870370⟩⟩
-private theorem uBIR : Valid uAJ8 /\ Priced uAJ8 :=
-  ub9 uAJ8 (by decide +kernel) (ub8 uAJ8 ⟨0,0,578703700,0,0⟩ ⟨0,0,578703700,0,0⟩ (by decide +kernel))
-theorem uDS7:Covers 8 8 9 10 1 (12147/1024) (3087/256):=
-  cover_leaf uAJ8 uBIR.1 uBIR.2
-theorem uDS5:Covers 8 8 9 10 1 (5973/512) (3087/256):= (join uDS6 uDS7)
-def uAJ9:Plan:=⟨(3087/256),(12609/1024),1,14,8,8,9,10,1,95938989,12911604,920164402,10000000000,31393333335040,(1/1000),⟨0,0,0,0,0,839120370,0,83912037⟩⟩
-private theorem uBIS : Valid uAJ9 /\ Priced uAJ9 :=
-  ub9 uAJ9 (by decide +kernel) (ub8 uAJ9 ⟨0,0,839120370,0,0⟩ ⟨0,0,839120370,0,0⟩ (by decide +kernel))
-theorem uDS9:Covers 8 8 9 10 1 (3087/256) (12609/1024):=
-  cover_leaf uAJ9 uBIS.1 uBIS.2
-def uAKA:Plan:=⟨(12609/1024),(6435/512),1,14,8,8,9,10,1,95671725,13178868,913258847,10000000000,31393333335040,(1/1000),⟨0,0,0,0,0,839120370,0,83912037⟩⟩
-private theorem uBIT : Valid uAKA /\ Priced uAKA :=
-  ub9 uAKA (by decide +kernel) (ub8 uAKA ⟨0,0,839120370,0,0⟩ ⟨0,0,839120370,0,0⟩ (by decide +kernel))
-theorem uDTA:Covers 8 8 9 10 1 (12609/1024) (6435/512):=
-  cover_leaf uAKA uBIT.1 uBIT.2
-theorem uDS8:Covers 8 8 9 10 1 (3087/256) (6435/512):= (join uDS9 uDTA)
-def uAJi:Plan:=⟨(6435/512),(13209/1024),1,14,8,8,9,10,1,95324589,13526004,906456168,10000000000,31393333335040,(1/1000),⟨0,0,0,0,0,839120370,0,83912037⟩⟩
-private theorem uBH1 : Valid uAJi /\ Priced uAJi :=
-  ub9 uAJi (by decide +kernel) (ub8 uAJi ⟨0,0,839120370,0,0⟩ ⟨0,0,839120370,0,0⟩ (by decide +kernel))
-theorem uDSV:Covers 8 8 9 10 1 (6435/512) (13209/1024):=
-  cover_leaf uAJi uBH1.1 uBH1.2
-def uAJj:Plan:=⟨(13209/1024),(3387/256),1,14,8,8,9,10,1,94977454,13873139,903092691,10000000000,31393333335040,(1/1000),⟨0,0,0,0,0,839120370,0,83912037⟩⟩
-private theorem uBH2 : Valid uAJj /\ Priced uAJj :=
-  ub9 uAJj (by decide +kernel) (ub8 uAJj ⟨0,0,839120370,0,0⟩ ⟨0,0,839120370,0,0⟩ (by decide +kernel))
-theorem uDSW:Covers 8 8 9 10 1 (13209/1024) (3387/256):=
-  cover_leaf uAJj uBH2.1 uBH2.2
-theorem uDSU:Covers 8 8 9 10 1 (6435/512) (3387/256):= (join uDSV uDSW)
-def uAJk:Plan:=⟨(3387/256),(13971/1024),1,14,8,8,9,10,1,94544302,14306291,893150378,10000000000,31393333335040,(1/1000),⟨0,0,0,0,0,839120370,0,83912037⟩⟩
-private theorem uBH3 : Valid uAJk /\ Priced uAJk :=
-  ub9 uAJk (by decide +kernel) (ub8 uAJk ⟨0,0,839120370,0,0⟩ ⟨0,0,839120370,0,0⟩ (by decide +kernel))
-theorem uDSY:Covers 8 8 9 10 1 (3387/256) (13971/1024):=
-  cover_leaf uAJk uBH3.1 uBH3.2
-def uAJl:Plan:=⟨(13971/1024),(7197/512),1,14,8,8,9,10,1,94111151,14739442,886642901,10000000000,31393333335040,(1/1000),⟨0,0,0,0,0,839120370,0,83912037⟩⟩
-private theorem uBH4 : Valid uAJl /\ Priced uAJl :=
-  ub9 uAJl (by decide +kernel) (ub8 uAJl ⟨0,0,839120370,0,0⟩ ⟨0,0,839120370,0,0⟩ (by decide +kernel))
-theorem uDSZ:Covers 8 8 9 10 1 (13971/1024) (7197/512):=
-  cover_leaf uAJl uBH4.1 uBH4.2
-theorem uDSX:Covers 8 8 9 10 1 (3387/256) (7197/512):= (join uDSY uDSZ)
-def uAJm:Plan:=⟨(7197/512),(7449/512),1,14,8,8,9,10,1,93595055,15255538,877057564,10000000000,31393333335040,(1/1000),⟨0,0,0,0,0,839120370,0,83912037⟩⟩
-private theorem uBH5 : Valid uAJm /\ Priced uAJm :=
-  ub9 uAJm (by decide +kernel) (ub8 uAJm ⟨0,0,839120370,0,0⟩ ⟨0,0,839120370,0,0⟩ (by decide +kernel))
-theorem uDSb:Covers 8 8 9 10 1 (7197/512) (7449/512):=
-  cover_leaf uAJm uBH5.1 uBH5.2
-def uAJn:Plan:=⟨(7449/512),(7701/512),1,14,8,8,9,10,1,93078960,15771633,867677261,10000000000,32171111111936,(1/1000),⟨0,0,0,0,0,670331790,0,67033179⟩⟩
-private theorem uBH6 : Valid uAJn /\ Priced uAJn :=
-  ub9 uAJn (by decide +kernel) (ub8 uAJn ⟨0,0,670331790,0,0⟩ ⟨0,0,670331790,0,0⟩ (by decide +kernel))
-theorem uDSc:Covers 8 8 9 10 1 (7449/512) (7701/512):=
-  cover_leaf uAJn uBH6.1 uBH6.2
-theorem uDSa:Covers 8 8 9 10 1 (7197/512) (7701/512):= (join uDSb uDSc)
-def uAJo:Plan:=⟨(7701/512),(7985/512),1,14,8,8,9,10,1,92497328,16353265,855477921,10000000000,32171111111936,(1/1000),⟨0,0,0,0,0,670331790,0,67033179⟩⟩
-private theorem uBH7 : Valid uAJo /\ Priced uAJo :=
-  ub9 uAJo (by decide +kernel) (ub8 uAJo ⟨0,0,670331790,0,0⟩ ⟨0,0,670331790,0,0⟩ (by decide +kernel))
-theorem uDSe:Covers 8 8 9 10 1 (7701/512) (7985/512):=
-  cover_leaf uAJo uBH7.1 uBH7.2
-def uAJp:Plan:=⟨(7985/512),(8269/512),1,14,8,8,9,10,1,91915697,16934896,846551187,10000000000,32171111111936,(1/1000),⟨0,0,0,0,0,670331790,0,67033179⟩⟩
-private theorem uBH8 : Valid uAJp /\ Priced uAJp :=
-  ub9 uAJp (by decide +kernel) (ub8 uAJp ⟨0,0,670331790,0,0⟩ ⟨0,0,670331790,0,0⟩ (by decide +kernel))
-theorem uDSf:Covers 8 8 9 10 1 (7985/512) (8269/512):=
-  cover_leaf uAJp uBH8.1 uBH8.2
-theorem uDSd:Covers 8 8 9 10 1 (7701/512) (8269/512):= (join uDSe uDSf)
-def uAJq:Plan:=⟨(8269/512),(4291/256),1,10,8,8,9,10,1,79460753,17575920,906456168,10000000000,26091111111168,(1/1000),⟨0,0,0,0,0,496720679,0,49672068⟩⟩
-private theorem uBH9 : Valid uAJq /\ Priced uAJq :=
-  ub9 uAJq (by decide +kernel) (ub8 uAJq ⟨0,0,496720679,0,0⟩ ⟨0,0,496720679,0,0⟩ (by decide +kernel))
-theorem uDSh:Covers 8 8 9 10 1 (8269/512) (4291/256):=
-  cover_leaf uAJq uBH9.1 uBH9.2
-def uAJr:Plan:=⟨(4291/256),(8895/512),1,10,8,8,9,10,1,78819730,18216943,893150378,10000000000,26091111111168,(1/1000),⟨0,0,0,0,0,496720679,0,49672068⟩⟩
-private theorem uBIA : Valid uAJr /\ Priced uAJr :=
-  ub9 uAJr (by decide +kernel) (ub8 uAJr ⟨0,0,496720679,0,0⟩ ⟨0,0,496720679,0,0⟩ (by decide +kernel))
-theorem uDSi:Covers 8 8 9 10 1 (4291/256) (8895/512):=
-  cover_leaf uAJr uBIA.1 uBIA.2
-theorem uDSg:Covers 8 8 9 10 1 (8269/512) (8895/512):= (join uDSh uDSi)
-def uAJs:Plan:=⟨(8895/512),(74448821/4194300),1,8,8,8,9,10,1,72517507,18612206,923656490,10000000000,22707777776128,(1/1000),⟨0,0,0,0,0,536506559,0,53650656⟩⟩
-private theorem uBIB : Valid uAJs /\ Priced uAJs :=
-  ub9 uAJs (by decide +kernel) (ub8 uAJs ⟨0,0,536506559,0,0⟩ ⟨0,0,536506559,0,0⟩ (by decide +kernel))
-theorem uDSj:Covers 8 8 9 10 1 (8895/512) (74448821/4194300):=
-  cover_leaf uAJs uBIB.1 uBIB.2
-theorem cover2:Covers 8 8 9 10 1 (10485748/1048575) (74448821/4194300):= (join (join (join (join uDSR uDSk) (join uDSn uDSq)) (join (join uDSt uDSw) (join uDSz uDS2))) (join (join (join uDS5 uDS8) (join uDSU uDSX)) (join (join uDSa uDSd) (join uDSg uDSj))))
-def uALv:Plan:=⟨(9437173/1048575),(4879018963/536870400),2,10,6,6,8,9,0,104131159,9529334,956320205,10000000000,34450000005120,(1/1000),⟨0,0,0,0,0,4533442290,260416667,28935185⟩⟩
-private theorem uBKE : Valid uALv /\ Priced uALv :=
-  ub9 uALv (by decide +kernel) (ub8 uALv ⟨0,0,0,260416665,0⟩ ⟨0,0,0,260416665,0⟩ (by decide +kernel))
-theorem uDVj:Covers 6 6 8 9 0 (9437173/1048575) (4879018963/536870400):=
-  cover_leaf uALv uBKE.1 uBKE.2
-def uALw:Plan:=⟨(4879018963/536870400),(2349/256),2,10,6,6,8,9,0,103946837,9621495,956320205,10000000000,34450000005120,(1/1000),⟨0,0,0,0,0,0,260416667,28935185⟩⟩
-private theorem uBKF : Valid uALw /\ Priced uALw :=
-  ub9 uALw (by decide +kernel) (ub8 uALw ⟨0,0,0,260416665,0⟩ ⟨0,0,0,260416665,0⟩ (by decide +kernel))
-theorem uDVk:Covers 6 6 8 9 0 (4879018963/536870400) (2349/256):=
-  cover_leaf uALw uBKF.1 uBKF.2
-theorem uDVi:Covers 6 6 8 9 0 (9437173/1048575) (2349/256):= (join uDVj uDVk)
-def uALx:Plan:=⟨(2349/256),(2373/256),2,10,6,6,8,9,0,103750229,9719799,952577265,10000000000,34450000005120,(1/1000),⟨0,0,0,0,0,0,260416667,28935185⟩⟩
-private theorem uBKG : Valid uALx /\ Priced uALx :=
-  ub9 uALx (by decide +kernel) (ub8 uALx ⟨0,0,0,260416665,0⟩ ⟨0,0,0,260416665,0⟩ (by decide +kernel))
-theorem uDVm:Covers 6 6 8 9 0 (2349/256) (2373/256):=
-  cover_leaf uALx uBKG.1 uBKG.2
-def uALy:Plan:=⟨(2373/256),(2397/256),2,10,6,6,8,9,0,103553621,9818103,952577265,10000000000,34450000005120,(1/1000),⟨0,0,0,0,0,0,260416667,28935185⟩⟩
-private theorem uBKH : Valid uALy /\ Priced uALy :=
-  ub9 uALy (by decide +kernel) (ub8 uALy ⟨0,0,0,260416665,0⟩ ⟨0,0,0,260416665,0⟩ (by decide +kernel))
-theorem uDVn:Covers 6 6 8 9 0 (2373/256) (2397/256):=
-  cover_leaf uALy uBKH.1 uBKH.2
-theorem uDVl:Covers 6 6 8 9 0 (2349/256) (2397/256):= (join uDVm uDVn)
-def uALz:Plan:=⟨(2397/256),(19/2),2,10,6,6,8,9,0,103266901,9961463,952577265,10000000000,34450000005120,(1/1000),⟨0,0,0,0,0,0,260416667,28935185⟩⟩
-private theorem uBKI : Valid uALz /\ Priced uALz :=
-  ub9 uALz (by decide +kernel) (ub8 uALz ⟨0,0,0,260416665,0⟩ ⟨0,0,0,260416665,0⟩ (by decide +kernel))
-theorem uDVo:Covers 6 6 8 9 0 (2397/256) (19/2):=
-  cover_leaf uALz uBKI.1 uBKI.2
-theorem cover3:Covers 6 6 8 9 0 (9437173/1048575) (19/2):= (join uDVi (join uDVl uDVo))
-def uAOk:Plan:=⟨(10485748/1048575),(10837021601/1073740800),2,10,8,4,8,10,0,102023769,10583029,941522201,10000000000,35245714285504,(1/1000),⟨3008432540,425347222,431547619,0,25531046,0,31731443,620040⟩⟩
-private theorem uBM3 : Valid uAOk /\ Priced uAOk :=
-  ub9 uAOk (by decide +kernel) (ub8 uAOk ⟨0,0,0,31731443,25531043⟩ ⟨431547619,0,0,25531049,25531046⟩ (by decide +kernel))
-theorem uDZl:Covers 8 4 8 10 0 (10485748/1048575) (10837021601/1073740800):=
-  cover_leaf uAOk uBM3.1 uBM3.2
-def uAOl:Plan:=⟨(10837021601/1073740800),(5215/512),2,10,8,4,8,10,0,101829207,10680310,941522201,10000000000,35245714285504,(1/1000),⟨3008432540,425347222,431547619,0,25531046,0,31731443,620040⟩⟩
-private theorem uBM4 : Valid uAOl /\ Priced uAOl :=
-  ub9 uAOl (by decide +kernel) (ub8 uAOl ⟨0,0,0,31731443,25531043⟩ ⟨431547619,0,0,25531049,25531046⟩ (by decide +kernel))
-theorem uDZm:Covers 8 4 8 10 0 (10837021601/1073740800) (5215/512):=
-  cover_leaf uAOl uBM4.1 uBM4.2
-theorem uDZk:Covers 8 4 8 10 0 (10485748/1048575) (5215/512):= (join uDZl uDZm)
-def uAOm:Plan:=⟨(5215/512),(5263/512),2,10,8,4,8,10,0,101632599,10778614,937893981,10000000000,35245714285504,(1/1000),⟨3008432540,425347222,431547619,0,25531046,0,31731443,620040⟩⟩
-private theorem uBM5 : Valid uAOm /\ Priced uAOm :=
-  ub9 uAOm (by decide +kernel) (ub8 uAOm ⟨0,0,0,31731443,25531043⟩ ⟨431547619,0,0,25531049,25531046⟩ (by decide +kernel))
-theorem uDZo:Covers 8 4 8 10 0 (5215/512) (5263/512):=
-  cover_leaf uAOm uBM5.1 uBM5.2
-def uAOn:Plan:=⟨(5263/512),(5311/512),2,10,8,4,8,10,0,101435991,10876918,937893981,10000000000,35245714285504,(1/1000),⟨3008432540,425347222,431547619,0,25531046,0,31731443,620040⟩⟩
-private theorem uBM6 : Valid uAOn /\ Priced uAOn :=
-  ub9 uAOn (by decide +kernel) (ub8 uAOn ⟨0,0,0,31731443,25531043⟩ ⟨431547619,0,0,25531049,25531046⟩ (by decide +kernel))
-theorem uDZp:Covers 8 4 8 10 0 (5263/512) (5311/512):=
-  cover_leaf uAOn uBM6.1 uBM6.2
-theorem uDZn:Covers 8 4 8 10 0 (5215/512) (5311/512):= (join uDZo uDZp)
-def uAOo:Plan:=⟨(5311/512),(21/2),2,10,8,4,8,10,0,101169751,11010038,937893981,10000000000,35245714285504,(1/1000),⟨3008432540,425347222,431547619,0,25531046,0,31731443,620040⟩⟩
-private theorem uBM7 : Valid uAOo /\ Priced uAOo :=
-  ub9 uAOo (by decide +kernel) (ub8 uAOo ⟨0,0,0,31731443,25531043⟩ ⟨431547619,0,0,25531049,25531046⟩ (by decide +kernel))
-theorem uDZq:Covers 8 4 8 10 0 (5311/512) (21/2):=
-  cover_leaf uAOo uBM7.1 uBM7.2
-theorem cover4:Covers 8 4 8 10 0 (10485748/1048575) (21/2):= (join uDZk (join uDZn uDZq))
+def G3c:Yf:=⟨(8388598/1048575),(2165307119/268435200),2,10,6,6,7,8,0,106266805,8458231,971409264,10000000000,34392857146368,(313174193191/41907967833931776),⟨2374751984,425347222,673363095,0,0,4280396469,0,31001984⟩⟩
+private theorem LC:Valid G3c/\ jE G3c:=
+  jV G3c (by decide+kernel) (jT G3c ⟨0,0,248015872,0,0⟩ ⟨673363094,0,0,0,0⟩ (by decide+kernel))
+theorem Smv:UO 6 6 7 8 0 (8388598/1048575) (2165307119/268435200):=
+  jR G3c LC.1 LC.2
+def G3d:Yf:=⟨(2165307119/268435200),(1041/128),2,10,6,6,7,8,0,106127539,8527864,971409264,10000000000,34392857146944,(8763004910293/1173423099350089728),⟨248015873,0,248015873,0,0,248015873,0,31001984⟩⟩
+private theorem LI:Valid G3d/\ jE G3d:=
+  jV G3d (by decide+kernel) (jT G3d ⟨0,0,248015872,0,0⟩ ⟨248015872,0,0,0,0⟩ (by decide+kernel))
+theorem Smw:UO 6 6 7 8 0 (2165307119/268435200) (1041/128):=
+  jR G3d LI.1 LI.2
+theorem Smu:UO 6 6 7 8 0 (8388598/1048575) (1041/128):=(join Smv Smw)
+def G4Y:Yf:=⟨(1041/128),(4199/512),2,10,6,6,7,8,0,105984179,8599544,971409264,10000000000,34392857146944,(8756959777493/1173423099350089728),⟨248015873,0,248015873,0,0,248015873,0,31001984⟩⟩
+private theorem LL:Valid G4Y/\ jE G4Y:=
+  jV G4Y (by decide+kernel) (jT G4Y ⟨0,0,248015872,0,0⟩ ⟨248015872,0,0,0,0⟩ (by decide+kernel))
+theorem Smy:UO 6 6 7 8 0 (1041/128) (4199/512):=
+  jR G4Y LL.1 LL.2
+def G4Z:Yf:=⟨(4199/512),(2117/256),2,10,6,6,7,8,0,105840819,8671224,967546798,10000000000,34392857146944,(242490508941/32465483240308736),⟨248015873,0,248015873,0,0,248015873,0,31001984⟩⟩
+private theorem LP:Valid G4Z/\ jE G4Z:=
+  jV G4Z (by decide+kernel) (jT G4Z ⟨0,0,248015872,0,0⟩ ⟨248015872,0,0,0,0⟩ (by decide+kernel))
+theorem Smz:UO 6 6 7 8 0 (4199/512) (2117/256):=
+  jR G4Z LP.1 LP.2
+theorem Smx:UO 6 6 7 8 0 (1041/128) (2117/256):=(join Smy Smz)
+def G4a:Yf:=⟨(2117/256),(4271/512),2,10,6,6,7,8,0,105689267,8747000,967546798,10000000000,34392857146944,(2180847911669/292189349162778624),⟨248015873,0,248015873,0,0,248015873,0,31001984⟩⟩
+private theorem LR:Valid G4a/\ jE G4a:=
+  jV G4a (by decide+kernel) (jT G4a ⟨0,0,248015872,0,0⟩ ⟨248015872,0,0,0,0⟩ (by decide+kernel))
+theorem Sm1:UO 6 6 7 8 0 (2117/256) (4271/512):=
+  jR G4a LR.1 LR.2
+def G4b:Yf:=⟨(4271/512),(1077/128),2,10,6,6,7,8,0,105537715,8822776,967546798,10000000000,34392857146944,(2179281242869/292189349162778624),⟨248015873,0,248015873,0,0,248015873,0,31001984⟩⟩
+private theorem Lg:Valid G4b/\ jE G4b:=
+  jV G4b (by decide+kernel) (jT G4b ⟨0,0,248015872,0,0⟩ ⟨248015872,0,0,0,0⟩ (by decide+kernel))
+theorem Sm2:UO 6 6 7 8 0 (4271/512) (1077/128):=
+  jR G4b Lg.1 Lg.2
+theorem Sm0:UO 6 6 7 8 0 (2117/256) (1077/128):=(join Sm1 Sm2)
+def G4c:Yf:=⟨(1077/128),(8693/1024),2,10,6,6,7,8,0,105380019,8901624,967546798,10000000000,34392857146368,(241961228941/32465483240308736),⟨0,0,0,0,0,248015873,0,31001984⟩⟩
+private theorem Ln:Valid G4c/\ jE G4c:=
+  jV G4c (by decide+kernel) (jT G4c ⟨0,0,248015872,0,0⟩ ⟨0,0,248015872,0,0⟩ (by decide+kernel))
+theorem Sm4:UO 6 6 7 8 0 (1077/128) (8693/1024):=
+  jR G4c Ln.1 Ln.2
+def G4d:Yf:=⟨(8693/1024),(4385/512),2,10,6,6,7,8,0,105222323,8980472,963714927,10000000000,34392857146368,(2176020878069/291032162868658176),⟨0,0,0,0,0,248015873,0,31001984⟩⟩
+private theorem Lo:Valid G4d/\ jE G4d:=
+  jV G4d (by decide+kernel) (jT G4d ⟨0,0,248015872,0,0⟩ ⟨0,0,248015872,0,0⟩ (by decide+kernel))
+theorem Sm5:UO 6 6 7 8 0 (8693/1024) (4385/512):=
+  jR G4d Lo.1 Lo.2
+theorem Sm3:UO 6 6 7 8 0 (1077/128) (4385/512):=(join Sm4 Sm5)
+def G4e:Yf:=⟨(4385/512),(4427/512),2,10,6,6,7,8,0,105050291,9066488,963714927,10000000000,34392857146368,(2174242497269/291032162868658176),⟨0,0,0,0,0,248015873,0,31001984⟩⟩
+private theorem Lq:Valid G4e/\ jE G4e:=
+  jV G4e (by decide+kernel) (jT G4e ⟨0,0,248015872,0,0⟩ ⟨0,0,248015872,0,0⟩ (by decide+kernel))
+theorem Sm7:UO 6 6 7 8 0 (4385/512) (4427/512):=
+  jR G4e Lq.1 Lq.2
+def G4f:Yf:=⟨(4427/512),(4469/512),2,10,6,6,7,8,0,104878259,9152504,963714927,10000000000,34392857146368,(2172464116469/291032162868658176),⟨0,0,0,0,0,248015873,0,31001984⟩⟩
+private theorem Ls:Valid G4f/\ jE G4f:=
+  jV G4f (by decide+kernel) (jT G4f ⟨0,0,248015872,0,0⟩ ⟨0,0,248015872,0,0⟩ (by decide+kernel))
+theorem Sm8:UO 6 6 7 8 0 (4427/512) (4469/512):=
+  jR G4f Ls.1 Ls.2
+theorem Sm6:UO 6 6 7 8 0 (4385/512) (4469/512):=(join Sm7 Sm8)
+def Gem:Yf:=⟨(4469/512),(45129/5120),2,9,6,6,7,8,0,98791805,9242411,1007610880,10000000000,31144285722624,(953141547803/152144148399390720),⟨0,0,0,0,0,198412698,0,24801587⟩⟩
+private theorem L8:Valid Gem∧jE Gem:=
+  jV Gem (by decide+kernel) (jT Gem ⟨0,0,198412696,0,0⟩ ⟨0,0,198412696,0,0⟩ (by decide+kernel))
+theorem O5A:UO 6 6 7 8 0 (4469/512) (45129/5120):=
+  jR Gem L8.1 L8.2
+def Gep:Yf:=⟨(45129/5120),(89/10),2,9,6,6,7,8,0,98611991,9332318,1003455781,10000000000,31144285722624,(952321775777/151516749458571264),⟨0,0,0,0,0,198412698,0,24801587⟩⟩
+private theorem L9:Valid Gep∧jE Gep:=
+  jV Gep (by decide+kernel) (jT Gep ⟨0,0,198412696,0,0⟩ ⟨0,0,198412696,0,0⟩ (by decide+kernel))
+theorem O5B:UO 6 6 7 8 0 (45129/5120) (89/10):=
+  jR Gep L9.1 L9.2
+theorem Sm9:UO 6 6 7 8 0 (4469/512) (89/10):=join O5A O5B
+theorem Oyn:UO 6 6 7 8 0 (8388598/1048575) (89/10):=(join (join Smu (join Smx Sm0)) (join Sm3 (join Sm6 Sm9)))
+def G5u:Yf:=⟨(11534323/1048575),(5956954063/536870400),2,10,8,4,10,11,0,99913915,11634676,927001947,10000000000,35250333330624,(1049529390887/139972607075155968),⟨38194444,0,6365741,0,26304714,4619145821,0,578704⟩⟩
+private theorem Mc:Valid G5u/\ jE G5u:=
+  jV G5u (by decide+kernel) (jT G5u ⟨0,0,32670458,0,26304714⟩ ⟨6365741,0,26304717,0,26304714⟩ (by decide+kernel))
+theorem Snh:UO 8 4 10 11 0 (11534323/1048575) (5956954063/536870400):=
+  jR G5u Mc.1 Mc.2
+def G5v:Yf:=⟨(5956954063/536870400),(2865/256),2,10,8,4,10,11,0,99713209,11735029,927001947,10000000000,35250333330624,(1048595104457/139972607075155968),⟨38194444,0,6365741,0,26304714,32670455,0,578704⟩⟩
+private theorem Md:Valid G5v/\ jE G5v:=
+  jV G5v (by decide+kernel) (jT G5v ⟨0,0,32670455,0,26304711⟩ ⟨6365741,0,26304717,0,26304714⟩ (by decide+kernel))
+theorem Sni:UO 8 4 10 11 0 (5956954063/536870400) (2865/256):=
+  jR G5v Md.1 Md.2
+theorem Sng:UO 8 4 10 11 0 (11534323/1048575) (2865/256):=(join Snh Sni)
+def G5w:Yf:=⟨(2865/256),(2891/256),2,10,8,4,10,11,0,99500217,11841525,923483910,10000000000,35250333330624,(116140848487/15493489030594560),⟨38194444,0,6365741,0,26304714,32670455,0,578704⟩⟩
+private theorem Mo:Valid G5w/\ jE G5w:=
+  jV G5w (by decide+kernel) (jT G5w ⟨0,0,32670455,0,26304711⟩ ⟨6365741,0,26304717,0,26304714⟩ (by decide+kernel))
+theorem Snk:UO 8 4 10 11 0 (2865/256) (2891/256):=
+  jR G5w Mo.1 Mo.2
+def G5x:Yf:=⟨(2891/256),(2917/256),2,10,8,4,10,11,0,99287225,11948021,923483910,10000000000,35250333330624,(208859321171/27888280255070208),⟨38194444,0,6365741,0,26304714,32670455,0,578704⟩⟩
+private theorem Mp:Valid G5x/\ jE G5x:=
+  jV G5x (by decide+kernel) (jT G5x ⟨0,0,32670455,0,26304711⟩ ⟨6365741,0,26304717,0,26304714⟩ (by decide+kernel))
+theorem Snl:UO 8 4 10 11 0 (2891/256) (2917/256):=
+  jR G5x Mp.1 Mp.2
+theorem Snj:UO 8 4 10 11 0 (2865/256) (2917/256):=(join Snk Snl)
+def G5y:Yf:=⟨(2917/256),(2877/250),2,10,8,4,10,11,0,99049263,12067002,923483910,10000000000,35250333330624,(115912415233/15493489030594560),⟨38194444,0,6365741,0,26304714,32670455,0,578704⟩⟩
+private theorem Mr:Valid G5y/\ jE G5y:=
+  jV G5y (by decide+kernel) (jT G5y ⟨0,0,32670455,0,26304711⟩ ⟨6365741,0,26304717,0,26304714⟩ (by decide+kernel))
+theorem Son:UO 8 4 10 11 0 (2917/256) (2877/250):=
+  jR G5y Mr.1 Mr.2
+theorem Oyo:UO 8 4 10 11 0 (11534323/1048575) (2877/250):=(join Sng (join Snj Son))
+def G6N:Yf:=⟨(10485748/1048575),(2723149019/268435200),1,10,8,8,9,10,1,86394172,10637301,1064936708,10000000000,25313333333056,(2458381772219/643200234352017408),⟨5358796296,570023148,1938657407,0,1102430556,1484166613,0,66550926⟩⟩
+private theorem Mx:Valid G6N/\ jE G6N:=
+  jV G6N (by decide+kernel) (jT G6N ⟨0,0,1484166613,0,818657353⟩ ⟨1938657407,0,399305557,0,1102430556⟩ (by decide+kernel))
+theorem So5:UO 8 8 9 10 1 (10485748/1048575) (2723149019/268435200):=
+  jR G6N Mx.1 Mx.2
+def G6O:Yf:=⟨(2723149019/268435200),(1317/128),2,8,8,8,9,10,1,89792279,10788854,1028913453,10000000000,28570000000000,(6514075582255/1242885833732653056),⟨2083333333,260416667,520833333,0,441984954,441984954,0,0⟩⟩
+private theorem Lw:Valid G6O/\ jE G6O:=
+  jV G6O (by decide+kernel) (jT G6O ⟨0,0,441984954,0,441984954⟩ ⟨520833333,0,181568288,0,441984954⟩ (by decide+kernel))
+theorem So6:UO 8 8 9 10 1 (2723149019/268435200) (1317/128):=
+  jR G6O Lw.1 Lw.2
+theorem So4:UO 8 8 9 10 1 (10485748/1048575) (1317/128):=(join So5 So6)
+def G6a:Yf:=⟨(1317/128),(10623/1024),2,8,8,8,9,10,1,89614103,10877942,1028913453,10000000000,28098571505664,(6508782418735/1242885833732653056),⟨223214286,0,223214286,0,148809524,265273644,0,18601190⟩⟩
+private theorem N2:Valid G6a/\ jE G6a:=
+  jV G6a (by decide+kernel) (jT G6a ⟨0,0,265273644,0,79261744⟩ ⟨223214286,0,111607138,0,148809524⟩ (by decide+kernel))
+theorem SpO:UO 8 8 9 10 1 (1317/128) (10623/1024):=
+  jR G6a N2.1 N2.2
+def G6b:Yf:=⟨(10623/1024),(5355/512),2,8,8,8,9,10,1,89435927,10967030,1024581182,10000000000,28098571505664,(6503489255215/1237652625596350464),⟨223214286,0,223214286,0,148809524,265273644,0,18601190⟩⟩
+private theorem N4:Valid G6b/\ jE G6b:=
+  jV G6b (by decide+kernel) (jT G6b ⟨0,0,265273644,0,79261744⟩ ⟨223214286,0,111607138,0,148809524⟩ (by decide+kernel))
+theorem SpP:UO 8 8 9 10 1 (10623/1024) (5355/512):=
+  jR G6b N4.1 N4.2
+theorem SpN:UO 8 8 9 10 1 (1317/128) (5355/512):=(join SpO SpP)
+def G6c:Yf:=⟨(5355/512),(10791/1024),2,8,8,8,9,10,1,89270039,11049974,1024581182,10000000000,28098571574784,(6498561137455/1237652625596350464),⟨0,0,0,0,79261739,265273644,0,18601190⟩⟩
+private theorem N5:Valid G6c/\ jE G6c:=
+  jV G6c (by decide+kernel) (jT G6c ⟨0,0,265273639,0,79261739⟩ ⟨0,0,265273639,0,79261739⟩ (by decide+kernel))
+theorem SpR:UO 8 8 9 10 1 (5355/512) (10791/1024):=
+  jR G6c N5.1 N5.2
+def G6d:Yf:=⟨(10791/1024),(1359/128),2,8,8,8,9,10,1,89104151,11132918,1024581182,10000000000,28098571574784,(1619685200219/309413156399087616),⟨0,0,0,0,79261739,265273644,0,18601190⟩⟩
+private theorem N6:Valid G6d/\ jE G6d:=
+  jV G6d (by decide+kernel) (jT G6d ⟨0,0,265273639,0,79261739⟩ ⟨0,0,265273639,0,79261739⟩ (by decide+kernel))
+theorem SpS:UO 8 8 9 10 1 (10791/1024) (1359/128):=
+  jR G6d N6.1 N6.2
+theorem SpQ:UO 8 8 9 10 1 (5355/512) (1359/128):=(join SpR SpS)
+def G6e:Yf:=⟨(1359/128),(10955/1024),2,10,8,8,9,10,1,100747447,11217910,934119050,10000000000,35203827160320,(32994266047/4407726676377600),⟨2859653635,408521948,408521948,0,0,18218450,0,1821845⟩⟩
+private theorem N7:Valid G6e/\ jE G6e:=
+  jV G6e (by decide+kernel) (jT G6e ⟨0,0,18218450,0,0⟩ ⟨408521948,0,18218450,0,0⟩ (by decide+kernel))
+theorem SpU:UO 8 8 9 10 1 (1359/128) (10955/1024):=
+  jR G6e N7.1 N7.2
+def G6f:Yf:=⟨(10955/1024),(5519/512),2,10,8,8,9,10,1,100577463,11302902,930546890,10000000000,35203827160320,(350872735609/46835958514974720),⟨2859653635,408521948,408521948,0,0,18218450,0,1821845⟩⟩
+private theorem N8:Valid G6f/\ jE G6f:=
+  jV G6f (by decide+kernel) (jT G6f ⟨0,0,18218450,0,0⟩ ⟨408521948,0,18218450,0,0⟩ (by decide+kernel))
+theorem SpV:UO 8 8 9 10 1 (10955/1024) (5519/512):=
+  jR G6f N8.1 N8.2
+theorem SpT:UO 8 8 9 10 1 (1359/128) (5519/512):=(join SpU SpV)
+def G6g:Yf:=⟨(5519/512),(1391/128),2,10,8,8,9,10,1,100393143,11395062,930546890,10000000000,35203827160320,(350586732409/46835958514974720),⟨2859653635,408521948,408521948,0,0,18218450,0,1821845⟩⟩
+private theorem N9:Valid G6g/\ jE G6g:=
+  jV G6g (by decide+kernel) (jT G6g ⟨0,0,18218450,0,0⟩ ⟨408521948,0,18218450,0,0⟩ (by decide+kernel))
+theorem SpX:UO 8 8 9 10 1 (5519/512) (1391/128):=
+  jR G6g N9.1 N9.2
+def G5X:Yf:=⟨(1391/128),(5609/512),2,10,8,8,9,10,1,100208823,11487222,930546890,10000000000,35203827160320,(350300729209/46835958514974720),⟨0,0,0,0,0,18218450,0,1821845⟩⟩
+private theorem NL:Valid G5X/\ jE G5X:=
+  jV G5X (by decide+kernel) (jT G5X ⟨0,0,18218450,0,0⟩ ⟨0,0,18218450,0,0⟩ (by decide+kernel))
+theorem SpY:UO 8 8 9 10 1 (1391/128) (5609/512):=
+  jR G5X NL.1 NL.2
+theorem SpW:UO 8 8 9 10 1 (5519/512) (5609/512):=(join SpX SpY)
+def G5Y:Yf:=⟨(5609/512),(5657/512),2,10,8,8,9,10,1,100012217,11585525,927001947,10000000000,35203827160320,(1049986986697/139972607075155968),⟨0,0,0,0,0,18218450,0,1821845⟩⟩
+private theorem Nn:Valid G5Y/\ jE G5Y:=
+  jV G5Y (by decide+kernel) (jT G5Y ⟨0,0,18218450,0,0⟩ ⟨0,0,18218450,0,0⟩ (by decide+kernel))
+theorem Spa:UO 8 8 9 10 1 (5609/512) (5657/512):=
+  jR G5Y Nn.1 Nn.2
+def G5Z:Yf:=⟨(5657/512),(5705/512),2,10,8,8,9,10,1,99815609,11683829,927001947,10000000000,35203827160320,(1049071776457/139972607075155968),⟨0,0,0,0,0,18218450,0,1821845⟩⟩
+private theorem Nr:Valid G5Z/\ jE G5Z:=
+  jV G5Z (by decide+kernel) (jT G5Z ⟨0,0,18218450,0,0⟩ ⟨0,0,18218450,0,0⟩ (by decide+kernel))
+theorem Spb:UO 8 8 9 10 1 (5657/512) (5705/512):=
+  jR G5Z Nr.1 Nr.2
+theorem SpZ:UO 8 8 9 10 1 (5609/512) (5705/512):=(join Spa Spb)
+def G5a:Yf:=⟨(5705/512),(11525/1024),1,8,8,8,9,10,1,79323244,11801589,1083911096,10000000000,22513333350400,(1380947197121/436440253977329664),⟨0,0,0,0,0,578703704,0,57870370⟩⟩
+private theorem Nt:Valid G5a/\ jE G5a:=
+  jV G5a (by decide+kernel) (jT G5a ⟨0,0,578703700,0,0⟩ ⟨0,0,578703700,0,0⟩ (by decide+kernel))
+theorem Soc:UO 8 8 9 10 1 (5705/512) (11525/1024):=
+  jR G5a Nt.1 Nt.2
+def G5b:Yf:=⟨(11525/1024),(1455/128),1,8,8,8,9,10,1,79205484,11919349,1079104391,10000000000,22513333350400,(1380043389121/434504818904530944),⟨0,0,0,0,0,578703704,0,57870370⟩⟩
+private theorem Nz:Valid G5b/\ jE G5b:=
+  jV G5b (by decide+kernel) (jT G5b ⟨0,0,578703700,0,0⟩ ⟨0,0,578703700,0,0⟩ (by decide+kernel))
+theorem Sod:UO 8 8 9 10 1 (11525/1024) (1455/128):=
+  jR G5b Nz.1 Nz.2
+theorem Spc:UO 8 8 9 10 1 (5705/512) (1455/128):=(join Soc Sod)
+def G5c:Yf:=⟨(1455/128),(11793/1024),1,8,8,8,9,10,1,79048812,12076021,1079104391,10000000000,22513333350400,(1378840931521/434504818904530944),⟨0,0,0,0,0,578703704,0,57870370⟩⟩
+private theorem O0:Valid G5c/\ jE G5c:=
+  jV G5c (by decide+kernel) (jT G5c ⟨0,0,578703700,0,0⟩ ⟨0,0,578703700,0,0⟩ (by decide+kernel))
+theorem Sof:UO 8 8 9 10 1 (1455/128) (11793/1024):=
+  jR G5c O0.1 O0.2
+def G5d:Yf:=⟨(11793/1024),(5973/512),1,8,8,8,9,10,1,78892140,12232693,1074340130,10000000000,22513333350400,(1377638473921/432586474043473920),⟨0,0,0,0,0,578703704,0,57870370⟩⟩
+private theorem O2:Valid G5d/\ jE G5d:=
+  jV G5d (by decide+kernel) (jT G5d ⟨0,0,578703700,0,0⟩ ⟨0,0,578703700,0,0⟩ (by decide+kernel))
+theorem Sog:UO 8 8 9 10 1 (11793/1024) (5973/512):=
+  jR G5d O2.1 O2.2
+theorem Soe:UO 8 8 9 10 1 (1455/128) (5973/512):=(join Sof Sog)
+def G5e:Yf:=⟨(5973/512),(12147/1024),1,8,8,8,9,10,1,78686316,12438517,1069617752,10000000000,22513333350400,(1376058774721/430684993505722368),⟨0,0,0,0,0,578703704,0,57870370⟩⟩
+private theorem On:Valid G5e/\ jE G5e:=
+  jV G5e (by decide+kernel) (jT G5e ⟨0,0,578703700,0,0⟩ ⟨0,0,578703700,0,0⟩ (by decide+kernel))
+theorem Soi:UO 8 8 9 10 1 (5973/512) (12147/1024):=
+  jR G5e On.1 On.2
+def G5f:Yf:=⟨(12147/1024),(3087/256),1,8,8,8,9,10,1,78480493,12644340,1060296458,10000000000,22513333350400,(2056023562249/640397617196433408),⟨0,0,0,0,0,578703704,0,57870370⟩⟩
+private theorem P5:Valid G5f/\ jE G5f:=
+  jV G5f (by decide+kernel) (jT G5f ⟨0,0,578703700,0,0⟩ ⟨0,0,578703700,0,0⟩ (by decide+kernel))
+theorem Soj:UO 8 8 9 10 1 (12147/1024) (3087/256):=
+  jR G5f P5.1 P5.2
+theorem Soh:UO 8 8 9 10 1 (5973/512) (3087/256):=(join Soi Soj)
+def G5g:Yf:=⟨(3087/256),(12609/1024),1,14,8,8,9,10,1,95933149,12911604,919992474,10000000000,31393333335040,(6493615329743/1111313696736411648),⟨0,0,0,0,0,839120370,0,83912037⟩⟩
+private theorem P6:Valid G5g/\ jE G5g:=
+  jV G5g (by decide+kernel) (jT G5g ⟨0,0,839120370,0,0⟩ ⟨0,0,839120370,0,0⟩ (by decide+kernel))
+theorem Som:UO 8 8 9 10 1 (3087/256) (12609/1024):=
+  jR G5g P6.1 P6.2
+def G6r:Yf:=⟨(12609/1024),(6435/512),1,14,8,8,9,10,1,95665885,13178868,913088210,10000000000,31393333335040,(6484494945743/1102973625088081920),⟨0,0,0,0,0,839120370,0,83912037⟩⟩
+private theorem P7:Valid G6r/\ jE G6r:=
+  jV G6r (by decide+kernel) (jT G6r ⟨0,0,839120370,0,0⟩ ⟨0,0,839120370,0,0⟩ (by decide+kernel))
+theorem Spn:UO 8 8 9 10 1 (12609/1024) (6435/512):=
+  jR G6r P7.1 P7.2
+theorem Sok:UO 8 8 9 10 1 (3087/256) (6435/512):=(join Som Spn)
+def G6P:Yf:=⟨(6435/512),(13209/1024),1,14,8,8,9,10,1,95318749,13526004,906286802,10000000000,31393333335040,(358641551437/60819877740412928),⟨0,0,0,0,0,839120370,0,83912037⟩⟩
+private theorem Lx:Valid G6P/\ jE G6P:=
+  jV G6P (by decide+kernel) (jT G6P ⟨0,0,839120370,0,0⟩ ⟨0,0,839120370,0,0⟩ (by decide+kernel))
+theorem So8:UO 8 8 9 10 1 (6435/512) (13209/1024):=
+  jR G6P Lx.1 Lx.2
+def G6Q:Yf:=⟨(13209/1024),(3387/256),1,14,8,8,9,10,1,94971614,13873139,902923954,10000000000,31393333335040,(357997616127/60594200831328256),⟨0,0,0,0,0,839120370,0,83912037⟩⟩
+private theorem M5:Valid G6Q/\ jE G6Q:=
+  jV G6Q (by decide+kernel) (jT G6Q ⟨0,0,839120370,0,0⟩ ⟨0,0,839120370,0,0⟩ (by decide+kernel))
+theorem So9:UO 8 8 9 10 1 (13209/1024) (3387/256):=
+  jR G6Q M5.1 M5.2
+theorem So7:UO 8 8 9 10 1 (6435/512) (3387/256):=(join So8 So9)
+def G6R:Yf:=⟨(3387/256),(13971/1024),1,14,8,8,9,10,1,94538462,14306291,892983498,10000000000,31393333335040,(119064706389/19975702707175424),⟨0,0,0,0,0,839120370,0,83912037⟩⟩
+private theorem M8:Valid G6R/\ jE G6R:=
+  jV G6R (by decide+kernel) (jT G6R ⟨0,0,839120370,0,0⟩ ⟨0,0,839120370,0,0⟩ (by decide+kernel))
+theorem SpB:UO 8 8 9 10 1 (3387/256) (13971/1024):=
+  jR G6R M8.1 M8.2
+def G6S:Yf:=⟨(13971/1024),(7197/512),1,14,8,8,9,10,1,94105311,14739442,886477237,10000000000,31393333335040,(3199225073731/535414323032358912),⟨0,0,0,0,0,839120370,0,83912037⟩⟩
+private theorem M9:Valid G6S/\ jE G6S:=
+  jV G6S (by decide+kernel) (jT G6S ⟨0,0,839120370,0,0⟩ ⟨0,0,839120370,0,0⟩ (by decide+kernel))
+theorem SpC:UO 8 8 9 10 1 (13971/1024) (7197/512):=
+  jR G6S M9.1 M9.2
+theorem SpA:UO 8 8 9 10 1 (3387/256) (7197/512):=(join SpB SpC)
+def G6T:Yf:=⟨(7197/512),(7449/512),1,14,8,8,9,10,1,93589215,15255538,876893691,10000000000,31393333335040,(3190807935043/529626055065993216),⟨0,0,0,0,0,839120370,0,83912037⟩⟩
+private theorem MM:Valid G6T/\ jE G6T:=
+  jV G6T (by decide+kernel) (jT G6T ⟨0,0,839120370,0,0⟩ ⟨0,0,839120370,0,0⟩ (by decide+kernel))
+theorem SpE:UO 8 8 9 10 1 (7197/512) (7449/512):=
+  jR G6T MM.1 MM.2
+def G6U:Yf:=⟨(7449/512),(7701/512),1,14,8,8,9,10,1,93073120,15771633,867515140,10000000000,32171111111936,(88174429913/14554488887050240),⟨0,0,0,0,0,670331790,0,67033179⟩⟩
+private theorem MN:Valid G6U/\ jE G6U:=
+  jV G6U (by decide+kernel) (jT G6U ⟨0,0,670331790,0,0⟩ ⟨0,0,670331790,0,0⟩ (by decide+kernel))
+theorem SpF:UO 8 8 9 10 1 (7449/512) (7701/512):=
+  jR G6U MN.1 MN.2
+theorem SpD:UO 8 8 9 10 1 (7197/512) (7701/512):=(join SpE SpF)
+def G6V:Yf:=⟨(7701/512),(7985/512),1,14,8,8,9,10,1,92491488,16353265,855318080,10000000000,32171111111936,(791250611617/129148705591787520),⟨0,0,0,0,0,670331790,0,67033179⟩⟩
+private theorem MP:Valid G6V/\ jE G6V:=
+  jV G6V (by decide+kernel) (jT G6V ⟨0,0,670331790,0,0⟩ ⟨0,0,670331790,0,0⟩ (by decide+kernel))
+theorem SpH:UO 8 8 9 10 1 (7701/512) (7985/512):=
+  jR G6V MP.1 MP.2
+def G6W:Yf:=⟨(7985/512),(8269/512),1,14,8,8,9,10,1,91909857,16934896,846393014,10000000000,32171111111936,(349761313793/56800473667076096),⟨0,0,0,0,0,670331790,0,67033179⟩⟩
+private theorem MT:Valid G6W/\ jE G6W:=
+  jV G6W (by decide+kernel) (jT G6W ⟨0,0,670331790,0,0⟩ ⟨0,0,670331790,0,0⟩ (by decide+kernel))
+theorem SpI:UO 8 8 9 10 1 (7985/512) (8269/512):=
+  jR G6W MT.1 MT.2
+theorem SpG:UO 8 8 9 10 1 (7701/512) (8269/512):=(join SpH SpI)
+def G6X:Yf:=⟨(8269/512),(4291/256),1,10,8,8,9,10,1,79455553,17575920,906286802,10000000000,26091111111168,(4651177904695/1094757799327432704),⟨0,0,0,0,0,496720679,0,49672068⟩⟩
+private theorem MZ:Valid G6X/\ jE G6X:=
+  jV G6X (by decide+kernel) (jT G6X ⟨0,0,496720679,0,0⟩ ⟨0,0,496720679,0,0⟩ (by decide+kernel))
+theorem SpK:UO 8 8 9 10 1 (8269/512) (4291/256):=
+  jR G6X MZ.1 MZ.2
+def G6Y:Yf:=⟨(4291/256),(8895/512),1,10,8,8,9,10,1,78814530,18216943,892983498,10000000000,26091111111168,(30704757295/7143628782698496),⟨0,0,0,0,0,496720679,0,49672068⟩⟩
+private theorem N0:Valid G6Y/\ jE G6Y:=
+  jV G6Y (by decide+kernel) (jT G6Y ⟨0,0,496720679,0,0⟩ ⟨0,0,496720679,0,0⟩ (by decide+kernel))
+theorem SpL:UO 8 8 9 10 1 (4291/256) (8895/512):=
+  jR G6Y N0.1 N0.2
+theorem SpJ:UO 8 8 9 10 1 (8269/512) (8895/512):=(join SpK SpL)
+def G6Z:Yf:=⟨(8895/512),(74448821/4194300),1,8,8,8,9,10,1,72512627,18612206,923483910,10000000000,22707777776128,(262300686275/74368747346853888),⟨0,0,0,0,0,536506559,0,53650656⟩⟩
+private theorem N1:Valid G6Z/\ jE G6Z:=
+  jV G6Z (by decide+kernel) (jT G6Z ⟨0,0,536506559,0,0⟩ ⟨0,0,536506559,0,0⟩ (by decide+kernel))
+theorem SpM:UO 8 8 9 10 1 (8895/512) (74448821/4194300):=
+  jR G6Z N1.1 N1.2
+theorem Oyp:UO 8 8 9 10 1 (10485748/1048575) (74448821/4194300):=(join (join (join (join So4 SpN) (join SpQ SpT)) (join (join SpW SpZ) (join Spc Soe))) (join (join (join Soh Sok) (join So7 SpA)) (join (join SpD SpG) (join SpJ SpM))))
+def G8w:Yf:=⟨(9437173/1048575),(4879018963/536870400),2,10,6,6,8,9,0,104124599,9529334,956141522,10000000000,34450000005120,(8638446102595/1154980284563718144),⟨0,0,0,0,0,4533442290,260416667,28935185⟩⟩
+private theorem To:Valid G8w/\ jE G8w:=
+  jV G8w (by decide+kernel) (jT G8w ⟨0,0,0,260416665,0⟩ ⟨0,0,0,260416665,0⟩ (by decide+kernel))
+theorem SsM:UO 6 6 8 9 0 (9437173/1048575) (4879018963/536870400):=
+  jR G8w To.1 To.2
+def G8x:Yf:=⟨(4879018963/536870400),(2349/256),2,10,6,6,8,9,0,103940277,9621495,956141522,10000000000,34450000005120,(64894606921/8684062289952768),⟨0,0,0,0,0,0,260416667,28935185⟩⟩
+private theorem Tq:Valid G8x/\ jE G8x:=
+  jV G8x (by decide+kernel) (jT G8x ⟨0,0,0,260416665,0⟩ ⟨0,0,0,260416665,0⟩ (by decide+kernel))
+theorem SsN:UO 6 6 8 9 0 (4879018963/536870400) (2349/256):=
+  jR G8x Tq.1 Tq.2
+theorem SsL:UO 6 6 8 9 0 (9437173/1048575) (2349/256):=(join SsM SsN)
+def G8y:Yf:=⟨(2349/256),(2373/256),2,10,6,6,8,9,0,103743669,9719799,952399282,10000000000,34450000005120,(477923717747/63914433889435648),⟨0,0,0,0,0,0,260416667,28935185⟩⟩
+private theorem Tu:Valid G8y/\ jE G8y:=
+  jV G8y (by decide+kernel) (jT G8y ⟨0,0,0,260416665,0⟩ ⟨0,0,0,260416665,0⟩ (by decide+kernel))
+theorem SsP:UO 6 6 8 9 0 (2349/256) (2373/256):=
+  jR G8y Tu.1 Tu.2
+def G8z:Yf:=⟨(2373/256),(2397/256),2,10,6,6,8,9,0,103547061,9818103,952399282,10000000000,34450000005120,(477490197107/63914433889435648),⟨0,0,0,0,0,0,260416667,28935185⟩⟩
+private theorem U1:Valid G8z/\ jE G8z:=
+  jV G8z (by decide+kernel) (jT G8z ⟨0,0,0,260416665,0⟩ ⟨0,0,0,260416665,0⟩ (by decide+kernel))
+theorem SsQ:UO 6 6 8 9 0 (2373/256) (2397/256):=
+  jR G8z U1.1 U1.2
+theorem SsO:UO 6 6 8 9 0 (2349/256) (2397/256):=(join SsP SsQ)
+def G9A:Yf:=⟨(2397/256),(19/2),2,10,6,6,8,9,0,103260341,9961463,952399282,10000000000,34450000005120,(476857979507/63914433889435648),⟨0,0,0,0,0,0,260416667,28935185⟩⟩
+private theorem U4:Valid G9A/\ jE G9A:=
+  jV G9A (by decide+kernel) (jT G9A ⟨0,0,0,260416665,0⟩ ⟨0,0,0,260416665,0⟩ (by decide+kernel))
+theorem SsR:UO 6 6 8 9 0 (2397/256) (19/2):=
+  jR G9A U4.1 U4.2
+theorem Oyq:UO 6 6 8 9 0 (9437173/1048575) (19/2):=(join SsL (join SsO SsR))
+def HBp:Yf:=⟨(10485748/1048575),(10837021601/1073740800),2,10,8,4,8,10,0,102017209,10583029,941346283,10000000000,35245714285504,(2838235510367/379036078096515072),⟨3008432540,425347222,431547619,0,25531046,0,31731443,620040⟩⟩
+private theorem jk:Valid HBp/\ jE HBp:=
+  jV HBp (by decide+kernel) (jT HBp ⟨0,0,0,31731443,25531043⟩ ⟨431547619,0,0,25531049,25531046⟩ (by decide+kernel))
+theorem SwS:UO 8 4 8 10 0 (10485748/1048575) (10837021601/1073740800):=
+  jR HBp jk.1 jk.2
+def HBq:Yf:=⟨(10837021601/1073740800),(5215/512),2,10,8,4,8,10,0,101822647,10680310,941346283,10000000000,35245714285504,(708929007437/94759019524128768),⟨3008432540,425347222,431547619,0,25531046,0,31731443,620040⟩⟩
+private theorem jm:Valid HBq/\ jE HBq:=
+  jV HBq (by decide+kernel) (jT HBq ⟨0,0,0,31731443,25531043⟩ ⟨431547619,0,0,25531049,25531046⟩ (by decide+kernel))
+theorem SwT:UO 8 4 8 10 0 (10837021601/1073740800) (5215/512):=
+  jR HBq jm.1 jm.2
+theorem SwR:UO 8 4 8 10 0 (10485748/1048575) (5215/512):=(join SwS SwT)
+def HBr:Yf:=⟨(5215/512),(5263/512),2,10,8,4,8,10,0,101626039,10778614,937718742,10000000000,35245714285504,(33124901695/4424712154251264),⟨3008432540,425347222,431547619,0,25531046,0,31731443,620040⟩⟩
+private theorem jo:Valid HBr/\ jE HBr:=
+  jV HBr (by decide+kernel) (jT HBr ⟨0,0,0,31731443,25531043⟩ ⟨431547619,0,0,25531049,25531046⟩ (by decide+kernel))
+theorem SwV:UO 8 4 8 10 0 (5215/512) (5263/512):=
+  jR HBr jo.1 jo.2
+def HBs:Yf:=⟨(5263/512),(5311/512),2,10,8,4,8,10,0,101429431,10876918,937718742,10000000000,35245714285504,(33095668543/4424712154251264),⟨3008432540,425347222,431547619,0,25531046,0,31731443,620040⟩⟩
+private theorem jr:Valid HBs/\ jE HBs:=
+  jV HBs (by decide+kernel) (jT HBs ⟨0,0,0,31731443,25531043⟩ ⟨431547619,0,0,25531049,25531046⟩ (by decide+kernel))
+theorem SwW:UO 8 4 8 10 0 (5263/512) (5311/512):=
+  jR HBs jr.1 jr.2
+theorem SwU:UO 8 4 8 10 0 (5215/512) (5311/512):=(join SwV SwW)
+def HBt:Yf:=⟨(5311/512),(21/2),2,10,8,4,8,10,0,101163191,11010038,937718742,10000000000,35245714285504,(33056081983/4424712154251264),⟨3008432540,425347222,431547619,0,25531046,0,31731443,620040⟩⟩
+private theorem jt:Valid HBt/\ jE HBt:=
+  jV HBt (by decide+kernel) (jT HBt ⟨0,0,0,31731443,25531043⟩ ⟨431547619,0,0,25531049,25531046⟩ (by decide+kernel))
+theorem SwX:UO 8 4 8 10 0 (5311/512) (21/2):=
+  jR HBt jt.1 jt.2
+theorem Oyr:UO 8 4 8 10 0 (10485748/1048575) (21/2):=(join SwR (join SwU SwX))
 end ProximityPrize.SubmissionBinaryLower.uje
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.uje
 open ubl
 open ubi uke
-open ukM (A mult mult_le)
+open ukM (A mult Bc1)
 open scoped BigOperators
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 2000
@@ -878,9 +884,9 @@ open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open ubl
 open ubi ubw ucq
 open ubt unw ueS uck ucK
-open ukq (localWeight)
+open ukq (A1d)
 open up4 (Model)
-open ukM (A mult mult_le)
+open ukM (A mult Bc1)
 open ubx (ufs)
 open BCHKSSubstitutionVanish
 open scoped BigOperators
@@ -889,234 +895,234 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
-def uALH:Plan:=⟨(10485748/1048575),(5426375113/536870400),2,6,8,4,7,10,0,78365209,10598389,1139969669,10000000000,22530000000512,(1/1000),⟨607638889,86805556,86805556,0,992063492,0,992063492,0⟩⟩
-private theorem uBJa : Valid uALH /\ Priced uALH :=
-  ub9 uALH (by decide +kernel) (ub8 uALH ⟨0,0,0,992063492,992063492⟩ ⟨86805556,0,0,992063492,992063492⟩ (by decide +kernel))
-theorem uDUm:Covers 8 4 7 10 0 (10485748/1048575) (5426375113/536870400):=
-  cover_leaf uALH uBJa.1 uBJa.2
-def uALI:Plan:=⟨(5426375113/536870400),(2615/256),2,10,8,4,7,10,0,101767767,10711030,941522201,10000000000,35238571428736,(1/1000),⟨2977430556,425347222,425347222,0,25531046,6200397,25531046,620040⟩⟩
-private theorem uBJb : Valid uALI /\ Priced uALI :=
-  ub9 uALI (by decide +kernel) (ub8 uALI ⟨0,0,6200397,25531046,25531043⟩ ⟨425347222,0,6200397,25531046,25531043⟩ (by decide +kernel))
-theorem uDUn:Covers 8 4 7 10 0 (5426375113/536870400) (2615/256):=
-  cover_leaf uALI uBJb.1 uBJb.2
-theorem uDUl:Covers 8 4 7 10 0 (10485748/1048575) (2615/256):= (join uDUm uDUn)
-def uALJ:Plan:=⟨(2615/256),(2639/256),2,10,8,4,7,10,0,101571159,10809334,937893981,10000000000,35238571428736,(1/1000),⟨2977430556,425347222,425347222,0,25531046,6200397,25531046,620040⟩⟩
-private theorem uBJc : Valid uALJ /\ Priced uALJ :=
-  ub9 uALJ (by decide +kernel) (ub8 uALJ ⟨0,0,6200397,25531046,25531043⟩ ⟨425347222,0,6200397,25531046,25531043⟩ (by decide +kernel))
-theorem uDUp:Covers 8 4 7 10 0 (2615/256) (2639/256):=
-  cover_leaf uALJ uBJc.1 uBJc.2
-def uALK:Plan:=⟨(2639/256),(2663/256),2,10,8,4,7,10,0,101374551,10907638,937893981,10000000000,35238571428736,(1/1000),⟨2977430556,425347222,425347222,0,25531046,6200397,25531046,620040⟩⟩
-private theorem uBJd : Valid uALK /\ Priced uALK :=
-  ub9 uALK (by decide +kernel) (ub8 uALK ⟨0,0,6200397,25531046,25531043⟩ ⟨425347222,0,6200397,25531046,25531043⟩ (by decide +kernel))
-theorem uDUq:Covers 8 4 7 10 0 (2639/256) (2663/256):=
-  cover_leaf uALK uBJd.1 uBJd.2
-theorem uDUo:Covers 8 4 7 10 0 (2615/256) (2663/256):= (join uDUp uDUq)
-def uALL:Plan:=⟨(2663/256),(2687/256),2,10,8,4,7,10,0,101177943,11005942,937893981,10000000000,35238571428736,(1/1000),⟨2977430556,425347222,425347222,0,25531046,6200397,25531046,620040⟩⟩
-private theorem uBJe : Valid uALL /\ Priced uALL :=
-  ub9 uALL (by decide +kernel) (ub8 uALL ⟨0,0,6200397,25531046,25531043⟩ ⟨425347222,0,6200397,25531046,25531043⟩ (by decide +kernel))
-theorem uDUs:Covers 8 4 7 10 0 (2663/256) (2687/256):=
-  cover_leaf uALL uBJe.1 uBJe.2
-def uALM:Plan:=⟨(2687/256),(2711/256),2,10,8,4,7,10,0,100981335,11104246,934293618,10000000000,35238571428736,(1/1000),⟨2977430556,425347222,425347222,0,25531046,6200397,25531046,620040⟩⟩
-private theorem uBJf : Valid uALM /\ Priced uALM :=
-  ub9 uALM (by decide +kernel) (ub8 uALM ⟨0,0,6200397,25531046,25531043⟩ ⟨425347222,0,6200397,25531046,25531043⟩ (by decide +kernel))
-theorem uDUt:Covers 8 4 7 10 0 (2687/256) (2711/256):=
-  cover_leaf uALM uBJf.1 uBJf.2
-theorem uDUr:Covers 8 4 7 10 0 (2663/256) (2711/256):= (join uDUs uDUt)
-def uALN:Plan:=⟨(2711/256),(5469/512),2,10,8,4,7,10,0,100788823,11200502,934293618,10000000000,35206825438208,(1/1000),⟨2808641975,401234568,401234568,0,0,23423721,0,2342372⟩⟩
-private theorem uBJg : Valid uALN /\ Priced uALN :=
-  ub9 uALN (by decide +kernel) (ub8 uALN ⟨0,0,23423720,0,0⟩ ⟨401234568,0,23423720,0,0⟩ (by decide +kernel))
-theorem uDUv:Covers 8 4 7 10 0 (2711/256) (5469/512):=
-  cover_leaf uALN uBJg.1 uBJg.2
-def uALO:Plan:=⟨(5469/512),(1379/128),2,10,8,4,7,10,0,100596311,11296758,930720790,10000000000,35206825438208,(1/1000),⟨2808641975,401234568,401234568,0,0,23423721,0,2342372⟩⟩
-private theorem uBJh : Valid uALO /\ Priced uALO :=
-  ub9 uALO (by decide +kernel) (ub8 uALO ⟨0,0,23423720,0,0⟩ ⟨401234568,0,23423720,0,0⟩ (by decide +kernel))
-theorem uDUw:Covers 8 4 7 10 0 (5469/512) (1379/128):=
-  cover_leaf uALO uBJh.1 uBJh.2
-theorem uDUu:Covers 8 4 7 10 0 (2711/256) (1379/128):= (join uDUv uDUw)
-def uALP:Plan:=⟨(1379/128),(11125/1024),2,10,8,4,7,10,0,100405847,11391990,930720790,10000000000,35206825438208,(1/1000),⟨2808641975,401234568,401234568,0,0,23423721,0,2342372⟩⟩
-private theorem uBJi : Valid uALP /\ Priced uALP :=
-  ub9 uALP (by decide +kernel) (ub8 uALP ⟨0,0,23423720,0,0⟩ ⟨401234568,0,23423720,0,0⟩ (by decide +kernel))
-theorem uDUy:Covers 8 4 7 10 0 (1379/128) (11125/1024):=
-  cover_leaf uALP uBJi.1 uBJi.2
-def uALQ:Plan:=⟨(11125/1024),(5609/512),2,10,8,4,7,10,0,100215383,11487222,930720790,10000000000,35206825438208,(1/1000),⟨0,0,0,0,0,23423721,0,2342372⟩⟩
-private theorem uBJj : Valid uALQ /\ Priced uALQ :=
-  ub9 uALQ (by decide +kernel) (ub8 uALQ ⟨0,0,23423720,0,0⟩ ⟨0,0,23423720,0,0⟩ (by decide +kernel))
-theorem uDUz:Covers 8 4 7 10 0 (11125/1024) (5609/512):=
-  cover_leaf uALQ uBJj.1 uBJj.2
-theorem uDUx:Covers 8 4 7 10 0 (1379/128) (5609/512):= (join uDUy uDUz)
-def uALR:Plan:=⟨(5609/512),(11313/1024),2,10,8,4,7,10,0,100020825,11584501,927175184,10000000000,35206825438208,(1/1000),⟨0,0,0,0,0,23423721,0,2342372⟩⟩
-private theorem uBJk : Valid uALR /\ Priced uALR :=
-  ub9 uALR (by decide +kernel) (ub8 uALR ⟨0,0,23423720,0,0⟩ ⟨0,0,23423720,0,0⟩ (by decide +kernel))
-theorem uDU1:Covers 8 4 7 10 0 (5609/512) (11313/1024):=
-  cover_leaf uALR uBJk.1 uBJk.2
-def uALS:Plan:=⟨(11313/1024),(713/64),2,10,8,4,7,10,0,99826265,11681781,927175184,10000000000,35206825438208,(1/1000),⟨0,0,0,0,0,23423721,0,2342372⟩⟩
-private theorem uBJl : Valid uALS /\ Priced uALS :=
-  ub9 uALS (by decide +kernel) (ub8 uALS ⟨0,0,23423720,0,0⟩ ⟨0,0,23423720,0,0⟩ (by decide +kernel))
-theorem uDU2:Covers 8 4 7 10 0 (11313/1024) (713/64):=
-  cover_leaf uALS uBJl.1 uBJl.2
-theorem uDU0:Covers 8 4 7 10 0 (5609/512) (713/64):= (join uDU1 uDU2)
-def uALT:Plan:=⟨(713/64),(11509/1024),2,10,8,4,7,10,0,99619417,11785205,927175184,10000000000,35206825438208,(1/1000),⟨0,0,0,0,0,23423721,0,2342372⟩⟩
-private theorem uBJm : Valid uALT /\ Priced uALT :=
-  ub9 uALT (by decide +kernel) (ub8 uALT ⟨0,0,23423720,0,0⟩ ⟨0,0,23423720,0,0⟩ (by decide +kernel))
-theorem uDU4:Covers 8 4 7 10 0 (713/64) (11509/1024):=
-  cover_leaf uALT uBJm.1 uBJm.2
-def uALU:Plan:=⟨(11509/1024),(5805/512),2,10,8,4,7,10,0,99412569,11888629,923656490,10000000000,35206825438208,(1/1000),⟨0,0,0,0,0,23423721,0,2342372⟩⟩
-private theorem uBJn : Valid uALU /\ Priced uALU :=
-  ub9 uALU (by decide +kernel) (ub8 uALU ⟨0,0,23423720,0,0⟩ ⟨0,0,23423720,0,0⟩ (by decide +kernel))
-theorem uDU5:Covers 8 4 7 10 0 (11509/1024) (5805/512):=
-  cover_leaf uALU uBJn.1 uBJn.2
-theorem uDU3:Covers 8 4 7 10 0 (713/64) (5805/512):= (join uDU4 uDU5)
-def uALV:Plan:=⟨(5805/512),(2929/256),2,10,8,4,7,10,0,99195481,11997173,923656490,10000000000,35206825438208,(1/1000),⟨0,0,0,0,0,23423721,0,2342372⟩⟩
-private theorem uBJo : Valid uALV /\ Priced uALV :=
-  ub9 uALV (by decide +kernel) (ub8 uALV ⟨0,0,23423720,0,0⟩ ⟨0,0,23423720,0,0⟩ (by decide +kernel))
-theorem uDU7:Covers 8 4 7 10 0 (5805/512) (2929/256):=
-  cover_leaf uALV uBJo.1 uBJo.2
-def uALW:Plan:=⟨(2929/256),(5911/512),2,10,8,4,7,10,0,98978393,12105717,920164402,10000000000,35206825438208,(1/1000),⟨0,0,0,0,0,23423721,0,2342372⟩⟩
-private theorem uBJp : Valid uALW /\ Priced uALW :=
-  ub9 uALW (by decide +kernel) (ub8 uALW ⟨0,0,23423720,0,0⟩ ⟨0,0,23423720,0,0⟩ (by decide +kernel))
-theorem uDU8:Covers 8 4 7 10 0 (2929/256) (5911/512):=
-  cover_leaf uALW uBJp.1 uBJp.2
-theorem uDU6:Covers 8 4 7 10 0 (5805/512) (5911/512):= (join uDU7 uDU8)
-def uALX:Plan:=⟨(5911/512),(1979/100),0,6,8,4,7,10,0,70883519,20751300,880229565,10000000000,17018571432960,(1/10000),⟨0,0,0,0,0,1481894841,0,148189484⟩⟩
-private theorem uBJq : Valid uALX /\ Priced uALX :=
-  ub9 uALX (by decide +kernel) (ub8 uALX ⟨0,0,1481894840,0,0⟩ ⟨0,0,1481894840,0,0⟩ (by decide +kernel))
-theorem uDU9:Covers 8 4 7 10 0 (5911/512) (1979/100):=
-  cover_leaf uALX uBJq.1 uBJq.2
-theorem uBio:Covers 8 4 7 10 0 (10485748/1048575) (1979/100):= (join (join (join uDUl uDUo) (join uDUr uDUu)) (join (join uDUx uDU0) (join uDU3 (join uDU6 uDU9))))
-def uALY:Plan:=⟨(527/50),(136081/12800),2,10,8,6,9,10,1,100894337,11147745,934293618,10000000000,35241249998080,(1/1000),⟨2993706597,425347222,430772569,0,25531046,30956393,0,542535⟩⟩
-private theorem uBJr : Valid uALY /\ Priced uALY :=
-  ub9 uALY (by decide +kernel) (ub8 uALY ⟨0,0,30956393,0,25531043⟩ ⟨430772569,0,25531049,0,25531046⟩ (by decide +kernel))
-theorem uDVB:Covers 8 6 9 10 1 (527/50) (136081/12800):=
-  cover_leaf uALY uBJr.1 uBJr.2
-def uALZ:Plan:=⟨(136081/12800),(2745/256),2,10,8,6,9,10,1,100702807,11243510,934293618,10000000000,35241249998080,(1/1000),⟨2993706597,425347222,430772569,0,25531046,30956393,0,542535⟩⟩
-private theorem uBJs : Valid uALZ /\ Priced uALZ :=
-  ub9 uALZ (by decide +kernel) (ub8 uALZ ⟨0,0,30956393,0,25531043⟩ ⟨430772569,0,25531049,0,25531046⟩ (by decide +kernel))
-theorem uDVC:Covers 8 6 9 10 1 (136081/12800) (2745/256):=
-  cover_leaf uALZ uBJs.1 uBJs.2
-theorem uDVA:Covers 8 6 9 10 1 (527/50) (2745/256):= (join uDVB uDVC)
-def uALd:Plan:=⟨(2745/256),(11073/1024),2,10,8,6,9,10,1,100512343,11338742,930720790,10000000000,35241249998080,(1/1000),⟨2993706597,425347222,430772569,0,25531046,30956393,0,542535⟩⟩
-private theorem uBJw : Valid uALd /\ Priced uALd :=
-  ub9 uALd (by decide +kernel) (ub8 uALd ⟨0,0,30956393,0,25531043⟩ ⟨430772569,0,25531049,0,25531046⟩ (by decide +kernel))
-theorem uDVI:Covers 8 6 9 10 1 (2745/256) (11073/1024):=
-  cover_leaf uALd uBJw.1 uBJw.2
-def uALe:Plan:=⟨(11073/1024),(5583/512),2,10,8,6,9,10,1,100321879,11433974,930720790,10000000000,35216944440832,(1/1000),⟨2870129244,401234568,421730324,0,0,20495756,0,2049576⟩⟩
-private theorem uBJx : Valid uALe /\ Priced uALe :=
-  ub9 uALe (by decide +kernel) (ub8 uALe ⟨0,0,20495756,0,0⟩ ⟨421730324,0,4,0,0⟩ (by decide +kernel))
-theorem uDVJ:Covers 8 6 9 10 1 (11073/1024) (5583/512):=
-  cover_leaf uALe uBJx.1 uBJx.2
-theorem uDVH:Covers 8 6 9 10 1 (2745/256) (5583/512):= (join uDVI uDVJ)
-def uALf:Plan:=⟨(5583/512),(11259/1024),2,10,8,6,9,10,1,100131415,11529206,930720790,10000000000,35216944440576,(1/1000),⟨61487269,0,20495756,0,0,20495756,0,2049576⟩⟩
-private theorem uBJy : Valid uALf /\ Priced uALf :=
-  ub9 uALf (by decide +kernel) (ub8 uALf ⟨0,0,20495756,0,0⟩ ⟨20495756,0,4,0,0⟩ (by decide +kernel))
-theorem uDVL:Covers 8 6 9 10 1 (5583/512) (11259/1024):=
-  cover_leaf uALf uBJy.1 uBJy.2
-def uALg:Plan:=⟨(11259/1024),(1419/128),2,10,8,6,9,10,1,99940953,11624437,927175184,10000000000,35241249996096,(1/1000),⟨16276042,0,5425347,0,25531046,30956393,0,542535⟩⟩
-private theorem uBJz : Valid uALg /\ Priced uALg :=
-  ub9 uALg (by decide +kernel) (ub8 uALg ⟨0,0,30956393,0,25531043⟩ ⟨5425347,0,25531049,0,25531046⟩ (by decide +kernel))
-theorem uDVM:Covers 8 6 9 10 1 (11259/1024) (1419/128):=
-  cover_leaf uALg uBJz.1 uBJz.2
-theorem uDVK:Covers 8 6 9 10 1 (5583/512) (1419/128):= (join uDVL uDVM)
-def uALh:Plan:=⟨(1419/128),(5725/512),2,10,8,6,9,10,1,99740249,11724789,927175184,10000000000,35241249996096,(1/1000),⟨16276042,0,5425347,0,25531046,30956393,0,542535⟩⟩
-private theorem uBJ0 : Valid uALh /\ Priced uALh :=
-  ub9 uALh (by decide +kernel) (ub8 uALh ⟨0,0,30956393,0,25531043⟩ ⟨5425347,0,25531049,0,25531046⟩ (by decide +kernel))
-theorem uDVO:Covers 8 6 9 10 1 (1419/128) (5725/512):=
-  cover_leaf uALh uBJ0.1 uBJ0.2
-def uALi:Plan:=⟨(5725/512),(2887/256),2,10,8,6,9,10,1,99539545,11825141,923656490,10000000000,35241249996096,(1/1000),⟨16276042,0,5425347,0,25531046,30956393,0,542535⟩⟩
-private theorem uBJ1 : Valid uALi /\ Priced uALi :=
-  ub9 uALi (by decide +kernel) (ub8 uALi ⟨0,0,30956393,0,25531043⟩ ⟨5425347,0,25531049,0,25531046⟩ (by decide +kernel))
-theorem uDVP:Covers 8 6 9 10 1 (5725/512) (2887/256):=
-  cover_leaf uALi uBJ1.1 uBJ1.2
-theorem uDVN:Covers 8 6 9 10 1 (1419/128) (2887/256):= (join uDVO uDVP)
-def uALj:Plan:=⟨(2887/256),(11651/1024),2,10,8,6,9,10,1,99328601,11930613,923656490,10000000000,35241249995520,(1/1000),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
-private theorem uBJ2 : Valid uALj /\ Priced uALj :=
-  ub9 uALj (by decide +kernel) (ub8 uALj ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide +kernel))
-theorem uDVR:Covers 8 6 9 10 1 (2887/256) (11651/1024):=
-  cover_leaf uALj uBJ2.1 uBJ2.2
-def uALk:Plan:=⟨(11651/1024),(5877/512),2,10,8,6,9,10,1,99117657,12036085,923656490,10000000000,35241249995520,(1/1000),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
-private theorem uBJ3 : Valid uALk /\ Priced uALk :=
-  ub9 uALk (by decide +kernel) (ub8 uALk ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide +kernel))
-theorem uDVS:Covers 8 6 9 10 1 (11651/1024) (5877/512):=
-  cover_leaf uALk uBJ3.1 uBJ3.2
-theorem uDVQ:Covers 8 6 9 10 1 (2887/256) (5877/512):= (join uDVR uDVS)
-def uALl:Plan:=⟨(5877/512),(11861/1024),2,10,8,6,9,10,1,98898521,12145653,920164402,10000000000,35241249995520,(1/1000),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
-private theorem uBJ4 : Valid uALl /\ Priced uALl :=
-  ub9 uALl (by decide +kernel) (ub8 uALl ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide +kernel))
-theorem uDVU:Covers 8 6 9 10 1 (5877/512) (11861/1024):=
-  cover_leaf uALl uBJ4.1 uBJ4.2
-def uALm:Plan:=⟨(11861/1024),(187/16),2,10,8,6,9,10,1,98679385,12255221,920164402,10000000000,35241249995520,(1/1000),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
-private theorem uBJ5 : Valid uALm /\ Priced uALm :=
-  ub9 uALm (by decide +kernel) (ub8 uALm ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide +kernel))
-theorem uDVV:Covers 8 6 9 10 1 (11861/1024) (187/16):=
-  cover_leaf uALm uBJ5.1 uBJ5.2
-theorem uDVT:Covers 8 6 9 10 1 (5877/512) (187/16):= (join uDVU uDVV)
-def uALn:Plan:=⟨(187/16),(12079/1024),2,10,8,6,9,10,1,98452057,12368885,916698619,10000000000,35241249995520,(1/1000),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
-private theorem uBJ6 : Valid uALn /\ Priced uALn :=
-  ub9 uALn (by decide +kernel) (ub8 uALn ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide +kernel))
-theorem uDVX:Covers 8 6 9 10 1 (187/16) (12079/1024):=
-  cover_leaf uALn uBJ6.1 uBJ6.2
-def uALo:Plan:=⟨(12079/1024),(6095/512),2,10,8,6,9,10,1,98224729,12482549,916698619,10000000000,35241249995520,(1/1000),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
-private theorem uBJ7 : Valid uALo /\ Priced uALo :=
-  ub9 uALo (by decide +kernel) (ub8 uALo ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide +kernel))
-theorem uDVY:Covers 8 6 9 10 1 (12079/1024) (6095/512):=
-  cover_leaf uALo uBJ7.1 uBJ7.2
-theorem uDVW:Covers 8 6 9 10 1 (187/16) (6095/512):= (join uDVX uDVY)
-def uALp:Plan:=⟨(6095/512),(769/64),2,10,8,6,9,10,1,97991259,12599284,913258847,10000000000,35241249995520,(1/1000),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
-private theorem uBJ8 : Valid uALp /\ Priced uALp :=
-  ub9 uALp (by decide +kernel) (ub8 uALp ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide +kernel))
-theorem uDVa:Covers 8 6 9 10 1 (6095/512) (769/64):=
-  cover_leaf uALp uBJ8.1 uBJ8.2
-def uALq:Plan:=⟨(769/64),(6209/512),2,10,8,6,9,10,1,97757787,12716020,913258847,10000000000,35241249995520,(1/1000),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
-private theorem uBJ9 : Valid uALq /\ Priced uALq :=
-  ub9 uALq (by decide +kernel) (ub8 uALq ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide +kernel))
-theorem uDVb:Covers 8 6 9 10 1 (769/64) (6209/512):=
-  cover_leaf uALq uBJ9.1 uBJ9.2
-theorem uDVZ:Covers 8 6 9 10 1 (6095/512) (6209/512):= (join uDVa uDVb)
-def uALr:Plan:=⟨(6209/512),(12533/1024),2,10,8,6,9,10,1,97522267,12833780,913258847,10000000000,35241249995520,(1/1000),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
-private theorem uBKA : Valid uALr /\ Priced uALr :=
-  ub9 uALr (by decide +kernel) (ub8 uALr ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide +kernel))
-theorem uDVd:Covers 8 6 9 10 1 (6209/512) (12533/1024):=
-  cover_leaf uALr uBKA.1 uBKA.2
-def uALs:Plan:=⟨(12533/1024),(1581/128),2,10,8,6,9,10,1,97286747,12951540,909844792,10000000000,35241249995520,(1/1000),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
-private theorem uBKB : Valid uALs /\ Priced uALs :=
-  ub9 uALs (by decide +kernel) (ub8 uALs ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide +kernel))
-theorem uDVe:Covers 8 6 9 10 1 (12533/1024) (1581/128):=
-  cover_leaf uALs uBKB.1 uBKB.2
-theorem uDVc:Covers 8 6 9 10 1 (6209/512) (1581/128):= (join uDVd uDVe)
-def uALt:Plan:=⟨(1581/128),(12763/1024),2,10,8,6,9,10,1,97051227,13069300,909844792,10000000000,35241249995520,(1/1000),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
-private theorem uBKC : Valid uALt /\ Priced uALt :=
-  ub9 uALt (by decide +kernel) (ub8 uALt ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide +kernel))
-theorem uDVg:Covers 8 6 9 10 1 (1581/128) (12763/1024):=
-  cover_leaf uALt uBKC.1 uBKC.2
-def uALu:Plan:=⟨(12763/1024),(6439/512),2,10,8,6,9,10,1,96815707,13187060,906456168,10000000000,35241249995520,(1/1000),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
-private theorem uBKD : Valid uALu /\ Priced uALu :=
-  ub9 uALu (by decide +kernel) (ub8 uALu ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide +kernel))
-theorem uDVh:Covers 8 6 9 10 1 (12763/1024) (6439/512):=
-  cover_leaf uALu uBKD.1 uBKD.2
-theorem uDVf:Covers 8 6 9 10 1 (1581/128) (6439/512):= (join uDVg uDVh)
-def uALa:Plan:=⟨(6439/512),(13001/1024),1,8,8,6,9,10,1,77816701,13313012,1046810793,10000000000,22929999998848,(1/1000),⟨0,0,0,0,0,651041667,0,65104167⟩⟩
-private theorem uBJt : Valid uALa /\ Priced uALa :=
-  ub9 uALa (by decide +kernel) (ub8 uALa ⟨0,0,651041667,0,0⟩ ⟨0,0,651041667,0,0⟩ (by decide +kernel))
-theorem uDVE:Covers 8 6 9 10 1 (6439/512) (13001/1024):=
-  cover_leaf uALa uBJt.1 uBJt.2
-def uALb:Plan:=⟨(13001/1024),(3281/256),1,8,8,6,9,10,1,77690749,13438964,1042327660,10000000000,22929999998848,(1/1000),⟨0,0,0,0,0,651041667,0,65104167⟩⟩
-private theorem uBJu : Valid uALb /\ Priced uALb :=
-  ub9 uALb (by decide +kernel) (ub8 uALb ⟨0,0,651041667,0,0⟩ ⟨0,0,651041667,0,0⟩ (by decide +kernel))
-theorem uDVF:Covers 8 6 9 10 1 (13001/1024) (3281/256):=
-  cover_leaf uALb uBJu.1 uBJu.2
-theorem uDVD:Covers 8 6 9 10 1 (6439/512) (3281/256):= (join uDVE uDVF)
-def uALc:Plan:=⟨(3281/256),(74448821/4194300),0,6,8,6,9,10,1,70883519,18612206,934293618,10000000000,17658750000384,(1/1000),⟨0,0,0,0,0,1296657986,0,129665799⟩⟩
-private theorem uBJv : Valid uALc /\ Priced uALc :=
-  ub9 uALc (by decide +kernel) (ub8 uALc ⟨0,0,1296657986,0,0⟩ ⟨0,0,1296657986,0,0⟩ (by decide +kernel))
-theorem uDVG:Covers 8 6 9 10 1 (3281/256) (74448821/4194300):=
-  cover_leaf uALc uBJv.1 uBJv.2
-theorem uBip:Covers 8 6 9 10 1 (527/50) (74448821/4194300):= (join (join (join uDVA (join uDVH uDVK)) (join uDVN (join uDVQ uDVT))) (join (join uDVW (join uDVZ uDVc)) (join uDVf (join uDVD uDVG))))
+def G8I:Yf:=⟨(10485748/1048575),(5426375113/536870400),2,6,8,4,7,10,0,78359929,10598389,1139756673,10000000000,22530000000512,(2441747458189/688389980053045248),⟨607638889,86805556,86805556,0,992063492,0,992063492,0⟩⟩
+private theorem Q1:Valid G8I/\ jE G8I:=
+  jV G8I (by decide+kernel) (jT G8I ⟨0,0,0,992063492,992063492⟩ ⟨86805556,0,0,992063492,992063492⟩ (by decide+kernel))
+theorem SrP:UO 8 4 7 10 0 (10485748/1048575) (5426375113/536870400):=
+  jR G8I Q1.1 Q1.2
+def G8J:Yf:=⟨(5426375113/536870400),(2615/256),2,10,8,4,7,10,0,101761207,10711030,941346283,10000000000,35238571428736,(708730103117/94759019524128768),⟨2977430556,425347222,425347222,0,25531046,6200397,25531046,620040⟩⟩
+private theorem Q3:Valid G8J/\ jE G8J:=
+  jV G8J (by decide+kernel) (jT G8J ⟨0,0,6200397,25531046,25531043⟩ ⟨425347222,0,6200397,25531046,25531043⟩ (by decide+kernel))
+theorem SrQ:UO 8 4 7 10 0 (5426375113/536870400) (2615/256):=
+  jR G8J Q3.1 Q3.2
+theorem SrO:UO 8 4 7 10 0 (10485748/1048575) (2615/256):=(join SrP SrQ)
+def G8K:Yf:=⟨(2615/256),(2639/256),2,10,8,4,7,10,0,101564599,10809334,937718742,10000000000,35238571428736,(1947986255/260277185544192),⟨2977430556,425347222,425347222,0,25531046,6200397,25531046,620040⟩⟩
+private theorem Q4:Valid G8K/\ jE G8K:=
+  jV G8K (by decide+kernel) (jT G8K ⟨0,0,6200397,25531046,25531043⟩ ⟨425347222,0,6200397,25531046,25531043⟩ (by decide+kernel))
+theorem SrS:UO 8 4 7 10 0 (2615/256) (2639/256):=
+  jR G8K Q4.1 Q4.2
+def G8L:Yf:=⟨(2639/256),(2663/256),2,10,8,4,7,10,0,101367991,10907638,937718742,10000000000,35238571428736,(33086533183/4424712154251264),⟨2977430556,425347222,425347222,0,25531046,6200397,25531046,620040⟩⟩
+private theorem Q6:Valid G8L/\ jE G8L:=
+  jV G8L (by decide+kernel) (jT G8L ⟨0,0,6200397,25531046,25531043⟩ ⟨425347222,0,6200397,25531046,25531043⟩ (by decide+kernel))
+theorem SrT:UO 8 4 7 10 0 (2639/256) (2663/256):=
+  jR G8L Q6.1 Q6.2
+theorem SrR:UO 8 4 7 10 0 (2615/256) (2663/256):=(join SrS SrT)
+def G8M:Yf:=⟨(2663/256),(2687/256),2,10,8,4,7,10,0,101171383,11005942,937718742,10000000000,35238571428736,(33057300031/4424712154251264),⟨2977430556,425347222,425347222,0,25531046,6200397,25531046,620040⟩⟩
+private theorem Q7:Valid G8M/\ jE G8M:=
+  jV G8M (by decide+kernel) (jT G8M ⟨0,0,6200397,25531046,25531043⟩ ⟨425347222,0,6200397,25531046,25531043⟩ (by decide+kernel))
+theorem SrV:UO 8 4 7 10 0 (2663/256) (2687/256):=
+  jR G8M Q7.1 Q7.2
+def G8N:Yf:=⟨(2687/256),(2711/256),2,10,8,4,7,10,0,100974775,11104246,934119050,10000000000,35238571428736,(33028066879/4407726676377600),⟨2977430556,425347222,425347222,0,25531046,6200397,25531046,620040⟩⟩
+private theorem Q8:Valid G8N/\ jE G8N:=
+  jV G8N (by decide+kernel) (jT G8N ⟨0,0,6200397,25531046,25531043⟩ ⟨425347222,0,6200397,25531046,25531043⟩ (by decide+kernel))
+theorem SrW:UO 8 4 7 10 0 (2687/256) (2711/256):=
+  jR G8N Q8.1 Q8.2
+theorem SrU:UO 8 4 7 10 0 (2663/256) (2711/256):=(join SrV SrW)
+def G8O:Yf:=⟨(2711/256),(5469/512),2,10,8,4,7,10,0,100782263,11200502,934119050,10000000000,35206825438208,(32999442751/4407726676377600),⟨2808641975,401234568,401234568,0,0,23423721,0,2342372⟩⟩
+private theorem Q9:Valid G8O/\ jE G8O:=
+  jV G8O (by decide+kernel) (jT G8O ⟨0,0,23423720,0,0⟩ ⟨401234568,0,23423720,0,0⟩ (by decide+kernel))
+theorem SrY:UO 8 4 7 10 0 (2711/256) (5469/512):=
+  jR G8O Q9.1 Q9.2
+def G8P:Yf:=⟨(5469/512),(1379/128),2,10,8,4,7,10,0,100589751,11296758,930546890,10000000000,35206825438208,(116963934163/15611986171658240),⟨2808641975,401234568,401234568,0,0,23423721,0,2342372⟩⟩
+private theorem QL:Valid G8P/\ jE G8P:=
+  jV G8P (by decide+kernel) (jT G8P ⟨0,0,23423720,0,0⟩ ⟨401234568,0,23423720,0,0⟩ (by decide+kernel))
+theorem SrZ:UO 8 4 7 10 0 (5469/512) (1379/128):=
+  jR G8P QL.1 QL.2
+theorem SrX:UO 8 4 7 10 0 (2711/256) (1379/128):=(join SrY SrZ)
+def G8Q:Yf:=⟨(1379/128),(11125/1024),2,10,8,4,7,10,0,100399287,11391990,930546890,10000000000,35206825438208,(350596265849/46835958514974720),⟨2808641975,401234568,401234568,0,0,23423721,0,2342372⟩⟩
+private theorem Qn:Valid G8Q/\ jE G8Q:=
+  jV G8Q (by decide+kernel) (jT G8Q ⟨0,0,23423720,0,0⟩ ⟨401234568,0,23423720,0,0⟩ (by decide+kernel))
+theorem Srb:UO 8 4 7 10 0 (1379/128) (11125/1024):=
+  jR G8Q Qn.1 Qn.2
+def G8R:Yf:=⟨(11125/1024),(5609/512),2,10,8,4,7,10,0,100208823,11487222,930546890,10000000000,35206825438208,(350300729209/46835958514974720),⟨0,0,0,0,0,23423721,0,2342372⟩⟩
+private theorem Qv:Valid G8R/\ jE G8R:=
+  jV G8R (by decide+kernel) (jT G8R ⟨0,0,23423720,0,0⟩ ⟨0,0,23423720,0,0⟩ (by decide+kernel))
+theorem Src:UO 8 4 7 10 0 (11125/1024) (5609/512):=
+  jR G8R Qv.1 Qv.2
+theorem Sra:UO 8 4 7 10 0 (1379/128) (5609/512):=(join Srb Src)
+def G8S:Yf:=⟨(5609/512),(11313/1024),2,10,8,4,7,10,0,100014265,11584501,927001947,10000000000,35206825438208,(1049996520137/139972607075155968),⟨0,0,0,0,0,23423721,0,2342372⟩⟩
+private theorem RK:Valid G8S/\ jE G8S:=
+  jV G8S (by decide+kernel) (jT G8S ⟨0,0,23423720,0,0⟩ ⟨0,0,23423720,0,0⟩ (by decide+kernel))
+theorem Sqe:UO 8 4 7 10 0 (5609/512) (11313/1024):=
+  jR G8S RK.1 RK.2
+def G8T:Yf:=⟨(11313/1024),(713/64),2,10,8,4,7,10,0,99819705,11681781,927001947,10000000000,35206825438208,(349696947779/46657535691718656),⟨0,0,0,0,0,23423721,0,2342372⟩⟩
+private theorem Rd:Valid G8T/\ jE G8T:=
+  jV G8T (by decide+kernel) (jT G8T ⟨0,0,23423720,0,0⟩ ⟨0,0,23423720,0,0⟩ (by decide+kernel))
+theorem Sqf:UO 8 4 7 10 0 (11313/1024) (713/64):=
+  jR G8T Rd.1 Rd.2
+theorem Sqd:UO 8 4 7 10 0 (5609/512) (713/64):=(join Sqe Sqf)
+def G8U:Yf:=⟨(713/64),(11509/1024),2,10,8,4,7,10,0,99612857,11785205,927001947,10000000000,35206825438208,(1045781162143/139972607075155968),⟨0,0,0,0,0,23423721,0,2342372⟩⟩
+private theorem Re:Valid G8U/\ jE G8U:=
+  jV G8U (by decide+kernel) (jT G8U ⟨0,0,23423720,0,0⟩ ⟨0,0,23423720,0,0⟩ (by decide+kernel))
+theorem Sqh:UO 8 4 7 10 0 (713/64) (11509/1024):=
+  jR G8U Re.1 Re.2
+def G8V:Yf:=⟨(11509/1024),(5805/512),2,10,8,4,7,10,0,99406009,11888629,923483910,10000000000,35206825438208,(1044838142111/139441401275351040),⟨0,0,0,0,0,23423721,0,2342372⟩⟩
+private theorem Rf:Valid G8V/\ jE G8V:=
+  jV G8V (by decide+kernel) (jT G8V ⟨0,0,23423720,0,0⟩ ⟨0,0,23423720,0,0⟩ (by decide+kernel))
+theorem Sqi:UO 8 4 7 10 0 (11509/1024) (5805/512):=
+  jR G8V Rf.1 Rf.2
+theorem Sqg:UO 8 4 7 10 0 (713/64) (5805/512):=(join Sqh Sqi)
+def G8W:Yf:=⟨(5805/512),(2929/256),2,10,8,4,7,10,0,99188921,11997173,923483910,10000000000,35206825438208,(1043848437919/139441401275351040),⟨0,0,0,0,0,23423721,0,2342372⟩⟩
+private theorem Rh:Valid G8W/\ jE G8W:=
+  jV G8W (by decide+kernel) (jT G8W ⟨0,0,23423720,0,0⟩ ⟨0,0,23423720,0,0⟩ (by decide+kernel))
+theorem Sqk:UO 8 4 7 10 0 (5805/512) (2929/256):=
+  jR G8W Rh.1 Rh.2
+def G8X:Yf:=⟨(2929/256),(5911/512),2,10,8,4,7,10,0,98971833,12105717,919992474,10000000000,35206825438208,(347619577909/46304737364017152),⟨0,0,0,0,0,23423721,0,2342372⟩⟩
+private theorem Rt:Valid G8X/\ jE G8X:=
+  jV G8X (by decide+kernel) (jT G8X ⟨0,0,23423720,0,0⟩ ⟨0,0,23423720,0,0⟩ (by decide+kernel))
+theorem Sql:UO 8 4 7 10 0 (2929/256) (5911/512):=
+  jR G8X Rt.1 Rt.2
+theorem Sqj:UO 8 4 7 10 0 (5805/512) (5911/512):=(join Sqk Sql)
+def G8Y:Yf:=⟨(5911/512),(1979/100),0,6,8,4,7,10,0,70879679,20751300,880065100,10000000000,17018571432960,(271077227739/118120338214092800),⟨0,0,0,0,0,1481894841,0,148189484⟩⟩
+private theorem Rv:Valid G8Y/\ jE G8Y:=
+  jV G8Y (by decide+kernel) (jT G8Y ⟨0,0,1481894840,0,0⟩ ⟨0,0,1481894840,0,0⟩ (by decide+kernel))
+theorem Sqm:UO 8 4 7 10 0 (5911/512) (1979/100):=
+  jR G8Y Rv.1 Rv.2
+theorem Rri:UO 8 4 7 10 0 (10485748/1048575) (1979/100):=(join (join (join SrO SrR) (join SrU SrX)) (join (join Sra Sqd) (join Sqg (join Sqj Sqm))))
+def G8Z:Yf:=⟨(527/50),(136081/12800),2,10,8,6,9,10,1,100887777,11147745,934119050,10000000000,35241249998080,(264121050911/35261813411020800),⟨2993706597,425347222,430772569,0,25531046,30956393,0,542535⟩⟩
+private theorem S0:Valid G8Z/\ jE G8Z:=
+  jV G8Z (by decide+kernel) (jT G8Z ⟨0,0,30956393,0,25531043⟩ ⟨430772569,0,25531049,0,25531046⟩ (by decide+kernel))
+theorem Sro:UO 8 6 9 10 1 (527/50) (136081/12800):=
+  jR G8Z S0.1 S0.2
+def G8a:Yf:=⟨(136081/12800),(2745/256),2,10,8,6,9,10,1,100696247,11243510,934119050,10000000000,35241249998080,(32986653247/4407726676377600),⟨2993706597,425347222,430772569,0,25531046,30956393,0,542535⟩⟩
+private theorem S3:Valid G8a/\ jE G8a:=
+  jV G8a (by decide+kernel) (jT G8a ⟨0,0,30956393,0,25531043⟩ ⟨430772569,0,25531049,0,25531046⟩ (by decide+kernel))
+theorem Srp:UO 8 6 9 10 1 (136081/12800) (2745/256):=
+  jR G8a S3.1 S3.2
+theorem Srn:UO 8 6 9 10 1 (527/50) (2745/256):=(join Sro Srp)
+def G8e:Yf:=⟨(2745/256),(11073/1024),2,10,8,6,9,10,1,100505783,11338742,930546890,10000000000,35241249998080,(1052284536427/140507875544924160),⟨2993706597,425347222,430772569,0,25531046,30956393,0,542535⟩⟩
+private theorem SS:Valid G8e/\ jE G8e:=
+  jV G8e (by decide+kernel) (jT G8e ⟨0,0,30956393,0,25531043⟩ ⟨430772569,0,25531049,0,25531046⟩ (by decide+kernel))
+theorem Srv:UO 8 6 9 10 1 (2745/256) (11073/1024):=
+  jR G8e SS.1 SS.2
+def G8f:Yf:=⟨(11073/1024),(5583/512),2,10,8,6,9,10,1,100315319,11433974,930546890,10000000000,35216944440832,(1051397926507/140507875544924160),⟨2870129244,401234568,421730324,0,0,20495756,0,2049576⟩⟩
+private theorem SW:Valid G8f/\ jE G8f:=
+  jV G8f (by decide+kernel) (jT G8f ⟨0,0,20495756,0,0⟩ ⟨421730324,0,4,0,0⟩ (by decide+kernel))
+theorem Srw:UO 8 6 9 10 1 (11073/1024) (5583/512):=
+  jR G8f SW.1 SW.2
+theorem Sru:UO 8 6 9 10 1 (2745/256) (5583/512):=(join Srv Srw)
+def G8g:Yf:=⟨(5583/512),(11259/1024),2,10,8,6,9,10,1,100124855,11529206,930546890,10000000000,35216944440576,(1050511316587/140507875544924160),⟨61487269,0,20495756,0,0,20495756,0,2049576⟩⟩
+private theorem Sm:Valid G8g/\ jE G8g:=
+  jV G8g (by decide+kernel) (jT G8g ⟨0,0,20495756,0,0⟩ ⟨20495756,0,4,0,0⟩ (by decide+kernel))
+theorem Sry:UO 8 6 9 10 1 (5583/512) (11259/1024):=
+  jR G8g Sm.1 Sm.2
+def G8h:Yf:=⟨(11259/1024),(1419/128),2,10,8,6,9,10,1,99934393,11624437,927001947,10000000000,35241249996096,(1049624715977/139972607075155968),⟨16276042,0,5425347,0,25531046,30956393,0,542535⟩⟩
+private theorem Sn:Valid G8h/\ jE G8h:=
+  jV G8h (by decide+kernel) (jT G8h ⟨0,0,30956393,0,25531043⟩ ⟨5425347,0,25531049,0,25531046⟩ (by decide+kernel))
+theorem Srz:UO 8 6 9 10 1 (11259/1024) (1419/128):=
+  jR G8h Sn.1 Sn.2
+theorem Srx:UO 8 6 9 10 1 (5583/512) (1419/128):=(join Sry Srz)
+def G8i:Yf:=⟨(1419/128),(5725/512),2,10,8,6,9,10,1,99733689,11724789,927001947,10000000000,35241249996096,(116521159873/15552511897239552),⟨16276042,0,5425347,0,25531046,30956393,0,542535⟩⟩
+private theorem P8:Valid G8i/\ jE G8i:=
+  jV G8i (by decide+kernel) (jT G8i ⟨0,0,30956393,0,25531043⟩ ⟨5425347,0,25531049,0,25531046⟩ (by decide+kernel))
+theorem Sr1:UO 8 6 9 10 1 (1419/128) (5725/512):=
+  jR G8i P8.1 P8.2
+def G8j:Yf:=⟨(5725/512),(2887/256),2,10,8,6,9,10,1,99532985,11825141,923483910,10000000000,35241249996096,(209083405139/27888280255070208),⟨16276042,0,5425347,0,25531046,30956393,0,542535⟩⟩
+private theorem P9:Valid G8j/\ jE G8j:=
+  jV G8j (by decide+kernel) (jT G8j ⟨0,0,30956393,0,25531043⟩ ⟨5425347,0,25531049,0,25531046⟩ (by decide+kernel))
+theorem Sr2:UO 8 6 9 10 1 (5725/512) (2887/256):=
+  jR G8j P9.1 P9.2
+theorem Sr0:UO 8 6 9 10 1 (1419/128) (2887/256):=(join Sr1 Sr2)
+def G8k:Yf:=⟨(2887/256),(11651/1024),2,10,8,6,9,10,1,99322041,11930613,923483910,10000000000,35241249995520,(348151777333/46480467091783680),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
+private theorem PL:Valid G8k/\ jE G8k:=
+  jV G8k (by decide+kernel) (jT G8k ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide+kernel))
+theorem Sr4:UO 8 6 9 10 1 (2887/256) (11651/1024):=
+  jR G8k PL.1 PL.2
+def G8l:Yf:=⟨(11651/1024),(5877/512),2,10,8,6,9,10,1,99111097,12036085,923483910,10000000000,35241249995520,(1043493638303/139441401275351040),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
+private theorem PR:Valid G8l/\ jE G8l:=
+  jV G8l (by decide+kernel) (jT G8l ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide+kernel))
+theorem Sr5:UO 8 6 9 10 1 (11651/1024) (5877/512):=
+  jR G8l PR.1 PR.2
+theorem Sr3:UO 8 6 9 10 1 (2887/256) (5877/512):=(join Sr4 Sr5)
+def G8m:Yf:=⟨(5877/512),(11861/1024),2,10,8,6,9,10,1,98891961,12145653,919992474,10000000000,35241249995520,(115832733031/15434912454672384),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
+private theorem Pe:Valid G8m/\ jE G8m:=
+  jV G8m (by decide+kernel) (jT G8m ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide+kernel))
+theorem Sr7:UO 8 6 9 10 1 (5877/512) (11861/1024):=
+  jR G8m Pe.1 Pe.2
+def G8n:Yf:=⟨(11861/1024),(187/16),2,10,8,6,9,10,1,98672825,12255221,919992474,10000000000,35241249995520,(1041495556255/138914212092051456),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
+private theorem Pn:Valid G8n/\ jE G8n:=
+  jV G8n (by decide+kernel) (jT G8n ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide+kernel))
+theorem Sr8:UO 8 6 9 10 1 (11861/1024) (187/16):=
+  jR G8n Pn.1 Pn.2
+theorem Sr6:UO 8 6 9 10 1 (5877/512) (187/16):=(join Sr7 Sr8)
+def G8o:Yf:=⟨(187/16),(12079/1024),2,10,8,6,9,10,1,98445497,12368885,916527340,10000000000,35241249995520,(2076350407021/276781988755537920),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
+private theorem Po:Valid G8o/\ jE G8o:=
+  jV G8o (by decide+kernel) (jT G8o ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide+kernel))
+theorem SsA:UO 8 6 9 10 1 (187/16) (12079/1024):=
+  jR G8o Po.1 Po.2
+def G8p:Yf:=⟨(12079/1024),(6095/512),2,10,8,6,9,10,1,98218169,12482549,916527340,10000000000,35241249995520,(414864693065/55356397751107584),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
+private theorem Pq:Valid G8p/\ jE G8p:=
+  jV G8p (by decide+kernel) (jT G8p ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide+kernel))
+theorem SsB:UO 8 6 9 10 1 (12079/1024) (6095/512):=
+  jR G8p Pq.1 Pq.2
+theorem Sr9:UO 8 6 9 10 1 (187/16) (6095/512):=(join SsA SsB)
+def G8q:Yf:=⟨(6095/512),(769/64),2,10,8,6,9,10,1,97984699,12599284,913088210,10000000000,35241249995520,(1657793407403/220594725017616384),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
+private theorem Py:Valid G8q/\ jE G8q:=
+  jV G8q (by decide+kernel) (jT G8q ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide+kernel))
+theorem SsD:UO 8 6 9 10 1 (6095/512) (769/64):=
+  jR G8q Py.1 Py.2
+def G8r:Yf:=⟨(769/64),(6209/512),2,10,8,6,9,10,1,97751227,12716020,913088210,10000000000,35241249995520,(8280640141399/1102973625088081920),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
+private theorem Q0:Valid G8r/\ jE G8r:=
+  jV G8r (by decide+kernel) (jT G8r ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide+kernel))
+theorem SsE:UO 8 6 9 10 1 (769/64) (6209/512):=
+  jR G8r Q0.1 Q0.2
+theorem SsC:UO 8 6 9 10 1 (6095/512) (6209/512):=(join SsD SsE)
+def G8s:Yf:=⟨(6209/512),(12533/1024),2,10,8,6,9,10,1,97515707,12833780,913088210,10000000000,35241249995520,(687856226611/91914468757340160),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
+private theorem TT:Valid G8s/\ jE G8s:=
+  jV G8s (by decide+kernel) (jT G8s ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide+kernel))
+theorem SsG:UO 8 6 9 10 1 (6209/512) (12533/1024):=
+  jR G8s TT.1 TT.2
+def G8t:Yf:=⟨(12533/1024),(1581/128),2,10,8,6,9,10,1,97280187,12951540,909674793,10000000000,35241249995520,(687170981171/91570862951497728),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
+private theorem Td:Valid G8t/\ jE G8t:=
+  jV G8t (by decide+kernel) (jT G8t ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide+kernel))
+theorem SsH:UO 8 6 9 10 1 (12533/1024) (1581/128):=
+  jR G8t Td.1 Td.2
+theorem SsF:UO 8 6 9 10 1 (6209/512) (1581/128):=(join SsG SsH)
+def G8u:Yf:=⟨(1581/128),(12763/1024),2,10,8,6,9,10,1,97044667,13069300,909674793,10000000000,35241249995520,(76276192859/10174540327944192),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
+private theorem Te:Valid G8u/\ jE G8u:=
+  jV G8u (by decide+kernel) (jT G8u ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide+kernel))
+theorem SsJ:UO 8 6 9 10 1 (1581/128) (12763/1024):=
+  jR G8u Te.1 Te.2
+def G8v:Yf:=⟨(12763/1024),(6439/512),2,10,8,6,9,10,1,96809147,13187060,906286802,10000000000,35241249995520,(685800490291/91229816610619392),⟨0,0,0,0,25531046,30956393,0,542535⟩⟩
+private theorem Tf:Valid G8v/\ jE G8v:=
+  jV G8v (by decide+kernel) (jT G8v ⟨0,0,30956393,0,25531043⟩ ⟨0,0,30956393,0,25531043⟩ (by decide+kernel))
+theorem SsK:UO 8 6 9 10 1 (12763/1024) (6439/512):=
+  jR G8v Tf.1 Tf.2
+theorem SsI:UO 8 6 9 10 1 (1581/128) (6439/512):=(join SsJ SsK)
+def G8b:Yf:=⟨(6439/512),(13001/1024),1,8,8,6,9,10,1,77811821,13313012,1046615203,10000000000,22929999998848,(2048527080457/632134415866134528),⟨0,0,0,0,0,651041667,0,65104167⟩⟩
+private theorem S5:Valid G8b/\ jE G8b:=
+  jV G8b (by decide+kernel) (jT G8b ⟨0,0,651041667,0,0⟩ ⟨0,0,651041667,0,0⟩ (by decide+kernel))
+theorem Srr:UO 8 6 9 10 1 (6439/512) (13001/1024):=
+  jR G8b S5.1 S5.2
+def G8c:Yf:=⟨(13001/1024),(3281/256),1,8,8,6,9,10,1,77685869,13438964,1042132908,10000000000,22929999998848,(2047115032585/629427200336068608),⟨0,0,0,0,0,651041667,0,65104167⟩⟩
+private theorem SE:Valid G8c/\ jE G8c:=
+  jV G8c (by decide+kernel) (jT G8c ⟨0,0,651041667,0,0⟩ ⟨0,0,651041667,0,0⟩ (by decide+kernel))
+theorem Srs:UO 8 6 9 10 1 (13001/1024) (3281/256):=
+  jR G8c SE.1 SE.2
+theorem Srq:UO 8 6 9 10 1 (6439/512) (3281/256):=(join Srr Srs)
+def G8d:Yf:=⟨(3281/256),(74448821/4194300),0,6,8,6,9,10,1,70879679,18612206,934119050,10000000000,17658750000384,(271077227739/125375336572518400),⟨0,0,0,0,0,1296657986,0,129665799⟩⟩
+private theorem SF:Valid G8d/\ jE G8d:=
+  jV G8d (by decide+kernel) (jT G8d ⟨0,0,1296657986,0,0⟩ ⟨0,0,1296657986,0,0⟩ (by decide+kernel))
+theorem Srt:UO 8 6 9 10 1 (3281/256) (74448821/4194300):=
+  jR G8d SF.1 SF.2
+theorem Rrj:UO 8 6 9 10 1 (527/50) (74448821/4194300):=(join (join (join Srn (join Sru Srx)) (join Sr0 (join Sr3 Sr6))) (join (join Sr9 (join SsC SsF)) (join SsI (join Srq Srt))))
 end ProximityPrize.SubmissionBinaryLower.uje
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.uje
 open ubl
 open ubi uke
-open ukM (A mult mult_le)
+open ukM (A mult Bc1)
 open scoped BigOperators
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 2000
@@ -1125,9 +1131,9 @@ open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open ubl
 open ubi ubw ucq
 open ubt unw ueS uck ucK
-open ukq (localWeight)
+open ukq (A1d)
 open up4 (Model)
-open ukM (A mult mult_le)
+open ukM (A mult Bc1)
 open ubx (ufs)
 open BCHKSSubstitutionVanish
 open scoped BigOperators
@@ -1136,217 +1142,217 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
-def uANc:Plan:=⟨(14680048/1048575),(15134081951/1073740800),2,12,12,10,13,14,0,105444993,14779377,820854837,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,4755890741,0,0⟩⟩
-private theorem uBLv : Valid uANc /\ Priced uANc :=
-  ub9 uANc (by decide +kernel) (ub8 uANc ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYD:Covers 12 10 13 14 0 (14680048/1048575) (15134081951/1073740800):=
-  cover_leaf uANc uBLv.1 uBLv.2
-def uANd:Plan:=⟨(15134081951/1073740800),(7265/512),2,12,12,10,13,14,0,105246335,14878706,818095658,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBLw : Valid uANd /\ Priced uANd :=
-  ub9 uANd (by decide +kernel) (ub8 uANd ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYE:Covers 12 10 13 14 0 (15134081951/1073740800) (7265/512):=
-  cover_leaf uANd uBLw.1 uBLw.2
-theorem uDYC:Covers 12 10 13 14 0 (14680048/1048575) (7265/512):= (join uDYD uDYE)
-def uANv:Plan:=⟨(7265/512),(457/32),2,12,12,10,13,14,0,105053823,14974962,818095658,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBME : Valid uANv /\ Priced uANv :=
-  ub9 uANv (by decide +kernel) (ub8 uANv ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYf:Covers 12 10 13 14 0 (7265/512) (457/32):=
-  cover_leaf uANv uBME.1 uBME.2
-def uANw:Plan:=⟨(457/32),(7359/512),2,12,12,10,13,14,0,104861311,15071218,818095658,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMF : Valid uANw /\ Priced uANw :=
-  ub9 uANw (by decide +kernel) (ub8 uANw ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYg:Covers 12 10 13 14 0 (457/32) (7359/512):=
-  cover_leaf uANw uBMF.1 uBMF.2
-theorem uDYe:Covers 12 10 13 14 0 (7265/512) (7359/512):= (join uDYf uDYg)
-def uANx:Plan:=⟨(7359/512),(14809/1024),2,12,12,10,13,14,0,104674943,15164402,815354966,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMG : Valid uANx /\ Priced uANx :=
-  ub9 uANx (by decide +kernel) (ub8 uANx ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYi:Covers 12 10 13 14 0 (7359/512) (14809/1024):=
-  cover_leaf uANx uBMG.1 uBMG.2
-def uANy:Plan:=⟨(14809/1024),(3725/256),2,12,12,10,13,14,0,104488575,15257586,815354966,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMH : Valid uANy /\ Priced uANy :=
-  ub9 uANy (by decide +kernel) (ub8 uANy ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYj:Covers 12 10 13 14 0 (14809/1024) (3725/256):=
-  cover_leaf uANy uBMH.1 uBMH.2
-theorem uDYh:Covers 12 10 13 14 0 (7359/512) (3725/256):= (join uDYi uDYj)
-def uANz:Plan:=⟨(3725/256),(3747/256),2,12,12,10,13,14,0,104308351,15347698,812632577,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMI : Valid uANz /\ Priced uANz :=
-  ub9 uANz (by decide +kernel) (ub8 uANz ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYl:Covers 12 10 13 14 0 (3725/256) (3747/256):=
-  cover_leaf uANz uBMI.1 uBMI.2
-def uAN0:Plan:=⟨(3747/256),(3769/256),2,12,12,10,13,14,0,104128127,15437810,812632577,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMJ : Valid uAN0 /\ Priced uAN0 :=
-  ub9 uAN0 (by decide +kernel) (ub8 uAN0 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYm:Covers 12 10 13 14 0 (3747/256) (3769/256):=
-  cover_leaf uAN0 uBMJ.1 uBMJ.2
-theorem uDYk:Covers 12 10 13 14 0 (3725/256) (3769/256):= (join uDYl uDYm)
-def uAN1:Plan:=⟨(3769/256),(15159/1024),2,12,12,10,13,14,0,103958143,15522802,812632577,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMK : Valid uAN1 /\ Priced uAN1 :=
-  ub9 uAN1 (by decide +kernel) (ub8 uAN1 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYo:Covers 12 10 13 14 0 (3769/256) (15159/1024):=
-  cover_leaf uAN1 uBMK.1 uBMK.2
-def uAN2:Plan:=⟨(15159/1024),(7621/512),2,12,12,10,13,14,0,103788159,15607794,809928306,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBML : Valid uAN2 /\ Priced uAN2 :=
-  ub9 uAN2 (by decide +kernel) (ub8 uAN2 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYp:Covers 12 10 13 14 0 (15159/1024) (7621/512):=
-  cover_leaf uAN2 uBML.1 uBML.2
-theorem uDYn:Covers 12 10 13 14 0 (3769/256) (7621/512):= (join uDYo uDYp)
-def uAN3:Plan:=⟨(7621/512),(15321/1024),2,12,12,10,13,14,0,103626367,15688690,809928306,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMM : Valid uAN3 /\ Priced uAN3 :=
-  ub9 uAN3 (by decide +kernel) (ub8 uAN3 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYr:Covers 12 10 13 14 0 (7621/512) (15321/1024):=
-  cover_leaf uAN3 uBMM.1 uBMM.2
-def uAN4:Plan:=⟨(15321/1024),(1925/128),2,12,12,10,13,14,0,103464577,15769585,809928306,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMN : Valid uAN4 /\ Priced uAN4 :=
-  ub9 uAN4 (by decide +kernel) (ub8 uAN4 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYs:Covers 12 10 13 14 0 (15321/1024) (1925/128):=
-  cover_leaf uAN4 uBMN.1 uBMN.2
-theorem uDYq:Covers 12 10 13 14 0 (7621/512) (1925/128):= (join uDYr uDYs)
-def uAN5:Plan:=⟨(1925/128),(15475/1024),2,12,12,10,13,14,0,103310977,15846385,809928306,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMO : Valid uAN5 /\ Priced uAN5 :=
-  ub9 uAN5 (by decide +kernel) (ub8 uAN5 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYu:Covers 12 10 13 14 0 (1925/128) (15475/1024):=
-  cover_leaf uAN5 uBMO.1 uBMO.2
-def uAN6:Plan:=⟨(15475/1024),(7775/512),2,12,12,10,13,14,0,103157377,15923185,807241974,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMP : Valid uAN6 /\ Priced uAN6 :=
-  ub9 uAN6 (by decide +kernel) (ub8 uAN6 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYv:Covers 12 10 13 14 0 (15475/1024) (7775/512):=
-  cover_leaf uAN6 uBMP.1 uBMP.2
-theorem uDYt:Covers 12 10 13 14 0 (1925/128) (7775/512):= (join uDYu uDYv)
-def uAN7:Plan:=⟨(7775/512),(15619/1024),2,12,12,10,13,14,0,103016065,15993841,807241974,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMQ : Valid uAN7 /\ Priced uAN7 :=
-  ub9 uAN7 (by decide +kernel) (ub8 uAN7 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYx:Covers 12 10 13 14 0 (7775/512) (15619/1024):=
-  cover_leaf uAN7 uBMQ.1 uBMQ.2
-def uAN8:Plan:=⟨(15619/1024),(1961/128),2,12,12,10,13,14,0,102874753,16064497,807241974,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMR : Valid uAN8 /\ Priced uAN8 :=
-  ub9 uAN8 (by decide +kernel) (ub8 uAN8 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDYy:Covers 12 10 13 14 0 (15619/1024) (1961/128):=
-  cover_leaf uAN8 uBMR.1 uBMR.2
-theorem uDYw:Covers 12 10 13 14 0 (7775/512) (1961/128):= (join uDYx uDYy)
-def uAN9:Plan:=⟨(1961/128),(1969/128),2,12,12,10,13,14,0,102743681,16130033,804573403,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMS : Valid uAN9 /\ Priced uAN9 :=
-  ub9 uAN9 (by decide +kernel) (ub8 uAN9 ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDY0:Covers 12 10 13 14 0 (1961/128) (1969/128):=
-  cover_leaf uAN9 uBMS.1 uBMS.2
-def uAOA:Plan:=⟨(1969/128),(1977/128),2,12,12,10,13,14,0,102612609,16195569,804573403,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMT : Valid uAOA /\ Priced uAOA :=
-  ub9 uAOA (by decide +kernel) (ub8 uAOA ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDY1:Covers 12 10 13 14 0 (1969/128) (1977/128):=
-  cover_leaf uAOA uBMT.1 uBMT.2
-theorem uDYz:Covers 12 10 13 14 0 (1961/128) (1977/128):= (join uDY0 uDY1)
-def uAOB:Plan:=⟨(1977/128),(3969/256),2,12,12,10,13,14,0,102489729,16257009,804573403,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMU : Valid uAOB /\ Priced uAOB :=
-  ub9 uAOB (by decide +kernel) (ub8 uAOB ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDY3:Covers 12 10 13 14 0 (1977/128) (3969/256):=
-  cover_leaf uAOB uBMU.1 uBMU.2
-def uAOC:Plan:=⟨(3969/256),(249/16),2,12,12,10,13,14,0,102366849,16318449,804573403,10000000000,42780000000000,(1/1000),⟨0,0,0,0,0,0,0,0⟩⟩
-private theorem uBMV : Valid uAOC /\ Priced uAOC :=
-  ub9 uAOC (by decide +kernel) (ub8 uAOC ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide +kernel))
-theorem uDY4:Covers 12 10 13 14 0 (3969/256) (249/16):=
-  cover_leaf uAOC uBMV.1 uBMV.2
-theorem uDY2:Covers 12 10 13 14 0 (1977/128) (249/16):= (join uDY3 uDY4)
-def uANe:Plan:=⟨(249/16),(1999/128),1,10,12,10,13,14,0,80660880,16375793,930720790,10000000000,27962916672768,(1/1000),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
-private theorem uBLx : Valid uANe /\ Priced uANe :=
-  ub9 uANe (by decide +kernel) (ub8 uANe ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYG:Covers 12 10 13 14 0 (249/16) (1999/128):=
-  cover_leaf uANe uBLx.1 uBLx.2
-def uANf:Plan:=⟨(1999/128),(1003/64),1,10,12,10,13,14,0,80603536,16433137,927175184,10000000000,27962916672768,(1/1000),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
-private theorem uBLy : Valid uANf /\ Priced uANf :=
-  ub9 uANf (by decide +kernel) (ub8 uANf ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYH:Covers 12 10 13 14 0 (1999/128) (1003/64):=
-  cover_leaf uANf uBLy.1 uBLy.2
-theorem uDYF:Covers 12 10 13 14 0 (249/16) (1003/64):= (join uDYG uDYH)
-def uANg:Plan:=⟨(1003/64),(8057/512),1,10,12,10,13,14,0,80535952,16500721,927175184,10000000000,27962916672768,(1/1000),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
-private theorem uBLz : Valid uANg /\ Priced uANg :=
-  ub9 uANg (by decide +kernel) (ub8 uANg ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYJ:Covers 12 10 13 14 0 (1003/64) (8057/512):=
-  cover_leaf uANg uBLz.1 uBLz.2
-def uANh:Plan:=⟨(8057/512),(4045/256),1,10,12,10,13,14,0,80468368,16568305,927175184,10000000000,27962916672768,(1/1000),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
-private theorem uBL0 : Valid uANh /\ Priced uANh :=
-  ub9 uANh (by decide +kernel) (ub8 uANh ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYK:Covers 12 10 13 14 0 (8057/512) (4045/256):=
-  cover_leaf uANh uBL0.1 uBL0.2
-theorem uDYI:Covers 12 10 13 14 0 (1003/64) (4045/256):= (join uDYJ uDYK)
-def uANi:Plan:=⟨(4045/256),(127/8),1,10,12,10,13,14,0,80390544,16646129,923656490,10000000000,27962916672768,(1/1000),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
-private theorem uBL1 : Valid uANi /\ Priced uANi :=
-  ub9 uANi (by decide +kernel) (ub8 uANi ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYM:Covers 12 10 13 14 0 (4045/256) (127/8):=
-  cover_leaf uANi uBL1.1 uBL1.2
-def uANj:Plan:=⟨(127/8),(4083/256),1,10,12,10,13,14,0,80312720,16723953,923656490,10000000000,27962916672768,(1/1000),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
-private theorem uBL2 : Valid uANj /\ Priced uANj :=
-  ub9 uANj (by decide +kernel) (ub8 uANj ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYN:Covers 12 10 13 14 0 (127/8) (4083/256):=
-  cover_leaf uANj uBL2.1 uBL2.2
-theorem uDYL:Covers 12 10 13 14 0 (4045/256) (4083/256):= (join uDYM uDYN)
-def uANk:Plan:=⟨(4083/256),(16419/1024),1,10,12,10,13,14,0,80223633,16813040,920164402,10000000000,27962916672768,(1/1000),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
-private theorem uBL3 : Valid uANk /\ Priced uANk :=
-  ub9 uANk (by decide +kernel) (ub8 uANk ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYP:Covers 12 10 13 14 0 (4083/256) (16419/1024):=
-  cover_leaf uANk uBL3.1 uBL3.2
-def uANl:Plan:=⟨(16419/1024),(8253/512),1,10,12,10,13,14,0,80134545,16902128,920164402,10000000000,27962916672768,(1/1000),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
-private theorem uBL4 : Valid uANl /\ Priced uANl :=
-  ub9 uANl (by decide +kernel) (ub8 uANl ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYQ:Covers 12 10 13 14 0 (16419/1024) (8253/512):=
-  cover_leaf uANl uBL4.1 uBL4.2
-theorem uDYO:Covers 12 10 13 14 0 (4083/256) (8253/512):= (join uDYP uDYQ)
-def uANm:Plan:=⟨(8253/512),(16603/1024),1,10,12,10,13,14,0,80035217,17001456,916698619,10000000000,27962916672768,(1/1000),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
-private theorem uBL5 : Valid uANm /\ Priced uANm :=
-  ub9 uANm (by decide +kernel) (ub8 uANm ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYS:Covers 12 10 13 14 0 (8253/512) (16603/1024):=
-  cover_leaf uANm uBL5.1 uBL5.2
-def uANn:Plan:=⟨(16603/1024),(4175/256),1,10,12,10,13,14,0,79935889,17100784,916698619,10000000000,27962916672768,(1/1000),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
-private theorem uBL6 : Valid uANn /\ Priced uANn :=
-  ub9 uANn (by decide +kernel) (ub8 uANn ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYT:Covers 12 10 13 14 0 (16603/1024) (4175/256):=
-  cover_leaf uANn uBL6.1 uBL6.2
-theorem uDYR:Covers 12 10 13 14 0 (8253/512) (4175/256):= (join uDYS uDYT)
-def uANo:Plan:=⟨(4175/256),(8403/512),1,10,12,10,13,14,0,79827345,17209328,913258847,10000000000,27962916672768,(1/1000),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
-private theorem uBL7 : Valid uANo /\ Priced uANo :=
-  ub9 uANo (by decide +kernel) (ub8 uANo ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYV:Covers 12 10 13 14 0 (4175/256) (8403/512):=
-  cover_leaf uANo uBL7.1 uBL7.2
-def uANp:Plan:=⟨(8403/512),(1057/64),1,10,12,10,13,14,0,79718801,17317872,909844792,10000000000,27962916672768,(1/1000),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
-private theorem uBL8 : Valid uANp /\ Priced uANp :=
-  ub9 uANp (by decide +kernel) (ub8 uANp ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYW:Covers 12 10 13 14 0 (8403/512) (1057/64):=
-  cover_leaf uANp uBL8.1 uBL8.2
-theorem uDYU:Covers 12 10 13 14 0 (4175/256) (1057/64):= (join uDYV uDYW)
-def uANq:Plan:=⟨(1057/64),(17031/1024),1,10,12,10,13,14,0,79596945,17439728,909844792,10000000000,27962916672768,(1/1000),⟨0,0,0,0,0,382306134,0,27307581⟩⟩
-private theorem uBL9 : Valid uANq /\ Priced uANq :=
-  ub9 uANq (by decide +kernel) (ub8 uANq ⟨0,0,382306134,0,0⟩ ⟨0,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYY:Covers 12 10 13 14 0 (1057/64) (17031/1024):=
-  cover_leaf uANq uBL9.1 uBL9.2
-def uANr:Plan:=⟨(17031/1024),(8575/512),1,10,12,10,13,14,0,79475089,17561584,906456168,10000000000,27962916672768,(1/1000),⟨0,0,0,0,0,382306134,0,27307581⟩⟩
-private theorem uBMA : Valid uANr /\ Priced uANr :=
-  ub9 uANr (by decide +kernel) (ub8 uANr ⟨0,0,382306134,0,0⟩ ⟨0,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYZ:Covers 12 10 13 14 0 (17031/1024) (8575/512):=
-  cover_leaf uANr uBMA.1 uBMA.2
-theorem uDYX:Covers 12 10 13 14 0 (1057/64) (8575/512):= (join uDYY uDYZ)
-def uANs:Plan:=⟨(8575/512),(17293/1024),1,10,12,10,13,14,0,79328657,17708016,903092691,10000000000,27962916672768,(1/1000),⟨0,0,0,0,0,382306134,0,27307581⟩⟩
-private theorem uBMB : Valid uANs /\ Priced uANs :=
-  ub9 uANs (by decide +kernel) (ub8 uANs ⟨0,0,382306134,0,0⟩ ⟨0,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYb:Covers 12 10 13 14 0 (8575/512) (17293/1024):=
-  cover_leaf uANs uBMB.1 uBMB.2
-def uANt:Plan:=⟨(17293/1024),(4359/256),1,10,12,10,13,14,0,79182226,17854447,899754083,10000000000,27962916672768,(1/1000),⟨0,0,0,0,0,382306134,0,27307581⟩⟩
-private theorem uBMC : Valid uANt /\ Priced uANt :=
-  ub9 uANt (by decide +kernel) (ub8 uANt ⟨0,0,382306134,0,0⟩ ⟨0,0,382306134,0,0⟩ (by decide +kernel))
-theorem uDYc:Covers 12 10 13 14 0 (17293/1024) (4359/256):=
-  cover_leaf uANt uBMC.1 uBMC.2
-theorem uDYa:Covers 12 10 13 14 0 (8575/512) (4359/256):= (join uDYb uDYc)
-def uANu:Plan:=⟨(4359/256),(82837421/4194300),0,6,12,10,13,14,0,70883519,20709356,880229565,10000000000,20317499998720,(1/1000),⟨0,0,0,0,0,1078559028,0,77039931⟩⟩
-private theorem uBMD : Valid uANu /\ Priced uANu :=
-  ub9 uANu (by decide +kernel) (ub8 uANu ⟨0,0,1078559028,0,0⟩ ⟨0,0,1078559028,0,0⟩ (by decide +kernel))
-theorem uDYd:Covers 12 10 13 14 0 (4359/256) (82837421/4194300):=
-  cover_leaf uANu uBMD.1 uBMD.2
-theorem uBiw:Covers 12 10 13 14 0 (14680048/1048575) (82837421/4194300):= (join (join (join (join uDYC uDYe) (join uDYh uDYk)) (join (join uDYn uDYq) (join uDYt (join uDYw uDYz)))) (join (join (join uDY2 uDYF) (join uDYI (join uDYL uDYO))) (join (join uDYR uDYU) (join uDYX (join uDYa uDYd)))))
+def HAw:Yf:=⟨(14680048/1048575),(15134081951/1073740800),2,12,12,10,13,14,0,105437793,14779377,820701465,10000000000,42780000000000,(1285586921821/123921771748392960),⟨0,0,0,0,0,4755890741,0,0⟩⟩
+private theorem ja:Valid HAw/\ jE HAw:=
+  jV HAw (by decide+kernel) (jT HAw ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Suu:UO 12 10 13 14 0 (14680048/1048575) (15134081951/1073740800):=
+  jR HAw ja.1 ja.2
+def HAx:Yf:=⟨(15134081951/1073740800),(7265/512),2,12,12,10,13,14,0,105239135,14878706,817942802,10000000000,42780000000000,(2569120216567/247010455166386176),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem jc:Valid HAx/\ jE HAx:=
+  jV HAx (by decide+kernel) (jT HAx ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Suv:UO 12 10 13 14 0 (15134081951/1073740800) (7265/512):=
+  jR HAx jc.1 jc.2
+theorem Sut:UO 12 10 13 14 0 (14680048/1048575) (7265/512):=(join Suu Suv)
+def HBF:Yf:=⟨(7265/512),(457/32),2,12,12,10,13,14,0,105046623,14974962,817942802,10000000000,42780000000000,(2567130123767/247010455166386176),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem k6:Valid HBF/\ jE HBF:=
+  jV HBF (by decide+kernel) (jT HBF ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SvM:UO 12 10 13 14 0 (7265/512) (457/32):=
+  jR HBF k6.1 k6.2
+def HBG:Yf:=⟨(457/32),(7359/512),2,12,12,10,13,14,0,104854111,15071218,817942802,10000000000,42780000000000,(1137742994531/109782424518393856),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem k7:Valid HBG/\ jE HBG:=
+  jV HBG (by decide+kernel) (jT HBG ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SvN:UO 12 10 13 14 0 (457/32) (7359/512):=
+  jR HBG k7.1 k7.2
+theorem SvL:UO 12 10 13 14 0 (7265/512) (7359/512):=(join SvM SvN)
+def HBH:Yf:=⟨(7359/512),(14809/1024),2,12,12,10,13,14,0,104667743,15164402,815202622,10000000000,42780000000000,(87454194223/8416511060344832),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem k8:Valid HBH/\ jE HBH:=
+  jV HBH (by decide+kernel) (jT HBH ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SvP:UO 12 10 13 14 0 (7359/512) (14809/1024):=
+  jR HBH k8.1 k8.2
+def HBI:Yf:=⟨(14809/1024),(3725/256),2,12,12,10,13,14,0,104481375,15257586,815202622,10000000000,42780000000000,(87389696559/8416511060344832),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem k9:Valid HBI/\ jE HBI:=
+  jV HBI (by decide+kernel) (jT HBI ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SvQ:UO 12 10 13 14 0 (14809/1024) (3725/256):=
+  jR HBI k9.1 k9.2
+theorem SvO:UO 12 10 13 14 0 (7359/512) (3725/256):=(join SvP SvQ)
+def HBJ:Yf:=⟨(3725/256),(3747/256),2,12,12,10,13,14,0,104301151,15347698,812480741,10000000000,42780000000000,(1135255227491/109049319100776448),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem kC:Valid HBJ/\ jE HBJ:=
+  jV HBJ (by decide+kernel) (jT HBJ ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SvS:UO 12 10 13 14 0 (3725/256) (3747/256):=
+  jR HBJ kC.1 kC.2
+def HAL:Yf:=⟨(3747/256),(3769/256),2,12,12,10,13,14,0,104120927,15437810,812480741,10000000000,42780000000000,(1134444399715/109049319100776448),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem kD:Valid HAL/\ jE HAL:=
+  jV HAL (by decide+kernel) (jT HAL ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SvT:UO 12 10 13 14 0 (3747/256) (3769/256):=
+  jR HAL kD.1 kD.2
+theorem SvR:UO 12 10 13 14 0 (3725/256) (3769/256):=(join SvS SvT)
+def HAM:Yf:=⟨(3769/256),(15159/1024),2,12,12,10,13,14,0,103950943,15522802,812480741,10000000000,42780000000000,(1133679641699/109049319100776448),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem kI:Valid HAM/\ jE HAM:=
+  jV HAM (by decide+kernel) (jT HAM ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SvV:UO 12 10 13 14 0 (3769/256) (15159/1024):=
+  jR HAM kI.1 kI.2
+def HAN:Yf:=⟨(15159/1024),(7621/512),2,12,12,10,13,14,0,103780959,15607794,809776976,10000000000,42780000000000,(5087904568669/489088916574437376),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem kL:Valid HAN/\ jE HAN:=
+  jV HAN (by decide+kernel) (jT HAN ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SvW:UO 12 10 13 14 0 (15159/1024) (7621/512):=
+  jR HAN kL.1 kL.2
+theorem SvU:UO 12 10 13 14 0 (3769/256) (7621/512):=(join SvV SvW)
+def HAO:Yf:=⟨(7621/512),(15321/1024),2,12,12,10,13,14,0,103619167,15688690,809776976,10000000000,42780000000000,(5084693806429/489088916574437376),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem kN:Valid HAO/\ jE HAO:=
+  jV HAO (by decide+kernel) (jT HAO ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SvY:UO 12 10 13 14 0 (7621/512) (15321/1024):=
+  jR HAO kN.1 kN.2
+def HAP:Yf:=⟨(15321/1024),(1925/128),2,12,12,10,13,14,0,103457377,15769585,809776976,10000000000,42780000000000,(5081483083879/489088916574437376),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem kR:Valid HAP/\ jE HAP:=
+  jV HAP (by decide+kernel) (jT HAP ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem SvZ:UO 12 10 13 14 0 (15321/1024) (1925/128):=
+  jR HAP kR.1 kR.2
+theorem SvX:UO 12 10 13 14 0 (7621/512) (1925/128):=(join SvY SvZ)
+def HAQ:Yf:=⟨(1925/128),(15475/1024),2,12,12,10,13,14,0,103303777,15846385,809776976,10000000000,42780000000000,(5078434891879/489088916574437376),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem kT:Valid HAQ/\ jE HAQ:=
+  jV HAQ (by decide+kernel) (jT HAQ ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Svb:UO 12 10 13 14 0 (1925/128) (15475/1024):=
+  jR HAQ kT.1 kT.2
+def HAR:Yf:=⟨(15475/1024),(7775/512),2,12,12,10,13,14,0,103150177,15923185,807091145,10000000000,42780000000000,(5075386699879/487466728968683520),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem kV:Valid HAR/\ jE HAR:=
+  jV HAR (by decide+kernel) (jT HAR ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Svc:UO 12 10 13 14 0 (15475/1024) (7775/512):=
+  jR HAR kV.1 kV.2
+theorem Sva:UO 12 10 13 14 0 (1925/128) (7775/512):=(join Svb Svc)
+def HAS:Yf:=⟨(7775/512),(15619/1024),2,12,12,10,13,14,0,103008865,15993841,807091145,10000000000,42780000000000,(5072582363239/487466728968683520),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem kZ:Valid HAS/\ jE HAS:=
+  jV HAS (by decide+kernel) (jT HAS ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Sve:UO 12 10 13 14 0 (7775/512) (15619/1024):=
+  jR HAS kZ.1 kZ.2
+def HAT:Yf:=⟨(15619/1024),(1961/128),2,12,12,10,13,14,0,102867553,16064497,807091145,10000000000,42780000000000,(5069778026599/487466728968683520),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem ka:Valid HAT/\ jE HAT:=
+  jV HAT (by decide+kernel) (jT HAT ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Svf:UO 12 10 13 14 0 (15619/1024) (1961/128):=
+  jR HAT ka.1 ka.2
+theorem Svd:UO 12 10 13 14 0 (7775/512) (1961/128):=(join Sve Svf)
+def HAU:Yf:=⟨(1961/128),(1969/128),2,12,12,10,13,14,0,102736481,16130033,804423073,10000000000,42780000000000,(10114351347185/971710534879543296),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem kb:Valid HAU/\ jE HAU:=
+  jV HAU (by decide+kernel) (jT HAU ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Suf:UO 12 10 13 14 0 (1961/128) (1969/128):=
+  jR HAU kb.1 kb.2
+def HBU:Yf:=⟨(1969/128),(1977/128),2,12,12,10,13,14,0,102605409,16195569,804423073,10000000000,42780000000000,(10109259396593/971710534879543296),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem kc:Valid HBU/\ jE HBU:=
+  jV HBU (by decide+kernel) (jT HBU ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Sug:UO 12 10 13 14 0 (1969/128) (1977/128):=
+  jR HBU kc.1 kc.2
+theorem Svg:UO 12 10 13 14 0 (1961/128) (1977/128):=(join Suf Sug)
+def HBV:Yf:=⟨(1977/128),(3969/256),2,12,12,10,13,14,0,102482529,16257009,804423073,10000000000,42780000000000,(10104485692913/971710534879543296),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem ke:Valid HBV/\ jE HBV:=
+  jV HBV (by decide+kernel) (jT HBV ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Sui:UO 12 10 13 14 0 (1977/128) (3969/256):=
+  jR HBV ke.1 ke.2
+def HBW:Yf:=⟨(3969/256),(249/16),2,12,12,10,13,14,0,102359649,16318449,804423073,10000000000,42780000000000,(10099711989233/971710534879543296),⟨0,0,0,0,0,0,0,0⟩⟩
+private theorem kf:Valid HBW/\ jE HBW:=
+  jV HBW (by decide+kernel) (jT HBW ⟨0,0,0,0,0⟩ ⟨0,0,0,0,0⟩ (by decide+kernel))
+theorem Suj:UO 12 10 13 14 0 (3969/256) (249/16):=
+  jR HBW kf.1 kf.2
+theorem Suh:UO 12 10 13 14 0 (1977/128) (249/16):=(join Sui Suj)
+def HAy:Yf:=⟨(249/16),(1999/128),1,10,12,10,13,14,0,80655680,16375793,930546890,10000000000,27962916672768,(58640581963/14050787554492416),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
+private theorem je:Valid HAy/\ jE HAy:=
+  jV HAy (by decide+kernel) (jT HAy ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide+kernel))
+theorem Sux:UO 12 10 13 14 0 (249/16) (1999/128):=
+  jR HAy je.1 je.2
+def HAz:Yf:=⟨(1999/128),(1003/64),1,10,12,10,13,14,0,80598336,16433137,927001947,10000000000,27962916672768,(97706020733/23328767845859328),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
+private theorem jg:Valid HAz/\ jE HAz:=
+  jV HAz (by decide+kernel) (jT HAz ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide+kernel))
+theorem Suy:UO 12 10 13 14 0 (1999/128) (1003/64):=
+  jR HAz jg.1 jg.2
+theorem Suw:UO 12 10 13 14 0 (249/16) (1003/64):=(join Sux Suy)
+def HA0:Yf:=⟨(1003/64),(8057/512),1,10,12,10,13,14,0,80530752,16500721,927001947,10000000000,27962916672768,(97672687741/23328767845859328),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
+private theorem ji:Valid HA0/\ jE HA0:=
+  jV HA0 (by decide+kernel) (jT HA0 ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide+kernel))
+theorem Su0:UO 12 10 13 14 0 (1003/64) (8057/512):=
+  jR HA0 ji.1 ji.2
+def HA1:Yf:=⟨(8057/512),(4045/256),1,10,12,10,13,14,0,80463168,16568305,927001947,10000000000,27962916672768,(32546451583/7776255948619776),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
+private theorem Xs:Valid HA1/\ jE HA1:=
+  jV HA1 (by decide+kernel) (jT HA1 ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide+kernel))
+theorem Su1:UO 12 10 13 14 0 (8057/512) (4045/256):=
+  jR HA1 Xs.1 Xs.2
+theorem Suz:UO 12 10 13 14 0 (1003/64) (4045/256):=(join Su0 Su1)
+def HA2:Yf:=⟨(4045/256),(127/8),1,10,12,10,13,14,0,80385344,16646129,923483910,10000000000,27962916672768,(292802913911/69720700637675520),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
+private theorem Xv:Valid HA2/\ jE HA2:=
+  jV HA2 (by decide+kernel) (jT HA2 ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide+kernel))
+theorem Su3:UO 12 10 13 14 0 (4045/256) (127/8):=
+  jR HA2 Xv.1 Xv.2
+def HA3:Yf:=⟨(127/8),(4083/256),1,10,12,10,13,14,0,80307520,16723953,923483910,10000000000,27962916672768,(58537552715/13944140127535104),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
+private theorem Xx:Valid HA3/\ jE HA3:=
+  jV HA3 (by decide+kernel) (jT HA3 ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide+kernel))
+theorem Su4:UO 12 10 13 14 0 (127/8) (4083/256):=
+  jR HA3 Xx.1 Xx.2
+theorem Su2:UO 12 10 13 14 0 (4045/256) (4083/256):=(join Su3 Su4)
+def HA4:Yf:=⟨(4083/256),(16419/1024),1,10,12,10,13,14,0,80218433,16813040,919992474,10000000000,27962916672768,(146277974065/34728553023012864),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
+private theorem Xy:Valid HA4/\ jE HA4:=
+  jV HA4 (by decide+kernel) (jT HA4 ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide+kernel))
+theorem Su6:UO 12 10 13 14 0 (4083/256) (16419/1024):=
+  jR HA4 Xy.1 Xy.2
+def HA5:Yf:=⟨(16419/1024),(8253/512),1,10,12,10,13,14,0,80129345,16902128,919992474,10000000000,27962916672768,(146212065649/34728553023012864),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
+private theorem Xz:Valid HA5/\ jE HA5:=
+  jV HA5 (by decide+kernel) (jT HA5 ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide+kernel))
+theorem Su7:UO 12 10 13 14 0 (16419/1024) (8253/512):=
+  jR HA5 Xz.1 Xz.2
+theorem Su5:UO 12 10 13 14 0 (4083/256) (8253/512):=(join Su6 Su7)
+def HA6:Yf:=⟨(8253/512),(16603/1024),1,10,12,10,13,14,0,80030017,17001456,916527340,10000000000,27962916672768,(146138581553/34597748594442240),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
+private theorem Y5:Valid HA6/\ jE HA6:=
+  jV HA6 (by decide+kernel) (jT HA6 ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide+kernel))
+theorem Su9:UO 12 10 13 14 0 (8253/512) (16603/1024):=
+  jR HA6 Y5.1 Y5.2
+def HA7:Yf:=⟨(16603/1024),(4175/256),1,10,12,10,13,14,0,79930689,17100784,916527340,10000000000,27962916672768,(16229455273/3844194288271360),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
+private theorem Y6:Valid HA7/\ jE HA7:=
+  jV HA7 (by decide+kernel) (jT HA7 ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide+kernel))
+theorem SvA:UO 12 10 13 14 0 (16603/1024) (4175/256):=
+  jR HA7 Y6.1 Y6.2
+theorem Su8:UO 12 10 13 14 0 (8253/512) (4175/256):=(join Su9 SvA)
+def HA8:Yf:=⟨(4175/256),(8403/512),1,10,12,10,13,14,0,79822145,17209328,913088210,10000000000,27962916672768,(145984795249/34467925784002560),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
+private theorem Y7:Valid HA8/\ jE HA8:=
+  jV HA8 (by decide+kernel) (jT HA8 ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide+kernel))
+theorem SvC:UO 12 10 13 14 0 (4175/256) (8403/512):=
+  jR HA8 Y7.1 Y7.2
+def HA9:Yf:=⟨(8403/512),(1057/64),1,10,12,10,13,14,0,79713601,17317872,909674793,10000000000,27962916672768,(145904493041/34339073606811648),⟨2625868056,238715278,238715278,0,0,382306134,0,27307581⟩⟩
+private theorem YD:Valid HA9/\ jE HA9:=
+  jV HA9 (by decide+kernel) (jT HA9 ⟨0,0,382306134,0,0⟩ ⟨238715278,0,382306134,0,0⟩ (by decide+kernel))
+theorem SvD:UO 12 10 13 14 0 (8403/512) (1057/64):=
+  jR HA9 YD.1 YD.2
+theorem SvB:UO 12 10 13 14 0 (4175/256) (1057/64):=(join SvC SvD)
+def HBA:Yf:=⟨(1057/64),(17031/1024),1,10,12,10,13,14,0,79591745,17439728,909674793,10000000000,27962916672768,(4654313725495/1098850355417972736),⟨0,0,0,0,0,382306134,0,27307581⟩⟩
+private theorem YE:Valid HBA/\ jE HBA:=
+  jV HBA (by decide+kernel) (jT HBA ⟨0,0,382306134,0,0⟩ ⟨0,0,382306134,0,0⟩ (by decide+kernel))
+theorem SvF:UO 12 10 13 14 0 (1057/64) (17031/1024):=
+  jR HBA YE.1 YE.2
+def HBB:Yf:=⟨(17031/1024),(8575/512),1,10,12,10,13,14,0,79469889,17561584,906286802,10000000000,27962916672768,(4651507991095/1094757799327432704),⟨0,0,0,0,0,382306134,0,27307581⟩⟩
+private theorem jx:Valid HBB/\ jE HBB:=
+  jV HBB (by decide+kernel) (jT HBB ⟨0,0,382306134,0,0⟩ ⟨0,0,382306134,0,0⟩ (by decide+kernel))
+theorem SvG:UO 12 10 13 14 0 (17031/1024) (8575/512):=
+  jR HBB jx.1 jx.2
+theorem SvE:UO 12 10 13 14 0 (1057/64) (8575/512):=(join SvF SvG)
+def HBC:Yf:=⟨(8575/512),(17293/1024),1,10,12,10,13,14,0,79323457,17708016,902923954,10000000000,27962916672768,(4648136394295/1090695614963908608),⟨0,0,0,0,0,382306134,0,27307581⟩⟩
+private theorem jz:Valid HBC/\ jE HBC:=
+  jV HBC (by decide+kernel) (jT HBC ⟨0,0,382306134,0,0⟩ ⟨0,0,382306134,0,0⟩ (by decide+kernel))
+theorem SvI:UO 12 10 13 14 0 (8575/512) (17293/1024):=
+  jR HBC jz.1 jz.2
+def HBD:Yf:=⟨(17293/1024),(4359/256),1,10,12,10,13,14,0,79177026,17854447,899585970,10000000000,27962916672768,(928952964389/217332693061337088),⟨0,0,0,0,0,382306134,0,27307581⟩⟩
+private theorem k3:Valid HBD/\ jE HBD:=
+  jV HBD (by decide+kernel) (jT HBD ⟨0,0,382306134,0,0⟩ ⟨0,0,382306134,0,0⟩ (by decide+kernel))
+theorem SvJ:UO 12 10 13 14 0 (17293/1024) (4359/256):=
+  jR HBD k3.1 k3.2
+theorem SvH:UO 12 10 13 14 0 (8575/512) (4359/256):=(join SvI SvJ)
+def HBE:Yf:=⟨(4359/256),(82837421/4194300),0,6,12,10,13,14,0,70879679,20709356,880065100,10000000000,20317499998720,(271077227739/118120338214092800),⟨0,0,0,0,0,1078559028,0,77039931⟩⟩
+private theorem k5:Valid HBE/\ jE HBE:=
+  jV HBE (by decide+kernel) (jT HBE ⟨0,0,1078559028,0,0⟩ ⟨0,0,1078559028,0,0⟩ (by decide+kernel))
+theorem SvK:UO 12 10 13 14 0 (4359/256) (82837421/4194300):=
+  jR HBE k5.1 k5.2
+theorem Rrq:UO 12 10 13 14 0 (14680048/1048575) (82837421/4194300):=(join (join (join (join Sut SvL) (join SvO SvR)) (join (join SvU SvX) (join Sva (join Svd Svg)))) (join (join (join Suh Suw) (join Suz (join Su2 Su5))) (join (join Su8 SvB) (join SvE (join SvH SvK)))))
 end ProximityPrize.SubmissionBinaryLower.uje
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.uje
 open ubl
 open ubi uke
-open ukM (A mult mult_le)
+open ukM (A mult Bc1)
 open scoped BigOperators
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 2000
@@ -1355,9 +1361,9 @@ open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open ubl
 open ubi ubw ucq
 open ubt unw ueS uck ucK
-open ukq (localWeight)
+open ukq (A1d)
 open up4 (Model)
-open ukM (A mult mult_le)
+open ukM (A mult Bc1)
 open ubx (ufs)
 open BCHKSSubstitutionVanish
 open scoped BigOperators
@@ -1366,78 +1372,78 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
-def uAOp:Plan:=⟨(13631473/1048575),(3520066019/268435200),2,10,10,10,12,13,1,95689311,13750258,899754083,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,4278124599,0,0⟩⟩
-private theorem uBM8 : Valid uAOp /\ Priced uAOp :=
-  ub9 uAOp (by decide +kernel) (ub8 uAOp ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDZs:Covers 10 10 12 13 1 (13631473/1048575) (3520066019/268435200):=
-  cover_leaf uAOp uBM8.1 uBM8.2
-def uAOq:Plan:=⟨(3520066019/268435200),(1693/128),2,10,10,10,12,13,1,95451741,13869043,899754083,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
-private theorem uBM9 : Valid uAOq /\ Priced uAOq :=
-  ub9 uAOq (by decide +kernel) (ub8 uAOq ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDZt:Covers 10 10 12 13 1 (3520066019/268435200) (1693/128):=
-  cover_leaf uAOq uBM9.1 uBM9.2
-theorem uDZr:Covers 10 10 12 13 1 (13631473/1048575) (1693/128):= (join uDZs uDZt)
-def uAOr:Plan:=⟨(1693/128),(1707/128),2,10,10,10,12,13,1,95222365,13983731,896440069,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
-private theorem uBNA : Valid uAOr /\ Priced uAOr :=
-  ub9 uAOr (by decide +kernel) (ub8 uAOr ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDZv:Covers 10 10 12 13 1 (1693/128) (1707/128):=
-  cover_leaf uAOr uBNA.1 uBNA.2
-def uAOs:Plan:=⟨(1707/128),(1721/128),2,10,10,10,12,13,1,94992989,14098419,896440069,10000000000,35260000007744,(1/1000),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
-private theorem uBNB : Valid uAOs /\ Priced uAOs :=
-  ub9 uAOs (by decide +kernel) (ub8 uAOs ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide +kernel))
-theorem uDZw:Covers 10 10 12 13 1 (1707/128) (1721/128):=
-  cover_leaf uAOs uBNB.1 uBNB.2
-theorem uDZu:Covers 10 10 12 13 1 (1693/128) (1721/128):= (join uDZv uDZw)
-def uAOta:Plan:=⟨(1721/128),(867/64),2,10,10,10,12,13,1,94779997,14204915,893150378,10000000000,35240526489152,(1/1000),⟨0,0,0,0,25997453,25997453,5939327,456871⟩⟩
-private theorem uAOta_ok68 : Valid uAOta /\ Priced uAOta :=
-  ub9 uAOta (by decide +kernel) (ub8 uAOta ⟨0,0,25997449,5939327,25997453⟩ ⟨0,0,25997449,5939327,25997453⟩ (by decide +kernel))
-theorem uAOta_cover:Covers 10 10 12 13 1 (1721/128) (867/64):=
-  cover_leaf uAOta uAOta_ok68.1 uAOta_ok68.2
-def uAOtb:Plan:=⟨(867/64),(683/50),2,10,10,10,12,13,1,94542757,14323535,893150378,10000000000,35240526489152,(1/1000),⟨0,0,0,0,25997453,25997453,5939327,456871⟩⟩
-private theorem uAOtb_ok68 : Valid uAOtb /\ Priced uAOtb :=
-  ub9 uAOtb (by decide +kernel) (ub8 uAOtb ⟨0,0,25997449,5939327,25997453⟩ ⟨0,0,25997449,5939327,25997453⟩ (by decide +kernel))
-theorem uAOtb_cover:Covers 10 10 12 13 1 (867/64) (683/50):=
-  cover_leaf uAOtb uAOtb_ok68.1 uAOtb_ok68.2
-theorem uDZx:Covers 10 10 12 13 1 (1721/128) (683/50):=join uAOta_cover uAOtb_cover
-def uAOu:Plan:=⟨(683/50),(1771/128),2,11,10,10,12,13,1,100080749,14508019,855477921,10000000000,38940000000576,(1/10000),⟨859375000,95486111,95486111,0,0,0,0,0⟩⟩
-private theorem uBND : Valid uAOu /\ Priced uAOu :=
-  ub9 uAOu (by decide +kernel) (ub8 uAOu ⟨0,0,0,0,0⟩ ⟨95486111,0,0,0,0⟩ (by decide +kernel))
-theorem uDZy:Covers 10 10 12 13 1 (683/50) (1771/128):=
-  cover_leaf uAOu uBND.1 uBND.2
-def uAOv:Plan:=⟨(1771/128),(3573/256),1,10,10,10,12,13,1,82401678,14634995,967727612,10000000000,26723043496960,(1/1000),⟨0,0,0,0,0,0,505359300,38873792⟩⟩
-private theorem uBNE : Valid uAOv /\ Priced uAOv :=
-  ub9 uAOv (by decide +kernel) (ub8 uAOv ⟨0,0,0,505359296,0⟩ ⟨0,0,0,505359296,0⟩ (by decide +kernel))
-theorem uDZ0:Covers 10 10 12 13 1 (1771/128) (3573/256):=
-  cover_leaf uAOv uBNE.1 uBNE.2
-def uAOw:Plan:=⟨(3573/256),(901/64),1,10,10,10,12,13,1,82274703,14761970,963895025,10000000000,26723043496960,(1/1000),⟨0,0,0,0,0,0,505359300,38873792⟩⟩
-private theorem uBNF : Valid uAOw /\ Priced uAOw :=
-  ub9 uAOw (by decide +kernel) (ub8 uAOw ⟨0,0,0,505359296,0⟩ ⟨0,0,0,505359296,0⟩ (by decide +kernel))
-theorem uDZ1:Covers 10 10 12 13 1 (3573/256) (901/64):=
-  cover_leaf uAOw uBNF.1 uBNF.2
-theorem uDZz:Covers 10 10 12 13 1 (1771/128) (901/64):= (join uDZ0 uDZ1)
-def uAOx:Plan:=⟨(901/64),(45088721/2796200),0,6,10,10,12,13,1,70883519,16908271,983367667,10000000000,18504347820544,(1/1000),⟨0,0,0,0,0,0,1108846618,85295894⟩⟩
-private theorem uBNG : Valid uAOx /\ Priced uAOx :=
-  ub9 uAOx (by decide +kernel) (ub8 uAOx ⟨0,0,0,1108846618,0⟩ ⟨0,0,0,1108846618,0⟩ (by decide +kernel))
-theorem uDZ2:Covers 10 10 12 13 1 (901/64) (45088721/2796200):=
-  cover_leaf uAOx uBNG.1 uBNG.2
-theorem uBi0:Covers 10 10 12 13 1 (13631473/1048575) (45088721/2796200):= (join (join uDZr (join uDZu uDZx)) (join uDZy (join uDZz uDZ2)))
-def uAOy:Plan:=⟨(14680048/1048575),(29569811/2097150),2,10,12,10,12,14,1,93620015,14784906,886642901,10000000000,35260000002560,(1/1000),⟨0,0,0,0,38773148,0,38773148,0⟩⟩
-private theorem uBNH : Valid uAOy /\ Priced uAOy :=
-  ub9 uAOy (by decide +kernel) (ub8 uAOy ⟨0,0,0,38773148,38773148⟩ ⟨0,0,0,38773148,38773148⟩ (by decide +kernel))
-theorem uBi1:Covers 12 10 12 14 1 (14680048/1048575) (29569811/2097150):=
-  cover_leaf uAOy uBNH.1 uBNH.2
-def uAOz:Plan:=⟨(11534323/1048575),(23278361/2097150),2,7,8,8,10,11,1,82190585,11639181,1065135723,10000000000,25470000001728,(1/1000),⟨0,0,0,0,726102941,3673611687,0,0⟩⟩
-private theorem uBNI : Valid uAOz /\ Priced uAOz :=
-  ub9 uAOz (by decide +kernel) (ub8 uAOz ⟨0,0,726102941,0,726102941⟩ ⟨0,0,726102941,0,726102941⟩ (by decide +kernel))
-theorem uBi2:Covers 8 8 10 11 1 (11534323/1048575) (23278361/2097150):=
-  cover_leaf uAOz uBNI.1 uBNI.2
+def HBu:Yf:=⟨(13631473/1048575),(3520066019/268435200),2,10,10,10,12,13,1,95682751,13750258,899585970,10000000000,35260000007744,(2724443428931/362221155102228480),⟨78125000,8680556,8680556,0,37522401,4278124599,0,0⟩⟩
+private theorem ju:Valid HBu/\ jE HBu:=
+  jV HBu (by decide+kernel) (jT HBu ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem SwZ:UO 10 10 12 13 1 (13631473/1048575) (3520066019/268435200):=
+  jR HBu ju.1 ju.2
+def HBv:Yf:=⟨(3520066019/268435200),(1693/128),2,10,10,10,12,13,1,95445181,13869043,899585970,10000000000,35260000007744,(2721741070181/362221155102228480),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
+private theorem jw:Valid HBv/\ jE HBv:=
+  jV HBv (by decide+kernel) (jT HBv ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem Swa:UO 10 10 12 13 1 (3520066019/268435200) (1693/128):=
+  jR HBv jw.1 jw.2
+theorem SwY:UO 10 10 12 13 1 (13631473/1048575) (1693/128):=(join SwZ Swa)
+def HBw:Yf:=⟨(1693/128),(1707/128),2,10,10,10,12,13,1,95215805,13983731,896272575,10000000000,35260000007744,(370016837023/49211864462131200),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
+private theorem kg:Valid HBw/\ jE HBw:=
+  jV HBw (by decide+kernel) (jT HBw ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem Swc:UO 10 10 12 13 1 (1693/128) (1707/128):=
+  jR HBw kg.1 kg.2
+def HBx:Yf:=⟨(1707/128),(1721/128),2,10,10,10,12,13,1,94986429,14098419,896272575,10000000000,35260000007744,(4066355774933/541330509083443200),⟨78125000,8680556,8680556,0,37522401,37522401,0,0⟩⟩
+private theorem kh:Valid HBx/\ jE HBx:=
+  jV HBx (by decide+kernel) (jT HBx ⟨0,0,37522401,0,37522401⟩ ⟨8680556,0,37522401,0,37522401⟩ (by decide+kernel))
+theorem Swd:UO 10 10 12 13 1 (1707/128) (1721/128):=
+  jR HBx kh.1 kh.2
+theorem Swb:UO 10 10 12 13 1 (1693/128) (1721/128):=(join Swc Swd)
+def GfN:Yf:=⟨(1721/128),(867/64),2,10,10,10,12,13,1,94773437,14204915,892983498,10000000000,35240526489152,(4062799873493/539343973093736448),⟨0,0,0,0,25997453,25997453,5939327,456871⟩⟩
+private theorem L6:Valid GfN/\ jE GfN:=
+  jV GfN (by decide+kernel) (jT GfN ⟨0,0,25997449,5939327,25997453⟩ ⟨0,0,25997449,5939327,25997453⟩ (by decide+kernel))
+theorem OZh:UO 10 10 12 13 1 (1721/128) (867/64):=
+  jR GfN L6.1 L6.2
+def GfO:Yf:=⟨(867/64),(683/50),2,10,10,10,12,13,1,94536197,14323535,892983498,10000000000,35240526489152,(4058839151693/539343973093736448),⟨0,0,0,0,25997453,25997453,5939327,456871⟩⟩
+private theorem L7:Valid GfO/\ jE GfO:=
+  jV GfO (by decide+kernel) (jT GfO ⟨0,0,25997449,5939327,25997453⟩ ⟨0,0,25997449,5939327,25997453⟩ (by decide+kernel))
+theorem OZi:UO 10 10 12 13 1 (867/64) (683/50):=
+  jR GfO L7.1 L7.2
+theorem Swe:UO 10 10 12 13 1 (1721/128) (683/50):=join OZh OZi
+def HBy:Yf:=⟨(683/50),(1771/128),2,11,10,10,12,13,1,100073869,14508019,855318080,10000000000,38940000000576,(1145339187637/129148705591787520),⟨859375000,95486111,95486111,0,0,0,0,0⟩⟩
+private theorem ki:Valid HBy/\ jE HBy:=
+  jV HBy (by decide+kernel) (jT HBy ⟨0,0,0,0,0⟩ ⟨95486111,0,0,0,0⟩ (by decide+kernel))
+theorem Swf:UO 10 10 12 13 1 (683/50) (1771/128):=
+  jR HBy ki.1 ki.2
+def HBz:Yf:=⟨(1771/128),(3573/256),1,10,10,10,12,13,1,82396478,14634995,967546798,10000000000,26723043496960,(594811688195/146094674581389312),⟨0,0,0,0,0,0,505359300,38873792⟩⟩
+private theorem kj:Valid HBz/\ jE HBz:=
+  jV HBz (by decide+kernel) (jT HBz ⟨0,0,0,505359296,0⟩ ⟨0,0,0,505359296,0⟩ (by decide+kernel))
+theorem Svh:UO 10 10 12 13 1 (1771/128) (3573/256):=
+  jR HBz kj.1 kj.2
+def HB0:Yf:=⟨(3573/256),(901/64),1,10,10,10,12,13,1,82269503,14761970,963714927,10000000000,26723043496960,(37150970375/9094755089645568),⟨0,0,0,0,0,0,505359300,38873792⟩⟩
+private theorem kk:Valid HB0/\ jE HB0:=
+  jV HB0 (by decide+kernel) (jT HB0 ⟨0,0,0,505359296,0⟩ ⟨0,0,0,505359296,0⟩ (by decide+kernel))
+theorem Svi:UO 10 10 12 13 1 (3573/256) (901/64):=
+  jR HB0 kk.1 kk.2
+theorem Swg:UO 10 10 12 13 1 (1771/128) (901/64):=(join Svh Svi)
+def HB1:Yf:=⟨(901/64),(45088721/2796200),0,6,10,10,12,13,1,70879679,16908271,983183931,10000000000,18504347820544,(30119691971/14662301491658752),⟨0,0,0,0,0,0,1108846618,85295894⟩⟩
+private theorem ko:Valid HB1/\ jE HB1:=
+  jV HB1 (by decide+kernel) (jT HB1 ⟨0,0,0,1108846618,0⟩ ⟨0,0,0,1108846618,0⟩ (by decide+kernel))
+theorem Svj:UO 10 10 12 13 1 (901/64) (45088721/2796200):=
+  jR HB1 ko.1 ko.2
+theorem Rq2:UO 10 10 12 13 1 (13631473/1048575) (45088721/2796200):=(join (join SwY (join Swb Swe)) (join Swf (join Swg Svj)))
+def HB2:Yf:=⟨(14680048/1048575),(29569811/2097150),2,10,12,10,12,14,1,93613455,14784906,886477237,10000000000,35260000002560,(1345111055221/178471441010786304),⟨0,0,0,0,38773148,0,38773148,0⟩⟩
+private theorem kp:Valid HB2/\ jE HB2:=
+  jV HB2 (by decide+kernel) (jT HB2 ⟨0,0,0,38773148,38773148⟩ ⟨0,0,0,38773148,38773148⟩ (by decide+kernel))
+theorem Rq3:UO 12 10 12 14 1 (14680048/1048575) (29569811/2097150):=
+  jR HB2 kp.1 kp.2
+def HB3:Yf:=⟨(11534323/1048575),(23278361/2097150),2,7,8,8,10,11,1,82184985,11639181,1064936708,10000000000,25470000001728,(43695691541/10050003661750272),⟨0,0,0,0,726102941,3673611687,0,0⟩⟩
+private theorem kq:Valid HB3/\ jE HB3:=
+  jV HB3 (by decide+kernel) (jT HB3 ⟨0,0,726102941,0,726102941⟩ ⟨0,0,726102941,0,726102941⟩ (by decide+kernel))
+theorem Rq4:UO 8 8 10 11 1 (11534323/1048575) (23278361/2097150):=
+  jR HB3 kq.1 kq.2
 end ProximityPrize.SubmissionBinaryLower.uje
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.uje
 open ubl
 open ubi uke
-open ukM (A mult mult_le)
+open ukM (A mult Bc1)
 open scoped BigOperators
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 2000
@@ -1446,9 +1452,9 @@ open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open ubl
 open ubi ubw ucq
 open ubt unw ueS uck ucK
-open ukq (localWeight)
+open ukq (A1d)
 open up4 (Model)
-open ukM (A mult mult_le)
+open ukM (A mult Bc1)
 open ubx (ufs)
 open BCHKSSubstitutionVanish
 open scoped BigOperators
@@ -1457,72 +1463,72 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
-def uAODa:Plan:=⟨(71/10),(4597/640),2,8,4,4,6,7,0,96312471,7531718,1084113656,10000000000,27408181817856,(1/1000),⟨0,0,0,0,0,0,436395202,62342172⟩⟩
-private theorem uAODa_ok68 : Valid uAODa /\ Priced uAODa :=
-  ub9 uAODa (by decide +kernel) (ub8 uAODa ⟨0,0,0,436395202,0⟩ ⟨0,0,0,436395202,0⟩ (by decide +kernel))
-theorem uAODa_cover:Covers 4 4 6 7 0 (71/10) (4597/640):=
-  cover_leaf uAODa uAODa_ok68.1 uAODa_ok68.2
-def uAODb:Plan:=⟨(4597/640),(465/64),2,8,4,4,6,7,0,96138801,7618553,1084113656,10000000000,27408181817856,(1/1000),⟨0,0,0,0,0,0,436395202,62342172⟩⟩
-private theorem uAODb_ok68 : Valid uAODb /\ Priced uAODb :=
-  ub9 uAODb (by decide +kernel) (ub8 uAODb ⟨0,0,0,436395202,0⟩ ⟨0,0,0,436395202,0⟩ (by decide +kernel))
-theorem uAODb_cover:Covers 4 4 6 7 0 (4597/640) (465/64):=
-  cover_leaf uAODb uAODb_ok68.1 uAODb_ok68.2
-theorem uDY5:Covers 4 4 6 7 0 (71/10) (465/64):=join uAODa_cover uAODb_cover
-def uAOEaaaaaaa:Plan:=⟨(465/64),(1508039/204800),2,10,4,4,6,7,0,107747521,7721153,983367667,10000000000,33670000000000,(1/1000),⟨0,0,0,0,0,0,546875000,78125000⟩⟩
-private theorem uAOEaaaaaaa_ok68 : Valid uAOEaaaaaaa /\ Priced uAOEaaaaaaa :=
-  ub9 uAOEaaaaaaa (by decide +kernel) (ub8 uAOEaaaaaaa ⟨0,0,0,546875000,0⟩ ⟨0,0,0,546875000,0⟩ (by decide +kernel))
-theorem uAOEaaaaaaa_cover:Covers 4 4 6 7 0 (465/64) (1508039/204800):=
-  cover_leaf uAOEaaaaaaa uAOEaaaaaaa_ok68.1 uAOEaaaaaaa_ok68.2
-def uAOEaaaaaab:Plan:=⟨(1508039/204800),(764039/102400),0,6,4,4,6,7,0,70883519,7823752,1371174945,10000000000,14339090909056,(1/1000),⟨0,0,0,0,0,0,1463857323,209122475⟩⟩
-private theorem uAOEaaaaaab_ok68 : Valid uAOEaaaaaab /\ Priced uAOEaaaaaab :=
-  ub9 uAOEaaaaaab (by decide +kernel) (ub8 uAOEaaaaaab ⟨0,0,0,1463857323,0⟩ ⟨0,0,0,1463857323,0⟩ (by decide +kernel))
-theorem uAOEaaaaaab_cover:Covers 4 4 6 7 0 (1508039/204800) (764039/102400):=
-  cover_leaf uAOEaaaaaab uAOEaaaaaab_ok68.1 uAOEaaaaaab_ok68.2
-theorem uAOEaaaaaa_cover:Covers 4 4 6 7 0 (465/64) (764039/102400):=join uAOEaaaaaaa_cover uAOEaaaaaab_cover
-def uAOEaaaaab:Plan:=⟨(764039/102400),(392039/51200),0,6,4,4,6,7,0,70883519,8028952,1355897221,10000000000,14339090909056,(1/1000),⟨0,0,0,0,0,0,1463857323,209122475⟩⟩
-private theorem uAOEaaaaab_ok68 : Valid uAOEaaaaab /\ Priced uAOEaaaaab :=
-  ub9 uAOEaaaaab (by decide +kernel) (ub8 uAOEaaaaab ⟨0,0,0,1463857323,0⟩ ⟨0,0,0,1463857323,0⟩ (by decide +kernel))
-theorem uAOEaaaaab_cover:Covers 4 4 6 7 0 (764039/102400) (392039/51200):=
-  cover_leaf uAOEaaaaab uAOEaaaaab_ok68.1 uAOEaaaaab_ok68.2
-theorem uAOEaaaaa_cover:Covers 4 4 6 7 0 (465/64) (392039/51200):=join uAOEaaaaaa_cover uAOEaaaaab_cover
-def uAOEaaaab:Plan:=⟨(392039/51200),(206039/25600),0,6,4,4,6,7,0,70883519,8439350,1333608487,10000000000,14339090909056,(1/1000),⟨0,0,0,0,0,0,1463857323,209122475⟩⟩
-private theorem uAOEaaaab_ok68 : Valid uAOEaaaab /\ Priced uAOEaaaab :=
-  ub9 uAOEaaaab (by decide +kernel) (ub8 uAOEaaaab ⟨0,0,0,1463857323,0⟩ ⟨0,0,0,1463857323,0⟩ (by decide +kernel))
-theorem uAOEaaaab_cover:Covers 4 4 6 7 0 (392039/51200) (206039/25600):=
-  cover_leaf uAOEaaaab uAOEaaaab_ok68.1 uAOEaaaab_ok68.2
-theorem uAOEaaaa_cover:Covers 4 4 6 7 0 (465/64) (206039/25600):=join uAOEaaaaa_cover uAOEaaaab_cover
-def uAOEaaab:Plan:=⟨(206039/25600),(113039/12800),0,6,4,4,6,7,0,70883519,9260147,1291159385,10000000000,14339090909056,(1/1000),⟨0,0,0,0,0,0,1463857323,209122475⟩⟩
-private theorem uAOEaaab_ok68 : Valid uAOEaaab /\ Priced uAOEaaab :=
-  ub9 uAOEaaab (by decide +kernel) (ub8 uAOEaaab ⟨0,0,0,1463857323,0⟩ ⟨0,0,0,1463857323,0⟩ (by decide +kernel))
-theorem uAOEaaab_cover:Covers 4 4 6 7 0 (206039/25600) (113039/12800):=
-  cover_leaf uAOEaaab uAOEaaab_ok68.1 uAOEaaab_ok68.2
-theorem uAOEaaa_cover:Covers 4 4 6 7 0 (465/64) (113039/12800):=join uAOEaaaa_cover uAOEaaab_cover
-def uAOEaab:Plan:=⟨(113039/12800),(66539/6400),0,6,4,4,6,7,0,70883519,10901740,1207858729,10000000000,14480909100544,(1/1000),⟨0,0,0,0,0,0,1392045455,198863636⟩⟩
-private theorem uAOEaab_ok68 : Valid uAOEaab /\ Priced uAOEaab :=
-  ub9 uAOEaab (by decide +kernel) (ub8 uAOEaab ⟨0,0,0,1392045452,0⟩ ⟨0,0,0,1392045452,0⟩ (by decide +kernel))
-theorem uAOEaab_cover:Covers 4 4 6 7 0 (113039/12800) (66539/6400):=
-  cover_leaf uAOEaab uAOEaab_ok68.1 uAOEaab_ok68.2
-theorem uAOEaa_cover:Covers 4 4 6 7 0 (465/64) (66539/6400):=join uAOEaaa_cover uAOEaab_cover
-def uAOEab:Plan:=⟨(66539/6400),(43289/3200),0,6,4,4,6,7,0,70883519,14184926,1074540901,10000000000,14480909100544,(1/1000),⟨0,0,0,0,0,0,1392045455,198863636⟩⟩
-private theorem uAOEab_ok68 : Valid uAOEab /\ Priced uAOEab :=
-  ub9 uAOEab (by decide +kernel) (ub8 uAOEab ⟨0,0,0,1392045452,0⟩ ⟨0,0,0,1392045452,0⟩ (by decide +kernel))
-theorem uAOEab_cover:Covers 4 4 6 7 0 (66539/6400) (43289/3200):=
-  cover_leaf uAOEab uAOEab_ok68.1 uAOEab_ok68.2
-theorem uAOEa_cover:Covers 4 4 6 7 0 (465/64) (43289/3200):=join uAOEaa_cover uAOEab_cover
-def uAOEb:Plan:=⟨(43289/3200),(1979/100),0,6,4,4,6,7,0,70883519,20751300,880229565,10000000000,14752727272192,(1/1000),⟨0,0,0,0,0,0,1320233586,188604798⟩⟩
-private theorem uAOEb_ok68 : Valid uAOEb /\ Priced uAOEb :=
-  ub9 uAOEb (by decide +kernel) (ub8 uAOEb ⟨0,0,0,1320233586,0⟩ ⟨0,0,0,1320233586,0⟩ (by decide +kernel))
-theorem uAOEb_cover:Covers 4 4 6 7 0 (43289/3200) (1979/100):=
-  cover_leaf uAOEb uAOEb_ok68.1 uAOEb_ok68.2
-theorem uDY6:Covers 4 4 6 7 0 (465/64) (1979/100):=join uAOEa_cover uAOEb_cover
-theorem uBix:Covers 4 4 6 7 0 (71/10) (1979/100):= (join uDY5 uDY6)
+def Geu:Yf:=⟨(71/10),(4597/640),2,8,4,4,6,7,0,96306551,7531718,1083911096,10000000000,27408181817856,(6820316007457/1309320761931988992),⟨0,0,0,0,0,0,436395202,62342172⟩⟩
+private theorem K9:Valid Geu/\ jE Geu:=
+  jV Geu (by decide+kernel) (jT Geu ⟨0,0,0,436395202,0⟩ ⟨0,0,0,436395202,0⟩ (by decide+kernel))
+theorem OZD:UO 4 4 6 7 0 (71/10) (4597/640):=
+  jR Geu K9.1 K9.2
+def Gev:Yf:=⟨(4597/640),(465/64),2,8,4,4,6,7,0,96132881,7618553,1083911096,10000000000,27408181817856,(6814389518707/1309320761931988992),⟨0,0,0,0,0,0,436395202,62342172⟩⟩
+private theorem Kj:Valid Gev/\ jE Gev:=
+  jV Gev (by decide+kernel) (jT Gev ⟨0,0,0,436395202,0⟩ ⟨0,0,0,436395202,0⟩ (by decide+kernel))
+theorem OZE:UO 4 4 6 7 0 (4597/640) (465/64):=
+  jR Gev Kj.1 Kj.2
+theorem Suk:UO 4 4 6 7 0 (71/10) (465/64):=join OZD OZE
+def GSh:Yf:=⟨(465/64),(1508039/204800),2,10,4,4,6,7,0,107740961,7721153,983183931,10000000000,33670000000000,(2213368883557/296911605206089728),⟨0,0,0,0,0,0,546875000,78125000⟩⟩
+private theorem K2:Valid GSh/\ jE GSh:=
+  jV GSh (by decide+kernel) (jT GSh ⟨0,0,0,546875000,0⟩ ⟨0,0,0,546875000,0⟩ (by decide+kernel))
+theorem OKI:UO 4 4 6 7 0 (465/64) (1508039/204800):=
+  jR GSh K2.1 K2.2
+def GSi:Yf:=⟨(1508039/204800),(764039/102400),0,6,4,4,6,7,0,70879679,7823752,1370918749,10000000000,14339090909056,(271077227739/184001599763382272),⟨0,0,0,0,0,0,1463857323,209122475⟩⟩
+private theorem K3:Valid GSi/\ jE GSi:=
+  jV GSi (by decide+kernel) (jT GSi ⟨0,0,0,1463857323,0⟩ ⟨0,0,0,1463857323,0⟩ (by decide+kernel))
+theorem OKJ:UO 4 4 6 7 0 (1508039/204800) (764039/102400):=
+  jR GSi K3.1 K3.2
+theorem OKf:UO 4 4 6 7 0 (465/64) (764039/102400):=join OKI OKJ
+def GTK:Yf:=⟨(764039/102400),(392039/51200),0,6,4,4,6,7,0,70879679,8028952,1355643880,10000000000,14339090909056,(271077227739/181951441550704640),⟨0,0,0,0,0,0,1463857323,209122475⟩⟩
+private theorem K4:Valid GTK/\ jE GTK:=
+  jV GTK (by decide+kernel) (jT GTK ⟨0,0,0,1463857323,0⟩ ⟨0,0,0,1463857323,0⟩ (by decide+kernel))
+theorem OKg:UO 4 4 6 7 0 (764039/102400) (392039/51200):=
+  jR GTK K4.1 K4.2
+theorem OLk:UO 4 4 6 7 0 (465/64) (392039/51200):=join OKf OKg
+def GTz:Yf:=⟨(392039/51200),(206039/25600),0,6,4,4,6,7,0,70879679,8439350,1333359310,10000000000,14339090909056,(271077227739/178960457195847680),⟨0,0,0,0,0,0,1463857323,209122475⟩⟩
+private theorem K5:Valid GTz/\ jE GTz:=
+  jV GTz (by decide+kernel) (jT GTz ⟨0,0,0,1463857323,0⟩ ⟨0,0,0,1463857323,0⟩ (by decide+kernel))
+theorem OLl:UO 4 4 6 7 0 (392039/51200) (206039/25600):=
+  jR GTz K5.1 K5.2
+theorem OOK:UO 4 4 6 7 0 (465/64) (206039/25600):=join OLk OLl
+def GVW:Yf:=⟨(206039/25600),(113039/12800),0,6,4,4,6,7,0,70879679,9260147,1290918140,10000000000,14339090909056,(271077227739/173264099784785920),⟨0,0,0,0,0,0,1463857323,209122475⟩⟩
+private theorem K6:Valid GVW/\ jE GVW:=
+  jV GVW (by decide+kernel) (jT GVW ⟨0,0,0,1463857323,0⟩ ⟨0,0,0,1463857323,0⟩ (by decide+kernel))
+theorem OOL:UO 4 4 6 7 0 (206039/25600) (113039/12800):=
+  jR GVW K6.1 K6.2
+theorem OSQ:UO 4 4 6 7 0 (465/64) (113039/12800):=join OOK OOL
+def GW6:Yf:=⟨(113039/12800),(66539/6400),0,6,4,4,6,7,0,70879679,10901740,1207633048,10000000000,14480909100544,(271077227739/162085763960274944),⟨0,0,0,0,0,0,1392045455,198863636⟩⟩
+private theorem K7:Valid GW6/\ jE GW6:=
+  jV GW6 (by decide+kernel) (jT GW6 ⟨0,0,0,1392045452,0⟩ ⟨0,0,0,1392045452,0⟩ (by decide+kernel))
+theorem OSR:UO 4 4 6 7 0 (113039/12800) (66539/6400):=
+  jR GW6 K7.1 K7.2
+theorem OUU:UO 4 4 6 7 0 (465/64) (66539/6400):=join OSQ OSR
+def GZU:Yf:=⟨(66539/6400),(43289/3200),0,6,4,4,6,7,0,70879679,14184926,1074340130,10000000000,14480909100544,(271077227739/144195491347824640),⟨0,0,0,0,0,0,1392045455,198863636⟩⟩
+private theorem K8:Valid GZU/\ jE GZU:=
+  jV GZU (by decide+kernel) (jT GZU ⟨0,0,0,1392045452,0⟩ ⟨0,0,0,1392045452,0⟩ (by decide+kernel))
+theorem OUV:UO 4 4 6 7 0 (66539/6400) (43289/3200):=
+  jR GZU K8.1 K8.2
+theorem OZF:UO 4 4 6 7 0 (465/64) (43289/3200):=join OUU OUV
+def Gew:Yf:=⟨(43289/3200),(1979/100),0,6,4,4,6,7,0,70879679,20751300,880065100,10000000000,14752727272192,(271077227739/118120338214092800),⟨0,0,0,0,0,0,1320233586,188604798⟩⟩
+private theorem L5:Valid Gew/\ jE Gew:=
+  jV Gew (by decide+kernel) (jT Gew ⟨0,0,0,1320233586,0⟩ ⟨0,0,0,1320233586,0⟩ (by decide+kernel))
+theorem OZG:UO 4 4 6 7 0 (43289/3200) (1979/100):=
+  jR Gew L5.1 L5.2
+theorem Sul:UO 4 4 6 7 0 (465/64) (1979/100):=join OZF OZG
+theorem Rrr:UO 4 4 6 7 0 (71/10) (1979/100):=(join Suk Sul)
 end ProximityPrize.SubmissionBinaryLower.uje
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.uje
 open ubl
 open ubi uke
-open ukM (A mult mult_le)
+open ukM (A mult Bc1)
 open scoped BigOperators
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 2000
@@ -1531,9 +1537,9 @@ open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open ubl
 open ubi ubw ucq
 open ubt unw ueS uck ucK
-open ukq (localWeight)
+open ukq (A1d)
 open up4 (Model)
-open ukM (A mult mult_le)
+open ukM (A mult Bc1)
 open ubx (ufs)
 open BCHKSSubstitutionVanish
 open scoped BigOperators
@@ -1542,21 +1548,21 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
-def uANS:Plan:=⟨(577/50),(298187/25600),2,10,8,6,10,11,0,98762371,12213728,920164402,10000000000,35245588234560,(1/1000),⟨22467320,0,5616830,0,26304714,31921544,0,510621⟩⟩
-private theorem uBLl : Valid uANS /\ Priced uANS :=
-  ub9 uANS (by decide +kernel) (ub8 uANS ⟨0,0,31921544,0,26304713⟩ ⟨5616830,0,26304715,0,26304714⟩ (by decide +kernel))
-theorem uDXz:Covers 8 6 10 11 0 (577/50) (298187/25600):=
-  cover_leaf uANS uBLl.1 uBLl.2
-def uANT:Plan:=⟨(298187/25600),(6019/512),2,10,8,6,10,11,0,98536025,12326901,920164402,10000000000,35242352940480,(1/1000),⟨0,0,0,0,26304714,26304714,5616830,510621⟩⟩
-private theorem uBLm : Valid uANT /\ Priced uANT :=
-  ub9 uANT (by decide +kernel) (ub8 uANT ⟨0,0,26304714,5616830,26304713⟩ ⟨0,0,26304714,5616830,26304713⟩ (by decide +kernel))
-theorem uDX0:Covers 8 6 10 11 0 (298187/25600) (6019/512):=
-  cover_leaf uANT uBLm.1 uBLm.2
-theorem uDXy:Covers 8 6 10 11 0 (577/50) (6019/512):= (join uDXz uDX0)
-def uANU:Plan:=⟨(6019/512),(26633801/2236960),2,10,8,6,10,11,0,98220637,12484595,916698619,10000000000,35242352940480,(1/1000),⟨0,0,0,0,26304714,26304714,5616830,510621⟩⟩
-private theorem uBLn : Valid uANU /\ Priced uANU :=
-  ub9 uANU (by decide +kernel) (ub8 uANU ⟨0,0,26304714,5616830,26304713⟩ ⟨0,0,26304714,5616830,26304713⟩ (by decide +kernel))
-theorem uDX1:Covers 8 6 10 11 0 (6019/512) (26633801/2236960):=
-  cover_leaf uANU uBLn.1 uBLn.2
-theorem uBiu:Covers 8 6 10 11 0 (577/50) (26633801/2236960):= (join uDXy uDX1)
+def HAn:Yf:=⟨(577/50),(298187/25600),2,10,8,6,10,11,0,98755811,12213728,919992474,10000000000,35245588234560,(1041873889429/138914212092051456),⟨22467320,0,5616830,0,26304714,31921544,0,510621⟩⟩
+private theorem jK:Valid HAn/\ jE HAn:=
+  jV HAn (by decide+kernel) (jT HAn ⟨0,0,31921544,0,26304713⟩ ⟨5616830,0,26304715,0,26304714⟩ (by decide+kernel))
+theorem Sue:UO 8 6 10 11 0 (577/50) (298187/25600):=
+  jR HAn jK.1 jK.2
+def HAo:Yf:=⟨(298187/25600),(6019/512),2,10,8,6,10,11,0,98529465,12326901,919992474,10000000000,35242352940480,(2077099097197/277828424184102912),⟨0,0,0,0,26304714,26304714,5616830,510621⟩⟩
+private theorem jL:Valid HAo/\ jE HAo:=
+  jV HAo (by decide+kernel) (jT HAo ⟨0,0,26304714,5616830,26304713⟩ ⟨0,0,26304714,5616830,26304713⟩ (by decide+kernel))
+theorem Ste:UO 8 6 10 11 0 (298187/25600) (6019/512):=
+  jR HAo jL.1 jL.2
+theorem Sud:UO 8 6 10 11 0 (577/50) (6019/512):=(join Sue Ste)
+def HAp:Yf:=⟨(6019/512),(26633801/2236960),2,10,8,6,10,11,0,98214077,12484595,916527340,10000000000,35242352940480,(4148573959037/553563977511075840),⟨0,0,0,0,26304714,26304714,5616830,510621⟩⟩
+private theorem jN:Valid HAp/\ jE HAp:=
+  jV HAp (by decide+kernel) (jT HAp ⟨0,0,26304714,5616830,26304713⟩ ⟨0,0,26304714,5616830,26304713⟩ (by decide+kernel))
+theorem Stf:UO 8 6 10 11 0 (6019/512) (26633801/2236960):=
+  jR HAp jN.1 jN.2
+theorem Rro:UO 8 6 10 11 0 (577/50) (26633801/2236960):=(join Sud Stf)
 end ProximityPrize.SubmissionBinaryLower.uje

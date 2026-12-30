@@ -9,169 +9,169 @@ open Polynomial ucw ukN
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-def scan (η:BF64 →+* F) (p:F[X]):F:=
- p.coeff 2 * η (elt 15007592781976051835)+
- p.coeff 4 * η (elt 2681102883090597526)+
- p.coeff 8 * η (elt 15579231096560732239)+
- p.coeff 16 * η (elt 12071587467373723359)+
- p.coeff 32 * η (elt 14726127246391036341)+
- p.coeff 64 * η (elt 12907361385698063342)
-variable (η:BF64 →+* F)
-theorem scan_sum (p q:F[X]): scan η (p+q)=scan η p+scan η q:=by
+def scan (η:BF64→+*F) (p:F[X]):F:=
+ p.coeff 2*η (HE 15007592781976051835)+
+ p.coeff 4*η (HE 2681102883090597526)+
+ p.coeff 8*η (HE 15579231096560732239)+
+ p.coeff 16*η (HE 12071587467373723359)+
+ p.coeff 32*η (HE 14726127246391036341)+
+ p.coeff 64*η (HE 12907361385698063342)
+variable (η:BF64→+*F)
+theorem FF5 (p q:F[X]):scan η (p+q)=scan η p+scan η q:=by
  simp only[scan,coeff_add];ring
-theorem scan_scale (a:F) (p:F[X]):scan η (C a*p)=a*scan η p:=by
+theorem HTF (a:F) (p:F[X]):scan η (C a*p)=a*scan η p:=by
  simp only[scan,coeff_C_mul];ring
-theorem scan_small {p:F[X]} (dp:p.natDegree<=1):scan η p=0:=by
+theorem IcR {p:F[X]} (dp:p.natDegree<=1):scan η p=0:=by
  unfold scan
  simp only[coeff_eq_zero_of_natDegree_lt (show p.natDegree<2 by omega),coeff_eq_zero_of_natDegree_lt (show p.natDegree<4 by omega),coeff_eq_zero_of_natDegree_lt (show p.natDegree<8 by omega),coeff_eq_zero_of_natDegree_lt (show p.natDegree<16 by omega),coeff_eq_zero_of_natDegree_lt (show p.natDegree<32 by omega),coeff_eq_zero_of_natDegree_lt (show p.natDegree<64 by omega),zero_mul,add_zero]
-theorem scan_high (q:F[X]):scan η (q*Polynomial.X^128)=0:=by
+theorem LJE (q:F[X]):scan η (q*Polynomial.X^128)=0:=by
  unfold scan
  simp [coeff_mul_X_pow',show ¬128<=2 by decide,show ¬128<=4 by decide,show ¬128<=8 by decide,show ¬128<=16 by decide,show ¬128<=32 by decide,show ¬128<=64 by decide]
-theorem scan0:scan η ((linear η top52))=1:=by
- have c1:((linear η top52)).coeff 2=η (elt 8613978429838502255):=by
-  exact uek η top52 1
- have c2:((linear η top52)).coeff 4=η (elt 14261670969345297925):=by
-  exact uek η top52 2
- have c3:((linear η top52)).coeff 8=η (elt 12254737762656960975):=by
-  exact uek η top52 3
- have c4:((linear η top52)).coeff 16=η (elt 10182419844843396460):=by
-  exact uek η top52 4
- have c5:((linear η top52)).coeff 32=η (elt 17961042017278059423):=by
-  exact uek η top52 5
- have c6:((linear η top52)).coeff 64=η (elt 17727181491632236913):=by
-  exact uek η top52 6
+theorem PeN:scan η ((linear η ARO))=1:=by
+ have c1:((linear η ARO)).coeff 2=η (HE 8613978429838502255):=by
+  exact uek η ARO 1
+ have c2:((linear η ARO)).coeff 4=η (HE 14261670969345297925):=by
+  exact uek η ARO 2
+ have c3:((linear η ARO)).coeff 8=η (HE 12254737762656960975):=by
+  exact uek η ARO 3
+ have c4:((linear η ARO)).coeff 16=η (HE 10182419844843396460):=by
+  exact uek η ARO 4
+ have c5:((linear η ARO)).coeff 32=η (HE 17961042017278059423):=by
+  exact uek η ARO 5
+ have c6:((linear η ARO)).coeff 64=η (HE 17727181491632236913):=by
+  exact uek η ARO 6
  unfold scan
  rw[c1,c2,c3,c4,c5,c6]
  simp only[<-map_mul,<-map_add]
  rw[<-map_one η]
- exact congrArg η (by decide +kernel)
-theorem scan1:scan η ((linear η base52))=0:=by
- have c1:((linear η base52)).coeff 2=η (elt 4710471732561905925):=by
-  exact uek η base52 1
- have c2:((linear η base52)).coeff 4=η (elt 10831700162888645672):=by
-  exact uek η base52 2
- have c3:((linear η base52)).coeff 8=η (elt 12520946048692256141):=by
-  exact uek η base52 3
- have c4:((linear η base52)).coeff 16=η (elt 6499741950313146293):=by
-  exact uek η base52 4
- have c5:((linear η base52)).coeff 32=η (elt 3163616784797158899):=by
-  exact uek η base52 5
- have c6:((linear η base52)).coeff 64=η (elt 8108592117424070881):=by
-  exact uek η base52 6
+ exact congrArg η (by decide+kernel)
+theorem PeO:scan η ((linear η APu))=0:=by
+ have c1:((linear η APu)).coeff 2=η (HE 4710471732561905925):=by
+  exact uek η APu 1
+ have c2:((linear η APu)).coeff 4=η (HE 10831700162888645672):=by
+  exact uek η APu 2
+ have c3:((linear η APu)).coeff 8=η (HE 12520946048692256141):=by
+  exact uek η APu 3
+ have c4:((linear η APu)).coeff 16=η (HE 6499741950313146293):=by
+  exact uek η APu 4
+ have c5:((linear η APu)).coeff 32=η (HE 3163616784797158899):=by
+  exact uek η APu 5
+ have c6:((linear η APu)).coeff 64=η (HE 8108592117424070881):=by
+  exact uek η APu 6
  unfold scan
  rw[c1,c2,c3,c4,c5,c6]
  simp only[<-map_mul,<-map_add]
  rw[<-map_zero η]
- exact congrArg η (by decide +kernel)
-theorem scan2:scan η ((linear η low5))=0:=by
- have c1:((linear η low5)).coeff 2=η (elt 16495366075478174036):=by
-  exact uek η low5 1
- have c2:((linear η low5)).coeff 4=η (elt 6968005807143142718):=by
-  exact uek η low5 2
- have c3:((linear η low5)).coeff 8=η (elt 6599959795977431681):=by
-  exact uek η low5 3
- have c4:((linear η low5)).coeff 16=η (elt 6318006798845402184):=by
-  exact uek η low5 4
- have c5:((linear η low5)).coeff 32=η (elt 9920348466408400594):=by
-  exact uek η low5 5
- have c6:((linear η low5)).coeff 64=η (elt 12386826283731707369):=by
-  exact uek η low5 6
+ exact congrArg η (by decide+kernel)
+theorem PeP:scan η ((linear η ZN))=0:=by
+ have c1:((linear η ZN)).coeff 2=η (HE 16495366075478174036):=by
+  exact uek η ZN 1
+ have c2:((linear η ZN)).coeff 4=η (HE 6968005807143142718):=by
+  exact uek η ZN 2
+ have c3:((linear η ZN)).coeff 8=η (HE 6599959795977431681):=by
+  exact uek η ZN 3
+ have c4:((linear η ZN)).coeff 16=η (HE 6318006798845402184):=by
+  exact uek η ZN 4
+ have c5:((linear η ZN)).coeff 32=η (HE 9920348466408400594):=by
+  exact uek η ZN 5
+ have c6:((linear η ZN)).coeff 64=η (HE 12386826283731707369):=by
+  exact uek η ZN 6
  unfold scan
  rw[c1,c2,c3,c4,c5,c6]
  simp only[<-map_mul,<-map_add]
  rw[<-map_zero η]
- exact congrArg η (by decide +kernel)
-theorem scan3:scan η ((linear η base52)^2)=0:=by
- have c1:((linear η base52)^2).coeff 2=η (elt 8556972696170984457):=by
-  have h:=power (linear η base52) (2^0) 1
+ exact congrArg η (by decide+kernel)
+theorem PeQ:scan η ((linear η APu)^2)=0:=by
+ have c1:((linear η APu)^2).coeff 2=η (HE 8556972696170984457):=by
+  have h:=AEK (linear η APu) (2^0) 1
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
- have c2:((linear η base52)^2).coeff 4=η (elt 11821946058436123297):=by
-  have h:=power (linear η base52) (2^1) 1
+  exact h.trans (congrArg η (by decide+kernel))
+ have c2:((linear η APu)^2).coeff 4=η (HE 11821946058436123297):=by
+  have h:=AEK (linear η APu) (2^1) 1
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
- have c3:((linear η base52)^2).coeff 8=η (elt 9987272087023918810):=by
-  have h:=power (linear η base52) (2^2) 1
+  exact h.trans (congrArg η (by decide+kernel))
+ have c3:((linear η APu)^2).coeff 8=η (HE 9987272087023918810):=by
+  have h:=AEK (linear η APu) (2^2) 1
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
- have c4:((linear η base52)^2).coeff 16=η (elt 17238781532404800204):=by
-  have h:=power (linear η base52) (2^3) 1
+  exact h.trans (congrArg η (by decide+kernel))
+ have c4:((linear η APu)^2).coeff 16=η (HE 17238781532404800204):=by
+  have h:=AEK (linear η APu) (2^3) 1
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
- have c5:((linear η base52)^2).coeff 32=η (elt 17990884516848347489):=by
-  have h:=power (linear η base52) (2^4) 1
+  exact h.trans (congrArg η (by decide+kernel))
+ have c5:((linear η APu)^2).coeff 32=η (HE 17990884516848347489):=by
+  have h:=AEK (linear η APu) (2^4) 1
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
- have c6:((linear η base52)^2).coeff 64=η (elt 8837484785089110965):=by
-  have h:=power (linear η base52) (2^5) 1
+  exact h.trans (congrArg η (by decide+kernel))
+ have c6:((linear η APu)^2).coeff 64=η (HE 8837484785089110965):=by
+  have h:=AEK (linear η APu) (2^5) 1
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
+  exact h.trans (congrArg η (by decide+kernel))
  unfold scan
  rw[c1,c2,c3,c4,c5,c6]
  simp only[<-map_mul,<-map_add]
  rw[<-map_zero η]
- exact congrArg η (by decide +kernel)
-theorem scan4:scan η ((linear η low5)^2)=0:=by
- have c1:((linear η low5)^2).coeff 2=η (elt 9158326827523393227):=by
-  have h:=power (linear η low5) (2^0) 1
+ exact congrArg η (by decide+kernel)
+theorem LqP:scan η ((linear η ZN)^2)=0:=by
+ have c1:((linear η ZN)^2).coeff 2=η (HE 9158326827523393227):=by
+  have h:=AEK (linear η ZN) (2^0) 1
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
- have c2:((linear η low5)^2).coeff 4=η (elt 6482736654892209697):=by
-  have h:=power (linear η low5) (2^1) 1
+  exact h.trans (congrArg η (by decide+kernel))
+ have c2:((linear η ZN)^2).coeff 4=η (HE 6482736654892209697):=by
+  have h:=AEK (linear η ZN) (2^1) 1
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
- have c3:((linear η low5)^2).coeff 8=η (elt 15876300802673912100):=by
-  have h:=power (linear η low5) (2^2) 1
+  exact h.trans (congrArg η (by decide+kernel))
+ have c3:((linear η ZN)^2).coeff 8=η (HE 15876300802673912100):=by
+  have h:=AEK (linear η ZN) (2^2) 1
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
- have c4:((linear η low5)^2).coeff 16=η (elt 13381561737605908189):=by
-  have h:=power (linear η low5) (2^3) 1
+  exact h.trans (congrArg η (by decide+kernel))
+ have c4:((linear η ZN)^2).coeff 16=η (HE 13381561737605908189):=by
+  have h:=AEK (linear η ZN) (2^3) 1
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
- have c5:((linear η low5)^2).coeff 32=η (elt 16992344487832168176):=by
-  have h:=power (linear η low5) (2^4) 1
+  exact h.trans (congrArg η (by decide+kernel))
+ have c5:((linear η ZN)^2).coeff 32=η (HE 16992344487832168176):=by
+  have h:=AEK (linear η ZN) (2^4) 1
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
- have c6:((linear η low5)^2).coeff 64=η (elt 9497451841950448962):=by
-  have h:=power (linear η low5) (2^5) 1
+  exact h.trans (congrArg η (by decide+kernel))
+ have c6:((linear η ZN)^2).coeff 64=η (HE 9497451841950448962):=by
+  have h:=AEK (linear η ZN) (2^5) 1
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
+  exact h.trans (congrArg η (by decide+kernel))
  unfold scan
  rw[c1,c2,c3,c4,c5,c6]
  simp only[<-map_mul,<-map_add]
  rw[<-map_zero η]
- exact congrArg η (by decide +kernel)
-theorem scan5:scan η ((linear η low5)^4)=0:=by
- have c1:((linear η low5)^4).coeff 2=η (elt 0):=by
-  rw[show elt 0=(0:BF64) by decide +kernel,map_zero]
+ exact congrArg η (by decide+kernel)
+theorem PeR:scan η ((linear η ZN)^4)=0:=by
+ have c1:((linear η ZN)^4).coeff 2=η (HE 0):=by
+  rw[show HE 0=(0:BF64) by decide+kernel,map_zero]
   by_contra nz
-  obtain ⟨k,e,_⟩:=uiL (linear η low5) 2 2 nz
+  obtain ⟨k,e,_⟩:=uiL (linear η ZN) 2 2 nz
   norm_num at e;omega
- have c2:((linear η low5)^4).coeff 4=η (elt 13853645106257191410):=by
-  have h:=power (linear η low5) (2^0) 2
+ have c2:((linear η ZN)^4).coeff 4=η (HE 13853645106257191410):=by
+  have h:=AEK (linear η ZN) (2^0) 2
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
- have c3:((linear η low5)^4).coeff 8=η (elt 17908870440224204909):=by
-  have h:=power (linear η low5) (2^1) 2
+  exact h.trans (congrArg η (by decide+kernel))
+ have c3:((linear η ZN)^4).coeff 8=η (HE 17908870440224204909):=by
+  have h:=AEK (linear η ZN) (2^1) 2
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
- have c4:((linear η low5)^4).coeff 16=η (elt 2969542794763813517):=by
-  have h:=power (linear η low5) (2^2) 2
+  exact h.trans (congrArg η (by decide+kernel))
+ have c4:((linear η ZN)^4).coeff 16=η (HE 2969542794763813517):=by
+  have h:=AEK (linear η ZN) (2^2) 2
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
- have c5:((linear η low5)^4).coeff 32=η (elt 11875116620339056907):=by
-  have h:=power (linear η low5) (2^3) 2
+  exact h.trans (congrArg η (by decide+kernel))
+ have c5:((linear η ZN)^4).coeff 32=η (HE 11875116620339056907):=by
+  have h:=AEK (linear η ZN) (2^3) 2
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
- have c6:((linear η low5)^4).coeff 64=η (elt 789391445589156737):=by
-  have h:=power (linear η low5) (2^4) 2
+  exact h.trans (congrArg η (by decide+kernel))
+ have c6:((linear η ZN)^4).coeff 64=η (HE 789391445589156737):=by
+  have h:=AEK (linear η ZN) (2^4) 2
   rw[uek,<-map_pow] at h
-  exact h.trans (congrArg η (by decide +kernel))
+  exact h.trans (congrArg η (by decide+kernel))
  unfold scan
  rw[c1,c2,c3,c4,c5,c6]
  simp only[<-map_mul,<-map_add]
  rw[<-map_zero η]
- exact congrArg η (by decide +kernel)
+ exact congrArg η (by decide+kernel)
 end
 end ProximityPrize.SubmissionBinaryLower.ucG.J65
 end UnitJLinear65
@@ -184,10 +184,10 @@ open Polynomial ucw ukN
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-private theorem pick65 {p:F[X]} (hp:p.natDegree<128) (q:F[X]) (j i:ℕ) (hi:i<128):
+private theorem K2 {p:F[X]} (hp:p.natDegree<128) (q:F[X]) (j i:ℕ) (hi:i<128):
  (p*q^128).coeff (i+j*128)=p.coeff i*(q.coeff j)^128:=by
  rw[coeff_mul,Finset.sum_eq_single (i,j*128)]
- .exact congrArg (p.coeff i*·) (power q j 7)
+ .exact congrArg (p.coeff i*·) (AEK q j 7)
  .rintro ⟨a,b⟩ hab ne
   have e:a+b=i+j*128:=Finset.mem_antidiagonal.mp hab
   dsimp only
@@ -200,7 +200,7 @@ private theorem pick65 {p:F[X]} (hp:p.natDegree<128) (q:F[X]) (j i:ℕ) (hi:i<12
   norm_num at hk
   exact (ne (Prod.ext (by dsimp;omega) (by dsimp;omega))).elim
  simp [Finset.mem_antidiagonal]
-private theorem uDaE {p q r s c d f g:F[X]}
+private theorem K5 {p q r s c d f g:F[X]}
  (dp:p.natDegree<128) (dq:q.natDegree<128) (dr:r.natDegree<128) (ds:s.natDegree<128)
  (eq:p*c^128=q*d^128+r*f^128+s*g^128) (j:ℕ):
  p*C ((c.coeff j)^128)=q*C ((d.coeff j)^128)+r*C ((f.coeff j)^128)+s*C ((g.coeff j)^128):=by
@@ -208,14 +208,14 @@ private theorem uDaE {p q r s c d f g:F[X]}
  simp only[coeff_add,coeff_mul_C]
  by_cases hi:i<128
  .have e:=congrArg (fun a:F[X]=>a.coeff (i+j*128)) eq
-  simp only[coeff_add,pick65 dp _ _ _ hi,pick65 dq _ _ _ hi,pick65 dr _ _ _ hi,pick65 ds _ _ _ hi] at e
+  simp only[coeff_add,K2 dp _ _ _ hi,K2 dq _ _ _ hi,K2 dr _ _ _ hi,K2 ds _ _ _ hi] at e
   exact e
- simp[coeff_eq_zero_of_natDegree_lt (show p.natDegree < i by omega),
-  coeff_eq_zero_of_natDegree_lt (show q.natDegree < i by omega),
-  coeff_eq_zero_of_natDegree_lt (show r.natDegree < i by omega),
-  coeff_eq_zero_of_natDegree_lt (show s.natDegree < i by omega)]
-private theorem uABy {t l:F[X]} (lt:l.coeff 1≠0) (ta:t.coeff 1=0) (tb:t.coeff 2≠0)
- {a b c:F} (q:t*C a+l*C b+C c=0):a=0 /\ b=0 /\ c=0:=by
+ simp[coeff_eq_zero_of_natDegree_lt (show p.natDegree< i by omega),
+  coeff_eq_zero_of_natDegree_lt (show q.natDegree< i by omega),
+  coeff_eq_zero_of_natDegree_lt (show r.natDegree< i by omega),
+  coeff_eq_zero_of_natDegree_lt (show s.natDegree< i by omega)]
+private theorem GAe {t l:F[X]} (lt:l.coeff 1≠0) (ta:t.coeff 1=0) (tb:t.coeff 2≠0)
+ {a b c:F} (q:t*C a+l*C b+C c=0):a=0/\ b=0/\ c=0:=by
  have e:=congrArg (fun p:F[X]=>p.coeff 1) q
  simp only[coeff_add,coeff_mul_C,ta,zero_mul,zero_add,coeff_C,one_ne_zero,ite_false,add_zero,coeff_zero] at e
  have bz:=(mul_eq_zero.mp e).resolve_left lt
@@ -225,30 +225,30 @@ private theorem uABy {t l:F[X]} (lt:l.coeff 1≠0) (ta:t.coeff 1=0) (tb:t.coeff 
  have az:=w.resolve_left tb
  rw[az,map_zero,mul_zero,zero_add] at q
  exact ⟨az,bz,C_injective (q.trans (map_zero C).symm)⟩
-theorem uDL1 {p e l t c d f g:F[X]} (en:e≠0) (cn:c≠0)
+theorem Sk4 {p e l t c d f g:F[X]} (en:e≠0) (cn:c≠0)
  (dp:p.natDegree<=70) (de:e.natDegree<=4) (dl:l.natDegree<=64) (dt:t.natDegree<=64)
  (lt:l.coeff 1≠0) (ta:t.coeff 1=0) (tb:t.coeff 2≠0)
  (eq:p*c^128=t*e*d^128+l*e*f^128+e*g^128):
- ∃ a b u:F, d=C a*c /\ f=C b*c /\ g=C u*c /\
+ ∃ a b u:F,d=C a*c/\ f=C b*c/\ g=C u*c/\
  p=e*(t*C (a^128)+l*C (b^128)+C (u^128)):=by
- have all:=uDaE (by omega) (natDegree_mul_le.trans_lt (by omega))
+ have all:=K5 (by omega) (natDegree_mul_le.trans_lt (by omega))
   (natDegree_mul_le.trans_lt (by omega)) (by omega) eq
  let j:=c.natDegree
- have live:c.coeff j≠0:=leadingCoeff_ne_zero.mpr cn
- have nz:C ((c.coeff j)^128)≠(0:F[X]):=C_ne_zero.mpr (pow_ne_zero _ live)
+ have AMp:c.coeff j≠0:=leadingCoeff_ne_zero.mpr cn
+ have nz:C ((c.coeff j)^128)≠(0:F[X]):=C_ne_zero.mpr (pow_ne_zero _ AMp)
  let a:=d.coeff j/c.coeff j
  let b:=f.coeff j/c.coeff j
  let u:=g.coeff j/c.coeff j
  have ident:p=e*(t*C (a^128)+l*C (b^128)+C (u^128)):=by
   apply mul_right_cancel₀ nz
   rw[all]
-  have da:d.coeff j=a*c.coeff j:=(div_mul_cancel₀ _ live).symm
-  have db:f.coeff j=b*c.coeff j:=(div_mul_cancel₀ _ live).symm
-  have du:g.coeff j=u*c.coeff j:=(div_mul_cancel₀ _ live).symm
+  have da:d.coeff j=a*c.coeff j:=(div_mul_cancel₀ _ AMp).symm
+  have db:f.coeff j=b*c.coeff j:=(div_mul_cancel₀ _ AMp).symm
+  have du:g.coeff j=u*c.coeff j:=(div_mul_cancel₀ _ AMp).symm
   rw[da,db,du,mul_pow,mul_pow,mul_pow,map_mul,map_mul,map_mul]
   ring
  have sep (i:ℕ):
-    d.coeff i=a*c.coeff i /\ f.coeff i=b*c.coeff i /\ g.coeff i=u*c.coeff i:=by
+    d.coeff i=a*c.coeff i/\ f.coeff i=b*c.coeff i/\ g.coeff i=u*c.coeff i:=by
   have q:=all i
   rw[ident] at q
   have main:t*C ((d.coeff i)^128-(a*c.coeff i)^128)+
@@ -256,7 +256,7 @@ theorem uDL1 {p e l t c d f g:F[X]} (en:e≠0) (cn:c≠0)
    apply mul_left_cancel₀ en
    simp only[mul_pow,map_mul,map_sub]
    linear_combination -q
-  obtain ⟨da,db,du⟩:=uABy lt ta tb main
+  obtain ⟨da,db,du⟩:=GAe lt ta tb main
   have inj (x y:F) (v:x^128-y^128=0):x=y:=by
    have r:(x-y)^(2^7)=0:=by rw[sub_pow_char_pow _ _ 7];exact v
    exact sub_eq_zero.mp (eq_zero_of_pow_eq_zero r)
@@ -275,10 +275,10 @@ open Polynomial ucw ukN
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-private theorem uCWS [PerfectRing F 2] (η:BF64 →+* F):
- ∃ (t:F[X]) (z:F),(linear η low5)^2=t+(C z*Polynomial.X)^128 /\ t.natDegree<=64 /\
- t.coeff 1=0 /\ t.coeff 2≠0 /\ (linear η low5).coeff 1≠0:=by
- let l:=linear η low5
+private theorem K4 [PerfectRing F 2] (η:BF64→+*F):
+ ∃ (t:F[X]) (z:F),(linear η ZN)^2=t+(C z*Polynomial.X)^128/\ t.natDegree<=64/\
+ t.coeff 1=0/\ t.coeff 2≠0/\ (linear η ZN).coeff 1≠0:=by
+ let l:=linear η ZN
  let a:=l.coeff 64
  let z:=((frobeniusEquiv F 2).symm^[7]) (a^2)
  have dz:z^128=a^2:=iterate_frobeniusEquiv_symm_pow_p_pow F 2 _ 7
@@ -290,17 +290,17 @@ private theorem uCWS [PerfectRing F 2] (η:BF64 →+* F):
   .subst j;simp[v,a]
   have w:l.coeff j=0:=by
    by_contra h
-   obtain ⟨i,rfl⟩:=usv η low5 j h
-   have lim:2^i<=64:=(le_natDegree_of_ne_zero h).trans (ujC η low5 6 (by decide))
-   have lo:5 < i:=(Nat.pow_lt_pow_iff_right (by decide:1<(2:ℕ))).mp hj
+   obtain ⟨i,rfl⟩:=usv η ZN j h
+   have lim:2^i<=64:=(le_natDegree_of_ne_zero h).trans (ujC η ZN 6 (by decide))
+   have lo:5< i:=(Nat.pow_lt_pow_iff_right (by decide:1<(2:ℕ))).mp hj
    have hi:i<=6:=(Nat.pow_le_pow_iff_right (by decide:1<(2:ℕ))).mp lim
-   have :i=6:=by omega
+   have:i=6:=by omega
    subst i;exact eq rfl
   simp[v,w,coeff_C_mul,coeff_X_pow,eq,Ne.symm eq]
  have n:l.coeff 1≠0:=by
-  have r:l.coeff 1=η (atIndex low5 0):=uek η low5 0
+  have r:l.coeff 1=η (pI ZN 0):=uek η ZN 0
   rw[r]
-  exact (map_ne_zero η).mpr (by decide +kernel)
+  exact (map_ne_zero η).mpr (by decide+kernel)
  have vn:v.coeff 1≠0:=by simpa [v,coeff_C_mul,coeff_X_pow] using n
  refine ⟨v^2,z,?_,?_,?_,?_,n⟩
  .have h:l=v+C a*Polynomial.X^64:=by unfold v;ring
@@ -310,42 +310,42 @@ private theorem uCWS [PerfectRing F 2] (η:BF64 →+* F):
  .by_contra nz
   obtain ⟨k,hk,_⟩:=uiL v 1 1 nz
   norm_num at hk;omega
- .have eq:(v^2).coeff 2=(v.coeff 1)^2:=power v 1 1
+ .have eq:(v^2).coeff 2=(v.coeff 1)^2:=AEK v 1 1
   rw[eq];exact pow_ne_zero _ vn
-private theorem cash65 (η:BF64 →+* F) {t:F[X]} {z:F}
- (eq:(linear η low5)^2=t+(C z*Polynomial.X)^128) (a b u:F):
- let P:=linear η base52+(t*C (a^128)+linear η low5*C (b^128)+C (u^128))
- scan η P=0 /\ scan η (P^2)=0:=by
+private theorem K3 (η:BF64→+*F) {t:F[X]} {z:F}
+ (eq:(linear η ZN)^2=t+(C z*Polynomial.X)^128) (a b u:F):
+ let P:=linear η APu+(t*C (a^128)+linear η ZN*C (b^128)+C (u^128))
+ scan η P=0/\ scan η (P^2)=0:=by
  intro P
- have z0:scan η ((C z*Polynomial.X)^128)=0:=by rw[mul_pow];exact scan_high _ _
+ have z0:scan η ((C z*Polynomial.X)^128)=0:=by rw[mul_pow];exact LJE _ _
  have z1:scan η (((C z*Polynomial.X)^128)^2)=0:=by
   rw[mul_pow,pow_two]
   rw[<-mul_assoc]
-  exact scan_high _ _
+  exact LJE _ _
  have st:scan η t=0:=by
-  have r:=scan4 η
-  rwa[eq,scan_sum,z0,add_zero] at r
+  have r:=LqP η
+  rwa[eq,FF5,z0,add_zero] at r
  have tt:scan η (t^2)=0:=by
-  have r:=scan5 η
-  rw[show (4:ℕ)=2*2 by decide,pow_mul,eq,CharTwo.add_sq,scan_sum,z1,add_zero] at r
+  have r:=PeR η
+  rw[show (4:ℕ)=2*2 by decide,pow_mul,eq,CharTwo.add_sq,FF5,z1,add_zero] at r
   exact r
- have sc (x:F):scan η (C x)=0:=scan_small _ (by simp)
- have rwP:P=linear η base52+(C (a^128)*t+C (b^128)*linear η low5+C (u^128)):=by unfold P;ring
- rw[rwP]
+ have sc (x:F):scan η (C x)=0:=IcR _ (by simp)
+ have K7:P=linear η APu+(C (a^128)*t+C (b^128)*linear η ZN+C (u^128)):=by unfold P;ring
+ rw[K7]
  constructor
- .simp only[scan_sum,scan_scale,scan1,scan2,st,sc,mul_zero,add_zero]
- simp only[CharTwo.add_sq,mul_pow,<-map_pow,scan_sum,scan_scale,scan3,scan4,tt,sc,mul_zero,add_zero]
-theorem end65 [PerfectRing F 2] (η:BF64 →+* F)
+ .simp only[FF5,HTF,PeO,PeP,st,sc,mul_zero,add_zero]
+ simp only[CharTwo.add_sq,mul_pow,<-map_pow,FF5,HTF,PeQ,LqP,tt,sc,mul_zero,add_zero]
+theorem O85 [PerfectRing F 2] (η:BF64→+*F)
  {p e c d f g:F[X]} (cn:c≠0) (en:e≠0) (dp:p.natDegree<=65) (de:e.natDegree<=4)
- (mix:p*c^128=e*(linear η base52*c^128+(d^128*(linear η low5)^2+f^128*linear η low5+g^128)))
- (eq:c*e^2*linear η top52+(d*p^2+f*p*e+g*e^2)=0):False:=by
- obtain ⟨t,z,et,dt,ta,tb,nz⟩:=uCWS η
- let y:=linear η base52
- let l:=linear η low5
- let h:=linear η top52
+ (mix:p*c^128=e*(linear η APu*c^128+(d^128*(linear η ZN)^2+f^128*linear η ZN+g^128)))
+ (eq:c*e^2*linear η ARO+(d*p^2+f*p*e+g*e^2)=0):False:=by
+ obtain ⟨t,z,et,dt,ta,tb,nz⟩:=K4 η
+ let y:=linear η APu
+ let l:=linear η ZN
+ let h:=linear η ARO
  let v:=C z*Polynomial.X
- have dy:y.natDegree<=64:=ujC η base52 6 (by decide)
- have dl:l.natDegree<=64:=ujC η low5 6 (by decide)
+ have dy:y.natDegree<=64:=ujC η APu 6 (by decide)
+ have dl:l.natDegree<=64:=ujC η ZN 6 (by decide)
  have dp':(p-e*y).natDegree<=70:=(natDegree_sub_le _ _).trans (max_le (by omega)
    (natDegree_mul_le.trans (by omega)))
  have link:(p-e*y)*c^128=t*e*d^128+l*e*f^128+e*(g+v*d)^128:=by
@@ -354,13 +354,13 @@ theorem end65 [PerfectRing F 2] (η:BF64 →+* F)
   rw[et] at mix
   rw[show (g+v*d)^128=g^128+(v*d)^128 from add_pow_char_pow _ _ 2 7,mul_pow]
   linear_combination mix
- obtain ⟨a,b,u,da,fb,gg,pp⟩:=uDL1 en cn dp' de dl dt nz ta tb link
+ obtain ⟨a,b,u,da,fb,gg,pp⟩:=Sk4 en cn dp' de dl dt nz ta tb link
  let P:=y+(t*C (a^128)+l*C (b^128)+C (u^128))
- have pet:p=e*P:=by unfold P;linear_combination pp
+ have K6:p=e*P:=by unfold P;linear_combination pp
  have gt:g=(C u-v*C a)*c:=by rw[da] at gg;linear_combination gg
  have res:h+C a*P^2+C b*P+(C u-v*C a)=0:=by
   change c*e^2*h+(d*p^2+f*p*e+g*e^2)=0 at eq
-  rw[gt,pet,da,fb] at eq
+  rw[gt,K6,da,fb] at eq
   apply mul_left_cancel₀ (mul_ne_zero cn (pow_ne_zero 2 en))
   linear_combination eq
  have deg:(C u-v*C a).natDegree<=1:=by
@@ -369,13 +369,13 @@ theorem end65 [PerfectRing F 2] (η:BF64 →+* F)
   .simp
   apply natDegree_mul_le.trans
   simpa using (show v.natDegree<=1 from natDegree_mul_le.trans (by simp))
- obtain ⟨cp,cq⟩:=cash65 η et a b u
+ obtain ⟨cp,cq⟩:=K3 η et a b u
  change scan η P=0 at cp
  change scan η (P^2)=0 at cq
- have hh:scan η h=1:=scan0 η
+ have hh:scan η h=1:=PeN η
  have r:=congrArg (scan η) res
- rw[scan_sum,scan_sum,scan_sum,scan_scale,scan_scale,cp,cq,scan_small η deg,hh,
-   scan_small η (p:=0) (by simp)] at r
+ rw[FF5,FF5,FF5,HTF,HTF,cp,cq,IcR η deg,hh,
+   IcR η (p:=0) (by simp)] at r
  simpa using r
 end
 end ProximityPrize.SubmissionBinaryLower.ucG.J65

@@ -3,75 +3,75 @@ set_option Elab.async false
 set_option linter.all false
 section ProofsAuxCaps70
 namespace ProximityPrize.SubmissionBinaryLower.ube
-def u7d (degR zDen degK degU degY nLow nOne nThree:ℚ):Prop:=
- (32255<=degY /\ 0<=7115904*(nLow-nOne)+3557952*nOne-3368640*nThree+1495120*(degK/2)+1288880*degU-2784000*degY
-   -463920*(524288+zDen-degR)+145859*(zDen+degY/4)-1092444*(524288+zDen)+571187*zDen
-   +111186*(-16)+103096*(2*zDen+degY/4)+28201*(6*zDen+3*degY/2)) \/
- (∃ joint:ℚ, joint<=degY /\ 320*joint<=2097152+133*degY /\ 4500<=degY /\ ((17248<=degY /\ 576*joint<=2097152+265*degY) \/ 100*joint<=51200+53*degY) /\ 0<=1484949120*(nLow-nOne)+774731456*nOne-733509312*nThree+261316896*(degK/2)+344888736*degU-606205632*degY
-   -20892960*(524288+zDen-degR)+147444129*(zDen+degY/4)-345570684*(524288+zDen)+84253788*zDen
-   +23202330*(-16)+0*(2*zDen+degY/4)+21063447*(6*zDen+3*degY/2)+469936704*joint /\ 0<=11042778240*(nLow-nOne)+9240748160*nOne-8749038912*nThree+3007137696*(degK/2)+4223508000*degU-4374519456*degY
-   -304092576*(524288+zDen-degR)+1884740445*(zDen+degY/4)-4084132236*(524288+zDen)+1076994540*zDen
-   +213287154*(-16)+0*(2*zDen+degY/4)+269248635*(6*zDen+3*degY/2)+6486560800*joint)
-inductive DirectCaps70 (degR zDen degK degU degY nLow nOne nThree a65:ℚ):Prop where
- | aux16m0 (b0:4*zDen+32<=degY)
-   (row:30813519104+3696*zDen+23719*degY+118064*nThree+129428*nOne<=24760*degK+49520*degU+11572*degR+259096*nLow)
-   (credit65:u7d degR zDen degK degU degY nLow nOne nThree):DirectCaps70 degR zDen degK degU degY nLow nOne nThree a65
- | skip (b0:4*zDen+32<=degY)
-   (row:171966464+244*zDen+134*degY+640*nThree<=118*degK+304*degU+152*degR+640*nLow):DirectCaps70 degR zDen degK degU degY nLow nOne nThree a65
+def u7d (AEy lU AE7 AEq mY AHD AJi ADw:ℚ):Prop:=
+ (32255<=mY/\ 0<=7115904*(AHD-AJi)+3557952*AJi-3368640*ADw+1495120*(AE7/2)+1288880*AEq-2784000*mY
+   -463920*(524288+lU-AEy)+145859*(lU+mY/4)-1092444*(524288+lU)+571187*lU
+   +111186*(-16)+103096*(2*lU+mY/4)+28201*(6*lU+3*mY/2)) \/
+ (∃ joint:ℚ,joint<=mY/\ 320*joint<=2097152+133*mY/\ 6550<=mY/\ ((17248<=mY/\ 576*joint<=2097152+265*mY) \/4096*joint<=2097152+2131*mY)/\ 0<=1484949120*(AHD-AJi)+774731456*AJi-733509312*ADw+261316896*(AE7/2)+344888736*AEq-606205632*mY
+   -20892960*(524288+lU-AEy)+147444129*(lU+mY/4)-345570684*(524288+lU)+84253788*lU
+   +23202330*(-16)+0*(2*lU+mY/4)+21063447*(6*lU+3*mY/2)+469936704*joint/\ 0<=11042778240*(AHD-AJi)+9240748160*AJi-8749038912*ADw+3007137696*(AE7/2)+4223508000*AEq-4374519456*mY
+   -304092576*(524288+lU-AEy)+1884740445*(lU+mY/4)-4084132236*(524288+lU)+1076994540*lU
+   +213287154*(-16)+0*(2*lU+mY/4)+269248635*(6*lU+3*mY/2)+6486560800*joint)
+inductive FkT (AEy lU AE7 AEq mY AHD AJi ADw a65:ℚ):Prop where
+ | aux16m0 (b0:4*lU+32<=mY)
+   (row:30813519104+3696*lU+23719*mY+118064*ADw+129428*AJi<=24760*AE7+49520*AEq+11572*AEy+259096*AHD)
+   (EWc:u7d AEy lU AE7 AEq mY AHD AJi ADw):FkT AEy lU AE7 AEq mY AHD AJi ADw a65
+ | skip (b0:4*lU+32<=mY)
+   (row:171966464+244*lU+134*mY+640*ADw<=118*AE7+304*AEq+152*AEy+640*AHD):FkT AEy lU AE7 AEq mY AHD AJi ADw a65
 end ProximityPrize.SubmissionBinaryLower.ube
 end ProofsAuxCaps70
 section ProofsLLBill69
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
-def uBSF (x:ℕ->ℚ) (z db dp dt cash:ℚ) : Prop :=
-  yDegree x=1024 /\
-  169*db+106*dp<=53*(x 10/2)+53*uDegree x-106*yDegree x-10*(qDegree x-x 14)-53*qDegree x+
-    63*(x 4+x 5)-212*x 6-3392+142*1 /\
-  166*db+104*dp<=52*(x 10/2)+52*uDegree x-104*yDegree x-10*(qDegree x-x 14)-52*qDegree x+
-    92*(x 4+x 5)-208*x 6-3328+320*1+cash
-def uBSI (x:ℕ->ℚ) (db dp:ℚ):Prop :=
- 64<=yDegree x /\
- 76*db+47*dp<=24*(x 10/2)+23*uDegree x-14*yDegree x-5*(qDegree x-x 14)-23*qDegree x+50*(x 4+x 5)-64*x 6+23*(-4)+2*((yDegree x)) /\
- 99*db+62*dp<=31*(x 10/2)+31*uDegree x-14*yDegree x-6*(qDegree x-x 14)-31*qDegree x+63*(x 4+x 5)-75*x 6+31*(-4) /\
- 76*db+47*dp<=24*(x 10/2)+23*uDegree x-14*yDegree x-5*(qDegree x-x 14)-23*qDegree x+50*(x 4+x 5)-64*x 6+23*(-4)+qDegree x/16
-def uBSA (x:ℕ->ℚ) (db dp:ℚ):Prop :=
- 256<=yDegree x /\
- 83*db+52*dp<=26*(x 10/2)+26*uDegree x-52*yDegree x-5*(qDegree x-x 14)-26*qDegree x+47*(x 4+x 5)-79*x 6+26*(-16)+57*(((yDegree x)+44)/2) /\
- 182*db+114*dp<=57*(x 10/2)+57*uDegree x-114*yDegree x-11*(qDegree x-x 14)-57*qDegree x+129*(x 4+x 5)-138*x 6+57*(-16)+99*((yDegree x+44)/2)
-def uBSE (x:ℕ->ℚ) (db dp:ℚ):Prop :=
- 512<=yDegree x /\
- 67*db+42*dp<=21*(x 10/2)+21*uDegree x-42*yDegree x-4*(qDegree x-x 14)-21*qDegree x+28*(x 4+x 5)-58*x 6+21*(-32)+48*((yDegree x)/3) /\
- 265*db+166*dp<=83*(x 10/2)+83*uDegree x-166*yDegree x-16*(qDegree x-x 14)-83*qDegree x+99*(x 4+x 5)-202*x 6+83*(-32)+233*(yDegree x/3)
-def uBSC (x:ℕ->ℚ) (db dp:ℚ):Prop :=
- 2048<=yDegree x /\
- 51*db+32*dp<=16*(x 10/2)+16*uDegree x-32*yDegree x-3*(qDegree x-x 14)-16*qDegree x+32*(x 4+x 5)-45*x 6+16*(-64)+38*((yDegree x)/4) /\
- 1470*db+922*dp<=461*(x 10/2)+461*uDegree x-922*yDegree x-87*(qDegree x-x 14)-461*qDegree x+1185*(x 4+x 5)-1207*x 6+461*(-64)+659*(yDegree x/4)
-def uBSJ (x:ℕ->ℚ) (db dp cash:ℚ):Prop :=
- 2048<=yDegree x /\
- 51*db+32*dp<=16*(x 10/2)+16*uDegree x-32*yDegree x-3*(qDegree x-x 14)-16*qDegree x+40*(x 4+x 5)-64*x 6+16*(-128)+15*(1) /\
- 41*db+26*dp<=13*(x 10/2)+13*uDegree x-26*yDegree x-2*(qDegree x-x 14)-13*qDegree x+15*(x 4+x 5)-31*x 6+13*(-128)+37*(1) /\
- 22322*db+14000*dp<=7000*(x 10/2)+7000*uDegree x-14000*yDegree x-1322*(qDegree x-x 14)-7000*qDegree x+12008*(x 4+x 5)-17061*x 6+7000*(-128)+19678*(1) /\
- 126*db+125*dp<=(21)*(x 10/2)+(104)*uDegree x+(-99)*yDegree x+(20)*(qDegree x-x 14)+(-99)*qDegree x+(102)*(x 4+x 5)+(-99)*x 6+(100)*(-128)+(100)*1+(11)*(cash+2*dp)
-def uBSB (x:ℕ->ℚ) (db dp cash:ℚ):Prop :=
- 4096<=yDegree x /\
- 35*db+22*dp<=11*(x 10/2)+11*uDegree x-19*yDegree x-2*(qDegree x-x 14)-11*qDegree x+25*(x 4+x 5)-30*x 6+11*(-16) /\
- 35*db+22*dp<=11*(x 10/2)+11*uDegree x-22*yDegree x-2*(qDegree x-x 14)-11*qDegree x+23*(x 4+x 5)-28*x 6+11*(-16) /\
- 484*db+304*dp<=152*(x 10/2)+152*uDegree x-304*yDegree x-28*(qDegree x-x 14)-152*qDegree x+390*(x 4+x 5)-368*x 6+152*(-16) /\
- 4232*db+4231*dp<=(762)*(x 10/2)+(3469)*uDegree x+(-4224)*yDegree x+(761)*(qDegree x-x 14)+(-3464)*qDegree x+(10002)*(x 4+x 5)+(-3459)*x 6+(3464)*(-16)+(652)*(cash+2*dp)
-def uBSG (x:ℕ->ℚ) (db dp:ℚ):Prop :=
- 32<=yDegree x /\
- 0<=7*(x 10/2)+8*uDegree x-4*yDegree x-2*(qDegree x-x 14)-7*qDegree x+20*(x 4+x 5)-1*x 5-19*x 6-14 /\
- 64*db+40*dp<=20*(x 10/2)+20*uDegree x+(-9)*yDegree x+(-4)*(qDegree x-x 14)+(-20)*qDegree x+41*(x 4+x 5)+(-63)*x 6-40 /\
- 0<=39*(x 10/2)+39*uDegree x-77*yDegree x-7*(qDegree x-x 14)-36*qDegree x+100*(x 4+x 5)-100*x 6-78+65*x 5
-def uwU (x:ℕ->ℚ) (z db dp dt cash:ℚ) : Prop :=
- (12149*db+12146*dp<=(2135)*(x 10/2)+(10011)*uDegree x+(-9997)*yDegree x+(2132)*(qDegree x-x 14)+(-9997)*qDegree x+(10005)*(x 4+x 5)+(2)*x 6+(9999)*(-64)+(10000)*1+(1136)*cash /\ 14*db+13*dp<=3*(x 10/2)+10*uDegree x+2*(qDegree x-x 14)-10*qDegree x+14*(x 4+x 5)-640*(1)+cash /\ (uBSF x z db dp dt cash /\ 46*db+33*dp<=13*(x 10/2)+20*uDegree x-33*yDegree x-20*qDegree x+50*(x 4+x 5)-36*x 6+20*(-64)+2*cash)) \/
- (41*db+26*dp<=13*(x 10/2)+13*uDegree x+15*yDegree x-2*(qDegree x-x 14)-13*qDegree x+28*(x 4+x 5)-50*x 6-52*(1) /\ 45*db+28*dp<=14*(x 10/2)+14*uDegree x-15*yDegree x-3*(qDegree x-x 14)-13*qDegree x+17*(x 4+x 5)-56*x 6-56*(1) /\ (uBSI x db dp /\ ((11601*db+7816*dp<=(3404)*(x 10/2)+(4412)*uDegree x+(-2458)*yDegree x+(-381)*(qDegree x-x 14)+(-4397)*qDegree x+(10005)*(x 4+x 5)+(-9382)*x 6+(4400)*(-4)+1000*(cash+2*dp) /\ 192*db+120*dp<=(60)*(x 10/2)+(60)*uDegree x+(-29)*yDegree x+(-12)*(qDegree x-x 14)+(-58)*qDegree x+(72)*(x 4+x 5)+(-240)*x 6+(60)*(-4) /\ 10881*db+6802*dp<=(3399)*(x 10/2)+(3403)*uDegree x+(-2230)*yDegree x+(-680)*(qDegree x-x 14)+(-3397)*qDegree x+(8746)*(x 4+x 5)+(-9999)*x 6+(3398)*(-4) /\ 16*db+10*dp<=5*(x 10/2)+5*uDegree x-6*yDegree x-(qDegree x-x 14)-5*qDegree x+14*(x 4+x 5)-2*x 6-20*(1)+cash /\ 96*db+60*dp<=30*(x 10/2)+30*uDegree x-13*yDegree x-6*(qDegree x-x 14)-30*qDegree x+62*(x 4+x 5)-73*x 6+30*(-4) /\ 1272*db+883*dp<=(363)*(x 10/2)+(520)*uDegree x+(-263)*yDegree x+(-26)*(qDegree x-x 14)+(-514)*qDegree x+(1002)*(x 4+x 5)+(-999)*x 6+(515)*(-4)+(22)*(cash+2*dp)) \/ 69*db+45*dp<=(21)*(x 10/2)+(24)*uDegree x+(-14)*yDegree x+(-3)*(qDegree x-x 14)+(-24)*qDegree x+(24)*(x 4+x 5)+(-49)*x 6+(24)*(-8)+(1)*(cash+2*dp) /\ 8007*db+5006*dp<=(2501)*(x 10/2)+(2505)*uDegree x+(1)*yDegree x+(-500)*(qDegree x-x 14)+(-2499)*qDegree x+(3002)*(x 4+x 5)+(-9999)*x 6+(2500)*(-8) /\ 7976*db+5006*dp<=(2501)*(x 10/2)+(2505)*uDegree x+(-2654)*yDegree x+(-469)*(qDegree x-x 14)+(-2499)*qDegree x+(6551)*(x 4+x 5)+(-9999)*x 6+(2500)*(-8) /\ 196044*db+196041*dp<=(35516)*(x 10/2)+(160525)*uDegree x+(2700)*yDegree x+(35513)*(qDegree x-x 14)+(-160510)*qDegree x+(1000005)*(x 4+x 5)+(-176028)*x 6+(160513)*(-8)+(33334)*cash /\ 441*db+285*dp<=135*(x 10/2)+150*uDegree x-75*yDegree x-21*(qDegree x-x 14)-150*qDegree x+276*(x 4+x 5)-350*x 6+150*(-4)+4*cash /\ 116577*db+77514*dp<=(34946)*(x 10/2)+(42568)*uDegree x+(-23215)*yDegree x+(-4117)*(qDegree x-x 14)+(-42562)*qDegree x+(100002)*(x 4+x 5)+(-95795)*x 6+(42563)*(-8)+(521)*(cash+2*dp)))) \/
- (61*db+44*dp<=(17)*(x 10/2)+(27)*uDegree x+(-8)*yDegree x+(-27)*qDegree x+(75)*(x 4+x 5)+(-9)*x 6+(27)*(-16)+(14)*(((yDegree x)+44)/2)+(2)*cash /\ 5441*db+5438*dp<=(955)*(x 10/2)+(4483)*uDegree x+(-4574)*yDegree x+(952)*(qDegree x-x 14)+(-4469)*qDegree x+(10005)*(x 4+x 5)+(-6748)*x 6+(4471)*(-16)+(10000)*((yDegree x+44)/2)+(909)*cash /\ 16*db+16*dp<=3*(x 10/2)+13*uDegree x+3*(qDegree x-x 14)-13*qDegree x+58*(x 4+x 5)-208*(1)+2*cash /\ (uBSA x db dp /\ (62*db+40*dp<=19*(x 10/2)+21*uDegree x-40*yDegree x-3*(qDegree x-x 14)-21*qDegree x+38*(x 4+x 5)-49*x 6+21*(-16)+46*((yDegree x+44)/2)+1*cash))) \/
- (7988*db+5005*dp<=(2501)*(x 10/2)+(2504)*uDegree x+(-4999)*yDegree x+(-482)*(qDegree x-x 14)+(-2499)*qDegree x+(6332)*(x 4+x 5)+(-9999)*x 6+(2500)*(-32)+(7019)*(yDegree x/3) /\ 7988*db+5005*dp<=(2501)*(x 10/2)+(2504)*uDegree x+(-4999)*yDegree x+(-482)*(qDegree x-x 14)+(-2499)*qDegree x+(6551)*(x 4+x 5)+(-9999)*x 6+(2500)*(-32)+(7019)*(yDegree x/3) /\ uBSE x db dp /\ (39*db+39*dp<=7*(x 10/2)+32*uDegree x-29*yDegree x+7*(qDegree x-x 14)-32*qDegree x+52*(x 4+x 5)-52*x 6+32*(-32)+52*(yDegree x/3)+5*cash)) \/
- (7978*db+5005*dp<=(2501)*(x 10/2)+(2504)*uDegree x+(-4999)*yDegree x+(-472)*(qDegree x-x 14)+(-2499)*qDegree x+(6551)*(x 4+x 5)+(-9999)*x 6+(2500)*(-64)+(7029)*(yDegree x/4) /\ 38*db+24*dp<=(12)*(x 10/2)+(12)*uDegree x+(-24)*yDegree x+(-2)*(qDegree x-x 14)+(-12)*qDegree x+(14)*(x 4+x 5)+(-40)*x 6+(12)*(-64)+(33)*((yDegree x)/4) /\ 12138*db+12137*dp<=(2133)*(x 10/2)+(10004)*uDegree x+(-9999)*yDegree x+(2132)*(qDegree x-x 14)+(-9999)*qDegree x+(10002)*(x 4+x 5)+(-9999)*x 6+(10000)*(-64)+(10001)*(yDegree x/4)+(1135)*cash /\ 16*db+16*dp<=3*(x 10/2)+13*uDegree x+3*(qDegree x-x 14)-13*qDegree x+13*(x 4+x 5)-14*x 6-832*(1)+5*(yDegree x/4)+4*cash /\ (uBSC x db dp /\ (78*db+53*dp<=23*(x 10/2)+30*uDegree x-53*yDegree x-2*(qDegree x-x 14)-30*qDegree x+64*(x 4+x 5)-43*x 6+30*(-64)+77*(yDegree x/4)+1*cash))) \/
- (uBSJ x db dp cash /\ 46*db+33*dp<=13*(x 10/2)+20*uDegree x-33*yDegree x-20*qDegree x+50*(x 4+x 5)-36*x 6+20*(-128)+2*cash) \/
- (76*db+53*dp<=(22)*(x 10/2)+(31)*uDegree x+(-45)*yDegree x+(-1)*(qDegree x-x 14)+(-31)*qDegree x+(65)*(x 4+x 5)+(-60)*x 6+(31)*(-16)+(2)*cash /\ 7948*db+5006*dp<=(2501)*(x 10/2)+(2505)*uDegree x+(-4999)*yDegree x+(-441)*(qDegree x-x 14)+(-2499)*qDegree x+(2943)*(x 4+x 5)+(-9999)*x 6+(2500)*(-16) /\ 7948*db+5006*dp<=(2501)*(x 10/2)+(2505)*uDegree x+(-4999)*yDegree x+(-441)*(qDegree x-x 14)+(-2500)*qDegree x+(6551)*(x 4+x 5)+(-9999)*x 6+(2500)*(-16) /\ 22*db+14*dp<=7*(x 10/2)+7*uDegree x-7*yDegree x-(qDegree x-x 14)-7*qDegree x+8*(x 4+x 5)-28*x 6-112*(1) /\ 22*db+14*dp<=7*(x 10/2)+7*uDegree x-6*yDegree x-(qDegree x-x 14)-7*qDegree x+8*(x 4+x 5)-28*x 6-112*(1) /\ (uBSB x db dp cash /\ 46*db+33*dp<=13*(x 10/2)+20*uDegree x-33*yDegree x-20*qDegree x+50*(x 4+x 5)-36*x 6+20*(-16)+2*cash)) \/
- 144*db+90*dp<=(45)*(x 10/2)+(45)*uDegree x+(-36)*yDegree x+(-9)*(qDegree x-x 14)+(-45)*qDegree x+(119)*(x 4+x 5)+(-125)*x 6+(45)*(-2) /\ 27*db+18*dp<=(8)*(x 10/2)+(10)*uDegree x+(-5)*yDegree x+(-1)*(qDegree x-x 14)+(-10)*qDegree x+(18)*(x 4+x 5)+(-14)*x 6+(10)*(-2)+(1)*(cash+2*dp) /\ 15061*db+10686*dp<=(4245)*(x 10/2)+(6441)*uDegree x+(-3179)*yDegree x+(-130)*(qDegree x-x 14)+(-6426)*qDegree x+(10005)*(x 4+x 5)+(2)*x 6+(6429)*(-2)+1094*(cash+2*dp) /\ uBSG x db dp
+def RhB (x:ℕ->ℚ) (z db dp dt O7:ℚ):Prop:=
+  LV x=1024/\
+  169*db+106*dp<=53*(x 10/2)+53*QY x-106*LV x-10*(Nc x-x 14)-53*Nc x+
+    63*(x 4+x 5)-212*x 6-3392+142*1/\
+  166*db+104*dp<=52*(x 10/2)+52*QY x-104*LV x-10*(Nc x-x 14)-52*Nc x+
+    92*(x 4+x 5)-208*x 6-3328+320*1+O7
+def RhE (x:ℕ->ℚ) (db dp:ℚ):Prop:=
+ 64<=LV x/\
+ 76*db+47*dp<=24*(x 10/2)+23*QY x-14*LV x-5*(Nc x-x 14)-23*Nc x+50*(x 4+x 5)-64*x 6+23*(-4)+2*((LV x))/\
+ 99*db+62*dp<=31*(x 10/2)+31*QY x-14*LV x-6*(Nc x-x 14)-31*Nc x+63*(x 4+x 5)-75*x 6+31*(-4)/\
+ 76*db+47*dp<=24*(x 10/2)+23*QY x-14*LV x-5*(Nc x-x 14)-23*Nc x+50*(x 4+x 5)-64*x 6+23*(-4)+Nc x/16
+def Rg6 (x:ℕ->ℚ) (db dp:ℚ):Prop:=
+ 256<=LV x/\
+ 83*db+52*dp<=26*(x 10/2)+26*QY x-52*LV x-5*(Nc x-x 14)-26*Nc x+47*(x 4+x 5)-79*x 6+26*(-16)+57*(((LV x)+44)/2)/\
+ 182*db+114*dp<=57*(x 10/2)+57*QY x-114*LV x-11*(Nc x-x 14)-57*Nc x+129*(x 4+x 5)-138*x 6+57*(-16)+99*((LV x+44)/2)
+def RhA (x:ℕ->ℚ) (db dp:ℚ):Prop:=
+ 512<=LV x/\
+ 67*db+42*dp<=21*(x 10/2)+21*QY x-42*LV x-4*(Nc x-x 14)-21*Nc x+28*(x 4+x 5)-58*x 6+21*(-32)+48*((LV x)/3)/\
+ 265*db+166*dp<=83*(x 10/2)+83*QY x-166*LV x-16*(Nc x-x 14)-83*Nc x+99*(x 4+x 5)-202*x 6+83*(-32)+233*(LV x/3)
+def Rg8 (x:ℕ->ℚ) (db dp:ℚ):Prop:=
+ 2048<=LV x/\
+ 51*db+32*dp<=16*(x 10/2)+16*QY x-32*LV x-3*(Nc x-x 14)-16*Nc x+32*(x 4+x 5)-45*x 6+16*(-64)+38*((LV x)/4)/\
+ 1470*db+922*dp<=461*(x 10/2)+461*QY x-922*LV x-87*(Nc x-x 14)-461*Nc x+1185*(x 4+x 5)-1207*x 6+461*(-64)+659*(LV x/4)
+def RhF (x:ℕ->ℚ) (db dp O7:ℚ):Prop:=
+ 2048<=LV x/\
+ 51*db+32*dp<=16*(x 10/2)+16*QY x-32*LV x-3*(Nc x-x 14)-16*Nc x+40*(x 4+x 5)-64*x 6+16*(-128)+15*(1)/\
+ 41*db+26*dp<=13*(x 10/2)+13*QY x-26*LV x-2*(Nc x-x 14)-13*Nc x+15*(x 4+x 5)-31*x 6+13*(-128)+37*(1)/\
+ 22322*db+14000*dp<=7000*(x 10/2)+7000*QY x-14000*LV x-1322*(Nc x-x 14)-7000*Nc x+12008*(x 4+x 5)-17061*x 6+7000*(-128)+19678*(1)/\
+ 126*db+125*dp<=(21)*(x 10/2)+(104)*QY x+(-99)*LV x+(20)*(Nc x-x 14)+(-99)*Nc x+(102)*(x 4+x 5)+(-99)*x 6+(100)*(-128)+(100)*1+(11)*(O7+2*dp)
+def Rg7 (x:ℕ->ℚ) (db dp O7:ℚ):Prop:=
+ 4096<=LV x/\
+ 35*db+22*dp<=11*(x 10/2)+11*QY x-19*LV x-2*(Nc x-x 14)-11*Nc x+25*(x 4+x 5)-30*x 6+11*(-16)/\
+ 35*db+22*dp<=11*(x 10/2)+11*QY x-22*LV x-2*(Nc x-x 14)-11*Nc x+23*(x 4+x 5)-28*x 6+11*(-16)/\
+ 484*db+304*dp<=152*(x 10/2)+152*QY x-304*LV x-28*(Nc x-x 14)-152*Nc x+390*(x 4+x 5)-368*x 6+152*(-16)/\
+ 4232*db+4231*dp<=(762)*(x 10/2)+(3469)*QY x+(-4224)*LV x+(761)*(Nc x-x 14)+(-3464)*Nc x+(10002)*(x 4+x 5)+(-3459)*x 6+(3464)*(-16)+(652)*(O7+2*dp)
+def RhC (x:ℕ->ℚ) (db dp:ℚ):Prop:=
+ 32<=LV x/\
+ 0<=7*(x 10/2)+8*QY x-4*LV x-2*(Nc x-x 14)-7*Nc x+20*(x 4+x 5)-1*x 5-19*x 6-14/\
+ 64*db+40*dp<=20*(x 10/2)+20*QY x+(-9)*LV x+(-4)*(Nc x-x 14)+(-20)*Nc x+41*(x 4+x 5)+(-63)*x 6-40/\
+ 0<=39*(x 10/2)+39*QY x-77*LV x-7*(Nc x-x 14)-36*Nc x+100*(x 4+x 5)-100*x 6-78+65*x 5
+def uwU (x:ℕ->ℚ) (z db dp dt O7:ℚ):Prop:=
+ (12149*db+12146*dp<=(2135)*(x 10/2)+(10011)*QY x+(-9997)*LV x+(2132)*(Nc x-x 14)+(-9997)*Nc x+(10005)*(x 4+x 5)+(2)*x 6+(9999)*(-64)+(10000)*1+(1136)*O7/\ 14*db+13*dp<=3*(x 10/2)+10*QY x+2*(Nc x-x 14)-10*Nc x+14*(x 4+x 5)-640*(1)+O7/\ (RhB x z db dp dt O7/\ 46*db+33*dp<=13*(x 10/2)+20*QY x-33*LV x-20*Nc x+50*(x 4+x 5)-36*x 6+20*(-64)+2*O7)) \/
+ (41*db+26*dp<=13*(x 10/2)+13*QY x+15*LV x-2*(Nc x-x 14)-13*Nc x+28*(x 4+x 5)-50*x 6-52*(1)/\ 45*db+28*dp<=14*(x 10/2)+14*QY x-15*LV x-3*(Nc x-x 14)-13*Nc x+17*(x 4+x 5)-56*x 6-56*(1)/\ (RhE x db dp/\ ((11601*db+7816*dp<=(3404)*(x 10/2)+(4412)*QY x+(-2458)*LV x+(-381)*(Nc x-x 14)+(-4397)*Nc x+(10005)*(x 4+x 5)+(-9382)*x 6+(4400)*(-4)+1000*(O7+2*dp)/\ 192*db+120*dp<=(60)*(x 10/2)+(60)*QY x+(-29)*LV x+(-12)*(Nc x-x 14)+(-58)*Nc x+(72)*(x 4+x 5)+(-240)*x 6+(60)*(-4)/\ 10881*db+6802*dp<=(3399)*(x 10/2)+(3403)*QY x+(-2230)*LV x+(-680)*(Nc x-x 14)+(-3397)*Nc x+(8746)*(x 4+x 5)+(-9999)*x 6+(3398)*(-4)/\ 16*db+10*dp<=5*(x 10/2)+5*QY x-6*LV x-(Nc x-x 14)-5*Nc x+14*(x 4+x 5)-2*x 6-20*(1)+O7/\ 96*db+60*dp<=30*(x 10/2)+30*QY x-13*LV x-6*(Nc x-x 14)-30*Nc x+62*(x 4+x 5)-73*x 6+30*(-4)/\ 1272*db+883*dp<=(363)*(x 10/2)+(520)*QY x+(-263)*LV x+(-26)*(Nc x-x 14)+(-514)*Nc x+(1002)*(x 4+x 5)+(-999)*x 6+(515)*(-4)+(22)*(O7+2*dp)) \/16*db+13*dp<=(4)*(x 10/2)+(9)*QY x+(-7)*LV x+(1)*(Nc x-x 14)+(-9)*Nc x+(19)*(x 4+x 5)+(9)*(-8)+(1)*O7/\ 69*db+45*dp<=(21)*(x 10/2)+(24)*QY x+(-14)*LV x+(-3)*(Nc x-x 14)+(-24)*Nc x+(24)*(x 4+x 5)+(-49)*x 6+(24)*(-8)+(1)*(O7+2*dp)/\ 8007*db+5006*dp<=(2501)*(x 10/2)+(2505)*QY x+(1)*LV x+(-500)*(Nc x-x 14)+(-2499)*Nc x+(3002)*(x 4+x 5)+(-9999)*x 6+(2500)*(-8)/\ 7976*db+5006*dp<=(2501)*(x 10/2)+(2505)*QY x+(-2654)*LV x+(-469)*(Nc x-x 14)+(-2499)*Nc x+(6551)*(x 4+x 5)+(-9999)*x 6+(2500)*(-8)/\ 196044*db+196041*dp<=(35516)*(x 10/2)+(160525)*QY x+(2700)*LV x+(35513)*(Nc x-x 14)+(-160510)*Nc x+(1000005)*(x 4+x 5)+(-176028)*x 6+(160513)*(-8)+(33334)*O7/\ 441*db+285*dp<=135*(x 10/2)+150*QY x-75*LV x-21*(Nc x-x 14)-150*Nc x+276*(x 4+x 5)-350*x 6+150*(-4)+4*O7/\ 116577*db+77514*dp<=(34946)*(x 10/2)+(42568)*QY x+(-23215)*LV x+(-4117)*(Nc x-x 14)+(-42562)*Nc x+(100002)*(x 4+x 5)+(-95795)*x 6+(42563)*(-8)+(521)*(O7+2*dp)))) \/
+ (11*db+11*dp<=(2)*(x 10/2)+(9)*QY x+(9)*LV x+(2)*(Nc x-x 14)+(-9)*Nc x+(9)*(-16)+(1)*O7/\ 61*db+44*dp<=(17)*(x 10/2)+(27)*QY x+(-8)*LV x+(-27)*Nc x+(75)*(x 4+x 5)+(-9)*x 6+(27)*(-16)+(14)*(((LV x)+44)/2)+(2)*O7/\ 5441*db+5438*dp<=(955)*(x 10/2)+(4483)*QY x+(-4574)*LV x+(952)*(Nc x-x 14)+(-4469)*Nc x+(10005)*(x 4+x 5)+(-6748)*x 6+(4471)*(-16)+(10000)*((LV x+44)/2)+(909)*O7/\ 16*db+16*dp<=3*(x 10/2)+13*QY x+3*(Nc x-x 14)-13*Nc x+58*(x 4+x 5)-208*(1)+2*O7/\ (Rg6 x db dp/\ (62*db+40*dp<=19*(x 10/2)+21*QY x-40*LV x-3*(Nc x-x 14)-21*Nc x+38*(x 4+x 5)-49*x 6+21*(-16)+46*((LV x+44)/2)+1*O7))) \/
+ (7988*db+5005*dp<=(2501)*(x 10/2)+(2504)*QY x+(-4999)*LV x+(-482)*(Nc x-x 14)+(-2499)*Nc x+(6332)*(x 4+x 5)+(-9999)*x 6+(2500)*(-32)+(7019)*(LV x/3)/\ 7988*db+5005*dp<=(2501)*(x 10/2)+(2504)*QY x+(-4999)*LV x+(-482)*(Nc x-x 14)+(-2499)*Nc x+(6551)*(x 4+x 5)+(-9999)*x 6+(2500)*(-32)+(7019)*(LV x/3)/\ RhA x db dp/\ (39*db+39*dp<=7*(x 10/2)+32*QY x-29*LV x+7*(Nc x-x 14)-32*Nc x+52*(x 4+x 5)-52*x 6+32*(-32)+52*(LV x/3)+5*O7)) \/
+ (7978*db+5005*dp<=(2501)*(x 10/2)+(2504)*QY x+(-4999)*LV x+(-472)*(Nc x-x 14)+(-2499)*Nc x+(6551)*(x 4+x 5)+(-9999)*x 6+(2500)*(-64)+(7029)*(LV x/4)/\ 38*db+24*dp<=(12)*(x 10/2)+(12)*QY x+(-24)*LV x+(-2)*(Nc x-x 14)+(-12)*Nc x+(14)*(x 4+x 5)+(-40)*x 6+(12)*(-64)+(33)*((LV x)/4)/\ 12138*db+12137*dp<=(2133)*(x 10/2)+(10004)*QY x+(-9999)*LV x+(2132)*(Nc x-x 14)+(-9999)*Nc x+(10002)*(x 4+x 5)+(-9999)*x 6+(10000)*(-64)+(10001)*(LV x/4)+(1135)*O7/\ 16*db+16*dp<=3*(x 10/2)+13*QY x+3*(Nc x-x 14)-13*Nc x+13*(x 4+x 5)-14*x 6-832*(1)+5*(LV x/4)+4*O7/\ (Rg8 x db dp/\ (78*db+53*dp<=23*(x 10/2)+30*QY x-53*LV x-2*(Nc x-x 14)-30*Nc x+64*(x 4+x 5)-43*x 6+30*(-64)+77*(LV x/4)+1*O7))) \/
+ (RhF x db dp O7/\ 46*db+33*dp<=13*(x 10/2)+20*QY x-33*LV x-20*Nc x+50*(x 4+x 5)-36*x 6+20*(-128)+2*O7) \/
+ (16*db+16*dp<=(3)*(x 10/2)+(13)*QY x+(3)*(Nc x-x 14)+(-13)*Nc x+(-2)*x 6+(13)*(-16)+(1)*O7/\ 76*db+53*dp<=(22)*(x 10/2)+(31)*QY x+(-45)*LV x+(-1)*(Nc x-x 14)+(-31)*Nc x+(65)*(x 4+x 5)+(-60)*x 6+(31)*(-16)+(2)*O7/\ 7948*db+5006*dp<=(2501)*(x 10/2)+(2505)*QY x+(-4999)*LV x+(-441)*(Nc x-x 14)+(-2499)*Nc x+(2943)*(x 4+x 5)+(-9999)*x 6+(2500)*(-16)/\ 7948*db+5006*dp<=(2501)*(x 10/2)+(2505)*QY x+(-4999)*LV x+(-441)*(Nc x-x 14)+(-2500)*Nc x+(6551)*(x 4+x 5)+(-9999)*x 6+(2500)*(-16)/\ 22*db+14*dp<=7*(x 10/2)+7*QY x-7*LV x-(Nc x-x 14)-7*Nc x+8*(x 4+x 5)-28*x 6-112*(1)/\ 22*db+14*dp<=7*(x 10/2)+7*QY x-6*LV x-(Nc x-x 14)-7*Nc x+8*(x 4+x 5)-28*x 6-112*(1)/\ (Rg7 x db dp O7/\ 46*db+33*dp<=13*(x 10/2)+20*QY x-33*LV x-20*Nc x+50*(x 4+x 5)-36*x 6+20*(-16)+2*O7)) \/
+ 144*db+90*dp<=(45)*(x 10/2)+(45)*QY x+(-36)*LV x+(-9)*(Nc x-x 14)+(-45)*Nc x+(119)*(x 4+x 5)+(-125)*x 6+(45)*(-2)/\ 27*db+18*dp<=(8)*(x 10/2)+(10)*QY x+(-5)*LV x+(-1)*(Nc x-x 14)+(-10)*Nc x+(18)*(x 4+x 5)+(-14)*x 6+(10)*(-2)+(1)*(O7+2*dp)/\ 15061*db+10686*dp<=(4245)*(x 10/2)+(6441)*QY x+(-3179)*LV x+(-130)*(Nc x-x 14)+(-6426)*Nc x+(10005)*(x 4+x 5)+(2)*x 6+(6429)*(-2)+1094*(O7+2*dp)/\ RhC x db dp
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsLLBill69
 section ProofsOrderBills69
@@ -79,459 +79,568 @@ namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 6000
-def e8JointBudget (x:ℕ->ℚ):ℚ :=
- x 10+x 14-qDegree x-(4*x 6-2*x 5-3*x 4)
-def e8JointRate (x:ℕ->ℚ) (z:ℚ):ℚ :=
- 2*(31262*(x 10/2)+16234*uDegree x-15905*yDegree x-23567*(qDegree x-x 14)-6077*qDegree x+
-     67175*(x 4+x 5)-4356*x 5-62481*x 6+2735*(x 8-z)+7118*((x 18-x 19)/2+yDegree x/4)+
-     2*((x 18-x 19)/2)+11640*((2097152+33*yDegree x+8*((x 18-x 19)/2))/96)+8791*x 20+1636*x 9)+
- 3*(10009*(x 4+x 5)-6585*x 5-9998*x 6+5827*(x 10/2)+2478*uDegree x+4881*yDegree x-
-     4177*(qDegree x-x 14)-801*qDegree x+67*(x 8-z)+1265*((x 18-x 19)/2+yDegree x/4))
-def e8Joint (x:ℕ->ℚ) (z:ℚ):Prop :=
- 0<=e8JointRate x z+5922*(x 8-z)+802*e8JointBudget x /\
- 0<=e8JointRate x z+4300*(x 8-z)+802*e8JointBudget x+3244*x 20
-def F2Axis76 (x:ℕ->ℚ) (j:ℚ):Prop :=
-  63*yDegree x<=4194304+268*((x 18-x 19)/2) \/
-  128*j<=4194304+65*yDegree x+12*((x 18-x 19)/2)
-def F2Step76 (x:ℕ->ℚ) (j:ℚ):Prop :=
-  301*yDegree x<=20971520+236*((x 18-x 19)/2) \/
-  2560*j<=20971520+1923*yDegree x+52*((x 18-x 19)/2)
-def F2ShortSurface76 (x:ℕ->ℚ) (z j:ℚ):Prop :=
-  (0<=6*(x 10/2)+3*uDegree x+1*yDegree x-2*(qDegree x-x 14)-4*qDegree x+12*(x 4+x 5)-1*x 5-11*x 6+1*(x 8-z)+1*(((x 18-x 19)/2)+yDegree x/4)+2*j) /\
-  (0<=(162000009)*(x 4+x 5)+(30548997)*(x 5)+(-149454771)*(x 6)+(72998221)*(x 10/2)+(54000008)*(uDegree x)+(18998218)*(yDegree x)+(-16003566)*(qDegree x-x 14)+(-72998215)*(qDegree x)+(13008915)*(x 8-z)+(72998217)*(0)+(16003566)*((x 18-x 19)/2+yDegree x/4)+(45016047)*j) /\
-  (0<=(20)*(x 4+x 5)+(-12)*x 5+(-9)*x 6+(4)*(x 10/2)+(3)*uDegree x+(1)*yDegree x+(-1)*(qDegree x-x 14)+(-4)*qDegree x+(1)*(((x 18-x 19)/2)+yDegree x/4)+(3)*j+(1)*(x 8-z))
-def e8GlobalPrice (x:ℕ->ℚ) (z:ℚ):Prop :=
-  0≤x 22 /\ 0<=61*(x 10/2)+28*uDegree x-29*yDegree x-42*(qDegree x-x 14)-11*qDegree x+
-    127*(x 4+x 5)-24*x 5-122*x 6+(x 8-z)+13*((x 18-x 19)/2+yDegree x/4)+
-    14*((2097152+33*yDegree x+8*((x 18-x 19)/2))/96)+22*x 20+24*x 22+8*x 24
-def e8SharedPrice (x:ℕ->ℚ) (z:ℚ):Prop :=
+def Dy5 (x:ℕ->ℚ):ℚ:=
+ x 10+x 14-Nc x-(4*x 6-2*x 5-3*x 4)
+def GSP (x:ℕ->ℚ) (z:ℚ):ℚ:=
+ 2*(31262*(x 10/2)+16234*QY x-15905*LV x-23567*(Nc x-x 14)-6077*Nc x+
+     67175*(x 4+x 5)-4356*x 5-62481*x 6+2735*(x 8-z)+7118*((x 18-x 19)/2+LV x/4)+
+     2*((x 18-x 19)/2)+11640*((2097152+33*LV x+8*((x 18-x 19)/2))/96)+8791*x 20+1636*x 9)+
+ 3*(10009*(x 4+x 5)-6585*x 5-9998*x 6+5827*(x 10/2)+2478*QY x+4881*LV x-
+     4177*(Nc x-x 14)-801*Nc x+67*(x 8-z)+1265*((x 18-x 19)/2+LV x/4))
+def FGe (x:ℕ->ℚ) (z:ℚ):Prop:=
+ 0<=GSP x z+5922*(x 8-z)+802*Dy5 x/\
+ 0<=GSP x z+4300*(x 8-z)+802*Dy5 x+3244*x 20
+def GT0 (x:ℕ->ℚ) (j:ℚ):Prop:=
+  63*LV x<=4194304+268*((x 18-x 19)/2) \/
+  128*j<=4194304+65*LV x+12*((x 18-x 19)/2)
+def GT1 (x:ℕ->ℚ) (j:ℚ):Prop:=
+  301*LV x<=20971520+236*((x 18-x 19)/2) \/
+  2560*j<=20971520+1923*LV x+52*((x 18-x 19)/2)
+def LEJ (x:ℕ->ℚ) (z j:ℚ):Prop:=
+  (0<=6*(x 10/2)+3*QY x+1*LV x-2*(Nc x-x 14)-4*Nc x+12*(x 4+x 5)-1*x 5-11*x 6+1*(x 8-z)+1*(((x 18-x 19)/2)+LV x/4)+2*j)/\
+  (0<=(162000009)*(x 4+x 5)+(30548997)*(x 5)+(-149454771)*(x 6)+(72998221)*(x 10/2)+(54000008)*(QY x)+(18998218)*(LV x)+(-16003566)*(Nc x-x 14)+(-72998215)*(Nc x)+(13008915)*(x 8-z)+(72998217)*(0)+(16003566)*((x 18-x 19)/2+LV x/4)+(45016047)*j)/\
+  (0<=(20)*(x 4+x 5)+(-12)*x 5+(-9)*x 6+(4)*(x 10/2)+(3)*QY x+(1)*LV x+(-1)*(Nc x-x 14)+(-4)*Nc x+(1)*(((x 18-x 19)/2)+LV x/4)+(3)*j+(1)*(x 8-z))
+def FDH (x:ℕ->ℚ) (z:ℚ):Prop:=
+  0≤x 22/\ 0<=61*(x 10/2)+28*QY x-29*LV x-42*(Nc x-x 14)-11*Nc x+
+    127*(x 4+x 5)-24*x 5-122*x 6+(x 8-z)+13*((x 18-x 19)/2+LV x/4)+
+    14*((2097152+33*LV x+8*((x 18-x 19)/2))/96)+22*x 20+24*x 22+8*x 24
+def HR4 (x:ℕ->ℚ) (z:ℚ):Prop:=
   ∃ cr mk pu ou j8:ℚ,
-    0<=mk /\ cr<=x 20 /\ cr<=j8 /\ j8<=yDegree x /\
-    96*j8<=2097152+33*yDegree x+8*((x 18-x 19)/2) /\
-    4*mk+2*pu<=x 8-z /\ mk+2*pu+3*ou<=e8JointBudget x /\
-    mk<=x 22 /\ pu<=x 24 /\ ou<=x 25 /\
-    0<=(127)*(x 4+x 5)+(-22)*x 5+(-142)*x 6+(63)*(x 10/2)+(32)*uDegree x+(-21)*yDegree x+(-45)*(qDegree x-x 14)+(-13)*qDegree x+(8)*(x 8-z)+(13)*0+(13)*((x 18-x 19)/2+yDegree x/4)+(23)*j8+(1)*cr+(7)*mk+(13)*pu+(2)*x 9 /\
-    0<=(127)*(x 4+x 5)+(-18)*x 5+(-132)*x 6+(61)*(x 10/2)+(31)*uDegree x+(-26)*yDegree x+(-44)*(qDegree x-x 14)+(-12)*qDegree x+(5)*(x 8-z)+(12)*0+(14)*((x 18-x 19)/2+yDegree x/4)+(22)*j8+(13)*cr+(7)*mk+(6)*pu+(6)*ou+(1)*x 9 /\
-    0<=(2405928125)*(x 4+x 5)+(-153185516)*x 5+(-2199133944)*x 6+(1130744506)*(x 10/2)+(596444673)*uDegree x+(-163895825)*yDegree x+(-843997431)*(qDegree x-x 14)+(-221549490)*qDegree x+(85480000)*(x 8-z)+(221549490)*0+(264120438)*((x 18-x 19)/2+yDegree x/4)+(373373934)*cr+(153185516)*mk+(199762774)*pu+(187600720)*ou+(29009481)*x 9 /\
-    0<=200004*(x 4+x 5)+(-118455)*(x 5)+(-96182)*(x 6)+48288*(x 10/2)+25259*(uDegree x)+(-8002)*(yDegree x)+(-31449)*(qDegree x-x 14)+(-11966)*(qDegree x)+7097*(x 8)+(-7097)*z+11967*0+7307*((x 18-x 19)/2+yDegree x/4) /\
-    0<=200004*(x 4+x 5)+(-156596)*(x 5)+(-41894)*(x 6)+21987*(x 10/2)+11868*(uDegree x)+(-3352)*(yDegree x)+(-16142)*(qDegree x-x 14)+(-4478)*(qDegree x)+1170*(x 8)+(-1170)*z+4479*0+5150*((x 18-x 19)/2+yDegree x/4)+7602*cr+3872*mk+3886*pu+6199*ou /\
-    0<=400004*(x 4+x 5)+(-275064)*(x 5)+(-70708)*(x 6)+77116*(x 10/2)+25835*(uDegree x)+(-9587)*(yDegree x)+(-64027)*(qDegree x-x 14)+(-241)*(qDegree x)+9210*(x 8)+(-9210)*z+242*0+25470*((x 18-x 19)/2+yDegree x/4)+85389*cr+39547*mk+12401*ou /\
-    0<=400004*(x 4+x 5)+(-284074)*(x 5)+(-113029)*(x 6)+56198*(x 10/2)+34047*(uDegree x)+(-9171)*(yDegree x)+(-39004)*(qDegree x-x 14)+(-15425)*(qDegree x)+2479*(x 8)+(-2479)*z+15426*0+10907*((x 18-x 19)/2+yDegree x/4)+3323*cr+22362*pu+16513*ou
-inductive Bill (x:ℕ->ℚ) (z:ℚ):Prop where
- | sm0 (row:0<=613*uDegree x-512*yDegree x-700*(qDegree x-x 14)+44*(x 8-z)+788*((x 18-x 19)/2+yDegree x/4)+1000*(x 4+x 5)+184*x 5-1000*x 6+300*x 9):Bill x z
- | sm1 (row:0<=154*(x 10/2)+491*uDegree x-237*yDegree x-418*(qDegree x-x 14)+54*(x 8-z)+191*((x 18-x 19)/2+yDegree x/4)+1000*(x 4+x 5)-154*x 5-783*x 6+21*x 8):Bill x z
- | sp (row:0<=43*(x 10/2)+42*uDegree x-18*yDegree x-56*(qDegree x-x 14)+27*((x 18-x 19)/2+yDegree x/4)+100*(x 4+x 5)-86*x 6+8*(x 8-z)):Bill x z
- | uAE6 (cap74:((0<=12*(x 10/2)+3*uDegree x-yDegree x-6*(qDegree x-x 14)-3*qDegree x+25*(x 4+x 5)-7*x 5-18*x 6+x 8-z+2*0+2*(((x 18-x 19)/2)+yDegree x/4)) \/ (0<=8*(x 10/2)+5*uDegree x-3*yDegree x-4*(qDegree x-x 14)-4*qDegree x+24*(x 4+x 5)-7*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+yDegree x/4)+6*((8*((x 18-x 19)/2)+yDegree x)/16)) \/ (0<=6*(x 10/2)+5*uDegree x-3*yDegree x-5*(qDegree x-x 14)-2*qDegree x+21*(x 4+x 5)-6*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+yDegree x/4)+2*0+x 9)))  (ht:4*((x 18-x 19)/2)+8<=yDegree x) (e0:120000<=yDegree x) (row:0<=24*(x 10/2)+6*uDegree x-6*yDegree x-14*(qDegree x-x 14)-4*qDegree x+56*(x 4+x 5)-15*x 5-39*x 6+3*(x 8-z)+4*(((x 18-x 19)/2)+yDegree x/4)+2*x 9):Bill x z
- | uAE5 (cap74:((0<=12*(x 10/2)+3*uDegree x-yDegree x-6*(qDegree x-x 14)-3*qDegree x+25*(x 4+x 5)-7*x 5-18*x 6+x 8-z+2*0+2*(((x 18-x 19)/2)+yDegree x/4)) \/ (0<=8*(x 10/2)+5*uDegree x-3*yDegree x-4*(qDegree x-x 14)-4*qDegree x+24*(x 4+x 5)-7*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+yDegree x/4)+6*((8*((x 18-x 19)/2)+yDegree x)/16)) \/ (0<=6*(x 10/2)+5*uDegree x-3*yDegree x-5*(qDegree x-x 14)-2*qDegree x+21*(x 4+x 5)-6*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+yDegree x/4)+2*0+x 9))) (ht:4*((x 18-x 19)/2)+8<=yDegree x) (e0:yDegree x<=120000) (row:0<=6*(x 10/2)+3*uDegree x+1*yDegree x-4*(qDegree x-x 14)-2*qDegree x+12*(x 4+x 5)-2*x 5-11*x 6+1*(x 8-z)+3*(((x 18-x 19)/2)+yDegree x/4)):Bill x z
- | uAE4 (j:ℚ) (cap74:((0<=12*(x 10/2)+3*uDegree x-yDegree x-6*(qDegree x-x 14)-3*qDegree x+25*(x 4+x 5)-7*x 5-18*x 6+x 8-z+2*0+2*(((x 18-x 19)/2)+yDegree x/4)) \/ (0<=8*(x 10/2)+5*uDegree x-3*yDegree x-4*(qDegree x-x 14)-4*qDegree x+24*(x 4+x 5)-7*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+yDegree x/4)+6*((8*((x 18-x 19)/2)+yDegree x)/16)) \/ (0<=6*(x 10/2)+5*uDegree x-3*yDegree x-5*(qDegree x-x 14)-2*qDegree x+21*(x 4+x 5)-6*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+yDegree x/4)+2*0+x 9))) (short76:239*yDegree x<=16777216+196*((x 18-x 19)/2)) (ht:4*((x 18-x 19)/2)+8<=yDegree x) (e0:59*yDegree x<=4194400+52*((x 18-x 19)/2))
-    (j48:48*j<=2097152+8*((x 18-x 19)/2)+17*yDegree x)
-    (axis:F2Axis76 x j) (step:F2Step76 x j) (rows:F2ShortSurface76 x z j):Bill x z
- | uAE3 (cap74:((0<=8*(x 10/2)+6*uDegree x-2*yDegree x-4*(qDegree x-x 14)-6*qDegree x+19*(x 4+x 5)-6*x 5-20*x 6+2*x 8-2*z+4*0+3*(((x 18-x 19)/2)+yDegree x/4)+8*((2097152+130*yDegree x+12*((x 18-x 19)/2))/240)) \/ (0<=41*(x 10/2)+41*uDegree x-82*yDegree x-11*(qDegree x-x 14)-41*qDegree x+100*(x 4+x 5)+3*x 5-100*x 6+41*0+2*(((x 18-x 19)/2)+yDegree x/4)+85*((x 18-x 19)/2)+97*((2097152+130*yDegree x+12*((x 18-x 19)/2))/240)) \/ (0<=19*(x 10/2)+21*uDegree x-7*yDegree x-17*(qDegree x-x 14)-9*qDegree x+66*(x 4+x 5)-14*x 5-52*x 6+4*x 8-4*z+0+8*(((x 18-x 19)/2)+yDegree x/4)+3*((8*((x 18-x 19)/2)+yDegree x)/16)+6*((2097152+130*yDegree x+12*((x 18-x 19)/2))/240)+6*0+x 9)))  (ht:4*((x 18-x 19)/2)+8<=yDegree x) (e0:yDegree x<=120000) (row:0<=(1188)*(x 4+x 5)+(-363)*x 5+(-897)*x 6+(334)*(x 10/2)+(264)*uDegree x+(-434)*yDegree x+(-346)*(qDegree x-x 14)+(-82)*qDegree x+(217)*(((x 18-x 19)/2)+yDegree x/4)+(402)*((2097152+130*yDegree x+12*((x 18-x 19)/2))/240)+(126)*x 9+(88)*(x 8-z)):Bill x z
- | f3log73 (row:0<=159500*(x 4+x 5)-154033*(x 6)+45750*(x 10/2)+77950*(uDegree x)-32200*(yDegree x)-31350*(qDegree x-x 14)-45750*(qDegree x)+4250*((x 18-x 19)/2+yDegree x/4)+3600*(x 9)):Bill x z
- | f3flat73 (row:0<=1485036*(x 4+x 5)-1406020*(x 6)+374585*(x 10/2)+846610*(uDegree x)-353635*(yDegree x)-334454*(qDegree x-x 14)-374585*(qDegree x)+55774*((x 18-x 19)/2+yDegree x/4)-59195*(x 9)+4766*(x 16-(x 17-x 19)/2-1)):Bill x z
- | f3zero73 (row:0<=92000*(x 4+x 5)-108053*(x 6)+30000*(x 10/2)+59300*(uDegree x)-29300*(yDegree x)-3400*(qDegree x-x 14)-55225*(qDegree x)+2000*((x 18-x 19)/2+yDegree x/4)):Bill x z
- | uACq (row:0<=46176*(x 4+x 5)-48400*(x 6)+7900*(x 10/2)+32100*(uDegree x)-14381*(yDegree x)-6676*(qDegree x-x 14)-17719*(qDegree x)):Bill x z
- | uACp (row:0<=(125)*(x 4+x 5)+(-36)*x 5+(-86)*x 6+(40)*(x 10/2)+(31)*uDegree x+(-11)*yDegree x+(-23)*(qDegree x-x 14)+(-20)*qDegree x+(5)*(((x 18-x 19)/2)+yDegree x/4)+(5)*(x 8-z)):Bill x z
- | uAQI (row:0<=55100*(x 4+x 5)-54813*(x 6)+24900*(x 10/2)+20400*(uDegree x)-9100*(yDegree x)-4400*(qDegree x-x 14)-23200*(qDegree x)):Bill x z
- | uAQJ (row:0<=18302038941*(x 4+x 5)-9437893904*(x 5)-15299719616*(x 6)+4718946952*(x 10/2)+8136035797*(uDegree x)-3417088845*(yDegree x)-3172846107*(qDegree x-x 14)-4718946952*(qDegree x)+241933251*(x 8)-241933251*(z)+569129893*((x 18-x 19)/2+yDegree x/4)):Bill x z
- | uAQK (cap74:((0<=167*(x 10/2)+248*uDegree x-104*yDegree x-83*(qDegree x-x 14)-167*qDegree x+452*(x 4+x 5)+70*x 5-503*x 6+15*x 8-15*z+144*0+3*(((x 18-x 19)/2)+yDegree x/4)+69*((x 18-x 19)/2)+23*0)))  (more9:(0<=(600)*(x 4+x 5)+(-316)*x 5+(-270)*x 6+(88)*(x 10/2)+(136)*uDegree x+(-57)*yDegree x+(-47)*(qDegree x-x 14)+(-88)*qDegree x+(3)*(((x 18-x 19)/2)+yDegree x/4)+(-1)*x 9+(94)*((x 18-x 19)/2)) \/ (0<=(1000)*(x 4+x 5)+(-548)*x 5+(-512)*x 6+(168)*(x 10/2)+(255)*uDegree x+(-107)*yDegree x+(-88)*(qDegree x-x 14)+(-168)*qDegree x+(6)*(((x 18-x 19)/2)+yDegree x/4)+(162)*((x 18-x 19)/2)) \/ (512<=((x 18-x 19)/2) /\ 0<=(1000)*(x 4+x 5)+(-211)*x 5+(-894)*x 6+(293)*(x 10/2)+(446)*uDegree x+(-187)*yDegree x+(-154)*(qDegree x-x 14)+(-293)*qDegree x+(9)*(((x 18-x 19)/2)+yDegree x/4)) \/ (((x 18-x 19)/2)=0 /\ yDegree x<=63488 /\ 0<=(45000)*(x 4+x 5)+(-18376)*x 5+(-43681)*x 6+(23400)*(x 10/2)+(12649)*uDegree x+(10647)*yDegree x+(-455)*(qDegree x-x 14)+(-23400)*qDegree x+(23400)*((x 18-x 19)/2)) \/ (((x 18-x 19)/2)=0 /\ 65536<=yDegree x /\ 0<=(573)*(x 4+x 5)+(-162)*x 5+(-599)*x 6+(67)*(x 10/2)+(431)*uDegree x+(-413)*yDegree x+(-204)*(qDegree x-x 14)+(-67)*qDegree x+(13)*(((x 18-x 19)/2)+yDegree x/4)+(-2)*(x 8-z)+(270)*((x 18-x 19)/2))) (row:0<=10009*(x 4+x 5)+564*x 5+(-9998)*x 6+3283*(x 10/2)+4991*uDegree x+(-2092)*yDegree x+(-1724)*(qDegree x-x 14)+(-3277)*qDegree x+101*((x 18-x 19)/2+yDegree x/4)):Bill x z
- | hPayNon73 (row:0<=10009*(x 4+x 5)-1408*(x 5)-8131*(x 6)+3162*(x 10/2)+2835*(uDegree x)-1142*(yDegree x)-1083*(qDegree x-x 14)-3021*(qDegree x)+737*(x 9)):Bill x z
- | hPayNo73 (row:0<=800*(x 4+x 5)-1452*(x 6)+400*(x 10/2)+800*(uDegree x)-400*(yDegree x)-775*(qDegree x)):Bill x z
- | hPayYes73 (row:0<=(250)*(x 4+x 5)+(-86)*x 5+(-217)*x 6+(103)*(x 10/2)+(80)*uDegree x+(-38)*yDegree x+(-8)*(qDegree x-x 14)+(-101)*qDegree x+(-3)*x 9):Bill x z
- | z5PayYes73 (row:0<=28*(x 4+x 5)-54*x 6+14*(x 10/2)+32*uDegree x-16*yDegree x-28*qDegree x-x 9 \/ 0<=14*(x 4+x 5)-33*x 6+7*(x 10/2)+24*uDegree x-11*yDegree x-4*(qDegree x-x 14)-13*qDegree x-3*x 9):Bill x z
- | uAQG (cap74:((0<=12*(x 10/2)+4*uDegree x-16*yDegree x-4*(qDegree x-x 14)-6*qDegree x+41*(x 4+x 5)-20*x 5-19*x 6+4*0+3*(((x 18-x 19)/2)+yDegree x/4)+2*((x 18-x 19)/2)+19*yDegree x /\ 0<=12*(x 10/2)+4*uDegree x-16*yDegree x-4*(qDegree x-x 14)-6*qDegree x+41*(x 4+x 5)-20*x 5-19*x 6+4*0+3*(((x 18-x 19)/2)+yDegree x/4)+2*((x 18-x 19)/2)+19*((2097152+33*yDegree x+12*((x 18-x 19)/2))/96))))  (row:0<=1896*(x 4+x 5)-766*x 5-1680*x 6+639*(x 10/2)+754*uDegree x-1108*yDegree x-130*(qDegree x-x 14)-756*qDegree x+378*((x 18-x 19)/2+yDegree x/4)+1396*((2097152+33*yDegree x+12*((x 18-x 19)/2))/96)):Bill x z
- | uAQF (cap74:(8*65351<=8*yDegree x+(x 18-x 19)/2 /\ (x 10+6<=2*x 1 \/ 2*x 1<=x 10+4)))  (row:0<=1180*(x 4+x 5)-494*x 5-674*x 6+461*(x 10/2)+120*uDegree x-505*yDegree x-215*(qDegree x-x 14)-77*qDegree x+18*((x 18-x 19)/2+yDegree x/4)+4*x 20+2*(x 8-z)):Bill x z
- | u3lo63 (j8:ℚ) (cap74:((0<=287*(x 10/2)+217*uDegree x-236*yDegree x-143*(qDegree x-x 14)-168*qDegree x+852*(x 4+x 5)-243*x 5-597*x 6+5*x 8-5*z+90*0+46*(((x 18-x 19)/2)+yDegree x/4)+54*((x 18-x 19)/2)+162*((4*((x 18-x 19)/2)+yDegree x)/32)+259*yDegree x+35*0 /\ 0<=287*(x 10/2)+217*uDegree x-236*yDegree x-143*(qDegree x-x 14)-168*qDegree x+852*(x 4+x 5)-243*x 5-597*x 6+5*x 8-5*z+90*0+46*(((x 18-x 19)/2)+yDegree x/4)+54*((x 18-x 19)/2)+162*((4*((x 18-x 19)/2)+yDegree x)/32)+259*((2097152+33*yDegree x+8*((x 18-x 19)/2))/96)+35*0 /\ 0<=(1000009)*(x 4+x 5)+(-240617)*(x 5)+(-711393)*(x 6)+(341864)*(x 10/2)+(257976)*(uDegree x)+(-176328)*(yDegree x)+(-169881)*(qDegree x-x 14)+(-200290)*(qDegree x)+(106962)*(0)+(54635)*((x 18-x 19)/2+yDegree x/4)+(204005)*(j8)+(192951)*((2*(x 18-x 19)+yDegree x)/32)+(41946)*(0) /\ 0<=(1200)*(x 4+x 5)+(-464)*(x 5)+(-855)*(x 6)+(411)*(x 10/2)+(309)*(uDegree x)+(-671)*(yDegree x)+(-204)*(qDegree x-x 14)+(-240)*(qDegree x)+(129)*(0)+(50)*((x 18-x 19)/2+yDegree x/4)+(704)*(j8)+(232)*((2*(x 18-x 19)+yDegree x)/32)+(49)*(0)) \/ (0<=(2400)*(x 4+x 5)+(-898)*(x 5)+(-1784)*(x 6)+(742)*(x 10/2)+(763)*(uDegree x)+(-1501)*(yDegree x)+(-428)*(qDegree x-x 14)+(-559)*(qDegree x)+(448)*(0)+(208)*((x 18-x 19)/2+yDegree x/4)+(2398)*(j8)+(296)*((2*(x 18-x 19)+yDegree x)/32) /\ 0<=10009*(x 4+x 5)+(-2284)*x 5+(-7241)*x 6+2794*(x 10/2)+3303*uDegree x+(-4907)*yDegree x+(-2284)*(qDegree x-x 14)+(-1622)*qDegree x+1096*(((x 18-x 19)/2)+yDegree x/4)+6537*yDegree x+2807*((4*((x 18-x 19)/2)+yDegree x)/32))))  (fee:96*j8<=2097152+33*yDegree x+8*((x 18-x 19)/2)) (directFee:j8<=yDegree x) (cover:yDegree x<=25856 \/ 38464<=yDegree x \/ yDegree x<=4*((x 18-x 19)/2)+1728 \/ 5*j8<=71546+2*yDegree x) (row:0<=3250*(x 10/2)+2750*uDegree x-6000*yDegree x-1750*(qDegree x-x 14)-2000*qDegree x+9884*(x 4+x 5)-2288*x 5-7116*x 6+7116*j8+625*((x 18-x 19)/2+yDegree x/4)+2000*(((x 18-x 19)/2+yDegree x/4)/8)):Bill x z
- | u3hi63 (high:59920<=yDegree x) (h75:2097152<=34*yDegree x+4*((x 18-x 19)/2)) (row:0<=2098*(x 10/2)+1902*uDegree x-4000*yDegree x-926*(qDegree x-x 14)-1123*qDegree x+6344*(x 4+x 5)-1384*x 5-4680*x 6+1560*(((x 18-x 19)/2+yDegree x/4)/8)):Bill x z
- | e8lo63 (cap74:((0<=14*(x 10/2)+4*uDegree x-4*yDegree x-10*(qDegree x-x 14)-qDegree x+30*(x 4+x 5)-10*x 5-23*x 6+x 8-z+0+4*(((x 18-x 19)/2)+yDegree x/4)+2*((x 18-x 19)/2)+2*yDegree x) \/ (59920<=yDegree x /\ (0<=15*(x 10/2)+6*uDegree x-21*yDegree x-7*(qDegree x-x 14)-4*qDegree x+26*(x 4+x 5)-26*x 6+x 8-z+4*0+2*(((x 18-x 19)/2)+yDegree x/4)+((x 18-x 19)/2)+2*yDegree x+4*x 20)) \/ (yDegree x<=59920 /\ ((0<=4*(x 10/2)+8*uDegree x-6*yDegree x-5*(qDegree x-x 14)-qDegree x+12*(x 4+x 5)-11*x 6+x 8-z+0+2*(((x 18-x 19)/2)+yDegree x/4)+6*yDegree x-3*x 9) \/ ((0<=31262*(x 10/2)+16234*uDegree x-15905*yDegree x-23567*(qDegree x-x 14)-6077*qDegree x+67175*(x 4+x 5)-4356*x 5-62481*x 6+2735*x 8-2735*z+6077*0+7118*(((x 18-x 19)/2)+yDegree x/4)+2*((x 18-x 19)/2)+11640*yDegree x+8791*x 20+3687*x 22+6722*x 24+1201*x 25+1636*x 9 /\ 0<=31262*(x 10/2)+16234*uDegree x-15905*yDegree x-23567*(qDegree x-x 14)-6077*qDegree x+67175*(x 4+x 5)-4356*x 5-62481*x 6+2735*x 8-2735*z+6077*0+7118*(((x 18-x 19)/2)+yDegree x/4)+2*((x 18-x 19)/2)+11640*((2097152+33*yDegree x+8*((x 18-x 19)/2))/96)+8791*x 20+3687*x 22+6722*x 24+1201*x 25+1636*x 9 /\ 0<=(1000009)*(x 4+x 5)+(-387640)*(x 5)+(-360789)*(x 6)+(370936)*(x 10/2)+(121473)*(uDegree x)+(-43360)*(yDegree x)+(-312004)*(qDegree x-x 14)+(-101)*(qDegree x)+(44984)*(x 8-z)+(103)*(0)+(121310)*((x 18-x 19)/2+yDegree x/4)+(396578)*(x 20)+(316209)*(x 22)+(13869)*(x 25)+(10455)*(x 9) /\ 0<=(10009)*(x 4+x 5)+(-6585)*(x 5)+(-9998)*(x 6)+(5827)*(x 10/2)+(2478)*(uDegree x)+(4881)*(yDegree x)+(-4177)*(qDegree x-x 14)+(-801)*(qDegree x)+(67)*(x 8-z)+(803)*(0)+(1265)*((x 18-x 19)/2+yDegree x/4)+(3146)*(min (x 22) ((x 8-z)/4)) /\ 0<=(10009)*(x 4+x 5)+(2)*(x 5)+(9640)*(x 6)+(1879)*(x 10/2)+(1883)*(uDegree x)+(-2499)*(yDegree x)+(-1875)*(qDegree x-x 14)+(-623)*(qDegree x)+(625)*(0)+(938)*((x 18-x 19)/2+yDegree x/4)+(3750)*(x 20)+(10000)*(x 24)+(3750)*(x 25) /\ 0<=(100009)*(x 4+x 5)+(-367)*(x 5)+(-93929)*(x 6)+(49647)*(x 10/2)+(24851)*(uDegree x)+(-7194)*(yDegree x)+(-38486)*(qDegree x-x 14)+(-8028)*(qDegree x)+(6822)*(x 8-z)+(8030)*(0)+(12798)*((x 18-x 19)/2+yDegree x/4)+(23780)*(x 20)+(175)*(x 24)+(7546)*(x 25)+(1734)*(x 9) /\ e8Joint x z /\ e8GlobalPrice x z /\ e8SharedPrice x z) /\ (0<=14*(x 10/2)+6*uDegree x-11*yDegree x-13*(qDegree x-x 14)+30*(x 4+x 5)-8*x 5-17*x 6+4*x 8-4*z+6*(((x 18-x 19)/2)+yDegree x/4)+18*yDegree x+11*x 20+4*x 22+9*x 25 /\ 0<=14*(x 10/2)+6*uDegree x-11*yDegree x-13*(qDegree x-x 14)+30*(x 4+x 5)-8*x 5-17*x 6+4*x 8-4*z+6*(((x 18-x 19)/2)+yDegree x/4)+18*((2097152+33*yDegree x+8*((x 18-x 19)/2))/96)+11*x 20+4*x 22+9*x 25))))))  (row0:0<=29*(x 10/2)+15*uDegree x-4*yDegree x-19*(qDegree x-x 14)-7*qDegree x+48*(x 4+x 5)+2*x 5-53*x 6+4*(x 8-z)+5*(((x 18-x 19)/2)+yDegree x/4)) (row1:0<=10*(x 10/2)+3*uDegree x-1*yDegree x-8*(qDegree x-x 14)+26*(x 4+x 5)-10*x 5-10*x 6+1*(x 8-z)+3*(((x 18-x 19)/2)+yDegree x/4)+10*x 20+8*x 22) (row2:0<=17*(x 10/2)+10*uDegree x-3*yDegree x-12*(qDegree x-x 14)-4*qDegree x+31*(x 4+x 5)-34*x 6+1*(x 8-z)+3*(((x 18-x 19)/2)+yDegree x/4)+2*x 22+6*x 24+1*x 25) (row3:0<=9*(x 10/2)+4*uDegree x-2*yDegree x-8*(qDegree x-x 14)+17*(x 4+x 5)-1*x 5-2*x 6+5*(x 8-z)+3*(((x 18-x 19)/2)+yDegree x/4)+9*x 20+2*x 22+1*x 25) (row4:0<=431*(x 10/2)+200*uDegree x-52*yDegree x-309*(qDegree x-x 14)-71*qDegree x+911*(x 4+x 5)-103*x 5-764*x 6+6*(x 8-z)+94*(((x 18-x 19)/2)+yDegree x/4)+155*x 20+103*x 22+28*x 24+34*x 25) (nn24:0<=x 24) (nn25:0<=x 25) (marked:x 22<=x 5):Bill x z
- | d8 (row:0<=3*(x 10/2)+10*uDegree x-5*yDegree x-8*(qDegree x-x 14)+4*((x 18-x 19)/2+yDegree x/4)+13*(x 4+x 5)+3*x 5-15*x 6+1*(x 8-z)):Bill x z
-structure Account (x:ℕ->ℚ) (z:ℚ) (i b v k r e w g a z0 c:ℤ):Prop where
+    0<=mk/\ cr<=x 20/\ cr<=j8/\ j8<=LV x/\
+    96*j8<=2097152+33*LV x+8*((x 18-x 19)/2)/\
+    4*mk+2*pu<=x 8-z/\ mk+2*pu+3*ou<=Dy5 x/\
+    mk<=x 22/\ pu<=x 24/\ ou<=x 25/\
+    0≤79*(x 4+x 5)-12*x 5-80*x 6+40*(x 10/2)+21*QY x-6*LV x-26*(Nc x-x 14)-10*Nc x+6*(x 8-z)+10*(0)+6*((x 18-x 19)/2+LV x/4)-cr∧
+    0≤16*(x 4+x 5)-4*x 5-13*x 6+6*(x 10/2)+3*QY x-3*LV x-6*(Nc x-x 14)+(x 8-z)+3*((x 18-x 19)/2+LV x/4)+6*cr+2*mk+6*ou+6*j8∧
+    0≤41*(x 4+x 5)-8*x 5+12*(x 10/2)+6*QY x-3*LV x-12*(Nc x-x 14)+2*(x 8-z)+6*((x 18-x 19)/2+LV x/4)+21*cr+4*mk+12*ou∧
+    0≤7*(x 4+x 5)-6*x 6+3*(x 10/2)+2*QY x-2*(Nc x-x 14)-Nc x+0+((x 18-x 19)/2+LV x/4)+2*pu+ou-j8∧
+    0≤2*(x 4+x 5)-4*x 6+(x 10/2)+QY x-(Nc x-x 14)-2*ou-2*j8∧
+    0<=(127)*(x 4+x 5)+(-22)*x 5+(-142)*x 6+(63)*(x 10/2)+(32)*QY x+(-21)*LV x+(-45)*(Nc x-x 14)+(-13)*Nc x+(8)*(x 8-z)+(13)*0+(13)*((x 18-x 19)/2+LV x/4)+(23)*j8+(1)*cr+(7)*mk+(13)*pu+(2)*x 9/\
+    0<=(127)*(x 4+x 5)+(-18)*x 5+(-132)*x 6+(61)*(x 10/2)+(31)*QY x+(-26)*LV x+(-44)*(Nc x-x 14)+(-12)*Nc x+(5)*(x 8-z)+(12)*0+(14)*((x 18-x 19)/2+LV x/4)+(22)*j8+(13)*cr+(7)*mk+(6)*pu+(6)*ou+(1)*x 9/\
+    0<=(2405928125)*(x 4+x 5)+(-153185516)*x 5+(-2199133944)*x 6+(1130744506)*(x 10/2)+(596444673)*QY x+(-163895825)*LV x+(-843997431)*(Nc x-x 14)+(-221549490)*Nc x+(85480000)*(x 8-z)+(221549490)*0+(264120438)*((x 18-x 19)/2+LV x/4)+(373373934)*cr+(153185516)*mk+(199762774)*pu+(187600720)*ou+(29009481)*x 9/\
+    0<=200004*(x 4+x 5)+(-118455)*(x 5)+(-96182)*(x 6)+48288*(x 10/2)+25259*(QY x)+(-8002)*(LV x)+(-31449)*(Nc x-x 14)+(-11966)*(Nc x)+7097*(x 8)+(-7097)*z+11967*0+7307*((x 18-x 19)/2+LV x/4)/\
+    0<=200004*(x 4+x 5)+(-156596)*(x 5)+(-41894)*(x 6)+21987*(x 10/2)+11868*(QY x)+(-3352)*(LV x)+(-16142)*(Nc x-x 14)+(-4478)*(Nc x)+1170*(x 8)+(-1170)*z+4479*0+5150*((x 18-x 19)/2+LV x/4)+7602*cr+3872*mk+3886*pu+6199*ou/\
+    0<=400004*(x 4+x 5)+(-275064)*(x 5)+(-70708)*(x 6)+77116*(x 10/2)+25835*(QY x)+(-9587)*(LV x)+(-64027)*(Nc x-x 14)+(-241)*(Nc x)+9210*(x 8)+(-9210)*z+242*0+25470*((x 18-x 19)/2+LV x/4)+85389*cr+39547*mk+12401*ou/\
+    0<=400004*(x 4+x 5)+(-284074)*(x 5)+(-113029)*(x 6)+56198*(x 10/2)+34047*(QY x)+(-9171)*(LV x)+(-39004)*(Nc x-x 14)+(-15425)*(Nc x)+2479*(x 8)+(-2479)*z+15426*0+10907*((x 18-x 19)/2+LV x/4)+3323*cr+22362*pu+16513*ou
+inductive AZl (x:ℕ->ℚ) (z:ℚ):Prop where
+ | sm0 (row:0<=613*QY x-512*LV x-700*(Nc x-x 14)+44*(x 8-z)+788*((x 18-x 19)/2+LV x/4)+1000*(x 4+x 5)+184*x 5-1000*x 6+300*x 9):AZl x z
+ | sm1 (row:0<=154*(x 10/2)+491*QY x-237*LV x-418*(Nc x-x 14)+54*(x 8-z)+191*((x 18-x 19)/2+LV x/4)+1000*(x 4+x 5)-154*x 5-783*x 6+21*x 8):AZl x z
+ | sp (row:0<=43*(x 10/2)+42*QY x-18*LV x-56*(Nc x-x 14)+27*((x 18-x 19)/2+LV x/4)+100*(x 4+x 5)-86*x 6+8*(x 8-z)):AZl x z
+ | uAE6 (ByI:((0<=12*(x 10/2)+3*QY x-LV x-6*(Nc x-x 14)-3*Nc x+25*(x 4+x 5)-7*x 5-18*x 6+x 8-z+2*0+2*(((x 18-x 19)/2)+LV x/4)) \/(0<=8*(x 10/2)+5*QY x-3*LV x-4*(Nc x-x 14)-4*Nc x+24*(x 4+x 5)-7*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+LV x/4)+6*((8*((x 18-x 19)/2)+LV x)/16)) \/(0<=6*(x 10/2)+5*QY x-3*LV x-5*(Nc x-x 14)-2*Nc x+21*(x 4+x 5)-6*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+LV x/4)+2*0+x 9)))  (ht:4*((x 18-x 19)/2)+8<=LV x) (e0:120000<=LV x) (row:0<=24*(x 10/2)+6*QY x-6*LV x-14*(Nc x-x 14)-4*Nc x+56*(x 4+x 5)-15*x 5-39*x 6+3*(x 8-z)+4*(((x 18-x 19)/2)+LV x/4)+2*x 9):AZl x z
+ | uAE5 (ByI:((0<=12*(x 10/2)+3*QY x-LV x-6*(Nc x-x 14)-3*Nc x+25*(x 4+x 5)-7*x 5-18*x 6+x 8-z+2*0+2*(((x 18-x 19)/2)+LV x/4)) \/(0<=8*(x 10/2)+5*QY x-3*LV x-4*(Nc x-x 14)-4*Nc x+24*(x 4+x 5)-7*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+LV x/4)+6*((8*((x 18-x 19)/2)+LV x)/16)) \/(0<=6*(x 10/2)+5*QY x-3*LV x-5*(Nc x-x 14)-2*Nc x+21*(x 4+x 5)-6*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+LV x/4)+2*0+x 9))) (ht:4*((x 18-x 19)/2)+8<=LV x) (e0:LV x<=120000) (row:0<=6*(x 10/2)+3*QY x+1*LV x-4*(Nc x-x 14)-2*Nc x+12*(x 4+x 5)-2*x 5-11*x 6+1*(x 8-z)+3*(((x 18-x 19)/2)+LV x/4)) (AP9:0<=8*LV x-2*Nc x+3*((x 18-x 19)/2+LV x/4)):AZl x z
+ | uAE4 (j:ℚ) (ByI:((0<=12*(x 10/2)+3*QY x-LV x-6*(Nc x-x 14)-3*Nc x+25*(x 4+x 5)-7*x 5-18*x 6+x 8-z+2*0+2*(((x 18-x 19)/2)+LV x/4)) \/(0<=8*(x 10/2)+5*QY x-3*LV x-4*(Nc x-x 14)-4*Nc x+24*(x 4+x 5)-7*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+LV x/4)+6*((8*((x 18-x 19)/2)+LV x)/16)) \/(0<=6*(x 10/2)+5*QY x-3*LV x-5*(Nc x-x 14)-2*Nc x+21*(x 4+x 5)-6*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+LV x/4)+2*0+x 9))) (EHV:239*LV x<=16777216+196*((x 18-x 19)/2)) (ht:4*((x 18-x 19)/2)+8<=LV x) (e0:59*LV x<=4194400+52*((x 18-x 19)/2))
+    (j48:48*j<=2097152+8*((x 18-x 19)/2)+17*LV x)
+    (ApB:GT0 x j) (step:GT1 x j) (rows:LEJ x z j) (AP9:0<=11*(x 4+x 5)-2*x 5-4*x 6+5*(x 10/2)+4*QY x+LV x-(Nc x-x 14)-5*Nc x+((x 18-x 19)/2+LV x/4)+2*j):AZl x z
+ | uAE3 (ByI:((0<=8*(x 10/2)+6*QY x-2*LV x-4*(Nc x-x 14)-6*Nc x+19*(x 4+x 5)-6*x 5-20*x 6+2*x 8-2*z+4*0+3*(((x 18-x 19)/2)+LV x/4)+8*((2097152+130*LV x+12*((x 18-x 19)/2))/240)) \/(0<=41*(x 10/2)+41*QY x-82*LV x-11*(Nc x-x 14)-41*Nc x+100*(x 4+x 5)+3*x 5-100*x 6+41*0+2*(((x 18-x 19)/2)+LV x/4)+85*((x 18-x 19)/2)+97*((2097152+130*LV x+12*((x 18-x 19)/2))/240)) \/(0<=19*(x 10/2)+21*QY x-7*LV x-17*(Nc x-x 14)-9*Nc x+66*(x 4+x 5)-14*x 5-52*x 6+4*x 8-4*z+0+8*(((x 18-x 19)/2)+LV x/4)+3*((8*((x 18-x 19)/2)+LV x)/16)+6*((2097152+130*LV x+12*((x 18-x 19)/2))/240)+6*0+x 9)∧(0<=16*(x 4+x 5)-3*x 5-12*x 6+4*(x 10/2)+5*QY x-3*LV x-4*(Nc x-x 14)-2*Nc x+(x 8-z)+2*((x 18-x 19)/2+LV x/4)+x 9+((2097152+130*LV x+12*((x 18-x 19)/2))/240))))  (ht:4*((x 18-x 19)/2)+8<=LV x) (e0:LV x<=120000) (row:0<=(1188)*(x 4+x 5)+(-363)*x 5+(-897)*x 6+(334)*(x 10/2)+(264)*QY x+(-434)*LV x+(-346)*(Nc x-x 14)+(-82)*Nc x+(217)*(((x 18-x 19)/2)+LV x/4)+(402)*((2097152+130*LV x+12*((x 18-x 19)/2))/240)+(126)*x 9+(88)*(x 8-z)):AZl x z
+ | f3log73 (row:0<=159500*(x 4+x 5)-154033*(x 6)+45750*(x 10/2)+77950*(QY x)-32200*(LV x)-31350*(Nc x-x 14)-45750*(Nc x)+4250*((x 18-x 19)/2+LV x/4)+3600*(x 9)) (AP9:0<=29*(x 4+x 5)-27*x 6+9*(x 10/2)+13*QY x-6*LV x-5*(Nc x-x 14)-9*Nc x+((x 18-x 19)/2+LV x/4)+x 9):AZl x z
+ | f3flat73 (row:0<=1485036*(x 4+x 5)-1406020*(x 6)+374585*(x 10/2)+846610*(QY x)-353635*(LV x)-334454*(Nc x-x 14)-374585*(Nc x)+55774*((x 18-x 19)/2+LV x/4)-59195*(x 9)+4766*(x 16-(x 17-x 19)/2-1)):AZl x z
+ | f3zero73 (row:0<=92000*(x 4+x 5)-108053*(x 6)+30000*(x 10/2)+59300*(QY x)-29300*(LV x)-3400*(Nc x-x 14)-55225*(Nc x)+2000*((x 18-x 19)/2+LV x/4)):AZl x z
+ | uACq (row:0<=46176*(x 4+x 5)-48400*(x 6)+7900*(x 10/2)+32100*(QY x)-14381*(LV x)-6676*(Nc x-x 14)-17719*(Nc x)):AZl x z
+ | uACp (row:0<=(125)*(x 4+x 5)+(-36)*x 5+(-86)*x 6+(40)*(x 10/2)+(31)*QY x+(-11)*LV x+(-23)*(Nc x-x 14)+(-20)*Nc x+(5)*(((x 18-x 19)/2)+LV x/4)+(5)*(x 8-z)) (AP9:0≤78*(x 4+x 5)-6*x 5-67*x 6+33*(x 10/2)+23*QY x-8*LV x-19*(Nc x-x 14)-15*Nc x+6*(x 8-z)+5*((x 18-x 19)/2+LV x/4)):AZl x z
+ | uAQI (row:0<=55100*(x 4+x 5)-54813*(x 6)+24900*(x 10/2)+20400*(QY x)-9100*(LV x)-4400*(Nc x-x 14)-23200*(Nc x)):AZl x z
+ | uAQJ (row:0<=18302038941*(x 4+x 5)-9437893904*(x 5)-15299719616*(x 6)+4718946952*(x 10/2)+8136035797*(QY x)-3417088845*(LV x)-3172846107*(Nc x-x 14)-4718946952*(Nc x)+241933251*(x 8)-241933251*(z)+569129893*((x 18-x 19)/2+LV x/4)):AZl x z
+ | uAQK (CRV:((0≤64*(QY x+3*(x 4+x 5)-(Nc x-x 14)+(x 8-z))+3*Nc x)∨(0≤14*(x 4+x 5)-21*x 6+11*(x 10/2)+8*QY x-3*LV x-11*Nc x-x 9+4*(x 16-(x 17-x 19)/2-1)))) (ByI:((0<=167*(x 10/2)+248*QY x-104*LV x-83*(Nc x-x 14)-167*Nc x+452*(x 4+x 5)+70*x 5-503*x 6+15*x 8-15*z+144*0+3*(((x 18-x 19)/2)+LV x/4)+69*((x 18-x 19)/2)+23*0)))  (CjQ:(0<=(600)*(x 4+x 5)+(-316)*x 5+(-270)*x 6+(88)*(x 10/2)+(136)*QY x+(-57)*LV x+(-47)*(Nc x-x 14)+(-88)*Nc x+(3)*(((x 18-x 19)/2)+LV x/4)+(-1)*x 9+(94)*((x 18-x 19)/2)) \/(0<=(1000)*(x 4+x 5)+(-548)*x 5+(-512)*x 6+(168)*(x 10/2)+(255)*QY x+(-107)*LV x+(-88)*(Nc x-x 14)+(-168)*Nc x+(6)*(((x 18-x 19)/2)+LV x/4)+(162)*((x 18-x 19)/2)) \/(512<=((x 18-x 19)/2)/\ 0<=(1000)*(x 4+x 5)+(-211)*x 5+(-894)*x 6+(293)*(x 10/2)+(446)*QY x+(-187)*LV x+(-154)*(Nc x-x 14)+(-293)*Nc x+(9)*(((x 18-x 19)/2)+LV x/4)) \/(((x 18-x 19)/2)=0/\ LV x<=63488/\ 0<=(45000)*(x 4+x 5)+(-18376)*x 5+(-43681)*x 6+(23400)*(x 10/2)+(12649)*QY x+(10647)*LV x+(-455)*(Nc x-x 14)+(-23400)*Nc x+(23400)*((x 18-x 19)/2)) \/(((x 18-x 19)/2)=0/\ 65536<=LV x/\ 0<=(573)*(x 4+x 5)+(-162)*x 5+(-599)*x 6+(67)*(x 10/2)+(431)*QY x+(-413)*LV x+(-204)*(Nc x-x 14)+(-67)*Nc x+(13)*(((x 18-x 19)/2)+LV x/4)+(-2)*(x 8-z)+(270)*((x 18-x 19)/2))) (row:0<=10009*(x 4+x 5)+564*x 5+(-9998)*x 6+3283*(x 10/2)+4991*QY x+(-2092)*LV x+(-1724)*(Nc x-x 14)+(-3277)*Nc x+101*((x 18-x 19)/2+LV x/4)):AZl x z
+ | hPayNon73 (row:0<=10009*(x 4+x 5)-1408*(x 5)-8131*(x 6)+3162*(x 10/2)+2835*(QY x)-1142*(LV x)-1083*(Nc x-x 14)-3021*(Nc x)+737*(x 9)):AZl x z
+ | hPayNo73 (row:0<=800*(x 4+x 5)-1452*(x 6)+400*(x 10/2)+800*(QY x)-400*(LV x)-775*(Nc x)):AZl x z
+ | hPayYes73 (row:0≤182*(x 4+x 5)-180*x 6+89*(x 10/2)+62*QY x-30*LV x-4*(Nc x-x 14)-87*Nc x-x 9):AZl x z
+ | z5PayYes73 (row:0<=28*(x 4+x 5)-54*x 6+14*(x 10/2)+32*QY x-16*LV x-28*Nc x-x 9 \/0<=14*(x 4+x 5)-33*x 6+7*(x 10/2)+24*QY x-11*LV x-4*(Nc x-x 14)-13*Nc x-3*x 9∧0≤4*(x 4+x 5)-24*x 6+4*(x 10/2)+8*QY x-4*LV x-7*Nc x):AZl x z
+ | uAQG (ByI:(((0<=12*(x 10/2)+4*QY x-16*LV x-4*(Nc x-x 14)-6*Nc x+41*(x 4+x 5)-20*x 5-19*x 6+4*0+3*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+19*LV x/\ 0<=12*(x 10/2)+4*QY x-16*LV x-4*(Nc x-x 14)-6*Nc x+41*(x 4+x 5)-20*x 5-19*x 6+4*0+3*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+19*((2097152+33*LV x+12*((x 18-x 19)/2))/96))/\ 0<=12*(x 10/2)+4*QY x+2*LV x-4*(Nc x-x 14)-6*Nc x+30*(x 4+x 5)-18*x 6+3*(((x 18-x 19)/2)+LV x/4)/\ (LV x<=24576 \/38464<=LV x \/LV x<=4*((x 18-x 19)/2)+1728 \/0<=12*(x 10/2)+4*QY x-16*LV x-4*(Nc x-x 14)-6*Nc x+41*(x 4+x 5)-20*x 5-19*x 6+4*0+3*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+19*((71546+2*LV x)/5)))))  (row:0<=1896*(x 4+x 5)-766*x 5-1680*x 6+639*(x 10/2)+754*QY x-1108*LV x-130*(Nc x-x 14)-756*Nc x+378*((x 18-x 19)/2+LV x/4)+1396*((2097152+33*LV x+12*((x 18-x 19)/2))/96)):AZl x z
+ | uAQF (ByI:(8*65351<=8*LV x+(x 18-x 19)/2/\ (x 10+6<=2*x 1 \/2*x 1<=x 10+4)))  (row:0<=1180*(x 4+x 5)-494*x 5-674*x 6+461*(x 10/2)+120*QY x-505*LV x-215*(Nc x-x 14)-77*Nc x+18*((x 18-x 19)/2+LV x/4)+4*x 20+2*(x 8-z)) (M5:0<=388*(x 4+x 5)-133*x 5-227*x 6+150*(x 10/2)+44*QY x-89*LV x-77*(Nc x-x 14)-31*Nc x+20*((x 18-x 19)/2+LV x/4)+65*x 20):AZl x z
+ | u3lo63 (j8:ℚ) (ByI:((0<=287*(x 10/2)+217*QY x-236*LV x-143*(Nc x-x 14)-168*Nc x+852*(x 4+x 5)-243*x 5-597*x 6+5*x 8-5*z+90*0+46*(((x 18-x 19)/2)+LV x/4)+54*((x 18-x 19)/2)+162*((4*((x 18-x 19)/2)+LV x)/32)+259*LV x+35*0/\ 0<=287*(x 10/2)+217*QY x-236*LV x-143*(Nc x-x 14)-168*Nc x+852*(x 4+x 5)-243*x 5-597*x 6+5*x 8-5*z+90*0+46*(((x 18-x 19)/2)+LV x/4)+54*((x 18-x 19)/2)+162*((4*((x 18-x 19)/2)+LV x)/32)+259*((2097152+33*LV x+8*((x 18-x 19)/2))/96)+35*0/\ 0<=(1000009)*(x 4+x 5)+(-240617)*(x 5)+(-711393)*(x 6)+(341864)*(x 10/2)+(257976)*(QY x)+(-176328)*(LV x)+(-169881)*(Nc x-x 14)+(-200290)*(Nc x)+(106962)*(0)+(54635)*((x 18-x 19)/2+LV x/4)+(204005)*(j8)+(192951)*((2*(x 18-x 19)+LV x)/32)+(41946)*(0)/\ 0<=(1200)*(x 4+x 5)+(-464)*(x 5)+(-855)*(x 6)+(411)*(x 10/2)+(309)*(QY x)+(-671)*(LV x)+(-204)*(Nc x-x 14)+(-240)*(Nc x)+(129)*(0)+(50)*((x 18-x 19)/2+LV x/4)+(704)*(j8)+(232)*((2*(x 18-x 19)+LV x)/32)+(49)*(0)/\ (LV x≤57000→0≤(49)*(x 4+x 5)+(-15)*(x 5)+(-19)*(x 6)+(13)*(x 10/2)+(11)*(QY x)+(-5)*(LV x)+(-7)*(Nc x-x 14)+(-8)*(Nc x)+(5)*0+(2)*((x 18-x 19)/2+LV x/4)+(8)*((2*(x 18-x 19)+LV x)/32)+(5)*(x 20)/\ 0≤(16806)*(x 4+x 5)+(-5852)*(x 5)+(-11893)*(x 6)+(5666)*(x 10/2)+(4357)*(QY x)+(-3851)*(LV x)+(-2932)*(Nc x-x 14)+(-3265)*(Nc x)+(149)*(x 8-z)+(1694)*0+(521)*((x 18-x 19)/2+LV x/4)+(3317)*((2*(x 18-x 19)+LV x)/32)+(1802)*j8+(655)*0+(24)*(x 20)+(512)*(x 25)+(870)*(65536+(x 18-x 19)/8+33*LV x/32)/\ 0≤(707)*(x 4+x 5)+(-727)*(x 6)+(210)*(x 10/2)+(158)*(QY x)+(-224)*(LV x)+(-104)*(Nc x-x 14)+(-123)*(Nc x)+(66)*0+(118)*((2*(x 18-x 19)+LV x)/32)+(26)*0+(177)*(65536+(x 18-x 19)/8+33*LV x/32))) \/(0≤18*(x 4+x 5)-12*x 6+5*(x 10/2)+5*QY x-8*LV x-5*(Nc x-x 14)-2*Nc x+3*((x 18-x 19)/2+LV x/4)+20*j8∧0≤28*(x 4+x 5)-24*x 6+8*(x 10/2)+12*QY x-13*LV x-4*(Nc x-x 14)-10*Nc x+3*((x 18-x 19)/2+LV x/4)+37*j8∧0<=(2400)*(x 4+x 5)+(-898)*(x 5)+(-1784)*(x 6)+(742)*(x 10/2)+(763)*(QY x)+(-1501)*(LV x)+(-428)*(Nc x-x 14)+(-559)*(Nc x)+(448)*(0)+(208)*((x 18-x 19)/2+LV x/4)+(2398)*(j8)+(296)*((2*(x 18-x 19)+LV x)/32)/\ 0<=10009*(x 4+x 5)+(-2284)*x 5+(-7241)*x 6+2794*(x 10/2)+3303*QY x+(-4907)*LV x+(-2284)*(Nc x-x 14)+(-1622)*Nc x+1096*(((x 18-x 19)/2)+LV x/4)+6537*LV x+2807*((4*((x 18-x 19)/2)+LV x)/32))))  (MO:96*j8<=2097152+33*LV x+8*((x 18-x 19)/2)) (L8:j8<=LV x) (cover:LV x<=24576 \/38464<=LV x \/LV x<=4*((x 18-x 19)/2)+1728 \/5*j8<=71546+2*LV x) (row:0<=3250*(x 10/2)+2750*QY x-6000*LV x-1750*(Nc x-x 14)-2000*Nc x+9884*(x 4+x 5)-2288*x 5-7116*x 6+7116*j8+625*((x 18-x 19)/2+LV x/4)+2000*(((x 18-x 19)/2+LV x/4)/8)):AZl x z
+ | u3hi63 (high:59920<=LV x) (h75:2097152<=34*LV x+4*((x 18-x 19)/2)) (Aap:(8*65351<=8*LV x+(x 18-x 19)/2 \/0<=10*(x 4+x 5)-3*x 5-6*x 6+4*(x 10/2)+QY x-5*LV x-2*(Nc x-x 14)-Nc x+(x 8-z)+((x 18-x 19)/2+LV x/4)+6*((2097152+33*LV x+12*((x 18-x 19)/2))/96))) (row:0<=2098*(x 10/2)+1902*QY x-4000*LV x-926*(Nc x-x 14)-1123*Nc x+6344*(x 4+x 5)-1384*x 5-4680*x 6+1560*(((x 18-x 19)/2+LV x/4)/8)):AZl x z
+ | e8lo63 (ByI:((0<=14*(x 10/2)+4*QY x-4*LV x-10*(Nc x-x 14)-Nc x+30*(x 4+x 5)-10*x 5-23*x 6+x 8-z+0+4*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+2*LV x) \/(59920<=LV x/\ (0<=15*(x 10/2)+6*QY x-21*LV x-7*(Nc x-x 14)-4*Nc x+26*(x 4+x 5)-26*x 6+x 8-z+4*0+2*(((x 18-x 19)/2)+LV x/4)+((x 18-x 19)/2)+2*LV x+4*x 20)) \/(LV x<=59920/\ ((0<=4*(x 10/2)+8*QY x-6*LV x-5*(Nc x-x 14)-Nc x+12*(x 4+x 5)-11*x 6+x 8-z+0+2*(((x 18-x 19)/2)+LV x/4)+6*LV x-3*x 9) \/((0<=31262*(x 10/2)+16234*QY x-15905*LV x-23567*(Nc x-x 14)-6077*Nc x+67175*(x 4+x 5)-4356*x 5-62481*x 6+2735*x 8-2735*z+6077*0+7118*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+11640*LV x+8791*x 20+3687*x 22+6722*x 24+1201*x 25+1636*x 9/\ 0<=31262*(x 10/2)+16234*QY x-15905*LV x-23567*(Nc x-x 14)-6077*Nc x+67175*(x 4+x 5)-4356*x 5-62481*x 6+2735*x 8-2735*z+6077*0+7118*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+11640*((2097152+33*LV x+8*((x 18-x 19)/2))/96)+8791*x 20+3687*x 22+6722*x 24+1201*x 25+1636*x 9/\ 0<=(1000009)*(x 4+x 5)+(-387640)*(x 5)+(-360789)*(x 6)+(370936)*(x 10/2)+(121473)*(QY x)+(-43360)*(LV x)+(-312004)*(Nc x-x 14)+(-101)*(Nc x)+(44984)*(x 8-z)+(103)*(0)+(121310)*((x 18-x 19)/2+LV x/4)+(396578)*(x 20)+(316209)*(x 22)+(13869)*(x 25)+(10455)*(x 9)/\ 0<=(10009)*(x 4+x 5)+(-6585)*(x 5)+(-9998)*(x 6)+(5827)*(x 10/2)+(2478)*(QY x)+(4881)*(LV x)+(-4177)*(Nc x-x 14)+(-801)*(Nc x)+(67)*(x 8-z)+(803)*(0)+(1265)*((x 18-x 19)/2+LV x/4)+(3146)*(min (x 22) ((x 8-z)/4))/\ 0<=(10009)*(x 4+x 5)+(2)*(x 5)+(9640)*(x 6)+(1879)*(x 10/2)+(1883)*(QY x)+(-2499)*(LV x)+(-1875)*(Nc x-x 14)+(-623)*(Nc x)+(625)*(0)+(938)*((x 18-x 19)/2+LV x/4)+(3750)*(x 20)+(10000)*(x 24)+(3750)*(x 25)/\ 0<=(100009)*(x 4+x 5)+(-367)*(x 5)+(-93929)*(x 6)+(49647)*(x 10/2)+(24851)*(QY x)+(-7194)*(LV x)+(-38486)*(Nc x-x 14)+(-8028)*(Nc x)+(6822)*(x 8-z)+(8030)*(0)+(12798)*((x 18-x 19)/2+LV x/4)+(23780)*(x 20)+(175)*(x 24)+(7546)*(x 25)+(1734)*(x 9)/\ FGe x z/\ FDH x z/\ HR4 x z)/\ (0<=14*(x 10/2)+6*QY x-11*LV x-13*(Nc x-x 14)+30*(x 4+x 5)-8*x 5-17*x 6+4*x 8-4*z+6*(((x 18-x 19)/2)+LV x/4)+18*LV x+11*x 20+4*x 22+9*x 25/\ 0<=14*(x 10/2)+6*QY x-11*LV x-13*(Nc x-x 14)+30*(x 4+x 5)-8*x 5-17*x 6+4*x 8-4*z+6*(((x 18-x 19)/2)+LV x/4)+18*((2097152+33*LV x+8*((x 18-x 19)/2))/96)+11*x 20+4*x 22+9*x 25))))))  (BFT:0<=29*(x 10/2)+15*QY x-4*LV x-19*(Nc x-x 14)-7*Nc x+48*(x 4+x 5)+2*x 5-53*x 6+4*(x 8-z)+5*(((x 18-x 19)/2)+LV x/4)) (Azr:0<=10*(x 10/2)+3*QY x-1*LV x-8*(Nc x-x 14)+26*(x 4+x 5)-10*x 5-10*x 6+1*(x 8-z)+3*(((x 18-x 19)/2)+LV x/4)+10*x 20+8*x 22) (A6v:0<=17*(x 10/2)+10*QY x-3*LV x-12*(Nc x-x 14)-4*Nc x+31*(x 4+x 5)-34*x 6+1*(x 8-z)+3*(((x 18-x 19)/2)+LV x/4)+2*x 22+6*x 24+1*x 25) (Ayb:0<=9*(x 10/2)+4*QY x-2*LV x-8*(Nc x-x 14)+17*(x 4+x 5)-1*x 5-2*x 6+5*(x 8-z)+3*(((x 18-x 19)/2)+LV x/4)+9*x 20+2*x 22+1*x 25) (A3p:0<=431*(x 10/2)+200*QY x-52*LV x-309*(Nc x-x 14)-71*Nc x+911*(x 4+x 5)-103*x 5-764*x 6+6*(x 8-z)+94*(((x 18-x 19)/2)+LV x/4)+155*x 20+103*x 22+28*x 24+34*x 25) (LR:0<=x 24) (Lg:0<=x 25) (Au9:x 22<=x 5):AZl x z
+ | d8 (row:0<=3*(x 10/2)+10*QY x-5*LV x-8*(Nc x-x 14)+4*((x 18-x 19)/2+LV x/4)+13*(x 4+x 5)+3*x 5-15*x 6+1*(x 8-z)):AZl x z
+structure AZi (x:ℕ->ℚ) (z:ℚ) (i b v k r e w g a z0 c:ℤ):Prop where
  ii:(i:ℚ)<=x 4+x 5
  ib:(b:ℚ)=x 5
  iv:(v:ℚ)=x 6
  ik:2*(k:ℚ)=x 10
- ir:2*(r:ℚ)+e=uDegree x
- ie:(e:ℚ)=yDegree x
+ ir:2*(r:ℚ)+e=QY x
+ ie:(e:ℚ)=LV x
  iw:(w:ℚ)=x 14
- ig:(g:ℚ)=qDegree x
+ ig:(g:ℚ)=Nc x
  ia:(a:ℚ)=x 8
  iz:(z0:ℚ)=z
- ic:4*(c:ℚ)<=2*(x 18-x 19)+yDegree x
+ ic:4*(c:ℚ)<=2*(x 18-x 19)+LV x
 variable {x:ℕ->ℚ} {z:ℚ} {i b v k r e w g a z0 c d y:ℤ}
-theorem Account.pzh (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {zd:ℤ} (fzd:(zd:ℚ)<=((x 18-x 19)/2)) {y:ℤ} (fy:y<=0)
- (pay:0<=167*k+248*(2*r+e)-104*e-83*(g-w)-167*g+452*i+70*b-503*v+15*a-15*z0+144*d+3*c+69*zd+23*y) : (0<=167*(x 10/2)+248*uDegree x-104*yDegree x-83*(qDegree x-x 14)-167*qDegree x+452*(x 4+x 5)+70*x 5-503*x 6+15*x 8-15*z+144*0+3*(((x 18-x 19)/2)+yDegree x/4)+69*((x 18-x 19)/2)+23*0) := by
+theorem AZi.pzh (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {zd:ℤ} (K3:(zd:ℚ)<=((x 18-x 19)/2)) {y:ℤ} (fy:y<=0)
+ (KX:0<=167*k+248*(2*r+e)-104*e-83*(g-w)-167*g+452*i+70*b-503*v+15*a-15*z0+144*d+3*c+69*zd+23*y):(0<=167*(x 10/2)+248*QY x-104*LV x-83*(Nc x-x 14)-167*Nc x+452*(x 4+x 5)+70*x 5-503*x 6+15*x 8-15*z+144*0+3*(((x 18-x 19)/2)+LV x/4)+69*((x 18-x 19)/2)+23*0):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
  have fy:=Int.cast_le (R:=ℚ).mpr fy
  push_cast at fy
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fzd,fy]
-theorem Account.pu3a75 (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {zd:ℤ} (fzd:(zd:ℚ)<=((x 18-x 19)/2)) {ht:ℤ} (fht:(32:ℚ)*ht<=2*(x 18-x 19)+yDegree x) {j8:ℤ} (jy:(j8:ℚ)<=yDegree x) (jf:(96:ℚ)*j8<=2097152+33*yDegree x+8*((x 18-x 19)/2)) {tw:ℤ} (ftw:tw<=0)
- (pay:0<=(1000009)*(i)+(-240617)*(b)+(-711393)*(v)+(341864)*(k)+(257976)*(2*r+e)+(-176328)*(e)+(-169881)*(g-w)+(-200290)*(g)+(106962)*(d)+(54635)*(c)+(204005)*(j8)+(192951)*(ht)+(41946)*(tw)) : (0<=(1000009)*(x 4+x 5)+(-240617)*(x 5)+(-711393)*(x 6)+(341864)*(x 10/2)+(257976)*(uDegree x)+(-176328)*(yDegree x)+(-169881)*(qDegree x-x 14)+(-200290)*(qDegree x)+(106962)*(0)+(54635)*((x 18-x 19)/2+yDegree x/4)+(204005)*((j8:ℚ))+(192951)*((2*(x 18-x 19)+yDegree x)/32)+(41946)*(0)) := by
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K3,fy]
+theorem AZi.pay2262 (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d≤0) {ht:ℤ} (K4:(32:ℚ)*ht≤2*(x 18-x 19)+LV x)
+ {j8:ℤ} (Ln:(j8:ℚ)≤LV x) {tw:ℤ} (K2:tw≤0)
+ {oe op dy:ℤ} (fo:(oe:ℚ)≤x 20) (fp:(op:ℚ)≤x 25)
+ (L6:(32:ℚ)*dy≤(32:ℚ)*65536+4*(x 18-x 19)+33*LV x)
+ (KX:0≤(49)*i+(-15)*b+(-19)*v+(13)*k+(11)*(2*r+e)+(-5)*e+(-7)*(g-w)+(-8)*g+(5)*d+(2)*c+(8)*ht+(5)*oe):0≤(49)*(x 4+x 5)+(-15)*(x 5)+(-19)*(x 6)+(13)*(x 10/2)+(11)*(QY x)+(-5)*(LV x)+(-7)*(Nc x-x 14)+(-8)*(Nc x)+(5)*0+(2)*((x 18-x 19)/2+LV x/4)+(8)*((2*(x 18-x 19)+LV x)/32)+(5)*(x 20):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
+ have fd:=Int.cast_le (R:=ℚ).mpr fd
+ have K2:=Int.cast_le (R:=ℚ).mpr K2
+ push_cast at h fd K2
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K4,K2,fo,fp,L6]
+theorem AZi.pay2263 (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d≤0) {ht:ℤ} (K4:(32:ℚ)*ht≤2*(x 18-x 19)+LV x)
+ {j8:ℤ} (Ln:(j8:ℚ)≤LV x) {tw:ℤ} (K2:tw≤0)
+ {oe op dy:ℤ} (fo:(oe:ℚ)≤x 20) (fp:(op:ℚ)≤x 25)
+ (L6:(32:ℚ)*dy≤(32:ℚ)*65536+4*(x 18-x 19)+33*LV x)
+ (KX:0≤(16806)*i+(-5852)*b+(-11893)*v+(5666)*k+(4357)*(2*r+e)+(-3851)*e+(-2932)*(g-w)+(-3265)*g+(149)*(a-z0)+(1694)*d+(521)*c+(3317)*ht+(1802)*j8+(655)*tw+(24)*oe+(512)*op+(870)*dy):0≤(16806)*(x 4+x 5)+(-5852)*(x 5)+(-11893)*(x 6)+(5666)*(x 10/2)+(4357)*(QY x)+(-3851)*(LV x)+(-2932)*(Nc x-x 14)+(-3265)*(Nc x)+(149)*(x 8-z)+(1694)*0+(521)*((x 18-x 19)/2+LV x/4)+(3317)*((2*(x 18-x 19)+LV x)/32)+(1802)*(j8:ℚ)+(655)*0+(24)*(x 20)+(512)*(x 25)+(870)*(65536+(x 18-x 19)/8+33*LV x/32):=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ have h:=Int.cast_le (R:=ℚ).mpr KX
+ have fd:=Int.cast_le (R:=ℚ).mpr fd
+ have K2:=Int.cast_le (R:=ℚ).mpr K2
+ push_cast at h fd K2
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K4,K2,fo,fp,L6]
+theorem AZi.pay2261 (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d≤0) {ht:ℤ} (K4:(32:ℚ)*ht≤2*(x 18-x 19)+LV x)
+ {j8:ℤ} (Ln:(j8:ℚ)≤LV x) {tw:ℤ} (K2:tw≤0)
+ {oe op dy:ℤ} (fo:(oe:ℚ)≤x 20) (fp:(op:ℚ)≤x 25)
+ (L6:(32:ℚ)*dy≤(32:ℚ)*65536+4*(x 18-x 19)+33*LV x)
+ (KX:0≤(707)*i+(-727)*v+(210)*k+(158)*(2*r+e)+(-224)*e+(-104)*(g-w)+(-123)*g+(66)*d+(118)*ht+(26)*tw+(177)*dy):0≤(707)*(x 4+x 5)+(-727)*(x 6)+(210)*(x 10/2)+(158)*(QY x)+(-224)*(LV x)+(-104)*(Nc x-x 14)+(-123)*(Nc x)+(66)*0+(118)*((2*(x 18-x 19)+LV x)/32)+(26)*0+(177)*(65536+(x 18-x 19)/8+33*LV x/32):=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ have h:=Int.cast_le (R:=ℚ).mpr KX
+ have fd:=Int.cast_le (R:=ℚ).mpr fd
+ have K2:=Int.cast_le (R:=ℚ).mpr K2
+ push_cast at h fd K2
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K4,K2,fo,fp,L6]
+theorem AZi.pu3a75 (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {zd:ℤ} (K3:(zd:ℚ)<=((x 18-x 19)/2)) {ht:ℤ} (K4:(32:ℚ)*ht<=2*(x 18-x 19)+LV x) {j8:ℤ} (jy:(j8:ℚ)<=LV x) (jf:(96:ℚ)*j8<=2097152+33*LV x+8*((x 18-x 19)/2)) {tw:ℤ} (K2:tw<=0)
+ (KX:0<=(1000009)*(i)+(-240617)*(b)+(-711393)*(v)+(341864)*(k)+(257976)*(2*r+e)+(-176328)*(e)+(-169881)*(g-w)+(-200290)*(g)+(106962)*(d)+(54635)*(c)+(204005)*(j8)+(192951)*(ht)+(41946)*(tw)):(0<=(1000009)*(x 4+x 5)+(-240617)*(x 5)+(-711393)*(x 6)+(341864)*(x 10/2)+(257976)*(QY x)+(-176328)*(LV x)+(-169881)*(Nc x-x 14)+(-200290)*(Nc x)+(106962)*(0)+(54635)*((x 18-x 19)/2+LV x/4)+(204005)*((j8:ℚ))+(192951)*((2*(x 18-x 19)+LV x)/32)+(41946)*(0)):=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
- have ftw:=Int.cast_le (R:=ℚ).mpr ftw
- push_cast at ftw
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ic,h,fd,fht,ftw]
-theorem Account.sumU9a (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {zd:ℤ} (fzd:(zd:ℚ)<=((x 18-x 19)/2)) {ht:ℤ} (fht:(32:ℚ)*ht<=2*(x 18-x 19)+yDegree x) {j8:ℤ} (jy:(j8:ℚ)<=yDegree x) (jf:(96:ℚ)*j8<=2097152+33*yDegree x+8*((x 18-x 19)/2)) {tw:ℤ} (ftw:tw<=0)
- (pay:0<=(1200)*(i)+(-464)*(b)+(-855)*(v)+(411)*(k)+(309)*(2*r+e)+(-671)*(e)+(-204)*(g-w)+(-240)*(g)+(129)*(d)+(50)*(c)+(704)*(j8)+(232)*(ht)+(49)*(tw)) : (0<=(1200)*(x 4+x 5)+(-464)*(x 5)+(-855)*(x 6)+(411)*(x 10/2)+(309)*(uDegree x)+(-671)*(yDegree x)+(-204)*(qDegree x-x 14)+(-240)*(qDegree x)+(129)*(0)+(50)*((x 18-x 19)/2+yDegree x/4)+(704)*((j8:ℚ))+(232)*((2*(x 18-x 19)+yDegree x)/32)+(49)*(0)) := by
+ have K2:=Int.cast_le (R:=ℚ).mpr K2
+ push_cast at K2
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ic,h,fd,K4,K2]
+theorem AZi.sumU9a (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {zd:ℤ} (K3:(zd:ℚ)<=((x 18-x 19)/2)) {ht:ℤ} (K4:(32:ℚ)*ht<=2*(x 18-x 19)+LV x) {j8:ℤ} (jy:(j8:ℚ)<=LV x) (jf:(96:ℚ)*j8<=2097152+33*LV x+8*((x 18-x 19)/2)) {tw:ℤ} (K2:tw<=0)
+ (KX:0<=(1200)*(i)+(-464)*(b)+(-855)*(v)+(411)*(k)+(309)*(2*r+e)+(-671)*(e)+(-204)*(g-w)+(-240)*(g)+(129)*(d)+(50)*(c)+(704)*(j8)+(232)*(ht)+(49)*(tw)):(0<=(1200)*(x 4+x 5)+(-464)*(x 5)+(-855)*(x 6)+(411)*(x 10/2)+(309)*(QY x)+(-671)*(LV x)+(-204)*(Nc x-x 14)+(-240)*(Nc x)+(129)*(0)+(50)*((x 18-x 19)/2+LV x/4)+(704)*((j8:ℚ))+(232)*((2*(x 18-x 19)+LV x)/32)+(49)*(0)):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
- have ftw:=Int.cast_le (R:=ℚ).mpr ftw
- push_cast at ftw
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ic,h,fd,fht,ftw]
-theorem Account.pu3a (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {zd:ℤ} (fzd:(zd:ℚ)<=((x 18-x 19)/2)) {ht:ℤ} (fht:(32:ℚ)*ht<=2*(x 18-x 19)+yDegree x) {j8:ℤ} (jy:(j8:ℚ)<=yDegree x) (jf:(96:ℚ)*j8<=2097152+33*yDegree x+8*((x 18-x 19)/2)) {tw:ℤ} (ftw:tw<=0)
- (pay:0<=287*k+217*(2*r+e)-236*e-143*(g-w)-168*g+852*i-243*b-597*v+5*a-5*z0+90*d+46*c+54*zd+162*ht+259*j8+35*tw) : (0<=287*(x 10/2)+217*uDegree x-236*yDegree x-143*(qDegree x-x 14)-168*qDegree x+852*(x 4+x 5)-243*x 5-597*x 6+5*x 8-5*z+90*0+46*(((x 18-x 19)/2)+yDegree x/4)+54*((x 18-x 19)/2)+162*((4*((x 18-x 19)/2)+yDegree x)/32)+259*yDegree x+35*0 /\ 0<=287*(x 10/2)+217*uDegree x-236*yDegree x-143*(qDegree x-x 14)-168*qDegree x+852*(x 4+x 5)-243*x 5-597*x 6+5*x 8-5*z+90*0+46*(((x 18-x 19)/2)+yDegree x/4)+54*((x 18-x 19)/2)+162*((4*((x 18-x 19)/2)+yDegree x)/32)+259*((2097152+33*yDegree x+8*((x 18-x 19)/2))/96)+35*0) := by
+ have K2:=Int.cast_le (R:=ℚ).mpr K2
+ push_cast at K2
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ic,h,fd,K4,K2]
+theorem AZi.pu3a (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {zd:ℤ} (K3:(zd:ℚ)<=((x 18-x 19)/2)) {ht:ℤ} (K4:(32:ℚ)*ht<=2*(x 18-x 19)+LV x) {j8:ℤ} (jy:(j8:ℚ)<=LV x) (jf:(96:ℚ)*j8<=2097152+33*LV x+8*((x 18-x 19)/2)) {tw:ℤ} (K2:tw<=0)
+ (KX:0<=287*k+217*(2*r+e)-236*e-143*(g-w)-168*g+852*i-243*b-597*v+5*a-5*z0+90*d+46*c+54*zd+162*ht+259*j8+35*tw):(0<=287*(x 10/2)+217*QY x-236*LV x-143*(Nc x-x 14)-168*Nc x+852*(x 4+x 5)-243*x 5-597*x 6+5*x 8-5*z+90*0+46*(((x 18-x 19)/2)+LV x/4)+54*((x 18-x 19)/2)+162*((4*((x 18-x 19)/2)+LV x)/32)+259*LV x+35*0/\ 0<=287*(x 10/2)+217*QY x-236*LV x-143*(Nc x-x 14)-168*Nc x+852*(x 4+x 5)-243*x 5-597*x 6+5*x 8-5*z+90*0+46*(((x 18-x 19)/2)+LV x/4)+54*((x 18-x 19)/2)+162*((4*((x 18-x 19)/2)+LV x)/32)+259*((2097152+33*LV x+8*((x 18-x 19)/2))/96)+35*0):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
- have ftw:=Int.cast_le (R:=ℚ).mpr ftw
- push_cast at ftw
+ have K2:=Int.cast_le (R:=ℚ).mpr K2
+ push_cast at K2
  constructor
- .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fzd,fht,jy,ftw]
- .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fzd,fht,jf,ftw]
-theorem Account.pu3b (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {ht:ℤ} (fht:(32:ℚ)*ht<=2*(x 18-x 19)+yDegree x) {j8:ℤ} (jy:(j8:ℚ)<=yDegree x)
- (pay:0<=10009*i+(-2284)*b+(-7241)*v+2794*k+3303*(2*r+e)+(-4907)*e+(-2284)*(g-w)+(-1622)*g+571*d+1096*c+6537*j8+2807*ht) : (0<=10009*(x 4+x 5)+(-2284)*x 5+(-7241)*x 6+2794*(x 10/2)+3303*uDegree x+(-4907)*yDegree x+(-2284)*(qDegree x-x 14)+(-1622)*qDegree x+1096*(((x 18-x 19)/2)+yDegree x/4)+6537*yDegree x+2807*((4*((x 18-x 19)/2)+yDegree x)/32)) := by
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K3,K4,jy,K2]
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K3,K4,jf,K2]
+theorem AZi.pu3b (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {ht:ℤ} (K4:(32:ℚ)*ht<=2*(x 18-x 19)+LV x) {j8:ℤ} (jy:(j8:ℚ)<=LV x)
+ (KX:0<=10009*i+(-2284)*b+(-7241)*v+2794*k+3303*(2*r+e)+(-4907)*e+(-2284)*(g-w)+(-1622)*g+571*d+1096*c+6537*j8+2807*ht):(0<=10009*(x 4+x 5)+(-2284)*x 5+(-7241)*x 6+2794*(x 10/2)+3303*QY x+(-4907)*LV x+(-2284)*(Nc x-x 14)+(-1622)*Nc x+1096*(((x 18-x 19)/2)+LV x/4)+6537*LV x+2807*((4*((x 18-x 19)/2)+LV x)/32)):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fht,jy]
-theorem Account.sumU9b (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {ht:ℤ} (fht:(32:ℚ)*ht<=2*(x 18-x 19)+yDegree x) {j8:ℤ} (jy:(j8:ℚ)<=yDegree x)
- (pay:0<=(2400)*(i)+(-898)*(b)+(-1784)*(v)+(742)*(k)+(763)*(2*r+e)+(-1501)*(e)+(-428)*(g-w)+(-559)*(g)+(448)*(d)+(208)*(c)+(2398)*(j8)+(296)*(ht)) : (0<=(2400)*(x 4+x 5)+(-898)*(x 5)+(-1784)*(x 6)+(742)*(x 10/2)+(763)*(uDegree x)+(-1501)*(yDegree x)+(-428)*(qDegree x-x 14)+(-559)*(qDegree x)+(448)*(0)+(208)*((x 18-x 19)/2+yDegree x/4)+(2398)*((j8:ℚ))+(296)*((2*(x 18-x 19)+yDegree x)/32)) := by
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K4,jy]
+theorem AZi.new230 (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {ht:ℤ} (K4:(32:ℚ)*ht<=2*(x 18-x 19)+LV x) {j8:ℤ} (jy:(j8:ℚ)<=LV x)
+ (KX:0≤18*i-12*v+5*k+5*(2*r+e)-8*e-5*(g-w)-2*g+2*d+3*c+20*j8):(0≤18*(x 4+x 5)-12*x 6+5*(x 10/2)+5*QY x-8*LV x-5*(Nc x-x 14)-2*Nc x+3*((x 18-x 19)/2+LV x/4)+20*(j8:ℚ)):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fht,jy]
-theorem Account.pz3 (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {zd:ℤ} (fzd:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=yDegree x) (jf:(96:ℚ)*j8<=2097152+33*yDegree x+12*((x 18-x 19)/2))
- (pay:0<=12*k+4*(2*r+e)-16*e-4*(g-w)-6*g+41*i-20*b-19*v+4*d+3*c+2*zd+19*j8) : (0<=12*(x 10/2)+4*uDegree x-16*yDegree x-4*(qDegree x-x 14)-6*qDegree x+41*(x 4+x 5)-20*x 5-19*x 6+4*0+3*(((x 18-x 19)/2)+yDegree x/4)+2*((x 18-x 19)/2)+19*yDegree x /\ 0<=12*(x 10/2)+4*uDegree x-16*yDegree x-4*(qDegree x-x 14)-6*qDegree x+41*(x 4+x 5)-20*x 5-19*x 6+4*0+3*(((x 18-x 19)/2)+yDegree x/4)+2*((x 18-x 19)/2)+19*((2097152+33*yDegree x+12*((x 18-x 19)/2))/96)) := by
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K4,jy]
+theorem AZi.new231 (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {ht:ℤ} (K4:(32:ℚ)*ht<=2*(x 18-x 19)+LV x) {j8:ℤ} (jy:(j8:ℚ)<=LV x)
+ (KX:0≤28*i-24*v+8*k+12*(2*r+e)-13*e-4*(g-w)-10*g+10*d+3*c+37*j8):(0≤28*(x 4+x 5)-24*x 6+8*(x 10/2)+12*QY x-13*LV x-4*(Nc x-x 14)-10*Nc x+3*((x 18-x 19)/2+LV x/4)+37*(j8:ℚ)):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
- constructor
- .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fzd,jy]
- .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fzd,jf]
-theorem Account.pf2wa (ac:Account x z i b v k r e w g a z0 c)
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K4,jy]
+theorem AZi.sumU9b (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {ht:ℤ} (K4:(32:ℚ)*ht<=2*(x 18-x 19)+LV x) {j8:ℤ} (jy:(j8:ℚ)<=LV x)
+ (KX:0<=(2400)*(i)+(-898)*(b)+(-1784)*(v)+(742)*(k)+(763)*(2*r+e)+(-1501)*(e)+(-428)*(g-w)+(-559)*(g)+(448)*(d)+(208)*(c)+(2398)*(j8)+(296)*(ht)):(0<=(2400)*(x 4+x 5)+(-898)*(x 5)+(-1784)*(x 6)+(742)*(x 10/2)+(763)*(QY x)+(-1501)*(LV x)+(-428)*(Nc x-x 14)+(-559)*(Nc x)+(448)*(0)+(208)*((x 18-x 19)/2+LV x/4)+(2398)*((j8:ℚ))+(296)*((2*(x 18-x 19)+LV x)/32)):=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ have h:=Int.cast_le (R:=ℚ).mpr KX
+ push_cast at h
+ have fd:=Int.cast_le (R:=ℚ).mpr fd
+ push_cast at fd
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K4,jy]
+theorem AZi.pz3 (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {zd:ℤ} (K3:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=LV x) (jf:(96:ℚ)*j8<=2097152+33*LV x+12*((x 18-x 19)/2))
+ (KX:0<=12*k+4*(2*r+e)-16*e-4*(g-w)-6*g+41*i-20*b-19*v+4*d+3*c+2*zd+19*j8)
+ (split:LV x<=24576 \/38464<=LV x \/LV x<=4*((x 18-x 19)/2)+1728 \/5*j8<=71546+2*LV x)
+ (AyZ:0<=12*k+4*(2*r+e)+2*e-4*(g-w)-6*g+30*i-18*v+4*d+3*c):((0<=12*(x 10/2)+4*QY x-16*LV x-4*(Nc x-x 14)-6*Nc x+41*(x 4+x 5)-20*x 5-19*x 6+4*0+3*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+19*LV x/\ 0<=12*(x 10/2)+4*QY x-16*LV x-4*(Nc x-x 14)-6*Nc x+41*(x 4+x 5)-20*x 5-19*x 6+4*0+3*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+19*((2097152+33*LV x+12*((x 18-x 19)/2))/96))/\ 0<=12*(x 10/2)+4*QY x+2*LV x-4*(Nc x-x 14)-6*Nc x+30*(x 4+x 5)-18*x 6+3*(((x 18-x 19)/2)+LV x/4)/\ (LV x<=24576 \/38464<=LV x \/LV x<=4*((x 18-x 19)/2)+1728 \/0<=12*(x 10/2)+4*QY x-16*LV x-4*(Nc x-x 14)-6*Nc x+41*(x 4+x 5)-20*x 5-19*x 6+4*0+3*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+19*((71546+2*LV x)/5))):=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ have h:=Int.cast_le (R:=ℚ).mpr KX
+ push_cast at h
+ have fd:=Int.cast_le (R:=ℚ).mpr fd
+ push_cast at fd
+ have hb:=Int.cast_le (R:=ℚ).mpr AyZ
+ push_cast at hb
+ refine ⟨⟨?_,?_⟩,?_,?_⟩
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K3,jy]
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K3,jf]
+ .linarith only[ii,iv,ik,ir,ie,iw,ig,ic,hb,fd]
+ .rcases split with h0|h1|h2|h3
+  .exact .inl h0
+  .exact .inr (.inl h1)
+  .exact .inr (.inr (.inl h2))
+  right;right;right
+  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ic,h,fd,K3,h3]
+theorem AZi.pf2wa (ac:AZi x z i b v k r e w g a z0 c)
  {d:ℤ} (fd:d<=0)
- (pay:0<=12*k+3*(2*r+e)-e-6*(g-w)-3*g+25*i-7*b-18*v+a-z0+2*d+2*c) : (0<=12*(x 10/2)+3*uDegree x-yDegree x-6*(qDegree x-x 14)-3*qDegree x+25*(x 4+x 5)-7*x 5-18*x 6+x 8-z+2*0+2*(((x 18-x 19)/2)+yDegree x/4)) := by
+ (KX:0<=12*k+3*(2*r+e)-e-6*(g-w)-3*g+25*i-7*b-18*v+a-z0+2*d+2*c):(0<=12*(x 10/2)+3*QY x-LV x-6*(Nc x-x 14)-3*Nc x+25*(x 4+x 5)-7*x 5-18*x 6+x 8-z+2*0+2*(((x 18-x 19)/2)+LV x/4)):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd]
-theorem Account.pf2wb (ac:Account x z i b v k r e w g a z0 c)
- {ht:ℤ} (fht:(16:ℚ)*ht<=4*(x 18-x 19)+yDegree x)
- (pay:0<=8*k+5*(2*r+e)-3*e-4*(g-w)-4*g+24*i-7*b-16*v+a-z0+2*c+6*ht) : (0<=8*(x 10/2)+5*uDegree x-3*yDegree x-4*(qDegree x-x 14)-4*qDegree x+24*(x 4+x 5)-7*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+yDegree x/4)+6*((8*((x 18-x 19)/2)+yDegree x)/16)) := by
+theorem AZi.pf2wb (ac:AZi x z i b v k r e w g a z0 c)
+ {ht:ℤ} (K4:(16:ℚ)*ht<=4*(x 18-x 19)+LV x)
+ (KX:0<=8*k+5*(2*r+e)-3*e-4*(g-w)-4*g+24*i-7*b-16*v+a-z0+2*c+6*ht):(0<=8*(x 10/2)+5*QY x-3*LV x-4*(Nc x-x 14)-4*Nc x+24*(x 4+x 5)-7*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+LV x/4)+6*((8*((x 18-x 19)/2)+LV x)/16)):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fht]
-theorem Account.pf2wc0 (ac:Account x z i b v k r e w g a z0 c)
- {tw:ℤ} (ftw:tw<=0) {md:ℤ} (fmd:(md:ℚ)<=x 9)
- (pay:0<=6*k+5*(2*r+e)-3*e-5*(g-w)-2*g+21*i-6*b-16*v+a-z0+2*c+2*tw+md) : (0<=6*(x 10/2)+5*uDegree x-3*yDegree x-5*(qDegree x-x 14)-2*qDegree x+21*(x 4+x 5)-6*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+yDegree x/4)+2*0+x 9) := by
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,K4]
+theorem AZi.pf2wc0 (ac:AZi x z i b v k r e w g a z0 c)
+ {tw:ℤ} (K2:tw<=0) {md:ℤ} (Kj:(md:ℚ)<=x 9)
+ (KX:0<=6*k+5*(2*r+e)-3*e-5*(g-w)-2*g+21*i-6*b-16*v+a-z0+2*c+2*tw+md):(0<=6*(x 10/2)+5*QY x-3*LV x-5*(Nc x-x 14)-2*Nc x+21*(x 4+x 5)-6*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+LV x/4)+2*0+x 9):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
- have ftw:=Int.cast_le (R:=ℚ).mpr ftw
- push_cast at ftw
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,ftw,fmd]
-theorem Account.pf2fa (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {j8:ℤ} (jf:(240:ℚ)*j8<=2097152+130*yDegree x+12*((x 18-x 19)/2))
- (pay:0<=8*k+6*(2*r+e)-2*e-4*(g-w)-6*g+19*i-6*b-20*v+2*a-2*z0+4*d+3*c+8*j8) : (0<=8*(x 10/2)+6*uDegree x-2*yDegree x-4*(qDegree x-x 14)-6*qDegree x+19*(x 4+x 5)-6*x 5-20*x 6+2*x 8-2*z+4*0+3*(((x 18-x 19)/2)+yDegree x/4)+8*((2097152+130*yDegree x+12*((x 18-x 19)/2))/240)) := by
+ have K2:=Int.cast_le (R:=ℚ).mpr K2
+ push_cast at K2
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,K2,Kj]
+theorem AZi.pf2fa (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {j8:ℤ} (jf:(240:ℚ)*j8<=2097152+130*LV x+12*((x 18-x 19)/2))
+ (KX:0<=8*k+6*(2*r+e)-2*e-4*(g-w)-6*g+19*i-6*b-20*v+2*a-2*z0+4*d+3*c+8*j8):(0<=8*(x 10/2)+6*QY x-2*LV x-4*(Nc x-x 14)-6*Nc x+19*(x 4+x 5)-6*x 5-20*x 6+2*x 8-2*z+4*0+3*(((x 18-x 19)/2)+LV x/4)+8*((2097152+130*LV x+12*((x 18-x 19)/2))/240)):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,jf]
-theorem Account.pf2fb (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {zd:ℤ} (fzd:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jf:(240:ℚ)*j8<=2097152+130*yDegree x+12*((x 18-x 19)/2))
- (pay:0<=41*k+41*(2*r+e)-82*e-11*(g-w)-41*g+100*i+3*b-100*v+41*d+2*c+85*zd+97*j8) : (0<=41*(x 10/2)+41*uDegree x-82*yDegree x-11*(qDegree x-x 14)-41*qDegree x+100*(x 4+x 5)+3*x 5-100*x 6+41*0+2*(((x 18-x 19)/2)+yDegree x/4)+85*((x 18-x 19)/2)+97*((2097152+130*yDegree x+12*((x 18-x 19)/2))/240)) := by
+theorem AZi.pf2fb (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {zd:ℤ} (K3:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jf:(240:ℚ)*j8<=2097152+130*LV x+12*((x 18-x 19)/2))
+ (KX:0<=41*k+41*(2*r+e)-82*e-11*(g-w)-41*g+100*i+3*b-100*v+41*d+2*c+85*zd+97*j8):(0<=41*(x 10/2)+41*QY x-82*LV x-11*(Nc x-x 14)-41*Nc x+100*(x 4+x 5)+3*x 5-100*x 6+41*0+2*(((x 18-x 19)/2)+LV x/4)+85*((x 18-x 19)/2)+97*((2097152+130*LV x+12*((x 18-x 19)/2))/240)):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fzd,jf]
-theorem Account.pf2fc0 (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {ht:ℤ} (fht:(16:ℚ)*ht<=4*(x 18-x 19)+yDegree x) {j8:ℤ} (jf:(240:ℚ)*j8<=2097152+130*yDegree x+12*((x 18-x 19)/2)) {tw:ℤ} (ftw:tw<=0) {md:ℤ} (fmd:(md:ℚ)<=x 9)
- (pay:0<=19*k+21*(2*r+e)-7*e-17*(g-w)-9*g+66*i-14*b-52*v+4*a-4*z0+d+8*c+3*ht+6*j8+6*tw+md) : (0<=19*(x 10/2)+21*uDegree x-7*yDegree x-17*(qDegree x-x 14)-9*qDegree x+66*(x 4+x 5)-14*x 5-52*x 6+4*x 8-4*z+0+8*(((x 18-x 19)/2)+yDegree x/4)+3*((8*((x 18-x 19)/2)+yDegree x)/16)+6*((2097152+130*yDegree x+12*((x 18-x 19)/2))/240)+6*0+x 9) := by
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K3,jf]
+theorem AZi.pf2fc0 (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {ht:ℤ} (K4:(16:ℚ)*ht<=4*(x 18-x 19)+LV x) {j8:ℤ} (jf:(240:ℚ)*j8<=2097152+130*LV x+12*((x 18-x 19)/2)) {tw:ℤ} (K2:tw<=0) {md:ℤ} (Kj:(md:ℚ)<=x 9)
+ (KX:0<=19*k+21*(2*r+e)-7*e-17*(g-w)-9*g+66*i-14*b-52*v+4*a-4*z0+d+8*c+3*ht+6*j8+6*tw+md):(0<=19*(x 10/2)+21*QY x-7*LV x-17*(Nc x-x 14)-9*Nc x+66*(x 4+x 5)-14*x 5-52*x 6+4*x 8-4*z+0+8*(((x 18-x 19)/2)+LV x/4)+3*((8*((x 18-x 19)/2)+LV x)/16)+6*((2097152+130*LV x+12*((x 18-x 19)/2))/240)+6*0+x 9):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
- have ftw:=Int.cast_le (R:=ℚ).mpr ftw
- push_cast at ftw
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fht,jf,ftw,fmd]
-theorem Account.pe8c1 (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {zd:ℤ} (fzd:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=yDegree x)
- (pay:0<=14*k+4*(2*r+e)-4*e-10*(g-w)-g+30*i-10*b-23*v+a-z0+d+4*c+2*zd+2*j8) : (0<=14*(x 10/2)+4*uDegree x-4*yDegree x-10*(qDegree x-x 14)-qDegree x+30*(x 4+x 5)-10*x 5-23*x 6+x 8-z+0+4*(((x 18-x 19)/2)+yDegree x/4)+2*((x 18-x 19)/2)+2*yDegree x) := by
+ have K2:=Int.cast_le (R:=ℚ).mpr K2
+ push_cast at K2
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K4,jf,K2,Kj]
+theorem AZi.pf2fc78 (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {ht:ℤ} (K4:(16:ℚ)*ht<=4*(x 18-x 19)+LV x) {j8:ℤ} (jf:(240:ℚ)*j8<=2097152+130*LV x+12*((x 18-x 19)/2)) {tw:ℤ} (K2:tw<=0) {md:ℤ} (Kj:(md:ℚ)<=x 9)
+ (KX:0<=16*i-3*b-12*v+4*k+5*(2*r+e)-3*e-4*(g-w)-2*g+(a-z0)+2*c+md+j8+2*tw):0<=16*(x 4+x 5)-3*x 5-12*x 6+4*(x 10/2)+5*QY x-3*LV x-4*(Nc x-x 14)-2*Nc x+(x 8-z)+2*((x 18-x 19)/2+LV x/4)+x 9+((2097152+130*LV x+12*((x 18-x 19)/2))/240):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fzd,jy]
-theorem Account.pe8d (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {zd:ℤ} (fzd:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=yDegree x) {cr:ℤ} (fcr:(cr:ℚ)<=x 20)
- (pay:0<=15*k+6*(2*r+e)-21*e-7*(g-w)-4*g+26*i-26*v+a-z0+4*d+2*c+zd+2*j8+4*cr) : (0<=15*(x 10/2)+6*uDegree x-21*yDegree x-7*(qDegree x-x 14)-4*qDegree x+26*(x 4+x 5)-26*x 6+x 8-z+4*0+2*(((x 18-x 19)/2)+yDegree x/4)+((x 18-x 19)/2)+2*yDegree x+4*x 20) := by
+ have K2:=Int.cast_le (R:=ℚ).mpr K2
+ push_cast at K2
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K4,jf,K2,Kj]
+theorem AZi.pe8c1 (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {zd:ℤ} (K3:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=LV x)
+ (KX:0<=14*k+4*(2*r+e)-4*e-10*(g-w)-g+30*i-10*b-23*v+a-z0+d+4*c+2*zd+2*j8):(0<=14*(x 10/2)+4*QY x-4*LV x-10*(Nc x-x 14)-Nc x+30*(x 4+x 5)-10*x 5-23*x 6+x 8-z+0+4*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+2*LV x):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fzd,jy,fcr]
-theorem Account.pe8df (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {j8:ℤ} (jy:(j8:ℚ)<=yDegree x) {md:ℤ} (fmd:(md:ℚ)=x 9)
- (pay:0<=4*k+8*(2*r+e)-6*e-5*(g-w)-g+12*i-11*v+a-z0+d+2*c+6*j8-3*md) : (0<=4*(x 10/2)+8*uDegree x-6*yDegree x-5*(qDegree x-x 14)-qDegree x+12*(x 4+x 5)-11*x 6+x 8-z+0+2*(((x 18-x 19)/2)+yDegree x/4)+6*yDegree x-3*x 9) := by
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K3,jy]
+theorem AZi.pe8d (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {zd:ℤ} (K3:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=LV x) {cr:ℤ} (K5:(cr:ℚ)<=x 20)
+ (KX:0<=15*k+6*(2*r+e)-21*e-7*(g-w)-4*g+26*i-26*v+a-z0+4*d+2*c+zd+2*j8+4*cr):(0<=15*(x 10/2)+6*QY x-21*LV x-7*(Nc x-x 14)-4*Nc x+26*(x 4+x 5)-26*x 6+x 8-z+4*0+2*(((x 18-x 19)/2)+LV x/4)+((x 18-x 19)/2)+2*LV x+4*x 20):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,jy,fmd]
-theorem Account.pe8dn189 (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {zd:ℤ} (fzd:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=yDegree x) (jf:(96:ℚ)*j8<=2097152+33*yDegree x+8*((x 18-x 19)/2)) {cr:ℤ} (fcr:(cr:ℚ)<=x 20) {mk:ℤ} (fmk:(mk:ℚ)<=x 22) {pu:ℤ} (fpu:(pu:ℚ)<=x 24) {ou:ℤ} (fou:(ou:ℚ)<=x 25) {ch:ℤ} (fch:(ch:ℚ)<=x 9)
- (pay:0<=(1000009)*(i)+(-387640)*(b)+(-360789)*(v)+(370936)*(k)+(121473)*(2*r+e)+(-43360)*(e)+(-312004)*(g-w)+(-101)*(g)+(44984)*(a-z0)+(103)*(d)+(121310)*(c)+(396578)*(cr)+(316209)*(mk)+(13869)*(ou)+(10455)*(ch)) : (0<=(1000009)*(x 4+x 5)+(-387640)*(x 5)+(-360789)*(x 6)+(370936)*(x 10/2)+(121473)*(uDegree x)+(-43360)*(yDegree x)+(-312004)*(qDegree x-x 14)+(-101)*(qDegree x)+(44984)*(x 8-z)+(103)*(0)+(121310)*((x 18-x 19)/2+yDegree x/4)+(396578)*(x 20)+(316209)*(x 22)+(13869)*(x 25)+(10455)*(x 9)) := by
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K3,jy,K5]
+theorem AZi.pe8df (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {j8:ℤ} (jy:(j8:ℚ)<=LV x) {md:ℤ} (Kj:(md:ℚ)=x 9)
+ (KX:0<=4*k+8*(2*r+e)-6*e-5*(g-w)-g+12*i-11*v+a-z0+d+2*c+6*j8-3*md):(0<=4*(x 10/2)+8*QY x-6*LV x-5*(Nc x-x 14)-Nc x+12*(x 4+x 5)-11*x 6+x 8-z+0+2*(((x 18-x 19)/2)+LV x/4)+6*LV x-3*x 9):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fzd,jy,fcr,fmk,fpu,fou,fch]
-theorem Account.pe8dn191 (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {zd:ℤ} (fzd:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=yDegree x) (jf:(96:ℚ)*j8<=2097152+33*yDegree x+8*((x 18-x 19)/2)) {cr:ℤ} (fcr:(cr:ℚ)<=x 20) {mk:ℤ} (fmk:(mk:ℚ)<=min (x 22) ((x 8-z)/4)) {pu:ℤ} (fpu:(pu:ℚ)<=x 24) {ou:ℤ} (fou:(ou:ℚ)<=x 25) {ch:ℤ} (fch:(ch:ℚ)<=x 9)
- (pay:0<=(10009)*(i)+(-6585)*(b)+(-9998)*(v)+(5827)*(k)+(2478)*(2*r+e)+(4881)*(e)+(-4177)*(g-w)+(-801)*(g)+(67)*(a-z0)+(803)*(d)+(1265)*(c)+(3146)*(mk)) : (0<=(10009)*(x 4+x 5)+(-6585)*(x 5)+(-9998)*(x 6)+(5827)*(x 10/2)+(2478)*(uDegree x)+(4881)*(yDegree x)+(-4177)*(qDegree x-x 14)+(-801)*(qDegree x)+(67)*(x 8-z)+(803)*(0)+(1265)*((x 18-x 19)/2+yDegree x/4)+(3146)*(min (x 22) ((x 8-z)/4))) := by
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,jy,Kj]
+theorem AZi.pe8dn189 (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {zd:ℤ} (K3:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=LV x) (jf:(96:ℚ)*j8<=2097152+33*LV x+8*((x 18-x 19)/2)) {cr:ℤ} (K5:(cr:ℚ)<=x 20) {mk:ℤ} (K7:(mk:ℚ)<=x 22) {pu:ℤ} (K9:(pu:ℚ)<=x 24) {ou:ℤ} (K8:(ou:ℚ)<=x 25) {ch:ℤ} (K6:(ch:ℚ)<=x 9)
+ (KX:0<=(1000009)*(i)+(-387640)*(b)+(-360789)*(v)+(370936)*(k)+(121473)*(2*r+e)+(-43360)*(e)+(-312004)*(g-w)+(-101)*(g)+(44984)*(a-z0)+(103)*(d)+(121310)*(c)+(396578)*(cr)+(316209)*(mk)+(13869)*(ou)+(10455)*(ch)):(0<=(1000009)*(x 4+x 5)+(-387640)*(x 5)+(-360789)*(x 6)+(370936)*(x 10/2)+(121473)*(QY x)+(-43360)*(LV x)+(-312004)*(Nc x-x 14)+(-101)*(Nc x)+(44984)*(x 8-z)+(103)*(0)+(121310)*((x 18-x 19)/2+LV x/4)+(396578)*(x 20)+(316209)*(x 22)+(13869)*(x 25)+(10455)*(x 9)):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fzd,jy,fcr,fmk,fpu,fou,fch]
-theorem Account.pe8dn192 (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {zd:ℤ} (fzd:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=yDegree x) (jf:(96:ℚ)*j8<=2097152+33*yDegree x+8*((x 18-x 19)/2)) {cr:ℤ} (fcr:(cr:ℚ)<=x 20) {mk:ℤ} (fmk:(mk:ℚ)<=x 22) {pu:ℤ} (fpu:(pu:ℚ)<=x 24) {ou:ℤ} (fou:(ou:ℚ)<=x 25) {ch:ℤ} (fch:(ch:ℚ)<=x 9)
- (pay:0<=(10009)*(i)+(2)*(b)+(9640)*(v)+(1879)*(k)+(1883)*(2*r+e)+(-2499)*(e)+(-1875)*(g-w)+(-623)*(g)+(625)*(d)+(938)*(c)+(3750)*(cr)+(10000)*(pu)+(3750)*(ou)) : (0<=(10009)*(x 4+x 5)+(2)*(x 5)+(9640)*(x 6)+(1879)*(x 10/2)+(1883)*(uDegree x)+(-2499)*(yDegree x)+(-1875)*(qDegree x-x 14)+(-623)*(qDegree x)+(625)*(0)+(938)*((x 18-x 19)/2+yDegree x/4)+(3750)*(x 20)+(10000)*(x 24)+(3750)*(x 25)) := by
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K3,jy,K5,K7,K9,K8,K6]
+theorem AZi.pe8dn191 (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {zd:ℤ} (K3:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=LV x) (jf:(96:ℚ)*j8<=2097152+33*LV x+8*((x 18-x 19)/2)) {cr:ℤ} (K5:(cr:ℚ)<=x 20) {mk:ℤ} (K7:(mk:ℚ)<=min (x 22) ((x 8-z)/4)) {pu:ℤ} (K9:(pu:ℚ)<=x 24) {ou:ℤ} (K8:(ou:ℚ)<=x 25) {ch:ℤ} (K6:(ch:ℚ)<=x 9)
+ (KX:0<=(10009)*(i)+(-6585)*(b)+(-9998)*(v)+(5827)*(k)+(2478)*(2*r+e)+(4881)*(e)+(-4177)*(g-w)+(-801)*(g)+(67)*(a-z0)+(803)*(d)+(1265)*(c)+(3146)*(mk)):(0<=(10009)*(x 4+x 5)+(-6585)*(x 5)+(-9998)*(x 6)+(5827)*(x 10/2)+(2478)*(QY x)+(4881)*(LV x)+(-4177)*(Nc x-x 14)+(-801)*(Nc x)+(67)*(x 8-z)+(803)*(0)+(1265)*((x 18-x 19)/2+LV x/4)+(3146)*(min (x 22) ((x 8-z)/4))):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fzd,jy,fcr,fmk,fpu,fou,fch]
-theorem Account.pe8dn193 (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {zd:ℤ} (fzd:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=yDegree x) (jf:(96:ℚ)*j8<=2097152+33*yDegree x+8*((x 18-x 19)/2)) {cr:ℤ} (fcr:(cr:ℚ)<=x 20) {mk:ℤ} (fmk:(mk:ℚ)<=x 22) {pu:ℤ} (fpu:(pu:ℚ)<=x 24) {ou:ℤ} (fou:(ou:ℚ)<=x 25) {ch:ℤ} (fch:(ch:ℚ)<=x 9)
- (pay:0<=(100009)*(i)+(-367)*(b)+(-93929)*(v)+(49647)*(k)+(24851)*(2*r+e)+(-7194)*(e)+(-38486)*(g-w)+(-8028)*(g)+(6822)*(a-z0)+(8030)*(d)+(12798)*(c)+(23780)*(cr)+(175)*(pu)+(7546)*(ou)+(1734)*(ch)) : (0<=(100009)*(x 4+x 5)+(-367)*(x 5)+(-93929)*(x 6)+(49647)*(x 10/2)+(24851)*(uDegree x)+(-7194)*(yDegree x)+(-38486)*(qDegree x-x 14)+(-8028)*(qDegree x)+(6822)*(x 8-z)+(8030)*(0)+(12798)*((x 18-x 19)/2+yDegree x/4)+(23780)*(x 20)+(175)*(x 24)+(7546)*(x 25)+(1734)*(x 9)) := by
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K3,jy,K5,K7,K9,K8,K6]
+theorem AZi.pe8dn192 (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {zd:ℤ} (K3:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=LV x) (jf:(96:ℚ)*j8<=2097152+33*LV x+8*((x 18-x 19)/2)) {cr:ℤ} (K5:(cr:ℚ)<=x 20) {mk:ℤ} (K7:(mk:ℚ)<=x 22) {pu:ℤ} (K9:(pu:ℚ)<=x 24) {ou:ℤ} (K8:(ou:ℚ)<=x 25) {ch:ℤ} (K6:(ch:ℚ)<=x 9)
+ (KX:0<=(10009)*(i)+(2)*(b)+(9640)*(v)+(1879)*(k)+(1883)*(2*r+e)+(-2499)*(e)+(-1875)*(g-w)+(-623)*(g)+(625)*(d)+(938)*(c)+(3750)*(cr)+(10000)*(pu)+(3750)*(ou)):(0<=(10009)*(x 4+x 5)+(2)*(x 5)+(9640)*(x 6)+(1879)*(x 10/2)+(1883)*(QY x)+(-2499)*(LV x)+(-1875)*(Nc x-x 14)+(-623)*(Nc x)+(625)*(0)+(938)*((x 18-x 19)/2+LV x/4)+(3750)*(x 20)+(10000)*(x 24)+(3750)*(x 25)):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fzd,jy,fcr,fmk,fpu,fou,fch]
-theorem Account.pe8dn (ac:Account x z i b v k r e w g a z0 c)
- {d:ℤ} (fd:d<=0) {zd:ℤ} (fzd:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=yDegree x) (jf:(96:ℚ)*j8<=2097152+33*yDegree x+8*((x 18-x 19)/2)) {cr:ℤ} (fcr:(cr:ℚ)<=x 20) {mk:ℤ} (fmk:(mk:ℚ)<=x 22) {pu:ℤ} (fpu:(pu:ℚ)<=x 24) {ou:ℤ} (fou:(ou:ℚ)<=x 25) {ch:ℤ} (fch:(ch:ℚ)<=x 9)
- (pay:0<=31262*k+16234*(2*r+e)-15905*e-23567*(g-w)-6077*g+67175*i-4356*b-62481*v+2735*a-2735*z0+6077*d+7118*c+2*zd+11640*j8+8791*cr+3687*mk+6722*pu+1201*ou+1636*ch) : (0<=31262*(x 10/2)+16234*uDegree x-15905*yDegree x-23567*(qDegree x-x 14)-6077*qDegree x+67175*(x 4+x 5)-4356*x 5-62481*x 6+2735*x 8-2735*z+6077*0+7118*(((x 18-x 19)/2)+yDegree x/4)+2*((x 18-x 19)/2)+11640*yDegree x+8791*x 20+3687*x 22+6722*x 24+1201*x 25+1636*x 9 /\ 0<=31262*(x 10/2)+16234*uDegree x-15905*yDegree x-23567*(qDegree x-x 14)-6077*qDegree x+67175*(x 4+x 5)-4356*x 5-62481*x 6+2735*x 8-2735*z+6077*0+7118*(((x 18-x 19)/2)+yDegree x/4)+2*((x 18-x 19)/2)+11640*((2097152+33*yDegree x+8*((x 18-x 19)/2))/96)+8791*x 20+3687*x 22+6722*x 24+1201*x 25+1636*x 9) := by
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K3,jy,K5,K7,K9,K8,K6]
+theorem AZi.pe8dn193 (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {zd:ℤ} (K3:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=LV x) (jf:(96:ℚ)*j8<=2097152+33*LV x+8*((x 18-x 19)/2)) {cr:ℤ} (K5:(cr:ℚ)<=x 20) {mk:ℤ} (K7:(mk:ℚ)<=x 22) {pu:ℤ} (K9:(pu:ℚ)<=x 24) {ou:ℤ} (K8:(ou:ℚ)<=x 25) {ch:ℤ} (K6:(ch:ℚ)<=x 9)
+ (KX:0<=(100009)*(i)+(-367)*(b)+(-93929)*(v)+(49647)*(k)+(24851)*(2*r+e)+(-7194)*(e)+(-38486)*(g-w)+(-8028)*(g)+(6822)*(a-z0)+(8030)*(d)+(12798)*(c)+(23780)*(cr)+(175)*(pu)+(7546)*(ou)+(1734)*(ch)):(0<=(100009)*(x 4+x 5)+(-367)*(x 5)+(-93929)*(x 6)+(49647)*(x 10/2)+(24851)*(QY x)+(-7194)*(LV x)+(-38486)*(Nc x-x 14)+(-8028)*(Nc x)+(6822)*(x 8-z)+(8030)*(0)+(12798)*((x 18-x 19)/2+LV x/4)+(23780)*(x 20)+(175)*(x 24)+(7546)*(x 25)+(1734)*(x 9)):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
+ push_cast at h
+ have fd:=Int.cast_le (R:=ℚ).mpr fd
+ push_cast at fd
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K3,jy,K5,K7,K9,K8,K6]
+theorem AZi.pe8dn (ac:AZi x z i b v k r e w g a z0 c)
+ {d:ℤ} (fd:d<=0) {zd:ℤ} (K3:(zd:ℚ)<=((x 18-x 19)/2)) {j8:ℤ} (jy:(j8:ℚ)<=LV x) (jf:(96:ℚ)*j8<=2097152+33*LV x+8*((x 18-x 19)/2)) {cr:ℤ} (K5:(cr:ℚ)<=x 20) {mk:ℤ} (K7:(mk:ℚ)<=x 22) {pu:ℤ} (K9:(pu:ℚ)<=x 24) {ou:ℤ} (K8:(ou:ℚ)<=x 25) {ch:ℤ} (K6:(ch:ℚ)<=x 9)
+ (KX:0<=31262*k+16234*(2*r+e)-15905*e-23567*(g-w)-6077*g+67175*i-4356*b-62481*v+2735*a-2735*z0+6077*d+7118*c+2*zd+11640*j8+8791*cr+3687*mk+6722*pu+1201*ou+1636*ch):(0<=31262*(x 10/2)+16234*QY x-15905*LV x-23567*(Nc x-x 14)-6077*Nc x+67175*(x 4+x 5)-4356*x 5-62481*x 6+2735*x 8-2735*z+6077*0+7118*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+11640*LV x+8791*x 20+3687*x 22+6722*x 24+1201*x 25+1636*x 9/\ 0<=31262*(x 10/2)+16234*QY x-15905*LV x-23567*(Nc x-x 14)-6077*Nc x+67175*(x 4+x 5)-4356*x 5-62481*x 6+2735*x 8-2735*z+6077*0+7118*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+11640*((2097152+33*LV x+8*((x 18-x 19)/2))/96)+8791*x 20+3687*x 22+6722*x 24+1201*x 25+1636*x 9):=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have fd:=Int.cast_le (R:=ℚ).mpr fd
  push_cast at fd
  constructor
- .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fzd,jy,fcr,fmk,fpu,fou,fch]
- .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,fzd,jf,fcr,fmk,fpu,fou,fch]
-theorem Account.pe8do (ac:Account x z i b v k r e w g a z0 c)
- {j8:ℤ} (jy:(j8:ℚ)<=yDegree x) (jf:(96:ℚ)*j8<=2097152+33*yDegree x+8*((x 18-x 19)/2)) {cr:ℤ} (fcr:(cr:ℚ)<=x 20) {mk:ℤ} (fmk:(mk:ℚ)<=x 22) {ou:ℤ} (fou:(ou:ℚ)<=x 25)
- (pay:0<=14*k+6*(2*r+e)-11*e-13*(g-w)+30*i-8*b-17*v+4*a-4*z0+6*c+18*j8+11*cr+4*mk+9*ou) : (0<=14*(x 10/2)+6*uDegree x-11*yDegree x-13*(qDegree x-x 14)+30*(x 4+x 5)-8*x 5-17*x 6+4*x 8-4*z+6*(((x 18-x 19)/2)+yDegree x/4)+18*yDegree x+11*x 20+4*x 22+9*x 25 /\ 0<=14*(x 10/2)+6*uDegree x-11*yDegree x-13*(qDegree x-x 14)+30*(x 4+x 5)-8*x 5-17*x 6+4*x 8-4*z+6*(((x 18-x 19)/2)+yDegree x/4)+18*((2097152+33*yDegree x+8*((x 18-x 19)/2))/96)+11*x 20+4*x 22+9*x 25) := by
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K3,jy,K5,K7,K9,K8,K6]
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fd,K3,jf,K5,K7,K9,K8,K6]
+theorem AZi.pe8do (ac:AZi x z i b v k r e w g a z0 c)
+ {j8:ℤ} (jy:(j8:ℚ)<=LV x) (jf:(96:ℚ)*j8<=2097152+33*LV x+8*((x 18-x 19)/2)) {cr:ℤ} (K5:(cr:ℚ)<=x 20) {mk:ℤ} (K7:(mk:ℚ)<=x 22) {ou:ℤ} (K8:(ou:ℚ)<=x 25)
+ (KX:0<=14*k+6*(2*r+e)-11*e-13*(g-w)+30*i-8*b-17*v+4*a-4*z0+6*c+18*j8+11*cr+4*mk+9*ou):(0<=14*(x 10/2)+6*QY x-11*LV x-13*(Nc x-x 14)+30*(x 4+x 5)-8*x 5-17*x 6+4*x 8-4*z+6*(((x 18-x 19)/2)+LV x/4)+18*LV x+11*x 20+4*x 22+9*x 25/\ 0<=14*(x 10/2)+6*QY x-11*LV x-13*(Nc x-x 14)+30*(x 4+x 5)-8*x 5-17*x 6+4*x 8-4*z+6*(((x 18-x 19)/2)+LV x/4)+18*((2097152+33*LV x+8*((x 18-x 19)/2))/96)+11*x 20+4*x 22+9*x 25):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  constructor
- .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,jy,fcr,fmk,fou]
- .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,jf,fcr,fmk,fou]
-theorem Account.sm0 (ac:Account x z i b v k r e w g a z0 c)
-  {mid:ℤ} (fee:(mid:ℚ)<=x 9) (pay:0<=613*(2*r+e)-512*e-700*(g-w)+44*(a-z0)+788*c+1000*i+184*b-1000*v+300*mid):Bill x z:=by
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,jy,K5,K7,K8]
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,jf,K5,K7,K8]
+theorem AZi.sm0 (ac:AZi x z i b v k r e w g a z0 c)
+  {mid:ℤ} (MO:(mid:ℚ)<=x 9) (KX:0<=613*(2*r+e)-512*e-700*(g-w)+44*(a-z0)+788*c+1000*i+184*b-1000*v+300*mid):AZl x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.sm0
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ apply AZl.sm0
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,fee]
-theorem Account.sm1 (ac:Account x z i b v k r e w g a z0 c)
-  (pay:0<=154*k+491*(2*r+e)-237*e-418*(g-w)+54*(a-z0)+191*c+1000*i-154*b-783*v+21*a):Bill x z:=by
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,MO]
+theorem AZi.sm1 (ac:AZi x z i b v k r e w g a z0 c)
+  (KX:0<=154*k+491*(2*r+e)-237*e-418*(g-w)+54*(a-z0)+191*c+1000*i-154*b-783*v+21*a):AZl x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.sm1
- have h:=Int.cast_le (R:=ℚ).mpr pay
- push_cast at h
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h]
-theorem Account.sp (ac:Account x z i b v k r e w g a z0 c)
-  (pay:0<=43*k+42*(2*r+e)-18*e-56*(g-w)+27*c+100*i-86*v+8*(a-z0)):Bill x z:=by
- obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.sp
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ apply AZl.sm1
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h]
-theorem Account.uAE6 (ac:Account x z i b v k r e w g a z0 c) (cap74:((0<=12*(x 10/2)+3*uDegree x-yDegree x-6*(qDegree x-x 14)-3*qDegree x+25*(x 4+x 5)-7*x 5-18*x 6+x 8-z+2*0+2*(((x 18-x 19)/2)+yDegree x/4)) \/ (0<=8*(x 10/2)+5*uDegree x-3*yDegree x-4*(qDegree x-x 14)-4*qDegree x+24*(x 4+x 5)-7*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+yDegree x/4)+6*((8*((x 18-x 19)/2)+yDegree x)/16)) \/ (0<=6*(x 10/2)+5*uDegree x-3*yDegree x-5*(qDegree x-x 14)-2*qDegree x+21*(x 4+x 5)-6*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+yDegree x/4)+2*0+x 9)))  (dn:d<=0) (ht:4*((x 18-x 19)/2)+8<=yDegree x) (e0:120000<=yDegree x)
-  {mid72:ℤ} (fee:(mid72:ℚ)<=x 9)
-  (pay:0<=24*k+6*(2*r+e)-6*e-14*(g-w)-4*g+56*i-15*b-39*v+4*d+3*(a-z0)+4*c+2*mid72):Bill x z:=by
+theorem AZi.sp (ac:AZi x z i b v k r e w g a z0 c)
+  (KX:0<=43*k+42*(2*r+e)-18*e-56*(g-w)+27*c+100*i-86*v+8*(a-z0)):AZl x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.uAE6 cap74 ht e0
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ apply AZl.sp
+ have h:=Int.cast_le (R:=ℚ).mpr KX
+ push_cast at h
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h]
+theorem AZi.uAE6 (ac:AZi x z i b v k r e w g a z0 c) (ByI:((0<=12*(x 10/2)+3*QY x-LV x-6*(Nc x-x 14)-3*Nc x+25*(x 4+x 5)-7*x 5-18*x 6+x 8-z+2*0+2*(((x 18-x 19)/2)+LV x/4)) \/(0<=8*(x 10/2)+5*QY x-3*LV x-4*(Nc x-x 14)-4*Nc x+24*(x 4+x 5)-7*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+LV x/4)+6*((8*((x 18-x 19)/2)+LV x)/16)) \/(0<=6*(x 10/2)+5*QY x-3*LV x-5*(Nc x-x 14)-2*Nc x+21*(x 4+x 5)-6*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+LV x/4)+2*0+x 9)))  (dn:d<=0) (ht:4*((x 18-x 19)/2)+8<=LV x) (e0:120000<=LV x)
+  {L5:ℤ} (MO:(L5:ℚ)<=x 9)
+  (KX:0<=24*k+6*(2*r+e)-6*e-14*(g-w)-4*g+56*i-15*b-39*v+4*d+3*(a-z0)+4*c+2*L5):AZl x z:=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ apply AZl.uAE6 ByI ht e0
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at dn
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,fee]
-theorem Account.uAE5 (ac:Account x z i b v k r e w g a z0 c) (cap74:((0<=12*(x 10/2)+3*uDegree x-yDegree x-6*(qDegree x-x 14)-3*qDegree x+25*(x 4+x 5)-7*x 5-18*x 6+x 8-z+2*0+2*(((x 18-x 19)/2)+yDegree x/4)) \/ (0<=8*(x 10/2)+5*uDegree x-3*yDegree x-4*(qDegree x-x 14)-4*qDegree x+24*(x 4+x 5)-7*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+yDegree x/4)+6*((8*((x 18-x 19)/2)+yDegree x)/16)) \/ (0<=6*(x 10/2)+5*uDegree x-3*yDegree x-5*(qDegree x-x 14)-2*qDegree x+21*(x 4+x 5)-6*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+yDegree x/4)+2*0+x 9))) (dn:d<=0) (ht:4*((x 18-x 19)/2)+8<=yDegree x) (e0:yDegree x<=120000)
-  (pay:0<=6*k+3*(2*r+e)+1*e-4*(g-w)-2*g+12*i-2*b-11*v+1*(a-z0)+3*c):Bill x z:=by
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,MO]
+theorem AZi.uAE5 (ac:AZi x z i b v k r e w g a z0 c) (ByI:((0<=12*(x 10/2)+3*QY x-LV x-6*(Nc x-x 14)-3*Nc x+25*(x 4+x 5)-7*x 5-18*x 6+x 8-z+2*0+2*(((x 18-x 19)/2)+LV x/4)) \/(0<=8*(x 10/2)+5*QY x-3*LV x-4*(Nc x-x 14)-4*Nc x+24*(x 4+x 5)-7*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+LV x/4)+6*((8*((x 18-x 19)/2)+LV x)/16)) \/(0<=6*(x 10/2)+5*QY x-3*LV x-5*(Nc x-x 14)-2*Nc x+21*(x 4+x 5)-6*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+LV x/4)+2*0+x 9))) (dn:d<=0) (ht:4*((x 18-x 19)/2)+8<=LV x) (e0:LV x<=120000)
+  (KX:0<=6*k+3*(2*r+e)+1*e-4*(g-w)-2*g+12*i-2*b-11*v+1*(a-z0)+3*c) (AP9:0<=8*e-2*g+3*c):AZl x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.uAE5 cap74 ht e0
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ refine AZl.uAE5 ByI ht e0 ?_ ?_
+ swap
+ ·have tmp:=Int.cast_le (R:=ℚ).mpr AP9
+  have d0:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at tmp d0
+  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,tmp,d0]
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at dn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn]
-theorem Account.uAE4 (ac:Account x z i b v k r e w g a z0 c) (cap74:((0<=12*(x 10/2)+3*uDegree x-yDegree x-6*(qDegree x-x 14)-3*qDegree x+25*(x 4+x 5)-7*x 5-18*x 6+x 8-z+2*0+2*(((x 18-x 19)/2)+yDegree x/4)) \/ (0<=8*(x 10/2)+5*uDegree x-3*yDegree x-4*(qDegree x-x 14)-4*qDegree x+24*(x 4+x 5)-7*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+yDegree x/4)+6*((8*((x 18-x 19)/2)+yDegree x)/16)) \/ (0<=6*(x 10/2)+5*uDegree x-3*yDegree x-5*(qDegree x-x 14)-2*qDegree x+21*(x 4+x 5)-6*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+yDegree x/4)+2*0+x 9))) (short76:239*yDegree x<=16777216+196*((x 18-x 19)/2)) (dn:d<=0) (ht:4*((x 18-x 19)/2)+8<=yDegree x) (e0:59*yDegree x<=4194400+52*((x 18-x 19)/2)) {j8:ℤ} (jj:48*(j8:ℚ)<=(2097152+8*((x 18-x 19)/2)+17*yDegree x))
-  (axis:F2Axis76 x j8) (step:F2Step76 x j8)
-  (payold:0<=6*k+3*(2*r+e)+1*e-2*(g-w)-4*g+12*i-1*b-11*v+4*d+1*(a-z0)+1*c+2*j8)
-  (pay:0<=(162000009)*(i)+(30548997)*(b)+(-149454771)*(v)+(72998221)*(k)+(54000008)*(2*r+e)+(18998218)*(e)+(-16003566)*(g-w)+(-72998215)*(g)+(13008915)*(a-z0)+(72998217)*(d)+(16003566)*(c)+(45016047)*(j8))
-  (more9:0<=(20)*i+(-12)*b+(-9)*v+(4)*k+(3)*(2*r+e)+(1)*e+(-1)*(g-w)+(-4)*g+(4)*d+(1)*c+(3)*j8+(1)*(a-z0)):Bill x z:=by
+theorem AZi.uAE4 (ac:AZi x z i b v k r e w g a z0 c) (ByI:((0<=12*(x 10/2)+3*QY x-LV x-6*(Nc x-x 14)-3*Nc x+25*(x 4+x 5)-7*x 5-18*x 6+x 8-z+2*0+2*(((x 18-x 19)/2)+LV x/4)) \/(0<=8*(x 10/2)+5*QY x-3*LV x-4*(Nc x-x 14)-4*Nc x+24*(x 4+x 5)-7*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+LV x/4)+6*((8*((x 18-x 19)/2)+LV x)/16)) \/(0<=6*(x 10/2)+5*QY x-3*LV x-5*(Nc x-x 14)-2*Nc x+21*(x 4+x 5)-6*x 5-16*x 6+x 8-z+2*(((x 18-x 19)/2)+LV x/4)+2*0+x 9))) (EHV:239*LV x<=16777216+196*((x 18-x 19)/2)) (dn:d<=0) (ht:4*((x 18-x 19)/2)+8<=LV x) (e0:59*LV x<=4194400+52*((x 18-x 19)/2)) {j8:ℤ} (jj:48*(j8:ℚ)<=(2097152+8*((x 18-x 19)/2)+17*LV x))
+  (ApB:GT0 x j8) (step:GT1 x j8)
+  (Lq:0<=6*k+3*(2*r+e)+1*e-2*(g-w)-4*g+12*i-1*b-11*v+4*d+1*(a-z0)+1*c+2*j8)
+  (KX:0<=(162000009)*(i)+(30548997)*(b)+(-149454771)*(v)+(72998221)*(k)+(54000008)*(2*r+e)+(18998218)*(e)+(-16003566)*(g-w)+(-72998215)*(g)+(13008915)*(a-z0)+(72998217)*(d)+(16003566)*(c)+(45016047)*(j8))
+  (CjQ:0<=(20)*i+(-12)*b+(-9)*v+(4)*k+(3)*(2*r+e)+(1)*e+(-1)*(g-w)+(-4)*g+(4)*d+(1)*c+(3)*j8+(1)*(a-z0)) (AP9:0<=11*i-2*b-4*v+5*k+4*(2*r+e)+e-(g-w)-5*g+5*d+c+2*j8):AZl x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.uAE4 j8 cap74 short76 ht e0 jj axis step
- unfold F2ShortSurface76
+ refine AZl.uAE4 j8 ByI EHV ht e0 jj ApB step ?_ ?_
+ swap
+ ·have tmp:=Int.cast_le (R:=ℚ).mpr AP9
+  have d0:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at tmp d0
+  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,tmp,d0]
+ unfold LEJ
  constructor
- .have ho:=Int.cast_le (R:=ℚ).mpr payold
+ .have ho:=Int.cast_le (R:=ℚ).mpr Lq
   have dd:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at ho dd
   linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,ho,dd]
  constructor
- .have h:=Int.cast_le (R:=ℚ).mpr pay
+ .have h:=Int.cast_le (R:=ℚ).mpr KX
   push_cast at h
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at dn
   linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn]
- have h:=Int.cast_le (R:=ℚ).mpr more9
+ have h:=Int.cast_le (R:=ℚ).mpr CjQ
  push_cast at h
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at dn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn]
-theorem Account.uAE3 (ac:Account x z i b v k r e w g a z0 c) (cap74:((0<=8*(x 10/2)+6*uDegree x-2*yDegree x-4*(qDegree x-x 14)-6*qDegree x+19*(x 4+x 5)-6*x 5-20*x 6+2*x 8-2*z+4*0+3*(((x 18-x 19)/2)+yDegree x/4)+8*((2097152+130*yDegree x+12*((x 18-x 19)/2))/240)) \/ (0<=41*(x 10/2)+41*uDegree x-82*yDegree x-11*(qDegree x-x 14)-41*qDegree x+100*(x 4+x 5)+3*x 5-100*x 6+41*0+2*(((x 18-x 19)/2)+yDegree x/4)+85*((x 18-x 19)/2)+97*((2097152+130*yDegree x+12*((x 18-x 19)/2))/240)) \/ (0<=19*(x 10/2)+21*uDegree x-7*yDegree x-17*(qDegree x-x 14)-9*qDegree x+66*(x 4+x 5)-14*x 5-52*x 6+4*x 8-4*z+0+8*(((x 18-x 19)/2)+yDegree x/4)+3*((8*((x 18-x 19)/2)+yDegree x)/16)+6*((2097152+130*yDegree x+12*((x 18-x 19)/2))/240)+6*0+x 9)))  (dn:d<=0) (ht:4*((x 18-x 19)/2)+8<=yDegree x) (e0:yDegree x<=120000) {j8:ℤ} (jj:240*(j8:ℚ)<=(2097152+130*yDegree x+12*((x 18-x 19)/2)))
-  {mid72:ℤ} (fee:(mid72:ℚ)<=x 9)
-  (pay:0<=(1188)*i+(-363)*b+(-897)*v+(334)*k+(264)*(2*r+e)+(-434)*e+(-346)*(g-w)+(-82)*g+(82)*d+(217)*c+(402)*j8+(126)*mid72+(88)*(a-z0)):Bill x z:=by
+theorem AZi.uAE3 (ac:AZi x z i b v k r e w g a z0 c) (ByI:((0<=8*(x 10/2)+6*QY x-2*LV x-4*(Nc x-x 14)-6*Nc x+19*(x 4+x 5)-6*x 5-20*x 6+2*x 8-2*z+4*0+3*(((x 18-x 19)/2)+LV x/4)+8*((2097152+130*LV x+12*((x 18-x 19)/2))/240)) \/(0<=41*(x 10/2)+41*QY x-82*LV x-11*(Nc x-x 14)-41*Nc x+100*(x 4+x 5)+3*x 5-100*x 6+41*0+2*(((x 18-x 19)/2)+LV x/4)+85*((x 18-x 19)/2)+97*((2097152+130*LV x+12*((x 18-x 19)/2))/240)) \/(0<=19*(x 10/2)+21*QY x-7*LV x-17*(Nc x-x 14)-9*Nc x+66*(x 4+x 5)-14*x 5-52*x 6+4*x 8-4*z+0+8*(((x 18-x 19)/2)+LV x/4)+3*((8*((x 18-x 19)/2)+LV x)/16)+6*((2097152+130*LV x+12*((x 18-x 19)/2))/240)+6*0+x 9)∧(0<=16*(x 4+x 5)-3*x 5-12*x 6+4*(x 10/2)+5*QY x-3*LV x-4*(Nc x-x 14)-2*Nc x+(x 8-z)+2*((x 18-x 19)/2+LV x/4)+x 9+((2097152+130*LV x+12*((x 18-x 19)/2))/240))))  (dn:d<=0) (ht:4*((x 18-x 19)/2)+8<=LV x) (e0:LV x<=120000) {j8:ℤ} (jj:240*(j8:ℚ)<=(2097152+130*LV x+12*((x 18-x 19)/2)))
+  {L5:ℤ} (MO:(L5:ℚ)<=x 9)
+  (KX:0<=(1188)*i+(-363)*b+(-897)*v+(334)*k+(264)*(2*r+e)+(-434)*e+(-346)*(g-w)+(-82)*g+(82)*d+(217)*c+(402)*j8+(126)*L5+(88)*(a-z0)):AZl x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.uAE3 cap74 ht e0
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ apply AZl.uAE3 ByI ht e0
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at dn
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,jj,fee]
-theorem Account.uACq (ac:Account x z i b v k r e w g a z0 c) (dn:d<=0)
-  (pay:0<=46176*(i)-48400*(v)+7900*(k)+32100*(2*r+e)-14381*(e)-6676*(g-w)-17719*(g)+17719*(d)):Bill x z:=by
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,jj,MO]
+theorem AZi.uACq (ac:AZi x z i b v k r e w g a z0 c) (dn:d<=0)
+  (KX:0<=46176*(i)-48400*(v)+7900*(k)+32100*(2*r+e)-14381*(e)-6676*(g-w)-17719*(g)+17719*(d)):AZl x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.uACq
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ apply AZl.uACq
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  have dd:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at h dd
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dd]
-theorem Account.uACp (ac:Account x z i b v k r e w g a z0 c) (dn:d<=0) (yn:y<=0)
-  (pay:0<=(125)*i+(-36)*b+(-86)*v+(40)*k+(31)*(2*r+e)+(-11)*e+(-23)*(g-w)+(-20)*g+(20)*d+(5)*c+(20)*y+(5)*(a-z0)):Bill x z:=by
+theorem AZi.uACp (ac:AZi x z i b v k r e w g a z0 c) (dn:d<=0) (yn:y<=0)
+  (KX:0<=(125)*i+(-36)*b+(-86)*v+(40)*k+(31)*(2*r+e)+(-11)*e+(-23)*(g-w)+(-20)*g+(20)*d+(5)*c+(20)*y+(5)*(a-z0))
+  (AP9:0≤78*i-6*b-67*v+33*k+23*(2*r+e)-8*e-19*(g-w)-15*g+6*(a-z0)+15*d+5*c+18*y):AZl x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.uACp
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
+ have dd:=Int.cast_le (R:=ℚ).mpr dn
+ push_cast at h dd
+ have yy:=Int.cast_le (R:=ℚ).mpr yn
+ push_cast at yy
+ have f78:=Int.cast_le (R:=ℚ).mpr AP9
+ push_cast at f78
+ apply AZl.uACp
+ ·linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dd,yy]
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,f78,dd,yy]
+theorem AZi.uAQI (ac:AZi x z i b v k r e w g a z0 c) (dn:d<=0) (yn:y<=0)
+  (KX:0<=55100*(i)-54813*(v)+24900*(k)+20400*(2*r+e)-9100*(e)-4400*(g-w)-23200*(g)+11300*(d)+13600*(y)):AZl x z:=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ apply AZl.uAQI
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  have dd:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at h dd
  have yy:=Int.cast_le (R:=ℚ).mpr yn
  push_cast at yy
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dd,yy]
-theorem Account.uAQI (ac:Account x z i b v k r e w g a z0 c) (dn:d<=0) (yn:y<=0)
-  (pay:0<=55100*(i)-54813*(v)+24900*(k)+20400*(2*r+e)-9100*(e)-4400*(g-w)-23200*(g)+11300*(d)+13600*(y)):Bill x z:=by
+theorem AZi.uAQJ (ac:AZi x z i b v k r e w g a z0 c) (dn:d<=0)
+  (KX:0<=18302038941*(i)-9437893904*(b)-15299719616*(v)+4718946952*(k)+8136035797*(2*r+e)-3417088845*(e)-3172846107*(g-w)-4718946952*(g)+241933251*(a)-241933251*(z0)+4718946952*(d)+569129893*(c)):AZl x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.uAQI
- have h:=Int.cast_le (R:=ℚ).mpr pay
- have dd:=Int.cast_le (R:=ℚ).mpr dn
- push_cast at h dd
- have yy:=Int.cast_le (R:=ℚ).mpr yn
- push_cast at yy
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dd,yy]
-theorem Account.uAQJ (ac:Account x z i b v k r e w g a z0 c) (dn:d<=0)
-  (pay:0<=18302038941*(i)-9437893904*(b)-15299719616*(v)+4718946952*(k)+8136035797*(2*r+e)-3417088845*(e)-3172846107*(g-w)-4718946952*(g)+241933251*(a)-241933251*(z0)+4718946952*(d)+569129893*(c)):Bill x z:=by
- obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.uAQJ
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ apply AZl.uAQJ
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  have dd:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at h dd
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dd]
-theorem Account.uAQK (ac:Account x z i b v k r e w g a z0 c) (cap74:((0<=167*(x 10/2)+248*uDegree x-104*yDegree x-83*(qDegree x-x 14)-167*qDegree x+452*(x 4+x 5)+70*x 5-503*x 6+15*x 8-15*z+144*0+3*(((x 18-x 19)/2)+yDegree x/4)+69*((x 18-x 19)/2)+23*0)))  (more9:(0<=(600)*(x 4+x 5)+(-316)*x 5+(-270)*x 6+(88)*(x 10/2)+(136)*uDegree x+(-57)*yDegree x+(-47)*(qDegree x-x 14)+(-88)*qDegree x+(3)*(((x 18-x 19)/2)+yDegree x/4)+(-1)*x 9+(94)*((x 18-x 19)/2)) \/ (0<=(1000)*(x 4+x 5)+(-548)*x 5+(-512)*x 6+(168)*(x 10/2)+(255)*uDegree x+(-107)*yDegree x+(-88)*(qDegree x-x 14)+(-168)*qDegree x+(6)*(((x 18-x 19)/2)+yDegree x/4)+(162)*((x 18-x 19)/2)) \/ (512<=((x 18-x 19)/2) /\ 0<=(1000)*(x 4+x 5)+(-211)*x 5+(-894)*x 6+(293)*(x 10/2)+(446)*uDegree x+(-187)*yDegree x+(-154)*(qDegree x-x 14)+(-293)*qDegree x+(9)*(((x 18-x 19)/2)+yDegree x/4)) \/ (((x 18-x 19)/2)=0 /\ yDegree x<=63488 /\ 0<=(45000)*(x 4+x 5)+(-18376)*x 5+(-43681)*x 6+(23400)*(x 10/2)+(12649)*uDegree x+(10647)*yDegree x+(-455)*(qDegree x-x 14)+(-23400)*qDegree x+(23400)*((x 18-x 19)/2)) \/ (((x 18-x 19)/2)=0 /\ 65536<=yDegree x /\ 0<=(573)*(x 4+x 5)+(-162)*x 5+(-599)*x 6+(67)*(x 10/2)+(431)*uDegree x+(-413)*yDegree x+(-204)*(qDegree x-x 14)+(-67)*qDegree x+(13)*(((x 18-x 19)/2)+yDegree x/4)+(-2)*(x 8-z)+(270)*((x 18-x 19)/2))) (dn:d<=0) (yn:y<=0)
-  (pay:0<=10009*i+564*b+(-9998)*v+3283*k+4991*(2*r+e)+(-2092)*e+(-1724)*(g-w)+(-3277)*g+2899*d+101*c+380*y):Bill x z:=by
+theorem AZi.uAQK (ac:AZi x z i b v k r e w g a z0 c) (CRV:((0≤64*(QY x+3*(x 4+x 5)-(Nc x-x 14)+(x 8-z))+3*Nc x)∨(0≤14*(x 4+x 5)-21*x 6+11*(x 10/2)+8*QY x-3*LV x-11*Nc x-x 9+4*(x 16-(x 17-x 19)/2-1)))) (ByI:((0<=167*(x 10/2)+248*QY x-104*LV x-83*(Nc x-x 14)-167*Nc x+452*(x 4+x 5)+70*x 5-503*x 6+15*x 8-15*z+144*0+3*(((x 18-x 19)/2)+LV x/4)+69*((x 18-x 19)/2)+23*0)))  (CjQ:(0<=(600)*(x 4+x 5)+(-316)*x 5+(-270)*x 6+(88)*(x 10/2)+(136)*QY x+(-57)*LV x+(-47)*(Nc x-x 14)+(-88)*Nc x+(3)*(((x 18-x 19)/2)+LV x/4)+(-1)*x 9+(94)*((x 18-x 19)/2)) \/(0<=(1000)*(x 4+x 5)+(-548)*x 5+(-512)*x 6+(168)*(x 10/2)+(255)*QY x+(-107)*LV x+(-88)*(Nc x-x 14)+(-168)*Nc x+(6)*(((x 18-x 19)/2)+LV x/4)+(162)*((x 18-x 19)/2)) \/(512<=((x 18-x 19)/2)/\ 0<=(1000)*(x 4+x 5)+(-211)*x 5+(-894)*x 6+(293)*(x 10/2)+(446)*QY x+(-187)*LV x+(-154)*(Nc x-x 14)+(-293)*Nc x+(9)*(((x 18-x 19)/2)+LV x/4)) \/(((x 18-x 19)/2)=0/\ LV x<=63488/\ 0<=(45000)*(x 4+x 5)+(-18376)*x 5+(-43681)*x 6+(23400)*(x 10/2)+(12649)*QY x+(10647)*LV x+(-455)*(Nc x-x 14)+(-23400)*Nc x+(23400)*((x 18-x 19)/2)) \/(((x 18-x 19)/2)=0/\ 65536<=LV x/\ 0<=(573)*(x 4+x 5)+(-162)*x 5+(-599)*x 6+(67)*(x 10/2)+(431)*QY x+(-413)*LV x+(-204)*(Nc x-x 14)+(-67)*Nc x+(13)*(((x 18-x 19)/2)+LV x/4)+(-2)*(x 8-z)+(270)*((x 18-x 19)/2))) (dn:d<=0) (yn:y<=0)
+  (KX:0<=10009*i+564*b+(-9998)*v+3283*k+4991*(2*r+e)+(-2092)*e+(-1724)*(g-w)+(-3277)*g+2899*d+101*c+380*y):AZl x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.uAQK cap74 more9
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ apply AZl.uAQK CRV ByI CjQ
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  have dd:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at h dd
  have yy:=Int.cast_le (R:=ℚ).mpr yn
  push_cast at yy
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dd,yy]
-theorem Account.uAQG {j8:ℤ} (ac:Account x z i b v k r e w g a z0 c) (cap74:((0<=12*(x 10/2)+4*uDegree x-16*yDegree x-4*(qDegree x-x 14)-6*qDegree x+41*(x 4+x 5)-20*x 5-19*x 6+4*0+3*(((x 18-x 19)/2)+yDegree x/4)+2*((x 18-x 19)/2)+19*yDegree x /\ 0<=12*(x 10/2)+4*uDegree x-16*yDegree x-4*(qDegree x-x 14)-6*qDegree x+41*(x 4+x 5)-20*x 5-19*x 6+4*0+3*(((x 18-x 19)/2)+yDegree x/4)+2*((x 18-x 19)/2)+19*((2097152+33*yDegree x+12*((x 18-x 19)/2))/96))))  (dn:d<=0) (fee:(96:ℚ)*j8<=2097152+33*yDegree x+12*((x 18-x 19)/2))
-  (pay:0<=1896*i-766*b-1680*v+639*k+754*(2*r+e)-1108*e-130*(g-w)-756*g+504*d+378*c+1396*j8):Bill x z:=by
+theorem AZi.uAQG {j8:ℤ} (ac:AZi x z i b v k r e w g a z0 c) (ByI:(((0<=12*(x 10/2)+4*QY x-16*LV x-4*(Nc x-x 14)-6*Nc x+41*(x 4+x 5)-20*x 5-19*x 6+4*0+3*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+19*LV x/\ 0<=12*(x 10/2)+4*QY x-16*LV x-4*(Nc x-x 14)-6*Nc x+41*(x 4+x 5)-20*x 5-19*x 6+4*0+3*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+19*((2097152+33*LV x+12*((x 18-x 19)/2))/96))/\ 0<=12*(x 10/2)+4*QY x+2*LV x-4*(Nc x-x 14)-6*Nc x+30*(x 4+x 5)-18*x 6+3*(((x 18-x 19)/2)+LV x/4)/\ (LV x<=24576 \/38464<=LV x \/LV x<=4*((x 18-x 19)/2)+1728 \/0<=12*(x 10/2)+4*QY x-16*LV x-4*(Nc x-x 14)-6*Nc x+41*(x 4+x 5)-20*x 5-19*x 6+4*0+3*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+19*((71546+2*LV x)/5)))))  (dn:d<=0) (MO:(96:ℚ)*j8<=2097152+33*LV x+12*((x 18-x 19)/2))
+  (KX:0<=1896*i-766*b-1680*v+639*k+754*(2*r+e)-1108*e-130*(g-w)-756*g+504*d+378*c+1396*j8):AZl x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.uAQG cap74
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ apply AZl.uAQG ByI
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at dn
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,fee]
-theorem Account.uAQF {j8 w9:ℤ} (ac:Account x z i b v k r e w g a z0 c) (dn:d<=0) (cap74:(8*65351<=8*yDegree x+(x 18-x 19)/2 /\ (x 10+6<=2*x 1 \/ 2*x 1<=x 10+4)))  (fee:(j8:ℚ)<=x 20)
-  (cap9:(w9:ℚ)<=(x 18-x 19)/2+yDegree x/4)
-  (pay:0<=1180*i-494*b-674*v+461*k+120*(2*r+e)-505*e-215*(g-w)-77*g+61*d+18*w9+4*j8+2*(a-z0)):Bill x z:=by
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,MO]
+theorem AZi.uAQF {j8 w9:ℤ} (ac:AZi x z i b v k r e w g a z0 c) (dn:d<=0) (ByI:(8*65351<=8*LV x+(x 18-x 19)/2/\ (x 10+6<=2*x 1 \/2*x 1<=x 10+4)))  (MO:(j8:ℚ)<=x 20)
+  (Hpc:(w9:ℚ)<=(x 18-x 19)/2+LV x/4)
+  (KX:0<=1180*i-494*b-674*v+461*k+120*(2*r+e)-505*e-215*(g-w)-77*g+61*d+18*w9+4*j8+2*(a-z0))
+  (Lo:0<=388*i-133*b-227*v+150*k+44*(2*r+e)-89*e-77*(g-w)-31*g+12*d+20*w9+65*j8):AZl x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.uAQF cap74
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at dn
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,fee,cap9]
-theorem Account.u3lo63 {j8:ℤ} (ac:Account x z i b v k r e w g a z0 c) (cap74:((0<=287*(x 10/2)+217*uDegree x-236*yDegree x-143*(qDegree x-x 14)-168*qDegree x+852*(x 4+x 5)-243*x 5-597*x 6+5*x 8-5*z+90*0+46*(((x 18-x 19)/2)+yDegree x/4)+54*((x 18-x 19)/2)+162*((4*((x 18-x 19)/2)+yDegree x)/32)+259*yDegree x+35*0 /\ 0<=287*(x 10/2)+217*uDegree x-236*yDegree x-143*(qDegree x-x 14)-168*qDegree x+852*(x 4+x 5)-243*x 5-597*x 6+5*x 8-5*z+90*0+46*(((x 18-x 19)/2)+yDegree x/4)+54*((x 18-x 19)/2)+162*((4*((x 18-x 19)/2)+yDegree x)/32)+259*((2097152+33*yDegree x+8*((x 18-x 19)/2))/96)+35*0 /\ 0<=(1000009)*(x 4+x 5)+(-240617)*(x 5)+(-711393)*(x 6)+(341864)*(x 10/2)+(257976)*(uDegree x)+(-176328)*(yDegree x)+(-169881)*(qDegree x-x 14)+(-200290)*(qDegree x)+(106962)*(0)+(54635)*((x 18-x 19)/2+yDegree x/4)+(204005)*(j8)+(192951)*((2*(x 18-x 19)+yDegree x)/32)+(41946)*(0) /\ 0<=(1200)*(x 4+x 5)+(-464)*(x 5)+(-855)*(x 6)+(411)*(x 10/2)+(309)*(uDegree x)+(-671)*(yDegree x)+(-204)*(qDegree x-x 14)+(-240)*(qDegree x)+(129)*(0)+(50)*((x 18-x 19)/2+yDegree x/4)+(704)*(j8)+(232)*((2*(x 18-x 19)+yDegree x)/32)+(49)*(0)) \/ (0<=(2400)*(x 4+x 5)+(-898)*(x 5)+(-1784)*(x 6)+(742)*(x 10/2)+(763)*(uDegree x)+(-1501)*(yDegree x)+(-428)*(qDegree x-x 14)+(-559)*(qDegree x)+(448)*(0)+(208)*((x 18-x 19)/2+yDegree x/4)+(2398)*(j8)+(296)*((2*(x 18-x 19)+yDegree x)/32) /\ 0<=10009*(x 4+x 5)+(-2284)*x 5+(-7241)*x 6+2794*(x 10/2)+3303*uDegree x+(-4907)*yDegree x+(-2284)*(qDegree x-x 14)+(-1622)*qDegree x+1096*(((x 18-x 19)/2)+yDegree x/4)+6537*yDegree x+2807*((4*((x 18-x 19)/2)+yDegree x)/32))))  (dn:d<=0) (yn:(32:ℚ)*y<=2*(x 18-x 19)+yDegree x) (fee:(96:ℚ)*j8<=2097152+33*yDegree x+8*((x 18-x 19)/2))
-  (directFee:(j8:ℚ)<=yDegree x) (cover:yDegree x<=25856 \/ 38464<=yDegree x \/ yDegree x<=4*((x 18-x 19)/2)+1728 \/ (5:ℚ)*j8<=71546+2*yDegree x)
-  (pay:0<=3250*k+2750*(2*r+e)-6000*e-1750*(g-w)-2000*g+9884*i-2288*b-7116*v+1250*d+7116*j8+625*c+2000*y):Bill x z:=by
+ refine AZl.uAQF ByI ?_ ?_
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,MO,Hpc]
+ .have hb:=Int.cast_le (R:=ℚ).mpr Lo
+  push_cast at hb
+  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hb,dn,MO,Hpc]
+theorem AZi.u3lo63 {j8:ℤ} (ac:AZi x z i b v k r e w g a z0 c) (ByI:((0<=287*(x 10/2)+217*QY x-236*LV x-143*(Nc x-x 14)-168*Nc x+852*(x 4+x 5)-243*x 5-597*x 6+5*x 8-5*z+90*0+46*(((x 18-x 19)/2)+LV x/4)+54*((x 18-x 19)/2)+162*((4*((x 18-x 19)/2)+LV x)/32)+259*LV x+35*0/\ 0<=287*(x 10/2)+217*QY x-236*LV x-143*(Nc x-x 14)-168*Nc x+852*(x 4+x 5)-243*x 5-597*x 6+5*x 8-5*z+90*0+46*(((x 18-x 19)/2)+LV x/4)+54*((x 18-x 19)/2)+162*((4*((x 18-x 19)/2)+LV x)/32)+259*((2097152+33*LV x+8*((x 18-x 19)/2))/96)+35*0/\ 0<=(1000009)*(x 4+x 5)+(-240617)*(x 5)+(-711393)*(x 6)+(341864)*(x 10/2)+(257976)*(QY x)+(-176328)*(LV x)+(-169881)*(Nc x-x 14)+(-200290)*(Nc x)+(106962)*(0)+(54635)*((x 18-x 19)/2+LV x/4)+(204005)*(j8)+(192951)*((2*(x 18-x 19)+LV x)/32)+(41946)*(0)/\ 0<=(1200)*(x 4+x 5)+(-464)*(x 5)+(-855)*(x 6)+(411)*(x 10/2)+(309)*(QY x)+(-671)*(LV x)+(-204)*(Nc x-x 14)+(-240)*(Nc x)+(129)*(0)+(50)*((x 18-x 19)/2+LV x/4)+(704)*(j8)+(232)*((2*(x 18-x 19)+LV x)/32)+(49)*(0)/\ (LV x≤57000→0≤(49)*(x 4+x 5)+(-15)*(x 5)+(-19)*(x 6)+(13)*(x 10/2)+(11)*(QY x)+(-5)*(LV x)+(-7)*(Nc x-x 14)+(-8)*(Nc x)+(5)*0+(2)*((x 18-x 19)/2+LV x/4)+(8)*((2*(x 18-x 19)+LV x)/32)+(5)*(x 20)/\ 0≤(16806)*(x 4+x 5)+(-5852)*(x 5)+(-11893)*(x 6)+(5666)*(x 10/2)+(4357)*(QY x)+(-3851)*(LV x)+(-2932)*(Nc x-x 14)+(-3265)*(Nc x)+(149)*(x 8-z)+(1694)*0+(521)*((x 18-x 19)/2+LV x/4)+(3317)*((2*(x 18-x 19)+LV x)/32)+(1802)*(j8:ℚ)+(655)*0+(24)*(x 20)+(512)*(x 25)+(870)*(65536+(x 18-x 19)/8+33*LV x/32)/\ 0≤(707)*(x 4+x 5)+(-727)*(x 6)+(210)*(x 10/2)+(158)*(QY x)+(-224)*(LV x)+(-104)*(Nc x-x 14)+(-123)*(Nc x)+(66)*0+(118)*((2*(x 18-x 19)+LV x)/32)+(26)*0+(177)*(65536+(x 18-x 19)/8+33*LV x/32))) \/(0≤18*(x 4+x 5)-12*x 6+5*(x 10/2)+5*QY x-8*LV x-5*(Nc x-x 14)-2*Nc x+3*((x 18-x 19)/2+LV x/4)+20*j8∧0≤28*(x 4+x 5)-24*x 6+8*(x 10/2)+12*QY x-13*LV x-4*(Nc x-x 14)-10*Nc x+3*((x 18-x 19)/2+LV x/4)+37*j8∧0<=(2400)*(x 4+x 5)+(-898)*(x 5)+(-1784)*(x 6)+(742)*(x 10/2)+(763)*(QY x)+(-1501)*(LV x)+(-428)*(Nc x-x 14)+(-559)*(Nc x)+(448)*(0)+(208)*((x 18-x 19)/2+LV x/4)+(2398)*(j8)+(296)*((2*(x 18-x 19)+LV x)/32)/\ 0<=10009*(x 4+x 5)+(-2284)*x 5+(-7241)*x 6+2794*(x 10/2)+3303*QY x+(-4907)*LV x+(-2284)*(Nc x-x 14)+(-1622)*Nc x+1096*(((x 18-x 19)/2)+LV x/4)+6537*LV x+2807*((4*((x 18-x 19)/2)+LV x)/32))))  (dn:d<=0) (yn:(32:ℚ)*y<=2*(x 18-x 19)+LV x) (MO:(96:ℚ)*j8<=2097152+33*LV x+8*((x 18-x 19)/2))
+  (L8:(j8:ℚ)<=LV x) (cover:LV x<=24576 \/38464<=LV x \/LV x<=4*((x 18-x 19)/2)+1728 \/(5:ℚ)*j8<=71546+2*LV x)
+  (KX:0<=3250*k+2750*(2*r+e)-6000*e-1750*(g-w)-2000*g+9884*i-2288*b-7116*v+1250*d+7116*j8+625*c+2000*y):AZl x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.u3lo63 j8 cap74 fee directFee cover
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ apply AZl.u3lo63 j8 ByI MO L8 cover
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at dn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ic,h,dn,yn]
-theorem Account.u3hi63 (ac:Account x z i b v k r e w g a z0 c) (dn:d<=0) (yn:(32:ℚ)*y<=2*(x 18-x 19)+yDegree x) (high:59920<=yDegree x) (h75:2097152<=34*yDegree x+4*((x 18-x 19)/2))
-  (pay:0<=2098*k+1902*(2*r+e)-4000*e-926*(g-w)-1123*g+6344*i-1384*b-4680*v+538*d+1560*y):Bill x z:=by
+theorem AZi.IjB (ac:AZi x z i b v k r e w g a z0 c) (dn:d<=0)
+ {j8:ℤ} (MO:(96:ℚ)*j8<=2097152+33*LV x+12*((x 18-x 19)/2))
+ (KX:0<=10*i-3*b-6*v+4*k+(2*r+e)-5*e-2*(g-w)-g+(a-z0)+d+c+6*j8):
+ 0<=10*(x 4+x 5)-3*x 5-6*x 6+4*(x 10/2)+QY x-5*LV x-2*(Nc x-x 14)-Nc x+(x 8-z)+((x 18-x 19)/2+LV x/4)+6*((2097152+33*LV x+12*((x 18-x 19)/2))/96):=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.u3hi63 high h75
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
+ push_cast at h
+ have hn:=Int.cast_le (R:=ℚ).mpr dn
+ push_cast at hn
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,hn,MO]
+theorem AZi.u3hi63 (ac:AZi x z i b v k r e w g a z0 c) (dn:d<=0) (yn:(32:ℚ)*y<=2*(x 18-x 19)+LV x) (high:59920<=LV x) (h75:2097152<=34*LV x+4*((x 18-x 19)/2)) (Aap:(8*65351<=8*LV x+(x 18-x 19)/2 \/0<=10*(x 4+x 5)-3*x 5-6*x 6+4*(x 10/2)+QY x-5*LV x-2*(Nc x-x 14)-Nc x+(x 8-z)+((x 18-x 19)/2+LV x/4)+6*((2097152+33*LV x+12*((x 18-x 19)/2))/96)))
+  (KX:0<=2098*k+1902*(2*r+e)-4000*e-926*(g-w)-1123*g+6344*i-1384*b-4680*v+538*d+1560*y):AZl x z:=by
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
+ apply AZl.u3hi63 high h75 Aap
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at dn
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,yn]
-theorem Account.pe8SharedPrice (ac:Account x z i b v k r e w g a z0 c)
- {cr mk pu ou ch j8:ℤ} (dn:d<=0) (fcr:(cr:ℚ)<=x 20) (mc:0<=mk)
- (mix:(cr:ℚ)<=j8) (jy:(j8:ℚ)<=yDegree x) (fch:(ch:ℚ)<=x 9) (fj:(96:ℚ)*j8<=2097152+33*yDegree x+8*((x 18-x 19)/2))
- (lead:(4:ℚ)*mk+2*pu<=x 8-z) (bd:(mk:ℚ)+2*pu+3*ou<=e8JointBudget x)
+theorem AZi.pe8SharedPrice (ac:AZi x z i b v k r e w g a z0 c)
+ {cr mk pu ou ch j8:ℤ} (dn:d<=0) (K5:(cr:ℚ)<=x 20) (mc:0<=mk)
+ (mix:(cr:ℚ)<=j8) (jy:(j8:ℚ)<=LV x) (K6:(ch:ℚ)<=x 9) (fj:(96:ℚ)*j8<=2097152+33*LV x+8*((x 18-x 19)/2))
+ (ADK:(4:ℚ)*mk+2*pu<=x 8-z) (bd:(mk:ℚ)+2*pu+3*ou<=Dy5 x)
  (fm:(mk:ℚ)<=x 22) (fp:(pu:ℚ)<=x 24) (fo:(ou:ℚ)<=x 25)
  (hq0:0<=(127)*i+(-22)*b+(-142)*v+(63)*k+(32)*(2*r+e)+(-21)*e+(-45)*(g-w)+(-13)*g+(8)*(a-z0)+(13)*d+(13)*c+(23)*j8+(1)*cr+(7)*mk+(13)*pu+(2)*ch)
  (hq1:0<=(127)*i+(-18)*b+(-132)*v+(61)*k+(31)*(2*r+e)+(-26)*e+(-44)*(g-w)+(-12)*g+(5)*(a-z0)+(12)*d+(14)*c+(22)*j8+(13)*cr+(7)*mk+(6)*pu+(6)*ou+(1)*ch)
@@ -540,7 +649,12 @@ theorem Account.pe8SharedPrice (ac:Account x z i b v k r e w g a z0 c)
  (hq4:0<=200004*i+(-156596)*b+(-41894)*v+21987*k+11868*(2*r+e)+(-3352)*e+(-16142)*(g-w)+(-4478)*g+1170*a+(-1170)*z0+4479*d+5150*c+7602*cr+3872*mk+3886*pu+6199*ou)
  (hq5:0<=400004*i+(-275064)*b+(-70708)*v+77116*k+25835*(2*r+e)+(-9587)*e+(-64027)*(g-w)+(-241)*g+9210*a+(-9210)*z0+242*d+25470*c+85389*cr+39547*mk+12401*ou)
  (hq6:0<=400004*i+(-284074)*b+(-113029)*v+56198*k+34047*(2*r+e)+(-9171)*e+(-39004)*(g-w)+(-15425)*g+2479*a+(-2479)*z0+15426*d+10907*c+3323*cr+22362*pu+16513*ou)
- : e8SharedPrice x z := by
+ (Ls:0≤79*i-12*b-80*v+40*k+21*(2*r+e)-6*e-26*(g-w)-10*g+6*(a-z0)+10*(d)+6*c-cr)
+ (FWZ:0≤16*i-4*b-13*v+6*k+3*(2*r+e)-3*e-6*(g-w)+(a-z0)+3*c+6*cr+2*mk+6*ou+6*j8)
+ (Jgi:0≤41*i-8*b+12*k+6*(2*r+e)-3*e-12*(g-w)+2*(a-z0)+6*c+21*cr+4*mk+12*ou)
+ (Lw:0≤7*i-6*v+3*k+2*(2*r+e)-2*(g-w)-g+d+c+2*pu+ou-j8)
+ (Lx:0≤2*i-4*v+k+(2*r+e)-(g-w)-2*ou-2*j8)
+ :HR4 x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  have q0:=Int.cast_le (R:=ℚ).mpr hq0
  have q1:=Int.cast_le (R:=ℚ).mpr hq1
@@ -550,91 +664,106 @@ theorem Account.pe8SharedPrice (ac:Account x z i b v k r e w g a z0 c)
  have q4:=Int.cast_le (R:=ℚ).mpr hq4
  have q5:=Int.cast_le (R:=ℚ).mpr hq5
  have q6:=Int.cast_le (R:=ℚ).mpr hq6
+ have L9:=Int.cast_le (R:=ℚ).mpr Ls
+ push_cast at L9
+ have LC:=Int.cast_le (R:=ℚ).mpr FWZ
+ push_cast at LC
+ have LI:=Int.cast_le (R:=ℚ).mpr Jgi
+ push_cast at LI
+ have LL:=Int.cast_le (R:=ℚ).mpr Lw
+ push_cast at LL
+ have LP:=Int.cast_le (R:=ℚ).mpr Lx
+ push_cast at LP
  push_cast at q0 q1 q2 q3 q4 q5 q6 hd
  have mn:(0:ℚ)<=(mk:ℚ):=by exact_mod_cast mc
- refine ⟨cr,mk,pu,ou,j8,mn,fcr,mix,jy,fj,lead,bd,fm,fp,fo,?_,?_,?_,?_,?_,?_,?_⟩
- .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hd,fch,q0]
- .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hd,fch,q1]
- .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hd,fch,q2]
+ refine ⟨cr,mk,pu,ou,j8,mn,K5,mix,jy,fj,ADK,bd,fm,fp,fo,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hd,L9]
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hd,LC]
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hd,LI]
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hd,LL]
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hd,LP]
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hd,K6,q0]
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hd,K6,q1]
+ .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hd,K6,q2]
  .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hd,q3]
  .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hd,q4]
  .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hd,q5]
  .linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,hd,q6]
-theorem Account.pe8GlobalPrice (ac:Account x z i b v k r e w g a z0 c)
- {cr mk pu ou ch j8:ℤ} (dn:d<=0) (fcr:(cr:ℚ)<=x 20)
- (mk0:0<=mk) (fmk:(mk:ℚ)<=x 22) (fpu:(pu:ℚ)<=x 24) (fou:(ou:ℚ)<=x 25)
- (fch:(ch:ℚ)<=x 9) (fj:(96:ℚ)*j8<=2097152+33*yDegree x+8*((x 18-x 19)/2))
- (pay:0<=61*k+28*(2*r+e)-29*e-42*(g-w)-11*g+
+theorem AZi.pe8GlobalPrice (ac:AZi x z i b v k r e w g a z0 c)
+ {cr mk pu ou ch j8:ℤ} (dn:d<=0) (K5:(cr:ℚ)<=x 20)
+ (mk0:0<=mk) (K7:(mk:ℚ)<=x 22) (K9:(pu:ℚ)<=x 24) (K8:(ou:ℚ)<=x 25)
+ (K6:(ch:ℚ)<=x 9) (fj:(96:ℚ)*j8<=2097152+33*LV x+8*((x 18-x 19)/2))
+ (KX:0<=61*k+28*(2*r+e)-29*e-42*(g-w)-11*g+
     127*i-24*b-122*v+(a-z0)+11*d+13*c+14*j8+22*cr+24*mk+8*pu):
- e8GlobalPrice x z:=by
+ FDH x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  have hd:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at h hd
- unfold e8GlobalPrice
- refine ⟨(show (0:ℚ)<=(mk:ℚ) from by exact_mod_cast mk0).trans fmk,?_⟩
- linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,hd,fcr,fmk,fpu,fou,fch,fj]
-theorem Account.e8PayJoint (ac:Account x z i b v k r e w g a z0 c)
- {zd cr mk pu ou ch j8:ℤ} (dn:d<=0) (fzd:(zd:ℚ)<=(x 18-x 19)/2) (fcr:(cr:ℚ)<=x 20)
- (fch:(ch:ℚ)<=x 9) (fj:(96:ℚ)*j8<=2097152+33*yDegree x+8*((x 18-x 19)/2))
+ unfold FDH
+ refine ⟨(show (0:ℚ)<=(mk:ℚ) from by exact_mod_cast mk0).trans K7,?_⟩
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,hd,K5,K7,K9,K8,K6,fj]
+theorem AZi.e8PayJoint (ac:AZi x z i b v k r e w g a z0 c)
+ {zd cr mk pu ou ch j8:ℤ} (dn:d<=0) (K3:(zd:ℚ)<=(x 18-x 19)/2) (K5:(cr:ℚ)<=x 20)
+ (K6:(ch:ℚ)<=x 9) (fj:(96:ℚ)*j8<=2097152+33*LV x+8*((x 18-x 19)/2))
  (mn:0<=mk) (pn:0<=pu) (on:0<=ou) (pc:(pu:ℚ)<=x 20)
- (lead:(4:ℚ)*mk+2*pu<=x 8-z) (bd:(mk:ℚ)+2*pu+3*ou<=e8JointBudget x)
- (pay:0≤2*(31262*k+16234*(2*r+e)-15905*e-23567*(g-w)-6077*g+
+ (ADK:(4:ℚ)*mk+2*pu<=x 8-z) (bd:(mk:ℚ)+2*pu+3*ou<=Dy5 x)
+ (KX:0≤2*(31262*k+16234*(2*r+e)-15905*e-23567*(g-w)-6077*g+
             67175*i-4356*b-62481*v+2735*(a-z0)+6077*d+7118*c+
             2*zd+11640*j8+8791*cr+3687*mk+6722*pu+1201*ou+1636*ch)+
         3*(10009*i-6585*b-9998*v+5827*k+2478*(2*r+e)+4881*e-
-            4177*(g-w)-801*g+67*(a-z0)+803*d+1265*c+3146*mk)):e8Joint x z:=by
+            4177*(g-w)-801*g+67*(a-z0)+803*d+1265*c+3146*mk)):FGe x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  have hd:=Int.cast_le (R:=ℚ).mpr dn
  have hm:=Int.cast_le (R:=ℚ).mpr mn
  have hp:=Int.cast_le (R:=ℚ).mpr pn
  have ho:=Int.cast_le (R:=ℚ).mpr on
  push_cast at h hd hm hp ho
- unfold e8Joint e8JointRate
- constructor <;> linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,hd,hm,hp,ho,fzd,fcr,fch,fj,pc,lead,bd]
-theorem Account.e8lo63 {j8 M Fm U:ℤ} (ac:Account x z i b v k r e w g a z0 c) (cap74:((0<=14*(x 10/2)+4*uDegree x-4*yDegree x-10*(qDegree x-x 14)-qDegree x+30*(x 4+x 5)-10*x 5-23*x 6+x 8-z+0+4*(((x 18-x 19)/2)+yDegree x/4)+2*((x 18-x 19)/2)+2*yDegree x) \/ (59920<=yDegree x /\ (0<=15*(x 10/2)+6*uDegree x-21*yDegree x-7*(qDegree x-x 14)-4*qDegree x+26*(x 4+x 5)-26*x 6+x 8-z+4*0+2*(((x 18-x 19)/2)+yDegree x/4)+((x 18-x 19)/2)+2*yDegree x+4*x 20)) \/ (yDegree x<=59920 /\ ((0<=4*(x 10/2)+8*uDegree x-6*yDegree x-5*(qDegree x-x 14)-qDegree x+12*(x 4+x 5)-11*x 6+x 8-z+0+2*(((x 18-x 19)/2)+yDegree x/4)+6*yDegree x-3*x 9) \/ ((0<=31262*(x 10/2)+16234*uDegree x-15905*yDegree x-23567*(qDegree x-x 14)-6077*qDegree x+67175*(x 4+x 5)-4356*x 5-62481*x 6+2735*x 8-2735*z+6077*0+7118*(((x 18-x 19)/2)+yDegree x/4)+2*((x 18-x 19)/2)+11640*yDegree x+8791*x 20+3687*x 22+6722*x 24+1201*x 25+1636*x 9 /\ 0<=31262*(x 10/2)+16234*uDegree x-15905*yDegree x-23567*(qDegree x-x 14)-6077*qDegree x+67175*(x 4+x 5)-4356*x 5-62481*x 6+2735*x 8-2735*z+6077*0+7118*(((x 18-x 19)/2)+yDegree x/4)+2*((x 18-x 19)/2)+11640*((2097152+33*yDegree x+8*((x 18-x 19)/2))/96)+8791*x 20+3687*x 22+6722*x 24+1201*x 25+1636*x 9 /\ 0<=(1000009)*(x 4+x 5)+(-387640)*(x 5)+(-360789)*(x 6)+(370936)*(x 10/2)+(121473)*(uDegree x)+(-43360)*(yDegree x)+(-312004)*(qDegree x-x 14)+(-101)*(qDegree x)+(44984)*(x 8-z)+(103)*(0)+(121310)*((x 18-x 19)/2+yDegree x/4)+(396578)*(x 20)+(316209)*(x 22)+(13869)*(x 25)+(10455)*(x 9) /\ 0<=(10009)*(x 4+x 5)+(-6585)*(x 5)+(-9998)*(x 6)+(5827)*(x 10/2)+(2478)*(uDegree x)+(4881)*(yDegree x)+(-4177)*(qDegree x-x 14)+(-801)*(qDegree x)+(67)*(x 8-z)+(803)*(0)+(1265)*((x 18-x 19)/2+yDegree x/4)+(3146)*(min (x 22) ((x 8-z)/4)) /\ 0<=(10009)*(x 4+x 5)+(2)*(x 5)+(9640)*(x 6)+(1879)*(x 10/2)+(1883)*(uDegree x)+(-2499)*(yDegree x)+(-1875)*(qDegree x-x 14)+(-623)*(qDegree x)+(625)*(0)+(938)*((x 18-x 19)/2+yDegree x/4)+(3750)*(x 20)+(10000)*(x 24)+(3750)*(x 25) /\ 0<=(100009)*(x 4+x 5)+(-367)*(x 5)+(-93929)*(x 6)+(49647)*(x 10/2)+(24851)*(uDegree x)+(-7194)*(yDegree x)+(-38486)*(qDegree x-x 14)+(-8028)*(qDegree x)+(6822)*(x 8-z)+(8030)*(0)+(12798)*((x 18-x 19)/2+yDegree x/4)+(23780)*(x 20)+(175)*(x 24)+(7546)*(x 25)+(1734)*(x 9) /\ e8Joint x z /\ e8GlobalPrice x z /\ e8SharedPrice x z) /\ (0<=14*(x 10/2)+6*uDegree x-11*yDegree x-13*(qDegree x-x 14)+30*(x 4+x 5)-8*x 5-17*x 6+4*x 8-4*z+6*(((x 18-x 19)/2)+yDegree x/4)+18*yDegree x+11*x 20+4*x 22+9*x 25 /\ 0<=14*(x 10/2)+6*uDegree x-11*yDegree x-13*(qDegree x-x 14)+30*(x 4+x 5)-8*x 5-17*x 6+4*x 8-4*z+6*(((x 18-x 19)/2)+yDegree x/4)+18*((2097152+33*yDegree x+8*((x 18-x 19)/2))/96)+11*x 20+4*x 22+9*x 25))))))  (dn:d<=0) (fee:(j8:ℚ)<=x 20) (mf:(M:ℚ)<=x 22) (sf:(Fm:ℚ)<=x 24) (ofe:(U:ℚ)<=x 25) (nn24:0<=x 24) (nn25:0<=x 25) (marked:x 22<=x 5)
-  (pay0:0<=29*k+15*(2*r+e)-4*e-19*(g-w)-7*g+48*i+2*b-53*v+7*d+4*(a-z0)+5*c)
-  (pay1:0<=10*k+3*(2*r+e)-1*e-8*(g-w)+26*i-10*b-10*v+1*(a-z0)+3*c+10*j8+8*M)
-  (pay2:0<=17*k+10*(2*r+e)-3*e-12*(g-w)-4*g+31*i-34*v+4*d+1*(a-z0)+3*c+2*M+6*Fm+1*U)
-  (pay3:0<=9*k+4*(2*r+e)-2*e-8*(g-w)+17*i-1*b-2*v+5*(a-z0)+3*c+9*j8+2*M+1*U)
-  (pay4:0<=431*k+200*(2*r+e)-52*e-309*(g-w)-71*g+911*i-103*b-764*v+71*d+6*(a-z0)+94*c+155*j8+103*M+28*Fm+34*U)
-:Bill x z:=by
+ unfold FGe GSP
+ constructor<;>linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,hd,hm,hp,ho,K3,K5,K6,fj,pc,ADK,bd]
+theorem AZi.e8lo63 {j8 M Fm U:ℤ} (ac:AZi x z i b v k r e w g a z0 c) (ByI:((0<=14*(x 10/2)+4*QY x-4*LV x-10*(Nc x-x 14)-Nc x+30*(x 4+x 5)-10*x 5-23*x 6+x 8-z+0+4*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+2*LV x) \/(59920<=LV x/\ (0<=15*(x 10/2)+6*QY x-21*LV x-7*(Nc x-x 14)-4*Nc x+26*(x 4+x 5)-26*x 6+x 8-z+4*0+2*(((x 18-x 19)/2)+LV x/4)+((x 18-x 19)/2)+2*LV x+4*x 20)) \/(LV x<=59920/\ ((0<=4*(x 10/2)+8*QY x-6*LV x-5*(Nc x-x 14)-Nc x+12*(x 4+x 5)-11*x 6+x 8-z+0+2*(((x 18-x 19)/2)+LV x/4)+6*LV x-3*x 9) \/((0<=31262*(x 10/2)+16234*QY x-15905*LV x-23567*(Nc x-x 14)-6077*Nc x+67175*(x 4+x 5)-4356*x 5-62481*x 6+2735*x 8-2735*z+6077*0+7118*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+11640*LV x+8791*x 20+3687*x 22+6722*x 24+1201*x 25+1636*x 9/\ 0<=31262*(x 10/2)+16234*QY x-15905*LV x-23567*(Nc x-x 14)-6077*Nc x+67175*(x 4+x 5)-4356*x 5-62481*x 6+2735*x 8-2735*z+6077*0+7118*(((x 18-x 19)/2)+LV x/4)+2*((x 18-x 19)/2)+11640*((2097152+33*LV x+8*((x 18-x 19)/2))/96)+8791*x 20+3687*x 22+6722*x 24+1201*x 25+1636*x 9/\ 0<=(1000009)*(x 4+x 5)+(-387640)*(x 5)+(-360789)*(x 6)+(370936)*(x 10/2)+(121473)*(QY x)+(-43360)*(LV x)+(-312004)*(Nc x-x 14)+(-101)*(Nc x)+(44984)*(x 8-z)+(103)*(0)+(121310)*((x 18-x 19)/2+LV x/4)+(396578)*(x 20)+(316209)*(x 22)+(13869)*(x 25)+(10455)*(x 9)/\ 0<=(10009)*(x 4+x 5)+(-6585)*(x 5)+(-9998)*(x 6)+(5827)*(x 10/2)+(2478)*(QY x)+(4881)*(LV x)+(-4177)*(Nc x-x 14)+(-801)*(Nc x)+(67)*(x 8-z)+(803)*(0)+(1265)*((x 18-x 19)/2+LV x/4)+(3146)*(min (x 22) ((x 8-z)/4))/\ 0<=(10009)*(x 4+x 5)+(2)*(x 5)+(9640)*(x 6)+(1879)*(x 10/2)+(1883)*(QY x)+(-2499)*(LV x)+(-1875)*(Nc x-x 14)+(-623)*(Nc x)+(625)*(0)+(938)*((x 18-x 19)/2+LV x/4)+(3750)*(x 20)+(10000)*(x 24)+(3750)*(x 25)/\ 0<=(100009)*(x 4+x 5)+(-367)*(x 5)+(-93929)*(x 6)+(49647)*(x 10/2)+(24851)*(QY x)+(-7194)*(LV x)+(-38486)*(Nc x-x 14)+(-8028)*(Nc x)+(6822)*(x 8-z)+(8030)*(0)+(12798)*((x 18-x 19)/2+LV x/4)+(23780)*(x 20)+(175)*(x 24)+(7546)*(x 25)+(1734)*(x 9)/\ FGe x z/\ FDH x z/\ HR4 x z)/\ (0<=14*(x 10/2)+6*QY x-11*LV x-13*(Nc x-x 14)+30*(x 4+x 5)-8*x 5-17*x 6+4*x 8-4*z+6*(((x 18-x 19)/2)+LV x/4)+18*LV x+11*x 20+4*x 22+9*x 25/\ 0<=14*(x 10/2)+6*QY x-11*LV x-13*(Nc x-x 14)+30*(x 4+x 5)-8*x 5-17*x 6+4*x 8-4*z+6*(((x 18-x 19)/2)+LV x/4)+18*((2097152+33*LV x+8*((x 18-x 19)/2))/96)+11*x 20+4*x 22+9*x 25))))))  (dn:d<=0) (MO:(j8:ℚ)<=x 20) (mf:(M:ℚ)<=x 22) (sf:(Fm:ℚ)<=x 24) (L7:(U:ℚ)<=x 25) (LR:0<=x 24) (Lg:0<=x 25) (Au9:x 22<=x 5)
+  (Ctq:0<=29*k+15*(2*r+e)-4*e-19*(g-w)-7*g+48*i+2*b-53*v+7*d+4*(a-z0)+5*c)
+  (As3:0<=10*k+3*(2*r+e)-1*e-8*(g-w)+26*i-10*b-10*v+1*(a-z0)+3*c+10*j8+8*M)
+  (AyZ:0<=17*k+10*(2*r+e)-3*e-12*(g-w)-4*g+31*i-34*v+4*d+1*(a-z0)+3*c+2*M+6*Fm+1*U)
+  (Jfi:0<=9*k+4*(2*r+e)-2*e-8*(g-w)+17*i-1*b-2*v+5*(a-z0)+3*c+9*j8+2*M+1*U)
+  (Gzv:0<=431*k+200*(2*r+e)-52*e-309*(g-w)-71*g+911*i-103*b-764*v+71*d+6*(a-z0)+94*c+155*j8+103*M+28*Fm+34*U)
+:AZl x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.e8lo63 cap74
- .have h:=Int.cast_le (R:=ℚ).mpr pay0
+ apply AZl.e8lo63 ByI
+ .have h:=Int.cast_le (R:=ℚ).mpr Ctq
   push_cast at h
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at dn
-  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,fee,mf,sf,ofe]
- .have h:=Int.cast_le (R:=ℚ).mpr pay1
+  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,MO,mf,sf,L7]
+ .have h:=Int.cast_le (R:=ℚ).mpr As3
   push_cast at h
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at dn
-  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,fee,mf,sf,ofe]
- .have h:=Int.cast_le (R:=ℚ).mpr pay2
+  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,MO,mf,sf,L7]
+ .have h:=Int.cast_le (R:=ℚ).mpr AyZ
   push_cast at h
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at dn
-  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,fee,mf,sf,ofe]
- .have h:=Int.cast_le (R:=ℚ).mpr pay3
+  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,MO,mf,sf,L7]
+ .have h:=Int.cast_le (R:=ℚ).mpr Jfi
   push_cast at h
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at dn
-  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,fee,mf,sf,ofe]
- .have h:=Int.cast_le (R:=ℚ).mpr pay4
+  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,MO,mf,sf,L7]
+ .have h:=Int.cast_le (R:=ℚ).mpr Gzv
   push_cast at h
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at dn
-  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,fee,mf,sf,ofe]
- .exact nn24
- .exact nn25
- .exact marked
-theorem Account.d8 (ac:Account x z i b v k r e w g a z0 c)
-  (pay:0<=3*k+10*(2*r+e)-5*e-8*(g-w)+4*c+13*i+3*b-15*v+1*(a-z0)):Bill x z:=by
+  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h,dn,MO,mf,sf,L7]
+ .exact LR
+ .exact Lg
+ .exact Au9
+theorem AZi.d8 (ac:AZi x z i b v k r e w g a z0 c)
+  (KX:0<=3*k+10*(2*r+e)-5*e-8*(g-w)+4*c+13*i+3*b-15*v+1*(a-z0)):AZl x z:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- apply Bill.d8
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ apply AZl.d8
+ have h:=Int.cast_le (R:=ℚ).mpr KX
  push_cast at h
  linarith only[ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic,h]
 end ProximityPrize.SubmissionBinaryLower.T60

@@ -14,426 +14,470 @@ import ProximityPrize.SubmissionBinaryLower.PriceApply85x10
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ucl
-open ube ube.ubf BetaKernel.Table uga.Frame
+open ube ube.MY BetaKernel.Table uga.Frame
 set_option maxRecDepth 16000
 set_option maxHeartbeats 90000000
-private theorem nearFit75 {x:ℕ->ℚ} {z back:ℚ} (base:Core48 x z) (gate:StableGuard63 x z)
- (riii:upy x) (q:ReserveRows75 x z 0 0 back):Fits60 x z:=by
+private theorem K4 {x:ℕ->ℚ} {z back:ℚ} (base:EXy x z) (gate:AMn x z)
+ (FWI:upy x) (le:uo1 x) (q:IaQ x z 0 0 back):AZj x z:=by
  have row:=base.row
- have disj:=uAAX row
- obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
+ have AYr:=FWk row
+ obtain ⟨n0,n1,n3,p8,p9,Nh,Ns,Tb,PE,OY,NI,Ox,Oa,odd,_,_,_,s⟩:=row
  unfold terminalSmall.uhg at n0
  unfold terminalSmall.uhV at n1
  unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8
  unfold terminalSmall.uhl at p9
- unfold terminalSmall.uhW at p10
- unfold terminalSmall.uhP at p11
- unfold terminalSmall.uhX at p12
- unfold terminalSmall.uhh at p13
- unfold terminalSmall.uhY at p14
- unfold terminalSmall.uhi at p15
- unfold terminalSmall.uhj at p16
- unfold terminalSmall.uhk at p17
- unfold sRow qDegree at s
- obtain ⟨top,tier,_,sf,_,_,_⟩:=q
- unfold uwR qDegree uDegree yDegree at tier sf
- unfold yDegree at top
- unfold upy qDegree uDegree yDegree at riii
- norm_num at tier sf
+ unfold terminalSmall.uhW at Nh
+ unfold terminalSmall.uhP at Ns
+ unfold terminalSmall.uhX at Tb
+ unfold terminalSmall.uhh at PE
+ unfold terminalSmall.uhY at OY
+ unfold terminalSmall.uhi at NI
+ unfold terminalSmall.uhj at Ox
+ unfold terminalSmall.uhk at Oa
+ unfold Azt Nc at s
+ obtain ⟨top,PI,FzP,sf,spanRow,workRow,flare,extra⟩:=q
+ unfold uwR Nc QY LV at PI sf FzP spanRow workRow
+ unfold LV at top
+ unfold upy Nc QY LV at FWI
+ unfold uo1 Nc QY LV at le
+ norm_num at PI sf FzP spanRow workRow
  have b0:0<=(0:ℚ):=le_rfl
  have d0:=b0
- rcases disj with cc|⟨c,p,bb⟩
+ rcases AYr with cc|⟨c,p,bb⟩
  .constructor
-  .linarith only[n0,n3,p9,p10,p11,p13,p15,p16,p17,odd,cc,gate.crossFour73,top,gate.cross3,b0,d0,tier]
-  .linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,top,sf,cc,gate.short41b,gate.cross3]
-  .linarith only[n0,n1,n3,p8,p9,p10,p11,p13,p15,p16,top,cc,gate.crossEven73,sf]
-  .linarith only[tier,gate.cross3,top,p13,odd,p11,gate.short41b,p17,cc,p10,n0,p16,p9,sf,p15]
-  .linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,top,cc,gate.cross3,gate.crossFour73,sf]
-  .linarith only[n0,n1,n3,p9,p10,p11,p13,p15,p16,p17,top,cc,gate.crossEven73,sf]
-  .linarith only[n0,n3,p9,p10,p11,p13,p15,p16,p17,top,cc,gate.cross3,gate.crossEven73,sf]
-  .linarith only[n0,p9,p10,p11,p13,p15,p16,p17,odd,cc,gate.crossFour68,gate.crossPlus73,top,gate.cross15,b0,d0,tier]
-  .linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,odd,riii,cc,top,gate.crossEven73,b0,d0,tier]
-  .linarith only[n0,n3,p9,p10,p11,p13,p15,p16,p17,odd,cc,gate.crossFour68,top,gate.cross3,b0,d0,tier]
+  .rcases extra with ⟨cl,ca,cb⟩|⟨jr,cl,jh,mr,mm,ca,cb⟩
+   .unfold LV at cl
+    unfold uwR Nc QY LV at ca cb
+    linarith only[n0,n3,p9,Nh,Ns,PE,NI,Ox,Oa,odd,cc,gate.AEZ,top,gate.APS,b0,d0,PI,n1,p8,Tb,OY,s,sf,FzP,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,FWI,base.hz,base.Ac6,base.Rl,le,cl,ca,cb]
+   .unfold LV at cl jh
+    unfold uwR Nc QY LV at mr mm ca cb
+    linarith only[n0,n3,p9,Nh,Ns,PE,NI,Ox,Oa,odd,cc,gate.AEZ,top,gate.APS,b0,d0,PI,n1,p8,Tb,OY,s,sf,FzP,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,FWI,base.hz,base.Ac6,base.Rl,le,cl,jh,mr,mm,ca,cb]
+  .linarith only[n0,n1,p9,Nh,Ns,PE,NI,Ox,Oa,top,sf,cc,gate.AAk,gate.APS]
+  .linarith only[n0,n1,n3,p8,p9,Nh,Ns,PE,NI,Ox,top,cc,gate.ATI,sf]
+  .linarith only[PI,gate.APS,top,PE,odd,Ns,gate.AAk,Oa,cc,Nh,n0,Ox,p9,sf,NI,n1,n3,p8,Tb,OY,s,b0,d0,FzP,spanRow,workRow,gate.AM3,gate.Azd,gate.AP7,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,FWI,base.hz,base.Ac6,base.Rl]
+  .linarith only[n0,n1,p9,Nh,Ns,PE,NI,Ox,Oa,top,cc,gate.APS,gate.AEZ,sf]
+  .linarith only[n0,n1,n3,p9,Nh,Ns,PE,NI,Ox,Oa,top,cc,gate.ATI,sf]
+  .linarith only[n0,n3,p9,Nh,Ns,PE,NI,Ox,Oa,top,cc,gate.APS,gate.ATI,sf]
+  .rcases extra with ⟨cl,ca,cb⟩|⟨jr,cl,jh,mr,mm,ca,cb⟩
+   .unfold LV at cl
+    unfold uwR Nc QY LV at ca cb
+    linarith only[n0,p9,Nh,Ns,PE,NI,Ox,Oa,odd,cc,gate.AMo,gate.AOL,top,gate.AZF,b0,d0,PI,n1,n3,p8,Tb,OY,s,sf,FzP,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.APS,gate.A5c,gate.BSB,gate.AMw,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,FWI,base.hz,base.Ac6,base.Rl,le,cl,ca,cb]
+   .unfold LV at cl jh
+    unfold uwR Nc QY LV at mr mm ca cb
+    linarith only[n0,p9,Nh,Ns,PE,NI,Ox,Oa,odd,cc,gate.AMo,gate.AOL,top,gate.AZF,b0,d0,PI,n1,n3,p8,Tb,OY,s,sf,FzP,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.APS,gate.A5c,gate.BSB,gate.AMw,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,FWI,base.hz,base.Ac6,base.Rl,le,cl,jh,mr,mm,ca,cb]
+  .linarith only[n0,n1,p9,Nh,Ns,PE,NI,Ox,Oa,odd,FWI,cc,top,gate.ATI,b0,d0,PI]
+  .linarith only[n0,n3,p9,Nh,Ns,PE,NI,Ox,Oa,odd,cc,gate.AMo,top,gate.APS,b0,d0,PI]
   .have pm:0<=max (max 0 (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)):=le_trans (le_max_left _ _) (le_max_left _ _)
-   linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,odd,cc,gate.crossPlus73,top,gate.wr72,b0,d0,tier,pm]
-  .left;linarith only[p16,p10,n0,top,n3,odd,p11,n1,p15,p17,cc,sf,gate.cross3,p9,p13]
+   linarith only[n0,n1,p9,Nh,Ns,PE,NI,Ox,Oa,odd,cc,gate.AOL,top,gate.AM3,b0,d0,PI,pm,n3,p8,Tb,OY,s,sf,FzP,spanRow,workRow,gate.AAk,gate.Azd,gate.AP7,gate.APS,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,FWI,base.hz,base.Ac6,base.Rl]
+  .left;linarith only[Ox,Nh,n0,top,n3,odd,Ns,n1,NI,Oa,cc,sf,gate.APS,p9,PE]
  .unfold terminalSmall.umR at c
   unfold terminalSmall.utU at p
   constructor
-  .linarith only[n0,n3,p9,p10,p11,p13,p15,p16,p17,gate.crossFour73,top,gate.cross3,c,p,bb,b0,d0,tier]
-  .linarith only[c,p15,p12,p9,gate.cross3,p14,p11,p16,top,n1,gate.short41b,p10,p13,n0,bb,sf]
-  .linarith only[n0,n1,n3,p9,p10,p11,p15,p16,p17,top,c,p,bb,gate.crossEven73,sf]
-  .linarith only[bb,p15,tier,n0,p11,p10,p13,top,gate.short41b,sf,p12,p9,p14,p16,gate.cross3,c]
-  .linarith only[n0,n1,p9,p10,p11,p15,p16,p17,top,c,p,bb,gate.cross3,gate.crossFour73,sf]
-  .linarith only[n0,n1,n3,p8,p9,p11,p16,p17,top,c,p,bb,gate.crossEven73,sf]
-  .linarith only[n0,n3,p8,p9,p11,p16,p17,top,c,p,bb,gate.cross3,gate.crossEven73,sf]
-  .linarith only[n0,p9,p10,p11,p13,p15,p16,p17,gate.crossFour68,gate.crossPlus73,top,gate.cross15,c,p,bb,b0,d0,tier]
-  .linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,riii,top,gate.crossEven73,c,p,bb,b0,d0,tier]
-  .linarith only[n0,n3,p9,p10,p12,p13,p15,p16,p17,gate.crossFour68,top,gate.cross3,c,p,bb,b0,d0,tier]
+  .rcases extra with ⟨cl,ca,cb⟩|⟨jr,cl,jh,mr,mm,ca,cb⟩
+   .unfold LV at cl
+    unfold uwR Nc QY LV at ca cb
+    linarith only[n0,n3,p9,Nh,Ns,PE,NI,Ox,Oa,gate.AEZ,top,gate.APS,c,p,bb,b0,d0,PI,n1,p8,Tb,OY,odd,s,sf,FzP,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,FWI,base.hz,base.Ac6,base.Rl,le,cl,ca,cb]
+   .unfold LV at cl jh
+    unfold uwR Nc QY LV at mr mm ca cb
+    linarith only[n0,n3,p9,Nh,Ns,PE,NI,Ox,Oa,gate.AEZ,top,gate.APS,c,p,bb,b0,d0,PI,n1,p8,Tb,OY,odd,s,sf,FzP,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,FWI,base.hz,base.Ac6,base.Rl,le,cl,jh,mr,mm,ca,cb]
+  .linarith only[c,NI,Tb,p9,gate.APS,OY,Ns,Ox,top,n1,gate.AAk,Nh,PE,n0,bb,sf]
+  .linarith only[n0,n1,n3,p9,Nh,Ns,NI,Ox,Oa,top,c,p,bb,gate.ATI,sf]
+  .linarith only[bb,NI,PI,n0,Ns,Nh,PE,top,gate.AAk,sf,Tb,p9,OY,Ox,gate.APS,c,n1,n3,p8,Oa,odd,s,b0,d0,FzP,spanRow,workRow,gate.AM3,gate.Azd,gate.AP7,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,FWI,base.hz,base.Ac6,base.Rl,p]
+  .linarith only[n0,n1,p9,Nh,Ns,NI,Ox,Oa,top,c,p,bb,gate.APS,gate.AEZ,sf]
+  .linarith only[n0,n1,n3,p8,p9,Ns,Ox,Oa,top,c,p,bb,gate.ATI,sf]
+  .linarith only[n0,n3,p8,p9,Ns,Ox,Oa,top,c,p,bb,gate.APS,gate.ATI,sf]
+  .rcases extra with ⟨cl,ca,cb⟩|⟨jr,cl,jh,mr,mm,ca,cb⟩
+   .unfold LV at cl
+    unfold uwR Nc QY LV at ca cb
+    linarith only[n0,p9,Nh,Ns,PE,NI,Ox,Oa,gate.AMo,gate.AOL,top,gate.AZF,c,p,bb,b0,d0,PI,n1,n3,p8,Tb,OY,odd,s,sf,FzP,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.APS,gate.A5c,gate.BSB,gate.AMw,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,FWI,base.hz,base.Ac6,base.Rl,le,cl,ca,cb]
+   .unfold LV at cl jh
+    unfold uwR Nc QY LV at mr mm ca cb
+    linarith only[n0,p9,Nh,Ns,PE,NI,Ox,Oa,gate.AMo,gate.AOL,top,gate.AZF,c,p,bb,b0,d0,PI,n1,n3,p8,Tb,OY,odd,s,sf,FzP,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.APS,gate.A5c,gate.BSB,gate.AMw,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,FWI,base.hz,base.Ac6,base.Rl,le,cl,jh,mr,mm,ca,cb]
+  .linarith only[n0,n1,p9,Nh,Ns,PE,NI,Ox,Oa,FWI,top,gate.ATI,c,p,bb,b0,d0,PI]
+  .linarith only[n0,n3,p9,Nh,Tb,PE,NI,Ox,Oa,gate.AMo,top,gate.APS,c,p,bb,b0,d0,PI]
   .have pm:0<=max (max 0 (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)):=le_trans (le_max_left _ _) (le_max_left _ _)
-   linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,gate.crossPlus73,top,gate.wr72,c,p,bb,b0,d0,tier,pm]
-  .left;linarith only[p9,n0,p16,n1,gate.cross3,p13,sf,top,p11,c,p17,p14,n3,p12,bb]
-private theorem nearPrice75 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ}
- (gate:StableGuard63 x z) (fit:Fits60 x z) (mv:Move48 x z ee db dt du ix sl back) (ut:du<=db)
- (A0:0<=boost) (q:ReserveRows75 x z db dt back):
- Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back boost:=by
+   linarith only[n0,n1,p9,Nh,Ns,PE,NI,Ox,Oa,gate.AOL,top,gate.AM3,c,p,bb,b0,d0,PI,pm,n3,p8,Tb,OY,odd,s,sf,FzP,spanRow,workRow,gate.AAk,gate.Azd,gate.AP7,gate.APS,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,FWI,base.hz,base.Ac6,base.Rl]
+  .left;linarith only[p9,n0,Ox,n1,gate.APS,PE,sf,top,Ns,c,Oa,OY,n3,Tb,bb]
+private theorem K2 {x:ℕ->ℚ} {z ee db dt du ix sl back Ov:ℚ}
+ (gate:AMn x z) (SP:AZj x z) (mv:A1i x z ee db dt du ix sl back) (ut:du<=db)
+ (A0:0<=Ov) (ASk:Ov<=50*dt) (FWI:upy x) (le:uo1 x) (q:IaQ x z db dt back):
+ Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back Ov:=by
+ unfold upy Nc QY LV at FWI
+ unfold uo1 Nc QY LV at le
+ have cor:=mv.core.cor
+ unfold url Nc QY LV at cor
+ have ur0:=mv.AAS.low
  have row:=mv.core.row
- have disj:=mv.roof.cut row
- obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
+ have AYr:=mv.AAS.MG row
+ obtain ⟨n0,n1,n3,p8,p9,Nh,Ns,Tb,PE,OY,NI,Ox,Oa,odd,_,_,_,s⟩:=row
  unfold terminalSmall.uhg at n0
  unfold terminalSmall.uhV at n1
  unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8
  unfold terminalSmall.uhl at p9
- unfold terminalSmall.uhW at p10
- unfold terminalSmall.uhP at p11
- unfold terminalSmall.uhX at p12
- unfold terminalSmall.uhh at p13
- unfold terminalSmall.uhY at p14
- unfold terminalSmall.uhi at p15
- unfold terminalSmall.uhj at p16
- unfold terminalSmall.uhk at p17
- unfold sRow qDegree at s
- obtain ⟨top,tier,care,sf,spanRow,workRow,extra⟩:=q
- unfold uwR qDegree uDegree yDegree at tier care sf spanRow workRow
- unfold yDegree at top
- norm_num at tier care sf spanRow workRow
+ unfold terminalSmall.uhW at Nh
+ unfold terminalSmall.uhP at Ns
+ unfold terminalSmall.uhX at Tb
+ unfold terminalSmall.uhh at PE
+ unfold terminalSmall.uhY at OY
+ unfold terminalSmall.uhi at NI
+ unfold terminalSmall.uhj at Ox
+ unfold terminalSmall.uhk at Oa
+ unfold Azt Nc at s
+ obtain ⟨top,PI,FzP,sf,spanRow,workRow,flare,extra⟩:=q
+ unfold uwR Nc QY LV at PI FzP sf spanRow workRow flare
+ unfold LV at top
+ norm_num at PI FzP sf spanRow workRow flare
  have b0:=mv.dn
  have d0:=mv.tn
  have u0:=mv.un
- have i0:=mv.roof.low
+ have i0:=mv.AAS.low
  have dx:x 9+2*ix+2<=x 1:=by linarith only[mv.hb,mv.sn]
- rcases disj with roof|⟨c,p,roof⟩
- .refine ⟨relaxSpan77 mv.tn ?_,?_,?_,?_⟩
-  .rcases extra with ⟨lo,cut,_⟩|⟨j,lo,cap,mid,middle,cut,_⟩
-   .unfold yDegree at lo
-    unfold uwR qDegree uDegree yDegree at cut
-    linarith only[gate.cross3,p15,p8,n0,lo,odd,p13,tier,p16,p9,cut,p10,n3,p11,n1,b0,roof,gate.short41b]
-   .unfold yDegree at lo cap
-    unfold uwR qDegree uDegree yDegree at cut mid middle
-    linarith only[gate.nqFour76,p9,sf,roof,p11,n3,cap,p8,n1,top,odd,p16,p13,b0,tier,n0,p15,p10,cut]
-  .linarith only[n1,n3,p9,p10,p11,p13,p15,p16,p17,odd,roof,i0,gate.crossFour68,top,gate.cross3,b0,d0,tier]
+ rcases AYr with AAS|⟨c,p,AAS⟩
+ .refine ⟨B4q mv.tn ?_,?_,?_,?_⟩
+  .rcases extra with ⟨lo,MG,_⟩|⟨j,lo,Kw,mid,middle,MG,_⟩
+   .unfold LV at lo
+    unfold uwR Nc QY LV at MG
+    linarith only[gate.APS,NI,p8,n0,lo,odd,PE,PI,Ox,p9,MG,Nh,n3,Ns,n1,b0,AAS,gate.AAk,Tb,OY,Oa,s,top,sf,d0,FzP,spanRow,workRow,gate.AM3,gate.Azd,gate.AP7,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,SP.low,SP.high,SP.den,SP.Ay6,SP.size,SP.O1,SP.width,SP.range,SP.Bjy,SP.volume,SP.variation,mv.core.hz,mv.core.Ac6,mv.core.Rl,ut,A0,u0,i0,dx,mv.ha,mv.hb,mv.sn]
+   .unfold LV at lo Kw
+    unfold uwR Nc QY LV at MG mid middle
+    linarith only[gate.AMw,p9,sf,AAS,Ns,n3,Kw,p8,n1,top,odd,Ox,PE,b0,PI,n0,NI,Nh,MG,Tb,OY,Oa,s,d0,FzP,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.APS,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,SP.low,SP.high,SP.den,SP.Ay6,SP.size,SP.O1,SP.width,SP.range,SP.Bjy,SP.volume,SP.variation,mv.core.hz,mv.core.Ac6,mv.core.Rl,ut,A0,u0,i0,dx,mv.ha,mv.hb,mv.sn]
+  .linarith only[n1,n3,p9,Nh,Ns,PE,NI,Ox,Oa,odd,AAS,i0,gate.AMo,top,gate.APS,b0,d0,PI]
   .intro db0 dt0 du0 ix0
    left
-   have nn:0<=unit76 (x 1) (x 4) (x 5) (x 6) back:=le_max_left _ _
-   have ur:-2888591360+10240*x 1+3328*back-183040*x 4-129184*x 5-26050*x 6<=unit76 (x 1) (x 4) (x 5) (x 6) back:=le_max_right _ _
-   rcases extra with ⟨lo,_,cut⟩|⟨j,lo,cap,mid,middle,_,cut⟩
-   .unfold yDegree at lo
-    unfold uwR qDegree uDegree yDegree at cut
-    linarith only[n0,n1,n3,p9,p10,p11,p13,p15,p16,p17,odd,lo,sf,workRow,b0,i0,roof,nn,gate.cross3]
-   .unfold yDegree at lo cap
-    unfold uwR qDegree uDegree yDegree at cut mid middle
-    linarith only[p15,p9,n0,sf,p16,p11,p13,gate.nqFour76,p10,n3,roof,i0,p17,top,b0,care,odd,ur,cap,middle]
+   have nn:0<=Atz (x 1) (x 4) (x 5) (x 6) back:=le_max_left _ _
+   have ur:-2888591360+10240*x 1+3328*back-183040*x 4-129184*x 5-26050*x 6<=Atz (x 1) (x 4) (x 5) (x 6) back:=le_max_right _ _
+   rcases extra with ⟨lo,cu0,MG⟩|⟨j,lo,Kw,mid,middle,cu0,MG⟩
+   .unfold LV at lo
+    unfold uwR Nc QY LV at MG cu0
+    rcases mv.AAS.fst with ef|ef<;>linarith only[flare,n0,n1,n3,p9,Nh,Ns,PE,NI,Ox,Oa,odd,lo,sf,workRow,b0,i0,AAS,nn,gate.APS,p8,Tb,OY,s,top,PI,d0,FzP,spanRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,SP.low,SP.high,SP.den,SP.Ay6,SP.size,SP.O1,SP.width,SP.range,SP.Bjy,SP.volume,SP.variation,mv.core.hz,mv.core.Ac6,mv.core.Rl,ut,A0,u0,dx,mv.ha,mv.hb,mv.sn,FWI,le,ASk,ur0,cu0,MG,mv.hm,mv.bn,mv.ht,mv.si,db0,dt0,du0,ix0,nn,ur,ef,cor,mv.AAS.DUJ,mv.AAS.CZw,mv.AAS.BgV,mv.AAS.lk,mv.AAS.lq,gate.AfW]
+   .unfold LV at lo Kw
+    unfold uwR Nc QY LV at MG mid middle cu0
+    rcases mv.AAS.fst with ef|ef<;>linarith only[flare,NI,p9,n0,sf,Ox,Ns,PE,gate.AMw,Nh,n3,AAS,i0,Oa,top,b0,FzP,odd,ur,Kw,middle,n1,p8,Tb,OY,s,PI,d0,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.APS,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,SP.low,SP.high,SP.den,SP.Ay6,SP.size,SP.O1,SP.width,SP.range,SP.Bjy,SP.volume,SP.variation,mv.core.hz,mv.core.Ac6,mv.core.Rl,ut,A0,u0,dx,mv.ha,mv.hb,mv.sn,FWI,le,ASk,ur0,Kw,mid,middle,cu0,MG,mv.hm,mv.bn,mv.ht,mv.si,db0,dt0,du0,ix0,nn,ur,ef,cor,mv.AAS.DUJ,mv.AAS.CZw,mv.AAS.BgV,mv.AAS.lk,mv.AAS.lq,gate.AfW]
   .intro jj ll gg j0 Jd Jm l0 Ln g0 Gb G
-   have wr:-3279745040+11110*(x 1)+4642*back-255310*(x 4)-186901*(x 5)-32751*(x 6)-415800*db+318472*dt-15752*du+371360*ix-38236*jj<=work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back jj:=le_max_right _ _
-   have nn:0<=work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back jj:=le_max_left _ _
+   have wr:-3226945040+11110*(x 1)+4642*back-255310*(x 4)-186901*(x 5)-32751*(x 6)-415800*db+318472*dt-15752*du+371360*ix-38236*jj<=Afr (x 1) (x 4) (x 5) (x 6) db dt du ix back jj:=le_trans (le_max_left _ _) (le_max_right _ _)
+   have wr2:-1273124160+440*x 1+9768*back-537240*x 4-441804*x 5-43001*x 6-783200*db+693088*dt-10208*du+781440*ix-31944*jj<=Afr (x 1) (x 4) (x 5) (x 6) db dt du ix back jj:=le_trans (le_max_right _ _) (le_max_right _ _)
+   have nn:0<=Afr (x 1) (x 4) (x 5) (x 6) db dt du ix back jj:=le_max_left _ _
    constructor
    .by_contra! fail
-    obtain ⟨w0,w1,w2,w3,w4,w5,w6,w7⟩:=fail
-    rcases extra with ⟨lo,_,cut⟩|⟨j,lo,cap,mid,middle,_,cut⟩
-    .unfold yDegree at lo
-     unfold uwR qDegree uDegree yDegree at cut
-     linarith only[w3,p9,p15,p13,g0,wr,lo,b0,G,mv.ha,nn,p10,A0,p11,Jd,sf,p16,gate.nqFour76,n0,n3,ut,Ln,odd,p8,mv.sn,roof,cut]
-    .unfold yDegree at lo cap
-     unfold uwR qDegree uDegree yDegree at cut mid middle
-     linarith only[ut,A0,n0,n3,p8,p9,p10,p11,p13,p15,p16,p17,odd,tier,workRow,d0,u0,roof,j0,Ln,G,wr,w3,gate.cross3,lo,cap,cut]
-   .linarith only[nn,n0,n3,p9,p10,p11,p13,p15,p16,p17,odd,roof,i0,gate.crossFour73,top,gate.cross3,roof,b0,d0,u0,g0,A0,Ln,G,tier,care]
+    obtain ⟨w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11⟩:=fail
+    rcases extra with ⟨lo,cu0,MG⟩|⟨j,lo,Kw,mid,middle,cu0,MG⟩
+    .unfold LV at lo
+     unfold uwR Nc QY LV at MG cu0
+     rcases mv.AAS.fst with ef|ef<;>linarith only[flare,w3,p9,NI,PE,g0,wr,lo,b0,G,mv.ha,nn,Nh,A0,Ns,Jd,sf,Ox,gate.AMw,n0,n3,ut,Ln,odd,p8,mv.sn,AAS,MG,n1,Tb,OY,Oa,s,top,PI,d0,FzP,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.APS,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,SP.low,SP.high,SP.den,SP.Ay6,SP.size,SP.O1,SP.width,SP.range,SP.Bjy,SP.volume,SP.variation,mv.core.hz,mv.core.Ac6,mv.core.Rl,u0,i0,dx,mv.hb,FWI,le,ASk,ur0,cu0,mv.hm,mv.bn,mv.ht,mv.si,j0,Jd,Jm,l0,Ln,g0,Gb,G,nn,wr,wr2,w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11,ef,cor,mv.AAS.DUJ,mv.AAS.CZw,mv.AAS.BgV,mv.AAS.lk,mv.AAS.lq,gate.AfW]
+    .unfold LV at lo Kw
+     unfold uwR Nc QY LV at MG mid middle
+     linarith only[ut,A0,n0,n3,p8,p9,Nh,Ns,PE,NI,Ox,Oa,odd,PI,workRow,d0,u0,AAS,j0,Ln,G,wr,w3,gate.APS,lo,Kw,MG,n1,Tb,OY,s,top,sf,b0,FzP,spanRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,SP.low,SP.high,SP.den,SP.Ay6,SP.size,SP.O1,SP.width,SP.range,SP.Bjy,SP.volume,SP.variation,mv.core.hz,mv.core.Ac6,mv.core.Rl,i0,dx,mv.ha,mv.hb,mv.sn]
+   .rcases extra with ⟨cl,ca,cb⟩|⟨jr,cl,jh,mr,mm,ca,cb⟩
+    .unfold LV at cl
+     unfold uwR Nc QY LV at ca cb
+     linarith only[nn,n0,n3,p9,Nh,Ns,PE,NI,Ox,Oa,odd,AAS,i0,gate.AEZ,top,gate.APS,b0,d0,u0,g0,A0,Ln,G,PI,FzP,n1,p8,Tb,OY,s,sf,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,SP.low,SP.high,SP.den,SP.Ay6,SP.size,SP.O1,SP.width,SP.range,SP.Bjy,SP.volume,SP.variation,mv.core.hz,mv.core.Ac6,mv.core.Rl,ut,dx,mv.ha,mv.hb,mv.sn,FWI,le,ASk,ur0,mv.hm,mv.bn,mv.ht,mv.si,j0,Jd,Jm,l0,Ln,g0,Gb,G,nn,wr,wr2,cl,ca,cb]
+    .unfold LV at cl jh
+     unfold uwR Nc QY LV at ca cb mr mm
+     linarith only[nn,n0,n3,p9,Nh,Ns,PE,NI,Ox,Oa,odd,AAS,i0,gate.AEZ,top,gate.APS,b0,d0,u0,g0,A0,Ln,G,PI,FzP,n1,p8,Tb,OY,s,sf,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,SP.low,SP.high,SP.den,SP.Ay6,SP.size,SP.O1,SP.width,SP.range,SP.Bjy,SP.volume,SP.variation,mv.core.hz,mv.core.Ac6,mv.core.Rl,ut,dx,mv.ha,mv.hb,mv.sn,FWI,le,ASk,ur0,mv.hm,mv.bn,mv.ht,mv.si,j0,Jd,Jm,l0,Ln,g0,Gb,G,nn,wr,wr2,cl,ca,cb,jh,mr,mm]
  .unfold terminalSmall.umR at c
   unfold terminalSmall.utU at p
-  refine ⟨relaxSpan77 mv.tn ?_,?_,?_,?_⟩
-  .rcases extra with ⟨lo,cut,_⟩|⟨j,lo,cap,mid,middle,cut,_⟩
-   .unfold yDegree at lo
-    unfold uwR qDegree uDegree yDegree at cut
-    linarith only[p14,mv.sn,n1,gate.cross3,p12,n3,tier,lo,n0,cut,p9,mv.ha,p8,roof,p16,c,p13,p11]
-   .unfold yDegree at lo cap
-    unfold uwR qDegree uDegree yDegree at cut mid middle
-    linarith only[middle,c,p9,p15,cap,gate.cross3,p8,dx,roof,tier,n0,p11,mv.ha,mv.sn,p12,n3,p13,cut,n1,p16]
-  .linarith only[n1,n3,p9,p10,p13,p14,p15,p16,p17,gate.crossFour68,top,gate.cross3,c,p,roof,i0,b0,d0,tier]
+  refine ⟨B4q mv.tn ?_,?_,?_,?_⟩
+  .rcases extra with ⟨lo,MG,_⟩|⟨j,lo,Kw,mid,middle,MG,_⟩
+   .unfold LV at lo
+    unfold uwR Nc QY LV at MG
+    linarith only[OY,mv.sn,n1,gate.APS,Tb,n3,PI,lo,n0,MG,p9,mv.ha,p8,AAS,Ox,c,PE,Ns]
+   .unfold LV at lo Kw
+    unfold uwR Nc QY LV at MG mid middle
+    linarith only[middle,c,p9,NI,Kw,gate.APS,p8,dx,AAS,PI,n0,Ns,mv.ha,mv.sn,Tb,n3,PE,MG,n1,Ox]
+  .linarith only[n1,n3,p9,Nh,PE,OY,NI,Ox,Oa,gate.AMo,top,gate.APS,c,p,AAS,i0,b0,d0,PI]
   .intro db0 dt0 du0 ix0
    left
-   have nn:0<=unit76 (x 1) (x 4) (x 5) (x 6) back:=le_max_left _ _
-   have ur:-2888591360+10240*x 1+3328*back-183040*x 4-129184*x 5-26050*x 6<=unit76 (x 1) (x 4) (x 5) (x 6) back:=le_max_right _ _
-   rcases extra with ⟨lo,_,cut⟩|⟨j,lo,cap,mid,middle,_,cut⟩
-   .unfold yDegree at lo
-    unfold uwR qDegree uDegree yDegree at cut
-    linarith only[p14,gate.cross3,lo,roof,p13,p11,p10,n0,n3,c,sf,workRow,p15,nn,p9,n1,p16,i0,p12,b0]
-   .unfold yDegree at lo cap
-    unfold uwR qDegree uDegree yDegree at cut mid middle
-    linarith only[b0,cap,p13,n1,p14,i0,sf,gate.nqFour76,p16,p11,p10,p12,n0,middle,nn,c,p15,p9,roof,n3,workRow]
+   have nn:0<=Atz (x 1) (x 4) (x 5) (x 6) back:=le_max_left _ _
+   have ur:-2888591360+10240*x 1+3328*back-183040*x 4-129184*x 5-26050*x 6<=Atz (x 1) (x 4) (x 5) (x 6) back:=le_max_right _ _
+   rcases extra with ⟨lo,cu0,MG⟩|⟨j,lo,Kw,mid,middle,cu0,MG⟩
+   .unfold LV at lo
+    unfold uwR Nc QY LV at MG cu0
+    rcases mv.AAS.fst with ef|ef<;>linarith only[flare,OY,gate.APS,lo,AAS,PE,Ns,Nh,n0,n3,c,sf,workRow,NI,nn,p9,n1,Ox,i0,Tb,b0,p8,Oa,odd,s,top,PI,d0,FzP,spanRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,SP.low,SP.high,SP.den,SP.Ay6,SP.size,SP.O1,SP.width,SP.range,SP.Bjy,SP.volume,SP.variation,mv.core.hz,mv.core.Ac6,mv.core.Rl,ut,A0,u0,dx,mv.ha,mv.hb,mv.sn,p,FWI,le,ASk,ur0,cu0,MG,mv.hm,mv.bn,mv.ht,mv.si,db0,dt0,du0,ix0,nn,ur,ef,cor,mv.AAS.DUJ,mv.AAS.CZw,mv.AAS.BgV,mv.AAS.lk,mv.AAS.lq,gate.AfW]
+   .unfold LV at lo Kw
+    unfold uwR Nc QY LV at MG mid middle cu0
+    rcases mv.AAS.fst with ef|ef<;>linarith only[flare,b0,Kw,PE,n1,OY,i0,sf,gate.AMw,Ox,Ns,Nh,Tb,n0,middle,nn,c,NI,p9,AAS,n3,workRow,p8,Oa,odd,s,top,PI,d0,FzP,spanRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.APS,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,SP.low,SP.high,SP.den,SP.Ay6,SP.size,SP.O1,SP.width,SP.range,SP.Bjy,SP.volume,SP.variation,mv.core.hz,mv.core.Ac6,mv.core.Rl,ut,A0,u0,dx,mv.ha,mv.hb,mv.sn,p,FWI,le,ASk,ur0,Kw,mid,middle,cu0,MG,mv.hm,mv.bn,mv.ht,mv.si,db0,dt0,du0,ix0,nn,ur,ef,cor,mv.AAS.DUJ,mv.AAS.CZw,mv.AAS.BgV,mv.AAS.lk,mv.AAS.lq,gate.AfW]
   .intro jj ll gg j0 Jd Jm l0 Ln g0 Gb G
-   have wr:-3279745040+11110*(x 1)+4642*back-255310*(x 4)-186901*(x 5)-32751*(x 6)-415800*db+318472*dt-15752*du+371360*ix-38236*jj<=work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back jj:=le_max_right _ _
-   have nn:0<=work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back jj:=le_max_left _ _
+   have wr:-3226945040+11110*(x 1)+4642*back-255310*(x 4)-186901*(x 5)-32751*(x 6)-415800*db+318472*dt-15752*du+371360*ix-38236*jj<=Afr (x 1) (x 4) (x 5) (x 6) db dt du ix back jj:=le_trans (le_max_left _ _) (le_max_right _ _)
+   have wr2:-1273124160+440*x 1+9768*back-537240*x 4-441804*x 5-43001*x 6-783200*db+693088*dt-10208*du+781440*ix-31944*jj<=Afr (x 1) (x 4) (x 5) (x 6) db dt du ix back jj:=le_trans (le_max_right _ _) (le_max_right _ _)
+   have nn:0<=Afr (x 1) (x 4) (x 5) (x 6) db dt du ix back jj:=le_max_left _ _
    constructor
    .by_contra! fail
-    obtain ⟨w0,w1,w2,w3,w4,w5,w6,w7⟩:=fail
-    rcases extra with ⟨lo,_,cut⟩|⟨j,lo,cap,mid,middle,_,cut⟩
-    .unfold yDegree at lo
-     unfold uwR qDegree uDegree yDegree at cut
-     linarith only[lo,roof,c,w3,nn,mv.sn,u0,p16,G,dx,Ln,gate.nqFour76,sf,p,wr,ut,A0,Jd,g0,mv.ha,p11,cut,p17,n0,n3,p13,p15,p9]
-    .unfold yDegree at lo cap
-     unfold uwR qDegree uDegree yDegree at cut mid middle
-     linarith only[gate.cross3,cap,w0,wr,p8,G,p13,n1,lo,p16,roof,c,tier,cut,d0,j0,p12,ut,Ln,n0,n3,p9,A0,p11,spanRow,i0,p]
-   .linarith only[nn,n0,n3,p9,p10,p11,p13,p15,p16,p17,gate.crossFour73,top,gate.cross3,c,p,roof,i0,roof,b0,d0,u0,g0,A0,Ln,G,tier,care]
-private theorem nearFit76 {x:ℕ->ℚ} {z back:ℚ} (base:Core48 x z) (gate:StableGuard63 x z)
- (q:AuxNear76 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10)
-   (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6)):Fits60 x z:=by
+    obtain ⟨w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11⟩:=fail
+    rcases extra with ⟨lo,cu0,MG⟩|⟨j,lo,Kw,mid,middle,cu0,MG⟩
+    .unfold LV at lo
+     unfold uwR Nc QY LV at MG cu0
+     rcases mv.AAS.fst with ef|ef<;>linarith only[flare,lo,AAS,c,w3,nn,mv.sn,u0,Ox,G,dx,Ln,gate.AMw,sf,p,wr,ut,A0,Jd,g0,mv.ha,Ns,MG,Oa,n0,n3,PE,NI,p9,n1,p8,Nh,Tb,OY,odd,s,top,PI,b0,d0,FzP,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.APS,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,SP.low,SP.high,SP.den,SP.Ay6,SP.size,SP.O1,SP.width,SP.range,SP.Bjy,SP.volume,SP.variation,mv.core.hz,mv.core.Ac6,mv.core.Rl,i0,mv.hb,FWI,le,ASk,ur0,cu0,mv.hm,mv.bn,mv.ht,mv.si,j0,Jd,Jm,l0,Ln,g0,Gb,G,nn,wr,wr2,w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11,ef,cor,mv.AAS.DUJ,mv.AAS.CZw,mv.AAS.BgV,mv.AAS.lk,mv.AAS.lq,gate.AfW]
+    .unfold LV at lo Kw
+     unfold uwR Nc QY LV at MG mid middle
+     linarith only[gate.APS,Kw,w0,wr,p8,G,PE,n1,lo,Ox,AAS,c,PI,MG,d0,j0,Tb,ut,Ln,n0,n3,p9,A0,Ns,spanRow,i0,p,Nh,OY,NI,Oa,odd,s,top,sf,b0,FzP,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.AEZ,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,SP.low,SP.high,SP.den,SP.Ay6,SP.size,SP.O1,SP.width,SP.range,SP.Bjy,SP.volume,SP.variation,mv.core.hz,mv.core.Ac6,mv.core.Rl,u0,dx,mv.ha,mv.hb,mv.sn]
+   .rcases extra with ⟨cl,ca,cb⟩|⟨jr,cl,jh,mr,mm,ca,cb⟩
+    .unfold LV at cl
+     unfold uwR Nc QY LV at ca cb
+     linarith only[nn,n0,n3,p9,Nh,Ns,PE,NI,Ox,Oa,gate.AEZ,top,gate.APS,c,p,AAS,i0,b0,d0,u0,g0,A0,Ln,G,PI,FzP,n1,p8,Tb,OY,odd,s,sf,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,SP.low,SP.high,SP.den,SP.Ay6,SP.size,SP.O1,SP.width,SP.range,SP.Bjy,SP.volume,SP.variation,mv.core.hz,mv.core.Ac6,mv.core.Rl,ut,dx,mv.ha,mv.hb,mv.sn,FWI,le,ASk,ur0,mv.hm,mv.bn,mv.ht,mv.si,j0,Jd,Jm,l0,Ln,g0,Gb,G,nn,wr,wr2,cl,ca,cb]
+    .unfold LV at cl jh
+     unfold uwR Nc QY LV at ca cb mr mm
+     linarith only[nn,n0,n3,p9,Nh,Ns,PE,NI,Ox,Oa,gate.AEZ,top,gate.APS,c,p,AAS,i0,b0,d0,u0,g0,A0,Ln,G,PI,FzP,n1,p8,Tb,OY,odd,s,sf,spanRow,workRow,gate.AAk,gate.AM3,gate.Azd,gate.AP7,gate.A5c,gate.AZF,gate.BSB,gate.AMo,gate.AMw,gate.Asj,gate.ATI,gate.AY1,gate.AhO,gate.AOL,gate.Fk7,gate.Epq,gate.DzX,gate.Fk8,gate.Bce,gate.Fk9,gate.CRF,gate.CWW,gate.Ibx,gate.BmK,gate.EGf,gate.OyS,gate.A5f,gate.Orw,gate.Orx,gate.BQn,SP.low,SP.high,SP.den,SP.Ay6,SP.size,SP.O1,SP.width,SP.range,SP.Bjy,SP.volume,SP.variation,mv.core.hz,mv.core.Ac6,mv.core.Rl,ut,dx,mv.ha,mv.hb,mv.sn,FWI,le,ASk,ur0,mv.hm,mv.bn,mv.ht,mv.si,j0,Jd,Jm,l0,Ln,g0,Gb,G,nn,wr,wr2,cl,ca,cb,jh,mr,mm]
+private theorem K5 {x:ℕ->ℚ} {z back:ℚ} (base:EXy x z) (gate:AMn x z)
+ (q:FEU 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10)
+   (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6)):AZj x z:=by
  have row:=base.row
- obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
+ obtain ⟨n0,n1,n3,p8,p9,Nh,Ns,Tb,PE,OY,NI,Ox,Oa,odd,_,_,_,s⟩:=row
  unfold terminalSmall.uhg at n0
  unfold terminalSmall.uhV at n1
  unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8
  unfold terminalSmall.uhl at p9
- unfold terminalSmall.uhW at p10
- unfold terminalSmall.uhP at p11
- unfold terminalSmall.uhX at p12
- unfold terminalSmall.uhh at p13
- unfold terminalSmall.uhY at p14
- unfold terminalSmall.uhi at p15
- unfold terminalSmall.uhj at p16
- unfold terminalSmall.uhk at p17
- unfold sRow qDegree at s
- obtain ⟨b0,sm,pay0,payF,_⟩:=q
+ unfold terminalSmall.uhW at Nh
+ unfold terminalSmall.uhP at Ns
+ unfold terminalSmall.uhX at Tb
+ unfold terminalSmall.uhh at PE
+ unfold terminalSmall.uhY at OY
+ unfold terminalSmall.uhi at NI
+ unfold terminalSmall.uhj at Ox
+ unfold terminalSmall.uhk at Oa
+ unfold Azt Nc at s
+ obtain ⟨b0,sm,Ctq,C2Z,_⟩:=q
  constructor
- .linarith only[gate.short41b,n0,n3,p8,p9,p10,p11,p15,p17,b0,sm,payF]
- .linarith only[gate.wr72,n0,n1,p8,p9,p10,p11,p15,p17,b0,sm,payF]
- .linarith only[gate.crossFour68,n0,n3,p8,p9,p10,p11,p15,p17,b0,sm,pay0,payF]
- .linarith only[gate.wr72,n0,n1,p8,p9,p10,p11,p15,p17,b0,sm,payF]
- .linarith only[gate.crossPlus73,n0,n1,p8,p9,p10,p11,p15,p17,b0,sm,pay0,payF]
- .linarith only[gate.crossFour68,n0,n3,p8,p9,p10,p11,p15,p17,b0,sm,pay0,payF]
- .linarith only[gate.crossFour68,n0,n3,p8,p9,p10,p11,p15,p17,b0,sm,pay0,payF]
- .linarith only[gate.short41b,n0,n3,p8,p9,p10,p11,p15,p17,b0,sm,payF]
- .linarith only[gate.wr72,gate.crossPlus73,n0,n1,p9,p10,p15,p17,b0,sm,pay0,payF]
- .linarith only[gate.short41b,n0,n3,p9,p10,p15,p17,b0,sm,pay0,payF]
+ .linarith only[gate.AAk,n0,n3,p8,p9,Nh,Ns,NI,Oa,b0,sm,C2Z]
+ .linarith only[gate.AM3,n0,n1,p8,p9,Nh,Ns,NI,Oa,b0,sm,C2Z]
+ .linarith only[gate.AMo,n0,n3,p8,p9,Nh,Ns,NI,Oa,b0,sm,Ctq,C2Z]
+ .linarith only[gate.AM3,n0,n1,p8,p9,Nh,Ns,NI,Oa,b0,sm,C2Z]
+ .linarith only[gate.AOL,n0,n1,p8,p9,Nh,Ns,NI,Oa,b0,sm,Ctq,C2Z]
+ .linarith only[gate.AMo,n0,n3,p8,p9,Nh,Ns,NI,Oa,b0,sm,Ctq,C2Z]
+ .linarith only[gate.AMo,n0,n3,p8,p9,Nh,Ns,NI,Oa,b0,sm,Ctq,C2Z]
+ .linarith only[gate.AAk,n0,n3,p8,p9,Nh,Ns,NI,Oa,b0,sm,C2Z]
+ .linarith only[gate.AM3,gate.AOL,n0,n1,p9,Nh,NI,Oa,b0,sm,Ctq,C2Z]
+ .linarith only[gate.AAk,n0,n3,p9,Nh,NI,Oa,b0,sm,Ctq,C2Z]
  .have pm:0<=max (max 0 (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)):=le_trans (le_max_left _ _) (le_max_left _ _)
-  linarith only[gate.wr72,n0,n1,p8,p9,p10,p11,p15,p17,b0,sm,payF,pm]
- .left;linarith only[gate.wr72,gate.crossPlus73,n0,n1,p9,p10,p15,p17,b0,sm,pay0,payF]
-private theorem nearMove76 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ}
- (gate:StableGuard63 x z) (mv:Move48 x z ee db dt du ix sl back) (boost0:0<=boost)
- (q:AuxNear76 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10)
+  linarith only[gate.AM3,n0,n1,p8,p9,Nh,Ns,NI,Oa,b0,sm,C2Z,pm]
+ .left;linarith only[gate.AM3,gate.AOL,n0,n1,p9,Nh,NI,Oa,b0,sm,Ctq,C2Z]
+private theorem K3 {x:ℕ->ℚ} {z ee db dt du ix sl back Ov:ℚ}
+ (gate:AMn x z) (mv:A1i x z ee db dt du ix sl back) (AIg:0<=Ov)
+ (q:FEU db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10)
    (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6)):
-   Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back boost:=by
+   Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back Ov:=by
  have row:=mv.core.row
- obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
+ obtain ⟨n0,n1,n3,p8,p9,Nh,Ns,Tb,PE,OY,NI,Ox,Oa,odd,_,_,_,s⟩:=row
  unfold terminalSmall.uhg at n0
  unfold terminalSmall.uhV at n1
  unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8
  unfold terminalSmall.uhl at p9
- unfold terminalSmall.uhW at p10
- unfold terminalSmall.uhP at p11
- unfold terminalSmall.uhX at p12
- unfold terminalSmall.uhh at p13
- unfold terminalSmall.uhY at p14
- unfold terminalSmall.uhi at p15
- unfold terminalSmall.uhj at p16
- unfold terminalSmall.uhk at p17
- unfold sRow qDegree at s
- obtain ⟨b0,sm,pay0,payF,payN⟩:=q
- have nn:0<=unit76 (x 1) (x 4) (x 5) (x 6) back:=le_max_left _ _
- refine ⟨relaxSpan77 mv.tn ?_,?_,?_,?_⟩
- .linarith only[gate.short41b,gate.wr72,n0,n1,p9,p10,p15,p17,b0,sm,pay0,mv.dn,mv.un,mv.sn,mv.ha,mv.hm]
- .linarith only[gate.short41b,n1,p8,p9,p10,p11,p15,p17,b0,sm,pay0,mv.dn,mv.tn,mv.un,payF]
- .intro _ _ _ _;left;linarith only[p15,p11,b0,nn,mv.ha,sm,mv.dn,pay0,mv.un,mv.sn,mv.roof.low,p8,mv.bn,mv.tn,n1,p17,mv.hb,payF,payN]
+ unfold terminalSmall.uhW at Nh
+ unfold terminalSmall.uhP at Ns
+ unfold terminalSmall.uhX at Tb
+ unfold terminalSmall.uhh at PE
+ unfold terminalSmall.uhY at OY
+ unfold terminalSmall.uhi at NI
+ unfold terminalSmall.uhj at Ox
+ unfold terminalSmall.uhk at Oa
+ unfold Azt Nc at s
+ obtain ⟨b0,sm,Ctq,C2Z,H9B⟩:=q
+ have nn:0<=Atz (x 1) (x 4) (x 5) (x 6) back:=le_max_left _ _
+ refine ⟨B4q mv.tn ?_,?_,?_,?_⟩
+ .linarith only[gate.AAk,gate.AM3,n0,n1,p9,Nh,NI,Oa,b0,sm,Ctq,mv.dn,mv.un,mv.sn,mv.ha,mv.hm]
+ .linarith only[gate.AAk,n1,p8,p9,Nh,Ns,NI,Oa,b0,sm,Ctq,mv.dn,mv.tn,mv.un,C2Z]
+ .intro _ _ _ _;left;linarith only[NI,Ns,b0,nn,mv.ha,sm,mv.dn,Ctq,mv.un,mv.sn,mv.AAS.low,p8,mv.bn,mv.tn,n1,Oa,mv.hb,C2Z,H9B]
  .intro j l g jn jt jo ln lm gn gm work
-  have ww:0<=work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back j:=le_max_left _ _
+  have ww:0<=Afr (x 1) (x 4) (x 5) (x 6) db dt du ix back j:=le_max_left _ _
   constructor
-  .right;right;right;right;right;left;linarith only[n3,n0,mv.dn,boost0,ww,work,p10,n1,p11,p17,p15,sm,p8,mv.un,gate.short41b,mv.sn,mv.ha,mv.roof.low,pay0,b0,gm,jn,payN]
-  .linarith only[gate.short41b,n0,n3,p8,p9,p10,p11,p15,p17,b0,sm,mv.dn,mv.tn,mv.un,mv.sn,mv.ha,jn,payF,payN]
-theorem uDeF {x:ℕ->ℚ} {z back:ℚ} (base:Core48 x z) (geo:Geo74 x) (gate:StableGuard63 x z)
- (pr:shift76 x z 0 0 back 0):Fits60 x z:=by
+  .right;right;right;right;right;left;linarith only[n3,n0,mv.dn,AIg,ww,work,Nh,n1,Ns,Oa,NI,sm,p8,mv.un,gate.AAk,mv.sn,mv.ha,mv.AAS.low,Ctq,b0,gm,jn,H9B]
+  .linarith only[gate.AAk,n0,n3,p8,p9,Nh,Ns,NI,Oa,b0,sm,mv.dn,mv.tn,mv.un,mv.sn,mv.ha,jn,C2Z,H9B]
+theorem Syt {x:ℕ->ℚ} {z back:ℚ} (base:EXy x z) (RU:Geo74 x) (gate:AMn x z)
+ (pr:AAl x z 0 0 back 0):AZj x z:=by
  have b:=base.uii
  rcases pr with pr|pr
- case inr => exact nearFit76 base gate pr
+ case inr=>exact K5 base gate pr
  rcases or_comm.mp pr with ⟨ri,le,w|w⟩|pr
- .exact stf16 geo gate b ri le w
- .exact stp16 geo gate b ri le w
- rcases pr with ⟨ri,le,⟨_,w⟩|⟨m,P,ne,lev,_,g,_,other⟩⟩|⟨ri,le,alt75⟩
- .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+ .exact Pec RU gate b ri le w
+ .exact Pef RU gate b ri le w
+ rcases pr with ⟨ri,le,⟨_,w⟩|⟨m,P,ne,OA,_,g,_,other⟩⟩|⟨ri,le,alt75⟩
+ .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
   cases sel with
-  | psi => exact uDfe geo gate b ri le joint cr xr sr mix band prices rebate spduo duo
-  | aux => exact uDfd geo gate b ri le joint cr xr sr mix band prices rebate spduo duo
-  | skip => exact uDff geo gate b ri le joint cr xr sr mix band prices rebate jw spduo duo
+  | WV=>exact S0G RU gate b ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+  | aux=>exact S0F RU gate b ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+  | skip=>exact S0H RU gate b ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
  .cases m with
-  | even => exact False.elim (ne rfl)
-  | g =>
+  | even=>exact False.elim (ne rfl)
+  | g=>
    have w:=(g rfl).2
-   rcases lev with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-   .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+   rcases OA with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+   .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
     cases sel with
-    | psi => exact uDfn geo gate b ri le joint cr xr sr mix band prices rebate jw spduo duo
-    | aux => exact uDfm geo gate b ri le joint cr xr sr mix band prices rebate spduo duo
-    | skip => exact uDfo geo gate b ri le joint cr xr sr mix band prices rebate jw spduo duo
-   .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+    | WV=>exact S0P RU gate b ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+    | aux=>exact S0O RU gate b ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | skip=>exact S0Q RU gate b ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+   .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
     cases sel with
-    | psi => exact uDft geo gate b ri le joint cr xr sr mix band prices rebate jw spduo duo
-    | aux => exact uDfs geo gate b ri le joint cr xr sr mix band prices rebate spduo duo
-    | skip => exact uDfu geo gate b ri le joint cr xr sr mix band prices rebate jw spduo duo
-   .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+    | WV=>exact S0V RU gate b ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+    | aux=>exact S0U RU gate b ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | skip=>exact S0W RU gate b ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+   .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
     cases sel with
-    | psi => exact uDfb geo gate b ri le joint cr xr sr mix band prices rebate jw spduo duo
-    | aux => exact uDfa geo gate b ri le joint cr xr sr mix band prices rebate spduo duo
-    | skip => exact uDfc geo gate b ri le joint cr xr sr mix band prices rebate jw spduo duo
-   .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+    | WV=>exact S0D RU gate b ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+    | aux=>exact S0C RU gate b ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | skip=>exact S0E RU gate b ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+   .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
     cases sel with
-    | psi => exact uDfk geo gate b ri le joint cr xr sr mix band prices rebate spduo duo
-    | aux => exact uDfj geo gate b ri le joint cr xr sr mix band prices rebate spduo duo
-    | skip => exact uDfl geo gate b ri le joint cr xr sr mix band prices rebate jw spduo duo
-   .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+    | WV=>exact S0M RU gate b ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | aux=>exact S0L RU gate b ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | skip=>exact S0N RU gate b ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+   .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
     cases sel with
-    | psi => exact uDfq geo gate b ri le joint cr xr sr mix band prices rebate spduo duo
-    | aux => exact uDfp geo gate b ri le joint cr xr sr mix band prices rebate spduo duo
-    | skip => exact uDfr geo gate b ri le joint cr xr sr mix band prices rebate jw spduo duo
-   .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+    | WV=>exact S0S RU gate b ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | aux=>exact S0R RU gate b ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | skip=>exact S0T RU gate b ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+   .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
     cases sel with
-    | psi => exact uDfY geo gate b ri le joint cr xr sr mix band prices rebate spduo duo
-    | aux => exact uDfX geo gate b ri le joint cr xr sr mix band prices rebate spduo duo
-    | skip => exact uDfZ geo gate b ri le joint cr xr sr mix band prices rebate spduo duo
-   .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+    | WV=>exact S0A RU gate b ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | aux=>exact Sz9 RU gate b ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | skip=>exact S0B RU gate b ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+   .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
     cases sel with
-    | psi => exact uDfh geo gate b ri le joint cr xr sr mix band prices rebate jw spduo duo
-    | aux => exact uDfg geo gate b ri le joint cr xr sr mix band prices rebate spduo duo
-    | skip => exact uDfi geo gate b ri le joint cr xr sr mix band prices rebate jw spduo duo
-  | a =>
+    | WV=>exact S0J RU gate b ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+    | aux=>exact S0I RU gate b ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | skip=>exact S0K RU gate b ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+  | a=>
    have w:=other (by decide)
-   rcases lev with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-   .exact sta32 geo gate b ri le w
-   .exact sta64 geo gate b ri le w
-   .exact sta128 geo gate b ri le w
-   .exact sta256 geo gate b ri le w
-   .exact sta512 geo gate b ri le w
-   .exact uDdx geo gate b ri le w
-   .exact uDdy geo gate b ri le w
-  | p =>
+   rcases OA with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+   .exact PeV RU gate b ri le w
+   .exact PeW RU gate b ri le w
+   .exact O4S RU gate b ri le w
+   .exact O4T RU gate b ri le w
+   .exact O4U RU gate b ri le w
+   .exact Syc RU gate b ri le w
+   .exact Syd RU gate b ri le w
+  | p=>
    have w:=other (by decide)
-   rcases lev with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-   .exact stp32 geo gate b ri le w
-   .exact stp64 geo gate b ri le w
-   .exact stp128 geo gate b ri le w
-   .exact stp256 geo gate b ri le w
-   .exact stp512 geo gate b ri le w
-   .exact uDgk geo gate b ri le w
-   .exact uDgl geo gate b ri le w
-  | f =>
+   rcases OA with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+   .exact Peg RU gate b ri le w
+   .exact Peh RU gate b ri le w
+   .exact O4e RU gate b ri le w
+   .exact O4f RU gate b ri le w
+   .exact O4g RU gate b ri le w
+   .exact S1K RU gate b ri le w
+   .exact S1L RU gate b ri le w
+  | f=>
    have w:=other (by decide)
-   rcases lev with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-   .exact stf32 geo gate b ri le w
-   .exact stf64 geo gate b ri le w
-   .exact stf128 geo gate b ri le w
-   .exact stf256 geo gate b ri le w
-   .exact stf512 geo gate b ri le w
-   .exact uDfV geo gate b ri le w
-   .exact uDfW geo gate b ri le w
- .rcases alt75 with rr|⟨P,lev,⟨_,aux⟩,w⟩
-  .exact nearFit75 base gate ri rr
-  rcases lev with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  .exact uDfS geo gate b ri le aux w
-  .exact uDfU geo gate b ri le aux w
-  .exact uDfP geo gate b ri le aux w
-  .exact uDfR geo gate b ri le w
-  .exact uDfT geo gate b ri le w
-  .exact uDfO geo gate b ri le w
-  .exact uDfQ geo gate b ri le w
-theorem uDdD {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ}
- (geo:Geo74 x) (gate:StableGuard63 x z) (fit:Fits60 x z) (low:x 4+x 5<=20272) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<283368000000) (mv:Move48 x z ee db dt du ix sl back) (bound:du<=db)
-  (boost0:0<=boost) (boostT:boost<=50*dt)
- (pr:shift76 x z db (2*dt+du) back dt boost):
-   Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back boost:=by
+   rcases OA with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+   .exact Ped RU gate b ri le w
+   .exact Pee RU gate b ri le w
+   .exact Imy RU gate b ri le w
+   .exact O4c RU gate b ri le w
+   .exact O4d RU gate b ri le w
+   .exact Sz7 RU gate b ri le w
+   .exact Sz8 RU gate b ri le w
+ .rcases alt75 with rr|⟨P,OA,⟨_,aux⟩,w⟩
+  .exact K4 base gate ri le rr
+  rcases OA with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  .exact Sz4 RU gate b ri le aux w
+  .exact Sz6 RU gate b ri le aux w
+  .exact Sz1 RU gate b ri le aux w
+  .exact Sz3 RU gate b ri le w
+  .exact Sz5 RU gate b ri le w
+  .exact Sz0 RU gate b ri le w
+  .exact Sz2 RU gate b ri le w
+theorem SyG {x:ℕ->ℚ} {z ee db dt du ix sl back Ov:ℚ}
+ (RU:Geo74 x) (gate:AMn x z) (SP:AZj x z) (low:x 4+x 5<=20272) (K7:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<283796000000) (mv:A1i x z ee db dt du ix sl back) (bound:du<=db)
+  (AIg:0<=Ov) (ASk:Ov<=50*dt)
+ (pr:AAl x z db (2*dt+du) back dt Ov):
+   Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back Ov:=by
  rcases pr with pr|pr
- case inr => exact nearMove76 gate mv boost0 pr
+ case inr=>exact K3 gate mv AIg pr
  rcases or_comm.mp pr with ⟨ri,le,w|w⟩|pr
- .exact movf16 geo gate fit mv bound boost0 boostT ri le w
- .exact movp16 geo gate fit mv bound boost0 boostT ri le w
- rcases pr with ⟨ri,le,⟨_,w⟩|⟨m,P,ne,lev,_,g,_,other⟩⟩|⟨ri,le,alt75⟩
- .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+ .exact O2Q RU gate SP mv bound AIg ASk ri le w
+ .exact O2U RU gate SP mv bound AIg ASk ri le w
+ rcases pr with ⟨ri,le,⟨_,w⟩|⟨m,P,ne,OA,_,g,_,other⟩⟩|⟨ri,le,alt75⟩
+ .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
   cases sel with
-  | psi => exact uCYR geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate spduo duo
-  | aux => exact uCYQ geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate spduo duo
-  | skip => exact uCYS geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate spduo duo
+  | WV=>exact SQ4 RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+  | aux=>exact SQ3 RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+  | skip=>exact SQ5 RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 AVX Ww
  .cases m with
-  | even => exact False.elim (ne rfl)
-  | g =>
+  | even=>exact False.elim (ne rfl)
+  | g=>
    have w:=(g rfl).2
-   rcases lev with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-   .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+   rcases OA with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+   .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
     cases sel with
-    | psi => exact uCYa geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate jw spduo duo
-    | aux => exact uCYZ geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate spduo duo
-    | skip => exact uCYb geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate jw spduo duo
-   .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+    | WV=>exact SRD RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+    | aux=>exact SRC RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | skip=>exact SRE RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+   .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
     cases sel with
-    | psi => exact uCYg geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate jw spduo duo
-    | aux => exact uCYf geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate spduo duo
-    | skip => exact uCYh geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate jw spduo duo
-   .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+    | WV=>exact SRJ RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+    | aux=>exact SRI RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | skip=>exact SRK RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+   .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
     cases sel with
-    | psi => exact uCYO geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate jw spduo duo
-    | aux => exact uCYN geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate spduo duo
-    | skip => exact uCYP geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate jw spduo duo
-   .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+    | WV=>exact SQ1 RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+    | aux=>exact SQ0 RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | skip=>exact SQ2 RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+   .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
     cases sel with
-    | psi => exact uCYX geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate jw spduo duo
-    | aux => exact uCYW geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate spduo duo
-    | skip => exact uCYY geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate jw spduo duo
-   .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+    | WV=>exact SRA RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+    | aux=>exact SQ9 RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | skip=>exact SRB RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+   .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
     cases sel with
-    | psi => exact uCYd geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate jw spduo duo
-    | aux => exact uCYc geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate spduo duo
-    | skip => exact uCYe geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate jw spduo duo
-   .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+    | WV=>exact SRG RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+    | aux=>exact SRF RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | skip=>exact SRH RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+   .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
     cases sel with
-    | psi => exact uCYL geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate jw spduo duo
-    | aux => exact uCYK geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate spduo duo
-    | skip => exact uCYM geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate jw spduo duo
-   .obtain ⟨sel,joint,cr,xr,sr,mix,band,_,prices,_,rebate,jw,_,spduo,duo⟩:=w
+    | WV=>exact SQy RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+    | aux=>exact SQx RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | skip=>exact SQz RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+   .obtain ⟨sel,joint,cr,xr,sr,mix,LN,_,Mh,_,AD0,jw,_,AVX,Ww⟩:=w
     cases sel with
-    | psi => exact uCYU geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate jw spduo duo
-    | aux => exact uCYT geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate spduo duo
-    | skip => exact uCYV geo gate fit mv bound boost0 boostT ri le joint cr xr sr mix band prices rebate spduo duo
-  | a =>
+    | WV=>exact SQ7 RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 jw AVX Ww
+    | aux=>exact SQ6 RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+    | skip=>exact SQ8 RU gate SP mv bound AIg ASk ri le joint cr xr sr mix LN Mh AD0 AVX Ww
+  | a=>
    have w:=other (by decide)
-   rcases lev with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-   .exact mova32 geo gate fit mv bound boost0 boostT ri le w
-   .exact mova64 geo gate fit mv bound boost0 boostT ri le w
-   .exact uCXq geo gate fit mv bound boost0 boostT ri le w
-   .exact uCXs geo gate fit mv bound boost0 boostT ri le w
-   .exact uCXt geo gate fit mv bound boost0 boostT ri le w
-   .exact uCXp geo gate fit mv bound boost0 boostT ri le w
-   .exact uCXr geo gate fit mv bound boost0 boostT ri le w
-  | p =>
+   rcases OA with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+   .exact O2M RU gate SP mv bound AIg ASk ri le w
+   .exact O2N RU gate SP mv bound AIg ASk ri le w
+   .exact SQX RU gate SP mv bound AIg ASk ri le w
+   .exact SQZ RU gate SP mv bound AIg ASk ri le w
+   .exact SQa RU gate SP mv bound AIg ASk ri le w
+   .exact SQW RU gate SP mv bound AIg ASk ri le w
+   .exact SQY RU gate SP mv bound AIg ASk ri le w
+  | p=>
    have w:=other (by decide)
-   rcases lev with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-   .exact movp32 geo gate fit mv bound boost0 boostT ri le w
-   .exact movp64 geo gate fit mv bound boost0 boostT ri le w
-   .exact uCYt geo gate fit mv bound boost0 boostT ri le w
-   .exact uCYv geo gate fit mv bound boost0 boostT ri le w
-   .exact uCYw geo gate fit mv bound boost0 boostT ri le w
-   .exact uCYs geo gate fit mv bound boost0 boostT ri le w
-   .exact uCYu geo gate fit mv bound boost0 boostT ri le w
-  | f =>
+   rcases OA with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+   .exact O2V RU gate SP mv bound AIg ASk ri le w
+   .exact O2W RU gate SP mv bound AIg ASk ri le w
+   .exact SRW RU gate SP mv bound AIg ASk ri le w
+   .exact SRY RU gate SP mv bound AIg ASk ri le w
+   .exact SRZ RU gate SP mv bound AIg ASk ri le w
+   .exact SRV RU gate SP mv bound AIg ASk ri le w
+   .exact SRX RU gate SP mv bound AIg ASk ri le w
+  | f=>
    have w:=other (by decide)
-   rcases lev with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-   .exact movf32 geo gate fit mv bound boost0 boostT ri le w
-   .exact movf64 geo gate fit mv bound boost0 boostT ri le w
-   .exact uCYG geo gate fit mv bound boost0 boostT ri le w
-   .exact uCYI geo gate fit mv bound boost0 boostT ri le w
-   .exact uCYJ geo gate fit mv bound boost0 boostT ri le w
-   .exact uCYF geo gate fit mv bound boost0 boostT ri le w
-   .exact uCYH geo gate fit mv bound boost0 boostT ri le w
- .rcases alt75 with rr|⟨P,lev,⟨_,aux⟩,w⟩
-  .exact nearPrice75 gate fit mv bound boost0 rr
-  rcases lev with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  .exact uCYC geo gate fit mv bound boost0 boostT ri le w
-  .exact uCYE geo gate fit mv bound boost0 boostT ri le aux w
-  .exact uCX9 geo gate fit mv bound boost0 boostT ri le aux w
-  .exact uCYB geo gate fit mv bound boost0 boostT ri le w
-  .exact uCYD geo gate fit mv bound boost0 boostT ri le w
-  .exact uCX8 geo gate fit mv bound boost0 boostT ri le w
-  .exact uCYA geo gate fit mv bound boost0 boostT ri le w
+   rcases OA with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+   .exact O2R RU gate SP mv bound AIg ASk ri le w
+   .exact O2S RU gate SP mv bound AIg ASk ri le w
+   .exact M8J RU gate SP mv bound AIg ASk ri le w
+   .exact SQv RU gate SP mv bound AIg ASk ri le w
+   .exact SQw RU gate SP mv bound AIg ASk ri le w
+   .exact SQt RU gate SP mv bound AIg ASk ri le w
+   .exact SQu RU gate SP mv bound AIg ASk ri le w
+ .rcases alt75 with rr|⟨P,OA,⟨_,aux⟩,w⟩
+  .exact K2 gate SP mv bound AIg ASk ri le rr
+  rcases OA with rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  .exact SQq RU gate SP mv bound AIg ASk ri le w
+  .exact SQs RU gate SP mv bound AIg ASk ri le aux w
+  .exact SP5 RU gate SP mv bound AIg ASk ri le aux w
+  .exact SQp RU gate SP mv bound AIg ASk ri le w
+  .exact SQr RU gate SP mv bound AIg ASk ri le w
+  .exact SP4 RU gate SP mv bound AIg ASk ri le w
+  .exact SQo RU gate SP mv bound AIg ASk ri le w
 variable {x:ℕ->ℚ} {z back:ℚ}
-theorem uBXe {P:ℤ} (hp:128<=P) (level:uwV P) (geo74:Geo74 x) (gate:StableGuard63 x z) (b:Plain53 x z) (ri:ufj x) (le:lossE x)
-  (ep73:P=128) (w:uiR .f P 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) 0 (x 23)):FitsBare69 x z:=by
+theorem RlH {P:ℤ} (hp:128<=P) (level:uwV P) (K6:Geo74 x) (gate:AMn x z) (b:BAw x z) (ri:ufj x) (le:AfX x)
+  (MDl:P=128) (w:uiR .f P 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) 0 (x 23)):Ayu x z:=by
  subst P
- exact (stf128 geo74 gate b ri le w).uBPO b.n3
+ exact (Imy K6 gate b ri le w).uBPO b.n3
 end ProximityPrize.SubmissionBinaryLower.ucl
