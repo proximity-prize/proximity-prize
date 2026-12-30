@@ -1,7 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Rates85AlignCore85
-import ProximityPrize.SubmissionBinaryLower.TJoinBase72
+import ProximityPrize.SubmissionBinaryLower.Rates85LocalJointG256Price72E
+import ProximityPrize.SubmissionBinaryLower.Rates85LongDueArc70
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf

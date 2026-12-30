@@ -24,37 +24,41 @@ set_option maxRecDepth 34000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 private theorem uDcQ:affineMoments 1048575 2758 15305 2759 = ![3807420,7000576240,0,7340625730569880,15185919480116439250,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ulX:affineMoments 1048575 2758 15305 15305 = ![38415561,319564004818,0,335086775135770258,3451225446020549987515,0,0,0]:=udB_m uDcQ (by decide +kernel)
-private theorem ulY:affineMoments 1048575 2758 15305 15306 = ![38418319,319606216008,0,335131036730522605,3451902869728234658350,0,0,0]:=udB_s ulX (by decide +kernel)
-theorem ufc:affineMoments 1048575 2758 15305 18064 = ![42221601,381313832118,3498385100,399836093300097558,4503416906673114083925,61203146147534769910,58367931128920,4825147173420]:=udB_t ulY (by decide +kernel)
+ uel _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
+private theorem ulX:affineMoments 1048575 2758 15305 15305 = ![38415561,319564004818,0,335086775135770258,3451225446020549987515,0,0,0]:=by
+ apply udB 1048575 2758 15305 2759 6273 0 2758 0 2759 0 0 (by decide) _ _ uDcQ
+ ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·decide +kernel
+private theorem ulY:affineMoments 1048575 2758 15305 15306 = ![38418319,319606216008,0,335131036730522605,3451902869728234658350,0,0,0]:=by
+ rw[show (15306:ℕ)=15305+1 by decide,momentsNext,ulX]
+ decide +kernel
+theorem ufc:affineMoments 1048575 2758 15305 18064 = ![42221601,381313832118,3498385100,399836093300097558,4503416906673114083925,61203146147534769910,58367931128920,4825147173420]:=by
+ apply udB 1048575 2758 15305 15306 1379 1 2758 2 2756 2 (-2) (by decide) _ _ ulY
+ ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·decide +kernel
 private theorem uBfC:affineMoments 1048575 2757 15301 2758 = ![3804661,6992966918,0,7332646789558391,15163913560806752588,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ulS:affineMoments 1048575 2757 15301 15302 = ![38394741,319324097414,0,334835214275622263,3447948443698766589260,0,0,0]:=udB_m uBfC (by decide +kernel)
-private theorem ulT:affineMoments 1048575 2757 15301 18058 = ![42195265,380970496956,3494581818,399476080690011801,4498138460144151640223,61120119438810730025,58288750603720,4818154206502]:=udB_t ulS (by decide +kernel)
-theorem ufa:affineMoments 1048575 2757 15301 18059 = ![42195265,380970496956,3494581818,399476080690011801,4498138460144151640223,61120119438810730025,58288750603720,4818154206502]:=udB_s ulT (by decide +kernel)
+ uel _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
+private theorem ulS:affineMoments 1048575 2757 15301 15302 = ![38394741,319324097414,0,334835214275622263,3447948443698766589260,0,0,0]:=by
+ apply udB 1048575 2757 15301 2758 6272 0 2757 0 2758 0 0 (by decide) _ _ uBfC
+ ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·decide +kernel
+private theorem ulT:affineMoments 1048575 2757 15301 18058 = ![42195265,380970496956,3494581818,399476080690011801,4498138460144151640223,61120119438810730025,58288750603720,4818154206502]:=by
+ apply udB 1048575 2757 15301 15302 1378 1 2756 2 2756 2 (-2) (by decide) _ _ ulS
+ ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·decide +kernel
+theorem ufa:affineMoments 1048575 2757 15301 18059 = ![42195265,380970496956,3494581818,399476080690011801,4498138460144151640223,61120119438810730025,58288750603720,4818154206502]:=by
+ rw[show (18059:ℕ)=18058+1 by decide,momentsNext,ulT]
+ decide +kernel
 def priceWitness (q:ℕ):CapWitness:=
- ⟨true,820,10921662576,165,155,428010,8434022470,(if q=1 then 19353587894 else 34491266835),0,0⟩
-theorem priced (q:ℕ) (hq:q=1\/q=2):
-  uhe.allowance 5147 26337 28157397363 224790406 q (672289540*q)
+ ⟨true,733,10921662576,165,170,427915,7530627955,(if q=1 then 18450193379 else 33136175063),0,0⟩
+theorem priced (q:ℕ) (hq:q=1∨q=2):
+  uhe.allowance 5147 26337 28157397363 227712682 q (672289540*q)
    (5936200000000000000*q) (priceWitness q)=true:=by
  rcases hq with rfl | rfl<;>decide +kernel
-theorem uA5J:rankKerD 5147 2758=57005194718/\localMoment 5147 2758=253180551118882:=
- ubt.ubs' (by decide +kernel)
-theorem uA5I:rankKerD 5147 2757=56989091485/\localMoment 5147 2757=253086142704316:=
- ubt.ubs' (by decide +kernel)
-theorem uA5K:rankKerD 5148 2758=57029791573/\localMoment 5148 2758=253326737526395:=
- ubt.ubs' (by decide +kernel)
-theorem uA5H:rankKerD 5146 2757=56964507683/\localMoment 5146 2757=252940066064483:=
- ubt.ubs' (by decide +kernel)
-theorem uA6Z:rankKerD 6406 2758=92341608150/\localMoment 6406 2758=485873383415007:=
- ubt.ubs' (by decide +kernel)
-theorem uA6X:rankKerD 6404 2757=92251381894/\localMoment 6404 2757=485242115822807:=
- ubt.ubs' (by decide +kernel)
-theorem uA6S:rankKerD 6295 2758=88874655684/\localMoment 6295 2758=461175468915366:=
- ubt.ubs' (by decide +kernel)
-theorem uA6R:rankKerD 6292 2757=88755853550/\localMoment 6292 2757=460350329335351:=
- ubt.ubs' (by decide +kernel)
 end ProximityPrize.SubmissionBinaryLower.uAQe
 namespace ProximityPrize.SubmissionBinaryLower.uAQe
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -79,44 +83,44 @@ set_option maxRecDepth 34000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 private def _cfg : UgZCore.Cfg :=
-  ⟨5147,2758,1259,1148,1,15305,26337,28164830917,227086427,696525365,696641201,5936200000000000000,false,0,3,⟨true,820,10924509619,165,155,428010,8519981799,19442394266,0,0⟩,⟨true,820,10924509619,165,155,428010,8519981799,34625899928,0,0⟩,42221601,381313832118,3498385100,399836093300097558,4503416906673114083925,61203146147534769910,58367931128920,4825147173420,42195265,380970496956,3494581818,399476080690011801,4498138460144151640223,61120119438810730025,58288750603720,4818154206502,57005194718,253180551118882,56989091485,253086142704316,56964507683,252940066064483,57029791573,253326737526395,56964507683,252940066064483,92341608150,485873383415007,92251381894,485242115822807,88874655684,461175468915366,88755853550,460350329335351⟩
+  ⟨5135,2758,1207,1132,0,15305,26337, 28133708813, 229459229,717489493,717605329,5936200000000000000,true,182894620683,3,⟨true,739,10003042213,180,171,427914,7588278530,17589223591,0,0⟩,⟨true,739,10003042213,180,171,427914,7588278530,31385410153,0,0⟩,42221601,381313832118,3498385100,399836093300097558,4503416906673114083925,61203146147534769910,58367931128920,4825147173420,42195265,380970496956,3494581818,399476080690011801,4498138460144151640223,61120119438810730025,58288750603720,4818154206502,56710462784,251430740848846,56694449851,251336966784800,56669932229,251191570541547,56710462784,251430740848846,56645420122,251046230926314,90334346998,471527804032607,90245466086,470910734685015,88010845198,455081125692482,87892780864,454264013529487⟩
 abbrev affineWeight := _cfg.affineWeight
 abbrev rawMargin := _cfg.rawMargin
 abbrev udx := _cfg.udx
 private theorem _cert : UgZCore.Cert _cfg :=
-  ⟨ufc, ufa, (by decide +kernel), (by decide +kernel), (.inl rfl), by decide +kernel, uA5J, uA5I, uA5H, uA5K, uA5H, uA6Z, uA6X, uA6S, uA6R⟩
-private theorem _aw : _cfg.checkAW 18940410225 2758 18935167350 2757 20482190295 (-2518) (-222) (-2516) = true := by decide +kernel
-private theorem _rm10 : _cfg.checkRM 1 5 0 (-8486589033726925259088) 29389691216118709 68485122300361736 34238931328036358 (-32461700092974404) 3556605238866 (-2649020679435102) = true := by decide +kernel
-private theorem _rm11 : _cfg.checkRM 1 42 0 (-8487224977478437946482) 29389689654893904 68485473302193292 34239284149069262 (-32460115259383378) 3908860666756 (-2649149978962368) = true := by decide +kernel
-private theorem _rm12 : _cfg.checkRM 1 42 37 (-8487713173445978150419) 29389560355366638 68485827638764104 34239638485640074 (-32460084019225030) 4262915794700 (-2648891239186402) = true := by decide +kernel
-private theorem _rm20 : _cfg.checkRM 2 10 0 (-16973178055271380147036) 58779382390042153 136970244502399294 68477862606916142 (-64923400139342640) 7113210473232 (-5298041355066922) = true := by decide +kernel
-private theorem _rm21 : _cfg.checkRM 2 84 0 (-16974449942774405521824) 58779379267592543 136970946506062406 68478568248981950 (-64920230472160588) 7817721329012 (-5298299954121454) = true := by decide +kernel
-private theorem _rm22 : _cfg.checkRM 2 84 74 (-16975426334709485929698) 58779120668538011 136971655179204030 68479276922123574 (-64920167991843892) 8525831584900 (-5297782474569522) = true := by decide +kernel
-theorem cross_pass (q:ℕ) (hq:q=1\/q=2) (t n₀ n₁ n₃ E tau:ℤ)
-  (hn0:0<=n₀) (hn1:0<=n₁) (hv:0<=n₃) (he:0<=E) (hz:0<=tau)
-  (plane:t+2*(n₀+n₁)<=529289) (ec:E+3*n₃<=285944)
-  (tight42:1000*t+1317*(n₀+n₁)<=321973000+1145*n₃) (upper:t<=426595) (ht:tau<=t)
-  (saved:1000000*t+2434298*n₀+1217079*n₁-1122903*n₃-74742*tau+31034*E<295232*1000000)
-  (row:289247*1000000<=1000000*t+2325379*n₀+1162566*n₁-1100485*n₃-89951*tau+135*E):
+  ⟨ufc, ufa, (by decide +kernel), (by decide +kernel), (.inr (by decide +kernel)), by decide +kernel, (ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)), (ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)), (ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)), (ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)), (ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)), (ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)), (ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)), (ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)), (ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel))⟩
+private theorem _aw : _cfg.checkAW 18940410225 2758 18935167350 2757 20227823127 (-2414) (-150) (-2414) = true := by decide +kernel
+private theorem _rm10 : _cfg.checkRM 1 5 0 (-8756345533487589852432) 30274278152572629 70356092788669822 35174111420606012 (-33304589606951790) 43848349832 (-2728753170103198) = true := by decide +kernel
+private theorem _rm11 : _cfg.checkRM 1 42 0 (-8756961676793441410290) 30274276591347824 70356429156135726 35174449602375944 (-33303027303022328) 383844015682 (-2728882469630464) = true := by decide +kernel
+private theorem _rm12 : _cfg.checkRM 1 42 37 (-8757414077848338135315) 30274147291820558 70356768857677402 35174789303917620 (-33303006194807228) 723545557358 (-2728623729854498) = true := by decide +kernel
+private theorem _rm20 : _cfg.checkRM 2 10 0 (-17512691054771581213404) 60548556262949993 140712185479280186 70348222792187810 (-66609179167484940) 87696699664 (-5457506336403114) = true := by decide +kernel
+private theorem _rm21 : _cfg.checkRM 2 84 0 (-17513923341383284329120) 60548553140500383 140712858214211994 70348899155727674 (-66606054559626016) 767688031364 (-5457764935457646) = true := by decide +kernel
+private theorem _rm22 : _cfg.checkRM 2 84 74 (-17514828143493077779170) 60548294541445851 140713537617295346 70349578558811026 (-66606012343195816) 1447091114716 (-5457247455905714) = true := by decide +kernel
+theorem cross_pass (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau:ℤ)
+  (hn0:0≤n₀) (hn1:0≤n₁) (hv:0≤n₃) (he:0≤E) (hz:0≤tau)
+  (plane:t+2*(n₀+n₁)≤531379) (ec:E+3*n₃≤289394)
+  (tight42:1000*t+1317*(n₀+n₁)≤322671000+1145*n₃) (upper:t≤428621) (ht:tau≤t)
+  (saved:1000000*t+2434298*n₀+1217079*n₁-1122903*n₃-74742*tau+31034*E<295738*1000000)
+  (row:289352*1000000≤1000000*t+2325379*n₀+1162566*n₁-1100485*n₃-89951*tau+135*E):
   udx q t n₀ n₁ n₃ E tau:=by
  refine ⟨?_,?_,?_,?_,?_⟩
- . apply UgZCore.aw1_of_check _aw; linarith only[row,hn0,hn1,hv,he,hz,ec,tight42,upper,ht,plane,saved]
- . apply UgZCore.aw2_of_check _aw; linarith only[row,hn0,hn1,hv,he,hz,ec,tight42,upper,ht,plane,saved]
- . rcases hq with rfl | rfl
-   . rw [UgZCore.rawMargin_of_check _rm10]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane,saved]
-   . rw [UgZCore.rawMargin_of_check _rm20]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane,saved]
- . rcases hq with rfl | rfl
-   . rw [UgZCore.rawMargin_of_check _rm11]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane,saved]
-   . rw [UgZCore.rawMargin_of_check _rm21]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane,saved]
- . rcases hq with rfl | rfl
-   . rw [UgZCore.rawMargin_of_check _rm12]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane,saved]
-   . rw [UgZCore.rawMargin_of_check _rm22]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane,saved]
-theorem ugZ {u₀ u₁:I->K} {q:ℕ} (hq:q=1\/q=2)
+ · apply UgZCore.aw1_of_check _aw; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane,saved]
+ · apply UgZCore.aw2_of_check _aw; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane,saved]
+ · rcases hq with rfl | rfl
+   · rw [UgZCore.rawMargin_of_check _rm10]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane,saved]
+   · rw [UgZCore.rawMargin_of_check _rm20]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane,saved]
+ · rcases hq with rfl | rfl
+   · rw [UgZCore.rawMargin_of_check _rm11]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane,saved]
+   · rw [UgZCore.rawMargin_of_check _rm21]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane,saved]
+ · rcases hq with rfl | rfl
+   · rw [UgZCore.rawMargin_of_check _rm12]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane,saved]
+   · rw [UgZCore.rawMargin_of_check _rm22]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane,saved]
+theorem ugZ {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   (f:Model u₀ u₁ q) (window:ResidualWindow f)
-  (kcap: ∀ i,f.k i<=3) (hi:f.WF<=5669469) (n3:(three f).card<=95315)
+  (kcap: ∀ i,f.k i≤3) (hi:f.WF≤5671495) (n3:(three f).card≤96465)
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
-  (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
+  (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<82131)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<83001)
   (pass:udx q ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) d.natDegree):
-  FamilyPayment u₀ u₁ q S P Az (5936200000000000000*q+2097152*(42*q)):= UgZCore.ugZ _cert rfl rfl hq f window kcap hi n3 d red S P Az native gap pass
+  FamilyPayment u₀ u₁ q S P Az (5936200000000000000*q+2097152*(42*q)):= UgZ7VCore.ugZ _cert rfl rfl hq f window kcap hi n3 d red S P Az native gap pass

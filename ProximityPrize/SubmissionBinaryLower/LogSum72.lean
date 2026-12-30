@@ -93,8 +93,7 @@ theorem uCT2 (data:A.TerminalData B r) (input:NativeInputs A r)
     let v:=udQ D x
     let d:=ord x (rationalDerivative f/f)
     27*ord x (ext (planeMap cut))+16*ord x (ext (planeMap pole))-32*ord x (ext (planeMap root))≤9*k+7*r-2*e-2*w-9*g+17*i-22*v+9*d+2*(ord x Λ+ord x l) ∧
-    0≤7*k+7*r-6*e-3*w-7*g+48*i-8*b-20*v+7*d+3*(ord x Λ+ord x l)+
-      35*ord x (ext (planeMap B.den)):=by
+    0≤9*k+8*r-5*e-3*w-9*g+21*i-24*v+9*d+3*(ord x Λ+ord x l):=by
    obtain ⟨kind,site⟩:=ujT D input.cap x
    obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
      input.Tn input.norm input.width input.cap input.primitive x site

@@ -51,6 +51,7 @@ open ProximityPrize.SubmissionBinaryLower.Ar85
 open ProximityPrize.SubmissionBinaryLower.ue5
 open ProximityPrize.SubmissionBinaryLower.IntSum67.Hdr74
 open ProximityPrize.SubmissionBinaryLower.IntSum67.ubO
+
 section ProofsCompanionHaX68
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
@@ -58,9 +59,11 @@ set_option linter.unusedVariables false
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 open ucs
 set_option maxRecDepth 19000
+
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 end ProofsCompanionHaX68
+
 section ProofsCompanionCharge71
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 open scoped Classical BigOperators
@@ -81,111 +84,114 @@ def ufY (c:Tag) (flag active flat pure fine even alt deeper top:Bool) (tier:SecT
  | .nr => if alt then (if flat then (if pure then (if fine then (if even then (if deeper then (if top then 14293454964*k-2250752174*l-17382068852*s+4456381378*a+8691034426*d-1992819472*o-4456381378*z+50321516179*i-7066027454*b+640372456*yy+4065023026*P-148966949*R+320186228*v else (match tier with | .two => 1*k-1*l+1*a+2*d-1*o-1*z+4*i+3*sec | .four => 1*k-1*l+1*a+2*d-1*o-1*z+4*i+3*sec | .eight => 1089*k-265*l-1086*s+269*a+618*d-155*o-269*z+3789*i-431*b+166*yy+137*P-71*R+3*H+83*v+68*sec | .full => 3*k-4*s+3*a+3*d-3*z+14*i+3*P+2*T+1*Pay )) else 597*k-107*l-607*s+159*a+307*d-85*o-159*z+2076*i-290*b+38*yy+99*P-1*R+45*T+19*v+20*Pay) else 1*k-1*l+1*a+5*d-1*z+10*i-3*b+4*yy+1*P-1*R+3*H+2*T+2*v+6*sec) else 0) else 16*k-2*l-17*s+6*a+10*d+1*o-6*z+60*i-9*b+6*yy+7*P-1*R+16*H+6*T+3*v+3*Pay) else 0) else if flat then (if pure then (if fine then 67*k-11*l-77*s+18*a+38*d-8*o-18*z+234*i-54*b+10*yy+12*P-1*R+58*H+5*v else 17*k-4*l-13*s+4*a+8*d+1*o-4*z+80*i-25*b+6*yy+4*P-2*R+32*H+6*T+3*v+3*Pay) else 0) else 3*k-2*s+a-z+10*i+2*T+Pay
  | .nq => if alt then (if flat then (if pure then (if fine then (if even then 0 else 5*k-6*l-6*s+6*a+13*d-1*o-5*z+24*i-2*b+4*yy+7*P-4*R+11*H+5*w+23*sec) else (if even then 98*k-35*l-113*s+45*a+56*d+25*o-45*z+392*i+106*P-59*R+42*H+28*T+60*w+9*Pay else 15*k-8*l-11*s+1*a+13*d-1*o-1*z+66*i-21*b+11*P-6*R+38*H+2*T+7*w+1*Pay)) else 0) else 0) else if flat then (if pure then (if fine then (if even then (if deeper then 14*k-5*l-19*s+7*a+6*d+3*o-7*z+49*i+12*P-8*R+6*H+8*w else 104*k-25*l-89*s+25*a+49*d-19*o-25*z+351*i-32*b+11*P-4*R+8*T+6*w+4*Pay) else 0) else (if even then 0 else 0)) else 0) else 0
  | _ => 0
+
 theorem uAra {c:Tag} {flag active flat pure fine even alt deeper top:Bool} {tier:SecTier73} {Pay sec:ℤ} (r:Cell c o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)
     (p:Prior c k l s a d o i b yy P R H T v)
     (det0:ulN c flag active (k+4*H) o l a g yy R T v w fee)
-    (local66:e=1→i=0→a=1->∀ j:ℤ,h=4*j->2*j<m→m<=1)
-    (common:c.zero=false→d+2*min g g₁<=P) (root:u2s c flat R T Pay /\ ((c=.nq\/c=.nr)->uwk flat pure fine R T Pay))
-    (hard72:e=1→i=0->∀ j:ℤ,o=2*j→m<=a\/2*m<=h)
-    (exc0:0<=exc) (exc1:e=1→i=0->H=0->0<a->1<=exc)
-    (more:(g₁=0\/zd=0) /\ (if even then (g₁-zd)%2=0 /\ g₁%2=0 else g₁-(g₁-zd)%2<=sec /\ g₁-g₁%2<=sec))
-    (layer73:fine=true->if deeper then (R-T)%32=0 /\ (if top then (R-T)%64=0 else R-T-(R-T)%64<=Pay) else R-T-(R-T)%32<=Pay)
-    (more73:even=true->utv tier g₁ zd sec):
-    0 <= ufY c flag active flat pure fine even alt deeper top tier k l s a d o (a%2) i b yy P R H T v w fee Pay exc sec := by
-  have pole0:e=1→i=0→a=1->h=0→m<=1:=by
+    (local66:e=1→i=0→a=1→∀ j:ℤ,h=4*j→2*j<m→m≤1)
+    (common:c.zero=false→d+2*min g g₁≤P) (root:u2s c flat R T Pay ∧ ((c=.nq∨c=.nr)→uwk flat pure fine R T Pay))
+    (hard72:e=1→i=0→∀ j:ℤ,o=2*j→m≤a∨2*m≤h)
+    (exc0:0≤exc) (exc1:e=1→i=0→H=0→0<a→1≤exc)
+    (more:(g₁=0∨zd=0) ∧ (if even then (g₁-zd)%2=0 ∧ g₁%2=0 else g₁-(g₁-zd)%2≤sec ∧ g₁-g₁%2≤sec))
+    (layer73:fine=true→if deeper then (R-T)%32=0 ∧ (if top then (R-T)%64=0 else R-T-(R-T)%64≤Pay) else R-T-(R-T)%32≤Pay)
+    (more73:even=true→utv tier g₁ zd sec):
+    0 ≤ ufY c flag active flat pure fine even alt deeper top tier k l s a d o (a%2) i b yy P R H T v w fee Pay exc sec := by
+  have pole0:e=1→i=0→a=1→h=0→m≤1:=by
    intro en iz an hn
    by_contra! hm
    exact (not_le.mpr hm) (local66 en iz an 0 (by clear * - hn;omega) (by omega))
+
   cases c with
   | nq =>
     have site:=root.2 (Or.inl rfl)
     cases alt
-    .cases flat
-     .exact le_refl (0:ℤ)
+    ·cases flat
+     ·exact le_refl (0:ℤ)
      cases pure
-     .exact le_refl (0:ℤ)
+     ·exact le_refl (0:ℤ)
      cases fine
-     .cases even
-      .exact le_refl (0:ℤ)
-      .exact le_refl (0:ℤ)
-     .cases even
-      .exact le_refl (0:ℤ)
-      .have level:=layer73 rfl
+     ·cases even
+      ·exact le_refl (0:ℤ)
+      ·exact le_refl (0:ℤ)
+     ·cases even
+      ·exact le_refl (0:ℤ)
+      ·have level:=layer73 rfl
        cases deeper
-       .exact uDBx r p exc exc0 exc1 Pay (site.2 rfl rfl) level more.1 more.2 hard72 (common rfl) local66 pole0
-       .exact uDBy r p exc exc0 exc1 (site.2 rfl rfl) level.1 more.1 more.2 hard72 (common rfl) local66 pole0
-    .cases flat
-     .exact le_refl (0:ℤ)
+       ·exact uDBx r p exc exc0 exc1 Pay (site.2 rfl rfl) level more.1 more.2 hard72 (common rfl) local66 pole0
+       ·exact uDBy r p exc exc0 exc1 (site.2 rfl rfl) level.1 more.1 more.2 hard72 (common rfl) local66 pole0
+    ·cases flat
+     ·exact le_refl (0:ℤ)
      cases pure
-     .exact le_refl (0:ℤ)
+     ·exact le_refl (0:ℤ)
      cases fine
-     .cases even
-      .exact uBCp r p exc exc0 exc1 Pay site.1.2 (site.2 rfl rfl) (common rfl) local66 pole0
-      .exact uDBw r p exc exc0 exc1 Pay site.1.2 (site.2 rfl rfl) more.1 more.2 hard72 (common rfl) local66 pole0
-     .cases even
-      .exact uDBp r p exc exc0 exc1 sec more.1 more.2.2 (site.2 rfl rfl) (common rfl) local66 pole0
-      .exact le_refl (0:ℤ)
+     ·cases even
+      ·exact uBCp r p exc exc0 exc1 Pay site.1.2 (site.2 rfl rfl) (common rfl) local66 pole0
+      ·exact uDBw r p exc exc0 exc1 Pay site.1.2 (site.2 rfl rfl) more.1 more.2 hard72 (common rfl) local66 pole0
+     ·cases even
+      ·exact uDBp r p exc exc0 exc1 sec more.1 more.2.2 (site.2 rfl rfl) (common rfl) local66 pole0
+      ·exact le_refl (0:ℤ)
   | nr =>
     have site:=root.2 (Or.inr rfl)
     cases alt
-    .cases flat
-     .exact uDBz r p Pay site.1 (common rfl) hard72
+    ·cases flat
+     ·exact uDBz r p Pay site.1 (common rfl) hard72
      cases pure
-     .exact le_refl (0:ℤ)
+     ·exact le_refl (0:ℤ)
      cases fine
-     .exact uDBm r p Pay site.1.2 (site.2 rfl rfl) (common rfl) local66
-     .exact u5J r p (site.2 rfl rfl) (common rfl) local66
-    .cases flat
-     .exact le_refl (0:ℤ)
+     ·exact uDBm r p Pay site.1.2 (site.2 rfl rfl) (common rfl) local66
+     ·exact u5J r p (site.2 rfl rfl) (common rfl) local66
+    ·cases flat
+     ·exact le_refl (0:ℤ)
      cases pure
-     .exact uDBs r p Pay site.1.1 site.1.2 (common rfl) local66
+     ·exact uDBs r p Pay site.1.1 site.1.2 (common rfl) local66
      cases fine
-     .exact le_refl (0:ℤ)
+     ·exact le_refl (0:ℤ)
      cases even
-     .exact uDBr r p sec more.1 more.2.2 (site.2 rfl rfl) (common rfl) local66
-     .have m73:=more73 rfl
+     ·exact uDBr r p sec more.1 more.2.2 (site.2 rfl rfl) (common rfl) local66
+     ·have m73:=more73 rfl
       have q73:=layer73 rfl
       cases deeper
-      .exact uDB4 r p more.1 more.2 (site.2 rfl rfl) Pay q73 (common rfl) hard72 local66
+      ·exact uDB4 r p more.1 more.2 (site.2 rfl rfl) Pay q73 (common rfl) hard72 local66
       cases top
-      .cases tier
-       .exact uDB1 r p more.1 more.2 q73.1 Pay q73.2 sec m73 (common rfl) hard72 local66
-       .exact uDB2 r p more.1 more.2 q73.1 Pay q73.2 sec m73 (common rfl) hard72 local66
-       .exact uDB3 r p more.1 more.2 q73.1 Pay q73.2 sec m73 (common rfl) hard72 local66
-       .exact uDB0 r p more.1 more.2 q73.1 Pay q73.2 sec m73 (common rfl) hard72 local66
-      .exact uDB5 r p more.1 more.2 q73.2 (common rfl) hard72 local66
+      ·cases tier
+       ·exact uDB1 r p more.1 more.2 q73.1 Pay q73.2 sec m73 (common rfl) hard72 local66
+       ·exact uDB2 r p more.1 more.2 q73.1 Pay q73.2 sec m73 (common rfl) hard72 local66
+       ·exact uDB3 r p more.1 more.2 q73.1 Pay q73.2 sec m73 (common rfl) hard72 local66
+       ·exact uDB0 r p more.1 more.2 q73.1 Pay q73.2 sec m73 (common rfl) hard72 local66
+      ·exact uDB5 r p more.1 more.2 q73.2 (common rfl) hard72 local66
   | eb => exact le_refl (0:ℤ)
   | ns =>
     cases alt
-    .exact le_refl (0:ℤ)
-    .exact r73ns r p (common rfl)
+    ·exact le_refl (0:ℤ)
+    ·exact r73ns r p (common rfl)
   | pb =>
     cases alt
-    .exact uDBv r p
-    .exact r72pb r p
+    ·exact uDBv r p
+    ·exact r72pb r p
   | qa => exact le_refl (0:ℤ)
   | qb => exact r71qb r p
   | four =>
     cases flag
-    .exact uDBt r p det0
-    .exact uDBo r p det0
+    ·exact uDBt r p det0
+    ·exact uDBo r p det0
   | eight =>
     cases active
-    .exact uDB7 r p det0
-    .cases flag
-     .exact uDB6 r p det0
-     .exact le_refl (0:ℤ)
+    ·exact uDB7 r p det0
+    ·cases flag
+     ·exact uDB6 r p det0
+     ·exact le_refl (0:ℤ)
   | ha =>
     cases flag
-    .cases alt
-     .exact r73haX r p det0
-     .exact le_refl (0:ℤ)
-    .cases alt
-     .exact r71haU r p det0
-     .exact r73haU r p det0
+    ·cases alt
+     ·exact r73haX r p det0
+     ·exact le_refl (0:ℤ)
+    ·cases alt
+     ·exact r71haU r p det0
+     ·exact r73haU r p det0
   | lg => exact le_refl (0:ℤ)
   | _ => exact le_refl (0:ℤ)
-theorem uCMk {F:Type} (c:Tag) (flag active flat pure fine even alt deeper top:Bool) (tier:SecTier73) (set:Finset F) (k l s a d o z i b yy P R H T v w fee Pay exc sec:F->ℤ):
+
+theorem uCMk {F:Type} (c:Tag) (flag active flat pure fine even alt deeper top:Bool) (tier:SecTier73) (set:Finset F) (k l s a d o z i b yy P R H T v w fee Pay exc sec:F→ℤ):
     (∑ x∈set,ufY c flag active flat pure fine even alt deeper top tier (k x) (l x) (s x) (a x) (d x) (o x) (z x) (i x) (b x) (yy x) (P x) (R x) (H x) (T x) (v x) (w x) (fee x) (Pay x) (exc x) (sec x))=
     ufY c flag active flat pure fine even alt deeper top tier (∑ x∈set,k x) (∑ x∈set,l x) (∑ x∈set,s x) (∑ x∈set,a x) (∑ x∈set,d x) (∑ x∈set,o x) (∑ x∈set,z x)
      (∑ x∈set,i x) (∑ x∈set,b x) (∑ x∈set,yy x) (∑ x∈set,P x) (∑ x∈set,R x) (∑ x∈set,H x) (∑ x∈set,T x)
@@ -219,10 +225,11 @@ theorem uCMk {F:Type} (c:Tag) (flag active flat pure fine even alt deeper top:Bo
         cases fine
         all_goals cases even <;> cases deeper
     all_goals cases alt
-  all_goals simp only[ufY,Bool.false_eq_true,ite_false,ite_true,Finset.sum_const_zero,Finset.sum_add_distrib,Finset.sum_sub_distrib,<-Finset.mul_sum]
+  all_goals simp only[ufY,Bool.false_eq_true,ite_false,ite_true,Finset.sum_const_zero,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum]
+
 theorem uCMj (c:Tag) (flag active flat pure fine even alt deeper top:Bool) (tier:SecTier73) (k l s a d o z i b yy P R H T v w fee Pay exc sec j V₀ W₀ F₀ E₀ X₀ S₀:ℤ)
-    (r:0<=ufY c flag active flat pure fine even alt deeper top tier k l s a d o z i b yy P R H T v w fee Pay exc sec) (ij:i<=j) (vv:v<=V₀) (ww:w<=W₀) (ff:fee<=F₀) (ef:Pay<=E₀) (ex:exc<=X₀) (se:sec<=S₀):
-    0<=ufY c flag active flat pure fine even alt deeper top tier k l s a d o z j b yy P R H T V₀ W₀ F₀ E₀ X₀ S₀:=by
+    (r:0≤ufY c flag active flat pure fine even alt deeper top tier k l s a d o z i b yy P R H T v w fee Pay exc sec) (ij:i≤j) (vv:v≤V₀) (ww:w≤W₀) (ff:fee≤F₀) (ef:Pay≤E₀) (ex:exc≤X₀) (se:sec≤S₀):
+    0≤ufY c flag active flat pure fine even alt deeper top tier k l s a d o z j b yy P R H T V₀ W₀ F₀ E₀ X₀ S₀:=by
   cases c
   case' pb => cases alt
   case' qa => cases alt<;>cases flat
@@ -253,8 +260,10 @@ theorem uCMj (c:Tag) (flag active flat pure fine even alt deeper top:Bool) (tier
         all_goals cases even <;> cases deeper
     all_goals cases alt
   all_goals simp only[ufY,Bool.false_eq_true,ite_false,ite_true] at *<;>omega
+
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 end ProofsCompanionCharge71
+
 section ProofsCompanionHaXPlus67
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
@@ -265,26 +274,26 @@ set_option maxRecDepth 19000
 private def bKA:=tree85 jP (fun i=>[jGCr,jGNH,jGzf,jGzg,jGW7,jGzh,jGzi,jGzj,jGzk,jGW8,jGzl,jGzm,jGzn,jGzo,jGW9,jGXA,jGzp,jGXB,jGzq,jGzr].getD i jGCr) (fun i=>[(wL5),(wAb),((fun t=>jD (t%268435456) (t >>> 28))),(wEA),(wDF),(wBM),(wPt),(wBC),(wT5),(wAa),(wD8),(wYQ),(waU),(wDS),(wB1),(wAN),(wJu),(wDE),(wTj),(wAy),(wGq),(wHH),(wFb),(wC7),(wCY),(wH9),(wLG),(wB8),(wBs),(wC4),(wRY),(wHZ),(wCT),(wBq),(wEK),(wAX),(wIJ),(wVs),(wTs),(way),(wJE),(wDe),(wEM),(wKU),(wVl),(wT0),(wAD),(wNA),(wEV),(wK1),(wEe),(wGw),(wCm),(wK),(wHg),(wBN),(wE0),(wA2),(wAJ),(wGp),(wHJ),(wT),(wVc),(wGM),(wEk),(wQ9),(wBO),(wU),(wCJ),(wGe),(wCH),(wBU),(wA9),(wX),(wD6),(wAT),(wEX),(wL9),(wAA),(wCz),(wAC),(wM),(wDG),(wBJ),(wCS),(wC0),(wF6),(wU6),(wFE),(wPr),(wDb),(wCo),(wS),(wBg),(wBY),(wAs),(wDL),(wE4),(waX),(wAd),(wCa),(wCr),(wAH),(wCQ),(wDJ),(wDT),(wBK),(wAe),(wAM),(wI0),(wEc),(wA0)].getD i (wL5)) (wL5) 7 5 7
 set_option maxHeartbeats 140000000 in
 private theorem uDly {k l s a d o z i b yy R H T v w g e m π₀ xr yr uu zz rA rB rD rE rF fee:ℤ}
- (d3:0<= i)
- (j:0<= b)
- (x:0<= -i+e)
- (B:0<= H)
- (N:0<= 1-i-H)
- (b5:0<= a)
- (I:0<= a-z)
- (d0:0<= z)
- (b0:0<= 1-z)
- (e4:0<= m)
+ (d3:0≤ i)
+ (j:0≤ b)
+ (x:0≤ -i+e)
+ (B:0≤ H)
+ (N:0≤ 1-i-H)
+ (b5:0≤ a)
+ (I:0≤ a-z)
+ (d0:0≤ z)
+ (b0:0≤ 1-z)
+ (e4:0≤ m)
  (d5:bZAT o g m)
- (C:0<= k+2*i-m)
- (g5:0<= -2*d+o)
- (p:0<= 1+2*d-o)
+ (C:0≤ k+2*i-m)
+ (g5:0≤ -2*d+o)
+ (p:0≤ 1+2*d-o)
  (a2:bZDN a d o i)
- (E:0<= g)
- (t:0<= yy)
- (q:0<= -l+2*s-o)
- (h1:0<= -d+o-z+i)
- (L:0<= k+3*i+T)
+ (E:0≤ g)
+ (t:0≤ yy)
+ (q:0≤ -l+2*s-o)
+ (h1:0≤ -d+o-z+i)
+ (L:0≤ k+3*i+T)
  (e5:bZm l i m)
  (A:bZAI o g m a i R)
  (Xh:bZG s yy R T g)
@@ -295,35 +304,35 @@ private theorem uDly {k l s a d o z i b yy R H T v w g e m π₀ xr yr uu zz rA 
  (h:bZh l a o R g yr)
  (Q:bZAs a o R T g uu)
  (a5:bZBJ a o R T g uu)
- (F:0<= a-o-yy+R-g+zz)
+ (F:0≤ a-o-yy+R-g+zz)
  (c4:bZF3 a o yy R g zz)
  (f4:bZ9 xr yr)
  (d4:bZAR xr yr)
  (c1:bZAC xr yr)
  (c7:bZAZ uu zz yr)
- (J:0<= 2+yy+v-g)
- (b9:0<= 2+2*w)
+ (J:0≤ 2+yy+v-g)
+ (b9:0≤ 2+2*w)
  (g7:bZBE k s a d o z i b)
  (g0:bZC1 k l s a d o z i b yy H v)
  (G:bZEK k l s a d z i b yy v)
  (j2:bZHU k s a d z i b yy v)
  (a6:bZC5 k s a d z i b yy v)
- (s2:0<= rA)
- (S:0<= 2-rA)
- (V:0<= yy+v-g+rA)
- (h9:0<= 2-rB)
- (c6:0<= 2*w+rB)
- (j3:0<= rE)
- (a3:0<= 2-rE)
+ (s2:0≤ rA)
+ (S:0≤ 2-rA)
+ (V:0≤ yy+v-g+rA)
+ (h9:0≤ 2-rB)
+ (c6:0≤ 2*w+rB)
+ (j3:0≤ rE)
+ (a3:0≤ 2-rE)
  (r:bZJc w yr rE zz rA)
- (g8:0<= 2-rF)
+ (g8:0≤ 2-rF)
  (m2:bZH a)
  (b6:bZAB d)
  (r5:bZD3 xr rE)
  (n5:bZH v)
  (h7:bZH yy)
  (q9:bZCh k a)
- (m1:0<= 3-d\/0<= -4+d)
+ (m1:0≤ 3-d∨0≤ -4+d)
  (h4:bZJM R)
  (d7:bZH d)
  (c3:bZAi rA)
@@ -337,20 +346,20 @@ private theorem uDly {k l s a d o z i b yy R H T v w g e m π₀ xr yr uu zz rA 
  (r1:bZOw R T uu rB rE)
  (u8:bZGN R T zz)
  (l0:bZEG yy g xr rA rE)
- (s9:0<= -12+yy-R+T-g+2*zz+rA\/0<= 8-yy+R-T+g-2*zz-rA)
+ (s9:0≤ -12+yy-R+T-g+2*zz+rA∨0≤ 8-yy+R-T+g-2*zz-rA)
  (old62:bZGR k l s a d o z i yy R H T v w)
  (score61:bZGB k l s a d o z i yy R H v w)
- (score62:0<= 12*k-17*s+6*a-d+7*o-11*z+49*i-2*b+22*yy-R+2*H+2*T+11*v+2*w)
+ (score62:0≤ 12*k-17*s+6*a-d+7*o-11*z+49*i-2*b+22*yy-R+2*H+2*T+11*v+2*w)
  (u78:bZMW R T)
- (ud9:0<= 1+o)
+ (ud9:0≤ 1+o)
  (ubW:bZBY o d)
- (ub3:0<= 1-i)
- (ubn:0<= 1-b)
+ (ub3:0≤ 1-i)
+ (ubn:0≤ 1-b)
  (ubd:bZs b i)
- (plush1:0<= v-g+yy+zz-xr+rE)
- (plush2:0<= v-g+yy+zz-yr+rF)
- (udJ:0<= 2*k-3*s+2*a+6*d-2*o-2*z+13*i-4*b+2*yy+3*H+v):
- 0<=3*k-5*s+3*a+6*d-1*o-4*z+15*i-3*b+5*yy-1*R+7*H+2*v+2*w:=by
+ (plush1:0≤ v-g+yy+zz-xr+rE)
+ (plush2:0≤ v-g+yy+zz-yr+rF)
+ (udJ:0≤ 2*k-3*s+2*a+6*d-2*o-2*z+13*i-4*b+2*yy+3*H+v):
+ 0≤3*k-5*s+3*a+6*d-1*o-4*z+15*i-3*b+5*yy-1*R+7*H+2*v+2*w:=by
  by_contra! bad62
  exact ProximityPrize.SubmissionBinaryLower.IntSum67.sumFalse
   (ebd k l s a d o z i b yy R H T v w g e m π₀ xr yr uu zz rA rB rD rE rF fee)
@@ -362,7 +371,7 @@ variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 set_option maxHeartbeats 7000000 in
 theorem uDBc (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .ha k l s a d o i b yy P R H T v)
  (det0:umA .ha false (k+4*H) o l a g yy R T v fee):
- 0<=3*k-5*s+3*a+6*d-1*o-4*(a%2)+15*i-3*b+5*yy-1*R+7*H+2*v+2*w:=by
+ 0≤3*k-5*s+3*a+6*d-1*o-4*(a%2)+15*i-3*b+5*yy-1*R+7*H+2*v+2*w:=by
  have old62:=row_i r pr
  simp only[grade] at old62
  have score61:=uAHr r pr
@@ -428,90 +437,90 @@ theorem uDBc (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy
  simp only[ujk,Bool.false_eq_true,if_false,if_true] at det
  obtain ⟨a₀,a₁,a₂,a₃⟩:=det
  refine uDly (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((-yy+g)%4)) (rB:=((xr+uu)%4)) (rD:=((R-T+xr+uu)%4)) (rE:=((xr)%4)) (rF:=((yr)%4)) (fee:=fee) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- .clear * - r0;omega
- .clear * - r3;omega
- .clear * - r0;omega
- .clear * - r34;omega
- .clear * - r35;omega
- .clear * - r5;omega
- .clear * - r5;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r9;omega
- .clear * - r10 r8;omega
- .clear * - r11;omega
- .clear * - r15 r18;omega
- .clear * - r15 r18;omega
- .clear * - r18 r44 r6 r7;omega
- .clear * - r27;omega
- .clear * - r17;omega
- .clear * - r45;omega
- .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- .clear * - r38;omega
- .clear * - r10 r12 r8 r9;omega
- .clear * - r20 r8;omega
- .clear * - r18 r25 r43;omega
- .clear * - r18 r19 r41 r43 r8;omega
- .clear * - ex;omega
- .clear * - ex;omega
- .clear * - ey;omega
- .clear * - ey;omega
- .clear * - eu;omega
- .clear * - eu;omega
- .clear * - ez;omega
- .clear * - ez;omega
- .clear * - tx;omega
- .clear * - ty;omega
- .clear * - tz;omega
- .clear * - tu;omega
- .clear * - ex ey je op we;omega
- .clear * - na nb nc nd ne nf nl;omega
- .clear * - previous;omega
- .clear * - pa;omega
- .clear * - pc;omega
- .clear * - pd;omega
- .clear * - pe;omega
- .clear * - na nb nc nd ne nf;omega
- .clear * - na nb nc nd ne nf;omega
- .clear * - ex ey je op we;omega
- .clear * - na nb nc nd ne nf;omega
- .clear * - na nb nc nd ne nf nl;omega
- .clear * - na nb nc nd ne nf;omega
- .clear * - na nb nc nd ne nf;omega
- .clear * - na nb nc nd ne nf nh;omega
- .clear * - na nb nc nd ne nf;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - na nb nc nd ne nf;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
- .clear * - ;omega
- .clear * - ex ey je na nb nc nd ne nf op we;omega
- .clear * - ;omega
- .clear * - na nb nc nd ne nf;omega
- .clear * - na nb nc nd ne nf;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
- .clear * - ex ey je na nb nc nd ne nf op we;omega
- .clear * - na nb nc nd ne nf;omega
- .clear * - ;omega
- .clear * - ex ey je na nb nc nd ne nf op we;omega
- .clear * - ex ey je na nb nc nd ne nf op we;omega
- .clear * - ex ey je na nb nc nd ne nf op we;omega
- .clear * - ex ey je na nb nc nd ne nf op we;omega
- .clear * - old62;omega
- .simp only[ue7] at score61;linarith only[score61]
- .clear * - score62;omega
- .clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
- .clear * - r0 r7 r6 r5 r13;omega
- .clear * - ;omega
- .clear * - r0;omega
- .clear * - r3 r0;omega
- .clear * - r3 r0;omega
- .clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
- .clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
- .clear * - prev67;omega
+ ·clear * - r0;omega
+ ·clear * - r3;omega
+ ·clear * - r0;omega
+ ·clear * - r34;omega
+ ·clear * - r35;omega
+ ·clear * - r5;omega
+ ·clear * - r5;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - r9;omega
+ ·clear * - r10 r8;omega
+ ·clear * - r11;omega
+ ·clear * - r15 r18;omega
+ ·clear * - r15 r18;omega
+ ·clear * - r18 r44 r6 r7;omega
+ ·clear * - r27;omega
+ ·clear * - r17;omega
+ ·clear * - r45;omega
+ ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ ·clear * - r38;omega
+ ·clear * - r10 r12 r8 r9;omega
+ ·clear * - r20 r8;omega
+ ·clear * - r18 r25 r43;omega
+ ·clear * - r18 r19 r41 r43 r8;omega
+ ·clear * - ex;omega
+ ·clear * - ex;omega
+ ·clear * - ey;omega
+ ·clear * - ey;omega
+ ·clear * - eu;omega
+ ·clear * - eu;omega
+ ·clear * - ez;omega
+ ·clear * - ez;omega
+ ·clear * - tx;omega
+ ·clear * - ty;omega
+ ·clear * - tz;omega
+ ·clear * - tu;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - na nb nc nd ne nf nl;omega
+ ·clear * - previous;omega
+ ·clear * - pa;omega
+ ·clear * - pc;omega
+ ·clear * - pd;omega
+ ·clear * - pe;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - na nb nc nd ne nf nl;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - na nb nc nd ne nf nh;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
+ ·clear * - ;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - ;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - ;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - old62;omega
+ ·simp only[ue7] at score61;linarith only[score61]
+ ·clear * - score62;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
+ ·clear * - r0 r7 r6 r5 r13;omega
+ ·clear * - ;omega
+ ·clear * - r0;omega
+ ·clear * - r3 r0;omega
+ ·clear * - r3 r0;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
+ ·clear * - prev67;omega
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 end ProofsCompanionHaXPlus67

@@ -27,23 +27,23 @@ noncomputable section
 namespace LinearJet
 variable {f} (j:f.LinearJet)
 def uxH (z:K) := (j.A.natDegree+(j.h z).natDegree+f.low51+1-297340)/2
-theorem u5R (z:K) (h:j.A.natDegree+(j.h z).natDegree+f.low51<=373415):
- j.uxH z<=38554 /\ j.A.natDegree+(j.h z).natDegree+f.low51<=297340+2*j.uxH z /\
- (j.uxH z=0 \/ 2*j.uxH z+297339<=j.A.natDegree+(j.h z).natDegree+f.low51):=by
+theorem u5R (z:K) (h:j.A.natDegree+(j.h z).natDegree+f.low51≤375694):
+ j.uxH z≤39177 ∧ j.A.natDegree+(j.h z).natDegree+f.low51≤297340+2*j.uxH z ∧
+ (j.uxH z=0 ∨ 2*j.uxH z+297339≤j.A.natDegree+(j.h z).natDegree+f.low51):=by
  unfold uxH
  omega
 namespace Pencil
 variable {j} (p:j.Pencil)
 section
-def hcap (z:K):=min (min 266502 (206450-2*(p.r z).natDegree)) ((8149316+72*f.low51)/100)
-theorem cap1 (z:K):p.hcap z<=266502:=(min_le_left _ _).trans (min_le_left _ _)
-theorem cap2 {z:K} (hz:p.Good z):p.hcap z+2*(p.r z).natDegree<=206450:=by
+def hcap (z:K):=min (min 272516 (207644-2*(p.r z).natDegree)) ((8229151+72*f.low51)/100)
+theorem cap1 (z:K):p.hcap z≤272516:=(min_le_left _ _).trans (min_le_left _ _)
+theorem cap2 {z:K} (hz:p.Good z):p.hcap z+2*(p.r z).natDegree≤207644:=by
  have:=hz.rg
  unfold hcap
  omega
-theorem cap3 (z:K):100*p.hcap z<=8149316+72*f.low51:=by unfold hcap;omega
+theorem cap3 (z:K):100*p.hcap z≤8229151+72*f.low51:=by unfold hcap;omega
 theorem cap {z y:K} (s:p.Strip z y) (hz:p.Good z):
-  (s.u z).natDegree<= p.hcap z/\(j.h z).natDegree=s.B.natDegree+(s.u z).natDegree:=by
+  (s.u z).natDegree≤ p.hcap z∧(j.h z).natDegree=s.B.natDegree+(s.u z).natDegree:=by
  have n:=j.hn z hz.mem
  rw[s.ez] at n
  have a:(j.h z).natDegree=s.B.natDegree+(s.u z).natDegree:=by
@@ -56,7 +56,7 @@ theorem cap {z y:K} (s:p.Strip z y) (hz:p.Good z):
  unfold hcap
  omega
 theorem cap_y {z y:K} (s:p.Strip z y) (hy:p.Good y) (same:(p.r z).natDegree=(p.r y).natDegree):
-  (s.u y).natDegree<= p.hcap z/\(j.h y).natDegree=s.B.natDegree+(s.u y).natDegree:=by
+  (s.u y).natDegree≤ p.hcap z∧(j.h y).natDegree=s.B.natDegree+(s.u y).natDegree:=by
  have n:=j.hn y hy.mem
  rw[s.ey] at n
  have a:(j.h y).natDegree=s.B.natDegree+(s.u y).natDegree:=by
@@ -69,21 +69,21 @@ theorem cap_y {z y:K} (s:p.Strip z y) (hy:p.Good y) (same:(p.r z).natDegree=(p.r
  unfold hcap
  omega
 theorem a_upper {z:K} (hz:p.Good z):
-  j.A.natDegree+(j.h z).natDegree+f.low51<=373415:=by
+  j.A.natDegree+(j.h z).natDegree+f.low51≤375694:=by
  have e:=hz.aa51
  rw[j.ea _ hz.mem,natDegree_mul (j.hn z hz.mem) j.an,add_comm] at e
  omega
 theorem a_lower (wide:f.Wider) {z:K} (hz:p.Good z):
-  175219<= j.A.natDegree+(j.h z).natDegree:=by
+  171610≤ j.A.natDegree+(j.h z).natDegree:=by
  have d:=Twin.unP _ (f.an z hz.mem)
  rw[j.ea _ hz.mem,natDegree_mul (j.hn z hz.mem) j.an] at d
  have e:=wide z hz.mem
  rw[j.ea _ hz.mem] at e
  omega
 theorem c_upper {z:K} (hz:p.Good z):
-  (j.Pz z).natDegree+(j.h z).natDegree+f.low51<=4567715:=by
+  (j.Pz z).natDegree+(j.h z).natDegree+f.low51≤4569994:=by
  by_cases n:j.Pz z=0
- .rw[n,natDegree_zero]
+ ·rw[n,natDegree_zero]
   have:=hz.hw
   have:=uvx (f:=f)
   omega
@@ -92,9 +92,9 @@ theorem c_upper {z:K} (hz:p.Good z):
    natDegree_mul (j.hn z hz.mem) n,add_comm] at e
  omega
 theorem uAaC {z y:K} (hz:p.Good z) (hy:p.Good y):
-  (j.Pz z).natDegree+(j.h z).natDegree+2*f.low51+(pi (f:=f) y).natDegree<=4616379:=by
+  (j.Pz z).natDegree+(j.h z).natDegree+2*f.low51+(pi (f:=f) y).natDegree≤4618484:=by
  by_cases n:j.Pz z=0
- .rw[n,natDegree_zero]
+ ·rw[n,natDegree_zero]
   have hi:=hz.hw
   have lo:=uvx (f:=f)
   have pc:=Twin.unP _ (f.an y hy.mem)
@@ -109,15 +109,15 @@ open Twin
 namespace Reduced
 variable {p} (v:p.Reduced)
 theorem uAhg (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
-  (same:(p.r z).natDegree=(p.r y).natDegree) (ord:(j.h z).natDegree<=(j.h y).natDegree):
-  2*(v.u z y).natDegree+(pi (f:=f) z).natDegree+f.low51+j.uxH z<=2*v.t.natDegree+2*(p.r z).natDegree+2213964 /\
-  ((pi (f:=f) z).natDegree+f.low51<=94000 ->
-    2*(v.u z y).natDegree+(pi (f:=f) z).natDegree+f.low51+j.uxH z<=
-      2*v.t.natDegree+2*(p.r z).natDegree+2211500):=by
+  (same:(p.r z).natDegree=(p.r y).natDegree) (ord:(j.h z).natDegree≤(j.h y).natDegree):
+  2*(v.u z y).natDegree+(pi (f:=f) z).natDegree+f.low51+j.uxH z≤2*v.t.natDegree+2*(p.r z).natDegree+2216568 ∧
+  ((pi (f:=f) z).natDegree+f.low51≤94000 →
+    2*(v.u z y).natDegree+(pi (f:=f) z).natDegree+f.low51+j.uxH z≤
+      2*v.t.natDegree+2*(p.r z).natDegree+2210571):=by
  have:=p.pi_short wide hz
- have cl (y:K) (hy:p.Good y):(j.Pz y).natDegree+(j.h y).natDegree+f.low51<=4303129+(denominator (f.a z)).natDegree:=by
+ have cl (y:K) (hy:p.Good y):(j.Pz y).natDegree+(j.h y).natDegree+f.low51≤4306287+(denominator (f.a z)).natDegree:=by
   by_cases n:j.Pz y=0
-  .rw[n,natDegree_zero]
+  ·rw[n,natDegree_zero]
    have:=hy.hw
    have:=uvx (f:=f)
    omega
@@ -132,7 +132,7 @@ theorem uAhg (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
   rw[add_comm,ceq,j.ea _ hz.mem,natDegree_mul (j.hn _ hz.mem) j.an]
  have ps:=p.pi_short wide hz
  have s66:=j.u5R z (p.a_upper hz)
- have π:(pi (f:=f) z).natDegree+175219<= j.A.natDegree+(j.h z).natDegree:=by
+ have π:(pi (f:=f) z).natDegree+171610≤ j.A.natDegree+(j.h z).natDegree:=by
   have d:=Twin.unP _ (f.an z hz.mem)
   have b:=wide z hz.mem
   rw[j.ea _ hz.mem,natDegree_mul (j.hn z hz.mem) j.an] at d
@@ -140,11 +140,11 @@ theorem uAhg (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
   unfold pi
   rw[j.ea _ hz.mem]
   omega
- have bg:(j.h z).natDegree+p.g.natDegree+2*(p.r z).natDegree+(pi (f:=f) z).natDegree+j.uxH z<=
-   116810+j.A.natDegree+(j.h z).natDegree /\
-   ((pi (f:=f) z).natDegree+f.low51<=94000 ->
-    (j.h z).natDegree+p.g.natDegree+2*(p.r z).natDegree+(pi (f:=f) z).natDegree+j.uxH z<=
-     114340+j.A.natDegree+(j.h z).natDegree):=by
+ have bg:(j.h z).natDegree+p.g.natDegree+2*(p.r z).natDegree+(pi (f:=f) z).natDegree+j.uxH z≤
+   119416+j.A.natDegree+(j.h z).natDegree ∧
+   ((pi (f:=f) z).natDegree+f.low51≤94000 →
+    (j.h z).natDegree+p.g.natDegree+2*(p.r z).natDegree+(pi (f:=f) z).natDegree+j.uxH z≤
+     111987+j.A.natDegree+(j.h z).natDegree):=by
   have d:=Twin.unP _ (f.an z hz.mem)
   rw[j.ea _ hz.mem,natDegree_mul (j.hn z hz.mem) j.an] at d
   have b:=wide z hz.mem
@@ -159,7 +159,7 @@ theorem uAhg (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
   rw[j.ea _ hz.mem] at ps69 ⊢
   constructor <;> omega
  by_cases n:v.u z y=0
- .rw[n,natDegree_zero];constructor <;> omega
+ ·rw[n,natDegree_zero];constructor <;> omega
  have d:j.A*(v.u z y)^4 =
    p.r y^4*v.t^4*j.Pz z+p.r z^4*v.t^4*j.Pz y+
    f.H*p.g*p.r z^2*p.r y^2*v.t^2*(v.u z y)^2:=by
@@ -178,7 +178,7 @@ theorem uAhg (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
      (le_refl (v.t^2).natDegree))) (le_refl (v.u z y^2).natDegree))
  have g:=(natDegree_add_le _ _).trans
   (max_le_max ((natDegree_add_le _ _).trans (max_le_max a b)) c)
- rw[<-d,natDegree_mul j.an (pow_ne_zero _ n)] at g
+ rw[←d,natDegree_mul j.an (pow_ne_zero _ n)] at g
  simp only[natDegree_pow] at g
  have:=p.a_lower wide hz
  have:=p.a_lower wide hy
@@ -196,13 +196,13 @@ section
 open Twin
 namespace Reduced
 variable {p} (v:p.Reduced)
-theorem pcd (z y:K):(v.pc z y).natDegree<=(j.h y).natDegree+(p.r z).natDegree+
+theorem pcd (z y:K):(v.pc z y).natDegree≤(j.h y).natDegree+(p.r z).natDegree+
    v.t.natDegree+(v.u z y).natDegree:=
  natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans
    (Nat.add_le_add natDegree_mul_le (le_refl _))) (le_refl _))
 theorem degC (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
-  (same:(p.r z).natDegree=(p.r y).natDegree) (ord:(j.h z).natDegree<=(j.h y).natDegree) (s:p.Strip z y):
-  (v.nA w z y s).natDegree+2*(pi (f:=f) z).natDegree+3*f.low51+2*j.uxH z<=5845298+p.hcap z+(s.u z).natDegree+
+  (same:(p.r z).natDegree=(p.r y).natDegree) (ord:(j.h z).natDegree≤(j.h y).natDegree) (s:p.Strip z y):
+  (v.nA w z y s).natDegree+2*(pi (f:=f) z).natDegree+3*f.low51+2*j.uxH z≤5845410+p.hcap z+(s.u z).natDegree+
    6*(p.r z).natDegree+6*v.t.natDegree:=by
  have a:=(natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le (p:=s.u z^2) (q:=p.r z^6)) (le_refl (v.t^6).natDegree))) (le_refl (w.M0 y).natDegree)))
  have b:=(natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le (p:=p.smxh s.u z) (q:=p.smxh s.u y)) (le_refl (p.r y^4).natDegree))) (le_refl (v.t^6).natDegree))) (le_refl (w.M0 z).natDegree)))
@@ -214,11 +214,11 @@ theorem degC (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
  have:=p.uAaC hz hz
  obtain ⟨az,_,_⟩:=w.tight54 z hz.mem
  obtain ⟨ay,by1,cy⟩:=w.tight54 y hy.mem
- change (w.M0 z).natDegree+f.low51<=5616289 at az
- change (w.M0 y).natDegree+f.low51<=5616289 at ay
- change (w.M1 y).natDegree+f.low51<=3519139 at by1
- change (w.M2 y).natDegree+f.low51<=1421989 at cy
- have sc:(pi (f:=f) z).natDegree+f.low51+j.uxH z<=116805:=by
+ change (w.M0 z).natDegree+f.low51≤5618568 at az
+ change (w.M0 y).natDegree+f.low51≤5618568 at ay
+ change (w.M1 y).natDegree+f.low51≤3521418 at by1
+ change (w.M2 y).natDegree+f.low51≤1424268 at cy
+ have sc:(pi (f:=f) z).natDegree+f.low51+j.uxH z≤119416:=by
   have e:=Twin.unP _ (f.an z hz.mem)
   have s:=j.u5R z (p.a_upper hz)
   have d:=hz.aa71
@@ -227,12 +227,12 @@ theorem degC (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
   unfold pi at q ⊢
   rw[j.ea _ hz.mem] at q ⊢
   omega
- have savedCore72:((pi (f:=f) z).natDegree+f.low51<=94000 /\
-      (pi (f:=f) z).natDegree+f.low51+j.uxH z<=110680) \/
-     ((w.M0 z).natDegree+f.low51<=5584945 /\ (w.M0 y).natDegree+f.low51<=5584945 /\
-      (w.M1 y).natDegree+f.low51<=3487795 /\ (w.M2 y).natDegree+f.low51<=1390645):=by
+ have savedCore72:((pi (f:=f) z).natDegree+f.low51≤94000 ∧
+      (pi (f:=f) z).natDegree+f.low51+j.uxH z≤104427) ∨
+     ((w.M0 z).natDegree+f.low51≤5584945 ∧ (w.M0 y).natDegree+f.low51≤5584945 ∧
+      (w.M1 y).natDegree+f.low51≤3487795 ∧ (w.M2 y).natDegree+f.low51≤1390645):=by
   by_cases big:94000 < (pi (f:=f) z).natDegree+f.low51
-  .have ee:=Twin.unP _ (f.an z hz.mem)
+  ·have ee:=Twin.unP _ (f.an z hz.mem)
    unfold pi low51 at big
    have m:=w.lowCore72 z hz.mem (by clear * - big ee;omega)
    exact Or.inr ⟨(m z hz.mem).1,m y hy.mem⟩
@@ -250,22 +250,22 @@ theorem degC (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
  have:=p.pi_short wide hz
  have:=p.cap s hz
  have:=p.cap_y s hy same
- have:(p.smxh s.u z).natDegree<=(s.u z).natDegree+(p.r z).natDegree:=natDegree_mul_le
- have:(p.smxh s.u y).natDegree<=(s.u y).natDegree+(p.r y).natDegree:=natDegree_mul_le
+ have:(p.smxh s.u z).natDegree≤(s.u z).natDegree+(p.r z).natDegree:=natDegree_mul_le
+ have:(p.smxh s.u y).natDegree≤(s.u y).natDegree+(p.r y).natDegree:=natDegree_mul_le
  have:=v.pcd z y
  have:=w.md2 y hy.mem
  have:=uvx (f:=f)
  have:=f.hd
- have span: j.uxH z<=38554:=(j.u5R z (p.a_upper hz)).1
+ have span: j.uxH z≤39177:=(j.u5R z (p.a_upper hz)).1
  simp only[natDegree_pow] at w0
  apply (Nat.add_le_add_right (Nat.add_le_add_right (Nat.add_le_add_right w0 _) _) _).trans
  rcases savedCore72 with cut|save
- .have good:=pay.2 cut.1
+ ·have good:=pay.2 cut.1
   omega
  omega
 theorem degE (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
-  (same:(p.r z).natDegree=(p.r y).natDegree) (ord:(j.h z).natDegree<=(j.h y).natDegree) (s:p.Strip z y):
-  2*(v.nE w z y s).natDegree+3*f.low51+(pi (f:=f) z).natDegree<=2937978+2*p.hcap z+2*(s.u z).natDegree+
+  (same:(p.r z).natDegree=(p.r y).natDegree) (ord:(j.h z).natDegree≤(j.h y).natDegree) (s:p.Strip z y):
+  2*(v.nE w z y s).natDegree+3*f.low51+(pi (f:=f) z).natDegree≤2942536+2*p.hcap z+2*(s.u z).natDegree+
    4*(p.r z).natDegree+4*v.t.natDegree:=by
  have a:=(natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le (p:=p.smxh s.u z^2) (q:=v.t^2)) (le_refl (w.M2 y).natDegree)))
  have b:=(natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le (p:=p.smxh s.u z) (q:=p.smxh s.u y)) (le_refl (v.t^2).natDegree))) (le_refl (w.M2 z).natDegree)))
@@ -274,12 +274,12 @@ theorem degE (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
  have:=(natDegree_mul_le (p:=v.pc z y) (q:=j.A))
  have saved69:=j.u5R z (p.a_upper hz)
  have:=p.a_upper hz
- have d0:(w.M2 z).natDegree+f.low51<=1421989:=(w.tight54 z hz.mem).2.2
- have d1:(w.M2 y).natDegree+f.low51<=1421989:=(w.tight54 y hy.mem).2.2
- have savedCore72:(pi (f:=f) z).natDegree+f.low51<=94000 \/
-      ((w.M2 z).natDegree+f.low51<=1390645 /\ (w.M2 y).natDegree+f.low51<=1390645):=by
+ have d0:(w.M2 z).natDegree+f.low51≤1424268:=(w.tight54 z hz.mem).2.2
+ have d1:(w.M2 y).natDegree+f.low51≤1424268:=(w.tight54 y hy.mem).2.2
+ have savedCore72:(pi (f:=f) z).natDegree+f.low51≤94000 ∨
+      ((w.M2 z).natDegree+f.low51≤1390645 ∧ (w.M2 y).natDegree+f.low51≤1390645):=by
   by_cases big:94000 < (pi (f:=f) z).natDegree+f.low51
-  .have ee:=Twin.unP _ (f.an z hz.mem)
+  ·have ee:=Twin.unP _ (f.an z hz.mem)
    unfold pi low51 at big
    have m:=w.lowCore72 z hz.mem (by clear * - big ee;omega)
    exact Or.inr ⟨(m z hz.mem).2.2,(m y hy.mem).2.2⟩
@@ -288,8 +288,8 @@ theorem degE (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
  have:=p.pi_short wide hz
  have:=p.cap s hz
  have:=p.cap_y s hy same
- have:(p.smxh s.u z).natDegree<=(s.u z).natDegree+(p.r z).natDegree:=natDegree_mul_le
- have:(p.smxh s.u y).natDegree<=(s.u y).natDegree+(p.r y).natDegree:=natDegree_mul_le
+ have:(p.smxh s.u z).natDegree≤(s.u z).natDegree+(p.r z).natDegree:=natDegree_mul_le
+ have:(p.smxh s.u y).natDegree≤(s.u y).natDegree+(p.r y).natDegree:=natDegree_mul_le
  have:=v.pcd z y
  have:=w.md2 y hy.mem
  have:=uvx (f:=f)
@@ -298,8 +298,8 @@ theorem degE (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
  unfold nE
  omega
 theorem degD (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
-  (same:(p.r z).natDegree=(p.r y).natDegree) (ord:(j.h z).natDegree<=(j.h y).natDegree) (s:p.Strip z y):
-  2*(v.nD w z y s).natDegree+3*f.low51+(pi (f:=f) z).natDegree<=2937978+2*p.hcap z+2*(s.u z).natDegree+
+  (same:(p.r z).natDegree=(p.r y).natDegree) (ord:(j.h z).natDegree≤(j.h y).natDegree) (s:p.Strip z y):
+  2*(v.nD w z y s).natDegree+3*f.low51+(pi (f:=f) z).natDegree≤2942536+2*p.hcap z+2*(s.u z).natDegree+
    12*(p.r z).natDegree+12*v.t.natDegree:=by
  have d:=v.degE w wide hz hy same ord s
  have e:=(natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le (p:=v.t^4) (q:=p.r y^4)) (le_refl (v.nE w z y s).natDegree)))
@@ -307,8 +307,8 @@ theorem degD (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
  unfold nD
  omega
 theorem degE2 (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
-  (same:(p.r z).natDegree=(p.r y).natDegree) (ord:(j.h z).natDegree<=(j.h y).natDegree) (s:p.Strip z y):
-  (v.nE w z y s).natDegree+2*(pi (f:=f) z).natDegree+2*f.low51<=1616370+p.hcap z+(s.u z).natDegree+
+  (same:(p.r z).natDegree=(p.r y).natDegree) (ord:(j.h z).natDegree≤(j.h y).natDegree) (s:p.Strip z y):
+  (v.nE w z y s).natDegree+2*(pi (f:=f) z).natDegree+2*f.low51≤1616370+p.hcap z+(s.u z).natDegree+
    2*(p.r z).natDegree+2*v.t.natDegree:=by
  have a:=(natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le (p:=p.smxh s.u z^2) (q:=v.t^2)) (le_refl (w.M2 y).natDegree)))
  have b:=(natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le (p:=p.smxh s.u z) (q:=p.smxh s.u y)) (le_refl (v.t^2).natDegree))) (le_refl (w.M2 z).natDegree)))
@@ -317,20 +317,20 @@ theorem degE2 (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
  have:=(natDegree_mul_le (p:=v.pc z y) (q:=j.A))
  have saved69:=j.u5R z (p.a_upper hz)
  have:=p.a_upper hz
- have d0:(w.M2 z).natDegree+f.low51<=1421989:=(w.tight54 z hz.mem).2.2
- have d1:(w.M2 y).natDegree+f.low51<=1421989:=(w.tight54 y hy.mem).2.2
- have saveA72:(pi (f:=f) z).natDegree+f.low51<=99500 \/
-     j.A.natDegree+(j.h z).natDegree+f.low51<=316360:=by
+ have d0:(w.M2 z).natDegree+f.low51≤1424268:=(w.tight54 z hz.mem).2.2
+ have d1:(w.M2 y).natDegree+f.low51≤1424268:=(w.tight54 y hy.mem).2.2
+ have saveA72:(pi (f:=f) z).natDegree+f.low51≤99500 ∨
+     j.A.natDegree+(j.h z).natDegree+f.low51≤316360:=by
   have e:=Twin.unP _ (f.an z hz.mem)
   have d:=hz.aa71
   rw[j.ea _ hz.mem,natDegree_mul (j.hn z hz.mem) j.an] at e d
   unfold pi
   rw[j.ea _ hz.mem]
   omega
- have savedCore72:(pi (f:=f) z).natDegree+f.low51<=94000 \/
-      ((w.M2 z).natDegree+f.low51<=1390645 /\ (w.M2 y).natDegree+f.low51<=1390645):=by
+ have savedCore72:(pi (f:=f) z).natDegree+f.low51≤94000 ∨
+      ((w.M2 z).natDegree+f.low51≤1390645 ∧ (w.M2 y).natDegree+f.low51≤1390645):=by
   by_cases big:94000 < (pi (f:=f) z).natDegree+f.low51
-  .have ee:=Twin.unP _ (f.an z hz.mem)
+  ·have ee:=Twin.unP _ (f.an z hz.mem)
    unfold pi low51 at big
    have m:=w.lowCore72 z hz.mem (by clear * - big ee;omega)
    exact Or.inr ⟨(m z hz.mem).2.2,(m y hy.mem).2.2⟩
@@ -339,8 +339,8 @@ theorem degE2 (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
  have:=p.pi_short wide hz
  have:=p.cap s hz
  have:=p.cap_y s hy same
- have:(p.smxh s.u z).natDegree<=(s.u z).natDegree+(p.r z).natDegree:=natDegree_mul_le
- have:(p.smxh s.u y).natDegree<=(s.u y).natDegree+(p.r y).natDegree:=natDegree_mul_le
+ have:(p.smxh s.u z).natDegree≤(s.u z).natDegree+(p.r z).natDegree:=natDegree_mul_le
+ have:(p.smxh s.u y).natDegree≤(s.u y).natDegree+(p.r y).natDegree:=natDegree_mul_le
  have:=v.pcd z y
  have:=w.md2 y hy.mem
  have:=uvx (f:=f)
@@ -349,8 +349,8 @@ theorem degE2 (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
  unfold nE
  omega
 theorem degD2 (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
-  (same:(p.r z).natDegree=(p.r y).natDegree) (ord:(j.h z).natDegree<=(j.h y).natDegree) (s:p.Strip z y):
-  (v.nD w z y s).natDegree+2*(pi (f:=f) z).natDegree+2*f.low51<=1616370+p.hcap z+(s.u z).natDegree+
+  (same:(p.r z).natDegree=(p.r y).natDegree) (ord:(j.h z).natDegree≤(j.h y).natDegree) (s:p.Strip z y):
+  (v.nD w z y s).natDegree+2*(pi (f:=f) z).natDegree+2*f.low51≤1616370+p.hcap z+(s.u z).natDegree+
    6*(p.r z).natDegree+6*v.t.natDegree:=by
  have d:=v.degE2 w wide hz hy same ord s
  have e:=(natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le (p:=v.t^4) (q:=p.r y^4)) (le_refl (v.nE w z y s).natDegree)))
@@ -381,7 +381,7 @@ theorem pc_div {z:K} (reg:p.regular z) (y:K) (s:p.Strip z y) (U:K[X]):
   exact s.cop.dvd_of_dvd_mul_left reg
  let V:=j.h y*v.t*v.u z y*U
  have e:v.pc z y*U=p.r z*V:=by unfold pc V;ring
- rw[e,derivative_mul,mul_add,sq,mul_assoc (s.u z),<-mul_assoc (s.u z) (p.r z).derivative]
+ rw[e,derivative_mul,mul_add,sq,mul_assoc (s.u z),←mul_assoc (s.u z) (p.r z).derivative]
  exact dvd_add (dvd_mul_of_dvd_right (dvd_mul_of_dvd_left reg _) _)
    (dvd_mul_of_dvd_right (dvd_mul_right _ _) _)
 theorem e_div (w:f.Rich) {z:K} (reg:p.regular z) (y:K) (s:p.Strip z y):
@@ -403,7 +403,7 @@ structure Ratio (w:f.Rich) (z y:K) where
  hz:p.Good z
  hy:p.Good y
  same:(p.r z).natDegree=(p.r y).natDegree
- ord:(j.h z).natDegree<=(j.h y).natDegree
+ ord:(j.h z).natDegree≤(j.h y).natDegree
  s:p.Strip z y
  c:K[X]
  d:K[X]
@@ -412,7 +412,7 @@ structure Ratio (w:f.Rich) (z y:K) where
  hit:f.H^2∣pi (f:=f) z^2*(c+d*(f.msg z)^2)
  sd:(p.r y)^2∣d
 theorem ratio (w:f.Rich) {z y:K} (hz:p.Good z) (hy:p.Good y)
-  (same:(p.r z).natDegree=(p.r y).natDegree) (flat:p.d z y=0) (ord:(j.h z).natDegree<=(j.h y).natDegree) (s:p.Strip z y):
+  (same:(p.r z).natDegree=(p.r y).natDegree) (flat:p.d z y=0) (ord:(j.h z).natDegree≤(j.h y).natDegree) (s:p.Strip z y):
   Nonempty (v.Ratio w z y):=by
  have a:=v.flatA w z y hz hy flat
  have b:=v.flatE w z y hz hy flat
@@ -426,24 +426,24 @@ theorem ratio (w:f.Rich) {z y:K} (hz:p.Good z) (hy:p.Good y)
  apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
  have h:=v.pull_hit w z y s hz hy same flat
  rw[ce,de,show (f.msg z)^4=((f.msg z)^2)^2 by ring,
-   <-mul_pow,<-add_pow_char c (d*(f.msg z)^2) 2] at h
- rw[<-pow_mul,mul_pow,<-pow_mul]
+   ←mul_pow,←add_pow_char c (d*(f.msg z)^2) 2] at h
+ rw[←pow_mul,mul_pow,←pow_mul]
  exact h
 namespace Ratio
 variable {v} {w:f.Rich} {z y:K} (a:v.Ratio w z y)
 theorem dc (wide:f.Wider):
-  2*a.c.natDegree+2*(pi (f:=f) z).natDegree+3*f.low51+2*j.uxH z<=5845298+p.hcap z+(a.s.u z).natDegree+
+  2*a.c.natDegree+2*(pi (f:=f) z).natDegree+3*f.low51+2*j.uxH z≤5845410+p.hcap z+(a.s.u z).natDegree+
    6*(p.r z).natDegree+6*v.t.natDegree:=by
  have b:=v.degC w wide a.hz a.hy a.same a.ord a.s
  rw[a.c2,natDegree_pow] at b
  exact b
 theorem dd (wide:f.Wider):
-  4*a.d.natDegree+3*f.low51+(pi (f:=f) z).natDegree<=2937978+2*p.hcap z+2*(a.s.u z).natDegree+
+  4*a.d.natDegree+3*f.low51+(pi (f:=f) z).natDegree≤2942536+2*p.hcap z+2*(a.s.u z).natDegree+
    12*(p.r z).natDegree+12*v.t.natDegree:=by
  have b:=v.degD w wide a.hz a.hy a.same a.ord a.s
  rw[a.d2,natDegree_pow] at b
  omega
-theorem dsmall (wide:f.Wider):a.d.natDegree<=1170000:=by
+theorem dsmall (wide:f.Wider):a.d.natDegree≤1170000:=by
  have:=a.dd wide
  have:=p.cap a.s a.hz
  have:=p.cap2 a.hz
@@ -487,7 +487,7 @@ private theorem pole49 {P t R V:K[X]} (square: ∃s:K[X],P=s^2)
  obtain ⟨s,e⟩:=square
  obtain ⟨m,hm⟩:t^2∣s:=by
   apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
-  rw[<-pow_mul,<-e];exact cut
+  rw[←pow_mul,←e];exact cut
  obtain ⟨Q,hQ⟩:=paid
  rw[hm] at e
  have h:f.H^2∣(t*m)^11*Q:=by
@@ -503,28 +503,28 @@ private theorem pole49 {P t R V:K[X]} (square: ∃s:K[X],P=s^2)
   _=_:=by rw[hu];ring
 private theorem cA49 {x:K} (b:v.Ratio w z x) (reg:p.regular z):
   p.r z*v.t^2∣b.c^2:=by
- rw[<-b.c2,nA]
+ rw[←b.c2,nA]
  have e:p.r z∣p.smxh b.s.u z:=dvd_mul_left _ _
  have d (k:ℕ) (h:k≠0):p.r z∣b.s.u z^2*p.r z^k:=
   dvd_mul_of_dvd_right (dvd_pow_self _ h) _
  apply dvd_add
- .apply dvd_add
-  .apply dvd_add
-   .apply dvd_add
-    .exact dvd_mul_of_dvd_left (mul_dvd_mul (d 6 (by decide)) (pow_dvd_pow _ (by decide:2<=6))) _
+ ·apply dvd_add
+  ·apply dvd_add
+   ·apply dvd_add
+    ·exact dvd_mul_of_dvd_left (mul_dvd_mul (d 6 (by decide)) (pow_dvd_pow _ (by decide:2≤6))) _
     exact dvd_mul_of_dvd_left (mul_dvd_mul (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left e _) _)
-     (pow_dvd_pow _ (by decide:2<=6))) _
+     (pow_dvd_pow _ (by decide:2≤6))) _
    exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (mul_dvd_mul (d 4 (by decide))
-    (pow_dvd_pow _ (by decide:2<=4))) _) _
+    (pow_dvd_pow _ (by decide:2≤4))) _) _
   exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (mul_dvd_mul (d 2 (by decide)) dvd_rfl) _) _
  rw[show b.s.u z^2*p.r x^4*v.t^4*(v.pc z x*j.Pz z).derivative=
   (b.s.u z^2*(v.pc z x*j.Pz z).derivative*p.r x^4)*v.t^4 by ring]
- exact mul_dvd_mul (dvd_mul_of_dvd_left (v.pc_div reg x b.s _) _) (pow_dvd_pow _ (by decide:2<=4))
+ exact mul_dvd_mul (dvd_mul_of_dvd_left (v.pc_div reg x b.s _) _) (pow_dvd_pow _ (by decide:2≤4))
 private theorem uAlj {x:K} (b:v.Ratio w z x) (reg:p.regular z):
   p.r z*v.t^3∣a.c*b.d:=by
  apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
  have h:p.r z*v.t^4∣b.d^2:=by
-  rw[<-b.d2,nD,mul_comm (v.t^4*p.r x^4)]
+  rw[←b.d2,nD,mul_comm (v.t^4*p.r x^4)]
   exact mul_dvd_mul (v.e_div w reg x b.s) (dvd_mul_right _ _)
  rw[mul_pow a.c,show (p.r z*v.t^3)^2=(p.r z*v.t^2)*(p.r z*v.t^4) by ring]
  exact mul_dvd_mul (cA49 a reg) h
@@ -594,10 +594,10 @@ theorem cd_flat (wide:f.Wider):
   convert dvd_mul_of_dvd_left h1 (s^7) using 1
   ring
  by_cases n:e=0
- .rw[n,mul_zero,map_zero,mul_zero]
+ ·rw[n,mul_zero,map_zero,mul_zero]
  have de0:=v.degD2 w wide a.hz a.hy a.same a.ord a.s
  rw[a.d2,natDegree_pow] at de0
- rw[eq,natDegree_mul (pow_ne_zero _ a.hy.rn) n,natDegree_pow,<-a.same] at de0
+ rw[eq,natDegree_mul (pow_ne_zero _ a.hy.rn) n,natDegree_pow,←a.same] at de0
  suffices (a.c*e).derivative=0 by rw[this,mul_zero]
  by_contra bad
  have d:=natDegree_le_of_dvd h2 (mul_ne_zero (uASs (f.an _ a.hz.mem)) bad)
@@ -632,21 +632,21 @@ theorem norm_ne (wide:f.Wider) (n:a.d≠0):a.norm≠0:=by
  apply f.noRoot z a.hz.mem B a.d n
  rw[j.ea _ a.hz.mem,show f.b z=j.h z*j.B z from j.eb z a.hz.mem,
    show f.c z=j.h z*j.Pz z from j.ec z a.hz.mem,
-   show B^4=(B^2)^2 by ring,<-e]
+   show B^4=(B^2)^2 by ring,←e]
  unfold norm at h
  linear_combination j.h z*a.d^2*h
 theorem norm_h:f.H^3∣pi (f:=f) z^3*a.norm:=by
  have high:f.H^4∣pi (f:=f) z^4*(a.c^2+a.d^2*f.msg z^4):=by
   have d:=pow_dvd_pow_of_dvd a.hit 2
-  rw[<-pow_mul,mul_pow,<-pow_mul,add_pow_char _ _ 2,mul_pow,<-pow_mul] at d
+  rw[←pow_mul,mul_pow,←pow_mul,add_pow_char _ _ 2,mul_pow,←pow_mul] at d
   exact d
  have lower:f.H^3∣pi (f:=f) z^3*(a.c^2+a.d^2*f.msg z^4):=by
   apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:4≠0)).mp
-  rw[<-pow_mul,mul_pow,<-pow_mul,show (3:ℕ)*4=4*3 from rfl,pow_mul,pow_mul]
+  rw[←pow_mul,mul_pow,←pow_mul,show (3:ℕ)*4=4*3 from rfl,pow_mul,pow_mul]
   exact (pow_dvd_pow_of_dvd high 3).trans
-   (by rw[mul_pow];exact mul_dvd_mul dvd_rfl (pow_dvd_pow _ (by decide:3<=4)))
+   (by rw[mul_pow];exact mul_dvd_mul dvd_rfl (pow_dvd_pow _ (by decide:3≤4)))
  have mid:=mul_dvd_mul_left f.H a.hit
- rw[<-pow_succ' _ 2] at mid
+ rw[←pow_succ' _ 2] at mid
  have base:=j.local_eq z
  convert dvd_sub (dvd_add (dvd_mul_of_dvd_left lower j.A)
    (dvd_mul_of_dvd_left mid (pi (f:=f) z*j.B z*a.d)))
@@ -658,7 +658,7 @@ theorem norm_s (c:(p.r y)^2∣a.c):(p.r y)^4∣a.norm:=by
  have cd:=mul_dvd_mul c d
  have cc:=mul_dvd_mul c c
  have dd:=mul_dvd_mul d d
- rw[<-pow_add] at cd cc dd
+ rw[←pow_add] at cd cc dd
  unfold norm
  rw[sq a.c,sq a.d]
  exact dvd_add (dvd_add (dvd_mul_of_dvd_right cc _) (dvd_mul_of_dvd_right cd _))
@@ -666,9 +666,11 @@ theorem norm_s (c:(p.r y)^2∣a.c):(p.r y)^4∣a.norm:=by
 end
 section
 theorem uCbk (wide:f.Wider):
-  a.norm.natDegree+2*(pi (f:=f) z).natDegree+3*f.low51<=6291455+5*(p.r z).natDegree+6*v.t.natDegree:=by
- have b:100*((j.B z).natDegree+(j.h z).natDegree)+75*(pi (f:=f) z).natDegree+86*f.low51<=
-   38825000+100*j.uxH z:=by
+  a.norm.natDegree+2*(pi (f:=f) z).natDegree+3*f.low51≤6291455+5*(p.r z).natDegree+6*v.t.natDegree:=by
+ -- Retain the denominator saving in the mixed term of the norm.
+ -- Keep the dependence on the saving instead of charging its maximum.
+ have b:100*((j.B z).natDegree+(j.h z).natDegree)+75*(pi (f:=f) z).natDegree+86*f.low51≤
+   38875859+100*j.uxH z:=by
   have bg:=a.hz.bg72
   have sa:=a.hz.aa71
   have sb:=a.hz.spanB
@@ -700,21 +702,21 @@ theorem uCbk (wide:f.Wider):
  have u:=natDegree_mul_le (p:=j.Pz z) (q:=a.d^2)
  rw[natDegree_pow] at l u
  have ps:=p.pi_short wide a.hz
- have room:2*(p.hcap z+(p.r z).natDegree)<=287944+f.low51:=by omega
- have cover:p.hcap z+(a.s.u z).natDegree+(p.r z).natDegree<=
-   143972+(j.h z).natDegree+f.low51/2:=by omega
+ have room:2*(p.hcap z+(p.r z).natDegree)≤289936+f.low51:=by omega
+ have cover:p.hcap z+(a.s.u z).natDegree+(p.r z).natDegree≤
+   144968+(j.h z).natDegree+f.low51/2:=by omega
  unfold norm
  have cap:=(natDegree_add_le _ _).trans (max_le_max ((natDegree_add_le _ _).trans (max_le_max l m)) u)
  apply (Nat.add_le_add_right (Nat.add_le_add_right cap _) _).trans
- simp only [<- max_add_add_right]
+ simp only [← max_add_add_right]
  apply max_le
- .apply max_le
-  .clear * - sc dc cover
+ ·apply max_le
+  ·clear * - sc dc cover
    omega
-  .have cover77:100*(p.hcap z+(a.s.u z).natDegree+(p.r z).natDegree)<=14397158+100*(j.h z).natDegree+36*f.low51:=by omega
+  ·have cover77:100*(p.hcap z+(a.s.u z).natDegree+(p.r z).natDegree)≤14496776+100*(j.h z).natDegree+36*f.low51:=by omega
    clear * - b dc dd cover77 ps tot
    omega
- .clear * - cc dd cover ps
+ ·clear * - cc dd cover ps
   omega
 private theorem uCbj {s u:K[X]} (dvd:f.H^3∣s^14*u):
   f.H^3∣s^4*u:=by
@@ -727,14 +729,14 @@ private theorem uCbj {s u:K[X]} (dvd:f.H^3∣s^14*u):
   (pow_dvd_pow_of_dvd (show d∣f.H by rw[eH];exact dvd_mul_left _ _) 3).trans dvd
  have du:d^3∣u:=(show IsCoprime (d^3) (s^14) from cs.pow_left.pow_right).dvd_of_dvd_mul_left d0
  rw[eH,mul_pow]
- exact mul_dvd_mul ((pow_dvd_pow_of_dvd gs 3).trans (pow_dvd_pow _ (by decide:3<=4))) du
+ exact mul_dvd_mul ((pow_dvd_pow_of_dvd gs 3).trans (pow_dvd_pow _ (by decide:3≤4))) du
 private theorem uCbm {P t R V:K[X]} (square: ∃s:K[X],P=s^2)
   (cut:t^4∣P) (cop:IsCoprime R f.H) (hit:f.H^3∣P^3*V) (paid:R*t^2∣V):
   f.H^3*R*t^6∣P^2*V:=by
  obtain ⟨s,e⟩:=square
  obtain ⟨m,hm⟩:t^2∣s:=by
   apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
-  rw[<-pow_mul,<-e];exact cut
+  rw[←pow_mul,←e];exact cut
  obtain ⟨Q,hQ⟩:=paid
  rw[hm] at e
  have h:f.H^3∣(t*m)^14*Q:=by
@@ -750,17 +752,17 @@ private theorem uCbm {P t R V:K[X]} (square: ∃s:K[X],P=s^2)
   _=_:=by rw[hu];ring
 private theorem uC8O:v.t^2∣a.d:=by
  apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
- rw[<-pow_mul,<-a.d2,nD]
+ rw[←pow_mul,←a.d2,nD]
  exact dvd_mul_of_dvd_left (dvd_mul_right _ _) _
 private theorem uC8S (reg:p.regular z):p.r z*v.t^2∣a.norm:=by
  have cd:p.r z*v.t^2∣a.c*a.d:=
-  (mul_dvd_mul dvd_rfl (pow_dvd_pow _ (by decide:2<=3))).trans (a.uAlj a reg)
+  (mul_dvd_mul dvd_rfl (pow_dvd_pow _ (by decide:2≤3))).trans (a.uAlj a reg)
  have dd:p.r z*v.t^4∣a.d^2:=by
-  rw[<-a.d2,nD,mul_comm (v.t^4*p.r y^4)]
+  rw[←a.d2,nD,mul_comm (v.t^4*p.r y^4)]
   exact mul_dvd_mul (v.e_div w reg y a.s) (dvd_mul_right _ _)
  unfold norm
  exact dvd_add (dvd_add (dvd_mul_of_dvd_right (cA49 a reg) _) (dvd_mul_of_dvd_right cd _))
-  (dvd_mul_of_dvd_right ((mul_dvd_mul dvd_rfl (pow_dvd_pow _ (by decide:2<=4))).trans dd) _)
+  (dvd_mul_of_dvd_right ((mul_dvd_mul dvd_rfl (pow_dvd_pow _ (by decide:2≤4))).trans dd) _)
 include a in
 theorem not_two {x:K} (b:v.Ratio w z x) (wide:f.Wider) (reg:p.regular z)
   (cop:IsCoprime (p.r y) b.d) (en:v.cE w z y≠0):False:=by
@@ -772,7 +774,7 @@ theorem not_two {x:K} (b:v.Ratio w z x) (wide:f.Wider) (reg:p.regular z)
   exact dvd_mul_right _ _
  have ct:IsCoprime (p.r y) (v.t^2):=cop.of_isCoprime_of_dvd_right b.uC8O
  have rz:p.r z∣b.d^2:=by
-  rw[<-b.d2,nD]
+  rw[←b.d2,nD]
   exact dvd_mul_of_dvd_right (v.e_div w reg x b.s) _
  have cz:IsCoprime (p.r y) (p.r z):=
   (show IsCoprime (p.r y) (b.d^2) from cop.pow_right).of_isCoprime_of_dvd_right rz
@@ -787,7 +789,7 @@ theorem not_two {x:K} (b:v.Ratio w z x) (wide:f.Wider) (reg:p.regular z)
  have pn:=mul_ne_zero (pow_ne_zero 4 a.hy.rn) a.hz.rn
  rw[natDegree_mul (mul_ne_zero (pow_ne_zero _ f.hn) pn) (pow_ne_zero _ v.tn),
   natDegree_pow (p:=v.t),natDegree_mul (pow_ne_zero _ f.hn) pn,
-  natDegree_mul (pow_ne_zero _ a.hy.rn) a.hz.rn,natDegree_pow,natDegree_pow,<-a.same] at k
+  natDegree_mul (pow_ne_zero _ a.hy.rn) a.hz.rn,natDegree_pow,natDegree_pow,←a.same] at k
  have m:=k.trans natDegree_mul_le
  have:=v.td4 a.hz
  have:=a.uCbk wide
@@ -804,7 +806,7 @@ end Ratio
 section
 theorem azero (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
   (same:(p.r z).natDegree=(p.r y).natDegree) (flat:p.d z y=0)
-  (ord:(j.h z).natDegree<=(j.h y).natDegree) (s:p.Strip z y) (e:v.cE w z y=0):v.cA w z y=0:=by
+  (ord:(j.h z).natDegree≤(j.h y).natDegree) (s:p.Strip z y) (e:v.cE w z y=0):v.cA w z y=0:=by
  have div:=v.pull_hit w z y s hz hy same flat
  rw[v.scaleE w _ _ s] at e
  have ne:=(mul_eq_zero.mp e).resolve_left (pow_ne_zero _ s.bn)
@@ -828,8 +830,8 @@ theorem azero (w:f.Rich) (wide:f.Wider) {z y:K} (hz:p.Good z) (hy:p.Good y)
 structure Equiv (w:f.Rich) where
  z:K
  V:Finset K
- size:48000000<= V.card
- loss:S.card<= V.card+510000000
+ size:48000000≤ V.card
+ loss:S.card≤ V.card+510000000
  hz:p.Good z
  reg:p.regular z
  good: ∀y∈V,p.Good y

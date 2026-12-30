@@ -15,16 +15,16 @@ local notation "E" => FractionRing K[X]
 variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-def uADe (u v w:ℚ):Prop := u=v /\ w<=u \/ u=w /\ v<=u \/ v=w /\ u<=v
-def ulQ (x:ℕ->ℚ):Prop:=
- uADe (x 10) (x 11) (2*x 8+4*x 14) /\
+def uADe (u v w:ℚ):Prop := u=v ∧ w≤u ∨ u=w ∧ v≤u ∨ v=w ∧ u≤v
+def ulQ (x:ℕ→ℚ):Prop:=
+ uADe (x 10) (x 11) (2*x 8+4*x 14) ∧
  uADe (x 8+x 9-2*x 15+4*((x 18-x 19)/2)) (x 15-2*x 19+4*x 16) (2*(x 17-x 19))
 private theorem cyc74 {u v w:E} (un:u≠0) (vn:v≠0) (wn:w≠0) (h:u+v=w) :
- (spatialDegree u<=spatialDegree v\/spatialDegree u<=spatialDegree w) /\
- (spatialDegree v<=spatialDegree u\/spatialDegree v<=spatialDegree w) /\
- (spatialDegree w<=spatialDegree u\/spatialDegree w<=spatialDegree v):=by
- have a:v+w=u:=by rw[<-h,<-add_assoc,add_comm v u,add_assoc,CharTwo.add_self_eq_zero,add_zero]
- have b:u+w=v:=by rw[<-h,<-add_assoc,CharTwo.add_self_eq_zero,zero_add]
+ (spatialDegree u≤spatialDegree v∨spatialDegree u≤spatialDegree w) ∧
+ (spatialDegree v≤spatialDegree u∨spatialDegree v≤spatialDegree w) ∧
+ (spatialDegree w≤spatialDegree u∨spatialDegree w≤spatialDegree v):=by
+ have a:v+w=u:=by rw[←h,←add_assoc,add_comm v u,add_assoc,CharTwo.add_self_eq_zero,add_zero]
+ have b:u+w=v:=by rw[←h,←add_assoc,CharTwo.add_self_eq_zero,zero_add]
  have hx:=ukm (a ▸ un)
  have hy:=ukm (b ▸ vn)
  have hz:=ukm (h ▸ wn)
@@ -32,14 +32,14 @@ private theorem cyc74 {u v w:E} (un:u≠0) (vn:v≠0) (wn:w≠0) (h:u+v=w) :
  rw[b] at hy
  rw[h] at hz
  exact ⟨le_max_iff.mp hx,le_max_iff.mp hy,le_max_iff.mp hz⟩
-private theorem tr74 (a b c:ℤ) (h:(a<=b\/a<=c)/\(b<=a\/b<=c)/\(c<=a\/c<=b)):
+private theorem tr74 (a b c:ℤ) (h:(a≤b∨a≤c)∧(b≤a∨b≤c)∧(c≤a∨c≤b)):
  uADe a b c:=by
  unfold uADe
  push_cast
- rcases (show a=b /\ c<=a \/ a=c /\ b<=a \/ b=c /\ a<=b by omega) with q|q|q
- .exact Or.inl ⟨by exact_mod_cast q.1,by exact_mod_cast q.2⟩
- .exact Or.inr (Or.inl ⟨by exact_mod_cast q.1,by exact_mod_cast q.2⟩)
- .exact Or.inr (Or.inr ⟨by exact_mod_cast q.1,by exact_mod_cast q.2⟩)
+ rcases (show a=b ∧ c≤a ∨ a=c ∧ b≤a ∨ b=c ∧ a≤b by omega) with q|q|q
+ ·exact Or.inl ⟨by exact_mod_cast q.1,by exact_mod_cast q.2⟩
+ ·exact Or.inr (Or.inl ⟨by exact_mod_cast q.1,by exact_mod_cast q.2⟩)
+ ·exact Or.inr (Or.inr ⟨by exact_mod_cast q.1,by exact_mod_cast q.2⟩)
 theorem uBkx (data:A.TerminalData B r) (input:NativeInputs A r) :
   ulQ (terminalCoordinates A B r):=by
  obtain ⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩:=input
@@ -65,7 +65,7 @@ theorem uBkx (data:A.TerminalData B r) (input:NativeInputs A r) :
  have kN:Kd≠0:=data.det_ne
  have Rn:R≠0:=data.R_ne
  constructor
- .have nzShift:=ukT s p0 q r q2 r2
+ ·have nzShift:=ukT s p0 q r q2 r2
   have EN:E₀≠0:=mul_ne_zero (plane_ne qn) nzShift
   let b:=planeMap (C (Ndom.coeff 1))*(planeMap (D.gj 2))^2*R^4
   have cn':=plane_ne (C_ne_zero.mpr ue4.2.1)
@@ -79,7 +79,7 @@ theorem uBkx (data:A.TerminalData B r) (input:NativeInputs A r) :
    push_cast
    simp only[a,ρ,zero_add]
   have h₀:=cyc74 kN (mul_ne_zero (mul_ne_zero cn' (pow_ne_zero 2 an)) (pow_ne_zero 4 Rn)) EN rel
-  change (k<=spatialDegree b\/k<=e)/\(spatialDegree b<=k\/spatialDegree b<=e)/\(e<=k\/e<=spatialDegree b) at h₀
+  change (k≤spatialDegree b∨k≤e)∧(spatialDegree b≤k∨spatialDegree b≤e)∧(e≤k∨e≤spatialDegree b) at h₀
   rw[bdeg] at h₀
   have f:=tr74 k e (2*a+4*ρ) (by omega)
   push_cast at f
@@ -128,7 +128,7 @@ theorem uBkx (data:A.TerminalData B r) (input:NativeInputs A r) :
   omega)
  push_cast at tt
  exact tt
-structure Geo74 (x:ℕ->ℚ):Prop where
+structure Geo74 (x:ℕ→ℚ):Prop where
  degrees:DegreeRows x
  tr:ulQ x
 theorem uAig (input:NativeInputs A r) (zero:A.secondPhi B=0):

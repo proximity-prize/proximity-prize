@@ -20,10 +20,10 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 abbrev uhT (q:ℕ):=
  5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q
-variable {u₀ u₁:I-> K} {q:ℕ} {f:Model u₀ u₁ q}
-variable {S:Finset K} {P:K-> K[X]} {Az:K-> Finset I} {z:K}
+variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
+variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 theorem uqZ (window:ResidualWindow f):
-  exceptionalCount f+3*(three f).card<=285944:=by
+  exceptionalCount f+3*(three f).card≤289394:=by
  let B:=Finset.univ.filter (fun i:I=> f.k i=2)
  have eq:=Finset.card_filter_add_card_filter_not (s:=B) (ueK.exceptional f)
  have e:B.filter (ueK.exceptional f)=uc1.exceptions f:=by
@@ -35,5 +35,5 @@ theorem uqZ (window:ResidualWindow f):
  rw[e,r] at eq
  have he:exceptionalCount f=B.card-(regular f).card:=rfl
  have h:=window.charge
- change (uc1.exceptions f).card+3*(three f).card<285945 at h
+ change (uc1.exceptions f).card+3*(three f).card<289395 at h
  omega

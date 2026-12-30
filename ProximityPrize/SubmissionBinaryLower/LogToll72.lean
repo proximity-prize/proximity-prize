@@ -109,9 +109,9 @@ theorem terminal_logarithmic_price {kind:TerminalSiteKind} {s:TerminalPointNumbe
    LogContact72 (2*s.terminalDenominator+s.finalSource) s.finalSource
     (s.secondNumerator-s.firstDirection) s.secondNumerator s.leading s.secondDenominator
     s.middle s.firstDenominator s.crossPolynomial u n D χ h) :
- 0≤7*s.determinantRoot+7*(2*s.terminalDenominator+s.finalSource)-6*s.finalSource-
-   3*(s.secondNumerator-s.firstDirection)-7*s.secondNumerator+48*kind.lowAllowance-
-   8*b-20*kind.threeCredit+7*D+3*h+35*s.secondDenominator:=by
+ 0≤9*s.determinantRoot+8*(2*s.terminalDenominator+s.finalSource)-5*s.finalSource-
+   3*(s.secondNumerator-s.firstDirection)-9*s.secondNumerator+21*kind.lowAllowance-
+   24*kind.threeCredit+9*D+3*h:=by
  have fp:=pr.first_factor
  have sp:=pr.second_factor
  have bb:=pr.D_eq

@@ -23,7 +23,6 @@ import ProximityPrize.SubmissionBinaryLower.Rates85Join70F32
 import ProximityPrize.SubmissionBinaryLower.Rates85PointG64Skip63
 import ProximityPrize.SubmissionBinaryLower.Rates85PriceLive1x80q0N70
 import ProximityPrize.SubmissionBinaryLower.Rates85ScoreSiteA32x60
-import ProximityPrize.SubmissionBinaryLower.RatioFit69
 set_option Elab.async false
 set_option linter.all false
 private def _x0 (a s d:Nat):Nat:=Nat.xor a (Nat.shiftLeft d s)
@@ -136,6 +135,63 @@ private def _h0E:=0x776847606046c67b9476e90449cf03282a4610fac0f9d00a0a2a32ef5e1e
 private def _h0F:=0x131019c580546c6bf628a26775981546c680608c0511876b1608a8d8d0180
 private def _h0G:=0xb3f716d80118777b620593149580791085930ee9823e2019b600b262629802008593131580
 private def _h0H:=0x10b9393cca0d8a81300d48f29d7e0510b939a61042e4e6802005773a0b770d23091e14a01fe10859477d91200
+private def _h0I:=0x8049004802100d00380094002004c00
+private def _h0J:=0xfee1f1be2071b76b2faa80704744f55c0eb9c85fc70e9f53b07b200c2dddc013802e12118b92001f32e4ee1690044ce9147c6401072007989ae2ae009d7b6075181c65f3fa4dc0
+private def _h0K:=0xfee1f1be207330ad575a804634f70a5e001e4a9271480c64aa0a443240190d8eb7e190054f4cdc3f24043df30deb29008d89c4a42e4021d200fa01e7ba60013e7e8e05791c65f3fa4dc0
+private def _h0L:=0x9fdd3a833a4747e58d3248047666c173e00241d48db480cd2fa04cf6a401dde7a5c69901509ad1ce2012a2fce5de3900a14804a845a7b180061b0d18e26483deba4ae7005019d17be00
+private def _h0M:=0x250c1f97481e3ab73a41c13abde4f07011eaced01c350ede30ce800ed199fa42002d4b1353880175cfd518a0053b82c630801404093e0f310700c1ddeb38202bdaf62a6117b5b67580
+private def _h0N:=0x7df5e42dc81c62177e03201a18a3594703145b8bc1c312f21ba71a9028c0677032005b36ec9288022d7dad75a00e63a7a1048037040196aa9c6c802152246da2023b4692367117b5b67580
+private def _h0O:=0x1da2d0d59c43b45e31e711e0e63841c211d5b9d2705d5ef279808f5676860fab2f3ed5c018c7c40466956d62e00a77058c6702800127c1e6270183bbd671c61af2017b5731d80
+private def _h0P:=0x3b4639311c4768cb1f0713c1cc7081c223ab73a4707abde4f18011eaced070c7566cb23a00bae0304cd2ae330a0014ee0b18c800504024f83cc47030777ace1c61af202f6b5f7180
+private def _h0Q:=0x9f18c232201180063be1800752241a32031ccdb7052990060e0ab6d9e40d3d32ce92800f0d48c7a364022350d560d90082c803c6c1ce9f8004a94f7cbce424c76fbb97132f9fd261c0
+private def _h0R:=0x79e6cf3471c8eadce91c1eaf793c60047ab3b41c31cc6e7b0c803b4667e91c16fd96c2c70053b82c632001410093e0f311c0c1ddeb3871970a38ad8061853cb601da324111c0
+private def _h0S:=0x1cf50c50748eaf793d8047ab3b4602970affd82e8fa49c87004fd4be69c1f5e441c6014ee0b18dc050024f83cc580278c9de5708849bccd81
+private def _h0T:=0x7f70f901e0c4cb0969c7047e4b7905c02685a30c70e1639988c2021771f9058800b3ff2c3b6002b1013df070fdc01a0d04ae780865f3fa4dc0830aa70f708813dcff7200
+private def _h0U:=0x768ccfd27184c451312e42fb55f1c353b82c6370140093e0f31600eaf793d8047ab3b46012d445d41c1
+private def _h0V:=0x35a266f633645160a9cab586a2c69d2d30dff6801be0f9363c9a04fd6090877a4129ac3d9383900cb5fda48924291bf415c4b90090b53493ff6801dab15114b5a14e304c168e89f3bfd9007d57cda914e829a414916282a00730ef07a7241
+private def _h0W:=0x67f8a971281162e44941c2bfef606f70bfb57b1a1c364a4de16880146291e1fa0018b8c68b880613044240201ac100e70f8751c042456110704d39277e1c03ccafab8f8147c5fe24b2027991fea600d3acb665c0
+private def _h0X:=0x974ac1c7881046b4d95ed24244f8f5ed980985a956222031ad1be335a9007cae3ac55a401133618050900f6b4cff2ca4032bf623d00905070801614ed06480065553f942011438231588005bdb6861e645be2d6769c804f211360dc0
+private def _h0Y:=0x974ac1c788107b02b8ca724280ef8126f80b218c06d62033a149937069010078e3f74a40232aae3fc090235023f6a1a406863b88f009061d0802d6c4310c800d072091c20129977db48800b9b7a1a93e45187338abf4904f211360dc0
+private def _h0Z:=0x57f664ed2046f77be967096516ea71c27687386070c8f4dd64720025ecf798880074532f74a0036ecf31c4800f6fc0700201501006b7856c1c01ed2dfc07046267d881c01c469961c809c2610e982e764fe50704e12cee580
+private def _h10:=0x6cc0b97871c5945ba9dc21da1ce1870ee404f269c097b3de62701cd9ef6f1c0920432d2703dbf01c01c114101ade15b1807b4b7f0605899f62180711a6587708ccb64818239d93f9470547872d40
+private def _h11:=0x207082f39c4465d3298712cd82d0f1c216516ea770876873861c3145d4ba3480057c74a51c1184ffbd58803dbf01c01c114101ade15b1807b4b7f0605899f62180711a6587716ee6d2d89c0399201c250de180
+private def _h12:=0x40e249b12048cbc5cdc71059b05a1e2022ca2dd4e708ed0e70c1c328bb10b24800af7a5801c1309ffc2a48007b7e0380201281035bc2b6180f696fe0607133ec4180e234cb0e7145dcee97b20039920384b1ec980
+private def _h13:=0x1bc35e485890997b20fcee02c1b83356880d0339aeb88e403dfc17dd3e9004a95dfe0ea407daee52af590193aa4ea4024182c200afa57a952003260a5b10804a0d4ec3e2002b76e51e5b90ad633a225c217a2f760ac90479089b06200
+private def _h14:=0x9f94421da8089249881160246bf1c0c880c5a1340610a4016a30a2f06902516ab786a003184196eea900936b3a9402412fc20040256d612001265dd8d0807abc62061c0fd522f6e5809227b0da9c28a1d1497c806a5c9ca89c0
+private def _h15:=0x1f3693f69c214be1044080052e088d6602123808004490155e3e5d5e001389e9fcc801e2289595a00ace39e800801cc556b6ea00e01012cea8c81c0564e728070513892b01c0475a51cda8090934e915c1
+private def _h16:=0x134f702a1c6253b0f01714904b9252133e70094ec3b75c27b7e038070680035bc2b6600f696fe1813133ec4607b439c3180557825ae70473b27f29c0
+private def _h17:=0x2604bb4afc91d98a05de16028e9aafd3880d61e4b1a0c2402da119e37a9092927386c0241604200814cc85f2002515b53308047664f07a20021b0f3b8e59044330a6f9c013ee7acce8084599607e1240c5bc5be9704dfb00c694240
+private def _h18:=0x1f18c1681c080614d54080c8f6aaf01c1588859e0700e6f2c68820685f9dfbf70bb439c301c160a4a8dff81473b27f28200a0100d6f0ad81c03da5bf80700c4cfb101c0a0f1e7a8704f6fc0700200
+private def _h19:=0xdfc2e803c812a4d1e731c215d331ea849184cf14deb602418f97fb880466750f5156433de71970705fff5d9112002c4203b71c32f1c0110ca3c3080366e3d5a1c1106c405f700444e80560240
+private def _h1a:=0x44a126460c53d208fdc988c03d361b00711336a8b7004d4c2dd84c0100800abf3be503151661409d72f4504bda5271811468bb1c711723b00980
+private def _h1b:=0x3cae58f471cda7b3581c79057b13604471deea1c13405af1470e415f0ea1c422b58c8c703000407b67460127e8641803b0b1b86046eb8cb05c08c7eb65070859869ede200
+private def _h1c:=0x3cae58f471d7bd79281c73564a61c71db52ff0b1c422b58c8c703000407b67460127e8641803b0b1b8604471deea1c115d6e6d7701199c9d61c13a68f72470840d5b0bc200
+private def _h1d:=0x46ac7303a8915b8ce5750924e2775bb0382916211118c6200e74c50dc94900555ff9ac2e2831f621971954a046403d7d6e328020f4302c44b8223200cb25caa70802888e021220030d2cc9258903bedc335bfe424cb65ccd148a0043b8a088b241
+private def _h1e:=0xd7705fb2a8914635e727de128e575679cfa190a5353908d62424d3f15a7a89007f8cc7dc0928038bace967a8a0c90325a6271281377347d89eca0191d0c021bc90550c9009ad125d1c2401ee41fb34890488875382bfe82ac4e46cfe48a008496d4007241
+private def _h1f:=0x12bde5fb104a149d29fd222da8713890249e9919417fc7f55242cf287b4dfc90aa9724c345a401ca51cd7ca6a0114a0b113d168533bad52589aa022f48c02ef5330dee900d77d393d62402aff49641490083088c52be681a12a2aa96bca005e0e95e79241
+private def _h1g:=0x12f67bcc420750c94137a818ad8bbebdc216395a920808633a495ea0125ea1c906800f32b08592042b62efaf0803c040509a411070171e27d01c049cde26070080ae27b820143be5239080e15e49125c0
+private def _h1h:=0x25ecf79882072ad96e9708195b177d79c44614bbc9a801074fb2d0a017c78912f68006133503d20456c5df5e080078080a1348220702e3c4fa01c0939bc4c0700ea42be442052c72b5240801e8c1df8dc1
+private def _h1i:=0x97b3de6271e6c41e055c92c72b524708cf21f5e1c15256437b701b245bde1c51e10284d208980b8f13e86024e6f13180405713dc705d88778b1c456c5df5e7035b87d7180
+private def _h1j:=0x41c6c7fc71c56649bf5c61b10e6061067b2d60dc01a2f39c7704b8a7b179c0d25d02a6106c439801c0c00101ed9d18049fa190600ec2c6e18089424c860c471deea1c01e11d39611e929a3180
+private def _h1k:=0x3a16da5d5c32a2d887128015c07cf842052b80f9e07106e9f472da0016b2015c07cf0020242114ae03e781c0
+private def _h1l:=0x9179c6a1c621114ca0cb7f1c08964ccaa71c9179c6a1c49b9403d4709801368da84870370ef6d18556e19ef670048bce171c0
+private def _h1m:=0x8256c991c61b114d68cc8c9c05993175871c8256c991c48f13f2fc70980023cd8f04701a484461855638e3f4700412b6319c0
+private def _h1n:=0x296b9109804ac2191871ac063ea2a8e2719707cb9a9c32442092b086461c1773593ec7048011321aef271a2ca55bf9c28964b90270112c96d51c0
+private def _h1o:=0x1bd445716801ecff8221c61d921aa154977da06fb9d30ce70c9a91697b2027b3fe0887044aba0f22c24156104cdaa18a9a021577c0ff480e3894806aa038964ff6470055deeab5a00
+private def _h1p:=0x294085d05d1a8d08008f7c9fdbc245341746c27093a7096842001a340c8b0800d05d1b082042db2ac9c1090478087692da3121804682e8d85c1
+private def _h1q:=0x21114e5943359c08282edd071442083a5ac316601c09260182110bd742706421d7e81c16003811c80186a5ae4426016041
+private def _h1r:=0x33c6746e020714a0314682e8d46824047be4fede0915a0ba3611c29d384b420800d1a06458200682e8d8408116d9564e082413c021cd59cba90601
+private def _h1s:=0x1bbfbf81a80332814739c618321a012d322ea0618647603280c97cb49a8202cca051ce704478278295a4156104cbf927d3a0222561ce4e80e567e5180a031ce5dd6070089585bb9a00
+private def _h1t:=0x396215a05c6302200a67e7b5e481442605a49c210dee413480167e856f1c01098169208008a48bb4a20389d4e067880730472c66958d98061302d2581
+private def _h1u:=0x57c3a9b2081dcb085d02e31810800533f3daf224521302d2470886f7209a200b3f42b7870084c0b49020045245da5080c44ea7033c24119821c59d6ac84601
+private def _h1v:=0x1c4975560c4c86bbc9c02b80f9f072845745e59c0b000ae03e781c220145701f3c1c0
+private def _h1w:=0x19e33a371c7a511741746a35c023df27f6f8199e33a371c14e9c25a170068d0322dc0341746c2710b6cab2706011e105ab397520a00
+private def _h1x:=0xa5116cecaa339c0221480db0821ad1a5d81c231a0e18e704cf19d1b9c11b9bb23e480478449f0d0bce7059e33a371c3
+private def _h1y:=0x38e4851652f13856900ac318ca842487ce7dfce8800a68a7fbe200140f17e62810eaa57c3cc240564e20258800a588518b01d6a70159388096200
+private def _h1z:=0x2727c6960e5f2d1d580e61ad2262a4e032198019bef8b60c40012f968d87025f2d1ad80
+private def _h1A:=0x15f0ea6c881c72c85340b8c6048014cfcf6bca0615f0ea6c88061bdc8269c02cfd0ade7021302d241c011491769480d13a9c0cf2016610459d6ac844240
+private def _h1B:=0x87117be806b61c0182753f1e820b3f42b79c28053e16e704ce8116d1c1885f8e447047844609d50927059d022da1c3
+private def _h1C:=0x129214a8e418bb20025b49997682250f65919c03169dcc2707df385d183240bca6d4803169dcc21c04211b169dcc21c0
 open ProximityPrize.SubmissionBinaryLower.ZCert76 ProximityPrize.SubmissionBinaryLower.ZCert76.ZTree
 private def zc0:=L 0x8443dc2cc2412cf9187b28908a59ff6e1202229d579088090af7b4162031e6bafcb509007481281682407375a1ad4804b2e3aaf142415e24304c6e51d8b20110b1f9a588004f53c05512463bb9216370041907f71e00
 private def zc1:=L 0x2c99934600b2600f18114074b06355f87dd419582f85156f26c9181add12b060220401982dad60246334142eba69450062600218129cc14500c74619181
@@ -200,195 +256,197 @@ open FQ RationalRows
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
 open ube.ubf
+
 private abbrev T0 (g:ℤ) (z:Site74) (d:Line53):=d.total g z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr
-theorem uCJv (z:Site74) (pay:∀ (d:Line53),ub6 .p 64 d -> 0<=d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F566 z:=by change (0:ℚ)<=0;exact le_rfl
-theorem uCJw (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 64 d C -> 0<=d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27):F567 z:=by change (0:ℚ)<=0;exact le_rfl
-theorem uCJx (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 64 d C -> 0<=T0 64 z d+C*z.mix):F568 z:=by
+theorem uCJv (z:Site74) (pay:∀ (d:Line53),ub6 .p 64 d → 0≤d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F566 z:=by change (0:ℚ)≤0;exact le_rfl
+theorem uCJw (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 64 d C → 0≤d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27):F567 z:=by change (0:ℚ)≤0;exact le_rfl
+theorem uCJx (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 64 d C → 0≤T0 64 z d+C*z.mix):F568 z:=by
  exact (le_refl (0:ℚ))
-theorem uCJy (z:Site74) (pay:∀ (d:Line53) (E:ℤ),0<=d.n -> 0<=d.p -> 0<=d.l -> RulesSp73 .p 32 d E -> 0<=T0 32 z d+E*z.x23):F569 z:=by
+theorem uCJy (z:Site74) (pay:∀ (d:Line53) (E:ℤ),0≤d.n → 0≤d.p → 0≤d.l → RulesSp73 .p 32 d E → 0≤T0 32 z d+E*z.x23):F569 z:=by
  exact (le_refl (0:ℚ))
-theorem uAfp (z:Site74) (pay:∀ (d:Line53),ub6 .a 128 d -> 0<=T0 128 z d):F570 z:=by
+theorem uAfp (z:Site74) (pay:∀ (d:Line53),ub6 .a 128 d → 0≤T0 128 z d):F570 z:=by
  exact (le_refl (0:ℚ))
-theorem uAwr (z:Site74) (pay:∀ (d:Line53),ub6 .p 128 d -> 0<=T0 128 z d):F571 z:=by
+theorem uAwr (z:Site74) (pay:∀ (d:Line53),ub6 .p 128 d → 0≤T0 128 z d):F571 z:=by
  have h:=pay ⟨100000000,198080,-100000000,25981963,25404597,-50643760,-18580852,0,3461473,99257200,0,100000000,-10588189,2352121,163818,1300620,1054696⟩ ⟨by decide,by decide,by decide,uDC1⟩
  dsimp only [F571,holds,coords,R571,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCJz (z:Site74) (pay:∀ (d:Line53),ub6 .p 128 d -> 0<=d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27) (hz:2*z.dt+z.du=0):F572 z:=by
+theorem uCJz (z:Site74) (pay:∀ (d:Line53),ub6 .p 128 d → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27) (hz:2*z.dt+z.du=0):F572 z:=by
  exact (le_refl (0:ℚ))
-theorem uCJ0 (z:Site74) (pay:∀ (d:Line53),ub6 .a 64 d -> 0<=d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F573 z:=by
+theorem uCJ0 (z:Site74) (pay:∀ (d:Line53),ub6 .a 64 d → 0≤d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F573 z:=by
  exact (le_refl (0:ℚ))
-theorem uCJ1 (z:Site74) (pay:∀ (d:Line53),ub6 .a 64 d -> 0<=T0 64 z d):F574 z:=by
+theorem uCJ1 (z:Site74) (pay:∀ (d:Line53),ub6 .a 64 d → 0≤T0 64 z d):F574 z:=by
  have h:=pay ⟨100000000,64267001,-100000000,28176309,22133232,-50302258,-9455873,14089766,7422350,91159150,0,100000000,-19739421,4011838,1351735,1507127,661356⟩ ⟨by decide,by decide,by decide,uBDY⟩
  dsimp only [F574,holds,coords,R574,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCJ2 (z:Site74) (pay:∀ (d:Line53),ub6 .f 64 d -> 0<=d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F575 z:=by
+theorem uCJ2 (z:Site74) (pay:∀ (d:Line53),ub6 .f 64 d → 0≤d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F575 z:=by
  have h:=pay ⟨100000000,67990244,-100000000,22356895,27646912,-50000000,-9952924,15572710,8452131,98709984,0,100000000,-19246287,0,1286210,3799,473475⟩ ⟨by decide,by decide,by decide,uBDZ⟩
- change 30617756508416+((-16904262)*z.cr+(164627252*z.db+((-164596796)*z.dt+(100007614*z.du+((-197419968)*z.joint+((-946950)*z.sr+((-22356895)*z.x10+((-19905848)*z.x14+(44706176*z.x15+((-55293824)*z.x17+(29199211*z.x18+((-173905387)*z.x19+((-31145420)*z.x20+((-200000000)*z.x4+((-135980488)*z.x5+(200000000*z.x6+((-7598)*z.xr)))))))))))))))))<=0
+ change 30617756508416+((-16904262)*z.cr+(164627252*z.db+((-164596796)*z.dt+(100007614*z.du+((-197419968)*z.joint+((-946950)*z.sr+((-22356895)*z.x10+((-19905848)*z.x14+(44706176*z.x15+((-55293824)*z.x17+(29199211*z.x18+((-173905387)*z.x19+((-31145420)*z.x20+((-200000000)*z.x4+((-135980488)*z.x5+(200000000*z.x6+((-7598)*z.xr)))))))))))))))))≤0
  rw[ha]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCJ3 (z:Site74) (pay:∀ (d:Line53),ub6 .f 64 d -> 0<=T0 64 z d):F576 z:=by
+theorem uCJ3 (z:Site74) (pay:∀ (d:Line53),ub6 .f 64 d → 0≤T0 64 z d):F576 z:=by
  exact (le_refl (0:ℚ))
-theorem uCJ4 (z:Site74) (pay:∀ (d:Line53),ub6 .f 2048 d -> 0<=d.total 2048 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F577 z:=by
+theorem uCJ4 (z:Site74) (pay:∀ (d:Line53),ub6 .f 2048 d → 0≤d.total 2048 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F577 z:=by
  have h:=pay ⟨100000000,51972,-100000000,23998673,28210141,-52156841,-10988656,25986,7547637,-40540133,0,100000000,-18210116,0,1371322,96748,458195⟩ ⟨by decide,by decide,by decide,uBDM⟩
- change 30622748483584+((-15095274)*z.cr+(174392286*z.db+((-156721774)*z.dt+(104417628*z.du+(81080266*z.joint+((-916390)*z.sr+((-23998673)*z.x10+((-21977312)*z.x14+(47893400*z.x15+((-56420282)*z.x17+(29198772*z.x18+((-181405854)*z.x19+((-51972)*z.x20+((-200000000)*z.x4+((-103944)*z.x5+(200000000*z.x6+((-193496)*z.xr)))))))))))))))))<=0
+ change 30622748483584+((-15095274)*z.cr+(174392286*z.db+((-156721774)*z.dt+(104417628*z.du+(81080266*z.joint+((-916390)*z.sr+((-23998673)*z.x10+((-21977312)*z.x14+(47893400*z.x15+((-56420282)*z.x17+(29198772*z.x18+((-181405854)*z.x19+((-51972)*z.x20+((-200000000)*z.x4+((-103944)*z.x5+(200000000*z.x6+((-193496)*z.xr)))))))))))))))))≤0
  rw[ha]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCJ5 (z:Site74) (pay:∀ (d:Line53),ub6 .f 2048 d -> 0<=T0 2048 z d):F578 z:=by
+theorem uCJ5 (z:Site74) (pay:∀ (d:Line53),ub6 .f 2048 d → 0≤T0 2048 z d):F578 z:=by
  exact (le_refl (0:ℚ))
-theorem uCJ6 (z:Site74) (pay:∀ (d:Line53),ub6 .f 64 d -> 0<=T0 64 z d):F579 z:=by
+theorem uCJ6 (z:Site74) (pay:∀ (d:Line53),ub6 .f 64 d → 0≤T0 64 z d):F579 z:=by
  exact (le_refl (0:ℚ))
-theorem uCJ7 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 256 d C -> 0<=T0 256 z d+C*z.mix):F580 z:=by
+theorem uCJ7 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 256 d C → 0≤T0 256 z d+C*z.mix):F580 z:=by
  have h:=pay ⟨65136461,63772822,-61216000,12780727,37219347,-49999925,-9718126,0,100000000,100000000,909092,100000000,-19966694,0,1899237,0,995118⟩ (569171) ⟨by decide,by decide,by decide,uDDz⟩
  dsimp only [F580,holds,coords,R580,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCJ8 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 32 d C -> 0<=T0 32 z d+C*z.mix):F581 z:=by
+theorem uCJ8 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 32 d C → 0≤T0 32 z d+C*z.mix):F581 z:=by
  exact (le_refl (0:ℚ))
-theorem uCJ9 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 32 d C -> 0<=d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27) (hz:2*z.dt+z.du=0):F582 z:=by
+theorem uCJ9 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 32 d C → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27) (hz:2*z.dt+z.du=0):F582 z:=by
  exact (le_refl (0:ℚ))
-theorem uCKA (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 64 d C -> 0<=T0 64 z d+C*z.mix):F583 z:=by
+theorem uCKA (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 64 d C → 0≤T0 64 z d+C*z.mix):F583 z:=by
  have h:=pay ⟨65139364,63775727,-61212909,13077904,36938096,-50000000,-16088039,0,5399506,66301602,909591,60427028,-13928056,100,0,1513831,1043618⟩ (0) ⟨by decide,by decide,by decide,uCgT⟩
  dsimp only [F583,holds,coords,R583,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCKB (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),uiA .aux 128 d C E -> 0<=T0 128 z d+C*z.mix+E*z.x23):F584 z:=by
+theorem uCKB (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),uiA .aux 128 d C E → 0≤T0 128 z d+C*z.mix+E*z.x23):F584 z:=by
  exact (le_refl (0:ℚ))
-theorem uCKC (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 16 d C -> 0<=T0 16 z d+C*z.mix):F585 z:=by
+theorem uCKC (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 16 d C → 0≤T0 16 z d+C*z.mix):F585 z:=by
  have h:=pay ⟨100000000,40859986,-100000000,24954745,31661005,-56201932,-15905241,0,496686,0,0,100000000,-14316940,0,1166954,0,479856⟩ (935820) ⟨by decide,by decide,by decide,uDEg⟩
  dsimp only [F585,holds,coords,R585,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uAfq (z:Site74) (pay:∀ (d:Line53),ub6 .f 128 d -> 0<=T0 128 z d):F586 z:=by change (0:ℚ)<=0;exact le_rfl
-theorem uAfr (z:Site74) (pay:∀ (d:Line53),ub6 .f 32 d -> 0<=T0 32 z d):F587 z:=by
+theorem uAfq (z:Site74) (pay:∀ (d:Line53),ub6 .f 128 d → 0≤T0 128 z d):F586 z:=by change (0:ℚ)≤0;exact le_rfl
+theorem uAfr (z:Site74) (pay:∀ (d:Line53),ub6 .f 32 d → 0≤T0 32 z d):F587 z:=by
  exact (le_refl (0:ℚ))
-theorem uCKD (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 32 d C -> 0<=d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27):F588 z:=by
+theorem uCKD (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 32 d C → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27):F588 z:=by
  have h:=pay ⟨100000000,72391,-100000000,51876138,60228899,-3373106,-42984095,3850827,6428227,-31002930,0,100000000,-19426828,60735,320519,1925413,1446670⟩ (0) ⟨by decide,by decide,by decide,uBDI⟩
- change 32721308254432+((-6428227)*z.cr+(206965270*z.db+(41454878*z.dt+(112105037*z.du+(31002930*z.joint+((-1446670)*z.sr+((-25938069)*z.x10+((-42984095)*z.x14+((-56855793)*z.x15+((-60228899)*z.x17+(31175094*z.x18+(22307593*z.x19+((-3850827)*z.x20+((-100000000)*z.x4+((-72391)*z.x5+(100000000*z.x6+((-1925413)*z.xr)))))))))))))))))<=0
+ change 32721308254432+((-6428227)*z.cr+(206965270*z.db+(41454878*z.dt+(112105037*z.du+(31002930*z.joint+((-1446670)*z.sr+((-25938069)*z.x10+((-42984095)*z.x14+((-56855793)*z.x15+((-60228899)*z.x17+(31175094*z.x18+(22307593*z.x19+((-3850827)*z.x20+((-100000000)*z.x4+((-72391)*z.x5+(100000000*z.x6+((-1925413)*z.xr)))))))))))))))))≤0
  rw[ha]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (1:ℚ)*h
-theorem uAws (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 32 d C -> 0<=T0 32 z d+C*z.mix):F589 z:=by
+theorem uAws (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 32 d C → 0≤T0 32 z d+C*z.mix):F589 z:=by
  have h:=pay ⟨100000000,72391,-100000000,51876138,60228899,-3373106,-42984095,3850827,6428227,-31002930,0,100000000,-19426828,60735,320519,1925413,1446670⟩ (0) ⟨by decide,by decide,by decide,uBDI⟩
  dsimp only [F589,holds,coords,R589,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (1:ℚ)*h
-theorem uAwt (z:Site74) (pay:∀ (d:Line53),ub6 .even 128 d -> 0<=T0 128 z d):F590 z:=by
+theorem uAwt (z:Site74) (pay:∀ (d:Line53),ub6 .even 128 d → 0≤T0 128 z d):F590 z:=by
  have h:=pay ⟨59791581,55231475,-64445593,22346732,29966911,-52296241,-31522997,1083253,10741052,100000000,1067278,-549563,17402,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,uDDN⟩⟩
  dsimp only [F590,holds,coords,R590,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCKE (z:Site74) (pay:∀ (d:Line53),ub6 .f 32 d -> 0<=T0 32 z d):F591 z:=by
+theorem uCKE (z:Site74) (pay:∀ (d:Line53),ub6 .f 32 d → 0≤T0 32 z d):F591 z:=by
  exact (le_refl (0:ℚ))
-theorem uCKF (z:Site74) (pay:∀ (d:Line53),ub6 .f 32 d -> 0<=d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27) (hz:2*z.dt+z.du=0):F592 z:=by
+theorem uCKF (z:Site74) (pay:∀ (d:Line53),ub6 .f 32 d → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27) (hz:2*z.dt+z.du=0):F592 z:=by
  exact (le_refl (0:ℚ))
-theorem uCKG (z:Site74) (pay:∀ (d:Line53) (E:ℤ),0<=d.n -> 0<=d.p -> 0<=d.l -> RulesSp73 .a 128 d E -> 0<=d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+E*z.x23) (ha:z.x20=z.x8-z.x27):F593 z:=by
+theorem uCKG (z:Site74) (pay:∀ (d:Line53) (E:ℤ),0≤d.n → 0≤d.p → 0≤d.l → RulesSp73 .a 128 d E → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+E*z.x23) (ha:z.x20=z.x8-z.x27):F593 z:=by
  have h:=pay ⟨100000000,100000000,-100000000,25271515,24760803,-50000000,-8088722,1952683,3208911,-100000000,0,100000000,-23498557,1952683,4827088,88436,293978⟩ (74508716) (by decide) (by decide) (by decide) uDDH
- change 33122898399232+((-6417822)*z.cr+(166785110*z.db+((-166526566)*z.dt+(100064636*z.du+(200000000*z.joint+((-587956)*z.sr+((-25271515)*z.x10+((-16177444)*z.x14+(50478394*z.x15+((-49521606)*z.x17+(29634596*z.x18+((-180112990)*z.x19+((-3905366)*z.x20+((-149017432)*z.x23+((-200000000)*z.x4+((-200000000)*z.x5+(200000000*z.x6+((-176872)*z.xr))))))))))))))))))<=0
+ change 33122898399232+((-6417822)*z.cr+(166785110*z.db+((-166526566)*z.dt+(100064636*z.du+(200000000*z.joint+((-587956)*z.sr+((-25271515)*z.x10+((-16177444)*z.x14+(50478394*z.x15+((-49521606)*z.x17+(29634596*z.x18+((-180112990)*z.x19+((-3905366)*z.x20+((-149017432)*z.x23+((-200000000)*z.x4+((-200000000)*z.x5+(200000000*z.x6+((-176872)*z.xr))))))))))))))))))≤0
  rw[ha]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCKH (z:Site74) (pay:∀ (d:Line53),ub6 .even 32 d -> 0<=T0 32 z d):F594 z:=by
+theorem uCKH (z:Site74) (pay:∀ (d:Line53),ub6 .even 32 d → 0≤T0 32 z d):F594 z:=by
  have h:=pay ⟨201320523,140648635,-145932044,65099940,44360373,-14895780,-63257000,10235403,17063686,2000,0,6000,6000,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,uBSj⟩⟩
  dsimp only [F594,holds,coords,R594,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (1:ℚ)*h
-theorem uAwu (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 32 d C -> 0<=T0 32 z d+C*z.mix):F595 z:=by
+theorem uAwu (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 32 d C → 0≤T0 32 z d+C*z.mix):F595 z:=by
  have h:=pay ⟨100000000,0,-100000000,9728234,90553559,-100000000,9446441,33560411,9528499,100000000,8960379,-56114112,-72835593,9451632,8020178,2681967,1752984⟩ (1391934) ⟨by decide,by decide,by decide,uDEZ⟩
  dsimp only [F595,holds,coords,R595,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (1:ℚ)*h
-theorem uCKI (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 16 d C -> 0<=T0 16 z d+C*z.mix):F596 z:=by
+theorem uCKI (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 16 d C → 0≤T0 16 z d+C*z.mix):F596 z:=by
  have h:=pay ⟨100000000,50743557,-100000000,28678930,31931054,-60521741,-22064627,-44037,3042120,-170,0,100000000,-10204130,0,44032,3474777,0⟩ (0) ⟨by decide,by decide,by decide,uBCw⟩
  dsimp only [F596,holds,coords,R596,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCKJ (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 16 d C -> 0<=d.total 16 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27) (hz:2*z.dt+z.du=0):F597 z:=by
+theorem uCKJ (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 16 d C → 0≤d.total 16 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27) (hz:2*z.dt+z.du=0):F597 z:=by
  have h:=pay ⟨100000000,50743557,-100000000,28678930,31931054,-60521741,-22064627,-44037,3042120,-170,0,100000000,-10204130,0,44032,3474777,0⟩ (0) ⟨by decide,by decide,by decide,uBCw⟩
- change 33836245549056+((-6084240)*z.cr+(222707082*z.db+((-137827210)*z.dt+(121219968*z.du+(340*z.joint+((-28678930)*z.x10+((-44129254)*z.x14+(57181374*z.x15+((-63862108)*z.x17+(32268757*z.x18+((-210493613)*z.x19+(88074*z.x20+((-200000000)*z.x4+((-101487114)*z.x5+(200000000*z.x6+((-6949554)*z.xr))))))))))))))))<=0
+ change 33836245549056+((-6084240)*z.cr+(222707082*z.db+((-137827210)*z.dt+(121219968*z.du+(340*z.joint+((-28678930)*z.x10+((-44129254)*z.x14+(57181374*z.x15+((-63862108)*z.x17+(32268757*z.x18+((-210493613)*z.x19+(88074*z.x20+((-200000000)*z.x4+((-101487114)*z.x5+(200000000*z.x6+((-6949554)*z.xr))))))))))))))))≤0
  rw[ha]
  rw[hz] at h
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h + (121219968:ℚ)*hz
-theorem uCKK (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),uiA .psi 512 d C E -> 0<=d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.x23) (ha:z.x20=z.x8-z.x27):F598 z:=by
+theorem uCKK (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),uiA .psi 512 d C E → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.x23) (ha:z.x20=z.x8-z.x27):F598 z:=by
  exact (le_refl (0:ℚ))
-theorem uCKL (z:Site74) (pay:∀ (d:Line53) (E:ℤ),0<=d.n -> 0<=d.p -> 0<=d.l -> RulesSp73 .f 128 d E -> 0<=T0 128 z d+E*z.x23):F599 z:=by
+theorem uCKL (z:Site74) (pay:∀ (d:Line53) (E:ℤ),0≤d.n → 0≤d.p → 0≤d.l → RulesSp73 .f 128 d E → 0≤T0 128 z d+E*z.x23):F599 z:=by
  have h:=pay ⟨100000000,71570432,-100000000,25103369,25308121,-50401808,-9000599,0,4817174,-100000000,0,100000000,-24316458,0,6004310,0,19656⟩ (100000000) (by decide) (by decide) (by decide) uDDh
  dsimp only [F599,holds,coords,R599,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCKM (z:Site74) (pay:∀ (d:Line53),ub6 .even 32 d -> 0<=T0 32 z d):F600 z:=by
+theorem uCKM (z:Site74) (pay:∀ (d:Line53),ub6 .even 32 d → 0≤T0 32 z d):F600 z:=by
  exact (le_refl (0:ℚ))
-theorem uCKN (z:Site74) (pay:∀ (d:Line53),ub6 .even 32 d -> 0<=d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27) (hz:2*z.dt+z.du=0):F601 z:=by
+theorem uCKN (z:Site74) (pay:∀ (d:Line53),ub6 .even 32 d → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27) (hz:2*z.dt+z.du=0):F601 z:=by
  exact (le_refl (0:ℚ))
-theorem uCKO (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),uiA .psi 64 d C E -> 0<=T0 64 z d+C*z.mix+E*z.x23):F602 z:=by
+theorem uCKO (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),uiA .psi 64 d C E → 0≤T0 64 z d+C*z.mix+E*z.x23):F602 z:=by
  exact (le_refl (0:ℚ))
-theorem uAwv (z:Site74) (pay:∀ (d:Line53),ub6 .even 1024 d -> 0<=T0 1024 z d):F603 z:=by
+theorem uAwv (z:Site74) (pay:∀ (d:Line53),ub6 .even 1024 d → 0≤T0 1024 z d):F603 z:=by
  have h:=pay ⟨139334795,64661070,-100789928,33977441,25252598,-22847613,-33781746,-2704093,8341254,50,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,(uBCE (P:=1024) (by decide))⟩⟩
  dsimp only [F603,holds,coords,R603,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uAww (z:Site74) (pay:∀ (d:Line53),ub6 .even 2048 d -> 0<=T0 2048 z d):F603 z:=by
+theorem uAww (z:Site74) (pay:∀ (d:Line53),ub6 .even 2048 d → 0≤T0 2048 z d):F603 z:=by
  have h:=pay ⟨139334795,64661070,-100789928,33977441,25252598,-22847613,-33781746,-2704093,8341254,50,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,(uBCE (P:=2048) (by decide))⟩⟩
  dsimp only [F603,holds,coords,R603,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uAwx (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 128 d C -> 0<=T0 128 z d+C*z.mix):F604 z:=by change (0:ℚ)<=0;exact le_rfl
-theorem uCKP (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 16 d C -> 0<=d.total 16 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27) (hz:2*z.dt+z.du=0):F605 z:=by
+theorem uAwx (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 128 d C → 0≤T0 128 z d+C*z.mix):F604 z:=by change (0:ℚ)≤0;exact le_rfl
+theorem uCKP (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 16 d C → 0≤d.total 16 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27) (hz:2*z.dt+z.du=0):F605 z:=by
  exact (le_refl (0:ℚ))
-theorem uCKQ (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),ule .z .psi 64 d C E -> 0<=d.total 64 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F606 z:=by
+theorem uCKQ (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),ule .z .psi 64 d C E → 0≤d.total 64 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F606 z:=by
  exact (le_refl (0:ℚ))
-theorem uAwy (z:Site74) (pay:∀ (d:Line53),ub6 .f 128 d -> 0<=T0 128 z d):F607 z:=by
+theorem uAwy (z:Site74) (pay:∀ (d:Line53),ub6 .f 128 d → 0≤T0 128 z d):F607 z:=by
  have h:=pay ⟨100000000,100000000,-49054287,19142363,42957196,-62088700,-5712806,0,12600125,49043428,967965,100000000,-30998432,0,2200637,311915,714101⟩ ⟨by decide,by decide,by decide,uDDW⟩
  dsimp only [F607,holds,coords,R607,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCKR (z:Site74) (pay:∀ (d:Line53),ub6 .a 128 d -> 0<=T0 128 z d):F608 z:=by
+theorem uCKR (z:Site74) (pay:∀ (d:Line53),ub6 .a 128 d → 0≤T0 128 z d):F608 z:=by
  exact (le_refl (0:ℚ))
-theorem uAwz (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 128 d C -> 0<=T0 128 z d+C*z.mix):F609 z:=by
+theorem uAwz (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 128 d C → 0≤T0 128 z d+C*z.mix):F609 z:=by
  have h:=pay ⟨100000000,100000000,-50661113,25358173,38378251,-63695879,-2971593,0,16219711,54048235,856917,100000000,-34709934,8672181,2198342,284965,443267⟩ (1425091) ⟨by decide,by decide,by decide,uDCv⟩
  dsimp only [F609,holds,coords,R609,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCKS (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 16 d C -> 0<=d.total 16 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27):F610 z:=by
+theorem uCKS (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 16 d C → 0≤d.total 16 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27):F610 z:=by
  exact (le_refl (0:ℚ))
-theorem uAw0 (z:Site74) (pay:∀ (d:Line53),ub6 .a 32 d -> 0<=T0 32 z d):F611 z:=by
+theorem uAw0 (z:Site74) (pay:∀ (d:Line53),ub6 .a 32 d → 0≤T0 32 z d):F611 z:=by
  have h:=pay ⟨143378272,109703944,-269915584,74603930,64694292,-139298182,-26419073,0,13356907,0,0,5000000000,-49593833,7907488,4217432,4598336,1309219⟩ ⟨by decide,by decide,by decide,uDNV⟩
  dsimp only [F611,holds,coords,R611,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (1:ℚ)*h
-theorem uAw1 (z:Site74) (pay:∀ (d:Line53),ub6 .p 512 d -> 0<=T0 512 z d):F612 z:=by
+theorem uAw1 (z:Site74) (pay:∀ (d:Line53),ub6 .p 512 d → 0≤T0 512 z d):F612 z:=by
  have h:=pay ⟨150000450,87223937,-134840195,33166563,34254135,-67420097,-21748435,0,3262315,85906367,0,5000000000,-16583131,3742280,679639,1359277,1631133⟩ ⟨by decide,by decide,by decide,(uAaJ (P:=512) (by decide))⟩
  dsimp only [F612,holds,coords,R612,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCKT (z:Site74) (pay:∀ (d:Line53),ub6 .p 1024 d -> 0<=T0 1024 z d):F613 z:=by
+theorem uCKT (z:Site74) (pay:∀ (d:Line53),ub6 .p 1024 d → 0≤T0 1024 z d):F613 z:=by
  have h:=pay ⟨150000450,87223937,-134840195,33166563,34254135,-67420097,-21748435,0,3262315,85906367,0,5000000000,-16583131,3742280,679639,1359277,1631133⟩ ⟨by decide,by decide,by decide,(uAaJ (P:=1024) (by decide))⟩
  dsimp only [F613,holds,coords,R613,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uAw2 (z:Site74) (pay:∀ (d:Line53),ub6 .p 2048 d -> 0<=T0 2048 z d):F614 z:=by
+theorem uAw2 (z:Site74) (pay:∀ (d:Line53),ub6 .p 2048 d → 0≤T0 2048 z d):F614 z:=by
  have h:=pay ⟨150000450,87223937,-134840195,33166563,34254135,-67420097,-21748435,0,3262315,85906367,0,5000000000,-16583131,3742280,679639,1359277,1631133⟩ ⟨by decide,by decide,by decide,(uAaJ (P:=2048) (by decide))⟩
  dsimp only [F614,holds,coords,R614,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCKU (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 64 d C E -> 0<=d.total 64 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F615 z:=by
+theorem uCKU (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 64 d C E → 0≤d.total 64 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F615 z:=by
  have h:=pay ⟨72478262,66892258,-78029519,14539117,48858384,-63396948,-12254780,0,3375823,100000000,1475878,-14809225,-26161117,0,2412018,0,1478027⟩ (0) (803943) ⟨by decide,by decide,by decide,uDCf⟩
  dsimp only [F615,holds,coords,R615,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCKV (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 64 d C E -> 0<=d.total 64 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F616 z:=by
+theorem uCKV (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 64 d C E → 0≤d.total 64 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F616 z:=by
  exact (le_refl (0:ℚ))
-theorem uCKW (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),ule .d .psi 64 d C E -> 0<=d.total 64 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F617 z:=by
+theorem uCKW (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),ule .d .psi 64 d C E → 0≤d.total 64 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F617 z:=by
  exact (le_refl (0:ℚ))
-theorem uCKX (z:Site74) (pay:∀ (d:Line53),ub6 .a 256 d -> 0<=T0 256 z d):F618 z:=by
+theorem uCKX (z:Site74) (pay:∀ (d:Line53),ub6 .a 256 d → 0≤T0 256 z d):F618 z:=by
  exact (le_refl (0:ℚ))
-theorem uAw3 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 64 d C -> 0<=T0 64 z d+C*z.mix):F619 z:=by
+theorem uAw3 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 64 d C → 0≤T0 64 z d+C*z.mix):F619 z:=by
  exact (le_refl (0:ℚ))
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
 section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
@@ -401,12 +459,13 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5088 (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),ule .d .psi 64 d C E -> 0<=d.total 64 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F5088 z:=by
+theorem LF5088 (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),ule .d .psi 64 d C E → 0≤d.total 64 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F5088 z:=by
  have h:=pay ⟨26996069,18981227,-22971422,5171360,13451320,-18622540,-3069928,0,448820,8600555,448302,710741,-7970164,0,743398,0,185958⟩ (553843) (0) ⟨by decide,by decide,by decide,jet75dv385k0⟩
  dsimp only [F5088,holds,coords,R5088,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/2*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
 section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
@@ -418,8 +477,9 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5188 (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),ule .d .psi 128 d C E -> 0<=d.total 128 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F5188 z:=by change (0:ℚ)<=0;exact le_rfl
+theorem LF5188 (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),ule .d .psi 128 d C E → 0≤d.total 128 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F5188 z:=by change (0:ℚ)≤0;exact le_rfl
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
 section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
@@ -431,8 +491,9 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5260 (z:Site74) (pay:∀ (d:Line53),ub6 .a 64 d -> 0<=T0 64 z d):F5260 z:=by change (0:ℚ)<=0;exact le_rfl
+theorem LF5260 (z:Site74) (pay:∀ (d:Line53),ub6 .a 64 d → 0≤T0 64 z d):F5260 z:=by change (0:ℚ)≤0;exact le_rfl
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
 section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
@@ -445,12 +506,13 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5191 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 2048 d C -> 0<=T0 2048 z d+C*z.mix):F5191 z:=by
+theorem LF5191 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 2048 d C → 0≤T0 2048 z d+C*z.mix):F5191 z:=by
  have h:=pay ⟨18634892,15617016,-22356506,4711866,12361245,-17072971,-3440298,0,862944,23476774,271738,1832332,-6601110,456817,641892,122477,393311⟩ (21071) ⟨by decide,by decide,by decide,cast75xbig271k0⟩
  dsimp only [F5191,holds,coords,R5191,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
 section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
@@ -463,12 +525,13 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5208 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 1024 d C -> 0<=T0 1024 z d+C*z.mix):F5208 z:=by
+theorem LF5208 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 1024 d C → 0≤T0 1024 z d+C*z.mix):F5208 z:=by
  have h:=pay ⟨81305358,75313000,-114999980,29242082,28258033,-57499975,-6949228,0,20996832,124244993,0,14205828,-25967050,6866215,1567203,0,306506⟩ (1129319) ⟨by decide,by decide,by decide,cast75xp821k0⟩
  dsimp only [F5208,holds,coords,R5208,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
 section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
@@ -481,12 +544,13 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5248 (z:Site74) (pay:∀ (d:Line53),ub6 .a 128 d -> 0<=T0 128 z d):F5248 z:=by
+theorem LF5248 (z:Site74) (pay:∀ (d:Line53),ub6 .a 128 d → 0≤T0 128 z d):F5248 z:=by
  have h:=pay ⟨5073772,5073772,20,1181276,1355475,-2536611,-324398,0,1014237,1505637,0,660338,-1124765,338078,69925,0,56345⟩ ⟨by decide,by decide,by decide,cast75xh7k133⟩
  dsimp only [F5248,holds,coords,R5248,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
 section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
@@ -499,12 +563,13 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5209 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 1024 d C -> 0<=T0 1024 z d+C*z.mix):F5209 z:=by
+theorem LF5209 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 1024 d C → 0≤T0 1024 z d+C*z.mix):F5209 z:=by
  have h:=pay ⟨500,500,20,45,70,25,-2,0,10,-124244944,0,0,121453,0,0,0,0⟩ (0) ⟨by decide,by decide,by decide,cast75xs821k0⟩
  dsimp only [F5209,holds,coords,R5209,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
 section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
@@ -517,12 +582,13 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5054 (z:Site74) (pay:∀ (d:Line53),ub6 .even 32 d -> 0<=T0 32 z d):F5054 z:=by
+theorem LF5054 (z:Site74) (pay:∀ (d:Line53),ub6 .even 32 d → 0≤T0 32 z d):F5054 z:=by
  have h:=pay ⟨408799647,284989442,-328773433,145296068,100200302,-166510857,-139692921,0,34130860,70020417,0,0,480775,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,cast75xp629k35⟩⟩
  dsimp only [F5054,holds,coords,R5054,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/2*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
 section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
@@ -535,12 +601,13 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF6004 (z:Site74) (J:ℚ) (b:J<=0) (pay:∀ (d:Line53) (C E:ℤ),ule .z .skip 32 d C E -> 0<=d.total 32 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):F6004 z:=by
+theorem LF6004 (z:Site74) (J:ℚ) (b:J≤0) (pay:∀ (d:Line53) (C E:ℤ),ule .z .skip 32 d C E → 0≤d.total 32 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):F6004 z:=by
  have h:=pay ⟨2606380407,2606380407,-2603922203,924818030,1156878793,-2081696683,-144905084,215346273,799392400,4000000010,0,290640552,-1135089689,0,167123733,7889536,12075423⟩ (0) (0) ⟨by decide,by decide,by decide,jet76zb1132k5⟩
  dsimp only [F6004,holds,coords,R6004,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (4:ℚ)/2*h + (0:ℚ)/2*b
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
 section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
@@ -553,12 +620,13 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF6007 (z:Site74) (J:ℚ) (b:4*J<=3*(2*(z.x18-z.x19)+(z.x15-2*z.x19))) (pay:∀ (d:Line53) (C E:ℤ),u9u .skip 1024 d C E -> 0<=T0 1024 z d+C*z.mix+E*J):F6007 z:=by
+theorem LF6007 (z:Site74) (J:ℚ) (b:4*J≤3*(2*(z.x18-z.x19)+(z.x15-2*z.x19))) (pay:∀ (d:Line53) (C E:ℤ),u9u .skip 1024 d C E → 0≤T0 1024 z d+C*z.mix+E*J):F6007 z:=by
  have h:=pay ⟨4000000500,4000000500,-3999999980,1256629867,2743370248,-3999999975,-993533198,0,1865892652,4000000010,93778690,645983228,-1446676435,414315767,206300728,0,0⟩ (0) (207157881) ⟨by decide,by decide,by decide,jet76t190k19⟩
  dsimp only [F6007,holds,coords,R6007,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (4:ℚ)/1*h + (207157881:ℚ)/1*b
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
 section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
@@ -571,12 +639,13 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF6011 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 16 d C -> 0<=T0 16 z d+C*z.mix):F6011 z:=by
+theorem LF6011 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 16 d C → 0≤T0 16 z d+C*z.mix):F6011 z:=by
  have h:=pay ⟨132683591,94010672,-132683071,34846713,37602571,-72449144,-17426229,4879347,3683580,80410206,0,15047563,-25805144,2104611,2780238,510674,876752⟩ (350767) ⟨by decide,by decide,by decide,cast76xt936k2⟩
  dsimp only [F6011,holds,coords,R6011,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
 section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
@@ -589,12 +658,13 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF6021 (z:Site74) (J:ℚ) (b:J<=0) (pay:∀ (d:Line53) (C E:ℤ),ule .z .skip 256 d C E -> 0<=d.total 256 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):F6021 z:=by
+theorem LF6021 (z:Site74) (J:ℚ) (b:J≤0) (pay:∀ (d:Line53) (C E:ℤ),ule .z .skip 256 d C E → 0≤d.total 256 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):F6021 z:=by
  have h:=pay ⟨38063261,15282976,-109148490,20756767,36115394,-41589546,-2166993,0,30956002,105954803,0,16974170,-30955872,4000000002,5159333,0,0⟩ (0) (0) ⟨by decide,by decide,by decide,jet76zb1075k0⟩
  dsimp only [F6021,holds,coords,R6021,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (4:ℚ)/2*h + (0:ℚ)/2*b
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
 section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
@@ -602,6 +672,7 @@ namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 theorem cast76xa33k0:Rules53 .a 64 ⟨1209727,1209727,20,273753,1410479,-1684092,273706,0,1262512,3368243,69965,154422,-1340150,420836,72047,0,70138⟩:=rC [L _hx,L (_xL _hx 34 0 0x53c3a3140f97c0104643d6941),B3 2 0 (L 0x1ea1be14925af6c22708492766582392a8c50040c2b8183221a31260084e4cf980a1e764c60109d67e18034100de9b214023c634560440c2b8180) (B2 36 0 zc29 (L _hy)) (B7 0 (B2 36 0 zc29 (L (_x0 _hy 72 0x3))) (L 0x381b8fd0881d13d4bc3dc276cc6af070dfbedcfd1c056c875cc88011ee2ec962018a1c6f760801b040c073a697a0700a296fe1fe0116c4fdbc70135d0f6c3201) (B8 0 zc29 zc28 (L 0x121d2f218c1c9234f60887385518318293f3270050aa42f9c194a7b226009d33c321c01ec20083a31e180c20368360840c2b8180da1964060895866501c0) (L 0x3f1f59e984a1e6cc061095866501c21c9234f6088738551848ea060c604f2db9b51c0274cf0c87007b08020e8c78603080da0d85b408ab260040c2b8180) (L (_x0 _h0 77 0x7)) (L 0x51c10ee9c949520840708cee3a3d8244fbf5461077d1c731c13cb744d470140cb7321c03ec2010ca01e18018554fc370c796d1901c1b328bf2600818570180) (L _hz) (L _hA)) (B2 41 0 (B7 1 zc28 zc37 (B8 0 zc37 zc44 (L 0x1b816a6bb808977093af20368ccbf3d08006ea0afb4ca422c03c145d890089c110024db55de8803532b9b45e01310b562602fcf58b19c4589f110b70066c5b6739240) (L _hB) zc2 (L _hC) (L _hD) (L _hE)) (B8 0 zc44 (L 0x1010400) (L 0x39c1bca21cc50d0be11709af26bcd1c4404cec78e8004ec71531a017d4f78f888018830c068ee8bb870098152709602db04222610652e6981c0b9c3ea7600fcfac7d3a00) (L (_x0 _hB 30 0x3)) zc33 (L (_x0 _hC 38 0x3)) (L (_x0 _hD 38 0x3)) (L (_x0 _hE 38 0x3))) (L 0x2d48f5d01c425f2c49ec8105e3ed20f602476da910709520cd481c4326a69db08007fc81db1e01624059f408013380c05245f2c070079422a4c2021e5b762b712879020580) (L _hF) (L 0x138da63c4204148e05482491040b144b7fa422127baf7a80891f6e7da20415c4c6e09c9032481ef32a012a6c5f091090084c6100238633d708034ef91128a02a1e8e822712879020580)) (B7 1 zc37 zc44 (L 0x9438df03710a87963b12072719bd7f70946b68bd1c4326710a338097bd34f422004a4c3013e0e68e1c01b6d5c95380be879d1d84394f24d1480051f82e95c0) zc34 (L 0x81611306307829bed824a7b204610b94a58f9c06d5ece46055a5b26a1c043c2012207a618018a8d35f70840c2a0984287a6b5470040c2a0980) zc35 zc32)) (L 0xab8a01a625c1c16f1821c9234f608873855184df93c6c600796a4e11c01e5ba0947009d33c321c01ec20083a31e180c20368360840c2b8180f2da3206058c5514980) (B2 41 0 (B7 1 zc28 zc37 (B8 0 zc37 zc44 (L 0x99af55d8438b437b871eba6fe4982de9e4d861280e41f75c2102cef9708032a080d8b84106013c06d2a9c15a84b8500d2885a5842ef92c76039a10b859c0) (L 0x8638aa513a094b94417d94ba6085028154215fcac511eb0f41411a99d1c600663ece18014100559e21407fa4d150872a3d0257187250a389cd00) zc2 (L 0x21f6b85c1c42f6f3ec12810e7f516ffe02359247fa708fd899f61c425cfcf644800a74d39cdc149b043770800e6a0c03db476107005af1a204a02f2dbb8b617cb6398580) (L 0x264a2d8613351b3418412194c9c70841209058211dd4bc612aa0bd6980ee685850328f3914014c4c1d87004108011641e86019ed7a7582202bb651447139940) (L 0x12270d1222041bab843d189107d2f07d79e421ed14036d8088781fd0d20414358cdf0e900ff1adcd4e0127625921889007b4310020fab49b8803127247a060250f47993717cb6398580)) (B8 0 zc44 (L 0x1010400) (L _hG) (L (_x0 (_x0 (_xL _hF 4 334 0x2c22b700008c913) 198 0x8c913) 8 0xa5613f507e53c9)) zc33 (L (_x0 (_xR _hC 46 381 0x10d9992d5) 0 0x2429125a0e004be10618490fcbc3306df07619fc8000c65168820006fd9d9)) (L (_x0 (_xR _hD 46 385 0x242418cdd) 0 0x25a7bd2ba0894707478fad01cff17315617786d3c866601f5338208bdc70c9)) (L (_x2 _hE 252 0x13b9d470c200fafb1aa21d941dbb86734e43d99fdba86100ecca8b698063125dbfb9c8064b2e82da843 38 0x280000000005))) (L 0x433cb7e62045ede78eb4811d9c6cd6be0270394fa7709f5ec0671c44adae04aa8010755802dc191e11b698801c890c07a27db28700b594ef78e021e5b762b710796c7309c0) (L 0x3ae8461441691d78611f33008182643219509b7bd71444194d4a605097ae91807fce81860190406b05a85009f8e055821258312389cd00) (L 0x10ef942184cdfe3d06108a84d4d1c21cce6736087e6cdd18412dac9ee707a8e70318024be9208700730801ec4d38602ddf3b1d8220506651047139940)) (B7 1 zc37 zc44 (L 0x186f8ac18482f70d061eed1a8d423018b84610741a87f9c237ea58a8700af0802ed2798603dc5c21d8166d19c500527be94441dc9f747031b378940) zc34 (L 0x12d043287261c8c0c18227b7df760a31c49118453c7bb2670a8d1790a1c07fc20222e2061802d70b09b70840c2a09846531920c700acb1ac180) zc35 zc32)) (B7 1 zc29 zc28 (B8 0 zc28 zc37 (L 0xa2ad5312980b96aa718b2031b2efcfb049029f175086ea4210b0099ea38a0343a5100df94c108880141aabce5d6418facaf80700ef0cbb77a03261bc0e3e800453709d428280) (L 0x16ed6d2610bb8b131844ae7af0608f0783d4241f6045106507a71814b530fc60132bc6a1803c10100da614017eee73609ca8f102e1762a50463732940) (L (_x0 _h0 76 0xf)) (L 0x5e114fc8724b40e75902021d47190f708af8d6d51c41a2e6a7be80497ca34552003305d74c88009fb0c02ab9a878703d044590dc261241406138aa610180) (L (_x0 _hz 38 0x1)) (L (_x0 _hA 38 0x1))) (B8 0 zc37 zc44 (L (_x0 _hG 118 0x1)) (L (_x0 (_x0 (_xL _hF 4 334 0x2c22b700008c913) 198 0x8c913) 8 0x55613f507e53c9)) zc2 (L (_x0 (_xR _hC 46 381 0x10d9992d5) 0 0x2429125a0e004be10618490fcbc3306df07619fc7000c65168820006fd9d9)) (L (_x0 (_xR _hD 46 385 0x242418cdd) 0 0x25a7bd2ba0894707478fad01cff17315617786d3c766601f5338208bdc70c9)) (L (_x2 _hE 252 0x13b9d470c200fafb1aa21d941dbb86734e43d99fdba86100ecca8b698063125dbfb9c8064b2e82da843 38 0x140000000005))) (L 0xb98edc86256d28ff01c23f4c42f6095a4b9518433a5343e7052f945bd1c064a5d2c87013b0805447a7860079bf718dc2c2482850c7154c2180) (L 0x359b0c861143cd981841c657d807085b221fd8219029d4613badd5f981f2de5f4600744dd721c016c2006163de180912f03361881857140) (L (_x2 _hA 468 0x16b435 49 0x3dac81400000cf0a15400004676040000e69f52800000001b0400001334fea00000c400003016aa0000043a859)))),L 0xc5fbea0618b8fe2b98070860424ef1cd02cead8450d521c114033fcc5e60bc11b2a180bc10324ce61404b73b7060349905d41,B3 2 0 (L 0x8032b10880310150031000400) (B2 36 0 zc29 (L 0x48d393a641953769425579764601acad8118242fc008c700ccc27001c2635ea368701370805335ad860049e20c9dc06f63d45079e358141)) (L 0x3237eee1895b8b2bf2709564b9f9825db836c60066dfb901c337e87a6270121bf7639c03370d6ec701b3d21ae1c05542016cf20218016b5b10d7006dbb70180),B2 30 7 (L 0x404400d0071001000) (B7 0 (B2 34 0 (L 0x105e3004d881178bc0534a4b11941afe56410cf882cc7d9c5028001710d3502acf1101a6fb340692c461403e10747204940) (B2 36 0 zc28 (B2 32 2 (L 0x4b7db0534c7ed694153109196f105d6950405472f614040012433d00447e840843d38143b21b845045488294243a02405decc100) (L 0x15cfaa7a70074523698f3acd9f560460317098459bd6d5015cd6da1811bf52c547005788034a61fe6005da4f318263d8ff5039686f85875d0e92504711e63180)))) (L 0x5e08266c81053483bd7d418cb78404ba08229820a8e5ec140800049d3cd4088fd0406166690183bd7c5054fb98140) zc1 zc1 zc1 zc1 zc1),L 0x17808473ccf40b4c4d01449a3116060073ccf0181f56388060300401f4e5f860335ee014047ec9e760321eb4141,L 0xaa60c2222a8f060046808ee1cb7f6aaf50bfc326141e3adc5060ac8e8f140e3a88086044a20bbc1c0e810085cfe1d80f84a90500a71ee4180] [B2 44 0 (L 0x5821c050190f5a018085a5405044b66c01801f92cc0606169501494ee47d50a32de014141189fd6009e372198211708abd706004088fd00504f813cf580) (L 0x890f31492481441d196f1011e152c505b363103400111fa10018181400a397b140),B2 44 0 (L 0x30553a50046882e234440074fc014b74fc309a6269012b713651088e210060019af7101643bf400f9aa9940) (L 0xcd96c949691c31da6269012ea143507ae3550360019af710018181404f5638940),L 0x25b0731432485c506004c9c1801cb4c9c185111fcb5f98013cf5e50702d8883f8100425a8c180110a38860040bd77581,L 0x2228cb1432485c506004d0d0d01cb4d0d0d5084428e218148d4c1e6004f3d7941c0b6220fe0401096a3060040bd77580] [B2 45 0 (L 0x3bf6a51491d3d6f5247b2091433e010e51070401df758500ee4e1140964a58505696ea140) (L 0x7de975408d109c46891134c4d41321df901154841504c00335ee4004d2a75401d02c65045a5ba940),B2 45 0 (L 0x4d188b1892598215351b4ac944241009a1ca14127939c501b60241408bd9e8505b6024140) (L 0x38f6805405b1209242e2940c2d78052cc2d790981781650781ce5d411f10084b519412214715004719c8d801f7b0c26044719c8d80),B2 45 0 (L 0x2243cc5250b56509465bc40d51e1904400111fa1025d3bf40a8e5ed00) (L 0xe19cc5402c12088d60a940c9f94052cc9f9504107d81510fa95d9416c9b07507c00100da650a5031094015f6aa260692270d40),L 0x907ba81831817ab762fac47288219f53309431e100806d314120f87a5048e28d140,B2 45 0 (L 0x807e3d1893ea837524aee94141163bb4505a0f4f9443c10100da6140964a58502b09e0140) (B2 46 0 (L 0x1343b050e9f87d002f10896cd9111196f4110b4a901b48b304400111fa402f191900455de400461ed00) (L 0x1ce41a1434d188b52cbc4e190f5a50d80066bdc4011a7fb140cd7b8405a626900))] [zc52,zc53,L 0x2ad4bf1475bcc725324ac0d0211361aa610504015678850057f2b14119037c502c9d0a141,L 0x19b2d914955d2441f4c4d10158a5640093cc3d4230cba6513000cd7b8401196f103,L 0xefda945244f9c71471ec8245094dc7e14277658451070401df75850a5594d03,B2 30 22 (B2 11 0 (L 0x2243cc51f1720c6695793509196f101326eb450e6672e144400111fa102156ce550385b6614199399050208d8b140) (B2 30 21 (L 0x200d800a005c086020400c00e800) (L 0x44879851c95378947112fa750632de1056fe82e50b82a81941800223f4102a4c3f400f0e2b1421046c586004c513940))) (B2 31 0 (B2 36 0 (L 0x1343b01456328304cb43d945214c31d25ae5541465bc4158ca0c4400111fa10141cb3408fdb2100662660504a5907940) (L 0x1d3296c07005762c8e1c4c6951ac63c9ffebb7dc11aa8c3c61a92bb9f18318420067cfba18134c4a9960859860c41c0381ab61c7005762c8e1c02be930500b8a646180)) (B2 36 0 (L 0xa20b11436328304cb43d945da23841c68a16d41465bc414a397b144400111fa1022a3c34088a8711402882c4500a5907940) (B2 34 0 (L 0x7c57b1439d00041f688e1071a285b505196f10528e5ec511000447e8408a8f0d0222a1c45007c57b14196cd8401256d9140) (B2 30 23 (L 0x6fecf14196cd84146ee581461728b1509196f105532b6450a5589101400111fa1029af57401522bc1473730285088f481140) (L 0x19b2d914720c24851d39e44541d313440609181037ab1c4513000cd7b8409fad2508bc2004099f953140))))),B5 0 (B2 36 0 zc29 (L 0x1948d7018522a9ef86109a9d50929643a51447119ed8024eb577600b1bd754554101679821405c586c50092d7e0d8252d3ee8608c5edb941)) (B2 30 21 (B2 30 20 (L 0x3001401401440c4019800) (B2 11 0 (L 0xa0ebe9452243cc5395d0711451b93e9504cc25a541225f6350d000447e8401196f10019875d50c88a6903825ec55065671b140) (B2 12 158 (L 0xa610878494b118784296100c00141006441f009800) (L 0x51dfac06178bcf10135479f86355a09f498ad84f448605104048c6685012b05f14049d6a9509423a61404860306d6df1002b43fa0605af35ca18012604a44701201ed140)))) (L 0x26876014523e9d2504c3b2a54d563a0252163379d411fae9050600088fd040232de100330eba50aec57f94044534405480ec5401e12f9502097b1540)) (B2 30 21 (B2 30 20 (L 0x400800500510310031009800) (B2 11 0 (L 0x39cb101451d80e4505b7bf014c1e9d045164b271d4125881750456b399583c00335ee100d313440132585d4278acf650199f390133861850146a4e1402c5fe3506989b9140) (L 0x1000c18100cc00))) (B4 1 zc37 (L 0x16119001b0245841f000401211006840) (L 0x311064407145744ab91cb84378ec60ce874c6984276d868602a94d72d80535bcd514a30802b9c8b8600b331ad180104130377088ef76f51c22036971470571ad3a98015c080e60351448142) (L 0x23247a101c5677c8b4605503b5aa1c926cd676c70c64c1e6a9c4f23aa00600a918d53dc016558c31715d30807cf2c3860201657d1802e91eea7709d4bc8011c238b5883c7049ae527c9c03e51eee6090b752281c0))) (L 0x43e54f0c081478c371bb20e208b380e714f2ba5b61c0113e8f71c80273cae501c3795dd475c804e190c03c59b5a8700f7f8dd71c019172f331808e7edd21a20019f2095470213e1db183) (L 0x63ceebd5c091490f87f37b241c3537a1b8830a4806a95a051214081c88900940d9b0ef244a61d09475c9054b9510058b76d2088016c86529b200244112daad9094782eacf224023a43d9248036d57f631c3),B5 0 (L 0x47a23fce20595c4684c71244e0ee9895750a1d60851022351c22ae0b76a70051561119c097f2e51e70c50e4452b201126c3044edca5e1c03d815cff70c9a5651181) (L 0x16afae41a20533010ad8c8384b92d4cdc268baf27c70ae6186b09c03d7b0a067197d10c165f48c687004e1df260603154c607c704882657afa01) (L 0x3a2fe8b522058639338dc8384db898fdc21139c480c808fa5f018220028ad14d1c81bead0c110c4ec7c8800c907e739603363b5760704d96913e3201) (L 0x2c820dc7881463f3435120e982a969608cd3c2251c2626f5ccc7009778de61c0e4ad571c70c48ac33412012eac304c7cbffe1c0993c145370e9cc62c184) (L 0x85b7eb1c88152ddbc2e720e19394f8f70a6bd3c731c21faf9501480050507d7a200112bd6f0480cd7b313f72018cf43065b676921c01ccaeddd580c7d652841c4),L 0xfe853921c53db4165c710ee6b201891faa3a4609facce318214eab16c704b2d5a231c359fb0984705cd0807b57cc8603be4091582,L _hH,L (_xR _hH 4 0 0x36bdac50fc0ee455),L 0x2243cc5250b56507465bc409fad2502190f5a511000447e84015855d01] (by decide +kernel)
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end
+
 section
 set_option Elab.async false
 set_option linter.all false
@@ -692,31 +763,275 @@ theorem tariff77x20871:Rules53 .p 32 ⟨100000000,271552,100000000,-2545942,1000
 theorem tariff77x25542:Rules53 .a 1024 ⟨100000000,64723742,-100000000,25056706,25017663,-50064453,-4901061,11890781,15272932,0,0,100000000,-23596550,7438700,1318419,0,1229892⟩:=
  rC [L 0x1be2c25144d78c021a328463072391b58013307d86085a038198010004b111141141e135005f8bc1981,L 0x39897e000828e48f438020090b663e0081472391b58772b600a00801c8e46d002018705424008018008070999800700a9589d1b60178b4720070074621c00201,L 0x368acf8471466572f18043726f30880cb93d00181b93d308a1918899c33910334da8009a7a0e6c2022d2ec280c8008088025ae1088702fc75760dc1,L 0x1bf620007007f93f08020337c584007077c58502141e130070c5d4f09c020014eea9a008085a0381802001002004b111001c0332b3be170146698201c1,L 0x184185662937bbfe51c02812a5c5880e6ea90001c126ea905086b80b589c3178e1c99e800799f608ea021e102bc0480055880191232d870162e89205c0,B2 33 0 (B2 30 127 (L 0x404400d0071005000) (L 0x8fafda18653baa68617894f1140786c3c46184af78558150784c5008fafda1841c40c98605680e061804000578295d804b1110504434af8181128a28587012cdec8180)) (B2 41 0 (L 0x14eea9a18537b70bc6013b69b3185100b340941e131459e9c110605680e06180400205f005404b111050bf104f942179bd44615eec3f9180) (B2 30 128 (L 0x1021007101a0014005000) (L 0x15c3f24610570fc91801b514104719c91e871801216cc7c718f6a176581f168e451791c8da18110e0a848703000184740360384ccc141e8c43852fdd87f2180))),L 0x69504da1c41a54136870649bcfdd1c538b1893e48023e53dc612051cbe7a9609df0c2471c470fdf4038801c552a42620185f737bb88017d080e7a42e7d701bee19341c02a3b676f0801cde55f21c1,L 0x11e1e98872001b0829cf28147247a1c0200485b31f00814abd28e5823c5a3900704acb969f9203644ae81e48050e0a8480200300202af164d1dc0384ccc00701ca216fe5c0] [B2 44 0 (L 0x29dd5340020210cfd500b80c4ac8c50020073df47400804e8c438002008b3a2e000802323609002016fcf3f560941e13001c1219db9ff5815000804b111000704b4070300200) (L 0x3d0413790a0068c5dcad281843efc6e6f240190d4f628090875b1fab7f2403135e1ef32904552ebe69c2192313fda8069ca6e71120513fe3005dcbf1de2001070b3dbf803d0413790a00),B2 44 0 (L 0x7d97f9c002426ce94a53980dc91e87002001216cc7c0090ae3a9480020016b7778c0090441ac1b1dc2f168e4007059241c2b1e05c0020384ccc001c1e8c438007021c150900200) (L 0x40a724590a4090dbb8ad281849e91deef2401bc38564809087fd31eb7f240351b0433329045e1d876dc21ba6d65da8072154789120515fe300672e13de2001070b3dbf80440a724590a40),L 0xaec8eb00202487438f770eaf4a39002061c91e8700801216cc7c020350ecf4000804fcbf8258439c8156098005f419980204300200e1333001c03c5a3900700e8c43801c1,L 0x2bb23ac00819f65fe700202464b0df770c7247a1c0200485b31f00808b8ea520020050ecf4000804fcbf825823c5a3900704e7aaa04260017d066600810c0080384ccc00700e8c43801c0] [B2 45 0 (L 0x4aafee772490127c5942cf2463eb11bd174901c7525c3fd243fa85b790c490544771c9dc4698ecd31c808689de5abc240c2c65f57c8114fd0c0627851cd080304c3b2ab6001f4c239e909044aafee772640) (L 0x13b43fe65490c41a8b98333286403a0207c89028aa40b0c224312e4bcf0f34a0634eeb51dc487acd3238808f741e1782a4120b451be4090dafa0c07e90a49a0800be4417d71640486b236884904e02f4c9ff640),B2 45 0 (L 0x1409049d0c9004f4a5604524611e9086c7c90082146eaff243479236c6ec9045b64cc49c79a4555250800c2cda07520417fc3007086d3bc2011e2814fb4801409049d0e0065658e230805409049d0e00) (L 0x2c7e5fe5480ee575129332462acc93b3c8901b192753c2243d3caef43349058d2833e9c7240453ba0a904572c7c79024347e8301515c2e682015a6928638800b470aabff6404f4e7a6084904b470aabff640),B2 45 0 (L 0x10e0a848020042a8c06008191ec05180200822a2060080c479e267802415848569611e2d1c801c23bbb1cc00801fd273801c4600201c2666001c2955612807084382a120200) (L 0x2c624af51c623b6628c70169c7f9b1c3b30b602c70564948d444b70c746084a7c0bf9c1122f546070cf040465fff06089f35267dc05dae0ee4704b211584dc0),L 0xaec8eb00080aa01a360020314e5959800919c91e87002001216cc7c0090c653aa9900241b8d0fff608924d33584b0786fc00804e8c43800203c0020384ccc001c1ef1faf337057d066600200,B2 45 0 (L 0x238ca3e5c92402c42d3cc2491a1984c0c5d240f3feb76ff4909815d467c6240218fe5170c4a06a59876ddc492a66ac298053e7351bce0055e2962af090050840b55f244b3f43034c47a7342001f4c239e909008e328f972640) (B2 46 0 (L 0x3a08b607081acb7b224520625f1c8b4c8018064794b203be3c162ec805711aded845027d3b470862a9b8b7a01135249a6080cff0804ac5fef07006730b1b62002cdbddf438007a02836be00) (B4 0 (L 0x40f1010400) (L 0x1500d1b00090ca72cacc00246e48f4380080090b663e00243329d54c8009045c687ff9c7160f0df800905d1887000203180030070999800202384ccc00080078b47200200fb3303fff804e41673ffe01) (L 0x3f0275100090df586064002462adadca800901b2232ba0024397d7fe580090515397fe9c7422d29e800904574995000243480030151ccc800202a8e6640008016a1d560020015c49b77ff901c82ce7ffa01) (L 0x1845ace000908a8068d80024353965660009187247a1c00240485b31f00090d94eaa64002412e343ffc71cb0786fc00241e8c43800080cc000c0384ccc000809c26660002003c5a39000802687141ffe01)))] [zfee77g1x71,zfee77g1x72,L 0x743986f0e801b457c0136a47f73fe4e3c80d993ecc8c9a4134d968ca710b37056665e40217485a9c80659e08abdc02dd9d4f8d1910c814c03aab31d54800fb911317e013c0fce89980076dc17a7d241,L 0x1730c38f2800571068cc9a47614558f6080c536e96cd0641a3d600160b23209e85c1773f0f39b8005e2e1b72e0119d84981f8011f34f8cb2011aa3fe26780a7ec80bb4cd2ac70b4c161e89c1,L 0x2e55e8ed6800adf53395ca477d351116480c921ee546524110651350710443534fcbe405ecabfb328044444b5ffe0022ca7dc6f8079c2e3dc1a0213f13005d8ef4012011912bb8e38044524e5cbe02,B2 33 0 (L 0x13994da60306a517980531808e6187c7d2d183144cd7a27060676d02c92cbe5066298c4183ac3f7ea612800bbaaa85084256c8d807776398606074522180) (B2 30 358 (L 0xa005c086020400c00c801600e800) (L 0x786c5250121fbc54529dd53461e66993143137f9e960ad3bcd941141e13507013f2d4377d0da51040012c44450a49d4c956cca050040e8a4580)),B2 33 0 (L 0x15d91d61877d97f9c61b2768d318310bb35847051b7a9052fe19e501f8e4f9407aff41a6063e9369436001c266614078b4725008f6028d82552b50060140dd66180) (L 0x6d3d92e1c04d393fa6189cfdf831c63f14307c70d61ee7e39c116259251a142111402e24d68470534e4fe9831e1008cbffe18025b863a602cce0cbd821a9d890071970bf04181),L 0x1142cee4f09144c2e2b81a001fc37c852a9022a5784e8a061c213ec29490cc8cd811b5a41147db73370865374f98201717bfd0d6800b0b4b53d201ea846ea5e8145080c1179add880800fdefe3e9603,L 0x128f0211f49157397a33ca0057311f4f2691cb055e59712435c5ac55cda904b38be4adc23244e61a18044ff5dd19a6406f5c287648044157ffa546404ea8e3d2f8109fecc02ee4ccaac8013bb00166602,L 0xf79b71a6703a197a898a0740e92452080f9147ad9ae0172f2a5160a17f1322dc14f934948980286153265c1113f2c8b580103100819201ed414cd609aa4807cfd28e47085024034da01,L 0x45a9870f28010588766c9a471243180f6090cfd2ef50d06411f66489570896c868e860116634a879b900f1ef2b72e014da2c1c1f803d9ab3bcb201314b88a6780877ecc0232a222ac804f06c09e8a01,L 0x2e78c3800800ae780da00247c2ec2800080ca3e30900024113b1934470864965f00201eef599400800f196640020133ca78400801a0f647002015d07898008085000c0177555000800783604f4601] (by decide +kernel)
 theorem tariff77x39634:EvenRules53 512 ⟨94146680,37986664,-99999975,47176891,35072013,-58453298,-46969768,0,100000025,100000015,0,15,25,0,0,0,0⟩:=
- evC (B2 11 0 (B2 2 0 (L 0x5931615832cfdcbb600f8805958a2c98a956108003e2013b600b26292980) (B3 0 0 (L 0xc043b58bcb500a8d8d158a37bed026104002a36330604593149581) (L (_x0 _hJ 34 0x7)) (L (_x0 _hK 38 0x7)))) (B7 0 (B2 32 0 (L 0x167ee5d9807c402ca628ed3222580276e9c9601f1009d9801de4ca16050023e2013b600f8803fd80) (B3 0 0 (B2 9 0 (L 0x2c44316b17e761288466f7d9116108002a10878402c989a860551b18e580) (B2 3 0 (L 0x4b0b2b760c90e86918046e3c7c62e584e45401b1141c6088001b113a46087840118762e6091b8ef6980) (B2 30 0 (L 0x403102480820004003000800) (L _h0F)))) (L (_x0 _hJ 34 0x1)) (L (_x0 _hK 38 0x1)))) (B3 0 0 (B2 9 0 (L 0x7510c5ac5ead842a119bdf6715842000a8422c98a2060551b19d580) (B2 4 0 (L 0x5893c4d60c90e85a18046e3cb862c5ba785d8320051b8f23981586b3346091b8f23980) (B2 3 0 (L 0x12c2c9ed83243a1686011b8f2e18b9614455006c44e918220006c44e918211876a660d1b8f23980) (B2 30 0 (L 0x403102480720004013000800) (L (_x0 _h0F 38 0x4000000001)))))) (L (_x0 _hJ 35 0x3)) (L (_x0 _hK 39 0x3))) (B3 0 0 zfee77g1x8 zfee77g1x9 zfee77g1x10) (B3 0 0 zfee77g1x8 zfee77g1x9 zfee77g1x10) (B3 0 0 zfee77g1x8 zfee77g1x9 zfee77g1x10) (B3 0 0 zfee77g1x8 zfee77g1x9 zfee77g1x10) (B3 0 0 zfee77g1x8 zfee77g1x9 zfee77g1x10))) (L 0xb3f72ed803e2016561cb262a55803e2013b604800) (B4 2 (B2 40 2 (L _h0G) (L _h0H)) (B2 40 2 (L (_x0 _h0G 38 0x3)) (L (_x0 _h0H 46 0x3))) (B2 40 2 (L (_x0 _h0G 39 0x3)) zfee77g1x75) (B2 40 2 (L 0x8049004802100d00380094002004c00) zfee77g1x75)) (by decide +kernel)
+ evC (B2 11 0 (B2 2 0 (L 0x5931615832cfdcbb600f8805958a2c98a956108003e2013b600b26292980) (B3 0 0 (L 0xc043b58bcb500a8d8d158a37bed026104002a36330604593149581) (L (_x0 _hJ 34 0x7)) (L (_x0 _hK 38 0x7)))) (B7 0 (B2 32 0 (L 0x167ee5d9807c402ca628ed3222580276e9c9601f1009d9801de4ca16050023e2013b600f8803fd80) (B3 0 0 (B2 9 0 (L 0x2c44316b17e761288466f7d9116108002a10878402c989a860551b18e580) (B2 3 0 (L 0x4b0b2b760c90e86918046e3c7c62e584e45401b1141c6088001b113a46087840118762e6091b8ef6980) (B2 30 0 (L 0x403102480820004003000800) (L _h0F)))) (L (_x0 _hJ 34 0x1)) (L (_x0 _hK 38 0x1)))) (B3 0 0 (B2 9 0 (L 0x7510c5ac5ead842a119bdf6715842000a8422c98a2060551b19d580) (B2 4 0 (L 0x5893c4d60c90e85a18046e3cb862c5ba785d8320051b8f23981586b3346091b8f23980) (B2 3 0 (L 0x12c2c9ed83243a1686011b8f2e18b9614455006c44e918220006c44e918211876a660d1b8f23980) (B2 30 0 (L 0x403102480720004013000800) (L (_x0 _h0F 38 0x4000000001)))))) (L (_x0 _hJ 35 0x3)) (L (_x0 _hK 39 0x3))) (B3 0 0 zfee77g1x8 zfee77g1x9 zfee77g1x10) (B3 0 0 zfee77g1x8 zfee77g1x9 zfee77g1x10) (B3 0 0 zfee77g1x8 zfee77g1x9 zfee77g1x10) (B3 0 0 zfee77g1x8 zfee77g1x9 zfee77g1x10) (B3 0 0 zfee77g1x8 zfee77g1x9 zfee77g1x10))) (L 0xb3f72ed803e2016561cb262a55803e2013b604800) (B4 2 (B2 40 2 (L _h0G) (L _h0H)) (B2 40 2 (L (_x0 _h0G 38 0x3)) (L (_x0 _h0H 46 0x3))) (B2 40 2 (L (_x0 _h0G 39 0x3)) zfee77g1x75) (B2 40 2 (L _h0I) zfee77g1x75)) (by decide +kernel)
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
 open Lean (RArray)
 open FQ RationalRows
 open ube.ubf
-theorem boost77x28542 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 128 d C -> 0<=d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F28542 z:=by
+theorem boost77x28542 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 128 d C → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F28542 z:=by
  have h:=pay ⟨30000003000,30000003000,-29999997000,-256604532,23057878263,-22801257731,-1749606118,0,764114086,30000005000,1065413707,9523362100,-12535531712,100,1239604908,0,316964135⟩ (787406811) ⟨by decide,by decide,by decide,tariff77x28542⟩
- change (7489685012043264+((-1065413707)*z.back+((-764114086)*z.cr+(24294275317*z.db+(47864095407*z.dt+(22801273731*z.du+((-30000005000)*z.joint+((-787406811)*z.mix+((-316964135)*z.sr+(128302266*z.x10+((-1749606118)*z.x14+((-256620532)*z.x15+((-23057878263)*z.x17+(7142568865*z.x18+((-29687206064)*z.x19+((-30000003000)*z.x4+((-30000003000)*z.x5+29999997000*z.x6)))))))))))))))))<=0
+ change (7489685012043264+((-1065413707)*z.back+((-764114086)*z.cr+(24294275317*z.db+(47864095407*z.dt+(22801273731*z.du+((-30000005000)*z.joint+((-787406811)*z.mix+((-316964135)*z.sr+(128302266*z.x10+((-1749606118)*z.x14+((-256620532)*z.x15+((-23057878263)*z.x17+(7142568865*z.x18+((-29687206064)*z.x19+((-30000003000)*z.x4+((-30000003000)*z.x5+29999997000*z.x6)))))))))))))))))≤0
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2/2:ℚ)*h
-theorem boost77x20871 (z:Site74) (pay:∀ (d:Line53),ub6 .p 32 d -> 0<=d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F20871 z:=by
+theorem boost77x20871 (z:Site74) (pay:∀ (d:Line53),ub6 .p 32 d → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F20871 z:=by
  have h:=pay ⟨100000000,271552,100000000,-2545942,100000000,-97182505,-26985658,30751072,14400867,91173993,7494601,-51874665,-34241371,135776,0,0,5978448⟩ ⟨by decide,by decide,by decide,tariff77x20871⟩
- change (64201193160704+((-14989202)*z.back+((-28801734)*z.cr+(243787548*z.db+(743343576*z.dt+(194908116*z.du+((-182347986)*z.joint+((-11956896)*z.sr+(2545942*z.x10+((-53971316)*z.x14+((-5634990)*z.x15+((-200000000)*z.x17+(61091253*z.x18+((-249821273)*z.x19+(61502144*z.x27+((-200000000)*z.x4+((-543104)*z.x5+((-200000000)*z.x6+(-61502144)*z.x8))))))))))))))))))<=0
+ change (64201193160704+((-14989202)*z.back+((-28801734)*z.cr+(243787548*z.db+(743343576*z.dt+(194908116*z.du+((-182347986)*z.joint+((-11956896)*z.sr+(2545942*z.x10+((-53971316)*z.x14+((-5634990)*z.x15+((-200000000)*z.x17+(61091253*z.x18+((-249821273)*z.x19+(61502144*z.x27+((-200000000)*z.x4+((-543104)*z.x5+((-200000000)*z.x6+(-61502144)*z.x8))))))))))))))))))≤0
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem boost77x25542 (z:Site74) (pay:∀ (d:Line53),ub6 .a 1024 d -> 0<=d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F25542 z:=by
+theorem boost77x25542 (z:Site74) (pay:∀ (d:Line53),ub6 .a 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F25542 z:=by
  have h:=pay ⟨100000000,64723742,-100000000,25056706,25017663,-50064453,-4901061,11890781,15272932,0,0,100000000,-23596550,7438700,1318419,0,1229892⟩ ⟨by decide,by decide,by decide,tariff77x25542⟩
- change (29884611074048+((-30545864)*z.cr+(160064272*z.db+((-159469320)*z.dt+(100148738*z.du+((-2459784)*z.sr+((-25056706)*z.x10+((-9802122)*z.x14+(50093580*z.x15+((-50035326)*z.x17+(21058911*z.x18+((-171281397)*z.x19+(23781562*z.x27+((-200000000)*z.x4+((-129447484)*z.x5+(200000000*z.x6+(-23781562)*z.x8))))))))))))))))<=0
+ change (29884611074048+((-30545864)*z.cr+(160064272*z.db+((-159469320)*z.dt+(100148738*z.du+((-2459784)*z.sr+((-25056706)*z.x10+((-9802122)*z.x14+(50093580*z.x15+((-50035326)*z.x17+(21058911*z.x18+((-171281397)*z.x19+(23781562*z.x27+((-200000000)*z.x4+((-129447484)*z.x5+(200000000*z.x6+(-23781562)*z.x8))))))))))))))))≤0
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem boost77x39634 (z:Site74) (pay:∀ (d:Line53),ub6 .even 512 d -> 0<=d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F39634 z:=by
+theorem boost77x39634 (z:Site74) (pay:∀ (d:Line53),ub6 .even 512 d → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F39634 z:=by
  have h:=pay ⟨94146680,37986664,-99999975,47176891,35072013,-58453298,-46969768,0,100000025,100000015,0,15,25,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,tariff77x39634⟩⟩
- change (49251345235968+((-200000050)*z.cr+(352791126*z.db+(305200046*z.dt+(164497808*z.du+((-200000030)*z.joint+((-47176891)*z.x10+((-93939536)*z.x14+(46762570*z.x15+((-70144026)*z.x17+(46969743*z.x18+((-210638909)*z.x19+((-188293360)*z.x4+((-75973328)*z.x5+199999950*z.x6))))))))))))))<=0
+ change (49251345235968+((-200000050)*z.cr+(352791126*z.db+(305200046*z.dt+(164497808*z.du+((-200000030)*z.joint+((-47176891)*z.x10+((-93939536)*z.x14+(46762570*z.x15+((-70144026)*z.x17+(46969743*z.x18+((-210638909)*z.x19+((-188293360)*z.x4+((-75973328)*z.x5+199999950*z.x6))))))))))))))≤0
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2/1:ℚ)*h
+end ProximityPrize.SubmissionBinaryLower.uga.Frame
+end
+
+section
+set_option Elab.async false
+set_option linter.all false
+set_option maxRecDepth 16000
+set_option maxHeartbeats 240000000
+namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+open ZCert76 ZCert76.ZTree
+private def zRefund78x3x0:=L 0x1004400
+private def zRefund78x3x1:=L 0x1008400
+private def zRefund78x3x2:=L _h0J
+private def zRefund78x3x3:=L _h0K
+private def zRefund78x3x4:=L 0x1000400
+private def zRefund78x3x5:=L 0x100c400
+private def zRefund78x3x6:=L _h0L
+private def zRefund78x3x7:=L 0x178af7f24624712048212fa905f08d333ce009774dc36480c4bfbe74655a807d43c997659006f869a461241b0ec35cd37902a44801388261a8d9019662aeffae424a8e6dd4a810615395a5a00
+private def zRefund78x3x8:=L _h0M
+private def zRefund78x3x9:=L _h0N
+private def zRefund78x3x10:=L 0x2157a824681d64b28469c124b6af16700b32c1421c33899b6ed2800943003c6a007eec348870069d2c2dfa0034531bbde800c8405c6c97ea700792ab30320717b5c74a7017b5b67580
+private def zRefund78x3x11:=L (_x0 (_x0 (_x0 _h0M 377 0x374510b3d) 239 0x1944f050f) 40 0x5000000001)
+private def zRefund78x3x12:=L (_x0 (_x0 (_x0 _h0N 380 0x7a2aba6f149da43609e3121bb9296cd373251e337ddf2fda2cf8ce1) 247 0x365162465) 40 0x50000000001)
+private def zRefund78x3x13:=L 0x13d3ff28081c8eadce91c1eaf793c60047ab3b41c31a2ae7dd0803b4667e91c029bfdb9070453b82c632001410093e0f311c0c1ddeb387186bc801eb7b086027bd735180
+private def zRefund78x3x14:=L _h0O
+private def zRefund78x3x15:=L 0x3b7be86c881dac096bb1c12c0e6bb4700d701b1c1c34e80bbcc8800b1d337bb2007d3e204c704fb2885292003c101bba2d931c024599c1a881a868805c203a96007738a405c0
+private def zRefund78x3x16:=L 0x390176379c18c3ef8fd702ac700f71c3a1ae3683e8023613938ae005cd6860d48005dc3ea965240c7e1505f9802fc401610f7783801b2b38d4f6021e95fe4a7111d77f009c0
+private def zRefund78x3x17:=L (_x2 _h0O 213 0xe3c70cba2c3c78c4e60b07f743577ef18647127abac458eaf0c43d188f737a8ce2b894e0f9b0380000018f7 11 0x85e20200018ad)
+private def zRefund78x3x18:=L (_x0 _h0L 88 0xf)
+private def zRefund78x3x19:=L (_x2 _h0O 213 0xe3c70cba2c3c78c4e60b07f743577ef18647127abac458eaf0c43d188f737a8ce2b894e0f9b0380000018f7 11 0x25e20000018ad)
+private def zRefund78x3x20:=L _h0P
+private def zRefund78x3x21:=L _h0Q
+private def zRefund78x3x22:=L 0xb2745b7a881caa3ce82b201f9a70cfc7004c25eef42031e6e0db268903eface679202163cebca4c900550802747c09048034a93646020125487964710991120edc0a344b91b702550a949b200
+private def zRefund78x3x23:=L _h0R
+private def zRefund78x3x24:=L _h0S
+private def zRefund78x3x25:=L _h0T
+private def zRefund78x3x26:=L 0xfee1f203a041fdc3e37c811027b9fee20299612d38704fc96f209c04d0b461870df8d4dd1f602dc8e30ccf80167fe5876a00561027be0e1f9c0341a095ce818cbe7f499c0
+private def zRefund78x3x27:=L (_x0 _h0L 89 0x7)
+private def zRefund78x3x28:=L 0x86d9c5fee824aac2ed1ee0210951aa74806168cd689c0a30bf39870f5402b06e60143643126d8004cdd225f4e40be7631c7a802d8401506c8f5e801aa3a6ddaa035f94baa7480997cfe931c0
+private def zRefund78x3x29:=L (_x0 (_x0 (_x0 _h0J 302 0xc1265bc7c091383c5d008a7076763c7ff04aa0658a4034c4869e2b8c6a1bc507b041) 216 0xc37e3c015) 42 0x1)
+private def zRefund78x3x30:=L (_x0 (_x0 (_x0 _h0K 310 0x26b5f2d8698dc3c54acd4216be3717e22803f1ebecf7e318ce2bb61810cacd67ffc3001) 220 0x690e92f863) 42 0x1)
+private def zRefund78x3x31:=L (_x2 _h0O 213 0xe3c70cba2c3c78c4e60b07f743577ef18647127abac458eaf0c43d188f737a8ce2b894e0f9b0380000018f7 11 0x85e20280018ad)
+private def zRefund78x3x32:=L 0x2454489971058e9d1372074756e748704757bc9e1c023d59da070d217d68842001b5def6af801f4fde851c129dc16318800a04049f0798870060eef59c20211c8564f70d7b5b67580
+private def zRefund78x3x33:=L 0x66e8b4de6890843dc4a0420429b72a859c9044671b98bd240157c96037090caea7dd236c28011c55ba71aca086465dd3ab928017fc300b156c37c3240e76dafec18909b5e1b6c620313aa905278025e0e06720240
+private def zRefund78x3x34:=L 0xe8578d346c908e9b7d8b0e0459902dd0d190499823f4732402ed29e759090d85f5d24ccfa8026b9bf62f94a08dac84bfeb728034443018272db30d2401f6fa104e95a0840ec51082a4313aa905278004befced5b6280
+private def zRefund78x3x35:=L (_xL _h0T 4 1 0x1c161280c8019b9f457c2000694f5f3ea0003f7ec68ef87b820f7d62b6c78406e3f47a10514eb47323c4262422eab01)
+private def zRefund78x3x36:=L (_x0 (_x0 (_x0 _h0P 459 0xb4f20000003f10c0000000bb5) 218 0x71d0d002a1900000000dd17) 10 0x1000005000379b)
+private def zRefund78x3x37:=L (_x0 _h0Q 42 0x1)
+private def zRefund78x3x38:=L (_x0 _h0J 42 0xf)
+private def zRefund78x3x39:=L (_x0 _h0K 42 0xf)
+private def zRefund78x3x40:=L (_x2 _h0Q 96 0xc23486dd2e5dacf27d6d88030e71aa9b631d0f29329510cdaeef00a6c0129f7df130000502593b23c0002d321f28c000ff000067085f4400003f344a69 42 0x7)
+private def zRefund78x3x41:=L 0xf220a9077133f3620c26015bc8b5b70801bfee3250203b9dba382d090172780970424142b7d677c69020b3f156ac2407d02039c3def242004ac88f38d990b06cc4841c3a54cddac701596fe11f8240
+private def zRefund78x3x42:=L 0x5843c8217810d1c97da1a64117dd250180900747640480243316bb76cc60a00605268daa028113037069696a00880b4820e02802080300f04d8afa02401358461b8e9a08f11e99e820314a99bb5880058439169f0280
+private def zRefund78x3x43:=L 0x58e990b6a04b1d407727105a2b2a8c20235812d76704581cd769c01ae0363870cb01a8918e002c9c30533c03fbd6001f6510a52800784037745b2670048b3383520235e21047213e4dc0
+private def zRefund78x3x44:=L 0x110aa446320c8083f6d47050e365051c0526b50f070e157fbb50601351ff910080202a76dc6e006046ffd848017040aa0f7dec700d60e3a6c202f4aff2560c8ebbf805c0
+private def zRefund78x3x45:=L 0xf475ceab22411d0e2d5d369008dcc48ba22433d38b050480a007546cc967ea81174280c8954a00a5a3e3d1dfa802792301249490e72a401761c4d411aa0904487706203312e24a6f80065e8a773fa280
+private def zRefund78x3x46:=L 0x17406c994a012e94948a5800e3531fef20364e4fcab0e900bc0351970e412a01bb4d1c901098c2cca06403f7201d50d82f6e00252c9c5ae9909df1f3f89c325787d737009a6dd9c71240
+private def zRefund78x3x47:=L 0x29b31b476a0515cbc1689c92c5c0d8494ce4237871c27680481995ab1a002787a5148809396023dce001a414c431f900875a38dcd6431642235515904b088151907943a8006264b80af242792f96dea49085af662e9e03
+theorem tariff77x173112:Rules53 .p 32 ⟨1000000010,1000000010,-790685463,252721132,630751956,-883473069,-232964010,0,63420173,323790099,19889407,198893974,-280915783,0,15030052,12319043,31012413⟩:=
+ rC [L _h0U,L (_x0 _h0U 118 0x1),B3 2 0 (B7 0 zRefund78x3x24 (L 0x1c7d254a6e908a88c32749a474693834e380484893fbda00286cfc38880d0ad876e32240216f50363a90045a0d73252412f3915d63e900b48805369af80a8006ae08b79d6412791575e6800b270884c3241) (B8 0 zRefund78x3x4 zRefund78x3x0 zRefund78x3x25 zRefund78x3x26 zRefund78x3x27 zRefund78x3x28 zRefund78x3x29 zRefund78x3x30) (B7 1 zRefund78x3x4 zRefund78x3x0 (B8 0 zRefund78x3x0 zRefund78x3x1 (L 0x72121f1eed91c71c18a5e9a41aba2d8ed480345a1447c2031c018c6e0eca02b4c6de733242f49e21b144903a70801b0154632c9023ffcffc30a41131128f6d80196f8b9e460324d0027218018a0d9befba40) zRefund78x3x17 zRefund78x3x18 zRefund78x3x7 zRefund78x3x8 zRefund78x3x9) (B8 0 zRefund78x3x1 zRefund78x3x5 zRefund78x3x22 zRefund78x3x31 zRefund78x3x6 zRefund78x3x10 zRefund78x3x11 zRefund78x3x12) zRefund78x3x32 (B8 0 zRefund78x3x0 zRefund78x3x1 zRefund78x3x33 zRefund78x3x17 zRefund78x3x13 zRefund78x3x7 zRefund78x3x8 zRefund78x3x9) (B8 0 zRefund78x3x0 zRefund78x3x1 zRefund78x3x34 zRefund78x3x14 zRefund78x3x15 zRefund78x3x7 zRefund78x3x8 zRefund78x3x9)) zRefund78x3x35 (B7 1 zRefund78x3x4 zRefund78x3x0 (B2 33 0 (B8 0 zRefund78x3x1 zRefund78x3x5 (L 0xcde1406cad91ca7e75d93ea41da722b5c880042a1311582431e95f86b254a0371b749a9e24213754e51028a004a60c0225ec87e38902f4330a424a4146838f14180196f8b9e46034a99b2b2380456435fabb0280) zRefund78x3x36 zRefund78x3x6 zRefund78x3x37 zRefund78x3x38 zRefund78x3x39) (L 0x791098061c11980130050085002c441)) (B8 0 zRefund78x3x1 zRefund78x3x5 zRefund78x3x22 zRefund78x3x19 zRefund78x3x6 zRefund78x3x10 zRefund78x3x11 zRefund78x3x12) zRefund78x3x40 (B8 0 zRefund78x3x0 zRefund78x3x1 zRefund78x3x41 zRefund78x3x20 zRefund78x3x13 zRefund78x3x21 zRefund78x3x2 zRefund78x3x3) (B8 0 zRefund78x3x0 zRefund78x3x1 zRefund78x3x42 zRefund78x3x14 zRefund78x3x15 zRefund78x3x21 zRefund78x3x2 zRefund78x3x3)) (B7 1 zRefund78x3x4 zRefund78x3x0 (B8 0 zRefund78x3x0 zRefund78x3x1 (L 0x5229988be791ea980545ea0143009921c80146fd3e542039ed46d4d189010e713a1712425f7e12a0ec9016d080a8ac953e4800df0995aaba413d0eabdb70087a83df6e03142c9774b8013a54ecdc3a40) zRefund78x3x43 zRefund78x3x18 zRefund78x3x16 zRefund78x3x2 zRefund78x3x3) (B8 0 zRefund78x3x1 zRefund78x3x5 zRefund78x3x22 zRefund78x3x19 zRefund78x3x6 zRefund78x3x10 zRefund78x3x11 zRefund78x3x12) zRefund78x3x44 (B8 0 zRefund78x3x0 zRefund78x3x1 zRefund78x3x45 zRefund78x3x20 zRefund78x3x13 zRefund78x3x16 zRefund78x3x2 zRefund78x3x3) (B8 0 zRefund78x3x0 zRefund78x3x1 zRefund78x3x46 zRefund78x3x14 zRefund78x3x15 zRefund78x3x16 zRefund78x3x2 zRefund78x3x3))) (L (_x0 _h0S 38 0x3)) (B7 0 zRefund78x3x24 (L 0x14ff0a4fc6247ee5f176f38062bd8131f200a98aab5d080c63b8c7064f2808c38f436649011091aae9a241c60c7c33cc902f508015dd358984901b1d3f5891e4131f0dcc0c8020b37e0cf3241) (B8 0 zRefund78x3x4 zRefund78x3x0 zRefund78x3x25 zRefund78x3x26 zRefund78x3x27 zRefund78x3x28 zRefund78x3x29 zRefund78x3x30) (B7 1 zRefund78x3x4 zRefund78x3x0 (B8 0 zRefund78x3x0 zRefund78x3x1 (L (_x2 _h0R 272 0x7e78a3c736d46471278ddf458eafa6043d188f5df2ed5d69334838f201978dd05ecbe341f 57 0x87b5bbc0019ed6ef)) zRefund78x3x17 zRefund78x3x18 zRefund78x3x7 zRefund78x3x8 zRefund78x3x9) (B8 0 zRefund78x3x1 zRefund78x3x5 zRefund78x3x23 zRefund78x3x31 zRefund78x3x6 zRefund78x3x10 zRefund78x3x11 zRefund78x3x12) zRefund78x3x32 (B8 0 zRefund78x3x0 zRefund78x3x1 zRefund78x3x33 zRefund78x3x17 zRefund78x3x13 zRefund78x3x7 zRefund78x3x8 zRefund78x3x9) (B8 0 zRefund78x3x0 zRefund78x3x1 zRefund78x3x34 zRefund78x3x14 zRefund78x3x15 zRefund78x3x7 zRefund78x3x8 zRefund78x3x9)) zRefund78x3x35 (B7 1 zRefund78x3x4 zRefund78x3x0 (B2 33 0 (B8 0 zRefund78x3x1 zRefund78x3x5 (L 0xf3cd9e6871d1d5b9d21c11d5ef2787008f567681c32d0f06257800768ccfd220146838f141800a77058c62002810127c1e621c0183bbd6708098614f2d83119d702170468fcbc94a00) zRefund78x3x36 zRefund78x3x6 zRefund78x3x37 zRefund78x3x38 zRefund78x3x39) (L 0x197c441fde91c93233d04a01f24f505e70049e8951a20321263f4a20903d209b284a0215957b718690052880261ffeaa28031fb36a472026ab1f28e70d63a67735c38d071e282806d51df5a1202)) (B8 0 zRefund78x3x1 zRefund78x3x5 zRefund78x3x23 zRefund78x3x19 zRefund78x3x6 zRefund78x3x10 zRefund78x3x11 zRefund78x3x12) zRefund78x3x40 (B8 0 zRefund78x3x0 zRefund78x3x1 zRefund78x3x41 zRefund78x3x20 zRefund78x3x13 zRefund78x3x21 zRefund78x3x2 zRefund78x3x3) (B8 0 zRefund78x3x0 zRefund78x3x1 zRefund78x3x42 zRefund78x3x14 zRefund78x3x15 zRefund78x3x21 zRefund78x3x2 zRefund78x3x3)) (B7 1 zRefund78x3x4 zRefund78x3x0 (B8 0 zRefund78x3x0 zRefund78x3x1 (L (_x0 (_x0 (_x0 (_x0 _h0R 530 0x228ae509) 360 0x3df5f58f) 276 0xd8f56fbd) 12 0x10f6b7780033dadde00021bfe319)) zRefund78x3x43 zRefund78x3x18 zRefund78x3x16 zRefund78x3x2 zRefund78x3x3) (B8 0 zRefund78x3x1 zRefund78x3x5 zRefund78x3x23 zRefund78x3x19 zRefund78x3x6 zRefund78x3x10 zRefund78x3x11 zRefund78x3x12) zRefund78x3x44 (B8 0 zRefund78x3x0 zRefund78x3x1 zRefund78x3x45 zRefund78x3x20 zRefund78x3x13 zRefund78x3x16 zRefund78x3x2 zRefund78x3x3) (B8 0 zRefund78x3x0 zRefund78x3x1 zRefund78x3x46 zRefund78x3x14 zRefund78x3x15 zRefund78x3x16 zRefund78x3x2 zRefund78x3x3))),L (_x2 _h0U 333 0xe03ab04c1 12 0x36a80cc629c7290b9803943bb5ccfcc7dd6584e092980d44bc8500566154a1),B2 35 0 (B3 2 0 (L 0x26875d245c9298d119178094792e449c198ba867602e95b3518027b9a473710a135f595a0030596ff1c80366ae9a6dc0d000601f0465c08067fea57049ee691cdc0) zRefund78x3x0 (B7 0 zRefund78x3x1 (L 0x55fcb495e24715da7f76ce9044f58e7d832401833c6289090d0427c2f3f728014045363d54a007a71e7e1a2411c458b63a1ca006c10c031f01d47f490302b6d2765e416391e3a6c801cb5fca473241) (L 0x21ea2d933d910a6988628d2472161973916904697e87e60640202d70ea0c90d677e9e601ca80187e496df8aa045510243d892802596806db2da008facc04264cf20ff900409564db83e81341c84f428024338c12d603) (L 0x2b53e31b552474be205aa36904bd74256b0e4039c959e92490e44a1670fcfa802fcb1b0ec15a030c069c6912414380bc7d2c7a010204c0773c0394bd90075f9b0f8a9e81b6a2726f0802deffaa0ba03) (L 0x12665edbb69044384c464de40149824369490ce0d7d6ce2928011086b3be41a08603a7104cae8016fd300a9f94f612640a3db6e2b379073c0c9f1807ad9be188801cbadbe171642) (L 0xb0a70b524528765490efb2e904cbe8e0c21e403e3222ce5490e1e538720d1a803370aff3571a0085daa6d65228148a7513843ba0115b4c080551a88f9900816dc82c0ce81e247e59f4802deffaa0ba03) (L 0xa0a97e388b28751632a9d2e904b4233ae8fe4036f1e982f490dea4a21454fa802d7176d6779a006b9101eed7281402efbedd93a00f554c0715f0b8b4190071541edb04e81ac01c5718802deffaa0ba03))) (L 0x17a1f29992177f28660072ab921802f639916095e10bb59c0ed70cf360885f37a39c02000ec9b1e980d748f186025e947542),L 0x263353ae9c5150b423d2818542d088dc2276afa3070c41e98894a00170d176e2800a85a11182012e0bb2034800b040fcc80e0a701455549f1c0204ed784704a9eab1580,L 0x1e7a016d8f1e206fd870903cd29e1c14b5117560577f28618072ab92060ccb547681c05ed70ca870156bb90a1c17e54f9dd7020001f3ddf20703b26c7a183,L 0x1f1e9027220892b1bbd071106d616252018a3ae9e7704f6b727f1c04b4097d07061695706d203d2c04e44c8055f9f20d320054103e4409b45cc047009e8f3b99e00] [B2 44 0 (L 0x86d6918c56412d000067009009bc77c882001a9c60670b90c9bc77c8820228927fa90090c821b32c0564034552a0a009058474a292e0137cdffe4080110577ac020145fb7a3c4b915300808c7c1a1c08049f1121228240) (L 0x577f8443ba42261747336a91c95094477764132c18c13b8091583d350824122b07a6a18050dd853aea00524ea60b88053db95549c64114df98d2cd90d6f880a9d457246804c04b05f36640),L 0x79e8cf6348145bf7775c2008262ab55480046a932260a4216fdddd7080a7409f300204110026472c904940390cae0117ae26b0c8007390e9242012543ace3e690068852d53a240b89ea81e680c810803b9d152f4800d884f89dc1,L 0x281ada0dec909ebd7b44c20276289a08080183796f5872403e6b858466909d8a268202074031a2e464907384c8c172017ca4882d480abee5791daa4089898a87589018bc02e416a43a9c2004e71edbcb2409812881f0801504472f1e01,L 0x2893d0ef8c908de027d5820279273a77080182d4ddb0324041cf3f4f8e909e49ce9dc20740a656ab74907459dd4a8e017e1c7ab348026774d99c201b6004236fa9022ca1863a624064676161da90eaf08013d7a236cc901576f2c11e00] [B2 45 0 (L 0x18c3b5b7a40a0852324e15e8287c3dd104fd8905e6a79c52124260d0e5029e0a04c1a1ca053e432ad13712f0900d0f5a58d0243198fc4a758ca10e940c06bca2ac510901dc34f397a6402e07e320498a07586f75706640) (L 0x3be9e26daa033703ec7e6800f670331ea0584beeccfc8105713dcc0ea41c9a9afc170f3c424f39c0fca1fda8708bea48464200255481c188104688020945bf32801e66002ae600132303dc86906594ca70be00),B2 45 0 (L 0x368014d4d20a09981d5a8d024713089628ad8a048b63158892423118e2406c0a046231c480da43247bf13110913fd85f978324431b03016f62dbdbc2412c8359ccc0901307d1056264044e3711cf8905c26cd51a6640) (L 0x313c4af3aa0324496584680054ccd6eaa05578e450bc812fb753d3ea0171935a6a70e224c6ab9c31f6f8da90800627ce966204ba10055f45a14a01a6a150287011cb6bec06007c35b7d268053edb856be00),B2 45 0 (L 0xd912c62482424a1f52fe081c4a69850d8241186778ff0808a6903246824114d20648d80c871b28282002935a878080f8731e24c2042e0201541efbd8202154a8d564809811bff61200) (L 0x123e8137408282a2b94e1070197aa1fc7c243a2b94e10708659b70280028426ca6ff4410a045d05c4728643276016a8e0900c02983aa0242ac57b5d5b0901c650b8c6024435a03018c7ff21c8242890e8c3c7890b81e40f3f6240),L 0x23705419e80b792016a7206327b9ab1f80267c82469c088a08109feea638a0113fddf0071c9feeac0b60013db3f928812584011545c7be801b8903509c086610f18705e623fc7f200,B2 45 0 (L 0x1c78999890242625f0010c091ce454e1380241246b5502c09087364838f90281e6c9071f28172aa2f0f0200f741f2d00805e643b104024411403007f8b9e7102402d6e75b719900ff173ce20240) (L 0x49b7c3fff80bccacd00abce9c4270fccacd021ad8b0492810b47d57262011bfe45a570ca769ffadc01e1564cd70453ec08ddc09cb07cb9701e2e89971c439101a5744e55c0b04168b970046aa82f8a00)] [L (_x0 _h5 29 0x7),L (_x0 _h5 28 0xc00000000f),L 0x1343ae9222072c57e96f58134ec589f020169d8b13e705ca2f9351c26b6c252f18018912bc9dc2ad0b3de4a81270401205d0d2c8022f0467c1c1272a7efff8033d9baa7b201,L 0xd563dc7a2071901960e581235fc041820146bf80837053d34a111c060c0c33070531117cf060076a318d7709b1a762aaa046c1031e8b86f1c119379c46f80215dc21af201,L 0x768ccfd220710352f14581142ab1c2020128556384710a66529f06002d53f7d7709037130faa043c101bba2d931c02c0e6bb4700d701b1c1c1ec8085af701390dd4a3201,B2 30 10 (L 0x200d800a005c086020400c006800) (L 0x6ab1ee3d20592764a5071323b4f8d1c21da07dbed80481010441c112d63e23a803cf08212d63b4868109040428ba09470069bc35b1c1585b1ef9708aea8767fa00),L 0x853ff48a481445a5ed4b624473b0f1e371cbe7512699241290259a28804678849e7203663fb808b802613dd14ee00159ac072f59148d0804128b7e648007e50fed420093350b0c2808a44df3ca2240,B4 2 (L _h0V) (B5 0 (L (_x0 _h0V 50 0x1)) (L 0x236c8c62d3245128406a88c8a2cef294b6f206825ebe33065c9046e184dadd2402194ae697090c4fc6199e2668033e311e64a9044a27c9057a43257c3051528345a324016ae2bc9f80a09c1d96800ce281162c2cdb7e9004c88dd98ece82) (B2 33 0 (L 0x5ab92939c74721497e72462ddf1b9c0110a98cbd807d27b44981467d7926015802b6182bdae1f6601020e78e9c0408399ae715801b17456e600e8a3e711c21206b426c804e39dbf58117b586017057b5964a5c0) (L 0x80910384071000c01)) zRefund78x3x47 zRefund78x3x47) (L 0x244f5b49df24512fa93785e8a2ceb96a6d62de8257debf88fc90470d934691240226bb01b3090c4fe2c7e8c7e803cdb1d2bee9044d1e81384a43266c3051c16bfbef24016e6a89bad0a09c5b4cb5f46280162c2cdb7e9005054f9d657682) (L 0x133a726e707a1cf135c15867e8937a4012aac1a02b8533e7f89681c747814a02904ef0a3e5fa64048e94316ec90a35cc7293fe40351421b3675a00f3c803277e685516330659c4a51a5e403100bf491f1a0bcb93eb7791a802fc178acb0904d4d5833f8e41),L 0xb57252761c8e4292fdc238e76fd618e5a03899c04bdf3c72706116ee0d81233ebc9600ac015b182a223531601508b05d804546879b70487d45a41c3300162e8add80126917eb7055d38c599c0,L 0x2314ca19e10281165a39f72e0a08d45f45ff82471636aa5cd140b07f0370fba4a41e6beba7ec090046618dfc40281a133398b900a018d9bdbcec828011ef22702a0a008c822c29f828513a404009138b518502804663a84d589a050d9ae333f2681,L 0x693e5e4da302c1430eade58a0a0a7d1dd1fe824742a3ff1673c0b04bd0a52f2eda812b43c2f7c40a00d324a9f4c02811e399aca2b00b004a8d3936c582c035cd67507e0a01a586847de82853aec0401b3aa1f48f028047e2200d869a021b35c667e4a81,L 0x17e77c02e0245118a650cf080b04b2d1cfb9702826a2fa2ffc091cb1b552e68a02c11f81b87dd24a04735f5d3f602802330c6fe200a0450999cc5c802c0c6cdede7640a008f7913815028046411614fc0a149d20100489c5a8c280a011394c234aa681] (by decide +kernel)
+end ProximityPrize.SubmissionBinaryLower.ube.ubf
+namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
+open Lean (RArray)
+open FQ RationalRows
+open ube.ubf
+theorem boost77x173112 (z:Site74) (pay:∀ (d:Line53),ub6 .p 32 d → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F173112 z:=by
+ have h:=pay ⟨1000000010,1000000010,-790685463,252721132,630751956,-883473069,-232964010,0,63420173,323790099,19889407,198893974,-280915783,0,15030052,12319043,31012413⟩ ⟨by decide,by decide,by decide,tariff77x173112⟩
+ change (538842979748096+((-39778814)*z.back+((-126840346)*z.cr+(2738316460*z.db+(3533892348*z.dt+(1766946176*z.du+((-647580198)*z.joint+((-62024826)*z.sr+((-252721132)*z.x10+((-465928020)*z.x14+(505442226*z.x15+((-1261503912)*z.x17+(513879793*z.x18+((-2786268157)*z.x19+((-2000000020)*z.x4+((-2000000020)*z.x5+(1581370926*z.x6+(-24638086)*z.xr)))))))))))))))))≤0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+end ProximityPrize.SubmissionBinaryLower.uga.Frame
+end
+
+section
+set_option Elab.async false
+set_option linter.all false
+set_option maxRecDepth 16000
+set_option maxHeartbeats 240000000
+namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+open ZCert76 ZCert76.ZTree
+private def zAxis78x3x0:=L 0x1008400
+private def zAxis78x3x1:=L 0x1004400
+private def zAxis78x3x2:=L 0x100c400
+private def zAxis78x3x3:=L _h0W
+private def zAxis78x3x4:=L 0x1000400
+private def zAxis78x3x5:=L _h0X
+private def zAxis78x3x6:=L _h0Y
+private def zAxis78x3x7:=L 0x3eef1efef02472e7439bf4b908fa7bc222e243242c7dc5c4ca005025c73d46a808e0cfc1ae4904827ca6b2c02812a443038c753d4f2001048e8b6309073fd5d21a200ee4eeb76ab90ae61cabe4a027a401b5bc4904cd131adca00
+private def zAxis78x3x8:=L _h0Z
+private def zAxis78x3x9:=L _h10
+private def zAxis78x3x10:=L 0xa1d22d20c80a3c329058427e48beaa808d6d5162e2031a6bea93f690044bd80c46a421bfa8ccb0090491080c2ca1d3c7037de358c1c1b25c386870331c32d82a0568d9c33c4800f13bbe69c08fc298fa70245b01dd1200
+private def zAxis78x3x11:=L 0x9e54a558204da82fd68709be5ca50dc29429067870ce381f308a002f68357ea801cdb59271c019c6e184a80134bb08c02016410086566c71c0268797b07047b01cea1c023583fba3814484f8f792011c25c1c2701c259dc980
+private def zAxis78x3x12:=L (_x0 (_x0 (_x0 _h0Z 628 0x528902a3f245701216d6f) 411 0x780934fd) 38 0x797fcbdf67bc1b5e9a841)
+private def zAxis78x3x13:=L (_x0 (_x0 (_x0 (_x0 _h10 582 0x6cc0b97871161a31c1005) 468 0x92cee9b) 342 0x4dd882fc000fd5b6a9) 34 0x70af4ad9278abaf9ad041)
+private def zAxis78x3x14:=L 0x1e3963559204672cd96070b7cb94a19c2128520cf080dd41c7dea2005ed06afd480072fbcaf82019a5d846008072040432b3638701343cbd81c13d80e7507011ac1fdd1a052427c7bc880047f4c08d5596c600f6223439c0
+private def zAxis78x3x15:=L _h11
+private def zAxis78x3x16:=L 0xf1ca6fc920433976886709be5ca50dc29429067870cea0e86e92002f68357ea80397d169e9c14d2ec2300805904021959b1c7009a1e5ec1c11ec073a87008d60fee8e051213e3de480047f4c0469ee096007b118d3dc0
+private def zAxis78x3x17:=L (_x0 (_x0 (_x0 _h11 549 0xc8140000001e864000000120d) 331 0x18277000000f203000000001205) 11 0x3e45ca0c6031136a08001205)
+private def zAxis78x3x18:=L (_x0 _h0X 42 0x3)
+private def zAxis78x3x19:=L (_x0 _h0Y 42 0x3)
+private def zAxis78x3x20:=L (_x0 (_x0 (_x0 _h11 549 0xc8140000001e864000000120d) 331 0x18277000000f203000000001205) 11 0x36030002956000001205)
+private def zAxis78x3x21:=L _h12
+private def zAxis78x3x22:=L _h13
+private def zAxis78x3x23:=L _h14
+private def zAxis78x3x24:=L _h15
+private def zAxis78x3x25:=L 0x2ffbd81bdc2fed5ec6870f6fb176fae00518a4787e805a6de4f7fe0084c110900806b04039c3e1d470109158441c134e49df8700f32beae3e023c844d83700752f407be011f17f892c80181a942bf200
+private def zAxis78x3x26:=L 0x45c07a3fa810974ac1c7a04606a50afc80affbd81bdc2fed5ec6870ebc943121a00bc9cd484707445a1650a0084c110900806b04039c3e1d470109158441c134e49df8700f32beae3e0564d872d26800f211360dc0
+private def zAxis78x3x27:=L (_x0 _h0W 81 0x1)
+private def zAxis78x3x28:=L 0xd2bdc4ec724628021932022ff968bb709342c5f61c323dc7bdba802debdf519c12c1cd6efe800a08a37c02013410045db0531c014091170707ff6b3218011c03ea9b80c40d6e555a0116925d0a080045297d29c0
+private def zAxis78x3x29:=L (_x0 _h0X 42 0x1)
+private def zAxis78x3x30:=L (_x0 _h0Y 42 0x1)
+private def zAxis78x3x31:=L (_x0 _h0W 80 0x3)
+private def zAxis78x3x32:=L (_x0 (_x0 (_x0 _h11 549 0xc8140000001e864000000120d) 331 0x18277000000f203000000001205) 11 0x3e45ca0c6031136a10001205)
+private def zAxis78x3x33:=L 0xd31bcf1471cb28b7539c23b439c3070c8015fdc4e0012f67bcc48024e98a531c048ef39757007b7e0380201281035bc2b6180f696fe0607133ec4180e234cb0e70aa38a63d8273b27f28700e12cee580
+private def zAxis78x3x34:=L 0x2a2d53dfc8088fcc9a3ee04188475494a9088e24289b22431652a4f34d2a02d7b2cebe1a42128303c6500a045ff0c080e1500848024f6e2534201760288a18802158dd55faa423ba0a3430809157e1cf9f240c90b946a7023250b040d240
+private def zAxis78x3x35:=L 0xae967183c8097034b831e043491fb49a490935bf5e52e2433223c65aaa2a00631c430986a82285709e4b00a04d110c0118d97ab3c900508d12b8c2411012960c6890048744a1c412828f71b2d9c80a5cb2ec971240c90b946a700485d65dc27280
+private def zAxis78x3x36:=L 0x32d72206b832ffbd81bdc2fed5ec6870eb964bc56a001eb32581380181a942bf200606a5171480213044240201ac100e70f8751c042456110704d39277e1c03ccafab8f808f211360dc038bc08aad80547bc6a65e00
+private def zAxis78x3x37:=L (_x0 (_x0 (_x0 _h12 555 0x1d4260000003f8f400000001603) 336 0x233e3000000ee0f00000000861d) 10 0x72ee1b20307438a6820001e1d)
+private def zAxis78x3x38:=L (_x0 _h13 46 0x3)
+private def zAxis78x3x39:=L 0x791098061c12980130050085002c441
+private def zAxis78x3x40:=L (_x2 _h13 150 0xe89bbf44c00014033f104001efde32180007a2c2eed2800019857efa2000030549b6800000a9a7f7ea00005e4302400003fc00001d223ef0000084f48100000e9ea0a2000006f4473e1 46 0x465940bc001)
+private def zAxis78x3x41:=L 0x18d673999813f88dce37e0217266902c090f1c507ad18240768485bc909047b56e077aa40c0f4e57800907e808053f603c60801814bece02014ce1212408015b3ce05f7e4213deac650808b4c6e6ae8240b59346f8701fee1843f0240
+private def zAxis78x3x42:=L 0x41907485781080ad321c26423026eee70090c69eeb2c9f8280f684495f409053b21dd1c5a40191598b6000a048200c0aea38cf80803216ab9802019fe8bfd00802cec776cc26422ec6c76e080978041d420240b59346f870041903a0f30280
+private def zAxis78x3x43:=L (_x0 (_x0 (_x0 _h11 591 0x398440000007a19) 330 0x34ed7000001f718800000000601) 11 0x3cefca0c604f286a100017a3)
+private def zAxis78x3x44:=L (_x0 _h14 42 0x3)
+private def zAxis78x3x45:=L 0x60f70a583808518d6be42022213ad02080e8e45218c200ae753fbd88011d47a2bf60018fe86ee1490047020ed00241170201ee5cc241c08dca0540705c4aa7d81c07cca76e10808913d86d5c24286a2b7080152e4e545c0
+private def zAxis78x3x46:=L 0x24651b6912a42ea828909f090e177e1a5edb2804b0957df394a046a2def10452807a2a68f6600a067920c0352865e8b8900f3f0dec5824130ac9d7650900d803b7db42a82d599912b88087274544a5228068a0a7d4f8012b045facaa280
+private def zAxis78x3x47:=L 0x491c4e03596821ed716ef1a8a0c4856ef83dae2c09de343c31eea05141bc334eb2801010ded89100b0453431006fda0ec97490201498bf64241666af463b8901c30e6fc6616821ec9e4feba908f0d42c6e6328068a0a7d4f8025c31904ecd280
+private def zAxis78x3x48:=L _h16
+private def zAxis78x3x49:=L 0x2eed4f8b730484b4929099f70073b27ee1c23dbf01c07054001ade15b6007b4b7f1811899f62605da1ce19802abc12d771b9d93f9580
+private def zAxis78x3x50:=L (_x2 _h16 250 0x3f450f0102804a7ae57d61a62edda4778c025e450d5d0090a9cf05001 42 0x7)
+private def zAxis78x3x51:=L (_x2 _h16 250 0x3f450f0102804a7647d168e62f3519753c025e450d5d0099e4a712801 11 0x3929ad02f)
+private def zAxis78x3x52:=L 0xfb612c27708541ab69ba0722455f8c708e1341e51c31a64e395c800480f09a1e009823f3e2704755150202012610330c5c6980ea42a48606ebe207180cec3349c70449b5f4c1c0162d8579e801b7a64999c0
+private def zAxis78x3x53:=L 0xf13530b1d3287e73726d9c79084e46acaae6283d159007c79ca0190bce43260a82a31bd05f700a074d50c046f928ca2c90145b22e3bc24140fcb46a08901299f27dba9e823433e1f68690898d02232b528015b0da2d16900cc8a0f77d1280
+private def zAxis78x3x54:=L 0xcf7bd614981c960f974be022c13e290880c62e446186240e1a85acb68085bd8ec3402411dc2027f726a91c0b766b35070649837b61c0ac8ed50cf8048a255a85c05c7d890b709583307172004afc8d017044aeb46764240
+private def zAxis78x3x55:=L 0x18815c1fc7247dde4e4f218084d5235c6a243bb6f26039c9018bd95847ba42a11e68910090743080461b8097480141b8ff642014031be3b8801245d9d6d06422bf5cbc2280896f2e1e632401c61bf412805c02c09eb9240
+private def zAxis78x3x56:=L (_x0 _h15 42 0x3)
+private def zAxis78x3x57:=L 0x33d68ff6d62472434c225bf9091864ae298243325c684a7d4a0059b7c684c2280d1b9bebca890492117357002812f50303f8ef81ac200123ab653c0907a329d708200faf82a293f905c851663b20013a4d53d12ca02236483354240
+private def zAxis78x3x58:=L 0x14c4ce5b8491d634c672560278615541880d44a0535942402684ab76e2908fad7f71c02415142006d26381b2001f4e2b3f080463f177e22001c9a384b75905795fca98013ee7acce80bac0a492520081a52c17700554964a84240
+private def zAxis78x3x59:=L 0x6d02f1bc71c5945ba9dc21da1ce1870c40a10372a0097b3de6270605382de9c0f6fc070070450406b7856c601ed2dfc1816267d88601c469961dc22b9aaa5608e764fe51c044fc3ff60660802729c0
+private def zAxis78x3x60:=L 0x18d84c3b8c91cb81fd0e1e023d1db911880c8736d2993240138e2faaa29087f59f39c024129420376a0cbb1c0fe4bb5f07072bd8ba21c0e94671667809f1e15799c36bbeed3e705dd404c85201565758928804490b0f830242
+private def zAxis78x3x61:=L _h17
+private def zAxis78x3x62:=L (_x0 _h17 1 0x3a9b407ede9a8d1f22236f04000000000001)
+private def zAxis78x3x63:=L 0x1efeb2290804826868e020628a144c8718bfd0507dc26aace5f07086cecce54201255abd8c700fd38381820137924e6008052040182e46b87006ef72581c2111e232198005890a941c120f3759670341052d21c0
+private def zAxis78x3x64:=L 0x46530905da4013be0d83c81cfa68233b20615e1e38fe808a2f9ed84202aa301ae5e80863c0754282411539a89a009017d57d5ba2001b82024f15dd21c0a987cea070990d0764d600874ec9b0704523a640e6003f2cf80c70494b0ef8da00
+private def zAxis78x3x65:=L 0x93494efdd24031cd6357081e6b56e6242062bf6b43f5809476f25562021160da9e7c908c8bf93b192412aa4b6cf009031e983c6d2003742004a38b5832001549a287080b19c858d760010fd87948804b0b187c02009f5e0ab07052961df1b204
+private def zAxis78x3x66:=L 0x48af2ba288285270fc9963b0a02d63bca0902463a1a9c6e6818c5cb4a23e242c8d988ede090ab58ce154a2401b6565653d4a0103b76ace0ea868790300b61c8499c240343b5526c0900a6c05eaa82401f17e3d7fe9a0662c9d09f2428314f6fce0d89086206bbef64280
+theorem tariff77x173717:JRulesB72 .e .psi 32 ⟨520023476,520023476,-615895967,143393747,356606265,-499999994,-102091516,0,35981618,1000000006,11805866,-48526945,-207185600,0,24857166,0,5159290⟩ 6464204 5634527:=
+ jC [B2 13 0 zAxis78x3x48 (B2 35 0 zAxis78x3x4 (B2 41 0 (B2 32 0 zAxis78x3x49 zAxis78x3x50) zAxis78x3x51)),B2 13 0 zAxis78x3x48 (B2 35 0 zAxis78x3x4 (B2 41 0 (B2 32 0 zAxis78x3x49 zAxis78x3x50) zAxis78x3x51)),B3 2 0 (B7 0 zAxis78x3x24 zAxis78x3x52 (B8 0 zAxis78x3x4 zAxis78x3x1 zAxis78x3x25 zAxis78x3x26 zAxis78x3x27 zAxis78x3x28 zAxis78x3x29 zAxis78x3x30) (B7 1 zAxis78x3x4 zAxis78x3x1 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x53 zAxis78x3x17 zAxis78x3x31 zAxis78x3x7 zAxis78x3x8 zAxis78x3x9) (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x10 zAxis78x3x32 zAxis78x3x3 zAxis78x3x11 zAxis78x3x12 zAxis78x3x13) zAxis78x3x33 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x34 zAxis78x3x17 zAxis78x3x14 zAxis78x3x7 zAxis78x3x8 zAxis78x3x9) (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x35 zAxis78x3x15 zAxis78x3x16 zAxis78x3x7 zAxis78x3x8 zAxis78x3x9)) zAxis78x3x36 (B7 1 zAxis78x3x4 zAxis78x3x1 (B2 33 0 (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x54 zAxis78x3x37 zAxis78x3x3 zAxis78x3x38 zAxis78x3x18 zAxis78x3x19) zAxis78x3x39) (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x10 zAxis78x3x20 zAxis78x3x3 zAxis78x3x11 zAxis78x3x12 zAxis78x3x13) zAxis78x3x40 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x41 zAxis78x3x21 zAxis78x3x14 zAxis78x3x22 zAxis78x3x5 zAxis78x3x6) (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x42 zAxis78x3x15 zAxis78x3x16 zAxis78x3x22 zAxis78x3x5 zAxis78x3x6)) (B7 1 zAxis78x3x4 zAxis78x3x1 (B2 33 0 (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x55 zAxis78x3x43 zAxis78x3x3 zAxis78x3x44 zAxis78x3x18 zAxis78x3x19) zAxis78x3x39) (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x10 zAxis78x3x20 zAxis78x3x3 zAxis78x3x11 zAxis78x3x12 zAxis78x3x13) zAxis78x3x45 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x46 zAxis78x3x21 zAxis78x3x14 zAxis78x3x23 zAxis78x3x5 zAxis78x3x6) (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x47 zAxis78x3x15 zAxis78x3x16 zAxis78x3x23 zAxis78x3x5 zAxis78x3x6))) zAxis78x3x56 (B7 0 zAxis78x3x24 zAxis78x3x57 (B8 0 zAxis78x3x4 zAxis78x3x1 zAxis78x3x25 zAxis78x3x26 zAxis78x3x27 zAxis78x3x28 zAxis78x3x29 zAxis78x3x30) (B7 1 zAxis78x3x4 zAxis78x3x1 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x58 zAxis78x3x17 zAxis78x3x31 zAxis78x3x7 zAxis78x3x8 zAxis78x3x9) (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x10 zAxis78x3x32 zAxis78x3x3 zAxis78x3x11 zAxis78x3x12 zAxis78x3x13) zAxis78x3x33 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x34 zAxis78x3x17 zAxis78x3x14 zAxis78x3x7 zAxis78x3x8 zAxis78x3x9) (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x35 zAxis78x3x15 zAxis78x3x16 zAxis78x3x7 zAxis78x3x8 zAxis78x3x9)) zAxis78x3x36 (B7 1 zAxis78x3x4 zAxis78x3x1 (B2 33 0 (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x59 zAxis78x3x37 zAxis78x3x3 zAxis78x3x38 zAxis78x3x18 zAxis78x3x19) zAxis78x3x60) (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x10 zAxis78x3x20 zAxis78x3x3 zAxis78x3x11 zAxis78x3x12 zAxis78x3x13) zAxis78x3x40 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x41 zAxis78x3x21 zAxis78x3x14 zAxis78x3x22 zAxis78x3x5 zAxis78x3x6) (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x42 zAxis78x3x15 zAxis78x3x16 zAxis78x3x22 zAxis78x3x5 zAxis78x3x6)) (B7 1 zAxis78x3x4 zAxis78x3x1 (B2 33 0 (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x61 zAxis78x3x43 zAxis78x3x3 zAxis78x3x44 zAxis78x3x18 zAxis78x3x19) zAxis78x3x62) (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x10 zAxis78x3x20 zAxis78x3x3 zAxis78x3x11 zAxis78x3x12 zAxis78x3x13) zAxis78x3x45 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x46 zAxis78x3x21 zAxis78x3x14 zAxis78x3x23 zAxis78x3x5 zAxis78x3x6) (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x47 zAxis78x3x15 zAxis78x3x16 zAxis78x3x23 zAxis78x3x5 zAxis78x3x6))),B3 2 0 (B7 0 zAxis78x3x24 zAxis78x3x52 (B8 0 zAxis78x3x4 zAxis78x3x1 zAxis78x3x25 zAxis78x3x26 zAxis78x3x27 zAxis78x3x28 zAxis78x3x29 zAxis78x3x30) (B7 1 zAxis78x3x4 zAxis78x3x1 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x53 zAxis78x3x17 zAxis78x3x31 zAxis78x3x7 zAxis78x3x8 zAxis78x3x9) (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x10 zAxis78x3x32 zAxis78x3x3 zAxis78x3x11 zAxis78x3x12 zAxis78x3x13) zAxis78x3x33 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x34 zAxis78x3x17 zAxis78x3x14 zAxis78x3x7 zAxis78x3x8 zAxis78x3x9) (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x35 zAxis78x3x15 zAxis78x3x16 zAxis78x3x7 zAxis78x3x8 zAxis78x3x9)) zAxis78x3x36 (B7 1 zAxis78x3x4 zAxis78x3x1 (B2 33 0 (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x54 zAxis78x3x37 zAxis78x3x3 zAxis78x3x38 zAxis78x3x18 zAxis78x3x19) zAxis78x3x39) (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x10 zAxis78x3x20 zAxis78x3x3 zAxis78x3x11 zAxis78x3x12 zAxis78x3x13) zAxis78x3x40 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x41 zAxis78x3x21 zAxis78x3x14 zAxis78x3x22 zAxis78x3x5 zAxis78x3x6) (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x42 zAxis78x3x15 zAxis78x3x16 zAxis78x3x22 zAxis78x3x5 zAxis78x3x6)) (B7 1 zAxis78x3x4 zAxis78x3x1 (B2 33 0 (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x55 zAxis78x3x43 zAxis78x3x3 zAxis78x3x44 zAxis78x3x18 zAxis78x3x19) zAxis78x3x39) (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x10 zAxis78x3x20 zAxis78x3x3 zAxis78x3x11 zAxis78x3x12 zAxis78x3x13) zAxis78x3x45 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x46 zAxis78x3x21 zAxis78x3x14 zAxis78x3x23 zAxis78x3x5 zAxis78x3x6) (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x47 zAxis78x3x15 zAxis78x3x16 zAxis78x3x23 zAxis78x3x5 zAxis78x3x6))) zAxis78x3x56 (B7 0 zAxis78x3x24 zAxis78x3x57 (B8 0 zAxis78x3x4 zAxis78x3x1 zAxis78x3x25 zAxis78x3x26 zAxis78x3x27 zAxis78x3x28 zAxis78x3x29 zAxis78x3x30) (B7 1 zAxis78x3x4 zAxis78x3x1 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x58 zAxis78x3x17 zAxis78x3x31 zAxis78x3x7 zAxis78x3x8 zAxis78x3x9) (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x10 zAxis78x3x32 zAxis78x3x3 zAxis78x3x11 zAxis78x3x12 zAxis78x3x13) zAxis78x3x33 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x34 zAxis78x3x17 zAxis78x3x14 zAxis78x3x7 zAxis78x3x8 zAxis78x3x9) (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x35 zAxis78x3x15 zAxis78x3x16 zAxis78x3x7 zAxis78x3x8 zAxis78x3x9)) zAxis78x3x36 (B7 1 zAxis78x3x4 zAxis78x3x1 (B2 33 0 (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x59 zAxis78x3x37 zAxis78x3x3 zAxis78x3x38 zAxis78x3x18 zAxis78x3x19) zAxis78x3x60) (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x10 zAxis78x3x20 zAxis78x3x3 zAxis78x3x11 zAxis78x3x12 zAxis78x3x13) zAxis78x3x40 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x41 zAxis78x3x21 zAxis78x3x14 zAxis78x3x22 zAxis78x3x5 zAxis78x3x6) (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x42 zAxis78x3x15 zAxis78x3x16 zAxis78x3x22 zAxis78x3x5 zAxis78x3x6)) (B7 1 zAxis78x3x4 zAxis78x3x1 (B2 33 0 (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x61 zAxis78x3x43 zAxis78x3x3 zAxis78x3x44 zAxis78x3x18 zAxis78x3x19) zAxis78x3x62) (B8 0 zAxis78x3x0 zAxis78x3x2 zAxis78x3x10 zAxis78x3x20 zAxis78x3x3 zAxis78x3x11 zAxis78x3x12 zAxis78x3x13) zAxis78x3x45 (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x46 zAxis78x3x21 zAxis78x3x14 zAxis78x3x23 zAxis78x3x5 zAxis78x3x6) (B8 0 zAxis78x3x1 zAxis78x3x0 zAxis78x3x47 zAxis78x3x15 zAxis78x3x16 zAxis78x3x23 zAxis78x3x5 zAxis78x3x6))),B2 35 0 (B3 2 0 (L 0x1e84b7012a02bb203832709342c5f61c059fc702b70c629b508ca004294ed06b8019f2e98eea0028228df00804d0401176c14c700502445c1c0ffdacc860048c5448360196680bb470167f1c0adc0) zAxis78x3x1 (B7 0 zAxis78x3x0 (L 0xccbfeaf6e2473480cdd35e90a806c36338243871b455fdd4a00cceac363fa280a8f34665289054d9f3bdb002816c10300912b26c7c24029a2d83cc090084ecac3e82401b4b8b608bfa0b82704aa3200105c24c3beca004e240e1484280) (L 0x22a462bad52474ab7c437b690b53755df9a243bedef65c1efa01107146a07fa812c0e2ad8aa9a01bb8f1d92402818fac300c1015dcb5240375b355510900b0b9ff0fe24024716dbcfc7a09601527c4a00161bd99fbd90867e3e7ee0b280) (L 0x1f45079fb71287380f03fef8ea09ddd883b6862835d976c073b34b0098e5a4ee3d8ac0d4e62591574a04f8eddafe1c02c150a144006c50f54edb2801f1100caff0a00632e31d06228014e4c414f19bb0a015e0427c24082e1261df690ba4dd978265280) (L 0x2b55f1363e90a20f3b23162437a3b4ccf010a00ae5e7e5c24a8246f8cbc2f00a056fd0c01ee1c46d8c9008db786b9c2401c46f726489005cbc9e5834e8222bc4790a803d1a704b9200da48484702904427df553dd280) (L 0x7e43a1880e12c74a4e30ab4e6a0a024e9c4e0e2835605e1e75684b00a4904a1866eac01cd0275fba68b050bec5cc7ec02c156c844007494c67abf280216fd860130a006abf8e46ba28016eca6683bb7b0a7d2fdfd3924082e1261df690bec0be8bd81280) (L 0x72d2ca14e0f2c73be1694e666a09c65935497e2834dfc91bb084cb009160ead8c22ac0178d41027d2cb04ecb03d654c02c14caa440066fd6e82372801d89ed542b0a005e4dac458a2801412606d3897b09e36e5fb9e24082e1261df690b76fe521809280))) (L 0x401511d86843ad5d0069c237ee350088008c2b1ac6a02386c801f68902ecdb6cd5a021d22ee6d00903ad5d006820025c2032b662891c0e8b81950702e6f66f61c096bef17a9805c089ef49c2),L 0xd59ff111c9621826df70a213ad021c03567fc447092be4c25fa002b9d4fef6800c5c011482002a8a3238e8011c083b4020010a1a8adc80170401ee5cc247008dca0541c01c4aa7d87004bd9141f600,B2 36 0 zAxis78x3x63 (B2 34 0 zAxis78x3x64 zAxis78x3x65),B2 36 0 zAxis78x3x63 (B2 34 0 zAxis78x3x64 zAxis78x3x65),L 0x30b5a73d8d958bbc78704f72c0541c41d2012307094be10441c41a8c46eac80098039ee42012a761103180287e794e1c0381004b3aa321c015939ca070a7c1b2c75c0113892b07008b043839c1,L 0x137808b9720177567e33481895c9d227206c952f9637084d0b17d8201375663a9880f406dbae3201a08a37c0080096680bb4200d010140911701c045db0530708b352b1f96003ff6b3207071063793dc0,L 0x1cb74bd97201525971b3481864786c27206e1fbac637084d0b17d820181507ca9880c499a784e3241a08a37c0080096680bb4200d0101176c14c1c0502445c07045d043f796003ff6b320704734b98a3e00,L 0x6dbde5c882488b00b90e8818b92eba8460256ac7ad308046a84ad2ac242e03f1ee748011dc2ee7342412d26dfae00902a4d434aa2003a82004e9665d6200168a339e08017824ba6ce0011fd626108015103732ea00] [B2 44 0 (L _h18) (L _h19),L (_x0 (_xL _h19 4 346 0xcdaac5ac3) 9 0x19156aafbe1a85afc550c3a2adeaa3b6d),L (_x0 (_xL _h18 4 295 0x56e1dd4b) 9 0x1919db00f051f16cb63ba79e40fcca1),B2 44 0 (L (_x2 _h18 291 0x61a14ed 46 0x10000000000642f9ecc001)) (L 0x3cae58f41c7184cc375e81a2b58c8d82471deea0706f37290e9c414f587a948022b58c8c1c030100407b6741c0127e8640707b0b1b81815bd5edcb700740377d2a00),L 0x30fd588770480fb24ae600c88bb630780dbce74e01c1194b2bf39801f56a0910206120f2215e8087687386020215b4d9cb87910e764fe50200140201ade15b01c07b4b7f00701914656e1e006267d880705827ce4c1c0,B3 3 0 (L 0x4101000400) (L 0x89f811180752a524c080c89f8111822656a3a7c8194d287379c43ba99b9f88017ed37140202dd9c921070459aa55bf2007c100a6942011c02fc6dad070098875c61c2b7b7fdc870133d27c7dc1) (L 0x7b891a50702b833b0a82037b891a50727ff8893ddc21342c5f60804fcafe34aa00a08a37c00800e5875836a003556fc08880107bba436201259a02ed0803404045db053070140911701c03ff6b3207086a16191be00),L 0x105d1ee51c096ceb7e4080d05d1ee51c22159d76fc81ac02c5f49c2fed5ec687052617683b60084c1109008006a5545912031f17f892c802b04039c3e1d470109158441c034e49df87044bd153e5c0,L 0x569ffc7108029aff13aa8243569ffc7108274936ca7de0211df304ce09051fd7c5f48a4094f6676c00900ee5a4f164a4031d7cdf688008134d397e24122e3d3f2109030408040d1611f08012972ef302003b59d4fa0801b3bc4ce8e00] [B2 45 0 (L 0x6a311bab081d56c33f19201206ac30a710f2f6d7d5c41f1d1866080d41f601472043cbdb5f508005408070d7f4b070205d6af01c0675370207004ef8a0d8e00938497218804cb6d0270e00) (L 0x212ada7a1e241d2222dfa703f45578de8243d2222dfa70a5811397d6646efcf6cd00810cb7d2548d242a1c8e47dbc90052f0ad56f644635078a6969008958c0b88118eea8034eb07222200a8f1482fc802484f510a224016bc6c84e70a0713cc7652f240),B2 45 0 (L 0x484bb7fab4910c1daf945202493692eaa29197361daa4a0827ec6277fe910a56931cb3240e4c201334c180d2005822f7c908011960ef0e201152eaa53289005dde78b37e40b2ec865f88045dde78b37e40) (L 0x1aea5389be241f0ecb81a701f98a0e5c8243f0ecb81a70993468935a64690e19284481df086f3bff240db7002e0d81106c261fbda4016b6301e82633a2a008c01d4508801befa162f20121a6098774901bf039522f240a68d319670905bf039522f240),B2 45 0 (L 0x19fc28d77ca444de737c12809ad4324f736468e39a47b081079d0c53d12421330c4b04800daf782e306443b73f93dce9005238c06e73605b2801fadb8f4a2006522869ac80852be5f2f20023b861807047efcab300240) (L 0xb9f48e22708fff0386a20618928afea818c27ebeedc4884eb40870b6f3c4f81c0378ec0e2709dc6d0231c110a1a8adc80170401ee5cc247008dca0541c01c4aa7d870891c00c94e006cd1aac6c804b3d3b996e00),B2 45 0 (L 0x801278a071546291e1fa043e9fc20e70952433d62e06712db30b7105f9038a72022e40b1bc700a65e5941e042ea3f4dc28004088056a5d2be7018da04661c04f56ecf47105f9038a7200) (B2 35 0 (L 0x44a126460fcae58f58988c03d362f00211336a8b7004d4c2dd852002afcef940c5459850275cbd1412f6949060451a2ebb1c0c001723b30980) (B2 32 0 (L _h1a) (L (_x0 _h1a 240 0x44a162e7281ea6dd0a9071ca5ba18d310a331b9846ac63c290c894c5c047)))),B2 45 0 (L 0xfe1a147dc81258bd5131c2fc49b52868184c3aa186e0412e0a82570525152d34e01915bf835a8124560f22920032420043813017200135c748b0803dcfa0ca1c04588f64e8801590ab0bf600) (B2 46 0 (L 0x17c693f04c90ce3765669e2418baf00ba700d33bed4482438baf00ba708c63b54d5e64643bed50c481041b326f2d242404d3261bc901ac7541976042010b85756902c58803b9200e2a801115e3062200368bc2e7c8006e9ce822b240328a2ce27c903d60f45d1200) (L 0x157c1ba9280d2d9d6fc8201231d4f1a7108c753c69c2351da79d18190d45c0e9c7469326ab480190fb2d55c41e024c2e6802984037c0069a700ffd64121c0330c451c700647464fca011190fefe4803d7c8ba51c0))] [L (_x0 _h5 28 0x3),L (_x0 _h5 66 0x3),L 0x97b3de62081da4a47150e0656c5df5e71232135d97e00117062d698084a84e7bb1a4456c5df5e080078080a1348220702e3c4fa01c0939bc4c0700b1cad4902013abcdd2e980049dbafacc241,B2 30 14 (B2 2 0 (L 0x201a40860098071003001a0004040) (L _h1b)) (B2 35 0 (L 0x19bc6e5871449e0c15b0569ba714ea1d0591c7e18904db704471deea1c5127830b39a34db1c2c00101ed9d18049fa190600ec2c6e18139f9539605e9d0f6e1c0f0922750701f6ebd919c0) (B2 34 0 (B2 32 0 (L 0x4002000400) (L 0x55b778c5081e3bf6930b20116395a920804cfc9833d2035c9e82a00813bfb42ec9200f010142690441c05c789f4070127378981c113f7371e480a49654cf82001ae7722170e9916ee78a00)) (B2 30 15 (L 0xf2b963d1c78e593ae871a5e9f77ddc211c77ba8717edd7fc11c237188c487048ad63231c0c00101ed9d18049fa190600ec2c6e1812d8891fb70058aecb42207bec7a61070aca1ee111c0) (L 0x3f38beac5207153c21b18091c7b545e1b2e414cac454488051fd6205320313f8942a8091314d23c4320033c20045850b5120013f068bd0803fa7f9a61c144e1b15b980ca8f791a1c47e4174287087e39d7cbe240)))),B2 30 12 (L 0x795cb1e871c46fd7d63a0610d5f65008207d2d9f50a026bfb97ca70515ac6461c01810203db3a18093f4320601d858dc181238ef7507056acb8f55c02c10b588480458583bcfa00) (B4 2 (B2 32 0 (B2 30 13 (L 0x170847b0481c40d9ecce2061abcf3747205c211ec12051c10259d519180ac9ce50602271256181297c2088705177efb5dc018741b90880c40d9e3a5200154648130800d3735091c0) (L 0x626709c46a471ceb20252191c807b8c2eb246b5a4fe0f70060490d210244552424ad0800f988014f2c1b5a8006021a9d2200132e7119c80571a8eb052015121c06b880c6c65ba49c17dc2cf99a800945b8e93e240)) (L 0xb78d221b2072c6f2d5071cf09246182044bf98be8c80140401ade15b07007b4b7f01c01899f620705da1ce181c1b889525c700ea288530202129aa23604f0d17271a00)) (B2 30 13 (B2 2 0 (L 0x80680218026024400c009800a0004040) (L _h1c)) (L (_x0 (_xL _h1b 30 330 0x1c462c92000f403a49a74a9d3c8f0427e1dc794006fae2b0e005) 6 0x29a525a40173f138067ce83917f5e551442987))) (L 0x19bc6e58714f2b963d1c7fb421c6c4efe73208af9582987045ef5d4ec202c00101ed9d18049fa190600ec2c6e18111c77ba870066900e7dc21d99f67d8800854d87f0202ec43db8c7008ad63231c0) (L 0x802400c810100a0016002001)),B2 30 11 (B2 0 20 (B2 30 10 (L 0x200d800a005c08602c400c00e800) (L 0xa9f2d621c5795cb1e871cc42b1d682062318f08dd8088e3bdd41c57ef2763c7099287c600201456b1918700604080f6ce86024fd0c81807616370605ffaef7c5c4753e7873c800dfb767b8200)) (B2 2 0 (L 0xc08402c40080060004002000) (B2 30 10 (L 0x2001302100b10020024006000) (B2 33 0 (B2 35 0 (L 0x4c4207cae3c5d8dd9c379d604bda527181ea1d13160fa8757d5852002afcef940c5459850275cbd14230ae6af60124379a98359f1ed0a703ed5470580ee45db660053d1ef65c0) (B2 34 0 (B2 32 0 (L 0x4002000400) (L 0xe231ba59c71614039f7045ed29381c14eaa3a8870ae82957980b727b3c8712a03b01b1c01010157e77c18062a2cc06013ae5e8182216b4543702a2e3ee41c322b808b48819e71d6971c0)) (L 0x8004c08402c40080060004021002))) (L 0xa005c08602c400c0068052005803))))) (B2 31 0 (L 0x66f1b961c0d0f96ce8710f2b963d1c7918df4061c59461a54e0111c77ba871a512c4fd1c11577415808048ad63231c0c00101ed9d18049fa190600ec2c6e18115179bd970868c2a2a42001e7ba120480343e5b3a1c0) (B2 4 2 (B2 35 0 (L 0x89424c861c795cb1e9c54c421e06945b8dc15ed2938618ea1cb3c1c192d73b6c709000157e77c60062a2cc18013ae5e860623005c5829ddfd018702c6f2de61c13a872cf0700a7a417f9c0) (B2 36 0 zAxis78x3x4 (B2 34 0 (L 0x3c0d0178755ad59105de01297c208871913f81ee9201403e32564805fd111671c01c10259d519180ac9ce50602271256181af866a4570a6f5eccb420096120c6f48050581d4f9203b91d4c06044d4487cb200) (L 0x101c402)))) (B2 30 12 (B2 2 0 (L 0x80670218026020400c00d800a0004040) (L (_x2 _h1c 427 0x1e572c7a38ec4b778a8003333991180c4947bb6801 17 0x608233afe00a9d8e0c7802f81fa0f800057aaa0e00609e862d))) (L 0x4d354b08715c2803971c0d040f58071b548184a1c71a4dd100d804d559cbe1c570a00e5c70a50bce781c16820a5a47009040c17235c60377b92c180b121528608769038a5c18e1d0b4070c85805941200)))),B4 2 (L _h1d) (B5 0 (L (_x0 _h1d 50 0x1)) (B2 33 0 (B2 30 10 (L 0x2000401202040c2004801100cc00) (B4 1 zAxis78x3x2 (B2 12 79 (L 0x89424c861c795cb1e9cc9da16aa6252954c961c1167030ec709000157e77c60062a2cc18013ae5e86017b4a4e18024b0da6b70af5ef6ba1c032950784700b41ef718160c56344700a7a417f9c07c671d90708b41944180) (L 0x19bc6e5871d6c1615b9cd1abb69327191190c02271db860acf90c621c2c00101ed9d18049fa190600ec2c6e18011c77ba870066902de5c276262738702cf8ea301c2b1bc8b08701f6ec47e9c0104a0a85c80a1c6dfe180)) (L 0x22509321871e572c7a731e317294721f82d5a704933fbb61c1af69914609000157e77c60062a2cc18013ae5e86017b4a4e180169ee11b709c9c54fa1c32c0a942a70c5a1255181154d829a700a7a417f9c0) (L 0x5dd4524b8814f15100df201f15b1622c8314a3cd459c71ce87fcfc490464a89116a2442bc203ac5cf711c010db525d08035d0ca661c040d1f2d48803dda6f85d6024e3b785b98904b246289812b7177154090fce041f29c151adf748c8005bf9944da240))) (L 0x66f1b961c511918ed87385a9457987943f8104705b9bf3221c4c00101ed9d18049fa190600ec2c6e18011c77ba87010f728d45c215753fbb88050e36ff18155c8c38870605597951c022b58c8c712a8269dd1c1)) (B2 33 0 (L 0x21335559062471d5af7d849ea31a015d6c7a054838b4971090058e366b1852801ac441eba90a18f7b0c014cbcc7c949005f6ee2c04240130ac50e789016ef97457a24015cf99cf891a09b94d8a743e28115aa9c93b890492d7280176280288ca4fc30aa018b32db27e3280) (L 0x80910444071000c01)) (L 0x954a0c147891457ffd67fd928e366686aef691503dcd01932401dda8102020a0080dcfb91a1283640daf4b0d8a091670c01760bd5ee49006b47f0c142401567f6e8589019c88a13622401cef01265e5a0a4e46242bf62821f6b8c628090b255c81207240) (L 0x43a323ceee22c527de811bd89cb39c54f466722a85e40e32868d6a00fb5bc5cd580ac016fc796b4652b0ee87eb177e902c27e264400a977515e47280309add3afb0a009b2c3509ea280bae73e3e278a00d7445da90d6ec2112ccff199c28c045b34930fa6a802459c85d006a085b38399b7f92c0)) (B2 30 10 (L 0x60829dca20538e37364c8397d25bc72a055c4cc58c700882f0e0da0098b5be71e80e7727631a202b4100f1cec331c0455a7770700dd69a721c010ab03ed8800fe7b646fe02e3e8f9280800fd538f11c2208a33c3480233c290fb200) (L 0x66f1b961c53cae58f473df99af8f9c4187f505a705e4847029c1df56f50a713000407b67460127e8641803b0b1b8600471deea1c043dca35170875c942d5200438dbfc606a13b1461c022b58c8c702fee65da9c0)) (L 0x11b18bdc8814a6df749f20ef917f0a6149e70359f20036dd8cca2801cabf0907a012d69ddd8c81210402c54d6fc700cb6fc4c1c02897a2e87030e4940e1c02ea7b047b80bb026f43a2002e7173d47022e340e1a20088e17eb448005f734281200),B4 2 (L _h1e) (B5 0 (L (_x0 _h1e 50 0x1)) (L 0x1df333693e245f38cc73a24901d3019a24024d2719fb8b0b9094b0baa7422436fb4503c5090069a4f8b428281f2f4aefc88910df70c012c291a4a49005616f6ed4240112d809ad89044a8013cd056825debfb8d258a04477535850241133dc706a2ca02864712497240) (L 0x63da571eee286b09395f884ca36cf3d781fae42113ece21648a0b41b041ea224040167ca485ca015164190492283189fc1ec16ca0ae8f0c03e8bb296449011f05997f42403945361c98904ffccc5df1d68214305f265098b04fa1b46f97241212384c9464a0086aae38e2f280) (L 0x281d16ece1628517a52bd76bf4b38d9f83376fbe826ed8c3631a8a08f3614190df680176db0ea2b41b005a668ce150eec3399c2e4ba194b092b43100192055f6974a00734df4df642801701cf023b8a046419b816d3c6c27e380374f7b8b07c6a03fffb6408f35a0ed3f90b61980e4663280) (L 0xcfe0f1187622c57a8904ca3f9cb3bb823f58ae168223e6f5990078b08964f0aa444dac08910784d2062b01fadcefe543cac3129ec6384c8c0c0860ed91408235f14001ca0255894b26ec280773a6ef91a8a0600176cd36d6ec228539a9e48228c0478d407fff6a805bc92cfcee6a09185b867a6392c0)) (L 0x25899a6152628516206eed90d4b38bfda951b9be8267ba6460568a08491d26a7e1280135b32178288b005c406ac82db2c32e40f36240d0b09180b10017833f69254a006be64c1ec428015878fda0f8a045d37b15a34c6c27581d040e078b00594f7417142814bea6fa1728a032a014b2e2b280) (L 0x26c342e222e28516d952249844b389587efe350e826b1d212c948a0921df41db8d28016baf2ed0ae8b0090c49b9c20f2c31a2aeba7e1d0b09212f1001847b767bc4a006f6be42f74280163b75b1d98a045e7030a60776c276e9cc805f18b00594f74171428117374531e8c8b034471953ccf280),B4 2 (L _h1f) (B2 35 0 (B5 0 zAxis78x3x1 (L 0x2a0fb9c6ca628518cb185649d4b3896fde50210282743aa752768a0a7918f9492240a7c80b25a8ca008c1a1ff3c5b2c64e72c4006962aecad52801e39d0a0f10a00607f333dbe280123514965aa1b05660585cd5de2c2c5e949d588903c61dd9b2342801cb15232dc9038b9fe677eb280) (L 0x14919220376285608837e3934a004917ac047802c32be42487d49246773dd6b6028238d672bfc28a08ca16fd1870280836f3a18384a0046ef1f27ee42c6265cc403388f5862d240ec7e6c3690902f30373bce240913c1fb5651a04b2c791d068e2c25c720d2530909bbd7612693280) zAxis78x3x66 zAxis78x3x66) (L (_x0 _h1f 0 0x4000000000003))) (L 0x280f03e0894285179ce0014298b1c898dca1651a861cff4707ef8a09bac77c126c2822da85dae028a0302358a4da728022cd7c04a17ab192ada10019178517798a0073258019b828016f9bc7d790a0044b5ae9a416ec1545fd7353580b034f4e37f222416c70ae4c4d0a03606859b89a280) (L 0x4c5f5cb2c48a16d04a86624f28ea2f7faaec0908d30aa3106e282268d4294988a01aafe59260528013491d707938b188e71100bf5a33f5bc9036e1d7040c240af36862b689020688244eb4e8127c2c8f578e8b0156ad0e99e24175f5e422d54a019c00820ed1280),B4 2 (B3 4 0 (L _h1g) (L _h1h) (L 0xb723d104124e6b8445a3d80bdf312dd6202bb98677e88009c54a7d1924054de1e356891511bc6ebdb240a74200e0adfbc32004070dbc70800cdbab3d2200166b241ea890b6067bf89224021f4691dc804ae3a9ec3fe40)) (B3 4 0 (L (_x0 _h1g 42 0x1)) (L (_x2 _h1h 466 0x97b3de62081ef5aac3d4001262bf53ed908de398f13c5 88 0x1)) (B2 35 0 (L 0x423ba26c7059783dce220d7b9448f60454738b5e2021107cffa4803f0259541c081bed35cc81b90404c928a9c7015f63f6c1c0461d30a87007a3f0c222028c4d4e928800bbced7202001e72cd9fb8023c62387b200) (L 0x139233941b4a38b7adc386de4269e9539fc890942dbeb0b724010baaf34d90a00907128a5852851d3ce7d4c2ca011df0c01801f1e1049006e2bb5bb424015fb92ad18902653df548e2425c54731dd98a0061313f26200129c454433da03a0271916202))) (B3 4 0 (L _h1i) (L (_x2 _h1i 311 0x58e48b41004d6b1ba1401395f904800052694f60003b74a1d 0 0x77fb2aec01c839005c8047ab76a7a0029d8b84001)) (L 0xb09760de14939ea0344ace0233bd86dbe89088fa9229982404423f90b64900451665956828622ec302ee9c7de5200d748d2c10802af4d4c1e2004ae55d1e189087950dd2bbe2802a6ded5d8804a94f4a421240650256036c901948c66f64640)) (L 0x3547b6a673c5f80df1812f6949c6062300f4d801b5a11157061b450cd812af2ed72710800abf3be503151661409d72f4501128499181319ae54608bf01be01c04678e42c701723b30980),B3 5 0 (L 0xf2b963d071d6c466891c68ad63236091c77ba81c11041cf22a800c1f945f9c11ca906327005ef779132048ad63230700c040101ed9d070049fa1901c0ec2c6e060089424c81c01ad92f0d0805241c610dc0) (B2 35 0 (L 0xf2b963d1c72fbbfe4c73065e88289c12f39e654703b60be1185c00101ed9d18049fa190600ec2c6e18084bf7b860c471deea1c01c60c536048ad63231c0) (B2 32 0 (L _h1j) (L (_x0 _h1j 297 0x215fccb15b6d26e84a4200000000000767784a400016313e10003d3f9f780014bebc20006295aa3)))) (L 0xd82d1ce5481ca79baffd206a1f7ce49708fd5aa21a2015eb2154c701282052f8200265109964800489e7c4982457ba6c4b2c800ab080e5b79fd470041e2be44200d25791f87007a3f0c22201143f235e009010dbd88d4600),L 0x1c8961801c53cae58f4081c448f175820622b58c8c708471deea02012224511c0800612db7002012badcdae080057c1834020422b58c8c08030040407b674070127e86401c03b0b1b80703775f200dc1] (by decide +kernel)
+end ProximityPrize.SubmissionBinaryLower.ube.ubf
+namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
+open Lean (RArray)
+open FQ RationalRows
+open ube.ubf
+theorem boost77x173717 (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 32 d C E → 0≤d.total 32 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F173717 z:=by
+ have h:=pay ⟨520023476,520023476,-615895967,143393747,356606265,-499999994,-102091516,0,35981618,1000000006,11805866,-48526945,-207185600,0,24857166,0,5159290⟩ (6464204) (5634527) ⟨by decide,by decide,by decide,tariff77x173717⟩
+ change (324302152045440+((-11269054)*z.JB+((-23611732)*z.back+((-23611732)*z.boost+((-71963236)*z.cr+(1490970550*z.db+(2703137326*z.dt+(1000000024*z.du+((-2000000012)*z.joint+((-12928408)*z.mix+((-10318580)*z.sr+((-143393747)*z.x10+((-204183032)*z.x14+(286787458*z.x15+((-713212530)*z.x17+(309277116*z.x18+((-1596064562)*z.x19+((-1040046952)*z.x4+((-1040046952)*z.x5+1231791934*z.x6)))))))))))))))))))≤0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+end ProximityPrize.SubmissionBinaryLower.uga.Frame
+end
+
+section
+set_option Elab.async false
+set_option linter.all false
+set_option maxRecDepth 16000
+set_option maxHeartbeats 240000000
+namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+open ZCert76 ZCert76.ZTree
+private def zNight78x3x0:=L 0x1014400
+private def zNight78x3x1:=L 0x1010400
+private def zNight78x3x2:=L 0x48bce531c62111512c999a9c07735943c72ae841bbe7f9c870980056e19f0870512c99ab1c07735940c70a37411cd1c0
+private def zNight78x3x3:=L 0xee6b286a7322593356e20015c07cf7c0916b80f9e01c4984b7fabe8015508014d211c79690be0427735943570ab80f9e01c0
+private def zNight78x3x4:=L _h1k
+private def zNight78x3x5:=L 0xeaeea7660d2d714f29c043d9f5c072e366964d80267c2176709800837a966d7092d714e39c1133e10bb70099f085d9c1
+private def zNight78x3x6:=L 0xc009803400d4042011401600a400
+private def zNight78x3x7:=L 0x200c803300580730048034000c00
+private def zNight78x3x8:=L 0x814201840910088002008c00
+private def zNight78x3x9:=L 0x1064400
+private def zNight78x3x10:=L 0x8142018401401c40220008003001000
+private def zNight78x3x11:=L 0x4032004c072014400
+private def zNight78x3x12:=L 0x600d00350254016014800c00a400
+private def zNight78x3x13:=L 0x814201840c20008021010c00
+private def zNight78x3x14:=L 0x30490031014c094004c008001800
+private def zNight78x3x15:=L 0x141260104015009409600b0015002400
+private def zNight78x3x16:=L 0x1060400
+private def zNight78x3x17:=L 0x4281000400
+private def zNight78x3x18:=L 0x904b0033031402c006403131084840
+private def zNight78x3x19:=L 0x3c1212110c01f025c02121147443f0006c40
+private def zNight78x3x20:=L 0x40f20044002004400
+private def zNight78x3x21:=L _h1l
+private def zNight78x3x22:=L 0x1f51547b1c0fa8aa36072922f39311c042103ea2a8c01c2c00c53d9c201c434886cfe7009179c905c0
+private def zNight78x3x23:=L 0x40e20044002004400
+private def zNight78x3x24:=L _h1m
+private def zNight78x3x25:=L 0x97cb4751c03986b48870c97cb46d1c624e03218700484025f2d1ac7090071039afbe702b7243e580
+private def zNight78x3x26:=L (_x0 _h1l 11 0x899d4d540022675355)
+private def zNight78x3x27:=L 0x2a0d344a72c427ca9826002a1953f358285b655920e00a51008f7c9fd8a021e10236bfccb5c52a0d344a70613e54b19c0
+private def zNight78x3x28:=L 0x4064018c02300180130004005002000
+private def zNight78x3x29:=L 0x40330014014018c036004c001009400
+private def zNight78x3x30:=L _h1n
+private def zNight78x3x31:=L _h1o
+private def zNight78x3x32:=L 0x26d4d7f79c115370e4871694463ab87e53e819f91f889827125a186038119a70dc0118530d9b1b9058e011e10447be500ba028fb5235d70cb25f37b3a0070232cc470063114204e00
+private def zNight78x3x33:=L (_x0 _h1n 84 0x5)
+private def zNight78x3x34:=L (_x0 _h1o 88 0xb)
+private def zNight78x3x35:=L _h1p
+private def zNight78x3x36:=L _h1q
+private def zNight78x3x37:=L _h1r
+private def zNight78x3x38:=L 0x80360088061005407200c801
+private def zNight78x3x39:=L 0x80360090061005407200c800
+private def zNight78x3x40:=L 0x7e10850475010540423000a040a004f041a0101800
+private def zNight78x3x41:=L (_x0 _h1p 89 0x1)
+private def zNight78x3x42:=L (_x0 _h1r 47 0x1)
+private def zNight78x3x43:=L _h0I
+private def zNight78x3x44:=L (_x0 _h1m 11 0x8ce476640023391d99)
+private def zNight78x3x45:=L 0x20735f11802d118b4432b611a677012fdb3631c32344424e71909816821c13b9ac9ea70940581cd7c460456c23475c0
+private def zNight78x3x46:=L (_x2 _h1n 236 0x26943000019e5014000800111e6bcc000074dc660000620000679405 11 0x3b18c300003a607ce0000571747c0000ae2deb)
+private def zNight78x3x47:=L _h1s
+private def zNight78x3x48:=L 0x9ae0d3922017e50d06c71487086b303dbec88188617ed61c22a1af024700e214f80720042cc30c6165a2c1f641781051c9d25b620239724efa380ec3581c662001c429d0c4801f1f935f2e00
+private def zNight78x3x49:=L (_x2 _h1n 236 0x26943000019e5014000800111e6bcc000074dc660000620000679405 11 0x3b18c300003a607ce00a0571747c0000ae2deb)
+private def zNight78x3x50:=L (_x0 _h1s 88 0xb)
+private def zNight78x3x51:=L _h1t
+private def zNight78x3x52:=L 0x21c4511c9d25b68006bdc927f2054ec20cce7ea0d1c0c2bb28b60154bb27ddc1828831067044d3cfb082011e100615b1e59c633a0468670069081
+private def zNight78x3x53:=L _h1u
+private def zNight78x3x54:=L (_x0 _h1t 85 0x1)
+private def zNight78x3x55:=L (_x0 _h1u 47 0x1)
+theorem tariff77x173228:EvenRules53 32 ⟨627118654,101694925,-999999990,320974578,204449163,-525423723,-306144068,50847458,86864417,949152548,0,1000000006,0,0,0,0,0⟩:=
+ evC (B2 11 0 (B2 2 0 (L 0x183ef8260e6435de58015c07cf872a2ba2f2d801fd2a3e60c40015c07cf07004c86bb81c0) (B3 0 0 (B7 0 (L _h1v) (L 0x60fbdb061ac0512100fa8aa341ca44b266867108003892eb1070183ef6c1802c531b7070583ef6c181) (B2 30 0 zNight78x3x20 (B2 31 1 zNight78x3x21 zNight78x3x22)) (B2 30 0 zNight78x3x20 (B2 31 1 zNight78x3x21 zNight78x3x22)) (B2 30 0 zNight78x3x20 (B2 31 1 zNight78x3x21 zNight78x3x22)) (B2 31 1 (B2 30 0 (L 0x40f20044002008400) zNight78x3x26) zNight78x3x27) (B2 31 1 (B2 30 0 (L 0x40f20044002008400) zNight78x3x26) zNight78x3x27)) (L 0x9c15567860061fe7bd05814b51644d5c42e78aed21800604805a8b226a0809184077359435704b51644d5c0) (L (_x0 _h1k 42 0x7)))) (B7 0 (L (_x0 _h1v 42 0x7)) (B3 0 0 (B2 9 0 (L 0x307dedf58410118998ec7d5c0b00060fbdb19c2200060fbdb59c2e0466ea604ca0cb595c0) (B2 4 0 (L 0xf275a7a60d83ef735803892eb1572cbded3971c32004e24bac15c152b6cd4f708e24bac15c0) (B2 3 0 (L 0x245e72fd8360fbdcd600e24bac55cb296b90a170307dedd982200307dedd9821a23e24a70ce24bac15c0) (B2 30 0 (L 0x403102480720004013000800) (L 0x60fbdb061ac0516298dca700a1e46c61c33da00686188d6f5798122695d5870880160fbdb061858a636e1c0))))) (L 0xee6b286a73047ba459062402bb98cda609145773199560412dcfc859e902b50802acb21a2369087e081ee6b286a70457731995600) (L (_x0 _h1k 43 0x3))) (B3 0 0 zNight78x3x2 zNight78x3x3 zNight78x3x4) (B3 0 0 zNight78x3x2 zNight78x3x3 zNight78x3x4) (B3 0 0 zNight78x3x2 zNight78x3x3 zNight78x3x4) (B3 0 0 zNight78x3x2 zNight78x3x3 zNight78x3x4) (B3 0 0 zNight78x3x2 zNight78x3x3 zNight78x3x4))) (L 0xb0144c86bbc9c02b80f9f071c45745e59c02b80f9e0704800) (B4 2 (L _h1w) (B2 40 2 (B2 30 13 (B2 2 0 zNight78x3x28 (B2 30 12 zNight78x3x29 (B2 33 0 (B4 0 (L 0x7c42b319c0122f3571718844544b267f1701dcd64ad5c63af9211871848bcd5c5c165065d14705801b4d5b1b605dcd62efdc044b2607d709536f87180) (L 0x100cc00500680630184005015801) (L 0x100cc005004404630184005011801) (L 0x100cc005004584630184005011800)) (L 0xa511c4fef96576002e80c3d048187878d519c1acc0a0be70eb302858dc22c839972d800566050b1a002d106ef3ef019c11ccac200080df71a88c1c5)))) (L 0x122f358c1c0245e6b187198c45d426f43c70057e43eeda0698ac71a47189179ac61c113b32900e804484127f7cdba702bf21cda9c0)) (B5 0 (L (_x0 _h1w 47 0x1)) (B4 0 (B2 33 0 (L 0x1f10acc671c8446bbe7faa671865064e9846482055b867f79c36000ca0c9d01c039650cd670a25931c79c28eb292f6700596828a9200) (L 0x3e21598c7009179ca61c6421185df3fd53206328327461313fe5095c1adc33fbc705f10aba25c1c005cb2866b1c24dca06a77084759497b2053b9ac67d70313fe1e55c1)) (L _h1x) (L (_x0 _h1x 0 0x1512a72c801)) (L (_x2 _h1x 380 0x19e33a371c7 1 0xfcdfa5d601))) (B2 33 0 (B4 0 (L 0xf8856631c0245e72987190846177cff54c80d12c996b9c23283274609029c6598042ad2dc77010ab4b92dc1307dc75a70f00172ca19ac70aa6e304a9c126a457f868044759497b200) (L 0x368dabe47198c4575a17a9e700543ec76320280eed69a714da36af91c1f8856216013a709685c3300cc38670448446b469760708f8856211c3) (L 0xda36af91c663115d685ea79c0150fb1d8c820da36af91c1f8856216013a709685c3b0fb9a2070448446b4697607087c42b109c2) (L 0xf8856211c0368dabe47198c4575a17a9e700543ec76320280eed69a714da36af91c1f8856216013a709685c3300cc38670448446b46976070be21588581)) (L 0x80710244071000c01)) (B4 0 (B2 31 1 (B2 30 10 zNight78x3x6 (B7 2 zNight78x3x0 (B2 30 11 zNight78x3x7 zNight78x3x8) zNight78x3x9 zNight78x3x10 zNight78x3x11 zNight78x3x0 (B2 30 11 zNight78x3x12 zNight78x3x13))) (B7 2 zNight78x3x1 (B2 30 11 zNight78x3x14 (B2 31 2 zNight78x3x30 (B2 30 12 zNight78x3x15 zNight78x3x31))) zNight78x3x16 zNight78x3x32 zNight78x3x17 zNight78x3x1 (B2 30 11 zNight78x3x18 (B2 31 2 zNight78x3x33 (B2 30 12 zNight78x3x19 zNight78x3x34))))) zNight78x3x35 zNight78x3x36 zNight78x3x37) (B4 0 (B2 31 1 (B2 30 10 zNight78x3x6 (B7 2 zNight78x3x0 (B2 30 11 zNight78x3x7 zNight78x3x8) zNight78x3x9 zNight78x3x10 zNight78x3x11 zNight78x3x0 (B2 30 11 zNight78x3x12 zNight78x3x13))) (B7 2 zNight78x3x1 (B2 30 11 zNight78x3x14 (B2 31 2 zNight78x3x30 (B2 30 12 zNight78x3x15 zNight78x3x31))) zNight78x3x16 zNight78x3x32 zNight78x3x17 zNight78x3x1 (B2 30 11 zNight78x3x18 (B2 31 2 zNight78x3x33 (B2 30 12 zNight78x3x19 zNight78x3x34))))) zNight78x3x35 zNight78x3x36 zNight78x3x37))) (B2 40 2 (B2 30 12 (L 0xb014c1f82f98026421450508e11c21dcd62e070c5ef699b9c2358b0ba2700bded3371c0200983ef1c981db394ac6006b1612c1c0) (B2 40 1 (L _h1y) (B4 0 (L 0xf885663616c079179e6560153717bb9c68282e6da71953716dcdc18e71e443704c0254dc5b7e70a82847081c0139ae80670668c1820dc0) (L (_x0 _h1y 0 0x17f2c317cb08033a850000000000c00000000001)) zNight78x3x38 zNight78x3x39))) (B4 0 (B2 12 58 zNight78x3x40 (B2 30 10 (L 0x52d72211c716119f5154711c5fc8fe6e6108a8806403b4bb704c602252dc14bc4c8597050023180894b704990d7791c14e4b52ba70465065b7dc0) (L 0xa5ae44261ec063ea2a8e2718457455f9c425611342704958444a9c1194197a87048022561112a7044c86bbc9c140673e1270465064e81c0))) zNight78x3x41 (L (_xR _h1q 12 0 0x7b52c016c6eccd97c027bd3ab14790c48bfe297c1c9688d4502bdc41ec2430057)) zNight78x3x42)) (B2 40 2 zNight78x3x43 (B4 0 (L 0x7c42b319c72111aef9fea99c6194193a60ccfc80bbe7f1677055b866581c13283335870580132832dbe70225931c79c139650cd67063aca4bd9c0) zNight78x3x41 (L (_x0 _h1q 58 0x1fddec4740054aa57a7789a2557ab5d868736cb7c018045eb11601)) zNight78x3x42))) (by decide +kernel)
+theorem tariff77x173731:EvenRules53 32 ⟨714285724,313835781,-999999990,318335210,222722170,-541057362,-313835771,45556805,86614183,768278971,0,1000000006,0,0,0,0,0⟩:=
+ evC (B2 2 0 (B2 11 0 (L _h1z) (B3 0 0 (B7 0 (L 0x20735f7d8312f968ea700730d6911ca1270190c70240012f968d670880012f968da7125f2d1ad80) (B2 9 0 (L (_x2 _h1z 180 0xa855595 38 0x5)) (B2 4 0 (L 0x608c2635c312b4c105700742008a5cb163147ec70c800122b712b7044f1d8215c1133e10bb7084cf842edc0) (B2 3 0 (L 0x4e4f8d260c4ad30415c01d08022972c58c51fb1c3200095a60799c1894fca5144cf842edc0) (B2 30 0 (L 0x403102480620084013000800) (L 0x57f72306334ddcec99c0139a527d482af449d831c06310321e157a9c21610363dab299c357f72306119bef9035c0))))) zNight78x3x5 zNight78x3x5 zNight78x3x5 zNight78x3x5 zNight78x3x5) (L 0xe884bb2b70c8e4e92e020038ea157128144be5a359c42747f42f680045c8025f2d1ac0808f8402134777e48044be5a359c0) (L 0x5f90698770f5c2a9401c013611bdfa81594c8bc984b7d7aaae7018c40ca645e407085840e3b0ea3470594c8bc980))) (B3 0 0 (B7 0 (L 0x20735f7d8312f968ea700730d6911c312f968da71849c06431c090004be5a359c220104be5a361c0) (L 0x56e487861a40512100bef30c71ca45ee0b1c704821224d9c2200097cb46b9c02b611a287055b921e181) (B2 30 0 zNight78x3x23 (B2 31 1 zNight78x3x24 zNight78x3x25)) (B2 30 0 zNight78x3x23 (B2 31 1 zNight78x3x24 zNight78x3x25)) (B2 30 0 zNight78x3x23 (B2 31 1 zNight78x3x24 zNight78x3x25)) (B2 31 1 (B2 30 0 (L 0x40e20044002008400) zNight78x3x44) zNight78x3x45) (B2 31 1 (B2 30 0 (L 0x40e20044002008400) zNight78x3x44) zNight78x3x45)) (L 0x99118ede1d8bdc397cb4759703f7e4ceb9c384d1dd607065f2d1b184b92ef22a706ab12c081c2111065f2d1b180) (L 0x8711919541cc5c397cb474770338f1c249c3aac4af207065f2d1b1846dd29e9670613477981c2f0065f2d1b180))) (B2 10 0 (L 0x240912f968ea700730d6911c71270190c7006c590349c1200040e6bdc9c0) (B2 40 0 (L 0x1b1252d714f29c043d9f5c0720e0bdb271c1600449c06431c0) (L 0x3f04610186e51380066b2f1dc6021039af62480a0735ee58111a77e5d38005ecde2df2011c1060735ee580))) (B4 2 (L _h1A) (B2 40 2 (B2 30 13 (B2 2 0 zNight78x3x28 (B2 30 12 zNight78x3x29 (L 0x90145c9d31e1c012af085471a16f1c71812f3373160cbccdcc582ecb8548601799b989802005c846afd811895747e70255e111580))) (L 0x240724348dba7007be70a05c6f7ce0a46048d9a915832366a4e6086491f775c046cd49c600c019f4daa060046cd2781c0)) (B5 0 (L (_x0 _h1A 51 0x1)) (B4 0 (B2 33 0 (B2 30 10 (L 0x2000401201840520084022008c00) (L 0x529a0a71c7121197de61971c614a6804671101081433f7ae170d0001039adce70097cb4751c2537928af709c761cc99c0ee6b17c870075329c2dc0)) (L 0x1ef9c3ea700412b6679c61b11a3cd92629c61ad195e611d5dd3bddc15638e4cc7054eb2365816004e3b0eaf9c21664c79b70a35e016b9c52f894393701d5dd23c5c1)) (L _h1B) (L (_x0 _h1B 0 0x153833b7001)) (L (_x2 _h1B 376 0x19d022da1c7 1 0xfd21536401))) (B2 33 0 (B4 0 (L 0x5ced4bbe700c3823369c6511186b68b727a065074c1a609d4ca5971c02e4bc597700b92f18e5c1190784fee80c4841aac4b03a70a5cc33691c140ee3e80c8046a1a0442a00) (L 0x30e08cda719444579e4236070347f67e29c2a1fc576614c3823369c1f7ce1b66016201e379c346aad45470448442cfd0ade708f7ce1b61c3) (L 0xc3823369c651115e7908d81c0d1fd9f8a720c3823369c1f7ce1b66016201e379c350ca99ca70448442cfd0ade7087be70db1c2) (L 0xf7ce1b61c030e08cda719444579e4236070347f67e29c2a1fc576614c3823369c1f7ce1b66016201e379c346aad45470448442cfd0ade70bdf386d981)) (L 0x80710244071000c01)) (B4 0 (B2 31 1 (B2 30 10 zNight78x3x6 (B7 2 zNight78x3x0 (B2 30 11 zNight78x3x7 zNight78x3x8) zNight78x3x9 zNight78x3x10 zNight78x3x11 zNight78x3x0 (B2 30 11 zNight78x3x12 zNight78x3x13))) (B7 2 zNight78x3x1 (B2 30 11 zNight78x3x14 (B2 31 2 zNight78x3x46 (B2 30 12 zNight78x3x15 zNight78x3x47))) zNight78x3x16 zNight78x3x48 zNight78x3x17 zNight78x3x1 (B2 30 11 zNight78x3x18 (B2 31 2 zNight78x3x49 (B2 30 12 zNight78x3x19 zNight78x3x50))))) zNight78x3x51 zNight78x3x52 zNight78x3x53) (B4 0 (B2 31 1 (B2 30 10 zNight78x3x6 (B7 2 zNight78x3x0 (B2 30 11 zNight78x3x7 zNight78x3x8) zNight78x3x9 zNight78x3x10 zNight78x3x11 zNight78x3x0 (B2 30 11 zNight78x3x12 zNight78x3x13))) (B7 2 zNight78x3x1 (B2 30 11 zNight78x3x14 (B2 31 2 zNight78x3x46 (B2 30 12 zNight78x3x15 zNight78x3x47))) zNight78x3x16 zNight78x3x48 zNight78x3x17 zNight78x3x1 (B2 30 11 zNight78x3x18 (B2 31 2 zNight78x3x49 (B2 30 12 zNight78x3x19 zNight78x3x50))))) zNight78x3x51 zNight78x3x52 zNight78x3x53))) (B2 40 2 (B2 30 12 (L 0x301de92c6cd866a33bb460a0735fc983996730a60b339491580132ce614700404644d53060236693c180) (B2 40 1 (L _h1C) (B4 0 (L 0x529a0a7614c076e7e4b560043d9f389c61cc3580c71843d9ef19c11ffb371f70440210f67bc97088d9a4f01c0294cfc0604730d5b95c0) (L (_x0 _h1C 0 0x61ed90986b34a6080000000001)) zNight78x3x38 zNight78x3x39))) (B4 0 (B2 12 58 zNight78x3x40 (B2 30 10 (L 0x529a0a71c7121197de61971c510c2ffc271085880662de675704c22adac5c11b5aeccf705002308ab6b170497cb4751c14c6ef31e7046b466405c0) (L 0xa53414e61e4062fbcc32e71849c05c29c425ae2ae670496b8a391c144a8dc50480225ae28e47044be5a3a9c14109107a7046b465781c0))) zNight78x3x54 (L 0x1b114e3b0eaf9c0564a0ecc717f044fc0200b3f36b01c1a5321a4604ba646379c1600a94c869182a53414e6015041) zNight78x3x55)) (B2 40 2 zNight78x3x43 (B4 0 (L 0x7be70fa9c71b11a3cd92629c61ad195e608680e6d31c032120235e02265c18a40152270d80135a33202701c761d501c138ec3abe70635e016b9c0) zNight78x3x54 (L 0x1b114e3b0eaf9c0564a0ecc717f044529a0926009f4d27b9c32e9918de705801a5321a460294c869182a53414e6015041) zNight78x3x55))) (by decide +kernel)
+end ProximityPrize.SubmissionBinaryLower.ube.ubf
+namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
+open Lean (RArray)
+open FQ RationalRows
+open ube.ubf
+theorem boost77x173228 (z:Site74) (pay:∀ (d:Line53),ub6 .even 32 d → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F173228 z:=by
+ have h:=pay ⟨627118654,101694925,-999999990,320974578,204449163,-525423723,-306144068,50847458,86864417,949152548,0,1000000006,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,tariff77x173228⟩⟩
+ change (321015322247168+((-173728834)*z.cr+(2305084774*z.db+((-2101694870)*z.dt+(1050847482*z.du+((-1898305096)*z.joint+((-320974578)*z.x10+((-612288136)*z.x14+(641949120*z.x15+((-408898326)*z.x17+(306144068*z.x18+((-1998940634)*z.x19+(101694916*z.x27+((-1254237308)*z.x4+((-203389850)*z.x5+(1999999980*z.x6+(-101694916)*z.x8))))))))))))))))≤0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem boost77x173731 (z:Site74) (pay:∀ (d:Line53),ub6 .even 32 d → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F173731 z:=by
+ have h:=pay ⟨714285724,313835781,-999999990,318335210,222722170,-541057362,-313835771,45556805,86614183,768278971,0,1000000006,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,tariff77x173731⟩⟩
+ change (329080657412096+((-173228366)*z.cr+(2346456722*z.db+((-2017997706)*z.dt+(1082114760*z.du+((-1536557942)*z.joint+((-318335210)*z.x10+((-627671542)*z.x14+(636670384*z.x15+((-445444340)*z.x17+(313835771*z.x18+((-2032620879)*z.x19+(91113610*z.x27+((-1428571448)*z.x4+((-627671562)*z.x5+(1999999980*z.x6+(-91113610)*z.x8))))))))))))))))≤0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
 end

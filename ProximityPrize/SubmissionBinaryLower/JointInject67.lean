@@ -4,6 +4,7 @@ set_option linter.all false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5200
 namespace ProximityPrize.SubmissionBinaryLower.ucw
+/- Eliminate the two additive pieces of the level-seven locator at a common zero. -/
 private def uAja:List BF64:=[elt 10275096747110473863,elt 12645409053282227032,elt 5616909837579967505,elt 4124415116306494523,elt 4525184540263146071,elt 14716065787625654403,elt 11726277219936723220,elt 17630251445883666589,elt 9088316898118220514,elt 13874567287257490196,elt 12606896271053972343,elt 9348824697826686675]
 private theorem uBaC:combine 4 (elt 12399655958283915419) (elt 1) high7 low7=uAja ++ List.replicate 1 0:=by decide +kernel
 private def uAjb:List BF64:=[elt 9172013415446396073,elt 14014705829592821282,elt 17949957577052789121,elt 6495126874147682169,elt 3128666794812780334,elt 17565031366689495212,elt 1099018947537017233,elt 6855467061104708207,elt 10905031599049489081,elt 11483605852867288022,elt 10824950339051372551]
@@ -42,6 +43,7 @@ private def uAjf:List BF64:=[elt 16865413961884832742,elt 9700219062744796814]
 private theorem uBaL:combine 1 (elt 1478097002310183751) (elt 5036939649224032435) uAG3 uAV4=uAjf ++ List.replicate 1 0:=by decide +kernel
 private def uBAt:List BF64:=[elt 14083882271925673990]
 private theorem uBaM:combine 0 (elt 17941267446259661569) (elt 9700219062744796814) uAjf uAV4=uBAt ++ List.replicate 1 0:=by decide +kernel
+
 theorem uCOU {E:Type*} [Field E] [CharP E 2] (ι:BF64 →+* E)
   (x:E) (xlow7:leval ι low7 x=0) (xhigh7:leval ι high7 x=0):x=0:=by
  have xpart7_0:=lcombine ι 4 1 (elt 12399655958283915419) (elt 1) uAja uBaC xhigh7 xlow7

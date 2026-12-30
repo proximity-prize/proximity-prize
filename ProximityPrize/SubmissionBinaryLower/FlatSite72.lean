@@ -29,7 +29,7 @@ theorem uAvA (data:A.TerminalData B r) (input:NativeInputs A r)
   let y:=ext (A.terminalY B)
   let g₀:=ext (planeMap (A.secondG B))
   let den:=ext (planeMap B.den)
-  ∃ δ:EL, 128*spatialDegree δ <= 2229*(1024+spatialDegree y+8*spatialDegree den) /\
+  ∃ δ:EL, 128*spatialDegree δ ≤ 2229*(1024+spatialDegree y+8*spatialDegree den) ∧
    ∀ x:L, let g:=ord x g₀
           let z:=ord x den
           let E₀:=ord x y
@@ -38,21 +38,21 @@ theorem uAvA (data:A.TerminalData B r) (input:NativeInputs A r)
           let l:=ord x (rationalDerivative f/f)
           let j:=(g-z)/32
           let pay:=2229*(j-j%2+2*(z/32))
-          (E₀+u)%8<=1 /\
-          (u=0 -> 0<n -> 0<g -> n-n%2<=l /\ (l+E₀<=0 \/ 8∣l+2*E₀)) /\
-          pay-200*((E₀+u)%8)<=ord x δ /\
-          (u=0 -> 0<n -> 0<g -> (n+E₀)%8<=1 /\
-            pay+800*((n+E₀)/8-((n+E₀)/8)%2)-200*E₀<=ord x δ):=by
+          (E₀+u)%8≤1 ∧
+          (u=0 → 0<n → 0<g → n-n%2≤l ∧ (l+E₀≤0 ∨ 8∣l+2*E₀)) ∧
+          pay-200*((E₀+u)%8)≤ord x δ ∧
+          (u=0 → 0<n → 0<g → (n+E₀)%8≤1 ∧
+            pay+800*((n+E₀)/8-((n+E₀)/8)%2)-200*E₀≤ord x δ):=by
  intro y g₀ den
  obtain ⟨δ,top,site,near⟩:=uCD0 data input J e Jn en gPow dPow df₂ f df hf h3
  have sp:=uAX9 J e en gPow dPow
  refine ⟨δ,?_,?_⟩
- .have ed:spatialDegree den=32*spatialDegree (ext (planeMap e)):=by
+ ·have ed:spatialDegree den=32*spatialDegree (ext (planeMap e)):=by
     dsimp only[den]
     rw[dPow,map_pow,map_pow,udA (extN5 en)]
     norm_num
   rw[ed]
-  change 128*spatialDegree δ <= 2229*(1024+spatialDegree y+256*spatialDegree (ext (planeMap e))) at top
+  change 128*spatialDegree δ ≤ 2229*(1024+spatialDegree y+256*spatialDegree (ext (planeMap e))) at top
   clear * - top;omega
  intro x
  let G:=ext (planeMap J)/ext (planeMap e)
@@ -73,7 +73,7 @@ theorem uAvA (data:A.TerminalData B r) (input:NativeInputs A r)
   have t:=at_frame data input 5 0 (by decide) (.inr (by decide)) J e Jn en gPow dPow f df hf x
   have gz:ord x den=0:=by
    rcases t.cases with h|h
-   .exact False.elim ((ne_of_gt hg) h.1)
+   ·exact False.elim ((ne_of_gt hg) h.1)
    exact h.2.1
   have nx:Z5.Near y f x:=by
    refine ⟨t.st.en,t.st.eu,?_,hu,hn⟩
@@ -102,7 +102,7 @@ theorem uAvA75 (data:A.TerminalData B r) (input:NativeInputs A r)
   let y:=ext (A.terminalY B)
   let g₀:=ext (planeMap (A.secondG B))
   let den:=ext (planeMap B.den)
-  ∃ δ₁ δ₂:EL, 128*spatialDegree δ₁ <= 1024+spatialDegree y+8*spatialDegree den /\ spatialDegree δ₂<=0 /\
+  ∃ δ₁ δ₂:EL, 128*spatialDegree δ₁ ≤ 1024+spatialDegree y+8*spatialDegree den ∧ spatialDegree δ₂≤0 ∧
    ∀ x:L, let g:=ord x g₀
           let z:=ord x den
           let E₀:=ord x y
@@ -110,22 +110,22 @@ theorem uAvA75 (data:A.TerminalData B r) (input:NativeInputs A r)
           let n:=ord x (f+1)
           let l:=ord x (rationalDerivative f/f)
           let j:=(g-z)/32
-          (E₀+u)%8<=1 /\
-          (u=0 -> 0<n -> 0<g -> n-n%2<=l /\ (l+E₀<=0 \/ 8∣l+2*E₀)) /\
-          j-j%2+2*(z/32)<=ord x δ₁ /\
-          -2*((E₀+u)%8)<=ord x δ₂ /\
-          (u=0 -> 0<n -> 0<g -> (n+E₀)%8<=1 /\
-            8*((n+E₀)/8-((n+E₀)/8)%2)-2*E₀<=ord x δ₂):=by
+          (E₀+u)%8≤1 ∧
+          (u=0 → 0<n → 0<g → n-n%2≤l ∧ (l+E₀≤0 ∨ 8∣l+2*E₀)) ∧
+          j-j%2+2*(z/32)≤ord x δ₁ ∧
+          -2*((E₀+u)%8)≤ord x δ₂ ∧
+          (u=0 → 0<n → 0<g → (n+E₀)%8≤1 ∧
+            8*((n+E₀)/8-((n+E₀)/8)%2)-2*E₀≤ord x δ₂):=by
  intro y g₀ den
  obtain ⟨δ₁,δ₂,top,top2,site,near⟩:=uCD0_75 data input J e Jn en gPow dPow df₂ f df hf h3
  have sp:=uAX9 J e en gPow dPow
  refine ⟨δ₁,δ₂,?_,top2,?_⟩
- .have ed:spatialDegree den=32*spatialDegree (ext (planeMap e)):=by
+ ·have ed:spatialDegree den=32*spatialDegree (ext (planeMap e)):=by
     dsimp only[den]
     rw[dPow,map_pow,map_pow,udA (extN5 en)]
     norm_num
   rw[ed]
-  change 128*spatialDegree δ₁ <= 1024+spatialDegree y+256*spatialDegree (ext (planeMap e)) at top
+  change 128*spatialDegree δ₁ ≤ 1024+spatialDegree y+256*spatialDegree (ext (planeMap e)) at top
   clear * - top;omega
  intro x
  let G:=ext (planeMap J)/ext (planeMap e)
@@ -146,7 +146,7 @@ theorem uAvA75 (data:A.TerminalData B r) (input:NativeInputs A r)
   have t:=at_frame data input 5 0 (by decide) (.inr (by decide)) J e Jn en gPow dPow f df hf x
   have gz:ord x den=0:=by
    rcases t.cases with h|h
-   .exact False.elim ((ne_of_gt hg) h.1)
+   ·exact False.elim ((ne_of_gt hg) h.1)
    exact h.2.1
   have nx:Z5.Near y f x:=by
    refine ⟨t.st.en,t.st.eu,?_,hu,hn⟩

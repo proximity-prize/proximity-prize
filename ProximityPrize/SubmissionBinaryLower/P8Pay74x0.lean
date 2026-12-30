@@ -4,393 +4,388 @@ import ProximityPrize.SubmissionBinaryLower.Mid72
 import ProximityPrize.SubmissionBinaryLower.IntSum73
 set_option Elab.async false
 set_option linter.all false
-private abbrev _zz4 {a b c d:Prop} (x:a) (y:b) (z:c) (w:d):=And.intro (And.intro x y) (And.intro z w)
-private abbrev _zz5 {a b c d e:Prop} (x:a) (y:b) (z:c) (w:d) (u:e):=And.intro (And.intro x y) (And.intro z (And.intro w u))
-private abbrev _zz6 {a b c d e f:Prop} (x:a) (y:b) (z:c) (w:d) (u:e) (v:f):=And.intro (And.intro x (And.intro y z)) (And.intro w (And.intro u v))
-private abbrev _zz7 {a b c d e f g:Prop} (x:a) (y:b) (z:c) (w:d) (u:e) (v:f) (q:g):=And.intro (And.intro x (And.intro y z)) (And.intro (And.intro w u) (And.intro v q))
-private abbrev _zz8 {a b c d e f g h:Prop} (x:a) (y:b) (z:c) (w:d) (u:e) (v:f) (q:g) (r:h):=And.intro (And.intro (And.intro x y) (And.intro z w)) (And.intro (And.intro u v) (And.intro q r))
-open ProximityPrize.SubmissionBinaryLower.ugQ (pS pC)
-private theorem _a (x : ℤ) : 0 <= (-1)+(-x) \/ 0 <= x := by omega
-private theorem _b (x : ℤ) : 0 <= (-x) \/ 0 <= (-1)+x := by omega
-private theorem _c (a b x : ℤ) (h : a + b = -1) : 0 <= a+(-x) \/ 0 <= b+x := by omega
-private theorem _d (x : ℤ) : 0 <= 1+(2)*(x/2)+(-x) := by omega
-private theorem _e (x : ℤ) : 0 <= (-2)*(x/2)+x := by omega
-private theorem _f (x : ℤ) : 0 <= 3+(4)*(x/4)+(-x) := by omega
-private theorem _g (x : ℤ) : 0 <= (-4)*(x/4)+x := by omega
-private theorem _h (x : ℤ) : 0 <= 7+(8)*(x/8)+(-x) := by omega
-private theorem _i (a b : ℤ) : 0 <= 3+(4)*((a-b)/4)+(-a)+b := by omega
-private theorem _j (a b : ℤ) : 0 <= (-4)*((a-b)/4)+a+(-b) := by omega
+-- P8_FAST_CUTS_V1
+private theorem _p84x0_c0 (x : ℤ) : 0 ≤ (-1)+(-x) ∨ 0 ≤ x := by omega
+private theorem _p84x0_c1 (x : ℤ) : 0 ≤ (-x) ∨ 0 ≤ (-1)+x := by omega
+private theorem _p84x0_ck (a b x : ℤ) (h : a + b = -1) : 0 ≤ a+(-x) ∨ 0 ≤ b+x := by omega
+private theorem _p84x0_dm2 (x : ℤ) : 0 ≤ 1+(2)*(x/2)+(-x) := by omega
+private theorem _p84x0_dp2 (x : ℤ) : 0 ≤ (-2)*(x/2)+x := by omega
+private theorem _p84x0_dm4 (x : ℤ) : 0 ≤ 3+(4)*(x/4)+(-x) := by omega
+private theorem _p84x0_dp4 (x : ℤ) : 0 ≤ (-4)*(x/4)+x := by omega
+private theorem _p84x0_dm8 (x : ℤ) : 0 ≤ 7+(8)*(x/8)+(-x) := by omega
+private theorem _p84x0_dm4s (a b : ℤ) : 0 ≤ 3+(4)*((a-b)/4)+(-a)+b := by omega
+private theorem _p84x0_dp4s (a b : ℤ) : 0 ≤ (-4)*((a-b)/4)+a+(-b) := by omega
 namespace ProximityPrize.SubmissionBinaryLower.ugQ.ZPP8Pay74x0
 open Lean (RArray)
 open Int.Internal.Linear
-private abbrev f {α : Type} := @RArray.branch α
-private abbrev j {α : Type} := @RArray.leaf α
-private abbrev s := Expr.var
-private abbrev p := Expr.num
-private abbrev F := Expr.mulL
-private abbrev d := Expr.add
-private abbrev J := Expr.sub
-private abbrev A := Expr.neg
-private abbrev G := Formula.le
-private abbrev B := Formula.lt
-private abbrev o := Formula.alt
-private abbrev E := Formula.both
-private abbrev l := Formula.le (.num 0)
-private abbrev H (e:Expr):RArray Formula:=.leaf (.le (.num 0) e)
-private abbrev m (t:ℤ) (i:ℕ) := Expr.mulL t (.var i)
-private abbrev q (i:ℕ) := Expr.neg (.var i)
-private abbrev al:=s 10
-private abbrev bb:=j (l al)
-private abbrev ao:=q 7
-private abbrev bP:=j (l (d ao al))
-private abbrev U:=p 1
-private abbrev aa:=q 8
-private abbrev bd:=j (l (d U aa))
-private abbrev a4:=m (-2) 3
-private abbrev L:=s 12
-private abbrev ep:=j (l (d (d a4 aa) L))
-private abbrev aS:=m (2) 3
-private abbrev W:=s 8
-private abbrev V:=q 12
-private abbrev d9:=j (l (d (d aS W) V))
-private abbrev bQ:=j (l L)
-private abbrev T:=s 11
-private abbrev d7:=j (l (d al T))
-private abbrev aR:=m (2) 11
-private abbrev dq:=d (d ao (m (3) 10)) aR
-private abbrev cB:=m (-4) 14
-private abbrev af:=q 15
-private abbrev cP:=j (l (d (d dq cB) af))
-private abbrev az:=s 6
-private abbrev aY:=j (l az)
-private abbrev bM:=m (-4) 5
-private abbrev ak:=s 16
-private abbrev ac:=q 16
-private abbrev ad:=q 11
-private abbrev P:=s 13
-private abbrev cH:=j (l (d (d (d (d ad L) P) af) ac))
-private abbrev ah:=q 13
-private abbrev ag:=s 15
-private abbrev cY:=j (l (d (d (d (d T V) ah) ag) ak))
-private abbrev av:=s 1
-private abbrev br:=m (-2) 4
-private abbrev bj:=m (2) 4
-private abbrev bS:=d U (m (2) 0)
-private abbrev aD:=q 6
-private abbrev a8:=j (l (d bS aD))
-private abbrev ai:=q 9
-private abbrev S:=s 9
-private abbrev a3:=j (l S)
-private abbrev bK:=l ai
-private abbrev dt:=d al L
-private abbrev K:=A U
-private abbrev a9:=d K (m (-2) 0)
-private abbrev c6:=m (-16) 2
-private abbrev bG:=m (3) 9
-private abbrev cj:=d K (q 0)
-private abbrev aG:=s 0
-private abbrev aA:=j (o (l cj) (l aG))
-private abbrev cQ:=o (l (d K (q 2))) (l (s 2))
-private abbrev aJ:=q 3
-private abbrev dy:=d K aJ
-private abbrev aB:=s 3
-private abbrev b6:=j (o (l dy) (l aB))
-private abbrev aM:=q 1
-private abbrev dN:=d K aM
-private abbrev cp:=j (o (l dN) (l av))
-private abbrev c3:=l (d K T)
-private abbrev be:=j (o (l ad) c3)
-private abbrev au:=s 4
-private abbrev bh:=m (-2) 5
-private abbrev ap:=q 4
-private abbrev bO:=d K ap
-private abbrev bo:=m (2) 5
-private abbrev aw:=s 7
-private abbrev aP:=j (l aw)
-private abbrev cy:=f 1 bb aP
-private abbrev ae:=s 14
-private abbrev bw:=j (l ae)
-private abbrev c4:=j (l (d (d br aa) L))
-private abbrev cM:=j (l (d (d bj W) V))
-private abbrev bm:=j (l ak)
-private abbrev ct:=m (4) 2
-private abbrev fz:=j (l (d ct ai))
-private abbrev fF:=d (d av bh) P
-private abbrev dh:=j (l (d (d U bo) ah))
-private abbrev da:=d U (q 2)
-private abbrev bY:=j (l (d da aS))
-private abbrev aK:=p 4
-private abbrev aH:=A aK
-private abbrev bu:=j (l (d aH S))
-private abbrev dZ:=d K (s 2)
-private abbrev b0:=j (l dZ)
-private abbrev cu:=j (l ac)
-private abbrev fX:=j (l (d ai L))
-private abbrev bg:=m (-2) 9
-private abbrev a2:=m (2) 9
-private abbrev cZ:=d (d az a2) V
-private abbrev fJ:=d (d a9 (m (-2) 1)) (m (-16) 3)
-private abbrev eK:=d (d (d (d (d (d (d (d fJ (m (7) 7)) W) bG) (m (-25) 10)) (m (-12) 11)) (m (-3) 12)) (m (18) 14)) (m (6) 15)
-private abbrev am:=p 2
-private abbrev aj:=A am
-private abbrev bB:=j (o (l (d U ap)) (l (d aj au)))
-private abbrev ar:=p 3
-private abbrev d1:=o (l (d ar af)) (l (d aH ag))
-private abbrev cD:=d aj P
-private abbrev ax:=q 5
-private abbrev aC:=s 5
-private abbrev bc:=j (o (l ax) (l (d K aC)))
-private abbrev ay:=A ar
-private abbrev c2:=o (l (d am ad)) (l (d ay T))
-private abbrev cT:=l (d aj (s 2))
-private abbrev bp:=j (o (l da) cT)
-private abbrev cG:=o (l (q 0)) (l (d K aG))
-private abbrev dW:=f 1 a3 aY
-private abbrev c7:=j (l (d aD S))
-private abbrev eh:=f 2 dW (f 3 c7 bw)
-private abbrev cJ:=d U ao
-private abbrev e7:=d (d br ao) L
-private abbrev fP:=f 7 (j (l (d (d bj aw) V))) bQ
-private abbrev aX:=m (2) 10
-private abbrev fq:=d (d aD bG) aX
-private abbrev fO:=d (d fq cB) af
-private abbrev cf:=j (l aC)
-private abbrev dz:=j (l (d ct aa))
-private abbrev aq:=q 10
-private abbrev dr:=j (l (d (d (d (d aq L) P) af) ac))
-private abbrev d4:=j (l (d (d (d (d al V) ah) ag) ak))
-private abbrev dP:=j (l (d bS ax))
-private abbrev dV:=j (l (d aH W))
-private abbrev aT:=j (l P)
-private abbrev b2:=l ah
-private abbrev aW:=m (-2) 8
-private abbrev ee:=d (d ax aW) T
-private abbrev fs:=o (l (d (d ee L) ag)) (l (d (d (d aW S) aR) L))
-private abbrev et:=j (l (d (d (d av aa) S) L))
-private abbrev aN:=A (p 5)
-private abbrev dM:=l (d aN W)
-private abbrev cI:=l (d K ak)
-private abbrev dR:=l (d K ac)
-private abbrev dB:=l (d ar ad)
-private abbrev bv:=A (p 6)
-private abbrev eX:=j (o (l (d ar aa)) (o dM (o cI (o dR (o dB (l (d bv av)))))))
-private abbrev cF:=d aj av
-private abbrev e6:=o (l (d ar aa)) (o dM (o cI (o dR (l cF))))
-private abbrev bN:=m (3) 8
-private abbrev bt:=j (o bK (l (d K S)))
-private abbrev b7:=l au
-private abbrev c9:=o (l bO) b7
-private abbrev ck:=l (d K al)
-private abbrev cS:=o (l aq) ck
-private abbrev fG:=o (l (d U af)) (l (d aj ag))
-private abbrev ab:=q 14
-private abbrev dv:=l (d K ae)
-private abbrev cv:=j (o (l ab) dv)
-private abbrev cV:=d U aq
-private abbrev eg:=j (l (d cV ab))
-private abbrev bx:=j (l W)
-private abbrev db:=f 6 bx bd
-private abbrev dF:=d aD bg
-private abbrev cW:=d dF L
-private abbrev a1:=m (2) 12
-private abbrev b8:=m (4) 9
-private abbrev e3:=d (d am aW) b8
-private abbrev eI:=d (d e3 (m (5) 10)) (m (4) 12)
-private abbrev fC:=o (l (d aK V)) (l (d aN L))
-private abbrev ds:=l (d am V)
-private abbrev bZ:=j (o ds (l (d ay L)))
-private abbrev fk:=o (l (d aK ai)) (l (d aN S))
-private abbrev bD:=m (-2) 10
-private abbrev bF:=j (o (l aJ) (l (d K aB)))
-private abbrev bf:=j (l T)
-private abbrev dj:=j (l (d ao T))
-private abbrev aV:=j (l ag)
-private abbrev ci:=d U ad
-private abbrev cE:=j (l (d ci af))
-private abbrev bL:=m (-2) 2
-private abbrev bA:=m (2) 2
-private abbrev fK:=j (l (d T L))
-private abbrev ba:=m (-4) 15
-private abbrev dm:=j (l (d (d (d (d ao (m (3) 11)) a1) ba) ac))
-private abbrev aE:=s 17
-private abbrev aF:=q 17
-private abbrev c8:=j (l (d (d (d (d V P) ae) ac) aF))
-private abbrev cO:=j (l (d (d (d (d L ah) ab) ak) aE))
-private abbrev cC:=m (-2) 16
-private abbrev bq:=l af
-private abbrev cb:=m (-4) 3
-private abbrev cx:=m (4) 3
-private abbrev df:=j (l (d am al))
-private abbrev cK:=m (-5) 13
-private abbrev bU:=m (4) 16
-private abbrev eT:=o (l (d am ah)) (l (d ay P))
-private abbrev c1:=d K av
-private abbrev b5:=m (-2) 11
-private abbrev cN:=m (-2) 12
-private abbrev bl:=m (2) 15
-private abbrev b9:=m (-2) 15
-private abbrev cg:=d aj aB
-private abbrev dI:=d U aJ
-private abbrev du:=d U V
-private abbrev dc:=o (l du) (l (d aj L))
-private abbrev a5:=j (o (l aa) (l (d K W)))
-private abbrev cm:=j (o bq (l (d K ag)))
-private abbrev bW:=d U aM
-private abbrev fo:=j (l (d (d a4 aa) P))
-private abbrev e0:=j (l (d (d aS W) ah))
-private abbrev cc:=j (l aE)
-private abbrev dC:=j (l (d (m (-4) 1) S))
-private abbrev cd:=m (4) 1
-private abbrev ce:=j (l (d cd ai))
-private abbrev e9:=f 12 (f 11 aY cc) (f 13 dC ce)
-private abbrev dg:=j (l (d bM ae))
-private abbrev dG:=d ar (m (4) 5)
-private abbrev dk:=j (l (d dG ab))
-private abbrev bE:=j (l (d bW bA))
-private abbrev fl:=d (d aK (m (-4) 8)) (m (8) 9)
-private abbrev bz:=j (l c1)
-private abbrev bX:=j (l aF)
-private abbrev cR:=j (l (d W af))
-private abbrev ed:=j (l (d (d (m (-4) 4) W) ab))
-private abbrev ei:=d (d U (m (4) 4)) aa
-private abbrev eP:=j (l (d ei ae))
-private abbrev eR:=o (l (d (d K bM) ae)) (l (d U al))
-private abbrev fI:=o (l (d ar ai)) (o (l (d aN S)) (o (l ab) (o (l (d (m (4) 5) ab)) (o (l (d (d aj bM) ae)) (l al)))))
-private abbrev eB:=j (l (d (d (d (d (d (d (d (d (d (d a9 c6) (m (7) 7)) bN) b8) (m (-6) 10)) (m (-24) 11)) (m (-8) 12)) cK) (m (16) 15)) bU))
-private abbrev cw:=j (o (l bW) (l cF))
-private abbrev em:=o (l (d am aJ)) (l (d ay aB))
-private abbrev dU:=d K au
-private abbrev bJ:=j (o (l ap) (l dU))
-private abbrev fM:=o (l (d ar ac)) (l (d aH ak))
-private abbrev ca:=j (o (l (d K ax)) (l aC))
-private abbrev eL:=o (l (d (d au aC) aa)) (l (d (d bO ax) W))
-private abbrev bk:=A (p 7)
-private abbrev b1:=j (o (l dI) (l cg))
-private abbrev fA:=o (l (d (p 6) ab)) (l (d bk ae))
-private abbrev c0:=o (l (d U ax)) (l (d aj aC))
-private abbrev bT:=l (d U aD)
-private abbrev eA:=j (l (d bS ap))
-private abbrev b4:=m (-2) 7
-private abbrev cA:=m (4) 7
-private abbrev bV:=m (4) 15
-private abbrev dD:=d aH L
-private abbrev e5:=o (l (d ar V)) (l dD)
-private abbrev eE:=o (l cV) (l (d aj al))
-private abbrev dJ:=l (d K az)
-private abbrev bH:=j (o (l aD) dJ)
-private abbrev bs:=m (2) 13
-private abbrev eG:=j (l (d (d (d T bs) ba) ac))
-private abbrev eF:=j (o (l (q 2)) (l dZ))
-private abbrev dx:=o (l (d ar ax)) (l (d aH aC))
-private abbrev bR:=m (-2) 13
-private abbrev cl:=A (p 13)
-private abbrev es:=j (o bT (l (d aj az)))
-private abbrev d3:=j (l (d aa T))
-private abbrev dw:=d U ai
-private abbrev cz:=l dw
-private abbrev fQ:=d (d br ai) P
-private abbrev ey:=d (d bj S) ah
-private abbrev eD:=d (d aa (m (3) 11)) a1
-private abbrev cX:=m (-4) 16
-private abbrev aI:=s 18
-private abbrev aL:=q 18
-private abbrev de:=j (l (d bS ao))
-private abbrev dQ:=j (l (d bW aS))
-private abbrev e1:=j (l (d am ae))
-private abbrev cL:=l (d K aq)
-private abbrev fB:=d (d a9 (q 2)) (m (-16) 3)
-private abbrev dl:=d K ab
-private abbrev e4:=o (l V) (l (d K L))
-private abbrev b3:=m (-4) 11
-private abbrev cq:=m (4) 11
-private abbrev bC:=m (2) 8
-private abbrev dO:=o (l ac) cI
-private abbrev d0:=d aj aE
-private abbrev ek:=o (l (d U aF)) (l d0)
-private abbrev eH:=j (l (d cV af))
-private abbrev eZ:=d (d dq ba) ac
-private abbrev ez:=j (l (d (d (d (d ad L) ae) ac) aF))
-private abbrev ff:=j (l (d (d (d (d T V) ab) ak) aE))
-private abbrev dp:=d dt ac
-private abbrev eS:=d (d dG aa) ae
-private abbrev c5:=j (l (d am P))
-private abbrev fa:=j (l (d (d (d bM W) P) ab))
-private abbrev dY:=j (l (d (s 2) al))
-private abbrev ga:=o ds (o (l aa) (o (l (d aj W)) (o (l (d aj az)) (o (o ck cL) cT))))
-private abbrev fW:=o (l (d K aa)) (o (l (d K W)) (o cL (o ck (o bT (o (l (d ay az)) cT)))))
-private abbrev ev:=l (d (d (d (d (d (d (d (d (d fB (m (6) 7)) bN) a2) (m (-21) 10)) (m (-6) 11)) (m (-5) 12)) bR) (m (16) 15)) (m (5) 16))
-private abbrev d5:=o dB (l (d aH T))
-private abbrev eV:=o (l (d aj ax)) (l (d U aC))
-private abbrev dn:=d U aG
-private abbrev fr:=o (l ci) (l (d aj T))
-private abbrev bI:=j (o (l ao) (l (d K aw)))
-private abbrev cU:=d K aD
-private abbrev ef:=o (l (d am aM)) (l (d ay av))
-private abbrev dT:=j (l (d U av))
-private abbrev dH:=d (d K (m (-4) 0)) (m (-4) 1)
-private abbrev fg:=j (l (d dw ah))
-private abbrev eb:=d (d fq (m (-4) 13)) ab
-private abbrev eY:=d (d (d (d aq T) L) ab) af
-private abbrev fc:=d (d (d (d al ad) V) ae) ag
-private abbrev fZ:=j (l (d (d U bj) V))
-private abbrev eC:=j (l (d aw ah))
-private abbrev eO:=d (d (d (d (d dH (m (-24) 3)) (m (6) 6)) (m (-6) 7)) (m (6) 8)) (m (-19) 9)
-private abbrev ec:=j (l (d ct aq))
-private abbrev co:=m (-2) 6
-private abbrev dK:=d aH al
-private abbrev fv:=d (d (d K cx) S) aq
-private abbrev d8:=d (d cb ai) al
-private abbrev dS:=j (l dn)
-private abbrev fm:=d (d aa S) al
-private abbrev di:=d (d K (m (-41) 0)) c6
-private abbrev fd:=j (l (d cJ ad))
-private abbrev fh:=d (d (d (d ap (m (3) 7)) bC) b3) V
-private abbrev fL:=j (l (d cd aD))
-private abbrev ex:=d (d fm V) ah
-private abbrev fx:=d (d (d (d W ai) aq) L) P
-private abbrev dA:=d aH az
-private abbrev fE:=j (l (d aC ad))
-private abbrev fj:=l (d (d (d (d (d (d (d (d (d di (m (-3) 4)) (m (-15) 5)) (m (41) 6)) (m (-100) 7)) (m (-41) 8)) (m (-41) 9)) (m (100) 11)) (m (11) 12)) (m (-85) 13))
-private abbrev eM:=j (o b2 (l (d K P)))
-private abbrev ej:=o (l (d U (q 0))) (l (d aj aG))
-private abbrev dE:=o (l (d am aa)) (l (d ay W))
-private abbrev eo:=o (l (d am (q 2))) (l (d ay (s 2)))
-private abbrev a6:=s 20
-private abbrev aO:=q 20
-private abbrev aQ:=q 21
-private abbrev a7:=s 19
-private abbrev aU:=q 19
-private abbrev aZ:=s 21
-private abbrev cn:=m (-4) 7
-private abbrev dL:=j (l (d da bj))
-private abbrev dX:=d (d (d K (m (-8) 0)) aM) aJ
-private abbrev ew:=j (l (d aq ae))
-private abbrev fu:=j (l (d (d U ab) aU))
-private abbrev fT:=d (d bh ad) ak
-private abbrev fR:=d (d bo T) ac
-private abbrev fY:=d (d (d (d aq (m (3) 14)) bl) (m (-4) 19)) aO
-private abbrev fS:=l (d (m (-4) 2) L)
-private abbrev eW:=j (l (d ct V))
-private abbrev fy:=d (d (d (d af ak) aI) aO) aQ
-private abbrev fp:=d (d (d (d ag ac) aL) a6) aZ
-private abbrev e8:=j (l (d (d av aW) aI))
-private abbrev fw:=j (l (d (d U bC) aL))
-private abbrev fi:=j (l (d bS ai))
-private abbrev ea:=j (l (d cn aI))
-private abbrev eJ:=j (l (d (d ar cA) aL))
-private abbrev dd:=d (d ae ak) aO
-private abbrev fb:=j (l (d T aU))
-private abbrev el:=d (d ai cN) ak
-private abbrev eU:=d (d S a1) ac
-private abbrev eN:=d (d (d ar (m (4) 6)) ad) aI
-private abbrev fD:=j (l (d am aE))
-private abbrev fH:=j (l (d (d (d (m (-4) 6) T) aE) aL))
-private abbrev fU:=j (o (l (d ar V)) (o (l (d aN L)) (o (l aL) (o (l (d cA aL)) (o (l (d (d aj cn) aI)) (l P))))))
-private abbrev eQ:=j (o (l aU) cz)
-private abbrev fe:=j (l (d aB ae))
-private abbrev e2:=o (l (d K ad)) (o c3 (o (l dl) (o dv (o cz (o (l (d ay S)) (l cg))))))
-private abbrev fN:=d (d (d (d (d (d (d (d (d (d (d dX (m (-64) 4)) (m (14) 10)) T) (m (9) 12)) (m (-3) 13)) (m (-66) 14)) (m (-19) 15)) (m (-21) 16)) (m (-6) 17)) (m (52) 19)) (m (17) 20)
-private abbrev fV:=o (l (d aj aD)) (l (d U az))
+private abbrev pZB {α : Type} := @RArray.branch α
+private abbrev pZL {α : Type} := @RArray.leaf α
+private abbrev pZV := Expr.var
+private abbrev pZK := Expr.num
+private abbrev pZM := Expr.mulL
+private abbrev pZA := Expr.add
+private abbrev pZS := Expr.sub
+private abbrev pZN := Expr.neg
+private abbrev pZF := Formula.le
+private abbrev pZT := Formula.lt
+private abbrev pZO := Formula.alt
+private abbrev pZP := Formula.both
+private abbrev pZQ := Formula.le (.num 0)
+private abbrev pZH (e:Expr):RArray Formula:=.leaf (.le (.num 0) e)
+private abbrev pZC (t:ℤ) (i:ℕ) := Expr.mulL t (.var i)
+private abbrev pZD (i:ℕ) := Expr.neg (.var i)
+private abbrev nPT:=(pZV 10)
+private abbrev nP6:=(pZL (pZQ nPT))
+private abbrev nPV:=(pZD 7)
+private abbrev nPAp:=(pZL (pZQ (pZA nPV nPT)))
+private abbrev nPF:=(pZK 1)
+private abbrev nPH:=(pZD 8)
+private abbrev nPAG:=(pZL (pZQ (pZA nPF nPH)))
+private abbrev nP7:=(pZC (-2) 3)
+private abbrev nPB:=(pZV 12)
+private abbrev nPC1:=(pZL (pZQ (pZA (pZA nP7 nPH) nPB)))
+private abbrev nPx:=(pZC (2) 3)
+private abbrev nPI:=(pZV 8)
+private abbrev nPG:=(pZD 12)
+private abbrev nPC2:=(pZL (pZQ (pZA (pZA nPx nPI) nPG)))
+private abbrev nPAq:=(pZL (pZQ nPB))
+private abbrev nPD:=(pZV 11)
+private abbrev nPC3:=(pZL (pZQ (pZA nPT nPD)))
+private abbrev nPu:=(pZC (2) 11)
+private abbrev nPB9:=(pZA (pZA nPV (pZC (3) 10)) nPu)
+private abbrev nPBB:=(pZC (-4) 14)
+private abbrev nPN:=(pZD 15)
+private abbrev nPBb:=(pZL (pZQ (pZA (pZA nPB9 nPBB) nPN)))
+private abbrev nPe:=(pZV 6)
+private abbrev nP1:=(pZL (pZQ nPe))
+private abbrev nPAT:=(pZC (-4) 5)
+private abbrev nPR:=(pZV 16)
+private abbrev nPJ:=(pZD 16)
+private abbrev nPK:=(pZD 11)
+private abbrev nPC:=(pZV 13)
+private abbrev nPBc:=(pZL (pZQ (pZA (pZA (pZA (pZA nPK nPB) nPC) nPN) nPJ)))
+private abbrev nPO:=(pZD 13)
+private abbrev nPP:=(pZV 15)
+private abbrev nPBd:=(pZL (pZQ (pZA (pZA (pZA (pZA nPD nPG) nPO) nPP) nPR)))
+private abbrev nPZ:=(pZV 1)
+private abbrev nPAU:=(pZC (-2) 4)
+private abbrev nPAH:=(pZC (2) 4)
+private abbrev nPAr:=(pZA nPF (pZC (2) 0))
+private abbrev nPi:=(pZD 6)
+private abbrev nP8:=(pZL (pZQ (pZA nPAr nPi)))
+private abbrev nPQ:=(pZD 9)
+private abbrev nPE:=(pZV 9)
+private abbrev nP9:=(pZL (pZQ nPE))
+private abbrev nPAV:=(pZQ nPQ)
+private abbrev nPCA:=(pZA nPT nPB)
+private abbrev nPA:=(pZN nPF)
+private abbrev nPAA:=(pZA nPA (pZC (-2) 0))
+private abbrev nPBe:=(pZC (-16) 2)
+private abbrev nPAW:=(pZC (3) 9)
+private abbrev nPBC:=(pZA nPA (pZD 0))
+private abbrev nPk:=(pZV 0)
+private abbrev nPf:=(pZL (pZO (pZQ nPBC) (pZQ nPk)))
+private abbrev nPBf:=(pZO (pZQ (pZA nPA (pZD 2))) (pZQ (pZV 2)))
+private abbrev nPo:=(pZD 3)
+private abbrev nPCB:=(pZA nPA nPo)
+private abbrev nPg:=(pZV 3)
+private abbrev nPAs:=(pZL (pZO (pZQ nPCB) (pZQ nPg)))
+private abbrev nPp:=(pZD 1)
+private abbrev nPCC:=(pZA nPA nPp)
+private abbrev nPBD:=(pZL (pZO (pZQ nPCC) (pZQ nPZ)))
+private abbrev nPBg:=(pZQ (pZA nPA nPD))
+private abbrev nPAI:=(pZL (pZO (pZQ nPK) nPBg))
+private abbrev nPa:=(pZV 4)
+private abbrev nPAJ:=(pZC (-2) 5)
+private abbrev nPW:=(pZD 4)
+private abbrev nPAt:=(pZA nPA nPW)
+private abbrev nPAK:=(pZC (2) 5)
+private abbrev nPb:=(pZV 7)
+private abbrev nPv:=(pZL (pZQ nPb))
+private abbrev nPBE:=(pZB 1 nP6 nPv)
+private abbrev nPL:=(pZV 14)
+private abbrev nPAX:=(pZL (pZQ nPL))
+private abbrev nPBh:=(pZL (pZQ (pZA (pZA nPAU nPH) nPB)))
+private abbrev nPBi:=(pZL (pZQ (pZA (pZA nPAH nPI) nPG)))
+private abbrev nPAL:=(pZL (pZQ nPR))
+private abbrev nPBF:=(pZC (4) 2)
+private abbrev nPC4:=(pZL (pZQ (pZA nPBF nPQ)))
+private abbrev nPC5:=(pZA (pZA nPZ nPAJ) nPC)
+private abbrev nPCD:=(pZL (pZQ (pZA (pZA nPF nPAK) nPO)))
+private abbrev nPBj:=(pZA nPF (pZD 2))
+private abbrev nPAu:=(pZL (pZQ (pZA nPBj nPx)))
+private abbrev nPq:=(pZK 4)
+private abbrev nPm:=(pZN nPq)
+private abbrev nPAY:=(pZL (pZQ (pZA nPm nPE)))
+private abbrev nPCE:=(pZA nPA (pZV 2))
+private abbrev nPAv:=(pZL (pZQ nPCE))
+private abbrev nPBG:=(pZL (pZQ nPJ))
+private abbrev nPC6:=(pZL (pZQ (pZA nPQ nPB)))
+private abbrev nPAM:=(pZC (-2) 9)
+private abbrev nPAB:=(pZC (2) 9)
+private abbrev nPBk:=(pZA (pZA nPe nPAB) nPG)
+private abbrev nPC7:=(pZA (pZA nPAA (pZC (-2) 1)) (pZC (-16) 3))
+private abbrev nPC8:=(pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPC7 (pZC (7) 7)) nPI) nPAW) (pZC (-25) 10)) (pZC (-12) 11)) (pZC (-3) 12)) (pZC (18) 14)) (pZC (6) 15))
+private abbrev nPU:=(pZK 2)
+private abbrev nPS:=(pZN nPU)
+private abbrev nPAZ:=(pZL (pZO (pZQ (pZA nPF nPW)) (pZQ (pZA nPS nPa))))
+private abbrev nPX:=(pZK 3)
+private abbrev nPCF:=(pZO (pZQ (pZA nPX nPN)) (pZQ (pZA nPm nPP)))
+private abbrev nPBl:=(pZA nPS nPC)
+private abbrev nPc:=(pZD 5)
+private abbrev nPh:=(pZV 5)
+private abbrev nPAN:=(pZL (pZO (pZQ nPc) (pZQ (pZA nPA nPh))))
+private abbrev nPd:=(pZN nPX)
+private abbrev nPBm:=(pZO (pZQ (pZA nPU nPK)) (pZQ (pZA nPd nPD)))
+private abbrev nPBn:=(pZQ (pZA nPS (pZV 2)))
+private abbrev nPAO:=(pZL (pZO (pZQ nPBj) nPBn))
+private abbrev nPBo:=(pZO (pZQ (pZD 0)) (pZQ (pZA nPA nPk)))
+private abbrev nPCG:=(pZB 1 nP9 nP1)
+private abbrev nPBp:=(pZL (pZQ (pZA nPi nPE)))
+private abbrev nPC9:=(pZB 2 nPCG (pZB 3 nPBp nPAX))
+private abbrev nPBq:=(pZA nPF nPV)
+private abbrev nPDA:=(pZA (pZA nPAU nPV) nPB)
+private abbrev nPDB:=(pZB 7 (pZL (pZQ (pZA (pZA nPAH nPb) nPG))) nPAq)
+private abbrev nP2:=(pZC (2) 10)
+private abbrev nPDC:=(pZA (pZA nPi nPAW) nP2)
+private abbrev nPDD:=(pZA (pZA nPDC nPBB) nPN)
+private abbrev nPBH:=(pZL (pZQ nPh))
+private abbrev nPCH:=(pZL (pZQ (pZA nPBF nPH)))
+private abbrev nPY:=(pZD 10)
+private abbrev nPCI:=(pZL (pZQ (pZA (pZA (pZA (pZA nPY nPB) nPC) nPN) nPJ)))
+private abbrev nPCJ:=(pZL (pZQ (pZA (pZA (pZA (pZA nPT nPG) nPO) nPP) nPR)))
+private abbrev nPCK:=(pZL (pZQ (pZA nPAr nPc)))
+private abbrev nPCL:=(pZL (pZQ (pZA nPm nPI)))
+private abbrev nPy:=(pZL (pZQ nPC))
+private abbrev nPAw:=(pZQ nPO)
+private abbrev nP3:=(pZC (-2) 8)
+private abbrev nPDE:=(pZA (pZA nPc nP3) nPD)
+private abbrev nPDF:=(pZO (pZQ (pZA (pZA nPDE nPB) nPP)) (pZQ (pZA (pZA (pZA nP3 nPE) nPu) nPB)))
+private abbrev nPDG:=(pZL (pZQ (pZA (pZA (pZA nPZ nPH) nPE) nPB)))
+private abbrev nPs:=(pZN (pZK 5))
+private abbrev nPCM:=(pZQ (pZA nPs nPI))
+private abbrev nPBr:=(pZQ (pZA nPA nPR))
+private abbrev nPCN:=(pZQ (pZA nPA nPJ))
+private abbrev nPCO:=(pZQ (pZA nPX nPK))
+private abbrev nPAa:=(pZN (pZK 6))
+private abbrev nPDH:=(pZL (pZO (pZQ (pZA nPX nPH)) (pZO nPCM (pZO nPBr (pZO nPCN (pZO nPCO (pZQ (pZA nPAa nPZ))))))))
+private abbrev nPBs:=(pZA nPS nPZ)
+private abbrev nPDI:=(pZO (pZQ (pZA nPX nPH)) (pZO nPCM (pZO nPBr (pZO nPCN (pZQ nPBs)))))
+private abbrev nPAb:=(pZC (3) 8)
+private abbrev nPAc:=(pZL (pZO nPAV (pZQ (pZA nPA nPE))))
+private abbrev nPAx:=(pZQ nPa)
+private abbrev nPBt:=(pZO (pZQ nPAt) nPAx)
+private abbrev nPBI:=(pZQ (pZA nPA nPT))
+private abbrev nPBu:=(pZO (pZQ nPY) nPBI)
+private abbrev nPDJ:=(pZO (pZQ (pZA nPF nPN)) (pZQ (pZA nPS nPP)))
+private abbrev nPM:=(pZD 14)
+private abbrev nPCP:=(pZQ (pZA nPA nPL))
+private abbrev nPBJ:=(pZL (pZO (pZQ nPM) nPCP))
+private abbrev nPBv:=(pZA nPF nPY)
+private abbrev nPDK:=(pZL (pZQ (pZA nPBv nPM)))
+private abbrev nPAd:=(pZL (pZQ nPI))
+private abbrev nPCQ:=(pZB 6 nPAd nPAG)
+private abbrev nPCR:=(pZA nPi nPAM)
+private abbrev nPBw:=(pZA nPCR nPB)
+private abbrev nP4:=(pZC (2) 12)
+private abbrev nPAy:=(pZC (4) 9)
+private abbrev nPDL:=(pZA (pZA nPU nP3) nPAy)
+private abbrev nPDM:=(pZA (pZA nPDL (pZC (5) 10)) (pZC (4) 12))
+private abbrev nPDN:=(pZO (pZQ (pZA nPq nPG)) (pZQ (pZA nPs nPB)))
+private abbrev nPCS:=(pZQ (pZA nPU nPG))
+private abbrev nPAz:=(pZL (pZO nPCS (pZQ (pZA nPd nPB))))
+private abbrev nPDO:=(pZO (pZQ (pZA nPq nPQ)) (pZQ (pZA nPs nPE)))
+private abbrev nPAe:=(pZC (-2) 10)
+private abbrev nPAf:=(pZL (pZO (pZQ nPo) (pZQ (pZA nPA nPg))))
+private abbrev nPAP:=(pZL (pZQ nPD))
+private abbrev nPCT:=(pZL (pZQ (pZA nPV nPD)))
+private abbrev nPz:=(pZL (pZQ nPP))
+private abbrev nPBK:=(pZA nPF nPK)
+private abbrev nPBx:=(pZL (pZQ (pZA nPBK nPN)))
+private abbrev nPAg:=(pZC (-2) 2)
+private abbrev nPAh:=(pZC (2) 2)
+private abbrev nPDP:=(pZL (pZQ (pZA nPD nPB)))
+private abbrev nPAC:=(pZC (-4) 15)
+private abbrev nPCU:=(pZL (pZQ (pZA (pZA (pZA (pZA nPV (pZC (3) 11)) nP4) nPAC) nPJ)))
+private abbrev nPj:=(pZV 17)
+private abbrev nPl:=(pZD 17)
+private abbrev nPBy:=(pZL (pZQ (pZA (pZA (pZA (pZA nPG nPC) nPL) nPJ) nPl)))
+private abbrev nPBz:=(pZL (pZQ (pZA (pZA (pZA (pZA nPB nPO) nPM) nPR) nPj)))
+private abbrev nPBL:=(pZC (-2) 16)
+private abbrev nPAQ:=(pZQ nPN)
+private abbrev nPBM:=(pZC (-4) 3)
+private abbrev nPBN:=(pZC (4) 3)
+private abbrev nPCV:=(pZL (pZQ (pZA nPU nPT)))
+private abbrev nPB0:=(pZC (-5) 13)
+private abbrev nPA0:=(pZC (4) 16)
+private abbrev nPDQ:=(pZO (pZQ (pZA nPU nPO)) (pZQ (pZA nPd nPC)))
+private abbrev nPB1:=(pZA nPA nPZ)
+private abbrev nPA1:=(pZC (-2) 11)
+private abbrev nPB2:=(pZC (-2) 12)
+private abbrev nPAR:=(pZC (2) 15)
+private abbrev nPA2:=(pZC (-2) 15)
+private abbrev nPBO:=(pZA nPS nPg)
+private abbrev nPCW:=(pZA nPF nPo)
+private abbrev nPCX:=(pZA nPF nPG)
+private abbrev nPCY:=(pZO (pZQ nPCX) (pZQ (pZA nPS nPB)))
+private abbrev nPAD:=(pZL (pZO (pZQ nPH) (pZQ (pZA nPA nPI))))
+private abbrev nPBP:=(pZL (pZO nPAQ (pZQ (pZA nPA nPP))))
+private abbrev nPA3:=(pZA nPF nPp)
+private abbrev nPDR:=(pZL (pZQ (pZA (pZA nP7 nPH) nPC)))
+private abbrev nPDS:=(pZL (pZQ (pZA (pZA nPx nPI) nPO)))
+private abbrev nPBQ:=(pZL (pZQ nPj))
+private abbrev nPCZ:=(pZL (pZQ (pZA (pZC (-4) 1) nPE)))
+private abbrev nPBR:=(pZC (4) 1)
+private abbrev nPBS:=(pZL (pZQ (pZA nPBR nPQ)))
+private abbrev nPDT:=(pZB 12 (pZB 11 nP1 nPBQ) (pZB 13 nPCZ nPBS))
+private abbrev nPCa:=(pZL (pZQ (pZA nPAT nPL)))
+private abbrev nPCb:=(pZA nPX (pZC (4) 5))
+private abbrev nPCc:=(pZL (pZQ (pZA nPCb nPM)))
+private abbrev nPAi:=(pZL (pZQ (pZA nPA3 nPAh)))
+private abbrev nPDU:=(pZA (pZA nPq (pZC (-4) 8)) (pZC (8) 9))
+private abbrev nPAj:=(pZL (pZQ nPB1))
+private abbrev nPA4:=(pZL (pZQ nPl))
+private abbrev nPB3:=(pZL (pZQ (pZA nPI nPN)))
+private abbrev nPDV:=(pZL (pZQ (pZA (pZA (pZC (-4) 4) nPI) nPM)))
+private abbrev nPDW:=(pZA (pZA nPF (pZC (4) 4)) nPH)
+private abbrev nPDX:=(pZL (pZQ (pZA nPDW nPL)))
+private abbrev nPDY:=(pZO (pZQ (pZA (pZA nPA nPAT) nPL)) (pZQ (pZA nPF nPT)))
+private abbrev nPDZ:=(pZO (pZQ (pZA nPX nPQ)) (pZO (pZQ (pZA nPs nPE)) (pZO (pZQ nPM) (pZO (pZQ (pZA (pZC (4) 5) nPM)) (pZO (pZQ (pZA (pZA nPS nPAT) nPL)) (pZQ nPT))))))
+private abbrev nPDa:=(pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPAA nPBe) (pZC (7) 7)) nPAb) nPAy) (pZC (-6) 10)) (pZC (-24) 11)) (pZC (-8) 12)) nPB0) (pZC (16) 15)) nPA0)))
+private abbrev nPBT:=(pZL (pZO (pZQ nPA3) (pZQ nPBs)))
+private abbrev nPDb:=(pZO (pZQ (pZA nPU nPo)) (pZQ (pZA nPd nPg)))
+private abbrev nPCd:=(pZA nPA nPa)
+private abbrev nPAk:=(pZL (pZO (pZQ nPW) (pZQ nPCd)))
+private abbrev nPDc:=(pZO (pZQ (pZA nPX nPJ)) (pZQ (pZA nPm nPR)))
+private abbrev nPBU:=(pZL (pZO (pZQ (pZA nPA nPc)) (pZQ nPh)))
+private abbrev nPDd:=(pZO (pZQ (pZA (pZA nPa nPh) nPH)) (pZQ (pZA (pZA nPAt nPc) nPI)))
+private abbrev nPAS:=(pZN (pZK 7))
+private abbrev nPA5:=(pZL (pZO (pZQ nPCW) (pZQ nPBO)))
+private abbrev nPDe:=(pZO (pZQ (pZA (pZK 6) nPM)) (pZQ (pZA nPAS nPL)))
+private abbrev nPB4:=(pZO (pZQ (pZA nPF nPc)) (pZQ (pZA nPS nPh)))
+private abbrev nPA6:=(pZQ (pZA nPF nPi))
+private abbrev nPDf:=(pZL (pZQ (pZA nPAr nPW)))
+private abbrev nPA7:=(pZC (-2) 7)
+private abbrev nPBV:=(pZC (4) 7)
+private abbrev nPA8:=(pZC (4) 15)
+private abbrev nPCe:=(pZA nPm nPB)
+private abbrev nPDg:=(pZO (pZQ (pZA nPX nPG)) (pZQ nPCe))
+private abbrev nPDh:=(pZO (pZQ nPBv) (pZQ (pZA nPS nPT)))
+private abbrev nPCf:=(pZQ (pZA nPA nPe))
+private abbrev nPAl:=(pZL (pZO (pZQ nPi) nPCf))
+private abbrev nPAm:=(pZC (2) 13)
+private abbrev nPDi:=(pZL (pZQ (pZA (pZA (pZA nPD nPAm) nPAC) nPJ)))
+private abbrev nPDj:=(pZL (pZO (pZQ (pZD 2)) (pZQ nPCE)))
+private abbrev nPCg:=(pZO (pZQ (pZA nPX nPc)) (pZQ (pZA nPm nPh)))
+private abbrev nPA9:=(pZC (-2) 13)
+private abbrev nPBW:=(pZN (pZK 13))
+private abbrev nPDk:=(pZL (pZO nPA6 (pZQ (pZA nPS nPe))))
+private abbrev nPCh:=(pZL (pZQ (pZA nPH nPD)))
+private abbrev nPCi:=(pZA nPF nPQ)
+private abbrev nPBX:=(pZQ nPCi)
+private abbrev nPDl:=(pZA (pZA nPAU nPQ) nPC)
+private abbrev nPDm:=(pZA (pZA nPAH nPE) nPO)
+private abbrev nPDn:=(pZA (pZA nPH (pZC (3) 11)) nP4)
+private abbrev nPB5:=(pZC (-4) 16)
+private abbrev nPn:=(pZV 18)
+private abbrev nPr:=(pZD 18)
+private abbrev nPCj:=(pZL (pZQ (pZA nPAr nPV)))
+private abbrev nPCk:=(pZL (pZQ (pZA nPA3 nPx)))
+private abbrev nPDo:=(pZL (pZQ (pZA nPU nPL)))
+private abbrev nPB6:=(pZQ (pZA nPA nPY))
+private abbrev nPDp:=(pZA (pZA nPAA (pZD 2)) (pZC (-16) 3))
+private abbrev nPCl:=(pZA nPA nPM)
+private abbrev nPDq:=(pZO (pZQ nPG) (pZQ (pZA nPA nPB)))
+private abbrev nPBA:=(pZC (-4) 11)
+private abbrev nPBY:=(pZC (4) 11)
+private abbrev nPAn:=(pZC (2) 8)
+private abbrev nPCm:=(pZO (pZQ nPJ) nPBr)
+private abbrev nPCn:=(pZA nPS nPj)
+private abbrev nPDr:=(pZO (pZQ (pZA nPF nPl)) (pZQ nPCn))
+private abbrev nPDs:=(pZL (pZQ (pZA nPBv nPN)))
+private abbrev nPDt:=(pZA (pZA nPB9 nPAC) nPJ)
+private abbrev nPDu:=(pZL (pZQ (pZA (pZA (pZA (pZA nPK nPB) nPL) nPJ) nPl)))
+private abbrev nPDv:=(pZL (pZQ (pZA (pZA (pZA (pZA nPD nPG) nPM) nPR) nPj)))
+private abbrev nPCo:=(pZA nPCA nPJ)
+private abbrev nPDw:=(pZA (pZA nPCb nPH) nPL)
+private abbrev nPB7:=(pZL (pZQ (pZA nPU nPC)))
+private abbrev nPDx:=(pZL (pZQ (pZA (pZA (pZA nPAT nPI) nPC) nPM)))
+private abbrev nPCp:=(pZL (pZQ (pZA (pZV 2) nPT)))
+private abbrev nPDy:=(pZO nPCS (pZO (pZQ nPH) (pZO (pZQ (pZA nPS nPI)) (pZO (pZQ (pZA nPS nPe)) (pZO (pZO nPBI nPB6) nPBn)))))
+private abbrev nPDz:=(pZO (pZQ (pZA nPA nPH)) (pZO (pZQ (pZA nPA nPI)) (pZO nPB6 (pZO nPBI (pZO nPA6 (pZO (pZQ (pZA nPd nPe)) nPBn))))))
+private abbrev nPD0:=(pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPDp (pZC (6) 7)) nPAb) nPAB) (pZC (-21) 10)) (pZC (-6) 11)) (pZC (-5) 12)) nPA9) (pZC (16) 15)) (pZC (5) 16)))
+private abbrev nPD1:=(pZO nPCO (pZQ (pZA nPm nPD)))
+private abbrev nPD2:=(pZO (pZQ (pZA nPS nPc)) (pZQ (pZA nPF nPh)))
+private abbrev nPCq:=(pZA nPF nPk)
+private abbrev nPD3:=(pZO (pZQ nPBK) (pZQ (pZA nPS nPD)))
+private abbrev nPAo:=(pZL (pZO (pZQ nPV) (pZQ (pZA nPA nPb))))
+private abbrev nPB8:=(pZA nPA nPi)
+private abbrev nPD4:=(pZO (pZQ (pZA nPU nPp)) (pZQ (pZA nPd nPZ)))
+private abbrev nPCr:=(pZL (pZQ (pZA nPF nPZ)))
+private abbrev nPCs:=(pZA (pZA nPA (pZC (-4) 0)) (pZC (-4) 1))
+private abbrev nPD5:=(pZL (pZQ (pZA nPCi nPO)))
+private abbrev nPD6:=(pZA (pZA nPDC (pZC (-4) 13)) nPM)
+private abbrev nPD7:=(pZA (pZA (pZA (pZA nPY nPD) nPB) nPM) nPN)
+private abbrev nPD8:=(pZA (pZA (pZA (pZA nPT nPK) nPG) nPL) nPP)
+private abbrev nPD9:=(pZL (pZQ (pZA (pZA nPF nPAH) nPG)))
+private abbrev nPEA:=(pZL (pZQ (pZA nPb nPO)))
+private abbrev nPEB:=(pZA (pZA (pZA (pZA (pZA nPCs (pZC (-24) 3)) (pZC (6) 6)) (pZC (-6) 7)) (pZC (6) 8)) (pZC (-19) 9))
+private abbrev nPEC:=(pZL (pZQ (pZA nPBF nPY)))
+private abbrev nPBZ:=(pZC (-2) 6)
+private abbrev nPCt:=(pZA nPm nPT)
+private abbrev nPED:=(pZA (pZA (pZA nPA nPBN) nPE) nPY)
+private abbrev nPEE:=(pZA (pZA nPBM nPQ) nPT)
+private abbrev nPCu:=(pZL (pZQ nPCq))
+private abbrev nPEF:=(pZA (pZA nPH nPE) nPT)
+private abbrev nPCv:=(pZA (pZA nPA (pZC (-41) 0)) nPBe)
+private abbrev nPEG:=(pZL (pZQ (pZA nPBq nPK)))
+private abbrev nPEH:=(pZA (pZA (pZA (pZA nPW (pZC (3) 7)) nPAn) nPBA) nPG)
+private abbrev nPEI:=(pZL (pZQ (pZA nPBR nPi)))
+private abbrev nPEJ:=(pZA (pZA nPEF nPG) nPO)
+private abbrev nPEK:=(pZA (pZA (pZA (pZA nPI nPQ) nPY) nPB) nPC)
+private abbrev nPCw:=(pZA nPm nPe)
+private abbrev nPEL:=(pZL (pZQ (pZA nPh nPK)))
+private abbrev nPEM:=(pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPCv (pZC (-3) 4)) (pZC (-15) 5)) (pZC (41) 6)) (pZC (-100) 7)) (pZC (-41) 8)) (pZC (-41) 9)) (pZC (100) 11)) (pZC (11) 12)) (pZC (-85) 13)))
+private abbrev nPEN:=(pZL (pZO nPAw (pZQ (pZA nPA nPC))))
+private abbrev nPEO:=(pZO (pZQ (pZA nPF (pZD 0))) (pZQ (pZA nPS nPk)))
+private abbrev nPCx:=(pZO (pZQ (pZA nPU nPH)) (pZQ (pZA nPd nPI)))
+private abbrev nPEP:=(pZO (pZQ (pZA nPU (pZD 2))) (pZQ (pZA nPd (pZV 2))))
+private abbrev nPAE:=(pZV 20)
+private abbrev nPt:=(pZD 20)
+private abbrev nPw:=(pZD 21)
+private abbrev nPAF:=(pZV 19)
+private abbrev nP0:=(pZD 19)
+private abbrev nP5:=(pZV 21)
+private abbrev nPBa:=(pZC (-4) 7)
+private abbrev nPCy:=(pZL (pZQ (pZA nPBj nPAH)))
+private abbrev nPCz:=(pZA (pZA (pZA nPA (pZC (-8) 0)) nPp) nPo)
+private abbrev nPEQ:=(pZL (pZQ (pZA nPY nPL)))
+private abbrev nPER:=(pZL (pZQ (pZA (pZA nPF nPM) nP0)))
+private abbrev nPES:=(pZA (pZA nPAJ nPK) nPR)
+private abbrev nPET:=(pZA (pZA nPAK nPD) nPJ)
+private abbrev nPEU:=(pZA (pZA (pZA (pZA nPY (pZC (3) 14)) nPAR) (pZC (-4) 19)) nPt)
+private abbrev nPEV:=(pZQ (pZA (pZC (-4) 2) nPB))
+private abbrev nPEW:=(pZL (pZQ (pZA nPBF nPG)))
+private abbrev nPEX:=(pZA (pZA (pZA (pZA nPN nPR) nPn) nPt) nPw)
+private abbrev nPEY:=(pZA (pZA (pZA (pZA nPP nPJ) nPr) nPAE) nP5)
+private abbrev nPEZ:=(pZL (pZQ (pZA (pZA nPZ nP3) nPn)))
+private abbrev nPEa:=(pZL (pZQ (pZA (pZA nPF nPAn) nPr)))
+private abbrev nPEb:=(pZL (pZQ (pZA nPAr nPQ)))
+private abbrev nPEc:=(pZL (pZQ (pZA nPBa nPn)))
+private abbrev nPEd:=(pZL (pZQ (pZA (pZA nPX nPBV) nPr)))
+private abbrev nPC0:=(pZA (pZA nPL nPR) nPt)
+private abbrev nPEe:=(pZL (pZQ (pZA nPD nP0)))
+private abbrev nPEf:=(pZA (pZA nPQ nPB2) nPR)
+private abbrev nPEg:=(pZA (pZA nPE nP4) nPJ)
+private abbrev nPEh:=(pZA (pZA (pZA nPX (pZC (4) 6)) nPK) nPn)
+private abbrev nPEi:=(pZL (pZQ (pZA nPU nPj)))
+private abbrev nPEj:=(pZL (pZQ (pZA (pZA (pZA (pZC (-4) 6) nPD) nPj) nPr)))
+private abbrev nPEk:=(pZL (pZO (pZQ (pZA nPX nPG)) (pZO (pZQ (pZA nPs nPB)) (pZO (pZQ nPr) (pZO (pZQ (pZA nPBV nPr)) (pZO (pZQ (pZA (pZA nPS nPBa) nPn)) (pZQ nPC)))))))
+private abbrev nPEl:=(pZL (pZO (pZQ nP0) nPBX))
+private abbrev nPEm:=(pZL (pZQ (pZA nPg nPL)))
+private abbrev nPEn:=(pZO (pZQ (pZA nPA nPK)) (pZO nPBg (pZO (pZQ nPCl) (pZO nPCP (pZO nPBX (pZO (pZQ (pZA nPd nPE)) (pZQ nPBO)))))))
+private abbrev nPEo:=(pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPCz (pZC (-64) 4)) (pZC (14) 10)) nPD) (pZC (9) 12)) (pZC (-3) 13)) (pZC (-66) 14)) (pZC (-19) 15)) (pZC (-21) 16)) (pZC (-6) 17)) (pZC (52) 19)) (pZC (17) 20))
+private abbrev nPEp:=(pZO (pZQ (pZA nPS nPi)) (pZQ (pZA nPF nPe)))
 end ProximityPrize.SubmissionBinaryLower.ugQ.ZPP8Pay74x0
 open ProximityPrize.SubmissionBinaryLower.ugQ.ZPP8Pay74x0
 private abbrev WD:=ProximityPrize.SubmissionBinaryLower.ugQ.Proof.step
@@ -399,1089 +394,1085 @@ set_option maxHeartbeats 28000000
 set_option maxRecDepth 18000
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ugQ
-private theorem _ph_bi1 {x y:ℤ} (h:x<=y):0<=(-x)+y:=by omega
-private theorem _ph_d4a {x:ℤ} (h:4∣x):0<=(4)*(x/4)+(-x):=by omega
-private theorem _ph_d4b {x:ℤ} (h:4∣x):0<=(-4)*(x/4)+x:=by omega
-private theorem _ph_d4c {x:ℤ} (h:4∣x):0<=1+(-(x/4))+(2)*(x/8):=by omega
-private theorem _ph_er1 {x y:ℤ} (h:(x-y)%2=0):0<=(-2)*((x-y)/2)+(-y)+x:=by omega
-private theorem _ph_er2 {x y:ℤ} (h:(x-y)%2=0):0<=(2)*((x-y)/2)+y+(-x):=by omega
-private theorem _ph_eu1 {x:ℤ} (h:x<=1):0<=1+(-x):=by omega
-private theorem _ph_g4a {x:ℤ} (h1:4<=x) (h2:4∣x):0<=(-4)+x:=by omega
-private theorem _ph_g4c {x:ℤ} (h1:4<=x) (h2:4∣x):0<=(-1)+(x/4):=by omega
-private theorem _ph_iv1 {x y:ℤ} (h:x+y<=1):0<=1+(-x)+(-y):=by omega
-private theorem _ph_ki {x y:ℤ} (h:-x<=y):0<=x+y:=by omega
-private theorem _ph_lo1 {u D:ℤ} (h:-(u%2)<=D):0<=D+(-2)*(u/2)+u:=by omega
-private theorem _ph_lo2 {u D:ℤ} (h:-(u%2)<=D):0<=1+D:=by omega
-private theorem _ph_o1a {k r u w z:ℤ} (h:u=z+k-r+w):0<=(-k)+r+u+(-w)+(-z):=by omega
-private theorem _ph_o1b {k r u w z:ℤ} (h:u=z+k-r+w):0<=k+(-r)+(-u)+w+z:=by omega
-private theorem _ph_so1 {i b v k w:ℤ} (h:4*v-3*i+b<=2*k-w):0<=(-b)+(3)*i+(2)*k+(-4)*v+(-w):=by omega
-private theorem _ph_z0 {x:ℤ} (h:x=0):0<=x:=by omega
-private theorem _ph_zz {x:ℤ} (h:x=0):0<=(-x):=by omega
 variable {i b v k r e w g a z u n D c h y ht tw M cr height mark pure out ch fer sy:ℤ}
-private def tblf2waA:=(f 13 (f 6 (f 3 (f 1 bb (f 2 bP bd)) (f 4 ep (f 5 d9 bQ))) (f 9 (f 7 d7 (f 8 cP aY)) (f 11 (f 10 (j (l (d bM ak))) (j (l (d (m (4) 5) ac)))) (f 12 cH cY)))) (f 20 (f 16 (f 14 (j (l (d (d av br) P))) (f 15 (j (l (d (d U bj) ah))) a8)) (f 18 (f 17 (j (l (d (d (p 7) (m (8) 2)) ai))) a3) (f 19 (j bK) (j (l (d dt af)))))) (f 23 (f 21 (j (l (d (d (d (d (d (d (d (d (d (d a9 (m (-2) 1)) c6) (m (7) 7)) W) bG) (m (-25) 10)) (m (-12) 11)) (m (-3) 12)) (m (18) 14)) (m (6) 15)))) (f 22 aA (j cQ))) (f 25 (f 24 b6 cp) (f 26 be (j (o (l (d au bh)) (l (d bO bo)))))))))
+private def tblf2waA:=(pZB 13 (pZB 6 (pZB 3 (pZB 1 nP6 (pZB 2 nPAp nPAG)) (pZB 4 nPC1 (pZB 5 nPC2 nPAq))) (pZB 9 (pZB 7 nPC3 (pZB 8 nPBb nP1)) (pZB 11 (pZB 10 (pZL (pZQ (pZA nPAT nPR))) (pZL (pZQ (pZA (pZC (4) 5) nPJ)))) (pZB 12 nPBc nPBd)))) (pZB 20 (pZB 16 (pZB 14 (pZL (pZQ (pZA (pZA nPZ nPAU) nPC))) (pZB 15 (pZL (pZQ (pZA (pZA nPF nPAH) nPO))) nP8)) (pZB 18 (pZB 17 (pZL (pZQ (pZA (pZA (pZK 7) (pZC (8) 2)) nPQ))) nP9) (pZB 19 (pZL nPAV) (pZL (pZQ (pZA nPCA nPN)))))) (pZB 23 (pZB 21 (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPAA (pZC (-2) 1)) nPBe) (pZC (7) 7)) nPI) nPAW) (pZC (-25) 10)) (pZC (-12) 11)) (pZC (-3) 12)) (pZC (18) 14)) (pZC (6) 15)))) (pZB 22 nPf (pZL nPBf))) (pZB 25 (pZB 24 nPAs nPBD) (pZB 26 nPAI (pZL (pZO (pZQ (pZA nPa nPAJ)) (pZQ (pZA nPAt nPAK)))))))))
 private theorem certf2waA (c:Int.Internal.Linear.Context) (h:present c tblf2waA) : False :=
- peelFalse c tblf2waA
-  (pC 20821 7 0x501661dce1158380553271d9340d61a7592a02f23b9c22b02a9911c16b8ec9a06c0d3ac9501ae2e9661dce1158154c82d825c762d037069d649341c35b052f2c60eea99c22b02a9938e81b834eb274cb0614774086916e4c45612185b01532047e16a)
+ sumFalse c tblf2waA
+  (WD 21 (jI 132227 0x54c8) (WD 22 (jI 398723 0x790010) (WD 23 (jI 131716 0x408e0a) (WD 24 (WD 25 (WD 26 (jI 656016 0x7440a067c1812214026e1cba4204291) (jI 664208 0x1763f3092c01e6998c51110292444)) (jI 664462 0xb387e304202de1aa2414490e8)) (jI 664205 0x318fcc220580ad10b0292444)))))
   h (by decide +kernel)
-private def tblf2waB:=(f 16 (f 8 (f 4 (f 2 cy (f 3 bP bw)) (f 6 (f 5 bd c4) (f 7 cM cP))) (f 12 (f 10 (f 9 aY bm) (f 11 fz cH)) (f 14 (f 13 cY (j (l fF))) (f 15 dh a8)))) (f 24 (f 20 (f 18 (f 17 bY bu) (f 19 b0 cu)) (f 22 (f 21 fX (j (o (l (d (m (-5) 9) (m (4) 12))) (l (d (d bg L) ag))))) (f 23 (j (o (l (d dt af)) (l (d cZ af)))) (j (l eK))))) (f 28 (f 26 (f 25 aA bB) (f 27 (j d1) (j (o (l (d U ah)) (l cD))))) (f 30 (f 29 bc (j c2)) (f 31 bp (j cG))))))
+private def tblf2waB:=(pZB 16 (pZB 8 (pZB 4 (pZB 2 nPBE (pZB 3 nPAp nPAX)) (pZB 6 (pZB 5 nPAG nPBh) (pZB 7 nPBi nPBb))) (pZB 12 (pZB 10 (pZB 9 nP1 nPAL) (pZB 11 nPC4 nPBc)) (pZB 14 (pZB 13 nPBd (pZL (pZQ nPC5))) (pZB 15 nPCD nP8)))) (pZB 24 (pZB 20 (pZB 18 (pZB 17 nPAu nPAY) (pZB 19 nPAv nPBG)) (pZB 22 (pZB 21 nPC6 (pZL (pZO (pZQ (pZA (pZC (-5) 9) (pZC (4) 12))) (pZQ (pZA (pZA nPAM nPB) nPP))))) (pZB 23 (pZL (pZO (pZQ (pZA nPCA nPN)) (pZQ (pZA nPBk nPN)))) (pZL (pZQ nPC8))))) (pZB 28 (pZB 26 (pZB 25 nPf nPAZ) (pZB 27 (pZL nPCF) (pZL (pZO (pZQ (pZA nPF nPO)) (pZQ nPBl))))) (pZB 30 (pZB 29 nPAN (pZL nPBm)) (pZB 31 nPAO (pZL nPBo))))))
 private theorem certf2waB (c:Int.Internal.Linear.Context) (h:present c tblf2waB) : False :=
- peelFalse c tblf2waB
-  (pC 20821 11 0x140179c3388184d0702b82d59d045af8550052265c33881f1c0ae0b52a59d94415abe145e5001f4a97d650993887033cae0b5f671d05786f85f9401797d264e2060702b82d4a9c7659056865313678beb8670a8098bceca426d60944c8303817816a0b05f0bd3765e08ec2f0dd894fd32a4ca800c0e05705b04ad682b8673bd37d09d9404c44a265c3388181c0ae0b5fa59d95415cbe174060c811f85c131650994108d17250131149c338818654702b82d59d04626f85060c811f85c2a)
+ sumFalse c tblf2waB
+  (WD 21 (WD 24 (jI 132227 0x60c8) (jI 668301 0x70ca5f887ef1c017be62f19bc)) (WD 25 (jI 132229 0x1412824) (WD 24 (jI 132227 0x60c8) (WD 26 (jI 397967 0x11103003d4f62aad1b06c) (WD 27 (jI 799377 0x1461c70c9004dfbc734714b5598e028c) (WD 28 (jI 132227 0x418e) (WD 29 (jI 529041 0xb0f4411c928fa269e8ed00) (WD 30 (WD 22 (jI 533391 0x305bc304210fe70c92a25249e8) (WD 31 (jI 664464 0x8605bc5084d6f8830c89489489318) (jI 397966 0x1005e4a5df628ad1b06c))) (jI 394124 0xf48093e4836a028068)))))))))
   h (by decide +kernel)
-private def tblf2waT:=(f 17 (f 8 (f 4 eh (f 6 (f 5 (j (l cJ)) (j (l e7))) fP)) (f 12 (f 10 (f 9 (j (l fO)) cf) (f 11 bm dz)) (f 14 (f 13 dr d4) (f 15 dP (f 16 bY dV))))) (f 25 (f 21 (f 19 (f 18 b0 cu) (f 20 aT (j b2))) (f 23 (f 22 (j fs) et) (f 24 eX (j e6)))) (f 29 (f 27 (f 26 (j (l (d (d (d (d (d (d (d (d fJ (m (7) 6)) aw) bN) (m (-25) 9)) (m (-12) 10)) (m (-3) 12)) (m (18) 14)) (m (6) 15)))) aA) (f 28 bt (j c9))) (f 31 (f 30 bp bB) (f 32 (j cS) (f 33 (j fG) cv))))))
+private def tblf2waT:=(pZB 17 (pZB 8 (pZB 4 nPC9 (pZB 6 (pZB 5 (pZL (pZQ nPBq)) (pZL (pZQ nPDA))) nPDB)) (pZB 12 (pZB 10 (pZB 9 (pZL (pZQ nPDD)) nPBH) (pZB 11 nPAL nPCH)) (pZB 14 (pZB 13 nPCI nPCJ) (pZB 15 nPCK (pZB 16 nPAu nPCL))))) (pZB 25 (pZB 21 (pZB 19 (pZB 18 nPAv nPBG) (pZB 20 nPy (pZL nPAw))) (pZB 23 (pZB 22 (pZL nPDF) nPDG) (pZB 24 nPDH (pZL nPDI)))) (pZB 29 (pZB 27 (pZB 26 (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPC7 (pZC (7) 6)) nPb) nPAb) (pZC (-25) 9)) (pZC (-12) 10)) (pZC (-3) 12)) (pZC (18) 14)) (pZC (6) 15)))) nPf) (pZB 28 nPAc (pZL nPBt))) (pZB 31 (pZB 30 nPAO nPAZ) (pZB 32 (pZL nPBu) (pZB 33 (pZL nPDJ) nPBJ))))))
+private def bKA:=tree85 WD (fun _=>(WS 12 2 0)) (fun i=>[(WS 12 2),((fun t=>jI (t%268435456) (t >>> 28)))].getD i (WS 12 2)) (WS 12 2) 6 1 1
 private theorem certf2waT (c:Int.Internal.Linear.Context) (h:present c tblf2waT) : False :=
- peelFalse c tblf2waT
-  (pC 20838 18 0x4802748e38330406867a0b510c58e2acce158391c388368ae00d14910ec2b44802748e3833040682b8cf416a21839c5619c2b072387106d15c01a29221d8568e92009123ce0cc101a19e82d4431638ab338503452443b0ad16ba104b6c5448b833040682b0cf5107118670a9004ea9f3040682c2d719ed518ac0a798e20e2382ce152009d814f814f98203416067b5461882dc41c47059c2ad74209018a88b3040682b0cf742a20e230ce154fc0a480161f035461885845ba103433ce2182719c2c280ea0c0456158418092c2b023c7116ba5b430c18c570ac10c048615829f4b6e0cc0ad7421049a9b15790a1b857cd80d14910ec2b478ba0b8456157417092c2ae4802748e38330406867a0b510c58e2acce158391c388368ae00d14910ec2b442e27442f0ae97217090c2ae4802748e38330406867a0b510c58e2acce152009d238e0cc101a0ae33d05a8860e7158670ae80d14910ec2b4480e0cc12d76a8842051497aaa204581a0b033ce23dacf13312068a4887615a41808ac2b08301258560901c19825aed510c40a292f554408b0ac33c071c47b59c2662582e60e470e20da2b882e115855d05c24b0ab92009d238e0cc101a19e82d4431638ab338542e27442f0ae98391c388368ae00d14910ec2b45c8602430ac10b84861572a)
+ sumFalse c tblf2waT
+  (bKA 0xa972e5cb973a68e071180adec5683602e00184e3019fd000440020584037db224008120c0bf68e07260600ff803d6b246c1b00184a341dfd000440020584037db224008120c0bf78d09c05473ec5683602e00184e3019f6c89002048302fda3628806101f807eb60b02006138d06bdf3060c183a89fac10c166093ea1862d149e8008238f087e040b9e4c0833a8faa1428a2c8c18c00519c7847f097a018408a3dcad842a00184e341af46070dc80021a1ea10a84d30800a138f083e0c2050067830824019d21422e090008121c10f830820019d3da4200a884c840100e2c15f6c89002048302fe0ba05006782e824019dd3470388c056f62b41b017000c27180cfe8002200102c201bed912004090605f9a9658020241819f05d040033ae60b972e70b9a3a1c4602b7b15a0d80b8006138c067c7260600ff803d6b246c1b00184a341df6c89002048302fd83060d241024206014f027a5090508082d0298115e00310e442bf6c89002048302fe0c2050067830824019e0150809840527882409821c1eb810c31460030ce442afd000440020584037e0ba05006782e824019da3874388c056f62b41b017000c27180cf9a9658020241819fa000880040b0806fb6448010241817f061040033c1741000ce55)
   h (by decide +kernel)
-private def tblf2waL:=(f 20 (f 10 (f 5 (f 2 cy (f 3 bP (f 4 bw eg))) (f 7 db (f 8 c4 (f 9 cM cP)))) (f 15 (f 12 (f 11 aY bm) (f 13 fz (f 14 cH cY))) (f 17 (f 16 (j (l fF)) dh) (f 18 a8 (f 19 bY bu))))) (f 30 (f 25 (f 22 (f 21 cu (j (l (d cW ag)))) (f 23 (j (l (d cZ af))) (f 24 (j (l (d (d (d al a1) cB) af))) (j (l (d eI (m (-5) 15))))))) (f 27 (f 26 (j (l eK)) aA) (f 28 (j c2) (f 29 (j fC) (j (o (l (d (p 5) ah)) (l (d bv P)))))))) (f 35 (f 32 (f 31 bZ (j cS)) (f 33 bc (f 34 bB cv))) (f 37 (f 36 (j (o (l (d am ax)) (l (d ay aC)))) (j fk)) (f 38 (j (o (l (d (d (d (d (d (d (d cj au) aw) ai) bD) ad) (m (2) 14)) ag)) (l (d (d (d (d (d (d (d aG ap) ao) S) aX) T) (m (-2) 14)) af)))) (f 39 bp bF))))))
+private def tblf2waL:=(pZB 20 (pZB 10 (pZB 5 (pZB 2 nPBE (pZB 3 nPAp (pZB 4 nPAX nPDK))) (pZB 7 nPCQ (pZB 8 nPBh (pZB 9 nPBi nPBb)))) (pZB 15 (pZB 12 (pZB 11 nP1 nPAL) (pZB 13 nPC4 (pZB 14 nPBc nPBd))) (pZB 17 (pZB 16 (pZL (pZQ nPC5)) nPCD) (pZB 18 nP8 (pZB 19 nPAu nPAY))))) (pZB 30 (pZB 25 (pZB 22 (pZB 21 nPBG (pZL (pZQ (pZA nPBw nPP)))) (pZB 23 (pZL (pZQ (pZA nPBk nPN))) (pZB 24 (pZL (pZQ (pZA (pZA (pZA nPT nP4) nPBB) nPN))) (pZL (pZQ (pZA nPDM (pZC (-5) 15))))))) (pZB 27 (pZB 26 (pZL (pZQ nPC8)) nPf) (pZB 28 (pZL nPBm) (pZB 29 (pZL nPDN) (pZL (pZO (pZQ (pZA (pZK 5) nPO)) (pZQ (pZA nPAa nPC)))))))) (pZB 35 (pZB 32 (pZB 31 nPAz (pZL nPBu)) (pZB 33 nPAN (pZB 34 nPAZ nPBJ))) (pZB 37 (pZB 36 (pZL (pZO (pZQ (pZA nPU nPc)) (pZQ (pZA nPd nPh)))) (pZL nPDO)) (pZB 38 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPBC nPa) nPb) nPQ) nPAe) nPK) (pZC (2) 14)) nPP)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPk nPW) nPV) nPE) nP2) nPD) (pZC (-2) 14)) nPN)))) (pZB 39 nPAO nPAf))))))
 private theorem certf2waL (c:Int.Internal.Linear.Context) (h:present c tblf2waL) : False :=
- peelFalse c tblf2waL
-  (pC 20838 10 0x73892706a012618a7ae7080d15009eb250334caf9239c53089616726414c2198598a016db83384990463c9242814128d22a013d83b8ce14e12c940a994c8b07316c2ca9048503308706a7d6d81a7ae348a804f498708c5382caf924850335d610069d10d22a013e0a2ce498a5ce118a7a8595f3490a064c86298429f7aa731856ba9904631e242e880d0d22c613e0a2ce410a60e13dace16435d2c6221858d1090a0661094c4618a7aae894b9c2034348a804f592f3385242819aeadb816c21403a2034348a804f79a930e118a80595f2623a63ce0d4fbd74a6628c570af1f425000698e0d22a013d262db40ce0ce498a60595e534c52db828d7587255118e0c0d0d22a013d4ba06392f4b3912e0d4f9c26bac7a05ac93149544601a1a454027a067c59c26e2490a055b6c1dc19c1034348b041469e931e7289314f50b2be692140cc212998a7aab6d4fb83382a13858494cb035063902cc53d559aa7dc19c1589c2c07ce0d8f2847ae94cc518ae15e3a70d80d18a111c2b4)
+ sumFalse c tblf2waL
+  (WD 26 (jI 132227 0x60ca) (WD 27 (WD 28 (WD 29 (WD 30 (jI 398471 0x158106814093) (WD 31 (WD 32 (jI 394124 0x612991a8a248405641) (WD 33 (jI 263051 0x133685011c0008b21) (jI 664466 0x8c1e036c609818beb0c7102128934fe61))) (jI 803473 0x219805585003c95f6c591160410932a9e22))) (jI 934545 0x79331c19c223c9fae1c797220e6357e81)) (jI 533135 0x488c20078bee35906657c0cc)) (WD 33 (WD 31 (WD 30 (jI 263303 0x9810581b3) (WD 29 (WD 34 (jI 803730 0x238f3c1920c04c0bc4c0c700c30005c64f4638) (jI 660368 0xec77a012c965507984a2582c3a5f62)) (WD 34 (WD 35 (WS 13 3 0x4119074820) (WD 36 (jI 918416 0x98098b21ea4218a1202022dd94e8487644b3d512) (jI 668808 0xa28c6180a2a0511c6))) (jI 926354 0x6f96684bec2525017a3ee305ee42b2ae803c6e)))) (jI 795280 0x5356803d798499447dc6b2152ad8f86e)) (WD 36 (WD 37 (jI 132231 0x788708442) (jI 398223 0x4157d89bcc25272a6300f8)) (WD 38 (WS 14 3 0x204c2120818) (WD 39 (WS 13 3 0x4139098824) (jI 529039 0x1e03381123b1420b8a60a4)))))))
   h (by decide +kernel)
 theorem xf2wa74
  (ft:Frame 2 0 i b v k r e w g a z u n D)
  (mid:Middle69 i v k r e w g a)
- (flat:g=4 -> z=0 -> u=0 -> 2<=D /\ (4<=n -> 6<=D)) :
- 0<=12*k+3*r-e-6*w-3*g+25*i-7*b-18*v+a-(a%2)+2*(1*D)+2*(g-g%8) := by
+ (flat:g=4 → z=0 → u=0 → 2≤D ∧ (4≤n → 6≤D)) :
+ 0≤12*k+3*r-e-6*w-3*g+25*i-7*b-18*v+a-(a%2)+2*(1*D)+2*(g-g%8) := by
  obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩:=ft
  obtain ⟨sh,mth,msm,ml⟩:=mid
  norm_num at cs ord gd zd
  by_contra! bad
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
- .have sm:=msm g0
+ ·have sm:=msm g0
   have thr:=mth g0
-  have f0:=ii
-  have f1:=_ph_bi1 bi
-  have f2:=_ph_eu1 eu
-  have f3:=_ph_er1 er
-  have f4:=_ph_er2 er
-  have f5:=rn
-  have f6:=_ph_ki ki
-  have f7:=_ph_so1 so
-  have f8:=an
-  have f9:=_ph_d4b zd
-  have f10:=_ph_d4a zd
-  have f11:=_ph_o1a ord
-  have f12:=_ph_o1b ord
-  have f13:=_ph_lo1 lo
-  have f14:=_d u
-  have f15:=_d a
-  have f16:=_h g
-  have f17:=_ph_z0 g0
-  have f18:=_ph_zz g0
-  have f19 : 0 <= i+r+(-w) := by clear * - wi;omega
-  have f20 : 0 <= (-1)+(-2)*(a/2)+(-2)*D+(-16)*(g/8)+(7)*b+e+(3)*g+(-25)*i+(-12)*k+(-3)*r+(18)*v+(6)*w := by clear * - bad g0;omega
-  have f21:=_a (a/2)
-  have f22:=_a (g/8)
-  have f23:=_a ((r-e)/2)
-  have f24:=_a D
-  have f25:=_b k
-  have f26 : (0 <= (u/2)+(-2)*(z/4) \/ 0 <= (-1)+(-(u/2))+(2)*(z/4)) := by clear * - ;omega
-  exact certf2waA (f 8 (f 4 (f 2 (f 1 (j (a/2)) (j D)) (f 3 (j (g/8)) (j ((r-e)/2)))) (f 6 (f 5 (j (u/2)) (j (z/4))) (f 7 (j a) (j b)))) (f 12 (f 10 (f 9 (j e) (j g)) (f 11 (j i) (j k))) (f 14 (f 13 (j r) (j u)) (f 15 (j v) (f 16 (j w) (j z)))))) (_zz4 (_zz6 f0 f1 f2 f3 f4 f5) (_zz7 f6 f7 f8 f9 f10 f11 f12) (_zz7 f13 f14 f15 f16 f17 f18 f19) (_zz7 f20 f21 f22 f23 f24 f25 f26))
- .have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_eu1 eu
-  have f5:=_ph_er1 er
-  have f6:=_ph_er2 er
-  have f7:=_ph_so1 so
-  have f8:=an
-  have f9:=zn
-  have f10:=_ph_d4a gd
-  have f11:=_ph_o1a ord
-  have f12:=_ph_o1b ord
-  have f13:=_ph_lo1 lo
-  have f14:=_d u
-  have f15:=_d a
-  have f16:=_ph_d4c gd
-  have f17:=_ph_g4a ge gd
-  have f18:=_ph_g4c ge gd
-  have f19:=_ph_zz zz
-  have f20 : 0 <= (-g)+r := by clear * - far;omega
-  have f21 : (0 <= (-5)*g+(4)*r \/ 0 <= (-2)*g+r+w) := by clear * - far;omega
-  have f22 : (0 <= i+r+(-w) \/ 0 <= a+(2)*g+(-r)+(-w)) := by clear * - far;omega
-  have f23 : 0 <= (-1)+(-2)*(a/2)+(-2)*D+(-16)*(g/8)+(7)*b+e+(3)*g+(-25)*i+(-12)*k+(-3)*r+(18)*v+(6)*w := by clear * - bad ge;omega
-  have f24:=_a (a/2)
-  have f25:=_c 1 (-2) ((r-e)/2) rfl
-  have f26:=_c 3 (-4) w rfl
-  have f27:=_c 1 (-2) u rfl
-  have f28:=_b (u/2)
-  have f29:=_c 2 (-3) k rfl
-  have f30:=_c 1 (-2) (g/4) rfl
-  have f31:=_b (a/2)
-  exact certf2waB (f 8 (f 4 (f 2 (f 1 (j (a/2)) (j D)) (f 3 (j (g/4)) (j (g/8)))) (f 6 (f 5 (j ((r-e)/2)) (j (u/2))) (f 7 (j a) (j b)))) (f 12 (f 10 (f 9 (j e) (j g)) (f 11 (j i) (j k))) (f 14 (f 13 (j r) (j u)) (f 15 (j v) (f 16 (j w) (j z)))))) (_zz4 (_zz8 f0 f1 f2 f3 f4 f5 f6 f7) (_zz8 f8 f9 f10 f11 f12 f13 f14 f15) (_zz8 f16 f17 f18 f19 f20 f21 f22 f23) (_zz8 f24 f25 f26 f27 f28 f29 f30 f31))
- .have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_eu1 eu
-  have f5:=_ph_er1 er
-  have f6:=_ph_er2 er
-  have f7:=rn
-  have f8:=_ph_so1 so
-  have f9:=an
-  have f10:=zn
-  have f11:=_ph_d4a gd
-  have f12:=_ph_o1a ord
-  have f13:=_ph_o1b ord
-  have f14:=_d a
-  have f15:=_ph_d4c gd
-  have f16:=_ph_g4a ge gd
-  have f17:=_ph_g4c ge gd
-  have f18:=_ph_zz zz
-  have f19 : 0 <= u := by clear * - near;omega
-  have f20 : 0 <= (-u) := by clear * - near;omega
-  have f21 : (0 <= (-a)+(-2)*g+n+r+w \/ 0 <= (-2)*g+i+(2)*n+r) := by clear * - near;omega
-  have f22 : 0 <= D+(-g)+i+r := by clear * - near;omega
-  have f23 : (0 <= 3+(-g) \/ (0 <= (-5)+g \/ (0 <= (-1)+z \/ (0 <= (-1)+(-z) \/ (0 <= 3+(-n) \/ 0 <= (-6)+D))))) := by clear * - flat near;by_contra! tmp;obtain ⟨d2,d6⟩:=flat (by omega) (by omega) (by omega);first|omega|have:=d6 (by omega);omega
-  have f24 : (0 <= 3+(-g) \/ (0 <= (-5)+g \/ (0 <= (-1)+z \/ (0 <= (-1)+(-z) \/ 0 <= (-2)+D)))) := by clear * - flat near;by_contra! tmp;obtain ⟨d2,d6⟩:=flat (by omega) (by omega) (by omega);first|omega|have:=d6 (by omega);omega
-  have f25 : 0 <= (-1)+(-2)*(a/2)+(-2)*D+(-16)*(g/8)+(7)*b+e+(3)*g+(-25)*i+(-12)*k+(-3)*r+(18)*v+(6)*w := by clear * - bad ge;omega
-  have f26:=_a (a/2)
-  have f27:=_b i
-  have f28:=_a ((r-e)/2)
-  have f29:=_c 1 (-2) (g/4) rfl
-  have f30:=_c 1 (-2) ((r-e)/2) rfl
-  have f31:=_b k
-  have f32:=_c 1 (-2) w rfl
-  have f33:=_b v
-  exact certf2waT (f 8 (f 4 (f 2 (f 1 (j (a/2)) (j D)) (f 3 (j (g/4)) (j (g/8)))) (f 6 (f 5 (j ((r-e)/2)) (j a)) (f 7 (j b) (j e)))) (f 12 (f 10 (f 9 (j g) (j i)) (f 11 (j k) (j n))) (f 14 (f 13 (j r) (j u)) (f 15 (j v) (f 16 (j w) (j z)))))) (_zz4 (_zz8 f0 f1 f2 f3 f4 f5 f6 f7) (_zz8 f8 f9 f10 f11 f12 f13 f14 ⟨f15,f16⟩) (_zz8 f17 f18 f19 f20 f21 f22 f23 f24) (_zz8 f25 f26 f27 f28 f29 f30 f31 ⟨f32,f33⟩))
- .have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=en
-  have f6:=_ph_eu1 eu
-  have f7:=_ph_er1 er
-  have f8:=_ph_er2 er
-  have f9:=_ph_so1 so
-  have f10:=an
-  have f11:=zn
-  have f12:=_ph_d4a gd
-  have f13:=_ph_o1a ord
-  have f14:=_ph_o1b ord
-  have f15:=_ph_lo1 lo
-  have f16:=_d u
-  have f17:=_d a
-  have f18:=_ph_d4c gd
-  have f19:=_ph_g4a ge gd
-  have f20:=_ph_zz zz
-  have f21 : 0 <= (-a)+(-2)*g+r+w := by clear * - high;omega
-  have f22 : 0 <= a+(2)*g+(-r)+(-w) := by clear * - high;omega
-  have f23 : 0 <= i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
-  have f24 : 0 <= 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
-  have f25 : 0 <= (-1)+(-2)*(a/2)+(-2)*D+(-16)*(g/8)+(7)*b+e+(3)*g+(-25)*i+(-12)*k+(-3)*r+(18)*v+(6)*w := by clear * - bad ge;omega
-  have f26:=_a (a/2)
-  have f27:=_c 2 (-3) k rfl
-  have f28:=_c 4 (-5) r rfl
-  have f29:=_c 5 (-6) u rfl
-  have f30:=_c 2 (-3) r rfl
-  have f31:=_b i
-  have f32:=_b (u/2)
-  have f33:=_c 1 (-2) ((r-e)/2) rfl
-  have f34:=_b v
-  have f35:=_c 2 (-3) (u/2) rfl
-  have f36:=_c 4 (-5) g rfl
-  have f37 : (0 <= (-1)+(-(a/2))+((r-e)/2)+b+(-g)+(-2)*i+(-k)+(2)*v+w \/ 0 <= (a/2)+(-((r-e)/2))+(-b)+g+(2)*i+k+(-2)*v+(-w)) := by clear * - ;omega
-  have f38:=_c 1 (-2) (g/4) rfl
-  have f39:=_b (g/8)
-  exact certf2waL (f 8 (f 4 (f 2 (f 1 (j (a/2)) (j D)) (f 3 (j (g/4)) (j (g/8)))) (f 6 (f 5 (j ((r-e)/2)) (j (u/2))) (f 7 (j a) (j b)))) (f 12 (f 10 (f 9 (j e) (j g)) (f 11 (j i) (j k))) (f 14 (f 13 (j r) (j u)) (f 15 (j v) (f 16 (j w) (j z)))))) (_zz8 (_zz5 f0 f1 f2 f3 f4) (_zz5 f5 f6 f7 f8 f9) (_zz5 f10 f11 f12 f13 f14) (_zz5 f15 f16 f17 f18 f19) (_zz5 f20 f21 f22 f23 f24) (_zz5 f25 f26 f27 f28 f29) (_zz5 f30 f31 f32 f33 f34) (_zz5 f35 f36 f37 f38 f39))
-private def tblf2wbA:=(f 23 (f 11 (f 5 (f 2 (f 1 bf aP) (f 3 dj (f 4 aV cE))) (f 8 (f 6 bx (f 7 bd (j (l (d (d bL aa) P))))) (f 9 (j (l (d (d bA W) ah))) (f 10 aT fK)))) (f 17 (f 14 (f 12 dm (f 13 aY (j (l (d bM aE))))) (f 15 (j (l (d (m (4) 5) aF))) (f 16 c8 cO))) (f 20 (f 18 a8 (f 19 (j (l (d (d ar (m (4) 4)) ab))) (j (l (d (d (p 7) (m (8) 1)) ai))))) (f 21 (j (o (l (d (d aR P) cC)) (l (d (d (d (d aa S) T) P) ac)))) (f 22 a3 (j bK)))))) (f 34 (f 28 (f 25 (f 24 (j (o (l ak) (l (d L ak)))) (j (o bq (l cD)))) (f 26 (j (l (d (d cb W) ab))) (f 27 (j (l (d (d (d U cx) aa) ae))) df))) (f 31 (f 29 (j (o (l (d (d K (m (-4) 4)) ae)) (l al))) (f 30 (j (o (l (d (d am (m (4) 4)) ab)) (l (d U al)))) (j (l (d (d (d (d (d (d (d (d (d (d a9 (m (-16) 1)) (m (7) 7)) bN) b8) (m (-6) 10)) (m (-24) 11)) (m (-8) 12)) cK) (m (16) 15)) bU))))) (f 32 cp (f 33 (j cQ) aA)))) (f 40 (f 37 (f 35 (j eT) (f 36 (j (o (l (d c1 (s 2))) (l (d aM (q 2))))) (j (o (l (d (d (d (d (d (d dZ a4) bh) W) b5) cN) bl)) (l (d (d (d (d (d (d (q 2) aS) bo) aa) aR) a1) b9)))))) (f 38 (j (o (l (d (d cg (m (-3) 4)) ae)) (l (d (d dI (m (3) 4)) ab)))) (f 39 (j dc) (j (o (l (d (d (d c1 T) L) b9)) (l (d (d (d aM ad) V) bl))))))) (f 43 (f 41 (j (o (l (d (d (d (d (d aM aJ) ax) ad) V) ag)) (l (d (d (d (d (d c1 aB) aC) T) L) af)))) (f 42 (j (o (l (d (d (d (d (d (d K aB) (m (-3) 5)) b5) ah) ae) ak)) (l (d (d (d (d (d aJ (m (3) 5)) aR) P) ab) ac)))) a5)) (f 44 (j (o (l (d au ax)) (l (d bO aC)))) (f 45 cm (j (o (l (d (d (d (d (d (d bW au) ax) ai) ad) V) ag)) (l (d (d (d (d (d (d cF ap) aC) S) T) L) af))))))))))
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f2 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f3 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f4 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f5 : 0 ≤ r := by clear * - rn;omega
+  have f6 : 0 ≤ i+k := by clear * - ki;omega
+  have f7 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f8 : 0 ≤ a := by clear * - an;omega
+  have f9 : 0 ≤ (-4)*(z/4)+z := by clear * - zd;omega
+  have f10 : 0 ≤ (4)*(z/4)+(-z) := by clear * - zd;omega
+  have f11 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f12 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f13 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f14 : 0 ≤ 1+(2)*(u/2)+(-u) := _p84x0_dm2 _
+  have f15 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f16 : 0 ≤ 7+(8)*(g/8)+(-g) := _p84x0_dm8 _
+  have f17 : 0 ≤ g := by clear * - g0;omega
+  have f18 : 0 ≤ (-g) := by clear * - g0;omega
+  have f19 : 0 ≤ i+r+(-w) := by clear * - wi;omega
+  have f20 : 0 ≤ (-1)+(-2)*(a/2)+(-2)*D+(-16)*(g/8)+(7)*b+e+(3)*g+(-25)*i+(-12)*k+(-3)*r+(18)*v+(6)*w := by clear * - bad g0;omega
+  have f21 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f22 : (0 ≤ (-1)+(-(g/8)) ∨ 0 ≤ (g/8)) := _p84x0_c0 _
+  have f23 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := _p84x0_c0 _
+  have f24 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := _p84x0_c0 _
+  have f25 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := _p84x0_c1 _
+  have f26 : (0 ≤ (u/2)+(-2)*(z/4) ∨ 0 ≤ (-1)+(-(u/2))+(2)*(z/4)) := by clear * - ;omega
+  exact certf2waA (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/8)) (pZL ((r-e)/2)))) (pZB 6 (pZB 5 (pZL (u/2)) (pZL (z/4))) (pZB 7 (pZL a) (pZL b)))) (pZB 12 (pZB 10 (pZB 9 (pZL e) (pZL g)) (pZB 11 (pZL i) (pZL k))) (pZB 14 (pZB 13 (pZL r) (pZL u)) (pZB 15 (pZL v) (pZB 16 (pZL w) (pZL z)))))) ⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨⟨f9,f10⟩,⟨f11,f12⟩⟩⟩⟩,⟨⟨⟨f13,⟨f14,f15⟩⟩,⟨⟨f16,f17⟩,⟨f18,f19⟩⟩⟩,⟨⟨f20,⟨f21,f22⟩⟩,⟨⟨f23,f24⟩,⟨f25,f26⟩⟩⟩⟩⟩
+ ·have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f7 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f8 : 0 ≤ a := by clear * - an;omega
+  have f9 : 0 ≤ z := by clear * - zn;omega
+  have f10 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f11 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f12 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f13 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f14 : 0 ≤ 1+(2)*(u/2)+(-u) := _p84x0_dm2 _
+  have f15 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f16 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f17 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f18 : 0 ≤ (-1)+(g/4) := by clear * - ge gd;omega
+  have f19 : 0 ≤ (-z) := by clear * - zz;omega
+  have f20 : 0 ≤ (-g)+r := by clear * - far;omega
+  have f21 : (0 ≤ (-5)*g+(4)*r ∨ 0 ≤ (-2)*g+r+w) := by clear * - far;omega
+  have f22 : (0 ≤ i+r+(-w) ∨ 0 ≤ a+(2)*g+(-r)+(-w)) := by clear * - far;omega
+  have f23 : 0 ≤ (-1)+(-2)*(a/2)+(-2)*D+(-16)*(g/8)+(7)*b+e+(3)*g+(-25)*i+(-12)*k+(-3)*r+(18)*v+(6)*w := by clear * - bad ge;omega
+  have f24 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f25 : (0 ≤ 1+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := _p84x0_ck 1 (-2) _ rfl
+  have f26 : (0 ≤ 3+(-w) ∨ 0 ≤ (-4)+w) := _p84x0_ck 3 (-4) _ rfl
+  have f27 : (0 ≤ 1+(-u) ∨ 0 ≤ (-2)+u) := _p84x0_ck 1 (-2) _ rfl
+  have f28 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := _p84x0_c1 _
+  have f29 : (0 ≤ 2+(-k) ∨ 0 ≤ (-3)+k) := _p84x0_ck 2 (-3) _ rfl
+  have f30 : (0 ≤ 1+(-(g/4)) ∨ 0 ≤ (-2)+(g/4)) := _p84x0_ck 1 (-2) _ rfl
+  have f31 : (0 ≤ (-(a/2)) ∨ 0 ≤ (-1)+(a/2)) := _p84x0_c1 _
+  exact certf2waB (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/4)) (pZL (g/8)))) (pZB 6 (pZB 5 (pZL ((r-e)/2)) (pZL (u/2))) (pZB 7 (pZL a) (pZL b)))) (pZB 12 (pZB 10 (pZB 9 (pZL e) (pZL g)) (pZB 11 (pZL i) (pZL k))) (pZB 14 (pZB 13 (pZL r) (pZL u)) (pZB 15 (pZL v) (pZB 16 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,f15⟩⟩⟩⟩,⟨⟨⟨⟨f16,f17⟩,⟨f18,f19⟩⟩,⟨⟨f20,f21⟩,⟨f22,f23⟩⟩⟩,⟨⟨⟨f24,f25⟩,⟨f26,f27⟩⟩,⟨⟨f28,f29⟩,⟨f30,f31⟩⟩⟩⟩⟩
+ ·have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f7 : 0 ≤ r := by clear * - rn;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ a := by clear * - an;omega
+  have f10 : 0 ≤ z := by clear * - zn;omega
+  have f11 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f12 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f13 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f14 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f15 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f16 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f17 : 0 ≤ (-1)+(g/4) := by clear * - ge gd;omega
+  have f18 : 0 ≤ (-z) := by clear * - zz;omega
+  have f19 : 0 ≤ u := by clear * - near;omega
+  have f20 : 0 ≤ (-u) := by clear * - near;omega
+  have f21 : (0 ≤ (-a)+(-2)*g+n+r+w ∨ 0 ≤ (-2)*g+i+(2)*n+r) := by clear * - near;omega
+  have f22 : 0 ≤ D+(-g)+i+r := by clear * - near;omega
+  have f23 : (0 ≤ 3+(-g) ∨ (0 ≤ (-5)+g ∨ (0 ≤ (-1)+z ∨ (0 ≤ (-1)+(-z) ∨ (0 ≤ 3+(-n) ∨ 0 ≤ (-6)+D))))) := by clear * - flat near;by_contra! tmp;obtain ⟨d2,d6⟩:=flat (by omega) (by omega) (by omega);first|omega|have:=d6 (by omega);omega
+  have f24 : (0 ≤ 3+(-g) ∨ (0 ≤ (-5)+g ∨ (0 ≤ (-1)+z ∨ (0 ≤ (-1)+(-z) ∨ 0 ≤ (-2)+D)))) := by clear * - flat near;by_contra! tmp;obtain ⟨d2,d6⟩:=flat (by omega) (by omega) (by omega);first|omega|have:=d6 (by omega);omega
+  have f25 : 0 ≤ (-1)+(-2)*(a/2)+(-2)*D+(-16)*(g/8)+(7)*b+e+(3)*g+(-25)*i+(-12)*k+(-3)*r+(18)*v+(6)*w := by clear * - bad ge;omega
+  have f26 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f27 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := _p84x0_c1 _
+  have f28 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := _p84x0_c0 _
+  have f29 : (0 ≤ 1+(-(g/4)) ∨ 0 ≤ (-2)+(g/4)) := _p84x0_ck 1 (-2) _ rfl
+  have f30 : (0 ≤ 1+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := _p84x0_ck 1 (-2) _ rfl
+  have f31 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := _p84x0_c1 _
+  have f32 : (0 ≤ 1+(-w) ∨ 0 ≤ (-2)+w) := _p84x0_ck 1 (-2) _ rfl
+  have f33 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := _p84x0_c1 _
+  exact certf2waT (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/4)) (pZL (g/8)))) (pZB 6 (pZB 5 (pZL ((r-e)/2)) (pZL a)) (pZB 7 (pZL b) (pZL e)))) (pZB 12 (pZB 10 (pZB 9 (pZL g) (pZL i)) (pZB 11 (pZL k) (pZL n))) (pZB 14 (pZB 13 (pZL r) (pZL u)) (pZB 15 (pZL v) (pZB 16 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,⟨f15,f16⟩⟩⟩⟩⟩,⟨⟨⟨⟨f17,f18⟩,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,f24⟩⟩⟩,⟨⟨⟨f25,f26⟩,⟨f27,f28⟩⟩,⟨⟨f29,f30⟩,⟨f31,⟨f32,f33⟩⟩⟩⟩⟩⟩
+ ·have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ e := by clear * - en;omega
+  have f6 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ z := by clear * - zn;omega
+  have f12 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f13 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f14 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f15 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f16 : 0 ≤ 1+(2)*(u/2)+(-u) := _p84x0_dm2 _
+  have f17 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f18 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f19 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f20 : 0 ≤ (-z) := by clear * - zz;omega
+  have f21 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - high;omega
+  have f22 : 0 ≤ a+(2)*g+(-r)+(-w) := by clear * - high;omega
+  have f23 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
+  have f24 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
+  have f25 : 0 ≤ (-1)+(-2)*(a/2)+(-2)*D+(-16)*(g/8)+(7)*b+e+(3)*g+(-25)*i+(-12)*k+(-3)*r+(18)*v+(6)*w := by clear * - bad ge;omega
+  have f26 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f27 : (0 ≤ 2+(-k) ∨ 0 ≤ (-3)+k) := _p84x0_ck 2 (-3) _ rfl
+  have f28 : (0 ≤ 4+(-r) ∨ 0 ≤ (-5)+r) := _p84x0_ck 4 (-5) _ rfl
+  have f29 : (0 ≤ 5+(-u) ∨ 0 ≤ (-6)+u) := _p84x0_ck 5 (-6) _ rfl
+  have f30 : (0 ≤ 2+(-r) ∨ 0 ≤ (-3)+r) := _p84x0_ck 2 (-3) _ rfl
+  have f31 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := _p84x0_c1 _
+  have f32 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := _p84x0_c1 _
+  have f33 : (0 ≤ 1+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := _p84x0_ck 1 (-2) _ rfl
+  have f34 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := _p84x0_c1 _
+  have f35 : (0 ≤ 2+(-(u/2)) ∨ 0 ≤ (-3)+(u/2)) := _p84x0_ck 2 (-3) _ rfl
+  have f36 : (0 ≤ 4+(-g) ∨ 0 ≤ (-5)+g) := _p84x0_ck 4 (-5) _ rfl
+  have f37 : (0 ≤ (-1)+(-(a/2))+((r-e)/2)+b+(-g)+(-2)*i+(-k)+(2)*v+w ∨ 0 ≤ (a/2)+(-((r-e)/2))+(-b)+g+(2)*i+k+(-2)*v+(-w)) := by clear * - ;omega
+  have f38 : (0 ≤ 1+(-(g/4)) ∨ 0 ≤ (-2)+(g/4)) := _p84x0_ck 1 (-2) _ rfl
+  have f39 : (0 ≤ (-(g/8)) ∨ 0 ≤ (-1)+(g/8)) := _p84x0_c1 _
+  exact certf2waL (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/4)) (pZL (g/8)))) (pZB 6 (pZB 5 (pZL ((r-e)/2)) (pZL (u/2))) (pZB 7 (pZL a) (pZL b)))) (pZB 12 (pZB 10 (pZB 9 (pZL e) (pZL g)) (pZB 11 (pZL i) (pZL k))) (pZB 14 (pZB 13 (pZL r) (pZL u)) (pZB 15 (pZL v) (pZB 16 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,⟨f3,f4⟩⟩⟩,⟨⟨f5,f6⟩,⟨f7,⟨f8,f9⟩⟩⟩⟩,⟨⟨⟨f10,f11⟩,⟨f12,⟨f13,f14⟩⟩⟩,⟨⟨f15,f16⟩,⟨f17,⟨f18,f19⟩⟩⟩⟩⟩,⟨⟨⟨⟨f20,f21⟩,⟨f22,⟨f23,f24⟩⟩⟩,⟨⟨f25,f26⟩,⟨f27,⟨f28,f29⟩⟩⟩⟩,⟨⟨⟨f30,f31⟩,⟨f32,⟨f33,f34⟩⟩⟩,⟨⟨f35,f36⟩,⟨f37,⟨f38,f39⟩⟩⟩⟩⟩⟩
+private def tblf2wbA:=(pZB 23 (pZB 11 (pZB 5 (pZB 2 (pZB 1 nPAP nPv) (pZB 3 nPCT (pZB 4 nPz nPBx))) (pZB 8 (pZB 6 nPAd (pZB 7 nPAG (pZL (pZQ (pZA (pZA nPAg nPH) nPC))))) (pZB 9 (pZL (pZQ (pZA (pZA nPAh nPI) nPO))) (pZB 10 nPy nPDP)))) (pZB 17 (pZB 14 (pZB 12 nPCU (pZB 13 nP1 (pZL (pZQ (pZA nPAT nPj))))) (pZB 15 (pZL (pZQ (pZA (pZC (4) 5) nPl))) (pZB 16 nPBy nPBz))) (pZB 20 (pZB 18 nP8 (pZB 19 (pZL (pZQ (pZA (pZA nPX (pZC (4) 4)) nPM))) (pZL (pZQ (pZA (pZA (pZK 7) (pZC (8) 1)) nPQ))))) (pZB 21 (pZL (pZO (pZQ (pZA (pZA nPu nPC) nPBL)) (pZQ (pZA (pZA (pZA (pZA nPH nPE) nPD) nPC) nPJ)))) (pZB 22 nP9 (pZL nPAV)))))) (pZB 34 (pZB 28 (pZB 25 (pZB 24 (pZL (pZO (pZQ nPR) (pZQ (pZA nPB nPR)))) (pZL (pZO nPAQ (pZQ nPBl)))) (pZB 26 (pZL (pZQ (pZA (pZA nPBM nPI) nPM))) (pZB 27 (pZL (pZQ (pZA (pZA (pZA nPF nPBN) nPH) nPL))) nPCV))) (pZB 31 (pZB 29 (pZL (pZO (pZQ (pZA (pZA nPA (pZC (-4) 4)) nPL)) (pZQ nPT))) (pZB 30 (pZL (pZO (pZQ (pZA (pZA nPU (pZC (4) 4)) nPM)) (pZQ (pZA nPF nPT)))) (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPAA (pZC (-16) 1)) (pZC (7) 7)) nPAb) nPAy) (pZC (-6) 10)) (pZC (-24) 11)) (pZC (-8) 12)) nPB0) (pZC (16) 15)) nPA0))))) (pZB 32 nPBD (pZB 33 (pZL nPBf) nPf)))) (pZB 40 (pZB 37 (pZB 35 (pZL nPDQ) (pZB 36 (pZL (pZO (pZQ (pZA nPB1 (pZV 2))) (pZQ (pZA nPp (pZD 2))))) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA nPCE nP7) nPAJ) nPI) nPA1) nPB2) nPAR)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZD 2) nPx) nPAK) nPH) nPu) nP4) nPA2)))))) (pZB 38 (pZL (pZO (pZQ (pZA (pZA nPBO (pZC (-3) 4)) nPL)) (pZQ (pZA (pZA nPCW (pZC (3) 4)) nPM)))) (pZB 39 (pZL nPCY) (pZL (pZO (pZQ (pZA (pZA (pZA nPB1 nPD) nPB) nPA2)) (pZQ (pZA (pZA (pZA nPp nPK) nPG) nPAR))))))) (pZB 43 (pZB 41 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA nPp nPo) nPc) nPK) nPG) nPP)) (pZQ (pZA (pZA (pZA (pZA (pZA nPB1 nPg) nPh) nPD) nPB) nPN)))) (pZB 42 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA nPA nPg) (pZC (-3) 5)) nPA1) nPO) nPL) nPR)) (pZQ (pZA (pZA (pZA (pZA (pZA nPo (pZC (3) 5)) nPu) nPC) nPM) nPJ)))) nPAD)) (pZB 44 (pZL (pZO (pZQ (pZA nPa nPc)) (pZQ (pZA nPAt nPh)))) (pZB 45 nPBP (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA nPA3 nPa) nPc) nPQ) nPK) nPG) nPP)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA nPBs nPW) nPh) nPE) nPD) nPB) nPN))))))))))
+private def bKB:=tree85 WD (fun _=>((fun t=>jI (t%268435456) (t >>> 28)) 0)) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(WS 13 3)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 6 1 1
 private theorem certf2wbA (c:Int.Internal.Linear.Context) (h:present c tblf2wbA) : False :=
- peelFalse c tblf2wbA
-  (pS 28 (pS 31 (pC 16721 1 0x26a3f12785) (pS 32 (pC 16737 1 0x6925040c31185) (pS 33 (pC 12641 1 0x871822385) (pS 23 (pC 20838 14 0x1601c26c417c10a9b4acc2d0324f615601c20be0854eb584acc2d0324f6142fb581468188230ad88a6c1761eb28e112b1caf2c340a3042a6d2b2077b619f25603c40ce4ac7439c43228ce0c4e816d1d88b0a18958017d2b14d6b0f10968e581e85051821536709dd796bd47f35f605f4aac9d0292d738d5227248616d3584ac815603ec64c17c10a9b82870967b0b6272c078817d9392b1d0e710c8a338313a05b47690c285f146b0193821536959aa207384a3d859ca19336210eb0031b9929b03df41c2042a6d2b34af752f1332b2c073a395b121910e7083182153695985b0f616505f40a3a1ac0a4288c2d05947047239a89d02da39c8616446742810334758017dec256828e659444d042a74e138af793f122810334758017dec414732ca22682153a958e138af793f12a1651c20bf05de58e8256e4a26b4f1100854ea5675421ef342f8a329cd250412b7b095a0a39c6203a186b0a539a492b7b1051ce3100be3a10d0a3588c2a8ad416005f146814e102153a95985b4751ec2c65947047239a89d02da39c8616436282e53587a065944ac72bd814817c10a9b4ac709e97be91890be4adec39c89cd4174a5642828010a9b384d6d19ec3e352b34940ab019305f042a6dec414384b3d85140f0c31a56732c98b435489a0854d9c26369cf63f0f9199482f8a3738365ec25668eb00b5b28042a6e0a1c271ec2c629c81495bd84ace71aa3100be3a146b0b42b0a0580c982f821536f612b35440e70967b0a8182fb9a146494b5b48042a6dec25682f13587aca38503d8545428095b9c64d139a385f042a6dec256820b50e13c2f616b05f45428e0bb99690ba5ec32889a0854da56384eebdc2cfc485f45428ca6b487864ae0bba561eb116930a4adce44e69217dec2e782082985ac17c51bc364ed25040e873513a0828a616750a8281a4a07581051ccb268a053939a70b49ec2ca0ce28db12071d105dccc4d042a6d2b1c271efa7e242f8e81468148930b402f8a3580c9c10a9b4acd51039c251ec2ce8d31439d1ca8186670b29651c11c8e6a2740b68e7218590e9844) (pC 20838 12 0x580709b105f042a6d2b30b40c93d850bed6051a06208c285f7b028d032e71d105dccc4d690a1f85140b002fbd864e81c74256828e662682153a709c7b1f894acd2502ac064c17c10a9b7b1050e12cf615e1ac00bec9ca6821256a6d2b41773ad3d031c271ec285f256f61ce44e6a0ba52b2141400854d9c26b68cf61f1a281e18634ace65931686a913410a9b384c6d39ec7e1f234ab4c74281603260be0854dbd84acd51039c259ec28a040cf0d6005f256e4993c4d68e0854da5681e709e7b0a8a85012b738c9a273470be0854dbd84ad0416a1c2785ec2d6454281ccb2629ad1d60068042a6d2b40f384d3d85a93144e0be28c7412b82ee4a26b4f410949850bef61739c1256e722740b69292185ac17c51bc364ed25040e84ad051cd44e590c2ce0be28c7412b82ee4a26b4f41094985256e72273490bef6173c10414c2d60be28de1b276928207439a89d0414530b39450786704a72cb6a0868439e3265f132182c00be28d029c2042a752b30b68ea3d850be28d6036240ef112b41473acb626821536709c57bc9f89580d89e21c2828c2d2b39d89e534368a3042a6d03bf2f61542555804b5ce0e86c4864519c2042a6e05b0f791f13682f8e81468148930b41651c11c8e6a2740b68e7218590ea344))))) (pC 16742 5 0x160454503842f8434e4ad85e8ea3d85d24a08186230b02c070a2a17c21a7256c2f4949ec2d49545f113c2be0858c111c2c2))
+ sumFalse c tblf2wbA
+  (WD 28 (WD 31 (jI 398723 0x7a4093) (WD 32 (jI 132484 0xd80046) (WD 33 (WS 13 3 0x4109044818) (WD 23 (bKB 0x2209043f004b4d5921c1880041245036ec1d087e0016891d5921c1880041245036f188e63c11800816140f7914255683abcab17c230248427440180136b06c11c1423d1a201063910c9e6289d3a5c46cb0292a008e8a49c4fa41f0014471c123d8b57e01ffc5a311218411ac1c4231f2b4b8dd4c45f27d2b90020a7221abe0a4e10d0060902802024502cefaf04f804a80b9301dc131c001007180fbce7a71ae6290023844315a058006138e079c774924056324067531800180e2c1b74e616e1852451984be83071b71b30800a338f095c9cbe2048074964958057ccf90a200288e342371b67801fc450040386049f29088022840081220117752235051fc5050f0211670f2f238727a209742e0014072013bff14243c08459c3cac861c9e902dd0b800501c804ef5a3ad36001117a0015600ce0a0604c204d4880310e442a750bad26f6a1071c73c74484808e010471a103aeb44d6a10734f1d20002380411c603ae99456005ec02be6929431001047160ebe5211004508010244022f22528acd7a8e2226038bf8195cb61307b239475f14088f6401ca722183d08d48fcc08c4082a00f0a4a9a24d0a60988028ce40257987827c0255e5c980ae0c131c001007180fb902529a4242082a34973d00850683100519c804ae3af09268048a48e796033898c000c071e10b8b968c5040e1c38f0e84a8041245838f30f0428f0095793220339463800200e301f78d4aa568f4b9e24578054109f101b11245212c59e200c33910a9f3c30d28304b1f008e4165f138c0f2396923480394e402c7a10c121ca21244be0213525c1c06423ca8aa842be401c072017bcead60240029abcf0c91c0e600c29180db9e73c51b9870c848030a4482ce715b761a19262063600c07160c3f56bc6674d909c400301c502cf3a811c2bb2f1e02404a3010e100da0608c55a3100721c8056e46006c8a0040b0a07b8ee92480ac6480cea63000301c5836f9e1920c0080b08073e5211004508010244022e4f) (bKB 0x4412087e00969ab2438310008248a06de3302398f046002058503de4509c636b6830007e1205c00807160c3a874c4a4118015804e2a022898c000c07200fbcc3c13e012af2e4c05706098e0008038c07deb09daf48b001069806d06322e186000519c7846f48fcc08c4082a00f0a4a9a24d0a60988028ce40257204a53484841054692e7a010a0d06200a3390095e61e0851e012af264406728c7000401c603ef52b7ddea086012e67963a8093c34a400411c8044f9e1869418258f804720b2f89c60791cb491a401ca720163acfce882212ce5b63a88d2000411c703cea2756c930039c4081108004048a059f39e20d704204704010122816770addcc1846124293006138c061e756c930039c4081108004048a059cf39e28dcc386424018522416738adbb0d0c931031b006038b061d6510642899a362c401812241777499456005ec02be6929431001047160ebc8a16943f013c982146820e28e5f2d38f5847ca92f400619c8056e27c04f5f080791c262bf37c912633109dc93cb59a3001ca720193a793c7c20240605186f809ecfa214400519c704ae46006c8a0040b0a07be5211004508010244022e31))))) (bKB 0x427d5201420987c00ad75634a4188004124583afb0008c0040b0806b9210fc00ad75614b41880041245036ef4812600c2b0606ba08482240c015e09))
   h (by decide +kernel)
-private def tblf2wbB:=(f 28 (f 14 (f 7 (f 3 (f 1 bf (f 2 aP dj)) (f 5 (f 4 aV cE) db)) (f 10 (f 8 fo (f 9 e0 dm)) e9)) (f 21 (f 17 (f 15 c8 (f 16 cO a8)) (f 19 (f 18 dg dk) (f 20 bE (j (o (l (d (d T P) ac)) (o (l (d (d (d (d aa a2) aR) P) cC)) (l (d (d (d fl (m (10) 11)) (m (8) 13)) (m (-10) 16))))))))) (f 24 (f 22 bu (f 23 bz bX)) (f 26 (f 25 cR (j (l (d ai P)))) (f 27 (j (o (l (d (d bg P) ak)) (l (d (d bg T) P)))) ed))))) (f 42 (f 35 (f 31 (f 29 eP (f 30 df (j eR))) (f 33 (f 32 (j fI) eB) (f 34 aA cw))) (f 38 (f 36 (j em) (f 37 bJ a5)) (f 40 (f 39 be (j fM)) (f 41 ca (j eL))))) (f 49 (f 45 (f 43 bZ (f 44 bc (j (o (l (d (p 6) ac)) (l (d bk ak)))))) (f 47 (f 46 (j fC) cm) (f 48 (j (o (l (d (d (d ap (m (3) 5)) W) ab)) (l (d (d (d dU (m (-3) 5)) aa) ae)))) b1))) (f 52 (f 50 (j (o (l (d aK ac)) (l (d aN ak)))) (f 51 (j (o (l (d (d (d aj (m (3) 4)) ax) ae)) (l (d (d (d U (m (-3) 4)) aC) ab)))) (j (o b7 (l bO))))) (f 54 (f 53 (j fA) (j (o (l (d (d (d (p 6) aJ) bj) ax)) (l (d (d (d bk aB) br) aC))))) (f 55 (j (o (l (d (p 5) V)) (l (d bv L)))) (j c0)))))))
+private def tblf2wbB:=(pZB 28 (pZB 14 (pZB 7 (pZB 3 (pZB 1 nPAP (pZB 2 nPv nPCT)) (pZB 5 (pZB 4 nPz nPBx) nPCQ)) (pZB 10 (pZB 8 nPDR (pZB 9 nPDS nPCU)) nPDT)) (pZB 21 (pZB 17 (pZB 15 nPBy (pZB 16 nPBz nP8)) (pZB 19 (pZB 18 nPCa nPCc) (pZB 20 nPAi (pZL (pZO (pZQ (pZA (pZA nPD nPC) nPJ)) (pZO (pZQ (pZA (pZA (pZA (pZA nPH nPAB) nPu) nPC) nPBL)) (pZQ (pZA (pZA (pZA nPDU (pZC (10) 11)) (pZC (8) 13)) (pZC (-10) 16))))))))) (pZB 24 (pZB 22 nPAY (pZB 23 nPAj nPA4)) (pZB 26 (pZB 25 nPB3 (pZL (pZQ (pZA nPQ nPC)))) (pZB 27 (pZL (pZO (pZQ (pZA (pZA nPAM nPC) nPR)) (pZQ (pZA (pZA nPAM nPD) nPC)))) nPDV))))) (pZB 42 (pZB 35 (pZB 31 (pZB 29 nPDX (pZB 30 nPCV (pZL nPDY))) (pZB 33 (pZB 32 (pZL nPDZ) nPDa) (pZB 34 nPf nPBT))) (pZB 38 (pZB 36 (pZL nPDb) (pZB 37 nPAk nPAD)) (pZB 40 (pZB 39 nPAI (pZL nPDc)) (pZB 41 nPBU (pZL nPDd))))) (pZB 49 (pZB 45 (pZB 43 nPAz (pZB 44 nPAN (pZL (pZO (pZQ (pZA (pZK 6) nPJ)) (pZQ (pZA nPAS nPR)))))) (pZB 47 (pZB 46 (pZL nPDN) nPBP) (pZB 48 (pZL (pZO (pZQ (pZA (pZA (pZA nPW (pZC (3) 5)) nPI) nPM)) (pZQ (pZA (pZA (pZA nPCd (pZC (-3) 5)) nPH) nPL)))) nPA5))) (pZB 52 (pZB 50 (pZL (pZO (pZQ (pZA nPq nPJ)) (pZQ (pZA nPs nPR)))) (pZB 51 (pZL (pZO (pZQ (pZA (pZA (pZA nPS (pZC (3) 4)) nPc) nPL)) (pZQ (pZA (pZA (pZA nPF (pZC (-3) 4)) nPh) nPM)))) (pZL (pZO nPAx (pZQ nPAt))))) (pZB 54 (pZB 53 (pZL nPDe) (pZL (pZO (pZQ (pZA (pZA (pZA (pZK 6) nPo) nPAH) nPc)) (pZQ (pZA (pZA (pZA nPAS nPg) nPAU) nPh))))) (pZB 55 (pZL (pZO (pZQ (pZA (pZK 5) nPG)) (pZQ (pZA nPAa nPB)))) (pZL nPB4)))))))
+private def bKC:=tree85 WD (fun _=>(WS 12 2 0)) (fun i=>[(WS 12 2),(WS 13 3),(WS 14 3),((fun t=>jI (t%268435456) (t >>> 28)))].getD i (WS 12 2)) (WS 12 2) 6 1 2
 private theorem certf2wbB (c:Int.Internal.Linear.Context) (h:present c tblf2wbB) : False :=
- peelFalse c tblf2wbB
-  (pS 26 (pS 30 (pS 31 (pC 16721 1 0x13f0ab85) (pS 31 (pC 16742 3 0x315812638410d3bac92784c0ca418597c6210dc2c40858a110c2c2) (pS 33 (pC 12641 1 0x871422185) (pS 35 (pS 36 (pS 31 (pC 20838 3 0x73e5a047b0a5a11292472443985a089471a5509ad21e19c1042a7449b9f897069872c97a0c2ca) (pC 20838 21 0x2c04aa134e102153ed6449b0940ca41851e0b98e102153a24d26b096b281d4830a955ac8f040c41185c0189263591c6818a230a5ddd922f0c43c126b475800854ebd812715e0a30f38508c6c1e4a252eeebc310f049ad1d6002153af6049c57828c3ce1413968312a1603c44305ddd78f00c4d1c10a9d12715e0a30f49a70a09cb41895038d03177858e499b44b69081d85dcfb90c0f026ae719b3478af03d731c15a6ffa4e27620673e4bc6730b78312251e0935a3ac07dccb410a9d82824ce135b0614312251e0935a3ac07dccb410a9d82824ce135061542c0858d5196c5771e38caf9350c4fb810a9d43824d269c28860c2a8b8818bac2c764cb625b483abd1e13b1ba90339b2e432585c88947806268eb0010a9d12715e163b461e935e21c27a0c296b7688949790de17420673e4bc6730b7ac2556b23c103104617032d0c512d6002153a24cb5c27724d3926a06788709e830b59128f065ad1c99c5773903df72e6382b13854aad6478206208c2e0266e7c71a0669112e13bee61cb98e0af39652713990339b2e432585c8894b5b9b1e0cb4313475cd15e07a4d5bcefcaa6251296b7361887824d68eb9a2bc1465abcdfc4fc4a844a5adcd8f065a189a3bee042a7449c5781e9356a1c2854efcb0625416b44a4cdc910e61471a062665ae18bb265512da424761732067365c864b0b92b2252d0ebc7806268eb01f702153a24e2bc3161e934e140b32df93892ab591e08188230b81952e67867052ab5981315dc796844a4bd86f0b510339f25e33985bd72d2550acb019682153b09dad09340cf10e13106152ac276b4cb5f72188aee3cb412f51bc2a0673e4bc6730b792a84d580fb81096853a24e2bc2773ed6987a06384f4185b96a74444a38da442c5cc964c530a89471b48858b992c98a615442c5ccd51128e3288c2a844a95426ac02d60854e9297b024e2bc2c738d65879c2820c2d844a38da416b724ca92c84d896b0010a9d7b024e071c2820c2d66545a1129294ab15dce35981eb99e19c1609c2d494815cf92919bc2d298490b439243838c2b34878670410a9d4aa24e25c1a61cb262830b41f15f09ec2be)) (pC 20833 1 0x38d0325509ad21e19c1042a749209373712e0d30e59304185)) (pC 16742 2 0x315812638410d3bac92784c0ca4185f0ec018a1838dc20869d24e4dc2747620c2c4))))) (pC 20838 14 0x2c01c670810a9e12693584b5940ea41850c4931ac8e340c51185580189128f03840854f09349ac25a3ad0614312251e0935a3ac02d60854f1297b024e2bc14738c3ce145b0614312251e0935a3ac02d60854f1297b024e2bc14738c3ce1450615406244a3c126b475800854f3d81265de2bc14722c3ce141b0614312251e0935a3ac0042a79ec0932ef15e0a39161e70a0830aa1128f02ee4a5cdb2a0c512da3ac0042a79ec09381c934e145061775244a3c0313475800854f3d81265ae2bc14722c3d269c2820c2a80c49351296b724d659544b5800854f3d8127038e13d0616b4a0acca9e19c1042a7899a184aa24e2bb9c6b303d64bd0616a2c01e0f0ce113373712e13b0968e18810a9e126935e18309d89cd112ab591e08188230b8232c04aa15a139c2042a79ad0936128196830b381098a110c2c2)) (pC 16737 1 0x5812a89ac53854eeb44982184c0cb4185))
+ sumFalse c tblf2wbB
+  (WD 26 (WD 30 (WD 31 (WS 12 2 0x83e82a) (WD 31 (WD 33 (WS 13 3 0x4109040814) (WD 34 (WS 14 3 0x204420f881a) (jI 533387 0xb84025b4d7e0b28e188))) (WD 33 (WS 13 3 0x4109040814) (WD 35 (WD 36 (WD 31 (WD 37 (jI 668560 0x8cf64800e3497959e9c08f1e0ec7c81) (WD 40 (jI 263557 0x62019c492) (WS 14 3 0x205020f883c))) (bKC 0x7cf84005d4b85f53ca386200208e2c1afd09982c04f8c4025b55f53c64880208e2c1cf9b06602300102c281ffa52a221c1818230020243021f9d6ab60b19355cbdb3728509fc4c610ec0278a5cf048084ea27c4e4284e738a1ea0910b00020c7241cfcfe31360b809f4b78200aa1f1ca873e27ee4c300030ce482efbf8c482e033f0200aa26392e39f16a0a8e15400519c9059f6012218030408086004058905ffa85914060d6ed65068c20f0580c1602018891a137f7c22b1801016100efa8508c67c13dc459e120411dc0813d51d6088a302001c891c16fca17c39c8af02002a820e5e544c1640028d23825f8b6f818030b0780c0202158151052079a04f4d1700050249061f2124408039444890a6004058a067fda40b8c0080b08077ef6839b365f135c0802abcf9f16a651f3860800c33900a3e4261dcb12360104b0a097f7c22b1801016100ef9b06602300102c281ff1929d84e04015009fc21c0631109f3860800c33900a7f73266c192384d03020e28228200809180cfcd833011800816140ffde39af9108a5d9010f4a8a0a351080519c6847fed205c6004058403bf7aa60c55942858279e8f7ce82fabfc93e9093a3752803f00e538d0a7f438d1be505d5f89d24946aa007e014671a117d4330bc0e19bd8097014022444c398b205ce612d4245080418e4834fe4cccf94409240080b0a087c4005019029c420980100e2817ff6902e300202c201df471363e0bf6fd35ab8140451139dcee7715aa6ca0b2800e53920cfe6c19808c0040b0a07fc69137311004f061865965b9840208e3420fef8456300202c201dfb4ea4690054a1f0a3c033a13e70c10018671a11fee5e30824b8580be043042bb007f008238b07ffbe1158c0080b08077dfbf8c69001c6932b8de79f12c8f0c20028ce4026fd4ad6142825520b1fc9d016f800a048705fe4b04373216b000c290e09fe803e5a000812180efdc3f2fdd5640150e4641f1c4a9e7c48057c28400619c885bf1f0bc9ca28045b41f878cf047214d30800a239109ff0c661008e2084a52e42008071a0d7f4832b1401016100ef99ee3c1d9200a8119177c09cf0337cb8f01d83e4080719c9061f83e83c018e5d)) (jI 668561 0x1f8ec90054782f2b3d3811e3c1d39a7c81)) (WD 34 (jI 533389 0x261e10097147dcf14b42188) (jI 533387 0xb84025b4d7e0b28e188)))))) (bKC 0x853a30b2802b8abea78c90c400411c5835fc1110e0c0c118010121810fe6a92a6849c0400569d4ccc510860002012301ffd6514944293f33f75b5cf048082e8ce69f1390a139ce287a82442c000831c906ff1b8fcbf6ed6f0400d1e67c72a1cf89fb930c000c33920b3fb9409fe8402bea5cf048082eaa7c4e4284e338ce287a82442c000831c886ffff1b015e96f0400d53e3950e3c789fb930c000c33910afefe2ab87dd2e0400d264fce8c18b3098610014672414fc53fb1ae0400d57c725c71e3c5a84c300028ce4427f9f0bc95608025c01f878cf087008e698400511c8051f7e1782001a162440018382078d9796110100a34900a7ee5f049e06023642fe820e22302e66083e0010092214fcd833011800816140ff928802ad1b852e0279a2646000401c603ff4109040814029e1d)) (jI 394124 0xaa939e82280693458))
   h (by decide +kernel)
-private def tblf2wbT:=(f 17 (f 8 (f 4 (f 2 (f 1 a3 cf) (f 3 (j (l (d ax S))) bw)) (f 6 (f 5 (j bT) (j (l (d (d a4 aD) L)))) (f 7 (j (l (d (d aS az) V))) bQ))) (f 12 (f 10 (f 9 (j (l (d (d (d (d ax bG) aX) cB) af))) (j b7)) (f 11 bm (j (l (d cd ao))))) (f 14 (f 13 dr d4) (f 15 eA (f 16 bE (j (l (d aH aw)))))))) (f 26 (f 21 (f 19 (f 18 bz cu) (f 20 aT (j b2))) (f 23 (f 22 (j c3) (j (o (l (d (d (d (d ap b4) T) L) ag)) (l (d (d (d b4 S) aR) L))))) (f 24 (j (l (d (d am W) ad))) (f 25 (j (o dB (l (d ay W)))) (j (l (d (d (d (d (d (d (d (d (d (d a9 c6) (m (7) 5)) (m (3) 6)) cA) (m (-6) 8)) (m (-24) 9)) (m (-8) 10)) (m (-5) 12)) (m (16) 14)) bV))))))) (f 30 (f 28 (f 27 (j e5) b1) (f 29 aA (j eE))) (f 32 (f 31 (j (o (l (d aK ao)) (l (d aN aw)))) bH) (f 33 bF (f 34 a5 b6))))))
+private def tblf2wbT:=(pZB 17 (pZB 8 (pZB 4 (pZB 2 (pZB 1 nP9 nPBH) (pZB 3 (pZL (pZQ (pZA nPc nPE))) nPAX)) (pZB 6 (pZB 5 (pZL nPA6) (pZL (pZQ (pZA (pZA nP7 nPi) nPB)))) (pZB 7 (pZL (pZQ (pZA (pZA nPx nPe) nPG))) nPAq))) (pZB 12 (pZB 10 (pZB 9 (pZL (pZQ (pZA (pZA (pZA (pZA nPc nPAW) nP2) nPBB) nPN))) (pZL nPAx)) (pZB 11 nPAL (pZL (pZQ (pZA nPBR nPV))))) (pZB 14 (pZB 13 nPCI nPCJ) (pZB 15 nPDf (pZB 16 nPAi (pZL (pZQ (pZA nPm nPb)))))))) (pZB 26 (pZB 21 (pZB 19 (pZB 18 nPAj nPBG) (pZB 20 nPy (pZL nPAw))) (pZB 23 (pZB 22 (pZL nPBg) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA nPW nPA7) nPD) nPB) nPP)) (pZQ (pZA (pZA (pZA nPA7 nPE) nPu) nPB))))) (pZB 24 (pZL (pZQ (pZA (pZA nPU nPI) nPK))) (pZB 25 (pZL (pZO nPCO (pZQ (pZA nPd nPI)))) (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPAA nPBe) (pZC (7) 5)) (pZC (3) 6)) nPBV) (pZC (-6) 8)) (pZC (-24) 9)) (pZC (-8) 10)) (pZC (-5) 12)) (pZC (16) 14)) nPA8))))))) (pZB 30 (pZB 28 (pZB 27 (pZL nPDg) nPA5) (pZB 29 nPf (pZL nPDh))) (pZB 32 (pZB 31 (pZL (pZO (pZQ (pZA nPq nPV)) (pZQ (pZA nPs nPb)))) nPAl) (pZB 33 nPAf (pZB 34 nPAD nPAs))))))
 private theorem certf2wbT (c:Int.Internal.Linear.Context) (h:present c tblf2wbT) : False :=
- peelFalse c tblf2wbT
-  (pC 20838 8 0xc1d202185ae758258e228407047a8830ac338560e388c20da2c403842443b0ae1200511c05080e2215ae23d4431630ab33854808856b9d00a25080e31611ea20c22cce16101c21221d8570380c22d83a014484b064ac5090b88f01ca21a670b0182d56a877a051097aca752004b2840710b88f710611e16769989480b54ef04b33e36ca101c42e23d44305619c2ad56a8742051097aca752004b28467c0e21711ee21e167699897cf16ac126a674084a9d62c12c6db832820710b88f4906160671b897407084887615c31a1b66106d15b2406a8c6a0528c706520e81095ac1450b88f01c611e67425a2c)
+ sumFalse c tblf2wbT
+  (WD 22 (WD 26 (jI 393873 0x806957739c0b598a00f47030) (WD 27 (jI 132484 0x813044) (WD 28 (jI 132227 0x7489) (WD 29 (jI 533138 0x2221685642200e1e85307d1fa1) (WD 30 (WD 31 (jI 668561 0x14603222b881821d07d406102075a318) (jI 529293 0x108c2642b2baf723a4a2988)) (jI 668561 0x14203222b8818223ea03081039d1a318)))))) (WD 24 (WD 32 (jI 525198 0x1f00b0a2238d0e02003265892) (WD 28 (jI 132227 0x7489) (WD 33 (jI 533388 0x34481984c78587ece1870) (jI 394124 0x22b28160ce7e692470)))) (WD 28 (jI 132227 0x7489) (WD 34 (jI 132484 0xe80044) (jI 394125 0x2d2806081bb298052478)))))
   h (by decide +kernel)
-private def tblf2wbL:=(f 33 (f 16 (f 8 (f 4 (f 2 (f 1 bf aP) (f 3 dj aV)) (f 6 (f 5 cE bd) (f 7 fo e0))) (f 12 (f 10 (f 9 dm aY) (f 11 cc dC)) (f 14 (f 13 ce c8) (f 15 cO a8)))) (f 24 (f 20 (f 18 (f 17 dg dk) (f 19 bE bu)) (f 22 (f 21 bX cR) (f 23 (j (l (d (d dF P) ak))) (j (l (d (d (d az a2) ah) ac)))))) (f 28 (f 26 (f 25 eG (j (l (d (d (d e3 (m (5) 11)) (m (4) 13)) (m (-5) 16))))) (f 27 (j (o bq dJ)) ed)) (f 30 (f 29 eP df) (f 31 (j eR) (f 32 (j fI) eB)))))) (f 50 (f 41 (f 37 (f 35 (f 34 (j dc) aA) (f 36 cw eF)) (f 39 (f 38 (j (o (l (d (p 14) ab)) (l (d (A (p 15)) ae)))) (j em)) (f 40 (j (o (l (d aH ap)) (l (d ar au)))) (j (o (l (d (p 11) ac)) (l (d (A (p 12)) ak))))))) (f 45 (f 43 (f 42 (j (o (l (d bW (s 2))) (l (d cF (q 2))))) (j (o (l (d (p 9) ah)) (l (d (A (p 10)) P))))) (f 44 (j (o (l (d ar aJ)) (l (d aH aB)))) (j (o (l (d (d (d (d (d (p 11) aw) S) b5) ah) ab)) (l (d (d (d (d (d (A (p 12)) ao) ai) aR) P) ae)))))) (f 47 (f 46 (j dx) (j eL)) (f 48 (j (o (l (d (p 8) ah)) (l (d (A (p 9)) P)))) (f 49 (j (o (l (d (d (d (d (d (d (d dN bA) W) bg) ad) L) bR) (m (2) 16))) (l (d (d (d (d (d (d (d av bL) aa) a2) T) V) bs) cC)))) (j (o (l (d (p 12) ai)) (l (d cl S))))))))) (f 58 (f 54 (f 52 (f 51 bH a5) (f 53 (j (o (l (d aN ap)) (l (d aK au)))) (j (o (l (d (p 17) ac)) (l (d (A (p 18)) ak)))))) (f 56 (f 55 (j (o (l (d aK aJ)) (l (d aN aB)))) (j (o (l (d bv ap)) (l (d (p 5) au))))) (f 57 be cv))) (f 62 (f 60 (f 59 b1 (j c9)) (f 61 ca (j eT))) (f 64 (f 63 (j fA) es) (f 65 (j (o (l (d (d (d aj ap) ax) W)) (l (d (d (d U au) aC) aa)))) (f 66 bZ (j (o (l (d aj ap)) (l (d U au)))))))))))
+private def tblf2wbL:=(pZB 33 (pZB 16 (pZB 8 (pZB 4 (pZB 2 (pZB 1 nPAP nPv) (pZB 3 nPCT nPz)) (pZB 6 (pZB 5 nPBx nPAG) (pZB 7 nPDR nPDS))) (pZB 12 (pZB 10 (pZB 9 nPCU nP1) (pZB 11 nPBQ nPCZ)) (pZB 14 (pZB 13 nPBS nPBy) (pZB 15 nPBz nP8)))) (pZB 24 (pZB 20 (pZB 18 (pZB 17 nPCa nPCc) (pZB 19 nPAi nPAY)) (pZB 22 (pZB 21 nPA4 nPB3) (pZB 23 (pZL (pZQ (pZA (pZA nPCR nPC) nPR))) (pZL (pZQ (pZA (pZA (pZA nPe nPAB) nPO) nPJ)))))) (pZB 28 (pZB 26 (pZB 25 nPDi (pZL (pZQ (pZA (pZA (pZA nPDL (pZC (5) 11)) (pZC (4) 13)) (pZC (-5) 16))))) (pZB 27 (pZL (pZO nPAQ nPCf)) nPDV)) (pZB 30 (pZB 29 nPDX nPCV) (pZB 31 (pZL nPDY) (pZB 32 (pZL nPDZ) nPDa)))))) (pZB 50 (pZB 41 (pZB 37 (pZB 35 (pZB 34 (pZL nPCY) nPf) (pZB 36 nPBT nPDj)) (pZB 39 (pZB 38 (pZL (pZO (pZQ (pZA (pZK 14) nPM)) (pZQ (pZA (pZN (pZK 15)) nPL)))) (pZL nPDb)) (pZB 40 (pZL (pZO (pZQ (pZA nPm nPW)) (pZQ (pZA nPX nPa)))) (pZL (pZO (pZQ (pZA (pZK 11) nPJ)) (pZQ (pZA (pZN (pZK 12)) nPR))))))) (pZB 45 (pZB 43 (pZB 42 (pZL (pZO (pZQ (pZA nPA3 (pZV 2))) (pZQ (pZA nPBs (pZD 2))))) (pZL (pZO (pZQ (pZA (pZK 9) nPO)) (pZQ (pZA (pZN (pZK 10)) nPC))))) (pZB 44 (pZL (pZO (pZQ (pZA nPX nPo)) (pZQ (pZA nPm nPg)))) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZK 11) nPb) nPE) nPA1) nPO) nPM)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZN (pZK 12)) nPV) nPQ) nPu) nPC) nPL)))))) (pZB 47 (pZB 46 (pZL nPCg) (pZL nPDd)) (pZB 48 (pZL (pZO (pZQ (pZA (pZK 8) nPO)) (pZQ (pZA (pZN (pZK 9)) nPC)))) (pZB 49 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPCC nPAh) nPI) nPAM) nPK) nPB) nPA9) (pZC (2) 16))) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPZ nPAg) nPH) nPAB) nPD) nPG) nPAm) nPBL)))) (pZL (pZO (pZQ (pZA (pZK 12) nPQ)) (pZQ (pZA nPBW nPE))))))))) (pZB 58 (pZB 54 (pZB 52 (pZB 51 nPAl nPAD) (pZB 53 (pZL (pZO (pZQ (pZA nPs nPW)) (pZQ (pZA nPq nPa)))) (pZL (pZO (pZQ (pZA (pZK 17) nPJ)) (pZQ (pZA (pZN (pZK 18)) nPR)))))) (pZB 56 (pZB 55 (pZL (pZO (pZQ (pZA nPq nPo)) (pZQ (pZA nPs nPg)))) (pZL (pZO (pZQ (pZA nPAa nPW)) (pZQ (pZA (pZK 5) nPa))))) (pZB 57 nPAI nPBJ))) (pZB 62 (pZB 60 (pZB 59 nPA5 (pZL nPBt)) (pZB 61 nPBU (pZL nPDQ))) (pZB 64 (pZB 63 (pZL nPDe) nPDk) (pZB 65 (pZL (pZO (pZQ (pZA (pZA (pZA nPS nPW) nPc) nPI)) (pZQ (pZA (pZA (pZA nPF nPa) nPh) nPH)))) (pZB 66 nPAz (pZL (pZO (pZQ (pZA nPS nPW)) (pZQ (pZA nPF nPa)))))))))))
+private def bKD:=tree85 WD (fun _=>(WS 12 2 0)) (fun i=>[(WS 12 2),(WS 13 3),(WS 14 3),((fun t=>jI (t%268435456) (t >>> 28)))].getD i (WS 12 2)) (WS 12 2) 7 1 2
 private theorem certf2wbL (c:Int.Internal.Linear.Context) (h:present c tblf2wbL) : False :=
- peelFalse c tblf2wbL
-  (pS 30 (pS 31 (pC 16721 1 0x13f0a785) (pS 31 (pC 20838 20 0x3a524e81466f0ab007b3c33844ddcdc4a610d18c4a560980894e8927960e137acd580815e19c226f151ce4186106252b04c044a74493c30613b13b9b50f640a30f85d89c42602253a6c84936a82cf0d781c82da4ba2a39c780e0e277d8698986ada92b04c40af0ce082253a4d04939b894c3564410614d904d614c4b6f86a958260eb580088b6a9d7b424a2a39e61c818e1450615a6a6d4130c4a3326824a2a416738c39e1ad8044a74e13d3868313a1b5189786b020c2560985b41129d4664b849454738c38e1450617364a89c42616d125151cf30e5808c09729d32e03dec1c278585ce23cdc48156036f4b21305829d7b065c079c25a0c2e0312dbc75bc35810612b04c40c5b41129d25c24a2a39c61c70a4830b79e1a1573c4b886f0b705216d0d249dc8a4b382b01b602253a87184350616d0a40d2b01259c274adb22518982cc35e1b04616c0a40d23ad02a4b312d1c1129d24f1520b39c61cf0d6c1c28a0c2d6580f0ce1189830c222a38e4ac1305482253a49d0e3d38cf934a72c040af0ce1127736daa253083129582602253a249e58309b891481a502bc33820894e927736da925c4a31305986ac8820c2d4580399e19c21520894ea4c850c21ac206620c2d2580398e10a4044a74c4c28610d59032d061683c374a49d0a90e61670e640a18da3a4b313059e1ad83842901129d610e4185992852063112c2c84be18c4330b181118910fc2c4) (pS 38 (pC 20855 18 0x40523b71b49388a30981662158008c38202251f11278878506d1b892bc71f23b40520de14f8a7c23d853e71f2bc10f614f82a4699015e0da1d61206122cc2527925e4bc1ac020a8dd1c109481128fa463043432c830a34c80a146d0e91661302cf06b30704252044a3ac10e20c2b8fa199200c6f0ab70f08146c4282a374704919010d0ca3a22462e01ee20c2a198d334392119924995740b388b20c452c370a146866374918d0cb01032a3a484f2a22462e01f128e38c1c70516a0c2c22198d3343999249c0b320adc3c19c0a8230b04e057847614685c374918d0cb00044a3a664f2a22512902ee38c1c705220c2b2332029203888c730b008c7ca437480af06146d0eb09030916612916c2b8f2200dd24984634381128f99908940b3c1ad81c438272d66ff54d33208d61428c6e9231af501d6008ec08947cb01e68cc844a25205dc79838e0a4418534641ba6bd40771f24028de14f9014901c4463985800a31ba48c6bd4075b881951d11231700f89473e60e7843828350615e0d6e0e09cf9af6229820cc849147525803d015a541a46e26229cf9af583524c2310144916c1293385487c1ba4053324936875b881638ce15c028daf4cc923205d0156004c0089475e60e09841856460467836bd58481849330930b615e9d1e0d055c788b8837855c29f08f614f9e0dc7c8ed054839853e761a64053096874932bc81671162188a506e15e1e0d8850546e96e0e08c26021a19258230089474449c41851ba40568778323b49371b88a30981660d584381684615e0d885610e0524cc26021a586e88ee251c3901da398576741a64056874933098166215b8783381504615c108088c2441f8544) (pC 20855 15 0x34c80ad0cf06b0061303092c118704044a3e224c10e20c2913a2038dac0092054bc19c1245c45184c0b30401128ebca34ff11b8d71f43324018de15e0d601aa8c26061258230e090cc089474449821a41856aa30978358081849608c2ad02251d43322e11289471c60e38289061550490ab42a5c4522ce05601ab10cc089475821841855a1240a958048b78338222741571c6ac88a30981660d704615619939014901c4463985805801a678338212902251d48c82860869840661061549600698e08490089474c260a1821a59019641855078341571f22e20de1571e0d600490249054698e08089475231821a1984185483e29f08f614f9601e0ce09c7e228c25821a35258230698089474449019e5418ae24f8088c2441f8544)))) (pS 61 (pC 20833 1 0x3c36fab120c25331262d85) (pS 64 (pC 16753 1 0x405481c4463985) (pC 20855 16 0x40523b71b49388a30981664158008c38202251e11278878506d1b8973e24240518de146ad015a19e0d600c26061258230e08089478449821c41851ab40568778358030981838212402251e4966086906155849028c42585480a31ba48c40658081951e24279511231700f89471c60e382804d075318946845800a378338273e48b88a30981660802251e112405710611b891ba0a340624233f71b48c88a81664158038251e11200f7888150611b890a34331ba48c68658051e23b79511233f00f89481771c60e38289061428d0cc6e8cfd231a1960190547a05de5444803ce09c4185667e78373e24241520e6161119f06e9014c25a1de0d6e2061258231904089478448e09c41851ba4053324936875b881638ce14cc8235851ba40524271b64188a30968780d49608c58002251f79a112382890614d06e9af501dc7c900a37853e1ba4053096872422ae49381671f64188a586e14f86e9af501c8b9c40a37855c1ba40530968778358081849608c02251e24211289471c60e3828906161191c1d1e0dc7c8ed054839853e1ab40568678358030981849608c38202251e1126087106146ad015a1de0d600c26060e08490089479259821a4185561240a31096152127c28c41985463e49f089e14f9d8088c2441f85447830a364158438148b30980802251e69611240569061524c231e0ce0408947daf4448c26059905621015a418571f43324018de150cc6e828d905a19e0ce04af00894788b844a251c71232039622241856bd4331ba183e15d1e0d055c7c8b8837855c663e40523b7392ae20fe15014908ab9c7daf588428e2296e008947844a035231e10e0a0418524242e71c64178389468e5840a348c5669414c79b08c82b70f06702613010926d2c477128e1c83855cd1fc2b83b11db9ca0d95710430a45ce20926118f06702044a3cd7a66422502cc82b10e41bf25e0c28d0546e9231a188eccc8aba25205dc41905a1d851ba6bd40722e71028de15d191d971ce524e228c26059885600230e08089478449e21015c141b46e25c8f924c231e0ce04089479af4448c26059885621015a41854271f49388a30981662158008c38202251e11278840570506d1b8949308c78338102251e11230981662158840571f88a705061b89423e4649f08c78338102251e6bd112309816641588405690614f927c227853e022309107e151209601e0ce0924e228c26059820af1c3490023147844803de837c47cd78))))
+ sumFalse c tblf2wbL
+  (WD 30 (WD 31 (WS 12 2 0x83e826) (WD 31 (bKD 0x1111921293b0892a1401016100efa92b2c2d2e2f30312a36373c4e04f96628ca91df102ca10325300e079c400511c9059ff029ce65713498c7ee27506a39f869e8008139109ff2d1010a0040d08077d91ba1a60be6e17296807f31491dc155ba4a2ff651999e629c2080414e4839fb334352a1fcb3908150f201f27010f000712a2f8808051a48857f34834864018e66a27f340239103c293ec0f1e7c49024786100146724167c5f1846aac03f110250b3c141b1b3b112458e1880310e442ef9ac7e1fa3601f9105439992078f3e2482c7185800619c905df7e2c5c33c067112f16026c024664dd081993305c1c000e43920cbfc0f02a681807045a161a000c09180e7c510fc3f3ac047220a8733240f1e7c49026aa38c2c0030ce4c31fb7820b46180202c2821f1f82562ba9ca2116200ae7d0b641000a238e093e84cd03d504401040118314000c091a0f7cce5797ea79220a8734260f5e5460b32a4e7188030ce482dfff33e38992f1240162232b23e42148dc212e400621c8859f4c4e50525426ba514519288ef84289040ca54b0e38800a33910a3e384fa7f5fa241297004ec023724e38b0ea8f90201c8522177c7c02b6884b8005fcf18b085e00208e3420f9159f94425e4033a18c70c400411c603df6110188830040585043e2bbe3782412802706002bd300c2b58b1c24018851e157d04842320900a79023107c40c0177411103c812029e35) (WD 38 (bKD 0x11109e1d8f8f8fa7031d84020bb890a83f2031810392aa8c60028ce442afb07b0654280202c2821f83e83c018f07d03c1078055cf8f971d14be96037846fd109494012c0204e2c1cf9f09810ffb2100b9518f0a49041880041246045f463d2bd1e0904a009c1800af4c0305698a8e1200e428f0aff00cdb2983360080b08077d91c1737029fe500974189e825b85641c80208e3c24fc1421c0db00dddc07f8508610538030a4603df27e01fe6c3007fffa109d09c8a11053e2719c8409c527593885d001063920f3f89002d01fe13400788200809160d7c6808c18dec7aacf01080940e4b0f81c2e3709ba989b04840039124c37ff18505c2802034201ff7a46b6ea010a210141400083006058a06fec1007cc9b75b6dd0d1d5ab84b011e1b0b6221a4898256ab8c9505b4cd70204024c9221efcd20d21900638fc9ac4fc1cdedd9e02100281c7e2b1385c6e1374394609080072249871f6242ba031347006058604ffc614170a0080d0807fd91c1f04e1011a2db029ffe84274ca110a719c8409c5270624f98880418e4437fa40c222da4406fbed123d590b2626d113c3100619c7853f4c03c4ee7a0d5c54c0414d0b500c048a083f1860b180140a968870a0146b100d7dcd785d91e02101290c1ea276a1304a40039123427fd049e0854880498030a4382bf6f04168c30040585043f07d078031dec106220c010161410f8c0afe002b892310029680201c5837f7074f3a057c202bc017d9024ba912006138f083eec78981eea44ba92100092d103482010471c117f040639b05440d04420091149840288e3821f8808fa8d04c800020e208020245837f411103c812029e45) (bKD 0x110f8f8fbb882f047f6407300b853e00184e3c1dfa42e2829402713816e5e4bd479512041233490011d4541420392c144a400721c906bf66d94c19b004058403beb0b4a8282e44154020fa9200d1821e000c091c107cd63f0fd1b00fc882a1ccc903c79f1241638c2c0030ce482efcb382569394422c05f2685b20800511c6843f24b0dcb3c5811d080410023430c0008248f08ffc614170a0080d0807fc7c02b6884b8005fcf18b085e00208e3420f9159f94425e4033a18c70c400411c603df6e06168c30040585043e267e5109601fa5fb9e29484310010471a10fe0fa0f0063a77450118f20057c214482064a6a071c400519c8851f411103c812029e1d)))) (WD 61 (jI 398471 0xa093c10a910093) (WD 64 (jI 263812 0xe30a0b85) (bKD 0xf10488ed167031d8915d448541f9018c081c95546300146722157cf8f8f9d1f2130c8854140101a100ffa3242b3808f10dd08fec80e60170a7c00309c7841f2df310aec6019e070139782968008138e087e8242119048053d7f807fac05bc9f42c638df23001805894717c6f90b0be255eb53a631c0051ce4841fa32035fe1105601fc6f88a0840950e08b400411c804ff847e702312b02df9218d14277a42438915caad13a800a33920b7ecc28cfc31ed00ff9e80545d2c7c1c5c801c4de98b6121001c872419fc71488f1301fe7a035989f5c8117a45e1420030ce3c2afe1908308818020342823f707d66c0af12056a106f45015304c32008038f093ec91860b180140a968870a0146b100d7e1170f8f8d20d219006389c33a02fe202d921f633e12224808514698400509c9059f6242ba031347006058604fee033dbf1014a1000c36a00c29180dfd0aadc828211c018161813f8fc03f6e05f9103479992078f3e24809b244c7185800619c9063f7b04188830040585043e8c90ace023c437423fb2039805c29f000c271e107cb7cc42bb1806781c04e5e0a5a00204e3821fa090846412014f204620f881802ef07d04c031d04440f20480a7a21f1f2326077fe0881a00fe1f6a301148105a4880519c704ff3e423e3e1ec01ae880b011f2587d4b07a87e41008238e097ecdb2983360080b08077d71d1747c636a47eb808406859d878d858f85127c404028d2482efa8cac3801034201bf6e06168c30040585043ee4b8ecc22b719ca0080b0a087dc213e809064fd70101700060abe46061644a07c708030d2442df88f088097fd4be6716442008712c42b3c41d18072a46859f3aab9473b81658300b48900b4bc4b100a248e097eec5c315a594200104b0a097d90f328e67b841590872583c438de9f104020524026fba0ae0ee1bd7d83601820cb1598030a4703ff42ab720a0847006058604fe802db1012b807e2a1f009c0cc107555318014652014fcd687815807f4b1e017561f47e840208a3822fa13101102e01f8a87c027033041d554c6005194804df1874401700fa3363e013064088fc5bfa900a22900a3e3d8035d10161601fe6fa960f50fc82010471c12fe0fa098063a08881e409014f37c0df06a1126380412092189182700060392097e5f))))
   h (by decide +kernel)
 theorem xf2wb74
  (ft:Frame 2 0 i b v k r e w g a z u n D)
  (mid:Middle69 i v k r e w g a)
- (sp:2*w<=r+2*i \/ w+e<=r+g+i)
+ (sp:2*w≤r+2*i ∨ w+e≤r+g+i)
  (hp:HPass (2*g) u n ht)
- (hh3:g=0 -> u%4=3 -> -1<=ht)
- (tw4:(e-u)%4<=1) :
- 0<=8*k+5*r-3*e-4*w-4*g+24*i-7*b-16*v+a-(a%2)+2*(g-g%8)+6*ht := by
+ (hh3:g=0 → u%4=3 → -1≤ht)
+ (tw4:(e-u)%4≤1) :
+ 0≤8*k+5*r-3*e-4*w-4*g+24*i-7*b-16*v+a-(a%2)+2*(g-g%8)+6*ht := by
  obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩:=ft
  obtain ⟨sh,mth,msm,ml⟩:=mid
  norm_num at cs ord gd zd
  obtain ⟨hl,h0,h1,hs,hn⟩:=hp
  by_contra! bad
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
- .have sm:=msm g0
+ ·have sm:=msm g0
   have thr:=mth g0
-  have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=en
-  have f6:=_ph_eu1 eu
-  have f7:=_ph_er1 er
-  have f8:=_ph_er2 er
-  have f9:=rn
-  have f10:=_ph_ki ki
-  have f11:=_ph_so1 so
-  have f12:=an
-  have f13:=_ph_d4b zd
-  have f14:=_ph_d4a zd
-  have f15:=_ph_o1a ord
-  have f16:=_ph_o1b ord
-  have f17:=_d a
-  have f18:=_f u
-  have f19:=_h g
-  have f20 : (0 <= (2)*i+r+(-2)*w \/ 0 <= (-e)+g+i+r+(-w)) := by clear * - sp;omega
-  have f21:=_ph_z0 g0
-  have f22:=_ph_zz g0
-  have f23 : (0 <= w \/ 0 <= k+w) := by clear * - zero;first | omega | (by_contra! tmp;have a0:=zero (by omega);omega)
-  have f24 : (0 <= (-v) \/ 0 <= (-2)+r) := by clear * - z3 ii vn iv;omega
-  have f25:=_j e u
-  have f26 : 0 <= 1+(4)*((e-u)/4)+(-e)+u := by clear * - tw4;omega
-  have f27 : 0 <= 2+ht := by clear * - hl;omega
-  have f28 : (0 <= (-1)+(-4)*(u/4)+u \/ 0 <= ht) := by clear * - h0 g0;first | omega | (by_contra! tmp;have a0:=h0 (by omega) (by omega);omega)
-  have f29 : (0 <= 2+(4)*(u/4)+(-u) \/ 0 <= 1+ht) := by clear * - hh3 g0;first | omega | (by_contra! tmp;have a0:=hh3 (by omega) (by omega);omega)
-  have f30 : 0 <= (-1)+(-2)*(a/2)+(-16)*(g/8)+(7)*b+(3)*e+(4)*g+(-6)*ht+(-24)*i+(-8)*k+(-5)*r+(16)*v+(4)*w := by clear * - bad g0;omega
-  have f31:=_a (g/8)
-  have f32:=_a ((r-e)/2)
-  have f33:=_a (a/2)
-  have f34:=_c 2 (-3) r rfl
-  have f35 : (0 <= (-1)+(g/8)+((r-e)/2) \/ 0 <= (-(g/8))+(-((r-e)/2))) := by clear * - ;omega
-  have f36 : (0 <= (-1)+((r-e)/2)+(-2)*((e-u)/4)+(-2)*(z/4)+e+(-2)*i+(-2)*k+(2)*v \/ 0 <= (-((r-e)/2))+(2)*((e-u)/4)+(2)*(z/4)+(-e)+(2)*i+(2)*k+(-2)*v) := by clear * - ;omega
-  have f37 : (0 <= (-2)+((e-u)/4)+(-3)*(u/4)+u \/ 0 <= 1+(-((e-u)/4))+(3)*(u/4)+(-u)) := by clear * - ;omega
-  have f38:=_c 1 (-2) k rfl
-  have f39 : (0 <= (-1)+(g/8)+i+k+(-2)*v \/ 0 <= (-(g/8))+(-i)+(-k)+(2)*v) := by clear * - ;omega
-  have f40 : (0 <= (-(g/8))+(-((e-u)/4))+(-(z/4))+(-i)+(-k)+v \/ 0 <= (-1)+(g/8)+((e-u)/4)+(z/4)+i+k+(-v)) := by clear * - ;omega
-  have f41 : (0 <= (-1)+((e-u)/4)+(-3)*(z/4)+(-2)*i+(-r)+u+w \/ 0 <= (-((e-u)/4))+(3)*(z/4)+(2)*i+r+(-u)+(-w)) := by clear * - ;omega
-  have f42:=_b e
-  have f43 : (0 <= (u/4)+(-(z/4)) \/ 0 <= (-1)+(-(u/4))+(z/4)) := by clear * - ;omega
-  have f44:=_b v
-  have f45 : (0 <= 1+(-(g/8))+(u/4)+(-(z/4))+(-g)+(-i)+(-k)+v \/ 0 <= (-2)+(g/8)+(-(u/4))+(z/4)+g+i+k+(-v)) := by clear * - ;omega
-  exact certf2wbA (f 9 (f 4 (f 2 (f 1 (j (a/2)) (j (g/8))) (f 3 (j ((r-e)/2)) (j ((e-u)/4)))) (f 6 (f 5 (j (u/4)) (j (z/4))) (f 7 (j a) (f 8 (j b) (j e))))) (f 13 (f 11 (f 10 (j g) (j ht)) (f 12 (j i) (j k))) (f 15 (f 14 (j r) (j u)) (f 16 (j v) (f 17 (j w) (j z)))))) (_zz8 (_zz5 f0 f1 f2 f3 f4) (_zz6 f5 f6 f7 f8 f9 f10) (_zz6 f11 f12 f13 f14 f15 f16) (_zz6 f17 f18 f19 f20 f21 f22) (_zz5 f23 f24 f25 f26 f27) (_zz6 f28 f29 f30 f31 f32 f33) (_zz6 f34 f35 f36 f37 f38 f39) (_zz6 f40 f41 f42 f43 f44 f45))
- .have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=en
-  have f6:=_ph_eu1 eu
-  have f7:=_ph_er1 er
-  have f8:=_ph_er2 er
-  have f9:=_ph_so1 so
-  have f10:=an
-  have f11:=zn
-  have f12:=_ph_d4b gd
-  have f13:=_ph_d4a gd
-  have f14:=_ph_o1a ord
-  have f15:=_ph_o1b ord
-  have f16:=_d a
-  have f17:=_g u
-  have f18:=_f u
-  have f19:=_ph_d4c gd
-  have f20 : (0 <= i+r+(-w) \/ (0 <= (-e)+(2)*g+(2)*i+r+(-2)*w \/ 0 <= 4+(-4)*e+(8)*g+(10)*i+(8)*r+(-10)*w)) := by clear * - ml;omega
-  have f21:=_ph_g4a ge gd
-  have f22:=_ph_g4c ge gd
-  have f23:=_ph_zz zz
-  have f24 : 0 <= e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f25 : 0 <= (-g)+r := by clear * - far;omega
-  have f26 : (0 <= (-2)*g+r+w \/ 0 <= (-2)*g+i+r) := by clear * - far;omega
-  have f27:=_j e u
-  have f28 : 0 <= 1+(4)*((e-u)/4)+(-e)+u := by clear * - tw4;omega
-  have f29 : 0 <= 2+ht := by clear * - hl;omega
-  have f30 : (0 <= (-1)+(-4)*(u/4)+u \/ 0 <= 1+ht) := by clear * - h1;first | omega | (by_contra! tmp;have a0:=h1 (by omega);omega)
-  have f31 : (0 <= 3+(-g) \/ (0 <= (-5)+g \/ (0 <= (-u) \/ (0 <= (4)*(u/4)+(-u) \/ (0 <= (-2)+(-4)*(u/4)+u \/ 0 <= ht))))) := by clear * - hs;first | omega | (by_contra! tmp;have a0:=hs (by omega) (by omega) (by omega);omega)
-  have f32 : 0 <= (-1)+(-2)*(a/2)+(-16)*(g/8)+(7)*b+(3)*e+(4)*g+(-6)*ht+(-24)*i+(-8)*k+(-5)*r+(16)*v+(4)*w := by clear * - bad ge;omega
-  have f33:=_a (a/2)
-  have f34:=_c 1 (-2) (g/4) rfl
-  have f35:=_c 2 (-3) ((r-e)/2) rfl
-  have f36:=_b ((e-u)/4)
-  have f37:=_b e
-  have f38:=_b i
-  have f39:=_c 3 (-4) w rfl
-  have f40:=_a (u/4)
-  have f41 : (0 <= ((e-u)/4)+(u/4)+(-e) \/ 0 <= (-1)+(-((e-u)/4))+(-(u/4))+e) := by clear * - ;omega
-  have f42:=_c 2 (-3) k rfl
-  have f43:=_b (u/4)
-  have f44:=_c 6 (-7) w rfl
-  have f45:=_c 4 (-5) k rfl
-  have f46:=_b v
-  have f47 : (0 <= (-((e-u)/4))+(3)*(u/4)+e+(-u) \/ 0 <= (-1)+((e-u)/4)+(-3)*(u/4)+(-e)+u) := by clear * - ;omega
-  have f48:=_c 1 (-2) ((r-e)/2) rfl
-  have f49:=_c 4 (-5) w rfl
-  have f50 : (0 <= (-2)+(3)*((e-u)/4)+(-(u/4))+u \/ 0 <= 1+(-3)*((e-u)/4)+(u/4)+(-u)) := by clear * - ;omega
-  have f51 : (0 <= ((e-u)/4) \/ 0 <= (-1)+(-((e-u)/4))) := by clear * - ;omega
-  have f52:=_c 6 (-7) u rfl
-  have f53 : (0 <= 6+(-((r-e)/2))+(2)*((e-u)/4)+(-(u/4)) \/ 0 <= (-7)+((r-e)/2)+(-2)*((e-u)/4)+(u/4)) := by clear * - ;omega
-  have f54:=_c 5 (-6) k rfl
-  have f55:=_c 1 (-2) (u/4) rfl
-  exact certf2wbB (f 9 (f 4 (f 2 (f 1 (j (a/2)) (j (g/4))) (f 3 (j (g/8)) (j ((r-e)/2)))) (f 6 (f 5 (j ((e-u)/4)) (j (u/4))) (f 7 (j a) (f 8 (j b) (j e))))) (f 13 (f 11 (f 10 (j g) (j ht)) (f 12 (j i) (j k))) (f 15 (f 14 (j r) (j u)) (f 16 (j v) (f 17 (j w) (j z)))))) (_zz8 (_zz7 f0 f1 f2 f3 f4 f5 f6) (_zz7 f7 f8 f9 f10 f11 f12 f13) (_zz7 f14 f15 f16 f17 f18 f19 f20) (_zz7 f21 f22 f23 f24 f25 f26 f27) (_zz7 f28 f29 f30 f31 f32 f33 f34) (_zz7 f35 f36 f37 f38 f39 f40 f41) (_zz7 f42 f43 f44 f45 f46 f47 f48) (_zz7 f49 f50 f51 f52 f53 f54 f55))
- .have hn:=hn (by omega) (by omega)
-  have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_eu1 eu
-  have f5:=_ph_er1 er
-  have f6:=_ph_er2 er
-  have f7:=rn
-  have f8:=_ph_so1 so
-  have f9:=an
-  have f10:=zn
-  have f11:=_ph_d4a gd
-  have f12:=_ph_o1a ord
-  have f13:=_ph_o1b ord
-  have f14:=_d a
-  have f15:=_ph_d4c gd
-  have f16:=_ph_g4a ge gd
-  have f17:=_ph_g4c ge gd
-  have f18:=_ph_zz zz
-  have f19 : 0 <= u := by clear * - near;omega
-  have f20 : 0 <= (-u) := by clear * - near;omega
-  have f21 : 0 <= (-1)+n := by clear * - near;omega
-  have f22 : (0 <= (-a)+(-2)*g+n+r+w \/ 0 <= (-2)*g+i+(2)*n+r) := by clear * - near;omega
-  have f23 : 0 <= 2+ht+(-n) := by clear * - hn;omega
-  have f24 : (0 <= 3+(-n) \/ 0 <= (-3)+ht) := by clear * - hn;omega
-  have f25 : 0 <= (-1)+(-2)*(a/2)+(-16)*(g/8)+(7)*b+(3)*e+(4)*g+(-6)*ht+(-24)*i+(-8)*k+(-5)*r+(16)*v+(4)*w := by clear * - bad ge;omega
-  have f26:=_c 3 (-4) r rfl
-  have f27:=_c 1 (-2) ((r-e)/2) rfl
-  have f28:=_a (a/2)
-  have f29:=_c 1 (-2) k rfl
-  have f30:=_c 4 (-5) g rfl
-  have f31:=_b e
-  have f32:=_b ((r-e)/2)
-  have f33:=_b ht
-  have f34:=_a ((r-e)/2)
-  exact certf2wbT (f 8 (f 4 (f 2 (f 1 (j (a/2)) (j (g/4))) (f 3 (j (g/8)) (j ((r-e)/2)))) (f 6 (f 5 (j a) (j b)) (f 7 (j e) (j g)))) (f 12 (f 10 (f 9 (j ht) (j i)) (f 11 (j k) (j n))) (f 14 (f 13 (j r) (j u)) (f 15 (j v) (f 16 (j w) (j z)))))) (_zz4 (_zz8 f0 f1 f2 f3 f4 f5 f6 f7) (_zz8 f8 f9 f10 f11 f12 f13 f14 ⟨f15,f16⟩) (_zz8 f17 f18 f19 f20 f21 f22 f23 ⟨f24,f25⟩) (_zz8 f26 f27 f28 f29 f30 f31 f32 ⟨f33,f34⟩))
- .have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=_ph_eu1 eu
-  have f6:=_ph_er1 er
-  have f7:=_ph_er2 er
-  have f8:=_ph_so1 so
-  have f9:=an
-  have f10:=zn
-  have f11:=_ph_d4b gd
-  have f12:=_ph_d4a gd
-  have f13:=_ph_o1a ord
-  have f14:=_ph_o1b ord
-  have f15:=_d a
-  have f16:=_g u
-  have f17:=_f u
-  have f18:=_ph_d4c gd
-  have f19:=_ph_g4a ge gd
-  have f20:=_ph_zz zz
-  have f21 : 0 <= e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f22 : 0 <= (-a)+(-2)*g+r+w := by clear * - high;omega
-  have f23 : 0 <= a+(2)*g+(-r)+(-w) := by clear * - high;omega
-  have f24 : 0 <= i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
-  have f25 : 0 <= 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
-  have f26 : (0 <= (-v) \/ 0 <= (-1)+a) := by clear * - high ii iv vn;omega
-  have f27:=_j e u
-  have f28 : 0 <= 1+(4)*((e-u)/4)+(-e)+u := by clear * - tw4;omega
-  have f29 : 0 <= 2+ht := by clear * - hl;omega
-  have f30 : (0 <= (-1)+(-4)*(u/4)+u \/ 0 <= 1+ht) := by clear * - h1;first | omega | (by_contra! tmp;have a0:=h1 (by omega);omega)
-  have f31 : (0 <= 3+(-g) \/ (0 <= (-5)+g \/ (0 <= (-u) \/ (0 <= (4)*(u/4)+(-u) \/ (0 <= (-2)+(-4)*(u/4)+u \/ 0 <= ht))))) := by clear * - hs;first | omega | (by_contra! tmp;have a0:=hs (by omega) (by omega) (by omega);omega)
-  have f32 : 0 <= (-1)+(-2)*(a/2)+(-16)*(g/8)+(7)*b+(3)*e+(4)*g+(-6)*ht+(-24)*i+(-8)*k+(-5)*r+(16)*v+(4)*w := by clear * - bad ge;omega
-  have f33:=_c 1 (-2) k rfl
-  have f34:=_a (a/2)
-  have f35:=_c 1 (-2) (g/4) rfl
-  have f36:=_b (g/8)
-  have f37:=_c 14 (-15) u rfl
-  have f38:=_c 2 (-3) ((r-e)/2) rfl
-  have f39:=_c (-4) 3 ((e-u)/4) rfl
-  have f40:=_c 11 (-12) w rfl
-  have f41 : (0 <= 1+(-(g/4))+(g/8) \/ 0 <= (-2)+(g/4)+(-(g/8))) := by clear * - ;omega
-  have f42:=_c 9 (-10) r rfl
-  have f43:=_c 3 (-4) ((r-e)/2) rfl
-  have f44 : (0 <= 11+b+g+(-2)*i+(-r)+(-u) \/ 0 <= (-12)+(-b)+(-g)+(2)*i+r+u) := by clear * - ;omega
-  have f45:=_c 3 (-4) (u/4) rfl
-  have f46 : (0 <= ((e-u)/4)+(u/4)+(-e) \/ 0 <= (-1)+(-((e-u)/4))+(-(u/4))+e) := by clear * - ;omega
-  have f47:=_c 8 (-9) r rfl
-  have f48 : (0 <= (-1)+(-(g/4))+(2)*(g/8)+e+(-2)*g+(-i)+k+(-2)*r+(2)*w \/ 0 <= (g/4)+(-2)*(g/8)+(-e)+(2)*g+i+(-k)+(2)*r+(-2)*w) := by clear * - ;omega
-  have f49:=_c 12 (-13) g rfl
-  have f50:=_b a
-  have f51:=_b e
-  have f52:=_c (-5) 4 ((e-u)/4) rfl
-  have f53:=_c 17 (-18) w rfl
-  have f54:=_c 4 (-5) ((r-e)/2) rfl
-  have f55:=_c (-6) 5 ((e-u)/4) rfl
-  have f56:=_b i
-  have f57:=_b u
-  have f58:=_c 1 (-2) ((r-e)/2) rfl
-  have f59:=_a ((e-u)/4)
-  have f60:=_a (u/4)
-  have f61:=_c 2 (-3) r rfl
-  have f62:=_c 6 (-7) u rfl
-  have f63:=_c 1 (-2) a rfl
-  have f64 : (0 <= (-2)+(-((e-u)/4))+(-(u/4))+e \/ 0 <= 1+((e-u)/4)+(u/4)+(-e)) := by clear * - ;omega
-  have f65:=_c 2 (-3) k rfl
-  have f66:=_c (-2) 1 ((e-u)/4) rfl
-  exact certf2wbL (f 9 (f 4 (f 2 (f 1 (j (a/2)) (j (g/4))) (f 3 (j (g/8)) (j ((r-e)/2)))) (f 6 (f 5 (j ((e-u)/4)) (j (u/4))) (f 7 (j a) (f 8 (j b) (j e))))) (f 13 (f 11 (f 10 (j g) (j ht)) (f 12 (j i) (j k))) (f 15 (f 14 (j r) (j u)) (f 16 (j v) (f 17 (j w) (j z)))))) (_zz8 (_zz8 f0 f1 f2 f3 f4 f5 f6 f7) (_zz8 f8 f9 f10 f11 f12 f13 f14 f15) (_zz8 f16 f17 f18 f19 f20 f21 f22 f23) (_zz8 f24 f25 f26 f27 f28 f29 f30 ⟨f31,f32⟩) (_zz8 f33 f34 f35 f36 f37 f38 f39 f40) (_zz8 f41 f42 f43 f44 f45 f46 f47 ⟨f48,f49⟩) (_zz8 f50 f51 f52 f53 f54 f55 f56 f57) (_zz8 f58 f59 f60 f61 f62 f63 f64 ⟨f65,f66⟩))
-private def tblf2wc0A:=(f 22 (f 11 (f 5 (f 2 (f 1 bf bx) (f 3 d3 (f 4 bm (j (l (d ci ac)))))) (f 8 (f 6 a3 (f 7 (j cz) (j (l fQ)))) (f 9 (j (l ey)) (f 10 aT fK)))) (f 16 (f 13 (f 12 (j (l (d (d eD cX) aF))) aP) (f 14 (j (l (d cd aq))) (f 15 (j (l (d (m (-4) 6) aI))) (j (l (d (m (4) 6) aL)))))) (f 19 (f 17 (j (l (d (d (d (d V P) ag) aF) aL))) (f 18 (j (l (d (d (d (d L ah) af) aE) aI))) de)) (f 20 dQ (f 21 bb (j (l aq))))))) (f 33 (f 27 (f 24 (f 23 (j (l (d (d T P) aF))) (j (o (l ac) (l cD)))) (f 25 (j (l (d (d dG ai) ag))) (f 26 e1 (j (l (d (d (d bM S) ae) af)))))) (f 30 (f 28 (j (l (d (s 2) T))) (f 29 (j (o (l (d K V)) (o (l (d K L)) (o b2 (o (l cD) (o ck (o cL (o (l (d K aF)) (o (l (d K aE)) (o (l (d K ad)) (o c3 cT))))))))))) (j (l (d (d (d (d (d (d (d (d (d fB (m (6) 8)) bG) aX) (m (-21) 11)) (m (-6) 12)) cK) (m (-2) 14)) (m (16) 16)) (m (5) 17)))))) (f 31 b6 (f 32 (j c9) aA)))) (f 39 (f 36 (f 34 (j (o (l dl) (l ae))) (f 35 (j e4) a5)) (f 37 be (f 38 (j (o (l (d (d (d (d (d (d (d (d (d (d dU ax) (m (3) 6)) W) S) b3) V) bR) af) bU) (m (2) 17))) (l (d (d (d (d (d (d (d (d (d (d ap aC) (m (-3) 6)) aa) ai) cq) L) bs) ag) cX) (m (-2) 17))))) (j (o (l (d (d (d (d (d (d (d (d K (m (3) 3)) aW) ai) cq) a1) P) cX) aF)) (l (d (d (d (d (d (d (d (m (-3) 3) bC) S) b3) cN) ah) bU) aE))))))) (f 42 (f 40 (j (o (l (d (d (d (d (d (d K aS) aC) az) T) L) cC)) (l (d (d (d (d (d a4 ax) aD) ad) V) (m (2) 16))))) (f 41 (j e5) (j dO))) (f 43 bJ (f 44 bt (j ek)))))))
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ e := by clear * - en;omega
+  have f6 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f9 : 0 ≤ r := by clear * - rn;omega
+  have f10 : 0 ≤ i+k := by clear * - ki;omega
+  have f11 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f12 : 0 ≤ a := by clear * - an;omega
+  have f13 : 0 ≤ (-4)*(z/4)+z := by clear * - zd;omega
+  have f14 : 0 ≤ (4)*(z/4)+(-z) := by clear * - zd;omega
+  have f15 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f16 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f17 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f18 : 0 ≤ 3+(4)*(u/4)+(-u) := _p84x0_dm4 _
+  have f19 : 0 ≤ 7+(8)*(g/8)+(-g) := _p84x0_dm8 _
+  have f20 : (0 ≤ (2)*i+r+(-2)*w ∨ 0 ≤ (-e)+g+i+r+(-w)) := by clear * - sp;omega
+  have f21 : 0 ≤ g := by clear * - g0;omega
+  have f22 : 0 ≤ (-g) := by clear * - g0;omega
+  have f23 : (0 ≤ w ∨ 0 ≤ k+w) := by clear * - zero;first | omega | (by_contra! tmp;have a0:=zero (by omega);omega)
+  have f24 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by clear * - z3 ii vn iv;omega
+  have f25 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := _p84x0_dp4s _ _
+  have f26 : 0 ≤ 1+(4)*((e-u)/4)+(-e)+u := by clear * - tw4;omega
+  have f27 : 0 ≤ 2+ht := by clear * - hl;omega
+  have f28 : (0 ≤ (-1)+(-4)*(u/4)+u ∨ 0 ≤ ht) := by clear * - h0 g0;first | omega | (by_contra! tmp;have a0:=h0 (by omega) (by omega);omega)
+  have f29 : (0 ≤ 2+(4)*(u/4)+(-u) ∨ 0 ≤ 1+ht) := by clear * - hh3 g0;first | omega | (by_contra! tmp;have a0:=hh3 (by omega) (by omega);omega)
+  have f30 : 0 ≤ (-1)+(-2)*(a/2)+(-16)*(g/8)+(7)*b+(3)*e+(4)*g+(-6)*ht+(-24)*i+(-8)*k+(-5)*r+(16)*v+(4)*w := by clear * - bad g0;omega
+  have f31 : (0 ≤ (-1)+(-(g/8)) ∨ 0 ≤ (g/8)) := _p84x0_c0 _
+  have f32 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := _p84x0_c0 _
+  have f33 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f34 : (0 ≤ 2+(-r) ∨ 0 ≤ (-3)+r) := _p84x0_ck 2 (-3) _ rfl
+  have f35 : (0 ≤ (-1)+(g/8)+((r-e)/2) ∨ 0 ≤ (-(g/8))+(-((r-e)/2))) := by clear * - ;omega
+  have f36 : (0 ≤ (-1)+((r-e)/2)+(-2)*((e-u)/4)+(-2)*(z/4)+e+(-2)*i+(-2)*k+(2)*v ∨ 0 ≤ (-((r-e)/2))+(2)*((e-u)/4)+(2)*(z/4)+(-e)+(2)*i+(2)*k+(-2)*v) := by clear * - ;omega
+  have f37 : (0 ≤ (-2)+((e-u)/4)+(-3)*(u/4)+u ∨ 0 ≤ 1+(-((e-u)/4))+(3)*(u/4)+(-u)) := by clear * - ;omega
+  have f38 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := _p84x0_ck 1 (-2) _ rfl
+  have f39 : (0 ≤ (-1)+(g/8)+i+k+(-2)*v ∨ 0 ≤ (-(g/8))+(-i)+(-k)+(2)*v) := by clear * - ;omega
+  have f40 : (0 ≤ (-(g/8))+(-((e-u)/4))+(-(z/4))+(-i)+(-k)+v ∨ 0 ≤ (-1)+(g/8)+((e-u)/4)+(z/4)+i+k+(-v)) := by clear * - ;omega
+  have f41 : (0 ≤ (-1)+((e-u)/4)+(-3)*(z/4)+(-2)*i+(-r)+u+w ∨ 0 ≤ (-((e-u)/4))+(3)*(z/4)+(2)*i+r+(-u)+(-w)) := by clear * - ;omega
+  have f42 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := _p84x0_c1 _
+  have f43 : (0 ≤ (u/4)+(-(z/4)) ∨ 0 ≤ (-1)+(-(u/4))+(z/4)) := by clear * - ;omega
+  have f44 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := _p84x0_c1 _
+  have f45 : (0 ≤ 1+(-(g/8))+(u/4)+(-(z/4))+(-g)+(-i)+(-k)+v ∨ 0 ≤ (-2)+(g/8)+(-(u/4))+(z/4)+g+i+k+(-v)) := by clear * - ;omega
+  exact certf2wbA (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL (g/8))) (pZB 3 (pZL ((r-e)/2)) (pZL ((e-u)/4)))) (pZB 6 (pZB 5 (pZL (u/4)) (pZL (z/4))) (pZB 7 (pZL a) (pZB 8 (pZL b) (pZL e))))) (pZB 13 (pZB 11 (pZB 10 (pZL g) (pZL ht)) (pZB 12 (pZL i) (pZL k))) (pZB 15 (pZB 14 (pZL r) (pZL u)) (pZB 16 (pZL v) (pZB 17 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,⟨f3,f4⟩⟩⟩,⟨⟨f5,⟨f6,f7⟩⟩,⟨f8,⟨f9,f10⟩⟩⟩⟩,⟨⟨⟨f11,⟨f12,f13⟩⟩,⟨f14,⟨f15,f16⟩⟩⟩,⟨⟨f17,⟨f18,f19⟩⟩,⟨f20,⟨f21,f22⟩⟩⟩⟩⟩,⟨⟨⟨⟨f23,f24⟩,⟨f25,⟨f26,f27⟩⟩⟩,⟨⟨f28,⟨f29,f30⟩⟩,⟨f31,⟨f32,f33⟩⟩⟩⟩,⟨⟨⟨f34,⟨f35,f36⟩⟩,⟨f37,⟨f38,f39⟩⟩⟩,⟨⟨f40,⟨f41,f42⟩⟩,⟨f43,⟨f44,f45⟩⟩⟩⟩⟩⟩
+ ·have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ e := by clear * - en;omega
+  have f6 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ z := by clear * - zn;omega
+  have f12 : 0 ≤ (-4)*(g/4)+g := by clear * - gd;omega
+  have f13 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f14 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f15 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f16 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f17 : 0 ≤ (-4)*(u/4)+u := _p84x0_dp4 _
+  have f18 : 0 ≤ 3+(4)*(u/4)+(-u) := _p84x0_dm4 _
+  have f19 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f20 : (0 ≤ i+r+(-w) ∨ (0 ≤ (-e)+(2)*g+(2)*i+r+(-2)*w ∨ 0 ≤ 4+(-4)*e+(8)*g+(10)*i+(8)*r+(-10)*w)) := by clear * - ml;omega
+  have f21 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f22 : 0 ≤ (-1)+(g/4) := by clear * - ge gd;omega
+  have f23 : 0 ≤ (-z) := by clear * - zz;omega
+  have f24 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
+  have f25 : 0 ≤ (-g)+r := by clear * - far;omega
+  have f26 : (0 ≤ (-2)*g+r+w ∨ 0 ≤ (-2)*g+i+r) := by clear * - far;omega
+  have f27 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := _p84x0_dp4s _ _
+  have f28 : 0 ≤ 1+(4)*((e-u)/4)+(-e)+u := by clear * - tw4;omega
+  have f29 : 0 ≤ 2+ht := by clear * - hl;omega
+  have f30 : (0 ≤ (-1)+(-4)*(u/4)+u ∨ 0 ≤ 1+ht) := by clear * - h1;first | omega | (by_contra! tmp;have a0:=h1 (by omega);omega)
+  have f31 : (0 ≤ 3+(-g) ∨ (0 ≤ (-5)+g ∨ (0 ≤ (-u) ∨ (0 ≤ (4)*(u/4)+(-u) ∨ (0 ≤ (-2)+(-4)*(u/4)+u ∨ 0 ≤ ht))))) := by clear * - hs;first | omega | (by_contra! tmp;have a0:=hs (by omega) (by omega) (by omega);omega)
+  have f32 : 0 ≤ (-1)+(-2)*(a/2)+(-16)*(g/8)+(7)*b+(3)*e+(4)*g+(-6)*ht+(-24)*i+(-8)*k+(-5)*r+(16)*v+(4)*w := by clear * - bad ge;omega
+  have f33 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f34 : (0 ≤ 1+(-(g/4)) ∨ 0 ≤ (-2)+(g/4)) := _p84x0_ck 1 (-2) _ rfl
+  have f35 : (0 ≤ 2+(-((r-e)/2)) ∨ 0 ≤ (-3)+((r-e)/2)) := _p84x0_ck 2 (-3) _ rfl
+  have f36 : (0 ≤ (-((e-u)/4)) ∨ 0 ≤ (-1)+((e-u)/4)) := _p84x0_c1 _
+  have f37 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := _p84x0_c1 _
+  have f38 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := _p84x0_c1 _
+  have f39 : (0 ≤ 3+(-w) ∨ 0 ≤ (-4)+w) := _p84x0_ck 3 (-4) _ rfl
+  have f40 : (0 ≤ (-1)+(-(u/4)) ∨ 0 ≤ (u/4)) := _p84x0_c0 _
+  have f41 : (0 ≤ ((e-u)/4)+(u/4)+(-e) ∨ 0 ≤ (-1)+(-((e-u)/4))+(-(u/4))+e) := by clear * - ;omega
+  have f42 : (0 ≤ 2+(-k) ∨ 0 ≤ (-3)+k) := _p84x0_ck 2 (-3) _ rfl
+  have f43 : (0 ≤ (-(u/4)) ∨ 0 ≤ (-1)+(u/4)) := _p84x0_c1 _
+  have f44 : (0 ≤ 6+(-w) ∨ 0 ≤ (-7)+w) := _p84x0_ck 6 (-7) _ rfl
+  have f45 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := _p84x0_ck 4 (-5) _ rfl
+  have f46 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := _p84x0_c1 _
+  have f47 : (0 ≤ (-((e-u)/4))+(3)*(u/4)+e+(-u) ∨ 0 ≤ (-1)+((e-u)/4)+(-3)*(u/4)+(-e)+u) := by clear * - ;omega
+  have f48 : (0 ≤ 1+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := _p84x0_ck 1 (-2) _ rfl
+  have f49 : (0 ≤ 4+(-w) ∨ 0 ≤ (-5)+w) := _p84x0_ck 4 (-5) _ rfl
+  have f50 : (0 ≤ (-2)+(3)*((e-u)/4)+(-(u/4))+u ∨ 0 ≤ 1+(-3)*((e-u)/4)+(u/4)+(-u)) := by clear * - ;omega
+  have f51 : (0 ≤ ((e-u)/4) ∨ 0 ≤ (-1)+(-((e-u)/4))) := by clear * - ;omega
+  have f52 : (0 ≤ 6+(-u) ∨ 0 ≤ (-7)+u) := _p84x0_ck 6 (-7) _ rfl
+  have f53 : (0 ≤ 6+(-((r-e)/2))+(2)*((e-u)/4)+(-(u/4)) ∨ 0 ≤ (-7)+((r-e)/2)+(-2)*((e-u)/4)+(u/4)) := by clear * - ;omega
+  have f54 : (0 ≤ 5+(-k) ∨ 0 ≤ (-6)+k) := _p84x0_ck 5 (-6) _ rfl
+  have f55 : (0 ≤ 1+(-(u/4)) ∨ 0 ≤ (-2)+(u/4)) := _p84x0_ck 1 (-2) _ rfl
+  exact certf2wbB (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL (g/4))) (pZB 3 (pZL (g/8)) (pZL ((r-e)/2)))) (pZB 6 (pZB 5 (pZL ((e-u)/4)) (pZL (u/4))) (pZB 7 (pZL a) (pZB 8 (pZL b) (pZL e))))) (pZB 13 (pZB 11 (pZB 10 (pZL g) (pZL ht)) (pZB 12 (pZL i) (pZL k))) (pZB 15 (pZB 14 (pZL r) (pZL u)) (pZB 16 (pZL v) (pZB 17 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨f7,⟨f8,f9⟩⟩,⟨⟨f10,f11⟩,⟨f12,f13⟩⟩⟩⟩,⟨⟨⟨f14,⟨f15,f16⟩⟩,⟨⟨f17,f18⟩,⟨f19,f20⟩⟩⟩,⟨⟨f21,⟨f22,f23⟩⟩,⟨⟨f24,f25⟩,⟨f26,f27⟩⟩⟩⟩⟩,⟨⟨⟨⟨f28,⟨f29,f30⟩⟩,⟨⟨f31,f32⟩,⟨f33,f34⟩⟩⟩,⟨⟨f35,⟨f36,f37⟩⟩,⟨⟨f38,f39⟩,⟨f40,f41⟩⟩⟩⟩,⟨⟨⟨f42,⟨f43,f44⟩⟩,⟨⟨f45,f46⟩,⟨f47,f48⟩⟩⟩,⟨⟨f49,⟨f50,f51⟩⟩,⟨⟨f52,f53⟩,⟨f54,f55⟩⟩⟩⟩⟩⟩
+ ·have hn:=hn (by omega) (by omega)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f7 : 0 ≤ r := by clear * - rn;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ a := by clear * - an;omega
+  have f10 : 0 ≤ z := by clear * - zn;omega
+  have f11 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f12 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f13 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f14 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f15 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f16 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f17 : 0 ≤ (-1)+(g/4) := by clear * - ge gd;omega
+  have f18 : 0 ≤ (-z) := by clear * - zz;omega
+  have f19 : 0 ≤ u := by clear * - near;omega
+  have f20 : 0 ≤ (-u) := by clear * - near;omega
+  have f21 : 0 ≤ (-1)+n := by clear * - near;omega
+  have f22 : (0 ≤ (-a)+(-2)*g+n+r+w ∨ 0 ≤ (-2)*g+i+(2)*n+r) := by clear * - near;omega
+  have f23 : 0 ≤ 2+ht+(-n) := by clear * - hn;omega
+  have f24 : (0 ≤ 3+(-n) ∨ 0 ≤ (-3)+ht) := by clear * - hn;omega
+  have f25 : 0 ≤ (-1)+(-2)*(a/2)+(-16)*(g/8)+(7)*b+(3)*e+(4)*g+(-6)*ht+(-24)*i+(-8)*k+(-5)*r+(16)*v+(4)*w := by clear * - bad ge;omega
+  have f26 : (0 ≤ 3+(-r) ∨ 0 ≤ (-4)+r) := _p84x0_ck 3 (-4) _ rfl
+  have f27 : (0 ≤ 1+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := _p84x0_ck 1 (-2) _ rfl
+  have f28 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f29 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := _p84x0_ck 1 (-2) _ rfl
+  have f30 : (0 ≤ 4+(-g) ∨ 0 ≤ (-5)+g) := _p84x0_ck 4 (-5) _ rfl
+  have f31 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := _p84x0_c1 _
+  have f32 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := _p84x0_c1 _
+  have f33 : (0 ≤ (-ht) ∨ 0 ≤ (-1)+ht) := _p84x0_c1 _
+  have f34 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := _p84x0_c0 _
+  exact certf2wbT (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL (g/4))) (pZB 3 (pZL (g/8)) (pZL ((r-e)/2)))) (pZB 6 (pZB 5 (pZL a) (pZL b)) (pZB 7 (pZL e) (pZL g)))) (pZB 12 (pZB 10 (pZB 9 (pZL ht) (pZL i)) (pZB 11 (pZL k) (pZL n))) (pZB 14 (pZB 13 (pZL r) (pZL u)) (pZB 15 (pZL v) (pZB 16 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,⟨f15,f16⟩⟩⟩⟩⟩,⟨⟨⟨⟨f17,f18⟩,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,⟨f24,f25⟩⟩⟩⟩,⟨⟨⟨f26,f27⟩,⟨f28,f29⟩⟩,⟨⟨f30,f31⟩,⟨f32,⟨f33,f34⟩⟩⟩⟩⟩⟩
+ ·have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ a := by clear * - an;omega
+  have f10 : 0 ≤ z := by clear * - zn;omega
+  have f11 : 0 ≤ (-4)*(g/4)+g := by clear * - gd;omega
+  have f12 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f13 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f14 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f15 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f16 : 0 ≤ (-4)*(u/4)+u := _p84x0_dp4 _
+  have f17 : 0 ≤ 3+(4)*(u/4)+(-u) := _p84x0_dm4 _
+  have f18 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f19 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f20 : 0 ≤ (-z) := by clear * - zz;omega
+  have f21 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
+  have f22 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - high;omega
+  have f23 : 0 ≤ a+(2)*g+(-r)+(-w) := by clear * - high;omega
+  have f24 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
+  have f25 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
+  have f26 : (0 ≤ (-v) ∨ 0 ≤ (-1)+a) := by clear * - high ii iv vn;omega
+  have f27 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := _p84x0_dp4s _ _
+  have f28 : 0 ≤ 1+(4)*((e-u)/4)+(-e)+u := by clear * - tw4;omega
+  have f29 : 0 ≤ 2+ht := by clear * - hl;omega
+  have f30 : (0 ≤ (-1)+(-4)*(u/4)+u ∨ 0 ≤ 1+ht) := by clear * - h1;first | omega | (by_contra! tmp;have a0:=h1 (by omega);omega)
+  have f31 : (0 ≤ 3+(-g) ∨ (0 ≤ (-5)+g ∨ (0 ≤ (-u) ∨ (0 ≤ (4)*(u/4)+(-u) ∨ (0 ≤ (-2)+(-4)*(u/4)+u ∨ 0 ≤ ht))))) := by clear * - hs;first | omega | (by_contra! tmp;have a0:=hs (by omega) (by omega) (by omega);omega)
+  have f32 : 0 ≤ (-1)+(-2)*(a/2)+(-16)*(g/8)+(7)*b+(3)*e+(4)*g+(-6)*ht+(-24)*i+(-8)*k+(-5)*r+(16)*v+(4)*w := by clear * - bad ge;omega
+  have f33 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := _p84x0_ck 1 (-2) _ rfl
+  have f34 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f35 : (0 ≤ 1+(-(g/4)) ∨ 0 ≤ (-2)+(g/4)) := _p84x0_ck 1 (-2) _ rfl
+  have f36 : (0 ≤ (-(g/8)) ∨ 0 ≤ (-1)+(g/8)) := _p84x0_c1 _
+  have f37 : (0 ≤ 14+(-u) ∨ 0 ≤ (-15)+u) := _p84x0_ck 14 (-15) _ rfl
+  have f38 : (0 ≤ 2+(-((r-e)/2)) ∨ 0 ≤ (-3)+((r-e)/2)) := _p84x0_ck 2 (-3) _ rfl
+  have f39 : (0 ≤ (-4)+(-((e-u)/4)) ∨ 0 ≤ 3+((e-u)/4)) := _p84x0_ck (-4) 3 _ rfl
+  have f40 : (0 ≤ 11+(-w) ∨ 0 ≤ (-12)+w) := _p84x0_ck 11 (-12) _ rfl
+  have f41 : (0 ≤ 1+(-(g/4))+(g/8) ∨ 0 ≤ (-2)+(g/4)+(-(g/8))) := by clear * - ;omega
+  have f42 : (0 ≤ 9+(-r) ∨ 0 ≤ (-10)+r) := _p84x0_ck 9 (-10) _ rfl
+  have f43 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := _p84x0_ck 3 (-4) _ rfl
+  have f44 : (0 ≤ 11+b+g+(-2)*i+(-r)+(-u) ∨ 0 ≤ (-12)+(-b)+(-g)+(2)*i+r+u) := by clear * - ;omega
+  have f45 : (0 ≤ 3+(-(u/4)) ∨ 0 ≤ (-4)+(u/4)) := _p84x0_ck 3 (-4) _ rfl
+  have f46 : (0 ≤ ((e-u)/4)+(u/4)+(-e) ∨ 0 ≤ (-1)+(-((e-u)/4))+(-(u/4))+e) := by clear * - ;omega
+  have f47 : (0 ≤ 8+(-r) ∨ 0 ≤ (-9)+r) := _p84x0_ck 8 (-9) _ rfl
+  have f48 : (0 ≤ (-1)+(-(g/4))+(2)*(g/8)+e+(-2)*g+(-i)+k+(-2)*r+(2)*w ∨ 0 ≤ (g/4)+(-2)*(g/8)+(-e)+(2)*g+i+(-k)+(2)*r+(-2)*w) := by clear * - ;omega
+  have f49 : (0 ≤ 12+(-g) ∨ 0 ≤ (-13)+g) := _p84x0_ck 12 (-13) _ rfl
+  have f50 : (0 ≤ (-a) ∨ 0 ≤ (-1)+a) := _p84x0_c1 _
+  have f51 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := _p84x0_c1 _
+  have f52 : (0 ≤ (-5)+(-((e-u)/4)) ∨ 0 ≤ 4+((e-u)/4)) := _p84x0_ck (-5) 4 _ rfl
+  have f53 : (0 ≤ 17+(-w) ∨ 0 ≤ (-18)+w) := _p84x0_ck 17 (-18) _ rfl
+  have f54 : (0 ≤ 4+(-((r-e)/2)) ∨ 0 ≤ (-5)+((r-e)/2)) := _p84x0_ck 4 (-5) _ rfl
+  have f55 : (0 ≤ (-6)+(-((e-u)/4)) ∨ 0 ≤ 5+((e-u)/4)) := _p84x0_ck (-6) 5 _ rfl
+  have f56 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := _p84x0_c1 _
+  have f57 : (0 ≤ (-u) ∨ 0 ≤ (-1)+u) := _p84x0_c1 _
+  have f58 : (0 ≤ 1+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := _p84x0_ck 1 (-2) _ rfl
+  have f59 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := _p84x0_c0 _
+  have f60 : (0 ≤ (-1)+(-(u/4)) ∨ 0 ≤ (u/4)) := _p84x0_c0 _
+  have f61 : (0 ≤ 2+(-r) ∨ 0 ≤ (-3)+r) := _p84x0_ck 2 (-3) _ rfl
+  have f62 : (0 ≤ 6+(-u) ∨ 0 ≤ (-7)+u) := _p84x0_ck 6 (-7) _ rfl
+  have f63 : (0 ≤ 1+(-a) ∨ 0 ≤ (-2)+a) := _p84x0_ck 1 (-2) _ rfl
+  have f64 : (0 ≤ (-2)+(-((e-u)/4))+(-(u/4))+e ∨ 0 ≤ 1+((e-u)/4)+(u/4)+(-e)) := by clear * - ;omega
+  have f65 : (0 ≤ 2+(-k) ∨ 0 ≤ (-3)+k) := _p84x0_ck 2 (-3) _ rfl
+  have f66 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := _p84x0_ck (-2) 1 _ rfl
+  exact certf2wbL (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL (g/4))) (pZB 3 (pZL (g/8)) (pZL ((r-e)/2)))) (pZB 6 (pZB 5 (pZL ((e-u)/4)) (pZL (u/4))) (pZB 7 (pZL a) (pZB 8 (pZL b) (pZL e))))) (pZB 13 (pZB 11 (pZB 10 (pZL g) (pZL ht)) (pZB 12 (pZL i) (pZL k))) (pZB 15 (pZB 14 (pZL r) (pZL u)) (pZB 16 (pZL v) (pZB 17 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,f15⟩⟩⟩⟩,⟨⟨⟨⟨f16,f17⟩,⟨f18,f19⟩⟩,⟨⟨f20,f21⟩,⟨f22,f23⟩⟩⟩,⟨⟨⟨f24,f25⟩,⟨f26,f27⟩⟩,⟨⟨f28,f29⟩,⟨f30,⟨f31,f32⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f33,f34⟩,⟨f35,f36⟩⟩,⟨⟨f37,f38⟩,⟨f39,f40⟩⟩⟩,⟨⟨⟨f41,f42⟩,⟨f43,f44⟩⟩,⟨⟨f45,f46⟩,⟨f47,⟨f48,f49⟩⟩⟩⟩⟩,⟨⟨⟨⟨f50,f51⟩,⟨f52,f53⟩⟩,⟨⟨f54,f55⟩,⟨f56,f57⟩⟩⟩,⟨⟨⟨f58,f59⟩,⟨f60,f61⟩⟩,⟨⟨f62,f63⟩,⟨f64,⟨f65,f66⟩⟩⟩⟩⟩⟩⟩
+private def tblf2wc0A:=(pZB 22 (pZB 11 (pZB 5 (pZB 2 (pZB 1 nPAP nPAd) (pZB 3 nPCh (pZB 4 nPAL (pZL (pZQ (pZA nPBK nPJ)))))) (pZB 8 (pZB 6 nP9 (pZB 7 (pZL nPBX) (pZL (pZQ nPDl)))) (pZB 9 (pZL (pZQ nPDm)) (pZB 10 nPy nPDP)))) (pZB 16 (pZB 13 (pZB 12 (pZL (pZQ (pZA (pZA nPDn nPB5) nPl))) nPv) (pZB 14 (pZL (pZQ (pZA nPBR nPY))) (pZB 15 (pZL (pZQ (pZA (pZC (-4) 6) nPn))) (pZL (pZQ (pZA (pZC (4) 6) nPr)))))) (pZB 19 (pZB 17 (pZL (pZQ (pZA (pZA (pZA (pZA nPG nPC) nPP) nPl) nPr))) (pZB 18 (pZL (pZQ (pZA (pZA (pZA (pZA nPB nPO) nPN) nPj) nPn))) nPCj)) (pZB 20 nPCk (pZB 21 nP6 (pZL (pZQ nPY))))))) (pZB 33 (pZB 27 (pZB 24 (pZB 23 (pZL (pZQ (pZA (pZA nPD nPC) nPl))) (pZL (pZO (pZQ nPJ) (pZQ nPBl)))) (pZB 25 (pZL (pZQ (pZA (pZA nPCb nPQ) nPP))) (pZB 26 nPDo (pZL (pZQ (pZA (pZA (pZA nPAT nPE) nPL) nPN)))))) (pZB 30 (pZB 28 (pZL (pZQ (pZA (pZV 2) nPD))) (pZB 29 (pZL (pZO (pZQ (pZA nPA nPG)) (pZO (pZQ (pZA nPA nPB)) (pZO nPAw (pZO (pZQ nPBl) (pZO nPBI (pZO nPB6 (pZO (pZQ (pZA nPA nPl)) (pZO (pZQ (pZA nPA nPj)) (pZO (pZQ (pZA nPA nPK)) (pZO nPBg nPBn))))))))))) (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPDp (pZC (6) 8)) nPAW) nP2) (pZC (-21) 11)) (pZC (-6) 12)) nPB0) (pZC (-2) 14)) (pZC (16) 16)) (pZC (5) 17)))))) (pZB 31 nPAs (pZB 32 (pZL nPBt) nPf)))) (pZB 39 (pZB 36 (pZB 34 (pZL (pZO (pZQ nPCl) (pZQ nPL))) (pZB 35 (pZL nPDq) nPAD)) (pZB 37 nPAI (pZB 38 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPCd nPc) (pZC (3) 6)) nPI) nPE) nPBA) nPG) nPA9) nPN) nPA0) (pZC (2) 17))) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPW nPh) (pZC (-3) 6)) nPH) nPQ) nPBY) nPB) nPAm) nPP) nPB5) (pZC (-2) 17))))) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPA (pZC (3) 3)) nP3) nPQ) nPBY) nP4) nPC) nPB5) nPl)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZC (-3) 3) nPAn) nPE) nPBA) nPB2) nPO) nPA0) nPj))))))) (pZB 42 (pZB 40 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA nPA nPx) nPh) nPe) nPD) nPB) nPBL)) (pZQ (pZA (pZA (pZA (pZA (pZA nP7 nPc) nPi) nPK) nPG) (pZC (2) 16))))) (pZB 41 (pZL nPDg) (pZL nPCm))) (pZB 43 nPAk (pZB 44 nPAc (pZL nPDr)))))))
+private def bKE:=tree85 WD (fun _=>((fun t=>jI (t%268435456) (t >>> 28)) 0)) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(WS 12 2)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 6 1 1
 private theorem certf2wc0A (c:Int.Internal.Linear.Context) (h:present c tblf2wc0A) : False :=
- peelFalse c tblf2wc0A
-  (pC 20838 21 0x5804aa022027423781009b52ac2dab24761dc2b572549186230b516011f404e846f020136a560bb0b6ac91d8770ab96032831f0106f1678acf441009b7329614aa0271dc2a6b254ca1a3ac01bc63e28c274160804db9952ae0cb9dd0d8d8ca0c7b514d642214ac44023781009b2cae694abcaccf928056146c6af244c7c042549acb2b991bc0804da957d68b589b159ab92a48c31185a8b02148de64463daba022cef4532820136e654ab82ef6969b4a82c06ad240c72461ce0804db9a52a8096770b39aba46580f60c745662041e0220b5665d099505d9118f580378b3c567a20804db994b0a550138ee1560356920639230e704026dcd295404b3b859cb911ac223f0106f020136e654ab0b6ac91d8770ab911191f8083781009b732a5585b5648ec3b85404379abb0b48c54d85580e65ed32292263d0111f84a3781009c52ad3b855c81398570b70202b88b8c8972403402517857047c6f45c82e91d652023a6c2b85381298570a702570ae1010de6b8c2d23153615c11f5c8c29ae24740437a0bc6692263dd096569ac2b85cc882730ae18e2e410ac2b848b00d00b221bc0817309b732a554770b31a4ac08acc888fc9031c82d23965518c2ca911a24204073044b0b01a491f48c311857c3794a05318dc2bc)
+ sumFalse c tblf2wc0A
+  (bKE 0x1e3e8109754b84087e004220530e1618330008248d07df23811800816100d72082c7c021e082013e392158008238d07de22e953a83a0be46780414211e138600af3c8b3cc00611c784ef4aa56103cc2348ce0219ce33158b023800a1391089ec4c31ce10a4f28df085040074ce93b89b4e8880619c8856e80405f0be68ef86160507141d32324602bf8bb853201c872218be4702300102c201aeb92649a22c73822458c1664c93d04191e0018672214b8fd20826a291803f9765400309c6038fe033a104ab2b4d78238835001047180f3ce5e1d28cf00828413c0f09c300671651800c238f09dc7e904135148c01fcbb2a00184e301c78c9d0b3e08d440272803cb1dcc010251a0fbc8644482c7c020a482013e38b4008238d07de54c70e170f31620610020243020ee1c3870e1c387032050c3e000400d38600ce8c0010471c103c1c42400df0710000379052900f84080202c3024e321089e24224008091009bc1c41400df0710540379e090080c100202c3022e2460940bc74a216b0c9128b4010471c0fbc1c42200de3c540000b0605b92dcc4010ce01fe2e5c80309c5834ed09c12c6590da000807160abba560010241816fa8008c0040b0806bf900d46803024201ce3f)
   h (by decide +kernel)
-private def tblf2wc0B:=(f 22 (f 11 (f 5 (f 2 cy (f 3 bP (f 4 aV eH))) (f 8 (f 6 bx (f 7 bd c4)) (f 9 cM (f 10 (j (l eZ)) aY)))) (f 16 (f 13 (f 12 cc dC) (f 14 ce (f 15 ez ff))) (f 19 (f 17 (j (l (d (m (-2) 0) az))) (f 18 a8 dQ)) (f 20 (j (o (l dp) (o (l (d (d (d (d aa a2) aX) L) cC)) (l (d (d (d fl (m (10) 10)) (m (8) 12)) (m (-10) 16)))))) (f 21 bu bz))))) (f 33 (f 27 (f 24 (f 23 bX cR) (f 25 fX (f 26 (j (o (l dp) (l (d cW ak)))) (j (o (l dp) (l (d cZ ac))))))) (f 30 (f 28 (j (l eS)) (f 29 c5 fa)) (f 31 (j (o bq bT)) (f 32 dY (j (o bK ga)))))) (f 39 (f 36 (f 34 (j fW) (f 35 (j ev) aA)) (f 37 bH (f 38 (j c2) (j d5)))) (f 42 (f 40 (j (o (l (d am ap)) (l (d ay au)))) (f 41 (j eV) (j (o (l (d (d (d (d (d (d (d (d (d aj (q 0)) aM) aS) aa) ai) aX) T) L) b9)) (l (d (d (d (d (d (d (d (d dn av) a4) W) S) bD) ad) V) bl)))))) (f 43 (j cG) (f 44 bB cw))))))
+private def tblf2wc0B:=(pZB 22 (pZB 11 (pZB 5 (pZB 2 nPBE (pZB 3 nPAp (pZB 4 nPz nPDs))) (pZB 8 (pZB 6 nPAd (pZB 7 nPAG nPBh)) (pZB 9 nPBi (pZB 10 (pZL (pZQ nPDt)) nP1)))) (pZB 16 (pZB 13 (pZB 12 nPBQ nPCZ) (pZB 14 nPBS (pZB 15 nPDu nPDv))) (pZB 19 (pZB 17 (pZL (pZQ (pZA (pZC (-2) 0) nPe))) (pZB 18 nP8 nPCk)) (pZB 20 (pZL (pZO (pZQ nPCo) (pZO (pZQ (pZA (pZA (pZA (pZA nPH nPAB) nP2) nPB) nPBL)) (pZQ (pZA (pZA (pZA nPDU (pZC (10) 10)) (pZC (8) 12)) (pZC (-10) 16)))))) (pZB 21 nPAY nPAj))))) (pZB 33 (pZB 27 (pZB 24 (pZB 23 nPA4 nPB3) (pZB 25 nPC6 (pZB 26 (pZL (pZO (pZQ nPCo) (pZQ (pZA nPBw nPR)))) (pZL (pZO (pZQ nPCo) (pZQ (pZA nPBk nPJ))))))) (pZB 30 (pZB 28 (pZL (pZQ nPDw)) (pZB 29 nPB7 nPDx)) (pZB 31 (pZL (pZO nPAQ nPA6)) (pZB 32 nPCp (pZL (pZO nPAV nPDy)))))) (pZB 39 (pZB 36 (pZB 34 (pZL nPDz) (pZB 35 (pZL nPD0) nPf)) (pZB 37 nPAl (pZB 38 (pZL nPBm) (pZL nPD1)))) (pZB 42 (pZB 40 (pZL (pZO (pZQ (pZA nPU nPW)) (pZQ (pZA nPd nPa)))) (pZB 41 (pZL nPD2) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPS (pZD 0)) nPp) nPx) nPH) nPQ) nP2) nPD) nPB) nPA2)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPCq nPZ) nP7) nPI) nPE) nPAe) nPK) nPG) nPAR)))))) (pZB 43 (pZL nPBo) (pZB 44 nPAZ nPBT))))))
+private def bKF:=tree85 WD (fun _=>(WS 12 2 0)) (fun i=>[(WS 12 2),((fun t=>jI (t%268435456) (t >>> 28))),(WS 13 3)].getD i (WS 12 2)) (WS 12 2) 6 1 2
 private theorem certf2wc0B (c:Int.Internal.Linear.Context) (h:present c tblf2wc0B) : False :=
- peelFalse c tblf2wc0B
-  (pS 32 (pC 16737 1 0x4c012985) (pS 32 (pC 16737 1 0x1904a823185) (pS 32 (pC 20838 16 0x500881ebae6384136048a16b8c606919a022d4c593c4a8044096209bd75cc708268a16b8348cd0116962d24e2532204b0135402e6142d71ebc131a4668089c26a2c2a64a813540220630349731c2052285ae409622c285549af0c50b5c63085c69011834b99549c26862c4e2694c44049d83a804b0134e109f6b834808c1a7aeb25c038b278944049d83a804b0134e109f6b834808c1a7aeb25c18b27894c88093a54342c220c855526b984fb5c7ae348089c27b62c2a2024e685842595001557309f6b8f5c69011384e45c53c4a69c951e19c1630154d0c195cca251009f6b834808b8b161662803429520984d38427dae2201a4045ebac96862cace253424406852c04d500b944fb5c834f5c69011384d458584a852a04d7887084fb5c63088069011834b25a038b278954295026bc438427dae31844034808c1a592d0c593c4a64b013550ae544027dae4131a466808bc4384d45854d09508405848842830b0910bc3117c2c24a8f0ce09a46301560cae551208d1009f6b8349c58b0b29402540aa7081189f6b8c61100d2832f5d64b5161592804a8154e102313ed70d231844034a0d3d7592e458590a012a05538408c4fb5c6308806941a7aeb25a8b0ad01198a111c2c6) (pS 32 (pC 16737 1 0x2200b45) (pS 35 (pC 12641 1 0x8f1422385) (pC 20838 19 0x14012b40cf10e11686b8e7625ac960e08c500d249af2c5a4ec486c500931e21c233cc606941a592818148a06b8e45850d84ad26b1840e5a0cf3d71a515a0d39b59ea00148a06b870a48b0b614004d788c610b8d233c045748a06b9068e135161692800d80a8e10a06b896069191834f7964a066c62c9e243612b50034926a07384b98150a07bcd7211349e16c20650096209bde5cc708268a06b8348cd0116962d24e2532e65005a22b41371e960268a07bcd710d8d2334044e141161533c3500b990b92b3840a85035c1a493604b076a2c2cc05496026a80140d70b43de42e348c8c56834e6d679c2822c2d479415004055401358c3c438427dae0d20230696492b40ed01c5c9f0e9aa8026b18256f10e109f6b834808c1a59281da18b27894ca812c04d8264ade21c213ed706919a022b2503b9161534080a0095a06788708b435c73b12d64b070462806924d7962d27625500405540b9495a0678870a25c0960e5a1c702313ed746924d822c2c080a01e202313ed70b42171a5159cdb1a59e934e13916168345001557292b7867081189f6b834a04b1840ed4585949518c12b40c41185ac68027b0aa01ef2e5256818e144b812c1cb438e05427dae8d249b045850d893103280630348084195d27054270a1b095a807bc34926a07384b981489f6b9089a4f0af783621725634926b07500b981489f6b904ce1383161532800aab9895bc33840a850b5c1a50258c2076a2c28555cc4ade19c105427dae1a14a834a04b1940ee60c5e4c29960d0850616128009ac60e109f6b834808c1a7bcb2493a07680e2e4f874d7bc85c93b08054960268d2322ba44fb5c834709cd8b27899ca0026bde3840a98c2171a504d6489f6b8cce2c5e4a6a41358c2a138427dae0d2023069ef2c925681da038b93e1d3426b18256a84e109f6b834808c1a7bcb2503b43164f129a12a1080b083624c40ca018c0d2021065749c1509c286c4424ad26b07500f78b40d28ad04dcdacf05227dae1c2880e2c286c4424ad26b07500f78b40d28ad04dcdacf05227dae1c28862c2a6b01354009f6b8c61108d2023069ef2e9384c01c593e24e3426a8013ed718c2211a40460d3de5d2709818b2789c6a6a50940254384c620d3de5925a22b38f09a0a84fb5c43634a018b0ad282805ca0a84fbde6b8c4c6924d40c70968b0a992a3182568188230b58d002a111c2d44a8f0ce0b183401360cae551227dae0d2022819c58b0b294012b3840a84fb5c1a4935ef2c963281d88b0a9518c12b40c41185ac68015088e16a32442158b09e40))))))
+ sumFalse c tblf2wc0B
+  (WD 32 (WS 12 2 0x840828) (WD 32 (jI 1411 0x1c74) (WD 32 (bKF 0x8cd2432950a142850a14c4c9aed830bef8b13e27b00fc33e75919960030ce3c267cdc104962cc26c3f782f118b7b1b2e400611c784cf5b0025710c1f6383c0e015cb2a800a138e089f49298009736b499c9a706200204e341c7ed668298c4a43ce4845c62bc5500411c7842f4d3272617e2454c24a6291d827b004f849ccfa374e8c5800e53900b9f304b814644a87603c0b36a5229d0010072011bd325e3a6403188e821248b253e49e2e060278200474bde900829c8068ff8a6038520112c2f9e34380008fd689000a339009deab103840122a204ab869b81007f3bf212014071e143c841a051a22e9430f02cdae53000200e3c217ad00712814492987e1e0700ae596c00509c7048f4c9890db190494c522ceee0009f09399f513cf480394e3c2b7885620126245570003e09b3a9c6900519c7846f5a06605028868383c0e011df25a00a138e089f085000031e10a100063933180002c1816f5420504a01458826b8d6e0239805fe8500a028f09de40e046221bc0f011a00da6800c051c0f3d081c08a5c3781e023401b4f00180a3c1f79038114a86f03c04680369a003014703cf411904481402ae2d) (WD 32 (WS 12 2 0x84080c) (WD 35 (WS 13 3 0x4119044814) (bKF 0x205694d2050ad3f0b10c582013ef78167154aa11c4d3a800a23910a9ef2958fab0421885f67647492731e8008138f07de21c219103fa02038220e183404e1ce49c49690c5125001c872619bd7020824c2c284364047069600180e381f7d498993585f1e7a1a15e25c4857a005f0274646cd18d7000c348f0b1ff8c335da28fe7008e03f17aa2e670014471c123e6e187f25985b985e232de44b6cf200288e3c247aec007843f5100a64d1e0628056b5e004114884af4c4cec23a51f269296b0148008138e079f39be8102c921415358414f82a68900af45d0014672215be042040000c74c98be023a476c24a6291da0027c24e67d1b80453cf480394e4030789808e46b049891a801f04d9d185c6900519c784cf2c0470d40a21a01e073292a392a008138f089f420569f858862c1009f7bc0b38aa5508e269d400511c8854f81081000031c5cfa606e0c02b7803e264a9493a580204a44247df0802044282a9053e544804764d17c00519c784cf5ac90104595d7011e14d8058006038e07de6419608c0040b0a07bde41e42000c784ca554ac9a8588fa9080e2015fdc23152a26a7c00309c8846f690a142a50ac1a407f0152310980000201c5830f98997c17391f69213ce011c04f0fd170b96600308e382879bc23391f69211ce998909e23a46172cc00611c7850f84a0b6c010b2bae023c29b00c000c071c0fbdb1004eb4314b2cdf10c2023b64d759440288e40277c2142000c74d397e249209e66291da0027c24e67d1b804fa31600394e402d7a474ae111018a4b89c31802439a616f500501c804ef343e2441cab106d07c569b0a8008038e081e98be023a422ca413ccc523b4004f849ccfa37009f480394e40307c808e2348872644ac01e059b5291500401c7848f842800018f4ac1a407f0152310980000201c5830f4c7be2d89309fe890fe22418f24c27a4f21818ca78a3f56a3b1620024e7241dbfbc219307fa208e4413c987a796013af143a432c6400390e48317a65f890a9244e533096e001f10b4d8bb52a800c038f0a5e27084221c9962b0028666c35130010071e113c637d4909ce05864c25985f459ce644a200288e44287d16840f98047487cb15acc400409c603cf320cb046002058503de82a2101044055d5a43c1152809b9cde11d39d22bf244028ce3c257d4ac28201f8403251de168a88d000c071a0f3cc832c11800816140f7a0a8840411015784280a018e5f))))))
   h (by decide +kernel)
-private def tblf2wc0T:=(f 18 (f 9 (f 4 (f 2 cy (f 3 bP bm)) (f 6 (f 5 (j (l (d cV ac))) bd) (f 7 (j (l (d (d bh aa) P))) (f 8 (j (l (d (d bo W) ah))) aT)))) (f 13 (f 11 (f 10 (j (l (d (d dq cX) aF))) aY) (f 12 (j (l aI)) ce)) (f 15 (f 14 (j (l (d (d (d (d ad P) ag) aF) aL))) (j (l (d (d (d (d T ah) af) aE) aI)))) (f 16 a8 (f 17 (j (l (d bW bj))) bu))))) (f 27 (f 22 (f 20 (f 19 bz (j (l aL))) (f 21 (j (l (d W ac))) aV)) (f 24 (f 23 (j bq) (j (o (l (d (d cW P) aE)) (l (d (d (d bg al) a1) P))))) (f 25 (j (l (d (d cb W) ae))) (f 26 (j (l (d (d (d ar cx) aa) V))) dY)))) (f 32 (f 29 (f 28 (j (l (d (d (d (d (d (d (d (d (d (d (d a9 (q 2)) (m (-16) 4)) (m (6) 7)) bN) a2) (m (-21) 10)) (m (-6) 11)) cK) (m (-2) 14)) (m (16) 16)) (m (5) 17)))) a5) (f 30 aA (f 31 b1 ca))) (f 34 (f 33 bF (j fr)) (f 35 bI (f 36 (j dO) (j (o (l aF) (l (d K aE))))))))))
+private def tblf2wc0T:=(pZB 18 (pZB 9 (pZB 4 (pZB 2 nPBE (pZB 3 nPAp nPAL)) (pZB 6 (pZB 5 (pZL (pZQ (pZA nPBv nPJ))) nPAG) (pZB 7 (pZL (pZQ (pZA (pZA nPAJ nPH) nPC))) (pZB 8 (pZL (pZQ (pZA (pZA nPAK nPI) nPO))) nPy)))) (pZB 13 (pZB 11 (pZB 10 (pZL (pZQ (pZA (pZA nPB9 nPB5) nPl))) nP1) (pZB 12 (pZL (pZQ nPn)) nPBS)) (pZB 15 (pZB 14 (pZL (pZQ (pZA (pZA (pZA (pZA nPK nPC) nPP) nPl) nPr))) (pZL (pZQ (pZA (pZA (pZA (pZA nPD nPO) nPN) nPj) nPn)))) (pZB 16 nP8 (pZB 17 (pZL (pZQ (pZA nPA3 nPAH))) nPAY))))) (pZB 27 (pZB 22 (pZB 20 (pZB 19 nPAj (pZL (pZQ nPr))) (pZB 21 (pZL (pZQ (pZA nPI nPJ))) nPz)) (pZB 24 (pZB 23 (pZL nPAQ) (pZL (pZO (pZQ (pZA (pZA nPBw nPC) nPj)) (pZQ (pZA (pZA (pZA nPAM nPT) nP4) nPC))))) (pZB 25 (pZL (pZQ (pZA (pZA nPBM nPI) nPL))) (pZB 26 (pZL (pZQ (pZA (pZA (pZA nPX nPBN) nPH) nPG))) nPCp)))) (pZB 32 (pZB 29 (pZB 28 (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPAA (pZD 2)) (pZC (-16) 4)) (pZC (6) 7)) nPAb) nPAB) (pZC (-21) 10)) (pZC (-6) 11)) nPB0) (pZC (-2) 14)) (pZC (16) 16)) (pZC (5) 17)))) nPAD) (pZB 30 nPf (pZB 31 nPA5 nPBU))) (pZB 34 (pZB 33 nPAf (pZL nPD3)) (pZB 35 nPAo (pZB 36 (pZL nPCm) (pZL (pZO (pZQ nPl) (pZQ (pZA nPA nPj))))))))))
 private theorem certf2wc0T (c:Int.Internal.Linear.Context) (h:present c tblf2wc0T) : False :=
- peelFalse c tblf2wc0T
-  (pC 20838 10 0x38170c8b40aa000e89a730441eb34d499010e138de14f12822be816023d6916b25a30e003a269cc110498f2b7a4dc4ae143857e11a8438324deac4968ca1d851c081601a8003a269cc1107ac93245c6459a725cc16fc943857c7034650108cf101d134e60884938c8f556724c81bc2c88d12128043857ce13d691705164b461c00744d398220931e56f49b8970074c5087e15d403500850e10e0632945eb357916b242901d134e608840ade93712074c5087e15d4069057d028c3e15f280808709eb48b592d206f20503a269cc110498e2b7a4dc4a055003798ca517ad22cc545759b00ce485203a269cc1108b5bf30978074c5087e15d2e)
+ sumFalse c tblf2wc0T
+  (WD 23 (WD 29 (jI 132227 0x748a) (WD 30 (jI 803731 0x30914040a090a0d39e2c27ad1d0a056f45c1c598) (jI 668304 0x5e528234b005ef98a19545674671bc))) (WD 31 (jI 132484 0xd80045) (WD 32 (WD 29 (jI 132227 0x748a) (jI 799378 0x7fa94105650546715e1f17ccb25402e86244)) (WD 29 (jI 132227 0x748a) (WD 28 (jI 668561 0x5e2b34382043458b3bd30a0c554abc338) (WD 33 (WD 34 (WD 35 (WD 36 (jI 668561 0xa87c51e15921400012546971a2555b38) (jI 525200 0xa207d191024ccdf520c49a726d30)) (jI 398219 0x1a54c8c121041541)) (jI 664209 0x2f6f2b4b6112dc017bec1665595319f6)) (jI 668559 0x2a391100048c5e50084580f9a3d8)))))))
   h (by decide +kernel)
-private def tblf2wc0L:=(f 28 (f 14 (f 7 (f 3 (f 1 bb (f 2 aP bP)) (f 5 (f 4 aV eH) db)) (f 10 (f 8 c4 (f 9 cM (j (l eZ)))) e9)) (f 21 (f 17 (f 15 ez (f 16 ff a8)) (f 19 (f 18 dQ bu) (f 20 bz bX))) (f 24 (f 22 cR (f 23 (j (l (d cW ak))) (j (l (d cZ ac))))) (f 26 (f 25 (j (l (d (d (d al a1) ba) ac))) (j (l (d eI (m (-5) 16))))) (f 27 (j (o bq bT)) (j (l eS))))))) (f 42 (f 35 (f 31 (f 29 c5 (f 30 fa dY)) (f 33 (f 32 (j (o bK ga)) (j (o bK (o ds (o (l aa) (o (l (d aj W)) (o dJ (o (l cU) (o cL (o ck (l (d ay (s 2))))))))))))) (f 34 (j fW) (j ev)))) (f 38 (f 36 aA (f 37 bZ bB)) (f 40 (f 39 (j fr) (j (o (l (d aK ab)) (l (d aN ae))))) (f 41 (j cS) (j eV))))) (f 49 (f 45 (f 43 es (f 44 (j fk) cw)) (f 47 (f 46 cm bH) (f 48 bF (j (o (l (d (p 5) ab)) (l (d bv ae))))))) (f 53 (f 51 (f 50 (j d5) (j cG)) (f 52 (j ef) (j (o (l (d aN ax)) (l (d aK aC)))))) (f 55 (f 54 b1 (j (o (l (d (p 16) ac)) (l (d (A (p 17)) ak))))) (f 56 (j (o (l (d (p 8) ad)) (l (d (A (p 9)) T)))) (j (o (l (d av ap)) (l (d dN au))))))))))
+private def tblf2wc0L:=(pZB 28 (pZB 14 (pZB 7 (pZB 3 (pZB 1 nP6 (pZB 2 nPv nPAp)) (pZB 5 (pZB 4 nPz nPDs) nPCQ)) (pZB 10 (pZB 8 nPBh (pZB 9 nPBi (pZL (pZQ nPDt)))) nPDT)) (pZB 21 (pZB 17 (pZB 15 nPDu (pZB 16 nPDv nP8)) (pZB 19 (pZB 18 nPCk nPAY) (pZB 20 nPAj nPA4))) (pZB 24 (pZB 22 nPB3 (pZB 23 (pZL (pZQ (pZA nPBw nPR))) (pZL (pZQ (pZA nPBk nPJ))))) (pZB 26 (pZB 25 (pZL (pZQ (pZA (pZA (pZA nPT nP4) nPAC) nPJ))) (pZL (pZQ (pZA nPDM (pZC (-5) 16))))) (pZB 27 (pZL (pZO nPAQ nPA6)) (pZL (pZQ nPDw))))))) (pZB 42 (pZB 35 (pZB 31 (pZB 29 nPB7 (pZB 30 nPDx nPCp)) (pZB 33 (pZB 32 (pZL (pZO nPAV nPDy)) (pZL (pZO nPAV (pZO nPCS (pZO (pZQ nPH) (pZO (pZQ (pZA nPS nPI)) (pZO nPCf (pZO (pZQ nPB8) (pZO nPB6 (pZO nPBI (pZQ (pZA nPd (pZV 2))))))))))))) (pZB 34 (pZL nPDz) (pZL nPD0)))) (pZB 38 (pZB 36 nPf (pZB 37 nPAz nPAZ)) (pZB 40 (pZB 39 (pZL nPD3) (pZL (pZO (pZQ (pZA nPq nPM)) (pZQ (pZA nPs nPL))))) (pZB 41 (pZL nPBu) (pZL nPD2))))) (pZB 49 (pZB 45 (pZB 43 nPDk (pZB 44 (pZL nPDO) nPBT)) (pZB 47 (pZB 46 nPBP nPAl) (pZB 48 nPAf (pZL (pZO (pZQ (pZA (pZK 5) nPM)) (pZQ (pZA nPAa nPL))))))) (pZB 53 (pZB 51 (pZB 50 (pZL nPD1) (pZL nPBo)) (pZB 52 (pZL nPD4) (pZL (pZO (pZQ (pZA nPs nPc)) (pZQ (pZA nPq nPh)))))) (pZB 55 (pZB 54 nPA5 (pZL (pZO (pZQ (pZA (pZK 16) nPJ)) (pZQ (pZA (pZN (pZK 17)) nPR))))) (pZB 56 (pZL (pZO (pZQ (pZA (pZK 8) nPK)) (pZQ (pZA (pZN (pZK 9)) nPD)))) (pZL (pZO (pZQ (pZA nPZ nPW)) (pZQ (pZA nPCC nPa))))))))))
+private def bKG:=tree85 WD (fun _=>(WS 12 2 0)) (fun i=>[(WS 12 2),((fun t=>jI (t%268435456) (t >>> 28))),(WS 13 3),(WS 14 3)].getD i (WS 12 2)) (WS 12 2) 6 1 2
 private theorem certf2wc0L (c:Int.Internal.Linear.Context) (h:present c tblf2wc0L) : False :=
- peelFalse c tblf2wc0L
-  (pS 31 (pC 16721 1 0x13f0a585) (pS 31 (pC 20817 1 0x78d9f512184c8ca32d85) (pS 32 (pC 16737 1 0x4c012585) (pS 35 (pC 12641 1 0x8f1422185) (pS 36 (pC 20833 1 0x3c3648a120c25231462d85) (pS 37 (pC 20838 20 0x2a8788709d3b24896b24b4a06046279ae8d149ae2c5a4ec492540c948c53082d2fb60b3a709aa601189e6ba3462a2cf3852458524a818d7252610aa20b1cce1492a06610f0d544184d662905b0a5a5d3b244d6135032807da08c5035d35c3462a41759e70a28b0aaa02830b015004058068022b0b02b5c24a818d0252610aa20b1cce1602200b4581699222024a31185814092a067861b184284830930c524b61492a064a4c20d541609aa644fb5c2d234408454736b3de21c29362c286c24a9359220855008c5035c2d26a868c5482ee6d67bc43852458524a81984280046281ae1697da3462a418736b3d269c2822c292540c6b929308551058e670a1b092a4d648821403ed046281ae16935c3462a417736b3ce1491616e5aa01b092a4d6488215002313ed70b49aa1a31520bb9b59ef10e149161602a0080b00d0045616054b0495031aa4a4c21e1c165088338524a819e1b08509061359a0416c29250a6c91042a813ed70b4a6b1a26a80845482ee6d67bc438524585ad5092a06340949842a882c73385a1014f840524a818d5252610f0e0b284419c292540cf0c363085090612618a496c2a6b0d821b85b04953584d6488214f89e6b85a4689aa0211520bb9b59ef10e1491616b547cf91005a2c0648880928c46160525cd12d54023140d7068ba761c935033c4384d458524a8198425274f12cc541659caa1e19c1609c2d05cd12d5002313cd7068ba761c935033c4384d458580a80202c034011585804950330834094a0b3a75cd12d23b0b011005a2c0648880928c461604e64814185804950319f4a4c21e1c16508833857c87c2d15f32443e4946230af9e19c16489482698a82cb994482313cd7068a067162c2cc) (pS 31 (pC 20838 14 0x28043e494e11696b8e7625bd5592c1c1189e1a2935e58b49d890e6f0d4024c315060e144b59287cba38e1de08c4f35d8162dab625400f50a2f0ce102343e279ae24d830b24c534b165b1287c7a851500f558c24d064279ae1748a8e6d679c27c62c16ce247a851064934c843662ef0d4c09e6b85d10ac54736b3ce145161439a4c35d0d98b2801de08c4f35c2e8f610ac54736b3ce1453161760f50a2f0d401ae6309341189e6b85d10ac54736b3ce140b160b5f137326ad0a0039bc33843bc11a1f13cd7126c18592629a58b2d89cc3bc36088e16f06c43e49526b07500bc450b5c832f5468997020709ed8b0af0d402f142a494e1032142d7068a4d812c1da8b0a6a8190886172620d887d26a806326857889e6b8f5468810384dec5b56c4a5209abc5e19c113cd70689a10210258b12540ee2c5d64e284f0c3621524a93583a8013cd70b48d13540422a417736b3ce1491616a3c30d885492a4d60ea004f35c2d2344d08108a905dcdacf38524585856077851786a84e102343e279ae24d830b24c534b165b123bc36088e16f21f24a1b183aa1384279ae0d10209360bbd5592e6c599c4d884a84202c244213f8584885e188ae16152) (pC 20838 18 0xe6f0d541c2046281ae0d149b06164a06314d2c596c4a805ee709e4b188965d1ae38e40c08c500d149ae43be4a800f0bdd039c21de08c501746b8e7526c4b81cf25e8b0a1cc9c206610f0d5441849862925b0bc372801ea145e19c2046281ae24d830b250318a6962cb6247a8515008558c24d32e08c5035c2e9151cdacf384f51c5ced9c268637568a01cde1aa038408c4fb5c1a29360c2c940c629a58b2d8980a80202c03401158580a0039bed38427dae0d134004126c18592819a58b2d8986ca00ba1a04ac13625ace40c7084fb5d1a2041e4bc31667123d4289a049b0590328038427dae0107dab25bd8bab3891ea1452689f6b85d1f6a150211521b39b62eb3d4c9c2822c2ead01cd401a04990d8e102313ed718b0d17dab250339161765a808802d160073786a012618a83070a25ac94405d1c70ef04627daec0b16d5b12a007a85178670811a2013ed7126c18592629a58b2d891ea14540215630934cb82313ed70ba454736b3ce13d47173b6709a18dd5a20073640930c5416786a60e10ef04627dae2c940ce458580a0039bc33843bc1189f6b89360c2c940c629a58b2d89cc3bc36088e16f1255001b1039c206427dae19a1a29360bbd5592e45850d849526a07500bc41909f6b8f6a0c8d1384d458578685492af160e7041909f6b83462a3b049b03d44bd161712807b4854929c276112d64b0706427dae0d149ae2c5a4ec4e068495400320d881ce109f6b8344c824d82ef5564b9161725853e1015033c353e708ba35c73b12e0c2c93143bc1189e4acf0c584ec4a06786a7ce11748a8e6e0c2c9046279ae0d149ae4c584fc4e81de1b04470b794f86c24af1126b1840ebc44f35c1a265c081c27662dace26c3c35e285492a9f38408c4f35c1a293604b076a2c2e27cf8cfc1640ca00e11746b8e7625bd85923bc1909e7462c2cf13b1a67c26b0aa00e103213cd70cf8d149b059ed2c94325d22a39b784e2f13fe74d69a092a0660ea00b499f4a413625c1659c7081909e6ba345e4c51614cf84d6147785124a93503a805e20c84f35c7b5064e1351615a3c3500bc50a9253840c850b5c1a293604b076a2c2a5209abc492bc33820c84f35c34234604b1640ee2c595c4c234213f85843bc28af142a495509c2064279ae24d812c1da0b8b2b38984a84202c2442494778515e2c1de19c12d3151cda4d81ea244f35c32e042458b0b0910bc3115c2c2c54af19f06422185c8f90f85a2be))))))))
+ sumFalse c tblf2wc0L
+  (WD 31 (WS 12 2 0x83e824) (WD 31 (jI 398471 0x15810e714093) (WD 32 (WS 12 2 0x840824) (WD 35 (WS 13 3 0x4119040814) (WD 36 (jI 398471 0x16c10e714093) (WD 37 (bKG 0x263e7cfa04ea540bcbc295284007a1402fbe6296559d59c8028ca40287c0b53df1e33c900600a1b2868d0e3449214e58ba40186726163e040b90b051d8141d4a238c01469100c3eb1105780960a8a9398030a4482ef810200a87cd678f2ac100208aaaa971a25a1d17400519c9054f840850018f081000031e102050063c14690c05075288e30051a44030f84080c018f006b900040b0806be0407d02c1dae0112440a1420218030245032fa83441deea344221243a3e231cf449702782074528a892dc93e7a4024a7261dbe04081405791505e0f55031040083214c5552e344be231f348038ce4c317da1bbbdd64801064292ae971a25153ce8b000a33910a1f72160a3b0283a944718028d220187d07857a2f6a062040040c414e8949c544be12a8f000721c9860f15e45417ba06208013d0088531554b8d12f88c7cd200e33930c5f081000031e102050063d0a9091d8141d4a2383010601469120d3eb12da0e09aa2a20498030a4482ef5e13178f550c48204429aaa871e002b237cd200a33930b1f051a430141d4a238c01469100c3df41f40000c7a9091d8141d4a2383010601469120d3eb583b5c02248814284043006048a065e40b042b103405fd584c5ee86241760090a6aaa5c0051288df348028ce4c2c7c2040600c78035c80020584035f0204081020507a202a880106402bf280462217cd200a338e091e2046603bc6b69210009295882010471a103e056201ed048057d404c004d17da8028ca38237c2040000c7840814018fa121a61048ac008091409be102030063c01ae400102c201af840848018f1ac28141d4a2383010601469120d3e0fa030063c022c400102c201af56531411a1ab0d317ba502748afc9100a338f095e57) (WD 31 (bKG 0x291f759a08a82060599de985162a956619c00519c8850f850a142b17b3681781f3bf740847410290861e85828200baf0509f000c34920c1fa87c08fa08910869e108fb64011af844c20028ce3c287e4afc47d2c03f1516052588c940a5988d37ec67700ae328801262910d5f73609887cb9f807e0003c0420a9a20440a91f200a4470138aa150092949070f1846fc37cdfc22a38063184e0b898188160b92e2da6e155000e54920ddf5f047aa94500862094111540a0a011137c621da4c2110cc0020a9241bbde3bf6a02140082a360820c40082f8202840031123c2a7a0bc858411015785521621dccfc6e90106454918a0cfb4f0848f750ecb6800e43900b9f9081c05f9a012d37b9a4a5ac05200204e38217a0c88544100157c435a3be601a1968404465224047cd1e1022fd1ac52e0020891e193c5602fce907243561a62f08a9ce53207f244028ce402a795e640bdaba03011053a1310a4e000a25f4adc028e800721c9864f2bd17b57401240220a74262149c00144be95b8051d000e43930c9f62f0f80bf41042510869e108fb64011af84500519c7850f41790b082202ae6fd9d408a70412680c14ee7884bd9d2ce1d4018672015be10a000063c2141f00c72e23000058302de2b) (bKG 0x7cf9f58bd9a0408102040814380579e50428e9e1097b6401148a7c228028ce3c277e8dca8e043c02200ecf4088647673100102720113f80f008e9fb801080340841389d21680040a48048f2c92878113040a8544e3006158a06dfa87c08fa0851d3c211f6c8022914f844ce0028ce3c287b6fc59f0219181d23a0079d8b3260120059bb166a2fc0b16648bc0576660c00b4149088fe01fe8219c22a78425ed90045229f08a00a338f09df081000031e102050063da3ebe02bc38445b3489788b34522d133800a238f09dfb3449f811e8e08e6129f08e18e2f4f78c400411c884cfd45ef1d102c8104890c4825e041166d1186d0da0018091e16bd06f85e01bc015841114a2088953f80523e02ba8038ca442e798a7d6013c8018008ac4e9c9123424400619c784cf84080c018fa05e07cefdd0209d041a42187a160a0802ebc142940030d248307ea1f023e8214422a78423ed90046be1133800a338f0a1fb7e2cf810c8c0ea1d4762cc980480166ec59a8bf02c59922f015d9983002d052420bc5f33f6800a70048c888d92e23421427e108030923c2a7bc77ed40422128d8208310020502f0405380062247854f41790b082202af91a15feda10a3289dbdad94b614c400409c7842fc18882e7f48428fc001fbdae9166600204e38217c262015f6842b1c49e633696bf9080409c8046f1458057ad224544a13bd30a2c552acc36800a33900a5e57fb6842a44ede24b652d85310010271e10bdf41f40000c7c562f68f4fec7089508208c519e2820348f23c09200a14910a5e38087e0cad0c78125592fc91e6aa4d5e1940146720153d05e42c20880ab97e47f0dd3959c38f920303a9fc3919ee931c97d00821c805efe02fccc04701b4dee69296b02008138e081f92f6817b6afc066aa42850a84119007d5292989c01fc4e400e42910c5ed20d20f8063ae3700feb2a82c6e050770a2a894afc946e6828e69a57400729c906afa42011fdba100161c3d4231730571b000c2724123f13483483e018f0163fcc41830be03de65a8858a20014291c11be142850a142207017e6804b4dee69296b0148008138e085f41580be9d208486ac0044c2f74d3926e0922018672015be10a0f8063aa0d15f809eab4a03aa50d4846f387b21b2792acc900829c7862f842800018e766fd7ef3a40c521a1cd172be10712ed3966df9220186726183cb88c000160c0b7a0c883e410015783e80c018e5d))))))))
   h (by decide +kernel)
 theorem xf2wc074
  (ft:Frame 2 0 i b v k r e w g a z u n D)
  (mid:Middle69 i v k r e w g a)
- (tl:-2<=tw)
- (tc:-((e-u)%4)<=tw)
- (tn:u=0 -> 0<n -> 4*((e+n)/4)-e<=tw)
- (va:v=1 -> a=1)
+ (tl:-2≤tw)
+ (tc:-((e-u)%4)≤tw)
+ (tn:u=0 → 0<n → 4*((e+n)/4)-e≤tw)
+ (va:v=1 → a=1)
  (mm:Mid72 i k r e w g a M) :
- 0<=6*k+5*r-3*e-5*w-2*g+21*i-6*b-16*v+a-(a%2)+2*(g-g%8)+2*tw+M := by
+ 0≤6*k+5*r-3*e-5*w-2*g+21*i-6*b-16*v+a-(a%2)+2*(g-g%8)+2*tw+M := by
  obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩:=ft
  obtain ⟨sh,mth,msm,ml⟩:=mid
  norm_num at cs ord gd zd
  obtain ⟨mr,mo,mt,me,mz⟩:=mm
  by_contra! bad
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
- .have sm:=msm g0
+ ·have sm:=msm g0
   have thr:=mth g0
-  have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=en
-  have f6:=_ph_eu1 eu
-  have f7:=_ph_er1 er
-  have f8:=_ph_er2 er
-  have f9:=rn
-  have f10:=_ph_ki ki
-  have f11:=_ph_so1 so
-  have f12:=an
-  have f13:=_ph_d4a gd
-  have f14:=_ph_d4b zd
-  have f15:=_ph_d4a zd
-  have f16:=_ph_o1a ord
-  have f17:=_ph_o1b ord
-  have f18:=_d a
-  have f19:=_ph_d4c gd
-  have f20:=_ph_z0 g0
-  have f21:=_ph_zz g0
-  have f22 : 0 <= i+r+(-w) := by clear * - wi;omega
-  have f23 : (0 <= (-v) \/ 0 <= (-2)+r) := by clear * - z3 ii vn iv;omega
-  have f24:=_i e u
-  have f25 : 0 <= 2+tw := by clear * - tl;omega
-  have f26 : 0 <= (-4)*((e-u)/4)+e+tw+(-u) := by clear * - tc;omega
-  have f27 : 0 <= M+i := by clear * - mr;omega
-  have f28 : (0 <= (-1)+(-k) \/ (0 <= (-1)+k \/ (0 <= (-r) \/ (0 <= (-2)+r \/ (0 <= (-1)+g \/ (0 <= (-1)+(-g) \/ (0 <= (-1)+(-w) \/ (0 <= (-1)+w \/ (0 <= (-1)+(-i) \/ (0 <= (-1)+i \/ 0 <= (-2)+M)))))))))) := by clear * - mz;first | omega | (by_contra! tmp;have a0:=mz (by omega) (by omega) (by omega) (by omega) (by omega);omega)
-  have f29 : 0 <= (-1)+(-2)*(a/2)+(-M)+(-16)*(g/8)+(6)*b+(3)*e+(2)*g+(-21)*i+(-6)*k+(-5)*r+(-2)*tw+(16)*v+(5)*w := by clear * - bad g0;omega
-  have f30:=_a (g/8)
-  have f31:=_a ((r-e)/2)
-  have f32:=_a (a/2)
-  have f33:=_a tw
-  have f34:=_b k
-  have f35:=_b b
-  have f36:=_b i
-  have f37 : (0 <= (-1)+((r-e)/2)+(-((e-u)/4))+(3)*(z/4)+b+e+(-4)*i+(-k)+(-2)*r+(-u)+(4)*v+(2)*w \/ 0 <= (-((r-e)/2))+((e-u)/4)+(-3)*(z/4)+(-b)+(-e)+(4)*i+k+(2)*r+u+(-4)*v+(-2)*w) := by clear * - ;omega
-  have f38 : (0 <= (-1)+(3)*(g/8)+(-2)*b+(-e)+(4)*i+(2)*k+r+(-4)*v+(-w) \/ 0 <= (-3)*(g/8)+(2)*b+e+(-4)*i+(-2)*k+(-r)+(4)*v+w) := by clear * - ;omega
-  have f39 : (0 <= (-1)+(2)*(g/8)+((e-u)/4)+(z/4)+i+k+(-2)*v \/ 0 <= (-2)*(g/8)+(-((e-u)/4))+(-(z/4))+(-i)+(-k)+(2)*v) := by clear * - ;omega
-  have f40:=_c 3 (-4) k rfl
-  have f41:=_b v
-  have f42:=_b ((r-e)/2)
-  have f43:=_b e
-  have f44:=_c 1 (-2) w rfl
-  exact certf2wc0A (f 9 (f 4 (f 2 (f 1 (j (a/2)) (j (g/4))) (f 3 (j M) (j (g/8)))) (f 6 (f 5 (j ((r-e)/2)) (j ((e-u)/4))) (f 7 (j (z/4)) (f 8 (j a) (j b))))) (f 14 (f 11 (f 10 (j e) (j g)) (f 12 (j i) (f 13 (j k) (j r)))) (f 16 (f 15 (j tw) (j u)) (f 17 (j v) (f 18 (j w) (j z)))))) (_zz8 (_zz5 f0 f1 f2 f3 f4) (_zz6 f5 f6 f7 f8 f9 f10) (_zz5 f11 f12 f13 f14 f15) (_zz6 f16 f17 f18 f19 f20 f21) (_zz5 f22 f23 f24 f25 f26) (_zz6 f27 f28 f29 f30 f31 f32) (_zz6 f33 f34 f35 f36 f37 f38) (_zz6 f39 f40 f41 f42 f43 f44))
- .have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=en
-  have f6:=_ph_eu1 eu
-  have f7:=_ph_er1 er
-  have f8:=_ph_er2 er
-  have f9:=_ph_so1 so
-  have f10:=an
-  have f11:=zn
-  have f12:=_ph_d4b gd
-  have f13:=_ph_d4a gd
-  have f14:=_ph_o1a ord
-  have f15:=_ph_o1b ord
-  have f16:=_e a
-  have f17:=_d a
-  have f18:=_ph_d4c gd
-  have f19 : (0 <= i+r+(-w) \/ (0 <= (-e)+(2)*g+(2)*i+r+(-2)*w \/ 0 <= 4+(-4)*e+(8)*g+(10)*i+(8)*r+(-10)*w)) := by clear * - ml;omega
-  have f20:=_ph_g4a ge gd
-  have f21:=_ph_g4c ge gd
-  have f22:=_ph_zz zz
-  have f23 : 0 <= e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f24 : 0 <= (-g)+r := by clear * - far;omega
-  have f25 : (0 <= i+r+(-w) \/ 0 <= (-a)+(-2)*g+r+w) := by clear * - far;omega
-  have f26 : (0 <= i+r+(-w) \/ 0 <= a+(2)*g+(-r)+(-w)) := by clear * - far;omega
-  have f27:=_i e u
-  have f28 : 0 <= 2+tw := by clear * - tl;omega
-  have f29 : 0 <= (-4)*((e-u)/4)+e+tw+(-u) := by clear * - tc;omega
-  have f30 : (0 <= (-v) \/ 0 <= 1+(-a)) := by clear * - va ii iv vn;first | omega | (by_contra! tmp;have a0:=va (by omega);omega)
-  have f31 : 0 <= M+i := by clear * - mr;omega
-  have f32 : (0 <= (-g) \/ (0 <= 2+(-r) \/ (0 <= (-e) \/ (0 <= (-2)+e \/ (0 <= (-2)+a \/ ((0 <= (-1)+i \/ 0 <= (-1)+(-i)) \/ 0 <= (-2)+M)))))) := by clear * - mo;first | omega | (by_contra! tmp;have a0:=mo (by omega) (by omega) (by omega) (by omega) (by omega);omega)
-  have f33 : (0 <= (-1)+(-e) \/ (0 <= (-1)+e \/ (0 <= (-1)+(-i) \/ (0 <= (-1)+i \/ (0 <= 1+(-a) \/ (0 <= (-3)+a \/ 0 <= (-2)+M)))))) := by clear * - me;first | omega | (by_contra! tmp;have a0:=me (by omega) (by omega) (by omega);omega)
-  have f34 : 0 <= (-1)+(-2)*(a/2)+(-M)+(-16)*(g/8)+(6)*b+(3)*e+(2)*g+(-21)*i+(-6)*k+(-5)*r+(-2)*tw+(16)*v+(5)*w := by clear * - bad ge;omega
-  have f35:=_a (a/2)
-  have f36:=_b a
-  have f37:=_c 2 (-3) k rfl
-  have f38:=_c 3 (-4) k rfl
-  have f39:=_c 2 (-3) ((r-e)/2) rfl
-  have f40:=_c (-2) 1 ((e-u)/4) rfl
-  have f41 : (0 <= (-2)+(-(a/2))+(-(g/4))+(2)*(g/8)+(-e)+(-g)+(2)*i+k+r+(-2)*v \/ 0 <= 1+(a/2)+(g/4)+(-2)*(g/8)+e+g+(-2)*i+(-k)+(-r)+(2)*v) := by clear * - ;omega
-  have f42:=_b (a/2)
-  have f43:=_c 1 (-2) ((r-e)/2) rfl
-  have f44:=_c 1 (-2) (g/4) rfl
-  exact certf2wc0B (f 9 (f 4 (f 2 (f 1 (j (a/2)) (j (g/4))) (f 3 (j M) (j (g/8)))) (f 6 (f 5 (j ((r-e)/2)) (j ((e-u)/4))) (f 7 (j a) (f 8 (j b) (j e))))) (f 13 (f 11 (f 10 (j g) (j i)) (f 12 (j k) (j r))) (f 15 (f 14 (j tw) (j u)) (f 16 (j v) (f 17 (j w) (j z)))))) (_zz8 (_zz5 f0 f1 f2 f3 f4) (_zz6 f5 f6 f7 f8 f9 f10) (_zz5 f11 f12 f13 f14 f15) (_zz6 f16 f17 f18 f19 f20 f21) (_zz5 f22 f23 f24 f25 f26) (_zz6 f27 f28 f29 f30 f31 f32) (_zz6 f33 f34 f35 f36 f37 f38) (_zz6 f39 f40 f41 f42 f43 f44))
- .have tn:=tn (by omega) (by omega)
-  have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=_ph_eu1 eu
-  have f6:=_ph_er1 er
-  have f7:=_ph_er2 er
-  have f8:=rn
-  have f9:=_ph_so1 so
-  have f10:=an
-  have f11:=zn
-  have f12:=_ph_d4a gd
-  have f13:=_ph_o1a ord
-  have f14:=_ph_o1b ord
-  have f15:=_d a
-  have f16:=_ph_d4c gd
-  have f17:=_ph_g4a ge gd
-  have f18:=_ph_g4c ge gd
-  have f19:=_ph_zz zz
-  have f20 : 0 <= e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f21 : 0 <= u := by clear * - near;omega
-  have f22 : 0 <= (-u) := by clear * - near;omega
-  have f23 : (0 <= (-a)+(-2)*g+n+r+w \/ 0 <= (-2)*g+i+(2)*n+r) := by clear * - near;omega
-  have f24 : 0 <= (-4)*((e+n)/4)+e+tw := by clear * - tn;omega
-  have f25 : 0 <= 3+(4)*((e+n)/4)+(-e)+(-n) := by clear * - tn;omega
-  have f26 : 0 <= M+i := by clear * - mr;omega
-  have f27 : 0 <= (-1)+(-2)*(a/2)+(-M)+(-16)*(g/8)+(6)*b+(3)*e+(2)*g+(-21)*i+(-6)*k+(-5)*r+(-2)*tw+(16)*v+(5)*w := by clear * - bad ge;omega
-  have f28:=_b e
-  have f29:=_a (a/2)
-  have f30:=_c 1 (-2) ((e+n)/4) rfl
-  have f31:=_a ((r-e)/2)
-  have f32:=_b ((e+n)/4)
-  have f33:=_c 1 (-2) k rfl
-  have f34:=_b b
-  have f35:=_b v
-  have f36:=_b w
-  exact certf2wc0T (f 9 (f 4 (f 2 (f 1 (j (a/2)) (j (g/4))) (f 3 (j M) (j ((e+n)/4)))) (f 6 (f 5 (j (g/8)) (j ((r-e)/2))) (f 7 (j a) (f 8 (j b) (j e))))) (f 14 (f 11 (f 10 (j g) (j i)) (f 12 (j k) (f 13 (j n) (j r)))) (f 16 (f 15 (j tw) (j u)) (f 17 (j v) (f 18 (j w) (j z)))))) (_zz5 (_zz8 f0 f1 f2 f3 f4 f5 f6 ⟨f7,f8⟩) (_zz8 f9 f10 f11 f12 f13 f14 f15 ⟨f16,f17⟩) (_zz8 f18 f19 f20 f21 f22 f23 f24 ⟨f25,f26⟩) (_zz5 f27 f28 f29 f30 f31) (_zz5 f32 f33 f34 f35 f36))
- .have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=en
-  have f6:=_ph_eu1 eu
-  have f7:=_ph_er1 er
-  have f8:=_ph_er2 er
-  have f9:=_ph_so1 so
-  have f10:=an
-  have f11:=zn
-  have f12:=_ph_d4b gd
-  have f13:=_ph_d4a gd
-  have f14:=_ph_o1a ord
-  have f15:=_ph_o1b ord
-  have f16:=_d a
-  have f17:=_ph_d4c gd
-  have f18:=_ph_g4a ge gd
-  have f19:=_ph_g4c ge gd
-  have f20:=_ph_zz zz
-  have f21 : 0 <= e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f22 : 0 <= (-a)+(-2)*g+r+w := by clear * - high;omega
-  have f23 : 0 <= a+(2)*g+(-r)+(-w) := by clear * - high;omega
-  have f24 : 0 <= i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
-  have f25 : 0 <= 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
-  have f26 : (0 <= (-v) \/ 0 <= 1+(-a)) := by clear * - high ii iv vn;omega
-  have f27:=_i e u
-  have f28 : 0 <= 2+tw := by clear * - tl;omega
-  have f29 : 0 <= (-4)*((e-u)/4)+e+tw+(-u) := by clear * - tc;omega
-  have f30 : 0 <= M+i := by clear * - mr;omega
-  have f31 : (0 <= (-g) \/ (0 <= 2+(-r) \/ (0 <= (-e) \/ (0 <= (-2)+e \/ (0 <= (-2)+a \/ ((0 <= (-1)+i \/ 0 <= (-1)+(-i)) \/ 0 <= (-2)+M)))))) := by clear * - mo;first | omega | (by_contra! tmp;have a0:=mo (by omega) (by omega) (by omega) (by omega) (by omega);omega)
-  have f32 : (0 <= (-g) \/ (0 <= 2+(-r) \/ (0 <= (-e) \/ (0 <= (-2)+e \/ (0 <= (-1)+a \/ (0 <= (-1)+(-a) \/ (0 <= (-1)+(-i) \/ (0 <= (-1)+i \/ 0 <= (-3)+M)))))))) := by clear * - mt;first | omega | (by_contra! tmp;have a0:=mt (by omega) (by omega) (by omega) (by omega) (by omega);omega)
-  have f33 : (0 <= (-1)+(-e) \/ (0 <= (-1)+e \/ (0 <= (-1)+(-i) \/ (0 <= (-1)+i \/ (0 <= 1+(-a) \/ (0 <= (-3)+a \/ 0 <= (-2)+M)))))) := by clear * - me;first | omega | (by_contra! tmp;have a0:=me (by omega) (by omega) (by omega);omega)
-  have f34 : 0 <= (-1)+(-2)*(a/2)+(-M)+(-16)*(g/8)+(6)*b+(3)*e+(2)*g+(-21)*i+(-6)*k+(-5)*r+(-2)*tw+(16)*v+(5)*w := by clear * - bad ge;omega
-  have f35:=_a (a/2)
-  have f36:=_c 2 (-3) r rfl
-  have f37:=_c 1 (-2) ((r-e)/2) rfl
-  have f38:=_c 1 (-2) k rfl
-  have f39:=_c 4 (-5) u rfl
-  have f40:=_b i
-  have f41:=_c (-2) 1 ((e-u)/4) rfl
-  have f42:=_c 1 (-2) a rfl
-  have f43:=_c 4 (-5) g rfl
-  have f44:=_c 1 (-2) (g/4) rfl
-  have f45:=_b v
-  have f46:=_b a
-  have f47:=_b (g/8)
-  have f48:=_c 5 (-6) u rfl
-  have f49:=_c 3 (-4) k rfl
-  have f50:=_b (a/2)
-  have f51:=_c 2 (-3) (g/4) rfl
-  have f52:=_c (-5) 4 ((e-u)/4) rfl
-  have f53:=_c 1 (-2) (g/8) rfl
-  have f54:=_c 16 (-17) w rfl
-  have f55:=_c 8 (-9) k rfl
-  have f56 : (0 <= (g/4)+(-((r-e)/2)) \/ 0 <= (-1)+(-(g/4))+((r-e)/2)) := by clear * - ;omega
-  exact certf2wc0L (f 9 (f 4 (f 2 (f 1 (j (a/2)) (j (g/4))) (f 3 (j M) (j (g/8)))) (f 6 (f 5 (j ((r-e)/2)) (j ((e-u)/4))) (f 7 (j a) (f 8 (j b) (j e))))) (f 13 (f 11 (f 10 (j g) (j i)) (f 12 (j k) (j r))) (f 15 (f 14 (j tw) (j u)) (f 16 (j v) (f 17 (j w) (j z)))))) (_zz8 (_zz7 f0 f1 f2 f3 f4 f5 f6) (_zz7 f7 f8 f9 f10 f11 f12 f13) (_zz7 f14 f15 f16 f17 f18 f19 f20) (_zz7 f21 f22 f23 f24 f25 f26 f27) (_zz7 f28 f29 f30 f31 f32 f33 f34) (_zz7 f35 f36 f37 f38 f39 f40 f41) (_zz7 f42 f43 f44 f45 f46 f47 f48) (_zz8 f49 f50 f51 f52 f53 f54 f55 f56))
-private def tblf2faA:=(f 11 (f 5 (f 2 (f 1 bx (j (l (d ax W)))) (f 3 (j (l (d (d U aa) ad))) (f 4 (j bT) (j (l (d (d a4 aD) al)))))) (f 8 (f 6 (j (l (d (d aS az) aq))) (f 7 bb (j (l (d W S))))) (f 9 (j (l (d (d (d (d ax bN) a2) b3) V))) (f 10 (j b7) dT)))) (f 16 (f 13 (f 12 eA (j (l (d (d (p 7) (m (8) 2)) ao)))) (f 14 aP (f 15 (j (l ao)) (j (l (d (d W al) V)))))) (f 19 (f 17 (j (o (l ad) (l (d aj al)))) (f 18 (j (o (l (d (d (d av S) aq) L)) (l (d (d (d av ai) al) V)))) (j (l (d (d (d (d (d (d (d (d (d dH (m (-24) 2)) (m (6) 5)) (m (2) 6)) (m (6) 7)) (m (-19) 8)) (m (-8) 9)) (m (-6) 10)) (m (20) 11)) (m (4) 12)))))) (f 20 (j cQ) (f 21 aA b6)))))
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ e := by clear * - en;omega
+  have f6 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f9 : 0 ≤ r := by clear * - rn;omega
+  have f10 : 0 ≤ i+k := by clear * - ki;omega
+  have f11 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f12 : 0 ≤ a := by clear * - an;omega
+  have f13 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f14 : 0 ≤ (-4)*(z/4)+z := by clear * - zd;omega
+  have f15 : 0 ≤ (4)*(z/4)+(-z) := by clear * - zd;omega
+  have f16 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f17 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f18 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f19 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f20 : 0 ≤ g := by clear * - g0;omega
+  have f21 : 0 ≤ (-g) := by clear * - g0;omega
+  have f22 : 0 ≤ i+r+(-w) := by clear * - wi;omega
+  have f23 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by clear * - z3 ii vn iv;omega
+  have f24 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := _p84x0_dm4s _ _
+  have f25 : 0 ≤ 2+tw := by clear * - tl;omega
+  have f26 : 0 ≤ (-4)*((e-u)/4)+e+tw+(-u) := by clear * - tc;omega
+  have f27 : 0 ≤ M+i := by clear * - mr;omega
+  have f28 : (0 ≤ (-1)+(-k) ∨ (0 ≤ (-1)+k ∨ (0 ≤ (-r) ∨ (0 ≤ (-2)+r ∨ (0 ≤ (-1)+g ∨ (0 ≤ (-1)+(-g) ∨ (0 ≤ (-1)+(-w) ∨ (0 ≤ (-1)+w ∨ (0 ≤ (-1)+(-i) ∨ (0 ≤ (-1)+i ∨ 0 ≤ (-2)+M)))))))))) := by clear * - mz;first | omega | (by_contra! tmp;have a0:=mz (by omega) (by omega) (by omega) (by omega) (by omega);omega)
+  have f29 : 0 ≤ (-1)+(-2)*(a/2)+(-M)+(-16)*(g/8)+(6)*b+(3)*e+(2)*g+(-21)*i+(-6)*k+(-5)*r+(-2)*tw+(16)*v+(5)*w := by clear * - bad g0;omega
+  have f30 : (0 ≤ (-1)+(-(g/8)) ∨ 0 ≤ (g/8)) := _p84x0_c0 _
+  have f31 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := _p84x0_c0 _
+  have f32 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f33 : (0 ≤ (-1)+(-tw) ∨ 0 ≤ tw) := _p84x0_c0 _
+  have f34 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := _p84x0_c1 _
+  have f35 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := _p84x0_c1 _
+  have f36 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := _p84x0_c1 _
+  have f37 : (0 ≤ (-1)+((r-e)/2)+(-((e-u)/4))+(3)*(z/4)+b+e+(-4)*i+(-k)+(-2)*r+(-u)+(4)*v+(2)*w ∨ 0 ≤ (-((r-e)/2))+((e-u)/4)+(-3)*(z/4)+(-b)+(-e)+(4)*i+k+(2)*r+u+(-4)*v+(-2)*w) := by clear * - ;omega
+  have f38 : (0 ≤ (-1)+(3)*(g/8)+(-2)*b+(-e)+(4)*i+(2)*k+r+(-4)*v+(-w) ∨ 0 ≤ (-3)*(g/8)+(2)*b+e+(-4)*i+(-2)*k+(-r)+(4)*v+w) := by clear * - ;omega
+  have f39 : (0 ≤ (-1)+(2)*(g/8)+((e-u)/4)+(z/4)+i+k+(-2)*v ∨ 0 ≤ (-2)*(g/8)+(-((e-u)/4))+(-(z/4))+(-i)+(-k)+(2)*v) := by clear * - ;omega
+  have f40 : (0 ≤ 3+(-k) ∨ 0 ≤ (-4)+k) := _p84x0_ck 3 (-4) _ rfl
+  have f41 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := _p84x0_c1 _
+  have f42 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := _p84x0_c1 _
+  have f43 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := _p84x0_c1 _
+  have f44 : (0 ≤ 1+(-w) ∨ 0 ≤ (-2)+w) := _p84x0_ck 1 (-2) _ rfl
+  exact certf2wc0A (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL (g/4))) (pZB 3 (pZL M) (pZL (g/8)))) (pZB 6 (pZB 5 (pZL ((r-e)/2)) (pZL ((e-u)/4))) (pZB 7 (pZL (z/4)) (pZB 8 (pZL a) (pZL b))))) (pZB 14 (pZB 11 (pZB 10 (pZL e) (pZL g)) (pZB 12 (pZL i) (pZB 13 (pZL k) (pZL r)))) (pZB 16 (pZB 15 (pZL tw) (pZL u)) (pZB 17 (pZL v) (pZB 18 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,⟨f3,f4⟩⟩⟩,⟨⟨f5,⟨f6,f7⟩⟩,⟨f8,⟨f9,f10⟩⟩⟩⟩,⟨⟨⟨f11,f12⟩,⟨f13,⟨f14,f15⟩⟩⟩,⟨⟨f16,⟨f17,f18⟩⟩,⟨f19,⟨f20,f21⟩⟩⟩⟩⟩,⟨⟨⟨⟨f22,f23⟩,⟨f24,⟨f25,f26⟩⟩⟩,⟨⟨f27,⟨f28,f29⟩⟩,⟨f30,⟨f31,f32⟩⟩⟩⟩,⟨⟨⟨f33,⟨f34,f35⟩⟩,⟨f36,⟨f37,f38⟩⟩⟩,⟨⟨f39,⟨f40,f41⟩⟩,⟨f42,⟨f43,f44⟩⟩⟩⟩⟩⟩
+ ·have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ e := by clear * - en;omega
+  have f6 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ z := by clear * - zn;omega
+  have f12 : 0 ≤ (-4)*(g/4)+g := by clear * - gd;omega
+  have f13 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f14 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f15 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f16 : 0 ≤ (-2)*(a/2)+a := _p84x0_dp2 _
+  have f17 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f18 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f19 : (0 ≤ i+r+(-w) ∨ (0 ≤ (-e)+(2)*g+(2)*i+r+(-2)*w ∨ 0 ≤ 4+(-4)*e+(8)*g+(10)*i+(8)*r+(-10)*w)) := by clear * - ml;omega
+  have f20 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f21 : 0 ≤ (-1)+(g/4) := by clear * - ge gd;omega
+  have f22 : 0 ≤ (-z) := by clear * - zz;omega
+  have f23 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
+  have f24 : 0 ≤ (-g)+r := by clear * - far;omega
+  have f25 : (0 ≤ i+r+(-w) ∨ 0 ≤ (-a)+(-2)*g+r+w) := by clear * - far;omega
+  have f26 : (0 ≤ i+r+(-w) ∨ 0 ≤ a+(2)*g+(-r)+(-w)) := by clear * - far;omega
+  have f27 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := _p84x0_dm4s _ _
+  have f28 : 0 ≤ 2+tw := by clear * - tl;omega
+  have f29 : 0 ≤ (-4)*((e-u)/4)+e+tw+(-u) := by clear * - tc;omega
+  have f30 : (0 ≤ (-v) ∨ 0 ≤ 1+(-a)) := by clear * - va ii iv vn;first | omega | (by_contra! tmp;have a0:=va (by omega);omega)
+  have f31 : 0 ≤ M+i := by clear * - mr;omega
+  have f32 : (0 ≤ (-g) ∨ (0 ≤ 2+(-r) ∨ (0 ≤ (-e) ∨ (0 ≤ (-2)+e ∨ (0 ≤ (-2)+a ∨ ((0 ≤ (-1)+i ∨ 0 ≤ (-1)+(-i)) ∨ 0 ≤ (-2)+M)))))) := by clear * - mo;first | omega | (by_contra! tmp;have a0:=mo (by omega) (by omega) (by omega) (by omega) (by omega);omega)
+  have f33 : (0 ≤ (-1)+(-e) ∨ (0 ≤ (-1)+e ∨ (0 ≤ (-1)+(-i) ∨ (0 ≤ (-1)+i ∨ (0 ≤ 1+(-a) ∨ (0 ≤ (-3)+a ∨ 0 ≤ (-2)+M)))))) := by clear * - me;first | omega | (by_contra! tmp;have a0:=me (by omega) (by omega) (by omega);omega)
+  have f34 : 0 ≤ (-1)+(-2)*(a/2)+(-M)+(-16)*(g/8)+(6)*b+(3)*e+(2)*g+(-21)*i+(-6)*k+(-5)*r+(-2)*tw+(16)*v+(5)*w := by clear * - bad ge;omega
+  have f35 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f36 : (0 ≤ (-a) ∨ 0 ≤ (-1)+a) := _p84x0_c1 _
+  have f37 : (0 ≤ 2+(-k) ∨ 0 ≤ (-3)+k) := _p84x0_ck 2 (-3) _ rfl
+  have f38 : (0 ≤ 3+(-k) ∨ 0 ≤ (-4)+k) := _p84x0_ck 3 (-4) _ rfl
+  have f39 : (0 ≤ 2+(-((r-e)/2)) ∨ 0 ≤ (-3)+((r-e)/2)) := _p84x0_ck 2 (-3) _ rfl
+  have f40 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := _p84x0_ck (-2) 1 _ rfl
+  have f41 : (0 ≤ (-2)+(-(a/2))+(-(g/4))+(2)*(g/8)+(-e)+(-g)+(2)*i+k+r+(-2)*v ∨ 0 ≤ 1+(a/2)+(g/4)+(-2)*(g/8)+e+g+(-2)*i+(-k)+(-r)+(2)*v) := by clear * - ;omega
+  have f42 : (0 ≤ (-(a/2)) ∨ 0 ≤ (-1)+(a/2)) := _p84x0_c1 _
+  have f43 : (0 ≤ 1+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := _p84x0_ck 1 (-2) _ rfl
+  have f44 : (0 ≤ 1+(-(g/4)) ∨ 0 ≤ (-2)+(g/4)) := _p84x0_ck 1 (-2) _ rfl
+  exact certf2wc0B (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL (g/4))) (pZB 3 (pZL M) (pZL (g/8)))) (pZB 6 (pZB 5 (pZL ((r-e)/2)) (pZL ((e-u)/4))) (pZB 7 (pZL a) (pZB 8 (pZL b) (pZL e))))) (pZB 13 (pZB 11 (pZB 10 (pZL g) (pZL i)) (pZB 12 (pZL k) (pZL r))) (pZB 15 (pZB 14 (pZL tw) (pZL u)) (pZB 16 (pZL v) (pZB 17 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,⟨f3,f4⟩⟩⟩,⟨⟨f5,⟨f6,f7⟩⟩,⟨f8,⟨f9,f10⟩⟩⟩⟩,⟨⟨⟨f11,f12⟩,⟨f13,⟨f14,f15⟩⟩⟩,⟨⟨f16,⟨f17,f18⟩⟩,⟨f19,⟨f20,f21⟩⟩⟩⟩⟩,⟨⟨⟨⟨f22,f23⟩,⟨f24,⟨f25,f26⟩⟩⟩,⟨⟨f27,⟨f28,f29⟩⟩,⟨f30,⟨f31,f32⟩⟩⟩⟩,⟨⟨⟨f33,⟨f34,f35⟩⟩,⟨f36,⟨f37,f38⟩⟩⟩,⟨⟨f39,⟨f40,f41⟩⟩,⟨f42,⟨f43,f44⟩⟩⟩⟩⟩⟩
+ ·have tn:=tn (by omega) (by omega)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ r := by clear * - rn;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ z := by clear * - zn;omega
+  have f12 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f13 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f14 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f15 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f16 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f17 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f18 : 0 ≤ (-1)+(g/4) := by clear * - ge gd;omega
+  have f19 : 0 ≤ (-z) := by clear * - zz;omega
+  have f20 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
+  have f21 : 0 ≤ u := by clear * - near;omega
+  have f22 : 0 ≤ (-u) := by clear * - near;omega
+  have f23 : (0 ≤ (-a)+(-2)*g+n+r+w ∨ 0 ≤ (-2)*g+i+(2)*n+r) := by clear * - near;omega
+  have f24 : 0 ≤ (-4)*((e+n)/4)+e+tw := by clear * - tn;omega
+  have f25 : 0 ≤ 3+(4)*((e+n)/4)+(-e)+(-n) := by clear * - tn;omega
+  have f26 : 0 ≤ M+i := by clear * - mr;omega
+  have f27 : 0 ≤ (-1)+(-2)*(a/2)+(-M)+(-16)*(g/8)+(6)*b+(3)*e+(2)*g+(-21)*i+(-6)*k+(-5)*r+(-2)*tw+(16)*v+(5)*w := by clear * - bad ge;omega
+  have f28 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := _p84x0_c1 _
+  have f29 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f30 : (0 ≤ 1+(-((e+n)/4)) ∨ 0 ≤ (-2)+((e+n)/4)) := _p84x0_ck 1 (-2) _ rfl
+  have f31 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := _p84x0_c0 _
+  have f32 : (0 ≤ (-((e+n)/4)) ∨ 0 ≤ (-1)+((e+n)/4)) := _p84x0_c1 _
+  have f33 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := _p84x0_ck 1 (-2) _ rfl
+  have f34 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := _p84x0_c1 _
+  have f35 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := _p84x0_c1 _
+  have f36 : (0 ≤ (-w) ∨ 0 ≤ (-1)+w) := _p84x0_c1 _
+  exact certf2wc0T (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL (g/4))) (pZB 3 (pZL M) (pZL ((e+n)/4)))) (pZB 6 (pZB 5 (pZL (g/8)) (pZL ((r-e)/2))) (pZB 7 (pZL a) (pZB 8 (pZL b) (pZL e))))) (pZB 14 (pZB 11 (pZB 10 (pZL g) (pZL i)) (pZB 12 (pZL k) (pZB 13 (pZL n) (pZL r)))) (pZB 16 (pZB 15 (pZL tw) (pZL u)) (pZB 17 (pZL v) (pZB 18 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,f12⟩⟩,⟨⟨f13,f14⟩,⟨f15,⟨f16,f17⟩⟩⟩⟩⟩,⟨⟨⟨⟨f18,f19⟩,⟨f20,f21⟩⟩,⟨⟨f22,f23⟩,⟨f24,⟨f25,f26⟩⟩⟩⟩,⟨⟨⟨f27,f28⟩,⟨f29,⟨f30,f31⟩⟩⟩,⟨⟨f32,f33⟩,⟨f34,⟨f35,f36⟩⟩⟩⟩⟩⟩
+ ·have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ e := by clear * - en;omega
+  have f6 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ z := by clear * - zn;omega
+  have f12 : 0 ≤ (-4)*(g/4)+g := by clear * - gd;omega
+  have f13 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f14 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f15 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f16 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f17 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f18 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f19 : 0 ≤ (-1)+(g/4) := by clear * - ge gd;omega
+  have f20 : 0 ≤ (-z) := by clear * - zz;omega
+  have f21 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
+  have f22 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - high;omega
+  have f23 : 0 ≤ a+(2)*g+(-r)+(-w) := by clear * - high;omega
+  have f24 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
+  have f25 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
+  have f26 : (0 ≤ (-v) ∨ 0 ≤ 1+(-a)) := by clear * - high ii iv vn;omega
+  have f27 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := _p84x0_dm4s _ _
+  have f28 : 0 ≤ 2+tw := by clear * - tl;omega
+  have f29 : 0 ≤ (-4)*((e-u)/4)+e+tw+(-u) := by clear * - tc;omega
+  have f30 : 0 ≤ M+i := by clear * - mr;omega
+  have f31 : (0 ≤ (-g) ∨ (0 ≤ 2+(-r) ∨ (0 ≤ (-e) ∨ (0 ≤ (-2)+e ∨ (0 ≤ (-2)+a ∨ ((0 ≤ (-1)+i ∨ 0 ≤ (-1)+(-i)) ∨ 0 ≤ (-2)+M)))))) := by clear * - mo;first | omega | (by_contra! tmp;have a0:=mo (by omega) (by omega) (by omega) (by omega) (by omega);omega)
+  have f32 : (0 ≤ (-g) ∨ (0 ≤ 2+(-r) ∨ (0 ≤ (-e) ∨ (0 ≤ (-2)+e ∨ (0 ≤ (-1)+a ∨ (0 ≤ (-1)+(-a) ∨ (0 ≤ (-1)+(-i) ∨ (0 ≤ (-1)+i ∨ 0 ≤ (-3)+M)))))))) := by clear * - mt;first | omega | (by_contra! tmp;have a0:=mt (by omega) (by omega) (by omega) (by omega) (by omega);omega)
+  have f33 : (0 ≤ (-1)+(-e) ∨ (0 ≤ (-1)+e ∨ (0 ≤ (-1)+(-i) ∨ (0 ≤ (-1)+i ∨ (0 ≤ 1+(-a) ∨ (0 ≤ (-3)+a ∨ 0 ≤ (-2)+M)))))) := by clear * - me;first | omega | (by_contra! tmp;have a0:=me (by omega) (by omega) (by omega);omega)
+  have f34 : 0 ≤ (-1)+(-2)*(a/2)+(-M)+(-16)*(g/8)+(6)*b+(3)*e+(2)*g+(-21)*i+(-6)*k+(-5)*r+(-2)*tw+(16)*v+(5)*w := by clear * - bad ge;omega
+  have f35 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f36 : (0 ≤ 2+(-r) ∨ 0 ≤ (-3)+r) := _p84x0_ck 2 (-3) _ rfl
+  have f37 : (0 ≤ 1+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := _p84x0_ck 1 (-2) _ rfl
+  have f38 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := _p84x0_ck 1 (-2) _ rfl
+  have f39 : (0 ≤ 4+(-u) ∨ 0 ≤ (-5)+u) := _p84x0_ck 4 (-5) _ rfl
+  have f40 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := _p84x0_c1 _
+  have f41 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := _p84x0_ck (-2) 1 _ rfl
+  have f42 : (0 ≤ 1+(-a) ∨ 0 ≤ (-2)+a) := _p84x0_ck 1 (-2) _ rfl
+  have f43 : (0 ≤ 4+(-g) ∨ 0 ≤ (-5)+g) := _p84x0_ck 4 (-5) _ rfl
+  have f44 : (0 ≤ 1+(-(g/4)) ∨ 0 ≤ (-2)+(g/4)) := _p84x0_ck 1 (-2) _ rfl
+  have f45 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := _p84x0_c1 _
+  have f46 : (0 ≤ (-a) ∨ 0 ≤ (-1)+a) := _p84x0_c1 _
+  have f47 : (0 ≤ (-(g/8)) ∨ 0 ≤ (-1)+(g/8)) := _p84x0_c1 _
+  have f48 : (0 ≤ 5+(-u) ∨ 0 ≤ (-6)+u) := _p84x0_ck 5 (-6) _ rfl
+  have f49 : (0 ≤ 3+(-k) ∨ 0 ≤ (-4)+k) := _p84x0_ck 3 (-4) _ rfl
+  have f50 : (0 ≤ (-(a/2)) ∨ 0 ≤ (-1)+(a/2)) := _p84x0_c1 _
+  have f51 : (0 ≤ 2+(-(g/4)) ∨ 0 ≤ (-3)+(g/4)) := _p84x0_ck 2 (-3) _ rfl
+  have f52 : (0 ≤ (-5)+(-((e-u)/4)) ∨ 0 ≤ 4+((e-u)/4)) := _p84x0_ck (-5) 4 _ rfl
+  have f53 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := _p84x0_ck 1 (-2) _ rfl
+  have f54 : (0 ≤ 16+(-w) ∨ 0 ≤ (-17)+w) := _p84x0_ck 16 (-17) _ rfl
+  have f55 : (0 ≤ 8+(-k) ∨ 0 ≤ (-9)+k) := _p84x0_ck 8 (-9) _ rfl
+  have f56 : (0 ≤ (g/4)+(-((r-e)/2)) ∨ 0 ≤ (-1)+(-(g/4))+((r-e)/2)) := by clear * - ;omega
+  exact certf2wc0L (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL (g/4))) (pZB 3 (pZL M) (pZL (g/8)))) (pZB 6 (pZB 5 (pZL ((r-e)/2)) (pZL ((e-u)/4))) (pZB 7 (pZL a) (pZB 8 (pZL b) (pZL e))))) (pZB 13 (pZB 11 (pZB 10 (pZL g) (pZL i)) (pZB 12 (pZL k) (pZL r))) (pZB 15 (pZB 14 (pZL tw) (pZL u)) (pZB 16 (pZL v) (pZB 17 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨f7,⟨f8,f9⟩⟩,⟨⟨f10,f11⟩,⟨f12,f13⟩⟩⟩⟩,⟨⟨⟨f14,⟨f15,f16⟩⟩,⟨⟨f17,f18⟩,⟨f19,f20⟩⟩⟩,⟨⟨f21,⟨f22,f23⟩⟩,⟨⟨f24,f25⟩,⟨f26,f27⟩⟩⟩⟩⟩,⟨⟨⟨⟨f28,⟨f29,f30⟩⟩,⟨⟨f31,f32⟩,⟨f33,f34⟩⟩⟩,⟨⟨f35,⟨f36,f37⟩⟩,⟨⟨f38,f39⟩,⟨f40,f41⟩⟩⟩⟩,⟨⟨⟨f42,⟨f43,f44⟩⟩,⟨⟨f45,f46⟩,⟨f47,f48⟩⟩⟩,⟨⟨⟨f49,f50⟩,⟨f51,f52⟩⟩,⟨⟨f53,f54⟩,⟨f55,f56⟩⟩⟩⟩⟩⟩
+private def tblf2faA:=(pZB 11 (pZB 5 (pZB 2 (pZB 1 nPAd (pZL (pZQ (pZA nPc nPI)))) (pZB 3 (pZL (pZQ (pZA (pZA nPF nPH) nPK))) (pZB 4 (pZL nPA6) (pZL (pZQ (pZA (pZA nP7 nPi) nPT)))))) (pZB 8 (pZB 6 (pZL (pZQ (pZA (pZA nPx nPe) nPY))) (pZB 7 nP6 (pZL (pZQ (pZA nPI nPE))))) (pZB 9 (pZL (pZQ (pZA (pZA (pZA (pZA nPc nPAb) nPAB) nPBA) nPG))) (pZB 10 (pZL nPAx) nPCr)))) (pZB 16 (pZB 13 (pZB 12 nPDf (pZL (pZQ (pZA (pZA (pZK 7) (pZC (8) 2)) nPV)))) (pZB 14 nPv (pZB 15 (pZL (pZQ nPV)) (pZL (pZQ (pZA (pZA nPI nPT) nPG)))))) (pZB 19 (pZB 17 (pZL (pZO (pZQ nPK) (pZQ (pZA nPS nPT)))) (pZB 18 (pZL (pZO (pZQ (pZA (pZA (pZA nPZ nPE) nPY) nPB)) (pZQ (pZA (pZA (pZA nPZ nPQ) nPT) nPG)))) (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPCs (pZC (-24) 2)) (pZC (6) 5)) (pZC (2) 6)) (pZC (6) 7)) (pZC (-19) 8)) (pZC (-8) 9)) (pZC (-6) 10)) (pZC (20) 11)) (pZC (4) 12)))))) (pZB 20 (pZL nPBf) (pZB 21 nPf nPAs)))))
 private theorem certf2faA (c:Int.Internal.Linear.Context) (h:present c tblf2faA) : False :=
- peelFalse c tblf2faA
-  (pC 16725 6 0x40113625094ea0ee058aa50c35a5853ac00a614b83ba4f516228549614288911785a28c75618d62d500a32871f70941d4a61418bb988c4b0b463ab0c6b16a0a22445e1688a07694c466166)
+ sumFalse c tblf2faA
+  (WD 19 (jI 398467 0xf500c) (WD 16 (WD 17 (WD 20 (jI 132227 0x6029) (WD 21 (jI 132228 0xf0023) (jI 664205 0xc62f0185c2c2c02e94ab10))) (WD 21 (jI 132228 0xf0023) (WD 20 (jI 132227 0x6029) (jI 664203 0x18c5e0313a5806d794580)))) (jI 664204 0x5e04b4b91846009a30844)))
   h (by decide +kernel)
-private def tblf2faB:=(f 20 (f 10 (f 5 (f 2 dW (f 3 c7 (f 4 aT fg))) (f 7 (f 6 aP (j (l eb))) (f 8 cf (f 9 aV dz)))) (f 15 (f 12 (f 11 (j (l eY)) (j (l fc))) (f 13 dT (f 14 (j (l (d (d av br) L))) fZ))) (f 17 (f 16 dP bY) (f 18 dV (f 19 b0 (j bq)))))) (f 30 (f 25 (f 22 (f 21 eC d3) (f 23 (j (o (l (d (m (-5) 8) cq)) (l (d (d aW T) ae)))) (f 24 (j (o (l (d (d S T) ab)) (l (d (d (d aC bC) ad) ab)))) (j (l (d (d (d (d eO (m (-8) 10)) (m (-6) 11)) (m (20) 13)) (m (4) 14))))))) (f 27 (f 26 aA (j (o (l (d ar ab)) (l (d aH ae))))) (f 28 (j dc) (f 29 bJ cp)))) (f 35 (f 32 (f 31 (j (o (l (d am aq)) (l (d ay al)))) bH) (f 33 bt (f 34 bI bp))) (f 37 (f 36 (j c0) (j cG)) (f 38 (j (o (l (d (d (d (d (d (d (d (d (d (d (d (d (d ar aG) av) bL) (m (6) 3)) ap) aD) aw) aa) bG) aX) T) (m (-4) 13)) ab)) (l (d (d (d (d (d (d (d (d (d (d (d (d (d aH (q 0)) aM) bA) (m (-6) 3)) au) az) ao) W) (m (-3) 9)) bD) ad) (m (4) 13)) ae)))) (f 39 bc (j (o (l (d (d (d (d (d (d (d (d (d (d U av) (m (-3) 2)) (m (6) 3)) aD) aw) aW) bG) al) aR) (m (-3) 13))) (l (d (d (d (d (d (d (d (d (d (d aj aM) (m (3) 2)) (m (-6) 3)) az) ao) bC) (m (-3) 9)) aq) b5) (m (3) 13)))))))))))
+private def tblf2faB:=(pZB 20 (pZB 10 (pZB 5 (pZB 2 nPCG (pZB 3 nPBp (pZB 4 nPy nPD5))) (pZB 7 (pZB 6 nPv (pZL (pZQ nPD6))) (pZB 8 nPBH (pZB 9 nPz nPCH)))) (pZB 15 (pZB 12 (pZB 11 (pZL (pZQ nPD7)) (pZL (pZQ nPD8))) (pZB 13 nPCr (pZB 14 (pZL (pZQ (pZA (pZA nPZ nPAU) nPB))) nPD9))) (pZB 17 (pZB 16 nPCK nPAu) (pZB 18 nPCL (pZB 19 nPAv (pZL nPAQ)))))) (pZB 30 (pZB 25 (pZB 22 (pZB 21 nPEA nPCh) (pZB 23 (pZL (pZO (pZQ (pZA (pZC (-5) 8) nPBY)) (pZQ (pZA (pZA nP3 nPD) nPL)))) (pZB 24 (pZL (pZO (pZQ (pZA (pZA nPE nPD) nPM)) (pZQ (pZA (pZA (pZA nPh nPAn) nPK) nPM)))) (pZL (pZQ (pZA (pZA (pZA (pZA nPEB (pZC (-8) 10)) (pZC (-6) 11)) (pZC (20) 13)) (pZC (4) 14))))))) (pZB 27 (pZB 26 nPf (pZL (pZO (pZQ (pZA nPX nPM)) (pZQ (pZA nPm nPL))))) (pZB 28 (pZL nPCY) (pZB 29 nPAk nPBD)))) (pZB 35 (pZB 32 (pZB 31 (pZL (pZO (pZQ (pZA nPU nPY)) (pZQ (pZA nPd nPT)))) nPAl) (pZB 33 nPAc (pZB 34 nPAo nPAO))) (pZB 37 (pZB 36 (pZL nPB4) (pZL nPBo)) (pZB 38 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPX nPk) nPZ) nPAg) (pZC (6) 3)) nPW) nPi) nPb) nPH) nPAW) nP2) nPD) (pZC (-4) 13)) nPM)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPm (pZD 0)) nPp) nPAh) (pZC (-6) 3)) nPa) nPe) nPV) nPI) (pZC (-3) 9)) nPAe) nPK) (pZC (4) 13)) nPL)))) (pZB 39 nPAN (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPF nPZ) (pZC (-3) 2)) (pZC (6) 3)) nPi) nPb) nP3) nPAW) nPT) nPu) (pZC (-3) 13))) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPS nPp) (pZC (3) 2)) (pZC (-6) 3)) nPe) nPV) nPAn) (pZC (-3) 9)) nPY) nPA1) (pZC (3) 13)))))))))))
 private theorem certf2faB (c:Int.Internal.Linear.Context) (h:present c tblf2faB) : False :=
- peelFalse c tblf2faB
-  (pC 16742 13 0x12042244b8ac10ba0cdaa686a9432cc6164084744609e1132d5242a7e1bd3c2d6603d0d7a65c4e264084489619e1b9d5703d0630b3a4006566133d3c361524397d528b6198997b14d980c899e9e1b0a92145ea92bb0ca4b43d04aaae903c8e6982c3aca2274678425518c2ca900a2d0d8206615750d013286518c2c8049686c10490aba8680994328c6156309043f0b20a2826d5785639029ee5f543400f13182698c2c628a09b55e19029e06797d50d013182618c2ae89099f84489d0e42066d5750d013286598c2c2244cc0cfe860cdaaea1a02650cb3185a7a114705df4f0db578b983436056d1603e78eb1b47043b0ae089e6b43065d43404cc6ed6f228a9198963006b6902112279ad0d82066d6750d013286618c2b40654710fc2b29021124947d0d82b59d43400f132866058c2ac)
+ sumFalse c tblf2faB
+  (WD 22 (jI 664205 0x1315dbc85e68f009e0fb194c) (WD 25 (jI 132227 0x64e7) (WD 26 (jI 533133 0x5980ad5d12e00fd4b484a4) (WD 27 (jI 787343 0x22140780c8a5777b3ca20b089615640000) (WD 28 (jI 132227 0x418e) (WD 29 (WD 30 (WD 31 (WD 32 (jI 263052 0x8c00e0846120b21) (jI 533388 0x6857009616a0bbca2c93)) (jI 533388 0x137009616a0bbca2c906a)) (WD 33 (WD 34 (WD 23 (jI 664461 0xc1b47cc00c509daef2d8b288) (WD 35 (jI 664462 0x860da3e818a6276b84b2d8b2c8) (WD 36 (WS 13 3 0x412108c81e) (jI 533387 0x6017c25859b9bbd7241148)))) (jI 533387 0x5c047c02585bbbd7241148)) (WD 37 (jI 263051 0x36e88027ad0848c30) (WD 23 (jI 533135 0x6007800fe63082af210914422) (WD 38 (jI 533135 0x10c02fcc62615790848a003c28) (WD 39 (jI 263305 0x35600541562540) (jI 664209 0x1623003d3017c6a61d8941e2445a9b98c))))))) (jI 533388 0x33c0258ca0be8b049148)))))))
   h (by decide +kernel)
-private def tblf2faT:=(f 16 (f 8 (f 4 eh (f 6 (f 5 (j (l (d dw ab))) (j (l e7))) fP)) (f 12 (f 10 (f 9 (j (l (d S al))) (j (l fO))) (f 11 cf bm)) (f 14 (f 13 dz dr) (f 15 d4 dP)))) (f 24 (f 20 (f 18 (f 17 bY dV) (f 19 cu (j (l (d aw ab))))) (f 22 (f 21 aT (j b2)) (f 23 (j fs) et))) (f 28 (f 26 (f 25 eX (j e6)) (f 27 (j (l (d (d (d (d eO (m (-8) 10)) (m (-6) 12)) (m (20) 14)) bV))) bF)) (f 30 (f 29 aA (j cS)) (f 31 bt (f 32 (j (o (l (d (d (d (d bO ao) W) ad) ae)) (l (d (d (d (d au aw) aa) T) ab)))) bI))))))
+private def tblf2faT:=(pZB 16 (pZB 8 (pZB 4 nPC9 (pZB 6 (pZB 5 (pZL (pZQ (pZA nPCi nPM))) (pZL (pZQ nPDA))) nPDB)) (pZB 12 (pZB 10 (pZB 9 (pZL (pZQ (pZA nPE nPT))) (pZL (pZQ nPDD))) (pZB 11 nPBH nPAL)) (pZB 14 (pZB 13 nPCH nPCI) (pZB 15 nPCJ nPCK)))) (pZB 24 (pZB 20 (pZB 18 (pZB 17 nPAu nPCL) (pZB 19 nPBG (pZL (pZQ (pZA nPb nPM))))) (pZB 22 (pZB 21 nPy (pZL nPAw)) (pZB 23 (pZL nPDF) nPDG))) (pZB 28 (pZB 26 (pZB 25 nPDH (pZL nPDI)) (pZB 27 (pZL (pZQ (pZA (pZA (pZA (pZA nPEB (pZC (-8) 10)) (pZC (-6) 12)) (pZC (20) 14)) nPA8))) nPAf)) (pZB 30 (pZB 29 nPf (pZL nPBu)) (pZB 31 nPAc (pZB 32 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA nPAt nPV) nPI) nPK) nPL)) (pZQ (pZA (pZA (pZA (pZA nPa nPb) nPH) nPD) nPM)))) nPAo))))))
+private def bKH:=tree85 WD (fun _=>(WS 12 2 0)) (fun i=>[(WS 12 2),((fun t=>jI (t%268435456) (t >>> 28)))].getD i (WS 12 2)) (WS 12 2) 6 1 1
 private theorem certf2faT (c:Int.Internal.Linear.Context) (h:present c tblf2faT) : False :=
- peelFalse c tblf2faT
-  (pC 20838 15 0x6d890418a218398203815ce9bc96ab02d816b1b81a9006d8905106080e0583a6831e4b076ab02da16b1b896c070a5087e15c240422230f01053040716c0571a0e7d44b0d614f02d87268448fb5553a23205b054800702c8d079a60a06b0b000e14a10fc2b8832117856506424b0ac9c9a1f60c91085b0af96c219118a75c1a563040702b9d31a0f25aac0b715ac6e240e14a10fc2b8648642470ac9c1ad84222308fa5e3040702c8d0512c1586b0a070a5087e15c41908bc2b28321258564e4d0fb0648842d857ce0d0ca445b0c584614a53a15ce98d001f049aa3ce31303585648642470ac94ea5e7066056c211824d518b3c950ec2bc74c20c045e158418092c2b01b62410628860e6080e0573a6f25aac0b605ac6e0681c29421f857036d0c09018cc2b6608602470ac06d890418a218398203815ce9bc96ab02d816b1b81a9006d8907066080e0583a683144b0759ac2b603852843f0ae1202d86aa8460594a7aca35c1989118164e98d001ef6b5a61306422f0aca0c8496159383484b61aaa19816529eb28911815ce98d001ee6b5a4dc0d648642470ac9841808bc2b0830125856036c4820c510c1cc101c0ae74de4b55816c0b58dc0d03852843f0ae06da18120319856cc10c048e1582c)
+ sumFalse c tblf2faT
+  (bKH 0x163060c183070d9e7c53d0defc0c05a42004d2800208a3c20f717c27a04bd7e00b80e0815009c24400c328f097dc228008120c0bf74c993e64c9c4030cb1070d522ee2cd2440008238d073ee66e6418d67e82f621802ea5b900208a4422f708a002048302fe0ca058067832824019c604c09000812140ef70216486091610014747804003400b8864018852013fb8450010241817f065044033bc64c9f3264e1610990062f40b648da970280200e341ef708a002048302fe0ca058067832824019c604c09000812140ef148022383062428115c102284854c10b00a339109fe0ca08806762890840a21721004038b057e0c2058067830824019db3879f14f437bf030169080134a0008228f083dc228008120c0bfe41d98c006048403be0c208806760c183060e1b3cf8a7a1bdf8180b484009a500041147841ec2f005a52bdd2634c8118001467180efb8450010241817ec99326504c45442d7550ec252c382c6c6402f081a60018052215fc1940b00cf065048033c084a139432eeee13583a307c56017467200061948855f065044033c1840b00cf061048033b670f3e29e86f7e0602d210026940010451e107b8450010241817fc83b31800c0908077c1841100ce4f)
   h (by decide +kernel)
-private def tblf2faL:=(f 25 (f 12 (f 6 (f 3 (f 1 bf (f 2 bx d3)) (f 4 aV (f 5 cE (j cz)))) (f 9 (f 7 (j (l fQ)) (f 8 (j (l ey)) (j (l (d (d eD ba) ac))))) (f 10 aP (f 11 cc (j (l (d (m (-4) 2) al))))))) (f 18 (f 15 (f 13 ec (f 14 c8 cO)) (f 16 dT (f 17 (j (l (d (d av co) ae))) (j (l (d (d U (m (2) 6)) ab)))))) (f 21 (f 19 de (f 20 dg dk)) (f 23 (f 22 bY (j (l dK))) (f 24 bX (j (l (d S af)))))))) (f 38 (f 31 (f 28 (f 26 (j (l (d (d (d ao bD) P) ak))) (f 27 (j (l (d (d (d aw aX) ah) ac))) eG)) (f 29 (j (l (d (d (d (d (d am bg) (m (4) 10)) (m (5) 11)) (m (4) 13)) (m (-5) 16)))) (f 30 (j (l (d (d (d (d (d (d (d (d (d dH (m (-24) 3)) (m (6) 8)) (m (-6) 9)) (m (6) 10)) (m (-19) 11)) (m (-8) 12)) (m (-6) 13)) (m (20) 15)) bU))) aA))) (f 34 (f 32 (j fM) (f 33 (j (o (l (d U ab)) (l (d aj ae)))) bH)) (f 36 (f 35 (j (o (l (d ar ah)) (l (d aH P)))) bB) (f 37 bc bp)))) (f 44 (f 41 (f 39 cm (f 40 (j (o (l (d (d (d (d (d K bL) ad) ah) ag) ak)) (l (d (d (d (d bA T) P) af) ac)))) bZ)) (f 42 be (f 43 bt (j (o (l (d (d am ah) ag)) (l (d (d ay P) af))))))) (f 47 (f 45 (j (o (l (d (d (d (d (d (d (d (d (d (d (d (d am aG) av) bL) (m (6) 3)) aa) S) aq) cq) a1) P) ba) ac)) (l (d (d (d (d (d (d (d (d (d (d (d (d ay (q 0)) aM) bA) (m (-6) 3)) W) ai) al) b3) cN) ah) bV) ak)))) (f 46 bF (j (o (l (d (d (d (d (d K cx) au) S) ah) ag)) (l (d (d (d (d cb ap) ai) P) af)))))) (f 49 (f 48 (j (o (l (d (d fv P) af)) (l (d (d d8 ah) ag)))) (j (o (l (d (d (d fv T) P) af)) (l (d (d (d d8 ad) ah) ag))))) (f 50 (j dx) (j (o (l (d (d K bo) aD)) (l (d bh az))))))))))
+private def tblf2faL:=(pZB 25 (pZB 12 (pZB 6 (pZB 3 (pZB 1 nPAP (pZB 2 nPAd nPCh)) (pZB 4 nPz (pZB 5 nPBx (pZL nPBX)))) (pZB 9 (pZB 7 (pZL (pZQ nPDl)) (pZB 8 (pZL (pZQ nPDm)) (pZL (pZQ (pZA (pZA nPDn nPAC) nPJ))))) (pZB 10 nPv (pZB 11 nPBQ (pZL (pZQ (pZA (pZC (-4) 2) nPT))))))) (pZB 18 (pZB 15 (pZB 13 nPEC (pZB 14 nPBy nPBz)) (pZB 16 nPCr (pZB 17 (pZL (pZQ (pZA (pZA nPZ nPBZ) nPL))) (pZL (pZQ (pZA (pZA nPF (pZC (2) 6)) nPM)))))) (pZB 21 (pZB 19 nPCj (pZB 20 nPCa nPCc)) (pZB 23 (pZB 22 nPAu (pZL (pZQ nPCt))) (pZB 24 nPA4 (pZL (pZQ (pZA nPE nPN)))))))) (pZB 38 (pZB 31 (pZB 28 (pZB 26 (pZL (pZQ (pZA (pZA (pZA nPV nPAe) nPC) nPR))) (pZB 27 (pZL (pZQ (pZA (pZA (pZA nPb nP2) nPO) nPJ))) nPDi)) (pZB 29 (pZL (pZQ (pZA (pZA (pZA (pZA (pZA nPU nPAM) (pZC (4) 10)) (pZC (5) 11)) (pZC (4) 13)) (pZC (-5) 16)))) (pZB 30 (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPCs (pZC (-24) 3)) (pZC (6) 8)) (pZC (-6) 9)) (pZC (6) 10)) (pZC (-19) 11)) (pZC (-8) 12)) (pZC (-6) 13)) (pZC (20) 15)) nPA0))) nPf))) (pZB 34 (pZB 32 (pZL nPDc) (pZB 33 (pZL (pZO (pZQ (pZA nPF nPM)) (pZQ (pZA nPS nPL)))) nPAl)) (pZB 36 (pZB 35 (pZL (pZO (pZQ (pZA nPX nPO)) (pZQ (pZA nPm nPC)))) nPAZ) (pZB 37 nPAN nPAO)))) (pZB 44 (pZB 41 (pZB 39 nPBP (pZB 40 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA nPA nPAg) nPK) nPO) nPP) nPR)) (pZQ (pZA (pZA (pZA (pZA nPAh nPD) nPC) nPN) nPJ)))) nPAz)) (pZB 42 nPAI (pZB 43 nPAc (pZL (pZO (pZQ (pZA (pZA nPU nPO) nPP)) (pZQ (pZA (pZA nPd nPC) nPN))))))) (pZB 47 (pZB 45 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPU nPk) nPZ) nPAg) (pZC (6) 3)) nPH) nPE) nPY) nPBY) nP4) nPC) nPAC) nPJ)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPd (pZD 0)) nPp) nPAh) (pZC (-6) 3)) nPI) nPQ) nPT) nPBA) nPB2) nPO) nPA8) nPR)))) (pZB 46 nPAf (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA nPA nPBN) nPa) nPE) nPO) nPP)) (pZQ (pZA (pZA (pZA (pZA nPBM nPW) nPQ) nPC) nPN)))))) (pZB 49 (pZB 48 (pZL (pZO (pZQ (pZA (pZA nPED nPC) nPN)) (pZQ (pZA (pZA nPEE nPO) nPP)))) (pZL (pZO (pZQ (pZA (pZA (pZA nPED nPD) nPC) nPN)) (pZQ (pZA (pZA (pZA nPEE nPK) nPO) nPP))))) (pZB 50 (pZL nPCg) (pZL (pZO (pZQ (pZA (pZA nPA nPAK) nPi)) (pZQ (pZA nPAJ nPe))))))))))
+private def bKI:=tree85 WD (fun _=>((fun t=>jI (t%268435456) (t >>> 28)) 0)) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(WS 13 3)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 6 1 1
 private theorem certf2faL (c:Int.Internal.Linear.Context) (h:present c tblf2faL) : False :=
- peelFalse c tblf2faL
-  (pC 20838 17 0x1f3258246d19601c9836a644620203c35427b08705dc2bc34b03554636f25cb010141b61115dc717103c6c82840ef91f12e4cd9088e1723c31da960972af2e2e52251c9832c3578201680f89c4f0d622021e007827b0839dc2e0580f0d010ef03c13d841cee16f3c3580725ada5820c8087701e53213d8430ee16e0ed14a22b85b4b0052be665080827a8c810d892c0d53b40b1a4b0ab01f3258118809b102c39dc2d89531b112348a30f858cf0c52b28588805459c9810079aca581aa13da770aba5e22022c915dc9b62610295462581aa7680904f795dd2762653282c915dc9b6281cba5e1a01488c2d2a0b01e1a0289472584164728d354c8a503c9606a84f7b5de25e25f32c44022962541f6100792c0d52c813dca34d518f3b852c8e51b132814b1296001e7cc9606a84f81aa31013cee1660a5786ba50136203c9606a84f518c216770aca174bc3402d8a0445771c2940f2581aa6842828c79dc2d2a12a43c36c49609191a2bc36c42956241b516724e670ad89f32c4836a58e498ce154b1c9580f9a0c8a7246ca00f0d509e91d0134ee2f12295e1ae9404dad3501e1aa13d4630859dc2a96392fad6241914e61785ac9a891bc352c725a3ac483229d22f0b51942e9786804e4c0852c5922bb936b2b1d85a541e1adb14e48d4624731cc2ce9928b239452c23091bc34020786a9910a1128e4c1961a91d6445aef493223447406844470b08461c983ef0c0f2581aa13dd0359894c3564352ee00d80b014b08c39307de1a0203cd652c0d509ec21a770af80f1c9112c2bc)
+ sumFalse c tblf2faL
+  (bKI 0x3c7d02144914234c4aaa70228503aafbca920e28d8e000a338f08de55ab97b062c8703e4983e03fb003497863fe31627d90e74c3140018672417ba0c8826411015ef104087e04fc06b5924200033482014471e11bd8b006b33180201100302c402ef60c01accc840430000c0b100bb9407ec0a508046c02e86aa0520030146840e82d2129054057d89c61b4500fc325a148eca138008138e07df54d411b65100010122013781a0450020584035e94a2ea3e600e8522f59d1a04d95124b100c338e091e974e3c4de11289183147260a5606276e4c45c80390e442d7823c4a0c4144c41004048a059e50a70bf6604388749dc2d262b1282c22194430316000729c8860f4260f85c5f110c02525c5463428d1c648080519c804ceb3a2c79166022ab070c9852601fa9c00100720133d2476959808aae9a567040a008038c071c80ba5d26393009418af18b1a7d23244028ce402678c404a21060040b0a07bc894792b026c22012600c29100abcc24d5810ac104006148704de750e1c5ab86019a0174d8132b14a0008038f085e954ac50a11de30001fdd34ace081401007180fb99ba9540a8a0020243824e3227e492a02459106600c09140cbac4b7015c2091080a79880309c6036e39b600b9a136600c090e0a3afc3bc9810d1d38877172984cae0e1b8238f874801c10880729c986ae8212101044057a2140780d8a1757d3ca20b28814312b2000000601c8056e28300d4298174d12507040940010071c103b6848010241816e41)
   h (by decide +kernel)
 theorem xf2fa74
  (ft:Frame 2 0 i b v k r e w g a z u n D)
  (mid:Middle69 i v k r e w g a)
- (flat:g=4 -> z=0 -> u=0 -> 2<=D /\ (4<=n -> 6<=D)) :
- 0<=8*k+6*r-2*e-4*w-6*g+19*i-6*b-20*v+2*a-2*(a%2)+4*(1*D)+3*(g-g%8)+8*(if 0<g then e else 0) := by
+ (flat:g=4 → z=0 → u=0 → 2≤D ∧ (4≤n → 6≤D)) :
+ 0≤8*k+6*r-2*e-4*w-6*g+19*i-6*b-20*v+2*a-2*(a%2)+4*(1*D)+3*(g-g%8)+8*(if 0<g then e else 0) := by
  obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩:=ft
  obtain ⟨sh,mth,msm,ml⟩:=mid
  norm_num at cs ord gd zd
  by_contra! bad
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
- .have sm:=msm g0
+ ·have sm:=msm g0
   have thr:=mth g0
   simp only [g0,lt_self_iff_false,if_false] at bad
-  have f0:=ii
-  have f1:=_ph_bi1 bi
-  have f2:=_ph_iv1 iv
-  have f3:=_ph_eu1 eu
-  have f4:=_ph_er1 er
-  have f5:=_ph_er2 er
-  have f6:=rn
-  have f7:=_ph_ki ki
-  have f8:=_ph_so1 so
-  have f9:=an
-  have f10:=_ph_lo2 lo
-  have f11:=_d a
-  have f12:=_h g
-  have f13:=_ph_z0 g0
-  have f14:=_ph_zz g0
-  have f15 : 0 <= i+r+(-w) := by clear * - wi;omega
-  have f16 : (0 <= (-v) \/ 0 <= (-2)+r) := by clear * - z3 ii vn iv;omega
-  have f17 : (0 <= D+k+(-r)+w \/ 0 <= D+(-k)+r+(-w)) := by clear * - zl;omega
-  have f18 : 0 <= (-1)+(-4)*(a/2)+(-4)*D+(-24)*(g/8)+(6)*b+(2)*e+(6)*g+(-19)*i+(-8)*k+(-6)*r+(20)*v+(4)*w := by clear * - bad g0;omega
-  have f19:=_a (g/8)
-  have f20:=_a (a/2)
-  have f21:=_a ((r-e)/2)
-  exact certf2faA (f 6 (f 3 (f 1 (j (a/2)) (f 2 (j D) (j (g/8)))) (f 4 (j ((r-e)/2)) (f 5 (j a) (j b)))) (f 9 (f 7 (j e) (f 8 (j g) (j i))) (f 11 (f 10 (j k) (j r)) (f 12 (j v) (j w))))) (_zz4 (_zz5 f0 f1 f2 f3 f4) (_zz6 f5 f6 f7 f8 f9 f10) (_zz5 f11 f12 f13 f14 f15) (_zz6 f16 f17 f18 f19 f20 f21))
- .simp only [if_pos (show 0<g by omega)] at bad
-  have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=en
-  have f6:=_ph_so1 so
-  have f7:=an
-  have f8:=zn
-  have f9:=_ph_d4a gd
-  have f10:=_ph_o1a ord
-  have f11:=_ph_o1b ord
-  have f12:=_ph_lo2 lo
-  have f13:=_ph_lo1 lo
-  have f14:=_d u
-  have f15:=_d a
-  have f16:=_ph_d4c gd
-  have f17:=_ph_g4a ge gd
-  have f18:=_ph_g4c ge gd
-  have f19:=_ph_zz zz
-  have f20 : 0 <= e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f21 : 0 <= (-g)+r := by clear * - far;omega
-  have f22 : (0 <= (-5)*g+(4)*r \/ 0 <= (-2)*g+r+w) := by clear * - far;omega
-  have f23 : (0 <= i+r+(-w) \/ 0 <= a+(2)*g+(-r)+(-w)) := by clear * - far;omega
-  have f24 : 0 <= (-1)+(-4)*(a/2)+(-4)*D+(-24)*(g/8)+(6)*b+(-6)*e+(6)*g+(-19)*i+(-8)*k+(-6)*r+(20)*v+(4)*w := by clear * - bad ge;omega
-  have f25:=_a (a/2)
-  have f26:=_c 3 (-4) w rfl
-  have f27:=_c 1 (-2) u rfl
-  have f28:=_b (u/2)
-  have f29:=_a D
-  have f30:=_c 2 (-3) k rfl
-  have f31:=_b b
-  have f32:=_b i
-  have f33:=_b e
-  have f34:=_c 1 (-2) (g/4) rfl
-  have f35:=_c 1 (-2) a rfl
-  have f36:=_b (a/2)
-  have f37 : (0 <= 3+(a/2)+D+(-2)*(g/4)+(6)*(g/8)+(-(u/2))+(-b)+e+(-g)+(3)*i+(2)*k+r+(-4)*v+(-w) \/ 0 <= (-4)+(-(a/2))+(-D)+(2)*(g/4)+(-6)*(g/8)+(u/2)+b+(-e)+g+(-3)*i+(-2)*k+(-r)+(4)*v+w) := by clear * - ;omega
-  have f38:=_b a
-  have f39 : (0 <= 1+D+(-3)*(g/4)+(6)*(g/8)+(-b)+e+(-2)*g+(3)*i+k+(2)*r+(-3)*v \/ 0 <= (-2)+(-D)+(3)*(g/4)+(-6)*(g/8)+b+(-e)+(2)*g+(-3)*i+(-k)+(-2)*r+(3)*v) := by clear * - ;omega
-  exact certf2faB (f 8 (f 4 (f 2 (f 1 (j (a/2)) (j D)) (f 3 (j (g/4)) (j (g/8)))) (f 6 (f 5 (j (u/2)) (j a)) (f 7 (j b) (j e)))) (f 12 (f 10 (f 9 (j g) (j i)) (f 11 (j k) (j r))) (f 14 (f 13 (j u) (j v)) (f 15 (j w) (j z))))) (_zz8 (_zz5 f0 f1 f2 f3 f4) (_zz5 f5 f6 f7 f8 f9) (_zz5 f10 f11 f12 f13 f14) (_zz5 f15 f16 f17 f18 f19) (_zz5 f20 f21 f22 f23 f24) (_zz5 f25 f26 f27 f28 f29) (_zz5 f30 f31 f32 f33 f34) (_zz5 f35 f36 f37 f38 f39))
- .simp only [if_pos (show 0<g by omega)] at bad
-  have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=_ph_er1 er
-  have f6:=_ph_er2 er
-  have f7:=rn
-  have f8:=_ph_ki ki
-  have f9:=_ph_so1 so
-  have f10:=an
-  have f11:=zn
-  have f12:=_ph_d4a gd
-  have f13:=_ph_o1a ord
-  have f14:=_ph_o1b ord
-  have f15:=_d a
-  have f16:=_ph_d4c gd
-  have f17:=_ph_g4a ge gd
-  have f18:=_ph_zz zz
-  have f19 : 0 <= e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f20 : 0 <= u := by clear * - near;omega
-  have f21 : 0 <= (-u) := by clear * - near;omega
-  have f22 : (0 <= (-a)+(-2)*g+n+r+w \/ 0 <= (-2)*g+i+(2)*n+r) := by clear * - near;omega
-  have f23 : 0 <= D+(-g)+i+r := by clear * - near;omega
-  have f24 : (0 <= 3+(-g) \/ (0 <= (-5)+g \/ (0 <= (-1)+z \/ (0 <= (-1)+(-z) \/ (0 <= 3+(-n) \/ 0 <= (-6)+D))))) := by clear * - flat near;by_contra! tmp;obtain ⟨d2,d6⟩:=flat (by omega) (by omega) (by omega);first|omega|have:=d6 (by omega);omega
-  have f25 : (0 <= 3+(-g) \/ (0 <= (-5)+g \/ (0 <= (-1)+z \/ (0 <= (-1)+(-z) \/ 0 <= (-2)+D)))) := by clear * - flat near;by_contra! tmp;obtain ⟨d2,d6⟩:=flat (by omega) (by omega) (by omega);first|omega|have:=d6 (by omega);omega
-  have f26 : 0 <= (-1)+(-4)*(a/2)+(-4)*D+(-24)*(g/8)+(6)*b+(-6)*e+(6)*g+(-19)*i+(-8)*k+(-6)*r+(20)*v+(4)*w := by clear * - bad ge;omega
-  have f27:=_b (g/8)
-  have f28:=_a (a/2)
-  have f29:=_b k
-  have f30:=_b i
-  have f31 : (0 <= (-1)+(-((r-e)/2))+(-e)+g+(-n)+v \/ 0 <= ((r-e)/2)+e+(-g)+n+(-v)) := by clear * - ;omega
-  have f32:=_b e
-  exact certf2faT (f 8 (f 4 (f 2 (f 1 (j (a/2)) (j D)) (f 3 (j (g/4)) (j (g/8)))) (f 6 (f 5 (j ((r-e)/2)) (j a)) (f 7 (j b) (j e)))) (f 12 (f 10 (f 9 (j g) (j i)) (f 11 (j k) (j n))) (f 14 (f 13 (j r) (j u)) (f 15 (j v) (f 16 (j w) (j z)))))) (_zz4 (_zz8 f0 f1 f2 f3 f4 f5 f6 f7) (_zz8 f8 f9 f10 f11 f12 f13 f14 f15) (_zz8 f16 f17 f18 f19 f20 f21 f22 f23) (_zz8 f24 f25 f26 f27 f28 f29 f30 ⟨f31,f32⟩))
- .simp only [if_pos (show 0<g by omega)] at bad
-  have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=_ph_eu1 eu
-  have f6:=_ph_er1 er
-  have f7:=_ph_er2 er
-  have f8:=_ph_so1 so
-  have f9:=an
-  have f10:=zn
-  have f11:=_ph_d4b gd
-  have f12:=_ph_d4a gd
-  have f13:=_ph_o1a ord
-  have f14:=_ph_o1b ord
-  have f15:=_ph_lo2 lo
-  have f16:=_ph_lo1 lo
-  have f17:=_d u
-  have f18:=_d a
-  have f19:=_g u
-  have f20:=_f u
-  have f21:=_ph_d4c gd
-  have f22:=_ph_g4a ge gd
-  have f23:=_ph_zz zz
-  have f24 : 0 <= e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f25 : 0 <= (-a)+(-2)*g+r+w := by clear * - high;omega
-  have f26 : 0 <= a+(2)*g+(-r)+(-w) := by clear * - high;omega
-  have f27 : 0 <= i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
-  have f28 : 0 <= 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
-  have f29 : 0 <= (-1)+(-4)*(a/2)+(-4)*D+(-24)*(g/8)+(6)*b+(-6)*e+(6)*g+(-19)*i+(-8)*k+(-6)*r+(20)*v+(4)*w := by clear * - bad ge;omega
-  have f30:=_a (a/2)
-  have f31:=_c 3 (-4) w rfl
-  have f32:=_c 1 (-2) u rfl
-  have f33:=_b (u/2)
-  have f34:=_c 3 (-4) r rfl
-  have f35:=_c 1 (-2) ((r-e)/2) rfl
-  have f36:=_b (u/4)
-  have f37:=_c 1 (-2) (g/4) rfl
-  have f38:=_b v
-  have f39 : (0 <= (-1)+(-2)*(g/4)+(-i)+(-r)+v+w \/ 0 <= (2)*(g/4)+i+r+(-v)+(-w)) := by clear * - ;omega
-  have f40:=_c 2 (-3) k rfl
-  have f41:=_b i
-  have f42:=_b e
-  have f43 : (0 <= 2+(-r)+v \/ 0 <= (-3)+r+(-v)) := by clear * - ;omega
-  have f44 : (0 <= 2+(a/2)+D+(-2)*(g/4)+(6)*(g/8)+(-b)+e+(-g)+(4)*i+(2)*k+r+(-4)*v+(-w) \/ 0 <= (-3)+(-(a/2))+(-D)+(2)*(g/4)+(-6)*(g/8)+b+(-e)+g+(-4)*i+(-2)*k+(-r)+(4)*v+w) := by clear * - ;omega
-  have f45:=_b (g/8)
-  have f46 : (0 <= (-1)+(4)*(g/8)+((r-e)/2)+e+(-r)+v \/ 0 <= (-4)*(g/8)+(-((r-e)/2))+(-e)+r+(-v)) := by clear * - ;omega
-  have f47 : (0 <= (-1)+(4)*(g/8)+e+(-g)+r+(-v) \/ 0 <= (-4)*(g/8)+(-e)+g+(-r)+v) := by clear * - ;omega
-  have f48 : (0 <= (-1)+(4)*(g/8)+e+(-g)+i+r+(-v) \/ 0 <= (-4)*(g/8)+(-e)+g+(-i)+(-r)+v) := by clear * - ;omega
-  have f49:=_c 3 (-4) (u/4) rfl
-  have f50 : (0 <= (-1)+(2)*(u/4)+(-(u/2)) \/ 0 <= (-2)*(u/4)+(u/2)) := by clear * - ;omega
-  exact certf2faL (f 9 (f 4 (f 2 (f 1 (j (a/2)) (j D)) (f 3 (j (g/4)) (j (g/8)))) (f 6 (f 5 (j ((r-e)/2)) (j (u/4))) (f 7 (j (u/2)) (f 8 (j a) (j b))))) (f 13 (f 11 (f 10 (j e) (j g)) (f 12 (j i) (j k))) (f 15 (f 14 (j r) (j u)) (f 16 (j v) (f 17 (j w) (j z)))))) (_zz8 (_zz6 f0 f1 f2 f3 f4 f5) (_zz6 f6 f7 f8 f9 f10 f11) (_zz6 f12 f13 f14 f15 f16 f17) (_zz7 f18 f19 f20 f21 f22 f23 f24) (_zz6 f25 f26 f27 f28 f29 f30) (_zz7 f31 f32 f33 f34 f35 f36 f37) (_zz6 f38 f39 f40 f41 f42 f43) (_zz7 f44 f45 f46 f47 f48 f49 f50))
-private def tblf2fbA:=(f 18 (f 9 (f 4 (f 2 cy (f 3 bw eg)) (f 6 (f 5 bd ep) (f 7 d9 (f 8 bQ d7)))) (f 13 (f 11 (f 10 cP aY) (f 12 bm ce)) (f 15 (f 14 cH cY) (f 16 dS (f 17 (j (l (d (d aG bh) P))) dh))))) (f 27 (f 22 (f 20 (f 19 bE (j (o (l (d (d dF T) bl)) (l (d (d aR V) bl))))) (f 21 (j (o (l (d (d aX L) b9)) (l (d (d fm L) af)))) a3)) (f 24 (f 23 (j bK) (j (o (l ab) (l (d aj L))))) (f 25 (j (l (d (d (m (-4) 4) W) ah))) (f 26 (j (l (d ei P))) (j (l (d (d (d (d (d (d (d (d (d di (m (-3) 7)) (m (82) 8)) (m (41) 9)) (m (-100) 10)) (m (-41) 11)) (m (-41) 12)) (m (100) 14)) (m (11) 15)) (m (-85) 16)))))))) (f 31 (f 29 (f 28 b6 (j fG)) (f 30 ca bZ)) (f 33 (f 32 (j cQ) bJ) (f 34 (j (o (l (d (d (d (d (d (d aB aC) aa) al) L) ab) af)) (l (d (d (d (d (d (d dy ax) W) aq) V) ae) ag)))) (f 35 a5 (j (o (l (d dI aa)) (l (d cg W))))))))))
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f2 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f3 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f4 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f5 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f6 : 0 ≤ r := by clear * - rn;omega
+  have f7 : 0 ≤ i+k := by clear * - ki;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ a := by clear * - an;omega
+  have f10 : 0 ≤ 1+D := by clear * - lo;omega
+  have f11 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f12 : 0 ≤ 7+(8)*(g/8)+(-g) := _p84x0_dm8 _
+  have f13 : 0 ≤ g := by clear * - g0;omega
+  have f14 : 0 ≤ (-g) := by clear * - g0;omega
+  have f15 : 0 ≤ i+r+(-w) := by clear * - wi;omega
+  have f16 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by clear * - z3 ii vn iv;omega
+  have f17 : (0 ≤ D+k+(-r)+w ∨ 0 ≤ D+(-k)+r+(-w)) := by clear * - zl;omega
+  have f18 : 0 ≤ (-1)+(-4)*(a/2)+(-4)*D+(-24)*(g/8)+(6)*b+(2)*e+(6)*g+(-19)*i+(-8)*k+(-6)*r+(20)*v+(4)*w := by clear * - bad g0;omega
+  have f19 : (0 ≤ (-1)+(-(g/8)) ∨ 0 ≤ (g/8)) := _p84x0_c0 _
+  have f20 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f21 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := _p84x0_c0 _
+  exact certf2faA (pZB 6 (pZB 3 (pZB 1 (pZL (a/2)) (pZB 2 (pZL D) (pZL (g/8)))) (pZB 4 (pZL ((r-e)/2)) (pZB 5 (pZL a) (pZL b)))) (pZB 9 (pZB 7 (pZL e) (pZB 8 (pZL g) (pZL i))) (pZB 11 (pZB 10 (pZL k) (pZL r)) (pZB 12 (pZL v) (pZL w))))) ⟨⟨⟨⟨f0,f1⟩,⟨f2,⟨f3,f4⟩⟩⟩,⟨⟨f5,⟨f6,f7⟩⟩,⟨f8,⟨f9,f10⟩⟩⟩⟩,⟨⟨⟨f11,f12⟩,⟨f13,⟨f14,f15⟩⟩⟩,⟨⟨f16,⟨f17,f18⟩⟩,⟨f19,⟨f20,f21⟩⟩⟩⟩⟩
+ ·simp only [if_pos (show 0<g by omega)] at bad
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ e := by clear * - en;omega
+  have f6 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f7 : 0 ≤ a := by clear * - an;omega
+  have f8 : 0 ≤ z := by clear * - zn;omega
+  have f9 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f10 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f11 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f12 : 0 ≤ 1+D := by clear * - lo;omega
+  have f13 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f14 : 0 ≤ 1+(2)*(u/2)+(-u) := _p84x0_dm2 _
+  have f15 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f16 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f17 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f18 : 0 ≤ (-1)+(g/4) := by clear * - ge gd;omega
+  have f19 : 0 ≤ (-z) := by clear * - zz;omega
+  have f20 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
+  have f21 : 0 ≤ (-g)+r := by clear * - far;omega
+  have f22 : (0 ≤ (-5)*g+(4)*r ∨ 0 ≤ (-2)*g+r+w) := by clear * - far;omega
+  have f23 : (0 ≤ i+r+(-w) ∨ 0 ≤ a+(2)*g+(-r)+(-w)) := by clear * - far;omega
+  have f24 : 0 ≤ (-1)+(-4)*(a/2)+(-4)*D+(-24)*(g/8)+(6)*b+(-6)*e+(6)*g+(-19)*i+(-8)*k+(-6)*r+(20)*v+(4)*w := by clear * - bad ge;omega
+  have f25 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f26 : (0 ≤ 3+(-w) ∨ 0 ≤ (-4)+w) := _p84x0_ck 3 (-4) _ rfl
+  have f27 : (0 ≤ 1+(-u) ∨ 0 ≤ (-2)+u) := _p84x0_ck 1 (-2) _ rfl
+  have f28 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := _p84x0_c1 _
+  have f29 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := _p84x0_c0 _
+  have f30 : (0 ≤ 2+(-k) ∨ 0 ≤ (-3)+k) := _p84x0_ck 2 (-3) _ rfl
+  have f31 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := _p84x0_c1 _
+  have f32 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := _p84x0_c1 _
+  have f33 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := _p84x0_c1 _
+  have f34 : (0 ≤ 1+(-(g/4)) ∨ 0 ≤ (-2)+(g/4)) := _p84x0_ck 1 (-2) _ rfl
+  have f35 : (0 ≤ 1+(-a) ∨ 0 ≤ (-2)+a) := _p84x0_ck 1 (-2) _ rfl
+  have f36 : (0 ≤ (-(a/2)) ∨ 0 ≤ (-1)+(a/2)) := _p84x0_c1 _
+  have f37 : (0 ≤ 3+(a/2)+D+(-2)*(g/4)+(6)*(g/8)+(-(u/2))+(-b)+e+(-g)+(3)*i+(2)*k+r+(-4)*v+(-w) ∨ 0 ≤ (-4)+(-(a/2))+(-D)+(2)*(g/4)+(-6)*(g/8)+(u/2)+b+(-e)+g+(-3)*i+(-2)*k+(-r)+(4)*v+w) := by clear * - ;omega
+  have f38 : (0 ≤ (-a) ∨ 0 ≤ (-1)+a) := _p84x0_c1 _
+  have f39 : (0 ≤ 1+D+(-3)*(g/4)+(6)*(g/8)+(-b)+e+(-2)*g+(3)*i+k+(2)*r+(-3)*v ∨ 0 ≤ (-2)+(-D)+(3)*(g/4)+(-6)*(g/8)+b+(-e)+(2)*g+(-3)*i+(-k)+(-2)*r+(3)*v) := by clear * - ;omega
+  exact certf2faB (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/4)) (pZL (g/8)))) (pZB 6 (pZB 5 (pZL (u/2)) (pZL a)) (pZB 7 (pZL b) (pZL e)))) (pZB 12 (pZB 10 (pZB 9 (pZL g) (pZL i)) (pZB 11 (pZL k) (pZL r))) (pZB 14 (pZB 13 (pZL u) (pZL v)) (pZB 15 (pZL w) (pZL z))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,⟨f3,f4⟩⟩⟩,⟨⟨f5,f6⟩,⟨f7,⟨f8,f9⟩⟩⟩⟩,⟨⟨⟨f10,f11⟩,⟨f12,⟨f13,f14⟩⟩⟩,⟨⟨f15,f16⟩,⟨f17,⟨f18,f19⟩⟩⟩⟩⟩,⟨⟨⟨⟨f20,f21⟩,⟨f22,⟨f23,f24⟩⟩⟩,⟨⟨f25,f26⟩,⟨f27,⟨f28,f29⟩⟩⟩⟩,⟨⟨⟨f30,f31⟩,⟨f32,⟨f33,f34⟩⟩⟩,⟨⟨f35,f36⟩,⟨f37,⟨f38,f39⟩⟩⟩⟩⟩⟩
+ ·simp only [if_pos (show 0<g by omega)] at bad
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f7 : 0 ≤ r := by clear * - rn;omega
+  have f8 : 0 ≤ i+k := by clear * - ki;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ z := by clear * - zn;omega
+  have f12 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f13 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f14 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f15 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f16 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f17 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f18 : 0 ≤ (-z) := by clear * - zz;omega
+  have f19 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
+  have f20 : 0 ≤ u := by clear * - near;omega
+  have f21 : 0 ≤ (-u) := by clear * - near;omega
+  have f22 : (0 ≤ (-a)+(-2)*g+n+r+w ∨ 0 ≤ (-2)*g+i+(2)*n+r) := by clear * - near;omega
+  have f23 : 0 ≤ D+(-g)+i+r := by clear * - near;omega
+  have f24 : (0 ≤ 3+(-g) ∨ (0 ≤ (-5)+g ∨ (0 ≤ (-1)+z ∨ (0 ≤ (-1)+(-z) ∨ (0 ≤ 3+(-n) ∨ 0 ≤ (-6)+D))))) := by clear * - flat near;by_contra! tmp;obtain ⟨d2,d6⟩:=flat (by omega) (by omega) (by omega);first|omega|have:=d6 (by omega);omega
+  have f25 : (0 ≤ 3+(-g) ∨ (0 ≤ (-5)+g ∨ (0 ≤ (-1)+z ∨ (0 ≤ (-1)+(-z) ∨ 0 ≤ (-2)+D)))) := by clear * - flat near;by_contra! tmp;obtain ⟨d2,d6⟩:=flat (by omega) (by omega) (by omega);first|omega|have:=d6 (by omega);omega
+  have f26 : 0 ≤ (-1)+(-4)*(a/2)+(-4)*D+(-24)*(g/8)+(6)*b+(-6)*e+(6)*g+(-19)*i+(-8)*k+(-6)*r+(20)*v+(4)*w := by clear * - bad ge;omega
+  have f27 : (0 ≤ (-(g/8)) ∨ 0 ≤ (-1)+(g/8)) := _p84x0_c1 _
+  have f28 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f29 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := _p84x0_c1 _
+  have f30 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := _p84x0_c1 _
+  have f31 : (0 ≤ (-1)+(-((r-e)/2))+(-e)+g+(-n)+v ∨ 0 ≤ ((r-e)/2)+e+(-g)+n+(-v)) := by clear * - ;omega
+  have f32 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := _p84x0_c1 _
+  exact certf2faT (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/4)) (pZL (g/8)))) (pZB 6 (pZB 5 (pZL ((r-e)/2)) (pZL a)) (pZB 7 (pZL b) (pZL e)))) (pZB 12 (pZB 10 (pZB 9 (pZL g) (pZL i)) (pZB 11 (pZL k) (pZL n))) (pZB 14 (pZB 13 (pZL r) (pZL u)) (pZB 15 (pZL v) (pZB 16 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,f15⟩⟩⟩⟩,⟨⟨⟨⟨f16,f17⟩,⟨f18,f19⟩⟩,⟨⟨f20,f21⟩,⟨f22,f23⟩⟩⟩,⟨⟨⟨f24,f25⟩,⟨f26,f27⟩⟩,⟨⟨f28,f29⟩,⟨f30,⟨f31,f32⟩⟩⟩⟩⟩⟩
+ ·simp only [if_pos (show 0<g by omega)] at bad
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ a := by clear * - an;omega
+  have f10 : 0 ≤ z := by clear * - zn;omega
+  have f11 : 0 ≤ (-4)*(g/4)+g := by clear * - gd;omega
+  have f12 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f13 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f14 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f15 : 0 ≤ 1+D := by clear * - lo;omega
+  have f16 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f17 : 0 ≤ 1+(2)*(u/2)+(-u) := _p84x0_dm2 _
+  have f18 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f19 : 0 ≤ (-4)*(u/4)+u := _p84x0_dp4 _
+  have f20 : 0 ≤ 3+(4)*(u/4)+(-u) := _p84x0_dm4 _
+  have f21 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f22 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f23 : 0 ≤ (-z) := by clear * - zz;omega
+  have f24 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
+  have f25 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - high;omega
+  have f26 : 0 ≤ a+(2)*g+(-r)+(-w) := by clear * - high;omega
+  have f27 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
+  have f28 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
+  have f29 : 0 ≤ (-1)+(-4)*(a/2)+(-4)*D+(-24)*(g/8)+(6)*b+(-6)*e+(6)*g+(-19)*i+(-8)*k+(-6)*r+(20)*v+(4)*w := by clear * - bad ge;omega
+  have f30 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f31 : (0 ≤ 3+(-w) ∨ 0 ≤ (-4)+w) := _p84x0_ck 3 (-4) _ rfl
+  have f32 : (0 ≤ 1+(-u) ∨ 0 ≤ (-2)+u) := _p84x0_ck 1 (-2) _ rfl
+  have f33 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := _p84x0_c1 _
+  have f34 : (0 ≤ 3+(-r) ∨ 0 ≤ (-4)+r) := _p84x0_ck 3 (-4) _ rfl
+  have f35 : (0 ≤ 1+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := _p84x0_ck 1 (-2) _ rfl
+  have f36 : (0 ≤ (-(u/4)) ∨ 0 ≤ (-1)+(u/4)) := _p84x0_c1 _
+  have f37 : (0 ≤ 1+(-(g/4)) ∨ 0 ≤ (-2)+(g/4)) := _p84x0_ck 1 (-2) _ rfl
+  have f38 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := _p84x0_c1 _
+  have f39 : (0 ≤ (-1)+(-2)*(g/4)+(-i)+(-r)+v+w ∨ 0 ≤ (2)*(g/4)+i+r+(-v)+(-w)) := by clear * - ;omega
+  have f40 : (0 ≤ 2+(-k) ∨ 0 ≤ (-3)+k) := _p84x0_ck 2 (-3) _ rfl
+  have f41 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := _p84x0_c1 _
+  have f42 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := _p84x0_c1 _
+  have f43 : (0 ≤ 2+(-r)+v ∨ 0 ≤ (-3)+r+(-v)) := by clear * - ;omega
+  have f44 : (0 ≤ 2+(a/2)+D+(-2)*(g/4)+(6)*(g/8)+(-b)+e+(-g)+(4)*i+(2)*k+r+(-4)*v+(-w) ∨ 0 ≤ (-3)+(-(a/2))+(-D)+(2)*(g/4)+(-6)*(g/8)+b+(-e)+g+(-4)*i+(-2)*k+(-r)+(4)*v+w) := by clear * - ;omega
+  have f45 : (0 ≤ (-(g/8)) ∨ 0 ≤ (-1)+(g/8)) := _p84x0_c1 _
+  have f46 : (0 ≤ (-1)+(4)*(g/8)+((r-e)/2)+e+(-r)+v ∨ 0 ≤ (-4)*(g/8)+(-((r-e)/2))+(-e)+r+(-v)) := by clear * - ;omega
+  have f47 : (0 ≤ (-1)+(4)*(g/8)+e+(-g)+r+(-v) ∨ 0 ≤ (-4)*(g/8)+(-e)+g+(-r)+v) := by clear * - ;omega
+  have f48 : (0 ≤ (-1)+(4)*(g/8)+e+(-g)+i+r+(-v) ∨ 0 ≤ (-4)*(g/8)+(-e)+g+(-i)+(-r)+v) := by clear * - ;omega
+  have f49 : (0 ≤ 3+(-(u/4)) ∨ 0 ≤ (-4)+(u/4)) := _p84x0_ck 3 (-4) _ rfl
+  have f50 : (0 ≤ (-1)+(2)*(u/4)+(-(u/2)) ∨ 0 ≤ (-2)*(u/4)+(u/2)) := by clear * - ;omega
+  exact certf2faL (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/4)) (pZL (g/8)))) (pZB 6 (pZB 5 (pZL ((r-e)/2)) (pZL (u/4))) (pZB 7 (pZL (u/2)) (pZB 8 (pZL a) (pZL b))))) (pZB 13 (pZB 11 (pZB 10 (pZL e) (pZL g)) (pZB 12 (pZL i) (pZL k))) (pZB 15 (pZB 14 (pZL r) (pZL u)) (pZB 16 (pZL v) (pZB 17 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨f9,⟨f10,f11⟩⟩⟩⟩,⟨⟨⟨f12,⟨f13,f14⟩⟩,⟨f15,⟨f16,f17⟩⟩⟩,⟨⟨f18,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,f24⟩⟩⟩⟩⟩,⟨⟨⟨⟨f25,⟨f26,f27⟩⟩,⟨f28,⟨f29,f30⟩⟩⟩,⟨⟨f31,⟨f32,f33⟩⟩,⟨⟨f34,f35⟩,⟨f36,f37⟩⟩⟩⟩,⟨⟨⟨f38,⟨f39,f40⟩⟩,⟨f41,⟨f42,f43⟩⟩⟩,⟨⟨f44,⟨f45,f46⟩⟩,⟨⟨f47,f48⟩,⟨f49,f50⟩⟩⟩⟩⟩⟩
+private def tblf2fbA:=(pZB 18 (pZB 9 (pZB 4 (pZB 2 nPBE (pZB 3 nPAX nPDK)) (pZB 6 (pZB 5 nPAG nPC1) (pZB 7 nPC2 (pZB 8 nPAq nPC3)))) (pZB 13 (pZB 11 (pZB 10 nPBb nP1) (pZB 12 nPAL nPBS)) (pZB 15 (pZB 14 nPBc nPBd) (pZB 16 nPCu (pZB 17 (pZL (pZQ (pZA (pZA nPk nPAJ) nPC))) nPCD))))) (pZB 27 (pZB 22 (pZB 20 (pZB 19 nPAi (pZL (pZO (pZQ (pZA (pZA nPCR nPD) nPAR)) (pZQ (pZA (pZA nPu nPG) nPAR))))) (pZB 21 (pZL (pZO (pZQ (pZA (pZA nP2 nPB) nPA2)) (pZQ (pZA (pZA nPEF nPB) nPN)))) nP9)) (pZB 24 (pZB 23 (pZL nPAV) (pZL (pZO (pZQ nPM) (pZQ (pZA nPS nPB))))) (pZB 25 (pZL (pZQ (pZA (pZA (pZC (-4) 4) nPI) nPO))) (pZB 26 (pZL (pZQ (pZA nPDW nPC))) (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPCv (pZC (-3) 7)) (pZC (82) 8)) (pZC (41) 9)) (pZC (-100) 10)) (pZC (-41) 11)) (pZC (-41) 12)) (pZC (100) 14)) (pZC (11) 15)) (pZC (-85) 16)))))))) (pZB 31 (pZB 29 (pZB 28 nPAs (pZL nPDJ)) (pZB 30 nPBU nPAz)) (pZB 33 (pZB 32 (pZL nPBf) nPAk) (pZB 34 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA nPg nPh) nPH) nPT) nPB) nPM) nPN)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA nPCB nPc) nPI) nPY) nPG) nPL) nPP)))) (pZB 35 nPAD (pZL (pZO (pZQ (pZA nPCW nPH)) (pZQ (pZA nPBO nPI))))))))))
+private def bKJ:=tree85 WD (fun _=>((fun t=>jI (t%268435456) (t >>> 28)) 0)) (fun _=>((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 6 1 1
 private theorem certf2fbA (c:Int.Internal.Linear.Context) (h:present c tblf2fbA) : False :=
- peelFalse c tblf2fbA
-  (pC 20838 11 0x1021206b102d66a807067052b04c12403d85d1c474fd4c9f350231718c959a8c0b7a8e85669c1509c295d1b6e5d2b2142a1c2ae408a0071b8338227d2b00f816f7164b05605ac2a041c702d82a8013e958aebdc6a0b39c19c169ac2b862e38d4015d01ed4205ace7067044fa56615af535ec47d3630db8168154009f72e958aebe16a0b38e0b0d615709f4aa1486330afa115d6a302d66a80706704902560988644900f6974711d3f5327cd7501022801c6e0ce089f4ac03e05bdc592c15816b0a81071c0b60aa004fa562baf71a82ce706705a6b0ae18b8e350057407b50816b39c19c113e959856bd4d7b11f4d8c36e05a0550027dcba562baf51a82ce382c35855c27d2a85218cc2be500b212ac0b314f4d021c113e48007b5861ae25c16b0aa01641204aa575a8c0b314f4ce089f43203d86b89785ac2c013e954290c6615f3a4d02d4009f4ac575ee350628b3902383382c358540838e05b0550027d2b15d7b8d4167383382d358570c5d110e31b458ca01c19c12ba03da8317816b251109f4acc2b592cec4c4408481ac40b59aa01c19c113e95807acba388e9fa993e6a805909560598a7a6810e089f24003dac30d712e0b5854ca01c19c12bad458bc0b5924804fa194ac03da56b259d8980e84fa550a4319857ce092b04c7b8a0ce0b1412403e05ac9408c0b585408481ac2d38169582639712403ce0a80654d35fb1f9b8d1b68118295d72ea84c530a575a8c0b6264814421918ce84e0abac4f92e86dc0b40aa004fb974ac575f0b5059c70586b0a27d2a85218cc2be2bad4605acd72e705401204ac1310c89201ed2e8e23a7ea64f9aea1401b68118295d72ea84c530a36e05a0550027dcba562baf85a82ce382c35858427d2a85218cc2be500e5d641c163c27d2b00f816f25022cd6144fa550a4319857c810902556b0c7a0598a59a27dcb80f510705ad334fc9500480aeb518166296409f432e5d2b00f7a6c34e0bcd616009f4aa1486330af9e3a4ce172860e36d020da2b6)
+ sumFalse c tblf2fbA
+  (bKJ 0x36509a00847a084844f4211b05cbd090880a081e59a1fe8b62f0075c00b39c7870eea12e7013a825003e64a661006128b065f2c1029c0000e180e77cba33851b1f424405a8e517524a1a88f50464b8380010038d0ade8ecf1518cc403a1681a0ab5518a386390831e00418e382d73d7778ca41160e0f5a9019e12275ce64f5a2dcf80eb8012638f0cdc664f2e91c00af145a0d0abaeb085e00300e34257f209a8c0060484039debeff70207aee888d85c3fd7d142205103d6600bdb2f01d70051ca4038774f974670a363e84880b51ca2ea4943511ea08c970700020071a15bd1d9e2a319880742d034156aa31470c721063c00831c705ae7aeef194822c1c1eb52033c244eb9cc9eb45b9f01d70024c71e19bbcd12ec0058c5c2cda82a12ba75820bc00701c684efe41351800c0908073be814787d01128d363b19464a32fb8d831020deb5b8500024c71e18bd1f0f8bd74081476d8ec27ac8a3228c9f71b0620436e14000a31c806cfe41351800c0908073ae7cea24670f3446f201a8345a82a12bd446320823001c071a13bd1d9e2a319880742d034156aa31470c721063c00831c705af01480c0040b0806b9ea8bc92a0251a1ea89067024bac99d5b2783ac00801c705cf013108e17a0212113e8846dfa1211281e59a1fe8b62f0075c00b39c706af4787d01128d363b19464a32fb8d831020deb5b8500024c71e18bfaf05e2e2d0107a8c683d2710bd009175899aad89e075800a41c786afe41351800c0908073b85b10169a54487a514062a4944a30ac0c8171010038d0add3407aec67204f50638135146390a24f50419fccca40638012338f0c9e13a1347348e0040040487049cc2f59b2ec2eb44a240054040288e301e774f8664f2e91c00af145a0d0abaeb085e00300e34257f209a8c0060484039debeff70207adb63a2236170ff5f450881440f59803ef011f0051ca4038774fa109a39a470020020243824e33279748e00578a2d06855d75842f0018071a12bf904d46003024201cef1f0f0a1804dc28ca1d4228127450d0bc00701c604afe41351800c0908073be80d5c0f0826007506316c2bcd40ea15fc2f1c66bca042024e71e1938a3cf2f5c00a34c729713d51451453ece242806c80820092148066fe41351800c0908073e6002200102c201ae51)
   h (by decide +kernel)
-private def tblf2fbB:=(f 14 (f 7 (f 3 (f 1 aP (f 2 (j b7) bf)) (f 5 (f 4 fd (j (l (d aw W)))) (f 6 (j (l fh)) aT))) (f 10 (f 8 fL (f 9 (j (l ex)) (j (l fx)))) (f 12 (f 11 dS (j (l (d (d aG a4) al)))) (f 13 (j (l (d (d U aS) aq))) bE)))) (f 21 (f 17 (f 15 (j (l dA)) (f 16 bz fE)) (f 19 (f 18 c7 (j (o (l (d (d co S) L)) (l (d (d co aw) S))))) (f 20 (j fj) eM))) (f 24 (f 22 bF (f 23 bc (j (o (l (d ar aq)) (l dK))))) (f 26 (f 25 be (j (o (l (d aK aa)) dM))) (f 27 aA b1)))))
+private def tblf2fbB:=(pZB 14 (pZB 7 (pZB 3 (pZB 1 nPv (pZB 2 (pZL nPAx) nPAP)) (pZB 5 (pZB 4 nPEG (pZL (pZQ (pZA nPb nPI)))) (pZB 6 (pZL (pZQ nPEH)) nPy))) (pZB 10 (pZB 8 nPEI (pZB 9 (pZL (pZQ nPEJ)) (pZL (pZQ nPEK)))) (pZB 12 (pZB 11 nPCu (pZL (pZQ (pZA (pZA nPk nP7) nPT)))) (pZB 13 (pZL (pZQ (pZA (pZA nPF nPx) nPY))) nPAi)))) (pZB 21 (pZB 17 (pZB 15 (pZL (pZQ nPCw)) (pZB 16 nPAj nPEL)) (pZB 19 (pZB 18 nPBp (pZL (pZO (pZQ (pZA (pZA nPBZ nPE) nPB)) (pZQ (pZA (pZA nPBZ nPb) nPE))))) (pZB 20 (pZL nPEM) nPEN))) (pZB 24 (pZB 22 nPAf (pZB 23 nPAN (pZL (pZO (pZQ (pZA nPX nPY)) (pZQ nPCt))))) (pZB 26 (pZB 25 nPAI (pZL (pZO (pZQ (pZA nPq nPH)) nPCM))) (pZB 27 nPf nPA5)))))
 private theorem certf2fbB (c:Int.Internal.Linear.Context) (h:present c tblf2fbB) : False :=
- peelFalse c tblf2fbB
-  (pC 16725 10 0x703384f04b1a0664b02682b4d8562785703384f6340ed262b02682b2505606785703384f19b1a056d312682b4d85627857033ac681abcc74d0513ad8344d616792d3898cde1c681671ec35b4a5cc70ab270b573d88cc2eda64ceabcc74d7884a05c02f5b13414c2cfd4ec9c19c2fabcc74d9284205c0b62682acad4f0b72d99c750552e63a6b842502e017935a59fa9d93658902e0671d699a6c94145eb026829ad9fab4626aa24)
+ sumFalse c tblf2fbB
+  (WD 18 (WD 20 (WD 21 (jI 1208975 0xfa42046d941389c1387c5995f1f3c42edc129308) (WD 22 (jI 1073807 0xb84a4231b16e2e120b94833c4975ccc00ff047c) (WD 23 (jI 934542 0x40e400b482e343a5160dd86200f370c4) (WD 24 (jI 1069710 0x2dc902cc231b6e242e9ea4975c33803cf247c) (WD 25 (WD 26 (WD 27 (jI 132227 0x4d4c) (jI 398220 0x20051ac4210461521)) (jI 1069710 0x3d6902cc231bb02e007c89475c33ab74f275c)) (jI 934541 0x4b7202a30874a308a928b7ba3d4)))))) (jI 1069709 0x2a604481f4e9b07a51c32514a4ba294)) (jI 934541 0xa2f1551d28c22a4a04a28ba17c))
   h (by decide +kernel)
-private def tblf2fbT:=(f 14 (f 7 (f 3 (f 1 aP (f 2 (j b7) fd)) (f 5 (f 4 (j (l (d U ax))) (j (l (d (d a4 ax) S)))) (f 6 (j (l (d (d aS aC) ai))) a3))) (f 10 (f 8 (j (l fh)) (f 9 aT fL)) (f 12 (f 11 (j (l ex)) (j (l fx))) (f 13 bE (j (l dA)))))) (f 21 (f 17 (f 15 fE (f 16 bb (j (l aq)))) (f 19 (f 18 (j (l (d (d (d aG aD) aw) S))) (j fj)) (f 20 bc b6))) (f 24 (f 22 bI (f 23 (j ej) (j dE))) (f 26 (f 25 (j (o (l (d am ai)) (l (d ay S)))) be) (f 27 (j (o (l (d K V)) (l L))) (j (o (l (d dy T)) (l (d aB ad)))))))))
+private def tblf2fbT:=(pZB 14 (pZB 7 (pZB 3 (pZB 1 nPv (pZB 2 (pZL nPAx) nPEG)) (pZB 5 (pZB 4 (pZL (pZQ (pZA nPF nPc))) (pZL (pZQ (pZA (pZA nP7 nPc) nPE)))) (pZB 6 (pZL (pZQ (pZA (pZA nPx nPh) nPQ))) nP9))) (pZB 10 (pZB 8 (pZL (pZQ nPEH)) (pZB 9 nPy nPEI)) (pZB 12 (pZB 11 (pZL (pZQ nPEJ)) (pZL (pZQ nPEK))) (pZB 13 nPAi (pZL (pZQ nPCw)))))) (pZB 21 (pZB 17 (pZB 15 nPEL (pZB 16 nP6 (pZL (pZQ nPY)))) (pZB 19 (pZB 18 (pZL (pZQ (pZA (pZA (pZA nPk nPi) nPb) nPE))) (pZL nPEM)) (pZB 20 nPAN nPAs))) (pZB 24 (pZB 22 nPAo (pZB 23 (pZL nPEO) (pZL nPCx))) (pZB 26 (pZB 25 (pZL (pZO (pZQ (pZA nPU nPQ)) (pZQ (pZA nPd nPE)))) nPAI) (pZB 27 (pZL (pZO (pZQ (pZA nPA nPG)) (pZQ nPB))) (pZL (pZO (pZQ (pZA nPCB nPD)) (pZQ (pZA nPg nPK)))))))))
 private theorem certf2fbT (c:Int.Internal.Linear.Context) (h:present c tblf2fbT) : False :=
- peelFalse c tblf2fbT
-  (pC 16725 10 0x3d56674b12069fa883c919a2908931a5c4b5f92e08bd8903a8c385aa12a688a5664c6a5857a85a70d114c5d02b32653f518bb3b52c2de670ae3d9122de4f6a392d43519a8538902a1f0bb382c4ae3a33453a892044999aa7c2d02e4b0ba2cce924a7ea2f30b40b819a2908931a597533e272c2e70336c4810b53e63a8838a5664c61712d7e4d95498e8a31ac5a24cb3a7ea2dd0b40b819a29089318597533e266)
+ sumFalse c tblf2fbT
+  (WD 19 (jI 1069710 0x5d041eac82dc28b89128eb867240099e4a0) (WD 20 (jI 132228 0xe8023) (WD 21 (WD 22 (jI 1069710 0x922c8211b64702e244a3ae19c026b70f22ec) (WD 23 (WD 24 (WD 25 (jI 1069711 0x5b804c961fc107ab2251712251d70cf491e4a0) (WD 26 (jI 926607 0xcf68c80a2544378403c289415da895710668) (WD 27 (jI 262795 0x322011a0175415481) (jI 263301 0x11809244)))) (jI 934542 0xf05a08d3c0026ba9c69111a18805cdd)) (jI 922510 0x31121d004d130f308568118fe05c618))) (jI 1073807 0x384947e020f5522285c24451d7334915b9e1))))
   h (by decide +kernel)
-private def tblf2fbL:=(f 37 (f 18 (f 9 (f 4 (f 2 dW (f 3 c7 aT)) (f 6 (f 5 fg (j (l cJ))) (f 7 (j (l eb)) (f 8 cf aV)))) (f 13 (f 11 (f 10 (j (l (d (m (-4) 1) W))) (j (l (d cd aa)))) (f 12 (j (l eY)) (j (l fc)))) (f 15 (f 14 dS (j (l (d (d aG br) L)))) (f 16 fZ (f 17 (j (l (d av bL))) bE))))) (f 27 (f 22 (f 20 (f 19 bz (j bq)) (f 21 eC (j (l (d ee ae))))) (f 24 (f 23 (j (l (d (d (d S aR) (m (-4) 13)) ab))) (j (l (d (d (d (d (d am b4) (m (4) 8)) (m (5) 9)) cq) (m (-5) 14))))) (f 25 (j (l (d (d cb aw) V))) (f 26 (j (l (d (d (d U cx) ao) L))) (j (l (d (d (d (d (d (d (d (d (d di (m (-3) 6)) (m (-15) 7)) (m (41) 8)) (m (-100) 9)) (m (-41) 10)) (m (-41) 11)) (m (100) 13)) (m (11) 14)) (m (-85) 15)))))))) (f 32 (f 29 (f 28 (j eE) bH) (f 30 (j c2) (f 31 (j (o (l (d aj aJ)) (l (d U aB)))) cw))) (f 34 (f 33 eF (j (o (l (d ay aJ)) (l (d am aB))))) (f 35 (j (o (l (d (d (d (d U (m (2) 1)) ai) ad) P)) (l (d (d (d (d aj (m (-2) 1)) S) T) ah)))) (f 36 (j (o (l (d (p 8) aa)) (l (d (A (p 9)) W)))) (j ef))))))) (f 55 (f 46 (f 41 (f 39 (f 38 (j (o (l (d (p 17) V)) (l (d (A (p 18)) L)))) (j (o (l (d (p 6) aq)) (l (d bk al))))) (f 40 (j (o (l (d (d (d cl aB) ao) L)) (l (d (d (d (p 12) aJ) aw) V)))) (j (o (l (d aN aJ)) (l (d aK aB)))))) (f 43 (f 42 (j (o (l (d (p 7) ap)) (l (d (A (p 8)) au)))) bt) (f 44 eM (f 45 aA (j (o (l (d (d (d dA W) ai) ad)) (l (d (d (d (d ar aD) aa) S) T)))))))) (f 50 (f 48 (f 47 (j (o (l (d (d (d (d (d (d (m (2) 0) aW) b8) al) aR) (m (-3) 13)) bV)) (l (d (d (d (d (d (d a9 bC) (m (-4) 9)) aq) b5) (m (3) 13)) ba)))) (j (o (l (d (p 12) aa)) (l (d cl W))))) (f 49 bp (j (o (l (d (p 12) ap)) (l (d cl au)))))) (f 52 (f 51 (j (o (l (d (d (d aG az) S) bl)) (l (d (d (d cj aD) ai) b9)))) (j (o (l (d (d (d (d (d (m (2) 1) (s 2)) ai) aq) P) ag)) (l (d (d (d (d (d (d K (m (-2) 1)) (q 2)) S) al) ah) af))))) (f 53 (j (o (l (d (d (d (d (d (d (d (d (m (2) 0) (m (3) 1)) bA) (m (-3) 8)) b8) aX) T) bR) bV)) (l (d (d (d (d (d (d (d (d a9 (m (-3) 1)) bL) bN) (m (-4) 9)) bD) ad) bs) ba)))) (f 54 (j (o (l (d (p 10) ap)) (l (d (A (p 11)) au)))) (j (o (l (d (d (p 11) ad) bs)) (l (d (d (A (p 12)) T) bR))))))))) (f 64 (f 59 (f 57 (f 56 (j (o (l (d (d (d (d (p 7) (m (-3) 1)) W) ad) P)) (l (d (d (d (d (A (p 8)) (m (3) 1)) aa) T) ah)))) (j (o (l (d (d (d (d (p 5) (q 0)) (m (3) 3)) au) ao)) (l (d (d (d (d bv aG) (m (-3) 3)) ap) aw))))) (f 58 (j (o (l (d (p 23) ab)) (l (d (A (p 24)) ae)))) (j (o (l (d (d (d (d bk (q 0)) aB) au) ao)) (l (d (d (d (d (p 6) aG) aJ) ap) aw)))))) (f 61 (f 60 bI (j (o (l (d (d (d (d (d (d (d (d (d aG av) az) (m (2) 7)) (m (-5) 8)) bg) ad) ah) (m (4) 14)) bV)) (l (d (d (d (d (d (d (d (d (d cj aM) aD) b4) (m (5) 8)) a2) T) P) cB) ba))))) (f 62 (j (o (l (d (d aK aM) ag)) (l (d (d aN av) af)))) (f 63 (j (o (l (d (p 26) ab)) (l (d (A (p 27)) ae)))) (j (o (l (d (d (d (d (p 20) W) ad) P) ab)) (l (d (d (d (d (A (p 21)) aa) T) ah) ae)))))))) (f 69 (f 66 (f 65 (j (o (l (d (p 5) aM)) (l (d bv av)))) (j eo)) (f 67 (j (o (l (d (p 15) ap)) (l (d (A (p 16)) au)))) (f 68 (j (o (l (d (d (d (d (p 7) (q 0)) aJ) au) V)) (l (d (d (d (d (A (p 8)) aG) aB) ap) L)))) (j (o (l (d (p 6) aM)) (l (d bk av))))))) (f 71 (f 70 (j (o (l (d (p 18) aq)) (l (d (A (p 19)) al)))) (j (o (l (d (p 37) V)) (l (d (A (p 38)) L))))) (f 72 (j (o (l (d (p 18) ap)) (l (d (A (p 19)) au)))) (f 73 (j (o (l (d (d (d (d (d cj au) ai) aq) bs) af)) (l (d (d (d (d (d aG ap) S) al) bR) ag)))) bJ)))))))
+private def tblf2fbL:=(pZB 37 (pZB 18 (pZB 9 (pZB 4 (pZB 2 nPCG (pZB 3 nPBp nPy)) (pZB 6 (pZB 5 nPD5 (pZL (pZQ nPBq))) (pZB 7 (pZL (pZQ nPD6)) (pZB 8 nPBH nPz)))) (pZB 13 (pZB 11 (pZB 10 (pZL (pZQ (pZA (pZC (-4) 1) nPI))) (pZL (pZQ (pZA nPBR nPH)))) (pZB 12 (pZL (pZQ nPD7)) (pZL (pZQ nPD8)))) (pZB 15 (pZB 14 nPCu (pZL (pZQ (pZA (pZA nPk nPAU) nPB)))) (pZB 16 nPD9 (pZB 17 (pZL (pZQ (pZA nPZ nPAg))) nPAi))))) (pZB 27 (pZB 22 (pZB 20 (pZB 19 nPAj (pZL nPAQ)) (pZB 21 nPEA (pZL (pZQ (pZA nPDE nPL))))) (pZB 24 (pZB 23 (pZL (pZQ (pZA (pZA (pZA nPE nPu) (pZC (-4) 13)) nPM))) (pZL (pZQ (pZA (pZA (pZA (pZA (pZA nPU nPA7) (pZC (4) 8)) (pZC (5) 9)) nPBY) (pZC (-5) 14))))) (pZB 25 (pZL (pZQ (pZA (pZA nPBM nPb) nPG))) (pZB 26 (pZL (pZQ (pZA (pZA (pZA nPF nPBN) nPV) nPB))) (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPCv (pZC (-3) 6)) (pZC (-15) 7)) (pZC (41) 8)) (pZC (-100) 9)) (pZC (-41) 10)) (pZC (-41) 11)) (pZC (100) 13)) (pZC (11) 14)) (pZC (-85) 15)))))))) (pZB 32 (pZB 29 (pZB 28 (pZL nPDh) nPAl) (pZB 30 (pZL nPBm) (pZB 31 (pZL (pZO (pZQ (pZA nPS nPo)) (pZQ (pZA nPF nPg)))) nPBT))) (pZB 34 (pZB 33 nPDj (pZL (pZO (pZQ (pZA nPd nPo)) (pZQ (pZA nPU nPg))))) (pZB 35 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA nPF (pZC (2) 1)) nPQ) nPK) nPC)) (pZQ (pZA (pZA (pZA (pZA nPS (pZC (-2) 1)) nPE) nPD) nPO)))) (pZB 36 (pZL (pZO (pZQ (pZA (pZK 8) nPH)) (pZQ (pZA (pZN (pZK 9)) nPI)))) (pZL nPD4))))))) (pZB 55 (pZB 46 (pZB 41 (pZB 39 (pZB 38 (pZL (pZO (pZQ (pZA (pZK 17) nPG)) (pZQ (pZA (pZN (pZK 18)) nPB)))) (pZL (pZO (pZQ (pZA (pZK 6) nPY)) (pZQ (pZA nPAS nPT))))) (pZB 40 (pZL (pZO (pZQ (pZA (pZA (pZA nPBW nPg) nPV) nPB)) (pZQ (pZA (pZA (pZA (pZK 12) nPo) nPb) nPG)))) (pZL (pZO (pZQ (pZA nPs nPo)) (pZQ (pZA nPq nPg)))))) (pZB 43 (pZB 42 (pZL (pZO (pZQ (pZA (pZK 7) nPW)) (pZQ (pZA (pZN (pZK 8)) nPa)))) nPAc) (pZB 44 nPEN (pZB 45 nPf (pZL (pZO (pZQ (pZA (pZA (pZA nPCw nPI) nPQ) nPK)) (pZQ (pZA (pZA (pZA (pZA nPX nPi) nPH) nPE) nPD)))))))) (pZB 50 (pZB 48 (pZB 47 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZC (2) 0) nP3) nPAy) nPT) nPu) (pZC (-3) 13)) nPA8)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA nPAA nPAn) (pZC (-4) 9)) nPY) nPA1) (pZC (3) 13)) nPAC)))) (pZL (pZO (pZQ (pZA (pZK 12) nPH)) (pZQ (pZA nPBW nPI))))) (pZB 49 nPAO (pZL (pZO (pZQ (pZA (pZK 12) nPW)) (pZQ (pZA nPBW nPa)))))) (pZB 52 (pZB 51 (pZL (pZO (pZQ (pZA (pZA (pZA nPk nPe) nPE) nPAR)) (pZQ (pZA (pZA (pZA nPBC nPi) nPQ) nPA2)))) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZC (2) 1) (pZV 2)) nPQ) nPY) nPC) nPP)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA nPA (pZC (-2) 1)) (pZD 2)) nPE) nPT) nPO) nPN))))) (pZB 53 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZC (2) 0) (pZC (3) 1)) nPAh) (pZC (-3) 8)) nPAy) nP2) nPD) nPA9) nPA8)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPAA (pZC (-3) 1)) nPAg) nPAb) (pZC (-4) 9)) nPAe) nPK) nPAm) nPAC)))) (pZB 54 (pZL (pZO (pZQ (pZA (pZK 10) nPW)) (pZQ (pZA (pZN (pZK 11)) nPa)))) (pZL (pZO (pZQ (pZA (pZA (pZK 11) nPK) nPAm)) (pZQ (pZA (pZA (pZN (pZK 12)) nPD) nPA9))))))))) (pZB 64 (pZB 59 (pZB 57 (pZB 56 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZK 7) (pZC (-3) 1)) nPI) nPK) nPC)) (pZQ (pZA (pZA (pZA (pZA (pZN (pZK 8)) (pZC (3) 1)) nPH) nPD) nPO)))) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZK 5) (pZD 0)) (pZC (3) 3)) nPa) nPV)) (pZQ (pZA (pZA (pZA (pZA nPAa nPk) (pZC (-3) 3)) nPW) nPb))))) (pZB 58 (pZL (pZO (pZQ (pZA (pZK 23) nPM)) (pZQ (pZA (pZN (pZK 24)) nPL)))) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA nPAS (pZD 0)) nPg) nPa) nPV)) (pZQ (pZA (pZA (pZA (pZA (pZK 6) nPk) nPo) nPW) nPb)))))) (pZB 61 (pZB 60 nPAo (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPk nPZ) nPe) (pZC (2) 7)) (pZC (-5) 8)) nPAM) nPK) nPO) (pZC (4) 14)) nPA8)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPBC nPp) nPi) nPA7) (pZC (5) 8)) nPAB) nPD) nPC) nPBB) nPAC))))) (pZB 62 (pZL (pZO (pZQ (pZA (pZA nPq nPp) nPP)) (pZQ (pZA (pZA nPs nPZ) nPN)))) (pZB 63 (pZL (pZO (pZQ (pZA (pZK 26) nPM)) (pZQ (pZA (pZN (pZK 27)) nPL)))) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZK 20) nPI) nPK) nPC) nPM)) (pZQ (pZA (pZA (pZA (pZA (pZN (pZK 21)) nPH) nPD) nPO) nPL)))))))) (pZB 69 (pZB 66 (pZB 65 (pZL (pZO (pZQ (pZA (pZK 5) nPp)) (pZQ (pZA nPAa nPZ)))) (pZL nPEP)) (pZB 67 (pZL (pZO (pZQ (pZA (pZK 15) nPW)) (pZQ (pZA (pZN (pZK 16)) nPa)))) (pZB 68 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZK 7) (pZD 0)) nPo) nPa) nPG)) (pZQ (pZA (pZA (pZA (pZA (pZN (pZK 8)) nPk) nPg) nPW) nPB)))) (pZL (pZO (pZQ (pZA (pZK 6) nPp)) (pZQ (pZA nPAS nPZ))))))) (pZB 71 (pZB 70 (pZL (pZO (pZQ (pZA (pZK 18) nPY)) (pZQ (pZA (pZN (pZK 19)) nPT)))) (pZL (pZO (pZQ (pZA (pZK 37) nPG)) (pZQ (pZA (pZN (pZK 38)) nPB))))) (pZB 72 (pZL (pZO (pZQ (pZA (pZK 18) nPW)) (pZQ (pZA (pZN (pZK 19)) nPa)))) (pZB 73 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA nPBC nPa) nPQ) nPY) nPAm) nPN)) (pZQ (pZA (pZA (pZA (pZA (pZA nPk nPW) nPE) nPT) nPA9) nPP)))) nPAk)))))))
+private def bKK:=tree85 WD (fun _=>((fun t=>jI (t%268435456) (t >>> 28)) 0)) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(WS 13 3),(WS 14 3)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 7 1 2
 private theorem certf2fbL (c:Int.Internal.Linear.Context) (h:present c tblf2fbL) : False :=
- peelFalse c tblf2fbL
-  (pS 27 (pC 16721 1 0x1a31956e48c184a9f8d757a1441be86b585) (pS 28 (pS 29 (pC 16721 1 0x32bec254fd5d1d6e6cf428837d0c16b585) (pS 30 (pS 31 (pC 16721 1 0x1fe8e40f4bb42bd07e28837334c60b4b02ef89) (pS 32 (pC 8545 1 0x140be22385) (pS 33 (pS 34 (pC 16737 1 0xbfa1c817172d04a8e72b85) (pC 16759 29 0x68360320312f88e2d41943c151140b1ca1116e4d711989c4a6a1c28c630aa1f55c80b2c4c20a891602e5006f88a0cc09ac22b13a0e4002c48fe22a430150fc1b07d8b82a229ca111784d61406e0ef114326430130b76932191923883f0b1daaea2b01901e2143f06c8d62e0a88a72844406b826b0b18c04068c4f1151659683812a1f83595597616292160f189a0e4002c386e62cb40af10506863017160597c4c424201b83b419c3728619c2c30c0815e2143941d5690b07d95a17201ca00d602ee5b3c6b13085046008470b0430341c8001b02bc473fa5cc05ca28af3b7498050fcfa0aebf92c037c4301419615fbc40bd812a1c986ab7288c79f60eb2b43180c8070d615f3c98bdd07201ca00db2d0298093046383a8634c6f3a9ac4bd48001be4c44f1767941898231c18aa313d77e335f0c7764473c8fe2af1e224013017b4cd80f0646383ec5c0950eeec06b910657c9f102f6401308154cd80db7776037832c2f369ac4bd089d07202dbbbb01bc5d80fbc261419653358578058eed1d60ff11200986b3e7362e0528761515f6b15f45db41a31728034dd14e30ae822755f39b6ea1fc41307288d70750c603201b59487e57c972c308d407683225c760df35c18b41db6114a1f8ac9601be2180a730cbc96ed076dbc42879004c11af16c1d4320a88a665a615b098090815e2143c80d568d707d95a66e5006b0170d68317896a5626024006c09f1120299db4e2ce5180ac6b0ad1a0e40130121e2299b01812a1f8359501ac2ec2b3287639a0c1959682b4b8ed159143e83602036cb415f1141918e0c114e5088b6f6bb49aca3b1ba0d43c9660305406f88a0c8c705930728cb5aed26b28fc6b12e130123a0e40394b2d02bc41a801b866863016960597c4b0282c287d072001659682be22973014b4526024341b019008a406e0e813e2143f15a0c6a1d3bda6bd58bc493085e24461585604520b3076839006a1d3d9685e22bc4111a18c05c58165f12bcb1a0cd4394c4ea1d80a2901d65a0af88a0c22888baf6bb49aca331ab92aa93684603e2143f0645383ec5c15114e508880d784d61543eab90165a0a8a4602e508880df11419813584562452409603202d680df10a1f8aeaba5cb68b2ab41b0185a29006f88a5ce5088f0658d6157052409954c0914e0fb5be2143f15a17a0d8d1569595148d43a710ce154341b94c4a69c831854ed062929348460302543f06b2ae508880df10d1ac2a62542314820ac2a4423115a0d809a1729866d1788a0c48006b0a6b258cc20d46)) (pC 16737 1 0x5fd0d81900e175318827c851f95a18a0035cd6bd59789)))) (pC 16759 6 0x124c064040af10a1f8aeaba0d82d07848728445c962de480dc1de22864c8602616ed264355d1b954c07c4287e0ce14cf618b170544511101af09ac2892f1120355911b3b4ce0528733dc5705b9801ac05e358524024341b01900679ca618813e2143f15a0c035cd35eac5e2655683241e4c48d3360302543f06b2b831ca24901cf1ac2a0332a6aba36c064078850fc1924e0fb1705445394222035e135859256))) (pC 16721 1 0xdcade8e44a7e35da2a2a7a1441be86a7585)))
+ sumFalse c tblf2fbL
+  (WD 27 (jI 1074062 0x3e001280386ae073a0e80548a0331dc2ca761) (WD 28 (WD 29 (jI 1340302 0xf7950000f185801c315c073506444540b069d4821) (WD 30 (WD 31 (jI 1340303 0x28387aec107a1141904bda2e7e83d094d241e24b22008f8) (WD 32 (WS 13 3 0x410107c822) (WD 33 (WD 34 (jI 263304 0x89800b443090) (bKK 0x8c9094b147e500aee62c413703bd07f8a3e350c137050527f25c41c70028871e1c1d4310c241401016100e3b02e3233342b3d136043826a04e0e90e6a3408d4c4e1425c1b800831c705c76a6c6e62787a7c7e80828486888a8c8e902c00406b86023c0c4c0ea1e55354019f613022a792e1c000e03900d4ec18f8e8209a220200809100b1d08e44620780a79502c40cf61810e0a4c0e91e6a3350063a9130228b848c00831c786a740f12318276320e020228161006058c07cf4dc2171bc1780a7242047821840283234d2f4253490799c44011f0028e7201e9c60828f1058090c010121c15399c14a0b3c42bc4043c04701c4c84a2390283630714402080082a4806e74209100822029e224821006e9019ca00dd944b3a4492712001ca518149d8259b009c2204a04010162417390b0f5c05fa203d2a008700944072a81505e82178a2a0831800a39c78707187602a015d1ec1bc057818e26294092391e00a8478718c84a45417b0016938f100eecf015d06117e68a027c8a556af168410c2f0412ec961ca5881e0750002d271e201dc1c9d1d9e1e8872e007eb1e86c0578132ae128970a82ce32154c05400414e40333b61004271b2af712fa0578400cecea163b85723f079c00939c6866735006ac49a7e05784d4b404fc5342acca329160368012038c0c4fd1386bcb8a16c0011f0c2a6e031c406600146720141c8219e26528c0101618123b7b2f5cc7b9bd3300870c944342a3d28f52e1099c5152815dc00a39c78727189e430b004830040587050e3c4b00df0001f8acc0764200c27160e9c450fc39f80cf6221bc7c547c20f49800310e34263e7242a83644043811c0e32cc6445139050ac61ca2010400929c806874809180af0351736213785e104800a038c088f208063b14b4010a4a00008071a0d1f1b18a016a0048c0101620153b11538813d801e3e148ef1fc82e88f3b2148cf66afe80719480607a0fe5b409f662e0d43bc42d6517a8350deb04c3900e338f0bcea0f73d7d0203d04280c81bd129b9bd01e834c1832125884023c002d091e1d9d3139414971625c0ae100cfc8290700184a28183af300b1f85c12812803382246a27721618027c29c0f3c468429118ca030800a41c887e7e01d660a006058403cf41508af7108210067044283221725ecfa10a283cce22011f0024e7201c1f898c2e0b806706c78280623e98904439d80a0669b97e40380e44343aa1e71572c405e0802730751e6a2a36a019d493044b0e5c80831480687569bc3804f04d409c1d23cd46811a989c284b8370010638e0b8eb4b840a333f0ee6078002384000c29180e1d2024ba7013c15c8ec510549e6040280e3022388887180eea96480420130d00301c683c7614109c832029ec3301d0860080b0a081c7c357013c04a00e21ce83a0152280cc770b29d840418e382f39024108c40a01773308d84b8bd420493f67a84851a7ae732719f0010010638f0c0e5f)) (jI 1180560 0x7d82789dc0211f246805e6611f1270f3846842a1794a0308)))) (bKK 0x15a4147039d37021c198009e0ec4781f1a2744018c06278284681bc0049ce403a3b063e3a08268880802024402c792543fc48c05faba588046a298cf3519a8031d489811030d7101063900d4ecc6e7ad9d8151001384188f0463a0270200cdc032840ac0020c9201a1d00b1e7ecc104f8a3402cd3bacc13e14e079e2342148bc65018400520e40393a880afc2f085353a8025100e037e2ac4a02a05e834408592da28888093a4807a7156077b0c07f58805260748f1a85466a00c7522604517091801063900e0e0d))) (jI 1209230 0x1a5014019aa09a0ec8f9a8e838d4e2684e249c772)))
   h (by decide +kernel)
 theorem xf2fb74
  (ft:Frame 2 0 i b v k r e w g a z u n D)
  (mid:Middle69 i v k r e w g a)
- (sp:2*w<=r+2*i \/ w+e<=r+g+i)
- (tw4:(e-u)%4<=1) :
- 0<=41*k+41*r-82*e-11*w-41*g+100*i+3*b-100*v+41*(1*D)+2*(g-g%8)+85*z+97*(if 0<g then e else 0) := by
+ (sp:2*w≤r+2*i ∨ w+e≤r+g+i)
+ (tw4:(e-u)%4≤1) :
+ 0≤41*k+41*r-82*e-11*w-41*g+100*i+3*b-100*v+41*(1*D)+2*(g-g%8)+85*z+97*(if 0<g then e else 0) := by
  obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩:=ft
  obtain ⟨sh,mth,msm,ml⟩:=mid
  norm_num at cs ord gd zd
  by_contra! bad
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
- .have sm:=msm g0
+ ·have sm:=msm g0
   have thr:=mth g0
   simp only [g0,lt_self_iff_false,if_false] at bad
-  have f0:=ii
-  have f1:=bn
-  have f2:=vn
-  have f3:=_ph_iv1 iv
-  have f4:=_ph_eu1 eu
-  have f5:=_ph_er1 er
-  have f6:=_ph_er2 er
-  have f7:=rn
-  have f8:=_ph_ki ki
-  have f9:=_ph_so1 so
-  have f10:=an
-  have f11:=zn
-  have f12:=_ph_d4a gd
-  have f13:=_ph_o1a ord
-  have f14:=_ph_o1b ord
-  have f15:=_ph_lo2 lo
-  have f16:=_ph_lo1 lo
-  have f17:=_d u
-  have f18:=_ph_d4c gd
-  have f19 : (0 <= (-a)+(-2)*g+k+(2)*w \/ 0 <= (2)*k+(-r)+(2)*w) := by clear * - sh;omega
-  have f20 : (0 <= (2)*i+r+(-2)*w \/ 0 <= (-e)+g+i+r+(-w)) := by clear * - sp;omega
-  have f21:=_ph_z0 g0
-  have f22:=_ph_zz g0
-  have f23 : (0 <= (-v) \/ 0 <= (-2)+r) := by clear * - z3 ii vn iv;omega
-  have f24:=_j e u
-  have f25 : 0 <= 1+(4)*((e-u)/4)+(-e)+u := by clear * - tw4;omega
-  have f26 : 0 <= (-1)+(-41)*D+(-16)*(g/8)+(-3)*b+(82)*e+(41)*g+(-100)*i+(-41)*k+(-41)*r+(100)*v+(11)*w+(-85)*z := by clear * - bad g0;omega
-  have f27:=_a ((r-e)/2)
-  have f28:=_c 1 (-2) w rfl
-  have f29:=_a (u/2)
-  have f30:=_c 2 (-3) r rfl
-  have f31:=_a (g/8)
-  have f32:=_b ((e-u)/4)
-  have f33 : (0 <= ((r-e)/2)+(u/2)+(-e)+i+r+(-v)+(-w) \/ 0 <= (-1)+(-((r-e)/2))+(-(u/2))+e+(-i)+(-r)+v+w) := by clear * - ;omega
-  have f34:=_b e
-  have f35 : (0 <= 1+(-((r-e)/2))+(-e) \/ 0 <= (-2)+((r-e)/2)+e) := by clear * - ;omega
-  exact certf2fbA (f 8 (f 4 (f 2 (f 1 (j D) (j (g/4))) (f 3 (j (g/8)) (j ((r-e)/2)))) (f 6 (f 5 (j ((e-u)/4)) (j (u/2))) (f 7 (j a) (j b)))) (f 12 (f 10 (f 9 (j e) (j g)) (f 11 (j i) (j k))) (f 14 (f 13 (j r) (j u)) (f 15 (j v) (f 16 (j w) (j z)))))) (_zz4 (_zz8 f0 f1 f2 f3 f4 f5 f6 ⟨f7,f8⟩) (_zz8 f9 f10 f11 f12 f13 f14 f15 ⟨f16,f17⟩) (_zz8 f18 f19 f20 f21 f22 f23 f24 ⟨f25,f26⟩) (_zz8 f27 f28 f29 f30 f31 f32 f33 ⟨f34,f35⟩))
- .simp only [if_pos (show 0<g by omega)] at bad
-  have f0:=ii
-  have f1:=bn
-  have f2:=vn
-  have f3:=_ph_iv1 iv
-  have f4:=_ph_ki ki
-  have f5:=_ph_so1 so
-  have f6:=zn
-  have f7:=_ph_d4a gd
-  have f8:=_ph_o1a ord
-  have f9:=_ph_o1b ord
-  have f10:=_ph_lo2 lo
-  have f11:=_ph_lo1 lo
-  have f12:=_d u
-  have f13:=_ph_d4c gd
-  have f14:=_ph_g4a ge gd
-  have f15:=_ph_g4c ge gd
-  have f16 : 0 <= e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f17 : 0 <= (-g)+r := by clear * - far;omega
-  have f18 : (0 <= (-2)*g+r+w \/ 0 <= (-2)*g+i+r) := by clear * - far;omega
-  have f19 : 0 <= (-1)+(-41)*D+(-16)*(g/8)+(-3)*b+(-15)*e+(41)*g+(-100)*i+(-41)*k+(-41)*r+(100)*v+(11)*w+(-85)*z := by clear * - bad ge;omega
-  have f20:=_b z
-  have f21:=_b (u/2)
-  have f22:=_b e
-  have f23:=_c 3 (-4) u rfl
-  have f24:=_b v
-  have f25:=_c 4 (-5) k rfl
-  have f26:=_a D
-  have f27:=_c 1 (-2) (u/2) rfl
-  exact certf2fbB (f 7 (f 3 (f 1 (j D) (f 2 (j (g/4)) (j (g/8)))) (f 5 (f 4 (j (u/2)) (j b)) (f 6 (j e) (j g)))) (f 10 (f 8 (j i) (f 9 (j k) (j r))) (f 12 (f 11 (j u) (j v)) (f 13 (j w) (j z))))) (_zz4 (_zz7 f0 f1 f2 f3 f4 f5 f6) (_zz7 f7 f8 f9 f10 f11 f12 f13) (_zz7 f14 f15 f16 f17 f18 f19 f20) (_zz7 f21 f22 f23 f24 f25 f26 f27))
- .simp only [if_pos (show 0<g by omega)] at bad
-  have f0:=ii
-  have f1:=bn
-  have f2:=_ph_iv1 iv
-  have f3:=_ph_eu1 eu
-  have f4:=_ph_er1 er
-  have f5:=_ph_er2 er
-  have f6:=rn
-  have f7:=_ph_so1 so
-  have f8:=zn
-  have f9:=_ph_d4a gd
-  have f10:=_ph_o1a ord
-  have f11:=_ph_o1b ord
-  have f12:=_ph_d4c gd
-  have f13:=_ph_g4a ge gd
-  have f14 : 0 <= e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f15 : 0 <= u := by clear * - near;omega
-  have f16 : 0 <= (-u) := by clear * - near;omega
-  have f17 : 0 <= D+(-g)+i+r := by clear * - near;omega
-  have f18 : 0 <= (-1)+(-41)*D+(-16)*(g/8)+(-3)*b+(-15)*e+(41)*g+(-100)*i+(-41)*k+(-41)*r+(100)*v+(11)*w+(-85)*z := by clear * - bad ge;omega
-  have f19:=_b e
-  have f20:=_a ((r-e)/2)
-  have f21:=_b i
-  have f22:=_c 1 (-2) D rfl
-  have f23:=_c 2 (-3) k rfl
-  have f24:=_c 2 (-3) r rfl
-  have f25:=_b v
-  have f26:=_a w
-  have f27 : (0 <= (-1)+(-((r-e)/2))+v \/ 0 <= ((r-e)/2)+(-v)) := by clear * - ;omega
-  exact certf2fbT (f 7 (f 3 (f 1 (j D) (f 2 (j (g/4)) (j (g/8)))) (f 5 (f 4 (j ((r-e)/2)) (j b)) (f 6 (j e) (j g)))) (f 10 (f 8 (j i) (f 9 (j k) (j r))) (f 12 (f 11 (j u) (j v)) (f 13 (j w) (j z))))) (_zz4 (_zz7 f0 f1 f2 f3 f4 f5 f6) (_zz7 f7 f8 f9 f10 f11 f12 f13) (_zz7 f14 f15 f16 f17 f18 f19 f20) (_zz7 f21 f22 f23 f24 f25 f26 f27))
- .simp only [if_pos (show 0<g by omega)] at bad
-  have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=_ph_eu1 eu
-  have f6:=_ph_so1 so
-  have f7:=an
-  have f8:=zn
-  have f9:=_ph_d4b gd
-  have f10:=_ph_d4a gd
-  have f11:=_ph_o1a ord
-  have f12:=_ph_o1b ord
-  have f13:=_ph_lo2 lo
-  have f14:=_ph_lo1 lo
-  have f15:=_d u
-  have f16 : 0 <= (g/4)+(-2)*(g/8) := by clear * - gd;omega
-  have f17:=_ph_d4c gd
-  have f18:=_ph_g4c ge gd
-  have f19:=_ph_zz zz
-  have f20 : 0 <= e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f21 : 0 <= (-a)+(-2)*g+r+w := by clear * - high;omega
-  have f22 : 0 <= i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
-  have f23 : 0 <= 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
-  have f24:=_j e u
-  have f25 : 0 <= 1+(4)*((e-u)/4)+(-e)+u := by clear * - tw4;omega
-  have f26 : 0 <= (-1)+(-41)*D+(-16)*(g/8)+(-3)*b+(-15)*e+(41)*g+(-100)*i+(-41)*k+(-41)*r+(100)*v+(11)*w+(-85)*z := by clear * - bad ge;omega
-  have f27:=_c 1 (-2) k rfl
-  have f28:=_b b
-  have f29:=_c 2 (-3) r rfl
-  have f30:=_c (-2) 1 ((e-u)/4) rfl
-  have f31:=_c 1 (-2) (g/4) rfl
-  have f32:=_b (g/8)
-  have f33:=_c (-3) 2 ((e-u)/4) rfl
-  have f34 : (0 <= 1+(2)*(g/4)+(-i)+(-r)+v \/ 0 <= (-2)+(-2)*(g/4)+i+r+(-v)) := by clear * - ;omega
-  have f35:=_c 8 (-9) g rfl
-  have f36:=_c 2 (-3) (g/4) rfl
-  have f37:=_c 17 (-18) u rfl
-  have f38:=_c 6 (-7) k rfl
-  have f39 : (0 <= (-13)+((e-u)/4)+(-e)+u \/ 0 <= 12+(-((e-u)/4))+e+(-u)) := by clear * - ;omega
-  have f40:=_c (-5) 4 ((e-u)/4) rfl
-  have f41:=_c 7 (-8) (u/2) rfl
-  have f42:=_b i
-  have f43:=_b v
-  have f44:=_a D
-  have f45 : (0 <= (-4)+b+g+(-i)+(-r) \/ 0 <= 3+(-b)+(-g)+i+r) := by clear * - ;omega
-  have f46 : (0 <= (2)*D+(-2)*g+(4)*i+k+(2)*r+(-3)*v+(4)*z \/ 0 <= (-1)+(-2)*D+(2)*g+(-4)*i+(-k)+(-2)*r+(3)*v+(-4)*z) := by clear * - ;omega
-  have f47:=_c 12 (-13) g rfl
-  have f48:=_c 1 (-2) (g/8) rfl
-  have f49:=_c 12 (-13) (u/2) rfl
-  have f50 : (0 <= D+b+i+(2)*z \/ 0 <= (-1)+(-D)+(-b)+(-i)+(-2)*z) := by clear * - ;omega
-  have f51 : (0 <= (2)*(g/4)+(g/8)+(-i)+(-k)+v+z \/ 0 <= (-1)+(-2)*(g/4)+(-(g/8))+i+k+(-v)+(-z)) := by clear * - ;omega
-  have f52 : (0 <= (2)*D+(3)*(g/4)+(2)*(g/8)+(-3)*g+(4)*i+(2)*k+r+(-2)*v+(4)*z \/ 0 <= (-1)+(-2)*D+(-3)*(g/4)+(-2)*(g/8)+(3)*g+(-4)*i+(-2)*k+(-r)+(2)*v+(-4)*z) := by clear * - ;omega
-  have f53:=_c 10 (-11) (u/2) rfl
-  have f54 : (0 <= 11+(-r)+(2)*v \/ 0 <= (-12)+r+(-2)*v) := by clear * - ;omega
-  have f55 : (0 <= 7+(-3)*(g/4)+g+(-r)+v \/ 0 <= (-8)+(3)*(g/4)+(-g)+r+(-v)) := by clear * - ;omega
-  have f56 : (0 <= 5+(-D)+(3)*((e-u)/4)+(u/2)+(-e) \/ 0 <= (-6)+D+(-3)*((e-u)/4)+(-(u/2))+e) := by clear * - ;omega
-  have f57:=_c 23 (-24) w rfl
-  have f58 : (0 <= (-7)+(-D)+((e-u)/4)+(u/2)+(-e) \/ 0 <= 6+D+(-((e-u)/4))+(-(u/2))+e) := by clear * - ;omega
-  have f59:=_b e
-  have f60 : (0 <= D+(g/4)+b+(2)*e+(-5)*g+(-2)*i+(-r)+(-v)+(4)*w+(4)*z \/ 0 <= (-1)+(-D)+(-(g/4))+(-b)+(-2)*e+(5)*g+(2)*i+r+v+(-4)*w+(-4)*z) := by clear * - ;omega
-  have f61 : (0 <= 4+(-(g/4))+z \/ 0 <= (-5)+(g/4)+(-z)) := by clear * - ;omega
-  have f62:=_c 26 (-27) w rfl
-  have f63 : (0 <= 20+g+(-r)+v+(-w) \/ 0 <= (-21)+(-g)+r+(-v)+w) := by clear * - ;omega
-  have f64:=_c 5 (-6) (g/4) rfl
-  have f65:=_c 2 (-3) (g/8) rfl
-  have f66:=_c 15 (-16) (u/2) rfl
-  have f67 : (0 <= 7+(-D)+(-((e-u)/4))+(u/2)+(-u) \/ 0 <= (-8)+D+((e-u)/4)+(-(u/2))+u) := by clear * - ;omega
-  have f68:=_c 6 (-7) (g/4) rfl
-  have f69:=_c 18 (-19) k rfl
-  have f70:=_c 37 (-38) u rfl
-  have f71:=_c 18 (-19) (u/2) rfl
-  have f72 : (0 <= (-1)+(-D)+(u/2)+(-i)+(-k)+(2)*v+(-z) \/ 0 <= D+(-(u/2))+i+k+(-2)*v+z) := by clear * - ;omega
-  have f73:=_b (u/2)
-  exact certf2fbL (f 8 (f 4 (f 2 (f 1 (j D) (j (g/4))) (f 3 (j (g/8)) (j ((e-u)/4)))) (f 6 (f 5 (j (u/2)) (j a)) (f 7 (j b) (j e)))) (f 12 (f 10 (f 9 (j g) (j i)) (f 11 (j k) (j r))) (f 14 (f 13 (j u) (j v)) (f 15 (j w) (j z))))) (_zz8 (_zz8 f0 f1 f2 f3 f4 f5 f6 ⟨f7,f8⟩) (_zz8 f9 f10 f11 f12 f13 f14 f15 ⟨f16,f17⟩) (_zz8 f18 f19 f20 f21 f22 f23 f24 ⟨f25,f26⟩) (_zz8 f27 f28 f29 ⟨f30,f31⟩ f32 f33 f34 ⟨f35,f36⟩) (_zz8 f37 f38 f39 f40 f41 f42 f43 ⟨f44,f45⟩) (_zz8 f46 f47 f48 f49 f50 f51 f52 ⟨f53,f54⟩) (_zz8 f55 f56 f57 f58 f59 f60 f61 ⟨f62,f63⟩) (_zz8 f64 f65 f66 ⟨f67,f68⟩ f69 f70 f71 ⟨f72,f73⟩))
-private def tblf2fc0A:=(f 29 (f 14 (f 7 (f 3 (f 1 aV (f 2 bf (j (l (d ad ag))))) (f 5 (f 4 (j (l a6)) (j (l (d (d U af) aO)))) (f 6 bQ (j (l du))))) (f 10 (f 8 (j (l (d (d bh V) aE))) (f 9 (j (l (d (d bo L) aF))) cc)) (f 12 (f 11 (j (l (d ag ak))) (j (l (d (d (d (d ad (m (3) 15)) (m (2) 16)) (m (-4) 20)) aQ)))) (f 13 bb (j (l (d ct ah))))))) (f 21 (f 17 (f 15 (j (l (d (m (-4) 9) (s 22)))) (f 16 (j (l (d b8 (q 22)))) (j (l (d (d (d (d ac aE) a7) aQ) (q 22)))))) (f 19 (f 18 (j (l (d (d (d (d ak aF) aU) aZ) (s 22)))) (j (l (d (d av aW) a7)))) (f 20 (j (l (d (d U bC) aU))) (j (l (d bS aq)))))) (f 25 (f 23 (f 22 (j (l (d cn a7))) (j (l (d (d ar cA) aU)))) (f 24 dL aT)) (f 27 (f 26 (j b2) (j (l (d (d ag aE) aQ)))) (f 28 (j (o (l aO) (l d0))) (j (l (d (d (d ar (m (4) 6)) V) a7)))))))) (f 44 (f 36 (f 32 (f 30 (j (l (d am aI))) (f 31 (j (l (d (d (d (m (-4) 6) L) aI) aU))) e1)) (f 34 (f 33 (j (o (l (d (d K cn) a7)) (l ae))) (j (o (l (d (d am cA) aU)) (l (d U ae))))) (f 35 (j (l (d aB ag))) (j (o dR (o cI (o (l aF) (o (l d0) (o (l (d K P)) (o (l (d K ah)) (o (l (d K aQ)) (o (l (d K aZ)) (o (l (d K af)) (o (l (d K ag)) (l cg))))))))))))))) (f 40 (f 38 (f 37 (j (l (d (d (d (d (d (d (d (d (d (d (d dX (m (-64) 4)) (m (14) 11)) (m (7) 12)) (m (9) 13)) (m (-3) 14)) (m (-66) 15)) (m (-19) 16)) (m (-21) 17)) (m (-6) 18)) (m (52) 20)) (m (17) 21)))) aA) (f 39 (j c9) (j (o (l aL) (l (d K aI)))))) (f 42 (f 41 ca (j (o (l (d U ac)) (l (d aj ak))))) (f 43 (j (o (l aO) (l (d K a6)))) (j (o (l (d U aQ)) (l (d aj aZ)))))))) (f 51 (f 47 (f 45 be (f 46 cm (j (o (l (d aj aL)) (l (d U aI)))))) (f 49 (f 48 (j (o (l aQ) (l (d K aZ)))) (j ek)) (f 50 (j e4) (j (o (l (d az S)) (l (d cU ai))))))) (f 55 (f 53 (f 52 (j (o (l (d am aF)) (l (d ay aE)))) (j (o (l (d (d (d (d (d ao S) T) b9) aF) aZ)) (l (d (d (d (d (d (d K aw) ai) ad) bl) aE) aQ))))) (f 54 (j (o (l (d K aQ)) (l aZ))) (j (o (l (d (d (d (d aw ai) af) ac) aQ)) (l (d (d (d (d (d K ao) S) ag) ak) aZ)))))) (f 57 (f 56 (j dO) bc) (f 58 (j (o (l (d (d aj aD) ao)) (l (d (d U az) aw)))) (j (o (l (d (d K (m (2) 7)) aa)) (l (d b4 W))))))))))
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ v := by clear * - vn;omega
+  have f3 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f4 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f7 : 0 ≤ r := by clear * - rn;omega
+  have f8 : 0 ≤ i+k := by clear * - ki;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ z := by clear * - zn;omega
+  have f12 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f13 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f14 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f15 : 0 ≤ 1+D := by clear * - lo;omega
+  have f16 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f17 : 0 ≤ 1+(2)*(u/2)+(-u) := _p84x0_dm2 _
+  have f18 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f19 : (0 ≤ (-a)+(-2)*g+k+(2)*w ∨ 0 ≤ (2)*k+(-r)+(2)*w) := by clear * - sh;omega
+  have f20 : (0 ≤ (2)*i+r+(-2)*w ∨ 0 ≤ (-e)+g+i+r+(-w)) := by clear * - sp;omega
+  have f21 : 0 ≤ g := by clear * - g0;omega
+  have f22 : 0 ≤ (-g) := by clear * - g0;omega
+  have f23 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by clear * - z3 ii vn iv;omega
+  have f24 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := _p84x0_dp4s _ _
+  have f25 : 0 ≤ 1+(4)*((e-u)/4)+(-e)+u := by clear * - tw4;omega
+  have f26 : 0 ≤ (-1)+(-41)*D+(-16)*(g/8)+(-3)*b+(82)*e+(41)*g+(-100)*i+(-41)*k+(-41)*r+(100)*v+(11)*w+(-85)*z := by clear * - bad g0;omega
+  have f27 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := _p84x0_c0 _
+  have f28 : (0 ≤ 1+(-w) ∨ 0 ≤ (-2)+w) := _p84x0_ck 1 (-2) _ rfl
+  have f29 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := _p84x0_c0 _
+  have f30 : (0 ≤ 2+(-r) ∨ 0 ≤ (-3)+r) := _p84x0_ck 2 (-3) _ rfl
+  have f31 : (0 ≤ (-1)+(-(g/8)) ∨ 0 ≤ (g/8)) := _p84x0_c0 _
+  have f32 : (0 ≤ (-((e-u)/4)) ∨ 0 ≤ (-1)+((e-u)/4)) := _p84x0_c1 _
+  have f33 : (0 ≤ ((r-e)/2)+(u/2)+(-e)+i+r+(-v)+(-w) ∨ 0 ≤ (-1)+(-((r-e)/2))+(-(u/2))+e+(-i)+(-r)+v+w) := by clear * - ;omega
+  have f34 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := _p84x0_c1 _
+  have f35 : (0 ≤ 1+(-((r-e)/2))+(-e) ∨ 0 ≤ (-2)+((r-e)/2)+e) := by clear * - ;omega
+  exact certf2fbA (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL D) (pZL (g/4))) (pZB 3 (pZL (g/8)) (pZL ((r-e)/2)))) (pZB 6 (pZB 5 (pZL ((e-u)/4)) (pZL (u/2))) (pZB 7 (pZL a) (pZL b)))) (pZB 12 (pZB 10 (pZB 9 (pZL e) (pZL g)) (pZB 11 (pZL i) (pZL k))) (pZB 14 (pZB 13 (pZL r) (pZL u)) (pZB 15 (pZL v) (pZB 16 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,f12⟩⟩,⟨⟨f13,f14⟩,⟨f15,⟨f16,f17⟩⟩⟩⟩⟩,⟨⟨⟨⟨f18,f19⟩,⟨f20,f21⟩⟩,⟨⟨f22,f23⟩,⟨f24,⟨f25,f26⟩⟩⟩⟩,⟨⟨⟨f27,f28⟩,⟨f29,f30⟩⟩,⟨⟨f31,f32⟩,⟨f33,⟨f34,f35⟩⟩⟩⟩⟩⟩
+ ·simp only [if_pos (show 0<g by omega)] at bad
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ v := by clear * - vn;omega
+  have f3 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f4 : 0 ≤ i+k := by clear * - ki;omega
+  have f5 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f6 : 0 ≤ z := by clear * - zn;omega
+  have f7 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f8 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f9 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f10 : 0 ≤ 1+D := by clear * - lo;omega
+  have f11 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f12 : 0 ≤ 1+(2)*(u/2)+(-u) := _p84x0_dm2 _
+  have f13 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f14 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f15 : 0 ≤ (-1)+(g/4) := by clear * - ge gd;omega
+  have f16 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
+  have f17 : 0 ≤ (-g)+r := by clear * - far;omega
+  have f18 : (0 ≤ (-2)*g+r+w ∨ 0 ≤ (-2)*g+i+r) := by clear * - far;omega
+  have f19 : 0 ≤ (-1)+(-41)*D+(-16)*(g/8)+(-3)*b+(-15)*e+(41)*g+(-100)*i+(-41)*k+(-41)*r+(100)*v+(11)*w+(-85)*z := by clear * - bad ge;omega
+  have f20 : (0 ≤ (-z) ∨ 0 ≤ (-1)+z) := _p84x0_c1 _
+  have f21 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := _p84x0_c1 _
+  have f22 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := _p84x0_c1 _
+  have f23 : (0 ≤ 3+(-u) ∨ 0 ≤ (-4)+u) := _p84x0_ck 3 (-4) _ rfl
+  have f24 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := _p84x0_c1 _
+  have f25 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := _p84x0_ck 4 (-5) _ rfl
+  have f26 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := _p84x0_c0 _
+  have f27 : (0 ≤ 1+(-(u/2)) ∨ 0 ≤ (-2)+(u/2)) := _p84x0_ck 1 (-2) _ rfl
+  exact certf2fbB (pZB 7 (pZB 3 (pZB 1 (pZL D) (pZB 2 (pZL (g/4)) (pZL (g/8)))) (pZB 5 (pZB 4 (pZL (u/2)) (pZL b)) (pZB 6 (pZL e) (pZL g)))) (pZB 10 (pZB 8 (pZL i) (pZB 9 (pZL k) (pZL r))) (pZB 12 (pZB 11 (pZL u) (pZL v)) (pZB 13 (pZL w) (pZL z))))) ⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨f7,⟨f8,f9⟩⟩,⟨⟨f10,f11⟩,⟨f12,f13⟩⟩⟩⟩,⟨⟨⟨f14,⟨f15,f16⟩⟩,⟨⟨f17,f18⟩,⟨f19,f20⟩⟩⟩,⟨⟨f21,⟨f22,f23⟩⟩,⟨⟨f24,f25⟩,⟨f26,f27⟩⟩⟩⟩⟩
+ ·simp only [if_pos (show 0<g by omega)] at bad
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f3 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f4 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f5 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f6 : 0 ≤ r := by clear * - rn;omega
+  have f7 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f8 : 0 ≤ z := by clear * - zn;omega
+  have f9 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f10 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f11 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f12 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f13 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f14 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
+  have f15 : 0 ≤ u := by clear * - near;omega
+  have f16 : 0 ≤ (-u) := by clear * - near;omega
+  have f17 : 0 ≤ D+(-g)+i+r := by clear * - near;omega
+  have f18 : 0 ≤ (-1)+(-41)*D+(-16)*(g/8)+(-3)*b+(-15)*e+(41)*g+(-100)*i+(-41)*k+(-41)*r+(100)*v+(11)*w+(-85)*z := by clear * - bad ge;omega
+  have f19 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := _p84x0_c1 _
+  have f20 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := _p84x0_c0 _
+  have f21 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := _p84x0_c1 _
+  have f22 : (0 ≤ 1+(-D) ∨ 0 ≤ (-2)+D) := _p84x0_ck 1 (-2) _ rfl
+  have f23 : (0 ≤ 2+(-k) ∨ 0 ≤ (-3)+k) := _p84x0_ck 2 (-3) _ rfl
+  have f24 : (0 ≤ 2+(-r) ∨ 0 ≤ (-3)+r) := _p84x0_ck 2 (-3) _ rfl
+  have f25 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := _p84x0_c1 _
+  have f26 : (0 ≤ (-1)+(-w) ∨ 0 ≤ w) := _p84x0_c0 _
+  have f27 : (0 ≤ (-1)+(-((r-e)/2))+v ∨ 0 ≤ ((r-e)/2)+(-v)) := by clear * - ;omega
+  exact certf2fbT (pZB 7 (pZB 3 (pZB 1 (pZL D) (pZB 2 (pZL (g/4)) (pZL (g/8)))) (pZB 5 (pZB 4 (pZL ((r-e)/2)) (pZL b)) (pZB 6 (pZL e) (pZL g)))) (pZB 10 (pZB 8 (pZL i) (pZB 9 (pZL k) (pZL r))) (pZB 12 (pZB 11 (pZL u) (pZL v)) (pZB 13 (pZL w) (pZL z))))) ⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨f7,⟨f8,f9⟩⟩,⟨⟨f10,f11⟩,⟨f12,f13⟩⟩⟩⟩,⟨⟨⟨f14,⟨f15,f16⟩⟩,⟨⟨f17,f18⟩,⟨f19,f20⟩⟩⟩,⟨⟨f21,⟨f22,f23⟩⟩,⟨⟨f24,f25⟩,⟨f26,f27⟩⟩⟩⟩⟩
+ ·simp only [if_pos (show 0<g by omega)] at bad
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f7 : 0 ≤ a := by clear * - an;omega
+  have f8 : 0 ≤ z := by clear * - zn;omega
+  have f9 : 0 ≤ (-4)*(g/4)+g := by clear * - gd;omega
+  have f10 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f11 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f12 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f13 : 0 ≤ 1+D := by clear * - lo;omega
+  have f14 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f15 : 0 ≤ 1+(2)*(u/2)+(-u) := _p84x0_dm2 _
+  have f16 : 0 ≤ (g/4)+(-2)*(g/8) := by clear * - gd;omega
+  have f17 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f18 : 0 ≤ (-1)+(g/4) := by clear * - ge gd;omega
+  have f19 : 0 ≤ (-z) := by clear * - zz;omega
+  have f20 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
+  have f21 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - high;omega
+  have f22 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
+  have f23 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
+  have f24 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := _p84x0_dp4s _ _
+  have f25 : 0 ≤ 1+(4)*((e-u)/4)+(-e)+u := by clear * - tw4;omega
+  have f26 : 0 ≤ (-1)+(-41)*D+(-16)*(g/8)+(-3)*b+(-15)*e+(41)*g+(-100)*i+(-41)*k+(-41)*r+(100)*v+(11)*w+(-85)*z := by clear * - bad ge;omega
+  have f27 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := _p84x0_ck 1 (-2) _ rfl
+  have f28 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := _p84x0_c1 _
+  have f29 : (0 ≤ 2+(-r) ∨ 0 ≤ (-3)+r) := _p84x0_ck 2 (-3) _ rfl
+  have f30 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := _p84x0_ck (-2) 1 _ rfl
+  have f31 : (0 ≤ 1+(-(g/4)) ∨ 0 ≤ (-2)+(g/4)) := _p84x0_ck 1 (-2) _ rfl
+  have f32 : (0 ≤ (-(g/8)) ∨ 0 ≤ (-1)+(g/8)) := _p84x0_c1 _
+  have f33 : (0 ≤ (-3)+(-((e-u)/4)) ∨ 0 ≤ 2+((e-u)/4)) := _p84x0_ck (-3) 2 _ rfl
+  have f34 : (0 ≤ 1+(2)*(g/4)+(-i)+(-r)+v ∨ 0 ≤ (-2)+(-2)*(g/4)+i+r+(-v)) := by clear * - ;omega
+  have f35 : (0 ≤ 8+(-g) ∨ 0 ≤ (-9)+g) := _p84x0_ck 8 (-9) _ rfl
+  have f36 : (0 ≤ 2+(-(g/4)) ∨ 0 ≤ (-3)+(g/4)) := _p84x0_ck 2 (-3) _ rfl
+  have f37 : (0 ≤ 17+(-u) ∨ 0 ≤ (-18)+u) := _p84x0_ck 17 (-18) _ rfl
+  have f38 : (0 ≤ 6+(-k) ∨ 0 ≤ (-7)+k) := _p84x0_ck 6 (-7) _ rfl
+  have f39 : (0 ≤ (-13)+((e-u)/4)+(-e)+u ∨ 0 ≤ 12+(-((e-u)/4))+e+(-u)) := by clear * - ;omega
+  have f40 : (0 ≤ (-5)+(-((e-u)/4)) ∨ 0 ≤ 4+((e-u)/4)) := _p84x0_ck (-5) 4 _ rfl
+  have f41 : (0 ≤ 7+(-(u/2)) ∨ 0 ≤ (-8)+(u/2)) := _p84x0_ck 7 (-8) _ rfl
+  have f42 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := _p84x0_c1 _
+  have f43 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := _p84x0_c1 _
+  have f44 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := _p84x0_c0 _
+  have f45 : (0 ≤ (-4)+b+g+(-i)+(-r) ∨ 0 ≤ 3+(-b)+(-g)+i+r) := by clear * - ;omega
+  have f46 : (0 ≤ (2)*D+(-2)*g+(4)*i+k+(2)*r+(-3)*v+(4)*z ∨ 0 ≤ (-1)+(-2)*D+(2)*g+(-4)*i+(-k)+(-2)*r+(3)*v+(-4)*z) := by clear * - ;omega
+  have f47 : (0 ≤ 12+(-g) ∨ 0 ≤ (-13)+g) := _p84x0_ck 12 (-13) _ rfl
+  have f48 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := _p84x0_ck 1 (-2) _ rfl
+  have f49 : (0 ≤ 12+(-(u/2)) ∨ 0 ≤ (-13)+(u/2)) := _p84x0_ck 12 (-13) _ rfl
+  have f50 : (0 ≤ D+b+i+(2)*z ∨ 0 ≤ (-1)+(-D)+(-b)+(-i)+(-2)*z) := by clear * - ;omega
+  have f51 : (0 ≤ (2)*(g/4)+(g/8)+(-i)+(-k)+v+z ∨ 0 ≤ (-1)+(-2)*(g/4)+(-(g/8))+i+k+(-v)+(-z)) := by clear * - ;omega
+  have f52 : (0 ≤ (2)*D+(3)*(g/4)+(2)*(g/8)+(-3)*g+(4)*i+(2)*k+r+(-2)*v+(4)*z ∨ 0 ≤ (-1)+(-2)*D+(-3)*(g/4)+(-2)*(g/8)+(3)*g+(-4)*i+(-2)*k+(-r)+(2)*v+(-4)*z) := by clear * - ;omega
+  have f53 : (0 ≤ 10+(-(u/2)) ∨ 0 ≤ (-11)+(u/2)) := _p84x0_ck 10 (-11) _ rfl
+  have f54 : (0 ≤ 11+(-r)+(2)*v ∨ 0 ≤ (-12)+r+(-2)*v) := by clear * - ;omega
+  have f55 : (0 ≤ 7+(-3)*(g/4)+g+(-r)+v ∨ 0 ≤ (-8)+(3)*(g/4)+(-g)+r+(-v)) := by clear * - ;omega
+  have f56 : (0 ≤ 5+(-D)+(3)*((e-u)/4)+(u/2)+(-e) ∨ 0 ≤ (-6)+D+(-3)*((e-u)/4)+(-(u/2))+e) := by clear * - ;omega
+  have f57 : (0 ≤ 23+(-w) ∨ 0 ≤ (-24)+w) := _p84x0_ck 23 (-24) _ rfl
+  have f58 : (0 ≤ (-7)+(-D)+((e-u)/4)+(u/2)+(-e) ∨ 0 ≤ 6+D+(-((e-u)/4))+(-(u/2))+e) := by clear * - ;omega
+  have f59 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := _p84x0_c1 _
+  have f60 : (0 ≤ D+(g/4)+b+(2)*e+(-5)*g+(-2)*i+(-r)+(-v)+(4)*w+(4)*z ∨ 0 ≤ (-1)+(-D)+(-(g/4))+(-b)+(-2)*e+(5)*g+(2)*i+r+v+(-4)*w+(-4)*z) := by clear * - ;omega
+  have f61 : (0 ≤ 4+(-(g/4))+z ∨ 0 ≤ (-5)+(g/4)+(-z)) := by clear * - ;omega
+  have f62 : (0 ≤ 26+(-w) ∨ 0 ≤ (-27)+w) := _p84x0_ck 26 (-27) _ rfl
+  have f63 : (0 ≤ 20+g+(-r)+v+(-w) ∨ 0 ≤ (-21)+(-g)+r+(-v)+w) := by clear * - ;omega
+  have f64 : (0 ≤ 5+(-(g/4)) ∨ 0 ≤ (-6)+(g/4)) := _p84x0_ck 5 (-6) _ rfl
+  have f65 : (0 ≤ 2+(-(g/8)) ∨ 0 ≤ (-3)+(g/8)) := _p84x0_ck 2 (-3) _ rfl
+  have f66 : (0 ≤ 15+(-(u/2)) ∨ 0 ≤ (-16)+(u/2)) := _p84x0_ck 15 (-16) _ rfl
+  have f67 : (0 ≤ 7+(-D)+(-((e-u)/4))+(u/2)+(-u) ∨ 0 ≤ (-8)+D+((e-u)/4)+(-(u/2))+u) := by clear * - ;omega
+  have f68 : (0 ≤ 6+(-(g/4)) ∨ 0 ≤ (-7)+(g/4)) := _p84x0_ck 6 (-7) _ rfl
+  have f69 : (0 ≤ 18+(-k) ∨ 0 ≤ (-19)+k) := _p84x0_ck 18 (-19) _ rfl
+  have f70 : (0 ≤ 37+(-u) ∨ 0 ≤ (-38)+u) := _p84x0_ck 37 (-38) _ rfl
+  have f71 : (0 ≤ 18+(-(u/2)) ∨ 0 ≤ (-19)+(u/2)) := _p84x0_ck 18 (-19) _ rfl
+  have f72 : (0 ≤ (-1)+(-D)+(u/2)+(-i)+(-k)+(2)*v+(-z) ∨ 0 ≤ D+(-(u/2))+i+k+(-2)*v+z) := by clear * - ;omega
+  have f73 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := _p84x0_c1 _
+  exact certf2fbL (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL D) (pZL (g/4))) (pZB 3 (pZL (g/8)) (pZL ((e-u)/4)))) (pZB 6 (pZB 5 (pZL (u/2)) (pZL a)) (pZB 7 (pZL b) (pZL e)))) (pZB 12 (pZB 10 (pZB 9 (pZL g) (pZL i)) (pZB 11 (pZL k) (pZL r))) (pZB 14 (pZB 13 (pZL u) (pZL v)) (pZB 15 (pZL w) (pZL z))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,f12⟩⟩,⟨⟨f13,f14⟩,⟨f15,⟨f16,f17⟩⟩⟩⟩⟩,⟨⟨⟨⟨f18,f19⟩,⟨f20,f21⟩⟩,⟨⟨f22,f23⟩,⟨f24,⟨f25,f26⟩⟩⟩⟩,⟨⟨⟨f27,f28⟩,⟨f29,⟨f30,f31⟩⟩⟩,⟨⟨f32,f33⟩,⟨f34,⟨f35,f36⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f37,f38⟩,⟨f39,f40⟩⟩,⟨⟨f41,f42⟩,⟨f43,⟨f44,f45⟩⟩⟩⟩,⟨⟨⟨f46,f47⟩,⟨f48,f49⟩⟩,⟨⟨f50,f51⟩,⟨f52,⟨f53,f54⟩⟩⟩⟩⟩,⟨⟨⟨⟨f55,f56⟩,⟨f57,f58⟩⟩,⟨⟨f59,f60⟩,⟨f61,⟨f62,f63⟩⟩⟩⟩,⟨⟨⟨f64,f65⟩,⟨f66,⟨f67,f68⟩⟩⟩,⟨⟨f69,f70⟩,⟨f71,⟨f72,f73⟩⟩⟩⟩⟩⟩⟩
+private def tblf2fc0A:=(pZB 29 (pZB 14 (pZB 7 (pZB 3 (pZB 1 nPz (pZB 2 nPAP (pZL (pZQ (pZA nPK nPP))))) (pZB 5 (pZB 4 (pZL (pZQ nPAE)) (pZL (pZQ (pZA (pZA nPF nPN) nPt)))) (pZB 6 nPAq (pZL (pZQ nPCX))))) (pZB 10 (pZB 8 (pZL (pZQ (pZA (pZA nPAJ nPG) nPj))) (pZB 9 (pZL (pZQ (pZA (pZA nPAK nPB) nPl))) nPBQ)) (pZB 12 (pZB 11 (pZL (pZQ (pZA nPP nPR))) (pZL (pZQ (pZA (pZA (pZA (pZA nPK (pZC (3) 15)) (pZC (2) 16)) (pZC (-4) 20)) nPw)))) (pZB 13 nP6 (pZL (pZQ (pZA nPBF nPO))))))) (pZB 21 (pZB 17 (pZB 15 (pZL (pZQ (pZA (pZC (-4) 9) (pZV 22)))) (pZB 16 (pZL (pZQ (pZA nPAy (pZD 22)))) (pZL (pZQ (pZA (pZA (pZA (pZA nPJ nPj) nPAF) nPw) (pZD 22)))))) (pZB 19 (pZB 18 (pZL (pZQ (pZA (pZA (pZA (pZA nPR nPl) nP0) nP5) (pZV 22)))) (pZL (pZQ (pZA (pZA nPZ nP3) nPAF)))) (pZB 20 (pZL (pZQ (pZA (pZA nPF nPAn) nP0))) (pZL (pZQ (pZA nPAr nPY)))))) (pZB 25 (pZB 23 (pZB 22 (pZL (pZQ (pZA nPBa nPAF))) (pZL (pZQ (pZA (pZA nPX nPBV) nP0)))) (pZB 24 nPCy nPy)) (pZB 27 (pZB 26 (pZL nPAw) (pZL (pZQ (pZA (pZA nPP nPj) nPw)))) (pZB 28 (pZL (pZO (pZQ nPt) (pZQ nPCn))) (pZL (pZQ (pZA (pZA (pZA nPX (pZC (4) 6)) nPG) nPAF)))))))) (pZB 44 (pZB 36 (pZB 32 (pZB 30 (pZL (pZQ (pZA nPU nPn))) (pZB 31 (pZL (pZQ (pZA (pZA (pZA (pZC (-4) 6) nPB) nPn) nP0))) nPDo)) (pZB 34 (pZB 33 (pZL (pZO (pZQ (pZA (pZA nPA nPBa) nPAF)) (pZQ nPL))) (pZL (pZO (pZQ (pZA (pZA nPU nPBV) nP0)) (pZQ (pZA nPF nPL))))) (pZB 35 (pZL (pZQ (pZA nPg nPP))) (pZL (pZO nPCN (pZO nPBr (pZO (pZQ nPl) (pZO (pZQ nPCn) (pZO (pZQ (pZA nPA nPC)) (pZO (pZQ (pZA nPA nPO)) (pZO (pZQ (pZA nPA nPw)) (pZO (pZQ (pZA nPA nP5)) (pZO (pZQ (pZA nPA nPN)) (pZO (pZQ (pZA nPA nPP)) (pZQ nPBO))))))))))))))) (pZB 40 (pZB 38 (pZB 37 (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPCz (pZC (-64) 4)) (pZC (14) 11)) (pZC (7) 12)) (pZC (9) 13)) (pZC (-3) 14)) (pZC (-66) 15)) (pZC (-19) 16)) (pZC (-21) 17)) (pZC (-6) 18)) (pZC (52) 20)) (pZC (17) 21)))) nPf) (pZB 39 (pZL nPBt) (pZL (pZO (pZQ nPr) (pZQ (pZA nPA nPn)))))) (pZB 42 (pZB 41 nPBU (pZL (pZO (pZQ (pZA nPF nPJ)) (pZQ (pZA nPS nPR))))) (pZB 43 (pZL (pZO (pZQ nPt) (pZQ (pZA nPA nPAE)))) (pZL (pZO (pZQ (pZA nPF nPw)) (pZQ (pZA nPS nP5)))))))) (pZB 51 (pZB 47 (pZB 45 nPAI (pZB 46 nPBP (pZL (pZO (pZQ (pZA nPS nPr)) (pZQ (pZA nPF nPn)))))) (pZB 49 (pZB 48 (pZL (pZO (pZQ nPw) (pZQ (pZA nPA nP5)))) (pZL nPDr)) (pZB 50 (pZL nPDq) (pZL (pZO (pZQ (pZA nPe nPE)) (pZQ (pZA nPB8 nPQ))))))) (pZB 55 (pZB 53 (pZB 52 (pZL (pZO (pZQ (pZA nPU nPl)) (pZQ (pZA nPd nPj)))) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA nPV nPE) nPD) nPA2) nPl) nP5)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA nPA nPb) nPQ) nPK) nPAR) nPj) nPw))))) (pZB 54 (pZL (pZO (pZQ (pZA nPA nPw)) (pZQ nP5))) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA nPb nPQ) nPN) nPJ) nPw)) (pZQ (pZA (pZA (pZA (pZA (pZA nPA nPV) nPE) nPP) nPR) nP5)))))) (pZB 57 (pZB 56 (pZL nPCm) nPAN) (pZB 58 (pZL (pZO (pZQ (pZA (pZA nPS nPi) nPV)) (pZQ (pZA (pZA nPF nPe) nPb)))) (pZL (pZO (pZQ (pZA (pZA nPA (pZC (2) 7)) nPH)) (pZQ (pZA nPA7 nPI))))))))))
+private def bKL:=tree85 WD (fun _=>(WS 13 3 0)) (fun i=>[(WS 13 3),((fun t=>jI (t%268435456) (t >>> 28))),(WS 12 2)].getD i (WS 13 3)) (WS 13 3) 6 1 2
 private theorem certf2fc0A (c:Int.Internal.Linear.Context) (h:present c tblf2fc0A) : False :=
- peelFalse c tblf2fc0A
-  (pS 37 (pC 16737 1 0x12d1822985) (pS 38 (pC 16737 1 0x24dac12e31b85) (pS 32 (pS 39 (pS 33 (pS 40 (pC 20833 1 0x22496860c31185) (pS 35 (pC 20833 1 0x108de54492d140c930251c4e7e4eb5942614aad2cb60f04985) (pS 44 (pC 20838 17 0x3ed5d9124b450424c0947139f93ad6509852ab502d83c032615e056ba08b0670474b1f02c930251c4e7e4eb5942614983452754712cc4d94dcb1ef00930251c4e7e4eb5942614ab5c5b82341161492616b3c0a08b067045b49f5d205b3124c0947139f93ad65098528a4ca8e2713c0a08b0a05c5bb20939831b293c498128e273ed65098528b1df2723c08b7569611f49c363a9541048bc2e88b6f029542924c0947139f93b569aca130a4c19613d2616a3c0852b08930251c4e7e4ec5b6b284c2955aa16c19e930b49e04e049f02a28ac12d0c1c930251c4e7e4ed1b6b284c2947a7a72c9fba6b05365372c7c49780498128e273f2768db5942614aad411585249852d0c1a1ba4e88ef00d955a9a0498128e373f27a8db59426149614d261598968a070ddf6acb88e9d270d8e536c862773c058546e059f69c316ac7331364498128e373f279aca130a5249f50c4e27815d6051f69c163e249c8e15e0575892b08fa4e1b1d0290430bab63ed0a3c2c67c6101633c05851c12751b8167d2681b260c498128e273f279aca130a526c587130dd274702d0f00d955a9a0c1c930251c4e7e4f51b6b284c292c29a4c2d6386efb681ac128bc2eec119e0563892b08fa4e1b1d0290430b19b184c6163363099c2c6c8f016112604a389cfc9d8c6d6509852ab546e05b067864c2c6d0dad3ed5d9124b450424c0947139f93ad6509852ab502d83c0326163184de15829b29b963e24bc024c0947139f93b46daca130a556a08ac2924c2b68c6137852d127631b073c067960bc04e55d0930251c4e7e8db5942614a054d32615b16849d18d83ca736537a083ed3eca43857815d6051683ed29cd94e0b1f14583acf61763c0aeb125611f49c363a05208617568c96a33c0a08b08930251c4e7e4ec736b284c2955a816c19e1930b5ae39d2a788b04fa4e0b1e498128e273f275aca130a504583492616b5bda5847d270d8ea5504102f0ba333c0a550a57612604a389cfc9dad7169aca130a4c19e930b52b5c295d8f00930251c4e7e4ec5a6b284c2950b60cf4985a4cc4d94dcb1ef017612604a389cfc9d6b284c2956b8b704682492615e02eca0902e2dd9049cc18d949e24c0947139f6b284c29458ef9391e02eca08cc4930251c4e7e4ec5b6b284c2956b816f0c985c4fb4b42ec24c096118e273f2768dd6b6b284c2945a60f049852d0c1a23bc0852bb0930251c4e7e4ed1bab4d6509852824c296860d11de04ae5d849812c231c4e7e8dd5a6b284c29412615e056b8e0bb093025846389cfc9da36d650985260cf49856626c9f6cdc8b50a6c79c8e15834ae3655be6f4708476390430b91e03315d849812c231c4e7e4ed1badf169aca130a4f4985c580b43c05d849812c231c4e7e4ed1baded65098528b4c1e0930b7ae52b4dab46) (pC 20833 1 0xbb1e14492d1410930251c4e7e4eb5942614aad40b60f00c985)))) (pC 20838 19 0x1763c2893410930251c4e864eb5942614aad40b60cf0c9852f0c15e0447a08b067024fae902c930251c4e864eb5942614a4932a3892f0c15e0447a08b092755a8167d0dccd024c094713a193cd6509852a064c29b99acc146730bcb43ed5d9124b450424c094713a193ad6509852ab502d83c0326162d97860c311852d0c1a23bc086e498128e27432768dd5a6b284c292c2824c2b05364fb66e45a86f63ce470b0de81ac178152cb41b23ed35ac745060e498128e3743279aca130a5449857da147858cf8c202c6ac70ddf6d03582517858d58e1b97860cfb4fb4d6b1d1212430b19b184c6163363099c2c686f40d60bc024c096318e2743275aca130a552d833d261634637db56a1b9f69ad638e430b1a1b851e1634237da215858cf02055769c163a24968364c1c930251c4e864f51b6b284c292c29964ea8627664dcdad708925a1830c4616858)) (pC 20838 4 0xf02822c294e498128e273f16daca130a556a05b067864c2bc058546e059f69ad63a2d16894e498128e273ed650985260f205c986d0c4bc08155da7058f8925a25392604a389cfd1b6b284c2930758522c98ed1c4ec8925a1830c4616836)) (pC 20838 10 0x2ec7851268212604a389d049d6b284c2955a816c19e1930a5e182bc05d911e8212604a389d049d6b284c2955a81700c9857dabb224968a08498128e2741275aca130a556a05b078064c2c5b2f0c186230a5a1834477810dc930251c4e824ed1bab4d6509852585049852f1125841b27db56a6e437b1e9238586f40d60bc0a965a0d91f69ad63a2830724c094713a093cd6509852a24c2bc049d02a2d1f69a05a0d930724c094713a093d46daca3a0a4b0a69936ab899aa8e844f0bd3664dcdad708925a1830c4616858))))
+ sumFalse c tblf2fc0A
+  (WD 37 (WS 13 3 0x4129050818) (WD 38 (jI 394372 0xfa01c8d) (WD 32 (WD 39 (WD 33 (WD 40 (jI 132484 0xf80046) (WD 35 (jI 799633 0x367f8e001c80486920234006361382a71b3) (WD 44 (bKL 0x2346b455883373fe3c0444946cb808e880b129c1d237801c8722173db52a9a3262adb808e4e7f1c0081c086991a00061c7530b749c2500186726183c9716a8f1fc38008110a81284f30a00004a494057673a39a00390e4c377dd600affc700205021a25c91a0002147d93aa12400619c985ef9c05ffe380104820013e48d00060c22f0b96245e800c33930c1ff2f1281330c44688000c29140c3f384abf8e004121a2c1082340000bf8cd9860030ce402b7b17f1c00824345086046800c666302a400619c804efd04380bf71bf8b8084430040c466e74a2010406084f4b04264240020a7281d3e36497017dfc38008110a81286708e21400009492d33b2d1e000e43930d5f1a3468d1a36cc5b86317809fc7f8e0001a0a59c15046800346b3022cd9a20030ce503479601893d360043821469dd80411c603af2c6bc315fc1c0000090480a24e160828000301813a1436000c44940d9fab0541c0424010000101620157a07220041808d86000202c482ef84685a01af08d000035f0589de4a7013e7f13808220042703a418d8a2008300c05fa102d1145400931ca07efdc631798007eccff0e0020440a59c50428000a8ab6268cf001887281abc5324b87c2040101618127b84120041808d86000202c482ef84683001af08d064035cff1e0206a04946c4dc7011d1016259a702c200390e402c7da2ac419b9ff1e02224a365c0474405894e0e91bc00e43910b9f91b41b42300d797017dfc38008110a81286708e21400009492d33b2d1e000e43930d5fa1b41b42300d721c50f2b31ff87c03070030c00b040060e7c48ea300ce9722caac05f00105494101fab631dd322c21b4414dc39a38041245838ff0d27980684c044d2180006148c06de81c88010602361800080b120bbeb52a999a80cffe3c0444946cb808e880b12cd1373033200390e402e7e89704774f04537f0e0010125041a31150000251258c1ad27b100e34930e1e7c00f135cc3111a400c29120bbcd8619c255fc7002090d25208d00002fe5ae0030ce402b7a138bf8e004121a4a411a00319996000619c804af6d8b212e2d3411e3f870010221502509e6140000949280aecefa400721c986ef13d2bfc700209040027c91a000c1845e172ce0800c33930b9e6a40727f8f0111251b15324744058971bbc9001c8720163ed3286c48dbfce004a048d39c361100b80002bc00f806194885efa436928e3fc7002090d1ce1082340000aec12df0018672216bee289b7c7f8e00128048f384208d00002bb04b7c00619c885afbd8052c6c10c7f1c0012804868b3911a00005fcb020038ce402e7e2c98018318044011e0080b100abcc4000a10d047180101224157e1646eff1c00250090d1ce14823400011f5c00619c8056f111b66cff1c00250090d1ce0d82340000af9b2800c33910b9e5f) (jI 934801 0x132cdcff8f0111251b2e023a202c4a70748dcd5a)))) (bKL 0xb0266ff8f0111053b2e023a202c4a4d5689b9ab401c872016be870d0bd9701bff8e004020454c8d00010a3e65cc04ea84900186728193f95f106d7c06fff1e02220a566b208e8808d8d918b412c062ca5d400721ca876ff8148050040584039f68ab1066e7fc78088829d97011d101625383a46f00390e442e7b6f120460020584035fba5ee1fe1c0020087439c108115000a60433630c0030d2442e7e499080110044850040588051fb23468d1a3468d1a346e8e6bc04f667f8e0000a2a8451200078f242ccb3e506000c33950d1f08d0b4035e11a00006b8a64970f84080202c3024f420e39b05045046004048a059f08d060035e11a0c806b9d021ff8e00148008e991a00321988f9406c00619c8056f40e34b8461408e0060488055f08d0dc035c9c28000160c0b78aed1e027a6cdfc5c042204028625373a510084c2636b88093614cac400829ca880ff800460020584035e29)) (bKL 0x1b161fe3c044494cd47011d1016259a26e6066400721c8058fa1b06601bc9988215fc570142289019cf0464622184280508c118550e624413160051ce5045790e03794c442fe2e02110c0107373a51008203046b83a9a214cb8400829ca07aff800460020584035e07)) (bKL 0x2c099bfe3c044454acb808e880b129355a26e6ad00721c805afa1c1ac05f85ff1e02222a565c04744058959a9c03775600390e44317da2ac419b9ff1e02222a565c0474405894e0e91bc00e43910b9edbc4811800816100d7ee97b87f8700080a150e704204540029810cd8c3000c34910b9f904013210022008500200101628197ece8e6bc04f667f8e0040a1a8451200078f242ccb3e505000c33950d1fd3991dafc04f679ff8f80c462b1b967c4008ec843170b8dfa8cf0de57e00414e54407a0e882a4130147f800460020584035e13))))
   h (by decide +kernel)
-private def tblf2fc0B:=(f 25 (f 12 (f 6 (f 3 (f 1 bw (f 2 bb ew)) (f 4 (j (l a7)) (f 5 fu (j (l ci))))) (f 9 (f 7 (j (l fT)) (f 8 (j (l fR)) (j (l fY)))) (f 10 a3 (f 11 (j (l aZ)) (j fS))))) (f 18 (f 15 (f 13 eW (f 14 (j (l fy)) (j (l fp)))) (f 16 e8 (f 17 (j (l (d aW aI))) fw))) (f 21 (f 19 fi (f 20 ea eJ)) (f 23 (f 22 dL (j (o (l dd) (o (l (d (d (d (d ad a1) (m (2) 14)) ak) (m (-2) 20))) (l (d (d (d (d (d aK b3) (m (8) 12)) (m (10) 14)) (m (8) 16)) (m (-10) 20))))))) (f 24 (j (l dD)) b0))))) (f 38 (f 31 (f 28 (f 26 (j (l aQ)) (f 27 fb (j (l (d V ak))))) (f 29 (j (o (l dd) (l (d el a6)))) (f 30 (j (o (l dd) (l (d eU aO)))) (j (l eN))))) (f 34 (f 32 fD (f 33 fH c5)) (f 36 (f 35 fU eQ) (f 37 fe (j e2))))) (f 44 (f 41 (f 39 (j (l fN)) (f 40 aA (j c0))) (f 42 (j fV) (f 43 (j dE) (j d1)))) (f 47 (f 45 bp (f 46 cv (j (o (l cJ) (l (d aj aw)))))) (f 49 (f 48 cp bI) (f 50 (j (o (l (d (d (d (d aH (q 0)) co) V) ak)) (l (d (d (d (d ar aG) (m (2) 6)) L) ac)))) a5))))))
+private def tblf2fc0B:=(pZB 25 (pZB 12 (pZB 6 (pZB 3 (pZB 1 nPAX (pZB 2 nP6 nPEQ)) (pZB 4 (pZL (pZQ nPAF)) (pZB 5 nPER (pZL (pZQ nPBK))))) (pZB 9 (pZB 7 (pZL (pZQ nPES)) (pZB 8 (pZL (pZQ nPET)) (pZL (pZQ nPEU)))) (pZB 10 nP9 (pZB 11 (pZL (pZQ nP5)) (pZL nPEV))))) (pZB 18 (pZB 15 (pZB 13 nPEW (pZB 14 (pZL (pZQ nPEX)) (pZL (pZQ nPEY)))) (pZB 16 nPEZ (pZB 17 (pZL (pZQ (pZA nP3 nPn))) nPEa))) (pZB 21 (pZB 19 nPEb (pZB 20 nPEc nPEd)) (pZB 23 (pZB 22 nPCy (pZL (pZO (pZQ nPC0) (pZO (pZQ (pZA (pZA (pZA (pZA nPK nP4) (pZC (2) 14)) nPR) (pZC (-2) 20))) (pZQ (pZA (pZA (pZA (pZA (pZA nPq nPBA) (pZC (8) 12)) (pZC (10) 14)) (pZC (8) 16)) (pZC (-10) 20))))))) (pZB 24 (pZL (pZQ nPCe)) nPAv))))) (pZB 38 (pZB 31 (pZB 28 (pZB 26 (pZL (pZQ nPw)) (pZB 27 nPEe (pZL (pZQ (pZA nPG nPR))))) (pZB 29 (pZL (pZO (pZQ nPC0) (pZQ (pZA nPEf nPAE)))) (pZB 30 (pZL (pZO (pZQ nPC0) (pZQ (pZA nPEg nPt)))) (pZL (pZQ nPEh))))) (pZB 34 (pZB 32 nPEi (pZB 33 nPEj nPB7)) (pZB 36 (pZB 35 nPEk nPEl) (pZB 37 nPEm (pZL nPEn))))) (pZB 44 (pZB 41 (pZB 39 (pZL (pZQ nPEo)) (pZB 40 nPf (pZL nPB4))) (pZB 42 (pZL nPEp) (pZB 43 (pZL nPCx) (pZL nPCF)))) (pZB 47 (pZB 45 nPAO (pZB 46 nPBJ (pZL (pZO (pZQ nPBq) (pZQ (pZA nPS nPb)))))) (pZB 49 (pZB 48 nPBD nPAo) (pZB 50 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA nPm (pZD 0)) nPBZ) nPG) nPR)) (pZQ (pZA (pZA (pZA (pZA nPX nPk) (pZC (2) 6)) nPB) nPJ)))) nPAD))))))
+private def bKM:=tree85 WD (fun _=>(WS 13 3 0)) (fun i=>[(WS 13 3),((fun t=>jI (t%268435456) (t >>> 28))),(WS 12 2)].getD i (WS 13 3)) (WS 13 3) 6 1 2
 private theorem certf2fc0B (c:Int.Internal.Linear.Context) (h:present c tblf2fc0B) : False :=
- peelFalse c tblf2fc0B
-  (pS 39 (pC 16737 1 0x13c9222585) (pC 20838 20 0x982d0e018641b58ca0aa54da7906a6468271c8d863011546413e69b0a5a1c0317836b194123292352a6d3c813009c723618be45427c936d371390563806173114141b22a0490884fa3af2072b618beb9a19755bc91585a11549061906d6338004e395b0c5f4c73688a84fab3475e7282a26c28ac61938e0dada700fac378e56c317e8b1154ba04941400736145630c836e0271adaa2c395b0c5f22a9740922a0df56647bce50536cd85bd30d6d1687d70184c22aab3242872811cad862fb1b22a9740904f71144d85ad1ac0ac700c2e6241b5b5459410e56c317c8aa5d02484427bc88a66c2968158b19c022aab3241865169b4f39410e56c317c8aa5d02413e699b219189b0b1c04c45b45a20322a920c6c460271cad862f91509f5668b3ce50534d85586a5154915bc5a1f5d4a80d4358d88c700395b0c5f9b44552e81209ea0aa9b0a7ba49a2a191c2b171308aa48beb8365a261b803520c472b628be45427d4aa1aa216351361661b315b494aacd1d93cfad03b0b88f84a245432385887c2619a95b5250a7b0b82619ee9446a56d14f61624c39446a56d10f61623227d730cd4adaab327a0d88ca1ca0472b618be4552e81242213dc45136162322097c2c4b95aa2650a3c2b8015938d410e46c317d8dada22a9940921109f459e441336145626561938e0e2da700fac378e46c317c8a812504fecd92d6c48ac61938d6d265838e00723618be4540922a0df56647bce5052ecdb8d6c4deb0e0271beb5054216d2656395664708c1c8d862f9150248a827c93370b5b12b23380988a0915559921459e41a9130994723618beb798e11502413e619b219d8958c5c4c3eb8365a1d6a821c8d862f91502484427d1d990b1a29b0afadd6cc350342132b174555664841c58ec2daace018ba65455246a551c79b30d441a9130391b0c5f5bc4540904f9b66e289a8e02622da2d1018d4c9e636230723618be4553281242213eacd1c79ca0aa9b0ae250ac700c2e622821c8d862fc1b22a9940921109f475e42c58866c28ac2d08aa4830c836b19c00e46c317e6d1154ca04827d59a3af3941513616c1a94552456f16880cc6c463801c8d862fcda22a9940904fab3475e7282aa6c2d494e958b88c988a0a0d91502484427d1d790391b0c5f5cd0cbaade4ba562f3120dada119459410e46c317c8aa5d02484427bc88a66c2ac74ac5e62282837459e41a9ab3238460e46c317d6f1154ba0490884fa26c2ac94e94202ca158e0185cc450506c8a81242213e8ebc81c8d862fae6865d56f24563806173120dadaa2ca08723618be4552e81242213de4453361560ac616e020dd16988a08723618be4552e81242213de42c58866c2ac158b94b422a920c32033801c8d862fcda22a98c0904fab3475e7282a26c2ae52d0e0056406504391b0c5f22a0490884f61947671bc8894e6eab62572968159019c030ca2ca08723618be4552e81242213e71bc89266c2ac5ca5a056406700c328b2821c8d862f9154ba0490884f9c6f22419b0ab2358454b94d4c9121ec2d494b966188d6165380988b68b44063532798d88c04e391b0c5f22a84427d59a3af3941513615d5262f06cb42c5207c2d0))
+ sumFalse c tblf2fc0B
+  (WD 39 (WS 13 3 0x4139048812) (bKM 0x2852c88047bc5638010482a4062fafe8180c60ae55647500146728183e6027a6380104869aa18fe08fee8818505730c8ea0028ce50307ba952a54a952aa2c59633fd2604cdd8f719e2ddc0730c13fd4f02624cd7917b687cd91d760051ce483d7c631e6516981c00000631084518c560cc1237d11000121e57433473001063950f5f5af2497f0bdc24091eecba3d8ce2918a4cc09fd4ea7f809e8b9c2c00931c8874f2caa1d5ec01e10042c8a389d24cdb0e85e43c27f135785e3e00278a7180127294105e8611986400343458a107c110fd3f4c78002355942b39e2018672a1abec55e9819d88bcf8ae411b03fd781899d112d9a488cd5400821c9066f36f24f966c86019962b89e48789ca403fd1e31806138a36d11335ca26180126395109e966870000d0d30040952383f84600129ea858c8d983001c672819beb0fc3ec63c28800190a818c18c019e0fd181fc80e038e191e899c00821cb076fb98db01220080b08073e2448913044c43e960b0f84400a22de2bf079fde20c50b642caf0014472a17bc5580100c350c0081224137e54e40880202c201cf336a06148030040586049e39e18c02dc6008070c093d981832c0c010161410788663a000988434088630c7022dfa60040113cd5cae7880619ca868f84482e01aee2a56591a11a12806bacb1ff4c3c0c17cd897b770e641febc0c4d92e919c3001c872217bef1055b8556100488203212d0ea52090ad208fd46a9e809e7d986400931c8876f287647555803c40b60405129a2d53724742ab2508fe468aa8555442027fa6700147294119e241ccc1e4182c9b12f4b2534192a8ff5e460627ecf69896f001c87281c3ff0e4204204946c046088c3f9650fe9c740408ec9bf92337a00390e54387dac49a9104284b38debf069fd6008cc90c200a23920a1e2cc8a002388360969e6200c27180dbdee1321010e042385d0106f39f8c867e93042910782e052f2b11418200418e543f792e52030123412a8e005212803cfe6010095e00ba27a8dab6007194b070fa960c7a20c024a363c2e35fd380889c112a10373036e00390e483078c79259699007c004212891cd80ce247f218c40012139d34b6899400829ca87af1ec63c51003f0090d031823948833812b1fa603f2004a7aa30d932801033960f9eb1609869304c9d8f719e2ddc07233e0304ff53c09893227ecbdb43e6c900a39c907cf30a6832b1179f15c8222a8607faf031321fb25b34911a01043920d1f900ae0121a0018a9204b880fd3002000f322cf984018672a183e12a00006bd4b0b1667fa4c4993b1ee33c5bb80e61827fa9e04c499af22f6d0f9b23a4c00a39c907afabd3132b1179f15c823607faf03133a225b349119a6801043920cde63d224a88b9e2ab303fae044988a25440dc889a9001c6724183e3091c89652f200b0003e2212888e867123f90c62000909434976d119400929ca87ef58b3afbdde49838704c1179763dc67b0609fea78131264c5d97b2dddd918e60051ce4c427e3ddcc982fc181bcd88bcfb303fd78189928d92cae588cb8c00821c9870f11eeac9051040dcd1173db03fae044921b252aac44b8800e33930d1e418c30c220080b0a083cab0c000160c0b7a5c50e004121a04a11c802904acfd81004a7aa13d23656c00719ca86cf2c0cf045002058503de5f))
   h (by decide +kernel)
-private def tblf2fc0T:=(f 15 (f 7 (f 3 (f 1 bQ (f 2 bx (j (l (d aa L))))) (f 5 (f 4 (j (l aI)) (j (l (d du aL)))) (f 6 (j cz) (j (l (d (d co ai) ag)))))) (f 11 (f 9 (f 8 (j (l (d (d (m (2) 6) S) af))) aV) (f 10 (j (l (d (d (d (d aa (m (3) 12)) bs) (m (-4) 18)) aU))) aP)) (f 13 (f 12 (j (l a6)) ec) (f 14 (j (l (d (d (d (d ah ag) aE) aU) aO))) de)))) (f 23 (f 19 (f 17 (f 16 (j (l (d da bo))) (j (l dK))) (f 18 b0 (j (l (d S aL))))) (f 21 (f 20 bX (j (o (l (d (d (d (d ao bD) ae) ag) a7)) (l (d (d (d bD L) (m (2) 14)) ag))))) (f 22 (j (l (d (d (d av aq) L) ag))) (j (l (d (d (m (-4) 4) S) ak)))))) (f 27 (f 25 (f 24 (j (l (d (d (d ar (m (4) 4)) ai) ab))) (j (l (d (d am T) ab)))) (f 26 (j (o (l (d ar ab)) (l (d ay T)))) (j (l (d aB L))))) (f 29 (f 28 (j (l (d (d (d (d (d (d (d (d (d (d (d dX (m (-64) 5)) (m (14) 8)) S) (m (9) 10)) (m (-3) 11)) (m (-66) 12)) (m (-19) 13)) (m (-21) 15)) (m (-6) 16)) (m (52) 18)) (m (17) 19)))) aA) (f 30 (j (o (l cU) (l az))) bJ)))))
+private def tblf2fc0T:=(pZB 15 (pZB 7 (pZB 3 (pZB 1 nPAq (pZB 2 nPAd (pZL (pZQ (pZA nPH nPB))))) (pZB 5 (pZB 4 (pZL (pZQ nPn)) (pZL (pZQ (pZA nPCX nPr)))) (pZB 6 (pZL nPBX) (pZL (pZQ (pZA (pZA nPBZ nPQ) nPP)))))) (pZB 11 (pZB 9 (pZB 8 (pZL (pZQ (pZA (pZA (pZC (2) 6) nPE) nPN))) nPz) (pZB 10 (pZL (pZQ (pZA (pZA (pZA (pZA nPH (pZC (3) 12)) nPAm) (pZC (-4) 18)) nP0))) nPv)) (pZB 13 (pZB 12 (pZL (pZQ nPAE)) nPEC) (pZB 14 (pZL (pZQ (pZA (pZA (pZA (pZA nPO nPP) nPj) nP0) nPt))) nPCj)))) (pZB 23 (pZB 19 (pZB 17 (pZB 16 (pZL (pZQ (pZA nPBj nPAK))) (pZL (pZQ nPCt))) (pZB 18 nPAv (pZL (pZQ (pZA nPE nPr))))) (pZB 21 (pZB 20 nPA4 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA nPV nPAe) nPL) nPP) nPAF)) (pZQ (pZA (pZA (pZA nPAe nPB) (pZC (2) 14)) nPP))))) (pZB 22 (pZL (pZQ (pZA (pZA (pZA nPZ nPY) nPB) nPP))) (pZL (pZQ (pZA (pZA (pZC (-4) 4) nPE) nPR)))))) (pZB 27 (pZB 25 (pZB 24 (pZL (pZQ (pZA (pZA (pZA nPX (pZC (4) 4)) nPQ) nPM))) (pZL (pZQ (pZA (pZA nPU nPD) nPM)))) (pZB 26 (pZL (pZO (pZQ (pZA nPX nPM)) (pZQ (pZA nPd nPD)))) (pZL (pZQ (pZA nPg nPB))))) (pZB 29 (pZB 28 (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPCz (pZC (-64) 5)) (pZC (14) 8)) nPE) (pZC (9) 10)) (pZC (-3) 11)) (pZC (-66) 12)) (pZC (-19) 13)) (pZC (-21) 15)) (pZC (-6) 16)) (pZC (52) 18)) (pZC (17) 19)))) nPf) (pZB 30 (pZL (pZO (pZQ nPB8) (pZQ nPe))) nPAk)))))
 private theorem certf2fc0T (c:Int.Internal.Linear.Context) (h:present c tblf2fc0T) : False :=
- peelFalse c tblf2fc0T
-  (pC 20821 6 0xdd601e8499028ce8b949a92784c0707a5e6160d4af8b7b5b8960244409d954233a2da97d0dd278514981c1e978858352be6ded6e27290d804c902279d7542337d28b6a4510707a5e2160d4af937b5b89f1e83752518f85e81c3a847617890d016028b6a5508cded3a9d4494971447a5e2160d4af03a6de168)
+ sumFalse c tblf2fc0T
+  (WD 20 (jI 664212 0x181616011157f133f30aaa8c8e803c27a094) (WD 28 (jI 132227 0x746a) (WD 29 (jI 132484 0xd00045) (WD 30 (jI 934548 0x14eb8000481a8a0070404e1f8561fa850d802fe04d0) (WD 25 (jI 668309 0xbc6ce0001911a00e21fce3f61857b1649ac) (jI 668307 0x17959c00025403035fb0710ae32a803c9cc))))))
   h (by decide +kernel)
-private def tblf2fc0L:=(f 35 (f 17 (f 8 (f 4 (f 2 (f 1 bw bb) (f 3 ew (j (l a7)))) (f 6 (f 5 fu bf) (f 7 (j (l ci)) (j (l fT))))) (f 12 (f 10 (f 9 (j (l fR)) (j (l fY))) (f 11 a3 (j (l aZ)))) (f 14 (f 13 (j fS) eW) (f 15 (j (l fy)) (f 16 (j (l fp)) e8))))) (f 26 (f 21 (f 19 (f 18 fw (j (l (d (m (-2) 0) S)))) (f 20 fi ea)) (f 23 (f 22 eJ dL) (f 24 (j (l dD)) (f 25 b0 (j (l aQ)))))) (f 30 (f 28 (f 27 fb (j (l (d el a6)))) (f 29 (j (l (d eU aO))) (j (l (d (d (d ae (m (2) 16)) (m (-4) 19)) aO))))) (f 32 (f 31 (j (l (d (d (d (d (d am b5) (m (4) 12)) (m (5) 14)) bU) (m (-5) 20)))) eQ) (f 33 (j (l eN)) (f 34 fD fH)))))) (f 52 (f 43 (f 39 (f 37 (f 36 c5 (j (o (l (d (d K cn) aI)) (l (d U P))))) (f 38 fU fe)) (f 41 (f 40 (j (o (l V) (o (l (d am ac)) (o (l ad) (o (l (d aj T)) (o (l (d K S)) (o (l (d K ai)) (o (l dl) (o dv (l (d ay aB))))))))))) (j e2)) (f 42 (j (l fN)) (j (o (l (d am ac)) (l (d ay ak))))))) (f 47 (f 45 (f 44 (j c0) bp) (f 46 bJ (j ej))) (f 49 (f 48 a5 (j (o (l (d am af)) (l (d ay ag))))) (f 50 aA (f 51 (j (o (l (d (p 6) aO)) (l (d bk a6)))) cv))))) (f 61 (f 56 (f 54 (f 53 (j d1) bI) (f 55 (j fV) (j (o (l (d (d (d (d aj (q 0)) (m (2) 7)) V) ak)) (l (d (d (d dn b4) L) ac)))))) (f 58 (f 57 (j (o (l (d cU ao)) (l (d az aw)))) (j eo)) (f 59 (j (o (l (d ar ao)) (l (d aH aw)))) (f 60 (j (o (l (d (p 15) aO)) (l (d (A (p 16)) a6)))) (j (o (l (d (p 16) aO)) (l (d (A (p 17)) a6)))))))) (f 65 (f 63 (f 62 (j (o (l (d (p 12) V)) (l (d cl L)))) bB) (f 64 (j (o (l (d aK af)) (l (d aN ag)))) (j dE))) (f 67 (f 66 cp (j (o (l (d (p 6) aL)) (l (d bk aI))))) (f 68 (j (o (l aU) (l (d K a7)))) (f 69 bt (j dx))))))))
+private def tblf2fc0L:=(pZB 35 (pZB 17 (pZB 8 (pZB 4 (pZB 2 (pZB 1 nPAX nP6) (pZB 3 nPEQ (pZL (pZQ nPAF)))) (pZB 6 (pZB 5 nPER nPAP) (pZB 7 (pZL (pZQ nPBK)) (pZL (pZQ nPES))))) (pZB 12 (pZB 10 (pZB 9 (pZL (pZQ nPET)) (pZL (pZQ nPEU))) (pZB 11 nP9 (pZL (pZQ nP5)))) (pZB 14 (pZB 13 (pZL nPEV) nPEW) (pZB 15 (pZL (pZQ nPEX)) (pZB 16 (pZL (pZQ nPEY)) nPEZ))))) (pZB 26 (pZB 21 (pZB 19 (pZB 18 nPEa (pZL (pZQ (pZA (pZC (-2) 0) nPE)))) (pZB 20 nPEb nPEc)) (pZB 23 (pZB 22 nPEd nPCy) (pZB 24 (pZL (pZQ nPCe)) (pZB 25 nPAv (pZL (pZQ nPw)))))) (pZB 30 (pZB 28 (pZB 27 nPEe (pZL (pZQ (pZA nPEf nPAE)))) (pZB 29 (pZL (pZQ (pZA nPEg nPt))) (pZL (pZQ (pZA (pZA (pZA nPL (pZC (2) 16)) (pZC (-4) 19)) nPt))))) (pZB 32 (pZB 31 (pZL (pZQ (pZA (pZA (pZA (pZA (pZA nPU nPA1) (pZC (4) 12)) (pZC (5) 14)) nPA0) (pZC (-5) 20)))) nPEl) (pZB 33 (pZL (pZQ nPEh)) (pZB 34 nPEi nPEj)))))) (pZB 52 (pZB 43 (pZB 39 (pZB 37 (pZB 36 nPB7 (pZL (pZO (pZQ (pZA (pZA nPA nPBa) nPn)) (pZQ (pZA nPF nPC))))) (pZB 38 nPEk nPEm)) (pZB 41 (pZB 40 (pZL (pZO (pZQ nPG) (pZO (pZQ (pZA nPU nPJ)) (pZO (pZQ nPK) (pZO (pZQ (pZA nPS nPD)) (pZO (pZQ (pZA nPA nPE)) (pZO (pZQ (pZA nPA nPQ)) (pZO (pZQ nPCl) (pZO nPCP (pZQ (pZA nPd nPg))))))))))) (pZL nPEn)) (pZB 42 (pZL (pZQ nPEo)) (pZL (pZO (pZQ (pZA nPU nPJ)) (pZQ (pZA nPd nPR))))))) (pZB 47 (pZB 45 (pZB 44 (pZL nPB4) nPAO) (pZB 46 nPAk (pZL nPEO))) (pZB 49 (pZB 48 nPAD (pZL (pZO (pZQ (pZA nPU nPN)) (pZQ (pZA nPd nPP))))) (pZB 50 nPf (pZB 51 (pZL (pZO (pZQ (pZA (pZK 6) nPt)) (pZQ (pZA nPAS nPAE)))) nPBJ))))) (pZB 61 (pZB 56 (pZB 54 (pZB 53 (pZL nPCF) nPAo) (pZB 55 (pZL nPEp) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA nPS (pZD 0)) (pZC (2) 7)) nPG) nPR)) (pZQ (pZA (pZA (pZA nPCq nPA7) nPB) nPJ)))))) (pZB 58 (pZB 57 (pZL (pZO (pZQ (pZA nPB8 nPV)) (pZQ (pZA nPe nPb)))) (pZL nPEP)) (pZB 59 (pZL (pZO (pZQ (pZA nPX nPV)) (pZQ (pZA nPm nPb)))) (pZB 60 (pZL (pZO (pZQ (pZA (pZK 15) nPt)) (pZQ (pZA (pZN (pZK 16)) nPAE)))) (pZL (pZO (pZQ (pZA (pZK 16) nPt)) (pZQ (pZA (pZN (pZK 17)) nPAE)))))))) (pZB 65 (pZB 63 (pZB 62 (pZL (pZO (pZQ (pZA (pZK 12) nPG)) (pZQ (pZA nPBW nPB)))) nPAZ) (pZB 64 (pZL (pZO (pZQ (pZA nPq nPN)) (pZQ (pZA nPs nPP)))) (pZL nPCx))) (pZB 67 (pZB 66 nPBD (pZL (pZO (pZQ (pZA (pZK 6) nPr)) (pZQ (pZA nPAS nPn))))) (pZB 68 (pZL (pZO (pZQ nP0) (pZQ (pZA nPA nPAF)))) (pZB 69 nPAc (pZL nPCg))))))))
+private def bKN:=tree85 WD (fun _=>(WS 12 2 0)) (fun i=>[(WS 12 2),((fun t=>jI (t%268435456) (t >>> 28))),(WS 13 3),(WS 14 3)].getD i (WS 12 2)) (WS 12 2) 7 1 2
 private theorem certf2fc0L (c:Int.Internal.Linear.Context) (h:present c tblf2fc0L) : False :=
- peelFalse c tblf2fc0L
-  (pS 39 (pC 16737 1 0x64e12f85) (pS 39 (pC 20833 1 0x4c384ee128eb1749463785) (pS 39 (pS 42 (pC 20833 1 0x4c3854e128eb1749463785) (pS 43 (pC 20833 1 0x2152e72d631185) (pS 40 (pC 20833 1 0x2e898623585) (pC 20838 23 0xb9986e0186a4aa3ab9cfc4945040c4733648c44590885079320d3a5bc483149422785c4e0261a823f55665251d792929739b8636234733638c445809a110a14cd390cfc4c827c25a61b8061a92a8ea82062b9c733638c2844283c98069d2de249f33d12c31b85f8b9e6d53c67ae78fd1b8940234733638c24592e013422142acbcf50542d3e5dc4fa06292844f0b89254c37007e8dc2daa792820eb1b11a399b1c6122c04d08850ab2f3d415534e17c70986a05c054b4954ede49fa92b0398d88d062b9c733638c245908850a269c28b9700c312553b5040c4733638c306d739164221426d3c98869c2f606292844f0b8ba0b9986e0186a4aa3aa0896ae71ccd8e30813422141e4c034e96f13c8968ac116c2da05cb9d29317a36e0046a821ccd8e309164221426d3c98469c96f624563f05b45add9a8261b426038e86c71848b25c0268442844174e137b120b85625361b30dd9d32838b6927b0a2b17396b61b01dc03f41d0d8e30d329b44592e01342214141494e15c03f05b45ad4154ba1301cdb48e1580c4743648c44590885061b35385700fc1410aca653256d16b61b01cfa8371d0d96309164221424a70b30d6d16b3eb566994a57e901d23f0b299ba52a37295f854b30ec2ca94a7d44530b29928ac10dc2ca986b68b59b63f1566994947e901d43f0b30cdc3375b494eacd1c940fd123f0bc376c9862b16d16b700c3603a823ea0dc743658c245908850a64f2641a70acdd29d59a39291fa187e1774c35b45acfad59a65295fa40748fc2ca3ca1498595294fa892616532515821b8595219284be1652e72d67d64abf015952e03d0e61ae00743638c33688b25c02684428282aa9c2ead19333b39882b16d16b61b01df80e66c71868f1164b804d0885050526d38505c2b129b0d986ece9941c5b493d85cce018b8984d14c9410e66c71860dae722c04d088509b4f2621a70b9284c35b45ae03b1749546df8281ab323c46b89062399b1c6122c8bc2850b4e17038045f2458bd4b49546de74c351223418ae71ccd8e309160a126d3c5137818a4a113c2e2158b9cb5a6861b01dc03f01ccd8e30d1c9b445809a110a0a0a4a70b30df82da2d6a05c050980f566478311ccd8e3091645e14186a4a9869cde2418a4a113c2e2c0e018ba2f92352d2551b79d30d448985ce399b1c6122c04c2849b4f144dea172c12d12d30dd430d495475412e71ccd8e30813422141e4c034e96f124b45608b616d4c35b45ac56407750a08733638c245809a110a0c368e3c9880e9eaf626c50750101682e80a7c2d0)))) (pS 39 (pC 16737 1 0x2e70b45) (pS 42 (pC 20833 1 0x4c3854e128eb1749463785) (pS 49 (pC 16737 1 0x18c9422785) (pS 39 (pS 43 (pC 20838 5 0x1d9898988a0933c2a61b52e8dbc936d239630311ccd8e3111642214281a70a2b0b5ac64cec32044c3a36e1127b0a2b0b5ac69874c986c0870883d85b05ae152c836d281d98e66c71848b26702684428559a64f3d86cc450540d39bc4e4d85ad6326762f021d9d1b39ec2e6) (pC 20838 18 0x9f0964cec35c041b5bd375410e66c718409a110a0f26003a769b58927c25a9e38083ab69869f8928a08743638c497009a110a0f2651a74dbd8927c259c02daa79075869fa371280743638c297009a110a1565e7a82a29faf627813e12c7ea4ab0da7930d408e86c718409a110a1072a5bce712b1a6a70bd0968964d0c35c041b5bd375410e66c718409a110a0f26003a769b589a04f84b26861b4f20e4c373aa0809a110a0f24733638c2ba627b0b429e4c375107533b1b11aa08733638c2b788b013422141e4c534e1683a8080b409f096700c369e2821ccd8e30ae883c97009a110a1375e4c434e1682e898623585a1f05cb804cec329e28225a399b246183604d088509baf25634434e145cb0c3f499e9e4a4836e00968e66c71866e813422142acbcf58ca0a8a70b205cb803f499e4ab0ca9746de74c35124b4733638c204d0885058d36d3c513d05ca6761ae020dade9baa08968e66c718409a110a0f26003a769b589e5e0968ac116c2da986b68b5b8013101d4126761b52e8dbc936d238188e66c71888b2110a150d3854be0b844b0a0ba6fada4a4c5e8db8011aa08733638c24590885079308d392dec4be05c2b0b5d324a6c360e2c773cfd0733638c33688b2110a0a0a4da70b30d6d16b15901dd9a821ccd8e309160268442830da38f26203a7abd89a64fd1d9cc350251385cda2618ac5b45adc030d80ea08fa8371d0d9630916422142993c99069c2b173ea0ba994374d063785a130c562da2d66da5030d80ee00fa8371ccd9630a6822c84428559a38f3d41594e1680ac2d60b8faca561b0dd63b801ccd8e30cda22c84428559a64f3d41514e1654c3158b68b5b0d80eea1411f506e399b1c6122c8442853279320d385a0ea0202d05d05ae039f5a64cdd291cde16816b9b54ca03b801586d8fc49461a399b1c6222c97009a110a1565e7a82a869c56ee245616b4be04e9930d838b1cfb9b8940e00733638c33688b2110a1565e7a82b29c2cdf158b68b5d3261b01d2e0133ee6e2503801ccd8e30916422142acbcf505653857dc3716b9b54ca03b801586d8fc49461a3a1b246122c97009a110a1565e7a82a869faee2661ca5370b688830bc1c026862e2369941b2d6a08733648c245809a110a1375e4ac79069c2d01585ad629b6940c3603b801ccd9230cda22c9a009a110a15668e3cf50555385a02b0b5ac5750a08188e66c91848b2110a0c36994da79301e21a70b41d40405a0ba0b5b8015901d410e66c91848b01342214186d1c9baf2621a70b40f285261644a94a7d44530b29928ac10dc2ca64a12f859592e1f59866d96d4952a0c2ea5d130c46b0b43658)) (pS 39 (pC 16737 1 0x4ce11585) (pS 39 (pC 16737 1 0x1d38405) (pS 39 (pC 20838 6 0x74f3114142aa96f24fac8e4946d98d88d58c0c4733638c445908850a469d2a62496896986e9d86a4aa3aa09088507920c4733638c2ba60a2de2661ada2d64b44b40774ea08733638c204d0885061b471e4c4074f57b124b44b16b58d30e9930d810e1127b0a5ae152c836c4b65009674e0c4733638c284428559a64f3d86cc450545385c95ad6c3eb2558b88d74f30c188e66c71848b2110a10aaa5a4aa36f3944ac6a29c2ea) (pS 36 (pC 20855 16 0x915436b0ce0077553324933af1ea0467021a06234ed4714442c8221213ca9c867be589c689cb0624550dac3380281545ccebc49dd19c4870188d3b51c5110b208848522a7c9ec4ba11f08b4c1b80306a4550ea812088483c48188d3b51c50ad4c144de248f98f445861b857c70059aa3c81d63d3ba33892010d1a76a38a121649c013411090a9978f502a14fd3d897a9837003ba338139a3c92481d48a0311a76a38a15a061b216411090a9978f502aa54e15e260d405c02a2d22a8ede24eea45603986c4340c469da8e28485904424161a89538513970060c48aa3b5020311a76a38a181b21641109099d7895868854e15d9d1c04e660dc0183522a875409044241e248b40c469da8e2856a60a26f12e530645a22cb3455676b248c1b00ee0034ed4714293e026822121533438f1ea05529c2ccf91688b2cd155ca1306c03b801da81b8d3b51c50a0884854cd0f3c7a8151aa70b33e45a22cb34557284f68c1b51700ee0076a06e34ed4714282212141ca05429c2cc191688b2cd155b06bda403a80b801da81b8d3b52c50a08848504c8a70b30645a22cb3455676b24ac1af6900ea0206e34ed4714282212153341ee13429c2a534424cf91688b2cd155b06c03b8050f24e0099dbc920d3b51c50a0884854cbc7a8155aa70adc74a124c2a54929da88930a9445ac4a22c30dc2a5312845f0a947c556b0c062f68c2f51701066c92543721c21ae0034ed4714533a42c822120a05529c2bda1dad4cc92507ce1b82280a07709c4955ac33d830bd45c0419b26250dc870869dace181b8d3b52c5110b22004838f28159aa70a45a22d054f60c1b51666c98943921cb0ce0138606234ed4b144880120a05429c2c431ba49d4cd0e4923da183f0adc66c45a881223054f6022d516b0ce0138606234ed4b14412141cc1aa05329c2c01559da99b116c92bda08b4152c44e18188d3b51c5120884854cd07b06b8f28155aa70a9476a66c45b24822cf60b0d306a0206234ed47144822121533054c1b41ee13429c2b0431d284930a9524a76a224c2a5116b1288b0c370a94c4a117c2a53411688b155ac3306c043803df8188d3b51c50d0f4cea0884828145aa70a45a22c556f60c1b054b10e6753343d21e34ed47142938026880121308a0546a9c2955c152c419b116c903d808b4c1d4cd07b06b82347b0ac088066d223054b40556608c2c0116ca13df88b415155b99d4cd07b06ac42c7b0a556b1066d386e6753343b240f7e90fc2916ca14153da08b545b804e18608188d3b51c50d07306ac328144a70b0d0845a880183220f7e22d054556e6753341ec1ab10d1ec2c1155c152c419b116c903da08b399d4cd07b06b07b0ad088066d223054b40556608c2c0333f362b2d155bd82c3b801dac8ad45d074cd2848188d3b51c5090b208848306a454c2a71bf30d98359a2ab1188075010311a76a38a161721641109048aa1b7b0709914e1580aad618460ed645602260d4040c469da8e28585c859044242a2d22a86de39c26a5385566a) (pS 68 (pC 20855 17 0x11688b4c1b99b06a4550ea810188d3b52450a088483c4ac3402a749bc4cc1b8024540e962b0dac39dc48a086a810188d3b5245110b2088483c4cd2a769ec4962ac309cc044c1b99d0eb06245246f0b1447c22d306e00c1a91543aa04822120f1206234ed49142b53051378923e1169837004c481d60d3ba33859a9200311a76a48a1411090a9978f502a154eb339897c1397003ba91560ca8b48aa1b78e98350922d0311a76a48a14110905869b54f144ba3809ccc1b80306a4550ea811168188d3b52450a088483c4ac3402a749bc4b933116896085b0ab4258c1ae00989038f7eb0ca0406234ed4914333a42c880153221533221f89587bfa8b70044091180e9840311a76a48a121609060d58650248a8854f146f1b00259306a02c18914f7ee1303a55606234ed4914242c822120b0f1ca9fc66f12556258b0ee00988c1b439334f60a0406234ed4914242c822121129da2712b0556b0d011306e66f6006234ed4914343a42c822120c1aa0491510a9c6f12258556b0cc18915010e6743681ec2955ac34044e1b99d0eb0ba45206f0a259054f68c1a98953343921ee0138606234ed4b14242c880120b0ca05329c28964153d8306d4599b26250e4872c33804e18188d3b52c5110b22004828150a70a258556c1b054b1066c989533439240f68b0fc2b6340961dac92c15306b804e18188d3b52450a6210b22004854cd0e3c7ac328150a70a94c6e92543724af6151660ec28964153068189dbc8a3804e18d3b52450a6210b22004854cd0e3c7ac328150a70adc950d24a76a214c2a531289608370a94c4a117c2a5155ac34044e1b99d0eb0ba45206f0a66c881223054f60259516b0ce0138606234ed4b14442c12141cc1aa05329c2a2019b488c152d015598230ad876b24a880311c2a531ba4950dc92bd8545983b0a556b0d010062c2e76f228880811c2b725434929da88530a94c4a25820dc2a5312845f0a9500b0556b0c063010c2e76a92543722af61516b0ec2b5332b399bd84c2281415545d0499b4872c30188d3b5245110b220048306a454c2a71bc4cc1bd8399acd155a80d04c03d4cc878188d3b5245090b220048306a454c2a71bc4cc18963d8382280b06245504c0dd4cc878188d3b5245090b2200482c34ca70a258556c1b054b1066c989533439240f60b0fc2ac2b36220488bd84c18188d3b5245090b048415306d45d07399a84ac3245482a71bc4c03d8399cc1a80b0ba45504c0dd4cc878868188d3b5245090b2178482c34ca70accc0e0085f222c2f516915436f1d306a1221a06234ed4914242c120b0d26a9e2895e7e) (pC 20855 14 0x1c0166985e87526c0b843540869da92284859044241e25e03539acf7c3258d23e1169837004c460da1d5020134110907891a76a48a15a98289bc491688b262306d0dac33801dc48a2810d3b52451009a088484cebc4c82a749ec491f08b4c1b802cd40eb069dd19c4900d3b52450a4e009a0884854cbc7a8150aa7019ec4b83e09cb801dd26248ab06545d0dbc74c1a849168d3b52450809a088482c34daa78a25d04e660dc0131183687540804d044241e248b469da922856a60a26f12e445a258216c2ad017096155a49b06c0e2c3b804a10d3b52450ccd10b20884854cbc7a814eaa7359ec4817096249ca1306d1940e155cc1a808d3b5245090b208848545bc7384ac3d0a70b306258b34556e00771228c1b46500ea0434ed4914442c938026822120f1340a9c2cc18962cd155b80306c03a811da81b8d3b52c5090b2088485193c4c82a70a258556026c1b465038b0ee0076e671533241334f1ea0434ed4b14242c82212150a9fa2712dc556b0ee0076b53324b465334f1ea04258c1a34ed4914242c93802682212140a9fa27129530724a670b34420c2a54c19dac9299c2cd14830a94c4a25820dc2a5312845f0a94e0c908b0e00988c2e76b22b517436f1d306a1223055606234ed4914242c822120b0f429c896a5c2ab5868084c494261b10d71e1a76a48a1216013440090a9978f99d502994d4f4c92258989284c19517436f1ce67306a1234ed4914242c026880120b0d26a9e28912c2ab586983a3260d80870440f61561cce61140a0aa8c9e26a6643c0c469da9228485910024183561931241538de259211cce6114091024460aaa2de2531186c4340c469da9228485824161a5153acc762600aad61931185e021cce86ce3d856656)))))))))))))
+ sumFalse c tblf2fc0L
+  (WD 39 (WS 12 2 0x84e82e) (WD 39 (jI 398471 0x16410ec14093) (WD 39 (WD 42 (jI 398471 0x17010ec14093) (WD 43 (jI 132484 0x802788) (WD 40 (jI 1411 0x36c3) (bKN 0xa0a0a0b0b4e4e8e090c578bfbc01f88e808a8da25269fcd90809491825b7c40d9001887281abd06241320500ab91edfc07639dc0e5062e2f004d6a86515ff9f2381c227f51842805f5e586da008314b08af78627a7c2fe1f7428110b12e694724f4408899604ab7c088d9000c24920c9fc0133201a00c0d08083e3a1c5e3bc701d91b04a088c38a391c597b87197f592040e28bc0565380410a58407a0c482640a01578565f65f01d8d0d2cdc12f13a8411e12f1ff3c8c0c12efd4401b59c1bd3e40125296111ec4ed6a147c7ce308c0312c3728487f81466300c25187c25180404ea9ae360580024a92a21bf80d1ee79c10ba0044284b2d206c7f901002320c690246203f8004992483a7a0c482640a01574fbff31088044a1b192899dc2201148ac04aabe10159000e44920d1e82d2161058055d724f051cc0524463248b1053a442fef1014052bcf866858200418e48367a8312f3028330acd54725c38b25014900883458d6277dabf558940511d562949c5823500a31c9882f6410044f86fe80b093329792300c348a079ed025266c718c80037708b98e76fd6200486b186ce700184726183da92921b05f382361d9000d0d007fcff8000d044d154bb10f60028ce50317b725252525713e8a9c71c73200123acddbf800121745cce33c00619c985efc011952802470c3004048a059eb29281896004090e083e12a06a20a00afc2540b040d015f7019c84c810e021000fc63004038b06de60444c181001418b060080b140cbd29292929b8f13f5cb1e39c880929db37b7f8202486c94b9b371030600390e4c357911e384286780102c3824fc011952802470c3004048a059f095090031e12884881a80afc2540b040d015f84a82e018f9e3f71c2f200145c22e639dbf064e200264212659786ce70018472c1bbd919963a2f5e0e12324221387a4c198976d3f5312010911a48a52c91680494e4c3c7880227c37f405849994bc918061a4503cfe2023c18c1d8905917aa60dcbf8830fe83cc2c4b844bf800e13920d5e5c12e0a6db222112062aa033810c817f44021b9281024dae6e6c2020a72a1e3c9c5c744110042385d5bcd6a27f3d0107809c780bc12f6b11418200418e503c7a0c482640a01575e6012b8b84b900c0e002215410933b1fa3100022ad25cd132801043930d9ec47c258077566520b22f40a224ff6111f40492aaea488825001c272a1b3d06241320500abb8e8822008470bab794fc6413f498fa020f05c021c25ed622830400831ca078f585a5f70b2212164bb4a43c9e8798489a2e12dbe08a00c13920b9e82d2161058055c75e377248472492747b21867170dcfea712409262d97a5bb6558b080498e4c3e7c2840000c785084e018e5f)))) (WD 39 (WS 12 2 0x84e80c) (WD 42 (jI 398471 0x17010ec14093) (WD 49 (WS 13 3 0x418904c814) (WD 39 (WD 43 (bKN 0x666c2fade4fe6a11812160be88f9ff1044b82e4b9628d9c6200c23950d1ec8b05e119c4014751a2383010601469140ebe17c0ec08190c2214020c02016241b7cbd66c24723c39408c00928d812e0092d1fd38880812cfa11db3c8dd00821cb07ef878ce200a0eb911c600a3488061e09) (bKN 0xb0b4f0f8ef814e48b4c124e8f64b032283119e3d4e24812589af7583650020c7241d3d414141414141d1c2a7c88cb11f01dc50151108cdc0401713cdb3cc60b88a0290d9be19a18c00598e504278b3d8125d25c076000004c44a24500606447249a786400024469015b488009294b084f4794338e0438024217358706271001310424c495a091c87900e23940ddfdf64834c924e8f64b032283119e3d4e24812589af7583650020c7241bbca5f220204b8804791251b200075013f56bd3888090b5b025a33e2080590e483e790025cc29415832b12f4208a553fd7898191fb4bb4e08d00721c906af850800018faf916409710f11251b28060758bd388809116c25d036002487241a3cdb0c000160c0b7b93a2447297dbfcc848e04344173c11bbf0901192c84a4461113880081a4906ef2499712e02fbfb048c024a210b63246c92dc40009512d0c6ca5800e23950ede71c32e02fcfec4121c08470bab7af029888020f03907024ba10ab1140c10024c72a21bc63c05f9fec911a6092747b2581911062369c49024b1317bac12ca00518e483d7a0b485841601576cbf3d75911201250b620c1f1ff04046c2c6c5896ae00873800c43960d9ea0d4b87c41f4171048055c93c1485244631cc122c41f2442fef1014052bcf866858200418e48367b2342f0ebcfc636e7145102101081c21d2190c1460669f28288100084609aa2422900c49c988cf6611ceebc6ee492249d1ec8619c5c373fa9c4902498b65e96ed9562c201263930f9f1001472e42008070c08bd29292929b9414141294140f13f5cb1e39c880929db37b7f8202486c94b9b371030600390e4c3578c418a606b80102c3822fe04b878047a1c29e4002390008ca12311c996245f4000024258d29d8c61a2328012539711df939691dc16f1a6410025286b3382547f0000252575a60d965001c672a1cbcf13f5cb1e39c883f91251b66f6ff040490d9297366e2080390e4c357c2840000c7472192308287004048804dee18f32f661a8f0e722424a169c0e25704b47f2630e220204b243a738372ad0020872e21bcf92e12e6bae21c841421609408a3f2ce0951fa2d20004a516a1c1b2ca00388e5c3f7a5c25c62a386320201084a120415855448be561000024305c23459400729cb87cf4850505050507097997b36d4788b9101352b3807143825a3f925871101025921d45c1b95e8010439710dee410296060080b0a083d0f31210c91a45de166f18feb890247da525089e20030ce4c307a5c04f23897a01f20224512003c4746724be864000244a100b92e8a7348ca009294b088f1c1e8e14e441fc88a95b1bb7f8202446c94a99b28200e43920c5f0a1000031c8f11e4821923485de0eafeb8902486c94a3c112e20038ce48317c2442500c784a81a882802bf09502c1034057e12a0b8063983a050844180202c3024f36c3000058302de57)) (WD 39 (WS 12 2 0x84e814) (WD 39 (WS 12 2 0x84e800) (WD 39 (bKN 0x353608f87997f2d4146ce0a51023e125fc8c8a051f817cfc040914533315100829cb080f5a3cefb11aa04946c803c5527c101292504b6388200c43920b9eac75f2ddc9228e4124e8f6430ce270de2f5389204918b62f49bb62ac584028c726203d9213f1ec077e1918486020c028d2281c7a5da38e7c51c398039a0121a04b89523c00009488c236ce46d00719ca872f477da8015a0121ab4ca87e08b000488e2445036813300c33950c9e0b) (WD 36 (bKN 0xd4b4e4e0e8479bfefc01f8e23920c2e179a2120ce2897fe0e038223f94e085499d83350020c72c223e3e20f08febc01f8a229a21198e010e68bfc140518c5108c330255326409da00498e58457ba3c3d3e5fcf388446a1b1003c2a49e820114894095638406c80062249064fe0099900d0060684041eb210b2ecb80ec2001f10b09511319470963fb20012a1e02b1b6001c452c1dbd6a65f07f87b7c01f8c46447858dc0644698892e8ff8301812f22c4b81bca2200494e58467bb5a851f1f38c231ac3728487f81466300c25187c25180404e90c46b8d81a00092a4a886f8e3af7f388446a1b1b046e87f41008c96237012908e0275001044920ddf3dfc7fe62111a86c400f0aa44022912809551c202b2001c892419bd58f92e01f91e92f4040a4044a7e823a2549250f0c8000488a100b897007d83486700514a58467a525252537425e5270cf3de788bf88408418e09d0e002318a285e1393a0400405e08e4adf2450cf000b3a4a896f684202bb8f823e8f25e4040c85454651c3c000121042485da68b3800e43950ede94e3e1cd1e5cc808091ab1bb878000442c849cb57241c001c872619bdc51c1de8f30e40818286b208850f00008242caca1b893c4038ce54367dec04f83d246842115e0389d252c18791ba2f288f722100417891100bc8004e2930a00a394b096f84a848018f0950351090057fb8e703401812100e7c2541700c76c685e58a2f599020d0543249a07ec80003438d23253b3666800c33960d5e949494950c5daf01df181c98a10e2020102b140e3d812a01ba20c7840e8480474e1dc27a7748fe4208411c474d9918f649413fa104c02713048fc9b57148051ce5c4f7ac0ce840278be380bd63d0dc0080912adac1e80a0104a231e899c00821ca878f223c70850cf0020587049e3392b95e9c11cb898004050aae3a170014204450a619b1ce001869281c3c40e033bb833384f2273d4f31211800820839821c03a66695c4fcf0100102b87f1111514805a0e584f7de2bbe0ed726600822a105008f0a3c00020916ad628e7880619ca86af84a848018f0950351090057fb8e703401812100e7c2541700c77e17a03793dd3ca8cc1861d23b4c103bcf20423cc28925b459ae801033920e9ecd00c12019dc1a166b2790b606082090dc3d268cc88519d4c880412332c681c88b4028a72a223c4f617e5b1c027c10909fd05a63810c028ce382578cf481271040020243824f80688284828b85fc5812c1209f681642800a348c081f0d99190ed0419231000809140b3d9c10806472e3e260010341aa8ee84088a14033639c0030d2483279009845c2fe2c0960904fac040b2140051a4704af9c60217f16c3a6041209f68164c800a348d08de33d2049c410008090e093d5980eecf8333398cc592f40bdff075c22741f274013967079fe00304e583778e0c63f2041a1ab00e97e003f8002c0564fbca7880619c985ef31df5872041a1aa768fc3283f062c001314620ec1584328a91cf100e33960f1e57) (WD 68 (bKN 0x7e80585a66ba4fbbed1485a2ed29d27c41226b04a92be08a00c23920b5ee4e1148f97edf38c2312c37190100ac9fe3710c0317c4b0258c46b044366001ca92a1f3eaf94540438840505098c01816281b7ba3e5fcf388444a2b1003c2a49e820114894095638406c80062249064f1f585ece3938f97007e1084441221c10970f8ea1c12d7810041c08b5013cc98a444f80146396131ee3865c03f9ce7f620884713ab7af0620083c0e41c05e04ba10ab1140cb0024c72a213d3dfc7fe6211128ac64a2691008a4460252112f84057400391248347a0b485841601578b82480de3f27d4641685d99811427f808051f4cdccd800e13940d1e3982175e70842228963284043fa78010f00f0f00018429f1d86c60020a9281ebd798159615301bff483e0f11c4725caf3b0445c3ff0701cc4391160a091cd979c040518e4c417d80977083c7106404088952c4fd9fc000241682832054c00721c986af6611247c25c7331905a1768a48ff2121f413927a91c1ba00e13930cded4b0435e11e014750c0a238c01469120dbe0129292a18ef0f6d020e60150a980185624197a5253411833a2017c46ba49c93c01028ea08d021fd0004b38186c99c00819ca072f6c5c33a2013cbe702f78e4dc01028aa8bd3fa060209898c6cb3800e33950e5fae23f840b218448321000c29180d3c47033a0805723d9d24724b80080620222a08ea45f500484a1c03688ce00494e54417b72ca4a06258010243820f4619902011e35ad24e67000402088548c9227c51300121b18033473001063950fdf0950351050057e12a05820680afc2541700c74a4a4a863bc3db4083980542a60061589065e9494d83392b95e9c11cd858004050aadfa170014204450a619b1ce001869281c3c67a40938820010121c127aade4c880202c201cf6e594940c4b0020487041e50952f344084214c0080b120bbe12a06a20a00afc2540b040d015f84a82e018eda0980fe348862125c00807180cbd9a01b06013efae64f855e8452164be13fd44983e498018a3671880308e54367ab380ce5247c25cab31905a17a051127fb088fa02495575244480709ca870f58403bf03dbaba0209155159043fa0011148ac13d01358a1919901033940e5faea1f840b218448321000c29180d3da019ef9f0a586044494ad413fc801160f160006e849cc0310e50347b59e0f60a81048aa95902aa0fe8003c8ac27a05ae4cc80719ca066f27171d10442389d5bcd6a27f3d0107809c780bc12e842ac45065801063940f1e51) (bKN 0xacb9a7848924e9764b03224188c9d09fd9060902489f65eeb05790024c7241cbda96169c9d1f06adf029c44494ac803c5527a711012934b63881b200310e48317b827bbf57cc422250d8cc0c1b24f1b0384402291a5251c0668006224a06ef42f0079c74e380ec2212212238248b4164499c25af1642010e08b50138cb293d80146296121e87971c197b9fcc40882384e96f2f014c220040f01c81c04972105584501960024c92a22bc6a93effcc42225158801e153b8440229192aa384056400391248347a0b485841601578421004fec8dd3851320c20c42845242c31025ae210b7ca204180182104d66944c611f800168395135ec9880ff1591ae0881048aa457ea08002c4252c4ab20e39e2018672a1abdc0bf72c78c724495117bc51dbf9171c48124364a58df0113060038ce54387a525252525371e27eb963c739111153b66f6ff040490d9297366e2060c00721c986af13e13e4163c63908844a6b099ec61c4c9fd6c4201098a1b40b1c90d5800e5397101f3e89351e22e42211981496871438991fd1c420109890da0517242ab0020a72c1fbdc82052c0c010161410798b7840a58180202c3024f84a816081a02bf09505c031d001debb751101022255827e201f8a30001a2a1e10371005200310e58387b3404264cd9c89c053a774264268768ee9382046866f693fe27a098bd94f8026a76ddc80cc5d00b494a89af6458873e892019ccbd6ba10442389d5bd13f499083c0e41c092e842ac45101263940fdf0be076040c86110a01060100b120dbf07019f1c1281fcaa2320b42f4327fb088fb23513f22680384e50347a33f80cf7325fcb5051294488f4497f84b051f817cfc5228a3315100829ca07af8841e3600a074e4438600a3588069e2f)))))))))))))
   h (by decide +kernel)
 theorem xf2fc074
  (ft:Frame 2 0 i b v k r e w g a z u n D)
  (mid:Middle69 i v k r e w g a)
  (hp:HPass (2*g) u n ht)
- (hh3:g=0 -> u%4=3 -> -1<=ht)
- (tl:-2<=tw)
- (tc:-((e-u)%4)<=tw)
- (tn:u=0 -> 0<n -> 4*((e+n)/4)-e<=tw)
- (va:v=1 -> a=1)
+ (hh3:g=0 → u%4=3 → -1≤ht)
+ (tl:-2≤tw)
+ (tc:-((e-u)%4)≤tw)
+ (tn:u=0 → 0<n → 4*((e+n)/4)-e≤tw)
+ (va:v=1 → a=1)
  (mm:Mid72 i k r e w g a M) :
- 0<=19*k+21*r-7*e-17*w-9*g+66*i-14*b-52*v+4*a-4*(a%2)+(1*D)+8*(g-g%8)+3*ht+6*(if 0<g then e else 0)+6*tw+M := by
+ 0≤19*k+21*r-7*e-17*w-9*g+66*i-14*b-52*v+4*a-4*(a%2)+(1*D)+8*(g-g%8)+3*ht+6*(if 0<g then e else 0)+6*tw+M := by
  obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩:=ft
  obtain ⟨sh,mth,msm,ml⟩:=mid
  norm_num at cs ord gd zd
@@ -1489,227 +1480,227 @@ theorem xf2fc074
  obtain ⟨hl,h0,h1,hs,hn⟩:=hp
  by_contra! bad
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
- .have sm:=msm g0
+ ·have sm:=msm g0
   have thr:=mth g0
   simp only [g0,lt_self_iff_false,if_false] at bad
-  have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=en
-  have f6:=_ph_eu1 eu
-  have f7:=_ph_er1 er
-  have f8:=_ph_er2 er
-  have f9:=rn
-  have f10:=_ph_ki ki
-  have f11:=_ph_so1 so
-  have f12:=an
-  have f13:=_ph_d4a gd
-  have f14:=_ph_d4b zd
-  have f15:=_ph_d4a zd
-  have f16:=_ph_o1a ord
-  have f17:=_ph_o1b ord
-  have f18:=_ph_lo1 lo
-  have f19:=_d u
-  have f20:=_d a
-  have f21:=_g u
-  have f22:=_f u
-  have f23:=_ph_d4c gd
-  have f24:=_ph_z0 g0
-  have f25:=_ph_zz g0
-  have f26 : 0 <= i+r+(-w) := by clear * - wi;omega
-  have f27 : (0 <= (-v) \/ 0 <= (-2)+r) := by clear * - z3 ii vn iv;omega
-  have f28:=_i e u
-  have f29 : 0 <= 2+tw := by clear * - tl;omega
-  have f30 : 0 <= (-4)*((e-u)/4)+e+tw+(-u) := by clear * - tc;omega
-  have f31 : 0 <= 2+ht := by clear * - hl;omega
-  have f32 : (0 <= (-1)+(-4)*(u/4)+u \/ 0 <= ht) := by clear * - h0 g0;first | omega | (by_contra! tmp;have a0:=h0 (by omega) (by omega);omega)
-  have f33 : (0 <= 2+(4)*(u/4)+(-u) \/ 0 <= 1+ht) := by clear * - hh3 g0;first | omega | (by_contra! tmp;have a0:=hh3 (by omega) (by omega);omega)
-  have f34 : 0 <= M+i := by clear * - mr;omega
-  have f35 : (0 <= (-1)+(-k) \/ (0 <= (-1)+k \/ (0 <= (-r) \/ (0 <= (-2)+r \/ (0 <= (-1)+g \/ (0 <= (-1)+(-g) \/ (0 <= (-1)+(-w) \/ (0 <= (-1)+w \/ (0 <= (-1)+(-i) \/ (0 <= (-1)+i \/ 0 <= (-2)+M)))))))))) := by clear * - mz;first | omega | (by_contra! tmp;have a0:=mz (by omega) (by omega) (by omega) (by omega) (by omega);omega)
-  have f36 : 0 <= (-1)+(-8)*(a/2)+(-D)+(-M)+(-64)*(g/8)+(14)*b+(7)*e+(9)*g+(-3)*ht+(-66)*i+(-19)*k+(-21)*r+(-6)*tw+(52)*v+(17)*w := by clear * - bad g0;omega
-  have f37:=_a (a/2)
-  have f38:=_a (g/8)
-  have f39:=_b tw
-  have f40:=_a ((r-e)/2)
-  have f41:=_c 1 (-2) k rfl
-  have f42:=_b v
-  have f43:=_c 1 (-2) w rfl
-  have f44:=_b b
-  have f45:=_b i
-  have f46:=_c (-2) 1 tw rfl
-  have f47:=_b w
-  have f48:=_c 1 (-2) r rfl
-  have f49:=_b e
-  have f50 : (0 <= ((e-u)/4)+(z/4) \/ 0 <= (-1)+(-((e-u)/4))+(-(z/4))) := by clear * - ;omega
-  have f51:=_c 2 (-3) r rfl
-  have f52 : (0 <= (-(u/4))+(z/4)+b+(-2)*i+(-r)+w \/ 0 <= (-1)+(u/4)+(-(z/4))+(-b)+(2)*i+r+(-w)) := by clear * - ;omega
-  have f53:=_a w
-  have f54 : (0 <= (u/4)+(-(z/4))+(-i)+(-k)+(-w) \/ 0 <= (-1)+(-(u/4))+(z/4)+i+k+w) := by clear * - ;omega
-  have f55:=_b k
-  have f56:=_b ((r-e)/2)
-  have f57 : (0 <= (-2)+(-((e-u)/4))+(-(u/4)) \/ 0 <= 1+((e-u)/4)+(u/4)) := by clear * - ;omega
-  have f58 : (0 <= (-1)+(2)*(u/4)+(-(u/2)) \/ 0 <= (-2)*(u/4)+(u/2)) := by clear * - ;omega
-  exact certf2fc0A (f 11 (f 5 (f 2 (f 1 (j (a/2)) (j D)) (f 3 (j (g/4)) (f 4 (j M) (j (g/8))))) (f 8 (f 6 (j ((r-e)/2)) (f 7 (j ((e-u)/4)) (j (u/4)))) (f 9 (j (u/2)) (f 10 (j (z/4)) (j a))))) (f 17 (f 14 (f 12 (j b) (f 13 (j e) (j g))) (f 15 (j ht) (f 16 (j i) (j k)))) (f 20 (f 18 (j r) (f 19 (j tw) (j u))) (f 21 (j v) (f 22 (j w) (j z)))))) (_zz8 (_zz7 f0 f1 f2 f3 f4 f5 f6) (_zz7 f7 f8 f9 f10 f11 f12 f13) (_zz7 f14 f15 f16 f17 f18 f19 f20) (_zz8 f21 f22 f23 f24 f25 f26 f27 f28) (_zz7 f29 f30 f31 f32 f33 f34 f35) (_zz8 f36 f37 f38 f39 f40 f41 f42 f43) (_zz7 f44 f45 f46 f47 f48 f49 f50) (_zz8 f51 f52 f53 f54 f55 f56 f57 f58))
- .simp only [if_pos (show 0<g by omega)] at bad
-  have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=_ph_eu1 eu
-  have f6:=_ph_er1 er
-  have f7:=_ph_er2 er
-  have f8:=_ph_so1 so
-  have f9:=an
-  have f10:=zn
-  have f11:=_ph_d4b gd
-  have f12:=_ph_d4a gd
-  have f13:=_ph_o1a ord
-  have f14:=_ph_o1b ord
-  have f15:=_ph_lo1 lo
-  have f16:=_e u
-  have f17:=_d u
-  have f18:=_d a
-  have f19:=_g u
-  have f20:=_f u
-  have f21:=_ph_d4c gd
-  have f22 : (0 <= i+r+(-w) \/ (0 <= (-e)+(2)*g+(2)*i+r+(-2)*w \/ 0 <= 4+(-4)*e+(8)*g+(10)*i+(8)*r+(-10)*w)) := by clear * - ml;omega
-  have f23:=_ph_g4a ge gd
-  have f24:=_ph_g4c ge gd
-  have f25:=_ph_zz zz
-  have f26 : 0 <= e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f27 : 0 <= (-g)+r := by clear * - far;omega
-  have f28 : (0 <= i+r+(-w) \/ 0 <= (-a)+(-2)*g+r+w) := by clear * - far;omega
-  have f29 : (0 <= i+r+(-w) \/ 0 <= a+(2)*g+(-r)+(-w)) := by clear * - far;omega
-  have f30:=_i e u
-  have f31 : 0 <= 2+tw := by clear * - tl;omega
-  have f32 : 0 <= (-4)*((e-u)/4)+e+tw+(-u) := by clear * - tc;omega
-  have f33 : 0 <= 2+ht := by clear * - hl;omega
-  have f34 : (0 <= 3+(-g) \/ (0 <= (-5)+g \/ (0 <= (-u) \/ (0 <= (4)*(u/4)+(-u) \/ (0 <= (-2)+(-4)*(u/4)+u \/ 0 <= ht))))) := by clear * - hs;first | omega | (by_contra! tmp;have a0:=hs (by omega) (by omega) (by omega);omega)
-  have f35 : (0 <= (-v) \/ 0 <= 1+(-a)) := by clear * - va ii iv vn;first | omega | (by_contra! tmp;have a0:=va (by omega);omega)
-  have f36 : 0 <= M+i := by clear * - mr;omega
-  have f37 : (0 <= (-1)+(-e) \/ (0 <= (-1)+e \/ (0 <= (-1)+(-i) \/ (0 <= (-1)+i \/ (0 <= 1+(-a) \/ (0 <= (-3)+a \/ 0 <= (-2)+M)))))) := by clear * - me;first | omega | (by_contra! tmp;have a0:=me (by omega) (by omega) (by omega);omega)
-  have f38 : 0 <= (-1)+(-8)*(a/2)+(-D)+(-M)+(-64)*(g/8)+(14)*b+e+(9)*g+(-3)*ht+(-66)*i+(-19)*k+(-21)*r+(-6)*tw+(52)*v+(17)*w := by clear * - bad ge;omega
-  have f39:=_a (a/2)
-  have f40:=_c 1 (-2) ((r-e)/2) rfl
-  have f41:=_c (-2) 1 ((e-u)/4) rfl
-  have f42:=_c 2 (-3) (u/2) rfl
-  have f43:=_c 3 (-4) k rfl
-  have f44:=_c 1 (-2) (g/4) rfl
-  have f45:=_b i
-  have f46:=_c 1 (-2) (u/4) rfl
-  have f47:=_a D
-  have f48:=_b (u/4)
-  have f49 : (0 <= (-4)+(-(a/2))+(-2)*((e-u)/4)+(-g)+r \/ 0 <= 3+(a/2)+(2)*((e-u)/4)+g+(-r)) := by clear * - ;omega
-  have f50:=_b (u/2)
-  exact certf2fc0B (f 11 (f 5 (f 2 (f 1 (j (a/2)) (j D)) (f 3 (j (g/4)) (f 4 (j M) (j (g/8))))) (f 8 (f 6 (j ((r-e)/2)) (f 7 (j ((e-u)/4)) (j (u/4)))) (f 9 (j (u/2)) (f 10 (j a) (j b))))) (f 16 (f 13 (f 12 (j e) (j g)) (f 14 (j ht) (f 15 (j i) (j k)))) (f 19 (f 17 (j r) (f 18 (j tw) (j u))) (f 20 (j v) (f 21 (j w) (j z)))))) (_zz8 (_zz6 f0 f1 f2 f3 f4 f5) (_zz6 f6 f7 f8 f9 f10 f11) (_zz6 f12 f13 f14 f15 f16 f17) (_zz7 f18 f19 f20 f21 f22 f23 f24) (_zz6 f25 f26 f27 f28 f29 f30) (_zz7 f31 f32 f33 f34 f35 f36 f37) (_zz6 f38 f39 f40 f41 f42 f43) (_zz7 f44 f45 f46 f47 f48 f49 f50))
- .have hn:=hn (by omega) (by omega)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ e := by clear * - en;omega
+  have f6 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f9 : 0 ≤ r := by clear * - rn;omega
+  have f10 : 0 ≤ i+k := by clear * - ki;omega
+  have f11 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f12 : 0 ≤ a := by clear * - an;omega
+  have f13 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f14 : 0 ≤ (-4)*(z/4)+z := by clear * - zd;omega
+  have f15 : 0 ≤ (4)*(z/4)+(-z) := by clear * - zd;omega
+  have f16 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f17 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f18 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f19 : 0 ≤ 1+(2)*(u/2)+(-u) := _p84x0_dm2 _
+  have f20 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f21 : 0 ≤ (-4)*(u/4)+u := _p84x0_dp4 _
+  have f22 : 0 ≤ 3+(4)*(u/4)+(-u) := _p84x0_dm4 _
+  have f23 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f24 : 0 ≤ g := by clear * - g0;omega
+  have f25 : 0 ≤ (-g) := by clear * - g0;omega
+  have f26 : 0 ≤ i+r+(-w) := by clear * - wi;omega
+  have f27 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by clear * - z3 ii vn iv;omega
+  have f28 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := _p84x0_dm4s _ _
+  have f29 : 0 ≤ 2+tw := by clear * - tl;omega
+  have f30 : 0 ≤ (-4)*((e-u)/4)+e+tw+(-u) := by clear * - tc;omega
+  have f31 : 0 ≤ 2+ht := by clear * - hl;omega
+  have f32 : (0 ≤ (-1)+(-4)*(u/4)+u ∨ 0 ≤ ht) := by clear * - h0 g0;first | omega | (by_contra! tmp;have a0:=h0 (by omega) (by omega);omega)
+  have f33 : (0 ≤ 2+(4)*(u/4)+(-u) ∨ 0 ≤ 1+ht) := by clear * - hh3 g0;first | omega | (by_contra! tmp;have a0:=hh3 (by omega) (by omega);omega)
+  have f34 : 0 ≤ M+i := by clear * - mr;omega
+  have f35 : (0 ≤ (-1)+(-k) ∨ (0 ≤ (-1)+k ∨ (0 ≤ (-r) ∨ (0 ≤ (-2)+r ∨ (0 ≤ (-1)+g ∨ (0 ≤ (-1)+(-g) ∨ (0 ≤ (-1)+(-w) ∨ (0 ≤ (-1)+w ∨ (0 ≤ (-1)+(-i) ∨ (0 ≤ (-1)+i ∨ 0 ≤ (-2)+M)))))))))) := by clear * - mz;first | omega | (by_contra! tmp;have a0:=mz (by omega) (by omega) (by omega) (by omega) (by omega);omega)
+  have f36 : 0 ≤ (-1)+(-8)*(a/2)+(-D)+(-M)+(-64)*(g/8)+(14)*b+(7)*e+(9)*g+(-3)*ht+(-66)*i+(-19)*k+(-21)*r+(-6)*tw+(52)*v+(17)*w := by clear * - bad g0;omega
+  have f37 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f38 : (0 ≤ (-1)+(-(g/8)) ∨ 0 ≤ (g/8)) := _p84x0_c0 _
+  have f39 : (0 ≤ (-tw) ∨ 0 ≤ (-1)+tw) := _p84x0_c1 _
+  have f40 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := _p84x0_c0 _
+  have f41 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := _p84x0_ck 1 (-2) _ rfl
+  have f42 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := _p84x0_c1 _
+  have f43 : (0 ≤ 1+(-w) ∨ 0 ≤ (-2)+w) := _p84x0_ck 1 (-2) _ rfl
+  have f44 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := _p84x0_c1 _
+  have f45 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := _p84x0_c1 _
+  have f46 : (0 ≤ (-2)+(-tw) ∨ 0 ≤ 1+tw) := _p84x0_ck (-2) 1 _ rfl
+  have f47 : (0 ≤ (-w) ∨ 0 ≤ (-1)+w) := _p84x0_c1 _
+  have f48 : (0 ≤ 1+(-r) ∨ 0 ≤ (-2)+r) := _p84x0_ck 1 (-2) _ rfl
+  have f49 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := _p84x0_c1 _
+  have f50 : (0 ≤ ((e-u)/4)+(z/4) ∨ 0 ≤ (-1)+(-((e-u)/4))+(-(z/4))) := by clear * - ;omega
+  have f51 : (0 ≤ 2+(-r) ∨ 0 ≤ (-3)+r) := _p84x0_ck 2 (-3) _ rfl
+  have f52 : (0 ≤ (-(u/4))+(z/4)+b+(-2)*i+(-r)+w ∨ 0 ≤ (-1)+(u/4)+(-(z/4))+(-b)+(2)*i+r+(-w)) := by clear * - ;omega
+  have f53 : (0 ≤ (-1)+(-w) ∨ 0 ≤ w) := _p84x0_c0 _
+  have f54 : (0 ≤ (u/4)+(-(z/4))+(-i)+(-k)+(-w) ∨ 0 ≤ (-1)+(-(u/4))+(z/4)+i+k+w) := by clear * - ;omega
+  have f55 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := _p84x0_c1 _
+  have f56 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := _p84x0_c1 _
+  have f57 : (0 ≤ (-2)+(-((e-u)/4))+(-(u/4)) ∨ 0 ≤ 1+((e-u)/4)+(u/4)) := by clear * - ;omega
+  have f58 : (0 ≤ (-1)+(2)*(u/4)+(-(u/2)) ∨ 0 ≤ (-2)*(u/4)+(u/2)) := by clear * - ;omega
+  exact certf2fc0A (pZB 11 (pZB 5 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/4)) (pZB 4 (pZL M) (pZL (g/8))))) (pZB 8 (pZB 6 (pZL ((r-e)/2)) (pZB 7 (pZL ((e-u)/4)) (pZL (u/4)))) (pZB 9 (pZL (u/2)) (pZB 10 (pZL (z/4)) (pZL a))))) (pZB 17 (pZB 14 (pZB 12 (pZL b) (pZB 13 (pZL e) (pZL g))) (pZB 15 (pZL ht) (pZB 16 (pZL i) (pZL k)))) (pZB 20 (pZB 18 (pZL r) (pZB 19 (pZL tw) (pZL u))) (pZB 21 (pZL v) (pZB 22 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨f7,⟨f8,f9⟩⟩,⟨⟨f10,f11⟩,⟨f12,f13⟩⟩⟩⟩,⟨⟨⟨f14,⟨f15,f16⟩⟩,⟨⟨f17,f18⟩,⟨f19,f20⟩⟩⟩,⟨⟨⟨f21,f22⟩,⟨f23,f24⟩⟩,⟨⟨f25,f26⟩,⟨f27,f28⟩⟩⟩⟩⟩,⟨⟨⟨⟨f29,⟨f30,f31⟩⟩,⟨⟨f32,f33⟩,⟨f34,f35⟩⟩⟩,⟨⟨⟨f36,f37⟩,⟨f38,f39⟩⟩,⟨⟨f40,f41⟩,⟨f42,f43⟩⟩⟩⟩,⟨⟨⟨f44,⟨f45,f46⟩⟩,⟨⟨f47,f48⟩,⟨f49,f50⟩⟩⟩,⟨⟨⟨f51,f52⟩,⟨f53,f54⟩⟩,⟨⟨f55,f56⟩,⟨f57,f58⟩⟩⟩⟩⟩⟩
+ ·simp only [if_pos (show 0<g by omega)] at bad
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ a := by clear * - an;omega
+  have f10 : 0 ≤ z := by clear * - zn;omega
+  have f11 : 0 ≤ (-4)*(g/4)+g := by clear * - gd;omega
+  have f12 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f13 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f14 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f15 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f16 : 0 ≤ (-2)*(u/2)+u := _p84x0_dp2 _
+  have f17 : 0 ≤ 1+(2)*(u/2)+(-u) := _p84x0_dm2 _
+  have f18 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f19 : 0 ≤ (-4)*(u/4)+u := _p84x0_dp4 _
+  have f20 : 0 ≤ 3+(4)*(u/4)+(-u) := _p84x0_dm4 _
+  have f21 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f22 : (0 ≤ i+r+(-w) ∨ (0 ≤ (-e)+(2)*g+(2)*i+r+(-2)*w ∨ 0 ≤ 4+(-4)*e+(8)*g+(10)*i+(8)*r+(-10)*w)) := by clear * - ml;omega
+  have f23 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f24 : 0 ≤ (-1)+(g/4) := by clear * - ge gd;omega
+  have f25 : 0 ≤ (-z) := by clear * - zz;omega
+  have f26 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
+  have f27 : 0 ≤ (-g)+r := by clear * - far;omega
+  have f28 : (0 ≤ i+r+(-w) ∨ 0 ≤ (-a)+(-2)*g+r+w) := by clear * - far;omega
+  have f29 : (0 ≤ i+r+(-w) ∨ 0 ≤ a+(2)*g+(-r)+(-w)) := by clear * - far;omega
+  have f30 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := _p84x0_dm4s _ _
+  have f31 : 0 ≤ 2+tw := by clear * - tl;omega
+  have f32 : 0 ≤ (-4)*((e-u)/4)+e+tw+(-u) := by clear * - tc;omega
+  have f33 : 0 ≤ 2+ht := by clear * - hl;omega
+  have f34 : (0 ≤ 3+(-g) ∨ (0 ≤ (-5)+g ∨ (0 ≤ (-u) ∨ (0 ≤ (4)*(u/4)+(-u) ∨ (0 ≤ (-2)+(-4)*(u/4)+u ∨ 0 ≤ ht))))) := by clear * - hs;first | omega | (by_contra! tmp;have a0:=hs (by omega) (by omega) (by omega);omega)
+  have f35 : (0 ≤ (-v) ∨ 0 ≤ 1+(-a)) := by clear * - va ii iv vn;first | omega | (by_contra! tmp;have a0:=va (by omega);omega)
+  have f36 : 0 ≤ M+i := by clear * - mr;omega
+  have f37 : (0 ≤ (-1)+(-e) ∨ (0 ≤ (-1)+e ∨ (0 ≤ (-1)+(-i) ∨ (0 ≤ (-1)+i ∨ (0 ≤ 1+(-a) ∨ (0 ≤ (-3)+a ∨ 0 ≤ (-2)+M)))))) := by clear * - me;first | omega | (by_contra! tmp;have a0:=me (by omega) (by omega) (by omega);omega)
+  have f38 : 0 ≤ (-1)+(-8)*(a/2)+(-D)+(-M)+(-64)*(g/8)+(14)*b+e+(9)*g+(-3)*ht+(-66)*i+(-19)*k+(-21)*r+(-6)*tw+(52)*v+(17)*w := by clear * - bad ge;omega
+  have f39 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f40 : (0 ≤ 1+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := _p84x0_ck 1 (-2) _ rfl
+  have f41 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := _p84x0_ck (-2) 1 _ rfl
+  have f42 : (0 ≤ 2+(-(u/2)) ∨ 0 ≤ (-3)+(u/2)) := _p84x0_ck 2 (-3) _ rfl
+  have f43 : (0 ≤ 3+(-k) ∨ 0 ≤ (-4)+k) := _p84x0_ck 3 (-4) _ rfl
+  have f44 : (0 ≤ 1+(-(g/4)) ∨ 0 ≤ (-2)+(g/4)) := _p84x0_ck 1 (-2) _ rfl
+  have f45 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := _p84x0_c1 _
+  have f46 : (0 ≤ 1+(-(u/4)) ∨ 0 ≤ (-2)+(u/4)) := _p84x0_ck 1 (-2) _ rfl
+  have f47 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := _p84x0_c0 _
+  have f48 : (0 ≤ (-(u/4)) ∨ 0 ≤ (-1)+(u/4)) := _p84x0_c1 _
+  have f49 : (0 ≤ (-4)+(-(a/2))+(-2)*((e-u)/4)+(-g)+r ∨ 0 ≤ 3+(a/2)+(2)*((e-u)/4)+g+(-r)) := by clear * - ;omega
+  have f50 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := _p84x0_c1 _
+  exact certf2fc0B (pZB 11 (pZB 5 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/4)) (pZB 4 (pZL M) (pZL (g/8))))) (pZB 8 (pZB 6 (pZL ((r-e)/2)) (pZB 7 (pZL ((e-u)/4)) (pZL (u/4)))) (pZB 9 (pZL (u/2)) (pZB 10 (pZL a) (pZL b))))) (pZB 16 (pZB 13 (pZB 12 (pZL e) (pZL g)) (pZB 14 (pZL ht) (pZB 15 (pZL i) (pZL k)))) (pZB 19 (pZB 17 (pZL r) (pZB 18 (pZL tw) (pZL u))) (pZB 20 (pZL v) (pZB 21 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨f9,⟨f10,f11⟩⟩⟩⟩,⟨⟨⟨f12,⟨f13,f14⟩⟩,⟨f15,⟨f16,f17⟩⟩⟩,⟨⟨f18,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,f24⟩⟩⟩⟩⟩,⟨⟨⟨⟨f25,⟨f26,f27⟩⟩,⟨f28,⟨f29,f30⟩⟩⟩,⟨⟨f31,⟨f32,f33⟩⟩,⟨⟨f34,f35⟩,⟨f36,f37⟩⟩⟩⟩,⟨⟨⟨f38,⟨f39,f40⟩⟩,⟨f41,⟨f42,f43⟩⟩⟩,⟨⟨f44,⟨f45,f46⟩⟩,⟨⟨f47,f48⟩,⟨f49,f50⟩⟩⟩⟩⟩⟩
+ ·have hn:=hn (by omega) (by omega)
   have tn:=tn (by omega) (by omega)
   simp only [if_pos (show 0<g by omega)] at bad
-  have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=_ph_eu1 eu
-  have f6:=_ph_er1 er
-  have f7:=_ph_er2 er
-  have f8:=rn
-  have f9:=_ph_so1 so
-  have f10:=an
-  have f11:=zn
-  have f12:=_ph_d4a gd
-  have f13:=_ph_o1a ord
-  have f14:=_d a
-  have f15:=_ph_d4c gd
-  have f16:=_ph_g4a ge gd
-  have f17:=_ph_g4c ge gd
-  have f18 : 0 <= e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f19 : 0 <= (-u) := by clear * - near;omega
-  have f20 : (0 <= (-a)+(-2)*g+n+r+w \/ 0 <= (-2)*g+i+(2)*n+r) := by clear * - near;omega
-  have f21 : 0 <= D+(-g)+i+r := by clear * - near;omega
-  have f22 : 0 <= (-4)*((e+n)/4)+e+tw := by clear * - tn;omega
-  have f23 : 0 <= 3+(4)*((e+n)/4)+(-e)+(-n) := by clear * - tn;omega
-  have f24 : 0 <= 2+ht+(-n) := by clear * - hn;omega
-  have f25 : (0 <= 3+(-n) \/ 0 <= (-3)+ht) := by clear * - hn;omega
-  have f26 : 0 <= M+i := by clear * - mr;omega
-  have f27 : 0 <= (-1)+(-8)*(a/2)+(-D)+(-M)+(-64)*(g/8)+(14)*b+e+(9)*g+(-3)*ht+(-66)*i+(-19)*k+(-21)*r+(-6)*tw+(52)*v+(17)*w := by clear * - bad ge;omega
-  have f28:=_a (a/2)
-  have f29:=_a ((r-e)/2)
-  have f30:=_b ((e+n)/4)
-  exact certf2fc0T (f 10 (f 5 (f 2 (f 1 (j (a/2)) (j D)) (f 3 (j (g/4)) (f 4 (j M) (j ((e+n)/4))))) (f 7 (f 6 (j (g/8)) (j ((r-e)/2))) (f 8 (j a) (f 9 (j b) (j e))))) (f 15 (f 12 (f 11 (j g) (j ht)) (f 13 (j i) (f 14 (j k) (j n)))) (f 18 (f 16 (j r) (f 17 (j tw) (j u))) (f 19 (j v) (f 20 (j w) (j z)))))) (_zz4 (_zz7 f0 f1 f2 f3 f4 f5 f6) (_zz8 f7 f8 f9 f10 f11 f12 f13 f14) (_zz8 f15 f16 f17 f18 f19 f20 f21 f22) (_zz8 f23 f24 f25 f26 f27 f28 f29 f30))
- .simp only [if_pos (show 0<g by omega)] at bad
-  have f0:=ii
-  have f1:=bn
-  have f2:=_ph_bi1 bi
-  have f3:=vn
-  have f4:=_ph_iv1 iv
-  have f5:=en
-  have f6:=_ph_eu1 eu
-  have f7:=_ph_er1 er
-  have f8:=_ph_er2 er
-  have f9:=_ph_so1 so
-  have f10:=an
-  have f11:=zn
-  have f12:=_ph_d4b gd
-  have f13:=_ph_d4a gd
-  have f14:=_ph_o1a ord
-  have f15:=_ph_o1b ord
-  have f16:=_ph_lo1 lo
-  have f17:=_d u
-  have f18:=_e a
-  have f19:=_d a
-  have f20:=_g u
-  have f21:=_f u
-  have f22:=_ph_d4c gd
-  have f23:=_ph_g4a ge gd
-  have f24:=_ph_g4c ge gd
-  have f25:=_ph_zz zz
-  have f26 : 0 <= e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f27 : 0 <= (-a)+(-2)*g+r+w := by clear * - high;omega
-  have f28 : 0 <= a+(2)*g+(-r)+(-w) := by clear * - high;omega
-  have f29 : 0 <= i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
-  have f30 : 0 <= 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
-  have f31 : (0 <= (-v) \/ 0 <= 1+(-a)) := by clear * - high ii iv vn;omega
-  have f32:=_i e u
-  have f33 : 0 <= 2+tw := by clear * - tl;omega
-  have f34 : 0 <= (-4)*((e-u)/4)+e+tw+(-u) := by clear * - tc;omega
-  have f35 : 0 <= 2+ht := by clear * - hl;omega
-  have f36 : (0 <= (-1)+(-4)*(u/4)+u \/ 0 <= 1+ht) := by clear * - h1;first | omega | (by_contra! tmp;have a0:=h1 (by omega);omega)
-  have f37 : (0 <= 3+(-g) \/ (0 <= (-5)+g \/ (0 <= (-u) \/ (0 <= (4)*(u/4)+(-u) \/ (0 <= (-2)+(-4)*(u/4)+u \/ 0 <= ht))))) := by clear * - hs;first | omega | (by_contra! tmp;have a0:=hs (by omega) (by omega) (by omega);omega)
-  have f38 : 0 <= M+i := by clear * - mr;omega
-  have f39 : (0 <= (-g) \/ (0 <= 2+(-r) \/ (0 <= (-e) \/ (0 <= (-2)+e \/ (0 <= (-1)+a \/ (0 <= (-1)+(-a) \/ (0 <= (-1)+(-i) \/ (0 <= (-1)+i \/ 0 <= (-3)+M)))))))) := by clear * - mt;first | omega | (by_contra! tmp;have a0:=mt (by omega) (by omega) (by omega) (by omega) (by omega);omega)
-  have f40 : (0 <= (-1)+(-e) \/ (0 <= (-1)+e \/ (0 <= (-1)+(-i) \/ (0 <= (-1)+i \/ (0 <= 1+(-a) \/ (0 <= (-3)+a \/ 0 <= (-2)+M)))))) := by clear * - me;first | omega | (by_contra! tmp;have a0:=me (by omega) (by omega) (by omega);omega)
-  have f41 : 0 <= (-1)+(-8)*(a/2)+(-D)+(-M)+(-64)*(g/8)+(14)*b+e+(9)*g+(-3)*ht+(-66)*i+(-19)*k+(-21)*r+(-6)*tw+(52)*v+(17)*w := by clear * - bad ge;omega
-  have f42:=_c 2 (-3) r rfl
-  have f43:=_c 1 (-2) ((r-e)/2) rfl
-  have f44:=_c 1 (-2) (g/4) rfl
-  have f45:=_b (g/8)
-  have f46:=_c 1 (-2) (a/2) rfl
-  have f47:=_b (u/2)
-  have f48:=_c 2 (-3) k rfl
-  have f49:=_a (a/2)
-  have f50:=_c 6 (-7) w rfl
-  have f51:=_b i
-  have f52:=_c 3 (-4) k rfl
-  have f53:=_b (u/4)
-  have f54:=_c (-2) 1 ((e-u)/4) rfl
-  have f55 : (0 <= (-2)+(-(a/2))+(2)*(u/4)+(-g)+r \/ 0 <= 1+(a/2)+(-2)*(u/4)+g+(-r)) := by clear * - ;omega
-  have f56 : (0 <= (-1)+(-((e-u)/4))+(-(u/4)) \/ 0 <= ((e-u)/4)+(u/4)) := by clear * - ;omega
-  have f57:=_c 2 (-3) (g/4) rfl
-  have f58:=_c 3 (-4) (u/4) rfl
-  have f59:=_c 15 (-16) w rfl
-  have f60:=_c 16 (-17) w rfl
-  have f61:=_c 12 (-13) g rfl
-  have f62:=_c 1 (-2) (g/8) rfl
-  have f63:=_c 4 (-5) k rfl
-  have f64:=_c 2 (-3) (u/2) rfl
-  have f65:=_a D
-  have f66:=_c 6 (-7) u rfl
-  have f67:=_b v
-  have f68:=_b a
-  have f69:=_c 3 (-4) ((r-e)/2) rfl
-  exact certf2fc0L (f 11 (f 5 (f 2 (f 1 (j (a/2)) (j D)) (f 3 (j (g/4)) (f 4 (j M) (j (g/8))))) (f 8 (f 6 (j ((r-e)/2)) (f 7 (j ((e-u)/4)) (j (u/4)))) (f 9 (j (u/2)) (f 10 (j a) (j b))))) (f 16 (f 13 (f 12 (j e) (j g)) (f 14 (j ht) (f 15 (j i) (j k)))) (f 19 (f 17 (j r) (f 18 (j tw) (j u))) (f 20 (j v) (f 21 (j w) (j z)))))) (_zz8 (_zz8 f0 f1 f2 f3 f4 f5 f6 f7) (_zz8 f8 f9 f10 f11 f12 f13 f14 ⟨f15,f16⟩) (_zz8 f17 f18 f19 f20 f21 f22 f23 ⟨f24,f25⟩) (_zz8 f26 f27 f28 f29 f30 f31 f32 ⟨f33,f34⟩) (_zz8 f35 f36 f37 f38 f39 f40 f41 f42) (_zz8 f43 f44 f45 f46 f47 f48 f49 ⟨f50,f51⟩) (_zz8 f52 f53 f54 f55 f56 f57 f58 ⟨f59,f60⟩) (_zz8 f61 f62 f63 f64 f65 f66 f67 ⟨f68,f69⟩))
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ r := by clear * - rn;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ z := by clear * - zn;omega
+  have f12 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f13 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f14 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f15 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f16 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f17 : 0 ≤ (-1)+(g/4) := by clear * - ge gd;omega
+  have f18 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
+  have f19 : 0 ≤ (-u) := by clear * - near;omega
+  have f20 : (0 ≤ (-a)+(-2)*g+n+r+w ∨ 0 ≤ (-2)*g+i+(2)*n+r) := by clear * - near;omega
+  have f21 : 0 ≤ D+(-g)+i+r := by clear * - near;omega
+  have f22 : 0 ≤ (-4)*((e+n)/4)+e+tw := by clear * - tn;omega
+  have f23 : 0 ≤ 3+(4)*((e+n)/4)+(-e)+(-n) := by clear * - tn;omega
+  have f24 : 0 ≤ 2+ht+(-n) := by clear * - hn;omega
+  have f25 : (0 ≤ 3+(-n) ∨ 0 ≤ (-3)+ht) := by clear * - hn;omega
+  have f26 : 0 ≤ M+i := by clear * - mr;omega
+  have f27 : 0 ≤ (-1)+(-8)*(a/2)+(-D)+(-M)+(-64)*(g/8)+(14)*b+e+(9)*g+(-3)*ht+(-66)*i+(-19)*k+(-21)*r+(-6)*tw+(52)*v+(17)*w := by clear * - bad ge;omega
+  have f28 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f29 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := _p84x0_c0 _
+  have f30 : (0 ≤ (-((e+n)/4)) ∨ 0 ≤ (-1)+((e+n)/4)) := _p84x0_c1 _
+  exact certf2fc0T (pZB 10 (pZB 5 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/4)) (pZB 4 (pZL M) (pZL ((e+n)/4))))) (pZB 7 (pZB 6 (pZL (g/8)) (pZL ((r-e)/2))) (pZB 8 (pZL a) (pZB 9 (pZL b) (pZL e))))) (pZB 15 (pZB 12 (pZB 11 (pZL g) (pZL ht)) (pZB 13 (pZL i) (pZB 14 (pZL k) (pZL n)))) (pZB 18 (pZB 16 (pZL r) (pZB 17 (pZL tw) (pZL u))) (pZB 19 (pZL v) (pZB 20 (pZL w) (pZL z)))))) ⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨⟨f7,f8⟩,⟨f9,f10⟩⟩,⟨⟨f11,f12⟩,⟨f13,f14⟩⟩⟩⟩,⟨⟨⟨⟨f15,f16⟩,⟨f17,f18⟩⟩,⟨⟨f19,f20⟩,⟨f21,f22⟩⟩⟩,⟨⟨⟨f23,f24⟩,⟨f25,f26⟩⟩,⟨⟨f27,f28⟩,⟨f29,f30⟩⟩⟩⟩⟩
+ ·simp only [if_pos (show 0<g by omega)] at bad
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ e := by clear * - en;omega
+  have f6 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ z := by clear * - zn;omega
+  have f12 : 0 ≤ (-4)*(g/4)+g := by clear * - gd;omega
+  have f13 : 0 ≤ (4)*(g/4)+(-g) := by clear * - gd;omega
+  have f14 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f15 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f16 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f17 : 0 ≤ 1+(2)*(u/2)+(-u) := _p84x0_dm2 _
+  have f18 : 0 ≤ (-2)*(a/2)+a := _p84x0_dp2 _
+  have f19 : 0 ≤ 1+(2)*(a/2)+(-a) := _p84x0_dm2 _
+  have f20 : 0 ≤ (-4)*(u/4)+u := _p84x0_dp4 _
+  have f21 : 0 ≤ 3+(4)*(u/4)+(-u) := _p84x0_dm4 _
+  have f22 : 0 ≤ 1+(-(g/4))+(2)*(g/8) := by clear * - gd;omega
+  have f23 : 0 ≤ (-4)+g := by clear * - ge gd;omega
+  have f24 : 0 ≤ (-1)+(g/4) := by clear * - ge gd;omega
+  have f25 : 0 ≤ (-z) := by clear * - zz;omega
+  have f26 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
+  have f27 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - high;omega
+  have f28 : 0 ≤ a+(2)*g+(-r)+(-w) := by clear * - high;omega
+  have f29 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
+  have f30 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
+  have f31 : (0 ≤ (-v) ∨ 0 ≤ 1+(-a)) := by clear * - high ii iv vn;omega
+  have f32 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := _p84x0_dm4s _ _
+  have f33 : 0 ≤ 2+tw := by clear * - tl;omega
+  have f34 : 0 ≤ (-4)*((e-u)/4)+e+tw+(-u) := by clear * - tc;omega
+  have f35 : 0 ≤ 2+ht := by clear * - hl;omega
+  have f36 : (0 ≤ (-1)+(-4)*(u/4)+u ∨ 0 ≤ 1+ht) := by clear * - h1;first | omega | (by_contra! tmp;have a0:=h1 (by omega);omega)
+  have f37 : (0 ≤ 3+(-g) ∨ (0 ≤ (-5)+g ∨ (0 ≤ (-u) ∨ (0 ≤ (4)*(u/4)+(-u) ∨ (0 ≤ (-2)+(-4)*(u/4)+u ∨ 0 ≤ ht))))) := by clear * - hs;first | omega | (by_contra! tmp;have a0:=hs (by omega) (by omega) (by omega);omega)
+  have f38 : 0 ≤ M+i := by clear * - mr;omega
+  have f39 : (0 ≤ (-g) ∨ (0 ≤ 2+(-r) ∨ (0 ≤ (-e) ∨ (0 ≤ (-2)+e ∨ (0 ≤ (-1)+a ∨ (0 ≤ (-1)+(-a) ∨ (0 ≤ (-1)+(-i) ∨ (0 ≤ (-1)+i ∨ 0 ≤ (-3)+M)))))))) := by clear * - mt;first | omega | (by_contra! tmp;have a0:=mt (by omega) (by omega) (by omega) (by omega) (by omega);omega)
+  have f40 : (0 ≤ (-1)+(-e) ∨ (0 ≤ (-1)+e ∨ (0 ≤ (-1)+(-i) ∨ (0 ≤ (-1)+i ∨ (0 ≤ 1+(-a) ∨ (0 ≤ (-3)+a ∨ 0 ≤ (-2)+M)))))) := by clear * - me;first | omega | (by_contra! tmp;have a0:=me (by omega) (by omega) (by omega);omega)
+  have f41 : 0 ≤ (-1)+(-8)*(a/2)+(-D)+(-M)+(-64)*(g/8)+(14)*b+e+(9)*g+(-3)*ht+(-66)*i+(-19)*k+(-21)*r+(-6)*tw+(52)*v+(17)*w := by clear * - bad ge;omega
+  have f42 : (0 ≤ 2+(-r) ∨ 0 ≤ (-3)+r) := _p84x0_ck 2 (-3) _ rfl
+  have f43 : (0 ≤ 1+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := _p84x0_ck 1 (-2) _ rfl
+  have f44 : (0 ≤ 1+(-(g/4)) ∨ 0 ≤ (-2)+(g/4)) := _p84x0_ck 1 (-2) _ rfl
+  have f45 : (0 ≤ (-(g/8)) ∨ 0 ≤ (-1)+(g/8)) := _p84x0_c1 _
+  have f46 : (0 ≤ 1+(-(a/2)) ∨ 0 ≤ (-2)+(a/2)) := _p84x0_ck 1 (-2) _ rfl
+  have f47 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := _p84x0_c1 _
+  have f48 : (0 ≤ 2+(-k) ∨ 0 ≤ (-3)+k) := _p84x0_ck 2 (-3) _ rfl
+  have f49 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := _p84x0_c0 _
+  have f50 : (0 ≤ 6+(-w) ∨ 0 ≤ (-7)+w) := _p84x0_ck 6 (-7) _ rfl
+  have f51 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := _p84x0_c1 _
+  have f52 : (0 ≤ 3+(-k) ∨ 0 ≤ (-4)+k) := _p84x0_ck 3 (-4) _ rfl
+  have f53 : (0 ≤ (-(u/4)) ∨ 0 ≤ (-1)+(u/4)) := _p84x0_c1 _
+  have f54 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := _p84x0_ck (-2) 1 _ rfl
+  have f55 : (0 ≤ (-2)+(-(a/2))+(2)*(u/4)+(-g)+r ∨ 0 ≤ 1+(a/2)+(-2)*(u/4)+g+(-r)) := by clear * - ;omega
+  have f56 : (0 ≤ (-1)+(-((e-u)/4))+(-(u/4)) ∨ 0 ≤ ((e-u)/4)+(u/4)) := by clear * - ;omega
+  have f57 : (0 ≤ 2+(-(g/4)) ∨ 0 ≤ (-3)+(g/4)) := _p84x0_ck 2 (-3) _ rfl
+  have f58 : (0 ≤ 3+(-(u/4)) ∨ 0 ≤ (-4)+(u/4)) := _p84x0_ck 3 (-4) _ rfl
+  have f59 : (0 ≤ 15+(-w) ∨ 0 ≤ (-16)+w) := _p84x0_ck 15 (-16) _ rfl
+  have f60 : (0 ≤ 16+(-w) ∨ 0 ≤ (-17)+w) := _p84x0_ck 16 (-17) _ rfl
+  have f61 : (0 ≤ 12+(-g) ∨ 0 ≤ (-13)+g) := _p84x0_ck 12 (-13) _ rfl
+  have f62 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := _p84x0_ck 1 (-2) _ rfl
+  have f63 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := _p84x0_ck 4 (-5) _ rfl
+  have f64 : (0 ≤ 2+(-(u/2)) ∨ 0 ≤ (-3)+(u/2)) := _p84x0_ck 2 (-3) _ rfl
+  have f65 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := _p84x0_c0 _
+  have f66 : (0 ≤ 6+(-u) ∨ 0 ≤ (-7)+u) := _p84x0_ck 6 (-7) _ rfl
+  have f67 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := _p84x0_c1 _
+  have f68 : (0 ≤ (-a) ∨ 0 ≤ (-1)+a) := _p84x0_c1 _
+  have f69 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := _p84x0_ck 3 (-4) _ rfl
+  exact certf2fc0L (pZB 11 (pZB 5 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/4)) (pZB 4 (pZL M) (pZL (g/8))))) (pZB 8 (pZB 6 (pZL ((r-e)/2)) (pZB 7 (pZL ((e-u)/4)) (pZL (u/4)))) (pZB 9 (pZL (u/2)) (pZB 10 (pZL a) (pZL b))))) (pZB 16 (pZB 13 (pZB 12 (pZL e) (pZL g)) (pZB 14 (pZL ht) (pZB 15 (pZL i) (pZL k)))) (pZB 19 (pZB 17 (pZL r) (pZB 18 (pZL tw) (pZL u))) (pZB 20 (pZL v) (pZB 21 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,⟨f15,f16⟩⟩⟩⟩⟩,⟨⟨⟨⟨f17,f18⟩,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,⟨f24,f25⟩⟩⟩⟩,⟨⟨⟨f26,f27⟩,⟨f28,f29⟩⟩,⟨⟨f30,f31⟩,⟨f32,⟨f33,f34⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f35,f36⟩,⟨f37,f38⟩⟩,⟨⟨f39,f40⟩,⟨f41,f42⟩⟩⟩,⟨⟨⟨f43,f44⟩,⟨f45,f46⟩⟩,⟨⟨f47,f48⟩,⟨f49,⟨f50,f51⟩⟩⟩⟩⟩,⟨⟨⟨⟨f52,f53⟩,⟨f54,f55⟩⟩,⟨⟨f56,f57⟩,⟨f58,⟨f59,f60⟩⟩⟩⟩,⟨⟨⟨f61,f62⟩,⟨f63,f64⟩⟩,⟨⟨f65,f66⟩,⟨f67,⟨f68,f69⟩⟩⟩⟩⟩⟩⟩
 end ProximityPrize.SubmissionBinaryLower.T60

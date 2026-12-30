@@ -21,28 +21,30 @@ theorem uCRW (small:A73.uz1 ((algebraMap K L).comp emb)) (A:NativeAlphaData s p 
   (num:2^3*J.natDegree=524288+B.den.natDegree)
   (sites:Finset L):
   let U:=alphaY (C A.eta) B.num B.den
+
   let m:=Mass (A.secondG B) U sites
-  m<=(U.natDegree:ℤ) /\
-  (U.natDegree<=25856 \/ 38464<=U.natDegree \/ U.natDegree<=4*B.den.natDegree+1728 \/
-    (25856<=U.natDegree /\ U.natDegree<=38464 /\ 4*B.den.natDegree+1728<=U.natDegree /\
-      5*m<=71546+2*(U.natDegree:ℤ))):=by
+  m≤(U.natDegree:ℤ) ∧
+  (U.natDegree≤25856 ∨ 38464≤U.natDegree ∨ U.natDegree≤4*B.den.natDegree+1728 ∨
+    (25856≤U.natDegree ∧ U.natDegree≤38464 ∧ 4*B.den.natDegree+1728≤U.natDegree ∧
+      5*m≤71546+2*(U.natDegree:ℤ))):=by
  intro U m
  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 3 J e jn en gd ed num sites low3 high3 65536
   (by decide) (udv emb low3 4 (by decide) (by decide +kernel)) split3
  change S.U.natDegree=U.natDegree at dy
- change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
+ change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
  have t:S.U.natDegree=max (32*S.e.natDegree+16) (32*a.natDegree):=f.top
  change B.den.natDegree=8*S.e.natDegree at dz
+
  have sm:=bound _ (f.witness (f.direct S.U.natDegree le_rfl))
- refine ⟨by rw[<-dy];exact sm,?_⟩
- by_cases lo:U.natDegree<=25856
- .exact .inl lo
- by_cases hi:38464<=U.natDegree
- .exact .inr (.inl hi)
- by_cases big:U.natDegree<=4*B.den.natDegree+1728
- .exact .inr (.inr (.inl big))
+ refine ⟨by rw[←dy];exact sm,?_⟩
+ by_cases lo:U.natDegree≤25856
+ ·exact .inl lo
+ by_cases hi:38464≤U.natDegree
+ ·exact .inr (.inl hi)
+ by_cases big:U.natDegree≤4*B.den.natDegree+1728
+ ·exact .inr (.inr (.inl big))
  let q0:=(71546+2*S.U.natDegree)/5
- have safe:S.e.natDegree<=600\/S.e.natDegree+54<=a.natDegree:=by
+ have safe:S.e.natDegree≤600∨S.e.natDegree+54≤a.natDegree:=by
   right
   omega
  have cert:=Frame.uCDd small f (by omega) (by omega) (by omega) safe

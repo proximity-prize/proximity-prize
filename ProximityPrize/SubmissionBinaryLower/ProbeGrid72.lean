@@ -10,15 +10,18 @@ open scoped Classical BigOperators
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
 variable {S:Source F} {B:ℕ}
-theorem probe (no:¬Cut S B) (W:F[X][X]) (wd:W.natDegree<=B)
+-- A low degree identity on all the joint jets extends coefficient by
+-- coefficient to the entire line. Otherwise a single coefficient
+-- already gives a witness with multiplicity one.
+theorem probe (no:¬Cut S B) (W:F[X][X]) (wd:W.natDegree≤B)
  (zero:∀ (R:Type) [CommRing R] [CharP R 2] (σ:F →+* R) (x y:R),
-    y^S.ℓ=0 -> S.J.eval₂ σ x=0 -> S.U.eval₂ σ x=0 -> IsUnit (S.e.eval₂ σ x) ->
+    y^S.ℓ=0 → S.J.eval₂ σ x=0 → S.U.eval₂ σ x=0 → IsUnit (S.e.eval₂ σ x) →
     see σ x y W=0) (i:ℕ):
  (Polynomial.X:F[X])^S.ℓ∣W.coeff i:=by
  apply X_pow_dvd_iff.mpr
  intro k hk
  let T:F[X]:=∑ j∈Finset.range (B+1),C ((W.coeff j).coeff k)*Polynomial.X^j
- have deg:T.natDegree<=B:=by
+ have deg:T.natDegree≤B:=by
   unfold T
   apply natDegree_sum_le_of_forall_le
   intro j hj
@@ -37,14 +40,14 @@ theorem probe (no:¬Cut S B) (W:F[X][X]) (wd:W.natDegree<=B)
   let τ:F →+* A:=z.comp σ
   let V:R[X]:=∑ j∈Finset.range (B+1), (W.coeff j).map σ*C (x^j)
   have div:(Polynomial.X:R[X])^S.ℓ∣V:=by
-   rw[<- Ideal.mem_span_singleton,<- Ideal.Quotient.eq_zero_iff_mem]
+   rw[← Ideal.mem_span_singleton,← Ideal.Quotient.eq_zero_iff_mem]
    change q V=0
    rcases subsingleton_or_nontrivial A with hs|ht
-   .exact Subsingleton.elim _ _
+   ·exact Subsingleton.elim _ _
    letI:Nontrivial A:=ht
    letI:CharP A 2:=charP_of_injective_ringHom τ.injective 2
    have ny:(q Polynomial.X)^S.ℓ=0:=by
-    rw[<-map_pow];exact (Ideal.Quotient.eq_zero_iff_mem).mpr (Ideal.mem_span_singleton_self _)
+    rw[←map_pow];exact (Ideal.Quotient.eq_zero_iff_mem).mpr (Ideal.mem_span_singleton_self _)
    have ev (p:F[X]):p.eval₂ τ (z x)=z (p.eval₂ σ x):=by
     have e:eval₂RingHom τ (z x)=z.comp (eval₂RingHom σ x):=by ext <;> simp[τ]
     exact DFunLike.congr_fun e p
@@ -66,8 +69,8 @@ theorem probe (no:¬Cut S B) (W:F[X][X]) (wd:W.natDegree<=B)
   have co:=X_pow_dvd_iff.mp div k hk
   simp only [V,finsetSum_coeff,coeff_mul_C,coeff_map] at co
   simpa [T] using co
- by_cases e:i<=B
- .have t:=congrArg (fun p:F[X]=>p.coeff i) tn
+ by_cases e:i≤B
+ ·have t:=congrArg (fun p:F[X]=>p.coeff i) tn
   simpa [T,finsetSum_coeff,coeff_C_mul_X_pow,Finset.mem_range,e] using t
  rw[coeff_eq_zero_of_natDegree_lt (show W.natDegree < i by omega),coeff_zero]
 end
@@ -82,29 +85,29 @@ noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
 variable {S:Source F} {B k c r D P:ℕ} {h l p:F[X]}
 variable {ι:Type} [Fintype ι]
-def Test (P:ℕ) (Q₀:ι->F[X]):Prop :=
- ∀ w:ι->F,(Polynomial.X:F[X])^P ∣ ∑i,C (w i)*Q₀ i -> ∀ i,w i=0
+def Test (P:ℕ) (Q₀:ι→F[X]):Prop :=
+ ∀ w:ι→F,(Polynomial.X:F[X])^P ∣ ∑i,C (w i)*Q₀ i → ∀ i,w i=0
 theorem via (no:¬Cut S B)
- (W:ι->F[X][X]) (T:ι->F[X]) (d a b:ℕ)
- (wd:∀i,(W i).natDegree<=c) (td:∀i,(T i).natDegree<=d)
+ (W:ι→F[X][X]) (T:ι→F[X]) (d a b:ℕ)
+ (wd:∀i,(W i).natDegree≤c) (td:∀i,(T i).natDegree≤d)
  (atShift:∀ (R:Type) [CommRing R] [CharP R 2] (σ:F →+* R) (x y:R),
-    y^S.ℓ=0 -> S.J.eval₂ σ x=0 -> S.U.eval₂ σ x=0 -> IsUnit (S.e.eval₂ σ x) ->
+    y^S.ℓ=0 → S.J.eval₂ σ x=0 → S.U.eval₂ σ x=0 → IsUnit (S.e.eval₂ σ x) →
     ∀i,(S.e.eval₂ σ x)^a*(eval₂RingHom σ (x+y)) (T i) =
        (S.e.eval₂ σ x)^b*see σ x y (W i))
  (test:Test S.ℓ (fun i=>(W i).coeff c))
- (cheap:c+k<=B) (pos:0<r) (low:r<=S.ℓ)
+ (cheap:c+k≤B) (pos:0<r) (low:r≤S.ℓ)
  (high:d+k<(B+1)*r) (count:(c+k+1)*r<Fintype.card ι*(k+1)):False:=by
  let V (j:ι × Fin (k+1)):=W j.1*(Polynomial.X+C Polynomial.X)^j.2.val
  let Q (j:ι × Fin (k+1)):=T j.1*Polynomial.X^j.2.val
- have sd:((Polynomial.X:F[X][X])+C Polynomial.X).natDegree<=1:=
+ have sd:((Polynomial.X:F[X][X])+C Polynomial.X).natDegree≤1:=
    natDegree_add_le _ _ |>.trans (max_le natDegree_X.le (by simp))
- have box (j:ι × Fin (k+1)):(V j).natDegree<=c+j.2.val:=
+ have box (j:ι × Fin (k+1)):(V j).natDegree≤c+j.2.val:=
   natDegree_mul_le.trans (Nat.add_le_add (wd _) (by rw[natDegree_pow];simpa using Nat.mul_le_mul_left j.2.val sd))
- have cut (j:ι × Fin (k+1)):(V j).natDegree<=c+k:=(box j).trans (by omega)
+ have cut (j:ι × Fin (k+1)):(V j).natDegree≤c+k:=(box j).trans (by omega)
  obtain ⟨w,wn,z⟩:=vanish V (c+k) r cut (by simpa only [Fintype.card_prod,Fintype.card_fin] using count)
  let Q₀:=∑j,C (C (w j))*V j
  let R₀:=∑j,C (w j)*Q j
- have sy:Q₀.natDegree<=B:=(natDegree_sum_le_of_forall_le _ _ fun j _=>
+ have sy:Q₀.natDegree≤B:=(natDegree_sum_le_of_forall_le _ _ fun j _=>
     (natDegree_C_mul_le _ _).trans (cut j)).trans cheap
  have ev (R:Type) [CommRing R] [CharP R 2] (σ:F →+* R) (x y:R)
   (nil:y^S.ℓ=0) (hj:S.J.eval₂ σ x=0) (hu:S.U.eval₂ σ x=0) (he:IsUnit (S.e.eval₂ σ x)):
@@ -121,7 +124,7 @@ theorem via (no:¬Cut S B)
   by_contra ne
   apply no
   refine ⟨r,pos,R₀,ne,?_,?_⟩
-  .apply lt_of_le_of_lt _ high
+  ·apply lt_of_le_of_lt _ high
    apply natDegree_sum_le_of_forall_le
    intro i _
    refine (natDegree_C_mul_le _ _).trans (natDegree_mul_le.trans (Nat.add_le_add (td _) ?_))
@@ -133,25 +136,25 @@ theorem via (no:¬Cut S B)
   apply probe no Q₀ sy _ n
   intro R _ _ σ x y nil hj hu he
   apply (he.pow b).mul_right_inj.mp
-  rw[mul_zero,<-ev R σ x y nil hj hu he,rz,map_zero,mul_zero]
- have all (t:Fin (k+1)) (up:∀i:ι,∀u:Fin (k+1),t.val<u.val->w (i,u)=0):
+  rw[mul_zero,←ev R σ x y nil hj hu he,rz,map_zero,mul_zero]
+ have all (t:Fin (k+1)) (up:∀i:ι,∀u:Fin (k+1),t.val<u.val→w (i,u)=0):
     ∀i,w (i,t)=0:=by
   have eq:Q₀.coeff (c+t.val)=∑i:ι,C (w (i,t))*(W i).coeff c:=by
    unfold Q₀
    rw[Fintype.sum_prod_type,finsetSum_coeff]
    refine Finset.sum_congr rfl fun i _=>?_
    rw[finsetSum_coeff,Finset.sum_eq_single t]
-   .rw[coeff_C_mul]
+   ·rw[coeff_C_mul]
     unfold V
     rw[coeff_mul_add_eq_of_natDegree_le (wd i) (by rw[natDegree_pow];simpa using Nat.mul_le_mul_left t.val sd)]
     have q:=coeff_pow_of_natDegree_le (m:=t.val) sd
     simp at q
     dsimp only
     rw[q,mul_one]
-   .intro u _ ne
+   ·intro u _ ne
     rw[coeff_C_mul]
     rcases lt_or_gt_of_ne (Fin.val_ne_of_ne ne) with l|g
-    .rw[coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt (box (i,u)) (by dsimp;omega)),mul_zero]
+    ·rw[coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt (box (i,u)) (by dsimp;omega)),mul_zero]
     rw[up i u g,map_zero,zero_mul]
    simp
   exact test (fun i=>w (i,t)) (eq ▸ vanishY _)

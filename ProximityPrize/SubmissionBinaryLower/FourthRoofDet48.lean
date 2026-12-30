@@ -21,43 +21,43 @@ theorem uAi1 {D:ubN} (S:ubh D) {ix:ℕ} (H:uj3 D ix)
   {p q r:K[X]} (det_ne:p^2+q*r≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative):
-  ((p^2+q*r).natDegree:ℤ)+max (2*(ix:ℤ)) (max 0 (spatialDegree (planeValue S)-wY))<=
+  ((p^2+q*r).natDegree:ℤ)+max (2*(ix:ℤ)) (max 0 (spatialDegree (planeValue S)-wY))≤
    2*(D.W_F:ℤ)+1-6*wY-3*ix:=by
  let ε:=max (2*(ix:ℤ)) (max 0 (spatialDegree (planeValue S)-wY))
- change ((p^2+q*r).natDegree:ℤ)+ε<=_
+ change ((p^2+q*r).natDegree:ℤ)+ε≤_
  have eps (u:K[X]) (i j:Fin 3) (un:u≠0) (sq:u^2=(D.gj i*D.gj j).derivative):=
   uA9x S H i j u un sq
- have pBound:p=0\/(2*(p.natDegree:ℤ)+ε<=2*(D.W_F:ℤ)+1-6*wY-3*ix):=by
+ have pBound:p=0∨(2*(p.natDegree:ℤ)+ε≤2*(D.W_F:ℤ)+1-6*wY-3*ix):=by
   by_cases z:p=0
-  .exact Or.inl z
+  ·exact Or.inl z
   right
   have h:=eps p 2 0 z p2
-  change 2*(p.natDegree:ℤ)+2*(2:ℤ)*ix+2*(0:ℤ)*ix+ε<=2*(D.W_F:ℤ)+1-2*(2:ℤ)*wY-2*(0:ℤ)*wY-2*wY+ix at h
+  change 2*(p.natDegree:ℤ)+2*(2:ℤ)*ix+2*(0:ℤ)*ix+ε≤2*(D.W_F:ℤ)+1-2*(2:ℤ)*wY-2*(0:ℤ)*wY-2*wY+ix at h
   linarith only[h]
- have qrBound:q*r=0\/(((q.natDegree:ℤ)+r.natDegree)+ε<=2*(D.W_F:ℤ)+1-6*wY-3*ix):=by
+ have qrBound:q*r=0∨(((q.natDegree:ℤ)+r.natDegree)+ε≤2*(D.W_F:ℤ)+1-6*wY-3*ix):=by
   by_cases z:q*r=0
-  .exact Or.inl z
+  ·exact Or.inl z
   right
   have hq:=eps q 2 1 (left_ne_zero_of_mul z) q2
   have hr:=eps r 1 0 (right_ne_zero_of_mul z) r2
-  change 2*(q.natDegree:ℤ)+2*(2:ℤ)*ix+2*(1:ℤ)*ix+ε<=2*(D.W_F:ℤ)+1-2*(2:ℤ)*wY-2*(1:ℤ)*wY-2*wY+ix at hq
-  change 2*(r.natDegree:ℤ)+2*(1:ℤ)*ix+2*(0:ℤ)*ix+ε<=2*(D.W_F:ℤ)+1-2*(1:ℤ)*wY-2*(0:ℤ)*wY-2*wY+ix at hr
+  change 2*(q.natDegree:ℤ)+2*(2:ℤ)*ix+2*(1:ℤ)*ix+ε≤2*(D.W_F:ℤ)+1-2*(2:ℤ)*wY-2*(1:ℤ)*wY-2*wY+ix at hq
+  change 2*(r.natDegree:ℤ)+2*(1:ℤ)*ix+2*(0:ℤ)*ix+ε≤2*(D.W_F:ℤ)+1-2*(1:ℤ)*wY-2*(0:ℤ)*wY-2*wY+ix at hr
   linarith only[hq,hr]
- have sumBound:((p^2+q*r).natDegree:ℤ)+ε<=2*(D.W_F:ℤ)+1-6*wY-3*ix:=by
+ have sumBound:((p^2+q*r).natDegree:ℤ)+ε≤2*(D.W_F:ℤ)+1-6*wY-3*ix:=by
   rcases pBound with z|h<;>rcases qrBound with e|k
-  .exact False.elim (det_ne (by rw[z,e,zero_pow (by decide:(2:ℕ)≠0),zero_add]))
-  .rw[z,zero_pow (by decide:(2:ℕ)≠0),zero_add]
-   have b:((q*r).natDegree:ℤ)<=(q.natDegree:ℤ)+r.natDegree:=by exact_mod_cast natDegree_mul_le
+  ·exact False.elim (det_ne (by rw[z,e,zero_pow (by decide:(2:ℕ)≠0),zero_add]))
+  ·rw[z,zero_pow (by decide:(2:ℕ)≠0),zero_add]
+   have b:((q*r).natDegree:ℤ)≤(q.natDegree:ℤ)+r.natDegree:=by exact_mod_cast natDegree_mul_le
    linarith only[b,k]
-  .rw[e,add_zero,natDegree_pow]
+  ·rw[e,add_zero,natDegree_pow]
    push_cast
    linarith only[h]
-  .have l:((p^2+q*r).natDegree:ℤ)<= max (2*(p.natDegree:ℤ)) ((q.natDegree:ℤ)+r.natDegree):=by
+  ·have l:((p^2+q*r).natDegree:ℤ)≤ max (2*(p.natDegree:ℤ)) ((q.natDegree:ℤ)+r.natDegree):=by
     exact_mod_cast (natDegree_add_le _ _).trans (max_le_max (by rw[natDegree_pow]) natDegree_mul_le)
-   have le:((p^2+q*r).natDegree:ℤ)+ε<=
+   have le:((p^2+q*r).natDegree:ℤ)+ε≤
      max (2*(p.natDegree:ℤ)) ((q.natDegree:ℤ)+r.natDegree)+ε:=
     add_le_add l le_rfl
-   rw[<-max_add_add_right] at le
+   rw[←max_add_add_right] at le
    exact le.trans (max_le h k)
  exact sumBound
 theorem uCaz {D:ubN} (S:ubh D) {ix:ℕ} (H:uj3 D ix)
@@ -65,7 +65,7 @@ theorem uCaz {D:ubN} (S:ubh D) {ix:ℕ} (H:uj3 D ix)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative):
   spatialDegree (((planeMap p)^2+planeMap q*planeMap r)/(planeMap Ndom)^2)+
-   max (2*(ix:ℤ)) (max 0 (spatialDegree (planeValue S)-wY))+3*ix+5<=2*((D.W_F:ℤ)+1-5*wY):=by
+   max (2*(ix:ℤ)) (max 0 (spatialDegree (planeValue S)-wY))+3*ix+5≤2*((D.W_F:ℤ)+1-5*wY):=by
  have eq:((planeMap p)^2+planeMap q*planeMap r)/(planeMap Ndom)^2=
    planeMap (p^2+q*r)/(planeMap Ndom)^2:=by simp only[map_add,map_mul,map_pow]
  have det_ne:p^2+q*r≠0:=fun h=> nonzero (by rw[eq,h,map_zero,zero_div])

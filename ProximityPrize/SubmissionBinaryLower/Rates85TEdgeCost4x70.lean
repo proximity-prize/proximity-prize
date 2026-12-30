@@ -271,21 +271,23 @@ theorem Aph:ucx.ucv 17 Apg=true:=by decide +kernel
 end
 end ProximityPrize.SubmissionBinaryLower.uAoZ
 open ProximityPrize.SubmissionBinaryLower.uAoZ
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f1 -> q1
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f11 -> q11
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f2 -> q2
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f3 -> q3
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f4 -> q4
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f5 -> q5
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f6 -> q6
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f7 -> q7
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f8 -> q8
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f9 -> q9
-open ProximityPrize.SubmissionBinaryLower.ucx renaming f14 -> w14
-open ProximityPrize.SubmissionBinaryLower.ucx renaming f15 -> w15
-open ProximityPrize.SubmissionBinaryLower.ucx renaming f16 -> w16
-open ProximityPrize.SubmissionBinaryLower.ucx renaming f17 -> w17
-open ProximityPrize.SubmissionBinaryLower.ucx renaming f18 -> w18
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f1 → q1
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f11 → q11
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f2 → q2
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f3 → q3
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f4 → q4
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f5 → q5
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f6 → q6
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f7 → q7
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f8 → q8
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f9 → q9
+open ProximityPrize.SubmissionBinaryLower.ucx renaming f14 → w14
+open ProximityPrize.SubmissionBinaryLower.ucx renaming f15 → w15
+open ProximityPrize.SubmissionBinaryLower.ucx renaming f16 → w16
+open ProximityPrize.SubmissionBinaryLower.ucx renaming f17 → w17
+open ProximityPrize.SubmissionBinaryLower.ucx renaming f18 → w18
+
+
 section
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option autoImplicit false
@@ -293,7 +295,7 @@ set_option maxHeartbeats 70000000
 set_option maxRecDepth 7200
 theorem uBRk:MixRules62 .skip 32 ⟨3297687331909360588969451136,3297687331909360588969451136,-5898310685107628602897352064,598910973725664814630120208,2350244368828149486818555824,-2949155342553814301448676032,-749657815183310835617470384,0,333228165618609309934891216,5898310685107628602897352064,80029327682241932560054272,117900348817588561360794240,-1104317287239461175327752672,0,86191401389950028096441960,2919884197939389348948247,83421336565093654988348899⟩ 0:=by
  constructor
- .intro k r e w a H c b v i p T u z L xT yT yW h lev hb0 hz cost mix
+ ·intro k r e w a H c b v i p T u z L xT yT yW h lev hb0 hz cost mix
   norm_num[ubJ] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
@@ -315,47 +317,47 @@ theorem uBRk:MixRules62 .skip 32 ⟨3297687331909360588969451136,329768733190936
   change Zero45 _ _ _ _ _ at cost
   refine LB fun J=>?_
   rcases cost with ⟨l,o,y0,i1⟩|⟨l,o⟩|⟨l,o⟩|⟨l,o⟩|⟨l,o⟩
-  .exact w14 AoX 0 J l erz ezr m v0 v3 u6 un o y0 i1
-  .rcases h.noGPay with c0|⟨c0,d0⟩|c0
-   .rcases h.ucJ with ⟨j,g0⟩|⟨j,g0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩
-    .rcases h.cash67 with x|⟨x,j0⟩;exact q1 Afw 1 x j;exact w15 Ao3 0 J ezr u0 y az c0 m u9 j0 erz n t o v3 l
-    .exact w15 Ao3 1 J u7 h.so u3 d m h.b0 g0 v3 j ut n t o c0 l
-    .rcases h.ucM with x|x|x|x|⟨x,j0⟩|x|x|x;exact q1 Afw 0 x j;exact q3 AfA 1 x g0;exact w15 AoZ 0 J h0 ezr y erz m u9 l0 u6 un n t o x l;exact w15 AoZ 1 J x erz d m u9 y j ut n t o u3 l;exact w15 Ao3 2 J u3 d u7 m ezr erz j0 u0 ut n t o y l;exact w15 AoZ 2 J x d u7 ezr erz m y l0 j ut n t o l;exact w15 Ao3 3 J x erz ezr u3 m y u6 d n t o u7 l;exact w15 Ao3 4 J x erz ezr u3 m y u7 u6 n t o d l
-    .rcases h.vCases with x|⟨x,j0,r0,n0,c1,d1⟩
-     .rcases h.zero66 with e0|e0|e0|e0;exact q1 Afw 0 e0 j;exact q3 AfA 0 g0 e0;rcases h.ucM with s|s|s|s|⟨s,t0⟩|s|s|s;exact q1 Afw 0 s j;exact q3 AfA 0 g0 s;exact w15 Ao3 5 J h0 u0 u6 m ezr erz un c0 y n t o s l;exact w15 Ao3 6 J s u9 u3 ut m d j erz n t o y l;exact w15 Ao3 7 J u3 t0 d y m ezr erz j ut n t o u0 l;exact w15 Ao3 8 J s y h0 u0 m x erz j ut n t o d l;exact w15 Ao3 9 J s y erz u0 m ezr u3 j ut n t o d l;exact w15 Ao3 10 J s y u3 u0 m ezr erz j ut n t o d l;exact w15 Ao3 11 J h0 e0 ez c0 m d l0 x j ut n t o l
-     .obtain ⟨ve,vr,vw,_⟩:=hz.hv x
+  ·exact w14 AoX 0 J l erz ezr m v0 v3 u6 un o y0 i1
+  ·rcases h.noGPay with c0|⟨c0,d0⟩|c0
+   ·rcases h.ucJ with ⟨j,g0⟩|⟨j,g0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩
+    ·rcases h.cash67 with x|⟨x,j0⟩;exact q1 Afw 1 x j;exact w15 Ao3 0 J ezr u0 y az c0 m u9 j0 erz n t o v3 l
+    ·exact w15 Ao3 1 J u7 h.so u3 d m h.b0 g0 v3 j ut n t o c0 l
+    ·rcases h.ucM with x|x|x|x|⟨x,j0⟩|x|x|x;exact q1 Afw 0 x j;exact q3 AfA 1 x g0;exact w15 AoZ 0 J h0 ezr y erz m u9 l0 u6 un n t o x l;exact w15 AoZ 1 J x erz d m u9 y j ut n t o u3 l;exact w15 Ao3 2 J u3 d u7 m ezr erz j0 u0 ut n t o y l;exact w15 AoZ 2 J x d u7 ezr erz m y l0 j ut n t o l;exact w15 Ao3 3 J x erz ezr u3 m y u6 d n t o u7 l;exact w15 Ao3 4 J x erz ezr u3 m y u7 u6 n t o d l
+    ·rcases h.vCases with x|⟨x,j0,r0,n0,c1,d1⟩
+     ·rcases h.zero66 with e0|e0|e0|e0;exact q1 Afw 0 e0 j;exact q3 AfA 0 g0 e0;rcases h.ucM with s|s|s|s|⟨s,t0⟩|s|s|s;exact q1 Afw 0 s j;exact q3 AfA 0 g0 s;exact w15 Ao3 5 J h0 u0 u6 m ezr erz un c0 y n t o s l;exact w15 Ao3 6 J s u9 u3 ut m d j erz n t o y l;exact w15 Ao3 7 J u3 t0 d y m ezr erz j ut n t o u0 l;exact w15 Ao3 8 J s y h0 u0 m x erz j ut n t o d l;exact w15 Ao3 9 J s y erz u0 m ezr u3 j ut n t o d l;exact w15 Ao3 10 J s y u3 u0 m ezr erz j ut n t o d l;exact w15 Ao3 11 J h0 e0 ez c0 m d l0 x j ut n t o l
+     ·obtain ⟨ve,vr,vw,_⟩:=hz.hv x
       exact q7 AfI 9 vr y c0 l0 x d vw l
-    .exact w15 AoZ 3 J h0 d ez u7 m erz l0 j ut n t o u0 l
-    .rcases h.vCases with x|⟨x,j0,r0,n0,c1,d1⟩
-     .rcases h.ufO j g0 with ⟨e0,alignedPay⟩|⟨⟨e0,s0⟩,alignedPay⟩|⟨e0,alignedPay⟩|⟨e0,alignedPay⟩|⟨e0,alignedPay⟩;rcases alignedPay with s|s;exact w15 Ao3 12 J h0 e0 re s m ezr x c0 ut n t o u0 l;exact w15 Ao3 13 J s y u7 u3 m j erz ut n t o d l;rcases alignedPay with s|⟨s,t0⟩;exact w15 Ao3 14 J h0 s c0 e0 y m ezr u6 un n t o u0 l;exact w15 Ao3 15 J erz d u3 y m ezr t0 u0 u7 n t o ut l;exact w15 AoZ 4 J h0 e0 y ezr m erz d u0 j ut n t o l;rcases alignedPay with s|s;exact w15 Ao3 16 J h0 e0 y u0 m ezr c0 u6 un n t o s l;exact w15 AoZ 5 J s ezr y d m erz u3 u0 j ut n t o l;rcases alignedPay with s|s;exact w15 Ao3 17 J h0 e0 u6 un m y c0 ezr u0 n t o s l;exact w15 AoZ 6 J s ezr d m erz u3 u0 j ut n t o y l
-     .obtain ⟨ve,vr,vw,_⟩:=hz.hv x
+    ·exact w15 AoZ 3 J h0 d ez u7 m erz l0 j ut n t o u0 l
+    ·rcases h.vCases with x|⟨x,j0,r0,n0,c1,d1⟩
+     ·rcases h.ufO j g0 with ⟨e0,alignedPay⟩|⟨⟨e0,s0⟩,alignedPay⟩|⟨e0,alignedPay⟩|⟨e0,alignedPay⟩|⟨e0,alignedPay⟩;rcases alignedPay with s|s;exact w15 Ao3 12 J h0 e0 re s m ezr x c0 ut n t o u0 l;exact w15 Ao3 13 J s y u7 u3 m j erz ut n t o d l;rcases alignedPay with s|⟨s,t0⟩;exact w15 Ao3 14 J h0 s c0 e0 y m ezr u6 un n t o u0 l;exact w15 Ao3 15 J erz d u3 y m ezr t0 u0 u7 n t o ut l;exact w15 AoZ 4 J h0 e0 y ezr m erz d u0 j ut n t o l;rcases alignedPay with s|s;exact w15 Ao3 16 J h0 e0 y u0 m ezr c0 u6 un n t o s l;exact w15 AoZ 5 J s ezr y d m erz u3 u0 j ut n t o l;rcases alignedPay with s|s;exact w15 Ao3 17 J h0 e0 u6 un m y c0 ezr u0 n t o s l;exact w15 AoZ 6 J s ezr d m erz u3 u0 j ut n t o y l
+     ·obtain ⟨ve,vr,vw,_⟩:=hz.hv x
       exact q7 AfI 10 vw y c0 x vr l0 d l
-    .rcases h.vCases with x|⟨x,j0,r0,n0,c1,d1⟩
-     .rcases h.zero66 with e0|e0|e0|e0;exact q1 Afw 0 e0 j;exact q3 AfA 0 g0 e0;rcases h.ufO j g0 with ⟨s,alignedPay⟩|⟨⟨s,t0⟩,alignedPay⟩|⟨s,alignedPay⟩|⟨s,alignedPay⟩|⟨s,alignedPay⟩;rcases alignedPay with f0|f0;exact w15 Ao5 0 J h0 erz f0 x m ut re c0 ezr n t o u0 l;exact w15 Ao5 1 J f0 ut u3 m j erz u7 y n t o d l;rcases alignedPay with f0|⟨f0,x0⟩;exact w15 Ao5 2 J h0 erz u0 y m ezr c0 u6 un n t o f0 l;exact w15 Ao5 3 J x0 ut u3 y m ezr d u0 u7 n t o erz l;exact w15 AoZ 7 J h0 s y m erz d u0 j ut n t o u9 l;rcases alignedPay with f0|f0;exact w15 AoZ 8 J h0 erz y u0 m ezr c0 u6 un n t o f0 l;exact w15 AoZ 9 J u3 f0 y m erz d u0 j ut n t o ezr l;rcases alignedPay with f0|f0;exact w15 AoZ 8 J h0 erz y u0 m ezr c0 u6 un n t o f0 l;exact w15 AoZ 10 J u3 f0 y m erz d u0 j ut n t o ezr l;exact w15 Ao5 4 J h0 ez l0 c0 m x e0 erz j ut n t o l
-     .obtain ⟨ve,vr,vw,_⟩:=hz.hv x
+    ·rcases h.vCases with x|⟨x,j0,r0,n0,c1,d1⟩
+     ·rcases h.zero66 with e0|e0|e0|e0;exact q1 Afw 0 e0 j;exact q3 AfA 0 g0 e0;rcases h.ufO j g0 with ⟨s,alignedPay⟩|⟨⟨s,t0⟩,alignedPay⟩|⟨s,alignedPay⟩|⟨s,alignedPay⟩|⟨s,alignedPay⟩;rcases alignedPay with f0|f0;exact w15 Ao5 0 J h0 erz f0 x m ut re c0 ezr n t o u0 l;exact w15 Ao5 1 J f0 ut u3 m j erz u7 y n t o d l;rcases alignedPay with f0|⟨f0,x0⟩;exact w15 Ao5 2 J h0 erz u0 y m ezr c0 u6 un n t o f0 l;exact w15 Ao5 3 J x0 ut u3 y m ezr d u0 u7 n t o erz l;exact w15 AoZ 7 J h0 s y m erz d u0 j ut n t o u9 l;rcases alignedPay with f0|f0;exact w15 AoZ 8 J h0 erz y u0 m ezr c0 u6 un n t o f0 l;exact w15 AoZ 9 J u3 f0 y m erz d u0 j ut n t o ezr l;rcases alignedPay with f0|f0;exact w15 AoZ 8 J h0 erz y u0 m ezr c0 u6 un n t o f0 l;exact w15 AoZ 10 J u3 f0 y m erz d u0 j ut n t o ezr l;exact w15 Ao5 4 J h0 ez l0 c0 m x e0 erz j ut n t o l
+     ·obtain ⟨ve,vr,vw,_⟩:=hz.hv x
       exact q7 AfI 11 y c0 x vr vw l0 d l
-   .rcases h.cash67 with j|⟨j,g0⟩;exact q1 Afw 1 j c0;exact w15 Ao5 5 J v6 u0 y ezr m u9 g0 erz v3 n t o av l
-   .rcases h.ucJ with ⟨j,g0⟩|⟨j,g0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩
-    .rcases h.cash67 with x|⟨x,j0⟩;exact q1 Afw 1 x j;exact w15 Ao5 6 J c0 ezr u7 az m u9 j0 erz d n t o av l
-    .exact w15 Ao5 7 J c0 u3 ez ezr d m g0 u6 n t o v0 l
-    .rcases h.ucM with x|x|x|x|⟨x,j0⟩|x|x|x;exact q1 Afw 0 x j;exact q3 AfA 0 g0 x;exact w15 AoZ 0 J h0 ezr y erz m u9 l0 u6 un n t o x l;exact w15 AoZ 1 J x erz d m u9 y j ut n t o u3 l;exact w15 Ao5 8 J x erz d m u6 u3 j0 ezr un n t o y l;exact w15 AoZ 2 J x d u7 ezr erz m y l0 j ut n t o l;exact w15 Ao5 9 J x d u6 m y u7 erz ezr n t o u3 l;exact w15 Ao5 10 J x d u3 erz u7 m y u6 n t o ezr l
-    .rcases h.vCases with x|⟨x,j0,r0,n0,c1,d1⟩
-     .rcases h.zero66 with e0|e0|e0|e0;exact q1 Afw 0 e0 j;exact q3 AfA 0 g0 e0;rcases h.ucM with s|s|s|s|⟨s,t0⟩|s|s|s;exact q1 Afw 0 s j;exact q3 AfA 0 g0 s;rcases h.zero67 with f0|f0|f0|⟨f0,x0⟩|f0|f0|f0;exact q1 Afw 0 f0 j;exact q3 AfA 1 f0 g0;exact w15 Ao5 11 J h0 u0 y erz m ezr f0 u6 u7 n t o s l;exact w15 Ao5 12 J h0 x0 y u0 m ezr erz u6 un n t o s l;exact w15 Ao5 13 J h0 f0 y u0 m ezr erz u6 un n t o s l;exact w15 Ao5 14 J f0 u0 y erz m ezr h0 u6 un n t o s l;exact w15 Ao5 15 J f0 y h0 u0 m ezr erz u6 un n t o s l;exact w15 Ao5 16 J s u7 y m erz u3 j ut n t o d l;exact w15 Ao5 17 J u3 t0 erz y m ezr d j ut n t o u0 l;exact w15 Ao5 18 J s erz y h0 m ezr d u7 ut n t o u0 l;exact w15 Ao5 19 J s erz y d m ezr u3 j ut n t o u0 l;exact w15 Ao5 20 J s y u3 erz m ezr d j ut n t o u0 l;exact w15 Ao5 21 J h0 e0 h.q.he.2 erz m x v0 j ut n t o re l
-     .obtain ⟨ve,vr,vw,_⟩:=hz.hv x
+   ·rcases h.cash67 with j|⟨j,g0⟩;exact q1 Afw 1 j c0;exact w15 Ao5 5 J v6 u0 y ezr m u9 g0 erz v3 n t o av l
+   ·rcases h.ucJ with ⟨j,g0⟩|⟨j,g0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩|⟨j,g0,l0,h0⟩
+    ·rcases h.cash67 with x|⟨x,j0⟩;exact q1 Afw 1 x j;exact w15 Ao5 6 J c0 ezr u7 az m u9 j0 erz d n t o av l
+    ·exact w15 Ao5 7 J c0 u3 ez ezr d m g0 u6 n t o v0 l
+    ·rcases h.ucM with x|x|x|x|⟨x,j0⟩|x|x|x;exact q1 Afw 0 x j;exact q3 AfA 0 g0 x;exact w15 AoZ 0 J h0 ezr y erz m u9 l0 u6 un n t o x l;exact w15 AoZ 1 J x erz d m u9 y j ut n t o u3 l;exact w15 Ao5 8 J x erz d m u6 u3 j0 ezr un n t o y l;exact w15 AoZ 2 J x d u7 ezr erz m y l0 j ut n t o l;exact w15 Ao5 9 J x d u6 m y u7 erz ezr n t o u3 l;exact w15 Ao5 10 J x d u3 erz u7 m y u6 n t o ezr l
+    ·rcases h.vCases with x|⟨x,j0,r0,n0,c1,d1⟩
+     ·rcases h.zero66 with e0|e0|e0|e0;exact q1 Afw 0 e0 j;exact q3 AfA 0 g0 e0;rcases h.ucM with s|s|s|s|⟨s,t0⟩|s|s|s;exact q1 Afw 0 s j;exact q3 AfA 0 g0 s;rcases h.zero67 with f0|f0|f0|⟨f0,x0⟩|f0|f0|f0;exact q1 Afw 0 f0 j;exact q3 AfA 1 f0 g0;exact w15 Ao5 11 J h0 u0 y erz m ezr f0 u6 u7 n t o s l;exact w15 Ao5 12 J h0 x0 y u0 m ezr erz u6 un n t o s l;exact w15 Ao5 13 J h0 f0 y u0 m ezr erz u6 un n t o s l;exact w15 Ao5 14 J f0 u0 y erz m ezr h0 u6 un n t o s l;exact w15 Ao5 15 J f0 y h0 u0 m ezr erz u6 un n t o s l;exact w15 Ao5 16 J s u7 y m erz u3 j ut n t o d l;exact w15 Ao5 17 J u3 t0 erz y m ezr d j ut n t o u0 l;exact w15 Ao5 18 J s erz y h0 m ezr d u7 ut n t o u0 l;exact w15 Ao5 19 J s erz y d m ezr u3 j ut n t o u0 l;exact w15 Ao5 20 J s y u3 erz m ezr d j ut n t o u0 l;exact w15 Ao5 21 J h0 e0 h.q.he.2 erz m x v0 j ut n t o re l
+     ·obtain ⟨ve,vr,vw,_⟩:=hz.hv x
       exact w15 Ao5 22 J h0 vr ez erz m v0 d uv ut n t o j0 l
-    .exact w15 AoZ 3 J h0 d ez u7 m erz l0 j ut n t o u0 l
-    .rcases h.vCases with x|⟨x,j0,r0,n0,c1,d1⟩
-     .rcases h.ufO j g0 with ⟨e0,alignedPay⟩|⟨⟨e0,s0⟩,alignedPay⟩|⟨e0,alignedPay⟩|⟨e0,alignedPay⟩|⟨e0,alignedPay⟩;rcases alignedPay with s|s;exact w15 Ao5 23 J h0 ezr ut y m e0 u0 j erz n t o s l;exact w15 AoZ 11 J s u3 ez y m u7 erz j ut n t o l;rcases alignedPay with s|⟨s,t0⟩;exact w15 Ao5 24 J s s0 u0 e0 erz m ezr u6 un n t o y l;exact w15 Ao5 25 J d t0 u3 erz m ezr u6 u7 n t o y l;exact w15 AoZ 4 J h0 e0 y ezr m erz d u0 j ut n t o l;rcases alignedPay with s|s;exact w15 Ao5 26 J h0 e0 y u0 m ezr erz u6 un n t o s l;exact w15 AoZ 5 J s ezr y d m erz u3 u0 j ut n t o l;rcases alignedPay with s|s;exact w15 Ao5 27 J h0 e0 u6 un m y erz ezr u0 n t o s l;exact w15 AoZ 6 J s ezr d m erz u3 u0 j ut n t o y l
-     .obtain ⟨ve,vr,vw,_⟩:=hz.hv x
+    ·exact w15 AoZ 3 J h0 d ez u7 m erz l0 j ut n t o u0 l
+    ·rcases h.vCases with x|⟨x,j0,r0,n0,c1,d1⟩
+     ·rcases h.ufO j g0 with ⟨e0,alignedPay⟩|⟨⟨e0,s0⟩,alignedPay⟩|⟨e0,alignedPay⟩|⟨e0,alignedPay⟩|⟨e0,alignedPay⟩;rcases alignedPay with s|s;exact w15 Ao5 23 J h0 ezr ut y m e0 u0 j erz n t o s l;exact w15 AoZ 11 J s u3 ez y m u7 erz j ut n t o l;rcases alignedPay with s|⟨s,t0⟩;exact w15 Ao5 24 J s s0 u0 e0 erz m ezr u6 un n t o y l;exact w15 Ao5 25 J d t0 u3 erz m ezr u6 u7 n t o y l;exact w15 AoZ 4 J h0 e0 y ezr m erz d u0 j ut n t o l;rcases alignedPay with s|s;exact w15 Ao5 26 J h0 e0 y u0 m ezr erz u6 un n t o s l;exact w15 AoZ 5 J s ezr y d m erz u3 u0 j ut n t o l;rcases alignedPay with s|s;exact w15 Ao5 27 J h0 e0 u6 un m y erz ezr u0 n t o s l;exact w15 AoZ 6 J s ezr d m erz u3 u0 j ut n t o y l
+     ·obtain ⟨ve,vr,vw,_⟩:=hz.hv x
       exact w15 Ao5 28 J h0 c0 ez d m v0 vr uv ut n t o j0 l
-    .rcases h.vCases with x|⟨x,j0,r0,n0,c1,d1⟩
-     .rcases h.ufO j g0 with ⟨e0,alignedPay⟩|⟨⟨e0,s0⟩,alignedPay⟩|⟨e0,alignedPay⟩|⟨e0,alignedPay⟩|⟨e0,alignedPay⟩;rcases alignedPay with s|s;exact w15 Ao5 29 J h0 ezr ut y m e0 u0 j erz n t o s l;exact w15 AoZ 11 J s u3 ez y m u7 erz j ut n t o l;rcases alignedPay with s|⟨s,t0⟩;exact w15 Ao5 30 J h0 s0 u0 y m ezr erz u6 un n t o s l;exact w15 Ao5 31 J t0 u3 y m ezr erz u6 u7 n t o d l;exact w15 AoZ 7 J h0 e0 y m erz d u0 j ut n t o u9 l;rcases alignedPay with s|s;exact w15 Ao7 0 J h0 e0 y u0 m ezr erz u6 un n t o s l;exact w15 AoZ 9 J u3 s y m erz d u0 j ut n t o ezr l;rcases alignedPay with s|s;exact w15 Ao7 1 J h0 e0 y u0 m ezr erz u6 un n t o s l;exact w15 AoZ 10 J u3 s y m erz d u0 j ut n t o ezr l
-     .obtain ⟨ve,vr,vw,_⟩:=hz.hv x
+    ·rcases h.vCases with x|⟨x,j0,r0,n0,c1,d1⟩
+     ·rcases h.ufO j g0 with ⟨e0,alignedPay⟩|⟨⟨e0,s0⟩,alignedPay⟩|⟨e0,alignedPay⟩|⟨e0,alignedPay⟩|⟨e0,alignedPay⟩;rcases alignedPay with s|s;exact w15 Ao5 29 J h0 ezr ut y m e0 u0 j erz n t o s l;exact w15 AoZ 11 J s u3 ez y m u7 erz j ut n t o l;rcases alignedPay with s|⟨s,t0⟩;exact w15 Ao5 30 J h0 s0 u0 y m ezr erz u6 un n t o s l;exact w15 Ao5 31 J t0 u3 y m ezr erz u6 u7 n t o d l;exact w15 AoZ 7 J h0 e0 y m erz d u0 j ut n t o u9 l;rcases alignedPay with s|s;exact w15 Ao7 0 J h0 e0 y u0 m ezr erz u6 un n t o s l;exact w15 AoZ 9 J u3 s y m erz d u0 j ut n t o ezr l;rcases alignedPay with s|s;exact w15 Ao7 1 J h0 e0 y u0 m ezr erz u6 un n t o s l;exact w15 AoZ 10 J u3 s y m erz d u0 j ut n t o ezr l
+     ·obtain ⟨ve,vr,vw,_⟩:=hz.hv x
       exact w15 Ao7 2 J h0 c0 ez d m v0 vr uv ut n t o j0 l
-  .rcases h.fix with c0|⟨c0,d0,k0⟩;rcases h.noGPay with j|⟨j,g0⟩|j;exact w15 Ao7 3 J u7 ez az u9 m j d v3 c0 ut n t o l;exact q1 Afw 0 j c0;rcases h.ucJ with ⟨x,j0⟩|⟨x,j0⟩|⟨x,j0,r0,n0⟩|⟨x,j0,r0,n0⟩|⟨x,j0,r0,n0⟩|⟨x,j0,r0,n0⟩|⟨x,j0,r0,n0⟩;exact q1 Afw 0 x c0;exact w15 Ao7 4 J j u3 ez ezr d m j0 u6 n t o v0 l;exact w15 Ao7 5 J n0 erz y d m u9 u3 c0 ut n t o l;exact w15 Ao7 6 J n0 ezr ez erz m v0 d u6 un n t o u3 l;exact w15 Ao7 7 J n0 d ez erz m r0 c0 u7 ut n t o u0 l;exact w15 Ao7 8 J n0 j ez erz m ezr d u6 n t o u3 l;exact w15 Ao7 9 J n0 j ez v0 m ezr d u6 n t o u3 l;rcases h.cash67 with j|⟨j,g0⟩;exact q1 Afw 0 c0 j;exact w15 Ao7 10 J v6 u7 d ezr m erz g0 av u9 n t o u0 l
-  .rcases h.fix with c0|⟨c0,d0,k0⟩;rcases h.noGPay with j|⟨j,g0⟩|j;exact q8 AoR 0 az y j u9 h.b0 u7 d h.so l;exact q1 Afw 0 j c0;exact w15 Ao7 11 J j u0 u7 az ez m erz d c0 ut n t o l;rcases h.cash67 with j|⟨j,g0⟩;exact q1 Afw 0 c0 j;exact w15 Ao7 12 J v6 u9 u0 ezr d m erz g0 u7 av n t o l
-  .exact w14 AoX 1 J kz kwz ez m v0 v3 uk ut n t o uv l
- .intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 hg ie hw hf hp cost mix
+  ·rcases h.fix with c0|⟨c0,d0,k0⟩;rcases h.noGPay with j|⟨j,g0⟩|j;exact w15 Ao7 3 J u7 ez az u9 m j d v3 c0 ut n t o l;exact q1 Afw 0 j c0;rcases h.ucJ with ⟨x,j0⟩|⟨x,j0⟩|⟨x,j0,r0,n0⟩|⟨x,j0,r0,n0⟩|⟨x,j0,r0,n0⟩|⟨x,j0,r0,n0⟩|⟨x,j0,r0,n0⟩;exact q1 Afw 0 x c0;exact w15 Ao7 4 J j u3 ez ezr d m j0 u6 n t o v0 l;exact w15 Ao7 5 J n0 erz y d m u9 u3 c0 ut n t o l;exact w15 Ao7 6 J n0 ezr ez erz m v0 d u6 un n t o u3 l;exact w15 Ao7 7 J n0 d ez erz m r0 c0 u7 ut n t o u0 l;exact w15 Ao7 8 J n0 j ez erz m ezr d u6 n t o u3 l;exact w15 Ao7 9 J n0 j ez v0 m ezr d u6 n t o u3 l;rcases h.cash67 with j|⟨j,g0⟩;exact q1 Afw 0 c0 j;exact w15 Ao7 10 J v6 u7 d ezr m erz g0 av u9 n t o u0 l
+  ·rcases h.fix with c0|⟨c0,d0,k0⟩;rcases h.noGPay with j|⟨j,g0⟩|j;exact q8 AoR 0 az y j u9 h.b0 u7 d h.so l;exact q1 Afw 0 j c0;exact w15 Ao7 11 J j u0 u7 az ez m erz d c0 ut n t o l;rcases h.cash67 with j|⟨j,g0⟩;exact q1 Afw 0 c0 j;exact w15 Ao7 12 J v6 u9 u0 ezr d m erz g0 u7 av n t o l
+  ·exact w14 AoX 1 J kz kwz ez m v0 v3 uk ut n t o uv l
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 hg ie hw hf hp cost mix
   norm_num[ubJ] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
@@ -373,7 +375,7 @@ theorem uBRk:MixRules62 .skip 32 ⟨3297687331909360588969451136,329768733190936
   obtain ⟨cost,more⟩:=cost
   refine LB fun J=>?_
   rcases cost with ⟨l,o⟩|⟨l,o⟩|⟨l,o,y0⟩|⟨l,o,y0⟩|⟨l,o⟩;rcases hf with m|m;exact w16 Apb 0 J n m ie uk u1 y av t h.q.hK ut s x o u2 hg;exact w16 Apb 1 J l m ie h.so n y h.b0 d av t u4 un s x o hg;rcases h.far1 hg more l with m|m;rcases hf with j|j;exact w15 Ao7 13 J h.so l n y h.b0 ie j t uv ut s m o d hg;obtain a0|a0:=h.byR74 17;exact w16 Apd 0 J h.so l ie h.q.ha h.q.hv.1 y h.b0 av j t u4 a0 s m o hg;exact w16 Apd 1 J cm l n ie a0 h.so h.b0 av j t ut s m o y d;exact w15 Ao7 14 J h.so l n gr ie h.b0 cm t uv ut s x o d m;rcases id hp with m|⟨m,d0⟩|m;exact q3 AoJ 0 m l;rcases hf with j|j;exact w15 Ao7 15 J t h.so j ie n y h.b0 hg uv ut d0 x y0 d l;exact w16 Apd 2 J t h.so j ie d n y h.b0 av hg un u4 d0 x y0 m;exact w16 Apd 3 J hw u1 ie u2 her gr av cm n uv ut s x y0 m;exact w16 Apd 4 J hw u1 ie av u2 her gr ut cm uv n s x y0 l;exact w16 Apd 5 J hw u1 ie av u2 her gr uv cm n ut s x o l
- .intro k r e w a H G c b v i p T u z L xT yT yW h lev hg ie hk hs hv hL hX cost mix
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hg ie hk hs hv hL hX cost mix
   norm_num[ubJ] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
@@ -382,17 +384,17 @@ theorem uBRk:MixRules62 .skip 32 ⟨3297687331909360588969451136,329768733190936
   have n:=h.q.he.1
   have s:=h.q.hc
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v<=r:=h.twoV73 hv
+  have rv:2*v≤r:=h.twoV73 hv
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   refine LB fun J=>?_
   obtain g0x0|g0x0:=h.step hg
-  .specialize eqn g0x0
+  ·specialize eqn g0x0
    simp only[Mode53.spec,ubL,ubM] at eqn
    rcases eqn with ⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩;rcases nu with j|j;exact w17 Aph 0 J hk n h.so h.q.ha j s h.b0 ie l m av ut wax0 hX wax1 lmu hg;exact w16 Apd 6 J h.so hk l j s h.b0 ie m uv ut wax0 hX wax1 lmu n hg;rcases nu with j|j;exact w17 Aph 1 J hk n h.so h.q.ha j s h.b0 ie l m av ut wax3 wax0 hg xmu wax1;exact w16 Apd 7 J h.so hk l j s h.b0 ie m uv ut wax3 wax0 hg xmu n wax1;rcases nu with j|j;exact w17 Aph 2 J hk n h.so h.q.ha wax0 s h.b0 ie l m av ut hg j xmu lmu wax3;exact w16 Apd 8 J h.so hk l wax0 s h.b0 ie m uv ut hg j xmu lmu n wax3;exact w15 Ao7 16 J ur re h.q.hs ie g0x0 h.b0 h.so l m hk ut wax1 cm wax0 wax2
-  .have y:=rest (by clear J;omega)
+  ·have y:=rest (by clear J;omega)
    simp only[Mode53.spec,ubL,ubM] at y
    rcases nu with j|j;exact w17 Aph 3 J hk n h.so h.q.ha j l h.b0 ie cm m av ut y hX hL lmu g0x0;exact w16 Apd 9 J h.so hk l j ie h.b0 n cm m ut y rv xmu lmu ur g0x0
- .intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY pw85
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY pw85
   norm_num[ubJ] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
@@ -414,34 +416,34 @@ theorem uBRk:MixRules62 .skip 32 ⟨3297687331909360588969451136,329768733190936
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  have hw:r+1<=w:=high.hw
+  have hw:r+1≤w:=high.hw
   obtain ⟨lm,la,lb⟩:=h.peak high
   obtain ⟨rest,hb2,hb3,one,se⟩:=cost
   rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
-  .have extra:=mainY g0x0
+  ·have extra:=mainY g0x0
    simp only[Main,ubq,skipSpec] at extra
    specialize one g0x0
    simp only[Main,Mode53.spec,ubL,ubM] at one
    rcases one with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
-   .exact XF (q8 AfM 6 hw m h.b0 v1 u5 h.so u6 wax0 hg)
-   .exact XF (q8 AfM 7 u5 hw v1 u6 h.so h.b0 wax0 m hg)
-   .exact LB fun J=>w16 Apd 10 J hw m ut u5 u6 h.so u8 h.b0 av hg ie u3 wax1 o wax2 wax0
-   .obtain l|l:=ubS v2 (by decide) 14;obtain j|j:=step53 r 28;exact XF (q8 AoR 1 h.so m u5 u6 j h.b0 v1 hg wax0);exact LB fun J=>w16 Apd 11 J hg u3 v7 av j u8 h.b0 wax0 l v1 m un n o wax1 la;rcases h.uCases with j|⟨j,g0,l0,h0,a1⟩;exact LB fun J=>w15 Ao7 17 J l g0x0 h.so x cm h.b0 wax0 u3 d ut n o wax1 j ie;obtain t|t:=step53 r 30;exact XF (q9 AoT 0 hg h.so m l l0 ie h.b0 t u5 wax0);exact LB fun J=>w15 Ao7 18 J x t d j cm uv g0x0 h.b0 wax0 h.so u3 g0 n o wax1
-   .obtain l|l:=step53 r 25;exact LB fun J=>w16 Apd 12 J l m h.b0 u5 u6 u8 h.so u3 hg ie av ut wax1 wax2 wax3 wax0;rcases h.vCases with j|⟨j,g0,l0,h0,a1,s1⟩;rcases h.uCases with t|⟨t,j0,r0,n0,c1⟩;exact LB fun J=>w15 Ao7 19 J d l x h.so t g0x0 h.b0 j cm u3 ut wax1 wax2 wax3 wax0;exact LB fun J=>w16 Apd 13 J x h.so wax0 j0 r0 u8 u3 j hg h.b0 m um wax1 wax2 wax3 d;exact LB fun J=>w16 Apd 14 J ie h.so x j g0 u3 u8 av h.b0 hg m ut wax1 wax2 wax3 wax0
-   .obtain l|l:=step53 r 22;obtain j|j:=ubS v2 (by decide) 10;exact XF (q9 AfO 10 v1 u5 j u6 m v5 h.b0 hg h.so wax0);exact XF (q9 AfO 11 ie m u5 l u6 h.so h.b0 hg j wax0);rcases h.vCases with j|⟨j,g0,l0,h0,a1,s1⟩;rcases h.uCases with t|⟨t,j0,r0,n0,c1⟩;obtain e0|e0:=ubS v2 (by decide) 11;exact LB fun J=>w15 Ao7 20 J x u3 h.so cm g0x0 h.b0 j e0 l t ut n wax1 wax2 wax0;obtain s|s:=step53 k 21;exact LB fun J=>w15 Ao7 21 J cm t u3 ie g0x0 h.so e0 h.b0 s ut n wax1 wax2 u5 wax0;exact LB fun J=>w15 Ao7 22 J cm e0 u3 x g0x0 j d t ut n wax1 wax2 s wax0;obtain e0|e0:=step53 k 21;obtain s|s:=step53 e 0;exact XF (q9 AfO 12 m s e0 u5 h.so h.b0 hg r0 ie wax0);exact LB fun J=>w16 Apd 15 J m s e0 uv u3 h.b0 u8 h.so hg r0 j0 um n wax1 wax2 wax0;rcases h.fix with s|⟨s,t0,h1⟩;exact XF (q1 Afw 0 j0 s);rcases h.cash67 with f0|⟨f0,x0⟩;exact XF (q1 Afw 0 j0 f0);obtain i0|i0:=step53 r 24;exact XF (q5 AfE 8 m e0 r0 hg i0 wax0);exact LB fun J=>w16 Apd 16 J u3 i0 d m t g0x0 uv x0 e0 x n wax1 wax2 cm wax0;obtain t|t:=ubS v2 (by decide) 11;exact XF (q6 AfG 23 m g0 v5 h0 hg t wax0);exact LB fun J=>w16 Apd 17 J m v0 j uv cm x g0x0 t ie ut n wax1 wax2 g0 wax0
-   .clear * - wax0 extra
+   ·exact XF (q8 AfM 6 hw m h.b0 v1 u5 h.so u6 wax0 hg)
+   ·exact XF (q8 AfM 7 u5 hw v1 u6 h.so h.b0 wax0 m hg)
+   ·exact LB fun J=>w16 Apd 10 J hw m ut u5 u6 h.so u8 h.b0 av hg ie u3 wax1 o wax2 wax0
+   ·obtain l|l:=ubS v2 (by decide) 14;obtain j|j:=step53 r 28;exact XF (q8 AoR 1 h.so m u5 u6 j h.b0 v1 hg wax0);exact LB fun J=>w16 Apd 11 J hg u3 v7 av j u8 h.b0 wax0 l v1 m un n o wax1 la;rcases h.uCases with j|⟨j,g0,l0,h0,a1⟩;exact LB fun J=>w15 Ao7 17 J l g0x0 h.so x cm h.b0 wax0 u3 d ut n o wax1 j ie;obtain t|t:=step53 r 30;exact XF (q9 AoT 0 hg h.so m l l0 ie h.b0 t u5 wax0);exact LB fun J=>w15 Ao7 18 J x t d j cm uv g0x0 h.b0 wax0 h.so u3 g0 n o wax1
+   ·obtain l|l:=step53 r 25;exact LB fun J=>w16 Apd 12 J l m h.b0 u5 u6 u8 h.so u3 hg ie av ut wax1 wax2 wax3 wax0;rcases h.vCases with j|⟨j,g0,l0,h0,a1,s1⟩;rcases h.uCases with t|⟨t,j0,r0,n0,c1⟩;exact LB fun J=>w15 Ao7 19 J d l x h.so t g0x0 h.b0 j cm u3 ut wax1 wax2 wax3 wax0;exact LB fun J=>w16 Apd 13 J x h.so wax0 j0 r0 u8 u3 j hg h.b0 m um wax1 wax2 wax3 d;exact LB fun J=>w16 Apd 14 J ie h.so x j g0 u3 u8 av h.b0 hg m ut wax1 wax2 wax3 wax0
+   ·obtain l|l:=step53 r 22;obtain j|j:=ubS v2 (by decide) 10;exact XF (q9 AfO 10 v1 u5 j u6 m v5 h.b0 hg h.so wax0);exact XF (q9 AfO 11 ie m u5 l u6 h.so h.b0 hg j wax0);rcases h.vCases with j|⟨j,g0,l0,h0,a1,s1⟩;rcases h.uCases with t|⟨t,j0,r0,n0,c1⟩;obtain e0|e0:=ubS v2 (by decide) 11;exact LB fun J=>w15 Ao7 20 J x u3 h.so cm g0x0 h.b0 j e0 l t ut n wax1 wax2 wax0;obtain s|s:=step53 k 21;exact LB fun J=>w15 Ao7 21 J cm t u3 ie g0x0 h.so e0 h.b0 s ut n wax1 wax2 u5 wax0;exact LB fun J=>w15 Ao7 22 J cm e0 u3 x g0x0 j d t ut n wax1 wax2 s wax0;obtain e0|e0:=step53 k 21;obtain s|s:=step53 e 0;exact XF (q9 AfO 12 m s e0 u5 h.so h.b0 hg r0 ie wax0);exact LB fun J=>w16 Apd 15 J m s e0 uv u3 h.b0 u8 h.so hg r0 j0 um n wax1 wax2 wax0;rcases h.fix with s|⟨s,t0,h1⟩;exact XF (q1 Afw 0 j0 s);rcases h.cash67 with f0|⟨f0,x0⟩;exact XF (q1 Afw 0 j0 f0);obtain i0|i0:=step53 r 24;exact XF (q5 AfE 8 m e0 r0 hg i0 wax0);exact LB fun J=>w16 Apd 16 J u3 i0 d m t g0x0 uv x0 e0 x n wax1 wax2 cm wax0;obtain t|t:=ubS v2 (by decide) 11;exact XF (q6 AfG 23 m g0 v5 h0 hg t wax0);exact LB fun J=>w16 Apd 17 J m v0 j uv cm x g0x0 t ie ut n wax1 wax2 g0 wax0
+   ·clear * - wax0 extra
     rcases extra with _|_|_|_|_|_|⟨_,_,_,bad⟩|_ <;> first | contradiction | omega
-   .rcases se g0x0 wax0 with ⟨eq7,y7⟩|ge8
-    .simp only at y7
+   ·rcases se g0x0 wax0 with ⟨eq7,y7⟩|ge8
+    ·simp only at y7
      rcases h.ubv high with ⟨l,d0⟩|⟨l,d0,k0,p0⟩|⟨l,d0,k0,p0⟩|⟨l,d0,k0,p0,n1⟩|⟨l,d0,k0,p0,n1⟩;rcases h.cash67 with j|⟨j,g0⟩;exact XF (q1 Afw 0 l j);obtain t|t:=ubS v2 (by decide) 10;exact LB fun J=>w16 Apd 18 J u5 t v5 v0 lm u8 u6 g0 u7 v1 av n o y7 wax0;rcases h.vCases with e0|⟨e0,s0,z0,q0,o1,g2⟩;rcases h.uCases with s|⟨s,t0,h1,r1,m1⟩;obtain f0|f0:=h.byT74 26;obtain i0|i0:=step53 k 34;exact LB fun J=>w16 Apd 19 J u5 cm m i0 ie t g0x0 lm g0 f0 s n o y7 wax0;exact LB fun J=>w16 Apd 20 J f0 x d eq7 t m g0x0 e0 g0 i0 s n o y7 cm;obtain i0|i0:=step53 k 34;exact LB fun J=>w16 Apd 21 J lm s m g0 g0x0 cm i0 ie v0 t n o y7 u5 wax0;obtain m0|m0:=step53 T 110;obtain o0|o0:=h.byT74 27;exact LB fun J=>w16 Apd 22 J d s i0 o0 e0 g0 g0x0 cm x m t n o y7 eq7;exact XF (q2 Afy 17 o0 un m0);obtain o0|o0:=ubS (ubj a) (by decide) 0;obtain b1|b1:=h.byT74 27;exact XF (q2 Afy 18 m0 b1 s);exact LB fun J=>w17 Aph 4 J e0 v0 d cm m g0x0 s b1 t ay x n o y7 o0 wax0;exact LB fun J=>w17 Aph 5 J e0 v0 i0 m0 o0 u8 s ya x d hg n o y7 m eq7;obtain f0|f0:=ubS v2 (by decide) 11;exact LB fun J=>w16 Apd 23 J m cm ie f0 lm g0x0 h1 g0 v0 um n o y7 e0 wax0;exact LB fun J=>w16 Apd 24 J v0 cm m high.w5 x ie g0x0 g0 d um n o y7 f0 wax0;exact XF (q1 Afw 0 l o1);obtain j|j:=ubS v2 (by decide) 10;exact LB fun J=>w16 Apd 25 J p0 av v1 lm d0 u8 hg v5 v7 un n o y7 j wax0;rcases h.vCases with t|⟨t,j0,r0,n0,c1,d1⟩;obtain e0|e0:=step53 p 239;exact LB fun J=>w16 Apd 26 J p0 e0 t m ie g0x0 d0 cm l ut n o y7 j wax0;exact LB fun J=>w16 Apd 27 J m d t j g0x0 cm x wax0 l ut n o y7 d0 e0;exact LB fun J=>w16 Apd 28 J p0 m u7 x t g0x0 ie cm uv ut n o y7 j0 wax0;rcases h.vCases with j|⟨j,g0,l0,h0,a1,s1⟩;exact LB fun J=>w16 Apd 29 J p0 cm lm g0x0 x d0 j l ut n o y7 m wax0;exact XF (q6 AfG 1 x k0 u7 v5 j g0);exact LB fun J=>w16 Apd 30 J p0 x cm m ie d0 g0x0 d lm l ut n o y7 wax0;exact LB fun J=>w16 Apd 31 J p0 cm d d0 m g0x0 x lm l ut n o y7 ie wax0
-    .rcases h.ubv high with ⟨l,d0⟩|⟨l,d0,k0,p0⟩|⟨l,d0,k0,p0⟩|⟨l,d0,k0,p0,n1⟩|⟨l,d0,k0,p0,n1⟩;rcases h.cash67 with j|⟨j,g0⟩;exact XF (q1 Afw 0 l j);exact LB fun J=>w16 Apf 0 J v0 cm m ie x g0x0 lm g0 u7 d av n o wax1 ge8;exact LB fun J=>w16 Apf 1 J p0 m ie d0 d g0x0 cm x u7 l ut n o wax1 ge8;exact LB fun J=>w16 Apf 2 J p0 ie cm high.w5 x g0x0 u7 l uv ut n o wax1 m ge8;exact LB fun J=>w16 Apf 3 J p0 lm d m ie d0 g0x0 x cm l ut n o wax1 ge8;exact LB fun J=>w16 Apf 4 J p0 x cm d0 d g0x0 m lm l ut n o wax1 ie ge8
-  .have y:=rest (by omega)
+    ·rcases h.ubv high with ⟨l,d0⟩|⟨l,d0,k0,p0⟩|⟨l,d0,k0,p0⟩|⟨l,d0,k0,p0,n1⟩|⟨l,d0,k0,p0,n1⟩;rcases h.cash67 with j|⟨j,g0⟩;exact XF (q1 Afw 0 l j);exact LB fun J=>w16 Apf 0 J v0 cm m ie x g0x0 lm g0 u7 d av n o wax1 ge8;exact LB fun J=>w16 Apf 1 J p0 m ie d0 d g0x0 cm x u7 l ut n o wax1 ge8;exact LB fun J=>w16 Apf 2 J p0 ie cm high.w5 x g0x0 u7 l uv ut n o wax1 m ge8;exact LB fun J=>w16 Apf 3 J p0 lm d m ie d0 g0x0 x cm l ut n o wax1 ge8;exact LB fun J=>w16 Apf 4 J p0 x cm d0 d g0x0 m lm l ut n o wax1 ie ge8
+  ·have y:=rest (by omega)
    simp only[Mode53.spec,ubL,ubM] at y
    exact LB fun J=>w16 Apf 5 J av m d g0x1 u7 ie h.b0 x h.so u3 u6 ut n o y g0x0
-  .have y:=rest (by omega)
+  ·have y:=rest (by omega)
    simp only[Mode53.spec,ubL,ubM] at y
    rcases hb3 g0x0 with l|⟨l,d0,k0⟩|l;exact LB fun J=>w16 Apf 6 J av g0x1 d l x m h.b0 ie h.so u3 v7 un n o y g0x0;exact LB fun J=>w16 Apf 7 J u3 g0x1 x av d m u7 h.b0 ie g0x0 v7 h.so d0 k0 y l;exact LB fun J=>w16 Apf 8 J l g0x0 x lm ie m v0 d cm u7 av ut n o y
-  .have y:=rest (by omega)
+  ·have y:=rest (by omega)
    simp only[Mode53.spec,ubL,ubM] at y
    exact LB fun J=>w16 Apf 9 J av m d u7 g0x1 ie h.b0 x h.so u3 u6 ut n o y cm
 end ProximityPrize.SubmissionBinaryLower.ube.ubf

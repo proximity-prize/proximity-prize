@@ -12,8 +12,8 @@ set_option maxRecDepth 8000
 section
 theorem uB73 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1300*(2*x 4+x 5)≤318338000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤321973000+1145*x 6)
+  (short39:1000*x 1+1300*(2*x 4+x 5)≤318949000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤322671000+1145*x 6)
   (extra65:StableGuard63 x z)
   (ri:ufj x) (cor:url x) (le:lossE x)
   (ar:DirectCaps70 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19)
@@ -50,8 +50,10 @@ theorem uB73 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
    | (rename_i b0 auxrow credit
       unfold u7d at credit
       rcases credit with ⟨high,pay⟩ | ⟨joint,jle,cap,lo77,band74,pay,tiny⟩
-      ·linarith only[high,pay,b0,guardA,short39,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17]
-      ·rcases band74 with ⟨height77,fee74⟩|fee74 <;> linarith)
+      ·linarith only[guardA,p8,p9,p10,p11,p15,p17,high,pay]
+      ·rcases band74 with ⟨height77,fee74⟩|fee74
+       ·linarith only[guardA,c13,n0,n3,p8,p9,p10,p11,p15,p17,hzt,b0,pay,height77,fee74]
+       ·linarith only[guardA,c13,n0,n3,p8,p9,p10,p11,p15,p17,hzt,b0,lo77,pay,fee74])
    | linarith
  ·unfold terminalSmall.umR at c
   unfold terminalSmall.utU at p
@@ -60,8 +62,10 @@ theorem uB73 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
    | (rename_i b0 auxrow credit
       unfold u7d at credit
       rcases credit with ⟨high,pay⟩ | ⟨joint,jle,cap,lo77,band74,pay,tiny⟩
-      ·linarith only[high,pay,b0,guardA,short39,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,c,p,bb]
-      ·rcases band74 with ⟨height77,fee74⟩|fee74 <;> linarith)
+      ·linarith only[guardA,p8,p9,p10,p11,p15,p17,high,pay]
+      ·rcases band74 with ⟨height77,fee74⟩|fee74
+       ·linarith only[guardA,c13,n0,n3,p8,p9,p10,p11,p15,p17,hzt,b0,pay,height77,fee74]
+       ·linarith only[guardA,c13,n0,n3,p8,p9,p10,p11,p15,p17,hzt,b0,lo77,pay,fee74])
    | linarith
 end
 end ProximityPrize.SubmissionBinaryLower.ucl

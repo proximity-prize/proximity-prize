@@ -19,43 +19,43 @@ local notation "Idx" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 theorem uBcw (c:T1Cert) (hchk:u1l c=true)
-  (cVal:ℚ) (hlo:(c.cLoNum:ℚ)/(c.cLoDen:ℚ)<=cVal)
-  (hhi:cVal<=(c.cHiNum:ℚ)/(c.cHiDen:ℚ))
-  (Az:Finset Idx) (hAz:A<=Az.card)
-  (k:Idx->ℕ)
-  (hf1:(∑ i∈Az,((2*k i-1:ℕ):ℚ))<=(cVal-1)*(wY:ℚ)+1)
-  (hlc1:(∑ i:Idx,((2*k i-1-c.d1:ℕ):ℚ))<=(cVal-1-(c.d1:ℚ))*(wY:ℚ)+1)
-  (hres:2<=c.d1 ->
-   (∑ i:Idx,(upu c.d1 c.d0Eff (k i):ℚ)) <=
+  (cVal:ℚ) (hlo:(c.cLoNum:ℚ)/(c.cLoDen:ℚ)≤cVal)
+  (hhi:cVal≤(c.cHiNum:ℚ)/(c.cHiDen:ℚ))
+  (Az:Finset Idx) (hAz:A≤Az.card)
+  (k:Idx→ℕ)
+  (hf1:(∑ i∈Az,((2*k i-1:ℕ):ℚ))≤(cVal-1)*(wY:ℚ)+1)
+  (hlc1:(∑ i:Idx,((2*k i-1-c.d1:ℕ):ℚ))≤(cVal-1-(c.d1:ℚ))*(wY:ℚ)+1)
+  (hres:2≤c.d1 →
+   (∑ i:Idx,(upu c.d1 c.d0Eff (k i):ℚ)) ≤
     ((c.d1:ℚ)*cVal+((max c.d0Eff (c.d1+1):ℕ):ℚ)*(cVal-1-(c.d1:ℚ)))*(wY:ℚ) +
      ((max c.d0Eff (c.d1+1):ℕ):ℚ)):
-  (c.m=0->False) /\
-  (0<c.m ->
+  (c.m=0→False) ∧
+  (0<c.m →
    (c.δNum:ℚ)/(c.δDen:ℚ) <
-    vquotLbQ 1 c.m c.s cVal-(∑ i:Idx,rankDiffQ 1 c.m c.s (k i))/(N:ℚ) /\
-   checkPrice 1 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1=true /\
-   (c.hasCap2=true->checkPrice 1 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 2=true)):=by
+    vquotLbQ 1 c.m c.s cVal-(∑ i:Idx,rankDiffQ 1 c.m c.s (k i))/(N:ℚ) ∧
+   checkPrice 1 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1=true ∧
+   (c.hasCap2=true→checkPrice 1 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 2=true)):=by
  unfold u1l at hchk
  dsimp only at hchk
  by_cases h1:(c.cLoDen == 0 || c.cHiDen == 0)=true
- .rw[if_pos h1] at hchk;cases hchk
+ ·rw[if_pos h1] at hchk;cases hchk
  rw[if_neg h1] at hchk
  by_cases h2:(!decide ((c.cLoNum:ℤ)*(c.cHiDen:ℤ)<(c.cHiNum:ℤ)*(c.cLoDen:ℤ)))=true
- .rw[if_pos h2] at hchk;cases hchk
+ ·rw[if_pos h2] at hchk;cases hchk
  rw[if_neg h2] at hchk
  by_cases h3:(c.m == 0 && c.vx != 0)=true
- .rw[if_pos h3] at hchk;cases hchk
+ ·rw[if_pos h3] at hchk;cases hchk
  rw[if_neg h3] at hchk
  by_cases h4:(c.m != 0 && (c.s<1 || c.vx == 0 || c.δNum == 0 || c.δDen == 0))=true
- .rw[if_pos h4] at hchk;cases hchk
+ ·rw[if_pos h4] at hchk;cases hchk
  rw[if_neg h4] at hchk
  have hcLoD:0<c.cLoDen:=by by_contra h;simp[show c.cLoDen=0 by omega] at h1
  have hcHiD:0<c.cHiDen:=by by_contra h;simp[show c.cHiDen=0 by omega] at h1
  have hcltZ:(c.cLoNum:ℤ)*c.cHiDen<(c.cHiNum:ℤ)*c.cLoDen:=by
   have h':decide ((c.cLoNum:ℤ)*c.cHiDen<(c.cHiNum:ℤ)*c.cLoDen)=true:=by
    cases hb:decide ((c.cLoNum:ℤ)*c.cHiDen<(c.cHiNum:ℤ)*c.cLoDen)
-   .simp[hb] at h2
-   .rfl
+   ·simp[hb] at h2
+   ·rfl
   exact decide_eq_true_eq.mp h'
  have hcLoDQ:(0:ℚ)<(c.cLoDen:ℚ):=by exact_mod_cast hcLoD
  have hcHiDQ:(0:ℚ)<(c.cHiDen:ℚ):=by exact_mod_cast hcHiD
@@ -68,8 +68,8 @@ theorem uBcw (c:T1Cert) (hchk:u1l c=true)
  set mDen:ℤ:=if c.m == 0 then 1 else (c.m:ℤ)*(c.m:ℤ)
  have hmDen_pos:0 < mDen:=by
   dsimp[mDen];split_ifs with hm0
-  .norm_num
-  .have:0<c.m:=Nat.pos_of_ne_zero (fun h=> by simp[h] at hm0)
+  ·norm_num
+  ·have:0<c.m:=Nat.pos_of_ne_zero (fun h=> by simp[h] at hm0)
    positivity
  have hmDenQ:(0:ℚ)<(mDen:ℚ):=by exact_mod_cast hmDen_pos
  have hNQ:(0:ℚ)<(N:ℚ):=by norm_num[N]
@@ -80,74 +80,74 @@ theorem uBcw (c:T1Cert) (hchk:u1l c=true)
    (c.vx:ℚ)*rankDiffQ 1 c.m c.s k0:=by
   intro k0
   by_cases hm0:c.m=0
-  .have hvx0:c.vx=0:=by
+  ·have hvx0:c.vx=0:=by
     by_contra hne;simp[hm0,hne] at h3
    simp[hvx0]
-  .have hmpos:0<c.m:=Nat.pos_of_ne_zero hm0
+  ·have hmpos:0<c.m:=Nat.pos_of_ne_zero hm0
    have hmne:(c.m == 0)=false:=beq_false_of_ne hm0
    have hmDen_eq:(mDen:ℚ)=(c.m:ℚ)*(c.m:ℚ):=by
     dsimp[mDen];simp[hmne]
    rw[hmDen_eq,uAkv 1 c.m c.s k0 hmpos]
- have hpt_all: ∀ (k0:ℕ) (α:ℚ),(α=0\/α=1) ->
-   (c.vx:ℚ)*rankDiffQ 1 c.m c.s k0+(c.ua:ℚ)*α <=
+ have hpt_all: ∀ (k0:ℕ) (α:ℚ),(α=0∨α=1) →
+   (c.vx:ℚ)*rankDiffQ 1 c.m c.s k0+(c.ua:ℚ)*α ≤
    (c.unNum:ℚ)/(mDen:ℚ) +
    (c.vf1:ℚ)*(α*((2*k0-1:ℕ):ℚ)) +
    (c.vlc1:ℚ)*((2*k0-1-c.d1:ℕ):ℚ) +
-   (if 2<=c.d1 then (c.vres:ℚ)*(upu c.d1 c.d0Eff k0:ℚ) else 0):=by
+   (if 2≤c.d1 then (c.vres:ℚ)*(upu c.d1 c.d0Eff k0:ℚ) else 0):=by
   have hpt_le: ∀ k0≤K0,
     (c.vx:ℚ)*rankDiffQ 1 c.m c.s k0 +
-    max (0:ℚ) ((c.ua:ℚ)-(c.vf1:ℚ)*((2*k0-1:ℕ):ℚ)) <=
+    max (0:ℚ) ((c.ua:ℚ)-(c.vf1:ℚ)*((2*k0-1:ℕ):ℚ)) ≤
     (c.unNum:ℚ)/(mDen:ℚ) +
     (c.vlc1:ℚ)*((2*k0-1-c.d1:ℕ):ℚ) +
-    (if 2<=c.d1 then (c.vres:ℚ)*(upu c.d1 c.d0Eff k0:ℚ) else 0):=by
+    (if 2≤c.d1 then (c.vres:ℚ)*(upu c.d1 c.d0Eff k0:ℚ) else 0):=by
    intro k0 hk0
    have hb:=decide_eq_true_eq.mp ((uARf _ _).mp hpt k0 (by omega))
    have hQ:((c.vx:ℚ)*(ujd 1 c.m c.s k0:ℚ) +
      (max (0:ℚ) ((c.ua:ℚ)-(c.vf1:ℚ)*((2*k0-1:ℕ):ℚ)) -
       (c.vlc1:ℚ)*((2*k0-1-c.d1:ℕ):ℚ) -
-      (if 2<=c.d1 then (c.vres:ℚ)*(upu c.d1 c.d0Eff k0:ℚ) else 0))*(mDen:ℚ)) <=
+      (if 2≤c.d1 then (c.vres:ℚ)*(upu c.d1 c.d0Eff k0:ℚ) else 0))*(mDen:ℚ)) ≤
      (c.unNum:ℚ):=by
     have hZ:((c.vx:ℤ)*ujd 1 c.m c.s k0 +
       (max (0:ℤ) ((c.ua:ℤ)-(c.vf1:ℤ)*((2*k0-1:ℕ):ℤ)) -
        (c.vlc1:ℤ)*((2*k0-1-c.d1:ℕ):ℤ) -
-       (if 2<=c.d1 then (c.vres:ℤ)*(upu c.d1 c.d0Eff k0:ℤ) else 0))*mDen:ℚ) <=
+       (if 2≤c.d1 then (c.vres:ℤ)*(upu c.d1 c.d0Eff k0:ℤ) else 0))*mDen:ℚ) ≤
       (c.unNum:ℚ):=by
      exact_mod_cast (by simpa [decide_eq_true_eq] using hb:
       (c.vx:ℤ)*ujd 1 c.m c.s k0 +
       (max (0:ℤ) ((c.ua:ℤ)-(c.vf1:ℤ)*((2*k0-1:ℕ):ℤ)) -
        (c.vlc1:ℤ)*((2*k0-1-c.d1:ℕ):ℤ) -
-       (if 2<=c.d1 then (c.vres:ℤ)*(upu c.d1 c.d0Eff k0:ℤ) else 0))*mDen<=c.unNum)
+       (if 2≤c.d1 then (c.vres:ℤ)*(upu c.d1 c.d0Eff k0:ℤ) else 0))*mDen≤c.unNum)
     push_cast [Int.cast_max] at hZ
     split_ifs at hZ ⊢<;>linarith
-   rw[<- hrk_eq k0]
+   rw[← hrk_eq k0]
    have hdiv:=div_le_div_of_nonneg_right hQ hmDenQ.le
    rw[add_div,mul_div_assoc,mul_div_cancel_right₀ _ hmDenQ.ne'] at hdiv
    linarith
   intro k0 α hα
-  have hα_max:(c.ua:ℚ)*α-(c.vf1:ℚ)*(α*((2*k0-1:ℕ):ℚ)) <=
+  have hα_max:(c.ua:ℚ)*α-(c.vf1:ℚ)*(α*((2*k0-1:ℕ):ℚ)) ≤
     max (0:ℚ) ((c.ua:ℚ)-(c.vf1:ℚ)*((2*k0-1:ℕ):ℚ)):=by
    rcases hα with rfl | rfl
-   .simp only[mul_zero,zero_mul,sub_zero,le_max_left]
-   .simp only[mul_one,one_mul,le_max_right]
-  by_cases hk0:k0<=K0
-  .linarith [hpt_le k0 hk0]
-  .have hgt:K0<=k0:=by omega
+   ·simp only[mul_zero,zero_mul,sub_zero,le_max_left]
+   ·simp only[mul_one,one_mul,le_max_right]
+  by_cases hk0:k0≤K0
+  ·linarith [hpt_le k0 hk0]
+  ·have hgt:K0≤k0:=by omega
    have hbase:=hpt_le K0 le_rfl
-   have hmax_mono:max (0:ℚ) ((c.ua:ℚ)-(c.vf1:ℚ)*((2*k0-1:ℕ):ℚ)) <=
+   have hmax_mono:max (0:ℚ) ((c.ua:ℚ)-(c.vf1:ℚ)*((2*k0-1:ℕ):ℚ)) ≤
      max (0:ℚ) ((c.ua:ℚ)-(c.vf1:ℚ)*((2*K0-1:ℕ):ℚ)):=by
     apply max_le (le_max_left _ _)
     refine le_trans ?_ (le_max_right _ _)
-    have h1:((2*K0-1:ℕ):ℚ)<=((2*k0-1:ℕ):ℚ):=by exact_mod_cast (by omega:2*K0-1<=2*k0-1)
-    have h2:=mul_le_mul_of_nonneg_left h1 (show (0:ℚ)<=(c.vf1:ℚ) by positivity)
+    have h1:((2*K0-1:ℕ):ℚ)≤((2*k0-1:ℕ):ℚ):=by exact_mod_cast (by omega:2*K0-1≤2*k0-1)
+    have h2:=mul_le_mul_of_nonneg_left h1 (show (0:ℚ)≤(c.vf1:ℚ) by positivity)
     linarith only[h2]
    have htail_rk:=uAkw 1 c.m c.s K0 k0 (by dsimp[K0];omega) hgt
    have hslZ:=decide_eq_true_eq.mp hslope
-   have hslQ:(c.vx:ℚ)*(rankDiffQ 1 c.m c.s K0-rankDiffQ 1 c.m c.s (K0-1)) <=
-     2*(c.vlc1:ℚ)+(if 2<=c.d1 then 2*((c.d1:ℚ)+(dp:ℚ))*(c.vres:ℚ) else 0):=by
-    have h1:((c.vx:ℚ)*((ujd 1 c.m c.s K0:ℚ)-(ujd 1 c.m c.s (K0-1):ℚ))) <=
-      (2*(c.vlc1:ℚ)+(if 2<=c.d1 then 2*((c.d1:ℚ)+(dp:ℚ))*(c.vres:ℚ) else 0))*(mDen:ℚ):=by
-     have hZ:((c.vx:ℤ)*(ujd 1 c.m c.s K0-ujd 1 c.m c.s (K0-1)):ℚ) <=
-       ((2*(c.vlc1:ℤ)+if 2<=c.d1 then 2*((c.d1:ℤ)+(dp:ℤ))*(c.vres:ℤ) else 0)*mDen:ℚ):=by
+   have hslQ:(c.vx:ℚ)*(rankDiffQ 1 c.m c.s K0-rankDiffQ 1 c.m c.s (K0-1)) ≤
+     2*(c.vlc1:ℚ)+(if 2≤c.d1 then 2*((c.d1:ℚ)+(dp:ℚ))*(c.vres:ℚ) else 0):=by
+    have h1:((c.vx:ℚ)*((ujd 1 c.m c.s K0:ℚ)-(ujd 1 c.m c.s (K0-1):ℚ))) ≤
+      (2*(c.vlc1:ℚ)+(if 2≤c.d1 then 2*((c.d1:ℚ)+(dp:ℚ))*(c.vres:ℚ) else 0))*(mDen:ℚ):=by
+     have hZ:((c.vx:ℤ)*(ujd 1 c.m c.s K0-ujd 1 c.m c.s (K0-1)):ℚ) ≤
+       ((2*(c.vlc1:ℤ)+if 2≤c.d1 then 2*((c.d1:ℤ)+(dp:ℤ))*(c.vres:ℤ) else 0)*mDen:ℚ):=by
       exact_mod_cast (by simpa [decide_eq_true_eq] using hslZ)
      push_cast at hZ
      split_ifs at hZ ⊢<;>linarith
@@ -155,46 +155,46 @@ theorem uBcw (c:T1Cert) (hchk:u1l c=true)
     rw[mul_div_cancel_right₀ _ hmDenQ.ne'] at h2
     have h3:(c.vx:ℚ)*((ujd 1 c.m c.s K0:ℚ)-(ujd 1 c.m c.s (K0-1):ℚ))/(mDen:ℚ) =
       (c.vx:ℚ)*(rankDiffQ 1 c.m c.s K0-rankDiffQ 1 c.m c.s (K0-1)):=by
-     rw[mul_sub,sub_div,mul_div_assoc,mul_div_assoc,hrk_eq K0,hrk_eq (K0-1),<- mul_sub]
+     rw[mul_sub,sub_div,mul_div_assoc,mul_div_assoc,hrk_eq K0,hrk_eq (K0-1),← mul_sub]
     linarith
-   have hlc1_tail:((2*K0-1-c.d1:ℕ):ℚ)+2*((k0-K0:ℕ):ℚ)<=((2*k0-1-c.d1:ℕ):ℚ):=by
-    have:(2*K0-1-c.d1)+2*(k0-K0)<=2*k0-1-c.d1:=by dsimp[K0,dp] at *;omega
+   have hlc1_tail:((2*K0-1-c.d1:ℕ):ℚ)+2*((k0-K0:ℕ):ℚ)≤((2*k0-1-c.d1:ℕ):ℚ):=by
+    have:(2*K0-1-c.d1)+2*(k0-K0)≤2*k0-1-c.d1:=by dsimp[K0,dp] at *;omega
     exact_mod_cast this
-   have hres_tail:(if 2<=c.d1 then (c.vres:ℚ)*(upu c.d1 c.d0Eff K0:ℚ) +
-     2*((c.d1:ℚ)+(dp:ℚ))*(c.vres:ℚ)*((k0-K0:ℕ):ℚ) else 0) <=
-     (if 2<=c.d1 then (c.vres:ℚ)*(upu c.d1 c.d0Eff k0:ℚ) else 0):=by
+   have hres_tail:(if 2≤c.d1 then (c.vres:ℚ)*(upu c.d1 c.d0Eff K0:ℚ) +
+     2*((c.d1:ℚ)+(dp:ℚ))*(c.vres:ℚ)*((k0-K0:ℕ):ℚ) else 0) ≤
+     (if 2≤c.d1 then (c.vres:ℚ)*(upu c.d1 c.d0Eff k0:ℚ) else 0):=by
     split_ifs with hd2
-    .have hfn:=uDHV c.d1 c.d0Eff k0 hd2 hgt
+    ·have hfn:=uDHV c.d1 c.d0Eff k0 hd2 hgt
      have hfnQ:(upu c.d1 c.d0Eff K0:ℚ) +
-       2*((c.d1:ℚ)+(dp:ℚ))*((k0-K0:ℕ):ℚ)<=(upu c.d1 c.d0Eff k0:ℚ):=by
+       2*((c.d1:ℚ)+(dp:ℚ))*((k0-K0:ℕ):ℚ)≤(upu c.d1 c.d0Eff k0:ℚ):=by
       exact_mod_cast hfn
-     have hm:=mul_le_mul_of_nonneg_left hfnQ (show (0:ℚ)<=(c.vres:ℚ) by positivity)
+     have hm:=mul_le_mul_of_nonneg_left hfnQ (show (0:ℚ)≤(c.vres:ℚ) by positivity)
      linarith only[hm]
-    .exact le_rfl
-   have hstep_nn:(0:ℚ)<=((k0-K0:ℕ):ℚ):=by positivity
-   have hvx_nn:(0:ℚ)<=(c.vx:ℚ):=by positivity
-   have hvlc1_nn:(0:ℚ)<=(c.vlc1:ℚ):=by positivity
+    ·exact le_rfl
+   have hstep_nn:(0:ℚ)≤((k0-K0:ℕ):ℚ):=by positivity
+   have hvx_nn:(0:ℚ)≤(c.vx:ℚ):=by positivity
+   have hvlc1_nn:(0:ℚ)≤(c.vlc1:ℚ):=by positivity
    have hrk_mul:=mul_le_mul_of_nonneg_left htail_rk hvx_nn
    have hsl_mul:=mul_le_mul_of_nonneg_right hslQ hstep_nn
    have hlc1_mul:=mul_le_mul_of_nonneg_left hlc1_tail hvlc1_nn
    split_ifs at hbase hres_tail hsl_mul ⊢ <;>
     linarith only[hα_max,hbase,hmax_mono,hrk_mul,hsl_mul,hlc1_mul,hres_tail]
- have hsum_all:(c.vx:ℚ)*((∑ i:Idx,rankDiffQ 1 c.m c.s (k i))/(N:ℚ)) <=
+ have hsum_all:(c.vx:ℚ)*((∑ i:Idx,rankDiffQ 1 c.m c.s (k i))/(N:ℚ)) ≤
    (c.unNum:ℚ)/(mDen:ℚ)-(c.ua:ℚ)*((A:ℚ)/(N:ℚ)) +
    (c.vf1:ℚ)*(((cVal-1)*(wY:ℚ)+1)/(N:ℚ)) +
    (c.vlc1:ℚ)*(((cVal-1-(c.d1:ℚ))*(wY:ℚ)+1)/(N:ℚ)) +
-   (if 2<=c.d1 then
+   (if 2≤c.d1 then
     (c.vres:ℚ)*((((c.d1:ℚ)*cVal+(dp:ℚ)*(cVal-1-(c.d1:ℚ)))*(wY:ℚ)+(dp:ℚ))/(N:ℚ))
     else 0):=by
   have hpt_i: ∀ i:Idx,
-    (c.vx:ℚ)*rankDiffQ 1 c.m c.s (k i)+(c.ua:ℚ)*(if i∈Az then (1:ℚ) else 0) <=
+    (c.vx:ℚ)*rankDiffQ 1 c.m c.s (k i)+(c.ua:ℚ)*(if i∈Az then (1:ℚ) else 0) ≤
     (c.unNum:ℚ)/(mDen:ℚ) +
     (c.vf1:ℚ)*((if i∈Az then (1:ℚ) else 0)*((2*k i-1:ℕ):ℚ)) +
     (c.vlc1:ℚ)*((2*k i-1-c.d1:ℕ):ℚ) +
-    (if 2<=c.d1 then (c.vres:ℚ)*(upu c.d1 c.d0Eff (k i):ℚ) else 0):=fun i=>
+    (if 2≤c.d1 then (c.vres:ℚ)*(upu c.d1 c.d0Eff (k i):ℚ) else 0):=fun i=>
    hpt_all (k i) (if i∈Az then 1 else 0) (by split_ifs<;>simp)
   have hsum:=Finset.sum_le_sum fun i (_:i∈Finset.univ)=> hpt_i i
-  simp only[Finset.sum_add_distrib,<- Finset.mul_sum,Finset.sum_const,Finset.card_univ,
+  simp only[Finset.sum_add_distrib,← Finset.mul_sum,Finset.sum_const,Finset.card_univ,
    nsmul_eq_mul,hcardIdx] at hsum
   have hAz_sum:(∑ i:Idx,if i∈Az then (1:ℚ) else 0)=(Az.card:ℚ):=by
    simp[Finset.sum_ite_mem]
@@ -202,20 +202,20 @@ theorem uBcw (c:T1Cert) (hchk:u1l c=true)
     ∑ i∈Az,((2*k i-1:ℕ):ℚ):=by
    simp only[ite_mul,one_mul,zero_mul,Finset.sum_ite_mem,Finset.univ_inter]
   rw[hAz_sum,hf1_sum] at hsum
-  have hAzQ:(A:ℚ)<=(Az.card:ℚ):=by exact_mod_cast hAz
-  have hres_sum:(∑ i:Idx,if 2<=c.d1 then (c.vres:ℚ)*(upu c.d1 c.d0Eff (k i):ℚ) else 0) <=
-    (if 2<=c.d1 then (c.vres:ℚ)*(((c.d1:ℚ)*cVal+(dp:ℚ)*(cVal-1-(c.d1:ℚ)))*(wY:ℚ)+(dp:ℚ)) else 0):=by
+  have hAzQ:(A:ℚ)≤(Az.card:ℚ):=by exact_mod_cast hAz
+  have hres_sum:(∑ i:Idx,if 2≤c.d1 then (c.vres:ℚ)*(upu c.d1 c.d0Eff (k i):ℚ) else 0) ≤
+    (if 2≤c.d1 then (c.vres:ℚ)*(((c.d1:ℚ)*cVal+(dp:ℚ)*(cVal-1-(c.d1:ℚ)))*(wY:ℚ)+(dp:ℚ)) else 0):=by
    split_ifs with hd2
-   .rw[<- Finset.mul_sum];exact mul_le_mul_of_nonneg_left (hres hd2) (by positivity)
-   .simp
-  have hcomb:(c.vx:ℚ)*(∑ i:Idx,rankDiffQ 1 c.m c.s (k i)) <=
+   ·rw[← Finset.mul_sum];exact mul_le_mul_of_nonneg_left (hres hd2) (by positivity)
+   ·simp
+  have hcomb:(c.vx:ℚ)*(∑ i:Idx,rankDiffQ 1 c.m c.s (k i)) ≤
     (N:ℚ)*((c.unNum:ℚ)/(mDen:ℚ))-(c.ua:ℚ)*(A:ℚ) +
     (c.vf1:ℚ)*((cVal-1)*(wY:ℚ)+1) +
     (c.vlc1:ℚ)*((cVal-1-(c.d1:ℚ))*(wY:ℚ)+1) +
-    (if 2<=c.d1 then (c.vres:ℚ)*(((c.d1:ℚ)*cVal+(dp:ℚ)*(cVal-1-(c.d1:ℚ)))*(wY:ℚ)+(dp:ℚ)) else 0):=by
-   have ha:=mul_le_mul_of_nonneg_left hAzQ (show (0:ℚ)<=(c.ua:ℚ) by positivity)
-   have hb:=mul_le_mul_of_nonneg_left hf1 (show (0:ℚ)<=(c.vf1:ℚ) by positivity)
-   have hc:=mul_le_mul_of_nonneg_left hlc1 (show (0:ℚ)<=(c.vlc1:ℚ) by positivity)
+    (if 2≤c.d1 then (c.vres:ℚ)*(((c.d1:ℚ)*cVal+(dp:ℚ)*(cVal-1-(c.d1:ℚ)))*(wY:ℚ)+(dp:ℚ)) else 0):=by
+   have ha:=mul_le_mul_of_nonneg_left hAzQ (show (0:ℚ)≤(c.ua:ℚ) by positivity)
+   have hb:=mul_le_mul_of_nonneg_left hf1 (show (0:ℚ)≤(c.vf1:ℚ) by positivity)
+   have hc:=mul_le_mul_of_nonneg_left hlc1 (show (0:ℚ)≤(c.vlc1:ℚ) by positivity)
    linarith only[hsum,hres_sum,ha,hb,hc]
   have hdiv:=div_le_div_of_nonneg_right hcomb hNQ.le
   rw[mul_div_assoc] at hdiv
@@ -225,19 +225,19 @@ theorem uBcw (c:T1Cert) (hchk:u1l c=true)
   (c.unNum:ℚ)/(mDen:ℚ)-(c.ua:ℚ)*((A:ℚ)/(N:ℚ)) +
   (c.vf1:ℚ)*(((x-1)*(wY:ℚ)+1)/(N:ℚ)) +
   (c.vlc1:ℚ)*(((x-1-(c.d1:ℚ))*(wY:ℚ)+1)/(N:ℚ)) +
-  (if 2<=c.d1 then
+  (if 2≤c.d1 then
    (c.vres:ℚ)*((((c.d1:ℚ)*x+(dp:ℚ)*(x-1-(c.d1:ℚ)))*(wY:ℚ)+(dp:ℚ))/(N:ℚ))
    else 0)
  have hL_affine: ∀ (x y t:ℚ),L ((1-t)*x+t*y)=(1-t)*L x+t*L y:=by
   intro x y t;dsimp only[L];split_ifs<;>ring
  set t:ℚ:=(cVal-(c.cLoNum:ℚ)/(c.cLoDen:ℚ)) /
    ((c.cHiNum:ℚ)/(c.cHiDen:ℚ)-(c.cLoNum:ℚ)/(c.cLoDen:ℚ))
- have ht0:0<=t:=div_nonneg (sub_nonneg.mpr hlo) (sub_pos.mpr hcltQ).le
- have ht1:t<=1:=(div_le_one (sub_pos.mpr hcltQ)).mpr (sub_le_sub_right hhi _)
+ have ht0:0≤t:=div_nonneg (sub_nonneg.mpr hlo) (sub_pos.mpr hcltQ).le
+ have ht1:t≤1:=(div_le_one (sub_pos.mpr hcltQ)).mpr (sub_le_sub_right hhi _)
  have hcVal_eq:cVal=(1-t)*((c.cLoNum:ℚ)/(c.cLoDen:ℚ))+t*((c.cHiNum:ℚ)/(c.cHiDen:ℚ)):=
   uA3J hcltQ
- have hL_ep: ∀ (cNum cDen:ℕ) (hcD:0<cDen),uASZ c cNum cDen=true ->
-   (c.m=0→L ((cNum:ℚ)/(cDen:ℚ))<0) /\
+ have hL_ep: ∀ (cNum cDen:ℕ) (hcD:0<cDen),uASZ c cNum cDen=true →
+   (c.m=0→L ((cNum:ℚ)/(cDen:ℚ))<0) ∧
    (0<c.m→L ((cNum:ℚ)/(cDen:ℚ))-(c.vx:ℚ)*vquotLbQ 1 c.m c.s ((cNum:ℚ)/(cDen:ℚ)) <
     -(c.vx:ℚ)*((c.δNum:ℚ)/(c.δDen:ℚ))):=by
   intro cNum cDen hcD hep
@@ -249,7 +249,7 @@ theorem uBcw (c:T1Cert) (hchk:u1l c=true)
    -(c.ua:ℤ)*(A:ℤ)*(cDen:ℤ) +
    (c.vf1:ℤ)*(((cNum:ℤ)-(cDen:ℤ))*(wY:ℤ)+(cDen:ℤ)) +
    (c.vlc1:ℤ)*(((cNum:ℤ)-(1+(c.d1:ℤ))*(cDen:ℤ))*(wY:ℤ)+(cDen:ℤ)) +
-   if 2<=c.d1 then
+   if 2≤c.d1 then
     (c.vres:ℤ)*((((c.d1:ℤ)*(cNum:ℤ)+(dp:ℤ)*((cNum:ℤ)-(1+(c.d1:ℤ))*(cDen:ℤ)))*(wY:ℤ)+(dp:ℤ)*(cDen:ℤ)))
    else 0
   have hL_eq:L ((cNum:ℚ)/(cDen:ℚ)) =
@@ -257,7 +257,7 @@ theorem uBcw (c:T1Cert) (hchk:u1l c=true)
    dsimp only[L,linZ]
    split_ifs<;>(push_cast;field_simp[hNQ.ne',hmDenQ.ne',hcDQ.ne'];ring)
   constructor
-  .intro hm0
+  ·intro hm0
    have hm0b:(c.m == 0)=true:=beq_iff_eq.mpr hm0
    rw[if_pos hm0b] at hep
    have hZ:c.unNum*(N:ℤ)*(cDen:ℤ)+linZ<0:=by
@@ -265,7 +265,7 @@ theorem uBcw (c:T1Cert) (hchk:u1l c=true)
    have hm1:(mDen:ℚ)=1:=by dsimp[mDen];simp[hm0b]
    rw[hL_eq,hm1,mul_one,mul_one]
    exact div_neg_of_neg_of_pos (by exact_mod_cast hZ) (by positivity)
-  .intro hmpos
+  ·intro hmpos
    have hm0b:(c.m == 0)=false:=beq_false_of_ne (Nat.ne_of_gt hmpos)
    rw[if_neg (by simp[hm0b])] at hep
    have hδD:0<c.δDen:=by by_contra h;simp[Nat.ne_of_gt hmpos,show c.δDen=0 by omega] at h4
@@ -280,7 +280,7 @@ theorem uBcw (c:T1Cert) (hchk:u1l c=true)
      (((c.unNum:ℚ)*(N:ℚ)*(cDen:ℚ)+(linZ:ℚ)*(mDen:ℚ))*(8*(wY:ℚ)*(cDen:ℚ)) -
       (c.vx:ℚ)*(vquotNum 1 c.m c.s cNum cDen:ℚ)) /
      ((N:ℚ)*(mDen:ℚ)*(8*(wY:ℚ)*(cDen:ℚ))*(cDen:ℚ)):=by
-    rw[hL_eq,<- hv,hvD_eq]
+    rw[hL_eq,← hv,hvD_eq]
     field_simp[hNQ.ne',hmDenQ.ne',hcDQ.ne',hwYQ.ne']
    rw[hsub_eq]
    have hDpos:(0:ℚ)<(N:ℚ)*(mDen:ℚ)*(8*(wY:ℚ)*(cDen:ℚ))*(cDen:ℚ):=by positivity
@@ -298,13 +298,13 @@ theorem uBcw (c:T1Cert) (hchk:u1l c=true)
  have hLo:=hL_ep c.cLoNum c.cLoDen hcLoD hepLo
  have hHi:=hL_ep c.cHiNum c.cHiDen hcHiD hepHi
  constructor
- .intro hm0
+ ·intro hm0
   have hvx0:c.vx=0:=by by_contra hne;simp[hm0,hne] at h3
   have hL_lt:L cVal<0:=by
    rw[hcVal_eq,hL_affine];exact u0C ht0 ht1 (hLo.1 hm0) (hHi.1 hm0)
-  have h0le:(0:ℚ)<=L cVal:=by simpa [hvx0,L] using hsum_all
+  have h0le:(0:ℚ)≤L cVal:=by simpa [hvx0,L] using hsum_all
   linarith
- .intro hmpos
+ ·intro hmpos
   have hm0b:(c.m == 0)=false:=beq_false_of_ne (Nat.ne_of_gt hmpos)
   have hvxpos:0<c.vx:=by by_contra h;simp[Nat.ne_of_gt hmpos,show c.vx=0 by omega] at h4
   have hvxQ:(0:ℚ)<(c.vx:ℚ):=by exact_mod_cast hvxpos
@@ -315,7 +315,7 @@ theorem uBcw (c:T1Cert) (hchk:u1l c=true)
      -(c.vx:ℚ)*((c.δNum:ℚ)/(c.δDen:ℚ)):=
     u0C ht0 ht1 (hLo.2 hmpos) (hHi.2 hmpos)
    have hL_c:L cVal=(1-t)*L ((c.cLoNum:ℚ)/(c.cLoDen:ℚ))+t*L ((c.cHiNum:ℚ)/(c.cHiDen:ℚ)):=by
-    rw[<- hL_affine,<- hcVal_eq]
+    rw[← hL_affine,← hcVal_eq]
    have hsec_m:=mul_le_mul_of_nonneg_left hsec hvxQ.le
    linarith only[hlin,hL_c,hsec_m]
   have hsurp:(c.δNum:ℚ)/(c.δDen:ℚ) <
@@ -328,5 +328,5 @@ theorem uBcw (c:T1Cert) (hchk:u1l c=true)
   simp only[Bool.and_eq_true,Bool.or_eq_true,Bool.not_eq_true'] at hcap
   refine ⟨hsurp,hcap.1,fun h2=> ?_⟩
   rcases hcap.2 with hno | hok
-  .rw[h2] at hno;cases hno
-  .exact hok
+  ·rw[h2] at hno;cases hno
+  ·exact hok

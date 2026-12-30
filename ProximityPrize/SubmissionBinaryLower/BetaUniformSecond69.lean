@@ -7,15 +7,18 @@ namespace ProximityPrize.SubmissionBinaryLower.ufn.J60
 open ubQ.Jet60
 set_option maxRecDepth 7000
 set_option maxHeartbeats 6000000
+
 end ProximityPrize.SubmissionBinaryLower.ufn.J60
 end UnitBetaHigh65
 end ProofsBetaUniformSecond69
+
 section ProofsBetaUniformFirst69
 section UnitBetaHigh65
 namespace ProximityPrize.SubmissionBinaryLower.ufn.J60
 open ubQ.Jet60
 set_option maxRecDepth 7000
 set_option maxHeartbeats 6000000
+
 end ProximityPrize.SubmissionBinaryLower.ufn.J60
 end UnitBetaHigh65
 end ProofsBetaUniformFirst69

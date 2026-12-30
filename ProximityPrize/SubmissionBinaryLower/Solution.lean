@@ -65,7 +65,7 @@ private theorem u2v {u:I→K} {F₀:ContactPoly K} (f:Model u (fun _=> 0) 1)
 theorem uzN {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874≤f.WF) (hi:f.WF<5872020)
-  (charge:uc1.charge f<285945)
+  (charge:uc1.charge f<289395)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤wY)
   (many: ∀ P∈S,A≤(fits u P).card)
@@ -74,7 +74,7 @@ theorem uzN {u:I→K} {F₀:ContactPoly K}
   (low:orderCount f.k 0+orderCount f.k 1≤304000)
   (profile:428600+0*orderCount f.k 3 ≤
    f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)
-  (gap: ∀ P∈S,((54600-(orderCount f.k 3:ℤ)/40-((min 16800 (((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-428600)/5):ℕ):ℤ))-(orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k (fits u P)+(((fits u P).card-1476740:ℕ):ℤ)):
+  (gap: ∀ P∈S,((54600-(orderCount f.k 3:ℤ)/40-((min 16800 (((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-428600)/5):ℕ):ℤ))-(orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k (fits u P)+(((fits u P).card-1476660:ℕ):ℤ)):
   S.card≤4147:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
@@ -112,7 +112,7 @@ set_option maxRecDepth 6500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-abbrev agreement:ℕ:=1476740
+abbrev agreement:ℕ:=1476660
 abbrev weight:ℕ:=20653757
 def Agrees (u:I→K) (P:K[X]):Prop:=
  P.natDegree≤wY ∧
@@ -235,9 +235,9 @@ private theorem uCNT [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] [
   (shell: ∀ P∈S,u58 u P):
   S.card≤8_000_000_000_016_901:=by
  classical
- by_cases bigCharge:571890≤ ujq.twiceCharge f
+ by_cases bigCharge:578790≤ ujq.twiceCharge f
  ·exact (uAYT.uCNE f lift bigCharge S deg many roots).trans (by decide)
- have charge:uc1.charge f<285945:=by
+ have charge:uc1.charge f<289395:=by
   unfold uc1.charge ujq.twiceCharge at *
   omega
  have hi:f.WF<5872020:=by
@@ -249,8 +249,8 @@ private theorem uCNT [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] [
   omega
  let very:Prop:=541200≤ f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1
  let ultra:Prop:=428600≤ f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1
- let threshold:ℤ:=if ultra then ((if very then (44000-((min 8300 (3*((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-541200)/10):ℕ):ℤ)-(ucg.count f.k 3:ℤ)/204) else (54600-(ucg.count f.k 3:ℤ)/40-((min 16800 (((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-428600)/5):ℕ):ℤ)))-(ucg.count f.k 3:ℤ)/3) else (if ul9.shortBand f.WF f.k then 82131 else 91911)
- have gt:threshold≤(if ul9.shortBand f.WF f.k then 82131 else 91911):=by
+ let threshold:ℤ:=if ultra then ((if very then (44000-((min 8300 (3*((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-541200)/10):ℕ):ℤ)-(ucg.count f.k 3:ℤ)/204) else (54600-(ucg.count f.k 3:ℤ)/40-((min 16800 (((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-428600)/5):ℕ):ℤ)))-(ucg.count f.k 3:ℤ)/3) else (if ul9.shortBand f.WF f.k then 83001 else 93051)
+ have gt:threshold≤(if ul9.shortBand f.WF f.k then 83001 else 93051):=by
   unfold threshold
   by_cases hu:ultra
   ·rw [if_pos hu]
@@ -260,8 +260,8 @@ private theorem uCNT [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] [
    refine le_trans (bound _ _ _) ?_
    split<;>decide
   ·rw [if_neg hu]
- let large:=S.filter fun P=> threshold≤ G_val f.WF f.k (fits u P)+(if ultra then (((fits u P).card-1476740:ℕ):ℤ) else 0)
- let small:=S.filter fun P=> G_val f.WF f.k (fits u P)+(if ultra then (((fits u P).card-1476740:ℕ):ℤ) else 0)<threshold
+ let large:=S.filter fun P=> threshold≤ G_val f.WF f.k (fits u P)+(if ultra then (((fits u P).card-1476660:ℕ):ℤ) else 0)
+ let small:=S.filter fun P=> G_val f.WF f.k (fits u P)+(if ultra then (((fits u P).card-1476660:ℕ):ℤ) else 0)<threshold
  have largeBound:large.card≤16899:=by
   by_cases hu:ultra
   ·by_cases hv:very
@@ -293,7 +293,7 @@ private theorem uCNT [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] [
    (fun P hP=> roots P (Finset.mem_filter.mp hP).1)
    (fun P hP=> by
     have raw:=lt_of_lt_of_le (Finset.mem_filter.mp hP).2 gt
-    have pos:0≤(if ultra then (((fits u P).card-1476740:ℕ):ℤ) else 0):=by split<;>positivity
+    have pos:0≤(if ultra then (((fits u P).card-1476660:ℕ):ℤ) else 0):=by split<;>positivity
     exact lt_of_le_of_lt (le_add_of_nonneg_right pos) raw)
    (fun hu P hP=> by
     have hu':ultra:=hu
@@ -301,7 +301,7 @@ private theorem uCNT [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] [
    (fun P hP=> shell P (Finset.mem_filter.mp hP).1)
  have cover:S ⊆ large ∪ small:=by
   intro P hP
-  rcases lt_or_ge (G_val f.WF f.k (fits u P)+(if ultra then (((fits u P).card-1476740:ℕ):ℤ) else 0)) threshold with gap | gap
+  rcases lt_or_ge (G_val f.WF f.k (fits u P)+(if ultra then (((fits u P).card-1476660:ℕ):ℤ) else 0)) threshold with gap | gap
   ·exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hP,gap⟩)
   ·exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hP,gap⟩)
  exact (Finset.card_le_card cover).trans
@@ -716,7 +716,7 @@ end
 namespace ProximityPrize.SubmissionBinaryLower.uBQ2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxHeartbeats 1200000
-theorem uDAa [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] [ProximityPrize.SubmissionBinaryLower.T60.MoveProof69] (cls:ucb.uAQj):ProtocolClaim 6477 79412863 268435456:=by
+theorem uDAa [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] [ProximityPrize.SubmissionBinaryLower.T60.MoveProof69] (cls:ucb.uAQj):ProtocolClaim 6478 79423103 268435456:=by
  have core:ucb.JetStabilizedPricing:=ucb.uCaX cls
  have hquad:uACw.QuadraticCount 9_000_000_000_000_000_000:=by
   intro u₀ u₁ F hirr hD hdeg hf1 hW hZ S P Az hP hmatch hvan
@@ -742,8 +742,8 @@ set_option linter.all false
 -- and the earlier binary lower certificates credited in the submission note.
 
 namespace ProximityPrize.Benchmark.Binary
-/-- The binary 64.76-bit certificate at radius 79,402,623 / 2^28. -/
-theorem candidate : ProtocolClaim 6477 79412863 268435456 := by
+/-- The binary 64.78-bit certificate at radius 79,423,103 / 2^28. -/
+theorem candidate : ProtocolClaim 6478 79423103 268435456 := by
  letI : ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69 := ⟨@ProximityPrize.SubmissionBinaryLower.ucl.uCBz⟩
  letI : ProximityPrize.SubmissionBinaryLower.T60.MoveProof69 := by
   constructor

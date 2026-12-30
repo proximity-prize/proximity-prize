@@ -8,7 +8,7 @@ set_option maxHeartbeats 7350000
 open ucs
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem row_a (r:Cell .pa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .pa k l s a d o i b yy P R H T v):
- 0<=grade .pa k l s a d o (a%2) i b yy P R H T v w:=by
+ 0≤grade .pa k l s a d o (a%2) i b yy P R H T v w:=by
  have r0:=r.data.site
  have r3:=r.bs
  have r5:=r.data.leading
@@ -66,178 +66,178 @@ theorem row_a (r:Cell .pa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  subst zd
  clear * - eu ex ey ez hh je la na nb nc op pa pb pc pd pe previous r0 r10 r11 r12 r13 r15 r17 r18 r19 r20 r21 r23 r24 r25 r26 r27 r29 r3 r30 r31 r32 r33 r34 r35 r38 r39 r40 r42 r43 r44 r45 r47 r5 r6 r7 r8 r9 red tr tu tv tw tx ty tz we yr0
  refine tree_a (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((R+T)%2)) (rB:=((uu)%2)) (rC:=((xr)%2)) (rD:=((zz)%2)) (rE:=((yr)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- .clear * - r0;omega
- .clear * - r3;omega
- .clear * - r3;omega
- .clear * - r0;omega
- .clear * - r0;omega
- .clear * - r34;omega
- .clear * - r35;omega
- .clear * - hh;omega
- .clear * - r5;omega
- .clear * - r5;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r9;omega
- .clear * - r10 r8;omega
- .clear * - r11;omega
- .clear * - r11 r9;omega
- .clear * - r15 r18;omega
- .clear * - r15 r18;omega
- .clear * - r18 r44 r6 r7;omega
- .clear * - r27;omega
- .clear * - r31;omega
- .clear * - r17;omega
- .clear * - yr0;omega
- .clear * - red;omega
- .clear * - r45;omega
- .clear * - r47;omega
- .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- .clear * - r38;omega
- .clear * - r39;omega
- .clear * - r24;omega
- .clear * - r18 r23 r44 r7;omega
- .clear * - r18 r23 r44 r6 r7 r9;omega
- .clear * - r12 r8;omega
- .clear * - r10 r12 r8 r9;omega
- .clear * - r10 r21 r8 r9;omega
- .clear * - r20 r8;omega
- .clear * - r0 r18 r27 r29 r43 r44 r7;omega
- .clear * - r0 r3 r33 r5;omega
- .clear * - r0 r3 r33;omega
- .clear * - r0 r11 r3 r40 r9;omega
- .clear * - r0 r26 r5;omega
- .clear * - r18 r25 r43;omega
- .clear * - r18 r19 r42 r43;omega
- .clear * - r8 tr;omega
- .clear * - ex;omega
- .clear * - ex;omega
- .clear * - ey;omega
- .clear * - ey;omega
- .clear * - eu;omega
- .clear * - eu;omega
- .clear * - ez;omega
- .clear * - ez;omega
- .clear * - tx;omega
- .clear * - ty;omega
- .clear * - tz;omega
- .clear * - tu;omega
- .clear * - tv;omega
- .clear * - tw;omega
- .clear * - la;omega
- .clear * - la;omega
- .clear * - ex ey je op we;omega
- .clear * - na;omega
- .clear * - nb;omega
- .clear * - previous;omega
- .clear * - pa;omega
- .clear * - pb;omega
- .clear * - pc;omega
- .clear * - pd;omega
- .clear * - pe;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ex ey je op we;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - na;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - nb;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - nc;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r18 r30 r32;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - r32;omega
- .clear * - ex;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - r32;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - eu;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - r18 r30 r32;omega
- .clear * - r18 r30 r32;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - eu r18 r30;omega
- .clear * - r32;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - eu r18 r30;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - r0 r26 r5;omega
- .clear * - ;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - r18 r30;omega
- .clear * - eu r18 r30;omega
- .clear * - eu r18 r30;omega
- .clear * - eu;omega
+ ·clear * - r0;omega
+ ·clear * - r3;omega
+ ·clear * - r3;omega
+ ·clear * - r0;omega
+ ·clear * - r0;omega
+ ·clear * - r34;omega
+ ·clear * - r35;omega
+ ·clear * - hh;omega
+ ·clear * - r5;omega
+ ·clear * - r5;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - r9;omega
+ ·clear * - r10 r8;omega
+ ·clear * - r11;omega
+ ·clear * - r11 r9;omega
+ ·clear * - r15 r18;omega
+ ·clear * - r15 r18;omega
+ ·clear * - r18 r44 r6 r7;omega
+ ·clear * - r27;omega
+ ·clear * - r31;omega
+ ·clear * - r17;omega
+ ·clear * - yr0;omega
+ ·clear * - red;omega
+ ·clear * - r45;omega
+ ·clear * - r47;omega
+ ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ ·clear * - r38;omega
+ ·clear * - r39;omega
+ ·clear * - r24;omega
+ ·clear * - r18 r23 r44 r7;omega
+ ·clear * - r18 r23 r44 r6 r7 r9;omega
+ ·clear * - r12 r8;omega
+ ·clear * - r10 r12 r8 r9;omega
+ ·clear * - r10 r21 r8 r9;omega
+ ·clear * - r20 r8;omega
+ ·clear * - r0 r18 r27 r29 r43 r44 r7;omega
+ ·clear * - r0 r3 r33 r5;omega
+ ·clear * - r0 r3 r33;omega
+ ·clear * - r0 r11 r3 r40 r9;omega
+ ·clear * - r0 r26 r5;omega
+ ·clear * - r18 r25 r43;omega
+ ·clear * - r18 r19 r42 r43;omega
+ ·clear * - r8 tr;omega
+ ·clear * - ex;omega
+ ·clear * - ex;omega
+ ·clear * - ey;omega
+ ·clear * - ey;omega
+ ·clear * - eu;omega
+ ·clear * - eu;omega
+ ·clear * - ez;omega
+ ·clear * - ez;omega
+ ·clear * - tx;omega
+ ·clear * - ty;omega
+ ·clear * - tz;omega
+ ·clear * - tu;omega
+ ·clear * - tv;omega
+ ·clear * - tw;omega
+ ·clear * - la;omega
+ ·clear * - la;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - na;omega
+ ·clear * - nb;omega
+ ·clear * - previous;omega
+ ·clear * - pa;omega
+ ·clear * - pb;omega
+ ·clear * - pc;omega
+ ·clear * - pd;omega
+ ·clear * - pe;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - na;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - nb;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - nc;omega
+ ·clear * - r32;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - r18 r30;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ex;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - r18 r30 r32;omega
+ ·clear * - r32;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - r32;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ex;omega
+ ·clear * - ex;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ex;omega
+ ·clear * - r32;omega
+ ·clear * - ex;omega
+ ·clear * - r18 r30;omega
+ ·clear * - ;omega
+ ·clear * - r32;omega
+ ·clear * - r32;omega
+ ·clear * - r32;omega
+ ·clear * - ;omega
+ ·clear * - r32;omega
+ ·clear * - eu;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - r32;omega
+ ·clear * - r32;omega
+ ·clear * - ;omega
+ ·clear * - r18 r30 r32;omega
+ ·clear * - r18 r30 r32;omega
+ ·clear * - ;omega
+ ·clear * - r32;omega
+ ·clear * - r32;omega
+ ·clear * - ;omega
+ ·clear * - eu r18 r30;omega
+ ·clear * - r32;omega
+ ·clear * - ex;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ex;omega
+ ·clear * - eu r18 r30;omega
+ ·clear * - ;omega
+ ·clear * - r32;omega
+ ·clear * - ;omega
+ ·clear * - r0 r26 r5;omega
+ ·clear * - ;omega
+ ·clear * - r18 r30;omega
+ ·clear * - ;omega
+ ·clear * - r32;omega
+ ·clear * - r32;omega
+ ·clear * - ;omega
+ ·clear * - r18 r30;omega
+ ·clear * - eu r18 r30;omega
+ ·clear * - eu r18 r30;omega
+ ·clear * - eu;omega

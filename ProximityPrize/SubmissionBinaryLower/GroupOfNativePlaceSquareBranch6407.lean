@@ -27,7 +27,7 @@ private theorem uAvu (P:K[X]) (hd:P.derivative=0)
  obtain ⟨Q,hq⟩:=(uiP P).mp hd
  rw[hq,ulk] at h₂
  obtain ⟨U,hu⟩:=(uiP Q).mp (sq_eq_zero_iff.mp h₂)
- exact ⟨U,by rw[hq,hu,<- pow_mul]⟩
+ exact ⟨U,by rw[hq,hu,← pow_mul]⟩
 private theorem L_mul_cube (a κ J:K[X]):
   L κ (a^3*J)=a*op a κ J:=by
  unfold L op
@@ -51,24 +51,24 @@ theorem uAkO (P M κ:K[X]) (μ:K) (μn:μ≠0)
   simp[Q,unR,hasseDeriv_C,uCNU,p3]
  obtain ⟨B,b⟩:=uAvu Q qd q₂
  have pd:P.derivative=M.derivative*B^4:=by
-  rw[md,<- b]
+  rw[md,← b]
   unfold Q
-  rw[<- mul_assoc,<- map_mul,mul_inv_cancel₀ μn,map_one,one_mul]
+  rw[← mul_assoc,← map_mul,mul_inv_cancel₀ μn,map_one,one_mul]
  have p₂:hasseDeriv 2 P=hasseDeriv 2 M*B^4:=by
-  rw[mh,mul_assoc,<- pd]
+  rw[mh,mul_assoc,← pd]
   unfold L at flat
   exact eq_neg_of_add_eq_zero_left flat |>.trans (CharTwo.neg_eq _)
  let J:=P-M*B^4
  have jd:J.derivative=0:=by
   simp only[J,derivative_sub,derivative_mul,ufG,mul_zero,add_zero,
-   <- pd,sub_self]
+   ← pd,sub_self]
  have j₂:hasseDeriv 2 J=0:=by
   simp only[J,map_sub,unR,ufG,uku,mul_zero,add_zero,
-   <- p₂,sub_self]
+   ← p₂,sub_self]
  obtain ⟨A,hA⟩:=uAvu J jd j₂
  exact ⟨A,B,by exact sub_eq_iff_eq_add.mp hA⟩
 theorem uA9i {D:ubN} (S:ubh D)
-  (κ:K[X]) (kd:κ.natDegree<=0) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
+  (κ:K[X]) (kd:κ.natDegree≤0) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
   (gate:op (D.gj 2) κ (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2))=0):
   ∃ R T:E,(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4:=by
@@ -96,7 +96,7 @@ theorem uA9i {D:ubN} (S:ubh D)
  have dn:planeMap δ≠0:=nz _ (fun h=> S.hp ((uhb _).mp h))
  have mn:planeMap M≠0:=nz _ (fun h=> μn (C_eq_zero.mp (by
   change Ndom=0 at h
-  rw[<- md,h,derivative_zero])))
+  rw[← md,h,derivative_zero])))
  refine ⟨planeMap A/(planeMap a*planeMap M*planeMap δ),
   planeMap B/(planeMap a*planeMap M*planeMap δ), ?_⟩
  have e:=congrArg planeMap parts
@@ -119,8 +119,8 @@ theorem uA9i {D:ubN} (S:ubh D)
 private theorem uBXU {D:ubN} (S:ubh D):
   (ueL S).card=S.n2U+S.n3U:=by
  classical
- let s:=(Finset.univ:Finset BinaryIRSProfile.Index).filter fun i=> D.k i=2/\S.isU0 i
- let t:=(Finset.univ:Finset BinaryIRSProfile.Index).filter fun i=> 3<=D.k i/\S.isU0 i
+ let s:=(Finset.univ:Finset BinaryIRSProfile.Index).filter fun i=> D.k i=2∧S.isU0 i
+ let t:=(Finset.univ:Finset BinaryIRSProfile.Index).filter fun i=> 3≤D.k i∧S.isU0 i
  have dis:Disjoint s t:=by
   apply Finset.disjoint_left.mpr
   intro i hs ht
@@ -132,11 +132,11 @@ private theorem uBXU {D:ubN} (S:ubh D):
   simp only[ueL,planeIndices,Finset.mem_union,s,t,Finset.mem_filter,
    Finset.mem_univ,true_and]
   constructor
-  .rintro ⟨hu,hi⟩
+  ·rintro ⟨hu,hi⟩
    by_cases h₂:D.k i=2
-   .exact Or.inl ⟨h₂,hu⟩
-   .exact Or.inr ⟨by omega,hu⟩
-  .rintro (⟨hi,hu⟩ | ⟨hi,hu⟩)<;>exact ⟨hu,by omega⟩
+   ·exact Or.inl ⟨h₂,hu⟩
+   ·exact Or.inr ⟨by omega,hu⟩
+  ·rintro (⟨hi,hu⟩ | ⟨hi,hu⟩)<;>exact ⟨hu,by omega⟩
  rw[e,Finset.card_union_of_disjoint dis]
  have s_card:s.card=S.n2U:=by
   unfold n2U
@@ -159,56 +159,57 @@ theorem uCaD {D:ubN} (S:ubh D)
  have lo:=D.hWF_lo
  have pd:=S.uAnA
  have rd:=uAoi S
- have dδ:δ.natDegree+S.Q2.natDegree<=2*D.W_F-6*wY:=by
+ have dδ:δ.natDegree+S.Q2.natDegree≤2*D.W_F-6*wY:=by
   simpa only [δ,ujX] using pd
- have redis:(S.R.natDegree-wY)+S.Q2.natDegree<=2*D.W_F-6*wY+1:=by
+ have redis:(S.R.natDegree-wY)+S.Q2.natDegree≤2*D.W_F-6*wY+1:=by
   omega
- have eb:e+S.Q2.natDegree<=2*D.W_F-6*wY+1:=by
-  change max δ.natDegree (S.R.natDegree-wY)+S.Q2.natDegree<=_
-  rw[<- max_add_add_right]
+ have eb:e+S.Q2.natDegree≤2*D.W_F-6*wY+1:=by
+  change max δ.natDegree (S.R.natDegree-wY)+S.Q2.natDegree≤_
+  rw[← max_add_add_right]
   exact max_le (dδ.trans (Nat.le_succ _)) redis
  have eq:=S.uARA
- have qlo:4*(D.n2+2*D.n3)<=S.Q2.natDegree+2*(ueL S).card:=by
+ have qlo:4*(D.n2+2*D.n3)≤S.Q2.natDegree+2*(ueL S).card:=by
   rw[uBXU S]
   omega
  have a:=D.uh3 2
  have b:=D.uh3 1
  have c:=D.uh3 0
  norm_num at a b c
- have dR:S.R.natDegree<=wY+e:=by
-  have h:S.R.natDegree-wY<=e:=le_max_right _ _
+ have dR:S.R.natDegree≤wY+e:=by
+  have h:S.R.natDegree-wY≤e:=le_max_right _ _
   omega
- have dδe:δ.natDegree<=e:=le_max_left _ _
- have t₁:(D.gj 1*S.R^2).natDegree<=D.W_F+1-wY+2*e:=by
+ have dδe:δ.natDegree≤e:=le_max_left _ _
+ have t₁:(D.gj 1*S.R^2).natDegree≤D.W_F+1-wY+2*e:=by
   exact natDegree_mul_le.trans (by rw[natDegree_pow];omega)
- have t₂:(D.gj 0*δ^2).natDegree<=D.W_F+1-wY+2*e:=by
+ have t₂:(D.gj 0*δ^2).natDegree≤D.W_F+1-wY+2*e:=by
   exact natDegree_mul_le.trans (by rw[natDegree_pow];omega)
- have dH:(Ndom*(D.gj 1*S.R^2+D.gj 0*δ^2)).natDegree<=2097152+(D.W_F+1-wY+2*e):=by
+ have dH:(Ndom*(D.gj 1*S.R^2+D.gj 0*δ^2)).natDegree≤2097152+(D.W_F+1-wY+2*e):=by
   refine natDegree_mul_le.trans ?_
   rw[udu]
   exact Nat.add_le_add_left ((natDegree_add_le _ _).trans (max_le t₁ t₂)) _
  change 2*(D.gj 2).natDegree+(Ndom*(D.gj 1*S.R^2+D.gj 0*δ^2)).natDegree<_
+ clear * - lo eb qlo a dH gate
  omega
 end
 section
 def uwT (D:ubN):Prop:=
- 293724*1000000<=1000000*((D.W_F:ℤ)-5242874)+2378381*(D.n0:ℤ)+1189100*(D.n1:ℤ)-
+ 293724*1000000≤1000000*((D.W_F:ℤ)-5242874)+2378381*(D.n0:ℤ)+1189100*(D.n1:ℤ)-
    1098466*(D.n3:ℤ)-78933*((uby.denominator (D.gj 2)).natDegree:ℤ)
 def u1W {D:ubN} (S:ubh D):Prop:=
- ∃ κ:K[X],κ.natDegree<=0/\hasseDeriv 2 Ndom=κ*Ndom.derivative /\
+ ∃ κ:K[X],κ.natDegree≤0∧hasseDeriv 2 Ndom=κ*Ndom.derivative ∧
   op (D.gj 2) κ (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2))=0
 def u9a (D:ubN):Prop:=
  C (Ndom.coeff 1)*(D.gj 2*D.gj 1)=Ndom*(D.gj 2*D.gj 1).derivative
 def utS (D:ubN):Prop:=
- ∀ S:ubh D,u1W S\/(S.P0≠0/\¬ u9a D/\D.gj 1≠0/\¬ u1W S)
+ ∀ S:ubh D,u1W S∨(S.P0≠0∧¬ u9a D∧D.gj 1≠0∧¬ u1W S)
 theorem uCGc {D:ubN} (S:ubh D)
-  (gate:utS D) (special:S.P0=0\/u9a D):
+  (gate:utS D) (special:S.P0=0∨u9a D):
   u1W S:=by
  rcases gate S with h|⟨pn,ns,_⟩
- .exact h
- .exact False.elim (special.elim pn ns)
+ ·exact h
+ ·exact False.elim (special.elim pn ns)
 theorem uAir {D:ubN} (S:ubh D)
-  (gate:utS D) (special:S.P0=0\/u9a D):
+  (gate:utS D) (special:S.P0=0∨u9a D):
   ∃ R T:E,(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4:=by
  obtain ⟨κ,kd,mh,kill⟩:=uCGc S gate special
@@ -234,7 +235,7 @@ private theorem uBdo {F:Type*} [Field F] [CharP F 2]
  simp only[derivative_add,derivative_mul (f:=a*b),derivative_mul (f:=a*c),
   derivative_mul (f:=a^2*(M^2*M)),derivative_mul (f:=a^2),derivative_mul (f:=M^2),
   uc9,ufG,zero_mul,mul_zero,zero_add,add_zero,
-  md,<- pd,<- qd] at e
+  md,← pd,← qd] at e
  have sq:(q*v*d+p*d^2)^2=(a*M*(γ*R)^2)^2:=by
   rw[add_pow_char _ _ 2]
   linear_combination e
@@ -249,7 +250,7 @@ theorem u0r {D:ubN} (S:ubh D)
   (p q:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (R T:E) (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4):
-  ∃ γ:K,γ^4=Ndom.coeff 1 /\
+  ∃ γ:K,γ^4=Ndom.coeff 1 ∧
    planeMap q*planeValue S+planeMap p=
     planeMap Ndom*planeMap (D.gj 2)*(planeMap (C γ)*R)^2:=by
  let a:=D.gj 2
@@ -262,8 +263,7 @@ theorem u0r {D:ubN} (S:ubh D)
  let v:=S.R*Dr*Dt
  let r:=Nr*δ*Dt
  let t:=Nt*δ*Dr
- have nz (f:K[X]) (fn:f≠0):planeMap f≠0:=
-  fun h=> fn ((IsFractionRing.injective K[X] E) (by simpa using h))
+ have nz (f:K[X]) (fn:f≠0):planeMap f≠0:=(_root_.map_ne_zero_iff planeMap (IsFractionRing.injective K[X] E)).mpr fn
  have dnδ:δ≠0:=fun h=> S.hp ((uhb _).mp h)
  have dnDr:=nonZeroDivisors.ne_zero drn
  have dnDt:=nonZeroDivisors.ne_zero dtn
@@ -278,11 +278,11 @@ theorem u0r {D:ubN} (S:ubh D)
   simp only[d,v,map_mul]
   field_simp
  have hR:R=planeMap r/planeMap d:=by
-  rw[<- hr]
+  rw[← hr]
   simp only[d,r,map_mul]
   field_simp
  have hT:T=planeMap t/planeMap d:=by
-  rw[<- ht]
+  rw[← ht]
   simp only[d,t,map_mul]
   field_simp
  have normalP:a*v^4+b*v^2*d^2+c*d^4=a*Ndom^3*r^4+a*Ndom^4*t^4:=by
@@ -300,7 +300,7 @@ theorem u0r {D:ubN} (S:ubh D)
   dsimp only[γ]
   rw[uAFI,uAFI]
  have md:Ndom.derivative=(C γ)^4:=by
-  rw[ue4.1,<- map_pow,gamma]
+  rw[ue4.1,← map_pow,gamma]
  have e:=uBdo a b c p q Ndom v r t d (C γ) pd qd md normalP
  have e':=congrArg planeMap e
  simp only[map_add,map_mul,map_pow] at e'
@@ -312,24 +312,23 @@ theorem uCZj {D:ubN} (S:ubh D)
   (p0:S.P0=0) (gate:utS D)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative)
   (qd:q^2=(D.gj 2*D.gj 1).derivative) (rd:r^2=(D.gj 1*D.gj 0).derivative):
-  ∃ T rootK:E,T≠0/\rootK≠0/\rootK=planeMap (D.gj 2)*T^2 /\
+  ∃ T rootK:E,T≠0∧rootK≠0∧rootK=planeMap (D.gj 2)*T^2 ∧
    (planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2:=by
  obtain ⟨R,T,normal⟩:=uAir S gate (Or.inl p0)
  obtain ⟨γ,_,form⟩:=u0r S p q pd qd R T normal
  let δ:=S.p.comp (X^2)
  let U:=planeMap (C γ)*R
  let rootK:=planeMap (D.gj 2)*U^2
- have nz (f:K[X]) (hn:f≠0):planeMap f≠0:=
-  fun z=> hn ((IsFractionRing.injective K[X] E) (by simpa using z))
+ have nz (f:K[X]) (hn:f≠0):planeMap f≠0:=(_root_.map_ne_zero_iff planeMap (IsFractionRing.injective K[X] E)).mpr hn
  have dn:=nz δ (fun z=> S.hp ((uhb _).mp z))
  have Mn:planeMap Ndom≠0:=nz _ (fun h=> by
   have d:=(ue4.1)
   have hc:=ue4.2.1
   rw[h,derivative_zero,coeff_zero,C_0] at d
   exact hc (by rw[h,coeff_zero]))
- have pp:(planeMap p)^2=planeMap (D.gj 2*D.gj 0).derivative:=by rw[<- map_pow,pd]
- have qq:(planeMap q)^2=planeMap (D.gj 2*D.gj 1).derivative:=by rw[<- map_pow,qd]
- have rr:(planeMap r)^2=planeMap (D.gj 1*D.gj 0).derivative:=by rw[<- map_pow,rd]
+ have pp:(planeMap p)^2=planeMap (D.gj 2*D.gj 0).derivative:=by rw[← map_pow,pd]
+ have qq:(planeMap q)^2=planeMap (D.gj 2*D.gj 1).derivative:=by rw[← map_pow,qd]
+ have rr:(planeMap r)^2=planeMap (D.gj 1*D.gj 0).derivative:=by rw[← map_pow,rd]
  have centre:planeMap r=planeMap q*(planeValue S)^2:=by
   let s:=(planeMap r+planeMap q*(planeValue S)^2)/(planeMap Ndom)^2
   have e:=uAVL S (planeMap q) (planeMap r) (planeMap Ndom) s Mn qq rr rfl
@@ -342,7 +341,7 @@ theorem uCZj {D:ubN} (S:ubh D)
  have det:(planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2:=by
   have form':planeMap q*planeValue S+planeMap p=planeMap Ndom*rootK:=by
    dsimp only[rootK,U]
-   rw[<- mul_assoc]
+   rw[← mul_assoc]
    exact form
   calc
    _=(planeMap q*planeValue S+planeMap p)^2:=by rw[centre,add_pow_char _ _ 2,mul_pow];ring
@@ -367,7 +366,7 @@ theorem uD2E (a b c p q r v M f O R T lam:F)
   (form:(a*v^4+b*v^2+c)/a=M^3*R^4+M^4*T^4):T^4*q^2=R^4*O^2:=by
  let hv:=a*v^4+b*v^2+c
  have hq:hv*q^2=b*(q*v+p)^2:=by
-  rw[centre,mul_pow,<- pow_mul] at wr
+  rw[centre,mul_pow,← pow_mul] at wr
   unfold hv
   rw[add_pow_char _ _ 2,mul_pow]
   linear_combination wr-CharTwo.two_eq_zero (R:=F)*b*p^2
@@ -383,7 +382,7 @@ theorem uBVH (a b c q v M Mn O d e R T:F)
   (qT:T^4*q^2=R^4*O^2) (ratio:q/O=(d/e)^4)
   (form:(a*v^4+b*v^2+c)/a=M^3*R^4+M^4*T^4)
   (source:Mn=M*e^8+d^8):
-  T=R*e^2/d^2/\c=a*v^4+b*v^2+a*M^3*Mn*R^4/d^8:=by
+  T=R*e^2/d^2∧c=a*v^4+b*v^2+a*M^3*Mn*R^4/d^8:=by
  let hv:=a*v^4+b*v^2+c
  have h:hv=(M^3*R^4+M^4*T^4)*a:=(div_eq_iff an).mp form
  have qE:q*e^4=O*d^4:=by
@@ -392,7 +391,7 @@ theorem uBVH (a b c q v M Mn O d e R T:F)
   linear_combination ratio
  have qE2:q^2*e^8=O^2*d^8:=by
   have e:=congrArg (fun z:F=> z^2) qE
-  simpa only [mul_pow,<- pow_mul] using e
+  simpa only [mul_pow,← pow_mul] using e
  have t4:(T*d^2)^4=(R*e^2)^4:=by
   apply mul_right_cancel₀ (pow_ne_zero 2 qn)
   linear_combination d^8*qT-R^4*qE2
@@ -437,7 +436,7 @@ theorem uABO {D:ubN} (S:ubh D)
  let δ:=S.p.comp (X^2)
  have dn:planeMap δ≠0:=by
   intro H
-  have d:δ=0:=(IsFractionRing.injective K[X] E) (by simpa using H)
+  have d:δ=0:=(IsFractionRing.injective K[X] E) (H.trans (map_zero planeMap).symm)
   exact S.hp ((uhb _).mp d)
  have e:=uAVL S q r M ((r+q*(planeValue S)^2)/M^2) Mn q2 r2 rfl
  rw[zero,zero_comp,map_zero] at e
@@ -449,7 +448,7 @@ theorem urZ {D:ubN} (p q r liftY:K[X])
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative):
   let h:=D.f1.eval liftY
-  (p+q*liftY)^2=(D.gj 2*h).derivative/\(r+q*liftY^2)^2=(D.gj 1*h).derivative:=by
+  (p+q*liftY)^2=(D.gj 2*h).derivative∧(r+q*liftY^2)^2=(D.gj 1*h).derivative:=by
  dsimp only
  let a:=D.gj 2
  let b:=D.gj 1
@@ -462,18 +461,18 @@ theorem urZ {D:ubN} (p q r liftY:K[X])
  change q^2=(a*b).derivative at q2
  change r^2=(b*c).derivative at r2
  constructor
- .rw[form,add_pow_char _ _ 2,mul_pow,p2,q2]
+ ·rw[form,add_pow_char _ _ 2,mul_pow,p2,q2]
   have e:a*(a*liftY^4+b*liftY^2+c)=(a*liftY^2)^2+(a*b)*liftY^2+a*c:=by ring
   rw[e,derivative_add,derivative_add,uc9,derivative_mul (f:=a*b),
    uc9,mul_zero,add_zero,zero_add]
   ring
- .rw[form,add_pow_char _ _ 2,mul_pow,r2,q2]
+ ·rw[form,add_pow_char _ _ 2,mul_pow,r2,q2]
   have e:b*(a*liftY^4+b*liftY^2+c)=(a*b)*liftY^4+(b*liftY)^2+b*c:=by ring
   rw[e,derivative_add,derivative_add,uc9,derivative_mul (f:=a*b),
-   ufG,mul_zero,add_zero,add_zero,<- pow_mul liftY]
+   ufG,mul_zero,add_zero,add_zero,← pow_mul liftY]
   ring
 theorem uAiw {D:ubN} (S:ubh D)
-  (i:I) (small:D.k i<=4) (p q r liftY:K[X]) (flat:liftY.derivative=0)
+  (i:I) (small:D.k i≤4) (p q r liftY:K[X]) (flat:liftY.derivative=0)
   (lift:(X-C (BinaryIRSProfile.domain i))^8∣liftY-C (D.y i))
   (un:S.R+(S.p.comp (X^2))*liftY≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -487,14 +486,14 @@ theorem uAiw {D:ubN} (S:ubh D)
   let b:=((D.gj 1).rootMultiplicity x:ℤ)
   let c:=((D.f1.eval liftY).rootMultiplicity x:ℤ)
   let k:=(D.k i:ℤ)
-  min (a+2*k) (c+max 0 (2*k-4))<=2*(ordP:ℤ)+ordV /\
-   min (b+2*k) (c+max 0 (2*k-2))<=2*(ordR:ℤ)+ordV:=by
+  min (a+2*k) (c+max 0 (2*k-4))≤2*(ordP:ℤ)+ordV ∧
+   min (b+2*k) (c+max 0 (2*k-2))≤2*(ordR:ℤ)+ordV:=by
  dsimp only
  let x:=BinaryIRSProfile.domain i
  let δ:=S.p.comp (X^2)
  let U:=S.R+δ*liftY
  have dn:δ≠0:=fun z=> S.hp ((uhb _).mp z)
- have dmap:planeMap δ≠0:=fun z=> dn ((IsFractionRing.injective K[X] E) (by simpa using z))
+ have dmap:planeMap δ≠0:=(_root_.map_ne_zero_iff planeMap (IsFractionRing.injective K[X] E)).mpr dn
  have V:planeValue S+planeMap liftY=planeMap U/planeMap δ:=by
   change planeMap S.R/planeMap δ+planeMap liftY=_
   simp only[U,map_add,map_mul]
@@ -525,11 +524,11 @@ theorem uA9y {D:ubN} (S:ubh D) (p0:S.P0=0)
   (p q r:K[X])
   (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
-  ∃ R T rootK:E,R≠0/\rootK≠0 /\
-   (planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2 /\
-   (∃ gamma:K,gamma^4=Ndom.coeff 1/\rootK=planeMap (D.gj 2)*(planeMap (C gamma)*R)^2) /\
+  ∃ R T rootK:E,R≠0∧rootK≠0 ∧
+   (planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2 ∧
+   (∃ gamma:K,gamma^4=Ndom.coeff 1∧rootK=planeMap (D.gj 2)*(planeMap (C gamma)*R)^2) ∧
    (planeMap (D.gj 2)*(planeValue S)^4+planeMap (D.gj 1)*(planeValue S)^2+planeMap (D.gj 0)) /
-    planeMap (D.gj 2)=(planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4 /\
+    planeMap (D.gj 2)=(planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4 ∧
    T^4*(planeMap q)^2=R^4*(rationalOdd (udN D))^2:=by
  let a:=planeMap (D.gj 2)
  let b:=planeMap (D.gj 1)
@@ -539,8 +538,7 @@ theorem uA9y {D:ubN} (S:ubh D) (p0:S.P0=0)
  let O:=rationalOdd f
  let v:=planeValue S
  let lam:=planeMap (C (Ndom.coeff 1))
- have nz (P:K[X]) (Pn:P≠0):planeMap P≠0:=
-  fun z=> Pn ((IsFractionRing.injective K[X] E) (by simpa using z))
+ have nz (P:K[X]) (Pn:P≠0):planeMap P≠0:=(_root_.map_ne_zero_iff planeMap (IsFractionRing.injective K[X] E)).mpr Pn
  have an:a≠0:=nz _ D.ucc
  have Mn₀:M≠0:=nz _ (fun z=> by
   have h:=udu
@@ -551,11 +549,11 @@ theorem uA9y {D:ubN} (S:ubh D) (p0:S.P0=0)
  let rootK:=a*(planeMap (C gamma)*R)^2
  have line':planeMap q*v+planeMap p=M*rootK:=by
   dsimp only[M,rootK,a,v]
-  rw[<- mul_assoc]
+  rw[← mul_assoc]
   exact line
- have Qd:(planeMap q)^2=planeMap (D.gj 2*D.gj 1).derivative:=by rw[<- map_pow,qd]
- have Pd:(planeMap p)^2=planeMap (D.gj 2*D.gj 0).derivative:=by rw[<- map_pow,pd]
- have Rd:(planeMap r)^2=planeMap (D.gj 1*D.gj 0).derivative:=by rw[<- map_pow,rd]
+ have Qd:(planeMap q)^2=planeMap (D.gj 2*D.gj 1).derivative:=by rw[← map_pow,qd]
+ have Pd:(planeMap p)^2=planeMap (D.gj 2*D.gj 0).derivative:=by rw[← map_pow,pd]
+ have Rd:(planeMap r)^2=planeMap (D.gj 1*D.gj 0).derivative:=by rw[← map_pow,rd]
  have centre:planeMap r=planeMap q*v^2:=uABO S p0 (planeMap q) (planeMap r) M Mn₀ Qd Rd
  have det:(planeMap p)^2+planeMap q*planeMap r=M^2*rootK^2:=by
   calc
@@ -575,7 +573,7 @@ theorem uA9y {D:ubN} (S:ubh D) (p0:S.P0=0)
   rw[map_mul]
   field_simp[mn]
  have qForm:(planeMap q)^2=lam*f+M*O^2:=by
-  rw[Qd,<- ufU,map_mul]
+  rw[Qd,← ufU,map_mul]
   change rationalDerivative (a*b)=_
   rw[pForm,ugO,ufU]
   unfold M lam
@@ -585,7 +583,7 @@ theorem uA9y {D:ubN} (S:ubh D) (p0:S.P0=0)
   simpa only [a,b,c,map_add,map_mul,map_pow,map_zero] using congrArg planeMap
    (uAWM (D.gj 2) (D.gj 1) (D.gj 0) p q r pd qd rd)
  have norm:(planeMap q*v+planeMap p)^2=lam*M^2*a^2*R^4:=by
-  have g:(planeMap (C gamma))^4=lam:=by rw[<- map_pow,<- map_pow,gamma4]
+  have g:(planeMap (C gamma))^4=lam:=by rw[← map_pow,← map_pow,gamma4]
   calc
    _=M^2*a^2*(planeMap (C gamma))^4*R^4:=by rw[line'];unfold rootK;ring
    _=_:=by rw[g];ring
@@ -602,13 +600,12 @@ theorem uCZn {D:ubN} (S:ubh D) (p0:S.P0=0)
   (rd:r^2=(D.gj 1*D.gj 0).derivative) (source:Mn=Ndom*e^8+d^8)
   (oddNe:rationalOdd (udN D)≠0)
   (ratio:planeMap q/rationalOdd (udN D)=(planeMap d/planeMap e)^4):
-  ∃ R T rootK:E,R≠0/\rootK≠0/\T=R*(planeMap e)^2/(planeMap d)^2 /\
-   (planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2 /\
-   (∃ gamma:K,gamma^4=Ndom.coeff 1/\rootK=planeMap (D.gj 2)*(planeMap (C gamma)*R)^2) /\
+  ∃ R T rootK:E,R≠0∧rootK≠0∧T=R*(planeMap e)^2/(planeMap d)^2 ∧
+   (planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2 ∧
+   (∃ gamma:K,gamma^4=Ndom.coeff 1∧rootK=planeMap (D.gj 2)*(planeMap (C gamma)*R)^2) ∧
    planeMap (D.gj 0)=planeMap (D.gj 2)*(planeValue S)^4+planeMap (D.gj 1)*(planeValue S)^2+
     planeMap (D.gj 2)*(planeMap Ndom)^3*planeMap Mn*R^4/(planeMap d)^8:=by
- have nz (P:K[X]) (Pn:P≠0):planeMap P≠0:=
-  fun z=> Pn ((IsFractionRing.injective K[X] E) (by simpa using z))
+ have nz (P:K[X]) (Pn:P≠0):planeMap P≠0:=(_root_.map_ne_zero_iff planeMap (IsFractionRing.injective K[X] E)).mpr Pn
  obtain ⟨R,T,rootK,Rn,kn,det,shape,form,companion⟩:=uA9y S p0 gate p q r pd qd rd
  have src:planeMap Mn=planeMap Ndom*(planeMap e)^8+(planeMap d)^8:=by
   simpa only [map_add,map_mul,map_pow] using congrArg planeMap source
@@ -633,7 +630,7 @@ structure NativeFlatBetaData {D:ubN} (S:ubh D) (p q r:K[X]) where
  source_derivative:source.derivative=C (Ndom.coeff 1)*e^8
  source_squarefree:Squarefree source
  degree_d:d.natDegree=262144+e.natDegree
- degree_source:8*e.natDegree+1<= source.natDegree
+ degree_source:8*e.natDegree+1≤ source.natDegree
  wronskian_form:planeMap q=(rationalOdd (udN D)/(planeMap e)^4)*(planeMap d)^4
  coefficient_form:planeMap (C (Ndom.coeff 1))*udN D=
   (rationalOdd (udN D)/(planeMap e)^4)^2*planeMap source
@@ -646,7 +643,7 @@ structure NativeFlatBetaData {D:ubN} (S:ubh D) (p q r:K[X]) where
  rootK_ne:rootK≠0
  T_form:T=R*(planeMap e)^2/(planeMap d)^2
  determinant:(planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2
- rootK_form: ∃ gamma:K,gamma^4=Ndom.coeff 1/\rootK=planeMap (D.gj 2)*(planeMap (C gamma)*R)^2
+ rootK_form: ∃ gamma:K,gamma^4=Ndom.coeff 1∧rootK=planeMap (D.gj 2)*(planeMap (C gamma)*R)^2
  centre:planeMap r=planeMap q*(planeValue S)^2
  quartic_value:planeMap (D.gj 0)=planeMap (D.gj 2)*(planeValue S)^4+planeMap (D.gj 1)*(planeValue S)^2+
   planeMap (D.gj 2)*(planeMap Ndom)^3*planeMap source*R^4/(planeMap d)^8
@@ -654,9 +651,8 @@ theorem NativeFlatBetaData.degree_rootK {D:ubN} {S:ubh D} {p q r:K[X]}
   (data:NativeFlatBetaData S p q r):
   spatialDegree data.rootK=((D.gj 2).natDegree:ℤ)+2*spatialDegree data.R:=by
  obtain ⟨gamma,gc,shape⟩:=data.rootK_form
- have gn:gamma≠0:=fun h=> ue4.2.1 (by rw[<-gc,h,zero_pow (by decide)])
- have nz (P:K[X]) (hn:P≠0):planeMap P≠0:=
-  fun z=> hn ((IsFractionRing.injective K[X] E) (by simpa using z))
+ have gn:gamma≠0:=fun h=> ue4.2.1 (by rw[←gc,h,zero_pow (by decide)])
+ have nz (P:K[X]) (hn:P≠0):planeMap P≠0:=(_root_.map_ne_zero_iff planeMap (IsFractionRing.injective K[X] E)).mpr hn
  have g:=nz _ (C_ne_zero.mpr gn)
  rw[shape,uc8 (nz _ D.ucc) (pow_ne_zero 2 (mul_ne_zero g data.R_ne)),
   udA (mul_ne_zero g data.R_ne),uc8 g data.R_ne,
@@ -666,8 +662,7 @@ theorem NativeFlatBetaData.degree_coefficient_source {D:ubN} {S:ubh D} {p q r:K[
   ((D.gj 2).natDegree:ℤ)+(D.gj 1).natDegree-2097152=
    2*spatialDegree (rationalOdd (udN D)/(planeMap data.e)^4)+data.source.natDegree:=by
  let f₁:=rationalOdd (udN D)/(planeMap data.e)^4
- have nz (P:K[X]) (hn:P≠0):planeMap P≠0:=
-  fun z=> hn ((IsFractionRing.injective K[X] E) (by simpa using z))
+ have nz (P:K[X]) (hn:P≠0):planeMap P≠0:=(_root_.map_ne_zero_iff planeMap (IsFractionRing.injective K[X] E)).mpr hn
  have Mn:planeMap Ndom≠0:=nz _ (fun h=> by have n:=udu;rw[h,natDegree_zero] at n;omega)
  have ln:Ndom.coeff 1≠0:=ue4.2.1
  have sn:data.source≠0:=by
@@ -695,13 +690,12 @@ theorem uCae {D:ubN} (S:ubh D) {p q r:K[X]}
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative):
   2*spatialDegree rootK+2*2097152=((S.p.comp (X^2)).natDegree:ℤ)+S.Q2.natDegree:=by
- have nz (P:K[X]) (hn:P≠0):planeMap P≠0:=
-  fun z=> hn ((IsFractionRing.injective K[X] E) (by simpa using z))
+ have nz (P:K[X]) (hn:P≠0):planeMap P≠0:=(_root_.map_ne_zero_iff planeMap (IsFractionRing.injective K[X] E)).mpr hn
  have Mn:planeMap Ndom≠0:=nz _ (fun h=> by have n:=udu;rw[h,natDegree_zero] at n;omega)
  have dn:planeMap (S.p.comp (X^2))≠0:=nz _ (fun z=> S.hp ((uhb _).mp z))
  have qn:planeMap (S.Q2.comp (X^2))≠0:=nz _ (fun z=> S.ut9 ((uhb _).mp z))
  have k:=u4q S (planeMap p) (planeMap q) (planeMap r) (planeMap Ndom) (rootK^2)
-  (by rw[<-map_pow,p2]) (by rw[<-map_pow,q2]) (by rw[<-map_pow,r2]) det.symm
+  (by rw[←map_pow,p2]) (by rw[←map_pow,q2]) (by rw[←map_pow,r2]) det.symm
  have d:=congrArg spatialDegree k
  rw[uc8 (pow_ne_zero 4 Mn) (pow_ne_zero 2 (pow_ne_zero 2 kn)),
   udA Mn,udA (pow_ne_zero 2 kn),udA kn,
@@ -720,49 +714,49 @@ theorem NativeFlatBetaData.uBkw {D:ubN} {S:ubh D} {p q r:K[X]}
 theorem uCa1 {D:ubN} (S:ubh D)
   (p0:S.P0=0) (bn:D.gj 1≠0)
   (highGate:utS D)
-  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290)
+  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<531380)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
-  (∃ u:E,udN D=u^2) \/
-   rationalDerivative (planeMap q*rationalOdd (udN D))≠0 \/
-   (∃ L:E,L^2=planeMap q/rationalOdd (udN D)/\rationalDerivative L≠0) \/
+  (∃ u:E,udN D=u^2) ∨
+   rationalDerivative (planeMap q*rationalOdd (udN D))≠0 ∨
+   (∃ L:E,L^2=planeMap q/rationalOdd (udN D)∧rationalDerivative L≠0) ∨
    Nonempty (NativeFlatBetaData S p q r):=by
  by_cases h:rationalDerivative (udN D)=0
- .exact Or.inl ((uh9 _).mp h)
+ ·exact Or.inl ((uh9 _).mp h)
  have On:rationalOdd (udN D)≠0:=fun z=> h (by simp[rationalDerivative,z])
  by_cases flatProd:rationalDerivative (planeMap q*rationalOdd (udN D))=0
- .obtain ⟨L,ratio⟩:=uAk4 (planeMap q) (rationalOdd (udN D)) On flatProd
+ ·obtain ⟨L,ratio⟩:=uAk4 (planeMap q) (rationalOdd (udN D)) On flatProd
   by_cases flat:rationalDerivative L=0
-  .obtain ⟨d,e,src,dn,en,cop,ratioForm,srcForm,srcDer,srcSF,dd,sd,qf,ff,degreeq⟩:=
+  ·obtain ⟨d,e,src,dn,en,cop,ratioForm,srcForm,srcDer,srcSF,dd,sd,qf,ff,degreeq⟩:=
     uCZo bn widthGate q qd h L ratio flat
    have ratio':planeMap q/rationalOdd (udN D)=(planeMap d/planeMap e)^4:=by
-    rw[<- ratio,ratioForm,<- pow_mul]
-   have qn:q≠0:=fun z=> uAGj bn widthGate (by rw[<- qd,z,zero_pow (by decide)])
+    rw[← ratio,ratioForm,← pow_mul]
+   have qn:q≠0:=fun z=> uAGj bn widthGate (by rw[← qd,z,zero_pow (by decide)])
    obtain ⟨R,T,rootK,Rn,Kn,TForm,det,kForm,ceq⟩:=uCZn S p0 highGate
     p q r d e src qn dn en pd qd rd srcForm On ratio'
    have Mne:planeMap Ndom≠0:=fun z=> by
-    have e:=IsFractionRing.injective K[X] E (show planeMap Ndom=planeMap 0 by simpa using z)
+    have e:=IsFractionRing.injective K[X] E (z.trans (map_zero planeMap).symm)
     have h:=udu
     rw[e,natDegree_zero] at h
     omega
-   have Qd:(planeMap q)^2=planeMap (D.gj 2*D.gj 1).derivative:=by rw[<- map_pow,qd]
-   have Rd:(planeMap r)^2=planeMap (D.gj 1*D.gj 0).derivative:=by rw[<- map_pow,rd]
+   have Qd:(planeMap q)^2=planeMap (D.gj 2*D.gj 1).derivative:=by rw[← map_pow,qd]
+   have Rd:(planeMap r)^2=planeMap (D.gj 1*D.gj 0).derivative:=by rw[← map_pow,rd]
    have centre:=uABO S p0 (planeMap q) (planeMap r) (planeMap Ndom) Mne Qd Rd
    exact Or.inr (Or.inr (Or.inr ⟨⟨On,L,ratio,flat,d,e,src,dn,en,cop,ratioForm,srcForm,
     srcDer,srcSF,dd,sd,qf,ff,degreeq,R,T,rootK,Rn,Kn,TForm,det,kForm,centre,ceq⟩⟩))
-  .exact Or.inr (Or.inr (Or.inl ⟨L,ratio,flat⟩))
- .exact Or.inr (Or.inl flatProd)
+  ·exact Or.inr (Or.inr (Or.inl ⟨L,ratio,flat⟩))
+ ·exact Or.inr (Or.inl flatProd)
 theorem uCa2 {D:ubN} (S:ubh D)
   (p0:S.P0=0) (bn:D.gj 1≠0)
   (highGate:utS D)
-  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290)
+  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<531380)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
-  (∃ u:E,udN D=u^2) \/
-   (∃ L:E,L^2=planeMap q/rationalOdd (udN D)/\rationalDerivative L≠0) \/
+  (∃ u:E,udN D=u^2) ∨
+   (∃ L:E,L^2=planeMap q/rationalOdd (udN D)∧rationalDerivative L≠0) ∨
    Nonempty (NativeFlatBetaData S p q r):=by
  by_cases flatF:rationalDerivative (udN D)=0
- .exact Or.inl ((uh9 _).mp flatF)
+ ·exact Or.inl ((uh9 _).mp flatF)
  let O:=rationalOdd (udN D)
  have On:O≠0:=fun z=> flatF (by change O^2=0;rw[z,zero_pow (by decide)])
  obtain ⟨R,T,_,Rn,_,_,_,_,companion⟩:=uA9y S p0 highGate p q r pd qd rd
@@ -775,25 +769,25 @@ theorem uCa2 {D:ubN} (S:ubh D)
  have ratio:L^2=planeMap q/O:=by
   have sq:(L^2)^2=(planeMap q/O)^2:=by
    unfold L
-   rw[<-pow_mul,div_pow,div_pow]
+   rw[←pow_mul,div_pow,div_pow]
    field_simp
    linear_combination -companion
   exact (sq_eq_sq_iff_eq_or_eq_neg.mp sq).elim id (fun h=> h.trans (CharTwo.neg_eq _))
  by_cases flatL:rationalDerivative L=0
- .right;right
+ ·right;right
   have qLine:=(div_eq_iff On).mp ratio.symm
   have prod:planeMap q*O=(L*O)^2:=by rw[qLine,mul_pow];ring
   have flatProd:=(uh9 _).mpr ⟨L*O,prod⟩
   rcases uCa1 S p0 bn highGate widthGate p q r pd qd rd with
    sq | bad | ⟨L',ratio',nonflat⟩ | data
-  .exact (flatF ((uh9 _).mpr sq)).elim
-  .exact (bad flatProd).elim
-  .change L'^2=planeMap q/O at ratio'
+  ·exact (flatF ((uh9 _).mpr sq)).elim
+  ·exact (bad flatProd).elim
+  ·change L'^2=planeMap q/O at ratio'
    have s:=ratio'.trans ratio.symm
    have e:=(sq_eq_sq_iff_eq_or_eq_neg.mp s).elim id (fun h=> h.trans (CharTwo.neg_eq _))
    exact (nonflat (e.symm ▸ flatL)).elim
-  .exact data
- .exact Or.inr (Or.inl ⟨L,ratio,flatL⟩)
+  ·exact data
+ ·exact Or.inr (Or.inl ⟨L,ratio,flatL⟩)
 end ProximityPrize.SubmissionBinaryLower.ubQ
 end
 section
@@ -812,12 +806,12 @@ theorem uCa4 {D:ubN} (S:ubh D) (p0:S.P0=0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (flat:rationalDerivative (udN D)=0):
-  ∃ R rootK:E,R≠0/\rootK≠0 /\
-   (planeMap q)^2=planeMap (C (Ndom.coeff 1))*udN D /\
-   (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=(planeMap Ndom)^3*R^4 /\
-   planeMap r=planeMap q*(planeValue S)^2 /\
-   (planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2 /\
-   (∃ gamma:K,gamma^4=Ndom.coeff 1/\rootK=planeMap (D.gj 2)*(planeMap (C gamma)*R)^2):=by
+  ∃ R rootK:E,R≠0∧rootK≠0 ∧
+   (planeMap q)^2=planeMap (C (Ndom.coeff 1))*udN D ∧
+   (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=(planeMap Ndom)^3*R^4 ∧
+   planeMap r=planeMap q*(planeValue S)^2 ∧
+   (planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2 ∧
+   (∃ gamma:K,gamma^4=Ndom.coeff 1∧rootK=planeMap (D.gj 2)*(planeMap (C gamma)*R)^2):=by
  let a:=planeMap (D.gj 2)
  let b:=planeMap (D.gj 1)
  let c:=planeMap (D.gj 0)
@@ -825,8 +819,7 @@ theorem uCa4 {D:ubN} (S:ubh D) (p0:S.P0=0)
  let f:=udN D
  let v:=planeValue S
  let lam:=planeMap (C (Ndom.coeff 1))
- have nz (P:K[X]) (Pn:P≠0):planeMap P≠0:=
-  fun z=> Pn ((IsFractionRing.injective K[X] E) (by simpa using z))
+ have nz (P:K[X]) (Pn:P≠0):planeMap P≠0:=(_root_.map_ne_zero_iff planeMap (IsFractionRing.injective K[X] E)).mpr Pn
  have an:a≠0:=nz _ D.ucc
  have Mn:planeMap Ndom≠0:=nz _ (fun z=> by
   have h:=udu
@@ -836,14 +829,14 @@ theorem uCa4 {D:ubN} (S:ubh D) (p0:S.P0=0)
  obtain ⟨U,rootK,Un,kn,rootForm,det⟩:=uCZj S p0 gate p q r p2 q2 r2
  let gamma:=((frobeniusEquiv K 2).symm^[2]) (Ndom.coeff 1)
  have gamma4:gamma^4=Ndom.coeff 1:=iterate_frobeniusEquiv_symm_pow_p_pow K 2 _ 2
- have gn:gamma≠0:=fun z=> ue4.2.1 (by rw[<-gamma4,z,zero_pow (by decide)])
+ have gn:gamma≠0:=fun z=> ue4.2.1 (by rw[←gamma4,z,zero_pow (by decide)])
  have gg:=nz _ (C_ne_zero.mpr gn)
  let R:=U/planeMap (C gamma)
  have UR:U=planeMap (C gamma)*R:=by unfold R;rw[mul_comm,div_mul_cancel₀ U gg]
  have Rn:R≠0:=div_ne_zero Un gg
- have shape:rootK=a*(planeMap (C gamma)*R)^2:=by rw[<-UR];exact rootForm
- have Qd:(planeMap q)^2=planeMap (D.gj 2*D.gj 1).derivative:=by rw[<-map_pow,q2]
- have Rd:(planeMap r)^2=planeMap (D.gj 1*D.gj 0).derivative:=by rw[<-map_pow,r2]
+ have shape:rootK=a*(planeMap (C gamma)*R)^2:=by rw[←UR];exact rootForm
+ have Qd:(planeMap q)^2=planeMap (D.gj 2*D.gj 1).derivative:=by rw[←map_pow,q2]
+ have Rd:(planeMap r)^2=planeMap (D.gj 1*D.gj 0).derivative:=by rw[←map_pow,r2]
  have centre:planeMap r=planeMap q*v^2:=uABO S p0 (planeMap q) (planeMap r) M Mn Qd Rd
  have line':planeMap q*v+planeMap p=M*rootK:=by
   have eq:(planeMap q*v+planeMap p)^2=(M*rootK)^2:=by
@@ -857,7 +850,7 @@ theorem uCa4 {D:ubN} (S:ubh D) (p0:S.P0=0)
   rw[map_mul]
   field_simp[Mn]
  have qForm:(planeMap q)^2=lam*f:=by
-  rw[Qd,<-ufU,map_mul]
+  rw[Qd,←ufU,map_mul]
   change rationalDerivative (a*b)=_
   rw[pForm,ugO]
   change rationalDerivative (planeMap Ndom)*f+M*rationalDerivative (udN D)=_
@@ -866,12 +859,12 @@ theorem uCa4 {D:ubN} (S:ubh D) (p0:S.P0=0)
   simpa only [a,b,c,map_add,map_mul,map_pow,map_zero] using congrArg planeMap
    (uAWM (D.gj 2) (D.gj 1) (D.gj 0) p q r p2 q2 r2)
  have norm:(planeMap q*v+planeMap p)^2=lam*M^2*a^2*R^4:=by
-  have g:(planeMap (C gamma))^4=lam:=by rw[<-map_pow,<-map_pow,gamma4]
+  have g:(planeMap (C gamma))^4=lam:=by rw[←map_pow,←map_pow,gamma4]
   calc
    _=M^2*a^2*(planeMap (C gamma))^4*R^4:=by rw[line',shape];ring
    _=_:=by rw[g];ring
  have e:(a*v^4+b*v^2+c)*(planeMap q)^2=b*(planeMap q*v+planeMap p)^2:=by
-  rw[centre,mul_pow,<-pow_mul] at wr
+  rw[centre,mul_pow,←pow_mul] at wr
   rw[add_pow_char _ _ 2,mul_pow]
   linear_combination wr-CharTwo.two_eq_zero (R:=E)*b*(planeMap p)^2
  have eq:a*v^4+b*v^2+c=a*M^3*R^4:=by

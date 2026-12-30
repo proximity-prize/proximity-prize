@@ -7,6 +7,15 @@ section
 section
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 8192
+/-!
+# Fast Pure-`Int` Kernel-Decidable Certificate Verifiers & Soundness Theorems (Binary 64.01)
+Provides zero-`Nat.gcd`, pure-`Int` boolean checkers (`decide`-compatible, pure kernel decide)
+and 100% formal soundness proofs connecting directly to:
+- `ubi.uqX` & `usf.vquotLbQ`,
+- `ubx.un4` & `ubx.uAz3`,
+- Sparse integer Farkas duality for ALL 116 Table 4 branches (both infeasibility and single-`(m, s)` surplus),
+- Compact integer-weight dual certificates for Tables 1,2,and 3!
+-/
 namespace ProximityPrize.SubmissionBinaryLower
 namespace udo
 open ubl ubi umb usf ubx
@@ -15,20 +24,20 @@ open scoped BigOperators
 def uAP9 (wY s:ℕ) (Wnum Wden:ℤ):ℤ:=
  (List.range (s+1)).foldl (fun acc k=>
   (List.range 2).foldl (fun acc2 r=>
-   if k+r<=s then
+   if k+r≤s then
     let uN:ℤ:=Wnum-((k*(wY-1)+r*wY:ℕ):ℤ)*Wden
     let u1N:ℤ:=max 0 (uN+(wY:ℤ)*Wden)
     let u0N:ℤ:=max 0 uN
     acc2+(u1N*u1N+4*Wden*u0N+8*(wY:ℤ)*Wden*Wden)
    else acc2) acc) 0
-private lemma uA3O {α:Type*} (l:List α) (f:α->ℤ) (init:ℤ):
+private lemma uA3O {α:Type*} (l:List α) (f:α→ℤ) (init:ℤ):
   l.foldl (fun acc x=> acc+f x) init=init+(l.map f).sum:=by
  induction l generalizing init with
  | nil=> simp
  | cons a t ih=>
    simp only[List.foldl_cons,List.map_cons,List.sum_cons,ih]
    ring
-private lemma uA3Q (n:ℕ) (f:ℕ->ℤ):
+private lemma uA3Q (n:ℕ) (f:ℕ→ℤ):
   ((List.range n).map f).sum = ∑ i∈Finset.range n,f i:=by
  induction n with
  | zero=> simp
@@ -41,7 +50,7 @@ lemma uBP4 (wY s:ℕ) (hwY:0<wY) (Wnum Wden:ℤ) (hden:0<Wden):
  have hwQ:(0:ℚ)<(wY:ℚ):=by exact_mod_cast hwY
  have hdQ:(0:ℚ)<(Wden:ℚ):=by exact_mod_cast hden
  let term (k r:ℕ):ℤ:=
-  if k+r<=s then
+  if k+r≤s then
    let uN:ℤ:=Wnum-((k*(wY-1)+r*wY:ℕ):ℤ)*Wden
    let u1N:ℤ:=max 0 (uN+(wY:ℤ)*Wden)
    let u0N:ℤ:=max 0 uN
@@ -52,7 +61,7 @@ lemma uBP4 (wY s:ℕ) (hwY:0<wY) (Wnum Wden:ℤ) (hden:0<Wden):
   unfold uAP9
   have hinner: ∀ (acc:ℤ) (k:ℕ),
     (List.range 2).foldl (fun acc2 r=>
-     if k+r<=s then
+     if k+r≤s then
       let uN:ℤ:=Wnum-((k*(wY-1)+r*wY:ℕ):ℤ)*Wden
       let u1N:ℤ:=max 0 (uN+(wY:ℤ)*Wden)
       let u0N:ℤ:=max 0 uN
@@ -61,7 +70,7 @@ lemma uBP4 (wY s:ℕ) (hwY:0<wY) (Wnum Wden:ℤ) (hden:0<Wden):
     acc + ∑ r∈Finset.range 2,term k r:=by
    intro acc k
    have hite: ∀ (acc2:ℤ) (r:ℕ),
-     (if k+r<=s then
+     (if k+r≤s then
       let uN:ℤ:=Wnum-((k*(wY-1)+r*wY:ℕ):ℤ)*Wden
       let u1N:ℤ:=max 0 (uN+(wY:ℤ)*Wden)
       let u0N:ℤ:=max 0 uN
@@ -78,7 +87,7 @@ lemma uBP4 (wY s:ℕ) (hwY:0<wY) (Wnum Wden:ℤ) (hden:0<Wden):
  apply Finset.sum_congr rfl;intro r _
  dsimp only[term]
  split_ifs with hkr
- .set c:ℕ:=k*(wY-1)+r*wY
+ ·set c:ℕ:=k*(wY-1)+r*wY
   have hu:(Wnum:ℚ)/(Wden:ℚ)-(c:ℚ)=((Wnum-(c:ℤ)*Wden:ℤ):ℚ)/(Wden:ℚ):=by
    push_cast;field_simp[hdQ.ne']
   have hu1:max (0:ℚ) (((Wnum-(c:ℤ)*Wden:ℤ):ℚ)/(Wden:ℚ)+(wY:ℚ)) =
@@ -87,30 +96,30 @@ lemma uBP4 (wY s:ℕ) (hwY:0<wY) (Wnum Wden:ℤ) (hden:0<Wden):
      ((Wnum-(c:ℤ)*Wden+(wY:ℤ)*Wden:ℤ):ℚ)/(Wden:ℚ):=by
     push_cast;field_simp[hdQ.ne']
    rw[hadd,Int.cast_max,Int.cast_zero]
-   by_cases h0:(0:ℚ)<=((Wnum-(c:ℤ)*Wden+(wY:ℤ)*Wden:ℤ):ℚ)
-   .have h0d:(0:ℚ)<=((Wnum-(c:ℤ)*Wden+(wY:ℤ)*Wden:ℤ):ℚ)/(Wden:ℚ):=
+   by_cases h0:(0:ℚ)≤((Wnum-(c:ℤ)*Wden+(wY:ℤ)*Wden:ℤ):ℚ)
+   ·have h0d:(0:ℚ)≤((Wnum-(c:ℤ)*Wden+(wY:ℤ)*Wden:ℤ):ℚ)/(Wden:ℚ):=
      div_nonneg h0 hdQ.le
     rw[max_eq_right h0,max_eq_right h0d]
-   .have h0':((Wnum-(c:ℤ)*Wden+(wY:ℤ)*Wden:ℤ):ℚ)<=0:=le_of_not_ge h0
-    have h0d:((Wnum-(c:ℤ)*Wden+(wY:ℤ)*Wden:ℤ):ℚ)/(Wden:ℚ)<=0:=
+   ·have h0':((Wnum-(c:ℤ)*Wden+(wY:ℤ)*Wden:ℤ):ℚ)≤0:=le_of_not_ge h0
+    have h0d:((Wnum-(c:ℤ)*Wden+(wY:ℤ)*Wden:ℤ):ℚ)/(Wden:ℚ)≤0:=
      div_nonpos_of_nonpos_of_nonneg h0' hdQ.le
     rw[max_eq_left h0',max_eq_left h0d,zero_div]
   have hu0:max (0:ℚ) (((Wnum-(c:ℤ)*Wden:ℤ):ℚ)/(Wden:ℚ)) =
     ((max (0:ℤ) (Wnum-(c:ℤ)*Wden):ℤ):ℚ)/(Wden:ℚ):=by
    rw[Int.cast_max,Int.cast_zero]
-   by_cases h0:(0:ℚ)<=((Wnum-(c:ℤ)*Wden:ℤ):ℚ)
-   .have h0d:(0:ℚ)<=((Wnum-(c:ℤ)*Wden:ℤ):ℚ)/(Wden:ℚ):=
+   by_cases h0:(0:ℚ)≤((Wnum-(c:ℤ)*Wden:ℤ):ℚ)
+   ·have h0d:(0:ℚ)≤((Wnum-(c:ℤ)*Wden:ℤ):ℚ)/(Wden:ℚ):=
      div_nonneg h0 hdQ.le
     rw[max_eq_right h0,max_eq_right h0d]
-   .have h0':((Wnum-(c:ℤ)*Wden:ℤ):ℚ)<=0:=le_of_not_ge h0
-    have h0d:((Wnum-(c:ℤ)*Wden:ℤ):ℚ)/(Wden:ℚ)<=0:=
+   ·have h0':((Wnum-(c:ℤ)*Wden:ℤ):ℚ)≤0:=le_of_not_ge h0
+    have h0d:((Wnum-(c:ℤ)*Wden:ℤ):ℚ)/(Wden:ℚ)≤0:=
      div_nonpos_of_nonpos_of_nonneg h0' hdQ.le
     rw[max_eq_left h0',max_eq_left h0d,zero_div]
   rw[hu,hu1,hu0]
   push_cast
   field_simp[hwQ.ne',hdQ.ne']
   ring
- .simp
+ ·simp
 def vquotDen (m:ℕ) (cDen:ℤ):ℤ:=
  (N:ℤ)*(m:ℤ)*(m:ℤ)*(8*(wY:ℤ)*cDen*cDen)
 def ceilDivNat (p q:ℕ):ℕ:=(p+q-1)/q
@@ -136,30 +145,30 @@ def uASY (d m B W_Phi DeltaMax q₀:ℕ) (w:CapWitness):Bool:=
  (d == 1) && (q₀ == 1 || q₀ == 2) &&
  (2*B*W_Phi<2^64) &&
  ((M_W+B)*(4*W_Phi)<2^64) &&
- (1<=w.h0) && (1<=w.q_aux) && (0<w.M0) &&
- (B<=2*m*(w.h0+1)) &&
- (ubx.A+4*DeltaMax+1<=4*(w.h0+1)*wY) &&
- (4*B<=w.q_aux) &&
- (M_W*(8*N)<=w.q_aux*w.slack) &&
+ (1≤w.h0) && (1≤w.q_aux) && (0<w.M0) &&
+ (B≤2*m*(w.h0+1)) &&
+ (ubx.A+4*DeltaMax+1≤4*(w.h0+1)*wY) &&
+ (4*B≤w.q_aux) &&
+ (M_W*(8*N)≤w.q_aux*w.slack) &&
  (8*wY*w.slack*(w.h0+1)^2 +
-  16*wY*(ubx.A-wY+10000)*(w.h0+1)+(wY+2)^2 <=
+  16*wY*(ubx.A-wY+10000)*(w.h0+1)+(wY+2)^2 ≤
   64*wY*w.P0*(w.h0+1)^2) &&
  (w.M0+w.P0 == ubx.A-wY) &&
- ((79<=w.h0) && (w.P0<=1500) &&
-  ((2*(ubx.A-wY)<=w.M0*(w.h0+1)) &&
-   ((2*w.h0-1)*tDen+tNum*psi0+mb*tDen<=w.Cd*tDen) &&
-   (1+mb<=w.Cd) &&
-   (2*N_eff*2003000*4+(N+mb)*w.M0<=w.Cd*w.M0) &&
-   (q₀*(tNum+(N-wY-1)*tDen)+q₀*(w.q_aux+M_W)*tDen<=w.Ch*tDen) &&
-   (2*N_eff*2003000*(2*q₀+2)+q₀*(w.q_aux+M_W)*w.M0<=w.Ch*w.M0))) &&
- ((2*w.h0-1)*tDen+tNum*psi0<=w.Cd*tDen) &&
- (208984<=w.Cd) &&
- (2*N_eff*2003000*4+N*w.M0<=w.Cd*w.M0) &&
- (16*N_eff*N+N*10000^2<=w.Cd*10000^2) &&
- (q₀*(w.q_aux+M_W)<=w.Ch) &&
- (q₀*(tNum+(N-wY-1)*tDen)<=w.Ch*tDen) &&
- (2*N_eff*2003000*(2*q₀+2)<=w.Ch*w.M0) &&
- (2*N_eff*(4*q₀+1)<=w.Ch*10000)
+ ((79≤w.h0) && (w.P0≤1500) &&
+  ((2*(ubx.A-wY)≤w.M0*(w.h0+1)) &&
+   ((2*w.h0-1)*tDen+tNum*psi0+mb*tDen≤w.Cd*tDen) &&
+   (1+mb≤w.Cd) &&
+   (2*N_eff*(if 879 ≤ w.h0 ∧ w.P0 ≤ 160 then 1691500 else if 565 ≤ w.h0 then 1709000 else if 199 ≤ w.h0 then 1737000 else 1788000 : ℕ)*4+(N+mb)*w.M0≤w.Cd*w.M0) &&
+   (q₀*(tNum+(N-wY-1)*tDen)+q₀*(w.q_aux+M_W)*tDen≤w.Ch*tDen) &&
+   (2*N_eff*(if 879 ≤ w.h0 ∧ w.P0 ≤ 160 then 1691500 else if 565 ≤ w.h0 then 1709000 else if 199 ≤ w.h0 then 1737000 else 1788000 : ℕ)*(2*q₀+2)+q₀*(w.q_aux+M_W)*w.M0≤w.Ch*w.M0))) &&
+ ((2*w.h0-1)*tDen+tNum*psi0≤w.Cd*tDen) &&
+ (208984≤w.Cd) &&
+ (2*N_eff*(if 879 ≤ w.h0 ∧ w.P0 ≤ 160 then 1691500 else if 565 ≤ w.h0 then 1709000 else if 199 ≤ w.h0 then 1737000 else 1788000 : ℕ)*4+N*w.M0≤w.Cd*w.M0) &&
+ (16*N_eff*N+N*10000^2≤w.Cd*10000^2) &&
+ (q₀*(w.q_aux+M_W)≤w.Ch) &&
+ (q₀*(tNum+(N-wY-1)*tDen)≤w.Ch*tDen) &&
+ (2*N_eff*(if 879 ≤ w.h0 ∧ w.P0 ≤ 160 then 1691500 else if 565 ≤ w.h0 then 1709000 else if 199 ≤ w.h0 then 1737000 else 1788000 : ℕ)*(2*q₀+2)≤w.Ch*w.M0) &&
+ (2*N_eff*(4*q₀+1)≤w.Ch*10000)
 structure SparseRow where
  entries:List (Nat × Int)
  rhsNum:Int
@@ -177,12 +186,12 @@ def allowance (m B W D q H cap:ℕ) (c:CapWitness):Bool:=
  if c.useP64 then
   let mb:=max (4*W/1048575) (4*B)
   uASY 1 m B W D q c &&
-  decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B<= cap)
+  decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤ cap)
  else
-  let den:=1476740-1048575
+  let den:=1476660-1048575
   let num:=2097152-1048575
   let psi:=1+(2*1048575-1)*(2*B-1)+2*(B-(2*1048575+1))
-  decide (1<= B/\(((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den<=cap*den))
+  decide (1≤ B∧(((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den≤cap*den))
 end uhe
 end
 namespace ProximityPrize.SubmissionBinaryLower

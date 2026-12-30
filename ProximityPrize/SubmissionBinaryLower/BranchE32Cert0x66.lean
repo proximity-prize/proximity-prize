@@ -4,6 +4,7 @@ import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.SpRateF73
 import ProximityPrize.SubmissionBinaryLower.Rates85BranchE32Cert1x66
+import ProximityPrize.SubmissionBinaryLower.Rates85PointG32Psi63
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf

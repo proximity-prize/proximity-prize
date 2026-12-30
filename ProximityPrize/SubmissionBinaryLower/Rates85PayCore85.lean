@@ -7,7 +7,7 @@ namespace ProximityPrize.SubmissionBinaryLower.uvB
 noncomputable section
 set_option maxHeartbeats 70000000
 set_option maxRecDepth 8000
-theorem LB {a b : Int} (h : a < b -> False) : b <= a := Int.not_lt.mp h
+theorem LB {a b : Int} (h : a < b → False) : b ≤ a := Int.not_lt.mp h
 theorem XF {p : Prop} (h : False) : p := False.elim h
 def xv0:FQ.E:=.v 0
 def xv1:FQ.E:=.v 1

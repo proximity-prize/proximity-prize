@@ -96,13 +96,11 @@ private abbrev _rD:FQ.R:=(_l _v8 (_a (_s _v3 _v0) _v1))
 private abbrev _rE:FQ.R:=(_l _v1 (_k 0))
 private abbrev _rF:FQ.R:=(_l (_k 8) _v8)
 private abbrev _rG:FQ.R:=(_l (_k 0) _v12)
-private abbrev _rH:FQ.R:=(_l (_k 0) _v9)
 private abbrev _rI:FQ.R:=(_l (_k 16) _v8)
 private abbrev _rJ:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 2501 _v3)) (_m 2505 _v0)) (_m (-4999) _v2)) (_m (-441) _v1)) (_m (-2500) _v6)) (_m 6551 _v4)) (_m (-9999) _v5)) (_m 2500 _v7)) (_k 0))
 private abbrev _rK:FQ.R:=(_l (_k 0) _v6)
 private abbrev _rL:FQ.R:=(_l (_k 4) _v8)
 private abbrev _rM:FQ.R:=(_l _v1 (_s (_a (_m 2 _v0) _v4) (_m 4 _v5)))
-private abbrev _rN:FQ.R:=(_t _v1 (_k 0))
 private abbrev _rO:FQ.R:=(_l (_s _v0 _v1) _v3)
 private abbrev _rP:FQ.R:=(_l (_k 0) _v2)
 private abbrev _rQ:FQ.R:=(_l (_m 5 _v1) (_a (_a (_s (_a (_m 4 _v6) (_m 4 _v0)) (_m 2 _v2)) (_m 5 _v4)) (_k 2)))
@@ -129,7 +127,6 @@ private abbrev _rba:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 2501 _v
 private abbrev _rbb:FQ.R:=(_l (_a (_s (_m 4 _v5) (_m 3 _v4)) _v13) (_s (_m 2 _v3) _v1))
 private abbrev _rbc:FQ.R:=(_l _v8 (_k 8))
 private abbrev _rbd:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 2501 _v3)) (_m 2504 _v0)) (_m (-4999) _v2)) (_m (-482) _v1)) (_m (-2499) _v6)) (_m 6332 _v4)) (_m (-9999) _v5)) (_m 2500 _v7)) (_m 7019 (_k 0))) (_k 0))
-private abbrev _rbe:FQ.R:=(_l (_k 2) _v3)
 private abbrev _rbf:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 762 _v3)) (_m 3469 _v0)) (_m (-4224) _v2)) (_m 761 _v1)) (_m (-3464) _v6)) (_m 10002 _v4)) (_m (-3459) _v5)) (_m 3464 _v7)) (_m 652 _v10)) (_k 0))
 private abbrev _rbg:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 2501 _v3)) (_m 2504 _v0)) (_m (-4999) _v2)) (_m (-472) _v1)) (_m (-2499) _v6)) (_m 6551 _v4)) (_m (-9999) _v5)) (_m 2500 _v7)) (_m 7029 (_k 0))) (_k 0))
 private abbrev _rbh:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 2501 _v3)) (_m 2504 _v0)) (_m (-4999) _v2)) (_m (-482) _v1)) (_m (-2499) _v6)) (_m 6551 _v4)) (_m (-9999) _v5)) (_m 2500 _v7)) (_m 7019 (_k 0))) (_k 0))
@@ -137,26 +134,21 @@ private abbrev _rbi:FQ.R:=(_t _v5 (_k 1))
 private abbrev _rbj:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 4245 _v3)) (_m 6441 _v0)) (_m (-3179) _v2)) (_m (-130) _v1)) (_m (-6426) _v6)) (_m 10005 _v4)) (_m 2 _v5)) (_m 6429 _v7)) (_m 1094 _v10)) (_k 0))
 private abbrev _rbk:FQ.R:=(_e (_s _v0 _v2) (_m 2 _v15))
 private abbrev _rbl:FQ.R:=(_l (_k 1) _v2)
-private abbrev _rbm:FQ.R:=(_l (_k 1) _v9)
 private abbrev _rbn:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 955 _v3)) (_m 4483 _v0)) (_m (-4574) _v2)) (_m 952 _v1)) (_m (-4469) _v6)) (_m 10005 _v4)) (_m (-6748) _v5)) (_m 4471 _v7)) (_m 10000 (_k 0))) (_m 909 _v10)) (_k 0))
-private abbrev _rbo:FQ.R:=(_l (_k 8) _v9)
 private abbrev _rbp:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 35516 _v3)) (_m 160525 _v0)) (_m 2700 _v2)) (_m 35513 _v1)) (_m (-160510) _v6)) (_m 1000005 _v4)) (_m (-176028) _v5)) (_m 160513 _v7)) (_m 33334 _v10)) (_k 0))
 private abbrev _rbq:FQ.R:=(_l (_k 1) _v12)
 private abbrev _rbr:FQ.R:=(_e _v6 (_k 0))
 private abbrev _rbs:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 2133 _v3)) (_m 10004 _v0)) (_m (-9999) _v2)) (_m 2132 _v1)) (_m (-9999) _v6)) (_m 10002 _v4)) (_m (-9999) _v5)) (_m 10000 _v7)) (_m 10001 (_k 0))) (_m 1135 _v10)) (_k 0))
 private abbrev _rbt:FQ.R:=(_l _v3 (_s _v0 _v1))
 private abbrev _rbu:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 21 _v3)) (_m 104 _v0)) (_m (-99) _v2)) (_m 20 _v1)) (_m (-99) _v6)) (_m 102 _v4)) (_m (-99) _v5)) (_m 100 _v7)) (_m 100 (_k 0))) (_m 11 _v10)) (_k 0))
-private abbrev _rbv:FQ.R:=(_t _v1 (_k 1))
 private abbrev _rbw:FQ.R:=(_e (_a (_s _v3 _v0) _v1) (_m 2 _v18))
 private abbrev _rbx:FQ.R:=(_l (_k 1) _v5)
 private abbrev _rby:FQ.R:=(_e (_a _v4 _v5) (_k 0))
 private abbrev _rbz:FQ.R:=(_l (_a (_s _v3 _v0) _v1) (_m (-3) _v8))
 private abbrev _rbA:FQ.R:=(_l _v8 (_k 32))
-private abbrev _rbB:FQ.R:=(_t _v16 (_k 2))
 private abbrev _rbC:FQ.R:=(_l _v6 (_m 64 _v16))
 private abbrev _rbD:FQ.R:=(_e _v6 (_m 16 _v21))
 private abbrev _rbE:FQ.R:=(_l (_k 2) _v8)
-private abbrev _rbF:FQ.R:=(_t _v11 (_k 1))
 private abbrev _rbG:FQ.R:=(_e _v3 (_s _v0 _v1))
 private abbrev _rbH:FQ.R:=(_l _v8 (_k 2))
 private abbrev _rbI:FQ.R:=(_l (_m 8 _v20) (_a (_s _v3 _v0) _v1))
@@ -168,56 +160,41 @@ private abbrev _rbN:FQ.R:=(_l (_m 2 _v6) (_a _v1 _v0))
 private abbrev _rbO:FQ.R:=(_l (_m 32 _v17) _v6)
 private abbrev _rbP:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 2501 _v3)) (_m 2504 _v0)) (_m (-4999) _v2)) (_m (-482) _v1)) (_m (-2499) _v6)) (_m 6332 _v4)) (_m (-9999) _v5)) (_m 2500 _v7)) (_m 7019 _v2)) (_k 0))
 private abbrev _rbQ:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 2501 _v3)) (_m 2504 _v0)) (_m (-4999) _v2)) (_m (-482) _v1)) (_m (-2499) _v6)) (_m 6551 _v4)) (_m (-9999) _v5)) (_m 2500 _v7)) (_m 7019 _v2)) (_k 0))
-private abbrev _rbR:FQ.R:=(_l (_k 2) _v16)
 private abbrev _rbS:FQ.R:=(_l (_m 64 _v16) _v6)
 private abbrev _rbT:FQ.R:=(_l (_k 16) _v6)
 private abbrev _rbU:FQ.R:=(_l (_s _v6 (_m 2 _v14)) (_a _v0 _v4))
 private abbrev _rbV:FQ.R:=(_l (_k 128) _v8)
-private abbrev _rbW:FQ.R:=(_l (_k 2) _v17)
-private abbrev _rbX:FQ.R:=(_l (_k 11) _v20)
 private abbrev _rbY:FQ.R:=(_e _v1 (_s (_a (_m 2 _v6) _v12) _v0))
 private abbrev _rbZ:FQ.R:=(_l _v6 (_m 32 _v17))
 private abbrev _rb0:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 2501 _v3)) (_m 2504 _v0)) (_m (-4999) _v2)) (_m (-472) _v1)) (_m (-2499) _v6)) (_m 6551 _v4)) (_m (-9999) _v5)) (_m 2500 _v7)) (_m 7029 _v2)) (_k 0))
-private abbrev _rb1:FQ.R:=(_t _v22 (_k 5))
 private abbrev _rb2:FQ.R:=(_l (_s (_a (_s _v3 _v0) _v1) (_k 4)) (_m 8 _v22))
-private abbrev _rb3:FQ.R:=(_t _v17 (_k 2))
 private abbrev _rb4:FQ.R:=(_l _v1 (_s (_a (_m 2 _v6) _v12) _v0))
 private abbrev _rb5:FQ.R:=(_l _v12 (_k 1))
-private abbrev _rb6:FQ.R:=(_l (_k 32) _v9)
 private abbrev _rb7:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 955 _v3)) (_m 4483 _v0)) (_m (-4574) _v2)) (_m 952 _v1)) (_m (-4469) _v6)) (_m 10005 _v4)) (_m (-6748) _v5)) (_m 4471 _v7)) (_m 10000 _v2)) (_m 909 _v10)) (_k 0))
 private abbrev _rb8:FQ.R:=(_l (_k 4) _v10)
 private abbrev _rb9:FQ.R:=(_t _v3 (_k 1))
 private abbrev _rca:FQ.R:=(_l (_k 3) _v3)
 private abbrev _rcb:FQ.R:=(_l (_k 0) _v14)
-private abbrev _rcc:FQ.R:=(_l (_k 4) _v9)
-private abbrev _rcd:FQ.R:=(_l (_k 16) _v9)
 private abbrev _rce:FQ.R:=(_l (_a (_s _v3 _v0) _v1) (_m 2 _v14))
 private abbrev _rcf:FQ.R:=(_e _v5 (_k 0))
 private abbrev _rcg:FQ.R:=(_l _v0 (_k 0))
 private abbrev _rch:FQ.R:=(_l _v3 (_k 1))
 private abbrev _rci:FQ.R:=(_l (_g _v8) (_a (_s _v3 _v0) _v1))
 private abbrev _rcj:FQ.R:=(_l (_m 5 _v6) (_m 4 _v0))
-private abbrev _rck:FQ.R:=(_t _v19 (_k 2))
 private abbrev _rcl:FQ.R:=(_l _v6 (_m 256 _v19))
 private abbrev _rcm:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 2133 _v3)) (_m 10004 _v0)) (_m (-9999) _v2)) (_m 2132 _v1)) (_m (-9999) _v6)) (_m 10002 _v4)) (_m (-9999) _v5)) (_m 10000 _v7)) (_m 10001 _v2)) (_m 1135 _v10)) (_k 0))
 private abbrev _rcn:FQ.R:=(_l (_k 1) _v0)
 private abbrev _rco:FQ.R:=(_l (_k 0) _v15)
 private abbrev _rcp:FQ.R:=(_e _v2 (_k 0))
 private abbrev _rcq:FQ.R:=(_l (_k 2) _v1)
-private abbrev _rcr:FQ.R:=(_l (_k 1) _v11)
-private abbrev _rcs:FQ.R:=(_l (_k 22) _v9)
 private abbrev _rct:FQ.R:=(_t _v21 (_k 2))
 private abbrev _rcu:FQ.R:=(_l (_k 2) _v21)
-private abbrev _rcv:FQ.R:=(_l (_k 2) _v9)
 private abbrev _rcw:FQ.R:=(_l (_m 4 _v23) (_a (_s _v3 _v0) _v1))
-private abbrev _rcx:FQ.R:=(_l (_k 2) _v19)
 private abbrev _rcy:FQ.R:=(_l (_m 256 _v19) _v6)
 private abbrev _rcz:FQ.R:=(_l (_m 11 _v8) (_a (_s _v3 _v0) _v1))
 private abbrev _rcA:FQ.R:=(_l _v6 (_m 8 _v8))
 private abbrev _rcB:FQ.R:=(_l (_m 8 _v24) (_s _v6 _v7))
-private abbrev _rcC:FQ.R:=(_t _v27 (_k 5))
 private abbrev _rcD:FQ.R:=(_l (_s (_a (_s _v3 _v0) _v1) (_k 8)) (_m 16 _v27))
-private abbrev _rcE:FQ.R:=(_t _v9 (_k 22))
 private abbrev _rcF:FQ.R:=(_l _v8 (_k 16))
 private abbrev _rcG:FQ.R:=(_l (_k 1) _v1)
 private abbrev _rcH:FQ.R:=(_l (_s _v6 _v7) (_m 8 _v24))
@@ -226,24 +203,9 @@ private abbrev _rcJ:FQ.R:=(_l (_s (_s _v0 _v3) _v1) (_m 2 _v14))
 private abbrev _rcK:FQ.R:=(_l (_k 1) _v15)
 private abbrev _rcL:FQ.R:=(_l (_s _v6 _v7) (_m 4 _v25))
 private abbrev _rcM:FQ.R:=(_l (_k 0) _v3)
-private abbrev _rcN:FQ.R:=(_l (_k 11) _v23)
-private abbrev _rcO:FQ.R:=(_l (_k 11) _v29)
 private abbrev _rcP:FQ.R:=(_l (_m 32 _v29) (_a (_s _v3 _v0) _v1))
-private abbrev _rcQ:FQ.R:=(_t _v11 (_k 2))
-private abbrev _rcR:FQ.R:=(_l (_k 1) _v24)
-private abbrev _rcS:FQ.R:=(_t _v9 (_k 1))
-private abbrev _rcT:FQ.R:=(_l (_k 11) _v9)
-private abbrev _rcU:FQ.R:=(_t _v9 (_k 86))
-private abbrev _rcV:FQ.R:=(_l (_k 86) _v9)
-private abbrev _rcW:FQ.R:=(_l (_k 24) _v9)
-private abbrev _rcX:FQ.R:=(_l (_k 9) _v9)
-private abbrev _rcY:FQ.R:=(_l (_k 5) _v9)
-private abbrev _rcZ:FQ.R:=(_t _v24 (_k 1))
-private abbrev _rc0:FQ.R:=(_l (_k 21) _v9)
 private abbrev _rc1:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m 2135 _v3)) (_m 10011 _v0)) (_m (-9997) _v2)) (_m 2132 _v1)) (_m (-9997) _v6)) (_m 10005 _v4)) (_m 2 _v5)) (_m 9999 _v7)) (_m 10000 _v2)) (_m 1136 _v10)) (_k 0))
-private abbrev _rc2:FQ.R:=(_t _v28 (_k 2))
 private abbrev _rc3:FQ.R:=(_l _v6 (_m 128 _v28))
-private abbrev _rc4:FQ.R:=(_l (_k 2) _v28)
 private abbrev _rc5:FQ.R:=(_l (_m 128 _v28) _v6)
 private abbrev _rc6:FQ.R:=(_l (_g _v4) _v3)
 private abbrev _rc7:FQ.R:=(_e _v12 (_k 1))
@@ -251,89 +213,20 @@ private abbrev _rc8:FQ.R:=(_l (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_k 1) (_m
 private abbrev _rc9:FQ.R:=(_l (_s (_m 2 _v6) _v4) _v0)
 private abbrev _rda:FQ.R:=(_l (_m 4 _v25) (_s _v6 _v7))
 private abbrev _rdb:FQ.R:=(_t _v3 (_k 3))
-private abbrev _rdc:FQ.R:=(_t _v9 (_k 4))
-private abbrev _rdd:FQ.R:=(_l (_k 23) _v3)
-private abbrev _rde:FQ.R:=(_l (_k 17) _v9)
-private abbrev _rdf:FQ.R:=(_t _v9 (_k 8))
-private abbrev _rdg:FQ.R:=(_l (_k 2) _v11)
-private abbrev _rdh:FQ.R:=(_t _v11 (_k 3))
-private abbrev _rdi:FQ.R:=(_t _v11 (_k 4))
-private abbrev _rdj:FQ.R:=(_t _v11 (_k 5))
-private abbrev _rdk:FQ.R:=(_t _v11 (_k 6))
-private abbrev _rdl:FQ.R:=(_t _v11 (_k 7))
-private abbrev _rdm:FQ.R:=(_t _v11 (_k 8))
-private abbrev _rdn:FQ.R:=(_t _v11 (_k 9))
-private abbrev _rdo:FQ.R:=(_t _v11 (_k 10))
-private abbrev _rdp:FQ.R:=(_t _v11 (_k 11))
-private abbrev _rdq:FQ.R:=(_t _v11 (_k 12))
-private abbrev _rdr:FQ.R:=(_t _v11 (_k 13))
-private abbrev _rds:FQ.R:=(_t _v11 (_k 14))
-private abbrev _rdt:FQ.R:=(_t _v11 (_k 15))
-private abbrev _rdu:FQ.R:=(_t _v11 (_k 16))
-private abbrev _rdv:FQ.R:=(_t _v11 (_k 17))
-private abbrev _rdw:FQ.R:=(_t _v11 (_k 18))
-private abbrev _rdx:FQ.R:=(_t _v11 (_k 19))
-private abbrev _rdy:FQ.R:=(_t _v11 (_k 20))
-private abbrev _rdz:FQ.R:=(_t _v11 (_k 21))
-private abbrev _rdA:FQ.R:=(_t _v11 (_k 22))
-private abbrev _rdB:FQ.R:=(_t _v11 (_k 23))
-private abbrev _rdC:FQ.R:=(_t _v11 (_k 24))
-private abbrev _rdD:FQ.R:=(_t _v11 (_k 25))
-private abbrev _rdE:FQ.R:=(_t _v11 (_k 26))
-private abbrev _rdF:FQ.R:=(_l (_k 26) _v11)
-private abbrev _rdG:FQ.R:=(_l (_k 11) _v32)
 private abbrev _rdH:FQ.R:=(_l (_m 64 _v32) (_a (_s _v3 _v0) _v1))
 private abbrev _rdI:FQ.R:=(_e (_a (_s _v3 _v0) _v1) (_a (_m 4 _v31) (_k 2)))
-private abbrev _rdJ:FQ.R:=(_t _v25 (_k 1))
-private abbrev _rdK:FQ.R:=(_l (_k 12) _v9)
-private abbrev _rdL:FQ.R:=(_t _v9 (_k 16))
-private abbrev _rdM:FQ.R:=(_t _v9 (_k 32))
-private abbrev _rdN:FQ.R:=(_l (_k 46) _v3)
-private abbrev _rdO:FQ.R:=(_t _v30 (_k 2))
 private abbrev _rdP:FQ.R:=(_l _v6 (_m 512 _v30))
-private abbrev _rdQ:FQ.R:=(_l (_k 2) _v30)
 private abbrev _rdR:FQ.R:=(_l (_m 512 _v30) _v6)
-private abbrev _rdS:FQ.R:=(_l (_k 43) _v9)
 private abbrev _rdT:FQ.R:=(_t _v18 (_k 0))
 private abbrev _rdU:FQ.R:=(_t _v15 (_k 1))
-private abbrev _rdV:FQ.R:=(_t _v9 (_k 2))
 private abbrev _rdW:FQ.R:=(_l (_m 3 _v8) (_a (_s _v3 _v0) _v1))
-private abbrev _rdX:FQ.R:=(_t _v3 (_k 182))
-private abbrev _rdY:FQ.R:=(_l (_k 182) _v3)
-private abbrev _rdZ:FQ.R:=(_l (_k 40) _v9)
-private abbrev _rd0:FQ.R:=(_l (_k 48) _v9)
-private abbrev _rd1:FQ.R:=(_l (_k 56) _v9)
-private abbrev _rd2:FQ.R:=(_l (_k 64) _v9)
-private abbrev _rd3:FQ.R:=(_l (_k 72) _v9)
-private abbrev _rd4:FQ.R:=(_l (_k 80) _v9)
-private abbrev _rd5:FQ.R:=(_l (_k 88) _v9)
-private abbrev _rd6:FQ.R:=(_l (_k 96) _v9)
-private abbrev _rd7:FQ.R:=(_l (_k 104) _v9)
-private abbrev _rd8:FQ.R:=(_l (_k 112) _v9)
-private abbrev _rd9:FQ.R:=(_l (_k 120) _v9)
-private abbrev _rea:FQ.R:=(_l (_k 128) _v9)
-private abbrev _reb:FQ.R:=(_l (_k 136) _v9)
-private abbrev _rec:FQ.R:=(_l (_k 144) _v9)
-private abbrev _red:FQ.R:=(_l (_k 152) _v9)
-private abbrev _ree:FQ.R:=(_l (_k 160) _v9)
-private abbrev _ref:FQ.R:=(_l (_k 168) _v9)
-private abbrev _reg:FQ.R:=(_l (_k 176) _v9)
-private abbrev _reh:FQ.R:=(_l (_k 184) _v9)
-private abbrev _rei:FQ.R:=(_l (_k 192) _v9)
-private abbrev _rej:FQ.R:=(_l (_k 200) _v9)
-private abbrev _rek:FQ.R:=(_l (_k 25) _v9)
-private abbrev _rel:FQ.R:=(_l (_k 33) _v9)
 private abbrev _rem:FQ.R:=(_l (_m 16 _v8) _v6)
 private abbrev _ren:FQ.R:=(_l (_a (_s _v3 _v0) _v1) (_m 8 _v20))
-private abbrev _reo:FQ.R:=(_t _v3 (_k 46))
 private abbrev _rep:FQ.R:=(_l (_a (_s _v3 _v0) _v1) (_m 16 _v33))
 private abbrev _req:FQ.R:=(_l (_m 16 _v33) (_a (_s _v3 _v0) _v1))
 private abbrev _rer:FQ.R:=(_t _v14 (_k 7))
 private abbrev _res:FQ.R:=(_l (_k 6) _v15)
-private abbrev _ret:FQ.R:=(_t _v9 (_k 6))
-private abbrev _reu:FQ.R:=(_t _v34 (_k 2))
 private abbrev _rev:FQ.R:=(_l _v6 (_m 16 _v34))
-private abbrev _rew:FQ.R:=(_l (_k 2) _v34)
 private abbrev _rex:FQ.R:=(_l (_m 16 _v34) _v6)
 private abbrev _rey:FQ.R:=(_l (_s (_m 20 _v3) (_k 43)) _v10)
 private abbrev _rez:FQ.R:=(_l (_a (_s _v3 _v0) _v1) (_m 4 _v23))
@@ -345,288 +238,1068 @@ private abbrev _reE:FQ.R:=(_l (_m 2 _v41) (_a (_s _v3 _v0) _v1))
 private abbrev _reF:FQ.R:=(_l (_s (_a (_s _v3 _v0) _v1) (_k 32)) (_m 64 _v37))
 private abbrev _reG:FQ.R:=(_l (_s (_s _v0 _v8) _v2) (_m 2 _v26))
 private abbrev _reH:FQ.R:=(_l (_m 2 _v26) (_s (_s _v0 _v8) _v2))
-private def _wa:Int:=2500
-private def _wb:Int:=9999
-private def _wc:Int:=2501
-private def _wd:Int:=2499
-private def _we:Int:=2505
-private def _wf:Int:=40000
-private def _wg:Int:=5010
-private def _wh:Int:=2494
-private def _wi:Int:=16550
-private def _wj:Int:=7500
-private def _wk:Int:=4999
-private def _wl:Int:=2983
-private def _wm:Int:=2942
-private def _wn:Int:=12942
-private def _wo:Int:=5001
-private def _wp:Int:=7497
-private def _wq:Int:=14997
-private def _wr:Int:=12500
-private def _ws:Int:=5000
-private def _wt:Int:=18229
-private def _wu:Int:=17500
-private def _wv:Int:=23215
-private def _ww:Int:=2654
-private def _wx:Int:=5006
-private def _wy:Int:=1094
-private def _wz:Int:=42562
-private def _wA:Int:=4471
-private def _wB:Int:=18065
-private def _wC:Int:=5005
-private def _wD:Int:=9134
-private def _wE:Int:=3179
-private def _wF:Int:=95795
-private def _wG:Int:=10000
-private def _wH:Int:=42563
-private def _wI:Int:=10441
-private def _wJ:Int:=17493
-private def _wK:Int:=15000
-private def _wL:Int:=33334
-private def _wM:Int:=10002
-private def _wN:Int:=10373
-private def _wO:Int:=160513
-private def _wP:Int:=13200
-private def _wQ:Int:=13856
-private def _wR:Int:=429957
-private def _wS:Int:=160510
-private def _wT:Int:=10392
-private def _wU:Int:=18232
-private def _wV:Int:=29997
-private abbrev _L0:List FQ.C:=[⟨[(_t _v9 (_k 0)),_rA,_re,_rn],[2,1,1,1]⟩,⟨[_r9,_rH,_ra,_rf,_rb,_ru,_rj,_rm,_rn,_rc],[2,8920,29328,4460,6794,8155,19994,6796,987,1]⟩,⟨[_r9,_ra,_rb,_rp,_rd,_rm,_rx,_rn,_rc],[3,14001,10191,13681,6690,2039,8155,12248,4079]⟩,⟨[_r9,_ra,_rb,_rg,_rB,_rE,_rd,_rm,_rc],[2,37483,6794,19994,13602,8155,4460,6796,1]⟩,⟨[_r9,_ra,_rL,_rs,_rb,_rg,_rd,_rm,_rn,_rc],[3,27682,8155,8155,10191,13681,6690,10194,12248,4079]⟩,⟨[_r9,_ra,_rL,_rD,_rb,_ru,_rp,_rd,_rm,_rn],[1,4667,1,1,3397,4079,_wb,2230,3398,2723]⟩,⟨[_r9,_ra,_rL,_rD,_rb,_rg,_rB,_rE,_rd,_rm],[1,18745,1,1,3397,_wb,6802,4079,2230,3398]⟩,⟨[_r9,_ra,_r0,_rb,_rp,_rd,_rm,_rn,_rc],[3,14001,8155,10191,13681,6690,10194,12248,4079]⟩,⟨[_r9,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_rm],[1,18745,1,3397,_wb,6802,4079,2230,3398]⟩,⟨[_r9,_rH,_ra,_rf,_rb,_rl,_rj,_ri,_rx,_rc],[1,4460,2743,2230,3397,2779,855,1173,2225,2286]⟩,⟨[_r9,_r3,_rL,_rs,_rb,_rl,_rj,_ri,_ro,_rc],[5,11150,25,25,16985,25558,2223,16990,10124,11943]⟩,⟨[_rdV,_rt,_rL,_rA,_rs,_rl,_rj,_re,_ro],[2,1,1,1,1,1,1,1,1]⟩,⟨[_r9,_rbl,_rcv,_ra,_rk,_r8,_rf,_rb,_rl,_rj,_rc],[2,2346,13612,13697,6796,6796,6806,6794,2039,6402,3399]⟩,⟨[_r9,_rH,_ra,_rL,_rf,_rD,_rb,_ru,_rj,_ri,_rn],[1,4460,14666,6797,2230,6797,3397,4079,_wb,3398,493]⟩,⟨[_r9,_rH,_ra,_rf,_rU,_rb,_rl,_rj,_ri,_rc],[1,4460,2743,2230,2225,3397,2779,855,3398,2286]⟩,⟨[_r9,_ra,_rb,_rl,_rd,_ri,_rx,_rn,_rc],[4,4987,13588,13681,8920,6402,7190,7210,_wb]⟩,⟨[_r9,_rS,_rL,_rs,_rb,_rl,_rd,_ri,_ro,_rc],[4,2223,20,20,13588,20891,8920,13592,7210,_wb]⟩,⟨[_r9,_rC,_rL,_rs,_rb,_rg,_rl,_rd,_ri,_ro],[1,11943,5,5,3397,_wb,2723,2230,3398,6802]⟩,⟨[_r9,_ra,_rL,_rD,_rb,_rg,_ru,_rd,_ri,_rn],[1,14666,6797,6797,3397,_wb,4079,2230,3398,2723]⟩,⟨[_r9,_rU,_rb,_rl,_rd,_ri,_rn,_ro,_rc],[4,2203,13588,18668,8920,13592,2223,4987,_wb]⟩,⟨[_r9,_rH,_ra,_rf,_rb,_rq,_rj,_rx,_rn,_rc],[3,13380,27682,6690,10191,2039,13681,10194,3519,4079]⟩,⟨[_rdV,_rL,_rA,_rs,_rq,_re],[2,1,1,1,1,1]⟩,⟨[_r9,_rcv,_ra,_rk,_r8,_rf,_rb,_rq,_rj,_ri,_rc],[3,13380,27682,6675,6675,6690,10191,5558,13681,3519,4079]⟩,⟨[_r9,_rH,_ra,_rf,_rU,_rb,_rq,_rj,_ri,_rc],[3,13380,27682,6690,6675,10191,5558,13681,10194,4079]⟩,⟨[_r9,_ra,_rb,_rq,_rp,_rd,_ri,_rn,_rc],[3,14001,10191,12233,13681,6690,10194,15,4079]⟩,⟨[_r9,_ra,_rb,_rg,_rq,_rB,_rd,_rx,_rc],[3,27682,10191,13681,2039,10209,6690,10194,4079]⟩,⟨[_r9,_ra,_rL,_rs,_rb,_rq,_rp,_rd,_ri,_rc],[3,14001,15,15,10191,12248,13681,6690,10194,4079]⟩,⟨[_r9,_rL,_rs,_rb,_rq,_rl,_rd,_ri,_ro,_rc],[4,20,20,13588,2223,18668,8920,13592,4987,_wb]⟩,⟨[_r9,_rbi,_ra,_rL,_rs,_rb,_rE,_r6,_rd,_ri],[1,_wb,8746,5,5,3397,4079,6802,2230,3398]⟩,⟨[(_t _v9 (_k 3)),_rL,_rA,_rs,_r6,_rd],[2,1,1,1,1,1]⟩,⟨[_r9,(_l (_k 3) _v9),_ra,_rk,_r8,_rf,_rb,_rg,_r6,_rP,_rc],[3,20418,27682,10194,10194,10209,10191,13681,2039,3519,4079]⟩,⟨[_r9,_ra,_rL,_rD,_rb,_rg,_rB,_rE,_rd,_ri],[1,18745,6797,6797,3397,_wb,6802,4079,2230,3398]⟩]
-private theorem _H0:FQ.allOkW 0 _L0=true:=by decide +kernel
-private theorem _c0 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L0 i).rs:=FQ.applyCW e 0 _L0 _H0 i
-private abbrev _L1:List FQ.C:=[⟨[_r9,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_ri],[1,18745,6797,3397,_wb,6802,4079,2230,3398]⟩,⟨[_r9,_ra,_rk,_rL,_rr,_rz,_rbM,_rbN,_re,_rc],[2,7295,6796,9612,2051,6402,4767,2039,10862,3399]⟩,⟨[_r9,_ra,_rk,_rL,_rr,_rz,_rc9,_re,_ro,_rc],[1,1264,3398,23874,3409,7279,3403,9509,2039,680]⟩,⟨[_r9,_r3,_ra,_rL,_rr,_rO,_rV,_rp,_rn,_rc],[3,6690,3807,24,3,2039,10194,13681,2054,4079]⟩,⟨[_rH,_rbl,(_t _v3 (_k 0)),_rt,_rf,_rg,_rO,_rc],[2,1,3,7,1,3,1,1]⟩,⟨[_rH,_rbl,_rS,_rb9,_rt,_rf,_rO,_rc],[2,1,3,3,4,1,1,1]⟩,⟨[_r9,_rR,_rcS,_ra,_rL,_rA,_rr,_rbt,_rV,_rp,_re],[1,4079,1350,5348,8,675,1,680,3398,_wb,2905]⟩,⟨[_r9,_rbl,_rR,_rbm,_rdJ,_ra,_rL,_rf,_rr,_rp,_rcL,_rc],[1,1173,2039,6806,13592,6706,8,3403,1,7279,3398,680]⟩,⟨[_r9,(_l (_k 1) _v25),_ra,_rL,_rr,_rO,_rV,_rp,_rda,_re,_rc],[3,8216,1753,24,3,2039,12248,13681,2054,6690,4079]⟩,⟨[_r9,_rcM,_rC,_rL,_rr,_rbt,_rV,_rp,_re,_rc],[1,2054,3323,8,1,5,3398,7299,2230,675]⟩,⟨[_rcS,_rA,_rB,_re],[2,1,1,1]⟩,⟨[_r9,_rbi,_r3,_ra,_rL,_rr,_rO,_rV,_rB,_rc],[3,13681,6690,3807,24,3,2039,10194,2054,4079]⟩,⟨[_r9,_rbm,_rbi,_rbl,_rdJ,_ra,_rL,_rf,_rr,_rO,_rcL,_rc],[3,24496,13681,5558,40776,14001,24,12248,3,2039,10194,4079]⟩,⟨[_r9,_rbi,(_l (_k 1) _v25),_ra,_rL,_rr,_rO,_rV,_rda,_re,_rc],[3,13681,8216,1753,24,3,2039,12248,2054,6690,4079]⟩,⟨[_rS,_rbm,_rbx,_rdb,_rf,_rz,_rO,_rc],[3,2,5,3,1,1,1,1]⟩,⟨[_r9,_rbm,_rca,_rdJ,_ra,_rL,_rf,_rr,_rg,_rz,_rbt,_rcL],[1,5446,4079,13592,18252,8,2723,1,9506,493,680,3398]⟩,⟨[_rS,(_l (_k 1) _v25),_rdV,_rA,_rV,_rda,_re],[1,4,2,1,1,1,1]⟩,⟨[_r9,_rcv,(_t _v25 (_k 2)),_ra,_rL,_rf,_rr,_rg,_rz,_rO,_rcL,_rc],[3,24496,40776,22124,24,12248,3,8123,5558,2039,10194,4079]⟩,⟨[_rS,(_l (_k 2) _v25),_rdc,_rA,_rV,_rda,_re],[1,4,2,1,1,1,1]⟩,⟨[(_t _v3 (_k 5)),_rS,_rbx,_rcc,_rf,_rz,_rO,_rc],[3,3,5,2,1,1,1,1]⟩,⟨[_r9,(_l (_k 5) _v3),_ra,_rL,_rr,_rg,_rbt,_rV,_re,_rc],[1,2054,10622,8,1,7299,5,3398,2230,675]⟩,⟨[_r9,_rC,_rL,_rr,_rg,_rO,_rV,_rB,_re,_rc],[3,17488,24,3,13681,2039,10194,2054,6690,4079]⟩,⟨[_r9,_ra,_rG,_rL,_rr,_rz,_ry,_rM,_rx,_re,_rc],[2,5706,3628,3696,462,46,3628,1589,6796,4506,3399]⟩,⟨[_r9,_rb1,_r3,_ra,_rG,_rk,_rL,_rr,_rz,_ry,_rb2,_rc],[5,38136,17621,11087,12248,16990,43098,7511,6471,12248,4767,10881]⟩,⟨[_rb1,_rS,(_t _v9 (_k 12)),_rt,_rG,_rL,_rA,_rr,_ry,_rb2,_re,_rc],[16,3,10,4,3,48,5,6,3,2,5,1]⟩,⟨[_r9,_rbl,_rdK,_rb3,_ra,_rG,_rk,_r8,_rf,_rbZ,_ry,_rp,_rc],[2,307,9534,86912,7295,2039,6796,6796,4767,2716,2039,6402,3399]⟩,⟨[_r9,_rb1,_rbW,_ra,_rG,_rk,_r8,_rbO,_ry,_rp,_rb2,_re,_rc],[5,38136,240352,11087,12248,16990,16990,7511,12248,6471,4767,11150,10881]⟩,⟨[_r9,_rb1,_rdK,_rbi,_ra,_rk,_r8,_rf,_ry,_rbq,_rb2,_re,_rc],[6,21728,15022,13774,17811,20388,20388,7511,10191,10191,2716,5869,11555]⟩,⟨[_rb1,_rS,_rbx,(_t _v9 (_k 13)),_rL,_rA,_rr,_ry,_rbq,_rb2,_re,_rc],[16,3,4,10,48,5,6,3,3,2,5,1]⟩,⟨[_r9,_rb1,(_l (_k 13) _v9),_ra,_rk,_r8,_rf,_rz,_ry,_rbq,_rb2,_re,_rc],[6,21728,15022,17811,20388,20388,7511,13774,10191,10191,2716,19643,11555]⟩,⟨[_r9,_rb1,_rC,_rG,_rk,_rL,_rr,_rg,_ry,_rb2,_re,_rc],[5,38136,17558,12248,16990,43098,7511,6471,12248,4767,11150,10881]⟩,⟨[(_t _v23 (_k 11)),(_l (_k 5) _v22),_rez,(_l (_m 8 _v22) (_s (_a (_s _v3 _v0) _v1) (_k 4)))],[4,8,1,1]⟩]
-private theorem _H1:FQ.allOkW 0 _L1=true:=by decide +kernel
-private theorem _c1 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L1 i).rs:=FQ.applyCW e 0 _L1 _H1 i
-private abbrev _L2:List FQ.C:=[⟨[_rS,(_t _v9 (_k 11)),_rG,_rL,_rA,_rr,_ry,_rQ,_re],[5,18,5,48,9,6,5,1,7]⟩,⟨[_rcN,_rS,_rcT,(_t _v3 (_k 23)),_rb3,_rf,_rcw,_rbZ,_rQ,_rP],[20,5,2,5,128,1,5,4,1,3]⟩,⟨[_rcN,_rS,(_t _v3 (_k 23)),_rbW,_rt,_rG,_rcw,_rbO,_ry,_rc],[4,6,5,64,8,1,1,2,1,2]⟩,⟨[_r9,_rcT,_rdd,_rb3,_ra,_rk,_r8,_rf,_rbZ,_rz,_rQ,_rp],[1,5718,3399,126112,8066,3398,3398,2859,3941,901,136,9098]⟩,⟨[_r9,_rbW,_r3,_ra,_rG,_rk,_r8,_rbO,_ry,_rM,_rp,_rc],[2,14784,4460,5706,3628,6796,6796,462,3628,1589,46,3399]⟩,⟨[_r9,_rbW,(_t _v23 (_k 22)),_ra,_rG,_rk,_r8,_rez,_rbO,_ry,_rp,_re,_rc],[5,240352,19068,11087,12248,16990,16990,4767,7511,12248,6471,11150,10881]⟩,⟨[_r9,(_l (_k 22) _v23),(_t _v17 (_k 3)),_ra,_rG,_rk,_r8,_rcw,_rbZ,_ry,_rM,_rQ,_re],[4,54384,550528,17470,1198,13592,13592,13596,17204,1198,_wb,1503,5914]⟩,⟨[_r9,(_l (_k 3) _v17),_ra,_rG,_rk,_r8,_rbO,_ry,_rM,_rp,_re,_rc],[2,14784,5706,3628,6796,6796,462,3628,1589,46,4460,3399]⟩,⟨[_r9,_rcT,_rdd,_rbi,_rb3,_ra,_rk,_r8,_rf,_rbZ,_rz,_rb4,_rb5],[1,8166,3399,8146,152224,8746,3398,3398,4083,4757,1853,680,680]⟩,⟨[_r9,_rbi,_rbW,_ra,_rk,_r8,_rbO,_ry,_rQ,_rbq,_re,_rc],[6,19206,44352,13940,20388,20388,1386,14062,1589,14062,10202,10197]⟩,⟨[_r9,_rcN,_rbx,_rb3,_ra,_rk,_r8,_rcw,_rbZ,_rb4,_rM,_rb5,_re],[1,13596,4509,137632,5119,3398,3398,3399,4301,452,3627,452,2230]⟩,⟨[_r9,_rbW,_ra,_rk,_r8,_rbO,_rg,_ry,_rM,_rbq,_re,_rc],[2,14784,5752,6796,6796,462,46,3628,1589,3628,4460,3399]⟩,⟨[_r9,_rcN,_rC,_rb3,_rt,_rk,_r8,_rcw,_rbZ,_rM,_rQ,_re],[1,13596,4667,137632,1797,3398,3398,3399,4301,2949,226,1778]⟩,⟨[_r9,_rC,_rbW,_rG,_rk,_r8,_rbO,_rg,_ry,_rM,_re,_rc],[2,5752,14784,3628,6796,6796,462,46,3628,1589,4460,3399]⟩,⟨[_rbd,_rX,_rs,_rb,_rl,_rj,_rx,_re,_ro,_rc],[5,12520,12520,12495,21436,4691,_wr,24995,2373,11326]⟩,⟨[_rbd,_ra,_rX,_rD,_rb,_ru,_rj,_rx,_re,_rn],[1,13348,_wc,_wc,_wd,_wl,_wb,_wa,_wk,2022]⟩,⟨[_rbd,_r3,_r0,_rb,_rl,_rj,_rx,_rn,_rc],[1,_wk,2165,_wd,4016,667,_wa,339,2333]⟩,⟨[_rH,_rbl,_rb9,_rt,_rf,_rU,_rj,_rc],[2,1,3,7,1,1,3,1]⟩,⟨[_rbd,_rH,_rR,_ra,_rf,_r0,_rb,_rj,_rx,_re],[1,4044,_wl,16331,2022,482,_wd,_wb,_wa,2977]⟩,⟨[_rbd,_ra,_rb,_rl,_rp,_rd,_rx,_rn,_rc],[2,5161,4998,1537,9994,9998,_ws,5008,_wc]⟩,⟨[_rbd,_ra,_rb,_rg,_rl,_rB,_rd,_rx,_rc],[2,15155,4998,9994,1537,5008,9998,_ws,_wc]⟩,⟨[_rbd,_ra,_rX,_rs,_rb,_rq,_rj,_rx,_re,_rc],[3,28112,7512,7512,_wp,9049,_wB,_wj,_wq,_wl]⟩,⟨[_rbd,_r3,_ra,_rb,_rq,_rj,_rx,_rn,_rc],[3,_wq,28112,_wp,1537,_wB,_wj,7512,_wl]⟩,⟨[_rbd,_ra,_rb,_rq,_rp,_rd,_rx,_rn,_rc],[3,10047,_wp,1537,_wB,_wq,_wj,7512,_wl]⟩,⟨[_rbd,_ra,_rX,_rs,_rb,_rg,_rq,_rd,_rx,_rc],[3,28112,7512,7512,_wp,_wB,9049,_wq,_wj,_wl]⟩,⟨[_rbd,_ra,_rX,_rD,_rb,_rg,_rB,_rE,_rd,_rx],[1,16331,_wc,_wc,_wd,_wb,_wC,_wl,_wk,_wa]⟩,⟨[_rbd,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_rx],[1,16331,_wc,_wd,_wb,_wC,_wl,_wk,_wa]⟩,⟨[_rbd,_rX,_rs,_rb,_rl,_rj,_rm,_re,_ro,_rc],[5,25020,25020,12495,21436,4691,_wr,24995,2373,11326]⟩,⟨[_rbd,_rH,_ra,_rX,_rf,_rD,_rb,_ru,_rj,_rcg,_rm],[1,9998,13348,1,_wk,1,_wd,_wl,_wb,2977,_wa]⟩,⟨[_rbd,_rbm,_ra,_rX,_rf,_rD,_rb,_ru,_rj,_rm,_re],[1,4044,13348,1,2022,1,_wd,_wl,_wb,_wa,2977]⟩,⟨[_rbd,_rH,_ra,_rX,_rf,_rD,_rb,_ru,_rj,_rE,_rm],[1,9998,16325,1,_wk,1,_wd,6,_wb,2977,_wa]⟩,⟨[_rcS,_rt,_rA,_ru,_rj,_rcq,_re],[2,1,1,1,1,1,1]⟩]
-private theorem _H2:FQ.allOkW 0 _L2=true:=by decide +kernel
-private theorem _c2 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L2 i).rs:=FQ.applyCW e 0 _L2 _H2 i
-private abbrev _L3:List FQ.C:=[⟨[_rt,_rX,_rD,_ru,_rj,_rch],[1,1,1,1,1,1]⟩,⟨[_rbd,_r3,_r0,_rb,_rl,_rj,_rm,_rn,_rc],[1,_wk,4665,_wd,4016,667,_wa,339,2333]⟩,⟨[_rbd,_rH,_rR,_ra,_rf,_r0,_rb,_rj,_rm,_re],[1,4044,_wl,16331,2022,2982,_wd,_wb,_wa,2977]⟩,⟨[_rbd,_rX,_rs,_rb,_rg,_rl,_rd,_rm,_ro,_rc],[5,25020,25020,12495,4691,21436,24995,_wr,2373,11326]⟩,⟨[_rbd,_ra,_rX,_rD,_rb,_ru,_rp,_rd,_rm,_rn],[1,3349,1,1,_wd,_wl,_wb,_wk,_wa,2022]⟩,⟨[_rbd,_ra,_rX,_rD,_rb,_rg,_rB,_rE,_rd,_rm],[1,16331,1,1,_wd,_wb,_wC,_wl,_wk,_wa]⟩,⟨[_rbd,_ra,_rb,_ru,_rp,_rd,_rm,_rn,_rc],[2,6698,4998,5963,19994,9998,_ws,4045,1]⟩,⟨[_rbd,_r0,_rb,_rg,_rl,_rB,_rd,_rm,_rc],[1,4665,_wd,667,4016,339,_wk,_wa,2333]⟩,⟨[_rbd,_r3,_rX,_rs,_rb,_rl,_rj,_ri,_ro,_rc],[5,24995,20,20,12495,21436,4691,_wr,2373,11326]⟩,⟨[_rdL,_rt,_rX,_rA,_rs,_rl,_rj,_re,_ro],[2,1,1,1,1,1,1,1,1]⟩,⟨[_rbd,_rcd,_rX,_rf,_rs,_rx,_rb,_rl,_rj,_re,_rc],[1,678,2165,339,2165,_wa,_wd,4016,667,4660,2333]⟩,⟨[_rbd,_rk,_rX,_rbz,_rb,_rl,_rj,_re,_ro,_rc],[5,_wr,25060,12520,12495,21436,4691,24995,2373,11326]⟩,⟨[_rX,_rs,_rdW],[4,1,1]⟩,⟨[_rX,_rs,_rD],[2,1,1]⟩,⟨[_rbl,_rcd,_rb9,_rt,_rbA,_rf,_rci,_rj,_rc],[1,2,3,7,1,1,1,3,1]⟩,⟨[_rbd,_rcd,_rR,_ra,_rf,_rb,_rl,_rj,_ri,_re],[1,8,_wo,16331,4,_wd,2018,_wb,_wa,4995]⟩,⟨[_rbd,_ra,_rX,_rD,_rb,_ru,_rl,_rj,_ri,_re],[1,11326,_wo,_wo,_wd,_wC,2022,_wb,_wa,_wk]⟩,⟨[_rbd,_r3,_rU,_rb,_rl,_rj,_ri,_rn,_rc],[1,_wk,335,_wd,4016,667,_wa,339,2333]⟩,⟨[_rbd,_rH,_rR,_ra,_rf,_rb,_rl,_rj,_ri,_re],[1,8,_wo,16331,4,_wd,2018,_wb,_wa,4995]⟩,⟨[_rbd,_rS,_rX,_rs,_rb,_rl,_rd,_ri,_ro,_rc],[4,4691,16,16,9996,18087,19996,_wG,22,_wb]⟩,⟨[_rbd,_rC,_rX,_rs,_rb,_rg,_rl,_rd,_ri,_ro],[1,11326,4,4,_wd,_wb,2022,_wk,_wa,_wC]⟩,⟨[_rbd,_ra,_rX,_rD,_rb,_rg,_ru,_rd,_ri,_rn],[1,13348,_wo,_wo,_wd,_wb,_wl,_wk,_wa,2022]⟩,⟨[_rbd,_rU,_rb,_rl,_rp,_rd,_ri,_rn,_rc],[3,2339,_wp,10047,4669,_wq,_wj,2351,6332]⟩,⟨[_rbd,_rU,_rb,_rg,_rl,_rB,_rd,_ri,_rc],[1,335,_wd,667,4016,339,_wk,_wa,2333]⟩,⟨[_rbd,_ra,_rX,_rs,_rb,_rq,_rj,_rm,_re,_rc],[3,28112,15012,15012,_wp,9049,_wB,_wj,_wq,_wl]⟩,⟨[_rbd,_r3,_ra,_r0,_rb,_rj,_rm,_rn,_rc],[3,_wq,28112,5963,_wp,_wB,_wj,9049,_wl]⟩,⟨[_rbd,_ra,_rX,_rs,_rb,_rg,_rq,_rd,_rm,_rc],[3,28112,15012,15012,_wp,_wB,9049,_wq,_wj,_wl]⟩,⟨[_rbd,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_rm],[1,16331,1,_wd,_wb,_wC,_wl,_wk,_wa]⟩,⟨[_rbd,_r3,_ra,_rX,_rs,_rb,_rq,_rj,_ri,_rc],[3,_wq,28112,12,12,_wp,9049,_wB,_wj,_wl]⟩,⟨[_rdL,_rX,_rA,_rs,_rq,_re],[2,1,1,1,1,1]⟩,⟨[_rbd,_rcd,_ra,_rf,_rx,_rb,_rq,_rj,_re,_rc],[3,15024,28112,7512,_wj,_wp,1537,_wB,7485,_wl]⟩,⟨[_rbd,_ra,_rk,_rX,_rbz,_rb,_rq,_rj,_re,_rc],[3,28112,_wj,15036,7512,_wp,9049,_wB,_wq,_wl]⟩]
-private theorem _H3:FQ.allOkW 0 _L3=true:=by decide +kernel
-private theorem _c3 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L3 i).rs:=FQ.applyCW e 0 _L3 _H3 i
-private abbrev _L4:List FQ.C:=[⟨[_rbd,_rcd,_rR,_ra,_rk,_rbA,_rf,_rb,_rj,_ri,_re],[1,4044,_wl,16331,2018,2018,2022,_wd,_wb,482,2977]⟩,⟨[_rbd,_ra,_rX,_rD,_rb,_ru,_rj,_ri,_re,_rn],[1,13348,_wo,_wo,_wd,_wl,_wb,_wa,_wk,2022]⟩,⟨[_rbd,_r3,_ra,_rb,_rq,_rj,_ri,_rn,_rc],[3,_wq,28112,_wp,9037,_wB,_wj,12,_wl]⟩,⟨[_rbd,_rH,_rR,_ra,_rf,_rU,_rb,_rj,_ri,_re],[1,4044,_wl,16331,2022,2018,_wd,_wb,_wa,2977]⟩,⟨[_rbd,_ra,_rb,_rq,_rp,_rd,_ri,_rn,_rc],[3,10047,_wp,9037,_wB,_wq,_wj,12,_wl]⟩,⟨[_rbd,_ra,_rX,_rs,_rb,_rq,_rp,_rd,_ri,_rc],[3,10047,12,12,_wp,9049,_wB,_wq,_wj,_wl]⟩,⟨[_rbd,_rS,_rX,_rs,_rb,_rq,_rl,_rd,_ri,_rc],[4,4669,16,16,9996,22,_wB,19996,_wG,_wb]⟩,⟨[_rbd,_rbi,_ra,_rX,_rs,_rb,_rE,_r6,_rd,_ri],[1,_wb,6332,4,4,_wd,_wl,_wC,_wk,_wa]⟩,⟨[(_t _v9 (_k 17)),_rX,_rA,_rs,_r6,_rd],[2,1,1,1,1,1]⟩,⟨[_rbd,_rde,_ra,_rf,_rx,_rb,_rg,_r6,_rd,_rc],[3,15024,28112,7512,_wj,_wp,_wB,1537,7485,_wl]⟩,⟨[_rbd,_ra,_rk,_rX,_rbz,_rb,_rg,_r6,_rd,_rc],[3,28112,_wj,15036,7512,_wp,_wB,9049,_wq,_wl]⟩,⟨[_rbd,_rde,_ra,_rk,_rbA,_rf,_rci,_rb,_rg,_rd,_rc],[3,18098,28112,_wj,9037,9049,1537,_wp,_wB,5948,_wl]⟩,⟨[_rbd,_rC,_rX,_rs,_rb,_rg,_rq,_rE,_rd,_ri],[1,16331,4,4,_wd,_wb,_wC,_wl,_wk,_wa]⟩,⟨[_rbd,_ra,_rX,_rD,_rb,_rg,_rB,_rE,_rd,_ri],[1,16331,_wo,_wo,_wd,_wb,_wC,_wl,_wk,_wa]⟩,⟨[_rbd,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_ri],[1,16331,_wo,_wd,_wb,_wC,_wl,_wk,_wa]⟩,⟨[_rbP,_ra,_rk,_rX,_rr,_rg,_rz,_rcj,_ro,_rc],[1,9400,_wa,2548,631,6051,2020,626,1537,482]⟩,⟨[_rbP,_ra,_rk,_rX,_rr,_rg,_rz,_rbM,_rbN,_rc],[2,11115,_ws,7376,1547,5954,4040,3471,1537,_wc]⟩,⟨[_rbP,_ra,_rX,_rr,_rz,_rO,_rV,_rp,_rn,_rc],[3,2547,24,3,6060,1537,_wj,12005,1549,_wl]⟩,⟨[_rbP,_rbi,_ra,_rX,_rr,_rz,_rO,_rV,_rB,_rc],[3,12005,2547,24,3,6060,1537,_wj,1549,_wl]⟩,⟨[_rS,_rbx,_rbm,_rdb,_rf,_rz,_rO,_rc],[3,5,2,3,1,1,1,1]⟩,⟨[_rbP,_rbm,_rca,(_t _v36 (_k 1)),_ra,_rX,_rf,_rr,_rg,_rz,_rbt,(_l (_s _v6 _v7) (_m 32 _v36))],[1,4044,_wl,80000,12289,8,2022,1,5957,4042,482,_wa]⟩,⟨[_rbP,(_l (_k 1) _v36),_ra,_rX,_rr,_rz,_rO,_rV,(_l (_m 32 _v36) (_s _v6 _v7)),_re,_rc],[3,49568,998,24,3,_wB,1537,9049,1549,12005,_wl]⟩,⟨[_rbP,_rC,_rX,_rr,_rg,_rz,_rO,_rV,_rB,_rc],[3,14552,24,3,12005,6060,1537,_wj,1549,_wl]⟩,⟨[_rbP,_ra,_rG,_rX,_rr,_rg,_rz,_ry,_rM,_rx,_rc],[2,5330,2694,3120,390,1326,4040,2694,1157,_ws,_wc]⟩,⟨[_rbP,(_t _v37 (_k 5)),_ra,_rG,_rk,_rX,_rr,_rg,_rz,_ry,_reF,_rc],[5,222144,15639,9049,_wr,32324,5603,7943,10100,9049,3471,7988]⟩,⟨[(_t _v29 (_k 11)),(_l (_k 5) _v37),(_l (_a (_s _v3 _v0) _v1) (_m 32 _v29)),(_l (_m 64 _v37) (_s (_a (_s _v3 _v0) _v1) (_k 32)))],[32,64,1,1]⟩,⟨[_rcU,_rS,_r3,_rt,_rG,_rX,_rA,_rr,_ry,_rM],[6,1,3,4,1,16,3,2,1,1]⟩,⟨[_rS,(_t _v9 (_k 85)),_rG,_rX,_rA,_rr,_ry,_rQ,_re],[5,18,5,48,9,6,5,1,7]⟩,⟨[_rcO,_rS,_rbl,(_l (_k 85) _v9),_rdX,_rck,_rf,_rcP,_rcl,_rQ],[160,5,3,2,5,1024,1,5,4,1]⟩,⟨[_rcU,_rS,_rcx,_rG,_rA,_rcy,_ry,_rQ,_re],[18,5,1536,5,9,6,5,1,7]⟩,⟨[_rbP,_rbl,(_l (_k 85) _v9),_rdY,_rck,_ra,_rk,_rbA,_rf,_rcl,_rQ,_rp],[5,21656,21184,12505,3692288,29250,_wr,_wr,10592,14423,482,49995]⟩,⟨[_rcU,_rS,_rX,_rA,_rr,_ry,_rQ,_rbq,_re],[18,5,48,9,6,5,1,5,7]⟩]
-private theorem _H4:FQ.allOkW 0 _L4=true:=by decide +kernel
-private theorem _c4 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L4 i).rs:=FQ.applyCW e 0 _L4 _H4 i
-private abbrev _L5:List FQ.C:=[⟨[_rcU,_r3,_rt,_rG,_rX,_rA,_rr,_rg,_ry,_rM],[6,3,5,1,16,3,2,1,1,1]⟩,⟨[_rbP,_rcO,_rcU,_rC,_rbl,_rck,_rt,_rk,_rbA,_rA,_rcP,_rcl,_rM],[1,80032,1922,3349,1059,639744,1933,_wa,_wa,961,_wc,_wd,_wl]⟩,⟨[_rcU,_rcx,_rt,_rG,_rA,_rcy,_rg,_ry,_rQ,_re],[18,1536,5,5,9,6,5,5,1,7]⟩,⟨[_rcO,_rcV,_rS,_rdX,_rck,_rf,_rcP,_rcl,_rQ,_rP],[160,2,5,5,1024,1,5,4,1,3]⟩,⟨[_rbP,_rS,_rdX,_rcx,_rt,_rG,_rk,_rbA,_rcy,_ry,_rP,_rc],[1,2626,3471,642304,1945,2504,_wa,_wa,2509,2504,2020,2986]⟩,⟨[_rbP,_rcV,_rdY,_rck,_ra,_rk,_rbA,_rf,_rcl,_rz,_rQ,_rp],[5,21184,12505,3692288,29250,_wr,_wr,10592,14423,21656,482,28339]⟩,⟨[_rbP,_rcx,_ra,_rG,_rk,_rbA,_rcy,_rz,_ry,_rM,_rp,_rc],[2,99840,4004,2694,_ws,_ws,390,4040,2694,1157,1326,_wc]⟩,⟨[_rbP,_rcO,_rcV,_rC,_rck,_rk,_rbA,_rf,_rcP,_rcl,_rz,_rQ,_rp],[5,400160,26186,16745,6253312,_wr,_wr,13093,12505,24427,29159,_wl,20836]⟩,⟨[_rbP,_rC,_rcx,_rG,_rk,_rbA,_rcy,_rz,_ry,_rM,_rp,_rc],[2,4004,99840,2694,_ws,_ws,390,4040,2694,1157,1326,_wc]⟩,⟨[_rbP,_rcO,_rcV,_rck,_ra,_rk,_rbA,_rf,_rcP,_rcl,_rz,_rb4,_rb5,_rP],[1,80032,15976,2167040,6332,_wa,_wa,7988,_wc,8465,_wb,_wl,_wl,9]⟩,⟨[_rbP,_rcx,_ra,_rk,_rbA,_rcy,_rg,_rz,_ry,_rM,_rbq,_rc],[2,99840,5330,_ws,_ws,390,1326,4040,2694,1157,2694,_wc]⟩,⟨[_rbh,_ra,_rX,_rs,_rb,_rg,_rx,_re,_rn,_ro],[1,13567,482,482,_wd,_wb,_wa,_wk,2022,_wl]⟩,⟨[_rbh,_ra,_rX,_rD,_rb,_rg,_ru,_rx,_re,_rn],[1,13567,_wc,_wc,_wd,_wb,_wl,_wa,_wk,2022]⟩,⟨[_rbh,_r3,_ra,_rU,_rb,_rj,_rx,_rn,_rc],[3,_wq,28769,1537,_wp,_wB,_wj,9049,_wl]⟩,⟨[_rbh,_rH,_rR,_ra,_rf,_r0,_rb,_rj,_rx,_re],[1,4044,_wl,_wi,2022,482,_wd,_wb,_wa,2977]⟩,⟨[_rbh,_ra,_rU,_rb,_rp,_rd,_rx,_rn,_rc],[3,10704,1537,_wp,_wB,_wq,_wj,9049,_wl]⟩,⟨[_rbh,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_rx],[1,_wi,_wc,_wd,_wb,_wC,_wl,_wk,_wa]⟩,⟨[_rbh,_rX,_rs,_rb,_rl,_rj,_rm,_re,_ro,_rc],[1,5004,5004,_wd,4331,763,_wa,_wk,387,2309]⟩,⟨[_rbh,_rH,_ra,_rX,_rf,_rD,_rb,_ru,_rj,_rcg,_rm],[1,9998,13567,1,_wk,1,_wd,_wl,_wb,2977,_wa]⟩,⟨[_rbh,_rbm,_ra,_rX,_rf,_rD,_rb,_ru,_rj,_rm,_re],[1,4044,13567,1,2022,1,_wd,_wl,_wb,_wa,2977]⟩,⟨[_rbh,_rH,_ra,_rX,_rf,_rD,_rb,_ru,_rj,_rE,_rm],[1,9998,16544,1,_wk,1,_wd,6,_wb,2977,_wa]⟩,⟨[_rbh,_r3,_r0,_rb,_rl,_rj,_rm,_rn,_rc],[7,34993,33093,_wJ,28769,3793,_wu,1935,_wi]⟩,⟨[_rbh,_rH,_rR,_ra,_rf,_r0,_rb,_rj,_rm,_re],[1,4044,_wl,_wi,2022,2982,_wd,_wb,_wa,2977]⟩,⟨[_rbh,_rX,_rs,_rb,_rg,_rl,_rd,_rm,_ro,_rc],[1,5004,5004,_wd,763,4331,_wk,_wa,387,2309]⟩,⟨[_rbh,_ra,_rX,_rD,_rb,_ru,_rp,_rd,_rm,_rn],[1,3568,1,1,_wd,_wl,_wb,_wk,_wa,2022]⟩,⟨[_rbh,_ra,_rX,_rD,_rb,_rg,_rB,_rE,_rd,_rm],[1,_wi,1,1,_wd,_wb,_wC,_wl,_wk,_wa]⟩,⟨[_rbh,_ra,_rb,_ru,_rp,_rd,_rm,_rn,_rc],[2,7136,4998,5963,19994,9998,_ws,4045,1]⟩,⟨[_rbh,_r0,_rb,_rg,_rl,_rB,_rd,_rm,_rc],[7,33093,_wJ,3793,28769,1935,34993,_wu,_wi]⟩,⟨[_rbh,_r3,_rX,_rs,_rb,_rl,_rj,_ri,_ro,_rc],[1,_wk,4,4,_wd,4331,763,_wa,387,2309]⟩,⟨[_rbh,_rcd,_rX,_rf,_rs,_rx,_rb,_rl,_rj,_re,_rc],[7,3870,15593,1935,15593,_wu,_wJ,28769,3793,33058,_wi]⟩,⟨[_rbh,_rk,_rX,_rbz,_rb,_rl,_rj,_re,_ro,_rc],[1,_wa,5012,2504,_wd,4331,763,_wk,387,2309]⟩,⟨[_rbh,_rcd,_rR,_ra,_rf,_rb,_rl,_rj,_ri,_re],[1,8,_wo,_wi,4,_wd,2018,_wb,_wa,4995]⟩]
-private theorem _H5:FQ.allOkW 0 _L5=true:=by decide +kernel
-private theorem _c5 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L5 i).rs:=FQ.applyCW e 0 _L5 _H5 i
-private abbrev _L6:List FQ.C:=[⟨[_rbh,_ra,_rX,_rD,_rb,_ru,_rl,_rj,_ri,_re],[1,11545,_wo,_wo,_wd,_wC,2022,_wb,_wa,_wk]⟩,⟨[_rbh,_r3,_rU,_rb,_rl,_rj,_ri,_rn,_rc],[7,34993,1907,_wJ,28769,3793,_wu,1935,_wi]⟩,⟨[_rbh,_rH,_rR,_ra,_rf,_rb,_rl,_rj,_ri,_re],[1,8,_wo,_wi,4,_wd,2018,_wb,_wa,4995]⟩,⟨[_rbh,_rS,_rX,_rs,_rb,_rl,_rd,_ri,_ro,_rc],[4,3815,16,16,9996,18087,19996,_wG,22,_wb]⟩,⟨[_rbh,_rC,_rX,_rs,_rb,_rg,_rl,_rd,_ri,_ro],[1,11545,4,4,_wd,_wb,2022,_wk,_wa,_wC]⟩,⟨[_rbh,_ra,_rX,_rD,_rb,_rg,_ru,_rd,_ri,_rn],[1,13567,_wo,_wo,_wd,_wb,_wl,_wk,_wa,2022]⟩,⟨[_rbh,_rU,_rb,_rl,_rp,_rd,_ri,_rn,_rc],[3,1901,_wp,10704,3793,_wq,_wj,1913,6551]⟩,⟨[_rbh,_rU,_rb,_rg,_rl,_rB,_rd,_ri,_rc],[7,1907,_wJ,3793,28769,1935,34993,_wu,_wi]⟩,⟨[_rbh,_ra,_rX,_rs,_rb,_rq,_rj,_rm,_re,_rc],[3,28769,15012,15012,_wp,9049,_wB,_wj,_wq,_wl]⟩,⟨[_rbh,_r3,_ra,_r0,_rb,_rj,_rm,_rn,_rc],[3,_wq,28769,5963,_wp,_wB,_wj,9049,_wl]⟩,⟨[_rbh,_ra,_rX,_rs,_rb,_rg,_rq,_rd,_rm,_rc],[3,28769,15012,15012,_wp,_wB,9049,_wq,_wj,_wl]⟩,⟨[_rbh,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_rm],[1,_wi,1,_wd,_wb,_wC,_wl,_wk,_wa]⟩,⟨[_rbh,_r3,_ra,_rX,_rs,_rb,_rq,_rj,_ri,_rc],[3,_wq,28769,12,12,_wp,9049,_wB,_wj,_wl]⟩,⟨[_rbh,_rcd,_ra,_rf,_rx,_rb,_rq,_rj,_re,_rc],[3,15024,28769,7512,_wj,_wp,1537,_wB,7485,_wl]⟩,⟨[_rbh,_ra,_rk,_rX,_rbz,_rb,_rq,_rj,_re,_rc],[3,28769,_wj,15036,7512,_wp,9049,_wB,_wq,_wl]⟩,⟨[_rbh,_rcd,_rR,_ra,_rk,_rbA,_rf,_rb,_rj,_ri,_re],[1,4044,_wl,_wi,2018,2018,2022,_wd,_wb,482,2977]⟩,⟨[_rbh,_ra,_rX,_rD,_rb,_ru,_rj,_ri,_re,_rn],[1,13567,_wo,_wo,_wd,_wl,_wb,_wa,_wk,2022]⟩,⟨[_rbh,_r3,_ra,_rb,_rq,_rj,_ri,_rn,_rc],[3,_wq,28769,_wp,9037,_wB,_wj,12,_wl]⟩,⟨[_rbh,_rH,_rR,_ra,_rf,_rU,_rb,_rj,_ri,_re],[1,4044,_wl,_wi,2022,2018,_wd,_wb,_wa,2977]⟩,⟨[_rbh,_ra,_rb,_rq,_rp,_rd,_ri,_rn,_rc],[3,10704,_wp,9037,_wB,_wq,_wj,12,_wl]⟩,⟨[_rbh,_ra,_rX,_rs,_rb,_rq,_rp,_rd,_ri,_rc],[3,10704,12,12,_wp,9049,_wB,_wq,_wj,_wl]⟩,⟨[_rbh,_rS,_rX,_rs,_rb,_rq,_rl,_rd,_ri,_rc],[4,3793,16,16,9996,22,_wB,19996,_wG,_wb]⟩,⟨[_rbh,_rbi,_ra,_rX,_rs,_rb,_rE,_r6,_rd,_ri],[1,_wb,6551,4,4,_wd,_wl,_wC,_wk,_wa]⟩,⟨[_rbh,_rde,_ra,_rf,_rx,_rb,_rg,_r6,_rd,_rc],[3,15024,28769,7512,_wj,_wp,_wB,1537,7485,_wl]⟩,⟨[_rbh,_ra,_rk,_rX,_rbz,_rb,_rg,_r6,_rd,_rc],[3,28769,_wj,15036,7512,_wp,_wB,9049,_wq,_wl]⟩,⟨[_rbh,_rde,_ra,_rk,_rbA,_rf,_rci,_rb,_rg,_rd,_rc],[3,18098,28769,_wj,9037,9049,1537,_wp,_wB,5948,_wl]⟩,⟨[_rbh,_rC,_rX,_rs,_rb,_rg,_rq,_rE,_rd,_ri],[1,_wi,4,4,_wd,_wb,_wC,_wl,_wk,_wa]⟩,⟨[_rbh,_ra,_rX,_rD,_rb,_rg,_rB,_rE,_rd,_ri],[1,_wi,_wo,_wo,_wd,_wb,_wC,_wl,_wk,_wa]⟩,⟨[_rbh,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_ri],[1,_wi,_wo,_wd,_wb,_wC,_wl,_wk,_wa]⟩,⟨[_rbQ,_ra,_rk,_rX,_rr,_rg,_rz,_rcj,_ro,_rc],[1,9619,_wa,2548,631,6051,2020,626,1537,482]⟩,⟨[_rbQ,_ra,_rk,_rX,_rr,_rg,_rz,_rbM,_rbN,_rc],[2,11553,_ws,7376,1547,5954,4040,3471,1537,_wc]⟩,⟨[_rbQ,_ra,_rX,_rr,_rz,_rO,_rV,_rp,_rn,_rc],[3,3204,24,3,6060,1537,_wj,12005,1549,_wl]⟩]
-private theorem _H6:FQ.allOkW 0 _L6=true:=by decide +kernel
-private theorem _c6 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L6 i).rs:=FQ.applyCW e 0 _L6 _H6 i
-private abbrev _L7:List FQ.C:=[⟨[_rbQ,_rbi,_ra,_rX,_rr,_rz,_rO,_rV,_rB,_rc],[3,12005,3204,24,3,6060,1537,_wj,1549,_wl]⟩,⟨[_rbQ,_rbm,_rca,(_t _v36 (_k 1)),_ra,_rX,_rf,_rr,_rg,_rz,_rbt,(_l (_s _v6 _v7) (_m 32 _v36))],[1,4044,_wl,80000,12508,8,2022,1,5957,4042,482,_wa]⟩,⟨[_rbQ,(_l (_k 1) _v36),_ra,_rX,_rr,_rz,_rO,_rV,(_l (_m 32 _v36) (_s _v6 _v7)),_re,_rc],[3,49568,1655,24,3,_wB,1537,9049,1549,12005,_wl]⟩,⟨[_rbQ,_rC,_rX,_rr,_rg,_rz,_rO,_rV,_rB,_rc],[3,15209,24,3,12005,6060,1537,_wj,1549,_wl]⟩,⟨[_rbQ,_ra,_rG,_rX,_rr,_rg,_rz,_ry,_rM,_rx,_rc],[2,5768,2694,3120,390,1326,4040,2694,1157,_ws,_wc]⟩,⟨[_rbQ,(_t _v37 (_k 5)),_ra,_rG,_rk,_rX,_rr,_rg,_rz,_ry,_reF,_rc],[5,222144,16734,9049,_wr,32324,5603,7943,10100,9049,3471,7988]⟩,⟨[_rbQ,_rbl,(_l (_k 85) _v9),_rdY,_rck,_ra,_rk,_rbA,_rf,_rcl,_rQ,_rp],[5,21656,21184,12505,3692288,30345,_wr,_wr,10592,14423,482,49995]⟩,⟨[_rbQ,_rcO,_rcU,_rC,_rbl,_rck,_rt,_rk,_rbA,_rA,_rcP,_rcl,_rM],[1,80032,1922,3568,1059,639744,1933,_wa,_wa,961,_wc,_wd,_wl]⟩,⟨[_rbQ,_rS,_rdX,_rcx,_rt,_rG,_rk,_rbA,_rcy,_ry,_rP,_rc],[1,2407,3471,642304,1945,2504,_wa,_wa,2509,2504,2020,2986]⟩,⟨[_rbQ,_rcV,_rdY,_rck,_ra,_rk,_rbA,_rf,_rcl,_rz,_rQ,_rp],[5,21184,12505,3692288,30345,_wr,_wr,10592,14423,21656,482,28339]⟩,⟨[_rbQ,_rcx,_ra,_rG,_rk,_rbA,_rcy,_rz,_ry,_rM,_rp,_rc],[2,99840,4442,2694,_ws,_ws,390,4040,2694,1157,1326,_wc]⟩,⟨[_rbQ,_rcO,_rcV,_rC,_rck,_rk,_rbA,_rf,_rcP,_rcl,_rz,_rQ,_rp],[5,400160,26186,17840,6253312,_wr,_wr,13093,12505,24427,29159,_wl,20836]⟩,⟨[_rbQ,_rC,_rcx,_rG,_rk,_rbA,_rcy,_rz,_ry,_rM,_rp,_rc],[2,4442,99840,2694,_ws,_ws,390,4040,2694,1157,1326,_wc]⟩,⟨[_rbQ,_rcO,_rcV,_rck,_ra,_rk,_rbA,_rf,_rcP,_rcl,_rz,_rb4,_rb5,_rP],[1,80032,15976,2167040,6551,_wa,_wa,7988,_wc,8465,_wb,_wl,_wl,9]⟩,⟨[_rbQ,_rcx,_ra,_rk,_rbA,_rcy,_rg,_rz,_ry,_rM,_rbq,_rc],[2,99840,5768,_ws,_ws,390,1326,4040,2694,1157,2694,_wc]⟩,⟨[_rw,_rI,_rs,_rb,_rl,_rj,_rm,_re,_ro,_rc],[5,25025,25025,12495,18256,18251,_wr,24995,9158,7936]⟩,⟨[_rw,_rH,_ra,_rI,_rf,_rD,_rb,_ru,_rj,_rcg,_rm],[1,9998,_wG,1,_wk,1,_wd,_wm,_wb,2935,_wa]⟩,⟨[_rw,_rbm,_ra,_rI,_rf,_rD,_rb,_ru,_rj,_rm,_re],[1,4128,_wG,1,2064,1,_wd,_wm,_wb,_wa,2935]⟩,⟨[_rw,_rH,_ra,_rI,_rf,_rD,_rb,_ru,_rj,_rE,_rm],[1,9998,12935,1,_wk,1,_wd,7,_wb,2935,_wa]⟩,⟨[_rt,_rI,_rD,_ru,_rj,_rch],[1,1,1,1,1,1]⟩,⟨[_rw,_r3,_r0,_rb,_rl,_rj,_rm,_rn,_rc],[7,34993,25877,_wJ,_wU,18225,_wu,9158,_wn]⟩,⟨[_rw,_rH,_rR,_ra,_rf,_r0,_rb,_rj,_rm,_re],[1,4128,_wm,_wn,2064,2941,_wd,_wb,_wa,2935]⟩,⟨[_rw,_rI,_rs,_rb,_rg,_rl,_rd,_rm,_ro,_rc],[5,25025,25025,12495,18251,18256,24995,_wr,9158,7936]⟩,⟨[_rw,_ra,_rI,_rD,_rb,_ru,_rp,_rd,_rm,_rn],[1,1,1,1,_wd,_wm,_wb,_wk,_wa,2064]⟩,⟨[_rw,_ra,_rI,_rD,_rb,_rg,_rB,_rE,_rd,_rm],[1,_wn,1,1,_wd,_wb,_wx,_wm,_wk,_wa]⟩,⟨[_rw,_r0,_rb,_rl,_rp,_rd,_rm,_rn,_rc],[1,1961,_wd,1,6075,_wk,_wa,3044,981]⟩,⟨[_rw,_r0,_rb,_rg,_rl,_rB,_rd,_rm,_rc],[7,25877,_wJ,18225,_wU,9158,34993,_wu,_wn]⟩,⟨[_rdf,_rt,_rI,_rA,_rs,_rl,_rj,_re,_ro],[2,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rbo,_r3,_rf,_rb,_rl,_rj,_ri,_ro,_rc],[5,50,24970,25,12495,18236,18231,_wr,9123,7941]⟩,⟨[_rw,_rbo,_rI,_rf,_rs,_rx,_rb,_rl,_rj,_re,_rc],[7,18316,8377,9158,8377,_wu,_wJ,_wU,18225,25835,_wn]⟩,⟨[_rw,_rk,_rI,_rbz,_rb,_rl,_rj,_re,_ro,_rc],[5,_wr,25075,12525,12495,18256,18251,24995,9158,7936]⟩,⟨[_rI,_rs,_rdW],[4,1,1]⟩]
-private theorem _H7:FQ.allOkW 0 _L7=true:=by decide +kernel
-private theorem _c7 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L7 i).rs:=FQ.applyCW e 0 _L7 _H7 i
-private abbrev _L8:List FQ.C:=[⟨[_rI,_rs,_rD],[2,1,1]⟩,⟨[_rw,_rbo,_rb9,_rbF,_rf,_rK,_rl,_rj,_rv,_re,_rc],[7,35070,8377,280000,17535,7,9855,18225,_wu,17458,_wn]⟩,⟨[(_t _v26 (_k 0)),_rt,_rs,_rl,_rj,_reG,_re,_ro],[2,1,1,1,1,1,1,1]⟩,⟨[(_l (_k 0) _v26),_rbl,_rb9,_rt,_rci,_rj,_reH,_rc],[2,1,3,7,1,3,1,1]⟩,⟨[_rw,_rbo,_rR,_ra,_rf,_rb,_rl,_rj,_ri,_re],[1,10,_wo,_wn,5,_wd,2059,_wb,_wa,4994]⟩,⟨[_rw,_ra,_rI,_rD,_rb,_ru,_rj,_ri,_re,_rn],[1,_wG,_wo,_wo,_wd,_wm,_wb,_wa,_wk,2064]⟩,⟨[_rw,_r3,_rU,_rb,_rl,_rj,_ri,_rn,_rc],[7,34993,9123,_wJ,_wU,18225,_wu,9158,_wn]⟩,⟨[_rw,_rH,_rR,_ra,_rf,_rb,_rl,_rj,_ri,_re],[1,10,_wo,_wn,5,_wd,2059,_wb,_wa,4994]⟩,⟨[_rdf,_rt,_rI,_rA,_rs,_rg,_rl,_rd,_ro],[2,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rbo,_rI,_rf,_rs,_rx,_rb,_rg,_rl,_rd,_rc],[7,18316,8377,9158,8377,_wu,_wJ,18225,_wU,25835,_wn]⟩,⟨[_rw,_rk,_rI,_rbz,_rb,_rg,_rl,_rd,_ro,_rc],[5,_wr,25075,12525,12495,18251,18256,24995,9158,7936]⟩,⟨[_rw,_rbo,_rS,_rf,_rb,_rl,_rp,_rd,_ri,_ro],[1,10,2058,5,_wd,2059,_wb,4994,_wa,_wo]⟩,⟨[_rw,_rbo,_rbv,_rC,_rcQ,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,441,442,_wf,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[_rdL,_rdg,_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[2,16,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rcd,_rdh,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 3) _v11),(_t _v9 (_k 24)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rcW,_rdi,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 4) _v11),_rdM,_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rb6,_rdj,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 5) _v11),(_t _v9 (_k 40)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rdZ,_rdk,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 6) _v11),(_t _v9 (_k 48)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rd0,_rdl,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 7) _v11),(_t _v9 (_k 56)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rd1,_rdm,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 8) _v11),(_t _v9 (_k 64)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rd2,_rdn,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 9) _v11),(_t _v9 (_k 72)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rd3,_rdo,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 10) _v11),(_t _v9 (_k 80)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rd4,_rdp,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 11) _v11),(_t _v9 (_k 88)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩]
-private theorem _H8:FQ.allOkW 0 _L8=true:=by decide +kernel
-private theorem _c8 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L8 i).rs:=FQ.applyCW e 0 _L8 _H8 i
-private abbrev _L9:List FQ.C:=[⟨[_rw,_rd5,_rdq,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 12) _v11),(_t _v9 (_k 96)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rd6,_rdr,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 13) _v11),(_t _v9 (_k 104)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rd7,_rds,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 14) _v11),(_t _v9 (_k 112)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rd8,_rdt,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 15) _v11),(_t _v9 (_k 120)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rd9,_rdu,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 16) _v11),(_t _v9 (_k 128)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rea,_rdv,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 17) _v11),(_t _v9 (_k 136)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_reb,_rdw,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 18) _v11),(_t _v9 (_k 144)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rec,_rdx,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 19) _v11),(_t _v9 (_k 152)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_red,_rdy,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 20) _v11),(_t _v9 (_k 160)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_ree,_rdz,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 21) _v11),(_t _v9 (_k 168)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_ref,_rdA,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 22) _v11),(_t _v9 (_k 176)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_reg,_rdB,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 23) _v11),(_t _v9 (_k 184)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_reh,_rdC,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 24) _v11),(_t _v9 (_k 192)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rei,_rdD,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[(_l (_k 25) _v11),(_t _v9 (_k 200)),_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rej,_rdE,_rbv,_rC,_rf,_rK,_rp,_rd,_rv,_ro],[1,_wg,_wf,441,442,_we,1,_wb,_wh,_wa,_wc]⟩,⟨[_rw,_rdF,_rb,_rg,_rl,_rp,_rd,_ri,_rT,_ro],[1,80,2504,2063,2064,7936,_wk,_we,5,_wx]⟩,⟨[_rw,_rbo,_rcG,_rf,_rb,_rg,_rd,_ri,_ro,_rc],[5,50,18236,25,12495,18231,24970,_wr,9123,7941]⟩,⟨[_rw,_rbo,_rS,_rf,_rb,_rl,_rd,_ri,_ro,_rc],[4,40,18231,20,9996,18235,19976,_wG,6,_wb]⟩]
-private theorem _H9:FQ.allOkW 0 _L9=true:=by decide +kernel
-private theorem _c9 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L9 i).rs:=FQ.applyCW e 0 _L9 _H9 i
-private abbrev _L10:List FQ.C:=[⟨[_rw,_rbo,_rC,_rcQ,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wI,_wf,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rdg,_rdL,_rt,_rA,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[16,2,1,1,1,1,1,1,1,1,1]⟩,⟨[_rw,_rdh,_rC,_rcd,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wf,_wI,_wg,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rcW,_rdi,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rb6,_rdj,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rdZ,_rdk,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rd0,_rdl,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rd1,_rdm,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rd2,_rdn,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rd3,_rdo,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rd4,_rdp,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rd5,_rdq,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rd6,_rdr,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rd7,_rds,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rd8,_rdt,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rd9,_rdu,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rea,_rdv,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_reb,_rdw,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rec,_rdx,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_red,_rdy,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_ree,_rdz,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_ref,_rdA,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_reg,_rdB,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_reh,_rdC,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rei,_rdD,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rej,_rdE,_rC,_rf,_rK,_rg,_rE,_rd,_rv,_ro],[1,_wg,_wf,_wI,_we,1,_wb,441,_wh,_wa,_wc]⟩,⟨[_rw,_rdF,_rC,_rb,_rg,_rl,_rd,_ri,_rT,_ro],[1,80,7936,2504,_wb,2064,_wk,_we,5,_wx]⟩,⟨[_rw,_ra,_rI,_rD,_rb,_rg,_ru,_rl,_rd,_ri],[1,7936,_wo,_wo,_wd,_wb,_wx,2064,_wk,_wa]⟩,⟨[_rw,_rU,_rb,_rl,_rp,_rd,_ri,_rn,_rc],[1,3039,_wd,1,6075,_wk,_wa,3044,981]⟩,⟨[_rw,_rU,_rb,_rg,_rl,_rB,_rd,_ri,_rc],[7,9123,_wJ,18225,_wU,9158,34993,_wu,_wn]⟩,⟨[_rw,_ra,_rI,_rs,_rb,_rq,_rj,_rm,_re,_rc],[3,_wU,15015,15015,_wp,_wD,_wt,_wj,_wq,_wm]⟩,⟨[_rw,_r3,_ra,_r0,_rb,_rj,_rm,_rn,_rc],[3,_wq,_wU,5881,_wp,_wt,_wj,_wD,_wm]⟩]
-private theorem _H10:FQ.allOkW 0 _L10=true:=by decide +kernel
-private theorem _c10 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L10 i).rs:=FQ.applyCW e 0 _L10 _H10 i
-private abbrev _L11:List FQ.C:=[⟨[_rw,_ra,_rI,_rs,_rb,_rg,_rq,_rd,_rm,_rc],[3,_wU,15015,15015,_wp,_wt,_wD,_wq,_wj,_wm]⟩,⟨[_rw,_ra,_r0,_rb,_rp,_rd,_rm,_rn,_rc],[3,3,5881,_wp,_wt,_wq,_wj,_wD,_wm]⟩,⟨[_rw,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_rm],[1,_wn,1,_wd,_wb,_wx,_wm,_wk,_wa]⟩,⟨[_rw,_r3,_ra,_rI,_rs,_rb,_rq,_rj,_ri,_rc],[3,_wq,_wU,15,15,_wp,_wD,_wt,_wj,_wm]⟩,⟨[_rdf,_rI,_rA,_rs,_rq,_re],[2,1,1,1,1,1]⟩,⟨[_rw,_rbo,_ra,_rf,_rx,_rb,_rq,_rj,_re,_rc],[3,15030,_wU,7515,_wj,_wp,1619,_wt,7482,_wm]⟩,⟨[_rw,_ra,_rk,_rI,_rbz,_rb,_rq,_rj,_re,_rc],[3,_wU,_wj,15045,7515,_wp,_wD,_wt,_wq,_wm]⟩,⟨[_rw,_rbo,_rb9,_rbF,_rf,_rK,_rq,_rj,_rv,_re,_rc],[7,35070,_wU,280000,17535,7,9855,18225,_wu,17458,_wn]⟩,⟨[(_t _v26 (_k 0)),_rs,_rq,_reG,_re],[2,1,1,1,1]⟩,⟨[_rw,_rcQ,_rbo,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wf,_wg,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[_rdg,_rdL,_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rcd,_rdh,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 3) _v11),(_t _v9 (_k 24)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rcW,_rdi,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 4) _v11),_rdM,_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rb6,_rdj,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 5) _v11),(_t _v9 (_k 40)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rdZ,_rdk,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 6) _v11),(_t _v9 (_k 48)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rd0,_rdl,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 7) _v11),(_t _v9 (_k 56)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rd1,_rdm,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 8) _v11),(_t _v9 (_k 64)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rd2,_rdn,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 9) _v11),(_t _v9 (_k 72)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rd3,_rdo,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 10) _v11),(_t _v9 (_k 80)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rd4,_rdp,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 11) _v11),(_t _v9 (_k 88)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rd5,_rdq,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 12) _v11),(_t _v9 (_k 96)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rd6,_rdr,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩]
-private theorem _H11:FQ.allOkW 0 _L11=true:=by decide +kernel
-private theorem _c11 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L11 i).rs:=FQ.applyCW e 0 _L11 _H11 i
-private abbrev _L12:List FQ.C:=[⟨[(_l (_k 13) _v11),(_t _v9 (_k 104)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rd7,_rds,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 14) _v11),(_t _v9 (_k 112)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rd8,_rdt,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 15) _v11),(_t _v9 (_k 120)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rd9,_rdu,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 16) _v11),(_t _v9 (_k 128)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rea,_rdv,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 17) _v11),(_t _v9 (_k 136)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_reb,_rdw,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 18) _v11),(_t _v9 (_k 144)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rec,_rdx,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 19) _v11),(_t _v9 (_k 152)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_red,_rdy,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 20) _v11),(_t _v9 (_k 160)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_ree,_rdz,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 21) _v11),(_t _v9 (_k 168)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_ref,_rdA,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 22) _v11),(_t _v9 (_k 176)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_reg,_rdB,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 23) _v11),(_t _v9 (_k 184)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_reh,_rdC,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 24) _v11),(_t _v9 (_k 192)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rei,_rdD,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[(_l (_k 25) _v11),(_t _v9 (_k 200)),_rA,_rb,_rq,_ri,_rT,_re],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rej,_rdE,_rR,_rN,_ra,_rf,_rK,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wn,_we,1,_wb,_wa,_wh]⟩,⟨[_rw,_rdF,_rR,_ra,_rb,_rq,_rj,_ri,_rT,_re],[1,80,_wm,_wn,2504,2064,_wb,_we,5,_wk]⟩,⟨[_rw,_rbo,_rR,_rl,_ra,_rf,_rb,_rj,_ri,_re],[1,10,_wo,2059,_wn,5,_wd,_wb,_wa,4994]⟩,⟨[_rw,_r3,_ra,_rb,_rq,_rj,_ri,_rn,_rc],[3,_wq,_wU,_wp,9119,_wt,_wj,15,_wm]⟩,⟨[_rw,_rH,_rR,_ra,_rf,_rU,_rb,_rj,_ri,_re],[1,4128,_wm,_wn,2064,2059,_wd,_wb,_wa,2935]⟩,⟨[_rw,_ra,_rb,_rq,_rp,_rd,_ri,_rn,_rc],[3,3,_wp,9119,_wt,_wq,_wj,15,_wm]⟩,⟨[_rw,_ra,_rI,_rs,_rb,_rq,_rp,_rd,_ri,_rc],[3,3,15,15,_wp,_wD,_wt,_wq,_wj,_wm]⟩]
-private theorem _H12:FQ.allOkW 0 _L12=true:=by decide +kernel
-private theorem _c12 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L12 i).rs:=FQ.applyCW e 0 _L12 _H12 i
-private abbrev _L13:List FQ.C:=[⟨[_rw,_rS,_rI,_rs,_rb,_rq,_rl,_rd,_ri,_rc],[4,18225,20,20,9996,26,_wt,19996,_wG,_wb]⟩,⟨[_rw,_rbi,_ra,_rI,_rs,_rb,_rE,_r6,_rd,_ri],[1,_wb,2943,5,5,_wd,_wm,_wx,_wk,_wa]⟩,⟨[(_t _v9 (_k 9)),_rI,_rA,_rs,_r6,_rd],[2,1,1,1,1,1]⟩,⟨[_rw,_rcX,_ra,_rf,_rx,_rb,_rg,_r6,_rd,_rc],[3,15030,_wU,7515,_wj,_wp,_wt,1619,7482,_wm]⟩,⟨[_rw,_ra,_rk,_rI,_rbz,_rb,_rg,_r6,_rd,_rc],[3,_wU,_wj,15045,7515,_wp,_wt,_wD,_wq,_wm]⟩,⟨[(_t _v3 (_k 2)),_rS,_rbx,_r6,_rc],[3,3,4,1,1]⟩,⟨[_rw,_rbe,_rN,_rcQ,_rcX,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wf,_wg,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[_rdg,(_t _v9 (_k 17)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,_rde,_rdh,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 3) _v11),(_t _v9 (_k 25)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,_rek,_rdi,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 4) _v11),(_t _v9 (_k 33)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,_rel,_rdj,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 5) _v11),(_t _v9 (_k 41)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 41) _v9),_rdk,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 6) _v11),(_t _v9 (_k 49)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 49) _v9),_rdl,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 7) _v11),(_t _v9 (_k 57)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 57) _v9),_rdm,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 8) _v11),(_t _v9 (_k 65)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 65) _v9),_rdn,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 9) _v11),(_t _v9 (_k 73)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 73) _v9),_rdo,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 10) _v11),(_t _v9 (_k 81)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 81) _v9),_rdp,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 11) _v11),(_t _v9 (_k 89)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 89) _v9),_rdq,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 12) _v11),(_t _v9 (_k 97)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 97) _v9),_rdr,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 13) _v11),(_t _v9 (_k 105)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 105) _v9),_rds,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 14) _v11),(_t _v9 (_k 113)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩]
-private theorem _H13:FQ.allOkW 0 _L13=true:=by decide +kernel
-private theorem _c13 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L13 i).rs:=FQ.applyCW e 0 _L13 _H13 i
-private abbrev _L14:List FQ.C:=[⟨[_rw,_rbe,_rN,(_l (_k 113) _v9),_rdt,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 15) _v11),(_t _v9 (_k 121)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 121) _v9),_rdu,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 16) _v11),(_t _v9 (_k 129)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 129) _v9),_rdv,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 17) _v11),(_t _v9 (_k 137)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 137) _v9),_rdw,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 18) _v11),(_t _v9 (_k 145)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 145) _v9),_rdx,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 19) _v11),(_t _v9 (_k 153)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 153) _v9),_rdy,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 20) _v11),(_t _v9 (_k 161)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 161) _v9),_rdz,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 21) _v11),(_t _v9 (_k 169)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 169) _v9),_rdA,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 22) _v11),(_t _v9 (_k 177)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 177) _v9),_rdB,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 23) _v11),(_t _v9 (_k 185)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 185) _v9),_rdC,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 24) _v11),(_t _v9 (_k 193)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 193) _v9),_rdD,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[(_l (_k 25) _v11),(_t _v9 (_k 201)),_rA,_rb,_r6,_rd,_ri,_rT],[16,2,1,1,1,1,1,1]⟩,⟨[_rw,_rbe,_rN,(_l (_k 201) _v9),_rdE,_ra,_rf,_rK,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wn,_we,1,_wb,_wh,_wa]⟩,⟨[_rw,_rbe,_rdF,_ra,_rb,_rg,_r6,_rd,_ri,_rT],[1,_wm,80,_wn,2504,_wb,2064,_wk,_we,5]⟩,⟨[_rw,_rbe,_rl,_rcX,_rf,_rb,_rg,_rd,_ri,_rc],[7,9123,27355,70,35,_wJ,18225,34958,_wu,_wn]⟩,⟨[_rw,_rC,_rI,_rs,_rb,_rg,_rq,_rE,_rd,_ri],[1,_wn,5,5,_wd,_wb,_wx,_wm,_wk,_wa]⟩,⟨[_rw,_ra,_rI,_rD,_rb,_rg,_rB,_rE,_rd,_ri],[1,_wn,_wo,_wo,_wd,_wb,_wx,_wm,_wk,_wa]⟩,⟨[_rw,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_ri],[1,_wn,_wo,_wd,_wb,_wx,_wm,_wk,_wa]⟩,⟨[_rw,_rk,_rI,_rr,_rg,_rz,_rbM,_rbN,_re,_rc],[2,_ws,8048,1631,1617,8377,3391,1619,18375,_wc]⟩,⟨[_rw,_rk,_rI,_rr,_rg,_rz,_rc9,_re,_ro,_rc],[1,_wa,17588,2511,2504,5731,_we,10730,1619,441]⟩,⟨[_rw,_rbF,_r3,_rI,_rr,_rO,_rV,_rp,_rv,_rn,_rc],[3,119952,_wq,24,3,1619,3,_wt,_wp,9131,_wm]⟩,⟨[_rw,_rH,_rbF,_rR,_ra,_rI,_rf,_rr,_rbt,_rp,_rv,_re],[1,4128,_wf,_wm,2943,8,2064,1,441,_wb,_wa,2935]⟩]
-private theorem _H14:FQ.allOkW 0 _L14=true:=by decide +kernel
-private theorem _c14 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L14 i).rs:=FQ.applyCW e 0 _L14 _H14 i
-private abbrev _L15:List FQ.C:=[⟨[_rw,_rH,_rbF,_rcM,_rC,_rI,_rf,_rr,_rbt,_rp,_rv,_re],[1,4128,_wf,_wm,2943,8,2064,1,441,_wb,_wa,2935]⟩,⟨[_rw,_rbF,_rbi,_ra,_rI,_rr,_rO,_rB,_rv,_re,_rc],[3,120000,_wt,3,24,3,1619,_wD,_wj,_wq,_wm]⟩,⟨[_rw,_rbF,_rbm,_rca,_ra,_rI,_rf,_rr,_rz,_rbt,_rv,_re],[1,_wf,4128,_wm,2943,8,2064,1,_wb,441,_wa,12934]⟩,⟨[_rw,_rbF,_rC,_rI,_rr,_rg,_rO,_rB,_rv,_re,_rc],[3,120000,_wU,24,3,_wt,1619,_wD,_wj,_wq,_wm]⟩,⟨[_rw,_rcr,_rS,_rbi,_rI,_rr,_rO,_rV,_rT,_re,_rc],[3,26144,9131,_wt,24,3,1619,_wD,1634,_wq,_wm]⟩,⟨[_rcr,_rS,_rdf,_rA,_rV,_rT,_re],[16,1,2,1,1,1,1]⟩,⟨[_rw,_rbo,_rcQ,_ra,_rI,_rf,_rr,_rg,_rO,_rv,_re,_rc],[3,18268,120000,_wU,24,_wD,3,_wt,1619,_wj,5863,_wm]⟩,⟨[_rw,_rdg,_ra,_rI,_rr,_rg,_rO,_rV,_rT,_re,_rc],[3,26144,9098,24,3,_wt,1619,_wD,1634,_wq,_wm]⟩,⟨[_rw,_rcr,_rC,_rI,_rr,_rg,_rO,_rV,_rT,_re,_rc],[3,26144,9098,24,3,_wt,1619,_wD,1634,_wq,_wm]⟩,⟨[_rw,_ra,_rG,_rI,_rr,_rg,_ry,_rM,_rx,_re,_rc],[6,8176,8248,12016,1502,16418,8248,3391,_wK,29994,7503]⟩,⟨[_rw,_ra,_rG,_rk,_rI,_rr,_rg,_ry,_reA,_re,_rc],[5,9074,_wD,_wr,3165,5773,18203,_wD,3391,24995,7948]⟩,⟨[_rw,_ra,_rk,_rI,_rM,_rQ,_rp,_rcz,_rcA,_re],[3,3,_wj,1009,6631,439,3473,7503,9253,14119]⟩,⟨[_rw,_ra,_rk,_rI,_rb4,_rM,_rQ,_rb5,_rcz,_rcA,_re],[36,6982,90000,12108,6946,89991,1795,6946,90036,111036,176374]⟩,⟨[_rw,_ra,_rG,_rk,_rI,_rg,_ry,_rM,_rem,_re,_rc],[6,8176,8248,_wK,9032,16418,8248,3391,1502,29994,7503]⟩,⟨[_rJ,_rI,_rs,_rb,_rl,_rj,_rm,_re,_ro,_rc],[5,25025,25025,_wr,21864,3819,_wr,24995,1942,11544]⟩,⟨[_rJ,_rH,_ra,_rI,_rf,_rD,_rb,_ru,_rj,_rcg,_rm],[1,9998,13608,1,_wk,1,_wa,_wm,_wb,2935,_wa]⟩,⟨[_rJ,_rbm,_ra,_rI,_rf,_rD,_rb,_ru,_rj,_rm,_re],[1,4128,13608,1,2064,1,_wa,_wm,_wb,_wa,2935]⟩,⟨[_rJ,_rH,_ra,_rI,_rf,_rD,_rb,_ru,_rj,_rE,_rm],[1,9998,16543,1,_wk,1,_wa,7,_wb,2935,_wa]⟩,⟨[_rJ,_r3,_r0,_rb,_rl,_rj,_rm,_rn,_rc],[7,34993,33093,_wu,29056,3793,_wu,1942,_wi]⟩,⟨[_rJ,_rH,_rR,_ra,_rf,_r0,_rb,_rj,_rm,_re],[1,4128,_wm,_wi,2064,2941,_wa,_wb,_wa,2935]⟩,⟨[_rJ,_rI,_rs,_rb,_rg,_rl,_rd,_rm,_ro,_rc],[5,25025,25025,_wr,3819,21864,24995,_wr,1942,11544]⟩,⟨[_rJ,_ra,_rI,_rD,_rb,_ru,_rp,_rd,_rm,_rn],[1,3609,1,1,_wa,_wm,_wb,_wk,_wa,2064]⟩,⟨[_rJ,_ra,_rI,_rD,_rb,_rg,_rB,_rE,_rd,_rm],[1,_wi,1,1,_wa,_wb,_wx,_wm,_wk,_wa]⟩,⟨[_rJ,_r0,_rb,_rl,_rp,_rd,_rm,_rn,_rc],[3,13099,_wj,10827,3793,_wq,_wj,1916,6551]⟩,⟨[_rJ,_r0,_rb,_rg,_rl,_rB,_rd,_rm,_rc],[7,33093,_wu,3793,29056,1942,34993,_wu,_wi]⟩,⟨[_rJ,_rbo,_r3,_rf,_rb,_rl,_rj,_ri,_ro,_rc],[5,50,24970,25,_wr,21844,3799,_wr,1907,11549]⟩,⟨[_rJ,_rbo,_rI,_rf,_rs,_rx,_rb,_rl,_rj,_re,_rc],[7,3884,15593,1942,15593,_wu,_wu,29056,3793,33051,_wi]⟩,⟨[_rJ,_rk,_rI,_rbz,_rb,_rl,_rj,_re,_ro,_rc],[5,_wr,25075,12525,_wr,21864,3819,24995,1942,11544]⟩,⟨[_rJ,_rbo,_rb9,_rbF,_rf,_rl,_rj,_rv,_re,_rc],[7,35070,15593,280000,17535,13463,3793,_wu,17458,_wi]⟩,⟨[_rJ,_rbo,_rR,_ra,_rf,_rb,_rl,_rj,_ri,_re],[1,10,_wo,_wi,5,_wa,2059,_wb,_wa,4994]⟩,⟨[_rJ,_ra,_rI,_rD,_rb,_ru,_rj,_ri,_re,_rn],[1,13608,_wo,_wo,_wa,_wm,_wb,_wa,_wk,2064]⟩,⟨[_rJ,_r3,_rU,_rb,_rl,_rj,_ri,_rn,_rc],[7,34993,1907,_wu,29056,3793,_wu,1942,_wi]⟩]
-private theorem _H15:FQ.allOkW 0 _L15=true:=by decide +kernel
-private theorem _c15 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L15 i).rs:=FQ.applyCW e 0 _L15 _H15 i
-private abbrev _L16:List FQ.C:=[⟨[_rJ,_rH,_rR,_ra,_rf,_rb,_rl,_rj,_ri,_re],[1,10,_wo,_wi,5,_wa,2059,_wb,_wa,4994]⟩,⟨[_rJ,_rS,_rI,_rs,_rb,_rl,_rd,_ri,_ro,_rc],[4,3819,20,20,_wG,18255,19996,_wG,26,_wb]⟩,⟨[_rJ,_rC,_rI,_rs,_rb,_rg,_rl,_rd,_ri,_ro],[1,11544,5,5,_wa,_wb,2064,_wk,_wa,_wx]⟩,⟨[_rJ,_ra,_rI,_rD,_rb,_rg,_ru,_rl,_rd,_ri],[1,11544,_wo,_wo,_wa,_wb,_wx,2064,_wk,_wa]⟩,⟨[_rJ,_rU,_rb,_rl,_rp,_rd,_ri,_rn,_rc],[3,1901,_wj,10827,3793,_wq,_wj,1916,6551]⟩,⟨[_rJ,_rU,_rb,_rg,_rl,_rB,_rd,_ri,_rc],[7,1907,_wu,3793,29056,1942,34993,_wu,_wi]⟩,⟨[_rJ,_ra,_rI,_rs,_rb,_rq,_rj,_rm,_re,_rc],[3,29056,15015,15015,_wj,_wD,_wt,_wj,_wq,_wm]⟩,⟨[_rJ,_r3,_ra,_r0,_rb,_rj,_rm,_rn,_rc],[3,_wq,29056,5881,_wj,_wt,_wj,_wD,_wm]⟩,⟨[_rJ,_ra,_rI,_rs,_rb,_rg,_rq,_rd,_rm,_rc],[3,29056,15015,15015,_wj,_wt,_wD,_wq,_wj,_wm]⟩,⟨[_rJ,_ra,_r0,_rb,_rp,_rd,_rm,_rn,_rc],[3,10827,5881,_wj,_wt,_wq,_wj,_wD,_wm]⟩,⟨[_rJ,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_rm],[1,_wi,1,_wa,_wb,_wx,_wm,_wk,_wa]⟩,⟨[_rJ,_r3,_ra,_rI,_rs,_rb,_rq,_rj,_ri,_rc],[3,_wq,29056,15,15,_wj,_wD,_wt,_wj,_wm]⟩,⟨[_rJ,_rbo,_ra,_rf,_rx,_rb,_rq,_rj,_re,_rc],[3,15030,29056,7515,_wj,_wj,1619,_wt,7482,_wm]⟩,⟨[_rJ,_ra,_rk,_rI,_rbz,_rb,_rq,_rj,_re,_rc],[3,29056,_wj,15045,7515,_wj,_wD,_wt,_wq,_wm]⟩,⟨[_rJ,_rbo,_rb9,_rbF,_rf,_rq,_rj,_rv,_re,_rc],[7,35070,29056,280000,17535,13463,3793,_wu,17458,_wi]⟩,⟨[_rJ,_rcQ,_rbo,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wf,_wg,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rcd,_rdh,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rcW,_rdi,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rb6,_rdj,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rdZ,_rdk,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rd0,_rdl,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rd1,_rdm,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rd2,_rdn,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rd3,_rdo,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rd4,_rdp,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rd5,_rdq,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rd6,_rdr,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rd7,_rds,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rd8,_rdt,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rd9,_rdu,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rea,_rdv,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_reb,_rdw,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩]
-private theorem _H16:FQ.allOkW 0 _L16=true:=by decide +kernel
-private theorem _c16 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L16 i).rs:=FQ.applyCW e 0 _L16 _H16 i
-private abbrev _L17:List FQ.C:=[⟨[_rJ,_rec,_rdx,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_red,_rdy,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_ree,_rdz,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_ref,_rdA,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_reg,_rdB,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_reh,_rdC,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rei,_rdD,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rej,_rdE,_rR,_rN,_ra,_rf,_rj,_rv,_re],[1,_wg,_wf,_wc,441,_wi,_we,_wb,_wa,_wh]⟩,⟨[_rJ,_rdF,_rR,_ra,_rb,_rq,_rj,_ri,_rT,_re],[1,80,_wm,_wi,_we,2064,_wb,_we,5,_wk]⟩,⟨[_rJ,_rbo,_rR,_rl,_ra,_rf,_rb,_rj,_ri,_re],[1,10,_wo,2059,_wi,5,_wa,_wb,_wa,4994]⟩,⟨[_rJ,_r3,_ra,_rb,_rq,_rj,_ri,_rn,_rc],[3,_wq,29056,_wj,9119,_wt,_wj,15,_wm]⟩,⟨[_rJ,_rH,_rR,_ra,_rf,_rU,_rb,_rj,_ri,_re],[1,4128,_wm,_wi,2064,2059,_wa,_wb,_wa,2935]⟩,⟨[_rJ,_ra,_rb,_rq,_rp,_rd,_ri,_rn,_rc],[3,10827,_wj,9119,_wt,_wq,_wj,15,_wm]⟩,⟨[_rJ,_ra,_rI,_rs,_rb,_rq,_rp,_rd,_ri,_rc],[3,10827,15,15,_wj,_wD,_wt,_wq,_wj,_wm]⟩,⟨[_rJ,_rS,_rI,_rs,_rb,_rq,_rl,_rd,_ri,_rc],[4,3793,20,20,_wG,26,_wt,19996,_wG,_wb]⟩,⟨[_rJ,_rbi,_ra,_rI,_rs,_rb,_rE,_r6,_rd,_ri],[1,_wb,6551,5,5,_wa,_wm,_wx,_wk,_wa]⟩,⟨[_rJ,_rcX,_ra,_rf,_rx,_rb,_rg,_r6,_rd,_rc],[3,15030,29056,7515,_wj,_wj,_wt,1619,7482,_wm]⟩,⟨[_rJ,_ra,_rk,_rI,_rbz,_rb,_rg,_r6,_rd,_rc],[3,29056,_wj,15045,7515,_wj,_wt,_wD,_wq,_wm]⟩,⟨[_rJ,_rbe,_rN,_rcQ,_rcX,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wf,_wg,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,_rde,_rdh,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,_rek,_rdi,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,_rel,_rdj,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 41) _v9),_rdk,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 49) _v9),_rdl,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 57) _v9),_rdm,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 65) _v9),_rdn,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 73) _v9),_rdo,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 81) _v9),_rdp,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 89) _v9),_rdq,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 97) _v9),_rdr,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 105) _v9),_rds,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 113) _v9),_rdt,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩]
-private theorem _H17:FQ.allOkW 0 _L17=true:=by decide +kernel
-private theorem _c17 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L17 i).rs:=FQ.applyCW e 0 _L17 _H17 i
-private abbrev _L18:List FQ.C:=[⟨[_rJ,_rbe,_rN,(_l (_k 121) _v9),_rdu,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 129) _v9),_rdv,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 137) _v9),_rdw,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 145) _v9),_rdx,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 153) _v9),_rdy,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 161) _v9),_rdz,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 169) _v9),_rdA,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 177) _v9),_rdB,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 185) _v9),_rdC,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 193) _v9),_rdD,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rN,(_l (_k 201) _v9),_rdE,_ra,_rf,_rg,_rd,_rv],[1,_wc,441,_wg,_wf,_wi,_we,_wb,_wh,_wa]⟩,⟨[_rJ,_rbe,_rdF,_ra,_rb,_rg,_r6,_rd,_ri,_rT],[1,_wm,80,_wi,_we,_wb,2064,_wk,_we,5]⟩,⟨[_rJ,_rbe,_rl,_rcX,_rf,_rb,_rg,_rd,_ri,_rc],[7,1907,30963,70,35,_wu,3793,34958,_wu,_wi]⟩,⟨[_rJ,_rC,_rI,_rs,_rb,_rg,_rq,_rE,_rd,_ri],[1,_wi,5,5,_wa,_wb,_wx,_wm,_wk,_wa]⟩,⟨[_rJ,_ra,_rI,_rD,_rb,_rg,_rB,_rE,_rd,_ri],[1,_wi,_wo,_wo,_wa,_wb,_wx,_wm,_wk,_wa]⟩,⟨[_rJ,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_ri],[1,_wi,_wo,_wa,_wb,_wx,_wm,_wk,_wa]⟩,⟨[_rJ,_ra,_rk,_rI,_rr,_rg,_rcj,_re,_ro,_rc],[4,47376,_wG,10200,2525,32940,_we,19996,6476,1764]⟩,⟨[_rJ,_ra,_rk,_rI,_rr,_rz,_rbM,_rbN,_re,_rc],[2,5599,_ws,8032,1629,9994,3391,1619,19992,_wc]⟩,⟨[_rJ,_r3,_ra,_rz,_rO,_rV,_rn,_rc],[3,33226,3327,_wt,1619,_wj,1634,_wm]⟩,⟨[_rJ,_rH,_rR,_rbF,_ra,_rf,_rbt,_rp,_rv,_re],[1,4128,_wm,_wf,6551,2064,441,_wb,_wa,2935]⟩,⟨[_rJ,_rcr,_ra,_rO,_rV,_rp,_rT,_re,_rc],[3,26144,1693,1619,_wD,_wt,1634,_wq,_wm]⟩,⟨[_rJ,_rH,_rcM,_rC,_rbF,_rf,_rbt,_rp,_rv,_re],[1,4128,_wm,6551,_wf,2064,441,_wb,_wa,2935]⟩,⟨[_rJ,_rC,_rcr,_rO,_rV,_rp,_rT,_re,_rc],[3,1693,26144,1619,_wD,_wt,1634,_wq,_wm]⟩,⟨[_rJ,_rbm,_rbF,_rbi,_ra,_rf,_rO,_rv,_re,_rc],[3,18268,120000,_wt,10827,_wD,1619,_wj,5863,_wm]⟩,⟨[_rbl,_rS,_rbm,_rbx,_rdb,_rf,_rO,_rc],[1,3,2,4,3,1,1,1]⟩,⟨[_rJ,_rbm,_rbF,_rca,_ra,_rf,_rg,_rbt,_rv,_re],[1,4128,_wf,_wm,_wi,2064,_wb,441,_wa,2935]⟩,⟨[_rJ,_rcr,_rbi,_ra,_rO,_rV,_rT,_re,_rc],[3,26144,_wt,1693,1619,_wD,1634,_wq,_wm]⟩,⟨[_rS,_rcr,_rdf,_rA,_rV,_rT,_re],[1,16,2,1,1,1,1]⟩,⟨[_rJ,_rbo,_rcQ,_ra,_rf,_rg,_rO,_rv,_re,_rc],[3,18268,120000,29056,_wD,_wt,1619,_wj,5863,_wm]⟩,⟨[_rJ,_rdg,_ra,_rz,_rO,_rV,_rT,_re,_rc],[3,26144,1693,_wt,1619,_wD,1634,33226,_wm]⟩,⟨[_rJ,_rC,_rbm,_rbF,_rf,_rg,_rO,_rv,_re,_rc],[3,29056,18268,120000,_wD,_wt,1619,_wj,5863,_wm]⟩,⟨[_rJ,_rC,_rcr,_rg,_rO,_rV,_rT,_re,_rc],[3,19922,26144,_wt,1619,_wD,1634,_wq,_wm]⟩]
-private theorem _H18:FQ.allOkW 0 _L18=true:=by decide +kernel
-private theorem _c18 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L18 i).rs:=FQ.applyCW e 0 _L18 _H18 i
-private abbrev _L19:List FQ.C:=[⟨[_rJ,_ra,_rG,_rI,_rr,_rg,_ry,_rM,_rx,_re,_rc],[6,29824,8248,11968,1496,16418,8248,3391,_wK,29994,7503]⟩,⟨[_rJ,_ra,_rG,_rk,_rI,_rr,_rg,_ry,_reA,_re,_rc],[5,27114,_wD,_wr,3125,5768,18203,_wD,3391,24995,7948]⟩,⟨[_rJ,_ra,_rk,_rI,_rM,_rQ,_rp,_rcz,_rcA,_re],[3,10827,_wj,985,6631,439,3473,7503,9256,14119]⟩,⟨[_rJ,_ra,_rk,_rI,_rb4,_rM,_rQ,_rb5,_rcz,_rcA,_re],[36,136870,90000,11820,6946,89991,1795,6946,90036,111072,176374]⟩,⟨[_rJ,_ra,_rG,_rk,_rI,_rg,_ry,_rM,_rem,_re,_rc],[6,29824,8248,_wK,8936,16418,8248,3391,1496,29994,7503]⟩,⟨[_rba,_rF,_rs,_rb,_rg,_rl,_rP,_rx,_ro,_rc],[1,_we,_we,_wd,3603,3604,1,_wa,1808,1599]⟩,⟨[_rba,_ra,_rF,_rD,_rb,_rg,_ru,_rl,_rP,_rx],[1,7995,_wc,_wc,_wd,_wb,_wx,2005,1,_wa]⟩,⟨[_rba,_rU,_rb,_rl,_rp,_rP,_rx,_rn,_rc],[3,1499,_wp,3,17989,3,_wj,9014,3002]⟩,⟨[_rba,_r0,_rb,_rg,_rl,_rB,_rP,_rx,_rc],[7,8495,_wJ,17989,17996,9040,7,_wu,13001]⟩,⟨[_rba,_rF,_rs,_rb,_rg,_rl,_rm,_rP,_ro,_rc],[1,_wC,_wC,_wd,3603,3604,_wa,1,1808,1599]⟩,⟨[_rba,_rF,_rD,_rb,_ru,_rl,_rp,_rm,_rP,_rn],[1,1,1,_wd,3002,1,_wb,_wa,1,2004]⟩,⟨[_rba,_ra,_rF,_rD,_rb,_rg,_rB,_rE,_rm,_rP],[1,13001,1,1,_wd,_wb,_wx,3001,_wa,1]⟩,⟨[_rba,_ra,_rb,_ru,_rp,_rm,_rP,_rn,_rc],[2,2,4998,5999,19994,_ws,2,4011,1]⟩,⟨[_rba,_r0,_rb,_rg,_rl,_rB,_rm,_rP,_rc],[7,25995,_wJ,17989,17996,9040,_wu,7,13001]⟩,⟨[_rdc,_rt,_rF,_rA,_rs,_rl,_rj,_re,_ro],[2,1,1,1,1,1,1,1,1]⟩,⟨[_rdc,_rt,_rF,_rA,_rs,_rg,_rl,_rd,_ro],[2,1,1,1,1,1,1,1,1]⟩,⟨[_rba,_rcc,_rF,_rf,_rs,_rx,_rb,_rg,_rl,_rP,_rc],[7,18080,8495,9040,8495,_wu,_wJ,17989,17996,9047,13001]⟩,⟨[_rba,_rk,_rF,_rbz,_rb,_rg,_rl,_rP,_ro,_rc],[1,_wa,5015,_we,_wd,3603,3604,1,1808,1599]⟩,⟨[_rF,_rs,_rdW],[4,1,1]⟩,⟨[_rF,_rs,_rD],[2,1,1]⟩,⟨[_rba,_rcc,_rk,_rbc,_rf,_rb,_rl,_rp,_ri,_rP,_ro],[1,4008,1999,1999,2004,_wd,1,_wb,501,2005,3002]⟩,⟨[_rba,_rcc,_rS,_rf,_rb,_rl,_ri,_rP,_ro,_rc],[4,40,17995,20,9996,17999,_wG,24,6,_wb]⟩,⟨[_rba,_rcc,_rC,_rk,_rbc,_rf,_rci,_rb,_rg,_rE,_rP],[1,10012,13001,_wa,_wo,_wx,_wc,_wd,_wb,3001,5007]⟩,⟨[_rba,_ra,_rF,_rD,_rb,_rg,_ru,_rl,_ri,_rP],[1,7995,_wo,_wo,_wd,_wb,_wx,2005,_wa,1]⟩,⟨[_rba,_rU,_rb,_rl,_rp,_ri,_rP,_rn,_rc],[3,8999,_wp,3,17989,_wj,3,9014,3002]⟩,⟨[_rba,_rU,_rb,_rg,_rl,_rB,_ri,_rP,_rc],[7,9005,_wJ,17989,17996,9040,_wu,7,13001]⟩,⟨[_rba,_ra,_rb,_rq,_rp,_rP,_rx,_rn,_rc],[3,3,_wp,1501,17993,3,_wj,7515,3001]⟩,⟨[_rba,_ra,_rb,_rg,_rB,_rE,_rm,_rP,_rc],[2,25995,4998,19994,10010,5999,_ws,2,1]⟩,⟨[_rba,_ra,_rF,_rs,_rb,_rg,_rq,_rm,_rP,_rc],[3,17996,15015,15015,_wp,17993,9016,_wj,3,3001]⟩,⟨[_rba,_ra,_rF,_rD,_rb,_ru,_rp,_rm,_rP,_rn],[1,1,1,1,_wd,3001,_wb,_wa,1,2005]⟩,⟨[_rba,_ra,_rU,_rb,_rg,_rB,_rE,_rm,_rP],[1,13001,1,_wd,_wb,_wx,3001,_wa,1]⟩,⟨[_rba,_ra,_rb,_rq,_rp,_ri,_rP,_rn,_rc],[3,3,_wp,9001,17993,_wj,3,15,3001]⟩]
-private theorem _H19:FQ.allOkW 0 _L19=true:=by decide +kernel
-private theorem _c19 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L19 i).rs:=FQ.applyCW e 0 _L19 _H19 i
-private abbrev _L20:List FQ.C:=[⟨[_rba,_ra,_rF,_rs,_rb,_rg,_rq,_rP,_rx,_rc],[3,17996,7515,7515,_wp,17993,9016,3,_wj,3001]⟩,⟨[_rba,_ra,_rF,_rD,_rb,_rg,_rB,_rE,_ri,_rP],[1,13001,_wo,_wo,_wd,_wb,_wx,3001,_wa,1]⟩,⟨[_rba,_ra,_rU,_rb,_rg,_rB,_rE,_rP,_rx],[1,13001,_wc,_wd,_wb,_wx,3001,1,_wa]⟩,⟨[_rba,_ra,_rF,_rs,_rb,_rq,_rp,_ri,_rP,_rc],[3,3,15,15,_wp,9016,17993,_wj,3,3001]⟩,⟨[_rba,_rS,_rF,_rs,_rb,_rq,_rl,_ri,_rP,_rc],[4,17989,20,20,9996,26,17993,_wG,4,_wb]⟩,⟨[_rba,_rbi,_ra,_rF,_rs,_rb,_rE,_r6,_ri,_rP],[1,_wb,3002,5,5,_wd,3001,_wx,_wa,1]⟩,⟨[_rbx,_ra,_rj],[1,1,1]⟩,⟨[(_t _v9 (_k 5)),_rF,_rA,_rs,_r6,_rd],[2,1,1,1,1,1]⟩,⟨[_rba,_rcY,_ra,_rf,_rx,_rb,_rg,_r6,_rP,_rc],[3,15030,17996,7515,_wj,_wp,17993,1501,7518,3001]⟩,⟨[_rba,_ra,_rk,_rF,_rbz,_rb,_rg,_r6,_rP,_rc],[3,17996,_wj,15045,7515,_wp,17993,9016,3,3001]⟩,⟨[_rba,_rcY,_ra,_rk,_rbc,_rf,_rci,_rb,_rg,_rP,_rc],[3,18032,17996,_wj,9001,9016,1501,_wp,17993,9019,3001]⟩,⟨[_rba,_rC,_rF,_rs,_rb,_rg,_rq,_rE,_ri,_rP],[1,13001,5,5,_wd,_wb,_wx,3001,_wa,1]⟩,⟨[_rba,_ra,_rU,_rb,_rg,_rB,_rE,_ri,_rP],[1,13001,_wo,_wd,_wb,_wx,3001,_wa,1]⟩,⟨[_rba,_ra,_rk,_rF,_rr,_rg,_rz,_rbM,_rbN,_rc],[2,8493,_ws,7104,1513,9992,2,3509,1501,_wc]⟩,⟨[_rba,_ra,_rk,_rF,_rr,_rg,_rz,_rc9,_ro,_rc],[1,5494,_wa,17588,2511,7998,1,_we,1501,500]⟩,⟨[_rba,_rcZ,_rF,_rr,_rz,_rO,_rV,_rp,_rcH,_rn,_rc],[3,59976,24,3,3,1501,3,17990,_wp,9013,3001]⟩,⟨[_rba,_rcZ,_ra,_rF,_rr,_rg,_rz,_rO,_rB,_rcH,_rc],[3,60000,17993,24,3,17990,3,1501,9016,_wj,3001]⟩,⟨[_rba,_rcR,_rS,_rbi,_rF,_rr,_rz,_rO,_rV,_rcB,_rc],[3,12128,9013,17990,24,3,3,1501,9016,1516,3001]⟩,⟨[_rcR,_rS,_rdc,_rA,_rV,_rcB,_re],[8,1,2,1,1,1,1]⟩,⟨[_rS,_rbx,_rcc,(_t _v3 (_k 5)),_rf,_rz,_rO,_rc],[3,5,2,3,1,1,1,1]⟩,⟨[_rba,(_l (_k 5) _v3),(_t _v9 (_k 5)),_ra,_rF,_rA,_rr,_rg,_rbt,_rV,_re],[1,3001,990,10501,8,495,1,_wb,500,_wa,494]⟩,⟨[_rba,_rcY,(_t _v24 (_k 2)),_ra,_rF,_rf,_rr,_rg,_rz,_rO,_rcH,_rc],[3,18032,60000,8977,24,9016,3,8974,9019,1501,_wj,3001]⟩,⟨[_rba,(_l (_k 2) _v24),_ra,_rF,_rr,_rg,_rz,_rO,_rV,_rcB,_rc],[3,12128,8977,24,3,17990,3,1501,9016,1516,3001]⟩,⟨[_rba,_rcR,_rC,_rF,_rr,_rg,_rz,_rO,_rV,_rcB,_rc],[3,12128,8977,24,3,17990,3,1501,9016,1516,3001]⟩,⟨[_rba,_ra,_rG,_rF,_rr,_rg,_rz,_ry,_rM,_rx,_rc],[6,7934,8012,8240,1030,15940,6,8012,3509,_wK,7503]⟩,⟨[_rcC,(_t _v9 (_k 24)),_rt,_rG,_rF,_rA,_rr,_rg,_ry,_rcD,_re,_rc],[32,10,7,3,48,5,6,3,3,2,5,1]⟩,⟨[_rba,(_t _v20 (_k 9)),_ra,_rG,_rk,_rF,_ren,_rr,_rg,_rz,_ry,_rc],[5,28072,8951,9016,_wr,31796,3509,5537,17962,5,9016,8007]⟩,⟨[_rba,_rcW,(_l (_k 9) _v20),_rbB,_rG,_rk,_rbc,_rf,_rbI,_rbC,_rz,_ry,_rp,_rc],[3,18022,11992,479424,3,_wj,_wj,9011,1499,7491,9014,3,8975,3002]⟩,⟨[_rba,_rcC,_rcW,_rS,_rbi,_rk,_rf,_rr,_rz,_ry,_rbq,_rcD,_rc],[12,83872,15898,16857,41519,30000,7949,3750,7961,16869,16869,5242,17627]⟩,⟨[_rcC,_rS,_rbx,(_t _v9 (_k 25)),_rF,_rA,_rr,_ry,_rbq,_rcD,_re,_rc],[32,3,4,10,48,5,6,3,3,2,5,1]⟩,⟨[_rba,(_l (_k 9) _v20),_rbB,_rek,_ra,_rk,_rbc,_rf,_rbI,_rbC,_rg,_rz,_rb4,_rb5],[1,20008,544064,16014,4993,_wa,_wa,8007,_wc,8501,1991,8008,3001,3001]⟩,⟨[_rba,_rcC,_rcW,_rC,_rk,_rbc,_rf,_rg,_rz,_ry,_rbq,_rcD,_rc],[6,31936,11074,12956,_wK,_wK,5537,20447,5543,_wp,_wp,1996,8501]⟩]
-private theorem _H20:FQ.allOkW 0 _L20=true:=by decide +kernel
-private theorem _c20 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L20 i).rs:=FQ.applyCW e 0 _L20 _H20 i
-private abbrev _L21:List FQ.C:=[⟨[_rba,_rcC,_rbR,_ra,_rG,_rk,_rbc,_rbS,_rg,_rz,_ry,_rcD,_rc],[5,56144,354368,8951,9016,_wr,_wr,5537,17962,5,9016,3509,8007]⟩,⟨[(_t _v20 (_k 11)),(_l (_k 5) _v27),_ren,(_l (_m 16 _v27) (_s (_a (_s _v3 _v0) _v1) (_k 8)))],[8,16,1,1]⟩,⟨[_rcE,_r3,_rt,_rG,_rF,_rA,_rr,_rg,_ry,_rM],[6,3,5,1,16,3,2,1,1,1]⟩,⟨[(_t _v9 (_k 21)),_rt,_rG,_rF,_rA,_rr,_rg,_ry,_rM,_re],[6,5,1,16,3,2,1,1,1,3]⟩,⟨[_rbX,_rbl,_rc0,(_t _v3 (_k 45)),_rbB,_rt,_rf,_rbI,_rbC,_rg,_rQ],[40,3,2,5,256,5,1,5,4,5,1]⟩,⟨[_rcE,_rbR,_rt,_rG,_rA,_rbS,_rg,_ry,_rQ,_re],[18,384,5,5,9,6,5,5,1,7]⟩,⟨[_rbX,_rbl,_rc0,_rS,_reo,_rbB,_rf,_rbI,_rbC,_rQ],[40,3,2,5,5,256,1,5,4,1]⟩,⟨[_rcE,_rS,_rbR,_rG,_rA,_rbS,_ry,_rQ,_re],[18,5,384,5,9,6,5,1,7]⟩,⟨[_rba,_rbl,_rc0,_rdN,_rbB,_ra,_rk,_rbc,_rf,_rbC,_rQ,_rp],[1,2306,4210,_wc,185536,2502,_wa,_wa,2105,2899,100,_wb]⟩,⟨[_rcE,_rS,_rF,_rA,_rr,_ry,_rQ,_rbq,_re],[18,5,48,9,6,5,1,5,7]⟩,⟨[_rba,_rbl,_rc0,(_l (_k 45) _v3),_rC,_rbB,_rk,_rbc,_rf,_rbC,_rg,_rQ],[1,2306,4210,_wc,12501,185536,_wa,_wa,2105,2899,_wb,100]⟩,⟨[_rbX,_rcs,(_t _v3 (_k 45)),_rbB,_rt,_rf,_rbI,_rbC,_rg,_rQ,_rP],[40,2,5,256,5,1,5,4,5,1,3]⟩,⟨[_rbX,(_t _v3 (_k 45)),_rbR,_rt,_rG,_rbI,_rbS,_rg,_ry,_rc],[8,5,128,14,1,1,2,6,1,2]⟩,⟨[_rbX,_rcs,_rS,_reo,_rbB,_rf,_rbI,_rbC,_rQ,_rP],[40,2,5,5,256,1,5,4,1,3]⟩,⟨[_rbX,_rS,_reo,_rbR,_rt,_rG,_rbI,_rbS,_ry,_rc],[8,6,5,128,8,1,1,2,1,2]⟩,⟨[_rba,_rcs,_rdN,_rbB,_ra,_rk,_rbc,_rf,_rbC,_rz,_rQ,_rp],[1,4210,_wc,185536,2502,_wa,_wa,2105,2899,2306,100,7693]⟩,⟨[_rba,_rS,_rbR,_rG,_rk,_rbc,_rbS,_rz,_ry,_rM,_rp,_rc],[6,8006,65920,8012,_wK,_wK,1030,6,8012,3509,15940,7503]⟩,⟨[_rba,_rcs,_rdN,_rbi,_rbB,_ra,_rk,_rbc,_rf,_rbC,_rz,_rb4,_rb5],[1,6010,_wc,6993,223936,3002,_wa,_wa,3005,3499,3006,500,500]⟩,⟨[_rba,_rS,_rbi,_rbR,_rk,_rbc,_rbS,_rz,_ry,_rM,_rbq,_rc],[6,8006,15940,65920,_wK,_wK,1030,6,8012,3509,8012,7503]⟩,⟨[_rba,_rbX,_rcs,_rbB,_ra,_rk,_rbc,_rf,_rbI,_rbC,_rg,_rz,_rb4,_rb5],[1,20008,16014,544064,4993,_wa,_wa,8007,_wc,8501,1991,8008,3001,3001]⟩,⟨[_rba,_rbR,_ra,_rk,_rbc,_rbS,_rg,_rz,_ry,_rM,_rbq,_rc],[6,65920,7934,_wK,_wK,1030,15940,6,8012,3509,8012,7503]⟩,⟨[_rba,_rcs,(_l (_k 45) _v3),_rC,_rbB,_rk,_rbc,_rf,_rbC,_rg,_rz,_rQ],[1,4210,_wc,10195,185536,_wa,_wa,2105,2899,7693,2306,100]⟩,⟨[_rba,_rC,_rbR,_rG,_rk,_rbc,_rbS,_rg,_rz,_ry,_rM,_rc],[6,7934,65920,8012,_wK,_wK,1030,15940,6,8012,3509,7503]⟩,⟨[_rY,_rF,_rs,_rb,_rl,_rj,_rx,_re,_ro,_rc],[5,12525,12525,12495,21724,3819,_wr,13270,1942,11544]⟩,⟨[_rY,_rH,_ra,_rF,_rf,_rD,_rb,_ru,_rj,_rx,_re],[1,4072,13580,_wc,2036,_wc,_wd,2970,_wb,_wa,618]⟩,⟨[_rY,_rH,_ra,_rf,_rU,_rb,_rl,_rj,_rx,_rc],[1,5308,8318,_ww,149,_wd,558,5295,_wa,1176]⟩,⟨[_rY,_ra,_rb,_ru,_rl,_rp,_rd,_rx,_rc],[2,589,4998,_wg,6573,9994,5308,_ws,_wc]⟩,⟨[_rY,_ra,_rb,_rg,_rl,_rB,_rd,_rx,_rc],[2,15593,4998,9994,1563,_wg,5308,_ws,_wc]⟩,⟨[_rY,_rF,_rs,_rb,_rl,_rj,_rm,_re,_ro,_rc],[5,25025,25025,12495,21724,3819,_wr,13270,1942,11544]⟩,⟨[_rY,_rH,_ra,_rF,_rf,_rD,_rb,_ru,_rj,_rcg,_rm],[1,5308,13580,1,_ww,1,_wd,2970,_wb,618,_wa]⟩,⟨[_rY,_ra,_rF,_rD,_rb,_ru,_rj,_rB,_rm,_re],[1,13580,1,1,_wd,2970,_wb,2036,_wa,_ww]⟩,⟨[_rY,_rH,_ra,_rF,_rf,_rD,_rb,_ru,_rj,_rE,_rm],[1,5308,14198,1,_ww,1,_wd,2352,_wb,618,_wa]⟩]
-private theorem _H21:FQ.allOkW 0 _L21=true:=by decide +kernel
-private theorem _c21 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L21 i).rs:=FQ.applyCW e 0 _L21 _H21 i
-private abbrev _L22:List FQ.C:=[⟨[_rY,_ra,_rF,_rD,_rb,_ru,_rj,_rcq,_rm,_re],[1,11544,1,1,_wd,_wx,_wb,2036,_wa,_ww]⟩,⟨[_rt,_rF,_rD,_ru,_rj,_rch],[1,1,1,1,1,1]⟩,⟨[_rY,_rH,_ra,_rf,_r0,_rb,_rl,_rj,_rm,_rc],[1,5308,8318,_ww,2351,_wd,558,5295,_wa,1176]⟩,⟨[_rY,_rF,_rs,_rb,_rg,_rl,_rd,_rm,_ro,_rc],[5,25025,25025,12495,3819,21724,13270,_wr,1942,11544]⟩,⟨[_rY,_ra,_rF,_rD,_rb,_ru,_rp,_rd,_rm,_rn],[1,3581,1,1,_wd,2970,_wb,_ww,_wa,2036]⟩,⟨[_rY,_ra,_rF,_rD,_rb,_rg,_rB,_rE,_rd,_rm],[1,_wi,1,1,_wd,_wb,_wx,2970,_ww,_wa]⟩,⟨[_rY,_ra,_rb,_ru,_rp,_rd,_rm,_rn,_rc],[2,7162,4998,5937,19994,5308,_ws,4073,1]⟩,⟨[_rY,_r0,_rb,_rg,_rl,_rB,_rd,_rm,_rc],[7,33093,_wJ,3793,28860,1942,18578,_wu,_wi]⟩,⟨[_rY,_r3,_rF,_rs,_rb,_rl,_rj,_ri,_ro,_rc],[5,13270,25,25,12495,21724,3819,_wr,1942,11544]⟩,⟨[_rY,_rcc,_rF,_rf,_rs,_rx,_rb,_rl,_rj,_re,_rc],[7,3884,15593,1942,15593,_wu,_wJ,28860,3793,16636,_wi]⟩,⟨[_rY,_rk,_rF,_rbz,_rb,_rl,_rj,_re,_ro,_rc],[5,_wr,25075,12525,12495,21724,3819,13270,1942,11544]⟩,⟨[_rY,_rbl,_rcc,_ra,_rk,_rbc,_rf,_rci,_rb,_rj,_rc],[1,372,6052,9620,_wa,3021,3026,521,_wd,6039,990]⟩,⟨[_rY,_ra,_rF,_rD,_rb,_ru,_rl,_rj,_ri,_re],[1,11544,_wo,_wo,_wd,_wx,2036,_wb,_wa,_ww]⟩,⟨[_rY,_rH,_ra,_rf,_rU,_rb,_rl,_rj,_ri,_rc],[1,5308,8318,_ww,2649,_wd,558,5295,_wa,1176]⟩,⟨[_rY,_rS,_rF,_rs,_rb,_rl,_rd,_ri,_ro,_rc],[4,3819,20,20,9996,18143,10616,_wG,26,_wb]⟩,⟨[_rY,_rC,_rF,_rs,_rb,_rg,_rl,_rd,_ri,_ro],[1,11544,5,5,_wd,_wb,2036,_ww,_wa,_wx]⟩,⟨[_rY,_ra,_rF,_rD,_rb,_rg,_ru,_rd,_ri,_rn],[1,13580,_wo,_wo,_wd,_wb,2970,_ww,_wa,2036]⟩,⟨[_rY,_rU,_rb,_rl,_rp,_rd,_ri,_rn,_rc],[3,1901,_wp,10743,3793,7962,_wj,1916,6551]⟩,⟨[_rY,_rU,_rb,_rg,_rl,_rB,_rd,_ri,_rc],[7,1907,_wJ,3793,28860,1942,18578,_wu,_wi]⟩,⟨[_rY,_rH,_ra,_rf,_rb,_rj,_rm,_rx,_rn,_rc],[1,5308,9620,_ww,_wd,6039,521,1979,372,990]⟩,⟨[_rY,_ra,_rF,_rs,_rb,_rq,_rj,_rm,_re,_rc],[1,9620,_wC,_wC,_wd,3026,6039,_wa,_ww,990]⟩,⟨[_rY,_rH,_ra,_rf,_r0,_rb,_rj,_rm,_rn,_rc],[1,5308,9620,_ww,1979,_wd,6039,_wa,372,990]⟩,⟨[_rY,_ra,_rb,_rq,_rp,_rd,_rx,_rn,_rc],[1,3581,_wd,521,6039,_ww,_wa,_we,990]⟩,⟨[_rY,_ra,_rb,_rg,_rB,_rE,_rd,_rm,_rc],[2,33093,4998,19994,10010,5937,5308,_ws,1]⟩,⟨[_rY,_ra,_rF,_rs,_rb,_rg,_rq,_rd,_rm,_rc],[1,9620,_wC,_wC,_wd,6039,3026,_ww,_wa,990]⟩,⟨[_rY,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_rm],[1,_wi,1,_wd,_wb,_wx,2970,_ww,_wa]⟩,⟨[_rY,_ra,_rF,_rs,_rb,_rq,_rj,_rx,_re,_rc],[1,9620,_we,_we,_wd,3026,6039,_wa,_ww,990]⟩,⟨[_rY,_ra,_rF,_rD,_rb,_ru,_rj,_ri,_re,_rn],[1,13580,_wo,_wo,_wd,2970,_wb,_wa,_ww,2036]⟩,⟨[_rY,_rH,_ra,_rf,_rU,_rb,_rq,_rj,_rx,_rc],[1,5308,9620,_ww,149,_wd,372,6039,_wa,990]⟩,⟨[_rdc,_rF,_rA,_rs,_rq,_re],[2,1,1,1,1,1]⟩,⟨[_rY,_rcc,_ra,_rf,_rx,_rb,_rq,_rj,_re,_rc],[1,_wg,9620,_we,_wa,_wd,521,6039,149,990]⟩,⟨[_rY,_ra,_rk,_rF,_rbz,_rb,_rq,_rj,_re,_rc],[1,9620,_wa,5015,_we,_wd,3026,6039,_ww,990]⟩]
-private theorem _H22:FQ.allOkW 0 _L22=true:=by decide +kernel
-private theorem _c22 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L22 i).rs:=FQ.applyCW e 0 _L22 _H22 i
-private abbrev _L23:List FQ.C:=[⟨[_rY,_rcc,_ra,_rk,_rbc,_rf,_rci,_rb,_rq,_rj,_rc],[1,5308,9620,_wa,2649,_ww,149,_wd,372,6039,990]⟩,⟨[_rY,_rH,_ra,_rf,_rU,_rb,_rq,_rj,_ri,_rc],[1,5308,9620,_ww,2649,_wd,372,6039,_wa,990]⟩,⟨[_rY,_ra,_rb,_rq,_rp,_rd,_ri,_rn,_rc],[1,3581,_wd,3021,6039,_ww,_wa,5,990]⟩,⟨[_rY,_ra,_rF,_rs,_rb,_rg,_rq,_rd,_rx,_rc],[1,9620,_we,_we,_wd,6039,3026,_ww,_wa,990]⟩,⟨[_rY,_ra,_rF,_rD,_rb,_rg,_rB,_rE,_rd,_ri],[1,_wi,_wo,_wo,_wd,_wb,_wx,2970,_ww,_wa]⟩,⟨[_rY,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_rx],[1,_wi,_wc,_wd,_wb,_wx,2970,_ww,_wa]⟩,⟨[_rY,_ra,_rF,_rs,_rb,_rq,_rp,_rd,_ri,_rc],[1,3581,5,5,_wd,3026,6039,_ww,_wa,990]⟩,⟨[_rY,_rS,_rF,_rs,_rb,_rq,_rl,_rd,_ri,_rc],[4,3793,20,20,9996,26,18117,10616,_wG,_wb]⟩,⟨[_rY,_rbi,_ra,_rF,_rs,_rb,_rE,_r6,_rd,_ri],[1,_wb,6551,5,5,_wd,2970,_wx,_ww,_wa]⟩,⟨[_rY,_rcY,_ra,_rf,_rx,_rb,_rg,_r6,_rd,_rc],[1,_wg,9620,_we,_wa,_wd,6039,521,149,990]⟩,⟨[_rY,_ra,_rk,_rF,_rbz,_rb,_rg,_r6,_rd,_rc],[1,9620,_wa,5015,_we,_wd,6039,3026,_ww,990]⟩,⟨[_rY,_rcY,_ra,_rk,_rbc,_rf,_rci,_rb,_rg,_rP,_rc],[1,6052,9620,_wa,3021,3026,521,_wd,6039,372,990]⟩,⟨[_rY,_rC,_rF,_rs,_rb,_rg,_rq,_rE,_rd,_ri],[1,_wi,5,5,_wd,_wb,_wx,2970,_ww,_wa]⟩,⟨[_rY,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_ri],[1,_wi,_wo,_wd,_wb,_wx,2970,_ww,_wa]⟩,⟨[_rY,_ra,_rk,_rF,_rr,_rg,_rcj,_re,_ro,_rc],[4,46816,_wG,10232,2529,32492,_we,10616,6252,1876]⟩,⟨[_rY,_ra,_rk,_rF,_rr,_rz,_rbM,_rbN,_re,_rc],[2,5599,_ws,7600,1575,9994,3447,1563,15302,_wc]⟩,⟨[_rY,_r3,_ra,_rF,_rr,_rO,_rV,_rp,_rn,_rc],[1,_ww,1081,8,1,521,_wa,6039,526,990]⟩,⟨[_rY,_rH,_rR,_rcZ,_ra,_rF,_rf,_rr,_rbt,_rp,_rcH,_re],[1,4072,2970,20000,6551,8,2036,1,469,_wb,_wa,618]⟩,⟨[_rY,_rcR,_ra,_rF,_rr,_rO,_rV,_rp,_rcB,_re,_rc],[1,4208,555,8,1,521,3026,6039,526,_ww,990]⟩,⟨[_rY,_rcM,_rC,_rF,_rr,_rbt,_rV,_rp,_re,_rc],[1,1578,2659,8,1,5,_wa,8143,_ww,464]⟩,⟨[_rY,_rbi,_r3,_ra,_rF,_rr,_rO,_rV,_rB,_rc],[1,6039,_ww,1081,8,1,521,_wa,526,990]⟩,⟨[_rY,_rbm,_rbi,_rbl,_rcZ,_ra,_rF,_rf,_rr,_rO,_rcH,_rc],[1,6052,6039,372,20000,3581,8,3026,1,521,_wa,990]⟩,⟨[_rY,_rbi,_rcR,_ra,_rF,_rr,_rO,_rV,_rcB,_re,_rc],[1,6039,4208,555,8,1,521,3026,526,_ww,990]⟩,⟨[_rbm,_rS,_rbx,_rdb,_rf,_rz,_rO,_rc],[2,3,5,3,1,1,1,1]⟩,⟨[_rY,_rbm,_rca,_rcZ,_ra,_rF,_rf,_rr,_rg,_rbt,_rcH,_re],[1,4072,2970,20000,_wi,8,2036,1,_wb,469,_wa,618]⟩,⟨[_rS,_rcR,_rdc,_rA,_rV,_rcB,_re],[1,8,2,1,1,1,1]⟩,⟨[_rY,_rcc,(_l (_k 5) _v3),(_t _v24 (_k 2)),_ra,_rF,_rf,_rr,_rg,_rbt,_rcH,_re],[1,4072,2970,20000,_wi,8,2036,1,_wb,469,_wa,618]⟩,⟨[_rdf,_rS,(_l (_k 2) _v24),_rA,_rV,_rcB,_re],[2,1,8,1,1,1,1]⟩,⟨[_rY,_rbo,_ra,_rF,_rf,_rr,_rz,_rO,_rV,_re,_rc],[1,1052,1081,8,526,1,6039,521,_wa,8167,990]⟩,⟨[_rY,_rbm,_rC,_rF,_rf,_rr,_rg,_rO,_rV,_re,_rc],[1,1052,7120,8,526,1,6039,521,_wa,2128,990]⟩,⟨[_rY,_ra,_rG,_rF,_rr,_rz,_ry,_rM,_rx,_re,_rc],[2,4450,2712,3408,426,5398,2712,1149,_ws,10706,_wc]⟩,⟨[_rY,_rcC,_ra,_rG,_rk,_rF,_rr,_ry,_rp,_rcD,_re,_rc],[5,55152,8827,9078,_wr,32788,5661,9078,18091,3447,13270,7976]⟩]
-private theorem _H23:FQ.allOkW 0 _L23=true:=by decide +kernel
-private theorem _c23 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L23 i).rs:=FQ.applyCW e 0 _L23 _H23 i
-private abbrev _L24:List FQ.C:=[⟨[_rY,_rcC,_rbi,_ra,_rk,_rF,_rr,_ry,_rbq,_rcD,_re,_rc],[5,55152,18091,8827,_wr,32788,5661,9078,9078,3447,13270,7976]⟩,⟨[_rY,_rek,_rbB,_ra,_rk,_rbc,_rf,_rbC,_rg,_ry,_rbq,_re,_rc],[2,6894,119808,15593,_ws,_ws,3447,1872,9994,1563,1563,1861,_wc]⟩,⟨[_rY,_rcC,_rbR,_ra,_rk,_rbc,_rbS,_rg,_ry,_rbq,_rcD,_re,_rc],[5,55152,362304,26918,_wr,_wr,5661,18091,9078,9078,3447,13270,7976]⟩,⟨[_rY,_rcC,_rC,_rk,_rF,_rr,_rg,_ry,_rbq,_rcD,_re,_rc],[5,55152,26918,_wr,32788,5661,18091,9078,9078,3447,13270,7976]⟩,⟨[_rS,_rcE,_r3,_rt,_rG,_rF,_rA,_rr,_ry,_rM],[1,6,3,4,1,16,3,2,1,1]⟩,⟨[_rS,(_t _v9 (_k 21)),_rG,_rF,_rA,_rr,_ry,_rQ,_re],[5,18,5,48,9,6,5,1,7]⟩,⟨[_rbX,_rS,_rbl,_rc0,_reo,_rbB,_rf,_rbI,_rbC,_rQ],[40,5,3,2,5,256,1,5,4,1]⟩,⟨[_rS,_rcE,_rbR,_rG,_rA,_rbS,_ry,_rQ,_re],[5,18,384,5,9,6,5,1,7]⟩,⟨[_rY,_rc0,_rdN,_rbB,_ra,_rk,_rbc,_rf,_rbC,_rQ,_rp,_re],[5,21298,12505,919744,30410,_wr,_wr,10649,14371,469,49995,1683]⟩,⟨[_rS,_rcE,_rF,_rA,_rr,_ry,_rQ,_rbq,_re],[5,18,48,9,6,5,1,5,7]⟩,⟨[_rY,_rbX,_rcs,_rbB,_ra,_rk,_rbc,_rf,_rbI,_rbC,_rz,_rQ,_rp],[1,20008,5260,312000,3581,_wa,_wa,2630,_wc,4875,1164,594,8835]⟩,⟨[_rY,_rbR,_ra,_rG,_rk,_rbc,_rbS,_ry,_rM,_rp,_re,_rc],[2,27264,4450,2712,_ws,_ws,426,2712,1149,5398,5308,_wc]⟩,⟨[_rY,_rbX,_rcs,_rbB,_ra,_rk,_rbc,_rf,_rbI,_rbC,_rg,_rz,_rb4,_rb5],[1,20008,15952,540096,11228,_wa,_wa,7976,_wc,8439,4677,5322,2970,2970]⟩,⟨[_rY,_rbR,_ra,_rk,_rbc,_rbS,_rg,_ry,_rM,_rbq,_re,_rc],[2,27264,9848,_ws,_ws,426,5398,2712,1149,2712,5308,_wc]⟩,⟨[_rY,_rbX,_rC,_rbB,_rk,_rbc,_rbI,_rbC,_rg,_rM,_rQ,_re],[3,60024,14440,599360,_wj,_wj,7503,9365,3697,6575,467,7028]⟩,⟨[_rY,_rC,_rbR,_rG,_rk,_rbc,_rbS,_rg,_ry,_rM,_re,_rc],[2,9848,27264,2712,_ws,_ws,426,5398,2712,1149,5308,_wc]⟩,⟨[_rbg,_rZ,_rs,_rb,_rl,_rj,_rx,_re,_ro,_rc],[1,2504,2504,_wd,4341,763,_wa,_wk,387,2309]⟩,⟨[_rbg,_ra,_rZ,_rD,_rb,_ru,_rj,_rx,_re,_rn],[1,13577,_wc,_wc,_wd,2973,_wb,_wa,_wk,2032]⟩,⟨[_rbg,_r3,_r0,_rb,_rl,_rj,_rx,_rn,_rc],[7,34993,15593,_wJ,28839,3793,_wu,1935,_wi]⟩,⟨[_rbg,_rH,_rR,_ra,_rf,_r0,_rb,_rj,_rx,_re],[1,4064,2973,_wi,2032,472,_wd,_wb,_wa,2967]⟩,⟨[_rbg,_ra,_rb,_rl,_rp,_rd,_rx,_rn,_rc],[2,5599,4998,1557,9994,9998,_ws,5008,_wc]⟩,⟨[_rbg,_ra,_rb,_rg,_rl,_rB,_rd,_rx,_rc],[2,15593,4998,9994,1557,5008,9998,_ws,_wc]⟩,⟨[_rbg,_ra,_rZ,_rs,_rb,_rq,_rj,_rx,_re,_rc],[1,9613,2504,2504,_wd,3023,6035,_wa,_wk,991]⟩,⟨[_rbg,_r3,_ra,_rb,_rq,_rj,_rx,_rn,_rc],[1,_wk,9613,_wd,519,6035,_wa,2504,991]⟩,⟨[_rbg,_ra,_rb,_rq,_rp,_rd,_rx,_rn,_rc],[1,3578,_wd,519,6035,_wk,_wa,2504,991]⟩,⟨[_rbg,_ra,_rZ,_rs,_rb,_rg,_rq,_rd,_rx,_rc],[1,9613,2504,2504,_wd,6035,3023,_wk,_wa,991]⟩,⟨[_rbg,_ra,_rZ,_rD,_rb,_rg,_rB,_rE,_rd,_rx],[1,_wi,_wc,_wc,_wd,_wb,_wC,2973,_wk,_wa]⟩,⟨[_rbg,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_rx],[1,_wi,_wc,_wd,_wb,_wC,2973,_wk,_wa]⟩,⟨[_rbg,_rZ,_rs,_rb,_rl,_rj,_rm,_re,_ro,_rc],[1,5004,5004,_wd,4341,763,_wa,_wk,387,2309]⟩,⟨[_rbg,_rH,_ra,_rZ,_rf,_rD,_rb,_ru,_rj,_rcg,_rm],[1,9998,13577,1,_wk,1,_wd,2973,_wb,2967,_wa]⟩,⟨[_rbg,_rbm,_ra,_rZ,_rf,_rD,_rb,_ru,_rj,_rm,_re],[1,4064,13577,1,2032,1,_wd,2973,_wb,_wa,2967]⟩,⟨[_rbg,_rH,_ra,_rZ,_rf,_rD,_rb,_ru,_rj,_rE,_rm],[1,9998,16544,1,_wk,1,_wd,6,_wb,2967,_wa]⟩]
-private theorem _H24:FQ.allOkW 0 _L24=true:=by decide +kernel
-private theorem _c24 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L24 i).rs:=FQ.applyCW e 0 _L24 _H24 i
-private abbrev _L25:List FQ.C:=[⟨[_rt,_rZ,_rD,_ru,_rj,_rch],[1,1,1,1,1,1]⟩,⟨[_rbg,_r3,_r0,_rb,_rl,_rj,_rm,_rn,_rc],[7,34993,33093,_wJ,28839,3793,_wu,1935,_wi]⟩,⟨[_rbg,_rH,_rR,_ra,_rf,_r0,_rb,_rj,_rm,_re],[1,4064,2973,_wi,2032,2972,_wd,_wb,_wa,2967]⟩,⟨[_rbg,_ra,_rZ,_rs,_rb,_rq,_rj,_rm,_re,_rc],[1,9613,5004,5004,_wd,3023,6035,_wa,_wk,991]⟩,⟨[_rbg,_r3,_ra,_r0,_rb,_rj,_rm,_rn,_rc],[1,_wk,9613,1981,_wd,6035,_wa,3023,991]⟩,⟨[_rbg,_ra,_rZ,_rs,_rb,_rg,_rd,_rm,_rn,_ro],[1,13577,2972,2972,_wd,_wb,_wk,_wa,2032,2973]⟩,⟨[_rbg,_ra,_rZ,_rD,_rb,_ru,_rp,_rd,_rm,_rn],[1,3578,1,1,_wd,2973,_wb,_wk,_wa,2032]⟩,⟨[_rbg,_ra,_rZ,_rD,_rb,_rg,_rB,_rE,_rd,_rm],[1,_wi,1,1,_wd,_wb,_wC,2973,_wk,_wa]⟩,⟨[_rbg,_ra,_rb,_ru,_rp,_rd,_rm,_rn,_rc],[2,7156,4998,5943,19994,9998,_ws,4065,1]⟩,⟨[_rbg,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_rm],[1,_wi,1,_wd,_wb,_wC,2973,_wk,_wa]⟩,⟨[_rbg,_r3,_rZ,_rs,_rb,_rl,_rj,_ri,_ro,_rc],[1,_wk,4,4,_wd,4341,763,_wa,387,2309]⟩,⟨[_rdM,_rt,_rZ,_rA,_rs,_rl,_rj,_re,_ro],[2,1,1,1,1,1,1,1,1]⟩,⟨[_rbg,_rb6,_rZ,_rf,_rs,_rx,_rb,_rl,_rj,_re,_rc],[7,3870,15593,1935,15593,_wu,_wJ,28839,3793,33058,_wi]⟩,⟨[_rbg,_rk,_rZ,_rbz,_rb,_rl,_rj,_re,_ro,_rc],[1,_wa,5012,2504,_wd,4341,763,_wk,387,2309]⟩,⟨[_rZ,_rs,_rdW],[4,1,1]⟩,⟨[_rZ,_rs,_rD],[2,1,1]⟩,⟨[_rbl,_rb6,_rb9,_rt,_rbJ,_rf,_rci,_rj,_rc],[1,2,3,7,1,1,1,3,1]⟩,⟨[_rbg,_rb6,_rR,_ra,_rf,_rb,_rl,_rj,_ri,_re],[1,8,_wo,_wi,4,_wd,2028,_wb,_wa,4995]⟩,⟨[_rbg,_ra,_rZ,_rD,_rb,_ru,_rj,_ri,_re,_rn],[1,13577,_wo,_wo,_wd,2973,_wb,_wa,_wk,2032]⟩,⟨[_rbg,_r3,_rU,_rb,_rl,_rj,_ri,_rn,_rc],[7,34993,1907,_wJ,28839,3793,_wu,1935,_wi]⟩,⟨[_rbg,_rH,_rR,_ra,_rf,_rb,_rl,_rj,_ri,_re],[1,8,_wo,_wi,4,_wd,2028,_wb,_wa,4995]⟩,⟨[_rbg,_rS,_rZ,_rs,_rb,_rl,_rd,_ri,_ro,_rc],[4,3815,16,16,9996,18127,19996,_wG,22,_wb]⟩,⟨[_rbg,_rC,_rZ,_rs,_rb,_rg,_rl,_rd,_ri,_ro],[1,11545,4,4,_wd,_wb,2032,_wk,_wa,_wC]⟩,⟨[_rbg,_ra,_rZ,_rD,_rb,_rg,_ru,_rd,_ri,_rn],[1,13577,_wo,_wo,_wd,_wb,2973,_wk,_wa,2032]⟩,⟨[_rbg,_rU,_rb,_rl,_rp,_rd,_ri,_rn,_rc],[3,1901,_wp,10734,3793,_wq,_wj,1913,6551]⟩,⟨[_rbg,_rU,_rb,_rg,_rl,_rB,_rd,_ri,_rc],[7,1907,_wJ,3793,28839,1935,34993,_wu,_wi]⟩,⟨[_rbg,_r3,_ra,_rZ,_rs,_rb,_rq,_rj,_ri,_rc],[1,_wk,9613,4,4,_wd,3023,6035,_wa,991]⟩,⟨[_rdM,_rZ,_rA,_rs,_rq,_re],[2,1,1,1,1,1]⟩,⟨[_rbg,_rb6,_ra,_rf,_rx,_rb,_rq,_rj,_re,_rc],[1,5008,9613,2504,_wa,_wd,519,6035,2495,991]⟩,⟨[_rbg,_ra,_rk,_rZ,_rbz,_rb,_rq,_rj,_re,_rc],[1,9613,_wa,5012,2504,_wd,3023,6035,_wk,991]⟩,⟨[_rbg,_rb6,_rR,_ra,_rk,_rbJ,_rf,_rb,_rj,_ri,_re],[1,4064,2973,_wi,2028,2028,2032,_wd,_wb,472,2967]⟩,⟨[_rbg,_r3,_ra,_rb,_rq,_rj,_ri,_rn,_rc],[1,_wk,9613,_wd,3019,6035,_wa,4,991]⟩]
-private theorem _H25:FQ.allOkW 0 _L25=true:=by decide +kernel
-private theorem _c25 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L25 i).rs:=FQ.applyCW e 0 _L25 _H25 i
-private abbrev _L26:List FQ.C:=[⟨[_rbg,_rH,_rR,_ra,_rf,_rU,_rb,_rj,_ri,_re],[1,4064,2973,_wi,2032,2028,_wd,_wb,_wa,2967]⟩,⟨[_rbg,_ra,_rb,_rq,_rp,_rd,_ri,_rn,_rc],[1,3578,_wd,3019,6035,_wk,_wa,4,991]⟩,⟨[_rbg,_ra,_rZ,_rs,_rb,_rq,_rp,_rd,_ri,_rc],[1,3578,4,4,_wd,3023,6035,_wk,_wa,991]⟩,⟨[_rbg,_rS,_rZ,_rs,_rb,_rq,_rl,_rd,_ri,_rc],[4,3793,16,16,9996,22,18105,19996,_wG,_wb]⟩,⟨[_rbg,_rbi,_ra,_rZ,_rs,_rb,_rE,_r6,_rd,_ri],[1,_wb,6551,4,4,_wd,2973,_wC,_wk,_wa]⟩,⟨[(_t _v9 (_k 33)),_rZ,_rA,_rs,_r6,_rd],[2,1,1,1,1,1]⟩,⟨[_rbg,_rel,_ra,_rf,_rx,_rb,_rg,_r6,_rd,_rc],[1,5008,9613,2504,_wa,_wd,6035,519,2495,991]⟩,⟨[_rbg,_ra,_rk,_rZ,_rbz,_rb,_rg,_r6,_rd,_rc],[1,9613,_wa,5012,2504,_wd,6035,3023,_wk,991]⟩,⟨[_rbg,_rel,_ra,_rk,_rbJ,_rf,_rci,_rb,_rg,_rd,_rc],[1,6046,9613,_wa,3019,3023,519,_wd,6035,1976,991]⟩,⟨[_rbg,_rC,_rZ,_rs,_rb,_rg,_rq,_rE,_rd,_ri],[1,_wi,4,4,_wd,_wb,_wC,2973,_wk,_wa]⟩,⟨[_rbg,_ra,_rZ,_rD,_rb,_rg,_rB,_rE,_rd,_ri],[1,_wi,_wo,_wo,_wd,_wb,_wC,2973,_wk,_wa]⟩,⟨[_rbg,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_ri],[1,_wi,_wo,_wd,_wb,_wC,2973,_wk,_wa]⟩,⟨[_rb0,_ra,_rk,_rZ,_rr,_rg,_rz,_rcj,_ro,_rc],[1,9659,_wa,2548,631,6081,2030,626,1557,472]⟩,⟨[_rb0,_ra,_rk,_rZ,_rr,_rg,_rz,_rbM,_rbN,_rc],[2,11533,_ws,7536,1567,5934,4060,3451,1557,_wc]⟩,⟨[_rb0,_ra,_rZ,_rr,_rz,_rO,_rV,_rp,_rn,_rc],[1,1078,8,1,2030,519,_wa,4005,523,991]⟩,⟨[_rb0,_rbi,_ra,_rZ,_rr,_rz,_rO,_rV,_rB,_rc],[1,4005,1078,8,1,2030,519,_wa,523,991]⟩,⟨[_rb0,_rca,_rdV,_ra,_rZ,_rA,_rr,_rg,_rz,_rbt,_rV],[1,2973,936,12488,8,468,1,8437,1562,472,_wa]⟩,⟨[_rb0,_rcv,(_t _v38 (_k 1)),_ra,_rZ,_rf,_rr,_rg,_rz,_rO,(_l (_s _v6 _v7) (_m 64 _v38)),_rc],[1,6046,160000,4560,8,3023,1,982,5053,519,_wa,991]⟩,⟨[_rb0,(_l (_k 1) _v38),_ra,_rZ,_rr,_rg,_rz,_rO,_rV,(_l (_m 64 _v38) (_s _v6 _v7)),_rc],[1,33472,4560,8,1,4005,2030,519,3023,523,991]⟩,⟨[_rb0,_rC,_rZ,_rr,_rg,_rz,_rO,_rV,_rB,_rc],[1,5083,8,1,4005,2030,519,_wa,523,991]⟩,⟨[_rb0,_ra,_rG,_rZ,_rr,_rz,_ry,_rM,_rx,_re,_rc],[6,13346,8122,_wG,1250,16178,8122,3451,_wK,3998,7503]⟩,⟨[_rb0,(_t _v35 (_k 5)),_ra,_rG,_rk,_rZ,_rr,_rg,_rz,_ry,_reB,_rc],[5,441728,16754,9069,_wr,32644,5643,7933,10150,9069,3451,7978]⟩,⟨[(_t _v32 (_k 11)),(_l (_k 5) _v35),(_l (_a (_s _v3 _v0) _v1) (_m 64 _v32)),(_l (_m 128 _v35) (_s (_a (_s _v3 _v0) _v1) (_k 64)))],[64,128,1,1]⟩,⟨[_rS,(_t _v9 (_k 171)),_rG,_rZ,_rA,_rr,_ry,_rQ,_re],[5,18,5,48,9,6,5,1,7]⟩,⟨[_rb0,_rdG,(_l (_k 171) _v9),_rdO,_ra,_rk,_rbJ,_rf,_rdH,_rdP,_rz,_rQ,_rp],[5,800320,26266,12486144,17890,_wr,_wr,13133,12505,24387,29229,2973,20766]⟩,⟨[_rb0,_rdQ,_ra,_rG,_rk,_rbJ,_rdR,_rz,_ry,_rM,_rp,_rc],[6,640000,13346,8122,_wK,_wK,1250,12180,8122,3451,3998,7503]⟩,⟨[_rb0,_rdG,(_l (_k 171) _v9),_rdO,_ra,_rk,_rbJ,_rf,_rdH,_rdP,_rz,_rb4,_rb5,_rP],[1,160064,15956,4323840,6551,_wa,_wa,7978,_wc,8445,_wb,2973,2973,9]⟩,⟨[_rb0,_rdQ,_ra,_rk,_rbJ,_rdR,_rg,_rz,_ry,_rM,_rbq,_rc],[6,640000,17344,_wK,_wK,1250,3998,12180,8122,3451,8122,7503]⟩,⟨[_rb0,_rdG,_rC,_rdO,_rk,_rbJ,_rdH,_rdP,_rz,_rM,_rQ,_rP],[6,960384,21468,9604096,_wK,_wK,15006,18758,7462,13133,941,6600]⟩,⟨[_rb0,_rC,_rdQ,_rG,_rk,_rbJ,_rdR,_rg,_rz,_ry,_rM,_rc],[6,17344,640000,8122,_wK,_wK,1250,3998,12180,8122,3451,7503]⟩,⟨[_rbs,_rH,_ra,_rf,_rb,_ru,_rl,_rj,_rx,_rc,_rh],[2,39996,25061,19998,19998,10,6407,11466,20000,2133,2270]⟩,⟨[_rbs,_rZ,_rs,_rb,_rg,_rl,_rd,_rx,_ro,_rc,_rh],[5,50020,50020,49995,18539,68544,49995,50000,44957,7864,5675]⟩]
-private theorem _H26:FQ.allOkW 0 _L26=true:=by decide +kernel
-private theorem _c26 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L26 i).rs:=FQ.applyCW e 0 _L26 _H26 i
-private abbrev _L27:List FQ.C:=[⟨[_rbs,_rZ,_rD,_rb,_rg,_ru,_rd,_rx,_rn,_rW,_rh],[43,251719,251719,_wR,_wR,240043,_wR,430000,441848,20000,28805]⟩,⟨[_rbs,_ra,_r0,_rb,_rl,_rd,_rx,_rn,_rc,_rh],[4,10011,11466,39996,29993,39996,_wf,28550,_wb,4540]⟩,⟨[_rbs,_rH,_ra,_rf,_rb,_rq,_rj,_rx,_rn,_rc,_rh],[3,59994,59996,_wV,_wV,6397,29993,30000,15,1,3405]⟩,⟨[_rbs,_ra,_rb,_rq,_rp,_rd,_rx,_rn,_rc,_rh],[3,30003,_wV,6397,29993,_wV,30000,30012,1,3405]⟩,⟨[_rbs,_ra,_rb,_rg,_rq,_rB,_rd,_rx,_rc,_rh],[3,59996,_wV,29993,6397,30012,_wV,30000,1,3405]⟩,⟨[_rbs,_rZ,_rs,_rb,_rj,_rm,_re,_rn,_ro,_rW,_rh],[43,418324,418324,_wR,_wR,430000,_wR,441848,240043,20000,28805]⟩,⟨[_rbs,_rH,_rt,_rZ,_rf,_rD,_rb,_ru,_rj,_rm,_re,_rW],[1,15192,28805,1213,7596,1213,_wb,13621,38804,_wG,2403,1135]⟩,⟨[_rbs,_rH,_ra,_rf,_r0,_rb,_rj,_rm,_rn,_rc,_rh],[3,59994,59996,_wV,23603,_wV,29993,30000,6412,1,3405]⟩,⟨[_rbs,_rZ,_rs,_rb,_rg,_rd,_rm,_rn,_ro,_rW,_rh],[43,418324,418324,_wR,_wR,_wR,430000,441848,240043,20000,28805]⟩,⟨[_rbs,_rt,_rZ,_rD,_rb,_rg,_ru,_rd,_rm,_rn,_rW],[1,28805,1213,1213,_wb,38804,13621,_wb,_wG,7596,1135]⟩,⟨[_rbs,_ra,_r0,_rb,_ru,_rp,_rd,_rm,_rn,_rh],[1,10001,7867,_wb,1,_wb,_wb,_wG,12136,1135]⟩,⟨[_rbs,_ra,_r0,_rb,_rg,_rB,_rE,_rd,_rm,_rh],[1,20001,7867,_wb,_wb,12137,1,_wb,_wG,1135]⟩,⟨[_rbs,_rb6,_ra,_rk,_rbJ,_rf,_rb,_rl,_rj,_ri,_rc,_rh],[1,19998,12518,9995,9995,_wb,_wb,3206,5723,5,1069,1135]⟩,⟨[_rbs,_rZ,_rD,_rb,_ru,_rj,_ri,_re,_rn,_rW,_rh],[43,681719,681719,_wR,240043,_wR,430000,_wR,441848,20000,28805]⟩,⟨[_rbs,_rH,_ra,_rf,_rU,_rb,_rl,_rj,_ri,_rc,_rh],[1,19998,12518,_wb,9995,_wb,3206,5723,_wG,1069,1135]⟩,⟨[_rdM,_rt,_rZ,_rA,_rs,_rg,_rl,_rd,_ro],[2,1,1,1,1,1,1,1,1]⟩,⟨[_rbs,_rb6,_rk,_rbJ,_rf,_rb,_rl,_rd,_ri,_ro,_rc,_rh],[4,37078,18523,18523,18539,39996,40004,21457,21477,10011,_wb,4540]⟩,⟨[_rbs,_rZ,_rD,_rb,_rg,_ru,_rd,_ri,_rn,_rW,_rh],[43,681719,681719,_wR,_wR,240043,_wR,430000,441848,20000,28805]⟩,⟨[_rbs,_rU,_rb,_rl,_rd,_ri,_rn,_ro,_rc,_rh],[4,18523,39996,40004,39996,_wf,18539,10011,_wb,4540]⟩,⟨[_rbs,_rb6,_ra,_rk,_rbJ,_rf,_rb,_rq,_rj,_ri,_rc,_rh],[3,59994,59996,29985,29985,_wV,_wV,6412,29993,15,1,3405]⟩,⟨[_rbs,_rH,_ra,_rf,_rU,_rb,_rq,_rj,_ri,_rc,_rh],[3,59994,59996,_wV,29985,_wV,6412,29993,30000,1,3405]⟩,⟨[_rbs,_ra,_rb,_rq,_rp,_rd,_ri,_rn,_rc,_rh],[3,30003,_wV,36397,29993,_wV,30000,12,1,3405]⟩,⟨[_rbs,_ra,_rZ,_rs,_rb,_rq,_rp,_rd,_ri,_rc,_rh],[3,30003,12,12,_wV,36409,29993,_wV,30000,1,3405]⟩,⟨[_rbs,_ra,_rZ,_rs,_rb,_rq,_rl,_rd,_ri,_rc,_rh],[4,10011,16,16,39996,28550,29993,39996,_wf,_wb,4540]⟩,⟨[_rbs,_ra,_rZ,_rs,_rb,_rg,_r6,_rd,_ri,_rc,_rh],[3,59996,12,12,_wV,29993,36409,_wV,30000,1,3405]⟩,⟨[_rbs,_rZ,_rD,_rb,_rg,_rB,_rE,_rd,_ri,_rW,_rh],[31,536131,536131,309969,309969,536255,240043,309969,310000,20001,15184]⟩,⟨[_rbs,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_ri,_rh],[1,20001,12133,_wb,_wb,12137,1,_wb,_wG,1135]⟩,⟨[_rcm,_rt,_rk,_rZ,_rr,_rg,_rcj,_rP,_ro,_rW,_rh],[1,2919,_wG,10048,2506,12918,_wc,2,6397,533,602]⟩,⟨[_rcm,_rk,_rZ,_rr,_rg,_rz,_rbM,_rbN,_rc,_rW,_rh],[118,1180000,1844104,378013,275186,236,803049,377423,226115,25067,108863]⟩,⟨[_rcm,_ra,_rZ,_rr,_rz,_rO,_rV,_rp,_rn,_rc,_rh],[3,3,24,3,6,6397,30000,29987,6409,1,3405]⟩,⟨[_rcm,_rbi,_ra,_rZ,_rr,_rz,_rO,_rV,_rB,_rc,_rh],[3,29987,3,24,3,6,6397,30000,6409,1,3405]⟩,⟨[_rcm,_rbx,_rbm,_rca,(_t _v38 (_k 1)),_ra,_rZ,_rf,_rr,_rz,_rO,(_l (_s _v6 _v7) (_m 64 _v38)),_rh],[1,2139,24272,1,640000,_wM,8,12136,1,12138,2132,_wG,1135]⟩]
-private theorem _H27:FQ.allOkW 0 _L27=true:=by decide +kernel
-private theorem _c27 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L27 i).rs:=FQ.applyCW e 0 _L27 _H27 i
-private abbrev _L28:List FQ.C:=[⟨[_rcm,(_l (_k 1) _v38),_ra,_rZ,_rr,_rg,_rz,_rO,_rV,(_l (_m 64 _v38) (_s _v6 _v7)),_rc,_rh],[3,410176,23581,24,3,29987,6,6397,36409,6409,1,3405]⟩,⟨[_rcm,_rC,_rZ,_rr,_rg,_rz,_rO,_rV,_rB,_rc,_rh],[3,29990,24,3,29987,6,6397,30000,6409,1,3405]⟩,⟨[_rcm,_ra,_rG,_rZ,_rr,_rz,_ry,_rM,_rQ,_rx,_rc,_rh],[10,38654,61356,74800,9350,6706,61356,12656,3343,100000,10665,11350]⟩,⟨[_rcm,(_t _v35 (_k 5)),_ra,_rG,_rk,_rZ,_rr,_rg,_rz,_ry,_reB,_rc,_rh],[5,1742208,15029,36409,50000,132584,22823,1433,10,36409,13611,12138,5675]⟩,⟨[_rcm,_rdG,(_t _v9 (_k 171)),_rt,_rG,_rk,_rbJ,_rA,_rdH,_rg,_ry,_rM,_re,_rW],[2,1435264,84094,216573,_wb,20000,20000,42047,22426,87607,_wb,37241,42043,2270]⟩,⟨[_rcm,_rdG,(_l (_k 171) _v9),_rdO,_rt,_rk,_rbJ,_rf,_rdH,_rdP,_rg,_rQ,_rP,_rW],[5,3588160,103202,53493248,144025,50000,50000,51601,56065,104479,194020,13621,78853,5675]⟩,⟨[_rcm,_rdQ,_ra,_rG,_rk,_rbJ,_rdR,_ry,_rM,_rQ,_rP,_rc,_rh],[12,5744640,47726,72286,120000,120000,11220,72286,17199,3341,6706,12798,13620]⟩,⟨[_rbK,_rH,_ra,_rt,_rf,_rb,_rl,_rx,_rn,_ro,_rh],[1,19994,7870,2,9997,9997,2132,_wb,14,2135,1136]⟩,⟨[_rbK,_rt,_rb,_ru,_rl,_rd,_rx,_rn,_ro,_rh],[1,2,9997,7870,_wM,9997,_wb,2141,2135,1136]⟩,⟨[_rbK,_rH,_ra,_rt,_rf,_rb,_rq,_rx,_rn,_ro,_rh],[1,19994,_wM,2,9997,9997,2132,_wb,14,3,1136]⟩,⟨[_rbK,_ra,_rt,_rb,_ru,_rq,_rd,_rx,_rn,_rh],[1,_wM,2,9997,3,2135,9997,_wb,10008,1136]⟩,⟨[_rbK,_rt,_rZ,_rs,_rb,_rm,_re,_rn,_ro,_rW,_rh],[43,86,378289,378289,429871,_wR,429871,482141,120153,_wM,38846]⟩,⟨[_rbK,_rH,_rt,_rZ,_rf,_rD,_rb,_ru,_rj,_rm,_re,_rW],[1,15198,38848,1224,7599,1224,9997,13635,38846,_wb,2398,1136]⟩,⟨[_rbK,_rH,_ra,_rt,_rf,_r0,_rb,_ru,_rm,_rn,_rh],[1,19994,_wM,2,9997,7864,9997,3,_wb,2146,1136]⟩,⟨[_rbK,_rt,_rZ,_rs,_rb,_rd,_rm,_rn,_ro,_rW,_rh],[43,86,378289,378289,429871,429871,_wR,482141,120153,_wM,38846]⟩,⟨[_rbK,_rt,_rZ,_rD,_rb,_rg,_ru,_rd,_rm,_rn,_rW],[1,38848,1224,1224,9997,38846,13635,9997,_wb,7599,1136]⟩,⟨[_rbK,_ra,_rt,_r0,_rb,_ru,_rd,_rm,_rn,_rh],[1,_wM,2,7864,9997,3,9997,_wb,12143,1136]⟩,⟨[_rbK,_rb6,_ra,_rt,_rk,_rbJ,_rf,_rb,_rl,_ri,_ro,_rh],[1,19994,7856,2,9985,9985,9997,9997,2146,14,2149,1136]⟩,⟨[_rbK,_rt,_rZ,_rD,_rb,_ru,_ri,_re,_rn,_rW,_rh],[43,86,601778,601778,429871,120153,_wR,429871,482141,_wM,38846]⟩,⟨[_rbK,_rH,_ra,_rt,_rf,_rU,_rb,_rl,_ri,_ro,_rh],[1,19994,7856,2,9997,9985,9997,2146,_wb,2149,1136]⟩,⟨[_rbK,_rb6,_rt,_rk,_rbJ,_rf,_rb,_rl,_rd,_ri,_ro,_rh],[1,4282,2,2129,2129,2141,9997,_wM,7856,7870,10005,1136]⟩,⟨[_rbK,_rt,_rZ,_rD,_rb,_ru,_rd,_ri,_rn,_rW,_rh],[43,86,601778,601778,429871,120153,429871,_wR,482141,_wM,38846]⟩,⟨[_rbK,_rt,_rU,_rb,_rl,_rd,_ri,_rn,_ro,_rh],[1,2,2129,9997,_wM,9997,_wb,2141,10005,1136]⟩,⟨[_rbK,_rb6,_ra,_rt,_rk,_rbJ,_rf,_rb,_rq,_ri,_ro,_rh],[1,19994,_wM,2,9985,9985,9997,9997,2146,14,3,1136]⟩,⟨[_rbK,_rH,_ra,_rt,_rf,_rU,_rb,_rq,_ri,_ro,_rh],[1,19994,_wM,2,9997,9985,9997,2146,_wb,3,1136]⟩,⟨[_rbK,_ra,_rt,_rb,_ru,_rq,_rd,_ri,_rn,_rh],[1,_wM,2,9997,3,12134,9997,_wb,9,1136]⟩,⟨[_rc1,_rt,_rk,_rZ,_rr,_rg,_rcj,_rP,_ro,_rW,_rh],[4,51676,39996,40540,10067,51668,10011,12,25596,2132,2412]⟩,⟨[_rc1,_ra,_rt,_rk,_rZ,_rr,_rbM,_rbN,_rP,_rc,_rh],[2,13605,8544,19998,31418,6427,13623,6399,6,2135,2272]⟩,⟨[_rc1,_ra,_rt,_rZ,_rr,_rO,_rV,_rP,_rn,_ro,_rh],[1,3,2,16,2,2132,_wb,3,2144,3,1136]⟩,⟨[_rc1,_ra,_rt,_rG,_rZ,_rr,_ry,_rQ,_rx,_rP,_rc,_rh],[6,18110,25632,41902,45264,5658,41902,4541,59994,9100,6405,6816]⟩,⟨[_rc1,(_t _v35 (_k 5)),_ra,_rt,_rG,_rk,_rZ,_rr,_ry,_reB,_rP,_rc,_rh],[5,1743744,13578,48606,36432,49995,133037,22879,36432,13623,15,12149,5680]⟩,⟨[_rc1,_rdG,_rdO,_rt,_rk,_rbJ,_rdH,_rdP,_rg,_rM,_rQ,_rP,_rW],[1,718272,7178752,73268,_wb,_wb,11223,14021,38846,8605,1006,2015,1136]⟩]
-private theorem _H28:FQ.allOkW 0 _L28=true:=by decide +kernel
-private theorem _c28 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L28 i).rs:=FQ.applyCW e 0 _L28 _H28 i
-private abbrev _L29:List FQ.C:=[⟨[_rc1,_rdQ,_ra,_rt,_rG,_rk,_rbJ,_rdR,_ry,_rQ,_rP,_rc,_rh],[6,2896896,18110,25632,41902,59994,59994,5658,41902,4541,9100,6405,6816]⟩,⟨[_rbn,_ra,_rI,_rs,_rb,_rl,_rx,_re,_ro,_rc,_rh],[1,2880,4483,4483,4469,7122,_wA,4574,2064,1687,909]⟩,⟨[_rbn,_rI,_rD,_rb,_ru,_rj,_rx,_re,_rn,_rW,_rh],[43,175065,175065,192167,201129,290164,192253,196682,166705,16750,22337]⟩,⟨[_rbn,_rH,_ra,_rf,_rU,_rb,_rl,_rj,_rx,_rc,_rh],[1,9148,13729,4574,91,4469,1293,5020,_wA,432,909]⟩,⟨[_rbn,_ra,_rI,_rs,_rb,_rl,_rd,_rx,_ro,_rc,_rh],[1,2880,4483,4483,4469,7122,4574,_wA,2064,1687,909]⟩,⟨[_rbn,_rI,_rD,_rb,_rg,_ru,_rd,_rx,_rn,_rW,_rh],[43,175065,175065,192167,290164,201129,196682,192253,166705,16750,22337]⟩,⟨[_rbn,_ra,_r0,_rb,_rl,_rd,_rx,_rn,_rc,_rh],[1,4944,2419,4469,5058,4574,_wA,2064,1687,909]⟩,⟨[_rbn,_ra,_rI,_rs,_rb,_rl,_rm,_re,_ro,_rc,_rh],[1,2880,8954,8954,4469,7122,_wA,4574,2064,1687,909]⟩,⟨[_rbn,_rH,_rt,_rI,_rf,_rD,_rb,_ru,_rj,_rm,_re,_rW],[1,3598,22337,3756,1799,3756,4469,10911,29085,_wA,2775,909]⟩,⟨[_rbn,_rH,_ra,_rf,_r0,_rb,_rl,_rj,_rm,_rc,_rh],[1,9148,13729,4574,4380,4469,1293,5020,_wA,432,909]⟩,⟨[_rbn,_ra,_rI,_rs,_rb,_rl,_rd,_rm,_ro,_rc,_rh],[1,2880,8954,8954,4469,7122,4574,_wA,2064,1687,909]⟩,⟨[_rbn,_rt,_rI,_rD,_rb,_rg,_ru,_rd,_rm,_rn,_rW],[1,22337,3756,3756,4469,29085,10911,4574,_wA,1799,909]⟩,⟨[_rbn,_ra,_r0,_rb,_ru,_rl,_rd,_rm,_rc,_rh],[1,2880,6890,4469,2064,7122,4574,_wA,1687,909]⟩,⟨[_rbn,_rbo,_ra,_rk,_rcF,_rf,_rb,_rl,_rj,_re,_rc,_rh],[2,17932,26821,8942,8942,8966,8938,2859,9676,182,955,1818]⟩,⟨[_rbn,_rI,_rD,_rb,_ru,_rj,_ri,_re,_rn,_rW,_rh],[43,367318,367318,192167,201129,290164,192253,196682,166705,16750,22337]⟩,⟨[_rbn,_rH,_ra,_rf,_rU,_rb,_rl,_rj,_ri,_rc,_rh],[1,9148,13729,4574,4562,4469,1293,5020,_wA,432,909]⟩,⟨[_rbn,_ra,_rb,_ru,_rl,_rd,_ri,_ro,_rc,_rh],[1,2880,4469,12,7122,4574,_wA,2052,1687,909]⟩,⟨[_rbn,_rH,_ra,_rf,_rb,_rj,_rm,_rx,_rn,_rc,_rh],[1,9148,16746,4574,4469,6744,953,3518,862,1,909]⟩,⟨[_rbn,_rI,_rs,_rb,_rq,_rj,_rm,_re,_rc,_rW,_rh],[59,528286,528286,263671,320724,129960,263789,269866,67043,16746,36885]⟩,⟨[_rbn,_rH,_ra,_rf,_r0,_rb,_rj,_rm,_rn,_rc,_rh],[1,9148,16746,4574,3518,4469,6744,_wA,862,1,909]⟩,⟨[_rbn,_ra,_rb,_rp,_rd,_rm,_rx,_rn,_rc,_rh],[1,_wM,4469,6744,4574,953,3518,5436,1,909]⟩,⟨[_rbn,_ra,_rb,_rg,_rB,_rE,_rd,_rm,_rx,_rh],[1,16753,4469,6748,5438,3,4574,955,3516,909]⟩,⟨[_rbn,_rI,_rs,_rb,_rg,_rq,_rd,_rm,_rc,_rW,_rh],[59,528286,528286,263671,129960,320724,269866,263789,67043,16746,36885]⟩,⟨[_rbn,_ra,_r0,_rb,_ru,_rp,_rd,_rm,_rn,_rh],[1,_wM,3516,4469,3,6748,4574,_wA,5435,909]⟩,⟨[_rbn,_ra,_r0,_rb,_rg,_rB,_rE,_rd,_rm,_rh],[1,16753,3516,4469,6748,5438,3,4574,_wA,909]⟩,⟨[_rbn,_ra,_rI,_rs,_rb,_rq,_rj,_rx,_re,_rc,_rh],[1,16746,4483,4483,4469,5436,6744,_wA,4574,1,909]⟩,⟨[_rbn,_rH,_ra,_rf,_rU,_rb,_rq,_rj,_rx,_rc,_rh],[1,9148,16746,4574,91,4469,862,6744,_wA,1,909]⟩,⟨[_rbn,_rbo,_ra,_rk,_rcF,_rf,_rb,_rq,_rj,_re,_rc,_rh],[1,8966,16746,_wA,_wA,4483,4469,953,6744,91,1,909]⟩,⟨[_rbn,_rH,_ra,_rf,_rU,_rb,_rq,_rj,_ri,_rc,_rh],[1,9148,16746,4574,4562,4469,862,6744,_wA,1,909]⟩,⟨[_rbn,_ra,_rb,_rq,_rp,_rd,_ri,_rn,_rc,_rh],[1,_wM,4469,5424,6744,4574,_wA,12,1,909]⟩,⟨[_rbn,_ra,_rb,_rg,_rq,_rB,_rd,_rx,_rc,_rh],[1,16746,4469,6744,953,4483,4574,_wA,1,909]⟩,⟨[_rbn,_ra,_rI,_rs,_rb,_rq,_rp,_rd,_ri,_rc,_rh],[1,_wM,12,12,4469,5436,6744,4574,_wA,1,909]⟩]
-private theorem _H29:FQ.allOkW 0 _L29=true:=by decide +kernel
-private theorem _c29 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L29 i).rs:=FQ.applyCW e 0 _L29 _H29 i
-private abbrev _L30:List FQ.C:=[⟨[_rbn,_ra,_rI,_rs,_rb,_rl,_rd,_ri,_ro,_rc,_rh],[1,2880,12,12,4469,7122,4574,_wA,2064,1687,909]⟩,⟨[_rbn,_rbi,_ra,_rI,_rs,_rb,_rE,_r6,_rd,_ri,_rh],[1,6748,10005,12,12,4469,3,5438,4574,_wA,909]⟩,⟨[_rbn,_rcX,_ra,_rk,_rcF,_rf,_rb,_rg,_r6,_rd,_rc,_rh],[1,8966,16746,_wA,_wA,4483,4469,6744,953,91,1,909]⟩,⟨[_rbn,_rI,_rD,_rb,_rg,_rB,_rE,_rd,_ri,_rW,_rh],[31,302230,302230,138539,209188,302602,201129,141794,138601,16753,11426]⟩,⟨[_rbn,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_ri,_rh],[1,16753,5426,4469,6748,5438,3,4574,_wA,909]⟩,⟨[_rb7,_rk,_rI,_rr,_rg,_rz,_rcj,_ro,_rc,_rW,_rh],[236,1055156,1087252,267801,242232,1280536,264497,674724,17440,60528,153996]⟩,⟨[_rb7,_ra,_rk,_rI,_rr,_rz,_rbM,_rbN,_rP,_rc,_rh],[2,17145,8942,14154,2887,9676,6107,2859,1176,955,1818]⟩,⟨[_rb7,_ra,_rI,_rr,_rz,_rO,_rV,_rp,_rn,_rc,_rh],[1,5531,16,2,5426,953,_wA,1318,965,1,909]⟩,⟨[_rb7,_ra,_rI,_rr,_rz,_rO,_rV,_rB,_re,_rc,_rh],[1,5531,16,2,6744,953,_wA,965,1318,1,909]⟩,⟨[_rb7,_ra,_rG,_rI,_rr,_rz,_ry,_rM,_rx,_rP,_rc,_rh],[6,45328,14684,20432,2554,4600,14684,6107,26826,27956,2865,5454]⟩,⟨[_rb7,(_t _v42 (_k 5)),_ra,_rG,_rk,_rI,_rr,_rz,_ry,(_l (_s (_a (_s _v3 _v0) _v1) (_k 16)) (_m 32 _v42)),_rP,_rc,_rh],[5,195424,33702,16308,22355,59813,10271,11976,16308,6107,15154,5441,4545]⟩,⟨[(_t _v33 (_k 11)),(_l (_k 5) _v42),_rep,(_l (_m 32 _v42) (_s (_a (_s _v3 _v0) _v1) (_k 16)))],[16,32,1,1]⟩,⟨[_rb7,(_t _v33 (_k 11)),_rC,_rG,_rk,_rI,_rep,_rr,_rz,_ry,_rP,_rc,_rh],[5,97712,33702,16308,22355,59813,6107,10271,11976,16308,15154,5441,4545]⟩,⟨[_rb7,(_l (_k 11) _v33),(_t _v9 (_k 43)),_rt,_rG,_rk,_rI,_rA,_req,_rr,_ry,_rM,_re,_rh],[1,15280,49148,33272,_wM,_wA,119809,24574,955,15535,_wM,10005,19148,909]⟩,⟨[(_l (_k 11) _v33),_rdS,_rS,(_t _v3 (_k 91)),_rc2,_rf,_req,_rc3,_rQ,_rP],[80,2,5,5,512,1,5,4,1,3]⟩,⟨[_rb7,_rS,(_t _v3 (_k 91)),_rc4,_rt,_rG,_rk,_rcF,_rc5,_ry,_rP,_rc,_rh],[1,588,6107,575616,7376,4483,_wA,_wA,4497,4483,5426,3531,909]⟩,⟨[_rb7,_rdS,_rS,(_l (_k 91) _v3),(_t _v33 (_k 12)),_rc2,_rk,_rcF,_rf,_rep,_rc3,_rz,_rP,_rW],[1,3598,18174,10911,42944,572032,_wA,_wA,1799,2684,4469,6748,477,909]⟩,⟨[_rb7,(_t _v33 (_k 12)),_rc4,_ra,_rG,_rk,_rcF,_rep,_rc5,_rz,_ry,_rP,_rc,_rh],[5,97712,1314688,33702,16308,22355,22355,6107,10271,11976,16308,15154,5441,4545]⟩,⟨[_rb7,_rS,(_l (_k 12) _v33),_rc2,_rt,_rk,_rcF,_req,_rc3,_rM,_rQ,_rP,_rW],[3,87255,394896,4048768,19568,13413,13413,24681,31631,9953,4556,25390,2727]⟩,⟨[_rb7,_rc4,_ra,_rG,_rk,_rcF,_rc5,_rz,_ry,_rM,_rP,_rc,_rh],[6,326912,45328,14684,26826,26826,2554,4600,14684,6107,27956,2865,5454]⟩,⟨[_rb7,(_l (_k 11) _v33),_rdS,_rC,_rc2,_rk,_rcF,_rf,_req,_rc3,_rz,_rQ,_rP,_rh],[5,76400,54356,50010,2861696,22355,22355,27178,4775,22357,33740,3,20574,4545]⟩,⟨[_rb7,_rC,_rc4,_rG,_rk,_rcF,_rc5,_rz,_ry,_rM,_rP,_rc,_rh],[6,45328,326912,14684,26826,26826,2554,4600,14684,6107,27956,2865,5454]⟩,⟨[_rbp,_ra,_rF,_rs,_rb,_rl,_rP,_rx,_ro,_rc,_rh],[1,759957,160525,160525,_wS,240045,2700,_wO,108027,44007,_wL]⟩,⟨[_rbp,_rF,_rD,_rb,_rg,_ru,_rP,_rx,_rn,_rW,_rh],[43,10935428,10935428,6901930,7569204,14112489,116100,6902059,3725514,1176030,257332]⟩,⟨[_rbp,_ra,_r0,_rb,_rl,_rP,_rx,_rn,_rc,_rh],[1,867984,52498,_wS,132018,2700,_wO,108027,44007,_wL]⟩,⟨[_rbp,_ra,_rF,_rs,_rb,_rl,_rm,_rP,_ro,_rc,_rh],[1,759957,321038,321038,_wS,240045,_wO,2700,108027,44007,_wL]⟩,⟨[_rbp,_rS,_rF,_rD,_rb,_ru,_rp,_rm,_rP,_rn,_rW],[1,433360,141675,141675,_wS,400011,176028,_wO,2700,62702,_wL]⟩,⟨[_rbp,_rC,_rk,_rbc,_rb,_ru,_rp,_rm,_rP,_rn,_rh],[1,1000002,124997,124997,_wS,3,176028,35516,2700,196038,_wL]⟩,⟨[_rbp,_ra,_rF,_rD,_rb,_rg,_rB,_rE,_rm,_rP,_rW],[1,142679,141675,141675,_wS,176028,462713,400011,_wO,2700,_wL]⟩,⟨[_rbp,_ra,_r0,_rb,_rl,_rm,_rP,_rn,_rc,_rh],[1,867984,213011,_wS,132018,_wO,2700,108027,44007,_wL]⟩,⟨[_rbp,_ra,_rb,_ru,_rl,_ri,_rP,_ro,_rc,_rh],[1,759957,_wS,12,240045,_wO,2700,108015,44007,_wL]⟩,⟨[_rbp,_ra,_rb,_rp,_rm,_rP,_rx,_rn,_rc,_rh],[1,1000002,_wS,176024,35514,2700,124999,196039,1,_wL]⟩]
-private theorem _H30:FQ.allOkW 0 _L30=true:=by decide +kernel
-private theorem _c30 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L30 i).rs:=FQ.applyCW e 0 _L30 _H30 i
-private abbrev _L31:List FQ.C:=[⟨[_rbp,_ra,_rb,_rg,_rB,_rE,_rm,_rP,_rx,_rh],[1,1176033,_wS,176028,196041,3,35516,2700,124997,_wL]⟩,⟨[_rbp,_ra,_rF,_rs,_rb,_rq,_rm,_rP,_rc,_rW,_rh],[2,1053875,642076,642076,321020,392078,321026,5400,88014,22003,44665]⟩,⟨[_rbp,_ra,_r0,_rb,_rp,_rm,_rP,_rn,_rc,_rh],[1,1000002,124999,_wS,176024,_wO,2700,196039,1,_wL]⟩,⟨[_rbp,_ra,_r0,_rb,_rg,_rB,_rE,_rm,_rP,_rh],[1,1176033,124997,_wS,176028,196041,3,_wO,2700,_wL]⟩,⟨[_rbp,_ra,_rb,_rq,_rp,_ri,_rP,_rn,_rc,_rh],[1,1000002,_wS,196027,176024,_wO,2700,12,1,_wL]⟩,⟨[_rbp,_ra,_rb,_rg,_rq,_rB,_rP,_rx,_rc,_rh],[1,1176026,_wS,176024,35514,160525,2700,_wO,1,_wL]⟩,⟨[_rbp,_ra,_rF,_rs,_rb,_rq,_rp,_ri,_rP,_rc,_rh],[1,1000002,12,12,_wS,196039,176024,_wO,2700,1,_wL]⟩,⟨[_rbp,_ra,_rF,_rs,_rb,_rq,_rl,_ri,_rP,_rc,_rh],[1,867984,12,12,_wS,108027,132018,_wO,2700,44007,_wL]⟩,⟨[_rbp,_ra,_rF,_rs,_rb,_rg,_r6,_ri,_rP,_rc,_rh],[1,1176026,12,12,_wS,176024,196039,_wO,2700,1,_wL]⟩,⟨[_rbp,_ra,_rF,_rD,_rb,_rg,_rB,_rE,_ri,_rP,_rW],[1,142679,462701,462701,_wS,176028,462713,400011,_wO,2700,_wL]⟩,⟨[_rbp,_ra,_rU,_rb,_rg,_rB,_rE,_ri,_rP,_rh],[1,1176033,196029,_wS,176028,196041,3,_wO,2700,_wL]⟩,⟨[_rbp,_ra,_rk,_rF,_rr,_rg,_rz,_rcj,_ro,_rW,_rh],[4,3166261,642052,642628,160585,693312,10800,160525,426168,35513,97823]⟩,⟨[_rbp,_ra,_rk,_rF,_rr,_rg,_rz,_rbM,_rbN,_rc,_rh],[1,1049027,_wO,265775,53286,102296,2700,107254,53271,17758,_wL]⟩,⟨[_rbp,_ra,_rF,_rr,_rz,_rO,_rV,_rp,_rn,_rc,_rh],[1,839489,24,3,2700,35514,_wO,173324,35526,1,_wL]⟩,⟨[_rbp,_rbi,_ra,_rF,_rr,_rz,_rO,_rV,_rB,_rc,_rh],[1,173324,839489,24,3,2700,35514,_wO,35526,1,_wL]⟩,⟨[_rbx,_rbm,_rdb,_rf,_rg,_rz,_rO,_rc],[8,2,3,1,3,1,1,1]⟩,⟨[_rbp,_rbx,_rbm,_rca,_rcZ,_ra,_rF,_rf,_rr,_rz,_rO,_rcH,_rh],[1,22710,392076,3,1284104,1000005,24,196038,3,198738,35513,_wO,_wL]⟩,⟨[_rbp,_rcR,_ra,_rF,_rr,_rg,_rz,_rO,_rV,_rcB,_rc,_rh],[1,284208,977287,24,3,173324,2700,35514,196039,35526,1,_wL]⟩,⟨[_rbp,_ra,_rG,_rF,_rr,_ry,_rM,_rQ,_rx,_rP,_rc,_rh],[9,8141803,858215,1262496,157812,858215,236241,28507,1444617,81314,159822,300006]⟩,⟨[_rbp,(_t _v20 (_k 11)),_ra,_rG,_rk,_rF,_ren,_rr,_rg,_rz,_ry,_rc,_rh],[5,1716064,4494357,588117,802565,2186907,214508,373684,82464,13500,588117,196044,166670]⟩,⟨[_rbp,_rbX,_rbl,_rc0,_rbB,_ra,_rk,_rbc,_rf,_rbI,_rbC,_rQ,_rp,_rh],[5,1420640,993699,1960386,51363968,5000010,802565,802565,980193,177580,802562,3,880140,166670]⟩,⟨[_rbp,_rbX,_rcE,_rk,_rF,_rA,_rbI,_rr,_ry,_rM,_rQ,_rbq,_re,_rh],[5,1420640,16567734,802565,42185259,8283867,177580,5373478,5000010,220035,955998,5000010,6358371,166670]⟩,⟨[_rbp,_rbX,_rcs,_rbB,_ra,_rk,_rbc,_rf,_rbI,_rbC,_rz,_rQ,_rP,_rh],[5,1420640,1960386,51363968,5000010,802565,802565,980193,177580,802562,880140,3,113559,166670]⟩,⟨[_rbp,_rbR,_ra,_rG,_rk,_rbc,_rbS,_ry,_rM,_rQ,_rP,_rc,_rh],[9,10099968,8141803,858215,1444617,1444617,157812,858215,236241,28507,81314,159822,300006]⟩,⟨[_rbp,_rC,_rt,_rG,_rk,_rbc,_rr,_ry,_rM,_rP,_rc,_rh],[3,2732939,114028,267067,481539,60707,52604,267067,107254,8100,53274,100002]⟩,⟨[_r5,_rH,_ra,_rf,_rb,_rl,_rj,_rx,_rn,_rc,_rh],[1,4916,7473,2458,4397,1321,2574,4400,1954,1702,1000]⟩,⟨[_r5,_rL,_rs,_rb,_rl,_rj,_rm,_re,_ro,_rc,_rh],[5,44060,44060,21985,31726,626,22000,12290,15938,11571,_ws]⟩,⟨[_rt,_rL,_rD,_ru,_rj,(_l _v3 (_k 2))],[1,1,1,1,1,1]⟩,⟨[_rcg,_rcn],[1,1]⟩,⟨[_r5,_ra,_rk,_r8,_rb,_ru,_rj,_rB,_rm,_re,_rh],[1,15602,996,996,4397,3785,9382,4031,3404,2458,1000]⟩,⟨[_r5,_rL,_rD,_rb,_rj,_rE,_rm,_rcn,_re,_rW,_rh],[31,124220,124220,136307,290842,349979,136400,397392,76198,19387,11613]⟩,⟨[_r5,_ra,_rk,_r8,_rb,_ru,_rj,_rcq,_rm,_re,_rh],[1,11571,996,996,4397,7816,9382,4031,3404,2458,1000]⟩]
-private theorem _H31:FQ.allOkW 0 _L31=true:=by decide +kernel
-private theorem _c31 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L31 i).rs:=FQ.applyCW e 0 _L31 _H31 i
-private abbrev _L32:List FQ.C:=[⟨[_rt,_rL,_rD,_ru,_rj,_rch],[1,1,1,1,1,1]⟩,⟨[_rl,_rcI],[1,1]⟩,⟨[_rt,_ru,_rj,_rcg,_rcG],[1,1,1,1,1]⟩,⟨[_rE,_rcG],[1,1]⟩,⟨[_rt,_rj,_rC],[1,1,1]⟩,⟨[_ra,_rj,_rbx],[1,1,1]⟩,⟨[_r5,_rH,_ra,_rk,_r8,_rf,_rb,_ru,_rj,_rm,_rb8,_rn],[1,4916,15602,996,996,2458,4397,3785,9382,3404,1000,1573]⟩,⟨[_r5,_rH,_ra,_rf,_r0,_rb,_rl,_rm,_rn,_rc,_rh],[2,9832,5937,4916,11374,8794,6503,8800,1334,4691,2000]⟩,⟨[_r5,_rH,_ra,_rf,_rb,_rq,_rj,_rx,_rn,_rc,_rh],[3,14748,31666,7374,13191,2642,13006,_wP,5862,3785,3000]⟩,⟨[_r5,_ra,_rL,_rs,_rb,_rq,_rj,_rm,_re,_rc,_rh],[3,31666,26436,26436,13191,15878,13006,_wP,7374,3785,3000]⟩,⟨[_r5,_rH,_rt,_rL,_rf,_rD,_rb,_rj,_rm,_rcI,_rn,_rW],[1,4916,11613,7004,2458,7004,4397,20995,4400,15785,13358,1000]⟩,⟨[_r5,_rH,_ra,_rf,_r0,_rb,_rj,_rm,_rn,_rc,_rh],[3,14748,31666,7374,10558,13191,13006,_wP,8504,3785,3000]⟩,⟨[_r5,_ra,_rb,_rp,_rd,_rm,_rx,_rn,_rc,_rh],[3,18660,13191,13006,7374,2642,10558,15878,3785,3000]⟩,⟨[_r5,_ra,_rb,_rg,_rB,_rE,_rd,_rm,_rx,_rh],[1,19387,4397,9382,7816,3785,2458,3404,996,1000]⟩,⟨[_r5,_ra,_rL,_rs,_rb,_rg,_rd,_rm,_rn,_rc,_rh],[3,31666,10558,10558,13191,13006,7374,_wP,15878,3785,3000]⟩,⟨[_r5,_rL,_rD,_rb,_rg,_ru,_rd,_rm,(_l _v3 (_k 2)),_rn,_rh],[1,14606,14606,4397,9382,19387,2458,4400,15602,4031,1000]⟩,⟨[_r5,_ra,_rk,_r8,_rb,_ru,_rp,_rd,_rm,_rcn,_rh],[1,6220,996,996,4397,3785,9382,2458,3404,4031,1000]⟩,⟨[_r5,_rL,_rD,_rb,_rp,_rd,_rm,_rcI,_rn,_rW,_rh],[31,49164,49164,136307,290842,76198,136400,237395,322336,10005,20995]⟩,⟨[_r5,_ra,_rk,_r8,_rb,_ru,_rp,_rd,_rm,_rcG,_rh],[1,2189,996,996,4397,7816,9382,2458,3404,4031,1000]⟩,⟨[_r5,_rk,_r8,_rb,_ru,_rp,_rd,_rm,_rC,_rn,_rh],[1,996,996,4397,3785,9382,2458,3404,6220,4031,1000]⟩,⟨[_rp,_rbx],[1,1]⟩,⟨[_r5,_ra,_rk,_r8,_rb,_ru,_rp,_rd,_rm,_rb8,_rn],[1,6220,996,996,4397,3785,9382,2458,3404,1000,4031]⟩,⟨[_r5,_rL,_rD,_rb,_rg,_rB,_rE,_rd,_rm,_rW,_rh],[31,124220,124220,136307,290842,397392,349979,76198,136400,19387,11613]⟩,⟨[_r5,_ra,_r0,_rb,_ru,_rp,_rd,_rm,_rn,_rh],[1,6220,996,4397,3785,9382,2458,4400,4031,1000]⟩,⟨[_r5,_ra,_r0,_rb,_rg,_rB,_rE,_rd,_rm,_rh],[1,19387,996,4397,9382,7816,3785,2458,4400,1000]⟩,⟨[_r5,_rH,_ra,_rf,_rb,_ru,_rl,_ri,_rx,_rc,_rh],[2,9832,4603,4916,8794,1334,7837,2574,6226,4691,2000]⟩,⟨[_r5,_rcv,_ra,_rk,_r8,_rf,_rb,_rl,_ri,_ro,_rc,_rh],[2,9832,4603,4892,4892,4916,8794,7837,3908,1334,4691,2000]⟩,⟨[_r5,_rH,_ra,_rL,_rf,_rD,_rb,_ru,_rj,_ri,_rn,_rh],[1,4916,15602,7804,2458,7804,4397,3785,9382,4400,1573,1000]⟩,⟨[_r5,_rH,_ra,_rf,_rU,_rb,_rl,_ri,_ro,_rc,_rh],[2,9832,4603,4916,4892,8794,7837,8800,1334,4691,2000]⟩,⟨[_r5,_ra,_rb,_rl,_rd,_ri,_rx,_rn,_rc,_rh],[2,5937,8794,6503,4916,2574,6226,6250,4691,2000]⟩,⟨[_r5,_rS,_rL,_rs,_rb,_rl,_rd,_ri,_ro,_rc,_rh],[2,313,24,24,8794,12753,4916,8800,6250,4691,2000]⟩,⟨[_r5,_rC,_rL,_rs,_rb,_rg,_rl,_rd,_ri,_ro,_rh],[1,11571,12,12,4397,9382,4031,2458,4400,7816,1000]⟩]
-private theorem _H32:FQ.allOkW 0 _L32=true:=by decide +kernel
-private theorem _c32 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L32 i).rs:=FQ.applyCW e 0 _L32 _H32 i
-private abbrev _L33:List FQ.C:=[⟨[_r5,_ra,_rL,_rD,_rb,_rg,_ru,_rl,_rd,_ri,_rh],[1,11571,7804,7804,4397,9382,7816,4031,2458,4400,1000]⟩,⟨[_r5,_rU,_rb,_rl,_rd,_ri,_rn,_ro,_rc,_rh],[2,289,8794,12440,4916,8800,313,5937,4691,2000]⟩,⟨[_r5,_rcv,_ra,_rk,_r8,_rf,_rb,_rq,_rj,_ri,_rc,_rh],[3,14748,31666,7338,7338,7374,13191,8504,13006,5862,3785,3000]⟩,⟨[_r5,_rH,_ra,_rf,_rU,_rb,_rq,_rj,_ri,_rc,_rh],[3,14748,31666,7374,7338,13191,8504,13006,_wP,3785,3000]⟩,⟨[_r5,_ra,_rb,_rq,_rp,_rd,_ri,_rn,_rc,_rh],[3,18660,13191,15842,13006,7374,_wP,36,3785,3000]⟩,⟨[_r5,_ra,_rb,_rg,_rq,_rB,_rd,_rx,_rc,_rh],[3,31666,13191,13006,2642,13236,7374,_wP,3785,3000]⟩,⟨[_r5,_ra,_rL,_rs,_rb,_rq,_rp,_rd,_ri,_rc,_rh],[3,18660,36,36,13191,15878,13006,7374,_wP,3785,3000]⟩,⟨[_r5,_ra,_rL,_rs,_rb,_rq,_rl,_rd,_ri,_rc,_rh],[2,5937,24,24,8794,6250,6503,4916,8800,4691,2000]⟩,⟨[_r5,_ra,_rL,_rs,_rb,_rg,_r6,_rd,_ri,_rc,_rh],[3,31666,36,36,13191,13006,15878,7374,_wP,3785,3000]⟩,⟨[_r5,_ra,_rL,_rD,_rb,_rg,_rB,_rE,_rd,_ri,_rh],[1,19387,7804,7804,4397,9382,7816,3785,2458,4400,1000]⟩,⟨[_r5,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_ri,_rh],[1,19387,7804,4397,9382,7816,3785,2458,4400,1000]⟩,⟨[_r5,_ra,_rk,_rL,_rr,_rz,_rbM,_rbN,_re,_rc,_rh],[1,4899,4400,6288,1336,2574,3091,1321,5032,1702,1000]⟩,⟨[_r5,_rk,_rL,_rr,_rg,_rc9,_re,_ro,_rc,_rW,_rh],[59,259600,1829944,261193,308966,260308,145022,155878,61143,9666,49334]⟩,⟨[_r5,_r3,_ra,_rL,_rr,_rO,_rV,_rp,_rn,_rc,_rh],[3,7374,5460,72,9,2642,_wP,13006,2678,3785,3000]⟩,⟨[_r5,_rR,_ra,_rL,_rr,_rbt,_rV,_rp,_re,_rc,_rh],[1,2678,4498,24,3,12,4400,7906,2458,369,1000]⟩,⟨[_r5,_rH,_rC,_rL,_rf,_rr,_rO,_rV,_rp,_re,_rc,_rh],[3,5356,5460,72,2678,9,2642,_wP,13006,4696,3785,3000]⟩,⟨[_r5,_rbm,_rbi,_ra,_rL,_rf,_rr,_rO,_rV,_re,_rc,_rh],[3,5356,13006,5460,72,2678,9,2642,_wP,4696,3785,3000]⟩,⟨[_r5,_rbm,_rca,_rdJ,_ra,_rL,_rf,_rr,_rg,_rz,_rbt,_rcL,_rh],[1,8062,3785,17600,17814,24,4031,3,7809,1573,381,4400,1000]⟩,⟨[_r5,_rcv,(_t _v25 (_k 2)),_ra,_rL,_rf,_rr,_rg,_rz,_rO,_rcL,_rc,_rh],[3,31756,52800,23162,72,15878,9,4502,8504,2642,_wP,3785,3000]⟩,⟨[_r5,(_l (_k 2) _v25),_ra,_rL,_rr,_rg,_rO,_rV,_rda,_re,_rc,_rh],[3,10712,15788,72,9,13006,2642,15878,2678,7374,3785,3000]⟩,⟨[_r5,_rC,_rL,_rr,_rg,_rO,_rV,_rB,_re,_rc,_rh],[3,18466,72,9,13006,2642,_wP,2678,7374,3785,3000]⟩,⟨[_r5,_ra,_rG,_rL,_rr,_ry,_rM,_rQ,_rx,_re,_rc,_rh],[18,64994,46966,44016,5502,46966,11583,2321,79200,39602,30636,18000]⟩,⟨[_r5,_rb1,_r3,_ra,_rG,_rk,_rL,_rr,_rz,_ry,_rb2,_rc,_rh],[5,49456,12796,15222,15878,22000,56168,9771,506,15878,6182,11601,_ws]⟩,⟨[_r5,_rbl,_rdK,_rb3,_ra,_rG,_rk,_r8,_rf,_rbZ,_ry,_rp,_rc,_rh],[1,633,6182,56160,4899,1321,4400,4400,3091,1755,1321,2574,1702,1000]⟩,⟨[_r5,_rb1,_rbW,_ra,_rG,_rk,_r8,_rbO,_ry,_rp,_rb2,_re,_rc,_rh],[5,49456,312672,15222,15878,22000,22000,9771,15878,506,6182,12290,11601,_ws]⟩,⟨[_r5,_rb1,_ra,_rk,_rL,_rr,_rg,_ry,_rbq,_rb2,_re,_rc,_rh],[5,49456,15728,22000,56168,9771,506,15878,15878,6182,12290,11601,_ws]⟩,⟨[_r5,_rb1,_rC,_rG,_rk,_rL,_rr,_rg,_ry,_rb2,_re,_rc,_rh],[5,49456,15728,15878,22000,56168,9771,506,15878,6182,12290,11601,_ws]⟩,⟨[_r5,_rcT,_rdd,_rb3,_ra,_rk,_r8,_rf,_rbZ,_rz,_rQ,_rp,_rh],[5,41072,17020,752288,48120,22000,22000,20536,23509,9008,381,37902,_ws]⟩,⟨[_r5,_rbW,_r3,_ra,_rt,_rG,_rk,_r8,_rbO,_ry,_rM,_rc,_rh],[3,29344,7374,11606,4642,7054,_wP,_wP,917,7054,3091,5106,3000]⟩,⟨[_r5,_rbW,(_t _v23 (_k 22)),_ra,_rG,_rk,_r8,_rez,_rbO,_ry,_rp,_re,_rc,_rh],[5,312672,24728,15222,15878,22000,22000,6182,9771,15878,506,12290,11601,_ws]⟩,⟨[_r5,(_l (_k 22) _v23),_ra,_rG,_rk,_r8,_rcw,_ry,_rM,_rQ,_re,_rc,_rh],[24,22008,89104,60176,105600,105600,5502,60176,18195,3706,51580,38097,24000]⟩,⟨[_r5,_rcT,_rdd,_rbi,_rb3,_ra,_rk,_r8,_rf,_rbZ,_rz,_rb4,_rb5,_rh],[1,9586,3404,7047,165088,10005,4400,4400,4793,5159,2335,381,381,1000]⟩]
-private theorem _H33:FQ.allOkW 0 _L33=true:=by decide +kernel
-private theorem _c33 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L33 i).rs:=FQ.applyCW e 0 _L33 _H33 i
-private abbrev _L34:List FQ.C:=[⟨[_r5,_rbi,_rbW,_ra,_rk,_r8,_rbO,_ry,_rQ,_rbq,_re,_rc,_rh],[9,23166,88032,28636,39600,39600,2751,27344,3091,27344,15940,15318,9000]⟩,⟨[_r5,_rcN,_rbx,_rb3,_ra,_rk,_r8,_rcw,_rbZ,_ry,_rM,_rbq,_re,_rh],[1,13616,6086,135456,6138,4400,4400,3404,4233,82,3867,82,2458,1000]⟩,⟨[_r5,_rbx,_rbW,_ra,_rk,_r8,_rbO,_ry,_rM,_rbq,_re,_rc,_rh],[3,4642,29344,11606,_wP,_wP,917,7054,3091,7054,7374,5106,3000]⟩,⟨[_r5,_rcN,_rC,_rb3,_rt,_rG,_rk,_r8,_rcw,_rbZ,_ry,_rM,_re,_rh],[1,13616,6138,135456,6086,82,4400,4400,3404,4233,82,3867,2458,1000]⟩,⟨[_r5,_rC,_rbW,_rt,_rG,_rk,_r8,_rbO,_ry,_rM,_re,_rc,_rh],[3,11606,29344,4642,7054,_wP,_wP,917,7054,3091,7374,5106,3000]⟩,⟨[_re,_rn,_rbk,(_t _v15 (_k 0))],[1,1,1,2]⟩,⟨[_ra,_r2,_rn,_rbb,_r4,_rbr,_rby,_rcJ,_rcb,_r3],[278,241,142,46,3,108,116,25,184,231]⟩,⟨[_ra,_r2,_re,_rc6,_rbk,_rbw,_r4,_rbr,_rby,_rco,_rcJ,_rdT],[154,65,45,46,-32,46,1,36,100,64,39,92]⟩,⟨[_r2,_rt,_rbb,_rbk,_rbw,_rby,_rco,_rbl,(_l (_k 0) _v18),_rb9],[1,7,1,-1,-1,3,2,1,2,3]⟩,⟨[_ra,_r2,_re,_rbk,_rbw,_r4,_rbr,_rby,_rco,_rcb,_rR,(_t _v18 (_k 1))],[200,65,45,-32,7,1,36,100,64,78,46,14]⟩,⟨[_ra,_r2,_re,_rbk,_rbw,_r4,_rbr,_ru,_rby,_rco,_rcb,(_l (_k 1) _v18)],[154,65,45,-32,-39,1,36,46,100,64,78,78]⟩,⟨[_ra,_r2,_re,_rbb,_rbk,_rbw,_r4,_rbr,_rby,_rco,(_l (_k 0) _v18),(_l (_k 1) _v14)],[278,241,89,46,-142,-25,3,108,116,284,50,234]⟩,⟨[_ra,_r2,_rn,_r4,_rbr,_ru,_rby,_rcJ,_r3],[154,65,32,1,36,46,100,39,77]⟩,⟨[_rbw,_rdI,(_l (_k 0) _v18),(_t _v31 (_k 0))],[-1,1,2,4]⟩,⟨[_rbk,_rco,_rbl,(_e _v0 (_k 0))],[-1,2,1,1]⟩,⟨[_re,_rbk,_rB,_rdU],[1,1,1,2]⟩,⟨[_ra,_r2,_re,_rbk,_r4,_rbr,_ru,_rby,_rcJ,_rcK],[154,65,45,-32,1,36,46,100,39,64]⟩,⟨[_ra,_r2,_rbk,_r4,_rbr,_rby,_rco,_rcJ,_rbl,_rE],[200,65,-78,1,36,100,156,39,1,46]⟩,⟨[_rt,_re,_rbk,_ru,_rby,_rcq,_rdU],[1,1,1,1,1,1,2]⟩,⟨[_rt,_ru,_rby,_rdI,(_l (_k 0) _v31),_rch],[1,1,1,-1,4,1]⟩,⟨[_ra,_r2,_rn,_rbb,_r4,_rbr,_rce,_rl,_rcb,_r3],[25,90,28,25,1,36,11,29,56,77]⟩,⟨[_r2,_re,_rc6,_rbb,_rbw,_r4,_rbr,_rby,_rl,_rcb,_rdT],[447,385,146,122,195,5,180,12,282,390,390]⟩,⟨[_ra,_r2,_re,_r4,_rbr,_rby,_rce,_rl,_rR],[200,65,77,1,36,100,39,32,78]⟩,⟨[_r2,_rc6,_rbb,_r4,_rbr,_rby,_rce,_rl,_r3],[447,146,122,5,180,12,195,282,385]⟩,⟨[_rt,_re,_rc6,_rbk,_rbw,_rby,_rl,_rdT,_rdU],[1,1,1,1,1,1,1,2,2]⟩,⟨[_r2,_re,_rc6,_rbb,_rbL,_rbw,_r4,_rbr,_rby,_rl,(_t _v18 (_k (-1)))],[447,385,146,122,390,195,5,180,12,282,390]⟩,⟨[_r2,_rt,_rbb,_rbk,_rbw,_rby,_rbl,_rcK,(_l (_k (-1)) _v18),_rb9],[1,7,1,-1,-1,3,1,2,2,3]⟩,⟨[_ra,_r2,_re,_rbb,_rbk,_rbw,_r4,_rbr,_rby,_rcK,(_l (_k (-1)) _v18),_rcb],[278,241,89,46,-142,-25,3,108,116,284,50,234]⟩,⟨[_ra,_r2,_re,_rbk,_r4,_rbr,_ru,_rby,_rco,_rce,_rdI,(_l (_k 0) _v31)],[154,65,45,-32,1,36,46,100,64,39,-78,312]⟩,⟨[_ra,_r2,_rbb,_r4,_rbr,_rby,_rce,_rq,_r3],[278,241,46,3,108,116,117,142,231]⟩,⟨[_ra,_r2,_re,_rbb,_rbw,_r4,_rbr,_rby,_rq,_rcb,_rdT],[278,241,231,46,117,3,108,116,142,234,234]⟩,⟨[_ra,_r2,_re,_rbk,_r4,_rbr,_rby,_rco,_rce,_rcb,_rR],[200,65,45,-32,1,36,100,64,7,64,46]⟩]
-private theorem _H34:FQ.allOkW 0 _L34=true:=by decide +kernel
-private theorem _c34 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L34 i).rs:=FQ.applyCW e 0 _L34 _H34 i
-private abbrev _L35:List FQ.C:=[⟨[_re,_rbk,_rbw,_rq,_rdT,_rdU],[1,1,1,1,2,2]⟩,⟨[_ra,_r2,_re,_rbb,_rbL,_rbw,_r4,_rbr,_rby,_rq,(_t _v18 (_k (-1)))],[278,241,231,46,234,117,3,108,116,142,234]⟩,⟨[_ra,_r2,_re,_rbL,_rbk,_r4,_rbr,_rby,_rce,_rcK,_rR],[200,65,45,64,-32,1,36,100,7,64,46]⟩,⟨[_ra,_r2,_rn,_rbb,_r4,_rbr,_rcp,_rcJ,_rcb,_rcf],[162,241,142,46,3,108,231,25,184,116]⟩,⟨[_ra,_r2,_rg,_rbb,_r4,_rbr,_rcp,_rcJ,_rcb,_rB],[278,241,116,46,3,108,231,25,184,142]⟩,⟨[_ra,_r2,_rn,_r4,_rbr,_ru,_rcp,_rcJ,_rcf],[54,65,32,1,36,46,77,39,100]⟩,⟨[_ra,_r2,_rg,_r4,_rbr,_rcp,_rcJ,_rB,_rE],[200,65,100,1,36,77,39,78,46]⟩,⟨[_ra,_r2,_rn,_rbb,_r4,_rbr,_rcp,_rce,_rcb,_rl],[25,90,28,25,1,36,77,11,56,29]⟩,⟨[_ra,_r2,_rbb,_r4,_rbr,_rcp,_rce,_rq,_rcf],[162,241,46,3,108,231,117,142,116]⟩,⟨[_ra,_r2,_rg,_rbb,_r4,_rbr,_rcp,_rcb,_rq,_rB],[278,241,116,46,3,108,231,234,25,117]⟩,⟨[_r2,_rc6,_rbb,_r4,_rbr,_rcp,_rce,_rl,_rcf],[87,34,22,1,36,77,39,54,12]⟩,⟨[_r2,_rc6,_rbb,_rbL,_r4,_rbr,_rcp,_rce,_rl,_rB],[90,25,25,6,1,36,77,36,54,3]⟩,⟨[_ra,_r2,_rbb,_rbL,_r4,_rbr,_rcp,_rq,_rB,_rcf],[162,241,46,234,3,108,231,25,117,116]⟩,⟨[_ra,_r2,_rbb,_rbL,_r4,_rbr,_rcp,_rce,_rB,_rl],[25,90,25,56,1,36,77,11,28,29]⟩,⟨[_ra,_r2,_rg,_rbb,_r4,_rbr,_rcp,_rce,_r6],[278,241,116,46,3,108,231,117,142]⟩,⟨[_ra,_r2,_rn,_rbb,_r4,_rbT,_rz,_rbG,_rbU,_r3],[45,241,25,46,3,9,116,-25,117,347]⟩,⟨[_r2,_rt,_rg,_rbb,_rbk,_rbG,_rco,_rbl,(_t _v3 (_k 0))],[1,7,3,1,-1,-1,2,1,3]⟩,⟨[_re,_rbk,_rbT,_rbU,(_t _v14 (_k 8)),_rS,_rdU],[1,1,1,1,2,1,2]⟩,⟨[_ra,_r2,_re,_rbb,_r4,_rbT,_rbG,_rbU,_rcf,_rer],[20,241,231,46,3,34,-25,142,116,50]⟩,⟨[_ra,_r2,_re,_rbb,_rbk,_rbD,_r4,_rbG,_rcf,_rcK,(_l (_k 7) _v14),_rct],[162,241,89,46,-142,108,3,-25,116,284,234,1728]⟩,⟨[_ra,_r2,_re,_rbb,_rbD,_r4,_rbG,_rbU,(_t _v14 (_k 8)),_rcf,_rcu],[20,241,231,46,-34,3,-25,142,50,116,544]⟩,⟨[_r2,_re,_rbb,_r4,_rbT,_rbU,_rcM,_rcf,_rC],[72,77,7,1,3,39,25,72,40]⟩,⟨[_ra,_r2,_re,_rbb,_r4,_rbT,_rbG,_rbU,_rer,_rbi],[20,241,231,46,3,34,-25,142,50,116]⟩,⟨[_re,_rbk,_rbT,_rbU,_rS,_rer,(_t _v15 (_k 2))],[1,1,1,1,1,2,2]⟩,⟨[_re,_rbk,_rbT,_rbU,_rS,(_t _v14 (_k 6)),(_t _v15 (_k 3))],[1,1,1,1,1,2,2]⟩,⟨[_re,_rbk,_rbT,_rbU,_rS,(_t _v14 (_k 5)),(_t _v15 (_k 4))],[1,1,1,1,1,2,2]⟩,⟨[_ra,_r2,_rg,_re,_rbb,_rbk,_r4,_rbT,_rbG,_rbU,(_l (_k 4) _v15)],[161,241,116,206,46,-25,3,9,-25,117,50]⟩,⟨[_ra,_r2,_re,_rbb,_rbk,_rbD,_r4,_rz,_rbG,(_l (_k 3) _v15),(_l (_k 5) _v14),_rct],[162,241,205,46,-142,108,3,116,-25,284,234,1728]⟩,⟨[_ra,_r2,_re,_rbb,_rbD,_r4,_rz,_rbG,_rbU,(_t _v14 (_k 6)),_rcu],[20,241,347,46,-34,3,116,-25,142,50,544]⟩,⟨[_ra,_r2,_re,_rbb,_rbk,_rbD,_r4,_rz,_rbG,(_l (_k 2) _v15),(_l (_k 6) _v14),_rct],[162,241,205,46,-142,108,3,116,-25,284,234,1728]⟩,⟨[_ra,_r2,_re,_rbb,_rbD,_r4,_rz,_rbG,_rbU,_rer,_rcu],[20,241,347,46,-34,3,116,-25,142,50,544]⟩,⟨[_ra,_r2,_re,_rbb,_rbk,_rbD,_r4,_rbG,_rcK,(_l (_k 7) _v14),_rct,_rbi],[162,241,89,46,-142,108,3,-25,284,234,1728,116]⟩]
-private theorem _H35:FQ.allOkW 0 _L35=true:=by decide +kernel
-private theorem _c35 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L35 i).rs:=FQ.applyCW e 0 _L35 _H35 i
-private abbrev _L36:List FQ.C:=[⟨[_r2,_rbb,_rbk,_rbG,_rbl,_rS,_rcK,_rbx,_rdb],[1,1,-1,-1,1,3,2,4,3]⟩,⟨[_ra,_r2,_rg,_re,_rbk,_rbD,_r4,_rbG,_rcK,(_l (_k 7) _v14),_rct,_rca],[200,65,100,45,-32,36,1,7,64,78,576,46]⟩,⟨[_ra,_r2,_re,_rbb,_rbD,_r4,_rz,_rbG,_rbU,(_t _v14 (_k 8)),_rcu],[20,241,347,46,-34,3,116,-25,142,50,544]⟩,⟨[_r2,_rg,_re,_rbb,_r4,_rbT,_rbU,_rcM,_rC],[72,72,77,7,1,3,39,25,112]⟩,⟨[_ra,_r2,_re,_rbb,_rbk,_rbD,_r4,_rbG,_rco,(_l (_k 8) _v14),_rct,_rcf],[162,241,89,46,-142,108,3,-25,284,234,1728,116]⟩,⟨[_ra,_r2,_rg,_re,_rbb,_rbD,_r4,_rbG,(_l (_k 8) _v14),_rct,_rB],[278,241,116,231,46,108,3,-25,234,1728,142]⟩,⟨[_ra,_r2,_re,_rbb,_rbk,_rbD,_r4,_rbG,_rbU,_rco,_rcu,_rcf],[45,241,206,46,-25,-9,3,-25,117,50,144,116]⟩,⟨[_ra,_r2,_re,_rbb,_rbD,_r4,_rbG,_rbU,_rcu,_rB,_rbi],[45,241,231,46,-9,3,-25,117,144,25,116]⟩,⟨[_ra,_r2,_re,_rbb,_rbk,_rbD,_r4,_rz,_rbG,_rbU,_rcu,_rcK],[45,241,322,46,-25,-9,3,116,-25,117,144,50]⟩,⟨[_r2,_rg,_re,_rbb,_rbD,_r4,_rbG,_rbU,_rcu,_rB,_rC],[241,116,231,46,-9,3,-25,117,144,25,161]⟩,⟨[_ra,_r2,_re,_rbb,_rG,_r4,_rbT,_rbY,_rM,_rQ,_rcb],[548,1521,1346,351,424,18,120,-424,99,20,1404]⟩,⟨[_rt,_rg,_re,_rG,_rbk,_rbT,_rbY,_rM,(_t _v15 (_k 5))],[5,1,3,1,3,2,-1,1,6]⟩,⟨[_ra,_r2,_rt,_rbb,_rG,_rbL,_r4,_rbT,_rbY,_rM,_r3],[196,507,80,117,128,468,6,40,-128,53,462]⟩,⟨[_r2,_rt,_re,_rbb,_rG,_rbk,_rbw,_rbT,_rbY,_rS,(_t _v18 (_k 11)),(_t _v15 (_k 6))],[1,4,5,1,3,5,2,6,-3,3,4,10]⟩,⟨[_ra,_r2,_re,_rbb,_rG,_rbL,_rbk,_rbw,_r4,_rbY,_res,_rcf,(_t _v18 (_k 10))],[108,259,179,64,54,234,-52,11,3,-54,104,44,22]⟩,⟨[_rbw,_rdI,(_l (_k 10) _v18),(_t _v31 (_k 5))],[-1,1,2,4]⟩,⟨[_rbw,_rdI,(_t _v18 (_k 11)),(_l (_k 5) _v31)],[1,-1,2,4]⟩,⟨[_ra,_r2,_rg,_re,_rbb,_rbL,_rbk,_rbw,_r4,_rbY,(_t _v18 (_k 11)),_res,_rc7],[152,259,44,179,64,234,-52,11,3,-54,22,104,-54]⟩,⟨[_rbk,_rbD,_rbw,_rQ,(_l (_k 5) _v15),_rS,_rbl,(_l (_k 11) _v18),_rct,(_t _v3 (_k 12))],[-1,4,-5,1,2,5,3,10,64,5]⟩,⟨[_ra,_r2,_re,_rbL,_rbk,_rbD,_r4,_rQ,(_l (_k 5) _v15),_rcf,_rct,(_l (_k 12) _v3)],[465,325,204,390,-167,208,5,7,334,500,3328,195]⟩,⟨[_ra,_r2,_re,_rbb,_rG,_rbw,_r4,_rbY,_rM,_rQ,(_l (_k 11) _v18),_rcb],[98,246,221,51,64,-15,3,-64,24,5,30,234]⟩,⟨[_ra,_r2,_re,_rbb,_rG,_rbL,_rbD,_r4,_rbY,_rM,_rQ,_rcu],[548,1521,1346,351,424,1404,-120,18,-424,99,20,1920]⟩,⟨[_re,_rbk,_rbT,_rbY,_rQ,_rS,_rc7,(_t _v15 (_k 6))],[7,9,6,-5,1,5,-5,18]⟩,⟨[_ra,_r2,_re,_rbb,_rbL,_rbk,_rbw,_r4,_rbY,_rc7,_rbi,_res,(_t _v18 (_k 13))],[108,259,179,64,234,-52,11,3,-54,-54,44,104,22]⟩,⟨[_ra,_r2,_re,_rbb,_rbL,_rbw,_r4,_rbY,_rQ,_rc7,_rbi,(_l (_k 13) _v18)],[82,246,205,51,234,-15,3,-80,13,-80,96,30]⟩,⟨[_re,_rbk,_rbT,_rbY,_rM,_rS,_rc7,_rbx,(_t _v15 (_k 6))],[3,3,2,-1,1,1,-1,4,6]⟩,⟨[_ra,_r2,_re,_rbL,_rbk,_rbD,_rbw,_r4,_rz,_rbY,(_l (_k 11) _v18),_rc7,_res,_rct],[100,65,53,78,-124,128,-39,1,100,46,78,46,248,2048]⟩,⟨[_ra,_r2,_re,_rbb,_rbL,_rbD,_r4,_rbY,_rM,_rc7,_rbx,_rcu],[196,507,462,117,468,-40,6,-128,53,-128,80,640]⟩,⟨[_r2,_rg,_re,_rbb,_rG,_rbL,_rbw,_r4,_rbT,_rbY,_rC,(_t _v18 (_k 10))],[449,4,385,124,142,390,53,5,104,-142,132,106]⟩,⟨[_r2,_rt,_rbb,_rG,_rbL,_r4,_rbT,_rbY,_rM,_rC,_r3],[507,80,117,128,468,6,40,-128,53,196,462]⟩,⟨[_r2,_re,_rbb,_rbL,_rbk,_rbD,_r4,_rM,_rdI,(_l (_k 5) _v15),_rC,(_l (_k 5) _v31),_rct],[151,98,21,156,-56,72,2,29,-36,112,108,144,1152]⟩,⟨[_r2,_re,_rbb,_rG,_rbL,_rbD,_r4,_rbY,_rM,_rQ,_rC,_rcu],[1521,1346,351,424,1404,-120,18,-424,99,20,548,1920]⟩]
-private theorem _H36:FQ.allOkW 0 _L36=true:=by decide +kernel
-private theorem _c36 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L36 i).rs:=FQ.applyCW e 0 _L36 _H36 i
-private abbrev _L37:List FQ.C:=[⟨[_rbj,_rH,_ra,_rt,_rf,_rb,_ru,_rx,_rn,_ro,_rh],[1,6358,5630,2,_wE,6426,130,6429,3132,4245,_wy]⟩,⟨[_rbj,_ra,_rt,_rb,_ru,_rd,_rx,_rn,_ro,_rh],[1,5630,2,6426,130,_wE,6429,6311,4245,_wy]⟩,⟨[_rbj,_rt,_rbE,_rs,_rb,_rl,_rj,_rm,_re,_ro,_rh],[1,683,12870,12870,6426,6311,681,6429,_wE,10686,_wy]⟩,⟨[_rt,_rbE,_rD,_ru,_rj,_rch],[1,1,1,1,1,1]⟩,⟨[_rbj,_ra,_rt,_rk,_rbH,_rb,_ru,_rB,_rm,_re,_rh],[1,5630,2,2184,2184,6426,4375,6311,4245,_wE,_wy]⟩,⟨[_rbj,_ra,_rt,_rk,_rbH,_rb,_rE,_rm,_rcn,_re,_rh],[1,10005,2,2184,2184,6426,4375,4245,10686,_wE,_wy]⟩,⟨[_rbj,_rt,_rk,_rbH,_rb,_ru,_rj,_rcq,_rm,_re,_rh],[1,683,2184,2184,6426,10686,681,6311,4245,_wE,_wy]⟩,⟨[_rbj,_rH,_ra,_rt,_rk,_rbH,_rf,_rb,_ru,_rl,_rm,_rb8],[1,6358,2498,2,2184,2184,_wE,6426,7507,3132,4245,_wy]⟩,⟨[_rbj,_rH,_ra,_rt,_rf,_r0,_rb,_ru,_rl,_rm,_rh],[1,6358,2498,2,_wE,2184,6426,7507,3132,6429,_wy]⟩,⟨[_rcS,_rt,_rbE,_rA,_rs,_rl,_rj,_re,_ro],[2,1,1,1,1,1,1,1,1]⟩,⟨[_rbj,_rbm,_ra,_rt,_rk,_rbH,_rf,_rb,_rl,_ri,_ro,_rh],[1,6358,2498,2,3167,3167,_wE,6426,3132,3262,7507,_wy]⟩,⟨[_rbj,_rH,_ra,_rt,_rbE,_rf,_rD,_rb,_ru,_ri,_rn,_rh],[1,6358,5630,2,10674,_wE,10674,6426,4375,6429,3132,_wy]⟩,⟨[_rbj,_rH,_ra,_rt,_rf,_rU,_rb,_rl,_ri,_ro,_rh],[1,6358,2498,2,_wE,3167,6426,3132,6429,7507,_wy]⟩,⟨[_rbj,_rt,_rbE,_rs,_rb,_rl,_rd,_rm,_rn,_ro,_rh],[1,2,12189,12189,6426,5630,_wE,6429,681,10005,_wy]⟩,⟨[_rbj,_rt,_rbE,_rD,_rb,_ru,_rd,_rm,_rch,_rn,_rh],[1,2,3446,3446,6426,10005,_wE,6429,5630,6311,_wy]⟩,⟨[_rbj,_ra,_rt,_rk,_rbH,_rb,_ru,_rd,_rm,_rcn,_rh],[1,5630,2,2184,2184,6426,4375,_wE,4245,6311,_wy]⟩,⟨[_rbj,_rt,_rk,_rbH,_rb,_ru,_rd,_rm,_rcG,_rn,_rh],[1,2,2184,2184,6426,10005,_wE,4245,5630,681,_wy]⟩,⟨[_rbj,_rt,_rk,_rbH,_rb,_ru,_rd,_rm,_rC,_rn,_rh],[1,2,2184,2184,6426,4375,_wE,4245,5630,6311,_wy]⟩,⟨[_rbj,_ra,_rk,_rbH,_rb,_rB,_rE,_rd,_rm,_rbx,_rh],[1,10005,2184,2184,6426,10686,4375,_wE,4245,2,_wy]⟩,⟨[_rbj,_ra,_rt,_rk,_rbH,_rb,_ru,_rd,_rm,_rb8,_rn],[1,5630,2,2184,2184,6426,4375,_wE,4245,_wy,6311]⟩,⟨[_rbj,_ra,_rt,_r0,_rb,_ru,_rd,_rm,_rn,_rh],[1,5630,2,2184,6426,4375,_wE,6429,6311,_wy]⟩,⟨[_rcS,_rt,_rbE,_rA,_rs,_rg,_rl,_rd,_ro],[2,1,1,1,1,1,1,1,1]⟩,⟨[_rbj,_rbm,_rt,_rk,_rbH,_rf,_rb,_rl,_rd,_ri,_ro,_rh],[1,1362,2,669,669,681,6426,5630,2498,5760,10005,_wy]⟩,⟨[_rbj,_ra,_rt,_rbE,_rD,_rb,_ru,_rd,_ri,_rn,_rh],[1,5630,2,10674,10674,6426,4375,_wE,6429,6311,_wy]⟩,⟨[_rbj,_rt,_rU,_rb,_rl,_rd,_ri,_rn,_ro,_rh],[1,2,669,6426,5630,_wE,6429,681,10005,_wy]⟩,⟨[_rbj,_rH,_ra,_rt,_rf,_rb,_ru,_rm,_rx,_rn,_rh],[1,6358,5630,2,_wE,6426,4375,4245,2184,3132,_wy]⟩,⟨[_rbj,_ra,_rt,_rbE,_rs,_rb,_rq,_rm,_re,_ro,_rh],[1,5630,2,12870,12870,6426,6311,6429,_wE,4375,_wy]⟩,⟨[_rbj,_rH,_ra,_rt,_rk,_rbH,_rf,_rb,_rm,_rcI,_rn,_rh],[1,6358,10005,2,2184,2184,_wE,6426,4245,4375,7507,_wy]⟩,⟨[_rbj,_rH,_ra,_rt,_rk,_rbH,_rf,_rb,_ru,_rm,_rb8,_rn],[1,6358,5630,2,2184,2184,_wE,6426,4375,4245,_wy,3132]⟩,⟨[_rbj,_rH,_ra,_rt,_rf,_r0,_rb,_ru,_rm,_rn,_rh],[1,6358,5630,2,_wE,2184,6426,4375,6429,3132,_wy]⟩,⟨[_rbj,_ra,_rt,_rbE,_rs,_rb,_rq,_rd,_rm,_ro,_rh],[1,5630,2,12870,12870,6426,6311,_wE,6429,4375,_wy]⟩,⟨[_rbj,_ra,_rt,_rk,_rbH,_rb,_rd,_rm,_rcI,_rn,_rh],[1,10005,2,2184,2184,6426,_wE,4245,4375,10686,_wy]⟩]
-private theorem _H37:FQ.allOkW 0 _L37=true:=by decide +kernel
-private theorem _c37 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L37 i).rs:=FQ.applyCW e 0 _L37 _H37 i
-private abbrev _L38:List FQ.C:=[⟨[_rbj,_rH,_ra,_rt,_rf,_rb,_rq,_ri,_rx,_ro,_rh],[1,6358,5630,2,_wE,6426,3132,3262,3167,4375,_wy]⟩,⟨[_rcS,_rbE,_rA,_rs,_rq,_re],[2,1,1,1,1,1]⟩,⟨[_rbj,_rbm,_ra,_rt,_rk,_rbH,_rf,_rb,_rq,_ri,_ro,_rh],[1,6358,5630,2,3167,3167,_wE,6426,3132,3262,4375,_wy]⟩,⟨[_rbj,_rH,_ra,_rt,_rf,_rU,_rb,_rq,_ri,_ro,_rh],[1,6358,5630,2,_wE,3167,6426,3132,6429,4375,_wy]⟩,⟨[_rbj,_ra,_rt,_rb,_ru,_rq,_rd,_ri,_ro,_rh],[1,5630,2,6426,12,6311,_wE,6429,4363,_wy]⟩,⟨[_rbj,_ra,_rt,_rk,_rbE,_rr,_rcj,_re,_ro,_rc,_rh],[4,22520,2088,25716,26292,6501,6441,12716,15940,520,4376]⟩,⟨[_rbj,_ra,_rt,_rk,_rbE,_rr,_rbM,_rbN,_re,_rc,_rh],[2,7275,16984,12858,19262,4015,8897,3985,6358,4245,2188]⟩,⟨[_rbj,_rH,(_t _v39 (_k 1)),_ra,_rt,_rbE,_rf,_rr,_rV,(_l (_s _v6 _v7) (_m 2 _v39)),_ro,_rc,_rh],[1,6358,6334,2368,522,24,_wE,3,3262,3167,3985,130,_wy]⟩,⟨[(_l (_k 1) _v39),(_t _v3 (_k 0)),_rt,_rg,_rO,_rV,_reC,_rc],[2,3,8,4,1,1,1,1]⟩,⟨[_rbj,(_l (_k 1) _v39),_rS,_r3,_rt,_rbE,_rr,_rO,_rV,_reC,_rc,_rh],[3,8042,6418,9537,17506,72,9,3985,23308,4021,4375,3282]⟩,⟨[(_l (_k 1) _v39),_rS,_rcS,_rA,_rV,_reC,_re],[2,1,2,1,1,1,1]⟩,⟨[_rbj,_rS,_rbm,_rt,_rbE,_rf,_rr,_rO,_rV,_re,_rc,_rh],[3,2397,8042,17506,72,4021,9,3985,19287,5516,4375,3282]⟩,⟨[_rbj,_rcM,_rC,_rt,_rbE,_rr,_rbt,_rV,_re,_rc,_rh],[1,4021,3222,474,24,3,12,6429,_wE,118,_wy]⟩,⟨[_rbj,_ra,_rt,_rG,_rbE,_rr,_ry,_rQ,_rx,_re,_rc,_rh],[18,20990,152856,80350,75552,9444,80350,8897,115722,39428,38205,19692]⟩,⟨[_rbj,(_t _v40 (_k 5)),_r3,_ra,_rt,_rG,_rk,_rbE,_rr,_ry,_reD,_rc,_rh],[5,35588,15895,4842,60254,23308,32145,83743,14486,23308,8897,15061,5470]⟩,⟨[(_t _v40 (_k 5)),_ret,_rt,_rG,_rbE,_rA,_rr,_rg,_ry,_reD,_re,_rc],[8,10,7,3,48,5,6,3,3,2,5,1]⟩,⟨[_rbj,(_t _v40 (_k 5)),(_l (_k 6) _v9),_ra,_rt,_rG,_rk,_rbH,_rf,_ry,_reD,_re,_rc,_rh],[3,9764,14486,7251,30358,9639,19287,19287,7243,9639,2441,2294,7588,3282]⟩,⟨[(_t _v41 (_k 11)),(_l (_k 5) _v40),(_l (_a (_s _v3 _v0) _v1) (_m 2 _v41)),(_l (_m 4 _v40) (_s (_a (_s _v3 _v0) _v1) (_k 2)))],[2,4,1,1]⟩,⟨[_rS,_ret,_r3,_rt,_rG,_rbE,_rA,_rr,_ry,_rM],[1,6,3,4,1,16,3,2,1,1]⟩,⟨[_rS,(_t _v9 (_k 5)),_rG,_rbE,_rA,_rr,_ry,_rQ,_re],[5,18,5,48,9,6,5,1,7]⟩,⟨[(_l (_k 11) _v41),_rS,_rbl,_rcY,(_t _v3 (_k 12)),_reu,_rf,_reE,_rev,_rQ],[10,5,3,2,5,64,1,5,4,1]⟩,⟨[_rS,_ret,(_t _v3 (_k 12)),_rew,_rt,_rG,_rA,_rex,_ry,_re,_rc],[3,2,2,32,4,1,1,2,1,1,1]⟩,⟨[_rbj,_rbl,_rcY,(_l (_k 12) _v3),_reu,_ra,_rt,_rk,_rbH,_rf,_rev,_rQ,_rh],[1,3210,12674,4245,104480,9875,2,6429,6429,6337,6530,26,_wy]⟩,⟨[_rS,_ret,_rew,_rG,_rA,_rex,_ry,_rQ,_re],[5,18,96,5,9,6,5,1,7]⟩,⟨[_rbj,(_l (_k 11) _v41),(_l (_k 6) _v9),_reu,_ra,_rt,_rk,_rbH,_rf,_reE,_rev,_rP,_rc,_rh],[3,7970,46616,308448,16890,17506,19287,19287,23308,3985,19278,13771,4375,3282]⟩,⟨[_rbj,_rew,_ra,_rt,_rG,_rk,_rbH,_rex,_ry,_rQ,_re,_rc,_rh],[18,151104,20990,152856,80350,115722,115722,9444,80350,8897,39428,38205,19692]⟩,⟨[_rbj,(_l (_k 11) _v41),_rC,_reu,_rt,_rG,_rk,_rbH,_reE,_rev,_ry,_rM,_re,_rh],[3,25470,14954,246496,60250,1936,19287,19287,12735,15406,1936,15061,9537,3282]⟩,⟨[_rbj,_rC,_rew,_rt,_rG,_rk,_rbH,_rex,_ry,_rM,_re,_rc,_rh],[6,12928,50368,86540,20852,38574,38574,3148,20852,8897,19074,12735,6564]⟩,⟨[_rbu,_rH,_ra,_rf,_rb,_ru,_rl,_rj,_rx,_rc,_rh],[2,396,245,198,198,10,71,114,200,21,22]⟩,⟨[_rbu,_rbV,_rs,_rb,_rg,_rl,_rd,_rx,_ro,_rc,_rh],[5,520,520,495,191,696,495,500,473,76,55]⟩,⟨[_rbu,_rbV,_rD,_rb,_rg,_ru,_rd,_rx,_rn,_rW,_rh],[43,2503,2503,4257,4257,2443,4257,4300,4532,200,273]⟩,⟨[_rbu,_ra,_r0,_rb,_rl,_rd,_rx,_rn,_rc,_rh],[4,111,114,396,293,396,400,302,99,44]⟩]
-private theorem _H38:FQ.allOkW 0 _L38=true:=by decide +kernel
-private theorem _c38 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L38 i).rs:=FQ.applyCW e 0 _L38 _H38 i
-private abbrev _L39:List FQ.C:=[⟨[_rbu,_rH,_ra,_rf,_rb,_rq,_rj,_rx,_rn,_rc,_rh],[3,594,596,297,297,61,293,300,15,1,33]⟩,⟨[_rbu,_ra,_rb,_rq,_rp,_rd,_rx,_rn,_rc,_rh],[3,303,297,61,293,297,300,312,1,33]⟩,⟨[_rbu,_ra,_rb,_rg,_rq,_rB,_rd,_rx,_rc,_rh],[3,596,297,293,61,312,297,300,1,33]⟩,⟨[_rbu,_rbV,_rs,_rb,_rj,_rm,_re,_rn,_ro,_rW,_rh],[43,4240,4240,4257,4257,4300,4257,4532,2443,200,273]⟩,⟨[_rbu,_rH,_rt,_rbV,_rf,_rD,_rb,_ru,_rj,_rm,_re,_rW],[1,160,273,9,80,9,99,133,372,100,19,11]⟩,⟨[_rbu,_rH,_ra,_rf,_r0,_rb,_rj,_rm,_rn,_rc,_rh],[3,594,596,297,239,297,293,300,76,1,33]⟩,⟨[_rbu,_rbV,_rs,_rb,_rg,_rd,_rm,_rn,_ro,_rW,_rh],[43,4240,4240,4257,4257,4257,4300,4532,2443,200,273]⟩,⟨[_rbu,_rt,_rbV,_rD,_rb,_rg,_ru,_rd,_rm,_rn,_rW],[1,273,9,9,99,372,133,99,100,80,11]⟩,⟨[_rbu,_ra,_r0,_rb,_ru,_rp,_rd,_rm,_rn,_rh],[1,101,79,99,1,99,99,100,124,11]⟩,⟨[_rbu,_ra,_r0,_rb,_rg,_rB,_rE,_rd,_rm,_rh],[1,201,79,99,99,125,1,99,100,11]⟩,⟨[_rbu,_rbV,_rs,_rb,_rl,_rj,_ri,_re,_ro,_rc,_rh],[5,20,20,495,696,191,500,495,473,76,55]⟩,⟨[_rbu,_rbV,_rD,_rb,_ru,_rj,_ri,_re,_rn,_rW,_rh],[43,6803,6803,4257,2443,4257,4300,4257,4532,200,273]⟩,⟨[_rbu,_rH,_ra,_rf,_rU,_rb,_rl,_rj,_ri,_rc,_rh],[1,198,110,99,95,99,38,47,100,13,11]⟩,⟨[_rbu,_rbV,_rs,_rb,_rg,_rl,_rd,_ri,_ro,_rc,_rh],[5,20,20,495,191,696,495,500,473,76,55]⟩,⟨[_rbu,_rbV,_rD,_rb,_rg,_ru,_rd,_ri,_rn,_rW,_rh],[43,6803,6803,4257,4257,2443,4257,4300,4532,200,273]⟩,⟨[_rbu,_rU,_rb,_rl,_rd,_ri,_rn,_ro,_rc,_rh],[4,175,396,404,396,400,191,111,99,44]⟩,⟨[_rbu,_ra,_rbV,_rs,_rb,_rq,_rj,_ri,_re,_rc,_rh],[3,596,12,12,297,373,293,300,297,1,33]⟩,⟨[_rbu,_rH,_ra,_rf,_rU,_rb,_rq,_rj,_ri,_rc,_rh],[3,594,596,297,285,297,76,293,300,1,33]⟩,⟨[_rbu,_ra,_rb,_rq,_rp,_rd,_ri,_rn,_rc,_rh],[3,303,297,361,293,297,300,12,1,33]⟩,⟨[_rbu,_ra,_rbV,_rs,_rb,_rg,_rq,_rd,_ri,_rc,_rh],[3,596,12,12,297,293,373,297,300,1,33]⟩,⟨[_rbu,_rbV,_rD,_rb,_rg,_rB,_rE,_rd,_ri,_rW,_rh],[31,5359,5359,3069,3069,5483,2443,3069,3100,201,140]⟩,⟨[_rbu,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_ri,_rh],[1,201,121,99,99,125,1,99,100,11]⟩,⟨[_rc8,_rt,_rk,_rbV,_rr,_rg,_rcj,_rP,_ro,_rW,_rh],[1,15,100,148,31,114,26,1,61,5,6]⟩,⟨[_rc8,_rk,_rbV,_rr,_rg,_rz,_rbM,_rbN,_rc,_rW,_rh],[118,11800,21712,4189,2560,118,8673,3599,2251,253,1045]⟩,⟨[_rc8,_rbV,_rr,_rg,_rz,_rO,_rV,_rn,_rc,_rW,_rh],[177,1416,177,12422,177,3599,17700,4307,1231,293,1654]⟩,⟨[_rc8,_ra,_rG,_rbV,_rr,_rz,_ry,_rM,_rQ,_rx,_rc,_rh],[10,376,634,880,110,94,634,119,42,1000,105,110]⟩,⟨[_rc8,(_t _v43 (_k 11)),_ra,_rt,_rG,_rk,_rbV,(_l (_a (_s _v3 _v0) _v1) (_m 128 _v43)),_rr,_ry,_rP,_rc,_rh],[5,18816,132,9,373,500,1508,147,251,373,5,126,55]⟩,⟨[_rc8,(_l (_k 11) _v43),(_t _v44 (_k 2)),_rt,_rk,(_l _v8 (_k 128)),(_l (_m 128 _v43) (_a (_s _v3 _v0) _v1)),(_l _v6 (_m 1024 _v44)),_rg,_rM,_rQ,_rP,_rW],[6,83712,825344,3770,600,600,654,806,2232,533,53,112,66]⟩,⟨[_rc8,(_l (_k 2) _v44),_ra,_rG,_rk,(_l _v8 (_k 128)),(_l (_m 1024 _v44) _v6),_ry,_rM,_rQ,_rP,_rc,_rh],[12,135168,470,742,1200,1200,132,742,171,41,94,126,132]⟩,⟨[_rbf,_ra,_rI,_rs,_rb,_rl,_rm,_re,_ro,_rc,_rh],[4,19625,27732,27732,_wQ,20379,_wQ,16896,10006,3459,2608]⟩,⟨[_rbf,_rH,_rt,_rI,_rf,_rD,_rb,_ru,_rj,_rm,_re,_rW],[1,3244,14576,2514,1622,2514,3464,7825,18035,3464,2602,652]⟩,⟨[_rbf,_rH,_ra,_rf,_r0,_rb,_rl,_rj,_rm,_rc,_rh],[2,16896,26873,8448,5418,6928,19,6890,6928,7,1304]⟩]
-private theorem _H39:FQ.allOkW 0 _L39=true:=by decide +kernel
-private theorem _c39 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L39 i).rs:=FQ.applyCW e 0 _L39 _H39 i
-private abbrev _L40:List FQ.C:=[⟨[_rbf,_ra,_rI,_rs,_rb,_rl,_rd,_rm,_ro,_rc,_rh],[4,19625,27732,27732,_wQ,20379,16896,_wQ,10006,3459,2608]⟩,⟨[_rbf,_rt,_rI,_rD,_rb,_rg,_ru,_rd,_rm,_rn,_rW],[1,14576,2514,2514,3464,18035,7825,4224,3464,1622,652]⟩,⟨[_rbf,_ra,_r0,_rb,_rl,_rd,_rm,_rn,_rc,_rh],[4,29631,17726,_wQ,_wN,16896,_wQ,10006,3459,2608]⟩,⟨[_rbf,_r3,_ra,_rI,_rs,_rb,_rl,_ri,_ro,_rc,_rh],[4,16896,19625,20,20,_wQ,20379,_wQ,10006,3459,2608]⟩,⟨[_rbf,_rbo,_ra,_rI,_rf,_rs,_rx,_rb,_rl,_re,_rc,_rh],[4,20012,29631,3870,10006,3870,_wQ,_wQ,_wN,6890,3459,2608]⟩,⟨[_rbf,_ra,_rk,_rI,_rbz,_rb,_rl,_re,_ro,_rc,_rh],[4,19625,_wQ,27772,13876,_wQ,20379,16896,10006,3459,2608]⟩,⟨[_rbf,_rbo,_rb9,_rbF,_ra,_rf,_rl,_rv,_re,_rc,_rh],[4,27752,3870,221696,29631,13876,6503,_wQ,3020,3459,2608]⟩,⟨[_rbf,_rbo,_rR,_ra,_rf,_rb,_rl,_rj,_ri,_re,_rh],[1,10,4226,13461,5,3464,4225,3459,3464,4219,652]⟩,⟨[_rbf,_rI,_rD,_rb,_ru,_rj,_ri,_re,_rn,_rW,_rh],[43,289398,289398,148952,161563,148737,148952,181632,128050,13460,14576]⟩,⟨[_rbf,_rH,_ra,_rf,_rU,_rb,_rl,_rj,_ri,_rc,_rh],[2,16896,26873,8448,8438,6928,19,6890,6928,7,1304]⟩,⟨[_rbf,_ra,_rb,_rl,_rd,_ri,_rn,_ro,_rc,_rh],[4,19645,_wQ,20359,16896,_wQ,20,9986,3459,2608]⟩,⟨[_rbf,_ra,_rI,_rs,_rb,_rq,_rm,_re,_rc,_rW,_rh],[48,34009,332784,332784,166272,203056,166272,202752,41508,_wN,20923]⟩,⟨[_rbf,_rH,_ra,_rf,_r0,_rb,_rj,_rm,_rn,_rc,_rh],[3,25344,40376,12672,8108,_wT,_wN,_wT,19,1,1956]⟩,⟨[_rbf,_ra,_rI,_rs,_rb,_rq,_rd,_rm,_rc,_rW,_rh],[48,34009,332784,332784,166272,203056,202752,166272,41508,_wN,20923]⟩,⟨[_rbf,_ra,_r0,_rb,_ru,_rp,_rd,_rm,_rn,_rh],[1,10001,2702,3464,1,3459,4224,3464,4230,652]⟩,⟨[_rbf,_ra,_r0,_rb,_rg,_rB,_rE,_rd,_rm,_rh],[1,13461,2702,3464,3459,4231,1,4224,3464,652]⟩,⟨[_rbf,_r3,_ra,_rI,_rs,_rb,_rq,_rj,_ri,_rc,_rh],[3,12672,40376,15,15,_wT,12691,_wN,_wT,1,1956]⟩,⟨[_rbf,_rbo,_ra,_rf,_rx,_rb,_rq,_rj,_re,_rc,_rh],[3,20814,40376,10407,_wT,_wT,2284,_wN,2265,1,1956]⟩,⟨[_rbf,_ra,_rk,_rI,_rbz,_rb,_rq,_re,_rc,_rW,_rh],[48,34009,166272,333264,166512,166272,203056,202752,41508,_wN,20923]⟩,⟨[_rbf,_rbo,_rb9,_rbF,_ra,_rf,_rq,_rv,_re,_rc,_rh],[4,27752,_wN,221696,29631,13876,6503,_wQ,3020,3459,2608]⟩,⟨[_rbf,_rbF,_rbo,_ra,_rf,_rq,_rj,_rv,_re,_rc,_rh],[3,166272,20814,40376,10407,2284,_wN,_wT,2265,1,1956]⟩,⟨[_rbf,(_l (_k 0) _v26),_rbl,_rbo,_rN,_ra,_rk,_rf,_rci,_rb,_rj,_reH,_rh],[1,8452,7,10,1,13461,3464,5,762,3464,3459,4226,652]⟩,⟨[_rbf,_rbo,_rR,_rl,_ra,_rf,_rb,_rj,_ri,_re,_rh],[1,10,4226,4225,13461,5,3464,3459,3464,4219,652]⟩,⟨[_rbf,_rH,_ra,_rf,_rU,_rb,_rq,_rj,_ri,_rc,_rh],[3,25344,40376,12672,12657,_wT,19,_wN,_wT,1,1956]⟩,⟨[_rbf,_ra,_rb,_rq,_rp,_rd,_ri,_rn,_rc,_rh],[3,30003,_wT,12676,_wN,12672,_wT,15,1,1956]⟩,⟨[_rbf,_ra,_rI,_rs,_rb,_rq,_rp,_rd,_ri,_rc,_rh],[3,30003,15,15,_wT,12691,_wN,12672,_wT,1,1956]⟩,⟨[_rbf,_ra,_rI,_rs,_rb,_rq,_rl,_rd,_ri,_rc,_rh],[4,29631,20,20,_wQ,10006,_wN,16896,_wQ,3459,2608]⟩,⟨[_rbf,_ra,_rI,_rs,_rb,_rg,_r6,_rd,_ri,_rc,_rh],[3,40376,15,15,_wT,_wN,12691,12672,_wT,1,1956]⟩,⟨[_rbf,_rI,_rD,_rb,_rg,_rB,_rE,_rd,_ri,_rW,_rh],[31,238694,238694,107384,107229,238849,161563,130944,107384,13461,6751]⟩,⟨[_rbf,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_ri,_rh],[1,13461,4226,3464,3459,4231,1,4224,3464,652]⟩,⟨[_rbf,_rk,_rI,_rr,_rg,_rcj,_re,_ro,_rc,_rW,_rh],[236,817504,829304,205851,478452,204671,996864,539024,84468,66016,87856]⟩,⟨[_rbf,_ra,_rk,_rI,_rr,_rbM,_rbN,_re,_rc,_rW,_rh],[16,58539,55424,91392,18352,37232,18272,67584,13836,1935,8497]⟩]
-private theorem _H40:FQ.allOkW 0 _L40=true:=by decide +kernel
-private theorem _c40 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L40 i).rs:=FQ.applyCW e 0 _L40 _H40 i
-private abbrev _L41:List FQ.C:=[⟨[_rbf,_r3,_ra,_rO,_rV,_rp,_rn,_rc,_rh],[3,12672,19611,2284,_wT,_wN,2299,1,1956]⟩,⟨[_rS,_rH,_rbl,_rb9,_rt,_rf,_rO,_rc],[3,2,1,3,4,1,1,1]⟩,⟨[_rbf,_rH,_rbl,_rR,_rbF,_ra,_rf,_rO,_rp,_rv,_rh],[1,8460,6,1,55424,_wM,4230,761,3459,3464,652]⟩,⟨[_rbf,_rcr,_ra,_rO,_rV,_rp,_rT,_re,_rc,_rh],[3,36784,17312,2284,12691,_wN,2299,12672,1,1956]⟩,⟨[_rbf,_rbi,_r3,_ra,_rO,_rV,_rB,_rc,_rh],[3,_wN,12672,19611,2284,_wT,2299,1,1956]⟩,⟨[_rbf,_rbm,_rbi,_rbl,_rbF,_ra,_rf,_rO,_rv,_rc,_rh],[3,25382,_wN,19,166272,30003,12691,2284,_wT,1,1956]⟩,⟨[_rbf,_rbi,_rcr,_ra,_rO,_rV,_rT,_re,_rc,_rh],[3,_wN,36784,17312,2284,12691,2299,12672,1,1956]⟩,⟨[_rbf,_rbm,_rca,_rbF,_ra,_rf,_rg,_rz,_rO,_rv,_rh],[1,8460,1,55424,13455,4230,3453,6,761,3464,652]⟩,⟨[_rbf,_rcr,_ra,_rg,_rO,_rV,_rT,_re,_rc,_rh],[3,36784,27685,_wN,2284,12691,2299,12672,1,1956]⟩,⟨[_rbf,_rC,_rg,_rO,_rV,_re,_rn,_rc,_rh],[3,29984,_wN,2284,_wT,12672,2299,1,1956]⟩,⟨[_rbf,_ra,_rG,_rI,_rr,_ry,_rM,_rQ,_rx,_re,_rc,_rh],[36,283994,76042,106944,13368,76042,17415,3503,124704,145058,13716,23472]⟩,⟨[_rbf,_ra,_rG,_rk,_rI,_rr,_rg,_ry,_reA,_re,_rc,_rh],[5,37681,12691,17320,5290,8062,367,12691,4654,21120,4232,3260]⟩,⟨[_rS,(_t _v9 (_k 43)),_rG,_rI,_rA,_rr,_ry,_rQ,_re],[5,18,5,48,9,6,5,1,7]⟩,⟨[_rbf,_rS,_rdS,_rc2,_rk,_rf,_rc3,_rz,_rQ,_rp,_rcz,_rcA,_rW],[4,72140,25496,991872,_wQ,12748,7749,8372,6260,5464,23912,31147,2608]⟩,⟨[_rbf,_rS,_rc4,_rG,_rk,_rc5,_ry,_rM,_rQ,_rcz,_rcA,_re,_rW],[36,692246,863616,42986,124704,6747,42986,31131,58711,215208,280323,34642,23472]⟩,⟨[_rbf,_rS,_rdS,_rc2,_rk,_rf,_rc3,_rz,_rb4,_rb5,_rP,_rcz,_rcA,_rW],[4,40840,138176,5799552,_wQ,69088,45309,13836,31300,31300,38356,23912,31147,2608]⟩,⟨[_rbf,_rS,_rc4,_rk,_rc5,_ry,_rM,_rQ,_rbq,_rcz,_rcA,_re,_rW],[36,692246,863616,124704,6747,42986,31131,58711,42986,215208,280323,34642,23472]⟩,⟨[_rbf,_ra,_rG,_rk,_rI,_ry,_rM,_rQ,_rem,_re,_rc,_rh],[36,283994,76042,124704,89184,76042,17415,3503,13368,145058,13716,23472]⟩,⟨[_rbf,_rC,_rc2,_rt,_rG,_rk,_rc3,_ry,_rM,_rcz,_rcA,_re,_rh],[12,103096,45952,26204,16916,41568,359,16916,16928,9144,7377,50688,7824]⟩,⟨[_rbf,_rc4,_rt,_rk,_rc5,_rg,_rM,_rQ,_rcz,_rcA,_re,_rW],[12,287872,302392,41568,2249,216420,31870,12406,71736,93441,25876,7824]⟩,⟨[_rbf,_rC,_rG,_rk,_rI,_ry,_rM,_rQ,_rem,_re,_rc,_rh],[36,283994,76042,124704,89184,76042,17415,3503,13368,145058,13716,23472]⟩,⟨[_r1,_rH,_ra,_rf,_rb,_rl,_rj,_rx,_rn,_rc,_rh],[2,1052,1461,526,1028,311,546,1030,514,363,44]⟩,⟨[_r1,_rL,_rs,_rb,_rl,_rj,_rm,_re,_ro,_rc,_rh],[5,5175,5175,2570,3588,523,2575,1315,2179,1118,110]⟩,⟨[_r1,_ra,_rk,_r8,_rb,_ru,_rj,_rB,_rm,_re,_rh],[1,1612,152,152,514,389,999,494,363,263,22]⟩,⟨[_r1,_ra,_rL,_rD,_rb,_rj,_rE,_rm,_rcn,_re,_rW],[1,1319,24,24,514,999,653,515,1059,263,22]⟩,⟨[_r1,_ra,_rk,_r8,_rb,_ru,_rj,_rcq,_rm,_re,_rh],[1,1118,152,152,514,883,999,494,363,263,22]⟩,⟨[_r1,_ra,_rk,_r8,_rb,_ru,_rj,_rB,_rm,_rb8,_re],[1,1612,152,152,514,389,999,494,363,22,263]⟩,⟨[_r1,_ra,_rk,_r8,_rb,_ru,_rj,_rcq,_rm,_rb8,_re],[1,1118,152,152,514,883,999,494,363,22,263]⟩,⟨[_r1,_rH,_ra,_rL,_rf,_rD,_rb,_ru,_rj,_rm,_rey,_rn],[1,526,1172,288,263,288,514,829,999,515,22,231]⟩,⟨[_r1,_rH,_ra,_rf,_r0,_rb,_rl,_rm,_rn,_rc,_rh],[4,2104,1011,1052,2606,2056,1441,2060,482,999,88]⟩,⟨[_r1,_rH,_ra,_rf,_rb,_rq,_rj,_rx,_rn,_rc,_rh],[3,1578,3280,789,1542,311,1441,1545,771,389,66]⟩,⟨[_r1,_ra,_rL,_rs,_rb,_rq,_rj,_rm,_re,_rc,_rh],[3,3280,3105,3105,1542,1871,1441,1545,789,389,66]⟩]
-private theorem _H41:FQ.allOkW 0 _L41=true:=by decide +kernel
-private theorem _c41 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L41 i).rs:=FQ.applyCW e 0 _L41 _H41 i
-private abbrev _L42:List FQ.C:=[⟨[_r1,_rH,_ra,_rL,_rf,_rD,_rb,_rj,_rm,_rcI,_rn,_rW],[1,526,1319,24,263,24,514,999,515,653,796,22]⟩,⟨[_r1,_rH,_ra,_rf,_r0,_rb,_rj,_rm,_rn,_rc,_rh],[3,1578,3280,789,1234,1542,1441,1545,1082,389,66]⟩,⟨[_r1,_ra,_rb,_rp,_rd,_rm,_rx,_rn,_rc,_rh],[3,1839,1542,1441,789,311,1234,1871,389,66]⟩,⟨[_r1,_ra,_rb,_rg,_rB,_rE,_rd,_rm,_rx,_rh],[1,2001,514,999,883,389,263,363,152,22]⟩,⟨[_r1,_ra,_rL,_rs,_rb,_rg,_rd,_rm,_rn,_rc,_rh],[3,3280,1234,1234,1542,1441,789,1545,1871,389,66]⟩,⟨[_rt,_rL,_rD,_rg,_ru,_rch],[1,1,1,1,1,1]⟩,⟨[_r1,_ra,_rk,_r8,_rb,_ru,_rp,_rd,_rB,_rm,_rh],[1,613,152,152,514,389,999,263,494,363,22]⟩,⟨[_r1,_ra,_rL,_rD,_rb,_rp,_rd,_rE,_rm,_rcn,_rW],[1,320,24,24,514,999,263,653,515,1059,22]⟩,⟨[_r1,_ra,_rk,_r8,_rb,_ru,_rp,_rd,_rcq,_rm,_rh],[1,119,152,152,514,883,999,263,494,363,22]⟩,⟨[_r1,_rL,_rD,_rb,_rg,_ru,_rd,_rch,_rm,_rcn,_rh],[1,1460,1460,514,999,2001,263,1612,515,494,22]⟩,⟨[_r1,_ra,_rL,_rD,_rb,_rp,_rd,_rm,_rcI,_rn,_rW],[1,320,24,24,514,999,263,515,653,1059,22]⟩,⟨[_r1,_rk,_r8,_rb,_ru,_rp,_rd,_rcg,_rm,_rcG,_rh],[1,152,152,514,1002,999,263,119,363,613,22]⟩,⟨[_r1,_rk,_r8,_rb,_ru,_rp,_rd,_rm,_rC,_rn,_rh],[1,152,152,514,389,999,263,363,613,494,22]⟩,⟨[_r1,_ra,_rk,_r8,_rb,_ru,_rp,_rd,_rB,_rm,_rb8],[1,613,152,152,514,389,999,263,494,363,22]⟩,⟨[_r1,_ra,_rb,_rp,_rd,_rE,_rm,_rb8,_rcn,_rW],[1,413,514,999,263,617,515,3,1035,19]⟩,⟨[_r1,_ra,_rk,_r8,_rb,_ru,_rp,_rd,_rcq,_rm,_rb8],[1,119,152,152,514,883,999,263,494,363,22]⟩,⟨[_r1,_rL,_rD,_rb,_rg,_ru,_rd,_rch,_rm,_rb8,_rcn],[1,1460,1460,514,999,2001,263,1612,515,22,494]⟩,⟨[_r1,_rk,_r8,_rb,_ru,_rp,_rd,_rcg,_rm,_rb8,_rcG],[1,152,152,514,1002,999,263,119,363,22,613]⟩,⟨[_r1,_rk,_r8,_rb,_ru,_rp,_rd,_rm,_rb8,_rC,_rn],[1,152,152,514,389,999,263,363,22,613,494]⟩,⟨[_r1,_ra,_rL,_rD,_rb,_ru,_rp,_rd,_rm,_rey,_rn],[1,173,288,288,514,829,999,263,515,22,494]⟩,⟨[_r1,_ra,_rL,_rD,_rb,_rg,_rB,_rE,_rd,_rm,_rW],[1,1319,24,24,514,999,1059,653,263,515,22]⟩,⟨[_r1,_ra,_r0,_rb,_ru,_rp,_rd,_rm,_rn,_rh],[1,613,152,514,389,999,263,515,494,22]⟩,⟨[_r1,_ra,_r0,_rb,_rg,_rB,_rE,_rd,_rm,_rh],[1,2001,152,514,999,883,389,263,515,22]⟩,⟨[_r1,_rH,_ra,_rf,_rb,_rl,_ri,_rx,_rn,_rc,_rh],[4,2104,1011,1052,2056,1441,546,1514,482,999,88]⟩,⟨[_r1,_rcv,_ra,_rk,_r8,_rf,_rb,_rl,_ri,_ro,_rc,_rh],[4,2104,529,1032,1032,1052,2056,1923,1028,482,999,88]⟩,⟨[_r1,_rH,_ra,_rL,_rf,_rD,_rb,_ru,_rj,_ri,_rn,_rh],[1,526,1612,878,263,878,514,389,999,515,231,22]⟩,⟨[_r1,_rH,_ra,_rf,_rU,_rb,_rl,_ri,_ro,_rc,_rh],[4,2104,529,1052,1032,2056,1923,2060,482,999,88]⟩,⟨[_r1,_ra,_rb,_rl,_rd,_ri,_rx,_rn,_rc,_rh],[4,1011,2056,1441,1052,546,1514,1534,999,88]⟩,⟨[_r1,_rS,_rL,_rs,_rb,_rl,_rd,_ri,_ro,_rc,_rh],[4,523,20,20,2056,2975,1052,2060,1534,999,88]⟩,⟨[_r1,_rC,_rL,_rs,_rb,_rg,_rl,_rd,_ri,_ro,_rh],[1,1118,5,5,514,999,494,263,515,883,22]⟩,⟨[_r1,_ra,_rL,_rD,_rb,_rg,_ru,_rl,_rd,_ri,_rh],[1,1118,878,878,514,999,883,494,263,515,22]⟩,⟨[_r1,_rU,_rb,_rl,_rd,_ri,_rn,_ro,_rc,_rh],[4,503,2056,2452,1052,2060,523,1011,999,88]⟩]
-private theorem _H42:FQ.allOkW 0 _L42=true:=by decide +kernel
-private theorem _c42 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L42 i).rs:=FQ.applyCW e 0 _L42 _H42 i
-private abbrev _L43:List FQ.C:=[⟨[_r1,_rcv,_ra,_rk,_r8,_rf,_rb,_rq,_rj,_ri,_rc,_rh],[3,1578,3280,774,774,789,1542,1082,1441,771,389,66]⟩,⟨[_r1,_rH,_ra,_rf,_rU,_rb,_rq,_rj,_ri,_rc,_rh],[3,1578,3280,789,774,1542,1082,1441,1545,389,66]⟩,⟨[_r1,_ra,_rb,_rq,_rp,_rd,_ri,_rn,_rc,_rh],[3,1839,1542,1856,1441,789,1545,15,389,66]⟩,⟨[_r1,_ra,_rb,_rg,_rq,_rB,_rd,_rx,_rc,_rh],[3,3280,1542,1441,311,1560,789,1545,389,66]⟩,⟨[_r1,_ra,_rL,_rs,_rb,_rq,_rp,_rd,_ri,_rc,_rh],[3,1839,15,15,1542,1871,1441,789,1545,389,66]⟩,⟨[_r1,_ra,_rL,_rs,_rb,_rq,_rl,_rd,_ri,_rc,_rh],[4,1011,20,20,2056,1534,1441,1052,2060,999,88]⟩,⟨[_r1,_ra,_rL,_rs,_rb,_rg,_r6,_rd,_ri,_rc,_rh],[3,3280,15,15,1542,1441,1871,789,1545,389,66]⟩,⟨[_r1,_ra,_rL,_rD,_rb,_rg,_rB,_rE,_rd,_ri,_rh],[1,2001,878,878,514,999,883,389,263,515,22]⟩,⟨[_r1,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_ri,_rh],[1,2001,878,514,999,883,389,263,515,22]⟩,⟨[_r1,_ra,_rk,_rL,_rr,_rz,_rbM,_rbN,_re,_rc,_rh],[2,915,1030,1554,323,546,729,311,1072,363,44]⟩,⟨[_r1,_rk,_rL,_rr,_rg,_rc9,_re,_ro,_rc,_rW,_rh],[59,30385,217887,31034,36997,30680,15517,18349,5486,988,310]⟩,⟨[_r1,_r3,_ra,_rL,_rr,_rO,_rV,_rp,_rn,_rc,_rh],[3,789,294,24,3,311,1545,1441,326,389,66]⟩,⟨[_r1,_rR,_ra,_rL,_rr,_rbt,_rV,_rp,_re,_rc,_rh],[1,326,424,8,1,5,515,915,263,21,22]⟩,⟨[_r1,_rcM,_rC,_rL,_rr,_rbt,_rV,_rp,_re,_rc,_rh],[1,326,424,8,1,5,515,915,263,21,22]⟩,⟨[_r1,_rbm,_rbi,_ra,_rL,_rf,_rr,_rO,_rV,_re,_rc,_rh],[3,652,1441,294,24,326,3,311,1545,463,389,66]⟩,⟨[_r1,_rbm,_rca,_rdJ,_ra,_rL,_rf,_rr,_rz,_rbt,_rcL,_re,_rh],[1,988,389,2060,1002,8,494,1,999,26,515,768,22]⟩,⟨[_r1,_rcv,(_t _v25 (_k 2)),_ra,_rL,_rf,_rr,_rg,_rz,_rO,_rcL,_rc,_rh],[3,3742,6180,2198,24,1871,3,359,1082,311,1545,389,66]⟩,⟨[_r1,(_l (_k 2) _v25),_ra,_rL,_rr,_rg,_rO,_rV,_rda,_re,_rc,_rh],[3,1304,1409,24,3,1441,311,1871,326,789,389,66]⟩,⟨[_r1,_rC,_rL,_rr,_rg,_rO,_rV,_rB,_re,_rc,_rh],[3,1735,24,3,1441,311,1545,326,789,389,66]⟩,⟨[_r1,_ra,_rG,_rL,_rr,_ry,_rM,_rQ,_rx,_re,_rc,_rh],[4,1202,1250,1280,160,1250,273,71,2060,910,726,88]⟩,⟨[_r1,_rb1,_r3,_ra,_rt,_rG,_rk,_rL,_rr,_ry,_rb2,_rc,_rh],[5,5832,1315,1194,93,1871,2575,6801,1172,1871,729,1272,110]⟩,⟨[_r1,_rb1,_rdK,_ra,_rG,_rk,_r8,_rf,_ry,_rp,_rb2,_re,_rc,_rh],[3,1624,1172,1068,771,1545,1545,586,771,413,203,203,646,66]⟩,⟨[_r1,_rb1,_rdK,_ra,_rk,_rf,_rr,_rg,_ry,_rbq,_rb2,_re,_rc,_rh],[16,11408,4534,6697,8240,2267,1030,1516,4627,4627,1426,1941,3617,352]⟩,⟨[_r1,_rb1,_rC,_rt,_rG,_rk,_rL,_rr,_ry,_rb2,_re,_rc,_rh],[5,5832,1194,93,1871,2575,6801,1172,1871,729,1315,1272,110]⟩,⟨[_r1,_rcT,_rdd,_rb3,_ra,_rk,_r8,_rf,_rbZ,_rz,_rQ,_rp,_rh],[5,4992,1815,85568,4880,2575,2575,2496,2674,1233,26,3762,110]⟩,⟨[_r1,_rbW,_ra,_rG,_rk,_r8,_rbO,_ry,_rM,_rQ,_re,_rc,_rh],[4,5120,1202,1250,2060,2060,160,1250,273,71,910,726,88]⟩,⟨[_r1,_rcT,_rdd,_rbi,_rb3,_ra,_rk,_r8,_rf,_rbZ,_rz,_rb4,_rb5,_rh],[1,1092,363,716,18112,1002,515,515,546,566,283,26,26,22]⟩,⟨[_r1,_rbi,_rbW,_ra,_rk,_r8,_rbO,_ry,_rQ,_rbq,_re,_rc,_rh],[2,546,2560,510,1030,1030,80,716,81,716,364,363,44]⟩,⟨[_r1,_rcN,_rbx,_rb3,_ra,_rk,_r8,_rcw,_rbZ,_ry,_rM,_rbq,_re,_rh],[1,1452,697,14208,578,515,515,363,444,35,424,35,263,22]⟩,⟨[_r1,_rbx,_rbW,_ra,_rk,_r8,_rbO,_ry,_rM,_rbq,_re,_rc,_rh],[2,426,2560,672,1030,1030,80,554,243,554,526,363,44]⟩,⟨[_r1,_rcN,_rC,_rb3,_rt,_rG,_rk,_r8,_rcw,_rbZ,_ry,_rM,_re,_rh],[1,1452,578,14208,697,35,515,515,363,444,35,424,263,22]⟩,⟨[_r1,_rC,_rbW,_rt,_rG,_rk,_r8,_rbO,_ry,_rM,_re,_rc,_rh],[2,672,2560,426,554,1030,1030,80,554,243,526,363,44]⟩]
-private theorem _H43:FQ.allOkW 0 _L43=true:=by decide +kernel
-private theorem _c43 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L43 i).rs:=FQ.applyCW e 0 _L43 _H43 i
-private abbrev _L44:List FQ.C:=[⟨[_r7,_rH,_ra,_rf,_rb,_rl,_rj,_rx,_rn,_rc,_rh],[1,46430,73486,_wv,_wz,13356,25903,_wH,19353,17473,521]⟩,⟨[_r7,_rF,_rs,_rb,_rl,_rj,_rm,_re,_ro,_rc,_rh],[5,425655,425655,212810,310538,5843,212815,116075,151004,118283,2605]⟩,⟨[_r7,_ra,_rk,_rbc,_rb,_ru,_rj,_rB,_rm,_re,_rW],[1,134331,3449,3449,_wz,45315,_wF,36367,39114,_wv,521]⟩,⟨[_r7,_ra,_rk,_rbc,_rb,_rj,_rE,_rm,_rcn,_re,_rW],[1,179646,3449,3449,_wz,_wF,45315,39114,81682,_wv,521]⟩,⟨[_r7,_ra,_rk,_rbc,_rb,_ru,_rj,_rcq,_rm,_re,_rW],[1,97964,3449,3449,_wz,81682,_wF,36367,39114,_wv,521]⟩,⟨[_r7,_rH,_ra,_rF,_rf,_rD,_rb,_ru,_rj,_rm,_rey,_rn],[1,46430,146314,2803,_wv,2803,_wz,49483,_wF,_wH,521,15236]⟩,⟨[_r7,_rH,_ra,_rf,_r0,_rb,_rl,_rm,_rn,_rc,_rh],[4,185720,112623,92860,222058,170248,131133,170252,25606,_wF,2084]⟩,⟨[_r7,_rH,_ra,_rf,_rb,_rj,_rm,_rx,_rn,_rc,_rh],[1,46430,104650,_wv,_wz,43711,8904,33659,28257,13021,521]⟩,⟨[_r7,_ra,_rF,_rs,_rb,_rq,_rj,_rm,_re,_rc,_rh],[1,104650,85131,85131,_wz,51472,43711,_wH,_wv,13021,521]⟩,⟨[_r7,_rH,_ra,_rk,_rbc,_rf,_rb,_rj,_rm,_rcI,_rn,_rW],[1,46430,179646,3449,3449,_wv,_wz,_wF,39114,45315,58467,521]⟩,⟨[_r7,_rH,_ra,_rf,_r0,_rb,_rj,_rm,_rn,_rc,_rh],[1,46430,104650,_wv,33659,_wz,43711,_wH,28257,13021,521]⟩,⟨[_r7,_ra,_rb,_rp,_rd,_rm,_rx,_rn,_rc,_rh],[1,60939,_wz,43711,_wv,8904,33659,51472,13021,521]⟩,⟨[_r7,_ra,_rb,_rg,_rB,_rE,_rd,_rm,_rx,_rh],[1,195797,_wz,_wF,77514,39063,_wv,34946,7617,521]⟩,⟨[_r7,_ra,_rF,_rs,_rb,_rg,_rd,_rm,_rn,_ro,_rh],[1,156734,46680,46680,_wz,_wF,_wv,_wH,38451,39063,521]⟩,⟨[_rt,_rF,_rD,_rg,_ru,_rch],[1,1,1,1,1,1]⟩,⟨[_r7,_ra,_rk,_rbc,_rb,_ru,_rp,_rd,_rB,_rm,_rW],[1,38536,3449,3449,_wz,45315,_wF,_wv,36367,39114,521]⟩,⟨[_r7,_ra,_rk,_rbc,_rb,_rp,_rd,_rE,_rm,_rcn,_rW],[1,83851,3449,3449,_wz,_wF,_wv,45315,39114,81682,521]⟩,⟨[_r7,_ra,_rk,_rbc,_rb,_ru,_rp,_rd,_rcq,_rm,_rW],[1,2169,3449,3449,_wz,81682,_wF,_wv,36367,39114,521]⟩,⟨[_r7,_ra,_rk,_rbc,_rb,_rp,_rd,_rm,_rcI,_rn,_rW],[1,83851,3449,3449,_wz,_wF,_wv,39114,45315,81682,521]⟩,⟨[_r7,_rk,_rbc,_rb,_ru,_rp,_rd,_rcg,_rm,_rcG,_rh],[1,7617,7617,_wz,100002,_wF,_wv,22488,34946,60939,521]⟩,⟨[_r7,_rk,_rbc,_rb,_ru,_rp,_rd,_rm,_rC,_rn,_rh],[1,7617,7617,_wz,39063,_wF,_wv,34946,60939,38451,521]⟩,⟨[_r7,_rk,_rbc,_rb,_ru,_rp,_rd,_rcg,_rm,_rb8,_rcG],[1,7617,7617,_wz,100002,_wF,_wv,22488,34946,521,60939]⟩,⟨[_r7,_rk,_rbc,_rb,_ru,_rp,_rd,_rm,_rb8,_rC,_rn],[1,7617,7617,_wz,39063,_wF,_wv,34946,521,60939,38451]⟩,⟨[_r7,_ra,_rF,_rD,_rb,_ru,_rp,_rd,_rm,_rey,_rn],[1,50519,2803,2803,_wz,49483,_wF,_wv,_wH,521,38451]⟩,⟨[_r7,_ra,_rk,_rbc,_rb,_rg,_rB,_rE,_rd,_rm,_rW],[1,179646,3449,3449,_wz,_wF,81682,45315,_wv,39114,521]⟩,⟨[_r7,_ra,_r0,_rb,_ru,_rp,_rd,_rm,_rn,_rh],[1,60939,7617,_wz,39063,_wF,_wv,_wH,38451,521]⟩,⟨[_r7,_ra,_r0,_rb,_rg,_rB,_rE,_rd,_rm,_rh],[1,195797,7617,_wz,_wF,77514,39063,_wv,_wH,521]⟩,⟨[_r7,_rH,_ra,_rf,_rb,_rl,_ri,_rx,_ro,_rc,_rh],[4,185720,87017,92860,170248,156739,77412,92840,25606,_wF,2084]⟩,⟨[_r7,_rcc,_ra,_rk,_rbc,_rf,_rb,_rl,_ri,_ro,_rc,_rh],[4,185720,87017,92840,92840,92860,170248,156739,77412,25606,_wF,2084]⟩,⟨[_r7,_ra,_rF,_rD,_rb,_ru,_rj,_ri,_re,_rn,_rW],[1,134331,81677,81677,_wz,45315,_wF,_wH,_wv,36367,521]⟩,⟨[_r7,_rH,_ra,_rf,_rU,_rb,_rl,_ri,_ro,_rc,_rh],[4,185720,87017,92860,92840,170248,156739,170252,25606,_wF,2084]⟩,⟨[_r7,_rb,_rl,_rd,_ri,_rx,_rn,_ro,_rc,_rh],[4,170248,243756,92860,164429,5823,5843,112623,_wF,2084]⟩]
-private theorem _H44:FQ.allOkW 0 _L44=true:=by decide +kernel
-private theorem _c44 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L44 i).rs:=FQ.applyCW e 0 _L44 _H44 i
-private abbrev _L45:List FQ.C:=[⟨[_r7,_rS,_rF,_rs,_rb,_rl,_rd,_ri,_ro,_rc,_rh],[4,5843,20,20,170248,249599,92860,170252,118466,_wF,2084]⟩,⟨[_r7,_rC,_rF,_rs,_rb,_rg,_rl,_rd,_ri,_ro,_rh],[1,118283,5,5,_wz,_wF,38451,_wv,_wH,77514,521]⟩,⟨[_r7,_ra,_rF,_rD,_rb,_rg,_ru,_rl,_rd,_ri,_rW],[1,97964,81677,81677,_wz,_wF,81682,36367,_wv,_wH,521]⟩,⟨[_r7,_rU,_rb,_rl,_rd,_ri,_rn,_ro,_rc,_rh],[4,5823,170248,243756,92860,170252,5843,112623,_wF,2084]⟩,⟨[_r7,_rH,_ra,_rf,_rb,_rq,_rj,_ri,_rx,_rc,_rh],[1,46430,104650,_wv,_wz,28257,43711,19353,23210,13021,521]⟩,⟨[_r7,_rcc,_ra,_rk,_rbc,_rf,_rb,_rq,_rj,_ri,_rc,_rh],[1,46430,104650,23210,23210,_wv,_wz,28257,43711,19353,13021,521]⟩,⟨[_r7,_rH,_ra,_rf,_rU,_rb,_rq,_rj,_ri,_rc,_rh],[1,46430,104650,_wv,23210,_wz,28257,43711,_wH,13021,521]⟩,⟨[_r7,_ra,_rb,_rq,_rp,_rd,_ri,_rn,_rc,_rh],[1,60939,_wz,51467,43711,_wv,_wH,5,13021,521]⟩,⟨[_r7,_ra,_rb,_rg,_rq,_rB,_rd,_rx,_rc,_rh],[1,104650,_wz,43711,8904,42568,_wv,_wH,13021,521]⟩,⟨[_r7,_ra,_rF,_rs,_rb,_rq,_rp,_rd,_ri,_rc,_rh],[1,60939,5,5,_wz,51472,43711,_wv,_wH,13021,521]⟩,⟨[_r7,_ra,_rF,_rs,_rb,_rq,_rl,_rd,_ri,_rc,_rh],[4,112623,20,20,170248,118466,131133,92860,170252,_wF,2084]⟩,⟨[_r7,_ra,_rF,_rs,_rb,_rg,_r6,_rd,_ri,_rc,_rh],[1,104650,5,5,_wz,43711,51472,_wv,_wH,13021,521]⟩,⟨[_r7,_ra,_rF,_rD,_rb,_rg,_rB,_rE,_rd,_ri,_rW],[1,179646,81677,81677,_wz,_wF,81682,45315,_wv,_wH,521]⟩,⟨[_r7,_ra,_rU,_rb,_rg,_rB,_rE,_rd,_ri,_rh],[1,195797,77509,_wz,_wF,77514,39063,_wv,_wH,521]⟩,⟨[_r7,_ra,_rk,_rF,_rr,_rz,_rbM,_rbN,_re,_rc,_rW],[1,25180,_wH,64333,13362,17567,29212,13356,40782,19557,521]⟩,⟨[_r7,_rk,_rF,_rr,_rg,_rz,_rc9,_re,_ro,_rc,_rW],[1,_wH,298029,42574,4032,66959,42568,90174,26712,6201,521]⟩,⟨[_r7,_r3,_ra,_rF,_rr,_rO,_rV,_rp,_rn,_rc,_rh],[1,_wv,18376,8,1,8904,_wH,43711,8909,13021,521]⟩,⟨[_r7,_rR,_ra,_rF,_rr,_rbt,_rV,_rp,_re,_rc,_rh],[1,26727,45103,8,1,5,_wH,79347,_wv,4112,521]⟩,⟨[_r7,_rH,_rC,_rF,_rf,_rr,_rO,_rV,_rp,_re,_rc,_rh],[1,17818,18376,8,8909,1,8904,_wH,43711,14306,13021,521]⟩,⟨[_r7,_rbm,_rbi,_ra,_rF,_rf,_rr,_rO,_rV,_re,_rc,_rh],[1,17818,43711,18376,8,8909,1,8904,_wH,14306,13021,521]⟩,⟨[_r7,_rbm,_rca,_rcZ,_ra,_rF,_rf,_rr,_rg,_rz,_rbt,_rcH,_rh],[1,76902,39063,340504,180561,8,38451,1,80559,15236,4117,_wH,521]⟩,⟨[_r7,_rcR,_ra,_rF,_rr,_rg,_rO,_rV,_rcB,_re,_rc,_rh],[1,71272,53178,8,1,43711,8904,51472,8909,_wv,13021,521]⟩,⟨[_r7,_rC,_rF,_rr,_rg,_rO,_rV,_rB,_re,_rc,_rh],[1,62087,8,1,43711,8904,_wH,8909,_wv,13021,521]⟩,⟨[_r7,_ra,_rG,_rF,_rr,_ry,_rM,_rQ,_rx,_re,_rc,_rh],[36,1284166,909638,1043904,130488,909638,233127,39139,1532268,757462,629028,18756]⟩,⟨[_r7,_rcC,_ra,_rG,_rk,_rF,_rr,_rg,_ry,_rcD,_re,_rc,_rh],[5,934784,162946,154416,212815,555361,96022,12667,154416,58424,116075,116577,2605]⟩,⟨[_r7,_rcE,_rdN,(_t _v20 (_k 12)),_ra,_rG,_rk,_rbc,_rA,_ren,_ry,_rp,_re,_rh],[1,8222,60344,203184,100002,21281,_wH,_wH,4111,25398,21281,_wF,27326,521]⟩,⟨[_r7,_rcE,(_l (_k 12) _v20),_rG,_rk,_rbc,_rA,_rbI,_ry,_rM,_rQ,_re,_rW,_rh],[68,9422712,20324288,3261234,2894284,2894284,4711356,2540536,3261234,1628515,907063,4475850,20526,14902]⟩,⟨[_r7,_rbX,_rcs,_rbB,_ra,_rk,_rbc,_rf,_rbI,_rbC,_rz,_rQ,_rp,_rh],[5,1397840,462636,23619968,304695,212815,212815,231318,174730,369062,193369,39063,285606,2605]⟩,⟨[_r7,_rbR,_ra,_rG,_rk,_rbc,_rbS,_ry,_rM,_rQ,_re,_rc,_rh],[36,8351232,1284166,909638,1532268,1532268,130488,909638,233127,39139,757462,629028,18756]⟩,⟨[_r7,_rbX,_rcs,_rbB,_ra,_rk,_rbc,_rf,_rbI,_rbC,_rz,_rb4,_rb5,_rW,_rh],[20,5747072,4760400,158217728,1924617,851260,851260,2380200,718384,2472152,1915900,810456,810456,2433,7987]⟩,⟨[_r7,_rbR,_ra,_rk,_rbc,_rbS,_ry,_rM,_rQ,_rbq,_re,_rc,_rh],[36,8351232,1284166,1532268,1532268,130488,909638,233127,39139,909638,757462,629028,18756]⟩,⟨[_r7,_rbX,_rC,_rbB,_rt,_rk,_rbc,_rbI,_rbC,_rM,_rQ,_re,_rh],[1,279568,60939,2750080,58417,_wH,_wH,34946,42970,38553,102,23011,521]⟩]
-private theorem _H45:FQ.allOkW 0 _L45=true:=by decide +kernel
-private theorem _c45 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L45 i).rs:=FQ.applyCW e 0 _L45 _H45 i
-private abbrev _L46:List FQ.C:=[⟨[_r7,_rC,_rbR,_rG,_rk,_rbc,_rbS,_ry,_rM,_rQ,_re,_rc,_rh],[36,1284166,8351232,909638,1532268,1532268,130488,909638,233127,39139,757462,629028,18756]⟩]
-private theorem _H46:FQ.allOkW 0 _L46=true:=by decide +kernel
-private theorem _c46 (e:List Int) (i:Nat):FQ.ApplyRows e (FQ.getC _L46 i).rs:=FQ.applyCW e 0 _L46 _H46 i
+-- AG_BIN2_FQ_TREE_PEEL48_V2
+namespace _FQP48_ExtraLong74
+section
+noncomputable section
+
+private def fc {α : Type} (x : Nat) (f : Nat → α) : α :=
+  @Nat.rec (fun _ => α) (f 0) (fun m _ => f (Nat.succ m)) x
+private def fc3 {α : Type} (x y z : Nat) (f : Nat → Nat → Nat → α) : α :=
+  fc x fun x' => fc y fun y' => fc z fun z' => f x' y' z'
+private theorem fc_eq {α : Type} (x : Nat) (f : Nat → α) : fc x f = f x := by cases x <;> rfl
+private theorem fc3_eq {α : Type} (x y z : Nat) (f : Nat → Nat → Nat → α) : fc3 x y z f = f x y z := by
+  simp only [fc3, fc_eq]
+private theorem nat_add_eq (a b : Nat) : Nat.add a b = a + b := rfl
+private theorem nat_mul_eq (a b : Nat) : Nat.mul a b = a * b := rfl
+private theorem nat_sub_eq (a b : Nat) : Nat.sub a b = a - b := rfl
+private theorem shift1_eq (k : Nat) : Nat.shiftLeft 1 k = 2 ^ k := by
+  change 1 <<< k = 2 ^ k; rw [Nat.shiftLeft_eq, one_mul]
+
+private def B48 : Nat := 281474976710656
+private def H48 : Nat := 140737488355328
+private def M48 : Nat := 281474976710655
+
+inductive FT (α : Type) where
+  | l (x : α)
+  | b (m : Nat) (a c : FT α)
+
+abbrev b2 {α : Type} (i : Nat) (x0 x1 : α) : FT α :=
+  .b (Nat.add i 1) (.l x0) (.l x1)
+abbrev b3 {α : Type} (i : Nat) (x0 x1 x2 : α) : FT α :=
+  .b (Nat.add i 1) (.l x0) (b2 (Nat.add i 1) x1 x2)
+abbrev b4 {α : Type} (i : Nat) (x0 x1 x2 x3 : α) : FT α :=
+  .b (Nat.add i 2) (b2 i x0 x1) (b2 (Nat.add i 2) x2 x3)
+abbrev b8 {α : Type} (i : Nat) (x0 x1 x2 x3 x4 x5 x6 x7 : α) : FT α :=
+  .b (Nat.add i 4) (b4 i x0 x1 x2 x3) (b4 (Nat.add i 4) x4 x5 x6 x7)
+abbrev b16 {α : Type} (i : Nat) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 : α) : FT α :=
+  .b (Nat.add i 8) (b8 i x0 x1 x2 x3 x4 x5 x6 x7) (b8 (Nat.add i 8) x8 x9 x10 x11 x12 x13 x14 x15)
+
+inductive FF where
+  | r (x : FQ.R)
+  | o (a c : FF)
+  | a (x y : FF)
+  | skip
+
+structure N3 where
+  p : Nat
+  n : Nat
+  r : Nat
+
+structure NCode where
+  neg : Bool
+  mag : Nat
+  rad : Nat
+
+inductive EncF where
+  | atom (v : NCode)
+  | alt (a c : EncF)
+  | both (a c : EncF)
+
+private def ftGet {α : Type} (t : FT α) (i : Nat) : α :=
+  @FT.rec α (fun _ => α) (fun x => x)
+    (fun m _ _ l r => @Bool.casesOn (fun _ => α) (Nat.blt i m) r l) t
+
+private def ftSet {α : Type} (t : FT α) (i : Nat) (v : α) : FT α :=
+  @FT.rec α (fun _ => FT α) (fun _ => .l v)
+    (fun m a b l r => @Bool.casesOn (fun _ => FT α) (Nat.blt i m) (.b m a r) (.b m l b)) t
+
+private def encE48 (e : FQ.E) : N3 :=
+  @FQ.E.rec (fun _ => N3)
+    (fun i => ⟨Nat.shiftLeft 1 (Nat.mul 48 (Nat.succ i)), 0, 1⟩)
+    (fun k => @Int.casesOn (fun _ => N3) k
+      (fun m => ⟨m, 0, m⟩)
+      (fun m => let m' := Nat.succ m; ⟨0, m', m'⟩))
+    (fun _ _ a b => @N3.casesOn (fun _ => N3) a fun ap an ar =>
+      @N3.casesOn (fun _ => N3) b fun bp bn br => ⟨Nat.add ap bp, Nat.add an bn, Nat.add ar br⟩)
+    (fun _ _ a b => @N3.casesOn (fun _ => N3) a fun ap an ar =>
+      @N3.casesOn (fun _ => N3) b fun bp bn br => ⟨Nat.add ap bn, Nat.add an bp, Nat.add ar br⟩)
+    (fun k _ a => @Int.casesOn (fun _ => N3) k
+      (fun m => @N3.casesOn (fun _ => N3) a fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
+      (fun m => let m' := Nat.succ m; @N3.casesOn (fun _ => N3) a fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩))
+    (fun _ k a => @Int.casesOn (fun _ => N3) k
+      (fun m => @N3.casesOn (fun _ => N3) a fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
+      (fun m => let m' := Nat.succ m; @N3.casesOn (fun _ => N3) a fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩))
+    (fun _ a => @N3.casesOn (fun _ => N3) a fun ap an ar => ⟨an, ap, ar⟩)
+    e
+
+private def normN3 (p n r : Nat) : NCode :=
+  @Bool.casesOn (fun _ => NCode) (Nat.ble n p) ⟨true, Nat.sub n p, r⟩ ⟨false, Nat.sub p n, r⟩
+
+private def encR48 (r : FQ.R) : EncF :=
+  @FQ.R.casesOn (fun _ => EncF) r
+    (fun a b => @N3.casesOn (fun _ => EncF) (encE48 a) fun ap an ar =>
+      @N3.casesOn (fun _ => EncF) (encE48 b) fun bp bn br =>
+        .atom (normN3 (Nat.add ap bn) (Nat.add an bp) (Nat.add ar br)))
+    (fun a b => @N3.casesOn (fun _ => EncF) (encE48 a) fun ap an ar =>
+      @N3.casesOn (fun _ => EncF) (encE48 b) fun bp bn br =>
+        .atom (normN3 (Nat.succ (Nat.add ap bn)) (Nat.add an bp) (Nat.succ (Nat.add ar br))))
+    (fun a b => @N3.casesOn (fun _ => EncF) (encE48 a) fun ap an ar =>
+      @N3.casesOn (fun _ => EncF) (encE48 b) fun bp bn br =>
+        .atom (normN3 (Nat.add bp an) (Nat.add bn ap) (Nat.add ar br)))
+    (fun a b => @N3.casesOn (fun _ => EncF) (encE48 a) fun ap an ar =>
+      @N3.casesOn (fun _ => EncF) (encE48 b) fun bp bn br =>
+        .atom (normN3 (Nat.succ (Nat.add bp an)) (Nat.add bn ap) (Nat.succ (Nat.add ar br))))
+    (fun a b => @N3.casesOn (fun _ => EncF) (encE48 a) fun ap an ar =>
+      @N3.casesOn (fun _ => EncF) (encE48 b) fun bp bn br =>
+        .both (.atom (normN3 (Nat.add ap bn) (Nat.add an bp) (Nat.add ar br)))
+              (.atom (normN3 (Nat.add bp an) (Nat.add bn ap) (Nat.add ar br))))
+
+private def encF48 (f : FF) : EncF :=
+  @FF.rec (fun _ => EncF)
+    (fun x => encR48 x)
+    (fun _ _ l r => .alt l r)
+    (fun _ _ l r => .both l r)
+    (.atom ⟨false, 0, 0⟩) f
+
+private def encT48 (t : FT FF) : FT EncF :=
+  @FT.rec FF (fun _ => FT EncF) (fun f => .l (encF48 f)) (fun m _ _ l r => .b m l r) t
+
+private def pad2 (lo : Nat) : FT EncF := .b (Nat.add lo 1) (.l (.atom ⟨false, 0, 0⟩)) (.l (.atom ⟨false, 0, 0⟩))
+private def pad4 (lo : Nat) : FT EncF := .b (Nat.add lo 2) (pad2 lo) (pad2 (Nat.add lo 2))
+private def pad8 (lo : Nat) : FT EncF := .b (Nat.add lo 4) (pad4 lo) (pad4 (Nat.add lo 4))
+private def pad16 (lo : Nat) : FT EncF := .b (Nat.add lo 8) (pad8 lo) (pad8 (Nat.add lo 8))
+private def withPad (n : Nat) (t : FT EncF) : FT EncF := .b n t (pad16 n)
+
+private def pickEnc (s : Bool) (ef : EncF) : EncF :=
+  @EncF.casesOn (fun _ => EncF) ef (fun v => .atom v)
+    (fun l r => @Bool.casesOn (fun _ => EncF) s l r) (fun l r => .both l r)
+
+private def stepEnc (s : Bool) (i : Nat) (t : FT EncF) : FT EncF :=
+  ftSet t i (pickEnc s (ftGet t i))
+
+private def projSide (s : Bool) (ef : EncF) : NCode :=
+  @EncF.casesOn (fun _ => NCode) ef (fun v => v) (fun _ _ => ⟨false, 0, 0⟩)
+    (fun l r => @EncF.casesOn (fun _ => NCode) (@Bool.casesOn (fun _ => EncF) s l r)
+      (fun v => v) (fun _ _ => ⟨false, 0, 0⟩) (fun _ _ => ⟨false, 0, 0⟩))
+
+private def overNat48 (p neg r : Nat) : Bool :=
+  Nat.ble (Nat.add neg 1) p && Nat.ble (Nat.add r p) (Nat.add neg M48)
+
+private def extractTag48 (neg : Bool) (u v : Nat) : Nat :=
+  let sh := Nat.mul 48 (Nat.add v 1)
+  let borrow := Nat.land (Nat.shiftRight u (Nat.sub sh 1)) 1
+  let d := Nat.add (Nat.land (Nat.shiftRight u sh) M48) borrow
+  @Bool.casesOn (fun _ => Nat) (Nat.beq d B48)
+    (@Bool.casesOn (fun _ => Nat) (Nat.blt d H48)
+      (Nat.add (Nat.shiftLeft (Nat.sub B48 d) 1) (@Bool.casesOn (fun _ => Nat) neg 1 0))
+      (Nat.add (Nat.shiftLeft d 1) (@Bool.casesOn (fun _ => Nat) neg 0 1)))
+    0
+
+private def peelFast48 (p neg v rSign rmg : Nat) (rn : Bool) (rm : Nat) : Nat :=
+  let accNeg := Nat.blt p neg
+  let accU := @Bool.casesOn (fun _ => Nat) accNeg (Nat.sub p neg) (Nat.sub neg p)
+  let ta := extractTag48 accNeg accU v
+  @Bool.casesOn (fun _ => Nat) (Nat.beq rmg 1)
+    (@Bool.casesOn (fun _ => Nat) (Nat.beq rmg 0)
+      (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land ta 1) rSign)
+        (Nat.div (Nat.shiftRight ta 1) rmg) 0)
+      (let tr := extractTag48 rn rm v
+       let rm2 := Nat.shiftRight tr 1
+       @Bool.casesOn (fun _ => Nat) (Nat.beq rm2 0)
+         (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land ta 1) (Nat.land tr 1))
+           (Nat.div (Nat.shiftRight ta 1) rm2) 0) 0))
+    (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land ta 1) rSign)
+      (Nat.shiftRight ta 1) 0)
+
+private def execSym (cur : FT EncF) (gRule gTerm nRules : Nat) :
+    Nat → Nat → Nat → Nat → Nat → (Nat → Nat → Nat → Bool) → Bool :=
+  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → (Nat → Nat → Nat → Bool) → Bool)
+    (fun _ _ _ _ _ => false)
+    (fun _ ih sid p neg r cont =>
+      @Bool.casesOn (fun _ => Bool) (Nat.blt sid nRules)
+        (let tv := Nat.land (Nat.shiftRight gTerm (Nat.mul (Nat.sub sid nRules) 21)) 2097151
+         let idx := Nat.land tv 255
+         let sd := Nat.beq (Nat.land (Nat.shiftRight tv 8) 1) 1
+         let v := Nat.land (Nat.shiftRight tv 9) 63
+         let rSign := Nat.land (Nat.shiftRight tv 15) 1
+         let rmg := Nat.shiftRight tv 16
+         @NCode.casesOn (fun _ => Bool) (projSide sd (ftGet cur idx)) fun vn vm vr =>
+           let a := peelFast48 p neg v rSign rmg vn vm
+           @Bool.casesOn (fun _ => Bool) vn
+             (fc3 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)) cont)
+             (fc3 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)) cont))
+        (let pr := Nat.land (Nat.shiftRight gRule (Nat.mul sid 24)) 16777215
+         ih (Nat.land pr 4095) p neg r fun p1 n1 r1 =>
+         ih (Nat.shiftRight pr 12) p1 n1 r1 cont))
+
+private def readSym (u : Nat) (k : Nat → Nat → Bool) : Bool :=
+  @Bool.casesOn (fun _ => Bool) (Nat.beq (Nat.land u 1) 0)
+    (@Bool.casesOn (fun _ => Bool) (Nat.beq (Nat.land u 2) 0)
+      (k (Nat.land (Nat.shiftRight u 2) 4095) (Nat.shiftRight u 14))
+      (k (Nat.add 64 (Nat.land (Nat.shiftRight u 2) 255)) (Nat.shiftRight u 10)))
+    (k (Nat.land (Nat.shiftRight u 1) 63) (Nat.shiftRight u 7))
+
+private def runSyms (cur : FT EncF) (gRule gTerm nRules : Nat) :
+    Nat → Nat → Nat → Nat → Nat → (Nat → Bool) → Bool :=
+  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → (Nat → Bool) → Bool)
+    (fun p neg r u cont => overNat48 p neg r && cont u)
+    (fun _ ih p neg r u cont =>
+      readSym u fun sid u' =>
+      execSym cur gRule gTerm nRules 32 sid p neg r fun p' n' r' =>
+      ih p' n' r' u' cont)
+
+private def readW (u : Nat) (k : Nat → Nat → Bool) : Bool :=
+  @Bool.casesOn (fun _ => Bool) (Nat.beq (Nat.land u 1) 0)
+    (@Bool.casesOn (fun _ => Bool) (Nat.beq (Nat.land u 2) 0)
+      (let wb := Nat.land (Nat.shiftRight u 2) 63
+       let u1 := Nat.shiftRight u 8
+       k (Nat.add 1 (Nat.land u1 (Nat.sub (Nat.shiftLeft 1 wb) 1))) (Nat.shiftRight u1 wb))
+      (k (Nat.add 2 (Nat.land (Nat.shiftRight u 2) 15)) (Nat.shiftRight u 6)))
+    (k 1 (Nat.shiftRight u 1))
+
+private def runSeeds (cur : FT EncF) (gRule gTerm nRules np : Nat) :
+    Nat → Nat → Nat → Nat → Nat → (Nat → Bool) → Bool :=
+  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → (Nat → Bool) → Bool)
+    (fun p neg r u cont => runSyms cur gRule gTerm nRules np p neg r u cont)
+    (fun _ ih p neg r u cont =>
+      let idx := Nat.land u 255
+      let sd := Nat.beq (Nat.land (Nat.shiftRight u 8) 1) 1
+      readW (Nat.shiftRight u 9) fun w u' =>
+      @NCode.casesOn (fun _ => Bool) (projSide sd (ftGet cur idx)) fun vn vm vr =>
+        @Bool.casesOn (fun _ => Bool) vn
+          (fc3 (Nat.add p (Nat.mul w vm)) neg (Nat.add r (Nat.mul w vr)) fun p' n' r' => ih p' n' r' u' cont)
+          (fc3 p (Nat.add neg (Nat.mul w vm)) (Nat.add r (Nat.mul w vr)) fun p' n' r' => ih p' n' r' u' cont))
+
+private def evalLeaf (cur : FT EncF) (gRule gTerm nRules u : Nat) (cont : Nat → Bool) : Bool :=
+  runSeeds cur gRule gTerm nRules (Nat.land (Nat.shiftRight u 4) 63) (Nat.land u 15) 0 0 0 (Nat.shiftRight u 10) cont
+
+private def decZZ (zz : Nat) : Int :=
+  @Bool.casesOn (fun _ => Int) (Nat.beq (Nat.land zz 1) 0)
+    (Int.negSucc (Nat.shiftRight zz 1)) (Int.ofNat (Nat.shiftRight zz 1))
+
+private def evalTree (gRule gTerm nRules : Nat) (zLD : FT Nat) :
+    Nat → FT EncF → Nat → (Nat → Bool) → Bool :=
+  @Nat.rec (fun _ => FT EncF → Nat → (Nat → Bool) → Bool)
+    (fun _ _ _ => false)
+    (fun _ ih cur u cont =>
+      let tag := Nat.land u 3
+      let u1 := Nat.shiftRight u 2
+      @Bool.casesOn (fun _ => Bool) (Nat.beq tag 0)
+        (@Bool.casesOn (fun _ => Bool) (Nat.beq tag 1)
+          (@Bool.casesOn (fun _ => Bool) (Nat.beq tag 2)
+            (let v := Nat.land u1 63
+             let sl := Nat.land (Nat.shiftRight u1 6) 255
+             let k := decZZ (Nat.land (Nat.shiftRight u1 14) 4095)
+             ih (ftSet cur sl (encR48 (.lt (.v v) (.k k)))) (Nat.shiftRight u1 26)
+               (fun uR => ih (ftSet cur sl (encR48 (.le (.k k) (.v v)))) uR cont))
+            (evalLeaf cur gRule gTerm nRules u1 cont))
+          (ih cur (ftGet zLD (Nat.land u1 4095)) (fun _ => cont (Nat.shiftRight u1 12))))
+        (let idx := Nat.land u1 255
+         ih (stepEnc false idx cur) (Nat.shiftRight u1 8) (fun uR => ih (stepEnc true idx cur) uR cont)))
+
+inductive UTree where
+  | d (i : Nat) (l r : UTree)
+  | k (v sl : Nat) (c : Int) (l r : UTree)
+  | c (u : Nat)
+
+private def validUTree (gRule gTerm nRules : Nat) (zLD : FT Nat) : UTree → FT EncF → Bool :=
+  @UTree.rec (fun _ => FT EncF → Bool)
+    (fun i _ _ ihl ihr cur => ihl (stepEnc false i cur) && ihr (stepEnc true i cur))
+    (fun v sl c _ _ ihl ihr cur =>
+      ihl (ftSet cur sl (encR48 (.lt (.v v) (.k c)))) && ihr (ftSet cur sl (encR48 (.le (.k c) (.v v)))))
+    (fun u cur => evalTree gRule gTerm nRules zLD 256 cur u (fun _ => true))
+
+private def encListAux (lo : Nat) : List FQ.R → FT EncF
+  | [] => .l (.atom ⟨false, 0, 0⟩)
+  | [r] => .l (encR48 r)
+  | r :: rs => .b (Nat.add lo 1) (.l (encR48 r)) (encListAux (Nat.add lo 1) rs)
+
+private def addL : List Int → List Int → List Int
+  | [], ys => ys
+  | x :: xs, [] => x :: xs
+  | x :: xs, y :: ys => (x + y) :: addL xs ys
+
+private def scaleL (c : Int) : List Int → List Int
+  | [] => []
+  | x :: xs => c * x :: scaleL c xs
+
+private def unitL : Nat → List Int
+  | 0 => [1]
+  | n + 1 => 0 :: unitL n
+
+private def dotV (env : List Int) (i : Nat) : List Int → Int
+  | [] => 0
+  | c :: cs => c * FQ.get env i + dotV env (i + 1) cs
+
+private def dotI (env : List Int) : List Int → Int
+  | [] => 0
+  | c :: cs => c + dotV env 0 cs
+
+private def evalB (B : Int) : List Int → Int
+  | [] => 0
+  | c :: cs => c + B * evalB B cs
+
+private def sumAbs : List Int → Nat
+  | [] => 0
+  | c :: cs => c.natAbs + sumAbs cs
+
+private theorem dotV_addL (env : List Int) : ∀ (i : Nat) (f g : List Int),
+    dotV env i (addL f g) = dotV env i f + dotV env i g
+  | _, [], g => by simp [addL, dotV]
+  | _, x :: f, [] => by simp [addL, dotV]
+  | i, x :: f, y :: g => by simp only [addL, dotV, dotV_addL env (i + 1) f g]; ring
+
+private theorem dotI_addL (env : List Int) : ∀ (f g : List Int),
+    dotI env (addL f g) = dotI env f + dotI env g
+  | [], g => by simp [addL, dotI]
+  | x :: f, [] => by simp [addL, dotI]
+  | x :: f, y :: g => by simp only [addL, dotI, dotV_addL]; ring
+
+private theorem dotV_scaleL (env : List Int) (c : Int) : ∀ (i : Nat) (f : List Int),
+    dotV env i (scaleL c f) = c * dotV env i f
+  | _, [] => by simp [scaleL, dotV]
+  | i, x :: f => by simp only [scaleL, dotV, dotV_scaleL env c (i + 1) f]; ring
+
+private theorem dotI_scaleL (env : List Int) (c : Int) : ∀ (f : List Int),
+    dotI env (scaleL c f) = c * dotI env f
+  | [] => by simp [scaleL, dotI]
+  | x :: f => by simp only [scaleL, dotI, dotV_scaleL]; ring
+
+private theorem evalB_addL (B : Int) : ∀ (f g : List Int),
+    evalB B (addL f g) = evalB B f + evalB B g
+  | [], g => by simp [addL, evalB]
+  | x :: f, [] => by simp [addL, evalB]
+  | x :: f, y :: g => by simp only [evalB, addL, evalB_addL B f g]; ring
+
+private theorem evalB_scaleL (B c : Int) : ∀ (f : List Int),
+    evalB B (scaleL c f) = c * evalB B f
+  | [] => by simp [scaleL, evalB]
+  | x :: f => by simp only [scaleL, evalB, evalB_scaleL B c f]; ring
+
+private theorem sumAbs_addL : ∀ (f g : List Int), sumAbs (addL f g) ≤ sumAbs f + sumAbs g
+  | [], g => by simp [addL, sumAbs]
+  | x :: f, [] => by simp [addL, sumAbs]
+  | x :: f, y :: g => by
+    have ih := sumAbs_addL f g
+    have hxy : (x + y).natAbs ≤ x.natAbs + y.natAbs := Int.natAbs_add_le x y
+    simp only [addL, sumAbs]; omega
+
+private theorem sumAbs_scaleL (c : Int) : ∀ (f : List Int), sumAbs (scaleL c f) ≤ c.natAbs * sumAbs f
+  | [] => by simp [scaleL, sumAbs]
+  | x :: f => by
+    have ih := sumAbs_scaleL c f
+    simp only [scaleL, sumAbs, Int.natAbs_mul, Nat.mul_add]; omega
+
+private theorem dotV_unitL (env : List Int) : ∀ (i j : Nat), dotV env i (unitL j) = FQ.get env (i + j)
+  | i, 0 => by simp [unitL, dotV]
+  | i, j + 1 => by simp only [unitL, dotV, zero_mul, zero_add, dotV_unitL env (i + 1) j]; congr 1; omega
+
+private theorem evalB_unitL (B : Int) : ∀ (j : Nat), evalB B (unitL j) = B ^ j
+  | 0 => by simp [unitL, evalB]
+  | j + 1 => by simp only [unitL, evalB, zero_add, evalB_unitL B j, pow_succ']
+
+private theorem sumAbs_unitL : ∀ (j : Nat), sumAbs (unitL j) = 1
+  | 0 => by decide
+  | j + 1 => by simp [unitL, sumAbs, sumAbs_unitL j]
+
+private theorem evalB_zero_of_lt (B : Int) (hB : 0 < B) : ∀ (cs : List Int),
+    (sumAbs cs : Int) < B → evalB B cs = 0 → ∀ (env : List Int) (i : Nat), dotV env i cs = 0
+  | [], _, _, _, _ => rfl
+  | c :: cs, hrad, hev, env, i => by
+    simp only [sumAbs, Nat.cast_add] at hrad; simp only [evalB] at hev
+    have htail : evalB B cs = 0 := by
+      by_contra hne
+      have habs : 1 ≤ |evalB B cs| := Int.one_le_abs hne
+      have hc : |c| = (c.natAbs : Int) := Int.abs_eq_natAbs c
+      have hmul : B ≤ |B * evalB B cs| := by rw [abs_mul, abs_of_pos hB]; exact le_mul_of_one_le_right (le_of_lt hB) habs
+      have hbc : B * evalB B cs = -c := by omega
+      rw [hbc, abs_neg, hc] at hmul; omega
+    have hc0 : c = 0 := by rw [htail, mul_zero, add_zero] at hev; exact hev
+    have ih := evalB_zero_of_lt B hB cs (by omega) htail env (i + 1)
+    simp only [dotV, hc0, zero_mul, zero_add, ih]
+
+private def exprL : FQ.E → List Int
+  | .v i => 0 :: unitL i
+  | .k c => [c]
+  | .add a b => addL (exprL a) (exprL b)
+  | .sub a b => addL (exprL a) (scaleL (-1) (exprL b))
+  | .mul c a => scaleL c (exprL a)
+  | .mulr a c => scaleL c (exprL a)
+  | .neg a => scaleL (-1) (exprL a)
+
+private theorem dotI_exprL (env : List Int) : ∀ (e : FQ.E), dotI env (exprL e) = FQ.den env e
+  | .v i => by simp [exprL, dotI, FQ.den, dotV_unitL]
+  | .k c => by simp [exprL, dotI, dotV, FQ.den]
+  | .add a b => by simp [exprL, dotI_addL, dotI_exprL env a, dotI_exprL env b, FQ.den]
+  | .sub a b => by simp [exprL, dotI_addL, dotI_scaleL, dotI_exprL env a, dotI_exprL env b, FQ.den]; ring
+  | .mul c a => by simp [exprL, dotI_scaleL, dotI_exprL env a, FQ.den]
+  | .mulr a c => by simp [exprL, dotI_scaleL, dotI_exprL env a, FQ.den]; ring
+  | .neg a => by simp [exprL, dotI_scaleL, dotI_exprL env a, FQ.den]
+
+private theorem encE48_spec : ∀ (e : FQ.E),
+    evalB (B48 : Int) (exprL e) = ((encE48 e).p : Int) - (encE48 e).n ∧ sumAbs (exprL e) ≤ (encE48 e).r
+  | .v i => by
+    simp only [exprL, encE48, evalB, evalB_unitL, sumAbs, sumAbs_unitL, nat_mul_eq, shift1_eq, Nat.succ_eq_add_one]
+    constructor
+    · simp only [Nat.cast_zero, sub_zero, zero_add, B48]
+      have h48 : ((281474976710656 : Nat) : Int) = (2 : Int) ^ 48 := by norm_num
+      rw [h48, ← pow_succ', ← pow_mul, mul_comm 48 (i + 1)]; norm_cast
+    · omega
+  | .k c => by
+    cases c with
+    | ofNat m => simp [exprL, encE48, evalB, sumAbs]
+    | negSucc m =>
+      simp only [exprL, encE48, evalB, sumAbs, Int.negSucc_eq, Nat.succ_eq_add_one]
+      constructor
+      · push_cast; ring
+      · have : (-(↑m + 1 : Int)).natAbs = m + 1 := by omega
+        omega
+  | .add a b => by
+    obtain ⟨ha1, ha2⟩ := encE48_spec a; obtain ⟨hb1, hb2⟩ := encE48_spec b
+    refine ⟨?_, le_trans (sumAbs_addL _ _) (Nat.add_le_add ha2 hb2)⟩
+    change evalB _ (addL (exprL a) (exprL b)) = ↑((encE48 a).p + (encE48 b).p) - ↑((encE48 a).n + (encE48 b).n)
+    rw [evalB_addL, ha1, hb1]; push_cast; ring
+  | .sub a b => by
+    obtain ⟨ha1, ha2⟩ := encE48_spec a; obtain ⟨hb1, hb2⟩ := encE48_spec b
+    refine ⟨?_, ?_⟩
+    · change evalB _ (addL (exprL a) (scaleL (-1) (exprL b))) = ↑((encE48 a).p + (encE48 b).n) - ↑((encE48 a).n + (encE48 b).p)
+      rw [evalB_addL, evalB_scaleL, ha1, hb1]; push_cast; ring
+    · change sumAbs (addL (exprL a) (scaleL (-1) (exprL b))) ≤ (encE48 a).r + (encE48 b).r
+      have h1 := sumAbs_scaleL (-1) (exprL b); have h2 := sumAbs_addL (exprL a) (scaleL (-1) (exprL b))
+      simp only [Int.natAbs_neg, Int.natAbs_one, one_mul] at h1; omega
+  | .neg a => by
+    obtain ⟨ha1, ha2⟩ := encE48_spec a
+    refine ⟨?_, ?_⟩
+    · change evalB _ (scaleL (-1) (exprL a)) = ↑(encE48 a).n - ↑(encE48 a).p
+      rw [evalB_scaleL, ha1]; ring
+    · have h1 := sumAbs_scaleL (-1) (exprL a); simp only [Int.natAbs_neg, Int.natAbs_one, one_mul] at h1; exact le_trans h1 ha2
+  | .mul c a | .mulr a c => by
+    obtain ⟨ha1, ha2⟩ := encE48_spec a
+    cases c with
+    | ofNat m =>
+      refine ⟨?_, ?_⟩
+      · change evalB _ (scaleL (Int.ofNat m) (exprL a)) = ↑(m * (encE48 a).p) - ↑(m * (encE48 a).n)
+        rw [evalB_scaleL, ha1]; simp only [Int.ofNat_eq_natCast]; push_cast; ring
+      · have h1 := sumAbs_scaleL (Int.ofNat m) (exprL a)
+        change sumAbs _ ≤ m * (encE48 a).r; simp only [Int.ofNat_eq_natCast, Int.natAbs_natCast] at h1
+        exact le_trans h1 (Nat.mul_le_mul_left m ha2)
+    | negSucc m =>
+      refine ⟨?_, ?_⟩
+      · change evalB _ (scaleL (Int.negSucc m) (exprL a)) = ↑((m + 1) * (encE48 a).n) - ↑((m + 1) * (encE48 a).p)
+        rw [evalB_scaleL, ha1, Int.negSucc_eq]; push_cast; ring
+      · have h1 := sumAbs_scaleL (Int.negSucc m) (exprL a)
+        change sumAbs _ ≤ (m + 1) * (encE48 a).r
+        have hna : (Int.negSucc m).natAbs = m + 1 := rfl
+        rw [hna] at h1; exact le_trans h1 (Nat.mul_le_mul_left (m + 1) ha2)
+
+private def Good (env : List Int) (p n r : Nat) : Prop :=
+  ∃ cs : List Int, dotI env cs ≤ 0 ∧ evalB (B48 : Int) cs = (p : Int) - n ∧ sumAbs cs ≤ r
+
+private def GoodNC (env : List Int) (nc : NCode) : Prop :=
+  if nc.neg then Good env 0 nc.mag nc.rad else Good env nc.mag 0 nc.rad
+
+private def seenEnc (env : List Int) : EncF → Prop
+  | .atom nc => GoodNC env nc
+  | .alt l r => seenEnc env l ∨ seenEnc env r
+  | .both l r => seenEnc env l ∧ seenEnc env r
+
+private def tdenEnc (env : List Int) : FT EncF → Prop
+  | .l ef => seenEnc env ef
+  | .b _ l r => tdenEnc env l ∧ tdenEnc env r
+
+def fden (env : List Int) : FF → Prop
+  | .r x => FQ.rden env x
+  | .o l r => fden env l ∨ fden env r
+  | .a l r => fden env l ∧ fden env r
+  | .skip => True
+
+def tden (env : List Int) : FT FF → Prop
+  | .l f => fden env f
+  | .b _ l r => tden env l ∧ tden env r
+
+private theorem good_zero (env : List Int) : Good env 0 0 0 :=
+  ⟨[], by simp [dotI, dotV], by simp [evalB], by simp [sumAbs]⟩
+
+private theorem good_normN3 {env : List Int} {p n r : Nat} (h : Good env p n r) : GoodNC env (normN3 p n r) := by
+  obtain ⟨cs, hd, he, hr⟩ := h; unfold normN3 GoodNC
+  cases hb : Nat.ble n p with
+  | false =>
+    dsimp only; rw [if_pos rfl]
+    have : ¬ (n ≤ p) := fun hle => by rw [Nat.ble_eq.mpr hle] at hb; cases hb
+    exact ⟨cs, hd, by rw [he, nat_sub_eq]; omega, hr⟩
+  | true =>
+    dsimp only; rw [if_neg Bool.false_ne_true]
+    have hle : n ≤ p := Nat.ble_eq.mp hb
+    exact ⟨cs, hd, by rw [he, nat_sub_eq]; omega, hr⟩
+
+private theorem good_add_nc {env : List Int} {p n r : Nat} {nc : NCode}
+    (w : Nat) (h1 : Good env p n r) (h2 : GoodNC env nc) :
+    (nc.neg = false → Good env (Nat.add p (Nat.mul w nc.mag)) n (Nat.add r (Nat.mul w nc.rad))) ∧
+    (nc.neg = true → Good env p (Nat.add n (Nat.mul w nc.mag)) (Nat.add r (Nat.mul w nc.rad))) := by
+  obtain ⟨c1, hd1, he1, hr1⟩ := h1
+  have step : ∀ {p2 n2 r2 : Nat}, Good env p2 n2 r2 →
+      Good env (Nat.add p (Nat.mul w p2)) (Nat.add n (Nat.mul w n2)) (Nat.add r (Nat.mul w r2)) := by
+    rintro p2 n2 r2 ⟨c2, hd2, he2, hr2⟩
+    refine ⟨addL c1 (scaleL w c2), ?_, ?_, ?_⟩
+    · rw [dotI_addL, dotI_scaleL]; have hw : (0 : Int) ≤ w := Int.natCast_nonneg w; nlinarith
+    · simp only [nat_add_eq, nat_mul_eq]; rw [evalB_addL, evalB_scaleL, he1, he2]; push_cast; ring
+    · have ha := sumAbs_addL c1 (scaleL w c2); have hs := sumAbs_scaleL (w : Int) c2
+      simp only [Int.natAbs_natCast] at hs; have hm := Nat.mul_le_mul_left w hr2
+      simp only [nat_add_eq, nat_mul_eq]; omega
+  constructor
+  · intro hf; unfold GoodNC at h2; rw [hf, if_neg Bool.false_ne_true] at h2; exact step h2
+  · intro ht; unfold GoodNC at h2; rw [ht, if_pos rfl] at h2; exact step h2
+
+private theorem le_good {env : List Int} {a b : FQ.E} (h : FQ.den env a ≤ FQ.den env b) :
+    GoodNC env (normN3 (Nat.add (encE48 a).p (encE48 b).n) (Nat.add (encE48 a).n (encE48 b).p)
+      (Nat.add (encE48 a).r (encE48 b).r)) := by
+  obtain ⟨ha1, ha2⟩ := encE48_spec a; obtain ⟨hb1, hb2⟩ := encE48_spec b
+  apply good_normN3
+  refine ⟨addL (exprL a) (scaleL (-1) (exprL b)), ?_, ?_, ?_⟩
+  · rw [dotI_addL, dotI_scaleL, dotI_exprL, dotI_exprL]; omega
+  · rw [evalB_addL, evalB_scaleL, ha1, hb1]; simp only [nat_add_eq]; push_cast; ring
+  · have s1 := sumAbs_scaleL (-1) (exprL b); have s2 := sumAbs_addL (exprL a) (scaleL (-1) (exprL b))
+    simp only [Int.natAbs_neg, Int.natAbs_one, one_mul] at s1; simp only [nat_add_eq]; omega
+
+private theorem lt_good {env : List Int} {a b : FQ.E} (h : FQ.den env a < FQ.den env b) :
+    GoodNC env (normN3 (Nat.succ (Nat.add (encE48 a).p (encE48 b).n)) (Nat.add (encE48 a).n (encE48 b).p)
+      (Nat.succ (Nat.add (encE48 a).r (encE48 b).r))) := by
+  obtain ⟨ha1, ha2⟩ := encE48_spec a; obtain ⟨hb1, hb2⟩ := encE48_spec b
+  apply good_normN3
+  refine ⟨addL (addL (exprL a) [1]) (scaleL (-1) (exprL b)), ?_, ?_, ?_⟩
+  · rw [dotI_addL, dotI_addL, dotI_scaleL, dotI_exprL, dotI_exprL]; simp only [dotI, dotV, add_zero]; omega
+  · rw [evalB_addL, evalB_addL, evalB_scaleL, ha1, hb1]
+    simp only [evalB, mul_zero, add_zero, nat_add_eq, Nat.succ_eq_add_one]; push_cast; ring
+  · have s1 := sumAbs_scaleL (-1) (exprL b); have s2 := sumAbs_addL (exprL a) [1]
+    have s3 := sumAbs_addL (addL (exprL a) [1]) (scaleL (-1) (exprL b))
+    simp only [Int.natAbs_neg, Int.natAbs_one, one_mul, sumAbs] at s1 s2
+    simp only [nat_add_eq, Nat.succ_eq_add_one]; omega
+
+private theorem encR48_sound {env : List Int} : ∀ {r : FQ.R}, FQ.rden env r → seenEnc env (encR48 r)
+  | .le a b, h => by
+    change GoodNC env (@N3.casesOn (fun _ => NCode) (encE48 a) fun ap an ar =>
+      @N3.casesOn (fun _ => NCode) (encE48 b) fun bp bn br => normN3 (Nat.add ap bn) (Nat.add an bp) (Nat.add ar br))
+    have g := le_good h
+    cases h1 : encE48 a with | mk ap an ar => cases h2 : encE48 b with | mk bp bn br =>
+    rw [h1, h2] at g; exact g
+  | .lt a b, h => by
+    change GoodNC env (@N3.casesOn (fun _ => NCode) (encE48 a) fun ap an ar =>
+      @N3.casesOn (fun _ => NCode) (encE48 b) fun bp bn br => normN3 (Nat.succ (Nat.add ap bn)) (Nat.add an bp) (Nat.succ (Nat.add ar br)))
+    have g := lt_good h
+    cases h1 : encE48 a with | mk ap an ar => cases h2 : encE48 b with | mk bp bn br =>
+    rw [h1, h2] at g; exact g
+  | .ge a b, h => by
+    change GoodNC env (@N3.casesOn (fun _ => NCode) (encE48 a) fun ap an ar =>
+      @N3.casesOn (fun _ => NCode) (encE48 b) fun bp bn br => normN3 (Nat.add bp an) (Nat.add bn ap) (Nat.add ar br))
+    have g := le_good (show FQ.den env b ≤ FQ.den env a from h)
+    cases h1 : encE48 a with | mk ap an ar => cases h2 : encE48 b with | mk bp bn br =>
+    rw [h1, h2] at g; dsimp only at g ⊢; simpa [nat_add_eq, Nat.add_comm] using g
+  | .gt a b, h => by
+    change GoodNC env (@N3.casesOn (fun _ => NCode) (encE48 a) fun ap an ar =>
+      @N3.casesOn (fun _ => NCode) (encE48 b) fun bp bn br => normN3 (Nat.succ (Nat.add bp an)) (Nat.add bn ap) (Nat.succ (Nat.add ar br)))
+    have g := lt_good (show FQ.den env b < FQ.den env a from h)
+    cases h1 : encE48 a with | mk ap an ar => cases h2 : encE48 b with | mk bp bn br =>
+    rw [h1, h2] at g; dsimp only at g ⊢; simpa [nat_add_eq, Nat.add_comm] using g
+  | .eq a b, h => by
+    change GoodNC env (@N3.casesOn (fun _ => NCode) (encE48 a) fun ap an ar =>
+      @N3.casesOn (fun _ => NCode) (encE48 b) fun bp bn br => normN3 (Nat.add ap bn) (Nat.add an bp) (Nat.add ar br)) ∧
+      GoodNC env (@N3.casesOn (fun _ => NCode) (encE48 a) fun ap an ar =>
+      @N3.casesOn (fun _ => NCode) (encE48 b) fun bp bn br => normN3 (Nat.add bp an) (Nat.add bn ap) (Nat.add ar br))
+    have g1 := le_good (le_of_eq h); have g2 := le_good (le_of_eq h.symm)
+    cases h1 : encE48 a with | mk ap an ar => cases h2 : encE48 b with | mk bp bn br =>
+    rw [h1, h2] at g1 g2; dsimp only at g1 g2 ⊢
+    exact ⟨g1, by simpa [nat_add_eq, Nat.add_comm] using g2⟩
+
+private theorem encF48_sound {env : List Int} : ∀ {f : FF}, fden env f → seenEnc env (encF48 f)
+  | .r _, h => encR48_sound h
+  | .o _ _, h => h.imp encF48_sound encF48_sound
+  | .a _ _, h => ⟨encF48_sound h.1, encF48_sound h.2⟩
+  | .skip, _ => by unfold encF48 seenEnc GoodNC; exact good_zero env
+
+private theorem encT48_sound {env : List Int} : ∀ {t : FT FF}, tden env t → tdenEnc env (encT48 t)
+  | .l _, h => encF48_sound h
+  | .b _ _ _, h => ⟨encT48_sound h.1, encT48_sound h.2⟩
+
+private theorem withPad_sound {env : List Int} {n : Nat} {t : FT EncF} (h : tdenEnc env t) :
+    tdenEnc env (withPad n t) := by
+  have hz : seenEnc env (.atom ⟨false, 0, 0⟩) := by unfold seenEnc GoodNC; exact good_zero env
+  exact ⟨h, ⟨⟨⟨⟨hz, hz⟩, ⟨hz, hz⟩⟩, ⟨⟨hz, hz⟩, ⟨hz, hz⟩⟩⟩, ⟨⟨⟨hz, hz⟩, ⟨hz, hz⟩⟩, ⟨⟨hz, hz⟩, ⟨hz, hz⟩⟩⟩⟩⟩
+
+private theorem ftGet_sound {env : List Int} : ∀ {t : FT EncF}, tdenEnc env t → ∀ i, seenEnc env (ftGet t i)
+  | .l _, h, _ => h
+  | .b m _ _, h, i => by
+    change seenEnc env (@Bool.casesOn (fun _ => EncF) (Nat.blt i m) (ftGet _ i) (ftGet _ i))
+    cases Nat.blt i m
+    · exact ftGet_sound h.2 i
+    · exact ftGet_sound h.1 i
+
+private theorem ftSet_sound {env : List Int} : ∀ {t : FT EncF}, tdenEnc env t → ∀ i {v},
+    seenEnc env v → tdenEnc env (ftSet t i v)
+  | .l _, _, _, _, hv => hv
+  | .b m _ _, h, i, v, hv => by
+    change tdenEnc env (@Bool.casesOn (fun _ => FT EncF) (Nat.blt i m)
+      (.b m _ (ftSet _ i v)) (.b m (ftSet _ i v) _))
+    cases Nat.blt i m
+    · exact ⟨h.1, ftSet_sound h.2 i hv⟩
+    · exact ⟨ftSet_sound h.1 i hv, h.2⟩
+
+private theorem pickEnc_sound {env : List Int} : ∀ {ef : EncF}, seenEnc env ef →
+    seenEnc env (pickEnc false ef) ∨ seenEnc env (pickEnc true ef)
+  | .atom _, h => Or.inl h
+  | .alt _ _, h => h
+  | .both _ _, h => Or.inl h
+
+private theorem stepEnc_sound {env : List Int} {t : FT EncF} (h : tdenEnc env t) (i : Nat) :
+    tdenEnc env (stepEnc false i t) ∨ tdenEnc env (stepEnc true i t) :=
+  (pickEnc_sound (ftGet_sound h i)).imp (ftSet_sound h i) (ftSet_sound h i)
+
+private theorem projSide_sound {env : List Int} (s : Bool) : ∀ {ef : EncF}, seenEnc env ef → GoodNC env (projSide s ef)
+  | .atom _, h => h
+  | .alt _ _, _ => by unfold projSide GoodNC; exact good_zero env
+  | .both l r, h => by
+    cases s <;> dsimp only [projSide]
+    · cases l with
+      | atom _ => exact h.1
+      | alt _ _ => unfold GoodNC; exact good_zero env
+      | both _ _ => unfold GoodNC; exact good_zero env
+    · cases r with
+      | atom _ => exact h.2
+      | alt _ _ => unfold GoodNC; exact good_zero env
+      | both _ _ => unfold GoodNC; exact good_zero env
+
+private theorem overNat48_false {env : List Int} {p n r : Nat} (hg : Good env p n r) (ho : overNat48 p n r = true) : False := by
+  obtain ⟨cs, hd, hev, hr⟩ := hg
+  simp only [overNat48, Bool.and_eq_true, Nat.ble_eq, nat_add_eq, M48] at ho
+  cases cs with
+  | nil => simp only [evalB] at hev; omega
+  | cons c0 tail =>
+    simp only [dotI] at hd; simp only [evalB] at hev; simp only [sumAbs] at hr
+    have hB : (B48 : Int) = 281474976710656 := rfl
+    have hBpos : (0 : Int) < (B48 : Int) := by rw [hB]; omega
+    have htail : evalB (B48 : Int) tail = 0 := by
+      by_contra hne
+      have habs : 1 ≤ |evalB (B48 : Int) tail| := Int.one_le_abs hne
+      have hmul : (B48 : Int) ≤ |(B48 : Int) * evalB (B48 : Int) tail| := by
+        rw [abs_mul, abs_of_pos hBpos]; exact le_mul_of_one_le_right (le_of_lt hBpos) habs
+      have hc0 : |c0| = (c0.natAbs : Int) := Int.abs_eq_natAbs c0
+      have hdiff : (B48 : Int) * evalB (B48 : Int) tail = (p : Int) - n - c0 := by omega
+      rw [hdiff] at hmul
+      have htri : |(p : Int) - n - c0| ≤ |(p : Int) - n| + |c0| := abs_sub ((p : Int) - n) c0
+      have hpn : |(p : Int) - n| = (p : Int) - n := abs_of_nonneg (by omega)
+      rw [hpn, hc0] at htri; omega
+    have hdv := evalB_zero_of_lt (B48 : Int) hBpos tail (by omega) htail env 0
+    rw [htail, mul_zero, add_zero] at hev; rw [hdv, add_zero] at hd; omega
+
+private theorem execSym_succ (cur : FT EncF) (gRule gTerm nRules fuel sid p neg r : Nat) (cont : Nat → Nat → Nat → Bool) :
+    execSym cur gRule gTerm nRules (fuel + 1) sid p neg r cont =
+    @Bool.casesOn (fun _ => Bool) (Nat.blt sid nRules)
+      (let tv := Nat.land (Nat.shiftRight gTerm (Nat.mul (Nat.sub sid nRules) 21)) 2097151
+       let idx := Nat.land tv 255
+       let sd := Nat.beq (Nat.land (Nat.shiftRight tv 8) 1) 1
+       let v := Nat.land (Nat.shiftRight tv 9) 63
+       let rSign := Nat.land (Nat.shiftRight tv 15) 1
+       let rmg := Nat.shiftRight tv 16
+       @NCode.casesOn (fun _ => Bool) (projSide sd (ftGet cur idx)) fun vn vm vr =>
+         let a := peelFast48 p neg v rSign rmg vn vm
+         @Bool.casesOn (fun _ => Bool) vn
+           (fc3 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)) cont)
+           (fc3 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)) cont))
+      (let pr := Nat.land (Nat.shiftRight gRule (Nat.mul sid 24)) 16777215
+       execSym cur gRule gTerm nRules fuel (Nat.land pr 4095) p neg r fun p1 n1 r1 =>
+       execSym cur gRule gTerm nRules fuel (Nat.shiftRight pr 12) p1 n1 r1 cont) := rfl
+
+private theorem execSym_false {env : List Int} {cur : FT EncF} (hcur : tdenEnc env cur)
+    (gRule gTerm nRules : Nat) (fuel : Nat) :
+    ∀ (sid p neg r : Nat) (cont : Nat → Nat → Nat → Bool), Good env p neg r →
+    (∀ (p' n' r' : Nat), Good env p' n' r' → cont p' n' r' = false) →
+    execSym cur gRule gTerm nRules fuel sid p neg r cont = false := by
+  induction fuel with
+  | zero => intro _ _ _ _ _ _ _; rfl
+  | succ fuel ih =>
+    intro sid p neg r cont hg hcont; rw [execSym_succ]
+    cases Nat.blt sid nRules <;> dsimp only
+    · set tv := Nat.land (Nat.shiftRight gTerm (Nat.mul (Nat.sub sid nRules) 21)) 2097151
+      have hnc := projSide_sound (Nat.beq (Nat.land (Nat.shiftRight tv 8) 1) 1) (ftGet_sound hcur (Nat.land tv 255))
+      cases hpr : projSide (Nat.beq (Nat.land (Nat.shiftRight tv 8) 1) 1) (ftGet cur (Nat.land tv 255)) with
+      | mk vn vm vr =>
+        rw [hpr] at hnc; dsimp only
+        have hcomb := good_add_nc (peelFast48 p neg (Nat.land (Nat.shiftRight tv 9) 63) (Nat.land (Nat.shiftRight tv 15) 1) (Nat.shiftRight tv 16) vn vm) hg hnc
+        cases vn <;> dsimp only <;> rw [fc3_eq]
+        · exact hcont _ _ _ (hcomb.1 rfl)
+        · exact hcont _ _ _ (hcomb.2 rfl)
+    · exact ih _ p neg r _ hg fun p1 n1 r1 hg1 => ih _ p1 n1 r1 cont hg1 hcont
+
+private theorem execSym_cont_false (cur : FT EncF) (gRule gTerm nRules : Nat) (fuel : Nat) :
+    ∀ (sid p neg r : Nat) (cont : Nat → Nat → Nat → Bool),
+    (∀ (p' n' r' : Nat), cont p' n' r' = false) → execSym cur gRule gTerm nRules fuel sid p neg r cont = false := by
+  induction fuel with
+  | zero => intro _ _ _ _ _ _; rfl
+  | succ fuel ih =>
+    intro sid p neg r cont hc; rw [execSym_succ]
+    cases Nat.blt sid nRules <;> dsimp only
+    · cases projSide _ (ftGet cur _) with
+      | mk vn _ _ => dsimp only; cases vn <;> dsimp only <;> rw [fc3_eq] <;> exact hc _ _ _
+    · exact ih _ p neg r _ fun p1 n1 r1 => ih _ p1 n1 r1 cont hc
+
+private theorem readSym_false (u : Nat) (k : Nat → Nat → Bool) (h : ∀ s u', k s u' = false) : readSym u k = false := by
+  unfold readSym; cases Nat.beq (Nat.land u 1) 0 <;> dsimp only
+  · cases Nat.beq (Nat.land u 2) 0 <;> exact h _ _
+  · exact h _ _
+
+private theorem readW_false (u : Nat) (k : Nat → Nat → Bool) (h : ∀ w u', k w u' = false) : readW u k = false := by
+  unfold readW; cases Nat.beq (Nat.land u 1) 0 <;> dsimp only
+  · cases Nat.beq (Nat.land u 2) 0 <;> exact h _ _
+  · exact h _ _
+
+private theorem runSyms_false {env : List Int} {cur : FT EncF} (hcur : tdenEnc env cur)
+    (gRule gTerm nRules : Nat) (np : Nat) :
+    ∀ (p neg r u : Nat) (cont : Nat → Bool), Good env p neg r →
+    runSyms cur gRule gTerm nRules np p neg r u cont = false := by
+  induction np with
+  | zero =>
+    intro p neg r u cont hg; change (overNat48 p neg r && cont u) = false
+    cases ho : overNat48 p neg r
+    · rfl
+    · exact False.elim (overNat48_false hg ho)
+  | succ np ih =>
+    intro p neg r u cont hg
+    change readSym u (fun sid u' => execSym cur gRule gTerm nRules 32 sid p neg r fun p' n' r' => runSyms cur gRule gTerm nRules np p' n' r' u' cont) = false
+    apply readSym_false; intro sid u'
+    exact execSym_false hcur gRule gTerm nRules 32 sid p neg r _ hg fun p' n' r' hg' => ih p' n' r' u' cont hg'
+
+private theorem runSyms_cont_false (cur : FT EncF) (gRule gTerm nRules : Nat) (np : Nat) :
+    ∀ (p neg r u : Nat) (cont : Nat → Bool), (∀ (u' : Nat), cont u' = false) →
+    runSyms cur gRule gTerm nRules np p neg r u cont = false := by
+  induction np with
+  | zero => intro p neg r u cont hc; change (overNat48 p neg r && cont u) = false; rw [hc]; cases overNat48 p neg r <;> rfl
+  | succ np ih =>
+    intro p neg r u cont hc
+    change readSym u (fun sid u' => execSym cur gRule gTerm nRules 32 sid p neg r fun p' n' r' => runSyms cur gRule gTerm nRules np p' n' r' u' cont) = false
+    apply readSym_false; intro sid u'
+    exact execSym_cont_false cur gRule gTerm nRules 32 sid p neg r _ fun p' n' r' => ih p' n' r' u' cont hc
+
+private theorem runSeeds_succ (cur : FT EncF) (gRule gTerm nRules np ns p neg r u : Nat)
+    (cont : Nat → Bool) :
+    runSeeds cur gRule gTerm nRules np (ns + 1) p neg r u cont =
+    readW (Nat.shiftRight u 9) (fun w u' =>
+      @NCode.casesOn (fun _ => Bool) (projSide (Nat.beq (Nat.land (Nat.shiftRight u 8) 1) 1) (ftGet cur (Nat.land u 255))) fun vn vm vr =>
+        @Bool.casesOn (fun _ => Bool) vn
+          (fc3 (Nat.add p (Nat.mul w vm)) neg (Nat.add r (Nat.mul w vr)) fun p' n' r' =>
+            runSeeds cur gRule gTerm nRules np ns p' n' r' u' cont)
+          (fc3 p (Nat.add neg (Nat.mul w vm)) (Nat.add r (Nat.mul w vr)) fun p' n' r' =>
+            runSeeds cur gRule gTerm nRules np ns p' n' r' u' cont)) := rfl
+
+private theorem runSeeds_false {env : List Int} {cur : FT EncF} (hcur : tdenEnc env cur)
+    (gRule gTerm nRules np : Nat) (ns : Nat) :
+    ∀ (p neg r u : Nat) (cont : Nat → Bool), Good env p neg r →
+    runSeeds cur gRule gTerm nRules np ns p neg r u cont = false := by
+  induction ns with
+  | zero => intro p neg r u cont hg; exact runSyms_false hcur gRule gTerm nRules np p neg r u cont hg
+  | succ ns ih =>
+    intro p neg r u cont hg
+    rw [runSeeds_succ]
+    apply readW_false; intro w u'
+    have hnc := projSide_sound (Nat.beq (Nat.land (Nat.shiftRight u 8) 1) 1) (ftGet_sound hcur (Nat.land u 255))
+    cases hpr : projSide (Nat.beq (Nat.land (Nat.shiftRight u 8) 1) 1) (ftGet cur (Nat.land u 255)) with
+    | mk vn vm vr =>
+      rw [hpr] at hnc; dsimp only
+      have hcomb := good_add_nc w hg hnc
+      cases vn <;> dsimp only <;> rw [fc3_eq]
+      · exact ih _ _ _ _ _ (hcomb.1 rfl)
+      · exact ih _ _ _ _ _ (hcomb.2 rfl)
+
+private theorem runSeeds_cont_false (cur : FT EncF) (gRule gTerm nRules np : Nat) (ns : Nat) :
+    ∀ (p neg r u : Nat) (cont : Nat → Bool), (∀ (u' : Nat), cont u' = false) →
+    runSeeds cur gRule gTerm nRules np ns p neg r u cont = false := by
+  induction ns with
+  | zero => intro p neg r u cont hc; exact runSyms_cont_false cur gRule gTerm nRules np p neg r u cont hc
+  | succ ns ih =>
+    intro p neg r u cont hc; rw [runSeeds_succ]
+    apply readW_false; intro w u'
+    cases projSide _ (ftGet cur _) with
+    | mk vn _ _ => dsimp only; cases vn <;> dsimp only <;> rw [fc3_eq] <;> exact ih _ _ _ _ _ hc
+
+private theorem evalTree_succ (gRule gTerm nRules : Nat) (zLD : FT Nat) (depth : Nat)
+    (cur : FT EncF) (u : Nat) (cont : Nat → Bool) :
+    evalTree gRule gTerm nRules zLD (depth + 1) cur u cont =
+    (let tag := Nat.land u 3
+     let u1 := Nat.shiftRight u 2
+     @Bool.casesOn (fun _ => Bool) (Nat.beq tag 0)
+       (@Bool.casesOn (fun _ => Bool) (Nat.beq tag 1)
+         (@Bool.casesOn (fun _ => Bool) (Nat.beq tag 2)
+           (let v := Nat.land u1 63
+            let sl := Nat.land (Nat.shiftRight u1 6) 255
+            let k := decZZ (Nat.land (Nat.shiftRight u1 14) 4095)
+            evalTree gRule gTerm nRules zLD depth (ftSet cur sl (encR48 (.lt (.v v) (.k k)))) (Nat.shiftRight u1 26)
+              (fun uR => evalTree gRule gTerm nRules zLD depth (ftSet cur sl (encR48 (.le (.k k) (.v v)))) uR cont))
+           (evalLeaf cur gRule gTerm nRules u1 cont))
+         (evalTree gRule gTerm nRules zLD depth cur (ftGet zLD (Nat.land u1 4095)) (fun _ => cont (Nat.shiftRight u1 12))))
+       (let idx := Nat.land u1 255
+        evalTree gRule gTerm nRules zLD depth (stepEnc false idx cur) (Nat.shiftRight u1 8)
+          (fun uR => evalTree gRule gTerm nRules zLD depth (stepEnc true idx cur) uR cont))) := rfl
+
+private theorem evalTree_cont_false (gRule gTerm nRules : Nat) (zLD : FT Nat) (depth : Nat) :
+    ∀ (cur : FT EncF) (u : Nat) (cont : Nat → Bool), (∀ (u' : Nat), cont u' = false) →
+    evalTree gRule gTerm nRules zLD depth cur u cont = false := by
+  induction depth with
+  | zero => intro _ _ _ _; rfl
+  | succ depth ih =>
+    intro cur u cont hc; rw [evalTree_succ]; dsimp only
+    cases Nat.beq (Nat.land u 3) 0 <;> dsimp only
+    · cases Nat.beq (Nat.land u 3) 1 <;> dsimp only
+      · cases Nat.beq (Nat.land u 3) 2 <;> dsimp only
+        · exact ih _ _ _ fun _ => ih _ _ _ hc
+        · unfold evalLeaf; exact runSeeds_cont_false cur gRule gTerm nRules _ _ 0 0 0 _ cont hc
+      · exact ih cur _ _ fun _ => hc _
+    · exact ih _ _ _ fun _ => ih _ _ _ hc
+
+private theorem evalTree_false {env : List Int} (gRule gTerm nRules : Nat) (zLD : FT Nat) (depth : Nat) :
+    ∀ (cur : FT EncF) (u : Nat) (cont : Nat → Bool), tdenEnc env cur →
+    evalTree gRule gTerm nRules zLD depth cur u cont = false := by
+  induction depth with
+  | zero => intro _ _ _ _; rfl
+  | succ depth ih =>
+    intro cur u cont hcur; rw [evalTree_succ]; dsimp only
+    cases Nat.beq (Nat.land u 3) 0 <;> dsimp only
+    · cases Nat.beq (Nat.land u 3) 1 <;> dsimp only
+      · cases Nat.beq (Nat.land u 3) 2 <;> dsimp only
+        · set u1 := Nat.shiftRight u 2
+          set v := Nat.land u1 63
+          set k := decZZ (Nat.land (Nat.shiftRight u1 14) 4095)
+          cases lt_or_ge (FQ.get env v) k with
+          | inl hlt => exact ih _ _ _ (ftSet_sound hcur _ (encR48_sound (r := .lt (.v v) (.k k)) hlt))
+          | inr hge =>
+            exact evalTree_cont_false gRule gTerm nRules zLD depth _ _ _ (fun _ =>
+              ih _ _ _ (ftSet_sound hcur _ (encR48_sound (r := .le (.k k) (.v v)) hge)))
+        · unfold evalLeaf; exact runSeeds_false hcur gRule gTerm nRules _ _ 0 0 0 _ cont (good_zero env)
+      · exact ih cur _ _ hcur
+    · cases stepEnc_sound hcur (Nat.land (Nat.shiftRight u 2) 255) with
+      | inl hL => exact ih _ _ _ hL
+      | inr hR => exact evalTree_cont_false gRule gTerm nRules zLD depth _ _ _ fun _ => ih _ _ _ hR
+
+private theorem validUTree_false {env : List Int} (gRule gTerm nRules : Nat) (zLD : FT Nat) :
+    ∀ (tr : UTree) (cur : FT EncF), tdenEnc env cur → validUTree gRule gTerm nRules zLD tr cur = false
+  | .d i l r, cur, hcur => by
+    change (validUTree gRule gTerm nRules zLD l (stepEnc false i cur) &&
+      validUTree gRule gTerm nRules zLD r (stepEnc true i cur)) = false
+    cases stepEnc_sound hcur i with
+    | inl hL => rw [validUTree_false gRule gTerm nRules zLD l _ hL]; rfl
+    | inr hR => rw [validUTree_false gRule gTerm nRules zLD r _ hR]; cases validUTree gRule gTerm nRules zLD l _ <;> rfl
+  | .k v sl c l r, cur, hcur => by
+    change (validUTree gRule gTerm nRules zLD l (ftSet cur sl (encR48 (.lt (.v v) (.k c)))) &&
+      validUTree gRule gTerm nRules zLD r (ftSet cur sl (encR48 (.le (.k c) (.v v))))) = false
+    cases lt_or_ge (FQ.get env v) c with
+    | inl hlt => rw [validUTree_false gRule gTerm nRules zLD l _ (ftSet_sound hcur sl (encR48_sound (r := .lt (.v v) (.k c)) hlt))]; rfl
+    | inr hge =>
+      rw [validUTree_false gRule gTerm nRules zLD r _ (ftSet_sound hcur sl (encR48_sound (r := .le (.k c) (.v v)) hge))]
+      cases validUTree gRule gTerm nRules zLD l _ <;> rfl
+  | .c u, cur, hcur => evalTree_false gRule gTerm nRules zLD 256 cur u (fun _ => true) hcur
+
+theorem treeFalse (gRule gTerm nRules : Nat) (zLD : FT Nat)
+    (env : List Int) (n : Nat) (t : FT FF) (tr : UTree)
+    (h : tden env t)
+    (ok : validUTree gRule gTerm nRules zLD tr (withPad n (encT48 t)) = true) : False := by
+  have hf := validUTree_false gRule gTerm nRules zLD tr (withPad n (encT48 t)) (withPad_sound (encT48_sound h))
+  rw [hf] at ok; exact Bool.false_ne_true ok
+
+private theorem encListAux_sound {env : List Int} : ∀ (lo : Nat) (rs : List FQ.R),
+    FQ.All env rs → tdenEnc env (encListAux lo rs)
+  | _, [], _ => by unfold encListAux tdenEnc seenEnc GoodNC; exact good_zero env
+  | _, [_], h => encR48_sound h.1
+  | lo, _ :: _ :: _, h => ⟨encR48_sound h.1, encListAux_sound (Nat.add lo 1) _ h.2⟩
+
+theorem leafFalse (gRule gTerm nRules : Nat) (env : List Int) (rs : List FQ.R) (u : Nat)
+    (ok : evalLeaf (encListAux 0 rs) gRule gTerm nRules u (fun _ => true) = true) :
+    FQ.ApplyRows env rs :=
+  FQ.curryRows env rs fun hall => by
+    have hcur := encListAux_sound 0 rs hall
+    have hf := runSeeds_false hcur gRule gTerm nRules
+      (Nat.land (Nat.shiftRight u 4) 63) (Nat.land u 15) 0 0 0 (Nat.shiftRight u 10) (fun _ => true) (good_zero env)
+    change runSeeds (encListAux 0 rs) gRule gTerm nRules
+      (Nat.land (Nat.shiftRight u 4) 63) (Nat.land u 15) 0 0 0 (Nat.shiftRight u 10) (fun _ => true) = true at ok
+    rw [hf] at ok; exact Bool.false_ne_true ok
+
+end
+end
+end _FQP48_ExtraLong74
+
+private abbrev _FL {α : Type} := @_FQP48_ExtraLong74.FT.l α
+private abbrev _FB {α : Type} := @_FQP48_ExtraLong74.FT.b α
+private abbrev _FP {α : Type} := @_FQP48_ExtraLong74.b2 α
+private abbrev _FY {α : Type} := @_FQP48_ExtraLong74.b3 α
+private abbrev _FQ {α : Type} := @_FQP48_ExtraLong74.b4 α
+private abbrev _FH {α : Type} := @_FQP48_ExtraLong74.b8 α
+private abbrev _FW {α : Type} := @_FQP48_ExtraLong74.b16 α
+private abbrev _FR := _FQP48_ExtraLong74.FF.r
+private abbrev _FO := _FQP48_ExtraLong74.FF.o
+private abbrev _FA := _FQP48_ExtraLong74.FF.a
+private abbrev _FS := _FQP48_ExtraLong74.FF.skip
+private abbrev _FD := _FQP48_ExtraLong74.UTree.d
+private abbrev _FK := _FQP48_ExtraLong74.UTree.k
+private abbrev _FC := _FQP48_ExtraLong74.UTree.c
+private noncomputable def _fgR : Nat := 0x2638c44e2931db55c1a52b805f3350f639e26048129227355e2aa3092210001b01d256956a34e1d044b2112882d820356c25d56b1f02ec1f93861a628138221d2db28125a1b72012731f920e2154585651af56300026d2b84b11f71e71fa1e91e81e11e21eb52c1ce20e3b852b25e1952152362c01902d126d21228408f23b4612313301b928c20e23b1f43561bb05d2113d827b4b11962261e01ea29521d2e12082c255b18c21823847d27f3532c22182262020402512891ed2943881e23121f235f2ae1f52ce21f28e1fc1eb39922120828421821922d2182152111e32762212c227620e2c23172ba36522847e20e00228926d31423831728120e2d120121b1df1a11de5311dd55c1dc1cc1d645c1c518f1c10901c02681bf3211b62071b427c1b101f1a018f19f01f1040fa0971d91ba18f0601ec0440900430421a30fd1a22810fe4c20953821c820109121718d1cb1b746e46d0003e43e14661b546356856725938b1c45130fb2c61cb26d1c926d56e26d5624445614430952c31d83181d755d1e255a38723700025b2602f101655933c2ee29c2be3144b12073422a134024223422633c1fb41727e28f0f625923d2591b924325d1e31da21123521109322622d22620e21833521f2c820729e22428c2102f621e22528d0fc1fa4003a23272640fe32c0613001b22791e21e72781e755522d1f325719e3fb1033fb1e92ff49520d1e620d0fd2891b32ca2851fc5522562642771ba23c01523c23c25427a23b1fd20a23e1f52b81ec24739a2042852a62092ae20927b1e81c21e12ae1f41ed1f41fb3ef22f2023e02da44f1ef1f12701ca29821426e1ff1e02881e01f11e02e22012832452781f32fc1f331f25123e1ee1051f81be22a23322a25722a1c32220302220622084982081cc2210131ff20c25123e2002182e825027601436518c3b82f108f18c2c22171c60f918e1923182c12111b72f618d21244a3861d31d45561d156d1cf1d51bd3141ae2ec1ad2251aa24319d09019b27f1022881012851a501f1a32930fa22702f27302425a1c81bc05920e0591c91b72c13511ac3890fb34c09334c55f4431f42c32c33161e02271ed4c604131200331223631023d2a119c2b819a22022d2202f92e522f27e0fc24320e3092332320912182d51ea1fb21f1e521f20a3325572243332103bf20f3be20e25527c1ab28c1f83622202b12b128b32139e21f30023836122621d2e01e418f22d31620d1e92ca28a2885542612a727622f23b24723b3fe2fc05e2851f51e11a21f420625f3f01f02ae20223d20209025e26025e1e91e63971e605a26e32620105a2452bb2510251ed0131ed2b31e53021e523a1e52d828126f28121723800e2082092962261fa0022732151f42c81912c118e1c622821a27f0022d11c72832851971fa1ca1c90f819304023d5662c14495604440201ff2313101ed26b2d721b0912e82c121a22f2591e51e319926825d21f1eb21f25333319827a02321224427920a1e710022d09628926055339c27822f29928e35626028527621521725f1ee2724301ef2031e039820126f2515641f92601f93971e51a91f71f122a1e522a21b29602018b2a71e31f54062173562033563df4661e022a2ae2001b83142122012ee1cd1c82f62823461931ff23e26b1e73af25a3ae2591ea3222242333621a82120ff21218c2122732122b61f42021fb2a62231a72012f31f90f72282f734820242c23827301f18b2892011f105c2810f81e224324d2321e621f2a721f2a621d05b3fb2ff20d0072891e02761fd2012a71f90201f83ca3532ec19431f4c62810221a42f41f344244e2921ee33409420627c1fc2ae2512d51e32170f72501f92732832f227f2501e323829223828821d2d52333b601420720720621720e23b35a1f71ec0921f425021f5581e82172c80022922880211ed1e22202010092510132d123d1f30131f825320d1e01f92380401e021f0022880072d11fd22d00247d23818b2812381e01e30f6284
+private noncomputable def _fgT : Nat := 0x4a8283480413e030ce0586902020a06084051090a8410584242c890000ca07068870244381a21a0910d10283c42424188030cc030a181c32824110080c50c862008310381a219085020488643080940200095060628282301619e0c09506861c182320608c0708f03860c0c31a0c181080cf0206901c25410183020920106f80c23c16100050c18304a824202061050208e020414102480811e050920386f81023c0c108040c20406040833c021a40a0860392001430c3e20c030d0100610743243c1061f090100448782083a1b61b09b0d84384420c06102160c00b06282d00c301b81a2400384e0682301818e010c807a0180c3043a110160810e861c2c00004002020ec0bd4180c3ac2c15817086080a002d628061561610907871064288320060d0e20c0510603882e14417281080710742883a182130a90b87406021c1814e13143020600542062a1060a0c10686b86c1140012e1b2050886086032832184110cc86800823f101e1b81909c0c8a003c3a83215419143008618143782c1c01509e0b04303c90018194130a00a87185828c2c006070010386f06c2783610c1428107083018280321c61a0a30d08100c3982214c11102038410403783413c1a1400706641c280301c6190a30c873048298241840b0d00d04806890022118000940c06d8643602c130160d80a84c05431c1418a180d00e8480743103c1a01f0900f84a06436c3418a1e0850f003828010141281b0000204484022c36101080c6008a00283143810a1c0c186060870204381870c0800d04183c314261a61b08c0404986c34c381261c0d30f84987c274321ca1a0a50d0720442902228010205080688742443a12e190d60d040434332081b2160990b06100c3100a1920b1430284482c1180c18106092060000183020e1aa0814e0386281c33c141810508e0406a82831a0829c080c38504181821004181000d2058604105381408a080030404005081424286120c10b0400543141240a130ca0584182c50c26084060c600066430a040e40a02084057e20403282040a0bfc40884400c21800187040808206200021006000000d10f0488783583618c0d0860600180036426132130c3808404043140bf881914307962014218241b81c09c0e0420203803240a0d4030106282090405f881208c0386f064278321030d28108868060240301b0140980a06c04c2602618419083080428743503608a040810a06584422c221961b0c18406d068202221341a0460184601432c24116120840686587022c381821b0810d86d07026838082070c40e84044822018388130c00c040c2c34c3a1261d0cc8406986424c321841c0830f06284871010106110c30d06886c314341221b08c02061054a04281060d0c20906104c2101c1860914301861030332121aa0b0cc0186782c2380a12a0b0808286f82c33c0e19c0408f0410280c33c10181030cf0486702020813a820600301040c3c1180419808a010187485c2a0301ce130ca00067008a040a1281a2050604184c370361381b0ca0b0650080000a1100d00a0180080c380305021508707041838340361201b0d00c8480643403c1201e0d00e04c044104081100708407840c0432c20116100840602302030c1e186180818806301021c081861e04503842074368361341b0810d044018202181020f2810606487421c1e108110c20504280825c341841b08007041850206101881708006040c1c31a0a11c090ce018a70242481610c0d0cc82861c08202041941800703021008114041980108003066804f04001c2180a10c04401020c0e194110040286102430c0c10a030d40c04042c30c365020f0840f046018240381b011080080a18282102018a0d0c90806086830e102860e0820a06587432c3c1161e0000380201c3101a1860e0840b0018282200a100110818484102c208341ae190c109001814218161840f087068400042102e1100b0c4020670142100a11e030c1048418240280411009143010418043081c1940f0840a06181032814136190850c8a182426c3418c16083028038102242210a0a0c20d02281831c0018a0f08003842070318041030e084048600642043000e070c20c06e8642243a480000c10a860c002021c10a1a0d70d0620543642a132150840a862840310022120d0c90b84083050c0c18406092050678182000818c080ca030628441140a194070c60a84103021810006030830d8400340100810612080090400202140a18c0e0cb0984485422c3a1000f0c40b0618583080e008030820c86286c21436192130c20b0618402142019c090c301865030318241020b0c3008628083280610c09080058610003142e110020cc8006a06430820182080870384083830028112140830b06204430c18188180820c04186825834106150c30384081801c0419a000c70806a06830c0440a070c60886603c3100c186110c9088618203301a10e060c10a0408402242e10c01083010640208141219c0a0cc0586501431402194080810686081431820199060c80586401c3102818c070c70886485422c261060c0800486203821418186170c4080648603103410a150890982100c20c08188120c38006503430c32190020960d84081c2082a1840508304062854208381000a0820d84204820824104110820b8408283281218a000820286501020402108130810904081431c2a1880f0c2008448643100e190040c30e06383420808104020c6030638502080218c140860186004c310361121a0cc04861034304221921c0890e06381830c28112120c80284283c30c24000030890c0640282180a18c0a082070430183242818c090c30506187420c3a1081b0810204206831816110010800184282020200184170cc0206400c3000410408143040430282103218c130c50a0428502081a18600088050428183000a10a160840c06384c20c38188190c90904084c31c12186130c80606384831c2e40a080c70b064864324361980c0c0018618542142e10c020c1020600183200210a130c000801818300181820e0c90d0400002141218a160c10180380c1040610a000c70106203032022108000c10804281c2080e1880a0c70286083c31c1c104130c009061008310261900608200040844310121820708508862020208061860b0c602843010210021820c0890d8428383002218e080c10504103c214301900008101060034214021800a0c10306080831016100020c10004283431c081800708505840824300161040a0c0020600242041010203045018600383201218e0c0c00406380c3001e18e0b0c0080418002040010a120c70386082c3040218000
+private noncomputable def _fzL : _FQP48_ExtraLong74.FT Nat := (_FB 128 (_FB 64 (_FB 32 (_FB 16 (_FW 0 0x260d00f1e8cacb24cc9eb494c83f816710cc21210bc1e4944c1a49e3d1959665f8fd665db9a92590765b5938e051830020da7b43c493d64fba48e41fc0b38866109085e0f1ca6847a327accbb7349f7490c83b3a3cd8bc360ec2450c008389ed0f124f59596805907f02ce219842421783c729a11e8c9eb2b2d00720edcd3a3cd8bc360ec3848c008329e4c1f1253d997e4c9924e595a02e41f8fc605143197e65d917e4c9924e8098d966b781840c0083a9e2d8381e00436261013de53d9b1e52fd0405c83f214c0c206260c7a329eccbb27cc9f7400c7f33a4c9c7404c83b028c18010753c813254ca7b27cca771fcc9ef214ca33058918008702c813403c953297e810a64c981838c4f794be805907f40853264c0c1c66847a32b2d00720ec50323bce8f362f0d83b0f1230020ca78404f794bf4099348fc83f214c0c1c632ec993140cfff48ec6cb35bc0c1c60041f4f16c1e0f204c9ef254ca5f264ccb71fcc8530308182a8749c813254ca7b27cca771fcc9ef214ca3306c918008702c0086c4c2b0689d23748cc827450318813e24acb254c93327ad22f817638cc29f3337081050050d4b80b0cbb90264f795964a9941649993d702ce219842421783c82850 0x10be4159a499d02f210cda3147c07206 0x42f99a66be5210cc17147c071c6 0x191c81b40ff49266cda3147c071c6 0x217cd9722dd03f411ce8b1f3ceb3147c07246 0x20bcda7504bf966640f94fe2810206 0x20bcdab504bf966640f94fe2810206 0x857228c7d33a7c53f287cc1726ac03206 0x217c8571face9f4a1c9e3259c99b26ac03246 0x9df369cb232ccdb51f1c0a186 0x209665ba825fcb331f1c14186 0x82f36ac83b2e7c6c728ec0b186 0x1073277c7d20ecb9f28ec0f186 0xf0718b8b245dfd22bc503dd319810628e9251c80748ace871f2c8af140f74c66041ca0b5fd489cbf31f5c9d7203ca0f21dc0724600211933a0dc539aca2f263c97f02c618018503caaf1e0ce7f0343180084c9c7833a49171e4ca2f22bc503dd319810628008485c008444c8a328bce91e7c91722bc503dd31981062800 0x14467f99622ec1010605a4a929cc9e72afc807050518008609c442442d8f3e55d9af75680630c2202d25494e6088430010c1388848d832cacabb35eead00c61844 0x273d25bf448bb04441816d2a4acf21ef5104c418008609c3c24749904fc0d32018a30780b695256781e10c004304e1e12304c85be069900c5183c) (_FW 16 0x41225cb7b397c1810605c482f6d441331c1a1060021b271a1513a7d01f23dca17af4071861a017120bdb50682180086c9c6854525f331c8f7285ebd01c61868 0x243cc33874c2b04c41817517fcd6f219c8a3064418008689c48524a3f27ec8bf284eb900c6184805d45ff048118008689c48524c2f246c8bf284eb900c61848 0x14468479622ec1110605e49bf312cacf223f51050518008609c400c595904fc0a400c5184005e49bf312cacf040318008609c400c6e790b7c0a400c51840 0x238cb0b212c8a324fc79f2bfc593340324643dc8930202181447dc8a3054218140374afb01c1181c06141c2beccdf191c150c607014 0x52a46cc45bd290185186502c1182cd00a0230580748f2e058230000ce80045d8f1680140c60002c 0x2918cab0c5a52bcaa028c3049a1210ae40382e10c1201da1188000d880045d9a7e80170c600024 0x2d149fc78f1f7cb371f2c8cbea71b8334f8cc1439568964682d8f1e6159286675f022f07d7e191c143956896466138f1e93d9287b627078a0618a05004b4478f1f7cb37308c7cb1e6fe166e0c340c3940019cf688fbe59b98463e59197d4e370669f1982872800 0xf36431976e4978fe6050a30fde1a9006c01101451800 0x288d08f4b0c83722ec121460c40d911e437a400c518400c59590de28a400c518400c40d8f3e51fa400c518400c6e7947e28a400c51840 0x3d3ee526dcd33b4f006186294c84718ecd337b53cb4f1cb57018818a530541185400112b9f480b2f4de00c28c000fdf3e90163fbbc01851800 0xdd238c937317ca8b1edc1921cd0f3228fc2e0324607018507093701c1181c 0x708f073c94b644dbc299c061860a01890a078302811828 0x1ca3cbd2a3e5cc298ce330186180006640008b400 0x748f2f4a8faf30a6338cc0618600019d0008bb02c11800 0x3b4797a447cb178c8730145180006c40008b400 0xe11fbc0a0460a01890a07ef494a7302c31828)) (_FB 48 (_FW 32 0x72846200033200117669fa005031800 0x6f5f94f4cb3301db102051800 0x604807190cc53354c80b24acae7216cb57014918807190c9bb202cd1f216c943227cd23014918008504c04 0x3c186a52db004405146 0x162aecb7b1f1c97735ec19186 0x3d12aecb7b1f1c9771f4c19186 0x162aecb7b1f1c9771f4c19186 0x7892bf7479700c4180910021a0f 0x7bdd1e5c9db00c4180910021a0f 0xf701e5c7e700c4180950021a0f 0xa46899b31ec82301c5181190021d0f 0x2e414a1f1f1c87f00c51811d0021c0f 0x12e9217c079700c4180990021a0f 0x4bbc10100c3180990021a0f 0x2022a3d3c53a8c16d3f0954360314a 0x5f71e4ead00c319e5776ad00c31824) (_FW 48 0x5e71e4e9900c318613216e9900c3182c 0xe0a8884d97331ebd01c51838 0x141c4dae4030c6bc645246eb900c41840 0x181ccf31f5f79040e20c30399664bdb62481c41800 0xad484f480186334a2a3a400c31820 0xa929cc0f086 0x26fcc4b2b3c0f0c6 0xe071edc517356c0d10618dc853212c8a324fc80b21cc5900c8181c 0x9296369e198ce0588324a31d9a6640f8faef0a6701871828 0x9747ef172c8032f6f6501851800 0x9747ef172ca57200f6501851800 0x79b218cbb720dc7f30285187efa44803178c87301451800 0x2c8cd4f228c7af296d1f3221d1ef2d9f5166e0324647ac7af31cc090c60000b27 0xa92b3c10086 0x28ac81b30ec130c6 0x26fc7e33eec100c6))) (_FB 96 (_FB 80 (_FW 64 0x306c8db37ec0e0c6 0x26fc9af397c0f0c6 0x2c9c80b358c120c6 0x306c7e3251c0e0c6 0xd640e046 0xd650e046 0x4123dc997246ce97285c1c186 0x21d22fc9272e6d283284c1b186 0x82f6d419086 0x17fc14046 0x27cc79f4e8c130c6 0x27cc7d3397c0e0c6 0x20bca6321bc150c6 0x20bc82721cc140c6 0x238d1522cc8376b485b15ac031c6 0x151edc79f2bfc1933403186) (_FW 80 0xa6963768d1ba7406146 0x83bdf5e1dd4a3f250c7ab451c02206 0x4b58ba46cc4a406146 0x192658a50c3201fa9aa4b09d4360314a 0x220a764d78fde3c79bff3889d847aab08e1018a 0x547b31e7ccd229fb20cc1f4a2660b14a 0x646262944fc80798a330954360314a 0x193f7d1eec7ef1ead14b201e771a4b095436021ca 0x175114a4f73c21384e6c4e0f10a 0x3a4dd8f7648dc8d0403186 0x1e19ecb2bab403106 0x1e1b485ba6403106 0xa468cc7af407106 0x2e41491bae403106 0x4ba3690b69003106 0x107b71e9c8b3290c85b15ac031c6)) (_FB 112 (_FW 96 0xe86e326ec943227c82b348c051c6 0x6371f8c84b228c93f2bfc87316403206 0x4f240191365e9bc299c06186 0x79b167c80b237c89f1fdc06186 0x3c1cfa44d97a6f006146 0x18cc7b71eecc5b255ca3f250c7ab451c02246 0x1e0c5cb296cbdbd9406146 0x1e0c5cb295ca5bd9406146 0x1e0c5bf296cbdb4d406146 0x1fbc5bf200cbdb4d406146 0x1e0c5bf295ca5b4d406146 0x1fbc5bf295c8034d406146 0x1e0e91296c5e321cc05146 0x523195618b4d2321cc05186 0x2a577494324ac03106 0xfca7a6039007bc8208146) (_FW 112 0x6ed4af4070c6 0xa3632390366899b208c07186 0x148897332ccc71aac07146 0xb878b414a1f21fc03146 0xb890f2e5c91b19dc03146 0xe89ff1443590c6b004186 0xe89ff218d60a21ac04186 0xa40d8a8f0803106 0x18337c2213c03106 0x9847a7216c943242c03146 0x4c23d390b70803106 0x5db68913282c06106 0x5db68aa7227c06106 0x897231c12086 0x897231d12086 0x18c90563eda2471a460fe83e0c10a)))) (_FB 160 (_FB 144 (_FW 128 0x795ddcb670e6e060c6 0x588fb2decd871f1cca735ec181c6 0x184c85bcb670e6e040c6 0xf448fb2dece9b1f1ce971f4c181c6 0x6ed4c74070c6 0x507134db721fc03106 0x5c71fdc86f41fcdcb33ee70e6e05186 0x1a5151cd0b22ae70e6e07106 0x588fb2decd871f1cca71f4c181c6 0x29acbf3253cb737040f146 0x91f290c94f2dccc9211c0f186 0x22ec09046 0x1e5c09046 0x9cf1e0c0c086 0x9cf1e0d0c086 0x90f1ebc11086) (_FW 144 0x90f1ebd11086 0xd640b046 0xd650b046 0x19409046 0xcff1edc517356c0d106 0x79b494b1b319c0b106 0x12d669d961fcc0a106 0xf364b5961fcc0a106 0x12d68b5961fcc0a106 0x1e6c96b253cd571fcc0a146 0x218cd3b2edc8371fcc0a146 0x2c9c7bb3eec110c6 0x8631e0c0c086 0x8631e0d0c086 0x112b2c1c03086 0xa53449c0c086)) (_FY 160 0x7b71e0c0b086 0x7b71e0d0b086 0x857201c14086)))
+private abbrev _fT := _FQP48_ExtraLong74.treeFalse _fgR _fgT 480 _fzL
+private abbrev _f1 := _FQP48_ExtraLong74.leafFalse _fgR _fgT 480
+private abbrev _ff0:=(_FR _ra)
+private abbrev _ff1:=(_FR _rc)
+private abbrev _ff2:=(_FR _rg)
+private abbrev _ff3:=(_FR _re)
+private abbrev _ff4:=(_FR _rk)
+private abbrev _ff5:=(_FR _rr)
+private abbrev _ff6:=(_FR _rA)
+private abbrev _ff7:=(_FR _rf)
+private abbrev _ff8:=(_FR _rt)
+private abbrev _ff9:=(_FR _rz)
+private abbrev _ff10:=(_FR _rn)
+private abbrev _ff11:=(_FR _ro)
+private abbrev _ff12:=(_FR _rh)
+private abbrev _ff13:=(_FR _rW)
+private abbrev _ff14:=(_FR _ru)
+private abbrev _ff15:=(_FR _rP)
+private abbrev _ff16:=(_FR _rb)
+private abbrev _ff17:=(_FO (_FR _rl) (_FR _rq))
+private abbrev _ff18:=(_FO (_FR _rs) (_FO (_FR _rD) (_FA (_FR _r0) (_FR _rU))))
+private abbrev _ff19:=(_FO (_FR _rp) (_FA (_FR _rB) (_FR _rE)))
+private abbrev _ff20:=(_FO (_FR _rx) _FS)
+private abbrev _ff21:=(_FR _rbM)
+private abbrev _ff22:=(_FR _ry)
+private abbrev _ff23:=(_FR _rG)
+private abbrev _ff24:=(_FR _rM)
+private abbrev _ff25:=(_FR _rQ)
+private abbrev _ff26:=(_FO (_FR _rj) (_FR _rd))
+private abbrev _ff27:=(_FO (_FR _rm) (_FR _ri))
+private abbrev _ff28:=(_FR _rO)
+private abbrev _ff29:=(_FR _rV)
+private abbrev _ff30:=(_FR _rF)
+private abbrev _ff31:=(_FO (_FR _rp) (_FO (_FR _rl) (_FR _r6)))
+private abbrev _ff32:=(_FO (_FR _rp) (_FR _rB))
+private abbrev _ff33:=(_FR _rI)
+private abbrev _ff34:=(_FR _rL)
+private abbrev _ff35:=(_FR _rbt)
+private abbrev _ff36:=(_FR _rb4)
+private abbrev _ff37:=(_FO (_FR _rcj) (_FR _rbN))
+private abbrev _ff38:=(_FR _rZ)
+private abbrev _ff39:=(_FO (_FR _rp) (_FA (_FR _rb5) (_FR _rbq)))
+private abbrev _ff40:=(_FO (_FR _rcg) (_FO (_FR _rB) (_FO (_FR _rE) (_FO (_FR _rcq) (_FR _rch)))))
+private abbrev _ff42:=(_FO (_FR _rx) (_FO (_FR _rbz) (_FO (_FR _rdW) (_FO (_FA _FS (_FR _rD)) (_FA _FS (_FR _rci))))))
+private abbrev _ff43:=(_FR _rbc)
+private abbrev _ff46:=(_FO (_FR _rbN) (_FR _rc9))
+private abbrev _ff73:=(_FO (_FR _rx) (_FA (_FR _rb2) (_FR (_l (_m 8 _v22) (_s (_a (_s _v3 _v0) _v1) (_k 4))))))
+private abbrev _ff80:=(_FO (_FR _rx) (_FO (_FR _reA) (_FR _rcz)))
+private abbrev _ff81:=(_FO (_FR _rcA) (_FR _rem))
+private abbrev _ff82:=(_FO (_FR _rx) (_FA (_FR _rcD) (_FR (_l (_m 16 _v27) (_s (_a (_s _v3 _v0) _v1) (_k 8))))))
+private abbrev _ff86:=(_FO (_FR _rx) (_FA (_FR _reB) (_FR (_l (_m 128 _v35) (_s (_a (_s _v3 _v0) _v1) (_k 64))))))
+private abbrev _ff87:=(_FR (_l (_a (_s _v3 _v0) _v1) (_m 64 _v32)))
+private abbrev _ff91:=(_FO (_FR _rch) (_FO (_FR _rcn) (_FO (_FR _rcI) (_FO (_FR _rcG) (_FO (_FR _rC) (_FO (_FR _rbx) (_FR _rb8)))))))
+private abbrev _ff94:=(_FR (_l (_s _v6 _v7) (_m 32 _v36)))
+private abbrev _ff95:=(_FR (_l (_m 32 _v36) (_s _v6 _v7)))
+private abbrev _ff98:=(_FR (_l (_a (_s _v3 _v0) _v1) (_m 32 _v29)))
+private abbrev _ff100:=(_FO (_FR _rx) (_FA (_FR _reF) (_FR (_l (_m 64 _v37) (_s (_a (_s _v3 _v0) _v1) (_k 32))))))
+private abbrev _ff110:=(_FO (_FR _rch) (_FO (_FR _rcn) (_FO (_FR _rcI) (_FO (_FR _rcG) (_FO (_FR _rC) (_FO (_FR _rbx) (_FR _rey)))))))
+private abbrev _ft0:=(_FB 5 (_FB 2 (_FP 0 (_FR _rj) _ff16) (_FY 2 (_FR _r9) (_FR _rm) _ff0)) (_FB 8 (_FY 5 _ff1 _ff6 _ff7) (_FY 8 _ff10 _ff3 _ff14)))
+private abbrev _ft1:=(_FP 6 _ff5 _ff9)
+private abbrev _ft2:=(_FP 9 _ff11 _ff21)
+private abbrev _ft3:=(_FP 0 _ff35 _ff28)
+private abbrev _ft4:=(_FY 0 _ff18 _ff26 _ff16)
+private abbrev _ft5:=(_FB 2 (_FP 0 _ff37 _ff0) (_FY 2 _ff2 _ff1 _ff4))
+private abbrev _ft6:=(_FB 12 (_FQ 8 _ff0 _ff29 _ff6 _ff7) (_FB 14 (_FP 12 _ff2 _ff3) (_FY 14 _ff94 _ff95 _ff10)))
+private abbrev _ft7:=(_FB 3 (_FY 0 (_FR _rX) (_FR _rbA) _ff6) (_FY 3 _ff7 (_FR _rcl) (_FR _rcy)))
+private abbrev _ft8:=(_FB 18 (_FB 15 (_FY 12 _ff25 _ff9 _ff0) (_FY 15 _ff24 _ff1 _ff98)) (_FB 21 (_FY 18 (_FR _rcP) _ff5 _ff100) (_FQ 21 _ff8 _ff2 _ff3 _ff15)))
+private abbrev _ft9:=(_FP 4 _ff33 (_FO (_FR _rp) (_FA (_FR _rb5) _FS)))
+private abbrev _ft10:=(_FH 8 _ff36 _ff22 _ff24 _ff2 _ff1 _ff23 _ff5 _ff25)
+private abbrev _ft11:=(_FY 14 (_FR (_l (_m 64 _v38) (_s _v6 _v7))) _ff3 _ff10)
+private abbrev _ft12:=(_FP 8 _ff0 _ff2)
+private abbrev _ft13:=(_FB 3 (_FY 0 _ff46 _ff3 _ff1) (_FQ 3 _ff12 _ff4 _ff34 _ff5))
+private abbrev _ft14:=(_FY 11 _ff29 _ff0 _ff2)
 end
 end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ugh
-private theorem _elEq {a b : ℤ} (h : a = b) : b <= a /\ a <= b := ⟨h.ge, h.le⟩
-private theorem _elEq' {a b : ℤ} (h : a = b) : a <= b /\ b <= a := ⟨h.le, h.ge⟩
-private theorem _elMod2 {x : ℤ} (h : x % 2 = 0) : x <= 2 * (x / 2) /\ 2 * (x / 2) <= x := by omega
-private theorem _elKI {k i : ℤ} (h : -i <= k) : 0 <= k + i := by omega
-private theorem _elSO {v i b k w : ℤ} (so : 4 * v - 3 * i + b <= 2 * k - w) (bn : 0 <= b) :
-    4 * v - 3 * i <= 2 * k - w := by omega
-private theorem _elVE {i v e : ℤ} (ii : 0 <= i) (iv : i + v <= 1) (vn : 0 <= v) (en : 0 <= e)
-    (ve : v = 1 -> e = 1) : v <= e := by omega
-private theorem _elZL {k r w d : ℤ} (zl : -(k - r + w) <= d \/ k - r + w <= d) :
-    r - k - w <= d \/ k - r + w <= d := by omega
-private theorem _elZ3a {i v r w k : ℤ} (ii : 0 <= i) (iv : i + v <= 1) (vn : 0 <= v)
-    (z3 : v = 1 -> 2 <= r /\ w <= 0 /\ (w < 0 -> 1 - w <= k)) : v <= 0 \/ 2 <= r /\ w <= 0 := by omega
-private theorem _elZ3b {i v r w k : ℤ} (ii : 0 <= i) (iv : i + v <= 1) (vn : 0 <= v)
-    (z3 : v = 1 -> 2 <= r /\ w <= 0 /\ (w < 0 -> 1 - w <= k)) : v <= 0 \/ 0 <= w \/ 1 - w <= k := by omega
-private theorem _elVR {i v r : ℤ} (ii : 0 <= i) (iv : i + v <= 1) (vn : 0 <= v)
-    (vr : v = 1 -> 2 <= r) : v <= 0 \/ 2 <= r := by omega
-private theorem _elVA {i v a : ℤ} (ii : 0 <= i) (iv : i + v <= 1) (vn : 0 <= v)
-    (va : v = 1 -> a = 1) : v <= 0 \/ a <= 1 /\ 1 <= a := by omega
-private theorem _elDvd2 {a c : ℤ} (h : 2 * c ∣ a) : a <= 2 * c * (a / (2 * c)) /\ 2 * c * (a / (2 * c)) <= a := by
+
+private theorem _elEq {a b : ℤ} (h : a = b) : b ≤ a ∧ a ≤ b := ⟨h.ge, h.le⟩
+private theorem _elEq' {a b : ℤ} (h : a = b) : a ≤ b ∧ b ≤ a := ⟨h.le, h.ge⟩
+private theorem _elMod2 {x : ℤ} (h : x % 2 = 0) : x ≤ 2 * (x / 2) ∧ 2 * (x / 2) ≤ x := by omega
+private theorem _elKI {k i : ℤ} (h : -i ≤ k) : 0 ≤ k + i := by omega
+private theorem _elSO {v i b k w : ℤ} (so : 4 * v - 3 * i + b ≤ 2 * k - w) (bn : 0 ≤ b) :
+    4 * v - 3 * i ≤ 2 * k - w := by omega
+private theorem _elVE {i v e : ℤ} (ii : 0 ≤ i) (iv : i + v ≤ 1) (vn : 0 ≤ v) (en : 0 ≤ e)
+    (ve : v = 1 → e = 1) : v ≤ e := by omega
+private theorem _elZL {k r w d : ℤ} (zl : -(k - r + w) ≤ d ∨ k - r + w ≤ d) :
+    r - k - w ≤ d ∨ k - r + w ≤ d := by omega
+private theorem _elZ3a {i v r w k : ℤ} (ii : 0 ≤ i) (iv : i + v ≤ 1) (vn : 0 ≤ v)
+    (z3 : v = 1 → 2 ≤ r ∧ w ≤ 0 ∧ (w < 0 → 1 - w ≤ k)) : v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0 := by omega
+private theorem _elZ3b {i v r w k : ℤ} (ii : 0 ≤ i) (iv : i + v ≤ 1) (vn : 0 ≤ v)
+    (z3 : v = 1 → 2 ≤ r ∧ w ≤ 0 ∧ (w < 0 → 1 - w ≤ k)) : v ≤ 0 ∨ 0 ≤ w ∨ 1 - w ≤ k := by omega
+private theorem _elVR {i v r : ℤ} (ii : 0 ≤ i) (iv : i + v ≤ 1) (vn : 0 ≤ v)
+    (vr : v = 1 → 2 ≤ r) : v ≤ 0 ∨ 2 ≤ r := by omega
+private theorem _elVA {i v a : ℤ} (ii : 0 ≤ i) (iv : i + v ≤ 1) (vn : 0 ≤ v)
+    (va : v = 1 → a = 1) : v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a := by omega
+private theorem _elDvd2 {a c : ℤ} (h : 2 * c ∣ a) : a ≤ 2 * c * (a / (2 * c)) ∧ 2 * c * (a / (2 * c)) ≤ a := by
   have := Int.mul_ediv_cancel' h; omega
-private theorem _elStp {t h : ℤ} (s : t <= -h \/ h <= t \/ t = 0) :
-    t <= -h \/ h <= t \/ t <= 0 /\ 0 <= t := by
+private theorem _elStp {t h : ℤ} (s : t ≤ -h ∨ h ≤ t ∨ t = 0) :
+    t ≤ -h ∨ h ≤ t ∨ t ≤ 0 ∧ 0 ≤ t := by
   rcases s with h1 | h2 | h3
-  . exact Or.inl h1
-  . exact Or.inr (Or.inl h2)
-  . exact Or.inr (Or.inr ⟨h3.le, h3.ge⟩)
-private theorem _elHB {i v : ℤ} (ii : 0 <= i) (iv : i + v <= 1) (vn : 0 <= v) :
-    i = 0 /\ v = 0 \/ i = 0 /\ v = 1 \/ i = 1 /\ v = 0 := by omega
-private theorem _elHE {e : ℤ} (en : 0 <= e) (eu : e <= 1) : e = 0 \/ e = 1 := by omega
-private theorem _elND {i v e : ℤ} (ii : 0 <= i) (iv : i + v <= 1) (vn : 0 <= v) (en : 0 <= e) (eu : e <= 1)
-    (nd : i = 1 \/ v = 1 -> e = 0) : i + v <= 0 \/ e <= 0 := by omega
-private theorem _elSH {r w k : ℤ} (sh : r = 1 -> w = 1 -> k <= 1) :
-    r <= 0 \/ 2 <= r \/ w <= 0 \/ 2 <= w \/ k <= 1 := by omega
-private theorem _elZero {k w : ℤ} (z : w < 0 -> -w <= k) : 0 <= w \/ -w <= k := by omega
-private theorem _elPar {d t h c : ℤ} (p : d < 0 -> 2 * h ∣ t - h) (hc : h = c) :
-    0 <= d \/ t - c <= 2 * c * ((t - c) / (2 * c)) /\ 2 * c * ((t - c) / (2 * c)) <= t - c := by
+  · exact Or.inl h1
+  · exact Or.inr (Or.inl h2)
+  · exact Or.inr (Or.inr ⟨h3.le, h3.ge⟩)
+private theorem _elHB {i v : ℤ} (ii : 0 ≤ i) (iv : i + v ≤ 1) (vn : 0 ≤ v) :
+    i = 0 ∧ v = 0 ∨ i = 0 ∧ v = 1 ∨ i = 1 ∧ v = 0 := by omega
+private theorem _elHE {e : ℤ} (en : 0 ≤ e) (eu : e ≤ 1) : e = 0 ∨ e = 1 := by omega
+private theorem _elND {i v e : ℤ} (ii : 0 ≤ i) (iv : i + v ≤ 1) (vn : 0 ≤ v) (en : 0 ≤ e) (eu : e ≤ 1)
+    (nd : i = 1 ∨ v = 1 → e = 0) : i + v ≤ 0 ∨ e ≤ 0 := by omega
+private theorem _elSH {r w k : ℤ} (sh : r = 1 → w = 1 → k ≤ 1) :
+    r ≤ 0 ∨ 2 ≤ r ∨ w ≤ 0 ∨ 2 ≤ w ∨ k ≤ 1 := by omega
+private theorem _elZero {k w : ℤ} (z : w < 0 → -w ≤ k) : 0 ≤ w ∨ -w ≤ k := by omega
+private theorem _elPar {d t h c : ℤ} (p : d < 0 → 2 * h ∣ t - h) (hc : h = c) :
+    0 ≤ d ∨ t - c ≤ 2 * c * ((t - c) / (2 * c)) ∧ 2 * c * ((t - c) / (2 * c)) ≤ t - c := by
   rw [hc] at p; by_cases hd : d < 0
-  . exact Or.inr (_elDvd2 (p hd))
-  . exact Or.inl (Int.not_lt.mp hd)
-private theorem _elMov {d t h : ℤ} (m : d < 0 -> t <= -3 * h \/ 3 * h <= t \/ t = h \/ t = -h) :
-    0 <= d \/ t <= -3 * h \/ 3 * h <= t \/ t <= h /\ h <= t \/ t <= -h /\ -h <= t := by
+  · exact Or.inr (_elDvd2 (p hd))
+  · exact Or.inl (Int.not_lt.mp hd)
+private theorem _elMov {d t h : ℤ} (m : d < 0 → t ≤ -3 * h ∨ 3 * h ≤ t ∨ t = h ∨ t = -h) :
+    0 ≤ d ∨ t ≤ -3 * h ∨ 3 * h ≤ t ∨ t ≤ h ∧ h ≤ t ∨ t ≤ -h ∧ -h ≤ t := by
   by_cases hd : d < 0
-  . rcases m hd with h1 | h2 | h3 | h4
-    . exact Or.inr (Or.inl h1)
-    . exact Or.inr (Or.inr (Or.inl h2))
-    . exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h3.le, h3.ge⟩)))
-    . exact Or.inr (Or.inr (Or.inr (Or.inr ⟨h4.le, h4.ge⟩)))
-  . exact Or.inl (Int.not_lt.mp hd)
+  · rcases m hd with h1 | h2 | h3 | h4
+    · exact Or.inr (Or.inl h1)
+    · exact Or.inr (Or.inr (Or.inl h2))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h3.le, h3.ge⟩)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr ⟨h4.le, h4.ge⟩)))
+  · exact Or.inl (Int.not_lt.mp hd)
+
 private theorem u4V {j l:ℕ} {i b v k r e w g a z u n D:ℤ}
- (ft:Frame j l i b v k r e w g a z u n D) (lj:l+3<=j) :
+ (ft:Frame j l i b v k r e w g a z u n D) (lj:l+3≤j) :
  let h:ℤ:=2^l
  let d:=h*D
  let t:=k-r+w
- 0<h /\ -h<=d /\ 8*h∣g /\ h∣d /\ h∣t /\
- (t<= -h \/ h<=t \/ t=0) /\ (d<0 -> (t<= -3*h \/ 3*h<=t \/ t=h \/ t= -h) /\ 2*h∣t-h) := by
+ 0<h ∧ -h≤d ∧ 8*h∣g ∧ h∣d ∧ h∣t ∧
+ (t≤ -h ∨ h≤t ∨ t=0) ∧ (d<0 → (t≤ -3*h ∨ 3*h≤t ∨ t=h ∨ t= -h) ∧ 2*h∣t-h) := by
  let h:ℤ:=2^l
  have hp:0<h:=by unfold h;positivity
  have hd:8*h∣(2:ℤ)^j:=by
    change (2:ℤ)^3*2^l ∣ _
-   rw [mul_comm,<-pow_add];exact pow_dvd_pow _ lj
+   rw [mul_comm,←pow_add];exact pow_dvd_pow _ lj
  have zz:h∣z:=(show h∣8*h from dvd_mul_left _ _).trans (hd.trans ft.zd)
  obtain ⟨v₀,hz⟩:=zz
- have hc:h*(u-v₀)=k-r+w:=by rw[mul_sub,<-hz];have ho:=ft.ord;change h*u=_ at ho;omega
- have lo : -h <= h*D := by
-  have h₁:D>= -1:=by have:=ft.lo;omega
+ have hc:h*(u-v₀)=k-r+w:=by rw[mul_sub,←hz];have ho:=ft.ord;change h*u=_ at ho;omega
+ have lo : -h ≤ h*D := by
+  have h₁:D≥ -1:=by have:=ft.lo;omega
   simpa only[mul_neg_one] using mul_le_mul_of_nonneg_left h₁ hp.le
  refine ⟨hp,lo,hd.trans ft.gd,dvd_mul_right _ _,⟨u-v₀,hc.symm⟩,?_,?_⟩
- .rw [<-hc]
+ ·rw [←hc]
   rcases lt_trichotomy (u-v₀) 0 with h0|h0|h0
-  .left; simpa only[mul_neg_one] using mul_le_mul_of_nonneg_left (show u-v₀<= -1 by omega) hp.le
-  .right;right;rw[h0,mul_zero]
-  .right;left;simpa only[mul_one] using mul_le_mul_of_nonneg_left (show 1<=u-v₀ by omega) hp.le
- .intro neg
+  ·left; simpa only[mul_neg_one] using mul_le_mul_of_nonneg_left (show u-v₀≤ -1 by omega) hp.le
+  ·right;right;rw[h0,mul_zero]
+  ·right;left;simpa only[mul_one] using mul_le_mul_of_nonneg_left (show 1≤u-v₀ by omega) hp.le
+ ·intro neg
   have nd:D<0:=lt_of_not_ge (fun dn=>not_lt.mpr (mul_nonneg hp.le dn) neg)
   have hmod:u%2=1:=by have:=ft.lo;omega
   obtain ⟨b₀,hb⟩:=hd.trans ft.zd
-  have ev:v₀=8*b₀:=by apply mul_left_cancel₀ hp.ne';rw [<-hz,hb,mul_assoc, mul_left_comm]
-  rw [<-hc]
+  have ev:v₀=8*b₀:=by apply mul_left_cancel₀ hp.ne';rw [←hz,hb,mul_assoc, mul_left_comm]
+  rw [←hc]
   constructor
-  .rcases (show u-v₀<= -3 \/ 3<=u-v₀ \/ u-v₀=1 \/ u-v₀= -1 by omega) with h0|h0|h0|h0
-   .left;simpa only[mul_comm h (-3)] using mul_le_mul_of_nonneg_left h0 hp.le
-   .right;left;simpa only[mul_comm h 3] using mul_le_mul_of_nonneg_left h0 hp.le
-   .right;right;left;rw[h0,mul_one]
-   .right;right;right;rw[h0,mul_neg_one]
-  .have he:2∣u-v₀-1:=by omega
+  ·rcases (show u-v₀≤ -3 ∨ 3≤u-v₀ ∨ u-v₀=1 ∨ u-v₀= -1 by omega) with h0|h0|h0|h0
+   ·left;simpa only[mul_comm h (-3)] using mul_le_mul_of_nonneg_left h0 hp.le
+   ·right;left;simpa only[mul_comm h 3] using mul_le_mul_of_nonneg_left h0 hp.le
+   ·right;right;left;rw[h0,mul_one]
+   ·right;right;right;rw[h0,mul_neg_one]
+  ·have he:2∣u-v₀-1:=by omega
    rw[mul_comm 2]
    simpa only[mul_sub,mul_one] using mul_dvd_mul_left h he
+
 def uAUr : ueU := ⟨3,10,0,2,-10,14,0,10,0⟩
-theorem uCVQ {j l:ℕ} (lj:l+3<=j) (hl:l=6) : uAUr.Good72 1 j l := by
+theorem uCVQ {j l:ℕ} (lj:l+3≤j) (hl:l=6) : uAUr.Good72 1 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  obtain ⟨hp,lo,gg,dd,tt,stp,ng⟩:=u4V ft lj
@@ -634,7 +1307,7 @@ theorem uCVQ {j l:ℕ} (lj:l+3<=j) (hl:l=6) : uAUr.Good72 1 j l := by
  have gd:512∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l<=g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l≤g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=64:=by rw[hl];decide
  have cs:=ft.cases
@@ -644,7 +1317,7 @@ theorem uCVQ {j l:ℕ} (lj:l+3<=j) (hl:l=6) : uAUr.Good72 1 j l := by
  simp only [ueU.value,uAUr,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
   omega
@@ -652,11 +1325,11 @@ theorem uCVQ {j l:ℕ} (lj:l+3<=j) (hl:l=6) : uAUr.Good72 1 j l := by
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .omega
- .omega
- .omega
+ ·omega
+ ·omega
+ ·omega
 def uAA9 : ueU := ⟨13,13,15,-2,-13,28,-50,13,0⟩
-theorem uA8S {j l:ℕ} (lj:l+3<=j) (hl:l=2 \/ l=3) : uAA9.Good72 0 j l := by
+theorem uA8S {j l:ℕ} (lj:l+3≤j) (hl:l=2 ∨ l=3) : uAA9.Good72 0 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  obtain ⟨hp,lo,gg,dd,tt,stp,ng⟩:=u4V ft lj
@@ -664,9 +1337,9 @@ theorem uA8S {j l:ℕ} (lj:l+3<=j) (hl:l=2 \/ l=3) : uAA9.Good72 0 j l := by
  have gd:32∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l<=g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l≤g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
- have lh:(2:ℤ)^l=4 \/ (2:ℤ)^l=8:=by rcases hl with rfl|rfl <;> decide
+ have lh:(2:ℤ)^l=4 ∨ (2:ℤ)^l=8:=by rcases hl with rfl|rfl <;> decide
  have cs:=ft.cases
  have an:=ft.an
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=ft.st
@@ -674,7 +1347,7 @@ theorem uA8S {j l:ℕ} (lj:l+3<=j) (hl:l=2 \/ l=3) : uAA9.Good72 0 j l := by
  simp only [ueU.value,uAA9,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
   omega
@@ -682,13 +1355,13 @@ theorem uA8S {j l:ℕ} (lj:l+3<=j) (hl:l=2 \/ l=3) : uAA9.Good72 0 j l := by
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .omega
- .have hb74:i=0 /\ v=0 \/ i=0 /\ v=1 \/ i=1 /\ v=0:=_elHB ii iv vn
-  have he74:e=0 \/ e=1:=_elHE en eu
+ ·omega
+ ·have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0:=_elHB ii iv vn
+  have he74:e=0 ∨ e=1:=_elHE en eu
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> first | omega | grind -ring (liaSteps := 2400)
- .omega
+ ·omega
 def uABA : ueU := ⟨14,14,-15,-3,-13,17,-56,14,0⟩
-theorem uA8T {j l:ℕ} (lj:l+3<=j) (hl:l=2 \/ l=3) : uABA.Good72 0 j l := by
+theorem uA8T {j l:ℕ} (lj:l+3≤j) (hl:l=2 ∨ l=3) : uABA.Good72 0 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  obtain ⟨hp,lo,gg,dd,tt,stp,ng⟩:=u4V ft lj
@@ -696,9 +1369,9 @@ theorem uA8T {j l:ℕ} (lj:l+3<=j) (hl:l=2 \/ l=3) : uABA.Good72 0 j l := by
  have gd:32∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l<=g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l≤g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
- have lh:(2:ℤ)^l=4 \/ (2:ℤ)^l=8:=by rcases hl with rfl|rfl <;> decide
+ have lh:(2:ℤ)^l=4 ∨ (2:ℤ)^l=8:=by rcases hl with rfl|rfl <;> decide
  have cs:=ft.cases
  have an:=ft.an
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=ft.st
@@ -706,109 +1379,109 @@ theorem uA8T {j l:ℕ} (lj:l+3<=j) (hl:l=2 \/ l=3) : uABA.Good72 0 j l := by
  simp only [ueU.value,uABA,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have hb74:i=0 /\ v=0 \/ i=0 /\ v=1 \/ i=1 /\ v=0:=_elHB ii iv vn
-  have he74:e=0 \/ e=1:=_elHE en eu
-  rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> first | omega | (have hw : w<=0 \/ 1<=w:=(by omega); rcases hw with hw|hw <;> by_cases ht:r<=3 <;> omega)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0:=_elHB ii iv vn
+  have he74:e=0 ∨ e=1:=_elHE en eu
+  rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> first | omega | (have hw : w≤0 ∨ 1≤w:=(by omega); rcases hw with hw|hw <;> by_cases ht:r≤3 <;> omega)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .omega
- .have hb74:i=0 /\ v=0 \/ i=0 /\ v=1 \/ i=1 /\ v=0:=_elHB ii iv vn
-  have he74:e=0 \/ e=1:=_elHE en eu
+ ·omega
+ ·have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0:=_elHB ii iv vn
+  have he74:e=0 ∨ e=1:=_elHE en eu
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> first | omega | grind -ring (liaSteps := 2400)
- .have hb74:i=0 /\ v=0 \/ i=0 /\ v=1 \/ i=1 /\ v=0:=_elHB ii iv vn
-  have he74:e=0 \/ e=1:=_elHE en eu
-  have hgg : g=32 \/ g=64 \/ g>=96:=(by clear * - gd ge;omega)
-  have pp : (2:ℤ)^l=8 -> 8∣k-r+w:=by intro h8; rw[<-h8];exact tt
+ ·have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0:=_elHB ii iv vn
+  have he74:e=0 ∨ e=1:=_elHE en eu
+  have hgg : g=32 ∨ g=64 ∨ g≥96:=(by clear * - gd ge;omega)
+  have pp : (2:ℤ)^l=8 → 8∣k-r+w:=by intro h8; rw[←h8];exact tt
   clear * - hb74 he74 hgg an so wm wv wp va ve bn bi er td lo lh upp floor pos pp
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> rcases hgg with gg|gg|gg
-  .by_cases h3:r<=20
-   .omega
-   .omega
-  .rcases lh with hl4|hl8
-   .omega
-   .specialize pp hl8
-    by_cases h4:r<=42
-    .omega
-    .omega
-  .omega
-  .by_cases h3:r<=21
-   .omega
-   .by_cases h4:k-r+w<=36
-    .omega
-    .omega
-  .rcases lh with hl4|hl8
-   .omega
-   .specialize pp hl8
-    by_cases h4:r<=41
-    .omega
-    .by_cases h5:k-r+w<=80
-     .omega
-     .omega
-  .omega
-  .omega
-  .omega
-  .omega
-  .by_cases h3:k-r+w<=40
-   .by_cases h4:r<=23
-    .omega
-    .by_cases h5:k-r+w<=36
-     .by_cases h6:r<=25
-      .omega
-      .omega
-     .omega
-   .omega
-  .rcases lh with hl4|hl8
-   .omega
-   .specialize pp hl8
-    by_cases h4:r<=43
-    .omega
-    .by_cases h5:k-r+w<=80
-     .by_cases h6:r<=45
-      .omega
-      .by_cases h7:k-r+w<=72
-       .omega
-       .omega
-     .omega
-  .omega
-  .by_cases h3:r<=20
-   .omega
-   .omega
-  .rcases lh with hl4|hl8
-   .omega
-   .specialize pp hl8
-    by_cases h4:r<=42
-    .omega
-    .omega
-  .omega
-  .by_cases h3:k-r+w<=40
-   .by_cases h4:r<=21
-    .omega
-    .by_cases h5:k-r+w<=36
-     .by_cases h6:r<=23
-      .omega
-      .omega
-     .omega
-   .omega
-  .rcases lh with hl4|hl8
-   .omega
-   .specialize pp hl8
-    by_cases h4:r<=41
-    .omega
-    .by_cases h5:k-r+w<=80
-     .by_cases h6:r<=43
-      .omega
-      .by_cases h7:k-r+w<=72
-       .omega
-       .omega
-     .omega
-  .omega
+  ·by_cases h3:r≤20
+   ·omega
+   ·omega
+  ·rcases lh with hl4|hl8
+   ·omega
+   ·specialize pp hl8
+    by_cases h4:r≤42
+    ·omega
+    ·omega
+  ·omega
+  ·by_cases h3:r≤21
+   ·omega
+   ·by_cases h4:k-r+w≤36
+    ·omega
+    ·omega
+  ·rcases lh with hl4|hl8
+   ·omega
+   ·specialize pp hl8
+    by_cases h4:r≤41
+    ·omega
+    ·by_cases h5:k-r+w≤80
+     ·omega
+     ·omega
+  ·omega
+  ·omega
+  ·omega
+  ·omega
+  ·by_cases h3:k-r+w≤40
+   ·by_cases h4:r≤23
+    ·omega
+    ·by_cases h5:k-r+w≤36
+     ·by_cases h6:r≤25
+      ·omega
+      ·omega
+     ·omega
+   ·omega
+  ·rcases lh with hl4|hl8
+   ·omega
+   ·specialize pp hl8
+    by_cases h4:r≤43
+    ·omega
+    ·by_cases h5:k-r+w≤80
+     ·by_cases h6:r≤45
+      ·omega
+      ·by_cases h7:k-r+w≤72
+       ·omega
+       ·omega
+     ·omega
+  ·omega
+  ·by_cases h3:r≤20
+   ·omega
+   ·omega
+  ·rcases lh with hl4|hl8
+   ·omega
+   ·specialize pp hl8
+    by_cases h4:r≤42
+    ·omega
+    ·omega
+  ·omega
+  ·by_cases h3:k-r+w≤40
+   ·by_cases h4:r≤21
+    ·omega
+    ·by_cases h5:k-r+w≤36
+     ·by_cases h6:r≤23
+      ·omega
+      ·omega
+     ·omega
+   ·omega
+  ·rcases lh with hl4|hl8
+   ·omega
+   ·specialize pp hl8
+    by_cases h4:r≤41
+    ·omega
+    ·by_cases h5:k-r+w≤80
+     ·by_cases h6:r≤43
+      ·omega
+      ·by_cases h7:k-r+w≤72
+       ·omega
+       ·omega
+     ·omega
+  ·omega
 def uAUs : ueU := ⟨5,5,-6,-1,-5,14,-2,5,0⟩
-theorem uCVR {j l:ℕ} (lj:l+3<=j) (hl:l=2) : uAUs.Good72 1 j l := by
+theorem uCVR {j l:ℕ} (lj:l+3≤j) (hl:l=2) : uAUs.Good72 1 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  obtain ⟨hp,lo,gg,dd,tt,stp,ng⟩:=u4V ft lj
@@ -816,7 +1489,7 @@ theorem uCVR {j l:ℕ} (lj:l+3<=j) (hl:l=2) : uAUs.Good72 1 j l := by
  have gd:32∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l<=g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l≤g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
  have lh:(2:ℤ)^l=4:=by rw[hl];decide
@@ -827,7 +1500,7 @@ theorem uCVR {j l:ℕ} (lj:l+3<=j) (hl:l=2) : uAUs.Good72 1 j l := by
  simp only [ueU.value,uAUs,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
   omega
@@ -835,94 +1508,94 @@ theorem uCVR {j l:ℕ} (lj:l+3<=j) (hl:l=2) : uAUs.Good72 1 j l := by
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .omega
- .have hb74:i=0 /\ v=0 \/ i=0 /\ v=1 \/ i=1 /\ v=0:=_elHB ii iv vn
-  have he74:e=0 \/ e=1:=_elHE en eu
+ ·omega
+ ·have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0:=_elHB ii iv vn
+  have he74:e=0 ∨ e=1:=_elHE en eu
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> first | omega | grind -ring (liaSteps := 2400)
- .have hb74:i=0 /\ v=0 \/ i=0 /\ v=1 \/ i=1 /\ v=0:=_elHB ii iv vn
-  have he74:e=0 \/ e=1:=_elHE en eu
-  have hgg : g=32 \/ g=64 \/ g>=96:=(by clear * - gd ge;omega)
-  have pp:(2:ℤ)^l*D<0 -> 8∣k-r+w-4 := by intro hn; specialize parity hn; rw[lh] at parity; exact parity
+ ·have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0:=_elHB ii iv vn
+  have he74:e=0 ∨ e=1:=_elHE en eu
+  have hgg : g=32 ∨ g=64 ∨ g≥96:=(by clear * - gd ge;omega)
+  have pp:(2:ℤ)^l*D<0 → 8∣k-r+w-4 := by intro hn; specialize parity hn; rw[lh] at parity; exact parity
   clear * - hb74 he74 hgg an so wm wv wp va ve bn bi er td lo lh upp floor pos pp
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> rcases hgg with gg|gg|gg
-  .by_cases hn:(2:ℤ)^l*D<0
-   .specialize pp hn
-    by_cases h4:r<=20
-    .omega
-    .by_cases h5:k-r+w<=36
-     .omega
-     .by_cases h6:r<=22
-      .by_cases h7:a<=1
-       .omega
-       .omega
-      .omega
-   .omega
-  .by_cases hn:(2:ℤ)^l*D<0
-   .specialize pp hn
+  ·by_cases hn:(2:ℤ)^l*D<0
+   ·specialize pp hn
+    by_cases h4:r≤20
+    ·omega
+    ·by_cases h5:k-r+w≤36
+     ·omega
+     ·by_cases h6:r≤22
+      ·by_cases h7:a≤1
+       ·omega
+       ·omega
+      ·omega
+   ·omega
+  ·by_cases hn:(2:ℤ)^l*D<0
+   ·specialize pp hn
     omega
-   .omega
-  .omega
-  .by_cases hn:(2:ℤ)^l*D<0
-   .specialize pp hn
-    by_cases h4:r<=21
-    .omega
-    .by_cases h5:k-r+w<=36
-     .by_cases h6:r<=23
-      .omega
-      .by_cases h7:k-r+w<=28
-       .omega
-       .omega
-     .omega
-   .omega
-  .by_cases hn:(2:ℤ)^l*D<0
-   .specialize pp hn
-    by_cases h4:r<=41
-    .omega
-    .by_cases h5:k-r+w<=84
-     .by_cases h6:r<=43
-      .omega
-      .omega
-     .omega
-   .omega
-  .omega
-  .omega
-  .omega
-  .omega
-  .by_cases hn:(2:ℤ)^l*D<0
-   .specialize pp hn
+   ·omega
+  ·omega
+  ·by_cases hn:(2:ℤ)^l*D<0
+   ·specialize pp hn
+    by_cases h4:r≤21
+    ·omega
+    ·by_cases h5:k-r+w≤36
+     ·by_cases h6:r≤23
+      ·omega
+      ·by_cases h7:k-r+w≤28
+       ·omega
+       ·omega
+     ·omega
+   ·omega
+  ·by_cases hn:(2:ℤ)^l*D<0
+   ·specialize pp hn
+    by_cases h4:r≤41
+    ·omega
+    ·by_cases h5:k-r+w≤84
+     ·by_cases h6:r≤43
+      ·omega
+      ·omega
+     ·omega
+   ·omega
+  ·omega
+  ·omega
+  ·omega
+  ·omega
+  ·by_cases hn:(2:ℤ)^l*D<0
+   ·specialize pp hn
     omega
-   .omega
-  .by_cases hn:(2:ℤ)^l*D<0
-   .specialize pp hn
+   ·omega
+  ·by_cases hn:(2:ℤ)^l*D<0
+   ·specialize pp hn
     omega
-   .omega
-  .omega
-  .by_cases hn:(2:ℤ)^l*D<0
-   .specialize pp hn
-    by_cases h4:r<=20
-    .omega
-    .omega
-   .omega
-  .by_cases hn:(2:ℤ)^l*D<0
-   .specialize pp hn
+   ·omega
+  ·omega
+  ·by_cases hn:(2:ℤ)^l*D<0
+   ·specialize pp hn
+    by_cases h4:r≤20
+    ·omega
+    ·omega
+   ·omega
+  ·by_cases hn:(2:ℤ)^l*D<0
+   ·specialize pp hn
     omega
-   .omega
-  .omega
-  .by_cases hn:(2:ℤ)^l*D<0
-   .specialize pp hn
-    by_cases h4:k-r+w<=36
-    .by_cases h5:r<=23
-     .omega
-     .omega
-    .omega
-   .omega
-  .by_cases hn:(2:ℤ)^l*D<0
-   .specialize pp hn
+   ·omega
+  ·omega
+  ·by_cases hn:(2:ℤ)^l*D<0
+   ·specialize pp hn
+    by_cases h4:k-r+w≤36
+    ·by_cases h5:r≤23
+     ·omega
+     ·omega
+    ·omega
+   ·omega
+  ·by_cases hn:(2:ℤ)^l*D<0
+   ·specialize pp hn
     omega
-   .omega
-  .omega
+   ·omega
+  ·omega
 def uAUt : ueU := ⟨3,13,0,3,-13,58,0,13,0⟩
-theorem uCVS {j l:ℕ} (lj:l+3<=j) (hl:l=4) : uAUt.Good72 2 j l := by
+theorem uCVS {j l:ℕ} (lj:l+3≤j) (hl:l=4) : uAUt.Good72 2 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  obtain ⟨hp,lo,gg,dd,tt,stp,ng⟩:=u4V ft lj
@@ -930,7 +1603,7 @@ theorem uCVS {j l:ℕ} (lj:l+3<=j) (hl:l=4) : uAUt.Good72 2 j l := by
  have gd:128∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l<=g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l≤g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=16:=by rw[hl];decide
  have cs:=ft.cases
@@ -940,7 +1613,7 @@ theorem uCVS {j l:ℕ} (lj:l+3<=j) (hl:l=4) : uAUt.Good72 2 j l := by
  simp only [ueU.value,uAUt,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
   omega
@@ -948,11 +1621,11 @@ theorem uCVS {j l:ℕ} (lj:l+3<=j) (hl:l=4) : uAUt.Good72 2 j l := by
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .omega
- .omega
- .omega
+ ·omega
+ ·omega
+ ·omega
 def uAUu : ueU := ⟨3,13,0,3,-13,13,-14,13,5⟩
-theorem uCVT {j l:ℕ} (lj:l+3<=j) (hl:l=6) : uAUu.Good72 4 j l := by
+theorem uCVT {j l:ℕ} (lj:l+3≤j) (hl:l=6) : uAUu.Good72 4 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  obtain ⟨hp,lo,gg,dd,tt,stp,ng⟩:=u4V ft lj
@@ -960,7 +1633,7 @@ theorem uCVT {j l:ℕ} (lj:l+3<=j) (hl:l=6) : uAUu.Good72 4 j l := by
  have gd:512∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l<=g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l≤g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=64:=by rw[hl];decide
  have cs:=ft.cases
@@ -970,21 +1643,21 @@ theorem uCVT {j l:ℕ} (lj:l+3<=j) (hl:l=6) : uAUu.Good72 4 j l := by
  simp only [ueU.value,uAUu,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have hb74:i=0 /\ v=0 \/ i=0 /\ v=1 \/ i=1 /\ v=0:=_elHB ii iv vn
-  have he74:e=0 \/ e=1:=_elHE en eu
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0:=_elHB ii iv vn
+  have he74:e=0 ∨ e=1:=_elHE en eu
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> first | omega | grind -ring (liaSteps := 2400)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .omega
- .omega
- .omega
+ ·omega
+ ·omega
+ ·omega
 def uAUv : ueU := ⟨7,7,-7,-1,-7,8,-28,7,0⟩
-theorem uCVU {j l:ℕ} (lj:l+3<=j) (hl:4<=l) : uAUv.Good72 0 j l := by
+theorem uCVU {j l:ℕ} (lj:l+3≤j) (hl:4≤l) : uAUv.Good72 0 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  obtain ⟨hp,lo,gg,dd,tt,stp,ng⟩:=u4V ft lj
@@ -992,9 +1665,9 @@ theorem uCVU {j l:ℕ} (lj:l+3<=j) (hl:4<=l) : uAUv.Good72 0 j l := by
  have gd:128∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l<=g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l≤g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
- have lh:(16:ℤ)<=2^l:=show (2:ℤ)^4<=2^l from pow_le_pow_right₀ (by decide) hl
+ have lh:(16:ℤ)≤2^l:=show (2:ℤ)^4≤2^l from pow_le_pow_right₀ (by decide) hl
  have cs:=ft.cases
  have an:=ft.an
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=ft.st
@@ -1002,21 +1675,21 @@ theorem uCVU {j l:ℕ} (lj:l+3<=j) (hl:4<=l) : uAUv.Good72 0 j l := by
  simp only [ueU.value,uAUv,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have hb74:i=0 /\ v=0 \/ i=0 /\ v=1 \/ i=1 /\ v=0:=_elHB ii iv vn
-  have he74:e=0 \/ e=1:=_elHE en eu
-  rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> first | omega | (have hw : w<=0 \/ 1<=w:=(by omega); rcases hw with hw|hw <;> by_cases ht:r<=3 <;> omega)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0:=_elHB ii iv vn
+  have he74:e=0 ∨ e=1:=_elHE en eu
+  rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> first | omega | (have hw : w≤0 ∨ 1≤w:=(by omega); rcases hw with hw|hw <;> by_cases ht:r≤3 <;> omega)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .omega
- .omega
- .omega
+ ·omega
+ ·omega
+ ·omega
 def uAUw : ueU := ⟨7,7,-6,-1,-7,8,-28,7,0⟩
-theorem uCVV {j l:ℕ} (lj:l+3<=j) (hl:4<=l) : uAUw.Good72 0 j l := by
+theorem uCVV {j l:ℕ} (lj:l+3≤j) (hl:4≤l) : uAUw.Good72 0 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  obtain ⟨hp,lo,gg,dd,tt,stp,ng⟩:=u4V ft lj
@@ -1024,9 +1697,9 @@ theorem uCVV {j l:ℕ} (lj:l+3<=j) (hl:4<=l) : uAUw.Good72 0 j l := by
  have gd:128∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l<=g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l≤g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
- have lh:(16:ℤ)<=2^l:=show (2:ℤ)^4<=2^l from pow_le_pow_right₀ (by decide) hl
+ have lh:(16:ℤ)≤2^l:=show (2:ℤ)^4≤2^l from pow_le_pow_right₀ (by decide) hl
  have cs:=ft.cases
  have an:=ft.an
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=ft.st
@@ -1034,22 +1707,22 @@ theorem uCVV {j l:ℕ} (lj:l+3<=j) (hl:4<=l) : uAUw.Good72 0 j l := by
  simp only [ueU.value,uAUw,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have hb74:i=0 /\ v=0 \/ i=0 /\ v=1 \/ i=1 /\ v=0:=_elHB ii iv vn
-  have he74:e=0 \/ e=1:=_elHE en eu
-  rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> first | omega | (have hw : w<=0 \/ 1<=w:=(by omega); rcases hw with hw|hw <;> by_cases ht:r<=3 <;> omega)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0:=_elHB ii iv vn
+  have he74:e=0 ∨ e=1:=_elHE en eu
+  rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> first | omega | (have hw : w≤0 ∨ 1≤w:=(by omega); rcases hw with hw|hw <;> by_cases ht:r≤3 <;> omega)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .omega
- .omega
- .omega
+ ·omega
+ ·omega
+ ·omega
 set_option maxHeartbeats 12000000
 def T75L83 : ueU  :=  ⟨3399,3403,-2230,-680,-3397,8746,-9999,3398,0⟩
-theorem T75gL83 {j l:ℕ} (lj:l+3 <= j) (hl:l=2) : T75L83.Good72 0 j l  :=  by
+theorem T75gL83 {j l:ℕ} (lj:l+3 ≤ j) (hl:l=2) : T75L83.Good72 0 j l  :=  by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,0,0,a,0,0,0,0,g / 32,0,0,0,0,(k - r + w - 4) / 8,(k - r + w) / 4,0,(g - (2 ^ l * D)) / 4]
@@ -1059,7 +1732,7 @@ theorem T75gL83 {j l:ℕ} (lj:l+3 <= j) (hl:l=2) : T75L83.Good72 0 j l  :=  by
  have gd:32∣g := (mul_dvd_mul_left 8 pd).trans gg
  have td := pd.trans tt
  have ds := pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g := fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g := fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0)  :=  (ng hn).1
  have lh:(2:ℤ)^l=4 := by rw[hl];decide
  have parity (hn:(2:ℤ)^l*D<0)  :=  (ng hn).2
@@ -1070,244 +1743,97 @@ theorem T75gL83 {j l:ℕ} (lj:l+3 <= j) (hl:l=2) : T75L83.Good72 0 j l  :=  by
  simp only [ueU.value,T75L83,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd := node g0
+ ·have nd := node g0
   have sh := sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have G:0 <= i:=ii
-  have s:0 <= v:=vn
-  have S:i+v <= 1:=iv
-  have x:0 <= e:=en
-  have V:e <= 1:=eu
-  have Q:0 <= r:=rn
-  have W:0 <= k+i:=_elKI ki
-  have H:4*v-3*i <= 2*k-w:=_elSO so bn
-  have m:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have N:4 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 4:=_elEq lh
-  have P:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have A:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have C:g <= 0 /\ 0 <= g:=_elEq' g0
-  have c:w <= r+i:=wi
-  have K:0 <= w \/ -w <= k:=_elZero zero
-  have L:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have T:v <= 0 \/ 0 <= w \/ 1-w <= k:=_elZ3b ii iv vn z3
-  have B:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have F:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have M:0 <= ((2:ℤ)^l*D) \/ k-r+w-4 <= 2*4*((k-r+w-4)/8) /\ 2*4*((k-r+w-4)/8) <= k-r+w-4:=_elPar parity lh
+  have G:0 ≤ i:=ii
+  have s:0 ≤ v:=vn
+  have S:i+v ≤ 1:=iv
+  have x:0 ≤ e:=en
+  have V:e ≤ 1:=eu
+  have Q:0 ≤ r:=rn
+  have W:0 ≤ k+i:=_elKI ki
+  have H:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have m:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have N:4 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 4:=_elEq lh
+  have P:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have A:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have C:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have c:w ≤ r+i:=wi
+  have K:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have L:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have T:v ≤ 0 ∨ 0 ≤ w ∨ 1-w ≤ k:=_elZ3b ii iv vn z3
+  have B:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have F:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have M:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-4 ≤ 2*4*((k-r+w-4)/8) ∧ 2*4*((k-r+w-4)/8) ≤ k-r+w-4:=_elPar parity lh
   by_contra! hn
-  have E:1+(3399)*k+(3403)*r+(-2230)*e+(-680)*w+(-3397)*g+(8746)*i+(-9999)*v+(3398)*((2:ℤ)^l*D) <= 0:=by clear * - hn g0;omega
+  have E:1+(3399)*k+(3403)*r+(-2230)*e+(-680)*w+(-3397)*g+(8746)*i+(-9999)*v+(3398)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn g0;omega
   obtain F|F:=F
-  .obtain B|B:=B
-   .obtain K|K:=K
-    .obtain O|O:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 O P.1 V Q
-     .exact _c0 _E 1 E O G P.2 C.1 c B F Q H
-    .obtain O|O:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 O P.1 V Q
-     .exact _c0 _E 1 E O G P.2 C.1 c B F Q H
-   .obtain M|M:=M
-    .obtain L|L:=L
-     .exact _c0 _E 2 E G C.1 L B F M Q H
-     .exact _c0 _E 3 E G C.1 S L.1 L.2 B F H
-    .obtain A|A|A:=A
-     .exact _c0 _E 4 E G N.1 A C.1 S B F Q H
-     .obtain L|L:=L
-      .exact _c0 _E 5 E G N.1 A C.1 c L B F Q
-      .exact _c0 _E 6 E G N.1 A C.1 S L.1 L.2 B F
-     .obtain L|L:=L
-      .exact _c0 _E 7 E G A.1 C.1 L B F Q H
-      .exact _c0 _E 8 E G A.2 C.1 S L.1 L.2 B F
-  .obtain K|K:=K
-   .obtain B|B:=B
-    .obtain O|O:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 O P.1 V Q
-     .obtain M|M:=M
-      .exact _c0 _E 9 E O G P.2 C.1 K B F M H
-      .obtain A|A|A:=A
-       .obtain U|U:=lt_or_ge e 1
-        .exact _c0 _E 10 E U N.1 A C.1 K B F W H
-        .obtain f|f:=lt_or_ge ((r-e)/2) 2
-         .exact _c0 _E 11 f s N.1 P.1 A K B V W
-         .exact _c0 _E 12 E U f G m N.2 P.2 C.1 K B H
-       .exact _c0 _E 13 E O G N.1 P.2 A C.1 c B F Q
-       .exact _c0 _E 14 E O G P.2 A.2 C.1 K B F H
-    .obtain M|M:=M
-     .exact _c0 _E 15 E G C.1 K B F M Q H
-     .obtain A|A|A:=A
-      .obtain o|o:=lt_or_ge i 1
-       .exact _c0 _E 16 E o N.1 A C.1 K B F W H
-       .exact _c0 _E 17 E o N.1 A C.1 S K B F W
-      .exact _c0 _E 18 E G N.1 A C.1 S c B F Q
-      .exact _c0 _E 19 E A.2 C.1 K B F Q W H
-   .obtain B|B:=B
-    .obtain O|O:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 O P.1 V Q
-     .obtain M|M:=M
-      .exact _c0 _E 20 E O G P.2 C.1 K B M Q H
-      .obtain A|A|A:=A
-       .obtain U|U:=lt_or_ge ((r-e)/2) 2
-        .exact _c0 _E 21 U N.1 P.1 A K V
-        .exact _c0 _E 22 E U G m N.2 P.2 C.1 K B F H
-       .exact _c0 _E 13 E O G N.1 P.2 A C.1 c B F Q
-       .exact _c0 _E 23 E O G P.2 A.2 C.1 K B F H
-    .obtain L|L:=L
-     .exact _c0 _E 24 E G C.1 K L B F Q H
-     .obtain M|M:=M
-      .exact _c0 _E 25 E G C.1 S K L.1 B M H
-      .obtain A|A|A:=A
-       .obtain T|T|T:=T
-        .exact _c0 _E 26 E G N.1 A C.1 K T B F H
-        .exact _c0 _E 27 E N.1 A C.1 K T B F W H
-        .obtain f|f:=lt_or_ge v 1
-         .exact _c0 _E 28 E f G N.1 A C.1 L.2 T B F
-         .obtain q|q:=lt_or_ge ((r-e)/2) 3
-          .exact _c0 _E 29 q N.1 P.1 A T B
-          .exact _c0 _E 30 E q G m N.2 P.2 C.1 S T x H
-       .exact _c0 _E 31 E G N.1 A C.1 S L.1 L.2 B F
-       .exact _c1 _E 0 E G A.2 C.1 S L.1 L.2 B F
+  ·obtain B|B:=B
+   ·obtain K|K:=K
+    ·exact _fT _E 11 _ft0 (_FC 0xf1) ⟨⟨⟨B,C.1⟩,⟨E,⟨F,G⟩⟩⟩,⟨⟨H,⟨P.1,P.2⟩⟩,⟨Q,⟨V,c⟩⟩⟩⟩ (by decide +kernel)
+    ·exact _fT _E 11 _ft0 (_FC 0xf1) ⟨⟨⟨B,C.1⟩,⟨E,⟨F,G⟩⟩⟩,⟨⟨H,⟨P.1,P.2⟩⟩,⟨Q,⟨V,c⟩⟩⟩⟩ (by decide +kernel)
+   ·exact _fT _E 13 (_FB 6 (_FB 3 (_FY 0 _ff18 (_FR _rd) _ff16) (_FY 3 (_FR _r9) (_FR _rm) _ff0)) (_FB 9 (_FY 6 _ff1 _ff19 _ff20) (_FQ 9 _ff34 _ff10 _ff2 _ff14))) (_FC 0x207e3396c7dfcc018a308222c803247fb8cc0d3e89d8104281c103f19cb63ef8f6f200318610445900663d8f6f200318607000103db90063ef923fdc66069f44ec0829400081f8ce5b1f7cc7722af5166e04186104459046401914ffdc6606fec5e0414a07020) ⟨⟨⟨A,⟨B,C.1⟩⟩,⟨E,⟨F,G⟩⟩⟩,⟨⟨H,⟨L,(Or.imp id (fun _=>trivial)) M⟩⟩,⟨⟨N.1,Q⟩,⟨S,c⟩⟩⟩⟩ (by decide +kernel)
+  ·exact _fT _E 23 (_FB 11 (_FB 5 (_FB 2 (_FP 0 (_FO (_FR _rs) (_FO (_FR _rD) (_FA _FS (_FR _rU)))) _ff26) (_FY 2 _ff16 (_FR _r9) (_FR _ri))) (_FB 8 (_FY 5 _ff0 _ff1 _ff17) (_FY 8 _ff19 _ff20 _ff34))) (_FB 17 (_FB 14 (_FY 11 (_FR _r8) _ff6 _ff7) (_FY 14 _ff10 _ff2 _ff31)) (_FB 20 (_FY 17 _ff3 _ff11 _ff14) (_FY 20 _ff4 _ff8 _ff15)))) (_FC 0x2066fcc4e580620c2066f26ee41396018a300034f9aa64e594165f798fe405914ffd8bc21fdc660620a2c9ca0726ec9d0404180185c9c41cce4dd97d6508e700c6180085c5c2137644796de50aa31efe70e3b030e3080209bb2f9cb6b1c6fd73b03cfa2760414a10000103d7922e4e5914ffd8bc0ffdc660614a090412f63dd96d6455df9076079f44ec082941003a63f96d64bb8fce555e884dc1b5b537038c502ca0003a6a9941663f96d63e79557a213706d6d4dc0e394593937653193a038830020b938000e922e3dde82453ff62f03ff7198185282409b40005c9c04084298f7798aa31efe70e3b030c30826ecb9246e400628c0004d84e63272c9c728018c304d84d57271ca0f7f3871d8186180085c4c0010429922e3dd954e3dfce1c76061860901d214cc7725dc7e7d040318605940007485331dcd53282c973270cc83d4acec3040c4dfec2531b32551900e0a8c30020c1391c7b094be50aa3201eea63b031a0318a002170b0001d214cc77245c7cfd040318609026d00017270101c) ⟨⟨⟨⟨(Or.imp id (Or.imp id (fun p=>⟨(fun _=>trivial) p.1,p.2⟩))) A,B⟩,⟨C.1,⟨E,F⟩⟩⟩,⟨⟨G,⟨H,K⟩⟩,⟨L,⟨(Or.imp id (fun _=>trivial)) M,N.1⟩⟩⟩⟩,⟨⟨⟨N.2,⟨P.1,P.2⟩⟩,⟨Q,⟨S,T⟩⟩⟩,⟨⟨V,⟨W,c⟩⟩,⟨m,⟨s,x⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have B:0 <= i:=ii
-  have C:e <= 1:=eu
-  have M:0 <= k+i:=_elKI ki
-  have E:4*v-3*i <= 2*k-w:=_elSO so bn
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:4 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 4:=_elEq lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have K:v <= e:=_elVE ii iv vn en ve
-  have N:g <= r:=gr
-  have A:2*g <= w+r \/ 2*g-i <= r:=far
+ ·have B:0 ≤ i:=ii
+  have C:e ≤ 1:=eu
+  have M:0 ≤ k+i:=_elKI ki
+  have E:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:4 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 4:=_elEq lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have K:v ≤ e:=_elVE ii iv vn en ve
+  have N:g ≤ r:=gr
+  have A:2*g ≤ w+r ∨ 2*g-i ≤ r:=far
   by_contra! hn
-  have L:1+(3399)*k+(3403)*r+(-2230)*e+(-680)*w+(-3397)*g+(8746)*i+(-9999)*v+(3398)*((2:ℤ)^l*D) <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c1 _E 1 L B F G.1 H K N A C E
-  .exact _c1 _E 2 L B F G.1 H K A C M E
- .have N:0 <= i:=ii
-  have q:0 <= v:=vn
-  have V:i+v <= 1:=iv
-  have O:e <= 1:=eu
-  have s:0 <= r:=rn
-  have B:4*v-3*i <= 2*k-w:=_elSO so bn
-  have E:4 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 4:=_elEq lh
-  have C:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have F:8*((2:ℤ)^l) <= g:=upp
-  have W:v <= e:=_elVE ii iv vn en ve
-  have A:k <= r-w /\ r-w <= k:=_elEq' kn
-  have P:g-((2:ℤ)^l*D) <= r+i:=lg
-  have L:v <= 0 \/ 2 <= r:=_elVR ii iv vn vr
-  have T:g-((2:ℤ)^l*D) <= 4*((g-(2:ℤ)^l*D)/4) /\ 4*((g-(2:ℤ)^l*D)/4) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have L:1+(3399)*k+(3403)*r+(-2230)*e+(-680)*w+(-3397)*g+(8746)*i+(-9999)*v+(3398)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn;omega
+  exact _fT _E 11 (_FB 5 (_FB 2 (_FP 0 _ff46 _ff0) (_FY 2 _ff3 _ff1 _ff4)) (_FB 8 (_FB 6 (_FL _ff34) _ft1) (_FB 9 (_FL (_FR _r9)) _ft2))) (_FC 0xc0e3c19116d881020c3039116401ef2082041800) ⟨⟨⟨A,B⟩,⟨C,⟨E,F⟩⟩⟩,⟨⟨G.1,⟨H,K⟩⟩,⟨L,⟨M,N⟩⟩⟩⟩ (by decide +kernel)
+ ·have N:0 ≤ i:=ii
+  have q:0 ≤ v:=vn
+  have V:i+v ≤ 1:=iv
+  have O:e ≤ 1:=eu
+  have s:0 ≤ r:=rn
+  have B:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have E:4 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 4:=_elEq lh
+  have C:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have F:8*((2:ℤ)^l) ≤ g:=upp
+  have W:v ≤ e:=_elVE ii iv vn en ve
+  have A:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have P:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have L:v ≤ 0 ∨ 2 ≤ r:=_elVR ii iv vn vr
+  have T:g-((2:ℤ)^l*D) ≤ 4*((g-(2:ℤ)^l*D)/4) ∧ 4*((g-(2:ℤ)^l*D)/4) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
   by_contra! hn
-  have G:1+(3399)*k+(3403)*r+(-2230)*e+(-680)*w+(-3397)*g+(8746)*i+(-9999)*v+(3398)*((2:ℤ)^l*D) <= 0:=by clear * - hn;omega
-  obtain c|c:=lt_or_ge ((r-e)/2) 0
-  .exact _c0 _E 0 c C.1 O s
-  .obtain L|L:=L
-   .obtain H|H:=lt_or_ge e 1
-    .exact _c1 _E 3 G H N E.1 F A.2 P L s B
-    .obtain S|S:=lt_or_ge k 0
-     .exact _c1 _E 4 c H S q C.2 V A.2 B
-     .obtain Q|Q:=lt_or_ge i 1
-      .obtain K|K:=lt_or_ge k 1
-       .exact _c1 _E 5 c H Q K q C.2 A.2 B
-       .obtain M|M:=lt_or_ge ((r-e)/2) 1
-        .exact _c1 _E 6 G K M N E.1 C.1 F A.1 P L O
-        .obtain U|U:=lt_or_ge ((g-(2:ℤ)^l*D)/4) 1
-         .exact _c1 _E 7 G H K M U N E.1 C.2 F L T.1 B
-         .exact _c1 _E 8 G U N E.1 F A.2 P L T.2 O B
-      .exact _c1 _E 9 G S Q E.1 F A.1 P L O B
-   .obtain H|H:=lt_or_ge i 1
-    .obtain S|S:=lt_or_ge ((r-e)/2) 1
-     .exact _c1 _E 10 S C.1 L O
-     .obtain Q|Q:=lt_or_ge v 1
-      .obtain K|K:=lt_or_ge e 1
-       .exact _c1 _E 11 G Q K N E.1 F A.2 P L B
-       .obtain M|M:=lt_or_ge ((g-(2:ℤ)^l*D)/4) 1
-        .exact _c1 _E 12 G S Q K M N E.1 C.2 F A.2 T.1 B
-        .exact _c1 _E 13 G Q M N E.1 F A.2 P T.2 O B
-      .obtain K|K:=lt_or_ge k 3
-       .exact _c1 _E 14 H S Q K C.2 W A.2 B
-       .obtain M|M:=lt_or_ge ((g-(2:ℤ)^l*D)/4) 1
-        .exact _c1 _E 15 G S K M N E.1 C.2 F V W A.1 T.1
-        .obtain U|U:=lt_or_ge ((r-e)/2) 2
-         .exact _c1 _E 16 H M U C.1 P T.2 O
-         .obtain f|f:=lt_or_ge ((g-(2:ℤ)^l*D)/4) 2
-          .exact _c1 _E 17 G U f N E.1 C.2 F V W A.2 T.1 B
-          .obtain m|m:=lt_or_ge ((r-e)/2) 4
-           .exact _c1 _E 18 H f m C.1 P T.2 O
-           .obtain o|o:=lt_or_ge k 5
-            .exact _c1 _E 19 o H Q m C.2 W A.2 B
-            .exact _c1 _E 20 G o N E.1 F V A.1 P O B
-    .exact _c1 _E 21 G H E.1 F V A.2 P L O B
- .have M:0 <= i:=ii
-  have x:0 <= v:=vn
-  have y:i+v <= 1:=iv
-  have xb:0 <= e:=en
-  have H:e <= 1:=eu
-  have K:4*v-3*i <= 2*k-w:=_elSO so bn
-  have P:0 <= a:=an
-  have G:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have A:4 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 4:=_elEq lh
-  have S:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have c:k-r+w <= 4*((k-r+w)/4) /\ 4*((k-r+w)/4) <= k-r+w:=by clear * - td ii iv vn eu en;omega
-  have N:g <= 8*4*(g/32) /\ 8*4*(g/32) <= g:=by clear * - gd ii iv vn eu en;omega
-  have m:8*((2:ℤ)^l) <= g:=upp
-  have s:v <= e:=_elVE ii iv vn en ve
-  have B:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have V:w <= 2*r+i-4*v:=wv
-  have o:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have C:v <= 0 \/ a <= 1 /\ 1 <= a:=_elVA ii iv vn va
-  have Q:0 <= ((2:ℤ)^l*D) \/ k-r+w-4 <= 2*4*((k-r+w-4)/8) /\ 2*4*((k-r+w-4)/8) <= k-r+w-4:=_elPar parity lh
+  have G:1+(3399)*k+(3403)*r+(-2230)*e+(-680)*w+(-3397)*g+(8746)*i+(-9999)*v+(3398)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn;omega
+  exact _fT _E 18 (_FB 9 (_FB 4 (_FB 2 _ft3 (_FP 2 _ff1 _ff6)) (_FB 6 (_FP 4 _ff7 _ff34) (_FY 6 _ff5 (_FR _r9) _ff32))) (_FB 13 (_FQ 9 _ff0 _ff3 _ff29 (_FR _rcL)) (_FB 15 (_FP 13 (_FR _rda) _ff2) (_FY 15 _ff9 _ff8 _ff10)))) (_FC 0x1187af1f4caa31e8c82b1e1c503ff7198087289cf55482b23acb1283c7a301c71822500a150f2abcc971f4c97f29acd670346180204c9e310ae4159ac7a299263d98f0e281ffb8cc044140082ace557a4063e992fe5359ace068c30020993939e42b90566b1e8abaa3fe5078f66039230010b33844a00c2a1f1955252cc97357dbd140ffdc660218a8c42b9f9fa292966498f663c38a07fee33011050010ab3c61ebc8571e8ca67252c787140ffdc66021ca002120b00214172abc7af47ec0a0c600213270021213273c97b1f4c9d7326cb1283c7a301c81a312f6aa992e6afb7a281ffb8cc043144e792f642b923e7e58f9e4eb901e649941e3d980e58c0042ace4e792f6aa93a64bf93ae3cb941e3d180e48c004244e645f32647b82098830010a078010a8999167e3f32e082620c000281f1897b215c8271e8c8731e1c503ff7198087280084c2c20274c7d325fc110c60001227) ⟨⟨⟨⟨A.1,A.2⟩,⟨B,C.1⟩⟩,⟨⟨C.2,E.1⟩,⟨F,⟨G,L⟩⟩⟩⟩,⟨⟨⟨N,O⟩,⟨P,T.1⟩⟩,⟨⟨T.2,V⟩,⟨W,⟨q,s⟩⟩⟩⟩⟩ (by decide +kernel)
+ ·have M:0 ≤ i:=ii
+  have x:0 ≤ v:=vn
+  have y:i+v ≤ 1:=iv
+  have xb:0 ≤ e:=en
+  have H:e ≤ 1:=eu
+  have K:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have P:0 ≤ a:=an
+  have G:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have A:4 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 4:=_elEq lh
+  have S:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have c:k-r+w ≤ 4*((k-r+w)/4) ∧ 4*((k-r+w)/4) ≤ k-r+w:=by clear * - td ii iv vn eu en;omega
+  have N:g ≤ 8*4*(g/32) ∧ 8*4*(g/32) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have m:8*((2:ℤ)^l) ≤ g:=upp
+  have s:v ≤ e:=_elVE ii iv vn en ve
+  have B:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have V:w ≤ 2*r+i-4*v:=wv
+  have o:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have C:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a:=_elVA ii iv vn va
+  have Q:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-4 ≤ 2*4*((k-r+w-4)/8) ∧ 2*4*((k-r+w-4)/8) ≤ k-r+w-4:=_elPar parity lh
   by_contra! hn
-  have E:1+(3399)*k+(3403)*r+(-2230)*e+(-680)*w+(-3397)*g+(8746)*i+(-9999)*v+(3398)*((2:ℤ)^l*D) <= 0:=by clear * - hn;omega
-  obtain Q|Q:=Q
-  .exact _c1 _E 22 E M P A.1 m s B.2 V Q H K
-  .obtain q|q:=lt_or_ge ((k-r+w)/4) 11
-   .obtain L|L:=lt_or_ge ((k-r+w-4)/8) 5
-    .obtain O|O:=lt_or_ge i 1
-     .obtain T|T:=lt_or_ge e 1
-      .exact _c1 _E 23 E L T M P G A.1 m s B.2 Q.1 K
-      .obtain W|W:=lt_or_ge ((r-e)/2) 12
-       .exact _c1 _E 24 L O W x P A.1 S.1 m B.2 Q.1 H K
-       .obtain C|C:=C
-        .obtain F|F:=lt_or_ge (g/32) 2
-         .exact _c1 _E 25 E T W F M P G A.2 S.2 N.1 B.2 C K
-         .exact _c1 _E 26 E L F M P G A.2 N.2 B.2 C Q.1 H K
-        .obtain F|F:=lt_or_ge v 1
-         .exact _c1 _E 27 E L W F M G A.2 S.2 B.2 C.2 Q.1 H K
-         .obtain f|f:=lt_or_ge ((r-e)/2) 13
-          .exact _c1 _E 28 L O F f A.1 S.1 m B.2 C.2 Q.1 H K
-          .exact _c1 _E 29 E L f M G A.2 S.2 s B.2 C.2 Q.1 H K
-     .exact _c1 _E 30 E L O P G A.1 m y B.2 Q.1 H K
-    .exact _c1 _E 31 q L c.1 Q.2
-   .obtain L|L:=lt_or_ge i 1
-    .obtain O|O:=lt_or_ge ((r-e)/2) 11
-     .exact _c2 _E 0 L O P A.1 S.1 m B.2 o H
-     .obtain T|T:=lt_or_ge k 23
-      .obtain W|W:=lt_or_ge (g/32) 2
-       .exact _c2 _E 1 q L O T W S.2 c.2 N.1 o xb
-       .exact _c2 _E 2 q L T W x P c.2 N.2 B.2 K
-      .obtain C|C:=C
-       .obtain U|U:=lt_or_ge (g/32) 2
-        .exact _c2 _E 3 E O T U M G A.2 S.2 N.1 s o C
-        .obtain F|F:=lt_or_ge e 1
-         .exact _c2 _E 4 E U F M P G A.2 N.2 B.2 V C K
-         .obtain f|f:=lt_or_ge ((k-r+w)/4) 22
-          .exact _c2 _E 5 E U f M P G A.2 c.1 N.2 B.2 C H K
-          .obtain xa|xa:=lt_or_ge (g/32) 3
-           .exact _c2 _E 6 E f xa M P G A.2 c.2 N.1 B.2 V o H
-           .exact _c2 _E 7 E xa M P G A.2 N.2 B.2 V C H K
-       .obtain U|U:=lt_or_ge v 1
-        .obtain F|F:=lt_or_ge (g/32) 2
-         .exact _c2 _E 8 E O T U F M G A.2 S.2 N.1 s B.1 C.1
-         .exact _c2 _E 9 E U F M G A.2 N.2 B.2 o C.2 H K
-        .obtain F|F:=lt_or_ge (g/32) 2
-         .exact _c2 _E 10 E q U F M G A.2 c.2 N.1 B.1 V C.1 H
-         .exact _c2 _E 11 E F M G A.2 N.2 y B.2 V C.2 H K
-    .obtain O|O:=lt_or_ge (g/32) 2
-     .exact _c2 _E 12 E q L O x G A.2 c.2 N.1 V o H
-     .exact _c2 _E 13 E L O P G A.2 N.2 y B.2 V H K
+  have E:1+(3399)*k+(3403)*r+(-2230)*e+(-680)*w+(-3397)*g+(8746)*i+(-9999)*v+(3398)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn;omega
+  exact _fT _E 25 (_FB 12 (_FB 6 (_FB 3 (_FY 0 _ff34 (_FR _r8) _ff36) (_FY 3 _ff22 _ff39 (_FR _r9))) (_FB 9 (_FY 6 _ff4 _ff3 _ff1) (_FY 9 _ff0 (_FR _rbZ) (_FR _rbO)))) (_FB 18 (_FB 15 (_FY 12 _ff23 _ff73 _ff6) (_FY 15 _ff7 _ff24 (_FR _rez))) (_FB 21 (_FY 18 (_FR _rcw) _ff5 _ff25) (_FQ 21 _ff9 _ff8 _ff15 _ff2)))) (_FC 0x260c65723ccab7205cfeb261d96342f086a319820828983195c8b335ccab73f8c95b488c9c7e1230a00a494008368e2f5902e7f5930ecb1a17843518cc102944c19fbe3759ae67f39fc64ad8fe64e3f15198400524a0041b4717add5328d96342f0a4fa8760810a260cfdf307bd328cfdb23dc7a7203ca1f014a18010651c008685cd5ed5d5658d0bc21a8c660810a260fb5ef4c9f23bd21f35aeef1785351b3b090e50030ca39abdabaa73bb294f1b846a803b040a50160d2f9aa6091e6ea9aeecb1a17843518cc1031400434166a9827edf7a47b8f4e7eb943e029030020ca38204599ae64c5924e3e3a4364c391e647782448c4b99ae64c591ee493a42e4ad8f4e6b782848c0083a8e05c381e409910fd693164179cde45782838c02c364e0043426909a41e90582218c4098cafd6924640b96eeca53c6e0daa00ec103942f595665bb93c63d3915e6b5d4d99836d223b040e51026903910e4a992ae5bb97f64ef9cde4579fa60416300d0e138bd65bb97ee4f18f4e4579ad7536660db488ec10394004362e6af6aea96eeca53c6e0daa00ec102946a982479f7a688f4e4579ad7a8c66082060041947040813221fad22cc9572ddc9df39bc8af3f4c082860181c27204cc1eb4b7729bcab36529e3706d50076081ca0021b0b002191300a1a5b016195f204c887215c8f3286c9532acd96342f086a31982082834) ⟨⟨⟨⟨A.1,⟨A.2,B.1⟩⟩,⟨B.2,⟨C,E⟩⟩⟩,⟨⟨G,⟨H,K⟩⟩,⟨M,⟨N.1,N.2⟩⟩⟩⟩,⟨⟨⟨P,⟨Q,S.1⟩⟩,⟨S.2,⟨V,c.1⟩⟩⟩,⟨⟨c.2,⟨m,o⟩⟩,⟨⟨s,x⟩,⟨xb,y⟩⟩⟩⟩⟩ (by decide +kernel)
+
 def T75L183 : ueU := ⟨2501,2504,-4999,-482,-2499,6332,-9999,2500,7019⟩
-theorem T75gL183 {j l:ℕ} (lj:l+3 <= j) (hl:l=5) : T75L183.Good72 0 j l := by
+theorem T75gL183 {j l:ℕ} (lj:l+3 ≤ j) (hl:l=5) : T75L183.Good72 0 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,0,0,a,0,0,0,0,0,0,g / 256,0,0,0,0,0,0,0,0,0,(k - r + w) / 32,0,0,0,0,0,0,(g - (2 ^ l * D)) / 32,(k - r + w - 32) / 64]
@@ -1317,7 +1843,7 @@ theorem T75gL183 {j l:ℕ} (lj:l+3 <= j) (hl:l=5) : T75L183.Good72 0 j l := by
  have gd:256∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=32:=by rw[hl];decide
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
@@ -1328,307 +1854,91 @@ theorem T75gL183 {j l:ℕ} (lj:l+3 <= j) (hl:l=5) : T75L183.Good72 0 j l := by
  simp only [ueU.value,T75L183,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have H:0 <= i:=ii
-  have m:0 <= v:=vn
-  have c:i+v <= 1:=iv
-  have P:e <= 1:=eu
-  have T:0 <= r:=rn
-  have y:0 <= k+i:=_elKI ki
-  have K:4*v-3*i <= 2*k-w:=_elSO so bn
-  have xa:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have F:32 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 32:=_elEq lh
-  have N:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have A:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have S:0 <= ((2:ℤ)^l*D) \/ k-r+w <= -3*((2:ℤ)^l) \/ 3*((2:ℤ)^l) <= k-r+w \/ k-r+w <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= -((2:ℤ)^l) /\ -((2:ℤ)^l) <= k-r+w:=_elMov mov
-  have C:g <= 0 /\ 0 <= g:=_elEq' g0
-  have U:w <= r+i:=wi
-  have O:0 <= w \/ -w <= k:=_elZero zero
-  have L:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have s:v <= 0 \/ 0 <= w \/ 1-w <= k:=_elZ3b ii iv vn z3
-  have B:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have W:r <= 0 \/ 2 <= r \/ w <= 0 \/ 2 <= w \/ k <= 1:=_elSH sh
-  have G:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have f:0 <= ((2:ℤ)^l*D) \/ k-r+w-32 <= 2*32*((k-r+w-32)/64) /\ 2*32*((k-r+w-32)/64) <= k-r+w-32:=_elPar parity lh
+  have H:0 ≤ i:=ii
+  have m:0 ≤ v:=vn
+  have c:i+v ≤ 1:=iv
+  have P:e ≤ 1:=eu
+  have T:0 ≤ r:=rn
+  have y:0 ≤ k+i:=_elKI ki
+  have K:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have xa:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have F:32 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 32:=_elEq lh
+  have N:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have A:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have S:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ -3*((2:ℤ)^l) ∨ 3*((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ -((2:ℤ)^l) ∧ -((2:ℤ)^l) ≤ k-r+w:=_elMov mov
+  have C:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have U:w ≤ r+i:=wi
+  have O:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have L:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have s:v ≤ 0 ∨ 0 ≤ w ∨ 1-w ≤ k:=_elZ3b ii iv vn z3
+  have B:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have W:r ≤ 0 ∨ 2 ≤ r ∨ w ≤ 0 ∨ 2 ≤ w ∨ k ≤ 1:=_elSH sh
+  have G:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have f:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-32 ≤ 2*32*((k-r+w-32)/64) ∧ 2*32*((k-r+w-32)/64) ≤ k-r+w-32:=_elPar parity lh
   by_contra! hn
-  have E:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6332)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*0 <= 0:=by clear * - hn g0;omega
-  obtain f|f:=f
-  .obtain O|O:=O
-   .obtain B|B:=B
-    .obtain x|x:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 x N.1 P T
-     .obtain A|A|A:=A
-      .exact _c2 _E 14 E F.1 A C.1 O B f P y K
-      .exact _c2 _E 15 E H F.1 A C.1 U B f P T
-      .obtain q|q:=lt_or_ge e 1
-       .exact _c2 _E 16 E q A.1 C.1 O B f T K
-       .obtain Q|Q:=lt_or_ge k 1
-        .exact _c2 _E 17 x q Q m N.2 A.2 B K
-        .exact _c2 _E 18 E x Q H N.2 A.1 C.1 B f P
-    .obtain L|L:=L
-     .exact _c2 _E 19 E H C.1 O L B f T K
-     .exact _c2 _E 20 E H C.1 c O L.1 B f K
-   .obtain B|B:=B
-    .obtain x|x:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 x N.1 P T
-     .obtain A|A|A:=A
-      .exact _c2 _E 21 E H F.1 A C.1 O B f P K
-      .exact _c2 _E 15 E H F.1 A C.1 U B f P T
-      .obtain q|q:=lt_or_ge e 1
-       .exact _c2 _E 22 E q H C.1 O B f T K
-       .obtain Q|Q:=lt_or_ge k 1
-        .exact _c2 _E 17 x q Q m N.2 A.2 B K
-        .exact _c2 _E 18 E x Q H N.2 A.1 C.1 B f P
-    .obtain L|L:=L
-     .exact _c2 _E 23 E H C.1 O L B f T K
-     .obtain A|A|A:=A
-      .exact _c2 _E 24 E H F.1 A C.1 c O B f K
-      .exact _c2 _E 25 E H F.1 A C.1 c L.1 L.2 B f
-      .exact _c2 _E 26 E H A.2 C.1 c L.1 L.2 B f
-  .obtain O|O:=O
-   .obtain G|G:=G
-    .obtain B|B:=B
-     .obtain V|V:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 V N.1 P T
-      .obtain A|A|A:=A
-       .exact _c2 _E 27 E F.1 A C.1 O B G P y K
-       .obtain W|W|W|W|W:=W
-        .exact _c2 _E 28 E V H F.1 N.2 A C.1 U B W G
-        .obtain M|M:=lt_or_ge ((r-e)/2) 1
-         .exact _c1 _E 10 M N.1 W P
-         .exact _c2 _E 29 E M H F.1 N.2 A C.1 U B G P
-        .exact _c2 _E 30 E V H F.1 N.2 A C.1 U B W G
-        .obtain M|M:=lt_or_ge ((r-e)/2) 1
-         .exact _c2 _E 31 M m N.1 U B W P
-         .exact _c2 _E 29 E M H F.1 N.2 A C.1 U B G P
-        .exact _c3 _E 0 m F.1 A U B W
-       .obtain Q|Q:=lt_or_ge e 1
-        .exact _c3 _E 1 E Q A.1 C.1 O B G T K
-        .obtain M|M:=lt_or_ge k 1
-         .exact _c2 _E 17 V Q M m N.2 A.2 B K
-         .exact _c3 _E 2 E V M H N.2 A.1 C.1 B G P
-     .obtain A|A|A:=A
-      .exact _c3 _E 3 E F.1 A C.1 c O B G y K
-      .obtain L|L:=L
-       .exact _c3 _E 4 E H F.1 A C.1 U L B G T
-       .exact _c3 _E 5 E H F.1 A C.1 c L.1 L.2 B G
-      .obtain L|L:=L
-       .exact _c3 _E 6 E H C.1 U L B G T K
-       .exact _c3 _E 7 E A.1 C.1 c O L.1 B G K
-    .obtain B|B:=B
-     .obtain V|V:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 V N.1 P T
-      .obtain A|A|A:=A
-       .obtain Q|Q:=lt_or_ge e 1
-        .exact _c3 _E 8 E Q F.1 A C.1 O B G y K
-        .obtain M|M:=lt_or_ge ((r-e)/2) 16
-         .exact _c3 _E 9 M m F.1 N.1 A O B P y
-         .obtain S|S|S|S|S:=S
-          .exact _c3 _E 10 E M F.1 N.2 A S C.1 O B P K
-          .exact _c3 _E 11 E xa F.1 S C.1 O B P y K
-          .exact _c3 _E 12 F.1 A S
-          .exact _c3 _E 13 F.1 A S.2
-          .obtain o|o:=lt_or_ge k 1
-           .exact _c3 _E 14 Q M o m F.2 N.2 S.2 B K
-           .exact _c3 _E 15 E M o H N.2 C.1 O B G P
-       .exact _c3 _E 16 E H F.1 A C.1 U O B G P
-       .obtain Q|Q:=lt_or_ge e 1
-        .exact _c3 _E 17 E Q A.2 C.1 O B G T K
-        .obtain M|M:=lt_or_ge k 1
-         .exact _c2 _E 17 V Q M m N.2 A.2 B K
-         .exact _c3 _E 18 E V M H N.2 C.1 O B G P
-     .obtain A|A|A:=A
-      .obtain q|q:=lt_or_ge i 1
-       .exact _c3 _E 19 E q F.1 A C.1 O B G y K
-       .exact _c3 _E 20 E q F.1 A C.1 c O B G y
-      .exact _c3 _E 21 E H F.1 A C.1 c U B G T
-      .obtain L|L:=L
-       .exact _c3 _E 22 E A.2 C.1 O L B G T K
-       .exact _c3 _E 23 E A.2 C.1 c O L.1 B G K
-   .obtain G|G:=G
-    .obtain B|B:=B
-     .obtain V|V:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 V N.1 P T
-      .obtain A|A|A:=A
-       .exact _c3 _E 24 E H F.1 A C.1 O B G P K
-       .obtain W|W|W|W|W:=W
-        .exact _c2 _E 28 E V H F.1 N.2 A C.1 U B W G
-        .obtain M|M:=lt_or_ge ((r-e)/2) 1
-         .exact _c1 _E 10 M N.1 W P
-         .exact _c2 _E 29 E M H F.1 N.2 A C.1 U B G P
-        .exact _c2 _E 30 E V H F.1 N.2 A C.1 U B W G
-        .obtain M|M:=lt_or_ge ((r-e)/2) 1
-         .exact _c2 _E 31 M m N.1 U B W P
-         .exact _c2 _E 29 E M H F.1 N.2 A C.1 U B G P
-        .exact _c3 _E 0 m F.1 A U B W
-       .obtain Q|Q:=lt_or_ge e 1
-        .exact _c3 _E 25 E Q H A.1 C.1 B G T K
-        .obtain M|M:=lt_or_ge k 1
-         .exact _c2 _E 17 V Q M m N.2 A.2 B K
-         .exact _c3 _E 2 E V M H N.2 A.1 C.1 B G P
-     .obtain A|A|A:=A
-      .exact _c3 _E 26 E H F.1 A C.1 c O B G K
-      .obtain L|L:=L
-       .exact _c3 _E 4 E H F.1 A C.1 U L B G T
-       .exact _c3 _E 5 E H F.1 A C.1 c L.1 L.2 B G
-      .obtain L|L:=L
-       .exact _c3 _E 6 E H C.1 U L B G T K
-       .exact _c3 _E 27 E H A.2 C.1 c L.1 L.2 B G
-    .obtain B|B:=B
-     .obtain V|V:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 V N.1 P T
-      .obtain A|A|A:=A
-       .obtain Q|Q:=lt_or_ge e 1
-        .exact _c3 _E 28 E Q H F.1 A C.1 O B G K
-        .obtain M|M:=lt_or_ge ((r-e)/2) 16
-         .exact _c3 _E 29 M F.1 N.1 A O P
-         .obtain S|S|S|S|S:=S
-          .exact _c3 _E 30 E M H N.2 S C.1 O B P K
-          .exact _c3 _E 31 E H xa F.1 S C.1 O B P K
-          .exact _c3 _E 12 F.1 A S
-          .exact _c3 _E 13 F.1 A S.2
-          .obtain o|o:=lt_or_ge k 1
-           .exact _c3 _E 14 Q M o m F.2 N.2 S.2 B K
-           .exact _c4 _E 0 E M o H xa F.2 N.2 C.1 B G P
-       .exact _c4 _E 1 E H F.1 A C.1 U B G P T
-       .obtain Q|Q:=lt_or_ge e 1
-        .exact _c4 _E 2 E Q H C.1 O B G T K
-        .obtain M|M:=lt_or_ge k 1
-         .exact _c2 _E 17 V Q M m N.2 A.2 B K
-         .exact _c4 _E 3 E V M H N.2 A.2 C.1 B G P
-     .obtain L|L:=L
-      .exact _c4 _E 4 E H C.1 O L B G T K
-      .obtain A|A|A:=A
-       .obtain Q|Q:=lt_or_ge i 1
-        .obtain s|s|s:=s
-         .exact _c4 _E 5 E H F.1 A C.1 O s B G K
-         .exact _c4 _E 6 E Q F.1 A C.1 O s B G K
-         .obtain xb|xb:=lt_or_ge v 1
-          .exact _c4 _E 7 E xb H F.1 A C.1 L.2 s B G
-          .obtain o|o:=lt_or_ge ((r-e)/2) 17
-           .exact _c4 _E 8 o F.1 N.1 A s B
-           .obtain S|S|S|S|S:=S
-            .exact _c4 _E 9 E o H N.2 S C.1 c s B K
-            .exact _c4 _E 10 E H xa F.1 S C.1 c s B K
-            .exact _c3 _E 12 F.1 A S
-            .exact _c3 _E 13 F.1 A S.2
-            .exact _c4 _E 11 E o H xa F.2 N.2 S.2 C.1 c B K
-        .exact _c4 _E 12 E Q F.1 A C.1 c O L.2 B G
-       .exact _c4 _E 13 E H F.1 A C.1 c L.1 L.2 B G
-       .exact _c4 _E 14 E H A.2 C.1 c L.1 L.2 B G
+  have E:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6332)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*0 ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 24 (_FB 12 (_FB 6 (_FB 3 _ft4 (_FY 3 (_FR _rbd) (_FR _rX) (_FR _rbA))) (_FB 9 (_FY 6 _ff27 _ff0 _ff1) (_FY 9 _ff19 _ff6 _ff7))) (_FB 18 (_FB 15 (_FY 12 _ff17 _ff3 _ff42) (_FY 15 _ff10 _ff14 _ff40)) (_FB 21 (_FY 18 _ff2 _ff20 _ff8) (_FY 21 _ff31 _ff4 _ff11)))) (_FD 19 (_FC 0x2fb953e3c99256018836c19fc9431e4c92b00c51800d83c99257aac6b0760c1406214003ca3d39256453e002f065d31982042824027490f4e49597fe453e002f065d319820528008642c1b9002a524af558d60ec18280c328000354000609c0418fc7cb20cc793cb670e6e13146794833257c7a722ae70e6e1314609009d238c83367492bdd238660800c528008642c1b90005f324ac7832b6c3d3b041a0310a0000d5000182701030) (_FC 0xbeee88f26018636c19ff051e4c0310600071afe5c3ea7a403146086c3944e3c991fe33d914f800be1d74c66081ca045438044438d83c991ffb4c6b07615eab9b8384283818fc8771e4c67b229f0017856e98cc102941c2da51194e63cb82a20c044304fb0d7f23af5102e018a30010c0b8e32bcb87d44978f7f3871d82061854d8559fe8d60ec19d4b37030650a80043026003ca3d392b1a61d833a966e060ca090f7ba65593b6018830122004341e4bd525634c3b06752cdc0c194004321752bbb8280618c003e234791ffd09fde5b580630c1028010d07822a1c02221c54a47fed3d57370746b0760c0ca0e0f10efd0914f800bc1974c660810a0e1d9251ca731e5c0c10602019277c0096fffa3583b06752cdc0c21400430160001aa000304e020bee3c9ba201863040212017a006c1e4ff46b0760cea59b81832800028497aa48dd319823a966e060ca002190b00e400a97f46b0760cea59b818228000354000609c0406020f96419ba27fbd34561200c5282116e4198f4ee898078bb37040c3049b1ddc1479300c418001c419bd2561ea00c518710664979587a87bf9c38ec1030c00430260012c47dd276c031060244008683c8e320cc7a7747748e198200314a002190b7c00e223cfe0a018a30004b11e84fef276c031460814008683c1150e01110e05f323fc837257c9c3944330be1ce760e14a0e05f321dfa1f36470cc1001885070ece225398f36581714602019277c41996ffa8adb0f4ec10680c528008602c000354000609c04083e590663cd93b67fbd34561200c6282010900bd00071067a8e631efe4a46e12b0f4ec102940001424719066ce93b7ba470cc10018a50010c858072000be7a8adb0f4ec10680c328000354000609c0406030)) ⟨⟨⟨⟨A,⟨B,C.1⟩⟩,⟨E,⟨F.1,F.2⟩⟩⟩,⟨⟨G,⟨H,K⟩⟩,⟨L,⟨N.1,N.2⟩⟩⟩⟩,⟨⟨⟨O,⟨P,(Or.imp id (Or.imp id (Or.imp id (Or.imp (fun p=>⟨(fun _=>trivial) p.1,p.2⟩) (fun p=>⟨(fun _=>trivial) p.1,p.2⟩))))) S⟩⟩,⟨T,⟨U,W⟩⟩⟩,⟨⟨c,⟨(Or.imp id (fun _=>trivial)) f,m⟩⟩,⟨s,⟨xa,y⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have B:0 <= i:=ii
-  have C:i+v <= 1:=iv
-  have M:0 <= k+i:=_elKI ki
-  have E:4*v-3*i <= 2*k-w:=_elSO so bn
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:32 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 32:=_elEq lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have K:v <= e:=_elVE ii iv vn en ve
-  have N:g <= r:=gr
-  have A:5*g <= 4*r \/ 2*g <= w+r:=fd
+ ·have B:0 ≤ i:=ii
+  have C:i+v ≤ 1:=iv
+  have M:0 ≤ k+i:=_elKI ki
+  have E:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:32 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 32:=_elEq lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have K:v ≤ e:=_elVE ii iv vn en ve
+  have N:g ≤ r:=gr
+  have A:5*g ≤ 4*r ∨ 2*g ≤ w+r:=fd
   by_contra! hn
-  have L:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6332)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*e <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c4 _E 15 L B F G.1 H C K A M E
-  .exact _c4 _E 16 L B F G.1 H C K N A E
- .have K:0 <= i:=ii
-  have T:i+v <= 1:=iv
-  have U:e <= 1:=eu
-  have W:0 <= r:=rn
-  have E:4*v-3*i <= 2*k-w:=_elSO so bn
-  have F:32 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 32:=_elEq lh
-  have N:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have G:8*((2:ℤ)^l) <= g:=upp
-  have B:v <= e:=_elVE ii iv vn en ve
-  have C:k <= r-w /\ r-w <= k:=_elEq' kn
-  have L:g-((2:ℤ)^l*D) <= r+i:=lg
-  have A:v <= 0 \/ 2 <= r:=_elVR ii iv vn vr
-  have V:g-((2:ℤ)^l*D) <= 32*((g-(2:ℤ)^l*D)/32) /\ 32*((g-(2:ℤ)^l*D)/32) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have L:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6332)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*e ≤ 0:=by clear * - hn;omega
+  exact _fT _E 11 (_FB 5 _ft5 (_FB 8 (_FB 6 (_FL (_FR _rX)) _ft1) (_FB 9 (_FL (_FR _rbP)) _ft2))) (_FC 0x85) ⟨⟨⟨A,B⟩,⟨C,⟨E,F⟩⟩⟩,⟨⟨G.1,⟨H,K⟩⟩,⟨L,⟨M,N⟩⟩⟩⟩ (by decide +kernel)
+ ·have K:0 ≤ i:=ii
+  have T:i+v ≤ 1:=iv
+  have U:e ≤ 1:=eu
+  have W:0 ≤ r:=rn
+  have E:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have F:32 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 32:=_elEq lh
+  have N:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have G:8*((2:ℤ)^l) ≤ g:=upp
+  have B:v ≤ e:=_elVE ii iv vn en ve
+  have C:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have L:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have A:v ≤ 0 ∨ 2 ≤ r:=_elVR ii iv vn vr
+  have V:g-((2:ℤ)^l*D) ≤ 32*((g-(2:ℤ)^l*D)/32) ∧ 32*((g-(2:ℤ)^l*D)/32) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
   by_contra! hn
-  have H:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6332)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*e <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c4 _E 17 H K F.1 G B C.2 L A W E
-  .obtain O|O:=lt_or_ge i 1
-   .obtain P|P:=lt_or_ge v 1
-    .exact _c4 _E 18 H P K F.1 G B C.2 L A E
-    .obtain M|M:=lt_or_ge ((r-e)/2) 1
-     .exact _c1 _E 10 M N.1 A U
-     .obtain Q|Q:=lt_or_ge k 3
-      .exact _c4 _E 19 O P M Q N.2 B C.2 E
-      .obtain S|S:=lt_or_ge ((g-(2:ℤ)^l*D)/32) 1
-       .exact _c4 _E 20 H M Q S K F.1 N.2 G T B C.1 V.1
-       .exact _c4 _E 21 H S K F.1 G B C.2 L V.2 U E
-   .exact _c4 _E 22 H O F.1 G T B C.2 L A E
- .have T:0 <= i:=ii
-  have o:0 <= v:=vn
-  have q:i+v <= 1:=iv
-  have x:0 <= e:=en
-  have s:e <= 1:=eu
-  have W:4*v-3*i <= 2*k-w:=_elSO so bn
-  have L:0 <= a:=an
-  have O:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have E:32 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 32:=_elEq lh
-  have F:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have c:k-r+w <= 32*((k-r+w)/32) /\ 32*((k-r+w)/32) <= k-r+w:=by clear * - td ii iv vn eu en;omega
-  have G:g <= 8*32*(g/256) /\ 8*32*(g/256) <= g:=by clear * - gd ii iv vn eu en;omega
-  have f:8*((2:ℤ)^l) <= g:=upp
-  have Q:v <= e:=_elVE ii iv vn en ve
-  have H:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have U:w <= 2*r+i-4*v:=wv
-  have P:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have K:v <= 0 \/ a <= 1 /\ 1 <= a:=_elVA ii iv vn va
-  have m:0 <= ((2:ℤ)^l*D) \/ k-r+w-32 <= 2*32*((k-r+w-32)/64) /\ 2*32*((k-r+w-32)/64) <= k-r+w-32:=_elPar parity lh
+  have H:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6332)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*e ≤ 0:=by clear * - hn;omega
+  exact _fT _E 17 (_FB 8 (_FH 0 _ff32 _ff9 _ff35 _ff28 _ff1 (_FR _rX) _ff5 (_FR _rbP)) _ft6) (_FC 0x35) ⟨⟨⟨⟨A,B⟩,⟨C.1,C.2⟩⟩,⟨⟨E,F.1⟩,⟨G,H⟩⟩⟩,⟨⟨⟨K,L⟩,⟨N.1,N.2⟩⟩,⟨⟨T,U⟩,⟨V.1,⟨V.2,W⟩⟩⟩⟩⟩ (by decide +kernel)
+ ·have T:0 ≤ i:=ii
+  have o:0 ≤ v:=vn
+  have q:i+v ≤ 1:=iv
+  have x:0 ≤ e:=en
+  have s:e ≤ 1:=eu
+  have W:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have L:0 ≤ a:=an
+  have O:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have E:32 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 32:=_elEq lh
+  have F:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have c:k-r+w ≤ 32*((k-r+w)/32) ∧ 32*((k-r+w)/32) ≤ k-r+w:=by clear * - td ii iv vn eu en;omega
+  have G:g ≤ 8*32*(g/256) ∧ 8*32*(g/256) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have f:8*((2:ℤ)^l) ≤ g:=upp
+  have Q:v ≤ e:=_elVE ii iv vn en ve
+  have H:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have U:w ≤ 2*r+i-4*v:=wv
+  have P:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have K:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a:=_elVA ii iv vn va
+  have m:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-32 ≤ 2*32*((k-r+w-32)/64) ∧ 2*32*((k-r+w-32)/64) ≤ k-r+w-32:=_elPar parity lh
   by_contra! hn
-  have M:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6332)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*e <= 0:=by clear * - hn;omega
-  obtain m|m:=m
-  .exact _c4 _E 23 M T L E.1 f q Q H.2 U m W
-  .obtain V|V:=lt_or_ge ((k-r+w)/32) 11
-   .obtain C|C:=lt_or_ge ((k-r+w-32)/64) 5
-    .exact _c4 _E 24 M C T L O E.1 f q Q H.2 m.1 W
-    .exact _c4 _E 25 V C c.1 m.2
-   .obtain C|C:=lt_or_ge ((r-e)/2) 86
-    .obtain S|S:=lt_or_ge i 1
-     .obtain A|A:=lt_or_ge e 1
-      .exact _c4 _E 26 C S A o L E.1 F.1 f H.2 U
-      .obtain B|B:=lt_or_ge ((r-e)/2) 85
-       .exact _c4 _E 27 S B L E.1 F.1 f H.2 P s
-       .obtain N|N:=lt_or_ge k 182
-        .obtain y|y:=lt_or_ge (g/256) 2
-         .exact _c4 _E 28 V S A B N y F.2 c.2 G.1 P
-         .exact _c4 _E 29 C S y L F.1 G.2 H.2 P s
-        .obtain K|K:=K
-         .obtain xa|xa:=lt_or_ge (g/256) 2
-          .exact _c4 _E 30 M A B N xa T O E.2 F.2 G.1 P K
-          .exact _c4 _E 29 C S xa L F.1 G.2 H.2 P s
-         .exact _c4 _E 31 C S E.1 F.1 f H.2 P K.2 s
-     .obtain A|A:=lt_or_ge e 1
-      .exact _c5 _E 0 C A o L E.1 F.1 f q H.2 U
-      .obtain B|B:=lt_or_ge (g/256) 2
-       .exact _c5 _E 1 M V C S A B o O E.2 F.1 c.2 G.1 U
-       .exact _c5 _E 2 C B o L F.1 G.2 q H.2 P s
-    .obtain K|K:=K
-     .obtain A|A:=lt_or_ge i 1
-      .obtain B|B:=lt_or_ge k 182
-       .obtain N|N:=lt_or_ge (g/256) 2
-        .exact _c5 _E 3 V C A B N F.2 c.2 G.1 P x
-        .exact _c5 _E 4 M A B N o L O E.2 G.2 H.2 x W
-       .obtain N|N:=lt_or_ge (g/256) 2
-        .exact _c5 _E 5 M C B N T O E.2 F.2 G.1 Q P K
-        .exact _c5 _E 6 M N T L O E.2 G.2 Q H.2 U K W
-      .obtain B|B:=lt_or_ge (g/256) 2
-       .exact _c5 _E 7 M V C A B O E.2 F.2 c.2 G.1 Q P K
-       .exact _c5 _E 8 M A B L O E.2 G.2 Q H.2 U K W
-     .obtain A|A:=lt_or_ge (g/256) 2
-      .exact _c5 _E 9 M V C A T O E.2 F.2 c.2 G.1 Q H.1 K.1 x
-      .exact _c5 _E 10 M A T O E.2 G.2 q Q H.2 U K.2 W
+  have M:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6332)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*e ≤ 0:=by clear * - hn;omega
+  exact _fT _E 25 (_FB 12 (_FB 6 _ft7 (_FB 9 (_FY 6 _ff36 _ff22 _ff39) (_FY 9 _ff23 (_FR _rbP) _ff4))) _ft8) (_FC 0x1) ⟨⟨⟨⟨E.1,⟨E.2,F.1⟩⟩,⟨F.2,⟨G.1,G.2⟩⟩⟩,⟨⟨H.1,⟨H.2,K⟩⟩,⟨L,⟨M,O⟩⟩⟩⟩,⟨⟨⟨P,⟨Q,T⟩⟩,⟨U,⟨W,c.1⟩⟩⟩,⟨⟨c.2,⟨f,m⟩⟩,⟨⟨o,q⟩,⟨s,x⟩⟩⟩⟩⟩ (by decide +kernel)
+
 def T75L192 : ueU := ⟨2501,2504,-4999,-482,-2499,6551,-9999,2500,7019⟩
-theorem T75gL192 {j l:ℕ} (lj:l+3 <= j) (hl:l=5) : T75L192.Good72 0 j l := by
+theorem T75gL192 {j l:ℕ} (lj:l+3 ≤ j) (hl:l=5) : T75L192.Good72 0 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,0,0,a,0,0,0,0,0,0,g / 256,0,0,0,0,0,0,0,0,0,(k - r + w) / 32,0,0,0,0,0,0,(g - (2 ^ l * D)) / 32,(k - r + w - 32) / 64]
@@ -1638,7 +1948,7 @@ theorem T75gL192 {j l:ℕ} (lj:l+3 <= j) (hl:l=5) : T75L192.Good72 0 j l := by
  have gd:256∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=32:=by rw[hl];decide
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
@@ -1649,289 +1959,91 @@ theorem T75gL192 {j l:ℕ} (lj:l+3 <= j) (hl:l=5) : T75L192.Good72 0 j l := by
  simp only [ueU.value,T75L192,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have H:0 <= i:=ii
-  have f:0 <= v:=vn
-  have c:i+v <= 1:=iv
-  have P:e <= 1:=eu
-  have V:0 <= r:=rn
-  have s:0 <= k+i:=_elKI ki
-  have L:4*v-3*i <= 2*k-w:=_elSO so bn
-  have y:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:32 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 32:=_elEq lh
-  have M:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have A:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have O:0 <= ((2:ℤ)^l*D) \/ k-r+w <= -3*((2:ℤ)^l) \/ 3*((2:ℤ)^l) <= k-r+w \/ k-r+w <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= -((2:ℤ)^l) /\ -((2:ℤ)^l) <= k-r+w:=_elMov mov
-  have C:g <= 0 /\ 0 <= g:=_elEq' g0
-  have W:w <= r+i:=wi
-  have Q:0 <= w \/ -w <= k:=_elZero zero
-  have N:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have o:v <= 0 \/ 0 <= w \/ 1-w <= k:=_elZ3b ii iv vn z3
-  have B:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have U:r <= 0 \/ 2 <= r \/ w <= 0 \/ 2 <= w \/ k <= 1:=_elSH sh
-  have F:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have q:0 <= ((2:ℤ)^l*D) \/ k-r+w-32 <= 2*32*((k-r+w-32)/64) /\ 2*32*((k-r+w-32)/64) <= k-r+w-32:=_elPar parity lh
+  have H:0 ≤ i:=ii
+  have f:0 ≤ v:=vn
+  have c:i+v ≤ 1:=iv
+  have P:e ≤ 1:=eu
+  have V:0 ≤ r:=rn
+  have s:0 ≤ k+i:=_elKI ki
+  have L:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have y:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:32 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 32:=_elEq lh
+  have M:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have A:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have O:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ -3*((2:ℤ)^l) ∨ 3*((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ -((2:ℤ)^l) ∧ -((2:ℤ)^l) ≤ k-r+w:=_elMov mov
+  have C:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have W:w ≤ r+i:=wi
+  have Q:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have N:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have o:v ≤ 0 ∨ 0 ≤ w ∨ 1-w ≤ k:=_elZ3b ii iv vn z3
+  have B:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have U:r ≤ 0 ∨ 2 ≤ r ∨ w ≤ 0 ∨ 2 ≤ w ∨ k ≤ 1:=_elSH sh
+  have F:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have q:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-32 ≤ 2*32*((k-r+w-32)/64) ∧ 2*32*((k-r+w-32)/64) ≤ k-r+w-32:=_elPar parity lh
   by_contra! hn
-  have E:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*0 <= 0:=by clear * - hn g0;omega
-  obtain q|q:=q
-  .obtain A|A|A:=A
-   .exact _c5 _E 11 E H G.1 A C.1 c q P V s
-   .exact _c5 _E 12 E H G.1 A C.1 c W q P V
-   .obtain B|B:=B
-    .obtain xa|xa:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 xa M.1 P V
-     .obtain S|S:=lt_or_ge e 1
-      .exact _c5 _E 13 E S H A.2 C.1 B q V L
-      .obtain x|x:=lt_or_ge k 1
-       .exact _c2 _E 17 xa S x f M.2 A.2 B L
-       .exact _c5 _E 14 E xa x H M.2 A.1 C.1 B q P
-    .obtain N|N:=N
-     .exact _c5 _E 15 E H A.2 C.1 N B q V L
-     .exact _c5 _E 16 E H A.2 C.1 c N.1 N.2 B q
-  .obtain Q|Q:=Q
-   .obtain F|F:=F
-    .obtain B|B:=B
-     .obtain S|S:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 S M.1 P V
-      .obtain A|A|A:=A
-       .exact _c5 _E 17 E G.1 A C.1 Q B F P s L
-       .obtain U|U|U|U|U:=U
-        .exact _c5 _E 18 E S H G.1 M.2 A C.1 W B U F
-        .obtain K|K:=lt_or_ge ((r-e)/2) 1
-         .exact _c1 _E 10 K M.1 U P
-         .exact _c5 _E 19 E K H G.1 M.2 A C.1 W B F P
-        .exact _c5 _E 20 E S H G.1 M.2 A C.1 W B U F
-        .obtain K|K:=lt_or_ge ((r-e)/2) 1
-         .exact _c2 _E 31 K f M.1 W B U P
-         .exact _c5 _E 19 E K H G.1 M.2 A C.1 W B F P
-        .exact _c3 _E 0 f G.1 A W B U
-       .obtain T|T:=lt_or_ge e 1
-        .exact _c5 _E 21 E T A.1 C.1 Q B F V L
-        .obtain K|K:=lt_or_ge k 1
-         .exact _c2 _E 17 S T K f M.2 A.2 B L
-         .exact _c5 _E 22 E S K H M.2 A.1 C.1 B F P
-     .obtain A|A|A:=A
-      .exact _c5 _E 23 E G.1 A C.1 c Q B F s L
-      .obtain N|N:=N
-       .exact _c5 _E 24 E H G.1 A C.1 W N B F V
-       .exact _c5 _E 25 E H G.1 A C.1 c N.1 N.2 B F
-      .obtain N|N:=N
-       .exact _c5 _E 26 E H C.1 W N B F V L
-       .exact _c5 _E 27 E A.1 C.1 c Q N.1 B F L
-    .obtain B|B:=B
-     .obtain S|S:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 S M.1 P V
-      .obtain A|A|A:=A
-       .obtain T|T:=lt_or_ge e 1
-        .exact _c5 _E 28 E T G.1 A C.1 Q B F s L
-        .obtain K|K:=lt_or_ge ((r-e)/2) 16
-         .exact _c3 _E 9 K f G.1 M.1 A Q B P s
-         .obtain O|O|O|O|O:=O
-          .exact _c5 _E 29 E K G.1 M.2 A O C.1 Q B P L
-          .exact _c5 _E 30 E y G.1 O C.1 Q B P s L
-          .exact _c3 _E 12 G.1 A O
-          .exact _c3 _E 13 G.1 A O.2
-          .obtain m|m:=lt_or_ge k 1
-           .exact _c3 _E 14 T K m f G.2 M.2 O.2 B L
-           .exact _c5 _E 31 E K m H M.2 C.1 Q B F P
-       .exact _c6 _E 0 E H G.1 A C.1 W Q B F P
-       .obtain T|T:=lt_or_ge e 1
-        .exact _c6 _E 1 E T A.2 C.1 Q B F V L
-        .obtain K|K:=lt_or_ge k 1
-         .exact _c2 _E 17 S T K f M.2 A.2 B L
-         .exact _c6 _E 2 E S K H M.2 C.1 Q B F P
-     .obtain A|A|A:=A
-      .obtain x|x:=lt_or_ge i 1
-       .exact _c6 _E 3 E x G.1 A C.1 Q B F s L
-       .exact _c6 _E 4 E x G.1 A C.1 c Q B F s
-      .exact _c6 _E 5 E H G.1 A C.1 c W B F V
-      .obtain N|N:=N
-       .exact _c6 _E 6 E A.2 C.1 Q N B F V L
-       .exact _c6 _E 7 E A.2 C.1 c Q N.1 B F L
-   .obtain F|F:=F
-    .obtain B|B:=B
-     .obtain S|S:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 S M.1 P V
-      .obtain A|A|A:=A
-       .exact _c6 _E 8 E H G.1 A C.1 Q B F P L
-       .obtain U|U|U|U|U:=U
-        .exact _c5 _E 18 E S H G.1 M.2 A C.1 W B U F
-        .obtain K|K:=lt_or_ge ((r-e)/2) 1
-         .exact _c1 _E 10 K M.1 U P
-         .exact _c5 _E 19 E K H G.1 M.2 A C.1 W B F P
-        .exact _c5 _E 20 E S H G.1 M.2 A C.1 W B U F
-        .obtain K|K:=lt_or_ge ((r-e)/2) 1
-         .exact _c2 _E 31 K f M.1 W B U P
-         .exact _c5 _E 19 E K H G.1 M.2 A C.1 W B F P
-        .exact _c3 _E 0 f G.1 A W B U
-       .obtain T|T:=lt_or_ge e 1
-        .exact _c6 _E 9 E T H A.1 C.1 B F V L
-        .obtain K|K:=lt_or_ge k 1
-         .exact _c2 _E 17 S T K f M.2 A.2 B L
-         .exact _c5 _E 22 E S K H M.2 A.1 C.1 B F P
-     .obtain A|A|A:=A
-      .exact _c6 _E 10 E H G.1 A C.1 c Q B F L
-      .obtain N|N:=N
-       .exact _c5 _E 24 E H G.1 A C.1 W N B F V
-       .exact _c5 _E 25 E H G.1 A C.1 c N.1 N.2 B F
-      .obtain N|N:=N
-       .exact _c5 _E 26 E H C.1 W N B F V L
-       .exact _c6 _E 11 E H A.2 C.1 c N.1 N.2 B F
-    .obtain B|B:=B
-     .obtain S|S:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 S M.1 P V
-      .obtain A|A|A:=A
-       .obtain T|T:=lt_or_ge e 1
-        .exact _c6 _E 12 E T H G.1 A C.1 Q B F L
-        .obtain K|K:=lt_or_ge ((r-e)/2) 16
-         .exact _c3 _E 29 K G.1 M.1 A Q P
-         .obtain O|O|O|O|O:=O
-          .exact _c6 _E 13 E K H M.2 O C.1 Q B P L
-          .exact _c6 _E 14 E H y G.1 O C.1 Q B P L
-          .exact _c3 _E 12 G.1 A O
-          .exact _c3 _E 13 G.1 A O.2
-          .obtain m|m:=lt_or_ge k 1
-           .exact _c3 _E 14 T K m f G.2 M.2 O.2 B L
-           .exact _c6 _E 15 E K m H y G.2 M.2 C.1 B F P
-       .exact _c6 _E 16 E H G.1 A C.1 W B F P V
-       .obtain T|T:=lt_or_ge e 1
-        .exact _c6 _E 17 E T H C.1 Q B F V L
-        .obtain K|K:=lt_or_ge k 1
-         .exact _c2 _E 17 S T K f M.2 A.2 B L
-         .exact _c6 _E 18 E S K H M.2 A.2 C.1 B F P
-     .obtain N|N:=N
-      .exact _c6 _E 19 E H C.1 Q N B F V L
-      .obtain A|A|A:=A
-       .obtain T|T:=lt_or_ge i 1
-        .obtain o|o|o:=o
-         .exact _c6 _E 20 E H G.1 A C.1 Q o B F L
-         .exact _c6 _E 21 E T G.1 A C.1 Q o B F L
-         .obtain xb|xb:=lt_or_ge v 1
-          .exact _c6 _E 22 E xb H G.1 A C.1 N.2 o B F
-          .obtain m|m:=lt_or_ge ((r-e)/2) 17
-           .exact _c4 _E 8 m G.1 M.1 A o B
-           .obtain O|O|O|O|O:=O
-            .exact _c6 _E 23 E m H M.2 O C.1 c o B L
-            .exact _c6 _E 24 E H y G.1 O C.1 c o B L
-            .exact _c3 _E 12 G.1 A O
-            .exact _c3 _E 13 G.1 A O.2
-            .exact _c6 _E 25 E m H y G.2 M.2 O.2 C.1 c B L
-        .exact _c6 _E 26 E T G.1 A C.1 c Q N.2 B F
-       .exact _c6 _E 27 E H G.1 A C.1 c N.1 N.2 B F
-       .exact _c6 _E 28 E H A.2 C.1 c N.1 N.2 B F
+  have E:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*0 ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 24 (_FB 12 (_FB 6 (_FB 3 _ft4 (_FY 3 (_FR _rbh) _ff27 (_FR _rX))) (_FB 9 (_FY 6 (_FR _rbA) _ff0 _ff1) (_FY 9 _ff6 _ff7 _ff19))) (_FB 18 (_FB 15 (_FY 12 _ff42 _ff3 _ff17) (_FY 15 _ff40 _ff10 _ff14)) (_FB 21 (_FY 18 _ff2 _ff8 _ff31) (_FY 21 _ff20 _ff11 _ff4)))) (_FD 21 (_FC 0x2f3953e3c9946e018830c2651b995774c66081406194161e28df80f2e01883012a004341e4879f28dcbff32aee98cc10280c528008642c0f5000182701009289c9471e7c85b250c79328dc0320600009289c9471e7c79328dd7900c71800) (_FC 0x2f3e61e4c030c636481903c980620c002b280d9b2651e900c51821d365138f264838da453e002f865d3198207282390c02350c0d91e4c907da63583b0a755cdc18214180c7e3d98f2636914f800bc2974c660814a0c16d273d7d050318088609cd9406c9d72840b80628c004302eac965e6c99424bc7bf9c38ec1030c281b24a5fe8d60ec1dd4b37020650a00043026000c264ac698760eea59b8102282c3dc0cab1f9c031060254008683c90f3e5ff92b1a61d83ba966e0410a002190b176c79f216e400620c0011c674d8d1e483fb24c780630c1068010d07847218046a180bb6483ed31ac1d83baae6e0c0ca0c090f664a3e1a453e002f075d3198205283028ac9cf251d7d038418080649c09004b7ffd1ac1d83ba966e0410a002180b0000f500018270105e71e4f300618c1048580608006c8f27fa3583b07752cdc0819400014a4879f2ffc91ba63304752cdc08214004321601e8002edfe8d60ec1dd4b370204500007a8000c1380808041f5c8c3cc601f681984a0529f82052820fbe4618f3f98c03ccb1b8206182c36479f216e40f26018a3000ac9186f4981650031465648c324bcc0b283dfce1c76081860021813000f1187c07e700c4180950021a0f238c8c31e7f36e814a7e08540629400432162ed9186413c800c418003c461fb23f380620c1068010d07847218046a180124a39186483906e4af918f82270b006394180123d9928e461e1be6c0a53f042a0318a0c0a2b273c9472b3c8c31e6fd1058718080649c09230cb7f28607900f208660800c628008602c0003d4000609c04083eb91863cd8fce601f681984a0529f8206282090b00c100159230ca181e481df4561200c5280002948e3230c79f1e6c7e7dd0294fc10a80c628008642c03d00009251c8c328607900f208660800c6280003d4000609c0404038)) ⟨⟨⟨⟨A,⟨B,C.1⟩⟩,⟨E,⟨F,G.1⟩⟩⟩,⟨⟨G.2,⟨H,L⟩⟩,⟨M.1,⟨M.2,N⟩⟩⟩⟩,⟨⟨⟨(Or.imp id (Or.imp id (Or.imp id (Or.imp (fun p=>⟨(fun _=>trivial) p.1,p.2⟩) (fun p=>⟨(fun _=>trivial) p.1,p.2⟩))))) O,⟨P,Q⟩⟩,⟨U,⟨V,W⟩⟩⟩,⟨⟨c,⟨f,o⟩⟩,⟨(Or.imp id (fun _=>trivial)) q,⟨s,y⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have B:0 <= i:=ii
-  have C:i+v <= 1:=iv
-  have M:0 <= k+i:=_elKI ki
-  have E:4*v-3*i <= 2*k-w:=_elSO so bn
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:32 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 32:=_elEq lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have K:v <= e:=_elVE ii iv vn en ve
-  have N:g <= r:=gr
-  have A:5*g <= 4*r \/ 2*g <= w+r:=fd
+ ·have B:0 ≤ i:=ii
+  have C:i+v ≤ 1:=iv
+  have M:0 ≤ k+i:=_elKI ki
+  have E:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:32 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 32:=_elEq lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have K:v ≤ e:=_elVE ii iv vn en ve
+  have N:g ≤ r:=gr
+  have A:5*g ≤ 4*r ∨ 2*g ≤ w+r:=fd
   by_contra! hn
-  have L:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*e <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c6 _E 29 L B F G.1 H C K A M E
-  .exact _c6 _E 30 L B F G.1 H C K N A E
- .have K:0 <= i:=ii
-  have T:i+v <= 1:=iv
-  have U:e <= 1:=eu
-  have W:0 <= r:=rn
-  have E:4*v-3*i <= 2*k-w:=_elSO so bn
-  have F:32 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 32:=_elEq lh
-  have N:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have G:8*((2:ℤ)^l) <= g:=upp
-  have B:v <= e:=_elVE ii iv vn en ve
-  have C:k <= r-w /\ r-w <= k:=_elEq' kn
-  have L:g-((2:ℤ)^l*D) <= r+i:=lg
-  have A:v <= 0 \/ 2 <= r:=_elVR ii iv vn vr
-  have V:g-((2:ℤ)^l*D) <= 32*((g-(2:ℤ)^l*D)/32) /\ 32*((g-(2:ℤ)^l*D)/32) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have L:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*e ≤ 0:=by clear * - hn;omega
+  exact _fT _E 11 (_FB 5 _ft5 (_FB 8 (_FB 6 (_FL (_FR _rX)) _ft1) (_FB 9 (_FL (_FR _rbQ)) _ft2))) (_FC 0x85) ⟨⟨⟨A,B⟩,⟨C,⟨E,F⟩⟩⟩,⟨⟨G.1,⟨H,K⟩⟩,⟨L,⟨M,N⟩⟩⟩⟩ (by decide +kernel)
+ ·have K:0 ≤ i:=ii
+  have T:i+v ≤ 1:=iv
+  have U:e ≤ 1:=eu
+  have W:0 ≤ r:=rn
+  have E:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have F:32 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 32:=_elEq lh
+  have N:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have G:8*((2:ℤ)^l) ≤ g:=upp
+  have B:v ≤ e:=_elVE ii iv vn en ve
+  have C:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have L:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have A:v ≤ 0 ∨ 2 ≤ r:=_elVR ii iv vn vr
+  have V:g-((2:ℤ)^l*D) ≤ 32*((g-(2:ℤ)^l*D)/32) ∧ 32*((g-(2:ℤ)^l*D)/32) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
   by_contra! hn
-  have H:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*e <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c6 _E 31 H K F.1 G B C.2 L A W E
-  .obtain O|O:=lt_or_ge i 1
-   .obtain P|P:=lt_or_ge v 1
-    .exact _c7 _E 0 H P K F.1 G B C.2 L A E
-    .obtain M|M:=lt_or_ge ((r-e)/2) 1
-     .exact _c1 _E 10 M N.1 A U
-     .obtain Q|Q:=lt_or_ge k 3
-      .exact _c4 _E 19 O P M Q N.2 B C.2 E
-      .obtain S|S:=lt_or_ge ((g-(2:ℤ)^l*D)/32) 1
-       .exact _c7 _E 1 H M Q S K F.1 N.2 G T B C.1 V.1
-       .exact _c7 _E 2 H S K F.1 G B C.2 L V.2 U E
-   .exact _c7 _E 3 H O F.1 G T B C.2 L A E
- .have T:0 <= i:=ii
-  have o:0 <= v:=vn
-  have q:i+v <= 1:=iv
-  have x:0 <= e:=en
-  have s:e <= 1:=eu
-  have W:4*v-3*i <= 2*k-w:=_elSO so bn
-  have L:0 <= a:=an
-  have O:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have E:32 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 32:=_elEq lh
-  have F:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have c:k-r+w <= 32*((k-r+w)/32) /\ 32*((k-r+w)/32) <= k-r+w:=by clear * - td ii iv vn eu en;omega
-  have G:g <= 8*32*(g/256) /\ 8*32*(g/256) <= g:=by clear * - gd ii iv vn eu en;omega
-  have f:8*((2:ℤ)^l) <= g:=upp
-  have Q:v <= e:=_elVE ii iv vn en ve
-  have H:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have U:w <= 2*r+i-4*v:=wv
-  have P:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have K:v <= 0 \/ a <= 1 /\ 1 <= a:=_elVA ii iv vn va
-  have m:0 <= ((2:ℤ)^l*D) \/ k-r+w-32 <= 2*32*((k-r+w-32)/64) /\ 2*32*((k-r+w-32)/64) <= k-r+w-32:=_elPar parity lh
+  have H:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*e ≤ 0:=by clear * - hn;omega
+  exact _fT _E 17 (_FB 8 (_FH 0 _ff32 _ff9 _ff35 _ff28 _ff1 (_FR _rX) _ff5 (_FR _rbQ)) _ft6) (_FC 0x35) ⟨⟨⟨⟨A,B⟩,⟨C.1,C.2⟩⟩,⟨⟨E,F.1⟩,⟨G,H⟩⟩⟩,⟨⟨⟨K,L⟩,⟨N.1,N.2⟩⟩,⟨⟨T,U⟩,⟨V.1,⟨V.2,W⟩⟩⟩⟩⟩ (by decide +kernel)
+ ·have T:0 ≤ i:=ii
+  have o:0 ≤ v:=vn
+  have q:i+v ≤ 1:=iv
+  have x:0 ≤ e:=en
+  have s:e ≤ 1:=eu
+  have W:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have L:0 ≤ a:=an
+  have O:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have E:32 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 32:=_elEq lh
+  have F:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have c:k-r+w ≤ 32*((k-r+w)/32) ∧ 32*((k-r+w)/32) ≤ k-r+w:=by clear * - td ii iv vn eu en;omega
+  have G:g ≤ 8*32*(g/256) ∧ 8*32*(g/256) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have f:8*((2:ℤ)^l) ≤ g:=upp
+  have Q:v ≤ e:=_elVE ii iv vn en ve
+  have H:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have U:w ≤ 2*r+i-4*v:=wv
+  have P:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have K:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a:=_elVA ii iv vn va
+  have m:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-32 ≤ 2*32*((k-r+w-32)/64) ∧ 2*32*((k-r+w-32)/64) ≤ k-r+w-32:=_elPar parity lh
   by_contra! hn
-  have M:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*e <= 0:=by clear * - hn;omega
-  obtain m|m:=m
-  .exact _c7 _E 4 M T L E.1 f q Q H.2 U m W
-  .obtain V|V:=lt_or_ge ((k-r+w)/32) 11
-   .obtain C|C:=lt_or_ge ((k-r+w-32)/64) 5
-    .exact _c7 _E 5 M C T L O E.1 f q Q H.2 m.1 W
-    .exact _c4 _E 25 V C c.1 m.2
-   .obtain C|C:=lt_or_ge ((r-e)/2) 86
-    .obtain S|S:=lt_or_ge i 1
-     .obtain A|A:=lt_or_ge e 1
-      .exact _c4 _E 26 C S A o L E.1 F.1 f H.2 U
-      .obtain B|B:=lt_or_ge ((r-e)/2) 85
-       .exact _c4 _E 27 S B L E.1 F.1 f H.2 P s
-       .obtain N|N:=lt_or_ge k 182
-        .obtain y|y:=lt_or_ge (g/256) 2
-         .exact _c4 _E 28 V S A B N y F.2 c.2 G.1 P
-         .exact _c4 _E 29 C S y L F.1 G.2 H.2 P s
-        .obtain K|K:=K
-         .obtain xa|xa:=lt_or_ge (g/256) 2
-          .exact _c7 _E 6 M A B N xa T O E.2 F.2 G.1 P K
-          .exact _c4 _E 29 C S xa L F.1 G.2 H.2 P s
-         .exact _c4 _E 31 C S E.1 F.1 f H.2 P K.2 s
-     .obtain A|A:=lt_or_ge e 1
-      .exact _c5 _E 0 C A o L E.1 F.1 f q H.2 U
-      .obtain B|B:=lt_or_ge (g/256) 2
-       .exact _c7 _E 7 M V C S A B o O E.2 F.1 c.2 G.1 U
-       .exact _c5 _E 2 C B o L F.1 G.2 q H.2 P s
-    .obtain K|K:=K
-     .obtain A|A:=lt_or_ge i 1
-      .obtain B|B:=lt_or_ge k 182
-       .obtain N|N:=lt_or_ge (g/256) 2
-        .exact _c5 _E 3 V C A B N F.2 c.2 G.1 P x
-        .exact _c7 _E 8 M A B N o L O E.2 G.2 H.2 x W
-       .obtain N|N:=lt_or_ge (g/256) 2
-        .exact _c7 _E 9 M C B N T O E.2 F.2 G.1 Q P K
-        .exact _c7 _E 10 M N T L O E.2 G.2 Q H.2 U K W
-      .obtain B|B:=lt_or_ge (g/256) 2
-       .exact _c7 _E 11 M V C A B O E.2 F.2 c.2 G.1 Q P K
-       .exact _c7 _E 12 M A B L O E.2 G.2 Q H.2 U K W
-     .obtain A|A:=lt_or_ge (g/256) 2
-      .exact _c7 _E 13 M V C A T O E.2 F.2 c.2 G.1 Q H.1 K.1 x
-      .exact _c7 _E 14 M A T O E.2 G.2 q Q H.2 U K.2 W
+  have M:1+(2501)*k+(2504)*r+(-4999)*e+(-482)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7019)*e ≤ 0:=by clear * - hn;omega
+  exact _fT _E 25 (_FB 12 (_FB 6 _ft7 (_FB 9 (_FY 6 _ff36 _ff22 _ff39) (_FY 9 _ff23 (_FR _rbQ) _ff4))) _ft8) (_FC 0x1) ⟨⟨⟨⟨E.1,⟨E.2,F.1⟩⟩,⟨F.2,⟨G.1,G.2⟩⟩⟩,⟨⟨H.1,⟨H.2,K⟩⟩,⟨L,⟨M,O⟩⟩⟩⟩,⟨⟨⟨P,⟨Q,T⟩⟩,⟨U,⟨W,c.1⟩⟩⟩,⟨⟨c.2,⟨f,m⟩⟩,⟨⟨o,q⟩,⟨s,x⟩⟩⟩⟩⟩ (by decide +kernel)
+
 def T75L299 : ueU := ⟨2501,2505,-4999,-441,-2499,2943,-9999,2500,0⟩
-theorem T75gL299 {j l:ℕ} (lj:l+3 <= j) (hl:4 <= l) : T75L299.Good72 0 j l := by
+theorem T75gL299 {j l:ℕ} (lj:l+3 ≤ j) (hl:4 ≤ l) : T75L299.Good72 0 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,0,(g - (2 ^ l * D)) / 16,a,0,0,0,0,0,0,0,0,0,0,0,0,0,(r - (2 ^ l) - e) / 2]
@@ -1941,9 +2053,9 @@ theorem T75gL299 {j l:ℕ} (lj:l+3 <= j) (hl:4 <= l) : T75L299.Good72 0 j l := b
  have gd:128∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
- have lh:(16:ℤ) <= 2^l:=show (2:ℤ)^4 <= 2^l from pow_le_pow_right₀ (by decide) hl
+ have lh:(16:ℤ) ≤ 2^l:=show (2:ℤ)^4 ≤ 2^l from pow_le_pow_right₀ (by decide) hl
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
  have cs:=ft.cases
  have an:=ft.an
@@ -1952,754 +2064,167 @@ theorem T75gL299 {j l:ℕ} (lj:l+3 <= j) (hl:4 <= l) : T75L299.Good72 0 j l := b
  simp only [ueU.value,T75L299,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have N:0 <= i:=ii
-  have S:0 <= v:=vn
-  have H:i+v <= 1:=iv
-  have P:e <= 1:=eu
-  have xb:0 <= r:=rn
-  have L:0 <= k+i:=_elKI ki
-  have m:4*v-3*i <= 2*k-w:=_elSO so bn
-  have xY:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have V:16 <= ((2:ℤ)^l):=lh
-  have C:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have M:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have W:0 <= ((2:ℤ)^l*D) \/ k-r+w <= -3*((2:ℤ)^l) \/ 3*((2:ℤ)^l) <= k-r+w \/ k-r+w <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= -((2:ℤ)^l) /\ -((2:ℤ)^l) <= k-r+w:=_elMov mov
-  have B:g <= 0 /\ 0 <= g:=_elEq' g0
-  have xa:w <= r+i:=wi
-  have K:0 <= w \/ -w <= k:=_elZero zero
-  have O:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have q:v <= 0 \/ 0 <= w \/ 1-w <= k:=_elZ3b ii iv vn z3
-  have A:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have y:r <= 0 \/ 2 <= r \/ w <= 0 \/ 2 <= w \/ k <= 1:=_elSH sh
-  have G:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have E:g-((2:ℤ)^l*D) <= 16*((g-(2:ℤ)^l*D)/16) /\ 16*((g-(2:ℤ)^l*D)/16) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
-  have xZ:r-((2:ℤ)^l)-e <= 2*((r-(2:ℤ)^l-e)/2) /\ 2*((r-(2:ℤ)^l-e)/2) <= r-((2:ℤ)^l)-e:=by clear * - er hh75 ii iv vn eu en;omega
+  have N:0 ≤ i:=ii
+  have S:0 ≤ v:=vn
+  have H:i+v ≤ 1:=iv
+  have P:e ≤ 1:=eu
+  have xb:0 ≤ r:=rn
+  have L:0 ≤ k+i:=_elKI ki
+  have m:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have xY:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have V:16 ≤ ((2:ℤ)^l):=lh
+  have C:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have M:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have W:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ -3*((2:ℤ)^l) ∨ 3*((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ -((2:ℤ)^l) ∧ -((2:ℤ)^l) ≤ k-r+w:=_elMov mov
+  have B:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have xa:w ≤ r+i:=wi
+  have K:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have O:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have q:v ≤ 0 ∨ 0 ≤ w ∨ 1-w ≤ k:=_elZ3b ii iv vn z3
+  have A:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have y:r ≤ 0 ∨ 2 ≤ r ∨ w ≤ 0 ∨ 2 ≤ w ∨ k ≤ 1:=_elSH sh
+  have G:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have E:g-((2:ℤ)^l*D) ≤ 16*((g-(2:ℤ)^l*D)/16) ∧ 16*((g-(2:ℤ)^l*D)/16) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have xZ:r-((2:ℤ)^l)-e ≤ 2*((r-(2:ℤ)^l-e)/2) ∧ 2*((r-(2:ℤ)^l-e)/2) ≤ r-((2:ℤ)^l)-e:=by clear * - er hh75 ii iv vn eu en;omega
   by_contra! hn
-  have F:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2499)*g+(2943)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn g0;omega
-  obtain K|K:=K
-  .obtain G|G:=G
-   .obtain A|A:=A
-    .obtain x|x:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 x C.1 P xb
-     .obtain M|M|M:=M
-      .exact _c7 _E 15 F V M B.1 K A G P L m
-      .obtain y|y|y|y|y:=y
-       .exact _c7 _E 16 F x N V C.2 M B.1 xa A y G
-       .obtain c|c:=lt_or_ge ((r-e)/2) 1
-        .exact _c1 _E 10 c C.1 y P
-        .exact _c7 _E 17 F c N V C.2 M B.1 xa A G P
-       .exact _c7 _E 18 F x N V C.2 M B.1 xa A y G
-       .obtain c|c:=lt_or_ge ((r-e)/2) 1
-        .exact _c2 _E 31 c S C.1 xa A y P
-        .exact _c7 _E 17 F c N V C.2 M B.1 xa A G P
-       .exact _c7 _E 19 S V M xa A y
-      .obtain s|s:=lt_or_ge e 1
-       .exact _c7 _E 20 F s M.1 B.1 K A G xb m
-       .obtain c|c:=lt_or_ge k 1
-        .exact _c2 _E 17 x s c S C.2 M.2 A m
-        .exact _c7 _E 21 F x c N C.2 M.1 B.1 A G P
-    .obtain M|M|M:=M
-     .exact _c7 _E 22 F V M B.1 H K A G L m
-     .obtain O|O:=O
-      .exact _c7 _E 23 F N V M B.1 xa O A G xb
-      .exact _c7 _E 24 F N V M B.1 H O.1 O.2 A G
-     .obtain O|O:=O
-      .exact _c7 _E 25 F M.1 B.1 K O A G xb m
-      .exact _c7 _E 26 F M.1 B.1 H K O.1 A G m
-   .obtain A|A:=A
-    .obtain x|x:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 x C.1 P xb
-     .obtain M|M|M:=M
-      .obtain s|s:=lt_or_ge ((r-e)/2) 8
-       .exact _c7 _E 27 s S V C.1 M K A P L
-       .obtain c|c:=lt_or_ge e 1
-        .exact _c7 _E 28 F s c C.2 B.1 K A G L m
-        .obtain W|W|W|W|W:=W
-         .exact _c7 _E 29 F s V C.2 M W B.1 K A P m
-         .exact _c7 _E 30 F xY V W B.1 K A P L m
-         .exact _c7 _E 31 V M W
-         .exact _c8 _E 0 V M W.2
-         .obtain Q|Q:=lt_or_ge k 1
-          .obtain f|f:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 1
-           .exact _c8 _E 1 F s Q f C.2 B.2 K A E.1 P m
-           .obtain U|U:=lt_or_ge ((r-(2:ℤ)^l-e)/2) 0
-            .exact _c8 _E 2 U S M K A xZ.1 P L
-            .exact _c8 _E 3 U c Q S W.2 A xZ.2 m
-          .exact _c8 _E 4 F s Q N C.2 B.1 K A G P
-      .exact _c8 _E 5 F N V M B.1 xa A G P xb
-      .obtain s|s:=lt_or_ge e 1
-       .exact _c8 _E 6 F s M.2 B.1 K A G xb m
-       .obtain c|c:=lt_or_ge k 1
-        .exact _c2 _E 17 x s c S C.2 M.2 A m
-        .exact _c8 _E 7 F x c N C.2 B.1 K A G P
-    .obtain M|M|M:=M
-     .obtain xW|xW:=lt_or_ge ((r-e)/2) 8
-      .exact _c8 _E 8 xW S V C.1 M H K A L
-      .obtain W|W|W|W|W:=W
-       .exact _c8 _E 9 F xW V C.2 M W B.1 H K A m
-       .exact _c8 _E 10 F xY V W B.1 H K A L m
-       .exact _c7 _E 31 V M W
-       .exact _c8 _E 0 V M W.2
-       .obtain O|O:=O
-        .obtain T|T:=lt_or_ge w 1
-         .obtain Q|Q:=lt_or_ge i 1
-          .exact _c8 _E 11 F xW Q C.2 B.1 K O A G L
-          .obtain f|f:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 2
-           .exact _c8 _E 12 F xW T Q f C.2 B.2 O A E.1 L
-           .obtain U|U:=lt_or_ge ((r-e)/2) 16
-            .exact _c8 _E 13 U f S C.1 B.1 H K A G E.2 L
-            .obtain o|o:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 3
-             .exact _c8 _E 14 F U o T Q C.2 B.2 O A E.1 L
-             .obtain xc|xc:=lt_or_ge ((r-e)/2) 24
-              .exact _c8 _E 15 o xc S C.1 B.1 H K A G E.2 L
-              .obtain xd|xd:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 4
-               .exact _c8 _E 16 F xc xd T Q C.2 B.2 O A E.1 L
-               .obtain xe|xe:=lt_or_ge ((r-e)/2) 32
-                .exact _c8 _E 17 xd xe S C.1 B.1 H K A G E.2 L
-                .obtain xf|xf:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 5
-                 .exact _c8 _E 18 F xe xf T Q C.2 B.2 O A E.1 L
-                 .obtain xg|xg:=lt_or_ge ((r-e)/2) 40
-                  .exact _c8 _E 19 xf xg S C.1 B.1 H K A G E.2 L
-                  .obtain xh|xh:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 6
-                   .exact _c8 _E 20 F xg xh T Q C.2 B.2 O A E.1 L
-                   .obtain xi|xi:=lt_or_ge ((r-e)/2) 48
-                    .exact _c8 _E 21 xh xi S C.1 B.1 H K A G E.2 L
-                    .obtain xj|xj:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 7
-                     .exact _c8 _E 22 F xi xj T Q C.2 B.2 O A E.1 L
-                     .obtain xk|xk:=lt_or_ge ((r-e)/2) 56
-                      .exact _c8 _E 23 xj xk S C.1 B.1 H K A G E.2 L
-                      .obtain xl|xl:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 8
-                       .exact _c8 _E 24 F xk xl T Q C.2 B.2 O A E.1 L
-                       .obtain xm|xm:=lt_or_ge ((r-e)/2) 64
-                        .exact _c8 _E 25 xl xm S C.1 B.1 H K A G E.2 L
-                        .obtain xn|xn:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 9
-                         .exact _c8 _E 26 F xm xn T Q C.2 B.2 O A E.1 L
-                         .obtain xo|xo:=lt_or_ge ((r-e)/2) 72
-                          .exact _c8 _E 27 xn xo S C.1 B.1 H K A G E.2 L
-                          .obtain xp|xp:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 10
-                           .exact _c8 _E 28 F xo xp T Q C.2 B.2 O A E.1 L
-                           .obtain xq|xq:=lt_or_ge ((r-e)/2) 80
-                            .exact _c8 _E 29 xp xq S C.1 B.1 H K A G E.2 L
-                            .obtain xr|xr:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 11
-                             .exact _c8 _E 30 F xq xr T Q C.2 B.2 O A E.1 L
-                             .obtain xs|xs:=lt_or_ge ((r-e)/2) 88
-                              .exact _c8 _E 31 xr xs S C.1 B.1 H K A G E.2 L
-                              .obtain xt|xt:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 12
-                               .exact _c9 _E 0 F xs xt T Q C.2 B.2 O A E.1 L
-                               .obtain xu|xu:=lt_or_ge ((r-e)/2) 96
-                                .exact _c9 _E 1 xt xu S C.1 B.1 H K A G E.2 L
-                                .obtain xv|xv:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 13
-                                 .exact _c9 _E 2 F xu xv T Q C.2 B.2 O A E.1 L
-                                 .obtain xw|xw:=lt_or_ge ((r-e)/2) 104
-                                  .exact _c9 _E 3 xv xw S C.1 B.1 H K A G E.2 L
-                                  .obtain xx|xx:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 14
-                                   .exact _c9 _E 4 F xw xx T Q C.2 B.2 O A E.1 L
-                                   .obtain xy|xy:=lt_or_ge ((r-e)/2) 112
-                                    .exact _c9 _E 5 xx xy S C.1 B.1 H K A G E.2 L
-                                    .obtain xz|xz:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 15
-                                     .exact _c9 _E 6 F xy xz T Q C.2 B.2 O A E.1 L
-                                     .obtain xA|xA:=lt_or_ge ((r-e)/2) 120
-                                      .exact _c9 _E 7 xz xA S C.1 B.1 H K A G E.2 L
-                                      .obtain xB|xB:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 16
-                                       .exact _c9 _E 8 F xA xB T Q C.2 B.2 O A E.1 L
-                                       .obtain xC|xC:=lt_or_ge ((r-e)/2) 128
-                                        .exact _c9 _E 9 xB xC S C.1 B.1 H K A G E.2 L
-                                        .obtain xD|xD:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 17
-                                         .exact _c9 _E 10 F xC xD T Q C.2 B.2 O A E.1 L
-                                         .obtain xE|xE:=lt_or_ge ((r-e)/2) 136
-                                          .exact _c9 _E 11 xD xE S C.1 B.1 H K A G E.2 L
-                                          .obtain xF|xF:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 18
-                                           .exact _c9 _E 12 F xE xF T Q C.2 B.2 O A E.1 L
-                                           .obtain xG|xG:=lt_or_ge ((r-e)/2) 144
-                                            .exact _c9 _E 13 xF xG S C.1 B.1 H K A G E.2 L
-                                            .obtain xH|xH:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 19
-                                             .exact _c9 _E 14 F xG xH T Q C.2 B.2 O A E.1 L
-                                             .obtain xI|xI:=lt_or_ge ((r-e)/2) 152
-                                              .exact _c9 _E 15 xH xI S C.1 B.1 H K A G E.2 L
-                                              .obtain xJ|xJ:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 20
-                                               .exact _c9 _E 16 F xI xJ T Q C.2 B.2 O A E.1 L
-                                               .obtain xK|xK:=lt_or_ge ((r-e)/2) 160
-                                                .exact _c9 _E 17 xJ xK S C.1 B.1 H K A G E.2 L
-                                                .obtain xL|xL:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 21
-                                                 .exact _c9 _E 18 F xK xL T Q C.2 B.2 O A E.1 L
-                                                 .obtain xM|xM:=lt_or_ge ((r-e)/2) 168
-                                                  .exact _c9 _E 19 xL xM S C.1 B.1 H K A G E.2 L
-                                                  .obtain xN|xN:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 22
-                                                   .exact _c9 _E 20 F xM xN T Q C.2 B.2 O A E.1 L
-                                                   .obtain xO|xO:=lt_or_ge ((r-e)/2) 176
-                                                    .exact _c9 _E 21 xN xO S C.1 B.1 H K A G E.2 L
-                                                    .obtain xP|xP:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 23
-                                                     .exact _c9 _E 22 F xO xP T Q C.2 B.2 O A E.1 L
-                                                     .obtain xQ|xQ:=lt_or_ge ((r-e)/2) 184
-                                                      .exact _c9 _E 23 xP xQ S C.1 B.1 H K A G E.2 L
-                                                      .obtain xR|xR:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 24
-                                                       .exact _c9 _E 24 F xQ xR T Q C.2 B.2 O A E.1 L
-                                                       .obtain xS|xS:=lt_or_ge ((r-e)/2) 192
-                                                        .exact _c9 _E 25 xR xS S C.1 B.1 H K A G E.2 L
-                                                        .obtain xT|xT:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 25
-                                                         .exact _c9 _E 26 F xS xT T Q C.2 B.2 O A E.1 L
-                                                         .obtain xU|xU:=lt_or_ge ((r-e)/2) 200
-                                                          .exact _c9 _E 27 xT xU S C.1 B.1 H K A G E.2 L
-                                                          .obtain xV|xV:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 26
-                                                           .exact _c9 _E 28 F xU xV T Q C.2 B.2 O A E.1 L
-                                                           .exact _c9 _E 29 F xV B.1 H K O A G E.2 L
-         .exact _c9 _E 30 F xW T C.2 B.1 H A G L m
-        .obtain T|T:=lt_or_ge i 1
-         .exact _c9 _E 31 F xW T C.2 B.1 K A G L m
-         .obtain Q|Q:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 2
-          .exact _c10 _E 0 F xW T Q C.2 B.2 H O.2 A E.1 L
-          .obtain f|f:=lt_or_ge ((r-e)/2) 16
-           .exact _c10 _E 1 Q f S C.1 B.1 H K A G E.2 L
-           .obtain U|U:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 3
-            .exact _c10 _E 2 F U T f C.2 B.2 H O.2 A E.1 L
-            .obtain o|o:=lt_or_ge ((r-e)/2) 24
-             .exact _c8 _E 15 U o S C.1 B.1 H K A G E.2 L
-             .obtain xc|xc:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 4
-              .exact _c10 _E 3 F o xc T C.2 B.2 H O.2 A E.1 L
-              .obtain xd|xd:=lt_or_ge ((r-e)/2) 32
-               .exact _c8 _E 17 xc xd S C.1 B.1 H K A G E.2 L
-               .obtain xe|xe:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 5
-                .exact _c10 _E 4 F xd xe T C.2 B.2 H O.2 A E.1 L
-                .obtain xf|xf:=lt_or_ge ((r-e)/2) 40
-                 .exact _c8 _E 19 xe xf S C.1 B.1 H K A G E.2 L
-                 .obtain xg|xg:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 6
-                  .exact _c10 _E 5 F xf xg T C.2 B.2 H O.2 A E.1 L
-                  .obtain xh|xh:=lt_or_ge ((r-e)/2) 48
-                   .exact _c8 _E 21 xg xh S C.1 B.1 H K A G E.2 L
-                   .obtain xi|xi:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 7
-                    .exact _c10 _E 6 F xh xi T C.2 B.2 H O.2 A E.1 L
-                    .obtain xj|xj:=lt_or_ge ((r-e)/2) 56
-                     .exact _c8 _E 23 xi xj S C.1 B.1 H K A G E.2 L
-                     .obtain xk|xk:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 8
-                      .exact _c10 _E 7 F xj xk T C.2 B.2 H O.2 A E.1 L
-                      .obtain xl|xl:=lt_or_ge ((r-e)/2) 64
-                       .exact _c8 _E 25 xk xl S C.1 B.1 H K A G E.2 L
-                       .obtain xm|xm:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 9
-                        .exact _c10 _E 8 F xl xm T C.2 B.2 H O.2 A E.1 L
-                        .obtain xn|xn:=lt_or_ge ((r-e)/2) 72
-                         .exact _c8 _E 27 xm xn S C.1 B.1 H K A G E.2 L
-                         .obtain xo|xo:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 10
-                          .exact _c10 _E 9 F xn xo T C.2 B.2 H O.2 A E.1 L
-                          .obtain xp|xp:=lt_or_ge ((r-e)/2) 80
-                           .exact _c8 _E 29 xo xp S C.1 B.1 H K A G E.2 L
-                           .obtain xq|xq:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 11
-                            .exact _c10 _E 10 F xp xq T C.2 B.2 H O.2 A E.1 L
-                            .obtain xr|xr:=lt_or_ge ((r-e)/2) 88
-                             .exact _c8 _E 31 xq xr S C.1 B.1 H K A G E.2 L
-                             .obtain xs|xs:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 12
-                              .exact _c10 _E 11 F xr xs T C.2 B.2 H O.2 A E.1 L
-                              .obtain xt|xt:=lt_or_ge ((r-e)/2) 96
-                               .exact _c9 _E 1 xs xt S C.1 B.1 H K A G E.2 L
-                               .obtain xu|xu:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 13
-                                .exact _c10 _E 12 F xt xu T C.2 B.2 H O.2 A E.1 L
-                                .obtain xv|xv:=lt_or_ge ((r-e)/2) 104
-                                 .exact _c9 _E 3 xu xv S C.1 B.1 H K A G E.2 L
-                                 .obtain xw|xw:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 14
-                                  .exact _c10 _E 13 F xv xw T C.2 B.2 H O.2 A E.1 L
-                                  .obtain xx|xx:=lt_or_ge ((r-e)/2) 112
-                                   .exact _c9 _E 5 xw xx S C.1 B.1 H K A G E.2 L
-                                   .obtain xy|xy:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 15
-                                    .exact _c10 _E 14 F xx xy T C.2 B.2 H O.2 A E.1 L
-                                    .obtain xz|xz:=lt_or_ge ((r-e)/2) 120
-                                     .exact _c9 _E 7 xy xz S C.1 B.1 H K A G E.2 L
-                                     .obtain xA|xA:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 16
-                                      .exact _c10 _E 15 F xz xA T C.2 B.2 H O.2 A E.1 L
-                                      .obtain xB|xB:=lt_or_ge ((r-e)/2) 128
-                                       .exact _c9 _E 9 xA xB S C.1 B.1 H K A G E.2 L
-                                       .obtain xC|xC:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 17
-                                        .exact _c10 _E 16 F xB xC T C.2 B.2 H O.2 A E.1 L
-                                        .obtain xD|xD:=lt_or_ge ((r-e)/2) 136
-                                         .exact _c9 _E 11 xC xD S C.1 B.1 H K A G E.2 L
-                                         .obtain xE|xE:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 18
-                                          .exact _c10 _E 17 F xD xE T C.2 B.2 H O.2 A E.1 L
-                                          .obtain xF|xF:=lt_or_ge ((r-e)/2) 144
-                                           .exact _c9 _E 13 xE xF S C.1 B.1 H K A G E.2 L
-                                           .obtain xG|xG:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 19
-                                            .exact _c10 _E 18 F xF xG T C.2 B.2 H O.2 A E.1 L
-                                            .obtain xH|xH:=lt_or_ge ((r-e)/2) 152
-                                             .exact _c9 _E 15 xG xH S C.1 B.1 H K A G E.2 L
-                                             .obtain xI|xI:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 20
-                                              .exact _c10 _E 19 F xH xI T C.2 B.2 H O.2 A E.1 L
-                                              .obtain xJ|xJ:=lt_or_ge ((r-e)/2) 160
-                                               .exact _c9 _E 17 xI xJ S C.1 B.1 H K A G E.2 L
-                                               .obtain xK|xK:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 21
-                                                .exact _c10 _E 20 F xJ xK T C.2 B.2 H O.2 A E.1 L
-                                                .obtain xL|xL:=lt_or_ge ((r-e)/2) 168
-                                                 .exact _c9 _E 19 xK xL S C.1 B.1 H K A G E.2 L
-                                                 .obtain xM|xM:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 22
-                                                  .exact _c10 _E 21 F xL xM T C.2 B.2 H O.2 A E.1 L
-                                                  .obtain xN|xN:=lt_or_ge ((r-e)/2) 176
-                                                   .exact _c9 _E 21 xM xN S C.1 B.1 H K A G E.2 L
-                                                   .obtain xO|xO:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 23
-                                                    .exact _c10 _E 22 F xN xO T C.2 B.2 H O.2 A E.1 L
-                                                    .obtain xP|xP:=lt_or_ge ((r-e)/2) 184
-                                                     .exact _c9 _E 23 xO xP S C.1 B.1 H K A G E.2 L
-                                                     .obtain xQ|xQ:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 24
-                                                      .exact _c10 _E 23 F xP xQ T C.2 B.2 H O.2 A E.1 L
-                                                      .obtain xR|xR:=lt_or_ge ((r-e)/2) 192
-                                                       .exact _c9 _E 25 xQ xR S C.1 B.1 H K A G E.2 L
-                                                       .obtain xS|xS:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 25
-                                                        .exact _c10 _E 24 F xR xS T C.2 B.2 H O.2 A E.1 L
-                                                        .obtain xT|xT:=lt_or_ge ((r-e)/2) 200
-                                                         .exact _c9 _E 27 xS xT S C.1 B.1 H K A G E.2 L
-                                                         .obtain xU|xU:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 26
-                                                          .exact _c10 _E 25 F xT xU T C.2 B.2 H O.2 A E.1 L
-                                                          .exact _c10 _E 26 F xU T B.1 H K A G E.2 L
-     .exact _c10 _E 27 F N V M B.1 H xa K A G
-     .obtain O|O:=O
-      .exact _c10 _E 28 F M.2 B.1 K O A G xb m
-      .exact _c10 _E 29 F M.2 B.1 H K O.1 A G m
-  .obtain G|G:=G
-   .obtain A|A:=A
-    .obtain x|x:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 x C.1 P xb
-     .obtain M|M|M:=M
-      .exact _c10 _E 30 F N V M B.1 K A G P m
-      .obtain y|y|y|y|y:=y
-       .exact _c7 _E 16 F x N V C.2 M B.1 xa A y G
-       .obtain c|c:=lt_or_ge ((r-e)/2) 1
-        .exact _c1 _E 10 c C.1 y P
-        .exact _c7 _E 17 F c N V C.2 M B.1 xa A G P
-       .exact _c7 _E 18 F x N V C.2 M B.1 xa A y G
-       .obtain c|c:=lt_or_ge ((r-e)/2) 1
-        .exact _c2 _E 31 c S C.1 xa A y P
-        .exact _c7 _E 17 F c N V C.2 M B.1 xa A G P
-       .exact _c7 _E 19 S V M xa A y
-      .obtain s|s:=lt_or_ge e 1
-       .exact _c10 _E 31 F s N M.1 B.1 A G xb m
-       .obtain c|c:=lt_or_ge k 1
-        .exact _c2 _E 17 x s c S C.2 M.2 A m
-        .exact _c7 _E 21 F x c N C.2 M.1 B.1 A G P
-    .obtain M|M|M:=M
-     .exact _c11 _E 0 F N V M B.1 H K A G m
-     .obtain O|O:=O
-      .exact _c7 _E 23 F N V M B.1 xa O A G xb
-      .exact _c7 _E 24 F N V M B.1 H O.1 O.2 A G
-     .obtain O|O:=O
-      .exact _c11 _E 1 F N M.1 B.1 O A G xb m
-      .exact _c11 _E 2 F N M.2 B.1 H O.1 O.2 A G
-   .obtain A|A:=A
-    .obtain x|x:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 x C.1 P xb
-     .obtain M|M|M:=M
-      .obtain s|s:=lt_or_ge e 1
-       .exact _c11 _E 3 F s N V M B.1 K A G m
-       .obtain c|c:=lt_or_ge ((r-e)/2) 8
-        .exact _c11 _E 4 c V C.1 M K P
-        .obtain W|W|W|W|W:=W
-         .exact _c11 _E 5 F c N C.2 W B.1 K A P m
-         .exact _c11 _E 6 F N xY V W B.1 K A P m
-         .exact _c7 _E 31 V M W
-         .exact _c8 _E 0 V M W.2
-         .obtain Q|Q:=lt_or_ge k 1
-          .obtain f|f:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 1
-           .exact _c11 _E 7 F c Q f C.2 B.2 K A E.1 P m
-           .obtain U|U:=lt_or_ge ((r-(2:ℤ)^l-e)/2) 0
-            .exact _c11 _E 8 U M K xZ.1 P
-            .exact _c8 _E 3 U s Q S W.2 A xZ.2 m
-          .obtain f|f:=lt_or_ge w 0
-           .obtain U|U:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 2
-            .exact _c11 _E 9 F U c Q f N C.2 B.2 A E.1 P
-            .obtain o|o:=lt_or_ge ((r-e)/2) 16
-             .exact _c11 _E 10 U o C.1 B.1 K G E.2 P
-             .obtain xc|xc:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 3
-              .exact _c11 _E 11 F o xc Q f N C.2 B.2 A E.1 P
-              .obtain xd|xd:=lt_or_ge ((r-e)/2) 24
-               .exact _c11 _E 12 xc xd C.1 B.1 K G E.2 P
-               .obtain xe|xe:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 4
-                .exact _c11 _E 13 F xd xe Q f N C.2 B.2 A E.1 P
-                .obtain xf|xf:=lt_or_ge ((r-e)/2) 32
-                 .exact _c11 _E 14 xe xf C.1 B.1 K G E.2 P
-                 .obtain xg|xg:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 5
-                  .exact _c11 _E 15 F xf xg Q f N C.2 B.2 A E.1 P
-                  .obtain xh|xh:=lt_or_ge ((r-e)/2) 40
-                   .exact _c11 _E 16 xg xh C.1 B.1 K G E.2 P
-                   .obtain xi|xi:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 6
-                    .exact _c11 _E 17 F xh xi Q f N C.2 B.2 A E.1 P
-                    .obtain xj|xj:=lt_or_ge ((r-e)/2) 48
-                     .exact _c11 _E 18 xi xj C.1 B.1 K G E.2 P
-                     .obtain xk|xk:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 7
-                      .exact _c11 _E 19 F xj xk Q f N C.2 B.2 A E.1 P
-                      .obtain xl|xl:=lt_or_ge ((r-e)/2) 56
-                       .exact _c11 _E 20 xk xl C.1 B.1 K G E.2 P
-                       .obtain xm|xm:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 8
-                        .exact _c11 _E 21 F xl xm Q f N C.2 B.2 A E.1 P
-                        .obtain xn|xn:=lt_or_ge ((r-e)/2) 64
-                         .exact _c11 _E 22 xm xn C.1 B.1 K G E.2 P
-                         .obtain xo|xo:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 9
-                          .exact _c11 _E 23 F xn xo Q f N C.2 B.2 A E.1 P
-                          .obtain xp|xp:=lt_or_ge ((r-e)/2) 72
-                           .exact _c11 _E 24 xo xp C.1 B.1 K G E.2 P
-                           .obtain xq|xq:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 10
-                            .exact _c11 _E 25 F xp xq Q f N C.2 B.2 A E.1 P
-                            .obtain xr|xr:=lt_or_ge ((r-e)/2) 80
-                             .exact _c11 _E 26 xq xr C.1 B.1 K G E.2 P
-                             .obtain xs|xs:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 11
-                              .exact _c11 _E 27 F xr xs Q f N C.2 B.2 A E.1 P
-                              .obtain xt|xt:=lt_or_ge ((r-e)/2) 88
-                               .exact _c11 _E 28 xs xt C.1 B.1 K G E.2 P
-                               .obtain xu|xu:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 12
-                                .exact _c11 _E 29 F xt xu Q f N C.2 B.2 A E.1 P
-                                .obtain xv|xv:=lt_or_ge ((r-e)/2) 96
-                                 .exact _c11 _E 30 xu xv C.1 B.1 K G E.2 P
-                                 .obtain xw|xw:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 13
-                                  .exact _c11 _E 31 F xv xw Q f N C.2 B.2 A E.1 P
-                                  .obtain xx|xx:=lt_or_ge ((r-e)/2) 104
-                                   .exact _c12 _E 0 xw xx C.1 B.1 K G E.2 P
-                                   .obtain xy|xy:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 14
-                                    .exact _c12 _E 1 F xx xy Q f N C.2 B.2 A E.1 P
-                                    .obtain xz|xz:=lt_or_ge ((r-e)/2) 112
-                                     .exact _c12 _E 2 xy xz C.1 B.1 K G E.2 P
-                                     .obtain xA|xA:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 15
-                                      .exact _c12 _E 3 F xz xA Q f N C.2 B.2 A E.1 P
-                                      .obtain xB|xB:=lt_or_ge ((r-e)/2) 120
-                                       .exact _c12 _E 4 xA xB C.1 B.1 K G E.2 P
-                                       .obtain xC|xC:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 16
-                                        .exact _c12 _E 5 F xB xC Q f N C.2 B.2 A E.1 P
-                                        .obtain xD|xD:=lt_or_ge ((r-e)/2) 128
-                                         .exact _c12 _E 6 xC xD C.1 B.1 K G E.2 P
-                                         .obtain xE|xE:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 17
-                                          .exact _c12 _E 7 F xD xE Q f N C.2 B.2 A E.1 P
-                                          .obtain xF|xF:=lt_or_ge ((r-e)/2) 136
-                                           .exact _c12 _E 8 xE xF C.1 B.1 K G E.2 P
-                                           .obtain xG|xG:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 18
-                                            .exact _c12 _E 9 F xF xG Q f N C.2 B.2 A E.1 P
-                                            .obtain xH|xH:=lt_or_ge ((r-e)/2) 144
-                                             .exact _c12 _E 10 xG xH C.1 B.1 K G E.2 P
-                                             .obtain xI|xI:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 19
-                                              .exact _c12 _E 11 F xH xI Q f N C.2 B.2 A E.1 P
-                                              .obtain xJ|xJ:=lt_or_ge ((r-e)/2) 152
-                                               .exact _c12 _E 12 xI xJ C.1 B.1 K G E.2 P
-                                               .obtain xK|xK:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 20
-                                                .exact _c12 _E 13 F xJ xK Q f N C.2 B.2 A E.1 P
-                                                .obtain xL|xL:=lt_or_ge ((r-e)/2) 160
-                                                 .exact _c12 _E 14 xK xL C.1 B.1 K G E.2 P
-                                                 .obtain xM|xM:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 21
-                                                  .exact _c12 _E 15 F xL xM Q f N C.2 B.2 A E.1 P
-                                                  .obtain xN|xN:=lt_or_ge ((r-e)/2) 168
-                                                   .exact _c12 _E 16 xM xN C.1 B.1 K G E.2 P
-                                                   .obtain xO|xO:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 22
-                                                    .exact _c12 _E 17 F xN xO Q f N C.2 B.2 A E.1 P
-                                                    .obtain xP|xP:=lt_or_ge ((r-e)/2) 176
-                                                     .exact _c12 _E 18 xO xP C.1 B.1 K G E.2 P
-                                                     .obtain xQ|xQ:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 23
-                                                      .exact _c12 _E 19 F xP xQ Q f N C.2 B.2 A E.1 P
-                                                      .obtain xR|xR:=lt_or_ge ((r-e)/2) 184
-                                                       .exact _c12 _E 20 xQ xR C.1 B.1 K G E.2 P
-                                                       .obtain xS|xS:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 24
-                                                        .exact _c12 _E 21 F xR xS Q f N C.2 B.2 A E.1 P
-                                                        .obtain xT|xT:=lt_or_ge ((r-e)/2) 192
-                                                         .exact _c12 _E 22 xS xT C.1 B.1 K G E.2 P
-                                                         .obtain xU|xU:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 25
-                                                          .exact _c12 _E 23 F xT xU Q f N C.2 B.2 A E.1 P
-                                                          .obtain xV|xV:=lt_or_ge ((r-e)/2) 200
-                                                           .exact _c12 _E 24 xU xV C.1 B.1 K G E.2 P
-                                                           .obtain xX|xX:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 26
-                                                            .exact _c12 _E 25 F xV xX Q f N C.2 B.2 A E.1 P
-                                                            .exact _c12 _E 26 F xX Q N B.1 K A G E.2 P
-           .exact _c12 _E 27 F c Q f N C.2 B.1 A G P
-      .exact _c8 _E 5 F N V M B.1 xa A G P xb
-      .obtain s|s:=lt_or_ge e 1
-       .exact _c12 _E 28 F s N B.1 K A G xb m
-       .obtain c|c:=lt_or_ge k 1
-        .exact _c2 _E 17 x s c S C.2 M.2 A m
-        .exact _c12 _E 29 F x c N C.2 M.2 B.1 A G P
-    .obtain O|O:=O
-     .exact _c12 _E 30 F N B.1 K O A G xb m
-     .obtain M|M|M:=M
-      .obtain s|s:=lt_or_ge i 1
-       .obtain q|q|q:=q
-        .exact _c12 _E 31 F N V M B.1 K q A G m
-        .exact _c13 _E 0 F s V M B.1 K q A G m
-        .obtain T|T:=lt_or_ge v 1
-         .exact _c13 _E 1 F T N V M B.1 O.2 q A G
-         .obtain Q|Q:=lt_or_ge ((r-e)/2) 9
-          .exact _c13 _E 2 Q V C.1 M q A
-          .obtain W|W|W|W|W:=W
-           .exact _c13 _E 3 F Q N C.2 W B.1 H q A m
-           .exact _c13 _E 4 F N xY V W B.1 H q A m
-           .exact _c7 _E 31 V M W
-           .exact _c8 _E 0 V M W.2
-           .obtain U|U:=lt_or_ge k 2
-            .exact _c13 _E 5 U s T q m
-            .obtain o|o:=lt_or_ge w 0
-             .obtain xc|xc:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 2
-              .exact _c13 _E 6 F U o xc Q N C.2 B.2 H A E.1
-              .obtain xd|xd:=lt_or_ge ((r-e)/2) 17
-               .exact _c13 _E 7 xc xd C.1 B.1 q A G E.2
-               .obtain xe|xe:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 3
-                .exact _c13 _E 8 F U o xd xe N C.2 B.2 H A E.1
-                .obtain xf|xf:=lt_or_ge ((r-e)/2) 25
-                 .exact _c13 _E 9 xe xf C.1 B.1 q A G E.2
-                 .obtain xg|xg:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 4
-                  .exact _c13 _E 10 F U o xf xg N C.2 B.2 H A E.1
-                  .obtain xh|xh:=lt_or_ge ((r-e)/2) 33
-                   .exact _c13 _E 11 xg xh C.1 B.1 q A G E.2
-                   .obtain xi|xi:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 5
-                    .exact _c13 _E 12 F U o xh xi N C.2 B.2 H A E.1
-                    .obtain xj|xj:=lt_or_ge ((r-e)/2) 41
-                     .exact _c13 _E 13 xi xj C.1 B.1 q A G E.2
-                     .obtain xk|xk:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 6
-                      .exact _c13 _E 14 F U o xj xk N C.2 B.2 H A E.1
-                      .obtain xl|xl:=lt_or_ge ((r-e)/2) 49
-                       .exact _c13 _E 15 xk xl C.1 B.1 q A G E.2
-                       .obtain xm|xm:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 7
-                        .exact _c13 _E 16 F U o xl xm N C.2 B.2 H A E.1
-                        .obtain xn|xn:=lt_or_ge ((r-e)/2) 57
-                         .exact _c13 _E 17 xm xn C.1 B.1 q A G E.2
-                         .obtain xo|xo:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 8
-                          .exact _c13 _E 18 F U o xn xo N C.2 B.2 H A E.1
-                          .obtain xp|xp:=lt_or_ge ((r-e)/2) 65
-                           .exact _c13 _E 19 xo xp C.1 B.1 q A G E.2
-                           .obtain xq|xq:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 9
-                            .exact _c13 _E 20 F U o xp xq N C.2 B.2 H A E.1
-                            .obtain xr|xr:=lt_or_ge ((r-e)/2) 73
-                             .exact _c13 _E 21 xq xr C.1 B.1 q A G E.2
-                             .obtain xs|xs:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 10
-                              .exact _c13 _E 22 F U o xr xs N C.2 B.2 H A E.1
-                              .obtain xt|xt:=lt_or_ge ((r-e)/2) 81
-                               .exact _c13 _E 23 xs xt C.1 B.1 q A G E.2
-                               .obtain xu|xu:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 11
-                                .exact _c13 _E 24 F U o xt xu N C.2 B.2 H A E.1
-                                .obtain xv|xv:=lt_or_ge ((r-e)/2) 89
-                                 .exact _c13 _E 25 xu xv C.1 B.1 q A G E.2
-                                 .obtain xw|xw:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 12
-                                  .exact _c13 _E 26 F U o xv xw N C.2 B.2 H A E.1
-                                  .obtain xx|xx:=lt_or_ge ((r-e)/2) 97
-                                   .exact _c13 _E 27 xw xx C.1 B.1 q A G E.2
-                                   .obtain xy|xy:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 13
-                                    .exact _c13 _E 28 F U o xx xy N C.2 B.2 H A E.1
-                                    .obtain xz|xz:=lt_or_ge ((r-e)/2) 105
-                                     .exact _c13 _E 29 xy xz C.1 B.1 q A G E.2
-                                     .obtain xA|xA:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 14
-                                      .exact _c13 _E 30 F U o xz xA N C.2 B.2 H A E.1
-                                      .obtain xB|xB:=lt_or_ge ((r-e)/2) 113
-                                       .exact _c13 _E 31 xA xB C.1 B.1 q A G E.2
-                                       .obtain xC|xC:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 15
-                                        .exact _c14 _E 0 F U o xB xC N C.2 B.2 H A E.1
-                                        .obtain xD|xD:=lt_or_ge ((r-e)/2) 121
-                                         .exact _c14 _E 1 xC xD C.1 B.1 q A G E.2
-                                         .obtain xE|xE:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 16
-                                          .exact _c14 _E 2 F U o xD xE N C.2 B.2 H A E.1
-                                          .obtain xF|xF:=lt_or_ge ((r-e)/2) 129
-                                           .exact _c14 _E 3 xE xF C.1 B.1 q A G E.2
-                                           .obtain xG|xG:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 17
-                                            .exact _c14 _E 4 F U o xF xG N C.2 B.2 H A E.1
-                                            .obtain xH|xH:=lt_or_ge ((r-e)/2) 137
-                                             .exact _c14 _E 5 xG xH C.1 B.1 q A G E.2
-                                             .obtain xI|xI:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 18
-                                              .exact _c14 _E 6 F U o xH xI N C.2 B.2 H A E.1
-                                              .obtain xJ|xJ:=lt_or_ge ((r-e)/2) 145
-                                               .exact _c14 _E 7 xI xJ C.1 B.1 q A G E.2
-                                               .obtain xK|xK:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 19
-                                                .exact _c14 _E 8 F U o xJ xK N C.2 B.2 H A E.1
-                                                .obtain xL|xL:=lt_or_ge ((r-e)/2) 153
-                                                 .exact _c14 _E 9 xK xL C.1 B.1 q A G E.2
-                                                 .obtain xM|xM:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 20
-                                                  .exact _c14 _E 10 F U o xL xM N C.2 B.2 H A E.1
-                                                  .obtain xN|xN:=lt_or_ge ((r-e)/2) 161
-                                                   .exact _c14 _E 11 xM xN C.1 B.1 q A G E.2
-                                                   .obtain xO|xO:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 21
-                                                    .exact _c14 _E 12 F U o xN xO N C.2 B.2 H A E.1
-                                                    .obtain xP|xP:=lt_or_ge ((r-e)/2) 169
-                                                     .exact _c14 _E 13 xO xP C.1 B.1 q A G E.2
-                                                     .obtain xQ|xQ:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 22
-                                                      .exact _c14 _E 14 F U o xP xQ N C.2 B.2 H A E.1
-                                                      .obtain xR|xR:=lt_or_ge ((r-e)/2) 177
-                                                       .exact _c14 _E 15 xQ xR C.1 B.1 q A G E.2
-                                                       .obtain xS|xS:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 23
-                                                        .exact _c14 _E 16 F U o xR xS N C.2 B.2 H A E.1
-                                                        .obtain xT|xT:=lt_or_ge ((r-e)/2) 185
-                                                         .exact _c14 _E 17 xS xT C.1 B.1 q A G E.2
-                                                         .obtain xU|xU:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 24
-                                                          .exact _c14 _E 18 F U o xT xU N C.2 B.2 H A E.1
-                                                          .obtain xV|xV:=lt_or_ge ((r-e)/2) 193
-                                                           .exact _c14 _E 19 xU xV C.1 B.1 q A G E.2
-                                                           .obtain xX|xX:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 25
-                                                            .exact _c14 _E 20 F U o xV xX N C.2 B.2 H A E.1
-                                                            .obtain ya|ya:=lt_or_ge ((r-e)/2) 201
-                                                             .exact _c14 _E 21 xX ya C.1 B.1 q A G E.2
-                                                             .obtain yb|yb:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 26
-                                                              .exact _c14 _E 22 F U o ya yb N C.2 B.2 H A E.1
-                                                              .exact _c14 _E 23 F U yb N B.1 H q A G E.2
-             .exact _c14 _E 24 F U o Q C.2 B.1 H A G m
-       .exact _c14 _E 25 F s V M B.1 H K O.2 A G
-      .exact _c14 _E 26 F N V M B.1 H O.1 O.2 A G
-      .exact _c14 _E 27 F N M.2 B.1 H O.1 O.2 A G
+  have F:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2499)*g+(2943)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 27 (_FB 13 (_FB 6 (_FB 3 (_FY 0 _ff26 _ff16 (_FR _rK)) (_FY 3 _ff6 _ff7 (_FR _rv))) (_FB 9 (_FY 6 (_FR _rT) (_FR _rw) _ff27) (_FQ 9 _ff2 _ff17 _ff11 _ff18))) (_FB 20 (_FB 16 (_FY 13 _ff0 _ff19 _ff3) (_FQ 16 _ff8 _ff33 _ff42 _ff1)) (_FB 23 (_FY 20 _ff31 _ff4 (_FR _reG)) (_FQ 23 (_FR _reH) _ff14 _ff10 _ff40)))) (_FD 10 (_FD 8 (_FC 0x381eecad3208cd9bca34ec271cc0fc12294a221207cad3208d02301c618380314307044bc32369fbfcdc278699d8204283002a451b332cad3208ca77224f28d3b09aa0718a0021c0b0104302c8db112e4499086369fbfcdc278699d8206283004840006c9c00) (_FD 0 (_FC 0xe282320043a1e28d99978e94ee449e51a7613540e29400438160e48600e2882753932e48da00681582e30c751b6104843231c161460001b6b335db1a265cda321fc893ca34ec26a81c72800878bc008743c1f91201f5120b236c28591264219b3feff3709e1d8761218a120b236c44b921668ad3224f28d3b09aa071ca12051b23dca771f3c893210ccc3f821b84f0d33b040e50010e05905ed897f104843409c111860101b270c01210001b27) (_FD 12 (_FK 9 27 8 (_FC 0x82f2f481f322e19409c11186) (_FD 18 (_FC 0xe0897242cd15a66cde51a76138e607e0918a) (_FD 18 (_FC 0x1c0a170c9b3feff3709e1d8761210a) (_FD 18 (_FC 0x1f5) (_FD 18 (_FC 0x1f9) (_FD 14 (_FC 0xa0d24d653f8fee757fc10dc271cd8fc12314e082b864da72ccc7af01c6180050341e2f00546406c9c0050321e2f00546006c9c0050301e2f00545c06c9c00502e1e2f00545806c9c00502c1e2f00545406c9c00502a1e2f00545006c9c0050281e2f00544c06c9c0050261e2f00544806c9c0050241e2f00544406c9c0050221e2f00544006c9c0050201e2f00543c06c9c00501e1e2f00543806c9c00501c1e2f00543406c9c00501a1e2f00543006c9c0050181e2f00542c06c9c0050161e2f00542806c9c0050141e2f00542406c9c0050121e2f00542006c9c0050101e2f00541c06c9c00500e1e2f00541806c9c00500c1e2f00541406c9c00500a1e2f00541006c9c0050081e2f00540c06c9c0050061e2f00540806c9c0050041e2f704159a3aac843208c071860021d130021c07) (_FC 0x1c7ca4219b565998f5e038c300120683a5e00c8c80d9380120643a5e00c8c00d9380120603a5e00c8b80d93801205c3a5e00c8b00d9380120583a5e00c8a80d9380120543a5e00c8a00d9380120503a5e00c8980d93801204c3a5e00c8900d9380120483a5e00c8880d9380120443a5e00c8800d9380120403a5e00c8780d93801203c3a5e00c8700d9380120383a5e00c8680d9380120343a5e00c8600d9380120303a5e00c8580d93801202c3a5e00c8500d9380120283a5e00c8480d9380120243a5e00c8400d9380120203a5e00c8380d93801201c3a5e00c8300d9380120183a5e00c8280d9380120143a5e00c8200d9380120103a5e00c8180d93801200c3a5e00c8100d9380120083a5ee0d19b64219046757ce1c76131860021c13))))))) (_FC 0x703dde3a6cde51a76138e607e0910a5110903f8ea046038a3070e0d9722dc897407c6ab01c61830)))) (_FD 8 (_FC 0x108e031098f6661dbe9984fa966e0810a0e00c50c0dd225c603b7d3309f52cdc10194180152a8999653b98f6661dbe9984fa966e0814a0021c0b010430a444b8c076fa6613ea59b8203283004840006c9c00) (_FD 0 (_FK 9 27 0 (_FC 0x121) (_FC 0x291a266d26f208c071460464008743d51332ca77207ccc3b7d3309f52cdc1029400438160e486149043d2499b208c07146a44cd903e6d396663d780e30c00681a0f17804a320384e0068190f17804a300384e0068180f17804a2e0384e0068170f17804a2c0384e0068160f17804a2a0384e0068150f17804a280384e0068140f17804a260384e0068130f17804a240384e0068120f17804a220384e0068110f17804a200384e0068100f17804a1e0384e00680f0f17804a1c0384e00680e0f17804a1a0384e00680d0f17804a180384e00680c0f17804a160384e00680b0f17804a140384e00680a0f17804a120384e0068090f17804a100384e0068080f17804a0e0384e0068070f17804a0c0384e0068060f17804a0a0384e0068050f17804a080384e0068040f17804a060384e0068030f17804a040384e0068020f178000d8388281d932e48d9ce681582e30c81b903640f918e0b0830000e3599ae40de924cb903e6d190fe449e51a7613540e4140043c5e0043a1e0fc8900fa8914850b207cd9fb7d3309f568dc242142452242f4940cedf4cc27948bc142142413beda912e40f81820c020384ea8912e5378c076fa6613ea59b8204280086c2c30)) (_FC 0x10883821828334c99f225c8c7208c9f722dc07206508219d163e79d664119b379469d84e3981f824728dd412cb333accb2f1ebc0718600440d070bc0291921d2700440c870bc0291821d2700440c070bc0291721d2700440b870bc0291621d2700440b070bc0291521d2700440a870bc0291421d2700440a070bc0291321d27004409870bc0291221d27004409070bc0291121d27004408870bc0291021d27004408070bc0290f21d27004407870bc0290e21d27004407070bc0290d21d27004406870bc0290c21d27004406070bc0290b21d27004405870bc0290a21d27004405070bc0290921d27004404870bc0290821d27004404070bc0290721d27004403870bc0290621d27004403070bc0290521d27004402870bc0290421d27004402070bc0290321d27004401870bc0290221d27004401070bc0006c1c99349dcfff246c141060041e0f07e44807d44837450b246cd9f8eb4ec29d5a37090850906e92167458f9e819e522f0a5be9984c5284832dcbd225cc7b050418048749f01334c897275c8c7208d27301c718008705d4112e597933e46390464c99d5f3871d84c81850c04897252c603b7d3309f52cdc10214280010d8986180c4240f99876fa6613ea59b82042838)))) ⟨⟨⟨⟨A,⟨B.1,B.2⟩⟩,⟨C.1,⟨C.2,E.1⟩⟩⟩,⟨⟨E.2,⟨F,G⟩⟩,⟨⟨H,K⟩,⟨L,M⟩⟩⟩⟩,⟨⟨⟨N,⟨O,P⟩⟩,⟨⟨S,V⟩,⟨(Or.imp id (Or.imp id (Or.imp id (Or.imp (fun p=>⟨(fun _=>trivial) p.1,p.2⟩) (fun p=>⟨(fun _=>trivial) p.1,p.2⟩))))) W,m⟩⟩⟩,⟨⟨q,⟨xY,xZ.1⟩⟩,⟨⟨xZ.2,xa⟩,⟨xb,y⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have O:0 <= i:=ii
-  have B:i+v <= 1:=iv
-  have C:e <= 1:=eu
-  have M:0 <= k+i:=_elKI ki
-  have E:4*v-3*i <= 2*k-w:=_elSO so bn
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:16 <= ((2:ℤ)^l):=lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have K:v <= e:=_elVE ii iv vn en ve
-  have N:g <= r:=gr
-  have A:2*g <= w+r \/ 2*g-i <= r:=far
+ ·have O:0 ≤ i:=ii
+  have B:i+v ≤ 1:=iv
+  have C:e ≤ 1:=eu
+  have M:0 ≤ k+i:=_elKI ki
+  have E:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:16 ≤ ((2:ℤ)^l):=lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have K:v ≤ e:=_elVE ii iv vn en ve
+  have N:g ≤ r:=gr
+  have A:2*g ≤ w+r ∨ 2*g-i ≤ r:=far
   by_contra! hn
-  have L:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2499)*g+(2943)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c14 _E 28 L F G H B K N A C E
-  .exact _c14 _E 29 L F G H B K A C M E
- .have T:0 <= i:=ii
-  have c:0 <= v:=vn
-  have U:i+v <= 1:=iv
-  have B:e <= 1:=eu
-  have f:0 <= r:=rn
-  have H:4*v-3*i <= 2*k-w:=_elSO so bn
-  have K:16 <= ((2:ℤ)^l):=lh
-  have L:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have M:8*((2:ℤ)^l) <= g:=upp
-  have m:v <= e:=_elVE ii iv vn en ve
-  have A:k <= r-w /\ r-w <= k:=_elEq' kn
-  have V:g-((2:ℤ)^l*D) <= r+i:=lg
-  have P:v <= 0 \/ 2 <= r:=_elVR ii iv vn vr
-  have E:g-((2:ℤ)^l*D) <= 16*((g-(2:ℤ)^l*D)/16) /\ 16*((g-(2:ℤ)^l*D)/16) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have L:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2499)*g+(2943)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn;omega
+  exact _fT _E 11 (_FB 5 (_FB 2 (_FP 0 _ff46 _ff2) (_FY 2 _ff3 _ff1 _ff4)) (_FB 8 (_FB 6 (_FL _ff33) _ft1) (_FB 9 (_FL (_FR _rw)) _ft2))) (_FC 0xdb6445906e3c1b62040a30db6445906e401ef2082051800) ⟨⟨⟨A,B⟩,⟨C,⟨E,F⟩⟩⟩,⟨⟨G,⟨H,K⟩⟩,⟨L,⟨M,N⟩⟩⟩⟩ (by decide +kernel)
+ ·have T:0 ≤ i:=ii
+  have c:0 ≤ v:=vn
+  have U:i+v ≤ 1:=iv
+  have B:e ≤ 1:=eu
+  have f:0 ≤ r:=rn
+  have H:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have K:16 ≤ ((2:ℤ)^l):=lh
+  have L:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have M:8*((2:ℤ)^l) ≤ g:=upp
+  have m:v ≤ e:=_elVE ii iv vn en ve
+  have A:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have V:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have P:v ≤ 0 ∨ 2 ≤ r:=_elVR ii iv vn vr
+  have E:g-((2:ℤ)^l*D) ≤ 16*((g-(2:ℤ)^l*D)/16) ∧ 16*((g-(2:ℤ)^l*D)/16) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
   by_contra! hn
-  have N:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2499)*g+(2943)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn;omega
-  obtain S|S:=lt_or_ge ((r-e)/2) 0
-  .exact _c0 _E 0 S L.1 B f
-  .obtain O|O:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 1
-   .obtain P|P:=P
-    .obtain F|F:=lt_or_ge e 1
-     .exact _c14 _E 30 N O F K M A.2 V P E.1 f H
-     .obtain G|G:=lt_or_ge k 0
-      .exact _c1 _E 4 S F G c L.2 U A.2 H
-      .obtain C|C:=lt_or_ge i 1
-       .obtain Q|Q:=lt_or_ge k 1
-        .exact _c1 _E 5 S F C Q c L.2 A.2 H
-        .exact _c14 _E 31 N S O Q T K L.2 M A.1 P E.1 B
-       .exact _c15 _E 0 N S O G C K L.2 M A.1 P E.1 B
-    .obtain F|F:=lt_or_ge i 1
-     .obtain G|G:=lt_or_ge v 1
-      .exact _c15 _E 1 N O G T K M A.2 P E.1 B H
-      .obtain C|C:=lt_or_ge ((r-e)/2) 1
-       .exact _c1 _E 10 C L.1 P B
-       .obtain Q|Q:=lt_or_ge k 3
-        .exact _c4 _E 19 F G C Q L.2 m A.2 H
-        .exact _c15 _E 2 N O C Q T K L.2 M m A.1 E.1 B
-     .exact _c15 _E 3 N O F K M U A.2 P E.1 B H
-   .obtain W|W:=lt_or_ge i 1
-    .obtain F|F:=lt_or_ge v 1
-     .exact _c15 _E 4 N O W F K M A.2 V E.2 B H
-     .obtain G|G:=lt_or_ge ((r-e)/2) 8
-      .exact _c15 _E 5 O W G L.1 V E.2 B
-      .obtain C|C:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 2
-       .exact _c15 _E 6 N G C T K L.2 M U A.2 E.1 B H
-       .exact _c15 _E 7 N C T K M U A.2 V E.2 B H
-    .exact _c15 _E 8 N O W K M U A.2 V E.2 B H
- .have step2:0 <= (2:ℤ)^l*D \/ k-r+w <= 1*(2:ℤ)^l \/ 3*(2:ℤ)^l <= k-r+w:=by
+  have N:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2499)*g+(2943)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn;omega
+  exact _fT _E 18 (_FB 9 (_FB 4 (_FB 2 _ft3 (_FP 2 _ff3 (_FR _rv))) (_FB 6 (_FP 4 (_FR _rT) _ff1) (_FY 6 _ff33 _ff6 _ff7))) (_FB 13 (_FQ 9 _ff5 (_FR _rw) _ff32 _ff0) (_FB 15 (_FP 13 _ff2 _ff29) (_FY 15 _ff8 _ff10 _ff9)))) (_FC 0x3f4aa31facc1f3adc7bb1e1c5055be99814728fd5750573adc7bb1e1c5055be99814628fd5750531eac9a71ebc78714156fa66051ca004122f307cb93284ccdf29acebb038618040509cfd29acc1f3adc7bb252c78714156fa66051ca002141700212133f47d72a8c7eb2b5c7ab1e1c5055be99814728667226c84f2b5cadb1ebd79268c7ab028918a6b253cadb2e3cc9258c11186006160f306ca13337c0b0c600215273f47d7226cad71eac94b1e1c5055be99814728008505c008484c6671f7c91f1ebcad75d4c0f268c7ab0289186671f7c89b247c7af2b5d75268c7ab028918ce3247cb73363cc9258c14186002150f0021613338d04f247cb73324963050618000543c863268c7072b5c7ab2b2cdaf1e1c5055be99814828008502c2c002132f274ca13337c100c60001227) ⟨⟨⟨⟨A.1,A.2⟩,⟨B,E.1⟩⟩,⟨⟨E.2,H⟩,⟨K,⟨L.1,L.2⟩⟩⟩⟩,⟨⟨⟨M,N⟩,⟨P,T⟩⟩,⟨⟨U,V⟩,⟨c,⟨f,m⟩⟩⟩⟩⟩ (by decide +kernel)
+ ·have step2:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 1*(2:ℤ)^l ∨ 3*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 1 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 0 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 0 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step4:0 <= (2:ℤ)^l*D \/ k-r+w <= 3*(2:ℤ)^l \/ 5*(2:ℤ)^l <= k-r+w:=by
+  have step4:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 3*(2:ℤ)^l ∨ 5*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 2 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 1 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 1 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step6:0 <= (2:ℤ)^l*D \/ k-r+w <= 5*(2:ℤ)^l \/ 7*(2:ℤ)^l <= k-r+w:=by
+  have step6:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 5*(2:ℤ)^l ∨ 7*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 3 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 2 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 2 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step8:0 <= (2:ℤ)^l*D \/ k-r+w <= 7*(2:ℤ)^l \/ 9*(2:ℤ)^l <= k-r+w:=by
+  have step8:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 7*(2:ℤ)^l ∨ 9*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 4 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 3 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 3 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step10:0 <= (2:ℤ)^l*D \/ k-r+w <= 9*(2:ℤ)^l \/ 11*(2:ℤ)^l <= k-r+w:=by
+  have step10:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 9*(2:ℤ)^l ∨ 11*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 5 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 4 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 4 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step12:0 <= (2:ℤ)^l*D \/ k-r+w <= 11*(2:ℤ)^l \/ 13*(2:ℤ)^l <= k-r+w:=by
+  have step12:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 11*(2:ℤ)^l ∨ 13*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 6 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 5 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 5 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step14:0 <= (2:ℤ)^l*D \/ k-r+w <= 13*(2:ℤ)^l \/ 15*(2:ℤ)^l <= k-r+w:=by
+  have step14:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 13*(2:ℤ)^l ∨ 15*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 7 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 6 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 6 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step16:0 <= (2:ℤ)^l*D \/ k-r+w <= 15*(2:ℤ)^l \/ 17*(2:ℤ)^l <= k-r+w:=by
+  have step16:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 15*(2:ℤ)^l ∨ 17*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 8 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 7 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 7 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have gap75:g <= 8*(2:ℤ)^l \/ 16*(2:ℤ)^l <= g:=by
+  have gap75:g ≤ 8*(2:ℤ)^l ∨ 16*(2:ℤ)^l ≤ g:=by
     rcases le_or_gt g (8*(2:ℤ)^l) with e0|e0
-    .exact Or.inl e0
+    ·exact Or.inl e0
     right
     have v75:=Int.le_of_dvd (sub_pos.mpr e0) (dvd_sub gg dvd_rfl)
     omega
-  have C:0 <= i:=ii
-  have N:i+v <= 1:=iv
-  have E:e <= 1:=eu
-  have O:4*v-3*i <= 2*k-w:=_elSO so bn
-  have P:0 <= a:=an
-  have K:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have F:16 <= ((2:ℤ)^l):=lh
-  have Q:8*((2:ℤ)^l) <= g:=upp
-  have L:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have M:w <= 2*r+i-4*v:=wv
-  have S:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have G:v <= 0 \/ a <= 1 /\ 1 <= a:=_elVA ii iv vn va
-  have A:0 <= ((2:ℤ)^l*D) \/ k-r+w <= 9*((2:ℤ)^l) \/ 11*((2:ℤ)^l) <= k-r+w:=by clear * - step10 ii iv vn eu en;omega
-  have B:g <= 8*((2:ℤ)^l) \/ 16*((2:ℤ)^l) <= g:=by clear * - gap75 ii iv vn eu en;omega
+  have C:0 ≤ i:=ii
+  have N:i+v ≤ 1:=iv
+  have E:e ≤ 1:=eu
+  have O:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have P:0 ≤ a:=an
+  have K:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have F:16 ≤ ((2:ℤ)^l):=lh
+  have Q:8*((2:ℤ)^l) ≤ g:=upp
+  have L:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have M:w ≤ 2*r+i-4*v:=wv
+  have S:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have G:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a:=_elVA ii iv vn va
+  have A:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ 9*((2:ℤ)^l) ∨ 11*((2:ℤ)^l) ≤ k-r+w:=by clear * - step10 ii iv vn eu en;omega
+  have B:g ≤ 8*((2:ℤ)^l) ∨ 16*((2:ℤ)^l) ≤ g:=by clear * - gap75 ii iv vn eu en;omega
   by_contra! hn
-  have H:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2499)*g+(2943)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn;omega
-  obtain A|A|A:=A
-  .exact _c15 _E 9 H C P F Q N L.2 M A E O
-  .exact _c15 _E 10 H C P K F Q N L.2 A E O
-  .obtain B|B:=B
-   .obtain G|G:=G
-    .exact _c15 _E 11 H C K F M S G A B E
-    .exact _c15 _E 12 H C K F L.1 M S G.1 A B E
-   .exact _c15 _E 13 H C P K F N L.2 M B E O
+  have H:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2499)*g+(2943)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn;omega
+  exact _fT _E 16 (_FB 8 (_FB 4 (_FQ 0 _ff80 _ff81 _ff0 _ff3) (_FB 6 _ft9 (_FP 6 (_FR _rw) _ff4))) _ft10) (_FC 0x59) ⟨⟨⟨⟨A,B⟩,⟨C,E⟩⟩,⟨⟨F,(Or.imp id (fun p=>⟨p.1,(fun _=>trivial) p.2⟩)) G⟩,⟨H,K⟩⟩⟩,⟨⟨⟨L.1,L.2⟩,⟨M,N⟩⟩,⟨⟨O,P⟩,⟨Q,S⟩⟩⟩⟩ (by decide +kernel)
+
 def T75L302 : ueU := ⟨2501,2505,-4999,-441,-2500,6551,-9999,2500,0⟩
-theorem T75gL302 {j l:ℕ} (lj:l+3 <= j) (hl:4 <= l) : T75L302.Good72 0 j l := by
+theorem T75gL302 {j l:ℕ} (lj:l+3 ≤ j) (hl:4 ≤ l) : T75L302.Good72 0 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,0,(g - (2 ^ l * D)) / 16,a,0,0,0,0,0,0,0,0,0,0,0,0,0,(r - (2 ^ l) - e) / 2]
@@ -2709,9 +2234,9 @@ theorem T75gL302 {j l:ℕ} (lj:l+3 <= j) (hl:4 <= l) : T75L302.Good72 0 j l := b
  have gd:128∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
- have lh:(16:ℤ) <= 2^l:=show (2:ℤ)^4 <= 2^l from pow_le_pow_right₀ (by decide) hl
+ have lh:(16:ℤ) ≤ 2^l:=show (2:ℤ)^4 ≤ 2^l from pow_le_pow_right₀ (by decide) hl
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
  have cs:=ft.cases
  have an:=ft.an
@@ -2720,549 +2245,165 @@ theorem T75gL302 {j l:ℕ} (lj:l+3 <= j) (hl:4 <= l) : T75L302.Good72 0 j l := b
  simp only [ueU.value,T75L302,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have K:0 <= i:=ii
-  have y:0 <= v:=vn
-  have P:i+v <= 1:=iv
-  have L:e <= 1:=eu
-  have x:0 <= r:=rn
-  have xa:0 <= k+i:=_elKI ki
-  have T:4*v-3*i <= 2*k-w:=_elSO so bn
-  have xX:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have N:16 <= ((2:ℤ)^l):=lh
-  have B:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have H:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have c:0 <= ((2:ℤ)^l*D) \/ k-r+w <= -3*((2:ℤ)^l) \/ 3*((2:ℤ)^l) <= k-r+w \/ k-r+w <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= -((2:ℤ)^l) /\ -((2:ℤ)^l) <= k-r+w:=_elMov mov
-  have E:g <= 0 /\ 0 <= g:=_elEq' g0
-  have s:w <= r+i:=wi
-  have M:0 <= w \/ -w <= k:=_elZero zero
-  have V:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have U:v <= 0 \/ 0 <= w \/ 1-w <= k:=_elZ3b ii iv vn z3
-  have A:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have q:r <= 0 \/ 2 <= r \/ w <= 0 \/ 2 <= w \/ k <= 1:=_elSH sh
-  have F:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have G:g-((2:ℤ)^l*D) <= 16*((g-(2:ℤ)^l*D)/16) /\ 16*((g-(2:ℤ)^l*D)/16) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
-  have xW:r-((2:ℤ)^l)-e <= 2*((r-(2:ℤ)^l-e)/2) /\ 2*((r-(2:ℤ)^l-e)/2) <= r-((2:ℤ)^l)-e:=by clear * - er hh75 ii iv vn eu en;omega
+  have K:0 ≤ i:=ii
+  have y:0 ≤ v:=vn
+  have P:i+v ≤ 1:=iv
+  have L:e ≤ 1:=eu
+  have x:0 ≤ r:=rn
+  have xa:0 ≤ k+i:=_elKI ki
+  have T:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have xX:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have N:16 ≤ ((2:ℤ)^l):=lh
+  have B:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have H:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have c:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ -3*((2:ℤ)^l) ∨ 3*((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ -((2:ℤ)^l) ∧ -((2:ℤ)^l) ≤ k-r+w:=_elMov mov
+  have E:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have s:w ≤ r+i:=wi
+  have M:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have V:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have U:v ≤ 0 ∨ 0 ≤ w ∨ 1-w ≤ k:=_elZ3b ii iv vn z3
+  have A:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have q:r ≤ 0 ∨ 2 ≤ r ∨ w ≤ 0 ∨ 2 ≤ w ∨ k ≤ 1:=_elSH sh
+  have F:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have G:g-((2:ℤ)^l*D) ≤ 16*((g-(2:ℤ)^l*D)/16) ∧ 16*((g-(2:ℤ)^l*D)/16) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have xW:r-((2:ℤ)^l)-e ≤ 2*((r-(2:ℤ)^l-e)/2) ∧ 2*((r-(2:ℤ)^l-e)/2) ≤ r-((2:ℤ)^l)-e:=by clear * - er hh75 ii iv vn eu en;omega
   by_contra! hn
-  have C:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2500)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn g0;omega
-  obtain M|M:=M
-  .obtain F|F:=F
-   .obtain A|A:=A
-    .obtain o|o:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 o B.1 L x
-     .obtain H|H|H:=H
-      .exact _c15 _E 14 C N H E.1 M A F L xa T
-      .obtain q|q|q|q|q:=q
-       .exact _c15 _E 15 C o K N B.2 H E.1 s A q F
-       .obtain O|O:=lt_or_ge ((r-e)/2) 1
-        .exact _c1 _E 10 O B.1 q L
-        .exact _c15 _E 16 C O K N B.2 H E.1 s A F L
-       .exact _c15 _E 17 C o K N B.2 H E.1 s A q F
-       .obtain O|O:=lt_or_ge ((r-e)/2) 1
-        .exact _c2 _E 31 O y B.1 s A q L
-        .exact _c15 _E 16 C O K N B.2 H E.1 s A F L
-       .exact _c7 _E 19 y N H s A q
-      .obtain f|f:=lt_or_ge e 1
-       .exact _c15 _E 18 C f H.1 E.1 M A F x T
-       .obtain O|O:=lt_or_ge k 1
-        .exact _c2 _E 17 o f O y B.2 H.2 A T
-        .exact _c15 _E 19 C o O K B.2 H.1 E.1 A F L
-    .obtain H|H|H:=H
-     .exact _c15 _E 20 C N H E.1 P M A F xa T
-     .obtain V|V:=V
-      .exact _c15 _E 21 C K N H E.1 s V A F x
-      .exact _c15 _E 22 C K N H E.1 P V.1 V.2 A F
-     .obtain V|V:=V
-      .exact _c15 _E 23 C H.1 E.1 M V A F x T
-      .exact _c15 _E 24 C H.1 E.1 P M V.1 A F T
-   .obtain A|A:=A
-    .obtain o|o:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 o B.1 L x
-     .obtain H|H|H:=H
-      .obtain f|f:=lt_or_ge ((r-e)/2) 8
-       .exact _c7 _E 27 f y N B.1 H M A L xa
-       .obtain O|O:=lt_or_ge e 1
-        .exact _c15 _E 25 C f O B.2 E.1 M A F xa T
-        .obtain c|c|c|c|c:=c
-         .exact _c15 _E 26 C f N B.2 H c E.1 M A L T
-         .exact _c15 _E 27 C xX N c E.1 M A L xa T
-         .exact _c7 _E 31 N H c
-         .exact _c8 _E 0 N H c.2
-         .obtain Q|Q:=lt_or_ge k 1
-          .obtain W|W:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 1
-           .exact _c15 _E 28 C f Q W B.2 M A G.1 L T
-           .obtain S|S:=lt_or_ge ((r-(2:ℤ)^l-e)/2) 0
-            .exact _c8 _E 2 S y H M A xW.1 L xa
-            .exact _c8 _E 3 S O Q y c.2 A xW.2 T
-          .exact _c15 _E 29 C f Q K B.2 E.1 M A F L
-      .exact _c15 _E 30 C K N H E.1 s A F L x
-      .obtain f|f:=lt_or_ge e 1
-       .exact _c15 _E 31 C f H.2 E.1 M A F x T
-       .obtain O|O:=lt_or_ge k 1
-        .exact _c2 _E 17 o f O y B.2 H.2 A T
-        .exact _c16 _E 0 C o O K B.2 E.1 M A F L
-    .obtain H|H|H:=H
-     .obtain xY|xY:=lt_or_ge i 1
-      .exact _c16 _E 1 C xY N H E.1 M A F xa T
-      .exact _c16 _E 2 C xY N H E.1 P M A F xa
-     .exact _c16 _E 3 C K N H E.1 P s M A F
-     .obtain V|V:=V
-      .exact _c16 _E 4 C H.2 E.1 M V A F x T
-      .exact _c16 _E 5 C H.2 E.1 P M V.1 A F T
-  .obtain F|F:=F
-   .obtain A|A:=A
-    .obtain o|o:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 o B.1 L x
-     .obtain H|H|H:=H
-      .exact _c16 _E 6 C K N H E.1 M A F L T
-      .obtain q|q|q|q|q:=q
-       .exact _c15 _E 15 C o K N B.2 H E.1 s A q F
-       .obtain O|O:=lt_or_ge ((r-e)/2) 1
-        .exact _c1 _E 10 O B.1 q L
-        .exact _c15 _E 16 C O K N B.2 H E.1 s A F L
-       .exact _c15 _E 17 C o K N B.2 H E.1 s A q F
-       .obtain O|O:=lt_or_ge ((r-e)/2) 1
-        .exact _c2 _E 31 O y B.1 s A q L
-        .exact _c15 _E 16 C O K N B.2 H E.1 s A F L
-       .exact _c7 _E 19 y N H s A q
-      .obtain f|f:=lt_or_ge e 1
-       .exact _c16 _E 7 C f K H.1 E.1 A F x T
-       .obtain O|O:=lt_or_ge k 1
-        .exact _c2 _E 17 o f O y B.2 H.2 A T
-        .exact _c15 _E 19 C o O K B.2 H.1 E.1 A F L
-    .obtain H|H|H:=H
-     .exact _c16 _E 8 C K N H E.1 P M A F T
-     .obtain V|V:=V
-      .exact _c15 _E 21 C K N H E.1 s V A F x
-      .exact _c15 _E 22 C K N H E.1 P V.1 V.2 A F
-     .obtain V|V:=V
-      .exact _c16 _E 9 C K H.1 E.1 V A F x T
-      .exact _c16 _E 10 C K H.2 E.1 P V.1 V.2 A F
-   .obtain A|A:=A
-    .obtain o|o:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 o B.1 L x
-     .obtain H|H|H:=H
-      .obtain f|f:=lt_or_ge e 1
-       .exact _c16 _E 11 C f K N H E.1 M A F T
-       .obtain O|O:=lt_or_ge ((r-e)/2) 8
-        .exact _c11 _E 4 O N B.1 H M L
-        .obtain c|c|c|c|c:=c
-         .exact _c16 _E 12 C O K B.2 c E.1 M A L T
-         .exact _c16 _E 13 C K xX N c E.1 M A L T
-         .exact _c7 _E 31 N H c
-         .exact _c8 _E 0 N H c.2
-         .obtain Q|Q:=lt_or_ge k 1
-          .obtain W|W:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 1
-           .exact _c16 _E 14 C O Q W B.2 M A G.1 L T
-           .obtain S|S:=lt_or_ge ((r-(2:ℤ)^l-e)/2) 0
-            .exact _c11 _E 8 S H M xW.1 L
-            .exact _c8 _E 3 S f Q y c.2 A xW.2 T
-          .obtain W|W:=lt_or_ge w 0
-           .obtain S|S:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 2
-            .exact _c16 _E 15 C S O Q W K B.2 A G.1 L
-            .obtain m|m:=lt_or_ge ((r-e)/2) 16
-             .exact _c11 _E 10 S m B.1 E.1 M F G.2 L
-             .obtain xb|xb:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 3
-              .exact _c16 _E 16 C m xb Q W K B.2 A G.1 L
-              .obtain xc|xc:=lt_or_ge ((r-e)/2) 24
-               .exact _c11 _E 12 xb xc B.1 E.1 M F G.2 L
-               .obtain xd|xd:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 4
-                .exact _c16 _E 17 C xc xd Q W K B.2 A G.1 L
-                .obtain xe|xe:=lt_or_ge ((r-e)/2) 32
-                 .exact _c11 _E 14 xd xe B.1 E.1 M F G.2 L
-                 .obtain xf|xf:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 5
-                  .exact _c16 _E 18 C xe xf Q W K B.2 A G.1 L
-                  .obtain xg|xg:=lt_or_ge ((r-e)/2) 40
-                   .exact _c11 _E 16 xf xg B.1 E.1 M F G.2 L
-                   .obtain xh|xh:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 6
-                    .exact _c16 _E 19 C xg xh Q W K B.2 A G.1 L
-                    .obtain xi|xi:=lt_or_ge ((r-e)/2) 48
-                     .exact _c11 _E 18 xh xi B.1 E.1 M F G.2 L
-                     .obtain xj|xj:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 7
-                      .exact _c16 _E 20 C xi xj Q W K B.2 A G.1 L
-                      .obtain xk|xk:=lt_or_ge ((r-e)/2) 56
-                       .exact _c11 _E 20 xj xk B.1 E.1 M F G.2 L
-                       .obtain xl|xl:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 8
-                        .exact _c16 _E 21 C xk xl Q W K B.2 A G.1 L
-                        .obtain xm|xm:=lt_or_ge ((r-e)/2) 64
-                         .exact _c11 _E 22 xl xm B.1 E.1 M F G.2 L
-                         .obtain xn|xn:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 9
-                          .exact _c16 _E 22 C xm xn Q W K B.2 A G.1 L
-                          .obtain xo|xo:=lt_or_ge ((r-e)/2) 72
-                           .exact _c11 _E 24 xn xo B.1 E.1 M F G.2 L
-                           .obtain xp|xp:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 10
-                            .exact _c16 _E 23 C xo xp Q W K B.2 A G.1 L
-                            .obtain xq|xq:=lt_or_ge ((r-e)/2) 80
-                             .exact _c11 _E 26 xp xq B.1 E.1 M F G.2 L
-                             .obtain xr|xr:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 11
-                              .exact _c16 _E 24 C xq xr Q W K B.2 A G.1 L
-                              .obtain xs|xs:=lt_or_ge ((r-e)/2) 88
-                               .exact _c11 _E 28 xr xs B.1 E.1 M F G.2 L
-                               .obtain xt|xt:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 12
-                                .exact _c16 _E 25 C xs xt Q W K B.2 A G.1 L
-                                .obtain xu|xu:=lt_or_ge ((r-e)/2) 96
-                                 .exact _c11 _E 30 xt xu B.1 E.1 M F G.2 L
-                                 .obtain xv|xv:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 13
-                                  .exact _c16 _E 26 C xu xv Q W K B.2 A G.1 L
-                                  .obtain xw|xw:=lt_or_ge ((r-e)/2) 104
-                                   .exact _c12 _E 0 xv xw B.1 E.1 M F G.2 L
-                                   .obtain xx|xx:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 14
-                                    .exact _c16 _E 27 C xw xx Q W K B.2 A G.1 L
-                                    .obtain xy|xy:=lt_or_ge ((r-e)/2) 112
-                                     .exact _c12 _E 2 xx xy B.1 E.1 M F G.2 L
-                                     .obtain xz|xz:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 15
-                                      .exact _c16 _E 28 C xy xz Q W K B.2 A G.1 L
-                                      .obtain xA|xA:=lt_or_ge ((r-e)/2) 120
-                                       .exact _c12 _E 4 xz xA B.1 E.1 M F G.2 L
-                                       .obtain xB|xB:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 16
-                                        .exact _c16 _E 29 C xA xB Q W K B.2 A G.1 L
-                                        .obtain xC|xC:=lt_or_ge ((r-e)/2) 128
-                                         .exact _c12 _E 6 xB xC B.1 E.1 M F G.2 L
-                                         .obtain xD|xD:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 17
-                                          .exact _c16 _E 30 C xC xD Q W K B.2 A G.1 L
-                                          .obtain xE|xE:=lt_or_ge ((r-e)/2) 136
-                                           .exact _c12 _E 8 xD xE B.1 E.1 M F G.2 L
-                                           .obtain xF|xF:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 18
-                                            .exact _c16 _E 31 C xE xF Q W K B.2 A G.1 L
-                                            .obtain xG|xG:=lt_or_ge ((r-e)/2) 144
-                                             .exact _c12 _E 10 xF xG B.1 E.1 M F G.2 L
-                                             .obtain xH|xH:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 19
-                                              .exact _c17 _E 0 C xG xH Q W K B.2 A G.1 L
-                                              .obtain xI|xI:=lt_or_ge ((r-e)/2) 152
-                                               .exact _c12 _E 12 xH xI B.1 E.1 M F G.2 L
-                                               .obtain xJ|xJ:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 20
-                                                .exact _c17 _E 1 C xI xJ Q W K B.2 A G.1 L
-                                                .obtain xK|xK:=lt_or_ge ((r-e)/2) 160
-                                                 .exact _c12 _E 14 xJ xK B.1 E.1 M F G.2 L
-                                                 .obtain xL|xL:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 21
-                                                  .exact _c17 _E 2 C xK xL Q W K B.2 A G.1 L
-                                                  .obtain xM|xM:=lt_or_ge ((r-e)/2) 168
-                                                   .exact _c12 _E 16 xL xM B.1 E.1 M F G.2 L
-                                                   .obtain xN|xN:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 22
-                                                    .exact _c17 _E 3 C xM xN Q W K B.2 A G.1 L
-                                                    .obtain xO|xO:=lt_or_ge ((r-e)/2) 176
-                                                     .exact _c12 _E 18 xN xO B.1 E.1 M F G.2 L
-                                                     .obtain xP|xP:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 23
-                                                      .exact _c17 _E 4 C xO xP Q W K B.2 A G.1 L
-                                                      .obtain xQ|xQ:=lt_or_ge ((r-e)/2) 184
-                                                       .exact _c12 _E 20 xP xQ B.1 E.1 M F G.2 L
-                                                       .obtain xR|xR:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 24
-                                                        .exact _c17 _E 5 C xQ xR Q W K B.2 A G.1 L
-                                                        .obtain xS|xS:=lt_or_ge ((r-e)/2) 192
-                                                         .exact _c12 _E 22 xR xS B.1 E.1 M F G.2 L
-                                                         .obtain xT|xT:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 25
-                                                          .exact _c17 _E 6 C xS xT Q W K B.2 A G.1 L
-                                                          .obtain xU|xU:=lt_or_ge ((r-e)/2) 200
-                                                           .exact _c12 _E 24 xT xU B.1 E.1 M F G.2 L
-                                                           .obtain xV|xV:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 26
-                                                            .exact _c17 _E 7 C xU xV Q W K B.2 A G.1 L
-                                                            .exact _c17 _E 8 C xV Q K E.1 M A F G.2 L
-           .exact _c17 _E 9 C O Q W K B.2 E.1 A F L
-      .exact _c15 _E 30 C K N H E.1 s A F L x
-      .obtain f|f:=lt_or_ge e 1
-       .exact _c17 _E 10 C f K E.1 M A F x T
-       .obtain O|O:=lt_or_ge k 1
-        .exact _c2 _E 17 o f O y B.2 H.2 A T
-        .exact _c17 _E 11 C o O K B.2 H.2 E.1 A F L
-    .obtain V|V:=V
-     .exact _c17 _E 12 C K E.1 M V A F x T
-     .obtain H|H|H:=H
-      .obtain f|f:=lt_or_ge i 1
-       .obtain U|U|U:=U
-        .exact _c17 _E 13 C K N H E.1 M U A F T
-        .exact _c17 _E 14 C f N H E.1 M U A F T
-        .obtain xZ|xZ:=lt_or_ge v 1
-         .exact _c17 _E 15 C xZ K N H E.1 V.2 U A F
-         .obtain Q|Q:=lt_or_ge ((r-e)/2) 9
-          .exact _c13 _E 2 Q N B.1 H U A
-          .obtain c|c|c|c|c:=c
-           .exact _c17 _E 16 C Q K B.2 c E.1 P U A T
-           .exact _c17 _E 17 C K xX N c E.1 P U A T
-           .exact _c7 _E 31 N H c
-           .exact _c8 _E 0 N H c.2
-           .obtain S|S:=lt_or_ge k 2
-            .exact _c13 _E 5 S f xZ U T
-            .obtain m|m:=lt_or_ge w 0
-             .obtain xb|xb:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 2
-              .exact _c17 _E 18 C S m xb Q K B.2 P A G.1
-              .obtain xc|xc:=lt_or_ge ((r-e)/2) 17
-               .exact _c13 _E 7 xb xc B.1 E.1 U A F G.2
-               .obtain xd|xd:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 3
-                .exact _c17 _E 19 C S m xc xd K B.2 P A G.1
-                .obtain xe|xe:=lt_or_ge ((r-e)/2) 25
-                 .exact _c13 _E 9 xd xe B.1 E.1 U A F G.2
-                 .obtain xf|xf:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 4
-                  .exact _c17 _E 20 C S m xe xf K B.2 P A G.1
-                  .obtain xg|xg:=lt_or_ge ((r-e)/2) 33
-                   .exact _c13 _E 11 xf xg B.1 E.1 U A F G.2
-                   .obtain xh|xh:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 5
-                    .exact _c17 _E 21 C S m xg xh K B.2 P A G.1
-                    .obtain xi|xi:=lt_or_ge ((r-e)/2) 41
-                     .exact _c13 _E 13 xh xi B.1 E.1 U A F G.2
-                     .obtain xj|xj:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 6
-                      .exact _c17 _E 22 C S m xi xj K B.2 P A G.1
-                      .obtain xk|xk:=lt_or_ge ((r-e)/2) 49
-                       .exact _c13 _E 15 xj xk B.1 E.1 U A F G.2
-                       .obtain xl|xl:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 7
-                        .exact _c17 _E 23 C S m xk xl K B.2 P A G.1
-                        .obtain xm|xm:=lt_or_ge ((r-e)/2) 57
-                         .exact _c13 _E 17 xl xm B.1 E.1 U A F G.2
-                         .obtain xn|xn:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 8
-                          .exact _c17 _E 24 C S m xm xn K B.2 P A G.1
-                          .obtain xo|xo:=lt_or_ge ((r-e)/2) 65
-                           .exact _c13 _E 19 xn xo B.1 E.1 U A F G.2
-                           .obtain xp|xp:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 9
-                            .exact _c17 _E 25 C S m xo xp K B.2 P A G.1
-                            .obtain xq|xq:=lt_or_ge ((r-e)/2) 73
-                             .exact _c13 _E 21 xp xq B.1 E.1 U A F G.2
-                             .obtain xr|xr:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 10
-                              .exact _c17 _E 26 C S m xq xr K B.2 P A G.1
-                              .obtain xs|xs:=lt_or_ge ((r-e)/2) 81
-                               .exact _c13 _E 23 xr xs B.1 E.1 U A F G.2
-                               .obtain xt|xt:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 11
-                                .exact _c17 _E 27 C S m xs xt K B.2 P A G.1
-                                .obtain xu|xu:=lt_or_ge ((r-e)/2) 89
-                                 .exact _c13 _E 25 xt xu B.1 E.1 U A F G.2
-                                 .obtain xv|xv:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 12
-                                  .exact _c17 _E 28 C S m xu xv K B.2 P A G.1
-                                  .obtain xw|xw:=lt_or_ge ((r-e)/2) 97
-                                   .exact _c13 _E 27 xv xw B.1 E.1 U A F G.2
-                                   .obtain xx|xx:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 13
-                                    .exact _c17 _E 29 C S m xw xx K B.2 P A G.1
-                                    .obtain xy|xy:=lt_or_ge ((r-e)/2) 105
-                                     .exact _c13 _E 29 xx xy B.1 E.1 U A F G.2
-                                     .obtain xz|xz:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 14
-                                      .exact _c17 _E 30 C S m xy xz K B.2 P A G.1
-                                      .obtain xA|xA:=lt_or_ge ((r-e)/2) 113
-                                       .exact _c13 _E 31 xz xA B.1 E.1 U A F G.2
-                                       .obtain xB|xB:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 15
-                                        .exact _c17 _E 31 C S m xA xB K B.2 P A G.1
-                                        .obtain xC|xC:=lt_or_ge ((r-e)/2) 121
-                                         .exact _c14 _E 1 xB xC B.1 E.1 U A F G.2
-                                         .obtain xD|xD:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 16
-                                          .exact _c18 _E 0 C S m xC xD K B.2 P A G.1
-                                          .obtain xE|xE:=lt_or_ge ((r-e)/2) 129
-                                           .exact _c14 _E 3 xD xE B.1 E.1 U A F G.2
-                                           .obtain xF|xF:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 17
-                                            .exact _c18 _E 1 C S m xE xF K B.2 P A G.1
-                                            .obtain xG|xG:=lt_or_ge ((r-e)/2) 137
-                                             .exact _c14 _E 5 xF xG B.1 E.1 U A F G.2
-                                             .obtain xH|xH:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 18
-                                              .exact _c18 _E 2 C S m xG xH K B.2 P A G.1
-                                              .obtain xI|xI:=lt_or_ge ((r-e)/2) 145
-                                               .exact _c14 _E 7 xH xI B.1 E.1 U A F G.2
-                                               .obtain xJ|xJ:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 19
-                                                .exact _c18 _E 3 C S m xI xJ K B.2 P A G.1
-                                                .obtain xK|xK:=lt_or_ge ((r-e)/2) 153
-                                                 .exact _c14 _E 9 xJ xK B.1 E.1 U A F G.2
-                                                 .obtain xL|xL:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 20
-                                                  .exact _c18 _E 4 C S m xK xL K B.2 P A G.1
-                                                  .obtain xM|xM:=lt_or_ge ((r-e)/2) 161
-                                                   .exact _c14 _E 11 xL xM B.1 E.1 U A F G.2
-                                                   .obtain xN|xN:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 21
-                                                    .exact _c18 _E 5 C S m xM xN K B.2 P A G.1
-                                                    .obtain xO|xO:=lt_or_ge ((r-e)/2) 169
-                                                     .exact _c14 _E 13 xN xO B.1 E.1 U A F G.2
-                                                     .obtain xP|xP:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 22
-                                                      .exact _c18 _E 6 C S m xO xP K B.2 P A G.1
-                                                      .obtain xQ|xQ:=lt_or_ge ((r-e)/2) 177
-                                                       .exact _c14 _E 15 xP xQ B.1 E.1 U A F G.2
-                                                       .obtain xR|xR:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 23
-                                                        .exact _c18 _E 7 C S m xQ xR K B.2 P A G.1
-                                                        .obtain xS|xS:=lt_or_ge ((r-e)/2) 185
-                                                         .exact _c14 _E 17 xR xS B.1 E.1 U A F G.2
-                                                         .obtain xT|xT:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 24
-                                                          .exact _c18 _E 8 C S m xS xT K B.2 P A G.1
-                                                          .obtain xU|xU:=lt_or_ge ((r-e)/2) 193
-                                                           .exact _c14 _E 19 xT xU B.1 E.1 U A F G.2
-                                                           .obtain xV|xV:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 25
-                                                            .exact _c18 _E 9 C S m xU xV K B.2 P A G.1
-                                                            .obtain ya|ya:=lt_or_ge ((r-e)/2) 201
-                                                             .exact _c14 _E 21 xV ya B.1 E.1 U A F G.2
-                                                             .obtain yb|yb:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 26
-                                                              .exact _c18 _E 10 C S m ya yb K B.2 P A G.1
-                                                              .exact _c18 _E 11 C S yb K E.1 P U A F G.2
-             .exact _c18 _E 12 C S m Q B.2 E.1 P A F T
-       .exact _c18 _E 13 C f N H E.1 P M V.2 A F
-      .exact _c18 _E 14 C K N H E.1 P V.1 V.2 A F
-      .exact _c18 _E 15 C K H.2 E.1 P V.1 V.2 A F
+  have C:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2500)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 26 (_FB 13 (_FB 6 (_FB 3 (_FY 0 _ff26 _ff6 _ff7) (_FY 3 (_FR _rJ) _ff16 _ff27)) (_FB 9 (_FY 6 (_FR _rv) (_FR _rT) _ff18) (_FQ 9 _ff0 _ff3 _ff17 _ff33))) (_FB 19 (_FB 16 (_FY 13 _ff2 _ff1 _ff31) (_FY 16 _ff19 _ff42 _ff40)) (_FB 22 (_FY 19 _ff14 _ff10 (_FR _reG)) (_FQ 22 (_FR _reH) _ff4 _ff11 _ff8)))) (_FD 11 (_FC 0x1a7da6dbbeb0294fc1dda0660d10a683c5c8a6dbbeb99637070a308178fa1fac9fb19dc03146081a7a2adc7eb3b0cf500c619a7a262cec33d47bf9c38ec1c30c004342610039a08e8010e0790763c5972e6db90fe53791270294fc1ca80c7280086c2c1d10801cd87506b249cb9b39cd0670586190631f4c78b874ec31ebc151860001a6b1f4c78b414927305c893417e0529f83a22d9f81872800874bc008703c24111023d11083b1f4fd120e4499b664e1f952f0c61d876111ca11083b1f4fd15be8294fe449c0a53f072a031ca11083b1e2c8bf29bc967224cdb322afb9178630d33b029050010d858bffe8a7f2e0c8a3064518040689c200494000689c0069f694fefac0a53f0776819834429a0f172294fefae658dc1c28c2001921034f47a97063dfda2e760eeea33068a504005690763c5972e53f90fe53791270294fc1ca80c7280086c2c04508083b1f4fd11266d98f5e455f952f0c61a676051ca0801250001a2700014) (_FD 5 (_FC 0x10ade32292b6fa660eea59b814328400324208f47ebcd6df4cc1dd4b3702865040056a925cb94de4adbe9983ba966e0510a0021b0b0114205c487e6b6fa660eea59b814328200494000689c00) (_FD 0 (_FK 9 26 0 (_FC 0x125) (_FC 0xb905287d06f21fc031460474008703d492e5ca6f1e2c8abb7d3307752cdc0a29400436160e8840b8dbb14fca1f21fc031465c50f8f166d5973e49b80630c00e81a0e97805a320364e00e8190e97805a300364e00e8180e97805a2e0364e00e8170e97805a2c0364e00e8160e97805a2a0364e00e8150e97805a280364e00e8140e97805a260364e00e8130e97805a240364e00e8120e97805a220364e00e8110e97805a200364e00e8100e97805a1e0364e00e80f0e97805a1c0364e00e80e0e97805a1a0364e00e80d0e97805a180364e00e80c0e97805a160364e00e80b0e97805a140364e00e80a0e97805a120364e00e8090e97805a100364e00e8080e97805a0e0364e00e8070e97805a0c0364e00e8060e97805a0a0364e00e8050e97805a080364e00e8040e97805a060364e00e8030e97805a040364e00e8020e978000d03c3a753924e5cd99de83382c30c7518fa637d82a18c00036d63e98a7e4938f1660b912682fc0a53f07445b3f030e50010e978010e07848222047a222e243c9071e2c9c3ead1b846df4cc1c294222e2b7c53f229edf4cc1d948bc1621422105e363921e3e381620c020364ea4921e6bbe6b6fa660eea59b814428008682c20)) (_FC 0x10ac7a3f589a33b80620c1034243cebf210cf52adc7eb00c719a1b764f192ce4cdbeb0294fc1dda0660d18a141d0732e7c99b21ec93700c6180210341b2f00c4648709c0210321b2f00c4608709c0210301b2f00c45c8709c02102e1b2f00c4588709c02102c1b2f00c4548709c02102a1b2f00c4508709c0210281b2f00c44c8709c0210261b2f00c4488709c0210241b2f00c4448709c0210221b2f00c4408709c0210201b2f00c43c8709c02101e1b2f00c4388709c02101c1b2f00c4348709c02101a1b2f00c4308709c0210181b2f00c42c8709c0210161b2f00c4288709c0210141b2f00c4248709c0210121b2f00c4208709c0210101b2f00c41c8709c02100e1b2f00c4188709c02100c1b2f00c4148709c02100a1b2f00c4108709c0210081b2f00c40c8709c0210061b2f00c4088709c0210041b2f0001a07262cbfb265cb9b03c418010743c24111023d1123d1fac9072e6c9c3ead1b8463ad3b078a508828395be4f192ce453e522f07dbe9983852844277c7d243c7c703c418048709e3d3afcec73d4bf700c5180086c5da121e43d90867a93163dfce1c760e1c60f23d272f35b7d3307752cdc0a1941e0010d0984178c8a3c591576fa660eea59b81442840)))) ⟨⟨⟨⟨A,⟨B.1,B.2⟩⟩,⟨C,⟨E.1,F⟩⟩⟩,⟨⟨G.1,⟨G.2,H⟩⟩,⟨⟨K,L⟩,⟨M,N⟩⟩⟩⟩,⟨⟨⟨P,⟨T,U⟩⟩,⟨V,⟨(Or.imp id (Or.imp id (Or.imp id (Or.imp (fun p=>⟨(fun _=>trivial) p.1,p.2⟩) (fun p=>⟨(fun _=>trivial) p.1,p.2⟩))))) c,q⟩⟩⟩,⟨⟨s,⟨x,xW.1⟩⟩,⟨⟨xW.2,xX⟩,⟨xa,y⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have B:0 <= i:=ii
-  have L:i+v <= 1:=iv
-  have C:e <= 1:=eu
-  have M:0 <= k+i:=_elKI ki
-  have E:4*v-3*i <= 2*k-w:=_elSO so bn
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:16 <= ((2:ℤ)^l):=lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have N:v <= e:=_elVE ii iv vn en ve
-  have O:g <= r:=gr
-  have A:5*g <= 4*r \/ 2*g <= w+r:=fd
+ ·have B:0 ≤ i:=ii
+  have L:i+v ≤ 1:=iv
+  have C:e ≤ 1:=eu
+  have M:0 ≤ k+i:=_elKI ki
+  have E:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:16 ≤ ((2:ℤ)^l):=lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have N:v ≤ e:=_elVE ii iv vn en ve
+  have O:g ≤ r:=gr
+  have A:5*g ≤ 4*r ∨ 2*g ≤ w+r:=fd
   by_contra! hn
-  have K:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2500)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c18 _E 16 K B F G H L A C M E
-  .exact _c18 _E 17 K B F G H N O A C E
- .have N:0 <= i:=ii
-  have c:0 <= v:=vn
-  have T:i+v <= 1:=iv
-  have B:e <= 1:=eu
-  have f:0 <= r:=rn
-  have G:4*v-3*i <= 2*k-w:=_elSO so bn
-  have E:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have m:v <= e:=_elVE ii iv vn en ve
-  have C:k <= r-w /\ r-w <= k:=_elEq' kn
-  have O:g-((2:ℤ)^l*D) <= r+i:=lg
-  have M:v <= 0 \/ 2 <= r:=_elVR ii iv vn vr
-  have H:g-((2:ℤ)^l*D) <= 16*((g-(2:ℤ)^l*D)/16) /\ 16*((g-(2:ℤ)^l*D)/16) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have K:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2500)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn;omega
+  exact _fT _E 12 (_FB 6 (_FB 3 (_FY 0 _ff37 _ff0 _ff3) (_FY 3 _ff1 _ff4 _ff33)) (_FB 9 (_FY 6 _ff5 (_FR _rJ) _ff2) (_FY 9 _ff11 _ff9 _ff21))) (_FC 0xcd) ⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F,G⟩⟩⟩,⟨⟨H,⟨K,L⟩⟩,⟨M,⟨N,O⟩⟩⟩⟩ (by decide +kernel)
+ ·have N:0 ≤ i:=ii
+  have c:0 ≤ v:=vn
+  have T:i+v ≤ 1:=iv
+  have B:e ≤ 1:=eu
+  have f:0 ≤ r:=rn
+  have G:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have E:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have m:v ≤ e:=_elVE ii iv vn en ve
+  have C:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have O:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have M:v ≤ 0 ∨ 2 ≤ r:=_elVR ii iv vn vr
+  have H:g-((2:ℤ)^l*D) ≤ 16*((g-(2:ℤ)^l*D)/16) ∧ 16*((g-(2:ℤ)^l*D)/16) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
   by_contra! hn
-  have K:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2500)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn;omega
-  obtain Q|Q:=lt_or_ge ((r-e)/2) 0
-  .exact _c0 _E 0 Q E.1 B f
-  .obtain U|U:=lt_or_ge e 1
-   .exact _c18 _E 18 K U N m C.2 O f G
-   .obtain V|V:=lt_or_ge k 0
-    .exact _c1 _E 4 Q U V c E.2 T C.2 G
-    .obtain M|M:=M
-     .obtain L|L:=lt_or_ge i 1
-      .obtain A|A:=lt_or_ge k 1
-       .exact _c1 _E 5 Q U L A c E.2 C.2 G
-       .obtain F|F:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 1
-        .exact _c18 _E 19 K Q A F N E.2 C.1 M H.1 B
-        .exact _c18 _E 20 K F N C.2 O M H.2 B G
-      .obtain A|A:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 1
-       .exact _c18 _E 21 K Q V L A E.2 C.1 M H.1 B
-       .exact _c18 _E 22 K L A C.2 O M H.2 B G
-     .obtain L|L:=lt_or_ge i 1
-      .obtain A|A:=lt_or_ge ((r-e)/2) 1
-       .exact _c1 _E 10 A E.1 M B
-       .obtain F|F:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 1
-        .obtain S|S:=lt_or_ge v 1
-         .exact _c18 _E 23 K A F S N E.2 C.2 H.1 B G
-         .obtain P|P:=lt_or_ge k 3
-          .exact _c18 _E 24 U L A S P E.2 C.2 G
-          .exact _c18 _E 25 K A F P N E.2 T C.1 H.1 B
-        .obtain S|S:=lt_or_ge v 1
-         .exact _c18 _E 26 K F S N C.2 O H.2 B G
-         .obtain P|P:=lt_or_ge ((r-e)/2) 8
-          .exact _c18 _E 27 L F P E.1 O H.2 B
-          .obtain W|W:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 2
-           .exact _c18 _E 28 K P W N E.2 T C.2 H.1 B G
-           .exact _c18 _E 29 K W N m C.2 O H.2 B G
-      .obtain A|A:=lt_or_ge ((r-e)/2) 1
-       .exact _c1 _E 10 A E.1 M B
-       .obtain F|F:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 1
-        .exact _c18 _E 30 K L A F E.2 T C.2 H.1 B G
-        .exact _c18 _E 31 K L F T C.2 O H.2 B G
- .have step2:0 <= (2:ℤ)^l*D \/ k-r+w <= 1*(2:ℤ)^l \/ 3*(2:ℤ)^l <= k-r+w:=by
+  have K:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2500)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn;omega
+  exact _fT _E 16 (_FW 0 _ff3 _ff35 _ff28 _ff6 _ff7 _ff1 (_FR _rv) (_FR _rT) (_FR _rJ) _ff32 _ff0 _ff29 _ff2 _ff8 _ff10 _ff9) (_FC 0x42f957e563a0af28c75a760b141029442f957e563967e3e7a0a63fd93562822df4cc0a414004245e67b97a04843001089390be441939676bca31d69d82c5040a510bf009da659f8f9e3fd93562822df4cc0a394008205e67b983e5e9b8e57181628c020224e42f9106427983f28c75a760b1410294004222e42fc0248f8f9e56b91d65239356041031b8e48f929e5b98ce650b82230c00c2a1e42f910648f8f9e56b92963fd93562822df4cc0a414004282e004265e4e997a048430010913801080990be45ba0f6433ca31d69d82c5040a510be45b9b7e3e7a0ee4e3948e433935604123001089790bf24a0f728c75a760b141021442fc926df8f9e83b938e52393560410300108979b866df98665218ce650b82230c004241e0042626121b867679b7e6198ce650b82230c000241e4418f7653193963fd9d97d4b3705dbe99814628008442d28b2f40e0860001027) ⟨⟨⟨⟨B,C.1⟩,⟨C.2,E.1⟩⟩,⟨⟨E.2,G⟩,⟨H.1,H.2⟩⟩⟩,⟨⟨⟨K,M⟩,⟨N,O⟩⟩,⟨⟨T,c⟩,⟨f,m⟩⟩⟩⟩ (by decide +kernel)
+ ·have step2:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 1*(2:ℤ)^l ∨ 3*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 1 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 0 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 0 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step4:0 <= (2:ℤ)^l*D \/ k-r+w <= 3*(2:ℤ)^l \/ 5*(2:ℤ)^l <= k-r+w:=by
+  have step4:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 3*(2:ℤ)^l ∨ 5*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 2 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 1 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 1 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step6:0 <= (2:ℤ)^l*D \/ k-r+w <= 5*(2:ℤ)^l \/ 7*(2:ℤ)^l <= k-r+w:=by
+  have step6:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 5*(2:ℤ)^l ∨ 7*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 3 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 2 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 2 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step8:0 <= (2:ℤ)^l*D \/ k-r+w <= 7*(2:ℤ)^l \/ 9*(2:ℤ)^l <= k-r+w:=by
+  have step8:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 7*(2:ℤ)^l ∨ 9*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 4 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 3 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 3 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step10:0 <= (2:ℤ)^l*D \/ k-r+w <= 9*(2:ℤ)^l \/ 11*(2:ℤ)^l <= k-r+w:=by
+  have step10:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 9*(2:ℤ)^l ∨ 11*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 5 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 4 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 4 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step12:0 <= (2:ℤ)^l*D \/ k-r+w <= 11*(2:ℤ)^l \/ 13*(2:ℤ)^l <= k-r+w:=by
+  have step12:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 11*(2:ℤ)^l ∨ 13*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 6 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 5 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 5 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step14:0 <= (2:ℤ)^l*D \/ k-r+w <= 13*(2:ℤ)^l \/ 15*(2:ℤ)^l <= k-r+w:=by
+  have step14:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 13*(2:ℤ)^l ∨ 15*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 7 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 6 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 6 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step16:0 <= (2:ℤ)^l*D \/ k-r+w <= 15*(2:ℤ)^l \/ 17*(2:ℤ)^l <= k-r+w:=by
+  have step16:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 15*(2:ℤ)^l ∨ 17*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 8 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 7 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 7 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have gap75:g <= 8*(2:ℤ)^l \/ 16*(2:ℤ)^l <= g:=by
+  have gap75:g ≤ 8*(2:ℤ)^l ∨ 16*(2:ℤ)^l ≤ g:=by
     rcases le_or_gt g (8*(2:ℤ)^l) with e0|e0
-    .exact Or.inl e0
+    ·exact Or.inl e0
     right
     have v75:=Int.le_of_dvd (sub_pos.mpr e0) (dvd_sub gg dvd_rfl)
     omega
-  have C:0 <= i:=ii
-  have N:i+v <= 1:=iv
-  have E:e <= 1:=eu
-  have O:4*v-3*i <= 2*k-w:=_elSO so bn
-  have P:0 <= a:=an
-  have K:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have F:16 <= ((2:ℤ)^l):=lh
-  have Q:8*((2:ℤ)^l) <= g:=upp
-  have L:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have M:w <= 2*r+i-4*v:=wv
-  have S:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have G:v <= 0 \/ a <= 1 /\ 1 <= a:=_elVA ii iv vn va
-  have A:0 <= ((2:ℤ)^l*D) \/ k-r+w <= 9*((2:ℤ)^l) \/ 11*((2:ℤ)^l) <= k-r+w:=by clear * - step10 ii iv vn eu en;omega
-  have B:g <= 8*((2:ℤ)^l) \/ 16*((2:ℤ)^l) <= g:=by clear * - gap75 ii iv vn eu en;omega
+  have C:0 ≤ i:=ii
+  have N:i+v ≤ 1:=iv
+  have E:e ≤ 1:=eu
+  have O:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have P:0 ≤ a:=an
+  have K:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have F:16 ≤ ((2:ℤ)^l):=lh
+  have Q:8*((2:ℤ)^l) ≤ g:=upp
+  have L:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have M:w ≤ 2*r+i-4*v:=wv
+  have S:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have G:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a:=_elVA ii iv vn va
+  have A:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ 9*((2:ℤ)^l) ∨ 11*((2:ℤ)^l) ≤ k-r+w:=by clear * - step10 ii iv vn eu en;omega
+  have B:g ≤ 8*((2:ℤ)^l) ∨ 16*((2:ℤ)^l) ≤ g:=by clear * - gap75 ii iv vn eu en;omega
   by_contra! hn
-  have H:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2500)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn;omega
-  obtain A|A|A:=A
-  .exact _c19 _E 0 H C P F Q N L.2 M A E O
-  .exact _c19 _E 1 H C P K F Q N L.2 A E O
-  .obtain B|B:=B
-   .obtain G|G:=G
-    .exact _c19 _E 2 H C K F M S G A B E
-    .exact _c19 _E 3 H C K F L.1 M S G.1 A B E
-   .exact _c19 _E 4 H C P K F N L.2 M B E O
+  have H:1+(2501)*k+(2505)*r+(-4999)*e+(-441)*w+(-2500)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn;omega
+  exact _fT _E 16 (_FB 8 (_FB 4 (_FQ 0 _ff80 _ff81 _ff0 _ff3) (_FB 6 _ft9 (_FP 6 (_FR _rJ) _ff4))) _ft10) (_FC 0x59) ⟨⟨⟨⟨A,B⟩,⟨C,E⟩⟩,⟨⟨F,(Or.imp id (fun p=>⟨p.1,(fun _=>trivial) p.2⟩)) G⟩,⟨H,K⟩⟩⟩,⟨⟨⟨L.1,L.2⟩,⟨M,N⟩⟩,⟨⟨O,P⟩,⟨Q,S⟩⟩⟩⟩ (by decide +kernel)
+
 def T75L118 : ueU := ⟨2501,2505,1,-500,-2499,3002,-9999,2500,0⟩
-theorem T75gL118 {j l:ℕ} (lj:l+3 <= j) (hl:l=3) : T75L118.Good72 0 j l := by
+theorem T75gL118 {j l:ℕ} (lj:l+3 ≤ j) (hl:l=3) : T75L118.Good72 0 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,0,0,a,0,0,0,g / 64,0,0,0,(k - r + w) / 8,0,0,0,(g - (2 ^ l * D)) / 8,0,0,(k - r + w - 8) / 16]
@@ -3272,7 +2413,7 @@ theorem T75gL118 {j l:ℕ} (lj:l+3 <= j) (hl:l=3) : T75L118.Good72 0 j l := by
  have gd:64∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=8:=by rw[hl];decide
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
@@ -3283,247 +2424,91 @@ theorem T75gL118 {j l:ℕ} (lj:l+3 <= j) (hl:l=3) : T75L118.Good72 0 j l := by
  simp only [ueU.value,T75L118,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have N:0 <= i:=ii
-  have s:0 <= v:=vn
-  have L:i+v <= 1:=iv
-  have C:0 <= e:=en
-  have x:e <= 1:=eu
-  have U:0 <= r:=rn
-  have V:0 <= k+i:=_elKI ki
-  have M:4*v-3*i <= 2*k-w:=_elSO so bn
-  have m:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have H:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have T:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have A:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have O:0 <= ((2:ℤ)^l*D) \/ k-r+w <= -3*((2:ℤ)^l) \/ 3*((2:ℤ)^l) <= k-r+w \/ k-r+w <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= -((2:ℤ)^l) /\ -((2:ℤ)^l) <= k-r+w:=_elMov mov
-  have E:g <= 0 /\ 0 <= g:=_elEq' g0
-  have f:w <= r+i:=wi
-  have K:0 <= w \/ -w <= k:=_elZero zero
-  have B:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have Q:v <= 0 \/ 0 <= w \/ 1-w <= k:=_elZ3b ii iv vn z3
-  have S:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have G:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have P:0 <= ((2:ℤ)^l*D) \/ k-r+w-8 <= 2*8*((k-r+w-8)/16) /\ 2*8*((k-r+w-8)/16) <= k-r+w-8:=_elPar parity lh
+  have N:0 ≤ i:=ii
+  have s:0 ≤ v:=vn
+  have L:i+v ≤ 1:=iv
+  have C:0 ≤ e:=en
+  have x:e ≤ 1:=eu
+  have U:0 ≤ r:=rn
+  have V:0 ≤ k+i:=_elKI ki
+  have M:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have m:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have H:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have T:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have A:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have O:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ -3*((2:ℤ)^l) ∨ 3*((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ -((2:ℤ)^l) ∧ -((2:ℤ)^l) ≤ k-r+w:=_elMov mov
+  have E:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have f:w ≤ r+i:=wi
+  have K:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have B:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have Q:v ≤ 0 ∨ 0 ≤ w ∨ 1-w ≤ k:=_elZ3b ii iv vn z3
+  have S:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have G:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have P:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-8 ≤ 2*8*((k-r+w-8)/16) ∧ 2*8*((k-r+w-8)/16) ≤ k-r+w-8:=_elPar parity lh
   by_contra! hn
-  have F:1+(2501)*k+(2505)*r+(1)*e+(-500)*w+(-2499)*g+(3002)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn g0;omega
-  obtain K|K:=K
-  .obtain P|P:=P
-   .obtain A|A|A:=A
-    .exact _c19 _E 5 F H.1 A E.1 L K C P V M
-    .exact _c19 _E 6 F N H.1 A E.1 L f K C P
-    .obtain B|B:=B
-     .exact _c19 _E 7 F A.2 E.1 K B C P U M
-     .exact _c19 _E 8 F A.1 E.1 L K B.1 C P M
-   .obtain G|G:=G
-    .obtain A|A|A:=A
-     .exact _c19 _E 9 F H.1 A E.1 L K G C V M
-     .obtain B|B:=B
-      .exact _c19 _E 10 F H.1 A E.1 f K B G C U
-      .exact _c19 _E 11 F N H.1 A E.1 L B.1 B.2 G C
-     .obtain B|B:=B
-      .exact _c19 _E 12 F N E.1 f B G C U M
-      .exact _c19 _E 13 F A.1 E.1 L K B.1 G C M
-    .obtain A|A|A:=A
-     .obtain W|W:=lt_or_ge ((r-e)/2) 4
-      .obtain S|S:=S
-       .exact _c19 _E 14 W s H.1 T.1 A K S x V
-       .exact _c19 _E 15 W s H.1 T.1 A L K S V
-      .obtain O|O|O|O|O:=O
-       .exact _c19 _E 16 F W H.1 T.2 A O E.1 L K C M
-       .exact _c19 _E 17 F m H.1 O E.1 L K C V M
-       .exact _c19 _E 18 H.1 A O
-       .exact _c19 _E 19 H.1 A O.2
-       .obtain B|B:=B
-        .exact _c19 _E 20 F W m H.2 T.2 E.1 K B G C V
-        .obtain c|c:=lt_or_ge i 1
-         .exact _c19 _E 21 F W c T.2 E.1 K G C V M
-         .exact _c19 _E 22 F W c m H.2 T.2 O.2 E.1 L B.2 C
-     .exact _c19 _E 23 F N H.1 A E.1 L f K G C
-     .obtain B|B:=B
-      .exact _c19 _E 24 F A.2 E.1 K B G C U M
-      .exact _c19 _E 25 F A.2 E.1 L K B.1 G C M
-  .obtain G|G:=G
-   .obtain P|P:=P
-    .obtain B|B:=B
-     .exact _c19 _E 26 F N E.1 K B C P U M
-     .exact _c19 _E 27 F N E.1 L B.1 B.2 G C M
-    .obtain A|A|A:=A
-     .exact _c19 _E 28 F N H.1 A E.1 L K G C M
-     .obtain B|B:=B
-      .exact _c19 _E 29 F N H.1 A E.1 f B G C U
-      .exact _c19 _E 11 F N H.1 A E.1 L B.1 B.2 G C
-     .obtain B|B:=B
-      .exact _c19 _E 12 F N E.1 f B G C U M
-      .exact _c19 _E 30 F N A.2 E.1 L B.1 B.2 G C
-   .obtain B|B:=B
-    .exact _c19 _E 31 F N E.1 K B G C U M
-    .obtain P|P:=P
-     .obtain A|A|A:=A
-      .exact _c20 _E 0 F N H.1 A E.1 L K C P M
-      .exact _c20 _E 1 F N H.1 A E.1 L B.1 B.2 G C
-      .exact _c20 _E 2 F N A.2 E.1 L B.1 B.2 C P
-     .obtain A|A|A:=A
-      .obtain q|q:=lt_or_ge i 1
-       .obtain Q|Q|Q:=Q
-        .exact _c20 _E 3 F N H.1 A E.1 K Q G C M
-        .exact _c20 _E 4 F q H.1 A E.1 K Q G C M
-        .obtain c|c:=lt_or_ge v 1
-         .exact _c20 _E 5 F c N H.1 A E.1 B.2 Q G C
-         .obtain o|o:=lt_or_ge ((r-e)/2) 5
-          .obtain S|S:=S
-           .exact _c20 _E 6 c N S
-           .exact _c20 _E 7 o H.1 T.1 A Q S
-          .obtain O|O|O|O|O:=O
-           .exact _c20 _E 8 F o N T.2 O E.1 L Q C M
-           .exact _c20 _E 9 F N m H.1 O E.1 L Q C M
-           .exact _c19 _E 18 H.1 A O
-           .exact _c19 _E 19 H.1 A O.2
-           .exact _c20 _E 10 F o N m H.2 T.2 O.2 E.1 L C M
-       .exact _c20 _E 11 F q H.1 A E.1 L K B.2 G C
-      .exact _c20 _E 1 F N H.1 A E.1 L B.1 B.2 G C
-      .exact _c20 _E 12 F N A.2 E.1 L B.1 B.2 G C
+  have F:1+(2501)*k+(2505)*r+(1)*e+(-500)*w+(-2499)*g+(3002)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 24 (_FB 12 (_FB 6 (_FB 3 (_FY 0 _ff18 _ff19 _ff15) (_FY 3 _ff16 (_FR _rba) _ff27)) (_FB 9 (_FY 6 _ff30 _ff43 _ff17) (_FY 9 _ff2 _ff1 _ff0))) (_FB 18 (_FB 15 (_FY 12 _ff42 _ff20 _ff31) (_FY 15 _ff26 _ff6 _ff7)) (_FB 21 (_FY 18 _ff10 _ff11 _ff14) (_FY 21 _ff4 _ff8 _ff3)))) (_FC 0xe8a9f27fc87f1443580830c0ec80076d93fe431967640b8322dc86b010819453b8c5146e47d904e773ddc2f865dc198287282750c02710c2311451b94b6947c66e760eead1b8305283051450f6647d904e773ddc2f075dc198286283028ac863206cdcf1e5c0e1461fdc9cb0602183c00a19273b6c9ff218c7f7364c8102e43580840c004302f18918659d9024bd0839c38ec1430c1c463d297463c199f7770660aea59b814528380021813001d153e4ff8a286c86b0106181d9002311450d97463c1ddc198285020a50001a0b8e3fb90de5d199f7770660aea59b81452804744ff8ae843580828c10c8080ea900e4ff90de43590c63fba0feb004206010008c4517463c199f7770660aea59b8145280074a28a372ccfb9c39b8145185c71fdca1b21bcee7bb833055dc2f040a50081a028467a1bd0c37cb20ec151910fc12214403a1a437f430deee4cc1428c0256228b975843580828c001db6a29dc651bf1a931924645b80840c86f1a4ab922643fa1073871d828618008644c5c73b8ca37e34ba333fc8670107180409d43009c430ac4a3721acccf372c8c7e1e5e1301062830517091ecf8d1e6cc37cb20ec151910fc1231418137f8490366e78f3633182c30c4dfe124599dbe4898f065d382e38c1e0040c13800467a1bd8c37cb20ec151910fc1221410c8080ea900e4ff90de435e12573ac01071804002b121ac80cc78f8bc14020850000a119e868f3650d986f9641d82a3221f824528807434a1b21bca9f30deee4cc1430c0256228a1b2e5c94321ac04186002b1286c86b1e0c663c7c5e0a010528000d020) ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨E.1,⟨F,G⟩⟩⟩,⟨⟨H.1,⟨H.2,K⟩⟩,⟨L,⟨M,N⟩⟩⟩⟩,⟨⟨⟨(Or.imp id (Or.imp id (Or.imp id (Or.imp (fun p=>⟨(fun _=>trivial) p.1,p.2⟩) (fun p=>⟨(fun _=>trivial) p.1,p.2⟩))))) O,⟨(Or.imp id (fun _=>trivial)) P,Q⟩⟩,⟨S,⟨T.1,T.2⟩⟩⟩,⟨⟨U,⟨V,f⟩⟩,⟨m,⟨s,x⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have B:0 <= i:=ii
-  have C:i+v <= 1:=iv
-  have M:0 <= k+i:=_elKI ki
-  have E:4*v-3*i <= 2*k-w:=_elSO so bn
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have K:v <= e:=_elVE ii iv vn en ve
-  have N:g <= r:=gr
-  have A:2*g <= w+r \/ 2*g-i <= r:=far
+ ·have B:0 ≤ i:=ii
+  have C:i+v ≤ 1:=iv
+  have M:0 ≤ k+i:=_elKI ki
+  have E:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have K:v ≤ e:=_elVE ii iv vn en ve
+  have N:g ≤ r:=gr
+  have A:2*g ≤ w+r ∨ 2*g-i ≤ r:=far
   by_contra! hn
-  have L:1+(2501)*k+(2505)*r+(1)*e+(-500)*w+(-2499)*g+(3002)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c20 _E 13 L B F G.1 H C K N A E
-  .exact _c20 _E 14 L B F G.1 H C K A M E
- .have P:0 <= i:=ii
-  have M:i+v <= 1:=iv
-  have c:e <= 1:=eu
-  have f:0 <= r:=rn
-  have B:4*v-3*i <= 2*k-w:=_elSO so bn
-  have C:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have Q:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have E:8*((2:ℤ)^l) <= g:=upp
-  have F:v <= e:=_elVE ii iv vn en ve
-  have A:k <= r-w /\ r-w <= k:=_elEq' kn
-  have K:g-((2:ℤ)^l*D) <= r+i:=lg
-  have N:v <= 0 \/ 2 <= r:=_elVR ii iv vn vr
-  have G:g-((2:ℤ)^l*D) <= 8*((g-(2:ℤ)^l*D)/8) /\ 8*((g-(2:ℤ)^l*D)/8) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have L:1+(2501)*k+(2505)*r+(1)*e+(-500)*w+(-2499)*g+(3002)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn;omega
+  exact _fT _E 11 (_FB 5 (_FB 2 (_FP 0 _ff46 _ff0) (_FY 2 _ff2 _ff1 _ff4)) (_FB 8 (_FB 6 (_FL _ff30) _ft1) (_FB 9 (_FL (_FR _rba)) _ft2))) (_FC 0x7e53d1e0db1301c0814606f400) ⟨⟨⟨A,B⟩,⟨C,⟨E,F⟩⟩⟩,⟨⟨G.1,⟨H,K⟩⟩,⟨L,⟨M,N⟩⟩⟩⟩ (by decide +kernel)
+ ·have P:0 ≤ i:=ii
+  have M:i+v ≤ 1:=iv
+  have c:e ≤ 1:=eu
+  have f:0 ≤ r:=rn
+  have B:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have C:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have Q:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have E:8*((2:ℤ)^l) ≤ g:=upp
+  have F:v ≤ e:=_elVE ii iv vn en ve
+  have A:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have K:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have N:v ≤ 0 ∨ 2 ≤ r:=_elVR ii iv vn vr
+  have G:g-((2:ℤ)^l*D) ≤ 8*((g-(2:ℤ)^l*D)/8) ∧ 8*((g-(2:ℤ)^l*D)/8) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
   by_contra! hn
-  have H:1+(2501)*k+(2505)*r+(1)*e+(-500)*w+(-2499)*g+(3002)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn;omega
-  obtain L|L:=lt_or_ge ((g-(2:ℤ)^l*D)/8) 1
-  .obtain N|N:=N
-   .exact _c20 _E 15 H L C.1 E F A.2 K N G.1 f B
-   .exact _c20 _E 16 H L P C.1 E M F A.2 N G.1 B
-  .obtain O|O:=lt_or_ge i 1
-   .obtain S|S:=lt_or_ge v 1
-    .exact _c20 _E 17 H L O S C.1 E F A.2 K G.2 B
-    .obtain T|T:=lt_or_ge ((r-e)/2) 4
-     .exact _c20 _E 18 L O T Q.1 K G.2 c
-     .obtain U|U:=lt_or_ge k 5
-      .exact _c20 _E 19 O S T U Q.2 F A.2 B
-      .obtain V|V:=lt_or_ge ((r-e)/2) 5
-       .exact _c20 _E 20 H U V P C.1 Q.1 E M A.1 K c
-       .obtain W|W:=lt_or_ge ((g-(2:ℤ)^l*D)/8) 2
-        .exact _c20 _E 21 H V W P C.1 Q.2 E M F A.2 G.1 B
-        .exact _c20 _E 22 H W P C.1 E M F A.2 K G.2 B
-   .exact _c20 _E 23 H L O C.1 E M F A.2 K G.2 B
- .have m:0 <= i:=ii
-  have o:0 <= v:=vn
-  have L:i+v <= 1:=iv
-  have xb:0 <= e:=en
-  have s:e <= 1:=eu
-  have U:4*v-3*i <= 2*k-w:=_elSO so bn
-  have Q:0 <= a:=an
-  have P:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have B:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have c:k-r+w <= 8*((k-r+w)/8) /\ 8*((k-r+w)/8) <= k-r+w:=by clear * - td ii iv vn eu en;omega
-  have C:g <= 8*8*(g/64) /\ 8*8*(g/64) <= g:=by clear * - gd ii iv vn eu en;omega
-  have x:8*((2:ℤ)^l) <= g:=upp
-  have S:v <= e:=_elVE ii iv vn en ve
-  have A:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have y:w <= 2*r+i-4*v:=wv
-  have W:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have F:v <= 0 \/ a <= 1 /\ 1 <= a:=_elVA ii iv vn va
-  have f:0 <= ((2:ℤ)^l*D) \/ k-r+w-8 <= 2*8*((k-r+w-8)/16) /\ 2*8*((k-r+w-8)/16) <= k-r+w-8:=_elPar parity lh
+  have H:1+(2501)*k+(2505)*r+(1)*e+(-500)*w+(-2499)*g+(3002)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn;omega
+  exact _fT _E 17 (_FB 8 (_FB 4 (_FB 2 _ft3 (_FP 2 _ff1 _ff30)) (_FQ 4 _ff5 _ff9 (_FR _rcH) (_FR _rcB))) (_FB 12 (_FQ 8 (_FR _rba) _ff29 _ff2 _ff32) (_FB 14 (_FP 12 _ff0 _ff6) (_FY 14 _ff7 _ff3 _ff10)))) (_FC 0x124dd32e7caa31f2ccf32a0c7871411770660220a12454f2a0cdd32e7c7cb1e1c5045dc1980872849153ca833bac9db247c7bb1e1c5045dc19808828010458c96b153c81b2d0c9d330ec7973aec917020918028489cff329ad257269c792a0c0e18600a110f374cb93206cc3b29acae3024618020509c49374cb9f29ac7cb234ca831e1c5045dc198088280084c5c008484c491f5c54f2a0ceeb276c787141177066021ca1247df2a0c79f3bacc11e1c5045dc198087282c0021163) ⟨⟨⟨⟨A.1,A.2⟩,⟨B,C.1⟩⟩,⟨⟨E,F⟩,⟨G.1,G.2⟩⟩⟩,⟨⟨⟨H,K⟩,⟨M,N⟩⟩,⟨⟨P,Q.1⟩,⟨Q.2,⟨c,f⟩⟩⟩⟩⟩ (by decide +kernel)
+ ·have m:0 ≤ i:=ii
+  have o:0 ≤ v:=vn
+  have L:i+v ≤ 1:=iv
+  have xb:0 ≤ e:=en
+  have s:e ≤ 1:=eu
+  have U:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have Q:0 ≤ a:=an
+  have P:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have B:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have c:k-r+w ≤ 8*((k-r+w)/8) ∧ 8*((k-r+w)/8) ≤ k-r+w:=by clear * - td ii iv vn eu en;omega
+  have C:g ≤ 8*8*(g/64) ∧ 8*8*(g/64) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have x:8*((2:ℤ)^l) ≤ g:=upp
+  have S:v ≤ e:=_elVE ii iv vn en ve
+  have A:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have y:w ≤ 2*r+i-4*v:=wv
+  have W:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have F:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a:=_elVA ii iv vn va
+  have f:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-8 ≤ 2*8*((k-r+w-8)/16) ∧ 2*8*((k-r+w-8)/16) ≤ k-r+w-8:=_elPar parity lh
   by_contra! hn
-  have N:1+(2501)*k+(2505)*r+(1)*e+(-500)*w+(-2499)*g+(3002)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn;omega
-  obtain f|f:=f
-  .exact _c20 _E 24 N m Q G.1 x L S A.2 y f U
-  .obtain q|q:=lt_or_ge ((k-r+w)/8) 11
-   .obtain H|H:=lt_or_ge ((k-r+w-8)/16) 5
-    .obtain O|O:=lt_or_ge ((r-e)/2) 24
-     .exact _c20 _E 25 H O o Q G.1 B.1 x L A.2 f.1 s U
-     .obtain E|E:=lt_or_ge ((k-r+w)/8) 9
-      .exact _c20 _E 26 N E m Q P G.1 c.1 x L S A.2 U
-      .obtain M|M:=lt_or_ge (g/64) 2
-       .obtain F|F:=F
-        .exact _c20 _E 27 N O E M Q P G.2 B.2 c.2 C.1 S A.2 F U
-        .obtain K|K:=lt_or_ge i 1
-         .obtain T|T:=lt_or_ge v 1
-          .exact _c20 _E 28 N H O K T P B.2 x S A.2 F.2 f.1 U
-          .obtain xa|xa:=lt_or_ge ((r-e)/2) 25
-           .exact _c20 _E 29 H K T xa G.1 B.1 x A.2 F.2 f.1 s U
-           .exact _c20 _E 30 N E M xa m P G.2 B.2 c.2 C.1 L S A.1 F.1
-         .exact _c20 _E 31 N H O K P G.2 B.2 L S A.2 F.2 f.1 U
-       .exact _c21 _E 0 N H M m Q P G.2 C.2 L S A.2 f.1 U
-    .exact _c21 _E 1 q H c.1 f.2
-   .obtain H|H:=lt_or_ge ((r-e)/2) 22
-    .obtain O|O:=lt_or_ge e 1
-     .exact _c21 _E 2 H O o Q G.1 B.1 x L A.2 y
-     .obtain E|E:=lt_or_ge ((r-e)/2) 21
-      .exact _c21 _E 3 E o Q G.1 B.1 x L A.2 y s
-      .obtain M|M:=lt_or_ge k 45
-       .obtain V|V:=lt_or_ge (g/64) 2
-        .exact _c21 _E 4 q O E M V o B.2 c.2 C.1 L W
-        .exact _c21 _E 5 H V o Q B.1 C.2 L A.2 W s
-       .obtain V|V:=lt_or_ge i 1
-        .obtain K|K:=lt_or_ge k 46
-         .obtain T|T:=lt_or_ge (g/64) 2
-          .exact _c21 _E 6 q O E V K T B.2 c.2 C.1 W
-          .exact _c21 _E 7 H V T Q B.1 C.2 A.2 W s
-         .obtain F|F:=F
-          .obtain xa|xa:=lt_or_ge (g/64) 2
-           .exact _c21 _E 8 N O E K xa m P G.2 B.2 C.1 W F
-           .exact _c21 _E 7 H V xa Q B.1 C.2 A.2 W s
-          .exact _c21 _E 9 H V G.1 B.1 x A.2 W F.2 s
-        .obtain K|K:=lt_or_ge (g/64) 2
-         .exact _c21 _E 10 N O E M V K P G.2 B.2 C.1 L W
-         .exact _c21 _E 5 H K o Q B.1 C.2 L A.2 W s
-    .obtain O|O:=lt_or_ge k 45
-     .obtain E|E:=lt_or_ge (g/64) 2
-      .exact _c21 _E 11 q H O E o B.2 c.2 C.1 L W xb
-      .exact _c21 _E 12 q O E o Q c.2 C.2 L A.2 U
-     .obtain E|E:=lt_or_ge i 1
-      .obtain M|M:=lt_or_ge k 46
-       .obtain V|V:=lt_or_ge (g/64) 2
-        .exact _c21 _E 13 q H E M V B.2 c.2 C.1 W xb
-        .exact _c21 _E 14 q E M V o Q c.2 C.2 A.2 U
-       .obtain F|F:=F
-        .obtain K|K:=lt_or_ge (g/64) 2
-         .exact _c21 _E 15 N H M K m P G.2 B.2 C.1 S W F
-         .exact _c21 _E 16 N E K Q P G.2 C.2 S A.2 y F U
-        .obtain K|K:=lt_or_ge v 1
-         .obtain T|T:=lt_or_ge (g/64) 2
-          .exact _c21 _E 17 N H M K T m P G.2 B.2 C.1 S A.1 F.1
-          .exact _c21 _E 18 N E K T P G.2 C.2 S A.2 y F.2 U
-         .obtain T|T:=lt_or_ge (g/64) 2
-          .exact _c21 _E 19 N q H T m P G.2 B.2 c.2 C.1 L S A.1 F.1
-          .exact _c21 _E 20 N T m P G.2 C.2 L S A.2 y F.2 U
-      .obtain M|M:=lt_or_ge (g/64) 2
-       .exact _c21 _E 21 N H O E M P G.2 B.2 C.1 L S W
-       .exact _c21 _E 22 N E M Q P G.2 C.2 L S A.2 y U
+  have N:1+(2501)*k+(2505)*r+(1)*e+(-500)*w+(-2499)*g+(3002)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn;omega
+  exact _fT _E 25 (_FB 12 (_FB 6 (_FB 3 (_FY 0 _ff36 _ff22 _ff6) (_FY 3 _ff7 (_FR _rbC) (_FR _rbS))) (_FB 9 (_FY 6 _ff39 _ff30 _ff43) (_FY 9 _ff2 (_FR _rba) _ff4))) (_FB 18 (_FB 15 (_FY 12 _ff23 _ff9 _ff1) (_FY 15 _ff25 (_FR _ren) (_FR _rbI))) (_FB 21 (_FY 18 _ff82 _ff0 _ff8) (_FQ 21 _ff3 _ff5 _ff15 _ff24)))) (_FC 0x1d8c2bf293d61eeda19863a9c6e0e14a5508917e6f3fcbd49bc6050e30020ca195e6a8ed3c1c83f0f76d0cc31d4e37070c51bb6a8ed2eadcd3c0c83b1e5cb430289180106d0caf3550a99b684593d61eeda19863a9c6e0e1ca376d510cf08917e6f3a117d48f2e051230020ca18010e8b9277d893d70a99b61eeda19863a9c6e0e18a24ed513d6433c22e69bc66f381440c00832860c129e5d5987e66d973695f907e479919e0892312e65d5917e61f99b695dfe2078e30020ea182e0d878010e099e25d5987e5cd9dde41f91e646782240c7892e65d5917e61f9baff881e38c00838860b4361e4799e2543c2b4078703c61954226891de4cda56e45b9bc6051030020ca195e65758aaf40787377c0f18623cca8785680f0e6ef81e30c49daa219e113448ef378c99b028818010650c1823cca87a06efa56641f8f0e078e3175668932e6efa55ff881e30c0083e860b83a1e0043c264799e2543d03bdc83f1e1c0f1c63c4bab3449973bcff103c618010790c168743caeb253c557277c7f3333c8f31e1c1820602a1c272bac94f340c9f329bc7f3333c8f31e1c182460021b0b02c1a274aad2a71e7d120c6ec4ed341ceef20fc3ddb433097d18dc1c314579aa23ecd0740bc8b7ea4787362fe59784a1343b071251bb6a8ed23ec8ef421cdd720ec7972d0c0a2862bccaeb155ca2b1fcc787341cc333aad2a3038a180c8649caf323ecd073aad29fea478736cd29b2bbfa94cc2d47937091450010f0b8010e899277d893d647d91de8439bae41d8f0e5a1a52f772660e2c6060010710caeb1e8c8f33b4d034a4c3ddb433087d18dc1c39402436a657591e6788aae5158fe63c39a0e61981c48c060324e01434de02c32a657591e64859da68187bb686618ea71b83862848) ⟨⟨⟨⟨A.1,⟨A.2,B.1⟩⟩,⟨B.2,⟨C.1,C.2⟩⟩⟩,⟨⟨F,⟨G.1,G.2⟩⟩,⟨L,⟨N,P⟩⟩⟩⟩,⟨⟨⟨Q,⟨S,U⟩⟩,⟨W,⟨c.1,c.2⟩⟩⟩,⟨⟨f,⟨m,o⟩⟩,⟨⟨s,x⟩,⟨xb,y⟩⟩⟩⟩⟩ (by decide +kernel)
+
 def T75L121 : ueU := ⟨2501,2505,-2654,-469,-2499,6551,-9999,2500,0⟩
-theorem T75gL121 {j l:ℕ} (lj:l+3 <= j) (hl:l=3) : T75L121.Good72 0 j l := by
+theorem T75gL121 {j l:ℕ} (lj:l+3 ≤ j) (hl:l=3) : T75L121.Good72 0 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,0,0,a,0,0,0,g / 64,0,0,0,(k - r + w) / 8,0,0,0,(g - (2 ^ l * D)) / 8,0,0,(k - r + w - 8) / 16]
@@ -3533,7 +2518,7 @@ theorem T75gL121 {j l:ℕ} (lj:l+3 <= j) (hl:l=3) : T75L121.Good72 0 j l := by
  have gd:64∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=8:=by rw[hl];decide
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
@@ -3544,297 +2529,93 @@ theorem T75gL121 {j l:ℕ} (lj:l+3 <= j) (hl:l=3) : T75L121.Good72 0 j l := by
  simp only [ueU.value,T75L121,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have G:0 <= i:=ii
-  have y:0 <= v:=vn
-  have T:i+v <= 1:=iv
-  have xc:0 <= e:=en
-  have Q:e <= 1:=eu
-  have V:0 <= r:=rn
-  have o:0 <= k+i:=_elKI ki
-  have L:4*v-3*i <= 2*k-w:=_elSO so bn
-  have q:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have F:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have P:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have A:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have N:0 <= ((2:ℤ)^l*D) \/ k-r+w <= -3*((2:ℤ)^l) \/ 3*((2:ℤ)^l) <= k-r+w \/ k-r+w <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= -((2:ℤ)^l) /\ -((2:ℤ)^l) <= k-r+w:=_elMov mov
-  have C:g <= 0 /\ 0 <= g:=_elEq' g0
-  have U:w <= r+i:=wi
-  have M:0 <= w \/ -w <= k:=_elZero zero
-  have K:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have f:v <= 0 \/ 0 <= w \/ 1-w <= k:=_elZ3b ii iv vn z3
-  have B:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have S:r <= 0 \/ 2 <= r \/ w <= 0 \/ 2 <= w \/ k <= 1:=_elSH sh
-  have H:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have O:0 <= ((2:ℤ)^l*D) \/ k-r+w-8 <= 2*8*((k-r+w-8)/16) /\ 2*8*((k-r+w-8)/16) <= k-r+w-8:=_elPar parity lh
+  have G:0 ≤ i:=ii
+  have y:0 ≤ v:=vn
+  have T:i+v ≤ 1:=iv
+  have xc:0 ≤ e:=en
+  have Q:e ≤ 1:=eu
+  have V:0 ≤ r:=rn
+  have o:0 ≤ k+i:=_elKI ki
+  have L:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have q:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have F:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have P:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have A:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have N:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ -3*((2:ℤ)^l) ∨ 3*((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ -((2:ℤ)^l) ∧ -((2:ℤ)^l) ≤ k-r+w:=_elMov mov
+  have C:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have U:w ≤ r+i:=wi
+  have M:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have K:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have f:v ≤ 0 ∨ 0 ≤ w ∨ 1-w ≤ k:=_elZ3b ii iv vn z3
+  have B:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have S:r ≤ 0 ∨ 2 ≤ r ∨ w ≤ 0 ∨ 2 ≤ w ∨ k ≤ 1:=_elSH sh
+  have H:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have O:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-8 ≤ 2*8*((k-r+w-8)/16) ∧ 2*8*((k-r+w-8)/16) ≤ k-r+w-8:=_elPar parity lh
   by_contra! hn
-  have E:1+(2501)*k+(2505)*r+(-2654)*e+(-469)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn g0;omega
-  obtain M|M:=M
-  .obtain O|O:=O
-   .obtain B|B:=B
-    .obtain W|W:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 W P.1 Q V
-     .obtain A|A|A:=A
-      .exact _c21 _E 23 E F.1 A C.1 M B O Q o L
-      .exact _c21 _E 24 E W G F.1 P.2 A C.1 U B O Q
-      .exact _c21 _E 25 E W G P.2 A.2 C.1 M B O L
-    .obtain K|K:=K
-     .exact _c21 _E 26 E G C.1 U M K B O L
-     .exact _c21 _E 27 E G C.1 T M K.1 B O L
-   .obtain H|H:=H
-    .obtain B|B:=B
-     .obtain m|m:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 m P.1 Q V
-      .obtain A|A|A:=A
-       .exact _c21 _E 28 E F.1 A C.1 M B H Q o L
-       .obtain S|S|S|S|S:=S
-        .exact _c21 _E 29 E m G F.1 P.2 A C.1 U B S H
-        .exact _c21 _E 30 E G F.1 A C.1 U B S H Q
-        .exact _c21 _E 31 E m G F.1 P.2 A C.1 U B S H
-        .exact _c22 _E 0 E G F.1 A C.1 U B S H Q
-        .exact _c22 _E 1 y F.1 A U B S
-       .exact _c22 _E 2 E m G P.2 A.1 C.1 M B H L
-     .obtain A|A|A:=A
-      .exact _c22 _E 3 E F.1 A C.1 T M B H o L
-      .obtain K|K:=K
-       .exact _c22 _E 4 E G F.1 A C.1 U K B H V
-       .exact _c22 _E 5 E G F.1 A C.1 T K.1 K.2 B H
-      .obtain K|K:=K
-       .exact _c22 _E 6 E G C.1 U K B H V L
-       .exact _c22 _E 7 E A.1 C.1 T M K.1 B H L
-    .obtain B|B:=B
-     .obtain m|m:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 m P.1 Q V
-      .obtain A|A|A:=A
-       .obtain c|c:=lt_or_ge e 1
-        .exact _c22 _E 8 E c F.1 A C.1 M B H o L
-        .obtain s|s:=lt_or_ge ((r-e)/2) 4
-         .exact _c19 _E 14 s y F.1 P.1 A M B Q o
-         .obtain N|N|N|N|N:=N
-          .exact _c22 _E 9 E s F.1 P.2 A N C.1 M B Q L
-          .exact _c22 _E 10 E q F.1 N C.1 M B Q o L
-          .exact _c19 _E 18 F.1 A N
-          .exact _c19 _E 19 F.1 A N.2
-          .exact _c22 _E 11 E c s G q F.2 P.2 N.2 C.1 B L
-       .exact _c22 _E 12 E G F.1 A C.1 U M B H Q
-       .exact _c22 _E 13 E m G P.2 A.2 C.1 M B H L
-     .obtain A|A|A:=A
-      .obtain xa|xa:=lt_or_ge i 1
-       .exact _c22 _E 14 E xa F.1 A C.1 M B H o L
-       .exact _c22 _E 15 E xa F.1 A C.1 T M B H o
-      .exact _c22 _E 16 E G F.1 A C.1 T U B H V
-      .obtain K|K:=K
-       .exact _c22 _E 17 E A.2 C.1 M K B H V L
-       .exact _c22 _E 18 E A.2 C.1 T M K.1 B H L
-  .obtain H|H:=H
-   .obtain B|B:=B
-    .obtain W|W:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 W P.1 Q V
-     .obtain O|O:=O
-      .exact _c22 _E 19 E W G P.2 C.1 B H O V L
-      .obtain A|A|A:=A
-       .exact _c22 _E 20 E G F.1 A C.1 M B H Q L
-       .obtain S|S|S|S|S:=S
-        .exact _c21 _E 29 E W G F.1 P.2 A C.1 U B S H
-        .exact _c21 _E 30 E G F.1 A C.1 U B S H Q
-        .exact _c21 _E 31 E W G F.1 P.2 A C.1 U B S H
-        .exact _c22 _E 0 E G F.1 A C.1 U B S H Q
-        .exact _c22 _E 1 y F.1 A U B S
-       .exact _c22 _E 21 E W G P.2 A.1 C.1 B H V L
-    .obtain O|O:=O
-     .obtain K|K:=K
-      .exact _c22 _E 22 E G C.1 M K B O V L
-      .exact _c22 _E 23 E G C.1 T K.1 K.2 B H L
-     .obtain A|A|A:=A
-      .exact _c22 _E 24 E G F.1 A C.1 T M B H L
-      .obtain K|K:=K
-       .exact _c22 _E 4 E G F.1 A C.1 U K B H V
-       .exact _c22 _E 5 E G F.1 A C.1 T K.1 K.2 B H
-      .obtain K|K:=K
-       .exact _c22 _E 6 E G C.1 U K B H V L
-       .exact _c22 _E 25 E G A.2 C.1 T K.1 K.2 B H
-   .obtain B|B:=B
-    .obtain W|W:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 W P.1 Q V
-     .obtain O|O:=O
-      .obtain A|A|A:=A
-       .exact _c22 _E 26 E G F.1 A C.1 M B O Q L
-       .exact _c22 _E 27 E G F.1 A C.1 U B H Q V
-       .exact _c22 _E 28 E W G P.2 A.2 C.1 M B O L
-      .obtain A|A|A:=A
-       .obtain c|c:=lt_or_ge ((r-e)/2) 4
-        .exact _c22 _E 29 c F.1 P.1 A M Q
-        .obtain N|N|N|N|N:=N
-         .exact _c22 _E 30 E c G P.2 N C.1 M B Q L
-         .exact _c22 _E 31 E G q F.1 N C.1 M B Q L
-         .exact _c19 _E 18 F.1 A N
-         .exact _c19 _E 19 F.1 A N.2
-         .exact _c23 _E 0 E c G q F.2 P.2 N.2 C.1 M B L
-       .exact _c22 _E 27 E G F.1 A C.1 U B H Q V
-       .exact _c23 _E 1 E W G P.2 A.2 C.1 M B H L
-    .obtain K|K:=K
-     .exact _c23 _E 2 E G C.1 M K B H V L
-     .obtain O|O:=O
-      .obtain A|A|A:=A
-       .exact _c23 _E 3 E G F.1 A C.1 T M B O L
-       .exact _c23 _E 4 E G F.1 A C.1 T K.1 K.2 B H
-       .exact _c23 _E 5 E G A.2 C.1 T K.1 K.2 B O
-      .obtain A|A|A:=A
-       .obtain c|c:=lt_or_ge i 1
-        .obtain f|f|f:=f
-         .exact _c23 _E 6 E G F.1 A C.1 M f B H L
-         .exact _c23 _E 7 E c F.1 A C.1 M f B H L
-         .obtain xb|xb:=lt_or_ge v 1
-          .exact _c23 _E 8 E xb G F.1 A C.1 K.2 f B H
-          .obtain x|x:=lt_or_ge ((r-e)/2) 5
-           .exact _c20 _E 7 x F.1 P.1 A f B
-           .obtain N|N|N|N|N:=N
-            .exact _c23 _E 9 E x G P.2 N C.1 T f B L
-            .exact _c23 _E 10 E G q F.1 N C.1 T f B L
-            .exact _c19 _E 18 F.1 A N
-            .exact _c19 _E 19 F.1 A N.2
-            .exact _c23 _E 11 E x G q F.2 P.2 N.2 C.1 T xc L
-        .exact _c23 _E 12 E c F.1 A C.1 T M K.2 B H
-       .exact _c23 _E 4 E G F.1 A C.1 T K.1 K.2 B H
-       .exact _c23 _E 13 E G A.2 C.1 T K.1 K.2 B H
+  have E:1+(2501)*k+(2505)*r+(-2654)*e+(-469)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 25 (_FB 12 (_FB 6 (_FB 3 _ft4 (_FY 3 (_FR _rY) _ff30 _ff43)) (_FB 9 (_FY 6 _ff0 _ff27 _ff19) (_FY 9 _ff1 _ff17 _ff42))) (_FB 18 (_FB 15 (_FY 12 _ff20 _ff6 _ff7) (_FY 15 _ff3 _ff40 _ff2)) (_FB 21 (_FY 18 _ff14 _ff10 _ff31) (_FQ 21 _ff11 _ff4 _ff15 _ff8)))) (_FD 10 (_FC 0x20f5e40ffebda06611814a7e0910a084bd903e4fdfeb99637048a30403084f151e100620c000e207c923213c8eb04018c30e207c95723ac10f7f3871d824618008644c000c2ad8a6e2880620c02b621be100620c003e231791fe849917e3dd8fb70415c2c031ca09242c09142c7cd88ff20dcd0b270fca978570ec3b058c5058f881f1e8c81b22fc7bbf360529f8255018e50584f99446d8c3b1e6d91060618020689df103e5ff82646d173b049a0314a002190b0000f9000192701020f5e40f8f363c79807da06611814a7e0918a0874200344001c40f82326c7bfeea3308da2e760914a00030ab6085100c418061001f3604c8da2e760934062140001f2000324e02038a08f5e40f8f664279887388660918669455b1ecc9c39c89b848418200c2ad92ee3d98a2018a300a3d990379e947e4a180630c003e207c7b3206c783646d173b049a0318a0000f9000192701030) (_FC 0x15a90a42780618c0f080038e67267c1124642780630cf8968e42791fe4b9e7a3edc10570b00c7282490b02450b06109e47f8fb63ebde8998500314a0b1411e8c84fcf47db820ac28018a5058515940e51198763cb82828c014324e30e67275c11a1e018a30010c8b8e2cbc99f044ab8f7f3871d82461850184a58fb60af44cc14018850a000432260056a54f8f6642780620c0f0800307b3213c7db1e0ef44cc14018a50001834a4fd8fb63c7de6198280310a080311f63ed8a6e4d7dcc9c14018a503ba003e231791fe47d8fb66f5935f73270500639412485812285802903647f8fb63ebde8998280314a0b030f4640de7a3edc10560a00c5282c76481b30ec797028418020649c000c3d991f63ed92ee4d7dcc9c14018c503ba0000a3d990363ed8f077a2660a00c528000c00f90001927012b5213c8500c31821d0800d10006109e3ed82bd133050062140056a4279a16455ce1cdc0e20cd28f664fd8fb704158280310a080300c4fd8a280fba560900c42806100005206c7db057a2660a00c428000c3d993f62890a7ee958240314a0c00f900019270101c)) ⟨⟨⟨⟨A,⟨B,C.1⟩⟩,⟨E,⟨F.1,F.2⟩⟩⟩,⟨⟨G,⟨H,K⟩⟩,⟨L,⟨M,(Or.imp id (Or.imp id (Or.imp id (Or.imp (fun p=>⟨(fun _=>trivial) p.1,p.2⟩) (fun p=>⟨(fun _=>trivial) p.1,p.2⟩))))) N⟩⟩⟩⟩,⟨⟨⟨(Or.imp id (fun _=>trivial)) O,⟨P.1,P.2⟩⟩,⟨Q,⟨S,T⟩⟩⟩,⟨⟨U,⟨V,f⟩⟩,⟨⟨o,q⟩,⟨xc,y⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have B:0 <= i:=ii
-  have L:i+v <= 1:=iv
-  have C:e <= 1:=eu
-  have M:0 <= k+i:=_elKI ki
-  have E:4*v-3*i <= 2*k-w:=_elSO so bn
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have N:v <= e:=_elVE ii iv vn en ve
-  have O:g <= r:=gr
-  have A:5*g <= 4*r \/ 2*g <= w+r:=fd
+ ·have B:0 ≤ i:=ii
+  have L:i+v ≤ 1:=iv
+  have C:e ≤ 1:=eu
+  have M:0 ≤ k+i:=_elKI ki
+  have E:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have N:v ≤ e:=_elVE ii iv vn en ve
+  have O:g ≤ r:=gr
+  have A:5*g ≤ 4*r ∨ 2*g ≤ w+r:=fd
   by_contra! hn
-  have K:1+(2501)*k+(2505)*r+(-2654)*e+(-469)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c23 _E 14 K B F G.1 H L A C M E
-  .exact _c23 _E 15 K B F G.1 H N O A C E
- .have P:0 <= i:=ii
-  have q:0 <= v:=vn
-  have V:i+v <= 1:=iv
-  have C:e <= 1:=eu
-  have s:0 <= r:=rn
-  have E:4*v-3*i <= 2*k-w:=_elSO so bn
-  have F:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have B:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have G:8*((2:ℤ)^l) <= g:=upp
-  have c:v <= e:=_elVE ii iv vn en ve
-  have A:k <= r-w /\ r-w <= k:=_elEq' kn
-  have Q:g-((2:ℤ)^l*D) <= r+i:=lg
-  have S:v <= 0 \/ 2 <= r:=_elVR ii iv vn vr
-  have T:g-((2:ℤ)^l*D) <= 8*((g-(2:ℤ)^l*D)/8) /\ 8*((g-(2:ℤ)^l*D)/8) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have K:1+(2501)*k+(2505)*r+(-2654)*e+(-469)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn;omega
+  exact _fT _E 12 (_FB 6 (_FB 3 (_FY 0 _ff37 _ff0 _ff3) (_FY 3 _ff1 _ff4 _ff30)) (_FB 9 (_FY 6 _ff5 (_FR _rY) _ff2) (_FY 9 _ff11 _ff9 _ff21))) (_FC 0xcd) ⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F,G.1⟩⟩⟩,⟨⟨H,⟨K,L⟩⟩,⟨M,⟨N,O⟩⟩⟩⟩ (by decide +kernel)
+ ·have P:0 ≤ i:=ii
+  have q:0 ≤ v:=vn
+  have V:i+v ≤ 1:=iv
+  have C:e ≤ 1:=eu
+  have s:0 ≤ r:=rn
+  have E:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have F:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have B:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have G:8*((2:ℤ)^l) ≤ g:=upp
+  have c:v ≤ e:=_elVE ii iv vn en ve
+  have A:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have Q:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have S:v ≤ 0 ∨ 2 ≤ r:=_elVR ii iv vn vr
+  have T:g-((2:ℤ)^l*D) ≤ 8*((g-(2:ℤ)^l*D)/8) ∧ 8*((g-(2:ℤ)^l*D)/8) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
   by_contra! hn
-  have H:1+(2501)*k+(2505)*r+(-2654)*e+(-469)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn;omega
-  obtain U|U:=lt_or_ge ((r-e)/2) 0
-  .exact _c0 _E 0 U B.1 C s
-  .obtain S|S:=S
-   .obtain K|K:=lt_or_ge e 1
-    .exact _c23 _E 16 H K P F.1 G A.2 Q S s E
-    .obtain N|N:=lt_or_ge k 0
-     .exact _c1 _E 4 U K N q B.2 V A.2 E
-     .obtain O|O:=lt_or_ge i 1
-      .obtain L|L:=lt_or_ge k 1
-       .exact _c1 _E 5 U K O L q B.2 A.2 E
-       .obtain M|M:=lt_or_ge ((g-(2:ℤ)^l*D)/8) 1
-        .exact _c23 _E 17 H U L M P F.1 B.2 G A.1 S T.1 C
-        .exact _c23 _E 18 H M P F.1 G A.2 Q S T.2 C E
-      .exact _c23 _E 19 H N O F.1 G A.1 Q S C E
-   .obtain K|K:=lt_or_ge ((r-e)/2) 1
-    .exact _c1 _E 10 K B.1 S C
-    .obtain N|N:=lt_or_ge i 1
-     .obtain O|O:=lt_or_ge v 1
-      .obtain L|L:=lt_or_ge e 1
-       .exact _c23 _E 20 H O L P F.1 G A.2 Q S E
-       .obtain M|M:=lt_or_ge ((g-(2:ℤ)^l*D)/8) 1
-        .exact _c23 _E 21 H K O L M P F.1 B.2 G A.2 T.1 E
-        .exact _c23 _E 22 H O M P F.1 G A.2 Q T.2 C E
-      .obtain L|L:=lt_or_ge k 3
-       .exact _c23 _E 23 K N O L B.2 c A.2 E
-       .obtain M|M:=lt_or_ge ((g-(2:ℤ)^l*D)/8) 1
-        .exact _c23 _E 24 H K L M P F.1 B.2 G V A.1 T.1 C
-        .obtain W|W:=lt_or_ge ((r-e)/2) 4
-         .exact _c23 _E 25 N M W B.1 Q T.2 C
-         .obtain f|f:=lt_or_ge k 5
-          .exact _c20 _E 19 N O W f B.2 c A.2 E
-          .obtain m|m:=lt_or_ge ((g-(2:ℤ)^l*D)/8) 2
-           .exact _c23 _E 26 H W f m P F.1 B.2 G V A.1 T.1 C
-           .obtain o|o:=lt_or_ge ((r-e)/2) 8
-            .exact _c23 _E 27 o N m B.1 Q T.2 C
-            .exact _c23 _E 28 H o P F.1 B.2 G c A.2 Q C E
-     .exact _c23 _E 29 H K N F.1 B.2 G V A.2 Q C E
- .have O:0 <= i:=ii
-  have y:0 <= v:=vn
-  have V:i+v <= 1:=iv
-  have E:e <= 1:=eu
-  have P:4*v-3*i <= 2*k-w:=_elSO so bn
-  have S:0 <= a:=an
-  have K:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have B:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have M:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have q:k-r+w <= 8*((k-r+w)/8) /\ 8*((k-r+w)/8) <= k-r+w:=by clear * - td ii iv vn eu en;omega
-  have L:g <= 8*8*(g/64) /\ 8*8*(g/64) <= g:=by clear * - gd ii iv vn eu en;omega
-  have T:8*((2:ℤ)^l) <= g:=upp
-  have s:v <= e:=_elVE ii iv vn en ve
-  have F:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have m:w <= 2*r+i-4*v:=wv
-  have U:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have A:v <= 0 \/ a <= 1 /\ 1 <= a:=_elVA ii iv vn va
-  have Q:0 <= ((2:ℤ)^l*D) \/ k-r+w-8 <= 2*8*((k-r+w-8)/16) /\ 2*8*((k-r+w-8)/16) <= k-r+w-8:=_elPar parity lh
+  have H:1+(2501)*k+(2505)*r+(-2654)*e+(-469)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn;omega
+  exact _fT _E 18 (_FB 9 (_FB 4 (_FB 2 _ft3 (_FP 2 _ff6 _ff7)) (_FB 6 (_FP 4 _ff3 _ff1) (_FY 6 _ff30 _ff5 (_FR _rY)))) (_FB 13 (_FQ 9 _ff0 _ff29 _ff32 (_FR _rcH)) (_FB 15 (_FP 13 (_FR _rcB) _ff2) (_FY 15 _ff9 _ff8 _ff10)))) (_FC 0x142e431b924339057c2811ee9581462939272dc9e1408f74ac0a2144e9a147e094864ad81a28c020244e9c9056e4a13ebaf3a040c30020a3184520142a1e4e9a5afe094864ad81a28c010244e9c9056e4aea969f3a040c30010b31845200c2a1e9c929696795c66af90063c3811ee9581472865f247cfcb23bc94b4b2f9d1e1c08f74ac0a4140042ac632f8fae4399297c2811ee958145280084c2c008505c0084c4c9d3f040b0860021227285c8631f7c9d7326ca3b1e0c70b020819391f7d09b2b8cd5f200c787023dd2b028e52723efb9284b93ae3cbf3a040e300109b19917cc991e64908e098a30010a078010a8999167e3f3264908e098a30000a078cbe3ef904e439f0a047ba560514a002130b0b09d3f04110860001227) ⟨⟨⟨⟨A.1,A.2⟩,⟨B.1,B.2⟩⟩,⟨⟨C,E⟩,⟨F.1,⟨G,H⟩⟩⟩⟩,⟨⟨⟨P,Q⟩,⟨S,T.1⟩⟩,⟨⟨T.2,V⟩,⟨c,⟨q,s⟩⟩⟩⟩⟩ (by decide +kernel)
+ ·have O:0 ≤ i:=ii
+  have y:0 ≤ v:=vn
+  have V:i+v ≤ 1:=iv
+  have E:e ≤ 1:=eu
+  have P:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have S:0 ≤ a:=an
+  have K:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have B:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have M:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have q:k-r+w ≤ 8*((k-r+w)/8) ∧ 8*((k-r+w)/8) ≤ k-r+w:=by clear * - td ii iv vn eu en;omega
+  have L:g ≤ 8*8*(g/64) ∧ 8*8*(g/64) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have T:8*((2:ℤ)^l) ≤ g:=upp
+  have s:v ≤ e:=_elVE ii iv vn en ve
+  have F:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have m:w ≤ 2*r+i-4*v:=wv
+  have U:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have A:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a:=_elVA ii iv vn va
+  have Q:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-8 ≤ 2*8*((k-r+w-8)/16) ∧ 2*8*((k-r+w-8)/16) ≤ k-r+w-8:=_elPar parity lh
   by_contra! hn
-  have H:1+(2501)*k+(2505)*r+(-2654)*e+(-469)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) <= 0:=by clear * - hn;omega
-  obtain Q|Q:=Q
-  .exact _c23 _E 30 H O S B.1 T s F.2 m Q E P
-  .obtain o|o:=lt_or_ge ((k-r+w)/8) 11
-   .obtain C|C:=lt_or_ge ((k-r+w-8)/16) 5
-    .obtain A|A:=A
-     .exact _c23 _E 31 H C O S K B.1 T F.2 A Q.1 E P
-     .obtain W|W:=lt_or_ge i 1
-      .obtain G|G:=lt_or_ge v 1
-       .exact _c24 _E 0 H C G O K B.1 T F.2 A.2 Q.1 E P
-       .obtain c|c:=lt_or_ge ((r-e)/2) 25
-        .exact _c20 _E 29 C W G c B.1 M.1 T F.2 A.2 Q.1 E P
-        .obtain f|f:=lt_or_ge (g/64) 2
-         .exact _c24 _E 1 H c f O K B.2 M.2 L.1 V F.2 A.2 E P
-         .exact _c24 _E 2 H C f O K B.2 L.2 V F.2 A.2 Q.1 E P
-      .exact _c24 _E 3 H C W K B.1 T V F.2 A.2 Q.1 E P
-    .exact _c21 _E 1 o C q.1 Q.2
-   .obtain C|C:=lt_or_ge i 1
-    .obtain N|N:=lt_or_ge ((r-e)/2) 22
-     .obtain W|W:=lt_or_ge e 1
-      .exact _c24 _E 4 C N W y S B.1 M.1 T F.2 m
-      .obtain G|G:=lt_or_ge ((r-e)/2) 21
-       .exact _c24 _E 5 C G S B.1 M.1 T F.2 U E
-       .obtain c|c:=lt_or_ge k 46
-        .obtain f|f:=lt_or_ge (g/64) 2
-         .exact _c24 _E 6 o C W G c f M.2 q.2 L.1 U
-         .exact _c24 _E 7 C N f S M.1 L.2 F.2 U E
-        .obtain A|A:=A
-         .obtain x|x:=lt_or_ge (g/64) 2
-          .exact _c24 _E 8 H G c x O K B.2 M.2 L.1 U A E
-          .exact _c24 _E 7 C N x S M.1 L.2 F.2 U E
-         .exact _c24 _E 9 C N B.1 M.1 T F.2 U A.2 E
-     .obtain A|A:=A
-      .obtain G|G:=lt_or_ge (g/64) 2
-       .exact _c24 _E 10 H o N G O K B.2 M.2 q.2 L.1 s U A
-       .exact _c24 _E 11 H G O S K B.2 L.2 F.2 m A E P
-      .obtain G|G:=lt_or_ge (g/64) 2
-       .exact _c24 _E 12 H o N G O K B.2 M.2 q.2 L.1 V s F.1 A.1
-       .exact _c24 _E 13 H G O K B.2 L.2 V F.2 m A.2 E P
-    .obtain N|N:=lt_or_ge (g/64) 2
-     .exact _c24 _E 14 H o C N K B.2 q.2 L.1 V m U E
-     .exact _c24 _E 15 H C N S K B.2 L.2 V F.2 m E P
+  have H:1+(2501)*k+(2505)*r+(-2654)*e+(-469)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D) ≤ 0:=by clear * - hn;omega
+  exact _fT _E 24 (_FB 12 (_FB 6 (_FB 3 (_FY 0 _ff39 _ff30 _ff43) (_FY 3 _ff3 _ff36 _ff22)) (_FB 9 (_FY 6 (_FR _rY) _ff4 (_FR _rbC)) (_FY 9 (_FR _rbS) _ff6 _ff7))) (_FB 18 (_FB 15 (_FY 12 _ff0 _ff1 _ff82) (_FY 15 _ff23 _ff5 _ff25)) (_FB 21 (_FY 18 _ff2 _ff24 (_FR _ren)) (_FY 21 (_FR _rbI) _ff9 _ff8)))) (_FC 0x2ecc65b2d2c9231e4d2ef268fc47c2f09ce219834828bb3196cdef248c7934bacc474b9c8cbea71b85735c6e1324a0041a432ebec11e4ceff268fc47c2f09ce2198346292e32ecc78f226c7932fbcdef3becc4722fc7d7263c8eb018d18010650c8a3b04b4b3bfc9a3f11f0bc27388660d18a228cbb31e3c89b2fbcdef3becc4722fc7d742bc8eb018c18010650c002ebc52f2bde0d158c11146211cb4b42ac9a38345630446188a3b050a7311c9e31f5d0af232f0d83b0e9030020c2180042396970694e677b934657d82238c6f792ae68932e779988e3eb995e089030020f2182e0e878a5e5a595ee4ab93be2b182230c054384e46b95ee5db93e653794e65a595f643383248c0043616058344e004322696fa5b665382818c5d791ae32d95eef49a27e35d8cc1df2737068e5175f608f268559346689f8d7633077c9cdc1a3945d7d823c9a14e62391ee3eb95f6465ce219834918010610cbaf14bcaf724bcd133f9c82f158cf0b0349180c86c9cbaf235c6b72bdcd13328fc6bb1983be4e6e0d1ca0021a170021813228c8d71adcb4b2bdcd13f1aec660ef939b8347280000a196f016185314bded2d2caf724cfc47c2f09ce21983462838) ⟨⟨⟨⟨A,⟨B.1,B.2⟩⟩,⟨E,⟨F.1,F.2⟩⟩⟩,⟨⟨H,⟨K,L.1⟩⟩,⟨L.2,⟨M.1,M.2⟩⟩⟩⟩,⟨⟨⟨O,⟨P,Q⟩⟩,⟨S,⟨T,U⟩⟩⟩,⟨⟨V,⟨m,q.1⟩⟩,⟨q.2,⟨s,y⟩⟩⟩⟩⟩ (by decide +kernel)
+
 def T75L228 : ueU := ⟨2501,2504,-4999,-472,-2499,6551,-9999,2500,7029⟩
-theorem T75gL228 {j l:ℕ} (lj:l+3 <= j) (hl:l=6) : T75L228.Good72 0 j l := by
+theorem T75gL228 {j l:ℕ} (lj:l+3 ≤ j) (hl:l=6) : T75L228.Good72 0 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,0,0,a,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,g / 512,0,(k - r + w) / 64,0,0,(k - r + w - 64) / 128,0,0,(g - (2 ^ l * D)) / 64]
@@ -3844,7 +2625,7 @@ theorem T75gL228 {j l:ℕ} (lj:l+3 <= j) (hl:l=6) : T75L228.Good72 0 j l := by
  have gd:512∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=64:=by rw[hl];decide
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
@@ -3855,277 +2636,90 @@ theorem T75gL228 {j l:ℕ} (lj:l+3 <= j) (hl:l=6) : T75L228.Good72 0 j l := by
  simp only [ueU.value,T75L228,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have G:0 <= i:=ii
-  have m:0 <= v:=vn
-  have f:i+v <= 1:=iv
-  have O:e <= 1:=eu
-  have T:0 <= r:=rn
-  have y:0 <= k+i:=_elKI ki
-  have L:4*v-3*i <= 2*k-w:=_elSO so bn
-  have xa:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have F:64 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 64:=_elEq lh
-  have M:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have A:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have S:0 <= ((2:ℤ)^l*D) \/ k-r+w <= -3*((2:ℤ)^l) \/ 3*((2:ℤ)^l) <= k-r+w \/ k-r+w <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= -((2:ℤ)^l) /\ -((2:ℤ)^l) <= k-r+w:=_elMov mov
-  have C:g <= 0 /\ 0 <= g:=_elEq' g0
-  have W:w <= r+i:=wi
-  have N:0 <= w \/ -w <= k:=_elZero zero
-  have Q:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have s:v <= 0 \/ 0 <= w \/ 1-w <= k:=_elZ3b ii iv vn z3
-  have B:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have V:r <= 0 \/ 2 <= r \/ w <= 0 \/ 2 <= w \/ k <= 1:=_elSH sh
-  have H:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have c:0 <= ((2:ℤ)^l*D) \/ k-r+w-64 <= 2*64*((k-r+w-64)/128) /\ 2*64*((k-r+w-64)/128) <= k-r+w-64:=_elPar parity lh
+  have G:0 ≤ i:=ii
+  have m:0 ≤ v:=vn
+  have f:i+v ≤ 1:=iv
+  have O:e ≤ 1:=eu
+  have T:0 ≤ r:=rn
+  have y:0 ≤ k+i:=_elKI ki
+  have L:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have xa:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have F:64 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 64:=_elEq lh
+  have M:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have A:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have S:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ -3*((2:ℤ)^l) ∨ 3*((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ -((2:ℤ)^l) ∧ -((2:ℤ)^l) ≤ k-r+w:=_elMov mov
+  have C:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have W:w ≤ r+i:=wi
+  have N:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have Q:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have s:v ≤ 0 ∨ 0 ≤ w ∨ 1-w ≤ k:=_elZ3b ii iv vn z3
+  have B:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have V:r ≤ 0 ∨ 2 ≤ r ∨ w ≤ 0 ∨ 2 ≤ w ∨ k ≤ 1:=_elSH sh
+  have H:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have c:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-64 ≤ 2*64*((k-r+w-64)/128) ∧ 2*64*((k-r+w-64)/128) ≤ k-r+w-64:=_elPar parity lh
   by_contra! hn
-  have E:1+(2501)*k+(2504)*r+(-4999)*e+(-472)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7029)*0 <= 0:=by clear * - hn g0;omega
-  obtain c|c:=c
-  .obtain N|N:=N
-   .obtain B|B:=B
-    .obtain x|x:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 x M.1 O T
-     .obtain A|A|A:=A
-      .exact _c24 _E 16 E F.1 A C.1 N B c O y L
-      .exact _c24 _E 17 E G F.1 A C.1 W B c O T
-      .obtain q|q:=lt_or_ge e 1
-       .exact _c24 _E 18 E q A.1 C.1 N B c T L
-       .obtain P|P:=lt_or_ge k 1
-        .exact _c2 _E 17 x q P m M.2 A.2 B L
-        .exact _c24 _E 19 E x P G M.2 A.1 C.1 B c O
-    .obtain Q|Q:=Q
-     .exact _c24 _E 20 E G C.1 N Q B c T L
-     .exact _c24 _E 21 E G C.1 f N Q.1 B c L
-   .obtain B|B:=B
-    .obtain x|x:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 x M.1 O T
-     .obtain A|A|A:=A
-      .exact _c24 _E 22 E G F.1 A C.1 N B c O L
-      .exact _c24 _E 17 E G F.1 A C.1 W B c O T
-      .obtain q|q:=lt_or_ge e 1
-       .exact _c24 _E 23 E q G C.1 N B c T L
-       .obtain P|P:=lt_or_ge k 1
-        .exact _c2 _E 17 x q P m M.2 A.2 B L
-        .exact _c24 _E 19 E x P G M.2 A.1 C.1 B c O
-    .obtain Q|Q:=Q
-     .exact _c24 _E 24 E G C.1 N Q B c T L
-     .obtain A|A|A:=A
-      .exact _c24 _E 25 E G F.1 A C.1 f N B c L
-      .exact _c24 _E 26 E G F.1 A C.1 f Q.1 Q.2 B c
-      .exact _c24 _E 27 E G A.2 C.1 f Q.1 Q.2 B c
-  .obtain H|H:=H
-   .obtain B|B:=B
-    .obtain N|N:=N
-     .obtain U|U:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 U M.1 O T
-      .obtain A|A|A:=A
-       .exact _c24 _E 28 E F.1 A C.1 N B H O y L
-       .obtain V|V|V|V|V:=V
-        .exact _c24 _E 29 E U G F.1 M.2 A C.1 W B V H
-        .obtain K|K:=lt_or_ge ((r-e)/2) 1
-         .exact _c1 _E 10 K M.1 V O
-         .exact _c24 _E 30 E K G F.1 M.2 A C.1 W B H O
-        .exact _c24 _E 31 E U G F.1 M.2 A C.1 W B V H
-        .obtain K|K:=lt_or_ge ((r-e)/2) 1
-         .exact _c2 _E 31 K m M.1 W B V O
-         .exact _c24 _E 30 E K G F.1 M.2 A C.1 W B H O
-        .exact _c25 _E 0 m F.1 A W B V
-       .obtain P|P:=lt_or_ge e 1
-        .exact _c25 _E 1 E P A.1 C.1 N B H T L
-        .obtain K|K:=lt_or_ge k 1
-         .exact _c2 _E 17 U P K m M.2 A.2 B L
-         .exact _c25 _E 2 E U K G M.2 A.1 C.1 B H O
-     .obtain U|U:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 U M.1 O T
-      .obtain A|A|A:=A
-       .exact _c25 _E 3 E G F.1 A C.1 N B H O L
-       .obtain V|V|V|V|V:=V
-        .exact _c24 _E 29 E U G F.1 M.2 A C.1 W B V H
-        .obtain K|K:=lt_or_ge ((r-e)/2) 1
-         .exact _c1 _E 10 K M.1 V O
-         .exact _c24 _E 30 E K G F.1 M.2 A C.1 W B H O
-        .exact _c24 _E 31 E U G F.1 M.2 A C.1 W B V H
-        .obtain K|K:=lt_or_ge ((r-e)/2) 1
-         .exact _c2 _E 31 K m M.1 W B V O
-         .exact _c24 _E 30 E K G F.1 M.2 A C.1 W B H O
-        .exact _c25 _E 0 m F.1 A W B V
-       .obtain P|P:=lt_or_ge e 1
-        .exact _c25 _E 4 E P G A.1 C.1 B H T L
-        .obtain K|K:=lt_or_ge k 1
-         .exact _c2 _E 17 U P K m M.2 A.2 B L
-         .exact _c25 _E 2 E U K G M.2 A.1 C.1 B H O
-    .obtain A|A|A:=A
-     .exact _c25 _E 5 E G F.1 A C.1 f B H T y
-     .obtain Q|Q:=Q
-      .exact _c25 _E 6 E G F.1 A C.1 W Q B H T
-      .exact _c25 _E 7 E G F.1 A C.1 f Q.1 Q.2 B H
-     .obtain Q|Q:=Q
-      .exact _c25 _E 8 E G C.1 W Q B H T L
-      .exact _c25 _E 9 E G A.2 C.1 f Q.1 Q.2 B H
-   .obtain N|N:=N
-    .obtain B|B:=B
-     .obtain U|U:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 U M.1 O T
-      .obtain A|A|A:=A
-       .obtain P|P:=lt_or_ge e 1
-        .exact _c25 _E 10 E P F.1 A C.1 N B H y L
-        .obtain K|K:=lt_or_ge ((r-e)/2) 32
-         .exact _c25 _E 11 K m F.1 M.1 A N B O y
-         .obtain S|S|S|S|S:=S
-          .exact _c25 _E 12 E K F.1 M.2 A S C.1 N B O L
-          .exact _c25 _E 13 E xa F.1 S C.1 N B O y L
-          .exact _c25 _E 14 F.1 A S
-          .exact _c25 _E 15 F.1 A S.2
-          .obtain o|o:=lt_or_ge k 1
-           .exact _c25 _E 16 P K o m F.2 M.2 S.2 B L
-           .exact _c25 _E 17 E K o G M.2 C.1 N B H O
-       .exact _c25 _E 18 E G F.1 A C.1 W B H O T
-       .obtain P|P:=lt_or_ge e 1
-        .exact _c25 _E 19 E P A.2 C.1 N B H T L
-        .obtain K|K:=lt_or_ge k 1
-         .exact _c2 _E 17 U P K m M.2 A.2 B L
-         .exact _c25 _E 20 E U K G M.2 C.1 N B H O
-     .obtain A|A|A:=A
-      .obtain q|q:=lt_or_ge i 1
-       .exact _c25 _E 21 E q F.1 A C.1 N B H y L
-       .exact _c25 _E 22 E q F.1 A C.1 f N B H y
-      .exact _c25 _E 23 E G F.1 A C.1 f W B H T
-      .obtain Q|Q:=Q
-       .exact _c25 _E 24 E A.2 C.1 N Q B H T L
-       .exact _c25 _E 25 E A.2 C.1 f N Q.1 B H L
-    .obtain B|B:=B
-     .obtain U|U:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 U M.1 O T
-      .obtain A|A|A:=A
-       .obtain P|P:=lt_or_ge e 1
-        .exact _c25 _E 26 E P G F.1 A C.1 N B H L
-        .obtain K|K:=lt_or_ge ((r-e)/2) 32
-         .exact _c25 _E 27 K F.1 M.1 A N O
-         .obtain S|S|S|S|S:=S
-          .exact _c25 _E 28 E K G M.2 S C.1 N B O L
-          .exact _c25 _E 29 E G xa F.1 S C.1 N B O L
-          .exact _c25 _E 14 F.1 A S
-          .exact _c25 _E 15 F.1 A S.2
-          .obtain o|o:=lt_or_ge k 1
-           .exact _c25 _E 16 P K o m F.2 M.2 S.2 B L
-           .exact _c25 _E 30 E K o G xa F.2 M.2 C.1 B H O
-       .exact _c25 _E 18 E G F.1 A C.1 W B H O T
-       .obtain P|P:=lt_or_ge e 1
-        .exact _c25 _E 31 E P G C.1 N B H T L
-        .obtain K|K:=lt_or_ge k 1
-         .exact _c2 _E 17 U P K m M.2 A.2 B L
-         .exact _c26 _E 0 E U K G M.2 A.2 C.1 B H O
-     .obtain Q|Q:=Q
-      .exact _c26 _E 1 E G C.1 N Q B H T L
-      .obtain A|A|A:=A
-       .obtain P|P:=lt_or_ge i 1
-        .obtain s|s|s:=s
-         .exact _c26 _E 2 E G F.1 A C.1 N s B H L
-         .exact _c26 _E 3 E P F.1 A C.1 N s B H L
-         .obtain xb|xb:=lt_or_ge v 1
-          .exact _c26 _E 4 E xb G F.1 A C.1 Q.2 s B H
-          .obtain o|o:=lt_or_ge ((r-e)/2) 33
-           .exact _c26 _E 5 o F.1 M.1 A s B
-           .obtain S|S|S|S|S:=S
-            .exact _c26 _E 6 E o G M.2 S C.1 f s B L
-            .exact _c26 _E 7 E G xa F.1 S C.1 f s B L
-            .exact _c25 _E 14 F.1 A S
-            .exact _c25 _E 15 F.1 A S.2
-            .exact _c26 _E 8 E o G xa F.2 M.2 S.2 C.1 f B L
-        .exact _c26 _E 9 E P F.1 A C.1 f N Q.2 B H
-       .exact _c26 _E 10 E G F.1 A C.1 f Q.1 Q.2 B H
-       .exact _c26 _E 11 E G A.2 C.1 f Q.1 Q.2 B H
+  have E:1+(2501)*k+(2504)*r+(-4999)*e+(-472)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7029)*0 ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 24 (_FB 12 (_FB 6 (_FB 3 _ft4 (_FY 3 (_FR _rbg) _ff38 (_FR _rbJ))) (_FB 9 (_FY 6 _ff0 _ff27 _ff1) (_FY 9 _ff6 _ff7 _ff17))) (_FB 18 (_FB 15 (_FY 12 _ff3 _ff19 _ff42) (_FY 15 _ff10 _ff40 _ff14)) (_FB 21 (_FY 18 _ff20 _ff2 _ff8) (_FY 21 _ff31 _ff4 _ff11)))) (_FD 18 (_FC 0x2ef953e2a980618c300d250c55300c41800182a9eab79c660b00c32800183c90b1f1e062b058061941a0162187a7242cbff1f1e062b0580629400432160f2801309217aade71982c030ca0000d90001827011411e2c80b154cc439c433040a32823c58fd64af8f4e455ce1cdc2430c1a01624718f16ce9217ba0529f8215018a50010c8583ca000bf64858f0656c82198200310a0000d900018270102c) (_FC 0x5df2148d300c318601b088d300c418001c859908608b83234c03186086c3968e46991fe368f8f0315c38031ca0454380444381846991fe3e38f7779c661500c52838504877234c6d1f1e062b0a8062941c2da511afa0a8630210c138c42cc8eb0440b80628c004302e38caf210c1125e3dfce1c7608186150615663e382bce33058062142a0010c098003078f8e3c7de51982c030ca0d25de06558f1e018830132004341e1bd51f1c78fbca330580621400432160f4800f88c5e62591ffec9516018c30442004341e08a8700888713091fe3e38f7779c660b00c42838974877c347c7818ac1601885070ec9896be81618c080324e0296fe3e382bce330580621400430160001b2000304e02041e2c80bfd7b40cc270294fc102141078b1c0ff5ccb1b82041834183d390b7088d300c518001c3c59706469958608031861c3c5925e561821efe70e3b040c30010c0980018683e03c780620c04c8010d0791c63c58f4e42ee814a7e08540629400432160f480018683f6478f00c4182210021a0f04543804443817ec8ff20dc95f1eef044e1700c5283817ec877c37cd814a7e0854062141c3b2341959e3cd9605c518100649df0f165bf822b6410cc10018a50010c0580006c8000c13808160bbe46990a018630c1e42de5b38737038630682ef91a690030c6183c85b4801863068000c1e9c8d32b0d0100c5180002d437aa80fbc560800c328008642c049002611f1c15e71982c030ca0000d9000182702d48e31e2d9d1e3f740a53f042a0314a002190b01240017ec115b208660800c328000364000609c2c0101c)) ⟨⟨⟨⟨A,⟨B,C.1⟩⟩,⟨E,⟨F.1,F.2⟩⟩⟩,⟨⟨G,⟨H,L⟩⟩,⟨M.1,⟨M.2,N⟩⟩⟩⟩,⟨⟨⟨O,⟨Q,(Or.imp id (Or.imp id (Or.imp id (Or.imp (fun p=>⟨(fun _=>trivial) p.1,p.2⟩) (fun p=>⟨(fun _=>trivial) p.1,p.2⟩))))) S⟩⟩,⟨T,⟨V,W⟩⟩⟩,⟨⟨(Or.imp id (fun _=>trivial)) c,⟨f,m⟩⟩,⟨s,⟨xa,y⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have B:0 <= i:=ii
-  have C:i+v <= 1:=iv
-  have M:0 <= k+i:=_elKI ki
-  have E:4*v-3*i <= 2*k-w:=_elSO so bn
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:64 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 64:=_elEq lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have K:v <= e:=_elVE ii iv vn en ve
-  have N:g <= r:=gr
-  have A:5*g <= 4*r \/ 2*g <= w+r:=fd
+ ·have B:0 ≤ i:=ii
+  have C:i+v ≤ 1:=iv
+  have M:0 ≤ k+i:=_elKI ki
+  have E:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:64 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 64:=_elEq lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have K:v ≤ e:=_elVE ii iv vn en ve
+  have N:g ≤ r:=gr
+  have A:5*g ≤ 4*r ∨ 2*g ≤ w+r:=fd
   by_contra! hn
-  have L:1+(2501)*k+(2504)*r+(-4999)*e+(-472)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7029)*e <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c26 _E 12 L B F G.1 H C K A M E
-  .exact _c26 _E 13 L B F G.1 H C K N A E
- .have K:0 <= i:=ii
-  have M:i+v <= 1:=iv
-  have W:e <= 1:=eu
-  have c:0 <= r:=rn
-  have E:4*v-3*i <= 2*k-w:=_elSO so bn
-  have F:64 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 64:=_elEq lh
-  have N:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have G:8*((2:ℤ)^l) <= g:=upp
-  have A:v <= e:=_elVE ii iv vn en ve
-  have B:k <= r-w /\ r-w <= k:=_elEq' kn
-  have L:g-((2:ℤ)^l*D) <= r+i:=lg
-  have C:v <= 0 \/ 2 <= r:=_elVR ii iv vn vr
-  have V:g-((2:ℤ)^l*D) <= 64*((g-(2:ℤ)^l*D)/64) /\ 64*((g-(2:ℤ)^l*D)/64) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have L:1+(2501)*k+(2504)*r+(-4999)*e+(-472)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7029)*e ≤ 0:=by clear * - hn;omega
+  exact _fT _E 11 (_FB 5 _ft5 (_FB 8 (_FB 6 (_FL _ff38) _ft1) (_FB 9 (_FL (_FR _rb0)) _ft2))) (_FC 0x85) ⟨⟨⟨A,B⟩,⟨C,⟨E,F⟩⟩⟩,⟨⟨G.1,⟨H,K⟩⟩,⟨L,⟨M,N⟩⟩⟩⟩ (by decide +kernel)
+ ·have K:0 ≤ i:=ii
+  have M:i+v ≤ 1:=iv
+  have W:e ≤ 1:=eu
+  have c:0 ≤ r:=rn
+  have E:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have F:64 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 64:=_elEq lh
+  have N:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have G:8*((2:ℤ)^l) ≤ g:=upp
+  have A:v ≤ e:=_elVE ii iv vn en ve
+  have B:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have L:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have C:v ≤ 0 ∨ 2 ≤ r:=_elVR ii iv vn vr
+  have V:g-((2:ℤ)^l*D) ≤ 64*((g-(2:ℤ)^l*D)/64) ∧ 64*((g-(2:ℤ)^l*D)/64) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
   by_contra! hn
-  have H:1+(2501)*k+(2504)*r+(-4999)*e+(-472)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7029)*e <= 0:=by clear * - hn;omega
-  obtain C|C:=C
-  .exact _c26 _E 14 H K F.1 G A B.2 L C c E
-  .obtain O|O:=lt_or_ge i 1
-   .obtain P|P:=lt_or_ge v 1
-    .exact _c26 _E 15 H P K F.1 G A B.2 L C E
-    .obtain Q|Q:=lt_or_ge ((r-e)/2) 1
-     .exact _c1 _E 10 Q N.1 C W
-     .obtain S|S:=lt_or_ge k 3
-      .exact _c4 _E 19 O P Q S N.2 A B.2 E
-      .obtain T|T:=lt_or_ge ((r-e)/2) 2
-       .exact _c26 _E 16 H S T K F.1 N.1 G M A B.1 L
-       .obtain U|U:=lt_or_ge ((g-(2:ℤ)^l*D)/64) 1
-        .exact _c26 _E 17 H T U K F.1 N.2 G M A B.2 V.1 E
-        .exact _c26 _E 18 H U K F.1 G M A B.2 L V.2 E
-   .exact _c26 _E 19 H O F.1 G M A B.2 L C E
- .have M:0 <= i:=ii
-  have V:i+v <= 1:=iv
-  have m:0 <= e:=en
-  have o:e <= 1:=eu
-  have P:4*v-3*i <= 2*k-w:=_elSO so bn
-  have Q:0 <= a:=an
-  have G:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have A:64 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 64:=_elEq lh
-  have W:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have U:k-r+w <= 64*((k-r+w)/64) /\ 64*((k-r+w)/64) <= k-r+w:=by clear * - td ii iv vn eu en;omega
-  have N:g <= 8*64*(g/512) /\ 8*64*(g/512) <= g:=by clear * - gd ii iv vn eu en;omega
-  have c:8*((2:ℤ)^l) <= g:=upp
-  have B:v <= e:=_elVE ii iv vn en ve
-  have H:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have S:w <= 2*r+i-4*v:=wv
-  have f:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have K:v <= 0 \/ a <= 1 /\ 1 <= a:=_elVA ii iv vn va
-  have O:0 <= ((2:ℤ)^l*D) \/ k-r+w-64 <= 2*64*((k-r+w-64)/128) /\ 2*64*((k-r+w-64)/128) <= k-r+w-64:=_elPar parity lh
+  have H:1+(2501)*k+(2504)*r+(-4999)*e+(-472)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7029)*e ≤ 0:=by clear * - hn;omega
+  exact _fT _E 17 (_FB 8 (_FH 0 _ff9 _ff35 _ff28 _ff32 _ff1 _ff38 _ff5 (_FR _rb0)) (_FB 12 (_FQ 8 _ff0 _ff29 _ff2 _ff6) (_FB 14 (_FP 12 _ff7 (_FR (_l (_s _v6 _v7) (_m 64 _v38)))) _ft11))) (_FC 0x11de4e797162b3e9a3fd80fef158106282d159d2fb283cf0f1f2c7fb01fde2b020e505a2b3967e463a5ee50794363fd80fef158108280084a6c2d159ccf72efc9d7291f4d01c718010449ce83714e6b2eec98f1fcc0c186006140f2abc8ef4bcc0f0c6002132723bc2d1e4cbbbd347fb01fde2b020c5001090b80108899be65dd85a3cfe9a3fd80fef158106280c) ⟨⟨⟨⟨A,B.1⟩,⟨B.2,C⟩⟩,⟨⟨E,F.1⟩,⟨G,H⟩⟩⟩,⟨⟨⟨K,L⟩,⟨M,N.1⟩⟩,⟨⟨N.2,V.1⟩,⟨V.2,⟨W,c⟩⟩⟩⟩⟩ (by decide +kernel)
+ ·have M:0 ≤ i:=ii
+  have V:i+v ≤ 1:=iv
+  have m:0 ≤ e:=en
+  have o:e ≤ 1:=eu
+  have P:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have Q:0 ≤ a:=an
+  have G:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have A:64 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 64:=_elEq lh
+  have W:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have U:k-r+w ≤ 64*((k-r+w)/64) ∧ 64*((k-r+w)/64) ≤ k-r+w:=by clear * - td ii iv vn eu en;omega
+  have N:g ≤ 8*64*(g/512) ∧ 8*64*(g/512) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have c:8*((2:ℤ)^l) ≤ g:=upp
+  have B:v ≤ e:=_elVE ii iv vn en ve
+  have H:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have S:w ≤ 2*r+i-4*v:=wv
+  have f:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have K:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a:=_elVA ii iv vn va
+  have O:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-64 ≤ 2*64*((k-r+w-64)/128) ∧ 2*64*((k-r+w-64)/128) ≤ k-r+w-64:=_elPar parity lh
   by_contra! hn
-  have C:1+(2501)*k+(2504)*r+(-4999)*e+(-472)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7029)*e <= 0:=by clear * - hn;omega
-  obtain O|O:=O
-  .exact _c26 _E 20 C M Q A.1 c B H.2 S O o P
-  .obtain T|T:=lt_or_ge ((k-r+w)/64) 11
-   .obtain E|E:=lt_or_ge ((k-r+w-64)/128) 5
-    .exact _c26 _E 21 C E M Q G A.1 c V B H.2 O.1 P
-    .exact _c26 _E 22 T E U.1 O.2
-   .obtain E|E:=lt_or_ge i 1
-    .obtain F|F:=lt_or_ge ((r-e)/2) 171
-     .exact _c26 _E 23 E F Q A.1 W.1 c H.2 f o
-     .obtain K|K:=K
-      .obtain L|L:=lt_or_ge (g/512) 2
-       .exact _c26 _E 24 C T F L M G A.2 W.2 U.2 N.1 B f K
-       .exact _c26 _E 25 C L M Q G A.2 N.2 B H.2 S K P
-      .obtain L|L:=lt_or_ge (g/512) 2
-       .exact _c26 _E 26 C T F L M G A.2 W.2 U.2 N.1 B H.1 K.1 m
-       .exact _c26 _E 27 C L M G A.2 N.2 V B H.2 S K.2 P
-    .obtain F|F:=lt_or_ge (g/512) 2
-     .exact _c26 _E 28 C T E F G A.2 U.2 N.1 B S f m
-     .exact _c26 _E 29 C E F Q G A.2 N.2 V B H.2 S P
+  have C:1+(2501)*k+(2504)*r+(-4999)*e+(-472)*w+(-2499)*g+(6551)*i+(-9999)*v+(2500)*((2:ℤ)^l*D)+(7029)*e ≤ 0:=by clear * - hn;omega
+  exact _fT _E 24 (_FB 12 (_FB 6 (_FB 3 (_FY 0 _ff38 (_FR _rbJ) _ff9) (_FY 3 (_FR _rb0) _ff4 _ff36)) (_FB 9 (_FY 6 _ff22 _ff39 _ff0) (_FY 9 (_FR _rdP) (_FR _rdR) _ff86))) (_FB 18 (_FB 15 (_FY 12 _ff1 _ff23 _ff24) (_FY 15 _ff87 (_FR _rdH) _ff2)) (_FB 21 (_FY 18 _ff6 _ff7 _ff5) (_FY 21 _ff25 _ff15 _ff3)))) (_FC 0x284b37248c84f21ad31726ce59d7a33077538dc184145097de73d9e2e491a6265e1a61e621f585615ea74ec2049400834f650a616425909e435a1764d9cb3af4660eea71b830828a142fc84b2fbce7b3c5d0b72f0e4128ecbeb00cb1801065eca1222c86b212cb3742ec9b39675e8cc1dd4e370610514244590d64259e2e85b9787209e26621e1b07610286004197b0708132cdca03297e0d30bc7ff054718558689c008644d3074c0cdeb03c3188131f9c84b2cdc84f21aca034bfe59f949b8335e8cc16494014331e02c310640990963d1966e50194be73dcb3af4660eea71b8308282c) ⟨⟨⟨⟨A.1,⟨A.2,B⟩⟩,⟨C,⟨G,H.1⟩⟩⟩,⟨⟨H.2,⟨K,M⟩⟩,⟨N.1,⟨N.2,O⟩⟩⟩⟩,⟨⟨⟨P,⟨Q,S⟩⟩,⟨U.1,⟨U.2,V⟩⟩⟩,⟨⟨W.1,⟨W.2,c⟩⟩,⟨f,⟨m,o⟩⟩⟩⟩⟩ (by decide +kernel)
+
 def T75L556 : ueU := ⟨2133,10004,-9999,2132,-9999,10002,-9999,10000,10001⟩
-theorem T75gL556 {j l:ℕ} (lj:l+3 <= j) (hl:l=6) : T75L556.Good72 1135 j l := by
+theorem T75gL556 {j l:ℕ} (lj:l+3 ≤ j) (hl:l=6) : T75L556.Good72 1135 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,cash,0,a,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,g / 512,0,(k - r + w) / 64,0,0,(k - r + w - 64) / 128,0,0,(g - (2 ^ l * D)) / 64]
@@ -4135,7 +2729,7 @@ theorem T75gL556 {j l:ℕ} (lj:l+3 <= j) (hl:l=6) : T75L556.Good72 1135 j l := b
  have gd:512∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=64:=by rw[hl];decide
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
@@ -4146,184 +2740,97 @@ theorem T75gL556 {j l:ℕ} (lj:l+3 <= j) (hl:l=6) : T75L556.Good72 1135 j l := b
  simp only [ueU.value,T75L556,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have N:0 <= i:=ii
-  have q:0 <= v:=vn
-  have S:i+v <= 1:=iv
-  have T:e <= 1:=eu
-  have K:0 <= r:=rn
-  have c:0 <= k+i:=_elKI ki
-  have L:4*v-3*i <= 2*k-w:=_elSO so bn
-  have V:8*k-4*w-34-31*i <= cash:=floor
-  have F:0 <= cash:=pos
-  have s:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have M:64 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 64:=_elEq lh
-  have O:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have A:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have C:g <= 0 /\ 0 <= g:=_elEq' g0
-  have W:w <= r+i:=wi
-  have H:0 <= w \/ -w <= k:=_elZero zero
-  have P:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have f:v <= 0 \/ 0 <= w \/ 1-w <= k:=_elZ3b ii iv vn z3
-  have B:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have G:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have U:0 <= ((2:ℤ)^l*D) \/ k-r+w-64 <= 2*64*((k-r+w-64)/128) /\ 2*64*((k-r+w-64)/128) <= k-r+w-64:=_elPar parity lh
+  have N:0 ≤ i:=ii
+  have q:0 ≤ v:=vn
+  have S:i+v ≤ 1:=iv
+  have T:e ≤ 1:=eu
+  have K:0 ≤ r:=rn
+  have c:0 ≤ k+i:=_elKI ki
+  have L:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have V:8*k-4*w-34-31*i ≤ cash:=floor
+  have F:0 ≤ cash:=pos
+  have s:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have M:64 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 64:=_elEq lh
+  have O:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have A:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have C:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have W:w ≤ r+i:=wi
+  have H:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have P:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have f:v ≤ 0 ∨ 0 ≤ w ∨ 1-w ≤ k:=_elZ3b ii iv vn z3
+  have B:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have G:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have U:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-64 ≤ 2*64*((k-r+w-64)/128) ∧ 2*64*((k-r+w-64)/128) ≤ k-r+w-64:=_elPar parity lh
   by_contra! hn
-  have E:1+(2133)*k+(10004)*r+(-9999)*e+(2132)*w+(-9999)*g+(10002)*i+(-9999)*v+(10000)*((2:ℤ)^l*D)+(10001)*0+(1135)*cash <= 0:=by clear * - hn g0;omega
-  obtain U|U:=U
-  .obtain H|H:=H
-   .obtain B|B:=B
-    .obtain Q|Q:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 Q O.1 T K
-     .exact _c26 _E 30 E Q N O.2 C.1 W H B U L F
-    .obtain A|A|A:=A
-     .exact _c26 _E 31 E M.1 A C.1 S H B U c L F
-     .exact _c27 _E 0 E M.1 A C.1 S W B U K V F
-     .exact _c27 _E 1 E N A.1 C.1 H B U K L F
-   .obtain B|B:=B
-    .obtain Q|Q:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 Q O.1 T K
-     .exact _c27 _E 2 E Q N O.2 C.1 H B U K L F
-    .obtain P|P:=P
-     .exact _c27 _E 3 E N C.1 H P B U K L F
-     .exact _c27 _E 4 E N C.1 S H P.1 B U L F
-  .obtain G|G:=G
-   .obtain B|B:=B
-    .obtain Q|Q:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 Q O.1 T K
-     .obtain A|A|A:=A
-      .exact _c27 _E 5 E M.1 A C.1 B G T K c V F
-      .exact _c27 _E 6 E Q q M.1 O.2 A C.1 W B G T V
-      .exact _c27 _E 7 E Q N O.2 A.1 C.1 B G K L F
-    .obtain A|A|A:=A
-     .exact _c27 _E 8 E M.1 A C.1 S B G K c V F
-     .exact _c27 _E 9 E q M.1 A C.1 S W B G K V
-     .obtain P|P:=P
-      .exact _c27 _E 10 E N A.1 C.1 W P B G K F
-      .exact _c27 _E 11 E N A.1 C.1 S P.1 P.2 B G F
-   .obtain H|H:=H
-    .obtain B|B:=B
-     .obtain m|m:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 m O.1 T K
-      .obtain A|A|A:=A
-       .obtain o|o:=lt_or_ge ((r-e)/2) 32
-        .exact _c25 _E 11 o q M.1 O.1 A H B T c
-        .exact _c27 _E 12 E o N s M.2 O.2 C.1 H B G L F
-       .exact _c27 _E 13 E M.1 A C.1 W B G T K V F
-       .exact _c27 _E 14 E m N O.2 A.2 C.1 H B G L F
-     .obtain A|A|A:=A
-      .obtain x|x:=lt_or_ge ((r-e)/2) 32
-       .exact _c27 _E 15 x q M.1 O.1 A S H B c
-       .exact _c27 _E 16 E x s M.2 O.2 C.1 H B G c L F
-      .exact _c27 _E 17 E M.1 A C.1 S W B G K V F
-      .exact _c27 _E 18 E A.2 C.1 H B G K c L F
-    .obtain B|B:=B
-     .obtain m|m:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 m O.1 T K
-      .obtain A|A|A:=A
-       .obtain o|o:=lt_or_ge ((r-e)/2) 32
-        .exact _c25 _E 27 o M.1 O.1 A H T
-        .exact _c27 _E 19 E o N s M.2 O.2 C.1 H B G L F
-       .exact _c27 _E 13 E M.1 A C.1 W B G T K V F
-       .exact _c27 _E 20 E m N O.2 A.2 C.1 H B G L F
-     .obtain P|P:=P
-      .exact _c27 _E 21 E N C.1 H P B G K L F
-      .obtain A|A|A:=A
-       .obtain f|f|f:=f
-        .exact _c27 _E 22 E N M.1 A C.1 H f B G L F
-        .exact _c27 _E 23 E N M.1 A C.1 H f B G L F
-        .exact _c27 _E 24 E N M.1 A C.1 S f B G L F
-       .exact _c27 _E 25 E M.1 A C.1 S P.1 P.2 B G V F
-       .exact _c27 _E 26 E N A.2 C.1 S P.1 P.2 B G F
+  have E:1+(2133)*k+(10004)*r+(-9999)*e+(2132)*w+(-9999)*g+(10002)*i+(-9999)*v+(10000)*((2:ℤ)^l*D)+(10001)*0+(1135)*cash ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 24 (_FB 12 (_FB 6 (_FB 3 _ft4 (_FY 3 (_FR _rbs) _ff12 _ff27)) (_FB 9 (_FY 6 _ff17 _ff10 _ff1) (_FY 9 _ff38 (_FR _rbJ) _ff0))) (_FB 18 (_FB 15 (_FY 12 _ff6 _ff7 _ff19) (_FY 15 _ff2 _ff3 _ff20)) (_FB 21 (_FY 18 _ff13 _ff14 _ff11) (_FY 21 _ff31 _ff8 _ff4)))) (_FC 0x261fdcb9334fa00628cc0d4585acbad04f07883000c08fee4e5995e38811d4bcfc0a294c08fee6579bee407bf9c38ec1030c2a3023fb95663ff8e204752f3f028a50a80018e947ff22ac08ea5e7e0510a0e20682aec7ff3e4aabea587e0d02062814d0020127fa09072aec7ff24dcaabea587e0d0208289bf9949d018318100609c0003f4000609c04ce7a15ce3dfce1c7608106303dbc525af53549613d1f089e0f10a0031524fc9076b4cff2b9c7bf9c38ec1038cb68ffe3dbb3257393960b0c30200c138008ee8257cf99c018a3029a0023a49fe8257c90724de700638c4df8fff32b32573900e0b0c30200c1380007e8000c138080c261fdcb9334fb00628c63a5246fb00620c1c041f8c7b722ccedf246c56b00c71800303dbc4a5af53549614d1f089e0f10a0032689c48811d4bcfc0a214471cca459906ed692362b580638c006499625430c807ea6a92c2950d80c5280003f4000609c0405130fee5c95be78d8118fc37030a518e94adf3c6c08c7e1b81842838c9a0adf9c78d8118fc37030a501fa000304e026723cd8fee4819157387e8611146303db95be3f796bd4d52584f47c22783c52800c547b72b7c7832b9c7bf90d47e0ff5b9b82062800477412be56f93f65559907387686181c603f4000609c0406044) ⟨⟨⟨⟨A,⟨B,C.1⟩⟩,⟨E,⟨F,G⟩⟩⟩,⟨⟨H,⟨K,L⟩⟩,⟨M.1,⟨M.2,N⟩⟩⟩⟩,⟨⟨⟨O.1,⟨O.2,P⟩⟩,⟨S,⟨T,(Or.imp id (fun _=>trivial)) U⟩⟩⟩,⟨⟨V,⟨W,c⟩⟩,⟨f,⟨q,s⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have S:0 <= i:=ii
-  have L:0 <= v:=vn
-  have B:i+v <= 1:=iv
-  have M:0 <= e:=en
-  have N:0 <= k+i:=_elKI ki
-  have O:4*v-3*i <= 2*k-w:=_elSO so bn
-  have C:8*k-4*w-34-31*i <= cash:=floor
-  have E:0 <= cash:=pos
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:64 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 64:=_elEq lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have P:v <= e:=_elVE ii iv vn en ve
-  have Q:g <= r:=gr
-  have A:5*g <= 4*r \/ 2*g <= w+r:=fd
+ ·have S:0 ≤ i:=ii
+  have L:0 ≤ v:=vn
+  have B:i+v ≤ 1:=iv
+  have M:0 ≤ e:=en
+  have N:0 ≤ k+i:=_elKI ki
+  have O:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have C:8*k-4*w-34-31*i ≤ cash:=floor
+  have E:0 ≤ cash:=pos
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:64 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 64:=_elEq lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have P:v ≤ e:=_elVE ii iv vn en ve
+  have Q:g ≤ r:=gr
+  have A:5*g ≤ 4*r ∨ 2*g ≤ w+r:=fd
   by_contra! hn
-  have K:1+(2133)*k+(10004)*r+(-9999)*e+(2132)*w+(-9999)*g+(10002)*i+(-9999)*v+(10000)*((2:ℤ)^l*D)+(10001)*e+(1135)*cash <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c27 _E 27 K L F G.1 H B A M N C E
-  .exact _c27 _E 28 K F G.1 H B P Q A O C E
- .have L:0 <= i:=ii
-  have U:i+v <= 1:=iv
-  have W:e <= 1:=eu
-  have c:0 <= r:=rn
-  have E:4*v-3*i <= 2*k-w:=_elSO so bn
-  have F:0 <= cash:=pos
-  have G:64 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 64:=_elEq lh
-  have P:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have B:v <= e:=_elVE ii iv vn en ve
-  have C:k <= r-w /\ r-w <= k:=_elEq' kn
-  have M:g-((2:ℤ)^l*D) <= r+i:=lg
-  have A:v <= 0 \/ 2 <= r:=_elVR ii iv vn vr
-  have V:g-((2:ℤ)^l*D) <= 64*((g-(2:ℤ)^l*D)/64) /\ 64*((g-(2:ℤ)^l*D)/64) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have K:1+(2133)*k+(10004)*r+(-9999)*e+(2132)*w+(-9999)*g+(10002)*i+(-9999)*v+(10000)*((2:ℤ)^l*D)+(10001)*e+(1135)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 14 (_FB 7 (_FB 3 (_FY 0 _ff37 _ff2 _ff13) (_FQ 3 _ff12 _ff4 _ff38 _ff5)) (_FB 10 (_FY 7 (_FR _rcm) _ff8 _ff15) (_FQ 10 _ff11 _ff1 _ff9 _ff21))) (_FC 0x2f9094837433d31feb23066e684960b14afe50cb20dcdfb267d0c701c61800) ⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E,F⟩,⟨G.1,H⟩⟩⟩,⟨⟨K,⟨L,M⟩⟩,⟨⟨N,O⟩,⟨P,Q⟩⟩⟩⟩ (by decide +kernel)
+ ·have L:0 ≤ i:=ii
+  have U:i+v ≤ 1:=iv
+  have W:e ≤ 1:=eu
+  have c:0 ≤ r:=rn
+  have E:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have F:0 ≤ cash:=pos
+  have G:64 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 64:=_elEq lh
+  have P:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have B:v ≤ e:=_elVE ii iv vn en ve
+  have C:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have M:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have A:v ≤ 0 ∨ 2 ≤ r:=_elVR ii iv vn vr
+  have V:g-((2:ℤ)^l*D) ≤ 64*((g-(2:ℤ)^l*D)/64) ∧ 64*((g-(2:ℤ)^l*D)/64) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
   by_contra! hn
-  have K:1+(2133)*k+(10004)*r+(-9999)*e+(2132)*w+(-9999)*g+(10002)*i+(-9999)*v+(10000)*((2:ℤ)^l*D)+(10001)*e+(1135)*cash <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c27 _E 29 K L G.1 H B C.2 M A c E F
-  .obtain Q|Q:=lt_or_ge i 1
-   .obtain N|N:=lt_or_ge v 1
-    .exact _c27 _E 30 K N L G.1 H B C.2 M A E F
-    .obtain O|O:=lt_or_ge ((r-e)/2) 1
-     .exact _c1 _E 10 O P.1 A W
-     .obtain S|S:=lt_or_ge k 3
-      .exact _c4 _E 19 Q N O S P.2 B C.2 E
-      .obtain T|T:=lt_or_ge ((g-(2:ℤ)^l*D)/64) 1
-       .exact _c27 _E 31 K N O S T L G.1 P.2 H B C.2 V.1 F
-       .exact _c28 _E 0 K T L G.1 H U B C.2 M V.2 E F
-   .exact _c28 _E 1 K Q G.1 H U B C.2 M A E F
- .have L:0 <= i:=ii
-  have U:0 <= v:=vn
-  have M:i+v <= 1:=iv
-  have V:0 <= e:=en
-  have q:e <= 1:=eu
-  have N:4*v-3*i <= 2*k-w:=_elSO so bn
-  have W:8*k-4*w-34-31*i <= cash:=floor
-  have O:0 <= cash:=pos
-  have F:0 <= a:=an
-  have G:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have C:64 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 64:=_elEq lh
-  have c:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have P:k-r+w <= 64*((k-r+w)/64) /\ 64*((k-r+w)/64) <= k-r+w:=by clear * - td ii iv vn eu en;omega
-  have f:g <= 8*64*(g/512) /\ 8*64*(g/512) <= g:=by clear * - gd ii iv vn eu en;omega
-  have m:8*((2:ℤ)^l) <= g:=upp
-  have o:v <= e:=_elVE ii iv vn en ve
-  have H:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have Q:w <= 2*r+i-4*v:=wv
-  have S:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have B:0 <= ((2:ℤ)^l*D) \/ k-r+w-64 <= 2*64*((k-r+w-64)/128) /\ 2*64*((k-r+w-64)/128) <= k-r+w-64:=_elPar parity lh
+  have K:1+(2133)*k+(10004)*r+(-9999)*e+(2132)*w+(-9999)*g+(10002)*i+(-9999)*v+(10000)*((2:ℤ)^l*D)+(10001)*e+(1135)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 17 (_FB 8 (_FH 0 _ff32 _ff9 _ff28 _ff1 _ff12 _ff38 _ff5 (_FR _rcm)) (_FB 12 (_FQ 8 _ff0 _ff29 _ff6 _ff7) (_FB 14 (_FP 12 _ff2 (_FR (_l (_s _v6 _v7) (_m 64 _v38)))) _ft11))) (_FC 0x3c1949718b8b245dfd1fec5038063945259d2fea64e7878f963fd8a0700c728a4b0b53233feca2f2fcc7d7283ca1b275c7fb01cb18008466ce83714e6b28bc7c31fcc0b186006140f2abc78339fc0f0c600213271e0ca4b3a49171e4ca2f1fec503806394004242e0042226451945e5259d23cf922e3fd8a0700c72800) ⟨⟨⟨⟨A,B⟩,⟨C.2,E⟩⟩,⟨⟨F,G.1⟩,⟨H,K⟩⟩⟩,⟨⟨⟨L,M⟩,⟨P.1,P.2⟩⟩,⟨⟨U,V.1⟩,⟨V.2,⟨W,c⟩⟩⟩⟩⟩ (by decide +kernel)
+ ·have L:0 ≤ i:=ii
+  have U:0 ≤ v:=vn
+  have M:i+v ≤ 1:=iv
+  have V:0 ≤ e:=en
+  have q:e ≤ 1:=eu
+  have N:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have W:8*k-4*w-34-31*i ≤ cash:=floor
+  have O:0 ≤ cash:=pos
+  have F:0 ≤ a:=an
+  have G:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have C:64 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 64:=_elEq lh
+  have c:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have P:k-r+w ≤ 64*((k-r+w)/64) ∧ 64*((k-r+w)/64) ≤ k-r+w:=by clear * - td ii iv vn eu en;omega
+  have f:g ≤ 8*64*(g/512) ∧ 8*64*(g/512) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have m:8*((2:ℤ)^l) ≤ g:=upp
+  have o:v ≤ e:=_elVE ii iv vn en ve
+  have H:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have Q:w ≤ 2*r+i-4*v:=wv
+  have S:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have B:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-64 ≤ 2*64*((k-r+w-64)/128) ∧ 2*64*((k-r+w-64)/128) ≤ k-r+w-64:=_elPar parity lh
   by_contra! hn
-  have E:1+(2133)*k+(10004)*r+(-9999)*e+(2132)*w+(-9999)*g+(10002)*i+(-9999)*v+(10000)*((2:ℤ)^l*D)+(10001)*e+(1135)*cash <= 0:=by clear * - hn;omega
-  obtain B|B:=B
-  .exact _c28 _E 2 E L F C.1 m o H.2 Q S B N O
-  .obtain K|K:=lt_or_ge ((k-r+w)/64) 11
-   .obtain A|A:=lt_or_ge ((k-r+w-64)/128) 5
-    .exact _c28 _E 3 E A L F G C.1 m M o H.2 B.1 N O
-    .exact _c26 _E 22 K A P.1 B.2
-   .obtain A|A:=lt_or_ge ((r-e)/2) 171
-    .exact _c28 _E 4 E K A U F G C.2 c.1 P.2 M H.2 Q q W
-    .obtain T|T:=lt_or_ge (g/512) 2
-     .exact _c28 _E 5 E K A T U G C.2 c.2 P.2 f.1 M S V W
-     .exact _c28 _E 6 E T L F G C.2 f.2 H.2 Q S V N O
+  have E:1+(2133)*k+(10004)*r+(-9999)*e+(2132)*w+(-9999)*g+(10002)*i+(-9999)*v+(10000)*((2:ℤ)^l*D)+(10001)*e+(1135)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 25 (_FB 12 (_FB 6 (_FB 3 (_FY 0 _ff86 _ff38 (_FR _rbJ)) (_FY 3 (_FR _rcm) _ff23 _ff4)) (_FB 9 (_FY 6 _ff22 _ff0 _ff2) (_FY 9 _ff1 _ff12 _ff87))) (_FB 18 (_FB 15 (_FY 12 (_FR _rdH) _ff24 _ff25) (_FY 15 _ff8 _ff15 _ff13)) (_FB 21 (_FY 18 _ff6 _ff7 (_FR _rdP)) (_FQ 21 (_FR _rdR) _ff5 _ff9 _ff3)))) (_FC 0x2ecc96f21fca27345cba74d2cc4f236d0d3310f430cc1d8fe9d824b28bb321fcce3436cba7435e414d1d3434cfcb873c7ec546e113060041b7b2ecc96f21fcce3436cb7f435c9f330bcaff4cecb873c7e374cc2268c2ac344e99ba6664bb81618c46b92de43f944e4bd9a2e68192e699791b63cdded276093406594014351e02c330667391ae4b7944e68b9a0646da1a6685a657a31370be8719838a2800) ⟨⟨⟨⟨B,⟨C.1,C.2⟩⟩,⟨E,⟨F,G⟩⟩⟩,⟨⟨H.2,⟨L,M⟩⟩,⟨N,⟨O,P.1⟩⟩⟩⟩,⟨⟨⟨P.2,⟨Q,S⟩⟩,⟨U,⟨V,W⟩⟩⟩,⟨⟨c.1,⟨c.2,f.1⟩⟩,⟨⟨f.2,m⟩,⟨o,q⟩⟩⟩⟩⟩ (by decide +kernel)
+
 def T75L372 : ueU := ⟨2135,10011,-9997,2132,-9997,10005,2,9999,10000⟩
-theorem T75gL372 {j l:ℕ} (lj:l+3 <= j) (hl:l=6) : T75L372.Good72 1136 j l := by
+theorem T75gL372 {j l:ℕ} (lj:l+3 ≤ j) (hl:l=6) : T75L372.Good72 1136 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,cash,0,a,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,g / 512,0,(k - r + w) / 64,0,0,(k - r + w - 64) / 128]
@@ -4333,7 +2840,7 @@ theorem T75gL372 {j l:ℕ} (lj:l+3 <= j) (hl:l=6) : T75L372.Good72 1136 j l := b
  have gd:512∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=64:=by rw[hl];decide
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
@@ -4344,144 +2851,86 @@ theorem T75gL372 {j l:ℕ} (lj:l+3 <= j) (hl:l=6) : T75L372.Good72 1136 j l := b
  simp only [ueU.value,T75L372,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have S:0 <= i:=ii
-  have C:0 <= v:=vn
-  have o:i+v <= 1:=iv
-  have Q:e <= 1:=eu
-  have H:0 <= r:=rn
-  have N:0 <= k+i:=_elKI ki
-  have U:8*k-4*w-34-31*i <= cash:=floor
-  have L:0 <= cash:=pos
-  have f:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have O:64 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 64:=_elEq lh
-  have M:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have A:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have E:g <= 0 /\ 0 <= g:=_elEq' g0
-  have T:w <= r+i:=wi
-  have F:0 <= w \/ -w <= k:=_elZero zero
-  have B:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have K:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have V:0 <= ((2:ℤ)^l*D) \/ k-r+w-64 <= 2*64*((k-r+w-64)/128) /\ 2*64*((k-r+w-64)/128) <= k-r+w-64:=_elPar parity lh
+  have S:0 ≤ i:=ii
+  have C:0 ≤ v:=vn
+  have o:i+v ≤ 1:=iv
+  have Q:e ≤ 1:=eu
+  have H:0 ≤ r:=rn
+  have N:0 ≤ k+i:=_elKI ki
+  have U:8*k-4*w-34-31*i ≤ cash:=floor
+  have L:0 ≤ cash:=pos
+  have f:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have O:64 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 64:=_elEq lh
+  have M:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have A:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have E:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have T:w ≤ r+i:=wi
+  have F:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have B:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have K:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have V:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-64 ≤ 2*64*((k-r+w-64)/128) ∧ 2*64*((k-r+w-64)/128) ≤ k-r+w-64:=_elPar parity lh
   by_contra! hn
-  have G:1+(2135)*k+(10011)*r+(-9997)*e+(2132)*w+(-9997)*g+(10005)*i+(2)*v+(9999)*((2:ℤ)^l*D)+(10000)*0+(1136)*cash <= 0:=by clear * - hn g0;omega
-  obtain V|V:=V
-  .obtain F|F:=F
-   .obtain B|B:=B
-    .obtain P|P:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 P M.1 Q H
-     .exact _c28 _E 7 G P S C M.2 E.1 F V H N L
-    .exact _c28 _E 8 G C E.1 T F B V H N L
-   .obtain B|B:=B
-    .obtain P|P:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 P M.1 Q H
-     .exact _c28 _E 9 G P S C M.2 E.1 F V H N L
-    .exact _c28 _E 10 G S C E.1 T F B V H L
-  .obtain K|K:=K
-   .obtain B|B:=B
-    .obtain P|P:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 P M.1 Q H
-     .obtain A|A|A:=A
-      .exact _c28 _E 11 G C O.1 A E.1 K Q H N U L
-      .exact _c28 _E 12 G P C O.1 M.2 A E.1 T B K Q U
-      .exact _c28 _E 13 G P S C M.2 A.1 E.1 T K H L
-    .obtain A|A|A:=A
-     .exact _c28 _E 14 G C O.1 A E.1 B K H N U L
-     .exact _c28 _E 15 G C O.1 A E.1 o T B K H U
-     .exact _c28 _E 16 G S C A.1 E.1 T B K H L
-   .obtain F|F:=F
-    .obtain B|B:=B
-     .obtain W|W:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 W M.1 Q H
-      .obtain A|A|A:=A
-       .obtain c|c:=lt_or_ge ((r-e)/2) 32
-        .exact _c25 _E 11 c C O.1 M.1 A F B Q N
-        .exact _c28 _E 17 G c S C f O.2 M.2 E.1 F K N L
-       .exact _c28 _E 18 G C O.1 A E.1 T K Q H U L
-       .exact _c28 _E 19 G W S C M.2 A.2 E.1 F K N L
-     .obtain A|A|A:=A
-      .obtain m|m:=lt_or_ge ((r-e)/2) 32
-       .exact _c27 _E 15 m C O.1 M.1 A o F B N
-       .exact _c28 _E 20 G m C f O.2 M.2 E.1 F B K N L
-      .exact _c28 _E 21 G C O.1 A E.1 T B K H U L
-      .exact _c28 _E 22 G C A.2 E.1 F B K H N L
-    .obtain B|B:=B
-     .obtain W|W:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 W M.1 Q H
-      .obtain A|A|A:=A
-       .obtain c|c:=lt_or_ge ((r-e)/2) 32
-        .exact _c25 _E 27 c O.1 M.1 A F Q
-        .exact _c28 _E 23 G c S C f O.2 M.2 E.1 F K N L
-       .exact _c28 _E 18 G C O.1 A E.1 T K Q H U L
-       .exact _c28 _E 24 G W S C M.2 A.2 E.1 F K N L
-     .exact _c28 _E 25 G S C E.1 T F B K H L
+  have G:1+(2135)*k+(10011)*r+(-9997)*e+(2132)*w+(-9997)*g+(10005)*i+(2)*v+(9999)*((2:ℤ)^l*D)+(10000)*0+(1136)*cash ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 21 (_FB 10 (_FB 5 (_FB 2 (_FP 0 _ff18 _ff26) (_FY 2 _ff8 _ff16 _ff17)) (_FB 7 (_FP 5 (_FR _rbK) _ff10) (_FY 7 _ff27 _ff12 _ff6))) (_FB 15 (_FB 12 (_FP 10 _ff7 _ff11) (_FY 12 _ff38 (_FR _rbJ) _ff3)) (_FB 18 (_FY 15 _ff0 _ff14 _ff13) (_FY 18 _ff20 _ff4 _ff2)))) (_FC 0xb9e29a363c780a20d10b03144c8df14dc29014618151002216067918a2646f92563f1852029031836487935ebe80820c0802a4e0002020002a4e025c237c8db214b031fdc05186b829d8fde3c79bff3889d847aab08e1014a002e11be5819e4649595b64019c0e3fb80a48c60d940e5e591be567921e3cd8fee0a1030200a93801108df2c0c51314dc29014618151002211be5819e4628992563f18520290318365e5906e46f90864878f066fd81c40c0802a4e0002020002a4e0202173c51e6c78f01441ae11b64879a3e595c2380c051c6002e0a76809bff3889d847aab08e0b10a002278a3cd8f1e1480a28c5e5906e4ff921e4d795b6401965708e03014a18008829d935e809bff3889d847aab08e0b14a00010100015270101cb9e29a3648580a20d106cf210c8df242c290146181010001527012e11be373957e4219216028c344237c6cf210c90b0a4051860404000549c0404048) ⟨⟨⟨⟨A,B⟩,⟨C,⟨E.1,F⟩⟩⟩,⟨⟨G,H⟩,⟨K,⟨L,M.1⟩⟩⟩⟩,⟨⟨⟨M.2,N⟩,⟨O.1,⟨O.2,Q⟩⟩⟩,⟨⟨S,⟨T,U⟩⟩,⟨(Or.imp id (fun _=>trivial)) V,⟨f,o⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have L:0 <= i:=ii
-  have B:0 <= v:=vn
-  have M:i+v <= 1:=iv
-  have C:0 <= e:=en
-  have N:0 <= k+i:=_elKI ki
-  have O:4*v-3*i <= 2*k-w:=_elSO so bn
-  have P:8*k-4*w-34-31*i <= cash:=floor
-  have E:0 <= cash:=pos
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:64 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 64:=_elEq lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have Q:g <= r:=gr
-  have A:5*g <= 4*r \/ 2*g <= w+r:=fd
+ ·have L:0 ≤ i:=ii
+  have B:0 ≤ v:=vn
+  have M:i+v ≤ 1:=iv
+  have C:0 ≤ e:=en
+  have N:0 ≤ k+i:=_elKI ki
+  have O:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have P:8*k-4*w-34-31*i ≤ cash:=floor
+  have E:0 ≤ cash:=pos
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:64 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 64:=_elEq lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have Q:g ≤ r:=gr
+  have A:5*g ≤ 4*r ∨ 2*g ≤ w+r:=fd
   by_contra! hn
-  have K:1+(2135)*k+(10011)*r+(-9997)*e+(2132)*w+(-9997)*g+(10005)*i+(2)*v+(9999)*((2:ℤ)^l*D)+(10000)*e+(1136)*cash <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c28 _E 26 K B F G.1 H M A C N P E
-  .exact _c28 _E 27 K L B F G.1 H Q A C O E
- .have A:0 <= i:=ii
-  have B:0 <= v:=vn
-  have C:0 <= e:=en
-  have E:0 <= r:=rn
-  have F:0 <= k+i:=_elKI ki
-  have G:0 <= cash:=pos
-  have H:64 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 64:=_elEq lh
-  have K:8*((2:ℤ)^l) <= g:=upp
-  have L:k <= r-w /\ r-w <= k:=_elEq' kn
-  have M:g-((2:ℤ)^l*D) <= r+i:=lg
+  have K:1+(2135)*k+(10011)*r+(-9997)*e+(2132)*w+(-9997)*g+(10005)*i+(2)*v+(9999)*((2:ℤ)^l*D)+(10000)*e+(1136)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 14 (_FB 7 (_FB 3 (_FY 0 _ff37 _ff8 _ff15) (_FQ 3 _ff12 _ff4 _ff38 _ff5)) (_FB 10 (_FB 8 (_FL (_FR _rc1)) _ft12) (_FQ 10 _ff11 _ff1 _ff13 _ff21))) (_FC 0x426f9212c254d4e158cc1628c84ff2667933e9a7c299983051800) ⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E,F⟩,⟨G.1,H⟩⟩⟩,⟨⟨K,⟨L,M⟩⟩,⟨⟨N,O⟩,⟨P,Q⟩⟩⟩⟩ (by decide +kernel)
+ ·have A:0 ≤ i:=ii
+  have B:0 ≤ v:=vn
+  have C:0 ≤ e:=en
+  have E:0 ≤ r:=rn
+  have F:0 ≤ k+i:=_elKI ki
+  have G:0 ≤ cash:=pos
+  have H:64 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 64:=_elEq lh
+  have K:8*((2:ℤ)^l) ≤ g:=upp
+  have L:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have M:g-((2:ℤ)^l*D) ≤ r+i:=lg
   by_contra! hn
-  have N:1+(2135)*k+(10011)*r+(-9997)*e+(2132)*w+(-9997)*g+(10005)*i+(2)*v+(9999)*((2:ℤ)^l*D)+(10000)*e+(1136)*cash <= 0:=by clear * - hn;omega
-  exact _c28 _E 28 N A B H.1 K L.2 M C E F G
- .have H:0 <= i:=ii
-  have C:0 <= v:=vn
-  have V:i+v <= 1:=iv
-  have E:0 <= e:=en
-  have K:4*v-3*i <= 2*k-w:=_elSO so bn
-  have W:8*k-4*w-34-31*i <= cash:=floor
-  have L:0 <= cash:=pos
-  have M:0 <= a:=an
-  have N:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have F:64 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 64:=_elEq lh
-  have S:k-r+w <= 64*((k-r+w)/64) /\ 64*((k-r+w)/64) <= k-r+w:=by clear * - td ii iv vn eu en;omega
-  have T:g <= 8*64*(g/512) /\ 8*64*(g/512) <= g:=by clear * - gd ii iv vn eu en;omega
-  have U:8*((2:ℤ)^l) <= g:=upp
-  have O:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have c:w <= 2*r+i-4*v:=wv
-  have P:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have B:0 <= ((2:ℤ)^l*D) \/ k-r+w-64 <= 2*64*((k-r+w-64)/128) /\ 2*64*((k-r+w-64)/128) <= k-r+w-64:=_elPar parity lh
+  have N:1+(2135)*k+(10011)*r+(-9997)*e+(2132)*w+(-9997)*g+(10005)*i+(2)*v+(9999)*((2:ℤ)^l*D)+(10000)*e+(1136)*cash ≤ 0:=by clear * - hn;omega
+  exact _f1 _E [_rc1,_ra,_rt,_rZ,_rr,_rO,_rV,_rP,_rn,_ro,_rh] 0xc872f2c49301c7af276cfc32becd1700091 (by decide +kernel) N A B H.1 K L.2 M C E F G
+ ·have H:0 ≤ i:=ii
+  have C:0 ≤ v:=vn
+  have V:i+v ≤ 1:=iv
+  have E:0 ≤ e:=en
+  have K:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have W:8*k-4*w-34-31*i ≤ cash:=floor
+  have L:0 ≤ cash:=pos
+  have M:0 ≤ a:=an
+  have N:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have F:64 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 64:=_elEq lh
+  have S:k-r+w ≤ 64*((k-r+w)/64) ∧ 64*((k-r+w)/64) ≤ k-r+w:=by clear * - td ii iv vn eu en;omega
+  have T:g ≤ 8*64*(g/512) ∧ 8*64*(g/512) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have U:8*((2:ℤ)^l) ≤ g:=upp
+  have O:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have c:w ≤ 2*r+i-4*v:=wv
+  have P:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have B:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-64 ≤ 2*64*((k-r+w-64)/128) ∧ 2*64*((k-r+w-64)/128) ≤ k-r+w-64:=_elPar parity lh
   by_contra! hn
-  have G:1+(2135)*k+(10011)*r+(-9997)*e+(2132)*w+(-9997)*g+(10005)*i+(2)*v+(9999)*((2:ℤ)^l*D)+(10000)*e+(1136)*cash <= 0:=by clear * - hn;omega
-  obtain B|B:=B
-  .exact _c28 _E 29 G H C M F.1 U O.2 P B E K L
-  .obtain Q|Q:=lt_or_ge ((k-r+w)/64) 11
-   .obtain A|A:=lt_or_ge ((k-r+w-64)/128) 5
-    .exact _c28 _E 30 G A H C M N F.1 U O.2 B.1 E K L
-    .exact _c26 _E 22 Q A S.1 B.2
-   .obtain A|A:=lt_or_ge (g/512) 2
-    .exact _c28 _E 31 G Q A C N F.2 S.2 T.1 V c P E W
-    .exact _c29 _E 0 G A H C M N F.2 T.2 O.2 P E K L
+  have G:1+(2135)*k+(10011)*r+(-9997)*e+(2132)*w+(-9997)*g+(10005)*i+(2)*v+(9999)*((2:ℤ)^l*D)+(10000)*e+(1136)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 21 (_FB 10 (_FB 5 (_FB 2 (_FP 0 _ff86 _ff8) (_FY 2 _ff15 _ff38 (_FR _rbJ))) (_FB 7 (_FP 5 (_FR _rc1) _ff0) (_FY 7 _ff1 _ff12 _ff23))) (_FB 15 (_FB 12 (_FP 10 _ff4 _ff22) (_FY 12 _ff25 _ff87 (_FR _rdH))) (_FB 18 (_FY 15 (_FR _rdP) (_FR _rdR) _ff5) (_FY 18 _ff2 _ff13 _ff24)))) (_FC 0x212705968e5818d769bb95ee5459e4f1bc370651d6a182c92909382d2c729ad3734dbd36b4d9cd934d8e19c3b0a00a5140082cf69afa6b64bb81a18c8492d65a3960635d969e9ab95163c1c727a182cd029250050b4780b0ac199ce8492d65a396064f7969e5459e4f1bc370651d6a182c92800) ⟨⟨⟨⟨B,C⟩,⟨E,⟨F.1,F.2⟩⟩⟩,⟨⟨G,H⟩,⟨K,⟨L,M⟩⟩⟩⟩,⟨⟨⟨N,O.2⟩,⟨P,⟨S.1,S.2⟩⟩⟩,⟨⟨T.1,⟨T.2,U⟩⟩,⟨V,⟨W,c⟩⟩⟩⟩⟩ (by decide +kernel)
+
 def T75L485 : ueU := ⟨955,4483,-4574,952,-4469,10005,-6748,4471,10000⟩
-theorem T75gL485 {j l:ℕ} (lj:l+3 <= j) (hl:l=4) : T75L485.Good72 909 j l := by
+theorem T75gL485 {j l:ℕ} (lj:l+3 ≤ j) (hl:l=4) : T75L485.Good72 909 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,cash,0,a,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,g / 128,0,0,0,0,(k - r + w) / 16,0,0,0,0,0,0,0,0,(k - r + w - 16) / 32]
@@ -4491,7 +2940,7 @@ theorem T75gL485 {j l:ℕ} (lj:l+3 <= j) (hl:l=4) : T75L485.Good72 909 j l := by
  have gd:128∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=16:=by rw[hl];decide
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
@@ -4502,202 +2951,92 @@ theorem T75gL485 {j l:ℕ} (lj:l+3 <= j) (hl:l=4) : T75L485.Good72 909 j l := by
  simp only [ueU.value,T75L485,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have H:0 <= i:=ii
-  have q:0 <= v:=vn
-  have W:i+v <= 1:=iv
-  have P:e <= 1:=eu
-  have Q:0 <= r:=rn
-  have m:0 <= k+i:=_elKI ki
-  have K:4*v-3*i <= 2*k-w:=_elSO so bn
-  have V:8*k-4*w-34-31*i <= cash:=floor
-  have F:0 <= cash:=pos
-  have s:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have M:16 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 16:=_elEq lh
-  have O:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have A:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have C:g <= 0 /\ 0 <= g:=_elEq' g0
-  have U:w <= r+i:=wi
-  have N:0 <= w \/ -w <= k:=_elZero zero
-  have S:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have c:v <= 0 \/ 0 <= w \/ 1-w <= k:=_elZ3b ii iv vn z3
-  have B:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have G:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have L:0 <= ((2:ℤ)^l*D) \/ k-r+w-16 <= 2*16*((k-r+w-16)/32) /\ 2*16*((k-r+w-16)/32) <= k-r+w-16:=_elPar parity lh
+  have H:0 ≤ i:=ii
+  have q:0 ≤ v:=vn
+  have W:i+v ≤ 1:=iv
+  have P:e ≤ 1:=eu
+  have Q:0 ≤ r:=rn
+  have m:0 ≤ k+i:=_elKI ki
+  have K:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have V:8*k-4*w-34-31*i ≤ cash:=floor
+  have F:0 ≤ cash:=pos
+  have s:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have M:16 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 16:=_elEq lh
+  have O:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have A:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have C:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have U:w ≤ r+i:=wi
+  have N:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have S:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have c:v ≤ 0 ∨ 0 ≤ w ∨ 1-w ≤ k:=_elZ3b ii iv vn z3
+  have B:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have G:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have L:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-16 ≤ 2*16*((k-r+w-16)/32) ∧ 2*16*((k-r+w-16)/32) ≤ k-r+w-16:=_elPar parity lh
   by_contra! hn
-  have E:1+(955)*k+(4483)*r+(-4574)*e+(952)*w+(-4469)*g+(10005)*i+(-6748)*v+(4471)*((2:ℤ)^l*D)+(10000)*0+(909)*cash <= 0:=by clear * - hn g0;omega
-  obtain N|N:=N
-  .obtain L|L:=L
-   .obtain B|B:=B
-    .obtain T|T:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 T O.1 P Q
-     .obtain A|A|A:=A
-      .exact _c29 _E 1 E H M.1 A C.1 N L P m K F
-      .exact _c29 _E 2 E M.1 A C.1 U B L P Q V F
-      .exact _c29 _E 3 E T H O.2 A.2 C.1 N B L K F
-    .obtain A|A|A:=A
-     .exact _c29 _E 4 E H M.1 A C.1 N B L m K F
-     .exact _c29 _E 5 E M.1 A C.1 W U B L Q V F
-     .exact _c29 _E 6 E H A.1 C.1 N B L Q K F
-   .obtain G|G:=G
-    .obtain B|B:=B
-     .obtain f|f:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 f O.1 P Q
-      .obtain A|A|A:=A
-       .exact _c29 _E 7 E H M.1 A C.1 N G P m K F
-       .exact _c29 _E 8 E f q M.1 O.2 A C.1 U B G P V
-       .exact _c29 _E 9 E f H O.2 A.1 C.1 N B G K F
-     .obtain A|A|A:=A
-      .exact _c29 _E 10 E H M.1 A C.1 N B G m K F
-      .exact _c29 _E 11 E q M.1 A C.1 W U B G Q V
-      .exact _c29 _E 12 E H A.1 C.1 U N B G K F
-    .obtain B|B:=B
-     .obtain f|f:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 f O.1 P Q
-      .obtain A|A|A:=A
-       .obtain o|o:=lt_or_ge ((r-e)/2) 8
-        .exact _c7 _E 27 o q M.1 O.1 A N B P m
-        .exact _c29 _E 13 E o H s M.2 O.2 C.1 N B P K F
-       .exact _c29 _E 14 E M.1 A C.1 U B G P Q V F
-       .exact _c29 _E 15 E f H O.2 A.2 C.1 N B G K F
-     .exact _c29 _E 16 E H C.1 U N B G m K F
-  .obtain G|G:=G
-   .obtain B|B:=B
-    .obtain T|T:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 T O.1 P Q
-     .obtain L|L:=L
-      .exact _c29 _E 17 E T H O.2 C.1 B G L Q K F
-      .obtain A|A|A:=A
-       .exact _c29 _E 18 E M.1 A C.1 N B G P K V F
-       .exact _c29 _E 8 E T q M.1 O.2 A C.1 U B G P V
-       .exact _c29 _E 19 E T H O.2 A.1 C.1 B G Q K F
-    .obtain L|L:=L
-     .obtain S|S:=S
-      .exact _c29 _E 20 E H C.1 S B G L Q K F
-      .exact _c29 _E 21 E H C.1 W S.1 S.2 B G L F
-     .obtain A|A|A:=A
-      .exact _c29 _E 22 E M.1 A C.1 W N B G K V F
-      .exact _c29 _E 11 E q M.1 A C.1 W U B G Q V
-      .obtain S|S:=S
-       .exact _c29 _E 23 E H A.1 C.1 U S B G Q F
-       .exact _c29 _E 24 E H A.1 C.1 W S.1 S.2 B G F
-   .obtain B|B:=B
-    .obtain T|T:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 T O.1 P Q
-     .obtain L|L:=L
-      .obtain A|A|A:=A
-       .exact _c29 _E 25 E H M.1 A C.1 N B L P K F
-       .exact _c29 _E 14 E M.1 A C.1 U B G P Q V F
-       .exact _c29 _E 26 E T H O.2 A.2 C.1 N B L K F
-      .obtain A|A|A:=A
-       .obtain o|o:=lt_or_ge ((r-e)/2) 8
-        .exact _c11 _E 4 o M.1 O.1 A N P
-        .exact _c29 _E 27 E o H s M.2 O.2 C.1 N B P K F
-       .exact _c29 _E 14 E M.1 A C.1 U B G P Q V F
-       .exact _c29 _E 28 E T H O.2 A.2 C.1 N B G K F
-    .obtain S|S:=S
-     .exact _c29 _E 29 E H C.1 N S B G Q K F
-     .obtain L|L:=L
-      .exact _c29 _E 30 E H C.1 W N S.1 B L K F
-      .obtain A|A|A:=A
-       .obtain c|c|c:=c
-        .exact _c29 _E 31 E H M.1 A C.1 N c B G K F
-        .exact _c30 _E 0 E H M.1 A C.1 c B G m K F
-        .obtain y|y:=lt_or_ge v 1
-         .exact _c30 _E 1 E y H M.1 A C.1 S.2 c B G F
-         .obtain x|x:=lt_or_ge ((r-e)/2) 9
-          .exact _c13 _E 2 x M.1 O.1 A c B
-          .exact _c30 _E 2 E x H s M.2 O.2 C.1 W c B K F
-       .exact _c30 _E 3 E M.1 A C.1 W S.1 S.2 B G V F
-       .exact _c30 _E 4 E H A.2 C.1 W S.1 S.2 B G F
+  have E:1+(955)*k+(4483)*r+(-4574)*e+(952)*w+(-4469)*g+(10005)*i+(-6748)*v+(4471)*((2:ℤ)^l*D)+(10000)*0+(909)*cash ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 24 (_FB 12 (_FB 6 (_FB 3 _ft4 (_FY 3 (_FR _rbn) _ff12 _ff27)) (_FB 9 (_FY 6 _ff0 _ff1 _ff20) (_FY 9 _ff33 (_FR _rcF) _ff17))) (_FB 18 (_FB 15 (_FY 12 _ff6 _ff7 _ff3) (_FY 15 _ff10 _ff19 _ff14)) (_FB 21 (_FY 18 _ff13 _ff2 _ff31) (_FY 21 _ff11 _ff8 _ff4)))) (_FC 0xe09bd08d300c41981135616b9891a584c418003849f91a6483b5a59780e018c52da3db93a0a0630090c139c1edcebf275c8102e018c30010c0b9c1edcb2f23ac816a6018c30a0707b7252c78b200380629428000b28f3e4698f1603806214101c1e9cbe71e2c87f01c0314a100892aec78b3e494701c0314a02e40022493f26bc9076b478b01c0318a26fd152740b0c60101827003212aec78b25dc94701c0314a02e400c85151e2c78301c0310a000200414000609c043826f6234c03106383d397ce42df600c5184005f4004c88816bfba74709c17891c0e214002ca26a6f646980620cb28f4e5f395f60380621420040448f4f3a2501c0310a04e400808a906e5458e305a4fc253934d3c17019b13c0a29c006423d3ce2bec0700c428200414000609c04050e0f1641391d643f96a6018c31122bd9f3380310602e40022493f15ec9af241c9c3320e3059f8607189bf444d7b32c882c28c020304e00020a000304e021c1e2c827ec5a980628c0be80071111d640b5300c5180022457b21380310604e400805a3a226bc8eb205a980638c00020a000304e02028b28f16ce96a60188326208c7b71e9c7ef2e2c7bf8dae69e1382da7e121ca00165444758f065a980628c006422bd92ef380310680411a2a3d38fdfa8c16d3f0954360318a0020168e411a226bc8eb1e0cb5300c818000414000609c040802c) ⟨⟨⟨⟨A,⟨B,C.1⟩⟩,⟨E,⟨F,G⟩⟩⟩,⟨⟨H,⟨K,(Or.imp id (fun _=>trivial)) L⟩⟩,⟨M.1,⟨M.2,N⟩⟩⟩⟩,⟨⟨⟨O.1,⟨O.2,P⟩⟩,⟨Q,⟨S,U⟩⟩⟩,⟨⟨V,⟨W,c⟩⟩,⟨m,⟨q,s⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have L:0 <= i:=ii
-  have M:i+v <= 1:=iv
-  have N:0 <= e:=en
-  have O:0 <= k+i:=_elKI ki
-  have B:4*v-3*i <= 2*k-w:=_elSO so bn
-  have P:8*k-4*w-34-31*i <= cash:=floor
-  have C:0 <= cash:=pos
-  have E:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have F:16 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 16:=_elEq lh
-  have G:8*((2:ℤ)^l) <= g:=upp
-  have H:v <= e:=_elVE ii iv vn en ve
-  have Q:g <= r:=gr
-  have A:5*g <= 4*r \/ 2*g <= w+r:=fd
+ ·have L:0 ≤ i:=ii
+  have M:i+v ≤ 1:=iv
+  have N:0 ≤ e:=en
+  have O:0 ≤ k+i:=_elKI ki
+  have B:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have P:8*k-4*w-34-31*i ≤ cash:=floor
+  have C:0 ≤ cash:=pos
+  have E:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have F:16 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 16:=_elEq lh
+  have G:8*((2:ℤ)^l) ≤ g:=upp
+  have H:v ≤ e:=_elVE ii iv vn en ve
+  have Q:g ≤ r:=gr
+  have A:5*g ≤ 4*r ∨ 2*g ≤ w+r:=fd
   by_contra! hn
-  have K:1+(955)*k+(4483)*r+(-4574)*e+(952)*w+(-4469)*g+(10005)*i+(-6748)*v+(4471)*((2:ℤ)^l*D)+(10000)*e+(909)*cash <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c30 _E 5 K E F.1 G M H A O B P C
-  .exact _c30 _E 6 K L E F.1 G H Q A N B C
- .have B:0 <= i:=ii
-  have N:e <= 1:=eu
-  have O:0 <= r:=rn
-  have C:4*v-3*i <= 2*k-w:=_elSO so bn
-  have E:0 <= cash:=pos
-  have F:16 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 16:=_elEq lh
-  have G:8*((2:ℤ)^l) <= g:=upp
-  have H:v <= e:=_elVE ii iv vn en ve
-  have K:k <= r-w /\ r-w <= k:=_elEq' kn
-  have L:g-((2:ℤ)^l*D) <= r+i:=lg
-  have A:v <= 0 \/ 2 <= r:=_elVR ii iv vn vr
+  have K:1+(955)*k+(4483)*r+(-4574)*e+(952)*w+(-4469)*g+(10005)*i+(-6748)*v+(4471)*((2:ℤ)^l*D)+(10000)*e+(909)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 14 (_FB 7 (_FB 3 (_FY 0 _ff37 _ff1 _ff12) (_FQ 3 _ff4 _ff33 _ff5 _ff9)) (_FB 10 (_FB 8 (_FL (_FR _rb7)) _ft12) (_FQ 10 _ff15 _ff11 _ff13 _ff21))) (_FC 0x79594463d5907e4259cfe49d84a9bf82072463caca231eac83f32ccc73864a47ec6f4306759181c82800) ⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E,F.1⟩,⟨G,H⟩⟩⟩,⟨⟨K,⟨L,M⟩⟩,⟨⟨N,O⟩,⟨P,Q⟩⟩⟩⟩ (by decide +kernel)
+ ·have B:0 ≤ i:=ii
+  have N:e ≤ 1:=eu
+  have O:0 ≤ r:=rn
+  have C:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have E:0 ≤ cash:=pos
+  have F:16 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 16:=_elEq lh
+  have G:8*((2:ℤ)^l) ≤ g:=upp
+  have H:v ≤ e:=_elVE ii iv vn en ve
+  have K:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have L:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have A:v ≤ 0 ∨ 2 ≤ r:=_elVR ii iv vn vr
   by_contra! hn
-  have M:1+(955)*k+(4483)*r+(-4574)*e+(952)*w+(-4469)*g+(10005)*i+(-6748)*v+(4471)*((2:ℤ)^l*D)+(10000)*e+(909)*cash <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c30 _E 7 M B F.1 G H K.2 L A O C E
-  .exact _c30 _E 8 M B F.1 G H K.2 L A N C E
- .have c:0 <= i:=ii
-  have o:0 <= v:=vn
-  have A:0 <= e:=en
-  have x:e <= 1:=eu
-  have S:4*v-3*i <= 2*k-w:=_elSO so bn
-  have s:8*k-4*w-34-31*i <= cash:=floor
-  have G:0 <= cash:=pos
-  have H:0 <= a:=an
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have B:16 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 16:=_elEq lh
-  have f:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have K:k-r+w <= 16*((k-r+w)/16) /\ 16*((k-r+w)/16) <= k-r+w:=by clear * - td ii iv vn eu en;omega
-  have L:g <= 8*16*(g/128) /\ 8*16*(g/128) <= g:=by clear * - gd ii iv vn eu en;omega
-  have m:8*((2:ℤ)^l) <= g:=upp
-  have M:v <= e:=_elVE ii iv vn en ve
-  have N:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have W:w <= 2*r+i-4*v:=wv
-  have q:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have U:0 <= ((2:ℤ)^l*D) \/ k-r+w-16 <= 2*16*((k-r+w-16)/32) /\ 2*16*((k-r+w-16)/32) <= k-r+w-16:=_elPar parity lh
+  have M:1+(955)*k+(4483)*r+(-4574)*e+(952)*w+(-4469)*g+(10005)*i+(-6748)*v+(4471)*((2:ℤ)^l*D)+(10000)*e+(909)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 12 (_FB 6 (_FB 3 (_FY 0 _ff32 _ff0 _ff1) (_FY 3 _ff12 _ff33 _ff5)) (_FB 9 (_FY 6 _ff9 _ff28 _ff29) (_FY 9 (_FR _rb7) _ff3 _ff10))) (_FC 0x783321cbc7288c83f208c7d324ec8530240224a228cc872f1ca2320fcc731f5c823214c0900892800) ⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F.1,G⟩⟩⟩,⟨⟨H,⟨K.2,L⟩⟩,⟨M,⟨N,O⟩⟩⟩⟩ (by decide +kernel)
+ ·have c:0 ≤ i:=ii
+  have o:0 ≤ v:=vn
+  have A:0 ≤ e:=en
+  have x:e ≤ 1:=eu
+  have S:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have s:8*k-4*w-34-31*i ≤ cash:=floor
+  have G:0 ≤ cash:=pos
+  have H:0 ≤ a:=an
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have B:16 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 16:=_elEq lh
+  have f:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have K:k-r+w ≤ 16*((k-r+w)/16) ∧ 16*((k-r+w)/16) ≤ k-r+w:=by clear * - td ii iv vn eu en;omega
+  have L:g ≤ 8*16*(g/128) ∧ 8*16*(g/128) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have m:8*((2:ℤ)^l) ≤ g:=upp
+  have M:v ≤ e:=_elVE ii iv vn en ve
+  have N:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have W:w ≤ 2*r+i-4*v:=wv
+  have q:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have U:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-16 ≤ 2*16*((k-r+w-16)/32) ∧ 2*16*((k-r+w-16)/32) ≤ k-r+w-16:=_elPar parity lh
   by_contra! hn
-  have C:1+(955)*k+(4483)*r+(-4574)*e+(952)*w+(-4469)*g+(10005)*i+(-6748)*v+(4471)*((2:ℤ)^l*D)+(10000)*e+(909)*cash <= 0:=by clear * - hn;omega
-  obtain U|U:=U
-  .exact _c30 _E 9 C c H B.1 m M N.2 W U A S G
-  .obtain V|V:=lt_or_ge ((k-r+w)/16) 11
-   .obtain O|O:=lt_or_ge i 1
-    .obtain E|E:=lt_or_ge ((k-r+w-16)/32) 5
-     .exact _c30 _E 10 C E c H F B.1 m M N.2 U.1 A S G
-     .exact _c30 _E 11 V E K.1 U.2
-    .exact _c30 _E 12 C V O H F B.1 K.1 m M N.2 A S G
-   .obtain O|O:=lt_or_ge ((r-e)/2) 43
-    .exact _c30 _E 13 C V O o H F B.1 f.1 K.2 m N.2 W x G
-    .obtain E|E:=lt_or_ge i 1
-     .obtain P|P:=lt_or_ge k 91
-      .obtain Q|Q:=lt_or_ge (g/128) 2
-       .exact _c30 _E 14 V O E P Q f.2 K.2 L.1 q A
-       .exact _c30 _E 15 C E P Q o H F B.2 L.2 N.2 A S G
-      .obtain Q|Q:=lt_or_ge ((k-r+w)/16) 12
-       .obtain T|T:=lt_or_ge (g/128) 2
-        .exact _c30 _E 16 C O E P Q T F B.2 f.2 K.1 L.1 M A s
-        .exact _c30 _E 17 C Q T c H F B.2 K.1 L.2 M N.2 A S G
-       .obtain T|T:=lt_or_ge (g/128) 2
-        .exact _c30 _E 18 C E Q T o F B.2 K.2 L.1 W q A s
-        .exact _c30 _E 19 C T c H F B.2 L.2 M N.2 W A S G
-     .obtain P|P:=lt_or_ge (g/128) 2
-      .exact _c30 _E 20 C V O E P F B.2 f.2 K.2 L.1 M q A G
-      .exact _c30 _E 21 C E P H F B.2 L.2 M N.2 W A S G
+  have C:1+(955)*k+(4483)*r+(-4574)*e+(952)*w+(-4469)*g+(10005)*i+(-6748)*v+(4471)*((2:ℤ)^l*D)+(10000)*e+(909)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 24 (_FB 12 (_FB 6 (_FB 3 (_FY 0 _ff15 _ff33 (_FR _rcF)) (_FY 3 (_FR _rb7) _ff4 _ff12)) (_FB 9 (_FY 6 _ff23 (_FR _rep) (_FR _req)) (_FY 9 (_FR _rc3) (_FR _rc5) _ff9))) (_FB 18 (_FB 15 (_FY 12 _ff22 _ff1 (_FO (_FR _rx) (_FA (_FR (_l (_s (_a (_s _v3 _v0) _v1) (_k 16)) (_m 32 _v42))) (_FR (_l (_m 32 _v42) (_s (_a (_s _v3 _v0) _v1) (_k 16))))))) (_FY 15 _ff24 _ff0 _ff6)) (_FB 21 (_FY 18 _ff7 _ff5 _ff8) (_FY 21 _ff25 _ff13 _ff3)))) (_FC 0x61264ab73cdc9b3466fb46e0fb3033068c50c25858fbe70991f6437956e799978678998872a637041630020db98c24c957e9c993668cdf68dc1f660660d18a18494f384d38f2f0c98b4e2cb3b3c7ea98cc2d1cb370a9250020cb98c24c957e707a1c64d9a335403706df68dc0e394308fbe70791f643793166f39516797a1be5e180658c00838e6030310e308d4e4a7931661f95fe871936646380648c5dd9c2647d931661fa1be5e190de5d182a48c00838e616c361e004342646b8fce35392a64a794be70994566c1906659d94660198302b0c93977646b8fce4c92a670792468cd500dc1b7da37039051c1e9c38fc687063177646b8fce4c957e4a9a7068cdf68dc1d54037069050050cd58010c8980b0c43977646b93243b957e4a9a337da3707d981983472838) ⟨⟨⟨⟨A,⟨B.1,B.2⟩⟩,⟨C,⟨F,G⟩⟩⟩,⟨⟨H,⟨K.1,K.2⟩⟩,⟨L.1,⟨L.2,M⟩⟩⟩⟩,⟨⟨⟨N.2,⟨S,U⟩⟩,⟨W,⟨c,f.1⟩⟩⟩,⟨⟨f.2,⟨m,o⟩⟩,⟨q,⟨s,x⟩⟩⟩⟩⟩ (by decide +kernel)
+
 def T75L449 : ueU := ⟨35516,160525,2700,35513,-160510,1000005,-176028,160513,0⟩
-theorem T75gL449 {j l:ℕ} (lj:l+3 <= j) (hl:l=3) : T75L449.Good72 33334 j l := by
+theorem T75gL449 {j l:ℕ} (lj:l+3 ≤ j) (hl:l=3) : T75L449.Good72 33334 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,cash,0,a,0,0,0,g / 64,0,0,0,(k - r + w) / 8,0,0,0,(g - (2 ^ l * D)) / 8]
@@ -4707,7 +3046,7 @@ theorem T75gL449 {j l:ℕ} (lj:l+3 <= j) (hl:l=3) : T75L449.Good72 33334 j l := 
  have gd:64∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=8:=by rw[hl];decide
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
@@ -4718,163 +3057,94 @@ theorem T75gL449 {j l:ℕ} (lj:l+3 <= j) (hl:l=3) : T75L449.Good72 33334 j l := 
  simp only [ueU.value,T75L449,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have H:0 <= i:=ii
-  have Q:i+v <= 1:=iv
-  have E:0 <= e:=en
-  have P:0 <= r:=rn
-  have W:0 <= k+i:=_elKI ki
-  have L:4*v-3*i <= 2*k-w:=_elSO so bn
-  have S:8*k-4*w-34-31*i <= cash:=floor
-  have K:0 <= cash:=pos
-  have c:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have N:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have A:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have F:g <= 0 /\ 0 <= g:=_elEq' g0
-  have V:w <= r+i:=wi
-  have O:0 <= w \/ -w <= k:=_elZero zero
-  have B:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have T:v <= 0 \/ 0 <= w \/ 1-w <= k:=_elZ3b ii iv vn z3
-  have C:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have M:0 <= ((2:ℤ)^l*D) \/ k-r+w-8 <= 2*8*((k-r+w-8)/16) /\ 2*8*((k-r+w-8)/16) <= k-r+w-8:=_elPar parity lh
+  have H:0 ≤ i:=ii
+  have Q:i+v ≤ 1:=iv
+  have E:0 ≤ e:=en
+  have P:0 ≤ r:=rn
+  have W:0 ≤ k+i:=_elKI ki
+  have L:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have S:8*k-4*w-34-31*i ≤ cash:=floor
+  have K:0 ≤ cash:=pos
+  have c:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have N:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have A:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have F:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have V:w ≤ r+i:=wi
+  have O:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have B:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have T:v ≤ 0 ∨ 0 ≤ w ∨ 1-w ≤ k:=_elZ3b ii iv vn z3
+  have C:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have M:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-8 ≤ 2*8*((k-r+w-8)/16) ∧ 2*8*((k-r+w-8)/16) ≤ k-r+w-8:=_elPar parity lh
   by_contra! hn
-  have G:1+(35516)*k+(160525)*r+(2700)*e+(35513)*w+(-160510)*g+(1000005)*i+(-176028)*v+(160513)*((2:ℤ)^l*D)+(33334)*cash <= 0:=by clear * - hn g0;omega
-  obtain O|O:=O
-  .obtain M|M:=M
-   .obtain A|A|A:=A
-    .exact _c30 _E 22 G H N.1 A F.1 O E M W L K
-    .exact _c30 _E 23 G N.1 A F.1 Q V E M P S K
-    .exact _c30 _E 24 G H A.1 F.1 O E M P L K
-   .obtain C|C:=C
-    .obtain A|A|A:=A
-     .exact _c30 _E 25 G H N.1 A F.1 O C E W L K
-     .obtain B|B:=B
-      .obtain U|U:=lt_or_ge i 1
-       .exact _c30 _E 26 G U N.1 A F.1 V B C E P S
-       .exact _c30 _E 27 G U c N.2 F.1 V B C E P K
-      .exact _c30 _E 28 G H N.1 A F.1 Q B.1 B.2 C E S
-     .exact _c30 _E 29 G H A.1 F.1 O C E P L K
-    .exact _c30 _E 30 G H F.1 V O C E W L K
-  .obtain C|C:=C
-   .obtain M|M:=M
-    .obtain B|B:=B
-     .exact _c30 _E 31 G H F.1 B C E M P L K
-     .exact _c31 _E 0 G H F.1 Q B.1 B.2 C E M K
-    .obtain A|A|A:=A
-     .exact _c31 _E 1 G H N.1 A F.1 O C E L S K
-     .obtain B|B:=B
-      .obtain U|U:=lt_or_ge i 1
-       .exact _c30 _E 26 G U N.1 A F.1 V B C E P S
-       .exact _c30 _E 27 G U c N.2 F.1 V B C E P K
-      .exact _c30 _E 28 G H N.1 A F.1 Q B.1 B.2 C E S
-     .obtain B|B:=B
-      .exact _c31 _E 2 G H A.1 F.1 B C E P L K
-      .exact _c31 _E 3 G H A.1 F.1 Q B.1 B.2 C E K
-   .obtain B|B:=B
-    .exact _c31 _E 4 G H F.1 O B C E P L K
-    .obtain M|M:=M
-     .exact _c31 _E 5 G H F.1 Q O B.1 E M L K
-     .obtain A|A|A:=A
-      .obtain T|T|T:=T
-       .exact _c31 _E 6 G H N.1 A F.1 O T C E L K
-       .exact _c31 _E 7 G H N.1 A F.1 O T C E L K
-       .exact _c31 _E 8 G H N.1 A F.1 Q T C E L K
-      .exact _c31 _E 9 G H N.1 A F.1 Q B.1 B.2 C E S
-      .exact _c31 _E 10 G H A.2 F.1 Q B.1 B.2 C E K
+  have G:1+(35516)*k+(160525)*r+(2700)*e+(35513)*w+(-160510)*g+(1000005)*i+(-176028)*v+(160513)*((2:ℤ)^l*D)+(33334)*cash ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 20 (_FB 10 (_FB 5 (_FB 2 (_FP 0 _ff18 _ff19) (_FY 2 _ff27 _ff15 _ff16)) (_FB 7 (_FP 5 (_FR _rbp) _ff0) (_FY 7 _ff12 _ff1 _ff20))) (_FB 15 (_FB 12 (_FP 10 _ff30 _ff43) (_FY 12 _ff17 _ff10 _ff2)) (_FB 17 (_FP 15 _ff13 _ff31) (_FY 17 _ff14 _ff11 _ff4)))) (_FC 0x7454f913e349056028a303020032a415911f348100288532a447970f349206028a3080ca97ce419cd20400a21420000467b1a41590660400a21412100e349016419913e0400a294023a1e6c89f1a482b0145188071a480b1e5c89f0200514a0100890019520ce69315eaf91f83eaf9a8e0810a001d31a5ab905602883100ec690163fd8100288500812010349066413938e44f9206028c30d241990163cd913e48180a30c044800ca90664e3cd248180a28c00010c690664058f3648180a28c32198a648b937612a72e62bebab74318479bf99af838728006349bb20cc9c71e0c9030146180009030) ⟨⟨⟨⟨A,B⟩,⟨C,⟨E,F.1⟩⟩⟩,⟨⟨G,H⟩,⟨K,⟨L,(Or.imp id (fun _=>trivial)) M⟩⟩⟩⟩,⟨⟨⟨N.1,N.2⟩,⟨O,⟨P,Q⟩⟩⟩,⟨⟨S,T⟩,⟨V,⟨W,c⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have B:0 <= i:=ii
-  have C:i+v <= 1:=iv
-  have M:0 <= k+i:=_elKI ki
-  have N:4*v-3*i <= 2*k-w:=_elSO so bn
-  have O:8*k-4*w-34-31*i <= cash:=floor
-  have E:0 <= cash:=pos
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have K:v <= e:=_elVE ii iv vn en ve
-  have P:g <= r:=gr
-  have A:5*g <= 4*r \/ 2*g <= w+r:=fd
+ ·have B:0 ≤ i:=ii
+  have C:i+v ≤ 1:=iv
+  have M:0 ≤ k+i:=_elKI ki
+  have N:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have O:8*k-4*w-34-31*i ≤ cash:=floor
+  have E:0 ≤ cash:=pos
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have K:v ≤ e:=_elVE ii iv vn en ve
+  have P:g ≤ r:=gr
+  have A:5*g ≤ 4*r ∨ 2*g ≤ w+r:=fd
   by_contra! hn
-  have L:1+(35516)*k+(160525)*r+(2700)*e+(35513)*w+(-160510)*g+(1000005)*i+(-176028)*v+(160513)*((2:ℤ)^l*D)+(33334)*cash <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c31 _E 11 L B F G.1 H C K A M O E
-  .exact _c31 _E 12 L B F G.1 H C K P A N E
- .have E:0 <= i:=ii
-  have T:i+v <= 1:=iv
-  have V:e <= 1:=eu
-  have W:0 <= r:=rn
-  have F:4*v-3*i <= 2*k-w:=_elSO so bn
-  have G:0 <= cash:=pos
-  have H:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have O:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have K:8*((2:ℤ)^l) <= g:=upp
-  have B:v <= e:=_elVE ii iv vn en ve
-  have C:k <= r-w /\ r-w <= k:=_elEq' kn
-  have P:g-((2:ℤ)^l*D) <= r+i:=lg
-  have A:v <= 0 \/ 2 <= r:=_elVR ii iv vn vr
-  have U:g-((2:ℤ)^l*D) <= 8*((g-(2:ℤ)^l*D)/8) /\ 8*((g-(2:ℤ)^l*D)/8) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have L:1+(35516)*k+(160525)*r+(2700)*e+(35513)*w+(-160510)*g+(1000005)*i+(-176028)*v+(160513)*((2:ℤ)^l*D)+(33334)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 13 (_FB 6 (_FB 3 (_FY 0 _ff37 _ff0 _ff2) (_FY 3 _ff12 _ff4 _ff30)) (_FB 9 (_FY 6 _ff5 _ff9 (_FR _rbp)) (_FQ 9 _ff11 _ff1 _ff13 _ff21))) (_FC 0x3f37c980e4638fde6e581030cfcff26039f869cdc55c2182c51800) ⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F,G.1⟩⟩⟩,⟨⟨H,⟨K,L⟩⟩,⟨⟨M,N⟩,⟨O,P⟩⟩⟩⟩ (by decide +kernel)
+ ·have E:0 ≤ i:=ii
+  have T:i+v ≤ 1:=iv
+  have V:e ≤ 1:=eu
+  have W:0 ≤ r:=rn
+  have F:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have G:0 ≤ cash:=pos
+  have H:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have O:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have K:8*((2:ℤ)^l) ≤ g:=upp
+  have B:v ≤ e:=_elVE ii iv vn en ve
+  have C:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have P:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have A:v ≤ 0 ∨ 2 ≤ r:=_elVR ii iv vn vr
+  have U:g-((2:ℤ)^l*D) ≤ 8*((g-(2:ℤ)^l*D)/8) ∧ 8*((g-(2:ℤ)^l*D)/8) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
   by_contra! hn
-  have L:1+(35516)*k+(160525)*r+(2700)*e+(35513)*w+(-160510)*g+(1000005)*i+(-176028)*v+(160513)*((2:ℤ)^l*D)+(33334)*cash <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c31 _E 13 L E H.1 K B C.2 P A W F G
-  .obtain M|M:=lt_or_ge v 1
-   .exact _c31 _E 14 L M E H.1 K B C.2 P A F G
-   .obtain N|N:=lt_or_ge ((r-e)/2) 1
-    .exact _c1 _E 10 N O.1 A V
-    .obtain Q|Q:=lt_or_ge k 3
-     .exact _c31 _E 15 M N Q O.2 T B C.2 F
-     .obtain S|S:=lt_or_ge ((g-(2:ℤ)^l*D)/8) 1
-      .exact _c31 _E 16 L M N Q S E H.1 O.2 K B C.2 U.1 G
-      .exact _c31 _E 17 L S E H.1 K T B C.2 P U.2 F G
- .have N:0 <= i:=ii
-  have s:0 <= v:=vn
-  have y:i+v <= 1:=iv
-  have U:0 <= e:=en
-  have m:e <= 1:=eu
-  have V:4*v-3*i <= 2*k-w:=_elSO so bn
-  have C:0 <= cash:=pos
-  have E:0 <= a:=an
-  have K:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have A:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have L:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have W:k-r+w <= 8*((k-r+w)/8) /\ 8*((k-r+w)/8) <= k-r+w:=by clear * - td ii iv vn eu en;omega
-  have c:g <= 8*8*(g/64) /\ 8*8*(g/64) <= g:=by clear * - gd ii iv vn eu en;omega
-  have M:8*((2:ℤ)^l) <= g:=upp
-  have x:v <= e:=_elVE ii iv vn en ve
-  have B:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have O:w <= 2*r+i-4*v:=wv
-  have F:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have P:v <= 0 \/ a <= 1 /\ 1 <= a:=_elVA ii iv vn va
-  have f:0 <= ((2:ℤ)^l*D) \/ k-r+w-8 <= 2*8*((k-r+w-8)/16) /\ 2*8*((k-r+w-8)/16) <= k-r+w-8:=_elPar parity lh
+  have L:1+(35516)*k+(160525)*r+(2700)*e+(35513)*w+(-160510)*g+(1000005)*i+(-176028)*v+(160513)*((2:ℤ)^l*D)+(33334)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 17 (_FB 8 (_FH 0 _ff32 _ff9 _ff28 _ff0 _ff1 _ff12 _ff30 _ff5) (_FB 12 (_FQ 8 (_FR _rbp) _ff6 _ff7 _ff29) (_FB 14 (_FP 12 _ff2 (_FR _rcH)) (_FY 14 (_FR _rcB) _ff3 _ff10)))) (_FC 0x61f7f50a33c3c7d71fec0801062861f316ca2f247c803244c7fb427ca1b020918008518cc5b3b3c91f3ceca2f263c7f30287180184c3c9d31e0cdfb03c318008489c783187c7a3213ca2f1fec08010628008445c8a328bc61f1e7c7a31fec0801062800) ⟨⟨⟨⟨A,B⟩,⟨C.2,E⟩⟩,⟨⟨F,G⟩,⟨H.1,K⟩⟩⟩,⟨⟨⟨L,O.1⟩,⟨O.2,P⟩⟩,⟨⟨T,U.1⟩,⟨U.2,⟨V,W⟩⟩⟩⟩⟩ (by decide +kernel)
+ ·have N:0 ≤ i:=ii
+  have s:0 ≤ v:=vn
+  have y:i+v ≤ 1:=iv
+  have U:0 ≤ e:=en
+  have m:e ≤ 1:=eu
+  have V:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have C:0 ≤ cash:=pos
+  have E:0 ≤ a:=an
+  have K:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have A:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have L:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have W:k-r+w ≤ 8*((k-r+w)/8) ∧ 8*((k-r+w)/8) ≤ k-r+w:=by clear * - td ii iv vn eu en;omega
+  have c:g ≤ 8*8*(g/64) ∧ 8*8*(g/64) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have M:8*((2:ℤ)^l) ≤ g:=upp
+  have x:v ≤ e:=_elVE ii iv vn en ve
+  have B:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have O:w ≤ 2*r+i-4*v:=wv
+  have F:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have P:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a:=_elVA ii iv vn va
+  have f:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-8 ≤ 2*8*((k-r+w-8)/16) ∧ 2*8*((k-r+w-8)/16) ≤ k-r+w-8:=_elPar parity lh
   by_contra! hn
-  have G:1+(35516)*k+(160525)*r+(2700)*e+(35513)*w+(-160510)*g+(1000005)*i+(-176028)*v+(160513)*((2:ℤ)^l*D)+(33334)*cash <= 0:=by clear * - hn;omega
-  obtain f|f:=f
-  .exact _c31 _E 18 G N E A.1 M B.2 O F f U V C
-  .obtain Q|Q:=lt_or_ge i 1
-   .obtain S|S:=lt_or_ge ((k-r+w)/8) 11
-    .exact _c31 _E 19 G S N E K A.1 W.1 M y x B.2 V C
-    .obtain T|T:=lt_or_ge ((r-e)/2) 22
-     .obtain H|H:=lt_or_ge e 1
-      .exact _c24 _E 4 Q T H s E A.1 L.1 M B.2 O
-      .obtain o|o:=lt_or_ge ((r-e)/2) 21
-       .exact _c24 _E 5 Q o E A.1 L.1 M B.2 F m
-       .obtain P|P:=P
-        .obtain q|q:=lt_or_ge (g/64) 2
-         .exact _c31 _E 20 G S H o q N K A.2 L.2 W.2 c.1 F P C
-         .exact _c24 _E 7 Q T q E L.1 c.2 B.2 F m
-        .exact _c31 _E 21 G S T K A.1 L.1 W.2 M B.2 O F P.2 m C
-     .obtain H|H:=lt_or_ge (g/64) 2
-      .exact _c31 _E 22 G S T H N K A.2 L.2 W.2 c.1 x F U C
-      .exact _c31 _E 23 G H N E K A.2 c.2 B.2 O F U V C
-   .exact _c31 _E 24 G Q s E K A.2 M B.2 O U V C
+  have G:1+(35516)*k+(160525)*r+(2700)*e+(35513)*w+(-160510)*g+(1000005)*i+(-176028)*v+(160513)*((2:ℤ)^l*D)+(33334)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 25 (_FB 12 (_FB 6 (_FB 3 (_FY 0 _ff30 _ff43 _ff22) (_FY 3 _ff12 _ff23 _ff25)) (_FB 9 (_FY 6 (_FR _rbp) _ff4 _ff6) (_FY 9 _ff7 _ff5 _ff0))) (_FB 18 (_FB 15 (_FY 12 _ff24 (_FO (_FR _rp) (_FA _FS (_FR _rbq))) _ff15) (_FY 15 _ff1 (_FR _ren) (_FR _rbI))) (_FB 21 (_FY 18 (_FR _rbC) (_FR _rbS) _ff20) (_FQ 21 _ff3 _ff8 _ff9 _ff2)))) (_FC 0x15bc96f1e3c9b3349c8b3248c967232f40650c1fa2f547061250ade4b78f1e3fb9a4e77f92a64b39e7e465ce09a960fdeb47e0528a15bc78f1fdcd27239cefb439cb5b23dc7cb3d1c8cbad6ad2c2260c0083286409978e3c793669cf950e5ad905e6158ff68759e7e465d6b56961134625bca87255c82f30acef7254c7fb01481856f1e3c7f71facb5b140c7cb3bcd0e73d1c8cbad6ad2c2258c0083c861a10264b7936654392ae65b98563fd80a40c0543a4e4099366459905e53b98564b78ff644d83248c0043816058364e409978e4b78f1e4d98fee40b92e67a192ce465e8bd69610bf72d2c1e59402c34a60043226409978e4b793663fb9a4e50592ce79f91973826a583f7ad1f814a2850) ⟨⟨⟨⟨A.1,⟨A.2,B.2⟩⟩,⟨C,⟨E,F⟩⟩⟩,⟨⟨G,⟨K,L.1⟩⟩,⟨L.2,⟨M,N⟩⟩⟩⟩,⟨⟨⟨O,⟨(Or.imp id (fun p=>⟨(fun _=>trivial) p.1,p.2⟩)) P,U⟩⟩,⟨V,⟨W.1,W.2⟩⟩⟩,⟨⟨c.1,⟨c.2,(Or.imp id (fun _=>trivial)) f⟩⟩,⟨⟨m,s⟩,⟨x,y⟩⟩⟩⟩⟩ (by decide +kernel)
+
+
 set_option maxHeartbeats 14000000
 def T75L411 : ueU := ⟨3404,4412,-2458,-381,-4397,10005,-9382,4400,0⟩
-theorem T75gL411 {j l:ℕ} (lj:l+3 <= j) (hl:l=2) : T75L411.Good75 1000 j l := by
+theorem T75gL411 {j l:ℕ} (lj:l+3 ≤ j) (hl:l=2) : T75L411.Good75 1000 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor bonus
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,cash,0,a,0,0,0,0,g / 32,0,0,0,0,(k - r + w - 4) / 8,(k - r + w) / 4,0,(g - (2 ^ l * D)) / 4]
@@ -4884,7 +3154,7 @@ theorem T75gL411 {j l:ℕ} (lj:l+3 <= j) (hl:l=2) : T75L411.Good75 1000 j l := b
  have gd:32∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=4:=by rw[hl];decide
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
@@ -4895,281 +3165,102 @@ theorem T75gL411 {j l:ℕ} (lj:l+3 <= j) (hl:l=2) : T75L411.Good75 1000 j l := b
  simp only [ueU.value,T75L411,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have L:0 <= i:=ii
-  have f:0 <= v:=vn
-  have m:i+v <= 1:=iv
-  have W:e <= 1:=eu
-  have T:0 <= r:=rn
-  have o:0 <= k+i:=_elKI ki
-  have S:4*v-3*i <= 2*k-w:=_elSO so bn
-  have x:8*k-4*w-34-31*i <= cash:=floor
-  have H:0 <= cash:=pos
-  have c:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have M:4 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 4:=_elEq lh
-  have V:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have B:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have C:g <= 0 /\ 0 <= g:=_elEq' g0
-  have P:w <= r+i:=wi
-  have N:0 <= w \/ -w <= k:=_elZero zero
-  have Q:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have q:v <= 0 \/ 0 <= w \/ 1-w <= k:=_elZ3b ii iv vn z3
-  have A:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have K:r <= 0 \/ 2 <= r \/ w <= 0 \/ 2 <= w \/ k <= 1:=_elSH sh
-  have F:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have G:k <= 2 \/ 1 <= r \/ w <= -1 \/ 1 <= w \/ 1 <= i \/ 1 <= v \/ 4 <= cash:=by clear * - bonus rn g0 ii iv vn eu en;omega
-  have O:0 <= ((2:ℤ)^l*D) \/ k-r+w-4 <= 2*4*((k-r+w-4)/8) /\ 2*4*((k-r+w-4)/8) <= k-r+w-4:=_elPar parity lh
+  have L:0 ≤ i:=ii
+  have f:0 ≤ v:=vn
+  have m:i+v ≤ 1:=iv
+  have W:e ≤ 1:=eu
+  have T:0 ≤ r:=rn
+  have o:0 ≤ k+i:=_elKI ki
+  have S:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have x:8*k-4*w-34-31*i ≤ cash:=floor
+  have H:0 ≤ cash:=pos
+  have c:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have M:4 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 4:=_elEq lh
+  have V:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have B:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have C:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have P:w ≤ r+i:=wi
+  have N:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have Q:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have q:v ≤ 0 ∨ 0 ≤ w ∨ 1-w ≤ k:=_elZ3b ii iv vn z3
+  have A:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have K:r ≤ 0 ∨ 2 ≤ r ∨ w ≤ 0 ∨ 2 ≤ w ∨ k ≤ 1:=_elSH sh
+  have F:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have G:k ≤ 2 ∨ 1 ≤ r ∨ w ≤ -1 ∨ 1 ≤ w ∨ 1 ≤ i ∨ 1 ≤ v ∨ 4 ≤ cash:=by clear * - bonus rn g0 ii iv vn eu en;omega
+  have O:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-4 ≤ 2*4*((k-r+w-4)/8) ∧ 2*4*((k-r+w-4)/8) ≤ k-r+w-4:=_elPar parity lh
   by_contra! hn
-  have E:1+(3404)*k+(4412)*r+(-2458)*e+(-381)*w+(-4397)*g+(10005)*i+(-9382)*v+(4400)*((2:ℤ)^l*D)+(1000)*cash <= 0:=by clear * - hn g0;omega
-  obtain F|F:=F
-  .obtain A|A:=A
-   .obtain N|N:=N
-    .obtain U|U:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 U V.1 W T
-     .obtain O|O:=O
-      .exact _c31 _E 25 E U L V.2 C.1 N A O T S H
-      .obtain B|B|B:=B
-       .exact _c31 _E 26 E M.1 B C.1 N A F W o S H
-       .obtain G|G|G|G|G|G|G:=G
-        .exact _c31 _E 27 f M.1 B P A G
-        .obtain K|K|K|K|K:=K
-         .exact _c31 _E 28 K G
-         .exact _c31 _E 29 E L c M.2 C.1 P A K F W H
-         .exact _c31 _E 30 E M.1 B C.1 A K F G W x H
-         .exact _c31 _E 31 E L c M.2 C.1 P A K F W H
-         .exact _c32 _E 0 f M.1 B P A K
-        .exact _c32 _E 1 N G
-        .obtain K|K|K|K|K:=K
-         .exact _c32 _E 2 f P A K G
-         .exact _c31 _E 29 E L c M.2 C.1 P A K F W H
-         .exact _c32 _E 3 K G
-         .exact _c31 _E 31 E L c M.2 C.1 P A K F W H
-         .exact _c32 _E 0 f M.1 B P A K
-        .exact _c32 _E 4 f A G
-        .exact _c32 _E 5 L A G
-        .exact _c32 _E 6 E U L c M.2 V.2 C.1 P A F G T
-       .exact _c32 _E 7 E U L V.2 B.1 C.1 N F T S H
-    .obtain U|U:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 U V.1 W T
-     .obtain O|O:=O
-      .exact _c32 _E 8 E U L V.2 C.1 N A O T S H
-      .obtain B|B|B:=B
-       .exact _c32 _E 9 E L M.1 B C.1 N A F W S H
-       .obtain G|G|G|G|G|G|G:=G
-        .exact _c31 _E 27 f M.1 B P A G
-        .obtain K|K|K|K|K:=K
-         .exact _c31 _E 28 K G
-         .exact _c31 _E 29 E L c M.2 C.1 P A K F W H
-         .exact _c31 _E 30 E M.1 B C.1 A K F G W x H
-         .exact _c31 _E 31 E L c M.2 C.1 P A K F W H
-         .exact _c32 _E 0 f M.1 B P A K
-        .exact _c32 _E 10 E U f M.1 V.2 B C.1 A F G T x
-        .obtain K|K|K|K|K:=K
-         .exact _c32 _E 2 f P A K G
-         .exact _c31 _E 29 E L c M.2 C.1 P A K F W H
-         .exact _c32 _E 3 K G
-         .exact _c31 _E 31 E L c M.2 C.1 P A K F W H
-         .exact _c32 _E 0 f M.1 B P A K
-        .exact _c32 _E 4 f A G
-        .exact _c32 _E 5 L A G
-        .exact _c32 _E 6 E U L c M.2 V.2 C.1 P A F G T
-       .exact _c32 _E 11 E U L V.2 B.1 C.1 A F T S H
-   .obtain O|O:=O
-    .obtain Q|Q:=Q
-     .exact _c32 _E 12 E L C.1 Q A F O T S H
-     .exact _c32 _E 13 E L C.1 m Q.1 Q.2 A F O H
-    .obtain B|B|B:=B
-     .exact _c32 _E 14 E L M.1 B C.1 m A F T S H
-     .obtain Q|Q:=Q
-      .obtain G|G|G|G|G|G|G:=G
-       .exact _c32 _E 15 E M.1 B C.1 m P A F G T H
-       .exact _c32 _E 16 E L c M.2 C.1 P Q A F G H
-       .exact _c32 _E 17 E M.1 B C.1 Q A F G T x H
-       .exact _c32 _E 18 E L c M.2 C.1 P Q A F G H
-       .exact _c32 _E 19 E c M.2 C.1 P Q A F G T H
-       .exact _c32 _E 20 Q G
-       .exact _c32 _E 21 E L c M.2 C.1 P Q A F G T
-      .exact _c32 _E 22 E M.1 B C.1 m Q.1 Q.2 A F x H
-     .obtain Q|Q:=Q
-      .exact _c32 _E 23 E L B.1 C.1 P Q A F T H
-      .exact _c32 _E 24 E L B.1 C.1 m Q.1 Q.2 A F H
-  .obtain N|N:=N
-   .obtain A|A:=A
-    .obtain U|U:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 U V.1 W T
-     .obtain O|O:=O
-      .exact _c32 _E 25 E U L V.2 C.1 P N F O S H
-      .obtain B|B|B:=B
-       .obtain s|s:=lt_or_ge ((r-e)/2) 2
-        .exact _c0 _E 11 s f M.1 V.1 B N A W o
-        .exact _c32 _E 26 E s L c M.2 V.2 C.1 N F o S H
-       .exact _c32 _E 27 E U L M.1 V.2 B C.1 P A F T H
-       .exact _c32 _E 28 E U L V.2 B.2 C.1 N F o S H
-    .obtain O|O:=O
-     .exact _c32 _E 29 E L C.1 N A F O T S H
-     .obtain B|B|B:=B
-      .obtain y|y:=lt_or_ge i 1
-       .exact _c32 _E 30 E y M.1 B C.1 N A F o S H
-       .exact _c32 _E 31 E y M.1 B C.1 m N A F o H
-      .exact _c33 _E 0 E L M.1 B C.1 m P N A F H
-      .exact _c33 _E 1 E B.2 C.1 N A F T o S H
-   .obtain A|A:=A
-    .obtain U|U:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 U V.1 W T
-     .obtain O|O:=O
-      .exact _c32 _E 8 E U L V.2 C.1 N A O T S H
-      .obtain B|B|B:=B
-       .obtain s|s:=lt_or_ge ((r-e)/2) 2
-        .exact _c0 _E 21 s M.1 V.1 B N W
-        .exact _c33 _E 2 E s L c M.2 V.2 C.1 N A F S H
-       .exact _c32 _E 27 E U L M.1 V.2 B C.1 P A F T H
-       .exact _c33 _E 3 E U L V.2 B.2 C.1 N A F S H
-    .obtain Q|Q:=Q
-     .exact _c33 _E 4 E L C.1 N Q A F T S H
-     .obtain O|O:=O
-      .exact _c33 _E 5 E L C.1 m N Q.1 A O S H
-      .obtain B|B|B:=B
-       .obtain q|q|q:=q
-        .exact _c33 _E 6 E L M.1 B C.1 N q A F S H
-        .exact _c33 _E 7 E L M.1 B C.1 N q A F S H
-        .exact _c33 _E 8 E L M.1 B C.1 m q A F S H
-       .exact _c33 _E 9 E L M.1 B C.1 m Q.1 Q.2 A F H
-       .exact _c33 _E 10 E L B.2 C.1 m Q.1 Q.2 A F H
+  have E:1+(3404)*k+(4412)*r+(-2458)*e+(-381)*w+(-4397)*g+(10005)*i+(-9382)*v+(4400)*((2:ℤ)^l*D)+(1000)*cash ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 26 (_FB 13 (_FB 6 (_FB 3 (_FY 0 _ff26 _ff18 _ff16) (_FY 3 (_FR _r5) _ff27 (_FO (_FR (_l _v3 (_k 2))) (_FO (_FR _rcn) (_FO (_FR _rcI) (_FO (_FR _rcG) (_FO (_FR _rC) (_FO (_FR _rbx) (_FR _rb8))))))))) (_FB 9 (_FY 6 _ff12 _ff40 _ff0) (_FQ 9 _ff34 (_FR _r8) _ff17 _ff20))) (_FB 19 (_FB 16 (_FY 13 _ff14 _ff19 _ff1) (_FY 16 _ff10 _ff6 _ff7)) (_FB 22 (_FY 19 _ff3 _ff4 _ff8) (_FQ 22 _ff2 _ff11 _ff31 _ff13)))) (_FC 0x12aa21fe3f39266018a330b501924cc031060118524cce93cc7e053b0c671e760410a6153ab210c8cf1f9c7bf9291b83c618606148171e2f31ec83307e71e760410a18004943d98f76499914fd90660fa5133058a506128e11e2c8abec83307e71e760410a0e01522fc78b43ec7e72aaf99a6e12ec833078c5027a0202a49f941645f8f163e79557ccd37097641983c7289f31edc873360ca4702c518010689c0405543004a4000689c00170fed43fc7e7398c7bf9291b83c61a522202c1924cc031460105c34455b9266561919e3f380638c2e1a2262cac3233c7e71efe4a46e0f1c60021a1301250f163d98f3e5538f7f25237078c30616e8f16561a1f63f38aff3339d86861813d012dd24fc78b282cac31f3c57f999cec3438c4f9a221ccd8334ac51705c618010689c04b7478b1ecc80b2a9c57f999cec3430c180252000344e000592aa1a563f39266018a34a384aff34ac7e700c51838170c7b7a80ca1e63dfc70194f0b0c32d2585909649f9c257f8b2018e321ee0702302842f8d3e62f927e7095fe2c80638c0a2d257d98be425927e40590562c80640c0a2d251d98be3db9c20c980738a1d864718145a4937317c84b24fcaff20ac5900c818145a4cff317c7b71e7c7871f9cd9724cc0324605038011851e7c933291c8abec83307e71e760414a01250f6750d1b24cc03146943d99c2453f641983e944cc082141c0600a8f3e66948e455f641983f38f3b020a5009a47194763db8f3e0c8a2e9d399a019030280348281288280202a3db90e63c5e63d90660fce3cec082940202aa180252000344f6efda6958fce2bfccce761a1460134a3b02c1181401a414094414010637444399126877e63f209d85eaf79f8106280405478b1ecd0ef1e7ccd00c6183004a4000689c2c00010) ⟨⟨⟨⟨A,⟨B,C.1⟩⟩,⟨E,⟨F,G⟩⟩⟩,⟨⟨H,⟨K,L⟩⟩,⟨⟨M.1,M.2⟩,⟨N,(Or.imp id (fun _=>trivial)) O⟩⟩⟩⟩,⟨⟨⟨P,⟨Q,S⟩⟩,⟨T,⟨V.1,V.2⟩⟩⟩,⟨⟨W,⟨c,f⟩⟩,⟨⟨m,o⟩,⟨q,x⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have L:0 <= i:=ii
-  have M:i+v <= 1:=iv
-  have B:e <= 1:=eu
-  have N:0 <= k+i:=_elKI ki
-  have C:4*v-3*i <= 2*k-w:=_elSO so bn
-  have O:8*k-4*w-34-31*i <= cash:=floor
-  have E:0 <= cash:=pos
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:4 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 4:=_elEq lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have P:v <= e:=_elVE ii iv vn en ve
-  have Q:g <= r:=gr
-  have A:2*g <= w+r \/ 2*g-i <= r:=far
+ ·have L:0 ≤ i:=ii
+  have M:i+v ≤ 1:=iv
+  have B:e ≤ 1:=eu
+  have N:0 ≤ k+i:=_elKI ki
+  have C:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have O:8*k-4*w-34-31*i ≤ cash:=floor
+  have E:0 ≤ cash:=pos
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:4 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 4:=_elEq lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have P:v ≤ e:=_elVE ii iv vn en ve
+  have Q:g ≤ r:=gr
+  have A:2*g ≤ w+r ∨ 2*g-i ≤ r:=far
   by_contra! hn
-  have K:1+(3404)*k+(4412)*r+(-2458)*e+(-381)*w+(-4397)*g+(10005)*i+(-9382)*v+(4400)*((2:ℤ)^l*D)+(1000)*cash <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c33 _E 11 K L F G.1 H P Q A B C E
-  .exact _c33 _E 12 K F G.1 H M A B N C O E
- .have Q:0 <= i:=ii
-  have q:0 <= v:=vn
-  have S:i+v <= 1:=iv
-  have F:e <= 1:=eu
-  have o:0 <= r:=rn
-  have B:4*v-3*i <= 2*k-w:=_elSO so bn
-  have G:0 <= cash:=pos
-  have H:4 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 4:=_elEq lh
-  have C:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have K:8*((2:ℤ)^l) <= g:=upp
-  have V:v <= e:=_elVE ii iv vn en ve
-  have A:k <= r-w /\ r-w <= k:=_elEq' kn
-  have O:g-((2:ℤ)^l*D) <= r+i:=lg
-  have L:v <= 0 \/ 2 <= r:=_elVR ii iv vn vr
-  have T:g-((2:ℤ)^l*D) <= 4*((g-(2:ℤ)^l*D)/4) /\ 4*((g-(2:ℤ)^l*D)/4) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have K:1+(3404)*k+(4412)*r+(-2458)*e+(-381)*w+(-4397)*g+(10005)*i+(-9382)*v+(4400)*((2:ℤ)^l*D)+(1000)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 14 (_FB 7 _ft13 (_FB 10 (_FB 8 (_FL (_FR _r5)) _ft12) (_FQ 10 _ff11 _ff13 _ff9 _ff21))) (_FC 0x5d31e0c8b7267c80f9704ec17d0d81c5285d3212cac7094d2f01c51800) ⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E,F⟩,⟨G.1,H⟩⟩⟩,⟨⟨K,⟨L,M⟩⟩,⟨⟨N,O⟩,⟨P,Q⟩⟩⟩⟩ (by decide +kernel)
+ ·have Q:0 ≤ i:=ii
+  have q:0 ≤ v:=vn
+  have S:i+v ≤ 1:=iv
+  have F:e ≤ 1:=eu
+  have o:0 ≤ r:=rn
+  have B:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have G:0 ≤ cash:=pos
+  have H:4 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 4:=_elEq lh
+  have C:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have K:8*((2:ℤ)^l) ≤ g:=upp
+  have V:v ≤ e:=_elVE ii iv vn en ve
+  have A:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have O:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have L:v ≤ 0 ∨ 2 ≤ r:=_elVR ii iv vn vr
+  have T:g-((2:ℤ)^l*D) ≤ 4*((g-(2:ℤ)^l*D)/4) ∧ 4*((g-(2:ℤ)^l*D)/4) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
   by_contra! hn
-  have M:1+(3404)*k+(4412)*r+(-2458)*e+(-381)*w+(-4397)*g+(10005)*i+(-9382)*v+(4400)*((2:ℤ)^l*D)+(1000)*cash <= 0:=by clear * - hn;omega
-  obtain U|U:=lt_or_ge ((r-e)/2) 0
-  .exact _c0 _E 0 U C.1 F o
-  .obtain L|L:=L
-   .obtain N|N:=lt_or_ge e 1
-    .exact _c33 _E 13 M N Q H.1 K A.2 O L o B G
-    .obtain E|E:=lt_or_ge i 1
-     .obtain P|P:=lt_or_ge k 1
-      .exact _c1 _E 5 U N E P q C.2 A.2 B
-      .exact _c33 _E 14 M P Q H.1 K A.1 O L F B G
-     .exact _c33 _E 15 M U E H.1 C.2 K A.2 O L F B G
-   .obtain N|N:=lt_or_ge i 1
-    .obtain E|E:=lt_or_ge ((r-e)/2) 1
-     .exact _c1 _E 10 E C.1 L F
-     .obtain P|P:=lt_or_ge v 1
-      .exact _c33 _E 16 M E P Q H.1 C.2 K A.2 O F B G
-      .obtain W|W:=lt_or_ge k 3
-       .exact _c1 _E 14 N E P W C.2 V A.2 B
-       .obtain c|c:=lt_or_ge ((g-(2:ℤ)^l*D)/4) 1
-        .exact _c33 _E 17 M E W c Q H.1 C.2 K S V A.1 T.1 G
-        .obtain f|f:=lt_or_ge ((r-e)/2) 2
-         .exact _c1 _E 16 N c f C.1 O T.2 F
-         .obtain m|m:=lt_or_ge ((g-(2:ℤ)^l*D)/4) 2
-          .exact _c33 _E 18 M f m Q H.1 C.2 K S V A.2 T.1 B G
-          .exact _c33 _E 19 M m Q H.1 K S A.2 O T.2 F B G
-    .exact _c33 _E 20 M N H.1 K S A.2 O L F B G
- .have M:0 <= i:=ii
-  have s:0 <= v:=vn
-  have xa:i+v <= 1:=iv
-  have xb:0 <= e:=en
-  have N:e <= 1:=eu
-  have H:4*v-3*i <= 2*k-w:=_elSO so bn
-  have E:0 <= cash:=pos
-  have O:0 <= a:=an
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have B:4 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 4:=_elEq lh
-  have f:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have V:k-r+w <= 4*((k-r+w)/4) /\ 4*((k-r+w)/4) <= k-r+w:=by clear * - td ii iv vn eu en;omega
-  have P:g <= 8*4*(g/32) /\ 8*4*(g/32) <= g:=by clear * - gd ii iv vn eu en;omega
-  have m:8*((2:ℤ)^l) <= g:=upp
-  have x:v <= e:=_elVE ii iv vn en ve
-  have C:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have W:w <= 2*r+i-4*v:=wv
-  have o:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have G:v <= 0 \/ a <= 1 /\ 1 <= a:=_elVA ii iv vn va
-  have S:0 <= ((2:ℤ)^l*D) \/ k-r+w-4 <= 2*4*((k-r+w-4)/8) /\ 2*4*((k-r+w-4)/8) <= k-r+w-4:=_elPar parity lh
+  have M:1+(3404)*k+(4412)*r+(-2458)*e+(-381)*w+(-4397)*g+(10005)*i+(-9382)*v+(4400)*((2:ℤ)^l*D)+(1000)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 19 (_FB 9 (_FB 4 (_FB 2 _ft3 (_FP 2 _ff1 _ff6)) (_FB 6 (_FP 4 _ff7 _ff3) (_FY 6 _ff12 _ff34 _ff5))) (_FB 14 (_FB 11 (_FP 9 _ff32 (_FR _r5)) _ft14) (_FB 16 (_FP 14 (_FR _rcL) (_FR _rda)) (_FY 16 _ff9 _ff10 _ff8)))) (_FC 0x2a11f2c8671e8c7eb1e1c5057641980862aa15751073a1dbd1415d90660214a17bcba7440c877269c7cf1e1c505764198087280104d9cb93325ca4f25fca43359c0f186004142717bcba7269c7cf324c8775e40a1c60021567290c9a729ecb8f70410146006160fa8489b269c7cf1e8cab31e1c50576419808728008545cb93293c97f024318008509c0084c4ea122df45326c6ff1415d90660214aa84527302cb11e8c0a146714c8f2e3dc1050418008583c008544ee9149c8271e8cdaf1e1c50576419808628008502c242abca4f25fc110c60001327) ⟨⟨⟨⟨A.1,A.2⟩,⟨B,C.1⟩⟩,⟨⟨C.2,F⟩,⟨G,⟨H.1,K⟩⟩⟩⟩,⟨⟨⟨L,M⟩,⟨O,⟨Q,S⟩⟩⟩,⟨⟨T.1,T.2⟩,⟨V,⟨o,q⟩⟩⟩⟩⟩ (by decide +kernel)
+ ·have M:0 ≤ i:=ii
+  have s:0 ≤ v:=vn
+  have xa:i+v ≤ 1:=iv
+  have xb:0 ≤ e:=en
+  have N:e ≤ 1:=eu
+  have H:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have E:0 ≤ cash:=pos
+  have O:0 ≤ a:=an
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have B:4 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 4:=_elEq lh
+  have f:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have V:k-r+w ≤ 4*((k-r+w)/4) ∧ 4*((k-r+w)/4) ≤ k-r+w:=by clear * - td ii iv vn eu en;omega
+  have P:g ≤ 8*4*(g/32) ∧ 8*4*(g/32) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have m:8*((2:ℤ)^l) ≤ g:=upp
+  have x:v ≤ e:=_elVE ii iv vn en ve
+  have C:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have W:w ≤ 2*r+i-4*v:=wv
+  have o:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have G:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a:=_elVA ii iv vn va
+  have S:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-4 ≤ 2*4*((k-r+w-4)/8) ∧ 2*4*((k-r+w-4)/8) ≤ k-r+w-4:=_elPar parity lh
   by_contra! hn
-  have A:1+(3404)*k+(4412)*r+(-2458)*e+(-381)*w+(-4397)*g+(10005)*i+(-9382)*v+(4400)*((2:ℤ)^l*D)+(1000)*cash <= 0:=by clear * - hn;omega
-  obtain S|S:=S
-  .exact _c33 _E 21 A M O B.1 m C.2 W o S N H E
-  .obtain q|q:=lt_or_ge ((k-r+w)/4) 11
-   .obtain K|K:=lt_or_ge ((k-r+w-4)/8) 5
-    .obtain Q|Q:=lt_or_ge i 1
-     .obtain U|U:=lt_or_ge e 1
-      .exact _c33 _E 22 A K U M O F B.1 m x C.2 S.1 H E
-      .obtain c|c:=lt_or_ge ((r-e)/2) 12
-       .exact _c1 _E 24 K Q c s O B.1 f.1 m C.2 S.1 N H
-       .obtain G|G:=G
-        .obtain L|L:=lt_or_ge (g/32) 2
-         .exact _c33 _E 23 A U c L M O F B.2 f.2 P.1 C.2 G H E
-         .exact _c33 _E 24 A K L M O F B.2 P.2 C.2 G S.1 N H E
-        .exact _c33 _E 25 A K M F B.1 m xa C.2 G.2 S.1 N H E
-     .exact _c33 _E 26 A K Q O F B.1 m xa C.2 S.1 N H E
-    .exact _c1 _E 31 q K V.1 S.2
-   .obtain K|K:=lt_or_ge i 1
-    .obtain Q|Q:=lt_or_ge ((r-e)/2) 11
-     .exact _c2 _E 0 K Q O B.1 f.1 m C.2 o N
-     .obtain U|U:=lt_or_ge k 23
-      .obtain c|c:=lt_or_ge (g/32) 2
-       .exact _c2 _E 1 q K Q U c f.2 V.2 P.1 o xb
-       .exact _c2 _E 2 q K U c s O V.2 P.2 C.2 H
-      .obtain G|G:=G
-       .obtain T|T:=lt_or_ge (g/32) 2
-        .exact _c33 _E 27 A Q U T M F B.2 f.2 P.1 x o G E
-        .obtain L|L:=lt_or_ge e 1
-         .exact _c33 _E 28 A T L M s O F B.2 P.2 C.2 W H E
-         .obtain y|y:=lt_or_ge ((k-r+w)/4) 22
-          .exact _c33 _E 29 A T y M O F B.2 V.1 P.2 C.2 G N H E
-          .exact _c33 _E 30 A y M O F B.2 V.2 C.2 W o N H E
-       .obtain T|T:=lt_or_ge v 1
-        .obtain L|L:=lt_or_ge (g/32) 2
-         .exact _c33 _E 31 A Q U T L M F B.2 f.2 P.1 x C.1 G.1 E
-         .exact _c34 _E 0 A T L M F B.2 P.2 C.2 o G.2 N H E
-        .obtain L|L:=lt_or_ge (g/32) 2
-         .exact _c34 _E 1 A q T L M F B.2 V.2 P.1 C.2 W G.2 N E
-         .exact _c34 _E 2 A T L M F B.2 P.2 C.2 W G.2 N H E
-    .obtain Q|Q:=lt_or_ge (g/32) 2
-     .exact _c34 _E 3 A q K Q s O F B.2 V.2 P.1 C.2 W N E
-     .exact _c34 _E 4 A K Q s O F B.2 P.2 C.2 W N H E
+  have A:1+(3404)*k+(4412)*r+(-2458)*e+(-381)*w+(-4397)*g+(10005)*i+(-9382)*v+(4400)*((2:ℤ)^l*D)+(1000)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 26 (_FB 13 (_FB 6 (_FB 3 (_FY 0 (_FR _r5) _ff34 (_FR _r8)) (_FY 3 _ff36 _ff22 _ff12)) (_FB 9 (_FY 6 _ff4 _ff39 _ff1) (_FQ 9 _ff0 _ff3 _ff23 (_FR _rbZ)))) (_FB 19 (_FB 16 (_FY 13 (_FR _rbO) _ff73 (_FR _rez)) (_FY 16 (_FR _rcw) _ff24 _ff6)) (_FB 22 (_FY 19 _ff7 _ff5 _ff25) (_FQ 22 _ff8 _ff9 _ff2 _ff15)))) (_FC 0x304e245993ee2c7d8c123308cfc4dc10315827122ccc9f27dc58b1f3cbebf1a3308800414008388f805cf2fec58fb182466119f89b82052b00b9e64f97f62c58f9e5f5f8d19844001ca0041c47c02e7a425fbd8c12330af7aa760814ac085f90af3a97ee4b993c64fd8f864cd80050c008348e004362f805874eec7cf2fad3b7e79330ac7123f08ca682182063b25161d214ecec6094dc1f6a81d8205280b06d7f010ae58791669094df63048cc233f137040e50010d85e4a42b92e73a93c64fd9e26885c27b3f0e9030020d23838459ffa4cb8f8e88fa2265878f9e081032127fe93c64cba23688793f644782a40c0083c8e05c3a1e46bce2501f7261791be0a8c300b0e138010d899cee88b994e0786311ae329ce2501956e40b951f6304a6e0eb540ec1041446b8ca62e7940640b951f6304a6e0eb540ec10395928b0e90951f6304a6e0eb540ec102959290ae587cea28193f646f92be001030020d2383846bce250191664c5951e65b985e46f9e160414300c0e9391ae32990ae587940654794ee473d8c129b83ad503b041250010e058010d098050dad80b0d2f91ae5858b0e43b94063e7a75e885c8819857bd59f82082838) ⟨⟨⟨⟨A,⟨B.1,B.2⟩⟩,⟨C.1,⟨C.2,E⟩⟩⟩,⟨⟨F,⟨G,H⟩⟩,⟨⟨M,N⟩,⟨O,P.1⟩⟩⟩⟩,⟨⟨⟨P.2,⟨S,V.1⟩⟩,⟨V.2,⟨W,f.1⟩⟩⟩,⟨⟨f.2,⟨m,o⟩⟩,⟨⟨s,x⟩,⟨xa,xb⟩⟩⟩⟩⟩ (by decide +kernel)
 set_option maxHeartbeats 3500000 in
 theorem h2VariationRow {j l:ℕ} {i b v k r e w g a z u n D:ℤ}
- (ft:Frame j l i b v k r e w g a z u n D) (lj:l+3<=j) (hl:l=1)
- (node:g=0 -> (i=1 \/ v=1) -> e=0)
- (sharp:g=0 -> r=1 -> w=1 -> k<=1) :
- 0<=39*k+39*r-77*e-7*w-36*g+100*i-100*v+39*((2:ℤ)^l*D)+65*b:=by
+ (ft:Frame j l i b v k r e w g a z u n D) (lj:l+3≤j) (hl:l=1)
+ (node:g=0 → (i=1 ∨ v=1) → e=0)
+ (sharp:g=0 → r=1 → w=1 → k≤1) :
+ 0≤39*k+39*r-77*e-7*w-36*g+100*i-100*v+39*((2:ℤ)^l*D)+65*b:=by
  let _E:List Int:=[r,w,e,k,i,v,g,0,0,0,0,0,a,b,D]
  obtain ⟨_,lo,gd,_,td,_,neg⟩:=u4V ft lj
  have power:(2:ℤ)^l=2:=by simp [hl]
@@ -5182,14 +3273,14 @@ theorem h2VariationRow {j l:ℕ} {i b v k r e w g a z u n D:ℤ}
  let gh:=g/16
  let th:=(k-r+w)/2
  let zh:=(k-r+w-2)/4
- have dlo:-1<=D:=by clear * - lo; omega
+ have dlo:-1≤D:=by clear * - lo; omega
  have re:r-e=2*rh:=by clear * - er; unfold rh; omega
  have gt:g=16*gh:=by clear * - gd; unfold gh; omega
  have t2:k-r+w=2*th:=by clear * - td; unfold th; omega
- have t4:0<=D\/k-r+w=4*zh+2:=by
+ have t4:0≤D∨k-r+w=4*zh+2:=by
   rcases le_or_gt 0 D with h|h
-  .exact .inl h
-  .have div:4∣k-r+w-2:=by have z:2*D<0:=by omega
+  ·exact .inl h
+  ·have div:4∣k-r+w-2:=by have z:2*D<0:=by omega
                           exact (neg z).2
    right
    clear * - div
@@ -5199,235 +3290,213 @@ theorem h2VariationRow {j l:ℕ} {i b v k r e w g a z u n D:ℤ}
  simp only[cond_true] at cases
  try rw[power] at cases
  by_contra! h
- have A:39*k+39*r-77*e-7*w-36*g+100*i-100*v+78*D+65*b<=-1:=by clear * - h; omega
+ have A:39*k+39*r-77*e-7*w-36*g+100*i-100*v+78*D+65*b≤-1:=by clear * - h; omega
  rcases cases with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have sh:=sharp g0
+ ·have sh:=sharp g0
   have nh:=node g0
-  have nd:i+v=0\/e=0:=by clear * - nh ii iv vn; omega
-  have zw:0<=w∨-w<=k:=by clear * - zero; omega
-  have zv:v=0\/2<=r/\w<=0:=by clear * - z3 vn iv ii; omega
-  have zk:v=0\/0<=w\/1-w<=k:=by clear * - z3 vn iv ii; omega
-  have zd:r-k-w<=2*D\/k-r+w<=2*D:=by clear * - zl; omega
-  have sk:r=0\/2<=r\/w<=0\/2<=w\/k<=1:=by clear * - sh rn; omega
+  have nd:i+v=0∨e=0:=by clear * - nh ii iv vn; omega
+  have zw:0≤w∨-w≤k:=by clear * - zero; omega
+  have zv:v=0∨2≤r∧w≤0:=by clear * - z3 vn iv ii; omega
+  have zk:v=0∨0≤w∨1-w≤k:=by clear * - z3 vn iv ii; omega
+  have zd:r-k-w≤2*D∨k-r+w≤2*D:=by clear * - zl; omega
+  have sk:r=0∨2≤r∨w≤0∨2≤w∨k≤1:=by clear * - sh rn; omega
   obtain nd|nd:=nd
-  .obtain h1|h1:=lt_or_ge rh 0
-   .exact _c34 [r,0,e,0,0,0,0,0,0,0,0,0,0,0,0,rh] 5 eu rn re h1
-   .obtain zd|zd:=zd
-    .obtain t4|t4:=t4
-     .obtain h4|h4:=lt_or_ge e 1
-      .exact _c34 _E 6 ii bn rn so A g0 nd zd t4 h4
-      .obtain h5|h5:=lt_or_ge th 0
-       .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] 7 ii bn eu ki re t2 A g0 nd h1 zd h5
-       .obtain h6|h6:=lt_or_ge D 1
-        .obtain h7|h7:=lt_or_ge k 1
-         .exact _c34 [r,w,e,k,i,v,0,0,0,0,0,0,0,b,0,rh,0,0,th] 8 bn vn so re t2 nd h1 h4 h5 h7
-         .obtain h8|h8:=lt_or_ge th 1
-          .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] 9 ii bn eu re t2 A g0 nd h1 t4 h7 h8
-          .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] 10 ii bn eu re t2 A g0 wi nd h1 t4 h8
-        .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] 11 ii bn eu so re t2 A g0 nd h1 h5 h6
-     .obtain h4|h4:=lt_or_ge e 1
-      .exact _c34 _E 12 ii bn rn A g0 wi nd zd h4
-      .obtain h5|h5:=lt_or_ge th 0
-       .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] 7 ii bn eu ki re t2 A g0 nd h1 zd h5
-       .obtain h6|h6:=lt_or_ge zh 0
-        .exact _c34 [r,w,0,k,0,0,0,0,0,0,0,0,0,0,0,0,0,0,th,0,0,0,0,0,0,0,0,0,0,0,0,zh] 13 t2 t4 h5 h6
-        .obtain sk|sk|sk|sk|sk:=sk
-         .exact _c34 [r,0,e,0,0,0,0,0,0,0,0,0,0,0,0,rh] 14 re h1 h4 sk
-         .obtain h8|h8:=lt_or_ge rh 1
-          .exact _c34 [r,0,e,0,0,0,0,0,0,0,0,0,0,0,0,rh] 15 eu re sk h8
-          .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh] 16 ii bn eu re A g0 wi nd zd h8
-         .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh] 17 ii bn re A g0 nd h1 zd h4 sk
-         .obtain h8|h8:=lt_or_ge rh 1
-          .exact _c34 [r,w,e,0,i,v,0,0,0,0,0,0,0,0,0,rh] 18 vn eu re wi nd sk h8
-          .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh] 16 ii bn eu re A g0 wi nd zd h8
-         .exact _c34 [r,w,0,k,i,v,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,zh] 19 vn wi nd t4 h6 sk
-    .obtain zw|zw:=zw
-     .obtain t4|t4:=t4
-      .obtain h5|h5:=lt_or_ge e 1
-       .exact _c34 _E 20 ii bn rn so A g0 zd zw t4 h5
-       .obtain h6|h6:=lt_or_ge th 0
-        .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,th] 21 bn eu ki so t2 A g0 nd zw t4 h6
-        .obtain h7|h7:=lt_or_ge D 1
-         .obtain h8|h8:=lt_or_ge k 1
-          .exact _c34 [r,w,e,k,i,v,0,0,0,0,0,0,0,b,0,rh,0,0,th] 8 bn vn so re t2 nd h1 h5 h6 h8
-          .exact _c34 _E 22 ii bn eu A g0 nd zd zw h8
-         .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] 11 ii bn eu so re t2 A g0 nd h1 h6 h7
-      .obtain h5|h5:=lt_or_ge e 1
-       .exact _c34 _E 23 bn ki so A g0 nd zd zw h5
-       .obtain h6|h6:=lt_or_ge th 0
-        .obtain h7|h7:=lt_or_ge rh 1
-         .exact _c34 [r,w,e,k,i,v,0,0,0,0,0,0,0,0,0,rh,0,0,th] 24 vn eu ki re t2 nd zw h6 h7
-         .obtain h8|h8:=lt_or_ge th (-1:ℤ)
-          .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,th] 25 bn eu ki so dlo t2 A g0 nd zw h8
-          .obtain h9|h9:=lt_or_ge D 0
-           .obtain h10|h10:=lt_or_ge k 1
-            .exact _c34 [r,w,e,k,i,v,0,0,0,0,0,0,0,b,0,rh,0,0,th] 26 bn vn so re t2 nd h5 h7 h8 h10
-            .exact _c34 _E 22 ii bn eu A g0 nd zd zw h10
-           .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] 27 ii bn eu so re t2 A g0 nd h7 h8 h9
-        .obtain h7|h7:=lt_or_ge zh 0
-         .exact _c34 [r,w,0,k,0,0,0,0,0,0,0,0,0,0,0,0,0,0,th,0,0,0,0,0,0,0,0,0,0,0,0,zh] 13 t2 t4 h6 h7
-         .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,zh] 28 ii bn eu re A g0 wi nd h1 zd t4 h7
-     .obtain t4|t4:=t4
-      .obtain h5|h5:=lt_or_ge e 1
-       .exact _c34 _E 29 ii bn so A g0 nd zd zw h5
-       .obtain h6|h6:=lt_or_ge th 0
-        .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,th] 30 ii bn eu so t2 A g0 nd zw t4 h6
-        .obtain h7|h7:=lt_or_ge D 1
-         .obtain h8|h8:=lt_or_ge k 1
-          .exact _c34 [r,w,e,k,i,v,0,0,0,0,0,0,0,b,0,rh,0,0,th] 8 bn vn so re t2 nd h1 h5 h6 h8
-          .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh] 31 ii bn eu re A g0 nd h1 zd t4 h8
-         .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] 11 ii bn eu so re t2 A g0 nd h1 h6 h7
-      .obtain h5|h5:=lt_or_ge e 1
-       .exact _c34 _E 29 ii bn so A g0 nd zd zw h5
-       .obtain h6|h6:=lt_or_ge th 0
-        .obtain h7|h7:=lt_or_ge rh 1
-         .exact _c35 [r,w,e,k,0,0,0,0,0,0,0,0,0,0,0,rh,0,0,th] 0 eu re t2 zw h6 h7
-         .obtain h8|h8:=lt_or_ge th (-1:ℤ)
-          .exact _c35 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,th] 1 ii bn eu so dlo t2 A g0 nd zw h8
-          .obtain h9|h9:=lt_or_ge D 0
-           .obtain h10|h10:=lt_or_ge k 1
-            .exact _c34 [r,w,e,k,i,v,0,0,0,0,0,0,0,b,0,rh,0,0,th] 26 bn vn so re t2 nd h5 h7 h8 h10
-            .exact _c35 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh] 2 ii bn eu dlo re A g0 nd zd h7 h10
-           .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] 27 ii bn eu so re t2 A g0 nd h7 h8 h9
-        .obtain h7|h7:=lt_or_ge zh 0
-         .exact _c34 [r,w,0,k,0,0,0,0,0,0,0,0,0,0,0,0,0,0,th,0,0,0,0,0,0,0,0,0,0,0,0,zh] 13 t2 t4 h6 h7
-         .exact _c34 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,zh] 28 ii bn eu re A g0 wi nd h1 zd t4 h7
-  .obtain zd|zd:=zd
-   .obtain t4|t4:=t4
-    .obtain zv|zv:=zv
-     .exact _c35 _E 3 ii bn rn so A g0 nd zd t4 zv
-     .exact _c35 _E 4 ii bn iv so A g0 nd zd t4 zv.1
-    .obtain zv|zv:=zv
-     .exact _c35 _E 5 ii bn rn A g0 wi nd zd zv
-     .exact _c35 _E 6 ii bn iv A g0 nd zd zv.1 zv.2
-   .obtain t4|t4:=t4
-    .obtain zw|zw:=zw
-     .exact _c35 _E 7 ii bn rn so A g0 nd zd t4 zw
-     .obtain zv|zv:=zv
-      .exact _c35 _E 8 ii bn so A g0 nd zd zw zv
-      .exact _c35 _E 9 ii bn iv so A g0 nd t4 zw zv.1
-    .obtain zw|zw:=zw
-     .obtain zv|zv:=zv
-      .exact _c35 _E 10 bn ki so A g0 nd zd zw zv
-      .exact _c35 _E 11 bn ki so dlo A g0 nd zd zw zv.1
-     .obtain zv|zv:=zv
-      .exact _c35 _E 8 ii bn so A g0 nd zd zw zv
-      .obtain zk|zk|zk:=zk
-       .exact _c35 _E 12 ii bn so dlo A g0 nd zw zv.1 zk
-       .exact _c35 _E 13 ii bn so dlo A g0 nd zd zv.1 zk
-       .exact _c35 _E 14 ii bn iv so A g0 nd zd zk
- have gp:16<=g:=by clear * - ge gd; omega
- have ve:v<=e:=by clear * - ve iv ii en; omega
+  ·obtain h1|h1:=lt_or_ge rh 0
+   ·exact _f1 [r,0,e,0,0,0,0,0,0,0,0,0,0,0,0,rh] [_re,_rn,_rbk,(_t _v15 (_k 0))] 0xd43217c8cf00831 (by decide +kernel) eu rn re h1
+   ·obtain zd|zd:=zd
+    ·obtain t4|t4:=t4
+     ·obtain h4|h4:=lt_or_ge e 1
+      ·exact _f1 _E [_ra,_r2,_rn,_rbb,_r4,_rbr,_rby,_rcJ,_rcb,_r3] 0xa864db92767bd9eee3e1e05c0e281062 (by decide +kernel) ii bn rn so A g0 nd zd t4 h4
+      ·obtain h5|h5:=lt_or_ge th 0
+       ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] [_ra,_r2,_re,_rc6,_rbk,_rbw,_r4,_rbr,_rby,_rco,_rcJ,_rdT] 0xbdf1b0ce4728ed19701861 (by decide +kernel) ii bn eu ki re t2 A g0 nd h1 zd h5
+       ·obtain h6|h6:=lt_or_ge D 1
+        ·obtain h7|h7:=lt_or_ge k 1
+         ·exact _f1 [r,w,e,k,i,v,0,0,0,0,0,0,0,b,0,rh,0,0,th] [_r2,_rt,_rbb,_rbk,_rbw,_rby,_rco,_rbl,(_l (_k 0) _v18),_rb9] 0x28531aed501c31 (by decide +kernel) bn vn so re t2 nd h1 h4 h5 h7
+         ·obtain h8|h8:=lt_or_ge th 1
+          ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] [_ra,_r2,_re,_rbk,_rbw,_r4,_rbr,_rby,_rco,_rcb,_rR,(_t _v18 (_k 1))] 0x26ac88b3e1cf832f8c99f391c98f01491 (by decide +kernel) ii bn eu re t2 A g0 nd h1 t4 h7 h8
+          ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] [_ra,_r2,_re,_rbk,_rbw,_r4,_rbr,_ru,_rby,_rco,_rcb,(_l (_k 1) _v18)] 0x26ac97b3dfcf832a2cb13467d13301491 (by decide +kernel) ii bn eu re t2 A g0 wi nd h1 t4 h8
+        ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] [_ra,_r2,_re,_rbb,_rbk,_rbw,_r4,_rbr,_rby,_rco,(_l (_k 0) _v18),(_l (_k 1) _v14)] 0x1648a06c0bc1412 (by decide +kernel) ii bn eu so re t2 A g0 nd h1 h5 h6
+     ·obtain h4|h4:=lt_or_ge e 1
+      ·exact _f1 _E [_ra,_r2,_rn,_r4,_rbr,_ru,_rby,_rcJ,_r3] 0x150c83b28ec93b258cb6f00c61 (by decide +kernel) ii bn rn A g0 wi nd zd h4
+      ·obtain h5|h5:=lt_or_ge th 0
+       ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] [_ra,_r2,_re,_rc6,_rbk,_rbw,_r4,_rbr,_rby,_rco,_rcJ,_rdT] 0xbdf1b0ce4728ed19701861 (by decide +kernel) ii bn eu ki re t2 A g0 nd h1 zd h5
+       ·obtain h6|h6:=lt_or_ge zh 0
+        ·exact _f1 [r,w,0,k,0,0,0,0,0,0,0,0,0,0,0,0,0,0,th,0,0,0,0,0,0,0,0,0,0,0,0,zh] [_rbw,_rdI,(_l (_k 0) _v18),(_t _v31 (_k 0))] 0x2cd00411 (by decide +kernel) t2 t4 h5 h6
+        ·obtain sk|sk|sk|sk|sk:=sk
+         ·exact _f1 [r,0,e,0,0,0,0,0,0,0,0,0,0,0,0,rh] [_rbk,_rco,_rbl,(_e _v0 (_k 0))] 0x14b721ad1a300c31 (by decide +kernel) re h1 h4 sk
+         ·obtain h8|h8:=lt_or_ge rh 1
+          ·exact _f1 [r,0,e,0,0,0,0,0,0,0,0,0,0,0,0,rh] [_re,_rbk,_rB,_rdU] 0x350c7d00821 (by decide +kernel) eu re sk h8
+          ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh] [_ra,_r2,_re,_rbk,_r4,_rbr,_ru,_rby,_rcJ,_rcK] 0xca4f7fdc4b3b01041 (by decide +kernel) ii bn eu re A g0 wi nd zd h8
+         ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh] [_ra,_r2,_rbk,_r4,_rbr,_rby,_rco,_rcJ,_rbl,_rE] 0x2d98e4c6b1f6d4bf52ecb6f00c71 (by decide +kernel) ii bn re A g0 nd h1 zd h4 sk
+         ·obtain h8|h8:=lt_or_ge rh 1
+          ·exact _f1 [r,w,e,0,i,v,0,0,0,0,0,0,0,0,0,rh] [_rt,_re,_rbk,_ru,_rby,_rcq,_rdU] 0x531ca53281c7f3530c7c301461 (by decide +kernel) vn eu re wi nd sk h8
+          ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh] [_ra,_r2,_re,_rbk,_r4,_rbr,_ru,_rby,_rcJ,_rcK] 0xca4f7fdc4b3b01041 (by decide +kernel) ii bn eu re A g0 wi nd zd h8
+         ·exact _f1 [r,w,0,k,i,v,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,zh] [_rt,_ru,_rby,_rdI,(_l (_k 0) _v31),_rch] 0x14cb294d1a733fc8cf40c51 (by decide +kernel) vn wi nd t4 h6 sk
+    ·obtain zw|zw:=zw
+     ·obtain t4|t4:=t4
+      ·obtain h5|h5:=lt_or_ge e 1
+       ·exact _f1 _E [_ra,_r2,_rn,_rbb,_r4,_rbr,_rce,_rl,_rcb,_r3] 0x54326dc8533ded1ab3e2cf7701071 (by decide +kernel) ii bn rn so A g0 zd zw t4 h5
+       ·obtain h6|h6:=lt_or_ge th 0
+        ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,th] [_r2,_re,_rc6,_rbb,_rbw,_r4,_rbr,_rby,_rl,_rcb,_rdT] 0x5c49ab2e8cbe331bcb573e2c7cfa40e681482 (by decide +kernel) bn eu ki so t2 A g0 nd zw t4 h6
+        ·obtain h7|h7:=lt_or_ge D 1
+         ·obtain h8|h8:=lt_or_ge k 1
+          ·exact _f1 [r,w,e,k,i,v,0,0,0,0,0,0,0,b,0,rh,0,0,th] [_r2,_rt,_rbb,_rbk,_rbw,_rby,_rco,_rbl,(_l (_k 0) _v18),_rb9] 0x28531aed501c31 (by decide +kernel) bn vn so re t2 nd h1 h5 h6 h8
+          ·exact _f1 _E [_ra,_r2,_re,_r4,_rbr,_rby,_rce,_rl,_rR] 0x8e48532cec8db00c51 (by decide +kernel) ii bn eu A g0 nd zd zw h8
+         ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] [_ra,_r2,_re,_rbb,_rbk,_rbw,_r4,_rbr,_rby,_rco,(_l (_k 0) _v18),(_l (_k 1) _v14)] 0x1648a06c0bc1412 (by decide +kernel) ii bn eu so re t2 A g0 nd h1 h6 h7
+      ·obtain h5|h5:=lt_or_ge e 1
+       ·exact _f1 _E [_r2,_rc6,_rbb,_r4,_rbr,_rby,_rce,_rl,_r3] 0x2d8c83b214c9632f3d153270f088c0d481472 (by decide +kernel) bn ki so A g0 nd zd zw h5
+       ·obtain h6|h6:=lt_or_ge th 0
+        ·obtain h7|h7:=lt_or_ge rh 1
+         ·exact _f1 [r,w,e,k,i,v,0,0,0,0,0,0,0,0,0,rh,0,0,th] [_rt,_re,_rc6,_rbk,_rbw,_rby,_rl,_rdT,_rdU] 0x533cf8f294ca0725fcd472d5c98f01881 (by decide +kernel) vn eu ki re t2 nd zw h6 h7
+         ·obtain h8|h8:=lt_or_ge th (-1:ℤ)
+          ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,th] [_r2,_re,_rc6,_rbb,_rbL,_rbw,_r4,_rbr,_rby,_rl,(_t _v18 (_k (-1)))] 0x5c4f9352bcd3f31bcb573e2c937a410681882 (by decide +kernel) bn eu ki so dlo t2 A g0 nd zw h8
+          ·obtain h9|h9:=lt_or_ge D 0
+           ·obtain h10|h10:=lt_or_ge k 1
+            ·exact _f1 [r,w,e,k,i,v,0,0,0,0,0,0,0,b,0,rh,0,0,th] [_r2,_rt,_rbb,_rbk,_rbw,_rby,_rbl,_rcK,(_l (_k (-1)) _v18),_rb9] 0x2853e5ed501831 (by decide +kernel) bn vn so re t2 nd h5 h7 h8 h10
+            ·exact _f1 _E [_ra,_r2,_re,_r4,_rbr,_rby,_rce,_rl,_rR] 0x8e48532cec8db00c51 (by decide +kernel) ii bn eu A g0 nd zd zw h10
+           ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] [_ra,_r2,_re,_rbb,_rbk,_rbw,_r4,_rbr,_rby,_rcK,(_l (_k (-1)) _v18),_rcb] 0x1648a06c0bc1412 (by decide +kernel) ii bn eu so re t2 A g0 nd h7 h8 h9
+        ·obtain h7|h7:=lt_or_ge zh 0
+         ·exact _f1 [r,w,0,k,0,0,0,0,0,0,0,0,0,0,0,0,0,0,th,0,0,0,0,0,0,0,0,0,0,0,0,zh] [_rbw,_rdI,(_l (_k 0) _v18),(_t _v31 (_k 0))] 0x2cd00411 (by decide +kernel) t2 t4 h6 h7
+         ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,zh] [_ra,_r2,_re,_rbk,_r4,_rbr,_ru,_rby,_rco,_rce,_rdI,(_l (_k 0) _v31)] 0xca4f87dc4f9b46bce4b01061 (by decide +kernel) ii bn eu re A g0 wi nd h1 zd t4 h7
+     ·obtain t4|t4:=t4
+      ·obtain h5|h5:=lt_or_ge e 1
+       ·exact _f1 _E [_ra,_r2,_rbb,_r4,_rbr,_rby,_rce,_rq,_r3] 0x16cc724b1901e4e1c69181fa0f81852 (by decide +kernel) ii bn so A g0 nd zd zw h5
+       ·obtain h6|h6:=lt_or_ge th 0
+        ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,th] [_ra,_r2,_re,_rbb,_rbw,_r4,_rbr,_rby,_rq,_rcb,_rdT] 0x9ab222cbe331bc7c31f3e348c10281472 (by decide +kernel) ii bn eu so t2 A g0 nd zw t4 h6
+        ·obtain h7|h7:=lt_or_ge D 1
+         ·obtain h8|h8:=lt_or_ge k 1
+          ·exact _f1 [r,w,e,k,i,v,0,0,0,0,0,0,0,b,0,rh,0,0,th] [_r2,_rt,_rbb,_rbk,_rbw,_rby,_rco,_rbl,(_l (_k 0) _v18),_rb9] 0x28531aed501c31 (by decide +kernel) bn vn so re t2 nd h1 h5 h6 h8
+          ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh] [_ra,_r2,_re,_rbk,_r4,_rbr,_rby,_rco,_rce,_rcb,_rR] 0x70f24ecf973e0cbe3267c7c701071 (by decide +kernel) ii bn eu re A g0 nd h1 zd t4 h8
+         ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] [_ra,_r2,_re,_rbb,_rbk,_rbw,_r4,_rbr,_rby,_rco,(_l (_k 0) _v18),(_l (_k 1) _v14)] 0x1648a06c0bc1412 (by decide +kernel) ii bn eu so re t2 A g0 nd h1 h6 h7
+      ·obtain h5|h5:=lt_or_ge e 1
+       ·exact _f1 _E [_ra,_r2,_rbb,_r4,_rbr,_rby,_rce,_rq,_r3] 0x16cc724b1901e4e1c69181fa0f81852 (by decide +kernel) ii bn so A g0 nd zd zw h5
+       ·obtain h6|h6:=lt_or_ge th 0
+        ·obtain h7|h7:=lt_or_ge rh 1
+         ·exact _f1 [r,w,e,k,0,0,0,0,0,0,0,0,0,0,0,rh,0,0,th] [_re,_rbk,_rbw,_rq,_rdT,_rdU] 0x535d4d31f480f00c41 (by decide +kernel) eu re t2 zw h6 h7
+         ·obtain h8|h8:=lt_or_ge th (-1:ℤ)
+          ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,th] [_ra,_r2,_re,_rbb,_rbL,_rbw,_r4,_rbr,_rby,_rq,(_t _v18 (_k (-1)))] 0x16dc6ef31bc7c324de348c12281852 (by decide +kernel) ii bn eu so dlo t2 A g0 nd zw h8
+          ·obtain h9|h9:=lt_or_ge D 0
+           ·obtain h10|h10:=lt_or_ge k 1
+            ·exact _f1 [r,w,e,k,i,v,0,0,0,0,0,0,0,b,0,rh,0,0,th] [_r2,_rt,_rbb,_rbk,_rbw,_rby,_rbl,_rcK,(_l (_k (-1)) _v18),_rb9] 0x2853e5ed501831 (by decide +kernel) bn vn so re t2 nd h5 h7 h8 h10
+            ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh] [_ra,_r2,_re,_rbL,_rbk,_r4,_rbr,_rby,_rce,_rcK,_rR] 0x393c9ab222c75267c7c701471 (by decide +kernel) ii bn eu dlo re A g0 nd zd h7 h10
+           ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,th] [_ra,_r2,_re,_rbb,_rbk,_rbw,_r4,_rbr,_rby,_rcK,(_l (_k (-1)) _v18),_rcb] 0x1648a06c0bc1412 (by decide +kernel) ii bn eu so re t2 A g0 nd h7 h8 h9
+        ·obtain h7|h7:=lt_or_ge zh 0
+         ·exact _f1 [r,w,0,k,0,0,0,0,0,0,0,0,0,0,0,0,0,0,th,0,0,0,0,0,0,0,0,0,0,0,0,zh] [_rbw,_rdI,(_l (_k 0) _v18),(_t _v31 (_k 0))] 0x2cd00411 (by decide +kernel) t2 t4 h6 h7
+         ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,zh] [_ra,_r2,_re,_rbk,_r4,_rbr,_ru,_rby,_rco,_rce,_rdI,(_l (_k 0) _v31)] 0xca4f87dc4f9b46bce4b01061 (by decide +kernel) ii bn eu re A g0 wi nd h1 zd t4 h7
+  ·exact _fT _E 16 (_FW 0 (_FR _r4) (_FR _r2) (_FR _rbL) (_FR _rbr) _ff0 _ff2 (_FR _rc6) (_FR _rcp) _ff10 (_FR _rbb) (_FO (_FR _rcb) _FS) _ff14 (_FO (_FR _rcJ) (_FR _rce)) (_FO (_FR _rcf) (_FO (_FR _rl) (_FR _r6))) (_FO (_FR _rcf) (_FA (_FR _rB) (_FR _rE))) _ff17) (_FC 0x61b1f6d1238d2306f41f060651c367a58d36443a77e3dd95a658b80040c1a1c367a58d364438fd63dd9c2f81707da36091ca0d01fd0e0e1b3d2c9ff221c7bb21ecad32d1cb17000918e1b27fc88720ac87b37dc8c7a8b824001ca0e03c186cb131eece17c0b83ed1b0488503fa1c6323d7962643d95a658b80030c1e05030dd42e1c000c6c647af2f4c82b2e1c001460e061b2c4c7bb385f02e0cb46c122158c8f5e589905670be05c1968d824528380a030) ⟨⟨⟨⟨A,bn⟩,⟨dlo,g0⟩⟩,⟨⟨ii,iv⟩,⟨ki,nd⟩⟩⟩,⟨⟨⟨rn,so⟩,⟨(Or.imp id (fun _=>trivial)) t4,wi⟩⟩,⟨⟨zd,zk⟩,⟨zv,zw⟩⟩⟩⟩ (by decide +kernel)
+ have gp:16≤g:=by clear * - ge gd; omega
+ have ve:v≤e:=by clear * - ve iv ii en; omega
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .omega
- .have rv:v=0\/2<=r:=by clear * - vr vn iv ii; omega
+ ·omega
+ ·have rv:v=0∨2≤r:=by clear * - vr vn iv ii; omega
   obtain h0|h0:=lt_or_ge rh 0
-  .exact _c34 [r,0,e,0,0,0,0,0,0,0,0,0,0,0,0,rh] 5 eu rn re h0
-  .obtain h1|h1:=lt_or_ge e 1
-   .exact _c35 _E 15 ii bn rn so A gp ve kn lg h1
-   .obtain h2|h2:=lt_or_ge D 8
-    .obtain h3|h3:=lt_or_ge k 0
-     .exact _c35 [r,w,e,k,i,v,0,0,0,0,0,0,0,b,0,rh] 16 bn vn iv so re kn h0 h1 h3
-     .obtain rv|rv:=rv
-      .obtain h5|h5:=lt_or_ge i 1
-       .obtain h6|h6:=lt_or_ge rh 1
-        .exact _c35 [r,0,e,0,i,0,g,0,0,0,0,0,0,0,D,rh] 17 eu re gp lg h2 h5 h6
-        .obtain h7|h7:=lt_or_ge D 7
-         .exact _c35 _E 18 ii bn eu so A gp kn lg rv h7
-         .obtain h8|h8:=lt_or_ge gh 2
-          .exact _c35 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] 19 ii bn eu so re gt A kn rv h6 h7 h8
-          .exact _c35 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,0,0,0,gh] 20 ii bn eu so gt A kn lg h2 rv h8
-       .exact _c35 _E 21 bn eu so A gp lg h3 rv h5
-      .obtain h5|h5:=lt_or_ge i 1
-       .obtain h6|h6:=lt_or_ge rh 1
-        .exact _c34 [r,0,e,0,0,0,0,0,0,0,0,0,0,0,0,rh] 15 eu re rv h6
-        .obtain h7|h7:=lt_or_ge D 7
-         .obtain h8|h8:=lt_or_ge v 1
-          .exact _c35 _E 22 ii bn eu so A gp kn lg h7 h8
-          .obtain h9|h9:=lt_or_ge rh 2
-           .exact _c35 [r,0,e,0,i,0,g,0,0,0,0,0,0,0,D,rh] 23 eu re gp lg h5 h7 h9
-           .obtain h10|h10:=lt_or_ge D 6
-            .obtain h11|h11:=lt_or_ge rh 3
-             .exact _c35 [r,0,e,0,i,0,g,0,0,0,0,0,0,0,D,rh] 24 eu re gp lg h5 h10 h11
-             .obtain h12|h12:=lt_or_ge D 5
-              .obtain h13|h13:=lt_or_ge rh 4
-               .exact _c35 [r,0,e,0,i,0,g,0,0,0,0,0,0,0,D,rh] 25 eu re gp lg h5 h12 h13
-               .exact _c35 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh] 26 ii bn iv eu so re A gp kn lg h13
-              .obtain h13|h13:=lt_or_ge gh 2
-               .exact _c35 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] 27 ii bn eu so re gt A ve kn h11 h12 h13
-               .exact _c35 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,0,0,0,gh] 28 ii bn eu so gt A ve kn lg h10 h13
-            .obtain h11|h11:=lt_or_ge gh 2
-             .exact _c35 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] 29 ii bn eu so re gt A ve kn h9 h10 h11
-             .exact _c35 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,0,0,0,gh] 30 ii bn eu so gt A ve kn lg h7 h11
-         .obtain h8|h8:=lt_or_ge gh 2
-          .obtain h9|h9:=lt_or_ge v 1
-           .exact _c35 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] 31 ii bn eu so re gt A kn h6 h7 h8 h9
-           .obtain h10|h10:=lt_or_ge k 3
-            .exact _c36 [r,w,e,k,i,v,0,0,0,0,0,0,0,b,0,rh] 0 bn so re kn h1 h5 h6 h9 h10
-            .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] 1 ii bn iv eu re gt A kn h6 h7 h8 h10
-          .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,0,0,0,gh] 2 ii bn eu so gt A ve kn lg h2 h8
-       .exact _c36 _E 3 bn iv eu so A gp lg h3 h5
-    .obtain h3|h3:=lt_or_ge gh 2
-     .obtain rv|rv:=rv
-      .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] 4 ii bn eu so re gt A kn h0 h2 h3 rv
-      .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,0,0,0,gh] 5 ii bn iv eu so gt A kn h2 h3 rv
-     .obtain rv|rv:=rv
-      .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] 6 ii bn eu so re gt A kn lg h0 h3 rv
-      .obtain h5|h5:=lt_or_ge i 1
-       .obtain h6|h6:=lt_or_ge v 1
-        .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,0,0,0,gh] 7 ii bn eu so gt A kn lg h3 rv h6
-        .obtain h7|h7:=lt_or_ge rh 1
-         .exact _c34 [r,0,e,0,0,0,0,0,0,0,0,0,0,0,0,rh] 15 eu re rv h7
-         .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] 8 ii bn eu so re gt A ve kn lg h3 h7
-       .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,0,0,0,gh] 9 bn iv eu so gt A kn lg h3 rv h5
- .have va:v=0\/a=1:=by clear * - va vn iv ii; omega
+  ·exact _f1 [r,0,e,0,0,0,0,0,0,0,0,0,0,0,0,rh] [_re,_rn,_rbk,(_t _v15 (_k 0))] 0xd43217c8cf00831 (by decide +kernel) eu rn re h0
+  ·obtain h1|h1:=lt_or_ge e 1
+   ·exact _f1 _E [_ra,_r2,_rn,_rbb,_r4,_rbT,_rz,_rbG,_rbU,_r3] 0xa8641fa3667bb92763e1e05e0e281062 (by decide +kernel) ii bn rn so A gp ve kn lg h1
+   ·obtain h2|h2:=lt_or_ge D 8
+    ·obtain h3|h3:=lt_or_ge k 0
+     ·exact _f1 [r,w,e,k,i,v,0,0,0,0,0,0,0,b,0,rh] [_r2,_rt,_rg,_rbb,_rbk,_rbG,_rco,_rbl,(_t _v3 (_k 0))] 0x2c1d1a731aca7f2d8c7c33e7d4db01c81 (by decide +kernel) bn vn iv so re kn h0 h1 h3
+     ·obtain rv|rv:=rv
+      ·obtain h5|h5:=lt_or_ge i 1
+       ·obtain h6|h6:=lt_or_ge rh 1
+        ·exact _f1 [r,0,e,0,i,0,g,0,0,0,0,0,0,0,D,rh] [_re,_rbk,_rbT,_rbU,(_t _v14 (_k 8)),_rS,_rdU] 0x537c62301421 (by decide +kernel) eu re gp lg h2 h5 h6
+        ·obtain h7|h7:=lt_or_ge D 7
+         ·exact _f1 _E [_ra,_r2,_re,_rbb,_r4,_rbT,_rbG,_rbU,_rcf,_rer] 0x41f92f67298fc63e1e05e0c281062 (by decide +kernel) ii bn eu so A gp kn lg rv h7
+         ·obtain h8|h8:=lt_or_ge gh 2
+          ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] [_ra,_r2,_re,_rbb,_rbk,_rbD,_r4,_rbG,_rcf,_rcK,(_l (_k 7) _v14),_rct] 0x12f63a96267d1936e3e1e05e0e281872 (by decide +kernel) ii bn eu so re gt A kn rv h6 h7 h8
+          ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,0,0,0,gh] [_ra,_r2,_re,_rbb,_rbD,_r4,_rbG,_rbU,(_t _v14 (_k 8)),_rcf,_rcu] 0x8df916e2dd8fc63e1e05e0c281462 (by decide +kernel) ii bn eu so gt A kn lg h2 rv h8
+       ·exact _f1 _E [_r2,_re,_rbb,_r4,_rbT,_rbU,_rcM,_rcf,_rC] 0x1713aecdf7222c84b203c93700c71 (by decide +kernel) bn eu so A gp lg h3 rv h5
+      ·obtain h5|h5:=lt_or_ge i 1
+       ·obtain h6|h6:=lt_or_ge rh 1
+        ·exact _f1 [r,0,e,0,0,0,0,0,0,0,0,0,0,0,0,rh] [_re,_rbk,_rB,_rdU] 0x350c7d00821 (by decide +kernel) eu re rv h6
+        ·obtain h7|h7:=lt_or_ge D 7
+         ·obtain h8|h8:=lt_or_ge v 1
+          ·exact _f1 _E [_ra,_r2,_re,_rbb,_r4,_rbT,_rbG,_rbU,_rer,_rbi] 0x41fa37e3f1916e3e1e05e0c281062 (by decide +kernel) ii bn eu so A gp kn lg h7 h8
+          ·obtain h9|h9:=lt_or_ge rh 2
+           ·exact _f1 [r,0,e,0,i,0,g,0,0,0,0,0,0,0,D,rh] [_re,_rbk,_rbT,_rbU,_rS,_rer,(_t _v15 (_k 2))] 0x3e9c62301021 (by decide +kernel) eu re gp lg h5 h7 h9
+           ·obtain h10|h10:=lt_or_ge D 6
+            ·obtain h11|h11:=lt_or_ge rh 3
+             ·exact _f1 [r,0,e,0,i,0,g,0,0,0,0,0,0,0,D,rh] [_re,_rbk,_rbT,_rbU,_rS,(_t _v14 (_k 6)),(_t _v15 (_k 3))] 0x3e9c62301021 (by decide +kernel) eu re gp lg h5 h10 h11
+             ·obtain h12|h12:=lt_or_ge D 5
+              ·obtain h13|h13:=lt_or_ge rh 4
+               ·exact _f1 [r,0,e,0,i,0,g,0,0,0,0,0,0,0,D,rh] [_re,_rbk,_rbT,_rbU,_rS,(_t _v14 (_k 5)),(_t _v15 (_k 4))] 0x3e9c62301021 (by decide +kernel) eu re gp lg h5 h12 h13
+               ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh] [_ra,_r2,_rg,_re,_rbb,_rbk,_r4,_rbT,_rbG,_rbU,(_l (_k 4) _v15)] 0xa66571a38e8e19c964c7e05e10281862 (by decide +kernel) ii bn iv eu so re A gp kn lg h13
+              ·obtain h13|h13:=lt_or_ge gh 2
+               ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] [_ra,_r2,_re,_rbb,_rbk,_rbD,_r4,_rz,_rbG,(_l (_k 3) _v15),(_l (_k 5) _v14),_rct] 0x11163a96267d1936e3e1e05e10281872 (by decide +kernel) ii bn eu so re gt A ve kn h11 h12 h13
+               ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,0,0,0,gh] [_ra,_r2,_re,_rbb,_rbD,_r4,_rz,_rbG,_rbU,(_t _v14 (_k 6)),_rcu] 0x49d9ca62dd8f5e3e1e05e0e281462 (by decide +kernel) ii bn eu so gt A ve kn lg h10 h13
+            ·obtain h11|h11:=lt_or_ge gh 2
+             ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] [_ra,_r2,_re,_rbb,_rbk,_rbD,_r4,_rz,_rbG,(_l (_k 2) _v15),(_l (_k 6) _v14),_rct] 0x11163a96267d1936e3e1e05e10281872 (by decide +kernel) ii bn eu so re gt A ve kn h9 h10 h11
+             ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,0,0,0,gh] [_ra,_r2,_re,_rbb,_rbD,_r4,_rz,_rbG,_rbU,_rer,_rcu] 0x49d9ca62dd8f5e3e1e05e0e281462 (by decide +kernel) ii bn eu so gt A ve kn lg h7 h11
+         ·obtain h8|h8:=lt_or_ge gh 2
+          ·obtain h9|h9:=lt_or_ge v 1
+           ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] [_ra,_r2,_re,_rbb,_rbk,_rbD,_r4,_rbG,_rcK,(_l (_k 7) _v14),_rct,_rbi] 0x2d997c62c98fbe3e1e05e0e281862 (by decide +kernel) ii bn eu so re gt A kn h6 h7 h8 h9
+           ·obtain h10|h10:=lt_or_ge k 3
+            ·exact _f1 [r,w,e,k,i,v,0,0,0,0,0,0,0,b,0,rh] [_r2,_rbb,_rbk,_rbG,_rbl,_rS,_rcK,_rbx,_rdb] 0x351cc6b472ca7f2d8ca47539d4e301081 (by decide +kernel) bn so re kn h1 h5 h6 h9 h10
+            ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] [_ra,_r2,_rg,_re,_rbk,_rbD,_r4,_rbG,_rcK,(_l (_k 7) _v14),_rct,_rca] 0x14cc5b32f8c593210ca8b01861 (by decide +kernel) ii bn iv eu re gt A kn h6 h7 h8 h10
+          ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,0,0,0,gh] [_ra,_r2,_re,_rbb,_rbD,_r4,_rz,_rbG,_rbU,(_t _v14 (_k 8)),_rcu] 0x49d9ca62dd8f5e3e1e05e0e281462 (by decide +kernel) ii bn eu so gt A ve kn lg h2 h8
+       ·exact _f1 _E [_r2,_rg,_re,_rbb,_r4,_rbT,_rbU,_rcM,_rC] 0xb63284c83f2dbc651f0c8db01071 (by decide +kernel) bn iv eu so A gp lg h3 h5
+    ·obtain h3|h3:=lt_or_ge gh 2
+     ·obtain rv|rv:=rv
+      ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] [_ra,_r2,_re,_rbb,_rbk,_rbD,_r4,_rbG,_rco,(_l (_k 8) _v14),_rct,_rcf] 0x2d997c62c98fbe3e1e05e0e281862 (by decide +kernel) ii bn eu so re gt A kn h0 h2 h3 rv
+      ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,0,0,0,gh] [_ra,_r2,_rg,_re,_rbb,_rbD,_r4,_rbG,(_l (_k 8) _v14),_rct,_rB] 0xa667bda9d64db90064c7e05e0e281862 (by decide +kernel) ii bn iv eu so gt A kn h2 h3 rv
+     ·obtain rv|rv:=rv
+      ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] [_ra,_r2,_re,_rbb,_rbk,_rbD,_r4,_rbG,_rbU,_rco,_rcu,_rcf] 0xea8dd9cae8d98fbe3e1e05e0e281872 (by decide +kernel) ii bn eu so re gt A kn lg h0 h3 rv
+      ·obtain h5|h5:=lt_or_ge i 1
+       ·obtain h6|h6:=lt_or_ge v 1
+        ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,0,0,0,gh] [_ra,_r2,_re,_rbb,_rbD,_r4,_rbG,_rbU,_rcu,_rB,_rbi] 0x23a68db8f968e799e63e1e05e0c281472 (by decide +kernel) ii bn eu so gt A kn lg h3 rv h6
+        ·obtain h7|h7:=lt_or_ge rh 1
+         ·exact _f1 [r,0,e,0,0,0,0,0,0,0,0,0,0,0,0,rh] [_re,_rbk,_rB,_rdU] 0x350c7d00821 (by decide +kernel) eu re rv h7
+         ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] [_ra,_r2,_re,_rbb,_rbk,_rbD,_r4,_rz,_rbG,_rbU,_rcu,_rcK] 0x445a37672b9f568cd9c963e1e05e10281882 (by decide +kernel) ii bn eu so re gt A ve kn lg h3 h7
+       ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,0,0,0,0,0,0,gh] [_r2,_rg,_re,_rbb,_rbD,_r4,_rbG,_rbU,_rcu,_rB,_rC] 0x2d8ca13474d1b71f2d0239e3e1e05e0c281482 (by decide +kernel) bn iv eu so gt A kn lg h3 rv h5
+ ·have va:v=0∨a=1:=by clear * - va vn iv ii; omega
   obtain t4|t4:=t4
-  .exact _c36 _E 10 ii bn eu so an A gp wm wv wp t4
-  .obtain h1|h1:=lt_or_ge rh 5
-   .exact _c36 [r,w,e,0,i,v,g,0,0,0,0,0,a,0,0,rh] 11 vn iv eu an re gp wm wv h1
-   .obtain h2|h2:=lt_or_ge i 1
-    .obtain h3|h3:=lt_or_ge e 1
-     .exact _c36 _E 12 ii bn vn so an dlo A gp wm wv h3
-     .obtain h4|h4:=lt_or_ge th 11
-      .obtain h5|h5:=lt_or_ge rh 6
-       .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,0,rh,0,0,th] 13 bn vn eu so an re t2 gp wm h2 h4 h5
-       .obtain va|va:=va
-        .obtain h7|h7:=lt_or_ge th 10
-         .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,rh,0,0,th] 14 ii bn eu so an dlo re t2 A wm h5 va h7
-         .obtain h8|h8:=lt_or_ge zh 5
-          .exact _c36 [r,w,0,k,0,0,0,0,0,0,0,0,0,0,0,0,0,0,th,0,0,0,0,0,0,0,0,0,0,0,0,zh] 15 t2 t4 h7 h8
-          .exact _c36 [r,w,0,k,0,0,0,0,0,0,0,0,0,0,0,0,0,0,th,0,0,0,0,0,0,0,0,0,0,0,0,zh] 16 t2 t4 h4 h8
-        .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,rh,0,0,th] 17 ii bn iv eu so dlo re t2 A wm h4 h5 va
-      .obtain va|va:=va
-       .obtain h6|h6:=lt_or_ge gh 2
-        .obtain h7|h7:=lt_or_ge D 0
-         .obtain h8|h8:=lt_or_ge k 12
-          .exact _c36 [r,w,e,k,i,0,g,0,0,0,0,0,0,0,0,rh,0,0,th,0,0,gh] 18 re gt t2 wp h1 h2 h3 h4 h6 h8
-          .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] 19 ii bn eu dlo re gt A wp h1 va h6 h8
-         .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,0,0,0,th] 20 ii bn eu so an t2 A wm wv wp h4 h7
-        .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,0,0,0,0,0,0,gh] 21 ii bn eu so an dlo gt A wm wv wp h6
-       .obtain h6|h6:=lt_or_ge v 1
-        .obtain h7|h7:=lt_or_ge rh 6
-         .exact _c36 [r,w,e,0,i,0,g,0,0,0,0,0,a,0,0,rh] 22 eu re gp wm wp h2 va h7
-         .obtain h8|h8:=lt_or_ge th 13
-          .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,rh,0,0,th] 23 ii bn eu so dlo re t2 A wm va h6 h7 h8
-          .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,0,0,0,th] 24 ii bn eu so dlo t2 A wm wp va h6 h8
-        .obtain h7|h7:=lt_or_ge rh 6
-         .exact _c36 [r,w,e,0,i,v,g,0,0,0,0,0,a,0,0,rh] 25 eu re gp wm wv h2 va h6 h7
-         .obtain h8|h8:=lt_or_ge gh 2
-          .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,rh,0,0,th,0,0,gh] 26 ii bn eu dlo re gt t2 A ve wm h4 va h7 h8
-          .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,0,0,0,0,0,0,gh] 27 ii bn eu so dlo gt A wm wv va h6 h8
-    .obtain h3|h3:=lt_or_ge th 10
-     .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,0,0,0,th] 28 bn iv eu so an dlo t2 A gp wm h2 h3
-     .obtain h4|h4:=lt_or_ge e 1
-      .exact _c36 _E 29 bn vn so an dlo A gp wm wv h2 h4
-      .obtain h5|h5:=lt_or_ge zh 5
-       .exact _c36 [r,w,0,k,0,0,0,0,0,0,0,0,0,0,0,0,0,0,th,0,0,0,0,0,0,0,0,0,0,0,0,zh] 15 t2 t4 h3 h5
-       .obtain h6|h6:=lt_or_ge gh 2
-        .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh,0,0,0,0,0,0,0,0,0,zh] 30 bn eu so dlo re gt A wv t4 h1 h2 h5 h6
-        .exact _c36 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,0,0,0,0,0,0,gh] 31 bn eu so an dlo gt A wm wv wp h2 h6
+  ·exact _f1 _E [_ra,_r2,_re,_rbb,_rG,_r4,_rbT,_rbY,_rM,_rQ,_rcb] 0x573283cb13475c9033efe62e0988b81462 (by decide +kernel) ii bn eu so an A gp wm wv wp t4
+  ·obtain h1|h1:=lt_or_ge rh 5
+   ·exact _f1 [r,w,e,0,i,v,g,0,0,0,0,0,a,0,0,rh] [_rt,_rg,_re,_rG,_rbk,_rbT,_rbY,_rM,(_t _v15 (_k 5))] 0x294ca1320fcf8f319c8373ebd4ef01c81 (by decide +kernel) vn iv eu an re gp wm wv h1
+   ·obtain h2|h2:=lt_or_ge i 1
+    ·obtain h3|h3:=lt_or_ge e 1
+     ·exact _f1 _E [_ra,_r2,_rt,_rbb,_rG,_rbL,_r4,_rbT,_rbY,_rM,_r3] 0x16c97964b79a965718fa63e1a3b7a0d827f8fc2082 (by decide +kernel) ii bn vn so an dlo A gp wm wv h3
+     ·obtain h4|h4:=lt_or_ge th 11
+      ·obtain h5|h5:=lt_or_ge rh 6
+       ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,0,rh,0,0,th] [_r2,_rt,_re,_rbb,_rG,_rbk,_rbw,_rbT,_rbY,_rS,(_t _v18 (_k 11)),(_t _v15 (_k 6))] 0xb07284c96f2b8cccf31bd4f753cd06f46acb6300cb1 (by decide +kernel) bn vn eu so an re t2 gp wm h2 h4 h5
+       ·obtain va|va:=va
+        ·obtain h7|h7:=lt_or_ge th 10
+         ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,rh,0,0,th] [_ra,_r2,_re,_rbb,_rG,_rbL,_rbk,_rbw,_r4,_rbY,_res,_rcf,(_t _v18 (_k 10))] 0x15ccd4b471d1e31f7d1df1f0cecbd46e13281c82 (by decide +kernel) ii bn eu so an dlo re t2 A wm h5 va h7
+         ·obtain h8|h8:=lt_or_ge zh 5
+          ·exact _f1 [r,w,0,k,0,0,0,0,0,0,0,0,0,0,0,0,0,0,th,0,0,0,0,0,0,0,0,0,0,0,0,zh] [_rbw,_rdI,(_l (_k 10) _v18),(_t _v31 (_k 5))] 0x2cd00411 (by decide +kernel) t2 t4 h7 h8
+          ·exact _f1 [r,w,0,k,0,0,0,0,0,0,0,0,0,0,0,0,0,0,th,0,0,0,0,0,0,0,0,0,0,0,0,zh] [_rbw,_rdI,(_t _v18 (_k 11)),(_l (_k 5) _v31)] 0x14ff53ec78340431 (by decide +kernel) t2 t4 h4 h8
+        ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,rh,0,0,th] [_ra,_r2,_rg,_re,_rbb,_rbL,_rbk,_rbw,_r4,_rbY,(_t _v18 (_k 11)),_res,_rc7] 0x14ccd4b31bcfab478d15b263cecbd46e13281c82 (by decide +kernel) ii bn iv eu so dlo re t2 A wm h4 h5 va
+      ·obtain va|va:=va
+       ·obtain h6|h6:=lt_or_ge gh 2
+        ·obtain h7|h7:=lt_or_ge D 0
+         ·obtain h8|h8:=lt_or_ge k 12
+          ·exact _f1 [r,w,e,k,i,0,g,0,0,0,0,0,0,0,0,rh,0,0,th,0,0,gh] [_rbk,_rbD,_rbw,_rQ,(_l (_k 5) _v15),_rS,_rbl,(_l (_k 11) _v18),_rct,(_t _v3 (_k 12))] 0x150f351cc73542d5072c8cd3b468d50300c91 (by decide +kernel) re gt t2 wp h1 h2 h3 h4 h6 h8
+          ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh] [_ra,_r2,_re,_rbL,_rbk,_rbD,_r4,_rQ,(_l (_k 5) _v15),_rcf,_rct,(_l (_k 12) _v3)] 0x1c9e2d9916e2c9a2ae465e11182c71 (by decide +kernel) ii bn eu dlo re gt A wp h1 va h6 h8
+         ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,0,0,0,th] [_ra,_r2,_re,_rbb,_rG,_rbw,_r4,_rbY,_rM,_rQ,(_l (_k 11) _v18),_rcb] 0x5731bdcf9f479cd04dc5c11f8dc1c43 (by decide +kernel) ii bn eu so an t2 A wm wv wp h4 h7
+        ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,0,0,0,0,0,0,gh] [_ra,_r2,_re,_rbb,_rG,_rbL,_rbD,_r4,_rbY,_rM,_rQ,_rcu] 0x15ccd4b3ecd517544cb173efe62e0a88b81c72 (by decide +kernel) ii bn eu so an dlo gt A wm wv wp h6
+       ·obtain h6|h6:=lt_or_ge v 1
+        ·obtain h7|h7:=lt_or_ge rh 6
+         ·exact _f1 [r,w,e,0,i,0,g,0,0,0,0,0,a,0,0,rh] [_re,_rbk,_rbT,_rbY,_rQ,_rS,_rc7,(_t _v15 (_k 6))] 0x85f335cd472bcd51f356d51b01071 (by decide +kernel) eu re gp wm wp h2 va h7
+         ·obtain h8|h8:=lt_or_ge th 13
+          ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,rh,0,0,th] [_ra,_r2,_re,_rbb,_rbL,_rbk,_rbw,_r4,_rbY,_rc7,_rbi,_res,(_t _v18 (_k 13))] 0x16dcfb733ccfab470d1df1f0d523d46e11281882 (by decide +kernel) ii bn eu so dlo re t2 A wm va h6 h7 h8
+          ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,0,0,0,th] [_ra,_r2,_re,_rbb,_rbL,_rbw,_r4,_rbY,_rQ,_rc7,_rbi,(_l (_k 13) _v18)] 0xb6e7db99e68cf8f867cfa3cf682278fc1c72 (by decide +kernel) ii bn eu so dlo t2 A wm wp va h6 h8
+        ·obtain h7|h7:=lt_or_ge rh 6
+         ·exact _f1 [r,w,e,0,i,v,g,0,0,0,0,0,a,0,0,rh] [_re,_rbk,_rbT,_rbY,_rM,_rS,_rc7,_rbx,(_t _v15 (_k 6))] 0x217ccd7472cf8f356cd47263d52741881 (by decide +kernel) eu re gp wm wv h2 va h6 h7
+         ·obtain h8|h8:=lt_or_ge gh 2
+          ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,rh,0,0,th,0,0,gh] [_ra,_r2,_re,_rbL,_rbk,_rbD,_rbw,_r4,_rz,_rbY,(_l (_k 11) _v18),_rc7,_res,_rct] 0x393c97b52cd53754cd19b54bc9b71f6d52b01cb1 (by decide +kernel) ii bn eu dlo re gt t2 A ve wm h4 va h7 h8
+          ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,0,0,0,0,0,0,gh] [_ra,_r2,_re,_rbb,_rbL,_rbD,_r4,_rbY,_rM,_rc7,_rbx,_rcu] 0xb6e7dbaa767d99cae3e1a3b7a0d823f8fc1c72 (by decide +kernel) ii bn eu so dlo gt A wm wv va h6 h8
+    ·obtain h3|h3:=lt_or_ge th 10
+     ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,0,0,0,th] [_r2,_rg,_re,_rbb,_rG,_rbL,_rbw,_r4,_rbT,_rbY,_rC,(_t _v18 (_k 10))] 0x5b194264b79a96631a0391c7c3236e348e12681c92 (by decide +kernel) bn iv eu so an dlo t2 A gp wm h2 h3
+     ·obtain h4|h4:=lt_or_ge e 1
+      ·exact _f1 _E [_r2,_rt,_rbb,_rG,_rbL,_r4,_rbT,_rbY,_rM,_rC,_r3] 0x5b1960e7d79f26507aaa4079e4fa0d823f8fc1c82 (by decide +kernel) bn vn so an dlo A gp wm wv h2 h4
+      ·obtain h5|h5:=lt_or_ge zh 5
+       ·exact _f1 [r,w,0,k,0,0,0,0,0,0,0,0,0,0,0,0,0,0,th,0,0,0,0,0,0,0,0,0,0,0,0,zh] [_rbw,_rdI,(_l (_k 10) _v18),(_t _v31 (_k 5))] 0x2cd00411 (by decide +kernel) t2 t4 h3 h5
+       ·obtain h6|h6:=lt_or_ge gh 2
+        ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,0,b,D,rh,0,0,0,0,0,gh,0,0,0,0,0,0,0,0,0,zh] [_r2,_re,_rbb,_rbL,_rbk,_rbD,_r4,_rM,_rdI,(_l (_k 5) _v15),_rC,(_l (_k 5) _v31),_rct] 0x171393c75220cf9b54fc9b72a2cd2f8c6e10081892 (by decide +kernel) bn eu so dlo re gt A wv t4 h1 h2 h5 h6
+        ·exact _f1 [r,w,e,k,i,v,g,0,0,0,0,0,a,b,D,0,0,0,0,0,0,gh] [_r2,_re,_rbb,_rG,_rbL,_rbD,_r4,_rbY,_rM,_rQ,_rC,_rcu] 0x5c4faf3e4c8833ecce57475c90334be62e0988b81892 (by decide +kernel) bn eu so an dlo gt A wm wv wp h2 h6
+
 def T75L664 : ueU := ⟨4245,6441,-3179,-130,-6426,10005,2,6429,0⟩
-theorem T75gL664 {j l:ℕ} (lj:l+3 <= j) (hl:l=1) : T75L664.Good75 1094 j l := by
+theorem T75gL664 {j l:ℕ} (lj:l+3 ≤ j) (hl:l=1) : T75L664.Good75 1094 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor bonus
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,cash,0,a,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,g / 16,0,0,0,0,(g - (2 ^ l * D)) / 2,(k - r + w - 2) / 4,(k - r + w) / 2]
@@ -5437,7 +3506,7 @@ theorem T75gL664 {j l:ℕ} (lj:l+3 <= j) (hl:l=1) : T75L664.Good75 1094 j l := b
  have gd:16∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=2:=by rw[hl];decide
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
@@ -5448,246 +3517,92 @@ theorem T75gL664 {j l:ℕ} (lj:l+3 <= j) (hl:l=1) : T75L664.Good75 1094 j l := b
  simp only [ueU.value,T75L664,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have O:0 <= i:=ii
-  have B:0 <= v:=vn
-  have s:i+v <= 1:=iv
-  have U:e <= 1:=eu
-  have P:0 <= r:=rn
-  have V:0 <= k+i:=_elKI ki
-  have K:0 <= cash:=pos
-  have Q:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have L:2 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 2:=_elEq lh
-  have S:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have F:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have G:g <= 0 /\ 0 <= g:=_elEq' g0
-  have N:w <= r+i:=wi
-  have T:0 <= w \/ -w <= k:=_elZero zero
-  have f:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have E:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have M:r <= 0 \/ 2 <= r \/ w <= 0 \/ 2 <= w \/ k <= 1:=_elSH sh
-  have C:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have A:k <= 1 \/ 1 <= r \/ w <= -1 \/ 1 <= w \/ 1 <= i \/ 1 <= v \/ 4 <= cash:=by clear * - bonus rn g0 ii iv vn eu en;omega
-  have W:0 <= ((2:ℤ)^l*D) \/ k-r+w-2 <= 2*2*((k-r+w-2)/4) /\ 2*2*((k-r+w-2)/4) <= k-r+w-2:=_elPar parity lh
+  have O:0 ≤ i:=ii
+  have B:0 ≤ v:=vn
+  have s:i+v ≤ 1:=iv
+  have U:e ≤ 1:=eu
+  have P:0 ≤ r:=rn
+  have V:0 ≤ k+i:=_elKI ki
+  have K:0 ≤ cash:=pos
+  have Q:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have L:2 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 2:=_elEq lh
+  have S:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have F:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have G:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have N:w ≤ r+i:=wi
+  have T:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have f:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have E:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have M:r ≤ 0 ∨ 2 ≤ r ∨ w ≤ 0 ∨ 2 ≤ w ∨ k ≤ 1:=_elSH sh
+  have C:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have A:k ≤ 1 ∨ 1 ≤ r ∨ w ≤ -1 ∨ 1 ≤ w ∨ 1 ≤ i ∨ 1 ≤ v ∨ 4 ≤ cash:=by clear * - bonus rn g0 ii iv vn eu en;omega
+  have W:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-2 ≤ 2*2*((k-r+w-2)/4) ∧ 2*2*((k-r+w-2)/4) ≤ k-r+w-2:=_elPar parity lh
   by_contra! hn
-  have H:1+(4245)*k+(6441)*r+(-3179)*e+(-130)*w+(-6426)*g+(10005)*i+(2)*v+(6429)*((2:ℤ)^l*D)+(1094)*cash <= 0:=by clear * - hn g0;omega
-  obtain T|T:=T
-  .obtain W|W:=W
-   .obtain E|E:=E
-    .obtain c|c:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 c S.1 U P
-     .exact _c37 _E 0 H c O B S.2 G.1 N W P V K
-    .exact _c37 _E 1 H O B G.1 N E W P V K
-   .obtain E|E:=E
-    .obtain C|C:=C
-     .obtain m|m:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 m S.1 U P
-      .obtain F|F|F:=F
-       .exact _c37 _E 2 H B L.1 F G.1 T E C U V K
-       .obtain A|A|A|A|A|A|A:=A
-        .exact _c37 _E 3 B L.1 F N E A
-        .obtain M|M|M|M|M:=M
-         .exact _c31 _E 28 M A
-         .exact _c37 _E 4 H O B Q L.2 G.1 N M C U K
-         .exact _c37 _E 5 H O B Q L.2 G.1 M C A U K
-         .exact _c37 _E 6 H B Q L.2 G.1 N E M C U K
-         .exact _c37 _E 3 B L.1 F N E M
-        .exact _c32 _E 1 T A
-        .obtain M|M|M|M|M:=M
-         .exact _c32 _E 2 B N E M A
-         .exact _c37 _E 4 H O B Q L.2 G.1 N M C U K
-         .exact _c32 _E 3 M A
-         .exact _c37 _E 6 H B Q L.2 G.1 N E M C U K
-         .exact _c37 _E 3 B L.1 F N E M
-        .exact _c32 _E 4 B E A
-        .exact _c32 _E 5 O E A
-        .exact _c37 _E 7 H m O B Q L.2 S.2 G.1 N T C A
-       .exact _c37 _E 8 H m O B S.2 F.1 G.1 N T C K
-     .obtain m|m:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 m S.1 U P
-      .obtain F|F|F:=F
-       .obtain o|o:=lt_or_ge ((r-e)/2) 1
-        .exact _c37 _E 9 o B L.1 S.1 F T E U V
-        .exact _c37 _E 10 H o O B Q L.2 S.2 G.1 T C V K
-       .exact _c37 _E 11 H m O B L.1 S.2 F G.1 N C P K
-       .exact _c37 _E 12 H m O B S.2 F.2 G.1 T C V K
-    .obtain C|C:=C
-     .obtain F|F|F:=F
-      .exact _c37 _E 13 H B L.1 F G.1 T E C P V K
-      .obtain A|A|A|A|A|A|A:=A
-       .exact _c37 _E 14 H B L.1 F G.1 N E C A P K
-       .exact _c37 _E 15 H O B Q L.2 G.1 N E C A K
-       .exact _c32 _E 1 T A
-       .exact _c37 _E 16 H B Q L.2 G.1 N E C A P K
-       .exact _c37 _E 17 H B Q L.2 G.1 N E C A P K
-       .obtain f|f:=f
-        .exact _c32 _E 20 f A
-        .exact _c37 _E 18 H O Q L.2 G.1 f.1 f.2 E C A K
-       .exact _c37 _E 19 H O B Q L.2 G.1 N E C A P
-      .exact _c37 _E 20 H O B F.1 G.1 N E C P K
-     .obtain F|F|F:=F
-      .obtain q|q:=lt_or_ge ((r-e)/2) 1
-       .exact _c37 _E 21 q B L.1 S.1 F s T E V
-       .exact _c37 _E 22 H q B Q L.2 S.2 G.1 T E C V K
-      .exact _c37 _E 23 H O B L.1 F G.1 N E C P K
-      .exact _c37 _E 24 H B F.2 G.1 T E C P V K
-  .obtain C|C:=C
-   .obtain E|E:=E
-    .obtain c|c:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 c S.1 U P
-     .obtain W|W:=W
-      .exact _c37 _E 25 H c O B S.2 G.1 N C W P K
-      .obtain F|F|F:=F
-       .exact _c37 _E 26 H O B L.1 F G.1 T C U V K
-       .obtain A|A|A|A|A|A|A:=A
-        .exact _c37 _E 3 B L.1 F N E A
-        .obtain M|M|M|M|M:=M
-         .exact _c31 _E 28 M A
-         .exact _c37 _E 4 H O B Q L.2 G.1 N M C U K
-         .exact _c37 _E 5 H O B Q L.2 G.1 M C A U K
-         .exact _c37 _E 6 H B Q L.2 G.1 N E M C U K
-         .exact _c37 _E 3 B L.1 F N E M
-        .exact _c37 _E 27 H c O B Q L.2 S.2 G.1 C A P K
-        .obtain M|M|M|M|M:=M
-         .exact _c32 _E 2 B N E M A
-         .exact _c37 _E 4 H O B Q L.2 G.1 N M C U K
-         .exact _c32 _E 3 M A
-         .exact _c37 _E 6 H B Q L.2 G.1 N E M C U K
-         .exact _c37 _E 3 B L.1 F N E M
-        .exact _c32 _E 4 B E A
-        .exact _c32 _E 5 O E A
-        .exact _c37 _E 28 H c O B Q L.2 S.2 G.1 N C A P
-       .exact _c37 _E 29 H c O B S.2 F.1 G.1 N C P K
-    .obtain W|W:=W
-     .exact _c37 _E 1 H O B G.1 N E W P V K
-     .obtain F|F|F:=F
-      .exact _c37 _E 30 H O B L.1 F G.1 T E C V K
-      .obtain A|A|A|A|A|A|A:=A
-       .exact _c37 _E 14 H B L.1 F G.1 N E C A P K
-       .exact _c37 _E 15 H O B Q L.2 G.1 N E C A K
-       .exact _c37 _E 31 H O B Q L.2 G.1 E C A P K
-       .exact _c37 _E 16 H B Q L.2 G.1 N E C A P K
-       .exact _c37 _E 17 H B Q L.2 G.1 N E C A P K
-       .obtain f|f:=f
-        .exact _c32 _E 20 f A
-        .exact _c37 _E 18 H O Q L.2 G.1 f.1 f.2 E C A K
-       .exact _c37 _E 19 H O B Q L.2 G.1 N E C A P
-      .exact _c37 _E 20 H O B F.1 G.1 N E C P K
-   .obtain E|E:=E
-    .obtain c|c:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 c S.1 U P
-     .obtain W|W:=W
-      .exact _c38 _E 0 H c O B S.2 G.1 T C W V K
-      .obtain F|F|F:=F
-       .obtain o|o:=lt_or_ge ((r-e)/2) 1
-        .exact _c38 _E 1 o L.1 S.1 F T U
-        .exact _c38 _E 2 H o O B Q L.2 S.2 G.1 T C V K
-       .exact _c37 _E 11 H c O B L.1 S.2 F G.1 N C P K
-       .exact _c38 _E 3 H c O B S.2 F.2 G.1 T C V K
-    .exact _c38 _E 4 H O B G.1 N T E C V K
+  have H:1+(4245)*k+(6441)*r+(-3179)*e+(-130)*w+(-6426)*g+(10005)*i+(2)*v+(6429)*((2:ℤ)^l*D)+(1094)*cash ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 23 (_FB 11 (_FB 5 (_FB 2 (_FP 0 _ff91 _ff8) (_FY 2 _ff27 _ff26 _ff18)) (_FB 8 (_FY 5 _ff16 (_FR _rbj) _ff12) (_FY 8 (_FR _rbE) (_FR _rbH) _ff40))) (_FB 17 (_FB 14 (_FY 11 _ff14 _ff0 _ff10) (_FY 14 _ff4 _ff6 _ff7)) (_FB 20 (_FY 17 _ff17 _ff3 _ff11) (_FY 20 _ff20 _ff19 _ff2)))) (_FC 0x2ed226ce51f5c89f01851852b39512fa74061060504109e5ed394967bc030a3164e58d94ce609931e088a30010b938202959ca50592cf780614614010900017270301f101947979f469378030830000c88000c6800080b3e44d9ca3e7913e030a30200f68a0a6da2a9e9d018418f4f2c1c9b734ced3cbc030e304fa0004f20000fa000f2f3c8d26f2f00c28c0000da0004aa00020a6963644d94ce728f9e44f80c38c0829b68a0b2d5ef00c28c2802120002e4e060117690164f3a26644f90ce030c30b3f68d1b227c061060427d21dc9e731fc79f2c7c867018718b27b94b1b304c9e72a9c8670587180085c9c1007c40651e5c1104600019100018d00010167c80b279caa7227c8670186181002052b279c91344be9d018518141042797b49e7244c967bc030c3164e9296364f394ce609954e098e30010b938200848000b938a564f38fae553d3a030a31e9e583936e699bda4f38fae5abde01891827d00027900007d0007970441180001b4000954000412518ecb1b279ca67244c7cf227c0620604010900017270200c07b54db44899417780614604240005c9c0c14044) ⟨⟨⟨⟨A,B⟩,⟨C,⟨E,F⟩⟩⟩,⟨⟨G.1,⟨H,K⟩⟩,⟨L.1,⟨L.2,M⟩⟩⟩⟩,⟨⟨⟨N,⟨O,P⟩⟩,⟨Q,⟨S.1,S.2⟩⟩⟩,⟨⟨T,⟨U,V⟩⟩,⟨(Or.imp id (fun _=>trivial)) W,⟨f,s⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have B:0 <= i:=ii
-  have C:0 <= v:=vn
-  have E:e <= 1:=eu
-  have N:0 <= k+i:=_elKI ki
-  have F:4*v-3*i <= 2*k-w:=_elSO so bn
-  have G:0 <= cash:=pos
-  have H:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have K:2 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 2:=_elEq lh
-  have L:8*((2:ℤ)^l) <= g:=upp
-  have O:g <= r:=gr
-  have A:5*g <= 4*r \/ 2*g <= w+r:=fd
+ ·have B:0 ≤ i:=ii
+  have C:0 ≤ v:=vn
+  have E:e ≤ 1:=eu
+  have N:0 ≤ k+i:=_elKI ki
+  have F:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have G:0 ≤ cash:=pos
+  have H:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have K:2 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 2:=_elEq lh
+  have L:8*((2:ℤ)^l) ≤ g:=upp
+  have O:g ≤ r:=gr
+  have A:5*g ≤ 4*r ∨ 2*g ≤ w+r:=fd
   by_contra! hn
-  have M:1+(4245)*k+(6441)*r+(-3179)*e+(-130)*w+(-6426)*g+(10005)*i+(2)*v+(6429)*((2:ℤ)^l*D)+(1094)*cash <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c38 _E 5 M B C H K.1 L A E N F G
-  .exact _c38 _E 6 M B C H K.1 L O A E F G
- .have V:0 <= i:=ii
-  have B:0 <= v:=vn
-  have W:i+v <= 1:=iv
-  have G:e <= 1:=eu
-  have c:0 <= r:=rn
-  have f:0 <= k+i:=_elKI ki
-  have C:4*v-3*i <= 2*k-w:=_elSO so bn
-  have H:0 <= cash:=pos
-  have K:2 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 2:=_elEq lh
-  have L:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have M:8*((2:ℤ)^l) <= g:=upp
-  have N:k <= r-w /\ r-w <= k:=_elEq' kn
-  have A:g-((2:ℤ)^l*D) <= r+i:=lg
-  have O:g-((2:ℤ)^l*D) <= 2*((g-(2:ℤ)^l*D)/2) /\ 2*((g-(2:ℤ)^l*D)/2) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have M:1+(4245)*k+(6441)*r+(-3179)*e+(-130)*w+(-6426)*g+(10005)*i+(2)*v+(6429)*((2:ℤ)^l*D)+(1094)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 12 (_FB 6 (_FB 3 (_FY 0 _ff37 _ff0 _ff8) (_FY 3 _ff3 _ff1 _ff12)) (_FB 9 (_FY 6 _ff4 (_FR _rbE) _ff5) (_FY 9 (_FR _rbj) _ff11 _ff21))) (_FC 0x321cbcb211cb0b2bac9db318c7d71fbd3cf041250c6439796423961657593b663199664cf931e4824a1800) ⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F,G⟩⟩⟩,⟨⟨H,⟨K.1,L⟩⟩,⟨M,⟨N,O⟩⟩⟩⟩ (by decide +kernel)
+ ·have V:0 ≤ i:=ii
+  have B:0 ≤ v:=vn
+  have W:i+v ≤ 1:=iv
+  have G:e ≤ 1:=eu
+  have c:0 ≤ r:=rn
+  have f:0 ≤ k+i:=_elKI ki
+  have C:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have H:0 ≤ cash:=pos
+  have K:2 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 2:=_elEq lh
+  have L:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have M:8*((2:ℤ)^l) ≤ g:=upp
+  have N:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have A:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have O:g-((2:ℤ)^l*D) ≤ 2*((g-(2:ℤ)^l*D)/2) ∧ 2*((g-(2:ℤ)^l*D)/2) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
   by_contra! hn
-  have P:1+(4245)*k+(6441)*r+(-3179)*e+(-130)*w+(-6426)*g+(10005)*i+(2)*v+(6429)*((2:ℤ)^l*D)+(1094)*cash <= 0:=by clear * - hn;omega
-  obtain Q|Q:=lt_or_ge ((r-e)/2) 0
-  .exact _c0 _E 0 Q L.1 G c
-  .obtain E|E:=lt_or_ge ((g-(2:ℤ)^l*D)/2) 1
-   .exact _c38 _E 7 P Q E V B K.1 L.2 M A O.1 f C H
-   .obtain S|S:=lt_or_ge k 0
-    .exact _c38 _E 8 E S B W N.2 A O.2 C
-    .obtain F|F:=lt_or_ge i 1
-     .obtain U|U:=lt_or_ge e 1
-      .exact _c38 _E 9 P E F U B K.1 M N.2 A O.2 C H
-      .obtain T|T:=lt_or_ge ((r-e)/2) 1
-       .exact _c38 _E 10 E F T L.1 A O.2 G
-       .exact _c38 _E 11 P F T B K.1 L.2 M N.2 A G C H
-     .exact _c38 _E 12 P S F B K.1 M N.1 A G C H
- .have U:0 <= i:=ii
-  have E:0 <= v:=vn
-  have s:i+v <= 1:=iv
-  have x:0 <= e:=en
-  have K:e <= 1:=eu
-  have M:4*v-3*i <= 2*k-w:=_elSO so bn
-  have N:0 <= cash:=pos
-  have F:0 <= a:=an
-  have S:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:2 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 2:=_elEq lh
-  have L:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have f:k-r+w <= 2*((k-r+w)/2) /\ 2*((k-r+w)/2) <= k-r+w:=by clear * - td ii iv vn eu en;omega
-  have O:g <= 8*2*(g/16) /\ 8*2*(g/16) <= g:=by clear * - gd ii iv vn eu en;omega
-  have W:8*((2:ℤ)^l) <= g:=upp
-  have H:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have q:w <= 2*r+i-4*v:=wv
-  have V:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have P:0 <= ((2:ℤ)^l*D) \/ k-r+w-2 <= 2*2*((k-r+w-2)/4) /\ 2*2*((k-r+w-2)/4) <= k-r+w-2:=_elPar parity lh
+  have P:1+(4245)*k+(6441)*r+(-3179)*e+(-130)*w+(-6426)*g+(10005)*i+(2)*v+(6429)*((2:ℤ)^l*D)+(1094)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 18 (_FB 9 (_FB 4 (_FQ 0 _ff29 _ff8 _ff1 _ff3) (_FB 6 (_FP 4 _ff12 (_FR _rbE)) (_FY 6 _ff6 _ff7 _ff5))) (_FB 13 (_FQ 9 _ff35 _ff28 (_FR (_l (_s _v6 _v7) (_m 2 _v39))) (_FR _reC)) (_FB 15 (_FP 13 (_FR _rbj) _ff0) (_FY 15 _ff2 _ff10 _ff11)))) (_FC 0x2e5160c9c72b9c80f1f2cce703471ae5160c91f1f8cd1f339c80f141bf20660a1ca274cf53211ce1f347d137030618008489cb07160ca673d4d3d7347c783203c506fc819828828008482c008504cb073b7cc333d4c80f29cd137030718000483cb07160cacb2d0c80f247d3d31e8c783221c0d286002139f274c847387c100c60001227) ⟨⟨⟨⟨A,B⟩,⟨C,G⟩⟩,⟨⟨H,K.1⟩,⟨L.1,⟨L.2,M⟩⟩⟩⟩,⟨⟨⟨N.1,N.2⟩,⟨O.1,O.2⟩⟩,⟨⟨P,V⟩,⟨W,⟨c,f⟩⟩⟩⟩⟩ (by decide +kernel)
+ ·have U:0 ≤ i:=ii
+  have E:0 ≤ v:=vn
+  have s:i+v ≤ 1:=iv
+  have x:0 ≤ e:=en
+  have K:e ≤ 1:=eu
+  have M:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have N:0 ≤ cash:=pos
+  have F:0 ≤ a:=an
+  have S:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:2 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 2:=_elEq lh
+  have L:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have f:k-r+w ≤ 2*((k-r+w)/2) ∧ 2*((k-r+w)/2) ≤ k-r+w:=by clear * - td ii iv vn eu en;omega
+  have O:g ≤ 8*2*(g/16) ∧ 8*2*(g/16) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have W:8*((2:ℤ)^l) ≤ g:=upp
+  have H:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have q:w ≤ 2*r+i-4*v:=wv
+  have V:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have P:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-2 ≤ 2*2*((k-r+w-2)/4) ∧ 2*2*((k-r+w-2)/4) ≤ k-r+w-2:=_elPar parity lh
   by_contra! hn
-  have Q:1+(4245)*k+(6441)*r+(-3179)*e+(-130)*w+(-6426)*g+(10005)*i+(2)*v+(6429)*((2:ℤ)^l*D)+(1094)*cash <= 0:=by clear * - hn;omega
-  obtain P|P:=P
-  .exact _c38 _E 13 Q U E F G.1 W H.2 V P K M N
-  .obtain c|c:=lt_or_ge ((k-r+w)/2) 11
-   .obtain A|A:=lt_or_ge ((k-r+w-2)/4) 5
-    .obtain B|B:=lt_or_ge e 1
-     .exact _c38 _E 14 Q A B U E F S G.1 W H.2 P.1 M N
-     .obtain C|C:=lt_or_ge ((r-e)/2) 6
-      .exact _c38 _E 15 A C E F G.1 L.1 W s H.2 P.1 K M
-      .exact _c38 _E 16 Q A C U E F S G.2 L.2 H.2 P.1 K M N
-    .exact _c38 _E 17 c A f.1 P.2
-   .obtain A|A:=lt_or_ge i 1
-    .obtain B|B:=lt_or_ge ((r-e)/2) 6
-     .obtain C|C:=lt_or_ge e 1
-      .exact _c38 _E 18 A B C E F G.1 L.1 W H.2 q
-      .obtain m|m:=lt_or_ge ((r-e)/2) 5
-       .exact _c38 _E 19 A m F G.1 L.1 W H.2 V K
-       .obtain o|o:=lt_or_ge k 12
-        .obtain T|T:=lt_or_ge (g/16) 2
-         .exact _c38 _E 20 c A C m o T L.2 f.2 O.1 V
-         .exact _c38 _E 21 A B o T E F L.1 O.2 H.2 K M
-        .obtain T|T:=lt_or_ge (g/16) 2
-         .exact _c38 _E 22 Q C m o T U E S G.2 L.2 O.1 V N
-         .exact _c38 _E 23 A B T F L.1 O.2 H.2 V K
-     .obtain C|C:=lt_or_ge (g/16) 2
-      .exact _c38 _E 24 Q c B C U E S G.2 L.2 f.2 O.1 x M N
-      .exact _c38 _E 25 Q C U E F S G.2 O.2 H.2 V K M N
-    .obtain B|B:=lt_or_ge (g/16) 2
-     .exact _c38 _E 26 Q c A B E F S G.2 f.2 O.1 H.2 q K N
-     .exact _c38 _E 27 Q A B E F S G.2 O.2 H.2 q K M N
+  have Q:1+(4245)*k+(6441)*r+(-3179)*e+(-130)*w+(-6426)*g+(10005)*i+(2)*v+(6429)*((2:ℤ)^l*D)+(1094)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 23 (_FB 11 (_FB 5 (_FB 2 (_FP 0 _ff8 _ff23) (_FY 2 (_FR _rbE) (_FR _rbH) _ff22)) (_FB 8 (_FY 5 _ff3 _ff6 _ff7) (_FY 8 _ff1 _ff12 (_FR _rev)))) (_FB 17 (_FB 14 (_FY 11 (_FR _rex) (_FO (_FR _rx) (_FA (_FR _reD) (_FR (_l (_m 4 _v40) (_s (_a (_s _v3 _v0) _v1) (_k 2)))))) (_FR _rbj)) (_FY 14 _ff4 _ff0 _ff25)) (_FB 20 (_FY 17 _ff5 (_FR (_l (_a (_s _v3 _v0) _v1) (_m 2 _v41))) (_FR _reE)) (_FY 20 _ff24 _ff2 _ff15)))) (_FC 0x6271abcb83502c987f862c03b0a220d18a189c6af3d6cb83501c95b1f3d403eb50ec298df1d84c828010662c6278253ff261fe18b00ec21117068a514a689dc125f79eb69fd92b647d8fc63e3fc81984c5069450020c459c46527a7ee4c3925e5158aee080e314a689dc129f992b667791ee3f1a7de50f81a50c0082f16529925e515924e9f5930e711949e2bb81048c7ad925e67791ee493a7ce4ad8fc69f182048c0083b16030381e7119526527969e497905e2bb82038c014364e52995265a794566bb9c3e71191be57383048c0043416018324e00430269efa7b674b82418c313c1263f8fc67ab91be4af8a0d98833060e50d0e549949e5a7991e5938aee7ab95a6041230060b938d0e549c125a794be7abfc268362c03b060e50010b858050c5180b0bd38d0e549949e52b8f66519969ff0c580761088b83482830) ⟨⟨⟨⟨E,F⟩,⟨G.1,⟨G.2,H.2⟩⟩⟩,⟨⟨K,⟨L.1,L.2⟩⟩,⟨M,⟨N,O.1⟩⟩⟩⟩,⟨⟨⟨O.2,⟨P,Q⟩⟩,⟨S,⟨U,V⟩⟩⟩,⟨⟨W,⟨f.1,f.2⟩⟩,⟨q,⟨s,x⟩⟩⟩⟩⟩ (by decide +kernel)
+
 set_option maxHeartbeats 14000000
 def T75Q76 : ueU := ⟨21,104,-99,20,-99,102,-99,100,100⟩
-theorem T75gQ76 {j l:ℕ} (lj:l+3 <= j) (hl:l=7) : T75Q76.Good75 11 j l := by
+theorem T75gQ76 {j l:ℕ} (lj:l+3 ≤ j) (hl:l=7) : T75Q76.Good75 11 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor _bonus
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,cash,0,a,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,(k - r + w) / 128,g / 1024]
@@ -5697,7 +3612,7 @@ theorem T75gQ76 {j l:ℕ} (lj:l+3 <= j) (hl:l=7) : T75Q76.Good75 11 j l := by
  have gd:1024∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=128:=by rw[hl];decide
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
@@ -5708,152 +3623,90 @@ theorem T75gQ76 {j l:ℕ} (lj:l+3 <= j) (hl:l=7) : T75Q76.Good75 11 j l := by
  simp only [ueU.value,T75Q76,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have N:0 <= i:=ii
-  have m:0 <= v:=vn
-  have Q:i+v <= 1:=iv
-  have S:e <= 1:=eu
-  have K:0 <= r:=rn
-  have f:0 <= k+i:=_elKI ki
-  have L:4*v-3*i <= 2*k-w:=_elSO so bn
-  have V:8*k-4*w-34-31*i <= cash:=floor
-  have F:0 <= cash:=pos
-  have O:128 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 128:=_elEq lh
-  have T:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have A:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have C:g <= 0 /\ 0 <= g:=_elEq' g0
-  have W:w <= r+i:=wi
-  have H:0 <= w \/ -w <= k:=_elZero zero
-  have M:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have B:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have G:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have U:0 <= ((2:ℤ)^l*D) \/ k-r+w-128 <= 2*128*((k-r+w-128)/256) /\ 2*128*((k-r+w-128)/256) <= k-r+w-128:=_elPar parity lh
+  have N:0 ≤ i:=ii
+  have m:0 ≤ v:=vn
+  have Q:i+v ≤ 1:=iv
+  have S:e ≤ 1:=eu
+  have K:0 ≤ r:=rn
+  have f:0 ≤ k+i:=_elKI ki
+  have L:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have V:8*k-4*w-34-31*i ≤ cash:=floor
+  have F:0 ≤ cash:=pos
+  have O:128 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 128:=_elEq lh
+  have T:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have A:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have C:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have W:w ≤ r+i:=wi
+  have H:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have M:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have B:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have G:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have U:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-128 ≤ 2*128*((k-r+w-128)/256) ∧ 2*128*((k-r+w-128)/256) ≤ k-r+w-128:=_elPar parity lh
   by_contra! hn
-  have E:1+(21)*k+(104)*r+(-99)*e+(20)*w+(-99)*g+(102)*i+(-99)*v+(100)*((2:ℤ)^l*D)+(100)*0+(11)*cash <= 0:=by clear * - hn g0;omega
-  obtain U|U:=U
-  .obtain H|H:=H
-   .obtain B|B:=B
-    .obtain P|P:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 P T.1 S K
-     .exact _c38 _E 28 E P N T.2 C.1 W H B U L F
-    .obtain A|A|A:=A
-     .exact _c38 _E 29 E O.1 A C.1 Q H B U f L F
-     .exact _c38 _E 30 E O.1 A C.1 Q W B U K V F
-     .exact _c38 _E 31 E N A.1 C.1 H B U K L F
-   .obtain B|B:=B
-    .obtain P|P:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 P T.1 S K
-     .exact _c39 _E 0 E P N T.2 C.1 H B U K L F
-    .obtain M|M:=M
-     .exact _c39 _E 1 E N C.1 H M B U K L F
-     .exact _c39 _E 2 E N C.1 Q H M.1 B U L F
-  .obtain G|G:=G
-   .obtain B|B:=B
-    .obtain P|P:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 P T.1 S K
-     .obtain A|A|A:=A
-      .exact _c39 _E 3 E O.1 A C.1 B G S K f V F
-      .exact _c39 _E 4 E P m O.1 T.2 A C.1 W B G S V
-      .exact _c39 _E 5 E P N T.2 A.1 C.1 B G K L F
-    .obtain A|A|A:=A
-     .exact _c39 _E 6 E O.1 A C.1 Q B G K f V F
-     .exact _c39 _E 7 E m O.1 A C.1 Q W B G K V
-     .obtain M|M:=M
-      .exact _c39 _E 8 E N A.1 C.1 W M B G K F
-      .exact _c39 _E 9 E N A.1 C.1 Q M.1 M.2 B G F
-   .obtain H|H:=H
-    .obtain B|B:=B
-     .obtain c|c:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 c T.1 S K
-      .obtain A|A|A:=A
-       .exact _c39 _E 10 E O.1 A C.1 H B G S f L F
-       .exact _c39 _E 11 E O.1 A C.1 W B G S K V F
-       .exact _c39 _E 12 E c N T.2 A.2 C.1 H B G L F
-     .obtain A|A|A:=A
-      .exact _c39 _E 13 E O.1 A C.1 Q H B G f L F
-      .exact _c39 _E 14 E O.1 A C.1 Q W B G K V F
-      .exact _c39 _E 15 E A.2 C.1 H B G K f L F
-    .obtain B|B:=B
-     .obtain c|c:=lt_or_ge ((r-e)/2) 0
-      .exact _c0 _E 0 c T.1 S K
-      .obtain A|A|A:=A
-       .exact _c39 _E 16 E N O.1 A C.1 H B G S L F
-       .exact _c39 _E 11 E O.1 A C.1 W B G S K V F
-       .exact _c39 _E 17 E c N T.2 A.2 C.1 H B G L F
-     .obtain M|M:=M
-      .exact _c39 _E 18 E N C.1 H M B G K L F
-      .obtain A|A|A:=A
-       .exact _c39 _E 19 E N O.1 A C.1 Q H B G L F
-       .exact _c39 _E 20 E O.1 A C.1 Q M.1 M.2 B G V F
-       .exact _c39 _E 21 E N A.2 C.1 Q M.1 M.2 B G F
+  have E:1+(21)*k+(104)*r+(-99)*e+(20)*w+(-99)*g+(102)*i+(-99)*v+(100)*((2:ℤ)^l*D)+(100)*0+(11)*cash ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 21 (_FB 10 (_FB 5 (_FB 2 (_FP 0 _ff18 _ff26) (_FY 2 _ff16 (_FR _rbu) _ff12)) (_FB 7 (_FP 5 _ff27 _ff17) (_FY 7 _ff10 _ff1 _ff19))) (_FB 15 (_FB 12 (_FP 10 _ff0 (_FR _rbV)) (_FY 12 _ff2 _ff3 _ff6)) (_FB 18 (_FY 15 _ff7 _ff20 _ff13) (_FY 18 _ff14 _ff11 _ff8)))) (_FC 0x261f2e0135ffa00628c9867f2bbd66db7f8660c14600131106577958e3ff8e2044ac9c0a31400189247ff22ac089593814428248080adb1ffcf92aae504e0f0206281590020206247ff1c4089593814528000434000549c04ce7a10ce3dfe21f04083182bbe29db6628cc250a037060850018a95de408671efef88c192c7c102940023a8095f3e4adb206c031860564004758920433900f2c7c10680c528000434000549c0406130f97009affd8031463124947fd80310609020fc6577929e767947eb0e0300c8180030577c4bb6cc51984e1406e0c10a0032202b6c81b2440895938145288e3624b15b63d3947eb0e0300c81800c8c4c4a89f900f3146613a86c0629400021a0002a4e02028987cb804b5f3d7c08f06c0c29462492d7cf5f023c1b0308504991016be56d90367af811e0d81862810d0001527013391e6c883240c8abc793840518c15de5af8fdfb6cc51984a1406e0c14a003152bbcb5f1e0c8671efef88c192c7c103140023a8095f444aab503f164e151860434000549c0406040) ⟨⟨⟨⟨A,B⟩,⟨C.1,⟨E,F⟩⟩⟩,⟨⟨G,H⟩,⟨K,⟨L,M⟩⟩⟩⟩,⟨⟨⟨N,O.1⟩,⟨Q,⟨S,T.1⟩⟩⟩,⟨⟨T.2,⟨(Or.imp id (fun _=>trivial)) U,V⟩⟩,⟨W,⟨f,m⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have S:0 <= i:=ii
-  have L:0 <= v:=vn
-  have B:i+v <= 1:=iv
-  have M:0 <= e:=en
-  have N:0 <= k+i:=_elKI ki
-  have O:4*v-3*i <= 2*k-w:=_elSO so bn
-  have C:8*k-4*w-34-31*i <= cash:=floor
-  have E:0 <= cash:=pos
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:128 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 128:=_elEq lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have P:v <= e:=_elVE ii iv vn en ve
-  have Q:g <= r:=gr
-  have A:5*g <= 4*r \/ 2*g <= w+r:=fd
+ ·have S:0 ≤ i:=ii
+  have L:0 ≤ v:=vn
+  have B:i+v ≤ 1:=iv
+  have M:0 ≤ e:=en
+  have N:0 ≤ k+i:=_elKI ki
+  have O:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have C:8*k-4*w-34-31*i ≤ cash:=floor
+  have E:0 ≤ cash:=pos
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:128 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 128:=_elEq lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have P:v ≤ e:=_elVE ii iv vn en ve
+  have Q:g ≤ r:=gr
+  have A:5*g ≤ 4*r ∨ 2*g ≤ w+r:=fd
   by_contra! hn
-  have K:1+(21)*k+(104)*r+(-99)*e+(20)*w+(-99)*g+(102)*i+(-99)*v+(100)*((2:ℤ)^l*D)+(100)*e+(11)*cash <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c39 _E 22 K L F G.1 H B A M N C E
-  .exact _c39 _E 23 K F G.1 H B P Q A O C E
- .have O:0 <= i:=ii
-  have A:i+v <= 1:=iv
-  have B:0 <= r:=rn
-  have C:4*v-3*i <= 2*k-w:=_elSO so bn
-  have E:8*k-4*w-34-31*i <= cash:=floor
-  have F:0 <= cash:=pos
-  have G:128 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 128:=_elEq lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have K:v <= e:=_elVE ii iv vn en ve
-  have L:k <= r-w /\ r-w <= k:=_elEq' kn
-  have M:g-((2:ℤ)^l*D) <= r+i:=lg
+  have K:1+(21)*k+(104)*r+(-99)*e+(20)*w+(-99)*g+(102)*i+(-99)*v+(100)*((2:ℤ)^l*D)+(100)*e+(11)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 14 (_FB 7 (_FB 3 (_FY 0 _ff37 _ff2 _ff13) (_FQ 3 _ff12 _ff4 (_FR _rbV) _ff5)) (_FB 10 (_FY 7 (_FR _rc8) _ff8 _ff15) (_FQ 10 _ff11 _ff1 _ff9 _ff21))) (_FC 0x5f212906e867910fd47c19194660b14afe50cb20dc99f431c88702461800) ⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E,F⟩,⟨G.1,H⟩⟩⟩,⟨⟨K,⟨L,M⟩⟩,⟨⟨N,O⟩,⟨P,Q⟩⟩⟩⟩ (by decide +kernel)
+ ·have O:0 ≤ i:=ii
+  have A:i+v ≤ 1:=iv
+  have B:0 ≤ r:=rn
+  have C:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have E:8*k-4*w-34-31*i ≤ cash:=floor
+  have F:0 ≤ cash:=pos
+  have G:128 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 128:=_elEq lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have K:v ≤ e:=_elVE ii iv vn en ve
+  have L:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have M:g-((2:ℤ)^l*D) ≤ r+i:=lg
   by_contra! hn
-  have N:1+(21)*k+(104)*r+(-99)*e+(20)*w+(-99)*g+(102)*i+(-99)*v+(100)*((2:ℤ)^l*D)+(100)*e+(11)*cash <= 0:=by clear * - hn;omega
-  exact _c39 _E 24 N G.1 H A K L.2 M B C E F
- .have E:0 <= i:=ii
-  have S:0 <= v:=vn
-  have W:i+v <= 1:=iv
-  have F:0 <= e:=en
-  have G:4*v-3*i <= 2*k-w:=_elSO so bn
-  have c:8*k-4*w-34-31*i <= cash:=floor
-  have H:0 <= cash:=pos
-  have K:0 <= a:=an
-  have L:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have A:128 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 128:=_elEq lh
-  have T:k-r+w <= 128*((k-r+w)/128) /\ 128*((k-r+w)/128) <= k-r+w:=by clear * - td ii iv vn eu en;omega
-  have U:g <= 8*128*(g/1024) /\ 8*128*(g/1024) <= g:=by clear * - gd ii iv vn eu en;omega
-  have V:8*((2:ℤ)^l) <= g:=upp
-  have f:v <= e:=_elVE ii iv vn en ve
-  have M:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have N:w <= 2*r+i-4*v:=wv
-  have O:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have B:0 <= ((2:ℤ)^l*D) \/ k-r+w-128 <= 2*128*((k-r+w-128)/256) /\ 2*128*((k-r+w-128)/256) <= k-r+w-128:=_elPar parity lh
+  have N:1+(21)*k+(104)*r+(-99)*e+(20)*w+(-99)*g+(102)*i+(-99)*v+(100)*((2:ℤ)^l*D)+(100)*e+(11)*cash ≤ 0:=by clear * - hn;omega
+  exact _f1 _E [_rc8,_rbV,_rr,_rg,_rz,_rO,_rV,_rn,_rc,_rW,_rh] 0x46b99ae3f19a2e893aa8e4edaa87242704cce2f047071981483 (by decide +kernel) N G.1 H A K L.2 M B C E F
+ ·have E:0 ≤ i:=ii
+  have S:0 ≤ v:=vn
+  have W:i+v ≤ 1:=iv
+  have F:0 ≤ e:=en
+  have G:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have c:8*k-4*w-34-31*i ≤ cash:=floor
+  have H:0 ≤ cash:=pos
+  have K:0 ≤ a:=an
+  have L:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have A:128 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 128:=_elEq lh
+  have T:k-r+w ≤ 128*((k-r+w)/128) ∧ 128*((k-r+w)/128) ≤ k-r+w:=by clear * - td ii iv vn eu en;omega
+  have U:g ≤ 8*128*(g/1024) ∧ 8*128*(g/1024) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have V:8*((2:ℤ)^l) ≤ g:=upp
+  have f:v ≤ e:=_elVE ii iv vn en ve
+  have M:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have N:w ≤ 2*r+i-4*v:=wv
+  have O:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have B:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-128 ≤ 2*128*((k-r+w-128)/256) ∧ 2*128*((k-r+w-128)/256) ≤ k-r+w-128:=_elPar parity lh
   by_contra! hn
-  have C:1+(21)*k+(104)*r+(-99)*e+(20)*w+(-99)*g+(102)*i+(-99)*v+(100)*((2:ℤ)^l*D)+(100)*e+(11)*cash <= 0:=by clear * - hn;omega
-  obtain B|B:=B
-  .exact _c39 _E 25 C E K A.1 V f M.2 N O B G H
-  .obtain P|P:=lt_or_ge ((k-r+w)/128) 11
-   .exact _c39 _E 26 C P E S K L A.1 T.1 V M.2 F G H
-   .obtain Q|Q:=lt_or_ge (g/1024) 2
-    .exact _c39 _E 27 C P Q S L A.2 T.2 U.1 W N O F c
-    .exact _c39 _E 28 C Q E K L A.2 U.2 M.2 N O F G H
+  have C:1+(21)*k+(104)*r+(-99)*e+(20)*w+(-99)*g+(102)*i+(-99)*v+(100)*((2:ℤ)^l*D)+(100)*e+(11)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 22 (_FB 11 (_FB 5 (_FB 2 (_FP 0 (_FR _rbV) (_FR (_l _v8 (_k 128)))) (_FY 2 _ff20 (_FR _rc8) _ff0)) (_FB 8 (_FY 5 _ff15 _ff1 _ff12) (_FY 8 _ff23 _ff4 _ff22))) (_FB 16 (_FB 13 (_FP 11 _ff24 _ff25) (_FY 13 _ff8 (_FR (_l (_a (_s _v3 _v0) _v1) (_m 128 _v43))) (_FR (_l (_m 128 _v43) (_a (_s _v3 _v0) _v1))))) (_FB 19 (_FY 16 (_FR (_l _v6 (_m 1024 _v44))) (_FR (_l (_m 1024 _v44) _v6)) _ff5) (_FY 19 _ff2 _ff13 _ff9)))) (_FC 0x260cd4f2a0cc533d8c91750bcb4f200d14350ae81b067d1f031651306541922e6e19486a13a846a0fa836763a82f047c29a0d830b280105ecc813353ca83314cf63245cdc32f5d4132dac9c39223075d09c1459402c2d5e409913e6a798a67b197ae401a28663b908f747c2b48d830a2808) ⟨⟨⟨⟨A.1,A.2⟩,⟨(Or.imp id (fun _=>trivial)) B,⟨C,E⟩⟩⟩,⟨⟨F,⟨G,H⟩⟩,⟨K,⟨L,M.2⟩⟩⟩⟩,⟨⟨⟨N,O⟩,⟨S,⟨T.1,T.2⟩⟩⟩,⟨⟨U.1,⟨U.2,V⟩⟩,⟨W,⟨c,f⟩⟩⟩⟩⟩ (by decide +kernel)
+
 def T75R76 : ueU := ⟨762,3469,-4224,761,-3464,10002,-3459,3464,0⟩
-theorem T75gR76 {j l:ℕ} (lj:l+3 <= j) (hl:4 <= l) : T75R76.Good75 652 j l := by
+theorem T75gR76 {j l:ℕ} (lj:l+3 ≤ j) (hl:4 ≤ l) : T75R76.Good75 652 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor _bonus
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,cash,(g - (2 ^ l * D)) / 16,a,0,0,0,0,0,0,0,0,0,0,0,0,0,(r - (2 ^ l) - e) / 2,0,g / 128]
@@ -5863,9 +3716,9 @@ theorem T75gR76 {j l:ℕ} (lj:l+3 <= j) (hl:4 <= l) : T75R76.Good75 652 j l := b
  have gd:128∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
- have lh:(16:ℤ) <= 2^l:=show (2:ℤ)^4 <= 2^l from pow_le_pow_right₀ (by decide) hl
+ have lh:(16:ℤ) ≤ 2^l:=show (2:ℤ)^4 ≤ 2^l from pow_le_pow_right₀ (by decide) hl
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
  have cs:=ft.cases
  have an:=ft.an
@@ -5874,305 +3727,175 @@ theorem T75gR76 {j l:ℕ} (lj:l+3 <= j) (hl:4 <= l) : T75R76.Good75 652 j l := b
  simp only [ueU.value,T75R76,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have K:0 <= i:=ii
-  have o:0 <= v:=vn
-  have y:i+v <= 1:=iv
-  have N:e <= 1:=eu
-  have S:0 <= r:=rn
-  have s:0 <= k+i:=_elKI ki
-  have L:4*v-3*i <= 2*k-w:=_elSO so bn
-  have V:8*k-4*w-34-31*i <= cash:=floor
-  have G:0 <= cash:=pos
-  have xb:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have M:16 <= ((2:ℤ)^l):=lh
-  have P:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have A:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have O:0 <= ((2:ℤ)^l*D) \/ k-r+w <= -3*((2:ℤ)^l) \/ 3*((2:ℤ)^l) <= k-r+w \/ k-r+w <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= -((2:ℤ)^l) /\ -((2:ℤ)^l) <= k-r+w:=_elMov mov
-  have F:g <= 0 /\ 0 <= g:=_elEq' g0
-  have q:w <= r+i:=wi
-  have H:0 <= w \/ -w <= k:=_elZero zero
-  have T:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have x:v <= 0 \/ 0 <= w \/ 1-w <= k:=_elZ3b ii iv vn z3
-  have B:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have E:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have xc:g-((2:ℤ)^l*D) <= 16*((g-(2:ℤ)^l*D)/16) /\ 16*((g-(2:ℤ)^l*D)/16) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
-  have xa:r-((2:ℤ)^l)-e <= 2*((r-(2:ℤ)^l-e)/2) /\ 2*((r-(2:ℤ)^l-e)/2) <= r-((2:ℤ)^l)-e:=by clear * - er hh75 ii iv vn eu en;omega
+  have K:0 ≤ i:=ii
+  have o:0 ≤ v:=vn
+  have y:i+v ≤ 1:=iv
+  have N:e ≤ 1:=eu
+  have S:0 ≤ r:=rn
+  have s:0 ≤ k+i:=_elKI ki
+  have L:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have V:8*k-4*w-34-31*i ≤ cash:=floor
+  have G:0 ≤ cash:=pos
+  have xb:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have M:16 ≤ ((2:ℤ)^l):=lh
+  have P:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have A:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have O:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ -3*((2:ℤ)^l) ∨ 3*((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ -((2:ℤ)^l) ∧ -((2:ℤ)^l) ≤ k-r+w:=_elMov mov
+  have F:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have q:w ≤ r+i:=wi
+  have H:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have T:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have x:v ≤ 0 ∨ 0 ≤ w ∨ 1-w ≤ k:=_elZ3b ii iv vn z3
+  have B:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have E:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have xc:g-((2:ℤ)^l*D) ≤ 16*((g-(2:ℤ)^l*D)/16) ∧ 16*((g-(2:ℤ)^l*D)/16) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have xa:r-((2:ℤ)^l)-e ≤ 2*((r-(2:ℤ)^l-e)/2) ∧ 2*((r-(2:ℤ)^l-e)/2) ≤ r-((2:ℤ)^l)-e:=by clear * - er hh75 ii iv vn eu en;omega
   by_contra! hn
-  have C:1+(762)*k+(3469)*r+(-4224)*e+(761)*w+(-3464)*g+(10002)*i+(-3459)*v+(3464)*((2:ℤ)^l*D)+(652)*cash <= 0:=by clear * - hn g0;omega
-  obtain H|H:=H
-  .obtain E|E:=E
-   .obtain B|B:=B
-    .obtain Q|Q:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 Q P.1 N S
-     .obtain A|A|A:=A
-      .exact _c39 _E 29 C K M A F.1 H E N s L G
-      .exact _c39 _E 30 C Q o M P.2 A F.1 q B E N V
-      .exact _c39 _E 31 C Q K P.2 A.1 F.1 H B E L G
-    .obtain A|A|A:=A
-     .exact _c40 _E 0 C K M A F.1 H B E s L G
-     .exact _c40 _E 1 C o M A F.1 y q B E S V
-     .exact _c40 _E 2 C K A.1 F.1 H B E S L G
-   .obtain B|B:=B
-    .obtain Q|Q:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 Q P.1 N S
-     .obtain A|A|A:=A
-      .obtain W|W:=lt_or_ge ((r-e)/2) 8
-       .exact _c7 _E 27 W o M P.1 A H B N s
-       .obtain U|U:=lt_or_ge e 1
-        .exact _c40 _E 3 C U K M A F.1 H E s L G
-        .obtain O|O|O|O|O:=O
-         .exact _c40 _E 4 C W K M P.2 A O F.1 H N L G
-         .exact _c40 _E 5 C K xb M O F.1 H N s L G
-         .exact _c7 _E 31 M A O
-         .exact _c8 _E 0 M A O.2
-         .obtain f|f:=lt_or_ge k 1
-          .obtain m|m:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 1
-           .exact _c40 _E 6 C W f m K P.2 H xc.1 N L G
-           .obtain c|c:=lt_or_ge ((r-(2:ℤ)^l-e)/2) 0
-            .exact _c8 _E 2 c o A H B xa.1 N s
-            .exact _c8 _E 3 c U f o O.2 B xa.2 L
-          .exact _c40 _E 7 C W f K P.2 F.1 H B E N G
-      .exact _c40 _E 8 C M A F.1 q B E N S V G
-      .exact _c40 _E 9 C Q K P.2 A.2 F.1 H B E L G
-    .exact _c40 _E 10 C K F.1 H B E S s L G
-  .obtain E|E:=E
-   .obtain B|B:=B
-    .obtain Q|Q:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 Q P.1 N S
-     .obtain A|A|A:=A
-      .exact _c40 _E 11 C K M A F.1 H E N L V G
-      .exact _c39 _E 30 C Q o M P.2 A F.1 q B E N V
-      .exact _c40 _E 12 C Q K P.2 A.1 F.1 B E S L G
-    .obtain A|A|A:=A
-     .exact _c40 _E 13 C K M A F.1 H B E L V G
-     .exact _c40 _E 1 C o M A F.1 y q B E S V
-     .obtain T|T:=T
-      .exact _c40 _E 14 C K A.1 F.1 q T B E S G
-      .exact _c40 _E 15 C K A.1 F.1 y T.1 T.2 B E G
-   .obtain B|B:=B
-    .obtain Q|Q:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 Q P.1 N S
-     .obtain A|A|A:=A
-      .obtain W|W:=lt_or_ge e 1
-       .exact _c40 _E 16 C W K M A F.1 H B E L G
-       .obtain U|U:=lt_or_ge ((r-e)/2) 8
-        .exact _c11 _E 4 U M P.1 A H N
-        .obtain O|O|O|O|O:=O
-         .exact _c40 _E 17 C U K P.2 O F.1 H B N L G
-         .exact _c40 _E 18 C K xb M O F.1 H N L V G
-         .exact _c7 _E 31 M A O
-         .exact _c8 _E 0 M A O.2
-         .obtain f|f:=lt_or_ge k 1
-          .obtain m|m:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 1
-           .exact _c40 _E 19 C U f m K P.2 H xc.1 N L G
-           .obtain c|c:=lt_or_ge ((r-(2:ℤ)^l-e)/2) 0
-            .exact _c11 _E 8 c A H xa.1 N
-            .exact _c8 _E 3 c W f o O.2 B xa.2 L
-          .obtain m|m:=lt_or_ge w 0
-           .obtain c|c:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 1
-            .exact _c40 _E 20 C c U K P.2 H B xc.1 N L G
-            .obtain xd|xd:=lt_or_ge ((r-(2:ℤ)^l-e)/2) 0
-             .exact _c11 _E 8 xd A H xa.1 N
-             .exact _c40 _E 21 C xd W U m K xb P.2 O.2 F.1 B xa.2 G
-           .exact _c40 _E 22 C U f m K P.2 F.1 B E N G
-      .exact _c40 _E 8 C M A F.1 q B E N S V G
-      .exact _c40 _E 23 C Q K P.2 A.2 F.1 H B E L G
-    .obtain T|T:=T
-     .exact _c40 _E 24 C K F.1 H T B E S L G
-     .obtain A|A|A:=A
-      .obtain x|x|x:=x
-       .exact _c40 _E 25 C K M A F.1 H x B E L G
-       .exact _c40 _E 26 C K M A F.1 H x B E L G
-       .exact _c40 _E 27 C K M A F.1 y x B E L G
-      .exact _c40 _E 28 C M A F.1 y T.1 T.2 B E V G
-      .exact _c40 _E 29 C K A.2 F.1 y T.1 T.2 B E G
+  have C:1+(762)*k+(3469)*r+(-4224)*e+(761)*w+(-3464)*g+(10002)*i+(-3459)*v+(3464)*((2:ℤ)^l*D)+(652)*cash ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 26 (_FB 13 (_FB 6 (_FB 3 (_FY 0 _ff18 _ff26 (_FR _rbf)) (_FY 3 _ff27 _ff16 _ff12)) (_FB 9 (_FY 6 _ff17 _ff0 _ff1) (_FQ 9 _ff33 _ff3 _ff42 _ff6))) (_FB 19 (_FB 16 (_FY 13 _ff7 _ff10 _ff19) (_FY 16 _ff13 _ff8 _ff14)) (_FB 22 (_FY 19 _ff11 _ff31 (_FR _reG)) (_FQ 22 (_FR _reH) _ff4 (_FR _rv) _ff2)))) (_FC 0x1e48f4e6879ed654f8f56010c35ea3db8f4e7b592863d5a296713e8b711c3240c000bae687965e3c196ce04512e760314a175cb2f37de81d8233040830a02eb9297ae96ce04512e760310a14000f24b91ffcb670228973b0188507896917e3ff92ee3d59c578bf9d8340818a0574004b47d36a4a1f511c7ab0086192d33bda940ed443241d43f50ec0220640dc7d3d74150c60001c6b2c2c011f4da9411c7ff3d9e8973b0c010394004385e0003a0ef09d4e4938f8e6779bd60b0c31d463e9eba0a8630000db596165138fa6d4924e3ff920660b9ecfb0f9d86091800874bc008703c2850b02810b064f6e49071ffc90350de8843b08514de960b18a0b12d1f4c7a36a54330223accc0c29416105fbe93a030630080d93a5a3db9aefae96ce04512e760314a0021a0b00012d0001a27013c91e9cd0f3dac79b1eac02186f24b928fc79b1eac021460f01950005d71ffe81a210ec21444686080ca0012d1eec8bf251c7972d9c08a25cec063140a2800327b723ffd034421d842888d0c1021400025a000344e020197a8ffe5138f764898f56713ec1198207185500495f25dc7ab38acc8383fe7e1a1c6057400154011f4f75287c7ab008619e141ac9271f1ce7337ac16186418c7ff1f4de1244c78305461800069acb0b1ffca271f4f75249c903305cf67d87cec3048c0043a5e004381e1428581408582ab7248992063eb96cfb0f9d85c6182c155b91e8f751e6ce27d8233040c30582a8d164898d664819c5707fcfc3630c00436164f98fffbeb32f082628c020344e00025a000344e025ea3ff944e3dd8f363d59c4fb0466081c6065400bd47ff1a2c913a07608cc1028c000aa0092be3599c56641c1ff3f0d0c3028a000aadc922740ec1198204180004b4000689c0403018) ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F.1,G⟩⟩⟩,⟨⟨H,⟨K,L⟩⟩,⟨⟨M,N⟩,⟨(Or.imp id (Or.imp id (Or.imp id (Or.imp (fun p=>⟨(fun _=>trivial) p.1,p.2⟩) (fun p=>⟨(fun _=>trivial) p.1,p.2⟩))))) O,P.1⟩⟩⟩⟩,⟨⟨⟨P.2,⟨S,T⟩⟩,⟨V,⟨o,q⟩⟩⟩,⟨⟨s,⟨x,xa.1⟩⟩,⟨⟨xa.2,xb⟩,⟨xc.1,y⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have M:0 <= i:=ii
-  have N:i+v <= 1:=iv
-  have B:e <= 1:=eu
-  have O:0 <= k+i:=_elKI ki
-  have C:4*v-3*i <= 2*k-w:=_elSO so bn
-  have E:8*k-4*w-34-31*i <= cash:=floor
-  have F:0 <= cash:=pos
-  have G:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have H:16 <= ((2:ℤ)^l):=lh
-  have K:8*((2:ℤ)^l) <= g:=upp
-  have P:g <= r:=gr
-  have A:5*g <= 4*r \/ 2*g <= w+r:=fd
+ ·have M:0 ≤ i:=ii
+  have N:i+v ≤ 1:=iv
+  have B:e ≤ 1:=eu
+  have O:0 ≤ k+i:=_elKI ki
+  have C:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have E:8*k-4*w-34-31*i ≤ cash:=floor
+  have F:0 ≤ cash:=pos
+  have G:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have H:16 ≤ ((2:ℤ)^l):=lh
+  have K:8*((2:ℤ)^l) ≤ g:=upp
+  have P:g ≤ r:=gr
+  have A:5*g ≤ 4*r ∨ 2*g ≤ w+r:=fd
   by_contra! hn
-  have L:1+(762)*k+(3469)*r+(-4224)*e+(761)*w+(-3464)*g+(10002)*i+(-3459)*v+(3464)*((2:ℤ)^l*D)+(652)*cash <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c40 _E 30 L G H K N A B O C E F
-  .exact _c40 _E 31 L M G H K P A B C E F
- .have K:0 <= i:=ii
-  have c:0 <= v:=vn
-  have U:i+v <= 1:=iv
-  have O:e <= 1:=eu
-  have V:0 <= r:=rn
-  have E:4*v-3*i <= 2*k-w:=_elSO so bn
-  have F:0 <= cash:=pos
-  have M:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have W:v <= e:=_elVE ii iv vn en ve
-  have A:k <= r-w /\ r-w <= k:=_elEq' kn
-  have P:g-((2:ℤ)^l*D) <= r+i:=lg
-  have L:v <= 0 \/ 2 <= r:=_elVR ii iv vn vr
-  have Q:g-((2:ℤ)^l*D) <= 16*((g-(2:ℤ)^l*D)/16) /\ 16*((g-(2:ℤ)^l*D)/16) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have L:1+(762)*k+(3469)*r+(-4224)*e+(761)*w+(-3464)*g+(10002)*i+(-3459)*v+(3464)*((2:ℤ)^l*D)+(652)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 13 (_FB 6 (_FB 3 (_FY 0 _ff37 _ff3 _ff1) (_FY 3 _ff13 _ff12 _ff4)) (_FB 9 (_FY 6 _ff33 _ff5 (_FR _rbf)) (_FQ 9 _ff0 _ff2 _ff11 _ff21))) (_FC 0xa07292c86321fcae3215c8c71fbd44b454f904143140e52590c643f95c6659a29e421901fd6460880efa380c92800) ⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F,G⟩⟩⟩,⟨⟨H,⟨K,L⟩⟩,⟨⟨M,N⟩,⟨O,P⟩⟩⟩⟩ (by decide +kernel)
+ ·have K:0 ≤ i:=ii
+  have c:0 ≤ v:=vn
+  have U:i+v ≤ 1:=iv
+  have O:e ≤ 1:=eu
+  have V:0 ≤ r:=rn
+  have E:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have F:0 ≤ cash:=pos
+  have M:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have W:v ≤ e:=_elVE ii iv vn en ve
+  have A:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have P:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have L:v ≤ 0 ∨ 2 ≤ r:=_elVR ii iv vn vr
+  have Q:g-((2:ℤ)^l*D) ≤ 16*((g-(2:ℤ)^l*D)/16) ∧ 16*((g-(2:ℤ)^l*D)/16) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
   by_contra! hn
-  have G:1+(762)*k+(3469)*r+(-4224)*e+(761)*w+(-3464)*g+(10002)*i+(-3459)*v+(3464)*((2:ℤ)^l*D)+(652)*cash <= 0:=by clear * - hn;omega
-  obtain S|S:=lt_or_ge i 1
-  .obtain T|T:=lt_or_ge ((r-e)/2) 0
-   .exact _c0 _E 0 T M.1 O V
-   .obtain L|L:=L
-    .obtain C|C:=lt_or_ge e 1
-     .exact _c41 _E 0 G C K A.2 P L V E F
-     .obtain H|H:=lt_or_ge k 1
-      .exact _c41 _E 1 S T C H c M.2 A.2 E
-      .obtain B|B:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 1
-       .exact _c41 _E 2 G T C H B K M.2 A.2 L Q.1 F
-       .exact _c41 _E 3 G B K A.2 P L Q.2 O E F
-    .obtain C|C:=lt_or_ge ((r-e)/2) 1
-     .exact _c1 _E 10 C M.1 L O
-     .obtain H|H:=lt_or_ge v 1
-      .obtain B|B:=lt_or_ge e 1
-       .exact _c41 _E 4 G H B K A.2 P L E F
-       .obtain N|N:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 1
-        .exact _c41 _E 5 G C H B N K M.2 A.2 Q.1 E F
-        .exact _c41 _E 6 G H N K A.2 P Q.2 O E F
-      .obtain B|B:=lt_or_ge k 3
-       .exact _c1 _E 14 S C H B M.2 W A.2 E
-       .obtain N|N:=lt_or_ge ((g-(2:ℤ)^l*D)/16) 1
-        .exact _c41 _E 7 G C B N K M.2 U W A.2 Q.1 F
-        .exact _c41 _E 8 G N K U A.2 P Q.2 O E F
-  .exact _c41 _E 9 G S U A.2 P O V E F
- .have step2:0 <= (2:ℤ)^l*D \/ k-r+w <= 1*(2:ℤ)^l \/ 3*(2:ℤ)^l <= k-r+w:=by
+  have G:1+(762)*k+(3469)*r+(-4224)*e+(761)*w+(-3464)*g+(10002)*i+(-3459)*v+(3464)*((2:ℤ)^l*D)+(652)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 16 (_FW 0 _ff28 _ff1 _ff12 (_FR _rbf) _ff0 _ff32 _ff6 _ff7 _ff3 _ff29 (_FR _rv) (_FR _rT) _ff2 _ff10 _ff9 _ff8) (_FC 0x79592c6405957e5638a9744b9d8240118ac44b1958e76b930e3e58fde280c011cac45639a4e769967e3f192263f792b60192300108179b8e59f9ff679d948e45d910e070e30030987e2258c793307c9871f2c7ef1406008e5622e9cb3f1f8c7932b5c54ba25cec14008e50010997e224dd31b1e4c54ba25cec12008a50010805801090b99ee49b98e6040630010893e2309c9633b5c9871f2c7ef1406008e562309ced32cfcfcf1f8c9131fbc95b00c91800840bcce3371cb3f3ceca4722ec8870487180084c3f1184e40594ce2a5d12e7609004528008482c1433dc963387c0d0c600011270021013) ⟨⟨⟨⟨A.2,E⟩,⟨F,G⟩⟩,⟨⟨K,L⟩,⟨M.1,M.2⟩⟩⟩,⟨⟨⟨O,P⟩,⟨Q.1,Q.2⟩⟩,⟨⟨U,V⟩,⟨W,c⟩⟩⟩⟩ (by decide +kernel)
+ ·have step2:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 1*(2:ℤ)^l ∨ 3*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 1 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 0 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 0 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step4:0 <= (2:ℤ)^l*D \/ k-r+w <= 3*(2:ℤ)^l \/ 5*(2:ℤ)^l <= k-r+w:=by
+  have step4:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 3*(2:ℤ)^l ∨ 5*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 2 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 1 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 1 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step6:0 <= (2:ℤ)^l*D \/ k-r+w <= 5*(2:ℤ)^l \/ 7*(2:ℤ)^l <= k-r+w:=by
+  have step6:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 5*(2:ℤ)^l ∨ 7*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 3 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 2 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 2 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step8:0 <= (2:ℤ)^l*D \/ k-r+w <= 7*(2:ℤ)^l \/ 9*(2:ℤ)^l <= k-r+w:=by
+  have step8:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 7*(2:ℤ)^l ∨ 9*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 4 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 3 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 3 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step10:0 <= (2:ℤ)^l*D \/ k-r+w <= 9*(2:ℤ)^l \/ 11*(2:ℤ)^l <= k-r+w:=by
+  have step10:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 9*(2:ℤ)^l ∨ 11*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 5 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 4 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 4 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step12:0 <= (2:ℤ)^l*D \/ k-r+w <= 11*(2:ℤ)^l \/ 13*(2:ℤ)^l <= k-r+w:=by
+  have step12:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 11*(2:ℤ)^l ∨ 13*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 6 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 5 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 5 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step14:0 <= (2:ℤ)^l*D \/ k-r+w <= 13*(2:ℤ)^l \/ 15*(2:ℤ)^l <= k-r+w:=by
+  have step14:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 13*(2:ℤ)^l ∨ 15*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 7 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 6 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 6 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have step16:0 <= (2:ℤ)^l*D \/ k-r+w <= 15*(2:ℤ)^l \/ 17*(2:ℤ)^l <= k-r+w:=by
+  have step16:0 ≤ (2:ℤ)^l*D ∨ k-r+w ≤ 15*(2:ℤ)^l ∨ 17*(2:ℤ)^l ≤ k-r+w:=by
     rcases le_or_gt 0 ((2:ℤ)^l*D) with ok|ngt
-    .exact Or.inl ok
+    ·exact Or.inl ok
     obtain ⟨p,hp'⟩:=parity ngt
     rcases lt_or_ge p 8 with pp|pp
-    .right;left;have mul:=mul_le_mul_of_nonneg_left (show p <= 7 by omega) hp.le
+    ·right;left;have mul:=mul_le_mul_of_nonneg_left (show p ≤ 7 by omega) hp.le
      linarith only[hp',mul]
-    .right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
+    ·right;right;have mul:=mul_le_mul_of_nonneg_left pp hp.le
      linarith only[hp',mul]
-  have gap75:g <= 8*(2:ℤ)^l \/ 16*(2:ℤ)^l <= g:=by
+  have gap75:g ≤ 8*(2:ℤ)^l ∨ 16*(2:ℤ)^l ≤ g:=by
     rcases le_or_gt g (8*(2:ℤ)^l) with e0|e0
-    .exact Or.inl e0
+    ·exact Or.inl e0
     right
     have v75:=Int.le_of_dvd (sub_pos.mpr e0) (dvd_sub gg dvd_rfl)
     omega
-  have W:0 <= i:=ii
-  have o:0 <= v:=vn
-  have q:i+v <= 1:=iv
-  have x:0 <= e:=en
-  have E:e <= 1:=eu
-  have U:4*v-3*i <= 2*k-w:=_elSO so bn
-  have Q:8*k-4*w-34-31*i <= cash:=floor
-  have S:0 <= cash:=pos
-  have L:0 <= a:=an
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have T:16 <= ((2:ℤ)^l):=lh
-  have c:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have O:g <= 8*16*(g/128) /\ 8*16*(g/128) <= g:=by clear * - gd ii iv vn eu en;omega
-  have f:8*((2:ℤ)^l) <= g:=upp
-  have s:v <= e:=_elVE ii iv vn en ve
-  have G:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have M:w <= 2*r+i-4*v:=wv
-  have H:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have P:v <= 0 \/ a <= 1 /\ 1 <= a:=_elVA ii iv vn va
-  have B:0 <= ((2:ℤ)^l*D) \/ k-r+w <= 9*((2:ℤ)^l) \/ 11*((2:ℤ)^l) <= k-r+w:=by clear * - step10 ii iv vn eu en;omega
-  have A:g <= 8*((2:ℤ)^l) \/ 16*((2:ℤ)^l) <= g:=by clear * - gap75 ii iv vn eu en;omega
+  have W:0 ≤ i:=ii
+  have o:0 ≤ v:=vn
+  have q:i+v ≤ 1:=iv
+  have x:0 ≤ e:=en
+  have E:e ≤ 1:=eu
+  have U:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have Q:8*k-4*w-34-31*i ≤ cash:=floor
+  have S:0 ≤ cash:=pos
+  have L:0 ≤ a:=an
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have T:16 ≤ ((2:ℤ)^l):=lh
+  have c:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have O:g ≤ 8*16*(g/128) ∧ 8*16*(g/128) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have f:8*((2:ℤ)^l) ≤ g:=upp
+  have s:v ≤ e:=_elVE ii iv vn en ve
+  have G:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have M:w ≤ 2*r+i-4*v:=wv
+  have H:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have P:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a:=_elVA ii iv vn va
+  have B:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ 9*((2:ℤ)^l) ∨ 11*((2:ℤ)^l) ≤ k-r+w:=by clear * - step10 ii iv vn eu en;omega
+  have A:g ≤ 8*((2:ℤ)^l) ∨ 16*((2:ℤ)^l) ≤ g:=by clear * - gap75 ii iv vn eu en;omega
   by_contra! hn
-  have C:1+(762)*k+(3469)*r+(-4224)*e+(761)*w+(-3464)*g+(10002)*i+(-3459)*v+(3464)*((2:ℤ)^l*D)+(652)*cash <= 0:=by clear * - hn;omega
-  obtain B|B|B:=B
-  .exact _c41 _E 10 C W L T f G.2 M H B E U S
-  .exact _c41 _E 11 C W L F T f q G.2 B E U S
-  .obtain K|K:=lt_or_ge i 1
-   .obtain V|V:=lt_or_ge ((r-e)/2) 43
-    .exact _c41 _E 12 K V L T c.1 f G.2 H E
-    .obtain A|A:=A
-     .obtain P|P:=P
-      .obtain N|N:=lt_or_ge (g/128) 2
-       .exact _c41 _E 13 C K V N F c.2 O.1 s H P B A Q
-       .exact _c41 _E 14 C K N L F O.2 G.2 M H B A E Q
-      .obtain N|N:=lt_or_ge (g/128) 2
-       .exact _c41 _E 15 C K V N F c.2 O.1 s G.1 P.1 x B A Q
-       .exact _c41 _E 16 C K N F O.2 G.2 M H P.2 B A E Q
-     .exact _c41 _E 17 C W L F T G.2 M H A E U S
-   .obtain A|A:=A
-    .obtain m|m:=lt_or_ge (g/128) 2
-     .exact _c41 _E 18 C K m o L F O.1 G.2 M B A E S
-     .exact _c41 _E 19 C m o F O.2 q M H B A E Q
-    .exact _c41 _E 20 C K L F T G.2 M H A E U S
+  have C:1+(762)*k+(3469)*r+(-4224)*e+(761)*w+(-3464)*g+(10002)*i+(-3459)*v+(3464)*((2:ℤ)^l*D)+(652)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 25 (_FB 12 (_FB 6 (_FB 3 (_FY 0 _ff81 _ff80 (_FR _rbf)) (_FY 3 _ff3 _ff4 _ff36)) (_FB 9 (_FY 6 _ff22 _ff25 _ff23) (_FY 9 _ff24 (_FR _rc3) (_FR _rc5)))) (_FB 18 (_FB 15 (_FY 12 _ff39 _ff13 _ff12) (_FY 15 _ff33 _ff1 _ff0)) (_FB 21 (_FY 18 _ff6 _ff7 _ff5) (_FQ 21 _ff8 _ff2 _ff9 _ff15)))) (_FC 0x168d15f1f9c923236cb173dbf5933b086d71981c72884729ecd8f518c98729545f2f3cd37f479b837e3e9f82492871329ec923516c95b2948db2f3e10f9f8269011050020d398002d1a2be3f3971646d962e7b7eb267610dae33038e5108e8ad92ae79b930e5291b65e7962e69bdbaf3f06f2ab2181ca2945732fc8e7255e413ccc95b294a3b2f3cd37a2f33069630020db98d7e4ab9e6e4c394a46d979e58b9a6f6ebcfc1bcaac860724a2b1c973255e413ccc95b2951572f3cd37a2f33069430020db9860000d7ea27940706985e3ff80e30c0ac344e00432262d18fce5c5940649991b6695c21cdc20680872804514c5a32e2ca03236cb173dbf5933b086d71981c72804) ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F,G.1⟩⟩⟩,⟨⟨G.2,⟨H,L⟩⟩,⟨M,⟨O.1,O.2⟩⟩⟩⟩,⟨⟨⟨P,⟨Q,S⟩⟩,⟨T,⟨U,W⟩⟩⟩,⟨⟨c.1,⟨c.2,f⟩⟩,⟨⟨o,q⟩,⟨s,x⟩⟩⟩⟩⟩ (by decide +kernel)
+
 def T75L76 : ueU := ⟨363,520,-263,-26,-514,1002,-999,515,0⟩
-theorem T75gL76 {j l:ℕ} (lj:l+3 <= j) (hl:l=2) : T75L76.Good75 22 j l := by
+theorem T75gL76 {j l:ℕ} (lj:l+3 ≤ j) (hl:l=2) : T75L76.Good75 22 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor bonus
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,cash,0,a,0,0,0,0,g / 32,0,0,0,0,(k - r + w - 4) / 8,(k - r + w) / 4,0,(g - (2 ^ l * D)) / 4]
@@ -6182,7 +3905,7 @@ theorem T75gL76 {j l:ℕ} (lj:l+3 <= j) (hl:l=2) : T75L76.Good75 22 j l := by
  have gd:32∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=4:=by rw[hl];decide
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
@@ -6193,335 +3916,100 @@ theorem T75gL76 {j l:ℕ} (lj:l+3 <= j) (hl:l=2) : T75L76.Good75 22 j l := by
  simp only [ueU.value,T75L76,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have K:0 <= i:=ii
-  have c:0 <= v:=vn
-  have o:i+v <= 1:=iv
-  have U:e <= 1:=eu
-  have V:0 <= r:=rn
-  have s:0 <= k+i:=_elKI ki
-  have W:4*v-3*i <= 2*k-w:=_elSO so bn
-  have q:8*k-4*w-34-31*i <= cash:=floor
-  have O:0 <= cash:=pos
-  have Q:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have E:4 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 4:=_elEq lh
-  have m:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have C:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have F:g <= 0 /\ 0 <= g:=_elEq' g0
-  have M:w <= r+i:=wi
-  have S:0 <= w \/ -w <= k:=_elZero zero
-  have P:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have x:v <= 0 \/ 0 <= w \/ 1-w <= k:=_elZ3b ii iv vn z3
-  have B:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have A:r <= 0 \/ 2 <= r \/ w <= 0 \/ 2 <= w \/ k <= 1:=_elSH sh
-  have H:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have L:k <= 1 \/ 1 <= r \/ w <= -1 \/ 1 <= w \/ 1 <= i \/ 1 <= v \/ 4 <= cash:=by clear * - bonus rn g0 ii iv vn eu en;omega
-  have N:k <= 1 \/ 1 <= r \/ w <= -1 \/ 1 <= w \/ 1 <= i \/ 1 <= v \/ 20*k-43 <= cash:=by clear * - bonus rn g0 ii iv vn eu en;omega
-  have T:0 <= ((2:ℤ)^l*D) \/ k-r+w-4 <= 2*4*((k-r+w-4)/8) /\ 2*4*((k-r+w-4)/8) <= k-r+w-4:=_elPar parity lh
+  have K:0 ≤ i:=ii
+  have c:0 ≤ v:=vn
+  have o:i+v ≤ 1:=iv
+  have U:e ≤ 1:=eu
+  have V:0 ≤ r:=rn
+  have s:0 ≤ k+i:=_elKI ki
+  have W:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have q:8*k-4*w-34-31*i ≤ cash:=floor
+  have O:0 ≤ cash:=pos
+  have Q:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have E:4 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 4:=_elEq lh
+  have m:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have C:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have F:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have M:w ≤ r+i:=wi
+  have S:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have P:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have x:v ≤ 0 ∨ 0 ≤ w ∨ 1-w ≤ k:=_elZ3b ii iv vn z3
+  have B:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have A:r ≤ 0 ∨ 2 ≤ r ∨ w ≤ 0 ∨ 2 ≤ w ∨ k ≤ 1:=_elSH sh
+  have H:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have L:k ≤ 1 ∨ 1 ≤ r ∨ w ≤ -1 ∨ 1 ≤ w ∨ 1 ≤ i ∨ 1 ≤ v ∨ 4 ≤ cash:=by clear * - bonus rn g0 ii iv vn eu en;omega
+  have N:k ≤ 1 ∨ 1 ≤ r ∨ w ≤ -1 ∨ 1 ≤ w ∨ 1 ≤ i ∨ 1 ≤ v ∨ 20*k-43 ≤ cash:=by clear * - bonus rn g0 ii iv vn eu en;omega
+  have T:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-4 ≤ 2*4*((k-r+w-4)/8) ∧ 2*4*((k-r+w-4)/8) ≤ k-r+w-4:=_elPar parity lh
   by_contra! hn
-  have G:1+(363)*k+(520)*r+(-263)*e+(-26)*w+(-514)*g+(1002)*i+(-999)*v+(515)*((2:ℤ)^l*D)+(22)*cash <= 0:=by clear * - hn g0;omega
-  obtain H|H:=H
-  .obtain B|B:=B
-   .obtain S|S:=S
-    .obtain f|f:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 f m.1 U V
-     .obtain T|T:=T
-      .exact _c41 _E 21 G f K m.2 F.1 S B T V W O
-      .obtain C|C|C:=C
-       .exact _c41 _E 22 G E.1 C F.1 S B H U s W O
-       .obtain L|L|L|L|L|L|L:=L
-        .exact _c32 _E 0 c E.1 C M B L
-        .obtain A|A|A|A|A:=A
-         .exact _c31 _E 28 A L
-         .exact _c41 _E 23 G K Q E.2 F.1 M B A H U O
-         .exact _c41 _E 24 G K E.1 C F.1 B A H L U q
-         .exact _c41 _E 25 G K Q E.2 F.1 M B A H U O
-         .exact _c32 _E 0 c E.1 C M B A
-        .exact _c32 _E 1 S L
-        .obtain A|A|A|A|A:=A
-         .exact _c32 _E 2 c M B A L
-         .exact _c41 _E 23 G K Q E.2 F.1 M B A H U O
-         .exact _c32 _E 3 A L
-         .exact _c41 _E 25 G K Q E.2 F.1 M B A H U O
-         .exact _c32 _E 0 c E.1 C M B A
-        .exact _c32 _E 4 c B L
-        .exact _c32 _E 5 K B L
-        .obtain N|N|N|N|N|N|N:=N
-         .exact _c32 _E 0 c E.1 C M B N
-         .obtain A|A|A|A|A:=A
-          .exact _c31 _E 28 A N
-          .exact _c41 _E 26 G K Q E.2 F.1 M B A H L U
-          .exact _c41 _E 24 G K E.1 C F.1 B A H N U q
-          .exact _c41 _E 27 G K Q E.2 F.1 M B A H L U
-          .exact _c32 _E 0 c E.1 C M B A
-         .exact _c32 _E 1 S N
-         .obtain A|A|A|A|A:=A
-          .exact _c32 _E 2 c M B A N
-          .exact _c41 _E 26 G K Q E.2 F.1 M B A H L U
-          .exact _c32 _E 3 A N
-          .exact _c41 _E 27 G K Q E.2 F.1 M B A H L U
-          .exact _c32 _E 0 c E.1 C M B A
-         .exact _c32 _E 4 c B N
-         .exact _c32 _E 5 K B N
-         .exact _c41 _E 28 G f K E.1 m.2 C F.1 M B H N V
-       .exact _c41 _E 29 G f K m.2 C.1 F.1 S H V W O
-    .obtain f|f:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 f m.1 U V
-     .obtain T|T:=T
-      .exact _c41 _E 30 G f K m.2 F.1 S B T V W O
-      .obtain C|C|C:=C
-       .exact _c41 _E 31 G K E.1 C F.1 S B H U W O
-       .obtain L|L|L|L|L|L|L:=L
-        .exact _c32 _E 0 c E.1 C M B L
-        .obtain A|A|A|A|A:=A
-         .exact _c31 _E 28 A L
-         .exact _c41 _E 23 G K Q E.2 F.1 M B A H U O
-         .exact _c41 _E 24 G K E.1 C F.1 B A H L U q
-         .exact _c41 _E 25 G K Q E.2 F.1 M B A H U O
-         .exact _c32 _E 0 c E.1 C M B A
-        .exact _c42 _E 0 G f K E.1 m.2 C F.1 B H L V q
-        .obtain A|A|A|A|A:=A
-         .exact _c32 _E 2 c M B A L
-         .exact _c41 _E 23 G K Q E.2 F.1 M B A H U O
-         .exact _c32 _E 3 A L
-         .exact _c41 _E 25 G K Q E.2 F.1 M B A H U O
-         .exact _c32 _E 0 c E.1 C M B A
-        .exact _c32 _E 4 c B L
-        .exact _c32 _E 5 K B L
-        .obtain N|N|N|N|N|N|N:=N
-         .exact _c32 _E 0 c E.1 C M B N
-         .obtain A|A|A|A|A:=A
-          .exact _c31 _E 28 A N
-          .exact _c41 _E 26 G K Q E.2 F.1 M B A H L U
-          .exact _c41 _E 24 G K E.1 C F.1 B A H N U q
-          .exact _c41 _E 27 G K Q E.2 F.1 M B A H L U
-          .exact _c32 _E 0 c E.1 C M B A
-         .exact _c42 _E 0 G f K E.1 m.2 C F.1 B H N V q
-         .obtain A|A|A|A|A:=A
-          .exact _c32 _E 2 c M B A N
-          .exact _c41 _E 26 G K Q E.2 F.1 M B A H L U
-          .exact _c32 _E 3 A N
-          .exact _c41 _E 27 G K Q E.2 F.1 M B A H L U
-          .exact _c32 _E 0 c E.1 C M B A
-         .exact _c32 _E 4 c B N
-         .exact _c32 _E 5 K B N
-         .exact _c41 _E 28 G f K E.1 m.2 C F.1 M B H N V
-       .exact _c42 _E 1 G f K m.2 C.1 F.1 B H V W O
-   .obtain T|T:=T
-    .obtain P|P:=P
-     .exact _c42 _E 2 G K F.1 P B H T V W O
-     .exact _c42 _E 3 G K F.1 o P.1 P.2 B H T O
-    .obtain C|C|C:=C
-     .exact _c42 _E 4 G K E.1 C F.1 o B H V W O
-     .obtain P|P:=P
-      .obtain L|L|L|L|L|L|L:=L
-       .exact _c42 _E 5 c E.1 C o M L
-       .obtain A|A|A|A|A:=A
-        .exact _c31 _E 28 A L
-        .exact _c42 _E 6 G K Q E.2 F.1 M P B A H O
-        .exact _c42 _E 7 G K E.1 C F.1 P B A H L q
-        .exact _c42 _E 8 G K Q E.2 F.1 M P B A H O
-        .exact _c42 _E 9 G E.1 C F.1 o M B A H L O
-       .exact _c42 _E 10 G K E.1 C F.1 P B H L V q
-       .obtain A|A|A|A|A:=A
-        .exact _c42 _E 11 G Q E.2 F.1 M P B A H L O
-        .exact _c42 _E 6 G K Q E.2 F.1 M P B A H O
-        .exact _c32 _E 3 A L
-        .exact _c42 _E 8 G K Q E.2 F.1 M P B A H O
-        .exact _c42 _E 5 c E.1 C o M A
-       .exact _c42 _E 12 G Q E.2 F.1 M P B H L V O
-       .exact _c32 _E 20 P L
-       .obtain N|N|N|N|N|N|N:=N
-        .exact _c42 _E 5 c E.1 C o M N
-        .obtain A|A|A|A|A:=A
-         .exact _c31 _E 28 A N
-         .exact _c42 _E 13 G K Q E.2 F.1 M P B A H L
-         .exact _c42 _E 14 G K F.1 P B A H L N q
-         .exact _c42 _E 15 G K Q E.2 F.1 M P B A H L
-         .exact _c42 _E 16 G E.1 C F.1 o M B A H L N
-        .exact _c42 _E 10 G K E.1 C F.1 P B H N V q
-        .obtain A|A|A|A|A:=A
-         .exact _c42 _E 17 G Q E.2 F.1 M P B A H L N
-         .exact _c42 _E 13 G K Q E.2 F.1 M P B A H L
-         .exact _c32 _E 3 A N
-         .exact _c42 _E 15 G K Q E.2 F.1 M P B A H L
-         .exact _c42 _E 5 c E.1 C o M A
-        .exact _c42 _E 18 G Q E.2 F.1 M P B H L N V
-        .exact _c32 _E 20 P N
-        .exact _c42 _E 19 G K E.1 C F.1 M P B H N V
-      .exact _c42 _E 20 G K E.1 C F.1 o P.1 P.2 B H q
-     .obtain P|P:=P
-      .exact _c42 _E 21 G K C.1 F.1 M P B H V O
-      .exact _c42 _E 22 G K C.1 F.1 o P.1 P.2 B H O
-  .obtain S|S:=S
-   .obtain B|B:=B
-    .obtain f|f:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 f m.1 U V
-     .obtain T|T:=T
-      .exact _c42 _E 23 G f K m.2 F.1 S H T V W O
-      .obtain C|C|C:=C
-       .obtain y|y:=lt_or_ge ((r-e)/2) 2
-        .exact _c0 _E 11 y c E.1 m.1 C S B U s
-        .exact _c42 _E 24 G y K Q E.2 m.2 F.1 S H s W O
-       .exact _c42 _E 25 G f K E.1 m.2 C F.1 M B H V O
-       .exact _c42 _E 26 G f K m.2 C.2 F.1 S H s W O
-    .obtain T|T:=T
-     .exact _c42 _E 27 G K F.1 S B H T V W O
-     .obtain C|C|C:=C
-      .obtain xa|xa:=lt_or_ge i 1
-       .exact _c42 _E 28 G xa E.1 C F.1 S B H s W O
-       .exact _c42 _E 29 G xa E.1 C F.1 o S B H s O
-      .exact _c42 _E 30 G K E.1 C F.1 o M S B H O
-      .exact _c42 _E 31 G C.2 F.1 S B H V s W O
-   .obtain B|B:=B
-    .obtain f|f:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 f m.1 U V
-     .obtain T|T:=T
-      .exact _c41 _E 30 G f K m.2 F.1 S B T V W O
-      .obtain C|C|C:=C
-       .obtain y|y:=lt_or_ge ((r-e)/2) 2
-        .exact _c0 _E 21 y E.1 m.1 C S U
-        .exact _c43 _E 0 G y K Q E.2 m.2 F.1 S B H W O
-       .exact _c42 _E 25 G f K E.1 m.2 C F.1 M B H V O
-       .exact _c43 _E 1 G f K m.2 C.2 F.1 S B H W O
-    .obtain P|P:=P
-     .exact _c43 _E 2 G K F.1 S P B H V W O
-     .obtain T|T:=T
-      .exact _c43 _E 3 G K F.1 o S P.1 B T W O
-      .obtain C|C|C:=C
-       .obtain x|x|x:=x
-        .exact _c43 _E 4 G K E.1 C F.1 S x B H W O
-        .exact _c43 _E 5 G K E.1 C F.1 S x B H W O
-        .exact _c43 _E 6 G K E.1 C F.1 o x B H W O
-       .exact _c43 _E 7 G K E.1 C F.1 o P.1 P.2 B H O
-       .exact _c43 _E 8 G K C.2 F.1 o P.1 P.2 B H O
+  have G:1+(363)*k+(520)*r+(-263)*e+(-26)*w+(-514)*g+(1002)*i+(-999)*v+(515)*((2:ℤ)^l*D)+(22)*cash ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 27 (_FB 13 (_FB 6 (_FB 3 (_FY 0 _ff40 _ff26 _ff18) (_FY 3 _ff34 (_FR _r8) _ff16)) (_FB 9 (_FY 6 (_FR _r1) _ff27 _ff0) (_FQ 9 _ff91 _ff14 _ff110 _ff12))) (_FB 20 (_FB 16 (_FY 13 _ff19 _ff4 _ff17) (_FQ 16 _ff20 _ff3 _ff10 _ff1)) (_FB 23 (_FY 20 _ff8 _ff6 _ff7) (_FQ 23 _ff2 _ff13 _ff11 _ff31)))) (_FD 7 (_FC 0xf806963e3c791ce030a37c1fac8d2c7c78f01851834a240d984739c66030a35123f591b3116f01851946b0341182c166ca571fdc7eb21dc8d2dbc061c60b026506b4001e5c0b0460001a90008bb166ca571e2c8834d4061860002ca24bd31fac62b0184182c1e6c597295c7d71fec78f220c8e70188181ad000797281c6df295c7d71fad4671e3c062060001a90008bb02c118000b096b45ac94f355c7f30285182c45dc0d04609059b215cbdb1fac877234b6f0187182409941a50002310001a10008bb166cd3f220cbdb4d40618600024a247db1fac62b018418241e6c5971f2c7fb1e3c8832f6c8e70188181a5000797a247cb983f59c66030c30000d08001168001212d669d929e6ab8fe6050a30481a0109890de473901e717e109c27820bc0e294047c034b5f2dbc8e701851be0fd6889ee7842709cd89c0e2141a0802e90de94901e717e109c27820bc0e294028d2a5e98c569480c20c1600ea1604c216049a1205121201021252a3ed8c569480c20c1200e21204b2120104b58ba53190f62d3e109c27820bc0e2940402c2200262000364f7090f6437963e3c78c2f06e661b1860144bd303c1182c01d42c09842c0934240a24240204241f6c0f0460900710902590900825ac9b7143ca6320dd167169e208cc3341c66071ca0205d21ed11459c7178365e1b1461001310001b270f004) (_FC 0x3e01a71d8f1e47380c28c9881b308e7018418084c48e7246c5a7e9c5e1ac105e0710a4c4dbb3b1c9671e3ccebf98ac2630c3426265190f62d3e109c27820bc0e21434011f080b2d7c8e73dcf084e139b1383c52840f83f590de43d9c5f842709e082f038a50682e91ee43d9c6e3c7a2c78a1585b084e1318a052408382c5d21dc8f721ec7e3458f142b0b6109c2639441792d6531a2f640781e28c008364e0402c2200262000364e02140e4db8a1e4379c763c79246675fcc56132064c487b200e611ce030a30102cb8a1e4fb91ce54b92ce3c780c38c2cb8a1e4c9952e4b38f1e675fcc56131c60021b13023e10f6889c0e675fcc5613146102e121eca9738dc78f185e0dccc3630c0a4810705dc243b90f654b8fc630bc1b9986c71882f25ac87b298cb22f658f83238c008364e045c243da227038c2f06e661b1461001310001b270103c)) ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨E.1,⟨E.2,F.1⟩⟩⟩,⟨⟨G,⟨H,K⟩⟩,⟨⟨L,M⟩,⟨N,O⟩⟩⟩⟩,⟨⟨⟨P,⟨Q,S⟩⟩,⟨⟨(Or.imp id (fun _=>trivial)) T,U⟩,⟨V,W⟩⟩⟩,⟨⟨c,⟨m.1,m.2⟩⟩,⟨⟨o,q⟩,⟨s,x⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have L:0 <= i:=ii
-  have M:i+v <= 1:=iv
-  have B:e <= 1:=eu
-  have N:0 <= k+i:=_elKI ki
-  have C:4*v-3*i <= 2*k-w:=_elSO so bn
-  have O:8*k-4*w-34-31*i <= cash:=floor
-  have E:0 <= cash:=pos
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:4 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 4:=_elEq lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have P:v <= e:=_elVE ii iv vn en ve
-  have Q:g <= r:=gr
-  have A:2*g <= w+r \/ 2*g-i <= r:=far
+ ·have L:0 ≤ i:=ii
+  have M:i+v ≤ 1:=iv
+  have B:e ≤ 1:=eu
+  have N:0 ≤ k+i:=_elKI ki
+  have C:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have O:8*k-4*w-34-31*i ≤ cash:=floor
+  have E:0 ≤ cash:=pos
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:4 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 4:=_elEq lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have P:v ≤ e:=_elVE ii iv vn en ve
+  have Q:g ≤ r:=gr
+  have A:2*g ≤ w+r ∨ 2*g-i ≤ r:=far
   by_contra! hn
-  have K:1+(363)*k+(520)*r+(-263)*e+(-26)*w+(-514)*g+(1002)*i+(-999)*v+(515)*((2:ℤ)^l*D)+(22)*cash <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c43 _E 9 K L F G.1 H P Q A B C E
-  .exact _c43 _E 10 K F G.1 H M A B N C O E
- .have S:0 <= i:=ii
-  have o:0 <= v:=vn
-  have T:i+v <= 1:=iv
-  have C:e <= 1:=eu
-  have q:0 <= r:=rn
-  have B:4*v-3*i <= 2*k-w:=_elSO so bn
-  have H:0 <= cash:=pos
-  have K:4 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 4:=_elEq lh
-  have E:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have L:8*((2:ℤ)^l) <= g:=upp
-  have W:v <= e:=_elVE ii iv vn en ve
-  have A:k <= r-w /\ r-w <= k:=_elEq' kn
-  have O:g-((2:ℤ)^l*D) <= r+i:=lg
-  have M:v <= 0 \/ 2 <= r:=_elVR ii iv vn vr
-  have U:g-((2:ℤ)^l*D) <= 4*((g-(2:ℤ)^l*D)/4) /\ 4*((g-(2:ℤ)^l*D)/4) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have K:1+(363)*k+(520)*r+(-263)*e+(-26)*w+(-514)*g+(1002)*i+(-999)*v+(515)*((2:ℤ)^l*D)+(22)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 14 (_FB 7 _ft13 (_FB 10 (_FB 8 (_FL (_FR _r1)) _ft12) (_FQ 10 _ff11 _ff13 _ff9 _ff21))) (_FC 0xba63c1916e4cf901fed9582fa1b038a50ba6425958e129a5e081c51800) ⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E,F⟩,⟨G.1,H⟩⟩⟩,⟨⟨K,⟨L,M⟩⟩,⟨⟨N,O⟩,⟨P,Q⟩⟩⟩⟩ (by decide +kernel)
+ ·have S:0 ≤ i:=ii
+  have o:0 ≤ v:=vn
+  have T:i+v ≤ 1:=iv
+  have C:e ≤ 1:=eu
+  have q:0 ≤ r:=rn
+  have B:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have H:0 ≤ cash:=pos
+  have K:4 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 4:=_elEq lh
+  have E:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have L:8*((2:ℤ)^l) ≤ g:=upp
+  have W:v ≤ e:=_elVE ii iv vn en ve
+  have A:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have O:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have M:v ≤ 0 ∨ 2 ≤ r:=_elVR ii iv vn vr
+  have U:g-((2:ℤ)^l*D) ≤ 4*((g-(2:ℤ)^l*D)/4) ∧ 4*((g-(2:ℤ)^l*D)/4) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
   by_contra! hn
-  have N:1+(363)*k+(520)*r+(-263)*e+(-26)*w+(-514)*g+(1002)*i+(-999)*v+(515)*((2:ℤ)^l*D)+(22)*cash <= 0:=by clear * - hn;omega
-  obtain V|V:=lt_or_ge ((r-e)/2) 0
-  .exact _c0 _E 0 V E.1 C q
-  .obtain M|M:=M
-   .obtain F|F:=lt_or_ge e 1
-    .exact _c43 _E 11 N F S K.1 L A.2 O M q B H
-    .obtain G|G:=lt_or_ge k 0
-     .exact _c1 _E 4 V F G o E.2 T A.2 B
-     .obtain P|P:=lt_or_ge i 1
-      .obtain Q|Q:=lt_or_ge k 1
-       .exact _c1 _E 5 V F P Q o E.2 A.2 B
-       .exact _c43 _E 12 N Q S K.1 L A.1 O M C B H
-      .exact _c43 _E 13 N G P K.1 L A.1 O M C B H
-   .obtain F|F:=lt_or_ge i 1
-    .obtain G|G:=lt_or_ge ((r-e)/2) 1
-     .exact _c1 _E 10 G E.1 M C
-     .obtain P|P:=lt_or_ge v 1
-      .exact _c43 _E 14 N G P S K.1 E.2 L A.2 O C B H
-      .obtain Q|Q:=lt_or_ge k 3
-       .exact _c1 _E 14 F G P Q E.2 W A.2 B
-       .obtain c|c:=lt_or_ge ((g-(2:ℤ)^l*D)/4) 1
-        .exact _c43 _E 15 N G Q c S K.1 E.2 L W A.1 U.1 C H
-        .obtain f|f:=lt_or_ge ((r-e)/2) 2
-         .exact _c1 _E 16 F c f E.1 O U.2 C
-         .obtain m|m:=lt_or_ge ((g-(2:ℤ)^l*D)/4) 2
-          .exact _c43 _E 16 N f m S K.1 E.2 L T W A.2 U.1 B H
-          .exact _c43 _E 17 N m S K.1 L T A.2 O U.2 C B H
-    .exact _c43 _E 18 N F K.1 L T A.2 O M C B H
- .have N:0 <= i:=ii
-  have c:0 <= v:=vn
-  have y:i+v <= 1:=iv
-  have xa:0 <= e:=en
-  have K:e <= 1:=eu
-  have M:4*v-3*i <= 2*k-w:=_elSO so bn
-  have E:0 <= cash:=pos
-  have O:0 <= a:=an
-  have L:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have B:4 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 4:=_elEq lh
-  have V:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have s:k-r+w <= 4*((k-r+w)/4) /\ 4*((k-r+w)/4) <= k-r+w:=by clear * - td ii iv vn eu en;omega
-  have P:g <= 8*4*(g/32) /\ 8*4*(g/32) <= g:=by clear * - gd ii iv vn eu en;omega
-  have f:8*((2:ℤ)^l) <= g:=upp
-  have x:v <= e:=_elVE ii iv vn en ve
-  have A:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have m:w <= 2*r+i-4*v:=wv
-  have o:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have F:v <= 0 \/ a <= 1 /\ 1 <= a:=_elVA ii iv vn va
-  have Q:0 <= ((2:ℤ)^l*D) \/ k-r+w-4 <= 2*4*((k-r+w-4)/8) /\ 2*4*((k-r+w-4)/8) <= k-r+w-4:=_elPar parity lh
+  have N:1+(363)*k+(520)*r+(-263)*e+(-26)*w+(-514)*g+(1002)*i+(-999)*v+(515)*((2:ℤ)^l*D)+(22)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 19 (_FB 9 (_FB 4 (_FB 2 _ft3 (_FP 2 _ff1 _ff3)) (_FB 6 (_FP 4 _ff6 _ff7) (_FY 6 _ff12 _ff34 _ff5))) (_FB 14 (_FB 11 (_FP 9 _ff32 (_FR _r1)) _ft14) (_FB 16 (_FP 14 (_FR _rcL) (_FR _rda)) (_FY 16 _ff9 _ff8 _ff10)))) (_FC 0x423dd23e590ce3d18fd63c38a0ac21380872884717bd1073a1dbd14158427010a50bde5d3a20643b934e49b8f0e282b084e021ca00413672e4cc97211cc67290cd6703c618010509c847192c89b2f9c9a724dcc935e4c6321dc0a2860021567290c9a729ecb8f1e4a4f040618018583c847ba489b269c9371e8cab31e1c5056109c044140042a2e5c9908e63381218c004284e00426264238c9645b91d66079626318f4605103108e3258a4e4759626318f46050e318b65f996e66c78f252782830c0042a1e0042c2662da09e5f996e63c949e0a0c30000a87dd229390de3d19b5e3c38a0ac213808628008502c242abc847319c120c60001327) ⟨⟨⟨⟨A.1,A.2⟩,⟨B,C⟩⟩,⟨⟨E.1,E.2⟩,⟨H,⟨K.1,L⟩⟩⟩⟩,⟨⟨⟨M,N⟩,⟨O,⟨S,T⟩⟩⟩,⟨⟨U.1,U.2⟩,⟨W,⟨o,q⟩⟩⟩⟩⟩ (by decide +kernel)
+ ·have N:0 ≤ i:=ii
+  have c:0 ≤ v:=vn
+  have y:i+v ≤ 1:=iv
+  have xa:0 ≤ e:=en
+  have K:e ≤ 1:=eu
+  have M:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have E:0 ≤ cash:=pos
+  have O:0 ≤ a:=an
+  have L:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have B:4 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 4:=_elEq lh
+  have V:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have s:k-r+w ≤ 4*((k-r+w)/4) ∧ 4*((k-r+w)/4) ≤ k-r+w:=by clear * - td ii iv vn eu en;omega
+  have P:g ≤ 8*4*(g/32) ∧ 8*4*(g/32) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have f:8*((2:ℤ)^l) ≤ g:=upp
+  have x:v ≤ e:=_elVE ii iv vn en ve
+  have A:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have m:w ≤ 2*r+i-4*v:=wv
+  have o:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have F:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a:=_elVA ii iv vn va
+  have Q:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-4 ≤ 2*4*((k-r+w-4)/8) ∧ 2*4*((k-r+w-4)/8) ≤ k-r+w-4:=_elPar parity lh
   by_contra! hn
-  have G:1+(363)*k+(520)*r+(-263)*e+(-26)*w+(-514)*g+(1002)*i+(-999)*v+(515)*((2:ℤ)^l*D)+(22)*cash <= 0:=by clear * - hn;omega
-  obtain Q|Q:=Q
-  .exact _c43 _E 19 G N O B.1 f A.2 m o Q K M E
-  .obtain q|q:=lt_or_ge ((k-r+w)/4) 11
-   .obtain C|C:=lt_or_ge ((k-r+w-4)/8) 5
-    .obtain H|H:=lt_or_ge i 1
-     .obtain T|T:=lt_or_ge e 1
-      .exact _c43 _E 20 G C T N c O L B.1 f A.2 Q.1 M E
-      .obtain U|U:=lt_or_ge ((r-e)/2) 12
-       .exact _c1 _E 24 C H U c O B.1 V.1 f A.2 Q.1 K M
-       .obtain F|F:=F
-        .exact _c43 _E 21 G C U N O L B.2 V.2 A.2 F Q.1 K M E
-        .exact _c43 _E 22 G C U N L V.2 f y A.2 F.2 Q.1 K M E
-     .exact _c43 _E 23 G C H c O L B.1 f A.2 Q.1 K M E
-    .exact _c1 _E 31 q C s.1 Q.2
-   .obtain C|C:=lt_or_ge i 1
-    .obtain H|H:=lt_or_ge ((r-e)/2) 11
-     .exact _c2 _E 0 C H O B.1 V.1 f A.2 o K
-     .obtain T|T:=lt_or_ge k 23
-      .obtain U|U:=lt_or_ge (g/32) 2
-       .exact _c2 _E 1 q C H T U V.2 s.2 P.1 o xa
-       .exact _c2 _E 2 q C T U c O s.2 P.2 A.2 M
-      .obtain F|F:=F
-       .obtain S|S:=lt_or_ge (g/32) 2
-        .exact _c43 _E 24 G H T S N L B.2 V.2 P.1 x o F E
-        .exact _c43 _E 25 G S N O L B.2 P.2 A.2 m o K M E
-       .obtain S|S:=lt_or_ge v 1
-        .obtain W|W:=lt_or_ge (g/32) 2
-         .exact _c43 _E 26 G H T S W N L B.2 V.2 P.1 x A.1 F.1 E
-         .exact _c43 _E 27 G S W N L B.2 P.2 A.2 o F.2 K M E
-        .obtain W|W:=lt_or_ge (g/32) 2
-         .exact _c43 _E 28 G q S W N L B.2 s.2 P.1 A.2 m F.2 K E
-         .exact _c43 _E 29 G S W N L B.2 P.2 A.2 m F.2 K M E
-    .obtain H|H:=lt_or_ge (g/32) 2
-     .exact _c43 _E 30 G q C H c O L B.2 s.2 P.1 A.2 m K E
-     .exact _c43 _E 31 G C H c O L B.2 P.2 A.2 m K M E
+  have G:1+(363)*k+(520)*r+(-263)*e+(-26)*w+(-514)*g+(1002)*i+(-999)*v+(515)*((2:ℤ)^l*D)+(22)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 26 (_FB 13 (_FB 6 (_FB 3 (_FY 0 _ff36 _ff22 _ff34) (_FY 3 (_FR _r8) _ff12 _ff39)) (_FB 9 (_FY 6 (_FR _r1) _ff3 _ff4) (_FQ 9 _ff1 _ff0 _ff23 (_FR _rbZ)))) (_FB 19 (_FB 16 (_FY 13 (_FR _rbO) _ff73 _ff6) (_FY 16 _ff7 _ff8 _ff5)) (_FB 22 (_FY 19 _ff24 _ff25 (_FR _rez)) (_FQ 22 (_FR _rcw) _ff9 _ff15 _ff2)))) (_FC 0x5619ae6d27dc58f8d7c88c276a27048c55619ae6d327c9f7162c8cf302f4e4e13018828010711eb1c7f2697f62c7c6be44613b51382462ab1c7f26993e5fd8b164679817a7270980c414008388f58e3f935212fde35a03e14b51382462ab20b641191073a97ee4b9fd23cb9336031430020d238010d8bd6934b0f4848cf45cc8cb8c3e14b54ac1239558c27208c88325ce75fa4fd7232f8b17874918010691c14316ffd265c7db447d1132c3c8cf058818cbfff49e3265d11b443c79f45fc142060041e4702e1d0f2a4c8872c3cbd7ee4c131e1c141c60161c270021b1339dd117329c150c62a4ca4b19ae6d2f5cab72a3e35b60ac1d3dcbc124145259c7e4439106687951ff48f0e6859c5e58dc052f095912f0716556309e4d2c3ca8ffa4787232f288c1d4295824828142a4c8879b4bd7262ca8f277cc131e1cf0b024a18060709ca93292c823220e6d2f5ca8f29de35b60ac1d3dcbc124940043816004342601436b602c34be5499496443910658790ee5eb919e8b99197187c296a95824a2838) ⟨⟨⟨⟨A.1,⟨A.2,B.1⟩⟩,⟨B.2,⟨E,F⟩⟩⟩,⟨⟨G,⟨K,L⟩⟩,⟨⟨M,N⟩,⟨O,P.1⟩⟩⟩⟩,⟨⟨⟨P.2,⟨Q,V.1⟩⟩,⟨V.2,⟨c,f⟩⟩⟩,⟨⟨m,⟨o,s.1⟩⟩,⟨⟨s.2,x⟩,⟨xa,y⟩⟩⟩⟩⟩ (by decide +kernel)
+
 def T75M76 : ueU := ⟨34946,42568,-23215,-4117,-42562,100002,-95795,42563,0⟩
-theorem T75gM76 {j l:ℕ} (lj:l+3 <= j) (hl:l=3) : T75M76.Good75 521 j l := by
+theorem T75gM76 {j l:ℕ} (lj:l+3 ≤ j) (hl:l=3) : T75M76.Good75 521 j l := by
  refine ⟨by decide, by decide, by decide, ?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor bonus
  let _E:List Int:=[r,w,e,k,i,v,g,2 ^ l * D,2 ^ l,(r - e) / 2,cash,0,a,0,0,0,g / 64,0,0,0,(k - r + w) / 8,0,0,0,(g - (2 ^ l * D)) / 8,0,0,(k - r + w - 8) / 16]
@@ -6531,7 +4019,7 @@ theorem T75gM76 {j l:ℕ} (lj:l+3 <= j) (hl:l=3) : T75M76.Good75 521 j l := by
  have gd:64∣g:=(mul_dvd_mul_left 8 pd).trans gg
  have td:=pd.trans tt
  have ds:=pd.trans dd
- have upp:0<g -> 8*(2:ℤ)^l <= g:=fun gp=>Int.le_of_dvd gp gg
+ have upp:0<g → 8*(2:ℤ)^l ≤ g:=fun gp=>Int.le_of_dvd gp gg
  have mov (hn:(2:ℤ)^l*D<0) := (ng hn).1
  have lh:(2:ℤ)^l=8:=by rw[hl];decide
  have parity (hn:(2:ℤ)^l*D<0) := (ng hn).2
@@ -6542,291 +4030,553 @@ theorem T75gM76 {j l:ℕ} (lj:l+3 <= j) (hl:l=3) : T75M76.Good75 521 j l := by
  simp only [ueU.value,T75M76,zero_mul,add_zero]
  simp only [cond_true] at cs
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have nd:=node g0
+ ·have nd:=node g0
   have sh:=sharp g0
   try simp only [g0,lt_self_iff_false, if_false]
-  have K:0 <= i:=ii
-  have o:0 <= v:=vn
-  have q:i+v <= 1:=iv
-  have c:e <= 1:=eu
-  have U:0 <= r:=rn
-  have s:0 <= k+i:=_elKI ki
-  have V:4*v-3*i <= 2*k-w:=_elSO so bn
-  have S:8*k-4*w-34-31*i <= cash:=floor
-  have P:0 <= cash:=pos
-  have O:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have H:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have f:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have C:k-r+w <= -((2:ℤ)^l) \/ ((2:ℤ)^l) <= k-r+w \/ k-r+w <= 0 /\ 0 <= k-r+w:=_elStp stp
-  have F:g <= 0 /\ 0 <= g:=_elEq' g0
-  have M:w <= r+i:=wi
-  have T:0 <= w \/ -w <= k:=_elZero zero
-  have N:v <= 0 \/ 2 <= r /\ w <= 0:=_elZ3a ii iv vn z3
-  have x:v <= 0 \/ 0 <= w \/ 1-w <= k:=_elZ3b ii iv vn z3
-  have B:i+v <= 0 \/ e <= 0:=_elND ii iv vn en eu nd
-  have A:r <= 0 \/ 2 <= r \/ w <= 0 \/ 2 <= w \/ k <= 1:=_elSH sh
-  have E:r-k-w <= ((2:ℤ)^l*D) \/ k-r+w <= ((2:ℤ)^l*D):=_elZL zl
-  have m:k <= 1 \/ 1 <= r \/ w <= -1 \/ 1 <= w \/ 1 <= i \/ 1 <= v \/ 4 <= cash:=by clear * - bonus rn g0 ii iv vn eu en;omega
-  have L:k <= 1 \/ 1 <= r \/ w <= -1 \/ 1 <= w \/ 1 <= i \/ 1 <= v \/ 20*k-43 <= cash:=by clear * - bonus rn g0 ii iv vn eu en;omega
-  have Q:0 <= ((2:ℤ)^l*D) \/ k-r+w-8 <= 2*8*((k-r+w-8)/16) /\ 2*8*((k-r+w-8)/16) <= k-r+w-8:=_elPar parity lh
+  have K:0 ≤ i:=ii
+  have o:0 ≤ v:=vn
+  have q:i+v ≤ 1:=iv
+  have c:e ≤ 1:=eu
+  have U:0 ≤ r:=rn
+  have s:0 ≤ k+i:=_elKI ki
+  have V:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have S:8*k-4*w-34-31*i ≤ cash:=floor
+  have P:0 ≤ cash:=pos
+  have O:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have H:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have f:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have C:k-r+w ≤ -((2:ℤ)^l) ∨ ((2:ℤ)^l) ≤ k-r+w ∨ k-r+w ≤ 0 ∧ 0 ≤ k-r+w:=_elStp stp
+  have F:g ≤ 0 ∧ 0 ≤ g:=_elEq' g0
+  have M:w ≤ r+i:=wi
+  have T:0 ≤ w ∨ -w ≤ k:=_elZero zero
+  have N:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=_elZ3a ii iv vn z3
+  have x:v ≤ 0 ∨ 0 ≤ w ∨ 1-w ≤ k:=_elZ3b ii iv vn z3
+  have B:i+v ≤ 0 ∨ e ≤ 0:=_elND ii iv vn en eu nd
+  have A:r ≤ 0 ∨ 2 ≤ r ∨ w ≤ 0 ∨ 2 ≤ w ∨ k ≤ 1:=_elSH sh
+  have E:r-k-w ≤ ((2:ℤ)^l*D) ∨ k-r+w ≤ ((2:ℤ)^l*D):=_elZL zl
+  have m:k ≤ 1 ∨ 1 ≤ r ∨ w ≤ -1 ∨ 1 ≤ w ∨ 1 ≤ i ∨ 1 ≤ v ∨ 4 ≤ cash:=by clear * - bonus rn g0 ii iv vn eu en;omega
+  have L:k ≤ 1 ∨ 1 ≤ r ∨ w ≤ -1 ∨ 1 ≤ w ∨ 1 ≤ i ∨ 1 ≤ v ∨ 20*k-43 ≤ cash:=by clear * - bonus rn g0 ii iv vn eu en;omega
+  have Q:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-8 ≤ 2*8*((k-r+w-8)/16) ∧ 2*8*((k-r+w-8)/16) ≤ k-r+w-8:=_elPar parity lh
   by_contra! hn
-  have G:1+(34946)*k+(42568)*r+(-23215)*e+(-4117)*w+(-42562)*g+(100002)*i+(-95795)*v+(42563)*((2:ℤ)^l*D)+(521)*cash <= 0:=by clear * - hn g0;omega
-  obtain E|E:=E
-  .obtain B|B:=B
-   .obtain T|T:=T
-    .obtain W|W:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 W f.1 c U
-     .obtain Q|Q:=Q
-      .exact _c44 _E 0 G W K f.2 F.1 T B Q U V P
-      .obtain C|C|C:=C
-       .exact _c44 _E 1 G H.1 C F.1 T B E c s V P
-       .obtain L|L|L|L|L|L|L:=L
-        .exact _c22 _E 1 o H.1 C M B L
-        .obtain A|A|A|A|A:=A
-         .exact _c31 _E 28 A L
-         .exact _c44 _E 2 G K O H.2 F.1 M B A E c S
-         .exact _c44 _E 3 G K O H.2 F.1 B A E L c S
-         .exact _c44 _E 4 G K O H.2 F.1 M B A E c S
-         .exact _c22 _E 1 o H.1 C M B A
-        .exact _c32 _E 1 T L
-        .obtain A|A|A|A|A:=A
-         .exact _c32 _E 2 o M B A L
-         .exact _c44 _E 2 G K O H.2 F.1 M B A E c S
-         .exact _c32 _E 3 A L
-         .exact _c44 _E 4 G K O H.2 F.1 M B A E c S
-         .exact _c22 _E 1 o H.1 C M B A
-        .exact _c32 _E 4 o B L
-        .exact _c32 _E 5 K B L
-        .exact _c44 _E 5 G W K H.1 f.2 C F.1 M B E L U
-       .exact _c44 _E 6 G W K f.2 C.1 F.1 T E U V P
-    .obtain W|W:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 W f.1 c U
-     .obtain Q|Q:=Q
-      .exact _c44 _E 7 G W K f.2 F.1 B E Q U V P
-      .obtain C|C|C:=C
-       .exact _c44 _E 8 G K H.1 C F.1 T B E c V P
-       .obtain L|L|L|L|L|L|L:=L
-        .exact _c22 _E 1 o H.1 C M B L
-        .obtain A|A|A|A|A:=A
-         .exact _c31 _E 28 A L
-         .exact _c44 _E 2 G K O H.2 F.1 M B A E c S
-         .exact _c44 _E 3 G K O H.2 F.1 B A E L c S
-         .exact _c44 _E 4 G K O H.2 F.1 M B A E c S
-         .exact _c22 _E 1 o H.1 C M B A
-        .exact _c44 _E 9 G W K O H.2 f.2 F.1 B E L U S
-        .obtain A|A|A|A|A:=A
-         .exact _c32 _E 2 o M B A L
-         .exact _c44 _E 2 G K O H.2 F.1 M B A E c S
-         .exact _c32 _E 3 A L
-         .exact _c44 _E 4 G K O H.2 F.1 M B A E c S
-         .exact _c22 _E 1 o H.1 C M B A
-        .exact _c32 _E 4 o B L
-        .exact _c32 _E 5 K B L
-        .exact _c44 _E 5 G W K H.1 f.2 C F.1 M B E L U
-       .exact _c44 _E 10 G W K f.2 C.1 F.1 B E U V P
-   .obtain Q|Q:=Q
-    .obtain N|N:=N
-     .exact _c44 _E 11 G K F.1 N B E Q U V P
-     .exact _c44 _E 12 G K F.1 q N.1 N.2 B E Q P
-    .obtain C|C|C:=C
-     .exact _c44 _E 13 G K H.1 C F.1 q B E U s P
-     .obtain N|N:=N
-      .obtain m|m|m|m|m|m|m:=m
-       .exact _c44 _E 14 o H.1 C q M m
-       .obtain A|A|A|A|A:=A
-        .exact _c31 _E 28 A m
-        .exact _c44 _E 15 G K O H.2 F.1 M N B A E S
-        .exact _c44 _E 16 G K O H.2 F.1 N B A E m S
-        .exact _c44 _E 17 G K O H.2 F.1 M N B A E S
-        .exact _c44 _E 14 o H.1 C q M A
-       .exact _c44 _E 18 G K O H.2 F.1 N B E m U S
-       .obtain A|A|A|A|A:=A
-        .exact _c44 _E 19 G O H.2 F.1 M N B A E m P
-        .exact _c44 _E 15 G K O H.2 F.1 M N B A E S
-        .exact _c32 _E 3 A m
-        .exact _c44 _E 17 G K O H.2 F.1 M N B A E S
-        .exact _c44 _E 14 o H.1 C q M A
-       .exact _c44 _E 20 G O H.2 F.1 M N B E m U P
-       .exact _c32 _E 20 N m
-       .obtain L|L|L|L|L|L|L:=L
-        .exact _c44 _E 14 o H.1 C q M L
-        .obtain A|A|A|A|A:=A
-         .exact _c31 _E 28 A L
-         .exact _c44 _E 15 G K O H.2 F.1 M N B A E S
-         .exact _c44 _E 16 G K O H.2 F.1 N B A E L S
-         .exact _c44 _E 17 G K O H.2 F.1 M N B A E S
-         .exact _c44 _E 14 o H.1 C q M A
-        .exact _c44 _E 18 G K O H.2 F.1 N B E L U S
-        .obtain A|A|A|A|A:=A
-         .exact _c44 _E 21 G O H.2 F.1 M N B A E m L
-         .exact _c44 _E 15 G K O H.2 F.1 M N B A E S
-         .exact _c32 _E 3 A L
-         .exact _c44 _E 17 G K O H.2 F.1 M N B A E S
-         .exact _c44 _E 14 o H.1 C q M A
-        .exact _c44 _E 22 G O H.2 F.1 M N B E m L U
-        .exact _c32 _E 20 N L
-        .exact _c44 _E 23 G K H.1 C F.1 M N B E L U
-      .exact _c44 _E 24 G K O H.2 F.1 q N.1 N.2 B E S
-     .obtain N|N:=N
-      .exact _c44 _E 25 G K C.1 F.1 M N B E U P
-      .exact _c44 _E 26 G K C.1 F.1 q N.1 N.2 B E P
-  .obtain T|T:=T
-   .obtain B|B:=B
-    .obtain W|W:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 W f.1 c U
-     .obtain Q|Q:=Q
-      .exact _c44 _E 27 G W K f.2 F.1 T E Q s V P
-      .obtain C|C|C:=C
-       .obtain y|y:=lt_or_ge ((r-e)/2) 4
-        .exact _c19 _E 14 y o H.1 f.1 C T B c s
-        .exact _c44 _E 28 G y K O H.2 f.2 F.1 T E s V P
-       .exact _c44 _E 29 G K H.1 C F.1 M B E c U S
-       .exact _c44 _E 30 G W K f.2 C.2 F.1 T E s V P
-    .obtain Q|Q:=Q
-     .exact _c44 _E 31 G F.1 T B E Q U s V P
-     .obtain C|C|C:=C
-      .obtain xa|xa:=lt_or_ge i 1
-       .exact _c45 _E 0 G xa H.1 C F.1 T B E s V P
-       .exact _c45 _E 1 G xa H.1 C F.1 q T B E s P
-      .exact _c45 _E 2 G K H.1 C F.1 q M T B E S
-      .exact _c45 _E 3 G C.2 F.1 T B E U s V P
-   .obtain B|B:=B
-    .obtain W|W:=lt_or_ge ((r-e)/2) 0
-     .exact _c0 _E 0 W f.1 c U
-     .obtain Q|Q:=Q
-      .exact _c45 _E 4 G W K f.2 F.1 T B E Q V P
-      .obtain C|C|C:=C
-       .obtain y|y:=lt_or_ge ((r-e)/2) 4
-        .exact _c22 _E 29 y H.1 f.1 C T c
-        .exact _c45 _E 5 G y K O H.2 f.2 F.1 T B E V P
-       .exact _c44 _E 29 G K H.1 C F.1 M B E c U S
-       .exact _c45 _E 6 G W K f.2 C.2 F.1 T B E V P
-    .obtain N|N:=N
-     .exact _c45 _E 7 G K F.1 T N B E U V P
-     .obtain Q|Q:=Q
-      .exact _c45 _E 8 G K F.1 q T N.1 B Q V P
-      .obtain C|C|C:=C
-       .obtain x|x|x:=x
-        .exact _c45 _E 9 G K H.1 C F.1 T x B E V P
-        .exact _c45 _E 10 G K H.1 C F.1 T x B E V P
-        .exact _c45 _E 11 G K H.1 C F.1 q x B E V P
-       .exact _c45 _E 12 G K H.1 C F.1 q N.1 N.2 B E S
-       .exact _c45 _E 13 G K C.2 F.1 q N.1 N.2 B E P
+  have G:1+(34946)*k+(42568)*r+(-23215)*e+(-4117)*w+(-42562)*g+(100002)*i+(-95795)*v+(42563)*((2:ℤ)^l*D)+(521)*cash ≤ 0:=by clear * - hn g0;omega
+  exact _fT _E 27 (_FB 13 (_FB 6 (_FB 3 (_FY 0 _ff40 _ff26 _ff18) (_FY 3 _ff27 _ff16 (_FR _r7))) (_FB 9 (_FY 6 _ff30 _ff43 _ff0) (_FQ 9 _ff110 _ff14 _ff19 _ff4))) (_FB 20 (_FB 16 (_FY 13 _ff12 _ff20 _ff13) (_FQ 16 _ff17 _ff10 _ff1 _ff3)) (_FB 23 (_FY 20 _ff6 _ff7 _ff91) (_FQ 23 _ff8 _ff2 _ff11 _ff31)))) (_FD 3 (_FC 0x6240963e3d5953640b80a30c188fbe54dac258f8f56028c30581a9022f1902e028830723efac31694ae028a322ee058230497e90aec1612f7cf2f01461824017423100008d0008bbbf4d3f220d817be79780a38c000481a8fb6c08270440514609005d1e5c351f2d8022028a30000468001168001210c669d976e4978fe6050a30483ef82c08c2c5fac391303ca5b2f7c0518616005d1e5c1604600008d0008bbbf5815368bf97be44180a38c000b01ab0209d4730440514616005d1e5c3560a37822028a300004680045d82c08c000b0431971e5db925e3f981428c2c05804073c8902e54b901e3d580a30c0406240f22f7c817014518311f7f9104e457e5b876120145282c0e28de4655203c7abcb70ec24028a500ab488fb63d9904e08caa028c304803c848134848040a46329536439911e22e5b8761201462808a379104f2a915f96e1d8480514a0e01350001b2720ec84b0848272c7c7ab461c5abb55dd2c3640c02a8fb60802304803c848134848040a461090e641ba30622c9bb69619340a3140451bc888f209d183954051860e01350001b2710004) (_FC 0x31204e3b1eaca9b205c051860e4818b4d23205c05146020392a6c81728fc45c90f430d00a2941c95366dd97d62298af763247090c30d01c9536651911e22e5b8761201452868020311f5f9102e447e5b87612014528380c47dfe4488f1eaf2dc3b0900a2941651a54d91ee4479c6e3d5950f96e1d848051ca06d408a447b32a6c8f7223c8ef2a1f2dc3b0900a39441790c6439a31640782028c010364e0451bc88f7223c8ef2a1f2dc3b0900a3141c026a000364e020c6610904e71d8f5649198af763247090e30724479007169a4640b80a30c040d461093ee40b952e2280a30c3518424c9952e2298af763247090c30010d89810319f2223c82751dc923315eec648e121c60e083b212c212a5ce371ead18716aed5774b0d903036a040de64258f6610952e36b8b576abba586c71882f218c88f21cd18b2c7cbb720dc192060081b2702083b212f9111e54b8dae2d5daaee961b1c60e01350001b2701040)) ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F.1,G⟩⟩⟩,⟨⟨H.1,⟨H.2,K⟩⟩,⟨⟨L,M⟩,⟨N,O⟩⟩⟩⟩,⟨⟨⟨P,⟨(Or.imp id (fun _=>trivial)) Q,S⟩⟩,⟨⟨T,U⟩,⟨V,c⟩⟩⟩,⟨⟨f.1,⟨f.2,m⟩⟩,⟨⟨o,q⟩,⟨s,x⟩⟩⟩⟩⟩ (by decide +kernel)
  have gp:0<g:=by omega
  specialize upp gp
  try simp only [if_pos gp]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .have M:0 <= i:=ii
-  have N:i+v <= 1:=iv
-  have B:e <= 1:=eu
-  have O:0 <= k+i:=_elKI ki
-  have C:4*v-3*i <= 2*k-w:=_elSO so bn
-  have E:8*k-4*w-34-31*i <= cash:=floor
-  have F:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have G:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have H:8*((2:ℤ)^l) <= g:=upp
-  have K:v <= e:=_elVE ii iv vn en ve
-  have P:g <= r:=gr
-  have A:2*g <= w+r \/ 2*g-i <= r:=far
+ ·have M:0 ≤ i:=ii
+  have N:i+v ≤ 1:=iv
+  have B:e ≤ 1:=eu
+  have O:0 ≤ k+i:=_elKI ki
+  have C:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have E:8*k-4*w-34-31*i ≤ cash:=floor
+  have F:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have G:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have H:8*((2:ℤ)^l) ≤ g:=upp
+  have K:v ≤ e:=_elVE ii iv vn en ve
+  have P:g ≤ r:=gr
+  have A:2*g ≤ w+r ∨ 2*g-i ≤ r:=far
   by_contra! hn
-  have L:1+(34946)*k+(42568)*r+(-23215)*e+(-4117)*w+(-42562)*g+(100002)*i+(-95795)*v+(42563)*((2:ℤ)^l*D)+(521)*cash <= 0:=by clear * - hn;omega
-  obtain A|A:=A
-  .exact _c45 _E 14 L M F G.1 H K P A B C E
-  .exact _c45 _E 15 L F G.1 H N K A B O C E
- .have Q:0 <= i:=ii
-  have m:0 <= v:=vn
-  have T:i+v <= 1:=iv
-  have F:e <= 1:=eu
-  have W:0 <= r:=rn
-  have C:4*v-3*i <= 2*k-w:=_elSO so bn
-  have G:0 <= cash:=pos
-  have H:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have K:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have L:8*((2:ℤ)^l) <= g:=upp
-  have c:v <= e:=_elVE ii iv vn en ve
-  have A:k <= r-w /\ r-w <= k:=_elEq' kn
-  have P:g-((2:ℤ)^l*D) <= r+i:=lg
-  have E:v <= 0 \/ 2 <= r:=_elVR ii iv vn vr
-  have f:g-((2:ℤ)^l*D) <= 8*((g-(2:ℤ)^l*D)/8) /\ 8*((g-(2:ℤ)^l*D)/8) <= g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
+  have L:1+(34946)*k+(42568)*r+(-23215)*e+(-4117)*w+(-42562)*g+(100002)*i+(-95795)*v+(42563)*((2:ℤ)^l*D)+(521)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 13 (_FB 6 (_FB 3 (_FY 0 _ff46 _ff3 _ff1) (_FY 3 _ff13 _ff4 _ff30)) (_FB 9 (_FY 6 _ff5 _ff9 (_FR _r7)) (_FQ 9 _ff0 _ff2 _ff11 _ff21))) (_FC 0xa074f488b453c783210c80f2f1c08206281d3d222c857231c7ef34bcbc702081800) ⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F,G.1⟩⟩⟩,⟨⟨H,⟨K,L⟩⟩,⟨⟨M,N⟩,⟨O,P⟩⟩⟩⟩ (by decide +kernel)
+ ·have Q:0 ≤ i:=ii
+  have m:0 ≤ v:=vn
+  have T:i+v ≤ 1:=iv
+  have F:e ≤ 1:=eu
+  have W:0 ≤ r:=rn
+  have C:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have G:0 ≤ cash:=pos
+  have H:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have K:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have L:8*((2:ℤ)^l) ≤ g:=upp
+  have c:v ≤ e:=_elVE ii iv vn en ve
+  have A:k ≤ r-w ∧ r-w ≤ k:=_elEq' kn
+  have P:g-((2:ℤ)^l*D) ≤ r+i:=lg
+  have E:v ≤ 0 ∨ 2 ≤ r:=_elVR ii iv vn vr
+  have f:g-((2:ℤ)^l*D) ≤ 8*((g-(2:ℤ)^l*D)/8) ∧ 8*((g-(2:ℤ)^l*D)/8) ≤ g-((2:ℤ)^l*D):=by clear * - ds gd ii iv vn eu en;omega
   by_contra! hn
-  have M:1+(34946)*k+(42568)*r+(-23215)*e+(-4117)*w+(-42562)*g+(100002)*i+(-95795)*v+(42563)*((2:ℤ)^l*D)+(521)*cash <= 0:=by clear * - hn;omega
-  obtain S|S:=lt_or_ge ((r-e)/2) 0
-  .exact _c0 _E 0 S K.1 F W
-  .obtain E|E:=E
-   .obtain N|N:=lt_or_ge e 1
-    .exact _c45 _E 16 M N Q H.1 L A.2 P E W C G
-    .obtain B|B:=lt_or_ge i 1
-     .obtain O|O:=lt_or_ge k 1
-      .exact _c1 _E 5 S N B O m K.2 A.2 C
-      .exact _c45 _E 17 M O Q H.1 L A.1 P E F C G
-     .exact _c45 _E 18 M S B H.1 K.2 L A.2 P E F C G
-   .obtain N|N:=lt_or_ge i 1
-    .obtain B|B:=lt_or_ge ((r-e)/2) 1
-     .exact _c1 _E 10 B K.1 E F
-     .obtain O|O:=lt_or_ge v 1
-      .exact _c45 _E 19 M B O Q H.1 K.2 L A.2 P F C G
-      .obtain U|U:=lt_or_ge k 3
-       .exact _c1 _E 14 N B O U K.2 c A.2 C
-       .obtain V|V:=lt_or_ge ((g-(2:ℤ)^l*D)/8) 1
-        .exact _c45 _E 20 M B U V Q H.1 K.2 L T c A.1 f.1 G
-        .exact _c45 _E 21 M V Q H.1 L T A.2 P f.2 F C G
-    .exact _c45 _E 22 M N H.1 L T A.2 P E F C G
- .have S:0 <= i:=ii
-  have x:0 <= v:=vn
-  have xb:i+v <= 1:=iv
-  have F:e <= 1:=eu
-  have c:4*v-3*i <= 2*k-w:=_elSO so bn
-  have y:8*k-4*w-34-31*i <= cash:=floor
-  have L:0 <= cash:=pos
-  have N:0 <= a:=an
-  have O:-((2:ℤ)^l) <= ((2:ℤ)^l*D):=lo
-  have A:8 <= ((2:ℤ)^l) /\ ((2:ℤ)^l) <= 8:=_elEq lh
-  have P:r-e <= 2*((r-e)/2) /\ 2*((r-e)/2) <= r-e:=_elMod2 er
-  have T:k-r+w <= 8*((k-r+w)/8) /\ 8*((k-r+w)/8) <= k-r+w:=by clear * - td ii iv vn eu en;omega
-  have Q:g <= 8*8*(g/64) /\ 8*8*(g/64) <= g:=by clear * - gd ii iv vn eu en;omega
-  have f:8*((2:ℤ)^l) <= g:=upp
-  have xa:v <= e:=_elVE ii iv vn en ve
-  have B:w <= 2*g+a-r /\ 2*g+a-r <= w:=_elEq' wm
-  have U:w <= 2*r+i-4*v:=wv
-  have G:5*w <= 4*g+4*r-2*e+5*i+2:=wp
-  have H:v <= 0 \/ a <= 1 /\ 1 <= a:=_elVA ii iv vn va
-  have V:0 <= ((2:ℤ)^l*D) \/ k-r+w-8 <= 2*8*((k-r+w-8)/16) /\ 2*8*((k-r+w-8)/16) <= k-r+w-8:=_elPar parity lh
+  have M:1+(34946)*k+(42568)*r+(-23215)*e+(-4117)*w+(-42562)*g+(100002)*i+(-95795)*v+(42563)*((2:ℤ)^l*D)+(521)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 19 (_FB 9 (_FB 4 (_FB 2 _ft3 (_FP 2 _ff1 _ff32)) (_FB 6 (_FP 4 _ff3 _ff12) (_FY 6 _ff30 _ff6 _ff7))) (_FB 14 (_FB 11 (_FP 9 _ff5 (_FR _r7)) _ft14) (_FB 16 (_FP 14 _ff10 _ff9) (_FY 16 (_FR _rcH) (_FR _rcB) _ff8)))) (_FC 0x11df5490ce3f58c160565b8760214aaa55d426c9a351edbd02b2dc3b010c50d2eae9ac684b934e3d7af24d196be0512300109b194864d394f65c78f24b181e30c00c2c1f5491364d38f5e5598c160565b8760218a00215172e4c8ef285c070c60021427002131337cea92fcc7af326c60b02b2dc3b010c51be75491366059624d18f46050e338a647971e3c92c60a0a30010b078010a899be634b91363dd9b5e30581596e1d808628008502c0c2abca17337c0e0c60001327) ⟨⟨⟨⟨A.1,A.2⟩,⟨C,E⟩⟩,⟨⟨F,G⟩,⟨H.1,⟨K.1,K.2⟩⟩⟩⟩,⟨⟨⟨L,M⟩,⟨P,⟨Q,T⟩⟩⟩,⟨⟨W,c⟩,⟨f.1,⟨f.2,m⟩⟩⟩⟩⟩ (by decide +kernel)
+ ·have S:0 ≤ i:=ii
+  have x:0 ≤ v:=vn
+  have xb:i+v ≤ 1:=iv
+  have F:e ≤ 1:=eu
+  have c:4*v-3*i ≤ 2*k-w:=_elSO so bn
+  have y:8*k-4*w-34-31*i ≤ cash:=floor
+  have L:0 ≤ cash:=pos
+  have N:0 ≤ a:=an
+  have O:-((2:ℤ)^l) ≤ ((2:ℤ)^l*D):=lo
+  have A:8 ≤ ((2:ℤ)^l) ∧ ((2:ℤ)^l) ≤ 8:=_elEq lh
+  have P:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=_elMod2 er
+  have T:k-r+w ≤ 8*((k-r+w)/8) ∧ 8*((k-r+w)/8) ≤ k-r+w:=by clear * - td ii iv vn eu en;omega
+  have Q:g ≤ 8*8*(g/64) ∧ 8*8*(g/64) ≤ g:=by clear * - gd ii iv vn eu en;omega
+  have f:8*((2:ℤ)^l) ≤ g:=upp
+  have xa:v ≤ e:=_elVE ii iv vn en ve
+  have B:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=_elEq' wm
+  have U:w ≤ 2*r+i-4*v:=wv
+  have G:5*w ≤ 4*g+4*r-2*e+5*i+2:=wp
+  have H:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a:=_elVA ii iv vn va
+  have V:0 ≤ ((2:ℤ)^l*D) ∨ k-r+w-8 ≤ 2*8*((k-r+w-8)/16) ∧ 2*8*((k-r+w-8)/16) ≤ k-r+w-8:=_elPar parity lh
   by_contra! hn
-  have M:1+(34946)*k+(42568)*r+(-23215)*e+(-4117)*w+(-42562)*g+(100002)*i+(-95795)*v+(42563)*((2:ℤ)^l*D)+(521)*cash <= 0:=by clear * - hn;omega
-  obtain V|V:=V
-  .exact _c45 _E 23 M S N A.1 f B.2 U G V F c L
-  .obtain W|W:=lt_or_ge ((k-r+w)/8) 11
-   .obtain C|C:=lt_or_ge ((k-r+w-8)/16) 5
-    .exact _c45 _E 24 M C S N O A.1 f xb B.2 V.1 F c L
-    .exact _c21 _E 1 W C T.1 V.2
-   .obtain C|C:=lt_or_ge i 1
-    .obtain E|E:=lt_or_ge ((r-e)/2) 22
-     .obtain m|m:=lt_or_ge e 1
-      .exact _c24 _E 4 C E m x N A.1 P.1 f B.2 U
-      .obtain K|K:=lt_or_ge ((r-e)/2) 21
-       .exact _c24 _E 5 C K N A.1 P.1 f B.2 G F
-       .obtain o|o:=lt_or_ge k 46
-        .obtain q|q:=lt_or_ge (g/64) 2
-         .exact _c24 _E 6 W C m K o q P.2 T.2 Q.1 G
-         .exact _c24 _E 7 C E q N P.1 Q.2 B.2 G F
-        .obtain H|H:=H
-         .obtain s|s:=lt_or_ge ((k-r+w)/8) 12
-          .exact _c45 _E 25 M E o s S N O A.2 P.1 T.1 B.2 H F L
-          .exact _c45 _E 26 M E s N O A.2 P.1 T.2 B.2 U G F y L
-         .exact _c24 _E 9 C E A.1 P.1 f B.2 G H.2 F
-     .obtain H|H:=H
-      .obtain K|K:=lt_or_ge (g/64) 2
-       .exact _c45 _E 27 M W E K S O A.2 P.2 T.2 Q.1 xa G H L
-       .exact _c45 _E 28 M K S N O A.2 Q.2 B.2 U G F c L
-      .obtain K|K:=lt_or_ge (g/64) 2
-       .exact _c45 _E 29 M W E K S O A.2 P.2 T.2 Q.1 xa B.1 H.1 y L
-       .exact _c45 _E 30 M K S O A.2 Q.2 B.2 U G H.2 F c L
-    .obtain E|E:=lt_or_ge (g/64) 2
-     .exact _c45 _E 31 M W C E x O A.2 T.2 Q.1 U G F L
-     .exact _c46 _E 0 M C E N O A.2 Q.2 B.2 U G F c L
+  have M:1+(34946)*k+(42568)*r+(-23215)*e+(-4117)*w+(-42562)*g+(100002)*i+(-95795)*v+(42563)*((2:ℤ)^l*D)+(521)*cash ≤ 0:=by clear * - hn;omega
+  exact _fT _E 26 (_FB 13 (_FB 6 (_FB 3 (_FY 0 _ff30 _ff43 _ff36) (_FY 3 _ff22 _ff3 _ff25)) (_FB 9 (_FY 6 _ff39 _ff12 (_FR _r7)) (_FQ 9 _ff23 _ff4 _ff6 _ff7))) (_FB 19 (_FB 16 (_FY 13 (_FR _rbC) (_FR _rbS) _ff0) (_FY 16 (_FR _ren) (_FR _rbI) _ff24)) (_FB 22 (_FY 19 _ff82 _ff1 _ff5) (_FQ 22 _ff8 _ff9 _ff2 _ff13)))) (_FC 0x316c527dceef308c5af99923530a4c7121814628c5157c8b32d6c9f7375ce4352acb439698430901049400838866295e62af946678398462d7ccc91a985263890c0a3944c19bb62af94665ad9e0672193c63f998965a1a3273006619e9dfdab85cc280106d0cc5b14a333c1cc2316be6648d4c2931c4860518a260c93b157ca3325ccb5b3c0ce43278c8c73d1d18faaa252c2260c00836860c72a579989fdc977e45780a30c62d8a5ad93be5df915e87596868c9d02d3f0ce365895c244946292776294667a193be5dfa94e595a9460414300c0d2983050b93dfdc977ea4f984645780a38c5ad9326a4da92ea49a91e721918e4f380a48c00840860b83e1fca93de6279326a45977e45780a38c0543c4e409989e45993bea43977e4f7915e55183648c0043a16058384e00436267a1a9063cfa2618dcad8a519989e40ba8fe477a31fc760470a721ba184c8280286dbc058694f95314c9ef28cc92b313c5af99923530a4c71218147284c) ⟨⟨⟨⟨A.1,⟨A.2,B.1⟩⟩,⟨B.2,⟨F,G⟩⟩⟩,⟨⟨H,⟨L,M⟩⟩,⟨⟨N,O⟩,⟨P.1,P.2⟩⟩⟩⟩,⟨⟨⟨Q.1,⟨Q.2,S⟩⟩,⟨T.1,⟨T.2,U⟩⟩⟩,⟨⟨V,⟨c,f⟩⟩,⟨⟨x,xa⟩,⟨xb,y⟩⟩⟩⟩⟩ (by decide +kernel)
+
+
 set_option maxHeartbeats 12000000
 def longRate77x9x196 : ueU := ⟨60,60,-29,-12,-58,72,-240,60,0⟩
-theorem longRate77x9x196good {j l:ℕ} (lj:l+3<=j) (hl:l=2) : longRate77x9x196.Good72 0 j l := by
+namespace _LTx
+abbrev R:=Int×List (Nat×Int)
+inductive F where | le (r:R) | and (a b:F) | or (a b:F)
+abbrev L:=F.le
+abbrev A:=F.and
+abbrev O:=F.or
+def eL (e:Nat→Int):List (Nat×Int)→Int | []=>0 | (v,c)::xs=>c*e v+eL e xs
+def eR (e:Nat→Int) (r:R):Prop:=r.1+eL e r.2≤0
+def eF (e:Nat→Int):F→Prop | .le r=>eR e r | .and a b=>eF e a∧eF e b | .or a b=>eF e a∨eF e b
+def B40:Nat:=1099511627776
+def H40:Nat:=549755813888
+def M40:Nat:=1099511627775
+structure N3 where
+ p:Nat
+ n:Nat
+ r:Nat
+structure NC where
+ neg:Bool
+ mag:Nat
+ rad:Nat
+inductive EF where | le (v:NC) | an (a b:EF) | or (a b:EF)
+def eTm (c:Int) (v:Nat):N3:=match c with
+ | .ofNat m=>⟨Nat.mul m (Nat.shiftLeft 1 (Nat.mul 40 (Nat.add v 1))),0,m⟩
+ | .negSucc m=>let m':=Nat.succ m;⟨0,Nat.mul m' (Nat.shiftLeft 1 (Nat.mul 40 (Nat.add v 1))),m'⟩
+def eTs:List (Nat×Int)→N3
+ | []=>⟨0,0,0⟩
+ | (v,c)::xs=>let a:=eTm c v;let b:=eTs xs;⟨Nat.add a.p b.p,Nat.add a.n b.n,Nat.add a.r b.r⟩
+def nN3 (p n r:Nat):NC:=@Bool.casesOn (fun _=>NC) (Nat.ble n p) ⟨true,Nat.sub n p,r⟩ ⟨false,Nat.sub p n,r⟩
+def eRn (r:R):NC:=let b:=eTs r.2;match r.1 with
+ | .ofNat m=>nN3 (Nat.add m b.p) b.n (Nat.add m b.r)
+ | .negSucc m=>let m':=Nat.succ m;nN3 b.p (Nat.add m' b.n) (Nat.add m' b.r)
+def eFn:F→EF | .le r=>.le (eRn r) | .and a b=>.an (eFn a) (eFn b) | .or a b=>.or (eFn a) (eFn b)
+def ov40 (p n r:Nat):Bool:=Nat.ble (Nat.add n 1) p&&Nat.ble (Nat.add r p) (Nat.add n M40)
+def ex40 (neg:Bool) (u v:Nat):Nat:=
+ let sh:=Nat.mul 40 (Nat.add v 1)
+ let br:=Nat.land (Nat.shiftRight u (Nat.sub sh 1)) 1
+ let d:=Nat.add (Nat.land (Nat.shiftRight u sh) M40) br
+ @Bool.casesOn (fun _=>Nat) (Nat.beq d B40)
+  (@Bool.casesOn (fun _=>Nat) (Nat.blt d H40)
+   (Nat.add (Nat.shiftLeft (Nat.sub B40 d) 1) (@Bool.casesOn (fun _=>Nat) neg 1 0))
+   (Nat.add (Nat.shiftLeft d 1) (@Bool.casesOn (fun _=>Nat) neg 0 1))) 0
+def pl40 (p neg v:Nat) (rn:Bool) (rm:Nat):Nat:=
+ let an:=Nat.blt p neg
+ let au:=@Bool.casesOn (fun _=>Nat) an (Nat.sub p neg) (Nat.sub neg p)
+ let ta:=ex40 an au v
+ let tr:=ex40 rn rm v
+ let rm2:=Nat.shiftRight tr 1
+ @Bool.casesOn (fun _=>Nat) (Nat.beq rm2 0)
+  (@Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land ta 1) (Nat.land tr 1))
+   (Nat.div (Nat.shiftRight ta 1) rm2) 0) 0
+def gAt {α:Type}:List α→Nat→Option α | [],_=>none | x::_,0=>some x | _::xs,n+1=>gAt xs n
+def tAt {α:Type}:List α→Nat→Option (α×List α)
+ | [],_=>none | x::xs,0=>some (x,xs)
+ | x::xs,n+1=>match tAt xs n with | some (y,ys)=>some (y,x::ys) | none=>none
+def adE:EF→List NC→List EF→List NC×List EF
+ | .le c,rs,fs=>(c::rs,fs) | .an a b,rs,fs=>let p:=adE a rs fs;adE b p.1 p.2 | f@(.or _ _),rs,fs=>(rs,f::fs)
+def adEL:List F→List NC→List EF→List NC×List EF | [],rs,fs=>(rs,fs) | f::xs,rs,fs=>let p:=adE (eFn f) rs fs;adEL xs p.1 p.2
+def rV:Nat→Nat→Nat×Nat | 0,b=>(0,b) | k+1,b=>let d:=Nat.land b 31;let b':=Nat.shiftRight b 5;if d<16 then (d,b') else let p:=rV k b';((d-16)+16*p.1,p.2)
+def rW (b:Nat):Nat×Nat:=if Nat.beq (Nat.land b 1) 0 then (1,Nat.shiftRight b 1) else let p:=rV 8 (Nat.shiftRight b 1);(Nat.add p.1 2,p.2)
+def rZ (b:Nat):Int×Nat:=let p:=rV 8 b;(if Nat.beq (Nat.land p.1 1) 0 then Int.ofNat (Nat.shiftRight p.1 1) else Int.negSucc (Nat.shiftRight p.1 1),p.2)
+def rS (rs:List NC):Nat→Nat→Nat→Nat→Nat→Option (Nat×Nat×Nat×Nat)
+ | 0,p,n,r,b=>some (p,n,r,b)
+ | k+1,p,n,r,b=>match gAt rs (Nat.land b 127) with
+  | none=>none
+  | some c=>let pw:=rW (Nat.shiftRight b 7);let w:=pw.1
+   @Bool.casesOn (fun _=>Option (Nat×Nat×Nat×Nat)) c.neg
+    (rS rs k (Nat.add p (Nat.mul w c.mag)) n (Nat.add r (Nat.mul w c.rad)) pw.2)
+    (rS rs k p (Nat.add n (Nat.mul w c.mag)) (Nat.add r (Nat.mul w c.rad)) pw.2)
+def rP (rs:List NC):Nat→Nat→Nat→Nat→Nat→Option (Nat×Nat×Nat×Nat)
+ | 0,p,n,r,b=>some (p,n,r,b)
+ | k+1,p,n,r,b=>match gAt rs (Nat.land b 127) with
+  | none=>none
+  | some c=>let v:=Nat.land (Nat.shiftRight b 7) 31;let q:=pl40 p n v c.neg c.mag;let b':=Nat.shiftRight b 12
+   @Bool.casesOn (fun _=>Option (Nat×Nat×Nat×Nat)) c.neg
+    (rP rs k (Nat.add p (Nat.mul q c.mag)) n (Nat.add r (Nat.mul q c.rad)) b')
+    (rP rs k p (Nat.add n (Nat.mul q c.mag)) (Nat.add r (Nat.mul q c.rad)) b')
+def cL (rs:List NC) (b:Nat):Option Nat:=
+ let nS:=Nat.add (Nat.land b 15) 1;let nP:=Nat.land (Nat.shiftRight b 4) 31
+ match rS rs nS 0 0 0 (Nat.shiftRight b 9) with
+ | none=>none
+ | some (p1,n1,r1,b1)=>match rP rs nP p1 n1 r1 b1 with
+  | none=>none | some (p2,n2,r2,b2)=>if ov40 p2 n2 r2 then some b2 else none
+def rT (rs:List NC) (fs:List EF):Nat→Nat→Option Nat
+ | 0,_=>none
+ | f+1,b=>let b1:=Nat.shiftRight b 2;match Nat.land b 3 with
+  | 0=>cL rs b1
+  | 1=>match tAt fs (Nat.land b1 63) with
+   | some (.or x y,fs')=>let pA:=adE x rs fs';match rT pA.1 pA.2 f (Nat.shiftRight b1 6) with | some b3=>let pB:=adE y rs fs';rT pB.1 pB.2 f b3 | none=>none
+   | _=>none
+  | 2=>let v:=Nat.land b1 31;let pK:=rZ (Nat.shiftRight b1 5);let k:=pK.1
+   match rT (eRn (1-k,[(v,1)])::rs) fs f pK.2 with | some b4=>rT (eRn (k,[(v,-1)])::rs) fs f b4 | none=>none
+  | _=>none
+inductive CT where | o (i:Nat) (l r:CT) | k (v:Nat) (z:Int) (l r:CT) | s (b:Nat)
+def rC:CT→List NC→List EF→Bool
+ | .s b,rs,fs=>(rT rs fs 48 b).isSome
+ | .o i l r,rs,fs=>match tAt fs i with
+  | some (.or x y,fs')=>let pA:=adE x rs fs';let pB:=adE y rs fs';rC l pA.1 pA.2&&rC r pB.1 pB.2
+  | _=>false
+ | .k v z l r,rs,fs=>rC l (eRn (1-z,[(v,1)])::rs) fs&&rC r (eRn (z,[(v,-1)])::rs) fs
+def AllF (e:Nat→Int):List F→Prop | []=>True | f::xs=>eF e f∧AllF e xs
+theorem cF1 {e:Nat→Int} {f:F} {xs:List F} (h1:eF e f) (h2:AllF e xs):AllF e (f::xs):=⟨h1,h2⟩
+theorem cF0 {e:Nat→Int}:AllF e []:=trivial
+theorem AllF_app {e:Nat→Int} {a b:List F} (ha:AllF e a) (hb:AllF e b):AllF e (a++b):=by
+ induction a with | nil=>exact hb | cons _ _ ih=>exact ⟨ha.1,ih ha.2⟩
+def okC (xs:List F) (t:CT):Bool:=let p:=adEL xs [] [];rC t p.1 p.2
+section S
+private theorem nae (a b:Nat):Nat.add a b=a+b:=rfl
+private theorem nme (a b:Nat):Nat.mul a b=a*b:=rfl
+private def addL:List Int→List Int→List Int | [],ys=>ys | x::xs,[]=>x::xs | x::xs,y::ys=>(x+y)::addL xs ys
+private def scL (c:Int):List Int→List Int | []=>[] | x::xs=>c*x::scL c xs
+private def uL:Nat→List Int | 0=>[1] | n+1=>0::uL n
+private def dV (e:Nat→Int) (i:Nat):List Int→Int | []=>0 | c::cs=>c*e i+dV e (i+1) cs
+private def dI (e:Nat→Int):List Int→Int | []=>0 | c::cs=>c+dV e 0 cs
+private def evB (B:Int):List Int→Int | []=>0 | c::cs=>c+B*evB B cs
+private def sA:List Int→Nat | []=>0 | c::cs=>c.natAbs+sA cs
+private theorem dV_add (e:Nat→Int):∀ i f g,dV e i (addL f g)=dV e i f+dV e i g
+ | _,[],_=>by simp[addL,dV] | _,_::_,[]=>by simp[addL,dV] | i,x::f,y::g=>by simp only[addL,dV,dV_add e (i+1) f g];ring
+private theorem dI_add (e:Nat→Int):∀ f g,dI e (addL f g)=dI e f+dI e g
+ | [],_=>by simp[addL,dI] | _::_,[]=>by simp[addL,dI] | x::f,y::g=>by simp only[addL,dI,dV_add];ring
+private theorem dV_sc (e:Nat→Int) (c:Int):∀ i f,dV e i (scL c f)=c*dV e i f
+ | _,[]=>by simp[scL,dV] | i,x::f=>by simp only[scL,dV,dV_sc e c (i+1) f];ring
+private theorem dI_sc (e:Nat→Int) (c:Int):∀ f,dI e (scL c f)=c*dI e f
+ | []=>by simp[scL,dI] | x::f=>by simp only[scL,dI,dV_sc];ring
+private theorem evB_add (B:Int):∀ f g,evB B (addL f g)=evB B f+evB B g
+ | [],_=>by simp[addL,evB] | _::_,[]=>by simp[addL,evB] | x::f,y::g=>by simp only[evB,addL,evB_add B f g];ring
+private theorem evB_sc (B c:Int):∀ f,evB B (scL c f)=c*evB B f
+ | []=>by simp[scL,evB] | x::f=>by simp only[scL,evB,evB_sc B c f];ring
+private theorem sA_add:∀ f g,sA (addL f g)≤sA f+sA g
+ | [],_=>by simp[addL,sA] | _::_,[]=>by simp[addL,sA] | x::f,y::g=>by have:=sA_add f g;have:=Int.natAbs_add_le x y;simp only[addL,sA];omega
+private theorem sA_sc (c:Int):∀ f,sA (scL c f)≤c.natAbs*sA f
+ | []=>by simp[scL,sA] | x::f=>by have:=sA_sc c f;simp only[scL,sA,Int.natAbs_mul,Nat.mul_add];omega
+private theorem dV_u (e:Nat→Int):∀ i j,dV e i (uL j)=e (i+j)
+ | i,0=>by simp[uL,dV] | i,j+1=>by simp only[uL,dV,zero_mul,zero_add,dV_u e (i+1) j];congr 1;omega
+private theorem evB_u (B:Int):∀ j,evB B (uL j)=B^j
+ | 0=>by simp[uL,evB] | j+1=>by simp only[uL,evB,zero_add,evB_u B j,pow_succ']
+private theorem sA_u:∀ j,sA (uL j)=1 | 0=>by decide | j+1=>by simp[uL,sA,sA_u j]
+private theorem evB0 (B:Int) (hB:0<B):∀ cs:List Int,(sA cs:Int)<B→evB B cs=0→∀ e i,dV e i cs=0
+ | [],_,_,_,_=>rfl
+ | c::cs,hr,he,e,i=>by
+  simp only[sA,Nat.cast_add] at hr;simp only[evB] at he
+  have ht:evB B cs=0:=by
+   by_contra hn;have h1:1≤|evB B cs|:=Int.one_le_abs hn;have hc:|c|=(c.natAbs:Int):=Int.abs_eq_natAbs c
+   have hm:B≤|B*evB B cs|:=by rw[abs_mul,abs_of_pos hB];exact le_mul_of_one_le_right (le_of_lt hB) h1
+   have hb:B*evB B cs=-c:=by omega
+   rw[hb,abs_neg,hc] at hm;omega
+  have hc0:c=0:=by rw[ht,mul_zero,add_zero] at he;exact he
+  simp only[dV,hc0,zero_mul,zero_add,evB0 B hB cs (by omega) ht e (i+1)]
+private def lL:List (Nat×Int)→List Int | []=>[] | (v,c)::xs=>addL (0::scL c (uL v)) (lL xs)
+private theorem dI_lL (e:Nat→Int):∀ xs,dI e (lL xs)=eL e xs
+ | []=>rfl | (v,c)::xs=>by simp only[lL,dI_add,dI_lL e xs,eL];simp only[dI,dV_sc,dV_u,zero_add]
+private theorem eTs_ok:∀ xs,evB (B40:Int) (lL xs)=((eTs xs).p:Int)-(eTs xs).n∧sA (lL xs)≤(eTs xs).r
+ | []=>⟨by simp[lL,evB,eTs],by simp[lL,sA,eTs]⟩
+ | (v,c)::xs=>by
+  obtain ⟨h1,h2⟩:=eTs_ok xs
+  have hsh:(Nat.shiftLeft 1 (40*Nat.add v 1):Int)=(B40:Int)^(v+1):=by
+   change ((1<<<(40*(v+1)):Nat):Int)=((1099511627776:Nat):Int)^(v+1)
+   rw[Nat.shiftLeft_eq,one_mul];push_cast;have:((1099511627776:Int))=2^40:=by norm_num
+   rw[this,←pow_mul]
+  have htm:evB (B40:Int) (0::scL c (uL v))=((eTm c v).p:Int)-(eTm c v).n∧sA (0::scL c (uL v))≤(eTm c v).r:=by
+   simp only[evB,zero_add,evB_sc,evB_u,sA,Int.natAbs_zero,zero_add]
+   cases c with
+   | ofNat m=>
+    refine ⟨?_,?_⟩
+    ·simp only[eTm,Int.ofNat_eq_natCast,Nat.cast_zero,sub_zero,nme,Nat.cast_mul];rw[hsh,pow_succ'];ring
+    ·have:=sA_sc (Int.ofNat m) (uL v);rw[sA_u] at this;simp only[eTm,Int.ofNat_eq_natCast,Int.natAbs_natCast,mul_one] at this ⊢;exact this
+   | negSucc m=>
+    refine ⟨?_,?_⟩
+    ·simp only[eTm,Int.negSucc_eq,Nat.succ_eq_add_one,Nat.cast_zero,zero_sub,nme,Nat.cast_mul];rw[hsh,pow_succ'];push_cast;ring
+    ·have:=sA_sc (Int.negSucc m) (uL v);rw[sA_u] at this;simp only[eTm,Nat.succ_eq_add_one,mul_one] at this ⊢;exact this
+  refine ⟨?_,?_⟩
+  ·simp only[lL,evB_add,eTs,nae,Nat.cast_add,htm.1,h1];ring
+  ·have:=sA_add (0::scL c (uL v)) (lL xs);simp only[lL,eTs,nae];omega
+private def Gd (e:Nat→Int) (p n r:Nat):Prop:=∃ cs:List Int,dI e cs≤0∧evB (B40:Int) cs=(p:Int)-n∧sA cs≤r
+private def GdC (e:Nat→Int) (c:NC):Prop:=if c.neg then Gd e 0 c.mag c.rad else Gd e c.mag 0 c.rad
+private def eEF (e:Nat→Int):EF→Prop | .le c=>GdC e c | .an a b=>eEF e a∧eEF e b | .or a b=>eEF e a∨eEF e b
+private theorem gd0 (e:Nat→Int):Gd e 0 0 0:=⟨[],by simp[dI,dV],by simp[evB],by simp[sA]⟩
+private theorem gdN3 {e:Nat→Int} {p n r:Nat} (h:Gd e p n r):GdC e (nN3 p n r):=by
+ obtain ⟨cs,hd,he,hr⟩:=h;unfold nN3 GdC;cases hb:Nat.ble n p with
+ | false=>
+  dsimp only;rw[if_pos rfl]
+  have:¬(n≤p):=fun hle=>by rw[Nat.ble_eq.mpr hle] at hb;cases hb
+  exact ⟨cs,hd,by rw[he];change _=0-((n-p:Nat):Int);omega,hr⟩
+ | true=>
+  dsimp only;rw[if_neg Bool.false_ne_true]
+  have:=Nat.ble_eq.mp hb
+  exact ⟨cs,hd,by rw[he];change _=((p-n:Nat):Int)-0;omega,hr⟩
+private theorem gdAdd {e:Nat→Int} {p n r:Nat} {c:NC} (w:Nat) (h1:Gd e p n r) (h2:GdC e c):
+  (c.neg=false→Gd e (Nat.add p (Nat.mul w c.mag)) n (Nat.add r (Nat.mul w c.rad)))∧
+  (c.neg=true→Gd e p (Nat.add n (Nat.mul w c.mag)) (Nat.add r (Nat.mul w c.rad))):=by
+ obtain ⟨c1,hd1,he1,hr1⟩:=h1
+ have st:∀ {p2 n2 r2:Nat},Gd e p2 n2 r2→Gd e (Nat.add p (Nat.mul w p2)) (Nat.add n (Nat.mul w n2)) (Nat.add r (Nat.mul w r2)):=by
+  rintro p2 n2 r2 ⟨c2,hd2,he2,hr2⟩;refine ⟨addL c1 (scL w c2),?_,?_,?_⟩
+  ·rw[dI_add,dI_sc];have hw:(0:Int)≤w:=Int.natCast_nonneg w;nlinarith
+  ·simp only[nae,nme];rw[evB_add,evB_sc,he1,he2];push_cast;ring
+  ·have:=sA_add c1 (scL w c2);have hs:=sA_sc (w:Int) c2;simp only[Int.natAbs_natCast] at hs
+   have:=Nat.mul_le_mul_left w hr2;simp only[nae,nme];omega
+ constructor
+ ·intro hf;unfold GdC at h2;rw[hf,if_neg Bool.false_ne_true] at h2;simpa[nae,nme] using st h2
+ ·intro ht;unfold GdC at h2;rw[ht,if_pos rfl] at h2;simpa[nae,nme] using st h2
+private theorem eRn_ok {e:Nat→Int} {r:R} (hr:eR e r):GdC e (eRn r):=by
+ rcases r with ⟨c,xs⟩;obtain ⟨h1,h2⟩:=eTs_ok xs;unfold eRn;dsimp only
+ cases c with
+ | ofNat m=>
+  apply gdN3;refine ⟨addL [Int.ofNat m] (lL xs),?_,?_,?_⟩
+  ·rw[dI_add,dI_lL];simpa[dI,dV,eR] using hr
+  ·rw[evB_add,h1];simp only[evB,mul_zero,add_zero,nae,Int.ofNat_eq_natCast];push_cast;ring
+  ·have:=sA_add [Int.ofNat m] (lL xs);simp only[sA,Int.ofNat_eq_natCast,Int.natAbs_natCast,add_zero,nae] at this ⊢;omega
+ | negSucc m=>
+  apply gdN3;refine ⟨addL [Int.negSucc m] (lL xs),?_,?_,?_⟩
+  ·rw[dI_add,dI_lL];simpa[dI,dV,eR] using hr
+  ·rw[evB_add,h1];simp only[evB,mul_zero,add_zero,nae,Nat.succ_eq_add_one,Int.negSucc_eq];push_cast;ring
+  ·have:=sA_add [Int.negSucc m] (lL xs);simp only[sA,add_zero,nae,Nat.succ_eq_add_one] at this ⊢
+   have hna:(Int.negSucc m).natAbs=m+1:=rfl;rw[hna] at this;omega
+private theorem eFn_ok {e:Nat→Int}:∀ {f:F},eF e f→eEF e (eFn f)
+ | .le _,h=>eRn_ok h | .and _ _,h=>⟨eFn_ok h.1,eFn_ok h.2⟩ | .or _ _,h=>h.imp eFn_ok eFn_ok
+private theorem ov40_f {e:Nat→Int} {p n r:Nat} (hg:Gd e p n r) (ho:ov40 p n r=true):False:=by
+ obtain ⟨cs,hd,hev,hr⟩:=hg;simp only[ov40,Bool.and_eq_true,Nat.ble_eq,nae,M40] at ho
+ cases cs with
+ | nil=>simp only[evB] at hev;omega
+ | cons c0 tl=>
+  simp only[dI] at hd;simp only[evB] at hev;simp only[sA] at hr
+  have hBp:(0:Int)<(B40:Int):=by decide
+  have ht:evB (B40:Int) tl=0:=by
+   by_contra hn;have h1:1≤|evB (B40:Int) tl|:=Int.one_le_abs hn
+   have hm:(B40:Int)≤|(B40:Int)*evB (B40:Int) tl|:=by rw[abs_mul,abs_of_pos hBp];exact le_mul_of_one_le_right (le_of_lt hBp) h1
+   have hc0:|c0|=(c0.natAbs:Int):=Int.abs_eq_natAbs c0
+   have hd2:(B40:Int)*evB (B40:Int) tl=(p:Int)-n-c0:=by omega
+   rw[hd2] at hm;have htr:|(p:Int)-n-c0|≤|(p:Int)-n|+|c0|:=abs_sub _ _
+   have hpn:|(p:Int)-n|=(p:Int)-n:=abs_of_nonneg (by omega)
+   rw[hpn,hc0] at htr;have hB:(B40:Int)=1099511627776:=rfl;omega
+  have hd0:=evB0 (B40:Int) hBp tl (by have hB:(B40:Int)=1099511627776:=rfl;omega) ht e 0
+  rw[ht,mul_zero,add_zero] at hev;rw[hd0,add_zero] at hd;omega
+private theorem gAtm {α:Type} {xs:List α} {n:Nat} {x:α} (h:gAt xs n=some x):x∈xs:=by
+ induction xs generalizing n with
+ | nil=>simp[gAt] at h
+ | cons y ys ih=>cases n with | zero=>simp[gAt] at h;subst h;exact List.mem_cons_self | succ k=>exact List.mem_cons_of_mem _ (ih h)
+private theorem tAtm {α:Type} {xs:List α} {n:Nat} {y:α} {ys:List α} (h:tAt xs n=some (y,ys)):y∈xs∧∀ z∈ys,z∈xs:=by
+ induction xs generalizing n ys with
+ | nil=>simp[tAt] at h
+ | cons x xs ih=>
+  cases n with
+  | zero=>simp[tAt] at h;rcases h with ⟨rfl,rfl⟩;exact ⟨List.mem_cons_self,fun _ hz=>List.mem_cons_of_mem _ hz⟩
+  | succ k=>
+   simp only[tAt] at h;cases ht:tAt xs k with
+   | none=>rw[ht] at h;cases h
+   | some p=>
+    rw[ht] at h;rcases p with ⟨y',ys'⟩;simp only[Option.some.injEq,Prod.mk.injEq] at h;rcases h with ⟨rfl,rfl⟩
+    obtain ⟨hy,hys⟩:=ih ht
+    exact ⟨List.mem_cons_of_mem _ hy,fun z hz=>by rcases List.mem_cons.mp hz with rfl|hz';exact List.mem_cons_self;exact List.mem_cons_of_mem _ (hys z hz')⟩
+private theorem adEs {e:Nat→Int} {f:EF} {rs:List NC} {fs:List EF}
+  (hf:eEF e f) (hR:∀ c∈rs,GdC e c) (hF:∀ g∈fs,eEF e g):
+  (∀ c∈(adE f rs fs).1,GdC e c)∧(∀ g∈(adE f rs fs).2,eEF e g):=by
+ induction f generalizing rs fs with
+ | le c=>exact ⟨fun _ hx=>by rcases List.mem_cons.mp hx with rfl|hx';exact hf;exact hR _ hx',hF⟩
+ | an a b iha ihb=>obtain ⟨hR1,hF1⟩:=iha hf.1 hR hF;exact ihb hf.2 hR1 hF1
+ | or a b _ _=>exact ⟨hR,fun _ hg=>by rcases List.mem_cons.mp hg with rfl|hg';exact hf;exact hF _ hg'⟩
+private theorem adELs {e:Nat→Int} {xs:List F} {rs:List NC} {fs:List EF}
+  (hX:AllF e xs) (hR:∀ c∈rs,GdC e c) (hF:∀ g∈fs,eEF e g):
+  (∀ c∈(adEL xs rs fs).1,GdC e c)∧(∀ g∈(adEL xs rs fs).2,eEF e g):=by
+ induction xs generalizing rs fs with
+ | nil=>exact ⟨hR,hF⟩
+ | cons f xs ih=>obtain ⟨hR1,hF1⟩:=adEs (eFn_ok hX.1) hR hF;exact ih hX.2 hR1 hF1
+private theorem rSs {e:Nat→Int} {rs:List NC} {k p n r b p' n' r' b':Nat}
+  (hR:∀ c∈rs,GdC e c) (hg:Gd e p n r) (h:rS rs k p n r b=some (p',n',r',b')):Gd e p' n' r':=by
+ induction k generalizing p n r b with
+ | zero=>simp[rS] at h;rcases h with ⟨rfl,rfl,rfl,_⟩;exact hg
+ | succ k ih=>
+  simp only[rS] at h;cases hm:gAt rs (Nat.land b 127) with
+  | none=>rw[hm] at h;cases h
+  | some c=>
+   rw[hm] at h;dsimp only at h;have hc:=gdAdd (rW (Nat.shiftRight b 7)).1 hg (hR c (gAtm hm))
+   cases hn:c.neg <;> rw[hn] at h <;> dsimp only at h
+   ·exact ih (hc.1 hn) h
+   ·exact ih (hc.2 hn) h
+private theorem rPs {e:Nat→Int} {rs:List NC} {k p n r b p' n' r' b':Nat}
+  (hR:∀ c∈rs,GdC e c) (hg:Gd e p n r) (h:rP rs k p n r b=some (p',n',r',b')):Gd e p' n' r':=by
+ induction k generalizing p n r b with
+ | zero=>simp[rP] at h;rcases h with ⟨rfl,rfl,rfl,_⟩;exact hg
+ | succ k ih=>
+  simp only[rP] at h;cases hm:gAt rs (Nat.land b 127) with
+  | none=>rw[hm] at h;cases h
+  | some c=>
+   rw[hm] at h;dsimp only at h;have hc:=gdAdd (pl40 p n (Nat.land (Nat.shiftRight b 7) 31) c.neg c.mag) hg (hR c (gAtm hm))
+   cases hn:c.neg <;> rw[hn] at h <;> dsimp only at h
+   ·have hc':=hc.1 hn;rw[hn] at hc';exact ih hc' h
+   ·have hc':=hc.2 hn;rw[hn] at hc';exact ih hc' h
+private theorem cLs {e:Nat→Int} {rs:List NC} {b b':Nat} (hR:∀ c∈rs,GdC e c) (h:cL rs b=some b'):False:=by
+ dsimp only[cL] at h
+ cases h1:rS rs (Nat.add (Nat.land b 15) 1) 0 0 0 (Nat.shiftRight b 9) with
+ | none=>rw[h1] at h;cases h
+ | some p1=>
+  rw[h1] at h;rcases p1 with ⟨p1,n1,r1,b1⟩;dsimp only at h
+  have hg1:=rSs hR (gd0 e) h1
+  cases h2:rP rs (Nat.land (Nat.shiftRight b 4) 31) p1 n1 r1 b1 with
+  | none=>rw[h2] at h;cases h
+  | some p2=>
+   rw[h2] at h;rcases p2 with ⟨p2,n2,r2,b2⟩;dsimp only at h
+   have hg2:=rPs hR hg1 h2
+   split at h
+   ·rename_i ho;exact ov40_f hg2 ho
+   ·cases h
+private theorem rTs {e:Nat→Int} {f b b':Nat} {rs:List NC} {fs:List EF}
+  (hR:∀ c∈rs,GdC e c) (hF:∀ g∈fs,eEF e g) (h:rT rs fs f b=some b'):False:=by
+ induction f generalizing rs fs b b' with
+ | zero=>simp[rT] at h
+ | succ f ih=>
+  simp only[rT] at h;split at h
+  ·exact cLs hR h
+  ·cases ht:tAt fs (Nat.land (Nat.shiftRight b 2) 63) with
+   | none=>rw[ht] at h;cases h
+   | some pf=>
+    rw[ht] at h;rcases pf with ⟨g,fs'⟩;obtain ⟨hm,hsm⟩:=tAtm ht
+    have hfs':∀ z∈fs',eEF e z:=fun z hz=>hF z (hsm z hz)
+    cases g with
+    | le _=>cases h | an _ _=>cases h
+    | or x y=>
+     dsimp only at h
+     cases hA:rT (adE x rs fs').1 (adE x rs fs').2 f (Nat.shiftRight (Nat.shiftRight b 2) 6) with
+     | none=>rw[hA] at h;cases h
+     | some b3=>
+      rw[hA] at h;rcases hF (.or x y) hm with hx|hy
+      ·obtain ⟨rA,fA⟩:=adEs hx hR hfs';exact ih rA fA hA
+      ·obtain ⟨rB,fB⟩:=adEs hy hR hfs';exact ih rB fB h
+  ·cases hA:rT (eRn (1-(rZ (Nat.shiftRight (Nat.shiftRight b 2) 5)).1,[(Nat.land (Nat.shiftRight b 2) 31,1)])::rs) fs f (rZ (Nat.shiftRight (Nat.shiftRight b 2) 5)).2 with
+   | none=>rw[hA] at h;cases h
+   | some b4=>
+    rw[hA] at h;set v:=Nat.land (Nat.shiftRight b 2) 31;set k:=(rZ (Nat.shiftRight (Nat.shiftRight b 2) 5)).1
+    rcases lt_or_ge (e v) k with hlt|hge
+    ·have hr:GdC e (eRn (1-k,[(v,1)])):=eRn_ok (by simp[eR,eL];omega)
+     exact ih (fun _ h'=>by rcases List.mem_cons.mp h' with rfl|h';exact hr;exact hR _ h') hF hA
+    ·have hr:GdC e (eRn (k,[(v,-1)])):=eRn_ok (by simp[eR,eL];omega)
+     exact ih (fun _ h'=>by rcases List.mem_cons.mp h' with rfl|h';exact hr;exact hR _ h') hF h
+  ·cases h
+private theorem rCs {e:Nat→Int} {t:CT} {rs:List NC} {fs:List EF}
+  (hR:∀ c∈rs,GdC e c) (hF:∀ g∈fs,eEF e g) (h:rC t rs fs=true):False:=by
+ induction t generalizing rs fs with
+ | s b=>
+  dsimp only[rC] at h;cases hr:rT rs fs 48 b with
+  | none=>rw[hr] at h;cases h
+  | some _=>exact rTs hR hF hr
+ | o i l r ihl ihr=>
+  dsimp only[rC] at h;cases ht:tAt fs i with
+  | none=>rw[ht] at h;cases h
+  | some pf=>
+   rw[ht] at h;rcases pf with ⟨g,fs'⟩;obtain ⟨hm,hsm⟩:=tAtm ht
+   have hfs':∀ z∈fs',eEF e z:=fun z hz=>hF z (hsm z hz)
+   cases g with
+   | le _=>cases h | an _ _=>cases h
+   | or x y=>
+    simp only[Bool.and_eq_true] at h
+    rcases hF (.or x y) hm with hx|hy
+    ·obtain ⟨rA,fA⟩:=adEs hx hR hfs';exact ihl rA fA h.1
+    ·obtain ⟨rB,fB⟩:=adEs hy hR hfs';exact ihr rB fB h.2
+ | k v z l r ihl ihr=>
+  simp only[rC,Bool.and_eq_true] at h
+  rcases lt_or_ge (e v) z with hlt|hge
+  ·have hr:GdC e (eRn (1-z,[(v,1)])):=eRn_ok (by simp[eR,eL];omega)
+   exact ihl (fun _ h'=>by rcases List.mem_cons.mp h' with rfl|h';exact hr;exact hR _ h') hF h.1
+  ·have hr:GdC e (eRn (z,[(v,-1)])):=eRn_ok (by simp[eR,eL];omega)
+   exact ihr (fun _ h'=>by rcases List.mem_cons.mp h' with rfl|h';exact hr;exact hR _ h') hF h.2
+end S
+theorem goC {e:Nat→Int} {xs:List F} {t:CT} (hX:AllF e xs) (h:okC xs t=true:=by decide +kernel):False:=by
+ dsimp only[okC] at h
+ obtain ⟨hR,hF⟩:=adELs hX (fun _ hx=>False.elim (List.not_mem_nil hx)) (fun _ hx=>False.elim (List.not_mem_nil hx))
+ exact rCs hR hF h
+end _LTx
+namespace _LTx
+def E (i v k r e w g a D ca H d pe pg pt pd g4 gp h7:Int):Nat→Int|0=>i|1=>v|2=>k|3=>r|4=>e|5=>w|6=>g|7=>a|8=>D|9=>ca|10=>H|11=>d|12=>pe|13=>pg|14=>pt|15=>pd|16=>g4|17=>gp| _=>h7
+def stF:List F:=[L (0,[(0,-1)]),L (0,[(1,-1)]),L (-1,[(0,1),(1,1)]),L (0,[(4,-1)]),L (-1,[(4,1)]),L (0,[(3,-1)]),L (0,[(0,-1),(2,-1)]),L (0,[(0,-3),(1,4),(2,-2),(5,1)]),L (0,[(7,-1)])]
+def b0F:List F:=[A (L (0,[(6,1)])) (L (0,[(6,-1)])),L (0,[(0,-1),(3,-1),(5,1)]),O (L (0,[(5,-1)])) (L (0,[(2,-1),(5,-1)])),O (L (0,[(1,1)])) (A (L (2,[(3,-1)])) (L (0,[(5,1)]))),O (L (0,[(1,1)])) (O (L (0,[(5,-1)])) (L (1,[(2,-1),(5,-1)]))),O (L (0,[(0,1),(1,1)])) (A (L (0,[(4,1)])) (L (0,[(4,-1)]))),O (L (0,[(3,1)])) (O (L (2,[(3,-1)])) (O (L (0,[(5,1)])) (O (L (2,[(5,-1)])) (L (-1,[(2,1)]))))),A (L (0,[(3,1),(4,-1),(12,-2)])) (L (0,[(3,-1),(4,1),(12,2)]))]
+def b3F:List F:=[A (L (0,[(3,1),(5,1),(6,-2),(7,-1)])) (L (0,[(3,-1),(5,-1),(6,2),(7,1)])),L (0,[(0,-1),(1,4),(3,-2),(5,1)]),L (-2,[(0,-5),(3,-4),(4,2),(5,5),(6,-4)]),O (L (0,[(1,1)])) (A (L (-1,[(4,1)])) (L (1,[(4,-1)]))),O (L (0,[(1,1)])) (A (L (-1,[(7,1)])) (L (1,[(7,-1)]))),A (L (0,[(3,1),(4,-1),(12,-2)])) (L (0,[(3,-1),(4,1),(12,2)]))]
+def posF:F:=L (0,[(9,-1)])
+def flrF:F:=L (-34,[(0,-31),(2,8),(5,-4),(9,-1)])
+def rare9F:F:=O (L (-1,[(2,1)])) (O (L (1,[(3,-1)])) (O (L (1,[(5,1)])) (O (L (1,[(5,-1)])) (O (L (1,[(0,-1)])) (O (L (1,[(1,-1)])) (A (L (4,[(9,-1)])) (L (-43,[(2,20),(9,-1)]))))))))
+def low9F:F:=O (L (-5,[(2,1)])) (O (L (1,[(3,-1)])) (O (L (0,[(5,1)])) (O (L (2,[(5,-1)])) (O (L (0,[(0,1)])) (L (-54,[(2,20),(9,-1)]))))))
+def oddF:F:=O (L (0,[(8,-1)])) (A (L (-1,[(14,1),(18,-2)])) (L (1,[(14,-1),(18,2)])))
+def vrF:F:=O (L (0,[(1,1)])) (L (2,[(3,-1)]))
+def veF:F:=O (L (0,[(1,1)])) (A (L (-1,[(4,1)])) (L (1,[(4,-1)])))
+def knF:F:=A (L (0,[(2,1),(3,-1),(5,1)])) (L (0,[(2,-1),(3,1),(5,-1)]))
+def lhF:F:=L (16,[(10,-1)])
+def hi9F:F:=O (A (L (0,[(2,1),(3,-1),(5,1)])) (L (0,[(2,-1),(3,1),(5,-1)]))) (O (L (0,[(2,1),(3,-1),(5,1),(10,1)])) (L (0,[(2,-1),(3,1),(5,-1),(10,1)])))
+def gsF:F:=O (A (L (0,[(6,1),(10,-8)])) (L (0,[(6,-1),(10,8)]))) (L (0,[(6,-1),(10,16)]))
+def tsF:F:=O (L (0,[(11,-1)])) (O (L (0,[(2,1),(3,-1),(5,1),(10,-9)])) (L (0,[(2,-1),(3,1),(5,-1),(10,11)])))
+def movSF:F:=O (L (0,[(11,-1)])) (O (L (0,[(2,1),(3,-1),(5,1),(10,3)])) (O (L (0,[(2,-1),(3,1),(5,-1),(10,3)])) (O (A (L (0,[(2,1),(3,-1),(5,1),(10,-1)])) (L (0,[(2,-1),(3,1),(5,-1),(10,1)]))) (A (L (0,[(2,1),(3,-1),(5,1),(10,1)])) (L (0,[(2,-1),(3,1),(5,-1),(10,-1)]))))))
+def movCF (c:Int):F:=O (L (0,[(8,-1)])) (O (L (3*c,[(2,1),(3,-1),(5,1)])) (O (L (3*c,[(2,-1),(3,1),(5,-1)])) (O (A (L (-c,[(2,1),(3,-1),(5,1)])) (L (c,[(2,-1),(3,1),(5,-1)]))) (A (L (c,[(2,1),(3,-1),(5,1)])) (L (-c,[(2,-1),(3,1),(5,-1)]))))))
+def zlCF (c:Int):F:=O (L (0,[(2,-1),(3,1),(5,-1),(8,-c)])) (L (0,[(2,1),(3,-1),(5,1),(8,-c)]))
+def zlSF:F:=O (L (0,[(2,-1),(3,1),(5,-1),(11,-1)])) (L (0,[(2,1),(3,-1),(5,1),(11,-1)]))
+section
+variable {i v k r e w g a D ca H d pe pg pt pd g4 gp h7:Int}
+theorem stH (ii:0≤ i) (vn:0≤v) (iv:i+v≤1) (en:0≤e) (eu:e≤1) (rn:0≤r) (ki: -i≤k) (so:4*v-3*i≤2*k-w) (an:0≤a):AllF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) stF:=by simp only[AllF,stF,eF,eR,eL,E];exact ⟨(by clear * - ii; omega),⟨(by clear * - vn; omega),⟨(by clear * - iv; omega),⟨(by clear * - en; omega),⟨(by clear * - eu; omega),⟨(by clear * - rn; omega),⟨(by clear * - ki; omega),⟨(by clear * - so; omega),⟨(by clear * - an; omega),trivial⟩⟩⟩⟩⟩⟩⟩⟩⟩
+theorem b0H (g0:g=0) (wi:w≤r+i) (zero75:0≤w∨-w≤k) (vz75:v≤0∨2≤r∧w≤0) (vt75:v≤0∨0≤w∨1-w≤k) (nd75:i+v≤0∨e=0) (sh75:r≤0∨2≤r∨w≤0∨2≤w∨k≤1) (pee:r-e=2*pe):AllF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) b0F:=by simp only[AllF,b0F,eF,eR,eL,E];exact ⟨⟨(by clear * - g0; omega),(by clear * - g0; omega)⟩,⟨(by clear * - wi; omega),⟨(zero75.imp (fun z=>(by clear * - z; omega)) (fun z=>(by clear * - z; omega))),⟨(vz75.imp (fun z=>(by clear * - z; omega)) (fun z=>⟨(by clear * - z; omega),(by clear * - z; omega)⟩)),⟨(vt75.imp (fun z=>(by clear * - z; omega)) (fun z=>(z.imp (fun z=>(by clear * - z; omega)) (fun z=>(by clear * - z; omega))))),⟨(nd75.imp (fun z=>(by clear * - z; omega)) (fun z=>⟨(by clear * - z; omega),(by clear * - z; omega)⟩)),⟨(sh75.imp (fun z=>(by clear * - z; omega)) (fun z=>(z.imp (fun z=>(by clear * - z; omega)) (fun z=>(z.imp (fun z=>(by clear * - z; omega)) (fun z=>(z.imp (fun z=>(by clear * - z; omega)) (fun z=>(by clear * - z; omega))))))))),⟨⟨(by clear * - pee; omega),(by clear * - pee; omega)⟩,trivial⟩⟩⟩⟩⟩⟩⟩⟩
+theorem b3H (wm:w=2*g+a-r) (wv:w≤2*r+i-4*v) (wp:5*w≤4*g+4*r-2*e+5*i+2) (ve75:v≤0∨e=1) (va75:v≤0∨a=1) (pee:r-e=2*pe):AllF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) b3F:=by simp only[AllF,b3F,eF,eR,eL,E];exact ⟨⟨(by clear * - wm; omega),(by clear * - wm; omega)⟩,⟨(by clear * - wv; omega),⟨(by clear * - wp; omega),⟨(ve75.imp (fun z=>(by clear * - z; omega)) (fun z=>⟨(by clear * - z; omega),(by clear * - z; omega)⟩)),⟨(va75.imp (fun z=>(by clear * - z; omega)) (fun z=>⟨(by clear * - z; omega),(by clear * - z; omega)⟩)),⟨⟨(by clear * - pee; omega),(by clear * - pee; omega)⟩,trivial⟩⟩⟩⟩⟩⟩
+theorem posH (h:0≤ca):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) posF:=by simp only[posF,eF,eR,eL,E];omega
+theorem flrH (h:8*k-4*w-34-31*i≤ca):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) flrF:=by simp only[flrF,eF,eR,eL,E];omega
+theorem lhH (h:16≤H):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) lhF:=by simp only[lhF,eF,eR,eL,E];omega
+theorem knH (h:k=r-w):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) knF:=by simp only[knF,eF,eR,eL,E];exact ⟨by omega,by omega⟩
+theorem veH (h:v≤0∨e=1):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) veF:=by simp only[veF,eF,eR,eL,E];exact h.imp (fun z=>by omega) (fun z=>⟨by omega,by omega⟩)
+theorem vrH (h:v≤0∨2≤r):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) vrF:=by simp only[vrF,eF,eR,eL,E];exact h.imp (fun z=>by omega) (fun z=>by omega)
+theorem mkL (r0:R) (h:eR (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) r0):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) (L r0):=h
+theorem mkE (r1 r2:R) (h:eR (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) r1∧eR (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) r2):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) (A (L r1) (L r2)):=h
+theorem movCH {c:Int} (h:0≤D∨k-r+w≤-3*c∨3*c≤k-r+w∨k-r+w=c∨k-r+w=-c):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) (movCF c):=by
+ simp only[movCF,eF,eR,eL,E];rcases h with z|z|z|z|z
+ ·exact .inl (by omega)
+ ·exact .inr (.inl (by omega))
+ ·exact .inr (.inr (.inl (by omega)))
+ ·exact .inr (.inr (.inr (.inl ⟨by omega,by omega⟩)))
+ ·exact .inr (.inr (.inr (.inr ⟨by omega,by omega⟩)))
+theorem movSH (h:0≤d∨k-r+w≤-3*H∨3*H≤k-r+w∨k-r+w=H∨k-r+w=-H):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) movSF:=by
+ simp only[movSF,eF,eR,eL,E];rcases h with z|z|z|z|z
+ ·exact .inl (by omega)
+ ·exact .inr (.inl (by omega))
+ ·exact .inr (.inr (.inl (by omega)))
+ ·exact .inr (.inr (.inr (.inl ⟨by omega,by omega⟩)))
+ ·exact .inr (.inr (.inr (.inr ⟨by omega,by omega⟩)))
+theorem zlCH {c:Int} (h:-(k-r+w)≤c*D∨k-r+w≤c*D):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) (zlCF c):=by
+ simp only[zlCF,eF,eR,eL,E,neg_mul];exact h.imp (fun z=>by omega) (fun z=>by omega)
+theorem zlSH (h:-(k-r+w)≤d∨k-r+w≤d):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) zlSF:=by
+ simp only[zlSF,eF,eR,eL,E];exact h.imp (fun z=>by omega) (fun z=>by omega)
+theorem oddH (h:0≤D∨pt=2*h7+1):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) oddF:=by
+ simp only[oddF,eF,eR,eL,E];exact h.imp (fun z=>by omega) (fun z=>⟨by omega,by omega⟩)
+theorem rare9H (h:k≤1∨1≤r∨w≤ -1∨1≤w∨1≤ i∨1≤v∨4≤ca∧20*k-43≤ca):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) rare9F:=by
+ simp only[rare9F,eF,eR,eL,E];rcases h with z|z|z|z|z|z|⟨z1,z2⟩
+ ·exact .inl (by omega)
+ ·exact .inr (.inl (by omega))
+ ·exact .inr (.inr (.inl (by omega)))
+ ·exact .inr (.inr (.inr (.inl (by omega))))
+ ·exact .inr (.inr (.inr (.inr (.inl (by omega)))))
+ ·exact .inr (.inr (.inr (.inr (.inr (.inl (by omega))))))
+ ·exact .inr (.inr (.inr (.inr (.inr (.inr ⟨by omega,by omega⟩)))))
+theorem low9H (h:k≤5∨1≤r∨w≤0∨2≤w∨i≤0∨20*k-54≤ca):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) low9F:=by
+ simp only[low9F,eF,eR,eL,E];rcases h with z|z|z|z|z|z
+ ·exact .inl (by omega)
+ ·exact .inr (.inl (by omega))
+ ·exact .inr (.inr (.inl (by omega)))
+ ·exact .inr (.inr (.inr (.inl (by omega))))
+ ·exact .inr (.inr (.inr (.inr (.inl (by omega)))))
+ ·exact .inr (.inr (.inr (.inr (.inr (by omega)))))
+theorem hi9H (h:k-r+w=0∨k-r+w≤-H∨H≤k-r+w):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) hi9F:=by
+ simp only[hi9F,eF,eR,eL,E];rcases h with z|z|z
+ ·exact .inl ⟨by omega,by omega⟩
+ ·exact .inr (.inl (by omega))
+ ·exact .inr (.inr (by omega))
+theorem gsH (h:g=8*H∨16*H≤g):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) gsF:=by
+ simp only[gsF,eF,eR,eL,E];exact h.imp (fun z=>⟨by omega,by omega⟩) (fun z=>by omega)
+theorem tsH (h:0≤d∨k-r+w≤9*H∨11*H≤k-r+w):eF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) tsF:=by
+ simp only[tsF,eF,eR,eL,E];rcases h with z|z|z
+ ·exact .inl (by omega)
+ ·exact .inr (.inl (by omega))
+ ·exact .inr (.inr (by omega))
+theorem goE (i v k r e w g a D ca H d pe pg pt pd g4 gp h7:Int) {xs:List F} (hX:AllF (E i v k r e w g a D ca H d pe pg pt pd g4 gp h7) xs) (t:CT) (ok:okC xs t=true:=by decide +kernel):False:=goC hX ok
+end
+end _LTx
+theorem longRate77x9x196good {j l:ℕ} (lj:l+3≤j) (hl:l=2) : longRate77x9x196.Good72 0 j l := by
  refine ⟨by decide,by decide,by decide,?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  have power75:(2:ℤ)^l=4:=by rw[hl];decide
@@ -6834,376 +4584,63 @@ theorem longRate77x9x196good {j l:ℕ} (lj:l+3<=j) (hl:l=2) : longRate77x9x196.G
  have cs:=ft.cases
  have an:=ft.an
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so₀⟩:=ft.st
- have so:4*v-3*i<=2*k-w:=by clear * - so₀ bn;omega
+ have so:4*v-3*i≤2*k-w:=by clear * - so₀ bn;omega
  simp only[power75,cond_true] at lo gg tt ng cs
- have mov:0<=D \/ k-r+w<= -3*4 \/ 3*4<=k-r+w \/ k-r+w=4 \/ k-r+w= -4:=by
-  by_cases hd:0<=D
-  .exact Or.inl hd
+ have mov:0≤D ∨ k-r+w≤ -3*4 ∨ 3*4≤k-r+w ∨ k-r+w=4 ∨ k-r+w= -4:=by
+  by_cases hd:0≤D
+  ·exact Or.inl hd
   exact Or.inr (ng (by omega)).1
  obtain ⟨pg,pge⟩:=gg
  obtain ⟨pt,pte⟩:=tt
  obtain ⟨pe,pee⟩:=Int.dvd_of_emod_eq_zero er
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have zero75:0<=w \/ -w<=k:=by clear * - zero;omega
-  have vz75:v<=0 \/ 2<=r /\ w<=0:=by clear * - z3 ii iv;omega
-  have vt75:v<=0 \/ 0<=w \/ 1-w<=k:=by clear * - z3 ii iv;omega
+ ·have zero75:0≤w ∨ -w≤k:=by clear * - zero;omega
+  have vz75:v≤0 ∨ 2≤r ∧ w≤0:=by clear * - z3 ii iv;omega
+  have vt75:v≤0 ∨ 0≤w ∨ 1-w≤k:=by clear * - z3 ii iv;omega
   have nd:=node g0
-  have nd75:i+v<=0 \/ e=0:=by clear * - nd ii vn iv;omega
+  have nd75:i+v≤0 ∨ e=0:=by clear * - nd ii vn iv;omega
   have sh:=sharp g0
-  have sh75:r<=0 \/ 2<=r \/ w<=0 \/ 2<=w \/ k<=1:=by clear * - sh;omega
+  have sh75:r≤0 ∨ 2≤r ∨ w≤0 ∨ 2≤w ∨ k≤1:=by clear * - sh;omega
   have gp:¬0<g:=by clear * - g0;omega
-  suffices answer:0<=60*k+60*r-29*e-12*w-58*g+72*i-240*v+60*(4*D) by
+  suffices answer:0≤60*k+60*r-29*e-12*w-58*g+72*i-240*v+60*(4*D) by
    simp only[ueU.value,longRate77x9x196,power75,if_neg gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(60*k+60*r-29*e-12*w-58*g+72*i-240*v+60*(4*D)):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge e (1:ℤ)
-  .obtain zz1|zz1:=lt_or_ge pe (2:ℤ)
-   .obtain zz2|zz2:=lt_or_ge k (2:ℤ)
-    .obtain zero75|zero75:=zero75
-     .obtain mov|mov|mov|mov|mov:=mov
-      .obtain vz75|vz75:=vz75
-       .linarith only[bad,g0,ki,mov,rn,so,vz75,zz0]
-       .linarith only[bad,g0,ii,iv,mov,so,vz75,zero75,zz0]
-      .linarith only[bad,g0,iv,lo,mov,so,vn,zero75,zz0]
-      .linarith only[iv,mov,vn,wi,zz2]
-      .linarith only[iv,mov,vn,wi,zz2]
-      .linarith only[iv,ki,mov,pee,vn,zero75,zz0,zz1]
-     .obtain mov|mov|mov|mov|mov:=mov
-      .obtain vz75|vz75:=vz75
-       .linarith only[bad,g0,ki,mov,rn,so,vz75,zz0]
-       .obtain vt75|vt75|vt75:=vt75
-        .linarith only[bad,g0,ki,mov,rn,so,vt75,zz0]
-        .linarith only[bad,g0,iv,mov,so,vt75,vz75,zz0,zz2]
-        .linarith only[bad,g0,iv,mov,so,vt75,vz75,zz0,zz2]
-      .linarith only[bad,g0,iv,lo,mov,so,zero75,zz0,zz2]
-      .linarith only[iv,mov,vn,wi,zz2]
-      .linarith only[iv,mov,vn,wi,zz2]
-      .linarith only[mov,pee,zero75,zz0,zz1]
-    .obtain zero75|zero75:=zero75
-     .obtain vz75|vz75:=vz75
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,g0,ki,mov,rn,so,vz75,zz0]
-       .linarith only[bad,g0,ii,lo,mov,vz75,zero75,zz0,zz2]
-       .linarith only[bad,g0,lo,mov,rn,vz75,wi,zz0]
-       .linarith only[bad,g0,lo,mov,rn,vz75,wi,zz0]
-       .linarith only[bad,g0,ii,lo,mov,vz75,zero75,zz0,zz2]
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,g0,ii,iv,mov,vz75,zz0,zz2]
-       .linarith only[bad,g0,ii,iv,lo,mov,zero75,zz0,zz2]
-       .linarith only[bad,g0,ii,iv,lo,mov,vz75,zz0]
-       .linarith only[bad,g0,ii,iv,lo,mov,vz75,zz0]
-       .linarith only[bad,g0,ii,iv,lo,mov,zero75,zz0,zz2]
-     .obtain vz75|vz75:=vz75
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,g0,ii,mov,rn,vz75,wi,zz0,zz2]
-       .linarith only[bad,g0,ii,lo,mov,vz75,zero75,zz0,zz2]
-       .linarith only[bad,g0,lo,mov,rn,vz75,wi,zz0]
-       .linarith only[bad,g0,lo,mov,rn,vz75,wi,zz0]
-       .linarith only[bad,g0,ii,lo,mov,vz75,zero75,zz0,zz2]
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,g0,ii,iv,mov,vz75,zz0,zz2]
-       .linarith only[mov,pee,zero75,zz0,zz1]
-       .linarith only[bad,g0,ii,iv,lo,mov,vz75,zz0]
-       .linarith only[bad,g0,ii,iv,lo,mov,vz75,zz0]
-       .linarith only[mov,pee,zero75,zz0,zz1]
-   .obtain zz2|zz2:=lt_or_ge pe (3:ℤ)
-    .obtain zz3|zz3:=lt_or_ge i (1:ℤ)
-     .obtain vz75|vz75:=vz75
-      .linarith only[bad,en,g0,ki,lo,pee,so,vz75,zz1]
-      .obtain vt75|vt75|vt75:=vt75
-       .linarith only[bad,en,g0,ki,lo,pee,so,vt75,zz1]
-       .obtain zl|zl:=zl
-        .linarith only[bad,en,g0,ii,iv,pee,vz75,zl,zz1]
-        .linarith only[bad,g0,so,vt75,zl,zz0,zz3]
-       .obtain mov|mov|mov|mov|mov:=mov
-        .linarith only[bad,en,g0,ii,iv,ki,mov,pee,vz75,zz1]
-        .linarith only[mov,pee,vt75,zz0,zz2]
-        .linarith only[bad,en,g0,ii,iv,lo,mov,pee,vz75,zz1]
-        .linarith only[bad,en,g0,ii,iv,lo,mov,pee,vz75,zz1]
-        .linarith only[mov,pee,vt75,zz0,zz2]
-     .linarith only[bad,en,g0,iv,ki,lo,pee,so,zz1,zz3]
-    .obtain vz75|vz75:=vz75
-     .linarith only[bad,en,g0,ki,lo,pee,so,vz75,zz1]
-     .obtain vt75|vt75|vt75:=vt75
-      .linarith only[bad,en,g0,ki,lo,pee,so,vt75,zz1]
-      .linarith only[bad,en,g0,ii,iv,lo,pee,so,vt75,zz2]
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,en,g0,ii,iv,ki,mov,pee,vz75,zz1]
-       .linarith only[bad,g0,ii,iv,lo,mov,so,vt75,zz0]
-       .linarith only[bad,en,g0,ii,iv,lo,mov,pee,so,zz2]
-       .linarith only[bad,en,g0,ii,iv,lo,mov,pee,so,zz2]
-       .linarith only[bad,en,g0,ii,iv,lo,mov,pee,so,zz2]
-  .obtain zz1|zz1:=lt_or_ge pe (0:ℤ)
-   .linarith only[eu,pee,rn,zz1]
-   .obtain zz2|zz2:=lt_or_ge pe (2:ℤ)
-    .obtain nd75|nd75:=nd75
-     .obtain zero75|zero75:=zero75
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,g0,ii,ki,mov,nd75,pee,so,zz0,zz1]
-       .linarith only[bad,eu,g0,ii,ki,lo,mov,nd75,zero75]
-       .linarith only[bad,g0,ii,lo,mov,nd75,pee,wi,zz0,zz1]
-       .linarith only[bad,g0,ii,lo,mov,nd75,pee,wi,zz0,zz1]
-       .linarith only[eu,ki,mov,nd75,pee,vn,zero75,zz2]
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,g0,ii,ki,mov,nd75,pee,so,zz0,zz1]
-       .linarith only[bad,eu,g0,ii,ki,lo,mov,nd75,zero75]
-       .linarith only[bad,g0,ii,lo,mov,nd75,pee,wi,zz0,zz1]
-       .linarith only[bad,g0,ii,lo,mov,nd75,pee,wi,zz0,zz1]
-       .linarith only[eu,mov,pee,zero75,zz2]
-     .linarith only[nd75,zz0]
-    .obtain nd75|nd75:=nd75
-     .linarith only[bad,g0,ii,ki,lo,nd75,pee,so,zz0,zz2]
-     .linarith only[nd75,zz0]
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (4) (4*D) pe pg pt 0 0 0 0 (_LTx.cF1 (_LTx.mkL (1,[(0,72),(1,-240),(2,60),(3,60),(4,-29),(5,-12),(6,-58),(8,240)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkL (-4,[(8,-4)]) (by clear * - lo;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.movCH mov) (_LTx.cF1 (_LTx.zlCH zl) (_LTx.AllF_app (_LTx.stH ii vn iv en eu rn ki so an) (_LTx.b0H g0 wi zero75 vz75 vt75 nd75 sh75 pee)))))) (.k 4 1 (.k 12 2 (.k 2 2 (.s 0x205604187282012001240225102060040004244040a1c408008000848081140902184a098c006768b2ca1c40109310528e20730c18240374a00b2e710a0024c43881cc3060900d9a852cb9c40110f08028e20730c190403173801221a10051840a61431c8022a700345424804443481581061ca0804e0049008944081801000109101028710200200024086128261220205022163002880004a0c818050248434c2c60500859000868401461029850c72008a9c00d1511) (.s 0x2076061892840120040e61882c50430620002a1262e80004818c2d054a046084000502485900009033028c4141801000128120630b182104014092400164002240c20850661682a3020281042c80081863cc2d054a0002420858e0009028c718520a1400040408a9c00120510328230a414180013081154000231c02651040a6142068001022a800443481ca10c3105841460405424c5d0010398620b1410c188000a8498ba000120630b415281182100014092164000240c50661682a2083000281242c80004a04818c2c608410050249000590008903141985a0a8820c080a0410b20020618f30b415280009082163800240a31c6148285000101022a70004814a08c2905040c60004c2045500008868409461029850c72000a9c0110d11)) (.s 0xa8499471093028c418620b2a005d0200a8499471093028c418620b2a005d020080a049146908b020c3985a0aaa0059020094080a049103185a0a8c006d1a2c71004a08844c2c05043981461c24900059200894000984888610818520a3018c30aa400110d08028c21030a414604186154001221610051441c610824c04308268003400042c23ca28838c210498086104d201043030c51410090030d4172832136071891000160941848002c0c30641061882c50420002a1262e9000481d814624a0400800094110918600a887b030c4049a000ba401120730c28100410e40017300618504424c0c31080002a1262e8003404438200a34844c2d05581461c590004886040145907984a09b018c28a2000d102332)) (.s 0x81004200088858401451019842093008c209a400520401080420c083105040240081981461cc2d054050a2440020c592000902b020c318520a0099440800410aa400120f01310d28130a414180082154000202621a10451840a614c0830c8002a9004484024c00c439810620a0804e01033028c3985a0a80a1448800418b2400120560418630a414013288100082154800241e50261482802621a3001042a8000404c434208a30814c2981061900055200886829191058c5300018c0032))
  have gp:0<g:=by clear * - ge;omega
- have upp:32<=g:=by clear * - gp pge;omega
- have ve75:v<=0 \/ e=1:=by clear * - ii iv ve;omega
+ have upp:32≤g:=by clear * - gp pge;omega
+ have ve75:v≤0 ∨ e=1:=by clear * - ii iv ve;omega
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .suffices answer:0<=60*k+60*r-29*e-12*w-58*g+72*i-240*v+60*(4*D) by
+ ·suffices answer:0≤60*k+60*r-29*e-12*w-58*g+72*i-240*v+60*(4*D) by
    simp only[ueU.value,longRate77x9x196,power75,if_pos gp]
    linarith only[answer]
   by_contra! hn
-  have bad:0<=-1-(60*k+60*r-29*e-12*w-58*g+72*i-240*v+60*(4*D)):=by clear * - hn;omega
+  have bad:0≤-1-(60*k+60*r-29*e-12*w-58*g+72*i-240*v+60*(4*D)):=by clear * - hn;omega
   obtain far|far:=far
-  .linarith only[bad,eu,far,gr,ii,iv,lo,so,upp]
-  .linarith only[bad,eu,far,ii,iv,ki,lo,so,upp]
- .have vr75:v<=0 \/ 2<=r:=by clear * - ii iv vr;omega
-  have dn75:0<=D:=by clear * - mov kn;omega
+  ·linarith only[bad,eu,far,gr,ii,iv,lo,so,upp]
+  ·linarith only[bad,eu,far,ii,iv,ki,lo,so,upp]
+ ·have vr75:v≤0 ∨ 2≤r:=by clear * - ii iv vr;omega
+  have dn75:0≤D:=by clear * - mov kn;omega
   let gd43:=8*pg-D
   have gde43:4*gd43=g-4*D:=by unfold gd43;clear * - pge;omega
   let gap43:=pe-2*gd43
   have eq43:2*gap43=r-g+4*D-e:=by unfold gap43;clear * - pee gde43;omega
-  suffices answer:0<=60*k+60*r-29*e-12*w-58*g+72*i-240*v+60*(4*D) by
+  suffices answer:0≤60*k+60*r-29*e-12*w-58*g+72*i-240*v+60*(4*D) by
    simp only[ueU.value,longRate77x9x196,power75,if_pos gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(60*k+60*r-29*e-12*w-58*g+72*i-240*v+60*(4*D)):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge i (1:ℤ)
-  .obtain zz1|zz1:=lt_or_ge v (1:ℤ)
-   .linarith only[bad,eu,kn,lg,rn,so,upp,zz0,zz1]
-   .obtain zz2|zz2:=lt_or_ge gap43 (0:ℤ)
-    .linarith only[eq43,eu,lg,zz0,zz2]
-    .obtain zz3|zz3:=lt_or_ge gd43 (1:ℤ)
-     .obtain vr75|vr75:=vr75
-      .linarith only[vr75,zz1]
-      .linarith only[bad,eu,gde43,ii,iv,kn,so,upp,vr75,zz3]
-     .obtain ve75|ve75:=ve75
-      .linarith only[ve75,zz1]
-      .linarith only[bad,eq43,gde43,ii,iv,kn,so,upp,ve75,zz2,zz3]
-  .obtain zz1|zz1:=lt_or_ge gd43 (1:ℤ)
-   .linarith only[bad,eu,gde43,iv,kn,rn,so,upp,zz0,zz1]
-   .linarith only[bad,eu,gde43,iv,kn,lg,so,upp,zz0,zz1]
- .have va75:v<=0 \/ a=1:=by clear * - ii iv va;omega
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (4) (4*D) pe pg pt 0 gd43 gap43 0 (_LTx.cF1 (_LTx.mkL (1,[(0,72),(1,-240),(2,60),(3,60),(4,-29),(5,-12),(6,-58),(8,240)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkE (0,[(3,-1),(4,1),(6,1),(8,-4),(17,2)]) (0,[(3,1),(4,-1),(6,-1),(8,4),(17,-2)]) (by clear * - eq43;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.mkE (0,[(6,-1),(8,4),(16,4)]) (0,[(6,1),(8,-4),(16,-4)]) (by clear * - gde43;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.knH kn) (_LTx.cF1 (_LTx.mkL (0,[(0,-1),(3,-1),(6,1),(8,-4)]) (by clear * - lg;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkL (32,[(6,-1)]) (by clear * - upp;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.veH ve75) (_LTx.cF1 (_LTx.vrH vr75) (_LTx.stH ii vn iv en eu rn ki so an))))))))) (.s 0x8441418c6c002061032a4011626720004220a0c614c2c81a00103d51a26810508038230a1c64480200a20d05952808f17410106001001403422ca18600c388260050495202c81020c0020008a1103801206c400910004618500108028330b20640c546899c4106102)
+ ·have va75:v≤0 ∨ a=1:=by clear * - ii iv va;omega
   let half75:=pt/2
-  have odd75:0<=D \/ pt=2*half75+1:=by
-   by_cases hd:0<=D
-   .exact Or.inl hd
+  have odd75:0≤D ∨ pt=2*half75+1:=by
+   by_cases hd:0≤D
+   ·exact Or.inl hd
    obtain ⟨zz75,hz75⟩:=(ng (by omega)).2
    unfold half75;clear * - hz75 pte;omega
-  suffices answer:0<=60*k+60*r-29*e-12*w-58*g+72*i-240*v+60*(4*D) by
+  suffices answer:0≤60*k+60*r-29*e-12*w-58*g+72*i-240*v+60*(4*D) by
    simp only[ueU.value,longRate77x9x196,power75,if_pos gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(60*k+60*r-29*e-12*w-58*g+72*i-240*v+60*(4*D)):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge pe (13:ℤ)
-  .obtain zz1|zz1:=lt_or_ge D (0:ℤ)
-   .obtain zz2|zz2:=lt_or_ge pt (10:ℤ)
-    .obtain zz3|zz3:=lt_or_ge pe (12:ℤ)
-     .linarith only[an,eu,iv,pee,pte,so,upp,vn,wm,zz2,zz3]
-     .obtain va75|va75:=va75
-      .linarith only[an,bad,eu,iv,lo,pee,pte,so,va75,wm,zz2,zz3]
-      .linarith only[bad,eu,iv,lo,pee,pte,so,upp,va75,wm,zz0,zz2]
-    .obtain zz3|zz3:=lt_or_ge pe (12:ℤ)
-     .obtain zz4|zz4:=lt_or_ge half75 (5:ℤ)
-      .obtain odd75|odd75:=odd75
-       .linarith only[odd75,zz1]
-       .linarith only[odd75,zz2,zz4]
-      .obtain zz5|zz5:=lt_or_ge k (22:ℤ)
-       .obtain zz6|zz6:=lt_or_ge pe (11:ℤ)
-        .obtain odd75|odd75:=odd75
-         .linarith only[odd75,zz1]
-         .linarith only[eu,iv,odd75,pee,pte,vn,wv,zz4,zz5,zz6]
-        .obtain zz7|zz7:=lt_or_ge pg (2:ℤ)
-         .obtain odd75|odd75:=odd75
-          .linarith only[odd75,zz1]
-          .linarith only[bad,en,iv,lo,odd75,pee,pge,pte,so,zz4,zz5,zz6,zz7]
-         .linarith only[an,eu,iv,pee,pge,so,vn,wm,zz3,zz5,zz7]
-       .obtain zz6|zz6:=lt_or_ge pt (12:ℤ)
-        .obtain zz7|zz7:=lt_or_ge pg (2:ℤ)
-         .obtain zz8|zz8:=lt_or_ge v (1:ℤ)
-          .obtain odd75|odd75:=odd75
-           .linarith only[odd75,zz1]
-           .linarith only[bad,eu,lo,odd75,pge,pte,wp,wv,zz4,zz7,zz8]
-          .obtain odd75|odd75:=odd75
-           .linarith only[odd75,zz1]
-           .linarith only[bad,eu,lo,odd75,pee,pge,pte,wv,zz3,zz4,zz7,zz8]
-         .linarith only[an,eu,iv,pee,pge,vn,wm,wv,zz3,zz7]
-        .linarith only[an,bad,eu,iv,lo,pee,pte,vn,wm,wv,zz3,zz6]
-     .obtain zz4|zz4:=lt_or_ge k (25:ℤ)
-      .obtain zz5|zz5:=lt_or_ge pt (13:ℤ)
-       .obtain zz6|zz6:=lt_or_ge k (24:ℤ)
-        .obtain zz7|zz7:=lt_or_ge pt (12:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pg (2:ℤ)
-          .obtain ve75|ve75:=ve75
-           .linarith only[an,bad,en,iv,lo,pee,pge,so,ve75,wm,zz3,zz8]
-           .linarith only[bad,ii,iv,lo,pee,pge,pte,so,ve75,zz2,zz3,zz8]
-          .linarith only[an,eu,iv,pee,pge,so,vn,wm,zz0,zz6,zz8]
-         .obtain zz8|zz8:=lt_or_ge half75 (6:ℤ)
-          .obtain odd75|odd75:=odd75
-           .linarith only[odd75,zz1]
-           .linarith only[odd75,zz7,zz8]
-          .obtain odd75|odd75:=odd75
-           .linarith only[odd75,zz1]
-           .linarith only[odd75,zz5,zz8]
-        .obtain zz7|zz7:=lt_or_ge i (1:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pt (12:ℤ)
-          .obtain zz9|zz9:=lt_or_ge v (1:ℤ)
-           .linarith only[an,bad,eu,ii,lo,pee,pte,wm,zz0,zz6,zz8,zz9]
-           .obtain zz10|zz10:=lt_or_ge pt (11:ℤ)
-            .linarith only[an,bad,eu,ii,iv,lo,pee,pte,wm,zz0,zz10,zz6]
-            .obtain ve75|ve75:=ve75
-             .linarith only[ve75,zz9]
-             .linarith only[pee,pte,so,ve75,zz10,zz3,zz4,zz7,zz9]
-          .obtain zz9|zz9:=lt_or_ge half75 (6:ℤ)
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz1]
-            .linarith only[odd75,zz8,zz9]
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz1]
-            .linarith only[odd75,zz5,zz9]
-         .linarith only[an,bad,eu,iv,lo,pee,pte,wm,zz0,zz5,zz6,zz7]
-       .linarith only[en,iv,pee,pte,so,vn,zz3,zz4,zz5]
-      .obtain zz5|zz5:=lt_or_ge i (1:ℤ)
-       .obtain zz6|zz6:=lt_or_ge pt (13:ℤ)
-        .obtain zz7|zz7:=lt_or_ge v (1:ℤ)
-         .linarith only[an,bad,eu,ii,lo,pee,pte,wm,zz0,zz4,zz6,zz7]
-         .obtain zz8|zz8:=lt_or_ge pt (12:ℤ)
-          .obtain zz9|zz9:=lt_or_ge pg (2:ℤ)
-           .linarith only[bad,en,ii,iv,lo,pee,pge,pte,zz3,zz4,zz8,zz9]
-           .linarith only[an,eu,pee,pge,pte,wm,zz0,zz4,zz8,zz9]
-          .linarith only[an,bad,eu,lo,pee,pte,wm,wv,zz0,zz5,zz7,zz8]
-        .linarith only[an,bad,eu,lo,pee,pte,vn,wm,wv,zz0,zz5,zz6]
-       .obtain zz6|zz6:=lt_or_ge k (26:ℤ)
-        .obtain zz7|zz7:=lt_or_ge pt (13:ℤ)
-         .linarith only[an,bad,eu,iv,lo,pee,pte,wm,zz0,zz4,zz5,zz7]
-         .linarith only[eu,iv,pee,pte,vn,wv,zz0,zz6,zz7]
-        .linarith only[an,bad,eu,iv,lo,pee,wm,wv,zz0,zz5,zz6]
-   .linarith only[an,bad,eu,ii,iv,so,upp,wm,wv,zz1]
-  .obtain zz1|zz1:=lt_or_ge k (24:ℤ)
-   .obtain va75|va75:=va75
-    .linarith only[an,bad,en,iv,lo,pee,so,va75,wm,zz0,zz1]
-    .linarith only[bad,en,ii,iv,lo,pee,so,va75,wm,zz0,zz1]
-   .obtain zz2|zz2:=lt_or_ge i (1:ℤ)
-    .obtain zz3|zz3:=lt_or_ge pt (11:ℤ)
-     .obtain va75|va75:=va75
-      .linarith only[an,bad,eu,ii,lo,pte,so,va75,wm,zz1,zz3]
-      .linarith only[bad,eu,ii,iv,lo,pte,so,va75,wm,zz1,zz3]
-     .obtain zz4|zz4:=lt_or_ge v (1:ℤ)
-      .obtain zz5|zz5:=lt_or_ge k (26:ℤ)
-       .linarith only[an,bad,en,lo,pee,so,wm,zz0,zz2,zz4,zz5]
-       .obtain zz6|zz6:=lt_or_ge pg (2:ℤ)
-        .linarith only[bad,en,ii,lo,pee,pge,so,zz0,zz1,zz4,zz6]
-        .linarith only[an,bad,eu,lo,pge,so,wm,wv,zz2,zz4,zz6]
-      .obtain zz5|zz5:=lt_or_ge pt (17:ℤ)
-       .obtain zz6|zz6:=lt_or_ge pe (17:ℤ)
-        .obtain zz7|zz7:=lt_or_ge pt (16:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pe (16:ℤ)
-          .obtain zz9|zz9:=lt_or_ge pt (15:ℤ)
-           .obtain zz10|zz10:=lt_or_ge pe (15:ℤ)
-            .obtain zz11|zz11:=lt_or_ge pt (14:ℤ)
-             .obtain zz12|zz12:=lt_or_ge k (29:ℤ)
-              .obtain zz13|zz13:=lt_or_ge pt (13:ℤ)
-               .obtain zz14|zz14:=lt_or_ge k (28:ℤ)
-                .obtain zz15|zz15:=lt_or_ge D (0:ℤ)
-                 .obtain zz16|zz16:=lt_or_ge half75 (6:ℤ)
-                  .obtain zz17|zz17:=lt_or_ge pe (14:ℤ)
-                   .obtain zz18|zz18:=lt_or_ge pg (2:ℤ)
-                    .linarith only[bad,en,ii,iv,lo,pee,pge,so,zz0,zz1,zz18]
-                    .linarith only[an,eu,pee,pge,so,wm,zz14,zz17,zz18,zz2,zz4]
-                   .obtain odd75|odd75:=odd75
-                    .linarith only[odd75,zz15]
-                    .obtain va75|va75:=va75
-                     .linarith only[va75,zz4]
-                     .linarith only[bad,eu,ii,iv,lo,odd75,pee,pte,so,va75,wm,zz16,zz17]
-                  .obtain odd75|odd75:=odd75
-                   .linarith only[odd75,zz15]
-                   .linarith only[odd75,zz13,zz16]
-                 .linarith only[an,bad,eu,ii,iv,pee,pte,so,wm,zz0,zz13,zz15]
-                .linarith only[an,bad,eu,ii,iv,lo,pte,so,wm,zz13,zz14]
-               .obtain zz14|zz14:=lt_or_ge pe (14:ℤ)
-                .linarith only[eu,pee,pte,wv,zz12,zz13,zz14,zz2,zz4]
-                .obtain ve75|ve75:=ve75
-                 .linarith only[ve75,zz4]
-                 .linarith only[pee,pte,so,ve75,zz12,zz13,zz14,zz2,zz4]
-              .obtain va75|va75:=va75
-               .linarith only[va75,zz4]
-               .linarith only[bad,eu,ii,iv,lo,pee,pte,va75,wm,zz10,zz11,zz12]
-             .linarith only[an,bad,eu,lo,pee,pte,wm,wv,zz10,zz11,zz2,zz4]
-            .obtain zz11|zz11:=lt_or_ge k (31:ℤ)
-             .obtain zz12|zz12:=lt_or_ge D (0:ℤ)
-              .obtain zz13|zz13:=lt_or_ge pt (14:ℤ)
-               .obtain va75|va75:=va75
-                .linarith only[va75,zz4]
-                .linarith only[bad,eu,ii,iv,lo,pee,pte,so,va75,wm,zz10,zz13]
-               .obtain ve75|ve75:=ve75
-                .linarith only[ve75,zz4]
-                .linarith only[pee,pte,so,ve75,zz10,zz11,zz13,zz2,zz4]
-              .linarith only[an,bad,en,ii,iv,pee,so,wm,zz10,zz11,zz12]
-             .linarith only[an,bad,eu,ii,iv,lo,pee,pte,wm,zz11,zz8,zz9]
-           .linarith only[an,bad,eu,lo,pee,pte,wm,wv,zz2,zz4,zz8,zz9]
-          .obtain zz9|zz9:=lt_or_ge k (33:ℤ)
-           .obtain va75|va75:=va75
-            .linarith only[va75,zz4]
-            .linarith only[bad,en,ii,iv,lo,pee,so,va75,wm,zz8,zz9]
-           .linarith only[an,bad,eu,ii,iv,lo,pee,pte,wm,zz6,zz7,zz9]
-         .linarith only[an,bad,eu,lo,pee,pte,wm,wv,zz2,zz4,zz6,zz7]
-        .obtain va75|va75:=va75
-         .linarith only[va75,zz4]
-         .linarith only[bad,eu,ii,iv,lo,pee,pte,so,va75,wm,zz5,zz6]
-       .obtain va75|va75:=va75
-        .linarith only[va75,zz4]
-        .linarith only[bad,eu,ii,iv,lo,pte,so,va75,wm,wv,zz5]
-    .obtain zz3|zz3:=lt_or_ge pt (17:ℤ)
-     .obtain zz4|zz4:=lt_or_ge pe (16:ℤ)
-      .obtain zz5|zz5:=lt_or_ge pt (16:ℤ)
-       .obtain zz6|zz6:=lt_or_ge pe (15:ℤ)
-        .obtain zz7|zz7:=lt_or_ge pt (15:ℤ)
-         .obtain zz8|zz8:=lt_or_ge k (28:ℤ)
-          .obtain zz9|zz9:=lt_or_ge pt (14:ℤ)
-           .obtain zz10|zz10:=lt_or_ge pe (14:ℤ)
-            .obtain zz11|zz11:=lt_or_ge k (26:ℤ)
-             .obtain zz12|zz12:=lt_or_ge pt (13:ℤ)
-              .obtain zz13|zz13:=lt_or_ge half75 (6:ℤ)
-               .obtain odd75|odd75:=odd75
-                .linarith only[an,bad,en,iv,odd75,pee,so,wm,zz0,zz11,zz2]
-                .linarith only[an,bad,eu,iv,lo,odd75,pee,pte,wm,zz1,zz10,zz13,zz2]
-               .obtain odd75|odd75:=odd75
-                .linarith only[an,bad,eu,iv,odd75,pee,pte,wm,zz1,zz10,zz12,zz2]
-                .linarith only[odd75,zz12,zz13]
-              .obtain zz13|zz13:=lt_or_ge D (0:ℤ)
-               .obtain zz14|zz14:=lt_or_ge pg (2:ℤ)
-                .linarith only[bad,en,ii,iv,lo,pee,pge,so,zz0,zz1,zz14,zz2]
-                .linarith only[an,iv,pge,pte,so,vn,wm,zz11,zz12,zz14]
-               .linarith only[an,bad,iv,pee,pte,so,wm,zz0,zz11,zz13,zz2,zz9]
-             .linarith only[an,bad,eu,iv,lo,pee,pte,wm,zz10,zz11,zz2,zz9]
-            .linarith only[an,bad,eu,iv,lo,pee,pte,so,wm,zz10,zz2,zz9]
-           .obtain zz10|zz10:=lt_or_ge half75 (7:ℤ)
-            .obtain odd75|odd75:=odd75
-             .linarith only[an,bad,eu,iv,odd75,pee,pte,so,wm,zz0,zz2,zz7]
-             .linarith only[odd75,zz10,zz9]
-            .obtain odd75|odd75:=odd75
-             .linarith only[an,bad,eu,iv,odd75,pee,pte,so,wm,zz0,zz2,zz7]
-             .linarith only[odd75,zz10,zz7]
-          .linarith only[an,bad,eu,iv,lo,pte,so,wm,zz2,zz7,zz8]
-         .linarith only[an,bad,eu,iv,lo,pee,pte,vn,wm,wv,zz6,zz7]
-        .obtain zz7|zz7:=lt_or_ge k (30:ℤ)
-         .linarith only[an,bad,en,iv,lo,pee,so,wm,zz2,zz6,zz7]
-         .linarith only[an,bad,eu,iv,lo,pee,pte,wm,zz2,zz4,zz5,zz7]
-       .linarith only[an,bad,eu,iv,lo,pee,pte,vn,wm,wv,zz4,zz5]
-      .linarith only[an,bad,eu,iv,lo,pee,pte,so,wm,zz2,zz3,zz4]
-     .linarith only[an,bad,eu,iv,lo,pte,so,wm,wv,zz2,zz3]
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (4) (4*D) pe pg pt 0 0 0 half75 (_LTx.cF1 (_LTx.mkL (1,[(0,72),(1,-240),(2,60),(3,60),(4,-29),(5,-12),(6,-58),(8,240)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkL (-4,[(8,-4)]) (by clear * - lo;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.oddH odd75) (_LTx.cF1 (_LTx.mkE (0,[(6,1),(13,-32)]) (0,[(6,-1),(13,32)]) (by clear * - pge;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.mkE (0,[(2,1),(3,-1),(5,1),(14,-4)]) (0,[(2,-1),(3,1),(5,-1),(14,4)]) (by clear * - pte;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.mkL (32,[(6,-1)]) (by clear * - upp;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.AllF_app (_LTx.stH ii vn iv en eu rn ki so an) (_LTx.b3H wm wv wp ve75 va75 pee)))))))) (.k 12 13 (.k 8 0 (.k 14 10 (.s 0x1083028c38491c018a945086b81a0d3352e59b508100022e0451832cc0240a716612832e8f0cd2840138a20e6001853132887011150910100b5001c32) (.k 12 12 (.s 0xe3425004c84580c620a28c2d06dc0045c71601c704a80a1093020c4945b4018d0624060721518c08268331e41f90670029b00e205808100010024854208a39a0cc7907e419c0046c51a4091102000200488311b070e8e38849810624408254050a3da00c68314004b08214890ab018c5482b8034118ea0f3a53459f58880e00100248d884c258055808628a3040e411c00652020300040090d990b829c124080440202000400954a) (.k 2 25 (.s 0x42212602420251ae0032cc040c80181c848624e38405c08a64c310700002507560383481000804090008012e0720402201024002004b2508400284194a3810ce90030486a00082000800ac1442a318722208e0053861e83e03212e40b003674c12428316720206e0253661c83c0301003eb004183874204e0b20400201020002004b81c81008804080008012c9471e426c1031420412c02a520d006361aa0006425ca48801c2181c62da08c7907d53640a10854e40200059a04c75818628a384450787d600291b070e870141d3a) (.s 0x38d21160618800109328a30b41b1001c50042412a028c0e312516202e003080181c848624e3840dc00a64c310700082507560074e8741471a002422c0c310128514616836e0022e38b00e3c00c84d820628204a30c35075c0046479601c810a3048c5b4018e147082b808da4021560618a70110529b68031d41e0180961f58046c1c3a60721218938e10370129930c41c0160801d58020c1d3a102)))) (.s 0x1008e28538830620c1094002488ba04)) (.k 2 24 (.s 0x83c408048e0180c610240a2cc2106065401070808401c4b010c1807945183a0b8c28001) (.k 0 1 (.k 14 11 (.s 0x410050248a34840e01c0865cc290686d400098818401461c5907b808cb184a0c8d28001) (.k 1 1 (.s 0x20411451c6985b4010888720d9264712200a88284114710934018d20db030c38e28023621110038c60518600308128d30a41a1b5003a0a) (.k 14 17 (.k 12 17 (.k 14 16 (.k 12 16 (.s 0xe4001c85180462c214a34c39079c004687d6030190b0c69c908038114e98821000d04c10ac021810101b39360218d0992943114002250020801a11652ee04340400c0a20800228002002b8100f04e14b8d0b029081c018a2123a6834aa10228002000878e80887e1472401242cc0231a10e51e620840e0023842b01810864640e00409c0ca80c4d08c07426c9160044800400110400e08c2987031a1200602114001160010014865800640030228a48409c047d00078c840007426ca58e54865c04680c4d08c914038100f04e14b8d0b079081cb18a2003a6834aa11c16408004020100040099057030240a229d1a760421638031a42a75006ad620480004001403000801273243ac02328d0064a52e20802011c34a0044408427ca68879a00c9909d84864ca14011b078c992808878141d3a1e85078e83e641f3a) (.s 0x180c85062ce40401c08a6cc390780602587d6010b88100d1c03018c604c14998821010a800860008002490a)) (.s 0x1c70029093008c484194598620e38008c0eac0)) (.s 0x70301709529019a60220938030d41d7498679420418004001)) (.s 0x2c128516e0421e424700618838184c0a75220410004001)))) (.s 0x4240a1dc0042ce28838c21060309414ca4470100209128c19660020538b3094197478669421c60498091083008c394498520d38008b0dac060321218938e10070229930c41c0050941d58042620000a71cc0231012851e6188383aa007c1471c12a028424c02312516618838e002303ab00400018254a40e3c84dc04668c350747940382c810008070400909829319d60b20c39231040074b06854204b81c810088070400909829319d60b20c39231040074b06854204ba538080404b9490ce3001059c8987a0fba54340a11804858634e48401c08a74c41080024260856038208100584d14a8cf9ca30690718920011ac039510309c01b29670219f6803211348021a01813652c434d00644846c1c31e48a008d8089c0e408004030210c8c81ca886b8115018980604da00122c00960521a19139610e9027012a131442400d09c2560043420601872ac1c31e13652c62680048a00259283a743a0a0f19078e878141f3a0f990a0e85064293a))))
 def longRate77x9x349 : ueU := ⟨12,12,-24,-2,-12,14,-40,12,33⟩
-theorem longRate77x9x349good {j l:ℕ} (lj:l+3<=j) (hl:l=6) : longRate77x9x349.Good72 0 j l := by
+theorem longRate77x9x349good {j l:ℕ} (lj:l+3≤j) (hl:l=6) : longRate77x9x349.Good72 0 j l := by
  refine ⟨by decide,by decide,by decide,?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  have power75:(2:ℤ)^l=64:=by rw[hl];decide
@@ -7211,250 +4648,64 @@ theorem longRate77x9x349good {j l:ℕ} (lj:l+3<=j) (hl:l=6) : longRate77x9x349.G
  have cs:=ft.cases
  have an:=ft.an
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so₀⟩:=ft.st
- have so:4*v-3*i<=2*k-w:=by clear * - so₀ bn;omega
+ have so:4*v-3*i≤2*k-w:=by clear * - so₀ bn;omega
  simp only[power75,cond_true] at lo gg tt ng cs
- have mov:0<=D \/ k-r+w<= -3*64 \/ 3*64<=k-r+w \/ k-r+w=64 \/ k-r+w= -64:=by
-  by_cases hd:0<=D
-  .exact Or.inl hd
+ have mov:0≤D ∨ k-r+w≤ -3*64 ∨ 3*64≤k-r+w ∨ k-r+w=64 ∨ k-r+w= -64:=by
+  by_cases hd:0≤D
+  ·exact Or.inl hd
   exact Or.inr (ng (by omega)).1
  obtain ⟨pg,pge⟩:=gg
  obtain ⟨pt,pte⟩:=tt
  obtain ⟨pe,pee⟩:=Int.dvd_of_emod_eq_zero er
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have zero75:0<=w \/ -w<=k:=by clear * - zero;omega
-  have vz75:v<=0 \/ 2<=r /\ w<=0:=by clear * - z3 ii iv;omega
-  have vt75:v<=0 \/ 0<=w \/ 1-w<=k:=by clear * - z3 ii iv;omega
+ ·have zero75:0≤w ∨ -w≤k:=by clear * - zero;omega
+  have vz75:v≤0 ∨ 2≤r ∧ w≤0:=by clear * - z3 ii iv;omega
+  have vt75:v≤0 ∨ 0≤w ∨ 1-w≤k:=by clear * - z3 ii iv;omega
   have nd:=node g0
-  have nd75:i+v<=0 \/ e=0:=by clear * - nd ii vn iv;omega
+  have nd75:i+v≤0 ∨ e=0:=by clear * - nd ii vn iv;omega
   have sh:=sharp g0
-  have sh75:r<=0 \/ 2<=r \/ w<=0 \/ 2<=w \/ k<=1:=by clear * - sh;omega
+  have sh75:r≤0 ∨ 2≤r ∨ w≤0 ∨ 2≤w ∨ k≤1:=by clear * - sh;omega
   have gp:¬0<g:=by clear * - g0;omega
-  suffices answer:0<=12*k+12*r-24*e-2*w-12*g+14*i-40*v+12*(64*D)+33*0 by
+  suffices answer:0≤12*k+12*r-24*e-2*w-12*g+14*i-40*v+12*(64*D)+33*0 by
    simp only[ueU.value,longRate77x9x349,power75,if_neg gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(12*k+12*r-24*e-2*w-12*g+14*i-40*v+12*(64*D)+33*0):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge e (1:ℤ)
-  .obtain zz1|zz1:=lt_or_ge pe (32:ℤ)
-   .obtain vz75|vz75:=vz75
-    .obtain zero75|zero75:=zero75
-     .obtain mov|mov|mov|mov|mov:=mov
-      .linarith only[bad,g0,ki,mov,rn,so,vz75,zz0]
-      .linarith only[iv,ki,mov,pee,vn,zero75,zz0,zz1]
-      .linarith only[bad,g0,lo,mov,rn,vz75,wi,zz0]
-      .linarith only[bad,g0,lo,mov,rn,vz75,wi,zz0]
-      .linarith only[iv,ki,mov,pee,vn,zero75,zz0,zz1]
-     .obtain mov|mov|mov|mov|mov:=mov
-      .linarith only[bad,g0,ki,mov,rn,so,vz75,zz0]
-      .linarith only[bad,g0,ki,lo,mov,vz75,zero75,zz0]
-      .linarith only[bad,g0,lo,mov,rn,vz75,wi,zz0]
-      .linarith only[bad,g0,lo,mov,rn,vz75,wi,zz0]
-      .linarith only[bad,g0,ki,lo,mov,vz75,zero75,zz0]
-    .obtain zero75|zero75:=zero75
-     .obtain mov|mov|mov|mov|mov:=mov
-      .linarith only[bad,g0,ii,iv,mov,so,vz75,zero75,zz0]
-      .linarith only[bad,g0,iv,lo,mov,so,vn,zero75,zz0]
-      .linarith only[bad,g0,ii,iv,lo,mov,vz75,zz0]
-      .linarith only[bad,g0,ii,iv,lo,mov,vz75,zz0]
-      .linarith only[iv,ki,mov,pee,vn,zero75,zz0,zz1]
-     .obtain mov|mov|mov|mov|mov:=mov
-      .linarith only[bad,g0,ii,iv,mov,so,vz75,zero75,zz0]
-      .linarith only[bad,g0,ii,iv,lo,mov,so,zero75,zz0]
-      .linarith only[bad,g0,ii,iv,lo,mov,vz75,zz0]
-      .linarith only[bad,g0,ii,iv,lo,mov,vz75,zz0]
-      .linarith only[mov,pee,zero75,zz0,zz1]
-   .obtain zz2|zz2:=lt_or_ge pe (33:ℤ)
-    .obtain zz3|zz3:=lt_or_ge i (1:ℤ)
-     .obtain mov|mov|mov|mov|mov:=mov
-      .linarith only[bad,g0,ii,iv,ki,mov,pee,so,zz0,zz1]
-      .linarith only[bad,g0,ii,iv,ki,lo,mov,pee,zz0,zz1]
-      .linarith only[bad,g0,ii,iv,lo,mov,pee,so,zz0,zz1]
-      .linarith only[bad,g0,ii,iv,lo,mov,pee,so,zz0,zz1]
-      .obtain vt75|vt75|vt75:=vt75
-       .linarith only[bad,g0,lo,mov,pee,so,vt75,zz0,zz1]
-       .linarith only[bad,g0,lo,mov,pee,so,vt75,zz0,zz1,zz3]
-       .linarith only[mov,pee,vt75,zz0,zz2]
-     .linarith only[bad,g0,iv,ki,lo,pee,so,zz0,zz1,zz3]
-    .obtain mov|mov|mov|mov|mov:=mov
-     .linarith only[bad,g0,ii,iv,ki,mov,pee,so,zz0,zz1]
-     .linarith only[bad,g0,ii,iv,ki,lo,mov,pee,zz0,zz2]
-     .linarith only[bad,g0,ii,iv,lo,mov,pee,so,zz0,zz2]
-     .linarith only[bad,g0,ii,iv,lo,mov,pee,so,zz0,zz2]
-     .linarith only[bad,g0,ii,iv,lo,mov,pee,so,zz0,zz2]
-  .obtain zz1|zz1:=lt_or_ge pe (32:ℤ)
-   .obtain zz2|zz2:=lt_or_ge pe (0:ℤ)
-    .linarith only[eu,pee,rn,zz2]
-    .obtain zz3|zz3:=lt_or_ge pe (1:ℤ)
-     .obtain zz4|zz4:=lt_or_ge k (1:ℤ)
-      .obtain zz5|zz5:=lt_or_ge D (1:ℤ)
-       .obtain zz6|zz6:=lt_or_ge pt (0:ℤ)
-        .obtain zero75|zero75:=zero75
-         .linarith only[eu,iv,ki,pee,pte,vn,zero75,zz3,zz6]
-         .linarith only[eu,pee,pte,zero75,zz3,zz6]
-        .obtain nd75|nd75:=nd75
-         .linarith only[nd75,pee,pte,so,vn,zz0,zz2,zz4,zz6]
-         .linarith only[nd75,zz0]
-       .linarith only[bad,eu,g0,ii,iv,ki,pee,so,zz2,zz5]
-      .obtain zz5|zz5:=lt_or_ge D (1:ℤ)
-       .obtain zz6|zz6:=lt_or_ge pt (1:ℤ)
-        .obtain vz75|vz75:=vz75
-         .obtain zl|zl:=zl
-          .linarith only[bad,eu,g0,ii,pee,pte,vz75,zl,zz2,zz4,zz6]
-          .obtain zero75|zero75:=zero75
-           .linarith only[bad,eu,g0,ii,vz75,zero75,zl,zz4]
-           .obtain mov|mov|mov|mov|mov:=mov
-            .linarith only[bad,eu,g0,ii,mov,pee,pte,vz75,zz2,zz4,zz6]
-            .linarith only[eu,mov,pee,zero75,zz3]
-            .linarith only[mov,pte,zz6]
-            .linarith only[mov,pte,zz6]
-            .linarith only[eu,mov,pee,zero75,zz3]
-         .linarith only[eu,pee,vz75,zz3]
-        .obtain nd75|nd75:=nd75
-         .obtain sh75|sh75|sh75|sh75|sh75:=sh75
-          .linarith only[pee,sh75,zz0,zz2]
-          .linarith only[eu,pee,sh75,zz3]
-          .linarith only[bad,g0,ii,lo,nd75,pee,pte,sh75,zz2,zz6]
-          .linarith only[eu,nd75,pee,sh75,vn,wi,zz3]
-          .linarith only[nd75,pte,sh75,vn,wi,zz6]
-         .linarith only[nd75,zz0]
-       .linarith only[bad,eu,g0,ii,iv,pee,wi,zz2,zz4,zz5]
-     .obtain nd75|nd75:=nd75
-      .obtain zl|zl:=zl
-       .linarith only[bad,eu,g0,ii,nd75,pee,wi,zl,zz3]
-       .obtain zero75|zero75:=zero75
-        .obtain mov|mov|mov|mov|mov:=mov
-         .linarith only[bad,eu,g0,ii,ki,mov,nd75,pee,so,zz3]
-         .linarith only[bad,eu,g0,ii,ki,lo,mov,nd75,zero75]
-         .linarith only[bad,eu,g0,ii,lo,mov,nd75,pee,wi,zz3]
-         .linarith only[bad,eu,g0,ii,lo,mov,nd75,pee,wi,zz3]
-         .linarith only[eu,ki,mov,nd75,pee,vn,zero75,zz1]
-        .obtain mov|mov|mov|mov|mov:=mov
-         .linarith only[bad,eu,g0,ii,ki,mov,nd75,pee,wi,zz3]
-         .linarith only[eu,mov,pee,zero75,zz1]
-         .linarith only[bad,eu,g0,ii,lo,mov,nd75,pee,wi,zz3]
-         .linarith only[bad,eu,g0,ii,lo,mov,nd75,pee,wi,zz3]
-         .linarith only[eu,mov,pee,zero75,zz1]
-      .linarith only[nd75,zz0]
-   .obtain zz2|zz2:=lt_or_ge k (1:ℤ)
-    .obtain nd75|nd75:=nd75
-     .obtain mov|mov|mov|mov|mov:=mov
-      .linarith only[bad,eu,g0,ii,ki,mov,nd75,pee,so,zz1]
-      .linarith only[bad,eu,g0,ii,ki,lo,mov,nd75,pee,zz1]
-      .linarith only[mov,nd75,vn,wi,zz2]
-      .linarith only[mov,nd75,vn,wi,zz2]
-      .linarith only[mov,nd75,pee,so,vn,zz0,zz1,zz2]
-     .linarith only[nd75,zz0]
-    .obtain nd75|nd75:=nd75
-     .obtain mov|mov|mov|mov|mov:=mov
-      .linarith only[bad,eu,g0,ii,ki,mov,nd75,pee,so,zz0,zz1]
-      .linarith only[bad,eu,g0,ii,lo,mov,nd75,pee,zz1,zz2]
-      .linarith only[bad,eu,g0,ii,lo,mov,nd75,pee,so,zz1]
-      .linarith only[bad,eu,g0,ii,lo,mov,nd75,pee,so,zz1]
-      .linarith only[bad,eu,g0,ii,lo,mov,nd75,pee,zz1,zz2]
-     .linarith only[nd75,zz0]
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (64) (64*D) pe pg pt 0 0 0 0 (_LTx.cF1 (_LTx.mkL (1,[(0,14),(1,-40),(2,12),(3,12),(4,-24),(5,-2),(6,-12),(8,768)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkL (-64,[(8,-64)]) (by clear * - lo;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.movCH mov) (_LTx.cF1 (_LTx.mkE (0,[(2,1),(3,-1),(5,1),(14,-64)]) (0,[(2,-1),(3,1),(5,-1),(14,64)]) (by clear * - pte;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.zlCH zl) (_LTx.AllF_app (_LTx.stH ii vn iv en eu rn ki so an) (_LTx.b0H g0 wi zero75 vz75 vt75 nd75 sh75 pee))))))) (.k 4 1 (.k 12 32 (.s 0x2066051882820120061682e50630820040c0281243080004c29058a0860c40081404c2445d000094080984898520b0c0102b23032e7100404c244a30c2860c815000d021973882212602421c40cc0a31050402700c2d05ca0c61040081805024861000098520b1410c18801028098488ba000130a41609201128110c180205174000250202612221861430640a8002e8004434a08c2905860403481420c5ce00c718520b1400041028418b9c00118d309415280007204082163800250261282a3000184081042c70004430208a2cc2463481100058e008849008886902b020c3941009c018e30a416280008205083173800231a61282a50000e4081042c7000424404043081180c618a0400e0008860411459848c69022000b1c0110d0d) (.s 0x90481459023010c2984a0a9a0032c810048240a2c811808614c25054d001964080202211e514406c023086108286800caa040120360118401110b28030841408f154800202221611e514610406c043088002a9006400042c23ca28c2105080d80861055201033020c41400110060520618728010200308d30b417184800240cc0a30e50210001a61682e1984001202612251840ac0830c61482c6800cba040101209028b204603185309415340065902009023018c2809086140184a0a8480b2400101210c09028b30920460318540016480322044932)) (.k 12 32 (.k 12 0 (.s 0x1060c5b00020c0) (.k 12 1 (.s 0x20f60318601328830a1010914001748041002100254004400a2dc085ca010904a8009400c5b02851800130d4192807021976062090160811a48002424300c0a1430004600821818246000829090c0b02850c021560818d28201200500e0a3620004a01c1068400090a3038c6140801000121460818b10670429a30f0180834001c5001a50061c20a80202e4261043670034849818624c34411c08a610000582046940088689d0910098868489461079853018c32000ba402080108012800020651ce0232c40ec0a1080014845810624a01c045ca010884a009887b020c49403808ba001103a12210a) (.s 0x20501080424c0e31450402400849814624c35064058a2c400210692000908b020c418620c00a9450800418ca40012116061892810020002422c0831002a51461821e106800329003484825401044181c628a0804e01093028c4986a0c80b1458800420d2400121160418830c41801528a100083194800250261883002a21e300422106328000405443c20ca38844c3181062100065200686907b010c31850099442000408ba001105))) (.s 0x2040108041ec0830c20650261482c0261042e90004c208a3083d810618c29058d001974080202410251641cc0630a61282a6800cb2040120e603185102280309415012081164800202421810251641c612c0630a8002c900541481004200490010819460c0102b02031c0092002288103002000212200250e204004000483980c614048430a00c25054204592000809086040945907184b018c2a000b240150510a)))
  have gp:0<g:=by clear * - ge;omega
- have upp:512<=g:=by clear * - gp pge;omega
- have ve75:v<=0 \/ e=1:=by clear * - ii iv ve;omega
+ have upp:512≤g:=by clear * - gp pge;omega
+ have ve75:v≤0 ∨ e=1:=by clear * - ii iv ve;omega
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .suffices answer:0<=12*k+12*r-24*e-2*w-12*g+14*i-40*v+12*(64*D)+33*e by
+ ·suffices answer:0≤12*k+12*r-24*e-2*w-12*g+14*i-40*v+12*(64*D)+33*e by
    simp only[ueU.value,longRate77x9x349,power75,if_pos gp]
    linarith only[answer]
   by_contra! hn
-  have bad:0<=-1-(12*k+12*r-24*e-2*w-12*g+14*i-40*v+12*(64*D)+33*e):=by clear * - hn;omega
+  have bad:0≤-1-(12*k+12*r-24*e-2*w-12*g+14*i-40*v+12*(64*D)+33*e):=by clear * - hn;omega
   obtain far|far:=far
-  .linarith only[bad,en,far,gr,ii,iv,lo,so,upp]
-  .linarith only[bad,en,far,ii,iv,ki,lo,so,upp]
- .have vr75:v<=0 \/ 2<=r:=by clear * - ii iv vr;omega
-  have dn75:0<=D:=by clear * - mov kn;omega
+  ·linarith only[bad,en,far,gr,ii,iv,lo,so,upp]
+  ·linarith only[bad,en,far,ii,iv,ki,lo,so,upp]
+ ·have vr75:v≤0 ∨ 2≤r:=by clear * - ii iv vr;omega
+  have dn75:0≤D:=by clear * - mov kn;omega
   let gd43:=8*pg-D
   have gde43:64*gd43=g-64*D:=by unfold gd43;clear * - pge;omega
   let gap43:=pe-32*gd43
   have eq43:2*gap43=r-g+64*D-e:=by unfold gap43;clear * - pee gde43;omega
-  suffices answer:0<=12*k+12*r-24*e-2*w-12*g+14*i-40*v+12*(64*D)+33*e by
+  suffices answer:0≤12*k+12*r-24*e-2*w-12*g+14*i-40*v+12*(64*D)+33*e by
    simp only[ueU.value,longRate77x9x349,power75,if_pos gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(12*k+12*r-24*e-2*w-12*g+14*i-40*v+12*(64*D)+33*e):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge i (1:ℤ)
-  .obtain zz1|zz1:=lt_or_ge v (1:ℤ)
-   .linarith only[bad,en,kn,lg,rn,so,zz0,zz1]
-   .obtain zz2|zz2:=lt_or_ge gap43 (0:ℤ)
-    .linarith only[eq43,eu,lg,zz0,zz2]
-    .obtain ve75|ve75:=ve75
-     .linarith only[ve75,zz1]
-     .linarith only[bad,eq43,ii,iv,kn,rn,so,ve75,zz2]
-  .obtain zz1|zz1:=lt_or_ge gap43 (0:ℤ)
-   .obtain zz2|zz2:=lt_or_ge gd43 (1:ℤ)
-    .linarith only[eq43,eu,gde43,rn,zz1,zz2]
-    .linarith only[bad,en,gde43,iv,kn,lg,so,zz0,zz2]
-   .linarith only[bad,en,eq43,iv,kn,rn,so,zz0,zz1]
- .have va75:v<=0 \/ a=1:=by clear * - ii iv va;omega
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (64) (64*D) pe pg pt 0 gd43 gap43 0 (_LTx.cF1 (_LTx.mkL (1,[(0,14),(1,-40),(2,12),(3,12),(4,9),(5,-2),(6,-12),(8,768)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkE (0,[(3,-1),(4,1),(6,1),(8,-64),(17,2)]) (0,[(3,1),(4,-1),(6,-1),(8,64),(17,-2)]) (by clear * - eq43;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.mkE (0,[(6,-1),(8,64),(16,64)]) (0,[(6,1),(8,-64),(16,-64)]) (by clear * - gde43;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.knH kn) (_LTx.cF1 (_LTx.mkL (0,[(0,-1),(3,-1),(6,1),(8,-64)]) (by clear * - lg;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.veH ve75) (_LTx.stH ii vn iv en eu rn ki so an))))))) (.s 0x30a00211050640f10082268c0c91c400208928418d40c800208348064ce2103c002078c34408894014204618800d08b2862008824143478654e2041000400120700240c8801120008c30a00210050640e81668c0c9184106102)
+ ·have va75:v≤0 ∨ a=1:=by clear * - ii iv va;omega
   let half75:=pt/2
-  have odd75:0<=D \/ pt=2*half75+1:=by
-   by_cases hd:0<=D
-   .exact Or.inl hd
+  have odd75:0≤D ∨ pt=2*half75+1:=by
+   by_cases hd:0≤D
+   ·exact Or.inl hd
    obtain ⟨zz75,hz75⟩:=(ng (by omega)).2
    unfold half75;clear * - hz75 pte;omega
-  suffices answer:0<=12*k+12*r-24*e-2*w-12*g+14*i-40*v+12*(64*D)+33*e by
+  suffices answer:0≤12*k+12*r-24*e-2*w-12*g+14*i-40*v+12*(64*D)+33*e by
    simp only[ueU.value,longRate77x9x349,power75,if_pos gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(12*k+12*r-24*e-2*w-12*g+14*i-40*v+12*(64*D)+33*e):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge pe (176:ℤ)
-  .obtain zz1|zz1:=lt_or_ge D (0:ℤ)
-   .obtain zz2|zz2:=lt_or_ge pt (11:ℤ)
-    .linarith only[an,eu,iv,pee,pte,so,upp,vn,wm,zz0,zz2]
-    .obtain zz3|zz3:=lt_or_ge pg (2:ℤ)
-     .linarith only[bad,en,lo,pge,pte,vn,wp,wv,zz2,zz3]
-     .linarith only[an,eu,iv,pee,pge,vn,wm,wv,zz0,zz3]
-   .linarith only[an,bad,en,iv,so,upp,vn,wm,wv,zz1]
-  .obtain zz1|zz1:=lt_or_ge D (0:ℤ)
-   .obtain zz2|zz2:=lt_or_ge pt (12:ℤ)
-    .obtain zz3|zz3:=lt_or_ge k (352:ℤ)
-     .obtain zz4|zz4:=lt_or_ge pt (11:ℤ)
-      .linarith only[an,bad,en,ii,iv,lo,pte,so,upp,wm,zz4]
-      .obtain zz5|zz5:=lt_or_ge pg (2:ℤ)
-       .linarith only[an,en,iv,pge,pte,vn,wm,wp,zz3,zz4,zz5]
-       .linarith only[an,iv,pge,pte,so,vn,wm,zz3,zz4,zz5]
-     .obtain zz4|zz4:=lt_or_ge pe (178:ℤ)
-      .obtain zz5|zz5:=lt_or_ge pg (2:ℤ)
-       .linarith only[bad,en,ii,iv,lo,pee,pge,pte,zz0,zz2,zz3,zz5]
-       .linarith only[an,eu,iv,pee,pge,pte,so,vn,wm,zz2,zz4,zz5]
-      .obtain zz5|zz5:=lt_or_ge pe (184:ℤ)
-       .obtain zz6|zz6:=lt_or_ge k (356:ℤ)
-        .obtain zz7|zz7:=lt_or_ge pt (11:ℤ)
-         .linarith only[an,eu,pee,pte,upp,wm,zz3,zz5,zz7]
-         .obtain zz8|zz8:=lt_or_ge pe (182:ℤ)
-          .obtain zz9|zz9:=lt_or_ge pg (2:ℤ)
-           .linarith only[bad,en,ii,iv,lo,pee,pge,pte,zz2,zz3,zz4,zz9]
-           .linarith only[an,iv,pge,pte,so,vn,wm,zz6,zz7,zz9]
-          .obtain zz9|zz9:=lt_or_ge pg (2:ℤ)
-           .linarith only[bad,en,ii,iv,lo,pee,pge,pte,zz2,zz3,zz8,zz9]
-           .linarith only[an,iv,pge,pte,so,vn,wm,zz6,zz7,zz9]
-        .obtain zz7|zz7:=lt_or_ge i (1:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pe (183:ℤ)
-          .obtain zz9|zz9:=lt_or_ge pg (2:ℤ)
-           .linarith only[an,bad,en,ii,iv,lo,pge,pte,wm,zz2,zz6,zz9]
-           .linarith only[an,eu,pee,pge,pte,so,vn,wm,zz2,zz7,zz8,zz9]
-          .obtain ve75|ve75:=ve75
-           .linarith only[an,bad,en,lo,pee,pte,so,ve75,wm,zz2,zz7,zz8]
-           .linarith only[an,bad,ii,iv,lo,pee,pte,so,ve75,wm,zz2,zz8]
-         .linarith only[an,bad,en,iv,lo,pee,pte,wm,zz2,zz5,zz6,zz7]
-       .obtain ve75|ve75:=ve75
-        .linarith only[an,bad,en,iv,lo,pee,pte,so,ve75,wm,zz2,zz5]
-        .linarith only[an,bad,ii,iv,lo,pee,pte,so,ve75,wm,zz2,zz5]
-    .obtain zz3|zz3:=lt_or_ge e (1:ℤ)
-     .obtain zz4|zz4:=lt_or_ge half75 (6:ℤ)
-      .obtain odd75|odd75:=odd75
-       .linarith only[odd75,zz1]
-       .linarith only[odd75,zz2,zz4]
-      .obtain odd75|odd75:=odd75
-       .linarith only[odd75,zz1]
-       .linarith only[an,bad,en,iv,lo,odd75,pte,so,vn,wm,wv,zz4]
-     .linarith only[an,bad,iv,lo,pte,so,vn,wm,wv,zz2,zz3]
-   .linarith only[an,bad,en,iv,so,upp,vn,wm,wv,zz1]
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (64) (64*D) pe pg pt 0 0 0 half75 (_LTx.cF1 (_LTx.mkL (1,[(0,14),(1,-40),(2,12),(3,12),(4,9),(5,-2),(6,-12),(8,768)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkL (-64,[(8,-64)]) (by clear * - lo;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.oddH odd75) (_LTx.cF1 (_LTx.mkE (0,[(6,1),(13,-512)]) (0,[(6,-1),(13,512)]) (by clear * - pge;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.mkE (0,[(2,1),(3,-1),(5,1),(14,-64)]) (0,[(2,-1),(3,1),(5,-1),(14,64)]) (by clear * - pte;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.mkL (512,[(6,-1)]) (by clear * - upp;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.AllF_app (_LTx.stH ii vn iv en eu rn ki so an) (_LTx.b3H wm wv wp ve75 va75 pee)))))))) (.k 12 176 (.s 0x11e01c50a71060c21241a8002910cba0438a09101020e6031852876803160848012241e50e830e02228d0062e19904320423638920d60218431228770011409000f0a5001b3a022) (.s 0x478071429c4183084906a000a4432e810244040a1c42dc04e28c2080106012809948812802651421d204e0071a61642483609704e2844040008012e0920402201010002004b250893011000c400b04a147b829c718620e0a6433aa1180484861c20004ca39c10e34c2d06c53019c5080ac0442631271c202e0a5326188380001283ab0180880062c06425ca49c20e44c3d07c5381a0508c0242a314004100522e0e72061c83c29b0cfa840539021460118b68031c28e70711b00209711580720206e0e53661cd0042a83c03012c09d1f50846c1b7990811c808184b80b148b810cd34018e0724021560118a10670729b41e68031d0180961f58046c72020612e02c522e04334d006381c900855814628419c1ca6d079a00c740602587d6011b06dc6471c424c0431262e518208e003280036742e60506f064718420c0230ed00630514e0622e1260241ab00845814618409c0ca5d069a00c640502486d6011b06d46471820412602451ae0232cd0063014900845a00c64409c04a5824c048e28110189108d8c50244a30e2c625c00841065d2c39a149a080d9d0b90141c3a022))
+
 def longRate77x9x463 : ueU := ⟨45,45,-36,-9,-45,119,-125,45,0⟩
-theorem longRate77x9x463good {j l:ℕ} (lj:l+3<=j) (hl:l=1) : longRate77x9x463.Good72 0 j l := by
+theorem longRate77x9x463good {j l:ℕ} (lj:l+3≤j) (hl:l=1) : longRate77x9x463.Good72 0 j l := by
  refine ⟨by decide,by decide,by decide,?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  have power75:(2:ℤ)^l=2:=by rw[hl];decide
@@ -7462,223 +4713,64 @@ theorem longRate77x9x463good {j l:ℕ} (lj:l+3<=j) (hl:l=1) : longRate77x9x463.G
  have cs:=ft.cases
  have an:=ft.an
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so₀⟩:=ft.st
- have so:4*v-3*i<=2*k-w:=by clear * - so₀ bn;omega
+ have so:4*v-3*i≤2*k-w:=by clear * - so₀ bn;omega
  simp only[power75,cond_true] at lo gg tt ng cs
- have mov:0<=D \/ k-r+w<= -3*2 \/ 3*2<=k-r+w \/ k-r+w=2 \/ k-r+w= -2:=by
-  by_cases hd:0<=D
-  .exact Or.inl hd
+ have mov:0≤D ∨ k-r+w≤ -3*2 ∨ 3*2≤k-r+w ∨ k-r+w=2 ∨ k-r+w= -2:=by
+  by_cases hd:0≤D
+  ·exact Or.inl hd
   exact Or.inr (ng (by omega)).1
  obtain ⟨pg,pge⟩:=gg
  obtain ⟨pt,pte⟩:=tt
  obtain ⟨pe,pee⟩:=Int.dvd_of_emod_eq_zero er
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have zero75:0<=w \/ -w<=k:=by clear * - zero;omega
-  have vz75:v<=0 \/ 2<=r /\ w<=0:=by clear * - z3 ii iv;omega
-  have vt75:v<=0 \/ 0<=w \/ 1-w<=k:=by clear * - z3 ii iv;omega
+ ·have zero75:0≤w ∨ -w≤k:=by clear * - zero;omega
+  have vz75:v≤0 ∨ 2≤r ∧ w≤0:=by clear * - z3 ii iv;omega
+  have vt75:v≤0 ∨ 0≤w ∨ 1-w≤k:=by clear * - z3 ii iv;omega
   have nd:=node g0
-  have nd75:i+v<=0 \/ e=0:=by clear * - nd ii vn iv;omega
+  have nd75:i+v≤0 ∨ e=0:=by clear * - nd ii vn iv;omega
   have sh:=sharp g0
-  have sh75:r<=0 \/ 2<=r \/ w<=0 \/ 2<=w \/ k<=1:=by clear * - sh;omega
+  have sh75:r≤0 ∨ 2≤r ∨ w≤0 ∨ 2≤w ∨ k≤1:=by clear * - sh;omega
   have gp:¬0<g:=by clear * - g0;omega
-  suffices answer:0<=45*k+45*r-36*e-9*w-45*g+119*i-125*v+45*(2*D) by
+  suffices answer:0≤45*k+45*r-36*e-9*w-45*g+119*i-125*v+45*(2*D) by
    simp only[ueU.value,longRate77x9x463,power75,if_neg gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(45*k+45*r-36*e-9*w-45*g+119*i-125*v+45*(2*D)):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge e (1:ℤ)
-  .obtain zero75|zero75:=zero75
-   .obtain vz75|vz75:=vz75
-    .obtain zl|zl:=zl
-     .linarith only[bad,g0,ii,rn,vz75,wi,zl,zz0]
-     .linarith only[bad,g0,ii,ki,vz75,zero75,zl,zz0]
-    .obtain zl|zl:=zl
-     .linarith only[bad,g0,ii,iv,vz75,zl,zz0]
-     .linarith only[bad,g0,ki,lo,so,vz75,zero75,zl,zz0]
-   .obtain vz75|vz75:=vz75
-    .obtain zl|zl:=zl
-     .linarith only[bad,g0,ii,rn,vz75,wi,zl,zz0]
-     .linarith only[bad,g0,ii,ki,vz75,zero75,zl,zz0]
-    .obtain zl|zl:=zl
-     .linarith only[bad,g0,ii,iv,vz75,zl,zz0]
-     .obtain vt75|vt75|vt75:=vt75
-      .linarith only[bad,g0,ii,ki,lo,vt75,vz75,zl,zz0]
-      .linarith only[bad,g0,ki,lo,so,vt75,vz75,zl,zz0]
-      .linarith only[bad,g0,ii,iv,so,vt75,zl,zz0]
-  .obtain zz1|zz1:=lt_or_ge pe (1:ℤ)
-   .obtain zz2|zz2:=lt_or_ge pe (0:ℤ)
-    .linarith only[eu,pee,rn,zz2]
-    .obtain vz75|vz75:=vz75
-     .obtain zl|zl:=zl
-      .linarith only[bad,g0,ii,pee,vz75,wi,zl,zz2]
-      .obtain nd75|nd75:=nd75
-       .obtain zero75|zero75:=zero75
-        .obtain mov|mov|mov|mov|mov:=mov
-         .linarith only[bad,g0,ii,ki,mov,pee,so,vz75,zz0,zz2]
-         .linarith only[eu,ki,mov,nd75,pee,vn,zero75,zz1]
-         .linarith only[bad,g0,ii,lo,mov,pee,vz75,wi,zz2]
-         .linarith only[bad,g0,ii,ki,mov,pee,so,vz75,zl,zz0,zz2]
-         .linarith only[eu,ki,mov,nd75,pee,vn,zero75,zz1]
-        .obtain mov|mov|mov|mov|mov:=mov
-         .linarith only[bad,g0,ii,ki,mov,pee,so,vz75,zz0,zz2]
-         .linarith only[eu,mov,pee,zero75,zz1]
-         .linarith only[bad,g0,ii,lo,mov,pee,vz75,wi,zz2]
-         .linarith only[bad,g0,ii,lo,mov,pee,vz75,wi,zz2]
-         .linarith only[eu,mov,pee,zero75,zz1]
-       .linarith only[nd75,zz0]
-     .linarith only[eu,pee,vz75,zz1]
-   .obtain nd75|nd75:=nd75
-    .linarith only[bad,g0,ii,ki,lo,nd75,pee,so,zz0,zz1]
-    .linarith only[nd75,zz0]
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (2) (2*D) pe pg pt 0 0 0 0 (_LTx.cF1 (_LTx.mkL (1,[(0,119),(1,-125),(2,45),(3,45),(4,-36),(5,-9),(6,-45),(8,90)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkL (-2,[(8,-2)]) (by clear * - lo;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.movCH mov) (_LTx.cF1 (_LTx.zlCH zl) (_LTx.AllF_app (_LTx.stH ii vn iv en eu rn ki so an) (_LTx.b0H g0 wi zero75 vz75 vt75 nd75 sh75 pee)))))) (.k 4 1 (.s 0x4c244a00814c29004308c1530882830650020201a11840a6142954000250440a61402621a8283061002a80024810c24a0460900004824050e006808885941101984200040899c018c203308011286400081133801a1a8263045062000181164086122944004086125023048000241202870034044a0880cc2042d0002044ce00c6101984008943200040899c00d0d11) (.s 0x80c0420008085040144901183a08b008c1892400520e1816030618040c0210084981c628a080480303104986a0b80b1458800428c2000160520830c41601528a1000841740002422c0c312502004000405443c210a3881cc318146210005d200490904a8018883038c5141009c020808560618928001630d4040c23c610200b0290418620b00a9450800420ba000121109400210f606189281003800202a21e10851c40e618c0a3108002e900242415808814c24048a1d00020450e008869060c5b00020c0032132))
  have gp:0<g:=by clear * - ge;omega
- have upp:16<=g:=by clear * - gp pge;omega
- have ve75:v<=0 \/ e=1:=by clear * - ii iv ve;omega
+ have upp:16≤g:=by clear * - gp pge;omega
+ have ve75:v≤0 ∨ e=1:=by clear * - ii iv ve;omega
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .suffices answer:0<=45*k+45*r-36*e-9*w-45*g+119*i-125*v+45*(2*D) by
+ ·suffices answer:0≤45*k+45*r-36*e-9*w-45*g+119*i-125*v+45*(2*D) by
    simp only[ueU.value,longRate77x9x463,power75,if_pos gp]
    linarith only[answer]
   by_contra! hn
-  have bad:0<=-1-(45*k+45*r-36*e-9*w-45*g+119*i-125*v+45*(2*D)):=by clear * - hn;omega
+  have bad:0≤-1-(45*k+45*r-36*e-9*w-45*g+119*i-125*v+45*(2*D)):=by clear * - hn;omega
   obtain far|far:=far
-  .linarith only[bad,eu,far,gr,ii,iv,lo,so,upp]
-  .linarith only[bad,eu,far,ii,iv,ki,lo,so,upp]
- .have vr75:v<=0 \/ 2<=r:=by clear * - ii iv vr;omega
-  have dn75:0<=D:=by clear * - mov kn;omega
+  ·linarith only[bad,eu,far,gr,ii,iv,lo,so,upp]
+  ·linarith only[bad,eu,far,ii,iv,ki,lo,so,upp]
+ ·have vr75:v≤0 ∨ 2≤r:=by clear * - ii iv vr;omega
+  have dn75:0≤D:=by clear * - mov kn;omega
   let gd43:=8*pg-D
   have gde43:2*gd43=g-2*D:=by unfold gd43;clear * - pge;omega
   let gap43:=pe-1*gd43
   have eq43:2*gap43=r-g+2*D-e:=by unfold gap43;clear * - pee gde43;omega
-  suffices answer:0<=45*k+45*r-36*e-9*w-45*g+119*i-125*v+45*(2*D) by
+  suffices answer:0≤45*k+45*r-36*e-9*w-45*g+119*i-125*v+45*(2*D) by
    simp only[ueU.value,longRate77x9x463,power75,if_pos gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(45*k+45*r-36*e-9*w-45*g+119*i-125*v+45*(2*D)):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge gap43 (0:ℤ)
-  .obtain zz1|zz1:=lt_or_ge gd43 (1:ℤ)
-   .linarith only[eq43,eu,gde43,rn,zz0,zz1]
-   .obtain zz2|zz2:=lt_or_ge k (0:ℤ)
-    .linarith only[gde43,iv,kn,lg,so,vn,zz1,zz2]
-    .linarith only[bad,eq43,eu,iv,lg,so,zz0,zz2]
-  .obtain zz1|zz1:=lt_or_ge v (1:ℤ)
-   .linarith only[bad,en,eq43,ii,kn,rn,so,zz0,zz1]
-   .obtain zz2|zz2:=lt_or_ge gap43 (1:ℤ)
-    .obtain zz3|zz3:=lt_or_ge gd43 (1:ℤ)
-     .obtain vr75|vr75:=vr75
-      .linarith only[vr75,zz1]
-      .linarith only[eq43,eu,gde43,vr75,zz2,zz3]
-     .obtain zz4|zz4:=lt_or_ge k (3:ℤ)
-      .obtain ve75|ve75:=ve75
-       .linarith only[ve75,zz1]
-       .linarith only[eq43,gde43,iv,kn,so,ve75,zz0,zz1,zz3,zz4]
-      .obtain ve75|ve75:=ve75
-       .linarith only[ve75,zz1]
-       .linarith only[bad,eq43,ii,iv,so,ve75,zz0,zz4]
-    .linarith only[bad,en,eq43,ii,iv,kn,rn,so,zz2]
- .have va75:v<=0 \/ a=1:=by clear * - ii iv va;omega
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (2) (2*D) pe pg pt 0 gd43 gap43 0 (_LTx.cF1 (_LTx.mkL (1,[(0,119),(1,-125),(2,45),(3,45),(4,-36),(5,-9),(6,-45),(8,90)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkE (0,[(3,-1),(4,1),(6,1),(8,-2),(17,2)]) (0,[(3,1),(4,-1),(6,-1),(8,2),(17,-2)]) (by clear * - eq43;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.mkE (0,[(6,-1),(8,2),(16,2)]) (0,[(6,1),(8,-2),(16,-2)]) (by clear * - gde43;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.knH kn) (_LTx.cF1 (_LTx.mkL (0,[(0,-1),(3,-1),(6,1),(8,-2)]) (by clear * - lg;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.veH ve75) (_LTx.cF1 (_LTx.vrH vr75) (_LTx.stH ii vn iv en eu rn ki so an)))))))) (.s 0xc30058449421044402091e344ce208100784694410044320b0b9c0084000800b00682810a01a20451032240110c2c900210002002985104c00a088c044109940083000800228428c30a10001450640f10282278c1238820c20040f10482201811250826700400228024a1063503200440e00051034002070c2c4088140142046)
+ ·have va75:v≤0 ∨ a=1:=by clear * - ii iv va;omega
   let half75:=pt/2
-  have odd75:0<=D \/ pt=2*half75+1:=by
-   by_cases hd:0<=D
-   .exact Or.inl hd
+  have odd75:0≤D ∨ pt=2*half75+1:=by
+   by_cases hd:0≤D
+   ·exact Or.inl hd
    obtain ⟨zz75,hz75⟩:=(ng (by omega)).2
    unfold half75;clear * - hz75 pte;omega
-  suffices answer:0<=45*k+45*r-36*e-9*w-45*g+119*i-125*v+45*(2*D) by
+  suffices answer:0≤45*k+45*r-36*e-9*w-45*g+119*i-125*v+45*(2*D) by
    simp only[ueU.value,longRate77x9x463,power75,if_pos gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(45*k+45*r-36*e-9*w-45*g+119*i-125*v+45*(2*D)):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge pe (7:ℤ)
-  .obtain zz1|zz1:=lt_or_ge pt (10:ℤ)
-   .obtain zz2|zz2:=lt_or_ge i (1:ℤ)
-    .obtain zz3|zz3:=lt_or_ge v (1:ℤ)
-     .obtain zz4|zz4:=lt_or_ge pe (6:ℤ)
-      .linarith only[an,eu,pee,pte,so,upp,vn,wm,zz1,zz2,zz4]
-      .obtain zz5|zz5:=lt_or_ge e (1:ℤ)
-       .linarith only[an,bad,ii,lo,pee,pte,so,wm,zz1,zz3,zz4,zz5]
-       .obtain zz6|zz6:=lt_or_ge k (11:ℤ)
-        .obtain zz7|zz7:=lt_or_ge D (0:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pt (9:ℤ)
-          .obtain zz9|zz9:=lt_or_ge k (10:ℤ)
-           .linarith only[an,eu,pee,so,upp,vn,wm,zz0,zz2,zz9]
-           .linarith only[an,bad,eu,ii,lo,pee,pte,wm,zz0,zz3,zz8,zz9]
-          .linarith only[pee,pte,so,vn,zz2,zz4,zz5,zz6,zz8]
-         .linarith only[an,bad,eu,ii,pee,so,vn,wm,zz4,zz6,zz7]
-        .linarith only[an,bad,eu,ii,lo,pee,pte,wm,zz0,zz1,zz3,zz6]
-     .obtain va75|va75:=va75
-      .linarith only[va75,zz3]
-      .linarith only[eu,pee,pte,so,upp,va75,wm,zz0,zz1,zz2,zz3]
-    .obtain zz3|zz3:=lt_or_ge pe (6:ℤ)
-     .linarith only[an,eu,iv,pee,pte,so,upp,vn,wm,zz1,zz3]
-     .linarith only[an,bad,eu,iv,lo,pee,pte,so,wm,zz1,zz2,zz3]
-   .obtain zz2|zz2:=lt_or_ge k (11:ℤ)
-    .obtain zz3|zz3:=lt_or_ge pe (6:ℤ)
-     .obtain zz4|zz4:=lt_or_ge pg (2:ℤ)
-      .obtain zz5|zz5:=lt_or_ge pe (5:ℤ)
-       .linarith only[an,eu,iv,pee,upp,vn,wm,wv,zz5]
-       .obtain zz6|zz6:=lt_or_ge i (1:ℤ)
-        .linarith only[an,eu,pee,so,upp,vn,wm,zz2,zz3,zz6]
-        .obtain zz7|zz7:=lt_or_ge e (1:ℤ)
-         .linarith only[an,iv,pee,upp,vn,wm,wv,zz3,zz7]
-         .obtain zz8|zz8:=lt_or_ge k (10:ℤ)
-          .linarith only[iv,pee,pte,so,vn,zz1,zz5,zz7,zz8]
-          .linarith only[bad,iv,lo,pee,pge,so,zz4,zz5,zz6,zz7,zz8]
-      .linarith only[an,eu,iv,pee,pge,so,vn,wm,zz2,zz3,zz4]
-     .linarith only[an,bad,eu,lo,pee,pte,so,vn,wm,zz1,zz2,zz3]
-    .obtain zz3|zz3:=lt_or_ge i (1:ℤ)
-     .obtain zz4|zz4:=lt_or_ge D (0:ℤ)
-      .obtain zz5|zz5:=lt_or_ge half75 (5:ℤ)
-       .obtain odd75|odd75:=odd75
-        .linarith only[odd75,zz4]
-        .linarith only[odd75,zz1,zz5]
-       .obtain zz6|zz6:=lt_or_ge k (12:ℤ)
-        .obtain zz7|zz7:=lt_or_ge pe (6:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pg (2:ℤ)
-          .obtain odd75|odd75:=odd75
-           .linarith only[odd75,zz4]
-           .linarith only[an,odd75,pee,pge,pte,wm,wp,zz3,zz5,zz6,zz7,zz8]
-          .linarith only[an,eu,pee,pge,vn,wm,wv,zz3,zz7,zz8]
-         .obtain odd75|odd75:=odd75
-          .linarith only[odd75,zz4]
-          .linarith only[en,odd75,pee,pte,so,vn,zz3,zz5,zz6,zz7]
-        .obtain zz7|zz7:=lt_or_ge pt (12:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pg (2:ℤ)
-          .obtain zz9|zz9:=lt_or_ge v (1:ℤ)
-           .linarith only[an,bad,eu,ii,lo,pge,pte,wm,zz6,zz7,zz8,zz9]
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz4]
-            .linarith only[bad,eu,ii,lo,odd75,pge,pte,so,wv,zz5,zz8,zz9]
-          .linarith only[an,eu,pee,pge,pte,so,vn,wm,zz0,zz3,zz7,zz8]
-         .obtain zz8|zz8:=lt_or_ge k (13:ℤ)
-          .obtain zz9|zz9:=lt_or_ge half75 (6:ℤ)
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz4]
-            .linarith only[odd75,zz7,zz9]
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz4]
-            .linarith only[odd75,pte,so,vn,wv,zz3,zz8,zz9]
-          .obtain zz9|zz9:=lt_or_ge pg (2:ℤ)
-           .linarith only[an,bad,eu,ii,lo,pge,pte,wm,wv,zz7,zz8,zz9]
-           .linarith only[an,eu,pee,pge,vn,wm,wv,zz0,zz3,zz9]
-      .linarith only[an,bad,eu,ii,so,vn,wm,wv,zz2,zz4]
-     .obtain zz4|zz4:=lt_or_ge pe (6:ℤ)
-      .linarith only[an,bad,eu,lo,pee,vn,wm,wv,zz2,zz3,zz4]
-      .obtain zz5|zz5:=lt_or_ge pg (2:ℤ)
-       .linarith only[bad,en,iv,lo,pee,pge,so,zz2,zz3,zz4,zz5]
-       .linarith only[an,eu,iv,pee,pge,vn,wm,wv,zz0,zz5]
-  .obtain zz1|zz1:=lt_or_ge D (0:ℤ)
-   .obtain zz2|zz2:=lt_or_ge pg (2:ℤ)
-    .linarith only[an,bad,eu,ii,iv,lo,pee,pge,so,wm,zz0,zz2]
-    .obtain zz3|zz3:=lt_or_ge i (1:ℤ)
-     .obtain zz4|zz4:=lt_or_ge pe (11:ℤ)
-      .linarith only[an,eu,pee,pge,vn,wm,wv,zz2,zz3,zz4]
-      .obtain zz5|zz5:=lt_or_ge pg (3:ℤ)
-       .obtain va75|va75:=va75
-        .linarith only[an,bad,eu,ii,lo,pee,pge,so,va75,wm,zz4,zz5]
-        .linarith only[bad,eu,ii,iv,lo,pee,pge,so,va75,wm,zz4,zz5]
-       .linarith only[an,bad,eu,ii,lo,pge,so,vn,wm,wv,zz5]
-     .linarith only[an,bad,eu,lo,pge,so,vn,wm,wv,zz2,zz3]
-   .linarith only[an,bad,eu,ii,so,upp,vn,wm,wv,zz1]
-set_option maxHeartbeats 12000000
-def longRate77x9x638 : ueU := ⟨17,27,-8,0,-27,75,-9,27,14⟩
-theorem longRate77x9x638good {j l:ℕ} (lj:l+3<=j) (hl:l=4) : longRate77x9x638.Good72 2 j l := by
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (2) (2*D) pe pg pt 0 0 0 half75 (_LTx.cF1 (_LTx.mkL (1,[(0,119),(1,-125),(2,45),(3,45),(4,-36),(5,-9),(6,-45),(8,90)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkL (-2,[(8,-2)]) (by clear * - lo;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.oddH odd75) (_LTx.cF1 (_LTx.mkE (0,[(6,1),(13,-16)]) (0,[(6,-1),(13,16)]) (by clear * - pge;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.mkE (0,[(2,1),(3,-1),(5,1),(14,-2)]) (0,[(2,-1),(3,1),(5,-1),(14,2)]) (by clear * - pte;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.mkL (16,[(6,-1)]) (by clear * - upp;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.AllF_app (_LTx.stH ii vn iv en eu rn ki so an) (_LTx.b3H wm wv wp ve75 va75 pee)))))))) (.k 12 7 (.k 14 10 (.s 0x3811073000c20008481459c518420c2a54132a10e28839800614c4ca21c084542440402d403191c01083028c398a94538208b80184106a800810008002c0c42231071ae0a20053061683602a10609c58012a42420271cc0631002c51e61880009d50000c20412c520e00332406c081280182485062ce41c04400a6cc3907806021813eb00e4085182462cc64a3840001c25c45200682832740441b0a70420060118608201428d38c30a41a54b826d420891c5907b000c318a144b8188b00104906280632106102) (.k 2 11 (.s 0x1073813000c208094a1c5184048805a0c1265601c5907b008c308104900894634018b84a8010000209529020141d60318968431c1e50012c02a200520e0e332402c0612800341471c12a028400c0831251662e18800448e3484580c620c58a2c41000025039200811c60498091083000c394498a85200532236632) (.s 0x38c0930122106051872896803180a48042220600412451a834c0230cd0063236a008d8248e2c83d800618004a20c25064408134a018c824840804ca30620e2cc2483d000534900e4001885182462c25ca35a00c7039201c8080b8114d34018e80c04690a20f0631c69f50846c010206132527204e003381e701018002004b82481008804060008012c941d0a38f21360818a68031b28d70111a0050961058010403451f20ce0023842c840d0663e793050a844060008012720e0420653661cd0242883c03010079d1f50820c46c1c3a21500610309729190470019a6020a4808080010024e3c01484d804628258a31a00c6c35201c8882482b8014d987b41301906003827811aa1101400200491b31907029c1a4080440201000400954a022102))) (.s 0x478081429c4183084906200124412e810244000a1ce28c21a0442c83906092c099488126028512718614d0021a42083449804da4421238068231b60318828c01609410f41c04eac021138d68131a60218728b08001510e41b04e2c00133638b00120f600186092288682317094801b3210220d38968031660218328701108f10a41704c2c0236022))
+
+def longRate77x9x638 : ueU := ⟨19,24,-43,-2,-24,50,-51,24,41⟩
+theorem longRate77x9x638good {j l:ℕ} (lj:l+3≤j) (hl:l=4) : longRate77x9x638.Good72 1 j l := by
  refine ⟨by decide,by decide,by decide,?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  have power75:(2:ℤ)^l=16:=by rw[hl];decide
@@ -7686,292 +4778,64 @@ theorem longRate77x9x638good {j l:ℕ} (lj:l+3<=j) (hl:l=4) : longRate77x9x638.G
  have cs:=ft.cases
  have an:=ft.an
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so₀⟩:=ft.st
- have so:4*v-3*i<=2*k-w:=by clear * - so₀ bn;omega
+ have so:4*v-3*i≤2*k-w:=by clear * - so₀ bn;omega
  simp only[power75,cond_true] at lo gg tt ng cs
- have mov:0<=D \/ k-r+w<= -3*16 \/ 3*16<=k-r+w \/ k-r+w=16 \/ k-r+w= -16:=by
-  by_cases hd:0<=D
-  .exact Or.inl hd
+ have mov:0≤D ∨ k-r+w≤ -3*16 ∨ 3*16≤k-r+w ∨ k-r+w=16 ∨ k-r+w= -16:=by
+  by_cases hd:0≤D
+  ·exact Or.inl hd
   exact Or.inr (ng (by omega)).1
  obtain ⟨pg,pge⟩:=gg
  obtain ⟨pt,pte⟩:=tt
  obtain ⟨pe,pee⟩:=Int.dvd_of_emod_eq_zero er
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have zero75:0<=w \/ -w<=k:=by clear * - zero;omega
-  have vz75:v<=0 \/ 2<=r /\ w<=0:=by clear * - z3 ii iv;omega
-  have vt75:v<=0 \/ 0<=w \/ 1-w<=k:=by clear * - z3 ii iv;omega
+ ·have zero75:0≤w ∨ -w≤k:=by clear * - zero;omega
+  have vz75:v≤0 ∨ 2≤r ∧ w≤0:=by clear * - z3 ii iv;omega
+  have vt75:v≤0 ∨ 0≤w ∨ 1-w≤k:=by clear * - z3 ii iv;omega
   have nd:=node g0
-  have nd75:i+v<=0 \/ e=0:=by clear * - nd ii vn iv;omega
+  have nd75:i+v≤0 ∨ e=0:=by clear * - nd ii vn iv;omega
   have sh:=sharp g0
-  have sh75:r<=0 \/ 2<=r \/ w<=0 \/ 2<=w \/ k<=1:=by clear * - sh;omega
+  have sh75:r≤0 ∨ 2≤r ∨ w≤0 ∨ 2≤w ∨ k≤1:=by clear * - sh;omega
   have gp:¬0<g:=by clear * - g0;omega
-  suffices answer:0<=17*k+27*r-8*e-27*g+75*i-9*v+27*(16*D)+14*0+2*cash by
+  suffices answer:0≤19*k+24*r-43*e-2*w-24*g+50*i-51*v+24*(16*D)+41*0+1*cash by
    simp only[ueU.value,longRate77x9x638,power75,if_neg gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(17*k+27*r-8*e-27*g+75*i-9*v+27*(16*D)+14*0+2*cash):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge e (1:ℤ)
-  .obtain zero75|zero75:=zero75
-   .obtain mov|mov|mov|mov|mov:=mov
-    .linarith only[bad,g0,ii,mov,pos,rn,so,vn,zero75,zz0]
-    .linarith only[bad,g0,ii,lo,mov,pos,so,vn,zero75,zz0]
-    .linarith only[bad,g0,ii,iv,lo,mov,pos,rn,wi,zz0]
-    .linarith only[bad,floor,g0,iv,lo,mov,rn,vn,wi,zz0]
-    .linarith only[bad,g0,ii,ki,lo,mov,pos,so,zero75,zz0]
-   .obtain mov|mov|mov|mov|mov:=mov
-    .linarith only[bad,g0,ii,mov,pos,rn,so,vn,zero75,zz0]
-    .linarith only[bad,g0,ii,lo,mov,pos,so,vn,zero75,zz0]
-    .linarith only[bad,floor,g0,iv,lo,mov,rn,vn,wi,zz0]
-    .linarith only[bad,floor,g0,iv,lo,mov,rn,vn,wi,zz0]
-    .linarith only[bad,g0,ii,lo,mov,pos,so,vn,zero75,zz0]
-  .obtain zz1|zz1:=lt_or_ge pe (8:ℤ)
-   .obtain zz2|zz2:=lt_or_ge pe (0:ℤ)
-    .linarith only[eu,pee,rn,zz2]
-    .obtain nd75|nd75:=nd75
-     .obtain zero75|zero75:=zero75
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,g0,ii,ki,mov,nd75,pee,pos,zz0,zz2]
-       .linarith only[eu,ki,mov,nd75,pee,vn,zero75,zz1]
-       .linarith only[bad,floor,g0,lo,mov,nd75,pee,vn,wi,zz0,zz2]
-       .linarith only[bad,floor,g0,lo,mov,nd75,pee,vn,wi,zz0,zz2]
-       .linarith only[eu,ki,mov,nd75,pee,vn,zero75,zz1]
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,g0,ii,ki,mov,nd75,pee,pos,zz0,zz2]
-       .linarith only[bad,eu,floor,g0,ki,lo,mov,nd75,vn,zero75]
-       .linarith only[bad,floor,g0,lo,mov,nd75,pee,vn,wi,zz0,zz2]
-       .linarith only[bad,floor,g0,lo,mov,nd75,pee,vn,wi,zz0,zz2]
-       .linarith only[eu,mov,pee,zero75,zz1]
-     .linarith only[nd75,zz0]
-   .linarith only[bad,g0,ii,iv,ki,lo,pee,pos,zz0,zz1]
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (16) (16*D) pe pg pt 0 0 0 0 (_LTx.cF1 (_LTx.mkL (1,[(0,50),(1,-51),(2,19),(3,24),(4,-43),(5,-2),(6,-24),(8,384),(9,1)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.flrH floor) (_LTx.cF1 (_LTx.mkL (-16,[(8,-16)]) (by clear * - lo;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.movCH mov) (_LTx.cF1 (_LTx.posH pos) (_LTx.cF1 (_LTx.mkE (0,[(2,1),(3,-1),(5,1),(14,-16)]) (0,[(2,-1),(3,1),(5,-1),(14,16)]) (by clear * - pte;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.zlCH zl) (_LTx.AllF_app (_LTx.stH ii vn iv en eu rn ki so an) (_LTx.b0H g0 wi zero75 vz75 vt75 nd75 sh75 pee))))))))) (.k 12 0 (.s 0x1050c4b00010c0) (.k 14 0 (.s 0x24b941100b020c3b8288b00a046985a0c0a696024b04900014088618520bb820ca907826540029018084049828318030c4196052080150821b480930506300618832c0a41002a104369000525ca08600c2d06181081c0502046920009083020c380a08714024c985a0c0408d2800118f01410e70529649930b2100814001a5002a0a22c02412050092a61282ce0632840258b1848892a500402c0430ae0622802411661282c2985800292a02421810051640261282cc0430a30a0024448835804614a01c084ca0049008886900b018c39413820aa0020e09100010c602186281703144000a221832) (.k 4 1 (.s 0x24b1409850c138208a2001018098488ca8030a2811824002030130914991cc06590208940b820a08008201118e28810049830a4172031948002102020404c0830a50e20092e61282c30a0004a01c0c4c4000a4a809086040945901184b020c2a000c280150d) (.s 0x1018084018e09200110028c70214300500026310e0422893061482e41e10232a000480ca01814619c0845004d260c2905c2046560008c000994438108a24c18520b9078408ca800118020360506180020a40802100a05c1858401403820b880012807031610002500e0a2a2000525c24c004a08434c2dc0c658841000134a0054148100420140b830b0802807041710002500e062c20004a01c14544000a4b9413828ca985b0310380a040a000d280150511613a))))
  have gp:0<g:=by clear * - ge;omega
- have upp:128<=g:=by clear * - gp pge;omega
- have ve75:v<=0 \/ e=1:=by clear * - ii iv ve;omega
+ have upp:128≤g:=by clear * - gp pge;omega
+ have ve75:v≤0 ∨ e=1:=by clear * - ii iv ve;omega
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .suffices answer:0<=17*k+27*r-8*e-27*g+75*i-9*v+27*(16*D)+14*e+2*cash by
+ ·suffices answer:0≤19*k+24*r-43*e-2*w-24*g+50*i-51*v+24*(16*D)+41*e+1*cash by
    simp only[ueU.value,longRate77x9x638,power75,if_pos gp]
    linarith only[answer]
   by_contra! hn
-  have bad:0<=-1-(17*k+27*r-8*e-27*g+75*i-9*v+27*(16*D)+14*e+2*cash):=by clear * - hn;omega
+  have bad:0≤-1-(19*k+24*r-43*e-2*w-24*g+50*i-51*v+24*(16*D)+41*e+1*cash):=by clear * - hn;omega
   obtain far|far:=far
-  .linarith only[bad,en,far,gr,ii,lo,pos,so,upp,vn]
-  .linarith only[bad,en,far,ii,iv,ki,lo,pos,upp]
- .have vr75:v<=0 \/ 2<=r:=by clear * - ii iv vr;omega
-  have dn75:0<=D:=by clear * - mov kn;omega
+  ·linarith only[bad,eu,far,gr,ii,iv,lo,pos,so,upp]
+  ·linarith only[bad,eu,far,ii,iv,ki,lo,pos,so,upp]
+ ·have vr75:v≤0 ∨ 2≤r:=by clear * - ii iv vr;omega
+  have dn75:0≤D:=by clear * - mov kn;omega
   let gd43:=8*pg-D
   have gde43:16*gd43=g-16*D:=by unfold gd43;clear * - pge;omega
   let gap43:=pe-8*gd43
   have eq43:2*gap43=r-g+16*D-e:=by unfold gap43;clear * - pee gde43;omega
-  suffices answer:0<=17*k+27*r-8*e-27*g+75*i-9*v+27*(16*D)+14*e+2*cash by
+  suffices answer:0≤19*k+24*r-43*e-2*w-24*g+50*i-51*v+24*(16*D)+41*e+1*cash by
    simp only[ueU.value,longRate77x9x638,power75,if_pos gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(17*k+27*r-8*e-27*g+75*i-9*v+27*(16*D)+14*e+2*cash):=by clear * - hn;omega
-  linarith only[bad,en,ii,kn,lg,pos,rn,so,vn]
- .have va75:v<=0 \/ a=1:=by clear * - ii iv va;omega
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (16) (16*D) pe pg pt 0 gd43 gap43 0 (_LTx.cF1 (_LTx.mkL (1,[(0,50),(1,-51),(2,19),(3,24),(4,-2),(5,-2),(6,-24),(8,384),(9,1)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkE (0,[(3,-1),(4,1),(6,1),(8,-16),(17,2)]) (0,[(3,1),(4,-1),(6,-1),(8,16),(17,-2)]) (by clear * - eq43;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.knH kn) (_LTx.cF1 (_LTx.mkL (0,[(0,-1),(3,-1),(6,1),(8,-16)]) (by clear * - lg;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkE (0,[(3,1),(4,-1),(12,-2)]) (0,[(3,-1),(4,1),(12,2)]) (by clear * - pee;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.posH pos) (_LTx.cF1 (_LTx.veH ve75) (_LTx.cF1 (_LTx.vrH vr75) (_LTx.stH ii vn iv en eu rn ki so an))))))))) (.s 0x180c80063c03422ca1923a2090547242c911808824638200030a152362050507222a9101580481c63620104803c224a112307202891011881c60180438600058401420c8301106a4620786205102008991028c2300060c0032)
+ ·have va75:v≤0 ∨ a=1:=by clear * - ii iv va;omega
   let half75:=pt/2
-  have odd75:0<=D \/ pt=2*half75+1:=by
-   by_cases hd:0<=D
-   .exact Or.inl hd
+  have odd75:0≤D ∨ pt=2*half75+1:=by
+   by_cases hd:0≤D
+   ·exact Or.inl hd
    obtain ⟨zz75,hz75⟩:=(ng (by omega)).2
    unfold half75;clear * - hz75 pte;omega
-  suffices answer:0<=17*k+27*r-8*e-27*g+75*i-9*v+27*(16*D)+14*e+2*cash by
+  suffices answer:0≤19*k+24*r-43*e-2*w-24*g+50*i-51*v+24*(16*D)+41*e+1*cash by
    simp only[ueU.value,longRate77x9x638,power75,if_pos gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(17*k+27*r-8*e-27*g+75*i-9*v+27*(16*D)+14*e+2*cash):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge pe (46:ℤ)
-  .obtain zz1|zz1:=lt_or_ge k (84:ℤ)
-   .obtain zz2|zz2:=lt_or_ge pt (10:ℤ)
-    .linarith only[an,eu,iv,pee,pte,so,upp,vn,wm,zz0,zz2]
-    .obtain zz3|zz3:=lt_or_ge i (1:ℤ)
-     .linarith only[an,pte,so,upp,vn,wm,zz1,zz2,zz3]
-     .obtain zz4|zz4:=lt_or_ge pt (11:ℤ)
-      .obtain zz5|zz5:=lt_or_ge k (83:ℤ)
-       .obtain zz6|zz6:=lt_or_ge pe (45:ℤ)
-        .obtain zz7|zz7:=lt_or_ge D (0:ℤ)
-         .obtain zz8|zz8:=lt_or_ge half75 (5:ℤ)
-          .obtain odd75|odd75:=odd75
-           .linarith only[odd75,zz7]
-           .linarith only[odd75,zz2,zz8]
-          .obtain odd75|odd75:=odd75
-           .linarith only[odd75,zz7]
-           .linarith only[odd75,zz4,zz8]
-         .linarith only[an,bad,en,pos,pte,so,upp,vn,wm,zz3,zz4,zz7]
-        .linarith only[en,iv,pee,pte,so,vn,zz2,zz5,zz6]
-       .linarith only[an,bad,en,iv,lo,pos,pte,wm,zz3,zz4,zz5]
-      .linarith only[an,iv,pte,so,upp,vn,wm,zz1,zz4]
-   .obtain zz2|zz2:=lt_or_ge D (0:ℤ)
-    .obtain zz3|zz3:=lt_or_ge pg (2:ℤ)
-     .obtain zz4|zz4:=lt_or_ge pe (43:ℤ)
-      .obtain zz5|zz5:=lt_or_ge pt (11:ℤ)
-       .linarith only[an,eu,pee,pte,upp,wm,zz1,zz4,zz5]
-       .linarith only[an,bad,eu,lo,pee,pos,pte,upp,vn,wm,wv,zz4,zz5]
-      .obtain zz5|zz5:=lt_or_ge k (91:ℤ)
-       .obtain zz6|zz6:=lt_or_ge pt (11:ℤ)
-        .obtain zz7|zz7:=lt_or_ge pe (45:ℤ)
-         .linarith only[an,eu,pee,pte,upp,wm,zz1,zz6,zz7]
-         .obtain zz8|zz8:=lt_or_ge half75 (5:ℤ)
-          .obtain odd75|odd75:=odd75
-           .linarith only[odd75,zz2]
-           .linarith only[an,eu,odd75,pee,pte,upp,wm,zz0,zz1,zz8]
-          .obtain odd75|odd75:=odd75
-           .linarith only[odd75,zz2]
-           .linarith only[odd75,zz6,zz8]
-        .obtain zz7|zz7:=lt_or_ge i (1:ℤ)
-         .linarith only[en,pee,pge,pte,wp,zz3,zz4,zz5,zz6,zz7]
-         .linarith only[bad,en,iv,lo,pee,pge,pos,pte,wp,zz3,zz4,zz6,zz7]
-       .obtain zz6|zz6:=lt_or_ge pt (12:ℤ)
-        .obtain ve75|ve75:=ve75
-         .linarith only[bad,en,floor,ii,lo,pee,pge,pte,ve75,zz3,zz4,zz5,zz6]
-         .linarith only[bad,floor,ii,iv,lo,pee,pge,pte,ve75,zz3,zz4,zz5,zz6]
-        .linarith only[bad,en,ii,lo,pee,pge,pos,pte,so,vn,zz3,zz4,zz6]
-     .linarith only[an,eu,iv,pee,pge,vn,wm,wv,zz0,zz3]
-    .linarith only[an,bad,en,ii,pos,rn,so,vn,wm,wv,zz2]
-  .obtain zz1|zz1:=lt_or_ge D (0:ℤ)
-   .obtain zz2|zz2:=lt_or_ge pt (12:ℤ)
-    .obtain zz3|zz3:=lt_or_ge k (90:ℤ)
-     .obtain zz4|zz4:=lt_or_ge i (1:ℤ)
-      .obtain zz5|zz5:=lt_or_ge pt (11:ℤ)
-       .obtain zz6|zz6:=lt_or_ge pe (48:ℤ)
-        .obtain zz7|zz7:=lt_or_ge k (85:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pt (10:ℤ)
-          .linarith only[an,bad,en,ii,lo,pos,pte,so,upp,vn,wm,zz8]
-          .obtain zz9|zz9:=lt_or_ge half75 (5:ℤ)
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz1]
-            .linarith only[odd75,zz8,zz9]
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz1]
-            .linarith only[odd75,zz5,zz9]
-         .obtain ve75|ve75:=ve75
-          .linarith only[an,bad,en,ii,lo,pos,pte,ve75,wm,zz5,zz7]
-          .linarith only[an,bad,ii,lo,pee,pos,pte,so,ve75,wm,zz0,zz5,zz7]
-        .linarith only[an,bad,en,ii,lo,pee,pos,pte,so,vn,wm,zz5,zz6]
-       .linarith only[en,pee,pte,so,vn,zz0,zz3,zz4,zz5]
-      .obtain zz5|zz5:=lt_or_ge pg (2:ℤ)
-       .linarith only[an,bad,en,lo,pee,pge,pos,so,vn,wm,zz0,zz4,zz5]
-       .linarith only[an,bad,en,iv,lo,pge,pos,so,vn,wm,zz3,zz5]
-     .obtain zz4|zz4:=lt_or_ge i (1:ℤ)
-      .obtain zz5|zz5:=lt_or_ge pg (2:ℤ)
-       .linarith only[bad,en,ii,iv,lo,pee,pge,pos,zz0,zz3,zz5]
-       .linarith only[an,bad,en,ii,lo,pge,pos,pte,so,vn,wm,zz2,zz5]
-      .linarith only[an,bad,en,iv,lo,pos,pte,wm,zz2,zz3,zz4]
-    .obtain zz3|zz3:=lt_or_ge pe (48:ℤ)
-     .obtain zz4|zz4:=lt_or_ge half75 (6:ℤ)
-      .obtain odd75|odd75:=odd75
-       .linarith only[odd75,zz1]
-       .linarith only[odd75,zz2,zz4]
-      .obtain odd75|odd75:=odd75
-       .linarith only[odd75,zz1]
-       .linarith only[an,bad,eu,ii,lo,odd75,pee,pos,pte,vn,wm,wv,zz3,zz4]
-     .obtain zz4|zz4:=lt_or_ge pe (51:ℤ)
-      .obtain zz5|zz5:=lt_or_ge k (106:ℤ)
-       .obtain zz6|zz6:=lt_or_ge pt (13:ℤ)
-        .obtain zz7|zz7:=lt_or_ge k (98:ℤ)
-         .obtain zz8|zz8:=lt_or_ge i (1:ℤ)
-          .obtain zz9|zz9:=lt_or_ge half75 (6:ℤ)
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz1]
-            .linarith only[odd75,zz2,zz9]
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz1]
-            .linarith only[odd75,zz6,zz9]
-          .obtain zz9|zz9:=lt_or_ge pe (50:ℤ)
-           .obtain zz10|zz10:=lt_or_ge k (97:ℤ)
-            .obtain zz11|zz11:=lt_or_ge half75 (6:ℤ)
-             .obtain odd75|odd75:=odd75
-              .linarith only[odd75,zz1]
-              .linarith only[odd75,zz11,zz2]
-             .obtain odd75|odd75:=odd75
-              .linarith only[odd75,zz1]
-              .linarith only[odd75,zz11,zz6]
-            .linarith only[an,bad,en,iv,lo,pos,pte,wm,zz10,zz6,zz8]
-           .obtain zz10|zz10:=lt_or_ge k (97:ℤ)
-            .linarith only[en,iv,pee,pte,so,vn,zz10,zz2,zz9]
-            .linarith only[an,bad,en,iv,lo,pos,pte,wm,zz10,zz6,zz8]
-         .obtain zz8|zz8:=lt_or_ge i (1:ℤ)
-          .obtain zz9|zz9:=lt_or_ge half75 (6:ℤ)
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz1]
-            .linarith only[odd75,zz2,zz9]
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz1]
-            .linarith only[odd75,zz6,zz9]
-          .linarith only[an,bad,en,iv,lo,pos,pte,wm,zz6,zz7,zz8]
-        .linarith only[eu,iv,pee,pte,vn,wv,zz4,zz5,zz6]
-       .linarith only[an,bad,eu,ii,lo,pee,pos,vn,wm,wv,zz4,zz5]
-      .obtain zz5|zz5:=lt_or_ge i (1:ℤ)
-       .obtain zz6|zz6:=lt_or_ge k (107:ℤ)
-        .obtain zz7|zz7:=lt_or_ge pt (14:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pg (2:ℤ)
-          .linarith only[an,bad,en,ii,lo,pee,pge,pos,so,vn,wm,zz4,zz8]
-          .linarith only[an,pge,pte,so,vn,wm,zz2,zz5,zz6,zz8]
-         .linarith only[en,pee,pte,so,vn,zz4,zz5,zz6,zz7]
-        .obtain zz7|zz7:=lt_or_ge pe (54:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pt (14:ℤ)
-          .linarith only[an,bad,en,ii,iv,lo,pos,pte,wm,zz6,zz8]
-          .linarith only[an,bad,eu,floor,lo,pee,pte,vn,wm,wv,zz5,zz7,zz8]
-         .obtain zz8|zz8:=lt_or_ge k (112:ℤ)
-          .obtain zz9|zz9:=lt_or_ge pt (14:ℤ)
-           .linarith only[an,bad,en,ii,iv,lo,pos,pte,wm,zz6,zz9]
-           .linarith only[pte,so,vn,wv,zz5,zz8,zz9]
-          .obtain zz9|zz9:=lt_or_ge pe (56:ℤ)
-           .obtain zz10|zz10:=lt_or_ge pt (14:ℤ)
-            .linarith only[an,bad,eu,floor,ii,iv,lo,pee,pte,wm,zz10,zz8,zz9]
-            .obtain zz11|zz11:=lt_or_ge half75 (7:ℤ)
-             .obtain odd75|odd75:=odd75
-              .linarith only[odd75,zz1]
-              .linarith only[odd75,zz10,zz11]
-             .obtain odd75|odd75:=odd75
-              .linarith only[odd75,zz1]
-              .linarith only[an,bad,eu,floor,lo,odd75,pee,pte,vn,wm,wv,zz11,zz5,zz9]
-           .obtain zz10|zz10:=lt_or_ge k (115:ℤ)
-            .obtain zz11|zz11:=lt_or_ge pt (15:ℤ)
-             .obtain zz12|zz12:=lt_or_ge pt (14:ℤ)
-              .linarith only[an,bad,en,ii,iv,lo,pos,pte,wm,zz12,zz8]
-              .obtain zz13|zz13:=lt_or_ge k (113:ℤ)
-               .obtain zz14|zz14:=lt_or_ge half75 (7:ℤ)
-                .obtain odd75|odd75:=odd75
-                 .linarith only[odd75,zz1]
-                 .linarith only[odd75,zz12,zz14]
-                .obtain odd75|odd75:=odd75
-                 .linarith only[odd75,zz1]
-                 .linarith only[odd75,zz11,zz14]
-               .obtain zz14|zz14:=lt_or_ge half75 (7:ℤ)
-                .obtain odd75|odd75:=odd75
-                 .linarith only[odd75,zz1]
-                 .linarith only[odd75,zz12,zz14]
-                .obtain odd75|odd75:=odd75
-                 .linarith only[odd75,zz1]
-                 .linarith only[odd75,zz11,zz14]
-             .linarith only[en,pee,pte,so,vn,zz10,zz11,zz5,zz9]
-            .obtain zz11|zz11:=lt_or_ge pe (57:ℤ)
-             .linarith only[an,bad,eu,ii,lo,pee,pos,vn,wm,wv,zz10,zz11]
-             .obtain zz12|zz12:=lt_or_ge pt (15:ℤ)
-              .linarith only[an,bad,en,ii,iv,lo,pos,pte,wm,zz10,zz12]
-              .obtain zz13|zz13:=lt_or_ge pg (2:ℤ)
-               .linarith only[bad,en,ii,lo,pge,pos,pte,rn,vn,wv,zz12,zz13]
-               .linarith only[an,bad,en,ii,lo,pge,pos,so,vn,wm,wv,zz13]
-       .obtain zz6|zz6:=lt_or_ge pe (56:ℤ)
-        .obtain zz7|zz7:=lt_or_ge pt (14:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pe (54:ℤ)
-          .obtain zz9|zz9:=lt_or_ge k (104:ℤ)
-           .obtain zz10|zz10:=lt_or_ge pe (53:ℤ)
-            .obtain zz11|zz11:=lt_or_ge pt (13:ℤ)
-             .linarith only[an,bad,en,lo,pee,pos,pte,so,vn,wm,zz11,zz4,zz5]
-             .obtain zz12|zz12:=lt_or_ge pe (52:ℤ)
-              .linarith only[eu,iv,pee,pte,vn,wv,zz11,zz12,zz9]
-              .obtain zz13|zz13:=lt_or_ge pg (2:ℤ)
-               .linarith only[bad,lo,pee,pge,pos,pte,vn,wv,zz10,zz11,zz13,zz5,zz9]
-               .linarith only[an,iv,pge,pte,so,vn,wm,zz11,zz13,zz9]
-            .linarith only[an,bad,en,lo,pee,pos,so,vn,wm,zz10,zz5,zz9]
-           .linarith only[an,bad,en,iv,lo,pos,pte,wm,zz5,zz7,zz9]
-          .linarith only[an,bad,en,lo,pee,pos,pte,so,vn,wm,zz5,zz7,zz8]
-         .linarith only[an,bad,en,lo,pos,pte,so,vn,wm,wv,zz5,zz7]
-        .linarith only[an,bad,en,lo,pee,pos,so,vn,wm,wv,zz5,zz6]
-   .linarith only[an,bad,en,ii,pos,rn,so,vn,wm,wv,zz1]
-set_option maxHeartbeats 12000000
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (16) (16*D) pe pg pt 0 0 0 half75 (_LTx.cF1 (_LTx.mkL (1,[(0,50),(1,-51),(2,19),(3,24),(4,-2),(5,-2),(6,-24),(8,384),(9,1)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.flrH floor) (_LTx.cF1 (_LTx.mkL (-16,[(8,-16)]) (by clear * - lo;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.oddH odd75) (_LTx.cF1 (_LTx.mkE (0,[(6,1),(13,-128)]) (0,[(6,-1),(13,128)]) (by clear * - pge;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.posH pos) (_LTx.cF1 (_LTx.mkE (0,[(2,1),(3,-1),(5,1),(14,-16)]) (0,[(2,-1),(3,1),(5,-1),(14,16)]) (by clear * - pte;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.mkL (128,[(6,-1)]) (by clear * - upp;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.AllF_app (_LTx.stH ii vn iv en eu rn ki so an) (_LTx.b3H wm wv wp ve75 va75 pee)))))))))) (.s 0x480089431c4983b4024a90688520c0a58134a1126884d808620059a14c70a2822e419c00461074329f68093250402a12621c424c0230ed0863680009e58012426c0a31293600412c51920ee0023283cd0c63a40d01268a0c00425043c84d810621a14c7100013eb0024e04a19a20c7c6418148300103500302105801942b4398f24e48438088d20f8400af180a160802c04412002506d0a63893412821e8001a45027d4204881170c8a1080181462641dc0846405d27d079a18c7425481a000b141909b020c448338088c24f20eb4298e0400fb400538c68331a21160218628a09301210d49c40004eb00090d7059260e30c5484180861ca2a411c0045906c24c02475a024b9c598a107b008c31448490040862000271600496cc88d9258838c4ce28a22409c0445404822d06473622b10240044a18e24c1d25483442900052409a48812a9492641662070e50ae0022401e11082c3980e5081a3a)
+
 def longRate77x9x845 : ueU := ⟨8,10,-5,-1,-10,18,-14,10,0⟩
-theorem longRate77x9x845good {j l:ℕ} (lj:l+3<=j) (hl:l=1) : longRate77x9x845.Good75 1 j l := by
+theorem longRate77x9x845good {j l:ℕ} (lj:l+3≤j) (hl:l=1) : longRate77x9x845.Good75 1 j l := by
  refine ⟨by decide,by decide,by decide,?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor fee9
  have power75:(2:ℤ)^l=2:=by rw[hl];decide
@@ -7979,418 +4843,155 @@ theorem longRate77x9x845good {j l:ℕ} (lj:l+3<=j) (hl:l=1) : longRate77x9x845.G
  have cs:=ft.cases
  have an:=ft.an
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so₀⟩:=ft.st
- have so:4*v-3*i<=2*k-w:=by clear * - so₀ bn;omega
+ have so:4*v-3*i≤2*k-w:=by clear * - so₀ bn;omega
  simp only[power75,cond_true] at lo gg tt ng cs
- have mov:0<=D \/ k-r+w<= -3*2 \/ 3*2<=k-r+w \/ k-r+w=2 \/ k-r+w= -2:=by
-  by_cases hd:0<=D
-  .exact Or.inl hd
+ have mov:0≤D ∨ k-r+w≤ -3*2 ∨ 3*2≤k-r+w ∨ k-r+w=2 ∨ k-r+w= -2:=by
+  by_cases hd:0≤D
+  ·exact Or.inl hd
   exact Or.inr (ng (by omega)).1
  obtain ⟨pg,pge⟩:=gg
  obtain ⟨pt,pte⟩:=tt
  obtain ⟨pe,pee⟩:=Int.dvd_of_emod_eq_zero er
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have zero75:0<=w \/ -w<=k:=by clear * - zero;omega
-  have vz75:v<=0 \/ 2<=r /\ w<=0:=by clear * - z3 ii iv;omega
-  have vt75:v<=0 \/ 0<=w \/ 1-w<=k:=by clear * - z3 ii iv;omega
-  have rare9:k<=1 \/ 1<=r \/ w<= -1 \/ 1<=w \/ 1 <= i \/ 1<=v \/ 4<=cash /\ 20*k-43<=cash:=by
+ ·have zero75:0≤w ∨ -w≤k:=by clear * - zero;omega
+  have vz75:v≤0 ∨ 2≤r ∧ w≤0:=by clear * - z3 ii iv;omega
+  have vt75:v≤0 ∨ 0≤w ∨ 1-w≤k:=by clear * - z3 ii iv;omega
+  have rare9:k≤1 ∨ 1≤r ∨ w≤ -1 ∨ 1≤w ∨ 1 ≤ i ∨ 1≤v ∨ 4≤cash ∧ 20*k-43≤cash:=by
    clear * - ii vn rn g0 fee9
-   by_cases ck:2<=k /\ r=0 /\ w=0 /\ i=0 /\ v=0
-   .obtain ⟨hc,hr,hw,hi,hv⟩:=ck
+   by_cases ck:2≤k ∧ r=0 ∧ w=0 ∧ i=0 ∧ v=0
+   ·obtain ⟨hc,hr,hw,hi,hv⟩:=ck
     have :=fee9 hc hr hw g0 hi hv
     omega
    omega
   have nd:=node g0
-  have nd75:i+v<=0 \/ e=0:=by clear * - nd ii vn iv;omega
+  have nd75:i+v≤0 ∨ e=0:=by clear * - nd ii vn iv;omega
   have sh:=sharp g0
-  have sh75:r<=0 \/ 2<=r \/ w<=0 \/ 2<=w \/ k<=1:=by clear * - sh;omega
+  have sh75:r≤0 ∨ 2≤r ∨ w≤0 ∨ 2≤w ∨ k≤1:=by clear * - sh;omega
   have gp:¬0<g:=by clear * - g0;omega
-  suffices answer:0<=8*k+10*r-5*e-1*w-10*g+18*i-14*v+10*(2*D)+1*cash by
+  suffices answer:0≤8*k+10*r-5*e-1*w-10*g+18*i-14*v+10*(2*D)+1*cash by
    simp only[ueU.value,longRate77x9x845,power75,if_neg gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(8*k+10*r-5*e-1*w-10*g+18*i-14*v+10*(2*D)+1*cash):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge pe (0:ℤ)
-  .linarith only[eu,pee,rn,zz0]
-  .obtain zz1|zz1:=lt_or_ge pe (1:ℤ)
-   .obtain vz75|vz75:=vz75
-    .obtain zero75|zero75:=zero75
-     .obtain nd75|nd75:=nd75
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,en,g0,ii,ki,mov,pee,pos,vz75,wi,zz0]
-       .linarith only[eu,ki,mov,nd75,pee,vn,zero75,zz1]
-       .linarith only[bad,en,g0,ii,lo,mov,pee,pos,vz75,wi,zz0]
-       .obtain rare9|rare9|rare9|rare9|rare9|rare9|rare9:=rare9
-        .linarith only[mov,nd75,rare9,vn,wi]
-        .linarith only[bad,g0,ii,lo,mov,pee,pos,rare9,vz75,wi,zz0]
-        .linarith only[rare9,zero75]
-        .linarith only[bad,g0,ii,lo,mov,pee,pos,rare9,vz75,wi,zz0]
-        .linarith only[nd75,rare9,vn]
-        .linarith only[rare9,vz75]
-        .linarith only[bad,en,g0,ii,lo,mov,pee,rare9,vz75,wi,zz0]
-       .linarith only[eu,ki,mov,nd75,pee,vn,zero75,zz1]
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,en,g0,ii,ki,mov,pee,pos,vz75,wi,zz0]
-       .linarith only[iv,ki,mov,nd75,pee,vn,zero75,zz1]
-       .linarith only[bad,en,g0,ii,lo,mov,pee,pos,vz75,wi,zz0]
-       .obtain rare9|rare9|rare9|rare9|rare9|rare9|rare9:=rare9
-        .linarith only[bad,en,g0,lo,mov,pee,pos,rare9,vz75,wi,zz0]
-        .linarith only[nd75,pee,rare9,zz1]
-        .linarith only[rare9,zero75]
-        .linarith only[bad,g0,lo,mov,nd75,pos,rare9,vz75,wi]
-        .linarith only[bad,en,g0,lo,mov,pee,pos,rare9,vz75,wi,zz0]
-        .linarith only[rare9,vz75]
-        .linarith only[bad,en,g0,ii,lo,mov,pee,rare9,vz75,wi,zz0]
-       .linarith only[iv,ki,mov,nd75,pee,vn,zero75,zz1]
-     .obtain mov|mov|mov|mov|mov:=mov
-      .linarith only[bad,en,g0,ii,ki,mov,pee,pos,vz75,wi,zz0]
-      .linarith only[eu,mov,pee,zero75,zz1]
-      .linarith only[bad,en,g0,ii,lo,mov,pee,pos,vz75,wi,zz0]
-      .obtain rare9|rare9|rare9|rare9|rare9|rare9|rare9:=rare9
-       .linarith only[bad,en,g0,lo,mov,pee,pos,rare9,vz75,wi,zz0]
-       .linarith only[bad,g0,ii,lo,mov,pee,pos,rare9,vz75,wi,zz0]
-       .linarith only[bad,en,g0,ii,lo,mov,pee,pos,rare9,vz75,zz0]
-       .linarith only[bad,g0,ii,lo,mov,pee,pos,rare9,vz75,wi,zz0]
-       .linarith only[bad,en,g0,lo,mov,pee,pos,rare9,vz75,wi,zz0]
-       .linarith only[rare9,vz75]
-       .linarith only[bad,en,g0,ii,lo,mov,pee,rare9,vz75,wi,zz0]
-      .linarith only[eu,mov,pee,zero75,zz1]
-    .linarith only[eu,pee,vz75,zz1]
-   .obtain vt75|vt75|vt75:=vt75
-    .linarith only[bad,en,g0,ii,ki,lo,pee,pos,so,vt75,zz1]
-    .linarith only[bad,en,g0,ii,ki,lo,pee,pos,so,vt75,zz1]
-    .linarith only[bad,en,g0,ii,iv,lo,pee,pos,so,vt75,zz1]
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (2) (2*D) pe pg pt 0 0 0 0 (_LTx.cF1 (_LTx.mkL (1,[(0,18),(1,-14),(2,8),(3,10),(4,-5),(5,-1),(6,-10),(8,20),(9,1)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkL (-2,[(8,-2)]) (by clear * - lo;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.movCH mov) (_LTx.cF1 (_LTx.posH pos) (_LTx.cF1 (_LTx.rare9H rare9) (_LTx.AllF_app (_LTx.stH ii vn iv en eu rn ki so an) (_LTx.b0H g0 wi zero75 vz75 vt75 nd75 sh75 pee))))))) (.k 12 0 (.s 0x1050c4b00010c0) (.k 12 1 (.o 3 (.o 3 (.s 0x25004c43c80d818624a1004e024090200bb048c514608118720c8438d280086000800292e406c1031200051620261a83010c32a000525c810a00604c3506021802c65000094280040012041806070a1800292e406c1031220061a83010c50201632a00240525480405181861ca24400c2d0582105d40008498090871013028c4141801c00149520101460618728910e30b084400175001a42012600421cc0a3105060270120484c059820624a2c408c3506021865400428004001000094031000292c50002ac0e31441020261882e10a30a0004a10002000a4b0c030390400a94508098620b8428c2800109400310028a012001202928420026c0a30c51020061482a1062ca000483c24800443581061ca0800e000a4a108009b028c3144086985041a000b2800d05) (.s 0x41ec0830e5040240120484805581c620a28408c3105c2146140042000400149521160618700028910130b416084175000292a500028c0c31240e20261682c1082ea0005254a0084581861c404c2d0582100505d4000a4a8c030310380a144880985a0b0420ba800149521160618710030b416084281009175001a0292641e024c0830a50e2006128281042aa000483980c618a04008000a499078093020c29438861848412000aa8011)) (.s 0x1068c0b01028c0)) (.s 0x8047144a48906983a093008c182004d22008085248940044906983a093008c1824d4000a48808085040144906983a093008c189a8009)))
  have gp:0<g:=by clear * - ge;omega
- have upp:16<=g:=by clear * - gp pge;omega
- have ve75:v<=0 \/ e=1:=by clear * - ii iv ve;omega
+ have upp:16≤g:=by clear * - gp pge;omega
+ have ve75:v≤0 ∨ e=1:=by clear * - ii iv ve;omega
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .suffices answer:0<=8*k+10*r-5*e-1*w-10*g+18*i-14*v+10*(2*D)+1*cash by
+ ·suffices answer:0≤8*k+10*r-5*e-1*w-10*g+18*i-14*v+10*(2*D)+1*cash by
    simp only[ueU.value,longRate77x9x845,power75,if_pos gp]
    linarith only[answer]
   by_contra! hn
-  have bad:0<=-1-(8*k+10*r-5*e-1*w-10*g+18*i-14*v+10*(2*D)+1*cash):=by clear * - hn;omega
+  have bad:0≤-1-(8*k+10*r-5*e-1*w-10*g+18*i-14*v+10*(2*D)+1*cash):=by clear * - hn;omega
   obtain far|far:=far
-  .linarith only[bad,eu,far,gr,ii,lo,pos,so,upp,vn]
-  .linarith only[bad,eu,far,ii,iv,ki,lo,pos,so,upp]
- .have vr75:v<=0 \/ 2<=r:=by clear * - ii iv vr;omega
-  have dn75:0<=D:=by clear * - mov kn;omega
+  ·linarith only[bad,eu,far,gr,ii,lo,pos,so,upp,vn]
+  ·linarith only[bad,eu,far,ii,iv,ki,lo,pos,so,upp]
+ ·have vr75:v≤0 ∨ 2≤r:=by clear * - ii iv vr;omega
+  have dn75:0≤D:=by clear * - mov kn;omega
   let gd43:=8*pg-D
   have gde43:2*gd43=g-2*D:=by unfold gd43;clear * - pge;omega
   let gap43:=pe-1*gd43
   have eq43:2*gap43=r-g+2*D-e:=by unfold gap43;clear * - pee gde43;omega
-  suffices answer:0<=8*k+10*r-5*e-1*w-10*g+18*i-14*v+10*(2*D)+1*cash by
+  suffices answer:0≤8*k+10*r-5*e-1*w-10*g+18*i-14*v+10*(2*D)+1*cash by
    simp only[ueU.value,longRate77x9x845,power75,if_pos gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(8*k+10*r-5*e-1*w-10*g+18*i-14*v+10*(2*D)+1*cash):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge gap43 (0:ℤ)
-  .obtain zz1|zz1:=lt_or_ge gd43 (1:ℤ)
-   .linarith only[eq43,eu,gde43,rn,zz0,zz1]
-   .obtain zz2|zz2:=lt_or_ge k (0:ℤ)
-    .linarith only[gde43,iv,kn,lg,so,vn,zz1,zz2]
-    .linarith only[bad,eq43,eu,iv,lg,pos,so,zz0,zz2]
-  .obtain vr75|vr75:=vr75
-   .linarith only[bad,eq43,ii,kn,lg,pos,rn,so,vr75,zz0]
-   .linarith only[bad,eq43,ii,iv,kn,lg,pos,so,vr75,zz0]
- .have va75:v<=0 \/ a=1:=by clear * - ii iv va;omega
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (2) (2*D) pe pg pt 0 gd43 gap43 0 (_LTx.cF1 (_LTx.mkL (1,[(0,18),(1,-14),(2,8),(3,10),(4,-5),(5,-1),(6,-10),(8,20),(9,1)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkE (0,[(3,-1),(4,1),(6,1),(8,-2),(17,2)]) (0,[(3,1),(4,-1),(6,-1),(8,2),(17,-2)]) (by clear * - eq43;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.mkE (0,[(6,-1),(8,2),(16,2)]) (0,[(6,1),(8,-2),(16,-2)]) (by clear * - gde43;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.knH kn) (_LTx.cF1 (_LTx.mkL (0,[(0,-1),(3,-1),(6,1),(8,-2)]) (by clear * - lg;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.posH pos) (_LTx.cF1 (_LTx.vrH vr75) (_LTx.stH ii vn iv en eu rn ki so an)))))))) (.s 0x1411030050691681910242408d1340830a10001450691681910242408d134080291820040f10482401a11250828800400228024a1063903600444e00051034002078c2c4088940142046)
+ ·have va75:v≤0 ∨ a=1:=by clear * - ii iv va;omega
   let half75:=pt/2
-  have odd75:0<=D \/ pt=2*half75+1:=by
-   by_cases hd:0<=D
-   .exact Or.inl hd
+  have odd75:0≤D ∨ pt=2*half75+1:=by
+   by_cases hd:0≤D
+   ·exact Or.inl hd
    obtain ⟨zz75,hz75⟩:=(ng (by omega)).2
    unfold half75;clear * - hz75 pte;omega
-  suffices answer:0<=8*k+10*r-5*e-1*w-10*g+18*i-14*v+10*(2*D)+1*cash by
+  suffices answer:0≤8*k+10*r-5*e-1*w-10*g+18*i-14*v+10*(2*D)+1*cash by
    simp only[ueU.value,longRate77x9x845,power75,if_pos gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(8*k+10*r-5*e-1*w-10*g+18*i-14*v+10*(2*D)+1*cash):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge v (1:ℤ)
-  .obtain zz1|zz1:=lt_or_ge pe (6:ℤ)
-   .obtain zz2|zz2:=lt_or_ge D (0:ℤ)
-    .obtain zz3|zz3:=lt_or_ge pg (2:ℤ)
-     .obtain zz4|zz4:=lt_or_ge pe (5:ℤ)
-      .linarith only[an,eu,iv,pee,upp,vn,wm,wv,zz4]
-      .obtain zz5|zz5:=lt_or_ge k (11:ℤ)
-       .obtain zz6|zz6:=lt_or_ge i (1:ℤ)
-        .linarith only[an,eu,pee,so,upp,vn,wm,zz1,zz5,zz6]
-        .obtain zz7|zz7:=lt_or_ge e (1:ℤ)
-         .linarith only[an,iv,pee,upp,vn,wm,wv,zz1,zz7]
-         .obtain zz8|zz8:=lt_or_ge k (10:ℤ)
-          .obtain zz9|zz9:=lt_or_ge pt (10:ℤ)
-           .linarith only[an,eu,iv,pee,pte,so,upp,vn,wm,zz1,zz9]
-           .linarith only[iv,pee,pte,so,vn,zz4,zz7,zz8,zz9]
-          .linarith only[bad,lo,pee,pge,pos,so,zz0,zz3,zz4,zz6,zz7,zz8]
-       .obtain zz6|zz6:=lt_or_ge pt (11:ℤ)
-        .linarith only[an,eu,pee,pte,upp,wm,zz1,zz5,zz6]
-        .obtain zz7|zz7:=lt_or_ge i (1:ℤ)
-         .obtain zz8|zz8:=lt_or_ge k (12:ℤ)
-          .linarith only[an,pee,pge,pte,wm,wp,zz1,zz3,zz6,zz7,zz8]
-          .obtain zz9|zz9:=lt_or_ge e (1:ℤ)
-           .linarith only[an,bad,ii,lo,pee,pos,wm,wp,zz0,zz1,zz8,zz9]
-           .linarith only[bad,ii,lo,pee,pge,pos,wp,zz0,zz3,zz4,zz8,zz9]
-         .linarith only[bad,en,lo,pee,pge,pos,so,zz0,zz3,zz4,zz5,zz7]
-     .linarith only[an,eu,iv,pee,pge,vn,wm,wv,zz1,zz3]
-    .linarith only[an,bad,eu,ii,pos,so,upp,vn,wm,wv,zz2]
-   .obtain zz2|zz2:=lt_or_ge k (11:ℤ)
-    .linarith only[an,bad,lo,pee,pos,so,vn,wm,zz1,zz2]
-    .obtain zz3|zz3:=lt_or_ge pt (11:ℤ)
-     .obtain zz4|zz4:=lt_or_ge half75 (5:ℤ)
-      .obtain odd75|odd75:=odd75
-       .linarith only[an,bad,eu,ii,odd75,pee,pos,pte,so,vn,wm,zz1,zz3]
-       .linarith only[an,bad,eu,ii,lo,odd75,pos,pte,so,wm,zz0,zz2,zz4]
-      .obtain odd75|odd75:=odd75
-       .linarith only[an,bad,eu,ii,odd75,pee,pos,pte,so,vn,wm,zz1,zz3]
-       .linarith only[odd75,zz3,zz4]
-     .obtain zz4|zz4:=lt_or_ge k (12:ℤ)
-      .obtain zz5|zz5:=lt_or_ge i (1:ℤ)
-       .linarith only[en,pee,pte,so,vn,zz1,zz3,zz4,zz5]
-       .obtain zz6|zz6:=lt_or_ge pt (12:ℤ)
-        .linarith only[an,bad,eu,lo,pos,pte,so,wm,zz0,zz2,zz5,zz6]
-        .obtain zz7|zz7:=lt_or_ge half75 (6:ℤ)
-         .obtain odd75|odd75:=odd75
-          .linarith only[an,bad,odd75,pee,pos,so,vn,wm,zz1,zz4]
-          .linarith only[odd75,zz6,zz7]
-         .obtain odd75|odd75:=odd75
-          .linarith only[an,bad,odd75,pee,pos,so,vn,wm,zz1,zz4]
-          .linarith only[en,iv,odd75,pee,pte,so,vn,zz1,zz4,zz7]
-      .obtain zz5|zz5:=lt_or_ge D (0:ℤ)
-       .obtain zz6|zz6:=lt_or_ge pg (2:ℤ)
-        .linarith only[bad,en,ii,lo,pee,pge,pos,wv,zz0,zz1,zz4,zz6]
-        .obtain zz7|zz7:=lt_or_ge i (1:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pe (11:ℤ)
-          .linarith only[an,eu,pee,pge,vn,wm,wv,zz6,zz7,zz8]
-          .obtain zz9|zz9:=lt_or_ge pg (3:ℤ)
-           .linarith only[an,bad,en,ii,lo,pee,pge,pos,so,vn,wm,zz8,zz9]
-           .linarith only[an,bad,eu,ii,lo,pge,pos,so,vn,wm,wv,zz9]
-         .linarith only[an,bad,eu,lo,pge,pos,so,vn,wm,wv,zz6,zz7]
-       .linarith only[an,bad,eu,ii,pos,so,vn,wm,wv,zz4,zz5]
-  .obtain va75|va75:=va75
-   .linarith only[va75,zz0]
-   .linarith only[bad,eu,ii,lo,pos,so,upp,va75,wm,wv,zz0]
-set_option maxHeartbeats 12000000
-def longRate77x9x807 : ueU := ⟨22,31,-45,-1,-31,65,-60,31,0⟩
-theorem longRate77x9x807good {j l:ℕ} (lj:l+3<=j) (hl:4<=l) : longRate77x9x807.Good72 2 j l := by
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (2) (2*D) pe pg pt 0 0 0 half75 (_LTx.cF1 (_LTx.mkL (1,[(0,18),(1,-14),(2,8),(3,10),(4,-5),(5,-1),(6,-10),(8,20),(9,1)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkL (-2,[(8,-2)]) (by clear * - lo;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.oddH odd75) (_LTx.cF1 (_LTx.mkE (0,[(6,1),(13,-16)]) (0,[(6,-1),(13,16)]) (by clear * - pge;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.posH pos) (_LTx.cF1 (_LTx.mkE (0,[(2,1),(3,-1),(5,1),(14,-2)]) (0,[(2,-1),(3,1),(5,-1),(14,2)]) (by clear * - pte;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.mkL (16,[(6,-1)]) (by clear * - upp;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.AllF_app (_LTx.stH ii vn iv en eu rn ki so an) (_LTx.b3H wm wv wp ve75 va75 pee))))))))) (.k 1 1 (.k 12 6 (.s 0x92a02212050c21441a71260e80019904924438a09101020e6021852876803170848093420410e00051e42683ac06310d086383cb0127080040581462907da18c78224060a8031601003040c580c1c818724e080a0f844823081420891c788038114c986b42b039050008274116910381420471a422c0a31062c516202e0030800367493620011000452040283cc08312d0a63a3eb0025c058404a45c0066880981429001c810a3040c598c94738008d84b80b08a800d1d06828e38254050801818624a2cc5c31000891c6908b028c418b14588080004a072401020d851c5849008907b000c314418a04a00532236022) (.s 0x93020202812651a31271842061480009c50093400012a51621e42471c61883ad0219e04da8449c01809728d11121439030e41f6800d002754224e10a84b9c834018f3008c514700c088a0f9030033638f00121360018a09628c68231c0d4801b3210249921260518708601528a10241c68031b1d58046c04442a12e02c20a523204e00334c101490126c410e3d81c824c342580410007d2004b81c810088049b10438f60720930d0960104001f48012c9493210c20800251c71a422e003306168383ab00387442220200012651ae0432cc080c8004083814e0720400200841c0981061805024ca35260e30c2900052e19c5881293210c20802a51c71a423204e023306168383ac00841c0981061805024ca35260e30c2900052e19c58812a941b3a49510038960120330709000a418194801b0a)) (.s 0x49501108228610a20d3803074180cc8249220408004001))
+
+
+def longRate77x9x807 : ueU := ⟨35,45,-78,-3,-45,96,-94,45,0⟩
+theorem longRate77x9x807good {j l:ℕ} (lj:l+3≤j) (hl:4≤l) : longRate77x9x807.Good72 2 j l := by
  refine ⟨by decide,by decide,by decide,?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor
  have hd16:(16:ℤ)∣(2:ℤ)^l:=pow_dvd_pow (2:ℤ) hl
- have lh:(16:ℤ)<=(2:ℤ)^l:=Int.le_of_dvd (by positivity) hd16
+ have lh:(16:ℤ)≤(2:ℤ)^l:=Int.le_of_dvd (by positivity) hd16
  obtain ⟨hp,lo,gg,dd,tt,stp,ng⟩:=u4V ft lj
  have cs:=ft.cases
  have an:=ft.an
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so₀⟩:=ft.st
- have so:4*v-3*i<=2*k-w:=by clear * - so₀ bn;omega
- have mov:0<=(2:ℤ)^l*D \/ k-r+w<= -3*(2:ℤ)^l \/ 3*(2:ℤ)^l<=k-r+w \/ k-r+w=(2:ℤ)^l \/ k-r+w= -(2:ℤ)^l:=by
-  by_cases hd:0<=(2:ℤ)^l*D
-  .exact Or.inl hd
+ have so:4*v-3*i≤2*k-w:=by clear * - so₀ bn;omega
+ have mov:0≤(2:ℤ)^l*D ∨ k-r+w≤ -3*(2:ℤ)^l ∨ 3*(2:ℤ)^l≤k-r+w ∨ k-r+w=(2:ℤ)^l ∨ k-r+w= -(2:ℤ)^l:=by
+  by_cases hd:0≤(2:ℤ)^l*D
+  ·exact Or.inl hd
   exact Or.inr (ng (lt_of_not_ge hd)).1
- have hi9:k-r+w=0 \/ k-r+w<= -(2:ℤ)^l \/ (2:ℤ)^l<=k-r+w:=by clear * - stp;omega
+ have hi9:k-r+w=0 ∨ k-r+w≤ -(2:ℤ)^l ∨ (2:ℤ)^l≤k-r+w:=by clear * - stp;omega
  simp only[cond_true] at cs
  obtain ⟨pg,pge⟩:=(show (128:ℤ)∣g from (show (8:ℤ)*16∣8*(2:ℤ)^l from mul_dvd_mul_left _ hd16).trans gg)
  obtain ⟨pt,pte⟩:=hd16.trans tt
  obtain ⟨pd,pde⟩:=hd16.trans dd
  obtain ⟨pe,pee⟩:=Int.dvd_of_emod_eq_zero er
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have zero75:0<=w \/ -w<=k:=by clear * - zero;omega
-  have vz75:v<=0 \/ 2<=r /\ w<=0:=by clear * - z3 ii iv;omega
-  have vt75:v<=0 \/ 0<=w \/ 1-w<=k:=by clear * - z3 ii iv;omega
+ ·have zero75:0≤w ∨ -w≤k:=by clear * - zero;omega
+  have vz75:v≤0 ∨ 2≤r ∧ w≤0:=by clear * - z3 ii iv;omega
+  have vt75:v≤0 ∨ 0≤w ∨ 1-w≤k:=by clear * - z3 ii iv;omega
   have nd:=node g0
-  have nd75:i+v<=0 \/ e=0:=by clear * - nd ii vn iv;omega
+  have nd75:i+v≤0 ∨ e=0:=by clear * - nd ii vn iv;omega
   have sh:=sharp g0
-  have sh75:r<=0 \/ 2<=r \/ w<=0 \/ 2<=w \/ k<=1:=by clear * - sh;omega
+  have sh75:r≤0 ∨ 2≤r ∨ w≤0 ∨ 2≤w ∨ k≤1:=by clear * - sh;omega
   have gp:¬0<g:=by clear * - g0;omega
   let gap43:=pe+8*pd
   have eq43:2*gap43=r+(2:ℤ)^l*D-e:=by unfold gap43;clear * - pee pde;omega
   let half75:=pe+8*pt
   have par9:2*half75=k+w-e:=by unfold half75;clear * - pee pte;omega
-  suffices answer:0<=22*k+31*r-45*e-1*w-31*g+65*i-60*v+31*((2:ℤ)^l*D)+2*cash by
+  suffices answer:0≤35*k+45*r-78*e-3*w-45*g+96*i-94*v+45*((2:ℤ)^l*D)+2*cash by
    simp only[ueU.value,longRate77x9x807,if_neg gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(22*k+31*r-45*e-1*w-31*g+65*i-60*v+31*((2:ℤ)^l*D)+2*cash):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge e (1:ℤ)
-  .obtain zz1|zz1:=lt_or_ge i (1:ℤ)
-   .obtain zero75|zero75:=zero75
-    .obtain zl|zl:=zl
-     .obtain vz75|vz75:=vz75
-      .obtain hi9|hi9|hi9:=hi9
-       .linarith only[bad,g0,hi9,ii,pos,rn,vz75,wi,zl,zz0]
-       .linarith only[bad,g0,hi9,ii,ki,lh,pos,vz75,zero75,zl,zz0]
-       .linarith only[bad,floor,g0,hi9,lh,lo,rn,vz75,wi,zz0,zz1]
-      .linarith only[bad,floor,g0,ii,iv,so,vz75,zl,zz0]
-     .linarith only[bad,g0,ii,ki,pos,so,zero75,zl,zz0,zz1]
-    .obtain vz75|vz75:=vz75
-     .obtain zl|zl:=zl
-      .obtain hi9|hi9|hi9:=hi9
-       .linarith only[bad,g0,hi9,ii,pos,rn,vz75,wi,zl,zz0]
-       .linarith only[bad,g0,hi9,ii,ki,lo,pos,vz75,zero75,zz0]
-       .linarith only[bad,floor,g0,hi9,lh,lo,rn,vz75,wi,zz0,zz1]
-      .linarith only[bad,g0,ii,ki,pos,vz75,zero75,zl,zz0]
-     .obtain zl|zl:=zl
-      .linarith only[bad,floor,g0,ii,iv,so,vz75,zl,zz0]
-      .obtain vt75|vt75|vt75:=vt75
-       .linarith only[bad,g0,ii,ki,pos,vt75,zero75,zl,zz0]
-       .linarith only[bad,g0,ki,pos,so,vt75,zl,zz0,zz1]
-       .linarith only[bad,g0,ii,iv,pos,so,vt75,zl,zz0]
-   .obtain zero75|zero75:=zero75
-    .obtain zl|zl:=zl
-     .obtain hi9|hi9|hi9:=hi9
-      .linarith only[bad,g0,hi9,ii,iv,pos,rn,wi,zl,zz0,zz1]
-      .linarith only[bad,g0,hi9,iv,ki,lo,pos,zero75,zz0,zz1]
-      .linarith only[bad,floor,g0,hi9,iv,lh,lo,rn,wi,zz0,zz1]
-     .linarith only[bad,g0,ii,iv,ki,pos,zero75,zl,zz0,zz1]
-    .obtain zl|zl:=zl
-     .obtain hi9|hi9|hi9:=hi9
-      .linarith only[bad,g0,hi9,ii,iv,pos,rn,wi,zl,zz0,zz1]
-      .linarith only[bad,g0,hi9,iv,ki,lh,pos,rn,zl,zz0,zz1]
-      .linarith only[bad,floor,g0,hi9,iv,lh,rn,wi,zl,zz0,zz1]
-     .linarith only[bad,g0,iv,ki,pos,zero75,zl,zz0,zz1]
-  .obtain zz1|zz1:=lt_or_ge gap43 (0:ℤ)
-   .obtain zz2|zz2:=lt_or_ge gap43 (-8:ℤ)
-    .obtain nd75|nd75:=nd75
-     .obtain zl|zl:=zl
-      .linarith only[bad,eq43,eu,floor,g0,ii,nd75,rn,wi,zl,zz2]
-      .obtain zero75|zero75:=zero75
-       .linarith only[eq43,eu,ki,nd75,vn,zero75,zl,zz2]
-       .linarith only[eq43,eu,zero75,zl,zz2]
-     .linarith only[nd75,zz0]
-    .obtain nd75|nd75:=nd75
-     .obtain zero75|zero75:=zero75
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[eq43,eu,mov,rn,zz1]
-       .linarith only[eq43,eu,ki,lh,lo,mov,nd75,vn,zero75,zz1]
-       .linarith only[bad,eu,g0,ii,lh,lo,mov,nd75,pos,rn,wi]
-       .linarith only[bad,eq43,eu,floor,g0,ii,lh,lo,mov,nd75,wi,zz2]
-       .linarith only[eq43,eu,ki,lo,mov,nd75,vn,zero75,zz1]
-      .obtain zl|zl:=zl
-       .obtain mov|mov|mov|mov|mov:=mov
-        .linarith only[eq43,eu,mov,rn,zz1]
-        .linarith only[eq43,eu,lh,lo,mov,zero75,zz1]
-        .linarith only[bad,eu,floor,g0,ii,lh,lo,mov,nd75,rn,wi]
-        .linarith only[bad,eq43,eu,floor,g0,ii,lh,lo,mov,nd75,wi,zz2]
-        .linarith only[bad,eu,g0,ii,ki,lh,mov,nd75,pos,zero75,zl]
-       .linarith only[eq43,eu,zero75,zl,zz1]
-     .linarith only[nd75,zz0]
-   .obtain zz2|zz2:=lt_or_ge gap43 (1:ℤ)
-    .obtain zz3|zz3:=lt_or_ge half75 (0:ℤ)
-     .obtain zero75|zero75:=zero75
-      .linarith only[bad,eq43,eu,g0,ki,par9,pos,so,zero75,zz1,zz3]
-      .linarith only[eu,par9,zero75,zz3]
-     .obtain zz4|zz4:=lt_or_ge k (1:ℤ)
-      .linarith only[bad,eq43,g0,par9,pos,so,vn,zz0,zz1,zz3,zz4]
-      .obtain nd75|nd75:=nd75
-       .linarith only[bad,eq43,eu,g0,ii,nd75,pos,so,zz1,zz4]
-       .linarith only[nd75,zz0]
-    .obtain nd75|nd75:=nd75
-     .linarith only[bad,eq43,eu,g0,ii,ki,nd75,pos,so,zz2]
-     .linarith only[nd75,zz0]
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash ((2:ℤ)^l) ((2:ℤ)^l*D) pe pg pt pd 0 gap43 half75 (_LTx.cF1 (_LTx.mkL (1,[(0,96),(1,-94),(2,35),(3,45),(4,-78),(5,-3),(6,-45),(9,2),(11,45)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkE (0,[(3,-1),(4,1),(11,-1),(17,2)]) (0,[(3,1),(4,-1),(11,1),(17,-2)]) (by clear * - eq43;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.flrH floor) (_LTx.cF1 (_LTx.hi9H hi9) (_LTx.cF1 (_LTx.lhH lh) (_LTx.cF1 (_LTx.mkL (0,[(10,-1),(11,-1)]) (by clear * - lo;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.movSH mov) (_LTx.cF1 (_LTx.mkE (0,[(2,-1),(4,1),(5,-1),(18,2)]) (0,[(2,1),(4,-1),(5,1),(18,-2)]) (by clear * - par9;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.posH pos) (_LTx.cF1 (_LTx.mkE (0,[(2,1),(3,-1),(5,1),(14,-16)]) (0,[(2,-1),(3,1),(5,-1),(14,16)]) (by clear * - pte;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.zlSH zl) (_LTx.AllF_app (_LTx.stH ii vn iv en eu rn ki so an) (_LTx.b0H g0 wi zero75 vz75 vt75 nd75 sh75 pee))))))))))))) (.k 4 1 (.k 0 1 (.s 0x1509328049830c59b1822071523834081126001843ca00238c3166c60881c1409000526005443ca14c3166c60881c200812004a8d9410c188000a24e185acd1030490fa800128118251a10001349b30a5992050911e5000202621a506936614a34b3230040a1223ca000525804c434244a30c29600608814792008a4b0098869419852cc8c09028410f24051a00418e28810049b30a5992050821e5000200631a50ea32200934612b304081023aa0005254048430a08c25465660600810204754000a4a8c6809143886184ac01020408ea40110d49700510e28408d30b59a18120604fa4051b28218310001449c30b59a2060921f50002502304a34200026936614b3240a1223ca0005258010248a0c430c2946966460081479400084914180208624d9852c00c110282792008a4b0099419852cc8868c09028410f24051a00418e28810049b30a5992050821e5000292a31a02450ea32200612b304081023aa0005254048a08c25465660430600810204754000a4a8c6809143886184ac01020408ea40110d11) (.s 0x125400c430a08c25660604810240752028c8c680194388024d184acc1020480ea800149418c00228651810030859720308f1c50002004216502932610a30b2e30040611e38a000525000842c23ca28c2160063080c71200aa4a941184acc0018860c09020480ea4051918d00328710049a3095982040901d5000292831800450ca30200610b2e40611e38a0005250a04c2146165c00842c60080c23c714000a4a0010858479451842c00c61018e2401511)) (.k 17 0 (.k 17 (-8) (.s 0x634048a1dc0444d268c2560083824075401030084018e01328870211449b30a58120f0801e5000a2a40a0210084566ca0860621478a01088c838214ba802cdc428f1c00118f70329621088459d51a003800250231e421108b3aa34006000484160063e21474800890884a001887acd9410c0c428f20021119070429750059b8851e3800231ee0652c421108b3aa34007000424c008438a0463c8422116754680120009082c00c7c428e900110d0523a) (.s 0x10700908648094ba4d184ac00480ea4090328021011901449c30b1815820921f50040e02100400846410a68208005274c3062960c814048214010888d041000a4e9860c52c1902800120728090411a01549d88559f30c081205000320810400230051442223493a618b0640a000481c600054a2a41046927621567cc3020481600082868a9028084021159b2821818861e280422a392085323200050004050a2546c40020925c842211678c2c31a3ea100484146d668a0460221474c0009082c00c7c428e9001121109400310f59b2821818861e400422a39208532320005000463c050a2546c401270c2d6688402087d4000a4b940985a8dacd00a0870c01080410fa800121058018f8851d200221a0a184a)) (.s 0x4080210125004442c200a2883620566cc207120029030084051b18f01408128d49721088559e30b0ee0033ea1125d66884040a214678a00c2c0502047d4000a4c909082443ad014018680b04190a401042822128875a049930d0160830c010a441119052060108012400020251840b2043060014428838a02404586024ac419072ce18494048088b0060480ea801104a146)))
  have gp:0<g:=by clear * - ge;omega
- have upp:8*(2:ℤ)^l<=g:=Int.le_of_dvd gp gg
- have ve75:v<=0 \/ e=1:=by clear * - ii iv ve;omega
+ have upp:8*(2:ℤ)^l≤g:=Int.le_of_dvd gp gg
+ have ve75:v≤0 ∨ e=1:=by clear * - ii iv ve;omega
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .suffices answer:0<=22*k+31*r-45*e-1*w-31*g+65*i-60*v+31*((2:ℤ)^l*D)+2*cash by
+ ·suffices answer:0≤35*k+45*r-78*e-3*w-45*g+96*i-94*v+45*((2:ℤ)^l*D)+2*cash by
    simp only[ueU.value,longRate77x9x807,if_pos gp]
    linarith only[answer]
   by_contra! hn
-  have bad:0<=-1-(22*k+31*r-45*e-1*w-31*g+65*i-60*v+31*((2:ℤ)^l*D)+2*cash):=by clear * - hn;omega
+  have bad:0≤-1-(35*k+45*r-78*e-3*w-45*g+96*i-94*v+45*((2:ℤ)^l*D)+2*cash):=by clear * - hn;omega
   obtain far|far:=far
-  .linarith only[bad,eu,far,gr,ii,iv,lh,lo,pos,so,upp]
-  .linarith only[bad,eu,far,ii,iv,ki,lh,lo,pos,so,upp]
- .have vr75:v<=0 \/ 2<=r:=by clear * - ii iv vr;omega
+  ·linarith only[bad,eu,far,gr,ii,iv,lh,lo,pos,so,upp]
+  ·linarith only[bad,eu,far,ii,iv,ki,lh,lo,pos,so,upp]
+ ·have vr75:v≤0 ∨ 2≤r:=by clear * - ii iv vr;omega
   let gd43:=8*pg-pd
   have gde43:16*gd43=g-(2:ℤ)^l*D:=by unfold gd43;clear * - pge pde;omega
   let gap43:=pe-8*gd43
   have eq43:2*gap43=r-g+(2:ℤ)^l*D-e:=by unfold gap43;clear * - pee gde43;omega
-  suffices answer:0<=22*k+31*r-45*e-1*w-31*g+65*i-60*v+31*((2:ℤ)^l*D)+2*cash by
+  suffices answer:0≤35*k+45*r-78*e-3*w-45*g+96*i-94*v+45*((2:ℤ)^l*D)+2*cash by
    simp only[ueU.value,longRate77x9x807,if_pos gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(22*k+31*r-45*e-1*w-31*g+65*i-60*v+31*((2:ℤ)^l*D)+2*cash):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge gap43 (0:ℤ)
-  .obtain zz1|zz1:=lt_or_ge gd43 (1:ℤ)
-   .linarith only[eq43,eu,gde43,rn,zz0,zz1]
-   .linarith only[bad,eq43,eu,gde43,iv,kn,lg,pos,so,zz0,zz1]
-  .obtain zz1|zz1:=lt_or_ge gd43 (1:ℤ)
-   .obtain zz2|zz2:=lt_or_ge gap43 (1:ℤ)
-    .obtain zz3|zz3:=lt_or_ge k (1:ℤ)
-     .obtain zz4|zz4:=lt_or_ge e (1:ℤ)
-      .linarith only[bad,eq43,ii,kn,pos,rn,so,zz0,zz3,zz4]
-      .obtain zz5|zz5:=lt_or_ge gd43 (0:ℤ)
-       .linarith only[eq43,eu,gde43,rn,zz2,zz5]
-       .linarith only[bad,eq43,gde43,kn,pos,so,vn,zz0,zz3,zz4,zz5]
-     .obtain vr75|vr75:=vr75
-      .linarith only[bad,eq43,eu,gde43,ii,kn,pos,vr75,zz0,zz1,zz3]
-      .linarith only[bad,eu,gde43,ii,iv,kn,pos,so,vr75,zz1]
-    .linarith only[bad,eq43,eu,ii,iv,kn,pos,rn,so,zz2]
-   .linarith only[bad,eu,gde43,ii,iv,kn,lg,pos,so,zz1]
- .have va75:v<=0 \/ a=1:=by clear * - ii iv va;omega
-  have gsplit:g=8*(2:ℤ)^l \/ 16*(2:ℤ)^l<=g:=by
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash ((2:ℤ)^l) ((2:ℤ)^l*D) pe pg pt pd gd43 gap43 0 (_LTx.cF1 (_LTx.mkL (1,[(0,96),(1,-94),(2,35),(3,45),(4,-78),(5,-3),(6,-45),(9,2),(11,45)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkE (0,[(3,-1),(4,1),(6,1),(11,-1),(17,2)]) (0,[(3,1),(4,-1),(6,-1),(11,1),(17,-2)]) (by clear * - eq43;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.mkE (0,[(6,-1),(11,1),(16,16)]) (0,[(6,1),(11,-1),(16,-16)]) (by clear * - gde43;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.knH kn) (_LTx.cF1 (_LTx.mkL (0,[(0,-1),(3,-1),(6,1),(11,-1)]) (by clear * - lg;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkE (0,[(3,1),(4,-1),(12,-2)]) (0,[(3,-1),(4,1),(12,2)]) (by clear * - pee;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.posH pos) (_LTx.cF1 (_LTx.veH ve75) (_LTx.cF1 (_LTx.vrH vr75) (_LTx.stH ii vn iv en eu rn ki so an)))))))))) (.s 0x180081c63402c224a112322056543b900cb24400c08a28519159080048d2080ee5032e81003422ca1882580063d23a0056503b920cc24400008e28920c6071924918045970ee5433691083180c64ca0445800023c24e00811060c0301898c04912022816071921158045970800101b5000222c4040010020003ca2080581864524200d6583b940cd2440511213214243280059388120719400f08928448c0ee4032c91200164980883620450a00a10231028c2300060c0032)
+ ·have va75:v≤0 ∨ a=1:=by clear * - ii iv va;omega
+  have gsplit:g=8*(2:ℤ)^l ∨ 16*(2:ℤ)^l≤g:=by
    obtain ⟨u9,h9⟩:=gg
    have z9:0<8*(2:ℤ)^l:=by positivity
-   have z10:1<=u9:=(le_of_mul_le_mul_left (by rw[mul_one,<-h9];exact upp) z9)
+   have z10:1≤u9:=(le_of_mul_le_mul_left (by rw[mul_one,←h9];exact upp) z9)
    by_cases one:u9=1
-   .left;rw[h9,one,mul_one]
+   ·left;rw[h9,one,mul_one]
    right
-   have mx:=mul_le_mul_of_nonneg_left (show 2<=u9 by omega) z9.le
+   have mx:=mul_le_mul_of_nonneg_left (show 2≤u9 by omega) z9.le
    linarith only[h9,mx]
-  have tsplit:0<=(2:ℤ)^l*D \/ k-r+w<=9*(2:ℤ)^l \/ 11*(2:ℤ)^l<=k-r+w:=by
-   by_cases hd:0<=(2:ℤ)^l*D
-   .exact Or.inl hd
+  have tsplit:0≤(2:ℤ)^l*D ∨ k-r+w≤9*(2:ℤ)^l ∨ 11*(2:ℤ)^l≤k-r+w:=by
+   by_cases hd:0≤(2:ℤ)^l*D
+   ·exact Or.inl hd
    obtain ⟨u9,h9⟩:=(ng (lt_of_not_ge hd)).2
    right
-   have pp:0<=2*(2:ℤ)^l:=by positivity
-   rcases (show u9<=4 \/ 5<=u9 by omega) with h10|h10
-   .left;linarith only[h9,mul_le_mul_of_nonneg_left h10 pp]
+   have pp:0≤2*(2:ℤ)^l:=by positivity
+   rcases (show u9≤4 ∨ 5≤u9 by omega) with h10|h10
+   ·left;linarith only[h9,mul_le_mul_of_nonneg_left h10 pp]
    right;linarith only[h9,mul_le_mul_of_nonneg_left h10 pp]
-  suffices answer:0<=22*k+31*r-45*e-1*w-31*g+65*i-60*v+31*((2:ℤ)^l*D)+2*cash by
+  suffices answer:0≤35*k+45*r-78*e-3*w-45*g+96*i-94*v+45*((2:ℤ)^l*D)+2*cash by
    simp only[ueU.value,longRate77x9x807,if_pos gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(22*k+31*r-45*e-1*w-31*g+65*i-60*v+31*((2:ℤ)^l*D)+2*cash):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge v (1:ℤ)
-  .obtain zz1|zz1:=lt_or_ge pe (43:ℤ)
-   .obtain tsplit|tsplit|tsplit:=tsplit
-    .linarith only[an,bad,eu,lh,pee,pos,so,tsplit,upp,vn,wm,wv,zz1]
-    .linarith only[an,eu,iv,lh,pee,so,tsplit,upp,vn,wm,zz1]
-    .linarith only[an,bad,eu,lh,lo,pee,pos,tsplit,upp,vn,wm,wv,zz1]
-   .obtain zz2|zz2:=lt_or_ge i (1:ℤ)
-    .obtain zz3|zz3:=lt_or_ge e (1:ℤ)
-     .obtain gsplit|gsplit:=gsplit
-      .obtain tsplit|tsplit|tsplit:=tsplit
-       .linarith only[an,bad,eu,ii,pee,pos,so,tsplit,vn,wm,wv,zz1]
-       .linarith only[an,bad,eu,ii,lh,lo,pos,so,tsplit,upp,vn,wm]
-       .linarith only[bad,floor,gsplit,ii,lo,pee,pos,tsplit,vn,wm,wv,zz1,zz2,zz3]
-      .linarith only[an,bad,gsplit,ii,lh,lo,pos,so,vn,wm,wv,zz3]
-     .obtain zz4|zz4:=lt_or_ge pt (12:ℤ)
-      .obtain gsplit|gsplit:=gsplit
-       .obtain tsplit|tsplit|tsplit:=tsplit
-        .linarith only[an,bad,eu,ii,pee,pos,so,tsplit,vn,wm,wv,zz1]
-        .linarith only[an,bad,eu,ii,lh,lo,pos,so,tsplit,upp,vn,wm]
-        .linarith only[bad,floor,gsplit,lo,pee,pte,tsplit,wp,zz0,zz1,zz2,zz3,zz4]
-       .linarith only[an,bad,eu,floor,gsplit,lo,pee,so,vn,wm,wp,zz1,zz2]
-      .obtain zz5|zz5:=lt_or_ge pe (46:ℤ)
-       .linarith only[an,bad,eu,floor,lo,pee,pte,upp,wm,wp,zz0,zz2,zz4,zz5]
-       .obtain zz6|zz6:=lt_or_ge pg (2:ℤ)
-        .linarith only[bad,floor,lo,pee,pge,pte,upp,wp,zz0,zz2,zz3,zz4,zz5,zz6]
-        .obtain gsplit|gsplit:=gsplit
-         .obtain tsplit|tsplit|tsplit:=tsplit
-          .linarith only[an,bad,eu,ii,pee,pos,so,tsplit,vn,wm,wv,zz1]
-          .linarith only[an,bad,eu,ii,lh,lo,pos,so,tsplit,upp,vn,wm]
-          .linarith only[an,bad,eu,floor,gsplit,lo,pge,tsplit,wm,wp,zz0,zz2,zz6]
-         .linarith only[an,bad,eu,gsplit,ii,lo,pge,pos,so,wm,wp,zz0,zz6]
-    .obtain gsplit|gsplit:=gsplit
-     .obtain tsplit|tsplit|tsplit:=tsplit
-      .linarith only[an,bad,eu,ii,pee,pos,so,tsplit,vn,wm,wv,zz1]
-      .linarith only[an,bad,eu,ii,lh,lo,pos,so,tsplit,upp,vn,wm]
-      .linarith only[an,bad,eu,gsplit,lh,lo,pos,tsplit,vn,wm,wv,zz2]
-     .linarith only[an,bad,eu,gsplit,ii,lh,lo,pge,pos,so,wm,wp,zz0]
-  .obtain gsplit|gsplit:=gsplit
-   .obtain tsplit|tsplit|tsplit:=tsplit
-    .linarith only[an,bad,eu,ii,lh,pos,so,tsplit,upp,wm,wv,zz0]
-    .linarith only[an,bad,eu,ii,lh,lo,pos,so,tsplit,upp,vn,wm]
-    .linarith only[bad,eu,floor,gsplit,ii,lh,lo,pos,tsplit,wv,zz0]
-   .linarith only[an,bad,eu,gsplit,ii,lh,lo,pos,so,wm,wv,zz0]
-set_option maxHeartbeats 12000000
-def longRate77x9x598 : ueU := ⟨21,24,-14,-3,-24,24,-49,24,0⟩
-theorem longRate77x9x598good {j l:ℕ} (lj:l+3<=j) (hl:l=3) : longRate77x9x598.GoodLow9 1 j l := by
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash ((2:ℤ)^l) ((2:ℤ)^l*D) pe pg pt pd 0 0 0 (_LTx.cF1 (_LTx.mkL (1,[(0,96),(1,-94),(2,35),(3,45),(4,-78),(5,-3),(6,-45),(9,2),(11,45)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.flrH floor) (_LTx.cF1 (_LTx.gsH gsplit) (_LTx.cF1 (_LTx.lhH lh) (_LTx.cF1 (_LTx.mkL (0,[(10,-1),(11,-1)]) (by clear * - lo;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkE (0,[(6,1),(13,-128)]) (0,[(6,-1),(13,128)]) (by clear * - pge;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.posH pos) (_LTx.cF1 (_LTx.tsH tsplit) (_LTx.cF1 (_LTx.mkL (0,[(6,-1),(10,8)]) (by clear * - upp;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.AllF_app (_LTx.stH ii vn iv en eu rn ki so an) (_LTx.b3H wm wv wp ve75 va75 pee))))))))))) (.s 0x4800894328b9c4983a498852cb1068710049950812402251041e60ea04200934b30d0649b1cb28468331649550138b28910001308c59820f0ca6cd24b100424804ca20e2cc2546525443160083c388124da84090d09001128651738930749310a59620d0e200932a10054e05a14c64a3181881d410409270229668318964eb0421008001268431860518628850310149b59944e3000149551930138b28910001308c59820f1cd824942008490099441c5984a8ca4a8862c01078710249b508121a46c924710a2c622418c0230650c200b2a11e00a30c00e2083180460d458c44a1840023c0382540008478081429c418328b249084ac010607122498508125b32)
+
+def longRate77x9x598 : ueU := ⟨16,22,-13,-1,-22,48,-40,22,0⟩
+theorem longRate77x9x598good {j l:ℕ} (lj:l+3≤j) (hl:l=3) : longRate77x9x598.GoodLow9 1 j l := by
  refine ⟨by decide,by decide,by decide,?_⟩
  intro i b v k r e w g a z u n D ft node sharp cash pos floor fee9 low
  have power75:(2:ℤ)^l=8:=by rw[hl];decide
@@ -8398,407 +4999,73 @@ theorem longRate77x9x598good {j l:ℕ} (lj:l+3<=j) (hl:l=3) : longRate77x9x598.G
  have cs:=ft.cases
  have an:=ft.an
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so₀⟩:=ft.st
- have so:4*v-3*i<=2*k-w:=by clear * - so₀ bn;omega
+ have so:4*v-3*i≤2*k-w:=by clear * - so₀ bn;omega
  simp only[power75,cond_true] at lo gg tt ng cs
- have mov:0<=D \/ k-r+w<= -3*8 \/ 3*8<=k-r+w \/ k-r+w=8 \/ k-r+w= -8:=by
-  by_cases hd:0<=D
-  .exact Or.inl hd
+ have mov:0≤D ∨ k-r+w≤ -3*8 ∨ 3*8≤k-r+w ∨ k-r+w=8 ∨ k-r+w= -8:=by
+  by_cases hd:0≤D
+  ·exact Or.inl hd
   exact Or.inr (ng (by omega)).1
  obtain ⟨pg,pge⟩:=gg
  obtain ⟨pt,pte⟩:=tt
  obtain ⟨pe,pee⟩:=Int.dvd_of_emod_eq_zero er
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- .have zero75:0<=w \/ -w<=k:=by clear * - zero;omega
-  have vz75:v<=0 \/ 2<=r /\ w<=0:=by clear * - z3 ii iv;omega
-  have vt75:v<=0 \/ 0<=w \/ 1-w<=k:=by clear * - z3 ii iv;omega
-  have rare9:k<=1 \/ 1<=r \/ w<= -1 \/ 1<=w \/ 1 <= i \/ 1<=v \/ 4<=cash /\ 20*k-43<=cash:=by
+ ·have zero75:0≤w ∨ -w≤k:=by clear * - zero;omega
+  have vz75:v≤0 ∨ 2≤r ∧ w≤0:=by clear * - z3 ii iv;omega
+  have vt75:v≤0 ∨ 0≤w ∨ 1-w≤k:=by clear * - z3 ii iv;omega
+  have rare9:k≤1 ∨ 1≤r ∨ w≤ -1 ∨ 1≤w ∨ 1 ≤ i ∨ 1≤v ∨ 4≤cash ∧ 20*k-43≤cash:=by
    clear * - ii vn rn g0 fee9
-   by_cases ck:2<=k /\ r=0 /\ w=0 /\ i=0 /\ v=0
-   .obtain ⟨hc,hr,hw,hi,hv⟩:=ck
+   by_cases ck:2≤k ∧ r=0 ∧ w=0 ∧ i=0 ∧ v=0
+   ·obtain ⟨hc,hr,hw,hi,hv⟩:=ck
     have :=fee9 hc hr hw g0 hi hv
     omega
    omega
-  have low9:k<=5 \/ 1<=r \/ w<=0 \/ 2<=w \/ i<=0 \/ 20*k-54<=cash:=by
+  have low9:k≤5 ∨ 1≤r ∨ w≤0 ∨ 2≤w ∨ i≤0 ∨ 20*k-54≤cash:=by
    clear * - ii vn rn g0 iv low
-   by_cases ck:6<=k /\ r=0 /\ w=1 /\ i=1
-   .obtain ⟨hc,hr,hw,hi⟩:=ck
+   by_cases ck:6≤k ∧ r=0 ∧ w=1 ∧ i=1
+   ·obtain ⟨hc,hr,hw,hi⟩:=ck
     have :=low hc hr hw g0 hi
     omega
    omega
   have nd:=node g0
-  have nd75:i+v<=0 \/ e=0:=by clear * - nd ii vn iv;omega
+  have nd75:i+v≤0 ∨ e=0:=by clear * - nd ii vn iv;omega
   have sh:=sharp g0
-  have sh75:r<=0 \/ 2<=r \/ w<=0 \/ 2<=w \/ k<=1:=by clear * - sh;omega
+  have sh75:r≤0 ∨ 2≤r ∨ w≤0 ∨ 2≤w ∨ k≤1:=by clear * - sh;omega
   have gp:¬0<g:=by clear * - g0;omega
-  suffices answer:0<=21*k+24*r-14*e-3*w-24*g+24*i-49*v+24*(8*D)+1*cash by
+  suffices answer:0≤16*k+22*r-13*e-1*w-22*g+48*i-40*v+22*(8*D)+1*cash by
    simp only[ueU.value,longRate77x9x598,power75,if_neg gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(21*k+24*r-14*e-3*w-24*g+24*i-49*v+24*(8*D)+1*cash):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge e (1:ℤ)
-  .obtain zz1|zz1:=lt_or_ge pe (1:ℤ)
-   .obtain vz75|vz75:=vz75
-    .obtain zero75|zero75:=zero75
-     .obtain mov|mov|mov|mov|mov:=mov
-      .linarith only[bad,g0,ki,mov,pos,rn,so,vz75,zz0]
-      .linarith only[iv,ki,mov,pee,vn,zero75,zz0,zz1]
-      .linarith only[bad,floor,g0,iv,lo,mov,rn,vz75,wi,zz0]
-      .obtain low9|low9|low9|low9|low9|low9:=low9
-       .linarith only[iv,low9,mov,vn,wi]
-       .linarith only[low9,pee,zz0,zz1]
-       .linarith only[bad,floor,g0,lo,low9,mov,pos,rn,vz75,zz0]
-       .linarith only[iv,low9,pee,vn,wi,zz0,zz1]
-       .linarith only[bad,floor,g0,lo,low9,mov,rn,vz75,wi,zz0]
-       .linarith only[bad,g0,iv,lo,low9,mov,rn,vz75,wi,zz0]
-      .linarith only[iv,ki,mov,pee,vn,zero75,zz0,zz1]
-     .obtain mov|mov|mov|mov|mov:=mov
-      .linarith only[bad,g0,ki,mov,pos,rn,so,vz75,zz0]
-      .linarith only[mov,pee,zero75,zz0,zz1]
-      .linarith only[bad,floor,g0,iv,lo,mov,rn,vz75,wi,zz0]
-      .obtain low9|low9|low9|low9|low9|low9:=low9
-       .linarith only[iv,low9,mov,vn,wi]
-       .linarith only[low9,pee,zz0,zz1]
-       .linarith only[bad,floor,g0,lo,low9,mov,pos,rn,vz75,zz0]
-       .linarith only[iv,low9,pee,vn,wi,zz0,zz1]
-       .linarith only[bad,floor,g0,lo,low9,mov,rn,vz75,wi,zz0]
-       .linarith only[bad,g0,iv,lo,low9,mov,rn,vz75,wi,zz0]
-      .linarith only[bad,g0,ki,lo,mov,pos,vz75,zero75,zz0]
-    .linarith only[pee,vz75,zz0,zz1]
-   .obtain zz2|zz2:=lt_or_ge i (1:ℤ)
-    .obtain zero75|zero75:=zero75
-     .obtain mov|mov|mov|mov|mov:=mov
-      .linarith only[bad,en,g0,iv,mov,pee,pos,so,zero75,zz1,zz2]
-      .linarith only[bad,g0,lo,mov,pos,so,vn,zero75,zz0,zz2]
-      .linarith only[bad,en,g0,ii,iv,lo,mov,pee,pos,wi,zz1]
-      .obtain vz75|vz75:=vz75
-       .linarith only[bad,en,floor,g0,lo,mov,pee,vz75,wi,zz1,zz2]
-       .linarith only[bad,en,floor,g0,ii,iv,lo,mov,pee,vz75,zz1]
-      .linarith only[bad,g0,ki,lo,mov,pos,so,zero75,zz0,zz2]
-     .obtain vz75|vz75:=vz75
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,g0,ki,mov,pos,rn,so,vz75,zz0]
-       .linarith only[bad,floor,g0,ki,lo,mov,vz75,zero75,zz0,zz2]
-       .linarith only[bad,en,g0,lo,mov,pee,pos,vz75,wi,zz1]
-       .linarith only[bad,en,g0,lo,mov,pee,pos,vz75,wi,zz1]
-       .linarith only[bad,g0,ki,lo,mov,pos,vz75,zero75,zz0]
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,g0,ii,iv,mov,pos,so,vz75,zero75,zz0]
-       .linarith only[bad,floor,g0,ii,iv,ki,lo,mov,zero75,zz0]
-       .linarith only[bad,floor,g0,ii,iv,lo,mov,vz75,zz0]
-       .linarith only[bad,floor,g0,ii,iv,lo,mov,vz75,zz0]
-       .obtain vt75|vt75|vt75:=vt75
-        .linarith only[bad,g0,ki,lo,mov,pos,vt75,zero75,zz0]
-        .linarith only[bad,g0,ki,lo,mov,pos,so,vt75,zz0,zz2]
-        .linarith only[bad,g0,ii,iv,lo,mov,pos,so,vt75,zz0]
-    .obtain zz3|zz3:=lt_or_ge pe (4:ℤ)
-     .obtain zero75|zero75:=zero75
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,g0,iv,ki,mov,pos,rn,so,zz0,zz2]
-       .linarith only[bad,g0,iv,ki,lo,mov,pos,zero75,zz0,zz2]
-       .linarith only[bad,en,floor,g0,iv,lo,mov,pee,wi,zz1,zz2]
-       .linarith only[bad,en,g0,iv,lo,mov,pee,pos,wi,zz1,zz2]
-       .linarith only[iv,ki,mov,pee,vn,zero75,zz0,zz3]
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,en,g0,ii,iv,mov,pee,pos,so,zero75,zz0,zz1]
-       .linarith only[bad,g0,iv,ki,lo,mov,pos,zero75,zz0,zz2]
-       .linarith only[bad,en,floor,g0,iv,lo,mov,pee,wi,zz1,zz2]
-       .linarith only[bad,en,g0,iv,lo,mov,pee,pos,wi,zz1,zz2]
-       .linarith only[mov,pee,zero75,zz0,zz3]
-     .linarith only[bad,en,g0,iv,ki,lo,pee,pos,so,zz2,zz3]
-  .obtain zz1|zz1:=lt_or_ge pe (4:ℤ)
-   .obtain zz2|zz2:=lt_or_ge pe (0:ℤ)
-    .linarith only[eu,pee,rn,zz2]
-    .obtain nd75|nd75:=nd75
-     .obtain zero75|zero75:=zero75
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,g0,ii,ki,mov,nd75,pee,pos,so,zz0,zz2]
-       .linarith only[bad,eu,g0,ii,ki,lo,mov,nd75,pos,zero75]
-       .linarith only[bad,floor,g0,ii,lo,mov,nd75,pee,wi,zz0,zz2]
-       .linarith only[bad,floor,g0,ii,lo,mov,nd75,pee,wi,zz0,zz2]
-       .linarith only[eu,ki,mov,nd75,pee,vn,zero75,zz1]
-      .obtain mov|mov|mov|mov|mov:=mov
-       .linarith only[bad,g0,ii,ki,mov,nd75,pee,pos,wi,zz0,zz2]
-       .linarith only[eu,mov,pee,zero75,zz1]
-       .linarith only[bad,floor,g0,ii,lo,mov,nd75,pee,wi,zz0,zz2]
-       .linarith only[bad,floor,g0,ii,lo,mov,nd75,pee,wi,zz0,zz2]
-       .linarith only[eu,mov,pee,zero75,zz1]
-     .linarith only[nd75,zz0]
-   .obtain nd75|nd75:=nd75
-    .linarith only[bad,g0,ii,ki,lo,nd75,pee,pos,so,zz0,zz1]
-    .linarith only[nd75,zz0]
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (8) (8*D) pe pg pt 0 0 0 0 (_LTx.cF1 (_LTx.mkL (1,[(0,48),(1,-40),(2,16),(3,22),(4,-13),(5,-1),(6,-22),(8,176),(9,1)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.flrH floor) (_LTx.cF1 (_LTx.mkL (-8,[(8,-8)]) (by clear * - lo;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.low9H low9) (_LTx.cF1 (_LTx.movCH mov) (_LTx.cF1 (_LTx.posH pos) (_LTx.cF1 (_LTx.rare9H rare9) (_LTx.AllF_app (_LTx.stH ii vn iv en eu rn ki so an) (_LTx.b0H g0 wi zero75 vz75 vt75 nd75 sh75 pee))))))))) (.k 12 0 (.s 0x1050c4b00010c0) (.k 12 4 (.o 4 (.o 3 (.o 1 (.s 0x1080498010873028c4142009c009401310028a0120010850000631420293042261882e3290004a0864840d201824828c3906421805c6d40042800400100009504100025020010004a1800200080b1408c008124cb04104986a0c0428d2800109501410028b022000a0210800630051420293042261882e329000464805ca3040d201824828c390642186d400428004001000095041000212a0085003021640004a180020008c0800400109501410028b022000a020231c10400251020092cc0a40c61482a2ea000525004c83ca0cc290544346002085d2000a4a0098868411461081853028c32000ba800d) (.o 3 (.s 0x24a80a0870419469011858c7a000c240) (.o 0 (.s 0x24a80a101142185a0b0870c00418c240) (.o 0 (.s 0x80863ca00c2d05802420d2603d9754aa04) (.o 0 (.o 0 (.s 0x2e32451820490040a61c83210c36900064650a3841120081cc4106c2207520043800400100001080020025003041a30004a200020008c1000400109701610028d032000a0240a50030461c83210c0189361dcc2269020080c8ca14708224010398820d8440ea40087000800293240c50232620661e83410e0003890004a000420009440004001182000800212e02c20051a06400140460400200084b00a8801460110009) (.o 0 (.s 0x810600a04c3506002c2152683d9954ba04) (.o 0 (.s 0x3032651a20690040c61e83410e38900218002000a4c1029408c908118720c8430000da4001281000800250e001000405ca04600409268814c390642186d200084b00a8801460110005) (.o 0 (.s 0x810a00604c3506021402d2683b9744ca04) (.s 0x4a80a08014580900))))) (.s 0x24b00a90194298620b8878c08420ca40)))))) (.s 0x25405044080581c628a180ce010884a000087b030c4942811c00528218310001449721030b416092184800250230420002692c41e61482a1222e9000525024804483ca0c430c290546005d2000a4a1418098488861079850c12000ba4011)) (.o 3 (.o 4 (.s 0x249809086040945907984b020c2a000b280) (.o 0 (.s 0x4080808614124a907184a0a0c00b240) (.o 0 (.s 0x2498c6b02102809143880184a0a0408b280) (.o 0 (.o 1 (.s 0x4a0098801450110008428000118a10249821130c417194800232402e518208900c1241461c83210c36a0021400200080004a8108001281000800202c500322206932c1041261a83010a34a0004058a0460040d265820824c3506021469400084a80a08014581900050108400118028a10249821130c417194800232402e518208900c1241461c83210c36a0021400200080004a81080010950022801810b2000202c500322206932c1041261a83010a34a000460400200084a80a080145819000501) (.o 0 (.s 0x5c648a3041120080cc390642186d2000c8ca14708324010298820d8440ea4008700080020000210004004a0060834600080c1400c9882a4d902187a0d0438e24001182000800212e02c20051a0a4001404258054a006043080009410ca08324010298820d84400c8ea40087000800293240850232620a61e83410e0003890004a0004200080c1400c9882a4d902187a0d0438e24001182000800212e02c20051a0a400140460400200084b00a8801460210009) (.o 0 (.s 0x4280a0c0145881a4c901186a0c0d240) (.o 0 (.s 0x50432620a90040861e83410e03038900218002000a4c1019408c908218720c8430000da4001281000800202e50032420893440661c83210c369000405ca0460041126880cc390642186d200084b00a8801460210005) (.o 0 (.s 0x808a0060cc3506021402d2683b9744ca04) (.s 0x4a80a08014581900)))))) (.s 0x107b020c394180900))))) (.s 0x1083028c41420090028218310001449721030b416092184800250230420002692c41e61482a1222e9000404c244a0d25083cc29054601f181974080202612251892841e614304800c830cba0411))) (.s 0x2c12850092e40c61a830304f8f0cd20449711028008f20630d4181821a4000240a02c220c0e31250492e61a83010034a0014a08811818620400055260c3105c24c6540009408c108000a24bb02903985a0b0490c2800120360518701410e28049730b416092185000292a02821c12451a406616c0a30e80030a004524c048430200a2c804c2505180c614594004a48808085040144906983a093008c18a28005)))
  have gp:0<g:=by clear * - ge;omega
- have upp:64<=g:=by clear * - gp pge;omega
- have ve75:v<=0 \/ e=1:=by clear * - ii iv ve;omega
+ have upp:64≤g:=by clear * - gp pge;omega
+ have ve75:v≤0 ∨ e=1:=by clear * - ii iv ve;omega
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- .suffices answer:0<=21*k+24*r-14*e-3*w-24*g+24*i-49*v+24*(8*D)+1*cash by
+ ·suffices answer:0≤16*k+22*r-13*e-1*w-22*g+48*i-40*v+22*(8*D)+1*cash by
    simp only[ueU.value,longRate77x9x598,power75,if_pos gp]
    linarith only[answer]
   by_contra! hn
-  have bad:0<=-1-(21*k+24*r-14*e-3*w-24*g+24*i-49*v+24*(8*D)+1*cash):=by clear * - hn;omega
+  have bad:0≤-1-(16*k+22*r-13*e-1*w-22*g+48*i-40*v+22*(8*D)+1*cash):=by clear * - hn;omega
   obtain far|far:=far
-  .linarith only[bad,eu,far,gr,iv,lo,pos,so,upp,vn]
-  .linarith only[bad,eu,far,ii,iv,ki,lo,pos,so,upp]
- .have vr75:v<=0 \/ 2<=r:=by clear * - ii iv vr;omega
-  have dn75:0<=D:=by clear * - mov kn;omega
+  ·linarith only[bad,eu,far,gr,ii,iv,lo,pos,so,upp]
+  ·linarith only[bad,eu,far,ii,iv,ki,lo,pos,so,upp]
+ ·have vr75:v≤0 ∨ 2≤r:=by clear * - ii iv vr;omega
+  have dn75:0≤D:=by clear * - mov kn;omega
   let gd43:=8*pg-D
   have gde43:8*gd43=g-8*D:=by unfold gd43;clear * - pge;omega
   let gap43:=pe-4*gd43
   have eq43:2*gap43=r-g+8*D-e:=by unfold gap43;clear * - pee gde43;omega
-  suffices answer:0<=21*k+24*r-14*e-3*w-24*g+24*i-49*v+24*(8*D)+1*cash by
+  suffices answer:0≤16*k+22*r-13*e-1*w-22*g+48*i-40*v+22*(8*D)+1*cash by
    simp only[ueU.value,longRate77x9x598,power75,if_pos gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(21*k+24*r-14*e-3*w-24*g+24*i-49*v+24*(8*D)+1*cash):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge gap43 (0:ℤ)
-  .obtain zz1|zz1:=lt_or_ge gd43 (1:ℤ)
-   .linarith only[eq43,eu,gde43,rn,zz0,zz1]
-   .obtain zz2|zz2:=lt_or_ge k (2:ℤ)
-    .linarith only[gde43,iv,kn,lg,so,vn,zz1,zz2]
-    .linarith only[bad,eq43,eu,iv,lg,pos,so,zz0,zz2]
-  .obtain vr75|vr75:=vr75
-   .linarith only[bad,en,eq43,kn,pos,rn,so,vr75,zz0]
-   .obtain ve75|ve75:=ve75
-    .linarith only[bad,en,eq43,kn,pos,so,ve75,vr75,zz0]
-    .linarith only[bad,eq43,ii,iv,kn,pos,so,ve75,vr75,zz0]
- .have va75:v<=0 \/ a=1:=by clear * - ii iv va;omega
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (8) (8*D) pe pg pt 0 gd43 gap43 0 (_LTx.cF1 (_LTx.mkL (1,[(0,48),(1,-40),(2,16),(3,22),(4,-13),(5,-1),(6,-22),(8,176),(9,1)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkE (0,[(3,-1),(4,1),(6,1),(8,-8),(17,2)]) (0,[(3,1),(4,-1),(6,-1),(8,8),(17,-2)]) (by clear * - eq43;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.knH kn) (_LTx.cF1 (_LTx.mkL (0,[(0,-1),(3,-1),(6,1),(8,-8)]) (by clear * - lg;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkE (0,[(3,1),(4,-1),(12,-2)]) (0,[(3,-1),(4,1),(12,2)]) (by clear * - pee;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.posH pos) (_LTx.cF1 (_LTx.veH ve75) (_LTx.cF1 (_LTx.vrH vr75) (_LTx.stH ii vn iv en eu rn ki so an))))))))) (.s 0xc0640031e01a11650c91d10482ac920cb24460220918e08000c28548d88141464886552202b009038c6c402090078449422463240328910118030228a1460123580883e205051922195488c0641231c10001850a91b102828c910caa440160220718d88041200f08928448c6480651220230991028c2300060c0032)
+ ·have va75:v≤0 ∨ a=1:=by clear * - ii iv va;omega
   let half75:=pt/2
-  have odd75:0<=D \/ pt=2*half75+1:=by
-   by_cases hd:0<=D
-   .exact Or.inl hd
+  have odd75:0≤D ∨ pt=2*half75+1:=by
+   by_cases hd:0≤D
+   ·exact Or.inl hd
    obtain ⟨zz75,hz75⟩:=(ng (by omega)).2
    unfold half75;clear * - hz75 pte;omega
-  suffices answer:0<=21*k+24*r-14*e-3*w-24*g+24*i-49*v+24*(8*D)+1*cash by
+  suffices answer:0≤16*k+22*r-13*e-1*w-22*g+48*i-40*v+22*(8*D)+1*cash by
    simp only[ueU.value,longRate77x9x598,power75,if_pos gp]
    linarith only[answer]
-  by_contra! hn
-  have bad:0<=-1-(21*k+24*r-14*e-3*w-24*g+24*i-49*v+24*(8*D)+1*cash):=by clear * - hn;omega
-  obtain zz0|zz0:=lt_or_ge i (1:ℤ)
-  .obtain zz1|zz1:=lt_or_ge pe (24:ℤ)
-   .obtain zz2|zz2:=lt_or_ge D (0:ℤ)
-    .obtain zz3|zz3:=lt_or_ge pt (10:ℤ)
-     .linarith only[an,eu,pee,pte,so,upp,vn,wm,zz0,zz1,zz3]
-     .obtain zz4|zz4:=lt_or_ge k (44:ℤ)
-      .obtain zz5|zz5:=lt_or_ge v (1:ℤ)
-       .obtain zz6|zz6:=lt_or_ge pt (11:ℤ)
-        .obtain zz7|zz7:=lt_or_ge k (43:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pe (23:ℤ)
-          .obtain zz9|zz9:=lt_or_ge k (42:ℤ)
-           .linarith only[an,pte,so,upp,vn,wm,zz0,zz3,zz9]
-           .obtain zz10|zz10:=lt_or_ge half75 (5:ℤ)
-            .obtain odd75|odd75:=odd75
-             .linarith only[odd75,zz2]
-             .linarith only[odd75,zz10,zz3]
-            .obtain odd75|odd75:=odd75
-             .linarith only[odd75,zz2]
-             .linarith only[odd75,zz10,zz6]
-          .obtain zz9|zz9:=lt_or_ge half75 (5:ℤ)
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz2]
-            .linarith only[odd75,zz3,zz9]
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz2]
-            .linarith only[odd75,zz6,zz9]
-         .linarith only[an,bad,eu,ii,lo,pee,pos,pte,wm,zz1,zz5,zz6,zz7]
-        .linarith only[an,pte,so,upp,vn,wm,zz0,zz4,zz6]
-       .linarith only[an,pte,so,upp,wm,zz0,zz3,zz4,zz5]
-      .obtain zz5|zz5:=lt_or_ge pt (11:ℤ)
-       .obtain va75|va75:=va75
-        .linarith only[an,bad,eu,ii,lo,pee,pos,pte,va75,wm,zz1,zz4,zz5]
-        .linarith only[bad,eu,ii,iv,lo,pee,pos,pte,va75,wm,zz1,zz4,zz5]
-       .obtain zz6|zz6:=lt_or_ge pg (2:ℤ)
-        .obtain zz7|zz7:=lt_or_ge pe (22:ℤ)
-         .obtain zz8|zz8:=lt_or_ge e (1:ℤ)
-          .linarith only[an,pee,upp,vn,wm,wv,zz0,zz7,zz8]
-          .obtain zz9|zz9:=lt_or_ge pe (21:ℤ)
-           .linarith only[an,eu,pee,upp,vn,wm,wv,zz0,zz9]
-           .obtain zz10|zz10:=lt_or_ge k (46:ℤ)
-            .linarith only[pee,pge,pte,wp,zz0,zz10,zz5,zz6,zz8,zz9]
-            .obtain va75|va75:=va75
-             .linarith only[bad,ii,lo,pee,pge,pos,va75,wp,zz10,zz6,zz8,zz9]
-             .linarith only[bad,eu,ii,lo,pee,pge,pos,upp,va75,wm,wp,wv,zz0,zz10,zz6,zz7,zz8,zz9]
-         .linarith only[bad,lo,pee,pge,pos,pte,vn,wp,wv,zz5,zz6,zz7]
-        .linarith only[an,eu,pee,pge,vn,wm,wv,zz0,zz1,zz6]
-    .linarith only[an,bad,eu,pos,so,upp,vn,wm,wv,zz0,zz2]
-   .obtain zz2|zz2:=lt_or_ge k (43:ℤ)
-    .linarith only[an,bad,eu,lo,pee,pos,so,vn,wm,zz0,zz1,zz2]
-    .obtain zz3|zz3:=lt_or_ge pe (25:ℤ)
-     .obtain zz4|zz4:=lt_or_ge pt (11:ℤ)
-      .obtain zz5|zz5:=lt_or_ge half75 (5:ℤ)
-       .obtain odd75|odd75:=odd75
-        .linarith only[an,bad,eu,iv,odd75,pee,pos,pte,so,wm,zz0,zz1,zz4]
-        .linarith only[an,bad,eu,ii,iv,lo,odd75,pee,pos,pte,wm,zz2,zz3,zz5]
-       .obtain odd75|odd75:=odd75
-        .linarith only[an,bad,eu,iv,odd75,pee,pos,pte,so,wm,zz0,zz1,zz4]
-        .linarith only[odd75,zz4,zz5]
-      .obtain zz5|zz5:=lt_or_ge v (1:ℤ)
-       .obtain zz6|zz6:=lt_or_ge k (49:ℤ)
-        .obtain zz7|zz7:=lt_or_ge D (0:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pt (12:ℤ)
-          .obtain zz9|zz9:=lt_or_ge k (47:ℤ)
-           .obtain zz10|zz10:=lt_or_ge pg (2:ℤ)
-            .linarith only[bad,en,ii,lo,pee,pge,pos,pte,zz1,zz10,zz2,zz5,zz8]
-            .linarith only[an,eu,pee,pge,pte,wm,zz10,zz2,zz3,zz8]
-           .linarith only[an,bad,eu,ii,lo,pee,pos,pte,wm,zz3,zz5,zz8,zz9]
-          .obtain zz9|zz9:=lt_or_ge half75 (6:ℤ)
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz7]
-            .linarith only[odd75,zz8,zz9]
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz7]
-            .linarith only[en,odd75,pee,pte,so,vn,zz0,zz1,zz6,zz9]
-         .linarith only[an,bad,eu,pee,pos,so,vn,wm,zz0,zz1,zz6,zz7]
-        .obtain zz7|zz7:=lt_or_ge D (0:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pt (13:ℤ)
-          .obtain zz9|zz9:=lt_or_ge half75 (6:ℤ)
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz7]
-            .linarith only[an,bad,eu,floor,lo,odd75,pee,pte,wm,zz0,zz3,zz5,zz6,zz9]
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz7]
-            .linarith only[odd75,zz8,zz9]
-          .linarith only[an,bad,eu,floor,lo,pee,pte,vn,wm,wv,zz0,zz3,zz8]
-         .linarith only[an,bad,eu,floor,pee,vn,wm,wv,zz0,zz3,zz6,zz7]
-       .obtain zz6|zz6:=lt_or_ge D (0:ℤ)
-        .obtain zz7|zz7:=lt_or_ge pt (12:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pg (2:ℤ)
-          .linarith only[bad,en,ii,iv,lo,pee,pge,pos,pte,so,zz1,zz4,zz8]
-          .linarith only[an,eu,pee,pge,pte,wm,zz2,zz3,zz7,zz8]
-         .obtain va75|va75:=va75
-          .linarith only[va75,zz5]
-          .linarith only[bad,eu,lo,pee,pos,pte,va75,wm,wv,zz0,zz3,zz5,zz7]
-        .linarith only[an,bad,eu,ii,pee,pos,wm,wv,zz2,zz3,zz5,zz6]
-     .obtain zz4|zz4:=lt_or_ge D (0:ℤ)
-      .obtain zz5|zz5:=lt_or_ge pt (13:ℤ)
-       .obtain zz6|zz6:=lt_or_ge k (51:ℤ)
-        .obtain zz7|zz7:=lt_or_ge pt (12:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pe (26:ℤ)
-          .obtain zz9|zz9:=lt_or_ge k (47:ℤ)
-           .obtain zz10|zz10:=lt_or_ge pt (11:ℤ)
-            .linarith only[an,bad,eu,iv,lo,pee,pos,pte,so,wm,zz0,zz10,zz3]
-            .obtain zz11|zz11:=lt_or_ge pg (2:ℤ)
-             .linarith only[bad,en,ii,iv,lo,pee,pge,pos,pte,zz11,zz2,zz3,zz7]
-             .linarith only[an,pge,pte,so,vn,wm,zz0,zz10,zz11,zz9]
-           .obtain va75|va75:=va75
-            .linarith only[an,bad,eu,ii,lo,pee,pos,pte,va75,wm,zz7,zz8,zz9]
-            .linarith only[bad,eu,iv,lo,pee,pos,pte,so,va75,wm,zz0,zz3,zz7]
-          .linarith only[an,bad,eu,iv,lo,pee,pos,pte,so,wm,zz0,zz7,zz8]
-         .obtain zz8|zz8:=lt_or_ge half75 (6:ℤ)
-          .obtain odd75|odd75:=odd75
-           .linarith only[odd75,zz4]
-           .linarith only[odd75,zz7,zz8]
-          .obtain odd75|odd75:=odd75
-           .linarith only[odd75,zz4]
-           .linarith only[odd75,zz5,zz8]
-        .obtain zz7|zz7:=lt_or_ge v (1:ℤ)
-         .linarith only[an,bad,eu,ii,lo,pos,pte,so,wm,zz5,zz6,zz7]
-         .obtain zz8|zz8:=lt_or_ge pe (26:ℤ)
-          .obtain va75|va75:=va75
-           .linarith only[va75,zz7]
-           .linarith only[bad,eu,ii,iv,lo,pee,pos,pte,va75,wm,zz5,zz6,zz8]
-          .obtain zz9|zz9:=lt_or_ge half75 (6:ℤ)
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz4]
-            .linarith only[an,bad,eu,ii,iv,lo,odd75,pos,pte,so,wm,zz6,zz9]
-           .obtain odd75|odd75:=odd75
-            .linarith only[odd75,zz4]
-            .linarith only[odd75,zz5,zz9]
-       .obtain zz6|zz6:=lt_or_ge pe (27:ℤ)
-        .obtain zz7|zz7:=lt_or_ge v (1:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pt (14:ℤ)
-          .obtain zz9|zz9:=lt_or_ge pe (26:ℤ)
-           .obtain zz10|zz10:=lt_or_ge pg (2:ℤ)
-            .linarith only[bad,en,floor,lo,pee,pge,pte,wp,zz0,zz10,zz3,zz5,zz7]
-            .linarith only[an,eu,pee,pge,pte,so,vn,wm,zz0,zz10,zz8,zz9]
-           .obtain zz10|zz10:=lt_or_ge k (53:ℤ)
-            .obtain zz11|zz11:=lt_or_ge pg (2:ℤ)
-             .linarith only[bad,en,ii,lo,pee,pge,pos,pte,zz11,zz2,zz7,zz8,zz9]
-             .linarith only[an,eu,pee,pge,pte,wm,zz11,zz2,zz6,zz8]
-            .obtain zz11|zz11:=lt_or_ge pg (2:ℤ)
-             .linarith only[bad,en,ii,lo,pee,pge,pos,pte,zz10,zz11,zz7,zz8,zz9]
-             .linarith only[an,eu,pee,pge,pte,wm,zz10,zz11,zz6,zz8]
-          .linarith only[an,bad,eu,floor,lo,pee,pte,vn,wm,wv,zz0,zz6,zz8]
-         .linarith only[an,bad,eu,lo,pee,pos,pte,wm,wv,zz0,zz5,zz6,zz7]
-        .obtain zz7|zz7:=lt_or_ge k (56:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pt (14:ℤ)
-          .obtain zz9|zz9:=lt_or_ge k (55:ℤ)
-           .obtain zz10|zz10:=lt_or_ge v (1:ℤ)
-            .obtain zz11|zz11:=lt_or_ge pe (29:ℤ)
-             .obtain zz12|zz12:=lt_or_ge e (1:ℤ)
-              .obtain zz13|zz13:=lt_or_ge pe (28:ℤ)
-               .obtain zz14|zz14:=lt_or_ge k (53:ℤ)
-                .linarith only[en,pee,pte,so,vn,zz0,zz14,zz5,zz6]
-                .obtain zz15|zz15:=lt_or_ge pg (2:ℤ)
-                 .linarith only[bad,en,ii,lo,pee,pge,pos,pte,zz10,zz14,zz15,zz6,zz8]
-                 .linarith only[an,pee,pge,pte,wm,zz12,zz13,zz14,zz15,zz8]
-               .linarith only[an,bad,lo,pee,pos,pte,so,wm,zz0,zz10,zz12,zz13,zz8]
-              .obtain zz13|zz13:=lt_or_ge k (54:ℤ)
-               .obtain zz14|zz14:=lt_or_ge pg (2:ℤ)
-                .linarith only[an,bad,ii,lo,pee,pge,pos,pte,so,upp,vn,wm,wp,zz0,zz1,zz10,zz12,zz14,zz5]
-                .linarith only[an,pge,pte,so,vn,wm,zz0,zz13,zz14,zz5]
-               .linarith only[an,bad,eu,ii,lo,pee,pos,pte,wm,zz10,zz11,zz13,zz8]
-             .linarith only[an,bad,lo,pee,pos,pte,so,vn,wm,zz0,zz11,zz5,zz9]
-            .obtain ve75|ve75:=ve75
-             .linarith only[ve75,zz10]
-             .linarith only[pee,pte,so,ve75,zz0,zz10,zz5,zz6,zz9]
-           .obtain va75|va75:=va75
-            .linarith only[an,bad,eu,ii,lo,pos,pte,so,va75,wm,zz8,zz9]
-            .linarith only[bad,eu,ii,iv,lo,pos,pte,so,va75,wm,zz8,zz9]
-          .linarith only[en,pee,pte,so,vn,zz0,zz6,zz7,zz8]
-         .obtain zz8|zz8:=lt_or_ge half75 (7:ℤ)
-          .obtain odd75|odd75:=odd75
-           .linarith only[odd75,zz4]
-           .linarith only[an,bad,eu,ii,iv,lo,odd75,pos,pte,so,wm,zz7,zz8]
-          .obtain zz9|zz9:=lt_or_ge pg (2:ℤ)
-           .linarith only[an,bad,eu,ii,iv,lo,pge,pos,wm,wv,zz7,zz9]
-           .linarith only[an,bad,eu,lo,pge,pos,so,vn,wm,wv,zz0,zz9]
-      .linarith only[an,bad,eu,pos,so,vn,wm,wv,zz0,zz2,zz4]
-  .obtain zz1|zz1:=lt_or_ge pe (21:ℤ)
-   .linarith only[an,eu,iv,pee,upp,vn,wm,wv,zz1]
-   .obtain zz2|zz2:=lt_or_ge D (0:ℤ)
-    .obtain zz3|zz3:=lt_or_ge pt (11:ℤ)
-     .obtain zz4|zz4:=lt_or_ge pe (22:ℤ)
-      .linarith only[an,eu,iv,pee,pte,so,upp,vn,wm,zz3,zz4]
-      .obtain zz5|zz5:=lt_or_ge e (1:ℤ)
-       .obtain zz6|zz6:=lt_or_ge pe (23:ℤ)
-        .linarith only[an,iv,pee,pte,so,upp,vn,wm,zz3,zz5,zz6]
-        .obtain zz7|zz7:=lt_or_ge half75 (5:ℤ)
-         .obtain odd75|odd75:=odd75
-          .linarith only[odd75,zz2]
-          .linarith only[an,bad,iv,lo,odd75,pos,pte,so,upp,vn,wm,zz5,zz7]
-         .obtain odd75|odd75:=odd75
-          .linarith only[odd75,zz2]
-          .linarith only[odd75,zz3,zz7]
-       .obtain zz6|zz6:=lt_or_ge k (42:ℤ)
-        .obtain zz7|zz7:=lt_or_ge pt (10:ℤ)
-         .obtain zz8|zz8:=lt_or_ge pe (24:ℤ)
-          .linarith only[an,eu,iv,pee,pte,so,upp,vn,wm,zz7,zz8]
-          .linarith only[an,bad,eu,iv,lo,pee,pos,pte,so,vn,wm,zz7,zz8]
-         .obtain zz8|zz8:=lt_or_ge pe (23:ℤ)
-          .obtain zz9|zz9:=lt_or_ge k (41:ℤ)
-           .linarith only[iv,pee,pte,so,vn,zz4,zz5,zz7,zz9]
-           .obtain zz10|zz10:=lt_or_ge half75 (5:ℤ)
-            .obtain odd75|odd75:=odd75
-             .linarith only[odd75,zz2]
-             .linarith only[odd75,zz10,zz7]
-            .obtain odd75|odd75:=odd75
-             .linarith only[odd75,zz2]
-             .linarith only[odd75,zz10,zz3]
-          .linarith only[iv,pee,pte,so,vn,zz5,zz6,zz7,zz8]
-        .obtain zz7|zz7:=lt_or_ge half75 (5:ℤ)
-         .obtain odd75|odd75:=odd75
-          .linarith only[odd75,zz2]
-          .linarith only[an,bad,eu,iv,lo,odd75,pos,pte,so,wm,zz0,zz6,zz7]
-         .obtain odd75|odd75:=odd75
-          .linarith only[odd75,zz2]
-          .linarith only[odd75,zz3,zz7]
-     .obtain zz4|zz4:=lt_or_ge pg (2:ℤ)
-      .obtain zz5|zz5:=lt_or_ge pe (22:ℤ)
-       .obtain zz6|zz6:=lt_or_ge e (1:ℤ)
-        .linarith only[an,iv,pee,upp,vn,wm,wv,zz5,zz6]
-        .obtain zz7|zz7:=lt_or_ge k (45:ℤ)
-         .linarith only[iv,pee,pge,pte,vn,wp,zz1,zz3,zz4,zz6,zz7]
-         .linarith only[bad,iv,lo,pee,pge,pos,wp,zz0,zz1,zz4,zz6,zz7]
-       .linarith only[bad,en,iv,lo,pee,pge,pos,pte,wp,zz0,zz3,zz4,zz5]
-      .linarith only[an,bad,eu,iv,lo,pge,pos,so,vn,wm,wv,zz4]
-    .linarith only[an,bad,eu,iv,pos,so,upp,vn,wm,wv,zz2]
+  exact Int.not_lt.mp fun hn=>_LTx.goE i v k r e w g a D cash (8) (8*D) pe pg pt 0 0 0 half75 (_LTx.cF1 (_LTx.mkL (1,[(0,48),(1,-40),(2,16),(3,22),(4,-13),(5,-1),(6,-22),(8,176),(9,1)]) (by clear * - hn;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.mkL (-8,[(8,-8)]) (by clear * - lo;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.cF1 (_LTx.oddH odd75) (_LTx.cF1 (_LTx.mkE (0,[(6,1),(13,-64)]) (0,[(6,-1),(13,64)]) (by clear * - pge;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.posH pos) (_LTx.cF1 (_LTx.mkE (0,[(2,1),(3,-1),(5,1),(14,-8)]) (0,[(2,-1),(3,1),(5,-1),(14,8)]) (by clear * - pte;simp only[_LTx.eR,_LTx.eL,_LTx.E];exact ⟨by omega,by omega⟩)) (_LTx.cF1 (_LTx.mkL (64,[(6,-1)]) (by clear * - upp;simp only[_LTx.eR,_LTx.eL,_LTx.E];omega)) (_LTx.AllF_app (_LTx.stH ii vn iv en eu rn ki so an) (_LTx.b3H wm wv wp ve75 va75 pee))))))))) (.s 0x240044a18e24c1da0125442883506012c32a1004c244a3080180c615c1125d069a08c6592a19b58810002451641ec04308e0692c832d02630c940cd2c40523638a09101020e6021852876803170848012802a515208e0022e932c0440e838d0663678e14eb0409301428938c30a49810d21040004a8e2440949b28321300209618c90670011941e68531d1f60012a02c51671c61893421e4248000971e48812422c04310d066365020001270040884980c624e00a08c5c30c024d9099c798c1418c6c8338008ca0f04100b8fb0009501628b38e30c49a10f21240004b8f2440501570b0b8c88d8c50e2ca26409c0445804c23125c83d06852436b10244048a1ce28c2125842c83900012634910255285e6462070e50ae0022401e11092641682c28e175081a3a)
 end ProximityPrize.SubmissionBinaryLower.T60

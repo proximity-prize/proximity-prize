@@ -12,9 +12,9 @@ local notation (priority := high) "X" => Polynomial.X
 local notation "emb" => (algebraMap BF64 Fld)
 section
 def low5:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369]
-theorem unQ : low5.length <= 6+1 /\ atIndex low5 6 ≠ 0 := by decide +kernel
+theorem unQ : low5.length ≤ 6+1 ∧ atIndex low5 6 ≠ 0 := by decide +kernel
 def high5:List BF64:=[elt 14420655465752952238,elt 4710471732561905925,elt 10831700162888645672,elt 12520946048692256141,elt 6499741950313146293,elt 3163616784797158899,elt 8108592117424070881,elt 16764069514853605424,elt 15602645750351760181,elt 10193398186043413672,elt 11578650651619446560,elt 11082109901165224450,elt 644677884509234062,elt 4824954489184847634,1]
-theorem uhw : high5.length <= 14+1 /\ atIndex high5 14 ≠ 0 := by decide +kernel
+theorem uhw : high5.length ≤ 14+1 ∧ atIndex high5 14 ≠ 0 := by decide +kernel
 private theorem uDJr:row21=plus low5 (shift 7 high5):=by decide +kernel
 theorem split5:Ndom=linear emb low5+(linear emb high5)^(2^7):=by
  have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
@@ -120,7 +120,7 @@ local notation "L" => AlgebraicClosure BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 section
 theorem uACm {D:ubN} (S:ubh D)
-  (mid:D.gj 1=0) (cap:∀ i,D.k i<=3)
+  (mid:D.gj 1=0) (cap:∀ i,D.k i≤3)
   (R T:E)
   (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
@@ -128,10 +128,10 @@ theorem uACm {D:ubN} (S:ubh D)
   let A:=((D.gj 2).map ι).rootMultiplicity (ufu i)
   let f:=(D.ResY.map ι).rootMultiplicity (ufu i)
   let w:=((D.gj 2*D.gj 0).derivative.map ι).rootMultiplicity (ufu i)
-  (A+11+u1M D i<=f+(if D.k i=0 then 12 else 0)+(if D.k i=1 then 7 else 0)) /\
-  (D.k i=1 -> f=A+4 -> ∀ m,2*A+10+m=5*w+8 -> uACn A m):=by
+  (A+11+u1M D i≤f+(if D.k i=0 then 12 else 0)+(if D.k i=1 then 7 else 0)) ∧
+  (D.k i=1 → f=A+4 → ∀ m,2*A+10+m=5*w+8 → uACn A m):=by
  dsimp only
- have hmap_ne:∀ p:K[X],p≠0 -> p.map ι≠0 :=
+ have hmap_ne:∀ p:K[X],p≠0 → p.map ι≠0 :=
   fun p hp => (Polynomial.map_ne_zero_iff ι.injective).mpr hp
  have hu:=u1L S mid R T normal (D.y i) (ufu i)
  dsimp only at hu
@@ -149,7 +149,7 @@ theorem uACm {D:ubN} (S:ubh D)
  have hC_dvd:(X-C (ufu i)) ^ (2*D.k i-1)∣(D.gj 0+D.gj 2*C ((D.y i) ^ 4)).map ι:=by
   have hrec:=u2U D mid i
   have heq:D.gj 2*C (D.y i) ^ 4+D.gj 0=D.gj 0+D.gj 2*C ((D.y i) ^ 4):=by
-   rw[<- map_pow]; ring
+   rw[← map_pow]; ring
   rw[heq] at hrec
   have hm:=_root_.map_dvd (Polynomial.mapRingHom ι) hrec
   rw[hnode]
@@ -157,40 +157,40 @@ theorem uACm {D:ubN} (S:ubh D)
    Polynomial.map_sub,Polynomial.map_X,Polynomial.map_C] using hm
  have hCne:(D.gj 0+D.gj 2*C ((D.y i) ^ 4)).map ι≠0 :=
   hmap_ne _ (uoi S mid (D.y i)).2.2.2.1
- have hCge:2*D.k i-1<=((D.gj 0+D.gj 2*C ((D.y i) ^ 4)).map ι).rootMultiplicity (ufu i) :=
+ have hCge:2*D.k i-1≤((D.gj 0+D.gj 2*C ((D.y i) ^ 4)).map ι).rootMultiplicity (ufu i) :=
   (Polynomial.le_rootMultiplicity_iff hCne).mpr hC_dvd
  have hcap:=cap i
- let exc (i:I):=D.k i=2/\D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0
- have hcases:D.k i=0\/D.k i=1\/D.k i=2\/D.k i=3:=by omega
+ let exc (i:I):=D.k i=2∧D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0
+ have hcases:D.k i=0∨D.k i=1∨D.k i=2∨D.k i=3:=by omega
  rcases hcases with hk | hk | hk | hk
- .simp[u1M,hk]
+ ·simp[u1M,hk]
   have ha:=uApA _ _ _ hm_ge
   rw[hk] at hord
   omega
- .simp[u1M,hk]
+ ·simp[u1M,hk]
   rw[hk] at hord hCge
   have ha:=uApB _ _ _ (by omega) hm_ge hmod h1
   refine ⟨by omega,?_⟩
   intro hf m hm
   exact uD15 _ _ _ _ _ hmod hm_ge h1 hform (by omega) (by omega) hf (by simpa using hm)
- .simp[u1M,hk]
+ ·simp[u1M,hk]
   rw[hk] at hord hCge
   by_cases he:exc i
-  .rw[ite_eq_left he.2]
+  ·rw[ite_eq_left he.2]
    have hAz:((D.gj 2).map ι).IsRoot (ufu i):=by
     rw[IsRoot,hnode,eval_map_apply,uAnh D mid i he.2,map_zero]
-   have hAge:1<=((D.gj 2).map ι).rootMultiplicity (ufu i) :=
+   have hAge:1≤((D.gj 2).map ι).rootMultiplicity (ufu i) :=
     (rootMultiplicity_pos (hmap_ne _ D.ucc)).mpr hAz
    have ha:=uApD _ _ _ hAge (by omega) hm_ge hmod
    omega
-  .rw[ite_eq_right (show D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0 from fun z => he ⟨hk,z⟩)]
+  ·rw[ite_eq_right (show D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0 from fun z => he ⟨hk,z⟩)]
    have ha:=uApC _ _ _ (by omega) hm_ge hmod
    omega
- .simp[u1M,hk]
+ ·simp[u1M,hk]
   rw[hk] at hord hCge
   have hAz:((D.gj 2).map ι).IsRoot (ufu i):=by
    rw[IsRoot,hnode,eval_map_apply,uBQa D mid i hk,map_zero]
-  have hAge:1<=((D.gj 2).map ι).rootMultiplicity (ufu i) :=
+  have hAge:1≤((D.gj 2).map ι).rootMultiplicity (ufu i) :=
    (rootMultiplicity_pos (hmap_ne _ D.ucc)).mpr hAz
   have ha:=uApE _ _ _ hAge (by omega) hm_ge hmod
   omega
@@ -231,23 +231,23 @@ theorem uBQY (D:ubN) (x:L) :
   uiK _ (ulM _),uqa,uqa]
  split_ifs<;>omega
 theorem uBQT {D:ubN} (S:ubh D)
-  (mid:D.gj 1=0) (cap:∀ i,D.k i<=3)
+  (mid:D.gj 1=0) (cap:∀ i,D.k i≤3)
   (R T:E)
   (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  : ∃ H:L[X],H≠0/\uog D=uof D*H:=by
+  : ∃ H:L[X],H≠0∧uog D=uof D*H:=by
  have dv:uof D∣uog D:=by
   apply uAX8 (z43_ln D) (z43_rn D)
   intro x
   rw[uBQV,uBQY]
   by_cases h:∃ i,ufu i=x
-  .obtain ⟨i,rfl⟩:=h
+  ·obtain ⟨i,rfl⟩:=h
    rw[show (Ndom.map ι).rootMultiplicity (ufu i)=1 from uup i,
     mul_one]
    simp only[utL]
    have h:=(uACm S mid cap R T normal i).1
    omega
-  .push Not at h
+  ·push Not at h
    rw[u5P x h,ite_eq_right (u5y h D 0),
     ite_eq_right (u5y h D 1),mul_zero,add_zero,add_zero,add_zero]
    exact (uBQX S mid R T normal x h).1
@@ -255,7 +255,7 @@ theorem uBQT {D:ubN} (S:ubh D)
  exact ⟨H,fun hn => z43_rn D (by rw[eq,hn,mul_zero]),eq⟩
 theorem u5z (D:ubN) {H:L[X]} (hn:H≠0)
   (eq:uog D=uof D*H) :
-  H.natDegree+2097176<=8*(D.W_F-5242874)+12*D.n0+7*D.n1:=by
+  H.natDegree+2097176≤8*(D.W_F-5242874)+12*D.n0+7*D.n1:=by
  have hh:=congrArg natDegree eq
  unfold uog uof at hh
  rw[natDegree_mul (mul_ne_zero (z43_fn D) (pow_ne_zero _ (ulM _))) (pow_ne_zero _ (ulM _)),
@@ -265,8 +265,8 @@ theorem u5z (D:ubN) {H:L[X]} (hn:H≠0)
   natDegree_map_eq_of_injective ι.injective,natDegree_map_eq_of_injective ι.injective] at hh
  have hRes:=D.uAGZ
  have hlo:=D.hWF_lo
- change 5*1048575<=D.W_F+1 at hlo
- change D.ResY.natDegree<=8*D.W_F-20*1048575+4+(D.gj 2).natDegree at hRes
+ change 5*1048575≤D.W_F+1 at hlo
+ change D.ResY.natDegree≤8*D.W_F-20*1048575+4+(D.gj 2).natDegree at hRes
  omega
 theorem uAnc (D:ubN) {H:L[X]} (hn:H≠0)
   (eq:uog D=uof D*H) (x:L) :
@@ -274,7 +274,7 @@ theorem uAnc (D:ubN) {H:L[X]} (hn:H≠0)
    (if x∈ufV D 0 then 12 else 0)+(if x∈ufV D 1 then 7 else 0) =
   ((D.gj 2).map ι).rootMultiplicity x+11*(Ndom.map ι).rootMultiplicity x +
    H.rootMultiplicity x:=by
- rw[<-uBQY,<-uBQV,eq,rootMultiplicity_mul (mul_ne_zero (z43_ln D) hn)]
+ rw[←uBQY,←uBQV,eq,rootMultiplicity_mul (mul_ne_zero (z43_ln D) hn)]
 theorem uACl (D:ubN) {H:L[X]} (hn:H≠0)
   (eq:uog D=uof D*H) (i:I) :
   (D.ResY.map ι).rootMultiplicity (ufu i) +
@@ -289,7 +289,7 @@ noncomputable abbrev z43W (D:ubN) :=
  (D.gj 2*D.gj 0).derivative.map ι
 theorem uzj {D:ubN} (S:ubh D)
   (mid:D.gj 1=0) {H:L[X]} (fac:uog D=uof D*H) :
-  (z43J D H≠0)/\(∀ x:L,
+  (z43J D H≠0)∧(∀ x:L,
    2*((D.gj 2).map ι).rootMultiplicity x+10*(Ndom.map ι).rootMultiplicity x +
    (z43J D H).rootMultiplicity x =
    5*(z43W D).rootMultiplicity x+(if x∈ufV D 0 then 12 else 0) +
@@ -298,7 +298,7 @@ theorem uzj {D:ubN} (S:ubh D)
  let V:=(D.gj 2*(D.A0sh 0 0).comp (X^2) +
   (D.gj 0+D.gj 2*C ((0:K)^4))*(D.A0sh 0 2).comp (X^2))
  have g:((D.gj 2).map ι*(D.gj 0+D.gj 2*C ((0:K)^4)).map ι).derivative=z43W D:=by
-  rw[<-Polynomial.map_mul,derivative_map,hg]
+  rw[←Polynomial.map_mul,derivative_map,hg]
  have fr':D.ResY.map ι =
    (D.gj 2).map ι*(V.map ι)^4+(D.gj 0+D.gj 2*C ((0:K)^4)).map ι*(z43W D)^4:=by
   rw[fr,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_mul,Polynomial.map_pow,
@@ -312,7 +312,7 @@ theorem uzj {D:ubN} (S:ubh D)
   intro z
   apply n
   unfold z43J at z
-  rw[<-eq,z,mul_zero]
+  rw[←eq,z,mul_zero]
  refine ⟨jn,?_⟩
  intro x
  have he:=congrArg (fun p:L[X] => p.rootMultiplicity x) eq
@@ -326,7 +326,7 @@ theorem uzj {D:ubN} (S:ubh D)
  split_ifs at he ⊢<;>omega
 end
 section
-theorem z43_t (D:ubN):((D.gj 2).map ι).natDegree<=D.W_F-5242874:=by
+theorem z43_t (D:ubN):((D.gj 2).map ι).natDegree≤D.W_F-5242874:=by
  rw[natDegree_map_eq_of_injective ι.injective]
  have h:=D.uh3 2
  have hw5:(2*((2:Fin 3):ℕ)+1)*wY=5242875:=by decide
@@ -334,7 +334,7 @@ theorem z43_t (D:ubN):((D.gj 2).map ι).natDegree<=D.W_F-5242874:=by
  have hsub:D.W_F+1-5242875=D.W_F-5242874:=Nat.succ_sub_succ D.W_F 5242874
  exact hsub ▸ h
 theorem uBQU {D:ubN} (S:ubh D)
-  (mid:D.gj 1=0) (cap:∀ i,D.k i<=3)
+  (mid:D.gj 1=0) (cap:∀ i,D.k i≤3)
   (R T:E)
   (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
@@ -357,14 +357,14 @@ theorem uD17 {D:ubN} (S:ubh D)
   (x:L) (hx:x ∉ ufV D 1) (he:H.rootMultiplicity x=0) :
   uACo (((D.gj 2).map ι).rootMultiplicity x) ((z43J D H).rootMultiplicity x):=by
  by_cases hit:∃ i,ufu i=x
- .obtain ⟨i,rfl⟩:=hit
+ ·obtain ⟨i,rfl⟩:=hit
   have hm:(Ndom.map ι).rootMultiplicity (ufu i)=1:=uup i
   have hb:=mul_ne_zero hn (ulM (ufV D 1))
   have n:=mul_ne_zero z43_mn hb
   have h1:=uAlQ _ (ufu i) n
    (by rw[rootMultiplicity_mul n,rootMultiplicity_mul hb,uqa,ite_eq_right hx,hm,he])
   exact Or.inl (h1.le.trans (Nat.zero_le _))
- .push Not at hit
+ ·push Not at hit
   have n0:=u5y hit D 0
   have g:=(uzj S mid eq).2 x
   have r:=uAnc D hn eq x
@@ -434,12 +434,12 @@ omit [CharP F 2] in
 theorem extract [IsAlgClosed F] (p:F[X]) (k:ℕ) (kp:0< k)
   (pn:p≠0) (h:∀ x:F,k∣p.rootMultiplicity x):∃ q:F[X],p=q^k:=by
  by_cases pd:p.natDegree=0
- .obtain ⟨z,hz⟩:=natDegree_eq_zero.mp pd
+ ·obtain ⟨z,hz⟩:=natDegree_eq_zero.mp pd
   obtain ⟨v,hv⟩:=IsAlgClosed.exists_pow_nat_eq z kp
-  exact ⟨C v,by rw[<-map_pow,hv,hz]⟩
+  exact ⟨C v,by rw[←map_pow,hv,hz]⟩
  obtain ⟨x,hx⟩:=uDIN pd
  have pos:=(rootMultiplicity_pos pn).mpr hx
- have le:k<= p.rootMultiplicity x:=Nat.le_of_dvd pos (h x)
+ have le:k≤ p.rootMultiplicity x:=Nat.le_of_dvd pos (h x)
  obtain ⟨r,hr⟩:=(le_rootMultiplicity_iff pn).mp le
  have rn:r≠0:=by intro z;apply pn;rw[hr,z,mul_zero]
  have xn:(Polynomial.X-C x)≠0:=X_sub_C_ne_zero _
@@ -451,21 +451,21 @@ theorem extract [IsAlgClosed F] (p:F[X]) (k:ℕ) (kp:0< k)
   rw[hr,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero _ xn) rn),mult_pow _ xn] at hh
   exact (Nat.dvd_add_right (dvd_mul_right _ _)).mp hh
  obtain ⟨s,hs⟩:=extract r k kp rn rh
- exact ⟨(Polynomial.X-C x)*s,by rw[mul_pow,<-hs,hr]⟩
+ exact ⟨(Polynomial.X-C x)*s,by rw[mul_pow,←hs,hr]⟩
 termination_by p.natDegree
 omit [CharP F 2] in
 theorem uDGt (a b:F[X]) (an:a≠0) :
-  ∃ (g u v:F[X]),g≠0/\u≠0/\IsCoprime u v/\a=g*u/\b=g*v:=by
+  ∃ (g u v:F[X]),g≠0∧u≠0∧IsCoprime u v∧a=g*u∧b=g*v:=by
  let g:=gcd b a
  let u:=a/g
  let v:=b/g
  have ng:g≠0:=ne_zero_of_dvd_ne_zero an (gcd_dvd_right _ _)
  have ea:a=g*u:=(EuclideanDomain.mul_div_cancel' ng (gcd_dvd_right b a)).symm
  have eb:b=g*v:=(EuclideanDomain.mul_div_cancel' ng (gcd_dvd_left b a)).symm
- have gn:=(mul_ne_zero_iff.mp (show g*u≠0 by rwa [<-ea]))
+ have gn:=(mul_ne_zero_iff.mp (show g*u≠0 by rwa [←ea]))
  exact ⟨g,u,v,gn.1,gn.2,(isCoprime_div_gcd_div_gcd an).symm,ea,eb⟩
 def PowerPair (a b:F[X]):Prop :=
- ∃ (g d w:F[X]),g≠0/\d≠0/\IsCoprime d w/\a=g*d^128/\b=g*w^128
+ ∃ (g d w:F[X]),g≠0∧d≠0∧IsCoprime d w∧a=g*d^128∧b=g*w^128
 omit [CharP F 2] in
 theorem PowerPair.orders {a b:F[X]} (h:PowerPair a b) (bn:b≠0) (x:F) :
   a.rootMultiplicity x % 128=b.rootMultiplicity x % 128:=by
@@ -478,9 +478,9 @@ end
 section
 theorem uCel [IsAlgClosed F] (u v:F[X]) (un:u≠0) (vn:v≠0)
   (cop:IsCoprime u v) (eq:v*u.derivative+u*v.derivative=0) :
-  ∃ r s:F[X],u=r^2/\v=s^2:=by
+  ∃ r s:F[X],u=r^2∧v=s^2:=by
  have up:u.derivative=0:=by
-  rw[<-hasseDeriv_one]
+  rw[←hasseDeriv_one]
   apply uDAX _ (by decide)
   apply cop.dvd_of_dvd_mul_left
   refine ⟨-v.derivative,?_⟩
@@ -500,9 +500,9 @@ theorem uCel [IsAlgClosed F] (u v:F[X]) (un:u≠0) (vn:v≠0)
  obtain ⟨s,hs⟩:=sq v vn vp
  exact ⟨r,s,hr,hs⟩
 theorem pair_frob [IsAlgClosed F] (J D:F[X]) (jn:J≠0) (dn:D≠0)
-  (k:ℕ) (hz:∀ i,i<k -> hasseD (2^i) J D=0) :
-  ∃ g u v:F[X],g≠0/\u≠0/\v≠0/\IsCoprime u v /\
-    J=g*u^(2^k)/\D=g*v^(2^k):=by
+  (k:ℕ) (hz:∀ i,i<k → hasseD (2^i) J D=0) :
+  ∃ g u v:F[X],g≠0∧u≠0∧v≠0∧IsCoprime u v ∧
+    J=g*u^(2^k)∧D=g*v^(2^k):=by
  induction k with
  | zero =>
   obtain ⟨g,u,v,gn,un,cop,hj,hd⟩:=uDGt J D jn
@@ -524,8 +524,8 @@ theorem pair_frob [IsAlgClosed F] (J D:F[X]) (jn:J≠0) (dn:D≠0)
   have sn:s≠0:=by intro z;apply vn;rw[hs,z,_root_.sq,zero_mul]
   rw[hr,hs] at cop
   refine ⟨g,r,s,gn,rn,sn,(IsCoprime.pow_iff (by decide) (by decide)).mp cop,?_,?_⟩
-  .rw[hj,hr,<-pow_mul,pow_succ']
-  .rw[hd,hs,<-pow_mul,pow_succ']
+  ·rw[hj,hr,←pow_mul,pow_succ']
+  ·rw[hd,hs,←pow_mul,pow_succ']
 end
 section
 end
@@ -537,15 +537,15 @@ structure Link (S:Source F) (a b c Zp W:F[X]):Prop where
  cn:c≠0
  zn:Zp≠0
  wn:W≠0
- da:a.natDegree<=900
- db:b.natDegree<=900
- dc:c.natDegree<=900
+ da:a.natDegree≤900
+ db:b.natDegree≤900
+ dc:c.natDegree≤900
  az:Zp=a*S.U+b*S.e^(2^7)
  bw:W*S.e^(2^7)=a*S.J+c*S.e
  eqZ:Zp*S.J= -(c*S.e*S.U)
  eqW:W*S.U= -(b*S.J)
  eqP:Zp*W=b*c*S.e
- large:15104<= S.U.natDegree
+ large:15104≤ S.U.natDegree
 variable {a b c Zp W:F[X]}
 end
 section
@@ -576,7 +576,7 @@ variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open ubQ (uj9 ujo)
 def Joint (S:Source F) (R:Finset F):Prop:=
- ∀ x∈R,S.J.eval x=0/\S.U.eval x=0/\S.e.eval x≠0
+ ∀ x∈R,S.J.eval x=0∧S.U.eval x=0∧S.e.eval x≠0
 omit [CharP F 2] in
 theorem vanish_on (r:F[X]) (R:Finset F)
   (small:r.natDegree<R.card) (z: ∀ x∈R,r.eval x=0):r=0:=by
@@ -597,9 +597,9 @@ section
 variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open ubQ (uj9 ujo)
-theorem cut_card {M:ℕ} (a:Cut S M) {R:Finset F} (rt:Joint S R):R.card<= M:=by
+theorem cut_card {M:ℕ} (a:Cut S M) {R:Finset F} (rt:Joint S R):R.card≤ M:=by
  obtain ⟨r,rp,q,qn,qd,eq⟩:=a
- have cut (x:F) (hx:x∈R):r<=q.rootMultiplicity x:=by
+ have cut (x:F) (hx:x∈R):r≤q.rootMultiplicity x:=by
   obtain ⟨j,u,e⟩:=rt x hx
   apply (le_rootMultiplicity_iff qn).mpr
   have d:=Universal.mul S r q eq (RingHom.id F) x

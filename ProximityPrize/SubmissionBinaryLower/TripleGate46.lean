@@ -8,8 +8,8 @@ set_option maxHeartbeats 2200000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
-theorem uCcp {I:Type*} (x:I↪K) (y:I-> K) (high:Finset I)
-  (a c M κ:K[X]) (hκ:hasseDeriv 2 M=κ*M.derivative) (kd:κ.natDegree<=0)
+theorem uCcp {I:Type*} (x:I↪K) (y:I→ K) (high:Finset I)
+  (a c M κ:K[X]) (hκ:hasseDeriv 2 M=κ*M.derivative) (kd:κ.natDegree≤0)
   (cube: ∀ i∈high,(X-C (x i))^3∣a*(C (y i))^4+c)
   (dom: ∀ i∈high,M.eval (x i)=0)
   (degree:2*a.natDegree+M.natDegree+c.natDegree<4*high.card):
@@ -41,37 +41,37 @@ local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 section
 private theorem uBiF {F:Type*} [Field F] (j:K→+*F) (inj:Function.Injective j)
-  (R:F[X]) (rn:R≠0) (inside:I->ℕ) (outside:Finset F) (r:F->ℕ)
+  (R:F[X]) (rn:R≠0) (inside:I→ℕ) (outside:Finset F) (r:F→ℕ)
   (apart: ∀ x∈outside,∀ i:I,j (BinaryIRSProfile.domain i)≠x)
   (original: ∀ i,(X-C (j (BinaryIRSProfile.domain i)))^(inside i)∣R)
   (exterior: ∀ x∈outside,(X-C x)^(r x)∣R):
-  (∑ i,inside i)+(∑ x∈outside,r x)<= R.natDegree:=by
+  (∑ i,inside i)+(∑ x∈outside,r x)≤ R.natDegree:=by
  classical
  let Nodes:=I ⊕ (↥outside)
- let point:Nodes-> F:=Sum.elim (fun i=> j (BinaryIRSProfile.domain i)) Subtype.val
- let ord:Nodes->ℕ:=Sum.elim inside (fun x=> r x.val)
+ let point:Nodes→ F:=Sum.elim (fun i=> j (BinaryIRSProfile.domain i)) Subtype.val
+ let ord:Nodes→ℕ:=Sum.elim inside (fun x=> r x.val)
  have distinct:Function.Injective point:=by
   intro a b e
   rcases a with i|x<;>rcases b with k|y
-  .exact congrArg Sum.inl (BinaryIRSProfile.domain.injective (inj e))
-  .exact (apart y.val y.property i e).elim
-  .exact (apart x.val x.property k e.symm).elim
-  .exact congrArg Sum.inr (Subtype.ext e)
+  ·exact congrArg Sum.inl (BinaryIRSProfile.domain.injective (inj e))
+  ·exact (apart y.val y.property i e).elim
+  ·exact (apart x.val x.property k e.symm).elim
+  ·exact congrArg Sum.inr (Subtype.ext e)
  have dvd (i:Nodes) (_:i∈(Finset.univ:Finset Nodes)):(X-C (point i))^(ord i)∣R:=by
   rcases i with i|x
-  .exact original i
-  .exact exterior x.val x.property
+  ·exact original i
+  ·exact exterior x.val x.property
  have b:=ubY.utE Finset.univ point distinct R rn ord dvd
- change (∑ i:Nodes,ord i)<= R.natDegree at b
+ change (∑ i:Nodes,ord i)≤ R.natDegree at b
  rw[Fintype.sum_sum_type] at b
  simp only[Nodes,ord,Sum.elim_inl,Sum.elim_inr,Finset.sum_coe_sort] at b
  exact b
 private theorem uBiG {F:Type*} [Field F] (j:K→+*F) (inj:Function.Injective j)
-  (R:F[X]) (rn:R≠0) (inside:I->ℕ) (outside:Finset F) (r:ℕ)
+  (R:F[X]) (rn:R≠0) (inside:I→ℕ) (outside:Finset F) (r:ℕ)
   (apart: ∀ x∈outside,∀ i:I,j (BinaryIRSProfile.domain i)≠x)
   (original: ∀ i,(X-C (j (BinaryIRSProfile.domain i)))^(inside i)∣R)
   (exterior: ∀ x∈outside,(X-C x)^r∣R):
-  (∑ i,inside i)+r*outside.card<= R.natDegree:=by
+  (∑ i,inside i)+r*outside.card≤ R.natDegree:=by
  have b:=uBiF j inj R rn inside outside (fun _=> r) apart original exterior
  simpa only [Finset.sum_const,nsmul_eq_mul,Nat.cast_id,Nat.mul_comm r] using b
 noncomputable def fitLoad (D:ubN):ℕ:=
@@ -79,7 +79,7 @@ noncomputable def fitLoad (D:ubN):ℕ:=
 theorem uCCK {D:ubN} (T:Finset L)
   (away: ∀ x∈T,∀ i:I,ι (BinaryIRSProfile.domain i)≠x)
   (roots: ∀ x∈T,((spatialContent D).map ι).eval x=0):
-  T.card<= D.W_F-wY+1-fitLoad D:=by
+  T.card≤ D.W_F-wY+1-fitLoad D:=by
  let f:=D.f1.eval D.P
  let F:=f.map ι
  have fn:F≠0:=(Polynomial.map_ne_zero_iff ι.injective).mpr D.u0K
@@ -88,11 +88,11 @@ theorem uCCK {D:ubN} (T:Finset L)
   have dj: ∀ j:Fin 3,spatialContent D∣D.gj j:=by
    intro j
    fin_cases j
-   .exact d10.trans (EuclideanDomain.gcd_dvd_right _ _)
-   .exact d10.trans (EuclideanDomain.gcd_dvd_left _ _)
-   .exact uBhm D
+   ·exact d10.trans (EuclideanDomain.gcd_dvd_right _ _)
+   ·exact d10.trans (EuclideanDomain.gcd_dvd_left _ _)
+   ·exact uBhm D
   unfold f
-  rw[D.umE,<-coe_evalRingHom,map_sum]
+  rw[D.umE,←coe_evalRingHom,map_sum]
   apply Finset.dvd_sum
   intro j _
   simp only[coe_evalRingHom,eval_mul,eval_C,eval_pow,eval_X]
@@ -101,10 +101,10 @@ theorem uCCK {D:ubN} (T:Finset L)
  have original (i:I):(X-C (ι (BinaryIRSProfile.domain i)))^(inside i)∣F:=by
   unfold inside
   split_ifs with h
-  .have d:=_root_.map_dvd (Polynomial.mapRingHom ι) (D.uABc i h)
+  ·have d:=_root_.map_dvd (Polynomial.mapRingHom ι) (D.uABc i h)
    simpa only [F,f,Polynomial.coe_mapRingHom,Polynomial.map_pow,Polynomial.map_sub,Polynomial.map_X,
     Polynomial.map_C] using d
-  .rw[pow_zero]
+  ·rw[pow_zero]
    exact one_dvd _
  have extra (x:L) (hx:x∈T):(X-C x)^1∣F:=by
   rw[pow_one]
@@ -112,12 +112,12 @@ theorem uCCK {D:ubN} (T:Finset L)
  have q:=uBiG ι ι.injective F fn inside T 1 away original extra
  have sum_eq:(∑ i,inside i)=fitLoad D:=by
   unfold inside fitLoad
-  rw[<-Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.univ_inter]
+  rw[←Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.univ_inter]
  rw[sum_eq,one_mul,natDegree_map_eq_of_injective ι.injective] at q
  have d:=q.trans D.uAGb
  omega
 noncomputable def ueL {D:ubN} (S:ubh D):Finset I:=
- (planeIndices S).filter (fun i=> 2<= D.k i)
+ (planeIndices S).filter (fun i=> 2≤ D.k i)
 end
 section
 private theorem uDGg (D:ubN) (i:I):
@@ -135,7 +135,7 @@ private theorem uDGg (D:ubN) (i:I):
   rw[eval_comp,eval_add,eval_C,eval_X,add_zero]
   have e:=(Polynomial.eval_map_apply (f:=compRingHom (C x+X)) (p:=D.f1) (C y)).symm
   simpa only [coe_compRingHom,C_comp] using e
- rw[<-f1_at]
+ rw[←f1_at]
  apply uum _ x _
  intro j hj
  rw[shift]
@@ -144,8 +144,8 @@ private theorem uABT (a b c δ R M κ:K[X]) (x y:K)
   (hκ:hasseDeriv 2 M=κ*M.derivative) (flat:δ.derivative=0)
   (dom:M.eval x=0) (lead:(X-C x)∣a) (mid:(X-C x)^2∣b)
   (root:(X-C x)^4∣a*(C y)^4+b*(C y)^2+c):
-  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2)) /\
-  (R.eval x=δ.eval x*y->(X-C x)^7∣op a κ (M*(b*R^2+c*δ^2))):=by
+  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2)) ∧
+  (R.eval x=δ.eval x*y→(X-C x)^7∣op a κ (M*(b*R^2+c*δ^2))):=by
  let ℓ:=X-C x
  have ln:ℓ≠0:=X_sub_C_ne_zero _
  have mid1:ℓ∣b:=(dvd_pow_self _ (by decide:(2:ℕ)≠0)).trans mid
@@ -161,7 +161,7 @@ private theorem uABT (a b c δ R M κ:K[X]) (x y:K)
   exact (mul_dvd_mul_iff_left ln).mp mid
  have rc:ℓ^3∣A*(C y)^4+B*(C y)^2+G:=by
   apply (mul_dvd_mul_iff_left ln).mp
-  rw[mul_add,mul_add,<- mul_assoc,<- mul_assoc ℓ B,<- ha,<- hb,<- hc,<- pow_succ']
+  rw[mul_add,mul_add,← mul_assoc,← mul_assoc ℓ B,← ha,← hb,← hc,← pow_succ']
   exact root
  rw[ha,hb,hc,show M*(ℓ*B*R^2+ℓ*G*δ^2)=ℓ*(M*(B*R^2+G*δ^2)) by ring,
   ujV.u0w]
@@ -169,18 +169,18 @@ private theorem uABT (a b c δ R M κ:K[X]) (x y:K)
  rw[show (7:ℕ)=3+4 by decide,pow_add]
  exact mul_dvd_mul dvd_rfl (u42 A B G δ R M κ hκ flat x y dom on
   (dvd_iff_isRoot.mp mb) rc)
-private theorem uAnV {J:Type*} [Fintype J] [DecidableEq J] (G:Finset J) (k:J->ℕ):
-  (∑ i,((if i∈G then 4 else 0)+(if 3<= k i then 3 else 0))) =
-   4*G.card+3*(Finset.univ.filter fun i=> 3<=k i).card:=by
+private theorem uAnV {J:Type*} [Fintype J] [DecidableEq J] (G:Finset J) (k:J→ℕ):
+  (∑ i,((if i∈G then 4 else 0)+(if 3≤ k i then 3 else 0))) =
+   4*G.card+3*(Finset.univ.filter fun i=> 3≤k i).card:=by
  have ge:Finset.univ.filter (fun i=> i∈G)=G:=by ext;simp
- rw[Finset.sum_add_distrib,<- Finset.sum_filter,<- Finset.sum_filter,ge,
+ rw[Finset.sum_add_distrib,← Finset.sum_filter,← Finset.sum_filter,ge,
   Finset.sum_const,Finset.sum_const,smul_eq_mul,smul_eq_mul]
  ring
 theorem uCcx {D:ubN} (S:ubh D)
   (budget:2*(D.gj 2).natDegree+
    (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2)).natDegree <
     4*(ueL S).card+3*D.n3):
-  ∃ κ:K[X],κ.natDegree<=0/\hasseDeriv 2 Ndom=κ*Ndom.derivative /\
+  ∃ κ:K[X],κ.natDegree≤0∧hasseDeriv 2 Ndom=κ*Ndom.derivative ∧
    op (D.gj 2) κ (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2))=0:=by
  obtain ⟨κ,kd,hκ⟩:=u7l
  let a:=D.gj 2
@@ -193,32 +193,32 @@ theorem uCcx {D:ubN} (S:ubh D)
  refine ⟨κ,kd,hκ,?_⟩
  change P=0
  by_contra pn
- let w (i:I):=(if i∈G then 4 else 0)+(if 3<= D.k i then 3 else 0)
+ let w (i:I):=(if i∈G then 4 else 0)+(if 3≤ D.k i then 3 else 0)
  have dv (i:I) (_:i∈(Finset.univ:Finset I)):
    (X-C (BinaryIRSProfile.domain i))^(w i)∣P:=by
   have rb:=uDGg D i
   have md:=ujA.ul2 (D:=D) i
-  by_cases three:3<= D.k i
-  .have ad:(X-C (BinaryIRSProfile.domain i))∣a:=by
-    simpa only [pow_one] using (pow_dvd_pow _ (by omega:1<=2*D.k i-5)).trans (D.utB i)
+  by_cases three:3≤ D.k i
+  ·have ad:(X-C (BinaryIRSProfile.domain i))∣a:=by
+    simpa only [pow_one] using (pow_dvd_pow _ (by omega:1≤2*D.k i-5)).trans (D.utB i)
    have dd:=uABT a b c δ S.R Ndom κ (BinaryIRSProfile.domain i) (D.y i) hκ
     (uif _) (ujw i) ad
-    ((pow_dvd_pow _ (by omega:2<=2*D.k i-3)).trans md)
-    ((pow_dvd_pow _ (by omega:4<=2*D.k i-1)).trans rb)
+    ((pow_dvd_pow _ (by omega:2≤2*D.k i-3)).trans md)
+    ((pow_dvd_pow _ (by omega:4≤2*D.k i-1)).trans rb)
    by_cases good:i∈G
-   .simp only[w,if_pos good,if_pos three]
+   ·simp only[w,if_pos good,if_pos three]
     exact dd.2 (uvu S (Finset.mem_filter.mp good).1)
-   .simp only[w,if_neg good,if_pos three]
+   ·simp only[w,if_neg good,if_pos three]
     exact dd.1
   by_cases good:i∈G
-  .obtain ⟨on,high⟩:=Finset.mem_filter.mp good
+  ·obtain ⟨on,high⟩:=Finset.mem_filter.mp good
    have bd:(X-C (BinaryIRSProfile.domain i))∣b:=by
-    simpa only [pow_one] using (pow_dvd_pow _ (by omega:1<=2*D.k i-3)).trans md
+    simpa only [pow_one] using (pow_dvd_pow _ (by omega:1≤2*D.k i-3)).trans md
    simp only[w,if_pos good,if_neg three]
    exact u42 a b c δ S.R Ndom κ hκ (uif _)
     (BinaryIRSProfile.domain i) (D.y i) (ujw i) (uvu S on)
-    (dvd_iff_isRoot.mp bd) ((pow_dvd_pow _ (by omega:3<=2*D.k i-1)).trans rb)
-  .simp[w,good,three]
+    (dvd_iff_isRoot.mp bd) ((pow_dvd_pow _ (by omega:3≤2*D.k i-1)).trans rb)
+  ·simp[w,good,three]
  have low:=utE Finset.univ BinaryIRSProfile.domain
   BinaryIRSProfile.domain.injective P pn w dv
  have eq: ∑ i,w i=4*G.card+3*D.n3:=by

@@ -29,7 +29,7 @@ theorem uuk (D:ubN) (y:K) :
 theorem u5G {F:Type*} [Field F] [CharP F 2] (a b c v y:F) :
   a*(v+y)^4+b*(v+y)^2+(a*y^4+b*y^2+c)=a*v^4+b*v^2+c:=by
  have fourth:(v+y)^4=v^4+y^4:=by
-  rw[show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,<-pow_mul,<-pow_mul]
+  rw[show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,←pow_mul,←pow_mul]
  rw[fourth,add_pow_char _ _ 2]
  linear_combination (a*y^4+b*y^2)*CharTwo.two_eq_zero (R:=F)
 theorem uAis {D:ubN} (S:ubh D)
@@ -38,14 +38,14 @@ theorem uAis {D:ubN} (S:ubh D)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap:∀ i,D.k i<=3) (x:L) :
+  (cap:∀ i,D.k i≤3) (x:L) :
   let a:=ext (planeMap (D.gj 2))
   let j:=ext (ukS S p q)
   let k:=ext (udG p q r)
   let u:=ext (ud5 S q r)
   let low:=ucY D x
-  (-4*low<= ord x k+max 0 (-ord x j)+ord x u /\
-   2*max 0 (-ord x (ext T))<=2*ord x k+ord x a+6*low):=by
+  (-4*low≤ ord x k+max 0 (-ord x j)+ord x u ∧
+   2*max 0 (-ord x (ext T))≤2*ord x k+ord x a+6*low):=by
  let a:=ext (planeMap (D.gj 2))
  let b:=ext (planeMap (D.gj 1))
  let c:=ext (planeMap (D.gj 0))
@@ -98,31 +98,31 @@ theorem uAis {D:ubN} (S:ubh D)
    unfold ud5
    rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
   simpa only [M,U,B,Q,v,map_mul,map_pow,map_add] using congrArg ext h
- have a0:0<= ord x a:=by dsimp only[a]; rw[ucj]; positivity
- have b0:0<= ord x b:=by dsimp only[b]; rw[ucj]; positivity
- have c0:0<= ord x c:=by dsimp only[c]; rw[ucj]; positivity
- have P0:0<= ord x P:=by dsimp only[P]; rw[ucj]; positivity
- have Q0:0<= ord x Q:=by dsimp only[Q]; rw[ucj]; positivity
- have B0:0<= ord x B:=by dsimp only[B]; rw[ucj]; positivity
- have Pv:0<= ord x (P^2*v):=umt S 2 0 p p2 x
- have Qv:0<= ord x (Q^2*v):=umt S 2 1 q q2 x
- have Bv:0<= ord x (B^2*v):=umt S 1 0 r r2 x
- have kBound:max 0 (-ord x v)-2*ord x M<= ord x k :=
+ have a0:0≤ ord x a:=by dsimp only[a]; rw[ucj]; positivity
+ have b0:0≤ ord x b:=by dsimp only[b]; rw[ucj]; positivity
+ have c0:0≤ ord x c:=by dsimp only[c]; rw[ucj]; positivity
+ have P0:0≤ ord x P:=by dsimp only[P]; rw[ucj]; positivity
+ have Q0:0≤ ord x Q:=by dsimp only[Q]; rw[ucj]; positivity
+ have B0:0≤ ord x B:=by dsimp only[B]; rw[ucj]; positivity
+ have Pv:0≤ ord x (P^2*v):=umt S 2 0 p p2 x
+ have Qv:0≤ ord x (Q^2*v):=umt S 2 1 q q2 x
+ have Bv:0≤ ord x (B^2*v):=umt S 1 0 r r2 x
+ have kBound:max 0 (-ord x v)-2*ord x M≤ ord x k :=
   uAFf (p:=P) (q:=Q) (r:=B) (M:=M) (v:=v) (k:=k)
    x qN mN kN det P0 Q0 B0 Pv Qv Bv
- change -4*low<= ord x k+max 0 (-ord x J)+ord x U /\
-  2*max 0 (-ord x T₀)<=2*ord x k+ord x a+6*low
- have off (e:ℤ) (e01:e=0\/e=1) (me:ord x M=e) (el:low=e) :
-   -4*low<= ord x k+max 0 (-ord x J)+ord x U /\
-   2*max 0 (-ord x T₀)<=2*ord x k+ord x a+6*low:=by
+ change -4*low≤ ord x k+max 0 (-ord x J)+ord x U ∧
+  2*max 0 (-ord x T₀)≤2*ord x k+ord x a+6*low
+ have off (e:ℤ) (e01:e=0∨e=1) (me:ord x M=e) (el:low=e) :
+   -4*low≤ ord x k+max 0 (-ord x J)+ord x U ∧
+   2*max 0 (-ord x T₀)≤2*ord x k+ord x a+6*low:=by
   simpa only [el] using uCII (a:=a) (b:=b) (c:=c)
    (p:=P) (q:=Q) (r:=B) (v:=v) (H:=H) (M:=M) (J:=J) (k:=k) (U:=U) (R:=R₀) (T:=T₀)
    x aN qN mN tN uN md unit eq form line quot a0 b0 c0 P0 Q0 B0 e e01 me kBound
  by_cases site:∃ i:I,x=jK (BinaryIRSProfile.domain i)
- .obtain ⟨i,ix⟩:=site
+ ·obtain ⟨i,ix⟩:=site
   have me:ord x M=1:=ulo x ⟨i,ix⟩
-  by_cases hi:2<= D.k i
-  .have lo:low=0:=by
+  by_cases hi:2≤ D.k i
+  ·have lo:low=0:=by
     unfold low ucY
     apply if_neg
     intro hx
@@ -146,7 +146,7 @@ theorem uAis {D:ubN} (S:ubh D)
    have line':M*J=Q*V+P₀:=by rw[Ve,Pe,e₁]; exact line
    have det':M^2*k=P₀^2+Q*B₀:=by rw[Pe,Be,e₂]; exact det
    have quot':M^2*U=B₀+Q*V^2:=by rw[Be,Ve,e₃]; exact quot
-   have P1:P₀=0\/1<= ord x P₀:=by
+   have P1:P₀=0∨1≤ ord x P₀:=by
     rw[ix]
     apply uqD _ _ 1
     have d:=(uAGg i hi p q r p2 q2 r2).1
@@ -161,33 +161,33 @@ theorem uAis {D:ubN} (S:ubh D)
    have Hform:H=a*V^4+b*V^2+C₀:=by
     rw[Ve,Cform,u5G]
     exact form
-   have b1:1<= ord x b:=by
+   have b1:1≤ ord x b:=by
     dsimp only[b]
-    rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective]
+    rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
     have d:=(rootMultiplicity_pos bn).mpr (upT i hi)
     omega
-   have c3:C₀=0\/3<= ord x C₀:=by
+   have c3:C₀=0∨3≤ ord x C₀:=by
     by_cases z:cy=0
-    .exact Or.inl (by dsimp only[C₀]; rw[z,map_zero,map_zero])
-    have t:2*D.k i-1<= cy.rootMultiplicity (BinaryIRSProfile.domain i) :=
+    ·exact Or.inl (by dsimp only[C₀]; rw[z,map_zero,map_zero])
+    have t:2*D.k i-1≤ cy.rootMultiplicity (BinaryIRSProfile.domain i) :=
      (le_rootMultiplicity_iff z).mpr (uqS i)
     right
     dsimp only[C₀]
-    rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective]
+    rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
     omega
    rw[lo,mul_zero,mul_zero,add_zero]
    refine ⟨uCIJ (p:=P₀) (q:=Q) (r:=B₀) (V:=V) (M:=M)
     (J:=J) (k:=k) (U:=U) x qN mN uN line' quot' me Q0 B2 k0 ?_,?_⟩
-   .intro n o
+   ·intro n o
     exact ⟨(mixed n o).1,km n o⟩
-   .exact uCID (a:=a) (b:=b) (c:=C₀) (V:=V) (H:=H) (M:=M)
+   ·exact uCID (a:=a) (b:=b) (c:=C₀) (V:=V) (H:=H) (M:=M)
      (R:=R₀) (T:=T₀) (k:=k) x aN mN tN md unit eq Hform a0 b1 c3 me k0 km
-  .have lo:low=1:=by
+  ·have lo:low=1:=by
     unfold low ucY
     apply if_pos
     exact Finset.mem_map.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,by omega⟩,ix.symm⟩
    exact off 1 (Or.inr rfl) me lo
- .have me:=usX x site
+ ·have me:=usX x site
   have lo:low=0:=by
    unfold low ucY
    apply if_neg
@@ -196,7 +196,7 @@ theorem uAis {D:ubN} (S:ubh D)
    exact site ⟨i,eq.symm⟩
   exact off 0 (Or.inl rfl) me lo
 private theorem uBb1 (x:L) (u:L[X]) (un:u.derivative≠0) :
-  2*(u.rootMultiplicity x/2)<=u.derivative.rootMultiplicity x:=by
+  2*(u.rootMultiplicity x/2)≤u.derivative.rootMultiplicity x:=by
  set d:=u.rootMultiplicity x
  obtain ⟨f,hf⟩:=pow_rootMultiplicity_dvd u x
  have hder:u.derivative=(C (d:L)*(Polynomial.X-C x) ^ (d-1))*f+(Polynomial.X-C x) ^ d*f.derivative:=by
@@ -204,24 +204,24 @@ private theorem uBb1 (x:L) (u:L[X]) (un:u.derivative≠0) :
  have hdvd:(Polynomial.X-C x) ^ (2*(d/2))∣u.derivative:=by
   rw[hder]
   rcases Nat.even_or_odd d with ⟨s,hs⟩ | ⟨s,hs⟩
-  .have h2:(d:L)=0:=by
+  ·have h2:(d:L)=0:=by
     rw[hs,Nat.cast_add,CharTwo.add_self_eq_zero]
    rw[h2,map_zero,zero_mul,zero_mul,zero_add]
    have hds:2*(d/2)=d:=by omega
    rw[hds]
    exact dvd_mul_right _ _
-  .have hds:2*(d/2)=d-1:=by omega
+  ·have hds:2*(d/2)=d-1:=by omega
    rw[hds]
    refine dvd_add ?_ ?_
-   .exact dvd_mul_of_dvd_left (dvd_mul_left _ _) _
-   .have hle:d-1<=d:=by omega
+   ·exact dvd_mul_of_dvd_left (dvd_mul_left _ _) _
+   ·have hle:d-1≤d:=by omega
     exact dvd_mul_of_dvd_left (pow_dvd_pow _ hle) _
  exact (le_rootMultiplicity_iff un).mpr hdvd
 private theorem u98 (x:L) (z u w:K[X]) (sq:z ^ 2=(u*w).derivative) :
-  ext (planeMap z)=0 \/
-   (ord x (ext (planeMap u))+ord x (ext (planeMap w)))/2<=ord x (ext (planeMap z)):=by
+  ext (planeMap z)=0 ∨
+   (ord x (ext (planeMap u))+ord x (ext (planeMap w)))/2≤ord x (ext (planeMap z)):=by
  by_cases zn:z=0
- .exact Or.inl (by rw[zn,map_zero,map_zero])
+ ·exact Or.inl (by rw[zn,map_zero,map_zero])
  right
  have uwn:(u*w).derivative≠0:=fun h => pow_ne_zero 2 zn (sq.trans h)
  have uw_nz:u*w≠0:=fun h => uwn (by rw[h,derivative_zero])
@@ -233,9 +233,9 @@ private theorem u98 (x:L) (z u w:K[X]) (sq:z ^ 2=(u*w).derivative) :
   rw[derivative_map]
   exact (Polynomial.map_ne_zero_iff (jK).injective).mpr uwn
  have hsq_map:(z.map jK) ^ 2=((u*w).map jK).derivative:=by
-  rw[<- Polynomial.map_pow,sq,<- derivative_map]
+  rw[← Polynomial.map_pow,sq,← derivative_map]
  have hrm:=uBb1 x ((u*w).map jK) uw_map_der
- rw[<- hsq_map,pow_two,rootMultiplicity_mul (mul_ne_zero ((Polynomial.map_ne_zero_iff (jK).injective).mpr zn)
+ rw[← hsq_map,pow_two,rootMultiplicity_mul (mul_ne_zero ((Polynomial.map_ne_zero_iff (jK).injective).mpr zn)
   ((Polynomial.map_ne_zero_iff (jK).injective).mpr zn)),Polynomial.map_mul,
   rootMultiplicity_mul (mul_ne_zero umap_nz wmap_nz)] at hrm
  rw[ucj,ucj,ucj]
@@ -249,7 +249,7 @@ private theorem uArR (a b c p q:K[X]) (y:K)
   rw[pow_two,derivative_mul,mul_comm (derivative _) _,CharTwo.add_self_eq_zero]
  have h2:a*(a*(C y) ^ 4+b*(C y) ^ 2+c)=(a*(C y) ^ 2) ^ 2+a*b*(C y) ^ 2+a*c:=by ring
  have hcy:((C y:K[X]) ^ 2).derivative=0:=by
-  rw[<- map_pow,derivative_C]
+  rw[← map_pow,derivative_C]
  rw[h1,h2,derivative_add,derivative_add,hsq,zero_add,derivative_mul,hcy,mul_zero,add_zero,p2,q2,add_comm]
 theorem uCZ8 {D:ubN} (S:ubh D)
   (p0:S.P0≠0) (bn:D.gj 1≠0) (p q r:K[X]) (qn:q≠0)
@@ -257,10 +257,10 @@ theorem uCZ8 {D:ubN} (S:ubh D)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap:∀ i,D.k i<=3) (x:L) :
+  (cap:∀ i,D.k i≤3) (x:L) :
   let k:=ext (udG p q r)
   let low:=ucY D x
-  max 0 (-ord x (ext T))<= ord x k+3*low:=by
+  max 0 (-ord x (ext T))≤ ord x k+3*low:=by
  let a:=ext (planeMap (D.gj 2))
  let b:=ext (planeMap (D.gj 1))
  let c:=ext (planeMap (D.gj 0))
@@ -300,54 +300,54 @@ theorem uCZ8 {D:ubN} (S:ubh D)
    unfold udG
    rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
   simpa only [M,k,P,Q,B,map_mul,map_pow,map_add] using congrArg ext h
- have a0:0<= ord x a:=by dsimp only[a]; rw[ucj]; positivity
- have b0:0<= ord x b:=by dsimp only[b]; rw[ucj]; positivity
- have c0:0<= ord x c:=by dsimp only[c]; rw[ucj]; positivity
- have P0:0<= ord x P:=by dsimp only[P]; rw[ucj]; positivity
- have Q0:0<= ord x Q:=by dsimp only[Q]; rw[ucj]; positivity
- have B0:0<= ord x B:=by dsimp only[B]; rw[ucj]; positivity
- have Pv:0<= ord x (P^2*v):=umt S 2 0 p p2 x
- have Qv:0<= ord x (Q^2*v):=umt S 2 1 q q2 x
- have Bv:0<= ord x (B^2*v):=umt S 1 0 r r2 x
- have kBound:max 0 (-ord x v)-2*ord x M<= ord x k :=
+ have a0:0≤ ord x a:=by dsimp only[a]; rw[ucj]; positivity
+ have b0:0≤ ord x b:=by dsimp only[b]; rw[ucj]; positivity
+ have c0:0≤ ord x c:=by dsimp only[c]; rw[ucj]; positivity
+ have P0:0≤ ord x P:=by dsimp only[P]; rw[ucj]; positivity
+ have Q0:0≤ ord x Q:=by dsimp only[Q]; rw[ucj]; positivity
+ have B0:0≤ ord x B:=by dsimp only[B]; rw[ucj]; positivity
+ have Pv:0≤ ord x (P^2*v):=umt S 2 0 p p2 x
+ have Qv:0≤ ord x (Q^2*v):=umt S 2 1 q q2 x
+ have Bv:0≤ ord x (B^2*v):=umt S 1 0 r r2 x
+ have kBound:max 0 (-ord x v)-2*ord x M≤ ord x k :=
   uAFf (p:=P) (q:=Q) (r:=B) (M:=M) (v:=v) (k:=k)
    x qN mN kN det P0 Q0 B0 Pv Qv Bv
- have pA:P=0\/ord x a/2<=ord x P:=by
+ have pA:P=0∨ord x a/2≤ord x P:=by
   rcases u98 x p (D.gj 2) (D.gj 0) p2 with h | h
-  .exact Or.inl h
-  .right; change (ord x a+ord x c)/2<=ord x P at h; omega
- have qA:Q=0\/ord x a/2<=ord x Q:=by
+  ·exact Or.inl h
+  ·right; change (ord x a+ord x c)/2≤ord x P at h; omega
+ have qA:Q=0∨ord x a/2≤ord x Q:=by
   rcases u98 x q (D.gj 2) (D.gj 1) q2 with h | h
-  .exact Or.inl h
-  .right; change (ord x a+ord x b)/2<=ord x Q at h; omega
- have kA_off (e:ℤ) (me:ord x M=e):ord x a/2-2*e<=ord x k:=by
-  have hP2:P ^ 2=0\/ord x a/2<=ord x (P ^ 2):=by
+  ·exact Or.inl h
+  ·right; change (ord x a+ord x b)/2≤ord x Q at h; omega
+ have kA_off (e:ℤ) (me:ord x M=e):ord x a/2-2*e≤ord x k:=by
+  have hP2:P ^ 2=0∨ord x a/2≤ord x (P ^ 2):=by
    rcases pA with h | h
-   .exact Or.inl (by rw[h,zero_pow (by decide)])
-   .by_cases pz:P=0
-    .exact Or.inl (by rw[pz,zero_pow (by decide)])
-    .right; rw[ord_pow x pz]; omega
-  have hQB:Q*B=0\/ord x a/2<=ord x (Q*B):=by
+   ·exact Or.inl (by rw[h,zero_pow (by decide)])
+   ·by_cases pz:P=0
+    ·exact Or.inl (by rw[pz,zero_pow (by decide)])
+    ·right; rw[ord_pow x pz]; omega
+  have hQB:Q*B=0∨ord x a/2≤ord x (Q*B):=by
    rcases qA with h | h
-   .exact Or.inl (by rw[h,zero_mul])
-   .by_cases bz:B=0
-    .exact Or.inl (by rw[bz,mul_zero])
-    .right; rw[ord_mul x qN bz]; omega
+   ·exact Or.inl (by rw[h,zero_mul])
+   ·by_cases bz:B=0
+    ·exact Or.inl (by rw[bz,mul_zero])
+    ·right; rw[ord_mul x qN bz]; omega
   have hmk:=uhn x (det ▸ mul_ne_zero (pow_ne_zero _ mN) kN) hP2 hQB
-  rw[min_self,<- det,ord_mul x (pow_ne_zero _ mN) kN,ord_pow x mN,me] at hmk
+  rw[min_self,← det,ord_mul x (pow_ne_zero _ mN) kN,ord_pow x mN,me] at hmk
   omega
- change max 0 (-ord x T₀)<= ord x k+3*low
- have off (e:ℤ) (e01:e=0\/e=1) (me:ord x M=e) (el:low=e) :
-   max 0 (-ord x T₀)<= ord x k+3*low:=by
+ change max 0 (-ord x T₀)≤ ord x k+3*low
+ have off (e:ℤ) (e01:e=0∨e=1) (me:ord x M=e) (el:low=e) :
+   max 0 (-ord x T₀)≤ ord x k+3*low:=by
   rw[el]
   exact uCIH (a:=a) (b:=b) (c:=c) (v:=v) (H:=H) (M:=M)
    (R:=R₀) (T:=T₀) (k:=k) x aN mN tN md unit eq form a0 b0 c0 e e01 me
    (by rwa [me] at kBound) (kA_off e me)
  by_cases site:∃ i:I,x=jK (BinaryIRSProfile.domain i)
- .obtain ⟨i,ix⟩:=site
+ ·obtain ⟨i,ix⟩:=site
   have me:ord x M=1:=ulo x ⟨i,ix⟩
-  by_cases hi:2<= D.k i
-  .have lo:low=0:=by
+  by_cases hi:2≤ D.k i
+  ·have lo:low=0:=by
     unfold low ucY
     apply if_neg
     intro hx
@@ -369,7 +369,7 @@ theorem uCZ8 {D:ubN} (S:ubh D)
    have Be:B₀=B+Q*Y₀^2:=by simp only[B₀,B,Q,Y₀,map_add,map_mul,map_pow]
    obtain ⟨_,e₂,_⟩:=uuy Q P B v Y₀
    have det':M^2*k=P₀^2+Q*B₀:=by rw[Pe,Be,e₂]; exact det
-   have P1:P₀=0\/1<= ord x P₀:=by
+   have P1:P₀=0∨1≤ ord x P₀:=by
     rw[ix]
     apply uqD _ _ 1
     have d:=(uAGg i hi p q r p2 q2 r2).1
@@ -384,30 +384,30 @@ theorem uCZ8 {D:ubN} (S:ubh D)
    have Hform:H=a*V^4+b*V^2+C₀:=by
     rw[Ve,Cform,u5G]
     exact form
-   have b1:1<= ord x b:=by
+   have b1:1≤ ord x b:=by
     dsimp only[b]
-    rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective]
+    rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
     have d:=(rootMultiplicity_pos bn).mpr (upT i hi)
     omega
-   have c3:C₀=0\/3<= ord x C₀:=by
+   have c3:C₀=0∨3≤ ord x C₀:=by
     by_cases z:cy=0
-    .exact Or.inl (by dsimp only[C₀]; rw[z,map_zero,map_zero])
-    have t:2*D.k i-1<= cy.rootMultiplicity (BinaryIRSProfile.domain i) :=
+    ·exact Or.inl (by dsimp only[C₀]; rw[z,map_zero,map_zero])
+    have t:2*D.k i-1≤ cy.rootMultiplicity (BinaryIRSProfile.domain i) :=
      (le_rootMultiplicity_iff z).mpr (uqS i)
     right
     dsimp only[C₀]
-    rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective]
+    rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
     omega
-   have qHigh:(ord x a+1)/2<=ord x Q:=by
+   have qHigh:(ord x a+1)/2≤ord x Q:=by
     rcases u98 x q (D.gj 2) (D.gj 1) q2 with h | h
-    .exact (qN h).elim
-    .change (ord x a+ord x b)/2<=ord x Q at h; omega
-   have pHigh:P₀=0\/(ord x a+3)/2<=ord x P₀:=by
+    ·exact (qN h).elim
+    ·change (ord x a+ord x b)/2≤ord x Q at h; omega
+   have pHigh:P₀=0∨(ord x a+3)/2≤ord x P₀:=by
     have hsq:=uArR (D.gj 2) (D.gj 1) (D.gj 0) p q y p2 q2
-    rw[<- uuk D y] at hsq
+    rw[← uuk D y] at hsq
     change (p+q*C y) ^ 2=(D.gj 2*cy).derivative at hsq
     rcases c3 with hc0 | hc3
-    .have hcy0:cy=0:=by
+    ·have hcy0:cy=0:=by
       by_contra hne
       exact ((_root_.map_ne_zero ext).mpr (nz _ hne)) hc0
      rw[hcy0,mul_zero,derivative_zero] at hsq
@@ -415,35 +415,35 @@ theorem uCZ8 {D:ubN} (S:ubh D)
       by_contra hne
       exact pow_ne_zero 2 hne hsq
      exact Or.inl (by dsimp only[P₀]; rw[hp0,map_zero,map_zero])
-    .rcases u98 x (p+q*C y) (D.gj 2) cy hsq with h | h
-     .exact Or.inl h
-     .right; change (ord x a+ord x C₀)/2<=ord x P₀ at h; omega
-   have kA_high:(ord x a+1)/2<=ord x k:=by
-    have hP2:P₀ ^ 2=0\/(ord x a+1)/2+2<=ord x (P₀ ^ 2):=by
+    ·rcases u98 x (p+q*C y) (D.gj 2) cy hsq with h | h
+     ·exact Or.inl h
+     ·right; change (ord x a+ord x C₀)/2≤ord x P₀ at h; omega
+   have kA_high:(ord x a+1)/2≤ord x k:=by
+    have hP2:P₀ ^ 2=0∨(ord x a+1)/2+2≤ord x (P₀ ^ 2):=by
      rcases pHigh with h | h
-     .exact Or.inl (by rw[h,zero_pow (by decide)])
-     .by_cases pz:P₀=0
-      .exact Or.inl (by rw[pz,zero_pow (by decide)])
-      .right; rw[ord_pow x pz]; omega
-    have hQB:Q*B₀=0\/(ord x a+1)/2+2<=ord x (Q*B₀):=by
-     have B2':B₀=0\/2<=ord x B₀:=B2
+     ·exact Or.inl (by rw[h,zero_pow (by decide)])
+     ·by_cases pz:P₀=0
+      ·exact Or.inl (by rw[pz,zero_pow (by decide)])
+      ·right; rw[ord_pow x pz]; omega
+    have hQB:Q*B₀=0∨(ord x a+1)/2+2≤ord x (Q*B₀):=by
+     have B2':B₀=0∨2≤ord x B₀:=B2
      rcases B2' with h | h
-     .exact Or.inl (by rw[h,mul_zero])
-     .by_cases bz:B₀=0
-      .exact Or.inl (by rw[bz,mul_zero])
-      .right; rw[ord_mul x qN bz]; omega
+     ·exact Or.inl (by rw[h,mul_zero])
+     ·by_cases bz:B₀=0
+      ·exact Or.inl (by rw[bz,mul_zero])
+      ·right; rw[ord_mul x qN bz]; omega
     have hmk:=uhn x (det' ▸ mul_ne_zero (pow_ne_zero _ mN) kN) hP2 hQB
-    rw[min_self,<- det',ord_mul x (pow_ne_zero _ mN) kN,ord_pow x mN,me] at hmk
+    rw[min_self,← det',ord_mul x (pow_ne_zero _ mN) kN,ord_pow x mN,me] at hmk
     omega
    rw[lo,mul_zero,add_zero]
    exact uCIE (a:=a) (b:=b) (c:=C₀) (V:=V) (H:=H) (M:=M)
     (R:=R₀) (T:=T₀) (k:=k) x aN mN tN md unit eq Hform a0 b1 c3 me k0 km kA_high
-  .have lo:low=1:=by
+  ·have lo:low=1:=by
     unfold low ucY
     apply if_pos
     exact Finset.mem_map.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,by omega⟩,ix.symm⟩
    exact off 1 (Or.inr rfl) me lo
- .have me:=usX x site
+ ·have me:=usX x site
   have lo:low=0:=by
    unfold low ucY
    apply if_neg
@@ -461,7 +461,7 @@ theorem uA9j {D:ubN} (S:ubh D)
   let j:=ext (ukS S p q)
   let k:=ext (udG p q r)
   let u:=ext (ud5 S q r)
-  (-3:ℤ)<=ord x k+(-ord x j)+ord x u:=by
+  (-3:ℤ)≤ord x k+(-ord x j)+ord x u:=by
  let v:=ext (planeValue S)
  let P:=ext (planeMap p)
  let Q:=ext (planeMap q)
@@ -496,13 +496,13 @@ theorem uA9j {D:ubN} (S:ubh D)
    unfold ud5
    rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
   simpa only [M,U,B,Q,v,map_mul,map_pow,map_add] using congrArg ext h
- have P0:0<= ord x P:=by dsimp only[P]; rw[ucj]; positivity
- have Q0:0<= ord x Q:=by dsimp only[Q]; rw[ucj]; positivity
- have B0:0<= ord x B:=by dsimp only[B]; rw[ucj]; positivity
- have Pv:0<= ord x (P^2*v):=umt S 2 0 p p2 x
- have Qv:0<= ord x (Q^2*v):=umt S 2 1 q q2 x
- have Bv:0<= ord x (B^2*v):=umt S 1 0 r r2 x
- have kBound:max 0 (-ord x v)-2<= ord x k:=by
+ have P0:0≤ ord x P:=by dsimp only[P]; rw[ucj]; positivity
+ have Q0:0≤ ord x Q:=by dsimp only[Q]; rw[ucj]; positivity
+ have B0:0≤ ord x B:=by dsimp only[B]; rw[ucj]; positivity
+ have Pv:0≤ ord x (P^2*v):=umt S 2 0 p p2 x
+ have Qv:0≤ ord x (Q^2*v):=umt S 2 1 q q2 x
+ have Bv:0≤ ord x (B^2*v):=umt S 1 0 r r2 x
+ have kBound:max 0 (-ord x v)-2≤ ord x k:=by
   have h:=uAFf (p:=P) (q:=Q) (r:=B) (M:=M) (v:=v) (k:=k)
    x qN mN kN det P0 Q0 B0 Pv Qv Bv
   rw[me] at h
@@ -514,7 +514,7 @@ noncomputable def uqV (D:ubN):Finset L :=
    BinaryIRSProfile.domain.injective ((jK).injective h)⟩
 noncomputable def uk3 (D:ubN) (x:L):ℤ :=
  if x∈uqV D then 1 else 0
-theorem uDik (D:ubN) (cap:∀ i,D.k i<=3):(uqV D).card=D.n3:=by
+theorem uDik (D:ubN) (cap:∀ i,D.k i≤3):(uqV D).card=D.n3:=by
  unfold uqV ubN.n3
  rw[Finset.card_map]
  exact congrArg Finset.card (by
@@ -522,11 +522,11 @@ theorem uDik (D:ubN) (cap:∀ i,D.k i<=3):(uqV D).card=D.n3:=by
   simp only[Finset.mem_filter,Finset.mem_univ,true_and]
   have h:=cap i
   omega)
-theorem u8w (D:ubN) (cap:∀ i,D.k i<=3)
+theorem u8w (D:ubN) (cap:∀ i,D.k i≤3)
   (S:Finset L) (h:uqV D⊆S) :
   (∑ x∈S,uk3 D x)=(D.n3:ℤ):=by
  unfold uk3
- rw[<-Finset.sum_filter]
+ rw[←Finset.sum_filter]
  simp only[Finset.sum_const,nsmul_eq_mul,mul_one]
  have eq:S.filter (·∈uqV D)=uqV D:=by
   ext x
@@ -539,12 +539,12 @@ theorem u7t {D:ubN} (S:ubh D)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap:∀ i,D.k i<=3) (x:L) :
+  (cap:∀ i,D.k i≤3) (x:L) :
   let k:=ext (udG p q r)
   let low:=ucY D x
-  max 0 (-ord x (ext T))+4*uk3 D x<= ord x k+3*low:=by
+  max 0 (-ord x (ext T))+4*uk3 D x≤ ord x k+3*low:=by
  by_cases h3:x∈uqV D
- .obtain ⟨i,hi3,ix'⟩:=Finset.mem_map.mp h3
+ ·obtain ⟨i,hi3,ix'⟩:=Finset.mem_map.mp h3
   have hk3:D.k i=3:=(Finset.mem_filter.mp hi3).2
   have ix:x=jK (BinaryIRSProfile.domain i):=ix'.symm
   have ind1:uk3 D x=1:=by unfold uk3; simp[h3]
@@ -617,41 +617,41 @@ theorem u7t {D:ubN} (S:ubh D)
   have Hform:H=a*V^4+b*V^2+C₀:=by
    rw[Ve,Cform,u5G]
    exact form
-  have a1:1<= ord x a:=by
+  have a1:1≤ ord x a:=by
    dsimp only[a]
-   rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective]
+   rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
    have h:=(le_rootMultiplicity_iff D.ucc).mpr (D.utB i)
    omega
-  have b3:3<= ord x b:=by
+  have b3:3≤ ord x b:=by
    dsimp only[b]
-   rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective]
+   rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
    have h:=(le_rootMultiplicity_iff bn).mpr (ujA.ul2 i)
    omega
-  have c5:C₀=0\/5<= ord x C₀:=by
+  have c5:C₀=0∨5≤ ord x C₀:=by
    by_cases z:cy=0
-   .exact Or.inl (by dsimp only[C₀]; rw[z,map_zero,map_zero])
-   have t:2*D.k i-1<= cy.rootMultiplicity (BinaryIRSProfile.domain i) :=
+   ·exact Or.inl (by dsimp only[C₀]; rw[z,map_zero,map_zero])
+   have t:2*D.k i-1≤ cy.rootMultiplicity (BinaryIRSProfile.domain i) :=
     (le_rootMultiplicity_iff z).mpr (uqS i)
    right
    dsimp only[C₀]
-   rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective]
+   rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
    omega
-  have B4:B₀=0\/4<= ord x B₀:=by
+  have B4:B₀=0∨4≤ ord x B₀:=by
    rw[ix]
    apply uqD (BinaryIRSProfile.domain i) (planeMap (r+q*(C y)^2)) 4
    have gr:=uAiu i hk3 bn p q r p2 q2 r2
    exact gr.imp (by intro z; rw[z,map_zero])
     (by intro h; rw[ord_algebraMap]; exact_mod_cast h)
-  have qHigh:(ord x a+3)/2<= ord x Q:=by
+  have qHigh:(ord x a+3)/2≤ ord x Q:=by
    rcases u98 x q (D.gj 2) (D.gj 1) q2 with h|h
-   .exact (qN h).elim
-   .change (ord x a+ord x b)/2<= ord x Q at h; omega
-  have pHigh:P₀=0\/(ord x a+5)/2<= ord x P₀:=by
+   ·exact (qN h).elim
+   ·change (ord x a+ord x b)/2≤ ord x Q at h; omega
+  have pHigh:P₀=0∨(ord x a+5)/2≤ ord x P₀:=by
    have hsq:=uArR (D.gj 2) (D.gj 1) (D.gj 0) p q y p2 q2
-   rw[<-uuk D y] at hsq
+   rw[←uuk D y] at hsq
    change (p+q*C y)^2=(D.gj 2*cy).derivative at hsq
    obtain hc0|hc5:=c5
-   .have hcy0:cy=0:=by
+   ·have hcy0:cy=0:=by
      by_contra hne
      exact ((_root_.map_ne_zero ext).mpr (nz _ hne)) hc0
     rw[hcy0,mul_zero,derivative_zero] at hsq
@@ -659,27 +659,27 @@ theorem u7t {D:ubN} (S:ubh D)
      by_contra hne
      exact pow_ne_zero 2 hne hsq
     exact Or.inl (by dsimp only[P₀]; rw[hp0,map_zero,map_zero])
-   .rcases u98 x (p+q*C y) (D.gj 2) cy hsq with h|h
-    .exact Or.inl h
-    .right; change (ord x a+ord x C₀)/2<= ord x P₀ at h; omega
-  have ka:(ord x a+3)/2+2<= ord x k:=by
-   have hP2:P₀^2=0\/(ord x a+3)/2+4<= ord x (P₀^2):=by
+   ·rcases u98 x (p+q*C y) (D.gj 2) cy hsq with h|h
+    ·exact Or.inl h
+    ·right; change (ord x a+ord x C₀)/2≤ ord x P₀ at h; omega
+  have ka:(ord x a+3)/2+2≤ ord x k:=by
+   have hP2:P₀^2=0∨(ord x a+3)/2+4≤ ord x (P₀^2):=by
     rcases pHigh with h|h
-    .exact Or.inl (by rw[h,zero_pow (by decide)])
-    .by_cases pz:P₀=0
-     .exact Or.inl (by rw[pz,zero_pow (by decide)])
-     .right; rw[ord_pow x pz]; omega
-   have hQB:Q*B₀=0\/(ord x a+3)/2+4<= ord x (Q*B₀):=by
+    ·exact Or.inl (by rw[h,zero_pow (by decide)])
+    ·by_cases pz:P₀=0
+     ·exact Or.inl (by rw[pz,zero_pow (by decide)])
+     ·right; rw[ord_pow x pz]; omega
+   have hQB:Q*B₀=0∨(ord x a+3)/2+4≤ ord x (Q*B₀):=by
     obtain h|h:=B4
-    .exact Or.inl (by rw[h,mul_zero])
-    .by_cases bz:B₀=0
-     .exact Or.inl (by rw[bz,mul_zero])
-     .right; rw[ord_mul x qN bz]; omega
+    ·exact Or.inl (by rw[h,mul_zero])
+    ·by_cases bz:B₀=0
+     ·exact Or.inl (by rw[bz,mul_zero])
+     ·right; rw[ord_mul x qN bz]; omega
    have hmk:=uhn x (det' ▸ mul_ne_zero (pow_ne_zero _ mN) kN) hP2 hQB
-   rw[min_self,<-det',ord_mul x (pow_ne_zero _ mN) kN,ord_pow x mN,me] at hmk
+   rw[min_self,←det',ord_mul x (pow_ne_zero _ mN) kN,ord_pow x mN,me] at hmk
    omega
-  have k4:4<= ord x k:=by omega
-  have km:V≠0 -> ord x V<=0 -> 5-ord x V<= ord x k:=by
+  have k4:4≤ ord x k:=by omega
+  have km:V≠0 → ord x V≤0 → 5-ord x V≤ ord x k:=by
    intro Vn _
    let x₀:=BinaryIRSProfile.domain i
    let V0:=planeValue S+planeMap (C y)
@@ -687,36 +687,36 @@ theorem u7t {D:ubN} (S:ubh D)
    obtain ⟨ap,mq,br⟩:=uA9m S i hk3 bn p q r qn p2 q2 r2 V0n
    have localOrd (u:E) (un:u≠0):ord x (ext u)=ord x₀ u:=by
     rw[ix,ord_extend jK x₀ u un]
-   have hP7:P₀=0\/7<=2*ord x P₀+ord x V:=by
+   have hP7:P₀=0∨7≤2*ord x P₀+ord x V:=by
     rcases ap with z|l
-    .exact Or.inl (by dsimp only[P₀]; rw[z,map_zero])
+    ·exact Or.inl (by dsimp only[P₀]; rw[z,map_zero])
     by_cases z:planeMap (p+q*C y)=0
-    .exact Or.inl (by dsimp only[P₀]; rw[z,map_zero])
+    ·exact Or.inl (by dsimp only[P₀]; rw[z,map_zero])
     exact Or.inr (by dsimp only[P₀,V]; rw[localOrd _ z,localOrd V0 V0n]; exact l)
-   have hQ5:5<=2*ord x Q+ord x V:=by
+   have hQ5:5≤2*ord x Q+ord x V:=by
     dsimp only[Q,V]
     rw[localOrd _ (nz _ qn),localOrd V0 V0n]
     exact mq
-   have hB9:B₀=0\/9<=2*ord x B₀+ord x V:=by
+   have hB9:B₀=0∨9≤2*ord x B₀+ord x V:=by
     rcases br with z|l
-    .exact Or.inl (by dsimp only[B₀]; rw[z,map_zero])
+    ·exact Or.inl (by dsimp only[B₀]; rw[z,map_zero])
     by_cases z:planeMap (r+q*(C y)^2)=0
-    .exact Or.inl (by dsimp only[B₀]; rw[z,map_zero])
+    ·exact Or.inl (by dsimp only[B₀]; rw[z,map_zero])
     exact Or.inr (by dsimp only[B₀,V]; rw[localOrd _ z,localOrd V0 V0n]; exact l)
-   have hP2:P₀^2=0\/7-ord x V<= ord x (P₀^2):=by
+   have hP2:P₀^2=0∨7-ord x V≤ ord x (P₀^2):=by
     obtain h|h:=hP7
-    .exact Or.inl (by rw[h,zero_pow (by decide)])
-    .by_cases pz:P₀=0
-     .exact Or.inl (by rw[pz,zero_pow (by decide)])
-     .right; rw[ord_pow x pz]; omega
-   have hQB:Q*B₀=0\/7-ord x V<= ord x (Q*B₀):=by
+    ·exact Or.inl (by rw[h,zero_pow (by decide)])
+    ·by_cases pz:P₀=0
+     ·exact Or.inl (by rw[pz,zero_pow (by decide)])
+     ·right; rw[ord_pow x pz]; omega
+   have hQB:Q*B₀=0∨7-ord x V≤ ord x (Q*B₀):=by
     obtain h|h:=hB9
-    .exact Or.inl (by rw[h,mul_zero])
-    .by_cases bz:B₀=0
-     .exact Or.inl (by rw[bz,mul_zero])
-     .right; rw[ord_mul x qN bz]; omega
+    ·exact Or.inl (by rw[h,mul_zero])
+    ·by_cases bz:B₀=0
+     ·exact Or.inl (by rw[bz,mul_zero])
+     ·right; rw[ord_mul x qN bz]; omega
    have hmk:=uhn x (det' ▸ mul_ne_zero (pow_ne_zero _ mN) kN) hP2 hQB
-   rw[min_self,<-det',ord_mul x (pow_ne_zero _ mN) kN,ord_pow x mN,me] at hmk
+   rw[min_self,←det',ord_mul x (pow_ne_zero _ mN) kN,ord_pow x mN,me] at hmk
    omega
   have res:=uCIF (a:=a) (b:=b) (c:=C₀) (V:=V) (H:=H) (M:=M)
    (R:=R₀) (T:=T₀) (k:=k) x aN mN tN md unit eq Hform a1 b3 c5 me k4 km ka
@@ -724,7 +724,7 @@ theorem u7t {D:ubN} (S:ubh D)
   dsimp only
   rw[ind1,lo]
   omega
- .have ind0:uk3 D x=0:=by unfold uk3; simp[h3]
+ ·have ind0:uk3 D x=0:=by unfold uk3; simp[h3]
   have h:=uCZ8 S p0 bn p q r qn p2 q2 r2 R T Tn norm cap x
   dsimp only at h ⊢
   rw[ind0]

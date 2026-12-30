@@ -4,7 +4,7 @@ import ProximityPrize.SubmissionBinaryLower.B6401KerD2
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64Light
 import ProximityPrize.SubmissionBinaryLower.CubicLayer67
 import ProximityPrize.SubmissionBinaryLower.JointMain67
-import ProximityPrize.SubmissionBinaryLower.ExtraLong74
+import ProximityPrize.SubmissionBinaryLower.CompanionNqEighthRoot72
 set_option Elab.async false
 set_option linter.all false
 section
@@ -593,6 +593,8 @@ private theorem unU {m:ℕ} {a:F[X]} {x:F} (u:a.eval x=0) (d:a.natDegree≤m):
  rw[e,natDegree_mul (X_sub_C_ne_zero x) zr,natDegree_X_sub_C] at d
  exact ⟨by omega,fun _=>by omega⟩
 
+private theorem cube_scale (k a b c d u v:F[X]):
+ cube (k*a) (k*b) (k*c) (k*d) u v=k*cube a b c d u v:=by unfold cube;ring
 private theorem minimal [IsAlgClosed F] [PerfectRing F 2] (η:BF64 →+* F)
  {e p a b c d r s t u:F[X]} {m:ℕ}
  (cp:IsCoprime e p) (en:e≠0) (top:164≤max p.natDegree e.natDegree)
@@ -604,35 +606,42 @@ private theorem minimal [IsAlgClosed F] [PerfectRing F 2] (η:BF64 →+* F)
  (high:p*cube (a^64) (b^64) (c^64) (d^64) (linear η ueg) 1=
   e*(linear η rowY*cube (a^64) (b^64) (c^64) (d^64) (linear η ueg) 1+
   cube (r^64) (s^64) (t^64) (u^64) (linear η ueg) 1)):False:=by
- induction m using Nat.strong_induction_on generalizing a b c d r s t u with
- | ind m ih=>
+ induction m generalizing a b c d r s t u with
+ | zero =>
+  by_cases prim:Primitive a b c d r s t u
+  ·exact core η cp en top dp de dm da db dc dd dr ds dt du nz prim low high
+  unfold Primitive at prim; push Not at prim
+  obtain ⟨x,za,zb,zc,zd,_,_,_,_,_⟩:=prim
+  obtain ⟨_,_,_,ha⟩:=unU za da; obtain ⟨_,_,_,hb⟩:=unU zb db
+  obtain ⟨_,_,_,hc⟩:=unU zc dc; obtain ⟨_,_,_,hd⟩:=unU zd dd
+  have pos:0<0:=nz.elim ha (fun q=>q.elim hb (fun v=>v.elim hc hd))
+  omega
+ | succ m ih =>
   by_cases prim:Primitive a b c d r s t u
   ·exact core η cp en top dp de dm da db dc dd dr ds dt du nz prim low high
   unfold Primitive at prim
   push Not at prim
   obtain ⟨x,za,zb,zc,zd,zr,zs,zt,zu,_⟩:=prim
-  obtain ⟨A,ea,ua,ha⟩:=unU za da
-  obtain ⟨B,eb,ub,hb⟩:=unU zb db
-  obtain ⟨C,ec,uc,hc⟩:=unU zc dc
-  obtain ⟨D,ed,ud,hd⟩:=unU zd dd
-  obtain ⟨R,er,ur,hr⟩:=unU zr dr
-  obtain ⟨S,es,us,hs⟩:=unU zs ds
-  obtain ⟨T,et,ut,ht⟩:=unU zt dt
-  obtain ⟨U,eu,uu,hu⟩:=unU zu du
-  have pos:0<m:=nz.elim ha (fun q=>q.elim hb (fun v=>v.elim hc hd))
-  apply ih (m-1) (by omega) (by omega) ua ub uc ud ur us ut uu
+  obtain ⟨A,ea,ua,_⟩:=unU za da
+  obtain ⟨B,eb,ub,_⟩:=unU zb db
+  obtain ⟨C,ec,uc,_⟩:=unU zc dc
+  obtain ⟨D,ed,ud,_⟩:=unU zd dd
+  obtain ⟨R,er,ur,_⟩:=unU zr dr
+  obtain ⟨S,es,us,_⟩:=unU zs ds
+  obtain ⟨T,et,ut,_⟩:=unU zt dt
+  obtain ⟨U,eu,uu,_⟩:=unU zu du
+  apply ih (by omega) ua ub uc ud ur us ut uu
   ·by_contra! z
    rw[ea,eb,ec,ed,z.1,z.2.1,z.2.2.1,z.2.2.2] at nz
    simp at nz
-  ·apply mul_left_cancel₀ (X_sub_C_ne_zero x)
-   rw[ea,eb,ec,ed,er,es,et,eu] at low
-   unfold cube at low ⊢
-   linear_combination low
-  apply mul_left_cancel₀ (pow_ne_zero 64 (X_sub_C_ne_zero x))
+  ·rw[ea,eb,ec,ed,er,es,et,eu,cube_scale,cube_scale,mul_assoc,←mul_add] at low
+   exact (mul_eq_zero.mp low).resolve_left (X_sub_C_ne_zero x)
   rw[ea,eb,ec,ed,er,es,et,eu] at high
-  simp only[mul_pow] at high
-  unfold cube at high ⊢
-  linear_combination high
+  simp only[mul_pow,cube_scale] at high
+  apply mul_left_cancel₀ (pow_ne_zero 64 (X_sub_C_ne_zero x))
+  have hm1 (x1 k x2:F[X]):x1*(k*x2)=k*(x1*x2):=by ring
+  rw[hm1 p,hm1 (linear η rowY),←mul_add,hm1 e] at high
+  exact high
 theorem reject (η:BF64 →+* F)
  {e p a b c d r s t u:F[X]}
  (cp:IsCoprime e p) (en:e≠0) (top:164≤max p.natDegree e.natDegree)

@@ -12,35 +12,36 @@ open ufC
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 namespace ubf
 def ufo (t H:ℤ):Prop :=
- if t=0 then H=512\/1024<= H else if t= -512 then H=512 else if t= -1 then 32<= H else H=t
+ if t=0 then H=512∨1024≤ H else if t= -512 then H=512 else if t= -1 then 32≤ H else H=t
 structure Valid43 (t:ℤ) (d:Spec) (P:Weight):Prop where
- zero:∀ {K r w e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H 0 c L xT ->
-  ufo t H -> 0<= b -> b <= i -> 4*v-3*i+b<=2*K-w -> (i=1 -> e=0) -> 0<= z -> (t= -512 -> z=0) ->
-  H%16=0 -> w<= r+i -> (e=1 -> w< r) -> (w<0 -> -w<= K) -> (v=1 -> e=0/\2<= r/\w<=0/\(w<0 -> 1-w<= K)) ->
-  Zero d H (K-r+w) z L xT yT -> 0<= P.localPrice K r w 0 e c L xT yT z v i b 0
- far:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT ->
-  ufo t H -> 0<= b -> b <= i -> 4*v-3*i+b<=2*K-w -> (i=1 -> e=1) -> (v=1 -> e=1) -> 0<= z -> 16∣H -> H<= G -> w<= r ->
-  (2*G-i<= r\/2*G+a<= w+r) ->
-  (4*(K-r+w)<= H\/(4*(K-r+w)=2*H/\0<= L)\/3*H<=4*(K-r+w)) ->
-  d.low*H+d.penalty*min 0 (4*(K-r+w))<= yT ->
-  0<= P.localPrice K r w G e c L xT yT z v i b e
- near:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT ->
-  ufo t H -> 0<= b -> b <= i -> 4*v-3*i+b<=2*K-w -> (i=1 -> e=1) -> 0<= z ->
-  (G=H\/(G=2*H/\c=G)\/(3*H<= G/\2*G<=3*c)) ->
-  K=r-w -> 3*w<=2*r+3*i-4*v -> (16∣H/\(v=1 -> 2<= r/\e=1)) -> 0<= L -> -H<= xT ->
-  Near d G H a r w i L xT yT -> 0<= P.localPrice K r w G e c L xT yT z v i b e
- main:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT ->
-  ufo t H -> 0<= b -> b <= i -> 4*v-3*i+b<=2*K-w -> (i=1 -> e=1) -> (v=1 -> e=1) -> 0<= z ->
-  (G=H\/(G=2*H/\c=G)\/(G=3*H/\2*G<=3*c)\/(4*H<= G/\4*H<= c/\G-H<= c)) ->
-  r< w -> w=2*G+a-r -> w<=2*r+i-4*v -> 5*w<=4*G+4*r-2*e+5*i+2 ->
-  (2*H<= G -> d.rest*H<= yT) ->
-  (G=2*H -> 4*(K-r+w)<=9*H\/(4*(K-r+w)=10*H/\0<= L)\/11*H<=4*(K-r+w)) ->
-  (G=3*H -> (4*(K-r+w)<=15*H/\(4*(K-r+w)<=14*H\/4*(K-r+w)=15*H))\/(4*(K-r+w)=16*H/\0<= L /\ -H<= xT)\/17*H<=4*(K-r+w)) ->
-  (G=H -> Main d H (K-r+w) L xT yT) ->
-  0<= P.localPrice K r w G e c L xT yT z v i b e
+ zero:∀ {K r w e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H 0 c L xT →
+  ufo t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
+  H%16=0 → w≤ r+i → (e=1 → w< r) → (w<0 → -w≤ K) → (v=1 → e=0∧2≤ r∧w≤0∧(w<0 → 1-w≤ K)) →
+  Zero d H (K-r+w) z L xT yT → 0≤ P.localPrice K r w 0 e c L xT yT z v i b 0
+ far:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT →
+  ufo t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z → 16∣H → H≤ G → w≤ r →
+  (2*G-i≤ r∨2*G+a≤ w+r) →
+  (4*(K-r+w)≤ H∨(4*(K-r+w)=2*H∧0≤ L)∨3*H≤4*(K-r+w)) →
+  d.low*H+d.penalty*min 0 (4*(K-r+w))≤ yT →
+  0≤ P.localPrice K r w G e c L xT yT z v i b e
+ near:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT →
+  ufo t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤ z →
+  (G=H∨(G=2*H∧c=G)∨(3*H≤ G∧2*G≤3*c)) →
+  K=r-w → 3*w≤2*r+3*i-4*v → (16∣H∧(v=1 → 2≤ r∧e=1)) → 0≤ L → -H≤ xT →
+  Near d G H a r w i L xT yT → 0≤ P.localPrice K r w G e c L xT yT z v i b e
+ main:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT →
+  ufo t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z →
+  (G=H∨(G=2*H∧c=G)∨(G=3*H∧2*G≤3*c)∨(4*H≤ G∧4*H≤ c∧G-H≤ c)) →
+  r< w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
+  (2*H≤ G → d.rest*H≤ yT) →
+  (G=2*H → 4*(K-r+w)≤9*H∨(4*(K-r+w)=10*H∧0≤ L)∨11*H≤4*(K-r+w)) →
+  (G=3*H → (4*(K-r+w)≤15*H∧(4*(K-r+w)≤14*H∨4*(K-r+w)=15*H))∨(4*(K-r+w)=16*H∧0≤ L ∧ -H≤ xT)∨17*H≤4*(K-r+w)) →
+  (G=H → Main d H (K-r+w) L xT yT) →
+  0≤ P.localPrice K r w G e c L xT yT z v i b e
 end ubf
 end ProximityPrize.SubmissionBinaryLower.ube
 end UnitAlphaApply43
+
 section UnitGroupOfG45512Two
 section
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
@@ -49,20 +50,20 @@ set_option maxRecDepth 8000
 open FifthJet.Trial
 def ubL:Spec:=⟨-12,0,0,-3,-4,-5,2,9,-12,-12,-9,-6,-3,0,-4,-12,-3,false,9,3⟩
 variable {m b ν y z H G L h K r w a i:ℤ}
-theorem u33 (tab:un2 m z b ν y) (lo:min 0 b<=ν) :
+theorem u33 (tab:un2 m z b ν y) (lo:min 0 b≤ν) :
   un2 m z b (min 0 b) y:=by
  obtain ⟨a,b0,c,d⟩:=tab
  refine ⟨a,b0,fun h => ?_,fun h => by have:=d h; omega⟩
  obtain ⟨l,r,s,t,u,v,w,_⟩:=c h
  exact ⟨l,r,s,t,u,v,w,by omega⟩
-theorem uys (hm:1<= m) (hb:0<= b) (hn:0<=ν)
+theorem uys (hm:1≤ m) (hb:0≤ b) (hn:0≤ν)
   (p:un2 m z b ν y):Info ubL m b ν y z:=by
  obtain ⟨_,_,simple,multi⟩:=p
- have rest:2<= m -> -3+3*ν<= y:=by intro h; have:=multi h; omega
- have floor : -12<=y:=by
+ have rest:2≤ m → -3+3*ν≤ y:=by intro h; have:=multi h; omega
+ have floor : -12≤y:=by
   rcases eq_or_lt_of_le hm with h|h
-  .have:=(simple h.symm).1; omega
-  .have:=rest (by omega); omega
+  ·have:=(simple h.symm).1; omega
+  ·have:=rest (by omega); omega
  constructor<;>(try simp only[ubL])<;>try omega
  all_goals try exact Or.inl trivial
  all_goals
@@ -70,60 +71,60 @@ theorem uys (hm:1<= m) (hb:0<= b) (hn:0<=ν)
   obtain ⟨h0,h2,h3,h4,h5,h6,h7,hZ⟩:=simple h
   first | omega | (intro hh; exact ⟨h6 hh,trivial⟩)
 def Zero45 (H t L xT yT:ℤ):Prop :=
- (t=0/\0<= L/\0<= xT/\0<= yT)\/(4*t=H /\ -4*H<= yT) \/
- (4*t=2*H /\ -8*H<= yT)\/(3*H<=4*t /\ -12*H<= yT) \/
- (4*t<= -H/\3*(4*t)<= yT)
-theorem zero45 (t:ℤ) (hH:16<= H) (hz:0<= z) (hd:H∣z) (hb:H*b=4*(z+t))
-  (hL0:b%2=0 -> 0<=L) (hh4:4∣b -> 0<= h)
+ (t=0∧0≤ L∧0≤ xT∧0≤ yT)∨(4*t=H ∧ -4*H≤ yT) ∨
+ (4*t=2*H ∧ -8*H≤ yT)∨(3*H≤4*t ∧ -12*H≤ yT) ∨
+ (4*t≤ -H∧3*(4*t)≤ yT)
+theorem zero45 (t:ℤ) (hH:16≤ H) (hz:0≤ z) (hd:H∣z) (hb:H*b=4*(z+t))
+  (hL0:b%2=0 → 0≤L) (hh4:4∣b → 0≤ h)
   (p:un2 (0/H) (z/H) b (min 0 b) y):Zero45 H t L (H*h) (H*y):=by
  obtain ⟨s,rfl⟩:=hd
- have hn:0<= s:=by by_contra! h; nlinarith
+ have hn:0≤ s:=by by_contra! h; nlinarith
  rw[Int.zero_ediv,Int.mul_ediv_cancel_left s (by omega:H≠0)] at p
  let v:=b-4*s
  have hv:H*v=4*t:=by unfold v; linarith
- have big:(if v<=0 then 3*v else max (-4*v) (-12))<=y:=by
+ have big:(if v≤0 then 3*v else max (-4*v) (-12))≤y:=by
   by_cases h:s=0
-  .subst s; simpa [v] using (p.1 rfl rfl)
+  ·subst s; simpa [v] using (p.1 rfl rfl)
   have h1:=p.2.1 rfl (by omega)
   unfold v
   split<;>omega
- rcases (show v=0\/v=1\/v=2\/3<= v\/v<= -1 by omega) with x|x|x|x|x
- .have hb4:4∣b:=⟨s,by unfold v at x; omega⟩
+ rcases (show v=0∨v=1∨v=2∨3≤ v∨v≤ -1 by omega) with x|x|x|x|x
+ ·have hb4:4∣b:=⟨s,by unfold v at x; omega⟩
   have hl:=hL0 (by unfold v at x; omega)
   have hx:=hh4 hb4
-  have hy:0<= y:=by rw[x] at big; norm_num at big; omega
+  have hy:0≤ y:=by rw[x] at big; norm_num at big; omega
   rw[x,mul_zero] at hv
   exact .inl ⟨by omega,hl,mul_nonneg (by omega) hx,mul_nonneg (by omega) hy⟩
- .have hy : -4<= y:=by rw[x] at big; norm_num at big; omega
+ ·have hy : -4≤ y:=by rw[x] at big; norm_num at big; omega
   exact .inr (.inl ⟨by rw[x,mul_one] at hv; omega,by nlinarith only[hH,hy]⟩)
- .have hy : -8<= y:=by rw[x] at big; norm_num at big; omega
+ ·have hy : -8≤ y:=by rw[x] at big; norm_num at big; omega
   exact .inr (.inr (.inl ⟨by rw[x] at hv; omega,by nlinarith only[hH,hy]⟩))
- .have hy : -12<= y:=by split at big<;>omega
+ ·have hy : -12≤ y:=by split at big<;>omega
   exact .inr (.inr (.inr (.inl ⟨by nlinarith only[hH,hv,x],by nlinarith only[hH,hy]⟩)))
- have hy:3*v<= y:=by split at big<;>omega
+ have hy:3*v≤ y:=by split at big<;>omega
  exact .inr (.inr (.inr (.inr ⟨by nlinarith only[hH,hv,x],by nlinarith only[hH,hy,hv]⟩)))
 def Far45 (H t yT:ℤ):Prop :=
- (4*t<=0 /\ -12*H+3*(4*t)<= yT)\/(4*t=H /\ -12*H<= yT) \/
- (2*H<=4*t/\4*t<=4*H/\3*(4*t)-15*H<= yT) \/
- (5*H<=4*t/\4*t<=6*H /\ -4*H<= yT)\/(7*H<=4*t /\ -12*H<= yT)
-theorem far45 {t:ℤ} (hH:16<= H) (hb:H*b=4*t)
-  (hm:1<= m) (p:un2 m z b (min 0 b) y):Far45 H t (H*y):=by
- have h : -12+3*min 0 b<= y/\(2<= b -> b<=4 -> 3*b-15<= y)/\(5<= b -> b<=6 -> -4<= y):=by
+ (4*t≤0 ∧ -12*H+3*(4*t)≤ yT)∨(4*t=H ∧ -12*H≤ yT) ∨
+ (2*H≤4*t∧4*t≤4*H∧3*(4*t)-15*H≤ yT) ∨
+ (5*H≤4*t∧4*t≤6*H ∧ -4*H≤ yT)∨(7*H≤4*t ∧ -12*H≤ yT)
+theorem far45 {t:ℤ} (hH:16≤ H) (hb:H*b=4*t)
+  (hm:1≤ m) (p:un2 m z b (min 0 b) y):Far45 H t (H*y):=by
+ have h : -12+3*min 0 b≤ y∧(2≤ b → b≤4 → 3*b-15≤ y)∧(5≤ b → b≤6 → -4≤ y):=by
   rcases eq_or_lt_of_le hm with h|h
-  .obtain ⟨h0,h2,h3,h4,h5,h6,_,_⟩:=p.2.2.1 h.symm; omega
+  ·obtain ⟨h0,h2,h3,h4,h5,h6,_,_⟩:=p.2.2.1 h.symm; omega
   have:=p.2.2.2 (by omega); omega
- rcases (show b<=0\/b=1\/(2<= b/\b<=4)\/(5<= b/\b<=6)\/7<= b by omega) with x|x|x|x|x
- .have hy : -12+3*b<= y:=by omega
+ rcases (show b≤0∨b=1∨(2≤ b∧b≤4)∨(5≤ b∧b≤6)∨7≤ b by omega) with x|x|x|x|x
+ ·have hy : -12+3*b≤ y:=by omega
   exact .inl ⟨by nlinarith only[hb,hH,x],by nlinarith only[hH,hy,hb]⟩
- .have hy : -12<= y:=by omega
+ ·have hy : -12≤ y:=by omega
   exact .inr (.inl ⟨by rw[x,mul_one] at hb; omega,by nlinarith only[hH,hy]⟩)
- .have hy:=h.2.1 x.1 x.2
+ ·have hy:=h.2.1 x.1 x.2
   exact .inr (.inr (.inl ⟨by nlinarith only[hH,hb,x.1],by nlinarith only[hH,hb,x.2],
    by nlinarith only[hH,hy,hb]⟩))
- .have hy:=h.2.2 x.1 x.2
+ ·have hy:=h.2.2 x.1 x.2
   exact .inr (.inr (.inr (.inl ⟨by nlinarith only[hH,hb,x.1],by nlinarith only[hH,hb,x.2],
    by nlinarith only[hH,hy]⟩)))
- have hy : -12<= y:=by omega
+ have hy : -12≤ y:=by omega
  exact .inr (.inr (.inr (.inr ⟨by nlinarith only[hH,hb,x],by nlinarith only[hH,hy]⟩)))
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 namespace ProximityPrize.SubmissionBinaryLower.ube
@@ -139,17 +140,17 @@ private theorem threeSource {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   n.finalSource=(if 0< n.secondNumerator then 1 else 0):=by
  apply pr.originY1
  cases kind<;>simp[TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
-private theorem upl {H G c:ℤ} (hH:16<=H) (hd:H∣G)
-  (hc:c=G-H*((G/H)%2)) (hg:4*H<=G):4*H <= c:=by
+private theorem upl {H G c:ℤ} (hH:16≤H) (hd:H∣G)
+  (hc:c=G-H*((G/H)%2)) (hg:4*H≤G):4*H ≤ c:=by
  obtain ⟨m,rfl⟩:=hd
  rw[Int.mul_ediv_cancel_left m (by omega:H≠0)] at hc
- have hp:4 <= m:=by by_contra! h; nlinarith only[h,hg,hH]
- have mm:4 <= m-m%2:=by omega
+ have hp:4 ≤ m:=by by_contra! h; nlinarith only[h,hg,hH]
+ have mm:4 ≤ m-m%2:=by omega
  nlinarith only[mm,hH,hc]
-private theorem upj {H b t:ℤ} (hH:16<=H) (ht:H*b=4*t)
-  (le:4*t<=15*H):4*t<=14*H\/4*t=15*H:=by
- by_cases hb:b<=14
- .left; nlinarith only[hb,hH,ht]
+private theorem upj {H b t:ℤ} (hH:16≤H) (ht:H*b=4*t)
+  (le:4*t≤15*H):4*t≤14*H∨4*t=15*H:=by
+ by_cases hb:b≤14
+ ·left; nlinarith only[hb,hH,ht]
  right
  nlinarith only[le,ht,hH,hb]
 private theorem uzl {kind:TerminalSiteKind} {n:TerminalPointNumbers}
@@ -163,9 +164,9 @@ private theorem uzl {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  have hF:=pr.second_factor
  have hE:=pr.umD
  have hi:kind.lowAllowance=0:=by
-  have hh:kind.lowAllowance=0\/kind.lowAllowance=1:=by cases kind<;>decide
+  have hh:kind.lowAllowance=0∨kind.lowAllowance=1:=by cases kind<;>decide
   rcases hh with h|h
-  .exact h
+  ·exact h
   exact (by have:=src h; omega)
  have hc1:=pr.phi_eq
  have hl:=pr.loss
@@ -177,36 +178,37 @@ private theorem uzl {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  omega
 namespace ubf
 structure Valid45 (t:ℤ) (d:Spec) (P:Weight):Prop where
- zero:∀ {K r w e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H 0 c L xT ->
-  ufo t H -> 0<= b -> b <= i -> 4*v-3*i+b<=2*K-w -> (i=1 -> e=0) -> 0<= z -> (t= -512 -> z=0) ->
-  H%16=0 -> w<= r+i -> (e=1 -> w< r) -> (w<0 -> -w<= K) -> (v=1 -> e=0/\2<= r/\w<=0/\(w<0 -> 1-w<= K)) ->
-  Zero45 H (K-r+w) L xT yT -> 0<= P.localPrice K r w 0 e c L xT yT z v i b 0
- far:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT ->
-  ufo t H -> 0<= b -> b <= i -> 4*v-3*i+b<=2*K-w -> (i=1 -> e=1) -> (v=1 -> e=1) -> 0<= z -> 16∣H -> H<= G -> (G=H\/2*H<= G) -> w<= r ->
-  (2*G-i<= r\/2*G+a<= w+r) ->
-  (4*(K-r+w)<= H\/(4*(K-r+w)=2*H/\0<= L)\/3*H<=4*(K-r+w)) ->
-  Far45 H (K-r+w) yT ->
-  0<= P.localPrice K r w G e c L xT yT z v i b e
- near:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT ->
-  ufo t H -> 0<= b -> b <= i -> 4*v-3*i+b<=2*K-w -> (i=1 -> e=1) -> 0<= z ->
-  (G=H\/(G=2*H/\c=G)\/(3*H<= G/\2*G<=3*c)) ->
-  K=r-w -> 3*w<=2*r+3*i-4*v -> (16∣H/\(v=1 -> 2<= r/\e=1)) -> 0<= L -> -H<= xT ->
-  Near d G H a r w i L xT yT -> 0<= P.localPrice K r w G e c L xT yT z v i b e
- main:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT ->
-  ufo t H -> 0<= b -> b <= i -> 4*v-3*i+b<=2*K-w -> (i=1 -> e=1) -> (v=1 -> e=1) -> 0<= z ->
-  (G=H\/(G=2*H/\c=G)\/(G=3*H/\2*G<=3*c)\/(4*H<= G/\4*H<= c/\G-H<= c)) ->
-  r< w -> w=2*G+a-r -> w<=2*r+i-4*v -> 5*w<=4*G+4*r-2*e+5*i+2 ->
-  (2*H<= G -> d.rest*H<= yT) ->
-  (G=2*H -> 4*(K-r+w)<=9*H\/(4*(K-r+w)=10*H/\0<= L)\/11*H<=4*(K-r+w)) ->
-  (G=3*H -> (4*(K-r+w)<=15*H/\(4*(K-r+w)<=14*H\/4*(K-r+w)=15*H))\/(4*(K-r+w)=16*H/\0<= L /\ -H<= xT)\/17*H<=4*(K-r+w)) ->
-  (G=H -> Main d H (K-r+w) L xT yT) ->
-  (G=H -> 7*H<=4*(K-r+w) -> (4*(K-r+w)=7*H /\ -8*H<= yT)\/8*H<=4*(K-r+w)) ->
-  0<= P.localPrice K r w G e c L xT yT z v i b e
+ zero:∀ {K r w e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H 0 c L xT →
+  ufo t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
+  H%16=0 → w≤ r+i → (e=1 → w< r) → (w<0 → -w≤ K) → (v=1 → e=0∧2≤ r∧w≤0∧(w<0 → 1-w≤ K)) →
+  Zero45 H (K-r+w) L xT yT → 0≤ P.localPrice K r w 0 e c L xT yT z v i b 0
+ far:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT →
+  ufo t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z → 16∣H → H≤ G → (G=H∨2*H≤ G) → w≤ r →
+  (2*G-i≤ r∨2*G+a≤ w+r) →
+  (4*(K-r+w)≤ H∨(4*(K-r+w)=2*H∧0≤ L)∨3*H≤4*(K-r+w)) →
+  Far45 H (K-r+w) yT →
+  0≤ P.localPrice K r w G e c L xT yT z v i b e
+ near:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT →
+  ufo t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤ z →
+  (G=H∨(G=2*H∧c=G)∨(3*H≤ G∧2*G≤3*c)) →
+  K=r-w → 3*w≤2*r+3*i-4*v → (16∣H∧(v=1 → 2≤ r∧e=1)) → 0≤ L → -H≤ xT →
+  Near d G H a r w i L xT yT → 0≤ P.localPrice K r w G e c L xT yT z v i b e
+ main:∀ {K r w G e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H G c L xT →
+  ufo t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z →
+  (G=H∨(G=2*H∧c=G)∨(G=3*H∧2*G≤3*c)∨(4*H≤ G∧4*H≤ c∧G-H≤ c)) →
+  r< w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
+  (2*H≤ G → d.rest*H≤ yT) →
+  (G=2*H → 4*(K-r+w)≤9*H∨(4*(K-r+w)=10*H∧0≤ L)∨11*H≤4*(K-r+w)) →
+  (G=3*H → (4*(K-r+w)≤15*H∧(4*(K-r+w)≤14*H∨4*(K-r+w)=15*H))∨(4*(K-r+w)=16*H∧0≤ L ∧ -H≤ xT)∨17*H≤4*(K-r+w)) →
+  (G=H → Main d H (K-r+w) L xT yT) →
+  (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ -8*H≤ yT)∨8*H≤4*(K-r+w)) →
+  0≤ P.localPrice K r w G e c L xT yT z v i b e
 end ubf
 end
 end ProximityPrize.SubmissionBinaryLower.ube
 end
 end UnitGroupOfG45512Two
+
 section UnitPackOfFourthMoveCharge47
 section
 namespace ProximityPrize.SubmissionBinaryLower.ube
@@ -227,9 +229,9 @@ structure MoveRaw47 (d:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Pro
  noG:n.secondNumerator=0
 theorem MoveRaw47.paid {d:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (raw:MoveRaw47 d kind n) (pr:TerminalPointRows kind n) :
-  n.determinantRoot-2*d=n.leading /\
-  2*n.terminalDenominator+n.finalSource-d=n.leading /\
-  n.secondNumerator-n.firstDirection+d=0/\n.finalSource=0:=by
+  n.determinantRoot-2*d=n.leading ∧
+  2*n.terminalDenominator+n.finalSource-d=n.leading ∧
+  n.secondNumerator-n.firstDirection+d=0∧n.finalSource=0:=by
  obtain ⟨_,_,a,b,c,e,f⟩:=raw
  have a1:=pr.first_factor
  have a2:=pr.first_source_simple
@@ -290,33 +292,33 @@ open ufC
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 section
 structure uuC (i a h u y g G e p m K w r:ℤ):Prop where
- low:i=0\/i=1
- lead:0<= a
- mid : -i<= h
- first : -i<= u
- org:y=0\/y=1
- src:e=0\/e=1
- num:0<= g
- poly:0<= p
- nonneg:0<= m
+ low:i=0∨i=1
+ lead:0≤ a
+ mid : -i≤ h
+ first : -i≤ u
+ org:y=0∨y=1
+ src:e=0∨e=1
+ num:0≤ g
+ poly:0≤ p
+ nonneg:0≤ m
  factor:a+h=2*u+y
  pay:r=u+2*p
  parity:(r-e)%2=0
- wr:m<=2*(u+2*g)
- det:m<=2*K+2*i
- shift:2*w-r<= max 0 (2*m-(u+2*g))+2*i
- midpay:g-i-G+w-(max 0 (u+2*g-(m+1)/2-h-i)+1)/2<=(u-e)/2+2*p
- origin:i=1 -> y=(if 0< g then 1 else 0)
- zero:G=0 -> i=1 -> e=0
- pos:0< G -> i=1 -> e=1
- cross:0< G -> (p< G -> g=p)/\(G<= p -> G<= g)
- triP:min K (u+g+p-w)<= a+2*G-2*w
- triK:min (a+2*G-2*w) (u+g+p-w)<= K
- triS:min K (a+2*G-2*w)<= u+g+p-w
+ wr:m≤2*(u+2*g)
+ det:m≤2*K+2*i
+ shift:2*w-r≤ max 0 (2*m-(u+2*g))+2*i
+ midpay:g-i-G+w-(max 0 (u+2*g-(m+1)/2-h-i)+1)/2≤(u-e)/2+2*p
+ origin:i=1 → y=(if 0< g then 1 else 0)
+ zero:G=0 → i=1 → e=0
+ pos:0< G → i=1 → e=1
+ cross:0< G → (p< G → g=p)∧(G≤ p → G≤ g)
+ triP:min K (u+g+p-w)≤ a+2*G-2*w
+ triK:min (a+2*G-2*w) (u+g+p-w)≤ K
+ triS:min K (a+2*G-2*w)≤ u+g+p-w
 namespace uuC
 variable {i a h u y g G e p m K w r:ℤ} (s:uuC i a h u y g G e p m K w r)
 include s
-theorem basic (gn:0<= G):0<= r /\ -i<= K/\2*w-r-6*i<=4*K:=by
+theorem basic (gn:0≤ G):0≤ r ∧ -i≤ K∧2*w-r-6*i≤4*K:=by
  have i0:=s.low
  have m0:=s.nonneg
  have d:=s.det
@@ -328,17 +330,17 @@ theorem basic (gn:0<= G):0<= r /\ -i<= K/\2*w-r-6*i<=4*K:=by
  have p0:=s.poly
  have e0:=s.src
  have par:=s.parity
- have ge:0<= r:=by
+ have ge:0≤ r:=by
   rcases eq_or_lt_of_le gn with z|l
-  .have h:=s.zero z.symm
+  ·have h:=s.zero z.symm
    omega
   by_cases h:p< G
-  .have :=(s.cross l).1 h
+  ·have :=(s.cross l).1 h
    omega
   omega
  omega
 theorem atZero (z:G=0) :
-  w<= r+i/\(e=1 -> w< r)/\(w<0 -> -w<= K):=by
+  w≤ r+i∧(e=1 → w< r)∧(w<0 → -w≤ K):=by
  subst z
  have a0:=s.lead
  have b0:=s.mid
@@ -358,24 +360,24 @@ theorem atZero (z:G=0) :
  have k:=s.triK
  have sh:=s.shift
  have wr:=s.wr
- have nn:0<= u:=by
+ have nn:0≤ u:=by
   clear * - a0 b0 u0 i0 y0 e0 o d fa ur pe g0
   rcases i0 with rfl|rfl
-  . omega
-  . have := d rfl; have := o rfl; split_ifs at * <;> omega
+  · omega
+  · have := d rfl; have := o rfl; split_ifs at * <;> omega
  refine ⟨?_,?_,?_⟩
- .clear * - a0 b0 u0 p0 g0 i0 y0 e0 o d m0 fa ur pe mp sh wr nn
+ ·clear * - a0 b0 u0 p0 g0 i0 y0 e0 o d m0 fa ur pe mp sh wr nn
   rcases i0 with rfl|rfl
-  . rcases e0 with rfl|rfl <;> omega
-  . have := d rfl; have := o rfl; split_ifs at * <;> omega
- .intro he
+  · rcases e0 with rfl|rfl <;> omega
+  · have := d rfl; have := o rfl; split_ifs at * <;> omega
+ ·intro he
   clear * - a0 b0 u0 p0 g0 i0 y0 d m0 fa ur pe mp sh wr nn he
   rcases i0 with rfl|rfl
-  . subst he; omega
-  . have := d rfl; omega
- .clear * - a0 p0 g0 nn k
+  · subst he; omega
+  · have := d rfl; omega
+ ·clear * - a0 p0 g0 nn k
   omega
-theorem atFar (pos:0< G) (pg:G<= p):2*G-i<= r/\w<= r:=by
+theorem atFar (pos:0< G) (pg:G≤ p):2*G-i≤ r∧w≤ r:=by
  have h0:=s.basic pos.le
  have gg:=(s.cross pos).2 pg
  have i0:=s.low
@@ -386,7 +388,7 @@ theorem atFar (pos:0< G) (pg:G<= p):2*G-i<= r/\w<= r:=by
  have ur:=s.pay
  have t:=s.triP
  omega
-theorem atNear (pos:0< G) (pg:p< G) (kw:K=r-w):3*w<=2*r+3*i:=by
+theorem atNear (pos:0< G) (pg:p< G) (kw:K=r-w):3*w≤2*r+3*i:=by
  have gg:=(s.cross pos).1 pg
  have ur:=s.pay
  have sh:=s.shift
@@ -394,8 +396,8 @@ theorem atNear (pos:0< G) (pg:p< G) (kw:K=r-w):3*w<=2*r+3*i:=by
  have nn:=s.nonneg
  have i0:=s.low
  omega
-theorem atMain (pos:16<= G) (pg:p< G) (lf:a+2*G-w-r<=0) (rw:r< w) :
-  w=2*G+a-r/\w<=2*r+i/\5*w<=4*G+4*r-2*e+5*i+2:=by
+theorem atMain (pos:16≤ G) (pg:p< G) (lf:a+2*G-w-r≤0) (rw:r< w) :
+  w=2*G+a-r∧w≤2*r+i∧5*w≤4*G+4*r-2*e+5*i+2:=by
  have gg:=(s.cross (by omega)).1 pg
  have ur:=s.pay
  have sh:=s.shift
@@ -409,38 +411,38 @@ theorem atMain (pos:16<= G) (pg:p< G) (lf:a+2*G-w-r<=0) (rw:r< w) :
  have mp:=s.midpay
  have par:=s.parity
  have eq:w=2*G+a-r:=by omega
- have mw:w-i<= m:=by omega
+ have mw:w-i≤ m:=by omega
  refine ⟨eq,by omega,?_⟩
- have mp4:4*((max 0 (u+2*g-(m+1)/2-h-i)+1)/2)<=2*r-m+2:=by omega
+ have mp4:4*((max 0 (u+2*g-(m+1)/2-h-i)+1)/2)≤2*r-m+2:=by omega
  omega
 end uuC
 end
 section
 theorem t_s47 (d L i B a b u y wr m K w e:ℤ)
-  (l0:0<=L) (l1:L<=1) (i0:0 <= i) (i1:i<=1) (bc:0<=B) (bi:B <= i)
-  (al:4*d+L<=a) (bl:2*d+L<=b+i)
-  (ff:a+b=2*u+y) (ya:y<=1) (wy:u<=wr) (wl:i=1 -> y=1 -> u+2<=wr)
-  (pe:(u-3*d+L-e)%2=0) (e0:0<=e) (e1:e<=1)
-  (k0:2*d+L<=K+i)
-  (km:m+3*d+L+B<=2*K+2*i)
-  (ka:min (a-1+max L B) (wr+(b+i+max L B)/2)<=2*K+2*i)
-  (qw:4*w<=e+max (a+3*i-max L B) (max (4*m+3*i) (2*m+a+2*i-b))) :
-  B-3*i<=2*(K-2*d)-(w-d+L):=by
- have wu:a+b+i<=2*wr+1:=by clear * - ff ya wy wl i0 i1; omega
- have ak:a-4*d+2*L<=4*(K-2*d)+4*i+1:=by
+  (l0:0≤L) (l1:L≤1) (i0:0 ≤ i) (i1:i≤1) (bc:0≤B) (bi:B ≤ i)
+  (al:4*d+L≤a) (bl:2*d+L≤b+i)
+  (ff:a+b=2*u+y) (ya:y≤1) (wy:u≤wr) (wl:i=1 → y=1 → u+2≤wr)
+  (pe:(u-3*d+L-e)%2=0) (e0:0≤e) (e1:e≤1)
+  (k0:2*d+L≤K+i)
+  (km:m+3*d+L+B≤2*K+2*i)
+  (ka:min (a-1+max L B) (wr+(b+i+max L B)/2)≤2*K+2*i)
+  (qw:4*w≤e+max (a+3*i-max L B) (max (4*m+3*i) (2*m+a+2*i-b))) :
+  B-3*i≤2*(K-2*d)-(w-d+L):=by
+ have wu:a+b+i≤2*wr+1:=by clear * - ff ya wy wl i0 i1; omega
+ have ak:a-4*d+2*L≤4*(K-2*d)+4*i+1:=by
   clear * - al bl k0 ka wu l0 bc i1
   omega
- have ex:B=1 -> K-2*d= -1 -> a-4*d+e<=1:=by
+ have ex:B=1 → K-2*d= -1 → a-4*d+e≤1:=by
   intro b1 k
   have hka:=min_le_iff.mp ka
-  have wr0:3*d-1<=u:=by clear * - al bl ff ya l0 i0 i1; omega
-  have wr1:a>4*d -> wr<=3*d:=by clear * - hka al bl k0 b1 k l0 l1 i0 i1 bc bi; omega
+  have wr0:3*d-1≤u:=by clear * - al bl ff ya l0 i0 i1; omega
+  have wr1:a>4*d → wr≤3*d:=by clear * - hka al bl k0 b1 k l0 l1 i0 i1 bc bi; omega
   by_cases gt:a>4*d
-  .have uu:u=3*d:=by clear * - gt wr0 wr1 wy al bl ff ya wl b1 l0 l1 i0 i1; omega
+  ·have uu:u=3*d:=by clear * - gt wr0 wr1 wy al bl ff ya wl b1 l0 l1 i0 i1; omega
    clear * - gt uu al bl ff ya wl wr1 wy pe b1 k l0 l1 i0 i1 e0 e1; omega
   clear * - gt e1; omega
  obtain h|h:=le_total (max (4*m+3*i) (2*m+a+2*i-b)) (a+3*i-max L B)
- .rw[max_eq_left h] at qw
+ ·rw[max_eq_left h] at qw
   clear * - qw ak k0 i1 i0 bc bi e1 l0 l1 ex
   omega
  rw[max_eq_right h] at qw
@@ -449,41 +451,41 @@ theorem t_s47 (d L i B a b u y wr m K w e:ℤ)
 structure uuB (d:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers) (B m:ℤ):Prop where
  low:kind.isNode=kind.lowAllowance
  three:kind.threeCredit=0
- b0:0<=B
- bi:B<=kind.lowAllowance
- one:kind=.one -> B=1
- pos:1<=d
- a:4*d+d%2<=n.leading
- b:2*d+d%2<=n.middle+kind.lowAllowance
- m0:0 <= m
- wr:3*d+d%2<=n.wronskianOrder
- wrm:m+5*d+2*(d%2)<=2*n.wronskianOrder
- det:2*d+d%2<=n.determinantRoot+kind.lowAllowance
- detm:m+3*d+d%2+B<=2*n.determinantRoot+2*kind.lowAllowance
- deta:min (n.leading-1+max (d%2) B) (n.wronskianOrder+(n.middle+kind.lowAllowance+max (d%2) B)/2) <=
+ b0:0≤B
+ bi:B≤kind.lowAllowance
+ one:kind=.one → B=1
+ pos:1≤d
+ a:4*d+d%2≤n.leading
+ b:2*d+d%2≤n.middle+kind.lowAllowance
+ m0:0 ≤ m
+ wr:3*d+d%2≤n.wronskianOrder
+ wrm:m+5*d+2*(d%2)≤2*n.wronskianOrder
+ det:2*d+d%2≤n.determinantRoot+kind.lowAllowance
+ detm:m+3*d+d%2+B≤2*n.determinantRoot+2*kind.lowAllowance
+ deta:min (n.leading-1+max (d%2) B) (n.wronskianOrder+(n.middle+kind.lowAllowance+max (d%2) B)/2) ≤
   2*n.determinantRoot+2*kind.lowAllowance
- slope:4*(n.secondNumerator-n.firstDirection)<=n.finalSource+
+ slope:4*(n.secondNumerator-n.firstDirection)≤n.finalSource+
   max (n.leading+3*kind.lowAllowance-max (d%2) B)
    (max (4*m+3*kind.lowAllowance) (2*m+n.leading+2*kind.lowAllowance-n.middle))
- shift:n.shiftedLoss <= max (-d-d%2) (2*m-n.wronskianOrder)+2*kind.lowAllowance
+ shift:n.shiftedLoss ≤ max (-d-d%2) (2*m-n.wronskianOrder)+2*kind.lowAllowance
  middle:n.firstNumerator-kind.lowAllowance-n.firstDirection+
   min ((d+1)/2) ((n.middle+kind.lowAllowance+max (2*d) ((m+3*d+2*(d%2)+1)/2)-n.wronskianOrder)/2)
-    <= n.crossOrder
+    ≤ n.crossOrder
 namespace uuB
 variable {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:ℤ}
   (raw:uuB d kind n B m) (pr:TerminalPointRows kind n)
 include raw pr
-theorem so (bc:ℤ) (bci:bc<=kind.lowAllowance) (bcz:kind=.zero -> bc=0) :
-  4*kind.threeCredit-3*kind.lowAllowance+bc <=
+theorem so (bc:ℤ) (bci:bc≤kind.lowAllowance) (bcz:kind=.zero → bc=0) :
+  4*kind.threeCredit-3*kind.lowAllowance+bc ≤
   2*(n.determinantRoot-2*d)-(n.secondNumerator-n.firstDirection-d+d%2):=by
  have bi:=raw.bi
  have b0:=raw.b0
  have bo:=raw.one
- have le:bc<=B:=by
+ have le:bc≤B:=by
   clear * - bi b0 bo bci bcz
   cases kind<;>simp[TerminalSiteKind.lowAllowance] at *<;>omega
- have i0:0<=kind.lowAllowance:=by cases kind<;>decide
- have i1:kind.lowAllowance<=1:=by cases kind<;>decide
+ have i0:0≤kind.lowAllowance:=by cases kind<;>decide
+ have i1:kind.lowAllowance≤1:=by cases kind<;>decide
  have org:=pr.originY
  have low:=raw.low
  have wf:=pr.wronskian
@@ -521,26 +523,26 @@ theorem normalize :
  refine ⟨hi,by omega,by omega,by omega,org,pr.second_source_simple,pr.first_numerator_nonneg,
   pr.cross_polynomial_nonneg,le_max_left _ _,by omega,by omega,by omega,?_,?_,?_,?_,
   fun i=>pr.originY (low.trans i),?_,src,?_,?_,?_,?_⟩
- .have x:=raw.wr
+ ·have x:=raw.wr
   have y:=raw.wrm
   omega
- .have x:=raw.det
+ ·have x:=raw.det
   have y:=raw.detm
   have z:=raw.b0
   omega
- .have x:=raw.shift
+ ·have x:=raw.shift
   have y:=pr.loss
   have z:=pr.phi_eq
   omega
- .have x:=raw.middle
+ ·have x:=raw.middle
   have y:=pr.umD
   clear * - x y ow pe
   omega
- .intro z i
+ ·intro z i
   have o:=pr.originY1 (low.trans i)
   simp[z] at o
   exact o
- .intro pos
+ ·intro pos
   exact ⟨fun h=>(ukb pr pos h).1,fun h=>(unb pr pos h).1⟩
  all_goals
   have x:=pr.w_eq
@@ -579,11 +581,11 @@ variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 def uwW (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Prop:=
- (db=0/\dt=0)\/(dt=n.leading/\MoveRaw47 db kind n) \/
-  (db=0/\∃d B m:ℤ,dt=2*d/\uuB d kind n B m)
+ (db=0∧dt=0)∨(dt=n.leading∧MoveRaw47 db kind n) ∨
+  (db=0∧∃d B m:ℤ,dt=2*d∧uuB d kind n B m)
 def uBQ9 (data:A.TerminalData B r) (cut pole:K[X]):Prop:=
- ∀ (x:L) (m:ℤ) (kind:TerminalSiteKind),TerminalSiteAt D x kind ->
-  TerminalPointRows kind (data.pointNumbers x m) ->
+ ∀ (x:L) (m:ℤ) (kind:TerminalSiteKind),TerminalSiteAt D x kind →
+  TerminalPointRows kind (data.pointNumbers x m) →
   uwW (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) kind (data.pointNumbers x m)
 end GlobalBridge
 end ProximityPrize.SubmissionBinaryLower.ube

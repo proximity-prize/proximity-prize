@@ -31,9 +31,9 @@ theorem uCZ4 {D:ubN} (S:ubh D)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (Ds:umN D q≠0) (cap: ∀ i,D.k i<=3)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290):
-  1048576+4*(D.n3:ℤ)+spatialDegree (rationalOdd (udN D))<=
+  (Ds:umN D q≠0) (cap: ∀ i,D.k i≤3)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<531380):
+  1048576+4*(D.n3:ℤ)+spatialDegree (rationalOdd (udN D))≤
    spatialDegree (planeMap q*ud5 S q r)+
     spatialDegree (umN D q)+4*((D.n0+D.n1:ℕ):ℤ):=by
  let f:=umN D q
@@ -46,32 +46,32 @@ theorem uCZ4 {D:ubN} (S:ubh D)
   fun z=> Ds (by unfold umN;rw[z,mul_zero,umm])
  let A:=uAHL g ∪ uqV D
  have row (x:L) (_:x∈A):
-   4*uk3 D x<=ord x g+4*ucY D x:=by
-  have nn:0<= ucY D x:=by
+   4*uk3 D x≤ord x g+4*ucY D x:=by
+  have nn:0≤ ucY D x:=by
    unfold ucY
    split<;>omega
   unfold uk3
   by_cases hx:x∈uqV D
-  .rw[if_pos hx]
+  ·rw[if_pos hx]
    obtain ⟨i,hi,ix'⟩:=Finset.mem_map.mp hx
    have hk:D.k i=3:=(Finset.mem_filter.mp hi).2
    have ix:x=jK (BinaryIRSProfile.domain i):=ix'.symm
    have h:=uCaB S p0 bn p q r qn p2 q2 r2 R T norm Ds i hk x ix
-   change 4<= ord x g at h
+   change 4≤ ord x g at h
    omega
-  .rw[if_neg hx]
+  ·rw[if_neg hx]
    have h:=uCaA S p0 bn p q r qn p2 q2 r2 R T norm Ds cap x
-   change -4*ucY D x<= ord x g at h
+   change -4*ucY D x≤ ord x g at h
    omega
  have res:=Finset.sum_le_sum row
- rw[<- Finset.mul_sum,u8w D cap A Finset.subset_union_right,
-  Finset.sum_add_distrib,<-Finset.mul_sum,uAkH g A Finset.subset_union_left] at res
+ rw[← Finset.mul_sum,u8w D cap A Finset.subset_union_right,
+  Finset.sum_add_distrib,←Finset.mul_sum,uAkH g A Finset.subset_union_left] at res
  have lo:=umP D A
  rw[uec jK _ wn] at res
- have deg:4*(D.n3:ℤ)<= spatialDegree w+4*((D.n0+D.n1:ℕ):ℤ):=by omega
+ have deg:4*(D.n3:ℤ)≤ spatialDegree w+4*((D.n0+D.n1:ℕ):ℤ):=by omega
  have qDegree:=utm bn q qn q2 width On
  rw[show spatialDegree w=spatialDegree f+spatialDegree u from uc8 Ds un] at deg
- change 1048576+4*(D.n3:ℤ)+spatialDegree (rationalOdd (udN D))<=
+ change 1048576+4*(D.n3:ℤ)+spatialDegree (rationalOdd (udN D))≤
   spatialDegree (planeMap q*u)+spatialDegree f+4*((D.n0+D.n1:ℕ):ℤ)
  rw[uc8 (nz _ qn) un,spatialDegree_algebraMap]
  omega

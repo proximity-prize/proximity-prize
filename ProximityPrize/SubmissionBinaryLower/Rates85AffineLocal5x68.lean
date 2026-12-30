@@ -5,6 +5,7 @@ import ProximityPrize.SubmissionBinaryLower.Rates85Ledger65_s4_joint_01
 import ProximityPrize.SubmissionBinaryLower.Rates85LongDueShort70
 import ProximityPrize.SubmissionBinaryLower.Rates85TZThree66
 import ProximityPrize.SubmissionBinaryLower.Rates85LocalG256At512x65
+import ProximityPrize.SubmissionBinaryLower.Rates85LocalPay72PriceProofG12863x363
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf

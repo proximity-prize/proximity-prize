@@ -1,6 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.PriceMix74
+import ProximityPrize.SubmissionBinaryLower.RatioFit69
+import ProximityPrize.SubmissionBinaryLower.PriceBlock85x17
 set_option Elab.async false
 set_option linter.all false
+
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option autoImplicit false
 set_option maxRecDepth 16000

@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.B6401KerD2
 import ProximityPrize.SubmissionBinaryLower.FourthJetMint49
-import ProximityPrize.SubmissionBinaryLower.Narrow61Base
 set_option Elab.async false
 set_option linter.all false
 section UnitBlockDarbouxPushInf51
@@ -577,7 +576,7 @@ structure Tier (w t:ℕ) (g B:L[X][X]) where
   bg:(e=2*d+15→ 2*(d*w)+2*w≤2*G+3*t)
   ge:2*G+3*(4*w+t)+w≤ J+2
   le:J+1≤2*G+3*(4*w+t)+w
-  lead:d*w≤ G+32351 ∧ (d*w≤G ∨ 2*(d*w)+w≤2*G+3*t)
+  lead:d*w≤ G+36000 ∧ (d*w≤G ∨ 2*(d*w)+w≤2*G+3*t)
   gc:WeightedCap w G g
   bc:WeightedCap w J B
   reach:(∃j:ℕ,g.coeff j≠0∧(g.coeff j).natDegree+j*w=G)∨(∃j:ℕ,B.coeff j≠0∧(B.coeff j).natDegree+j*w=J)
@@ -598,7 +597,7 @@ theorem weight_min (g:L[X][X]) (w:ℕ):g.natDegree*w≤ wdegBi w g:=by
   exact (Nat.le_add_left _ _).trans (full_cap g w g.natDegree (leadingCoeff_ne_zero.mpr n))
 omit [CharP L 2] in
 theorem tier_of76 (gn:g≠0) (gd:g.natDegree≤8) (bd:B.natDegree≤31)
-  (wl:1048575≤ w) (tu:t≤371092):∃c:Tier w t g B,B.natDegree≤14→c.d=0→c.e≤14:=by
+  (wl:1048575≤ w) (tu:t≤373515):∃c:Tier w t g B,B.natDegree≤14→c.d=0→c.e≤14:=by
   let d:=max g.natDegree ((B.natDegree-14)/2)
   let e:=max B.natDegree (2*d+14)
   let z:=3*(4*w+t)+w
@@ -651,7 +650,7 @@ theorem tier_of76 (gn:g≠0) (gd:g.natDegree≤8) (bd:B.natDegree≤31)
    omega
 omit [CharP L 2] in
 theorem tier_of (gn:g≠0) (gd:g.natDegree≤8) (bd:B.natDegree≤31)
-  (wl:1048575≤ w) (tu:t≤371092):Nonempty (Tier w t g B):=
+  (wl:1048575≤ w) (tu:t≤373515):Nonempty (Tier w t g B):=
   ⟨(tier_of76 gn gd bd wl tu).choose⟩
 
 end
@@ -3871,7 +3870,7 @@ open ukp
 omit [CharP L 2] in
 theorem vert_of {g B:L[X][X]} {w t:ℕ}
   (gn:g≠0) (gd:g.natDegree=0) (bd:B.natDegree≤15)
-  (wl:1048575≤ w) (tu:t≤371092):Nonempty (Vert w t g B):=by
+  (wl:1048575≤ w) (tu:t≤373515):Nonempty (Vert w t g B):=by
   obtain ⟨c⟩:=tier_of gn (by omega) (by omega:B.natDegree≤31) wl tu
   let e:=max 13 B.natDegree
   refine ⟨⟨c.G,c.J,e,le_max_left _ _,max_le (by decide) bd,gd,le_max_right _ _,c.ge,c.le,c.gc,c.bc,c.reach,?_,by unfold e;omega⟩⟩

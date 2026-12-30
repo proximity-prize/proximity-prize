@@ -2,8 +2,11 @@ import Mathlib.Tactic.Ring
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower
-def uCOO (r w q t stride : Nat) : Nat -> Nat -> Nat -> Nat :=
- Nat.rec (motive := fun _ => Nat -> Nat -> Nat) (fun _ _ => 0)
+/-- The outer record holds the length, multiplier sizes and index gap size.
+An all-ones gap is followed by an absolute-width gap. An optional bit allows
+small multipliers to use fewer bits. Each weight stores its predecessor. -/
+def uCOO (r w q t stride : Nat) : Nat → Nat → Nat → Nat :=
+ Nat.rec (motive := fun _ => Nat → Nat → Nat) (fun _ _ => 0)
   (fun _ rest pos k =>
     let g := k % (1 <<< t)
     let large := Nat.beq (g+1) (1 <<< t)
@@ -14,10 +17,12 @@ def uCOO (r w q t stride : Nat) : Nat -> Nat -> Nat -> Nat :=
     let j := pos + (gap <<< stride)
     let wt := (u % (1 <<< wid)) + 1
     j + (wt <<< r) + (rest (j + (1 <<< stride)) (u >>> wid) <<< (r+w+1)))
+
 def uAWu (r h k : Nat) : Nat :=
  uCOO r (h >>> 17) ((h >>> 12) % 32) ((h >>> 8) % 16) ((h >>> 7) % 2)
    (h%128) 0 k
 end ProximityPrize.SubmissionBinaryLower
+
 namespace ProximityPrize.SubmissionBinaryLower
 section
 private abbrev b {α:Type}:=@Lean.RArray.branch α
@@ -66,6 +71,7 @@ abbrev jYs (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x1
 abbrev jYu (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 x40 x41 x42:ℤ) : Lean.RArray ℤ:=(b 21 (b 10 (b 5 (b 2 (b 1 (l x0) (l x1)) (b 3 (l x2) (b 4 (l x3) (l x4)))) (b 7 (b 6 (l x5) (l x6)) (b 8 (l x7) (b 9 (l x8) (l x9))))) (b 15 (b 12 (b 11 (l x10) (l x11)) (b 13 (l x12) (b 14 (l x13) (l x14)))) (b 18 (b 16 (l x15) (b 17 (l x16) (l x17))) (b 19 (l x18) (b 20 (l x19) (l x20)))))) (b 32 (b 26 (b 23 (b 22 (l x21) (l x22)) (b 24 (l x23) (b 25 (l x24) (l x25)))) (b 29 (b 27 (l x26) (b 28 (l x27) (l x28))) (b 30 (l x29) (b 31 (l x30) (l x31))))) (b 37 (b 34 (b 33 (l x32) (l x33)) (b 35 (l x34) (b 36 (l x35) (l x36)))) (b 40 (b 38 (l x37) (b 39 (l x38) (l x39))) (b 41 (l x40) (b 42 (l x41) (l x42)))))))
 end
 end ProximityPrize.SubmissionBinaryLower
+
 namespace ProximityPrize.SubmissionBinaryLower
 section
 end

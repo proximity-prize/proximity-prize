@@ -25,10 +25,10 @@ theorem uCEF {D:ubN} (S:ubh D)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap: ∀ i,D.k i<=3)
-  (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<334026001+1053*(D.n3:ℤ)):
-  R≠0 /\ 4*spatialDegree R=2097152+4*spatialDegree T /\
-  524288+4*(D.n3:ℤ)<= spatialDegree R+spatialDegree (udG p q r)+
+  (cap: ∀ i,D.k i≤3)
+  (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<334938001+1053*(D.n3:ℤ)):
+  R≠0 ∧ 4*spatialDegree R=2097152+4*spatialDegree T ∧
+  524288+4*(D.n3:ℤ)≤ spatialDegree R+spatialDegree (udG p q r)+
    3*((D.n0+D.n1:ℕ):ℤ):=by
  let a:=planeMap (D.gj 2)
  let M:=planeMap Ndom
@@ -55,19 +55,19 @@ theorem uCEF {D:ubN} (S:ubh D)
   ring
  have wn:w≠0:=fun z=> div_ne_zero HN aN (by rw[form,z,mul_zero])
  have h:=uA9p S HN
- change spatialDegree H<= t+4194300+4*ε at h
+ change spatialDegree H≤ t+4194300+4*ε at h
  have hT:=uA9Z S p0 bn p q r qn p2 q2 r2 R T Tn norm cap
  have hT3:=uA9a S p0 bn p q r qn p2 q2 r2 R T Tn norm cap
- change -spatialDegree T+4*(D.n3:ℤ)<= spatialDegree k+3*l at hT3
+ change -spatialDegree T+4*(D.n3:ℤ)≤ spatialDegree k+3*l at hT3
  have kN:k≠0:=ukF S p q r p2 q2 r2
  have kcap':=u4z S kN p2 q2 r2
- change spatialDegree k+ε+5<=2*((D.W_F:ℤ)+1-5242875) at kcap'
- have kcap:spatialDegree k+ε+5<=2*t:=by unfold t;omega
+ change spatialDegree k+ε+5≤2*((D.W_F:ℤ)+1-5242875) at kcap'
+ have kcap:spatialDegree k+ε+5≤2*t:=by unfold t;omega
  have A:=D.uh3 2
  have wf:=D.hWF_lo
- change (D.gj 2).natDegree<= D.W_F+1-5242875 at A
- change 5242875<= D.W_F+1 at wf
- have acap:((D.gj 2).natDegree:ℤ)<= t:=by unfold t;omega
+ change (D.gj 2).natDegree≤ D.W_F+1-5242875 at A
+ change 5242875≤ D.W_F+1 at wf
+ have acap:((D.gj 2).natDegree:ℤ)≤ t:=by unfold t;omega
  have dw:=congrArg spatialDegree form
  rw[ufz HN aN,uc8 (pow_ne_zero _ mn) wn,udA mn] at dw
  dsimp only[a,M] at dw
@@ -78,11 +78,11 @@ theorem uCEF {D:ubN} (S:ubh D)
   dsimp only[M]
   rw[spatialDegree_algebraMap,udu]
   rfl
- have dominant (b:spatialDegree U<= spatialDegree w):False:=by
-  have hLower:((D.gj 2).natDegree:ℤ)+8388608+4*spatialDegree T<= spatialDegree H:=by omega
-  change 1000*t+1360*l<334026001+1053*(D.n3:ℤ) at gate
-  have v0:0<=(D.n3:ℤ):=by positivity
-  have l0:0<= l:=by unfold l;positivity
+ have dominant (b:spatialDegree U≤ spatialDegree w):False:=by
+  have hLower:((D.gj 2).natDegree:ℤ)+8388608+4*spatialDegree T≤ spatialDegree H:=by omega
+  change 1000*t+1360*l<334938001+1053*(D.n3:ℤ) at gate
+  have v0:0≤(D.n3:ℤ):=by positivity
+  have l0:0≤ l:=by unfold l;positivity
   clear * - hT3 kcap h hLower acap gate v0 l0
   omega
  have Rn:R≠0:=by
@@ -96,35 +96,35 @@ theorem uCEF {D:ubN} (S:ubh D)
    rw[udA Rn,dU]
    exact h
   rcases lt_or_gt_of_ne p with left|right
-  .have d:=(usV (pow_ne_zero _ Rn) UN left).2
+  ·have d:=(usV (pow_ne_zero _ Rn) UN left).2
    apply dominant
-   change spatialDegree U<= spatialDegree (R^4+U)
+   change spatialDegree U≤ spatialDegree (R^4+U)
    rw[d]
-  .have d:=(usV UN (pow_ne_zero _ Rn) right).2
+  ·have d:=(usV UN (pow_ne_zero _ Rn) right).2
    apply dominant
-   change spatialDegree U<= spatialDegree (R^4+U)
+   change spatialDegree U≤ spatialDegree (R^4+U)
    rw[add_comm,d]
    exact right.le
  refine ⟨Rn,same,?_⟩
- change 524288+4*(D.n3:ℤ)<= spatialDegree R+spatialDegree k+3*l
+ change 524288+4*(D.n3:ℤ)≤ spatialDegree R+spatialDegree k+3*l
  omega
 private theorem uAS8 (x:L) {p q r M k:FractionRing L[X]}
   (qn:q≠0) (Mn:M≠0) (kn:k≠0)
   (det:M^2*k=p^2+q*r) (s:ℤ)
-  (pB:p=0\/s<=2*ord x p) (rB:r=0\/s<= ord x q+ord x r):
-  s-2*ord x M<= ord x k:=by
- have pb:p^2=0\/s<= ord x (p^2):=by
+  (pB:p=0∨s≤2*ord x p) (rB:r=0∨s≤ ord x q+ord x r):
+  s-2*ord x M≤ ord x k:=by
+ have pb:p^2=0∨s≤ ord x (p^2):=by
   by_cases z:p=0
-  .exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0)])
+  ·exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0)])
   rw[ord_pow x z]
   exact Or.inr (by simpa only [Nat.cast_ofNat] using pB.resolve_left z)
- have qb:q*r=0\/s<= ord x (q*r):=by
+ have qb:q*r=0∨s≤ ord x (q*r):=by
   by_cases z:r=0
-  .exact Or.inl (by rw[z,mul_zero])
+  ·exact Or.inl (by rw[z,mul_zero])
   rw[ord_mul x qn z]
   exact Or.inr (rB.resolve_left z)
  have m:=uhn x (det ▸ mul_ne_zero (pow_ne_zero _ Mn) kn) pb qb
- rw[min_self,<-det,ord_mul x (pow_ne_zero _ Mn) kn,ord_pow x Mn] at m
+ rw[min_self,←det,ord_mul x (pow_ne_zero _ Mn) kn,ord_pow x Mn] at m
  omega
 theorem uDG4 {D:ubN} {s:ubh D} {p q:K[X]} {R:E}
   (γ0:K) (gn0:γ0≠0)
@@ -134,7 +134,7 @@ theorem uDG4 {D:ubN} {s:ubh D} {p q:K[X]} {R:E}
   (Rn:R≠0) (x:L) (b:uem D x=1)
   (a:ord x (ext (planeMap (D.gj 2)))=1)
   (k:ord x (ext (udG p q r))= -2):
-  0<=ord x (ext R):=by
+  0≤ord x (ext R):=by
  have mem:x∈ui8 D:=by
   by_contra h
   rw[uem,if_neg h] at b;omega
@@ -151,29 +151,29 @@ theorem uDG4 {D:ubN} {s:ubh D} {p q:K[X]} {R:E}
  let P:=ext (planeMap (p+q*z))
  let V:=ext (planeValue s+planeMap z)
  let Q:=ext (planeMap q)
- have q0:0<=ord x Q:=by unfold Q;rw[ucj];positivity
+ have q0:0≤ord x Q:=by unfold Q;rw[ucj];positivity
  have qn':=uyd _ qn
- have fit:Q*V=0\/1<= ord x (Q*V):=by
+ have fit:Q*V=0∨1≤ ord x (Q*V):=by
   by_cases zero:V=0
-  .left;rw[zero,mul_zero]
+  ·left;rw[zero,mul_zero]
   right
   rw[ord_mul x qn' zero]
-  change 1<=ord x Q+ord x V
+  change 1≤ord x Q+ord x V
   by_contra! low
   obtain ⟨hp,hr⟩:=uAVf s j one p q r p2 q2 r2 x ix zero
-  change P=0\/1<=2*ord x P+ord x V at hp
-  change _=0\/1<=2*ord x (ext (planeMap (r+q*z^2)))+ord x V at hr
+  change P=0∨1≤2*ord x P+ord x V at hp
+  change _=0∨1≤2*ord x (ext (planeMap (r+q*z^2)))+ord x V at hr
   have h:=uAS8 x qn' mn kn (uAGq p q r z)
-   1 (hp.imp_right (by intro w;change 1<=2*ord x P;omega))
-   (hr.imp_right (by intro w;change 1<= ord x Q+ord x (ext (planeMap (r+q*z^2)));omega))
+   1 (hp.imp_right (by intro w;change 1≤2*ord x P;omega))
+   (hr.imp_right (by intro w;change 1≤ ord x Q+ord x (ext (planeMap (r+q*z^2)));omega))
   clear * - h k cc loc
   omega
- have ph:P=0\/1<= ord x P:=by
+ have ph:P=0∨1≤ ord x P:=by
   by_cases zero:p+q*z=0
-  .left;unfold P;rw[zero,map_zero,map_zero]
+  ·left;unfold P;rw[zero,map_zero,map_zero]
   right
   have va:(D.gj 2).eval (BinaryIRSProfile.domain j)=0:=by
-   rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective] at a
+   rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective] at a
    exact (rootMultiplicity_pos D.ucc).mp (by omega)
   have vc:(D.f1.eval z).eval (BinaryIRSProfile.domain j)=0:=by
    have dv:(Polynomial.X-C (BinaryIRSProfile.domain j))^(2*D.k j-1)∣D.f1.eval z:=uqS j
@@ -186,7 +186,7 @@ theorem uDG4 {D:ubN} {s:ubh D} {p q:K[X]} {R:E}
    simpa [eval_add,eval_mul,va,vc] using h
   have h:=(rootMultiplicity_pos zero).mpr vanish
   unfold P
-  rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective]
+  rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
   omega
  let γ:=ext (planeMap (C γ0))
  have gn:γ≠0:=uyd _ (C_ne_zero.mpr gn0)
@@ -203,6 +203,7 @@ theorem uDG4 {D:ubN} {s:ubh D} {p q:K[X]} {R:E}
   ord_pow x (mul_ne_zero gn rn),ord_mul x gn rn] at w
  clear * - w a go loc
  omega
+
 theorem uAvF {D:ubN} (S:ubh D)
   (p0:S.P0≠0) (p q r:K[X]) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -212,12 +213,12 @@ theorem uAvF {D:ubN} (S:ubh D)
   (one:uem D x=1)
   (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap:∀i,D.k i<=3)
-  (al:2*max 0 (-ord x (ext (ukS S p q)))<=ord x (ext (planeMap (D.gj 2)))+2) :
-  1<=2*ord x (ext (udG p q r))+2*ord x (ext (ud5 S q r))+
-   8+ord x (ext (planeMap (D.gj 2))) /\
-   (ord x (ext (planeMap (D.gj 2)))=1 ->
-    ord x (ext (udG p q r))+ord x (ext (ud5 S q r))= -4 ->
+  (cap:∀i,D.k i≤3)
+  (al:2*max 0 (-ord x (ext (ukS S p q)))≤ord x (ext (planeMap (D.gj 2)))+2) :
+  1≤2*ord x (ext (udG p q r))+2*ord x (ext (ud5 S q r))+
+   8+ord x (ext (planeMap (D.gj 2))) ∧
+   (ord x (ext (planeMap (D.gj 2)))=1 →
+    ord x (ext (udG p q r))+ord x (ext (ud5 S q r))= -4 →
     ord x (ext (udG p q r))= -2):=by
  let v:=ext (planeValue S)
  let P:=ext (planeMap p)
@@ -253,66 +254,67 @@ theorem uAvF {D:ubN} (S:ubh D)
    unfold ud5
    rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
   simpa only [M,U,B,Q,v,map_mul,map_pow,map_add] using congrArg ext h
- have P0:0<= ord x P:=by dsimp only[P]; rw[ucj]; positivity
- have Q0:0<= ord x Q:=by dsimp only[Q]; rw[ucj]; positivity
- have B0:0<= ord x B:=by dsimp only[B]; rw[ucj]; positivity
- have Pv:0<= ord x (P^2*v):=umt S 2 0 p p2 x
- have Qv:0<= ord x (Q^2*v):=umt S 2 1 q q2 x
- have Bv:0<= ord x (B^2*v):=umt S 1 0 r r2 x
- have kBound:max 0 (-ord x v)-2<= ord x k:=by
+ have P0:0≤ ord x P:=by dsimp only[P]; rw[ucj]; positivity
+ have Q0:0≤ ord x Q:=by dsimp only[Q]; rw[ucj]; positivity
+ have B0:0≤ ord x B:=by dsimp only[B]; rw[ucj]; positivity
+ have Pv:0≤ ord x (P^2*v):=umt S 2 0 p p2 x
+ have Qv:0≤ ord x (Q^2*v):=umt S 2 1 q q2 x
+ have Bv:0≤ ord x (B^2*v):=umt S 1 0 r r2 x
+ have kBound:max 0 (-ord x v)-2≤ ord x k:=by
   have h:=uAFf (p:=P) (q:=Q) (r:=B) (M:=M) (v:=v) (k:=k)
    x qN mN kN det P0 Q0 B0 Pv Qv Bv
   rw[me] at h
   omega
  let m:=max 0 (-ord x v)
  let a:=ord x (ext (planeMap (D.gj 2)))
- have an:0<=a:=by unfold a;rw[ucj];positivity
- change 2*max 0 (-ord x J)<=a+2 at al
- change 1<=2*ord x k+2*ord x U+8+a /\ (a=1-> ord x k+ord x U= -4-> ord x k= -2)
- have ma:0<=m:=le_max_left _ _
- have mq:m<=2*ord x Q:=by
+ have an:0≤a:=by unfold a;rw[ucj];positivity
+ change 2*max 0 (-ord x J)≤a+2 at al
+ change 1≤2*ord x k+2*ord x U+8+a ∧ (a=1→ ord x k+ord x U= -4→ ord x k= -2)
+ have ma:0≤m:=le_max_left _ _
+ have mq:m≤2*ord x Q:=by
   by_cases z:v=0
-  .unfold m
+  ·unfold m
    rw[z,uli]
    omega
   rw[ord_mul x (pow_ne_zero _ qN) z,ord_pow x qN] at Qv
   unfold m
   omega
- have uq:Q*v^2=0\/max (-2*m) (min 0 (1+ord x J)-m)<=ord x (Q*v^2):=by
+ have uq:Q*v^2=0∨max (-2*m) (min 0 (1+ord x J)-m)≤ord x (Q*v^2):=by
   by_cases z:v=0
-  .left;rw[z,zero_pow (by decide:2≠0),mul_zero]
+  ·left;rw[z,zero_pow (by decide:2≠0),mul_zero]
   have t:Q*v=M*J+P:=by rw[line,add_assoc,CharTwo.add_self_eq_zero,add_zero]
   have qv:=mul_ne_zero qN z
-  have lj:M*J=0\/1+ord x J<=ord x (M*J):=by
+  have lj:M*J=0∨1+ord x J≤ord x (M*J):=by
    by_cases b:J=0
-   .left;rw[b,mul_zero]
+   ·left;rw[b,mul_zero]
    right;rw[ord_mul x mN b,me]
-  have b:=uhn x (show M*J+P≠0 by rw[<-t];exact qv) lj (.inr P0)
-  rw[<-t,ord_mul x qN z] at b
+  have b:=uhn x (show M*J+P≠0 by rw[←t];exact qv) lj (.inr P0)
+  rw[←t,ord_mul x qN z] at b
   right
   rw[ord_mul x qN (pow_ne_zero _ z),ord_pow x z]
   clear * - b Q0
   unfold m
   omega
- have u:=uhn x (show B+Q*v^2≠0 by rw[<-quot];exact mul_ne_zero (pow_ne_zero _ mN) uN)
+ have u:=uhn x (show B+Q*v^2≠0 by rw[←quot];exact mul_ne_zero (pow_ne_zero _ mN) uN)
   (.inr B0) uq
- rw[<-quot,ord_mul x (pow_ne_zero _ mN) uN,ord_pow x mN,me] at u
- change m-2<= ord x k at kBound
- by_cases c:a=0\/0<m
- .have pos:0<m->ext (planeValue S+planeMap (C 0))≠0 /\
+ rw[←quot,ord_mul x (pow_ne_zero _ mN) uN,ord_pow x mN,me] at u
+ change m-2≤ ord x k at kBound
+ by_cases c:a=0∨0<m
+ ·have pos:0<m→ext (planeValue S+planeMap (C 0))≠0 ∧
     ord x (ext (planeValue S+planeMap (C 0)))=1-ucY D x-m:=by
    intro hm
    rw[map_zero,map_zero,add_zero,low1]
-   change v≠0/\ord x v=_
+   change v≠0∧ord x v=_
    unfold m at hm ⊢
    constructor
-   .intro z;rw[z,uli] at hm;omega
+   ·intro z;rw[z,uli] at hm;omega
    omega
   have d:=uAjD S p q r qn p2 q2 r2 R T norm x 0 1 m me ma mq pos one c
-  have vn:0<=udQ D x:=by unfold udQ;split<;>omega
-  change m+1<=ord x k-4*udQ D x+2*ucY D x at d
+  have vn:0≤udQ D x:=by unfold udQ;split<;>omega
+  change m+1≤ord x k-4*udQ D x+2*ucY D x at d
   clear * - al an ma low1 u d vn
   omega
  clear * - ma c u an kBound
  omega
+
 end ProximityPrize.SubmissionBinaryLower.ubQ.uxW

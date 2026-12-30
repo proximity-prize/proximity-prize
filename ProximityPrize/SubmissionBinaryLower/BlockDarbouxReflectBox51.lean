@@ -9,7 +9,7 @@ open Polynomial
 open scoped Classical BigOperators
 set_option maxHeartbeats 1900000
 variable {K:Type*} [Field K] [CharP K 2]
-private theorem uAGB {A B:Type*} (f:A-> List B) (g:B->ℕ) (l:List A):
+private theorem uAGB {A B:Type*} (f:A→ List B) (g:B→ℕ) (l:List A):
   ((l.flatMap f).map g).sum=(l.map (fun a=> ((f a).map g).sum)).sum:=by
  induction l with
  | nil=> rfl
@@ -44,7 +44,7 @@ private theorem uDMP {h:ℕ} (t:JetTree K[X] h):
   simp[z]
 theorem JetTree.second_key_mass {h:ℕ} (t:JetTree K[X] h)
   (ad:t.admissible (evalRingHom 0:K[X]→+*K)):
-  (t.entries.map (fun e=> if e.1.length=2 then e.2 else 0)).sum<= t.mass:=by
+  (t.entries.map (fun e=> if e.1.length=2 then e.2 else 0)).sum≤ t.mass:=by
  cases h with
  | zero=> simp[JetTree.entries,JetTree.mass]
  | succ h=>
@@ -69,7 +69,7 @@ theorem JetTree.second_key_mass {h:ℕ} (t:JetTree K[X] h)
   exact ad.2.1
 theorem JetTree.entries_weight_le {h:ℕ} (t:JetTree K[X] h)
   (ad:t.admissible (evalRingHom 0:K[X]→+*K)):
-  ∀ e∈t.entries,e.2<= t.mass:=by
+  ∀ e∈t.entries,e.2≤ t.mass:=by
  induction h with
  | zero=>
   intro e he
@@ -80,10 +80,10 @@ theorem JetTree.entries_weight_le {h:ℕ} (t:JetTree K[X] h)
   intro e he
   change e∈_::_ at he
   rcases List.mem_cons.mp he with rfl | he
-  .exact le_rfl
-  .obtain ⟨c,ct,ce⟩:=List.mem_flatMap.mp he
+  ·exact le_rfl
+  ·obtain ⟨c,ct,ce⟩:=List.mem_flatMap.mp he
    obtain ⟨v,vc,rfl⟩:=List.mem_map.mp ce
-   have cMass:c.mass<=(t.2.2.map JetTree.mass).sum:=by
+   have cMass:c.mass≤(t.2.2.map JetTree.mass).sum:=by
     apply List.le_sum_of_mem
     exact List.mem_map.mpr ⟨c,ct,rfl⟩
    exact (ih c (ad.2.2.2 _ ct) v vc).trans (cMass.trans ad.2.1)
@@ -96,7 +96,7 @@ variable {K:Type*} [Field K] [CharP K 2]
 noncomputable def eventCost (L:List (Event K)):ℕ:=(L.map (fun e=> e.2^2)).sum
 noncomputable def eventReward (L:List (Event K)) (P:K[X]):ℕ:=
  (L.map (fun e=> if keyMatches e.1 P then e.2 else 0)).sum
-private theorem uACK {A B:Type*} (L:List A) (f:A-> List B) (g:B->ℕ):
+private theorem uACK {A B:Type*} (L:List A) (f:A→ List B) (g:B→ℕ):
   ((L.flatMap f).map g).sum=(L.map (fun a=> ((f a).map g).sum)).sum:=by
  induction L with
  | nil=> rfl
@@ -107,24 +107,24 @@ structure LocalReceipt (B:ℕ) (p q:BiPoly K) (d e:ℕ) where
  positive: ∀ x∈events,0< x.2
  nonemptyKey: ∀ x∈events,x.1≠[]
  spend:(Polynomial.X:K[X])^(eventCost events)∣resultant p q d e
- earn: ∀ s:K[X],p.eval s≠0->ulg p q s<= B ->
+ earn: ∀ s:K[X],p.eval s≠0→ulg p q s≤ B →
   eventReward events s=ulg p q s
- weightUpper: ∀ j∈events,j.2<= max d e
+ weightUpper: ∀ j∈events,j.2≤ max d e
 theorem uAUo [Infinite K] (B:ℕ) (p q:BiPoly K) (d e:ℕ)
-  (dp:0< d) (ep:0< e) (pd:p.natDegree<= d) (qd:q.natDegree<= e)
-  (pn:p≠0) (qn:q≠0) (prim:residue p≠0\/residue q≠0):
+  (dp:0< d) (ep:0< e) (pd:p.natDegree≤ d) (qd:q.natDegree≤ e)
+  (pn:p≠0) (qn:q≠0) (prim:residue p≠0∨residue q≠0):
   Nonempty (LocalReceipt B p q d e):=by
  obtain ⟨cap,hcap,Er,spend⟩:=uAup B p q d e dp ep pd qd pn qn prim
  let E:=Er.core
  let L:=E.trees.flatMap JetTree.entries
  refine ⟨⟨L,uAvP E.trees E.admissible E.distinct,?_,?_,?_,?_,?_⟩⟩
- .intro x mem
+ ·intro x mem
   obtain ⟨t,ht,xt⟩:=List.mem_flatMap.mp mem
   exact t.entries_pos (E.admissible t ht) x xt
- .intro x mem
+ ·intro x mem
   obtain ⟨t,_,xt⟩:=List.mem_flatMap.mp mem
   exact t.entries_nonempty_key x xt
- .unfold eventCost
+ ·unfold eventCost
   rw[uACK]
   have eq:(E.trees.map (fun t=> (t.entries.map (fun e=> e.2^2)).sum))=
     E.trees.map JetTree.squareMass:=by
@@ -133,7 +133,7 @@ theorem uAUo [Infinite K] (B:ℕ) (p q:BiPoly K) (d e:ℕ)
    exact c.entries_squareMass
   rw[eq]
   exact spend
- .intro s sn le
+ ·intro s sn le
   unfold eventReward
   rw[uACK]
   have eq:(E.trees.map (fun t=> (t.entries.map (fun e=> if keyMatches e.1 s then e.2 else 0)).sum))=
@@ -143,9 +143,9 @@ theorem uAUo [Infinite K] (B:ℕ) (p q:BiPoly K) (d e:ℕ)
    exact c.entries_reward s
   rw[eq]
   exact E.earns s sn le
- .intro j hj
+ ·intro j hj
   obtain ⟨tree,ht,he⟩:=List.mem_flatMap.mp hj
-  have tm:tree.mass<=(E.trees.map JetTree.mass).sum:=by
+  have tm:tree.mass≤(E.trees.map JetTree.mass).sum:=by
    apply List.le_sum_of_mem
    exact List.mem_map.mpr ⟨tree,ht,rfl⟩
   exact (tree.entries_weight_le (E.admissible tree ht) j he).trans
@@ -187,7 +187,7 @@ local notation (priority := high) "X" => Polynomial.X
 section Coeff
 variable {K:Type*} [Field K]
 def WeightedCap (w W:ℕ) (Q:BiPoly K):Prop:=
- ∀ j,Q.coeff j≠0->(Q.coeff j).natDegree+j*w<= W
+ ∀ j,Q.coeff j≠0→(Q.coeff j).natDegree+j*w≤ W
 noncomputable def infinityChart (w W:ℕ) (Q:BiPoly K):BiPoly K:=
  ∑ j∈Finset.range (Q.natDegree+1),monomial j (reflect (W-j*w) (Q.coeff j))
 theorem usI (w W:ℕ) (Q:BiPoly K) (j:ℕ):
@@ -195,71 +195,71 @@ theorem usI (w W:ℕ) (Q:BiPoly K) (j:ℕ):
  unfold infinityChart
  simp only[finsetSum_coeff,coeff_monomial,Finsupp.single_apply]
  rw[Finset.sum_eq_single j]
- .simp
- .intro i _ ne
+ ·simp
+ ·intro i _ ne
   simp[ne]
- .intro out
+ ·intro out
   have lt:Q.natDegree< j:=by
    by_contra! h
    exact out (Finset.mem_range.mpr (by omega))
   rw[coeff_eq_zero_of_natDegree_lt lt,reflect_zero]
   simp
 theorem uuZ (w W:ℕ) (Q:BiPoly K):
-  (infinityChart w W Q).natDegree<= Q.natDegree:=by
+  (infinityChart w W Q).natDegree≤ Q.natDegree:=by
  apply natDegree_le_iff_coeff_eq_zero.mpr
  intro j hj
  rw[usI,coeff_eq_zero_of_natDegree_lt hj,reflect_zero]
-private theorem uDG0 {I:Type*} (s:Finset I) (W:ℕ) (f:I-> K[X]):
+private theorem uDG0 {I:Type*} (s:Finset I) (W:ℕ) (f:I→ K[X]):
   reflect W (∑ i∈s,f i)=∑ i∈s,reflect W (f i):=by
  induction s using Finset.induction_on with
  | empty=> simp only[Finset.sum_empty,reflect_zero]
  | @insert a s h ih=>
   rw[Finset.sum_insert h,reflect_add,ih,Finset.sum_insert h]
-private theorem uDGz (p:K[X]) (w n:ℕ) (hp:p.natDegree<= w):
+private theorem uDGz (p:K[X]) (w n:ℕ) (hp:p.natDegree≤ w):
   reflect (n*w) (p^n)=(reflect w p)^n:=by
  induction n with
  | zero=> simp[reflect_C]
  | succ n ih=>
   rw[Nat.succ_mul,pow_succ,reflect_mul _ _ (natDegree_pow_le_of_le _ hp) hp,ih,pow_succ]
 private theorem eval_sum {R:Type*} [CommSemiring R] (Q:R[X]) (v:R) (s:ℕ)
-  (h:Q.natDegree<= s):Q.eval v=∑ j∈Finset.range (s+1),Q.coeff j*v^j:=by
+  (h:Q.natDegree≤ s):Q.eval v=∑ j∈Finset.range (s+1),Q.coeff j*v^j:=by
  unfold Polynomial.eval
  simpa only [RingHom.id_apply] using
   Q.eval₂_eq_sum_range' (RingHom.id R) (Nat.lt_succ_of_le h) v
 theorem uAhP (w W:ℕ) (Q:BiPoly K) (P:K[X])
-  (hp:P.natDegree<= w) (cap:WeightedCap w W Q):
+  (hp:P.natDegree≤ w) (cap:WeightedCap w W Q):
   (infinityChart w W Q).eval (reflect w P)=reflect W (Q.eval P):=by
  rw[eval_sum _ _ Q.natDegree (uuZ w W Q),eval_sum Q P Q.natDegree le_rfl,uDG0]
  apply Finset.sum_congr rfl
  intro j _
  rw[usI]
  by_cases z:Q.coeff j=0
- .simp[z,reflect_zero]
+ ·simp[z,reflect_zero]
  have b:=cap j z
- conv_rhs=> rw[<-show (W-j*w)+j*w=W by omega]
+ conv_rhs=> rw[←show (W-j*w)+j*w=W by omega]
  rw[reflect_mul _ _ (by omega) (natDegree_pow_le_of_le _ hp),uDGz _ _ _ hp]
 theorem u7G (w W:ℕ) (Q:BiPoly K) (P:K[X])
-  (hp:P.natDegree<= w) (cap:WeightedCap w W Q):(Q.eval P).natDegree<= W:=by
+  (hp:P.natDegree≤ w) (cap:WeightedCap w W Q):(Q.eval P).natDegree≤ W:=by
  rw[eval_sum Q P Q.natDegree le_rfl]
  apply natDegree_sum_le_of_forall_le
  intro j _
  by_cases e:Q.coeff j=0
- .simp[e]
+ ·simp[e]
  exact natDegree_mul_le.trans ((Nat.add_le_add_left (natDegree_pow_le_of_le j hp) _).trans (cap j e))
-theorem uuo (P:K[X]) (W:ℕ) (pn:P≠0) (pw:P.natDegree<= W):
+theorem uuo (P:K[X]) (W:ℕ) (pn:P≠0) (pw:P.natDegree≤ W):
   rootMultiplicity 0 (reflect W P)=W-P.natDegree:=by
  have rn:reflect W P≠0:=fun e=> pn (reflect_eq_zero_iff.mp e)
- have lower:W-P.natDegree<= rootMultiplicity 0 (reflect W P):=by
+ have lower:W-P.natDegree≤ rootMultiplicity 0 (reflect W P):=by
   apply (le_rootMultiplicity_iff rn).mpr
   simp only[C_0,sub_zero]
   apply X_pow_dvd_iff.mpr
   intro i il
   rw[coeff_reflect,revAt_le (by omega)]
   exact coeff_eq_zero_of_natDegree_lt (by omega)
- have upper:rootMultiplicity 0 (reflect W P)<= W-P.natDegree:=by
+ have upper:rootMultiplicity 0 (reflect W P)≤ W-P.natDegree:=by
   by_contra! high
   have dvd:=(le_rootMultiplicity_iff rn).mp
-   (show W-P.natDegree+1<= rootMultiplicity 0 (reflect W P) by omega)
+   (show W-P.natDegree+1≤ rootMultiplicity 0 (reflect W P) by omega)
   simp only[C_0,sub_zero] at dvd
   have zero:=(X_pow_dvd_iff.mp dvd) (W-P.natDegree) (by omega)
   rw[coeff_reflect,revAt_le (by omega),show W-(W-P.natDegree)=P.natDegree by omega,
@@ -276,13 +276,13 @@ private theorem uBd8 (P:K[X]) (i:ℕ):
  | succ j=>
   rw[mul_comm,coeff_mul_X,coeff_derivative]
   simp
-theorem uAtD (P:K[X]) (w:ℕ) (wpos:0< w) (hp:P.natDegree<= w):
+theorem uAtD (P:K[X]) (w:ℕ) (wpos:0< w) (hp:P.natDegree≤ w):
   reflect (w-1) P.derivative=C (w:K)*reflect w P+X*(reflect w P).derivative:=by
  apply Polynomial.ext
  intro i
  rw[coeff_add,coeff_C_mul,uBd8,coeff_reflect,coeff_reflect]
  by_cases il:i< w
- .rw[revAt_le il.le,revAt_le (by omega:i<= w-1),coeff_derivative]
+ ·rw[revAt_le il.le,revAt_le (by omega:i≤ w-1),coeff_derivative]
   rw[show w-1-i+1=w-i by omega]
   have num:((((w-1-i):ℕ):K)+1)=(w:K)+(i:K):=by
    have e:w-1-i+1+i=w:=by omega
@@ -291,15 +291,15 @@ theorem uAtD (P:K[X]) (w:ℕ) (wpos:0< w) (hp:P.natDegree<= w):
    linear_combination ec-CharTwo.add_self_eq_zero (i:K)
   rw[num]
   ring
- .rw[revAt_eq_self_of_lt (by omega:w-1 < i)]
+ ·rw[revAt_eq_self_of_lt (by omega:w-1 < i)]
   have n0:=(natDegree_derivative_le P).trans (Nat.sub_le_sub_right hp 1)
   rw[coeff_eq_zero_of_natDegree_lt (by omega:P.derivative.natDegree < i)]
   rcases eq_or_lt_of_le (Nat.le_of_not_gt il) with rfl|hi
-  .linear_combination -(P.coeff (revAt w w))*CharTwo.add_self_eq_zero (w:K)
-  .rw[revAt_eq_self_of_lt hi,coeff_eq_zero_of_natDegree_lt (hp.trans_lt hi)]
+  ·linear_combination -(P.coeff (revAt w w))*CharTwo.add_self_eq_zero (w:K)
+  ·rw[revAt_eq_self_of_lt hi,coeff_eq_zero_of_natDegree_lt (hp.trans_lt hi)]
    simp
 theorem uCOL (w H:ℕ) (wpos:0< w) (f h:BiPoly K) (P:K[X])
-  (hp:P.natDegree<= w) (fc:WeightedCap w (H+(w-1)) f) (hc:WeightedCap w H h)
+  (hp:P.natDegree≤ w) (fc:WeightedCap w (H+(w-1)) f) (hc:WeightedCap w H h)
   (root:f.eval P=h.eval P*P.derivative):
   let P':=reflect w P
   (infinityChart w (H+(w-1)) f).eval P'=
@@ -319,20 +319,20 @@ set_option maxHeartbeats 2000000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
 theorem uASl (v w:BiPoly K) (u:K[X]) (nz:v.eval u≠0) (i:ℕ):
-  i<= ulg v w u↔X^i∣v.eval u/\X^i∣w.eval u:=by
- have e (p:K[X]) (pn:p≠0):i<= rootMultiplicity 0 p↔X^i∣p:=by
+  i≤ ulg v w u↔X^i∣v.eval u∧X^i∣w.eval u:=by
+ have e (p:K[X]) (pn:p≠0):i≤ rootMultiplicity 0 p↔X^i∣p:=by
   simpa only [C_0,sub_zero] using (le_rootMultiplicity_iff (n:=i) (a:=0) pn)
  unfold ulg
  by_cases z:w.eval u=0
- .simp[z,e _ nz]
- .rw[if_neg z,le_min_iff,e _ nz,e _ z]
+ ·simp[z,e _ nz]
+ ·rw[if_neg z,le_min_iff,e _ nz,e _ z]
 theorem uDHB (f h V W:BiPoly K) (P:K[X]) (x y:K)
   (fit:P.eval x=y) (root:f.eval P=h.eval P*P.derivative)
   (nz:h.eval P≠0) (ho:OrdinaryOrder (shiftBi x y h) 3)
   (ko:OrdinaryOrder (corrected (shiftBi x y f) (shiftBi x y h)) 5)
   (dv:blow (shiftBi x y h)=C (X:K[X])^3*V)
   (dw:blow (corrected (shiftBi x y f) (shiftBi x y h))=C (X:K[X])^5*W):
-  ∃ U:K[X],X*U=taylor x P-C y/\V.eval U≠0 /\
+  ∃ U:K[X],X*U=taylor x P-C y∧V.eval U≠0 ∧
    3+ulg V W U=rootMultiplicity x (h.eval P):=by
  obtain ⟨_,V',W',dv',dw',U,_,u,each⟩:=uBcn P x y fit root ho ko
  have eV:V'=V:=mul_left_cancel₀ (pow_ne_zero _ (C_ne_zero.mpr X_ne_zero)) (dv'.symm.trans dv)
@@ -348,11 +348,11 @@ theorem uDHB (f h V W:BiPoly K) (P:K[X]) (x y:K)
   intro hf
   rw[hf,mul_zero] at v
   exact nz ((taylorEquiv x).injective (by simpa using v.symm))
- have cond (j:ℕ):j<= ulg V W U↔j+3<= rootMultiplicity x (h.eval P):=by
+ have cond (j:ℕ):j≤ ulg V W U↔j+3≤ rootMultiplicity x (h.eval P):=by
   rw[uASl V W U vn,each,uqU]
   exact (le_rootMultiplicity_iff nz).symm
  have lo:=(cond (ulg V W U)).mp le_rfl
- have hi:rootMultiplicity x (h.eval P)<= ulg V W U+3:=by
+ have hi:rootMultiplicity x (h.eval P)≤ ulg V W U+3:=by
   by_contra! g
   exact (Nat.not_succ_le_self _) ((cond (ulg V W U+1)).mpr (by omega))
  exact ⟨U,u,vn,by omega⟩
@@ -361,8 +361,8 @@ theorem uAg3 (h f:BiPoly K) (P W:K[X]) (hn:h.eval P≠0)
   ulg h f P=rootMultiplicity 0 (h.eval P):=by
  unfold ulg
  split_ifs with z
- .rfl
- .rw[hf,rootMultiplicity_mul (by rwa [<-hf]),min_eq_left]
+ ·rfl
+ ·rw[hf,rootMultiplicity_mul (by rwa [←hf]),min_eq_left]
   omega
 end
 section
@@ -389,7 +389,7 @@ private theorem uDJm (m n:ℕ):
  rw[Fin.sum_univ_eq_sum_range (fun i:ℕ=> i),uBgH,Finset.sum_range_add,es]
  ring
 private theorem uBCK {R V:Type*} [CommMonoid R]
-  (s:Finset V) (r:R) (b:V->ℕ):
+  (s:Finset V) (r:R) (b:V→ℕ):
   (∏ x∈s,r^(b x))=r^(∑ x∈s,b x):=by
  induction s using Finset.induction_on with
  | empty=> simp
@@ -409,15 +409,15 @@ theorem uAWr {R:Type*} [CommRing R] [IsDomain R]
   | left j=>
    simp only[colDegree,sylvester,Matrix.of_apply,Fin.addCases_left,comp_C_mul_X_coeff]
    split_ifs with h
-   .have e:(i.val-j.val)+j.val=i.val:=Nat.sub_add_cancel h.1
-    rw[mul_assoc,<-pow_add,e,mul_comm]
-   .simp
+   ·have e:(i.val-j.val)+j.val=i.val:=Nat.sub_add_cancel h.1
+    rw[mul_assoc,←pow_add,e,mul_comm]
+   ·simp
   | right j=>
    simp only[colDegree,sylvester,Matrix.of_apply,Fin.addCases_right,comp_C_mul_X_coeff]
    split_ifs with h
-   .have e:(i.val-j.val)+j.val=i.val:=Nat.sub_add_cancel h.1
-    rw[mul_assoc,<-pow_add,e,mul_comm]
-   .simp
+   ·have e:(i.val-j.val)+j.val=i.val:=Nat.sub_add_cancel h.1
+    rw[mul_assoc,←pow_add,e,mul_comm]
+   ·simp
  have d:=congrArg Matrix.det eq
  rw[Matrix.det_mul,Matrix.det_mul] at d
  unfold rdiag cdiag at d
@@ -430,19 +430,19 @@ theorem uAWr {R:Type*} [CommRing R] [IsDomain R]
  exact mul_left_cancel₀ (pow_ne_zero _ an) d
 section Original
 variable {K:Type*} [Field K] [CharP K 2]
-theorem uAsU (f h:BiPoly K) (hd:h.natDegree<=4):
+theorem uAsU (f h:BiPoly K) (hd:h.natDegree≤4):
   resultant h (corrected f h) 4 5=(X:K[X])^4*resultant h f 4 5:=by
  unfold corrected
  rw[mul_comm X h,resultant_add_mul_right _ _ _ _ _ (by simp) hd,resultant_C_mul_right]
-theorem uDHA (f h V W:BiPoly K) (hd:h.natDegree<=4)
+theorem uDHA (f h V W:BiPoly K) (hd:h.natDegree≤4)
   (hv:blow h=C (X:K[X])^3*V)
   (hw:blow (corrected f h)=C (X:K[X])^5*W):
   (X:K[X])^11*resultant V W 4 5=resultant h f 4 5:=by
  have r:resultant (blow h) (blow (corrected f h)) 4 5=
    (X:K[X])^(4*5)*resultant h (corrected f h) 4 5:=
   uAWr h (corrected f h) 4 5 X X_ne_zero
- rw[hv,hw,<-C_pow,<-C_pow,resultant_C_mul_left,resultant_C_mul_right,uAsU f h hd] at r
- simp only[<-pow_mul,<-mul_assoc,<-pow_add] at r
+ rw[hv,hw,←C_pow,←C_pow,resultant_C_mul_left,resultant_C_mul_right,uAsU f h hd] at r
+ simp only[←pow_mul,←mul_assoc,←pow_add] at r
  have l:(5*4+3*5:ℕ)=24+11:=by decide
  have rr:(4*5+4:ℕ)=24:=by decide
  have eq:(X:K[X])^24*(X^11*resultant V W 4 5)=X^24*resultant h f 4 5:=by
@@ -484,10 +484,10 @@ theorem xin:(φ (X:K[X]))≠0:=
 def recP (K:Type) [Field K]:K[X]→+*FractionRing K[X]:=
  eval₂RingHom ((algebraMap K[X] _).comp C) ((algebraMap K[X] _) X)⁻¹
 omit [CharP K 2] in
-theorem invRefl (p:K[X]) {n:ℕ} (pc:p.natDegree<= n):
+theorem invRefl (p:K[X]) {n:ℕ} (pc:p.natDegree≤ n):
   φ (reflect n p)=ξ^n*recP K p:=by
  let _:Invertible ξ:=invertibleOfNonzero xin
- have cap:(reflect n p).natDegree<= n:=natDegree_reflect_le.trans (max_le le_rfl pc)
+ have cap:(reflect n p).natDegree≤ n:=natDegree_reflect_le.trans (max_le le_rfl pc)
  have e:=eval₂_reflect_mul_pow ((φ).comp (C:K→+*K[X])) ξ n (reflect n p) cap
  have eq:eval₂RingHom ((φ).comp (C:K→+*K[X])) ξ=φ:=by
   apply ringHom_ext<;>simp
@@ -517,14 +517,14 @@ end
 section
 local notation "ρ" => rev K
 include N in
-theorem dx:d.d1 ξ=1/\d.d2 ξ=0:=by
+theorem dx:d.d1 ξ=1∧d.d2 ξ=0:=by
  rw[N.map1,N.map2,hasseDeriv_one,derivative_X,hasseDeriv_X 2 (by decide),map_zero,map_one]
  trivial
 include N in
-theorem invdx:d.d1 (ξ⁻¹)=(ξ⁻¹)^2/\d.d2 (ξ⁻¹)=(ξ⁻¹)^3:=by
+theorem invdx:d.d1 (ξ⁻¹)=(ξ⁻¹)^2∧d.d2 (ξ⁻¹)=(ξ⁻¹)^3:=by
  obtain ⟨a,b⟩:=dx N
  have n:ξ≠0:=xin
- have z:d.d1 1=0/\d.d2 1=0:=by
+ have z:d.d1 1=0∧d.d2 1=0:=by
   simpa only [map_one,one_pow,mul_zero] using And.intro (d.sq1 1) ((d.pow4 1).2.1)
  have f:=congrArg d.d1 (mul_inv_cancel₀ n)
  have g:=congrArg d.d2 (mul_inv_cancel₀ n)
@@ -532,14 +532,14 @@ theorem invdx:d.d1 (ξ⁻¹)=(ξ⁻¹)^2/\d.d2 (ξ⁻¹)=(ξ⁻¹)^3:=by
  have e:d.d1 (ξ⁻¹)=(ξ⁻¹)^2:=by
   have e:=(add_eq_zero_iff_eq_neg.mp f).trans (CharTwo.neg_eq _)
   apply mul_left_cancel₀ n
-  rw[sq,<-mul_assoc,mul_inv_cancel₀ n,one_mul,e]
+  rw[sq,←mul_assoc,mul_inv_cancel₀ n,one_mul,e]
  rw[d.m2,a,b,zero_mul,add_zero,one_mul,e,z.2] at g
  refine ⟨e,mul_left_cancel₀ n ?_⟩
- rw[pow_succ',<-mul_assoc,mul_inv_cancel₀ n,one_mul]
+ rw[pow_succ',←mul_assoc,mul_inv_cancel₀ n,one_mul]
  exact (add_eq_zero_iff_eq_neg.mp g).trans (CharTwo.neg_eq _)
 include N in
 theorem revPoly (p:K[X]):
-  d.d1 (ρ (φ p))=(ξ⁻¹)^2*ρ (d.d1 (φ p)) /\
+  d.d1 (ρ (φ p))=(ξ⁻¹)^2*ρ (d.d1 (φ p)) ∧
   d.d2 (ρ (φ p))=(ξ⁻¹)^4*ρ (d.d2 (φ p))+(ξ⁻¹)^3*ρ (d.d1 (φ p)):=by
  induction p using Polynomial.induction_on with
  | C a=>
@@ -549,7 +549,7 @@ theorem revPoly (p:K[X]):
    simp only[map_add,hp.1,hp.2,hq.1,hq.2]
    constructor<;>ring
  | monomial n a h=>
-   rw[pow_succ,<-mul_assoc]
+   rw[pow_succ,←mul_assoc]
    generalize hb:C a*X^n=P at h ⊢
    obtain ⟨u,v⟩:=dx N
    obtain ⟨l,r⟩:=invdx N
@@ -560,14 +560,14 @@ section
 local notation "ρ" => rev K
 include N in
 theorem revRat (y:E):
-  d.d1 (ρ y)=(ξ⁻¹)^2*ρ (d.d1 y) /\
+  d.d1 (ρ y)=(ξ⁻¹)^2*ρ (d.d1 y) ∧
   d.d2 (ρ y)=(ξ⁻¹)^4*ρ (d.d2 y)+(ξ⁻¹)^3*ρ (d.d1 y):=by
   obtain ⟨p,q,hq,ey⟩:=IsFractionRing.div_surjective K[X] y
   have qn:φ q≠0:=(_root_.map_ne_zero_iff φ (IsFractionRing.injective K[X] E)).mpr
    (nonZeroDivisors.ne_zero hq)
   have n:ρ (φ q)≠0:=(_root_.map_ne_zero _).mpr qn
   have e:φ (q^3*p)=(φ q)^4*y:=by
-   rw[<-ey,map_mul,map_pow]
+   rw[←ey,map_mul,map_pow]
    field_simp
   have b:=revPoly N (q^3*p)
   have f (a x:E):d.d1 (a^4*x)=a^4*d.d1 x:=by rw[d.m1,(d.pow4 _).1,zero_mul,add_zero]
@@ -575,8 +575,8 @@ theorem revRat (y:E):
    rw[d.m2,(d.pow4 _).1,(d.pow4 _).2.1,zero_mul,zero_mul,add_zero,add_zero]
   simp only[e,f,g,map_mul,map_pow] at b
   constructor<;>apply mul_left_cancel₀ (pow_ne_zero 4 n)
-  .exact b.1.trans (by ring)
-  .exact b.2.trans (by ring)
+  ·exact b.1.trans (by ring)
+  ·exact b.2.trans (by ring)
 include N in
 theorem euler (n:ℕ) (y:E):
   ξ*d.d1 (ξ^n*ρ y)=ξ^n*((n:E)*ρ y+ξ⁻¹*ρ (d.d1 y)):=by
@@ -586,7 +586,7 @@ theorem euler (n:ℕ) (y:E):
    | zero=>simpa using d.sq1 (1:E)
    | succ n ih=>
     rw[pow_succ,d.m1,(dx N).1,Nat.cast_succ];linear_combination ξ*ih
-  rw[d.m1,(revRat N y).1,mul_add,<-mul_assoc ξ (d.d1 (ξ^n)),b]
+  rw[d.m1,(revRat N y).1,mul_add,←mul_assoc ξ (d.d1 (ξ^n)),b]
   field_simp
   <;> ring
 include N in
@@ -617,13 +617,13 @@ theorem revChart {w t:ℕ} (p:BiPoly K) (y:E) (cap:WeightedCap w t p):
   intro i _
   rw[usI]
   by_cases e:p.coeff i=0
-  .simp[e,reflect_zero]
+  ·simp[e,reflect_zero]
   have b:=cap i e
-  rw[invRefl _ (by omega),map_mul,map_pow,revMap,revTag,mul_pow,<-pow_mul,
-    show ξ^t=ξ^(t-i*w)*ξ^(w*i) by rw[<-pow_add,mul_comm w,Nat.sub_add_cancel (by omega)]]
+  rw[invRefl _ (by omega),map_mul,map_pow,revMap,revTag,mul_pow,←pow_mul,
+    show ξ^t=ξ^(t-i*w)*ξ^(w*i) by rw[←pow_add,mul_comm w,Nat.sub_add_cancel (by omega)]]
   ring
 structure View (w t:ℕ) (h f h' f':BiPoly K):Prop where
- pos:2<= t
+ pos:2≤ t
  even:Even (t+w)
  hc:WeightedCap w t h
  fc:WeightedCap w (t+w-1) f
@@ -639,11 +639,11 @@ theorem hEq (y:E):V(revTag w y) h'=ξ^t*ρ (V(y) h):=by
 include v in
 theorem fEq (y:E):ξ*V(revTag w y) f'=
   ξ^t*ξ^w*ξ⁻¹*ρ (V(y) f)+(w:E)*revTag w y*V(revTag w y) h':=by
-  conv_lhs=> rw[<-evC (revTag w y),<-map_mul,v.fe,map_add,map_mul,map_mul,evC,evX,revChart f y v.fc]
+  conv_lhs=> rw[←evC (revTag w y),←map_mul,v.fe,map_add,map_mul,map_mul,evC,evX,revChart f y v.fc]
   have n:ξ≠0:=xin
   rw[map_natCast,map_natCast]
   rw[show ξ^t*ξ^w*ξ⁻¹=ξ^(t+w-1) by
-   rw[<-pow_add,show ξ^(t+w)=ξ^(t+w-1)*ξ by rw[<-pow_succ,Nat.sub_add_cancel (by have:=v.pos;omega)],
+   rw[←pow_add,show ξ^(t+w)=ξ^(t+w-1)*ξ by rw[←pow_succ,Nat.sub_add_cancel (by have:=v.pos;omega)],
     mul_assoc,mul_inv_cancel₀ n,mul_one]]
 end View
 end
@@ -665,9 +665,9 @@ theorem dh (y:E):
   simp only[v.pl.hy,v.pl'.hy,map_zero,mul_zero,add_zero] at a b
   have c:(t:E)=(w:E):=by
    obtain ⟨i,eq⟩:=v.even
-   have k:(t:E)+(w:E)=0:=by rw[<-Nat.cast_add,eq,Nat.cast_add,CharTwo.add_self_eq_zero]
+   have k:(t:E)+(w:E)=0:=by rw[←Nat.cast_add,eq,Nat.cast_add,CharTwo.add_self_eq_zero]
    exact (add_eq_zero_iff_eq_neg.mp k).trans (CharTwo.neg_eq _)
-  rw[<-a,v.hEq,euler N,b,c]
+  rw[←a,v.hEq,euler N,b,c]
 include N v in
 theorem rVal (y:E):
   V(revTag w y) (R51 h' f')=ξ^(t+w)*ρ (V(y) (R51 h f)):=by
@@ -701,7 +701,7 @@ theorem vVal (y:E) (dy:V(y) f=V(y) h*d.d1 y):
   have da:d.d1 a=0:=by
    unfold a;rw[d.m1,d.sq1,evFirst N v.pl y dy,mul_zero,zero_mul,add_zero]
   have b:=euler2 N k a da
-  rw[<-e] at b
+  rw[←e] at b
   have u:V(revTag w y) h'^2*V(revTag w y) (R51 h' f')= ξ^(3*t+w)*ρ a:=by
    rw[v.hEq,v.rVal N]
    unfold a
@@ -713,9 +713,9 @@ theorem vVal (y:E) (dy:V(y) f=V(y) h*d.d1 y):
   have x:ξ≠0:=xin
   have c:ξ^(3*t+w)*(ξ⁻¹)^2=ξ^(3*t+w-2):=by
    rw[show ξ^(3*t+w)=ξ^(3*t+w-2)*ξ^2 by
-     rw[<-pow_add,Nat.sub_add_cancel (by have:=v.pos;omega)],
-    mul_assoc,<-mul_pow,mul_inv_cancel₀ x,one_pow,mul_one]
-  rw[hess N v.pl' _ (v.dir N y dy),hess N v.pl _ dy,u,b,s,<-c]
+     rw[←pow_add,Nat.sub_add_cancel (by have:=v.pos;omega)],
+    mul_assoc,←mul_pow,mul_inv_cancel₀ x,one_pow,mul_one]
+  rw[hess N v.pl' _ (v.dir N y dy),hess N v.pl _ dy,u,b,s,←c]
   change _=ξ^(3*t+w)*(ξ⁻¹)^2*ρ (d.d2 a)
   linear_combination ξ^(3*t+w)*(k:E)^2*ρ a*CharTwo.two_eq_zero (R:=E)
 end View
@@ -724,13 +724,13 @@ section
 open ufD
 section
 structure Span (q:Layout) (w H b z δ:ℕ):Prop where
- wt:2<= H
+ wt:2≤ H
  me:q.M=70
  de:q.D=b+z
  ws:q.ws=w+b+2*z
  wr:q.R=q.ws+(H+δ+4*z)
  wv:q.W=q.ws+3*(H+δ+4*z)-2
- bw:b<= w
+ bw:b≤ w
  even:Even (H+δ+w)
 def jWt (w H δ:ℕ):=3*(H+δ)+w-2
 def kWt (w H δ:ℕ):=H+δ+w
@@ -742,23 +742,23 @@ variable {q:Layout} {w H b z δ:ℕ} (a:Span q w H b z δ)
 include a in
 theorem allowance (j:Fin 3) (k:Fin 2):
   2*q.P j k+2*(q.M-24*j.val-2*k.val)*b+
-   4*j.val*jWt w H δ+k.val*kWt w H δ+2*q.M*z<=2*q.L+12*q.D:=by
+   4*j.val*jWt w H δ+k.val*kWt w H δ+2*q.M*z≤2*q.L+12*q.D:=by
   have p:=q.pay j k
   have n:=q.den j k
-  have m₀:24*j.val<= q.M:=by omega
-  have m₁:2*k.val<= q.M-24*j.val:=by omega
+  have m₀:24*j.val≤ q.M:=by omega
+  have m₁:2*k.val≤ q.M-24*j.val:=by omega
   obtain ⟨wt,me,de,ws,wr,wv,bw,ev⟩:=a
   rw[de,wr,wv,ws] at p
   rw[de,jWt,kWt]
-  have d:2<= w+b+2*z+3*(H+δ+4*z):=by omega
-  have e:2<=3*(H+δ)+w:=by omega
+  have d:2≤ w+b+2*z+3*(H+δ+4*z):=by omega
+  have e:2≤3*(H+δ)+w:=by omega
   zify [d,e,m₀,m₁] at p ⊢
   nlinarith only[p,Int.natCast_nonneg (j.val*z),Int.natCast_nonneg (k.val*z)]
 include a in
 theorem caps (j:Fin 3) (k:Fin 2):
-  bill q w H z δ j k+4*j.val*jWt w H δ+k.val*kWt w H δ=full q z /\
-  2*q.P j k+2*(q.M-24*j.val-2*k.val)*b<= bill q w H z δ j k /\
-  full q z+2*q.M*z=2*q.L+12*q.D /\
+  bill q w H z δ j k+4*j.val*jWt w H δ+k.val*kWt w H δ=full q z ∧
+  2*q.P j k+2*(q.M-24*j.val-2*k.val)*b≤ bill q w H z δ j k ∧
+  full q z+2*q.M*z=2*q.L+12*q.D ∧
   Even (bill q w H z δ j k):=by
   have e:=a.allowance j k
   have ei:Even (4*j.val*jWt w H δ):=by
@@ -776,34 +776,34 @@ section
 omit [CharP K 2] in
 theorem turnLinear (w t:ℕ): ∃F:BiPoly K→ₗ[K] BiPoly K,∀a,F a=infinityChart w t a:=by
   refine ⟨{ toFun:=infinityChart w t,map_add':=?_,map_smul':=?_},fun a=>rfl⟩
-  .intro a b;apply Polynomial.ext;intro i
+  ·intro a b;apply Polynomial.ext;intro i
    rw[usI,coeff_add,coeff_add,usI,usI,reflect_add]
-  .intro c a;rw[RingHom.id_apply,ufD.mulScalar,ufD.mulScalar]
+  ·intro c a;rw[RingHom.id_apply,ufD.mulScalar,ufD.mulScalar]
    apply Polynomial.ext;intro i
    rw[usI,coeff_C_mul,coeff_C_mul,usI,reflect_C_mul]
 theorem oddCoeff {R:Type} [CommRing R] [CharP R 2] (a:R[X]) (da:a.derivative=0) (i:ℕ)
   (e:i%2=1):a.coeff i=0:=by
   have h:=congrArg (·.coeff (i-1)) da
-  rw[coeff_derivative,<-Nat.cast_succ,show Nat.succ (i-1)=i by omega,CharTwo.natCast_eq_mod,
+  rw[coeff_derivative,←Nat.cast_succ,show Nat.succ (i-1)=i by omega,CharTwo.natCast_eq_mod,
     e,Nat.cast_one,mul_one,coeff_zero,show i-1+1=i by omega] at h
   exact h
 theorem evenFlat {R:Type} [CommRing R] [CharP R 2] (a:R[X])
-  (odd:∀i:ℕ,i%2=1-> a.coeff i=0):a.derivative=0:=by
+  (odd:∀i:ℕ,i%2=1→ a.coeff i=0):a.derivative=0:=by
   apply Polynomial.ext;intro i
-  rw[coeff_derivative,<-Nat.cast_succ,CharTwo.natCast_eq_mod,coeff_zero]
-  rcases (show i.succ%2=0\/i.succ%2=1 by omega) with u|u
-  .rw[u,Nat.cast_zero,mul_zero]
+  rw[coeff_derivative,←Nat.cast_succ,CharTwo.natCast_eq_mod,coeff_zero]
+  rcases (show i.succ%2=0∨i.succ%2=1 by omega) with u|u
+  ·rw[u,Nat.cast_zero,mul_zero]
   rw[odd _ u,zero_mul]
 theorem revFlat {w t:ℕ} (a:BiPoly K) (da:dXBi a=0) (ad:a.derivative=0)
   (te:Even t):
-  dXBi (infinityChart w t a)=0/\(infinityChart w t a).derivative=0:=by
+  dXBi (infinityChart w t a)=0∧(infinityChart w t a).derivative=0:=by
   have y (i:ℕ) (e:i%2=1):(infinityChart w t a).coeff i=0:=by
    rw[usI,oddCoeff a ad _ e,reflect_zero]
   refine ⟨?_,evenFlat _ y⟩
   apply Polynomial.ext;intro i
   rw[coeff_dXBi,coeff_zero]
   by_cases ei:i%2=1
-  .rw[y i ei,map_zero]
+  ·rw[y i ei,map_zero]
   rw[usI]
   have d:=(congrArg (·.coeff i) da)
   rw[coeff_dXBi,coeff_zero] at d
@@ -814,7 +814,7 @@ theorem revFlat {w t:ℕ} (a:BiPoly K) (da:dXBi a=0) (ad:a.derivative=0)
   rw[Nat.even_iff] at te
   have p:(i*w)%2=0:=by rw[Nat.mul_mod,show i%2=0 by omega,zero_mul,Nat.zero_mod]
   obtain u|u:=le_or_gt j (t-i*w)
-  .rw[revAt_le u];omega
+  ·rw[revAt_le u];omega
   rw[revAt_eq_self_of_lt u];omega
 end
 section
@@ -824,12 +824,12 @@ theorem capAdd {w t:ℕ} (a:WeightedCap w t A) (b:WeightedCap w t B):
   intro i h
   rw[coeff_add] at h ⊢
   by_cases e:A.coeff i=0
-  .rw[e,zero_add] at h ⊢;exact b i h
+  ·rw[e,zero_add] at h ⊢;exact b i h
   by_cases f:B.coeff i=0
-  .rw[f,add_zero];exact a i e
+  ·rw[f,add_zero];exact a i e
   have:=a i e;have:=b i f;have:=natDegree_add_le (A.coeff i) (B.coeff i);omega
 omit [CharP K 2] in
-theorem capSum {w t:ℕ} {I:Type} (s:Finset I) (P:I-> BiPoly K) (h:∀i∈s,WeightedCap w t (P i)):
+theorem capSum {w t:ℕ} {I:Type} (s:Finset I) (P:I→ BiPoly K) (h:∀i∈s,WeightedCap w t (P i)):
   WeightedCap w t (∑i∈s,P i):=by
  induction s using Finset.induction_on with
  | empty=>intro j hj;simp at hj
@@ -838,17 +838,17 @@ theorem capSum {w t:ℕ} {I:Type} (s:Finset I) (P:I-> BiPoly K) (h:∀i∈s,Weig
   exact capAdd (h i (Finset.mem_insert_self _ _))
    (ih fun l hl=>h l (Finset.mem_insert_of_mem hl))
 omit [CharP K 2] in
-theorem capTurn {w t b P n m:ℕ} {r μ:K[X]} (md:μ.natDegree<= w) (rd:r.natDegree<= b)
-  (bw:b<= w) (nm:n<= m)
-  (ad:∀l≤ n,(A.coeff (2*l)).natDegree+2*l*(w-b)<=2*P)
-  (limit:2*P+2*m*b<= t):
+theorem capTurn {w t b P n m:ℕ} {r μ:K[X]} (md:μ.natDegree≤ w) (rd:r.natDegree≤ b)
+  (bw:b≤ w) (nm:n≤ m)
+  (ad:∀l≤ n,(A.coeff (2*l)).natDegree+2*l*(w-b)≤2*P)
+  (limit:2*P+2*m*b≤ t):
   WeightedCap w t (turn r μ n m A):=by
   apply capSum
   intro l hl i ci
-  have le:l<= n:=Nat.le_of_lt_succ (Finset.mem_range.mp hl)
+  have le:l≤ n:=Nat.le_of_lt_succ (Finset.mem_range.mp hl)
   have lm:=le.trans nm
-  rw[<-map_mul,coeff_C_mul,coeff_X_add_C_pow] at ci ⊢
-  have li:i<=2*l:=by
+  rw[←map_mul,coeff_C_mul,coeff_X_add_C_pow] at ci ⊢
+  have li:i≤2*l:=by
    by_contra! h
    rw[Nat.choose_eq_zero_of_lt h,Nat.cast_zero,mul_zero,mul_zero] at ci
    contradiction
@@ -857,7 +857,7 @@ theorem capTurn {w t b P n m:ℕ} {r μ:K[X]} (md:μ.natDegree<= w) (rd:r.natDeg
   have c:=natDegree_mul_le (p:=μ^(2*l-i)) (q:=((2*l).choose i:K[X]))
   rw[natDegree_pow] at a c
   have dz:(((2*l).choose i:K[X])).natDegree=0:=by
-   rw[<-map_natCast (C:K→+*K[X]),natDegree_C]
+   rw[←map_natCast (C:K→+*K[X]),natDegree_C]
   rw[dz,add_zero] at c
   have h:=ad l le
   have wr:=Nat.mul_le_mul_left (2*(m-l)) rd
@@ -868,7 +868,7 @@ namespace Span
 variable {q:Layout} {w H b z δ:ℕ} (a:Span q w H b z δ)
 include a in
 theorem cap (j:Fin 3) (k:Fin 2) (u:q.space K) {r μ:K[X]}
-  (md:μ.natDegree<= w) (rd:r.natDegree<= b):
+  (md:μ.natDegree≤ w) (rd:r.natDegree≤ b):
   WeightedCap w (bill q w H z δ j k) (q.pol r μ j k u):=by
   refine capTurn (A:=q.base j k u) (n:=q.n j k) md rd a.bw (by have:=q.den j k;omega) ?_ (a.caps j k).2.1
   intro l hl
@@ -879,7 +879,7 @@ theorem cap (j:Fin 3) (k:Fin 2) (u:q.space K) {r μ:K[X]}
   have b1:=q.fit j k
   have b2:=Nat.mul_le_mul_right (q.ws-2*q.D) hl
   have u:q.ws-2*q.D=w-b:=by rw[a.ws,a.de];omega
-  change _<=2*(q.P j k+1-l*(q.ws-2*q.D)-1) at d
+  change _≤2*(q.P j k+1-l*(q.ws-2*q.D)-1) at d
   rw[u] at b1 b2
   conv_rhs at d=>rw[u]
   rw[mul_assoc 2]
@@ -912,9 +912,9 @@ theorem uBTl (F:Box K M) (u:M) (y R z:E) (i:Fin 2):
   rw[vals,vals]
   simp only[e]
   fin_cases i
-  .simp only[Fin.zero_eta,Fin.val_zero,Matrix.cons_val_zero,mul_zero,pow_zero,one_mul];norm_num;ring
-  .simp only[Fin.mk_one,Fin.val_one,Matrix.cons_val_one,Matrix.cons_val_zero,mul_one];ring
-theorem Span.read (a:Span q w H b z δ) {r m:K[X]} (md:m.natDegree<= w) (rd:r.natDegree<= b)
+  ·simp only[Fin.zero_eta,Fin.val_zero,Matrix.cons_val_zero,mul_zero,pow_zero,one_mul];norm_num;ring
+  ·simp only[Fin.mk_one,Fin.val_one,Matrix.cons_val_one,Matrix.cons_val_zero,mul_one];ring
+theorem Span.read (a:Span q w H b z δ) {r m:K[X]} (md:m.natDegree≤ w) (rd:r.natDegree≤ b)
   (u:q.space K) (j:Fin 3) (k:Fin 2) (y:E):
   V(revTag w y) (core q w H z δ r m j k u)=
    ξ^(bill q w H z δ j k)*ρ (V(y) (q.pol r m j k u)):=by

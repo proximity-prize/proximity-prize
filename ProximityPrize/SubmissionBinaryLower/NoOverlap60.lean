@@ -21,20 +21,20 @@ attribute [local irreducible] Ndom
 open ucb ucZ ucK ubw
 open ucD
 namespace ubr
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I-> K} {g:Model u₀ u₁ q} {P:K-> K[X]} {Az:K-> Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 open unc uez ube
 variable (u:v.Equiv w)
-variable {B:K-> K[X]} {U V:K[X]} {W:Finset K}
+variable {B:K→ K[X]} {U V:K[X]} {W:Finset K}
 open uc3 uc3.udI uc3.udI.Ledger N47 ug2
 open ugW (zcop zmap zapply)
 local notation "L" => AlgebraicClosure K
-variable {A R:K-> K[X]} {a b c i l:K} {n:ℕ} {o:L}
+variable {A R:K→ K[X]} {a b c i l:K} {n:ℕ} {o:L}
 theorem uAtK (ea:u.umI A R a i) (eb:u.umI A R b l)
- (ok:i≠l→n+udI.ord o (p.r u.z)<=udI.ord o (dif A R i l)):
- u.det47 a b≠0→n<=udI.ord o (u.det47 a b):=by
+ (ok:i≠l→n+udI.ord o (p.r u.z)≤udI.ord o (dif A R i l)):
+ u.det47 a b≠0→n≤udI.ord o (u.det47 a b):=by
  intro nz
  obtain ⟨_,d,pa,sa⟩:=ea
  obtain ⟨_,e,pb,sb⟩:=eb
@@ -47,39 +47,39 @@ theorem uAtK (ea:u.umI A R a i) (eb:u.umI A R b l)
  rw[udI.ord_add o (mul_ne_zero u.hz.rn nz),udI.ord_add o nd] at hh
  have:=ok il
  omega
-theorem uAtM (hq:q=1\/q=2) (ea:u.umI A R a i) (eb:u.umI A R b l)
- (nn:0<n) (ok:i≠l→n<=width R v.t (excess v u.z) i l-(dif A R i l).natDegree):
- u.det47 a b≠0->(u.det47 a b).natDegree+n<=1048575+(p.r u.z).natDegree+v.t.natDegree:=by
+theorem uAtM (hq:q=1∨q=2) (ea:u.umI A R a i) (eb:u.umI A R b l)
+ (nn:0<n) (ok:i≠l→n≤width R v.t (excess v u.z) i l-(dif A R i l).natDegree):
+ u.det47 a b≠0→(u.det47 a b).natDegree+n≤1048575+(p.r u.z).natDegree+v.t.natDegree:=by
  by_cases h:a=b
- .subst b
+ ·subst b
   rw[u.uAS9,sub_self,sub_self,map_zero,zero_mul,add_zero]
   exact fun z=>False.elim (z rfl)
  exact u.uBlU hq ea eb h nn ok
 theorem uDy1 (ha:a∈u.V)
- (ab:u.det47 a b≠0->(u.det47 a b).natDegree+n<=1048575+(p.r u.z).natDegree+v.t.natDegree)
- (ac:u.det47 a c≠0->(u.det47 a c).natDegree+n<=1048575+(p.r u.z).natDegree+v.t.natDegree):
+ (ab:u.det47 a b≠0→(u.det47 a b).natDegree+n≤1048575+(p.r u.z).natDegree+v.t.natDegree)
+ (ac:u.det47 a c≠0→(u.det47 a c).natDegree+n≤1048575+(p.r u.z).natDegree+v.t.natDegree):
  (X:L[X])^n∣umM ((uhC (fun y=>y^q) w.P a b c).map N47.ι) none:=by
  apply Ledger.top60
  intro nz
  have nd:=mul_ne_zero (u.dn ha) nz
- have ub:(u.denom a*uhC (fun y=>y^q) w.P a b c).natDegree+n<=1048575+(p.r u.z).natDegree+v.t.natDegree:=by
+ have ub:(u.denom a*uhC (fun y=>y^q) w.P a b c).natDegree+n≤1048575+(p.r u.z).natDegree+v.t.natDegree:=by
   rw[u.uBPY] at nd ⊢
   by_cases z:u.det47 a b=0
-  .rw[z,mul_zero,sub_zero] at nd ⊢
+  ·rw[z,mul_zero,sub_zero] at nd ⊢
    exact (Nat.add_le_add_right (natDegree_C_mul_le _ _) _).trans (ac (right_ne_zero_of_mul nd))
   have u1:=(Nat.add_le_add_right (natDegree_C_mul_le (c^q-a^q) _) _).trans (ab z)
   by_cases t:u.det47 a c=0
-  .rw[t,mul_zero,zero_sub,natDegree_neg]
+  ·rw[t,mul_zero,zero_sub,natDegree_neg]
    exact u1
   have u2:=(Nat.add_le_add_right (natDegree_C_mul_le (b^q-a^q) _) _).trans (ac t)
   exact (Nat.add_le_add_right (natDegree_sub_le _ _) _).trans (by omega)
  rw[natDegree_mul (u.dn ha) nz,denom,natDegree_mul (u.good _ ha).rn v.tn] at ub
  rw[u.same a ha] at ub
  omega
-theorem uDyz (hq:q=1\/q=2) (ch:Chosen u g B)
+theorem uDyz (hq:q=1∨q=2) (ch:Chosen u g B)
  (ha:a∈u.V) (ne:a≠b) (nn:0<n) (rn:zmap o (p.r a)≠0)
- (ab:u.det47 a b≠0→n<=udI.ord o (u.det47 a b))
- (ac:u.det47 a c≠0→n<=udI.ord o (u.det47 a c)):
+ (ab:u.det47 a b≠0→n≤udI.ord o (u.det47 a b))
+ (ac:u.det47 a c≠0→n≤udI.ord o (u.det47 a c)):
  (X:L[X])^n∣umM ((uhC (fun y=>y^q) w.P a b c).map N47.ι) (some o):=by
  have tn:zmap o v.t≠0:=by
   have e:=((zcop _ _).mp (u.pr_cop hq ch ne)) o
@@ -90,14 +90,14 @@ theorem uDyz (hq:q=1\/q=2) (ch:Chosen u g B)
   rw[udI.ord_zero (right_ne_zero_of_mul h)] at this
   omega
  have den:zmap o (u.denom a)≠0:=by rw[denom,map_mul];exact mul_ne_zero rn tn
- have aux (x:K) (h:u.det47 a x≠0→n<=udI.ord o (u.det47 a x)):
+ have aux (x:K) (h:u.det47 a x≠0→n≤udI.ord o (u.det47 a x)):
   (X-C o)^n∣(u.det47 a x).map N47.ι:=by
   by_cases e:u.det47 a x=0
-  .simp[e]
+  ·simp[e]
   exact (le_rootMultiplicity_iff (udI.mapped e)).mp (h e)
  apply Ledger.uCDN
  intro nz
- have ht:n<=udI.ord o (u.denom a*uhC (fun y=>y^q) w.P a b c):=by
+ have ht:n≤udI.ord o (u.denom a*uhC (fun y=>y^q) w.P a b c):=by
   apply (le_rootMultiplicity_iff (udI.mapped (mul_ne_zero (u.dn ha) nz))).mpr
   rw[u.uBPY,Polynomial.map_sub,Polynomial.map_mul,Polynomial.map_mul]
   exact dvd_sub (dvd_mul_of_dvd_right (aux c ac) _) (dvd_mul_of_dvd_right (aux b ab) _)
@@ -118,17 +118,17 @@ attribute [local irreducible] Ndom
 open ucb ucZ ucK ubw
 open ucD
 namespace ubr
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I-> K} {g:Model u₀ u₁ q} {P:K-> K[X]} {Az:K-> Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 open unc uez ube
 variable (u:v.Equiv w)
-variable {B:K-> K[X]} {U V:K[X]} {W:Finset K}
+variable {B:K→ K[X]} {U V:K[X]} {W:Finset K}
 open uc3 uc3.udI uc3.udI.Ledger N47 ug2
 open ugW (zcop zmap zapply)
 local notation "L" => AlgebraicClosure K
-variable {A R:K-> K[X]} {a b c i l:K} {n:ℕ} {o:L}
+variable {A R:K→ K[X]} {a b c i l:K} {n:ℕ} {o:L}
 section
 theorem uCB2 (e:u.umI A R a i)
  {k:I} (h:k∈uff D (A i) (R i*v.t) v.t):
@@ -139,10 +139,10 @@ theorem uCB2 (e:u.umI A R a i)
  rw[ha,denom,hb,mul_assoc,eval_mul,y]
  simp only[eval_mul]
  ring
-theorem uDG8 (x:Pin f w g P Az) (hq:q=1\/q=2) (ch:Chosen u g B)
- (all:∀y∈W,u.Admit B g y) (sz:6<=W.card)
+theorem uDG8 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
+ (all:∀y∈W,u.Admit B g y) (sz:6≤W.card)
  (e:u.umI A R a i) {k:I}
- (lowk:1<=(x.d u.z u.hz.mem).D.k k)
+ (lowk:1≤(x.d u.z u.hz.mem).D.k k)
  (hit:k∈uff (x.d u.z u.hz.mem).D (A i) (R i*v.t) v.t):
  (w.P a).eval (BinaryIRSProfile.domain k)=u₀ k+a^q*u₁ k:=by
  let d:=x.d u.z u.hz.mem
@@ -151,7 +151,7 @@ theorem uDG8 (x:Pin f w g P Az) (hq:q=1\/q=2) (ch:Chosen u g B)
   rw[denom,eval_mul];exact mul_ne_zero (usH (all _ h).sn k) t
  have zn:(u.denom u.z).eval (BinaryIRSProfile.domain k)≠0:=by
   rw[denom,eval_mul];exact mul_ne_zero (usH ch.rn k) t
- have low:1<=g.k k:=by rw[<-d.orders];exact lowk
+ have low:1≤g.k k:=by rw[←d.orders];exact lowk
  have h:=u.rigid x hq (fun y h=>(all y h).mem) sz k low yn zn a
  have r':(u.denom u.z).eval (BinaryIRSProfile.domain k)*(w.P a).eval (BinaryIRSProfile.domain k)+
   (v.u u.z a).eval (BinaryIRSProfile.domain k)=
@@ -159,7 +159,7 @@ theorem uDG8 (x:Pin f w g P Az) (hq:q=1\/q=2) (ch:Chosen u g B)
   rw[numer,eval_add,eval_mul,d.received] at r
   exact r
  apply mul_left_cancel₀ zn
- rw[mul_comm _ (u₀ k+a^q*u₁ k),<-h,mul_comm _ (u₀ k+u.z^q*u₁ k),<-r',add_assoc,CharTwo.add_self_eq_zero,add_zero]
+ rw[mul_comm _ (u₀ k+a^q*u₁ k),←h,mul_comm _ (u₀ k+u.z^q*u₁ k),←r',add_assoc,CharTwo.add_self_eq_zero,add_zero]
 theorem uCWt {Y₀:Finset K} {Z₀:Finset I} {r t m h:K[X]} {s:ℕ}
  (b:Ledger Y₀ D A R r t m h s Z₀) {k:I} (reg:k∈uc3.regular D)
  (hi:i∈Y₀) (score:(b.d (some (N47.x k))).scored i [N47.y D k]):
@@ -172,28 +172,28 @@ theorem uCWt {Y₀:Finset K} {Z₀:Finset I} {r t m h:K[X]} {s:ℕ}
 end
 section
 local notation "μ" => N47.ι
-variable {M:Finset L} {Z₀:Finset I} {E H:Finset K} {G:K[X]} {ρ:K-> K}
+variable {M:Finset L} {Z₀:Finset I} {E H:Finset K} {G:K[X]} {ρ:K→ K}
 section
 theorem u14 {a:K} {k:I} (hit:(w.P a).eval (BinaryIRSProfile.domain k)=u₀ k+a^q*u₁ k):
  ((w.P a).map μ).eval (N47.x k)=μ (u₀ k)+μ (a^q)*μ (u₁ k):=by
  rw[N47.x,eval_map_apply,hit,map_add,map_mul]
-theorem uCRY (hq:q=1\/q=2) (ch:Chosen u g B)
+theorem uCRY (hq:q=1∨q=2) (ch:Chosen u g B)
  (b:Ledger H D A R (p.r u.z) v.t U G (excess v u.z) Z₀)
- (real:∀a∈E,ρ a∈H/\u.umI A R a (ρ a))
+ (real:∀a∈E,ρ a∈H∧u.umI A R a (ρ a))
  (avoid:∀a∈E,∀o∈b.uks M,zmap o (p.r a)≠0)
  (s:Option L) (k:List L) (hs:s∈places M) (hk:k∈(b.d s).d.keys):
- ∃d e:L[X],∀a∈E,(b.d s).scored (ρ a) k->
+ ∃d e:L[X],∀a∈E,(b.d s).scored (ρ a) k→
    (X:L[X])^(((b.d s).past k).card+1)∣umM ((w.P a).map μ) s-(d+C (μ (a^q))*e):=by
  have inj:Function.Injective (fun a:K=>μ (a^q)):=by
   intro a b h
   by_contra ne
   exact uAkW hq ne (N47.ι.injective h)
- let q0 a:=a∈E/\(b.d s).scored (ρ a) k
+ let q0 a:=a∈E∧(b.d s).scored (ρ a) k
  let n:=((b.d s).past k).card+1
  obtain ⟨d,e,match0⟩:=uDyx _ (fun a=>umM ((w.P a).map μ) s) q0 n inj (by
   rintro a i j ⟨ha,sa⟩ ⟨hi,si⟩ ⟨hj,sj⟩ ne
-  rw[<-uDyy (fun y=>y^q) w.P]
-  have step (l:K) (sl:(b.d s).scored (ρ l) k):n<=(b.d s).cnt (ρ a) (ρ l):=
+  rw[←uDyy (fun y=>y^q) w.P]
+  have step (l:K) (sl:(b.d s).scored (ρ l) k):n≤(b.d s).cnt (ρ a) (ρ l):=
    (b.d s).past_cnt hk sa sl
   have ra:=real a ha
   have ri:=real i hi
@@ -202,65 +202,65 @@ theorem uCRY (hq:q=1\/q=2) (ch:Chosen u g B)
   cases s with
   | none=>
    apply u.uDy1 ra.2.1
-   .exact u.uAtM hq ra.2 ri.2 nn (fun h=>(step i si).trans (b.inp _ ra.1 _ ri.1 h))
+   ·exact u.uAtM hq ra.2 ri.2 nn (fun h=>(step i si).trans (b.inp _ ra.1 _ ri.1 h))
    exact u.uAtM hq ra.2 rj.2 nn (fun h=>(step j sj).trans (b.inp _ ra.1 _ rj.1 h))
   | some o=>
    have hm:o∈M:=by simpa [places] using hs
    have rn:=avoid a ha o (Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hm,k,hk⟩))
    have on (j:K) (hj:j∈H) (h:ρ a≠j):
-    (b.d (some o)).cnt (ρ a) j+udI.ord o (p.r u.z)<=udI.ord o (dif A R (ρ a) j):=by
+    (b.d (some o)).cnt (ρ a) j+udI.ord o (p.r u.z)≤udI.ord o (dif A R (ρ a) j):=by
     by_cases grid:o∈Finset.univ.image N47.x
-    .obtain ⟨k,_,rfl⟩:=Finset.mem_image.mp grid
+    ·obtain ⟨k,_,rfl⟩:=Finset.mem_image.mp grid
      exact b.atp k _ ra.1 _ hj h
     exact (b.out _ grid).2.2 _ ra.1 _ hj h
    apply u.uDyz hq ch ra.2.1 ne nn rn
-   .exact u.uAtK ra.2 ri.2 (fun h=>(Nat.add_le_add_right (step i si) _).trans (on _ ri.1 h))
+   ·exact u.uAtK ra.2 ri.2 (fun h=>(Nat.add_le_add_right (step i si) _).trans (on _ ri.1 h))
    exact u.uAtK ra.2 rj.2 (fun h=>(Nat.add_le_add_right (step j sj) _).trans (on _ rj.1 h)))
  exact ⟨d,e,fun a ha sa=>match0 _ ⟨ha,sa⟩⟩
 end
 section
 def uAVM (D:ubN) (t:K[X]) (k:I):Prop:=
- D.k k=2\/(t.eval (BinaryIRSProfile.domain k)≠0/\(D.k k=1\/D.k k=3))
-theorem u5D (x:Pin f w g P Az) (hq:q=1\/q=2) (ch:Chosen u g B)
- (all:∀y∈W,u.Admit B g y) (sz:6<=W.card)
+ D.k k=2∨(t.eval (BinaryIRSProfile.domain k)≠0∧(D.k k=1∨D.k k=3))
+theorem u5D (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
+ (all:∀y∈W,u.Admit B g y) (sz:6≤W.card)
  (b:Ledger H (x.d u.z u.hz.mem).D A R (p.r u.z) v.t U G (excess v u.z) Z₀)
- (real:∀a∈E,ρ a∈H/\u.umI A R a (ρ a))
+ (real:∀a∈E,ρ a∈H∧u.umI A R a (ρ a))
  (avoid:∀a∈E,∀o∈b.uks M,zmap o (p.r a)≠0):
- ∃d e:Option L->List L-> L[X],
-  (∀k:I,uAVM (x.d u.z u.hz.mem).D v.t k ->
-    d (some (N47.x k)) [N47.y (x.d u.z u.hz.mem).D k]=C (μ (u₀ k)) /\
-    e (some (N47.x k)) [N47.y (x.d u.z u.hz.mem).D k]=C (μ (u₁ k))) /\
+ ∃d e:Option L→List L→ L[X],
+  (∀k:I,uAVM (x.d u.z u.hz.mem).D v.t k →
+    d (some (N47.x k)) [N47.y (x.d u.z u.hz.mem).D k]=C (μ (u₀ k)) ∧
+    e (some (N47.x k)) [N47.y (x.d u.z u.hz.mem).D k]=C (μ (u₁ k))) ∧
   ∀a∈E,b.uAni d e M (ρ a) (μ (a^q)) ((w.P a).map μ):=by
  let D:=(x.d u.z u.hz.mem).D
  have loc (s:Option L) (k:List L):
-  ∃d e:L[X],(∀j:I,uAVM D v.t j→s=some (N47.x j)->k=[N47.y D j]->
-    d=C (μ (u₀ j))/\e=C (μ (u₁ j))) /\
-    (s∈places M->k∈(b.d s).d.keys->∀a∈E,(b.d s).scored (ρ a) k->
+  ∃d e:L[X],(∀j:I,uAVM D v.t j→s=some (N47.x j)→k=[N47.y D j]→
+    d=C (μ (u₀ j))∧e=C (μ (u₁ j))) ∧
+    (s∈places M→k∈(b.d s).d.keys→∀a∈E,(b.d s).scored (ρ a) k→
      (X:L[X])^(((b.d s).past k).card+1)∣umM ((w.P a).map μ) s-(d+C (μ (a^q))*e)):=by
-  by_cases m:∃j:I,uAVM D v.t j/\s=some (N47.x j)/\k=[N47.y D j]
-  .obtain ⟨j,hj,rfl,rfl⟩:=m
+  by_cases m:∃j:I,uAVM D v.t j∧s=some (N47.x j)∧k=[N47.y D j]
+  ·obtain ⟨j,hj,rfl,rfl⟩:=m
    refine ⟨C (μ (u₀ j)),C (μ (u₁ j)),?_,?_⟩
-   .intro l _ eq _
+   ·intro l _ eq _
     have:=x_inj (Option.some.inj eq)
     subst l
     exact ⟨rfl,rfl⟩
    intro _ _ a ha score
    have fit:j∈uff D (A (ρ a)) (R (ρ a)*v.t) v.t:=by
     rcases hj with h2|⟨ht,h1|h3⟩
-    .exact uCWt b (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h2⟩) (real a ha).1 score
-    .exact ((b.mark13 j ht).2 h1).2.2 _ (real a ha).1 score
-    .exact ((b.mark13 j ht).1 h3).2.2 _ (real a ha).1 score
-   have lowk:1<=D.k j:=by rcases hj with h2|⟨_,h1|h3⟩<;>omega
+    ·exact uCWt b (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h2⟩) (real a ha).1 score
+    ·exact ((b.mark13 j ht).2 h1).2.2 _ (real a ha).1 score
+    ·exact ((b.mark13 j ht).1 h3).2.2 _ (real a ha).1 score
+   have lowk:1≤D.k j:=by rcases hj with h2|⟨_,h1|h3⟩<;>omega
    have ht:=u.uDG8 x hq ch all sz (real a ha).2 lowk fit
    rw[uc7.uoA,Finset.card_empty,pow_one,X_dvd_iff,coeff_zero_eq_eval_zero,
      eval_sub,umM,taylor_eval,zero_add,u14 ht]
    simp
   have off (d e:L[X]):
-   ∀j:I,uAVM D v.t j→s=some (N47.x j)->k=[N47.y D j]->
-    d=C (μ (u₀ j))/\e=C (μ (u₁ j)):=
+   ∀j:I,uAVM D v.t j→s=some (N47.x j)→k=[N47.y D j]→
+    d=C (μ (u₀ j))∧e=C (μ (u₁ j)):=
    fun j hj hs hk=>False.elim (m ⟨j,hj,hs,hk⟩)
-  by_cases ok:s∈places M/\k∈(b.d s).d.keys
-  .obtain ⟨d,e,p⟩:=u.uCRY hq ch b real avoid s k ok.1 ok.2
+  by_cases ok:s∈places M∧k∈(b.d s).d.keys
+  ·obtain ⟨d,e,p⟩:=u.uCRY hq ch b real avoid s k ok.1 ok.2
    exact ⟨d,e,off _ _,fun _ _=>p⟩
   exact ⟨0,0,off _ _,fun hs hk=>False.elim (ok ⟨hs,hk⟩)⟩
  choose d e mark cert using loc
@@ -283,19 +283,19 @@ attribute [local irreducible] Ndom
 open ucb ucZ ucK ubw
 open ucD
 namespace ubr
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I-> K} {g:Model u₀ u₁ q} {P:K-> K[X]} {Az:K-> Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 open unc uez ube
 variable (u:v.Equiv w)
-variable {B:K-> K[X]} {U V:K[X]} {W:Finset K}
+variable {B:K→ K[X]} {U V:K[X]} {W:Finset K}
 open uc3 uc3.udI uc3.udI.Ledger N47 ug2
 open ugW (zcop zmap zapply)
 local notation "L" => AlgebraicClosure K
-variable {A R:K-> K[X]} {a b c i l:K} {n:ℕ} {o:L}
+variable {A R:K→ K[X]} {a b c i l:K} {n:ℕ} {o:L}
 local notation "μ" => N47.ι
-variable {M:Finset L} {Z₀:Finset I} {E H:Finset K} {G:K[X]} {ρ:K-> K}
+variable {M:Finset L} {Z₀:Finset I} {E H:Finset K} {G:K[X]} {ρ:K→ K}
 theorem uD2O {z:K} {A:K[X]} {T:Finset I} (d:NativeAt g z A T) (i:I)
  (zero:d.D.k i=0):¬upD.val d.D i (d.D.y i):=by
  intro e
@@ -314,7 +314,7 @@ theorem uD2O {z:K} {A:K[X]} {T:Finset I} (d:NativeAt g z A T) (i:I)
    rw[eval_comp,eval_add,eval_C,eval_X,add_zero]
    have g:=(Polynomial.eval_map_apply (f:=compRingHom (C a+X)) (p:=F) (C b)).symm
    simpa only [coe_compRingHom,C_comp] using g
-  rw[<-v,coeff_zero_eq_eval_zero,eval_comp,eval_add,eval_C,eval_X,add_zero,upD.evalbi,eval_C,h]
+  rw[←v,coeff_zero_eq_eval_zero,eval_comp,eval_add,eval_C,eval_X,add_zero,upD.evalbi,eval_C,h]
  exact no.elim (fun n=>n (ok _ e.1)) (fun n=>n (ok _ e.2))
 theorem uCC1 (D:ubN) (i:I) (P Q:K[X]) (c:K)
  (n:Q.eval (BinaryIRSProfile.domain i)≠0)
@@ -345,7 +345,7 @@ theorem uCC1 (D:ubN) (i:I) (P Q:K[X]) (c:K)
 def u3o (x:Pin f w g P Az) (i:I) (z c:K):Prop:=
  (u.denom z).eval (BinaryIRSProfile.domain i)*c+(v.u u.z z).eval (BinaryIRSProfile.domain i)=
  (u₀ i+z^q*u₁ i)*(u.denom u.z).eval (BinaryIRSProfile.domain i)
-theorem uAl3 (x:Pin f w g P Az) (hq:q=1\/q=2) (i:I) (zn:(u.denom u.z).eval (BinaryIRSProfile.domain i)≠0)
+theorem uAl3 (x:Pin f w g P Az) (hq:q=1∨q=2) (i:I) (zn:(u.denom u.z).eval (BinaryIRSProfile.domain i)≠0)
  (ha:u.u3o x i a c) (hb:u.u3o x i b c) (ne:a≠b):
  c=(x.d u.z u.hz.mem).D.y i:=by
  let k:=BinaryIRSProfile.domain i
@@ -353,7 +353,7 @@ theorem uAl3 (x:Pin f w g P Az) (hq:q=1\/q=2) (i:I) (zn:(u.denom u.z).eval (Bina
  let B:=p.r₁.eval k*v.t.eval k*c+v.V.eval k-u₁ i*(u.denom u.z).eval k
  have id0 (t:K):u.u3o x i t c↔A+t^q*B=0:=by
   unfold u3o
-  rw[<-sub_eq_zero]
+  rw[←sub_eq_zero]
   apply iff_of_eq
   apply congrArg (·=(0:K))
   unfold A B

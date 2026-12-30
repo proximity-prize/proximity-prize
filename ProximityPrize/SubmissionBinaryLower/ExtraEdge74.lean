@@ -488,9 +488,9 @@ theorem uCCa {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  (have h:=_d72 ac u6v 1 256 (by omega) (uB85 (by omega)) (by decide) le_rfl;unfold u6v at h;push_cast at h);linear_combination h+(26)*fee
 
 theorem uCCX {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=256 ∧ 4096≤y)) :
+ (ac:EdgeLedger70 x h H y m db dp fund) (hh:H=256) :
  70564*db+62376*dp≤8188*(x 10/2)+54188*uDegree x-62376*yDegree x-36846*qDegree x+81699*(x 4+x 5)-124752*x 6-1572096*(1)+18423*((x 18-x 19)/2+yDegree x/4)+4094*((6*(x 18-x 19)+yDegree x)/8) := by
- (have hh₀:=ac.hh;have yd:=ac.yd;have fee:=(Int.cast_le (R:=ℚ)).mpr ac.mass;push_cast at fee;obtain ⟨hh,_⟩:=row)
+ have hh₀:=ac.hh
  (have h:=_d72 ac u6s 0 64 (by omega) (uB82 (by omega)) (by decide) le_rfl;unfold u6s at h;push_cast at h);linear_combination h
 
 end ProximityPrize.SubmissionBinaryLower.T60

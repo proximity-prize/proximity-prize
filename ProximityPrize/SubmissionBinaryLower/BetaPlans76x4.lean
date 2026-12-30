@@ -1,15 +1,18 @@
 import ProximityPrize.SubmissionBinaryLower.BetaPlans76x3
 import ProximityPrize.SubmissionBinaryLower.BetaReceiptEarlyOther76
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
+import ProximityPrize.SubmissionBinaryLower.BPSplitDeep78
+import ProximityPrize.SubmissionBinaryLower.CrossPrelude76
+
 set_option Elab.async false
 set_option linter.all false
 set_option maxHeartbeats 12500000
 set_option maxRecDepth 7000
+
 namespace ProximityPrize.SubmissionBinaryLower
 noncomputable section
 set_option maxHeartbeats 70000000
 set_option maxRecDepth 8000
-private theorem _qLB {a b:Int} (h:b < a -> False) : a <= b := Int.not_lt.mp h
 private abbrev _k:=FQ.E.k
 private abbrev _a:=FQ.E.add
 private abbrev _s:=FQ.E.sub
@@ -99,7 +102,7 @@ private abbrev _r0:FQ.R:=(_l (_k 0) (_a (_s (_a (_s (_a (_m 8 _v1) (_m 20 _v3)) 
 private abbrev _r1:FQ.R:=(_l (_k 0) (_s (_a (_a (_a _v10 (_s (_a (_a _v1 _v2) _v3) (_m 2 _v0))) _v5) (_k 1)) (_s (_a _v5 (_m 4 _v0)) _v2)))
 private abbrev _r2:FQ.R:=(_l (_k 1) _v5)
 private abbrev _r3:FQ.R:=(_l (_k 0) (_a (_a (_s (_s (_a (_m 8 _v1) (_m 20 _v3)) (_m 8 _v0)) (_m 4 _v1)) (_m 4 _v4)) (_k 12)))
-private abbrev _r4:FQ.R:=(_l (_a (_a (_m 1000000 _v5) (_m 2284487 _v20)) (_m 1142110 _v15)) (_a (_a (_m 1125920 _v19) (_m 108072 _v21)) (_k 284553999999)))
+private abbrev _r4:FQ.R:=(_l (_a (_a (_m 1000000 _v5) (_m 2284487 _v20)) (_m 1142110 _v15)) (_a (_a (_m 1125920 _v19) (_m 108072 _v21)) (_k 284992999999)))
 private abbrev _r5:FQ.R:=(_t _v14 (_k 0))
 private abbrev _r6:FQ.R:=(_l (_k 0) (_s (_a (_a (_a (_m 2 _v10) (_m 2 (_s (_a (_a _v1 _v2) _v3) (_m 2 _v0)))) (_m 2 _v5)) (_k 3)) (_a (_m 3 _v1) (_k 1))))
 private abbrev _r7:FQ.R:=(_l (_k 0) (_s (_k (-1)) (_a (_s (_a (_a (_a (_a (_s (_a (_a (_m 316136 (_s (_a (_m 8 _v1) (_m 20 _v3)) (_m 8 _v0))) (_m 1470912 _v4)) (_m 314511 _v2)) (_m 1480734 _v0)) (_m 13000 _v7)) (_m 1562000 _v10)) (_m 56791 _v9)) (_m 224671 _v8)) (_m 979588 _v6)) (_k 6291243))))
@@ -352,31 +355,33 @@ end
 end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower.ufn.J60
 open ubQ.Jet60
-private theorem _bfZ0 (x : ℤ) : 0 <= x - x /\ 0 <= -(x - x) := by omega
-private theorem _bfF0 (a ρ τ : ℤ) : 0 <= (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ /\ 0 <= -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ) := by omega
-private theorem _bfF1 (a y ρ τ : ℤ) : 0 <= (a+y+ρ-2*τ)-a-y-ρ+2*τ /\ 0 <= -((a+y+ρ-2*τ)-a-y-ρ+2*τ) := by omega
-private theorem _bfF2 (a ρ τ : ℤ) : 0 <= (8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ) /\ 0 <= -((8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)) := by omega
-private theorem _bfF3 (a : ℤ) : 0 <= (a%2)-a+2*(a/2) /\ 0 <= -((a%2)-a+2*(a/2)) := by omega
-private theorem _bfF4 (a : ℤ) : 0 <= (a%2) /\ 0 <= 1-(a%2) := by omega
-private theorem _bfF5 {a : ℤ} (h : 0 <= a) : 0 <= a-(a%2) := by omega
-private theorem _bfDiv2 (x : ℤ) : 0 <= x-2*(x/2) /\ 0 <= 1-x+2*(x/2) := by omega
-private theorem _bfDvd2 {x : ℤ} (h : (2:ℤ) ∣ x) : 0 <= x-2*(x/2) /\ 0 <= -(x-2*(x/2)) := by omega
-private theorem _bfDvd2' {x : ℤ} (h : (2:ℤ) ∣ x) : 0 <= x-2*(x/2) /\ 0 <= 2*(x/2)-x := by omega
-private theorem _bfDiv4 (x : ℤ) : 0 <= (x/2)-2*(x/4) /\ 0 <= 1-(x/2)+2*(x/4) := by omega
-private theorem _bfEq0 {x y : ℤ} (h : x = y) : 0 <= x-y /\ 0 <= -(x-y) := by omega
-private theorem _bfEq0' {a H y t : ℤ} (h : 2*t = a+H+y) : 0 <= 2*t-a-H-y /\ 0 <= a+H+y-2*t := by omega
-private theorem _bfQ10 (τ : ℤ) : 0 <= (ucQ76 1 τ) := by unfold ucQ76 ucQ; split_ifs <;> omega
-private theorem _bfQ11 (τ : ℤ) : 0 <= (ucQ76 1 τ)-τ+1 := by unfold ucQ76 ucQ; split_ifs <;> omega
-private theorem _bfQ12 {τ : ℤ} (h : 0 <= τ) : 0 <= 1-τ \/ 0 <= τ-3 \/ 0 <= (ucQ76 1 τ)-τ := by unfold ucQ76 ucQ; split_ifs <;> omega
-private theorem _bfQ20 (τ : ℤ) : 0 <= (ucQ76 2 τ) := by unfold ucQ76 ucQ; split_ifs <;> omega
-private theorem _bfQ21 (τ : ℤ) : 0 <= (ucQ76 2 τ)-τ+2 := by unfold ucQ76 ucQ; split_ifs <;> omega
-private theorem _bfQ23 (τ : ℤ) : 0 <= 3-τ \/ 0 <= τ-5 \/ 0 <= (ucQ76 2 τ)-τ := by unfold ucQ76 ucQ; split_ifs <;> omega
-private theorem _bfQ27 (τ : ℤ) : 0 <= 7-τ \/ 0 <= τ-9 \/ 0 <= (ucQ76 2 τ)-τ := by unfold ucQ76 ucQ; split_ifs <;> omega
+
+private theorem _bfZ0 (x : ℤ) : 0 ≤ x - x ∧ 0 ≤ -(x - x) := by omega
+private theorem _bfF0 (a ρ τ : ℤ) : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ ∧ 0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ) := by omega
+private theorem _bfF1 (a y ρ τ : ℤ) : 0 ≤ (a+y+ρ-2*τ)-a-y-ρ+2*τ ∧ 0 ≤ -((a+y+ρ-2*τ)-a-y-ρ+2*τ) := by omega
+private theorem _bfF2 (a ρ τ : ℤ) : 0 ≤ (8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ) ∧ 0 ≤ -((8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)) := by omega
+private theorem _bfF3 (a : ℤ) : 0 ≤ (a%2)-a+2*(a/2) ∧ 0 ≤ -((a%2)-a+2*(a/2)) := by omega
+private theorem _bfF4 (a : ℤ) : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
+private theorem _bfF5 {a : ℤ} (h : 0 ≤ a) : 0 ≤ a-(a%2) := by omega
+private theorem _bfDiv2 (x : ℤ) : 0 ≤ x-2*(x/2) ∧ 0 ≤ 1-x+2*(x/2) := by omega
+private theorem _bfDvd2 {x : ℤ} (h : (2:ℤ) ∣ x) : 0 ≤ x-2*(x/2) ∧ 0 ≤ -(x-2*(x/2)) := by omega
+private theorem _bfDvd2' {x : ℤ} (h : (2:ℤ) ∣ x) : 0 ≤ x-2*(x/2) ∧ 0 ≤ 2*(x/2)-x := by omega
+private theorem _bfDiv4 (x : ℤ) : 0 ≤ (x/2)-2*(x/4) ∧ 0 ≤ 1-(x/2)+2*(x/4) := by omega
+private theorem _bfEq0 {x y : ℤ} (h : x = y) : 0 ≤ x-y ∧ 0 ≤ -(x-y) := by omega
+private theorem _bfEq0' {a H y t : ℤ} (h : 2*t = a+H+y) : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by omega
+private theorem _bfQ10 (τ : ℤ) : 0 ≤ (ucQ76 1 τ) := by unfold ucQ76 ucQ; split_ifs <;> omega
+private theorem _bfQ11 (τ : ℤ) : 0 ≤ (ucQ76 1 τ)-τ+1 := by unfold ucQ76 ucQ; split_ifs <;> omega
+private theorem _bfQ12 {τ : ℤ} (h : 0 ≤ τ) : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ (ucQ76 1 τ)-τ := by unfold ucQ76 ucQ; split_ifs <;> omega
+private theorem _bfQ20 (τ : ℤ) : 0 ≤ (ucQ76 2 τ) := by unfold ucQ76 ucQ; split_ifs <;> omega
+private theorem _bfQ21 (τ : ℤ) : 0 ≤ (ucQ76 2 τ)-τ+2 := by unfold ucQ76 ucQ; split_ifs <;> omega
+private theorem _bfQ23 (τ : ℤ) : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ76 2 τ)-τ := by unfold ucQ76 ucQ; split_ifs <;> omega
+private theorem _bfQ27 (τ : ℤ) : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ76 2 τ)-τ := by unfold ucQ76 ucQ; split_ifs <;> omega
+
 def rateTwoDeepTrade76 : Rate:=⟨6226243,2964490,3936928,933588,76791,348376,244671⟩
 private theorem uDJWTrade76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 <= j) :
- 0  <=  217832*((8*a+20*ρ-8*τ))+2257344*(H)-255312*(y)-2257169*(τ)+2906816*((ucQ76 2 τ))+76791*(i)+244671*(m)-933588*((a%2))+2964490:=by
+ (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
+ 0  ≤  217832*((8*a+20*ρ-8*τ))+2257344*(H)-255312*(y)-2257169*(τ)+2906816*((ucQ76 2 τ))+76791*(i)+244671*(m)-933588*((a%2))+2964490:=by
  let _E:List Int:=[τ,a,y,ρ,H,t,a % 2,ucQ76 2 τ,m,i,0,τ / 2,t / 2,a / 2,(a + y + ρ - 2 * τ) / 2,0,0,0,0,0,0,0,(a + y + ρ - 2 * τ + t) / 2,(a + y + ρ - 2 * τ + t) / 4]
  have ha:=s.ha
  have ht:=s.ht
@@ -397,242 +402,243 @@ private theorem uDJWTrade76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f3 := _bfF3 a
  have f4 := _bfF4 a
  have f5 := _bfF5 ha
- have f6 : 0 <= 2*t-a-H-y /\ 0 <= -(2*t-a-H-y) := by clear * - tt0;omega
- have f7 : 0 <= a := ha
- have f8 : 0 <= τ := ht
- have f9 : 0 <= i := hn
- have f10 : 0 <= m := mn
- have f11 : 0 <= τ-2*(τ/2) /\ 0 <= -(τ-2*(τ/2)) := by clear * - dv;omega
- have f13 : 0 <= H+1 := by clear * - mh;omega
- have f14 : 0 <= (8*a+20*ρ-8*τ)+8 := by clear * - d;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := ha
+ have f8 : 0 ≤ τ := ht
+ have f9 : 0 ≤ i := hn
+ have f10 : 0 ≤ m := mn
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
+ have f13 : 0 ≤ H+1 := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)+8 := by clear * - d;omega
  have f15 := _bfQ20 τ
  have f16 := _bfQ21 τ
  have f17 := _bfQ23 τ
  have f18 := _bfQ27 τ
- have f19 : 0 <= y /\ 0 <= 1-y := by clear * - hy;split_ifs at hy <;> omega
- have f20 : 0 <= -τ /\ 0 <= -y \/ 0 <= τ-1 /\ 0 <= y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f21 : 0 <= -τ \/ 0 <= (8*a+20*ρ-8*τ)+4*H-4*a+12 \/ 0 <= (8*a+20*ρ-8*τ)-a-16*τ-3*H+11 \/ 0 <= (8*a+20*ρ-8*τ)-3*a-32*τ+15 := by clear * - hp;omega
- have f22 : 0 <= τ-1 \/ 0 <= (8*a+20*ρ-8*τ)-a+11 := by clear * - pol;omega
- have f26 : 0 <= (8*a+20*ρ-8*τ)+7 \/ 0 <= H-a-1 /\ 0 <= τ-1 := by clear * - d pos;omega
- have f31 : 0 <= (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) /\ 0 <= -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
- have f32 : 0 <= t-2*(t/2) /\ 0 <= -(t-2*(t/2)) := by clear * - te;omega
- have f33 : 0 <= ((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2) /\ 0 <= 1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2) := by clear * -; omega
+ have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
+ have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
+ have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+12 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+11 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+15 := by clear * - hp;omega
+ have f22 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+11 := by clear * - pol;omega
+ have f26 : 0 ≤ (8*a+20*ρ-8*τ)+7 ∨ 0 ≤ H-a-1 ∧ 0 ≤ τ-1 := by clear * - d pos;omega
+ have f31 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
+ have f32 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - te;omega
+ have f33 : 0 ≤ ((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2) ∧ 0 ≤ 1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2) := by clear * -; omega
  have f34 := _bfZ0 ((a+y+ρ-2*τ+t)/2)
  have f35 := _bfDiv4 (a+y+ρ-2*τ+t)
  have f38 := _bfZ0 (4*a+3*y+4*ρ+1)
  have f39 := _bfZ0 (t+4*τ-y)
  have f40 := _bfZ0 (t+4*τ-y+(a+y+ρ-2*τ))
- have f42 : 0 <= -τ \/ 0 <= -t-1 \/ 0 <= 1-a-ρ-6*τ \/ 0 <= -(4*a+3*y+4*ρ+1)-1 \/ 0 <= -(t+4*τ-y)-1 \/ 0 <= -(t+4*τ-y+(a+y+ρ-2*τ))-1 \/ 0 <= (a+y+ρ-2*τ)+t \/ 0 <= 2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t := by
+ have f42 : 0 ≤ -τ ∨ 0 ≤ -t-1 ∨ 0 ≤ 1-a-ρ-6*τ ∨ 0 ≤ -(4*a+3*y+4*ρ+1)-1 ∨ 0 ≤ -(t+4*τ-y)-1 ∨ 0 ≤ -(t+4*τ-y+(a+y+ρ-2*τ))-1 ∨ 0 ≤ (a+y+ρ-2*τ)+t ∨ 0 ≤ 2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t := by
   clear * - info lev ha;by_cases eq:uiu a ρ τ y t
-  .have law:=(info.law eq).parity.2
+  ·have law:=(info.law eq).parity.2
    simp only[zz,root1] at law
    omega
   unfold uiu ufA at eq
   omega
- have f43 : 0 <= -τ \/ 0 <= -t-1 \/ 0 <= 1-a-ρ-6*τ \/ 0 <= -(4*a+3*y+4*ρ+1)-1 \/ 0 <= -(t+4*τ-y)-1 \/ 0 <= -(t+4*τ-y+(a+y+ρ-2*τ))-1 \/ 0 <= ((a+y+ρ-2*τ+t)/2) \/ 0 <= 2*((a+y+ρ-2*τ+t)/4)-((a+y+ρ-2*τ+t)/2) := by
+ have f43 : 0 ≤ -τ ∨ 0 ≤ -t-1 ∨ 0 ≤ 1-a-ρ-6*τ ∨ 0 ≤ -(4*a+3*y+4*ρ+1)-1 ∨ 0 ≤ -(t+4*τ-y)-1 ∨ 0 ≤ -(t+4*τ-y+(a+y+ρ-2*τ))-1 ∨ 0 ≤ ((a+y+ρ-2*τ+t)/2) ∨ 0 ≤ 2*((a+y+ρ-2*τ+t)/4)-((a+y+ρ-2*τ+t)/2) := by
   clear * - info lev ha;by_cases eq:uiu a ρ τ y t
-  .have law:=(info.law eq).shifted lev |>.1
+  ·have law:=(info.law eq).shifted lev |>.1
    simp only[zz,root1] at law
    omega
   unfold uiu ufA at eq
   omega
- have f97 : 0 <= 1-τ \/ 0 <= τ-3 \/ 0 <= 1-t \/ 0 <= t-3 \/ 0 <= 3-a-y \/ 0 <= a+y-5 \/ 0 <= ρ-1 \/ 0 <= -ρ-1 \/ 0 <= -y-1 \/ 0 <= y-2 := by have q0:=info.jet74 lev; clear * - q0; by_contra! bad; apply q0 <;> omega
+ have f97 : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ 1-t ∨ 0 ≤ t-3 ∨ 0 ≤ 3-a-y ∨ 0 ≤ a+y-5 ∨ 0 ≤ ρ-1 ∨ 0 ≤ -ρ-1 ∨ 0 ≤ -y-1 ∨ 0 ≤ y-2 := by have q0:=info.jet74 lev; clear * - q0; by_contra! bad; apply q0 <;> omega
  have f98 := _bfQ20 τ
- have f110 : 0 <= τ-2*(τ/2) /\ 0 <= 2*(τ/2)-τ := by clear * - dv; omega
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
  have f111 := _bfEq0' s.intt
- have f112 : 0 <= τ := by exact s.ht
- have f113 : 0 <= (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) /\ 0 <= 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
- have f114 : 0 <= t-2*(t/2) /\ 0 <= 2*(t/2)-t := by have xx:=info.floor.secondEven lev;clear * - xx;omega
+ have f112 : 0 ≤ τ := by exact s.ht
+ have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
+ have f114 : 0 ≤ t-2*(t/2) ∧ 0 ≤ 2*(t/2)-t := by have xx:=info.floor.secondEven lev;clear * - xx;omega
  have f104 := _bfQ23 τ
  have f108 := _bfQ27 τ
  by_contra! bad64
- have bad : 0 <= -1-(217832*((8*a+20*ρ-8*τ))+2257344*(H)-255312*(y)-2257169*(τ)+2906816*((ucQ76 2 τ))+76791*(i)+244671*(m)-933588*((a%2))+2964490) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(217832*((8*a+20*ρ-8*τ))+2257344*(H)-255312*(y)-2257169*(τ)+2906816*((ucQ76 2 τ))+76791*(i)+244671*(m)-933588*((a%2))+2964490) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge t 0
- .exact _c0 _E 0 f13 f19.1 f6.1 f7 hh0
- .obtain f20|f20:=f20
-  .obtain f26|f26:=f26
-   .obtain hh3|hh3:=lt_or_ge ρ 0
-    .obtain hh4|hh4:=lt_or_ge a 2
-     .exact _c0 _E 1 f26 f8 hh3 hh4
-     .obtain hh5|hh5:=lt_or_ge t 1
-      .exact _c0 _E 2 f13 f19.1 f6.1 hh4 hh5
-      .obtain hh6|hh6:=lt_or_ge (t/2) 1
-       .exact _c0 _E 3 f32.2 hh5 hh6
-       .obtain f22|f22:=f22
-        .exact _c0 _E 4 f20.1 f22
-        .obtain hh8|hh8:=lt_or_ge ((a+y+ρ-2*τ+t)/2) 2
-         .exact _c0 _E 5 bad f10 f15 f19.1 f20.1 f26 f32.1 f33.2 f4.2 f6.2 f9 hh6 hh8
-         .obtain hh9|hh9:=lt_or_ge ((a+y+ρ-2*τ+t)/4) 1
-          .exact _c0 _E 6 f35.2 hh8 hh9
-          .obtain hh10|hh10:=lt_or_ge (a/2) 2
-           .exact _c0 _E 7 bad f10 f15 f20.1 f20.2 f26 f3.1 f32.1 f4.2 f6.2 f9 hh10 hh6
-           .obtain hh11|hh11:=lt_or_ge a 5
-            .exact _c0 _E 8 bad f10 f15 f20.1 f20.2 f26 f3.2 f32.1 f6.2 f9 hh10 hh11 hh6
-            .obtain hh12|hh12:=lt_or_ge ((a+y+ρ-2*τ)/2) 2
-             .exact _c0 _E 9 f19.1 f20.1 f26 f31.2 hh11 hh12
-             .obtain hh13|hh13:=lt_or_ge ρ (-2)
-              .obtain hh14|hh14:=lt_or_ge (a/2) 4
-               .obtain hh15|hh15:=lt_or_ge (t/2) 2
-                .exact _c0 _E 10 f13 f31.1 f32.2 f6.1 f8 hh12 hh13 hh15
-                .exact _c0 _E 11 bad f10 f15 f20.2 f3.1 f31.1 f32.1 f4.2 f6.2 f8 f9 hh12 hh14 hh15
-               .obtain hh15|hh15:=lt_or_ge t 4
-                .exact _c0 _E 12 f13 f19.1 f3.2 f4.1 f6.1 hh14 hh15
-                .obtain hh16|hh16:=lt_or_ge ((a+y+ρ-2*τ+t)/4) 2
-                 .exact _c0 _E 13 bad f10 f15 f19.1 f20.1 f26 f3.2 f33.2 f35.2 f6.2 f9 hh14 hh15 hh16
-                 .obtain hh17|hh17:=lt_or_ge (2*a+5*ρ-2*τ) 0
-                  .exact _c0 _E 14 bad f10 f15 f20.1 f20.2 f22 f3.2 f6.2 f9 hh14 hh15 hh17
-                  .obtain hh18|hh18:=lt_or_ge (t/2) 3
-                   .obtain hh19|hh19:=lt_or_ge ρ (-3)
-                    .exact _c0 _E 15 f13 f19.1 f26 f32.2 f6.1 f8 hh18 hh19
-                    .exact _c0 _E 16 bad f10 f13 f15 f20.1 f20.2 f3.2 f4.1 f9 hh14 hh19
-                   .exact _c0 _E 17 bad f10 f13 f15 f20.1 f20.2 f22 f32.1 f4.2 f6.2 f9 hh18
-              .exact _c0 _E 18 bad f10 f13 f15 f20.1 f20.2 f31.1 f4.2 f9 hh12 hh13
-    .exact _c0 _E 19 bad f10 f13 f15 f20.1 f20.2 f5 f7 f9 hh3
-   .exact _c0 _E 4 f20.1 f26.2
-  .obtain f26|f26:=f26
-   .obtain hh3|hh3:=lt_or_ge (τ/2) 1
-    .exact _c0 _E 20 f11.2 f20.1 hh3
-    .obtain hh4|hh4:=lt_or_ge ρ 1
-     .obtain f21|f21|f21|f21:=f21
-      .exact _c0 _E 21 f20.1 f21
-      .obtain hh6|hh6:=lt_or_ge (t/2) 1
-       .exact _c0 _E 22 f11.1 f13 f20.2 f26 f32.2 f6.1 hh3 hh4 hh6
-       .obtain hh7|hh7:=lt_or_ge (2*a+5*ρ-2*τ) (-1)
-        .exact _c0 _E 23 f26 hh7
-        .obtain hh8|hh8:=lt_or_ge a 2
-         .exact _c0 _E 24 f11.1 f26 hh3 hh4 hh8
-         .obtain hh9|hh9:=lt_or_ge (a/2) 1
-          .exact _c0 _E 25 f3.1 f4.2 hh8 hh9
-          .obtain hh10|hh10:=lt_or_ge (2*a+5*ρ-2*τ) 0
-           .obtain hh11|hh11:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
-            .obtain hh12|hh12:=lt_or_ge τ 3
-             .exact _c0 _E 26 f20.2 f26 f31.2 hh11 hh12 hh8
-             .obtain hh13|hh13:=lt_or_ge (τ/2) 2
-              .exact _c0 _E 27 f11.2 hh12 hh13
-              .exact _c0 _E 28 bad f10 f11.1 f16 f20.2 f21 f31.2 f4.2 f9 hh11 hh13 hh4
-            .exact _c0 _E 29 bad f10 f11.1 f15 f19.2 f21 f31.1 f4.2 f9 hh10 hh11 hh3
-           .obtain f97|f97|f97|f97|f97|f97|f97|f97|f97|f97:=f97
-            .exact _c0 _E 30 f11.1 f97 hh3
-            .obtain hh12|hh12:=lt_or_ge (τ/2) 2
-             .exact _c0 _E 31 f11.2 f97 hh12
-             .obtain f17|f17|f17:=f17
-              .exact _c1 _E 0 f11.1 f17 hh12
-              .exact _c1 _E 1 bad f10 f13 f16 f17 f19.2 f21 f4.2 f9 hh4
-              .exact _c1 _E 2 bad f10 f11.1 f13 f17 f19.2 f26 f4.2 f9 hh12
-            .exact _c1 _E 3 f32.1 f97 hh6
-            .obtain hh12|hh12:=lt_or_ge (t/2) 2
-             .exact _c1 _E 4 f32.2 f97 hh12
-             .exact _c1 _E 5 bad f10 f13 f15 f16 f19.2 f21 f32.1 f4.2 f6.2 f9 hh12
-            .exact _c1 _E 6 bad f10 f15 f16 f20.2 f3.2 f32.1 f6.2 f9 f97 hh10 hh6 hh9
-            .obtain hh12|hh12:=lt_or_ge (a/2) 2
-             .exact _c1 _E 7 f19.2 f3.1 f4.2 f97 hh12
-             .obtain hh13|hh13:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
-              .obtain hh14|hh14:=lt_or_ge (t+4*τ-y) 11
-               .exact _c1 _E 8 f20.2 f21 f3.2 f31.2 f4.1 f6.1 hh12 hh13 hh14
-               .obtain hh15|hh15:=lt_or_ge H 1
-                .obtain hh16|hh16:=lt_or_ge t 3
-                 .obtain hh17|hh17:=lt_or_ge τ 3
-                  .exact _c1 _E 9 f20.2 f21 f3.2 f31.2 f4.1 hh12 hh13 hh15 hh17
-                  .obtain hh18|hh18:=lt_or_ge (τ/2) 2
-                   .exact _c0 _E 27 f11.2 hh17 hh18
-                   .exact _c1 _E 10 f11.1 f20.2 f21 f6.1 hh16 hh18 hh4
-                 .obtain hh17|hh17:=lt_or_ge ρ 0
-                  .exact _c1 _E 11 f20.2 f21 f31.2 hh13 hh15 hh17
-                  .obtain f17|f17|f17:=f17
-                   .exact _c1 _E 12 bad f10 f13 f16 f17 f19.2 f4.2 f6.2 f9 hh16 hh17
-                   .exact _c1 _E 1 bad f10 f13 f16 f17 f19.2 f21 f4.2 f9 hh4
-                   .exact _c1 _E 13 bad f10 f13 f17 f19.2 f26 f3.2 f4.2 f9 hh12 hh17
-                .exact _c1 _E 14 bad f10 f15 f16 f19.2 f21 f3.2 f4.2 f9 hh12 hh15
-              .obtain hh14|hh14:=lt_or_ge t 3
-               .exact _c1 _E 15 bad f10 f11.1 f13 f15 f19.2 f31.1 f4.2 f6.1 f9 hh13 hh14 hh3
-               .obtain hh15|hh15:=lt_or_ge (t/2) 2
-                .exact _c1 _E 16 f32.2 hh14 hh15
-                .exact _c1 _E 5 bad f10 f13 f15 f16 f19.2 f21 f32.1 f4.2 f6.2 f9 hh15
-            .exact _c1 _E 17 f97 hh4
-            .obtain hh12|hh12:=lt_or_ge t 4
-             .exact _c1 _E 18 f11.1 f20.2 f21 f6.1 f97 hh12 hh3
-             .exact _c1 _E 19 bad f10 f13 f15 f16 f19.2 f21 f4.2 f6.2 f9 hh12
-            .exact _c1 _E 20 f19.1 f97
-            .exact _c1 _E 21 f19.2 f97
-      .obtain hh6|hh6:=lt_or_ge t 3
-       .exact _c1 _E 22 f11.1 f13 f20.2 f21 f6.1 hh3 hh4 hh6
-       .exact _c1 _E 23 bad f10 f11.1 f13 f15 f19.2 f21 f4.2 f6.2 f9 hh3 hh6
-      .exact _c1 _E 24 bad f10 f11.1 f13 f15 f19.2 f21 f4.2 f9 hh3 hh4
-     .obtain hh5|hh5:=lt_or_ge ((a+y+ρ-2*τ+t)/4) 0
-      .obtain f43|f43|f43|f43|f43|f43|f43|f43:=f43
-       .exact _c0 _E 21 f20.1 f43
-       .exact _c1 _E 25 f43 hh0
-       .exact _c1 _E 26 f11.1 f43 f7 hh3 hh4
-       .exact _c1 _E 27 f20.2 f43 f7 hh4
-       .exact _c1 _E 28 f11.1 f19.2 f43 hh0 hh3
-       .exact _c1 _E 29 f11.1 f43 f7 hh0 hh3 hh4
-       .exact _c1 _E 30 f35.2 f43 hh5
-       .obtain f42|f42|f42|f42|f42|f42|f42|f42:=f42
-        .exact _c0 _E 21 f20.1 f42
-        .exact _c1 _E 25 f42 hh0
-        .exact _c1 _E 31 f20.1 f42 f7 hh4
-        .exact _c1 _E 27 f20.2 f42 f7 hh4
-        .exact _c2 _E 0 f20.1 f33.2 f42 f43 f7 hh0 hh4 hh5
-        .exact _c2 _E 1 f20.1 f42 f7 hh0 hh4
-        .exact _c2 _E 2 f33.2 f42 f43 hh5
-        .obtain hh8|hh8:=lt_or_ge (τ/2) 2
-         .exact _c2 _E 3 f11.2 f20.2 f42 f43 f7 hh0 hh4 hh5 hh8
-         .obtain f17|f17|f17:=f17
-          .exact _c1 _E 0 f11.1 f17 hh8
-          .obtain hh10|hh10:=lt_or_ge (τ/2) 3
-           .exact _c2 _E 4 f11.2 f17 hh10
-           .obtain hh11|hh11:=lt_or_ge ((a+y+ρ-2*τ)/2) (-4)
-            .obtain hh12|hh12:=lt_or_ge ((a+y+ρ-2*τ+t)/4) (-2)
-             .obtain f18|f18|f18:=f18
-              .exact _c2 _E 5 f18 f20.2 f26 f42 f43 f7 hh0 hh12
-              .obtain hh14|hh14:=lt_or_ge (τ/2) 5
-               .exact _c2 _E 6 f11.2 f18 hh14
-               .obtain hh15|hh15:=lt_or_ge ρ 4
-                .obtain f21|f21|f21|f21:=f21
-                 .exact _c0 _E 21 f20.1 f21
-                 .exact _c2 _E 7 bad f10 f11.1 f13 f16 f19.2 f21 f4.2 f9 hh14 hh15
-                 .exact _c2 _E 8 bad f10 f11.1 f13 f16 f19.2 f21 f4.2 f9 hh14 hh15
-                 .exact _c2 _E 9 bad f10 f11.1 f13 f16 f19.2 f21 f4.2 f9 hh14 hh15
-                .obtain f21|f21|f21|f21:=f21
-                 .exact _c0 _E 21 f20.1 f21
-                 .exact _c2 _E 10 bad f10 f13 f16 f19.2 f21 f26 f5 f9 hh15
-                 .exact _c2 _E 11 bad f10 f13 f16 f19.2 f21 f26 f5 f9 hh15
-                 .exact _c2 _E 12 bad f10 f13 f16 f19.2 f21 f26 f5 f9 hh15
-              .exact _c2 _E 13 bad f10 f11.1 f13 f18 f19.2 f26 f4.2 f9 hh10
-             .obtain f18|f18|f18:=f18
-              .exact _c2 _E 14 bad f10 f16 f18 f20.2 f26 f31.2 f33.1 f35.1 f4.2 f6.2 f9 hh11 hh12
-              .obtain f21|f21|f21|f21:=f21
-               .exact _c0 _E 21 f20.1 f21
-               .exact _c2 _E 15 bad f10 f13 f16 f18 f19.2 f21 f33.1 f35.1 f4.2 f6.2 f9 hh12
-               .exact _c2 _E 16 bad f10 f13 f16 f18 f19.2 f21 f4.2 f7 f9
-               .exact _c2 _E 17 bad f10 f13 f16 f18 f19.2 f21 f33.1 f35.1 f4.2 f6.2 f9 hh12
-              .exact _c2 _E 13 bad f10 f11.1 f13 f18 f19.2 f26 f4.2 f9 hh10
-            .obtain hh12|hh12:=lt_or_ge t 1
-             .exact _c2 _E 18 bad f10 f11.1 f13 f16 f19.2 f31.1 f4.2 f6.1 f9 hh10 hh11 hh12
-             .obtain hh13|hh13:=lt_or_ge (t/2) 1
-              .exact _c0 _E 3 f32.2 hh12 hh13
-              .obtain f21|f21|f21|f21:=f21
-               .exact _c0 _E 21 f20.1 f21
-               .obtain hh15|hh15:=lt_or_ge ((a+y+ρ-2*τ)/2) (-3)
-                .exact _c2 _E 19 bad f10 f13 f16 f19.2 f21 f31.2 f32.1 f4.2 f6.2 f9 hh13 hh15
-                .obtain hh16|hh16:=lt_or_ge (a/2) 2
-                 .exact _c2 _E 20 bad f10 f11.1 f13 f16 f19.2 f3.1 f31.1 f4.2 f9 hh10 hh15 hh16
-                 .exact _c2 _E 21 bad f10 f11.1 f13 f16 f19.2 f21 f3.2 f9 hh10 hh16 hh4
-               .exact _c2 _E 22 bad f10 f11.1 f13 f16 f19.2 f21 f32.1 f4.2 f6.2 f9 hh10 hh13
-               .exact _c2 _E 23 bad f10 f11.1 f13 f16 f19.2 f21 f32.1 f4.2 f6.2 f9 hh10 hh13
-          .exact _c2 _E 24 bad f10 f13 f17 f19.2 f26 f4.2 f5 f9 hh4
-      .obtain hh6|hh6:=lt_or_ge t 1
-       .exact _c2 _E 25 bad f10 f11.1 f13 f15 f19.2 f33.1 f35.1 f4.2 f6.1 f9 hh3 hh5 hh6
-       .obtain hh7|hh7:=lt_or_ge (t/2) 1
-        .exact _c0 _E 3 f32.2 hh6 hh7
-        .exact _c2 _E 26 bad f10 f13 f16 f19.2 f32.1 f33.1 f35.1 f4.2 f6.2 f9 hh4 hh5 hh7
-   .obtain hh3|hh3:=lt_or_ge (t/2) 1
-    .exact _c2 _E 27 f20.2 f26.1 f32.2 f6.1 f7 hh3
-    .exact _c2 _E 28 bad f10 f14 f15 f16 f19.2 f26.1 f32.1 f4.2 f6.2 f9 hh3
+ ·exact _c0 _E 0 f13 f19.1 f6.1 f7 hh0
+ ·obtain f20|f20:=f20
+  ·obtain f26|f26:=f26
+   ·obtain hh3|hh3:=lt_or_ge ρ 0
+    ·obtain hh4|hh4:=lt_or_ge a 2
+     ·exact _c0 _E 1 f26 f8 hh3 hh4
+     ·obtain hh5|hh5:=lt_or_ge t 1
+      ·exact _c0 _E 2 f13 f19.1 f6.1 hh4 hh5
+      ·obtain hh6|hh6:=lt_or_ge (t/2) 1
+       ·exact _c0 _E 3 f32.2 hh5 hh6
+       ·obtain f22|f22:=f22
+        ·exact _c0 _E 4 f20.1 f22
+        ·obtain hh8|hh8:=lt_or_ge ((a+y+ρ-2*τ+t)/2) 2
+         ·exact _c0 _E 5 bad f10 f15 f19.1 f20.1 f26 f32.1 f33.2 f4.2 f6.2 f9 hh6 hh8
+         ·obtain hh9|hh9:=lt_or_ge ((a+y+ρ-2*τ+t)/4) 1
+          ·exact _c0 _E 6 f35.2 hh8 hh9
+          ·obtain hh10|hh10:=lt_or_ge (a/2) 2
+           ·exact _c0 _E 7 bad f10 f15 f20.1 f20.2 f26 f3.1 f32.1 f4.2 f6.2 f9 hh10 hh6
+           ·obtain hh11|hh11:=lt_or_ge a 5
+            ·exact _c0 _E 8 bad f10 f15 f20.1 f20.2 f26 f3.2 f32.1 f6.2 f9 hh10 hh11 hh6
+            ·obtain hh12|hh12:=lt_or_ge ((a+y+ρ-2*τ)/2) 2
+             ·exact _c0 _E 9 f19.1 f20.1 f26 f31.2 hh11 hh12
+             ·obtain hh13|hh13:=lt_or_ge ρ (-2)
+              ·obtain hh14|hh14:=lt_or_ge (a/2) 4
+               ·obtain hh15|hh15:=lt_or_ge (t/2) 2
+                ·exact _c0 _E 10 f13 f31.1 f32.2 f6.1 f8 hh12 hh13 hh15
+                ·exact _c0 _E 11 bad f10 f15 f20.2 f3.1 f31.1 f32.1 f4.2 f6.2 f8 f9 hh12 hh14 hh15
+               ·obtain hh15|hh15:=lt_or_ge t 4
+                ·exact _c0 _E 12 f13 f19.1 f3.2 f4.1 f6.1 hh14 hh15
+                ·obtain hh16|hh16:=lt_or_ge ((a+y+ρ-2*τ+t)/4) 2
+                 ·exact _c0 _E 13 bad f10 f15 f19.1 f20.1 f26 f3.2 f33.2 f35.2 f6.2 f9 hh14 hh15 hh16
+                 ·obtain hh17|hh17:=lt_or_ge (2*a+5*ρ-2*τ) 0
+                  ·exact _c0 _E 14 bad f10 f15 f20.1 f20.2 f22 f3.2 f6.2 f9 hh14 hh15 hh17
+                  ·obtain hh18|hh18:=lt_or_ge (t/2) 3
+                   ·obtain hh19|hh19:=lt_or_ge ρ (-3)
+                    ·exact _c0 _E 15 f13 f19.1 f26 f32.2 f6.1 f8 hh18 hh19
+                    ·exact _c0 _E 16 bad f10 f13 f15 f20.1 f20.2 f3.2 f4.1 f9 hh14 hh19
+                   ·exact _c0 _E 17 bad f10 f13 f15 f20.1 f20.2 f22 f32.1 f4.2 f6.2 f9 hh18
+              ·exact _c0 _E 18 bad f10 f13 f15 f20.1 f20.2 f31.1 f4.2 f9 hh12 hh13
+    ·exact _c0 _E 19 bad f10 f13 f15 f20.1 f20.2 f5 f7 f9 hh3
+   ·exact _c0 _E 4 f20.1 f26.2
+  ·obtain f26|f26:=f26
+   ·obtain hh3|hh3:=lt_or_ge (τ/2) 1
+    ·exact _c0 _E 20 f11.2 f20.1 hh3
+    ·obtain hh4|hh4:=lt_or_ge ρ 1
+     ·obtain f21|f21|f21|f21:=f21
+      ·exact _c0 _E 21 f20.1 f21
+      ·obtain hh6|hh6:=lt_or_ge (t/2) 1
+       ·exact _c0 _E 22 f11.1 f13 f20.2 f26 f32.2 f6.1 hh3 hh4 hh6
+       ·obtain hh7|hh7:=lt_or_ge (2*a+5*ρ-2*τ) (-1)
+        ·exact _c0 _E 23 f26 hh7
+        ·obtain hh8|hh8:=lt_or_ge a 2
+         ·exact _c0 _E 24 f11.1 f26 hh3 hh4 hh8
+         ·obtain hh9|hh9:=lt_or_ge (a/2) 1
+          ·exact _c0 _E 25 f3.1 f4.2 hh8 hh9
+          ·obtain hh10|hh10:=lt_or_ge (2*a+5*ρ-2*τ) 0
+           ·obtain hh11|hh11:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
+            ·obtain hh12|hh12:=lt_or_ge τ 3
+             ·exact _c0 _E 26 f20.2 f26 f31.2 hh11 hh12 hh8
+             ·obtain hh13|hh13:=lt_or_ge (τ/2) 2
+              ·exact _c0 _E 27 f11.2 hh12 hh13
+              ·exact _c0 _E 28 bad f10 f11.1 f16 f20.2 f21 f31.2 f4.2 f9 hh11 hh13 hh4
+            ·exact _c0 _E 29 bad f10 f11.1 f15 f19.2 f21 f31.1 f4.2 f9 hh10 hh11 hh3
+           ·obtain f97|f97|f97|f97|f97|f97|f97|f97|f97|f97:=f97
+            ·exact _c0 _E 30 f11.1 f97 hh3
+            ·obtain hh12|hh12:=lt_or_ge (τ/2) 2
+             ·exact _c0 _E 31 f11.2 f97 hh12
+             ·obtain f17|f17|f17:=f17
+              ·exact _c1 _E 0 f11.1 f17 hh12
+              ·exact _c1 _E 1 bad f10 f13 f16 f17 f19.2 f21 f4.2 f9 hh4
+              ·exact _c1 _E 2 bad f10 f11.1 f13 f17 f19.2 f26 f4.2 f9 hh12
+            ·exact _c1 _E 3 f32.1 f97 hh6
+            ·obtain hh12|hh12:=lt_or_ge (t/2) 2
+             ·exact _c1 _E 4 f32.2 f97 hh12
+             ·exact _c1 _E 5 bad f10 f13 f15 f16 f19.2 f21 f32.1 f4.2 f6.2 f9 hh12
+            ·exact _c1 _E 6 bad f10 f15 f16 f20.2 f3.2 f32.1 f6.2 f9 f97 hh10 hh6 hh9
+            ·obtain hh12|hh12:=lt_or_ge (a/2) 2
+             ·exact _c1 _E 7 f19.2 f3.1 f4.2 f97 hh12
+             ·obtain hh13|hh13:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
+              ·obtain hh14|hh14:=lt_or_ge (t+4*τ-y) 11
+               ·exact _c1 _E 8 f20.2 f21 f3.2 f31.2 f4.1 f6.1 hh12 hh13 hh14
+               ·obtain hh15|hh15:=lt_or_ge H 1
+                ·obtain hh16|hh16:=lt_or_ge t 3
+                 ·obtain hh17|hh17:=lt_or_ge τ 3
+                  ·exact _c1 _E 9 f20.2 f21 f3.2 f31.2 f4.1 hh12 hh13 hh15 hh17
+                  ·obtain hh18|hh18:=lt_or_ge (τ/2) 2
+                   ·exact _c0 _E 27 f11.2 hh17 hh18
+                   ·exact _c1 _E 10 f11.1 f20.2 f21 f6.1 hh16 hh18 hh4
+                 ·obtain hh17|hh17:=lt_or_ge ρ 0
+                  ·exact _c1 _E 11 f20.2 f21 f31.2 hh13 hh15 hh17
+                  ·obtain f17|f17|f17:=f17
+                   ·exact _c1 _E 12 bad f10 f13 f16 f17 f19.2 f4.2 f6.2 f9 hh16 hh17
+                   ·exact _c1 _E 1 bad f10 f13 f16 f17 f19.2 f21 f4.2 f9 hh4
+                   ·exact _c1 _E 13 bad f10 f13 f17 f19.2 f26 f3.2 f4.2 f9 hh12 hh17
+                ·exact _c1 _E 14 bad f10 f15 f16 f19.2 f21 f3.2 f4.2 f9 hh12 hh15
+              ·obtain hh14|hh14:=lt_or_ge t 3
+               ·exact _c1 _E 15 bad f10 f11.1 f13 f15 f19.2 f31.1 f4.2 f6.1 f9 hh13 hh14 hh3
+               ·obtain hh15|hh15:=lt_or_ge (t/2) 2
+                ·exact _c1 _E 16 f32.2 hh14 hh15
+                ·exact _c1 _E 5 bad f10 f13 f15 f16 f19.2 f21 f32.1 f4.2 f6.2 f9 hh15
+            ·exact _c1 _E 17 f97 hh4
+            ·obtain hh12|hh12:=lt_or_ge t 4
+             ·exact _c1 _E 18 f11.1 f20.2 f21 f6.1 f97 hh12 hh3
+             ·exact _c1 _E 19 bad f10 f13 f15 f16 f19.2 f21 f4.2 f6.2 f9 hh12
+            ·exact _c1 _E 20 f19.1 f97
+            ·exact _c1 _E 21 f19.2 f97
+      ·obtain hh6|hh6:=lt_or_ge t 3
+       ·exact _c1 _E 22 f11.1 f13 f20.2 f21 f6.1 hh3 hh4 hh6
+       ·exact _c1 _E 23 bad f10 f11.1 f13 f15 f19.2 f21 f4.2 f6.2 f9 hh3 hh6
+      ·exact _c1 _E 24 bad f10 f11.1 f13 f15 f19.2 f21 f4.2 f9 hh3 hh4
+     ·obtain hh5|hh5:=lt_or_ge ((a+y+ρ-2*τ+t)/4) 0
+      ·obtain f43|f43|f43|f43|f43|f43|f43|f43:=f43
+       ·exact _c0 _E 21 f20.1 f43
+       ·exact _c1 _E 25 f43 hh0
+       ·exact _c1 _E 26 f11.1 f43 f7 hh3 hh4
+       ·exact _c1 _E 27 f20.2 f43 f7 hh4
+       ·exact _c1 _E 28 f11.1 f19.2 f43 hh0 hh3
+       ·exact _c1 _E 29 f11.1 f43 f7 hh0 hh3 hh4
+       ·exact _c1 _E 30 f35.2 f43 hh5
+       ·obtain f42|f42|f42|f42|f42|f42|f42|f42:=f42
+        ·exact _c0 _E 21 f20.1 f42
+        ·exact _c1 _E 25 f42 hh0
+        ·exact _c1 _E 31 f20.1 f42 f7 hh4
+        ·exact _c1 _E 27 f20.2 f42 f7 hh4
+        ·exact _c2 _E 0 f20.1 f33.2 f42 f43 f7 hh0 hh4 hh5
+        ·exact _c2 _E 1 f20.1 f42 f7 hh0 hh4
+        ·exact _c2 _E 2 f33.2 f42 f43 hh5
+        ·obtain hh8|hh8:=lt_or_ge (τ/2) 2
+         ·exact _c2 _E 3 f11.2 f20.2 f42 f43 f7 hh0 hh4 hh5 hh8
+         ·obtain f17|f17|f17:=f17
+          ·exact _c1 _E 0 f11.1 f17 hh8
+          ·obtain hh10|hh10:=lt_or_ge (τ/2) 3
+           ·exact _c2 _E 4 f11.2 f17 hh10
+           ·obtain hh11|hh11:=lt_or_ge ((a+y+ρ-2*τ)/2) (-4)
+            ·obtain hh12|hh12:=lt_or_ge ((a+y+ρ-2*τ+t)/4) (-2)
+             ·obtain f18|f18|f18:=f18
+              ·exact _c2 _E 5 f18 f20.2 f26 f42 f43 f7 hh0 hh12
+              ·obtain hh14|hh14:=lt_or_ge (τ/2) 5
+               ·exact _c2 _E 6 f11.2 f18 hh14
+               ·obtain hh15|hh15:=lt_or_ge ρ 4
+                ·obtain f21|f21|f21|f21:=f21
+                 ·exact _c0 _E 21 f20.1 f21
+                 ·exact _c2 _E 7 bad f10 f11.1 f13 f16 f19.2 f21 f4.2 f9 hh14 hh15
+                 ·exact _c2 _E 8 bad f10 f11.1 f13 f16 f19.2 f21 f4.2 f9 hh14 hh15
+                 ·exact _c2 _E 9 bad f10 f11.1 f13 f16 f19.2 f21 f4.2 f9 hh14 hh15
+                ·obtain f21|f21|f21|f21:=f21
+                 ·exact _c0 _E 21 f20.1 f21
+                 ·exact _c2 _E 10 bad f10 f13 f16 f19.2 f21 f26 f5 f9 hh15
+                 ·exact _c2 _E 11 bad f10 f13 f16 f19.2 f21 f26 f5 f9 hh15
+                 ·exact _c2 _E 12 bad f10 f13 f16 f19.2 f21 f26 f5 f9 hh15
+              ·exact _c2 _E 13 bad f10 f11.1 f13 f18 f19.2 f26 f4.2 f9 hh10
+             ·obtain f18|f18|f18:=f18
+              ·exact _c2 _E 14 bad f10 f16 f18 f20.2 f26 f31.2 f33.1 f35.1 f4.2 f6.2 f9 hh11 hh12
+              ·obtain f21|f21|f21|f21:=f21
+               ·exact _c0 _E 21 f20.1 f21
+               ·exact _c2 _E 15 bad f10 f13 f16 f18 f19.2 f21 f33.1 f35.1 f4.2 f6.2 f9 hh12
+               ·exact _c2 _E 16 bad f10 f13 f16 f18 f19.2 f21 f4.2 f7 f9
+               ·exact _c2 _E 17 bad f10 f13 f16 f18 f19.2 f21 f33.1 f35.1 f4.2 f6.2 f9 hh12
+              ·exact _c2 _E 13 bad f10 f11.1 f13 f18 f19.2 f26 f4.2 f9 hh10
+            ·obtain hh12|hh12:=lt_or_ge t 1
+             ·exact _c2 _E 18 bad f10 f11.1 f13 f16 f19.2 f31.1 f4.2 f6.1 f9 hh10 hh11 hh12
+             ·obtain hh13|hh13:=lt_or_ge (t/2) 1
+              ·exact _c0 _E 3 f32.2 hh12 hh13
+              ·obtain f21|f21|f21|f21:=f21
+               ·exact _c0 _E 21 f20.1 f21
+               ·obtain hh15|hh15:=lt_or_ge ((a+y+ρ-2*τ)/2) (-3)
+                ·exact _c2 _E 19 bad f10 f13 f16 f19.2 f21 f31.2 f32.1 f4.2 f6.2 f9 hh13 hh15
+                ·obtain hh16|hh16:=lt_or_ge (a/2) 2
+                 ·exact _c2 _E 20 bad f10 f11.1 f13 f16 f19.2 f3.1 f31.1 f4.2 f9 hh10 hh15 hh16
+                 ·exact _c2 _E 21 bad f10 f11.1 f13 f16 f19.2 f21 f3.2 f9 hh10 hh16 hh4
+               ·exact _c2 _E 22 bad f10 f11.1 f13 f16 f19.2 f21 f32.1 f4.2 f6.2 f9 hh10 hh13
+               ·exact _c2 _E 23 bad f10 f11.1 f13 f16 f19.2 f21 f32.1 f4.2 f6.2 f9 hh10 hh13
+          ·exact _c2 _E 24 bad f10 f13 f17 f19.2 f26 f4.2 f5 f9 hh4
+      ·obtain hh6|hh6:=lt_or_ge t 1
+       ·exact _c2 _E 25 bad f10 f11.1 f13 f15 f19.2 f33.1 f35.1 f4.2 f6.1 f9 hh3 hh5 hh6
+       ·obtain hh7|hh7:=lt_or_ge (t/2) 1
+        ·exact _c0 _E 3 f32.2 hh6 hh7
+        ·exact _c2 _E 26 bad f10 f13 f16 f19.2 f32.1 f33.1 f35.1 f4.2 f6.2 f9 hh4 hh5 hh7
+   ·obtain hh3|hh3:=lt_or_ge (t/2) 1
+    ·exact _c2 _E 27 f20.2 f26.1 f32.2 f6.1 f7 hh3
+    ·exact _c2 _E 28 bad f10 f14 f15 f16 f19.2 f26.1 f32.1 f4.2 f6.2 f9 hh3
+
 private theorem uDJXTrade76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 <= j) :
- 0  <=  217832*((8*a+20*ρ-8*τ))+2257344*(H)-255312*(y)-2257169*(τ)+2906816*((ucQ76 2 τ))+76791*(i)+244671*(m)-933588*((a%2))-348376*(if (1:ℤ) <= a then (1:ℤ) else 0)+0:=by
+ (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
+ 0  ≤  217832*((8*a+20*ρ-8*τ))+2257344*(H)-255312*(y)-2257169*(τ)+2906816*((ucQ76 2 τ))+76791*(i)+244671*(m)-933588*((a%2))-348376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
  let _E:List Int:=[τ,a,y,ρ,H,t,a % 2,0,0,0,0,τ / 2,t / 2,a / 2]
  have ha:=s.ha
  have mn:=s.mn
@@ -648,119 +654,121 @@ private theorem uDJXTrade76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f3 := _bfF3 a
  have f4 := _bfF4 a
  have f5 := _bfF5 ha
- have f6 : 0 <= 2*t-a-H-y /\ 0 <= -(2*t-a-H-y) := by clear * - tt0;omega
- have f7 : 0 <= a := ha
- have f9 : 0 <= i := hn
- have f10 : 0 <= m := mn
- have f13 : 0 <= H := by clear * - mh;omega
- have f14 : 0 <= (8*a+20*ρ-8*τ) := by clear * - d;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := ha
+ have f9 : 0 ≤ i := hn
+ have f10 : 0 ≤ m := mn
+ have f13 : 0 ≤ H := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by clear * - d;omega
  have f15 := _bfQ20 τ
  have f16 := _bfQ21 τ
  have f17 := _bfQ23 τ
- have f19 : 0 <= y /\ 0 <= 1-y := by clear * - hy;split_ifs at hy <;> omega
- have f20 : 0 <= -τ /\ 0 <= -y \/ 0 <= τ-1 /\ 0 <= y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f21 : 0 <= -τ \/ 0 <= (8*a+20*ρ-8*τ)+4*H-4*a+(-4) \/ 0 <= (8*a+20*ρ-8*τ)-a-16*τ-3*H+3 \/ 0 <= (8*a+20*ρ-8*τ)-3*a-32*τ+5 := by clear * - hp;omega
- have f22 : 0 <= τ-1 \/ 0 <= (8*a+20*ρ-8*τ)-a+0 := by clear * - pol;omega
- have f26 : 0 <= -a /\ 0 <= -(if (1:ℤ) <= a then (1:ℤ) else 0) \/ 0 <= a-1 /\ 0 <= (if (1:ℤ) <= a then (1:ℤ) else 0)-1 /\ 0 <= 1-(if (1:ℤ) <= a then (1:ℤ) else 0) := by split_ifs <;> omega
- have f27 : 0 <= 1-(if (1:ℤ) <= a then (1:ℤ) else 0) := by split_ifs <;> omega
- have f36 : 0 <= t-2*(t/2) /\ 0 <= -(t-2*(t/2)) := by clear * - te;omega
- have f97 : 0 <= 1-τ \/ 0 <= τ-3 \/ 0 <= 1-t \/ 0 <= t-3 \/ 0 <= 3-a-y \/ 0 <= a+y-5 \/ 0 <= ρ-1 \/ 0 <= -ρ-1 \/ 0 <= -y-1 \/ 0 <= y-2 := by have q0:=info.jet74 lev; clear * - q0; by_contra! bad; apply q0 <;> omega
+ have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
+ have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
+ have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+(-4) ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+3 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+5 := by clear * - hp;omega
+ have f22 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+0 := by clear * - pol;omega
+ have f26 : 0 ≤ -a ∧ 0 ≤ -(if (1:ℤ) ≤ a then (1:ℤ) else 0) ∨ 0 ≤ a-1 ∧ 0 ≤ (if (1:ℤ) ≤ a then (1:ℤ) else 0)-1 ∧ 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0) := by split_ifs <;> omega
+ have f27 : 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0) := by split_ifs <;> omega
+ have f36 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - te;omega
+ have f97 : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ 1-t ∨ 0 ≤ t-3 ∨ 0 ≤ 3-a-y ∨ 0 ≤ a+y-5 ∨ 0 ≤ ρ-1 ∨ 0 ≤ -ρ-1 ∨ 0 ≤ -y-1 ∨ 0 ≤ y-2 := by have q0:=info.jet74 lev; clear * - q0; by_contra! bad; apply q0 <;> omega
  have f98 := _bfQ20 τ
- have f110 : 0 <= τ-2*(τ/2) /\ 0 <= 2*(τ/2)-τ := by clear * - dv; omega
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
  have f111 := _bfEq0' s.intt
- have f112 : 0 <= τ := by exact s.ht
- have f113 : 0 <= (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) /\ 0 <= 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
- have f114 : 0 <= t-2*(t/2) /\ 0 <= 2*(t/2)-t := by have xx:=info.floor.secondEven lev;clear * - xx;omega
+ have f112 : 0 ≤ τ := by exact s.ht
+ have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
+ have f114 : 0 ≤ t-2*(t/2) ∧ 0 ≤ 2*(t/2)-t := by have xx:=info.floor.secondEven lev;clear * - xx;omega
  have f104 := _bfQ23 τ
  have f108 := _bfQ27 τ
  by_contra! bad64
- have bad : 0 <= -1-(217832*((8*a+20*ρ-8*τ))+2257344*(H)-255312*(y)-2257169*(τ)+2906816*((ucQ76 2 τ))+76791*(i)+244671*(m)-933588*((a%2))-348376*(if (1:ℤ) <= a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(217832*((8*a+20*ρ-8*τ))+2257344*(H)-255312*(y)-2257169*(τ)+2906816*((ucQ76 2 τ))+76791*(i)+244671*(m)-933588*((a%2))-348376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
  obtain f26|f26:=f26
- .obtain f20|f20:=f20
-  .linarith only[bad,f10,f13,f14,f15,f20,f26,f5,f9]
-  .obtain f21|f21|f21|f21:=f21
-   .exact _c0 _E 21 f20.1 f21
-   .obtain hh3|hh3:=lt_or_ge (τ/2) 1
-    .exact _c2 _E 29 f110.2 f20.1 hh3
-    .obtain hh4|hh4:=lt_or_ge (t/2) 1
-     .exact _c2 _E 30 f13 f20.2 f36.2 f6.1 f7 hh4
-     .linarith only[bad,f10,f14,f15,f16,f19,f26,f36,f5,f6,f9,hh4]
-   .linarith only[bad,f10,f13,f15,f19,f20,f21,f26,f5,f9]
-   .linarith only[bad,f10,f13,f15,f19,f20,f21,f26,f4,f7,f9]
- .obtain f20|f20:=f20
-  .obtain hh2|hh2:=lt_or_ge t 1
-   .linarith only[f13,f19,f26,f6,hh2]
-   .obtain f22|f22:=f22
-    .exact _c0 _E 4 f20.1 f22
-    .obtain hh4|hh4:=lt_or_ge (t/2) 1
-     .exact _c0 _E 3 f36.2 hh2 hh4
-     .obtain hh5|hh5:=lt_or_ge (a+y+ρ-2*τ) 3
-      .linarith only[bad,f10,f15,f19,f20,f22,f27,f36,f4,f6,f9,hh4,hh5]
-      .obtain hh6|hh6:=lt_or_ge ((a+y+ρ-2*τ)/2) 2
-       .linarith only[bad,f10,f113,f14,f15,f19,f20,f27,f36,f4,f6,f9,hh4,hh6]
-       .linarith only[bad,f10,f113,f13,f15,f20,f22,f27,f4,f9,hh6]
-  .obtain f21|f21|f21|f21:=f21
-   .exact _c0 _E 21 f20.1 f21
-   .obtain hh3|hh3:=lt_or_ge (τ/2) 1
-    .exact _c2 _E 29 f110.2 f20.1 hh3
-    .obtain hh4|hh4:=lt_or_ge (a/2) 1
-     .obtain hh5|hh5:=lt_or_ge (t/2) 1
-      .linarith only[f13,f20,f26,f36,f6,hh5]
-      .obtain hh6|hh6:=lt_or_ge ρ 1
-       .linarith only[bad,f10,f14,f15,f19,f27,f3,f36,f4,f6,f9,hh4,hh5,hh6]
-       .obtain hh7|hh7:=lt_or_ge (τ/2) 2
-        .linarith only[bad,f10,f110,f13,f16,f19,f27,f36,f4,f6,f9,hh5,hh6,hh7]
-        .obtain f17|f17|f17:=f17
-         .exact _c1 _E 0 f110.1 f17 hh7
-         .linarith only[bad,f10,f14,f16,f17,f19,f27,f3,f36,f4,f6,f9,hh4,hh5]
-         .linarith only[bad,f10,f13,f14,f17,f19,f26,f27,f4,f9,hh6]
-     .obtain hh5|hh5:=lt_or_ge t 3
-      .obtain hh6|hh6:=lt_or_ge t 2
-       .exact _c2 _E 31 f13 f20.2 f3.2 f4.1 f6.1 hh4 hh6
-       .obtain hh7|hh7:=lt_or_ge ρ 1
-        .exact _c3 _E 0 f110.1 f20.2 f21 f6.1 hh3 hh5 hh7
-        .obtain f17|f17|f17:=f17
-         .obtain hh9|hh9:=lt_or_ge (τ/2) 2
-          .linarith only[bad,f10,f110,f13,f16,f19,f27,f3,f6,f9,hh4,hh6,hh7,hh9]
-          .exact _c1 _E 0 f110.1 f17 hh9
-         .obtain hh9|hh9:=lt_or_ge (τ/2) 3
-          .exact _c3 _E 1 f110.2 f17 hh9
-          .linarith only[bad,f10,f110,f13,f16,f19,f21,f27,f3,f6,f9,hh4,hh5,hh9]
-         .linarith only[bad,f10,f13,f14,f17,f20,f27,f3,f6,f9,hh4,hh5,hh7]
-      .obtain hh6|hh6:=lt_or_ge (t/2) 2
-       .exact _c1 _E 16 f36.2 hh5 hh6
-       .linarith only[bad,f10,f13,f15,f16,f19,f21,f27,f36,f4,f6,f9,hh6]
-   .obtain hh3|hh3:=lt_or_ge (τ/2) 1
-    .exact _c2 _E 29 f110.2 f20.1 hh3
-    .linarith only[bad,f10,f110,f13,f15,f19,f21,f26,f27,f4,f9,hh3]
-   .linarith only[bad,f10,f13,f15,f19,f20,f21,f26,f27,f4,f9]
-theorem uBYgTrade76 {j:ℕ} (lev:2<=j) :
+ ·obtain f20|f20:=f20
+  ·linarith only[bad,f10,f13,f14,f15,f20,f26,f5,f9]
+  ·obtain f21|f21|f21|f21:=f21
+   ·exact _c0 _E 21 f20.1 f21
+   ·obtain hh3|hh3:=lt_or_ge (τ/2) 1
+    ·exact _c2 _E 29 f110.2 f20.1 hh3
+    ·obtain hh4|hh4:=lt_or_ge (t/2) 1
+     ·exact _c2 _E 30 f13 f20.2 f36.2 f6.1 f7 hh4
+     ·linarith only[bad,f10,f14,f15,f16,f19,f26,f36,f5,f6,f9,hh4]
+   ·linarith only[bad,f10,f13,f15,f19,f20,f21,f26,f5,f9]
+   ·linarith only[bad,f10,f13,f15,f19,f20,f21,f26,f4,f7,f9]
+ ·obtain f20|f20:=f20
+  ·obtain hh2|hh2:=lt_or_ge t 1
+   ·linarith only[f13,f19,f26,f6,hh2]
+   ·obtain f22|f22:=f22
+    ·exact _c0 _E 4 f20.1 f22
+    ·obtain hh4|hh4:=lt_or_ge (t/2) 1
+     ·exact _c0 _E 3 f36.2 hh2 hh4
+     ·obtain hh5|hh5:=lt_or_ge (a+y+ρ-2*τ) 3
+      ·linarith only[bad,f10,f15,f19,f20,f22,f27,f36,f4,f6,f9,hh4,hh5]
+      ·obtain hh6|hh6:=lt_or_ge ((a+y+ρ-2*τ)/2) 2
+       ·linarith only[bad,f10,f113,f14,f15,f19,f20,f27,f36,f4,f6,f9,hh4,hh6]
+       ·linarith only[bad,f10,f113,f13,f15,f20,f22,f27,f4,f9,hh6]
+  ·obtain f21|f21|f21|f21:=f21
+   ·exact _c0 _E 21 f20.1 f21
+   ·obtain hh3|hh3:=lt_or_ge (τ/2) 1
+    ·exact _c2 _E 29 f110.2 f20.1 hh3
+    ·obtain hh4|hh4:=lt_or_ge (a/2) 1
+     ·obtain hh5|hh5:=lt_or_ge (t/2) 1
+      ·linarith only[f13,f20,f26,f36,f6,hh5]
+      ·obtain hh6|hh6:=lt_or_ge ρ 1
+       ·linarith only[bad,f10,f14,f15,f19,f27,f3,f36,f4,f6,f9,hh4,hh5,hh6]
+       ·obtain hh7|hh7:=lt_or_ge (τ/2) 2
+        ·linarith only[bad,f10,f110,f13,f16,f19,f27,f36,f4,f6,f9,hh5,hh6,hh7]
+        ·obtain f17|f17|f17:=f17
+         ·exact _c1 _E 0 f110.1 f17 hh7
+         ·linarith only[bad,f10,f14,f16,f17,f19,f27,f3,f36,f4,f6,f9,hh4,hh5]
+         ·linarith only[bad,f10,f13,f14,f17,f19,f26,f27,f4,f9,hh6]
+     ·obtain hh5|hh5:=lt_or_ge t 3
+      ·obtain hh6|hh6:=lt_or_ge t 2
+       ·exact _c2 _E 31 f13 f20.2 f3.2 f4.1 f6.1 hh4 hh6
+       ·obtain hh7|hh7:=lt_or_ge ρ 1
+        ·exact _c3 _E 0 f110.1 f20.2 f21 f6.1 hh3 hh5 hh7
+        ·obtain f17|f17|f17:=f17
+         ·obtain hh9|hh9:=lt_or_ge (τ/2) 2
+          ·linarith only[bad,f10,f110,f13,f16,f19,f27,f3,f6,f9,hh4,hh6,hh7,hh9]
+          ·exact _c1 _E 0 f110.1 f17 hh9
+         ·obtain hh9|hh9:=lt_or_ge (τ/2) 3
+          ·exact _c3 _E 1 f110.2 f17 hh9
+          ·linarith only[bad,f10,f110,f13,f16,f19,f21,f27,f3,f6,f9,hh4,hh5,hh9]
+         ·linarith only[bad,f10,f13,f14,f17,f20,f27,f3,f6,f9,hh4,hh5,hh7]
+      ·obtain hh6|hh6:=lt_or_ge (t/2) 2
+       ·exact _c1 _E 16 f36.2 hh5 hh6
+       ·linarith only[bad,f10,f13,f15,f16,f19,f21,f27,f36,f4,f6,f9,hh6]
+   ·obtain hh3|hh3:=lt_or_ge (τ/2) 1
+    ·exact _c2 _E 29 f110.2 f20.1 hh3
+    ·linarith only[bad,f10,f110,f13,f15,f19,f21,f26,f27,f4,f9,hh3]
+   ·linarith only[bad,f10,f13,f15,f19,f20,f21,f26,f27,f4,f9]
+
+
+theorem uBYgTrade76 {j:ℕ} (lev:2≤j) :
  uAC676 ⟨217832,2257344,0,-255312,-2257169,2906816,0⟩ rateTwoDeepTrade76 2 5 j:=by
  intro k a H ρ τ y t φ i m site div pole info
  have cap:=site.kind
- have par:0<=a%2:=Int.emod_nonneg _ (by decide)
+ have par:0≤a%2:=Int.emod_nonneg _ (by decide)
  have fi:=site.nn
  have fm:=site.mn
  interval_cases k
- .have p:=uBYg76 lev site div pole info
+ ·have p:=uBYg76 lev site div pole info
   norm_num [rateTwoDeep76,rateTwoDeepTrade76,Rate.pen,Rate.node] at p ⊢
   linarith only[p,par,fi,fm]
- .have p:=uDJWTrade76 site div info lev
+ ·have p:=uDJWTrade76 site div info lev
   norm_num [rateTwoDeepTrade76,Rate.pen,Rate.node,Mix.eval] at p ⊢
   linarith only[p]
- .have p:=uDJXTrade76 site div info lev
-  by_cases ap:1<=a <;> norm_num [rateTwoDeepTrade76,Rate.pen,Rate.node,Mix.eval,ap] at p ⊢ <;> linarith only[p]
- .have p:=uBYg76 lev site div pole info
+ ·have p:=uDJXTrade76 site div info lev
+  by_cases ap:1≤a <;> norm_num [rateTwoDeepTrade76,Rate.pen,Rate.node,Mix.eval,ap] at p ⊢ <;> linarith only[p]
+ ·have p:=uBYg76 lev site div pole info
   norm_num [rateTwoDeep76,rateTwoDeepTrade76,Rate.pen,Rate.node] at p ⊢
   linarith only[p,par,fi,fm]
- .have p:=uBYg76 lev site div pole info
+ ·have p:=uBYg76 lev site div pole info
   norm_num [rateTwoDeep76,rateTwoDeepTrade76,Rate.pen,Rate.node] at p ⊢
   linarith only[p,par,fi,fm]
 def rateTwoJ1Trade76 : Rate:=⟨6291243,2984490,3936928,913588,76791,344000,244671⟩
 private theorem uDJhTrade76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
- 0  <=  316136*((8*a+20*ρ-8*τ))+1470912*(H)+315511*(y)-1472734*(τ)+5000*((ucQ76 2 τ))+1562000*(φ)+76791*(i)+244671*(m)-913588*((a%2))+2984490:=by
+ 0  ≤  316136*((8*a+20*ρ-8*τ))+1470912*(H)+315511*(y)-1472734*(τ)+5000*((ucQ76 2 τ))+1562000*(φ)+76791*(i)+244671*(m)-913588*((a%2))+2984490:=by
  let _E:List Int:=[τ,a,y,ρ,H,t,a % 2,ucQ76 2 τ,m,i,φ,τ / 2,t / 2,a / 2,(a + y + ρ - 2 * τ) / 2,0,0,0,0,0,0,0,0,0,ρ / 2]
  have ha:=s.ha
  have ht:=s.ht
@@ -781,255 +789,256 @@ private theorem uDJhTrade76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f3 := _bfF3 a
  have f4 := _bfF4 a
  have f5 := _bfF5 ha
- have f6 : 0 <= 2*t-a-H-y /\ 0 <= -(2*t-a-H-y) := by clear * - tt0;omega
- have f7 : 0 <= a := ha
- have f8 : 0 <= τ := ht
- have f9 : 0 <= i := hn
- have f10 : 0 <= m := mn
- have f11 : 0 <= τ-2*(τ/2) /\ 0 <= -(τ-2*(τ/2)) := by clear * - dv;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := ha
+ have f8 : 0 ≤ τ := ht
+ have f9 : 0 ≤ i := hn
+ have f10 : 0 ≤ m := mn
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
  have f12 := _bfDiv2 ρ
- have f13 : 0 <= H+1 := by clear * - mh;omega
- have f14 : 0 <= (8*a+20*ρ-8*τ)+8 := by clear * - d;omega
+ have f13 : 0 ≤ H+1 := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)+8 := by clear * - d;omega
  have f15 := _bfQ20 τ
  have f16 := _bfQ21 τ
- have f19 : 0 <= y /\ 0 <= 1-y := by clear * - hy;split_ifs at hy <;> omega
- have f20 : 0 <= -τ /\ 0 <= -y \/ 0 <= τ-1 /\ 0 <= y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f21 : 0 <= -τ \/ 0 <= (8*a+20*ρ-8*τ)+4*H-4*a+12 \/ 0 <= (8*a+20*ρ-8*τ)-a-16*τ-3*H+11 \/ 0 <= (8*a+20*ρ-8*τ)-3*a-32*τ+15 := by clear * - hp;omega
- have f23 : 0 <= -τ \/ 0 <= (8*a+20*ρ-8*τ)-a \/ 0 <= (8*a+20*ρ-8*τ)-4*a+4*H+(12) := by clear * - pol;omega
- have f24 : 0 <= (8*a+20*ρ-8*τ)-a+11 \/ 0 <= (8*a+20*ρ-8*τ)-4*a+4*H+(12) := by clear * - pol;omega
- have f26 : 0 <= (8*a+20*ρ-8*τ)+7 \/ 0 <= H-a-1 /\ 0 <= τ-1 := by clear * - d pos;omega
- have f27 : 0 <= (8*a+20*ρ-8*τ)-(-3) \/ 0 <= (-5)-(8*a+20*ρ-8*τ) \/ 0 <= τ-(1) \/ 0 <= (-1)-τ \/ 0 <= a-(8) \/ 0 <= (6)-a \/ 0 <= H-5 := by clear * - first;omega
- have f31 : 0 <= (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) /\ 0 <= -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
- have f32 : 0 <= (t)-2*(t/2) /\ 0 <= 1-(t)+2*(t/2) := by clear * -; omega
- have f33 : 0 <= φ+t-2*(t/2) := by clear * - floor0;omega
- have f34 : 0 <= φ+1 := by clear * - floor0;omega
+ have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
+ have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
+ have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+12 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+11 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+15 := by clear * - hp;omega
+ have f23 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-a ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(12) := by clear * - pol;omega
+ have f24 : 0 ≤ (8*a+20*ρ-8*τ)-a+11 ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(12) := by clear * - pol;omega
+ have f26 : 0 ≤ (8*a+20*ρ-8*τ)+7 ∨ 0 ≤ H-a-1 ∧ 0 ≤ τ-1 := by clear * - d pos;omega
+ have f27 : 0 ≤ (8*a+20*ρ-8*τ)-(-3) ∨ 0 ≤ (-5)-(8*a+20*ρ-8*τ) ∨ 0 ≤ τ-(1) ∨ 0 ≤ (-1)-τ ∨ 0 ≤ a-(8) ∨ 0 ≤ (6)-a ∨ 0 ≤ H-5 := by clear * - first;omega
+ have f31 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
+ have f32 : 0 ≤ (t)-2*(t/2) ∧ 0 ≤ 1-(t)+2*(t/2) := by clear * -; omega
+ have f33 : 0 ≤ φ+t-2*(t/2) := by clear * - floor0;omega
+ have f34 : 0 ≤ φ+1 := by clear * - floor0;omega
  have f39 := _bfZ0 (3*a+1)
  have f40 := _bfZ0 (4*a+3*y+4*ρ+1)
  have f41 := _bfZ0 (t+4*τ-y)
- have f42 : 0 <= (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) /\ 0 <= -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by clear * -; omega
- have f45 : 0 <= -τ \/ 0 <= -t-1 \/ 0 <= 1-a-ρ-6*τ \/ 0 <= -(4*a+3*y+4*ρ+1)-1 \/ 0 <= -(t+4*τ-y)-1 \/ 0 <= -(t+4*τ-y+(a+y+ρ-2*τ))-1 \/ 0 <= (a+y+ρ-2*τ) \/ 0 <= 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(3*a+1) \/ 0 <= 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(4*a+3*y+4*ρ+1) \/ 0 <= φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y) \/ 0 <= φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y+(a+y+ρ-2*τ)) \/ 0 <= φ+(a+y+ρ-2*τ) := by
+ have f42 : 0 ≤ (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) ∧ 0 ≤ -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by clear * -; omega
+ have f45 : 0 ≤ -τ ∨ 0 ≤ -t-1 ∨ 0 ≤ 1-a-ρ-6*τ ∨ 0 ≤ -(4*a+3*y+4*ρ+1)-1 ∨ 0 ≤ -(t+4*τ-y)-1 ∨ 0 ≤ -(t+4*τ-y+(a+y+ρ-2*τ))-1 ∨ 0 ≤ (a+y+ρ-2*τ) ∨ 0 ≤ 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(3*a+1) ∨ 0 ≤ 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(4*a+3*y+4*ρ+1) ∨ 0 ≤ φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y) ∨ 0 ≤ φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y+(a+y+ρ-2*τ)) ∨ 0 ≤ φ+(a+y+ρ-2*τ) := by
   clear * - info lev ha;by_cases eq:uiu a ρ τ y t
-  .have law:=(info.law eq).second lev
+  ·have law:=(info.law eq).second lev
    simp only[zz,root1,fee64,ufA] at law
    omega
   unfold uiu ufA at eq
   omega
  have f98 := _bfQ20 τ
- have f110 : 0 <= τ-2*(τ/2) /\ 0 <= 2*(τ/2)-τ := by clear * - dv; omega
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
  have f111 := _bfEq0' s.intt
- have f112 : 0 <= τ := by exact s.ht
- have f113 : 0 <= (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) /\ 0 <= 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
+ have f112 : 0 ≤ τ := by exact s.ht
+ have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
  have f104 := _bfQ23 τ
  have f108 := _bfQ27 τ
  by_contra! bad64
- have bad : 0 <= -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+315511*(y)-1472734*(τ)+5000*((ucQ76 2 τ))+1562000*(φ)+76791*(i)+244671*(m)-913588*((a%2))+2984490) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+315511*(y)-1472734*(τ)+5000*((ucQ76 2 τ))+1562000*(φ)+76791*(i)+244671*(m)-913588*((a%2))+2984490) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge t 0
- .exact _c0 _E 0 f13 f19.1 f6.1 f7 hh0
- .obtain f20|f20:=f20
-  .obtain hh2|hh2:=lt_or_ge (t/2) 0
-   .exact _c3 _E 2 f32.2 hh0 hh2
-   .obtain f26|f26:=f26
-    .obtain hh4|hh4:=lt_or_ge ρ 0
-     .obtain hh5|hh5:=lt_or_ge (ρ/2) 0
-      .obtain hh6|hh6:=lt_or_ge φ 0
-       .obtain hh7|hh7:=lt_or_ge a 2
-        .exact _c0 _E 1 f26 f8 hh4 hh7
-        .obtain hh8|hh8:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
-         .exact _c3 _E 3 f19.1 f20.1 f26 f31.2 hh7 hh8
-         .obtain hh9|hh9:=lt_or_ge (2*a+5*ρ-2*τ) 1
-          .obtain hh10|hh10:=lt_or_ge ρ (-1)
-           .obtain f24|f24:=f24
-            .obtain hh12|hh12:=lt_or_ge t 2
-             .exact _c3 _E 4 f13 f19.1 f26 f6.1 f8 hh10 hh12
-             .obtain hh13|hh13:=lt_or_ge (t/2) 1
-              .exact _c3 _E 5 f32.2 hh12 hh13
-              .obtain hh14|hh14:=lt_or_ge (2*a+5*ρ-2*τ) (-1)
-               .exact _c0 _E 23 f26 hh14
-               .obtain hh15|hh15:=lt_or_ge ((a+y+ρ-2*τ)/2) 2
-                .exact _c3 _E 6 f19.1 f20.1 f26 f31.2 hh10 hh15
-                .obtain hh16|hh16:=lt_or_ge (ρ/2) (-1)
-                 .obtain f27|f27|f27|f27|f27|f27|f27:=f27
-                  .obtain hh18|hh18:=lt_or_ge (a/2) 4
-                   .exact _c3 _E 7 f12.2 f27 f3.1 f4.2 f8 hh16 hh18
-                   .obtain hh19|hh19:=lt_or_ge t 4
-                    .exact _c0 _E 12 f13 f19.1 f3.2 f4.1 f6.1 hh18 hh19
-                    .obtain hh20|hh20:=lt_or_ge (t/2) 2
-                     .exact _c3 _E 8 f32.2 hh19 hh20
-                     .obtain hh21|hh21:=lt_or_ge (a/2) 5
-                      .exact _c3 _E 9 bad f98 f10 f20.1 f20.2 f27 f3.1 f33 f4.2 f6.2 f9 hh20 hh21 hh6
-                      .obtain hh22|hh22:=lt_or_ge H 0
-                       .obtain hh23|hh23:=lt_or_ge (a/2) 6
-                        .obtain hh24|hh24:=lt_or_ge ρ (-4)
-                         .exact _c3 _E 10 f27 f3.1 f4.2 f8 hh23 hh24
-                         .exact _c3 _E 11 bad f98 f10 f20.1 f20.2 f3.2 f33 f6.2 f9 hh20 hh21 hh22 hh24 hh6
-                        .exact _c3 _E 12 f24 f3.2 f4.1 hh23 hh9
-                       .exact _c3 _E 13 bad f98 f10 f19.1 f20.1 f24 f3.2 f34 f4.2 f9 hh21 hh22
-                  .exact _c3 _E 14 f27 hh14
-                  .exact _c0 _E 4 f20.1 f27
-                  .exact _c3 _E 15 f27 f8
-                  .obtain hh18|hh18:=lt_or_ge (a/2) 4
-                   .exact _c3 _E 16 f27 f3.1 f4.2 hh18
-                   .obtain hh19|hh19:=lt_or_ge (t/2) 2
-                    .exact _c3 _E 17 f13 f19.1 f27 f32.2 f6.1 hh19
-                    .obtain hh20|hh20:=lt_or_ge ρ (-4)
-                     .exact _c3 _E 18 f24 f8 hh20 hh9
-                     .exact _c3 _E 19 bad f98 f10 f20.1 f20.2 f24 f33 f4.2 f6.2 f9 hh19 hh20 hh6
-                  .exact _c3 _E 20 f12.2 f26 f27 f8 hh16
-                  .exact _c3 _E 21 bad f98 f10 f19.1 f20.1 f26 f27 f34 f4.2 f9
-                 .exact _c3 _E 22 bad f98 f10 f12.1 f13 f20.2 f31.1 f34 f4.2 f8 f9 hh15 hh16
-            .first | linarith only[bad,f98,f10,f19,f24,f26,f34,f4,f8,f9,hh10] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
-           .exact _c3 _E 23 bad f98 f10 f13 f20.2 f31.1 f34 f4.2 f8 f9 hh10 hh8
-          .exact _c3 _E 24 bad f98 f10 f13 f19.1 f20.1 f34 f4.2 f9 hh9
-       .obtain hh7|hh7:=lt_or_ge a 2
-        .exact _c0 _E 1 f26 f8 hh4 hh7
-        .obtain hh8|hh8:=lt_or_ge t 1
-         .exact _c0 _E 2 f13 f19.1 f6.1 hh7 hh8
-         .obtain hh9|hh9:=lt_or_ge (a/2) 1
-          .exact _c0 _E 25 f3.1 f4.2 hh7 hh9
-          .obtain hh10|hh10:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
-           .exact _c3 _E 25 bad f98 f10 f19.1 f20.1 f26 f3.2 f31.2 f6.2 f9 hh10 hh6 hh8 hh9
-           .obtain hh11|hh11:=lt_or_ge (a/2) 2
-            .exact _c3 _E 26 bad f98 f10 f13 f20.2 f3.1 f31.1 f4.2 f8 f9 hh10 hh11 hh6
-            .obtain hh12|hh12:=lt_or_ge t 2
-             .exact _c3 _E 27 f13 f19.1 f3.2 f4.1 f6.1 hh11 hh12
-             .obtain f24|f24:=f24
-              .obtain hh14|hh14:=lt_or_ge (t/2) 1
-               .exact _c3 _E 5 f32.2 hh12 hh14
-               .obtain hh15|hh15:=lt_or_ge a 5
-                .exact _c3 _E 28 bad f98 f10 f20.1 f20.2 f26 f3.2 f6.2 f9 hh11 hh12 hh15 hh6
-                .obtain hh16|hh16:=lt_or_ge ((a+y+ρ-2*τ)/2) 2
-                 .exact _c0 _E 9 f19.1 f20.1 f26 f31.2 hh15 hh16
-                 .obtain hh17|hh17:=lt_or_ge (2*a+5*ρ-2*τ) 0
-                  .obtain f27|f27|f27|f27|f27|f27|f27:=f27
-                   .exact _c3 _E 29 f27 hh17
-                   .exact _c3 _E 30 f20.2 f24 f27 f31.1 f8 hh16
-                   .exact _c0 _E 4 f20.1 f27
-                   .exact _c3 _E 15 f27 f8
-                   .exact _c3 _E 31 f24 f27 hh17
-                   .exact _c4 _E 0 bad f98 f10 f13 f20.2 f27 f31.1 f4.2 f8 f9 hh16 hh6
-                   .exact _c4 _E 1 bad f98 f10 f19.1 f20.1 f26 f27 f4.2 f9 hh6
-                  .exact _c4 _E 2 bad f98 f10 f13 f19.1 f20.1 f4.2 f9 hh17 hh6
-              .exact _c4 _E 3 bad f98 f10 f19.1 f20.1 f24 f26 f3.2 f6.2 f9 hh11 hh12 hh6
-      .exact _c4 _E 4 f12.1 hh4 hh5
-     .exact _c4 _E 5 bad f98 f10 f20.1 f20.2 f34 f4.2 f6.2 f7 f9 hh0 hh4
-    .exact _c0 _E 4 f20.1 f26.2
-  .obtain f26|f26:=f26
-   .obtain hh3|hh3:=lt_or_ge (τ/2) 1
-    .exact _c0 _E 20 f11.2 f20.1 hh3
-    .obtain f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45:=f45
-     .exact _c0 _E 21 f20.1 f45
-     .exact _c1 _E 25 f45 hh0
-     .exact _c4 _E 6 f11.1 f26 f45 f7 hh3
-     .exact _c4 _E 7 f20.1 f20.2 f26 f45 f7
-     .exact _c1 _E 28 f11.1 f19.2 f45 hh0 hh3
-     .exact _c4 _E 8 f11.1 f26 f45 f7 hh0 hh3
-     .obtain hh5|hh5:=lt_or_ge t 2
-      .exact _c4 _E 9 bad f98 f10 f11.1 f13 f19.2 f34 f4.2 f45 f6.1 f9 hh3 hh5
-      .obtain hh6|hh6:=lt_or_ge (t/2) 1
-       .exact _c3 _E 5 f32.2 hh5 hh6
-       .obtain f23|f23|f23:=f23
-        .exact _c0 _E 21 f20.1 f23
-        .obtain hh8|hh8:=lt_or_ge a 4
-         .exact _c4 _E 10 bad f98 f10 f11.1 f19.2 f33 f4.2 f45 f6.2 f9 hh3 hh5 hh6 hh8
-         .obtain hh9|hh9:=lt_or_ge (a/2) 2
-          .exact _c4 _E 11 f3.1 f4.2 hh8 hh9
-          .obtain f21|f21|f21|f21:=f21
-           .exact _c0 _E 21 f20.1 f21
-           .obtain hh11|hh11:=lt_or_ge t 3
-            .exact _c4 _E 12 bad f98 f10 f13 f19.2 f21 f3.2 f33 f45 f6.1 f9 hh11 hh6 hh9
-            .obtain hh12|hh12:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
-             .obtain hh13|hh13:=lt_or_ge t 4
-              .obtain hh14|hh14:=lt_or_ge ρ 0
-               .exact _c4 _E 13 f13 f20.2 f23 f31.2 f6.1 hh12 hh13 hh14
-               .exact _c4 _E 14 bad f98 f10 f13 f19.2 f34 f4.2 f45 f6.2 f9 hh11 hh14
-              .exact _c4 _E 15 bad f98 f10 f19.2 f21 f23 f34 f4.2 f45 f6.2 f9 hh13
-             .exact _c4 _E 16 bad f98 f10 f11.1 f13 f19.2 f21 f31.1 f34 f4.2 f9 hh12 hh3
-           .first | linarith only[bad,f98,f10,f11,f13,f21,f33,f34,f4,f6,f9,hh3,hh6] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
-           .exact _c4 _E 17 bad f98 f10 f11.1 f13 f19.2 f21 f3.2 f33 f4.2 f6.2 f9 hh3 hh6 hh9
-        .obtain hh8|hh8:=lt_or_ge a 4
-         .exact _c4 _E 10 bad f98 f10 f11.1 f19.2 f33 f4.2 f45 f6.2 f9 hh3 hh5 hh6 hh8
-         .obtain hh9|hh9:=lt_or_ge (a/2) 2
-          .exact _c4 _E 11 f3.1 f4.2 hh8 hh9
-          .obtain hh10|hh10:=lt_or_ge t 3
-           .exact _c4 _E 18 bad f98 f10 f13 f19.2 f23 f3.2 f33 f45 f6.1 f9 hh10 hh6 hh9
-           .obtain hh11|hh11:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
-            .obtain hh12|hh12:=lt_or_ge τ 3
-             .exact _c4 _E 19 bad f98 f10 f20.2 f23 f3.2 f31.2 f34 f9 hh11 hh12 hh8 hh9
-             .obtain hh13|hh13:=lt_or_ge (τ/2) 2
-              .exact _c0 _E 27 f11.2 hh12 hh13
-              .exact _c4 _E 20 bad f98 f10 f11.1 f13 f19.2 f23 f34 f4.2 f45 f9 hh13
-            .exact _c4 _E 21 bad f98 f10 f11.1 f13 f19.2 f23 f31.1 f34 f4.2 f9 hh11 hh3
-     .obtain hh5|hh5:=lt_or_ge ρ 1
-      .obtain f23|f23|f23:=f23
-       .exact _c0 _E 21 f20.1 f23
-       .exact _c4 _E 22 bad f98 f10 f11.1 f13 f19.2 f23 f4.2 f45 f6.2 f9 hh3 hh5
-       .obtain hh7|hh7:=lt_or_ge φ 2
-        .exact _c4 _E 23 bad f98 f10 f11.1 f19.2 f26 f4.2 f45 f6.2 f9 hh3 hh5 hh7
-        .first | linarith only[bad,f98,f10,f11,f20,f23,f26,f4,f9,hh3,hh5,hh7] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
-      .exact _c4 _E 24 bad f98 f10 f13 f19.2 f26 f45 f5 f6.2 f7 f9 hh5
-     .exact _c4 _E 25 bad f98 f10 f11.1 f13 f20.2 f26 f4.2 f45 f6.2 f9 hh0 hh3
-     .obtain f24|f24:=f24
-      .obtain f23|f23|f23:=f23
-       .exact _c0 _E 21 f20.1 f23
-       .exact _c4 _E 26 bad f98 f10 f11.1 f13 f19.2 f23 f34 f4.2 f45 f9 hh3
-       .exact _c4 _E 27 bad f98 f10 f11.1 f13 f19.2 f23 f24 f4.2 f45 f9 hh3
-      .exact _c4 _E 28 bad f98 f10 f11.1 f13 f19.2 f24 f26 f4.2 f45 f9 hh3
-     .exact _c4 _E 29 bad f98 f10 f11.1 f13 f19.2 f26 f4.2 f45 f9 hh3
-     .obtain f23|f23|f23:=f23
-      .exact _c0 _E 21 f20.1 f23
-      .obtain hh6|hh6:=lt_or_ge (2*a+5*ρ-2*τ) 1
-       .exact _c4 _E 30 bad f98 f10 f11.1 f13 f19.2 f23 f4.2 f45 f9 hh3 hh6
-       .obtain f21|f21|f21|f21:=f21
-        .exact _c0 _E 21 f20.1 f21
-        .obtain hh8|hh8:=lt_or_ge (a/2) 2
-         .obtain hh9|hh9:=lt_or_ge t 2
-          .exact _c4 _E 31 bad f98 f10 f11.1 f13 f19.2 f4.2 f45 f6.1 f9 hh3 hh6 hh9
-          .exact _c5 _E 0 bad f98 f10 f11.1 f19.2 f23 f3.1 f4.2 f45 f6.2 f9 hh3 hh8 hh9
-         .obtain hh9|hh9:=lt_or_ge ρ 0
-          .exact _c5 _E 1 bad f98 f10 f11.1 f20.2 f21 f23 f34 f4.2 f9 hh3 hh9
-          .exact _c5 _E 2 bad f98 f10 f13 f19.2 f23 f3.2 f4.2 f45 f9 hh8 hh9
-        .exact _c5 _E 3 bad f98 f10 f11.1 f13 f19.2 f21 f34 f4.2 f45 f9 hh3
-        .exact _c5 _E 4 bad f98 f10 f11.1 f13 f19.2 f21 f34 f4.2 f45 f9 hh3
-      .obtain hh6|hh6:=lt_or_ge H 0
-       .obtain hh7|hh7:=lt_or_ge a 1
-        .exact _c5 _E 5 bad f98 f10 f11.1 f13 f19.2 f26 f45 f5 f9 hh3 hh7
-        .obtain hh8|hh8:=lt_or_ge t 1
-         .exact _c5 _E 6 f13 f20.2 f6.1 hh7 hh8
-         .obtain hh9|hh9:=lt_or_ge (a/2) 1
-          .exact _c5 _E 7 f19.2 f3.1 f4.2 f6.2 hh6 hh8 hh9
-          .obtain hh10|hh10:=lt_or_ge a 3
-           .exact _c5 _E 8 bad f98 f10 f11.1 f13 f19.2 f23 f3.2 f45 f9 hh10 hh3 hh9
-           .obtain hh11|hh11:=lt_or_ge t 2
-            .exact _c5 _E 9 f13 f20.2 f6.1 hh10 hh11
-            .obtain hh12|hh12:=lt_or_ge (a/2) 2
-             .exact _c5 _E 10 f19.2 f3.1 f4.2 f6.2 hh11 hh12 hh6
-             .obtain hh13|hh13:=lt_or_ge t 3
-              .exact _c5 _E 11 bad f98 f10 f11.1 f13 f19.2 f23 f3.2 f45 f6.1 f9 hh12 hh13 hh3
-              .exact _c5 _E 12 bad f98 f10 f19.2 f23 f34 f4.2 f45 f6.2 f9 hh13 hh6
-       .obtain hh7|hh7:=lt_or_ge (2*a+5*ρ-2*τ) (-1)
-        .exact _c0 _E 23 f26 hh7
-        .obtain hh8|hh8:=lt_or_ge (a/2) 1
-         .exact _c5 _E 13 bad f98 f10 f11.1 f19.2 f26 f3.1 f4.2 f45 f9 hh3 hh6 hh8
-         .exact _c5 _E 14 bad f98 f10 f11.1 f19.2 f23 f3.2 f4.2 f45 f9 hh3 hh6 hh8
-   .obtain hh3|hh3:=lt_or_ge (τ/2) 1
-    .exact _c0 _E 20 f11.2 f20.1 hh3
-    .obtain f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45:=f45
-     .exact _c0 _E 21 f20.1 f45
-     .exact _c1 _E 25 f45 hh0
-     .exact _c5 _E 15 f11.1 f14 f45 f7 hh3
-     .exact _c5 _E 16 f14 f20.1 f20.2 f45 f7
-     .exact _c5 _E 17 f19.2 f26.1 f26.2 f45 f6.1 f7
-     .exact _c5 _E 18 f14 f20.1 f20.2 f26.1 f45 f6.1 f7
-     .exact _c5 _E 19 bad f98 f10 f14 f19.2 f26.1 f26.2 f34 f4.2 f45 f9
-     .exact _c5 _E 20 bad f98 f10 f11.1 f14 f19.2 f26.1 f45 f5 f6.2 f7 f9 hh3
-     .exact _c5 _E 21 bad f98 f10 f14 f20.1 f20.2 f26.1 f4.2 f45 f6.2 f7 f9
-     .exact _c5 _E 22 bad f98 f10 f14 f19.2 f26.1 f26.2 f4.2 f45 f7 f9
-     .exact _c5 _E 23 bad f98 f10 f14 f19.2 f26.1 f26.2 f4.2 f45 f7 f9
-     .exact _c5 _E 24 bad f98 f10 f14 f19.2 f26.1 f26.2 f4.2 f45 f7 f9
+ ·exact _c0 _E 0 f13 f19.1 f6.1 f7 hh0
+ ·obtain f20|f20:=f20
+  ·obtain hh2|hh2:=lt_or_ge (t/2) 0
+   ·exact _c3 _E 2 f32.2 hh0 hh2
+   ·obtain f26|f26:=f26
+    ·obtain hh4|hh4:=lt_or_ge ρ 0
+     ·obtain hh5|hh5:=lt_or_ge (ρ/2) 0
+      ·obtain hh6|hh6:=lt_or_ge φ 0
+       ·obtain hh7|hh7:=lt_or_ge a 2
+        ·exact _c0 _E 1 f26 f8 hh4 hh7
+        ·obtain hh8|hh8:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
+         ·exact _c3 _E 3 f19.1 f20.1 f26 f31.2 hh7 hh8
+         ·obtain hh9|hh9:=lt_or_ge (2*a+5*ρ-2*τ) 1
+          ·obtain hh10|hh10:=lt_or_ge ρ (-1)
+           ·obtain f24|f24:=f24
+            ·obtain hh12|hh12:=lt_or_ge t 2
+             ·exact _c3 _E 4 f13 f19.1 f26 f6.1 f8 hh10 hh12
+             ·obtain hh13|hh13:=lt_or_ge (t/2) 1
+              ·exact _c3 _E 5 f32.2 hh12 hh13
+              ·obtain hh14|hh14:=lt_or_ge (2*a+5*ρ-2*τ) (-1)
+               ·exact _c0 _E 23 f26 hh14
+               ·obtain hh15|hh15:=lt_or_ge ((a+y+ρ-2*τ)/2) 2
+                ·exact _c3 _E 6 f19.1 f20.1 f26 f31.2 hh10 hh15
+                ·obtain hh16|hh16:=lt_or_ge (ρ/2) (-1)
+                 ·obtain f27|f27|f27|f27|f27|f27|f27:=f27
+                  ·obtain hh18|hh18:=lt_or_ge (a/2) 4
+                   ·exact _c3 _E 7 f12.2 f27 f3.1 f4.2 f8 hh16 hh18
+                   ·obtain hh19|hh19:=lt_or_ge t 4
+                    ·exact _c0 _E 12 f13 f19.1 f3.2 f4.1 f6.1 hh18 hh19
+                    ·obtain hh20|hh20:=lt_or_ge (t/2) 2
+                     ·exact _c3 _E 8 f32.2 hh19 hh20
+                     ·obtain hh21|hh21:=lt_or_ge (a/2) 5
+                      ·exact _c3 _E 9 bad f98 f10 f20.1 f20.2 f27 f3.1 f33 f4.2 f6.2 f9 hh20 hh21 hh6
+                      ·obtain hh22|hh22:=lt_or_ge H 0
+                       ·obtain hh23|hh23:=lt_or_ge (a/2) 6
+                        ·obtain hh24|hh24:=lt_or_ge ρ (-4)
+                         ·exact _c3 _E 10 f27 f3.1 f4.2 f8 hh23 hh24
+                         ·exact _c3 _E 11 bad f98 f10 f20.1 f20.2 f3.2 f33 f6.2 f9 hh20 hh21 hh22 hh24 hh6
+                        ·exact _c3 _E 12 f24 f3.2 f4.1 hh23 hh9
+                       ·exact _c3 _E 13 bad f98 f10 f19.1 f20.1 f24 f3.2 f34 f4.2 f9 hh21 hh22
+                  ·exact _c3 _E 14 f27 hh14
+                  ·exact _c0 _E 4 f20.1 f27
+                  ·exact _c3 _E 15 f27 f8
+                  ·obtain hh18|hh18:=lt_or_ge (a/2) 4
+                   ·exact _c3 _E 16 f27 f3.1 f4.2 hh18
+                   ·obtain hh19|hh19:=lt_or_ge (t/2) 2
+                    ·exact _c3 _E 17 f13 f19.1 f27 f32.2 f6.1 hh19
+                    ·obtain hh20|hh20:=lt_or_ge ρ (-4)
+                     ·exact _c3 _E 18 f24 f8 hh20 hh9
+                     ·exact _c3 _E 19 bad f98 f10 f20.1 f20.2 f24 f33 f4.2 f6.2 f9 hh19 hh20 hh6
+                  ·exact _c3 _E 20 f12.2 f26 f27 f8 hh16
+                  ·exact _c3 _E 21 bad f98 f10 f19.1 f20.1 f26 f27 f34 f4.2 f9
+                 ·exact _c3 _E 22 bad f98 f10 f12.1 f13 f20.2 f31.1 f34 f4.2 f8 f9 hh15 hh16
+            ·first | linarith only[bad,f98,f10,f19,f24,f26,f34,f4,f8,f9,hh10] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
+           ·exact _c3 _E 23 bad f98 f10 f13 f20.2 f31.1 f34 f4.2 f8 f9 hh10 hh8
+          ·exact _c3 _E 24 bad f98 f10 f13 f19.1 f20.1 f34 f4.2 f9 hh9
+       ·obtain hh7|hh7:=lt_or_ge a 2
+        ·exact _c0 _E 1 f26 f8 hh4 hh7
+        ·obtain hh8|hh8:=lt_or_ge t 1
+         ·exact _c0 _E 2 f13 f19.1 f6.1 hh7 hh8
+         ·obtain hh9|hh9:=lt_or_ge (a/2) 1
+          ·exact _c0 _E 25 f3.1 f4.2 hh7 hh9
+          ·obtain hh10|hh10:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
+           ·exact _c3 _E 25 bad f98 f10 f19.1 f20.1 f26 f3.2 f31.2 f6.2 f9 hh10 hh6 hh8 hh9
+           ·obtain hh11|hh11:=lt_or_ge (a/2) 2
+            ·exact _c3 _E 26 bad f98 f10 f13 f20.2 f3.1 f31.1 f4.2 f8 f9 hh10 hh11 hh6
+            ·obtain hh12|hh12:=lt_or_ge t 2
+             ·exact _c3 _E 27 f13 f19.1 f3.2 f4.1 f6.1 hh11 hh12
+             ·obtain f24|f24:=f24
+              ·obtain hh14|hh14:=lt_or_ge (t/2) 1
+               ·exact _c3 _E 5 f32.2 hh12 hh14
+               ·obtain hh15|hh15:=lt_or_ge a 5
+                ·exact _c3 _E 28 bad f98 f10 f20.1 f20.2 f26 f3.2 f6.2 f9 hh11 hh12 hh15 hh6
+                ·obtain hh16|hh16:=lt_or_ge ((a+y+ρ-2*τ)/2) 2
+                 ·exact _c0 _E 9 f19.1 f20.1 f26 f31.2 hh15 hh16
+                 ·obtain hh17|hh17:=lt_or_ge (2*a+5*ρ-2*τ) 0
+                  ·obtain f27|f27|f27|f27|f27|f27|f27:=f27
+                   ·exact _c3 _E 29 f27 hh17
+                   ·exact _c3 _E 30 f20.2 f24 f27 f31.1 f8 hh16
+                   ·exact _c0 _E 4 f20.1 f27
+                   ·exact _c3 _E 15 f27 f8
+                   ·exact _c3 _E 31 f24 f27 hh17
+                   ·exact _c4 _E 0 bad f98 f10 f13 f20.2 f27 f31.1 f4.2 f8 f9 hh16 hh6
+                   ·exact _c4 _E 1 bad f98 f10 f19.1 f20.1 f26 f27 f4.2 f9 hh6
+                  ·exact _c4 _E 2 bad f98 f10 f13 f19.1 f20.1 f4.2 f9 hh17 hh6
+              ·exact _c4 _E 3 bad f98 f10 f19.1 f20.1 f24 f26 f3.2 f6.2 f9 hh11 hh12 hh6
+      ·exact _c4 _E 4 f12.1 hh4 hh5
+     ·exact _c4 _E 5 bad f98 f10 f20.1 f20.2 f34 f4.2 f6.2 f7 f9 hh0 hh4
+    ·exact _c0 _E 4 f20.1 f26.2
+  ·obtain f26|f26:=f26
+   ·obtain hh3|hh3:=lt_or_ge (τ/2) 1
+    ·exact _c0 _E 20 f11.2 f20.1 hh3
+    ·obtain f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45:=f45
+     ·exact _c0 _E 21 f20.1 f45
+     ·exact _c1 _E 25 f45 hh0
+     ·exact _c4 _E 6 f11.1 f26 f45 f7 hh3
+     ·exact _c4 _E 7 f20.1 f20.2 f26 f45 f7
+     ·exact _c1 _E 28 f11.1 f19.2 f45 hh0 hh3
+     ·exact _c4 _E 8 f11.1 f26 f45 f7 hh0 hh3
+     ·obtain hh5|hh5:=lt_or_ge t 2
+      ·exact _c4 _E 9 bad f98 f10 f11.1 f13 f19.2 f34 f4.2 f45 f6.1 f9 hh3 hh5
+      ·obtain hh6|hh6:=lt_or_ge (t/2) 1
+       ·exact _c3 _E 5 f32.2 hh5 hh6
+       ·obtain f23|f23|f23:=f23
+        ·exact _c0 _E 21 f20.1 f23
+        ·obtain hh8|hh8:=lt_or_ge a 4
+         ·exact _c4 _E 10 bad f98 f10 f11.1 f19.2 f33 f4.2 f45 f6.2 f9 hh3 hh5 hh6 hh8
+         ·obtain hh9|hh9:=lt_or_ge (a/2) 2
+          ·exact _c4 _E 11 f3.1 f4.2 hh8 hh9
+          ·obtain f21|f21|f21|f21:=f21
+           ·exact _c0 _E 21 f20.1 f21
+           ·obtain hh11|hh11:=lt_or_ge t 3
+            ·exact _c4 _E 12 bad f98 f10 f13 f19.2 f21 f3.2 f33 f45 f6.1 f9 hh11 hh6 hh9
+            ·obtain hh12|hh12:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
+             ·obtain hh13|hh13:=lt_or_ge t 4
+              ·obtain hh14|hh14:=lt_or_ge ρ 0
+               ·exact _c4 _E 13 f13 f20.2 f23 f31.2 f6.1 hh12 hh13 hh14
+               ·exact _c4 _E 14 bad f98 f10 f13 f19.2 f34 f4.2 f45 f6.2 f9 hh11 hh14
+              ·exact _c4 _E 15 bad f98 f10 f19.2 f21 f23 f34 f4.2 f45 f6.2 f9 hh13
+             ·exact _c4 _E 16 bad f98 f10 f11.1 f13 f19.2 f21 f31.1 f34 f4.2 f9 hh12 hh3
+           ·first | linarith only[bad,f98,f10,f11,f13,f21,f33,f34,f4,f6,f9,hh3,hh6] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
+           ·exact _c4 _E 17 bad f98 f10 f11.1 f13 f19.2 f21 f3.2 f33 f4.2 f6.2 f9 hh3 hh6 hh9
+        ·obtain hh8|hh8:=lt_or_ge a 4
+         ·exact _c4 _E 10 bad f98 f10 f11.1 f19.2 f33 f4.2 f45 f6.2 f9 hh3 hh5 hh6 hh8
+         ·obtain hh9|hh9:=lt_or_ge (a/2) 2
+          ·exact _c4 _E 11 f3.1 f4.2 hh8 hh9
+          ·obtain hh10|hh10:=lt_or_ge t 3
+           ·exact _c4 _E 18 bad f98 f10 f13 f19.2 f23 f3.2 f33 f45 f6.1 f9 hh10 hh6 hh9
+           ·obtain hh11|hh11:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
+            ·obtain hh12|hh12:=lt_or_ge τ 3
+             ·exact _c4 _E 19 bad f98 f10 f20.2 f23 f3.2 f31.2 f34 f9 hh11 hh12 hh8 hh9
+             ·obtain hh13|hh13:=lt_or_ge (τ/2) 2
+              ·exact _c0 _E 27 f11.2 hh12 hh13
+              ·exact _c4 _E 20 bad f98 f10 f11.1 f13 f19.2 f23 f34 f4.2 f45 f9 hh13
+            ·exact _c4 _E 21 bad f98 f10 f11.1 f13 f19.2 f23 f31.1 f34 f4.2 f9 hh11 hh3
+     ·obtain hh5|hh5:=lt_or_ge ρ 1
+      ·obtain f23|f23|f23:=f23
+       ·exact _c0 _E 21 f20.1 f23
+       ·exact _c4 _E 22 bad f98 f10 f11.1 f13 f19.2 f23 f4.2 f45 f6.2 f9 hh3 hh5
+       ·obtain hh7|hh7:=lt_or_ge φ 2
+        ·exact _c4 _E 23 bad f98 f10 f11.1 f19.2 f26 f4.2 f45 f6.2 f9 hh3 hh5 hh7
+        ·first | linarith only[bad,f98,f10,f11,f20,f23,f26,f4,f9,hh3,hh5,hh7] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
+      ·exact _c4 _E 24 bad f98 f10 f13 f19.2 f26 f45 f5 f6.2 f7 f9 hh5
+     ·exact _c4 _E 25 bad f98 f10 f11.1 f13 f20.2 f26 f4.2 f45 f6.2 f9 hh0 hh3
+     ·obtain f24|f24:=f24
+      ·obtain f23|f23|f23:=f23
+       ·exact _c0 _E 21 f20.1 f23
+       ·exact _c4 _E 26 bad f98 f10 f11.1 f13 f19.2 f23 f34 f4.2 f45 f9 hh3
+       ·exact _c4 _E 27 bad f98 f10 f11.1 f13 f19.2 f23 f24 f4.2 f45 f9 hh3
+      ·exact _c4 _E 28 bad f98 f10 f11.1 f13 f19.2 f24 f26 f4.2 f45 f9 hh3
+     ·exact _c4 _E 29 bad f98 f10 f11.1 f13 f19.2 f26 f4.2 f45 f9 hh3
+     ·obtain f23|f23|f23:=f23
+      ·exact _c0 _E 21 f20.1 f23
+      ·obtain hh6|hh6:=lt_or_ge (2*a+5*ρ-2*τ) 1
+       ·exact _c4 _E 30 bad f98 f10 f11.1 f13 f19.2 f23 f4.2 f45 f9 hh3 hh6
+       ·obtain f21|f21|f21|f21:=f21
+        ·exact _c0 _E 21 f20.1 f21
+        ·obtain hh8|hh8:=lt_or_ge (a/2) 2
+         ·obtain hh9|hh9:=lt_or_ge t 2
+          ·exact _c4 _E 31 bad f98 f10 f11.1 f13 f19.2 f4.2 f45 f6.1 f9 hh3 hh6 hh9
+          ·exact _c5 _E 0 bad f98 f10 f11.1 f19.2 f23 f3.1 f4.2 f45 f6.2 f9 hh3 hh8 hh9
+         ·obtain hh9|hh9:=lt_or_ge ρ 0
+          ·exact _c5 _E 1 bad f98 f10 f11.1 f20.2 f21 f23 f34 f4.2 f9 hh3 hh9
+          ·exact _c5 _E 2 bad f98 f10 f13 f19.2 f23 f3.2 f4.2 f45 f9 hh8 hh9
+        ·exact _c5 _E 3 bad f98 f10 f11.1 f13 f19.2 f21 f34 f4.2 f45 f9 hh3
+        ·exact _c5 _E 4 bad f98 f10 f11.1 f13 f19.2 f21 f34 f4.2 f45 f9 hh3
+      ·obtain hh6|hh6:=lt_or_ge H 0
+       ·obtain hh7|hh7:=lt_or_ge a 1
+        ·exact _c5 _E 5 bad f98 f10 f11.1 f13 f19.2 f26 f45 f5 f9 hh3 hh7
+        ·obtain hh8|hh8:=lt_or_ge t 1
+         ·exact _c5 _E 6 f13 f20.2 f6.1 hh7 hh8
+         ·obtain hh9|hh9:=lt_or_ge (a/2) 1
+          ·exact _c5 _E 7 f19.2 f3.1 f4.2 f6.2 hh6 hh8 hh9
+          ·obtain hh10|hh10:=lt_or_ge a 3
+           ·exact _c5 _E 8 bad f98 f10 f11.1 f13 f19.2 f23 f3.2 f45 f9 hh10 hh3 hh9
+           ·obtain hh11|hh11:=lt_or_ge t 2
+            ·exact _c5 _E 9 f13 f20.2 f6.1 hh10 hh11
+            ·obtain hh12|hh12:=lt_or_ge (a/2) 2
+             ·exact _c5 _E 10 f19.2 f3.1 f4.2 f6.2 hh11 hh12 hh6
+             ·obtain hh13|hh13:=lt_or_ge t 3
+              ·exact _c5 _E 11 bad f98 f10 f11.1 f13 f19.2 f23 f3.2 f45 f6.1 f9 hh12 hh13 hh3
+              ·exact _c5 _E 12 bad f98 f10 f19.2 f23 f34 f4.2 f45 f6.2 f9 hh13 hh6
+       ·obtain hh7|hh7:=lt_or_ge (2*a+5*ρ-2*τ) (-1)
+        ·exact _c0 _E 23 f26 hh7
+        ·obtain hh8|hh8:=lt_or_ge (a/2) 1
+         ·exact _c5 _E 13 bad f98 f10 f11.1 f19.2 f26 f3.1 f4.2 f45 f9 hh3 hh6 hh8
+         ·exact _c5 _E 14 bad f98 f10 f11.1 f19.2 f23 f3.2 f4.2 f45 f9 hh3 hh6 hh8
+   ·obtain hh3|hh3:=lt_or_ge (τ/2) 1
+    ·exact _c0 _E 20 f11.2 f20.1 hh3
+    ·obtain f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45:=f45
+     ·exact _c0 _E 21 f20.1 f45
+     ·exact _c1 _E 25 f45 hh0
+     ·exact _c5 _E 15 f11.1 f14 f45 f7 hh3
+     ·exact _c5 _E 16 f14 f20.1 f20.2 f45 f7
+     ·exact _c5 _E 17 f19.2 f26.1 f26.2 f45 f6.1 f7
+     ·exact _c5 _E 18 f14 f20.1 f20.2 f26.1 f45 f6.1 f7
+     ·exact _c5 _E 19 bad f98 f10 f14 f19.2 f26.1 f26.2 f34 f4.2 f45 f9
+     ·exact _c5 _E 20 bad f98 f10 f11.1 f14 f19.2 f26.1 f45 f5 f6.2 f7 f9 hh3
+     ·exact _c5 _E 21 bad f98 f10 f14 f20.1 f20.2 f26.1 f4.2 f45 f6.2 f7 f9
+     ·exact _c5 _E 22 bad f98 f10 f14 f19.2 f26.1 f26.2 f4.2 f45 f7 f9
+     ·exact _c5 _E 23 bad f98 f10 f14 f19.2 f26.1 f26.2 f4.2 f45 f7 f9
+     ·exact _c5 _E 24 bad f98 f10 f14 f19.2 f26.1 f26.2 f4.2 f45 f7 f9
+
 private theorem uDJiTrade76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
- 0  <=  316136*((8*a+20*ρ-8*τ))+1470912*(H)+315511*(y)-1472734*(τ)+5000*((ucQ76 2 τ))+1562000*(φ)+76791*(i)+244671*(m)-913588*((a%2))-344000*(if (1:ℤ) <= a then (1:ℤ) else 0)+0:=by
+ 0  ≤  316136*((8*a+20*ρ-8*τ))+1470912*(H)+315511*(y)-1472734*(τ)+5000*((ucQ76 2 τ))+1562000*(φ)+76791*(i)+244671*(m)-913588*((a%2))-344000*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
  let _E:List Int:=[τ,a,y,ρ,H,t,a % 2,ucQ76 2 τ,0,0,φ,τ / 2,t / 2,a / 2,0,0,0,0,0,0,0,0,(a + y + ρ - 2 * τ + t) / 2,0,0,(((a + y + ρ - 2 * τ + t) / 2) + t) / 2]
  have ha:=s.ha
  have ht:=s.ht
@@ -1049,281 +1058,283 @@ private theorem uDJiTrade76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f3 := _bfF3 a
  have f4 := _bfF4 a
  have f5 := _bfF5 ha
- have f6 : 0 <= 2*t-a-H-y /\ 0 <= -(2*t-a-H-y) := by clear * - tt0;omega
- have f7 : 0 <= a := ha
- have f8 : 0 <= τ := ht
- have f9 : 0 <= i := hn
- have f10 : 0 <= m := mn
- have f11 : 0 <= τ-2*(τ/2) /\ 0 <= -(τ-2*(τ/2)) := by clear * - dv;omega
- have f13 : 0 <= H := by clear * - mh;omega
- have f14 : 0 <= (8*a+20*ρ-8*τ) := by clear * - d;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := ha
+ have f8 : 0 ≤ τ := ht
+ have f9 : 0 ≤ i := hn
+ have f10 : 0 ≤ m := mn
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
+ have f13 : 0 ≤ H := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by clear * - d;omega
  have f15 := _bfQ20 τ
  have f16 := _bfQ21 τ
- have f19 : 0 <= y /\ 0 <= 1-y := by clear * - hy;split_ifs at hy <;> omega
- have f20 : 0 <= -τ /\ 0 <= -y \/ 0 <= τ-1 /\ 0 <= y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f21 : 0 <= -τ \/ 0 <= (8*a+20*ρ-8*τ)+4*H-4*a+(-4) \/ 0 <= (8*a+20*ρ-8*τ)-a-16*τ-3*H+3 \/ 0 <= (8*a+20*ρ-8*τ)-3*a-32*τ+5 := by clear * - hp;omega
- have f22 : 0 <= τ-1 \/ 0 <= (8*a+20*ρ-8*τ)-a+0 := by clear * - pol;omega
- have f26 : 0 <= -a /\ 0 <= -(if (1:ℤ) <= a then (1:ℤ) else 0) \/ 0 <= a-1 /\ 0 <= (if (1:ℤ) <= a then (1:ℤ) else 0)-1 /\ 0 <= 1-(if (1:ℤ) <= a then (1:ℤ) else 0) := by split_ifs <;> omega
- have f27 : 0 <= 1-(if (1:ℤ) <= a then (1:ℤ) else 0) := by split_ifs <;> omega
- have f28 : 0 <= (8*a+20*ρ-8*τ)-1 \/ 0 <= -τ \/ 0 <= H-a-1 := by clear * - pos d;omega
- have f35 : 0 <= (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) /\ 0 <= -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
- have f36 : 0 <= (t)-2*(t/2) /\ 0 <= 1-(t)+2*(t/2) := by clear * -; omega
- have f37 : 0 <= φ+t-2*(t/2) := by clear * - floor0;omega
- have f38 : 0 <= φ+1 := by clear * - floor0;omega
- have f39 : 0 <= ((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2) /\ 0 <= 1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2) := by clear * -; omega
- have f40 : 0 <= ((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2) /\ 0 <= -(((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2)) := by clear * -; omega
- have f42 : 0 <= (((a+y+ρ-2*τ+t)/2)+t)-2*(((a+y+ρ-2*τ+t)/2+t)/2) /\ 0 <= 1-(((a+y+ρ-2*τ+t)/2)+t)+2*(((a+y+ρ-2*τ+t)/2+t)/2) := by clear * -; omega
+ have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
+ have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
+ have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+(-4) ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+3 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+5 := by clear * - hp;omega
+ have f22 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+0 := by clear * - pol;omega
+ have f26 : 0 ≤ -a ∧ 0 ≤ -(if (1:ℤ) ≤ a then (1:ℤ) else 0) ∨ 0 ≤ a-1 ∧ 0 ≤ (if (1:ℤ) ≤ a then (1:ℤ) else 0)-1 ∧ 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0) := by split_ifs <;> omega
+ have f27 : 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0) := by split_ifs <;> omega
+ have f28 : 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ -τ ∨ 0 ≤ H-a-1 := by clear * - pos d;omega
+ have f35 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
+ have f36 : 0 ≤ (t)-2*(t/2) ∧ 0 ≤ 1-(t)+2*(t/2) := by clear * -; omega
+ have f37 : 0 ≤ φ+t-2*(t/2) := by clear * - floor0;omega
+ have f38 : 0 ≤ φ+1 := by clear * - floor0;omega
+ have f39 : 0 ≤ ((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2) ∧ 0 ≤ 1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2) := by clear * -; omega
+ have f40 : 0 ≤ ((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2) ∧ 0 ≤ -(((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2)) := by clear * -; omega
+ have f42 : 0 ≤ (((a+y+ρ-2*τ+t)/2)+t)-2*(((a+y+ρ-2*τ+t)/2+t)/2) ∧ 0 ≤ 1-(((a+y+ρ-2*τ+t)/2)+t)+2*(((a+y+ρ-2*τ+t)/2+t)/2) := by clear * -; omega
  have f43 := _bfZ0 (3*a+1)
  have f44 := _bfZ0 (4*a+3*y+4*ρ+1)
  have f45 := _bfZ0 (t+4*τ-y)
- have f46 : 0 <= (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) /\ 0 <= -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by clear * -; omega
- have f48 : 0 <= -τ \/ 0 <= -t-1 \/ 0 <= 1-a-ρ-6*τ \/ 0 <= -(4*a+3*y+4*ρ+1)-1 \/ 0 <= -(t+4*τ-y)-1 \/ 0 <= -(t+4*τ-y+(a+y+ρ-2*τ))-1 \/ 0 <= (a+y+ρ-2*τ)+t \/ 0 <= 2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t := by
+ have f46 : 0 ≤ (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) ∧ 0 ≤ -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by clear * -; omega
+ have f48 : 0 ≤ -τ ∨ 0 ≤ -t-1 ∨ 0 ≤ 1-a-ρ-6*τ ∨ 0 ≤ -(4*a+3*y+4*ρ+1)-1 ∨ 0 ≤ -(t+4*τ-y)-1 ∨ 0 ≤ -(t+4*τ-y+(a+y+ρ-2*τ))-1 ∨ 0 ≤ (a+y+ρ-2*τ)+t ∨ 0 ≤ 2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t := by
   clear * - info lev ha;by_cases eq:uiu a ρ τ y t
-  .have law:=(info.law eq).parity.2
+  ·have law:=(info.law eq).parity.2
    simp only[zz,root1] at law
    omega
   unfold uiu ufA at eq
   omega
- have f49 : 0 <= -τ \/ 0 <= -t-1 \/ 0 <= 1-a-ρ-6*τ \/ 0 <= -(4*a+3*y+4*ρ+1)-1 \/ 0 <= -(t+4*τ-y)-1 \/ 0 <= -(t+4*τ-y+(a+y+ρ-2*τ))-1 \/ 0 <= (a+y+ρ-2*τ) \/ 0 <= 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(3*a+1) \/ 0 <= 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(4*a+3*y+4*ρ+1) \/ 0 <= φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y) \/ 0 <= φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y+(a+y+ρ-2*τ)) \/ 0 <= φ+(a+y+ρ-2*τ) := by
+ have f49 : 0 ≤ -τ ∨ 0 ≤ -t-1 ∨ 0 ≤ 1-a-ρ-6*τ ∨ 0 ≤ -(4*a+3*y+4*ρ+1)-1 ∨ 0 ≤ -(t+4*τ-y)-1 ∨ 0 ≤ -(t+4*τ-y+(a+y+ρ-2*τ))-1 ∨ 0 ≤ (a+y+ρ-2*τ) ∨ 0 ≤ 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(3*a+1) ∨ 0 ≤ 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(4*a+3*y+4*ρ+1) ∨ 0 ≤ φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y) ∨ 0 ≤ φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y+(a+y+ρ-2*τ)) ∨ 0 ≤ φ+(a+y+ρ-2*τ) := by
   clear * - info lev ha;by_cases eq:uiu a ρ τ y t
-  .have law:=(info.law eq).second lev
+  ·have law:=(info.law eq).second lev
    simp only[zz,root1,fee64,ufA] at law
    omega
   unfold uiu ufA at eq
   omega
  have f98 := _bfQ20 τ
- have f110 : 0 <= τ-2*(τ/2) /\ 0 <= 2*(τ/2)-τ := by clear * - dv; omega
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
  have f111 := _bfEq0' s.intt
- have f112 : 0 <= τ := by exact s.ht
- have f113 : 0 <= (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) /\ 0 <= 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
+ have f112 : 0 ≤ τ := by exact s.ht
+ have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
  have f104 := _bfQ23 τ
  have f108 := _bfQ27 τ
  by_contra! bad64
- have bad : 0 <= -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+315511*(y)-1472734*(τ)+5000*((ucQ76 2 τ))+1562000*(φ)+76791*(i)+244671*(m)-913588*((a%2))-344000*(if (1:ℤ) <= a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+315511*(y)-1472734*(τ)+5000*((ucQ76 2 τ))+1562000*(φ)+76791*(i)+244671*(m)-913588*((a%2))-344000*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
  obtain f26|f26:=f26
- .obtain hh1|hh1:=lt_or_ge φ 0
-  .obtain hh2|hh2:=lt_or_ge (t/2) 0
-   .exact _c5 _E 25 f13 f19.1 f36.2 f6.1 f7 hh2
-   .obtain f20|f20:=f20
-    .linarith only[bad,f98,f10,f14,f20,f26,f37,f5,f6,f9,hh1,hh2]
-    .obtain hh4|hh4:=lt_or_ge (τ/2) 1
-     .exact _c0 _E 20 f11.2 f20.1 hh4
-     .obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
-      .exact _c0 _E 21 f20.1 f49
-      .exact _c5 _E 26 f13 f20.2 f49 f6.1 f7
-      .exact _c5 _E 27 f11.1 f14 f49 f7 hh4
-      .exact _c5 _E 28 f14 f20.1 f20.2 f49 f7
-      .exact _c5 _E 29 f11.1 f19.2 f37 f49 hh1 hh2 hh4
-      .exact _c5 _E 30 f11.1 f14 f37 f49 f7 hh1 hh2 hh4
-      .linarith only[bad,f98,f10,f11,f19,f26,f37,f4,f49,f6,f9,hh1,hh2,hh4]
-      .linarith only[bad,f98,f10,f11,f14,f19,f26,f49,f5,f6,f7,f9,hh1,hh4]
-      .linarith only[bad,f98,f10,f11,f14,f20,f26,f4,f49,f6,f7,f9,hh1,hh4]
-      .linarith only[bad,f98,f10,f11,f19,f26,f37,f4,f49,f6,f9,hh1,hh2,hh4]
-      .exact _c5 _E 31 f11.1 f19.2 f49 hh1 hh4
-      .linarith only[bad,f98,f10,f11,f19,f26,f37,f4,f49,f6,f9,hh1,hh2,hh4]
-  .obtain f20|f20:=f20
-   .linarith only[bad,f98,f10,f13,f14,f19,f20,f26,f5,f9,hh1]
-   .obtain f28|f28|f28:=f28
-    .obtain f21|f21|f21|f21:=f21
-     .exact _c0 _E 21 f20.1 f21
-     .obtain hh5|hh5:=lt_or_ge t 1
-      .exact _c6 _E 0 f13 f20.2 f6.1 f7 hh5
-      .obtain hh6|hh6:=lt_or_ge τ 2
-       .linarith only[bad,f98,f10,f19,f26,f28,f5,f6,f9,hh1,hh5,hh6]
-       .obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
-        .exact _c0 _E 21 f20.1 f49
-        .exact _c6 _E 1 f49 hh5
-        .exact _c6 _E 2 f28 f49 f7 hh6
-        .exact _c6 _E 3 f20.1 f20.2 f28 f49 f7
-        .exact _c6 _E 4 f19.2 f49 hh5 hh6
-        .exact _c6 _E 5 f28 f49 f7 hh5 hh6
-        .linarith only[bad,f98,f10,f19,f26,f4,f49,f6,f9,hh1,hh5,hh6]
-        .obtain hh8|hh8:=lt_or_ge ((a+y+ρ-2*τ+t)/2) 0
-         .obtain f48|f48|f48|f48|f48|f48|f48|f48:=f48
-          .exact _c0 _E 21 f20.1 f48
-          .exact _c6 _E 1 f48 hh5
-          .exact _c6 _E 2 f28 f48 f7 hh6
-          .exact _c6 _E 3 f20.1 f20.2 f28 f48 f7
-          .exact _c6 _E 4 f19.2 f48 hh5 hh6
-          .exact _c6 _E 5 f28 f48 f7 hh5 hh6
-          .linarith only[bad,f98,f10,f19,f26,f28,f48,f5,f6,f9,hh1,hh6]
-          .obtain hh10|hh10:=lt_or_ge ((a+y+ρ-2*τ)/2) (-1)
-           .linarith only[bad,f98,f10,f19,f26,f28,f35,f49,f5,f6,f9,hh10,hh5]
-           .linarith only[bad,f98,f10,f19,f26,f35,f5,f6,f9,hh1,hh10,hh5,hh6]
-         .linarith only[bad,f98,f10,f19,f26,f28,f39,f5,f6,f9,hh1,hh6,hh8]
-        .linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
-        .linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
-        .linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
-        .linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
-     .linarith only[bad,f98,f10,f13,f20,f21,f26,f4,f7,f9,hh1]
-     .linarith only[bad,f98,f10,f13,f20,f21,f26,f4,f7,f9,hh1]
-    .exact _c0 _E 21 f20.1 f28
-    .obtain hh4|hh4:=lt_or_ge ρ 1
-     .linarith only[f14,f20,f26,hh4]
-     .obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
-      .exact _c0 _E 21 f20.1 f49
-      .exact _c5 _E 26 f13 f20.2 f49 f6.1 f7
-      .linarith only[bad,f98,f10,f20,f26,f28,f49,f5,f7,f9,hh1,hh4]
-      .exact _c1 _E 27 f20.2 f49 f7 hh4
-      .linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f6,f7,f9,hh1,hh4]
-      .linarith only[bad,f98,f10,f20,f26,f28,f49,f5,f6,f7,f9,hh1,hh4]
-      .linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f7,f9,hh1,hh4]
-      .obtain hh6|hh6:=lt_or_ge (t+4*τ-y) 9
-       .linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f6,f7,f9,hh4,hh6]
-       .obtain hh7|hh7:=lt_or_ge φ 1
-        .linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f6,f7,f9,hh4,hh7]
-        .obtain hh8|hh8:=lt_or_ge τ 3
-         .linarith only[bad,f98,f10,f13,f20,f26,f5,f7,f9,hh4,hh7,hh8]
-         .linarith only[bad,f98,f10,f14,f19,f26,f28,f49,f5,f6,f7,f9,hh8]
-      .linarith only[bad,f98,f10,f14,f20,f26,f28,f49,f5,f6,f7,f9,hh4]
-      .linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f7,f9,hh1,hh4]
-      .linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f7,f9,hh1,hh4]
-      .linarith only[bad,f98,f10,f14,f19,f26,f28,f49,f5,f7,f9,hh4]
- .obtain hh1|hh1:=lt_or_ge t 1
-  .linarith only[f13,f19,f26,f6,hh1]
-  .obtain f20|f20:=f20
-   .obtain hh3|hh3:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
-    .linarith only[f14,f19,f20,f26,f35,hh3]
-    .obtain hh4|hh4:=lt_or_ge a 3
-     .linarith only[bad,f98,f10,f20,f27,f35,f38,f4,f6,f8,f9,hh1,hh3,hh4]
-     .obtain hh5|hh5:=lt_or_ge t 2
-      .exact _c6 _E 6 f13 f19.1 f6.1 hh4 hh5
-      .obtain hh6|hh6:=lt_or_ge (t/2) 1
-       .exact _c3 _E 5 f36.2 hh5 hh6
-       .obtain f22|f22:=f22
-        .exact _c0 _E 4 f20.1 f22
-        .obtain hh8|hh8:=lt_or_ge (a/2) 2
-         .linarith only[bad,f98,f10,f14,f20,f27,f3,f37,f4,f6,f9,hh5,hh6,hh8]
-         .obtain hh9|hh9:=lt_or_ge (a+y+ρ-2*τ) 4
-          .linarith only[bad,f98,f10,f13,f19,f20,f22,f27,f3,f37,f6,f9,hh6,hh8,hh9]
-          .obtain hh10|hh10:=lt_or_ge (2*a+5*ρ-2*τ) 2
-           .exact _c6 _E 7 f20.2 f22 f8 hh10 hh9
-           .obtain hh11|hh11:=lt_or_ge (((a+y+ρ-2*τ+t)/2+t)/2) 3
-            .linarith only[bad,f98,f10,f13,f20,f27,f37,f39,f4,f42,f6,f8,f9,hh11,hh6,hh9]
-            .obtain hh12|hh12:=lt_or_ge (a/2) 3
-             .linarith only[bad,f98,f10,f20,f22,f27,f3,f37,f39,f4,f42,f6,f9,hh11,hh12,hh6]
-             .obtain hh13|hh13:=lt_or_ge t 4
-              .have divided : τ % 4 = 0 \/ τ % 4 = 2 := by clear * - dv; omega
+ ·obtain hh1|hh1:=lt_or_ge φ 0
+  ·obtain hh2|hh2:=lt_or_ge (t/2) 0
+   ·exact _c5 _E 25 f13 f19.1 f36.2 f6.1 f7 hh2
+   ·obtain f20|f20:=f20
+    ·linarith only[bad,f98,f10,f14,f20,f26,f37,f5,f6,f9,hh1,hh2]
+    ·obtain hh4|hh4:=lt_or_ge (τ/2) 1
+     ·exact _c0 _E 20 f11.2 f20.1 hh4
+     ·obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
+      ·exact _c0 _E 21 f20.1 f49
+      ·exact _c5 _E 26 f13 f20.2 f49 f6.1 f7
+      ·exact _c5 _E 27 f11.1 f14 f49 f7 hh4
+      ·exact _c5 _E 28 f14 f20.1 f20.2 f49 f7
+      ·exact _c5 _E 29 f11.1 f19.2 f37 f49 hh1 hh2 hh4
+      ·exact _c5 _E 30 f11.1 f14 f37 f49 f7 hh1 hh2 hh4
+      ·linarith only[bad,f98,f10,f11,f19,f26,f37,f4,f49,f6,f9,hh1,hh2,hh4]
+      ·linarith only[bad,f98,f10,f11,f14,f19,f26,f49,f5,f6,f7,f9,hh1,hh4]
+      ·linarith only[bad,f98,f10,f11,f14,f20,f26,f4,f49,f6,f7,f9,hh1,hh4]
+      ·linarith only[bad,f98,f10,f11,f19,f26,f37,f4,f49,f6,f9,hh1,hh2,hh4]
+      ·exact _c5 _E 31 f11.1 f19.2 f49 hh1 hh4
+      ·linarith only[bad,f98,f10,f11,f19,f26,f37,f4,f49,f6,f9,hh1,hh2,hh4]
+  ·obtain f20|f20:=f20
+   ·linarith only[bad,f98,f10,f13,f14,f19,f20,f26,f5,f9,hh1]
+   ·obtain f28|f28|f28:=f28
+    ·obtain f21|f21|f21|f21:=f21
+     ·exact _c0 _E 21 f20.1 f21
+     ·obtain hh5|hh5:=lt_or_ge t 1
+      ·exact _c6 _E 0 f13 f20.2 f6.1 f7 hh5
+      ·obtain hh6|hh6:=lt_or_ge τ 2
+       ·linarith only[bad,f98,f10,f19,f26,f28,f5,f6,f9,hh1,hh5,hh6]
+       ·obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
+        ·exact _c0 _E 21 f20.1 f49
+        ·exact _c6 _E 1 f49 hh5
+        ·exact _c6 _E 2 f28 f49 f7 hh6
+        ·exact _c6 _E 3 f20.1 f20.2 f28 f49 f7
+        ·exact _c6 _E 4 f19.2 f49 hh5 hh6
+        ·exact _c6 _E 5 f28 f49 f7 hh5 hh6
+        ·linarith only[bad,f98,f10,f19,f26,f4,f49,f6,f9,hh1,hh5,hh6]
+        ·obtain hh8|hh8:=lt_or_ge ((a+y+ρ-2*τ+t)/2) 0
+         ·obtain f48|f48|f48|f48|f48|f48|f48|f48:=f48
+          ·exact _c0 _E 21 f20.1 f48
+          ·exact _c6 _E 1 f48 hh5
+          ·exact _c6 _E 2 f28 f48 f7 hh6
+          ·exact _c6 _E 3 f20.1 f20.2 f28 f48 f7
+          ·exact _c6 _E 4 f19.2 f48 hh5 hh6
+          ·exact _c6 _E 5 f28 f48 f7 hh5 hh6
+          ·linarith only[bad,f98,f10,f19,f26,f28,f48,f5,f6,f9,hh1,hh6]
+          ·obtain hh10|hh10:=lt_or_ge ((a+y+ρ-2*τ)/2) (-1)
+           ·linarith only[bad,f98,f10,f19,f26,f28,f35,f49,f5,f6,f9,hh10,hh5]
+           ·linarith only[bad,f98,f10,f19,f26,f35,f5,f6,f9,hh1,hh10,hh5,hh6]
+         ·linarith only[bad,f98,f10,f19,f26,f28,f39,f5,f6,f9,hh1,hh6,hh8]
+        ·linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
+        ·linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
+        ·linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
+        ·linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
+     ·linarith only[bad,f98,f10,f13,f20,f21,f26,f4,f7,f9,hh1]
+     ·linarith only[bad,f98,f10,f13,f20,f21,f26,f4,f7,f9,hh1]
+    ·exact _c0 _E 21 f20.1 f28
+    ·obtain hh4|hh4:=lt_or_ge ρ 1
+     ·linarith only[f14,f20,f26,hh4]
+     ·obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
+      ·exact _c0 _E 21 f20.1 f49
+      ·exact _c5 _E 26 f13 f20.2 f49 f6.1 f7
+      ·linarith only[bad,f98,f10,f20,f26,f28,f49,f5,f7,f9,hh1,hh4]
+      ·exact _c1 _E 27 f20.2 f49 f7 hh4
+      ·linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f6,f7,f9,hh1,hh4]
+      ·linarith only[bad,f98,f10,f20,f26,f28,f49,f5,f6,f7,f9,hh1,hh4]
+      ·linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f7,f9,hh1,hh4]
+      ·obtain hh6|hh6:=lt_or_ge (t+4*τ-y) 9
+       ·linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f6,f7,f9,hh4,hh6]
+       ·obtain hh7|hh7:=lt_or_ge φ 1
+        ·linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f6,f7,f9,hh4,hh7]
+        ·obtain hh8|hh8:=lt_or_ge τ 3
+         ·linarith only[bad,f98,f10,f13,f20,f26,f5,f7,f9,hh4,hh7,hh8]
+         ·linarith only[bad,f98,f10,f14,f19,f26,f28,f49,f5,f6,f7,f9,hh8]
+      ·linarith only[bad,f98,f10,f14,f20,f26,f28,f49,f5,f6,f7,f9,hh4]
+      ·linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f7,f9,hh1,hh4]
+      ·linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f7,f9,hh1,hh4]
+      ·linarith only[bad,f98,f10,f14,f19,f26,f28,f49,f5,f7,f9,hh4]
+ ·obtain hh1|hh1:=lt_or_ge t 1
+  ·linarith only[f13,f19,f26,f6,hh1]
+  ·obtain f20|f20:=f20
+   ·obtain hh3|hh3:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
+    ·linarith only[f14,f19,f20,f26,f35,hh3]
+    ·obtain hh4|hh4:=lt_or_ge a 3
+     ·linarith only[bad,f98,f10,f20,f27,f35,f38,f4,f6,f8,f9,hh1,hh3,hh4]
+     ·obtain hh5|hh5:=lt_or_ge t 2
+      ·exact _c6 _E 6 f13 f19.1 f6.1 hh4 hh5
+      ·obtain hh6|hh6:=lt_or_ge (t/2) 1
+       ·exact _c3 _E 5 f36.2 hh5 hh6
+       ·obtain f22|f22:=f22
+        ·exact _c0 _E 4 f20.1 f22
+        ·obtain hh8|hh8:=lt_or_ge (a/2) 2
+         ·linarith only[bad,f98,f10,f14,f20,f27,f3,f37,f4,f6,f9,hh5,hh6,hh8]
+         ·obtain hh9|hh9:=lt_or_ge (a+y+ρ-2*τ) 4
+          ·linarith only[bad,f98,f10,f13,f19,f20,f22,f27,f3,f37,f6,f9,hh6,hh8,hh9]
+          ·obtain hh10|hh10:=lt_or_ge (2*a+5*ρ-2*τ) 2
+           ·exact _c6 _E 7 f20.2 f22 f8 hh10 hh9
+           ·obtain hh11|hh11:=lt_or_ge (((a+y+ρ-2*τ+t)/2+t)/2) 3
+            ·linarith only[bad,f98,f10,f13,f20,f27,f37,f39,f4,f42,f6,f8,f9,hh11,hh6,hh9]
+            ·obtain hh12|hh12:=lt_or_ge (a/2) 3
+             ·linarith only[bad,f98,f10,f20,f22,f27,f3,f37,f39,f4,f42,f6,f9,hh11,hh12,hh6]
+             ·obtain hh13|hh13:=lt_or_ge t 4
+              ·have divided : τ % 4 = 0 ∨ τ % 4 = 2 := by clear * - dv; omega
                rcases divided with hParity|hParity
-               .by_cases hExc:1<=a
-                .have negLinear : 1615500*a+6322720*ρ-4001822*τ+1470912*H+315511*y+5000*(ucQ76 2 τ)+1562000*φ+76791*i+244671*m+1827176*((a)/2)-344000*(if 1<=a then (1:ℤ) else 0) < 0 := by clear * - bad64; omega
-                 have dual2 : -m<=(0:ℤ) := by clear * - mn hParity dv ht hExc; omega
-                 have dual3 : -i<=(0:ℤ) := by clear * - hn hParity dv ht hExc; omega
-                 have dual5 : -2*t+a+H+y<=(0:ℤ) := by clear * - tt0 hParity dv ht hExc; omega
-                 have dual6 : -H<=(0:ℤ) := by clear * - mh hParity dv ht hExc; omega
-                 have dual40 : -(ucQ76 2 τ)<=(0:ℤ) := by clear * - f15 hParity dv ht hExc; first | omega | (unfold ucQ76 ucQ at *; split_ifs at * <;> omega)
-                 have dual42 : -y<=(0:ℤ) := by clear * - f19 hParity dv ht hExc; omega
-                 have dual44 : (if 1<=a then (1:ℤ) else 0)-1<=(0:ℤ) := by clear * - f27 hParity dv ht hExc; omega
-                 have dual50 : -φ-1<=(0:ℤ) := by clear * - f38 hParity dv ht hExc; omega
-                 have dual81 : τ<=(0:ℤ) := by clear * - f20 hParity dv ht hExc; omega
-                 have dual90 : -2*a-5*ρ+2*τ+2<=(0:ℤ) := by clear * - hh10 hParity dv ht hExc; omega
-                 have dual92 : -((a)/2)+3<=(0:ℤ) := by clear * - hh12 hParity dv ht hExc; omega
-                 have dual93 : t-4<=(-1:ℤ) := by clear * - hh13 hParity dv ht hExc; omega
+               ·by_cases hExc:1≤a
+                ·have negLinear : 1615500*a+6322720*ρ-4001822*τ+1470912*H+315511*y+5000*(ucQ76 2 τ)+1562000*φ+76791*i+244671*m+1827176*((a)/2)-344000*(if 1≤a then (1:ℤ) else 0) < 0 := by clear * - bad64; omega
+                 have dual2 : -m≤(0:ℤ) := by clear * - mn hParity dv ht hExc; omega
+                 have dual3 : -i≤(0:ℤ) := by clear * - hn hParity dv ht hExc; omega
+                 have dual5 : -2*t+a+H+y≤(0:ℤ) := by clear * - tt0 hParity dv ht hExc; omega
+                 have dual6 : -H≤(0:ℤ) := by clear * - mh hParity dv ht hExc; omega
+                 have dual40 : -(ucQ76 2 τ)≤(0:ℤ) := by clear * - f15 hParity dv ht hExc; first | omega | (unfold ucQ76 ucQ at *; split_ifs at * <;> omega)
+                 have dual42 : -y≤(0:ℤ) := by clear * - f19 hParity dv ht hExc; omega
+                 have dual44 : (if 1≤a then (1:ℤ) else 0)-1≤(0:ℤ) := by clear * - f27 hParity dv ht hExc; omega
+                 have dual50 : -φ-1≤(0:ℤ) := by clear * - f38 hParity dv ht hExc; omega
+                 have dual81 : τ≤(0:ℤ) := by clear * - f20 hParity dv ht hExc; omega
+                 have dual90 : -2*a-5*ρ+2*τ+2≤(0:ℤ) := by clear * - hh10 hParity dv ht hExc; omega
+                 have dual92 : -((a)/2)+3≤(0:ℤ) := by clear * - hh12 hParity dv ht hExc; omega
+                 have dual93 : t-4≤(-1:ℤ) := by clear * - hh13 hParity dv ht hExc; omega
                  linarith only[dual2,dual3,dual5,dual6,dual40,dual42,dual44,dual50,dual81,dual90,dual92,dual93,negLinear]
-                .have dual84 : -a+3<=(0:ℤ) := by clear * - hh4 hParity dv ht hExc; omega
-                 have dual108 : a<=(0:ℤ) := by clear * - hParity dv ht hExc; omega
+                ·have dual84 : -a+3≤(0:ℤ) := by clear * - hh4 hParity dv ht hExc; omega
+                 have dual108 : a≤(0:ℤ) := by clear * - hParity dv ht hExc; omega
                  exact _c6 _E 8 dual84 dual108
-               .by_cases hExc:1<=a
-                .have dual40 : -(ucQ76 2 τ)<=(0:ℤ) := by clear * - f15 hParity dv ht hExc; first | omega | (unfold ucQ76 ucQ at *; split_ifs at * <;> omega)
-                 have dual81 : τ<=(0:ℤ) := by clear * - f20 hParity dv ht hExc; omega
-                 have dual104 : (ucQ76 2 τ)-τ<=(-2:ℤ) := by clear * - hParity dv ht hExc; first | omega | (unfold ucQ76 ucQ at *; split_ifs at * <;> omega)
+               ·by_cases hExc:1≤a
+                ·have dual40 : -(ucQ76 2 τ)≤(0:ℤ) := by clear * - f15 hParity dv ht hExc; first | omega | (unfold ucQ76 ucQ at *; split_ifs at * <;> omega)
+                 have dual81 : τ≤(0:ℤ) := by clear * - f20 hParity dv ht hExc; omega
+                 have dual104 : (ucQ76 2 τ)-τ≤(-2:ℤ) := by clear * - hParity dv ht hExc; first | omega | (unfold ucQ76 ucQ at *; split_ifs at * <;> omega)
                  exact _c6 _E 9 dual40 dual81 dual104
-                .have dual84 : -a+3<=(0:ℤ) := by clear * - hh4 hParity dv ht hExc; omega
-                 have dual108 : a<=(0:ℤ) := by clear * - hParity dv ht hExc; omega
+                ·have dual84 : -a+3≤(0:ℤ) := by clear * - hh4 hParity dv ht hExc; omega
+                 have dual108 : a≤(0:ℤ) := by clear * - hParity dv ht hExc; omega
                  exact _c6 _E 8 dual84 dual108
-              .obtain hh14|hh14:=lt_or_ge (a/2) 4
-               .linarith only[bad,f98,f10,f20,f22,f27,f3,f38,f4,f6,f9,hh13,hh14]
-               .obtain hh15|hh15:=lt_or_ge t 5
-                .linarith only[bad,f98,f10,f13,f19,f20,f22,f27,f3,f38,f6,f9,hh14,hh15]
-                .linarith only[bad,f98,f10,f13,f20,f22,f27,f38,f4,f6,f9,hh15]
-   .obtain f28|f28|f28:=f28
-    .obtain f21|f21|f21|f21:=f21
-     .exact _c0 _E 21 f20.1 f21
-     .obtain hh5|hh5:=lt_or_ge (τ/2) 1
-      .exact _c0 _E 20 f11.2 f20.1 hh5
-      .obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
-       .exact _c0 _E 21 f20.1 f49
-       .exact _c6 _E 1 f49 hh1
-       .linarith only[f11,f26,f28,f49,hh5]
-       .linarith only[f11,f20,f26,f28,f49,hh5]
-       .exact _c6 _E 10 f11.1 f19.2 f49 hh1 hh5
-       .linarith only[f11,f13,f20,f21,f26,f49,f6,hh5]
-       .obtain hh7|hh7:=lt_or_ge (a/2) 1
-        .linarith only[bad,f98,f10,f11,f13,f19,f27,f3,f38,f4,f49,f9,hh5,hh7]
-        .obtain hh8|hh8:=lt_or_ge (((a+y+ρ-2*τ+t)/2+t)/2) 1
-         .exact _c6 _E 11 f13 f20.2 f3.2 f39.2 f4.1 f42.2 f49 f6.1 hh7 hh8
-         .obtain hh9|hh9:=lt_or_ge a 3
-          .linarith only[bad,f98,f10,f11,f13,f19,f27,f3,f38,f49,f9,hh5,hh7,hh9]
-          .obtain hh10|hh10:=lt_or_ge (t/2) 1
-           .exact _c6 _E 12 f13 f20.2 f36.2 f6.1 hh10 hh9
-           .first | linarith only[bad,f98,f10,f19,f21,f27,f37,f38,f4,f49,f6,f9,hh10,hh9] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
-       .obtain hh7|hh7:=lt_or_ge (((a+y+ρ-2*τ+t)/2+t)/2) 1
-        .obtain f48|f48|f48|f48|f48|f48|f48|f48:=f48
-         .exact _c0 _E 21 f20.1 f48
-         .exact _c6 _E 1 f48 hh1
-         .linarith only[f13,f20,f21,f26,f39,f42,f48,f6,hh7]
-         .linarith only[f13,f20,f21,f26,f39,f42,f48,f6,hh7]
-         .exact _c6 _E 10 f11.1 f19.2 f48 hh1 hh5
-         .linarith only[f13,f20,f21,f26,f39,f42,f48,f6,hh7]
-         .obtain hh9|hh9:=lt_or_ge t 2
-          .linarith only[bad,f98,f10,f11,f13,f19,f27,f4,f48,f49,f6,f9,hh5,hh9]
-          .linarith only[bad,f98,f10,f19,f26,f27,f28,f39,f4,f42,f49,f6,f9,hh7,hh9]
-         .obtain hh9|hh9:=lt_or_ge τ 3
-          .obtain hh10|hh10:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
-           .linarith only[f20,f26,f28,f35,hh10,hh9]
-           .linarith only[bad,f98,f10,f11,f13,f19,f27,f35,f38,f4,f42,f48,f6,f9,hh10,hh5,hh7]
-          .linarith only[bad,f98,f10,f19,f21,f26,f27,f4,f42,f48,f49,f6,f9,hh7,hh9]
-        .obtain hh8|hh8:=lt_or_ge ρ 1
-         .linarith only[bad,f98,f10,f11,f19,f21,f27,f28,f4,f49,f6,f9,hh5,hh8]
-         .linarith only[bad,f98,f10,f19,f26,f27,f38,f39,f4,f42,f49,f6,f9,hh7,hh8]
-       .linarith only[bad,f98,f10,f11,f20,f21,f26,f27,f28,f4,f49,f6,f9,hh5]
-       .linarith only[bad,f98,f10,f11,f13,f19,f21,f26,f27,f4,f49,f9,hh5]
-       .linarith only[bad,f98,f10,f11,f13,f19,f21,f26,f27,f4,f49,f9,hh5]
-       .linarith only[bad,f98,f10,f11,f13,f19,f21,f26,f27,f4,f49,f9,hh5]
-     .linarith only[bad,f98,f10,f13,f20,f21,f26,f27,f38,f4,f9]
-     .linarith only[bad,f98,f10,f13,f20,f21,f26,f27,f38,f4,f9]
-    .exact _c0 _E 21 f20.1 f28
-    .obtain hh4|hh4:=lt_or_ge (τ/2) 1
-     .exact _c0 _E 20 f11.2 f20.1 hh4
-     .obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
-      .exact _c0 _E 21 f20.1 f49
-      .exact _c6 _E 1 f49 hh1
-      .linarith only[f11,f14,f26,f49,hh4]
-      .linarith only[f11,f14,f20,f26,f49,hh4]
-      .linarith only[f11,f19,f26,f28,f49,f6,hh4]
-      .linarith only[f11,f14,f20,f26,f28,f49,f6,hh4]
-      .linarith only[bad,f98,f10,f11,f14,f19,f27,f28,f38,f4,f49,f9,hh4]
-      .obtain hh6|hh6:=lt_or_ge ρ 1
-       .linarith only[bad,f98,f10,f11,f14,f19,f27,f28,f4,f49,f6,f9,hh4,hh6]
-       .linarith only[bad,f98,f10,f14,f19,f26,f27,f28,f4,f49,f6,f9,hh6]
-      .linarith only[bad,f98,f10,f11,f14,f20,f26,f27,f28,f4,f49,f6,f9,hh4]
-      .linarith only[bad,f98,f10,f11,f14,f19,f26,f27,f28,f4,f49,f9,hh4]
-      .linarith only[bad,f98,f10,f11,f14,f19,f26,f27,f28,f4,f49,f9,hh4]
-      .linarith only[bad,f98,f10,f11,f14,f19,f26,f27,f28,f4,f49,f9,hh4]
+              ·obtain hh14|hh14:=lt_or_ge (a/2) 4
+               ·linarith only[bad,f98,f10,f20,f22,f27,f3,f38,f4,f6,f9,hh13,hh14]
+               ·obtain hh15|hh15:=lt_or_ge t 5
+                ·linarith only[bad,f98,f10,f13,f19,f20,f22,f27,f3,f38,f6,f9,hh14,hh15]
+                ·linarith only[bad,f98,f10,f13,f20,f22,f27,f38,f4,f6,f9,hh15]
+   ·obtain f28|f28|f28:=f28
+    ·obtain f21|f21|f21|f21:=f21
+     ·exact _c0 _E 21 f20.1 f21
+     ·obtain hh5|hh5:=lt_or_ge (τ/2) 1
+      ·exact _c0 _E 20 f11.2 f20.1 hh5
+      ·obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
+       ·exact _c0 _E 21 f20.1 f49
+       ·exact _c6 _E 1 f49 hh1
+       ·linarith only[f11,f26,f28,f49,hh5]
+       ·linarith only[f11,f20,f26,f28,f49,hh5]
+       ·exact _c6 _E 10 f11.1 f19.2 f49 hh1 hh5
+       ·linarith only[f11,f13,f20,f21,f26,f49,f6,hh5]
+       ·obtain hh7|hh7:=lt_or_ge (a/2) 1
+        ·linarith only[bad,f98,f10,f11,f13,f19,f27,f3,f38,f4,f49,f9,hh5,hh7]
+        ·obtain hh8|hh8:=lt_or_ge (((a+y+ρ-2*τ+t)/2+t)/2) 1
+         ·exact _c6 _E 11 f13 f20.2 f3.2 f39.2 f4.1 f42.2 f49 f6.1 hh7 hh8
+         ·obtain hh9|hh9:=lt_or_ge a 3
+          ·linarith only[bad,f98,f10,f11,f13,f19,f27,f3,f38,f49,f9,hh5,hh7,hh9]
+          ·obtain hh10|hh10:=lt_or_ge (t/2) 1
+           ·exact _c6 _E 12 f13 f20.2 f36.2 f6.1 hh10 hh9
+           ·first | linarith only[bad,f98,f10,f19,f21,f27,f37,f38,f4,f49,f6,f9,hh10,hh9] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
+       ·obtain hh7|hh7:=lt_or_ge (((a+y+ρ-2*τ+t)/2+t)/2) 1
+        ·obtain f48|f48|f48|f48|f48|f48|f48|f48:=f48
+         ·exact _c0 _E 21 f20.1 f48
+         ·exact _c6 _E 1 f48 hh1
+         ·linarith only[f13,f20,f21,f26,f39,f42,f48,f6,hh7]
+         ·linarith only[f13,f20,f21,f26,f39,f42,f48,f6,hh7]
+         ·exact _c6 _E 10 f11.1 f19.2 f48 hh1 hh5
+         ·linarith only[f13,f20,f21,f26,f39,f42,f48,f6,hh7]
+         ·obtain hh9|hh9:=lt_or_ge t 2
+          ·linarith only[bad,f98,f10,f11,f13,f19,f27,f4,f48,f49,f6,f9,hh5,hh9]
+          ·linarith only[bad,f98,f10,f19,f26,f27,f28,f39,f4,f42,f49,f6,f9,hh7,hh9]
+         ·obtain hh9|hh9:=lt_or_ge τ 3
+          ·obtain hh10|hh10:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
+           ·linarith only[f20,f26,f28,f35,hh10,hh9]
+           ·linarith only[bad,f98,f10,f11,f13,f19,f27,f35,f38,f4,f42,f48,f6,f9,hh10,hh5,hh7]
+          ·linarith only[bad,f98,f10,f19,f21,f26,f27,f4,f42,f48,f49,f6,f9,hh7,hh9]
+        ·obtain hh8|hh8:=lt_or_ge ρ 1
+         ·linarith only[bad,f98,f10,f11,f19,f21,f27,f28,f4,f49,f6,f9,hh5,hh8]
+         ·linarith only[bad,f98,f10,f19,f26,f27,f38,f39,f4,f42,f49,f6,f9,hh7,hh8]
+       ·linarith only[bad,f98,f10,f11,f20,f21,f26,f27,f28,f4,f49,f6,f9,hh5]
+       ·linarith only[bad,f98,f10,f11,f13,f19,f21,f26,f27,f4,f49,f9,hh5]
+       ·linarith only[bad,f98,f10,f11,f13,f19,f21,f26,f27,f4,f49,f9,hh5]
+       ·linarith only[bad,f98,f10,f11,f13,f19,f21,f26,f27,f4,f49,f9,hh5]
+     ·linarith only[bad,f98,f10,f13,f20,f21,f26,f27,f38,f4,f9]
+     ·linarith only[bad,f98,f10,f13,f20,f21,f26,f27,f38,f4,f9]
+    ·exact _c0 _E 21 f20.1 f28
+    ·obtain hh4|hh4:=lt_or_ge (τ/2) 1
+     ·exact _c0 _E 20 f11.2 f20.1 hh4
+     ·obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
+      ·exact _c0 _E 21 f20.1 f49
+      ·exact _c6 _E 1 f49 hh1
+      ·linarith only[f11,f14,f26,f49,hh4]
+      ·linarith only[f11,f14,f20,f26,f49,hh4]
+      ·linarith only[f11,f19,f26,f28,f49,f6,hh4]
+      ·linarith only[f11,f14,f20,f26,f28,f49,f6,hh4]
+      ·linarith only[bad,f98,f10,f11,f14,f19,f27,f28,f38,f4,f49,f9,hh4]
+      ·obtain hh6|hh6:=lt_or_ge ρ 1
+       ·linarith only[bad,f98,f10,f11,f14,f19,f27,f28,f4,f49,f6,f9,hh4,hh6]
+       ·linarith only[bad,f98,f10,f14,f19,f26,f27,f28,f4,f49,f6,f9,hh6]
+      ·linarith only[bad,f98,f10,f11,f14,f20,f26,f27,f28,f4,f49,f6,f9,hh4]
+      ·linarith only[bad,f98,f10,f11,f14,f19,f26,f27,f28,f4,f49,f9,hh4]
+      ·linarith only[bad,f98,f10,f11,f14,f19,f26,f27,f28,f4,f49,f9,hh4]
+      ·linarith only[bad,f98,f10,f11,f14,f19,f26,f27,f28,f4,f49,f9,hh4]
+
+
 theorem uBYiTrade76 {j:ℕ} (lev:j=1) :
  uAC676 ⟨316136,1470912,0,315511,-1472734,5000,1562000⟩ rateTwoJ1Trade76 2 5 j:=by
  intro k a H ρ τ y t φ i m site div pole info
  have cap:=site.kind
- have par:0<=a%2:=Int.emod_nonneg _ (by decide)
+ have par:0≤a%2:=Int.emod_nonneg _ (by decide)
  have fi:=site.nn
  have fm:=site.mn
  interval_cases k
- .have p:=uBYi76 lev site div pole info
+ ·have p:=uBYi76 lev site div pole info
   norm_num [rateTwoJ176,rateTwoJ1Trade76,Rate.pen,Rate.node] at p ⊢
   linarith only[p,par,fi,fm]
- .have p:=uDJhTrade76 site div info lev
+ ·have p:=uDJhTrade76 site div info lev
   norm_num [rateTwoJ1Trade76,Rate.pen,Rate.node,Mix.eval] at p ⊢
   linarith only[p]
- .have p:=uDJiTrade76 site div info lev
-  by_cases ap:1<=a <;> norm_num [rateTwoJ1Trade76,Rate.pen,Rate.node,Mix.eval,ap] at p ⊢ <;> linarith only[p]
- .have p:=uBYi76 lev site div pole info
+ ·have p:=uDJiTrade76 site div info lev
+  by_cases ap:1≤a <;> norm_num [rateTwoJ1Trade76,Rate.pen,Rate.node,Mix.eval,ap] at p ⊢ <;> linarith only[p]
+ ·have p:=uBYi76 lev site div pole info
   norm_num [rateTwoJ176,rateTwoJ1Trade76,Rate.pen,Rate.node] at p ⊢
   linarith only[p,par,fi,fm]
- .have p:=uBYi76 lev site div pole info
+ ·have p:=uBYi76 lev site div pole info
   norm_num [rateTwoJ176,rateTwoJ1Trade76,Rate.pen,Rate.node] at p ⊢
   linarith only[p,par,fi,fm]
 theorem uBYgTradeEnvelope76 {W A R H Y₀ S U C B n0 n1 v den E i m:ℤ}
- (b:Bounds W A R H Y₀ S U C B) (uc:4*U<=W+n0+n1)
+ (b:Bounds W A R H Y₀ S U C B) (uc:4*U≤W+n0+n1)
  (paid:(⟨6226243,2964490,3936928,933588,76791,348376,244671⟩:Rate).total
   ((⟨217832,2257344,0,-255312,-2257169,2906816,0⟩:Mix).eval
    (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m):
@@ -1335,7 +1346,7 @@ theorem uBYgTradeEnvelope76 {W A R H Y₀ S U C B n0 n1 v den E i m:ℤ}
  norm_num
  rcases ha with ha|ha <;> linarith only[hm,hu,hy,he,hc,hn,hb,ha,paid,uc]
 theorem uBYiTradeEnvelope76 {W A R H Y₀ S U C B n0 n1 v den E i m:ℤ}
- (b:Bounds W A R H Y₀ S U C B) (uc:4*U<=W+n0+n1)
+ (b:Bounds W A R H Y₀ S U C B) (uc:4*U≤W+n0+n1)
  (paid:(⟨6291243,2984490,3936928,913588,76791,344000,244671⟩:Rate).total
   ((⟨316136,1470912,0,315511,-1472734,5000,1562000⟩:Mix).eval
    (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m):
@@ -1346,7 +1357,9 @@ theorem uBYiTradeEnvelope76 {W A R H Y₀ S U C B n0 n1 v den E i m:ℤ}
  simp only[Rate.total, Mix.eval] at paid
  norm_num
  rcases ha with ha|ha <;> linarith only[hm,hu,hy,he,hc,hn,hb,ha,paid,uc]
+
 end ProximityPrize.SubmissionBinaryLower.ufn.J60
+
 namespace ProximityPrize.SubmissionBinaryLower.ufn.uADfEarlydirectrefund076
 open ubl (wY N)
 open udo (CapWitness)
@@ -1364,204 +1377,231 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 private theorem ufcStep0:
   affineMoments 1048575 3172 6102 3173 = ![5035551,10648511848,0,11165757986760676,26566129690000338373,0,0,0]:=
- uel' (by decide +kernel)
+ uel _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem ufcStep1:
-  affineMoments 1048575 3172 6102 6103 = ![14330976,53756046018,0,56367225888847866,243160989282954462883,0,0,0]:=udB_m ufcStep0 (by decide +kernel)
+  affineMoments 1048575 3172 6102 6103 = ![14330976,53756046018,0,56367225888847866,243160989282954462883,0,0,0]:=by
+ apply udB 1048575 3172 6102 3173 1465 0 3172 0 3173 0 (0) (by decide) _ _ ufcStep0
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·decide +kernel
 private theorem ufcStep2:
-  affineMoments 1048575 3172 6102 9275 = ![19361768,89775679330,5321740528,94136502250529588,516531414464262085662,42902300822325755135,40914873501736,8441612799880]:=udB_t ufcStep1 (by decide +kernel)
+  affineMoments 1048575 3172 6102 9275 = ![19361768,89775679330,5321740528,94136502250529588,516531414464262085662,42902300822325755135,40914873501736,8441612799880]:=by
+ apply udB 1048575 3172 6102 6103 1586 1 3171 2 3171 2 (-2) (by decide) _ _ ufcStep1
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·decide +kernel
 theorem ufc:
   affineMoments 1048575 3172 6102 9275 = ![19361768,89775679330,5321740528,94136502250529588,516531414464262085662,42902300822325755135,40914873501736,8441612799880]:=
  ufcStep2
 private theorem ufaStep0:
   affineMoments 1048575 3171 6098 3172 = ![5032378,10638447092,0,11155204340270354,26532653523333036989,0,0,0]:=
- uel' (by decide +kernel)
+ uel _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem ufaStep1:
-  affineMoments 1048575 3171 6098 6098 = ![14312187,53645722634,0,56251543580905421,242473981353950595389,0,0,0]:=udB_m ufaStep0 (by decide +kernel)
+  affineMoments 1048575 3171 6098 6098 = ![14312187,53645722634,0,56251543580905421,242473981353950595389,0,0,0]:=by
+ apply udB 1048575 3171 6098 3172 1463 0 3171 0 3172 0 (0) (by decide) _ _ ufaStep0
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·decide +kernel
 private theorem ufaStep2:
-  affineMoments 1048575 3171 6098 6099 = ![14315358,53665059392,0,56271819616899236,242597624621440879259,0,0,0]:=udB_s ufaStep1 (by decide +kernel)
+  affineMoments 1048575 3171 6098 6099 = ![14315358,53665059392,0,56271819616899236,242597624621440879259,0,0,0]:=by
+ rw[show (6099:ℕ)=6098+1 by decide,momentsNext,ufaStep1]
+ decide +kernel
 private theorem ufaStep3:
-  affineMoments 1048575 3171 6098 9269 = ![19342978,89640192717,5316706565,93994434414772431,515466755545889978334,42836625887018355965,40852240927745,8430964294375]:=udB_t ufaStep2 (by decide +kernel)
+  affineMoments 1048575 3171 6098 9269 = ![19342978,89640192717,5316706565,93994434414772431,515466755545889978334,42836625887018355965,40852240927745,8430964294375]:=by
+ apply udB 1048575 3171 6098 6099 1585 1 3171 2 3169 2 (-2) (by decide) _ _ ufaStep2
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·decide +kernel
 private theorem ufaStep4:
-  affineMoments 1048575 3171 6098 9270 = ![19342979,89640201986,5316709736,93994444134010935,515466845633511671910,42836656706723652149,40852270319744,8430974349616]:=udB_s ufaStep3 (by decide +kernel)
+  affineMoments 1048575 3171 6098 9270 = ![19342979,89640201986,5316709736,93994444134010935,515466845633511671910,42836656706723652149,40852270319744,8430974349616]:=by
+ rw[show (9270:ℕ)=9269+1 by decide,momentsNext,ufaStep3]
+ decide +kernel
 theorem ufa:
   affineMoments 1048575 3171 6098 9270 = ![19342979,89640201986,5316709736,93994444134010935,515466845633511671910,42836656706723652149,40852270319744,8430974349616]:=
  ufaStep4
 private abbrev cfg : BP76Core.Cfg :=
- ⟨1863,3172,1311,937,130,6102,18790,20350132489,160679999,984111438,984244662,5939915999411919616,
-  ⟨true,585,10853320841,120,202,427963,6034465470,16885689159,0,0⟩,⟨true,585,10853320841,120,202,427963,6034465470,30755232973,0,0⟩,
+ ⟨1863,3172,1311,937,130,6102,18790,20358415981,162768839,983928002,984061226,5939915999411919616,
+  ⟨true,585,10857794765,120,202,427883,6005094098,16243667220,0,0⟩,⟨true,585,10857794765,120,202,427883,6005094098,29794437042,0,0⟩,
   19361768,89775679330,5321740528,94136502250529588,516531414464262085662,42902300822325755135,40914873501736,8441612799880,
   19342979,89640201986,5316709736,93994444134010935,515466845633511671910,42836656706723652149,40852270319744,8430974349616,
   5554707,92232534784,
   6569985072,17027109088731,6577623927,17050689379458,6585267816,17074291711554,6587004132,17081954652834,21281926562,71705793011853,21317165899,71860166245727,16101268400,50633232481300,16058964312,50463851452353,7624199577,20343725052384,7605604072,20281666273506,7613905732,20308213056918⟩
 private theorem cert : BP76Core.Cert cfg :=
  ⟨ufc,ufa,by decide +kernel,by decide +kernel,by decide,by decide +kernel,
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel)⟩
-abbrev AffinePassFor {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (tau:ℕ) (marks:Bool:=true):Prop:=
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)⟩
+abbrev AffinePassFor {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (tau:ℕ) (marks:Bool:=true):Prop:=
  cfg.AffinePassFor f tau marks
-abbrev NativeSurplus {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (d:K[X][X]) (marks:Bool:=true):Prop:=
+abbrev NativeSurplus {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (d:K[X][X]) (marks:Bool:=true):Prop:=
  cfg.NativeSurplus f d marks
-theorem uzX {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2) (f:Model u₀ u₁ q)
-  (wfLo:5242874<= f.WF) (height:mixed q f.F<=42*q) (cap: ∀ i,f.k i<=3)
+theorem uzX {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (hq:q=1∨q=2) (f:Model u₀ u₁ q)
+  (wfLo:5242874≤ f.WF) (height:mixed q f.F≤42*q) (cap: ∀ i,f.k i≤3)
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
   (pass:AffinePassFor f d.natDegree marks):NativeSurplus f d marks:=
  BP76Core.uzX cert hq f wfLo height cap d red pass
-private theorem _aw : cfg.checkAW 9724484550 3172 9719241675 3171 11001065783 (-2622) (-748) 260 = true := by decide +kernel
-private theorem _rm10 : cfg.checkRM 1 5 0 (-4968794634206155475394) 19035557161319900 28392248836314444 13347418910724984 (-16802871608699170) (-1687503025029702) 474582941280890 1689758705220560 (-4950823934796376) = true := by decide +kernel
-private theorem _rm11 : cfg.checkRM 1 42 0 (-4970439913571567532004) 19035556445629677 28392763694561638 13347934334619964 (-16801716600514778) (-1686987035859452) 474381105662620 1689758705220560 (-4951020653056608) = true := by decide +kernel
-private theorem _rm12 : cfg.checkRM 1 42 37 (-4971090180877759022394) 19035359727369445 28393251751816726 13348422391875052 (-16801577368315386) (-1686498978604364) 474332709443580 1689758705220560 (-4950627030396840) = true := by decide +kernel
-private theorem _rm20 : cfg.checkRM 2 10 0 (-9937589263363379861002) 38071114303296821 56784497643778190 26694837807887048 (-33605743200324080) (-3375006048344614) 949165882079480 3379517408724080 (-9901647864561960) = true := by decide +kernel
-private theorem _rm21 : cfg.checkRM 2 84 0 (-9940879822094203974222) 38071112871916375 56785527360272578 26695868655677008 (-33603433183955296) (-3373974070004114) 948762210842940 3379517408724080 (-9902041301082424) = true := by decide +kernel
-private theorem _rm22 : cfg.checkRM 2 84 74 (-9942180356706586955002) 38070719435395911 56786503474782754 26696844770187184 (-33603154719556512) (-3372997955493938) 948665418404860 3379517408724080 (-9901254055762888) = true := by decide +kernel
-theorem paid_oneBoost76 (q:ℕ) (hq:q=1\/q=2)
+private theorem _aw : cfg.checkAW 9724484550 3172 9719241675 3171 11000767703 (-2622) (-748) 260 = true := by decide +kernel
+private theorem _rm10 : cfg.checkRM 1 5 0 (-4973379078818331928138) 19032008962624056 28386956579676116 13344930982931864 (-16799739574741810) (-1687188470811262) 474494470098090 1689443738271120 (-4949901106435064) = true := by decide +kernel
+private theorem _rm11 : cfg.checkRM 1 42 0 (-4975024571516685656588) 19032008246933833 28387471437923310 13345446406826844 (-16798584566557418) (-1686672481641012) 474292634479820 1689443738271120 (-4950097824695296) = true := by decide +kernel
+private theorem _rm12 : cfg.checkRM 1 42 37 (-4975674783338473410658) 19031811528673601 28387959495178398 13345934464081932 (-16798445334358026) (-1686184424385924) 474244238260780 1689443738271120 (-4949704202035528) = true := by decide +kernel
+private theorem _rm20 : cfg.checkRM 2 10 0 (-9946758152582132141370) 38064017905905133 56773913130501534 26689861952300808 (-33599479132409360) (-3374376939907734) 948988939713880 3378887474825200 (-9899802207839336) = true := by decide +kernel
+private theorem _rm21 : cfg.checkRM 2 84 0 (-9950049137978839598270) 38064016474524687 56774942846995922 26690892800090768 (-33597169116040576) (-3373344961567234) 948585268477340 3378887474825200 (-9900195644359800) = true := by decide +kernel
+private theorem _rm22 : cfg.checkRM 2 84 74 (-9951349561622415106410) 38063623038004223 56775918961506098 26691868914600944 (-33596890651641792) (-3372368847057058) 948488476039260 3378887474825200 (-9899408399040264) = true := by decide +kernel
+theorem paid_oneBoost76 (q:ℕ) (hq:q=1∨q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+265920<=t+4*n₀+2*n₁)
-  (hG:t+4*n₀+2*n₁<=2*n₃+285920)
-  (hn0:0<=n₀)
-  (hn1:0<=n₁)
-  (hf:0<=f)
-  (hr:0<=r₄)
-  (hEhi:E<=0+8000)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hInvoice:3936928*n₃+279000*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hTrade:3936928*n₃+271000*E+979588*tau+1053202355840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hFourthCount:r₄<=n₁)
-  (hBXone0:393693*n₃+728414*E+850122*tau+1101014800000<=4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXone1:393693*n₃+38338*E+1250057*tau+1101013489280<=4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄):
+  (hNo:1000000*t+2284487*n₀+1142110*n₁≤1125920*n₃+108072*tau+284992999999)
+  (hGlo:2*n₃+265680≤t+4*n₀+2*n₁)
+  (hG:t+4*n₀+2*n₁≤2*n₃+285680)
+  (hn0:0≤n₀)
+  (hn1:0≤n₁)
+  (hf:0≤f)
+  (hr:0≤r₄)
+  (hEhi:E≤0+8000)
+  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄≤3936928*n₃+283376*E+1003588*tau+1051571033727)
+  (hInvoice:3936928*n₃+279000*E+1003588*tau+1049008051840≤4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
+  (hTrade:3936928*n₃+271000*E+979588*tau+1053202355840≤4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
+  (hFourthCount:r₄≤n₁):
   cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
+ let _E:List Int:=[0,0,0,0,0,t,0,0,0,0,0,0,0,0,0,n₁,E,f,r₄,n₃,n₀,tau]
  unfold BP76Core.Cfg.AffinePass
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1])
+ ·exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount])
+ ·exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount])
  rcases hq with rfl | rfl
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-theorem paid_twoZero76 (q:ℕ) (hq:q=1\/q=2)
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount]
+  ·rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount]
+  ·rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount]
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount]
+  ·rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount]
+  ·rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount]
+theorem paid_twoZero76 (q:ℕ) (hq:q=1∨q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+265920<=t+4*n₀+2*n₁)
-  (hG:t+4*n₀+2*n₁<=2*n₃+285920)
-  (hn0:0<=n₀)
-  (hn1:0<=n₁)
-  (hn3:0<=n₃)
-  (hf:0<=f)
-  (hr:0<=r₄)
-  (htau0:0<=tau)
-  (hEhi:E<=0+8000)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hInvoice:3936928*n₃+283376*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hFourthCount:r₄<=n₁)
-  (hBPzero0:393693*n₃+586210*E+1659760*tau+1101014013568<=4000000*t+11839362*n₀+4862060*n₁+107903*f+426875*r₄)
-  (hBPzero1:393693*n₃+38338*E+763068*tau+1101014013568<=4000000*t+6350769*n₀+2779489*n₁+5679*f+22467*r₄)
-  (hBPzero2:393693*n₃+38338*E+1689698*tau+1101014800000<=4000000*t+7440737*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXzero0:393693*n₃+38338*E+100359*tau+1101014537856<=4000000*t+5516103*n₀+2257692*n₁+107903*f+426875*r₄)
-  (hBXzero1:393693*n₃+38338*E+100359*tau+1101015062144<=4000000*t+5189310*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXzero2:7480163*n₃+38338*E+100359*tau+1101014013568<=4000000*t+5419336*n₀+3014291*n₁+107903*f+426875*r₄):
+  (hNo:1000000*t+2284487*n₀+1142110*n₁≤1125920*n₃+108072*tau+284992999999)
+  (hGlo:2*n₃+265680≤t+4*n₀+2*n₁)
+  (hG:t+4*n₀+2*n₁≤2*n₃+285680)
+  (hn0:0≤n₀)
+  (hn1:0≤n₁)
+  (hn3:0≤n₃)
+  (hf:0≤f)
+  (hr:0≤r₄)
+  (htau0:0≤tau)
+  (hEhi:E≤0+8000)
+  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄≤3936928*n₃+283376*E+1003588*tau+1051571033727)
+  (hInvoice:3936928*n₃+283376*E+1003588*tau+1049008051840≤4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
+  (hFourthCount:r₄≤n₁)
+  (hBPzero0:393693*n₃+38338*E+763068*tau+1101014013568≤4000000*t+6350769*n₀+2779489*n₁+5679*f+22467*r₄)
+  (hBPzero1:393693*n₃+38338*E+1689698*tau+1101014800000≤4000000*t+7440737*n₀+5727531*n₁+107903*f+426875*r₄):
   cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
+ let _E:List Int:=[0,0,0,0,0,t,0,0,0,0,0,0,0,0,0,n₁,E,f,r₄,n₃,n₀,tau]
  unfold BP76Core.Cfg.AffinePass
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2])
+ ·exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1])
+ ·exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1])
  rcases hq with rfl | rfl
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-theorem paid_j1Trade76 (q:ℕ) (hq:q=1\/q=2)
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1]
+  ·rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1]
+  ·rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1]
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1]
+  ·rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1]
+  ·rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1]
+theorem paid_j1Trade76 (q:ℕ) (hq:q=1∨q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+265920<=t+4*n₀+2*n₁)
-  (hG:t+4*n₀+2*n₁<=2*n₃+285920)
-  (hn0:0<=n₀)
-  (hn1:0<=n₁)
-  (hn3:0<=n₃)
-  (hf:0<=f)
-  (hr:0<=r₄)
-  (hEhi:E<=0+8000)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hInvoice:3936928*n₃+274000*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hTrade:3936928*n₃+344000*E+913588*tau+1049008051840<=4000250*t+6291493*n₀+2984740*n₁+76791*f+244671*r₄)
-  (hFourthCount:r₄<=n₁)
-  (hBPj10:393693*n₃+728414*E+1782685*tau+1101015586432<=4000000*t+7271588*n₀+4827139*n₁+5679*f+22467*r₄)
-  (hBXj10:393693*n₃+38338*E+611756*tau+1101013751424<=4000000*t+11839362*n₀+1850984*n₁+107903*f+426875*r₄)
-  (hBXj11:7480163*n₃+38338*E+100359*tau+1101014275712<=4000000*t+5530656*n₀+1514610*n₁+107903*f+426875*r₄):
+  (hNo:1000000*t+2284487*n₀+1142110*n₁≤1125920*n₃+108072*tau+284992999999)
+  (hGlo:2*n₃+265680≤t+4*n₀+2*n₁)
+  (hG:t+4*n₀+2*n₁≤2*n₃+285680)
+  (hn0:0≤n₀)
+  (hn1:0≤n₁)
+  (hn3:0≤n₃)
+  (hf:0≤f)
+  (hr:0≤r₄)
+  (hEhi:E≤0+8000)
+  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄≤3936928*n₃+283376*E+1003588*tau+1051571033727)
+  (hInvoice:3936928*n₃+274000*E+1003588*tau+1049008051840≤4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
+  (hTrade:3936928*n₃+344000*E+913588*tau+1049008051840≤4000250*t+6291493*n₀+2984740*n₁+76791*f+244671*r₄)
+  (hFourthCount:r₄≤n₁)
+  (hBPj10:393693*n₃+728414*E+1782685*tau+1101015586432≤4000000*t+7271588*n₀+4827139*n₁+5679*f+22467*r₄):
   cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
+ let _E:List Int:=[0,0,0,0,0,t,0,0,0,0,0,0,0,0,0,n₁,E,f,r₄,n₃,n₀,tau]
  unfold BP76Core.Cfg.AffinePass
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11])
+ ·exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10])
+ ·exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10])
  rcases hq with rfl | rfl
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11]
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11]
-theorem paid_deepTrade76 (q:ℕ) (hq:q=1\/q=2)
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10]
+  ·rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10]
+  ·rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10]
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10]
+  ·rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10]
+  ·rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10]
+theorem paid_deepTrade76 (q:ℕ) (hq:q=1∨q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hMark:f<=n₁+E)
-  (hGlo:2*n₃+265920<=t+4*n₀+2*n₁)
-  (hG:t+4*n₀+2*n₁<=2*n₃+285920)
-  (hn0:0<=n₀)
-  (hn1:0<=n₁)
-  (hn3:0<=n₃)
-  (hf:0<=f)
-  (hr:0<=r₄)
-  (hEhi:E<=0+8000)
-  (hInvoice:3936928*n₃+283376*E+1003588*tau+1048483763840<=4000125*t+6226368*n₀+3014615*n₁+56791*f+224671*r₄)
-  (hTrade:3936928*n₃+348376*E+933588*tau+1048483763840<=4000125*t+6226368*n₀+2964615*n₁+76791*f+244671*r₄)
-  (hFourthCount:r₄<=n₁)
-  (hBPdeep0:4364467*n₃+38338*E+1088896*tau+1048580494976<=4000000*t+5816317*n₀+2909609*n₁+107903*f+426875*r₄)
-  (hBPdeep1:393693*n₃+728414*E+1906817*tau+1048580757120<=4000000*t+6939399*n₀+4130273*n₁+107903*f+22467*r₄)
-  (hBXdeep0:4477129*n₃+728414*E+1015240*tau+1048580232832<=4000000*t+5761439*n₀+2880727*n₁+107903*f+22467*r₄):
+  (hNo:1000000*t+2284487*n₀+1142110*n₁≤1125920*n₃+108072*tau+284992999999)
+  (hMark:f≤n₁+E)
+  (hGlo:2*n₃+265680≤t+4*n₀+2*n₁)
+  (hG:t+4*n₀+2*n₁≤2*n₃+285680)
+  (hn0:0≤n₀)
+  (hn1:0≤n₁)
+  (hn3:0≤n₃)
+  (hf:0≤f)
+  (hr:0≤r₄)
+  (hEhi:E≤0+8000)
+  (hInvoice:3936928*n₃+283376*E+1003588*tau+1048483763840≤4000125*t+6226368*n₀+3014615*n₁+56791*f+224671*r₄)
+  (hTrade:3936928*n₃+348376*E+933588*tau+1048483763840≤4000125*t+6226368*n₀+2964615*n₁+76791*f+244671*r₄)
+  (hFourthCount:r₄≤n₁)
+  (hBPdeep0:7092643*n₃+728414*E+1038170*tau+1048580232832≤4000000*t+6220307*n₀+3110141*n₁+107903*f+426875*r₄)
+  (hBPdeep1:4364467*n₃+38338*E+1088896*tau+1048580494976≤4000000*t+5816317*n₀+2909609*n₁+107903*f+426875*r₄)
+  (hBPdeep2:393693*n₃+728414*E+1906817*tau+1048580757120≤4000000*t+6939399*n₀+4130270*n₁+107903*f+22467*r₄)
+  (hBPdeep3:393693*n₃+728414*E+314632*tau+1048580494976≤4000000*t+5093669*n₀+2177929*n₁+5679*f+426875*r₄):
   cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
+ let _E:List Int:=[0,0,0,0,0,t,0,0,0,0,0,0,0,0,0,n₁,E,f,r₄,n₃,n₀,tau]
  unfold BP76Core.Cfg.AffinePass
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0])
+ ·exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3])
+ ·exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3])
  rcases hq with rfl | rfl
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
-theorem uzB {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5669469)
-  (height:mixed q f.F<=42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=285945)
-  (smallOnes:count f.k 1<=262535) (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3]
+  ·rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3]
+  ·rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3]
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3]
+  ·rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3]
+  ·rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3]
+theorem uzB {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (hq:q=1∨q=2)
+  (f:Model u₀ u₁ q) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5671495)
+  (height:mixed q f.F≤42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
+  (cap: ∀ i,f.k i≤3) (ev:exceptionalCount f+3*(three f).card≤289395)
+  (smallOnes:count f.k 1≤262535) (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (credit: ∀ z∈S,(3172:ℤ)*G_val f.WF f.k (Az z)+2*(130:ℤ)*(((uhD f).card:ℤ)-(Az z ∩ uhD f).card)<=160679999+1)
+  (credit: ∀ z∈S,(3172:ℤ)*G_val f.WF f.k (Az z)+2*(130:ℤ)*(((uhD f).card:ℤ)-(Az z ∩ uhD f).card)≤162768839+1)
   (surplus:NativeSurplus f den marks):
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q):=
  BP76Core.uzB_credit cert hq f wfLo wfHi height den red cap ev smallOnes S P Az native credit surplus
 end ProximityPrize.SubmissionBinaryLower.ufn.uADfEarlydirectrefund076
+
+
 namespace ProximityPrize.SubmissionBinaryLower.ufn.uADfEarlydirectrefund376
 open ubl (wY N)
 open udo (CapWitness)
@@ -1579,199 +1619,232 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 private theorem ufcStep0:
   affineMoments 1048575 3104 6274 3105 = ![4822065,9978459840,0,10463158537498080,24360848864929904760,0,0,0]:=
- uel' (by decide +kernel)
+ uel _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem ufcStep1:
-  affineMoments 1048575 3104 6274 6275 = ![14663330,56129072850,0,58855522303275470,259938313319988307620,0,0,0]:=udB_m ufcStep0 (by decide +kernel)
+  affineMoments 1048575 3104 6274 6275 = ![14663330,56129072850,0,58855522303275470,259938313319988307620,0,0,0]:=by
+ apply udB 1048575 3104 6274 3105 1585 0 3104 0 3105 0 (0) (by decide) _ _ ufcStep0
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·decide +kernel
 private theorem ufcStep2:
-  affineMoments 1048575 3104 6274 9379 = ![19480738,91340311858,4986821216,95777137277265598,532508415915907267468,40923890249104896776,39028111349024,7740795039840]:=udB_t ufcStep1 (by decide +kernel)
+  affineMoments 1048575 3104 6274 9379 = ![19480738,91340311858,4986821216,95777137277265598,532508415915907267468,40923890249104896776,39028111349024,7740795039840]:=by
+ apply udB 1048575 3104 6274 6275 1552 1 3103 2 3103 2 (-2) (by decide) _ _ ufcStep1
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·decide +kernel
 theorem ufc:
   affineMoments 1048575 3104 6274 9379 = ![19480738,91340311858,4986821216,95777137277265598,532508415915907267468,40923890249104896776,39028111349024,7740795039840]:=
  ufcStep2
 private theorem ufaStep0:
   affineMoments 1048575 3103 6270 3104 = ![4818960,9968821920,0,10453052460353040,24329479601471700600,0,0,0]:=
- uel' (by decide +kernel)
+ uel _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem ufaStep1:
-  affineMoments 1048575 3103 6270 6270 = ![14644641,56016876718,0,58737876278077843,259222337050277219410,0,0,0]:=udB_m ufaStep0 (by decide +kernel)
+  affineMoments 1048575 3103 6270 6270 = ![14644641,56016876718,0,58737876278077843,259222337050277219410,0,0,0]:=by
+ apply udB 1048575 3103 6270 3104 1583 0 3103 0 3104 0 (0) (by decide) _ _ ufaStep0
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·decide +kernel
 private theorem ufaStep2:
-  affineMoments 1048575 3103 6270 6271 = ![14647744,56036332528,0,58758277149235840,259350250512437860600,0,0,0]:=udB_s ufaStep1 (by decide +kernel)
+  affineMoments 1048575 3103 6270 6271 = ![14647744,56036332528,0,58758277149235840,259350250512437860600,0,0,0]:=by
+ rw[show (6271:ℕ)=6270+1 by decide,momentsNext,ufaStep1]
+ decide +kernel
 private theorem ufaStep3:
-  affineMoments 1048575 3103 6270 9373 = ![19462048,91204019313,4982000705,95634224360627007,531423257646573495830,40860818118713018140,38967961006557,7730816586207]:=udB_t ufaStep2 (by decide +kernel)
+  affineMoments 1048575 3103 6270 9373 = ![19462048,91204019313,4982000705,95634224360627007,531423257646573495830,40860818118713018140,38967961006557,7730816586207]:=by
+ apply udB 1048575 3103 6270 6271 1551 1 3103 2 3101 2 (-2) (by decide) _ _ ufaStep2
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·intro k hk
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·decide +kernel
 private theorem ufaStep4:
-  affineMoments 1048575 3103 6270 9374 = ![19462049,91204028686,4982003808,95634234188917379,531423349767139152586,40860848615898042456,38967990090976,7730826214816]:=udB_s ufaStep3 (by decide +kernel)
+  affineMoments 1048575 3103 6270 9374 = ![19462049,91204028686,4982003808,95634234188917379,531423349767139152586,40860848615898042456,38967990090976,7730826214816]:=by
+ rw[show (9374:ℕ)=9373+1 by decide,momentsNext,ufaStep3]
+ decide +kernel
 theorem ufa:
   affineMoments 1048575 3103 6270 9374 = ![19462049,91204028686,4982003808,95634234188917379,531423349767139152586,40860848615898042456,38967990090976,7730826214816]:=
  ufaStep4
 private abbrev cfg : BP76Core.Cfg :=
- ⟨1959,3104,1145,584,83,6274,18690,20247923319,162669999,972115355,972245723,5939915999411919616,
-  ⟨true,593,11268307710,115,199,427966,6108932825,17375143383,0,0⟩,⟨true,593,11268307710,115,199,427966,6108932825,31696907549,0,0⟩,
+ ⟨1959,3104,1145,584,83,6274,18690,20255241783,164784709,971934150,972064518,5939915999411919616,
+  ⟨true,593,11272392598,115,199,427886,6087283835,16724751533,0,0⟩,⟨true,593,11272392598,115,199,427886,6087283835,30723362232,0,0⟩,
   19480738,91340311858,4986821216,95777137277265598,532508415915907267468,40923890249104896776,39028111349024,7740795039840,
   19462049,91204028686,4982003808,95634234188917379,531423349767139152586,40860848615898042456,38967990090976,7730826214816,
   4940675,81433992695,
   7196131668,18814395452457,7204125203,18839468246500,7212123800,18864563761330,7214043620,18873028887650,19913567663,65632317995002,19947281760,65776784052600,12784596824,37834792663772,12748002190,37697777104295,7895838156,21037208529561,7876912940,20973871907170,7885330024,21000871920626⟩
 private theorem cert : BP76Core.Cert cfg :=
  ⟨ufc,ufa,by decide +kernel,by decide +kernel,by decide,by decide +kernel,
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel),
-  ubt.ubs' (by decide +kernel)⟩
-abbrev AffinePassFor {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (tau:ℕ) (marks:Bool:=true):Prop:=
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel),
+  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)⟩
+abbrev AffinePassFor {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (tau:ℕ) (marks:Bool:=true):Prop:=
  cfg.AffinePassFor f tau marks
-abbrev NativeSurplus {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (d:K[X][X]) (marks:Bool:=true):Prop:=
+abbrev NativeSurplus {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (d:K[X][X]) (marks:Bool:=true):Prop:=
  cfg.NativeSurplus f d marks
-theorem uzX {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2) (f:Model u₀ u₁ q)
-  (wfLo:5242874<= f.WF) (height:mixed q f.F<=42*q) (cap: ∀ i,f.k i<=3)
+theorem uzX {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (hq:q=1∨q=2) (f:Model u₀ u₁ q)
+  (wfLo:5242874≤ f.WF) (height:mixed q f.F≤42*q) (cap: ∀ i,f.k i≤3)
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
   (pass:AffinePassFor f d.natDegree marks):NativeSurplus f d marks:=
  BP76Core.uzX cert hq f wfLo height cap d red pass
-private theorem _aw : cfg.checkAW 9833536350 3104 9828293475 3103 10588345399 (-2290) (-1122) 166 = true := by decide +kernel
-private theorem _rm10 : cfg.checkRM 1 5 0 (-4967891637383822719944) 18919265390785513 29816748329220978 14265680659925544 (-16378868739247200) (-1275545358997940) 326420420326496 1028579704337904 (-4683041081678240) = true := by decide +kernel
-private theorem _rm11 : cfg.checkRM 1 42 0 (-4969279587657113220540) 18919264670689700 29817174069939870 14266106992540614 (-16378011581619584) (-1275118434861280) 326299480470894 1028579704337904 (-4683225415819136) = true := by decide +kernel
-private theorem _rm12 : cfg.checkRM 1 42 37 (-4969800797772700203308) 18919080336548804 29817582248919710 14266515171520454 (-16377811591743872) (-1274710255881440) 326269891950958 1028579704337904 (-4682856569293248) = true := by decide +kernel
-private theorem _rm20 : cfg.checkRM 2 10 0 (-9935783269657330680358) 37838530762108977 59633496627769862 28531361305176188 (-32757737461645618) (-2551090716683710) 652840840317174 2057159407617724 (-9366082158539072) = true := by decide +kernel
-private theorem _rm21 : cfg.checkRM 2 84 0 (-9938559170203911681550) 37838529321917351 59634348109207646 28532213970406328 (-32756023146390386) (-2550236868410390) 652598960605970 2057159407617724 (-9366450826820864) = true := by decide +kernel
-private theorem _rm22 : cfg.checkRM 2 84 74 (-9939601590435085647086) 37838160653635559 59635164467167326 28533030328366008 (-32755623166638962) (-2549420510450710) 652539783566098 2057159407617724 (-9365713133769088) = true := by decide +kernel
-theorem paid_oneBoost76 (q:ℕ) (hq:q=1\/q=2)
+private theorem _aw : cfg.checkAW 9833536350 3104 9828293475 3103 10588031959 (-2290) (-1122) 166 = true := by decide +kernel
+private theorem _rm10 : cfg.checkRM 1 5 0 (-4972659084362117191574) 18915738770196468 29811190392427708 14263021494671044 (-16375815655704890) (-1275307587233090) 326359568425806 1028387974226684 (-4682168143261600) = true := by decide +kernel
+private theorem _rm11 : cfg.checkRM 1 42 0 (-4974047260342239318890) 18915738050100655 29811616133146600 14263447827286114 (-16374958498077274) (-1274880663096430) 326238628570204 1028387974226684 (-4682352477402496) = true := by decide +kernel
+private theorem _rm12 : cfg.checkRM 1 42 37 (-4974568414588996851418) 18915553715959759 29812024312126440 14263856006265954 (-16374758508201562) (-1274472484116590) 326209040050268 1028387974226684 (-4681983630876608) = true := by decide +kernel
+private theorem _rm20 : cfg.checkRM 2 10 0 (-9945318163608061743458) 37831477520930887 59622380754183322 28526042974667188 (-32751631294560998) (-2550615173154010) 652719136515794 2056775947395284 (-9364336281705792) = true := by decide +kernel
+private theorem _rm21 : cfg.checkRM 2 84 0 (-9948094515568305998090) 37831476080739261 59623232235621106 28526895639897328 (-32749916979305766) (-2549761324880690) 652477256804590 2056775947395284 (-9364704949987584) = true := by decide +kernel
+private theorem _rm22 : cfg.checkRM 2 84 74 (-9949136824061821063146) 37831107412457469 59624048593580786 28527711997857008 (-32749516999554342) (-2548944966921010) 652418079764718 2056775947395284 (-9363967256935808) = true := by decide +kernel
+theorem paid_oneBoost76 (q:ℕ) (hq:q=1∨q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hSites:2*E<=t+tau)
-  (hGeo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁)
-  (hn0:0<=n₀)
-  (hn1:0<=n₁)
-  (hf:0<=f)
-  (hr:0<=r₄)
-  (hElo:0+45000<=E)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hInvoice:3936928*n₃+279000*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hTrade:3936928*n₃+271000*E+979588*tau+1053202355840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hFourthCount:r₄<=n₁)
-  (hBXone0:393693*n₃+728414*E+850122*tau+1101014800000<=4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXone1:393693*n₃+38338*E+1250057*tau+1101013489280<=4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄):
+  (hNo:1000000*t+2284487*n₀+1142110*n₁≤1125920*n₃+108072*tau+284992999999)
+  (hSites:2*E≤t+tau)
+  (hGeo:16*n₃+E+2097176≤8*t+12*n₀+7*n₁)
+  (hn0:0≤n₀)
+  (hn1:0≤n₁)
+  (hf:0≤f)
+  (hr:0≤r₄)
+  (hElo:0+45000≤E)
+  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄≤3936928*n₃+283376*E+1003588*tau+1051571033727)
+  (hInvoice:3936928*n₃+279000*E+1003588*tau+1049008051840≤4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
+  (hTrade:3936928*n₃+271000*E+979588*tau+1053202355840≤4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
+  (hFourthCount:r₄≤n₁)
+  (extrahUncap:f<45000)
+  (extrahn3:0≤n₃)
+  (extrahr_le:r₄≤f)
+  (extrahtau0:0≤tau)
+  (newbxone0:393693*n₃+728414*E+850122*tau+1101014800000≤4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄)
+  (newbxone1:393693*n₃+38338*E+1250057*tau+1101013489280≤4000000*t+11839362*n₀+5727531*n₁+107903*f+426875*r₄):
   cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
  unfold BP76Core.Cfg.AffinePass
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1])
+ ·exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,extrahUncap,extrahn3,extrahr_le,extrahtau0,newbxone0,newbxone1])
+ ·exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,extrahUncap,extrahn3,extrahr_le,extrahtau0,newbxone0,newbxone1])
  rcases hq with rfl | rfl
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-theorem paid_twoZero76 (q:ℕ) (hq:q=1\/q=2)
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,extrahUncap,extrahn3,extrahr_le,extrahtau0,newbxone0,newbxone1]
+  ·rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,extrahUncap,extrahn3,extrahr_le,extrahtau0,newbxone0,newbxone1]
+  ·rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,extrahUncap,extrahn3,extrahr_le,extrahtau0,newbxone0,newbxone1]
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,extrahUncap,extrahn3,extrahr_le,extrahtau0,newbxone0,newbxone1]
+  ·rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,extrahUncap,extrahn3,extrahr_le,extrahtau0,newbxone0,newbxone1]
+  ·rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,extrahUncap,extrahn3,extrahr_le,extrahtau0,newbxone0,newbxone1]
+
+theorem paid_twoZero76 (q:ℕ) (hq:q=1∨q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hr_le:r₄<=f)
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGeo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁)
-  (hG:t+4*n₀+2*n₁<=2*n₃+285920)
-  (hn0:0<=n₀)
-  (hn1:0<=n₁)
-  (hn3:0<=n₃)
-  (hf:0<=f)
-  (hElo:0+45000<=E)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hInvoice:3936928*n₃+283376*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hFourthCount:r₄<=n₁)
-  (hBPzero0:393693*n₃+586210*E+1659760*tau+1101014013568<=4000000*t+11839362*n₀+4862060*n₁+107903*f+426875*r₄)
-  (hBPzero1:393693*n₃+38338*E+763068*tau+1101014013568<=4000000*t+6350769*n₀+2779489*n₁+5679*f+22467*r₄)
-  (hBPzero2:393693*n₃+38338*E+1689698*tau+1101014800000<=4000000*t+7440737*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXzero0:393693*n₃+38338*E+100359*tau+1101014537856<=4000000*t+5516103*n₀+2257692*n₁+107903*f+426875*r₄)
-  (hBXzero1:393693*n₃+38338*E+100359*tau+1101015062144<=4000000*t+5189310*n₀+5727531*n₁+107903*f+426875*r₄)
-  (hBXzero2:7480163*n₃+38338*E+100359*tau+1101014013568<=4000000*t+5419336*n₀+3014291*n₁+107903*f+426875*r₄):
+  (hr_le:r₄≤f)
+  (hNo:1000000*t+2284487*n₀+1142110*n₁≤1125920*n₃+108072*tau+284992999999)
+  (hGeo:16*n₃+E+2097176≤8*t+12*n₀+7*n₁)
+  (hG:t+4*n₀+2*n₁≤2*n₃+285680)
+  (hn0:0≤n₀)
+  (hn1:0≤n₁)
+  (hn3:0≤n₃)
+  (hf:0≤f)
+  (hElo:0+45000≤E)
+  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄≤3936928*n₃+283376*E+1003588*tau+1051571033727)
+  (hInvoice:3936928*n₃+283376*E+1003588*tau+1049008051840≤4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
+  (hFourthCount:r₄≤n₁)
+  (hBPzero0:393693*n₃+38338*E+763068*tau+1101014013568≤4000000*t+6350769*n₀+2779489*n₁+5679*f+22467*r₄)
+  (hBPzero1:393693*n₃+38338*E+1689698*tau+1101014800000≤4000000*t+7440737*n₀+5727531*n₁+107903*f+426875*r₄):
   cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
+ let _E:List Int:=[0,0,0,0,0,t,0,0,0,0,0,0,0,0,0,n₁,E,f,r₄,n₃,n₀,tau]
  unfold BP76Core.Cfg.AffinePass
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2])
+ ·exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1])
+ ·exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1])
  rcases hq with rfl | rfl
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
-theorem paid_j1Trade76 (q:ℕ) (hq:q=1\/q=2)
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1]
+  ·rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1]
+  ·rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1]
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1]
+  ·rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1]
+  ·rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hr_le,hNo,hGeo,hG,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1]
+theorem paid_j1Trade76 (q:ℕ) (hq:q=1∨q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hr_le:r₄<=f)
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGeo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁)
-  (hn0:0<=n₀)
-  (hn1:0<=n₁)
-  (hn3:0<=n₃)
-  (hElo:0+45000<=E)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hInvoice:3936928*n₃+274000*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
-  (hTrade:3936928*n₃+344000*E+913588*tau+1049008051840<=4000250*t+6291493*n₀+2984740*n₁+76791*f+244671*r₄)
-  (hFourthCount:r₄<=n₁)
-  (hBPj10:393693*n₃+728414*E+1782685*tau+1101015586432<=4000000*t+7271588*n₀+4827139*n₁+5679*f+22467*r₄)
-  (hBXj10:393693*n₃+38338*E+611756*tau+1101013751424<=4000000*t+11839362*n₀+1850984*n₁+107903*f+426875*r₄)
-  (hBXj11:7480163*n₃+38338*E+100359*tau+1101014275712<=4000000*t+5530656*n₀+1514610*n₁+107903*f+426875*r₄):
+  (hr_le:r₄≤f)
+  (hNo:1000000*t+2284487*n₀+1142110*n₁≤1125920*n₃+108072*tau+284992999999)
+  (hGeo:16*n₃+E+2097176≤8*t+12*n₀+7*n₁)
+  (hn0:0≤n₀)
+  (hn1:0≤n₁)
+  (hn3:0≤n₃)
+  (hElo:0+45000≤E)
+  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄≤3936928*n₃+283376*E+1003588*tau+1051571033727)
+  (hInvoice:3936928*n₃+274000*E+1003588*tau+1049008051840≤4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
+  (hTrade:3936928*n₃+344000*E+913588*tau+1049008051840≤4000250*t+6291493*n₀+2984740*n₁+76791*f+244671*r₄)
+  (hFourthCount:r₄≤n₁)
+  (hBPj10:393693*n₃+728414*E+1782685*tau+1101015586432≤4000000*t+7271588*n₀+4827139*n₁+5679*f+22467*r₄):
   cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
+ let _E:List Int:=[0,0,0,0,0,t,0,0,0,0,0,0,0,0,0,n₁,E,f,r₄,n₃,n₀,tau]
  unfold BP76Core.Cfg.AffinePass
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11])
+ ·exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10])
+ ·exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10])
  rcases hq with rfl | rfl
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11]
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11]
-theorem paid_deepTrade76 (q:ℕ) (hq:q=1\/q=2)
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10]
+  ·rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10]
+  ·rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10]
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10]
+  ·rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10]
+  ·rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10]
+theorem paid_deepTrade76 (q:ℕ) (hq:q=1∨q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGeo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁)
-  (hn0:0<=n₀)
-  (hn1:0<=n₁)
-  (hn3:0<=n₃)
-  (hf:0<=f)
-  (hElo:0+45000<=E)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
-  (hInvoice:3936928*n₃+283376*E+1003588*tau+1048483763840<=4000125*t+6226368*n₀+3014615*n₁+56791*f+224671*r₄)
-  (hTrade:3936928*n₃+348376*E+933588*tau+1048483763840<=4000125*t+6226368*n₀+2964615*n₁+76791*f+244671*r₄)
-  (hFourthCount:r₄<=n₁)
-  (hBPdeep0:4364467*n₃+38338*E+1088896*tau+1048580494976<=4000000*t+5816317*n₀+2909609*n₁+107903*f+426875*r₄)
-  (hBPdeep1:393693*n₃+728414*E+1906817*tau+1048580757120<=4000000*t+6939399*n₀+4130273*n₁+107903*f+22467*r₄)
-  (hBXdeep0:4477129*n₃+728414*E+1015240*tau+1048580232832<=4000000*t+5761439*n₀+2880727*n₁+107903*f+22467*r₄):
+  (hNo:1000000*t+2284487*n₀+1142110*n₁≤1125920*n₃+108072*tau+284992999999)
+  (hGeo:16*n₃+E+2097176≤8*t+12*n₀+7*n₁)
+  (hn0:0≤n₀)
+  (hn1:0≤n₁)
+  (hn3:0≤n₃)
+  (hf:0≤f)
+  (hElo:0+45000≤E)
+  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄≤3936928*n₃+283376*E+1003588*tau+1051571033727)
+  (hInvoice:3936928*n₃+283376*E+1003588*tau+1048483763840≤4000125*t+6226368*n₀+3014615*n₁+56791*f+224671*r₄)
+  (hTrade:3936928*n₃+348376*E+933588*tau+1048483763840≤4000125*t+6226368*n₀+2964615*n₁+76791*f+244671*r₄)
+  (hFourthCount:r₄≤n₁)
+  (hBPdeep0:7092643*n₃+728414*E+1038170*tau+1048580232832≤4000000*t+6220307*n₀+3110141*n₁+107903*f+426875*r₄)
+  (hBPdeep1:4364467*n₃+38338*E+1088896*tau+1048580494976≤4000000*t+5816317*n₀+2909609*n₁+107903*f+426875*r₄)
+  (hBPdeep2:393693*n₃+728414*E+1906817*tau+1048580757120≤4000000*t+6939399*n₀+4130270*n₁+107903*f+22467*r₄)
+  (hBPdeep3:393693*n₃+728414*E+314632*tau+1048580494976≤4000000*t+5093669*n₀+2177929*n₁+5679*f+426875*r₄):
   cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
+ let _E:List Int:=[0,0,0,0,0,t,0,0,0,0,0,0,0,0,0,n₁,E,f,r₄,n₃,n₀,tau]
  unfold BP76Core.Cfg.AffinePass
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0])
+ ·exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3])
+ ·exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3])
  rcases hq with rfl | rfl
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
- .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
-theorem uzB {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5669469)
-  (height:mixed q f.F<=42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=285945)
-  (smallOnes:count f.k 1<=262535) (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3]
+  ·rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3]
+  ·rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3]
+ ·refine ⟨?_,?_,?_⟩
+  ·rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3]
+  ·rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3]
+  ·rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBPdeep2,hBPdeep3]
+theorem uzB {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (hq:q=1∨q=2)
+  (f:Model u₀ u₁ q) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5671495)
+  (height:mixed q f.F≤42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
+  (cap: ∀ i,f.k i≤3) (ev:exceptionalCount f+3*(three f).card≤289395)
+  (smallOnes:count f.k 1≤262535) (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (credit: ∀ z∈S,(3104:ℤ)*G_val f.WF f.k (Az z)+2*(83:ℤ)*(((uhD f).card:ℤ)-(Az z ∩ uhD f).card)<=162669999+1)
+  (credit: ∀ z∈S,(3104:ℤ)*G_val f.WF f.k (Az z)+2*(83:ℤ)*(((uhD f).card:ℤ)-(Az z ∩ uhD f).card)≤164784709+1)
   (surplus:NativeSurplus f den marks):
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q):=
  BP76Core.uzB_credit cert hq f wfLo wfHi height den red cap ev smallOnes S P Az native credit surplus
 end ProximityPrize.SubmissionBinaryLower.ufn.uADfEarlydirectrefund376
+
+
 namespace ProximityPrize.SubmissionBinaryLower.ufn.J60
 open ubQ.Jet60
 set_option maxHeartbeats 12500000
@@ -1780,7 +1853,7 @@ def rateTwoJ1Flat76 : Rate:=⟨6291243,3014490,3936928,979588,56791,271000,22467
 private theorem uDJgFlat76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
- 0  <=  316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))+6291243:=by
+ 0  ≤  316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))+6291243:=by
  let _E:List Int:=[τ,a,y,ρ,H,t,a % 2,ucQ76 2 τ,m,i,φ,τ / 2,t / 2]
  have ha:=s.ha
  have ht:=s.ht
@@ -1796,105 +1869,106 @@ private theorem uDJgFlat76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f2 := _bfF2 a ρ τ
  have f4 := _bfF4 a
  have f5 := _bfF5 ha
- have f6 : 0 <= 2*t-a-H-y /\ 0 <= -(2*t-a-H-y) := by clear * - tt0;omega
- have f7 : 0 <= a := ha
- have f8 : 0 <= τ := ht
- have f9 : 0 <= i := hn
- have f10 : 0 <= m := mn
- have f11 : 0 <= τ-2*(τ/2) /\ 0 <= -(τ-2*(τ/2)) := by clear * - dv;omega
- have f13 : 0 <= H+1 := by clear * - mh;omega
- have f14 : 0 <= (8*a+20*ρ-8*τ)+12 := by clear * - d;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := ha
+ have f8 : 0 ≤ τ := ht
+ have f9 : 0 ≤ i := hn
+ have f10 : 0 ≤ m := mn
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
+ have f13 : 0 ≤ H+1 := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)+12 := by clear * - d;omega
  have f15 := _bfQ20 τ
  have f16 := _bfQ21 τ
- have f19 : 0 <= y /\ 0 <= 1-y := by clear * - hy;split_ifs at hy <;> omega
- have f20 : 0 <= -τ /\ 0 <= -y \/ 0 <= τ-1 /\ 0 <= y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f22 : 0 <= τ-1 \/ 0 <= (8*a+20*ρ-8*τ)-a+13 := by clear * - pol;omega
- have f23 : 0 <= -τ \/ 0 <= (8*a+20*ρ-8*τ)-a \/ 0 <= (8*a+20*ρ-8*τ)-4*a+4*H+(16) := by clear * - pol;omega
- have f26 : 0 <= (t)-2*(t/2) /\ 0 <= 1-(t)+2*(t/2) := by clear * -; omega
- have f27 : 0 <= φ+t-2*(t/2) := by clear * - floor0;omega
- have f28 : 0 <= φ+1 := by clear * - floor0;omega
+ have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
+ have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
+ have f22 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+13 := by clear * - pol;omega
+ have f23 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-a ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(16) := by clear * - pol;omega
+ have f26 : 0 ≤ (t)-2*(t/2) ∧ 0 ≤ 1-(t)+2*(t/2) := by clear * -; omega
+ have f27 : 0 ≤ φ+t-2*(t/2) := by clear * - floor0;omega
+ have f28 : 0 ≤ φ+1 := by clear * - floor0;omega
  have f33 := _bfZ0 (3*a+1)
  have f34 := _bfZ0 (4*a+3*y+4*ρ+1)
  have f35 := _bfZ0 (t+4*τ-y)
- have f36 : 0 <= (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) /\ 0 <= -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by clear * -; omega
- have f39 : 0 <= -τ \/ 0 <= -t-1 \/ 0 <= 1-a-ρ-6*τ \/ 0 <= -(4*a+3*y+4*ρ+1)-1 \/ 0 <= -(t+4*τ-y)-1 \/ 0 <= -(t+4*τ-y+(a+y+ρ-2*τ))-1 \/ 0 <= (a+y+ρ-2*τ) \/ 0 <= 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(3*a+1) \/ 0 <= 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(4*a+3*y+4*ρ+1) \/ 0 <= φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y) \/ 0 <= φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y+(a+y+ρ-2*τ)) \/ 0 <= φ+(a+y+ρ-2*τ) := by
+ have f36 : 0 ≤ (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) ∧ 0 ≤ -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by clear * -; omega
+ have f39 : 0 ≤ -τ ∨ 0 ≤ -t-1 ∨ 0 ≤ 1-a-ρ-6*τ ∨ 0 ≤ -(4*a+3*y+4*ρ+1)-1 ∨ 0 ≤ -(t+4*τ-y)-1 ∨ 0 ≤ -(t+4*τ-y+(a+y+ρ-2*τ))-1 ∨ 0 ≤ (a+y+ρ-2*τ) ∨ 0 ≤ 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(3*a+1) ∨ 0 ≤ 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(4*a+3*y+4*ρ+1) ∨ 0 ≤ φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y) ∨ 0 ≤ φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y+(a+y+ρ-2*τ)) ∨ 0 ≤ φ+(a+y+ρ-2*τ) := by
   clear * - info lev ha;by_cases eq:uiu a ρ τ y t
-  .have law:=(info.law eq).second lev
+  ·have law:=(info.law eq).second lev
    simp only[zz,root1,fee64,ufA] at law
    omega
   unfold uiu ufA at eq
   omega
  have f98 := _bfQ20 τ
- have f110 : 0 <= τ-2*(τ/2) /\ 0 <= 2*(τ/2)-τ := by clear * - dv; omega
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
  have f111 := _bfEq0' s.intt
- have f112 : 0 <= τ := by exact s.ht
- have f113 : 0 <= (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) /\ 0 <= 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
- have f116 : 0 <= -τ \/ 0 <= (8*a+20*ρ-8*τ)+4*H-4*a+16 \/ 0 <= (8*a+20*ρ-8*τ)-a-16*τ-3*H+13 \/ 0 <= (8*a+20*ρ-8*τ)-3*a-32*τ+20 := by
+ have f112 : 0 ≤ τ := by exact s.ht
+ have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
+ have f116 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+16 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+13 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+20 := by
   have hp0 (h:0<τ):=s.uv5 (by decide) h
   norm_num [ubQ.uhx,ubQ.ufX] at hp0
   clear * - hp0;omega
  have f104 := _bfQ23 τ
  have f108 := _bfQ27 τ
  by_contra! bad64
- have bad : 0 <= -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))+6291243) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))+6291243) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge (t/2) 0
- .exact _c8 _E 13 f13 f19.1 f26.2 f6.1 f7 hh0
- .obtain f20|f20:=f20
-  .obtain f22|f22:=f22
-   .exact _c0 _E 4 f20.1 f22
-   .obtain hh3|hh3:=lt_or_ge ρ (-1)
-    .obtain hh4|hh4:=lt_or_ge t 2
-     .exact _c8 _E 14 f13 f14 f19.1 f6.1 f8 hh3 hh4
-     .obtain hh5|hh5:=lt_or_ge (t/2) 1
-      .exact _c3 _E 5 f26.2 hh4 hh5
-      .exact _c8 _E 15 bad f98 f10 f13 f20.1 f20.2 f22 f27 f28 f4.2 f6.2 f9 hh5
-    .exact _c8 _E 16 bad f98 f10 f13 f14 f20.1 f20.2 f27 f5 f6.2 f9 hh0 hh3
-  .obtain f39|f39|f39|f39|f39|f39|f39|f39|f39|f39|f39|f39:=f39
-   .exact _c0 _E 21 f20.1 f39
-   .exact _c8 _E 17 f13 f20.2 f39 f6.1 f7
-   .exact _c8 _E 18 f14 f20.1 f39 f7
-   .exact _c8 _E 19 f14 f20.1 f20.2 f39 f7
-   .exact _c8 _E 20 f13 f19.2 f20.1 f39 f6.1 f7
-   .exact _c8 _E 21 f13 f14 f20.1 f20.2 f39 f6.1 f7
-   .obtain hh3|hh3:=lt_or_ge (τ/2) 1
-    .exact _c0 _E 20 f11.2 f20.1 hh3
-    .obtain f23|f23|f23:=f23
-     .exact _c0 _E 21 f20.1 f23
-     .obtain f116|f116|f116|f116:=f116
-      .exact _c0 _E 4 f116 f20.1
-      .exact _c8 _E 22 bad f98 f10 f116 f13 f19.2 f23 f28 f39 f4.2 f9
-      .exact _c8 _E 23 bad f98 f10 f116 f13 f19.2 f23 f28 f39 f4.2 f9
-      .exact _c8 _E 24 bad f98 f10 f116 f13 f19.2 f23 f28 f39 f4.2 f9
-     .exact _c8 _E 25 bad f98 f10 f11.1 f13 f19.2 f23 f28 f39 f4.2 f9 hh3
-   .obtain f23|f23|f23:=f23
-    .exact _c0 _E 21 f20.1 f23
-    .exact _c8 _E 26 bad f98 f10 f13 f19.2 f20.1 f23 f39 f4.2 f5 f6.2 f9
-    .exact _c8 _E 27 bad f98 f10 f13 f14 f19.2 f20.1 f23 f39 f5 f6.2 f9
-   .exact _c8 _E 28 bad f98 f10 f13 f14 f20.1 f20.2 f39 f4.2 f5 f6.2 f9
-   .obtain f23|f23|f23:=f23
-    .exact _c0 _E 21 f20.1 f23
-    .exact _c8 _E 29 bad f98 f10 f13 f19.2 f20.1 f23 f28 f39 f4.2 f9
-    .exact _c8 _E 30 bad f98 f10 f13 f14 f19.2 f20.1 f23 f39 f4.2 f9
-   .exact _c8 _E 31 bad f98 f10 f13 f14 f19.2 f20.1 f39 f4.2 f9
-   .obtain f23|f23|f23:=f23
-    .exact _c0 _E 21 f20.1 f23
-    .obtain f104|f104|f104:=f104
-     .exact _c9 _E 0 bad f98 f10 f104 f13 f19.2 f23 f28 f39 f4.2 f9
-     .obtain f116|f116|f116|f116:=f116
-      .exact _c0 _E 4 f116 f20.1
-      .exact _c9 _E 1 bad f98 f10 f104 f116 f13 f19.2 f23 f39 f4.2 f9
-      .exact _c9 _E 2 bad f98 f10 f104 f116 f13 f19.2 f28 f39 f4.2 f9
-      .exact _c9 _E 3 bad f98 f10 f104 f116 f13 f19.2 f28 f39 f4.2 f9
-     .obtain f116|f116|f116|f116:=f116
-      .exact _c0 _E 4 f116 f20.1
-      .exact _c9 _E 4 bad f98 f10 f116 f13 f19.2 f23 f28 f39 f4.2 f9
-      .exact _c9 _E 5 bad f98 f10 f116 f13 f19.2 f23 f28 f39 f4.2 f9
-      .exact _c9 _E 6 bad f98 f10 f116 f13 f19.2 f23 f28 f39 f4.2 f9
-    .exact _c9 _E 7 bad f98 f10 f13 f19.2 f20.1 f23 f39 f4.2 f5 f9
+ ·exact _c8 _E 13 f13 f19.1 f26.2 f6.1 f7 hh0
+ ·obtain f20|f20:=f20
+  ·obtain f22|f22:=f22
+   ·exact _c0 _E 4 f20.1 f22
+   ·obtain hh3|hh3:=lt_or_ge ρ (-1)
+    ·obtain hh4|hh4:=lt_or_ge t 2
+     ·exact _c8 _E 14 f13 f14 f19.1 f6.1 f8 hh3 hh4
+     ·obtain hh5|hh5:=lt_or_ge (t/2) 1
+      ·exact _c3 _E 5 f26.2 hh4 hh5
+      ·exact _c8 _E 15 bad f98 f10 f13 f20.1 f20.2 f22 f27 f28 f4.2 f6.2 f9 hh5
+    ·exact _c8 _E 16 bad f98 f10 f13 f14 f20.1 f20.2 f27 f5 f6.2 f9 hh0 hh3
+  ·obtain f39|f39|f39|f39|f39|f39|f39|f39|f39|f39|f39|f39:=f39
+   ·exact _c0 _E 21 f20.1 f39
+   ·exact _c8 _E 17 f13 f20.2 f39 f6.1 f7
+   ·exact _c8 _E 18 f14 f20.1 f39 f7
+   ·exact _c8 _E 19 f14 f20.1 f20.2 f39 f7
+   ·exact _c8 _E 20 f13 f19.2 f20.1 f39 f6.1 f7
+   ·exact _c8 _E 21 f13 f14 f20.1 f20.2 f39 f6.1 f7
+   ·obtain hh3|hh3:=lt_or_ge (τ/2) 1
+    ·exact _c0 _E 20 f11.2 f20.1 hh3
+    ·obtain f23|f23|f23:=f23
+     ·exact _c0 _E 21 f20.1 f23
+     ·obtain f116|f116|f116|f116:=f116
+      ·exact _c0 _E 4 f116 f20.1
+      ·exact _c8 _E 22 bad f98 f10 f116 f13 f19.2 f23 f28 f39 f4.2 f9
+      ·exact _c8 _E 23 bad f98 f10 f116 f13 f19.2 f23 f28 f39 f4.2 f9
+      ·exact _c8 _E 24 bad f98 f10 f116 f13 f19.2 f23 f28 f39 f4.2 f9
+     ·exact _c8 _E 25 bad f98 f10 f11.1 f13 f19.2 f23 f28 f39 f4.2 f9 hh3
+   ·obtain f23|f23|f23:=f23
+    ·exact _c0 _E 21 f20.1 f23
+    ·exact _c8 _E 26 bad f98 f10 f13 f19.2 f20.1 f23 f39 f4.2 f5 f6.2 f9
+    ·exact _c8 _E 27 bad f98 f10 f13 f14 f19.2 f20.1 f23 f39 f5 f6.2 f9
+   ·exact _c8 _E 28 bad f98 f10 f13 f14 f20.1 f20.2 f39 f4.2 f5 f6.2 f9
+   ·obtain f23|f23|f23:=f23
+    ·exact _c0 _E 21 f20.1 f23
+    ·exact _c8 _E 29 bad f98 f10 f13 f19.2 f20.1 f23 f28 f39 f4.2 f9
+    ·exact _c8 _E 30 bad f98 f10 f13 f14 f19.2 f20.1 f23 f39 f4.2 f9
+   ·exact _c8 _E 31 bad f98 f10 f13 f14 f19.2 f20.1 f39 f4.2 f9
+   ·obtain f23|f23|f23:=f23
+    ·exact _c0 _E 21 f20.1 f23
+    ·obtain f104|f104|f104:=f104
+     ·exact _c9 _E 0 bad f98 f10 f104 f13 f19.2 f23 f28 f39 f4.2 f9
+     ·obtain f116|f116|f116|f116:=f116
+      ·exact _c0 _E 4 f116 f20.1
+      ·exact _c9 _E 1 bad f98 f10 f104 f116 f13 f19.2 f23 f39 f4.2 f9
+      ·exact _c9 _E 2 bad f98 f10 f104 f116 f13 f19.2 f28 f39 f4.2 f9
+      ·exact _c9 _E 3 bad f98 f10 f104 f116 f13 f19.2 f28 f39 f4.2 f9
+     ·obtain f116|f116|f116|f116:=f116
+      ·exact _c0 _E 4 f116 f20.1
+      ·exact _c9 _E 4 bad f98 f10 f116 f13 f19.2 f23 f28 f39 f4.2 f9
+      ·exact _c9 _E 5 bad f98 f10 f116 f13 f19.2 f23 f28 f39 f4.2 f9
+      ·exact _c9 _E 6 bad f98 f10 f116 f13 f19.2 f23 f28 f39 f4.2 f9
+    ·exact _c9 _E 7 bad f98 f10 f13 f19.2 f20.1 f23 f39 f4.2 f5 f9
+
 private theorem uDJhFlat76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
- 0  <=  316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))+3014490:=by
+ 0  ≤  316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))+3014490:=by
  let _E:List Int:=[τ,a,y,ρ,H,t,a % 2,ucQ76 2 τ,m,i,φ,τ / 2,t / 2,a / 2,(a + y + ρ - 2 * τ) / 2,0,0,0,0,0,0,0,0,0,ρ / 2]
  have ha:=s.ha
  have ht:=s.ht
@@ -1915,255 +1989,256 @@ private theorem uDJhFlat76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f3 := _bfF3 a
  have f4 := _bfF4 a
  have f5 := _bfF5 ha
- have f6 : 0 <= 2*t-a-H-y /\ 0 <= -(2*t-a-H-y) := by clear * - tt0;omega
- have f7 : 0 <= a := ha
- have f8 : 0 <= τ := ht
- have f9 : 0 <= i := hn
- have f10 : 0 <= m := mn
- have f11 : 0 <= τ-2*(τ/2) /\ 0 <= -(τ-2*(τ/2)) := by clear * - dv;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := ha
+ have f8 : 0 ≤ τ := ht
+ have f9 : 0 ≤ i := hn
+ have f10 : 0 ≤ m := mn
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
  have f12 := _bfDiv2 ρ
- have f13 : 0 <= H+1 := by clear * - mh;omega
- have f14 : 0 <= (8*a+20*ρ-8*τ)+8 := by clear * - d;omega
+ have f13 : 0 ≤ H+1 := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)+8 := by clear * - d;omega
  have f15 := _bfQ20 τ
  have f16 := _bfQ21 τ
- have f19 : 0 <= y /\ 0 <= 1-y := by clear * - hy;split_ifs at hy <;> omega
- have f20 : 0 <= -τ /\ 0 <= -y \/ 0 <= τ-1 /\ 0 <= y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f21 : 0 <= -τ \/ 0 <= (8*a+20*ρ-8*τ)+4*H-4*a+12 \/ 0 <= (8*a+20*ρ-8*τ)-a-16*τ-3*H+11 \/ 0 <= (8*a+20*ρ-8*τ)-3*a-32*τ+15 := by clear * - hp;omega
- have f23 : 0 <= -τ \/ 0 <= (8*a+20*ρ-8*τ)-a \/ 0 <= (8*a+20*ρ-8*τ)-4*a+4*H+(12) := by clear * - pol;omega
- have f24 : 0 <= (8*a+20*ρ-8*τ)-a+11 \/ 0 <= (8*a+20*ρ-8*τ)-4*a+4*H+(12) := by clear * - pol;omega
- have f26 : 0 <= (8*a+20*ρ-8*τ)+7 \/ 0 <= H-a-1 /\ 0 <= τ-1 := by clear * - d pos;omega
- have f27 : 0 <= (8*a+20*ρ-8*τ)-(-3) \/ 0 <= (-5)-(8*a+20*ρ-8*τ) \/ 0 <= τ-(1) \/ 0 <= (-1)-τ \/ 0 <= a-(8) \/ 0 <= (6)-a \/ 0 <= H-5 := by clear * - first;omega
- have f31 : 0 <= (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) /\ 0 <= -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
- have f32 : 0 <= (t)-2*(t/2) /\ 0 <= 1-(t)+2*(t/2) := by clear * -; omega
- have f33 : 0 <= φ+t-2*(t/2) := by clear * - floor0;omega
- have f34 : 0 <= φ+1 := by clear * - floor0;omega
+ have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
+ have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
+ have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+12 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+11 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+15 := by clear * - hp;omega
+ have f23 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-a ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(12) := by clear * - pol;omega
+ have f24 : 0 ≤ (8*a+20*ρ-8*τ)-a+11 ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(12) := by clear * - pol;omega
+ have f26 : 0 ≤ (8*a+20*ρ-8*τ)+7 ∨ 0 ≤ H-a-1 ∧ 0 ≤ τ-1 := by clear * - d pos;omega
+ have f27 : 0 ≤ (8*a+20*ρ-8*τ)-(-3) ∨ 0 ≤ (-5)-(8*a+20*ρ-8*τ) ∨ 0 ≤ τ-(1) ∨ 0 ≤ (-1)-τ ∨ 0 ≤ a-(8) ∨ 0 ≤ (6)-a ∨ 0 ≤ H-5 := by clear * - first;omega
+ have f31 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
+ have f32 : 0 ≤ (t)-2*(t/2) ∧ 0 ≤ 1-(t)+2*(t/2) := by clear * -; omega
+ have f33 : 0 ≤ φ+t-2*(t/2) := by clear * - floor0;omega
+ have f34 : 0 ≤ φ+1 := by clear * - floor0;omega
  have f39 := _bfZ0 (3*a+1)
  have f40 := _bfZ0 (4*a+3*y+4*ρ+1)
  have f41 := _bfZ0 (t+4*τ-y)
- have f42 : 0 <= (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) /\ 0 <= -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by clear * -; omega
- have f45 : 0 <= -τ \/ 0 <= -t-1 \/ 0 <= 1-a-ρ-6*τ \/ 0 <= -(4*a+3*y+4*ρ+1)-1 \/ 0 <= -(t+4*τ-y)-1 \/ 0 <= -(t+4*τ-y+(a+y+ρ-2*τ))-1 \/ 0 <= (a+y+ρ-2*τ) \/ 0 <= 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(3*a+1) \/ 0 <= 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(4*a+3*y+4*ρ+1) \/ 0 <= φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y) \/ 0 <= φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y+(a+y+ρ-2*τ)) \/ 0 <= φ+(a+y+ρ-2*τ) := by
+ have f42 : 0 ≤ (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) ∧ 0 ≤ -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by clear * -; omega
+ have f45 : 0 ≤ -τ ∨ 0 ≤ -t-1 ∨ 0 ≤ 1-a-ρ-6*τ ∨ 0 ≤ -(4*a+3*y+4*ρ+1)-1 ∨ 0 ≤ -(t+4*τ-y)-1 ∨ 0 ≤ -(t+4*τ-y+(a+y+ρ-2*τ))-1 ∨ 0 ≤ (a+y+ρ-2*τ) ∨ 0 ≤ 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(3*a+1) ∨ 0 ≤ 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(4*a+3*y+4*ρ+1) ∨ 0 ≤ φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y) ∨ 0 ≤ φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y+(a+y+ρ-2*τ)) ∨ 0 ≤ φ+(a+y+ρ-2*τ) := by
   clear * - info lev ha;by_cases eq:uiu a ρ τ y t
-  .have law:=(info.law eq).second lev
+  ·have law:=(info.law eq).second lev
    simp only[zz,root1,fee64,ufA] at law
    omega
   unfold uiu ufA at eq
   omega
  have f98 := _bfQ20 τ
- have f110 : 0 <= τ-2*(τ/2) /\ 0 <= 2*(τ/2)-τ := by clear * - dv; omega
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
  have f111 := _bfEq0' s.intt
- have f112 : 0 <= τ := by exact s.ht
- have f113 : 0 <= (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) /\ 0 <= 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
+ have f112 : 0 ≤ τ := by exact s.ht
+ have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
  have f104 := _bfQ23 τ
  have f108 := _bfQ27 τ
  by_contra! bad64
- have bad : 0 <= -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))+3014490) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))+3014490) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge t 0
- .exact _c0 _E 0 f13 f19.1 f6.1 f7 hh0
- .obtain f20|f20:=f20
-  .obtain hh2|hh2:=lt_or_ge (t/2) 0
-   .exact _c3 _E 2 f32.2 hh0 hh2
-   .obtain f26|f26:=f26
-    .obtain hh4|hh4:=lt_or_ge ρ 0
-     .obtain hh5|hh5:=lt_or_ge (ρ/2) 0
-      .obtain hh6|hh6:=lt_or_ge φ 0
-       .obtain hh7|hh7:=lt_or_ge a 2
-        .exact _c0 _E 1 f26 f8 hh4 hh7
-        .obtain hh8|hh8:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
-         .exact _c3 _E 3 f19.1 f20.1 f26 f31.2 hh7 hh8
-         .obtain hh9|hh9:=lt_or_ge (2*a+5*ρ-2*τ) 1
-          .obtain hh10|hh10:=lt_or_ge ρ (-1)
-           .obtain f24|f24:=f24
-            .obtain hh12|hh12:=lt_or_ge t 2
-             .exact _c3 _E 4 f13 f19.1 f26 f6.1 f8 hh10 hh12
-             .obtain hh13|hh13:=lt_or_ge (t/2) 1
-              .exact _c3 _E 5 f32.2 hh12 hh13
-              .obtain hh14|hh14:=lt_or_ge (2*a+5*ρ-2*τ) (-1)
-               .exact _c0 _E 23 f26 hh14
-               .obtain hh15|hh15:=lt_or_ge ((a+y+ρ-2*τ)/2) 2
-                .exact _c3 _E 6 f19.1 f20.1 f26 f31.2 hh10 hh15
-                .obtain hh16|hh16:=lt_or_ge (ρ/2) (-1)
-                 .obtain f27|f27|f27|f27|f27|f27|f27:=f27
-                  .obtain hh18|hh18:=lt_or_ge (a/2) 4
-                   .exact _c3 _E 7 f12.2 f27 f3.1 f4.2 f8 hh16 hh18
-                   .obtain hh19|hh19:=lt_or_ge t 4
-                    .exact _c0 _E 12 f13 f19.1 f3.2 f4.1 f6.1 hh18 hh19
-                    .obtain hh20|hh20:=lt_or_ge (t/2) 2
-                     .exact _c3 _E 8 f32.2 hh19 hh20
-                     .obtain hh21|hh21:=lt_or_ge (a/2) 5
-                      .exact _c9 _E 8 bad f98 f10 f20.1 f20.2 f27 f3.1 f33 f4.2 f6.2 f9 hh20 hh21 hh6
-                      .obtain hh22|hh22:=lt_or_ge H 0
-                       .obtain hh23|hh23:=lt_or_ge (a/2) 6
-                        .obtain hh24|hh24:=lt_or_ge ρ (-4)
-                         .exact _c3 _E 10 f27 f3.1 f4.2 f8 hh23 hh24
-                         .exact _c9 _E 9 bad f98 f10 f20.1 f20.2 f3.2 f33 f6.2 f9 hh20 hh21 hh22 hh24 hh6
-                        .exact _c3 _E 12 f24 f3.2 f4.1 hh23 hh9
-                       .exact _c9 _E 10 bad f98 f10 f19.1 f20.1 f24 f3.2 f34 f4.2 f9 hh21 hh22
-                  .exact _c3 _E 14 f27 hh14
-                  .exact _c0 _E 4 f20.1 f27
-                  .exact _c3 _E 15 f27 f8
-                  .obtain hh18|hh18:=lt_or_ge (a/2) 4
-                   .exact _c3 _E 16 f27 f3.1 f4.2 hh18
-                   .obtain hh19|hh19:=lt_or_ge (t/2) 2
-                    .exact _c3 _E 17 f13 f19.1 f27 f32.2 f6.1 hh19
-                    .obtain hh20|hh20:=lt_or_ge ρ (-4)
-                     .exact _c3 _E 18 f24 f8 hh20 hh9
-                     .exact _c9 _E 11 bad f98 f10 f20.1 f20.2 f24 f33 f4.2 f6.2 f9 hh19 hh20 hh6
-                  .exact _c3 _E 20 f12.2 f26 f27 f8 hh16
-                  .exact _c9 _E 12 bad f98 f10 f19.1 f20.1 f26 f27 f34 f4.2 f9
-                 .exact _c9 _E 13 bad f98 f10 f12.1 f13 f20.2 f31.1 f34 f4.2 f8 f9 hh15 hh16
-            .first | linarith only[bad,f98,f10,f19,f24,f26,f34,f4,f8,f9,hh10] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
-           .exact _c9 _E 14 bad f98 f10 f13 f20.2 f31.1 f34 f4.2 f8 f9 hh10 hh8
-          .exact _c9 _E 15 bad f98 f10 f13 f19.1 f20.1 f34 f4.2 f9 hh9
-       .obtain hh7|hh7:=lt_or_ge a 2
-        .exact _c0 _E 1 f26 f8 hh4 hh7
-        .obtain hh8|hh8:=lt_or_ge t 1
-         .exact _c0 _E 2 f13 f19.1 f6.1 hh7 hh8
-         .obtain hh9|hh9:=lt_or_ge (a/2) 1
-          .exact _c0 _E 25 f3.1 f4.2 hh7 hh9
-          .obtain hh10|hh10:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
-           .exact _c9 _E 16 bad f98 f10 f19.1 f20.1 f26 f3.2 f31.2 f6.2 f9 hh10 hh6 hh8 hh9
-           .obtain hh11|hh11:=lt_or_ge (a/2) 2
-            .exact _c9 _E 17 bad f98 f10 f13 f20.2 f3.1 f31.1 f4.2 f8 f9 hh10 hh11 hh6
-            .obtain hh12|hh12:=lt_or_ge t 2
-             .exact _c3 _E 27 f13 f19.1 f3.2 f4.1 f6.1 hh11 hh12
-             .obtain f24|f24:=f24
-              .obtain hh14|hh14:=lt_or_ge (t/2) 1
-               .exact _c3 _E 5 f32.2 hh12 hh14
-               .obtain hh15|hh15:=lt_or_ge a 5
-                .exact _c9 _E 18 bad f98 f10 f20.1 f20.2 f26 f3.2 f6.2 f9 hh11 hh12 hh15 hh6
-                .obtain hh16|hh16:=lt_or_ge ((a+y+ρ-2*τ)/2) 2
-                 .exact _c0 _E 9 f19.1 f20.1 f26 f31.2 hh15 hh16
-                 .obtain hh17|hh17:=lt_or_ge (2*a+5*ρ-2*τ) 0
-                  .obtain f27|f27|f27|f27|f27|f27|f27:=f27
-                   .exact _c3 _E 29 f27 hh17
-                   .exact _c3 _E 30 f20.2 f24 f27 f31.1 f8 hh16
-                   .exact _c0 _E 4 f20.1 f27
-                   .exact _c3 _E 15 f27 f8
-                   .exact _c3 _E 31 f24 f27 hh17
-                   .exact _c9 _E 19 bad f98 f10 f13 f20.2 f27 f31.1 f4.2 f8 f9 hh16 hh6
-                   .exact _c9 _E 20 bad f98 f10 f19.1 f20.1 f26 f27 f4.2 f9 hh6
-                  .exact _c9 _E 21 bad f98 f10 f13 f19.1 f20.1 f4.2 f9 hh17 hh6
-              .exact _c9 _E 22 bad f98 f10 f19.1 f20.1 f24 f26 f3.2 f6.2 f9 hh11 hh12 hh6
-      .exact _c4 _E 4 f12.1 hh4 hh5
-     .exact _c9 _E 23 bad f98 f10 f20.1 f20.2 f34 f4.2 f6.2 f7 f9 hh0 hh4
-    .exact _c0 _E 4 f20.1 f26.2
-  .obtain f26|f26:=f26
-   .obtain hh3|hh3:=lt_or_ge (τ/2) 1
-    .exact _c0 _E 20 f11.2 f20.1 hh3
-    .obtain f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45:=f45
-     .exact _c0 _E 21 f20.1 f45
-     .exact _c1 _E 25 f45 hh0
-     .exact _c4 _E 6 f11.1 f26 f45 f7 hh3
-     .exact _c4 _E 7 f20.1 f20.2 f26 f45 f7
-     .exact _c1 _E 28 f11.1 f19.2 f45 hh0 hh3
-     .exact _c4 _E 8 f11.1 f26 f45 f7 hh0 hh3
-     .obtain hh5|hh5:=lt_or_ge t 2
-      .exact _c9 _E 24 bad f98 f10 f11.1 f13 f19.2 f34 f4.2 f45 f6.1 f9 hh3 hh5
-      .obtain hh6|hh6:=lt_or_ge (t/2) 1
-       .exact _c3 _E 5 f32.2 hh5 hh6
-       .obtain f23|f23|f23:=f23
-        .exact _c0 _E 21 f20.1 f23
-        .obtain hh8|hh8:=lt_or_ge a 4
-         .exact _c9 _E 25 bad f98 f10 f11.1 f19.2 f33 f4.2 f45 f6.2 f9 hh3 hh5 hh6 hh8
-         .obtain hh9|hh9:=lt_or_ge (a/2) 2
-          .exact _c4 _E 11 f3.1 f4.2 hh8 hh9
-          .obtain f21|f21|f21|f21:=f21
-           .exact _c0 _E 21 f20.1 f21
-           .obtain hh11|hh11:=lt_or_ge t 3
-            .exact _c9 _E 26 bad f98 f10 f13 f19.2 f21 f3.2 f33 f45 f6.1 f9 hh11 hh6 hh9
-            .obtain hh12|hh12:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
-             .obtain hh13|hh13:=lt_or_ge t 4
-              .obtain hh14|hh14:=lt_or_ge ρ 0
-               .exact _c4 _E 13 f13 f20.2 f23 f31.2 f6.1 hh12 hh13 hh14
-               .exact _c9 _E 27 bad f98 f10 f13 f19.2 f34 f4.2 f45 f6.2 f9 hh11 hh14
-              .exact _c9 _E 28 bad f98 f10 f19.2 f21 f23 f34 f4.2 f45 f6.2 f9 hh13
-             .exact _c9 _E 29 bad f98 f10 f11.1 f13 f19.2 f21 f31.1 f34 f4.2 f9 hh12 hh3
-           .first | linarith only[bad,f98,f10,f11,f13,f21,f33,f34,f4,f6,f9,hh3,hh6] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
-           .exact _c9 _E 30 bad f98 f10 f11.1 f13 f19.2 f21 f3.2 f33 f4.2 f6.2 f9 hh3 hh6 hh9
-        .obtain hh8|hh8:=lt_or_ge a 4
-         .exact _c9 _E 25 bad f98 f10 f11.1 f19.2 f33 f4.2 f45 f6.2 f9 hh3 hh5 hh6 hh8
-         .obtain hh9|hh9:=lt_or_ge (a/2) 2
-          .exact _c4 _E 11 f3.1 f4.2 hh8 hh9
-          .obtain hh10|hh10:=lt_or_ge t 3
-           .exact _c9 _E 31 bad f98 f10 f13 f19.2 f23 f3.2 f33 f45 f6.1 f9 hh10 hh6 hh9
-           .obtain hh11|hh11:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
-            .obtain hh12|hh12:=lt_or_ge τ 3
-             .exact _c10 _E 0 bad f98 f10 f20.2 f23 f3.2 f31.2 f34 f9 hh11 hh12 hh8 hh9
-             .obtain hh13|hh13:=lt_or_ge (τ/2) 2
-              .exact _c0 _E 27 f11.2 hh12 hh13
-              .exact _c10 _E 1 bad f98 f10 f11.1 f13 f19.2 f23 f34 f4.2 f45 f9 hh13
-            .exact _c10 _E 2 bad f98 f10 f11.1 f13 f19.2 f23 f31.1 f34 f4.2 f9 hh11 hh3
-     .obtain hh5|hh5:=lt_or_ge ρ 1
-      .obtain f23|f23|f23:=f23
-       .exact _c0 _E 21 f20.1 f23
-       .exact _c10 _E 3 bad f98 f10 f11.1 f13 f19.2 f23 f4.2 f45 f6.2 f9 hh3 hh5
-       .obtain hh7|hh7:=lt_or_ge φ 2
-        .exact _c10 _E 4 bad f98 f10 f11.1 f19.2 f26 f4.2 f45 f6.2 f9 hh3 hh5 hh7
-        .first | linarith only[bad,f98,f10,f11,f20,f23,f26,f4,f9,hh3,hh5,hh7] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
-      .exact _c10 _E 5 bad f98 f10 f13 f19.2 f26 f45 f5 f6.2 f7 f9 hh5
-     .exact _c10 _E 6 bad f98 f10 f11.1 f13 f20.2 f26 f4.2 f45 f6.2 f9 hh0 hh3
-     .obtain f24|f24:=f24
-      .obtain f23|f23|f23:=f23
-       .exact _c0 _E 21 f20.1 f23
-       .exact _c10 _E 7 bad f98 f10 f11.1 f13 f19.2 f23 f34 f4.2 f45 f9 hh3
-       .exact _c10 _E 8 bad f98 f10 f11.1 f13 f19.2 f23 f24 f4.2 f45 f9 hh3
-      .exact _c10 _E 9 bad f98 f10 f11.1 f13 f19.2 f24 f26 f4.2 f45 f9 hh3
-     .exact _c10 _E 10 bad f98 f10 f11.1 f13 f19.2 f26 f4.2 f45 f9 hh3
-     .obtain f23|f23|f23:=f23
-      .exact _c0 _E 21 f20.1 f23
-      .obtain hh6|hh6:=lt_or_ge (2*a+5*ρ-2*τ) 1
-       .exact _c10 _E 11 bad f98 f10 f11.1 f13 f19.2 f23 f4.2 f45 f9 hh3 hh6
-       .obtain f21|f21|f21|f21:=f21
-        .exact _c0 _E 21 f20.1 f21
-        .obtain hh8|hh8:=lt_or_ge (a/2) 2
-         .obtain hh9|hh9:=lt_or_ge t 2
-          .exact _c10 _E 12 bad f98 f10 f11.1 f13 f19.2 f4.2 f45 f6.1 f9 hh3 hh6 hh9
-          .exact _c10 _E 13 bad f98 f10 f11.1 f19.2 f23 f3.1 f4.2 f45 f6.2 f9 hh3 hh8 hh9
-         .obtain hh9|hh9:=lt_or_ge ρ 0
-          .exact _c10 _E 14 bad f98 f10 f11.1 f20.2 f21 f23 f34 f4.2 f9 hh3 hh9
-          .exact _c10 _E 15 bad f98 f10 f13 f19.2 f23 f3.2 f4.2 f45 f9 hh8 hh9
-        .exact _c10 _E 16 bad f98 f10 f11.1 f13 f19.2 f21 f34 f4.2 f45 f9 hh3
-        .exact _c10 _E 17 bad f98 f10 f11.1 f13 f19.2 f21 f34 f4.2 f45 f9 hh3
-      .obtain hh6|hh6:=lt_or_ge H 0
-       .obtain hh7|hh7:=lt_or_ge a 1
-        .exact _c10 _E 18 bad f98 f10 f11.1 f13 f19.2 f26 f45 f5 f9 hh3 hh7
-        .obtain hh8|hh8:=lt_or_ge t 1
-         .exact _c5 _E 6 f13 f20.2 f6.1 hh7 hh8
-         .obtain hh9|hh9:=lt_or_ge (a/2) 1
-          .exact _c5 _E 7 f19.2 f3.1 f4.2 f6.2 hh6 hh8 hh9
-          .obtain hh10|hh10:=lt_or_ge a 3
-           .exact _c10 _E 19 bad f98 f10 f11.1 f13 f19.2 f23 f3.2 f45 f9 hh10 hh3 hh9
-           .obtain hh11|hh11:=lt_or_ge t 2
-            .exact _c5 _E 9 f13 f20.2 f6.1 hh10 hh11
-            .obtain hh12|hh12:=lt_or_ge (a/2) 2
-             .exact _c5 _E 10 f19.2 f3.1 f4.2 f6.2 hh11 hh12 hh6
-             .obtain hh13|hh13:=lt_or_ge t 3
-              .exact _c10 _E 20 bad f98 f10 f11.1 f13 f19.2 f23 f3.2 f45 f6.1 f9 hh12 hh13 hh3
-              .exact _c10 _E 21 bad f98 f10 f19.2 f23 f34 f4.2 f45 f6.2 f9 hh13 hh6
-       .obtain hh7|hh7:=lt_or_ge (2*a+5*ρ-2*τ) (-1)
-        .exact _c0 _E 23 f26 hh7
-        .obtain hh8|hh8:=lt_or_ge (a/2) 1
-         .exact _c10 _E 22 bad f98 f10 f11.1 f19.2 f26 f3.1 f4.2 f45 f9 hh3 hh6 hh8
-         .exact _c10 _E 23 bad f98 f10 f11.1 f19.2 f23 f3.2 f4.2 f45 f9 hh3 hh6 hh8
-   .obtain hh3|hh3:=lt_or_ge (τ/2) 1
-    .exact _c0 _E 20 f11.2 f20.1 hh3
-    .obtain f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45:=f45
-     .exact _c0 _E 21 f20.1 f45
-     .exact _c1 _E 25 f45 hh0
-     .exact _c5 _E 15 f11.1 f14 f45 f7 hh3
-     .exact _c5 _E 16 f14 f20.1 f20.2 f45 f7
-     .exact _c5 _E 17 f19.2 f26.1 f26.2 f45 f6.1 f7
-     .exact _c5 _E 18 f14 f20.1 f20.2 f26.1 f45 f6.1 f7
-     .exact _c10 _E 24 bad f98 f10 f14 f19.2 f26.1 f26.2 f34 f4.2 f45 f9
-     .exact _c10 _E 25 bad f98 f10 f11.1 f14 f19.2 f26.1 f45 f5 f6.2 f7 f9 hh3
-     .exact _c10 _E 26 bad f98 f10 f14 f20.1 f20.2 f26.1 f4.2 f45 f6.2 f7 f9
-     .exact _c10 _E 27 bad f98 f10 f14 f19.2 f26.1 f26.2 f4.2 f45 f7 f9
-     .exact _c10 _E 28 bad f98 f10 f14 f19.2 f26.1 f26.2 f4.2 f45 f7 f9
-     .exact _c10 _E 29 bad f98 f10 f14 f19.2 f26.1 f26.2 f4.2 f45 f7 f9
+ ·exact _c0 _E 0 f13 f19.1 f6.1 f7 hh0
+ ·obtain f20|f20:=f20
+  ·obtain hh2|hh2:=lt_or_ge (t/2) 0
+   ·exact _c3 _E 2 f32.2 hh0 hh2
+   ·obtain f26|f26:=f26
+    ·obtain hh4|hh4:=lt_or_ge ρ 0
+     ·obtain hh5|hh5:=lt_or_ge (ρ/2) 0
+      ·obtain hh6|hh6:=lt_or_ge φ 0
+       ·obtain hh7|hh7:=lt_or_ge a 2
+        ·exact _c0 _E 1 f26 f8 hh4 hh7
+        ·obtain hh8|hh8:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
+         ·exact _c3 _E 3 f19.1 f20.1 f26 f31.2 hh7 hh8
+         ·obtain hh9|hh9:=lt_or_ge (2*a+5*ρ-2*τ) 1
+          ·obtain hh10|hh10:=lt_or_ge ρ (-1)
+           ·obtain f24|f24:=f24
+            ·obtain hh12|hh12:=lt_or_ge t 2
+             ·exact _c3 _E 4 f13 f19.1 f26 f6.1 f8 hh10 hh12
+             ·obtain hh13|hh13:=lt_or_ge (t/2) 1
+              ·exact _c3 _E 5 f32.2 hh12 hh13
+              ·obtain hh14|hh14:=lt_or_ge (2*a+5*ρ-2*τ) (-1)
+               ·exact _c0 _E 23 f26 hh14
+               ·obtain hh15|hh15:=lt_or_ge ((a+y+ρ-2*τ)/2) 2
+                ·exact _c3 _E 6 f19.1 f20.1 f26 f31.2 hh10 hh15
+                ·obtain hh16|hh16:=lt_or_ge (ρ/2) (-1)
+                 ·obtain f27|f27|f27|f27|f27|f27|f27:=f27
+                  ·obtain hh18|hh18:=lt_or_ge (a/2) 4
+                   ·exact _c3 _E 7 f12.2 f27 f3.1 f4.2 f8 hh16 hh18
+                   ·obtain hh19|hh19:=lt_or_ge t 4
+                    ·exact _c0 _E 12 f13 f19.1 f3.2 f4.1 f6.1 hh18 hh19
+                    ·obtain hh20|hh20:=lt_or_ge (t/2) 2
+                     ·exact _c3 _E 8 f32.2 hh19 hh20
+                     ·obtain hh21|hh21:=lt_or_ge (a/2) 5
+                      ·exact _c9 _E 8 bad f98 f10 f20.1 f20.2 f27 f3.1 f33 f4.2 f6.2 f9 hh20 hh21 hh6
+                      ·obtain hh22|hh22:=lt_or_ge H 0
+                       ·obtain hh23|hh23:=lt_or_ge (a/2) 6
+                        ·obtain hh24|hh24:=lt_or_ge ρ (-4)
+                         ·exact _c3 _E 10 f27 f3.1 f4.2 f8 hh23 hh24
+                         ·exact _c9 _E 9 bad f98 f10 f20.1 f20.2 f3.2 f33 f6.2 f9 hh20 hh21 hh22 hh24 hh6
+                        ·exact _c3 _E 12 f24 f3.2 f4.1 hh23 hh9
+                       ·exact _c9 _E 10 bad f98 f10 f19.1 f20.1 f24 f3.2 f34 f4.2 f9 hh21 hh22
+                  ·exact _c3 _E 14 f27 hh14
+                  ·exact _c0 _E 4 f20.1 f27
+                  ·exact _c3 _E 15 f27 f8
+                  ·obtain hh18|hh18:=lt_or_ge (a/2) 4
+                   ·exact _c3 _E 16 f27 f3.1 f4.2 hh18
+                   ·obtain hh19|hh19:=lt_or_ge (t/2) 2
+                    ·exact _c3 _E 17 f13 f19.1 f27 f32.2 f6.1 hh19
+                    ·obtain hh20|hh20:=lt_or_ge ρ (-4)
+                     ·exact _c3 _E 18 f24 f8 hh20 hh9
+                     ·exact _c9 _E 11 bad f98 f10 f20.1 f20.2 f24 f33 f4.2 f6.2 f9 hh19 hh20 hh6
+                  ·exact _c3 _E 20 f12.2 f26 f27 f8 hh16
+                  ·exact _c9 _E 12 bad f98 f10 f19.1 f20.1 f26 f27 f34 f4.2 f9
+                 ·exact _c9 _E 13 bad f98 f10 f12.1 f13 f20.2 f31.1 f34 f4.2 f8 f9 hh15 hh16
+            ·first | linarith only[bad,f98,f10,f19,f24,f26,f34,f4,f8,f9,hh10] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
+           ·exact _c9 _E 14 bad f98 f10 f13 f20.2 f31.1 f34 f4.2 f8 f9 hh10 hh8
+          ·exact _c9 _E 15 bad f98 f10 f13 f19.1 f20.1 f34 f4.2 f9 hh9
+       ·obtain hh7|hh7:=lt_or_ge a 2
+        ·exact _c0 _E 1 f26 f8 hh4 hh7
+        ·obtain hh8|hh8:=lt_or_ge t 1
+         ·exact _c0 _E 2 f13 f19.1 f6.1 hh7 hh8
+         ·obtain hh9|hh9:=lt_or_ge (a/2) 1
+          ·exact _c0 _E 25 f3.1 f4.2 hh7 hh9
+          ·obtain hh10|hh10:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
+           ·exact _c9 _E 16 bad f98 f10 f19.1 f20.1 f26 f3.2 f31.2 f6.2 f9 hh10 hh6 hh8 hh9
+           ·obtain hh11|hh11:=lt_or_ge (a/2) 2
+            ·exact _c9 _E 17 bad f98 f10 f13 f20.2 f3.1 f31.1 f4.2 f8 f9 hh10 hh11 hh6
+            ·obtain hh12|hh12:=lt_or_ge t 2
+             ·exact _c3 _E 27 f13 f19.1 f3.2 f4.1 f6.1 hh11 hh12
+             ·obtain f24|f24:=f24
+              ·obtain hh14|hh14:=lt_or_ge (t/2) 1
+               ·exact _c3 _E 5 f32.2 hh12 hh14
+               ·obtain hh15|hh15:=lt_or_ge a 5
+                ·exact _c9 _E 18 bad f98 f10 f20.1 f20.2 f26 f3.2 f6.2 f9 hh11 hh12 hh15 hh6
+                ·obtain hh16|hh16:=lt_or_ge ((a+y+ρ-2*τ)/2) 2
+                 ·exact _c0 _E 9 f19.1 f20.1 f26 f31.2 hh15 hh16
+                 ·obtain hh17|hh17:=lt_or_ge (2*a+5*ρ-2*τ) 0
+                  ·obtain f27|f27|f27|f27|f27|f27|f27:=f27
+                   ·exact _c3 _E 29 f27 hh17
+                   ·exact _c3 _E 30 f20.2 f24 f27 f31.1 f8 hh16
+                   ·exact _c0 _E 4 f20.1 f27
+                   ·exact _c3 _E 15 f27 f8
+                   ·exact _c3 _E 31 f24 f27 hh17
+                   ·exact _c9 _E 19 bad f98 f10 f13 f20.2 f27 f31.1 f4.2 f8 f9 hh16 hh6
+                   ·exact _c9 _E 20 bad f98 f10 f19.1 f20.1 f26 f27 f4.2 f9 hh6
+                  ·exact _c9 _E 21 bad f98 f10 f13 f19.1 f20.1 f4.2 f9 hh17 hh6
+              ·exact _c9 _E 22 bad f98 f10 f19.1 f20.1 f24 f26 f3.2 f6.2 f9 hh11 hh12 hh6
+      ·exact _c4 _E 4 f12.1 hh4 hh5
+     ·exact _c9 _E 23 bad f98 f10 f20.1 f20.2 f34 f4.2 f6.2 f7 f9 hh0 hh4
+    ·exact _c0 _E 4 f20.1 f26.2
+  ·obtain f26|f26:=f26
+   ·obtain hh3|hh3:=lt_or_ge (τ/2) 1
+    ·exact _c0 _E 20 f11.2 f20.1 hh3
+    ·obtain f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45:=f45
+     ·exact _c0 _E 21 f20.1 f45
+     ·exact _c1 _E 25 f45 hh0
+     ·exact _c4 _E 6 f11.1 f26 f45 f7 hh3
+     ·exact _c4 _E 7 f20.1 f20.2 f26 f45 f7
+     ·exact _c1 _E 28 f11.1 f19.2 f45 hh0 hh3
+     ·exact _c4 _E 8 f11.1 f26 f45 f7 hh0 hh3
+     ·obtain hh5|hh5:=lt_or_ge t 2
+      ·exact _c9 _E 24 bad f98 f10 f11.1 f13 f19.2 f34 f4.2 f45 f6.1 f9 hh3 hh5
+      ·obtain hh6|hh6:=lt_or_ge (t/2) 1
+       ·exact _c3 _E 5 f32.2 hh5 hh6
+       ·obtain f23|f23|f23:=f23
+        ·exact _c0 _E 21 f20.1 f23
+        ·obtain hh8|hh8:=lt_or_ge a 4
+         ·exact _c9 _E 25 bad f98 f10 f11.1 f19.2 f33 f4.2 f45 f6.2 f9 hh3 hh5 hh6 hh8
+         ·obtain hh9|hh9:=lt_or_ge (a/2) 2
+          ·exact _c4 _E 11 f3.1 f4.2 hh8 hh9
+          ·obtain f21|f21|f21|f21:=f21
+           ·exact _c0 _E 21 f20.1 f21
+           ·obtain hh11|hh11:=lt_or_ge t 3
+            ·exact _c9 _E 26 bad f98 f10 f13 f19.2 f21 f3.2 f33 f45 f6.1 f9 hh11 hh6 hh9
+            ·obtain hh12|hh12:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
+             ·obtain hh13|hh13:=lt_or_ge t 4
+              ·obtain hh14|hh14:=lt_or_ge ρ 0
+               ·exact _c4 _E 13 f13 f20.2 f23 f31.2 f6.1 hh12 hh13 hh14
+               ·exact _c9 _E 27 bad f98 f10 f13 f19.2 f34 f4.2 f45 f6.2 f9 hh11 hh14
+              ·exact _c9 _E 28 bad f98 f10 f19.2 f21 f23 f34 f4.2 f45 f6.2 f9 hh13
+             ·exact _c9 _E 29 bad f98 f10 f11.1 f13 f19.2 f21 f31.1 f34 f4.2 f9 hh12 hh3
+           ·first | linarith only[bad,f98,f10,f11,f13,f21,f33,f34,f4,f6,f9,hh3,hh6] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
+           ·exact _c9 _E 30 bad f98 f10 f11.1 f13 f19.2 f21 f3.2 f33 f4.2 f6.2 f9 hh3 hh6 hh9
+        ·obtain hh8|hh8:=lt_or_ge a 4
+         ·exact _c9 _E 25 bad f98 f10 f11.1 f19.2 f33 f4.2 f45 f6.2 f9 hh3 hh5 hh6 hh8
+         ·obtain hh9|hh9:=lt_or_ge (a/2) 2
+          ·exact _c4 _E 11 f3.1 f4.2 hh8 hh9
+          ·obtain hh10|hh10:=lt_or_ge t 3
+           ·exact _c9 _E 31 bad f98 f10 f13 f19.2 f23 f3.2 f33 f45 f6.1 f9 hh10 hh6 hh9
+           ·obtain hh11|hh11:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
+            ·obtain hh12|hh12:=lt_or_ge τ 3
+             ·exact _c10 _E 0 bad f98 f10 f20.2 f23 f3.2 f31.2 f34 f9 hh11 hh12 hh8 hh9
+             ·obtain hh13|hh13:=lt_or_ge (τ/2) 2
+              ·exact _c0 _E 27 f11.2 hh12 hh13
+              ·exact _c10 _E 1 bad f98 f10 f11.1 f13 f19.2 f23 f34 f4.2 f45 f9 hh13
+            ·exact _c10 _E 2 bad f98 f10 f11.1 f13 f19.2 f23 f31.1 f34 f4.2 f9 hh11 hh3
+     ·obtain hh5|hh5:=lt_or_ge ρ 1
+      ·obtain f23|f23|f23:=f23
+       ·exact _c0 _E 21 f20.1 f23
+       ·exact _c10 _E 3 bad f98 f10 f11.1 f13 f19.2 f23 f4.2 f45 f6.2 f9 hh3 hh5
+       ·obtain hh7|hh7:=lt_or_ge φ 2
+        ·exact _c10 _E 4 bad f98 f10 f11.1 f19.2 f26 f4.2 f45 f6.2 f9 hh3 hh5 hh7
+        ·first | linarith only[bad,f98,f10,f11,f20,f23,f26,f4,f9,hh3,hh5,hh7] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
+      ·exact _c10 _E 5 bad f98 f10 f13 f19.2 f26 f45 f5 f6.2 f7 f9 hh5
+     ·exact _c10 _E 6 bad f98 f10 f11.1 f13 f20.2 f26 f4.2 f45 f6.2 f9 hh0 hh3
+     ·obtain f24|f24:=f24
+      ·obtain f23|f23|f23:=f23
+       ·exact _c0 _E 21 f20.1 f23
+       ·exact _c10 _E 7 bad f98 f10 f11.1 f13 f19.2 f23 f34 f4.2 f45 f9 hh3
+       ·exact _c10 _E 8 bad f98 f10 f11.1 f13 f19.2 f23 f24 f4.2 f45 f9 hh3
+      ·exact _c10 _E 9 bad f98 f10 f11.1 f13 f19.2 f24 f26 f4.2 f45 f9 hh3
+     ·exact _c10 _E 10 bad f98 f10 f11.1 f13 f19.2 f26 f4.2 f45 f9 hh3
+     ·obtain f23|f23|f23:=f23
+      ·exact _c0 _E 21 f20.1 f23
+      ·obtain hh6|hh6:=lt_or_ge (2*a+5*ρ-2*τ) 1
+       ·exact _c10 _E 11 bad f98 f10 f11.1 f13 f19.2 f23 f4.2 f45 f9 hh3 hh6
+       ·obtain f21|f21|f21|f21:=f21
+        ·exact _c0 _E 21 f20.1 f21
+        ·obtain hh8|hh8:=lt_or_ge (a/2) 2
+         ·obtain hh9|hh9:=lt_or_ge t 2
+          ·exact _c10 _E 12 bad f98 f10 f11.1 f13 f19.2 f4.2 f45 f6.1 f9 hh3 hh6 hh9
+          ·exact _c10 _E 13 bad f98 f10 f11.1 f19.2 f23 f3.1 f4.2 f45 f6.2 f9 hh3 hh8 hh9
+         ·obtain hh9|hh9:=lt_or_ge ρ 0
+          ·exact _c10 _E 14 bad f98 f10 f11.1 f20.2 f21 f23 f34 f4.2 f9 hh3 hh9
+          ·exact _c10 _E 15 bad f98 f10 f13 f19.2 f23 f3.2 f4.2 f45 f9 hh8 hh9
+        ·exact _c10 _E 16 bad f98 f10 f11.1 f13 f19.2 f21 f34 f4.2 f45 f9 hh3
+        ·exact _c10 _E 17 bad f98 f10 f11.1 f13 f19.2 f21 f34 f4.2 f45 f9 hh3
+      ·obtain hh6|hh6:=lt_or_ge H 0
+       ·obtain hh7|hh7:=lt_or_ge a 1
+        ·exact _c10 _E 18 bad f98 f10 f11.1 f13 f19.2 f26 f45 f5 f9 hh3 hh7
+        ·obtain hh8|hh8:=lt_or_ge t 1
+         ·exact _c5 _E 6 f13 f20.2 f6.1 hh7 hh8
+         ·obtain hh9|hh9:=lt_or_ge (a/2) 1
+          ·exact _c5 _E 7 f19.2 f3.1 f4.2 f6.2 hh6 hh8 hh9
+          ·obtain hh10|hh10:=lt_or_ge a 3
+           ·exact _c10 _E 19 bad f98 f10 f11.1 f13 f19.2 f23 f3.2 f45 f9 hh10 hh3 hh9
+           ·obtain hh11|hh11:=lt_or_ge t 2
+            ·exact _c5 _E 9 f13 f20.2 f6.1 hh10 hh11
+            ·obtain hh12|hh12:=lt_or_ge (a/2) 2
+             ·exact _c5 _E 10 f19.2 f3.1 f4.2 f6.2 hh11 hh12 hh6
+             ·obtain hh13|hh13:=lt_or_ge t 3
+              ·exact _c10 _E 20 bad f98 f10 f11.1 f13 f19.2 f23 f3.2 f45 f6.1 f9 hh12 hh13 hh3
+              ·exact _c10 _E 21 bad f98 f10 f19.2 f23 f34 f4.2 f45 f6.2 f9 hh13 hh6
+       ·obtain hh7|hh7:=lt_or_ge (2*a+5*ρ-2*τ) (-1)
+        ·exact _c0 _E 23 f26 hh7
+        ·obtain hh8|hh8:=lt_or_ge (a/2) 1
+         ·exact _c10 _E 22 bad f98 f10 f11.1 f19.2 f26 f3.1 f4.2 f45 f9 hh3 hh6 hh8
+         ·exact _c10 _E 23 bad f98 f10 f11.1 f19.2 f23 f3.2 f4.2 f45 f9 hh3 hh6 hh8
+   ·obtain hh3|hh3:=lt_or_ge (τ/2) 1
+    ·exact _c0 _E 20 f11.2 f20.1 hh3
+    ·obtain f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45|f45:=f45
+     ·exact _c0 _E 21 f20.1 f45
+     ·exact _c1 _E 25 f45 hh0
+     ·exact _c5 _E 15 f11.1 f14 f45 f7 hh3
+     ·exact _c5 _E 16 f14 f20.1 f20.2 f45 f7
+     ·exact _c5 _E 17 f19.2 f26.1 f26.2 f45 f6.1 f7
+     ·exact _c5 _E 18 f14 f20.1 f20.2 f26.1 f45 f6.1 f7
+     ·exact _c10 _E 24 bad f98 f10 f14 f19.2 f26.1 f26.2 f34 f4.2 f45 f9
+     ·exact _c10 _E 25 bad f98 f10 f11.1 f14 f19.2 f26.1 f45 f5 f6.2 f7 f9 hh3
+     ·exact _c10 _E 26 bad f98 f10 f14 f20.1 f20.2 f26.1 f4.2 f45 f6.2 f7 f9
+     ·exact _c10 _E 27 bad f98 f10 f14 f19.2 f26.1 f26.2 f4.2 f45 f7 f9
+     ·exact _c10 _E 28 bad f98 f10 f14 f19.2 f26.1 f26.2 f4.2 f45 f7 f9
+     ·exact _c10 _E 29 bad f98 f10 f14 f19.2 f26.1 f26.2 f4.2 f45 f7 f9
+
 private theorem uDJiFlat76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
- 0  <=  316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))-271000*(if (1:ℤ) <= a then (1:ℤ) else 0)+0:=by
+ 0  ≤  316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))-271000*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
  let _E:List Int:=[τ,a,y,ρ,H,t,a % 2,0,0,0,φ,τ / 2,t / 2,a / 2,0,0,0,0,0,0,0,0,(a + y + ρ - 2 * τ + t) / 2,0,0,(((a + y + ρ - 2 * τ + t) / 2) + t) / 2]
  have ha:=s.ha
  have ht:=s.ht
@@ -2183,234 +2258,235 @@ private theorem uDJiFlat76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f3 := _bfF3 a
  have f4 := _bfF4 a
  have f5 := _bfF5 ha
- have f6 : 0 <= 2*t-a-H-y /\ 0 <= -(2*t-a-H-y) := by clear * - tt0;omega
- have f7 : 0 <= a := ha
- have f8 : 0 <= τ := ht
- have f9 : 0 <= i := hn
- have f10 : 0 <= m := mn
- have f11 : 0 <= τ-2*(τ/2) /\ 0 <= -(τ-2*(τ/2)) := by clear * - dv;omega
- have f13 : 0 <= H := by clear * - mh;omega
- have f14 : 0 <= (8*a+20*ρ-8*τ) := by clear * - d;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := ha
+ have f8 : 0 ≤ τ := ht
+ have f9 : 0 ≤ i := hn
+ have f10 : 0 ≤ m := mn
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
+ have f13 : 0 ≤ H := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by clear * - d;omega
  have f15 := _bfQ20 τ
  have f16 := _bfQ21 τ
- have f19 : 0 <= y /\ 0 <= 1-y := by clear * - hy;split_ifs at hy <;> omega
- have f20 : 0 <= -τ /\ 0 <= -y \/ 0 <= τ-1 /\ 0 <= y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f21 : 0 <= -τ \/ 0 <= (8*a+20*ρ-8*τ)+4*H-4*a+(-4) \/ 0 <= (8*a+20*ρ-8*τ)-a-16*τ-3*H+3 \/ 0 <= (8*a+20*ρ-8*τ)-3*a-32*τ+5 := by clear * - hp;omega
- have f22 : 0 <= τ-1 \/ 0 <= (8*a+20*ρ-8*τ)-a+0 := by clear * - pol;omega
- have f26 : 0 <= -a /\ 0 <= -(if (1:ℤ) <= a then (1:ℤ) else 0) \/ 0 <= a-1 /\ 0 <= (if (1:ℤ) <= a then (1:ℤ) else 0)-1 /\ 0 <= 1-(if (1:ℤ) <= a then (1:ℤ) else 0) := by split_ifs <;> omega
- have f27 : 0 <= 1-(if (1:ℤ) <= a then (1:ℤ) else 0) := by split_ifs <;> omega
- have f28 : 0 <= (8*a+20*ρ-8*τ)-1 \/ 0 <= -τ \/ 0 <= H-a-1 := by clear * - pos d;omega
- have f35 : 0 <= (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) /\ 0 <= -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
- have f36 : 0 <= (t)-2*(t/2) /\ 0 <= 1-(t)+2*(t/2) := by clear * -; omega
- have f37 : 0 <= φ+t-2*(t/2) := by clear * - floor0;omega
- have f38 : 0 <= φ+1 := by clear * - floor0;omega
- have f39 : 0 <= ((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2) /\ 0 <= 1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2) := by clear * -; omega
- have f40 : 0 <= ((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2) /\ 0 <= -(((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2)) := by clear * -; omega
- have f42 : 0 <= (((a+y+ρ-2*τ+t)/2)+t)-2*(((a+y+ρ-2*τ+t)/2+t)/2) /\ 0 <= 1-(((a+y+ρ-2*τ+t)/2)+t)+2*(((a+y+ρ-2*τ+t)/2+t)/2) := by clear * -; omega
+ have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
+ have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
+ have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+(-4) ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+3 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+5 := by clear * - hp;omega
+ have f22 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+0 := by clear * - pol;omega
+ have f26 : 0 ≤ -a ∧ 0 ≤ -(if (1:ℤ) ≤ a then (1:ℤ) else 0) ∨ 0 ≤ a-1 ∧ 0 ≤ (if (1:ℤ) ≤ a then (1:ℤ) else 0)-1 ∧ 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0) := by split_ifs <;> omega
+ have f27 : 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0) := by split_ifs <;> omega
+ have f28 : 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ -τ ∨ 0 ≤ H-a-1 := by clear * - pos d;omega
+ have f35 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
+ have f36 : 0 ≤ (t)-2*(t/2) ∧ 0 ≤ 1-(t)+2*(t/2) := by clear * -; omega
+ have f37 : 0 ≤ φ+t-2*(t/2) := by clear * - floor0;omega
+ have f38 : 0 ≤ φ+1 := by clear * - floor0;omega
+ have f39 : 0 ≤ ((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2) ∧ 0 ≤ 1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2) := by clear * -; omega
+ have f40 : 0 ≤ ((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2) ∧ 0 ≤ -(((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2)) := by clear * -; omega
+ have f42 : 0 ≤ (((a+y+ρ-2*τ+t)/2)+t)-2*(((a+y+ρ-2*τ+t)/2+t)/2) ∧ 0 ≤ 1-(((a+y+ρ-2*τ+t)/2)+t)+2*(((a+y+ρ-2*τ+t)/2+t)/2) := by clear * -; omega
  have f43 := _bfZ0 (3*a+1)
  have f44 := _bfZ0 (4*a+3*y+4*ρ+1)
  have f45 := _bfZ0 (t+4*τ-y)
- have f46 : 0 <= (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) /\ 0 <= -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by clear * -; omega
- have f48 : 0 <= -τ \/ 0 <= -t-1 \/ 0 <= 1-a-ρ-6*τ \/ 0 <= -(4*a+3*y+4*ρ+1)-1 \/ 0 <= -(t+4*τ-y)-1 \/ 0 <= -(t+4*τ-y+(a+y+ρ-2*τ))-1 \/ 0 <= (a+y+ρ-2*τ)+t \/ 0 <= 2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t := by
+ have f46 : 0 ≤ (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) ∧ 0 ≤ -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by clear * -; omega
+ have f48 : 0 ≤ -τ ∨ 0 ≤ -t-1 ∨ 0 ≤ 1-a-ρ-6*τ ∨ 0 ≤ -(4*a+3*y+4*ρ+1)-1 ∨ 0 ≤ -(t+4*τ-y)-1 ∨ 0 ≤ -(t+4*τ-y+(a+y+ρ-2*τ))-1 ∨ 0 ≤ (a+y+ρ-2*τ)+t ∨ 0 ≤ 2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t := by
   clear * - info lev ha;by_cases eq:uiu a ρ τ y t
-  .have law:=(info.law eq).parity.2
+  ·have law:=(info.law eq).parity.2
    simp only[zz,root1] at law
    omega
   unfold uiu ufA at eq
   omega
- have f49 : 0 <= -τ \/ 0 <= -t-1 \/ 0 <= 1-a-ρ-6*τ \/ 0 <= -(4*a+3*y+4*ρ+1)-1 \/ 0 <= -(t+4*τ-y)-1 \/ 0 <= -(t+4*τ-y+(a+y+ρ-2*τ))-1 \/ 0 <= (a+y+ρ-2*τ) \/ 0 <= 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(3*a+1) \/ 0 <= 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(4*a+3*y+4*ρ+1) \/ 0 <= φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y) \/ 0 <= φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y+(a+y+ρ-2*τ)) \/ 0 <= φ+(a+y+ρ-2*τ) := by
+ have f49 : 0 ≤ -τ ∨ 0 ≤ -t-1 ∨ 0 ≤ 1-a-ρ-6*τ ∨ 0 ≤ -(4*a+3*y+4*ρ+1)-1 ∨ 0 ≤ -(t+4*τ-y)-1 ∨ 0 ≤ -(t+4*τ-y+(a+y+ρ-2*τ))-1 ∨ 0 ≤ (a+y+ρ-2*τ) ∨ 0 ≤ 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(3*a+1) ∨ 0 ≤ 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(4*a+3*y+4*ρ+1) ∨ 0 ≤ φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y) ∨ 0 ≤ φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y+(a+y+ρ-2*τ)) ∨ 0 ≤ φ+(a+y+ρ-2*τ) := by
   clear * - info lev ha;by_cases eq:uiu a ρ τ y t
-  .have law:=(info.law eq).second lev
+  ·have law:=(info.law eq).second lev
    simp only[zz,root1,fee64,ufA] at law
    omega
   unfold uiu ufA at eq
   omega
  have f98 := _bfQ20 τ
- have f110 : 0 <= τ-2*(τ/2) /\ 0 <= 2*(τ/2)-τ := by clear * - dv; omega
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
  have f111 := _bfEq0' s.intt
- have f112 : 0 <= τ := by exact s.ht
- have f113 : 0 <= (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) /\ 0 <= 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
+ have f112 : 0 ≤ τ := by exact s.ht
+ have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
  have f104 := _bfQ23 τ
  have f108 := _bfQ27 τ
  by_contra! bad64
- have bad : 0 <= -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))-271000*(if (1:ℤ) <= a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))-271000*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
  obtain f26|f26:=f26
- .obtain hh1|hh1:=lt_or_ge φ 0
-  .obtain hh2|hh2:=lt_or_ge (t/2) 0
-   .exact _c5 _E 25 f13 f19.1 f36.2 f6.1 f7 hh2
-   .obtain f20|f20:=f20
-    .linarith only[bad,f98,f10,f14,f20,f26,f37,f5,f6,f9,hh1,hh2]
-    .obtain hh4|hh4:=lt_or_ge (τ/2) 1
-     .exact _c0 _E 20 f11.2 f20.1 hh4
-     .obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
-      .exact _c0 _E 21 f20.1 f49
-      .exact _c5 _E 26 f13 f20.2 f49 f6.1 f7
-      .exact _c5 _E 27 f11.1 f14 f49 f7 hh4
-      .exact _c5 _E 28 f14 f20.1 f20.2 f49 f7
-      .exact _c5 _E 29 f11.1 f19.2 f37 f49 hh1 hh2 hh4
-      .exact _c5 _E 30 f11.1 f14 f37 f49 f7 hh1 hh2 hh4
-      .linarith only[bad,f98,f10,f11,f19,f26,f37,f4,f49,f6,f9,hh1,hh2,hh4]
-      .linarith only[bad,f98,f10,f11,f14,f19,f26,f49,f5,f6,f7,f9,hh1,hh4]
-      .linarith only[bad,f98,f10,f11,f14,f20,f26,f4,f49,f6,f7,f9,hh1,hh4]
-      .linarith only[bad,f98,f10,f11,f19,f26,f37,f4,f49,f6,f9,hh1,hh2,hh4]
-      .exact _c5 _E 31 f11.1 f19.2 f49 hh1 hh4
-      .linarith only[bad,f98,f10,f11,f19,f26,f37,f4,f49,f6,f9,hh1,hh2,hh4]
-  .obtain f20|f20:=f20
-   .linarith only[bad,f98,f10,f13,f14,f19,f20,f26,f5,f9,hh1]
-   .obtain f28|f28|f28:=f28
-    .obtain f21|f21|f21|f21:=f21
-     .exact _c0 _E 21 f20.1 f21
-     .obtain hh5|hh5:=lt_or_ge t 1
-      .exact _c6 _E 0 f13 f20.2 f6.1 f7 hh5
-      .obtain hh6|hh6:=lt_or_ge τ 2
-       .linarith only[bad,f98,f10,f19,f26,f28,f5,f6,f9,hh1,hh5,hh6]
-       .obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
-        .exact _c0 _E 21 f20.1 f49
-        .exact _c6 _E 1 f49 hh5
-        .exact _c6 _E 2 f28 f49 f7 hh6
-        .exact _c6 _E 3 f20.1 f20.2 f28 f49 f7
-        .exact _c6 _E 4 f19.2 f49 hh5 hh6
-        .exact _c6 _E 5 f28 f49 f7 hh5 hh6
-        .linarith only[bad,f98,f10,f19,f26,f4,f49,f6,f9,hh1,hh5,hh6]
-        .obtain hh8|hh8:=lt_or_ge ((a+y+ρ-2*τ+t)/2) 0
-         .obtain f48|f48|f48|f48|f48|f48|f48|f48:=f48
-          .exact _c0 _E 21 f20.1 f48
-          .exact _c6 _E 1 f48 hh5
-          .exact _c6 _E 2 f28 f48 f7 hh6
-          .exact _c6 _E 3 f20.1 f20.2 f28 f48 f7
-          .exact _c6 _E 4 f19.2 f48 hh5 hh6
-          .exact _c6 _E 5 f28 f48 f7 hh5 hh6
-          .linarith only[bad,f98,f10,f19,f26,f28,f48,f5,f6,f9,hh1,hh6]
-          .obtain hh10|hh10:=lt_or_ge ((a+y+ρ-2*τ)/2) (-1)
-           .linarith only[bad,f98,f10,f19,f26,f28,f35,f49,f5,f6,f9,hh10,hh5]
-           .linarith only[bad,f98,f10,f19,f26,f35,f5,f6,f9,hh1,hh10,hh5,hh6]
-         .linarith only[bad,f98,f10,f19,f26,f28,f39,f5,f6,f9,hh1,hh6,hh8]
-        .linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
-        .linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
-        .linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
-        .linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
-     .linarith only[bad,f98,f10,f13,f20,f21,f26,f4,f7,f9,hh1]
-     .linarith only[bad,f98,f10,f13,f20,f21,f26,f4,f7,f9,hh1]
-    .exact _c0 _E 21 f20.1 f28
-    .obtain hh4|hh4:=lt_or_ge ρ 1
-     .linarith only[f14,f20,f26,hh4]
-     .obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
-      .exact _c0 _E 21 f20.1 f49
-      .exact _c5 _E 26 f13 f20.2 f49 f6.1 f7
-      .linarith only[bad,f98,f10,f20,f26,f28,f49,f5,f7,f9,hh1,hh4]
-      .exact _c1 _E 27 f20.2 f49 f7 hh4
-      .linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f6,f7,f9,hh1,hh4]
-      .linarith only[bad,f98,f10,f20,f26,f28,f49,f5,f6,f7,f9,hh1,hh4]
-      .linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f7,f9,hh1,hh4]
-      .obtain hh6|hh6:=lt_or_ge (t+4*τ-y) 9
-       .linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f6,f7,f9,hh4,hh6]
-       .obtain hh7|hh7:=lt_or_ge φ 1
-        .linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f6,f7,f9,hh4,hh7]
-        .obtain hh8|hh8:=lt_or_ge τ 3
-         .linarith only[bad,f98,f10,f13,f20,f26,f5,f7,f9,hh4,hh7,hh8]
-         .linarith only[bad,f98,f10,f14,f19,f26,f28,f49,f5,f6,f7,f9,hh8]
-      .linarith only[bad,f98,f10,f14,f20,f26,f28,f49,f5,f6,f7,f9,hh4]
-      .linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f7,f9,hh1,hh4]
-      .linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f7,f9,hh1,hh4]
-      .linarith only[bad,f98,f10,f14,f19,f26,f28,f49,f5,f7,f9,hh4]
- .obtain hh1|hh1:=lt_or_ge t 1
-  .linarith only[f13,f19,f26,f6,hh1]
-  .obtain f20|f20:=f20
-   .obtain hh3|hh3:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
-    .linarith only[f14,f19,f20,f26,f35,hh3]
-    .obtain hh4|hh4:=lt_or_ge a 3
-     .linarith only[bad,f98,f10,f20,f27,f35,f38,f4,f6,f8,f9,hh1,hh3,hh4]
-     .obtain hh5|hh5:=lt_or_ge t 2
-      .exact _c6 _E 6 f13 f19.1 f6.1 hh4 hh5
-      .obtain hh6|hh6:=lt_or_ge (t/2) 1
-       .exact _c3 _E 5 f36.2 hh5 hh6
-       .obtain f22|f22:=f22
-        .exact _c0 _E 4 f20.1 f22
-        .obtain hh8|hh8:=lt_or_ge (a/2) 2
-         .linarith only[bad,f98,f10,f14,f20,f27,f3,f37,f4,f6,f9,hh5,hh6,hh8]
-         .obtain hh9|hh9:=lt_or_ge (a+y+ρ-2*τ) 4
-          .linarith only[bad,f98,f10,f13,f19,f20,f22,f27,f3,f37,f6,f9,hh6,hh8,hh9]
-          .obtain hh10|hh10:=lt_or_ge (2*a+5*ρ-2*τ) 2
-           .exact _c6 _E 7 f20.2 f22 f8 hh10 hh9
-           .obtain hh11|hh11:=lt_or_ge (((a+y+ρ-2*τ+t)/2+t)/2) 3
-            .linarith only[bad,f98,f10,f13,f20,f27,f37,f39,f4,f42,f6,f8,f9,hh11,hh6,hh9]
-            .obtain hh12|hh12:=lt_or_ge (a/2) 3
-             .linarith only[bad,f98,f10,f20,f22,f27,f3,f37,f39,f4,f42,f6,f9,hh11,hh12,hh6]
-             .obtain hh13|hh13:=lt_or_ge t 4
-              .linarith only[bad,f98,f10,f13,f19,f20,f22,f27,f3,f38,f6,f9,hh12,hh13]
-              .obtain hh14|hh14:=lt_or_ge (a/2) 4
-               .linarith only[bad,f98,f10,f20,f22,f27,f3,f38,f4,f6,f9,hh13,hh14]
-               .obtain hh15|hh15:=lt_or_ge t 5
-                .linarith only[bad,f98,f10,f13,f19,f20,f22,f27,f3,f38,f6,f9,hh14,hh15]
-                .linarith only[bad,f98,f10,f13,f20,f22,f27,f38,f4,f6,f9,hh15]
-   .obtain f28|f28|f28:=f28
-    .obtain f21|f21|f21|f21:=f21
-     .exact _c0 _E 21 f20.1 f21
-     .obtain hh5|hh5:=lt_or_ge (τ/2) 1
-      .exact _c0 _E 20 f11.2 f20.1 hh5
-      .obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
-       .exact _c0 _E 21 f20.1 f49
-       .exact _c6 _E 1 f49 hh1
-       .linarith only[f11,f26,f28,f49,hh5]
-       .linarith only[f11,f20,f26,f28,f49,hh5]
-       .exact _c6 _E 10 f11.1 f19.2 f49 hh1 hh5
-       .linarith only[f11,f13,f20,f21,f26,f49,f6,hh5]
-       .obtain hh7|hh7:=lt_or_ge (a/2) 1
-        .linarith only[bad,f98,f10,f11,f13,f19,f27,f3,f38,f4,f49,f9,hh5,hh7]
-        .obtain hh8|hh8:=lt_or_ge (((a+y+ρ-2*τ+t)/2+t)/2) 1
-         .exact _c6 _E 11 f13 f20.2 f3.2 f39.2 f4.1 f42.2 f49 f6.1 hh7 hh8
-         .obtain hh9|hh9:=lt_or_ge a 3
-          .linarith only[bad,f98,f10,f11,f13,f19,f27,f3,f38,f49,f9,hh5,hh7,hh9]
-          .obtain hh10|hh10:=lt_or_ge (t/2) 1
-           .exact _c6 _E 12 f13 f20.2 f36.2 f6.1 hh10 hh9
-           .first | linarith only[bad,f98,f10,f19,f21,f27,f37,f38,f4,f49,f6,f9,hh10,hh9] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
-       .obtain hh7|hh7:=lt_or_ge (((a+y+ρ-2*τ+t)/2+t)/2) 1
-        .obtain f48|f48|f48|f48|f48|f48|f48|f48:=f48
-         .exact _c0 _E 21 f20.1 f48
-         .exact _c6 _E 1 f48 hh1
-         .linarith only[f13,f20,f21,f26,f39,f42,f48,f6,hh7]
-         .linarith only[f13,f20,f21,f26,f39,f42,f48,f6,hh7]
-         .exact _c6 _E 10 f11.1 f19.2 f48 hh1 hh5
-         .linarith only[f13,f20,f21,f26,f39,f42,f48,f6,hh7]
-         .obtain hh9|hh9:=lt_or_ge t 2
-          .linarith only[bad,f98,f10,f11,f13,f19,f27,f4,f48,f49,f6,f9,hh5,hh9]
-          .linarith only[bad,f98,f10,f19,f26,f27,f28,f39,f4,f42,f49,f6,f9,hh7,hh9]
-         .obtain hh9|hh9:=lt_or_ge τ 3
-          .obtain hh10|hh10:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
-           .linarith only[f20,f26,f28,f35,hh10,hh9]
-           .linarith only[bad,f98,f10,f11,f13,f19,f27,f35,f38,f4,f42,f48,f6,f9,hh10,hh5,hh7]
-          .linarith only[bad,f98,f10,f19,f21,f26,f27,f4,f42,f48,f49,f6,f9,hh7,hh9]
-        .obtain hh8|hh8:=lt_or_ge ρ 1
-         .linarith only[bad,f98,f10,f11,f19,f21,f27,f28,f4,f49,f6,f9,hh5,hh8]
-         .linarith only[bad,f98,f10,f19,f26,f27,f38,f39,f4,f42,f49,f6,f9,hh7,hh8]
-       .linarith only[bad,f98,f10,f11,f20,f21,f26,f27,f28,f4,f49,f6,f9,hh5]
-       .linarith only[bad,f98,f10,f11,f13,f19,f21,f26,f27,f4,f49,f9,hh5]
-       .linarith only[bad,f98,f10,f11,f13,f19,f21,f26,f27,f4,f49,f9,hh5]
-       .linarith only[bad,f98,f10,f11,f13,f19,f21,f26,f27,f4,f49,f9,hh5]
-     .linarith only[bad,f98,f10,f13,f20,f21,f26,f27,f38,f4,f9]
-     .linarith only[bad,f98,f10,f13,f20,f21,f26,f27,f38,f4,f9]
-    .exact _c0 _E 21 f20.1 f28
-    .obtain hh4|hh4:=lt_or_ge (τ/2) 1
-     .exact _c0 _E 20 f11.2 f20.1 hh4
-     .obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
-      .exact _c0 _E 21 f20.1 f49
-      .exact _c6 _E 1 f49 hh1
-      .linarith only[f11,f14,f26,f49,hh4]
-      .linarith only[f11,f14,f20,f26,f49,hh4]
-      .linarith only[f11,f19,f26,f28,f49,f6,hh4]
-      .linarith only[f11,f14,f20,f26,f28,f49,f6,hh4]
-      .linarith only[bad,f98,f10,f11,f14,f19,f27,f28,f38,f4,f49,f9,hh4]
-      .obtain hh6|hh6:=lt_or_ge ρ 1
-       .linarith only[bad,f98,f10,f11,f14,f19,f27,f28,f4,f49,f6,f9,hh4,hh6]
-       .linarith only[bad,f98,f10,f14,f19,f26,f27,f28,f4,f49,f6,f9,hh6]
-      .linarith only[bad,f98,f10,f11,f14,f20,f26,f27,f28,f4,f49,f6,f9,hh4]
-      .linarith only[bad,f98,f10,f11,f14,f19,f26,f27,f28,f4,f49,f9,hh4]
-      .linarith only[bad,f98,f10,f11,f14,f19,f26,f27,f28,f4,f49,f9,hh4]
-      .linarith only[bad,f98,f10,f11,f14,f19,f26,f27,f28,f4,f49,f9,hh4]
+ ·obtain hh1|hh1:=lt_or_ge φ 0
+  ·obtain hh2|hh2:=lt_or_ge (t/2) 0
+   ·exact _c5 _E 25 f13 f19.1 f36.2 f6.1 f7 hh2
+   ·obtain f20|f20:=f20
+    ·linarith only[bad,f98,f10,f14,f20,f26,f37,f5,f6,f9,hh1,hh2]
+    ·obtain hh4|hh4:=lt_or_ge (τ/2) 1
+     ·exact _c0 _E 20 f11.2 f20.1 hh4
+     ·obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
+      ·exact _c0 _E 21 f20.1 f49
+      ·exact _c5 _E 26 f13 f20.2 f49 f6.1 f7
+      ·exact _c5 _E 27 f11.1 f14 f49 f7 hh4
+      ·exact _c5 _E 28 f14 f20.1 f20.2 f49 f7
+      ·exact _c5 _E 29 f11.1 f19.2 f37 f49 hh1 hh2 hh4
+      ·exact _c5 _E 30 f11.1 f14 f37 f49 f7 hh1 hh2 hh4
+      ·linarith only[bad,f98,f10,f11,f19,f26,f37,f4,f49,f6,f9,hh1,hh2,hh4]
+      ·linarith only[bad,f98,f10,f11,f14,f19,f26,f49,f5,f6,f7,f9,hh1,hh4]
+      ·linarith only[bad,f98,f10,f11,f14,f20,f26,f4,f49,f6,f7,f9,hh1,hh4]
+      ·linarith only[bad,f98,f10,f11,f19,f26,f37,f4,f49,f6,f9,hh1,hh2,hh4]
+      ·exact _c5 _E 31 f11.1 f19.2 f49 hh1 hh4
+      ·linarith only[bad,f98,f10,f11,f19,f26,f37,f4,f49,f6,f9,hh1,hh2,hh4]
+  ·obtain f20|f20:=f20
+   ·linarith only[bad,f98,f10,f13,f14,f19,f20,f26,f5,f9,hh1]
+   ·obtain f28|f28|f28:=f28
+    ·obtain f21|f21|f21|f21:=f21
+     ·exact _c0 _E 21 f20.1 f21
+     ·obtain hh5|hh5:=lt_or_ge t 1
+      ·exact _c6 _E 0 f13 f20.2 f6.1 f7 hh5
+      ·obtain hh6|hh6:=lt_or_ge τ 2
+       ·linarith only[bad,f98,f10,f19,f26,f28,f5,f6,f9,hh1,hh5,hh6]
+       ·obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
+        ·exact _c0 _E 21 f20.1 f49
+        ·exact _c6 _E 1 f49 hh5
+        ·exact _c6 _E 2 f28 f49 f7 hh6
+        ·exact _c6 _E 3 f20.1 f20.2 f28 f49 f7
+        ·exact _c6 _E 4 f19.2 f49 hh5 hh6
+        ·exact _c6 _E 5 f28 f49 f7 hh5 hh6
+        ·linarith only[bad,f98,f10,f19,f26,f4,f49,f6,f9,hh1,hh5,hh6]
+        ·obtain hh8|hh8:=lt_or_ge ((a+y+ρ-2*τ+t)/2) 0
+         ·obtain f48|f48|f48|f48|f48|f48|f48|f48:=f48
+          ·exact _c0 _E 21 f20.1 f48
+          ·exact _c6 _E 1 f48 hh5
+          ·exact _c6 _E 2 f28 f48 f7 hh6
+          ·exact _c6 _E 3 f20.1 f20.2 f28 f48 f7
+          ·exact _c6 _E 4 f19.2 f48 hh5 hh6
+          ·exact _c6 _E 5 f28 f48 f7 hh5 hh6
+          ·linarith only[bad,f98,f10,f19,f26,f28,f48,f5,f6,f9,hh1,hh6]
+          ·obtain hh10|hh10:=lt_or_ge ((a+y+ρ-2*τ)/2) (-1)
+           ·linarith only[bad,f98,f10,f19,f26,f28,f35,f49,f5,f6,f9,hh10,hh5]
+           ·linarith only[bad,f98,f10,f19,f26,f35,f5,f6,f9,hh1,hh10,hh5,hh6]
+         ·linarith only[bad,f98,f10,f19,f26,f28,f39,f5,f6,f9,hh1,hh6,hh8]
+        ·linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
+        ·linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
+        ·linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
+        ·linarith only[bad,f98,f10,f19,f26,f28,f4,f49,f6,f9,hh5,hh6]
+     ·linarith only[bad,f98,f10,f13,f20,f21,f26,f4,f7,f9,hh1]
+     ·linarith only[bad,f98,f10,f13,f20,f21,f26,f4,f7,f9,hh1]
+    ·exact _c0 _E 21 f20.1 f28
+    ·obtain hh4|hh4:=lt_or_ge ρ 1
+     ·linarith only[f14,f20,f26,hh4]
+     ·obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
+      ·exact _c0 _E 21 f20.1 f49
+      ·exact _c5 _E 26 f13 f20.2 f49 f6.1 f7
+      ·linarith only[bad,f98,f10,f20,f26,f28,f49,f5,f7,f9,hh1,hh4]
+      ·exact _c1 _E 27 f20.2 f49 f7 hh4
+      ·linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f6,f7,f9,hh1,hh4]
+      ·linarith only[bad,f98,f10,f20,f26,f28,f49,f5,f6,f7,f9,hh1,hh4]
+      ·linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f7,f9,hh1,hh4]
+      ·obtain hh6|hh6:=lt_or_ge (t+4*τ-y) 9
+       ·linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f6,f7,f9,hh4,hh6]
+       ·obtain hh7|hh7:=lt_or_ge φ 1
+        ·linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f6,f7,f9,hh4,hh7]
+        ·obtain hh8|hh8:=lt_or_ge τ 3
+         ·linarith only[bad,f98,f10,f13,f20,f26,f5,f7,f9,hh4,hh7,hh8]
+         ·linarith only[bad,f98,f10,f14,f19,f26,f28,f49,f5,f6,f7,f9,hh8]
+      ·linarith only[bad,f98,f10,f14,f20,f26,f28,f49,f5,f6,f7,f9,hh4]
+      ·linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f7,f9,hh1,hh4]
+      ·linarith only[bad,f98,f10,f19,f26,f28,f49,f5,f7,f9,hh1,hh4]
+      ·linarith only[bad,f98,f10,f14,f19,f26,f28,f49,f5,f7,f9,hh4]
+ ·obtain hh1|hh1:=lt_or_ge t 1
+  ·linarith only[f13,f19,f26,f6,hh1]
+  ·obtain f20|f20:=f20
+   ·obtain hh3|hh3:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
+    ·linarith only[f14,f19,f20,f26,f35,hh3]
+    ·obtain hh4|hh4:=lt_or_ge a 3
+     ·linarith only[bad,f98,f10,f20,f27,f35,f38,f4,f6,f8,f9,hh1,hh3,hh4]
+     ·obtain hh5|hh5:=lt_or_ge t 2
+      ·exact _c6 _E 6 f13 f19.1 f6.1 hh4 hh5
+      ·obtain hh6|hh6:=lt_or_ge (t/2) 1
+       ·exact _c3 _E 5 f36.2 hh5 hh6
+       ·obtain f22|f22:=f22
+        ·exact _c0 _E 4 f20.1 f22
+        ·obtain hh8|hh8:=lt_or_ge (a/2) 2
+         ·linarith only[bad,f98,f10,f14,f20,f27,f3,f37,f4,f6,f9,hh5,hh6,hh8]
+         ·obtain hh9|hh9:=lt_or_ge (a+y+ρ-2*τ) 4
+          ·linarith only[bad,f98,f10,f13,f19,f20,f22,f27,f3,f37,f6,f9,hh6,hh8,hh9]
+          ·obtain hh10|hh10:=lt_or_ge (2*a+5*ρ-2*τ) 2
+           ·exact _c6 _E 7 f20.2 f22 f8 hh10 hh9
+           ·obtain hh11|hh11:=lt_or_ge (((a+y+ρ-2*τ+t)/2+t)/2) 3
+            ·linarith only[bad,f98,f10,f13,f20,f27,f37,f39,f4,f42,f6,f8,f9,hh11,hh6,hh9]
+            ·obtain hh12|hh12:=lt_or_ge (a/2) 3
+             ·linarith only[bad,f98,f10,f20,f22,f27,f3,f37,f39,f4,f42,f6,f9,hh11,hh12,hh6]
+             ·obtain hh13|hh13:=lt_or_ge t 4
+              ·linarith only[bad,f98,f10,f13,f19,f20,f22,f27,f3,f38,f6,f9,hh12,hh13]
+              ·obtain hh14|hh14:=lt_or_ge (a/2) 4
+               ·linarith only[bad,f98,f10,f20,f22,f27,f3,f38,f4,f6,f9,hh13,hh14]
+               ·obtain hh15|hh15:=lt_or_ge t 5
+                ·linarith only[bad,f98,f10,f13,f19,f20,f22,f27,f3,f38,f6,f9,hh14,hh15]
+                ·linarith only[bad,f98,f10,f13,f20,f22,f27,f38,f4,f6,f9,hh15]
+   ·obtain f28|f28|f28:=f28
+    ·obtain f21|f21|f21|f21:=f21
+     ·exact _c0 _E 21 f20.1 f21
+     ·obtain hh5|hh5:=lt_or_ge (τ/2) 1
+      ·exact _c0 _E 20 f11.2 f20.1 hh5
+      ·obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
+       ·exact _c0 _E 21 f20.1 f49
+       ·exact _c6 _E 1 f49 hh1
+       ·linarith only[f11,f26,f28,f49,hh5]
+       ·linarith only[f11,f20,f26,f28,f49,hh5]
+       ·exact _c6 _E 10 f11.1 f19.2 f49 hh1 hh5
+       ·linarith only[f11,f13,f20,f21,f26,f49,f6,hh5]
+       ·obtain hh7|hh7:=lt_or_ge (a/2) 1
+        ·linarith only[bad,f98,f10,f11,f13,f19,f27,f3,f38,f4,f49,f9,hh5,hh7]
+        ·obtain hh8|hh8:=lt_or_ge (((a+y+ρ-2*τ+t)/2+t)/2) 1
+         ·exact _c6 _E 11 f13 f20.2 f3.2 f39.2 f4.1 f42.2 f49 f6.1 hh7 hh8
+         ·obtain hh9|hh9:=lt_or_ge a 3
+          ·linarith only[bad,f98,f10,f11,f13,f19,f27,f3,f38,f49,f9,hh5,hh7,hh9]
+          ·obtain hh10|hh10:=lt_or_ge (t/2) 1
+           ·exact _c6 _E 12 f13 f20.2 f36.2 f6.1 hh10 hh9
+           ·first | linarith only[bad,f98,f10,f19,f21,f27,f37,f38,f4,f49,f6,f9,hh10,hh9] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
+       ·obtain hh7|hh7:=lt_or_ge (((a+y+ρ-2*τ+t)/2+t)/2) 1
+        ·obtain f48|f48|f48|f48|f48|f48|f48|f48:=f48
+         ·exact _c0 _E 21 f20.1 f48
+         ·exact _c6 _E 1 f48 hh1
+         ·linarith only[f13,f20,f21,f26,f39,f42,f48,f6,hh7]
+         ·linarith only[f13,f20,f21,f26,f39,f42,f48,f6,hh7]
+         ·exact _c6 _E 10 f11.1 f19.2 f48 hh1 hh5
+         ·linarith only[f13,f20,f21,f26,f39,f42,f48,f6,hh7]
+         ·obtain hh9|hh9:=lt_or_ge t 2
+          ·linarith only[bad,f98,f10,f11,f13,f19,f27,f4,f48,f49,f6,f9,hh5,hh9]
+          ·linarith only[bad,f98,f10,f19,f26,f27,f28,f39,f4,f42,f49,f6,f9,hh7,hh9]
+         ·obtain hh9|hh9:=lt_or_ge τ 3
+          ·obtain hh10|hh10:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
+           ·linarith only[f20,f26,f28,f35,hh10,hh9]
+           ·linarith only[bad,f98,f10,f11,f13,f19,f27,f35,f38,f4,f42,f48,f6,f9,hh10,hh5,hh7]
+          ·linarith only[bad,f98,f10,f19,f21,f26,f27,f4,f42,f48,f49,f6,f9,hh7,hh9]
+        ·obtain hh8|hh8:=lt_or_ge ρ 1
+         ·linarith only[bad,f98,f10,f11,f19,f21,f27,f28,f4,f49,f6,f9,hh5,hh8]
+         ·linarith only[bad,f98,f10,f19,f26,f27,f38,f39,f4,f42,f49,f6,f9,hh7,hh8]
+       ·linarith only[bad,f98,f10,f11,f20,f21,f26,f27,f28,f4,f49,f6,f9,hh5]
+       ·linarith only[bad,f98,f10,f11,f13,f19,f21,f26,f27,f4,f49,f9,hh5]
+       ·linarith only[bad,f98,f10,f11,f13,f19,f21,f26,f27,f4,f49,f9,hh5]
+       ·linarith only[bad,f98,f10,f11,f13,f19,f21,f26,f27,f4,f49,f9,hh5]
+     ·linarith only[bad,f98,f10,f13,f20,f21,f26,f27,f38,f4,f9]
+     ·linarith only[bad,f98,f10,f13,f20,f21,f26,f27,f38,f4,f9]
+    ·exact _c0 _E 21 f20.1 f28
+    ·obtain hh4|hh4:=lt_or_ge (τ/2) 1
+     ·exact _c0 _E 20 f11.2 f20.1 hh4
+     ·obtain f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49|f49:=f49
+      ·exact _c0 _E 21 f20.1 f49
+      ·exact _c6 _E 1 f49 hh1
+      ·linarith only[f11,f14,f26,f49,hh4]
+      ·linarith only[f11,f14,f20,f26,f49,hh4]
+      ·linarith only[f11,f19,f26,f28,f49,f6,hh4]
+      ·linarith only[f11,f14,f20,f26,f28,f49,f6,hh4]
+      ·linarith only[bad,f98,f10,f11,f14,f19,f27,f28,f38,f4,f49,f9,hh4]
+      ·obtain hh6|hh6:=lt_or_ge ρ 1
+       ·linarith only[bad,f98,f10,f11,f14,f19,f27,f28,f4,f49,f6,f9,hh4,hh6]
+       ·linarith only[bad,f98,f10,f14,f19,f26,f27,f28,f4,f49,f6,f9,hh6]
+      ·linarith only[bad,f98,f10,f11,f14,f20,f26,f27,f28,f4,f49,f6,f9,hh4]
+      ·linarith only[bad,f98,f10,f11,f14,f19,f26,f27,f28,f4,f49,f9,hh4]
+      ·linarith only[bad,f98,f10,f11,f14,f19,f26,f27,f28,f4,f49,f9,hh4]
+      ·linarith only[bad,f98,f10,f11,f14,f19,f26,f27,f28,f4,f49,f9,hh4]
+
 private theorem uDJjFlat76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
- 0  <=  316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))-3936928:=by
+ 0  ≤  316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))-3936928:=by
  let _E:List Int:=[τ,a,y,ρ,H,t,a % 2,ucQ76 2 τ,m,i,φ,τ / 2,0,0,(a + y + ρ - 2 * τ) / 2]
  have ha:=s.ha
  have mn:=s.mn
@@ -2424,75 +2500,76 @@ private theorem uDJjFlat76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f1 := _bfF1 a y ρ τ
  have f4 := _bfF4 a
  have f5 := _bfF5 ha
- have f6 : 0 <= 2*t-a-H-y /\ 0 <= -(2*t-a-H-y) := by clear * - tt0;omega
- have f9 : 0 <= i := hn
- have f10 : 0 <= m := mn
- have f11 : 0 <= τ-2*(τ/2) /\ 0 <= -(τ-2*(τ/2)) := by clear * - dv;omega
- have f13 : 0 <= H := by clear * - mh;omega
- have f14 : 0 <= (8*a+20*ρ-8*τ)-16 := by clear * - d;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f9 : 0 ≤ i := hn
+ have f10 : 0 ≤ m := mn
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
+ have f13 : 0 ≤ H := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)-16 := by clear * - d;omega
  have f15 := _bfQ20 τ
  have f16 := _bfQ21 τ
- have f19 : 0 <= y /\ 0 <= 1-y := by clear * - hy;split_ifs at hy <;> omega
- have f20 : 0 <= -τ /\ 0 <= -y \/ 0 <= τ-1 /\ 0 <= y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f22 : 0 <= a-1 /\ 0 <= -(a-1) := by clear * - sim;omega
- have f27 : 0 <= φ+1 := by clear * - floor0;omega
+ have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
+ have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
+ have f22 : 0 ≤ a-1 ∧ 0 ≤ -(a-1) := by clear * - sim;omega
+ have f27 : 0 ≤ φ+1 := by clear * - floor0;omega
  have f32 := _bfZ0 (3*a+1)
  have f33 := _bfZ0 (4*a+3*y+4*ρ+1)
  have f34 := _bfZ0 (t+4*τ-y)
- have f35 : 0 <= (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) /\ 0 <= -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by clear * -; omega
- have f38 : 0 <= -τ \/ 0 <= -t-1 \/ 0 <= 1-a-ρ-6*τ \/ 0 <= -(4*a+3*y+4*ρ+1)-1 \/ 0 <= -(t+4*τ-y)-1 \/ 0 <= -(t+4*τ-y+(a+y+ρ-2*τ))-1 \/ 0 <= (a+y+ρ-2*τ) \/ 0 <= 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(3*a+1) \/ 0 <= 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(4*a+3*y+4*ρ+1) \/ 0 <= φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y) \/ 0 <= φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y+(a+y+ρ-2*τ)) \/ 0 <= φ+(a+y+ρ-2*τ) := by
+ have f35 : 0 ≤ (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) ∧ 0 ≤ -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by clear * -; omega
+ have f38 : 0 ≤ -τ ∨ 0 ≤ -t-1 ∨ 0 ≤ 1-a-ρ-6*τ ∨ 0 ≤ -(4*a+3*y+4*ρ+1)-1 ∨ 0 ≤ -(t+4*τ-y)-1 ∨ 0 ≤ -(t+4*τ-y+(a+y+ρ-2*τ))-1 ∨ 0 ≤ (a+y+ρ-2*τ) ∨ 0 ≤ 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(3*a+1) ∨ 0 ≤ 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(4*a+3*y+4*ρ+1) ∨ 0 ≤ φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y) ∨ 0 ≤ φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y+(a+y+ρ-2*τ)) ∨ 0 ≤ φ+(a+y+ρ-2*τ) := by
   clear * - info lev ha;by_cases eq:uiu a ρ τ y t
-  .have law:=(info.law eq).second lev
+  ·have law:=(info.law eq).second lev
    simp only[zz,root1,fee64,ufA] at law
    omega
   unfold uiu ufA at eq
   omega
  have f98 := _bfQ20 τ
- have f110 : 0 <= τ-2*(τ/2) /\ 0 <= 2*(τ/2)-τ := by clear * - dv; omega
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
  have f111 := _bfEq0' s.intt
- have f112 : 0 <= τ := by exact s.ht
- have f113 : 0 <= (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) /\ 0 <= 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
+ have f112 : 0 ≤ τ := by exact s.ht
+ have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
  have f104 := _bfQ23 τ
  have f108 := _bfQ27 τ
  by_contra! bad64
- have bad : 0 <= -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))-3936928) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))-3936928) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge t 1
- .exact _c10 _E 30 f13 f19.1 f22.1 f6.1 hh0
- .obtain f20|f20:=f20
-  .exact _c10 _E 31 bad f98 f10 f14 f20.1 f20.2 f22.2 f27 f4.2 f6.2 f9 hh0
-  .obtain hh2|hh2:=lt_or_ge (τ/2) 1
-   .exact _c0 _E 20 f11.2 f20.1 hh2
-   .obtain f38|f38|f38|f38|f38|f38|f38|f38|f38|f38|f38|f38:=f38
-    .exact _c0 _E 21 f20.1 f38
-    .exact _c6 _E 1 f38 hh0
-    .exact _c11 _E 0 f11.1 f14 f22.1 f38 hh2
-    .exact _c11 _E 1 f14 f20.1 f20.2 f22.1 f38
-    .exact _c6 _E 10 f11.1 f19.2 f38 hh0 hh2
-    .exact _c11 _E 2 f11.1 f14 f22.1 f38 hh0 hh2
-    .exact _c11 _E 3 bad f98 f10 f11.1 f13 f19.2 f22.2 f27 f38 f4.2 f9 hh2
-    .obtain hh4|hh4:=lt_or_ge H 1
-     .obtain hh5|hh5:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
-      .obtain hh6|hh6:=lt_or_ge ρ 2
-       .exact _c11 _E 4 f11.1 f14 f22.2 hh2 hh6
-       .exact _c11 _E 5 bad f98 f10 f13 f14 f19.2 f22.1 f38 f4.2 f6.2 f9 hh6
-      .exact _c11 _E 6 bad f98 f10 f11.1 f113.1 f13 f19.2 f22.2 f27 f4.2 f9 hh2 hh5
-     .obtain hh5|hh5:=lt_or_ge t 2
-      .exact _c11 _E 7 f20.2 f22.1 f6.1 hh4 hh5
-      .obtain hh6|hh6:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
-       .exact _c11 _E 8 bad f98 f10 f113.2 f14 f19.2 f22.1 f38 f4.2 f6.2 f9 hh5 hh6
-       .exact _c11 _E 9 bad f98 f10 f11.1 f113.1 f19.2 f22.2 f27 f4.2 f6.2 f9 hh2 hh5 hh6
-    .exact _c11 _E 10 bad f98 f10 f13 f14 f20.1 f20.2 f22.1 f38 f4.2 f6.2 f9
-    .exact _c11 _E 11 bad f98 f10 f11.1 f13 f14 f19.2 f22.2 f38 f4.2 f9 hh2
-    .exact _c11 _E 12 bad f98 f10 f11.1 f13 f14 f19.2 f38 f4.2 f9 hh2
-    .obtain hh4|hh4:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
-     .obtain hh5|hh5:=lt_or_ge ρ 2
-      .exact _c11 _E 4 f11.1 f14 f22.2 hh2 hh5
-      .exact _c11 _E 13 bad f98 f10 f13 f14 f19.2 f22.1 f38 f4.2 f9 hh5
-     .exact _c11 _E 6 bad f98 f10 f11.1 f113.1 f13 f19.2 f22.2 f27 f4.2 f9 hh2 hh4
+ ·exact _c10 _E 30 f13 f19.1 f22.1 f6.1 hh0
+ ·obtain f20|f20:=f20
+  ·exact _c10 _E 31 bad f98 f10 f14 f20.1 f20.2 f22.2 f27 f4.2 f6.2 f9 hh0
+  ·obtain hh2|hh2:=lt_or_ge (τ/2) 1
+   ·exact _c0 _E 20 f11.2 f20.1 hh2
+   ·obtain f38|f38|f38|f38|f38|f38|f38|f38|f38|f38|f38|f38:=f38
+    ·exact _c0 _E 21 f20.1 f38
+    ·exact _c6 _E 1 f38 hh0
+    ·exact _c11 _E 0 f11.1 f14 f22.1 f38 hh2
+    ·exact _c11 _E 1 f14 f20.1 f20.2 f22.1 f38
+    ·exact _c6 _E 10 f11.1 f19.2 f38 hh0 hh2
+    ·exact _c11 _E 2 f11.1 f14 f22.1 f38 hh0 hh2
+    ·exact _c11 _E 3 bad f98 f10 f11.1 f13 f19.2 f22.2 f27 f38 f4.2 f9 hh2
+    ·obtain hh4|hh4:=lt_or_ge H 1
+     ·obtain hh5|hh5:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
+      ·obtain hh6|hh6:=lt_or_ge ρ 2
+       ·exact _c11 _E 4 f11.1 f14 f22.2 hh2 hh6
+       ·exact _c11 _E 5 bad f98 f10 f13 f14 f19.2 f22.1 f38 f4.2 f6.2 f9 hh6
+      ·exact _c11 _E 6 bad f98 f10 f11.1 f113.1 f13 f19.2 f22.2 f27 f4.2 f9 hh2 hh5
+     ·obtain hh5|hh5:=lt_or_ge t 2
+      ·exact _c11 _E 7 f20.2 f22.1 f6.1 hh4 hh5
+      ·obtain hh6|hh6:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
+       ·exact _c11 _E 8 bad f98 f10 f113.2 f14 f19.2 f22.1 f38 f4.2 f6.2 f9 hh5 hh6
+       ·exact _c11 _E 9 bad f98 f10 f11.1 f113.1 f19.2 f22.2 f27 f4.2 f6.2 f9 hh2 hh5 hh6
+    ·exact _c11 _E 10 bad f98 f10 f13 f14 f20.1 f20.2 f22.1 f38 f4.2 f6.2 f9
+    ·exact _c11 _E 11 bad f98 f10 f11.1 f13 f14 f19.2 f22.2 f38 f4.2 f9 hh2
+    ·exact _c11 _E 12 bad f98 f10 f11.1 f13 f14 f19.2 f38 f4.2 f9 hh2
+    ·obtain hh4|hh4:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
+     ·obtain hh5|hh5:=lt_or_ge ρ 2
+      ·exact _c11 _E 4 f11.1 f14 f22.2 hh2 hh5
+      ·exact _c11 _E 13 bad f98 f10 f13 f14 f19.2 f22.1 f38 f4.2 f9 hh5
+     ·exact _c11 _E 6 bad f98 f10 f11.1 f113.1 f13 f19.2 f22.2 f27 f4.2 f9 hh2 hh4
+
 private theorem uDJkFlat76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
- 0  <=  316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))+0:=by
+ 0  ≤  316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))+0:=by
  let _E:List Int:=[τ,a,y,ρ,H,t,a % 2,ucQ76 2 τ,m,i,φ,τ / 2,t / 2,a / 2,(a + y + ρ - 2 * τ) / 2,0,0,0,0,0,0,0,0,0,ρ / 2]
  have ha:=s.ha
  have ht:=s.ht
@@ -2512,416 +2589,418 @@ private theorem uDJkFlat76 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f3 := _bfF3 a
  have f4 := _bfF4 a
  have f5 := _bfF5 ha
- have f6 : 0 <= 2*t-a-H-y /\ 0 <= -(2*t-a-H-y) := by clear * - tt0;omega
- have f7 : 0 <= a := ha
- have f8 : 0 <= τ := ht
- have f9 : 0 <= i := hn
- have f10 : 0 <= m := mn
- have f11 : 0 <= τ-2*(τ/2) /\ 0 <= -(τ-2*(τ/2)) := by clear * - dv;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := ha
+ have f8 : 0 ≤ τ := ht
+ have f9 : 0 ≤ i := hn
+ have f10 : 0 ≤ m := mn
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
  have f12 := _bfDiv2 ρ
- have f13 : 0 <= H := by clear * - mh;omega
- have f14 : 0 <= (8*a+20*ρ-8*τ) := by clear * - d;omega
+ have f13 : 0 ≤ H := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by clear * - d;omega
  have f15 := _bfQ20 τ
  have f16 := _bfQ21 τ
- have f19 : 0 <= y /\ 0 <= 1-y := by clear * - yl yh;omega
- have f20 : 0 <= -τ \/ 0 <= -y := by clear * - yu;omega
- have f22 : 0 <= (8*a+20*ρ-8*τ)-a+3*y \/ 0 <= (8*a+20*ρ-8*τ)-4*a+4*H := by clear * - pol;omega
- have f24 : 0 <= -τ \/ 0 <= (8*a+20*ρ-8*τ)-1 \/ 0 <= -(a%2) \/ 0 <= -ρ-2 /\ 0 <= 3*a-8*τ := by clear * - pos d;omega
- have f28 : 0 <= τ-(2) \/ 0 <= (0)-τ \/ 0 <= (8*a+20*ρ-8*τ)-(5) \/ 0 <= (3)-(8*a+20*ρ-8*τ) \/ 0 <= H-1 := by clear * - e1 mh;omega
- have f30 : 0 <= (8*a+20*ρ-8*τ)-1 \/ 0 <= τ-1 \/ 0 <= -a := by have hn70:=s.ht;clear * - d e0 hn70;omega
- have f31 : 0 <= (8*a+20*ρ-8*τ)+4*H-4*a-4*y \/ 0 <= (8*a+20*ρ-8*τ)+3*y-a-16*τ-3*H \/ 0 <= (8*a+20*ρ-8*τ)+5*y-3*a-32*τ := by clear * - ext0;omega
- have f33 : 0 <= (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) /\ 0 <= -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
- have f34 : 0 <= (t)-2*(t/2) /\ 0 <= 1-(t)+2*(t/2) := by clear * -; omega
- have f35 : 0 <= φ+t-2*(t/2) := by clear * - floor0;omega
- have f36 : 0 <= φ+1 := by clear * - floor0;omega
- have f37 : 0 <= ((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2) /\ 0 <= 1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2) := by clear * -; omega
+ have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - yl yh;omega
+ have f20 : 0 ≤ -τ ∨ 0 ≤ -y := by clear * - yu;omega
+ have f22 : 0 ≤ (8*a+20*ρ-8*τ)-a+3*y ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H := by clear * - pol;omega
+ have f24 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ -(a%2) ∨ 0 ≤ -ρ-2 ∧ 0 ≤ 3*a-8*τ := by clear * - pos d;omega
+ have f28 : 0 ≤ τ-(2) ∨ 0 ≤ (0)-τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-(5) ∨ 0 ≤ (3)-(8*a+20*ρ-8*τ) ∨ 0 ≤ H-1 := by clear * - e1 mh;omega
+ have f30 : 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ τ-1 ∨ 0 ≤ -a := by have hn70:=s.ht;clear * - d e0 hn70;omega
+ have f31 : 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a-4*y ∨ 0 ≤ (8*a+20*ρ-8*τ)+3*y-a-16*τ-3*H ∨ 0 ≤ (8*a+20*ρ-8*τ)+5*y-3*a-32*τ := by clear * - ext0;omega
+ have f33 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
+ have f34 : 0 ≤ (t)-2*(t/2) ∧ 0 ≤ 1-(t)+2*(t/2) := by clear * -; omega
+ have f35 : 0 ≤ φ+t-2*(t/2) := by clear * - floor0;omega
+ have f36 : 0 ≤ φ+1 := by clear * - floor0;omega
+ have f37 : 0 ≤ ((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2) ∧ 0 ≤ 1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2) := by clear * -; omega
  have f41 := _bfZ0 (3*a+1)
  have f42 := _bfZ0 (4*a+3*y+4*ρ+1)
  have f43 := _bfZ0 (t+4*τ-y)
- have f44 : 0 <= (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) /\ 0 <= -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by clear * -; omega
- have f47 : 0 <= -τ \/ 0 <= -t-1 \/ 0 <= 1-a-ρ-6*τ \/ 0 <= -(4*a+3*y+4*ρ+1)-1 \/ 0 <= -(t+4*τ-y)-1 \/ 0 <= -(t+4*τ-y+(a+y+ρ-2*τ))-1 \/ 0 <= (a+y+ρ-2*τ) \/ 0 <= 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(3*a+1) \/ 0 <= 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(4*a+3*y+4*ρ+1) \/ 0 <= φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y) \/ 0 <= φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y+(a+y+ρ-2*τ)) \/ 0 <= φ+(a+y+ρ-2*τ) := by
+ have f44 : 0 ≤ (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) ∧ 0 ≤ -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by clear * -; omega
+ have f47 : 0 ≤ -τ ∨ 0 ≤ -t-1 ∨ 0 ≤ 1-a-ρ-6*τ ∨ 0 ≤ -(4*a+3*y+4*ρ+1)-1 ∨ 0 ≤ -(t+4*τ-y)-1 ∨ 0 ≤ -(t+4*τ-y+(a+y+ρ-2*τ))-1 ∨ 0 ≤ (a+y+ρ-2*τ) ∨ 0 ≤ 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(3*a+1) ∨ 0 ≤ 2*φ+2*(a+y+ρ-2*τ)+2*t+3-(4*a+3*y+4*ρ+1) ∨ 0 ≤ φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y) ∨ 0 ≤ φ+(a+y+ρ-2*τ)+t+1-(t+4*τ-y+(a+y+ρ-2*τ)) ∨ 0 ≤ φ+(a+y+ρ-2*τ) := by
   clear * - info lev ha;by_cases eq:uiu a ρ τ y t
-  .have law:=(info.law eq).second lev
+  ·have law:=(info.law eq).second lev
    simp only[zz,root1,fee64,ufA] at law
    omega
   unfold uiu ufA at eq
   omega
  have f98 := _bfQ20 τ
- have f110 : 0 <= τ-2*(τ/2) /\ 0 <= 2*(τ/2)-τ := by clear * - dv; omega
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
  have f111 := _bfEq0' s.intt
- have f112 : 0 <= τ := by exact s.ht
- have f113 : 0 <= (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) /\ 0 <= 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
+ have f112 : 0 ≤ τ := by exact s.ht
+ have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
  have f104 := _bfQ23 τ
  have f108 := _bfQ27 τ
  by_contra! bad64
- have bad : 0 <= -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))+0) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+314511*(y)-1480734*(τ)+13000*((ucQ76 2 τ))+1562000*(φ)+56791*(i)+224671*(m)-979588*((a%2))+0) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge φ 0
- .obtain hh1|hh1:=lt_or_ge (t/2) 0
-  .exact _c5 _E 25 f13 f19.1 f34.2 f6.1 f7 hh1
-  .obtain f30|f30|f30:=f30
-   .obtain hh3|hh3:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
-    .obtain hh4|hh4:=lt_or_ge (2*a+5*ρ-2*τ) 2
-     .obtain hh5|hh5:=lt_or_ge τ 1
-      .exact _c11 _E 14 f19.1 f30 f33.2 f7 hh3 hh5
-      .obtain f20|f20:=f20
-       .exact _c11 _E 15 f20 hh5
-       .obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
-        .exact _c11 _E 15 f47 hh5
-        .exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
-        .exact _c11 _E 17 bad f98 f10 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1 hh5
-        .exact _c11 _E 18 bad f98 f10 f19.1 f30 f35 f47 f5 f6.2 f9 hh0 hh1 hh5
-        .exact _c11 _E 19 f20 f35 f47 hh0 hh1 hh5
-        .exact _c11 _E 20 bad f98 f10 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1 hh5
-        .obtain f22|f22:=f22
-         .obtain f31|f31|f31:=f31
-          .obtain hh10|hh10:=lt_or_ge (τ/2) 1
-           .exact _c11 _E 21 f11.2 hh10 hh5
-           .exact _c11 _E 22 f11.1 f20 f22 f47 hh10 hh4
-          .exact _c11 _E 23 bad f98 f10 f13 f20 f31 f36 f4.2 f47 f9 hh5
-          .exact _c11 _E 24 bad f98 f10 f13 f20 f31 f36 f4.2 f47 f9 hh5
-         .obtain hh9|hh9:=lt_or_ge (τ/2) 1
-          .exact _c11 _E 25 f11.2 hh5 hh9
-          .exact _c11 _E 26 bad f98 f10 f11.1 f20 f22 f36 f4.2 f47 f9 hh4 hh9
-        .exact _c11 _E 27 bad f98 f10 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1 hh5
-        .exact _c11 _E 28 bad f98 f10 f19.1 f30 f4.2 f47 f5 f6.2 f9 hh0 hh5
-        .exact _c11 _E 29 f20 f33.2 f47 hh0 hh3 hh5
-        .exact _c11 _E 30 f20 f47 hh0 hh5
-        .exact _c11 _E 31 f33.2 f47 hh0 hh3
-     .obtain f20|f20:=f20
-      .exact _c12 _E 0 f19.1 f20 f30 f33.2 f7 hh3
-      .obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
-       .exact _c12 _E 1 f19.1 f30 f33.2 f47 f7 hh3
-       .exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
-       .exact _c12 _E 2 bad f98 f10 f13 f19.1 f35 f36 f4.2 f47 f6.2 f9 hh1 hh4
-       .exact _c12 _E 3 bad f98 f10 f19.1 f35 f4.2 f47 f5 f6.2 f9 hh0 hh1 hh4
-       .exact _c12 _E 4 bad f98 f10 f13 f20 f35 f36 f4.2 f47 f9 hh1 hh4
-       .exact _c12 _E 5 bad f98 f10 f13 f20 f35 f36 f4.2 f47 f6.2 f9 hh1 hh4
-       .obtain hh7|hh7:=lt_or_ge (τ/2) 1
-        .exact _c12 _E 6 f11.2 f19.1 f30 f33.2 f7 hh3 hh7
-        .obtain f31|f31|f31:=f31
-         .obtain hh9|hh9:=lt_or_ge t 3
-          .obtain hh10|hh10:=lt_or_ge (a/2) 2
-           .exact _c12 _E 7 bad f98 f10 f11.1 f13 f20 f3.1 f36 f4.2 f47 f9 hh10 hh7
-           .exact _c12 _E 8 bad f98 f10 f11.1 f13 f20 f3.2 f36 f47 f6.1 f9 hh10 hh7 hh9
-          .exact _c12 _E 9 bad f98 f10 f11.1 f20 f31 f36 f4.2 f47 f6.2 f9 hh7 hh9
-         .exact _c12 _E 10 bad f98 f10 f11.1 f13 f20 f31 f36 f4.2 f47 f9 hh7
-         .exact _c12 _E 11 bad f98 f10 f11.1 f13 f20 f31 f36 f4.2 f47 f9 hh7
-       .exact _c12 _E 12 bad f98 f10 f13 f20 f35 f4.2 f47 f6.2 f9 hh0 hh1 hh4
-       .exact _c12 _E 13 bad f98 f10 f13 f19.1 f35 f36 f4.2 f47 f6.2 f9 hh1 hh4
-       .exact _c12 _E 14 bad f98 f10 f20 f33.2 f35 f4.2 f47 f6.2 f9 hh0 hh1 hh3 hh4
-       .exact _c12 _E 15 bad f98 f10 f20 f33.2 f35 f4.2 f47 f6.2 f9 hh0 hh1 hh3 hh4
-       .exact _c11 _E 31 f33.2 f47 hh0 hh3
-    .obtain hh4|hh4:=lt_or_ge (2*a+5*ρ-2*τ) 2
-     .obtain hh5|hh5:=lt_or_ge t 2
-      .exact _c12 _E 16 bad f98 f10 f13 f19.2 f33.1 f36 f4.2 f6.1 f8 f9 hh3 hh5
-      .obtain hh6|hh6:=lt_or_ge (t/2) 1
-       .exact _c3 _E 5 f34.2 hh5 hh6
-       .obtain f31|f31|f31:=f31
-        .exact _c12 _E 17 bad f98 f10 f30 f31 f33.1 f35 f36 f4.2 f6.2 f7 f9 hh3 hh6
-        .obtain hh8|hh8:=lt_or_ge (2*a+5*ρ-2*τ) 1
-         .exact _c12 _E 18 f30 hh8
-         .obtain hh9|hh9:=lt_or_ge ρ (-1)
-          .obtain hh10|hh10:=lt_or_ge a 6
-           .exact _c12 _E 19 f30 f8 hh10 hh9
-           .obtain hh11|hh11:=lt_or_ge (a+y+ρ-2*τ) 5
-            .exact _c12 _E 20 f13 f31 f8 hh10 hh11 hh4
-            .obtain hh12|hh12:=lt_or_ge ((a+y+ρ-2*τ)/2) 3
-             .exact _c12 _E 21 f13 f31 f33.2 f8 hh10 hh12 hh4
-             .exact _c12 _E 22 f13 f19.2 f31 f33.1 f8 hh12 hh4
-          .exact _c12 _E 23 bad f98 f10 f19.2 f31 f35 f4.2 f6.2 f9 hh0 hh4 hh6 hh9
-        .exact _c12 _E 24 bad f98 f10 f13 f19.2 f31 f35 f4.2 f6.2 f8 f9 hh0 hh6
-     .obtain hh5|hh5:=lt_or_ge ρ 0
-      .obtain hh6|hh6:=lt_or_ge a 4
-       .exact _c12 _E 25 f8 hh4 hh5 hh6
-       .obtain hh7|hh7:=lt_or_ge (a/2) 2
-        .exact _c4 _E 11 f3.1 f4.2 hh6 hh7
-        .obtain hh8|hh8:=lt_or_ge t 3
-         .exact _c12 _E 26 bad f98 f10 f13 f19.1 f3.2 f36 f6.1 f9 hh4 hh5 hh7 hh8
-         .obtain hh9|hh9:=lt_or_ge (a/2) 3
-          .obtain f20|f20:=f20
-           .exact _c12 _E 27 bad f98 f10 f13 f20 f3.1 f36 f4.2 f6.2 f9 hh4 hh8 hh9
-           .exact _c12 _E 28 bad f98 f10 f20 f3.1 f33.1 f36 f4.2 f6.2 f9 hh3 hh4 hh8 hh9
-          .obtain hh10|hh10:=lt_or_ge t 4
-           .obtain f31|f31|f31:=f31
-            .exact _c12 _E 29 bad f98 f10 f19.1 f3.2 f31 f36 f6.1 f9 hh10 hh5 hh6 hh9
-            .exact _c12 _E 30 bad f98 f10 f13 f19.1 f3.2 f31 f36 f6.1 f9 hh10 hh4 hh9
-            .exact _c12 _E 31 bad f98 f10 f13 f19.1 f3.2 f31 f36 f6.1 f9 hh10 hh4 hh9
-           .obtain hh11|hh11:=lt_or_ge (a/2) 4
-            .obtain f20|f20:=f20
-             .exact _c13 _E 0 bad f98 f10 f13 f20 f3.1 f36 f4.2 f6.2 f9 hh10 hh11 hh4
-             .obtain f31|f31|f31:=f31
-              .first | linarith only[bad,f98,f10,f19,f3,f30,f31,f36,f4,f9,hh5,hh9] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
-              .exact _c13 _E 1 bad f98 f10 f20 f3.1 f31 f36 f4.2 f6.2 f9 hh10 hh11 hh4
-              .exact _c13 _E 2 bad f98 f10 f20 f3.1 f31 f36 f4.2 f6.2 f9 hh10 hh11 hh4
-            .obtain f22|f22:=f22
-             .obtain f20|f20:=f20
-              .exact _c13 _E 3 bad f98 f10 f13 f20 f22 f3.2 f36 f4.2 f9 hh11 hh4
-              .obtain f31|f31|f31:=f31
-               .first | linarith only[bad,f98,f10,f19,f3,f30,f31,f36,f4,f9,hh11,hh5] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
-               .exact _c13 _E 4 bad f98 f10 f13 f20 f22 f3.2 f31 f36 f4.2 f9 hh11
-               .exact _c13 _E 5 bad f98 f10 f13 f20 f22 f3.2 f31 f36 f4.2 f9 hh11
-             .first | linarith only[bad,f98,f10,f19,f22,f3,f30,f36,f4,f9,hh11,hh5] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
-      .exact _c13 _E 6 bad f98 f10 f13 f19.2 f33.1 f36 f4.2 f8 f9 hh3 hh5
-   .obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
-    .exact _c0 _E 21 f30 f47
-    .exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
-    .exact _c13 _E 7 f14 f30 f47 f7
-    .exact _c13 _E 8 f14 f19.1 f30 f47 f7
-    .exact _c13 _E 9 f13 f19.2 f30 f47 f6.1 f7
-    .exact _c13 _E 10 f14 f30 f35 f47 f7 hh0 hh1
-    .obtain f20|f20:=f20
-     .exact _c0 _E 4 f20 f30
-     .obtain hh5|hh5:=lt_or_ge (τ/2) 1
-      .exact _c0 _E 20 f11.2 f30 hh5
-      .obtain hh6|hh6:=lt_or_ge (t/2) 1
-       .exact _c13 _E 11 bad f98 f10 f11.1 f13 f20 f34.2 f36 f4.2 f47 f6.1 f9 hh5 hh6
-       .obtain f22|f22:=f22
-        .obtain f31|f31|f31:=f31
-         .exact _c13 _E 12 bad f98 f10 f11.1 f20 f31 f35 f36 f4.2 f47 f6.2 f9 hh5 hh6
-         .exact _c12 _E 10 bad f98 f10 f11.1 f13 f20 f31 f36 f4.2 f47 f9 hh5
-         .exact _c12 _E 11 bad f98 f10 f11.1 f13 f20 f31 f36 f4.2 f47 f9 hh5
-        .exact _c13 _E 13 bad f98 f10 f11.1 f20 f22 f35 f36 f4.2 f47 f6.2 f9 hh5 hh6
-    .obtain f20|f20:=f20
-     .exact _c0 _E 4 f20 f30
-     .exact _c13 _E 14 bad f98 f10 f14 f20 f30 f4.2 f47 f6.2 f7 f9 hh0
-    .exact _c13 _E 15 bad f98 f10 f14 f19.1 f30 f4.2 f47 f6.2 f7 f9 hh0
-    .obtain f20|f20:=f20
-     .exact _c0 _E 4 f20 f30
-     .obtain f31|f31|f31:=f31
-      .exact _c13 _E 16 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f9 hh0
-      .exact _c13 _E 17 bad f98 f10 f13 f20 f30 f31 f36 f4.2 f47 f9
-      .exact _c13 _E 18 bad f98 f10 f13 f20 f30 f31 f36 f4.2 f47 f9
-    .exact _c13 _E 19 f19.2 f30 f47 hh0
-    .obtain f20|f20:=f20
-     .exact _c0 _E 4 f20 f30
-     .obtain f31|f31|f31:=f31
-      .exact _c13 _E 20 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f9 hh0
-      .exact _c13 _E 21 bad f98 f10 f13 f20 f30 f31 f36 f4.2 f47 f9
-      .exact _c13 _E 22 bad f98 f10 f13 f20 f30 f31 f36 f4.2 f47 f9
-   .obtain f20|f20:=f20
-    .exact _c13 _E 23 bad f98 f10 f14 f19.2 f20 f30 f35 f5 f6.2 f9 hh0 hh1
-    .obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
-     .exact _c13 _E 24 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
-     .exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
-     .exact _c13 _E 25 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
-     .exact _c13 _E 26 bad f98 f10 f14 f19.1 f30 f35 f47 f5 f6.2 f9 hh0 hh1
-     .exact _c13 _E 27 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
-     .exact _c13 _E 28 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
-     .exact _c13 _E 29 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
-     .exact _c13 _E 30 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
-     .exact _c13 _E 31 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
-     .exact _c14 _E 0 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
-     .exact _c14 _E 1 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
-     .exact _c14 _E 2 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
- .obtain f22|f22:=f22
-  .obtain f30|f30|f30:=f30
-   .obtain hh3|hh3:=lt_or_ge a 1
-    .obtain hh4|hh4:=lt_or_ge (a+y+ρ-2*τ) 0
-     .obtain hh5|hh5:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
-      .obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
-       .exact _c14 _E 3 bad f98 f10 f13 f19.1 f30 f47 f5 f9 hh0 hh3
-       .exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
-       .exact _c14 _E 4 f19.1 f30 f33.2 f47 f7 hh5
-       .exact _c14 _E 5 f19.1 f30 f33.2 f47 f7 hh5
-       .exact _c14 _E 6 f13 f19.1 f30 f33.2 f47 f6.1 f7 hh5
-       .exact _c14 _E 7 f13 f19.1 f30 f33.2 f47 f6.1 f7 hh5
-       .exact _c14 _E 8 f47 hh4
-       .obtain f20|f20:=f20
-        .exact _c14 _E 9 bad f98 f10 f13 f19.1 f20 f30 f5 f9 hh0 hh3
-        .first
+ ·obtain hh1|hh1:=lt_or_ge (t/2) 0
+  ·exact _c5 _E 25 f13 f19.1 f34.2 f6.1 f7 hh1
+  ·obtain f30|f30|f30:=f30
+   ·obtain hh3|hh3:=lt_or_ge ((a+y+ρ-2*τ)/2) 1
+    ·obtain hh4|hh4:=lt_or_ge (2*a+5*ρ-2*τ) 2
+     ·obtain hh5|hh5:=lt_or_ge τ 1
+      ·exact _c11 _E 14 f19.1 f30 f33.2 f7 hh3 hh5
+      ·obtain f20|f20:=f20
+       ·exact _c11 _E 15 f20 hh5
+       ·obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
+        ·exact _c11 _E 15 f47 hh5
+        ·exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
+        ·exact _c11 _E 17 bad f98 f10 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1 hh5
+        ·exact _c11 _E 18 bad f98 f10 f19.1 f30 f35 f47 f5 f6.2 f9 hh0 hh1 hh5
+        ·exact _c11 _E 19 f20 f35 f47 hh0 hh1 hh5
+        ·exact _c11 _E 20 bad f98 f10 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1 hh5
+        ·obtain f22|f22:=f22
+         ·obtain f31|f31|f31:=f31
+          ·obtain hh10|hh10:=lt_or_ge (τ/2) 1
+           ·exact _c11 _E 21 f11.2 hh10 hh5
+           ·exact _c11 _E 22 f11.1 f20 f22 f47 hh10 hh4
+          ·exact _c11 _E 23 bad f98 f10 f13 f20 f31 f36 f4.2 f47 f9 hh5
+          ·exact _c11 _E 24 bad f98 f10 f13 f20 f31 f36 f4.2 f47 f9 hh5
+         ·obtain hh9|hh9:=lt_or_ge (τ/2) 1
+          ·exact _c11 _E 25 f11.2 hh5 hh9
+          ·exact _c11 _E 26 bad f98 f10 f11.1 f20 f22 f36 f4.2 f47 f9 hh4 hh9
+        ·exact _c11 _E 27 bad f98 f10 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1 hh5
+        ·exact _c11 _E 28 bad f98 f10 f19.1 f30 f4.2 f47 f5 f6.2 f9 hh0 hh5
+        ·exact _c11 _E 29 f20 f33.2 f47 hh0 hh3 hh5
+        ·exact _c11 _E 30 f20 f47 hh0 hh5
+        ·exact _c11 _E 31 f33.2 f47 hh0 hh3
+     ·obtain f20|f20:=f20
+      ·exact _c12 _E 0 f19.1 f20 f30 f33.2 f7 hh3
+      ·obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
+       ·exact _c12 _E 1 f19.1 f30 f33.2 f47 f7 hh3
+       ·exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
+       ·exact _c12 _E 2 bad f98 f10 f13 f19.1 f35 f36 f4.2 f47 f6.2 f9 hh1 hh4
+       ·exact _c12 _E 3 bad f98 f10 f19.1 f35 f4.2 f47 f5 f6.2 f9 hh0 hh1 hh4
+       ·exact _c12 _E 4 bad f98 f10 f13 f20 f35 f36 f4.2 f47 f9 hh1 hh4
+       ·exact _c12 _E 5 bad f98 f10 f13 f20 f35 f36 f4.2 f47 f6.2 f9 hh1 hh4
+       ·obtain hh7|hh7:=lt_or_ge (τ/2) 1
+        ·exact _c12 _E 6 f11.2 f19.1 f30 f33.2 f7 hh3 hh7
+        ·obtain f31|f31|f31:=f31
+         ·obtain hh9|hh9:=lt_or_ge t 3
+          ·obtain hh10|hh10:=lt_or_ge (a/2) 2
+           ·exact _c12 _E 7 bad f98 f10 f11.1 f13 f20 f3.1 f36 f4.2 f47 f9 hh10 hh7
+           ·exact _c12 _E 8 bad f98 f10 f11.1 f13 f20 f3.2 f36 f47 f6.1 f9 hh10 hh7 hh9
+          ·exact _c12 _E 9 bad f98 f10 f11.1 f20 f31 f36 f4.2 f47 f6.2 f9 hh7 hh9
+         ·exact _c12 _E 10 bad f98 f10 f11.1 f13 f20 f31 f36 f4.2 f47 f9 hh7
+         ·exact _c12 _E 11 bad f98 f10 f11.1 f13 f20 f31 f36 f4.2 f47 f9 hh7
+       ·exact _c12 _E 12 bad f98 f10 f13 f20 f35 f4.2 f47 f6.2 f9 hh0 hh1 hh4
+       ·exact _c12 _E 13 bad f98 f10 f13 f19.1 f35 f36 f4.2 f47 f6.2 f9 hh1 hh4
+       ·exact _c12 _E 14 bad f98 f10 f20 f33.2 f35 f4.2 f47 f6.2 f9 hh0 hh1 hh3 hh4
+       ·exact _c12 _E 15 bad f98 f10 f20 f33.2 f35 f4.2 f47 f6.2 f9 hh0 hh1 hh3 hh4
+       ·exact _c11 _E 31 f33.2 f47 hh0 hh3
+    ·obtain hh4|hh4:=lt_or_ge (2*a+5*ρ-2*τ) 2
+     ·obtain hh5|hh5:=lt_or_ge t 2
+      ·exact _c12 _E 16 bad f98 f10 f13 f19.2 f33.1 f36 f4.2 f6.1 f8 f9 hh3 hh5
+      ·obtain hh6|hh6:=lt_or_ge (t/2) 1
+       ·exact _c3 _E 5 f34.2 hh5 hh6
+       ·obtain f31|f31|f31:=f31
+        ·exact _c12 _E 17 bad f98 f10 f30 f31 f33.1 f35 f36 f4.2 f6.2 f7 f9 hh3 hh6
+        ·obtain hh8|hh8:=lt_or_ge (2*a+5*ρ-2*τ) 1
+         ·exact _c12 _E 18 f30 hh8
+         ·obtain hh9|hh9:=lt_or_ge ρ (-1)
+          ·obtain hh10|hh10:=lt_or_ge a 6
+           ·exact _c12 _E 19 f30 f8 hh10 hh9
+           ·obtain hh11|hh11:=lt_or_ge (a+y+ρ-2*τ) 5
+            ·exact _c12 _E 20 f13 f31 f8 hh10 hh11 hh4
+            ·obtain hh12|hh12:=lt_or_ge ((a+y+ρ-2*τ)/2) 3
+             ·exact _c12 _E 21 f13 f31 f33.2 f8 hh10 hh12 hh4
+             ·exact _c12 _E 22 f13 f19.2 f31 f33.1 f8 hh12 hh4
+          ·exact _c12 _E 23 bad f98 f10 f19.2 f31 f35 f4.2 f6.2 f9 hh0 hh4 hh6 hh9
+        ·exact _c12 _E 24 bad f98 f10 f13 f19.2 f31 f35 f4.2 f6.2 f8 f9 hh0 hh6
+     ·obtain hh5|hh5:=lt_or_ge ρ 0
+      ·obtain hh6|hh6:=lt_or_ge a 4
+       ·exact _c12 _E 25 f8 hh4 hh5 hh6
+       ·obtain hh7|hh7:=lt_or_ge (a/2) 2
+        ·exact _c4 _E 11 f3.1 f4.2 hh6 hh7
+        ·obtain hh8|hh8:=lt_or_ge t 3
+         ·exact _c12 _E 26 bad f98 f10 f13 f19.1 f3.2 f36 f6.1 f9 hh4 hh5 hh7 hh8
+         ·obtain hh9|hh9:=lt_or_ge (a/2) 3
+          ·obtain f20|f20:=f20
+           ·exact _c12 _E 27 bad f98 f10 f13 f20 f3.1 f36 f4.2 f6.2 f9 hh4 hh8 hh9
+           ·exact _c12 _E 28 bad f98 f10 f20 f3.1 f33.1 f36 f4.2 f6.2 f9 hh3 hh4 hh8 hh9
+          ·obtain hh10|hh10:=lt_or_ge t 4
+           ·obtain f31|f31|f31:=f31
+            ·exact _c12 _E 29 bad f98 f10 f19.1 f3.2 f31 f36 f6.1 f9 hh10 hh5 hh6 hh9
+            ·exact _c12 _E 30 bad f98 f10 f13 f19.1 f3.2 f31 f36 f6.1 f9 hh10 hh4 hh9
+            ·exact _c12 _E 31 bad f98 f10 f13 f19.1 f3.2 f31 f36 f6.1 f9 hh10 hh4 hh9
+           ·obtain hh11|hh11:=lt_or_ge (a/2) 4
+            ·obtain f20|f20:=f20
+             ·exact _c13 _E 0 bad f98 f10 f13 f20 f3.1 f36 f4.2 f6.2 f9 hh10 hh11 hh4
+             ·obtain f31|f31|f31:=f31
+              ·first | linarith only[bad,f98,f10,f19,f3,f30,f31,f36,f4,f9,hh5,hh9] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
+              ·exact _c13 _E 1 bad f98 f10 f20 f3.1 f31 f36 f4.2 f6.2 f9 hh10 hh11 hh4
+              ·exact _c13 _E 2 bad f98 f10 f20 f3.1 f31 f36 f4.2 f6.2 f9 hh10 hh11 hh4
+            ·obtain f22|f22:=f22
+             ·obtain f20|f20:=f20
+              ·exact _c13 _E 3 bad f98 f10 f13 f20 f22 f3.2 f36 f4.2 f9 hh11 hh4
+              ·obtain f31|f31|f31:=f31
+               ·first | linarith only[bad,f98,f10,f19,f3,f30,f31,f36,f4,f9,hh11,hh5] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
+               ·exact _c13 _E 4 bad f98 f10 f13 f20 f22 f3.2 f31 f36 f4.2 f9 hh11
+               ·exact _c13 _E 5 bad f98 f10 f13 f20 f22 f3.2 f31 f36 f4.2 f9 hh11
+             ·first | linarith only[bad,f98,f10,f19,f22,f3,f30,f36,f4,f9,hh11,hh5] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
+      ·exact _c13 _E 6 bad f98 f10 f13 f19.2 f33.1 f36 f4.2 f8 f9 hh3 hh5
+   ·obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
+    ·exact _c0 _E 21 f30 f47
+    ·exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
+    ·exact _c13 _E 7 f14 f30 f47 f7
+    ·exact _c13 _E 8 f14 f19.1 f30 f47 f7
+    ·exact _c13 _E 9 f13 f19.2 f30 f47 f6.1 f7
+    ·exact _c13 _E 10 f14 f30 f35 f47 f7 hh0 hh1
+    ·obtain f20|f20:=f20
+     ·exact _c0 _E 4 f20 f30
+     ·obtain hh5|hh5:=lt_or_ge (τ/2) 1
+      ·exact _c0 _E 20 f11.2 f30 hh5
+      ·obtain hh6|hh6:=lt_or_ge (t/2) 1
+       ·exact _c13 _E 11 bad f98 f10 f11.1 f13 f20 f34.2 f36 f4.2 f47 f6.1 f9 hh5 hh6
+       ·obtain f22|f22:=f22
+        ·obtain f31|f31|f31:=f31
+         ·exact _c13 _E 12 bad f98 f10 f11.1 f20 f31 f35 f36 f4.2 f47 f6.2 f9 hh5 hh6
+         ·exact _c12 _E 10 bad f98 f10 f11.1 f13 f20 f31 f36 f4.2 f47 f9 hh5
+         ·exact _c12 _E 11 bad f98 f10 f11.1 f13 f20 f31 f36 f4.2 f47 f9 hh5
+        ·exact _c13 _E 13 bad f98 f10 f11.1 f20 f22 f35 f36 f4.2 f47 f6.2 f9 hh5 hh6
+    ·obtain f20|f20:=f20
+     ·exact _c0 _E 4 f20 f30
+     ·exact _c13 _E 14 bad f98 f10 f14 f20 f30 f4.2 f47 f6.2 f7 f9 hh0
+    ·exact _c13 _E 15 bad f98 f10 f14 f19.1 f30 f4.2 f47 f6.2 f7 f9 hh0
+    ·obtain f20|f20:=f20
+     ·exact _c0 _E 4 f20 f30
+     ·obtain f31|f31|f31:=f31
+      ·exact _c13 _E 16 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f9 hh0
+      ·exact _c13 _E 17 bad f98 f10 f13 f20 f30 f31 f36 f4.2 f47 f9
+      ·exact _c13 _E 18 bad f98 f10 f13 f20 f30 f31 f36 f4.2 f47 f9
+    ·exact _c13 _E 19 f19.2 f30 f47 hh0
+    ·obtain f20|f20:=f20
+     ·exact _c0 _E 4 f20 f30
+     ·obtain f31|f31|f31:=f31
+      ·exact _c13 _E 20 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f9 hh0
+      ·exact _c13 _E 21 bad f98 f10 f13 f20 f30 f31 f36 f4.2 f47 f9
+      ·exact _c13 _E 22 bad f98 f10 f13 f20 f30 f31 f36 f4.2 f47 f9
+   ·obtain f20|f20:=f20
+    ·exact _c13 _E 23 bad f98 f10 f14 f19.2 f20 f30 f35 f5 f6.2 f9 hh0 hh1
+    ·obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
+     ·exact _c13 _E 24 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
+     ·exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
+     ·exact _c13 _E 25 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
+     ·exact _c13 _E 26 bad f98 f10 f14 f19.1 f30 f35 f47 f5 f6.2 f9 hh0 hh1
+     ·exact _c13 _E 27 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
+     ·exact _c13 _E 28 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
+     ·exact _c13 _E 29 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
+     ·exact _c13 _E 30 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
+     ·exact _c13 _E 31 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
+     ·exact _c14 _E 0 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
+     ·exact _c14 _E 1 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
+     ·exact _c14 _E 2 bad f98 f10 f14 f20 f30 f35 f47 f5 f6.2 f9 hh0 hh1
+ ·obtain f22|f22:=f22
+  ·obtain f30|f30|f30:=f30
+   ·obtain hh3|hh3:=lt_or_ge a 1
+    ·obtain hh4|hh4:=lt_or_ge (a+y+ρ-2*τ) 0
+     ·obtain hh5|hh5:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
+      ·obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
+       ·exact _c14 _E 3 bad f98 f10 f13 f19.1 f30 f47 f5 f9 hh0 hh3
+       ·exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
+       ·exact _c14 _E 4 f19.1 f30 f33.2 f47 f7 hh5
+       ·exact _c14 _E 5 f19.1 f30 f33.2 f47 f7 hh5
+       ·exact _c14 _E 6 f13 f19.1 f30 f33.2 f47 f6.1 f7 hh5
+       ·exact _c14 _E 7 f13 f19.1 f30 f33.2 f47 f6.1 f7 hh5
+       ·exact _c14 _E 8 f47 hh4
+       ·obtain f20|f20:=f20
+        ·exact _c14 _E 9 bad f98 f10 f13 f19.1 f20 f30 f5 f9 hh0 hh3
+        ·first
          | (clear * - bad f98 ha ht mn hn tt0 mh yl yh yu dv d mi hh0 hh3 hh4 hh5 f20 f30 f47 ze; omega)
          | linarith only[bad,f98,f8,f9,f10,f11,f19,f20,f30,f47,ze,hh0,hh3,hh4,hh5]
          | (clear * - bad f98 ha ht mn hn tt0 mh yl yh yu dv d mi hh0 hh3 hh4 hh5 f20 f30 f47 ze
             obtain hτ|hτ:=lt_or_ge (τ/2) 3 <;> omega)
-       .exact _c14 _E 10 bad f98 f10 f13 f19.1 f30 f33.2 f47 f5 f6.2 f7 f9 hh5
-       .exact _c14 _E 11 bad f98 f10 f13 f19.1 f30 f33.2 f47 f5 f7 f9 hh5
-       .exact _c14 _E 12 bad f98 f10 f13 f19.1 f30 f33.2 f47 f5 f7 f9 hh5
-       .exact _c14 _E 13 bad f98 f10 f13 f19.2 f30 f33.2 f47 f5 f9 hh3 hh5
-      .exact _c14 _E 14 f33.1 hh4 hh5
-     .obtain f20|f20:=f20
-      .exact _c14 _E 9 bad f98 f10 f13 f19.1 f20 f30 f5 f9 hh0 hh3
-      .exact _c14 _E 15 bad f98 f10 f13 f20 f30 f5 f9 hh0 hh3 hh4
-    .obtain hh4|hh4:=lt_or_ge t 1
-     .exact _c14 _E 16 f13 f19.1 f6.1 hh3 hh4
-     .obtain hh5|hh5:=lt_or_ge ρ 0
-      .obtain hh6|hh6:=lt_or_ge (ρ/2) 0
-       .obtain hh7|hh7:=lt_or_ge (a%2) 1
-        .obtain f20|f20:=f20
-         .exact _c14 _E 17 bad f98 f10 f13 f19.1 f20 f30 f9 hh0 hh7
-         .obtain f31|f31|f31:=f31
-          .exact _c14 _E 18 bad f98 f10 f13 f19.1 f22 f31 f9 hh0 hh5 hh7
-          .exact _c14 _E 19 bad f98 f10 f13 f20 f22 f31 f9 hh0 hh5 hh7
-          .exact _c14 _E 20 bad f98 f10 f13 f20 f22 f31 f9 hh0 hh5 hh7
-        .obtain hh8|hh8:=lt_or_ge y 1
-         .obtain hh9|hh9:=lt_or_ge t 2
-          .exact _c14 _E 21 f13 f19.1 f30 f6.1 f8 hh5 hh9
-          .obtain f31|f31|f31:=f31
-           .first | linarith only[bad,f98,f10,f19,f30,f31,f4,f9,hh0,hh3,hh5] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
-           .exact _c14 _E 22 bad f98 f10 f13 f22 f31 f4.2 f6.2 f9 hh0 hh8 hh9
-           .exact _c14 _E 23 bad f98 f10 f13 f22 f31 f4.2 f6.2 f9 hh0 hh8 hh9
-         .obtain hh9|hh9:=lt_or_ge (t/2) 1
-          .exact _c14 _E 24 f13 f30 f34.2 f6.1 f8 hh5 hh8 hh9
-          .obtain hh10|hh10:=lt_or_ge ((a+y+ρ-2*τ)/2) 2
-           .obtain f20|f20:=f20
-            .exact _c14 _E 25 f20 f30 f33.2 hh10 hh5 hh8
-            .exact _c14 _E 26 f20 hh8
-           .obtain hh11|hh11:=lt_or_ge (2*a+5*ρ-2*τ) 1
-            .exact _c14 _E 27 f19.2 f22 f33.1 f8 hh10 hh11
-            .obtain f20|f20:=f20
-             .exact _c14 _E 28 bad f98 f10 f13 f20 f4.2 f9 hh0 hh11 hh8
-             .exact _c14 _E 26 f20 hh8
-       .exact _c4 _E 4 f12.1 hh5 hh6
-      .obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
-       .exact _c14 _E 29 bad f98 f10 f13 f19.1 f4.2 f47 f9 hh0 hh3 hh5
-       .exact _c6 _E 1 f47 hh4
-       .exact _c14 _E 30 bad f98 f10 f13 f4.2 f47 f6.2 f9 hh0 hh3 hh4 hh5
-       .exact _c14 _E 31 f19.1 f47 hh3 hh5
-       .exact _c15 _E 0 bad f98 f10 f13 f19.2 f4.2 f47 f6.1 f9 hh0 hh3 hh5
-       .exact _c15 _E 1 bad f98 f10 f13 f4.2 f47 f6.2 f9 hh0 hh3 hh4 hh5
-       .obtain f20|f20:=f20
-        .exact _c15 _E 2 bad f98 f10 f13 f19.1 f20 f4.2 f9 hh0 hh3 hh5
-        .exact _c15 _E 3 bad f98 f10 f13 f20 f4.2 f47 f6.2 f9 hh0 hh4 hh5
-       .obtain f20|f20:=f20
-        .exact _c15 _E 2 bad f98 f10 f13 f19.1 f20 f4.2 f9 hh0 hh3 hh5
-        .obtain hh8|hh8:=lt_or_ge (2*a+5*ρ-2*τ) 1
-         .exact _c12 _E 18 f30 hh8
-         .exact _c15 _E 4 bad f98 f10 f20 f4.2 f47 f6.2 f9 hh3 hh4 hh5 hh8
-       .exact _c15 _E 5 bad f98 f10 f13 f30 f4.2 f47 f6.2 f9 hh3 hh4 hh5
-       .obtain f20|f20:=f20
-        .exact _c15 _E 2 bad f98 f10 f13 f19.1 f20 f4.2 f9 hh0 hh3 hh5
-        .exact _c15 _E 6 bad f98 f10 f20 f4.2 f47 f6.2 f9 hh0 hh3 hh4 hh5
-       .obtain f20|f20:=f20
-        .exact _c15 _E 2 bad f98 f10 f13 f19.1 f20 f4.2 f9 hh0 hh3 hh5
-        .exact _c15 _E 7 bad f98 f10 f20 f4.2 f47 f6.2 f9 hh0 hh3 hh4 hh5
-       .obtain f20|f20:=f20
-        .exact _c15 _E 2 bad f98 f10 f13 f19.1 f20 f4.2 f9 hh0 hh3 hh5
-        .obtain f31|f31|f31:=f31
-         .exact _c15 _E 8 bad f98 f10 f13 f20 f31 f4.2 f47 f6.2 f9 hh4 hh5
-         .exact _c15 _E 9 bad f98 f10 f13 f20 f31 f4.2 f47 f6.2 f9 hh4 hh5
-         .exact _c15 _E 10 bad f98 f10 f13 f20 f31 f4.2 f47 f6.2 f9 hh4 hh5
-   .obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
-    .exact _c0 _E 21 f30 f47
-    .exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
-    .exact _c13 _E 7 f14 f30 f47 f7
-    .exact _c13 _E 8 f14 f19.1 f30 f47 f7
-    .exact _c13 _E 9 f13 f19.2 f30 f47 f6.1 f7
-    .exact _c15 _E 11 f13 f14 f19.1 f30 f47 f6.1 f7
-    .obtain f20|f20:=f20
-     .exact _c0 _E 4 f20 f30
-     .obtain f31|f31|f31:=f31
-      .exact _c15 _E 12 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f9 hh0
-      .exact _c15 _E 13 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f9 hh0
-      .exact _c15 _E 14 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f9 hh0
-    .obtain hh4|hh4:=lt_or_ge (τ/2) 1
-     .exact _c0 _E 20 f11.2 f30 hh4
-     .obtain f20|f20:=f20
-      .exact _c0 _E 4 f20 f30
-      .exact _c15 _E 15 bad f98 f10 f11.1 f13 f14 f20 f4.2 f47 f5 f6.2 f9 hh4
-    .obtain f20|f20:=f20
-     .exact _c0 _E 4 f20 f30
-     .exact _c15 _E 16 bad f98 f10 f13 f20 f22 f30 f4.2 f47 f5 f6.2 f9
-    .obtain f20|f20:=f20
-     .exact _c0 _E 4 f20 f30
-     .obtain f31|f31|f31:=f31
-      .exact _c15 _E 17 bad f98 f10 f13 f20 f22 f30 f31 f4.2 f47 f9
-      .exact _c15 _E 18 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f9 hh0
-      .exact _c15 _E 19 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f9 hh0
-    .exact _c15 _E 20 bad f98 f10 f13 f14 f19.2 f30 f4.2 f47 f9
-    .obtain f20|f20:=f20
-     .exact _c0 _E 4 f20 f30
-     .obtain f31|f31|f31:=f31
-      .exact _c15 _E 21 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f5 f9
-      .exact _c15 _E 22 bad f98 f10 f13 f20 f30 f31 f4.2 f5 f9 hh0
-      .exact _c15 _E 23 bad f98 f10 f13 f20 f30 f31 f4.2 f5 f9 hh0
-   .obtain hh3|hh3:=lt_or_ge (t+4*τ-y) 1
-    .exact _c15 _E 24 bad f98 f10 f13 f14 f19.1 f30 f5 f6.1 f9 hh0 hh3
-    .obtain hh4|hh4:=lt_or_ge (a+y+ρ-2*τ) 0
-     .obtain hh5|hh5:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
-      .obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
-       .exact _c15 _E 25 bad f98 f10 f13 f14 f19.1 f30 f47 f5 f9 hh0
-       .exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
-       .exact _c15 _E 26 f14 f19.1 f33.2 f47 f7 hh5
-       .exact _c15 _E 27 f14 f19.1 f33.2 f47 f7 hh5
-       .exact _c15 _E 28 f47 hh3
-       .exact _c15 _E 29 f13 f14 f19.1 f33.2 f47 f6.1 f7 hh5
-       .exact _c14 _E 8 f47 hh4
-       .obtain hh7|hh7:=lt_or_ge ρ 1
-        .exact _c15 _E 30 bad f98 f10 f13 f14 f19.1 f30 f5 f9 hh0 hh7
-        .obtain f20|f20:=f20
-         .exact _c15 _E 31 bad f98 f10 f13 f19.1 f20 f4.2 f7 f9 hh0 hh7
-         .exact _c16 _E 0 bad f98 f10 f13 f14 f20 f47 f5 f6.2 f7 f9 hh7
-       .exact _c16 _E 1 bad f98 f10 f13 f14 f19.1 f33.2 f47 f5 f6.2 f7 f9 hh5
-       .exact _c16 _E 2 bad f98 f10 f13 f14 f19.1 f33.2 f47 f5 f7 f9 hh5
-       .exact _c16 _E 3 bad f98 f10 f13 f14 f19.1 f33.2 f47 f5 f7 f9 hh5
-       .exact _c16 _E 4 bad f98 f10 f13 f14 f19.2 f30 f33.2 f47 f5 f9 hh5
-      .exact _c14 _E 14 f33.1 hh4 hh5
-     .obtain f20|f20:=f20
-      .exact _c16 _E 5 bad f98 f10 f13 f14 f19.1 f20 f30 f5 f9 hh0
-      .exact _c16 _E 6 bad f98 f10 f13 f20 f30 f5 f6.2 f9 hh0 hh3 hh4
-  .obtain hh2|hh2:=lt_or_ge (t+4*τ-y) 1
-   .exact _c16 _E 7 bad f98 f10 f13 f14 f19.1 f22 f5 f6.1 f9 hh0 hh2
-   .obtain hh3|hh3:=lt_or_ge (a+y+ρ-2*τ) 0
-    .obtain hh4|hh4:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
-     .obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
-      .exact _c16 _E 8 bad f98 f10 f13 f14 f19.1 f33.2 f47 f5 f9 hh0 hh4
-      .exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
-      .exact _c15 _E 26 f14 f19.1 f33.2 f47 f7 hh4
-      .exact _c15 _E 27 f14 f19.1 f33.2 f47 f7 hh4
-      .exact _c15 _E 28 f47 hh2
-      .exact _c15 _E 29 f13 f14 f19.1 f33.2 f47 f6.1 f7 hh4
-      .exact _c14 _E 8 f47 hh3
-      .obtain hh6|hh6:=lt_or_ge ρ 1
-       .exact _c16 _E 9 bad f98 f10 f14 f19.1 f22 f33.2 f4.2 f47 f6.2 f9 hh4 hh6
-       .obtain f20|f20:=f20
-        .exact _c15 _E 31 bad f98 f10 f13 f19.1 f20 f4.2 f7 f9 hh0 hh6
-        .exact _c16 _E 0 bad f98 f10 f13 f14 f20 f47 f5 f6.2 f7 f9 hh6
-      .exact _c16 _E 1 bad f98 f10 f13 f14 f19.1 f33.2 f47 f5 f6.2 f7 f9 hh4
-      .exact _c16 _E 2 bad f98 f10 f13 f14 f19.1 f33.2 f47 f5 f7 f9 hh4
-      .exact _c16 _E 3 bad f98 f10 f13 f14 f19.1 f33.2 f47 f5 f7 f9 hh4
-      .exact _c16 _E 10 bad f98 f10 f13 f19.2 f22 f33.2 f4.2 f47 f5 f9 hh4
-     .exact _c14 _E 14 f33.1 hh3 hh4
-    .obtain f20|f20:=f20
-     .exact _c16 _E 11 bad f98 f10 f13 f14 f19.1 f20 f22 f5 f9 hh0
-     .obtain f30|f30|f30:=f30
-      .obtain hh6|hh6:=lt_or_ge a 1
-       .exact _c16 _E 12 bad f98 f10 f13 f20 f5 f6.2 f9 hh0 hh2 hh3 hh6
-       .obtain f28|f28|f28|f28|f28:=f28
-        .exact _c16 _E 13 bad f98 f10 f13 f20 f22 f28 f4.2 f9 hh0 hh3
-        .exact _c16 _E 14 bad f98 f10 f13 f19.1 f22 f28 f4.2 f9 hh0 hh6
-        .obtain hh8|hh8:=lt_or_ge t 1
-         .exact _c14 _E 16 f13 f19.1 f6.1 hh6 hh8
-         .exact _c16 _E 15 bad f98 f10 f20 f22 f28 f4.2 f6.2 f9 hh0 hh3 hh8
-        .obtain hh8|hh8:=lt_or_ge (t+4*τ-y) 2
-         .exact _c16 _E 16 bad f98 f10 f19.1 f22 f28 f4.2 f6.1 f9 hh0 hh6 hh8
-         .obtain hh9|hh9:=lt_or_ge t 1
-          .exact _c14 _E 16 f13 f19.1 f6.1 hh6 hh9
-          .obtain hh10|hh10:=lt_or_ge τ 1
-           .exact _c16 _E 17 bad f98 f10 f20 f22 f30 f4.2 f6.2 f9 hh0 hh10 hh9
-           .exact _c16 _E 18 bad f98 f10 f20 f22 f28 f4.2 f9 hh0 hh10 hh3
-        .exact _c16 _E 19 bad f98 f10 f20 f22 f28 f30 f4.2 f9 hh0 hh3
-      .exact _c16 _E 20 bad f98 f10 f13 f20 f22 f30 f4.2 f9 hh0 hh3
-      .exact _c16 _E 6 bad f98 f10 f13 f20 f30 f5 f6.2 f9 hh0 hh2 hh3
+       ·exact _c14 _E 10 bad f98 f10 f13 f19.1 f30 f33.2 f47 f5 f6.2 f7 f9 hh5
+       ·exact _c14 _E 11 bad f98 f10 f13 f19.1 f30 f33.2 f47 f5 f7 f9 hh5
+       ·exact _c14 _E 12 bad f98 f10 f13 f19.1 f30 f33.2 f47 f5 f7 f9 hh5
+       ·exact _c14 _E 13 bad f98 f10 f13 f19.2 f30 f33.2 f47 f5 f9 hh3 hh5
+      ·exact _c14 _E 14 f33.1 hh4 hh5
+     ·obtain f20|f20:=f20
+      ·exact _c14 _E 9 bad f98 f10 f13 f19.1 f20 f30 f5 f9 hh0 hh3
+      ·exact _c14 _E 15 bad f98 f10 f13 f20 f30 f5 f9 hh0 hh3 hh4
+    ·obtain hh4|hh4:=lt_or_ge t 1
+     ·exact _c14 _E 16 f13 f19.1 f6.1 hh3 hh4
+     ·obtain hh5|hh5:=lt_or_ge ρ 0
+      ·obtain hh6|hh6:=lt_or_ge (ρ/2) 0
+       ·obtain hh7|hh7:=lt_or_ge (a%2) 1
+        ·obtain f20|f20:=f20
+         ·exact _c14 _E 17 bad f98 f10 f13 f19.1 f20 f30 f9 hh0 hh7
+         ·obtain f31|f31|f31:=f31
+          ·exact _c14 _E 18 bad f98 f10 f13 f19.1 f22 f31 f9 hh0 hh5 hh7
+          ·exact _c14 _E 19 bad f98 f10 f13 f20 f22 f31 f9 hh0 hh5 hh7
+          ·exact _c14 _E 20 bad f98 f10 f13 f20 f22 f31 f9 hh0 hh5 hh7
+        ·obtain hh8|hh8:=lt_or_ge y 1
+         ·obtain hh9|hh9:=lt_or_ge t 2
+          ·exact _c14 _E 21 f13 f19.1 f30 f6.1 f8 hh5 hh9
+          ·obtain f31|f31|f31:=f31
+           ·first | linarith only[bad,f98,f10,f19,f30,f31,f4,f9,hh0,hh3,hh5] | (unfold ucQ76 ucQ at bad64; split_ifs at bad64 <;> omega)
+           ·exact _c14 _E 22 bad f98 f10 f13 f22 f31 f4.2 f6.2 f9 hh0 hh8 hh9
+           ·exact _c14 _E 23 bad f98 f10 f13 f22 f31 f4.2 f6.2 f9 hh0 hh8 hh9
+         ·obtain hh9|hh9:=lt_or_ge (t/2) 1
+          ·exact _c14 _E 24 f13 f30 f34.2 f6.1 f8 hh5 hh8 hh9
+          ·obtain hh10|hh10:=lt_or_ge ((a+y+ρ-2*τ)/2) 2
+           ·obtain f20|f20:=f20
+            ·exact _c14 _E 25 f20 f30 f33.2 hh10 hh5 hh8
+            ·exact _c14 _E 26 f20 hh8
+           ·obtain hh11|hh11:=lt_or_ge (2*a+5*ρ-2*τ) 1
+            ·exact _c14 _E 27 f19.2 f22 f33.1 f8 hh10 hh11
+            ·obtain f20|f20:=f20
+             ·exact _c14 _E 28 bad f98 f10 f13 f20 f4.2 f9 hh0 hh11 hh8
+             ·exact _c14 _E 26 f20 hh8
+       ·exact _c4 _E 4 f12.1 hh5 hh6
+      ·obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
+       ·exact _c14 _E 29 bad f98 f10 f13 f19.1 f4.2 f47 f9 hh0 hh3 hh5
+       ·exact _c6 _E 1 f47 hh4
+       ·exact _c14 _E 30 bad f98 f10 f13 f4.2 f47 f6.2 f9 hh0 hh3 hh4 hh5
+       ·exact _c14 _E 31 f19.1 f47 hh3 hh5
+       ·exact _c15 _E 0 bad f98 f10 f13 f19.2 f4.2 f47 f6.1 f9 hh0 hh3 hh5
+       ·exact _c15 _E 1 bad f98 f10 f13 f4.2 f47 f6.2 f9 hh0 hh3 hh4 hh5
+       ·obtain f20|f20:=f20
+        ·exact _c15 _E 2 bad f98 f10 f13 f19.1 f20 f4.2 f9 hh0 hh3 hh5
+        ·exact _c15 _E 3 bad f98 f10 f13 f20 f4.2 f47 f6.2 f9 hh0 hh4 hh5
+       ·obtain f20|f20:=f20
+        ·exact _c15 _E 2 bad f98 f10 f13 f19.1 f20 f4.2 f9 hh0 hh3 hh5
+        ·obtain hh8|hh8:=lt_or_ge (2*a+5*ρ-2*τ) 1
+         ·exact _c12 _E 18 f30 hh8
+         ·exact _c15 _E 4 bad f98 f10 f20 f4.2 f47 f6.2 f9 hh3 hh4 hh5 hh8
+       ·exact _c15 _E 5 bad f98 f10 f13 f30 f4.2 f47 f6.2 f9 hh3 hh4 hh5
+       ·obtain f20|f20:=f20
+        ·exact _c15 _E 2 bad f98 f10 f13 f19.1 f20 f4.2 f9 hh0 hh3 hh5
+        ·exact _c15 _E 6 bad f98 f10 f20 f4.2 f47 f6.2 f9 hh0 hh3 hh4 hh5
+       ·obtain f20|f20:=f20
+        ·exact _c15 _E 2 bad f98 f10 f13 f19.1 f20 f4.2 f9 hh0 hh3 hh5
+        ·exact _c15 _E 7 bad f98 f10 f20 f4.2 f47 f6.2 f9 hh0 hh3 hh4 hh5
+       ·obtain f20|f20:=f20
+        ·exact _c15 _E 2 bad f98 f10 f13 f19.1 f20 f4.2 f9 hh0 hh3 hh5
+        ·obtain f31|f31|f31:=f31
+         ·exact _c15 _E 8 bad f98 f10 f13 f20 f31 f4.2 f47 f6.2 f9 hh4 hh5
+         ·exact _c15 _E 9 bad f98 f10 f13 f20 f31 f4.2 f47 f6.2 f9 hh4 hh5
+         ·exact _c15 _E 10 bad f98 f10 f13 f20 f31 f4.2 f47 f6.2 f9 hh4 hh5
+   ·obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
+    ·exact _c0 _E 21 f30 f47
+    ·exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
+    ·exact _c13 _E 7 f14 f30 f47 f7
+    ·exact _c13 _E 8 f14 f19.1 f30 f47 f7
+    ·exact _c13 _E 9 f13 f19.2 f30 f47 f6.1 f7
+    ·exact _c15 _E 11 f13 f14 f19.1 f30 f47 f6.1 f7
+    ·obtain f20|f20:=f20
+     ·exact _c0 _E 4 f20 f30
+     ·obtain f31|f31|f31:=f31
+      ·exact _c15 _E 12 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f9 hh0
+      ·exact _c15 _E 13 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f9 hh0
+      ·exact _c15 _E 14 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f9 hh0
+    ·obtain hh4|hh4:=lt_or_ge (τ/2) 1
+     ·exact _c0 _E 20 f11.2 f30 hh4
+     ·obtain f20|f20:=f20
+      ·exact _c0 _E 4 f20 f30
+      ·exact _c15 _E 15 bad f98 f10 f11.1 f13 f14 f20 f4.2 f47 f5 f6.2 f9 hh4
+    ·obtain f20|f20:=f20
+     ·exact _c0 _E 4 f20 f30
+     ·exact _c15 _E 16 bad f98 f10 f13 f20 f22 f30 f4.2 f47 f5 f6.2 f9
+    ·obtain f20|f20:=f20
+     ·exact _c0 _E 4 f20 f30
+     ·obtain f31|f31|f31:=f31
+      ·exact _c15 _E 17 bad f98 f10 f13 f20 f22 f30 f31 f4.2 f47 f9
+      ·exact _c15 _E 18 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f9 hh0
+      ·exact _c15 _E 19 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f9 hh0
+    ·exact _c15 _E 20 bad f98 f10 f13 f14 f19.2 f30 f4.2 f47 f9
+    ·obtain f20|f20:=f20
+     ·exact _c0 _E 4 f20 f30
+     ·obtain f31|f31|f31:=f31
+      ·exact _c15 _E 21 bad f98 f10 f13 f20 f30 f31 f4.2 f47 f5 f9
+      ·exact _c15 _E 22 bad f98 f10 f13 f20 f30 f31 f4.2 f5 f9 hh0
+      ·exact _c15 _E 23 bad f98 f10 f13 f20 f30 f31 f4.2 f5 f9 hh0
+   ·obtain hh3|hh3:=lt_or_ge (t+4*τ-y) 1
+    ·exact _c15 _E 24 bad f98 f10 f13 f14 f19.1 f30 f5 f6.1 f9 hh0 hh3
+    ·obtain hh4|hh4:=lt_or_ge (a+y+ρ-2*τ) 0
+     ·obtain hh5|hh5:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
+      ·obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
+       ·exact _c15 _E 25 bad f98 f10 f13 f14 f19.1 f30 f47 f5 f9 hh0
+       ·exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
+       ·exact _c15 _E 26 f14 f19.1 f33.2 f47 f7 hh5
+       ·exact _c15 _E 27 f14 f19.1 f33.2 f47 f7 hh5
+       ·exact _c15 _E 28 f47 hh3
+       ·exact _c15 _E 29 f13 f14 f19.1 f33.2 f47 f6.1 f7 hh5
+       ·exact _c14 _E 8 f47 hh4
+       ·obtain hh7|hh7:=lt_or_ge ρ 1
+        ·exact _c15 _E 30 bad f98 f10 f13 f14 f19.1 f30 f5 f9 hh0 hh7
+        ·obtain f20|f20:=f20
+         ·exact _c15 _E 31 bad f98 f10 f13 f19.1 f20 f4.2 f7 f9 hh0 hh7
+         ·exact _c16 _E 0 bad f98 f10 f13 f14 f20 f47 f5 f6.2 f7 f9 hh7
+       ·exact _c16 _E 1 bad f98 f10 f13 f14 f19.1 f33.2 f47 f5 f6.2 f7 f9 hh5
+       ·exact _c16 _E 2 bad f98 f10 f13 f14 f19.1 f33.2 f47 f5 f7 f9 hh5
+       ·exact _c16 _E 3 bad f98 f10 f13 f14 f19.1 f33.2 f47 f5 f7 f9 hh5
+       ·exact _c16 _E 4 bad f98 f10 f13 f14 f19.2 f30 f33.2 f47 f5 f9 hh5
+      ·exact _c14 _E 14 f33.1 hh4 hh5
+     ·obtain f20|f20:=f20
+      ·exact _c16 _E 5 bad f98 f10 f13 f14 f19.1 f20 f30 f5 f9 hh0
+      ·exact _c16 _E 6 bad f98 f10 f13 f20 f30 f5 f6.2 f9 hh0 hh3 hh4
+  ·obtain hh2|hh2:=lt_or_ge (t+4*τ-y) 1
+   ·exact _c16 _E 7 bad f98 f10 f13 f14 f19.1 f22 f5 f6.1 f9 hh0 hh2
+   ·obtain hh3|hh3:=lt_or_ge (a+y+ρ-2*τ) 0
+    ·obtain hh4|hh4:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
+     ·obtain f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47|f47:=f47
+      ·exact _c16 _E 8 bad f98 f10 f13 f14 f19.1 f33.2 f47 f5 f9 hh0 hh4
+      ·exact _c11 _E 16 f13 f19.1 f47 f6.1 f7
+      ·exact _c15 _E 26 f14 f19.1 f33.2 f47 f7 hh4
+      ·exact _c15 _E 27 f14 f19.1 f33.2 f47 f7 hh4
+      ·exact _c15 _E 28 f47 hh2
+      ·exact _c15 _E 29 f13 f14 f19.1 f33.2 f47 f6.1 f7 hh4
+      ·exact _c14 _E 8 f47 hh3
+      ·obtain hh6|hh6:=lt_or_ge ρ 1
+       ·exact _c16 _E 9 bad f98 f10 f14 f19.1 f22 f33.2 f4.2 f47 f6.2 f9 hh4 hh6
+       ·obtain f20|f20:=f20
+        ·exact _c15 _E 31 bad f98 f10 f13 f19.1 f20 f4.2 f7 f9 hh0 hh6
+        ·exact _c16 _E 0 bad f98 f10 f13 f14 f20 f47 f5 f6.2 f7 f9 hh6
+      ·exact _c16 _E 1 bad f98 f10 f13 f14 f19.1 f33.2 f47 f5 f6.2 f7 f9 hh4
+      ·exact _c16 _E 2 bad f98 f10 f13 f14 f19.1 f33.2 f47 f5 f7 f9 hh4
+      ·exact _c16 _E 3 bad f98 f10 f13 f14 f19.1 f33.2 f47 f5 f7 f9 hh4
+      ·exact _c16 _E 10 bad f98 f10 f13 f19.2 f22 f33.2 f4.2 f47 f5 f9 hh4
+     ·exact _c14 _E 14 f33.1 hh3 hh4
+    ·obtain f20|f20:=f20
+     ·exact _c16 _E 11 bad f98 f10 f13 f14 f19.1 f20 f22 f5 f9 hh0
+     ·obtain f30|f30|f30:=f30
+      ·obtain hh6|hh6:=lt_or_ge a 1
+       ·exact _c16 _E 12 bad f98 f10 f13 f20 f5 f6.2 f9 hh0 hh2 hh3 hh6
+       ·obtain f28|f28|f28|f28|f28:=f28
+        ·exact _c16 _E 13 bad f98 f10 f13 f20 f22 f28 f4.2 f9 hh0 hh3
+        ·exact _c16 _E 14 bad f98 f10 f13 f19.1 f22 f28 f4.2 f9 hh0 hh6
+        ·obtain hh8|hh8:=lt_or_ge t 1
+         ·exact _c14 _E 16 f13 f19.1 f6.1 hh6 hh8
+         ·exact _c16 _E 15 bad f98 f10 f20 f22 f28 f4.2 f6.2 f9 hh0 hh3 hh8
+        ·obtain hh8|hh8:=lt_or_ge (t+4*τ-y) 2
+         ·exact _c16 _E 16 bad f98 f10 f19.1 f22 f28 f4.2 f6.1 f9 hh0 hh6 hh8
+         ·obtain hh9|hh9:=lt_or_ge t 1
+          ·exact _c14 _E 16 f13 f19.1 f6.1 hh6 hh9
+          ·obtain hh10|hh10:=lt_or_ge τ 1
+           ·exact _c16 _E 17 bad f98 f10 f20 f22 f30 f4.2 f6.2 f9 hh0 hh10 hh9
+           ·exact _c16 _E 18 bad f98 f10 f20 f22 f28 f4.2 f9 hh0 hh10 hh3
+        ·exact _c16 _E 19 bad f98 f10 f20 f22 f28 f30 f4.2 f9 hh0 hh3
+      ·exact _c16 _E 20 bad f98 f10 f13 f20 f22 f30 f4.2 f9 hh0 hh3
+      ·exact _c16 _E 6 bad f98 f10 f13 f20 f30 f5 f6.2 f9 hh0 hh2 hh3
+
 theorem uBYiFlat76 {j:ℕ} (lev:j=1) :
  uAC676 ⟨316136,1470912,0,314511,-1480734,13000,1562000⟩ rateTwoJ1Flat76 2 5 j:=by
  intro k a H ρ τ y t φ i m s div _ info
  have cap:=s.kind
  interval_cases k
- .have v:=uDJgFlat76 s div info lev
+ ·have v:=uDJgFlat76 s div info lev
   norm_num [rateTwoJ1Flat76,Rate.pen,Rate.node,Mix.eval] at v ⊢
   linarith only[v]
- .have v:=uDJhFlat76 s div info lev
+ ·have v:=uDJhFlat76 s div info lev
   norm_num [rateTwoJ1Flat76,Rate.pen,Rate.node,Mix.eval] at v ⊢
   linarith only[v]
- .have v:=uDJiFlat76 s div info lev
-  by_cases ap : (1:ℤ) <= a <;> norm_num [rateTwoJ1Flat76,Rate.pen,Rate.node,Mix.eval,ap] at v ⊢ <;> linarith only[v]
- .have v:=uDJjFlat76 s div info lev
+ ·have v:=uDJiFlat76 s div info lev
+  by_cases ap : (1:ℤ) ≤ a <;> norm_num [rateTwoJ1Flat76,Rate.pen,Rate.node,Mix.eval,ap] at v ⊢ <;> linarith only[v]
+ ·have v:=uDJjFlat76 s div info lev
   norm_num [rateTwoJ1Flat76,Rate.pen,Rate.node,Mix.eval] at v ⊢
   linarith only[v]
- .have v:=uDJkFlat76 s div info lev
+ ·have v:=uDJkFlat76 s div info lev
   norm_num [rateTwoJ1Flat76,Rate.pen,Rate.node,Mix.eval] at v ⊢
   linarith only[v]
+
 theorem uBYiFlatEnvelope76 {W A R H Y₀ S U C B n0 n1 v den E i m:ℤ}
- (b:Bounds W A R H Y₀ S U C B) (uc:4*U<=W+n0+n1)
+ (b:Bounds W A R H Y₀ S U C B) (uc:4*U≤W+n0+n1)
  (paid:(⟨6291243,3014490,3936928,979588,56791,271000,224671⟩:Rate).total
   ((⟨316136,1470912,0,314511,-1480734,13000,1562000⟩:Mix).eval
    (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m):
@@ -2932,4 +3011,6 @@ theorem uBYiFlatEnvelope76 {W A R H Y₀ S U C B n0 n1 v den E i m:ℤ}
  simp only[Rate.total, Mix.eval] at paid
  norm_num
  rcases ha with ha|ha <;> linarith only[hm,hu,hy,he,hc,hn,hb,ha,paid,uc]
+
+
 end ProximityPrize.SubmissionBinaryLower.ufn.J60
