@@ -1,14 +1,193 @@
-import ProximityPrize.SubmissionLower.QuinticKinetics
+import ProximityPrize.SubmissionLower.QuinticSpectrum
 import ProximityPrize.SubmissionLower.PriceRules7112
 import ProximityPrize.SubmissionLower.RibbonTables
 import Mathlib.Analysis.Convex.Mul
-
 set_option linter.all false
 set_option Elab.async false
-
 set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 3500000
+section
+set_option maxHeartbeats 1100000
+namespace Iris71.SectionLine
+variable {d : ℕ} {a₀ T₀ c₀ D₀ a₁ T₁ c₁ D₁ t : ℚ}
+
+private theorem weighted_pos (ht : 0 ≤ t) (hu : t ≤ 1) (h₀ : 0 < c₀) (h₁ : 0 < c₁) :
+    0 < (1-t)*c₀+t*c₁ := by
+  rcases hu.eq_or_lt with rfl|hlt
+  · simpa using h₁
+  exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr hlt) h₀) (mul_nonneg ht h₁.le)
+
+private theorem weighted_power {n : ℕ} {m A B u v : ℚ}
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (hc : 0 < c₀) (hc' : 0 < c₁)
+    (ha : 0 ≤ A) (hp : c₀^n*m ≤ A^n) (h : A*c₁ ≤ B*c₀) :
+    (u*c₀+v*c₁)^n*m ≤ (u*A+v*B)^n := by
+  have hq := mul_le_mul_of_nonneg_left h hv
+  have hle : (u*c₀+v*c₁)*A ≤ c₀*(u*A+v*B) := by linarith only [hq]
+  apply le_of_mul_le_mul_left _ (pow_pos hc n)
+  calc
+    _ = (u*c₀+v*c₁)^n*(c₀^n*m) := by ring
+    _ ≤ (u*c₀+v*c₁)^n*A^n := mul_le_mul_of_nonneg_left hp (by positivity)
+    _ = ((u*c₀+v*c₁)*A)^n := (mul_pow ..).symm
+    _ ≤ (c₀*(u*A+v*B))^n := pow_le_pow_left₀ (by positivity) hle _
+    _ = _ := mul_pow ..
+
+theorem mix (hd : GoodDim d) (ht : 0 ≤ t) (hu : t ≤ 1)
+    (h₀ : SectionLine d a₀ T₀ c₀) (h₁ : SectionLine d a₁ T₁ c₁) :
+    SectionLine d ((1-t)*a₀+t*a₁) ((1-t)*T₀+t*T₁) ((1-t)*c₀+t*c₁) := by
+  refine ⟨weighted_pos ht hu h₀.1 h₁.1,?_⟩
+  intro x y g hx hy hg hsq
+  obtain ⟨hp,ha⟩ := h₀.2 x y g hx hy hg hsq
+  obtain ⟨hq,hb⟩ := h₁.2 x y g hx hy hg hsq
+  have hw : 0 ≤ 1-t := sub_nonneg.mpr hu
+  rw [show ((1-t)*a₀+t*a₁)*x-((1-t)*T₀+t*T₁)*g =
+    (1-t)*(a₀*x-T₀*g)+t*(a₁*x-T₁*g) by ring]
+  refine ⟨?_,add_nonneg (mul_nonneg hw ha) (mul_nonneg ht hb)⟩
+  rcases le_total ((a₀*x-T₀*g)*c₁) ((a₁*x-T₁*g)*c₀) with h|h
+  · exact weighted_power hw ht h₀.1 h₁.1 ha hp h
+  rw [add_comm ((1-t)*c₀),add_comm ((1-t)*(a₀*x-T₀*g))]
+  exact weighted_power ht hw h₁.1 h₀.1 hb hq h
+
+private theorem weighted_agm {η a c D C B : ℚ} (hd : GoodDim d)
+    (hη : 0 < η) (ha : 0 < a) (hc : 0 < c) (hC : 0 < C) (hB : 0 ≤ B)
+    (hf : η*D^d ≤ a*c^(d-1)) :
+    (d:ℚ)*η*C*B^(d-1)*D ≤ a*C^d + ((d:ℚ)-1)*η*B^d*c := by
+  have h := mul_le_mul_of_nonneg_left hf
+    (show 0 ≤ (η*B^d)^(d-1)*C^d by positivity)
+  have hpow : (η*C*B^(d-1)*D)^d ≤ a*C^d * (η*B^d*c)^(d-1) := by
+    rcases hd with rfl|rfl <;> norm_num at h ⊢ <;> linarith only [h]
+  have q := hd.agm (by positivity) (by positivity) hpow
+  linarith only [q]
+
+theorem fit (hd : GoodDim d) (ht : 0 ≤ t) (hu : t ≤ 1)
+    (h₀ : SectionLine d a₀ T₀ c₀) (h₁ : SectionLine d a₁ T₁ c₁)
+    (ha₀ : 0 < a₀) (ha₁ : 0 < a₁) (hD₀ : 0 ≤ D₀) (hD₁ : 0 ≤ D₁)
+    (hf₀ : (672*103/69200:ℚ)*D₀^d ≤ a₀*c₀^(d-1))
+    (hf₁ : (672*103/69200:ℚ)*D₁^d ≤ a₁*c₁^(d-1)) :
+    (672*103/69200:ℚ)*((1-t)*D₀+t*D₁)^d ≤
+      ((1-t)*a₀+t*a₁)*((1-t)*c₀+t*c₁)^(d-1) := by
+  let C := (1-t)*c₀+t*c₁
+  let B := (1-t)*D₀+t*D₁
+  have hC : 0 < C := weighted_pos ht hu h₀.1 h₁.1
+  have hw : 0 ≤ 1-t := sub_nonneg.mpr hu
+  have hB : 0 ≤ B := add_nonneg (mul_nonneg hw hD₀) (mul_nonneg ht hD₁)
+  have p := mul_le_mul_of_nonneg_left (weighted_agm hd (by norm_num) ha₀ h₀.1 hC hB hf₀) hw
+  have q := mul_le_mul_of_nonneg_left (weighted_agm hd (by norm_num) ha₁ h₁.1 hC hB hf₁) ht
+  apply le_of_mul_le_mul_left _ hC
+  have hdB : B^(d-1)*B = B^d := by
+    rw [←pow_succ,Nat.sub_add_cancel (by rcases hd with rfl|rfl <;> decide)]
+  have hdC : C^(d-1)*C = C^d := by
+    rw [←pow_succ,Nat.sub_add_cancel (by rcases hd with rfl|rfl <;> decide)]
+  have htB := congrArg (fun b => (d:ℚ)*(672*103/69200:ℚ)*C*b) hdB
+  have htC := congrArg (fun c => ((1-t)*a₀+t*a₁)*c) hdC
+  dsimp only [B,C] at p q htB htC ⊢
+  linarith only [p,q,htB,htC]
+
+end Iris71.SectionLine
+end
+section
+set_option maxHeartbeats 1000000
+namespace Iris71.SectionAt
+variable {d : ℕ} {a T c D R v z r : ℚ}
+
+private theorem power_midpoint (hd : GoodDim d) {w h : ℚ} (hw : 0 ≤ w) (hh : 0 ≤ h) :
+    (max 0 (w-h))^d + (d:ℚ)*(2*h)*w^(d-1) ≤ (w+h)^d := by
+  rcases le_total h w with hle|hle
+  · rw [max_eq_right (sub_nonneg.mpr hle)]
+    rcases hd with rfl|rfl
+    · norm_num
+      linarith only [show 0 ≤ h^3 by positivity]
+    · norm_num
+      linarith only [show 0 ≤ w*h^3 by positivity]
+  rw [max_eq_left (sub_nonpos.mpr hle)]
+  rcases hd with rfl|rfl
+  · norm_num
+    linarith only [show 0 ≤ w^3 by positivity,show 0 ≤ h^3 by positivity,
+      show 0 ≤ (h-w)*h*w from mul_nonneg (mul_nonneg (sub_nonneg.mpr hle) hh) hw]
+  · norm_num
+    linarith only [show 0 ≤ (h-w)^4 by positivity,show 0 ≤ h^3*w by positivity]
+
+private theorem line_midpoint (hc : SectionLine d a T c) (hT : 0 < T) {x y t : ℚ}
+    (hx : 0 < x) (hy : 0 ≤ y)
+    (hp : (max 0 (v-z-a*(t-x)))^2 ≤ T^2*x*(x-y)) :
+    0 ≤ a*t-(v-z) ∧ c^(d-1)*(x*y^(d-2)) ≤ (a*t-(v-z))^(d-1) := by
+  let g := (max 0 (v-z-a*(t-x)))/T
+  have hg : 0 ≤ g := div_nonneg (le_max_left ..) hT.le
+  have hsq : g^2 ≤ x*(x-y) := by
+    rw [show g=max 0 (v-z-a*(t-x))/T from rfl,div_pow]
+    apply (div_le_iff₀ (sq_pos_of_pos hT)).mpr
+    linarith only [hp]
+  obtain ⟨hb,hn⟩ := hc.2 x y g hx hy hg hsq
+  have hu : a*x-T*g ≤ a*t-(v-z) := by
+    rw [show T*g=max 0 (v-z-a*(t-x)) from mul_div_cancel₀ _ hT.ne']
+    linarith only [le_max_right (0:ℚ) (v-z-a*(t-x))]
+  exact ⟨hn.trans hu,hb.trans (pow_le_pow_left₀ hn hu _)⟩
+
+private theorem area_midpoint (h : SectionAt d R v z a T) (hd : GoodDim d)
+    (ha : 0 < a) (hT : 0 < T) (hc : SectionLine d a T c) :
+    a*c^(d-1)*R ≤ (672*103/69200:ℚ)*(max 0 ((1345/1344)*a-(v-z)))^d := by
+  obtain ⟨L,h₀,h₁,hstep⟩ := h
+  let t (i : ℕ) : ℚ := 1-(i:ℚ)/672
+  let u (i : ℕ) := max 0 (a*t i-(v-z)+a/1344)
+  have hpos : 0 < a*c^(d-1) := mul_pos ha (pow_pos hc.1 _)
+  have next (i : ℕ) : u (i+1) = max 0 (a*t i-(v-z)-a/1344) := by
+    unfold u t
+    congr 1
+    push_cast
+    ring
+  have bound (i : ℕ) (hi : i ≤ 672) :
+      a*c^(d-1)*L i ≤ (672*103/69200:ℚ)*(u i)^d := by
+    induction hi using Nat.decreasingInduction with
+    | self =>
+      rw [h₁,mul_zero]
+      exact mul_nonneg (by norm_num) (pow_nonneg (le_max_left ..) _)
+    | of_succ i hi ih =>
+      rw [next] at ih
+      rcases hstep i hi with hl|⟨x,y,hx,_,hy,hl,hp⟩
+      · refine (mul_le_mul_of_nonneg_left hl hpos.le).trans (ih.trans ?_)
+        apply mul_le_mul_of_nonneg_left _ (by norm_num)
+        exact pow_le_pow_left₀ (le_max_left ..)
+          (max_le_max le_rfl (by linarith only [ha])) _
+      obtain ⟨hw,hb⟩ := line_midpoint (t:=t i) hc hT hx hy hp
+      unfold u
+      rw [max_eq_right (add_nonneg hw (show 0 ≤ a/1344 by positivity))]
+      have h₁ := mul_le_mul_of_nonneg_left hl hpos.le
+      have h₂ := mul_le_mul_of_nonneg_left hb (show 0 ≤ a*(d:ℚ) by positivity)
+      have h₃ := power_midpoint hd hw (show 0 ≤ a/1344 by positivity)
+      linarith only [ih,h₁,h₂,h₃]
+  have hu : u 0 = max 0 ((1345/1344)*a-(v-z)) := by
+    unfold u t
+    congr 1
+    push_cast
+    ring
+  have hfin := bound 0 (by decide)
+  rwa [h₀,hu] at hfin
+
+theorem midpoint_le (h : SectionAt d R v z a T) (hd : GoodDim d)
+    (ha : 0 < a) (hT : 0 < T) (hD : 0 ≤ D) (hc : SectionLine d a T c)
+    (fit : (672*103/69200:ℚ)*D^d ≤ a*c^(d-1)) (hr : 0 ≤ r)
+    (ht : r^d ≤ R) (hR : 0 < R) : v ≤ z + (1345/1344)*a - D*r := by
+  have n : d ≠ 0 := by rcases hd with rfl|rfl <;> decide
+  have b := area_midpoint h hd ha hT hc
+  have hu : 0 < (1345/1344)*a-(v-z) := by
+    by_contra! h'
+    rw [max_eq_left h',zero_pow n,mul_zero] at b
+    exact (not_lt_of_ge b) (mul_pos (mul_pos ha (pow_pos hc.1 _)) hR)
+  rw [max_eq_right hu.le] at b
+  have hv : D*r ≤ (1345/1344)*a-(v-z) := by
+    apply le_of_pow_le_pow_left₀ n hu.le
+    apply le_of_mul_le_mul_left _ (show (0:ℚ) < 672*103/69200 by norm_num)
+    rw [mul_pow,←mul_assoc]
+    exact (mul_le_mul fit ht (pow_nonneg hr _) (mul_pos ha (pow_pos hc.1 _)).le).trans b
+  linarith only [hv]
+
+theorem midpoint (h : SectionAt d R v z a T) (hd : GoodDim d)
+    (ha : 0 < a) (hT : 0 < T) (hD : 0 ≤ D) (hc : SectionLine d a T c)
+    (fit : (672*103/69200:ℚ)*D^d ≤ a*c^(d-1)) (hr : 0 ≤ r)
+    (ht : r^d < R) : v ≤ z + (1345/1344)*a - D*r :=
+  h.midpoint_le hd ha hT hD hc fit hr ht.le ((pow_nonneg hr _).trans_lt ht)
+end Iris71.SectionAt
+end
 namespace Iris71.Certificate.Ribbon
 open Tangent Motion
 
@@ -921,59 +1100,231 @@ structure Window where
   D : ℕ
   cut : ℕ
 
+
+section
+variable {a T c u D : ℚ}
+
+private theorem quadratic_line (ha : 0 < a) (hT : 0 < T) (hc : 0 < c)
+    (h : c^2 + T^2 ≤ a^2) : SectionLine 3 a T c := by
+  refine ⟨hc,?_⟩
+  intro x y g hx hy hg hw
+  have he : 0 ≤ a^2-T^2 := by linarith only [h,sq_nonneg c]
+  have ht : T ≤ a := by nlinarith only [he,ha,hT]
+  have hl : g ≤ x := by nlinarith only [hw,mul_nonneg hx.le hy,hx,hg]
+  have hb := mul_le_mul ht hl hg ha.le
+  refine ⟨?_,sub_nonneg.mpr hb⟩
+  change c^2*(x*y^1) ≤ (a*x-T*g)^2
+  rw [pow_one]
+  have hc' := mul_le_mul_of_nonneg_right h (mul_nonneg hx.le hy)
+  have hw' := mul_le_mul_of_nonneg_left hw he
+  linarith only [hc',hw',sq_nonneg (a*g-T*x)]
+
+private theorem cubic_line (hT : 0 < T) (hD : 0 < D)
+    (h : AffineFit 3 a T u c D) : SectionLine 4 a T D := by
+  refine ⟨hD,?_⟩
+  intro x y g hx hy hg hw
+  have hu := h.pos
+  have hu' : 0 ≤ 1-u^2 := by nlinarith only [hu,h.small]
+  have hl : T*(3+u^2) ≤ 4*u*a := by
+    have h' := h.line
+    norm_num at h'
+    linarith only [h']
+  have hp : 4*u*D ≤ 3*T*c := by
+    have h' := h.slope
+    norm_num at h'
+    linarith only [h']
+  let x₀ := (1-u^2)*x
+  have hX : 0 ≤ x₀ := mul_nonneg hu' hx.le
+  have hline : T*(x₀+2*y) ≤ 4*u*(a*x-T*g) := by
+    have h₁ := mul_le_mul_of_nonneg_right hl hx.le
+    have h₂ : 2*u*g ≤ x+x*u^2-y := by
+      apply le_of_mul_le_mul_left _ hx
+      linarith only [hw,sq_nonneg (g-x*u)]
+    unfold x₀
+    linarith only [h₁,mul_le_mul_of_nonneg_left h₂ hT.le]
+  have hpos : 0 ≤ T*(x₀+2*y) := by positivity
+  refine ⟨?_,nonneg_of_mul_nonneg_right (hpos.trans hline) (by positivity)⟩
+  change D^3*(x*y^2) ≤ (a*x-T*g)^3
+  apply le_of_mul_le_mul_left _ (show 0 < (4*u)^3 by positivity)
+  calc
+    _ = (4*u*D)^3 * (x*y^2) := by ring
+    _ ≤ (3*T*c)^3 * (x*y^2) :=
+      mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) hp _) (by positivity)
+    _ = (3*T)^3 * (c^3*x*y^2) := by ring
+    _ ≤ (3*T)^3 * (x₀*y^2) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right h.power hx.le) (sq_nonneg _)) (by positivity)
+    _ ≤ (T*(x₀+2*y))^3 := by
+      have hc : 27*x₀*y^2 ≤ (x₀+2*y)^3 := by
+        linarith only [mul_nonneg (sq_nonneg (x₀-y)) (show 0 ≤ x₀+8*y by positivity)]
+      linarith only [mul_le_mul_of_nonneg_left hc (show 0 ≤ T^3 by positivity)]
+    _ ≤ (4*u*(a*x-T*g))^3 := pow_le_pow_left₀ hpos hline _
+    _ = _ := by ring
+
+private theorem section_mono {d : ℕ} {R v z z' a' T' : ℚ} (h : SectionAt d R v z a T)
+    (hz : z ≤ z') (ha : a ≤ a') (hT : 0 < T) (ht : T ≤ T') :
+    SectionAt d R v z' a' T' := by
+  obtain ⟨L,h₀,h₁,hs⟩ := h
+  refine ⟨L,h₀,h₁,?_⟩
+  intro i hi
+  rcases hs i hi with he|⟨x,y,hx,hx',hy,hl,hw⟩
+  · exact Or.inl he
+  refine Or.inr ⟨x,y,hx,hx',hy,hl,?_⟩
+  have hr := nonneg_of_mul_nonneg_right ((sq_nonneg _).trans hw)
+    (show 0 < T^2*x by positivity)
+  have hx₀ := sub_nonneg.mpr hx'
+  calc
+    _ ≤ (max 0 (v-z-a*((1-(i:ℚ)/672)-x)))^2 := by gcongr
+    _ ≤ T^2*x*(x-y) := hw
+    _ ≤ _ := by gcongr
+
+end
+
+def Window.lineC (f : Window) (d : ℕ) := if d=3 then f.c else f.u/10000000000
+
+def Window.sampled (f : Window) (d : ℕ) (r : Ray) :=
+  let C := f.lineC d
+  decide (0 < C ∧ C ≤ r.a ∧ f.D ≤ r.a ∧ 672*103*f.D^d ≤ 69200*r.a*C^(d-1)) &&
+  (if d=3 then decide (C^2+r.T^2 ≤ r.a^2)
+   else affineOK 3 S r.a r.T (f.u%10000000000) f.c C)
+
+theorem Window.sampled_sound {f : Window} {ray : Ray} {d : ℕ} (hd : GoodDim d)
+    (ht : 0 < ray.T) (hf : f.sampled d ray = true) :
+    0 < val ray.a ∧ val f.D ≤ val ray.a ∧
+    SectionLine d (val ray.a) (val ray.T) (val (f.lineC d)) ∧
+    (672*103/69200:ℚ)*(val f.D)^d ≤ val ray.a*(val (f.lineC d))^(d-1) := by
+  simp only [sampled,Bool.and_eq_true,decide_eq_true_eq] at hf
+  obtain ⟨⟨hc,hb,hh,hh'⟩,hl⟩ := hf
+  have ha := val_pos (hc.trans_le hb)
+  refine ⟨ha,val_mono hh,?_,?_⟩
+  · rcases hd with rfl|rfl
+    · simp only [if_true,decide_eq_true_eq] at hl
+      apply quadratic_line ha (val_pos ht) (val_pos hc)
+      unfold val
+      rw [div_pow,div_pow,div_pow,← add_div]
+      apply div_le_div_of_nonneg_right _ (sq_nonneg _)
+      exact_mod_cast hl
+    · simp only [show ¬(4:ℕ)=3 by decide,if_false] at hl
+      exact cubic_line (val_pos ht) (val_pos hc) (affineOK.sound (.inl rfl) sn hl)
+  have h₁ : 1 ≤ d := by rcases hd with rfl|rfl <;> decide
+  have hS := sp
+  unfold val
+  rw [div_pow,div_pow,div_mul_div_comm,div_mul_div_comm,← pow_succ' (S:ℚ),
+      Nat.sub_add_cancel h₁,← div_div]
+  apply div_le_div_of_nonneg_right _ (pow_nonneg hS.le _)
+  rw [div_le_iff₀ (by norm_num),mul_comm _ (69200:ℚ),← mul_assoc]
+  exact_mod_cast hh'
+
+def raised (a : ℕ) := up (1345*a) 1344
+
+theorem raised_le (a : ℕ) : (1345/1344:ℚ)*val a ≤ val (raised a) := by
+  have he := bound_up (a:=1345*a) (b:=1344) (by decide)
+  push_cast at he
+  unfold raised val
+  rw [← mul_div_assoc]
+  apply div_le_div_of_nonneg_right _ sp.le
+  linarith only [he]
+
+/-- Codes through N keep the original affine and endpoint bounds. -/
+def Window.stop (f : Window) := if N < f.cut then f.cut-(N+1) else f.cut
+def Window.sliced (f : Window) := if N < f.cut then f.stop else 0
+def Window.billed (f : Window) (r : Ray) := if N < f.cut then raised r.a else r.a
+
 def Window.audit (f : Window) (d : ℕ) (r : Ray) (P : ℕ → ℕ) :=
-  decide (0 < r.T ∧ f.cut ≤ N) && affineOK d S r.a r.T f.u f.c f.D &&
-  (decide (f.cut=N) || endOK d S r.a r.T (cell P f.cut))
+  decide (0 < r.T ∧ f.stop ≤ N) &&
+  (if N < f.cut then f.sampled d r else affineOK d S r.a r.T f.u f.c f.D) &&
+  (decide (f.stop=N) || endOK d S r.a r.T (cell P f.stop))
 
 def Window.bill (f : Window) (r : Ray) (R P : ℕ → ℕ) (l h : ℕ) :=
-  let m := min h (max l f.cut)
-  affineCost S r.z r.a f.D (diff R l m) l m + endCost S r.z r.T (diff P m h) m h
+  let m := min h (max l f.stop)
+  affineCost S r.z (f.billed r) f.D (diff R l m) l m + endCost S r.z r.T (diff P m h) m h
 
 def Window.width (f : Window) (r : Ray) (R P : ℕ → ℕ) (i : ℕ) :=
-  if i < f.cut then val r.z + val r.a - val f.D * val (cell R i)
+  if i < f.stop then val r.z + val (f.billed r) - val f.D * val (cell R i)
   else val r.z + val r.T * val (cell P i)
+
+def SectionMajor (d : ℕ) (r : Ray) (ρ w : ℚ) : Prop :=
+  ∃ c D : ℚ, 0 < val r.a ∧ 0 ≤ D ∧ SectionLine d (val r.a) (val r.T) c ∧
+    (672*103/69200:ℚ)*D^d ≤ val r.a*c^(d-1) ∧
+    val r.z+(1345/1344)*val r.a-D*ρ ≤ w
 
 variable {l h : ℕ} {R P : ℕ → ℕ} {ray : Ray} {f : Window}
 
 theorem Window.valid (hd : GoodDim d) (hr : Roots N S d R P)
     (hf : f.audit d ray P = true) (i : ℕ) (hi : i < N) :
-    Major d ray i (f.width ray R P i) := by
+    0 ≤ f.width ray R P i ∧
+    (if i < f.sliced then SectionMajor d ray (val (cell R i)) (f.width ray R P i)
+      else Major d ray i (f.width ray R P i)) := by
   simp only [audit,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at hf
   obtain ⟨⟨⟨ht,hm⟩,ha⟩,he⟩ := hf
-  unfold width
   have ht' := val_pos ht
-  split
-  · have fit := affineOK.sound hd sn ha
+  by_cases hs : i < f.stop
+  · rw [width,if_pos hs]
+    by_cases hn : N < f.cut
+    · rw [if_pos hn] at ha
+      rw [billed,if_pos hn,sliced,if_pos hn,if_pos hs]
+      obtain ⟨h₁,h₂,h₃,h₄⟩ := sampled_sound hd ht ha
+      have hh := (mul_le_of_le_one_right (val_nn f.D) (hr.rle hi)).trans h₂
+      have hq := raised_le ray.a
+      refine ⟨?_,val (f.lineC d),val f.D,h₁,val_nn _,h₃,h₄,?_⟩
+      · change val f.D * val (cell R i) ≤ val ray.a at hh
+        linarith only [val_nn ray.z,h₁,hh,hq]
+      exact sub_le_sub (add_le_add le_rfl hq) le_rfl
+    rw [if_neg hn] at ha
+    rw [billed,if_neg hn,sliced,if_neg hn,if_neg (Nat.not_lt_zero i)]
+    have fit := affineOK.sound hd sn ha
     have h₁ := fit.tangent (rat_nonneg _ _) (hr.root i hi).2
     have h₂ := (mul_le_of_le_one_right fit.nonneg (hr.rle hi)).trans fit.bound
+    have hz := add_nonneg (val_nn ray.z) (sub_nonneg.mpr h₂)
     rw [add_sub_assoc]
-    exact ⟨add_nonneg (val_nn _) (sub_nonneg.mpr h₂),
-      fun hR m => m.height hd ht' hR h₁⟩
-  rename_i h
-  have hl := le_of_not_gt h
+    exact ⟨hz,hz,fun hR m => m.height hd ht' hR h₁⟩
+  have hl := le_of_not_gt hs
   have hc := hl.trans_lt hi
+  have hw : f.sliced ≤ i := by unfold sliced;split <;> omega
+  rw [width,if_neg hs,if_neg (not_lt.mpr hw)]
   have hf := endOK.sound hd sn (he.resolve_left (ne_of_lt hc))
   have hg := hf.mono hd ht' (hr.ppos hc) (hr.ple hc) (hr.ppos hi) (hr.antiP hl hi)
   have h₁ := hg.tangent hd (hr.ppos hi) (hr.ple hi) (hr.endpoint i hi).2.2
-  exact ⟨add_nonneg (val_nn _) (mul_nonneg ht'.le (val_nn _)),
-    fun hR m => m.height hd ht' hR h₁⟩
+  have hz := add_nonneg (val_nn ray.z) (mul_nonneg ht'.le (val_nn (cell P i)))
+  exact ⟨hz,hz,fun hR m => m.height hd ht' hR h₁⟩
+
+private theorem section_pair {R v z a T ρ : ℚ} {r : Bool → Ray} {y : Bool → ℚ}
+    (hd : GoodDim d) (hT : 0 < T) (h : SectionAt d R v z a T) (t : Blend)
+    (hz : z ≤ t.side (front r)) (ha : a ≤ t.side (price r)) (ht : T ≤ t.side (speed r))
+    (hr : 0 ≤ ρ) (hp : ρ^d < R) (hy : ∀ b, SectionMajor d (r b) ρ (y b)) :
+    v ≤ t.side y := by
+  obtain ⟨c₀,D₀,ha₀,hd₀,hl₀,hf₀,hw₀⟩ := hy false
+  obtain ⟨c₁,D₁,ha₁,hd₁,hl₁,hf₁,hw₁⟩ := hy true
+  have pos : 0 < t.side (price r) := by
+    have hs := t.mono (min_le_left (val (r false).a) (val (r true).a)) (min_le_right (val (r false).a) (val (r true).a))
+    rw [t.const] at hs
+    exact (lt_min ha₀ ha₁).trans_le hs
+  have hn := t.mono hd₀ hd₁
+  rw [t.const] at hn
+  have h₁ := SectionLine.mix hd t.lo t.hi hl₀ hl₁
+  have h₂ := SectionLine.fit hd t.lo t.hi hl₀ hl₁ ha₀ ha₁ hd₀ hd₁ hf₀ hf₁
+  have ub := (section_mono h hz ha hT ht).midpoint hd pos (hT.trans_le ht) hn h₁ h₂ hr hp
+  apply ub.trans
+  apply le_trans _ (t.mono hw₀ hw₁)
+  simp only [front,price,Blend.side,Blend.atQ]
+  exact le_of_eq (by ring)
 
 theorem Window.integral (hr : Roots N S d R P) (f : Window) (r : Ray)
     (hl : l ≤ h) (hh : h ≤ N) :
     segment l h (f.width r R P) ≤ val (f.bill r R P l h) := by
-  let m := min h (max l f.cut)
+  let m := min h (max l f.stop)
   have h₁ : l ≤ m := le_min hl (le_max_left ..)
   have h₂ : m ≤ h := min_le_left ..
   have hL : segment l m (f.width r R P) ≤
-      val (affineCost S r.z r.a f.D (diff R l m) l m) := by
-    rw [segment_eq (g:=fun i => (val r.z+val r.a) - val f.D*rat S (cell R i)) h₁
-       (fun i hi hi' => by rw [Window.width,if_pos (show i < f.cut by unfold m at hi'; omega)];rfl)]
+      val (affineCost S r.z (f.billed r) f.D (diff R l m) l m) := by
+    rw [segment_eq (g:=fun i => (val r.z+val (f.billed r)) - val f.D*rat S (cell R i)) h₁
+       (fun i hi hi' => by rw [Window.width,if_pos (show i < f.stop by unfold m at hi'; omega)];rfl)]
     rw [segment_sub,segment_const,segment_mul,segment_cells S hr.rp h₁ (h₂.trans hh)]
     exact affineCost.sound sn h₁
   have hR : segment m h (f.width r R P) ≤
       val (endCost S r.z r.T (diff P m h) m h) := by
     rw [segment_eq (g:=fun i => val r.z + val r.T*rat S (cell P i)) h₂
-       (fun i hi hi' => by rw [Window.width,if_neg (show ¬i < f.cut by unfold m at hi; omega)];rfl)]
+       (fun i hi hi' => by rw [Window.width,if_neg (show ¬i < f.stop by unfold m at hi; omega)];rfl)]
     rw [segment_add,segment_const,segment_mul,segment_cells S hr.pp h₂ hh]
     exact endCost.sound sn h₂
   unfold bill
@@ -1019,19 +1370,37 @@ theorem moving_free {m z a T : ℚ} {L : Layers m} {r : Bool → Ray} {u : Bool 
     (hd : GoodDim d) (hT : 0 < T) (h : Moving L d z a T) (t : Blend)
     (hz : z ≤ t.side (front r)) (ha : a ≤ t.side (price r)) (ht : T ≤ t.side (speed r))
     (hr : Roots N S d R P)
+    (sections : ∀ k < L.n, 0 < L.R k → SectionAt d (L.R k) (L.level k) z a T)
+    (joint : (u false).sliced = (u true).sliced)
     (hu : ∀ b, (u b).audit d (r b) P = true) (hl : l ≤ j) (hj : j ≤ N) :
     segment l j (L.density N) ≤ t.side fun b => val ((u b).bill (r b) R P l j) := by
   let w := fun b i => (u b).width (r b) R P i
   have hc : segment l j (L.density N) ≤ segment l j (fun i => t.atQ (w false i) (w true i)) := by
     apply segment_le hl
     intro i _ hi
-    have hy (b) : Major d (r b) i (w b i) := Window.valid hd hr (hu b) i (hi.trans_le hj)
+    have hy (b : Bool) := Window.valid hd hr (hu b) i (hi.trans_le hj)
     apply L.density_le
     have hn := t.mono (hy false).1 (hy true).1
     rw [t.const] at hn
     refine ⟨hn,fun k hk hR => ?_⟩
-    exact moving_pair (y:=fun b => w b i) hd hT (h k hk ((strip_nonneg N i).trans_lt hR))
-      t hz ha ht hR hy
+    have shared (b : Bool) : (u b).sliced = (u false).sliced := by
+      cases b
+      · rfl
+      exact joint.symm
+    by_cases hs : i < (u false).sliced
+    · apply section_pair (r:=r) (y:=fun b => w b i) hd hT
+        (sections k hk ((strip_nonneg N i).trans_lt hR)) t hz ha ht
+        (val_nn (cell R i)) (((hr.root i (hi.trans_le hj)).2).trans_lt hR)
+      intro b
+      have h₁ := (hy b).2
+      rw [shared b,if_pos hs] at h₁
+      exact h₁
+    apply moving_pair (r:=r) (y:=fun b => w b i) hd hT
+      (h k hk ((strip_nonneg N i).trans_lt hR)) t hz ha ht hR
+    intro b
+    have h₁ := (hy b).2
+    rw [shared b,if_neg hs] at h₁
+    exact h₁
   refine hc.trans ?_
   simp only [Blend.atQ,segment_add,segment_mul]
   exact t.mono (Window.integral hr _ _ hl hj) (Window.integral hr _ _ hl hj)
@@ -1054,7 +1423,7 @@ def Card.overhead (c : Card) (R P A : ℕ → ℕ) (b : Bool) : ℕ :=
 def Card.cert (c : Card) (m : Env) (M : ℕ) (R P A : ℕ → ℕ) : Bool :=
   let cost := cascade m c.rays c.h c.l c.tape
   decide (c.o ≤ c.l ∧ c.l ≤ c.h ∧ c.h ≤ c.e ∧ c.e ≤ c.f ∧ c.f ≤ N ∧
-    (0 < m.v ∨ c.l=c.h)) &&
+    (0 < m.v ∨ c.l=c.h) ∧ (c.fans false).sliced = (c.fans true).sliced) &&
     forBoth (fun b => (c.fans b).audit (m.d+1) (c.rays b) P) &&
     cost.accept && decide (2*c.overhead R P A false+cost.left < 2*N*M ∧
       2*c.overhead R P A true+cost.right < 2*N*M)
@@ -1079,9 +1448,10 @@ theorem Card.bound {m : Env} {M : ℕ} {z a T : ℚ}
     (t : Blend) (hz : z ≤ t.side (front c.rays)) (ha : a ≤ t.side (price c.rays))
     (ht : T ≤ t.side (speed c.rays)) (hT : 0 < T)
     (H : Moving L (m.d+1) z a T)
+    (sections : ∀ k < L.n, 0 < L.R k → SectionAt (m.d+1) (L.R k) (L.level k) z a T)
     (hi : 0 < m.v → ∀ i < N, ∀ w, Admits m m.d z a T (rank i) w → L.density N i ≤ w) : False := by
   simp only [cert,Bool.and_eq_true,forBoth_iff,decide_eq_true_eq] at ok
-  obtain ⟨⟨⟨⟨ho,hl,hh,he,hf,hv⟩,hok⟩,hc⟩,hA,hB⟩ := ok
+  obtain ⟨⟨⟨⟨ho,hl,hh,he,hf,hv,joint⟩,hok⟩,hc⟩,hA,hB⟩ := ok
   let J := cascade m c.rays c.h c.l c.tape
   have hj : 2*segment c.l c.h (L.density N) ≤ J.cost t := by
     rcases hv with hv|hv
@@ -1092,10 +1462,10 @@ theorem Card.bound {m : Env} {M : ℕ} {z a T : ℚ}
     simpa only [segment,sub_self,mul_zero,Output.cost] using hu
   have hdim : GoodDim (m.d+1) := by unfold GoodDim;omega
   have h₁ := hx.segment (Nat.zero_le c.o) (by omega)
-  have h₂ := moving_free hdim hT H t hz ha ht hr hok ho (by omega)
-  have h₃ := moving_free hdim hT H t hz ha ht hr hok hh (by omega)
+  have h₂ := moving_free hdim hT H t hz ha ht hr sections joint hok ho (by omega)
+  have h₃ := moving_free hdim hT H t hz ha ht hr sections joint hok hh (by omega)
   have h₄ := hx.segment he hf
-  have h₅ := moving_free hdim hT H t hz ha ht hr hok hf le_rfl
+  have h₅ := moving_free hdim hT H t hz ha ht hr sections joint hok hf le_rfl
   have hw : t.atQ (2*val (c.overhead R P A false)+val J.left)
       (2*val (c.overhead R P A true)+val J.right) < 2*(N:ℚ)*val M :=
     Blend_strict t (bill_bound hA) (bill_bound hB)
@@ -1440,6 +1810,9 @@ theorem pay {c : Cards}
   apply Card.bound hs hc hn hr hx cert (slice y.rays z₀ hz) (slice.bound y.rays z₀ hz)
     (amount.bound y.rays z₀ hz Ray.a) (amount.bound y.rays z₀ hz Ray.T)
     rate.scale (traverse h rate hJ hw hd hz'.le)
+  · intro k hk hr₀
+    rw [hd]
+    exact section_mono (h.sectionAt rate hJ hw k hk hr₀) hz'.le le_rfl rate.scale le_rfl
   intro hq i hi v hh
   exact L.density_le (width_of_admits h rate hJ hw hd hz'.le hs hc hδ hq (strip_nonneg _ _) hh)
 end
@@ -1479,14 +1852,14 @@ namespace Iris71.Certificate.Interval
 open Iris71.Geo
 def mG0 : Motion :=
   ⟨3,(15959/1000),(179983597752/1332089297027),(88024/21672),(359044779565521/166511162128375),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dG0 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2156280545857391139494,2300426581411732414946,23168789,10328497009004204,22587668,5981749139843208,1069589422407794015310,196025504168853739954,424589783367142790636⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dG0 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2156280545857391139494,2300426581411732414946,23168789,10328497009004204,22587668,5981749139843208,1069589422407794015310,196025504168853739954,424589783367142790636,1000⟩
 theorem okG0 : dG0.Valid mG0 100000000 (109/100) := by
   constructor <;> norm_num [dG0,mG0,rat]
 def mH0 : Motion :=
   ⟨4,(15959/1000),(179983597752/1332089297027),(88024/28896),(478726372754028/166511162128375),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dH0 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2156280545857391139494,2300426581411732414946,30891719,7746372756753153,30116891,4486311854882406,1069589422407794015310,261367338891804986606,996470338668761958221⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dH0 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2156280545857391139494,2300426581411732414946,30891719,7746372756753153,30116891,4486311854882406,1069589422407794015310,261367338891804986606,996470338668761958221,1000⟩
 theorem okH0 : dH0.Valid mH0 100000000 (109/100) := by
   constructor <;> norm_num [dH0,mH0,rat]
 def highBill0 : Terms (15959/1000) where
@@ -1508,14 +1881,14 @@ def highBill0 : Terms (15959/1000) where
     norm_num [Lens.cutoff,Projection.lens,topRate,mH0]
 def mG1 : Motion :=
   ⟨3,(8187/500),(179983597752/1332089297027),(88024/21672),(368381428698906/166511162128375),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dG1 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2212352757558050160917,2356254979332347686669,23203466,10343955949762820,22587668,5981749139843208,1065044880967867828802,201122977959822741902,458581862446623207292⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dG1 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2212352757558050160917,2356254979332347686669,23203466,10343955949762820,22587668,5981749139843208,1065044880967867828802,201122977959822741902,458581862446623207292,1000⟩
 theorem okG1 : dG1.Valid mG1 100000000 (109/100) := by
   constructor <;> norm_num [dG1,mG1,rat]
 def mH1 : Motion :=
   ⟨4,(8187/500),(179983597752/1332089297027),(88024/28896),(491175238265208/166511162128375),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dH1 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2212352757558050160917,2356254979332347686669,30937955,7757966962322115,30116891,4486311854882406,1065044880967867828802,268163970613096989202,1076246395180927219166⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dH1 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2212352757558050160917,2356254979332347686669,30937955,7757966962322115,30116891,4486311854882406,1065044880967867828802,268163970613096989202,1076246395180927219166,1000⟩
 theorem okH1 : dH1.Valid mH1 100000000 (109/100) := by
   constructor <;> norm_num [dH1,mH1,rat]
 def highBill1 : Terms (16374/1000) where
@@ -1536,18 +1909,18 @@ def highBill1 : Terms (16374/1000) where
     convert okH1 using 1
     norm_num [Lens.cutoff,Projection.lens,topRate,mH1]
 def mG2 : Motion :=
-  ⟨3,(4371/250),(179983597752/1332089297027),(88024/21672),(393354152886996/166511162128375),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dG2 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2362329034636921278458,2505639458965780856137,23288566,10381892592554001,22587668,5981749139843208,1060664887163309876244,214757184966992843497,558309360331308065293⟩
+  ⟨3,(3511/200),(179983597752/1332089297027),(88024/21672),(78990301463409/33302232425675),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dG2 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2371922111819443665256,2515197382844478015316,23293662,10384164722280897,22587668,5981749139843208,1060404711567502265177,215629282892676696842,565138659345063893521,1000⟩
 theorem okG2 : dG2.Valid mG2 100000000 (109/100) := by
   constructor <;> norm_num [dG2,mG2,rat]
 def mH2 : Motion :=
-  ⟨4,(4371/250),(179983597752/1332089297027),(88024/28896),(524472203849328/166511162128375),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dH2 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2362329034636921278458,2505639458965780856137,31051421,7786419444415501,30116891,4486311854882406,1060664887163309876244,286342913289323791329,1310296995276997292949⟩
+  ⟨4,(3511/200),(179983597752/1332089297027),(88024/28896),(105320401951212/33302232425675),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dH2 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2371922111819443665256,2515197382844478015316,31058216,7788123541710673,30116891,4486311854882406,1060404711567502265177,287505710523568929122,1326324686398389775773,1000⟩
 theorem okH2 : dH2.Valid mH2 100000000 (109/100) := by
   constructor <;> norm_num [dH2,mH2,rat]
-def highBill2 : Terms (17484/1000) where
+def highBill2 : Terms (17555/1000) where
   g := mG2
   h := mH2
   gl := dG2
@@ -1565,15 +1938,15 @@ def highBill2 : Terms (17484/1000) where
     convert okH2 using 1
     norm_num [Lens.cutoff,Projection.lens,topRate,mH2]
 def mG3 : Motion :=
-  ⟨3,(3219/200),(179983597752/1332089297027),(88024/21672),(72420900145461/33302232425675),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dG3 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2174656017643631204346,2318720675983719392775,23180339,10333645752503031,22587668,5981749139843208,1066247101689301093078,197696001603966473123,435537404482674506908⟩
+  ⟨3,(3219/200),(179983597752/1332089297027),(88024/21672),(72420900145461/33302232425675),11,(1280599063616191/1000000000000000000),(3/100),Or.inl rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dG3 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2174656017643631204346,2318720675983719392775,23180339,10333645752503031,22587668,5981749139843208,1066247101689301093078,197696001603966473123,438999108311547900270,1000⟩
 theorem okG3 : dG3.Valid mG3 100000000 (109/100) := by
   constructor <;> norm_num [dG3,mG3,rat]
 def mH3 : Motion :=
-  ⟨4,(3219/200),(179983597752/1332089297027),(88024/28896),(96561200193948/33302232425675),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dH3 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2174656017643631204346,2318720675983719392775,30907118,7750234314377273,30116891,4486311854882406,1066247101689301093078,263594668805288630830,1022163325518561365680⟩
+  ⟨4,(3219/200),(179983597752/1332089297027),(88024/28896),(96561200193948/33302232425675),11,(1280599063616191/1000000000000000000),(303/10000),Or.inr rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dH3 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2174656017643631204346,2318720675983719392775,30907118,7750234314377273,30116891,4486311854882406,1066247101689301093078,263594668805288630830,1030287602931392211854,1000⟩
 theorem okH3 : dH3.Valid mH3 100000000 (109/100) := by
   constructor <;> norm_num [dH3,mH3,rat]
 def highBill3 : Terms (16095/1000) where
@@ -1594,18 +1967,18 @@ def highBill3 : Terms (16095/1000) where
     convert okH3 using 1
     norm_num [Lens.cutoff,Projection.lens,topRate,mH3]
 def mG4 : Motion :=
-  ⟨3,(1107/100),(179983597752/1332089297027),(88024/21672),(49810460677866/33302232425675),11,(154705/100000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dG4 : DualRate := ⟨1000000000000000000000,4061646363971945367294,1495709357894687631694,1644240575163276274364,22580744,10066350414335992,22587668,5981749139843208,1099304865938430983119,135973577990426148336,172553879494133597662⟩
+  ⟨3,(10751/1000),(179983597752/1332089297027),(88024/21672),(241875457428969/166511162128375),11,(1553570959901679/1000000000000000000),(3/100),Or.inl rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dG4 : DualRate := ⟨1000000000000000000000,4061646363971945367294,1452608067454903950166,1601578231279630024432,22525370,10041665008007021,22587668,5981749139843208,1102553584247769459543,132055278859536722743,158728603486371476629,1000⟩
 theorem okG4 : dG4.Valid mG4 100000000 (109/100) := by
   constructor <;> norm_num [dG4,mG4,rat]
 def mH4 : Motion :=
-  ⟨4,(1107/100),(179983597752/1332089297027),(88024/28896),(66413947570488/33302232425675),11,(154705/100000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dH4 : DualRate := ⟨1000000000000000000000,3046234772978959025470,1495709357894687631694,1644240575163276274364,30107659,7549762810751994,30116891,4486311854882406,1099304865938430983119,181298103987234864448,404966933906290804925⟩
+  ⟨4,(10751/1000),(179983597752/1332089297027),(88024/28896),(322500609905292/166511162128375),11,(1553570959901679/1000000000000000000),(303/10000),Or.inr rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dH4 : DualRate := ⟨1000000000000000000000,3046234772978959025470,1452608067454903950166,1601578231279630024432,30033827,7531248756005266,30116891,4486311854882406,1102553584247769459543,176073705146048963657,372520374885506949184,1000⟩
 theorem okH4 : dH4.Valid mH4 100000000 (109/100) := by
   constructor <;> norm_num [dH4,mH4,rat]
-def highBill4 : Terms (11070/1000) where
+def highBill4 : Terms (10751/1000) where
   g := mG4
   h := mH4
   gl := dG4
@@ -1658,788 +2031,11 @@ def Trail.timed (v : Trail) (C : DualRate) (r : Sequence72) (limit : ℕ) :=
     v.cards.supports C (r.z (j+1)) (r.w j) (v.time j)
   else true
 
-def Bundle72.outerOrig (u : Bundle72) (M : ℕ) (i : Bin) (p : Sheet) (C : DualRate) (xx : ℕ → ℕ) :=
+def Bundle72.outer (u : Bundle72) (M : ℕ) (i : Bin) (p : Sheet) (C : DualRate) (xx : ℕ → ℕ) :=
   allN (p.n+1) fun j =>
     let z := p.tick (max 1 j)+1
     decide (p.tick j+1 ≤ z) &&
     chargeOuter C i.gap M z (p.row j).C (u.side (max 1 j-1)) r4 p4 (maxClock i xx) u4 v4
-
-section
-set_option autoImplicit false
-set_option maxRecDepth 30000
-set_option maxHeartbeats 4000000
-namespace OuterFast
-open Iris71.Certificate Iris71.Certificate.Ribbon.Store
-
-private def fNB (x : Nat) (k : Nat → Bool) : Bool :=
-  match Nat.add x 1 with
-  | 0 => false
-  | n + 1 => k n
-
-private def fNN (x : Nat) (k : Nat → Nat) : Nat :=
-  match Nat.add x 1 with
-  | 0 => 0
-  | n + 1 => k n
-
-private theorem fNB_eq (x : Nat) (k : Nat → Bool) : fNB x k = k x := rfl
-private theorem fNN_eq (x : Nat) (k : Nat → Nat) : fNN x k = k x := rfl
-
-private theorem nb_add (a b : Nat) : Nat.add a b = a + b := rfl
-private theorem nb_sub (a b : Nat) : Nat.sub a b = a - b := rfl
-private theorem nb_mul (a b : Nat) : Nat.mul a b = a * b := rfl
-private theorem nb_div (a b : Nat) : Nat.div a b = a / b := rfl
-private theorem nb_mod (a b : Nat) : Nat.mod a b = a % b := rfl
-private theorem nb_shr (a b : Nat) : Nat.shiftRight a b = a >>> b := rfl
-private theorem nb_pow2 (x : Nat) : x ^ 2 = x * x := by
-  rw [Nat.pow_succ, Nat.pow_succ, Nat.pow_zero, Nat.one_mul]
-
-private theorem ble_true_le {a b : Nat} (h : Nat.ble a b = true) : a ≤ b := Nat.ble_eq.mp h
-private theorem ble_succ_lt {a b : Nat} (h : Nat.ble (Nat.add a 1) b = true) : a < b := by
-  have := Nat.ble_eq.mp h; rw [nb_add] at this; omega
-private theorem beq_true_eq {a b : Nat} (h : Nat.beq a b = true) : a = b := Nat.eq_of_beq_eq_true h
-private theorem beq_false_ne {a b : Nat} (h : Nat.beq a b = false) : a ≠ b := by
-  intro he; subst he; rw [Nat.beq_refl] at h; exact Bool.noConfusion h
-private theorem ble_false_gt {a b : Nat} (h : Nat.ble a b = false) : b < a := by
-  have hne : ¬(Nat.ble a b = true) := by rw [h]; decide
-  rw [Nat.ble_eq] at hne; omega
-
-private def andBle (a b : Nat) (k : Bool) : Bool :=
-  match Nat.ble a b with | false => false | true => k
-
-private theorem andBle_true {a b : Nat} {k : Bool} (h : andBle a b k = true) :
-    a ≤ b ∧ k = true := by
-  unfold andBle at h
-  cases hb : Nat.ble a b with
-  | false => rw [hb] at h; exact Bool.noConfusion h
-  | true => rw [hb] at h; exact ⟨Nat.ble_eq.mp hb, h⟩
-
-private theorem andBle_succ_true {a b : Nat} {k : Bool} (h : andBle (Nat.add a 1) b k = true) :
-    a < b ∧ k = true := by
-  obtain ⟨hle, hk⟩ := andBle_true h
-  rw [nb_add] at hle
-  exact ⟨by omega, hk⟩
-
-private theorem c_S2 : (100000000 : Nat) ^ 2 = 10000000000000000 := by decide
-private theorem c_S3 : (100000000 : Nat) ^ 3 = 1000000000000000000000000 := by decide
-private theorem c_2S : (2 : Nat) * 100000000 = 200000000 := by decide
-private theorem c_4S2 : (4 : Nat) * 10000000000000000 = 40000000000000000 := by decide
-private theorem c_2T0 : (2 : Nat) * 215000 = 430000 := by decide
-
-private def outerRateFast (C : DualRate) (s W z v T k : Nat) : Bool :=
-  andBle 215000 z <|
-  andBle (Nat.add v 1) s <|
-  andBle 1 T <|
-  let T2 := Nat.mul T T
-  andBle (Nat.add T2 (Nat.mul k v)) (Nat.mul k s) <|
-  Nat.ble (Nat.mul C.second 1000000000000000000000000) (Nat.mul (Nat.mul T2 W) C.d)
-
-private theorem outerRateFast_sound (C : DualRate) (s W z T k : Nat)
-    (h : outerRateFast C s W z (z - 215000) T k = true) :
-    outerRate C S T₀ s W z T k = true := by
-  unfold outerRateFast at h
-  obtain ⟨c1, h⟩ := andBle_true h
-  obtain ⟨c2, h⟩ := andBle_succ_true h
-  obtain ⟨c3, h⟩ := andBle_true h
-  obtain ⟨c4, h⟩ := andBle_true h
-  have c5 := Nat.ble_eq.mp h
-  rw [nb_add, nb_mul, nb_mul, nb_mul] at c4
-  rw [nb_mul, nb_mul, nb_mul, nb_mul] at c5
-  unfold outerRate
-  simp only [Bool.and_eq_true, Nat.ble_eq, nb_add, nb_mul, nb_sub]
-  refine ⟨⟨⟨⟨c1, ?_⟩, ?_⟩, ?_⟩, ?_⟩
-  · have h2 : z - 215000 < s := c2
-    change z - 215000 + 1 ≤ s
-    omega
-  · omega
-  · exact c4
-  · change C.second * (100000000 * 100000000 * 100000000) ≤ T * T * W * C.d
-    rw [show (100000000 : Nat) * 100000000 * 100000000 = 1000000000000000000000000 from by decide]
-    exact c5
-
-private def postBlockCost (k c2T0vS v2 c2vkS k2 c4ks l r fe ul ur vl vr : Nat) : Nat :=
-  let m := Nat.sub r l
-  let u := Nat.sub ur ul
-  let w := Nat.sub vr vl
-  let num :=
-    Nat.add (Nat.add (Nat.add (Nat.add
-      (Nat.mul (Nat.mul 200000000 fe) (Nat.add (Nat.mul c2T0vS m) (Nat.mul k u)))
-      (Nat.mul (Nat.mul m (Nat.add v2 (Nat.mul fe fe))) 10000000000000000))
-      (Nat.mul c2vkS u))
-      (Nat.mul k2 w))
-      (Nat.mul c4ks (Nat.sub (Nat.mul 100000000 u) w))
-  let den := Nat.mul 40000000000000000 fe
-  Nat.div (Nat.sub (Nat.add num den) 1) den
-
-private theorem postBlockCost_eq (s v k l r fe ul ur vl vr : Nat) :
-    postBlockCost k ((430000 + v) * 100000000) (v * v) (200000000 * v * k) (k * k) (4 * k * s)
-      l r fe ul ur vl vr =
-    postCost S T₀ s v k fe (r - l) (ur - ul) (vr - vl) := by
-  rw [postBlockCost, postCost, ceiling, quadNum, S, T₀]
-  simp only [nb_add, nb_sub, nb_mul, nb_div]
-  rw [c_S2, c_2T0, nb_pow2 v, nb_pow2 fe, nb_pow2 k, ← c_2S, ← c_4S2]
-  generalize (100000000 : Nat) = S0
-  generalize (10000000000000000 : Nat) = S2
-  generalize (430000 : Nat) = T2
-  generalize (r - l) = m
-  generalize (ur - ul) = u
-  generalize (vr - vl) = w
-  generalize (S0 * u - w) = uw
-  have hden : 4 * S2 * fe = 4 * fe * S2 := by ac_rfl
-  have h1 : 2 * S0 * fe = 2 * fe * S0 := by ac_rfl
-  have h2 : (T2 + v) * S0 * m = (T2 + v) * m * S0 := by ac_rfl
-  have h3 : 2 * S0 * v * k * u = 2 * v * k * S0 * u := by ac_rfl
-  rw [hden, h1, h2, h3]
-
-private theorem coarseCost_diag_post (s v T k : Nat) (P Xf U V : Nat → Nat) (l fe : Nat) :
-    coarseCost S T₀ s v T k P Xf U V l l 3 fe = 0 := by
-  rw [coarseCost, if_neg (by decide : (3 : Nat) ≠ 0), if_neg (by decide : ¬(3 ≤ 2))]
-  rw [postCost, ceiling, quadNum, diff, diff, S, T₀]
-  rw [Nat.sub_self l, Nat.sub_self (U l), Nat.sub_self (V l), c_S2, c_2T0]
-  generalize (100000000 : Nat) = S0
-  generalize (10000000000000000 : Nat) = S2
-  generalize (430000 : Nat) = T2
-  have hnum : 2 * fe * S0 * ((T2 + v) * 0 * S0 + k * 0) +
-      0 * (v ^ 2 + fe ^ 2) * S2 + 2 * v * k * S0 * 0 +
-      k ^ 2 * 0 + 4 * k * s * (S0 * 0 - 0) = 0 := by
-    simp only [Nat.mul_zero, Nat.zero_mul, Nat.add_zero, Nat.sub_zero]
-  rw [hnum, Nat.zero_add]
-  cases hd : 4 * fe * S2 with
-  | zero => rfl
-  | succ d => exact Nat.div_eq_of_lt (Nat.lt_succ_self d)
-
-private def pivotChain (s k sS2 kvS2 c2T0vS v2 c2vkS k2 c4ks base_l span twoN denP p sh : Nat)
-    (R U V : Nat → Nat) (cont : Nat → Nat → Bool) : Nat → Nat → Nat → Nat → Nat → Nat → Bool
-  | 0, _, l, _, _, acc => cont l acc
-  | rem + 1, a1, l, ul, vl, acc =>
-    fNB (Nat.add base_l (Nat.div (Nat.mul (Nat.mul span a1) (Nat.add twoN a1)) denP)) fun r =>
-    match Nat.beq l r with
-    | true =>
-      pivotChain s k sS2 kvS2 c2T0vS v2 c2vkS k2 c4ks base_l span twoN denP p (Nat.add sh 9) R U V cont rem (Nat.add a1 1) r ul vl acc
-    | false =>
-      andBle (Nat.add l 1) r <|
-      andBle r 8192 <|
-      fNB (Nat.mod (Nat.shiftRight p sh) 512) fun q0 =>
-      andBle 1 q0 <|
-      fNB (Nat.sub (R r) (R (Nat.sub r 1))) fun rw =>
-      andBle (Nat.add sS2 (Nat.mul k (Nat.mul rw rw))) kvS2 <|
-      fNB (U r) fun ur =>
-      fNB (V r) fun vr =>
-      fNB (Nat.add acc (postBlockCost k c2T0vS v2 c2vkS k2 c4ks l r (Nat.mul 100000 q0) ul ur vl vr)) fun acc1 =>
-      pivotChain s k sS2 kvS2 c2T0vS v2 c2vkS k2 c4ks base_l span twoN denP p (Nat.add sh 9) R U V cont rem (Nat.add a1 1) r ur vr acc1
-
-private def blockOK (s v k pk : Nat) (R : Nat → Nat) (i : Nat) : Bool :=
-  let l := Blocks.edge pk i
-  let r := Blocks.edge pk (i + 1)
-  decide (l = r) || (decide (l < r ∧ r ≤ 8192) && coarseTest S s v k R l r (Blocks.kind pk i) (Blocks.fee pk i))
-
-private def blockCost (s v T k pk : Nat) (P Xf U V : Nat → Nat) (i : Nat) : Nat :=
-  coarseCost S T₀ s v T k P Xf U V (Blocks.edge pk i) (Blocks.edge pk (i + 1)) (Blocks.kind pk i) (Blocks.fee pk i)
-
-private theorem postOK_from_le (s v k : Nat) (R : Nat → Nat) (r q0 : Nat)
-    (hq : 1 ≤ q0) (hr : 1 ≤ r)
-    (hle : Nat.add (s * 10000000000000000) (Nat.mul k (Nat.mul (Nat.sub (R r) (R (Nat.sub r 1))) (Nat.sub (R r) (R (Nat.sub r 1))))) ≤
-          (k + v) * 10000000000000000) :
-    postOK S s v k (cell R (r - 1)) (100000 * q0) = true := by
-  rw [nb_add, nb_mul, nb_mul, nb_sub, nb_sub] at hle
-  unfold postOK cell diff S
-  have hrr : r - 1 + 1 = r := by omega
-  rw [hrr, c_S2, nb_pow2]
-  refine decide_eq_true ⟨by omega, ?_⟩
-  rw [Nat.add_mul] at hle
-  exact hle
-
-private theorem preOK_from_le (s v k : Nat) (R : Nat → Nat) (l : Nat)
-    (hle : (k + v) * 10000000000000000 ≤
-          Nat.add (s * 10000000000000000) (Nat.mul k (Nat.mul (Nat.sub (R (Nat.add l 1)) (R l)) (Nat.sub (R (Nat.add l 1)) (R l))))) :
-    preOK S s v k (cell R l) = true := by
-  rw [nb_add, nb_mul, nb_mul, nb_sub, nb_add] at hle
-  unfold preOK cell diff S
-  rw [c_S2, nb_pow2]
-  refine decide_eq_true ?_
-  rw [Nat.add_mul] at hle
-  exact hle
-
-private theorem pivotChain_sound
-    (s v T k base_l span twoN denP pk : Nat) (R P Xf U V : Nat → Nat)
-    (cont : Nat → Nat → Bool) :
-    ∀ rem idx0 sh0 a0 l ul vl acc,
-      (∀ j < rem, Blocks.edge pk (idx0 + j + 1) = base_l + span * (a0 + j) * (twoN + (a0 + j)) / denP) →
-      (∀ j < rem, Blocks.kind pk (idx0 + j) = 3) →
-      (∀ j < rem, Blocks.fee pk (idx0 + j) = 100000 * ((pk >>> (sh0 + 9 * j)) % 512)) →
-      l = Blocks.edge pk idx0 → ul = U l → vl = V l →
-      pivotChain s k (s * 10000000000000000) ((k + v) * 10000000000000000)
-        ((430000 + v) * 100000000) (v * v) (200000000 * v * k) (k * k) (4 * k * s)
-        base_l span twoN denP pk sh0 R U V cont rem a0 l ul vl acc = true →
-      (∀ j < rem, blockOK s v k pk R (idx0 + j) = true) ∧
-      cont (Blocks.edge pk (idx0 + rem)) (acc + ∑ j ∈ Finset.range rem, blockCost s v T k pk P Xf U V (idx0 + j)) = true
-  | 0, idx0, sh0, a0, l, ul, vl, acc, _, _, _, hl, _, _, h => by
-    rw [pivotChain] at h
-    refine ⟨fun _ hj => absurd hj (Nat.not_lt_zero _), ?_⟩
-    rw [Finset.range_zero, Finset.sum_empty, Nat.add_zero, Nat.add_zero, ← hl]
-    exact h
-  | rem + 1, idx0, sh0, a0, l, ul, vl, acc, hE, hK, hF, hl, hul, hvl, h => by
-    rw [pivotChain, fNB_eq] at h
-    have hr_eq : Nat.add base_l (Nat.div (Nat.mul (Nat.mul span a0) (Nat.add twoN a0)) denP) =
-        Blocks.edge pk (idx0 + 1) := by
-      have := hE 0 (Nat.zero_lt_succ rem)
-      rw [Nat.add_zero, Nat.add_zero] at this
-      exact this.symm
-    rw [hr_eq] at h
-    have hk0 : Blocks.kind pk idx0 = 3 := by
-      have := hK 0 (Nat.zero_lt_succ rem); rwa [Nat.add_zero] at this
-    have hf0 : Blocks.fee pk idx0 = 100000 * ((pk >>> sh0) % 512) := by
-      have := hF 0 (Nat.zero_lt_succ rem); rwa [Nat.mul_zero, Nat.add_zero, Nat.add_zero] at this
-    have hE' : ∀ j < rem, Blocks.edge pk ((idx0 + 1) + j + 1) = base_l + span * ((a0 + 1) + j) * (twoN + ((a0 + 1) + j)) / denP := by
-      intro j hj
-      have := hE (j + 1) (Nat.succ_lt_succ hj)
-      rw [show idx0 + (j + 1) + 1 = (idx0 + 1) + j + 1 by omega,
-          show a0 + (j + 1) = (a0 + 1) + j by omega] at this
-      exact this
-    have hK' : ∀ j < rem, Blocks.kind pk ((idx0 + 1) + j) = 3 := by
-      intro j hj
-      have := hK (j + 1) (Nat.succ_lt_succ hj)
-      rw [show idx0 + (j + 1) = (idx0 + 1) + j by omega] at this
-      exact this
-    have hF' : ∀ j < rem, Blocks.fee pk ((idx0 + 1) + j) = 100000 * ((pk >>> ((sh0 + 9) + 9 * j)) % 512) := by
-      intro j hj
-      have := hF (j + 1) (Nat.succ_lt_succ hj)
-      rw [show idx0 + (j + 1) = (idx0 + 1) + j by omega,
-          show sh0 + 9 * (j + 1) = (sh0 + 9) + 9 * j by omega] at this
-      exact this
-    cases heq : Nat.beq l (Blocks.edge pk (idx0 + 1)) with
-    | true =>
-      rw [heq] at h
-      have hlr : l = Blocks.edge pk (idx0 + 1) := beq_true_eq heq
-      have hok0 : blockOK s v k pk R idx0 = true := by
-        unfold blockOK; dsimp only
-        rw [← hl, decide_eq_true hlr, Bool.true_or]
-      have hcost0 : blockCost s v T k pk P Xf U V idx0 = 0 := by
-        unfold blockCost
-        rw [← hl, ← hlr, hk0]
-        exact coarseCost_diag_post s v T k P Xf U V l _
-      have ⟨hokR, hcont⟩ := pivotChain_sound s v T k base_l span twoN denP pk R P Xf U V cont
-        rem (idx0 + 1) (sh0 + 9) (a0 + 1) (Blocks.edge pk (idx0 + 1)) ul vl acc
-        hE' hK' hF' rfl (hlr ▸ hul) (hlr ▸ hvl) h
-      refine ⟨?_, ?_⟩
-      · intro j hj
-        cases j with
-        | zero => rw [Nat.add_zero]; exact hok0
-        | succ j =>
-          rw [show idx0 + (j + 1) = (idx0 + 1) + j by omega]
-          exact hokR j (Nat.lt_of_succ_lt_succ hj)
-      · rw [Finset.sum_range_succ', Nat.add_zero idx0, hcost0, Nat.add_zero]
-        rw [show idx0 + (rem + 1) = (idx0 + 1) + rem by omega]
-        have hs : ∑ j ∈ Finset.range rem, blockCost s v T k pk P Xf U V (idx0 + (j + 1)) =
-            ∑ j ∈ Finset.range rem, blockCost s v T k pk P Xf U V ((idx0 + 1) + j) :=
-          Finset.sum_congr rfl fun j _ => by rw [show idx0 + (j + 1) = (idx0 + 1) + j by omega]
-        rw [hs]; exact hcont
-    | false =>
-      rw [heq] at h
-      obtain ⟨hlt', h⟩ := andBle_succ_true h
-      obtain ⟨hle', h⟩ := andBle_true h
-      rw [fNB_eq] at h
-      obtain ⟨hq', h⟩ := andBle_true h
-      rw [fNB_eq] at h
-      obtain ⟨hok, h⟩ := andBle_true h
-      rw [fNB_eq, fNB_eq, fNB_eq] at h
-      have hok0 : blockOK s v k pk R idx0 = true := by
-        unfold blockOK; dsimp only
-        rw [← hl, hk0, hf0, Bool.or_eq_true]; right; rw [Bool.and_eq_true]
-        refine ⟨decide_eq_true ⟨hlt', hle'⟩, ?_⟩
-        rw [coarseTest, if_neg (by decide : (3 : Nat) ≠ 0), if_neg (by decide : ¬(3 ≤ 2))]
-        exact postOK_from_le s v k R (Blocks.edge pk (idx0 + 1)) _ hq' (by omega) hok
-      have hcost0 : postBlockCost k ((430000 + v) * 100000000) (v * v) (200000000 * v * k) (k * k) (4 * k * s)
-          l (Blocks.edge pk (idx0 + 1)) (Nat.mul 100000 (Nat.mod (Nat.shiftRight pk sh0) 512)) ul (U (Blocks.edge pk (idx0 + 1))) vl (V (Blocks.edge pk (idx0 + 1))) =
-          blockCost s v T k pk P Xf U V idx0 := by
-        unfold blockCost
-        rw [coarseCost, ← hl, hk0, hf0, hul, hvl, if_neg (by decide : (3 : Nat) ≠ 0), if_neg (by decide : ¬(3 ≤ 2))]
-        exact postBlockCost_eq s v k l (Blocks.edge pk (idx0 + 1)) _ (U l) (U (Blocks.edge pk (idx0 + 1))) (V l) (V (Blocks.edge pk (idx0 + 1)))
-      rw [hcost0] at h
-      have ⟨hokR, hcont⟩ := pivotChain_sound s v T k base_l span twoN denP pk R P Xf U V cont
-        rem (idx0 + 1) (sh0 + 9) (a0 + 1) (Blocks.edge pk (idx0 + 1))
-        (U (Blocks.edge pk (idx0 + 1))) (V (Blocks.edge pk (idx0 + 1)))
-        (acc + blockCost s v T k pk P Xf U V idx0)
-        hE' hK' hF' rfl rfl rfl h
-      refine ⟨?_, ?_⟩
-      · intro j hj
-        cases j with
-        | zero => rw [Nat.add_zero]; exact hok0
-        | succ j =>
-          rw [show idx0 + (j + 1) = (idx0 + 1) + j by omega]
-          exact hokR j (Nat.lt_of_succ_lt_succ hj)
-      · rw [Finset.sum_range_succ', Nat.add_zero idx0]
-        rw [show idx0 + (rem + 1) = (idx0 + 1) + rem by omega]
-        have hs : ∑ x ∈ Finset.range rem, blockCost s v T k pk P Xf U V (idx0 + (x + 1)) =
-            ∑ x ∈ Finset.range rem, blockCost s v T k pk P Xf U V ((idx0 + 1) + x) :=
-          Finset.sum_congr rfl fun x _ => by rw [show idx0 + (x + 1) = (idx0 + 1) + x by omega]
-        rw [hs, show acc + (∑ x ∈ Finset.range rem, blockCost s v T k pk P Xf U V ((idx0 + 1) + x) +
-            blockCost s v T k pk P Xf U V idx0) =
-          (acc + blockCost s v T k pk P Xf U V idx0) +
-            ∑ x ∈ Finset.range rem, blockCost s v T k pk P Xf U V ((idx0 + 1) + x) by omega]
-        exact hcont
-
-private def tailOK (s k sS2 kvS2 l r kd q0 : Nat) (R : Nat → Nat) : Bool :=
-  match Nat.beq l r with
-  | true => true
-  | false =>
-    andBle (Nat.add l 1) r <|
-    andBle r 8192 <|
-    match Nat.beq kd 0 with
-    | true => true
-    | false =>
-      match Nat.ble kd 2 with
-      | true =>
-        fNB (Nat.sub (R (Nat.add l 1)) (R l)) fun rw =>
-        Nat.ble kvS2 (Nat.add sS2 (Nat.mul k (Nat.mul rw rw)))
-      | false =>
-        andBle 1 q0 <|
-        fNB (Nat.sub (R r) (R (Nat.sub r 1))) fun rw =>
-        Nat.ble (Nat.add sS2 (Nat.mul k (Nat.mul rw rw))) kvS2
-
-private def tailCost (v T k c2T0vS v2 c2vkS k2 c4ks s l r kd q0 : Nat) (P Xf U V : Nat → Nat) : Nat :=
-  match Nat.beq kd 0 with
-  | true => Nat.sub (Xf r) (Xf l)
-  | false =>
-    let m := Nat.sub r l
-    match Nat.ble kd 2 with
-    | true =>
-      match Nat.beq kd 1 with
-      | true =>
-        let y := Nat.sub (P r) (P l)
-        Nat.div (Nat.add (Nat.add (Nat.mul (Nat.mul m (Nat.add 215000 v)) 100000000) (Nat.mul T y)) 99999999) 100000000
-      | false => Nat.mul m (Nat.add 215000 s)
-    | false =>
-      fNN (U l) fun ul => fNN (U r) fun ur => fNN (V l) fun vl => fNN (V r) fun vr =>
-      postBlockCost k c2T0vS v2 c2vkS k2 c4ks l r (Nat.mul 100000 q0) ul ur vl vr
-
-private def tailBlock (s v T k sS2 kvS2 c2T0vS v2 c2vkS k2 c4ks l r kd q0 : Nat)
-    (R P Xf U V : Nat → Nat) (acc : Nat) (cont : Nat → Bool) : Bool :=
-  match tailOK s k sS2 kvS2 l r kd q0 R with
-  | false => false
-  | true => fNB (Nat.add acc (tailCost v T k c2T0vS v2 c2vkS k2 c4ks s l r kd q0 P Xf U V)) cont
-
-private theorem tailOK_sound (s v k pk idx l r kd q0 : Nat) (R : Nat → Nat)
-    (hl : l = Blocks.edge pk idx) (hr : r = Blocks.edge pk (idx + 1))
-    (hkd : kd = Blocks.kind pk idx) (hfe : 100000 * q0 = Blocks.fee pk idx)
-    (h : tailOK s k (s * 10000000000000000) ((k + v) * 10000000000000000) l r kd q0 R = true) :
-    blockOK s v k pk R idx = true := by
-  rw [tailOK] at h
-  cases heq : Nat.beq l r with
-  | true =>
-    unfold blockOK; dsimp only; rw [← hl, ← hr, decide_eq_true (beq_true_eq heq), Bool.true_or]
-  | false =>
-    rw [heq] at h
-    obtain ⟨hlt', h⟩ := andBle_succ_true h
-    obtain ⟨hle', h⟩ := andBle_true h
-    unfold blockOK coarseTest; dsimp only
-    rw [← hl, ← hr, ← hkd, ← hfe, Bool.or_eq_true]; right; rw [Bool.and_eq_true]
-    refine ⟨decide_eq_true ⟨hlt', hle'⟩, ?_⟩
-    cases h0 : Nat.beq kd 0 with
-    | true => rw [beq_true_eq h0, if_pos rfl]
-    | false =>
-      rw [h0] at h
-      rw [if_neg (beq_false_ne h0)]
-      cases h2 : Nat.ble kd 2 with
-      | true =>
-        rw [h2, fNB_eq] at h
-        rw [if_pos (ble_true_le h2), preOK_from_le s v k R l (Nat.ble_eq.mp h)]
-      | false =>
-        rw [h2] at h
-        obtain ⟨hq', h⟩ := andBle_true h
-        rw [fNB_eq] at h
-        have hk2 : ¬(kd ≤ 2) := by have := ble_false_gt h2; omega
-        rw [if_neg hk2, postOK_from_le s v k R r q0 hq' (by omega) (Nat.ble_eq.mp h)]
-
-private theorem tailCost_eq (s v T k pk idx l r kd q0 : Nat) (P Xf U V : Nat → Nat)
-    (hl : l = Blocks.edge pk idx) (hr : r = Blocks.edge pk (idx + 1))
-    (hkd : kd = Blocks.kind pk idx) (hfe : 100000 * q0 = Blocks.fee pk idx) :
-    tailCost v T k ((430000 + v) * 100000000) (v * v) (200000000 * v * k) (k * k) (4 * k * s) s l r kd q0 P Xf U V =
-    blockCost s v T k pk P Xf U V idx := by
-  rw [tailCost, blockCost, coarseCost, ← hl, ← hr, ← hkd, ← hfe]
-  cases h0 : Nat.beq kd 0 with
-  | true => rw [beq_true_eq h0, if_pos rfl]; rfl
-  | false =>
-    rw [if_neg (beq_false_ne h0)]
-    cases h2 : Nat.ble kd 2 with
-    | true =>
-      rw [if_pos (ble_true_le h2)]
-      cases h1 : Nat.beq kd 1 with
-      | true =>
-        rw [beq_true_eq h1, if_pos rfl]
-        rw [endCost, diff, S, T₀]
-        simp only [nb_add, nb_sub, nb_mul, nb_div]
-      | false => rw [if_neg (beq_false_ne h1)]; rfl
-    | false =>
-      have hk2 : ¬(kd ≤ 2) := by have := ble_false_gt h2; omega
-      rw [if_neg hk2, fNN_eq, fNN_eq, fNN_eq, fNN_eq]
-      exact postBlockCost_eq s v k l r (100000 * q0) (U l) (U r) (V l) (V r)
-
-private theorem tailBlock_sound
-    (s v T k pk idx l r kd q0 : Nat) (R P Xf U V : Nat → Nat) (acc : Nat) (cont : Nat → Bool)
-    (hl : l = Blocks.edge pk idx) (hr : r = Blocks.edge pk (idx + 1))
-    (hkd : kd = Blocks.kind pk idx) (hfe : 100000 * q0 = Blocks.fee pk idx)
-    (h : tailBlock s v T k (s * 10000000000000000) ((k + v) * 10000000000000000)
-          ((430000 + v) * 100000000) (v * v) (200000000 * v * k) (k * k) (4 * k * s)
-          l r kd q0 R P Xf U V acc cont = true) :
-    blockOK s v k pk R idx = true ∧ cont (acc + blockCost s v T k pk P Xf U V idx) = true := by
-  rw [tailBlock] at h
-  cases hok : tailOK s k (s * 10000000000000000) ((k + v) * 10000000000000000) l r kd q0 R with
-  | false => rw [hok] at h; exact Bool.noConfusion h
-  | true =>
-    rw [hok, fNB_eq] at h
-    rw [tailCost_eq s v T k pk idx l r kd q0 P Xf U V hl hr hkd hfe] at h
-    exact ⟨tailOK_sound s v k pk idx l r kd q0 R hl hr hkd hfe hok, h⟩
-
-private def doMainFast (s v T k sS2 kvS2 c2T0vS v2 c2vkS k2 c4ks l0 h0 f56 f142 f156 pk limit : Nat)
-    (R P Xf U V : Nat → Nat) (startEdge startAcc : Nat) : Bool :=
-  andBle startEdge l0 <|
-  andBle l0 8192 <|
-  fNB (Nat.add startAcc (Nat.sub (Xf l0) (Xf startEdge))) fun acc0 =>
-  fNB (U l0) fun ul0 =>
-  fNB (V l0) fun vl0 =>
-  pivotChain s k sS2 kvS2 c2T0vS v2 c2vkS k2 c4ks l0 (Nat.sub h0 l0) 16 192 pk 70 R U V
-    (fun e8 acc8 =>
-      andBle e8 f56 <|
-      andBle f56 8192 <|
-      fNB (Nat.add acc8 (Nat.sub (Xf f56) (Xf e8))) fun acc9 =>
-      tailBlock s v T k sS2 kvS2 c2T0vS v2 c2vkS k2 c4ks f56 f142 (Nat.mod (Nat.shiftRight pk 170) 4) (Nat.mod (Nat.shiftRight pk 151) 512) R P Xf U V acc9 fun acc10 =>
-      tailBlock s v T k sS2 kvS2 c2T0vS v2 c2vkS k2 c4ks f142 f156 (Nat.mod (Nat.shiftRight pk 172) 4) (Nat.mod (Nat.shiftRight pk 160) 512) R P Xf U V acc10 fun acc11 =>
-      tailBlock s v T k sS2 kvS2 c2T0vS v2 c2vkS k2 c4ks f156 8192 (Nat.mod (Nat.shiftRight pk 174) 4) (Nat.mod (Nat.shiftRight pk 169) 512) R P Xf U V acc11 fun acc12 =>
-      Nat.ble (Nat.add acc12 1) limit)
-    8 1 l0 ul0 vl0 acc0
-
-private def chargeOuterFast (C : DualRate) (s M z w pk : Nat) (R P Xf U V : Nat → Nat) : Bool :=
-  fNB pk fun pk =>
-  fNB (Nat.mod pk 268435456) fun T =>
-  fNB (Nat.sub z 215000) fun v =>
-  fNB (Nat.sub s v) fun d =>
-  fNB (Nat.div (Nat.sub (Nat.add (Nat.mul T T) d) 1) d) fun k =>
-  match outerRateFast C s w z v T k with
-  | false => false
-  | true =>
-    fNB (Nat.mod (Nat.shiftRight pk 28) 16384) fun l0 =>
-    fNB (Nat.mod (Nat.shiftRight pk 42) 16384) fun h0 =>
-    fNB (Nat.mod (Nat.shiftRight pk 56) 16384) fun f56 =>
-    fNB (Nat.mod (Nat.shiftRight pk 142) 16384) fun f142 =>
-    fNB (Nat.mod (Nat.shiftRight pk 156) 16384) fun f156 =>
-    fNB (Nat.mul s 10000000000000000) fun sS2 =>
-    fNB (Nat.mul (Nat.add k v) 10000000000000000) fun kvS2 =>
-    fNB (Nat.mul (Nat.add 430000 v) 100000000) fun c2T0vS =>
-    fNB (Nat.mul v v) fun v2 =>
-    fNB (Nat.mul (Nat.mul 200000000 v) k) fun c2vkS =>
-    fNB (Nat.mul k k) fun k2 =>
-    fNB (Nat.mul (Nat.mul 4 k) s) fun c4ks =>
-    let limit := Nat.mul 8192 M
-    match Nat.beq (Nat.shiftRight pk 180) 0 with
-    | true =>
-      doMainFast s v T k sS2 kvS2 c2T0vS v2 c2vkS k2 c4ks l0 h0 f56 f142 f156 pk limit R P Xf U V 0 0
-    | false =>
-      fNB (Nat.mod (Nat.shiftRight pk 180) 16384) fun f180 =>
-      fNB (U 0) fun u0 =>
-      fNB (V 0) fun v0 =>
-      pivotChain s k sS2 kvS2 c2T0vS v2 c2vkS k2 c4ks 0 f180 32 768 pk 194 R U V
-        (doMainFast s v T k sS2 kvS2 c2T0vS v2 c2vkS k2 c4ks l0 h0 f56 f142 f156 pk limit R P Xf U V)
-        16 1 0 u0 v0 0
-
-private theorem block0_sound (s v T k pk : Nat) (R P Xf U V : Nat → Nat) (idx l r : Nat)
-    (hl : l = Blocks.edge pk idx) (hr : r = Blocks.edge pk (idx + 1)) (hk : Blocks.kind pk idx = 0)
-    (hle1 : l ≤ r) (hle2 : r ≤ 8192) :
-    blockOK s v k pk R idx = true ∧ Xf r - Xf l = blockCost s v T k pk P Xf U V idx := by
-  constructor
-  · unfold blockOK coarseTest; dsimp only
-    rw [← hl, ← hr, hk, if_pos rfl]
-    rcases Nat.eq_or_lt_of_le hle1 with rfl | hlt
-    · rw [decide_eq_true rfl, Bool.true_or]
-    · rw [Bool.or_eq_true]; right; rw [Bool.and_eq_true]; exact ⟨decide_eq_true ⟨hlt, hle2⟩, rfl⟩
-  · unfold blockCost coarseCost diff
-    rw [← hl, ← hr, hk, if_pos rfl]
-
-private theorem doMainFast_sound (s M v T k pk : Nat) (R P Xf U V : Nat → Nat) (t startEdge startAcc : Nat)
-    (ht : Blocks.extra pk = t)
-    (hsE : startEdge = Blocks.edge pk t)
-    (h : doMainFast s v T k (s * 10000000000000000) ((k + v) * 10000000000000000)
-          ((430000 + v) * 100000000) (v * v) (200000000 * v * k) (k * k) (4 * k * s)
-          ((pk >>> 28) % 16384) ((pk >>> 42) % 16384) ((pk >>> 56) % 16384)
-          ((pk >>> 142) % 16384) ((pk >>> 156) % 16384) pk (8192 * M) R P Xf U V startEdge startAcc = true) :
-    (∀ j < 13, blockOK s v k pk R (t + j) = true) ∧
-    startAcc + ∑ j ∈ Finset.range 13, blockCost s v T k pk P Xf U V (t + j) < 8192 * M := by
-  rw [doMainFast] at h
-  have he1 : Blocks.edge pk (t + 1) = (pk >>> 28) % 16384 := by
-    unfold Blocks.edge Blocks.pivot field; rw [ht]
-    simp only [show t + 1 ≠ 0 by omega, ↓reduceIte, show ¬(t + 1 ≤ t) by omega,
-               show t + 1 - t = 1 by omega, show (1 : Nat) ≤ 9 by decide, Nat.sub_self,
-               Nat.mul_zero, Nat.zero_mul, Nat.zero_div, Nat.add_zero]; rfl
-  have he10 : Blocks.edge pk (t + 10) = (pk >>> 56) % 16384 := by
-    unfold Blocks.edge field; rw [ht]
-    simp only [show t + 10 ≠ 0 by omega, ↓reduceIte, show ¬(t + 10 ≤ t) by omega,
-               show t + 10 - t = 10 by omega, show ¬(10 ≤ 9) by decide]; rfl
-  have he11 : Blocks.edge pk (t + 11) = (pk >>> 142) % 16384 := by
-    unfold Blocks.edge field; rw [ht]
-    simp only [show t + 11 ≠ 0 by omega, ↓reduceIte, show ¬(t + 11 ≤ t) by omega,
-               show t + 11 - t = 11 by omega, show ¬(11 ≤ 9) by decide, show (11 : Nat) ≠ 10 by decide,
-               show (11 : Nat) < 13 by decide, Nat.sub_self, Nat.mul_zero, Nat.add_zero]; rfl
-  have he12 : Blocks.edge pk (t + 12) = (pk >>> 156) % 16384 := by
-    unfold Blocks.edge field; rw [ht]
-    simp only [show t + 12 ≠ 0 by omega, ↓reduceIte, show ¬(t + 12 ≤ t) by omega,
-               show t + 12 - t = 12 by omega, show ¬(12 ≤ 9) by decide, show (12 : Nat) ≠ 10 by decide,
-               show (12 : Nat) < 13 by decide]; rfl
-  have he13 : Blocks.edge pk (t + 13) = 8192 := by
-    unfold Blocks.edge; rw [ht]
-    simp only [show t + 13 ≠ 0 by omega, ↓reduceIte, show ¬(t + 13 ≤ t) by omega,
-               show t + 13 - t = 13 by omega, show ¬(13 ≤ 9) by decide, show (13 : Nat) ≠ 10 by decide,
-               show ¬(13 < 13) by decide]
-  have hk0 : Blocks.kind pk t = 0 := by
-    unfold Blocks.kind; rw [ht]; simp only [Nat.lt_irrefl, ↓reduceIte, Nat.sub_self, true_or]
-  have hk9 : Blocks.kind pk (t + 9) = 0 := by
-    unfold Blocks.kind; rw [ht]; simp only [show ¬(t + 9 < t) by omega, ↓reduceIte, show t + 9 - t = 9 by omega, or_true]
-  have hk10 : Blocks.kind pk (t + 10) = (pk >>> 170) % 4 := by
-    unfold Blocks.kind field; rw [ht]
-    simp only [show ¬(t + 10 < t) by omega, ↓reduceIte, show t + 10 - t = 10 by omega,
-               show ¬(10 = 0 ∨ 10 = 9) by decide, show ¬(10 < 9) by decide, Nat.sub_self, Nat.mul_zero, Nat.add_zero]; rfl
-  have hk11 : Blocks.kind pk (t + 11) = (pk >>> 172) % 4 := by
-    unfold Blocks.kind field; rw [ht]
-    simp only [show ¬(t + 11 < t) by omega, ↓reduceIte, show t + 11 - t = 11 by omega,
-               show ¬(11 = 0 ∨ 11 = 9) by decide, show ¬(11 < 9) by decide]; rfl
-  have hk12 : Blocks.kind pk (t + 12) = (pk >>> 174) % 4 := by
-    unfold Blocks.kind field; rw [ht]
-    simp only [show ¬(t + 12 < t) by omega, ↓reduceIte, show t + 12 - t = 12 by omega,
-               show ¬(12 = 0 ∨ 12 = 9) by decide, show ¬(12 < 9) by decide]; rfl
-  have hf10 : Blocks.fee pk (t + 10) = 100000 * ((pk >>> 151) % 512) := by
-    unfold Blocks.fee field; rw [ht]
-    simp only [show ¬(t + 10 < t) by omega, ↓reduceIte, show t + 10 - t - 1 = 9 by omega]; rfl
-  have hf11 : Blocks.fee pk (t + 11) = 100000 * ((pk >>> 160) % 512) := by
-    unfold Blocks.fee field; rw [ht]
-    simp only [show ¬(t + 11 < t) by omega, ↓reduceIte, show t + 11 - t - 1 = 10 by omega]; rfl
-  have hf12 : Blocks.fee pk (t + 12) = 100000 * ((pk >>> 169) % 512) := by
-    unfold Blocks.fee field; rw [ht]
-    simp only [show ¬(t + 12 < t) by omega, ↓reduceIte, show t + 12 - t - 1 = 11 by omega]; rfl
-  obtain ⟨hb1, h⟩ := andBle_true h
-  obtain ⟨hb2, h⟩ := andBle_true h
-  rw [fNB_eq, fNB_eq, fNB_eq] at h
-  have ⟨hok0, hc0⟩ := block0_sound s v T k pk R P Xf U V t startEdge ((pk >>> 28) % 16384)
-    hsE he1.symm hk0 hb1 hb2
-  have hEp : ∀ j < 8, Blocks.edge pk ((t + 1) + j + 1) =
-      (pk >>> 28) % 16384 + ((pk >>> 42) % 16384 - (pk >>> 28) % 16384) * (1 + j) * (16 + (1 + j)) / 192 := by
-    intro j hj
-    unfold Blocks.edge Blocks.pivot field; rw [ht]
-    simp only [show (t + 1) + j + 1 ≠ 0 by omega, ↓reduceIte, show ¬((t + 1) + j + 1 ≤ t) by omega,
-               show (t + 1) + j + 1 - t = j + 2 by omega, show j + 2 ≤ 9 by omega,
-               show j + 2 - 1 = 1 + j by omega]; rfl
-  have hKp : ∀ j < 8, Blocks.kind pk ((t + 1) + j) = 3 := by
-    intro j hj
-    unfold Blocks.kind; rw [ht]
-    simp only [show ¬((t + 1) + j < t) by omega, ↓reduceIte,
-               show (t + 1) + j - t = j + 1 by omega, show ¬(j + 1 = 0 ∨ j + 1 = 9) by omega,
-               show j + 1 < 9 by omega]
-  have hFp : ∀ j < 8, Blocks.fee pk ((t + 1) + j) = 100000 * ((pk >>> (70 + 9 * j)) % 512) := by
-    intro j hj
-    unfold Blocks.fee field; rw [ht]
-    simp only [show ¬((t + 1) + j < t) by omega, ↓reduceIte,
-               show (t + 1) + j - t - 1 = j by omega]; rfl
-  have ⟨hokP, hcont⟩ := pivotChain_sound s v T k ((pk >>> 28) % 16384)
-    ((pk >>> 42) % 16384 - (pk >>> 28) % 16384) 16 192 pk R P Xf U V _
-    8 (t + 1) 70 1 ((pk >>> 28) % 16384) (U ((pk >>> 28) % 16384)) (V ((pk >>> 28) % 16384))
-    (startAcc + (Xf ((pk >>> 28) % 16384) - Xf startEdge))
-    hEp hKp hFp he1.symm rfl rfl h
-  rw [show (t + 1) + 8 = t + 9 by omega] at hcont
-  obtain ⟨hb9a, hcont⟩ := andBle_true hcont
-  obtain ⟨hb9b, hcont⟩ := andBle_true hcont
-  rw [fNB_eq] at hcont
-  have ⟨hok9, hc9⟩ := block0_sound s v T k pk R P Xf U V (t + 9) (Blocks.edge pk (t + 9))
-    ((pk >>> 56) % 16384) rfl (by rw [show t + 9 + 1 = t + 10 by omega]; exact he10.symm) hk9 hb9a hb9b
-  have ⟨hok10, hcont10⟩ := tailBlock_sound s v T k pk (t + 10) _ _ _ _ R P Xf U V _ _
-    he10.symm (by rw [show t + 10 + 1 = t + 11 by omega]; exact he11.symm) hk10.symm hf10.symm hcont
-  have ⟨hok11, hcont11⟩ := tailBlock_sound s v T k pk (t + 11) _ _ _ _ R P Xf U V _ _
-    he11.symm (by rw [show t + 11 + 1 = t + 12 by omega]; exact he12.symm) hk11.symm hf11.symm hcont10
-  have ⟨hok12, hcont12⟩ := tailBlock_sound s v T k pk (t + 12) _ _ _ _ R P Xf U V _ _
-    he12.symm (by rw [show t + 12 + 1 = t + 13 by omega]; exact he13.symm) hk12.symm hf12.symm hcont11
-  have hlt := ble_succ_lt hcont12
-  simp only [nb_add, nb_sub] at hlt
-  rw [hc0, hc9] at hlt
-  refine ⟨?_, ?_⟩
-  · intro j hj
-    rcases (show j = 0 ∨ (1 ≤ j ∧ j ≤ 8) ∨ j = 9 ∨ j = 10 ∨ j = 11 ∨ j = 12 by omega) with
-      rfl | ⟨hj1, hj8⟩ | rfl | rfl | rfl | rfl
-    · rw [Nat.add_zero]; exact hok0
-    · have := hokP (j - 1) (by omega); rwa [show t + 1 + (j - 1) = t + j by omega] at this
-    · exact hok9
-    · exact hok10
-    · exact hok11
-    · exact hok12
-  · have hsum13 : ∑ j ∈ Finset.range 13, blockCost s v T k pk P Xf U V (t + j) =
-        blockCost s v T k pk P Xf U V t +
-        (∑ j ∈ Finset.range 8, blockCost s v T k pk P Xf U V ((t + 1) + j)) +
-        blockCost s v T k pk P Xf U V (t + 9) +
-        blockCost s v T k pk P Xf U V (t + 10) +
-        blockCost s v T k pk P Xf U V (t + 11) +
-        blockCost s v T k pk P Xf U V (t + 12) := by
-      rw [show (13 : Nat) = 12 + 1 by rfl, Finset.sum_range_succ,
-          show (12 : Nat) = 11 + 1 by rfl, Finset.sum_range_succ,
-          show (11 : Nat) = 10 + 1 by rfl, Finset.sum_range_succ,
-          show (10 : Nat) = 9 + 1 by rfl, Finset.sum_range_succ,
-          show (9 : Nat) = 8 + 1 by rfl, Finset.sum_range_succ', Nat.add_zero]
-      have hs8 : ∑ j ∈ Finset.range 8, blockCost s v T k pk P Xf U V (t + (j + 1)) =
-          ∑ j ∈ Finset.range 8, blockCost s v T k pk P Xf U V ((t + 1) + j) :=
-        Finset.sum_congr rfl fun j _ => by rw [show t + (j + 1) = (t + 1) + j by omega]
-      rw [hs8]; omega
-    rw [hsum13]
-    omega
-
-private theorem chargeOuterFast_sound (C : DualRate) (s M z w pk : Nat) (R P Xf U V : Nat → Nat)
-    (h : chargeOuterFast C s M z w pk R P Xf U V = true) :
-    chargeOuter C s M z w pk R P Xf U V = true := by
-  rw [chargeOuterFast] at h
-  rw [fNB_eq, fNB_eq, fNB_eq, fNB_eq, fNB_eq] at h
-  have hT : Nat.mod pk 268435456 = field 0 28 pk := by
-    unfold field; rw [Nat.shiftRight_zero, show (1 <<< 28 : Nat) = 268435456 by decide]; rfl
-  have hk : Nat.div (Nat.sub (Nat.add (Nat.mul (field 0 28 pk) (field 0 28 pk)) (Nat.sub s (Nat.sub z 215000))) 1)
-      (Nat.sub s (Nat.sub z 215000)) = up (field 0 28 pk * field 0 28 pk) (s - (z - T₀)) := rfl
-  rw [hT, hk] at h
-  unfold chargeOuter; dsimp only
-  generalize field 0 28 pk = T at h ⊢
-  generalize up (T * T) (s - (z - T₀)) = k at h ⊢
-  cases hor : outerRateFast C s w z (Nat.sub z 215000) T k with
-  | false => rw [hor] at h; exact Bool.noConfusion h
-  | true =>
-    rw [hor] at h
-    have hor' := outerRateFast_sound C s w z T k hor
-    rw [fNB_eq, fNB_eq, fNB_eq, fNB_eq, fNB_eq, fNB_eq, fNB_eq, fNB_eq, fNB_eq, fNB_eq, fNB_eq, fNB_eq] at h
-    have hv_eq : Nat.sub z 215000 = z - T₀ := rfl
-    rw [hv_eq] at h
-    generalize (z - T₀) = v at h ⊢
-    simp only [nb_add, nb_sub, nb_mul, nb_div, nb_mod, nb_shr] at h
-    have hInv : Blocks.account N S M T₀ s v T k pk R P Xf U V = true := by
-      unfold Blocks.account Blocks.invoice
-      have hEnd : Blocks.edge pk (Blocks.size pk) = 8192 := by
-        unfold Blocks.edge Blocks.size
-        generalize Blocks.extra pk = t
-        simp only [show t + 13 ≠ 0 by omega, ↓reduceIte, show ¬(t + 13 ≤ t) by omega,
-                   show t + 13 - t = 13 by omega, show ¬(13 ≤ 9) by decide, show (13 : Nat) ≠ 10 by decide,
-                   show ¬(13 < 13) by decide]
-      rw [show N = 8192 by rfl, decide_eq_true hEnd, Bool.true_and, Bool.and_eq_true, allN_eq, decide_eq_true_eq, sumN_eq]
-      cases hex : Nat.beq (pk >>> 180) 0 with
-      | true =>
-        rw [hex] at h
-        have ht0 : Blocks.extra pk = 0 := by unfold Blocks.extra; rw [if_pos (beq_true_eq hex)]
-        have hsz : Blocks.size pk = 13 := by unfold Blocks.size; rw [ht0]
-        rw [hsz]
-        have ⟨hok, hsum⟩ := doMainFast_sound s M v T k pk R P Xf U V 0 0 0 ht0
-          (by unfold Blocks.edge; rfl) h
-        refine ⟨fun i hi => by have := hok i hi; rwa [Nat.zero_add] at this, ?_⟩
-        rw [Nat.zero_add] at hsum
-        have hs : ∑ j ∈ Finset.range 13, blockCost s v T k pk P Xf U V (0 + j) =
-            ∑ j ∈ Finset.range 13, blockCost s v T k pk P Xf U V j :=
-          Finset.sum_congr rfl fun j _ => by rw [Nat.zero_add]
-        rw [hs] at hsum; exact hsum
-      | false =>
-        rw [hex] at h
-        rw [fNB_eq, fNB_eq, fNB_eq] at h
-        simp only [nb_mod, nb_shr] at h
-        have ht16 : Blocks.extra pk = 16 := by unfold Blocks.extra; rw [if_neg (beq_false_ne hex)]
-        have hsz : Blocks.size pk = 29 := by unfold Blocks.size; rw [ht16]
-        rw [hsz]
-        have hEp : ∀ j < 16, Blocks.edge pk (0 + j + 1) =
-            0 + ((pk >>> 180) % 16384) * (1 + j) * (32 + (1 + j)) / 768 := by
-          intro j hj
-          unfold Blocks.edge Blocks.pivot field; rw [ht16]
-          rw [show 0 + j + 1 = 1 + j by omega]
-          simp only [show 1 + j ≠ 0 by omega, ↓reduceIte, show 1 + j ≤ 16 by omega, Nat.sub_zero, Nat.zero_add]
-          rw [show (1 <<< 14 : Nat) = 16384 by decide, show 2 * 16 = 32 by decide, show 3 * 16 * 16 = 768 by decide]
-        have hKp : ∀ j < 16, Blocks.kind pk (0 + j) = 3 := by
-          intro j hj; unfold Blocks.kind; rw [ht16]; simp only [show 0 + j < 16 by omega, ↓reduceIte]
-        have hFp : ∀ j < 16, Blocks.fee pk (0 + j) = 100000 * ((pk >>> (194 + 9 * j)) % 512) := by
-          intro j hj; unfold Blocks.fee field; rw [ht16]
-          rw [show (1 <<< 9 : Nat) = 512 by decide]
-          simp only [Nat.zero_add, hj, ↓reduceIte]
-        let cont := doMainFast s v T k (s * 10000000000000000) ((k + v) * 10000000000000000)
-          ((430000 + v) * 100000000) (v * v) (200000000 * v * k) (k * k) (4 * k * s)
-          (pk >>> 28 % 16384) (pk >>> 42 % 16384) (pk >>> 56 % 16384) (pk >>> 142 % 16384)
-          (pk >>> 156 % 16384) pk (8192 * M) R P Xf U V
-        have ⟨hok16, hcont16⟩ := pivotChain_sound s v T k 0 ((pk >>> 180) % 16384) 32 768 pk R P Xf U V cont
-          16 0 194 1 0 (U 0) (V 0) 0 hEp hKp hFp (by unfold Blocks.edge; rfl) rfl rfl h
-        rw [Nat.zero_add, Nat.zero_add] at hcont16
-        have ⟨hok13, hsum13⟩ := doMainFast_sound s M v T k pk R P Xf U V 16 (Blocks.edge pk 16)
-          (∑ j ∈ Finset.range 16, blockCost s v T k pk P Xf U V (0 + j)) ht16 rfl hcont16
-        refine ⟨?_, ?_⟩
-        · intro i hi
-          by_cases h16 : i < 16
-          · have := hok16 i h16; rwa [Nat.zero_add] at this
-          · have := hok13 (i - 16) (by omega); rwa [show 16 + (i - 16) = i by omega] at this
-        · have hsp : ∑ j ∈ Finset.range 29, blockCost s v T k pk P Xf U V j =
-              (∑ j ∈ Finset.range 16, blockCost s v T k pk P Xf U V (0 + j)) +
-              (∑ j ∈ Finset.range 13, blockCost s v T k pk P Xf U V (16 + j)) := by
-            generalize blockCost s v T k pk P Xf U V = f
-            rw [show (29 : Nat) = 16 + 13 by decide, Finset.sum_range_add]
-            have h0 : ∑ j ∈ Finset.range 16, f j = ∑ j ∈ Finset.range 16, f (0 + j) :=
-              Finset.sum_congr rfl fun j _ => by rw [Nat.zero_add]
-            rw [h0]
-          rw [← hsp] at hsum13
-          exact hsum13
-    rw [hor', hInv]; rfl
-
-private def outerFastLoop (u : Bundle72) (M : Nat) (i : Bin) (p : Sheet) (C : DualRate) (R P A U V : Nat → Nat) : Nat → Bool
-  | 0 => true
-  | j + 1 =>
-    let mj := match Nat.ble 1 j with | true => j | false => 1
-    fNB (Nat.add (p.tick mj) 1) fun z =>
-    andBle (Nat.add (p.tick j) 1) z <|
-    fNB (p.row j).C fun w =>
-    match chargeOuterFast C i.gap M z w (u.side (Nat.sub mj 1)) R P A U V with
-    | false => false
-    | true => outerFastLoop u M i p C R P A U V j
-
-private theorem outerFastLoop_sound (u : Bundle72) (M : Nat) (i : Bin) (p : Sheet) (C : DualRate) (R P A U V : Nat → Nat) :
-    ∀ n, outerFastLoop u M i p C R P A U V n = true →
-      ∀ j < n,
-        let z := p.tick (max 1 j) + 1
-        (decide (p.tick j + 1 ≤ z) &&
-          chargeOuter C i.gap M z (p.row j).C (u.side (max 1 j - 1)) R P A U V) = true
-  | 0, _, _, hj => absurd hj (Nat.not_lt_zero _)
-  | n + 1, h, j, hj => by
-    rw [outerFastLoop] at h
-    rw [fNB_eq] at h
-    have hmj : (match Nat.ble 1 n with | true => n | false => 1) = max 1 n := by
-      cases h1 : Nat.ble 1 n with
-      | true => exact (Nat.max_eq_right (ble_true_le h1)).symm
-      | false => have := ble_false_gt h1; exact (Nat.max_eq_left (by omega)).symm
-    rw [hmj] at h
-    obtain ⟨hz, h⟩ := andBle_true h
-    rw [fNB_eq] at h
-    generalize hco : chargeOuterFast C i.gap M (Nat.add (p.tick (max 1 n)) 1) (p.row n).C
-        (u.side (Nat.sub (max 1 n) 1)) R P A U V = b at h
-    cases b with
-    | false => exact Bool.noConfusion h
-    | true =>
-      rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hj) with hlt | rfl
-      · exact outerFastLoop_sound u M i p C R P A U V n h j hlt
-      · rw [nb_add, nb_sub] at hco
-        have hc := chargeOuterFast_sound C i.gap M (p.tick (max 1 j) + 1) (p.row j).C
-          (u.side (max 1 j - 1)) R P A U V hco
-        dsimp only
-        rw [nb_add, nb_add] at hz
-        rw [decide_eq_true hz, hc]; rfl
-
-def outerFast (u : Bundle72) (M : Nat) (i : Bin) (p : Sheet) (C : DualRate) (xx : Nat → Nat) : Bool :=
-  outerFastLoop u M i p C r4 p4 (maxClock i xx) u4 v4 (p.n + 1)
-
-theorem outerFast_sound (u : Bundle72) (M : Nat) (i : Bin) (p : Sheet) (C : DualRate) (xx : Nat → Nat)
-    (h : outerFast u M i p C xx = true) :
-    u.outerOrig M i p C xx = true := by
-  unfold Bundle72.outerOrig
-  unfold outerFast at h
-  exact allN_eq.mpr (outerFastLoop_sound u M i p C r4 p4 (maxClock i xx) u4 v4 (p.n + 1) h)
-
-
-end OuterFast
-end
-
-def Bundle72.outer (u : Bundle72) (M : ℕ) (i : Bin) (p : Sheet) (C : DualRate) (xx : ℕ → ℕ) :=
-  OuterFast.outerFast u M i p C xx
-
-theorem Bundle72.outer_sound {u : Bundle72} {M : ℕ} {i : Bin} {p : Sheet} {C : DualRate} {xx : ℕ → ℕ}
-    (h : u.outer M i p C xx = true) :
-    u.outerOrig M i p C xx = true :=
-  OuterFast.outerFast_sound u M i p C xx h
 
 def Bundle72.test {E : ℚ} (u : Bundle72) (k M : ℕ) (i : Bin) (p : Sheet)
     (a b : Terms E) (d : Docket) :=
@@ -2451,6 +2047,70 @@ def Bundle72.test {E : ℚ} (u : Bundle72) (k M : ℕ) (i : Bin) (p : Sheet)
   u.outer M i p a.hl xx &&
   (if Docket.needed k i 0 then u.g.timed a.gl d.jet 292000000000 else true) &&
   (if Docket.needed k i 1 then u.h.timed a.hl d.front 146000000000 else true)
+
+/-- Partition the rows of a table by their three low bits. -/
+def priceSlice (n : ℕ) (f : ℕ → Bool) (j : ℕ) : Bool :=
+  allN ((n+7)/8) fun k => if 8*k+j < n then f (8*k+j) else true
+
+theorem priceSlice_full (n : ℕ) (f : ℕ → Bool)
+    (p0 : priceSlice n f 0 = true) (p1 : priceSlice n f 1 = true)
+    (p2 : priceSlice n f 2 = true) (p3 : priceSlice n f 3 = true)
+    (p4 : priceSlice n f 4 = true) (p5 : priceSlice n f 5 = true)
+    (p6 : priceSlice n f 6 = true) (p7 : priceSlice n f 7 = true) :
+    allN n f = true := by
+  have sliced : ∀ j < 8, priceSlice n f j = true := by
+    intro j hj
+    interval_cases j <;> assumption
+  apply allN_eq.mpr
+  intro i hi
+  have k := allN_eq.mp (sliced (i%8) (by omega)) (i/8) (by omega)
+  rw [show 8*(i/8)+i%8 = i by omega,if_pos hi] at k
+  exact k
+
+def Bundle72.sliceRows (u : Bundle72) (M : ℕ) (i : Bin) (p : Sheet) (C : DualRate) (xx : ℕ → ℕ) (r : ℕ) :=
+  priceSlice (p.n+1) (fun j =>
+    let z := p.tick (max 1 j)+1
+    decide (p.tick j+1 ≤ z) &&
+    chargeOuter C i.gap M z (p.row j).C (u.side (max 1 j-1)) r4 p4 (maxClock i xx) u4 v4) r
+
+theorem Bundle72.rows (u : Bundle72) (M : ℕ) (i : Bin) (p : Sheet) (C : DualRate) (xx : ℕ → ℕ)
+    (p0 : u.sliceRows M i p C xx 0 = true)
+    (p1 : u.sliceRows M i p C xx 1 = true)
+    (p2 : u.sliceRows M i p C xx 2 = true)
+    (p3 : u.sliceRows M i p C xx 3 = true)
+    (p4 : u.sliceRows M i p C xx 4 = true)
+    (p5 : u.sliceRows M i p C xx 5 = true)
+    (p6 : u.sliceRows M i p C xx 6 = true)
+    (p7 : u.sliceRows M i p C xx 7 = true)
+    : u.outer M i p C xx = true := by
+  unfold Bundle72.outer
+  exact priceSlice_full _ _ p0 p1 p2 p3 p4 p5 p6 p7
+
+def Bundle72.component {E : ℚ} (u : Bundle72) (k M : ℕ) (i : Bin) (p : Sheet)
+    (a b : Terms E) (d : Docket) (j : ℕ) :=
+  let xx := d.parcel.cap i
+  match j with
+  | 0 => u.G.test i M 2 Span.G 2 b.gl r3 p3 xx p
+  | 1 => u.H.test i M 3 Span.H 1 b.hl r4 p4 xx p
+  | 2 => u.g.test i M 2 Span.g 2 a.gl r3 p3 xx p
+  | 3 => u.h.test i M 3 Span.h 1 a.hl r4 p4 xx p
+  | 4 => u.outer M i p a.hl xx
+  | 5 => (if Docket.needed k i 0 then u.g.timed a.gl d.jet 292000000000 else true)
+  | 6 => (if Docket.needed k i 1 then u.h.timed a.hl d.front 146000000000 else true)
+  | _ => false
+
+theorem Bundle72.combine {E : ℚ} (u : Bundle72) (k M : ℕ) (i : Bin) (p : Sheet)
+    (a b : Terms E) (d : Docket)
+    (p0 : u.component k M i p a b d 0 = true)
+    (p1 : u.component k M i p a b d 1 = true)
+    (p2 : u.component k M i p a b d 2 = true)
+    (p3 : u.component k M i p a b d 3 = true)
+    (p4 : u.component k M i p a b d 4 = true)
+    (p5 : u.component k M i p a b d 5 = true)
+    (p6 : u.component k M i p a b d 6 = true)
+    : u.test k M i p a b d = true := by
+  simp only [Bundle72.test,Bool.and_eq_true]
+  exact ⟨⟨⟨⟨⟨⟨p0,p1⟩,p2⟩,p3⟩,p4⟩,p5⟩,p6⟩
 
 def Stamped {E : ℚ} (k M : ℕ) (i : Bin) (p : Sheet)
     (a b : Terms E) (d : Docket) := ∃ u : Bundle72, u.test k M i p a b d = true

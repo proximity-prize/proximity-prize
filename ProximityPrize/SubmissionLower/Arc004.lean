@@ -1,12 +1,10 @@
+-- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Arc003
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Algebra.Module.ZMod
 import Mathlib.RingTheory.Derivation.Basic
-
 set_option linter.all false
 set_option Elab.async false
-
--- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 section HalyardPrelude
 set_option autoImplicit false
 set_option maxHeartbeats 2200000
