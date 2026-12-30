@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.BetaPlans76x3
 import ProximityPrize.SubmissionBinaryLower.BetaReceiptEarlyOther76
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
-set_option Elab.async false
+set_option Elab.async true
 set_option linter.all false
 set_option maxHeartbeats 12500000
 set_option maxRecDepth 7000
@@ -99,7 +99,7 @@ private abbrev _r0:FQ.R:=(_l (_k 0) (_a (_s (_a (_s (_a (_m 8 _v1) (_m 20 _v3)) 
 private abbrev _r1:FQ.R:=(_l (_k 0) (_s (_a (_a (_a _v10 (_s (_a (_a _v1 _v2) _v3) (_m 2 _v0))) _v5) (_k 1)) (_s (_a _v5 (_m 4 _v0)) _v2)))
 private abbrev _r2:FQ.R:=(_l (_k 1) _v5)
 private abbrev _r3:FQ.R:=(_l (_k 0) (_a (_a (_s (_s (_a (_m 8 _v1) (_m 20 _v3)) (_m 8 _v0)) (_m 4 _v1)) (_m 4 _v4)) (_k 12)))
-private abbrev _r4:FQ.R:=(_l (_a (_a (_m 1000000 _v5) (_m 2284487 _v20)) (_m 1142110 _v15)) (_a (_a (_m 1125920 _v19) (_m 108072 _v21)) (_k 284553999999)))
+private abbrev _r4:FQ.R:=(_l (_a (_a (_m 1000000 _v5) (_m 2284487 _v20)) (_m 1142110 _v15)) (_a (_a (_m 1125920 _v19) (_m 108072 _v21)) (_k 285024999999)))
 private abbrev _r5:FQ.R:=(_t _v14 (_k 0))
 private abbrev _r6:FQ.R:=(_l (_k 0) (_s (_a (_a (_a (_m 2 _v10) (_m 2 (_s (_a (_a _v1 _v2) _v3) (_m 2 _v0)))) (_m 2 _v5)) (_k 3)) (_a (_m 3 _v1) (_k 1))))
 private abbrev _r7:FQ.R:=(_l (_k 0) (_s (_k (-1)) (_a (_s (_a (_a (_a (_a (_s (_a (_a (_m 316136 (_s (_a (_m 8 _v1) (_m 20 _v3)) (_m 8 _v0))) (_m 1470912 _v4)) (_m 314511 _v2)) (_m 1480734 _v0)) (_m 13000 _v7)) (_m 1562000 _v10)) (_m 56791 _v9)) (_m 224671 _v8)) (_m 979588 _v6)) (_k 6291243))))
@@ -1387,8 +1387,8 @@ theorem ufa:
   affineMoments 1048575 3171 6098 9270 = ![19342979,89640201986,5316709736,93994444134010935,515466845633511671910,42836656706723652149,40852270319744,8430974349616]:=
  ufaStep4
 private abbrev cfg : BP76Core.Cfg :=
- ⟨1863,3172,1311,937,130,6102,18790,20350132489,160679999,984111438,984244662,5939915999411919616,
-  ⟨true,585,10853320841,120,202,427963,6034465470,16885689159,0,0⟩,⟨true,585,10853320841,120,202,427963,6034465470,30755232973,0,0⟩,
+ ⟨1863,3172,1311,937,130,6102,18790,20358474805,160679999,982125748,982258972,5939915999411919616,
+  ⟨true,177,423994589,3073,1000,427085,6046863665,6468761102,0,0⟩,⟨true,177,423994589,3073,1000,427085,6046863665,9915177777,0,0⟩,
   19361768,89775679330,5321740528,94136502250529588,516531414464262085662,42902300822325755135,40914873501736,8441612799880,
   19342979,89640201986,5316709736,93994444134010935,515466845633511671910,42836656706723652149,40852270319744,8430974349616,
   5554707,92232534784,
@@ -1415,24 +1415,24 @@ theorem uzX {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2) (f:Model u₀ u�
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
   (pass:AffinePassFor f d.natDegree marks):NativeSurplus f d marks:=
  BP76Core.uzX cert hq f wfLo height cap d red pass
-private theorem _aw : cfg.checkAW 9724484550 3172 9719241675 3171 11001065783 (-2622) (-748) 260 = true := by decide +kernel
-private theorem _rm10 : cfg.checkRM 1 5 0 (-4968794634206155475394) 19035557161319900 28392248836314444 13347418910724984 (-16802871608699170) (-1687503025029702) 474582941280890 1689758705220560 (-4950823934796376) = true := by decide +kernel
-private theorem _rm11 : cfg.checkRM 1 42 0 (-4970439913571567532004) 19035556445629677 28392763694561638 13347934334619964 (-16801716600514778) (-1686987035859452) 474381105662620 1689758705220560 (-4951020653056608) = true := by decide +kernel
-private theorem _rm12 : cfg.checkRM 1 42 37 (-4971090180877759022394) 19035359727369445 28393251751816726 13348422391875052 (-16801577368315386) (-1686498978604364) 474332709443580 1689758705220560 (-4950627030396840) = true := by decide +kernel
-private theorem _rm20 : cfg.checkRM 2 10 0 (-9937589263363379861002) 38071114303296821 56784497643778190 26694837807887048 (-33605743200324080) (-3375006048344614) 949165882079480 3379517408724080 (-9901647864561960) = true := by decide +kernel
-private theorem _rm21 : cfg.checkRM 2 84 0 (-9940879822094203974222) 38071112871916375 56785527360272578 26695868655677008 (-33603433183955296) (-3373974070004114) 948762210842940 3379517408724080 (-9902041301082424) = true := by decide +kernel
-private theorem _rm22 : cfg.checkRM 2 84 74 (-9942180356706586955002) 38070719435395911 56786503474782754 26696844770187184 (-33603154719556512) (-3372997955493938) 948665418404860 3379517408724080 (-9901254055762888) = true := by decide +kernel
+private theorem _aw : cfg.checkAW 9724484550 3172 9719241675 3171 11000767703 (-2622) (-748) 260 = true := by decide +kernel
+private theorem _rm10 : cfg.checkRM 1 5 0 (-4964269528817015730014) 18997148001349390 28334960293802824 13320487156110184 (-16768967421359770) (-1684097983674602) 473625242993890 1686349196062960 (-4940834341429896) = true := by decide +kernel
+private theorem _rm11 : cfg.checkRM 1 42 0 (-4965915021515369458464) 18997147285659167 28335475152050018 13321002580005164 (-16767812413175378) (-1683581994504352) 473423407375620 1686349196062960 (-4941031059690128) = true := by decide +kernel
+private theorem _rm12 : cfg.checkRM 1 42 37 (-4966565233337157212534) 18996950567398935 28335963209305106 13321490637260252 (-16767673180975986) (-1683093937249264) 473375011156580 1686349196062960 (-4940637437030360) = true := by decide +kernel
+private theorem _rm20 : cfg.checkRM 2 10 0 (-9928539052579499745122) 37994295983355801 56669920558754950 26640974298657448 (-33537934825645280) (-3368195965634414) 947250485505480 3372698390408880 (-9881668677829000) = true := by decide +kernel
+private theorem _rm21 : cfg.checkRM 2 84 0 (-9931830037976207202022) 37994294551975355 56670950275249338 26642005146447408 (-33535624809276496) (-3367163987293914) 946846814268940 3372698390408880 (-9882062114349464) = true := by decide +kernel
+private theorem _rm22 : cfg.checkRM 2 84 74 (-9933130461619782710162) 37993901115454891 56671926389759514 26642981260957584 (-33535346344877712) (-3366187872783738) 946750021830860 3372698390408880 (-9881274869029928) = true := by decide +kernel
 theorem paid_oneBoost76 (q:ℕ) (hq:q=1\/q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+265920<=t+4*n₀+2*n₁)
-  (hG:t+4*n₀+2*n₁<=2*n₃+285920)
+  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+285024999999)
+  (hGlo:2*n₃+265680<=t+4*n₀+2*n₁)
+  (hG:t+4*n₀+2*n₁<=2*n₃+285680)
   (hn0:0<=n₀)
   (hn1:0<=n₁)
   (hf:0<=f)
   (hr:0<=r₄)
   (hEhi:E<=0+8000)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
+  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1051574441599)
   (hInvoice:3936928*n₃+279000*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
   (hTrade:3936928*n₃+271000*E+979588*tau+1053202355840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
   (hFourthCount:r₄<=n₁)
@@ -1454,9 +1454,9 @@ theorem paid_oneBoost76 (q:ℕ) (hq:q=1\/q=2)
   .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hG,hn0,hn1,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
 theorem paid_twoZero76 (q:ℕ) (hq:q=1\/q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+265920<=t+4*n₀+2*n₁)
-  (hG:t+4*n₀+2*n₁<=2*n₃+285920)
+  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+285024999999)
+  (hGlo:2*n₃+265680<=t+4*n₀+2*n₁)
+  (hG:t+4*n₀+2*n₁<=2*n₃+285680)
   (hn0:0<=n₀)
   (hn1:0<=n₁)
   (hn3:0<=n₃)
@@ -1464,7 +1464,7 @@ theorem paid_twoZero76 (q:ℕ) (hq:q=1\/q=2)
   (hr:0<=r₄)
   (htau0:0<=tau)
   (hEhi:E<=0+8000)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
+  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1051574441599)
   (hInvoice:3936928*n₃+283376*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
   (hFourthCount:r₄<=n₁)
   (hBPzero0:393693*n₃+586210*E+1659760*tau+1101014013568<=4000000*t+11839362*n₀+4862060*n₁+107903*f+426875*r₄)
@@ -1489,16 +1489,16 @@ theorem paid_twoZero76 (q:ℕ) (hq:q=1\/q=2)
   .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,htau0,hEhi,hNoDirect,hInvoice,hFourthCount,hBPzero0,hBPzero1,hBPzero2,hBXzero0,hBXzero1,hBXzero2]
 theorem paid_j1Trade76 (q:ℕ) (hq:q=1\/q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
-  (hGlo:2*n₃+265920<=t+4*n₀+2*n₁)
-  (hG:t+4*n₀+2*n₁<=2*n₃+285920)
+  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+285024999999)
+  (hGlo:2*n₃+265680<=t+4*n₀+2*n₁)
+  (hG:t+4*n₀+2*n₁<=2*n₃+285680)
   (hn0:0<=n₀)
   (hn1:0<=n₁)
   (hn3:0<=n₃)
   (hf:0<=f)
   (hr:0<=r₄)
   (hEhi:E<=0+8000)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
+  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1051574441599)
   (hInvoice:3936928*n₃+274000*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
   (hTrade:3936928*n₃+344000*E+913588*tau+1049008051840<=4000250*t+6291493*n₀+2984740*n₁+76791*f+244671*r₄)
   (hFourthCount:r₄<=n₁)
@@ -1521,10 +1521,10 @@ theorem paid_j1Trade76 (q:ℕ) (hq:q=1\/q=2)
   .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11]
 theorem paid_deepTrade76 (q:ℕ) (hq:q=1\/q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
+  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+285024999999)
   (hMark:f<=n₁+E)
-  (hGlo:2*n₃+265920<=t+4*n₀+2*n₁)
-  (hG:t+4*n₀+2*n₁<=2*n₃+285920)
+  (hGlo:2*n₃+265680<=t+4*n₀+2*n₁)
+  (hG:t+4*n₀+2*n₁<=2*n₃+285680)
   (hn0:0<=n₀)
   (hn1:0<=n₁)
   (hn3:0<=n₃)
@@ -1552,9 +1552,9 @@ theorem paid_deepTrade76 (q:ℕ) (hq:q=1\/q=2)
   .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
   .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hMark,hGlo,hG,hn0,hn1,hn3,hf,hr,hEhi,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
 theorem uzB {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5669469)
+  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5671510)
   (height:mixed q f.F<=42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=285945)
+  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=289413)
   (smallOnes:count f.k 1<=262535) (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (credit: ∀ z∈S,(3172:ℤ)*G_val f.WF f.k (Az z)+2*(130:ℤ)*(((uhD f).card:ℤ)-(Az z ∩ uhD f).card)<=160679999+1)
@@ -1602,8 +1602,8 @@ theorem ufa:
   affineMoments 1048575 3103 6270 9374 = ![19462049,91204028686,4982003808,95634234188917379,531423349767139152586,40860848615898042456,38967990090976,7730826214816]:=
  ufaStep4
 private abbrev cfg : BP76Core.Cfg :=
- ⟨1959,3104,1145,584,83,6274,18690,20247923319,162669999,972115355,972245723,5939915999411919616,
-  ⟨true,593,11268307710,115,199,427966,6108932825,17375143383,0,0⟩,⟨true,593,11268307710,115,199,427966,6108932825,31696907549,0,0⟩,
+ ⟨1959,3104,1145,584,83,6274,18690,20255295351,162669999,970148184,970278552,5939915999411919616,
+  ⟨true,179,414426199,3128,1000,427085,6121527003,6533856050,0,0⟩,⟨true,179,414426199,3128,1000,427085,6121527003,10008035807,0,0⟩,
   19480738,91340311858,4986821216,95777137277265598,532508415915907267468,40923890249104896776,39028111349024,7740795039840,
   19462049,91204028686,4982003808,95634234188917379,531423349767139152586,40860848615898042456,38967990090976,7730826214816,
   4940675,81433992695,
@@ -1630,16 +1630,16 @@ theorem uzX {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2) (f:Model u₀ u�
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
   (pass:AffinePassFor f d.natDegree marks):NativeSurplus f d marks:=
  BP76Core.uzX cert hq f wfLo height cap d red pass
-private theorem _aw : cfg.checkAW 9833536350 3104 9828293475 3103 10588345399 (-2290) (-1122) 166 = true := by decide +kernel
-private theorem _rm10 : cfg.checkRM 1 5 0 (-4967891637383822719944) 18919265390785513 29816748329220978 14265680659925544 (-16378868739247200) (-1275545358997940) 326420420326496 1028579704337904 (-4683041081678240) = true := by decide +kernel
-private theorem _rm11 : cfg.checkRM 1 42 0 (-4969279587657113220540) 18919264670689700 29817174069939870 14266106992540614 (-16378011581619584) (-1275118434861280) 326299480470894 1028579704337904 (-4683225415819136) = true := by decide +kernel
-private theorem _rm12 : cfg.checkRM 1 42 37 (-4969800797772700203308) 18919080336548804 29817582248919710 14266515171520454 (-16377811591743872) (-1274710255881440) 326269891950958 1028579704337904 (-4682856569293248) = true := by decide +kernel
-private theorem _rm20 : cfg.checkRM 2 10 0 (-9935783269657330680358) 37838530762108977 59633496627769862 28531361305176188 (-32757737461645618) (-2551090716683710) 652840840317174 2057159407617724 (-9366082158539072) = true := by decide +kernel
-private theorem _rm21 : cfg.checkRM 2 84 0 (-9938559170203911681550) 37838529321917351 59634348109207646 28532213970406328 (-32756023146390386) (-2550236868410390) 652598960605970 2057159407617724 (-9366450826820864) = true := by decide +kernel
-private theorem _rm22 : cfg.checkRM 2 84 74 (-9939601590435085647086) 37838160653635559 59635164467167326 28533030328366008 (-32755623166638962) (-2549420510450710) 652539783566098 2057159407617724 (-9365713133769088) = true := by decide +kernel
+private theorem _aw : cfg.checkAW 9833536350 3104 9828293475 3103 10588031959 (-2290) (-1122) 166 = true := by decide +kernel
+private theorem _rm10 : cfg.checkRM 1 5 0 (-4963521773977500601034) 18880980212392134 29756411075394904 14236812622217644 (-16345724303911478) (-1272964096226870) 325759808895618 1026498272177540 (-4673564416365472) = true := by decide +kernel
+private theorem _rm11 : cfg.checkRM 1 42 0 (-4964909949957622728350) 18880979492296321 29756836816113796 14237238954832714 (-16344867146283862) (-1272537172090210) 325638869040016 1026498272177540 (-4673748750506368) = true := by decide +kernel
+private theorem _rm12 : cfg.checkRM 1 42 37 (-4965431104204380260878) 18880795158155425 29757244995093636 14237647133812554 (-16344667156408150) (-1272128993110370) 325609280520080 1026498272177540 (-4673379903980480) = true := by decide +kernel
+private theorem _rm20 : cfg.checkRM 2 10 0 (-9927043542838828562378) 37761960405322219 59512822120117714 28473625229760388 (-32691448590974174) (-2545928191141570) 651519617455418 2052996543296996 (-9347128827913536) = true := by decide +kernel
+private theorem _rm21 : cfg.checkRM 2 84 0 (-9929819894799072817010) 37761958965130593 59513673601555498 28474477894990528 (-32689734275718942) (-2545074342868250) 651277737744214 2052996543296996 (-9347497496195328) = true := by decide +kernel
+private theorem _rm22 : cfg.checkRM 2 84 74 (-9930862203292587882066) 37761590296848801 59514489959515178 28475294252950208 (-32689334295967518) (-2544257984908570) 651218560704342 2052996543296996 (-9346759803143552) = true := by decide +kernel
 theorem paid_oneBoost76 (q:ℕ) (hq:q=1\/q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
+  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+285024999999)
   (hSites:2*E<=t+tau)
   (hGeo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁)
   (hn0:0<=n₀)
@@ -1647,7 +1647,8 @@ theorem paid_oneBoost76 (q:ℕ) (hq:q=1\/q=2)
   (hf:0<=f)
   (hr:0<=r₄)
   (hElo:0+45000<=E)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
+  (hn3:0<=n₃)
+  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1051574441599)
   (hInvoice:3936928*n₃+279000*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
   (hTrade:3936928*n₃+271000*E+979588*tau+1053202355840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
   (hFourthCount:r₄<=n₁)
@@ -1656,29 +1657,29 @@ theorem paid_oneBoost76 (q:ℕ) (hq:q=1\/q=2)
   cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
  unfold BP76Core.Cfg.AffinePass
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1])
+ .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hn3,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1])
+ .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hn3,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1])
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
+  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hn3,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
+  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hn3,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
+  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hn3,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
+  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hn3,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
+  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hn3,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
+  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hSites,hGeo,hn0,hn1,hf,hr,hElo,hn3,hNoDirect,hInvoice,hTrade,hFourthCount,hBXone0,hBXone1]
 theorem paid_twoZero76 (q:ℕ) (hq:q=1\/q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
   (hr_le:r₄<=f)
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
+  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+285024999999)
   (hGeo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁)
-  (hG:t+4*n₀+2*n₁<=2*n₃+285920)
+  (hG:t+4*n₀+2*n₁<=2*n₃+285680)
   (hn0:0<=n₀)
   (hn1:0<=n₁)
   (hn3:0<=n₃)
   (hf:0<=f)
   (hElo:0+45000<=E)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
+  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1051574441599)
   (hInvoice:3936928*n₃+283376*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
   (hFourthCount:r₄<=n₁)
   (hBPzero0:393693*n₃+586210*E+1659760*tau+1101014013568<=4000000*t+11839362*n₀+4862060*n₁+107903*f+426875*r₄)
@@ -1704,13 +1705,13 @@ theorem paid_twoZero76 (q:ℕ) (hq:q=1\/q=2)
 theorem paid_j1Trade76 (q:ℕ) (hq:q=1\/q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
   (hr_le:r₄<=f)
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
+  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+285024999999)
   (hGeo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁)
   (hn0:0<=n₀)
   (hn1:0<=n₁)
   (hn3:0<=n₃)
   (hElo:0+45000<=E)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
+  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1051574441599)
   (hInvoice:3936928*n₃+274000*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*f+224671*r₄)
   (hTrade:3936928*n₃+344000*E+913588*tau+1049008051840<=4000250*t+6291493*n₀+2984740*n₁+76791*f+244671*r₄)
   (hFourthCount:r₄<=n₁)
@@ -1733,14 +1734,14 @@ theorem paid_j1Trade76 (q:ℕ) (hq:q=1\/q=2)
   .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hr_le,hNo,hGeo,hn0,hn1,hn3,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPj10,hBXj10,hBXj11]
 theorem paid_deepTrade76 (q:ℕ) (hq:q=1\/q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999)
+  (hNo:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+285024999999)
   (hGeo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁)
   (hn0:0<=n₀)
   (hn1:0<=n₁)
   (hn3:0<=n₃)
-  (hf:0<=f)
+  (hf:0<=f) (hr:0<=r₄)
   (hElo:0+45000<=E)
-  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1050371200639)
+  (hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*f+449342*r₄<=3936928*n₃+283376*E+1003588*tau+1051574441599)
   (hInvoice:3936928*n₃+283376*E+1003588*tau+1048483763840<=4000125*t+6226368*n₀+3014615*n₁+56791*f+224671*r₄)
   (hTrade:3936928*n₃+348376*E+933588*tau+1048483763840<=4000125*t+6226368*n₀+2964615*n₁+76791*f+244671*r₄)
   (hFourthCount:r₄<=n₁)
@@ -1750,21 +1751,21 @@ theorem paid_deepTrade76 (q:ℕ) (hq:q=1\/q=2)
   cfg.AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
  unfold BP76Core.Cfg.AffinePass
  refine ⟨?_,?_,?_⟩
- .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0])
- .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0])
+ .exact BP76Core.aw1_of_check _aw n₀ n₁ n₃ E f tau (by linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0])
+ .exact BP76Core.aw2_of_check _aw t n₀ n₁ n₃ E f tau (by linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0])
  rcases hq with rfl | rfl
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
+  .rw [BP76Core.rawMargin_of_check _rm10]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
+  .rw [BP76Core.rawMargin_of_check _rm11]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
+  .rw [BP76Core.rawMargin_of_check _rm12]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
  .refine ⟨?_,?_,?_⟩
-  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
-  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
+  .rw [BP76Core.rawMargin_of_check _rm20]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
+  .rw [BP76Core.rawMargin_of_check _rm21]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
+  .rw [BP76Core.rawMargin_of_check _rm22]; linarith only[hNo,hGeo,hn0,hn1,hn3,hf,hr,hElo,hNoDirect,hInvoice,hTrade,hFourthCount,hBPdeep0,hBPdeep1,hBXdeep0]
 theorem uzB {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5669469)
+  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5671510)
   (height:mixed q f.F<=42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=285945)
+  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=289413)
   (smallOnes:count f.k 1<=262535) (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (credit: ∀ z∈S,(3104:ℤ)*G_val f.WF f.k (Az z)+2*(83:ℤ)*(((uhD f).card:ℤ)-(Az z ∩ uhD f).card)<=162669999+1)

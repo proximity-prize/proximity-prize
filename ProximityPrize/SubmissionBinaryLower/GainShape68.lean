@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BlockInfClear51
 import ProximityPrize.SubmissionBinaryLower.TollShape68
-set_option Elab.async false
+set_option Elab.async true
 set_option linter.all false
 section UnitClearShape68
 section
@@ -520,7 +520,8 @@ open ucV (evalXAt lineOrd)
 open ucT.Weighted (ubm)
 open scoped Classical BigOperators
 set_option maxHeartbeats 2000000
-set_option maxRecDepth 6500
+set_option maxRecDepth 10000
+set_option maxHeartbeats 11000000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 attribute [local irreducible] rankKerD localMoment
@@ -535,10 +536,13 @@ def ula (q H M dt β:ℕ):ℤ:=
 def uhF (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):ℤ:=
  ueB q (W+11000*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
     + 2*ula q H M dt β-uky q H e β
-def toll76 (d n₀:ℕ):ℕ:=
- if d+2*n₀<=1640 then 11777668163+617645337*d else if d+2*n₀<=2650 then 9543802911+590597062*d else if d+2*n₀<=4000 then 8378782932+576490669*d else if d+2*n₀<=5200 then 7806283224+569558680*d else if d+2*n₀<=6770 then 7348458729+564015210*d else if d+2*n₀<=9400 then 6943060735+559106536*d else if d+2*n₀<=11200 then 6565109099+554530190*d else 6227632893+550443933*d
+def toll76 (b d:ℕ):ℕ:=
+ if d=0 then 7123702972+561293597*b else
+ if d=1 then 7919430220+570928489*b else
+ if d=2 then 8613049879+579327033*b else
+ if d=3 then 10323386894+600036279*b else 16059163987+669486699*b
 def ugR (t n₀ n₁ n₃ L M dt B o d e β:ℕ):Prop:=
- 31751794068176+121346493*n₃+(if 2<=o then toll76 d n₀ else 5571797544*o+542502890*d) <
+ 31804760000000+121346493*n₃+(if 2<=o then toll76 d (ub7.Graph.sel78 t n₀ n₁ n₃ d) else 5571797544*o+542502890*d) <
  100000000*t+130003752*n₀+125922976*n₁+513061465*L+230849054*M+190561562*dt+91946*B+
   (if β=0 then 226996932*e+15568622*dt+41550754*M else 204273130*e)
 theorem u7U (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)
@@ -578,7 +582,7 @@ theorem u7B
    ulz.1,ulz.2,
    uly.1,uly.2,
    ul1.1,ul1.2,
-   ul0.1,ul0.2,nr] at pass ⊢<;>split_ifs at pass ⊢ <;>omega
+   ul0.1,ul0.2,nr,add_sub_cancel_right] at pass ⊢<;>split_ifs at pass ⊢ <;> (as_aux_lemma => omega)
 theorem u7A
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
@@ -596,7 +600,7 @@ theorem u7A
    ulz.1,ulz.2,
    uly.1,uly.2,
    ul1.1,ul1.2,
-   ul0.1,ul0.2,nr] at pass ⊢<;>split_ifs at pass ⊢ <;>omega
+   ul0.1,ul0.2,nr,add_sub_cancel_right] at pass ⊢<;>split_ifs at pass ⊢ <;> (as_aux_lemma => omega)
 end
 section
 theorem u7D
@@ -616,7 +620,7 @@ theorem u7D
    ulz.1,ulz.2,
    uly.1,uly.2,
    ul1.1,ul1.2,
-   ul0.1,ul0.2,nr] at pass ⊢<;>split_ifs at pass ⊢ <;>omega
+   ul0.1,ul0.2,nr,add_sub_cancel_right] at pass ⊢<;>split_ifs at pass ⊢ <;> (as_aux_lemma => omega)
 theorem u7C
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
@@ -634,7 +638,7 @@ theorem u7C
    ulz.1,ulz.2,
    uly.1,uly.2,
    ul1.1,ul1.2,
-   ul0.1,ul0.2,nr] at pass ⊢<;>split_ifs at pass ⊢ <;>omega
+   ul0.1,ul0.2,nr,add_sub_cancel_right] at pass ⊢<;>split_ifs at pass ⊢ <;> (as_aux_lemma => omega)
 end
 section
 variable {u₀ u₁:I-> K} {q:ℕ} (f:Model u₀ u₁ q)

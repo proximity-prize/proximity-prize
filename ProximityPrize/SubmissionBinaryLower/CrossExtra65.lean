@@ -63,13 +63,13 @@ abbrev threeDepth:ℕ:=842
 abbrev finiteDepth:ℕ:=120
 abbrev ordinateCap:ℕ:=4504
 abbrev priceDegree:ℕ:=13536
-abbrev priceWeight:ℕ:=14769698169
-abbrev priceGap:ℕ:=196249539
+abbrev priceWeight:ℕ:=14776027851
+abbrev priceGap:ℕ:=198891399
 abbrev auxSeed (q:ℕ):=777648498*q
 abbrev priceSeed (q:ℕ):=777743334*q
 abbrev priceBudget (q:ℕ):=5939900000000000000*q
 def usQ (q:ℕ):CapWitness:=
- ⟨true,706,10864886514,87,166,427999,7365636887,(if q=1 then 18228426249 else 32775110801),0,0⟩
+ ⟨true,214,241179434,3921,1000,427085,7480513591,(if q=1 then 7719595873 else 11700011709),0,0⟩
 theorem uzE (q:ℕ) (hq:q=1\/q=2):
   uhe.allowance base priceDegree priceWeight priceGap q (priceSeed q)
    (priceBudget q) (usQ q)=true:=by
@@ -81,7 +81,7 @@ theorem uyx (q H:ℕ) (height:H<=42*q):
 def sourceWeight (nReg nThree nFinite:ℕ):ℕ:=
  2*(base*A6430+(regularDepth*nReg+threeDepth*nThree)+finiteDepth*nFinite)-1
 theorem ufw {W WF nReg nThree nFinite:ℕ}
-  (wf:WF<=5669469) (three:nFinite<=45000) (hv:nThree<=95315)
+  (wf:WF<=5671510) (three:nFinite<=45000) (hv:nThree<=96471)
   (raw:W+2*regularDepth*nReg<= sourceWeight nReg nThree nFinite+slopeCap*(WF-1048574)):
   W<= priceWeight:=by
  have raw':=raw.trans (Nat.add_le_add_left
@@ -98,7 +98,7 @@ theorem ufv (W WF nReg nThree nFinite fits fitFinite:ℕ)
   (G lineSum charge:ℤ)
   (raw:W+2*regularDepth*nReg<= sourceWeight nReg nThree nFinite+slopeCap*(WF-1048574))
   (full:nFinite<= fitFinite+45000) (wf:1048574<= WF)
-  (gap:G<82131) (rootGap:G=(WF:ℤ)-1048574-charge)
+  (gap:G<83301) (rootGap:G=(WF:ℤ)-1048574-charge)
   (order:(2*base:ℤ)*fits+2*threeDepth*nThree+2*finiteDepth*fitFinite+slopeCap*charge<= lineSum):
   (W:ℤ)-lineSum+2*base*(fits-(A6430:ℤ))<= priceGap:=by
  have sp:1<=2*(base*A6430+(regularDepth*nReg+threeDepth*nThree)+finiteDepth*nFinite):=by
@@ -501,7 +501,7 @@ private theorem tail_debt (n₁ n₂ n₄ T H:ℕ) (ht:H<= T):
  rw[add_sub_add_comm,add_sub_add_comm]
  rw[<-add_assoc];exact add_le_add (add_le_add a b) c
 def affineWeight (n₀ n₁ n₃ E f:ℤ):ℤ:=
- 8367099407-2004*(n₀+n₁+E)-320*n₃+240*f
+ 8366873807-2004*(n₀+n₁+E)-320*n₃+240*f
 def sourcePart (q h:ℕ) (W tau:ℤ):ℤ:=
  let T:ℤ:=777648498*q
  (W+1)*((T+1)*10174543-q*34397587375-h*1920034979) -
@@ -712,8 +712,8 @@ attribute [local irreducible] rankKerD localMoment in
 theorem ux3 (q:ℕ) (hq:q=1\/q=2) (corner:Fin 3)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
   (hn0:0<= n₀) (hn1:0<= n₁) (hn3:0<= n₃) (hE:0<= E) (htau:0<= tau)
-  (hf:0<= f) (hr:0<= r₄) (tauCap:tau<=426595) (hfail:uos q corner t n₀ n₁ n₃ E f r₄ tau<=0):
-  -1050370000000+4000000*t+6291243*n₀+3002490*n₁-3936928*n₃-1003588*tau+113583*f+449343*r₄-283376*E<=0:=by
+  (hf:0<= f) (hr:0<= r₄) (tauCap:tau<=428636) (hfail:uos q corner t n₀ n₁ n₃ E f r₄ tau<=0):
+  -1051572000000+4000000*t+6291243*n₀+3002490*n₁-3936928*n₃-1003588*tau+113583*f+449343*r₄-283376*E<=0:=by
  rcases hq with rfl | rfl<;>fin_cases corner <;>
   norm_num[rawMargin,sourcePart,cofactorPart,affineWeight,affineDebt,primaryCost,uos,
    umq.1,umq.2,umr.1,umr.2,
@@ -724,19 +724,19 @@ theorem ux3 (q:ℕ) (hq:q=1\/q=2) (corner:Fin 3)
 private theorem paid42 (q:ℕ) (hq:q=1\/q=2) (corner:Fin 3)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ} (hn0:0<= n₀) (hn1:0<= n₁) (hn3:0<= n₃) (hE:0<= E)
   (htau:0<= tau) (hf:0<= f) (hr:0<= r₄)
-  (tauCap:tau<=426595)
-  (hh:4006810*262144+10000000+1003588*tau<=4000000*t+6291243*n₀+3002490*n₁-3936928*n₃+113582*f+449342*r₄-283376*E):0<uos q corner t n₀ n₁ n₃ E f r₄ tau:=by
+  (tauCap:tau<=428636)
+  (hh:4011400*262144+10000000+1003588*tau<=4000000*t+6291243*n₀+3002490*n₁-3936928*n₃+113582*f+449342*r₄-283376*E):0<uos q corner t n₀ n₁ n₃ E f r₄ tau:=by
  by_contra! bad
  have hc:=ux3 q hq corner hn0 hn1 hn3 hE htau hf hr tauCap bad
  linarith only[hc,hh,htau,hf,hr,hE,hn0,hn1,hn3,tauCap]
 theorem uxc (q:ℕ) (hq:q=1\/q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (ht0:0<= t) (hthi:t<=426595)
+  (ht0:0<= t) (hthi:t<=428636)
   (hn0:0<= n₀) (hn1:0<= n₁) (hn3:0<= n₃) (hE:0<= E) (htau0:0<= tau)
-  (h01:t+2*(n₀+n₁)<=529289) (hEn3:E+n₃<=285945) (htau_le:tau<= t)
+  (h01:t+2*(n₀+n₁)<=531401) (hEn3:E+n₃<=289413) (htau_le:tau<= t)
   (hf:0<= f) (hr:0<= r₄) (hr_le:r₄<= f)
-  (mid47:1000*t+1317*(n₀+n₁)<=321973000+1145*n₃) (ev47:E+3*n₃ <=285945)
-  (hineq:4006810*262144+10000000+1003588*tau<=4000000*t+6291243*n₀+3002490*n₁-3936928*n₃+113582*f+449342*r₄-283376*E):
+  (mid47:1000*t+1317*(n₀+n₁)<=322680000+1145*n₃) (ev47:E+3*n₃ <=289413)
+  (hineq:4011400*262144+10000000+1003588*tau<=4000000*t+6291243*n₀+3002490*n₁-3936928*n₃+113582*f+449342*r₄-283376*E):
   AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
  unfold AffinePass
  refine ⟨?_,?_,?_⟩
@@ -755,14 +755,14 @@ private theorem uxt {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q):
   (regular f).card<=2097152:=
  (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
 theorem uzB {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5669469)
+  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5671510)
   (height:mixed q f.F<=42*q)
   (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=285945)
+  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=289413)
   (smallOnes:count f.k 1<=262535)
   (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<82131)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<83301)
   (surplus:NativeSurplus f den marks):
   FamilyPayment u₀ u₁ q S P Az
    (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q):=by
@@ -2691,6 +2691,7 @@ inductive EarlyInvoice76 (t n₀ n₁ n₃ tau E F r₄:ℤ):Prop
    (flat:boostedPaid76 rateOneBoost76 4017610 1000 t n₀ n₁ n₃ tau E F r₄)
    (xo0:boostedPaid76 bxRone0 4200000 0 t n₀ n₁ n₃ tau E F r₄)
    (xo1:boostedPaid76 bxRone1 4199995 0 t n₀ n₁ n₃ tau E F r₄)
+   (xo2:boostedPaid76 bxRone2_78 5260150 0 t n₀ n₁ n₃ tau E F r₄)
  | twoZero
    (paid:boostedPaid76 rateTwoJ076 4001610 1000 t n₀ n₁ n₃ tau E F r₄)
    (flat:boostedPaid76 rateTwoJ0Flat76 4006410 1000 t n₀ n₁ n₃ tau E F r₄)
@@ -2729,18 +2730,18 @@ set_option maxRecDepth 6500
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
- (f:Model u₀ u₁ q) (wfLo:5242874<=f.WF) (wfHi:f.WF<=5669469)
+ (f:Model u₀ u₁ q) (wfLo:5242874<=f.WF) (wfHi:f.WF<=5671510)
  (height:mixed q f.F<=42*q) (cap:∀ i,f.k i<=3)
- (ev38:exceptionalCount f+3*(three f).card<=285945)
+ (ev38:exceptionalCount f+3*(three f).card<=289413)
  (ones:count f.k 1<=262535)
- (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)<=529289)
- (sh69:1000*(f.WF-5242874)+1278*(2*count f.k 0+count f.k 1)<=317310000+1210*count f.k 3)
- (middle38:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)<=321973000+1145*count f.k 3)
- (deriv:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)<334026001+1053*count f.k 3)
+ (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)<=531401)
+ (sh69:1000*(f.WF-5242874)+1278*(2*count f.k 0+count f.k 1)<=317877000+1210*count f.k 3)
+ (middle38:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)<=322680000+1145*count f.k 3)
+ (deriv:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)<334947001+1053*count f.k 3)
  (den:Fld[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
  (S:Finset Fld) (P:Fld->Fld[X]) (Az:Fld->Finset I)
  (native:∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
- (gap:∀ z∈S,G_val f.WF f.k (Az z)<82131)
+ (gap:∀ z∈S,G_val f.WF f.k (Az z)<83301)
  :
  let t:ℤ:=(f.WF:ℤ)-5242874
  let n₀:ℤ:=count f.k 0
@@ -2750,8 +2751,8 @@ theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
  let F:ℤ:=(uhD f).card
  let r₄:ℤ:=(uh6 f).card
  let tau:ℤ:=den.natDegree
- let gapMax:=t+4*n₀+2*n₁-2*n₃-235920
- (noPay:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999) ->
+ let gapMax:=t+4*n₀+2*n₁-2*n₃-235680
+ (noPay:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+285024999999) ->
  (geo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁) ->
  (wideGeo:4*E+31*n₃+4194354<=17*t+26*n₀+16*n₁+tau) ->
  (sites:2*E<=t+tau) ->
@@ -2774,19 +2775,19 @@ theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
  have hr_le:r₄<=F:=Int.ofNat_le.mpr (Finset.card_le_card Finset.inter_subset_left)
  have hfhi:F<=45000:=le_of_lt hUncap
  have ht0:0<=t:=by clear * - wfLo;dsimp only[t];omega
- have hthi:t<=426595:=by clear * - wfHi;dsimp only[t];omega
- have h01:t+2*(n₀+n₁)<=529289:=by clear * - wfLo plane;dsimp only[t,n₀,n₁];omega
- have hSh:1000*t+1278*(2*n₀+n₁)<=317310000+1210*n₃:=by clear * - wfLo sh69;dsimp only[t,n₀,n₁,n₃];omega
- have mid47:1000*t+1317*(n₀+n₁)<=321973000+1145*n₃:=by clear * - wfLo middle38;dsimp only[t,n₀,n₁,n₃];omega
- have hD:1000*t+1360*(n₀+n₁)<=334026000+1053*n₃:=by clear * - wfLo deriv;dsimp only[t,n₀,n₁,n₃];omega
- have ev47:E+3*n₃<=285945:=by
+ have hthi:t<=428636:=by clear * - wfHi;dsimp only[t];omega
+ have h01:t+2*(n₀+n₁)<=531401:=by clear * - wfLo plane;dsimp only[t,n₀,n₁];omega
+ have hSh:1000*t+1278*(2*n₀+n₁)<=317877000+1210*n₃:=by clear * - wfLo sh69;dsimp only[t,n₀,n₁,n₃];omega
+ have mid47:1000*t+1317*(n₀+n₁)<=322680000+1145*n₃:=by clear * - wfLo middle38;dsimp only[t,n₀,n₁,n₃];omega
+ have hD:1000*t+1360*(n₀+n₁)<=334947000+1053*n₃:=by clear * - wfLo deriv;dsimp only[t,n₀,n₁,n₃];omega
+ have ev47:E+3*n₃<=289413:=by
   have eq:(three f).card=count f.k 3:=rfl
   clear * - eq ev38
   dsimp only[E,n₃]
   omega
- by_cases direct:4006810*262144+10000000+1003588*tau+3936928*n₃+283376*E<=
+ by_cases direct:4011400*262144+10000000+1003588*tau+3936928*n₃+283376*E<=
      4000000*t+6291243*n₀+3002490*n₁+113582*F+449342*r₄
- .have price:4006810*262144+10000000+1003588*tau<=4000000*t+6291243*n₀+3002490*n₁-
+ .have price:4011400*262144+10000000+1003588*tau<=4000000*t+6291243*n₀+3002490*n₁-
        3936928*n₃+113582*F+449342*r₄-283376*E:=by linarith only[direct]
   have pass:uADf.AffinePassFor f den.natDegree false:=
    uADf.uxc (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
@@ -2795,7 +2796,7 @@ theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
   exact uADf.uzB hq f wfLo wfHi height den red cap ev38 ones
    S P Az native gap (uADf.uzX hq f wfLo height cap den red pass)
  have hNoDirect:4000000*t+6291243*n₀+3002490*n₁+113582*F+449342*r₄<=
-     3936928*n₃+283376*E+1003588*tau+1050371200639:=by clear * - direct;omega
+     3936928*n₃+283376*E+1003588*tau+1051574441599:=by clear * - direct;omega
  have hLegacy:3936928*n₃+283376*E+1003588*tau+1047959475840<=
      4000000*t+6291243*n₀+3002490*n₁+56791*F+224671*r₄:=by
   simp only[Rate.paid,ulU] at legacy
@@ -2821,7 +2822,7 @@ theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
   rw[Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_sub_distrib]
   simp only[Finset.sum_ite,Finset.sum_const_zero,add_zero,Finset.sum_const,nsmul_eq_mul,
    third,show (three f).card=count f.k 3 from rfl]
-  have manyZ:(1476740:ℤ)<=(Az z).card:=by exact_mod_cast many
+  have manyZ:(1476660:ℤ)<=(Az z).card:=by exact_mod_cast many
   have h0:(((Az z).filter (fun i=> f.k i=0)).card:ℤ)<=count f.k 0:=by exact_mod_cast one 0
   have h1:(((Az z).filter (fun i=> f.k i=1)).card:ℤ)<=count f.k 1:=by exact_mod_cast one 1
   dsimp [gapMax,t,n₀,n₁,n₃]
@@ -2843,7 +2844,7 @@ theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
  by_cases cell0:gapMax<=50000 /\ E<=8000
  .have pass:uADfEarlydirectrefund076.AffinePassFor f den.natDegree false:=by
    cases invoice with
-   | one paid flat xo0 xo1=>
+   | one paid flat xo0 xo1 xo2=>
     have hInvoice:3936928*n₃+279000*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*F+224671*r₄:=by
      simp only[boostedPaid76,rateOne76] at paid
      linarith only[paid]
@@ -2883,7 +2884,7 @@ theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
  by_cases cell1:gapMax<=50000 /\ 45000<=E
  .have pass:uADfEarlydirectrefund376.AffinePassFor f den.natDegree false:=by
    cases invoice with
-   | one paid flat xo0 xo1=>
+   | one paid flat xo0 xo1 xo2=>
     have hInvoice:3936928*n₃+279000*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*F+224671*r₄:=by
      simp only[boostedPaid76,rateOne76] at paid
      linarith only[paid]
@@ -2891,7 +2892,7 @@ theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
      simp only[boostedPaid76,rateOneBoost76] at flat
      linarith only[flat]
     exact uADfEarlydirectrefund376.paid_oneBoost76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
-     noPay sites geo hn0 hn1 hf hr (by clear * - cell1 hUncap;omega) hNoDirect hInvoice hTrade fourthCount (by simp only[boostedPaid76,bxRone0] at xo0; linarith only[xo0]) (by simp only[boostedPaid76,bxRone1] at xo1; linarith only[xo1])
+     noPay sites geo hn0 hn1 hf hr (by clear * - cell1 hUncap;omega) hn3 hNoDirect hInvoice hTrade fourthCount (by simp only[boostedPaid76,bxRone0] at xo0; linarith only[xo0]) (by simp only[boostedPaid76,bxRone1] at xo1; linarith only[xo1])
    | twoZero paid _ bz0 bz1 bz2 xz0 xz1 xz2=>
     have hInvoice:3936928*n₃+283376*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*F+224671*r₄:=by
      simp only[boostedPaid76,rateTwoJ076] at paid
@@ -2915,7 +2916,7 @@ theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
      simp only[boostedPaid76,rateTwoDeepTrade76] at trade
      linarith only[trade]
     exact uADfEarlydirectrefund376.paid_deepTrade76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
-     noPay geo hn0 hn1 hn3 hf (by clear * - cell1 hUncap;omega) hNoDirect hInvoice hTrade fourthCount (by simp only[boostedPaid76,bpRdeep0] at bd0; linarith only[bd0]) (by simp only[boostedPaid76,bpRdeep1] at bd1; linarith only[bd1]) (by simp only[boostedPaid76,bxRdeep0] at xd0; linarith only[xd0])
+     noPay geo hn0 hn1 hn3 hf hr (by clear * - cell1 hUncap;omega) hNoDirect hInvoice hTrade fourthCount (by simp only[boostedPaid76,bpRdeep0] at bd0; linarith only[bd0]) (by simp only[boostedPaid76,bpRdeep1] at bd1; linarith only[bd1]) (by simp only[boostedPaid76,bxRdeep0] at xd0; linarith only[xd0])
   have credit (z:Fld) (hz:z∈S):(3104:ℤ)*G_val f.WF f.k (Az z)+2*83*(((uhD f).card:ℤ)-(Az z∩uhD f).card)<=162670000:=
    by have ag:=(realGap z hz).trans (show gapMax<=50000 by clear * - cell1;omega)
       have hm:((uhD f).card:ℤ)-(Az z∩uhD f).card<=45000:=
@@ -2926,7 +2927,7 @@ theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
  by_cases cell2:gapMax<=50000 /\ 8000<=E /\ E<=45000
  .have pass:uADfEarlynewdirectrefund076.AffinePassFor f den.natDegree false:=by
    cases invoice with
-   | one paid flat xo0 xo1=>
+   | one paid flat xo0 xo1 xo2=>
     have hInvoice:3936928*n₃+279000*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*F+224671*r₄:=by
      simp only[boostedPaid76,rateOne76] at paid
      linarith only[paid]
@@ -2969,12 +2970,12 @@ theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
  by_cases cell3:50000<=gapMax /\ gapMax<=65000 /\ E<=45000
  .have pass:uADfEarlynewdirectrefund176.AffinePassFor f den.natDegree false:=by
    cases invoice with
-   | one paid flat xo0 xo1=>
+   | one paid flat xo0 xo1 xo2=>
     have hTrade:3936928*n₃+271000*E+979588*tau+1053202355840<=4000250*t+6291493*n₀+3014740*n₁+56791*F+224671*r₄:=by
      simp only[boostedPaid76,rateOneBoost76] at flat
      linarith only[flat]
     exact uADfEarlynewdirectrefund176.paid_oneBoost76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
-     noPay (by clear * - cell3 hiGap;dsimp only [gapMax] at *;omega) hn0 hn1 hf hr (by clear * - cell3 hUncap;omega) hNoDirect hTrade fourthCount (by simp only[boostedPaid76,bxRone0] at xo0; linarith only[xo0]) (by simp only[boostedPaid76,bxRone1] at xo1; linarith only[xo1])
+     noPay (by clear * - cell3 hiGap;dsimp only [gapMax] at *;omega) hn0 hn1 hf hr (by clear * - cell3 hUncap;omega) hNoDirect hTrade fourthCount (by simp only[boostedPaid76,bxRone0] at xo0; linarith only[xo0]) (by simp only[boostedPaid76,bxRone1] at xo1; linarith only[xo1]) (by simp only[boostedPaid76,bxRone2_78] at xo2; linarith only[xo2])
    | twoZero paid flat bz0 bz1 bz2 xz0 xz1 xz2=>
     have hInvoice:3936928*n₃+283376*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*F+224671*r₄:=by
      simp only[boostedPaid76,rateTwoJ076] at paid
@@ -3006,15 +3007,15 @@ theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
    creditAt (width:=2872) (depth:=91) (limit:=65000) (eMax:=45000) (by decide) (by decide) (by clear * - cell3;omega) (by clear * - cell3;omega) z hz
   exact uADfEarlynewdirectrefund176.uzB hq f wfLo wfHi height den red cap ev38 ones
    S P Az native credit (uADfEarlynewdirectrefund176.uzX hq f wfLo height cap den red pass)
- by_cases cell4:65000<=gapMax /\ gapMax<=82130 /\ E<=45000
+ by_cases cell4:65000<=gapMax /\ E<=45000
  .have pass:uADfEarlynewdirectrefund276.AffinePassFor f den.natDegree false:=by
    cases invoice with
-   | one paid flat xo0 xo1=>
+   | one paid flat xo0 xo1 xo2=>
     have hTrade:3936928*n₃+271000*E+979588*tau+1053202355840<=4000250*t+6291493*n₀+3014740*n₁+56791*F+224671*r₄:=by
      simp only[boostedPaid76,rateOneBoost76] at flat
      linarith only[flat]
     exact uADfEarlynewdirectrefund276.paid_oneBoost76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
-     noPay (by clear * - cell4 hiGap;dsimp only [gapMax] at *;omega) hn0 hn3 hE hf hr hNoDirect hTrade (by simp only[boostedPaid76,bxRone0] at xo0; linarith only[xo0]) (by simp only[boostedPaid76,bxRone1] at xo1; linarith only[xo1])
+     noPay (by clear * - cell4 hiGap;dsimp only [gapMax] at *;omega) hn0 hn3 hE hf hr (by simp only[boostedPaid76,bxRone2_78] at xo2; linarith only[xo2]) hNoDirect hTrade (by simp only[boostedPaid76,bxRone0] at xo0; linarith only[xo0]) (by simp only[boostedPaid76,bxRone1] at xo1; linarith only[xo1])
    | twoZero paid flat bz0 bz1 bz2 xz0 xz1 xz2=>
     have hInvoice:3936928*n₃+283376*E+1003588*tau+1049008051840<=4000250*t+6291493*n₀+3014740*n₁+56791*F+224671*r₄:=by
      simp only[boostedPaid76,rateTwoJ076] at paid
@@ -3042,14 +3043,17 @@ theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
      linarith only[wide]
     exact uADfEarlynewdirectrefund276.paid_deepY76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
      hr_le (by clear * - cell4 hiGap;dsimp only [gapMax] at *;omega) hn0 hn3 hE hf hr hNoDirect hThird hFourth (by simp only[boostedPaid76,bpRdeep0] at bd0; linarith only[bd0]) (by simp only[boostedPaid76,bpRdeep1] at bd1; linarith only[bd1]) (by simp only[boostedPaid76,bxRdeep0] at xd0; linarith only[xd0])
-  have credit (z:Fld) (hz:z∈S):(2808:ℤ)*G_val f.WF f.k (Az z)+2*74*(((uhD f).card:ℤ)-(Az z∩uhD f).card)<=237281040:=
-   creditAt (width:=2808) (depth:=74) (limit:=82130) (eMax:=45000) (by decide) (by decide) (by clear * - cell4;omega) (by clear * - cell4;omega) z hz
+  have credit (z:Fld) (hz:z∈S):(2808:ℤ)*G_val f.WF f.k (Az z)+2*74*(((uhD f).card:ℤ)-(Az z∩uhD f).card)<=240566400:=
+   by have ag:G_val f.WF f.k (Az z)≤83300:=(by have h:=gap z hz;clear * - h;omega)
+      have hm:((uhD f).card:ℤ)-(Az z∩uhD f).card<=45000:=
+       (sub_le_self _ (Int.natCast_nonneg _)).trans hfhi
+      linarith only[ag,hm]
   exact uADfEarlynewdirectrefund276.uzB hq f wfLo wfHi height den red cap ev38 ones
    S P Az native credit (uADfEarlynewdirectrefund276.uzX hq f wfLo height cap den red pass)
- by_cases cell5:50000<=gapMax /\ gapMax<=82130 /\ 45000<=E
+ by_cases cell5:50000<=gapMax /\ 45000<=E
  .have pass:uADfEarlynewdirectrefund376.AffinePassFor f den.natDegree false:=by
    cases invoice with
-   | one paid flat xo0 xo1=>
+   | one paid flat xo0 xo1 xo2=>
     have hTrade:3936928*n₃+271000*E+979588*tau+1053202355840<=4000250*t+6291493*n₀+3014740*n₁+56791*F+224671*r₄:=by
      simp only[boostedPaid76,rateOneBoost76] at flat
      linarith only[flat]
@@ -3063,7 +3067,7 @@ theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
      simp only[boostedPaid76,rateTwoJ0Flat76] at flat
      linarith only[flat]
     exact uADfEarlynewdirectrefund376.paid_j0Boost76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
-     hr_le noPay sites (by clear * - cell5 hiGap;dsimp only [gapMax] at *;omega) hn0 hn1 hn3 hr (by clear * - cell5 hUncap;omega) hNoDirect hInvoice hTrade fourthCount (by simp only[boostedPaid76,bxRzero0] at xz0; linarith only[xz0]) (by simp only[boostedPaid76,bxRzero1] at xz1; linarith only[xz1]) (by simp only[boostedPaid76,bxRzero2] at xz2; linarith only[xz2])
+     hr_le noPay sites (by clear * - cell5 hiGap;dsimp only [gapMax] at *;omega) hn0 hn1 hn3 hr (by clear * - cell5 hUncap;omega) hNoDirect hInvoice hTrade fourthCount (by simp only[boostedPaid76,bxRzero0] at xz0; linarith only[xz0]) (by simp only[boostedPaid76,bxRzero1] at xz1; linarith only[xz1]) (by simp only[boostedPaid76,bxRzero2] at xz2; linarith only[xz2]) (by simp only[boostedPaid76,bpRzero0] at bz0; linarith only[bz0]) (by simp only[boostedPaid76,bpRzero1] at bz1; linarith only[bz1]) (by simp only[boostedPaid76,bpRzero2] at bz2; linarith only[bz2])
    | twoFirst paid trade flat den bj0 xj0 xj1=>
     have hTrade:3936928*n₃+344000*E+913588*tau+1049008051840<=4000250*t+6291493*n₀+2984740*n₁+76791*F+244671*r₄:=by
      simp only[boostedPaid76,rateTwoJ1Trade76] at trade
@@ -3072,7 +3076,7 @@ theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
      simp only[boostedPaid76,rateTwoJ1Flat76] at flat
      linarith only[flat]
     exact uADfEarlynewdirectrefund376.paid_j1All76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
-     noPay (by clear * - cell5 hiGap;dsimp only [gapMax] at *;omega) hn0 hn1 hn3 hf hr (by clear * - cell5 hUncap;omega) hLegacy hNoDirect hTrade hThird fourthCount (by simp only[boostedPaid76,bxRj10] at xj0; linarith only[xj0]) (by simp only[boostedPaid76,bxRj11] at xj1; linarith only[xj1])
+     noPay (by clear * - cell5 hiGap;dsimp only [gapMax] at *;omega) hn0 hn1 hn3 hf hr (by clear * - cell5 hUncap;omega) hLegacy hNoDirect hTrade hThird fourthCount (by simp only[boostedPaid76,bxRj10] at xj0; linarith only[xj0]) (by simp only[boostedPaid76,bxRj11] at xj1; linarith only[xj1]) (by simp only[boostedPaid76,bpRj10] at bj0; linarith only[bj0])
    | twoDeep paid trade tight wide bd0 bd1 xd0=>
     have hThird:3936928*n₃+383376*E+954588*tau+1048483763840<=4000125*t+6226368*n₀+2925615*n₁+76791*F+244671*r₄:=by
      simp only[boostedPaid76,rateTwoDeepTight76] at tight
@@ -3082,53 +3086,15 @@ theorem payEarly76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
      linarith only[wide]
     exact uADfEarlynewdirectrefund376.paid_deepY76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
      (by clear * - cell5 hiGap;dsimp only [gapMax] at *;omega) hn0 hn3 hf hr (by clear * - cell5 hUncap;omega) hNoDirect hThird hFourth (by simp only[boostedPaid76,bxRdeep0] at xd0; linarith only[xd0])
-  have credit (z:Fld) (hz:z∈S):(2948:ℤ)*G_val f.WF f.k (Az z)+2*27*(((uhD f).card:ℤ)-(Az z∩uhD f).card)<=244549240:=
-   by have ag:=(realGap z hz).trans (show gapMax<=82130 by clear * - cell5;omega)
+  have credit (z:Fld) (hz:z∈S):(2948:ℤ)*G_val f.WF f.k (Az z)+2*27*(((uhD f).card:ℤ)-(Az z∩uhD f).card)<=247998400:=
+   by have ag:G_val f.WF f.k (Az z)≤83300:=(by have h:=gap z hz;clear * - h;omega)
       have hm:((uhD f).card:ℤ)-(Az z∩uhD f).card<=45000:=
        (sub_le_self _ (Int.natCast_nonneg _)).trans hfhi
       linarith only[ag,hm]
   exact uADfEarlynewdirectrefund376.uzB hq f wfLo wfHi height den red cap ev38 ones
    S P Az native credit (uADfEarlynewdirectrefund376.uzX hq f wfLo height cap den red pass)
- by_cases cell6:82130<=gapMax
- .have pass:uADfEarlynewdirecthigh476.AffinePassFor f den.natDegree false:=by
-   cases invoice with
-   | one paid flat xo0 xo1=>
-    have hTrade:3936928*n₃+271000*E+979588*tau+1053202355840<=4000250*t+6291493*n₀+3014740*n₁+56791*F+224671*r₄:=by
-     simp only[boostedPaid76,rateOneBoost76] at flat
-     linarith only[flat]
-    exact uADfEarlynewdirecthigh476.paid_oneBoost76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
-     noPay (by clear * - cell6 hiGap;dsimp only [gapMax] at *;omega) hn0 hn3 hE hf hr hNoDirect hTrade (by simp only[boostedPaid76,bxRone0] at xo0; linarith only[xo0]) (by simp only[boostedPaid76,bxRone1] at xo1; linarith only[xo1])
-   | twoZero paid flat bz0 bz1 bz2 xz0 xz1 xz2=>
-    have hTrade:3936928*n₃+280376*E+989188*tau+1050266343040<=4000250*t+6291493*n₀+3014740*n₁+56791*F+224671*r₄:=by
-     simp only[boostedPaid76,rateTwoJ0Flat76] at flat
-     linarith only[flat]
-    exact uADfEarlynewdirecthigh476.paid_j0Boost76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
-     noPay (by clear * - cell6 hiGap;dsimp only [gapMax] at *;omega) hn0 hn3 hE hf hr hNoDirect hTrade (by simp only[boostedPaid76,bxRzero0] at xz0; linarith only[xz0]) (by simp only[boostedPaid76,bxRzero1] at xz1; linarith only[xz1]) (by simp only[boostedPaid76,bxRzero2] at xz2; linarith only[xz2])
-   | twoFirst paid trade flat den bj0 xj0 xj1=>
-    have hTrade:3936928*n₃+344000*E+913588*tau+1049008051840<=4000250*t+6291493*n₀+2984740*n₁+76791*F+244671*r₄:=by
-     simp only[boostedPaid76,rateTwoJ1Trade76] at trade
-     linarith only[trade]
-    have hThird:3936928*n₃+271000*E+979588*tau+1051105203840<=4000250*t+6291493*n₀+3014740*n₁+56791*F+224671*r₄:=by
-     simp only[boostedPaid76,rateTwoJ1Flat76] at flat
-     linarith only[flat]
-    have hFourth:3856928*n₃+194000*E+1083588*tau+1049008051840<=4000250*t+6371493*n₀+3094740*n₁+56791*F+224671*r₄:=by
-     simp only[boostedPaid76,rateTwoJ1Den76] at den
-     linarith only[den]
-    exact uADfEarlynewdirecthigh476.paid_j1All76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
-     hr_le noPay (by clear * - cell6 hiGap;dsimp only [gapMax] at *;omega) hn0 hn3 hf hr hNoDirect hTrade hThird hFourth (by simp only[boostedPaid76,bxRj10] at xj0; linarith only[xj0]) (by simp only[boostedPaid76,bxRj11] at xj1; linarith only[xj1])
-   | twoDeep paid trade tight wide bd0 bd1 xd0=>
-    have hThird:3936928*n₃+383376*E+954588*tau+1048483763840<=4000125*t+6226368*n₀+2925615*n₁+76791*F+244671*r₄:=by
-     simp only[boostedPaid76,rateTwoDeepTight76] at tight
-     linarith only[tight]
-    have hFourth:3936928*n₃+158376*E+1173588*tau+1048483763840<=4000125*t+6226368*n₀+3144615*n₁+56791*F+224671*r₄:=by
-     simp only[boostedPaid76,rateTwoDeepWide76] at wide
-     linarith only[wide]
-    exact uADfEarlynewdirecthigh476.paid_deepY76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
-     (by clear * - cell6 hiGap;dsimp only [gapMax] at *;omega) hn0 hn3 hE hf hr hNoDirect hThird hFourth (by simp only[boostedPaid76,bxRdeep0] at xd0; linarith only[xd0])
-  exact uADfEarlynewdirecthigh476.uzB hq f wfLo wfHi height den red cap ev38 ones
-   S P Az native gap (uADfEarlynewdirecthigh476.uzX hq f wfLo height cap den red pass)
  exfalso
- clear * - hiGap cell0 cell1 cell2 cell3 cell4 cell5 cell6
+ clear * - hiGap cell0 cell1 cell2 cell3 cell4 cell5
  omega
 end ProximityPrize.SubmissionBinaryLower.ufn
 end
@@ -3155,7 +3121,7 @@ section
 open ucb ucg udD udj ucZ ucV ucK ucu
 local notation "K" => BinaryIRSProfile.Field
 inductive EarlyRates76 (order:ℕ) (W n0 n1 v den E i m:ℤ):Prop
- | one (ord:order=0) (paid:boostedPaid76 rateOne76 4001610 1000 W n0 n1 v den E i m) (boosted:boostedPaid76 rateOneBoost76 4017610 1000 W n0 n1 v den E i m) (fo0:boostedPaid76 f4Rone0 4199995 0 W n0 n1 v den E i m) (fo1:boostedPaid76 f4Rone1 4200000 0 W n0 n1 v den E i m) (xo0:boostedPaid76 bxRone0 4200000 0 W n0 n1 v den E i m) (xo1:boostedPaid76 bxRone1 4199995 0 W n0 n1 v den E i m)
+ | one (ord:order=0) (paid:boostedPaid76 rateOne76 4001610 1000 W n0 n1 v den E i m) (boosted:boostedPaid76 rateOneBoost76 4017610 1000 W n0 n1 v den E i m) (fo0:boostedPaid76 f4Rone0 4199995 0 W n0 n1 v den E i m) (fo1:boostedPaid76 f4Rone1 4200000 0 W n0 n1 v den E i m) (xo0:boostedPaid76 bxRone0 4200000 0 W n0 n1 v den E i m) (xo1:boostedPaid76 bxRone1 4199995 0 W n0 n1 v den E i m) (xo2:boostedPaid76 bxRone2_78 5260150 0 W n0 n1 v den E i m)
  | twoZero (ord:order=1) (paid:boostedPaid76 rateTwoJ076 4001610 1000 W n0 n1 v den E i m) (flat:boostedPaid76 rateTwoJ0Flat76 4006410 1000 W n0 n1 v den E i m) (bz0:boostedPaid76 bpRzero0 4199997 0 W n0 n1 v den E i m) (bz1:boostedPaid76 bpRzero1 4199997 0 W n0 n1 v den E i m) (bz2:boostedPaid76 bpRzero2 4200000 0 W n0 n1 v den E i m) (xz0:boostedPaid76 bxRzero0 4199999 0 W n0 n1 v den E i m) (xz1:boostedPaid76 bxRzero1 4200001 0 W n0 n1 v den E i m) (xz2:boostedPaid76 bxRzero2 4199997 0 W n0 n1 v den E i m)
  | twoFirst (ord:order=1) (paid:boostedPaid76 rateTwoJ176 4001610 1000 W n0 n1 v den E i m) (trade:boostedPaid76 rateTwoJ1Trade76 4001610 1000 W n0 n1 v den E i m) (flat:boostedPaid76 rateTwoJ1Flat76 4009610 1000 W n0 n1 v den E i m) (denup:boostedPaid76 rateTwoJ1Den76 4001610 1000 W n0 n1 v den E i m) (bj0:boostedPaid76 bpRj10 4200003 0 W n0 n1 v den E i m) (fj0:boostedPaid76 f4Rj10 4199997 0 W n0 n1 v den E i m) (xj0:boostedPaid76 bxRj10 4199996 0 W n0 n1 v den E i m) (xj1:boostedPaid76 bxRj11 4199998 0 W n0 n1 v den E i m)
  | twoDeep (ord:order=1) (paid:boostedPaid76 rateTwoDeep76 3999610 500 W n0 n1 v den E i m) (trade:boostedPaid76 rateTwoDeepTrade76 3999610 500 W n0 n1 v den E i m) (tight:boostedPaid76 rateTwoDeepTight76 3999610 500 W n0 n1 v den E i m) (wide:boostedPaid76 rateTwoDeepWide76 3999610 500 W n0 n1 v den E i m) (bd0:boostedPaid76 bpRdeep0 3999979 0 W n0 n1 v den E i m) (bd1:boostedPaid76 bpRdeep1 3999980 0 W n0 n1 v den E i m) (fd0:boostedPaid76 f4Rdeep0 3999991 0 W n0 n1 v den E i m) (fd1:boostedPaid76 f4Rdeep1 3999991 0 W n0 n1 v den E i m) (xd0:boostedPaid76 bxRdeep0 3999978 0 W n0 n1 v den E i m)
@@ -3205,6 +3171,12 @@ theorem earlyRates76 (F:NativeRootLevel data) (G:PlaceInputs D p q r) {J J₄:Fi
    rw[ord] at dv ⊢
    rw[lev] at s
    exact bxCone1 trivial s dv pol.1 info
+  .apply bxEone2_78 bnd uc
+   apply invoice
+   intro k a H ρ τ y t φ i m s dv pol info _
+   rw[ord] at dv ⊢
+   rw[lev] at s
+   exact bxCone2_78 trivial s dv pol.1 info
  have two:F.j=1:=by omega
  have ord:(F.order:ℤ)=2:=by rw[NativeRootLevel.order,two];rfl
  rcases (show T.j=0\/T.j=1\/2<=T.j by omega) with z|o|large
@@ -3364,7 +3336,7 @@ theorem earlyRates76 (F:NativeRootLevel data) (G:PlaceInputs D p q r) {J J₄:Fi
 theorem uCha (F:NativeRootLevel data) (D₁:Lab data g)
  (c:g^4=Ndom.coeff 1) (G:PlaceInputs D p q r) {J J₄:Finset I}
  (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0) (five:F.j=5) (three:level F D₁=3):
- Rate.paid uka 4110398 (betaWeight D) D.n0 D.n1 D.n3
+ Rate.paid uka 4115638 (betaWeight D) D.n0 D.n1 D.n3
    (denominator (D.gj 2)).natDegree (ujU D).card J.card J₄.card:=by
  obtain ⟨hsa,hsr,hsτ,hsy,hso⟩:=uASD data
  let s:=uoo data
@@ -3392,12 +3364,12 @@ theorem uCha (F:NativeRootLevel data) (D₁:Lab data g)
  have hdisj:Disjoint nodes ext:=Finset.disjoint_sdiff
  have hnode (i:I):
    w.den*(leadingOrder D (uh4 i)%2)+w.pen (D.k i) (leadingOrder D (uh4 i))<=
-   cost (uh4 i)+w.node (D.k i)+(w.i*mark J i+w.m*mark J₄ i)+1578291*sourceOrder data (uh4 i):=
+   cost (uh4 i)+w.node (D.k i)+(w.i*mark J i+w.m*mark J₄ i)+1599799*sourceOrder data (uh4 i):=
   node15 (atNode F D₁ c G M i) (M.cap i) levelEq (F.u45 _) three (by
    obtain ⟨_,_,_,_,_,_,_,h⟩:=uAVe data i ((M.cap i).trans (by decide))
      G.middle G.qNonzero G.pSquare G.qSquare G.rSquare
    rw[uAVl,uAi3,uAGs,uAi2 D G.middle]
-   exact h)
+   exact h) (slopeAtNode G M.cap i)
  have hext (x:L) (hx:x∈ext):w.den*(leadingOrder D x%2)<=cost x:=by
   have hout:Outside x:=fun i hi=>
    (Finset.mem_sdiff.mp hx).2 (Finset.mem_map.mpr ⟨i,Finset.mem_univ _,hi⟩)
@@ -3406,17 +3378,17 @@ theorem uCha (F:NativeRootLevel data) (D₁:Lab data g)
   have pole:Pole72 (leadingOrder D x) (middleOrder D x) (ROrder data x) (tauOrder data x):=by
    rw[uAeI D G.middle x hout]
    exact raw72
-  exact uCdT (outside F D₁ c G x hout) levelEq (F.u45 x) three pole
+  exact uCdT (outside F D₁ c G x hout) levelEq (F.u45 x) three pole (slopeOutside G x hout)
  have hn:=Finset.sum_le_sum (s:=(Finset.univ:Finset I)) (fun i _=> hnode i)
  have hx:=Finset.sum_le_sum (s:=ext) hext
  have hp:(∑ i:I,(w.i*mark J i+w.m*mark J₄ i))=w.i*J.card+w.m*J₄.card:=by
   rw[Finset.sum_add_distrib,<-Finset.mul_sum,<-Finset.mul_sum,sum_mark,sum_mark]
- have hyMark:(∑ i:I,1578291*sourceOrder data (uh4 i))=
-   1578291*∑ i:I,sourceOrder data (uh4 i):=by rw[Finset.mul_sum]
+ have hyMark:(∑ i:I,1599799*sourceOrder data (uh4 i))=
+   1599799*∑ i:I,sourceOrder data (uh4 i):=by rw[Finset.mul_sum]
  have all:
     (∑ x∈s,w.den*(leadingOrder D x%2))+w.e*(ujU D).card<=
     (∑ x∈s,cost x)+(w.z*D.n0+w.o*D.n1-w.v*D.n3)+(w.i*J.card+w.m*J₄.card)+
-     1578291*(∑ i:I,sourceOrder data (uh4 i)):=by
+     1599799*(∑ i:I,sourceOrder data (uh4 i)):=by
   rw[<-hs_union,Finset.sum_union hdisj,Finset.sum_union hdisj,Finset.sum_map,Finset.sum_map]
   rw[Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
    Finset.sum_add_distrib,hp,hyMark,sum_pen,sum_node D M.cap] at hn
@@ -3433,7 +3405,7 @@ end
 section
 section
 def other (D:ubN):Prop:=
- 284554*1000000<=1000000*betaWeight D+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
+ 285025*1000000<=1000000*betaWeight D+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
    1125920*(D.n3:ℤ)-108072*((denominator (D.gj 2)).natDegree:ℤ)
 private theorem uBO2 (F:NativeRootLevel data) (h:6<=F.j):(64:ℤ)∣(F.order:ℤ):=by
  have hh:64∣F.order:=by unfold NativeRootLevel.order;exact pow_dvd_pow 2 h
@@ -3449,10 +3421,10 @@ theorem choose (F:NativeRootLevel data) (G:PlaceInputs D p q r) {J J₄:Finset I
    paid74
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
     (ujU D).card J.card J₄.card)) \/
- (¬F.j<=2 /\ (Rate.paid tall 4091530
+ (¬F.j<=2 /\ (Rate.paid tall 4096647
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
     (ujU D).card J.card J₄.card \/
-   Rate.paid uka 4110398
+   Rate.paid uka 4115638
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
     (ujU D).card J.card J₄.card))):=by
  obtain ⟨g,c,_⟩:=data.rootK_form
@@ -3518,7 +3490,7 @@ theorem choose (F:NativeRootLevel data) (G:PlaceInputs D p q r) {J J₄:Finset I
  by_cases u:level F T=3
  .by_cases five:F.j=5
   .right;exact uCha F T c G M p0 m21 five u
-  right;exact uCiI b₁ (fun p r h=>strong p r (fun x dv pole _ _=>h x dv pole)) (uBO2 F (by omega)) u
+  right;exact uCiI b₁ (fun p r h=>strong p r (fun x dv pole _ g=>h x dv pole g)) (uBO2 F (by omega)) u
  have fourL:level F T=4:=by omega
  by_cases five:F.j=5
  .have h:(F.order:ℤ)=32:=by rw[NativeRootLevel.order,five];rfl
@@ -3591,13 +3563,13 @@ private theorem uAhy {D:ubN} {p Q r:Fld[X]}
 private def uAW0:J60.Rate:=⟨8990289,4494195,4447079,441041,242886,0,719648⟩
 private def uBFx:J60.Rate:=⟨6291243,3002490,3936928,1003588,113582,283376,449342⟩
 private theorem uDIU {w n₀ n₁ n₃ tau E f r:ℤ}
- (hn:0<=n₀) (hm:0<=n₁) (cap:n₃<=95315) (he:0<=E) (hf:0<=f) (hr:0<=r)
- (paid:J60.Rate.paid J60.tall 4091530 w n₀ n₁ n₃ tau E f r \/
-       J60.Rate.paid J60.uka 4110398 w n₀ n₁ n₃ tau E f r):
- (tau<=265000 /\ J60.Rate.paid J60.tall 4091530 w n₀ n₁ n₃ tau E f r) \/
- J60.Rate.paid J60.uka 4110398 w n₀ n₁ n₃ tau E f r:=by
+ (hn:0<=n₀) (hm:0<=n₁) (cap:n₃<=96471) (he:0<=E) (hf:0<=f) (hr:0<=r)
+ (paid:J60.Rate.paid J60.tall 4096647 w n₀ n₁ n₃ tau E f r \/
+       J60.Rate.paid J60.uka 4115638 w n₀ n₁ n₃ tau E f r):
+ (tau<=267000 /\ J60.Rate.paid J60.tall 4096647 w n₀ n₁ n₃ tau E f r) \/
+ J60.Rate.paid J60.uka 4115638 w n₀ n₁ n₃ tau E f r:=by
  rcases paid with h|h
- .by_cases small:tau<=265000
+ .by_cases small:tau<=267000
   .exact Or.inl ⟨small,h⟩
   right
   simp only[J60.Rate.paid,J60.tall,J60.uka] at h ⊢
@@ -3643,20 +3615,20 @@ theorem markedFourthCount76 {u₀ u₁:I->Fld} {q:ℕ} (f:Model u₀ u₁ q):
 set_option maxHeartbeats 6500000 in
 theorem uBVA {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
   (f:Model u₀ u₁ q)
-  (wfLo:5242874<= f.WF) (wfHi:f.WF<=5669469) (height:mixed q f.F<=42*q)
+  (wfLo:5242874<= f.WF) (wfHi:f.WF<=5671510) (height:mixed q f.F<=42*q)
   (cap: ∀ i,f.k i<=3)
-  (sh69:1000*(f.WF-5242874)+1278*(2*count f.k 0+count f.k 1)<=317310000+1210*count f.k 3)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)<=529289)
-  (middle38:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)<=321973000+1145*count f.k 3)
-  (ev38:exceptionalCount f+3*(three f).card<=285945)
-  (deriv:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)<334026001+1053*count f.k 3)
+  (sh69:1000*(f.WF-5242874)+1278*(2*count f.k 0+count f.k 1)<=317877000+1210*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)<=531401)
+  (middle38:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)<=322680000+1145*count f.k 3)
+  (ev38:exceptionalCount f+3*(three f).card<=289413)
+  (deriv:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)<334947001+1053*count f.k 3)
   (h01:count f.k 0+count f.k 1<=262535)
-  (hEn3:exceptionalCount f+(three f).card<=285945)
-  (hn3:(three f).card<=95315)
+  (hEn3:exceptionalCount f+(three f).card<=289413)
+  (hn3:(three f).card<=96471)
   (den:Fld[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
   (S:Finset Fld) (P:Fld->Fld[X]) (Az:Fld->Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<82131)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<83301)
   {z:Fld} (d:NativeAt f z (P z) (Az z))
   (s:ubh d.D) (p0:s.P0=0) (m21:s.M21≠0)
   {p Q r:Fld[X]} (data:NativeFlatBetaData s p Q r) (G:PlaceInputs d.D p Q r)
@@ -3728,9 +3700,9 @@ theorem uBVA {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
     clear * - raw b1 b2 sm
     simp only[J60.Rate.paid,uBFx,J60.ulU,ite_eq_left sm] at raw b1 b2 ⊢
     omega
-   by_cases hG:((f.WF:ℤ)-5242874)+4*count f.k 0+2*count f.k 1-2*count f.k 3<=265920
+   by_cases hG:((f.WF:ℤ)-5242874)+4*count f.k 0+2*count f.k 1-2*count f.k 3<=265680
    .have noPay:1000000*((f.WF:ℤ)-5242874)+2284487*count f.k 0+1142110*count f.k 1-
-       1125920*count f.k 3-108072*den.natDegree<=284553999999:=by
+       1125920*count f.k 3-108072*den.natDegree<=285024999999:=by
       unfold J60.other at no
       rw[hwt,hn0_eq,hn1_eq,hn3_eq,stable] at no
       clear * - no
@@ -3774,9 +3746,9 @@ theorem uBVA {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
        simp only[J60.boostedPaid76,J60.bpRfour3] at bf3
        clear * - bf3 cJ cJ₄
        omega
-      exact uADfLow76.paidLow76Four q hq (by clear * - wfLo; omega) (by clear * - wfHi; omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane; omega) (by rw[<-hthree_eq];exact_mod_cast ev38) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.ofNat_le.mpr (Finset.card_le_card Finset.inter_subset_left)) hsz (by clear * - wfLo middle38;omega) noPay hG common hX0 hX1 hX2 hB0 hB1 hB2 hB3
+      exact uADfLow76.paidLow76Four q hq (by clear * - wfLo; omega) (by clear * - wfHi; omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane; omega) (by rw[<-hthree_eq];exact_mod_cast ev38) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.ofNat_le.mpr (Finset.card_le_card Finset.inter_subset_left)) hsz (by clear * - wfLo middle38;omega) noPay (by clear * - hG;omega) common hX0 hX1 hX2 hB0 hB1 hB2 hB3
      have small:F.j<=1:=by clear * - sm four;omega
-     rcases extraEarly small with ⟨ord,paid,boosted,fo0,fo1,xo0,xo1⟩|⟨ord,paid,flat,bz0,bz1,bz2,xz0,xz1,xz2⟩|⟨ord,paid,trade,flat,denup,bj0,fj0,xj0,xj1⟩|⟨ord,paid,trade,tight,wide,bd0,bd1,fd0,fd1,xd0⟩
+     rcases extraEarly small with ⟨ord,paid,boosted,fo0,fo1,xo0,xo1,xo2⟩|⟨ord,paid,flat,bz0,bz1,bz2,xz0,xz1,xz2⟩|⟨ord,paid,trade,flat,denup,bj0,fj0,xj0,xj1⟩|⟨ord,paid,trade,tight,wide,bd0,bd1,fd0,fd1,xd0⟩
      .have hX0:3936928*(count f.k 3:ℤ)+279000*exceptionalCount f+1003588*den.natDegree+1049008051840<=4000250*((f.WF:ℤ)-5242874)+6291493*count f.k 0+3014740*count f.k 1+113582*(uhD f).card+449342*(uh6 f).card:=by
        simp only[J60.boostedPaid76,J60.rateOne76] at paid
        clear * - paid cJ cJ₄
@@ -3793,7 +3765,7 @@ theorem uBVA {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
        simp only[J60.boostedPaid76,J60.f4Rone1] at fo1
        clear * - fo1 cJ cJ₄
        omega
-      exact uADfLow76.paidLow76One q hq (by clear * - wfLo; omega) (by clear * - wfHi; omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane; omega) (by rw[<-hthree_eq];exact_mod_cast ev38) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.ofNat_le.mpr (Finset.card_le_card Finset.inter_subset_left)) hsz (by clear * - wfLo middle38;omega) noPay hG common hX0 hX1 hF0 hF1
+      exact uADfLow76.paidLow76One q hq (by clear * - wfLo; omega) (by clear * - wfHi; omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane; omega) (by rw[<-hthree_eq];exact_mod_cast ev38) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.ofNat_le.mpr (Finset.card_le_card Finset.inter_subset_left)) hsz (by clear * - wfLo middle38;omega) noPay (by clear * - hG;omega) common hX0 hX1 hF0 hF1 (by exact_mod_cast markedCount76 d) (by exact_mod_cast markedFourthCount76 f)
      .have hX0:3936928*(count f.k 3:ℤ)+283376*exceptionalCount f+1003588*den.natDegree+1049008051840<=4000250*((f.WF:ℤ)-5242874)+6291493*count f.k 0+3014740*count f.k 1+113582*(uhD f).card+449342*(uh6 f).card:=by
        simp only[J60.boostedPaid76,J60.rateTwoJ076] at paid
        clear * - paid cJ cJ₄
@@ -3814,7 +3786,7 @@ theorem uBVA {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
        simp only[J60.boostedPaid76,J60.bpRzero2] at bz2
        clear * - bz2 cJ cJ₄
        omega
-      exact uADfLow76.paidLow76Zero q hq (by clear * - wfLo; omega) (by clear * - wfHi; omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane; omega) (by rw[<-hthree_eq];exact_mod_cast ev38) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.ofNat_le.mpr (Finset.card_le_card Finset.inter_subset_left)) hsz (by clear * - wfLo middle38;omega) noPay hG common hX0 hX1 hB0 hB1 hB2
+      exact uADfLow76.paidLow76Zero q hq (by clear * - wfLo; omega) (by clear * - wfHi; omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane; omega) (by rw[<-hthree_eq];exact_mod_cast ev38) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.ofNat_le.mpr (Finset.card_le_card Finset.inter_subset_left)) hsz (by clear * - wfLo middle38;omega) noPay (by clear * - hG;omega) common hX0 hX1 hB0 hB1 hB2 (by exact_mod_cast markedCount76 d) (by exact_mod_cast markedFourthCount76 f)
      .have hX0:3936928*(count f.k 3:ℤ)+274000*exceptionalCount f+1003588*den.natDegree+1049008051840<=4000250*((f.WF:ℤ)-5242874)+6291493*count f.k 0+3014740*count f.k 1+113582*(uhD f).card+449342*(uh6 f).card:=by
        simp only[J60.boostedPaid76,J60.rateTwoJ176] at paid
        clear * - paid cJ cJ₄
@@ -3839,7 +3811,7 @@ theorem uBVA {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
        simp only[J60.boostedPaid76,J60.f4Rj10] at fj0
        clear * - fj0 cJ cJ₄
        omega
-      exact uADfLow76.paidLow76J1 q hq (by clear * - wfLo; omega) (by clear * - wfHi; omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane; omega) (by rw[<-hthree_eq];exact_mod_cast ev38) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.ofNat_le.mpr (Finset.card_le_card Finset.inter_subset_left)) hsz (by clear * - wfLo middle38;omega) noPay hG common hX0 hX1 hX2 hX3 hB0 hF0
+      exact uADfLow76.paidLow76J1 q hq (by clear * - wfLo; omega) (by clear * - wfHi; omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane; omega) (by rw[<-hthree_eq];exact_mod_cast ev38) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.ofNat_le.mpr (Finset.card_le_card Finset.inter_subset_left)) hsz (by clear * - wfLo middle38;omega) noPay (by clear * - hG;omega) common hX0 hX1 hX2 hX3 hB0 hF0
      .have hX0:3936928*(count f.k 3:ℤ)+283376*exceptionalCount f+1003588*den.natDegree+1048483763840<=4000125*((f.WF:ℤ)-5242874)+6226368*count f.k 0+3014615*count f.k 1+113582*(uhD f).card+449342*(uh6 f).card:=by
        simp only[J60.boostedPaid76,J60.rateTwoDeep76] at paid
        clear * - paid cJ cJ₄
@@ -3872,7 +3844,7 @@ theorem uBVA {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
        simp only[J60.boostedPaid76,J60.f4Rdeep1] at fd1
        clear * - fd1 cJ cJ₄
        omega
-      exact uADfLow76.paidLow76Deep q hq (by clear * - wfLo; omega) (by clear * - wfHi; omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane; omega) (by rw[<-hthree_eq];exact_mod_cast ev38) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.ofNat_le.mpr (Finset.card_le_card Finset.inter_subset_left)) hsz (by clear * - wfLo middle38;omega) noPay hG common hX0 hX1 hX2 hX3 hB0 hB1 hF0 hF1
+      exact uADfLow76.paidLow76Deep q hq (by clear * - wfLo; omega) (by clear * - wfHi; omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane; omega) (by rw[<-hthree_eq];exact_mod_cast ev38) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.ofNat_le.mpr (Finset.card_le_card Finset.inter_subset_left)) hsz (by clear * - wfLo middle38;omega) noPay (by clear * - hG;omega) common hX0 hX1 hX2 hX3 hB0 hB1 hF0 hF1
     have gap' (y:Fld) (hy:y∈S):G_val f.WF f.k (Az y)<30001:=by
       obtain ⟨e⟩:=native y hy
       have many:ueX.A6430<=(Az y).card:=(by decide:ueX.A6430<=ubx.A).trans (e.fitSet ▸ e.D.hAz_card)
@@ -3890,7 +3862,7 @@ theorem uBVA {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
     clear * - site lead wfLo
     omega
    have noPay:1000000*((f.WF:ℤ)-5242874)+2284487*count f.k 0+1142110*count f.k 1<=
-       1125920*count f.k 3+108072*den.natDegree+284553999999:=by
+       1125920*count f.k 3+108072*den.natDegree+285024999999:=by
     unfold J60.other at no
     rw[hwt,hn0_eq,hn1_eq,hn3_eq,stable] at no
     clear * - no
@@ -3947,7 +3919,7 @@ theorem uBVA {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
     have rawEarly:=extraEarly small
     have early:EarlyInvoice76 ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1)
       (count f.k 3) den.natDegree (exceptionalCount f) (uhD f).card (uh6 f).card:=by
-     rcases rawEarly with ⟨ord,paid,boosted,fo0,fo1,xo0,xo1⟩|⟨ord,paid,flat,bz0,bz1,bz2,xz0,xz1,xz2⟩|⟨ord,paid,trade,flat,denup,bj0,fj0,xj0,xj1⟩|⟨ord,paid,trade,tight,wide,bd0,bd1,fd0,fd1,xd0⟩
+     rcases rawEarly with ⟨ord,paid,boosted,fo0,fo1,xo0,xo1,xo2⟩|⟨ord,paid,flat,bz0,bz1,bz2,xz0,xz1,xz2⟩|⟨ord,paid,trade,flat,denup,bj0,fj0,xj0,xj1⟩|⟨ord,paid,trade,tight,wide,bd0,bd1,fd0,fd1,xd0⟩
      .apply EarlyInvoice76.one
       .simp only[J60.boostedPaid76,J60.rateOne76] at paid ⊢
        clear * - paid hJ hJ₄;omega
@@ -3957,6 +3929,8 @@ theorem uBVA {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
        clear * - xo0 hJ hJ₄;omega
       .simp only[J60.boostedPaid76,J60.bxRone1] at xo1 ⊢
        clear * - xo1 hJ hJ₄;omega
+      .simp only[J60.boostedPaid76,J60.bxRone2_78] at xo2 ⊢
+       clear * - xo2 hJ hJ₄;omega
      .apply EarlyInvoice76.twoZero
       .simp only[J60.boostedPaid76,J60.rateTwoJ076] at paid ⊢
        clear * - paid hJ hJ₄;omega
@@ -4058,7 +4032,7 @@ theorem uBVA {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
       omega
      exact uADfOldcapcommon076.paidCell76Four q hq hsz noPay hsites hmarks (by linarith only [geo.1]) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - uncapped;omega) fourth hlegacy (by clear * - hG;omega) (Int.natCast_nonneg _) (by clear * - wfLo;omega) hX0 hX1 hX2 hB0 hB1 hB2 hB3
     have small:F.j<=1:=by clear * - sm four;omega
-    rcases extraEarly small with ⟨ord,paid,boosted,fo0,fo1,xo0,xo1⟩|⟨ord,paid,flat,bz0,bz1,bz2,xz0,xz1,xz2⟩|⟨ord,paid,trade,flat,denup,bj0,fj0,xj0,xj1⟩|⟨ord,paid,trade,tight,wide,bd0,bd1,fd0,fd1,xd0⟩
+    rcases extraEarly small with ⟨ord,paid,boosted,fo0,fo1,xo0,xo1,xo2⟩|⟨ord,paid,flat,bz0,bz1,bz2,xz0,xz1,xz2⟩|⟨ord,paid,trade,flat,denup,bj0,fj0,xj0,xj1⟩|⟨ord,paid,trade,tight,wide,bd0,bd1,fd0,fd1,xd0⟩
     .have hX0:3936928*(count f.k 3:ℤ)+279000*exceptionalCount f+1003588*den.natDegree+1049008051840<=4000250*((f.WF:ℤ)-5242874)+6291493*count f.k 0+3014740*count f.k 1+113582*(uhD f).card+449342*(uh6 f).card:=by
       simp only[J60.boostedPaid76,J60.rateOne76] at paid
       clear * - paid cJ cJ₄
@@ -4157,7 +4131,7 @@ theorem uBVA {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
      exact uADfOldcapcommon076.paidCell76Deep q hq hsz noPay hsites hmarks (by linarith only [geo.1]) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - uncapped;omega) fourth hlegacy (by clear * - hG;omega) (Int.natCast_nonneg _) (by clear * - wfLo;omega) hX0 hX1 hX2 hX3 hB0 hB1 hF0 hF1
    exact uADfOldcapcommon076.uzB hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega)
     S P Az native gap (uADfOldcapcommon076.uzX hq f wfLo height cap den red pay)
-  .have common:J60.Rate.paid uAW0 4323426 ((f.WF:ℤ)-5242874)
+  .have common:J60.Rate.paid uAW0 4330500 ((f.WF:ℤ)-5242874)
     (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
     (uhD f).card (uh6 f).card:=by
     have sub:J.card<=(umK f).card:=Finset.card_le_card (Finset.filter_subset _ _)
@@ -4171,15 +4145,15 @@ theorem uBVA {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
      (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
      (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane;omega)
      (by rw[<- hthree_eq];exact_mod_cast hEn3) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.ofNat_le.mpr (Finset.card_le_card Finset.inter_subset_left)) (by clear * - wfLo middle38 hthree_eq ev38;omega) (by clear * - wfLo middle38 hthree_eq ev38;omega)
-     (by clear * - wfLo sh69;omega) (by rw[u2x]; exact_mod_cast min_le_left (45000:ℕ) (umK f).card) common
+     (by clear * - wfLo sh69;omega) (by rw[u2x]; exact_mod_cast min_le_left (45000:ℕ) (umK f).card) (Int.ofNat_le.mpr (markedFourthCount76 f)) common
    exact uADO.uzB hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
     (uADO.uzX hq f wfLo height cap den red hpass)
- .have size72:(count f.k 3:ℤ)<=95315:=by
+ .have size72:(count f.k 3:ℤ)<=96471:=by
    clear * - ev38 hthree_eq
    omega
   rcases uDIU (Int.natCast_nonneg _) (Int.natCast_nonneg _) size72 (Int.natCast_nonneg _)
    (Int.natCast_nonneg _) (Int.natCast_nonneg _) raw with ⟨short72,raw⟩|raw
-  .have common:J60.Rate.paid J60.tall 4091530 ((f.WF:ℤ)-5242874)
+  .have common:J60.Rate.paid J60.tall 4096647 ((f.WF:ℤ)-5242874)
     (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
     (uhD f).card (uh6 f).card:=by
     clear * - raw b1 b2 sm
@@ -4193,7 +4167,7 @@ theorem uBVA {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
      (by clear * - wfLo sh69;omega) (by rw[u2x]; exact_mod_cast min_le_left (45000:ℕ) (umK f).card) short72 common
    exact uADd.uzB hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
     (uADd.uzX hq f wfLo height cap den red hpass)
-  .have common:J60.Rate.paid J60.uka 4110398 ((f.WF:ℤ)-5242874)
+  .have common:J60.Rate.paid J60.uka 4115638 ((f.WF:ℤ)-5242874)
     (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
     (uhD f).card (uh6 f).card:=by
     clear * - raw b1 b2 sm

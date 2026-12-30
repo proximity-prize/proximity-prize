@@ -151,8 +151,8 @@ theorem uAAz {d w b D:ℕ} (hd:D<=d) (dp:0<d) (q:(D=1/\d=1/\w<=4)\/(D=d/\(d=2/\w
   (fd:f.natDegree<=5) (fp:f.map (evalRingHom 0)≠0)
   (pay:∀i,X^(a i)∣form f 5 (P i) (Q i))
   (peak:Prop) (test:d=1->¬peak->Trial f 5 P Q p 4\/Trial H 4 P Q p 3) (third:d=3->Trial f 5 P Q p 4):
-  umF h B e P Q a p 0<=(if d=1/\peak then (if e=14 then 182/5 else 37) else (if e=13 then 18 else if e=14 then (if d=1 then 468/25 else 387/20) else 27)*(d:ℝ))-
-    (if 3<=d then (if e=13 then 18 else if e=14 then 16 else 27)/3*4 else if d=2/\w=2 then (if e=13 then 18 else if e=14 then 18 else 27) else 0):=by
+  umF h B e P Q a p 0<=(if d=1/\peak then (if e=14 then 182/5 else if e=13 then 26 else 37) else (if e=13 then 16 else if e=14 then (if d=1 then 468/25 else 387/20) else 27)*(d:ℝ))-
+    (if 3<=d then (if e=13 then 12 else if e=14 then 16 else 27)/3*4 else if d=2/\w=2 then (if e=13 then 16 else if e=14 then 18 else 27) else 0):=by
  obtain ⟨_,eq,rc⟩:=v.reduce fac
  have pos (i:I):0<capW a p 0 1 i:=by unfold capW;omega
  have pm (i:I):p i<=capW a p 0 1 i:=by unfold capW capV;omega

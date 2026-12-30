@@ -17,7 +17,7 @@ def tiny76:Line53:=⟨11042778240,9240748160,-8749038912,3007137696,4223508000,-
 def back76:Line53:=⟨256817720062030930692864,256817720062030930692864,-268876989800139719330376,85551769481862637968756,134438494900069859665188,-44812831633356619888396,-12221681354551805424108,0,64163827111396978476567,7985375953258186829476,4544121977874756780000,61108406772759027120540,-122216813545518054241080,36665044063655416272324,3055420338637951356027,0,9166261015913854068081⟩
 def fit76:Line53:=⟨144064,50304,-212352,53088,53088,-68928,-15840,0,21777,124800,0,18624,-46908,12444,2394,0,3111⟩
 def AuxNear76 (db dt back δ degR zDen degK degU degY nLow nOne nThree:ℚ):Prop:=
- 4*zDen+32<=degY /\ degY<=4500 /\
+ 4*zDen+32<=degY /\ degY<=6600 /\
  0≤11042778240*(nLow-nOne)+9240748160*nOne-8749038912*nThree+3007137696*(degK/2-2*db-dt)+4223508000*(degU-db-dt-δ)-4374519456*degY
    -304092576*(524288+zDen-degR+db-δ)+1884740445*(zDen+degY/4)-4084132236*(524288+zDen)+1076994540*zDen
    +213287154*(-16)+269248635*(6*zDen+3*degY/2)+6486560800*degY+1959707712*(2*δ)+0*back /\
@@ -27,7 +27,7 @@ def AuxNear76 (db dt back δ degR zDen degK degU degY nLow nOne nThree:ℚ):Prop
  0<=256817720062030930692864*(nLow-nOne)+256817720062030930692864*nOne+(-268876989800139719330376)*nThree+85551769481862637968756*(degK/2-2*db-dt)+134438494900069859665188*(degU-db-dt-δ)+(-44812831633356619888396)*degY+(-12221681354551805424108)*(524288+zDen-degR+db-δ)+64163827111396978476567*(zDen+degY/4)+7985375953258186829476*degY+4544121977874756780000*back+61108406772759027120540*(2*δ)+(-122216813545518054241080)*(524288+zDen)+36665044063655416272324*zDen+3055420338637951356027*(-16)+9166261015913854068081*(6*zDen+3*degY/2)
 theorem nearBill76 {db dt δ R z K U y low b v a j c x S k i p L back:ℤ}
  (cc:4*c<=4*z+y) (hk:2*k=K) (hi:i<=low) (hl:L<= -16)
- (fee:2*S<=3*(4*z+y)) (hj:j<=y) (b0:4*z+32<=y) (sm:y<=4500) (bp:p<=back)
+ (fee:2*S<=3*(4*z+y)) (hj:j<=y) (b0:4*z+32<=y) (sm:y<=6600) (bp:p<=back)
  (sumT:0<=tiny76.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-tiny76.offset*dt) (524288+z)
     c b v i p (2*δ) z L x S j) (sumF:0<=fit76.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-fit76.offset*dt) (524288+z)
     c b v i p (2*δ) z L x S j) (sumN:0<=back76.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-back76.offset*dt) (524288+z)
@@ -63,7 +63,7 @@ theorem uDbP {db dt δ R z K U y low b v a j c x S k i p L:ℤ}
  (cc:4*c<=4*z+y) (xx:4*x<=8*z+y)
  (hk:2*k=K) (hi:i<=low) (hl:L<= -16) (db0:0<=db) (dt0:0<=dt) (del:0<=δ)
  (fee:2*S<=3*(4*z+y))
- (hj:j<=y) (band:32255<=y \/ 320*j<=2097152+133*y /\ 4500<=y /\ ((17248<=y /\ 576*j<=2097152+265*y) \/ 100*j<=51200+53*y))
+ (hj:j<=y) (band:32255<=y \/ 320*j<=2097152+133*y /\ 6600<=y /\ ((17248<=y /\ 576*j<=2097152+265*y) \/ 4096*j<=2097152+2131*y))
  (sumHigh:0<=uAZX.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-uAZX.offset*dt) (524288+z)
     c b v i p (2*δ) z L x S j)
  (sumJ:0<=uAZY.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-uAZY.offset*dt) (524288+z)
@@ -91,7 +91,7 @@ theorem uDbP {db dt δ R z K U y low b v a j c x S k i p L:ℤ}
  rcases band with high|⟨cap,lo,pair⟩
  .refine Or.inl ⟨by exact_mod_cast high,?_⟩
   linarith only[cc,xx,hk,hi,hl,db0,dt0,del,fee,sumHigh]
- .have band74:((17248:ℚ)<=y /\ 576*(j:ℚ)<=2097152+265*(y:ℚ)) \/ 100*(j:ℚ)<=51200+53*(y:ℚ):=by
+ .have band74:((17248:ℚ)<=y /\ 576*(j:ℚ)<=2097152+265*(y:ℚ)) \/ 4096*(j:ℚ)<=2097152+2131*(y:ℚ):=by
    exact_mod_cast pair
   refine Or.inr ⟨(j:ℚ),hj,by exact_mod_cast cap,by exact_mod_cast lo,band74,?_,?_⟩
   .linarith only[cc,xx,hk,hi,hl,db0,dt0,del,fee,sumJ]

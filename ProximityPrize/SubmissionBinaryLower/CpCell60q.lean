@@ -8,483 +8,9 @@ namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 section
 set_option maxRecDepth 11000
 set_option maxHeartbeats 25300000 in
-theorem tree_q {k l s a d o z i b yy R H T w g e m π₀ xr yr uu zz y g₁ zd P rA rB rC rD rE:ℤ}
- (L:0<= i)
- (V:0<= b)
- (E5:0<= i-b)
- (F:0<= -i+e)
- (c2:0<= 1-e)
- (j:0<= H)
- (c3:0<= 1-i-H)
- (d4:0<= -H+e)
- (b2:0<= a)
- (d9:0<= a-z)
- (a0:0<= z)
- (h3:0<= 1-z)
- (e2:0<= m)
- (a9:0<= 2*o+4*g-m)
- (h:0<= k+2*i-m)
- (Q:0<= k+2*i)
- (p:0<= -2*d+o)
- (e7:0<= 1+2*d-o)
- (h9:0<= y)
- (I:0<= 1-y)
- (a5:0<= g₁)
- (A:0<= -a+2*o+i+y)
- (c8:0<= g)
- (k1:0<= s)
- (a1:0<= zd)
- (G:0<= yy)
- (b6:0<= -g\/0<= -yy)
- (q:0<= -d+P)
- (x:0<= d+P)
- (b0:0<= i+R-g+P\/0<= 2+2*a-2*o+2*i+4*R-m-2*y+4*P)
- (r:0<= k+3*i+T)
- (d3:0<= 1+4*R-e+π₀)
- (b8:0<= 1+4*T+π₀)
- (a6:0<= a+3*i-π₀\/0<= 4*i-e+4*m-π₀\/0<= 2*a-2*o+2*i+2*m-π₀-y)
- (a8:0<= a+3*i+2*m-π₀\/0<= 4*i-e+4*m-π₀)
- (K:0<= -l+2*i\/0<= -l-o+2*i-2*g+2*m)
- (t:0<= -2*l+4*i+3*m)
- (m9:0<= 2*a+2*i+4*R-m\/0<= a-o+i+2*R-2*g+m)
- (c1:0<= 2*a+2*i+4*R+m)
- (S:0<= 2*o+4*g-3*m\/0<= a-o+i+2*R-2*g+m/\0<= -a+o-i-2*R+2*g-m)
- (u:0<= -e\/0<= -g/\0<= -y\/0<= -1+g/\0<= -1+y)
- (B:0<= -e\/0<= -g₁/\0<= 2*d-o\/0<= -1+g₁/\0<= -1-2*d+o)
- (c5:0<= a-i+e-m\/0<= -2-a+i-e+m)
- (c:0<= -s\/0<= -s-R-zd\/0<= -s-T-g₁)
- (N:0<= -s\/0<= -4*s+π₀-4*zd\/0<= -4*s+2*d-o-4*T)
- (c0:0<= a+d-o+R-g+2*g₁\/0<= 2+2*a+4*d-2*o+2*i+4*R-2*e-m+8*g₁)
- (D:0<= -g\/0<= a+2*d-i+e-m+4*g₁)
- (a4:0<= k-2*a-4*R+4*H\/0<= k+l-o+4*H-2*g)
- (b1:0<= -k+2*a+4*R-4*H+2*xr)
- (a7:0<= k-2*a-4*R+4*H-2*xr)
- (c4:0<= l+2*a-o+4*R-2*g+2*yr)
- (n:0<= -l-2*a+o-4*R+2*g-2*yr)
- (b3:0<= a-o+2*R-T-2*g+uu)
- (b4:0<= -a+o-2*R+T+2*g-uu)
- (E:0<= a-o-yy+R-g+zz)
- (g2:0<= -a+o+yy-R+g-zz)
- (d8:0<= xr-yr\/0<= xr)
- (b9:0<= -xr+yr\/0<= yr)
- (a3:0<= -xr\/0<= -yr)
- (b7:0<= uu-zz\/0<= -yr+uu)
- (f0:0<= -uu+zz\/0<= -yr+zz)
- (C:0<= yr-uu\/0<= yr-zz)
- (M:0<= 1+w)
- (f6:0<= 1+w+yr\/0<= 1+w+yr-zz)
- (g3:0<= 1+w+xr\/0<= 1+w+yr-zz)
- (Xh:0<= 6*k-4*l-2*s+a+11*d-4*o-z+28*i-6*b+3*P)
- (k4:0<= rA)
- (d2:0<= 1-rA)
- (c6:0<= w+rA)
- (e5:0<= rB)
- (W:0<= 1-rB)
- (e6:0<= rC)
- (U:0<= 1-rC)
- (v:0<= w+yr+rB\/0<= w+yr-zz+rC)
- (h5:0<= rD)
- (d1:0<= 1-rD)
- (b5:0<= w+xr+rD\/0<= w+yr-zz+rC)
- (V3:0<= rE)
- (V2:0<= 1-rE)
- (J:0<= -k\/0<= -2+k)
- (g0:0<= -xr-rB\/0<= -2+xr+rB)
- (v8:0<= -xr+rB\/0<= -2+xr-rB)
- (g7:0<= -yr-rD\/0<= -2+yr+rD)
- (J7:0<= -2-l+o\/0<= l-o)
- (g4:0<= -a+z\/0<= -2+a-z)
- (d5:0<= -a-z\/0<= -2+a+z)
- (k5:0<= -k+xr-rB\/0<= -2+k-xr+rB)
- (l6:0<= -k-2*z-2*rB\/0<= -4+k+2*z+2*rB)
- (c7:0<= -1-d\/0<= d)
- (p1:0<= -o\/0<= -1+o)
- (g8:0<= -1-R\/0<= R)
- (B7:0<= -yr\/0<= -1+yr)
- (f4:0<= -P\/0<= -1+P)
- (K1:0<= -l+o\/0<= -2+l-o)
- (a2:0<= -R+T\/0<= -2+R-T)
- (e3:0<= -d-P\/0<= -2+d+P)
- (s2:0<= -2-xr-uu+rA\/0<= xr+uu-rA)
- (f5:0<= -d\/0<= -1+d)
- (h4:0<= -z\/0<= -1+z)
- (d6:0<= -i\/0<= -1+i)
- (k2:0<= -e\/0<= -1+e)
- (x7:0<= -2+2*P\/0<= -2*P)
- (f7:0<= d-P\/0<= -2-d+P)
- (E7:0<= -2-d+P\/0<= d-P)
- (e1:0<= -2-yy+g-rC\/0<= yy-g+rC)
- (e9:0<= -yy-g-rC\/0<= -2+yy+g+rC)
- (t0:0<= -1-o\/0<= o)
- (d0:0<= -g\/0<= -1+g)
- (e4:0<= -1+yy-uu\/0<= -yy+uu)
- (j1:0<= -1-2*H-uu\/0<= 2*H+uu)
- (f9:0<= -yy+g-rC\/0<= -2+yy-g+rC)
- (L2:0<= -uu-rA-rB\/0<= -2+uu+rA+rB)
- (m0:0<= -2-yr+rD\/0<= yr-rD)
- (g5:0<= -4-k+2*a+2*rB\/0<= k-2*a-2*rB)
- (c9:0<= -2-R+T\/0<= R-T)
- (l0:0<= -k+R-T\/0<= -2+k-R+T)
- (L4:0<= -k-a+z\/0<= -2+k+a-z)
- (L5:0<= -s\/0<= -1+s)
- (y0:0<= yr-P\/0<= -1-yr+P)
- (L7:0<= -1-d-g\/0<= d+g)
- (L9:0<= k-2*P\/0<= -2-k+2*P)
- (p3:0<= -k-2*P\/0<= -2+k+2*P)
- (M0:0<= -2-k+d+P\/0<= k-d-P)
- (z7:0<= -k-d-P\/0<= -2+k+d+P)
- (f1:0<= -2-uu+rA-rB\/0<= uu-rA+rB)
- (g6:0<= 3*d-P\/0<= -2-3*d+P)
- (h0:0<= -2+xr-uu+rA\/0<= -xr+uu-rA)
- (j7:0<= -2-xr+uu+rA\/0<= xr-uu-rA)
- (k6:0<= -2-yr-rD\/0<= yr+rD)
- (e0:0<= -2-xr+rB\/0<= xr-rB)
- (j8:0<= -2-xr-rB\/0<= xr+rB)
- (F4:0<= -s+4*i\/0<= -1+s-4*i)
- (M6:0<= -l-o+2*i\/0<= -2+l+o-2*i)
- (p9:0<= -R\/0<= -1+R)
- (s4:0<= -yy-3*g-rC\/0<= -2+yy+3*g+rC)
- (N2:0<= -2*d-yy+g-rC\/0<= -2+2*d+yy-g+rC)
- (y2:0<= 2*k-d-P\/0<= -2-2*k+d+P)
- (u6:0<= -k+xr+rB\/0<= -2+k-xr-rB)
- (F5:0<= xr-uu-rA\/0<= -2-xr+uu+rA)
- (C8:0<= -xr+uu-rA\/0<= -2+xr-uu+rA)
- (N6:0<= -a+z-2*P\/0<= -2+a-z+2*P)
- (t6:0<= -k-2*a-2*rB\/0<= -4+k+2*a+2*rB)
- (F7:0<= -a+z-2*T\/0<= -2+a-z+2*T)
- (r4:0<= -k+2*z-2*rB\/0<= -4+k-2*z+2*rB)
- (F8:0<= -4-k-2*z+2*rB\/0<= k+2*z-2*rB)
- (u8:0<= -4-k+2*z+2*rB\/0<= k-2*z-2*rB)
- (u9:0<= -9*d-P\/0<= -2+9*d+P)
- (w6:0<= -d+2*g₁-P\/0<= -2+d-2*g₁+P)
- (p4:0<= -1-w\/0<= w)
- (v0:0<= -a+z-2*R\/0<= -2+a-z+2*R)
- (w7:0<= -2-a-z-2*xr\/0<= a+z+2*xr)
- (l4:0<= -2-uu-rA+rB\/0<= uu+rA-rB)
- (k9:0<= -uu\/0<= -1+uu)
- (r6:0<= -2-l-o+6*i\/0<= l+o-6*i)
- (G1:0<= -2-l-o+4*e\/0<= l+o-4*e)
- (D0:0<= -k+l+o-6*i\/0<= -2+k-l-o+6*i)
- (P8:0<= -rA\/0<= -1+rA)
- (q7:0<= m-P\/0<= -1-m+P)
- (G5:0<= -2-R+T+4*P\/0<= R-T-4*P)
- (G8:0<= -2-k+xr+rB\/0<= k-xr-rB)
- (e8:0<= -H\/0<= -1+H)
- (G9:0<= -rB\/0<= -1+rB)
- (r8:0<= -H-yr\/0<= -1+H+yr)
- (r9:0<= -H-g\/0<= -1+H+g)
- (g9:0<= -1-H-uu\/0<= H+uu)
- (D3:0<= -1-b-uu\/0<= b+uu)
- (n6:0<= -1-m-uu\/0<= m+uu)
- (x1:0<= -4-k+2*o+2*R+2*rA\/0<= k-2*o-2*R-2*rA)
- (j9:0<= 2*d-o\/0<= -1-2*d+o)
- (k3:0<= -2-4*i-R-T\/0<= 4*i+R+T)
- (q2:0<= -m\/0<= -1+m)
- (H6:0<= i-P\/0<= -1-i+P)
- (k0:0<= -2-k\/0<= k)
- (h6:0<= -4-k-2*z-2*rB\/0<= k+2*z+2*rB)
- (y9:0<= -a-3*z\/0<= -2+a+3*z)
- (p5:0<= -a+5*z\/0<= -2+a-5*z)
- (R8:0<= -1+k-d\/0<= -k+d)
- (A8:0<= -2+k-2*d\/0<= -k+2*d)
- (S0:0<= -1+2*k-d\/0<= -2*k+d)
- (S2:0<= -1-d+b\/0<= d-b)
- (r0:0<= -1-d+H\/0<= d-H)
- (I2:0<= -d-2*o-P\/0<= -2+d+2*o+P)
- (D6:0<= -a+3*z\/0<= -2+a-3*z)
- (S3:0<= -a+7*z\/0<= -2+a-7*z)
- (S6:0<= -k-2*o-2*R-2*rA\/0<= -4+k+2*o+2*R+2*rA)
- (l8:0<= -4-k-2*o-2*R+2*rA\/0<= k+2*o+2*R-2*rA)
- (r1:0<= -k-2*o+2*R-2*rA\/0<= -4+k+2*o-2*R+2*rA)
- (p7:0<= -4-k+2*o-2*R+2*rA\/0<= k-2*o+2*R-2*rA)
- (I8:0<= -4-k+2*z-2*rB\/0<= k-2*z+2*rB)
- (T5:0<= -H-P\/0<= -1+H+P)
- (k7:0<= -i+P\/0<= -1+i-P)
- (d7:0<= -k-2*i\/0<= -2+k+2*i)
- (v6:0<= -k-i\/0<= -1+k+i)
- (h7:0<= -d-i\/0<= -1+d+i)
- (B3:0<= -d-e\/0<= -1+d+e)
- (D9:0<= -H+y\/0<= -1+H-y)
- (l9:0<= -2+yy+g-rC\/0<= -yy-g+rC)
- (U7:0<= -2+4*o-xr+rB\/0<= -4*o+xr-rB)
- (E1:0<= -2-3*yr+rD\/0<= 3*yr-rD)
- (U8:0<= -uu+rA-rB\/0<= -2+uu-rA+rB)
- (x6:0<= -R-e\/0<= -1+R+e)
- (B5:0<= -a+z+2*H\/0<= -2+a-z-2*H)
- (E2:0<= -a-z+2*H\/0<= -2+a+z-2*H)
- (j6:0<= -2-k+xr-rB\/0<= k-xr+rB)
- (E4:0<= a-i\/0<= -1-a+i)
- (m3:0<= -w-rA\/0<= -1+w+rA)
- (q4:0<= -m+rC\/0<= -1+m-rC)
- (J4:0<= -R+w\/0<= -1+R-w)
- (M2:0<= z-P\/0<= -1-z+P)
- (z3:0<= b-P\/0<= -1-b+P)
- (g1:0<= -i+H\/0<= -1+i-H)
- (F3:0<= -2-k-2*d\/0<= k+2*d)
- (A1:0<= -1-d-2*g\/0<= d+2*g)
- (N4:0<= -z-i\/0<= -1+z+i)
- (E6:0<= yr-uu\/0<= -1-yr+uu)
- (K3:0<= -xr-uu+rA\/0<= -2+xr+uu-rA)
- (t1:0<= -2-R+T+2*g\/0<= R-T-2*g)
- (h2:0<= -a+o\/0<= -1+a-o)
- (K9:0<= -1-R-g₁\/0<= R+g₁)
- (m4:0<= -a+2*o+z\/0<= -2+a-2*o-z)
- (M3:0<= d-o\/0<= -1-d+o)
- (C6:0<= -2-k-a+z\/0<= k+a-z)
- (A0:0<= -m-y\/0<= -1+m+y)
- (N9:0<= -1-d+rB\/0<= d-rB)
- (y4:0<= -4-k+2*z-6*rB\/0<= k-2*z+6*rB)
- (P3:0<= -4-k-2*o+2*T+2*rA\/0<= k+2*o-2*T-2*rA)
- (F9:0<= -4-k-14*o+2*T+2*rA\/0<= k+14*o-2*T-2*rA)
- (P5:0<= yy-g-rC\/0<= -2-yy+g+rC)
- (s6:0<= 2*a-2*z-2*i\/0<= -2-2*a+2*z+2*i)
- (A5:0<= -H-2*m\/0<= -1+H+2*m)
- (n7:0<= -i+2*P\/0<= -1+i-2*P)
- (q9:0<= -4-k-2*o+2*R+2*rA\/0<= k+2*o-2*R-2*rA)
- (n2:0<= -k+2*o+2*R-2*rA\/0<= -4+k-2*o-2*R+2*rA)
- (t8:0<= -i-P\/0<= -1+i+P)
- (H7:0<= -2-k-2*H\/0<= k+2*H)
- (l1:0<= -1+yr-uu\/0<= -yr+uu)
- (j5:0<= -2-l-o-2*R\/0<= l+o+2*R)
- (R7:0<= -2-l-o-R-T\/0<= l+o+R+T)
- (s0:0<= -2-yr+2*P+rD\/0<= yr-2*P-rD)
- (R9:0<= -k-2*z+6*rB\/0<= -4+k+2*z-6*rB)
- (I4:0<= -a+z+2*g₁\/0<= -2+a-z-2*g₁)
- (B0:0<= -4-2*k\/0<= 2*k)
- (v5:0<= -2-2*o-xr+rB\/0<= 2*o+xr-rB)
- (n9:0<= -i-g\/0<= -1+i+g)
- (h1:0<= -d-g\/0<= -1+d+g)
- (f2:0<= -d+y\/0<= -1+d-y)
- (I6:0<= -k-2*o-2*R+2*rA\/0<= -4+k+2*o+2*R-2*rA)
- (x5:0<= -xr-2*rA+rB\/0<= -2+xr+2*rA-rB)
- (s1:0<= -4-k+2*l+2*T+2*rA\/0<= k-2*l-2*T-2*rA)
- (I7:0<= -2-d+4*i-P\/0<= d-4*i+P)
- (u0:0<= -2+2*i-xr+rB\/0<= -2*i+xr-rB)
- (B2:0<= -1-e+rB\/0<= e-rB)
- (s8:0<= -1-T-m\/0<= T+m)
- (I9:0<= -4-3*k+2*o+2*R+2*rA\/0<= 3*k-2*o-2*R-2*rA)
- (U2:0<= -xr-3*yr+rC-rE\/0<= -2+xr+3*yr-rC+rE)
- (J0:0<= -4-k-6*o-2*R+2*rA\/0<= k+6*o+2*R-2*rA)
- (U5:0<= -d+g₁\/0<= -1+d-g₁)
- (s9:0<= -1-i-w\/0<= i+w)
- (J1:0<= -1-i+rA\/0<= i-rA)
- (y1:0<= -2*T-xr-rB\/0<= -2+2*T+xr+rB)
- (D1:0<= -2*R-xr+rB\/0<= -2+2*R+xr-rB)
- (B6:0<= -k+2*o-2*T-2*rA\/0<= -4+k-2*o+2*T+2*rA)
- (J5:0<= -k-2*o+2*T-2*rA\/0<= -4+k+2*o-2*T+2*rA)
- (u7:0<= -m+xr\/0<= -1+m-xr)
- (v1:0<= -yr+2*uu+rD\/0<= -2+yr-2*uu-rD)
- (f8:0<= -k-4*H-yr-rD\/0<= -2+k+4*H+yr+rD)
- (J6:0<= -1-R-xr\/0<= R+xr)
- (f3:0<= -2-3*yy+g-rC\/0<= 3*yy-g+rC)
- (k8:0<= -d+2*R-P\/0<= -2+d-2*R+P)
- (p2:0<= -1-m-zz\/0<= m+zz)
- (K2:0<= -b-g\/0<= -1+b+g)
- (j4:0<= -g₁\/0<= -1+g₁)
- (K7:0<= -k+2*o-2*R+2*rA\/0<= -4+k-2*o+2*R-2*rA)
- (u3:0<= -2*s-xr-rB\/0<= -2+2*s+xr+rB)
- (F0:0<= -2-k-yy+g-rC\/0<= k+yy-g+rC)
- (w0:0<= -2-yy+g+rC\/0<= yy-g-rC)
- (F1:0<= -g-y\/0<= -1+g+y)
- (t4:0<= 2*g₁-P\/0<= -1-2*g₁+P)
- (w3:0<= 3*yy-g-rC\/0<= -2-3*yy+g+rC)
- (s3:0<= -k-g\/0<= -1+k+g)
- (z8:0<= -1-d+3*R\/0<= d-3*R)
- (w4:0<= -R-P\/0<= -1+R+P)
- (z9:0<= -d-2*T-P\/0<= -2+d+2*T+P)
- (M7:0<= -k-2*a+4*o-2*rB\/0<= -4+k+2*a-4*o+2*rB)
- (M9:0<= -2*yy-xr-rB\/0<= -2+2*yy+xr+rB)
- (N1:0<= -2-R+7*T\/0<= R-7*T)
- (C7:0<= -1-R-yr\/0<= R+yr)
- (q0:0<= k-yy-g-rC\/0<= -2-k+yy+g+rC)
- (F6:0<= -k+2*z+4*g-2*rB\/0<= -4+k-2*z-4*g+2*rB)
- (P0:0<= -yy-g+2*P-rC\/0<= -2+yy+g-2*P+rC)
- (t7:0<= -g+g₁\/0<= -1+g-g₁)
- (n0:0<= -o-g₁\/0<= -1+o+g₁)
- (A3:0<= yy-P\/0<= -1-yy+P)
- (q1:0<= -2-R+T+2*g₁\/0<= R-T-2*g₁)
- (P9:0<= 1-g\/0<= -2+g)
- (Q0:0<= yr-zz\/0<= -1-yr+zz)
- (D2:0<= -s+i\/0<= -1+s-i)
- (j3:0<= -a+z+2*m\/0<= -2+a-z-2*m)
- (Q6:0<= k+2*o+2*R+2*rA\/0<= -4-k-2*o-2*R-2*rA)
- (R0:0<= -4-k+2*o-4*i-2*R+2*rA\/0<= k-2*o+4*i+2*R-2*rA)
- (A7:0<= -2-l-d+o+P\/0<= l+d-o-P)
- (x3:0<= -2-l-2*s+o\/0<= l+2*s-o)
- (l7:0<= -1-o-g₁\/0<= o+g₁)
- (h8:0<= -k-2*a+4*xr-2*rB\/0<= -4+k+2*a-4*xr+2*rB)
- (I3:0<= -o-i\/0<= -1+o+i)
- (I5:0<= -1-s+y\/0<= s-y)
- (T0:0<= -4-k+10*o+2*T+2*rA\/0<= k-10*o-2*T-2*rA)
- (T4:0<= -1-s-R\/0<= s+R)
- (l2:0<= -1-s-T\/0<= s+T)
- (B4:0<= -1-a+i\/0<= a-i)
- (T9:0<= -k-4*s-2*o-2*T-2*rA\/0<= -4+k+4*s+2*o+2*T+2*rA)
- (U0:0<= -k-4*s-2*o-2*R-2*rA\/0<= -4+k+4*s+2*o+2*R+2*rA)
- (U3:0<= -4-k+4*d-2*o-2*T-2*rA\/0<= k-4*d+2*o+2*T+2*rA)
- (V0:0<= -k-2*i+R-T\/0<= -2+k+2*i-R+T)
- (K5:0<= -1+o-H\/0<= -o+H)
- (l5:0<= -4-k-2*z-2*xr\/0<= k+2*z+2*xr)
- (w9:0<= -l+o-2*H\/0<= -2+l-o+2*H)
- (L0:0<= -s+2*m\/0<= -1+s-2*m)
- (t2:0<= -2-yy+g-2*y-rC\/0<= yy-g+2*y+rC)
- (x9:0<= -H+P\/0<= -1+H-P)
- (z6:0<= 1-s-rC\/0<= -2+s+rC)
- (C4:0<= -1-d-yy\/0<= d+yy)
- (t5:0<= -2-k-d+2*o-P\/0<= k+d-2*o+P)
- (y3:0<= -4-k+14*o+2*T+2*rA\/0<= k-14*o-2*T-2*rA)
- (N5:0<= -4-3*k+2*o+2*T+2*rA\/0<= 3*k-2*o-2*T-2*rA)
- (r5:0<= -z-yy\/0<= -1+z+yy)
- (n1:0<= -R-xr\/0<= -1+R+xr)
- (r7:0<= -2-R+T+4*m\/0<= R-T-4*m)
- (v2:0<= -d+4*i-xr-P-rB\/0<= -2+d-4*i+xr+P+rB)
- (H0:0<= -z-g₁\/0<= -1+z+g₁)
- (D4:0<= -4-k+2*o+2*T+8*g₁+2*rA\/0<= k-2*o-2*T-8*g₁-2*rA)
- (R3:0<= -4-k+12*d-2*o+2*R+2*rA\/0<= k-12*d+2*o-2*R-2*rA)
- (R6:0<= -4-5*k+2*o+2*T+2*rA\/0<= 5*k-2*o-2*T-2*rA)
- (I1:0<= -2-l+o+4*e\/0<= l-o-4*e)
- (n8:0<= g-e\/0<= -1-g+e)
- (p6:0<= -i+2*g\/0<= -1+i-2*g)
- (S4:0<= -2-xr-2*P-rB\/0<= xr+2*P+rB)
- (x4:0<= -k-2*a+2*rB\/0<= -4+k+2*a-2*rB)
- (m7:0<= yy+g-rC\/0<= -2-yy-g+rC)
- (z2:0<= 3*yy+g-rC\/0<= -2-3*yy-g+rC)
- (B1:0<= -3*uu-rA-rB\/0<= -2+3*uu+rA+rB)
- (T1:0<= -k-2*s-yy-g-rC\/0<= -2+k+2*s+yy+g+rC)
- (T3:0<= -1+i-rB\/0<= -i+rB)
- (U9:0<= -1-l+d\/0<= l-d)
- (u1:0<= -2-k-l+2*a-o\/0<= k+l-2*a+o)
- (p0:0<= -R-g₁\/0<= -1+R+g₁)
- (K8:0<= -4-k+8*s+2*o+2*R+2*rA\/0<= k-8*s-2*o-2*R-2*rA)
- (K0:0<= -1-H-w\/0<= H+w)
- (J9:0<= -2-yy-g+2*y-rC\/0<= yy+g-2*y+rC)
- (v9:0<= -w-rC\/0<= -1+w+rC)
- (C1:0<= -o-3*P\/0<= -1+o+3*P)
- (q5:0<= -2+a+d+z+P\/0<= -a-d-z-P)
- (z5:0<= -2-l-o-2*H\/0<= l+o+2*H)
- (M4:0<= -1-zz+2*rC\/0<= zz-2*rC)
- (q6:0<= -2+k-2*zz\/0<= -k+2*zz)
- (v3:0<= -yy+g-2*e-rC\/0<= -2+yy-g+2*e+rC)
- (y6:0<= -xr+uu+rA\/0<= -2+xr-uu-rA)
- (Q2:0<= -2-2*o-yr-rD\/0<= 2*o+yr+rD)
- (G4:0<= -2-4*d-yr-rD\/0<= 4*d+yr+rD)
- (G7:0<= 2*k-xr-rB\/0<= -2-2*k+xr+rB)
- (Q4:0<= -k+2*o+2*R+2*rA\/0<= -4+k-2*o-2*R-2*rA)
- (y7:0<= -2-k+xr-uu+rA\/0<= k-xr+uu-rA)
- (H2:0<= -R+T+2*g\/0<= -2+R-T-2*g)
- (R1:0<= -R+T+2*y\/0<= -2+R-T-2*y)
- (H4:0<= -2-l+o+4*y\/0<= l-o-4*y)
- (l3:0<= -1-i+rB\/0<= i-rB)
- (m6:0<= -2+2*i-yy+g-rC\/0<= -2*i+yy-g+rC)
- (z1:0<= -a-z-4*yy-yr-rD\/0<= -2+a+z+4*yy+yr+rD)
- (t9:0<= -1-g+m\/0<= g-m)
- (D7:0<= -1-i+rC\/0<= i-rC)
- (S8:0<= -k-2*l-4*o-2*T+2*rA\/0<= -4+k+2*l+4*o+2*T-2*rA)
- (S9:0<= k+2*z+2*xr\/0<= -4-k-2*z-2*xr)
- (T7:0<= -1+H-zz\/0<= -H+zz)
- (T8:0<= -k-2*a+4*o-2*xr\/0<= -4+k+2*a-4*o+2*xr)
- (U1:0<= -2*k-2*T\/0<= -2+2*k+2*T)
- (J3:0<= yr-g₁\/0<= -1-yr+g₁)
- (L1:0<= -4+k-2*o-2*R-2*rA\/0<= -k+2*o+2*R+2*rA)
- (m5:0<= -2-l+o+4*P\/0<= l-o-4*P)
- (G0:0<= -2-d+R-T-P\/0<= d-R+T+P)
- (J8:0<= -k-2*o-4*i-2*R-2*rA\/0<= -4+k+2*o+4*i+2*R+2*rA)
- (B8:0<= -2-k-xr-3*rB\/0<= k+xr+3*rB)
- (u2:0<= 2*d-rA\/0<= -1-2*d+rA)
- (m8:0<= -d+H\/0<= -1+d-H)
- (r3:0<= -1-i+y\/0<= i-y)
- (K4:0<= -1-i+e\/0<= i-e)
- (K6:0<= -k-2*o+xr+rB\/0<= -2+k+2*o-xr-rB)
- (E9:0<= z-g\/0<= -1-z+g)
- (t3:0<= -1-2*d-R\/0<= 2*d+R)
- (P1:0<= -i-2*P\/0<= -1+i+2*P)
- (n5:0<= -i-2*g\/0<= -1+i+2*g)
- (x0:0<= 2*d-R+T\/0<= -2-2*d+R-T)
- (R2:0<= -l+o-yr+2*zz-rD\/0<= -2+l-o+yr-2*zz+rD)
- (D5:0<= -1+a-w\/0<= -a+w)
- (q3:0<= -xr+2*P-rB\/0<= -2+xr-2*P+rB)
- (H8:0<= -4-k+2*a+8*P+2*rB\/0<= k-2*a-8*P-2*rB)
- (H9:0<= -k-10*a-2*rB\/0<= -4+k+10*a+2*rB)
- (z0:0<= -2+2*i-uu-rA+rB\/0<= -2*i+uu+rA-rB)
- (n3:0<= uu-g₁\/0<= -1-uu+g₁)
- (p8:0<= -2*k-g₁\/0<= -1+2*k+g₁)
- (N8:0<= 2*o-yy+g-rC\/0<= -2-2*o+yy-g+rC)
- (P4:0<= -1-3*i-R\/0<= 3*i+R)
- (v7:0<= -1-H+g\/0<= H-g)
- (y8:0<= -2-k+xr+uu+rA\/0<= k-xr-uu-rA)
- (B9:0<= -yy-g-xr+3*yr-rE\/0<= -2+yy+g+xr-3*yr+rE)
- (E8:0<= -k+2*a+2*rB\/0<= -4+k-2*a-2*rB)
- (C0:0<= -k+xr-3*uu-rA\/0<= -2+k-xr+3*uu+rA)
- (x8:0<= -k-2*i+xr-rB\/0<= -2+k+2*i-xr+rB)
- (L3:0<= -i-uu\/0<= -1+i+uu)
- (w2:0<= -1+g-g₁\/0<= -g+g₁)
- (s5:0<= -1+k-m\/0<= -k+m)
- (C5:0<= -1+s-m\/0<= -s+m)
- (M5:0<= -k+2*zz\/0<= -2+k-2*zz)
- (j2:0<= -k+6*z+2*rB\/0<= -4+k-6*z-2*rB)
- (m1:0<= -2+a-2*o-z\/0<= -a+2*o+z)
- (N0:0<= -2-xr+4*g₁-rB\/0<= xr-4*g₁+rB)
- (u5:0<= -2-d-2*R-P\/0<= d+2*R+P)
- (N7:0<= -k+xr-2*rA-rB\/0<= -2+k-xr+2*rA+rB)
- (P2:0<= -1-g₁+2*rB\/0<= g₁-2*rB)
- (C9:0<= -xr-uu+2*P-rA\/0<= -2+xr+uu-2*P+rA)
- (w8:0<= -xr+4*g₁-rB\/0<= -2+xr-4*g₁+rB)
- (A4:0<= -g+2*rA\/0<= -1+g-2*rA)
- (G6:0<= -2-k+2*d+2*P\/0<= k-2*d-2*P)
- (Q8:0<= -k-T\/0<= -1+k+T)
- (Q9:0<= -4-k+2*d-2*z+2*P+2*rB\/0<= k-2*d+2*z-2*P-2*rB)
- (q8:0<= -1-yr-uu\/0<= yr+uu)
- (x2:0<= -w-y\/0<= -1+w+y)
- (H3:0<= 2*e-g₁\/0<= -1-2*e+g₁)
- (H5:0<= -1+k-s\/0<= -k+s)
- (v4:0<= -2-k+d-2*R+P\/0<= k-d+2*R-P)
- (R4:0<= -2-d+2*g₁-P\/0<= d-2*g₁+P)
- (s7:0<= -d+4*y-P\/0<= -2+d-4*y+P)
- (I0:0<= -1-2*a-d\/0<= 2*a+d)
- (S7:0<= -2-k+d+2*g₁+P\/0<= k-d-2*g₁-P)
- (T2:0<= -k+R-T+4*y\/0<= -2+k-R+T-4*y)
- (E0:0<= -k+4*g₁\/0<= -2+k-4*g₁)
- (J2:0<= -a+rB\/0<= -1+a-rB)
- (V1:0<= -k+2*d+2*P\/0<= -2+k-2*d-2*P)
- (L6:0<= -1+2*o-xr\/0<= -2*o+xr)
- (F2:0<= -2+k-3*d-P\/0<= -k+3*d+P)
- (A6:0<= -1-g₁+rC\/0<= g₁-rC)
- (R5:0<= -k-2*a+2*xr-4*g₁\/0<= -4+k+2*a-2*xr+4*g₁)
- (z4:0<= -4-k-2*a+2*xr-4*g₁\/0<= k+2*a-2*xr+4*g₁)
- (u4:0<= -4-k-2*z+4*P+2*rB\/0<= k+2*z-4*P-2*rB)
- (w1:0<= -k+2*d+R-T\/0<= -2+k-2*d-R+T)
- (C2:0<= -2*s+2*R-2*T\/0<= -2+2*s-2*R+2*T)
- (C3:0<= -2*k+2*xr\/0<= -2+2*k-2*xr)
- (L8:0<= -1-zz+3*g₁\/0<= zz-3*g₁)
- (M1:0<= -k+4*i+xr-rB\/0<= -2+k-4*i-xr+rB)
- (M8:0<= -4-k-2*z+4*P-2*rB\/0<= k+2*z-4*P+2*rB)
- (N3:0<= -l-o+8*g₁\/0<= -2+l+o-8*g₁)
- (w5:0<= -1+2*z-g₁\/0<= -2*z+g₁)
- (A2:0<= -2-2*k-2*R-2*T-2*g₁\/0<= 2*k+2*R+2*T+2*g₁)
- (y5:0<= z-rB\/0<= -1-z+rB)
- (P7:0<= -k-2*d-R-T\/0<= -2+k+2*d+R+T)
- (G2:0<= k-3*d-P\/0<= -2-k+3*d+P)
- (G3:0<= -1+2*y-g₁\/0<= -2*y+g₁)
- (Q3:0<= H-uu\/0<= -1-H+uu)
- (Q5:0<= -2-d+xr-3*P+rB\/0<= d-xr+3*P-rB)
- (j0:0<= -d-yr\/0<= -1+d+yr)
- (Q7:0<= -d-2*g₁\/0<= -1+d+2*g₁)
- (H1:0<= -d+2*H-P\/0<= -2+d-2*H+P)
- (A9:0<= -z-2*w\/0<= -1+z+2*w)
- (S5:0<= -1+zz-g₁\/0<= -zz+g₁)
- (n4:0<= -1-y+rA\/0<= y-rA)
- (r2:0<= -b-y\/0<= -1+b+y)
- (D8:0<= -1-w-y\/0<= w+y)
- (T6:0<= -k-d-R-T-P\/0<= -2+k+d+R+T+P)
- (U4:0<= -4-k+2*a+4*g₁+2*rB\/0<= k-2*a-4*g₁-2*rB)
- (U6:0<= a-2*o-z\/0<= -2-a+2*o+z)
- (E3:0<= -d+z\/0<= -1+d-z)
- (P6:0<= -k+l+o-2*g₁\/0<= -2+k-l-o+2*g₁)
- (Q1:0<= -2-k+xr+3*uu-rA\/0<= k-xr-3*uu+rA)
- (m2:0<= -2-k+l-o-2*H\/0<= k-l+o+2*H)
- (S1:0<= -k-R-T+2*e\/0<= -2+k+R+T-2*e):0<=7*k-3*l-6*s-d+2*o+24*i-2*R+2*H+2*w+3*P:=by
+lemma tree_q{k l s a d o z i b yy R H T w g e m π₀ xr yr uu zz y g₁ zd P rA rB rC rD rE:ℤ}(L:0<= i)(V:0<= b)(E5:0<= i-b)(F:0<= -i+e)(c2:0<= 1-e)(j:0<= H)(c3:0<= 1-i-H)(d4:0<= -H+e)(b2:0<= a)(d9:0<= a-z)(a0:0<= z)(h3:0<= 1-z)(e2:0<= m)(a9:0<= 2*o+4*g-m)(h:0<= k+2*i-m)(Q:0<= k+2*i)(p:0<= -2*d+o)(e7:0<= 1+2*d-o)(h9:0<= y)(I:0<= 1-y)(a5:0<= g₁)(A:0<= -a+2*o+i+y)(c8:0<= g)(k1:0<= s)(a1:0<= zd)(G:0<= yy)(b6:0<= -g\/0<= -yy)(q:0<= -d+P)(x:0<= d+P)(b0:0<= i+R-g+P\/0<= 2+2*a-2*o+2*i+4*R-m-2*y+4*P)(r:0<= k+3*i+T)(d3:0<= 1+4*R-e+π₀)(b8:0<= 1+4*T+π₀)(a6:0<= a+3*i-π₀\/0<= 4*i-e+4*m-π₀\/0<= 2*a-2*o+2*i+2*m-π₀-y)(a8:0<= a+3*i+2*m-π₀\/0<= 4*i-e+4*m-π₀)(K:0<= -l+2*i\/0<= -l-o+2*i-2*g+2*m)(t:0<= -2*l+4*i+3*m)(m9:0<= 2*a+2*i+4*R-m\/0<= a-o+i+2*R-2*g+m)(c1:0<= 2*a+2*i+4*R+m)(S:0<= 2*o+4*g-3*m\/0<= a-o+i+2*R-2*g+m/\0<= -a+o-i-2*R+2*g-m)(u:0<= -e\/0<= -g/\0<= -y\/0<= -1+g/\0<= -1+y)(B:0<= -e\/0<= -g₁/\0<= 2*d-o\/0<= -1+g₁/\0<= -1-2*d+o)(c5:0<= a-i+e-m\/0<= -2-a+i-e+m)(c:0<= -s\/0<= -s-R-zd\/0<= -s-T-g₁)(N:0<= -s\/0<= -4*s+π₀-4*zd\/0<= -4*s+2*d-o-4*T)(c0:0<= a+d-o+R-g+2*g₁\/0<= 2+2*a+4*d-2*o+2*i+4*R-2*e-m+8*g₁)(D:0<= -g\/0<= a+2*d-i+e-m+4*g₁)(a4:0<= k-2*a-4*R+4*H\/0<= k+l-o+4*H-2*g)(b1:0<= -k+2*a+4*R-4*H+2*xr)(a7:0<= k-2*a-4*R+4*H-2*xr)(c4:0<= l+2*a-o+4*R-2*g+2*yr)(n:0<= -l-2*a+o-4*R+2*g-2*yr)(b3:0<= a-o+2*R-T-2*g+uu)(b4:0<= -a+o-2*R+T+2*g-uu)(E:0<= a-o-yy+R-g+zz)(g2:0<= -a+o+yy-R+g-zz)(d8:0<= xr-yr\/0<= xr)(b9:0<= -xr+yr\/0<= yr)(a3:0<= -xr\/0<= -yr)(b7:0<= uu-zz\/0<= -yr+uu)(f0:0<= -uu+zz\/0<= -yr+zz)(C:0<= yr-uu\/0<= yr-zz)(M:0<= 1+w)(f6:0<= 1+w+yr\/0<= 1+w+yr-zz)(g3:0<= 1+w+xr\/0<= 1+w+yr-zz)(Xh:0<= 6*k-4*l-2*s+a+11*d-4*o-z+28*i-6*b+3*P)(k4:0<= rA)(d2:0<= 1-rA)(c6:0<= w+rA)(e5:0<= rB)(W:0<= 1-rB)(e6:0<= rC)(U:0<= 1-rC)(v:0<= w+yr+rB\/0<= w+yr-zz+rC)(h5:0<= rD)(d1:0<= 1-rD)(b5:0<= w+xr+rD\/0<= w+yr-zz+rC)(V3:0<= rE)(V2:0<= 1-rE)(J:0<= -k\/0<= -2+k)(g0:0<= -xr-rB\/0<= -2+xr+rB)(v8:0<= -xr+rB\/0<= -2+xr-rB)(g7:0<= -yr-rD\/0<= -2+yr+rD)(J7:0<= -2-l+o\/0<= l-o)(g4:0<= -a+z\/0<= -2+a-z)(d5:0<= -a-z\/0<= -2+a+z)(k5:0<= -k+xr-rB\/0<= -2+k-xr+rB)(l6:0<= -k-2*z-2*rB\/0<= -4+k+2*z+2*rB)(c7:0<= -1-d\/0<= d)(p1:0<= -o\/0<= -1+o)(g8:0<= -1-R\/0<= R)(B7:0<= -yr\/0<= -1+yr)(f4:0<= -P\/0<= -1+P)(K1:0<= -l+o\/0<= -2+l-o)(a2:0<= -R+T\/0<= -2+R-T)(e3:0<= -d-P\/0<= -2+d+P)(s2:0<= -2-xr-uu+rA\/0<= xr+uu-rA)(f5:0<= -d\/0<= -1+d)(h4:0<= -z\/0<= -1+z)(d6:0<= -i\/0<= -1+i)(k2:0<= -e\/0<= -1+e)(x7:0<= -2+2*P\/0<= -2*P)(f7:0<= d-P\/0<= -2-d+P)(E7:0<= -2-d+P\/0<= d-P)(e1:0<= -2-yy+g-rC\/0<= yy-g+rC)(e9:0<= -yy-g-rC\/0<= -2+yy+g+rC)(t0:0<= -1-o\/0<= o)(d0:0<= -g\/0<= -1+g)(e4:0<= -1+yy-uu\/0<= -yy+uu)(j1:0<= -1-2*H-uu\/0<= 2*H+uu)(f9:0<= -yy+g-rC\/0<= -2+yy-g+rC)(L2:0<= -uu-rA-rB\/0<= -2+uu+rA+rB)(m0:0<= -2-yr+rD\/0<= yr-rD)(g5:0<= -4-k+2*a+2*rB\/0<= k-2*a-2*rB)(c9:0<= -2-R+T\/0<= R-T)(l0:0<= -k+R-T\/0<= -2+k-R+T)(L4:0<= -k-a+z\/0<= -2+k+a-z)(L5:0<= -s\/0<= -1+s)(y0:0<= yr-P\/0<= -1-yr+P)(L7:0<= -1-d-g\/0<= d+g)(L9:0<= k-2*P\/0<= -2-k+2*P)(p3:0<= -k-2*P\/0<= -2+k+2*P)(M0:0<= -2-k+d+P\/0<= k-d-P)(z7:0<= -k-d-P\/0<= -2+k+d+P)(f1:0<= -2-uu+rA-rB\/0<= uu-rA+rB)(g6:0<= 3*d-P\/0<= -2-3*d+P)(h0:0<= -2+xr-uu+rA\/0<= -xr+uu-rA)(j7:0<= -2-xr+uu+rA\/0<= xr-uu-rA)(k6:0<= -2-yr-rD\/0<= yr+rD)(e0:0<= -2-xr+rB\/0<= xr-rB)(j8:0<= -2-xr-rB\/0<= xr+rB)(F4:0<= -s+4*i\/0<= -1+s-4*i)(M6:0<= -l-o+2*i\/0<= -2+l+o-2*i)(p9:0<= -R\/0<= -1+R)(s4:0<= -yy-3*g-rC\/0<= -2+yy+3*g+rC)(N2:0<= -2*d-yy+g-rC\/0<= -2+2*d+yy-g+rC)(y2:0<= 2*k-d-P\/0<= -2-2*k+d+P)(u6:0<= -k+xr+rB\/0<= -2+k-xr-rB)(F5:0<= xr-uu-rA\/0<= -2-xr+uu+rA)(C8:0<= -xr+uu-rA\/0<= -2+xr-uu+rA)(N6:0<= -a+z-2*P\/0<= -2+a-z+2*P)(t6:0<= -k-2*a-2*rB\/0<= -4+k+2*a+2*rB)(F7:0<= -a+z-2*T\/0<= -2+a-z+2*T)(r4:0<= -k+2*z-2*rB\/0<= -4+k-2*z+2*rB)(F8:0<= -4-k-2*z+2*rB\/0<= k+2*z-2*rB)(u8:0<= -4-k+2*z+2*rB\/0<= k-2*z-2*rB)(u9:0<= -9*d-P\/0<= -2+9*d+P)(w6:0<= -d+2*g₁-P\/0<= -2+d-2*g₁+P)(p4:0<= -1-w\/0<= w)(v0:0<= -a+z-2*R\/0<= -2+a-z+2*R)(w7:0<= -2-a-z-2*xr\/0<= a+z+2*xr)(l4:0<= -2-uu-rA+rB\/0<= uu+rA-rB)(k9:0<= -uu\/0<= -1+uu)(r6:0<= -2-l-o+6*i\/0<= l+o-6*i)(G1:0<= -2-l-o+4*e\/0<= l+o-4*e)(D0:0<= -k+l+o-6*i\/0<= -2+k-l-o+6*i)(P8:0<= -rA\/0<= -1+rA)(q7:0<= m-P\/0<= -1-m+P)(G5:0<= -2-R+T+4*P\/0<= R-T-4*P)(G8:0<= -2-k+xr+rB\/0<= k-xr-rB)(e8:0<= -H\/0<= -1+H)(G9:0<= -rB\/0<= -1+rB)(r8:0<= -H-yr\/0<= -1+H+yr)(r9:0<= -H-g\/0<= -1+H+g)(g9:0<= -1-H-uu\/0<= H+uu)(D3:0<= -1-b-uu\/0<= b+uu)(n6:0<= -1-m-uu\/0<= m+uu)(x1:0<= -4-k+2*o+2*R+2*rA\/0<= k-2*o-2*R-2*rA)(j9:0<= 2*d-o\/0<= -1-2*d+o)(k3:0<= -2-4*i-R-T\/0<= 4*i+R+T)(q2:0<= -m\/0<= -1+m)(H6:0<= i-P\/0<= -1-i+P)(k0:0<= -2-k\/0<= k)(h6:0<= -4-k-2*z-2*rB\/0<= k+2*z+2*rB)(y9:0<= -a-3*z\/0<= -2+a+3*z)(p5:0<= -a+5*z\/0<= -2+a-5*z)(R8:0<= -1+k-d\/0<= -k+d)(A8:0<= -2+k-2*d\/0<= -k+2*d)(S0:0<= -1+2*k-d\/0<= -2*k+d)(S2:0<= -1-d+b\/0<= d-b)(r0:0<= -1-d+H\/0<= d-H)(I2:0<= -d-2*o-P\/0<= -2+d+2*o+P)(D6:0<= -a+3*z\/0<= -2+a-3*z)(S3:0<= -a+7*z\/0<= -2+a-7*z)(S6:0<= -k-2*o-2*R-2*rA\/0<= -4+k+2*o+2*R+2*rA)(l8:0<= -4-k-2*o-2*R+2*rA\/0<= k+2*o+2*R-2*rA)(r1:0<= -k-2*o+2*R-2*rA\/0<= -4+k+2*o-2*R+2*rA)(p7:0<= -4-k+2*o-2*R+2*rA\/0<= k-2*o+2*R-2*rA)(I8:0<= -4-k+2*z-2*rB\/0<= k-2*z+2*rB)(T5:0<= -H-P\/0<= -1+H+P)(k7:0<= -i+P\/0<= -1+i-P)(d7:0<= -k-2*i\/0<= -2+k+2*i)(v6:0<= -k-i\/0<= -1+k+i)(h7:0<= -d-i\/0<= -1+d+i)(B3:0<= -d-e\/0<= -1+d+e)(D9:0<= -H+y\/0<= -1+H-y)(l9:0<= -2+yy+g-rC\/0<= -yy-g+rC)(U7:0<= -2+4*o-xr+rB\/0<= -4*o+xr-rB)(E1:0<= -2-3*yr+rD\/0<= 3*yr-rD)(U8:0<= -uu+rA-rB\/0<= -2+uu-rA+rB)(x6:0<= -R-e\/0<= -1+R+e)(B5:0<= -a+z+2*H\/0<= -2+a-z-2*H)(E2:0<= -a-z+2*H\/0<= -2+a+z-2*H)(j6:0<= -2-k+xr-rB\/0<= k-xr+rB)(E4:0<= a-i\/0<= -1-a+i)(m3:0<= -w-rA\/0<= -1+w+rA)(q4:0<= -m+rC\/0<= -1+m-rC)(J4:0<= -R+w\/0<= -1+R-w)(M2:0<= z-P\/0<= -1-z+P)(z3:0<= b-P\/0<= -1-b+P)(g1:0<= -i+H\/0<= -1+i-H)(F3:0<= -2-k-2*d\/0<= k+2*d)(A1:0<= -1-d-2*g\/0<= d+2*g)(N4:0<= -z-i\/0<= -1+z+i)(E6:0<= yr-uu\/0<= -1-yr+uu)(K3:0<= -xr-uu+rA\/0<= -2+xr+uu-rA)(t1:0<= -2-R+T+2*g\/0<= R-T-2*g)(h2:0<= -a+o\/0<= -1+a-o)(K9:0<= -1-R-g₁\/0<= R+g₁)(m4:0<= -a+2*o+z\/0<= -2+a-2*o-z)(M3:0<= d-o\/0<= -1-d+o)(C6:0<= -2-k-a+z\/0<= k+a-z)(A0:0<= -m-y\/0<= -1+m+y)(N9:0<= -1-d+rB\/0<= d-rB)(y4:0<= -4-k+2*z-6*rB\/0<= k-2*z+6*rB)(P3:0<= -4-k-2*o+2*T+2*rA\/0<= k+2*o-2*T-2*rA)(F9:0<= -4-k-14*o+2*T+2*rA\/0<= k+14*o-2*T-2*rA)(P5:0<= yy-g-rC\/0<= -2-yy+g+rC)(s6:0<= 2*a-2*z-2*i\/0<= -2-2*a+2*z+2*i)(A5:0<= -H-2*m\/0<= -1+H+2*m)(n7:0<= -i+2*P\/0<= -1+i-2*P)(q9:0<= -4-k-2*o+2*R+2*rA\/0<= k+2*o-2*R-2*rA)(n2:0<= -k+2*o+2*R-2*rA\/0<= -4+k-2*o-2*R+2*rA)(t8:0<= -i-P\/0<= -1+i+P)(H7:0<= -2-k-2*H\/0<= k+2*H)(l1:0<= -1+yr-uu\/0<= -yr+uu)(j5:0<= -2-l-o-2*R\/0<= l+o+2*R)(R7:0<= -2-l-o-R-T\/0<= l+o+R+T)(s0:0<= -2-yr+2*P+rD\/0<= yr-2*P-rD)(R9:0<= -k-2*z+6*rB\/0<= -4+k+2*z-6*rB)(I4:0<= -a+z+2*g₁\/0<= -2+a-z-2*g₁)(B0:0<= -4-2*k\/0<= 2*k)(v5:0<= -2-2*o-xr+rB\/0<= 2*o+xr-rB)(n9:0<= -i-g\/0<= -1+i+g)(h1:0<= -d-g\/0<= -1+d+g)(f2:0<= -d+y\/0<= -1+d-y)(I6:0<= -k-2*o-2*R+2*rA\/0<= -4+k+2*o+2*R-2*rA)(x5:0<= -xr-2*rA+rB\/0<= -2+xr+2*rA-rB)(s1:0<= -4-k+2*l+2*T+2*rA\/0<= k-2*l-2*T-2*rA)(I7:0<= -2-d+4*i-P\/0<= d-4*i+P)(u0:0<= -2+2*i-xr+rB\/0<= -2*i+xr-rB)(B2:0<= -1-e+rB\/0<= e-rB)(s8:0<= -1-T-m\/0<= T+m)(I9:0<= -4-3*k+2*o+2*R+2*rA\/0<= 3*k-2*o-2*R-2*rA)(U2:0<= -xr-3*yr+rC-rE\/0<= -2+xr+3*yr-rC+rE)(J0:0<= -4-k-6*o-2*R+2*rA\/0<= k+6*o+2*R-2*rA)(U5:0<= -d+g₁\/0<= -1+d-g₁)(s9:0<= -1-i-w\/0<= i+w)(J1:0<= -1-i+rA\/0<= i-rA)(y1:0<= -2*T-xr-rB\/0<= -2+2*T+xr+rB)(D1:0<= -2*R-xr+rB\/0<= -2+2*R+xr-rB)(B6:0<= -k+2*o-2*T-2*rA\/0<= -4+k-2*o+2*T+2*rA)(J5:0<= -k-2*o+2*T-2*rA\/0<= -4+k+2*o-2*T+2*rA)(u7:0<= -m+xr\/0<= -1+m-xr)(v1:0<= -yr+2*uu+rD\/0<= -2+yr-2*uu-rD)(f8:0<= -k-4*H-yr-rD\/0<= -2+k+4*H+yr+rD)(J6:0<= -1-R-xr\/0<= R+xr)(f3:0<= -2-3*yy+g-rC\/0<= 3*yy-g+rC)(k8:0<= -d+2*R-P\/0<= -2+d-2*R+P)(p2:0<= -1-m-zz\/0<= m+zz)(K2:0<= -b-g\/0<= -1+b+g)(j4:0<= -g₁\/0<= -1+g₁)(K7:0<= -k+2*o-2*R+2*rA\/0<= -4+k-2*o+2*R-2*rA)(u3:0<= -2*s-xr-rB\/0<= -2+2*s+xr+rB)(F0:0<= -2-k-yy+g-rC\/0<= k+yy-g+rC)(w0:0<= -2-yy+g+rC\/0<= yy-g-rC)(F1:0<= -g-y\/0<= -1+g+y)(t4:0<= 2*g₁-P\/0<= -1-2*g₁+P)(w3:0<= 3*yy-g-rC\/0<= -2-3*yy+g+rC)(s3:0<= -k-g\/0<= -1+k+g)(z8:0<= -1-d+3*R\/0<= d-3*R)(w4:0<= -R-P\/0<= -1+R+P)(z9:0<= -d-2*T-P\/0<= -2+d+2*T+P)(M7:0<= -k-2*a+4*o-2*rB\/0<= -4+k+2*a-4*o+2*rB)(M9:0<= -2*yy-xr-rB\/0<= -2+2*yy+xr+rB)(N1:0<= -2-R+7*T\/0<= R-7*T)(C7:0<= -1-R-yr\/0<= R+yr)(q0:0<= k-yy-g-rC\/0<= -2-k+yy+g+rC)(F6:0<= -k+2*z+4*g-2*rB\/0<= -4+k-2*z-4*g+2*rB)(P0:0<= -yy-g+2*P-rC\/0<= -2+yy+g-2*P+rC)(t7:0<= -g+g₁\/0<= -1+g-g₁)(n0:0<= -o-g₁\/0<= -1+o+g₁)(A3:0<= yy-P\/0<= -1-yy+P)(q1:0<= -2-R+T+2*g₁\/0<= R-T-2*g₁)(P9:0<= 1-g\/0<= -2+g)(Q0:0<= yr-zz\/0<= -1-yr+zz)(D2:0<= -s+i\/0<= -1+s-i)(j3:0<= -a+z+2*m\/0<= -2+a-z-2*m)(Q6:0<= k+2*o+2*R+2*rA\/0<= -4-k-2*o-2*R-2*rA)(R0:0<= -4-k+2*o-4*i-2*R+2*rA\/0<= k-2*o+4*i+2*R-2*rA)(A7:0<= -2-l-d+o+P\/0<= l+d-o-P)(x3:0<= -2-l-2*s+o\/0<= l+2*s-o)(l7:0<= -1-o-g₁\/0<= o+g₁)(h8:0<= -k-2*a+4*xr-2*rB\/0<= -4+k+2*a-4*xr+2*rB)(I3:0<= -o-i\/0<= -1+o+i)(I5:0<= -1-s+y\/0<= s-y)(T0:0<= -4-k+10*o+2*T+2*rA\/0<= k-10*o-2*T-2*rA)(T4:0<= -1-s-R\/0<= s+R)(l2:0<= -1-s-T\/0<= s+T)(B4:0<= -1-a+i\/0<= a-i)(T9:0<= -k-4*s-2*o-2*T-2*rA\/0<= -4+k+4*s+2*o+2*T+2*rA)(U0:0<= -k-4*s-2*o-2*R-2*rA\/0<= -4+k+4*s+2*o+2*R+2*rA)(U3:0<= -4-k+4*d-2*o-2*T-2*rA\/0<= k-4*d+2*o+2*T+2*rA)(V0:0<= -k-2*i+R-T\/0<= -2+k+2*i-R+T)(K5:0<= -1+o-H\/0<= -o+H)(l5:0<= -4-k-2*z-2*xr\/0<= k+2*z+2*xr)(w9:0<= -l+o-2*H\/0<= -2+l-o+2*H)(L0:0<= -s+2*m\/0<= -1+s-2*m)(t2:0<= -2-yy+g-2*y-rC\/0<= yy-g+2*y+rC)(x9:0<= -H+P\/0<= -1+H-P)(z6:0<= 1-s-rC\/0<= -2+s+rC)(C4:0<= -1-d-yy\/0<= d+yy)(t5:0<= -2-k-d+2*o-P\/0<= k+d-2*o+P)(y3:0<= -4-k+14*o+2*T+2*rA\/0<= k-14*o-2*T-2*rA)(N5:0<= -4-3*k+2*o+2*T+2*rA\/0<= 3*k-2*o-2*T-2*rA)(r5:0<= -z-yy\/0<= -1+z+yy)(n1:0<= -R-xr\/0<= -1+R+xr)(r7:0<= -2-R+T+4*m\/0<= R-T-4*m)(v2:0<= -d+4*i-xr-P-rB\/0<= -2+d-4*i+xr+P+rB)(H0:0<= -z-g₁\/0<= -1+z+g₁)(D4:0<= -4-k+2*o+2*T+8*g₁+2*rA\/0<= k-2*o-2*T-8*g₁-2*rA)(R3:0<= -4-k+12*d-2*o+2*R+2*rA\/0<= k-12*d+2*o-2*R-2*rA)(R6:0<= -4-5*k+2*o+2*T+2*rA\/0<= 5*k-2*o-2*T-2*rA)(I1:0<= -2-l+o+4*e\/0<= l-o-4*e)(n8:0<= g-e\/0<= -1-g+e)(p6:0<= -i+2*g\/0<= -1+i-2*g)(S4:0<= -2-xr-2*P-rB\/0<= xr+2*P+rB)(x4:0<= -k-2*a+2*rB\/0<= -4+k+2*a-2*rB)(m7:0<= yy+g-rC\/0<= -2-yy-g+rC)(z2:0<= 3*yy+g-rC\/0<= -2-3*yy-g+rC)(B1:0<= -3*uu-rA-rB\/0<= -2+3*uu+rA+rB)(T1:0<= -k-2*s-yy-g-rC\/0<= -2+k+2*s+yy+g+rC)(T3:0<= -1+i-rB\/0<= -i+rB)(U9:0<= -1-l+d\/0<= l-d)(u1:0<= -2-k-l+2*a-o\/0<= k+l-2*a+o)(p0:0<= -R-g₁\/0<= -1+R+g₁)(K8:0<= -4-k+8*s+2*o+2*R+2*rA\/0<= k-8*s-2*o-2*R-2*rA)(K0:0<= -1-H-w\/0<= H+w)(J9:0<= -2-yy-g+2*y-rC\/0<= yy+g-2*y+rC)(v9:0<= -w-rC\/0<= -1+w+rC)(C1:0<= -o-3*P\/0<= -1+o+3*P)(q5:0<= -2+a+d+z+P\/0<= -a-d-z-P)(z5:0<= -2-l-o-2*H\/0<= l+o+2*H)(M4:0<= -1-zz+2*rC\/0<= zz-2*rC)(q6:0<= -2+k-2*zz\/0<= -k+2*zz)(v3:0<= -yy+g-2*e-rC\/0<= -2+yy-g+2*e+rC)(y6:0<= -xr+uu+rA\/0<= -2+xr-uu-rA)(Q2:0<= -2-2*o-yr-rD\/0<= 2*o+yr+rD)(G4:0<= -2-4*d-yr-rD\/0<= 4*d+yr+rD)(G7:0<= 2*k-xr-rB\/0<= -2-2*k+xr+rB)(Q4:0<= -k+2*o+2*R+2*rA\/0<= -4+k-2*o-2*R-2*rA)(y7:0<= -2-k+xr-uu+rA\/0<= k-xr+uu-rA)(H2:0<= -R+T+2*g\/0<= -2+R-T-2*g)(R1:0<= -R+T+2*y\/0<= -2+R-T-2*y)(H4:0<= -2-l+o+4*y\/0<= l-o-4*y)(l3:0<= -1-i+rB\/0<= i-rB)(m6:0<= -2+2*i-yy+g-rC\/0<= -2*i+yy-g+rC)(z1:0<= -a-z-4*yy-yr-rD\/0<= -2+a+z+4*yy+yr+rD)(t9:0<= -1-g+m\/0<= g-m)(D7:0<= -1-i+rC\/0<= i-rC)(S8:0<= -k-2*l-4*o-2*T+2*rA\/0<= -4+k+2*l+4*o+2*T-2*rA)(S9:0<= k+2*z+2*xr\/0<= -4-k-2*z-2*xr)(T7:0<= -1+H-zz\/0<= -H+zz)(T8:0<= -k-2*a+4*o-2*xr\/0<= -4+k+2*a-4*o+2*xr)(U1:0<= -2*k-2*T\/0<= -2+2*k+2*T)(J3:0<= yr-g₁\/0<= -1-yr+g₁)(L1:0<= -4+k-2*o-2*R-2*rA\/0<= -k+2*o+2*R+2*rA)(m5:0<= -2-l+o+4*P\/0<= l-o-4*P)(G0:0<= -2-d+R-T-P\/0<= d-R+T+P)(J8:0<= -k-2*o-4*i-2*R-2*rA\/0<= -4+k+2*o+4*i+2*R+2*rA)(B8:0<= -2-k-xr-3*rB\/0<= k+xr+3*rB)(u2:0<= 2*d-rA\/0<= -1-2*d+rA)(m8:0<= -d+H\/0<= -1+d-H)(r3:0<= -1-i+y\/0<= i-y)(K4:0<= -1-i+e\/0<= i-e)(K6:0<= -k-2*o+xr+rB\/0<= -2+k+2*o-xr-rB)(E9:0<= z-g\/0<= -1-z+g)(t3:0<= -1-2*d-R\/0<= 2*d+R)(P1:0<= -i-2*P\/0<= -1+i+2*P)(n5:0<= -i-2*g\/0<= -1+i+2*g)(x0:0<= 2*d-R+T\/0<= -2-2*d+R-T)(R2:0<= -l+o-yr+2*zz-rD\/0<= -2+l-o+yr-2*zz+rD)(D5:0<= -1+a-w\/0<= -a+w)(q3:0<= -xr+2*P-rB\/0<= -2+xr-2*P+rB)(H8:0<= -4-k+2*a+8*P+2*rB\/0<= k-2*a-8*P-2*rB)(H9:0<= -k-10*a-2*rB\/0<= -4+k+10*a+2*rB)(z0:0<= -2+2*i-uu-rA+rB\/0<= -2*i+uu+rA-rB)(n3:0<= uu-g₁\/0<= -1-uu+g₁)(p8:0<= -2*k-g₁\/0<= -1+2*k+g₁)(N8:0<= 2*o-yy+g-rC\/0<= -2-2*o+yy-g+rC)(P4:0<= -1-3*i-R\/0<= 3*i+R)(v7:0<= -1-H+g\/0<= H-g)(y8:0<= -2-k+xr+uu+rA\/0<= k-xr-uu-rA)(B9:0<= -yy-g-xr+3*yr-rE\/0<= -2+yy+g+xr-3*yr+rE)(E8:0<= -k+2*a+2*rB\/0<= -4+k-2*a-2*rB)(C0:0<= -k+xr-3*uu-rA\/0<= -2+k-xr+3*uu+rA)(x8:0<= -k-2*i+xr-rB\/0<= -2+k+2*i-xr+rB)(L3:0<= -i-uu\/0<= -1+i+uu)(w2:0<= -1+g-g₁\/0<= -g+g₁)(s5:0<= -1+k-m\/0<= -k+m)(C5:0<= -1+s-m\/0<= -s+m)(M5:0<= -k+2*zz\/0<= -2+k-2*zz)(j2:0<= -k+6*z+2*rB\/0<= -4+k-6*z-2*rB)(m1:0<= -2+a-2*o-z\/0<= -a+2*o+z)(N0:0<= -2-xr+4*g₁-rB\/0<= xr-4*g₁+rB)(u5:0<= -2-d-2*R-P\/0<= d+2*R+P)(N7:0<= -k+xr-2*rA-rB\/0<= -2+k-xr+2*rA+rB)(P2:0<= -1-g₁+2*rB\/0<= g₁-2*rB)(C9:0<= -xr-uu+2*P-rA\/0<= -2+xr+uu-2*P+rA)(w8:0<= -xr+4*g₁-rB\/0<= -2+xr-4*g₁+rB)(A4:0<= -g+2*rA\/0<= -1+g-2*rA)(G6:0<= -2-k+2*d+2*P\/0<= k-2*d-2*P)(Q8:0<= -k-T\/0<= -1+k+T)(Q9:0<= -4-k+2*d-2*z+2*P+2*rB\/0<= k-2*d+2*z-2*P-2*rB)(q8:0<= -1-yr-uu\/0<= yr+uu)(x2:0<= -w-y\/0<= -1+w+y)(H3:0<= 2*e-g₁\/0<= -1-2*e+g₁)(H5:0<= -1+k-s\/0<= -k+s)(v4:0<= -2-k+d-2*R+P\/0<= k-d+2*R-P)(R4:0<= -2-d+2*g₁-P\/0<= d-2*g₁+P)(s7:0<= -d+4*y-P\/0<= -2+d-4*y+P)(I0:0<= -1-2*a-d\/0<= 2*a+d)(S7:0<= -2-k+d+2*g₁+P\/0<= k-d-2*g₁-P)(T2:0<= -k+R-T+4*y\/0<= -2+k-R+T-4*y)(E0:0<= -k+4*g₁\/0<= -2+k-4*g₁)(J2:0<= -a+rB\/0<= -1+a-rB)(V1:0<= -k+2*d+2*P\/0<= -2+k-2*d-2*P)(L6:0<= -1+2*o-xr\/0<= -2*o+xr)(F2:0<= -2+k-3*d-P\/0<= -k+3*d+P)(A6:0<= -1-g₁+rC\/0<= g₁-rC)(R5:0<= -k-2*a+2*xr-4*g₁\/0<= -4+k+2*a-2*xr+4*g₁)(z4:0<= -4-k-2*a+2*xr-4*g₁\/0<= k+2*a-2*xr+4*g₁)(u4:0<= -4-k-2*z+4*P+2*rB\/0<= k+2*z-4*P-2*rB)(w1:0<= -k+2*d+R-T\/0<= -2+k-2*d-R+T)(C2:0<= -2*s+2*R-2*T\/0<= -2+2*s-2*R+2*T)(C3:0<= -2*k+2*xr\/0<= -2+2*k-2*xr)(L8:0<= -1-zz+3*g₁\/0<= zz-3*g₁)(M1:0<= -k+4*i+xr-rB\/0<= -2+k-4*i-xr+rB)(M8:0<= -4-k-2*z+4*P-2*rB\/0<= k+2*z-4*P+2*rB)(N3:0<= -l-o+8*g₁\/0<= -2+l+o-8*g₁)(w5:0<= -1+2*z-g₁\/0<= -2*z+g₁)(A2:0<= -2-2*k-2*R-2*T-2*g₁\/0<= 2*k+2*R+2*T+2*g₁)(y5:0<= z-rB\/0<= -1-z+rB)(P7:0<= -k-2*d-R-T\/0<= -2+k+2*d+R+T)(G2:0<= k-3*d-P\/0<= -2-k+3*d+P)(G3:0<= -1+2*y-g₁\/0<= -2*y+g₁)(Q3:0<= H-uu\/0<= -1-H+uu)(Q5:0<= -2-d+xr-3*P+rB\/0<= d-xr+3*P-rB)(j0:0<= -d-yr\/0<= -1+d+yr)(Q7:0<= -d-2*g₁\/0<= -1+d+2*g₁)(H1:0<= -d+2*H-P\/0<= -2+d-2*H+P)(A9:0<= -z-2*w\/0<= -1+z+2*w)(S5:0<= -1+zz-g₁\/0<= -zz+g₁)(n4:0<= -1-y+rA\/0<= y-rA)(r2:0<= -b-y\/0<= -1+b+y)(D8:0<= -1-w-y\/0<= w+y)(T6:0<= -k-d-R-T-P\/0<= -2+k+d+R+T+P)(U4:0<= -4-k+2*a+4*g₁+2*rB\/0<= k-2*a-4*g₁-2*rB)(U6:0<= a-2*o-z\/0<= -2-a+2*o+z)(E3:0<= -d+z\/0<= -1+d-z)(P6:0<= -k+l+o-2*g₁\/0<= -2+k-l-o+2*g₁)(Q1:0<= -2-k+xr+3*uu-rA\/0<= k-xr-3*uu+rA)(m2:0<= -2-k+l-o-2*H\/0<= k-l+o+2*H)(S1:0<= -k-R-T+2*e\/0<= -2+k+R+T-2*e):0<=7*k-3*l-6*s-d+2*o+24*i-2*R+2*H+2*w+3*P:=by
  by_contra! he
- have f:7*k-3*l-6*s-d+2*o+24*i-2*R+2*H+2*w+3*P<= -1:=by clear * - he;omega
+ have f:7*k-3*l-6*s-d+2*o+24*i-2*R+2*H+2*w+3*P<= -1:=by clear*-he;omega
  rcases J with J|J
  .obtain a3|a3:=a3
   .obtain a2|a2:=a2
@@ -503,529 +29,482 @@ set_option maxRecDepth 9200
 set_option maxHeartbeats 19908000
 open ucs
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
-theorem row_q (r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .nq k l s a d o i b yy P R H T v):
+lemma row_q(r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)(pr:Prior .nq k l s a d o i b yy P R H T v):
  0<=grade .nq k l s a d o (a%2) i b yy P R H T v w:=by
- have r0:=r.data.site
- have r3:=r.bs
- have r5:=r.data.leading
- have r6:=r.data.middle
- have r7:=r.data.factor
- have r8:=r.data.wronskian
- have r9:=r.data.plane
- have r10:=r.data.plane_upper
- have r11:=r.data.determinant
- have r12:=r.data.companion
- have r13:=r.data.source
- have r15:=r.data.second_source
- have r17:=r.data.denominator
- have r18:=r.data.second_factor
- have r19:=r.data.second_wronskian
- have r20:=r.data.polar
- have r21:=r.data.polar_lower
- have r22:=r.data.leading_odd
- have r23:=r.data.quartic
- have r24:=r.data.fourth
- have r25:=r.data.second_companion
- have r26:=r.data.parity37
- have r27:=r.g0
- have r28:=r.g1
- have r29:=r.node
- have r30:=r.par
- have r31:=r.s0
- have r32:=r.ke
- have r33:=r.boost
- have r34:=r.h0
- have r35:=r.hc
- have r38:=r.tp
- have r39:=r.ro
- have r40:=r.one
- have r41:=r.sharp
- have r42:=r.sharper
- have tr:=r.tr
- have red:=r.red
- have yr0:=r.yr
- have hh:=r.hh
- have la:=r.large
- obtain ⟨r43,r44,r45,r46⟩:=r.nz rfl
- have nonzero:=pr.1 rfl
- obtain ⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.atPlace
- have he:=spec.new
- simp only[Tag.extra] at he
- obtain ⟨na,nb,⟨nc,nd,ne,nf,ng⟩⟩:=he
- clear * - eu ex ey ez hh na nb nd ne nonzero r0 r10 r11 r12 r13 r15 r17 r18 r19 r20 r21 r23 r24 r25 r26 r27 r28 r29 r3 r30 r31 r32 r34 r35 r38 r39 r41 r42 r43 r44 r45 r46 r5 r6 r7 r8 r9 red tr tu tv tw tx ty tz yr0
- suffices hsol:0<=7*k-3*l-6*s-d+2*o+24*i-2*R+2*H+2*w+3*P by simp only[grade];clear * - hsol;omega
+ have q:=r.data.site;have r3:=r.bs;have r5:=r.data.leading;have r6:=r.data.middle;have x:=r.data.factor;have p:=r.data.wronskian;have t:=r.data.plane;have aa:=r.data.plane_upper;have ab:=r.data.determinant;have ac:=r.data.companion;have ad:=r.data.source;have ae:=r.data.second_source;have an:=r.data.denominator;have j:=r.data.second_factor;have af:=r.data.second_wronskian;have ao:=r.data.polar;have ag:=r.data.polar_lower;have aC:=r.data.leading_odd;have ah:=r.data.quartic;have ap:=r.data.fourth;have ai:=r.data.second_companion;have aq:=r.data.parity37;have aj:=r.g0;have ak:=r.g1;have al:=r.node;have n:=r.par;have ar:=r.s0;have c:=r.ke;have aD:=r.boost;have au:=r.h0;have av:=r.hc;have aw:=r.tp;have ax:=r.ro;have aE:=r.one;have ay:=r.sharp;have az:=r.sharper;have tr:=r.tr;have red:=r.red;have aA:=r.yr;have hh:=r.hh;have la:=r.large;obtain ⟨r43,r44,r45,r46⟩:=r.nz rfl;have am:=pr.1 rfl;obtain ⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.atPlace;have he:=spec.new;simp only[Tag.extra] at he;obtain ⟨na,nb,⟨nc,nd,ne,nf,ng⟩⟩:=he;clear*-eu ex ey ez hh na nb nd ne am q aa ab ac ad ae an j af ao ag ah ap ai aq aj ak al r3 n ar c au av aw ax ay az r43 r44 r45 r46 r5 r6 x p t red tr tu tv tw tx ty tz aA
+ suffices aB:0<=7*k-3*l-6*s-d+2*o+24*i-2*R+2*H+2*w+3*P by simp only[grade];clear*-aB;omega
  refine tree_q (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (y:=y) (g₁:=g₁) (zd:=zd) (P:=P) (rA:=((xr+uu)%2)) (rB:=((xr)%2)) (rC:=((-yy+g)%2)) (rD:=((yr)%2)) (rE:=((-yy+g+xr+yr)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- .clear * - r0;omega
- .clear * - r3;omega
- .clear * - r3;omega
- .clear * - r0;omega
- .clear * - r0;omega
- .clear * - r34;omega
- .clear * - r35;omega
- .clear * - hh;omega
- .clear * - r5;omega
- .clear * - r5;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r9;omega
- .clear * - r10 r8;omega
- .clear * - r11;omega
- .clear * - r11 r9;omega
- .clear * - r15 r18;omega
- .clear * - r15 r18;omega
- .clear * - r13;omega
- .clear * - r13;omega
- .clear * - r28;omega
- .clear * - r6 r7;omega
- .clear * - r27;omega
- .clear * - r31;omega
- .clear * - r17;omega
- .clear * - yr0;omega
- .clear * - red;omega
- .clear * - r43;omega
- .clear * - r44;omega
- .clear * - r46 r7 r8;omega
- .clear * - r38;omega
- .clear * - r39;omega
- .clear * - r24;omega
- .clear * - r23 r7;omega
- .clear * - r23 r6 r7 r9;omega
- .clear * - r12 r8;omega
- .clear * - r10 r12 r8 r9;omega
- .clear * - r21 r8;omega
- .clear * - r10 r21 r8 r9;omega
- .clear * - r20 r8;omega
- .clear * - r0 r18 r27 r29;omega
- .clear * - r0 r18 r28 r29;omega
- .clear * - r0 r26 r5;omega
- .clear * - r18 r25;omega
- .clear * - r18 r25;omega
- .clear * - r18 r19 r41 r8;omega
- .clear * - r18 r19 r42;omega
- .clear * - r8 tr;omega
- .clear * - ex;omega
- .clear * - ex;omega
- .clear * - ey;omega
- .clear * - ey;omega
- .clear * - eu;omega
- .clear * - eu;omega
- .clear * - ez;omega
- .clear * - ez;omega
- .clear * - tx;omega
- .clear * - ty;omega
- .clear * - tz;omega
- .clear * - tu;omega
- .clear * - tv;omega
- .clear * - tw;omega
- .clear * - nb;omega
- .clear * - nd;omega
- .clear * - ne;omega
- .clear * - nonzero;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - nb;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - nd;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ne;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r18 r30;omega
- .clear * - na;omega
- .clear * - r45;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r45;omega
- .clear * - r45;omega
- .clear * - r45;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - na;omega
- .clear * - na r32;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - r32;omega
- .clear * - r32 r45;omega
- .clear * - r32 r45;omega
- .clear * - ;omega
- .clear * - r45;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r45;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - ex;omega
- .clear * - ex;omega
- .clear * - r45;omega
- .clear * - r45;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r18 r30;omega
- .clear * - r18 r30;omega
- .clear * - r18 r30 r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - na;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - eu ex na;omega
- .clear * - ;omega
- .clear * - na;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r45;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - eu ex na;omega
- .clear * - eu ex na;omega
- .clear * - eu ex na;omega
- .clear * - eu ex na;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - na;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - eu ex;omega
- .clear * - eu ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - eu ex na;omega
- .clear * - eu ex na;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - r18 r30;omega
- .clear * - na r18 r30;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - eu ex na;omega
- .clear * - ;omega
- .clear * - eu ex r18 r30;omega
- .clear * - r45;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - eu ex na r32;omega
- .clear * - ;omega
- .clear * - eu ex na;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - na;omega
- .clear * - eu ex;omega
- .clear * - eu ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r45;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - eu ex na;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r45;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - na;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - na;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - eu ex na r32;omega
- .clear * - eu ex na;omega
- .clear * - r18 r30 r45;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - eu ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - eu ex;omega
- .clear * - eu ex na;omega
- .clear * - eu ex;omega
- .clear * - na r32;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32 r45;omega
- .clear * - eu ex;omega
- .clear * - eu ex r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - na;omega
- .clear * - r45;omega
- .clear * - ;omega
- .clear * - eu ex;omega
- .clear * - eu ex na;omega
- .clear * - eu ex r32;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r18 r30 r32;omega
- .clear * - ;omega
- .clear * - eu ex na;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r45;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - eu ex na;omega
- .clear * - r32;omega
- .clear * - na;omega
- .clear * - na;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - eu ex r18 r30;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - eu ex na r32;omega
- .clear * - r18 r30;omega
- .clear * - na r45;omega
- .clear * - eu ex na;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - na;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - r32;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r45;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32 r45;omega
- .clear * - ;omega
- .clear * - ex r45;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r32 r45;omega
- .clear * - r45;omega
- .clear * - r45;omega
- .clear * - ;omega
- .clear * - r32 r45;omega
- .clear * - na r32;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - r32 r45;omega
- .clear * - ;omega
- .clear * - r32 r45;omega
- .clear * - ;omega
- .clear * - ex;omega
- .clear * - ex;omega
- .clear * - ex;omega
- .clear * - na r32;omega
- .clear * - na;omega
- .clear * - r32;omega
- .clear * - ;omega
- .clear * - r32;omega
- .clear * - ex;omega
- .clear * - r18 r30;omega
- .clear * - ;omega
- .clear * - na r32;omega
- .clear * - ;omega
- .clear * - na r32;omega
- .clear * - r32 r45;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r45;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r45;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - na r32 r45;omega
- .clear * - ex;omega
- .clear * - ;omega
- .clear * - ;omega
- .clear * - r18 r30 r32;omega
- .clear * - r32;omega
- .clear * - r18 r30 r32;omega
- .clear * - na r32;omega
+ .clear*-q;omega
+ .clear*-r3;omega
+ .clear*-r3;omega
+ .clear*-q;omega
+ .clear*-q;omega
+ .clear*-au;omega
+ .clear*-av;omega
+ .clear*-hh;omega
+ .clear*-r5;omega
+ .clear*-r5;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-t;omega
+ .clear*-aa p;omega
+ .clear*-ab;omega
+ .clear*-ab t;omega
+ .clear*-ae j;omega
+ .clear*-ae j;omega
+ .clear*-ad;omega
+ .clear*-ad;omega
+ .clear*-ak;omega
+ .clear*-r6 x;omega
+ .clear*-aj;omega
+ .clear*-ar;omega
+ .clear*-an;omega
+ .clear*-aA;omega
+ .clear*-red;omega
+ .clear*-r43;omega
+ .clear*-r44;omega
+ .clear*-r46 x p;omega
+ .clear*-aw;omega
+ .clear*-ax;omega
+ .clear*-ap;omega
+ .clear*-ah x;omega
+ .clear*-ah r6 x t;omega
+ .clear*-ac p;omega
+ .clear*-aa ac p t;omega
+ .clear*-ag p;omega
+ .clear*-aa ag p t;omega
+ .clear*-ao p;omega
+ .clear*-q j aj al;omega
+ .clear*-q j ak al;omega
+ .clear*-q aq r5;omega
+ .clear*-j ai;omega
+ .clear*-j ai;omega
+ .clear*-j af ay p;omega
+ .clear*-j af az;omega
+ .clear*-p tr;omega
+ .clear*-ex;omega
+ .clear*-ex;omega
+ .clear*-ey;omega
+ .clear*-ey;omega
+ .clear*-eu;omega
+ .clear*-eu;omega
+ .clear*-ez;omega
+ .clear*-ez;omega
+ .clear*-tx;omega
+ .clear*-ty;omega
+ .clear*-tz;omega
+ .clear*-tu;omega
+ .clear*-tv;omega
+ .clear*-tw;omega
+ .clear*-nb;omega
+ .clear*-nd;omega
+ .clear*-ne;omega
+ .clear*-am;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-nb;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-nd;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-ne;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-j n;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-ex;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-j n;omega
+ .clear*-na;omega
+ .clear*-r45;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-r45;omega
+ .clear*-r45;omega
+ .clear*-r45;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-ex;omega
+ .clear*-na;omega
+ .clear*-na c;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-c;omega
+ .clear*-c r45;omega
+ .clear*-c r45;omega
+ .clear*-;omega
+ .clear*-r45;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-j n;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-r45;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-ex;omega
+ .clear*-;omega
+ .clear*-ex;omega
+ .clear*-ex;omega
+ .clear*-ex;omega
+ .clear*-r45;omega
+ .clear*-r45;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-j n;omega
+ .clear*-j n;omega
+ .clear*-j n c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-na;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-eu ex na;omega
+ .clear*-;omega
+ .clear*-na;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-ex;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-r45;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-eu ex na;omega
+ .clear*-eu ex na;omega
+ .clear*-eu ex na;omega
+ .clear*-eu ex na;omega
+ .clear*-ex;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-na;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-ex;omega
+ .clear*-eu ex;omega
+ .clear*-eu ex;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-eu ex na;omega
+ .clear*-eu ex na;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-j n;omega
+ .clear*-na j n;omega
+ .clear*-;omega
+ .clear*-ex;omega
+ .clear*-;omega
+ .clear*-ex;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-eu ex na;omega
+ .clear*-;omega
+ .clear*-eu ex j n;omega
+ .clear*-r45;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-eu ex na c;omega
+ .clear*-;omega
+ .clear*-eu ex na;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-na;omega
+ .clear*-eu ex;omega
+ .clear*-eu ex;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-r45;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-eu ex na;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-r45;omega
+ .clear*-ex;omega
+ .clear*-;omega
+ .clear*-na;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-ex;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-na;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-eu ex na c;omega
+ .clear*-eu ex na;omega
+ .clear*-j n r45;omega
+ .clear*-j n;omega
+ .clear*-;omega
+ .clear*-ex;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-eu ex;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-eu ex;omega
+ .clear*-eu ex na;omega
+ .clear*-eu ex;omega
+ .clear*-na c;omega
+ .clear*-;omega
+ .clear*-ex;omega
+ .clear*-j n;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c r45;omega
+ .clear*-eu ex;omega
+ .clear*-eu ex c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-na;omega
+ .clear*-r45;omega
+ .clear*-;omega
+ .clear*-eu ex;omega
+ .clear*-eu ex na;omega
+ .clear*-eu ex c;omega
+ .clear*-j n;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-ex;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-j n c;omega
+ .clear*-;omega
+ .clear*-eu ex na;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-r45;omega
+ .clear*-j n;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-eu ex na;omega
+ .clear*-c;omega
+ .clear*-na;omega
+ .clear*-na;omega
+ .clear*-j n;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-eu ex j n;omega
+ .clear*-ex;omega
+ .clear*-;omega
+ .clear*-ex;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-eu ex na c;omega
+ .clear*-j n;omega
+ .clear*-na r45;omega
+ .clear*-eu ex na;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-na;omega
+ .clear*-j n;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-ex;omega
+ .clear*-ex;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-ex;omega
+ .clear*-c;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-ex;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-r45;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c r45;omega
+ .clear*-;omega
+ .clear*-ex r45;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-c r45;omega
+ .clear*-r45;omega
+ .clear*-r45;omega
+ .clear*-;omega
+ .clear*-c r45;omega
+ .clear*-na c;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-c r45;omega
+ .clear*-;omega
+ .clear*-c r45;omega
+ .clear*-;omega
+ .clear*-ex;omega
+ .clear*-ex;omega
+ .clear*-ex;omega
+ .clear*-na c;omega
+ .clear*-na;omega
+ .clear*-c;omega
+ .clear*-;omega
+ .clear*-c;omega
+ .clear*-ex;omega
+ .clear*-j n;omega
+ .clear*-;omega
+ .clear*-na c;omega
+ .clear*-;omega
+ .clear*-na c;omega
+ .clear*-c r45;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-r45;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-r45;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-na c r45;omega
+ .clear*-ex;omega
+ .clear*-;omega
+ .clear*-;omega
+ .clear*-j n c;omega
+ .clear*-c;omega
+ .clear*-j n c;omega
+ .clear*-na c;omega

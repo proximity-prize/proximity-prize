@@ -1075,13 +1075,16 @@ end
 section
 open ugI
 open ucH.uco.Grove
+def debit78 (D:ubN):Finset I:=
+ Finset.univ.filter fun i=>2<=D.k i ∧ OrdinaryOrder (sh D i) 4
 include a in
 theorem uDgs {j:K} (hj:j∈U) {B:ℕ}
   (work:∀v∈unJ D r t,uATC D (P j) (S j*t) B v):
   let V:=unJ D r t
   let R:=∑v∈V,r51 D (P j) (S j*t) v
   let T:=∑v∈V,usW D (P j) (S j*t) B v
-  T<=2*R/\R+2*1479061<= T+2*(loss+D.n0+D.n1):=by
+  T<=2*R/\(R+2*1479061<= T+2*(loss+D.n0+D.n1) /\
+    3*R+1479061<=2*T+loss+D.n0+D.n1+(debit78 D).card):=by
   intro V R T
   let A:=r51 D (P j) (S j*t)
   let M:=usW D (P j) (S j*t) B
@@ -1104,7 +1107,7 @@ theorem uDgs {j:K} (hj:j∈U) {B:ℕ}
     exact n (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
    obtain ⟨xo,xe⟩:=a.u8u hj hit
    obtain ⟨l,_,g⟩:=work _ xo
-   have:=g i rfl k xe
+   have:=(g i rfl k xe).1
    unfold A M
    omega
   have gain:2*(F\low D).card<=∑v∈V,(M v-A v):=by
@@ -1121,6 +1124,28 @@ theorem uDgs {j:K} (hj:j∈U) {B:ℕ}
   have l:F.card<=(F\low D).card+(low D).card:=Finset.card_le_card_sdiff_add_card
   rw[low_card] at l
   change 1479061<= F.card+loss at co
+  refine ⟨by omega,?_⟩
+  let G:=(F\low D)\debit78 D
+  have sub:G.image x⊆V:=Finset.Subset.trans (Finset.image_mono x Finset.sdiff_subset) e
+  have gain78 (i:I) (h:i∈G):1<=2*M (x i)-3*A (x i):=by
+   obtain ⟨hl,hn⟩:=Finset.mem_sdiff.mp h
+   obtain ⟨hit,mo⟩:=Finset.mem_sdiff.mp hl
+   have k:2<=D.k i:=by
+    by_contra! h
+    exact mo (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
+   have no:¬OrdinaryOrder (sh D i) 4:=fun w=>hn (Finset.mem_filter.mpr ⟨Finset.mem_univ _,k,w⟩)
+   obtain ⟨xo,xe⟩:=a.u8u hj hit
+   have z:=((work _ xo).2.2 i rfl k xe).2 no
+   exact Nat.le_sub_of_add_le (by rw[add_comm];exact z)
+  have count:G.card<=∑v∈V,(2*M v-3*A v):=by
+   apply le_trans _ (Finset.sum_le_sum_of_subset sub)
+   rw[Finset.sum_image x_inj.injOn]
+   simpa using Finset.sum_le_sum gain78
+  have tot:3*R+(∑v∈V,(2*M v-3*A v))=2*T:=by
+   change 3*(∑v∈V,A v)+(∑v∈V,(2*M v-3*A v))=2*(∑v∈V,M v)
+   rw[Finset.mul_sum,Finset.mul_sum,<-Finset.sum_add_distrib]
+   exact Finset.sum_congr rfl fun v hv=>Nat.add_sub_of_le (work _ hv).1
+  have d:(F\low D).card<=G.card+(debit78 D).card:=Finset.card_le_card_sdiff_add_card
   omega
 end
 end
@@ -1174,7 +1199,8 @@ def Base44 (D:ubN) (U:Finset K) (P S:K-> K[X]) (r t u g:K[X])
   ∀j∈U,∃A R:ℕ,1479061<= A+loss /\ (uff D (P j) (S j*t) t).card<=A /\
    R+(4*r.natDegree+u.natDegree+4*t.natDegree+g.natDegree) =
       (liftH D (P j) (S j*t)).natDegree /\
-   T j<=2*R/\R+2*1479061<= T j+2*(loss+D.n0+D.n1) /\
+   T j<=2*R/\(R+2*1479061<= T j+2*(loss+D.n0+D.n1) /\
+     3*R+1479061<=2*T j+loss+D.n0+D.n1+(udI.debit78 D).card) /\
    ∀plan:Bool,(F plan).provided D.f1 D.f0 (r*t) dL (y j)
       ((if plan then 21 else 20)*A+(if plan then 6 else 8)*R+(if plan then T j else 0)) (T j)
 include a N NL in
@@ -1272,7 +1298,7 @@ theorem uDh6 (v:Curve L) (pl:Plane51 v.h v.f) (prim:v.Prim) (an:v.a≠0)
   (he:∀j∈U,¬high (r j+1) (V(y j) v.h)):
   ∃ (R:Bool-> _root_.ProximityPrize.SubmissionBinaryLower.ucH.uco.Grove.Rack L) (T:K->ℕ),
    29*(R false).cost+21*(R true).cost<=50*64*(resultant v.f v.h 5 4).rootMultiplicity 0 /\
-   ∀j∈U,r j<= T j/\T j<=2*r j /\
+   ∀j∈U,3*r j<= 2*T j/\T j<=2*r j /\
     ∀plan:Bool,paidUp (R plan) v.h v.f dL (y j)
       ((if plan then 6 else 8)*r j+(if plan then T j else 0)) (T j):=by
   let B:=U.sup r
@@ -1438,7 +1464,7 @@ def Top44 (D:ubN) (U:Finset K) (P S:K-> K[X]) (t:K[X]) (ix δ:ℕ) (h' f':BiPoly
   (F:Bool-> _root_.ProximityPrize.SubmissionBinaryLower.ucH.uco.Grove.Rack L) (dL:Hasse EL) (y:K-> EK) (T:K->ℕ):=
   ∀j∈U,∃R:ℕ,
    R+(liftH D (P j) (S j*t)).natDegree=4*1048575+cost D+δ+4*(S j*t).natDegree /\
-   R<= T j/\T j<=2*R /\
+   3*R<= 2*T j/\T j<=2*R /\
    ∀plan:Bool,paidUp (F plan) h' f' dL (revTag (1048575+ix) (σ (y j)))
       ((if plan then 6 else 8)*R+(if plan then T j else 0)) (T j)
 include a N NL in
@@ -2054,9 +2080,9 @@ theorem uDhh {cut bonus:ℕ} (x:Pin f w g P Az) {B:K-> K[X]} (ch:Chosen u g B)
   (bw:(p.r u.z).natDegree<=1048575+uez.excess v u.z)
   (P₀:Planting L I₀ J₀) (P₁:Planting L I₁ J₁) (R₀ R₁:_root_.ProximityPrize.SubmissionBinaryLower.ucH.uco.Grove.Rack L) (E₀ S₀ T Debt:ℕ)
   (funds:uol (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree (uez.excess v u.z))
-  (e:E₀+3*1476740=4*1048575+cost (x.d u.z u.hz.mem).D+59920)
-  (s:64497200+8*E₀<= S₀+Debt) (sd:Debt<=129566)
-  (tr:7263860+2*E₀+Debt<= T+240000) (tmax:T<=12000000)
+  (e:E₀+3*1476660=4*1048575+cost (x.d u.z u.hz.mem).D+64680)
+  (s:64455600+8*E₀<= S₀+Debt) (sd:Debt<=146000)
+  (tr:7253940+2*E₀+Debt<= T+250000) (tmax:T<=12000000)
   (tight:13631475+4*(p.r u.z).natDegree+17*v.t.natDegree+uez.excess v u.z+3*cost (x.d u.z u.hz.mem).D+3*δ<=2*T)
   (tax:uol.uABt (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree
    (uez.excess v u.z) δ S₀ T E₀ cut (P₀.cost+R₀.cost) (P₁.cost+R₁.cost) bonus)
@@ -2065,7 +2091,7 @@ theorem uDhh {cut bonus:ℕ} (x:Pin f w g P Az) {B:K-> K[X]} (ch:Chosen u g B)
        (1048575+uez.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree S₀ T')
   (pay₁:let D:=(x.d u.z u.hz.mem).D
      ∀y∈U,∃T':ℕ,(y∈V₀->T'=T)/\T'<=12000000/\uAEn (cut+bonus) P₁ R₁ D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
-       (1048575+uez.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree (S₀+T+8*cut-(7263860+2*E₀)) T'):
+       (1048575+uez.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree (S₀+T+8*cut-(7253940+2*E₀)) T'):
   let D:=(x.d u.z u.hz.mem).D
   ∃ V:Finset RatK,V⊆U.image u.tag47/\(U.image u.tag47).card<=V.card /\
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V/\g.natDegree<=8/\A.natDegree<=31:=by

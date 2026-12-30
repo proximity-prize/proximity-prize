@@ -12,20 +12,20 @@ open ubi ucD uco.Grove
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] {I:Type}
-def uzk (e:ℕ):ℝ:=if e=13 then 17/4 else if e=14 then 20/3 else 172/25
+def uzk (e:ℕ):ℝ:=if e=13 then 417/100 else if e=14 then 20/3 else 172/25
 namespace Outside
 variable {h B:L[X][X]} {e c v t:ℕ} {P Q:I-> L[X]}
 section
 theorem fee68 {n z bound credit:ℝ} (pos:0<n) (r:ℕ) (nc:0<=credit)
   (ze:(z=ueJ e /\ bound=(if e=13 then 24 else 28)) \/
       (z=ueJ e /\ bound=(if e=13 then 19 else if e=14 then 68/5 else 27) /\ (e=14 -> (r:ℝ)<=(500/2317)*credit)) \/
-      (z=uzk e /\ bound=(if e=13 then 1/2 else 31/2)))
+      (z=uzk e /\ bound=(if e=13 then 1/50 else 31/2)))
   (lo:13<=e) (hi:e<=15) {a b K R S:ℝ} (V k:ℕ)
   (te:a=b+n*c) (sp:v=0\/r=0)
   (net:V+2*t+r=3*c+2*v+k)
   (rt:S+(c:ℝ)*e+4*r=R+4*k)
   (p:6*(z/n)*(b+n*((V:ℝ)/3))<= S+(V:ℝ)/3*e+3*(z/n)^2*K):
-  6*(z/n)*a+uhc e*v-R-3*(z/n)^2*K+(if e=13/\bound=19 then 8 else if e=14/\bound=68/5/\t=0 then 8 else 0)*(v:ℝ)<=bound*c+(if e=13/\bound=19 then 17 else (if e=13 then 16 else 19))*t+credit:=by
+  6*(z/n)*a+uhc e*v-R-3*(z/n)^2*K+(if e=13/\bound=19 then 8 else if e=14/\bound=68/5/\t=0 then 8 else 0)*(v:ℝ)<=bound*c+(if e=13/\bound=19 then 17 else (if e=13 then (if bound=1/50 then 401/50 else 16) else 19))*t+credit:=by
  have h:6*(z/n)*(b+n*((V:ℝ)/3))=6*(z/n)*a-6*z*c+2*z*V:=by
   rw[te];field_simp;ring
  rw[h] at p
@@ -56,7 +56,7 @@ theorem fee68 {n z bound credit:ℝ} (pos:0<n) (r:ℕ) (nc:0<=credit)
 theorem uApt [Fintype I] [Infinite L] {z bound rate credit:ℝ} (pos:0< Fintype.card I) (nc:0<=credit)
   (ze:(((z=ueJ e /\ bound=(if e=13 then 24 else 28)) \/
       (z=ueJ e /\ bound=(if e=13 then 19 else if e=14 then 68/5 else 27) /\ (e=14 -> ∀r:ℕ, C (X^r)∣B -> (r:ℝ)<=(500/2317)*credit)) \/
-      (z=uzk e /\ bound=(if e=13 then 1/2 else 31/2))) /\ rate=uhc e) \/ (e=14 /\ z=14/3 /\ bound=2 /\ rate=28/3)) (lo:13<= e) (hi:e<=15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree<= e)
+      (z=uzk e /\ bound=(if e=13 then 1/50 else 31/2))) /\ rate=uhc e) \/ (e=14 /\ z=14/3 /\ bound=2 /\ rate=28/3)) (lo:13<= e) (hi:e<=15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree<= e)
   (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
   (vp:0< v-> B.map (evalRingHom 0)≠0) (qn:∀i,Q i≠0)
   (pq:∀i,(P i).eval 0≠0\/(Q i).eval 0≠0)
@@ -68,7 +68,7 @@ theorem uApt [Fintype I] [Infinite L] {z bound rate credit:ℝ} (pos:0< Fintype.
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+rate*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    +(if e=13/\bound=19 then 8 else if e=14/\bound=68/5/\t=0 then 8 else 0)*(v:ℝ)<=bound*c+(if e=13/\bound=19 then 17 else (if e=13 then 16 else 19))*t+credit:=by
+    +(if e=13/\bound=19 then 8 else if e=14/\bound=68/5/\t=0 then 8 else 0)*(v:ℝ)<=bound*c+(if e=13/\bound=19 then 17 else (if e=13 then (if bound=1/50 then 401/50 else 16) else 19))*t+credit:=by
   intro n a M
   let b:=fun i=>rootMultiplicity 0 (form h 4 (P i) (Q i))
   have eq (i:I):a i=b i+c:=(charge h _ _ _ _ (fn i)).2
@@ -249,7 +249,7 @@ theorem uApu [Fintype I] [Infinite L] {z bound rate:ℝ} (pos:0< Fintype.card I)
   linarith only[Nat.cast_nonneg (α:=ℝ) t,q,cost,sum,Nat.cast_nonneg (α:=ℝ) t,Nat.cast_nonneg (α:=ℝ) c,Nat.cast_nonneg (α:=ℝ) k]
 theorem uBVb [Fintype I] [Infinite L] {z bound rate:ℝ} (pos:0< Fintype.card I)
   (ze:(((z=ueJ e /\ bound=(if e=13 then 24 else 28)) \/
-      (z=uzk e /\ bound=(if e=13 then 1/2 else 31/2))) /\ rate=uhc e) \/ (e=14 /\ z=14/3 /\ bound=2 /\ rate=28/3)) (lo:13<= e) (hi:e<=15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree<= e)
+      (z=uzk e /\ bound=(if e=13 then 1/50 else 31/2))) /\ rate=uhc e) \/ (e=14 /\ z=14/3 /\ bound=2 /\ rate=28/3)) (lo:13<= e) (hi:e<=15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree<= e)
   (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
   (vp:0< v-> B.map (evalRingHom 0)≠0) (qn:∀i,Q i≠0)
   (pq:∀i,(P i).eval 0≠0\/(Q i).eval 0≠0)
@@ -261,7 +261,7 @@ theorem uBVb [Fintype I] [Infinite L] {z bound rate:ℝ} (pos:0< Fintype.card I)
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+rate*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    <=bound*c+(if e=13 then 16 else 19)*t:=by
+    <=bound*c+(if e=13 then (if bound=1/50 then 401/50 else 16) else 19)*t:=by
   apply le_trans _ (le_of_eq (add_zero _))
   have k:=uApt pos (le_refl (0:ℝ)) (ze.imp_left (fun h=>⟨h.1.imp_right Or.inr,h.2⟩)) lo hi hd bd rn hn vp qn pq fn raw
   have eb:¬(e=13/\bound=19):=by
@@ -271,7 +271,7 @@ theorem uBVb [Fintype I] [Infinite L] {z bound rate:ℝ} (pos:0< Fintype.card I)
   simpa only [if_neg eb,if_neg ef,zero_mul,add_zero] using k
 theorem uBVa [Fintype I] [Infinite L] {z bound:ℝ} (pos:0< Fintype.card I)
   (ze:(z=ueJ e /\ bound=(if e=13 then 24 else 28)) \/
-      (z=uzk e /\ bound=(if e=13 then 1/2 else 31/2))) (lo:13<= e) (hi:e<=15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree<= e)
+      (z=uzk e /\ bound=(if e=13 then 1/50 else 31/2))) (lo:13<= e) (hi:e<=15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree<= e)
   (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
   (vp:0< v-> B.map (evalRingHom 0)≠0) (qn:∀i,Q i≠0)
   (pq:∀i,(P i).eval 0≠0\/(Q i).eval 0≠0)
@@ -283,7 +283,7 @@ theorem uBVa [Fintype I] [Infinite L] {z bound:ℝ} (pos:0< Fintype.card I)
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+uhc e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    <=bound*c+(if e=13 then 16 else 19)*t:=by
+    <=bound*c+(if e=13 then (if bound=1/50 then 401/50 else 16) else 19)*t:=by
   exact uBVb pos (.inl ⟨ze,rfl⟩) lo hi hd bd rn hn vp qn pq fn raw
 end
 end Outside

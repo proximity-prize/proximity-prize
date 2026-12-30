@@ -195,138 +195,75 @@ local notation "ext" => (extend jK)
 local notation "∂" => rationalDerivative
 local notation "deg" => spatialDegree
 attribute [local irreducible] Ndom
-def score (_route:Case) (k l pole₀ a d _o z i _b P _V:ℤ):ℤ:=
+def score (_route:Case)(k l pole₀ a d _o z i _b P _V:ℤ):ℤ:=
  6*k-2*l-6*pole₀+a+3*d-z+22*i+3*P
-def scoreB (route:Case) (k l pole₀ a d o z i b P V:ℤ):ℤ:=
+def scoreB (c:Case)(k l pole₀ a d o z i b P V:ℤ):ℤ:=
  4*k-l-4*pole₀+a+3*d-o-z+14*i+P
-private theorem add54 {o g a h y m k Q l R T θ g₁ j d z₀ π₀ zd i e P:ℤ}
-  (p:AlphaCompanionOrderRows o g a h y m k Q l R T θ g₁ j d z₀ π₀ zd i e)
-  (g0:0<= g) (gp:0<= g₁)
-  (te:T+k+3*i>=0) (pd:d<= P) (ps:0<= P+d)
-  (pp:g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2<=P)
-  (par:l%2=j) (sharp:0< g→m+i-e<= a+2*Q):
+private lemma add54 {o g a h y m k Q l R T θ g₁ j d z₀ π₀ zd i e P:ℤ}(p:AlphaCompanionOrderRows o g a h y m k Q l R T θ g₁ j d z₀ π₀ zd i e)(g0:0<= g)(gp:0<= g₁)(te:T+k+3*i>=0)(pd:d<= P)(x:0<= P+d)(pp:g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2<=P)(ae:l%2=j)(ab:0< g→m+i-e<= a+2*Q):
   0<=2*k-l-2*z₀+o+8*i+2*P:=by
- have hk:=p.determinant
- have cl:=p.companion
- have hm:=p.plane
- have mt:=p.plane_upper
- have hj:=p.second_source
- have hh:=p.middle
- have hi:0<= i/\i<= e/\e<=1:=by have:=p.site;omega
- have wk:=p.wronskian
- have hd:=p.second_factor
- have ha:=p.leading
- have hy:=p.source
- have hf:=p.factor
+ have hk:=p.determinant;have cl:=p.companion;have hm:=p.plane;have w:=p.plane_upper;have t:=p.second_source;have s:=p.middle;have c:0<= i/\i<= e/\e<=1:=by have:=p.site;omega
+ have wk:=p.wronskian;have f:=p.second_factor;have ha:=p.leading;have v:=p.source;have r:=p.factor
  by_cases z:z₀<=0
- .clear * - hk cl hm mt hi z ps hd hj;omega
+ .clear*-hk cl hm w c z x f t;omega
  by_cases nr:z₀<=-R
- .by_cases sm:l<=2*i
+ .by_cases n:l<=2*i
   .have b:=p.polar_lower
-   clear * - hh hf hm mt hk hy hd b par pd nr sm hi;omega
-  clear * - hk cl hm mt hy hj hd ha hh hf wk pp ps pd hi nr sm
-  omega
- have far:z₀<=-g₁-T:=by
+   clear*-s r hm w hk v f b ae pd nr n c;omega
+  clear*-hk cl hm w v t f ha s r wk pp x pd c nr n;omega
+ have aa:z₀<=-g₁-T:=by
   have q:=(p.second_companion (by omega)).1
-  have den:=p.denominator
-  clear * - q nr den;omega
- by_cases sm:l<=2*i
- .clear * - far gp ps sm te hd hj;omega
- have act:l<=2*m-θ+2*i:=by clear * - sm cl;omega
- have sh:g<=0\/m+i-e<=a+2*Q:=or_iff_not_imp_left.mpr fun h=>sharp (lt_of_not_ge h)
+  have ac:=p.denominator;clear*-q nr ac;omega
+ by_cases n:l<=2*i
+ .clear*-aa gp x n te f t;omega
+ have act:l<=2*m-θ+2*i:=by clear*-n cl;omega
+ have sh:g<=0\/m+i-e<=a+2*Q:=or_iff_not_imp_left.mpr fun h=>ab (lt_of_not_ge h)
  have hp:=p.second_wronskian
  by_cases active:θ-m<(m+1)/2
  .have rr:=p.polar active
-  have odd:=p.leading_odd
-  clear * - far hi ha hh hf wk mt act hy hj hd hp rr odd te sh pp active
-  omega
- clear * - far hi hh hf wk act hy hp gp te sh pd ps active g0 ha hi
- omega
-private theorem uDbX {k l r a d i P j o:ℤ}
-  (gain:0<=4*k-l-4*r+a+d-a%2+14*i+P)
-  (pe:(P+d)%2=0) (par:l%2=j) (fact:o=2*d+j):
+  have ad:=p.leading_odd;clear*-aa c ha s r wk w act v t f hp rr ad te sh pp active;omega
+ clear*-aa c s r wk act v hp gp te sh pd x active g0 ha c;omega
+private lemma uDbX {k l r a d i P j o:ℤ}(c:0<=4*k-l-4*r+a+d-a%2+14*i+P)(f:(P+d)%2=0)(e:l%2=j)(b:o=2*d+j):
   0<=4*k-l-4*r+a+3*d-o-a%2+14*i+P:=by
  omega
-theorem site {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0) (r:K[X])
-  (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
-  (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
-   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290)
-  (cap: ∀ i,D.k i<=3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 \/
-   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (Pn:A.P≠0) (x:L):
-  let k:=ord x (ext (udG p q r))-4*udQ D x
-  let l:= -ord x (ext (ud5 s q r))
-  let pole₀:=max 0 (-ord x (ext (A.secondPhi B)))
-  let i:=ucY D x
-  let a:=ord x (ext (planeMap (D.gj 2)))
-  let d:=ord x (ext B.next)
-  let o:=ord x (ext A.layer.next)
-  let b:=uem D x
-  let g:=ord x (ext (planeMap A.G))
-  let θ:=ord x (ext (planeMap q))
+lemma site {D:ubN} {s:ubh D}
+  {p q:K[X]} {R T:E}(A:NativeAlphaData s p q R T)(B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)(p0:s.P0≠0)(j:D.gj 1≠0)(qn:q≠0)(r:K[X])(p2:p^2=(D.gj 2*D.gj 0).derivative)(n:q^2=(D.gj 2*D.gj 1).derivative)(w:r^2=(D.gj 1*D.gj 0).derivative)(Rn:R≠0)(Tn:T≠0)(Φn:A.secondPhi B≠0)(norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)(width:D.W_F+1-5*wY+2*(D.n0+D.n1)<531402)(cap: ∀ i,D.k i<=3)(af: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 \/
+   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)(f:A.P≠0)(x:L):
+  let k:=ord x (ext (udG p q r))-4*udQ D x;let l:=-ord x (ext (ud5 s q r));let pole₀:=max 0 (-ord x (ext (A.secondPhi B)));let i:=ucY D x;let a:=ord x (ext (planeMap (D.gj 2)));let d:=ord x (ext B.next);let o:=ord x (ext A.layer.next);let b:=uem D x;let g:=ord x (ext (planeMap A.G));let θ:=ord x (ext (planeMap q))
   ∀ (t:Case) (v:ℤ),k%2=0 ->
    t.point k θ a g (ord x (ext R)) (ord x (ext T)) v ->
    0<=score t k l pole₀ a d o (a%2) i b (ord x (ext A.P)) v /\
    0<=scoreB t k l pole₀ a d o (a%2) i b (ord x (ext A.P)) v:=by
- obtain ⟨e,m,piBound,data,_,_,sharp41,_,pay,node,boost⟩:=uAij A B p0 bn qn r p2 q2 r2
-  Rn Tn Φn norm width cap primitive x
- have phin:=(_root_.map_ne_zero ext).mpr (A.phi_ne r p0 p2 q2 r2 norm)
- have ueq:=congrArg ext (A.shifted_eq r p2 q2 r2 norm)
- rw[map_mul,map_pow] at ueq
- have uord:=congrArg (ord x) ueq
- rw[ord_mul x ((_root_.map_ne_zero ext).mpr A.layer.next_ne) (pow_ne_zero 2 phin),ord_pow x phin] at uord
- have bs:=u0v D x
- have fact:=data.second_factor
- have src:=data.second_source
- have g0:0<=ord x (ext (planeMap A.G)):=by rw[ucj];positivity
- have par:(-ord x (ext (ud5 s q r)))%2 =
+ obtain ⟨e,m,piBound,data,_,_,sharp41,_,pay,node,boost⟩:=uAij A B p0 j qn r p2 n w
+  Rn Tn Φn norm width cap af x
+ have ac:=(_root_.map_ne_zero ext).mpr (A.phi_ne r p0 p2 n w norm);have ueq:=congrArg ext (A.shifted_eq r p2 n w norm);rw[map_mul,map_pow] at ueq;have uord:=congrArg (ord x) ueq;rw[ord_mul x ((_root_.map_ne_zero ext).mpr A.layer.next_ne) (pow_ne_zero 2 ac),ord_pow x ac] at uord;have bs:=u0v D x;have y:=data.second_factor;have ae:=data.second_source;have g0:0<=ord x (ext (planeMap A.G)):=by rw[ucj];positivity
+ have aa:(-ord x (ext (ud5 s q r)))%2 =
    ord x (ext (planeMap (alphaY (C A.eta) B.num B.den))):=by
-  clear * - fact src uord
-  omega
+  clear*-y ae uord;omega
  have cross:=A.cross_eq B
  have Wn:ext (planeMap (A.cross B))≠0:=by
-  intro z
-  have aux:=congrArg ext cross
-  simp only[map_mul,map_pow,z,zero_pow (by decide:(2:ℕ)≠0),mul_zero] at aux
-  exact (_root_.map_ne_zero ext).mpr Pn aux
- have order:ord x (ext A.P)=ord x (ext B.next)+2*ord x (ext (planeMap (A.cross B))):=by
-  have h:=congrArg ext cross
-  simp only[map_mul,map_pow] at h
-  rw[h,ord_mul x ((_root_.map_ne_zero ext).mpr B.next_ne) (pow_ne_zero _ Wn),ord_pow x Wn]
+  intro z;have ad:=congrArg ext cross;simp only[map_mul,map_pow,z,zero_pow (by decide:(2:ℕ)≠0),mul_zero] at ad
+  exact (_root_.map_ne_zero ext).mpr f ad
+ have ab:ord x (ext A.P)=ord x (ext B.next)+2*ord x (ext (planeMap (A.cross B))):=by
+  have h:=congrArg ext cross;simp only[map_mul,map_pow] at h;rw[h,ord_mul x ((_root_.map_ne_zero ext).mpr B.next_ne) (pow_ne_zero _ Wn),ord_pow x Wn]
   rfl
  have pos:0<=ord x (ext (planeMap (A.cross B))):=by rw[ucj];positivity
  have g1:0<=ord x (ext (planeMap (A.secondG B))):=by
   rw[ucj];positivity
- have nn:=A.uAEa bn x Pn
- have f0:=(A.u15 bn x).1
+ have nn:=A.uAEa j x f;have f0:=(A.u15 j x).1
  have te:ord x (ext T)+(ord x (ext (udG p q r))-4*udQ D x)+
    3*ucY D x>=0:=by
-  have low:=u7t s p0 bn p q r qn p2 q2 r2 R T Tn norm cap x
+  have c:=u7t s p0 j p q r qn p2 n w R T Tn norm cap x
   change max 0 (-ord x (ext T))+4*udQ D x <=
-   ord x (ext (udG p q r))+3*ucY D x at low
-  clear * - low
-  omega
- dsimp only
- intro t v ke pt
- have pe:(ord x (ext A.P)+ord x (ext B.next))%2=0:=by clear * - order;omega
+   ord x (ext (udG p q r))+3*ucY D x at c
+  clear*-c;omega
+ dsimp only;intro t v ke pt;have pe:(ord x (ext A.P)+ord x (ext B.next))%2=0:=by clear*-ab;omega
  have ps:0<=ord x (ext A.P)+ord x (ext B.next):=by
-  have low:0<=ucY D x/\ucY D x<=1:=by
+  have c:0<=ucY D x/\ucY D x<=1:=by
    unfold ucY;split<;>omega
-  clear * - fact f0 nn src pe low
-  omega
- have pd:ord x (ext B.next)<=ord x (ext A.P):=by clear * - order pos;omega
- have gain:=uCTn data g0 g1 te pd ps pe (pay Pn) par node sharp41
- have gB:=uDbX gain pe par fact
- have up:=add54 data g0 g1 te pd ps (pay Pn) par sharp41
- refine ⟨?_,gB⟩
- unfold score
- linarith only[gB,up]
+  clear*-y f0 nn ae pe c;omega
+ have pd:ord x (ext B.next)<=ord x (ext A.P):=by clear*-ab pos;omega
+ have ag:=uCTn data g0 g1 te pd ps pe (pay f) aa node sharp41;have gB:=uDbX ag pe aa y;have up:=add54 data g0 g1 te pd ps (pay f) aa sharp41;refine ⟨?_,gB⟩;unfold score;linarith only[gB,up]
 end
 section
 open Polynomial ubl ubY ucB
@@ -341,53 +278,23 @@ local notation "G" => FractionRing L[X]
 local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0 :=
- fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
+private lemma nz (p:K[X])(a:p≠0):planeMap p≠0 :=
+ fun z=>a ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 attribute [local irreducible] Ndom
 private noncomputable def support (u:G):Finset L :=
  (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
-private theorem ujZ (u:E) (un:u≠0) (s:Finset L) (h:support (ext u)⊆s) :
-  (∑ x∈s,ord x (ext u))=spatialDegree u:=by
- rw[ujp _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
- exact uec jK u un
-theorem total {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0) (r:K[X])
-  (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
-  (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
-   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290)
-  (cap:∀ i,D.k i<=3)
-  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 \/
-   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (Pn:A.P≠0) :
-  let k:=spatialDegree (udG p q r)-4*(D.n3:ℤ)
-  let l := -spatialDegree (ud5 s q r)
-  let pole:ℤ:=A.secondPhiPoleDegree B
-  let i:ℤ:=(D.n0+D.n1:ℕ)
-  let a:ℤ:=(D.gj 2).natDegree
-  let d:=spatialDegree B.next
-  let o:=spatialDegree A.layer.next
-  let b:ℤ:=D.n1
-  let z:ℤ:=(uby.denominator (D.gj 2)).natDegree
-  ∃ t:Case,(t=.logarithm -> rationalDerivative (ext R*ext T)=0)/\0 <= score t k l pole a d o z i b (spatialDegree A.P)
+private lemma ujZ (u:E)(un:u≠0)(s:Finset L)(h:support (ext u)⊆s) :
+  (∑ x∈s,ord x (ext u))=spatialDegree u:=by rw[ujp _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)];exact uec jK u un
+lemma total {D:ubN} {s:ubh D}
+  {p q:K[X]} {R T:E}(A:NativeAlphaData s p q R T)(B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)(p0:s.P0≠0)(bn:D.gj 1≠0)(qn:q≠0)(r:K[X])(p2:p^2=(D.gj 2*D.gj 0).derivative)(g:q^2=(D.gj 2*D.gj 1).derivative)(j:r^2=(D.gj 1*D.gj 0).derivative)(Rn:R≠0)(Tn:T≠0)(Φn:A.secondPhi B≠0)(norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)(width:D.W_F+1-5*wY+2*(D.n0+D.n1)<531402)(cap:∀ i,D.k i<=3)(ad:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 \/
+   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)(Pn:A.P≠0) :
+  let k:=spatialDegree (udG p q r)-4*(D.n3:ℤ);let l:=-spatialDegree (ud5 s q r);let c:ℤ:=A.secondPhiPoleDegree B;let i:ℤ:=(D.n0+D.n1:ℕ);let a:ℤ:=(D.gj 2).natDegree;let d:=spatialDegree B.next;let o:=spatialDegree A.layer.next;let b:ℤ:=D.n1;let z:ℤ:=(uby.denominator (D.gj 2)).natDegree
+  ∃ t:Case,(t=.logarithm -> rationalDerivative (ext R*ext T)=0)/\0 <= score t k l c a d o z i b (spatialDegree A.P)
    (t.cap (NativeAlphaData.bound4 D s-2097152)) /\
-   0 <= scoreB t k l pole a d o z i b (spatialDegree A.P)
+   0 <= scoreB t k l c a d o z i b (spatialDegree A.P)
    (t.cap (NativeAlphaData.bound4 D s-2097152)):=by
- obtain ⟨t,v,vn,prod,bound,vpoint⟩:=uCbv A p0 qn r p2 q2 r2 Rn Tn norm
- let k:=udG p q r
- let u:=ud5 s q r
- let a:=planeMap (D.gj 2)
- let Φ:=ext (A.secondPhi B)
- let pΦ:=(ratModel Φ).denom.roots.toFinset
- let S₁:=support (ext k)∪support (ext u)
- let S₂:=support (ext B.next)∪(support (ext A.P)∪support (ext a))
- let lead:=((D.gj 2).map jK).roots.toFinset
- let S₃:=(pΦ∪uil D)∪((ui8 D∪lead)∪support (ext A.layer.next))
- let S₄:=support v
- let set:=(S₁∪S₂)∪(S₃∪S₄)
+ obtain ⟨t,v,vn,prod,bound,vpoint⟩:=uCbv A p0 qn r p2 g j Rn Tn norm;let k:=udG p q r;let u:=ud5 s q r;let a:=planeMap (D.gj 2);let Φ:=ext (A.secondPhi B);let ab:=(ratModel Φ).denom.roots.toFinset;let ah:=support (ext k)∪support (ext u);let ai:=support (ext B.next)∪(support (ext A.P)∪support (ext a));let aa:=((D.gj 2).map jK).roots.toFinset;let w:=(ab∪uil D)∪((ui8 D∪aa)∪support (ext A.layer.next));let y:=support v;let set:=(ah∪ai)∪(w∪y)
  have ck:support (ext k)⊆set :=
   Finset.subset_union_left.trans (Finset.subset_union_left.trans Finset.subset_union_left)
  have cu:support (ext u)⊆set :=
@@ -398,65 +305,35 @@ theorem total {D:ubN} {s:ubh D}
   (Finset.subset_union_right.trans (Finset.subset_union_right.trans Finset.subset_union_left))
  have ca:support (ext a)⊆set:=Finset.subset_union_right.trans
   (Finset.subset_union_right.trans (Finset.subset_union_right.trans Finset.subset_union_left))
- have c₃:S₃⊆set:=Finset.subset_union_left.trans Finset.subset_union_right
- have c₄:S₄⊆set:=Finset.subset_union_right.trans Finset.subset_union_right
- have cv:support v⊆set:=c₄
- have ct:pΦ⊆set:=Finset.subset_union_left.trans (Finset.subset_union_left.trans c₃)
- have cc:uil D⊆set:=Finset.subset_union_right.trans (Finset.subset_union_left.trans c₃)
- have co:ui8 D∪lead⊆set:=Finset.subset_union_left.trans (Finset.subset_union_right.trans c₃)
- have cl:support (ext A.layer.next)⊆set:=Finset.subset_union_right.trans (Finset.subset_union_right.trans c₃)
- have ks:=ujZ k (ukF s p q r p2 q2 r2) set ck
- have us:=ujZ u (ukT s p0 q r q2 r2) set cu
- have fs:=ujZ B.next B.next_ne set cf
- have ts:=uxK Φ set ct
- have three:=uo9 D cap set cc
- have slots:=umP D set
- have point (x:L):=site A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive Pn x
- have asum:=ujZ a (nz _ D.ucc) set ca
- have asum':(∑ x∈set,ord x (ext a))=((D.gj 2).natDegree:ℤ):=by
-  dsimp only[a] at asum
-  rw[spatialDegree_algebraMap] at asum
-  exact asum
- let z:ℤ:=(uby.denominator (D.gj 2)).natDegree
- let odd (x:L):=ord x (ext a)%2
- have osum:(∑ x∈set,odd x)=z:=by
+ have e:w⊆set:=Finset.subset_union_left.trans Finset.subset_union_right;have aj:y⊆set:=Finset.subset_union_right.trans Finset.subset_union_right;have cv:support v⊆set:=aj;have ct:ab⊆set:=Finset.subset_union_left.trans (Finset.subset_union_left.trans e);have cc:uil D⊆set:=Finset.subset_union_right.trans (Finset.subset_union_left.trans e);have co:ui8 D∪aa⊆set:=Finset.subset_union_left.trans (Finset.subset_union_right.trans e);have cl:support (ext A.layer.next)⊆set:=Finset.subset_union_right.trans (Finset.subset_union_right.trans e);have ks:=ujZ k (ukF s p q r p2 g j) set ck;have us:=ujZ u (ukT s p0 q r g j) set cu;have fs:=ujZ B.next B.next_ne set cf;have ts:=uxK Φ set ct;have ag:=uo9 D cap set cc;have af:=umP D set;have point (x:L):=site A B p0 bn qn r p2 g j Rn Tn Φn norm width cap ad Pn x;have m:=ujZ a (nz _ D.ucc) set ca
+ have ae:(∑ x∈set,ord x (ext a))=((D.gj 2).natDegree:ℤ):=by
+  dsimp only[a] at m;rw[spatialDegree_algebraMap] at m;exact m
+ let z:ℤ:=(uby.denominator (D.gj 2)).natDegree;let f (x:L):=ord x (ext a)%2
+ have ak:(∑ x∈set,f x)=z:=by
   have h:=unq jK (D.gj 2) D.ucc set
    (Finset.subset_union_right.trans co)
-  unfold z
-  rw[h,Nat.cast_sum]
-  apply Finset.sum_congr rfl
-  intro x _
-  dsimp only[odd,a]
-  rw[ucj]; omega
- let b:=uem D
- have bs:(∑ x∈set,b x)=(D.n1:ℤ):=urE D set (Finset.subset_union_left.trans co)
- have ls:=ujZ A.layer.next A.layer.next_ne _ cl
- let pole (x:L):=((-ord x Φ).toNat:ℤ)
- have zs:(∑ x∈set,pole x)=((A.secondPhiPoleDegree B):ℤ):=by
-  dsimp only[pole]
-  rw[<- Nat.cast_sum,ts]
+  unfold z;rw[h,Nat.cast_sum];apply Finset.sum_congr rfl;intro x _;dsimp only[f,a];rw[ucj];omega
+ let b:=uem D;have bs:(∑ x∈set,b x)=(D.n1:ℤ):=urE D set (Finset.subset_union_left.trans co);have ls:=ujZ A.layer.next A.layer.next_ne _ cl;let c (x:L):=((-ord x Φ).toNat:ℤ)
+ have zs:(∑ x∈set,c x)=((A.secondPhiPoleDegree B):ℤ):=by
+  dsimp only[c];rw[<- Nat.cast_sum,ts]
   rfl
- have pn (x:L):pole x=max 0 (-ord x Φ):=by dsimp only[pole]; omega
+ have pn (x:L):c x=max 0 (-ord x Φ):=by dsimp only[c];omega
  let val (x:L):=ord x (ext k)-4*udQ D x
  have vs:(∑ x∈set,val x)=spatialDegree k-4*(D.n3:ℤ):=by
-  dsimp only[val]
-  rw[Finset.sum_sub_distrib,<- Finset.mul_sum,ks,three]
- refine ⟨t,prod,?_⟩
- have ps:=ujZ A.P Pn _ cp
+  dsimp only[val];rw[Finset.sum_sub_distrib,<- Finset.mul_sum,ks,ag]
+ refine ⟨t,prod,?_⟩;have ps:=ujZ A.P Pn _ cp
  have dv:(∑ x∈set,ord x v)=spatialDegree v :=
   ujp v set (Finset.subset_union_left.trans cv) (Finset.subset_union_right.trans cv)
- have row (x:L) (_:x∈set) :
-   0 <= score t (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
-    (ord x (ext A.layer.next)) (odd x) (ucY D x) (b x)
+ have ac (x:L) (_:x∈set) :
+   0 <= score t (val x) (-ord x (ext u)) (c x) (ord x (ext a)) (ord x (ext B.next))
+    (ord x (ext A.layer.next)) (f x) (ucY D x) (b x)
     (ord x (ext A.P)) (ord x v) /\
-   0 <= scoreB t (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
-    (ord x (ext A.layer.next)) (odd x) (ucY D x) (b x)
+   0 <= scoreB t (val x) (-ord x (ext u)) (c x) (ord x (ext a)) (ord x (ext B.next))
+    (ord x (ext A.layer.next)) (f x) (ucY D x) (b x)
     (ord x (ext A.P)) (ord x v):=by
-  obtain ⟨ke,pt⟩:=vpoint x
-  rw[pn]
-  exact point x t _ ke pt
- have total:=Finset.sum_nonneg (fun x hx => (row x hx).1)
- have totalB:=Finset.sum_nonneg (fun x hx => (row x hx).2)
+  obtain ⟨ke,pt⟩:=vpoint x;rw[pn];exact point x t _ ke pt
+ have total:=Finset.sum_nonneg (fun x hx=>(ac x hx).1)
+ have n:=Finset.sum_nonneg (fun x hx=>(ac x hx).2)
  change 0 <= score t (spatialDegree k-4*(D.n3:ℤ)) (-spatialDegree u) (A.secondPhiPoleDegree B)
   (D.gj 2).natDegree (spatialDegree B.next) (spatialDegree A.layer.next) z
   ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (spatialDegree A.P)
@@ -467,5 +344,5 @@ theorem total {D:ubN} {s:ubh D}
   (t.cap (NativeAlphaData.bound4 D s-2097152))
  cases t <;>
   simp only[score,scoreB,Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_neg_distrib,
-   <- Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ps,dv] at total totalB ⊢ <;>
-  constructor<;>linarith only[total,totalB,slots,bound]
+   <- Finset.mul_sum,vs,us,zs,ae,fs,ls,ak,bs,ps,dv] at total n ⊢ <;>
+  constructor<;>linarith only[total,n,af,bound]

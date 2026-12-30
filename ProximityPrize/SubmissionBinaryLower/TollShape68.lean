@@ -185,7 +185,7 @@ private theorem ups (x a b u m W C:ℕ) (ax:a<=x) (xb:x<=b)
   omega
 theorem u7L (a:ℕ) (al:a<=1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K->ℕ) (A:K[X]) (x:ι↪K) (y:ι-> K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree<= q)
-  (lo:36<= d) (hi:d<=10334) (nz:A≠0) (ad:A.natDegree<=373415)
+  (lo:36<= d) (hi:d<=10665) (nz:A≠0) (ad:A.natDegree<=375731)
   (sz:100000000000<= g.S.card) (room:1000000000000000<= Fintype.card K)
   (hd:W+13028*2097152<=21840000000+385000000+13028*13000+13028*U.card)
   (hm:W+4000*2097152<=21600000000+380000000+4000*13000+4000*U.card)
@@ -229,7 +229,7 @@ theorem u7L (a:ℕ) (al:a<=1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   omega
 theorem uAen (n77:ℕ) (a:ℕ) (al:a<=1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K->ℕ) (A:K[X]) (x:ι↪K) (y:ι-> K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree<= q)
-  (lo:36<= d) (hi:d<=10334) (nz:A≠0) (ad:A.natDegree<=373415)
+  (lo:36<= d) (hi:d<=10665) (nz:A≠0) (ad:A.natDegree<=375731)
   (sz:7000000000<= g.S.card) (room:1000000000000000<= Fintype.card K)
   (hd:W+13028*2097152<=21840000000+385000000+13028*13000+13028*U.card)
   (hm:W+4000*2097152<=21600000000+380000000+4000*13000+4000*U.card)
@@ -242,7 +242,7 @@ theorem uAen (n77:ℕ) (a:ℕ) (al:a<=1642) [Fintype K] {ι:Type} {q d:ℕ} (g:G
   Travel (rows 2200 a 19589 q (height (d+1)) ⊕ Graph.Tail73 q d n77) F x y U g.S P t 2200 j w W top h B:=by
  subst j w h
  refine g.uDji n77 460114800 2200 a 19589 1048575 W top 12990 B A (height (d+1)) x y U yd
-  ?_ nz ?_ ?_ (by have:=Graph.k76_le (d+2*n77);omega) ?_ F P t fd df (by decide) (by omega) pa rfl rfl (by omega) (by decide) lo sz
+  ?_ nz ?_ ?_ (by have:=Graph.k76_le n77;omega) ?_ F P t fd df (by decide) (by omega) pa rfl rfl (by omega) (by decide) lo sz
  .omega
  .intro k hk
   have hc:=Nat.mul_le_mul (show 12990-k<=13028 by omega) hiU
@@ -403,7 +403,7 @@ attribute [local irreducible] rankKerD localMoment
 open uht
 namespace uiv
 section
-def A48:ℕ:=1476740
+def A48:ℕ:=1476660
 noncomputable def ufJ {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (L:ℕ):ℕ:=
  7200*A48+382*(regular f).card+5580*L+1400*(three f).card+12322*(U).card-1
 noncomputable def ucC {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (i:I):ℕ:=
@@ -460,7 +460,7 @@ theorem un7 {u₀ u₁:I->K} {q:ℕ}
 end
 section
 theorem un6 {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q)
-  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i<=3) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5616289)
+  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i<=3) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5618605)
   (L:ℕ) (Az:Finset I) (low:L<=(Az.filter fun i=>f.k i=0).card) (many:A48<= Az.card) (forced:three f ⊆ Az) (joint:U ⊆ Az)
   :
   ufJ f U L < ∑ i:I,if i∈Az then 2*ub7.fitted (f.k i) (ucC f U i) 6390 (9761) (i∈U) else 2*ufg f i:=by
@@ -506,7 +506,7 @@ def uj2 (u₀ u₁:I->K) (q:ℕ) (S:Finset K) (P:K->K[X]) (Az:K->Finset I):Prop:
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
    2*(3600:ℤ)*((Az z).card-(A48:ℤ))<=248000000)
 def gateWitness (q:ℕ):CapWitness:=
- ⟨true,882,9824182012,157,144,428021,9302697510,(if q=1 then 19124782370 else 33599310528),0,0⟩
+ ⟨true,906,10081023371,153,140,427945,9304346219,(if q=1 then 19383272438 else 34115466309),0,0⟩
 open ucb
 theorem pay47 {u₀ u₁:I->K} {q:ℕ} (hq:q=1\/q=2)
   {S:Finset K} {P:K->K[X]} {Az:K->Finset I}
@@ -586,7 +586,7 @@ def slot (q H n₀ M dt:ℕ):ℤ:=
  (dt:ℤ)*64670522*((T:ℤ)+2200*H+1)+
  ((dt:ℤ)*1100^2+(M:ℤ)*(10861^2-1100^2))*((T:ℤ)+21789*H+1)
 def graphBill (q o d n77:ℕ):ℤ:=
- (q:ℤ)*(if 2<=o then (546015220487565008+53163244486338000*d+2*(ub7.Graph.k76 (d+2*n77):ℤ)*(2*(ub7.Graph.k76 (d+2*n77):ℤ)+1)*(38000000000+460114800*d)) else 546015220487565008*o+53163244486338000*d)
+ (q:ℤ)*(if 2<=o then (546015220487565008+53163244486338000*d+2*(ub7.Graph.k76 n77:ℤ)*(2*(ub7.Graph.k76 n77:ℤ)+1)*(38000000000+460114800*d)) else 546015220487565008*o+53163244486338000*d)
 def ueB (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d:ℕ):ℤ:=
  let T:=460000000*q
  ((W+1)*(((T:ℤ)+1)*21323395-q*126310285330) -
@@ -595,7 +595,7 @@ def ueB (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d:ℕ):ℤ:=
   (((T:ℤ)-H+1)*132262893625034807-q*962236441950303307694)) -
  2*(uhE q T H n₀ n₁ n₃ nᵣ nₑ M +
   (nᵣ:ℤ)*(feeRows 3791 2200 191 10789:ℤ)*((T:ℤ)+2200*H+1) +
-  slot q H n₀ M dt)-graphBill q o d n₀
+  slot q H n₀ M dt)-graphBill q o d (ub7.Graph.sel78 (WF-5242874) n₀ n₁ n₃ d)
 end
 section
 theorem ulu:
@@ -729,7 +729,7 @@ theorem high_ord (U:Finset I) (i:I) (hi:i∈high f):
  split_ifs<;>decide
 def Toll (dt B:ℕ):Prop:=
  2200*(f.WF-5242874+4*count f.k 0+2*count f.k 1)+0*count f.k 0+8800*dt+B <=
-  2200*(235920+2*count f.k 3)+248000000
+  2200*(235680+2*count f.k 3)+248000000
 theorem toll (wfLo:5242874<= f.WF) (kcap:∀i,f.k i<=3) (dt B:ℕ) (tl:Toll f dt B)
   (Az:Finset I) (many:A48<= Az.card) (forced:three f⊆Az):
   2200*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8800*dt+B<=248000000:=by

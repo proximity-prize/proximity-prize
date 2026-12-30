@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.SpGlobalF73
+import ProximityPrize.SubmissionBinaryLower.SpDefs78
 import ProximityPrize.SubmissionBinaryLower.Bypass69
 set_option Elab.async false
 set_option linter.all false

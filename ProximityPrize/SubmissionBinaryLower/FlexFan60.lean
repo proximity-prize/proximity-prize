@@ -249,7 +249,7 @@ variable {I:Type} {h H B:L[X][X]} {e d:ℕ} {P Q:I→ L[X]}
   {a p k M:I→ℕ} {w c u b g:ℕ} {z:ℝ} {x:L}
 theorem uBlv [Infinite L] [Fintype I] [Nonempty I] (r:Repair h B e P Q a p 4 (2*g) 0 0)
  (bd:∀i,p i=1→a i≤4) (lo:13≤e) (he:e≤15) (le:g≤1) (fan:fan54 P Q p 5):
- umF h B e P Q a p g≤6:=by
+ umF h B e P Q a p g≤16/3:=by
  have cap (i:I):3*a i+2*g+0*p i≤capW a p g 1 i:=by unfold capW capV;omega
  have pm (i:I):2*p i≤capW a p g 1 i:=by unfold capW capV;omega
  have v:=r.uDh1 cap pm fan bd (by intro i;unfold capW;omega)

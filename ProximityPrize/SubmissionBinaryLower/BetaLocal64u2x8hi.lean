@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.CpNative60
 import ProximityPrize.SubmissionBinaryLower.TDich60
-set_option Elab.async false
+set_option Elab.async true
 set_option linter.all false
 section UnitBetaCorr60
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
@@ -731,7 +731,7 @@ theorem uCiF {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l->
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:8∣h) (jl:l=0):
- Rate.paid tall 4091530 W n0 n1 v den E i m:=by
+ Rate.paid tall 4096647 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (uBbl level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -855,7 +855,7 @@ theorem uCiG {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l->
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:8∣h) (jl:l=1):
- Rate.paid tall 4091530 W n0 n1 v den E i m:=by
+ Rate.paid tall 4096647 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (uBbm level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -888,7 +888,7 @@ private theorem uAFr {l:ℕ} {a H ρ τ y t φ:ℤ} (big:8<=τ)
  omega
 theorem uBji {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:l=2):
- 820237*(a%2)<=471404*(8*a+20*ρ-8*τ)+450814*H-222046*a+391403*y-320467*τ+44538*max 0 (τ-8)+768333*φ+7150967+148104*i+912789*m:=by
+ 820237*(a%2)<=470789*(8*a+20*ρ-8*τ)+457474*H-223786*a+389393*y-330334*τ+54405*max 0 (τ-8)+769418*φ+7150967+148104*i+912789*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol⟩:=s.z rfl
@@ -920,7 +920,7 @@ theorem uBji {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  by_cases odd74:a%2=0 <;> first | lia | grind -ring (liaSteps:=30000)
 theorem uBjj {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:l=2):
- 820237*(a%2)<=471404*(8*a+20*ρ-8*τ)+450814*H-222046*a+391403*y-320467*τ+44538*max 0 (τ-8)+768333*φ+3537957+148104*i+912789*m:=by
+ 820237*(a%2)<=470789*(8*a+20*ρ-8*τ)+457474*H-223786*a+389393*y-330334*τ+54405*max 0 (τ-8)+769418*φ+3537957+148104*i+912789*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl
@@ -993,7 +993,7 @@ theorem uBjj {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  lia
 theorem uBjk {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:l=2):
- 820237*(a%2)+(if 1<=a then 72677 else 0)<=471404*(8*a+20*ρ-8*τ)+450814*H-222046*a+391403*y-320467*τ+44538*max 0 (τ-8)+768333*φ+148104*i+912789*m:=by
+ 820237*(a%2)+(if 1<=a then 72677 else 0)<=470789*(8*a+20*ρ-8*τ)+457474*H-223786*a+389393*y-330334*τ+54405*max 0 (τ-8)+769418*φ+148104*i+912789*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,pol,pos,tr1,tr2,tr3⟩:=s.d rfl
@@ -1084,7 +1084,7 @@ theorem uBjk {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  by_cases h8:τ=8 <;> (by_cases odd74:a%2=0 <;> first | omega | grind -ring (liaSteps:=30000))
 theorem uBjl {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:l=2):
- 820237*(a%2)<=471404*(8*a+20*ρ-8*τ)+450814*H-222046*a+391403*y-320467*τ+44538*max 0 (τ-8)+768333*φ-3881737:=by
+ 820237*(a%2)<=470789*(8*a+20*ρ-8*τ)+457474*H-223786*a+389393*y-330334*τ+54405*max 0 (τ-8)+769418*φ-3881737:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,sim,tr⟩:=s.tri rfl
@@ -1113,7 +1113,7 @@ theorem uBjl {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  lia
 theorem uBjm {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:l=2):
- 820237*(a%2)<=471404*(8*a+20*ρ-8*τ)+450814*H-222046*a+391403*y-320467*τ+44538*max 0 (τ-8)+768333*φ:=by
+ 820237*(a%2)<=470789*(8*a+20*ρ-8*τ)+457474*H-223786*a+389393*y-330334*τ+54405*max 0 (τ-8)+769418*φ:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -1195,7 +1195,7 @@ theorem uBjm {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  by_cases odd74:a%2=0 <;> first | lia | grind -ring (liaSteps:=30000)
 theorem uBji_16 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv16:16∣τ) (jl:l=2):
- 820237*(a%2)<=475542*(8*a+20*ρ-8*τ)+409945*H-214281*a+404115*y-287210*τ+772301*φ+7150967+148104*i+912789*m:=by
+ 820237*(a%2)<=476006*(8*a+20*ρ-8*τ)+405305*H-213353*a+404883*y-288597*τ+776941*φ+7150967+148104*i+912789*m:=by
  have dv:8∣τ:=dvd_trans (by decide:(8:ℤ)∣16) dv16
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
@@ -1228,7 +1228,7 @@ theorem uBji_16 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  by_cases odd74:a%2=0 <;> first | lia | grind -ring (liaSteps:=30000)
 theorem uBjj_16 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv16:16∣τ) (jl:l=2):
- 820237*(a%2)<=475542*(8*a+20*ρ-8*τ)+409945*H-214281*a+404115*y-287210*τ+772301*φ+3537957+148104*i+912789*m:=by
+ 820237*(a%2)<=476006*(8*a+20*ρ-8*τ)+405305*H-213353*a+404883*y-288597*τ+776941*φ+3537957+148104*i+912789*m:=by
  have dv:8∣τ:=dvd_trans (by decide:(8:ℤ)∣16) dv16
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
@@ -1299,7 +1299,7 @@ theorem uBjj_16 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  lia
 theorem uBjk_16 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv16:16∣τ) (jl:l=2):
- 820237*(a%2)+(if 1<=a then 72677 else 0)<=475542*(8*a+20*ρ-8*τ)+409945*H-214281*a+404115*y-287210*τ+772301*φ+148104*i+912789*m:=by
+ 820237*(a%2)+(if 1<=a then 72677 else 0)<=476006*(8*a+20*ρ-8*τ)+405305*H-213353*a+404883*y-288597*τ+776941*φ+148104*i+912789*m:=by
  have dv:8∣τ:=dvd_trans (by decide:(8:ℤ)∣16) dv16
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
@@ -1328,7 +1328,7 @@ theorem uBjk_16 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      clear * - tt mh pl sz hn mn
      by_cases high73:2<=H <;> lia
    . have aa:a=3:=by clear * - ha h bound73;omega
-     clear * - h aa tt mh weak hn mn
+     clear * - h aa tt mh pl sz hn mn
      lia
  have az:=f.az (by clear * - jl;omega)
  have sz:=f.sz (by clear * - jl;omega)
@@ -1369,7 +1369,11 @@ theorem uBjk_16 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    . have am:a<=14:=by clear * - ha tt mh hn mn hy weak no ab paid hH de; lia
      have res:a%10=1:=by clear * - de az hy;omega
      have span:a=1\/a=11:=by clear * - am ha res;omega
-     clear * - span ha tt mh hn mn hy weak no ab paid hH de sz pl he pay
+     have tip16:=hard.tip (by clear * - jl;omega)
+     have tip11:a=11->16<=H->18<=H:=by
+      intro aa h16; by_contra! no18
+      rcases tip16 (by lia) (by clear * - aa h16 no18 tt hy;lia) (by clear * - aa de hy;lia) with q|⟨q,_⟩ <;> lia
+     clear * - span ha tt mh hn mn hy weak no ab paid hH de sz pl he pay tip11
      rcases span with rfl|rfl <;> lia
    . have am:a<=0:=by clear * - ha tt mh hn mn hy weak no ab paid hH de; lia
      have res:a%10=9:=by clear * - de az hy;omega
@@ -1391,7 +1395,7 @@ theorem uBjk_16 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  lia
 theorem uBjl_16 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv16:16∣τ) (jl:l=2):
- 820237*(a%2)<=475542*(8*a+20*ρ-8*τ)+409945*H-214281*a+404115*y-287210*τ+772301*φ-3881737:=by
+ 820237*(a%2)<=476006*(8*a+20*ρ-8*τ)+405305*H-213353*a+404883*y-288597*τ+776941*φ-3881737:=by
  have dv:8∣τ:=dvd_trans (by decide:(8:ℤ)∣16) dv16
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
@@ -1421,7 +1425,7 @@ theorem uBjl_16 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  lia
 theorem uBjm_16 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv16:16∣τ) (jl:l=2):
- 820237*(a%2)<=475542*(8*a+20*ρ-8*τ)+409945*H-214281*a+404115*y-287210*τ+772301*φ:=by
+ 820237*(a%2)<=476006*(8*a+20*ρ-8*τ)+405305*H-213353*a+404883*y-288597*τ+776941*φ:=by
  have dv:8∣τ:=dvd_trans (by decide:(8:ℤ)∣16) dv16
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
@@ -1503,7 +1507,7 @@ theorem uBjm_16 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - ha tt mh hn mn hy weak no big ge16 pol ab paid az sz dv dv16
  by_cases odd74:a%2=0 <;> first | omega | grind -ring (liaSteps:=30000)
 theorem uBbn {h:ℤ} {l:ℕ} (level:h=8) (jl:l=2):
- Check ⟨471404,450814,-222046,391403,-320467,44538,768333⟩ tall h l:=by
+ Check ⟨470789,457474,-223786,389393,-330334,54405,769418⟩ tall h l:=by
  intro k a H ρ τ y t φ i m row dv
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  subst h;have dw:=dv
@@ -1514,7 +1518,7 @@ theorem uBbn {h:ℤ} {l:ℕ} (level:h=8) (jl:l=2):
  .have c:=uBjl row dw jl;clear * - c hi hm;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
  .have c:=uBjm row dw jl;clear * - c hi hm;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
 theorem uBbn16 {h:ℤ} {l:ℕ} (level:16∣h) (jl:l=2):
- Check ⟨475542,409945,-214281,404115,-287210,0,772301⟩ tall h l:=by
+ Check ⟨476006,405305,-213353,404883,-288597,0,776941⟩ tall h l:=by
  intro k a H ρ τ y t φ i m row dv
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  have dw:=dvd_trans level dv
@@ -1529,7 +1533,7 @@ theorem uCiH {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l->
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=8\/16∣h) (jl:l=2):
- Rate.paid tall 4091530 W n0 n1 v den E i m:=by
+ Rate.paid tall 4096647 W n0 n1 v den E i m:=by
  rcases level with h8|h16
  .have data:=invoice _ _ (uBbn h8 jl)
   obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
@@ -1785,7 +1789,7 @@ theorem uChr {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l->
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=8) (jl:3<=l/\l<=4):
- Rate.paid tall 4091530 W n0 n1 v den E i m:=by
+ Rate.paid tall 4096647 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (uBaA level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -1799,7 +1803,7 @@ set_option maxRecDepth 7000
 set_option maxHeartbeats 6000000
 theorem uBdE {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:3<=l/\l<=4):
- 820237*(a%2)<=493898*(8*a+20*ρ-8*τ)+194476*H-145660*a+417870*y-140628*τ+219790*max 0 (τ-16)+7150967+148104*i+912789*m:=by
+ 820237*(a%2)<=495034*(8*a+20*ρ-8*τ)+189932*H-150204*a+417902*y-136371*τ+216512*max 0 (τ-16)+7150967+148104*i+912789*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl jl.2
@@ -1839,7 +1843,7 @@ theorem uBdE {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  lia
 theorem uBdF {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:3<=l/\l<=4):
- 820237*(a%2)<=493898*(8*a+20*ρ-8*τ)+194476*H-145660*a+417870*y-140628*τ+219790*max 0 (τ-16)+3537957+148104*i+912789*m:=by
+ 820237*(a%2)<=495034*(8*a+20*ρ-8*τ)+189932*H-150204*a+417902*y-136371*τ+216512*max 0 (τ-16)+3537957+148104*i+912789*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl jl.2
@@ -1913,7 +1917,7 @@ theorem uBdF {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  lia
 theorem uBdG {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:3<=l/\l<=4):
- 820237*(a%2)+(if 1<=a then 72677 else 0)<=493898*(8*a+20*ρ-8*τ)+194476*H-145660*a+417870*y-140628*τ+219790*max 0 (τ-16)+148104*i+912789*m:=by
+ 820237*(a%2)+(if 1<=a then 72677 else 0)<=495034*(8*a+20*ρ-8*τ)+189932*H-150204*a+417902*y-136371*τ+216512*max 0 (τ-16)+148104*i+912789*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl jl.2
@@ -1960,7 +1964,7 @@ theorem uBdG {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  lia
 theorem uBdH {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:3<=l/\l<=4):
- 820237*(a%2)<=493898*(8*a+20*ρ-8*τ)+194476*H-145660*a+417870*y-140628*τ+219790*max 0 (τ-16)-3881737:=by
+ 820237*(a%2)<=495034*(8*a+20*ρ-8*τ)+189932*H-150204*a+417902*y-136371*τ+216512*max 0 (τ-16)-3881737:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl jl.2
@@ -1974,7 +1978,7 @@ theorem uBdH {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  lia
 theorem uBdI {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:16∣τ) (jl:3<=l/\l<=4):
- 820237*(a%2)<=493898*(8*a+20*ρ-8*τ)+194476*H-145660*a+417870*y-140628*τ+219790*max 0 (τ-16):=by
+ 820237*(a%2)<=495034*(8*a+20*ρ-8*τ)+189932*H-150204*a+417902*y-136371*τ+216512*max 0 (τ-16):=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl jl.2
@@ -2037,7 +2041,7 @@ theorem uBdI {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - ha hn mn mh ge28 big hy pol
  lia
 theorem uBZ8 {h:ℤ} {l:ℕ} (level:h=16) (jl:3<=l/\l<=4):
- Check ⟨493898,194476,-145660,417870,-140628,219790,0⟩ tall h l:=by
+ Check ⟨495034,189932,-150204,417902,-136371,216512,0⟩ tall h l:=by
  intro k a H ρ τ y t φ i m row dv
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  subst h;have dw:=dv
@@ -2052,7 +2056,7 @@ theorem uChp {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l->
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=16) (jl:3<=l/\l<=4):
- Rate.paid tall 4091530 W n0 n1 v den E i m:=by
+ Rate.paid tall 4096647 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (uBZ8 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

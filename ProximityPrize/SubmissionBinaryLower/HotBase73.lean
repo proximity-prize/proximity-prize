@@ -107,7 +107,7 @@ end
 section
 noncomputable def uhu {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
  Finset.univ.filter fun i=>f.k i=2/\i ∉ regular f
-def A48:ℕ:=1476740
+def A48:ℕ:=1476660
 noncomputable def ufJ {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (L:ℕ):ℕ:=
  8144*A48+708*(regular f).card+708*(uhu f).card+5580*L+1400*(three f).card+11378*(U).card-1
 noncomputable def ucC {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (i:I):ℕ:=
@@ -164,7 +164,7 @@ theorem un7 {u₀ u₁:I->K} {q:ℕ}
 end
 section
 theorem un6 {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q)
-  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i<=3) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5616289)
+  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i<=3) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5618605)
   (L:ℕ) (Az:Finset I) (low:L<=(Az.filter fun i=>f.k i=0).card) (many:A48<= Az.card) (forced:three f ⊆ Az) (joint:U ⊆ Az)
   :
   ufJ f U L < ∑ i:I,if i∈Az then 2*ub7.fitted (f.k i) (ucC f U i) 6862 (9761) (i∈U) else 2*ufg f i:=by
@@ -211,7 +211,7 @@ def uj2 (u₀ u₁:I->K) (q:ℕ) (S:Finset K) (P:K->K[X]) (Az:K->Finset I):Prop:
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
    2*(4072:ℤ)*((Az z).card-(A48:ℤ))<=437000000)
 def gateWitness (q:ℕ):CapWitness:=
- ⟨true,1586,10248356911,153,89,428076,16376266515,(if q=1 then 26622526274 else 45058014596),0,0⟩
+ ⟨true,1590,9739121785,161,89,427996,16379324123,(if q=1 then 26116348756 else 44044130757),0,0⟩
 open ucb
 theorem pay47 {u₀ u₁:I->K} {q:ℕ} (hq:q=1\/q=2)
   {S:Finset K} {P:K->K[X]} {Az:K->Finset I}
@@ -315,7 +315,7 @@ def uhF (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):ℤ:=
  ueB q (W+9300*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
     + 2*ula q H M dt β-uky q H e β
 def ugR (t n₀ n₁ n₃ L M dt B o d e β E:ℕ):Prop:=
- 31870069188976+118866745*n₃+7915078255*o+607835086*d <
+ 31931300000000+118866745*n₃+7915078255*o+607835086*d <
  100000000*t+133911500*n₀+128611622*n₁+524087515*L+208910870*M+139072641*dt+93922*B+3650301*E+
   (if β=0 then 165690299*e+11321572*dt+30334637*M else 149096615*e)
 theorem u7U (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)

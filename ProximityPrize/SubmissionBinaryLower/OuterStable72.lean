@@ -35,9 +35,9 @@ theorem shape {f:P} (sl:f.natDegree=1) (iv:contactDeriv f=0):
   simpa [CharTwo.neg_eq] using u
  .simpa [cf] using t 0
  .simpa [cf,two] using t 2
-theorem degree {f:P} (fw:wdeg 1048575 f<=5669469)
+theorem degree {f:P} (fw:wdeg 1048575 f<=5671510)
  (i:ℕ) (hi:i<=4) (quartic:(f.coeff 1).natDegree=4):
- (cf f 1 i).natDegree+i*1048575+1048574<=5669469:=by
+ (cf f 1 i).natDegree+i*1048575+1048574<=5671510:=by
  by_cases ne:cf f 1 i=0
  .rw[ne,natDegree_zero];omega
  exact (ug4 _ _ _).mp fw 1 i (cf f 1 i).natDegree (by change (cf f 1 i).coeff _≠0;rw[coeff_natDegree];exact leadingCoeff_ne_zero.mpr ne)
@@ -55,8 +55,8 @@ theorem peak.prod {a b:B} {H:ℕ} (pa:peak a H) (pb:peak b 0) (an:a≠0) (bn:b�
  rw[uAWx an bn];omega
 theorem stable {f:P} {q:ℕ} (x:I->K) (sz:Fintype.card I=2097152)
  (fn:f≠0) (sl:f.natDegree=1) (iv:contactDeriv f=0) (qu:(f.coeff 1).natDegree=4)
- (fw:wdeg 1048575 f<=5669469) (ht:mixed q f<=42*q):
- ∃ (h:B) (E:Finset K),Gate f h (mixed q f) /\ h.natDegree<=426595 /\
+ (fw:wdeg 1048575 f<=5671510) (ht:mixed q f<=42*q):
+ ∃ (h:B) (E:Finset K),Gate f h (mixed q f) /\ h.natDegree<=428636 /\
    E.card<=470000000*q /\ ∀z∉E,Clear x f h z /\ Caught x f h z:=by
  by_cases tn:head f=0
  .refine ⟨1,∅,⟨one_ne_zero,?_,fun _=>one_dvd _,Or.inl rfl⟩,by simp,by simp,?_⟩
@@ -78,18 +78,18 @@ theorem stable {f:P} {q:ℕ} (x:I->K) (sz:Fintype.card I=2097152)
   rw[<-qu,coeff_natDegree]
   apply leadingCoeff_ne_zero.mpr
   rw[<-sl,coeff_natDegree];exact leadingCoeff_ne_zero.mpr fn
- have ad:a.natDegree<=426595:=by have u:=degree fw 4 (by decide) qu;unfold a;omega
- have bd:b.natDegree<=2523745:=by have u:=degree fw 2 (by decide) qu;unfold b;omega
- have cd:c.natDegree<=4620895:=by have u:=degree fw 0 (by decide) qu;unfold c;omega
+ have ad:a.natDegree<=428636:=by have u:=degree fw 4 (by decide) qu;unfold a;omega
+ have bd:b.natDegree<=2525786:=by have u:=degree fw 2 (by decide) qu;unfold b;omega
+ have cd:c.natDegree<=4622936:=by have u:=degree fw 0 (by decide) qu;unfold c;omega
  have sh:=shape sl iv
- have hd:(head f).natDegree<=426595:=by
+ have hd:(head f).natDegree<=428636:=by
   rw[<-sh.1];exact (natDegree_derivative_le a).trans ((Nat.sub_le ..).trans ad)
  have xn:nodes x≠0:=Finset.prod_ne_zero_iff.mpr fun i _=>X_sub_C_ne_zero _
  have xd:(nodes x).natDegree=2097152:=by
   unfold nodes;rw[natDegree_prod _ _ (fun i _=>X_sub_C_ne_zero (x i))];simp[sz]
  have mn:(nodes x).map C≠(0:B):=(Polynomial.map_ne_zero_iff C_injective).mpr xn
  have dn:d≠0:=mul_ne_zero tn mn
- have dd:d.natDegree<=2523747:=by
+ have dd:d.natDegree<=2525788:=by
   refine natDegree_mul_le.trans ?_
   have l:((nodes x).map C:B).natDegree<=(nodes x).natDegree:=natDegree_map_le
   omega

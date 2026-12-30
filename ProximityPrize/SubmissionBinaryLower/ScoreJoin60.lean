@@ -18,7 +18,7 @@ open ube ube.ubf BetaKernel.Table uga.Frame
 set_option maxRecDepth 16000
 set_option maxHeartbeats 90000000
 private theorem nearFit75 {x:ℕ->ℚ} {z back:ℚ} (base:Core48 x z) (gate:StableGuard63 x z)
- (riii:upy x) (q:ReserveRows75 x z 0 0 back):Fits60 x z:=by
+ (rl:uo1 x) (riii:upy x) (q:ReserveRows75 x z 0 0 back):Fits60 x z:=by
  have row:=base.row
  have disj:=uAAX row
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
@@ -36,48 +36,78 @@ private theorem nearFit75 {x:ℕ->ℚ} {z back:ℚ} (base:Core48 x z) (gate:Stab
  unfold terminalSmall.uhj at p16
  unfold terminalSmall.uhk at p17
  unfold sRow qDegree at s
- obtain ⟨top,tier,_,sf,_,_,_⟩:=q
+ obtain ⟨top,tier,ca,sf,sp,wo,ex⟩:=q
  unfold uwR qDegree uDegree yDegree at tier sf
  unfold yDegree at top
  unfold upy qDegree uDegree yDegree at riii
+ unfold uo1 qDegree uDegree yDegree at rl
+ unfold uwR qDegree uDegree yDegree at ca sp wo
  norm_num at tier sf
  have b0:0<=(0:ℚ):=le_rfl
  have d0:=b0
  rcases disj with cc|⟨c,p,bb⟩
  .constructor
-  .linarith only[n0,n3,p9,p10,p11,p13,p15,p16,p17,odd,cc,gate.crossFour73,top,gate.cross3,b0,d0,tier]
+  .rcases ex with ⟨lo,_,cu,cw⟩|⟨j,lo,cap,mid,middle,cu,cw⟩
+   .unfold yDegree at lo
+    unfold uwR qDegree uDegree yDegree at cu cw
+    linarith only[n0,n3,p9,p10,p11,p13,p15,p16,p17,odd,cc,gate.crossFour73,top,gate.cross3,b0,d0,tier,n1,p8,p12,p14,s,sf,gate.short41b,gate.short63,gate.wr72,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.nqFour76,gate.cross22,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,riii,rl,ca,sp,wo,lo,cu,cw]
+   .unfold yDegree at lo cap
+    unfold uwR qDegree uDegree yDegree at cu cw mid middle
+    linarith only[n0,n3,p9,p10,p11,p13,p15,p16,p17,odd,cc,gate.crossFour73,top,gate.cross3,b0,d0,tier,n1,p8,p12,p14,s,sf,gate.short41b,gate.short63,gate.wr72,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.nqFour76,gate.cross22,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,riii,rl,ca,sp,wo,lo,cap,cu,cw,mid,middle]
   .linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,top,sf,cc,gate.short41b,gate.cross3]
   .linarith only[n0,n1,n3,p8,p9,p10,p11,p13,p15,p16,top,cc,gate.crossEven73,sf]
-  .linarith only[tier,gate.cross3,top,p13,odd,p11,gate.short41b,p17,cc,p10,n0,p16,p9,sf,p15]
+  .linarith only[tier,gate.cross3,top,p13,odd,p11,gate.short41b,p17,cc,p10,n0,p16,p9,sf,p15,n1,n3,p8,p12,p14,s,gate.short63,gate.wr72,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.nqFour76,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,riii,rl,ca,sp,wo]
   .linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,top,cc,gate.cross3,gate.crossFour73,sf]
   .linarith only[n0,n1,n3,p9,p10,p11,p13,p15,p16,p17,top,cc,gate.crossEven73,sf]
   .linarith only[n0,n3,p9,p10,p11,p13,p15,p16,p17,top,cc,gate.cross3,gate.crossEven73,sf]
-  .linarith only[n0,p9,p10,p11,p13,p15,p16,p17,odd,cc,gate.crossFour68,gate.crossPlus73,top,gate.cross15,b0,d0,tier]
+  .rcases ex with ⟨lo,_,cu,cw⟩|⟨j,lo,cap,mid,middle,cu,cw⟩
+   .unfold yDegree at lo
+    unfold uwR qDegree uDegree yDegree at cu cw
+    linarith only[n0,p9,p10,p11,p13,p15,p16,p17,odd,cc,gate.crossFour68,gate.crossPlus73,top,gate.cross15,b0,d0,tier,n1,n3,p8,p12,p14,s,sf,gate.short41b,gate.short63,gate.wr72,gate.cross3,gate.cross13,gate.cross18,gate.nqFour76,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,riii,rl,ca,sp,wo,lo,cu,cw]
+   .unfold yDegree at lo cap
+    unfold uwR qDegree uDegree yDegree at cu cw mid middle
+    linarith only[n0,p9,p10,p11,p13,p15,p16,p17,odd,cc,gate.crossFour68,gate.crossPlus73,top,gate.cross15,b0,d0,tier,n1,n3,p8,p12,p14,s,sf,gate.short41b,gate.short63,gate.wr72,gate.cross3,gate.cross13,gate.cross18,gate.nqFour76,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,riii,rl,ca,sp,wo,lo,cap,cu,cw,mid,middle]
   .linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,odd,riii,cc,top,gate.crossEven73,b0,d0,tier]
   .linarith only[n0,n3,p9,p10,p11,p13,p15,p16,p17,odd,cc,gate.crossFour68,top,gate.cross3,b0,d0,tier]
   .have pm:0<=max (max 0 (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)):=le_trans (le_max_left _ _) (le_max_left _ _)
-   linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,odd,cc,gate.crossPlus73,top,gate.wr72,b0,d0,tier,pm]
+   linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,odd,cc,gate.crossPlus73,top,gate.wr72,b0,d0,tier,pm,n3,p8,p12,p14,s,sf,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.nqFour76,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,riii,rl,ca,sp,wo]
   .left;linarith only[p16,p10,n0,top,n3,odd,p11,n1,p15,p17,cc,sf,gate.cross3,p9,p13]
  .unfold terminalSmall.umR at c
   unfold terminalSmall.utU at p
   constructor
-  .linarith only[n0,n3,p9,p10,p11,p13,p15,p16,p17,gate.crossFour73,top,gate.cross3,c,p,bb,b0,d0,tier]
+  .rcases ex with ⟨lo,_,cu,cw⟩|⟨j,lo,cap,mid,middle,cu,cw⟩
+   .unfold yDegree at lo
+    unfold uwR qDegree uDegree yDegree at cu cw
+    linarith only[n0,n3,p9,p10,p11,p13,p15,p16,p17,gate.crossFour73,top,gate.cross3,c,p,bb,b0,d0,tier,n1,p8,p12,p14,odd,s,sf,gate.short41b,gate.short63,gate.wr72,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.nqFour76,gate.cross22,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,riii,rl,ca,sp,wo,lo,cu,cw]
+   .unfold yDegree at lo cap
+    unfold uwR qDegree uDegree yDegree at cu cw mid middle
+    linarith only[n0,n3,p9,p10,p11,p13,p15,p16,p17,gate.crossFour73,top,gate.cross3,c,p,bb,b0,d0,tier,n1,p8,p12,p14,odd,s,sf,gate.short41b,gate.short63,gate.wr72,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.nqFour76,gate.cross22,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,riii,rl,ca,sp,wo,lo,cap,cu,cw,mid,middle]
   .linarith only[c,p15,p12,p9,gate.cross3,p14,p11,p16,top,n1,gate.short41b,p10,p13,n0,bb,sf]
   .linarith only[n0,n1,n3,p9,p10,p11,p15,p16,p17,top,c,p,bb,gate.crossEven73,sf]
-  .linarith only[bb,p15,tier,n0,p11,p10,p13,top,gate.short41b,sf,p12,p9,p14,p16,gate.cross3,c]
+  .linarith only[bb,p15,tier,n0,p11,p10,p13,top,gate.short41b,sf,p12,p9,p14,p16,gate.cross3,c,n1,n3,p8,p17,odd,s,gate.short63,gate.wr72,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.nqFour76,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,riii,rl,ca,sp,wo]
   .linarith only[n0,n1,p9,p10,p11,p15,p16,p17,top,c,p,bb,gate.cross3,gate.crossFour73,sf]
   .linarith only[n0,n1,n3,p8,p9,p11,p16,p17,top,c,p,bb,gate.crossEven73,sf]
   .linarith only[n0,n3,p8,p9,p11,p16,p17,top,c,p,bb,gate.cross3,gate.crossEven73,sf]
-  .linarith only[n0,p9,p10,p11,p13,p15,p16,p17,gate.crossFour68,gate.crossPlus73,top,gate.cross15,c,p,bb,b0,d0,tier]
+  .rcases ex with ⟨lo,_,cu,cw⟩|⟨j,lo,cap,mid,middle,cu,cw⟩
+   .unfold yDegree at lo
+    unfold uwR qDegree uDegree yDegree at cu cw
+    linarith only[n0,p9,p10,p11,p13,p15,p16,p17,gate.crossFour68,gate.crossPlus73,top,gate.cross15,c,p,bb,b0,d0,tier,n1,n3,p8,p12,p14,odd,s,sf,gate.short41b,gate.short63,gate.wr72,gate.cross3,gate.cross13,gate.cross18,gate.nqFour76,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,riii,rl,ca,sp,wo,lo,cu,cw]
+   .unfold yDegree at lo cap
+    unfold uwR qDegree uDegree yDegree at cu cw mid middle
+    linarith only[n0,p9,p10,p11,p13,p15,p16,p17,gate.crossFour68,gate.crossPlus73,top,gate.cross15,c,p,bb,b0,d0,tier,n1,n3,p8,p12,p14,odd,s,sf,gate.short41b,gate.short63,gate.wr72,gate.cross3,gate.cross13,gate.cross18,gate.nqFour76,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,riii,rl,ca,sp,wo,lo,cap,cu,cw,mid,middle]
   .linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,riii,top,gate.crossEven73,c,p,bb,b0,d0,tier]
   .linarith only[n0,n3,p9,p10,p12,p13,p15,p16,p17,gate.crossFour68,top,gate.cross3,c,p,bb,b0,d0,tier]
   .have pm:0<=max (max 0 (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)):=le_trans (le_max_left _ _) (le_max_left _ _)
-   linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,gate.crossPlus73,top,gate.wr72,c,p,bb,b0,d0,tier,pm]
+   linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,gate.crossPlus73,top,gate.wr72,c,p,bb,b0,d0,tier,pm,n3,p8,p12,p14,odd,s,sf,gate.short41b,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.nqFour76,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,riii,rl,ca,sp,wo]
   .left;linarith only[p9,n0,p16,n1,gate.cross3,p13,sf,top,p11,c,p17,p14,n3,p12,bb]
 private theorem nearPrice75 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ}
- (gate:StableGuard63 x z) (fit:Fits60 x z) (mv:Move48 x z ee db dt du ix sl back) (ut:du<=db)
+ (riii:upy x) (rl:uo1 x) (gate:StableGuard63 x z) (fit:Fits60 x z) (mv:Move48 x z ee db dt du ix sl back) (ut:du<=db)
  (A0:0<=boost) (q:ReserveRows75 x z db dt back):
  Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back boost:=by
+ have coreCor:=mv.core.cor
+ unfold url qDegree uDegree yDegree at coreCor
+ unfold upy qDegree uDegree yDegree at riii
+ unfold uo1 qDegree uDegree yDegree at rl
  have row:=mv.core.row
  have disj:=mv.roof.cut row
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
@@ -106,43 +136,52 @@ private theorem nearPrice75 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ}
  have dx:x 9+2*ix+2<=x 1:=by linarith only[mv.hb,mv.sn]
  rcases disj with roof|⟨c,p,roof⟩
  .refine ⟨relaxSpan77 mv.tn ?_,?_,?_,?_⟩
-  .rcases extra with ⟨lo,cut,_⟩|⟨j,lo,cap,mid,middle,cut,_⟩
+  .rcases extra with ⟨lo,_,cut,_⟩|⟨j,lo,cap,mid,middle,cut,_⟩
    .unfold yDegree at lo
     unfold uwR qDegree uDegree yDegree at cut
-    linarith only[gate.cross3,p15,p8,n0,lo,odd,p13,tier,p16,p9,cut,p10,n3,p11,n1,b0,roof,gate.short41b]
+    linarith only[gate.cross3,p15,p8,n0,lo,odd,p13,tier,p16,p9,cut,p10,n3,p11,n1,b0,roof,gate.short41b,p12,p14,p17,s,top,sf,gate.short63,gate.wr72,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.nqFour76,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,spanRow,care,workRow,i0,dx,A0,d0,u0,mv.ha,mv.sn,ut]
    .unfold yDegree at lo cap
     unfold uwR qDegree uDegree yDegree at cut mid middle
-    linarith only[gate.nqFour76,p9,sf,roof,p11,n3,cap,p8,n1,top,odd,p16,p13,b0,tier,n0,p15,p10,cut]
+    linarith only[gate.nqFour76,p9,sf,roof,p11,n3,cap,p8,n1,top,odd,p16,p13,b0,tier,n0,p15,p10,cut,p12,p14,p17,s,gate.short41b,gate.short63,gate.wr72,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,spanRow,care,workRow,i0,dx,A0,d0,u0,mv.ha,mv.sn,ut,lo,mid,middle]
   .linarith only[n1,n3,p9,p10,p11,p13,p15,p16,p17,odd,roof,i0,gate.crossFour68,top,gate.cross3,b0,d0,tier]
   .intro db0 dt0 du0 ix0
    left
    have nn:0<=unit76 (x 1) (x 4) (x 5) (x 6) back:=le_max_left _ _
-   have ur:-2888591360+10240*x 1+3328*back-183040*x 4-129184*x 5-26050*x 6<=unit76 (x 1) (x 4) (x 5) (x 6) back:=le_max_right _ _
-   rcases extra with ⟨lo,_,cut⟩|⟨j,lo,cap,mid,middle,_,cut⟩
+   have ur:-2850191360+10240*x 1+3328*back-183040*x 4-129184*x 5-26050*x 6<=unit76 (x 1) (x 4) (x 5) (x 6) back:=le_max_right _ _
+   rcases extra with ⟨lo,reserve,cu,cut⟩|⟨j,lo,cap,mid,middle,cu,cut⟩
    .unfold yDegree at lo
-    unfold uwR qDegree uDegree yDegree at cut
-    linarith only[n0,n1,n3,p9,p10,p11,p13,p15,p16,p17,odd,lo,sf,workRow,b0,i0,roof,nn,gate.cross3]
+    unfold uwR qDegree uDegree yDegree at cu cut reserve
+    linarith only[p13,riii,p16,coreCor,p10,p11,p15,p17,p9,n1,n0,b0,d0,i0,roof,ur,lo,gate.cross3,fit.high,reserve]
    .unfold yDegree at lo cap
-    unfold uwR qDegree uDegree yDegree at cut mid middle
-    linarith only[p15,p9,n0,sf,p16,p11,p13,gate.nqFour76,p10,n3,roof,i0,p17,top,b0,care,odd,ur,cap,middle]
+    unfold uwR qDegree uDegree yDegree at cu cut mid middle
+    linarith only[p15,p9,n0,sf,p16,p11,p13,gate.nqFour76,p10,n3,roof,i0,p17,top,b0,care,odd,ur,cap,middle,n1,p8,p12,p14,s,tier,spanRow,workRow,dx,A0,d0,u0,mv.ha,mv.sn,ut,nn,riii,rl,fit.low,fit.area,fit.range,fit.gap,gate.short41b,gate.short63,gate.wr72,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,cut,lo,mid,db0,dt0,du0,ix0]
   .intro jj ll gg j0 Jd Jm l0 Ln g0 Gb G
-   have wr:-3279745040+11110*(x 1)+4642*back-255310*(x 4)-186901*(x 5)-32751*(x 6)-415800*db+318472*dt-15752*du+371360*ix-38236*jj<=work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back jj:=le_max_right _ _
+   have wr:=work76_right (x 1) (x 4) (x 5) (x 6) db dt du ix back jj
+   have wR19:=work19_right (x 1) (x 4) (x 5) (x 6) db dt du ix back jj
+   have wR14:=work14_right (x 1) (x 4) (x 5) (x 6) db dt du ix back jj
+   have wR27:=work27_right (x 1) (x 4) (x 5) (x 6) db dt du ix back jj
    have nn:0<=work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back jj:=le_max_left _ _
    constructor
    .by_contra! fail
-    obtain ⟨w0,w1,w2,w3,w4,w5,w6,w7⟩:=fail
-    rcases extra with ⟨lo,_,cut⟩|⟨j,lo,cap,mid,middle,_,cut⟩
+    obtain ⟨w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11⟩:=fail
+    rcases extra with ⟨lo,reserve,cu,cut⟩|⟨j,lo,cap,mid,middle,cu,cut⟩
     .unfold yDegree at lo
-     unfold uwR qDegree uDegree yDegree at cut
-     linarith only[w3,p9,p15,p13,g0,wr,lo,b0,G,mv.ha,nn,p10,A0,p11,Jd,sf,p16,gate.nqFour76,n0,n3,ut,Ln,odd,p8,mv.sn,roof,cut]
+     unfold uwR qDegree uDegree yDegree at cu cut reserve
+     linarith only[p9,n0,p11,n3,p14,wR19,p13,p15,p16,G,l0,Gb,j0,lo,roof,i0,u0,p10,A0,ut,w3,tier,p17,gate.ex78x12,mv.bn,reserve]
     .unfold yDegree at lo cap
-     unfold uwR qDegree uDegree yDegree at cut mid middle
-     linarith only[ut,A0,n0,n3,p8,p9,p10,p11,p13,p15,p16,p17,odd,tier,workRow,d0,u0,roof,j0,Ln,G,wr,w3,gate.cross3,lo,cap,cut]
-   .linarith only[nn,n0,n3,p9,p10,p11,p13,p15,p16,p17,odd,roof,i0,gate.crossFour73,top,gate.cross3,roof,b0,d0,u0,g0,A0,Ln,G,tier,care]
+     unfold uwR qDegree uDegree yDegree at cu cut mid middle
+     linarith only[ut,A0,n0,n3,p8,p9,p10,p11,p13,p15,p16,p17,odd,tier,workRow,d0,u0,roof,j0,Ln,G,wr,w3,gate.cross3,lo,cap,cut,n1,p12,p14,s,top,sf,spanRow,care,i0,dx,b0,mv.ha,mv.sn,nn,riii,rl,fit.low,fit.area,fit.range,fit.gap,gate.short41b,gate.short63,gate.wr72,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.nqFour76,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,mid,middle,wR19,wR14,wR27,Jd,Jm,l0,g0,Gb,w0,w1,w2,w4,w5,w6,w7,w8,w9,w10,w11]
+   .rcases extra with ⟨lo,_,cu,cut⟩|⟨j,lo,cap,mid,middle,cu,cut⟩
+    .unfold yDegree at lo
+     unfold uwR qDegree uDegree yDegree at cu cut
+     linarith only[nn,n0,n3,p9,p10,p11,p13,p15,p16,p17,odd,roof,i0,gate.crossFour73,top,gate.cross3,b0,d0,u0,g0,A0,Ln,G,tier,care,n1,p8,p12,p14,s,sf,spanRow,workRow,dx,mv.ha,mv.sn,ut,riii,rl,fit.low,fit.area,fit.range,fit.gap,gate.short41b,gate.short63,gate.wr72,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.nqFour76,gate.cross22,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,wr,wR19,wR14,wR27,j0,Jd,Jm,l0,Gb,mv.si,mv.ht,mv.hb,mv.hm,mv.bn,mv.core.short39,mv.core.tight42,coreCor,fit.width,fit.high,fit.size,fit.den,fit.volume,gate.highPeak72,cu,lo,cut]
+    .unfold yDegree at lo cap
+     unfold uwR qDegree uDegree yDegree at cu cut mid middle
+     linarith only[nn,n0,n3,p9,p10,p11,p13,p15,p16,p17,odd,roof,i0,gate.crossFour73,top,gate.cross3,b0,d0,u0,g0,A0,Ln,G,tier,care,n1,p8,p12,p14,s,sf,spanRow,workRow,dx,mv.ha,mv.sn,ut,riii,rl,fit.low,fit.area,fit.range,fit.gap,gate.short41b,gate.short63,gate.wr72,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.nqFour76,gate.cross22,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,wr,wR19,wR14,wR27,j0,Jd,Jm,l0,Gb,mv.si,mv.ht,mv.hb,mv.hm,mv.bn,mv.core.short39,mv.core.tight42,coreCor,fit.width,fit.high,fit.size,fit.den,fit.volume,gate.highPeak72,cu,lo,cut,mid,middle,cap]
  .unfold terminalSmall.umR at c
   unfold terminalSmall.utU at p
   refine ⟨relaxSpan77 mv.tn ?_,?_,?_,?_⟩
-  .rcases extra with ⟨lo,cut,_⟩|⟨j,lo,cap,mid,middle,cut,_⟩
+  .rcases extra with ⟨lo,_,cut,_⟩|⟨j,lo,cap,mid,middle,cut,_⟩
    .unfold yDegree at lo
     unfold uwR qDegree uDegree yDegree at cut
     linarith only[p14,mv.sn,n1,gate.cross3,p12,n3,tier,lo,n0,cut,p9,mv.ha,p8,roof,p16,c,p13,p11]
@@ -153,28 +192,37 @@ private theorem nearPrice75 {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ}
   .intro db0 dt0 du0 ix0
    left
    have nn:0<=unit76 (x 1) (x 4) (x 5) (x 6) back:=le_max_left _ _
-   have ur:-2888591360+10240*x 1+3328*back-183040*x 4-129184*x 5-26050*x 6<=unit76 (x 1) (x 4) (x 5) (x 6) back:=le_max_right _ _
-   rcases extra with ⟨lo,_,cut⟩|⟨j,lo,cap,mid,middle,_,cut⟩
+   have ur:-2850191360+10240*x 1+3328*back-183040*x 4-129184*x 5-26050*x 6<=unit76 (x 1) (x 4) (x 5) (x 6) back:=le_max_right _ _
+   rcases extra with ⟨lo,reserve,cu,cut⟩|⟨j,lo,cap,mid,middle,cu,cut⟩
    .unfold yDegree at lo
-    unfold uwR qDegree uDegree yDegree at cut
-    linarith only[p14,gate.cross3,lo,roof,p13,p11,p10,n0,n3,c,sf,workRow,p15,nn,p9,n1,p16,i0,p12,b0]
+    unfold uwR qDegree uDegree yDegree at cu cut reserve
+    linarith only[p15,rl,roof,ur,reserve,p14,lo,d0,p10,n1,b0,fit.high,p9,i0,p8,gate.ex78x8,p13,riii,p17]
    .unfold yDegree at lo cap
-    unfold uwR qDegree uDegree yDegree at cut mid middle
-    linarith only[b0,cap,p13,n1,p14,i0,sf,gate.nqFour76,p16,p11,p10,p12,n0,middle,nn,c,p15,p9,roof,n3,workRow]
+    unfold uwR qDegree uDegree yDegree at cu cut mid middle
+    linarith only[b0,cap,p13,n1,p14,i0,sf,gate.nqFour76,p16,p11,p10,p12,n0,middle,nn,c,p15,p9,roof,n3,workRow,p8,p17,odd,s,top,tier,spanRow,care,dx,A0,d0,u0,mv.ha,mv.sn,ut,riii,rl,fit.low,fit.area,fit.range,fit.gap,gate.short41b,gate.short63,gate.wr72,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,cut,lo,mid,db0,dt0,du0,ix0,ur,p]
   .intro jj ll gg j0 Jd Jm l0 Ln g0 Gb G
-   have wr:-3279745040+11110*(x 1)+4642*back-255310*(x 4)-186901*(x 5)-32751*(x 6)-415800*db+318472*dt-15752*du+371360*ix-38236*jj<=work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back jj:=le_max_right _ _
+   have wr:=work76_right (x 1) (x 4) (x 5) (x 6) db dt du ix back jj
+   have wR19:=work19_right (x 1) (x 4) (x 5) (x 6) db dt du ix back jj
+   have wR14:=work14_right (x 1) (x 4) (x 5) (x 6) db dt du ix back jj
+   have wR27:=work27_right (x 1) (x 4) (x 5) (x 6) db dt du ix back jj
    have nn:0<=work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back jj:=le_max_left _ _
    constructor
    .by_contra! fail
-    obtain ⟨w0,w1,w2,w3,w4,w5,w6,w7⟩:=fail
-    rcases extra with ⟨lo,_,cut⟩|⟨j,lo,cap,mid,middle,_,cut⟩
+    obtain ⟨w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11⟩:=fail
+    rcases extra with ⟨lo,reserve,cu,cut⟩|⟨j,lo,cap,mid,middle,cu,cut⟩
     .unfold yDegree at lo
-     unfold uwR qDegree uDegree yDegree at cut
-     linarith only[lo,roof,c,w3,nn,mv.sn,u0,p16,G,dx,Ln,gate.nqFour76,sf,p,wr,ut,A0,Jd,g0,mv.ha,p11,cut,p17,n0,n3,p13,p15,p9]
+     unfold uwR qDegree uDegree yDegree at cu cut reserve
+     linarith only[j0,reserve,fit.high,gate.ex78x2,p10,p15,n0,i0,lo,ut,spanRow,roof,w3,p9,p8,A0,tier,p13,p17,l0,G,Gb,p14,n1,nn]
     .unfold yDegree at lo cap
-     unfold uwR qDegree uDegree yDegree at cut mid middle
-     linarith only[gate.cross3,cap,w0,wr,p8,G,p13,n1,lo,p16,roof,c,tier,cut,d0,j0,p12,ut,Ln,n0,n3,p9,A0,p11,spanRow,i0,p]
-   .linarith only[nn,n0,n3,p9,p10,p11,p13,p15,p16,p17,gate.crossFour73,top,gate.cross3,c,p,roof,i0,roof,b0,d0,u0,g0,A0,Ln,G,tier,care]
+     unfold uwR qDegree uDegree yDegree at cu cut mid middle
+     linarith only[gate.cross3,cap,w0,wr,p8,G,p13,n1,lo,p16,roof,c,tier,cut,d0,j0,p12,ut,Ln,n0,n3,p9,A0,p11,spanRow,i0,p,p10,p14,p15,p17,odd,s,top,sf,care,workRow,dx,b0,u0,mv.ha,mv.sn,nn,riii,rl,fit.low,fit.area,fit.range,fit.gap,gate.short41b,gate.short63,gate.wr72,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.nqFour76,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,mid,middle,wR19,wR14,wR27,Jd,Jm,l0,g0,Gb,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11]
+   .rcases extra with ⟨lo,_,cu,cut⟩|⟨j,lo,cap,mid,middle,cu,cut⟩
+    .unfold yDegree at lo
+     unfold uwR qDegree uDegree yDegree at cu cut
+     linarith only[nn,n0,n3,p9,p10,p11,p13,p15,p16,p17,gate.crossFour73,top,gate.cross3,c,p,roof,i0,b0,d0,u0,g0,A0,Ln,G,tier,care,n1,p8,p12,p14,odd,s,sf,spanRow,workRow,dx,mv.ha,mv.sn,ut,riii,rl,fit.low,fit.area,fit.range,fit.gap,gate.short41b,gate.short63,gate.wr72,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.nqFour76,gate.cross22,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,wr,wR19,wR14,wR27,j0,Jd,Jm,l0,Gb,mv.si,mv.ht,mv.hb,mv.hm,mv.bn,mv.core.short39,mv.core.tight42,coreCor,fit.width,fit.high,fit.size,fit.den,fit.volume,gate.highPeak72,cu,lo,cut]
+    .unfold yDegree at lo cap
+     unfold uwR qDegree uDegree yDegree at cu cut mid middle
+     linarith only[nn,n0,n3,p9,p10,p11,p13,p15,p16,p17,gate.crossFour73,top,gate.cross3,c,p,roof,i0,b0,d0,u0,g0,A0,Ln,G,tier,care,n1,p8,p12,p14,odd,s,sf,spanRow,workRow,dx,mv.ha,mv.sn,ut,riii,rl,fit.low,fit.area,fit.range,fit.gap,gate.short41b,gate.short63,gate.wr72,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.nqFour76,gate.cross22,gate.crossEven73,gate.crossEven73x77,gate.crossRear9,gate.crossPlus73,gate.shortK9,gate.ex78x0,gate.ex78x1,gate.ex78x2,gate.ex78x3,gate.ex78x4,gate.ex78x5,gate.ex78x6,gate.ex78x7,gate.ex78x8,gate.ex78x9,gate.ex78x10,gate.ex78x11,gate.ex78x12,gate.ex78x13,gate.ex78x14,gate.ex78x15,gate.ex78x16,gate.ex78x17,gate.ex78x18,wr,wR19,wR14,wR27,j0,Jd,Jm,l0,Gb,mv.si,mv.ht,mv.hb,mv.hm,mv.bn,mv.core.short39,mv.core.tight42,coreCor,fit.width,fit.high,fit.size,fit.den,fit.volume,gate.highPeak72,cu,lo,cut,mid,middle,cap]
 private theorem nearFit76 {x:ℕ->ℚ} {z back:ℚ} (base:Core48 x z) (gate:StableGuard63 x z)
  (q:AuxNear76 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10)
    (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6)):Fits60 x z:=by
@@ -326,17 +374,17 @@ theorem uDeF {x:ℕ->ℚ} {z back:ℚ} (base:Core48 x z) (geo:Geo74 x) (gate:Sta
    .exact uDfV geo gate b ri le w
    .exact uDfW geo gate b ri le w
  .rcases alt75 with rr|⟨P,lev,⟨_,aux⟩,w⟩
-  .exact nearFit75 base gate ri rr
+  .exact nearFit75 base gate le ri rr
   rcases lev with rfl|rfl|rfl|rfl|rfl|rfl|rfl
   .exact uDfS geo gate b ri le aux w
   .exact uDfU geo gate b ri le aux w
   .exact uDfP geo gate b ri le aux w
-  .exact uDfR geo gate b ri le w
+  .exact uDfR geo gate b ri le aux w
   .exact uDfT geo gate b ri le w
   .exact uDfO geo gate b ri le w
   .exact uDfQ geo gate b ri le w
 theorem uDdD {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ}
- (geo:Geo74 x) (gate:StableGuard63 x z) (fit:Fits60 x z) (low:x 4+x 5<=20272) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<283368000000) (mv:Move48 x z ee db dt du ix sl back) (bound:du<=db)
+ (geo:Geo74 x) (gate:StableGuard63 x z) (fit:Fits60 x z) (low:x 4+x 5<=20272) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<283831000000) (mv:Move48 x z ee db dt du ix sl back) (bound:du<=db)
   (boost0:0<=boost) (boostT:boost<=50*dt)
  (pr:shift76 x z db (2*dt+du) back dt boost):
    Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back boost:=by
@@ -422,7 +470,7 @@ theorem uDdD {x:ℕ->ℚ} {z ee db dt du ix sl back boost:ℚ}
    .exact uCYF geo gate fit mv bound boost0 boostT ri le w
    .exact uCYH geo gate fit mv bound boost0 boostT ri le w
  .rcases alt75 with rr|⟨P,lev,⟨_,aux⟩,w⟩
-  .exact nearPrice75 gate fit mv bound boost0 rr
+  .exact nearPrice75 ri le gate fit mv bound boost0 rr
   rcases lev with rfl|rfl|rfl|rfl|rfl|rfl|rfl
   .exact uCYC geo gate fit mv bound boost0 boostT ri le w
   .exact uCYE geo gate fit mv bound boost0 boostT ri le aux w

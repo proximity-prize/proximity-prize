@@ -32,7 +32,7 @@ theorem uCZ4 {D:ubN} (S:ubh D)
   (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (Ds:umN D q≠0) (cap: ∀ i,D.k i<=3)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<531402):
   1048576+4*(D.n3:ℤ)+spatialDegree (rationalOdd (udN D))<=
    spatialDegree (planeMap q*ud5 S q r)+
     spatialDegree (umN D q)+4*((D.n0+D.n1:ℕ):ℤ):=by

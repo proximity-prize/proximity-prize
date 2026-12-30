@@ -198,11 +198,17 @@ private theorem uvW {A B:F[X]} (nz:A≠0\/B≠0):
  rcases nz with h|h
  .exact ⟨_,Or.inl (aux _ h)⟩
  exact ⟨_,Or.inr (aux _ h)⟩
+def BadConic78 (η:BF64 →+* F) (e p:F[X]):Prop:=
+ ∃ M A B C₀:F[X],M≠0 ∧ M.natDegree<=6050 ∧
+   (e*linear η high3+p)*M=A^32*(linear η low3)^2+B^32*linear η low3+C₀^32 ∧
+   A*p^2+B*p*e+C₀*e^2=0
+def Safe78 (η:BF64 →+* F) (e p:F[X]):Prop:=
+ (e.natDegree<=560 ∨ e.natDegree+54<=p.natDegree) ∨ ¬BadConic78 η e p
 theorem uAiS [PerfectRing F 2] (η:BF64 →+* F) (block:uz1 ((algebraMap F (AlgebraicClosure F)).comp η))
  {A B C₀ D E G p e:F[X]}
  (dA:A.natDegree<=6042) (dB:B.natDegree<=6042) (dC:C₀.natDegree<=6042)
  (dD:D.natDegree<=6042) (dE:E.natDegree<=6042) (dG:G.natDegree<=6058)
- (nz:A≠0\/B≠0\/(C₀≠0/\e.natDegree<=500)) (dp:p.natDegree<=1202) (de67:e.natDegree<=1202) (safe:e.natDegree<=600\/e.natDegree+54<=p.natDegree) (large:808<=max p.natDegree e.natDegree)
+ (nz:A≠0\/B≠0\/(C₀≠0/\e.natDegree<=500)) (dp:p.natDegree<=1202) (de67:e.natDegree<=1202) (safe:Safe78 η e p) (large:768<=max p.natDegree e.natDegree)
  (en:e≠0) (cp:IsCoprime (e^32) (p^32))
  (top:12800<max (p^32).natDegree (e^32).natDegree)
  (live:form65 A B C₀ (linear η low3) 1≠0)
@@ -256,9 +262,45 @@ theorem uAiS [PerfectRing F 2] (η:BF64 →+* F) (block:uz1 ((algebraMap F (Alge
   .exact .inr (.inl (by intro zz;apply v;simp [eb,zz]))
   exact .inr (.inr ⟨by intro zz;apply w;simp[ec,zz],sm⟩)
  have small:IsCoprime e p:=(IsCoprime.pow_iff (by decide:0<(32:ℕ)) (by decide:0<(32:ℕ))).mp cp
- apply uAlB (a:=a) (b:=b) (c:=c) (d:=d) (f:=f) (g:=g) η block small en large dp de67 safe
-   (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) nn low
- simpa only[N,T,form65,mul_one,one_pow] using link
+ rcases safe with safe|no
+ ·apply uAlB (a:=a) (b:=b) (c:=c) (d:=d) (f:=f) (g:=g) η block small en large dp de67 safe
+    (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) nn low
+  simpa only[N,T,form65,mul_one,one_pow] using link
+ apply no
+ have nn0:N≠0:=by
+  intro hz
+  have L:=u5Y (unt η) a b c
+  have zero:=L.2.2.2.2 (by simpa only[N,l,form65,one_pow,mul_one] using hz)
+  exact nn.elim (fun t=>t zero.1) (fun t=>t.elim (fun v=>v zero.2.1) (fun v=>v.1 zero.2.2))
+ have nd:N.natDegree<=6050:=by
+  have dl:l.natDegree=16:=(unt η).dl
+  simp only[N,form65,mul_one,one_pow]
+  apply (natDegree_add_le _ _).trans
+  refine max_le ((natDegree_add_le _ _).trans (max_le ?_ ?_)) ?_
+  ·apply natDegree_mul_le.trans
+   rw[natDegree_pow,natDegree_pow]
+   omega
+  ·apply natDegree_mul_le.trans
+   rw[natDegree_pow]
+   omega
+  rw[natDegree_pow]
+  omega
+ obtain ⟨M,mx⟩:=small.dvd_of_dvd_mul_left (show e∣p*N from ⟨_,link⟩)
+ have mn:M≠0:=by intro z;apply nn0;rw[mx,z,mul_zero]
+ have md:=natDegree_le_of_dvd (show M∣N from ⟨e,by rw[mul_comm M];exact mx⟩) nn0
+ refine ⟨M,a*h+d,b*h+f,c*h+g,mn,md.trans nd,?_,?_⟩
+ ·have pl:p*M=y*N+T:=by
+   apply mul_left_cancel₀ en
+   linear_combination link-p*mx
+  rw[high67 η]
+  change (e*(y+h^32)+p)*M=(a*h+d)^32*l^2+(b*h+f)^32*l+(c*h+g)^32
+  rw[add_mul,mul_right_comm,←mx,pl,plus32,plus32,plus32]
+  simp only[N,T,form65,mul_one,one_pow,mul_pow]
+  ring_nf
+  simp [CharTwo.two_eq_zero]
+ unfold form65 at low
+ linear_combination low
+
 end
 end ProximityPrize.SubmissionBinaryLower.ucG.A73
 end UnitProject67

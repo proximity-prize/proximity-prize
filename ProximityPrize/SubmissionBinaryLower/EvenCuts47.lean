@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionBinaryLower.FlatNative70
+import ProximityPrize.SubmissionBinaryLower.P6Bill74x28
 import ProximityPrize.SubmissionBinaryLower.Layer74
 import ProximityPrize.SubmissionBinaryLower.Root67
 import ProximityPrize.SubmissionBinaryLower.PayD53
@@ -69,11 +71,14 @@ def uwR (A0 A1 V D0 U F W AA C0 GG:ℤ) (x:ℕ->ℚ) (z cost:ℚ):Prop:=
   F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+cost-GG*qDegree x
 abbrev u9W (x:ℕ->ℚ) (z:ℚ):Prop:=
  uwR 202568 113359 84205 16375 54000 25000 44250 0 18125 0 x z 0 \/
- (∃j:ℚ, (6760<=yDegree x /\ 4096*j<=2097152+2131*yDegree x) /\
-   uwR 10000000 (-1053452) 10851970 5807199 2961673 6306616 4192801 1080152 1289202 1114981 x z (7235792*j)) \/
+ (∃j:ℚ, (7950<=yDegree x /\ 4096*j<=2097152+2131*yDegree x) /\
+   uwR 10000000 (-1053452) 10851970 5807199 2961673 6306616 4192801 1080152 1289202 1114981 x z (7235792*j) /\
+   uwR 9178672 4589904 4415204 2397478 1215826 2613304 1715826 386696 517087 465826 x z (2886696*j) /\
+   uwR 17 0 22 10 5 0 7 1 2 2 x z 0 /\
+   uwR 3205167044 1602654522 1526070290 882150250 374611750 1063414000 471285750 48337000 90631875 229600750 x z 0) \/
  (17248 <= yDegree x /\ uwR 9178672 4589904 4415204 2397478 1215826 2613304 1715826 386696 517087 465826 x z
     (2886696*((2097152+265*yDegree x)/576))) \/
- (32500 <= yDegree x /\ uwR 3205167044 1602654522 1526070290 882150250 374611750 1063414000 471285750 48337000 90631875 229600750 x z 0)
+ (33100 <= yDegree x /\ uwR 3205167044 1602654522 1526070290 882150250 374611750 1063414000 471285750 48337000 90631875 229600750 x z 0)
 def uADC (data:A.TerminalData B r) (j:ℕ):Prop:=
  ∀ (x:L) (m:ℤ) {kind:TerminalSiteKind},TerminalPointRows kind (data.pointNumbers x m) ->
   let n:=data.pointNumbers x m
@@ -982,7 +987,7 @@ theorem pay1 (m:Paid75 i b v k r e w a g c D db ds H):
      .clear*-ii vn en an hp ay so ng we wu lo ub z2;lia
 end
 structure ReserveRows75 (x:ℕ->ℚ) (z db δ back:ℚ):Prop where
- top:yDegree x<=6760
+ top:yDegree x<=7950
  tier:uwR 10000 0 11534 5818 2959 (-797) 4182 1010 1273 1123 x z (-16800*db-1200*δ)
  care:uwR 10000 0 9810 5214 2799 (-511) 3765 738 1158 1093 x z (34*back-16991*db)
  fitCover:uwR 17 0 22 10 5 0 7 1 2 2 x z 0
@@ -990,6 +995,7 @@ structure ReserveRows75 (x:ℕ->ℚ) (z db δ back:ℚ):Prop where
  workCover:uwR 1000000 0 655756 443544 263233 (-110551) 335355 91338 113583 99764 x z (7370*back-1485671*db)
  extra:
   (yDegree x<=4500 /\
+   uwR 148715 43068 118363 59555 37036 (-44888) 43855 3969 14078 15305 x z (1534*back-200000*db-53941*δ) /\
    uwR 157059470456 0 275329741528 73681085305 63983785459 (-15589253852) 83378385151 17491926772 29091899538 0 x z (0*back-0*db-184432632320*δ) /\
    uwR 1544955347800117440890194786775 0 2492233244922202014384310422450 812315270204039148395823074050 433801352257061858796332137175 (-73716579080112758929121600400) 585206919435852774636128511925 112561073129451837384458987575 179049284333833200438216974900 169834711948819105572076774850 x z (4914438605340850595274773360*back-1034269887440470346149046565012*db-1319833201541213766121276811625*δ)) \/
   ∃j:ℚ,4500<=yDegree x /\ 4096*j<=2097152+2131*yDegree x /\
@@ -1101,6 +1107,7 @@ theorem sum75 (data:A.TerminalData B r) (input:NativeInputs A r)
   (mb:∀sites:Finset L,(M:ℚ)*ucG.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) sites <= cost)
   (pay:∀ {i b v k t y w a G c Ld db ds H:ℤ},
     Paid75 i b v k t y w a G c Ld db ds H -> Moving77 i b v k t y w a G ds ->
+     (0<G -> t+i<w -> ds=0 -> 2*t-w+y-a<0 -> 3*y+v-2*i<=1 -> 5*(8*k-4*w+a+y)+35*y-25-21*i<=H) ->
      V*v-A0*i+A1*b<=D0*k+U*t-W*w-F*y+AA*(a-a%2)+C0*c-GG*G+DD*Ld+CC*H-BB*db-SS*ds+M*(if 0<G then y else 0)):
   uwR A0 A1 V D0 U F W AA C0 GG (terminalCoordinates A B r)
    ((uby.denominator (D.gj 2)).natDegree:ℚ)
@@ -1187,7 +1194,20 @@ theorem sum75 (data:A.TerminalData B r) (input:NativeInputs A r)
     J e Jn en gPow dPow f df8 hf x⟩
   have move:=moved x m kind atSite pr
   have bz:kind=.zero -> uem D x=0:=by intro ke;subst kind;exact up1 atSite
-  exact pay (charge75 pr st db0 ds0 (Int.natCast_nonneg _) move ticket) (moving77 pr st bz move)
+  refine pay (charge75 pr st db0 ds0 (Int.natCast_nonneg _) move ticket) (moving77 pr st bz move) ?_
+  intro hG hw hd u v'
+  have eq: n.secondNumerator-n.firstDirection=2*n.secondNumerator+n.leading-(2*n.terminalDenominator+n.finalSource):=by
+   rcases st.1.cases with l|h
+   .exact (not_lt_of_ge l hw).elim
+   .exact h.1
+  have hr:2*n.terminalDenominator+n.finalSource<n.secondNumerator-n.firstDirection:=by
+   have hi:=st.1.toSite.ii
+   exact lt_of_le_of_lt (le_add_of_nonneg_right hi) hw
+  rcases move with ⟨a0,b0,_⟩|⟨_,_,raw⟩|⟨_,_,_,_,raw⟩
+  .rw[a0,b0] at ticket
+   exact ((ticket.free pr).litH hG hr eq rfl).2.1 u v'
+  .exact (ne_of_gt hG raw.noG).elim
+  .exact (ne_of_gt raw.pos hd).elim
  have logs:DD*(∑ x∈sites,ord x logf)<=0:=by
   have su:terminalSupport logf⊆sites:=by intro x hx;simp only[sites,Finset.mem_union,hx,true_or,or_true]
   rw[ucW logf sites su]
@@ -1581,50 +1601,19 @@ theorem paySmall76 {i b v k r e w a g c D:ℤ}
     rcases (le_or_gt U0 3) with s0|s0
     .clear*-bn iv so zn an0 uo1 ord loD vh va ve we wu cp s0;lia
     .clear*-ii bn so g0 g1 gd1 an0 ord loU loD zz vh va ve we wu s0;lia
-theorem uCBG {x:ℕ->ℚ} {z j:ℚ} (row:DegreeRows x) (le:uo1 x)
- (crossFour68:1000000*x 1+2294668*x 4+1147192*x 5-1103801*x 6-96674*z<287077000000)
- (crossFour73:1000000*x 1+2277384*x 4+1138549*x 5-1095446*x 6-99008*z<286339149709)
- (crossPlus73:1000000*x 1+2308008*x 4+1153875*x 5-1087569*x 6-89769*z<289288389328)
- (cross3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<283368000000)
- (hrow:uwR 10000000 (-1053452) 10851970 5807199 2961673 6306616 4192801 1080152 1289202 1114981 x z (7235792*j))
- (caps:(6760<=yDegree x /\ 4096*j<=2097152+2131*yDegree x)):False:=by
- have disj:=uAAX row
- obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
- unfold terminalSmall.uhg at n0
- unfold terminalSmall.uhV at n1
- unfold terminalSmall.uhZ at n3
- unfold terminalSmall.uhN at p8
- unfold terminalSmall.uhl at p9
- unfold terminalSmall.uhW at p10
- unfold terminalSmall.uhP at p11
- unfold terminalSmall.uhX at p12
- unfold terminalSmall.uhh at p13
- unfold terminalSmall.uhY at p14
- unfold terminalSmall.uhi at p15
- unfold terminalSmall.uhj at p16
- unfold terminalSmall.uhk at p17
- unfold uwR qDegree uDegree yDegree at hrow
- norm_num at hrow
- unfold uo1 qDegree uDegree yDegree at le
- unfold yDegree at caps
- obtain ⟨lo,cap⟩:=caps
- rcases disj with cc | ⟨c,p,bb⟩
- .linarith only[le,crossFour68,cross3,n0,n3,p8,p9,p10,p11,p13,p15,p16,odd,lo,cap,cc,hrow]
- .unfold terminalSmall.umR at c
-  unfold terminalSmall.utU at p
-  linarith only[le,crossFour68,cross3,n0,n3,p9,p11,p12,p13,p16,odd,lo,cap,c,p,bb,hrow]
 theorem uCBA {x:ℕ->ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z<=x 8)
-  (short39:1000*x 1+1300*(2*x 4+x 5)<=318338000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)<=321973000+1145*x 6)
+  (short39:1000*x 1+1300*(2*x 4+x 5)<=318958000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)<=322680000+1145*x 6)
   (cf:StableGuard63 x z) (e8:uqt x z) (nx:0<=x 20)
   (cases:(upy x/\uo1 x/\url x/\u9W x z)):
   terminalPrices x z:=by
  have Aa:=cf.crossFour68
  have Ab:=cf.short41b
- have skip (j:ℚ):=uCBG (j:=j) row cases.2.1 cf.crossFour68 cf.crossFour73 cf.crossPlus73 cf.cross3
  have c4:=cf.crossFour68
  unfold uqt at e8
+ have e8a:=e8.1
+ have e8b:=e8.2.1
  have disj:=uAAX row
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
  unfold terminalSmall.uhg at n0
@@ -1653,17 +1642,21 @@ theorem uCBA {x:ℕ->ℚ} {z:ℚ} (row:DegreeRows x)
   obtain ⟨objD,objL,objE⟩:=fail
   rcases disj with cc | ⟨c,p,bb⟩
   .unfold u9W uwR qDegree uDegree yDegree at row
-   rcases row with hrow|⟨j,cap,lo⟩|⟨hy,hrow⟩|⟨hy,hrow⟩
+   rcases row with hrow|⟨j,cap,lo,loAuW,loFit,loCBE⟩|⟨hy,hrow⟩|⟨hy,hrow⟩
    .linarith only[n0,n1,n3,p9,p10,p11,p13,p15,p16,odd,short39,riii,cc,hrow]
-   .exact skip j lo cap
-   .linarith only[p9,p10,p11,p13,p15,p16,p17,odd,cf.crossFour68,cc,hy,hrow]
-   .linarith only[p8,p9,p10,p11,p13,p14,p15,p16,cc,hy,hrow,c4,cf.short41b]
+   .obtain ⟨hy,hcap⟩:=cap
+    norm_num at lo loAuW loFit loCBE
+    linarith only[n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,s,r,hz,hzt,short39,tight42,riii,le,mass,objD,objL,objE,e8a,e8b,nx,cf.short41b,cf.wr72,cf.highPeak72,cf.short63,cf.shortK9,cf.cross3,cf.cross13,cf.cross15,cf.cross18,cf.crossFour68,cf.nqFour76,cf.cross22,cf.crossFour73,cf.crossEven73,cf.crossEven73x77,cf.crossRear9,cf.crossPlus73,cc,hy,hcap,lo,loAuW,loFit,loCBE]
+   .linarith only[n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,s,r,hz,hzt,short39,tight42,riii,le,mass,objD,objL,objE,e8a,e8b,nx,cf.short41b,cf.wr72,cf.highPeak72,cf.short63,cf.shortK9,cf.cross3,cf.cross13,cf.cross15,cf.cross18,cf.crossFour68,cf.nqFour76,cf.cross22,cf.crossFour73,cf.crossEven73,cf.crossEven73x77,cf.crossRear9,cf.crossPlus73,cc,hy,hrow]
+   .linarith only[n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,s,r,hz,hzt,short39,tight42,riii,le,mass,objD,objL,objE,e8a,e8b,nx,cf.short41b,cf.wr72,cf.highPeak72,cf.short63,cf.shortK9,cf.cross3,cf.cross13,cf.cross15,cf.cross18,cf.crossFour68,cf.nqFour76,cf.cross22,cf.crossFour73,cf.crossEven73,cf.crossEven73x77,cf.crossRear9,cf.crossPlus73,cc,hy,hrow]
   .unfold terminalSmall.umR at c
    unfold terminalSmall.utU at p
    unfold u9W uwR qDegree uDegree yDegree at row
-   rcases row with hrow|⟨j,cap,lo⟩|⟨hy,hrow⟩|⟨hy,hrow⟩
+   rcases row with hrow|⟨j,cap,lo,loAuW,loFit,loCBE⟩|⟨hy,hrow⟩|⟨hy,hrow⟩
    .linarith only[n1,n3,p9,p10,p12,p13,p15,p16,p17,riii,c,p,bb,cf.short41b,hrow]
-   .exact skip j lo cap
-   .linarith only[p8,p9,p11,p12,p13,p16,cf.crossFour68,c,p,bb,hy,hrow]
+   .obtain ⟨hy,hcap⟩:=cap
+    norm_num at lo loAuW loFit loCBE
+    linarith only[n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,s,r,hz,hzt,short39,tight42,riii,le,mass,objD,objL,objE,e8a,e8b,nx,cf.short41b,cf.wr72,cf.highPeak72,cf.short63,cf.shortK9,cf.cross3,cf.cross13,cf.cross15,cf.cross18,cf.crossFour68,cf.nqFour76,cf.cross22,cf.crossFour73,cf.crossEven73,cf.crossEven73x77,cf.crossRear9,cf.crossPlus73,c,p,bb,hy,hcap,lo,loAuW,loFit,loCBE]
+   .linarith only[n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,s,r,hz,hzt,short39,tight42,riii,le,mass,objD,objL,objE,e8a,e8b,nx,cf.short41b,cf.wr72,cf.highPeak72,cf.short63,cf.shortK9,cf.cross3,cf.cross13,cf.cross15,cf.cross18,cf.crossFour68,cf.nqFour76,cf.cross22,cf.crossFour73,cf.crossEven73,cf.crossEven73x77,cf.crossRear9,cf.crossPlus73,c,p,bb,hy,hrow]
    .linarith only[n0,n1,n3,p9,p10,p11,p12,p13,p14,p15,p16,p17,c4,cf.short41b,c,p,bb,hy,hrow]
 end ProximityPrize.SubmissionBinaryLower.ucl

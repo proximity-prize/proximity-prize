@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BetaReceiptDefs76
 import ProximityPrize.SubmissionBinaryLower.BetaPlans76x2
-set_option Elab.async false
+set_option Elab.async true
 set_option linter.all false
 set_option maxHeartbeats 5000000
 set_option maxRecDepth 6500
@@ -19,7 +19,7 @@ theorem gapMarkedCap76 {u₀ u₁:I->Fld} {q:ℕ} {f:Model u₀ u₁ q}
   {z:Fld} {P:Fld[X]} {Az:Finset I} (d:NativeAt f z P Az)
   (cap:∀ i,f.k i<=3) (many:ueX.A6430<=Az.card):
   G_val f.WF f.k Az+2*((uhD f).card:ℤ)-2*((Az∩uhD f).card:ℤ)<=(f.WF:ℤ)-5242874+4*count f.k 0+2*count f.k 1-
-    2*count f.k 3-235920+2*exceptionalCount f:=by
+    2*count f.k 3-235680+2*exceptionalCount f:=by
  let oneSites:=Finset.univ.filter (fun i:I=> f.k i=1)
  have miss:(uhD f \ Az)⊆nativeExceptionalSites d.D ∪ (oneSites \ Az):=by
   intro i hi
@@ -65,7 +65,7 @@ theorem gapMarkedCap76 {u₀ u₁:I->Fld} {q:ℕ} {f:Model u₀ u₁ q}
  rw[Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_sub_distrib]
  simp only[Finset.sum_ite,Finset.sum_const_zero,add_zero,Finset.sum_const,nsmul_eq_mul,
   third,show (three f).card=count f.k 3 from rfl]
- have manyZ:(1476740:ℤ)<=Az.card:=by exact_mod_cast many
+ have manyZ:(1476660:ℤ)<=Az.card:=by exact_mod_cast many
  have h0:((Az.filter (fun i=>f.k i=0)).card:ℤ)<=count f.k 0:=by exact_mod_cast one 0
  have h1:((Az.filter (fun i=>f.k i=1)).card:ℤ)<=count f.k 1:=by exact_mod_cast one 1
  linarith only[manyZ,h0,cnt,firstZ,nextZ]
@@ -78,14 +78,14 @@ theorem weightedGapCredit76 {G miss cap joint width depth:ℤ}
       add_le_add (mul_le_mul_of_nonneg_left hG (sub_nonneg.mpr hw))
         (mul_le_mul_of_nonneg_left joined hd)
 theorem payOrderFour76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
- (f:Model u₀ u₁ q) (wfLo:5242874<=f.WF) (wfHi:f.WF<=5669469)
+ (f:Model u₀ u₁ q) (wfLo:5242874<=f.WF) (wfHi:f.WF<=5671510)
  (height:mixed q f.F<=42*q) (cap:∀ i,f.k i<=3)
- (ev38:exceptionalCount f+3*(three f).card<=285945)
+ (ev38:exceptionalCount f+3*(three f).card<=289413)
  (ones:count f.k 1<=262535)
  (den:Fld[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
  (S:Finset Fld) (P:Fld->Fld[X]) (Az:Fld->Finset I)
  (native:∀ z∈S, Nonempty (NativeAt f z (P z) (Az z)))
- (gap:∀ z∈S,G_val f.WF f.k (Az z)<82131)
+ (gap:∀ z∈S,G_val f.WF f.k (Az z)<83301)
 :
  let t:ℤ:=(f.WF:ℤ)-5242874
  let n₀:ℤ:=count f.k 0
@@ -95,8 +95,8 @@ theorem payOrderFour76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
  let F:ℤ:=(uhD f).card
  let r₄:ℤ:=(uh6 f).card
  let tau:ℤ:=den.natDegree
- let gapMax:=t+4*n₀+2*n₁-2*n₃-235920
- (noPay:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+284553999999) ->
+ let gapMax:=t+4*n₀+2*n₁-2*n₃-235680
+ (noPay:1000000*t+2284487*n₀+1142110*n₁<=1125920*n₃+108072*tau+285024999999) ->
  (geo:16*n₃+E+2097176<=8*t+12*n₀+7*n₁) ->
  (sites:2*E<=t+tau) ->
  (markCount:F<=n₁+E) ->
@@ -144,7 +144,7 @@ theorem payOrderFour76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
   rw[Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_sub_distrib]
   simp only[Finset.sum_ite,Finset.sum_const_zero,add_zero,Finset.sum_const,nsmul_eq_mul,
    third,show (three f).card=count f.k 3 from rfl]
-  have manyZ:(1476740:ℤ)<=(Az z).card:=by exact_mod_cast many
+  have manyZ:(1476660:ℤ)<=(Az z).card:=by exact_mod_cast many
   have h0:(((Az z).filter (fun i=> f.k i=0)).card:ℤ)<=count f.k 0:=by exact_mod_cast one 0
   have h1:(((Az z).filter (fun i=> f.k i=1)).card:ℤ)<=count f.k 1:=by exact_mod_cast one 1
   dsimp [gapMax,t,n₀,n₁,n₃]
@@ -166,14 +166,14 @@ theorem payOrderFour76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
  have oldBound:3936928*n₃+383376*E+1003588*tau+1048566601344<=
     4000146*t+6251389*n₀+3014636*n₁+56791*F+224671*r₄:=by linarith only[bound,hn0]
  by_cases mid:gapMax<=50000
- .have oldNo:1000000*t+2284487*n₀+1142110*n₁-1125920*n₃-108072*tau<=284553999999:=by
+ .have oldNo:1000000*t+2284487*n₀+1142110*n₁-1125920*n₃-108072*tau<=285024999999:=by
    linarith only[noPay]
   have oldGeo:2097176+E+16*n₃<=8*t+12*n₀+7*n₁:=by linarith only[geo]
   have oldInvoice:3999926*262144+10000000+1003588*tau<=4000146*t+
     6251389*n₀+3014636*n₁-3936928*n₃+56791*F+224671*r₄-383376*E:=by linarith only[oldBound]
   have pass:uADfMid76.AffinePassFor f den.natDegree false:=
     uADfMid76.paidMid76 q hq hn0 hn1 hn3 hE hf hr hr_le hfhi markCount
-      oldNo (by clear * - mid;dsimp [gapMax] at mid; omega) oldGeo oldInvoice
+      oldNo (by clear * - mid;dsimp [gapMax] at mid; omega) oldGeo oldInvoice hBPfour0 hBPfour1 hBPfour2 hBPfour3
   exact uADfMid76.uzB hq f wfLo wfHi height den red cap ev38 ones
     S P Az native (fun z hz=>(realGap z hz).trans_lt (by clear * - mid;omega))
     (uADfMid76.uzX hq f wfLo height cap den red pass)
@@ -183,7 +183,7 @@ theorem payOrderFour76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
     hr_le hfhi noPay geo hn0 hn1 hn3 hf hr (by clear * - sel1; omega) bound hBPfour0 hBPfour1 hBPfour2 hBPfour3
   exact uADfFourstronghigh076.uzB hq f wfLo wfHi height den red cap ev38 ones
     S P Az native gap (uADfFourstronghigh076.uzX hq f wfLo height cap den red pass)
- by_cases sel2:82130<=gapMax
+ by_cases sel2:83300<=gapMax
  .have pass:uADfFourstronghigh076.AffinePassFor f den.natDegree false:=
    uADfFourstronghigh076.paidCell76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
     hr_le hfhi noPay markCount (by clear * - sel2 mid; dsimp only [gapMax] at *; omega) hn0 hn3 hE hf hr htau0 bound tiltBound hBPfour0 hBPfour1 hBPfour2 hBPfour3
@@ -206,7 +206,7 @@ theorem payOrderFour76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
    uADfFourstrongdenrefund076.paidCell76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
     hr_le noPay markCount (by clear * - sel5 mid; dsimp only [gapMax] at *; omega) (by clear * - sel5 mid; dsimp only [gapMax] at *; omega) hn0 hn1 hn3 hE hr (by clear * - sel1 sel5;omega) bound tiltBound denBound hBPfour0 hBPfour1 hBPfour2 hBPfour3
   exact uADfFourstrongdenrefund076.uzB hq f wfLo wfHi height den red cap ev38 ones
-    S P Az native (fun z hz=>creditAt (width:=2834) (depth:=133) (limit:=65000) (eMax:=8000) (by decide) (by decide) (by clear * - sel1 sel5;omega) (by clear * - sel1 sel5;omega) z hz) (uADfFourstrongdenrefund076.uzX hq f wfLo height cap den red pass)
+    S P Az native (fun z hz=>creditAt (width:=3077) (depth:=166) (limit:=65000) (eMax:=8000) (by decide) (by decide) (by clear * - sel1 sel5;omega) (by clear * - sel1 sel5;omega) z hz) (uADfFourstrongdenrefund076.uzX hq f wfLo height cap den red pass)
  by_cases sel6:58000<=gapMax /\ gapMax<=65000 /\ 8000<=E
  .have pass:uADfFourstrongdenrefund176.AffinePassFor f den.natDegree false:=
    uADfFourstrongdenrefund176.paidCell76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
@@ -218,25 +218,25 @@ theorem payOrderFour76 {u₀ u₁:I->Fld} {q:ℕ} (hq:q=1\/q=2)
    uADfFourstrongdenrefund376.paidCell76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
     hr_le noPay markCount (by clear * - sel7 mid; dsimp only [gapMax] at *; omega) (by clear * - sel7 mid; dsimp only [gapMax] at *; omega) hn0 hn3 hE hf hr (by clear * - sel1 sel7;omega) bound tiltBound denBound hBPfour0 hBPfour1 hBPfour2 hBPfour3
   exact uADfFourstrongdenrefund376.uzB hq f wfLo wfHi height den red cap ev38 ones
-    S P Az native (fun z hz=>creditAt (width:=2740) (depth:=133) (limit:=73000) (eMax:=8000) (by decide) (by decide) (by clear * - sel1 sel7;omega) (by clear * - sel1 sel7;omega) z hz) (uADfFourstrongdenrefund376.uzX hq f wfLo height cap den red pass)
+    S P Az native (fun z hz=>creditAt (width:=3004) (depth:=163) (limit:=73000) (eMax:=8000) (by decide) (by decide) (by clear * - sel1 sel7;omega) (by clear * - sel1 sel7;omega) z hz) (uADfFourstrongdenrefund376.uzX hq f wfLo height cap den red pass)
  by_cases sel8:65000<=gapMax /\ gapMax<=73000 /\ 8000<=E
  .have pass:uADfFourstrongdenrefund476.AffinePassFor f den.natDegree false:=
    uADfFourstrongdenrefund476.paidCell76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
     hr_le hfhi noPay markCount (by clear * - sel8 mid; dsimp only [gapMax] at *; omega) hn0 hn3 hf hr (by clear * - sel8; omega) bound tiltBound denBound hBPfour0 hBPfour1 hBPfour2 hBPfour3
   exact uADfFourstrongdenrefund476.uzB hq f wfLo wfHi height den red cap ev38 ones
     S P Az native (fun z hz=>creditAt (width:=2690) (depth:=111) (limit:=73000) (eMax:=45000) (by decide) (by decide) (by clear * - sel1 sel8;omega) (by clear * - sel1 sel8;omega) z hz) (uADfFourstrongdenrefund476.uzX hq f wfLo height cap den red pass)
- by_cases sel9:73000<=gapMax /\ gapMax<=82130 /\ E<=8000
+ by_cases sel9:73000<=gapMax /\ gapMax<=83300 /\ E<=8000
  .have pass:uADfFourstrongdenrefund676.AffinePassFor f den.natDegree false:=
    uADfFourstrongdenrefund676.paidCell76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
-    hr_le noPay markCount (by clear * - sel9 mid; dsimp only [gapMax] at *; omega) hn0 hn3 hE hf hr (by clear * - sel1 sel9;omega) bound tiltBound denBound hBPfour0 hBPfour1 hBPfour2 hBPfour3
+    hr_le noPay markCount (by clear * - sel9 mid; dsimp only [gapMax] at *; omega) hn0 hn1 hn3 hE hf hr (by clear * - sel1 sel9;omega) bound tiltBound denBound hBPfour0 hBPfour1 hBPfour2 hBPfour3
   exact uADfFourstrongdenrefund676.uzB hq f wfLo wfHi height den red cap ev38 ones
-    S P Az native (fun z hz=>creditAt (width:=2636) (depth:=116) (limit:=82130) (eMax:=8000) (by decide) (by decide) (by clear * - sel1 sel9;omega) (by clear * - sel1 sel9;omega) z hz) (uADfFourstrongdenrefund676.uzX hq f wfLo height cap den red pass)
- by_cases sel10:73000<=gapMax /\ gapMax<=82130 /\ 8000<=E
+    S P Az native (fun z hz=>creditAt (width:=2709) (depth:=156) (limit:=83300) (eMax:=8000) (by decide) (by decide) (by clear * - sel1 sel9;omega) (by clear * - sel1 sel9;omega) z hz) (uADfFourstrongdenrefund676.uzX hq f wfLo height cap den red pass)
+ by_cases sel10:73000<=gapMax /\ gapMax<=83300 /\ 8000<=E
  .have pass:uADfFourstrongdenrefund776.AffinePassFor f den.natDegree false:=
    uADfFourstrongdenrefund776.paidCell76 (t:=t) (n₀:=n₀) (n₁:=n₁) (n₃:=n₃) (E:=E) (f:=F) (r₄:=r₄) (tau:=tau) q hq
     hr_le hfhi noPay markCount (by clear * - sel10 mid; dsimp only [gapMax] at *; omega) hn0 hn3 hf hr (by clear * - sel10; omega) bound tiltBound denBound hBPfour0 hBPfour1 hBPfour2 hBPfour3
   exact uADfFourstrongdenrefund776.uzB hq f wfLo wfHi height den red cap ev38 ones
-    S P Az native (fun z hz=>creditAt (width:=2740) (depth:=107) (limit:=82130) (eMax:=45000) (by decide) (by decide) (by clear * - sel1 sel10;omega) (by clear * - sel1 sel10;omega) z hz) (uADfFourstrongdenrefund776.uzX hq f wfLo height cap den red pass)
+    S P Az native (fun z hz=>creditAt (width:=2740) (depth:=107) (limit:=83300) (eMax:=45000) (by decide) (by decide) (by clear * - sel1 sel10;omega) (by clear * - sel1 sel10;omega) z hz) (uADfFourstrongdenrefund776.uzX hq f wfLo height cap den red pass)
  exfalso
  clear * - mid sel1 sel2 sel3 sel4 sel5 sel6 sel7 sel8 sel9 sel10
  omega

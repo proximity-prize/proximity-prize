@@ -6,10 +6,10 @@ set_option maxHeartbeats 2200000
 set_option maxRecDepth 6000
 def ulC (a w:ℤ) (B:ℕ) (lo:ℤ):Prop:=
  ∀z:ℤ,lo<=z -> z<=16500 ->
-  ∃ (N:ℕ),2097152<=(N:ℤ)+z /\ ∃ (s d m e:ℤ) (x y p:ℝ),m<=765000/\s<=516/\2*d+z<=872794 /\
-   1000*w+1000*s+2726*z<=m*1000/\10000*s<=e+7*z /\
+  ∃ (N:ℕ),2097152<=(N:ℤ)+z /\ ∃ (s d m e:ℤ) (x y p:ℝ),m<=765000/\s<=516/\2*d+z<=873200 /\
+   1000*w+1000*s+min (750000+2726*z) (420000+2907*z)<=m*1000/\10000*s<=e+7*z /\
    10*a-18*z<=10000*s /\
-   umd.level (B-7651) d ((e:ℝ)/10000) m x y p N
+   umd.level (B-765001) d ((e:ℝ)/10000) m x y p N
 def uAot (l c B:ℕ):Prop:=
  ∃ (a:ℤ) (r:ℕ),l<=r /\ 8100000*(l:ℤ)+10000*a<=2420250*(c:ℤ) /\
  ulC (454393-a) (505798+2*r) B c /\
@@ -28,12 +28,12 @@ def uBPq (N:ℕ) (a w:ℤ) (B:ℕ) (lo hi s d m e x y p:ℤ):Bool :=
  let c3:=(x^2+2*y+p)*10000-2*x*e
  let c2:=2*x*y*10000-e*(x^2+2*y)+p*c4
  let c1:=y^2*10000-2*x*y*e+p*c3
- decide (2097152<=(N:ℤ)+lo/\m<=765000/\s<=516/\2*d+hi<=872794 /\
-  1000*w+1000*s+2726*hi<=m*1000/\10000*s<=e+7*lo /\
+ decide (2097152<=(N:ℤ)+lo/\m<=765000/\s<=516/\2*d+hi<=873200 /\
+  1000*w+1000*s+min (750000+2726*hi) (420000+2907*hi)<=m*1000/\10000*s<=e+7*lo /\
   10*a-18*lo<=10000*s /\
   0<d/\0<=e/\0<=m/\0<=x/\0<=y/\((N:ℤ)+2)*p<=3*d^2 /\
   0<=c4/\0<=c3/\0<=c2/\0<=c1 /\
-  (N:ℤ)*(m*(m^2+x*m+y)^2)*10000<((B-7651:ℕ):ℤ)*(c2*d^2-(N:ℤ)*e*y^2))
+  (N:ℤ)*(m*(m^2+x*m+y)^2)*10000<((B-765001:ℕ):ℤ)*(c2*d^2-(N:ℤ)*e*y^2))
 set_option maxHeartbeats 3500000 in
 theorem udZ {a w:ℤ} {B:ℕ} {lo:ℤ} (N:ℕ) (hi s d m e x y p:ℤ)
   (v:uBPq N a w B lo hi s d m e x y p=true) (t:ulC a w B (hi+1)):ulC a w B lo:=by
@@ -69,12 +69,12 @@ theorem udZ {a w:ℤ} {B:ℕ} {lo:ℤ} (N:ℕ) (hi s d m e x y p:ℤ)
 theorem unroll77 {a w:ℤ} {B:ℕ} {lo:ℤ} (hi s x y:ℤ)
   (t:ulC a w B (hi+1))
   (v:let N:ℕ:=2097152-lo.toNat
-     let d:ℤ:=(872794-hi)/2
-     let m:=w+s+(2726*hi+999)/1000
+     let d:ℤ:=(873200-hi)/2
+     let m:=w+s+(min (750000+2726*hi) (420000+2907*hi)+999)/1000
      let e:=10000*s-7*lo
      let p:=3*d^2/((N:ℤ)+2)
      uBPq N a w B lo hi s d m e x y p=true:=by decide +kernel):
   ulC a w B lo:=
- udZ (2097152-lo.toNat) hi s ((872794-hi)/2) (w+s+(2726*hi+999)/1000)
-  (10000*s-7*lo) x y (3*((872794-hi)/2)^2/(((2097152-lo.toNat:ℕ):ℤ)+2)) v t
+ udZ (2097152-lo.toNat) hi s ((873200-hi)/2) (w+s+(min (750000+2726*hi) (420000+2907*hi)+999)/1000)
+  (10000*s-7*lo) x y (3*((873200-hi)/2)^2/(((2097152-lo.toNat:ℕ):ℤ)+2)) v t
 end ProximityPrize.SubmissionBinaryLower.ucD.uc3

@@ -26,22 +26,22 @@ set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 def affineWeight (n₀ n₁ n₃ E N:ℤ):ℤ:=
- 26461084023-2772*(n₀+n₁)-66*n₃-2772*E+0*N
+ 26459965463-2772*(n₀+n₁)-66*n₃-2772*E+0*N
 def localCost (q T H m k:ℕ):ℤ:=
  (rankKerD m 3288:ℤ)*(T+1)-q*(localMoment m 3288) -
   ((rankKerD (m-k) 3287:ℤ)*((T:ℤ)-H+1)-q*(localMoment (m-k) 3287))
 def sourcePart (q h:ℕ) (W tau:ℤ):ℤ:=
- let T:ℤ:=586241453*q
+ let T:ℤ:=551970865*q
  (W+1)*((T+1)*66559240-q*782952977400-h*5927099500) -
   (T+1)*820984808870451720+q*12102926059632960757040+h*136004566330430558390 -
   tau*((T+1)*5927099500-q*129704199457280-h*9745632676780)
 def cofactorPart (q H h:ℕ) (W WF tau:ℤ):ℤ:=
- let T:ℤ:=586241453*q
+ let T:ℤ:=551970865*q
  (W-WF+2)*((T-H+1)*66525850-q*782393887858-h*5921694028) -
   (T-H+1)*820398561642096808+q*12091772703691644323990+h*135852589119988010990 -
   tau*((T-H+1)*5921694028-q*129559262539832-h*9733783883252)
 def groupedDebt (q H:ℕ) (n₀ n₁ n₃ nᵣ E N:ℤ):ℤ:=
- let T:ℕ:=586241453*q
+ let T:ℕ:=551970865*q
  n₀*localCost q T H 6991 0 +
  n₁*localCost q T H 6991 1 +
  (E-N)*localCost q T H 6991 2 +
@@ -63,10 +63,10 @@ def udx (q:ℕ) (t n₀ n₁ n₃ E tau N:ℤ):Prop:=
 attribute [local irreducible] rankKerD localMoment in
 theorem cross_pass (q:ℕ) (hq:q=1\/q=2) (t n₀ n₁ n₃ E tau N:ℤ)
   (hn0:0<=n₀) (hn1:0<=n₁) (hv:0<=n₃) (he:0<=E) (hz:0<=tau) (ht:0<=t)
-  (ec:E+3*n₃<=285944) (small:0<=N) (nt:N<=285944)
-  (cap1:n₁<=426595) (capz:tau<=426595)
-  (room:0<=(1788184254:ℤ)-t-3288*tau+0*N-2770*n₀-2770*n₁-66*n₃-2770*E)
-  (row:293772671345<=1000000*t+2438450*n₀+1219161*n₁-1153087*n₃-81240*tau+0*N):
+  (ec:E+3*n₃<=289412) (small:0<=N) (nt:N<=289412)
+  (cap1:n₁<=428636) (capz:tau<=428636)
+  (room:0<=(1787060694:ℤ)-t-3288*tau+0*N-2770*n₀-2770*n₁-66*n₃-2770*E)
+  (row:294338000000<=1000000*t+2438450*n₀+1219161*n₁-1153087*n₃-81240*tau+0*N):
   udx q t n₀ n₁ n₃ E tau N:=by
  refine ⟨?_,?_,?_,?_,?_⟩
  .unfold affineWeight;linarith only[room,ec,ht,he,hv,hz]

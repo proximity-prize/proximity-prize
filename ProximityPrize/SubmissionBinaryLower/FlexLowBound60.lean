@@ -350,8 +350,8 @@ variable {L:Type} [Field L] [CharP L 2]
 local notation "ι" => emb L
 variable {I:Type} [Fintype I]
 section
-def uiI (e:ℕ):ℝ:=if e=13 then 2721/100 else if e=14 then 135/2 else 70
-def unT (e:ℕ):ℝ:=if e=13 then 2621/100 else if e=14 then 135/2 else 69
+def uiI (e:ℕ):ℝ:=if e=13 then 2721/100 else if e=14 then 69 else 70
+def unT (e:ℕ):ℝ:=if e=13 then 2621/100 else if e=14 then 69 else 69
 theorem uCV9 {e g:ℕ} {S D R T H U:ℝ}
  (hg:0<g) (he:13<=e) (hi:e<=15) (rn:0<=R) (hn:0<=H) (hr:H<=R) (tn:0<=T)
  (ut:U<=T) (dn:0<=D) (vol:3*R+2*(g:ℝ)*T<=e)

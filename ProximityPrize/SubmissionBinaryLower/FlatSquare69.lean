@@ -27,18 +27,18 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 theorem ugZ {u₀ u₁:I->K} {q:ℕ} (hq:q=1\/q=2)
   (f:Model u₀ u₁ q) (window:ResidualWindow f)
-  (kcap: ∀ i,f.k i<=3) (hi:f.WF<=5669469) (n3:(three f).card<=95315)
+  (kcap: ∀ i,f.k i<=3) (hi:f.WF<=5671510) (n3:(three f).card<=96471)
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
   (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<82131)
-  (hexc:(udc f).card<=285944)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<83301)
+  (hexc:(udc f).card<=289412)
   (pass:udx q ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) d.natDegree (udc f).card):
   FamilyPayment u₀ u₁ q S P Az (5939900000000000000*q+2097152*(42*q)):=by
  classical
  let H:=mixed q f.F
  let h:=seedDegree d
- let T:=586241453*q
+ let T:=551970865*q
  have height:H<=42*q:=window.height
  have hT:H<=T:=hT_aux hq height
  have hseed:h+5*q<=H:=
@@ -46,12 +46,12 @@ theorem ugZ {u₀ u₁:I->K} {q:ℕ} (hq:q=1\/q=2)
  have hlo:5*q<=H:=Nat.le_trans (Nat.le_add_left _ _) hseed
  obtain ⟨part,h3⟩:=ugn f kcap
  have hW_eq:(weight f:ℤ)=affineWeight (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) (udc f).card:=by
-  unfold weight;have hA:A=1476740:=rfl
+  unfold weight;have hA:A=1476660:=rfl
   rw[hA,h3];exact uf1 (regular f).card _ _ _ _ _ part
  have roomS:1048575*(20239+3288)+3288*d.natDegree<=weight f:=by
   have:=pass.1;rw[<- hW_eq] at this;exact_mod_cast this
  have hWF_le:f.WF<=weight f:=by
-  unfold weight;have hA:A=1476740:=rfl;rw[hA]
+  unfold weight;have hA:A=1476660:=rfl;rw[hA]
   exact ugy hi
  have roomC:1048575*(20239+3288-5)+3287*d.natDegree<=weight f-f.WF:=by
   have:=pass.2.1;rw[<- hW_eq] at this
@@ -169,10 +169,10 @@ theorem ugZ {u₀ u₁:I->K} {q:ℕ} (hq:q=1\/q=2)
   have:=Finset.card_le_univ (regular f);rw[BinaryLargeGap.index_card] at this;exact this
  rw[Fintype.card_fin] at ec
  have exc:E.card<=2097152*(42*q):=ec.trans (Nat.mul_le_mul rcard height)
- have upper: ∀ j a,((Q.coeff j).coeff a).natDegree<=586379549*q:=fun j a=>
+ have upper: ∀ j a,((Q.coeff j).coeff a).natDegree<=552108961*q:=fun j a=>
   ugt hq height (sc j a)
- have hcharge: (udc f).card<=285944 /\ (three f).card<=95315:=⟨hexc,n3⟩
- have qw:ubm Q wY<=36099203830:=ufw hi hcharge wt
+ have hcharge: (udc f).card<=289412 /\ (three f).card<=96471:=⟨hexc,n3⟩
+ have qw:ubm Q wY<=36107924214:=ufw hi hcharge wt
  have forced (z:K) (hz:z∈S):three f ⊆ Az z:=by
   obtain ⟨dz⟩:=native z hz;intro i hi';rw[<- dz.fitSet];apply dz.forcedFits i;rw[dz.orders];exact three_mem f hi'
  have roots: ∀ z∈S \ E,BCHKSSubstitutionVanish.triEval Q z (P z)=0:=by
@@ -188,12 +188,12 @@ theorem ugZ {u₀ u₁:I->K} {q:ℕ} (hq:q=1\/q=2)
  have deficit (z:K) (hz:z∈S \ E):
    (ubm Q wY:ℤ) -
     (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-    2*(6991:ℤ)*((Az z).card-(A:ℤ))<=270043440:=by
+    2*(6991:ℤ)*((Az z).card-(A:ℤ))<=273890400:=by
   have hzS:=(Finset.mem_sdiff.mp hz).1
   exact ufv kcap (forced z hzS) hexc wt ordQ (gap z hzS)
  let cost:=5939900000000000000*q
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az cost:=
-  SliceTicket.lineOrder Q 6991 33391 (586379549*q) 36099203830 270043440
+  SliceTicket.lineOrder Q 6991 33391 (552108961*q) 36107924214 273890400
    (priceWitness q) (priced q hq) proper qcap upper qw roots deficit
  refine ⟨E,1,fun _=> S \ E,fun _=> cost,fun _=> Finset.sdiff_subset, ?_,fun _=> ticket, ?_⟩
  .intro z hz

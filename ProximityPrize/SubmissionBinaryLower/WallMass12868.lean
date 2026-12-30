@@ -3,7 +3,10 @@ import ProximityPrize.SubmissionBinaryLower.Root67
 import ProximityPrize.SubmissionBinaryLower.NarrowPair74
 import ProximityPrize.SubmissionBinaryLower.ShiftPass73
 import ProximityPrize.SubmissionBinaryLower.FinalTiny73
-import ProximityPrize.SubmissionBinaryLower.TransferF73
+import ProximityPrize.SubmissionBinaryLower.JointC78
+import ProximityPrize.SubmissionBinaryLower.GridD78
+import ProximityPrize.SubmissionBinaryLower.Height78
+import ProximityPrize.SubmissionBinaryLower.G32Reduce78
 import ProximityPrize.SubmissionBinaryLower.FinalJoint73
 import ProximityPrize.SubmissionBinaryLower.JointEleven73
 import ProximityPrize.SubmissionBinaryLower.Joint32Lift71
@@ -13,13 +16,12 @@ import ProximityPrize.SubmissionBinaryLower.CubeLayer71
 import ProximityPrize.SubmissionBinaryLower.MassCancelG69
 import ProximityPrize.SubmissionBinaryLower.GridPlusG69
 import ProximityPrize.SubmissionBinaryLower.AffineRank71
-import ProximityPrize.SubmissionBinaryLower.CrossExtra65
-set_option Elab.async false
+set_option Elab.async true
 set_option linter.all false
 section Pair75
 set_option autoImplicit false
 set_option linter.all false
-set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 7900000
 set_option maxRecDepth 6500
 namespace ProximityPrize.SubmissionBinaryLower.ucG.pair32x77
@@ -503,12 +505,14 @@ structure Joint53 (H z y m:ℤ):Prop where
  pole256x73:H=256->y<=5120->z=0 \/ 1024*m<=30783+139*y
  eleven73:2048<=H->4096<=H \/ (y=4096 /\ m<=1) \/ 8192<=y
  tight32x74:H=32->y<=20928 \/ 32768<=y \/ (7552*m<=2097152+3771*y /\ (25088<=y \/ 640*m<=4194304+138*y))
- upper16x74:H=16->36000<=y \/ 320*m<=2097152+133*y /\ (y<=17248 \/ 576*m<=2097152+265*y)
+ upper16x74:H=16->65536<=y \/ 320*m<=2097152+133*y /\ (y<=17248 \/ 576*m<=2097152+265*y)
  quad76:H=64->((y<=9856 \/ 17280<=y \/ (5*m<=17054+y /\ 1280*m<=4194304+266*y)) /\
   (y<=12416 \/ 14976<=y \/ 8*m<=17312+2*y \/ ((y=4*z+2048 \/ y=4*z+4096) /\ 7*m<=25794+y) \/ y=4*z+8192)) /\
   (3840*m<=6291456+813*y \/ (y=4*z+4096 /\ (y=4096 \/ 8192<=y /\ (3072*m<=4194304+786*y \/ 29184<=y))) \/ (4*z+8192<=y /\ (2816*m<=4194304+790*y \/ 17408<=y))) /\
   (5888*m<=4194304+1838*y \/ y<=2048 \/ (y=4*z+2048 /\ (6400<=y \/ (y=6144 /\ m<=2790))) \/ (y=4*z+4096 /\ (y<=5376 \/ 5632<=y)) \/ (4352+4*z<=y /\ (3840*m<=6291456+813*y \/ 16384+4*z<=y \/
    (y=4*z+8192 /\ (y<=9216 \/ 15872<=y \/ 2816*m+105984<=4194304+790*y)))))
+ joint64x78:H=64->y<=9216 \/ 17664<=y \/ y<=4*z+4096 \/ 16384+4*z<=y \/ 3840*m<=6291456+813*y \/ 5888*m<=4194304+1838*y \/ 2304*m<=4194304+524*y \/ (11008<=y /\ 3072*m<=9895936+328*y) \/ (y<=10752 /\ 3072*m<=2097152+1048*y)
+ joint32x78:H=32->y<=16384 \/ 28672<=y \/ 64*m<=262144+17*y \/ (y=4*z+16384 /\ 1152*m<=7340032+173*y) \/ (23296<=y /\ 7*m<=49151+y) \/ (y=4*z+16384 /\ m+15360<=y) \/ (y=4*z+24576 /\ 9*m<=73727+y) \/ (y=4*z+8192 /\ y<=21504 /\ 24*m<=51000+9*y) \/ (y=4*z+8192 /\ 21505<=y /\ y<=23167 /\ 1408*m<=10260480+183*y) \/ (y=4*z+8192 /\ 23168<=y /\ 1152*m<=8241152+164*y)
  triple64x73:H=64->3*m<=4550+y
  wedge73:H=128->y<=6144 \/ 512*m<=28735+176*y \/ 8448<=y
  shape73:H=128->y<=4608 \/ 12032<=y \/ 1000*m<=899376+246*y-276*z \/ (10240<=y /\ 4*z+4096<=y)
@@ -1669,7 +1673,8 @@ private theorem split64 (η : BF64 →+* L) (A : Source L) (pL : L[X])
     (c : ℕ) (hcdef : c = A.U.natDegree / 128) (hc : 128 <= c /\ c <= 223)
     (hp64 : pL.natDegree = A.e.natDegree + 64) (hU64 : A.U.natDegree = 128 * A.e.natDegree + 128 * 64) :
     64*R.card <= 262144+17*A.U.natDegree \/
-    (A.U.natDegree <= 23167 /\ 1408*R.card<=10260480+183*A.U.natDegree) \/
+    (A.U.natDegree <= 21504 /\ 24*R.card <= 51000+9*A.U.natDegree /\ 1408*R.card<=10260480+183*A.U.natDegree) \/
+    (21505 <= A.U.natDegree /\ A.U.natDegree <= 23167 /\ 1408*R.card<=10260480+183*A.U.natDegree) \/
     (23168 <= A.U.natDegree /\ 1152*R.card<=8241152+164*A.U.natDegree) := by
   obtain ⟨L5, hL5⟩ : ∃ q : L[X], q = linear η low5 := ⟨_, rfl⟩
   have hL5d : L5.natDegree = 64 := hL5 ▸ hdl
@@ -1704,7 +1709,8 @@ private theorem split64 (η : BF64 →+* L) (A : Source L) (pL : L[X])
     obtain ⟨_, v⟩ := axes_128 raw hd 64 c hp64 (by decide) (by omega)
     have step (u' : Axis A 1 0 c' 0 16384) :
         64*R.card <= 262144+17*A.U.natDegree \/
-        (A.U.natDegree <= 23167 /\ 1408*R.card<=10260480+183*A.U.natDegree) \/
+        (A.U.natDegree <= 21504 /\ 24*R.card <= 51000+9*A.U.natDegree /\ 1408*R.card<=10260480+183*A.U.natDegree) \/
+        (21505 <= A.U.natDegree /\ A.U.natDegree <= 23167 /\ 1408*R.card<=10260480+183*A.U.natDegree) \/
         (23168 <= A.U.natDegree /\ 1152*R.card<=8241152+164*A.U.natDegree) := by
       have inj (m k : ℕ) (hk : k < 8192) :
           Function.Injective (fun z : Fin (m + 1) × Fin 2 × Fin 1 × Fin (k + 1) =>
@@ -1720,13 +1726,19 @@ private theorem split64 (η : BF64 →+* L) (A : Source L) (pL : L[X])
             (by simpa using inj 5 (55 * c') (by omega))
             (by omega) (by omega)
         have rc := ujy.cut_card cut rt
-        right;left;constructor <;> omega
+        by_cases h215 : A.U.natDegree <= 21504
+        . rcases g32.split64_to_sig η A pL raw R rt hd hdl hlo hhi hp64 (by omega) α p1 (hL5 ▸ hp) hp1_lo with h64 | ⟨α', β', P, B, cs, hPdeg, hBd, hlow, heq_cs, hcs6, hQad, hQdeg, hpLeq⟩
+          . exact Or.inl h64
+          . obtain ⟨a78, b78, ht⟩ := gap32c.height78 η α' β' P hPdeg hlow cs heq_cs hcs6
+            have h24 := rect32d78.rareGrid78 raw rt hd hdl hp64 hlo h215 hQad hQdeg hBd hpLeq a78 b78 ht
+            exact Or.inr (Or.inl ⟨h215, h24, by omega⟩)
+        . exact Or.inr (Or.inr (Or.inl ⟨by omega, h21, by omega⟩))
       have cut : Cut A ((4 * 16384 + A.U.natDegree + 36 * c') / 9) :=
         grid u' v (flat A) 4 1 0 (36 * c') 9 _ (by decide) (by rw [raw.len]; decide)
           (by simpa using inj 4 (36 * c') (by omega))
           (by omega) (by omega)
       have rc := ujy.cut_card cut rt
-      right;right;constructor <;> omega
+      exact Or.inr (Or.inr (Or.inr ⟨by omega, by omega⟩))
     exact step ⟨⟨1, one_ne_zero, natDegree_one, a0⟩, ⟨h', h'n, dh', b0⟩⟩
   . set s1 := p1.natDegree - A.e.natDegree
     have hp' : pL = C α * linear η low5 * A.e + p1 := hL5 ▸ hp
@@ -1743,7 +1755,7 @@ set_option maxHeartbeats 4600000 in
 theorem cover77 {S : Source K} {p : K[X]}
     (f : Frame S 128 16384 (linear emb high5) (linear emb low5) p) :
     ∃ M : ℕ, Witness S M /\
-      (S.U.natDegree<=16384 \/ 28672<=S.U.natDegree \/ 64*M<=262144+17*S.U.natDegree \/ 1152*M<=7340032+173*S.U.natDegree \/ (23296<=S.U.natDegree /\ 7*M<=49151+S.U.natDegree) \/ (S.U.natDegree=128*S.e.natDegree+16384 /\ M+15360<=S.U.natDegree) \/ (S.U.natDegree=128*S.e.natDegree+24576 /\ 9*M<=73727+S.U.natDegree) \/ (S.U.natDegree=128*S.e.natDegree+8192 /\ S.U.natDegree<=23167 /\ 1408*M<=10260480+183*S.U.natDegree) \/ (S.U.natDegree=128*S.e.natDegree+8192 /\ 23168<=S.U.natDegree /\ 1152*M<=8241152+164*S.U.natDegree)) := by
+      (S.U.natDegree<=16384 \/ 28672<=S.U.natDegree \/ 64*M<=262144+17*S.U.natDegree \/ (S.U.natDegree=128*S.e.natDegree+16384 /\ 1152*M<=7340032+173*S.U.natDegree) \/ (23296<=S.U.natDegree /\ 7*M<=49151+S.U.natDegree) \/ (S.U.natDegree=128*S.e.natDegree+16384 /\ M+15360<=S.U.natDegree) \/ (S.U.natDegree=128*S.e.natDegree+24576 /\ 9*M<=73727+S.U.natDegree) \/ (S.U.natDegree=128*S.e.natDegree+8192 /\ S.U.natDegree<=21504 /\ 24*M<=51000+9*S.U.natDegree /\ 1408*M<=10260480+183*S.U.natDegree) \/ (S.U.natDegree=128*S.e.natDegree+8192 /\ 21505<=S.U.natDegree /\ S.U.natDegree<=23167 /\ 1408*M<=10260480+183*S.U.natDegree) \/ (S.U.natDegree=128*S.e.natDegree+8192 /\ 23168<=S.U.natDegree /\ 1152*M<=8241152+164*S.U.natDegree)) := by
   by_cases short : S.U.natDegree < 128*S.e.natDegree + 8192
   . obtain ⟨M,hw,hm⟩ := count77 f
     exact ⟨M, hw, by omega⟩
@@ -1803,10 +1815,11 @@ theorem cover77 {S : Source K} {p : K[X]}
     have hc : 128 <= c /\ c <= 223 := by omega
     by_cases first : s = 64
     . have q := split64 η A pL raw R rt hd hdl (by omega) (by omega) c rfl hc (by omega) (by omega)
-      rcases q with h|h|h
+      rcases q with h|h|h|h
       . left;omega
       . right;right;right;right;right;left;omega
-      . right;right;right;right;right;right;omega
+      . right;right;right;right;right;right;left;omega
+      . right;right;right;right;right;right;right;omega
     by_cases mid : s = 128
     . have q := split128 η A pL raw R rt hd hdl (by omega) (by omega) c rfl hc (by omega) (by omega)
       rcases q with h|h|h|h
@@ -1861,7 +1874,7 @@ theorem coverBand77 (A : NativeAlphaData s p q R T)
   obtain ⟨M, wm, hb⟩ := rect32x77.cover77 f
   have pay := bound M wm
   unfold y z m
-  rcases hb with h | h | h | h | h | h | h | h | h
+  rcases hb with h | h | h | h | h | h | h | h | h | h
   . left;omega
   . right;left;omega
   . right;right;left;omega
@@ -1870,7 +1883,39 @@ theorem coverBand77 (A : NativeAlphaData s p q R T)
   . right;right;right;right;right;left;omega
   . right;right;right;right;right;right;left;omega
   . right;right;right;right;right;right;right;left;omega
+  . right;right;right;right;right;right;right;left;omega
   . right;right;right;right;right;right;right;right;omega
+theorem coverBand78 (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (J e : K[X]) (jn : J ≠ 0) (en : e ≠ 0)
+    (gd : A.secondG B = J ^ (2 ^ 5)) (ed : B.den = e ^ (2 ^ 5))
+    (num : 2 ^ 5 * J.natDegree = 524288 + B.den.natDegree)
+    (sites : Finset L) :
+    let U := alphaY (C A.eta) B.num B.den
+    let y : ℤ := (U.natDegree : ℤ)
+    let z : ℤ := (B.den.natDegree : ℤ)
+    let m : ℤ := Mass (A.secondG B) U sites
+    y<=16384 \/ 28672<=y \/ 64*m<=262144+17*y \/ (y=4*z+16384 /\ 1152*m<=7340032+173*y) \/ (23296<=y /\ 7*m<=49151+y) \/ (y=4*z+16384 /\ m+15360<=y) \/ (y=4*z+24576 /\ 9*m<=73727+y) \/ (y=4*z+8192 /\ y<=21504 /\ 24*m<=51000+9*y) \/ (y=4*z+8192 /\ 21505<=y /\ y<=23167 /\ 1408*m<=10260480+183*y) \/ (y=4*z+8192 /\ 23168<=y /\ 1152*m<=8241152+164*y) := by
+  intro U y z m
+  obtain ⟨S, a, f, dy, dz, bound⟩ := prepare A B 5 J e jn en gd ed num sites low5 high5 16384
+    (by decide) (udv emb low5 6 unQ.1 unQ.2) split5
+  change S.U.natDegree = U.natDegree at dy
+  change B.den.natDegree = 32 * S.e.natDegree at dz
+  change ∀ M : ℕ, Witness S M -> Mass (A.secondG B) U sites <= (M : ℤ) at bound
+  obtain ⟨M, wm, hb⟩ := rect32x77.cover77 f
+  have pay := bound M wm
+  unfold y z m
+  rcases hb with h | h | h | h | h | h | h | h | h | h
+  . left;omega
+  . right;left;omega
+  . right;right;left;omega
+  . right;right;right;left;omega
+  . right;right;right;right;left;omega
+  . right;right;right;right;right;left;omega
+  . right;right;right;right;right;right;left;omega
+  . right;right;right;right;right;right;right;left;omega
+  . right;right;right;right;right;right;right;right;left;omega
+  . right;right;right;right;right;right;right;right;right;omega
 section
 open ufC
 namespace rect32x77
@@ -2074,7 +2119,7 @@ theorem usJ (A:NativeAlphaData s p q R T)
    (Mass (A.secondG B) U sites):=by
  intro U
  have cap:=caps A B j J e jn en gd ed num sites
- refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,uA2h _ _ _,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,cap.level1024,cap.pow,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_ ⟩
+ refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,uA2h _ _ _,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,cap.level1024,cap.pow,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_ ⟩
  .intro hh
   have hp:j=5:=uoB _ 5 hh
   subst j
@@ -2961,6 +3006,21 @@ theorem usJ (A:NativeAlphaData s p q R T)
     have val:=bound _ w
     clear * - val dy dz h75
     omega
+ .intro hh
+  have hp:j=6:=uoB _ 6 hh
+  subst j
+  obtain ⟨S,a,f,dy,sep,dz,bound⟩:=urb A B 6 J e jn en gd ed num sites low6 high6 8192
+   (by decide) (udv emb low6 7 ujt.1 ujt.2) split6
+  change S.U.natDegree=U.natDegree at dy
+  change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
+  obtain ⟨M,w,h75⟩:=Frame.jointBoundC78 f
+  have val:=bound _ w
+  clear * - val dy dz h75
+  omega
+ .intro hh
+  have hp:j=5:=uoB _ 5 hh
+  subst j
+  exact coverBand78 A B J e jn en gd ed num sites
  .intro hh
   have hp:j=6:=uoB _ 6 hh
   subst j

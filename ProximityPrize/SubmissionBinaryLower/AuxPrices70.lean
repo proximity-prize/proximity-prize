@@ -5,16 +5,10 @@ set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option maxHeartbeats 6200000
 set_option maxRecDepth 6500
-theorem uDbN:SoloRules70 16 ⟨7115904,3557952,-3368640,1495120,1288880,-2784000,-463920,0,145859,0,0,412480,-1092444,571187,111186,103096,28201⟩:=by
+lemma uDbN:SoloRules70 16 ⟨7115904,3557952,-3368640,1495120,1288880,-2784000,-463920,0,145859,0,0,412480,-1092444,571187,111186,103096,28201⟩:=by
  constructor
  .intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨U,un,l,Q,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩,D,I,F,E,d,O,f,P,g,_,S,j,_,_,_,_,_,_,_,x⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  simp only[Zero,solo70] at cost
-  rcases cost with ⟨A,B,C,m⟩|⟨A,B,C,m,o⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B,C⟩|⟨A,B⟩
+  norm_num[ubJ] at lev;subst H;obtain ⟨⟨U,un,l,Q,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩,D,I,F,E,d,O,f,P,g,_,S,j,_,_,_,_,_,_,_,x⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz;simp only[Zero,solo70] at cost;rcases cost with ⟨A,B,C,m⟩|⟨A,B,C,m,o⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B,C⟩|⟨A,B⟩
   .clear*-D O d E I U Q erz A B C m;lia
   .clear*-D P O S x E f j U l B C m o;lia
   .clear*-D F g O d E I U Q erz A B;lia
@@ -38,13 +32,7 @@ theorem uDbN:SoloRules70 16 ⟨7115904,3557952,-3368640,1495120,1288880,-2784000
   .clear*-D F g P O S x E j l kwz A B C;lia
   .clear*-D F g P O E f I Q ez kwz A B;lia
  .intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨re,o,U,V,uv,s,uk,ur,ue,yn,ya,ay,j,rb⟩,R,C,O,K,n,N,D,E,F,_,P,S,_,_,_,_,g,_,_,C0⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  simp only[solo70] at cost
-  rcases ucN cost hp with ⟨B,I⟩|⟨B,I,J⟩|⟨B,I,J⟩|⟨B,I⟩
+  norm_num[ubJ] at lev;subst H;obtain ⟨⟨re,o,U,V,uv,s,uk,ur,ue,yn,ya,ay,j,rb⟩,R,C,O,K,n,N,D,E,F,_,P,S,_,_,_,_,g,_,_,C0⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf;simp only[solo70] at cost;rcases ucN cost hp with ⟨B,I⟩|⟨B,I,J⟩|⟨B,I,J⟩|⟨B,I⟩
   .rcases hf with A|A
    .clear*-R O F E N P C0 K D C S U hg I A;lia
    .clear*-R O F E N n K D C S o s hg B I A;lia
@@ -64,16 +52,10 @@ theorem uDbN:SoloRules70 16 ⟨7115904,3557952,-3368640,1495120,1288880,-2784000
    .clear*-R F E N P g K D C V her B I J A;lia
   .clear*-O F E N P K D C V j gr hw B I;lia
  .intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨s,un,n,S,uv,av,uk,ur,ue,yn,ya,ay,l,rb⟩,W,B,_,C,A0,F,E,I,_,_,d,f,L0,_,V0,W0,D0,_,E0,o⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v<=r:=by have :=h.q.hv;have :=V0;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  obtain O|O:=h.step hg
+  norm_num[ubJ] at lev;subst H;obtain ⟨⟨s,un,n,S,uv,av,uk,ur,ue,yn,ya,ay,l,rb⟩,W,B,_,C,A0,F,E,I,_,_,d,f,L0,_,V0,W0,D0,_,E0,o⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];have rv:2*v<=r:=by have:=h.q.hv;have:=V0;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost;obtain O|O:=h.step hg
   .specialize eqn O
-   simp only[solo70,ubL,ubM] at eqn
-   rcases eqn with ⟨Q,P⟩|⟨Q,P,U,j⟩|⟨Q,P,U,j⟩|⟨Q,P,U⟩
+   simp only[solo70,ubL,ubM] at eqn;rcases eqn with ⟨Q,P⟩|⟨Q,P,U,j⟩|⟨Q,P,U,j⟩|⟨Q,P,U⟩
    .rcases nu with A|A
     .clear*-W I F A0 D0 C E B f n hg hk hL hX Q P A;lia
     .clear*-W I F d o C E B f n hg hL hX Q P A;lia
@@ -113,11 +95,10 @@ theorem uDbN:SoloRules70 16 ⟨7115904,3557952,-3368640,1495120,1288880,-2784000
           .clear*-I vr K;lia
           .clear*-W I F C E B f hk O Q P U N G0 K;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   rcases nu with A|A
+   simp only[solo70,ubL,ubM] at y;rcases nu with A|A
    .clear*-I F A0 C E B f un av l hk hL lmu xmu O y A;lia
    .rcases h.bucket hg with R|⟨R,g⟩|⟨R,g⟩|⟨R,g⟩
-    .clear * - O R;omega
+    .clear*-O R;omega
     .rcases uca nuq with D|⟨D,x⟩
      .clear*-I F d o C E B S lmu xmu O y A g D;lia
      .obtain J|J:=step53 r 0
@@ -152,21 +133,9 @@ theorem uDbN:SoloRules70 16 ⟨7115904,3557952,-3368640,1495120,1288880,-2784000
           .clear*-I F C E B f l hk xmu y R D x K B0 m;lia
     .clear*-I F C E B s S l hk rv lmu xmu y A g;lia
  .intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
-  have Aa:=high.eq
-  have Ab:=high.w2
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨re,un,j,Q,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩,J,E,V,I,g,P,W,F,N,_,S,f,C0,_,_,_,O,_,_,_⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1<=w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with C|⟨C,l⟩|⟨C,l⟩|⟨C,l⟩
+  have Aa:=high.eq;have Ab:=high.w2;norm_num[ubJ] at lev;subst H;obtain ⟨⟨re,un,j,Q,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩,J,E,V,I,g,P,W,F,N,_,S,f,C0,_,_,_,O,_,_,_⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];have hg:=high.hi;have ie:=high.src;have hw:r+1<=w:=high.hw;obtain ⟨lm,la,lb⟩:=h.peak high;obtain ⟨rest,hb2,hb3,one,se⟩:=cost;rcases h.bucket hg with C|⟨C,l⟩|⟨C,l⟩|⟨C,l⟩
   .specialize one C
-   simp only[Main,solo70,ubL,ubM] at one
-   rcases one with ⟨A,B,D,o⟩|⟨A,B,D⟩|⟨A,B,D⟩|⟨A,B⟩|⟨A,B,D,o⟩|⟨A,B,D⟩|⟨A,B,D,_⟩|⟨A,B⟩
+   simp only[Main,solo70,ubL,ubM] at one;rcases one with ⟨A,B,D,o⟩|⟨A,B,D⟩|⟨A,B,D⟩|⟨A,B⟩|⟨A,B,D,o⟩|⟨A,B,D⟩|⟨A,B,D,_⟩|⟨A,B⟩
    .clear*-g S O C0 W hg hw Aa A;lia
    .clear*-g S O C0 W hg hw Aa A;lia
    .clear*-J N F g S O W E f j hg hw Aa A B D;lia
@@ -194,24 +163,15 @@ theorem uDbN:SoloRules70 16 ⟨7115904,3557952,-3368640,1495120,1288880,-2784000
      clear*-J V N F P S O I E Q lm Aa C A B;lia
     .clear*-J V N F P S O I E f j lm Aa C B ge8;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   clear*-V N F P S O I W E Q lm Aa C l y;lia
+   simp only[solo70,ubL,ubM] at y;clear*-V N F P S O I W E Q lm Aa C l y;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   clear*-V N F P S O I W E f j cm lm Aa C y;lia
+   simp only[solo70,ubL,ubM] at y;clear*-V N F P S O I W E f j cm lm Aa C y;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   clear*-V N F P S O I W E f j lm Aa C l y;lia
-theorem uDbO:SoloRules70 16 ⟨1484949120,774731456,-733509312,261316896,344888736,-606205632,-20892960,0,147444129,469936704,0,161997888,-345570684,84253788,23202330,0,21063447⟩:=by
+   simp only[solo70,ubL,ubM] at y;clear*-V N F P S O I W E f j lm Aa C l y;lia
+lemma uDbO:SoloRules70 16 ⟨1484949120,774731456,-733509312,261316896,344888736,-606205632,-20892960,0,147444129,469936704,0,161997888,-345570684,84253788,23202330,0,21063447⟩:=by
  constructor
  .intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨J,g,j,K,l,m,n,o,s,x,ya,ay,cm,rb⟩,D,N,I,E,S,F,U,W,O,_,d,P,_,_,_,_,_,_,_,f⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  simp only[Zero,solo70] at cost
-  rcases cost with ⟨A,B,C,Q⟩|⟨A,B,C,Q,V⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B,C⟩|⟨A,B⟩
+  norm_num[ubJ] at lev;subst H;obtain ⟨⟨J,g,j,K,l,m,n,o,s,x,ya,ay,cm,rb⟩,D,N,I,E,S,F,U,W,O,_,d,P,_,_,_,_,_,_,_,f⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz;simp only[Zero,solo70] at cost;rcases cost with ⟨A,B,C,Q⟩|⟨A,B,C,Q,V⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B,C⟩|⟨A,B⟩
   .clear*-J s D N E F P ezr erz A B Q;lia
   .clear*-J s D E F P ezr erz A B Q V;lia
   .clear*-g s D N I E F P ezr erz A B;lia
@@ -223,13 +183,7 @@ theorem uDbO:SoloRules70 16 ⟨1484949120,774731456,-733509312,261316896,3448887
   .clear*-l m D I E F U W P ez kwz ar A B C;lia
   .clear*-l D N I E F U W P ez erz kwz A B;lia
  .intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨m,W,S,U,n,d,o,s,x,yn,ya,ay,V,rb⟩,Q,D,K,E,f,F,N,O,I,g,P,R,_,_,_,_,j,_,_,l⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  simp only[solo70] at cost
-  rcases ucN cost hp with ⟨B,A⟩|⟨B,A,J⟩|⟨B,A,J⟩|⟨B,A⟩
+  norm_num[ubJ] at lev;subst H;obtain ⟨⟨m,W,S,U,n,d,o,s,x,yn,ya,ay,V,rb⟩,Q,D,K,E,f,F,N,O,I,g,P,R,_,_,_,_,j,_,_,l⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf;simp only[solo70] at cost;rcases ucN cost hp with ⟨B,A⟩|⟨B,A,J⟩|⟨B,A,J⟩|⟨B,A⟩
   .rcases hf with C|C
    .clear*-ie hg U V D K E F N P l her A C;lia
    .clear*-ie hg W d V D K E F N P R l her A C;lia
@@ -239,16 +193,10 @@ theorem uDbO:SoloRules70 16 ⟨1484949120,774731456,-733509312,261316896,3448887
   .clear*-ie n s V D E F N g R gr her B A J;lia
   .clear*-ie U n V D K E F N g R gr her B A;lia
  .intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨j,un,W,d,uv,av,uk,ur,ue,yn,ya,ay,l,rb⟩,N,C,_,D,x,J,E,U,_,_,Q,V,J0,_,A0,_,B0,_,_,n⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v<=r:=by have :=h.q.hv;have :=A0;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  obtain R|R:=h.step hg
+  norm_num[ubJ] at lev;subst H;obtain ⟨⟨j,un,W,d,uv,av,uk,ur,ue,yn,ya,ay,l,rb⟩,N,C,_,D,x,J,E,U,_,_,Q,V,J0,_,A0,_,B0,_,_,n⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];have rv:2*v<=r:=by have:=h.q.hv;have:=A0;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost;obtain R|R:=h.step hg
   .specialize eqn R
-   simp only[solo70,ubL,ubM] at eqn
-   rcases eqn with ⟨K,B⟩|⟨K,B,F,O⟩|⟨K,B,F,O⟩|⟨K,B,F⟩
+   simp only[solo70,ubL,ubM] at eqn;rcases eqn with ⟨K,B⟩|⟨K,B,F,O⟩|⟨K,B,F,O⟩|⟨K,B,F⟩
    .rcases nu with A|A
     .clear*-hk hg av ue N C D J E U V B0 rv lmu K B A;lia
     .clear*-hk hg uv ue N C D J E U V rv lmu K B A;lia
@@ -277,33 +225,19 @@ theorem uDbO:SoloRules70 16 ⟨1484949120,774731456,-733509312,261316896,3448887
          .clear*-hk ue N D J E V lmu R O A I S f o s;lia
    .clear*-hk ur ue N C D J E V A0 rv R K F;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   rcases nu with A|A
+   simp only[solo70,ubL,ubM] at y;rcases nu with A|A
    .clear*-hk hL av ue N C D J E U V B0 rv lmu R y A;lia
    .rcases h.bucket hg with P|⟨P,g⟩|⟨P,g⟩|⟨P,g⟩
-    .clear * - R P;omega
+    .clear*-R P;omega
     .clear*-hk hL uv ur ue C D J E V rv lmu R y A g;lia
     .rcases uca nuq with I|⟨I,C0⟩
      .clear*-hk uv ue C D J E U V rv lmu y A P g I;lia
      .clear*-hk ur ue C D J E V rv y A P g I C0;lia
     .clear*-hk uv ur ue l N C D J E V rv lmu y A g;lia
  .intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
-  have Aa:=high.eq
-  have Ab:=high.w2
-  have Ac:=high.w5
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨re,un,W,d,uv,n,uk,ur,ue,yn,ya,ay,cm,rb⟩,F,E,V,K,l,N,g,I,J,P0,U,P,A0,_,_,_,Q,_,_,_⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1<=w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with C|⟨C,m⟩|⟨C,m⟩|⟨C,m⟩
+  have Aa:=high.eq;have Ab:=high.w2;have Ac:=high.w5;norm_num[ubJ] at lev;subst H;obtain ⟨⟨re,un,W,d,uv,n,uk,ur,ue,yn,ya,ay,cm,rb⟩,F,E,V,K,l,N,g,I,J,P0,U,P,A0,_,_,_,Q,_,_,_⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];have hg:=high.hi;have ie:=high.src;have hw:r+1<=w:=high.hw;obtain ⟨lm,la,lb⟩:=h.peak high;obtain ⟨rest,hb2,hb3,one,se⟩:=cost;rcases h.bucket hg with C|⟨C,m⟩|⟨C,m⟩|⟨C,m⟩
   .specialize one C
-   simp only[Main,solo70,ubL,ubM] at one
-   rcases one with ⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D⟩|⟨A,B⟩|⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D,_⟩|⟨A,B⟩
+   simp only[Main,solo70,ubL,ubM] at one;rcases one with ⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D⟩|⟨A,B⟩|⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D,_⟩|⟨A,B⟩
    .clear*-d n ur cm E K N P0 P hg hw la A B x Aa;lia
    .clear*-d n ur cm E V K N P0 P Q hg la A D Aa;lia
    .clear*-d uv ur F E K N g P Q hg la A B D Aa;lia
@@ -341,24 +275,15 @@ theorem uDbO:SoloRules70 16 ⟨1484949120,774731456,-733509312,261316896,3448887
      clear*-d cm E V K N I Q la C A B Aa Ab Ac;lia
     .clear*-uv n cm E V K N I P hg la B ge8 Aa Ab Ac;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   clear*-d ur E V K N P0 P hw la C m y Aa Ab Ac;lia
+   simp only[solo70,ubL,ubM] at y;clear*-d ur E V K N P0 P hw la C m y Aa Ab Ac;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   clear*-uv ur cm E V K N I P Q hw la C y Aa Ab;lia
+   simp only[solo70,ubL,ubM] at y;clear*-uv ur cm E V K N I P Q hw la C y Aa Ab;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   clear*-d ur cm E V K N g P hw la m y Aa Ab Ac;lia
-theorem uTiny76:SoloRules70 16 ⟨11042778240,9240748160,-8749038912,3007137696,4223508000,-4374519456,-304092576,0,1884740445,6486560800,0,1959707712,-4084132236,1076994540,213287154,0,269248635⟩:=by
+   simp only[solo70,ubL,ubM] at y;clear*-d ur cm E V K N g P hw la m y Aa Ab Ac;lia
+lemma uTiny76:SoloRules70 16 ⟨11042778240,9240748160,-8749038912,3007137696,4223508000,-4374519456,-304092576,0,1884740445,6486560800,0,1959707712,-4084132236,1076994540,213287154,0,269248635⟩:=by
  constructor
  .intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨J,g,j,K,l,m,n,o,s,x,ya,ay,cm,rb⟩,D,N,I,E,S,F,U,W,O,_,d,P,_,_,_,_,_,_,_,f⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  simp only[Zero,solo70] at cost
-  rcases cost with ⟨A,B,C,Q⟩|⟨A,B,C,Q,V⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B,C⟩|⟨A,B⟩
+  norm_num[ubJ] at lev;subst H;obtain ⟨⟨J,g,j,K,l,m,n,o,s,x,ya,ay,cm,rb⟩,D,N,I,E,S,F,U,W,O,_,d,P,_,_,_,_,_,_,_,f⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz;simp only[Zero,solo70] at cost;rcases cost with ⟨A,B,C,Q⟩|⟨A,B,C,Q,V⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B,C⟩|⟨A,B⟩
   .clear*-K D N E F P ezr erz kwz A B Q;lia
   .clear*-s D E F U P ezr erz kwz A B Q V;lia
   .clear*-g o D N I E F P ezr erz A B;lia
@@ -370,13 +295,7 @@ theorem uTiny76:SoloRules70 16 ⟨11042778240,9240748160,-8749038912,3007137696,
   .clear*-l s x ya D I E F W P kz kwz ar A B C;lia
   .clear*-l x ya D N I E F U W P ez kwz ar A B;lia
  .intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨m,W,S,U,n,d,o,s,x,yn,ya,ay,V,rb⟩,Q,D,K,E,f,F,N,O,I,g,P,R,_,_,_,_,j,_,_,l⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  simp only[solo70] at cost
-  rcases ucN cost hp with ⟨B,A⟩|⟨B,A,J⟩|⟨B,A,J⟩|⟨B,A⟩
+  norm_num[ubJ] at lev;subst H;obtain ⟨⟨m,W,S,U,n,d,o,s,x,yn,ya,ay,V,rb⟩,Q,D,K,E,f,F,N,O,I,g,P,R,_,_,_,_,j,_,_,l⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf;simp only[solo70] at cost;rcases ucN cost hp with ⟨B,A⟩|⟨B,A,J⟩|⟨B,A,J⟩|⟨B,A⟩
   .rcases hf with C|C
    .clear*-ie hg n o V D K E F N R l her A C;lia
    .clear*-ie n d s V Q D K E F N g R her A C;lia
@@ -386,16 +305,10 @@ theorem uTiny76:SoloRules70 16 ⟨11042778240,9240748160,-8749038912,3007137696,
   .clear*-ie n s Q D E F N g R gr her B A J;lia
   .clear*-ie n s V D K E F N g R gr her B A;lia
  .intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨j,un,W,d,uv,av,uk,ur,ue,yn,ya,ay,l,rb⟩,N,C,_,D,x,J,E,U,_,_,Q,V,J0,_,A0,_,B0,_,_,n⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v<=r:=by have :=h.q.hv;have :=A0;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  obtain R|R:=h.step hg
+  norm_num[ubJ] at lev;subst H;obtain ⟨⟨j,un,W,d,uv,av,uk,ur,ue,yn,ya,ay,l,rb⟩,N,C,_,D,x,J,E,U,_,_,Q,V,J0,_,A0,_,B0,_,_,n⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];have rv:2*v<=r:=by have:=h.q.hv;have:=A0;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost;obtain R|R:=h.step hg
   .specialize eqn R
-   simp only[solo70,ubL,ubM] at eqn
-   rcases eqn with ⟨K,B⟩|⟨K,B,F,O⟩|⟨K,B,F,O⟩|⟨K,B,F⟩
+   simp only[solo70,ubL,ubM] at eqn;rcases eqn with ⟨K,B⟩|⟨K,B,F,O⟩|⟨K,B,F,O⟩|⟨K,B,F⟩
    .rcases nu with A|A
     .clear*-ie hk hg av ur N C D J E V B0 n lmu K B A;lia
     .clear*-ie hk hg uv ur N C D J E V rv lmu K B A;lia
@@ -424,33 +337,19 @@ theorem uTiny76:SoloRules70 16 ⟨11042778240,9240748160,-8749038912,3007137696,
          .clear*-hk ue N C D J E V lmu R O A I S f o;lia
    .clear*-ie hk ur N C D J E V n rv R K F;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   rcases nu with A|A
+   simp only[solo70,ubL,ubM] at y;rcases nu with A|A
    .clear*-ie hk hL av N C D J E V B0 n rv lmu R y A;lia
    .rcases h.bucket hg with P|⟨P,g⟩|⟨P,g⟩|⟨P,g⟩
-    .clear * - R P;omega
+    .clear*-R P;omega
     .clear*-ie hk hL uv uk C D J E V rv lmu R y A g;lia
     .rcases uca nuq with I|⟨I,C0⟩
      .clear*-ie hk hL d uv C D J E V lmu y A P g I;lia
      .clear*-ie hk ur C D J E V A0 rv y A P g I;lia
     .clear*-ie hk ur l N C D J E V A0 rv lmu y A g;lia
  .intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
-  have Aa:=high.eq
-  have Ab:=high.w2
-  have Ac:=high.w5
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨re,un,W,d,uv,n,uk,ur,ue,yn,ya,ay,cm,rb⟩,F,E,V,K,l,N,g,I,J,P0,U,P,A0,_,_,_,Q,_,_,_⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1<=w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with C|⟨C,m⟩|⟨C,m⟩|⟨C,m⟩
+  have Aa:=high.eq;have Ab:=high.w2;have Ac:=high.w5;norm_num[ubJ] at lev;subst H;obtain ⟨⟨re,un,W,d,uv,n,uk,ur,ue,yn,ya,ay,cm,rb⟩,F,E,V,K,l,N,g,I,J,P0,U,P,A0,_,_,_,Q,_,_,_⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];have hg:=high.hi;have ie:=high.src;have hw:r+1<=w:=high.hw;obtain ⟨lm,la,lb⟩:=h.peak high;obtain ⟨rest,hb2,hb3,one,se⟩:=cost;rcases h.bucket hg with C|⟨C,m⟩|⟨C,m⟩|⟨C,m⟩
   .specialize one C
-   simp only[Main,solo70,ubL,ubM] at one
-   rcases one with ⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D⟩|⟨A,B⟩|⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D,_⟩|⟨A,B⟩
+   simp only[Main,solo70,ubL,ubM] at one;rcases one with ⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D⟩|⟨A,B⟩|⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D,_⟩|⟨A,B⟩
    .clear*-n uk cm E N g P0 P Q hg la A B x Aa Ab;lia
    .clear*-d cm E V N g P0 A0 Q hg A D Aa Ab Ac;lia
    .clear*-n uk cm E N g P0 P A0 Q hg A B D Aa Ab;lia
@@ -488,26 +387,15 @@ theorem uTiny76:SoloRules70 16 ⟨11042778240,9240748160,-8749038912,3007137696,
      clear*-d cm E V K N P0 Q la C A B Aa Ab Ac;lia
     .clear*-d n cm E V K N P0 P hg la B ge8 Aa Ab Ac;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   clear*-uk ur E V N P0 P Q ie hw la C m y Aa Ab;lia
+   simp only[solo70,ubL,ubM] at y;clear*-uk ur E V N P0 P Q ie hw la C m y Aa Ab;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   clear*-d uk cm E V N P0 P Q hw la C y Aa Ab Ac;lia
+   simp only[solo70,ubL,ubM] at y;clear*-d uk cm E V N P0 P Q hw la C y Aa Ab Ac;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   clear*-n uk ur cm E V N P0 P Q hw la m y Aa Ab;lia
-theorem uBack76:SoloRules70 16 ⟨256817720062030930692864,256817720062030930692864,-268876989800139719330376,85551769481862637968756,134438494900069859665188,-44812831633356619888396,-12221681354551805424108,0,64163827111396978476567,7985375953258186829476,4544121977874756780000,61108406772759027120540,-122216813545518054241080,36665044063655416272324,3055420338637951356027,0,9166261015913854068081⟩:=by
+   simp only[solo70,ubL,ubM] at y;clear*-n uk ur cm E V N P0 P Q hw la m y Aa Ab;lia
+lemma uBack76:SoloRules70 16 ⟨0x36621dd305d1f802cb00,0x36621dd305d1f802cb00,-0x38efd9cf93e1784a4a48,0x121dc54daf0d8f005d74,0x1c77ece7c9f0bc252524,-0x97d4ef7edfae961b70c,-0x29689e686b8cb4931ec,0,0xd9653fa434a2b404617,0x1b0e35a61273c846ea4,0xf6565c4f164655bfe0,0xcf0b180a19bf86df99c,-0x19e163014337f0dbf338,0x7c39db3942a61db95c4,0xa5a279a1ae32d24c7b,0,0x1f0e76ce50a9876e571⟩:=by
  constructor
  .intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  have Aa:=h.pay.pos
-  have Ab:=h.pay.floor
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨J,g,j,K,l,m,n,o,s,x,ya,ay,cm,rb⟩,D,N,I,E,S,F,U,W,O,hE,d,P,hB,_,hR,_,hA,_,_,f⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  simp only[Zero,solo70] at cost
-  rcases cost with ⟨A,B,C,Q⟩|⟨A,B,C,Q,V⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B,C⟩|⟨A,B⟩
+  have Aa:=h.pay.pos;have Ab:=h.pay.floor;norm_num[ubJ] at lev;subst H;obtain ⟨⟨J,g,j,K,l,m,n,o,s,x,ya,ay,cm,rb⟩,D,N,I,E,S,F,U,W,O,hE,d,P,hB,_,hR,_,hA,_,_,f⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz;simp only[Zero,solo70] at cost;rcases cost with ⟨A,B,C,Q⟩|⟨A,B,C,Q,V⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B,C⟩|⟨A,B⟩
   .clear*-Aa g n hE hR U P Q F D B ezr N hB;lia
   .clear*-Aa g V n hE hR U P Q F D B ezr hB;lia
   .clear*-Aa K hE hR P I A F D B erz ezr N;lia
@@ -519,15 +407,7 @@ theorem uBack76:SoloRules70 16 ⟨256817720062030930692864,256817720062030930692
   .clear*-Aa g C l n W P I A F D B kwz;lia
   .clear*-Aa g l n W P I A F D B N kwz;lia
  .intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
-  have Ac:=h.pay.pos
-  have Ad:=h.pay.floor
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨m,W,S,U,n,d,o,s,x,yn,ya,ay,V,rb⟩,Q,D,K,E,f,F,N,O,I,g,P,R,hB,_,_,_,j,_,_,l⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  simp only[solo70] at cost
-  rcases ucN cost hp with ⟨B,A⟩|⟨B,A,J⟩|⟨B,A,J⟩|⟨B,A⟩
+  have Ac:=h.pay.pos;have Ad:=h.pay.floor;norm_num[ubJ] at lev;subst H;obtain ⟨⟨m,W,S,U,n,d,o,s,x,yn,ya,ay,V,rb⟩,Q,D,K,E,f,F,N,O,I,g,P,R,hB,_,_,_,j,_,_,l⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf;simp only[solo70] at cost;rcases ucN cost hp with ⟨B,A⟩|⟨B,A,J⟩|⟨B,A,J⟩|⟨B,A⟩
   .rcases hf with C|C
    .clear*-hg C Q K ie o Ac W U hw A O F D;lia
    .clear*-hg C Q j K R ie Ac S A O F D B N hB;lia
@@ -537,18 +417,10 @@ theorem uBack76:SoloRules70 16 ⟨256817720062030930692864,256817720062030930692
   .clear*-ie J Ac U V A O F D gr B N her hB;lia
   .clear*-K R ie Ac V S hw A O F D gr B her;lia
  .intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
-  have Ae:=h.pay.pos
-  have Af:=h.pay.floor
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨j,un,W,d,uv,av,uk,ur,ue,yn,ya,ay,l,rb⟩,N,C,_,D,x,J,E,U,_,_,Q,V,J0,_,A0,_,B0,_,_,n⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v<=r:=by have :=h.q.hv;have :=A0;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  obtain R|R:=h.step hg
+  have Ae:=h.pay.pos;have Af:=h.pay.floor;norm_num[ubJ] at lev;subst H;obtain ⟨⟨j,un,W,d,uv,av,uk,ur,ue,yn,ya,ay,l,rb⟩,N,C,_,D,x,J,E,U,_,_,Q,V,J0,_,A0,_,B0,_,_,n⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];have rv:2*v<=r:=by have:=h.q.hv;have:=A0;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost;obtain R|R:=h.step hg
   .specialize eqn R
-   simp only[solo70,ubL,ubM] at eqn
-   rcases eqn with ⟨K,B⟩|⟨K,B,F,O⟩|⟨K,B,F,O⟩|⟨K,B,F⟩
+   simp only[solo70,ubL,ubM] at eqn;rcases eqn with ⟨K,B⟩|⟨K,B,F,O⟩|⟨K,B,F,O⟩|⟨K,B,F⟩
    .rcases nu with A|A
     .clear*-hg K ie Ae hL B0 W U V A J B C hk N hs;lia
     .clear*-hg K ie Ae hL W U V A J B C hk N hs;lia
@@ -577,36 +449,19 @@ theorem uBack76:SoloRules70 16 ⟨256817720062030930692864,256817720062030930692
          .clear*-O f s S R Ae o V I J B hk N hs;lia
    .clear*-rv j K R ie Ae d J C hk N F hs;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   rcases nu with A|A
+   simp only[solo70,ubL,ubM] at y;rcases nu with A|A
    .clear*-j l R ie y Ae B0 W U V J A C hk lmu hs;lia
    .rcases h.bucket hg with P|⟨P,g⟩|⟨P,g⟩|⟨P,g⟩
-    .clear * - R P;omega
+    .clear*-R P;omega
     .clear*-j R ie y Ae W U V J A C hk g lmu hs;lia
     .rcases uca nuq with I|⟨I,C0⟩
      .clear*-I P l ie y Ae W U V J A C hk lmu hs;lia
      .clear*-I P rv j l ie y Ae d J A C hk hs;lia
     .clear*-j l ie y Ae W U V J A C hk g lmu hs;lia
  .intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
-  have Ag:=high.eq
-  have Ah:=h.pay.pos
-  have Ai:=h.pay.floor
-  have Aj:=high.w2
-  have Ak:=high.w5
-  have Al:=h.limit
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨re,un,W,d,uv,n,uk,ur,ue,yn,ya,ay,cm,rb⟩,F,E,V,K,l,N,g,I,J,P0,U,P,A0,_,_,_,Q,_,_,_⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1<=w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with C|⟨C,m⟩|⟨C,m⟩|⟨C,m⟩
+  have Ag:=high.eq;have Ah:=h.pay.pos;have Ai:=h.pay.floor;have Aj:=high.w2;have Ak:=high.w5;have Al:=h.limit;norm_num[ubJ] at lev;subst H;obtain ⟨⟨re,un,W,d,uv,n,uk,ur,ue,yn,ya,ay,cm,rb⟩,F,E,V,K,l,N,g,I,J,P0,U,P,A0,_,_,_,Q,_,_,_⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];have hg:=high.hi;have ie:=high.src;have hw:r+1<=w:=high.hw;obtain ⟨lm,la,lb⟩:=h.peak high;obtain ⟨rest,hb2,hb3,one,se⟩:=cost;rcases h.bucket hg with C|⟨C,m⟩|⟨C,m⟩|⟨C,m⟩
   .specialize one C
-   simp only[Main,solo70,ubL,ubM] at one
-   rcases one with ⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D⟩|⟨A,B⟩|⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D,_⟩|⟨A,B⟩
+   simp only[Main,solo70,ubL,ubM] at one;rcases one with ⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D⟩|⟨A,B⟩|⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D,_⟩|⟨A,B⟩
    .clear*-hg Q l U A0 hw A g Ag;lia
    .clear*-hg Q l U A0 hw A g Ag;lia
    .clear*-hg Q F l B d E A0 hw A D Ah g I Ag;lia
@@ -644,24 +499,15 @@ theorem uBack76:SoloRules70 16 ⟨256817720062030930692864,256817720062030930692
      clear*-F l Ai Aj B d V E A C N Ah I Ag;lia
     .clear*-P F l Ai Aj B ge8 W V E C N Ah I Ag;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   clear*-Q P l Aj m W V E A0 y C N Ah g I Ag;lia
+   simp only[solo70,ubL,ubM] at y;clear*-Q P l Aj m W V E A0 y C N Ah g I Ag;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   clear*-Q P l Aj W V E A0 y cm C N Ah g I Ag;lia
+   simp only[solo70,ubL,ubM] at y;clear*-Q P l Aj W V E A0 y cm C N Ah g I Ag;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   clear*-Q P l Aj m W V E A0 y C N Ah g I Ag;lia
-theorem uFit76:SoloRules70 16 ⟨144064,50304,-212352,53088,53088,-68928,-15840,0,21777,124800,0,18624,-46908,12444,2394,0,3111⟩:=by
+   simp only[solo70,ubL,ubM] at y;clear*-Q P l Aj m W V E A0 y C N Ah g I Ag;lia
+lemma uFit76:SoloRules70 16 ⟨144064,50304,-212352,53088,53088,-68928,-15840,0,21777,124800,0,18624,-46908,12444,2394,0,3111⟩:=by
  constructor
  .intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨J,g,j,K,l,m,n,o,s,x,ya,ay,cm,rb⟩,D,N,I,E,S,F,U,W,O,_,d,P,_,_,_,_,_,_,_,f⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  simp only[Zero,solo70] at cost
-  rcases cost with ⟨A,B,C,Q⟩|⟨A,B,C,Q,V⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B,C⟩|⟨A,B⟩
+  norm_num[ubJ] at lev;subst H;obtain ⟨⟨J,g,j,K,l,m,n,o,s,x,ya,ay,cm,rb⟩,D,N,I,E,S,F,U,W,O,_,d,P,_,_,_,_,_,_,_,f⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz;simp only[Zero,solo70] at cost;rcases cost with ⟨A,B,C,Q⟩|⟨A,B,C,Q,V⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B,C⟩|⟨A,B⟩
   .clear*-g D N E U P ezr erz A B Q;lia
   .clear*-g D E U P ezr erz A B Q V;lia
   .clear*-g m D N I E F d P erz ar A B;lia
@@ -673,14 +519,7 @@ theorem uFit76:SoloRules70 16 ⟨144064,50304,-212352,53088,53088,-68928,-15840,
   .clear*-l m D I E F W P ez kz kwz ar A B C;lia
   .clear*-l x ya D N I E U W P ez kz kwz ar A B;lia
  .intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
-  have Aa:=h.limit
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨m,W,S,U,n,d,o,s,x,yn,ya,ay,V,rb⟩,Q,D,K,E,f,F,N,O,I,g,P,R,_,_,_,_,j,_,_,l⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  simp only[solo70] at cost
-  rcases ucN cost hp with ⟨B,A⟩|⟨B,A,J⟩|⟨B,A,J⟩|⟨B,A⟩
+  have Aa:=h.limit;norm_num[ubJ] at lev;subst H;obtain ⟨⟨m,W,S,U,n,d,o,s,x,yn,ya,ay,V,rb⟩,Q,D,K,E,f,F,N,O,I,g,P,R,_,_,_,_,j,_,_,l⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf;simp only[solo70] at cost;rcases ucN cost hp with ⟨B,A⟩|⟨B,A,J⟩|⟨B,A,J⟩|⟨B,A⟩
   .rcases hf with C|C
    .clear*-W n Q D K E N g P R j l her A C Aa;lia
    .clear*-ie n Q D K E F N g R j her B A C Aa;lia
@@ -690,17 +529,10 @@ theorem uFit76:SoloRules70 16 ⟨144064,50304,-212352,53088,53088,-68928,-15840,
   .clear*-ie n Q D E F N g P R gr her B A J;lia
   .clear*-ie n V D K E F N g R j gr her B A Aa;lia
  .intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
-  have Ab:=h.limit
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨j,un,W,d,uv,av,uk,ur,ue,yn,ya,ay,l,rb⟩,N,C,_,D,x,J,E,U,_,_,Q,V,J0,_,A0,_,B0,_,_,n⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v<=r:=by have :=h.q.hv;have :=A0;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  obtain R|R:=h.step hg
+  have Ab:=h.limit;norm_num[ubJ] at lev;subst H;obtain ⟨⟨j,un,W,d,uv,av,uk,ur,ue,yn,ya,ay,l,rb⟩,N,C,_,D,x,J,E,U,_,_,Q,V,J0,_,A0,_,B0,_,_,n⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];have rv:2*v<=r:=by have:=h.q.hv;have:=A0;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost;obtain R|R:=h.step hg
   .specialize eqn R
-   simp only[solo70,ubL,ubM] at eqn
-   rcases eqn with ⟨K,B⟩|⟨K,B,F,O⟩|⟨K,B,F,O⟩|⟨K,B,F⟩
+   simp only[solo70,ubL,ubM] at eqn;rcases eqn with ⟨K,B⟩|⟨K,B,F,O⟩|⟨K,B,F,O⟩|⟨K,B,F⟩
    .rcases nu with A|A
     .clear*-ie hk hg av ur N C D J E V B0 rv lmu K B A;lia
     .clear*-ie hk hg uv av N C D J E V rv lmu K B A Ab;lia
@@ -729,34 +561,19 @@ theorem uFit76:SoloRules70 16 ⟨144064,50304,-212352,53088,53088,-68928,-15840,
          .clear*-hk N D E Q V lmu R O A I S f G0 o s;lia
    .clear*-ie hk ur N C D J E V n rv R K F;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   rcases nu with A|A
+   simp only[solo70,ubL,ubM] at y;rcases nu with A|A
    .clear*-ie hk hL av ur N C D J E V B0 rv lmu R y A;lia
    .rcases h.bucket hg with P|⟨P,g⟩|⟨P,g⟩|⟨P,g⟩
-    .clear * - R P;omega
+    .clear*-R P;omega
     .clear*-ie hk hL uv av C D J E V rv lmu R y A g Ab;lia
     .rcases uca nuq with I|⟨I,C0⟩
      .clear*-ie hk uv av C D J E V rv lmu y A P g I Ab;lia
      .clear*-ie hk ur C D J E V rv y A P g I C0;lia
     .clear*-ie hk uv av l N C D J E V rv lmu y A g Ab;lia
  .intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
-  have Ac:=high.eq
-  have Ad:=h.limit
-  have Ae:=high.w2
-  have Af:=high.w5
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨re,un,W,d,uv,n,uk,ur,ue,yn,ya,ay,cm,rb⟩,F,E,V,K,l,N,g,I,J,P0,U,P,A0,_,_,_,Q,_,_,_⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1<=w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with C|⟨C,m⟩|⟨C,m⟩|⟨C,m⟩
+  have Ac:=high.eq;have Ad:=h.limit;have Ae:=high.w2;have Af:=high.w5;norm_num[ubJ] at lev;subst H;obtain ⟨⟨re,un,W,d,uv,n,uk,ur,ue,yn,ya,ay,cm,rb⟩,F,E,V,K,l,N,g,I,J,P0,U,P,A0,_,_,_,Q,_,_,_⟩:=h.udq;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];have hg:=high.hi;have ie:=high.src;have hw:r+1<=w:=high.hw;obtain ⟨lm,la,lb⟩:=h.peak high;obtain ⟨rest,hb2,hb3,one,se⟩:=cost;rcases h.bucket hg with C|⟨C,m⟩|⟨C,m⟩|⟨C,m⟩
   .specialize one C
-   simp only[Main,solo70,ubL,ubM] at one
-   rcases one with ⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D⟩|⟨A,B⟩|⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D,_⟩|⟨A,B⟩
+   simp only[Main,solo70,ubL,ubM] at one;rcases one with ⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D⟩|⟨A,B⟩|⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D,_⟩|⟨A,B⟩
    .clear*-uv F E K P0 P Q hg ie hw la A B x Ac Ad;lia
    .clear*-uv cm E V K P0 P Q hg ie hw la A D Ac Ad;lia
    .clear*-d F E K N P0 Q hg ie la A B D Ac Ae;lia
@@ -794,12 +611,9 @@ theorem uFit76:SoloRules70 16 ⟨144064,50304,-212352,53088,53088,-68928,-15840,
      clear*-uv n cm E V K P0 P ie la C A B Ac Ae Af;lia
     .clear*-uv n cm E V K P0 P ie la C B ge8 Ac Ae Af;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   clear*-uv n E V K N P0 P ie la C m y Ac Af Ad;lia
+   simp only[solo70,ubL,ubM] at y;clear*-uv n E V K N P0 P ie la C m y Ac Af Ad;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   clear*-uv E V K N P0 P ie hw la C m y Ac Ae Ad;lia
+   simp only[solo70,ubL,ubM] at y;clear*-uv E V K N P0 P ie hw la C m y Ac Ae Ad;lia
   .have y:=rest (by omega)
-   simp only[solo70,ubL,ubM] at y
-   clear*-uv cm E V K g P0 P ie hw la m y Ac Ae Ad;lia
+   simp only[solo70,ubL,ubM] at y;clear*-uv cm E V K g P0 P ie hw la m y Ac Ae Ad;lia
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
