@@ -1,7 +1,9 @@
--- This file extends the segment checker of Sky002 with synchronized residual tests.
-import ProximityPrize.SubmissionLower.SkyRowBits
+import ProximityPrize.SubmissionLower.Sky031
+
 set_option linter.all false
 set_option Elab.async false
+
+-- This file extends the segment checker of Sky002 with synchronized residual tests.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1800000

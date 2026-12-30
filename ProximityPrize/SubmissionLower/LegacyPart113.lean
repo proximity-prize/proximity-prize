@@ -1,4 +1,3 @@
--- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart112
 import Mathlib.Algebra.Azumaya.Basic
 import Mathlib.Algebra.GCDMonoid.FinsetLemmas
@@ -8,8 +7,11 @@ import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.RingTheory.LocalProperties.Reduced
 import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 import Mathlib.Algebra.AffineMonoid.UniqueSums
+
 set_option linter.all false
 set_option Elab.async false
+
+-- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

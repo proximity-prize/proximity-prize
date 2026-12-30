@@ -1,6 +1,9 @@
-import ProximityPrize.SubmissionLower.RevisedPool
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.RevisedBases
+
 set_option linter.all false
+set_option Elab.async false
+
+section UnitRevisedCatalog
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
@@ -284,12 +287,12 @@ variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite
 theorem Fibre.slab_weighted72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (hz : On G s J Γ) (p : Packet72 G s t h) (ht : Tuning72 P h) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) (hw : w ≤ d) (hp : 1 ≤ d)
-    (hx : (((jetCeiling71 h):ℕ):ℚ)*d+122896*w ≤ x)
+    (hx : (((max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))):ℕ):ℚ)*d+122880*w ≤ x)
     (hspan : ∀ q, aeval (R:=Generic 1) (jet f (pick (d,w,0,w))) q ∈
       space (Generic 1) (jet f (pick (d,w,0,w))) (Quartz71.Census.Slice (d,w,0,w))) :
     reciprocal x * Γ.card ≤ ((d:ℚ)-w)*mixed J [axisU]+w*mixed J [frame 1 1] := by
   have hh : Chamber4 (d,w,0,w) := flat_chamber true hw
-  have hx' : (lamMode1 178334 (131071+h) (d,w,0,w):ℚ) ≤ max 18720360 x := by
+  have hx' : (lamMode1 178324 (131071+h) (d,w,0,w):ℚ) ≤ max 18720360 x := by
     apply (Koala7014.RevisedJet22J.lam_scale (s:=(d,w,0,w)) hw ht.low ht.high).trans
     apply max_le_max le_rfl
     simpa only [Nat.cast_add,Nat.cast_ofNat] using hx
@@ -299,7 +302,7 @@ theorem Fibre.slab_weighted72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconst
 theorem Fibre.value_weighted72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (hz : On G s J Γ) (p : Packet72 G s t h) (ht : Tuning72 P h) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) (hd' : 1 ≤ d)
-    (hx : (((jetCeiling71 h):ℕ):ℚ)*d ≤ x)
+    (hx : (((max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))):ℕ):ℚ)*d ≤ x)
     (hs : (minpoly (Generic 1) (f (MvPolynomial.X 0))).natDegree ≤ d+1) :
     reciprocal x * Γ.card ≤ d*mixed J [axisU] := by
   have hy : jet f (pick (d,0,0,0)) = ![f (MvPolynomial.X 0),0,0] := by simp [jet,pick]
@@ -315,8 +318,8 @@ theorem scalar_line72 (hp : J.IsPrime) (hd : dim J = 1) (hs : Nonconstant J 3)
   have h₂ := Nat.floor_le (by linarith only [h₀] : 0 ≤ D)
   apply via_line hp hd hs
   intro E _ _ _ _ _ f hf
-  have hx : (((jetCeiling71 h):ℕ):ℚ)*⌊D⌋₊ ≤ P.L*D := by
-    have h₃ : (jetCeiling71 h) ≤ P.L := by have := ht.jet;omega
+  have hx : (((max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))):ℕ):ℚ)*⌊D⌋₊ ≤ P.L*D := by
+    have h₃ : (max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))) ≤ P.L := by have := ht.jet;omega
     exact mul_le_mul (Nat.cast_le.mpr h₃) h₂ (Nat.cast_nonneg _) (Nat.cast_nonneg _)
   rw [hf.degree] at hD
   have h₄ := Nat.le_floor hD
@@ -446,7 +449,7 @@ variable {J : Ideal R} {τ E r : ℚ} {g : Decoders} {w : K} {t Γ : Finset K}
 variable {e : Dual.Entry} {c : Children N C i j}
 
 theorem Batch.panel (u : Batch c g w t E e) (s : Selection N G C E L f (Settlement.lane laneNo) i j)
-    (ok : Qualified p E height) (hh : h ≤ height) (lo : 1008 ≤ h) (hi : h ≤ 5464)
+    (ok : Qualified p E height) (hh : h ≤ height) (lo : 1049 ≤ h) (hi : h ≤ 5516)
     (pk : Packet72 g w t h) (fit : Fitted p i base E) (hM : 5411000 ≤ M)
     (hj : J ∈ u.nodes) (hd : c.dim J = 1) (ht : value 900000 < e.t) :
     Panel72 J p.sheet.law.phase g w (u.fibre J) := by
@@ -454,10 +457,9 @@ theorem Batch.panel (u : Batch c g w t E e) (s : Selection N G C E L f (Settleme
   rw [hd] at h₀
   have hp : Surface J := (h₀.resolve_left (by simp)).2
   obtain ⟨hf,hm,h₁,h₂,h₃⟩ := ok
-  have hjc := jetCeiling71_mono hh
   have tune : Tuning72 p.sheet.law.phase h := ⟨lo,hi,by omega,by omega,by omega⟩
   have frame := Sheets.frame hf
-  have he : i.hi ≤ 8420 := fit.1.symm.trans_le (hm.trans (by decide))
+  have he := fit.1.symm.trans_le hm
   have hz := u.time J hj
   obtain ⟨hH,hn⟩ := Sheets.sizes s c (u.some hj) hd hp he frame.slope ht hz
   have cart := Sheets.cartesian s c (u.some hj) hd hp he hM ht hz pk tune frame (u.subset J hj) (u.onCurve J hj)
@@ -802,7 +804,7 @@ theorem Regular.projection_limits (q : Regular N C i j g w Γ Δ cut)
 
 theorem Regular.parentItem (q : Regular N C i j g w Γ Δ cut)
     (s : Selection N G C E L f (Settlement.lane k) i j) (hp : P ∈ sponsors N C i Δ cut) (hn : P ≠ ⊥)
-    (ok : Qualified p E top) (hh : h ≤ top) (lo : 1008 ≤ h) (hi : h ≤ 5464)
+    (ok : Qualified p E top) (hh : h ≤ top) (lo : 1049 ≤ h) (hi : h ≤ 5516)
     (pk : Packet72 g w Γ h) (fit : Fitted p i base E) (hM : 5411000 ≤ M)
     (cz : Limits M k D)
     (a : ParentCase p (WithGrade (postedRow N C i D Δ cut P) v) P) :
@@ -915,3 +917,103 @@ theorem classified_groups (f : Catalog72) : Groups72 := by
 end Atlas71.Physical.Mixed.Numeric
 end
 end
+end UnitRevisedCatalog
+
+section UnitRevisedGates
+set_option autoImplicit false
+section
+set_option maxHeartbeats 3600000
+set_option maxRecDepth 28000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
+open Iris71.Dual (Family)
+open scoped Classical
+variable {P : Ideal R} {F : R} {d : ℕ}
+variable {E : ℚ} {D : Certificate.Interval.Terms E}
+
+theorem first_new (F : R) : firstProjection.rate F =
+    3/4*intrinsic F + planeB F*88024/(4*276800) := by
+  rw [Projection.rate,seed_wt]
+  change 3/4 * intrinsic F + (planeB F:ℚ)*88024 / (4*((276799:ℕ)+1:ℚ)) = _
+  norm_num
+
+theorem first_grows (F : R) : firstPane.rate F ≤ firstProjection.rate F := by
+  rw [first_new,first_eq]
+  apply add_le_add le_rfl
+  rw [show (planeB F:ℚ) / (4*Dual.B) = (planeB F:ℚ) * (1/(4*Dual.B)) by ring,
+    mul_div_assoc]
+  exact mul_le_mul_of_nonneg_left (by norm_num [Dual.B]) (Nat.cast_nonneg _)
+
+def Admissible72 (v : Family) (P : Ideal R) : Prop :=
+  match v with
+  | .full => Classified .full P
+  | .front => Classified .front P
+  | .weak => ∃ F d, PlaneLaw P F d ∧ 1 ≤ planeY F ∧ 5 ≤ planeX F ∧ 1 ≤ planeB F
+  | _ => True
+
+def Gates72 (D : Certificate.Interval.Terms E) : Prop :=
+  D.g.Y = weakTop ∧ D.h.Y = 3389035031273/1149396914400
+
+theorem Admissible72.directions {v : Family} (f : Admissible72 v P) (b : Gates72 D) :
+    (v.useG → baseProjection.Screen D.g P) ∧
+    (v.useH → firstProjection.lens.Screen D.h P) := by
+  have ha : D.h.Y ≤ halfTop := by rw [b.2];norm_num [halfTop]
+  cases v with
+  | full =>
+    change Classified .full P at f
+    rcases f with h|⟨F,d,q,h⟩
+    · contradiction
+    exact ⟨fun _ => ⟨F,d,q,b.1.le.trans (full_weak.trans h)⟩,
+      fun _ => ⟨F,d,q,(ha.trans (top_half (l:=firstPane) h)).trans (first_grows F)⟩⟩
+  | weak =>
+    obtain ⟨F,d,q,hy,hx,hb⟩ := f
+    have h : weakTop ≤ intrinsic F := by
+      rw [q.intrinsic_eq,weakTop,Dual.V]
+      have hu : (1:ℚ) ≤ planeY F := by exact_mod_cast hy
+      have hv : (5:ℚ) ≤ planeX F := by exact_mod_cast hx
+      linarith only [hu,hv]
+    refine ⟨fun _ => ⟨F,d,q,b.1.le.trans h⟩,fun _ => ⟨F,d,q,?_⟩⟩
+    change D.h.Y ≤ firstProjection.rate F
+    rw [first_new,b.2]
+    have hp : (1:ℚ) ≤ planeB F := by exact_mod_cast hb
+    unfold weakTop at h
+    linarith only [h,hp]
+  | front =>
+    change Classified .front P at f
+    rcases f with h|⟨F,d,q,h⟩
+    · contradiction
+    exact ⟨by simp [Family.useG],fun _ => ⟨F,d,q,(ha.trans h).trans (first_grows F)⟩⟩
+  | back => simp [Family.useH,Family.useG]
+  | base => simp [Family.useH,Family.useG]
+end Iris71.Geo
+
+namespace Atlas71.Physical.Mixed.Numeric
+open Iris71.Geo Iris71.Certificate
+open Atlas71.Multi Iris71 Iris71.Geo
+open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Section Iris71.Certificate.Corridor.Auction
+
+def Shape72 : Prop :=
+  ∀ {g w t h m N rows i j}, (s : Scene g w t h m N rows i j) →
+    ∀ cut, Assignment N ((panel h m).cost h*1000) (gateTime j) g w t cut →
+    let C := (panel h m).cost h*1000
+    let Δ := keepOnly N C i t cut
+    let plan := pricing72 h m s.high
+    ∀ P ∈ sponsors N C i Δ cut,
+      let r := postedRow N C i plan.terms Δ cut P
+      P ≠ ⊥ → OpenGroup (venue (band h m) i) r →
+      ∃ v : Dual.Family, let y := WithGrade r v
+        Admissible72 v P ∧ ParentCase (venue (band h m) i) y P ∧ CapsAt (venue (band h m) i) y
+
+theorem shaped (s : Shape72) : Catalog72 := by
+  intro g w t h m N rows i j b cut sel _ _ _ P hp _ hn ho
+  obtain ⟨v,hv,c,l⟩ := s b cut sel P hp hn ho
+  have good : Gates72 (pricing72 h m b.high).terms := (pricing72 h m b.high).gates
+  have pass := hv.directions good
+  exact ⟨v,pass.1,pass.2,c,l⟩
+
+end Atlas71.Physical.Mixed.Numeric
+end
+end
+end UnitRevisedGates

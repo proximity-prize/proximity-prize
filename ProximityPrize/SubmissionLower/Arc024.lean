@@ -1,7 +1,12 @@
--- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.Arc023
+import ProximityPrize.SubmissionLower.Arc022
+import ProximityPrize.SubmissionLower.Arc021
+
 set_option linter.all false
 set_option Elab.async false
+
+section UnitArc024
+-- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
+
 section
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -251,7 +256,7 @@ variable {J : Finset ι} {P : Polynomial k} {μ : ι → ℕ}
 def congruent (pin msg : ι → k) (μ : ι → ℕ) (H F : Form k) :=
   ∀ i,∃ G,lineX (pin i)^(μ i) ∣ tube (pin i) (msg i) (F-H*G)
 
-def limitAt (d L m e : ℕ) := m*178334-e*(L+178334-d)
+def limitAt (d L m e : ℕ) := m*178324-e*(L+178324-d)
 
 variable [CharP k 2130706433]
 
@@ -268,7 +273,7 @@ theorem read_congruent (hi : Function.Injective pin) (hp : P.natDegree ≤ d)
   rwa [map_sub,map_mul,hz,zero_mul,sub_zero] at hh
 
 theorem regular_vanish (hi : Function.Injective pin) (hp : P.natDegree ≤ d)
-    (hits : ∀ i ∈ J,P.eval (pin i) = msg i) (hc : J.card=178334)
+    (hits : ∀ i ∈ J,P.eval (pin i) = msg i) (hc : J.card=178324)
     (hh : ∀ i,Precision (pin i) (msg i) H (μ i))
     (hF : congruent pin msg (fun i => m-e*μ i) H F)
     (hz : eval (state P) H = 0) (hs : eval (state P) (pderiv 3 H) ≠ 0)
@@ -277,7 +282,7 @@ theorem regular_vanish (hi : Function.Injective pin) (hp : P.natDegree ≤ d)
   have he := regular_sum hi hp hits hh hs
   rw [hc] at he
   have hw := Nat.mul_le_mul_left e
-    (show ∑ i ∈ J,μ i ≤ altitude d H+178334-d by omega)
+    (show ∑ i ∈ J,μ i ≤ altitude d H+178324-d by omega)
   have hx := sum_shortfall J μ e m
   rw [hc] at hx
   apply read_congruent hi hp hits hF hz
@@ -614,7 +619,7 @@ theorem archive_surplus (hh : Raw.Atom R H) (hD : 0<D.natDegree)
   have h₅ := reserve_bound hM hh hf hc (131071+h) (n+h*a)
   have h₆ := archive_rank hh hD hM.size hM.width hp pin msg (fun i => m-e*μ i)
     (131071+h) (n+h*a)
-  exact paid (l+1) a n L h δ c _ _ _ _ _ _ (sizeBox a w) (sizeBox (a-b) (w-u))
+  exact Aster71.Banner.paid (l+1) a n L h δ c _ _ _ _ _ _ (sizeBox a w) (sizeBox (a-b) (w-u))
     (degBox a w) (degBox (a-b) (w-u)) (derBox a w) (derBox (a-b) (w-u))
     (poleBox a w) (poleBox (a-b) (w-u)) h₁ h₂ h₃ h₄ h₅ h₆ hg
 
@@ -1393,3 +1398,2056 @@ end
 end
 
 end
+end UnitArc024
+
+section UnitSpireTop
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 20000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Spire
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census Contact
+open scoped Classical
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+structure Slot where
+  a : ℕ
+  b : ℕ
+  c : ℕ
+  deriving DecidableEq
+
+def Slot.load (s : Slot) := s.a + 2*s.b + 3*s.c
+def Slot.size (s : Slot) := s.a+s.b+s.c
+def triplet (x : Shape) : Slot := ⟨x 1,x 2,x 3⟩
+def triple (u : ℕ) := ((range (u+1)) ×ˢ (range (u/2+1)) ×ˢ (range (u/3+1)))
+def bins (u : ℕ) := ((triple u).image fun t => Slot.mk t.1 t.2.1 t.2.2).filter (fun s => s.load ≤ u)
+
+variable {j₀ z₀ : Slot}
+
+theorem mem_bins : j₀ ∈ bins u ↔ j₀.load ≤ u := by
+  refine ⟨fun h => (mem_filter.mp h).2,fun h => mem_filter.mpr ⟨?_,h⟩⟩
+  apply mem_image.mpr
+  refine ⟨(j₀.a,j₀.b,j₀.c),?_,rfl⟩
+  simp only [triple,mem_product,mem_range]
+  unfold Slot.load at h
+  omega
+
+theorem triplet_load (x : Shape) : (triplet x).load = ord x := (ord_eq x).symm
+theorem triplet_degree (x : Shape) : (triplet x).size+x 0 = x.degree := by
+  rw [deg_eq]
+  simp only [Slot.size,triplet]
+  omega
+
+abbrev Curve (k : Type) [Field k] := Polynomial (Polynomial k)
+def pencil (F : Form k) (s : Slot) : Curve k :=
+  ∑ x ∈ F.support,if triplet x = s then Polynomial.monomial (x 0) (F.coeff x) else 0
+
+theorem pencil_coeff (F : Form k) (x : Shape) :
+    (pencil F (triplet x)).coeff (x 0) = F.coeff x := by
+  rw [pencil,Polynomial.finsetSum_coeff]
+  have h (y : Shape) : (if triplet y = triplet x then Polynomial.monomial (y 0) (F.coeff y)
+      else (0 : Curve k)).coeff (x 0) = if y = x then F.coeff y else 0 := by
+    by_cases h : y=x
+    · simp [h]
+    rw [if_neg h]
+    split
+    next ht =>
+      have hn : y 0 ≠ x 0 := by
+        intro he
+        simp only [triplet,Slot.mk.injEq] at ht
+        exact h (Finsupp.ext fun i => by fin_cases i <;> first | exact he | exact ht.1 | exact ht.2.1 | exact ht.2.2)
+      simp [Polynomial.coeff_monomial,hn]
+    simp
+  simp_rw [h]
+  rw [sum_ite_eq']
+  split
+  · rfl
+  next hx => exact (not_not.mp (mt mem_support_iff.mpr hx)).symm
+
+theorem pencil_ne (hx : x ∈ F.support) : pencil F (triplet x) ≠ 0 := by
+  intro h
+  have he := pencil_coeff F x
+  rw [h,Polynomial.coeff_zero] at he
+  exact mem_support_iff.mp hx he.symm
+
+def recorded (j₀ : Slot) (i : ℕ) : Shape :=
+  Finsupp.equivFunOnFinite.symm ![i,j₀.a,j₀.b,j₀.c]
+
+theorem record_triplet (j₀ : Slot) (i : ℕ) : triplet (recorded j₀ i)=j₀ := rfl
+theorem record_zero (j₀ : Slot) (i : ℕ) : recorded j₀ i 0 = i := rfl
+
+theorem pencil_read (F : Form k) (j₀ : Slot) (i : ℕ) :
+    (pencil F j₀).coeff i = F.coeff (recorded j₀ i) :=
+  pencil_coeff F (recorded j₀ i)
+
+theorem pencil_height (F : Form k) (j₀ : Slot) (d : ℕ) {i : ℕ}
+    (hi : i ∈ (pencil F j₀).support) :
+    ((pencil F j₀).coeff i).natDegree + d * (i+j₀.size) ≤ altitude d F := by
+  rw [Polynomial.mem_support_iff,pencil_read] at hi
+  have h := Raw.ceiling d F _ (mem_support_iff.mpr hi)
+  have ht := triplet_degree (recorded j₀ i)
+  rw [record_triplet,record_zero,Nat.add_comm] at ht
+  rw [pencil_read,ht]
+  exact h
+
+theorem pencil_expand {A : Type} [CommRing A] [Algebra (Polynomial k) A] (ys : Coord → A)
+    (hu : Raw.index F ≤ u) :
+    MvPolynomial.aeval ys F = ∑ s ∈ bins u,Polynomial.aeval (ys 0) (pencil F s) *
+      (ys 1 ^ s.a * ys 2 ^ s.b * ys 3 ^ s.c) := by
+  conv => lhs;arg 2;rw [F.as_sum]
+  simp only [pencil,map_sum,sum_mul]
+  rw [Finset.sum_comm (s:=bins u)]
+  refine sum_congr rfl fun x hx => ?_
+  have hi : triplet x ∈ bins u := mem_bins.mpr ((triplet_load x).le.trans
+    ((Finset.le_sup (f:=ord) hx).trans hu))
+  rw [sum_eq_single_of_mem _ hi,if_pos rfl,Polynomial.aeval_monomial,aeval_monomial,Finsupp.prod_fintype,
+    Fin.prod_univ_four]
+  · simp only [triplet]
+    ring
+  · exact fun _ => pow_zero _
+  intro y _ h
+  rw [if_neg (Ne.symm h),map_zero,zero_mul]
+
+end Aster71.Spire
+end
+end UnitSpireTop
+
+section UnitSpireMatrix
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 20000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Spire
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census Contact
+open scoped Classical
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+variable {A : Type} [CommRing A] {j₀ z₀ : Slot}
+abbrev Window (A : Type) [CommRing A] := MvPolynomial (Fin 3) A
+local notation "Z₀" => MvPolynomial.X (R:=A) (σ:=Fin 3) 0
+local notation "Z₁" => MvPolynomial.X (R:=A) (σ:=Fin 3) 1
+local notation "Z₂" => MvPolynomial.X (R:=A) (σ:=Fin 3) 2
+
+def addr (s : Slot) : Fin 3 →₀ ℕ :=
+  Finsupp.single 0 s.a + Finsupp.single 1 s.b + Finsupp.single 2 s.c
+
+theorem addr_inj : Function.Injective addr := by
+  rintro ⟨a,b,c⟩ ⟨i,j,k⟩ h
+  have ha := DFunLike.congr_fun h (0 : Fin 3)
+  have hb := DFunLike.congr_fun h (1 : Fin 3)
+  have hc := DFunLike.congr_fun h (2 : Fin 3)
+  simp [addr,Finsupp.single_apply] at ha hb hc
+  exact Slot.mk.injEq .. |>.mpr ⟨ha,hb,hc⟩
+
+def row (x : A) (s : Slot) : Window A :=
+  (C x * Z₀ + 1)^s.a * (C x * Z₁ + Z₀)^s.b * (C x * Z₂ + Z₁)^s.c
+
+def entry (s h : Slot) :=
+  ∑ i ∈ range (s.a+1),∑ j ∈ range (s.b+1),∑ l ∈ range (s.c+1),
+    if Slot.mk (i+(s.b-j)) (j+(s.c-l)) l = h then
+      s.a.choose i*s.b.choose j*s.c.choose l else 0
+
+theorem display (x : A) (s : Slot) (i j l : ℕ) :
+    ((C x*Z₀)^i * 1^(s.a-i) * (s.a.choose i : Window A)) *
+    ((C x*Z₁)^j * Z₀^(s.b-j) * (s.b.choose j : Window A)) *
+    ((C x*Z₂)^l * Z₁^(s.c-l) * (s.c.choose l : Window A)) =
+    monomial (addr ⟨i+(s.b-j),j+(s.c-l),l⟩)
+       (x^(i+j+l) * ((s.a.choose i*s.b.choose j*s.c.choose l : ℕ) : A)) := by
+  have he (a b c : ℕ) (u : A) : monomial (addr ⟨a,b,c⟩) u =
+      C u * (Z₀ ^ a * Z₁ ^ b * Z₂ ^ c) := by
+    simp only [MvPolynomial.X_pow_eq_monomial,monomial_mul,C_mul_monomial,mul_one,addr]
+  rw [he]
+  simp only [Nat.cast_mul,map_mul,map_pow,C_eq_natCast,pow_add,mul_pow,one_pow]
+  ring
+
+theorem row_entry (x : A) (s h : Slot) :
+    x^(s.b+2*s.c) * (row x s).coeff (addr h) = x^h.load * (entry s h : A) := by
+  unfold row entry
+  conv => lhs;rhs;arg 1;rw [mul_assoc]
+  simp only [add_pow,sum_mul]
+  simp only [mul_sum,coeff_sum,Nat.cast_sum]
+  refine sum_congr rfl fun i hi => sum_congr rfl fun j hj => sum_congr rfl fun l hl => ?_
+  rw [←mul_assoc,display,coeff_monomial]
+  simp only [addr_inj.eq_iff]
+  split
+  next hh =>
+    rw [←mul_assoc,←pow_add,←hh]
+    have he : s.b+2*s.c+(i+j+l) = (Slot.mk (i+(s.b-j)) (j+(s.c-l)) l).load := by
+      simp only [mem_range] at hj hl
+      unfold Slot.load
+      dsimp
+      omega
+    rw [he]
+  simp
+
+end Aster71.Spire
+end
+end UnitSpireMatrix
+
+section UnitSpireWindow
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 20000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Spire
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census Contact
+open scoped Classical
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {j₀ z₀ : Slot}
+local notation "WC" => MvPolynomial.C (σ:=Fin 3) (R:=Curve k)
+local notation "Z₀" => MvPolynomial.X (R:=Curve k) (σ:=Fin 3) 0
+local notation "Z₁" => MvPolynomial.X (R:=Curve k) (σ:=Fin 3) 1
+local notation "Z₂" => MvPolynomial.X (R:=Curve k) (σ:=Fin 3) 2
+local notation "Z" => Polynomial.X (R:=Polynomial k)
+
+def pole (α : k) : Curve k := Polynomial.C (localX α)
+def centre (α β : k) : Curve k :=
+  Polynomial.C (Polynomial.C β) + pole α * Z
+
+def splice (α : k) : Coord → Window (Curve k) :=
+  ![WC Z * (WC (pole α) * Z₀ + 1), -(WC Z * (WC (pole α) * Z₁ + Z₀)),
+    WC Z * (WC (pole α) * Z₂ + Z₁), -(WC Z * Z₂)]
+
+def shifts (α β : k) : Coord → Window (Curve k) :=
+  ![WC (centre α β),WC Z * (WC (pole α) * Z₀ + 1),WC (Z*2) * (WC (pole α) * Z₁ + Z₀),
+    WC (Z*6) * (WC (pole α) * Z₂ + Z₁)]
+
+theorem splice_at (α β : k) (F : Form k) :
+    MvPolynomial.aeval (splice α) (tube α β F) = MvPolynomial.aeval (shifts α β) F := by
+  suffices (MvPolynomial.aeval (splice α)).comp (tube α β) = MvPolynomial.aeval (shifts α β) by
+    exact DFunLike.congr_fun this F
+  apply MvPolynomial.algHom_ext
+  intro i
+  rw [AlgHom.comp_apply,tube_X,aeval_X]
+  fin_cases i <;>
+    simp [splice,shifts,lead,lineX,centre,pole,MvPolynomial.algebraMap_apply,
+      Polynomial.algebraMap_apply,map_ofNat] <;> ring
+
+def slide (α β : k) (f : Curve k) : Curve k := Polynomial.aeval (centre α β) f
+def strand (α β : k) (F : Form k) (s : Slot) : Curve k :=
+  slide α β (pencil F s) * (Z^s.size * 2^s.b * 6^s.c)
+
+theorem aeval_slide (α β : k) (f : Curve k) :
+    Polynomial.aeval (WC (centre α β)) f = WC (slide α β f) := by
+  induction f using Polynomial.induction_on' with
+  | add f g hf hg =>
+    unfold slide at *
+    rw [map_add,map_add,map_add,hf,hg]
+  | monomial n a =>
+    rw [slide,Polynomial.aeval_monomial,Polynomial.aeval_monomial,map_mul,map_pow]
+    rfl
+
+theorem shifts_expand (α β : k) (hu : Raw.index F ≤ u) :
+    MvPolynomial.aeval (shifts α β) F =
+      ∑ s ∈ bins u, WC (strand α β F s) * row (pole α) s := by
+  rw [pencil_expand _ hu]
+  refine sum_congr rfl fun s _ => ?_
+  dsimp [shifts]
+  rw [aeval_slide]
+  unfold strand row Slot.size
+  simp only [map_mul,map_pow,map_ofNat,pow_add,mul_pow]
+  ring
+
+
+def balance (α β : k) (F : Form k) (u : ℕ) (s : Slot) :=
+  pole α^(u-s.load+s.size) * strand α β F s
+
+theorem single_row (α β : k) (F : Form k) (h : Slot) (hs : j₀.load ≤ u) :
+    pole α ^ u * (WC (strand α β F j₀) * row (pole α) j₀).coeff (addr h) =
+    pole α ^ h.load * (balance α β F u j₀ * (entry j₀ h : Curve k)) := by
+  rw [coeff_C_mul,balance]
+  have he : u-j₀.load+j₀.size+(j₀.b+2*j₀.c)=u := by
+    unfold Slot.load Slot.size at *
+    omega
+  calc
+    _ = pole α^(u-j₀.load+j₀.size) * strand α β F j₀ *
+          (pole α^(j₀.b+2*j₀.c)*(row (pole α) j₀).coeff (addr h)) := by
+      conv => lhs;lhs;arg 2;rw [←he]
+      rw [pow_add]
+      ring
+    _ = _ := by rw [row_entry];ring
+
+theorem row_dvd (hu : Raw.index F ≤ u) (hf : lineX α ^ m ∣ tube α β F) (h : Slot) :
+    pole α ^ (m+u) ∣ pole α ^ h.load *
+      ∑ s ∈ bins u,balance α β F u s * (entry s h : Curve k) := by
+  have hp := map_dvd (MvPolynomial.aeval (splice α)) hf
+  rw [splice_at,lineX,map_pow,aeval_C] at hp
+  change (WC (pole α)) ^ m ∣ MvPolynomial.aeval (shifts α β) F at hp
+  rw [←map_pow,C_dvd_iff_dvd_coeff,shifts_expand α β hu] at hp
+  have he := mul_dvd_mul (dvd_refl (pole α^u)) (hp (addr h))
+  rw [←pow_add,Nat.add_comm u,coeff_sum,mul_sum] at he
+  rw [mul_sum]
+  convert he using 1
+  exact sum_congr rfl fun s hs => (single_row α β F h (mem_bins.mp hs)).symm
+
+def localCoeff (β : k) (f : Curve k) (i : ℕ) :=
+  (Polynomial.taylor (Polynomial.C β) f).coeff i
+
+theorem slide_coeff (α β : k) (f : Curve k) (i : ℕ) :
+    (slide α β f).coeff i = localCoeff β f i * localX α^i := by
+  rw [localCoeff,←Polynomial.comp_C_mul_X_coeff,Polynomial.taylor_apply,Polynomial.comp_assoc,
+    Polynomial.add_comp,Polynomial.X_comp,Polynomial.C_comp,add_comm]
+  rfl
+
+def part (F : Form k) (β : k) (n : ℕ) (s : Slot) : Polynomial k :=
+  if s.size ≤ n then
+    localCoeff β (pencil F s) (n-s.size) * 2^s.b * 6^s.c
+  else 0
+
+def level (F : Form k) (α β : k) (u n : ℕ) (s : Slot) :=
+  localX α^(u-s.load) * part F β n s
+
+theorem balance_coeff (α β : k) (F : Form k) (u n : ℕ) (s : Slot) :
+    (balance α β F u s).coeff n = localX α^n * level F α β u n s := by
+  have he : balance α β F u s =
+      Polynomial.C (localX α ^ (u-s.load+s.size)*2^s.b*6^s.c) *
+        (slide α β (pencil F s)*Z^s.size) := by
+    unfold balance strand pole
+    simp only [map_mul,map_pow,map_ofNat]
+    ring
+  rw [he,Polynomial.coeff_C_mul,Polynomial.coeff_mul_X_pow',level,part]
+  split
+  next hs =>
+    rw [slide_coeff,pow_add]
+    have hn : localX α ^ s.size * localX α ^ (n-s.size) = localX α^n :=
+      by rw [←pow_add,Nat.add_sub_of_le hs]
+    linear_combination localX α^(u-s.load)*localCoeff β (pencil F s) (n-s.size)*2^s.b*6^s.c*hn
+  simp
+
+end Aster71.Spire
+end
+end UnitSpireWindow
+
+section UnitSpireDual
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 20000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Spire
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census Contact
+open scoped Classical
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {j₀ z₀ : Slot}
+
+def bill (F : Form k) (α β : k) (u n : ℕ) (h : Slot) :=
+  ∑ s ∈ bins u,level F α β u n s * (entry s h : Polynomial k)
+
+theorem level_dvd (hu : Raw.index F ≤ u) (hf : lineX α ^ m ∣ tube α β F)
+    (h : Slot) (hi : h.load+n+i < m+u) :
+    localX α ^ (i+1) ∣ bill F α β u n h := by
+  have hd := row_dvd hu hf h
+  rw [pole,←map_pow,←map_pow,Polynomial.C_dvd_iff_dvd_coeff] at hd
+  specialize hd n
+  rw [Polynomial.coeff_C_mul,Polynomial.finsetSum_coeff] at hd
+  simp_rw [Polynomial.coeff_mul_natCast,balance_coeff,mul_assoc] at hd
+  rw [←mul_sum,←mul_assoc,←pow_add] at hd
+  have he := (pow_dvd_pow (localX α) (by omega : h.load+n+(i+1)≤m+u)).trans hd
+  rw [pow_add _ (h.load+n) (i+1)] at he
+  exact (mul_dvd_mul_iff_left (pow_ne_zero _ (Polynomial.X_sub_C_ne_zero α))).mp he
+
+abbrev Test := List (Slot × ℤ)
+def applyTo (s : Slot) : Test → ℤ
+  | [] => 0
+  | (x,v)::t => (entry s x : ℤ)*v+applyTo s t
+
+def Narrow (u v i : ℕ) (y : Slot) (t : Test) :=
+  (∀ p ∈ t, p.1.load ≤ v) ∧
+  ∀ s ∈ bins u, u ≤ s.load+i → applyTo s t = if s=y then 1 else 0
+
+instance (u v i : ℕ) (y : Slot) (t : Test) : Decidable (Narrow u v i y t) := by
+  unfold Narrow
+  infer_instance
+
+theorem blended (hu : Raw.index F ≤ u) (hf : lineX α ^ m ∣ tube α β F)
+    (t : Test) (ht : ∀ p ∈ t,p.1.load ≤ v) (hi : v+n+i < m+u) :
+    localX α ^ (i+1) ∣ ∑ s ∈ bins u,level F α β u n s * (applyTo s t : Polynomial k) := by
+  induction t with
+  | nil => simp [applyTo]
+  | cons p t ih =>
+    obtain ⟨x,v₀⟩ := p
+    have hl : x.load ≤ v := ht _ List.mem_cons_self
+    have hb := level_dvd hu hf x (n:=n) (i:=i) (by omega)
+    simp only [applyTo,Int.cast_add,Int.cast_mul,Int.cast_natCast,mul_add,←mul_assoc,
+      sum_add_distrib,←sum_mul]
+    exact dvd_add (dvd_mul_of_dvd_left hb _) (ih (fun _ hp => ht _ (List.mem_cons_of_mem _ hp)))
+
+theorem extract (hu : Raw.index F ≤ u) (hf : lineX α ^ m ∣ tube α β F)
+    {t : Test} (ht : Narrow u v i j₀ t) (hj : j₀.load=u) (hi : v+n+i < m+u) :
+    localX α ^ (i+1) ∣ part F β n j₀ := by
+  have hb := blended hu hf t ht.1 hi
+  have hm : j₀ ∈ bins u := mem_bins.mpr hj.le
+  let f := fun s => level F α β u n s * (applyTo s t : Polynomial k)
+  change localX α ^ (i+1) ∣ ∑ s ∈ bins u,f s at hb
+  rw [←add_sum_erase _ _ hm] at hb
+  have hd : localX α ^ (i+1) ∣ ∑ s ∈ (bins u).erase j₀,f s := by
+    refine Finset.dvd_sum fun s hs => ?_
+    obtain ⟨hne,hs⟩ := mem_erase.mp hs
+    by_cases hr : u ≤ s.load+i
+    · simp [f,ht.2 _ hs hr,hne]
+    exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (pow_dvd_pow _ (by omega : i+1≤u-s.load)) _) _
+  have hx := (dvd_add_left hd).mp hb
+  simpa only [f,ht.2 _ hm (by omega),if_true,level,hj,tsub_self,pow_zero,one_mul,
+    Int.cast_one,mul_one] using hx
+
+
+theorem picked_eq {s h : Slot} {i j l : ℕ} (h₁ : i≤s.a) (h₂ : j≤s.b) (h₃ : l≤s.c)
+    (hu : s.load≤h.load) (he : Slot.mk (i+(s.b-j)) (j+(s.c-l)) l = h) :
+    i=s.a ∧ j=s.b ∧ l=s.c ∧ h=s := by
+  subst h
+  simp only [Slot.load] at hu
+  have ha : i=s.a := by omega
+  have hb : j=s.b := by omega
+  have hc : l=s.c := by omega
+  simp [ha,hb,hc]
+
+theorem entry_diag {s h : Slot} (hu : s.load≤h.load) :
+    entry s h = if s=h then 1 else 0 := by
+  unfold entry
+  have hz (i) (hi : i ∈ range (s.a+1)) (j) (hj : j ∈ range (s.b+1))
+      (l) (hl : l ∈ range (s.c+1)) :
+      (if Slot.mk (i+(s.b-j)) (j+(s.c-l)) l=h then s.a.choose i*s.b.choose j*s.c.choose l else 0) =
+      if i=s.a then if j=s.b then if l=s.c then if s=h then 1 else 0 else 0 else 0 else 0 := by
+    simp only [mem_range] at hi hj hl
+    split
+    next he =>
+      obtain ⟨rfl,rfl,rfl,rfl⟩ := picked_eq (by omega) (by omega) (by omega) hu he
+      simp
+    next he =>
+      split_ifs <;> first | rfl | (subst_vars; simp at he)
+  trans ∑ i ∈ range (s.a+1),∑ j ∈ range (s.b+1),∑ l ∈ range (s.c+1),
+      if i=s.a then if j=s.b then if l=s.c then if s=h then 1 else 0 else 0 else 0 else 0
+  · exact sum_congr rfl fun _ hi => sum_congr rfl fun _ hj => sum_congr rfl fun _ hl =>
+      hz _ hi _ hj _ hl
+  simp [←ite_sum_zero]
+
+theorem diagonal (hj : j₀.load=u) (i : ℕ) : Narrow u u i j₀ [(j₀,1)] := by
+  refine ⟨by simp [hj],fun s hs _ => ?_⟩
+  have ht := entry_diag ((mem_bins.mp hs).trans hj.ge)
+  simp [applyTo,ht,apply_ite]
+
+end Aster71.Spire
+end
+end UnitSpireDual
+
+section UnitSpireTests
+set_option autoImplicit false
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 20000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Spire
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census Contact
+open scoped Classical
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+theorem test600 : Narrow 6 4 0 ⟨0,0,2⟩ [⟨⟨0,2,0⟩,1⟩,⟨⟨2,0,0⟩,1⟩,⟨⟨0,0,0⟩,3⟩,⟨⟨1,0,0⟩,-3⟩,⟨⟨1,1,0⟩,-1⟩,⟨⟨0,1,0⟩,3⟩] := by decide +kernel
+theorem test601 : Narrow 6 5 1 ⟨0,0,2⟩ [⟨⟨0,2,0⟩,-1⟩,⟨⟨2,0,0⟩,-1⟩,⟨⟨0,0,0⟩,-15⟩,⟨⟨1,0,0⟩,5⟩,⟨⟨1,1,0⟩,1⟩,⟨⟨0,1,0⟩,-5⟩,⟨⟨0,0,1⟩,5⟩,⟨⟨1,0,1⟩,-1⟩,⟨⟨0,1,1⟩,1⟩] := by decide +kernel
+theorem test710 : Narrow 7 4 0 ⟨1,0,2⟩ [⟨⟨0,2,0⟩,1⟩,⟨⟨2,0,0⟩,1⟩,⟨⟨0,0,0⟩,7⟩,⟨⟨1,0,0⟩,-4⟩,⟨⟨1,1,0⟩,-1⟩,⟨⟨0,1,0⟩,4⟩] := by decide +kernel
+theorem test711 : Narrow 7 5 1 ⟨1,0,2⟩ [⟨⟨0,2,0⟩,-4⟩,⟨⟨2,0,0⟩,-17⟩,⟨⟨0,0,0⟩,-42⟩,⟨⟨1,0,0⟩,27⟩,⟨⟨1,1,0⟩,9⟩,⟨⟨0,1,0⟩,-17⟩,⟨⟨0,0,1⟩,13⟩,⟨⟨0,1,1⟩,2⟩,⟨⟨1,0,1⟩,-6⟩,⟨⟨3,1,0⟩,1⟩,⟨⟨3,0,0⟩,9⟩,⟨⟨4,0,0⟩,-3⟩,⟨⟨1,2,0⟩,1⟩,⟨⟨2,1,0⟩,-4⟩,⟨⟨2,0,1⟩,2⟩] := by decide +kernel
+theorem test712 : Narrow 7 6 2 ⟨1,0,2⟩ [⟨⟨0,2,0⟩,3⟩,⟨⟨2,0,0⟩,10⟩,⟨⟨0,0,0⟩,21⟩,⟨⟨1,0,0⟩,-15⟩,⟨⟨1,1,0⟩,-6⟩,⟨⟨0,1,0⟩,10⟩,⟨⟨0,0,1⟩,-10⟩,⟨⟨0,1,1⟩,-3⟩,⟨⟨1,0,1⟩,6⟩,⟨⟨3,1,0⟩,-1⟩,⟨⟨3,0,0⟩,-6⟩,⟨⟨4,0,0⟩,3⟩,⟨⟨1,2,0⟩,-1⟩,⟨⟨2,1,0⟩,3⟩,⟨⟨5,0,0⟩,-1⟩,⟨⟨0,0,2⟩,3⟩,⟨⟨2,0,1⟩,-3⟩,⟨⟨3,0,1⟩,1⟩,⟨⟨1,1,1⟩,1⟩] := by decide +kernel
+theorem test700 : Narrow 7 4 0 ⟨0,2,1⟩ [⟨⟨2,1,0⟩,1⟩,⟨⟨1,0,0⟩,-7⟩,⟨⟨0,0,0⟩,7⟩,⟨⟨0,1,0⟩,2⟩,⟨⟨2,0,0⟩,7⟩,⟨⟨1,1,0⟩,-2⟩,⟨⟨3,0,0⟩,-3⟩] := by decide +kernel
+theorem test701 : Narrow 7 5 1 ⟨0,2,1⟩ [⟨⟨2,1,0⟩,2⟩,⟨⟨1,0,0⟩,12⟩,⟨⟨0,0,0⟩,-42⟩,⟨⟨0,1,0⟩,-12⟩,⟨⟨2,0,0⟩,3⟩,⟨⟨1,1,0⟩,1⟩,⟨⟨3,0,0⟩,-6⟩,⟨⟨0,0,1⟩,10⟩,⟨⟨1,0,1⟩,-1⟩,⟨⟨0,1,1⟩,1⟩,⟨⟨0,2,0⟩,-2⟩,⟨⟨2,0,1⟩,-1⟩,⟨⟨3,1,0⟩,-1⟩,⟨⟨4,0,0⟩,3⟩] := by decide +kernel
+theorem test702 : Narrow 7 6 2 ⟨0,2,1⟩ [⟨⟨0,0,0⟩,14⟩,⟨⟨0,1,0⟩,5⟩,⟨⟨2,0,0⟩,-5⟩,⟨⟨1,1,0⟩,1⟩,⟨⟨0,0,1⟩,-5⟩,⟨⟨1,0,1⟩,-1⟩,⟨⟨0,1,1⟩,-2⟩,⟨⟨0,2,0⟩,2⟩,⟨⟨2,0,1⟩,2⟩,⟨⟨5,0,0⟩,1⟩,⟨⟨0,0,2⟩,2⟩,⟨⟨0,3,0⟩,1⟩,⟨⟨3,0,0⟩,5⟩,⟨⟨2,1,0⟩,-2⟩,⟨⟨3,1,0⟩,1⟩,⟨⟨4,0,0⟩,-3⟩,⟨⟨3,0,1⟩,-1⟩] := by decide +kernel
+
+theorem test6300 : Narrow 6 3 0 ⟨0,3,0⟩ [⟨⟨3,0,0⟩,1⟩,⟨⟨0,0,0⟩,-2⟩,⟨⟨1,0,0⟩,2⟩,⟨⟨2,0,0⟩,-2⟩] := by decide +kernel
+theorem test6301 : Narrow 6 4 1 ⟨0,3,0⟩ [⟨⟨3,0,0⟩,1⟩,⟨⟨0,0,0⟩,10⟩,⟨⟨2,0,0⟩,1⟩,⟨⟨0,0,1⟩,-3⟩,⟨⟨0,1,0⟩,3⟩,⟨⟨1,0,1⟩,1⟩,⟨⟨1,0,0⟩,-5⟩,⟨⟨1,1,0⟩,-1⟩,⟨⟨4,0,0⟩,-1⟩] := by decide +kernel
+theorem test6302 : Narrow 6 5 2 ⟨0,3,0⟩ [⟨⟨3,0,0⟩,-5⟩,⟨⟨0,0,0⟩,10⟩,⟨⟨2,0,0⟩,8⟩,⟨⟨0,0,1⟩,-5⟩,⟨⟨0,1,0⟩,6⟩,⟨⟨1,0,1⟩,4⟩,⟨⟨1,0,0⟩,-10⟩,⟨⟨1,1,0⟩,-5⟩,⟨⟨1,2,0⟩,-1⟩,⟨⟨2,1,0⟩,3⟩,⟨⟨0,1,1⟩,-1⟩,⟨⟨0,2,0⟩,2⟩,⟨⟨3,1,0⟩,-1⟩,⟨⟨4,0,0⟩,2⟩,⟨⟨2,0,1⟩,-2⟩] := by decide +kernel
+
+end Aster71.Spire
+end
+end UnitSpireTests
+
+section UnitSpirePeak
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 20000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Spire
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census Contact
+open scoped Classical
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {j₀ z₀ : Slot}
+
+def Peak (j₀ : Slot) : Prop :=
+  j₀ = ⟨0,0,2⟩ ∨ j₀ = ⟨1,0,2⟩ ∨ j₀ = ⟨0,2,1⟩ ∨ j₀ = ⟨0,3,0⟩
+
+theorem Peak.inverse (hp : Peak j₀) (i : ℕ) :
+    ∃ t, Narrow j₀.load (j₀.load-j₀.size+i) i j₀ t := by
+  by_cases hi : j₀.size ≤ i
+  · have hl : j₀.size ≤ j₀.load := by unfold Slot.size Slot.load;omega
+    obtain ⟨hu,hv⟩ := diagonal (rfl : j₀.load=j₀.load) i
+    exact ⟨_,fun p hp => (hu p hp).trans (by omega),hv⟩
+  rcases hp with rfl|rfl|rfl|rfl
+  · change ¬2 ≤ i at hi
+    interval_cases i
+    · exact ⟨_,test600⟩
+    · exact ⟨_,test601⟩
+  · change ¬3 ≤ i at hi
+    interval_cases i
+    · exact ⟨_,test710⟩
+    · exact ⟨_,test711⟩
+    · exact ⟨_,test712⟩
+  · change ¬3 ≤ i at hi
+    interval_cases i
+    · exact ⟨_,test700⟩
+    · exact ⟨_,test701⟩
+    · exact ⟨_,test702⟩
+  · change ¬3 ≤ i at hi
+    interval_cases i
+    · exact ⟨_,test6300⟩
+    · exact ⟨_,test6301⟩
+    · exact ⟨_,test6302⟩
+
+variable [CharP k 2130706433]
+
+theorem remove_units (j₀ : Slot) (he : localX α^i ∣ part F β (j+j₀.size) j₀) :
+    localX α ^ i ∣ localCoeff β (pencil F j₀) j := by
+  have two : (2:k) ≠ 0 := by
+    rw [←Nat.cast_ofNat];exact mt (CharP.cast_eq_zero_iff k 2130706433 2).mp (by decide)
+  have six : (6:k) ≠ 0 := by
+    rw [←Nat.cast_ofNat];exact mt (CharP.cast_eq_zero_iff k 2130706433 6).mp (by decide)
+  have hu : IsUnit (2 : Polynomial k) := by
+    simpa only [map_ofNat] using Polynomial.isUnit_C.mpr (isUnit_iff_ne_zero.mpr two)
+  have hv : IsUnit (6 : Polynomial k) := by
+    simpa only [map_ofNat] using Polynomial.isUnit_C.mpr (isUnit_iff_ne_zero.mpr six)
+  rwa [part,if_pos (by omega),Nat.add_sub_cancel_right,(hv.pow _).dvd_mul_right,
+    (hu.pow _).dvd_mul_right] at he
+
+theorem plain (hu : Raw.index F ≤ j₀.load) (hf : lineX α ^ m ∣ tube α β F)
+    (j : ℕ) : localX α ^ (m-j₀.size-j) ∣ localCoeff β (pencil F j₀) j := by
+  cases hi : m-j₀.size-j with
+  | zero => rw [pow_zero];exact one_dvd _
+  | succ i =>
+    exact remove_units j₀ (extract hu hf (diagonal rfl i) rfl (by omega))
+
+theorem steep (hu : Raw.index F ≤ j₀.load) (hf : lineX α ^ m ∣ tube α β F)
+    (hp : Peak j₀) (j : ℕ) :
+    localX α ^ ((m+1-j)/2) ∣ localCoeff β (pencil F j₀) j := by
+  cases hi : (m+1-j)/2 with
+  | zero => rw [pow_zero];exact one_dvd _
+  | succ i =>
+    have hl : j₀.size ≤ j₀.load := by unfold Slot.size Slot.load;omega
+    obtain ⟨t,ht⟩ := hp.inverse i
+    exact remove_units j₀ (extract hu hf ht rfl (by omega))
+
+end Aster71.Spire
+end
+end UnitSpirePeak
+
+section UnitSpireHeight
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 20000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Spire
+open Polynomial Polynomial.Bivariate Finset
+open Contact
+open scoped Classical
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Curve k} {α β : k}
+local notation "XX" => Polynomial.X (R:=k)
+local notation "ZZ" => Polynomial.X (R:=Polynomial k)
+
+theorem swap_coeff (F : Curve k) (i j : ℕ) :
+    ((Bivariate.swap F).coeff i).coeff j = (F.coeff j).coeff i := by
+  induction F using Polynomial.induction_on' with
+  | add p q hp hq => simp only [map_add,coeff_add,hp,hq]
+  | monomial n p =>
+    induction p using Polynomial.induction_on' with
+    | add p q hp hq => simp only [map_add,coeff_add,hp,hq]
+    | monomial m a =>
+      rw [swap_monomial_monomial]
+      simp only [coeff_monomial,Finsupp.single_apply]
+      split_ifs <;> simp_all [coeff_monomial,Finsupp.single_apply]
+
+def frame (x : Polynomial k) (F : Curve k) := Bivariate.swap (F.comp (C x * ZZ))
+
+theorem frame_coeff (x : Polynomial k) (F : Curve k) (i j : ℕ) :
+    ((frame x F).coeff i).coeff j = (F.coeff j * x^j).coeff i := by
+  rw [frame,swap_coeff,comp_C_mul_X_coeff]
+
+theorem frame_mul (x : Polynomial k) (F G : Curve k) :
+    frame x (F*G) = frame x F * frame x G := by
+  rw [frame,mul_comp,map_mul]
+  rfl
+
+theorem frame_ne {x : Polynomial k} (hx : x≠0) (hn : F≠0) : frame x F ≠ 0 := by
+  intro he
+  apply hn
+  apply Polynomial.ext
+  intro j
+  rw [coeff_zero,←mul_left_inj' (pow_ne_zero j hx),zero_mul]
+  ext i
+  rw [←frame_coeff,he,coeff_zero,coeff_zero,coeff_zero]
+
+def ridge (d : ℕ) (F : Curve k) := (frame (XX^d) F).natDegree
+
+theorem ridge_mul (d : ℕ) (hf : F≠0) (hg : G≠0) :
+    ridge d (F*G) = ridge d F + ridge d G := by
+  unfold ridge
+  rw [frame_mul,natDegree_mul (frame_ne (pow_ne_zero _ X_ne_zero) hf)
+    (frame_ne (pow_ne_zero _ X_ne_zero) hg)]
+
+theorem ridge_iff :
+    ridge d F ≤ n ↔ ∀ i,F.coeff i ≠ 0 → (F.coeff i).natDegree + d*i ≤ n := by
+  have hh (i : ℕ) (h : F.coeff i≠0) :
+      (F.coeff i*(XX^d)^i).natDegree=(F.coeff i).natDegree+d*i := by
+    rw [←pow_mul,natDegree_mul h (pow_ne_zero _ X_ne_zero),natDegree_X_pow]
+  rw [ridge,natDegree_le_iff_coeff_eq_zero]
+  constructor
+  · intro hn i hi
+    rw [←hh i hi,natDegree_le_iff_coeff_eq_zero]
+    intro j hj
+    rw [←frame_coeff,hn _ hj,coeff_zero]
+  intro hn j hj
+  ext i
+  rw [frame_coeff,coeff_zero]
+  by_cases hi : F.coeff i=0
+  · rw [hi,zero_mul,coeff_zero]
+  exact natDegree_le_iff_coeff_eq_zero.mp ((hh i hi).le.trans (hn i hi)) _ hj
+
+theorem ridge_bound (d : ℕ) (hf : F≠0) : d*F.natDegree ≤ ridge d F :=
+  (Nat.le_add_left _ _).trans ((ridge_iff (F:=F) (d:=d)).mp le_rfl F.natDegree (leadingCoeff_ne_zero.mpr hf))
+
+theorem ridge_pencil (F : Form k) (d : ℕ) (j₀ : Slot) (hf : pencil F j₀ ≠ 0) :
+    ridge d (pencil F j₀) + d*j₀.size ≤ Raw.altitude d F := by
+  have h (i : ℕ) (hi : (pencil F j₀).coeff i ≠ 0) :=
+    pencil_height F j₀ d (Polynomial.mem_support_iff.mpr hi)
+  have he := h _ (show (pencil F j₀).coeff (pencil F j₀).natDegree ≠ 0 from
+    leadingCoeff_ne_zero.mpr hf)
+  rw [mul_add] at he
+  have hl : ridge d (pencil F j₀) ≤ Raw.altitude d F - d*j₀.size := by
+    refine ridge_iff.mpr fun i hi => ?_
+    have ht := h i hi
+    rw [mul_add] at ht
+    omega
+  omega
+
+end Aster71.Spire
+end
+end UnitSpireHeight
+
+section UnitSpireOrder
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 20000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Spire
+open Polynomial Polynomial.Bivariate Finset
+open Contact
+open scoped Classical
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Curve k} {α β : k}
+local notation "XX" => Polynomial.X (R:=k)
+local notation "ZZ" => Polynomial.X (R:=Polynomial k)
+
+def bend (w : ℕ) (α β : k) (F : Curve k) : Curve k :=
+  frame XX ((Polynomial.taylor (C β) F).map
+    (((Polynomial.expand k w).comp (Polynomial.taylorEquiv α).toAlgHom).toRingHom))
+
+theorem bend_coeff (w : ℕ) (α β : k) (F : Curve k) (i j : ℕ) :
+    ((bend w α β F).coeff i).coeff j =
+    (Polynomial.expand k w (Polynomial.taylor α (localCoeff β F j)) * XX^j).coeff i := by
+  rw [bend,frame_coeff,coeff_map]
+  rfl
+
+theorem bend_mul (w : ℕ) (α β : k) (F G : Curve k) :
+    bend w α β (F*G) = bend w α β F * bend w α β G := by
+  unfold bend
+  rw [taylor_mul,Polynomial.map_mul,frame_mul]
+
+theorem bend_ne (hw : 0<w) (α β : k) (hf : F ≠ 0) : bend w α β F ≠ 0 := by
+  intro he
+  apply hf
+  apply Polynomial.taylor_injective (C β)
+  rw [map_zero]
+  apply Polynomial.ext
+  intro j
+  rw [coeff_zero]
+  apply Polynomial.taylor_injective α
+  rw [map_zero]
+  ext i
+  have hc := bend_coeff w α β F (i*w+j) j
+  rw [he,coeff_zero,coeff_zero,coeff_mul_X_pow,coeff_expand_mul hw] at hc
+  exact hc.symm
+
+def pitch (w : ℕ) (α β : k) (F : Curve k) := Polynomial.rootMultiplicity 0 (bend w α β F)
+
+theorem pitch_mul (hw : 0<w) (α β : k) (hf : F≠0) (hg : G≠0) :
+    pitch w α β (F*G) = pitch w α β F + pitch w α β G := by
+  unfold pitch
+  rw [bend_mul,rootMultiplicity_mul (mul_ne_zero (bend_ne hw α β hf) (bend_ne hw α β hg))]
+
+theorem pitch_iff (hw : 0<w) (hf : F ≠ 0) :
+    n ≤ pitch w α β F ↔
+      ∀ i j : ℕ, i*w+j<n → (Polynomial.taylor α (localCoeff β F j)).coeff i = 0 := by
+  rw [pitch,le_rootMultiplicity_iff (bend_ne hw α β hf),map_zero,sub_zero,
+    Polynomial.X_pow_dvd_iff]
+  constructor
+  · intro hn i j hij
+    have hc := bend_coeff w α β F (i*w+j) j
+    rw [hn _ hij,coeff_zero,coeff_mul_X_pow,coeff_expand_mul hw] at hc
+    exact hc.symm
+  intro hn i hi
+  ext j
+  rw [bend_coeff,coeff_zero,coeff_mul_X_pow']
+  split
+  next hj =>
+    rw [coeff_expand hw]
+    split
+    next hd =>
+      have he := Nat.div_mul_cancel hd
+      exact hn _ _ (by omega)
+    rfl
+  rfl
+
+theorem pitch_le (hw : 0<w) (hf : F ≠ 0) {i j : ℕ}
+    (h : (Polynomial.taylor α (localCoeff β F j)).coeff i ≠ 0) :
+    pitch w α β F ≤ i*w+j :=
+  le_of_not_gt fun hlt => h ((pitch_iff hw hf).mp le_rfl _ _ hlt)
+
+theorem pitch_dvd (hw : 0<w) (hf : F≠0) (hp : n ≤ pitch w α β F)
+    (hj : (∀ i<m, i*w+j<n)) :
+    localX α ^ m ∣ localCoeff β F j := by
+  rw [localX,X_sub_C_pow_dvd_iff,←taylor_apply,X_pow_dvd_iff]
+  exact fun i hi => (pitch_iff hw hf).mp hp i j (hj i hi)
+
+theorem pitch_compare (hf : F ≠ 0) (α β : k) :
+    pitch 1 α β F ≤ pitch 2 α β F ∧ pitch 2 α β F ≤ 2*pitch 1 α β F := by
+  constructor
+  · exact (pitch_iff (by decide : 0<2) hf).mpr fun i j h =>
+      (pitch_iff (by decide : 0<1) hf).mp le_rfl i j (by omega)
+  by_contra! h
+  have ht : pitch 1 α β F + 1 ≤ pitch 1 α β F := by
+    refine (pitch_iff (by decide) hf).mpr fun i j hij => ?_
+    exact (pitch_iff (by decide : 0<2) hf).mp le_rfl i j (by omega)
+  omega
+
+
+theorem peak_valuations [CharP k 2130706433] {F : Form k} {j₀ : Slot}
+    (hu : Raw.index F ≤ j₀.load) (hf : lineX α ^ m ∣ tube α β F)
+    (hp : Peak j₀) (hn : pencil F j₀ ≠ 0) :
+    m ≤ pitch 1 α β (pencil F j₀) + j₀.size ∧ m ≤ pitch 2 α β (pencil F j₀) := by
+  constructor
+  · rw [←Nat.sub_le_iff_le_add]
+    refine (pitch_iff (by decide) hn).mpr fun i j h => ?_
+    have he := plain hu hf j
+    rw [localX,X_sub_C_pow_dvd_iff,←taylor_apply,X_pow_dvd_iff] at he
+    exact he i (by omega)
+  refine (pitch_iff (by decide) hn).mpr fun i j h => ?_
+  have he := steep hu hf hp j
+  rw [localX,X_sub_C_pow_dvd_iff,←taylor_apply,X_pow_dvd_iff] at he
+  exact he i (by omega)
+
+
+theorem pitch_top (hf : F ≠ 0) (hF : F.IsPrimitive) (α β : k) :
+    pitch 2 α β F ≤ F.natDegree := by
+  by_contra! h
+  have he : C (localX α) ∣ Polynomial.taylor (C β) F := by
+    refine (Polynomial.C_dvd_iff_dvd_coeff ..).mpr fun j => ?_
+    by_cases hj : F.natDegree < j
+    · rw [coeff_eq_zero_of_natDegree_lt (by rwa [natDegree_taylor])]
+      exact dvd_zero _
+    simpa only [pow_one,localCoeff] using
+      pitch_dvd (by decide : 0<2) hf h (j:=j) (m:=1) (fun i hi => by omega)
+  obtain ⟨G,hg⟩ := he
+  have hs := congrArg (Polynomial.taylor (-(C β))) hg
+  rw [taylor_taylor,neg_add_cancel,taylor_zero,taylor_mul,taylor_C] at hs
+  have ht := isPrimitive_iff_isUnit_of_C_dvd.mp hF (localX α) ⟨_,hs⟩
+  exact not_isUnit_X_sub_C α ht
+
+end Aster71.Spire
+end
+end UnitSpireOrder
+
+section UnitSpireRamp
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 20000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Spire
+open Polynomial Polynomial.Bivariate Finset
+open Contact
+open scoped Classical
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Curve k} {α β : k}
+local notation "XX" => Polynomial.X (R:=k)
+local notation "ZZ" => Polynomial.X (R:=Polynomial k)
+
+def slope (p q i : ℕ) := (p-i)+(q-i)
+
+theorem slope_add (a b c d i j : ℕ) :
+    slope (a+c) (b+d) (i+j) ≤ slope a b i + slope c d j := by
+  unfold slope
+  omega
+
+theorem ramp_sum (hp : p ≤ n) : (∑ i : Fin n,(p-i.val))*2 = p*(p+1) := by
+  rw [Fin.sum_univ_eq_sum_range (fun i => p-i) n]
+  rw [←sum_subset (range_mono hp) (by
+    intro i _ hi
+    simp only [mem_range] at hi
+    exact Nat.sub_eq_zero_of_le (by omega))]
+  have he : (∑ i ∈ range p,(p-i)) + (∑ i ∈ range p,i) = p*p := by
+    rw [←sum_add_distrib]
+    calc
+      _ = ∑ _ ∈ range p,p := sum_congr rfl fun i hi =>
+        Nat.sub_add_cancel (mem_range.mp hi).le
+      _ = _ := by simp
+  cases p with
+  | zero => simp
+  | succ p =>
+    have h := sum_range_id_mul_two (p+1)
+    rw [Nat.add_sub_cancel] at h
+    nlinarith only [he,h]
+
+theorem slope_sum (hp : p ≤ n) (hq : q ≤ n) :
+    (∑ i : Fin n,slope p q i.val)*2 = p*(p+1)+q*(q+1) := by
+  unfold slope
+  rw [sum_add_distrib,add_mul,ramp_sum hp,ramp_sum hq]
+
+def offsets (a b c d m n : ℕ) (j : Fin (m+n)) : ℕ :=
+  Fin.addCases (fun t : Fin m => slope a b t.val) (fun t : Fin n => slope c d t.val) j
+
+theorem slope_gap (ha : a ≤ m) (hb : b ≤ m) (hc : c ≤ n) (hd : d ≤ n) :
+    (∑ i : Fin (m+n),slope (a+c) (b+d) i.val) =
+      (∑ j,offsets a b c d m n j) + (a*c + b*d) := by
+  conv => rhs;lhs;rw [Fin.sum_univ_add]
+  simp only [offsets,Fin.addCases_left,Fin.addCases_right]
+  have h := slope_sum (Nat.add_le_add ha hc) (Nat.add_le_add hb hd)
+  nlinarith only [h,slope_sum ha hb,slope_sum hc hd]
+
+def Roof (α : k) (F : Curve k) (p q : ℕ) :=
+  ∀ i,localX α ^ ((slope p q i + 1)/2) ∣ F.coeff i
+
+theorem roof_site (hf : F ≠ 0) (α β : k) : Roof α (Polynomial.taylor (C β) F)
+    (pitch 2 α β F) (2*pitch 1 α β F - pitch 2 α β F) := by
+  intro i
+  have hh := pitch_compare hf α β
+  by_cases hi : i ≤ 2*pitch 1 α β F - pitch 2 α β F
+  · exact pitch_dvd (by decide : 0<1) hf le_rfl (fun j hj => by unfold slope at hj;omega)
+  exact pitch_dvd (by decide : 0<2) hf le_rfl (fun j hj => by unfold slope at hj;omega)
+
+theorem roof_deriv (hf : Roof α F p q) : Roof α (derivative F) (p-1) (q-1) := by
+  intro i
+  rw [coeff_derivative]
+  have he : slope (p-1) (q-1) i = slope p q (i+1) := by unfold slope;omega
+  rw [he]
+  exact dvd_mul_of_dvd_left (hf _) _
+
+theorem roof_column (hf : Roof α F a b) (hi : j ≤ i) (c d : ℕ) :
+    localX α ^ ((slope (a+c) (b+d) i - slope c d j + 1)/2) ∣ F.coeff (i-j) := by
+  have h := slope_add a b c d (i-j) j
+  rw [Nat.sub_add_cancel hi] at h
+  exact (pow_dvd_pow _ (by omega : (slope (a+c) (b+d) i - slope c d j + 1)/2 ≤
+    (slope a b (i-j) + 1)/2)).trans (hf _)
+
+theorem roof_entry (hf : Roof α F a b) (hg : Roof α G c d) (i j : Fin (m+n)) :
+    localX α ^ ((slope (a+c) (b+d) i.val - offsets a b c d m n j + 1)/2) ∣
+      sylvester F G m n i j := by
+  rw [sylvester,Matrix.of_apply]
+  unfold offsets
+  induction j using Fin.addCases with
+  | left j =>
+    rw [Fin.addCases_left,Fin.addCases_left]
+    split
+    next hj => rw [Nat.add_comm a c,Nat.add_comm b d];exact roof_column hg hj.1 _ _
+    exact dvd_zero _
+  | right j =>
+    rw [Fin.addCases_right,Fin.addCases_right]
+    split
+    next hj => exact roof_column hf hj.1 _ _
+    exact dvd_zero _
+
+end Aster71.Spire
+end
+end UnitSpireRamp
+
+section UnitSpirePrice
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 20000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Spire
+open Polynomial Polynomial.Bivariate Finset
+open Contact
+open scoped Classical
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Curve k} {α β : k}
+local notation "XX" => Polynomial.X (R:=k)
+local notation "ZZ" => Polynomial.X (R:=Polynomial k)
+
+theorem power_product {ι : Type} (s : Finset ι) (x : Polynomial k)
+    (w : ι → ℕ) (u : ι → Polynomial k) (h : ∀ i,x^(w i) ∣ u i) :
+    x^(∑ i ∈ s,w i) ∣ ∏ i ∈ s,u i := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert i s hi ih => rw [prod_insert hi,sum_insert hi,pow_add];exact mul_dvd_mul (h i) ih
+
+theorem roof_price (hf : Roof α F a b) (hg : Roof α G c d)
+    (ha : a ≤ m) (hb : b ≤ m) (hc : c ≤ n) (hd : d ≤ n) :
+    localX α ^ ((a*c + b*d + 1)/2) ∣ resultant F G m n := by
+  rw [resultant,Matrix.det_apply]
+  refine Finset.dvd_sum fun σ _ => ?_
+  rw [Units.smul_def,zsmul_eq_mul]
+  let I := Fin (m+n)
+  let r := fun j : I => slope (a+c) (b+d) (σ j).val
+  let l := offsets a b c d m n
+  let w := fun j : I => (r j - l j + 1)/2
+  have hh : ∑ j,w j * 2 + ∑ j,l j ≥ ∑ j,r j := by
+    rw [←sum_add_distrib]
+    refine sum_le_sum fun j _ => ?_
+    unfold w
+    omega
+  have he : ∑ j,r j = (∑ j,l j) + (a*c + b*d) := by
+    exact (Equiv.sum_comp σ (fun j => slope (a+c) (b+d) j.val)).trans (slope_gap ha hb hc hd)
+  rw [←Finset.sum_mul,he] at hh
+  refine dvd_mul_of_dvd_right ((pow_dvd_pow _ (by omega : (a*c+b*d+1)/2 ≤ ∑ j,w j)).trans ?_) _
+  exact power_product _ _ _ _ (fun j => roof_entry hf hg (σ j) j)
+
+def budget (d a b m n : ℕ) (j : Fin (m+n)) : ℕ :=
+  Fin.addCases (fun t : Fin m => b+d*t.val) (fun t : Fin n => a+d*t.val) j
+
+theorem budget_entry (hf : ridge d F≤a) (hg : ridge d G≤b) (i j : Fin (m+n))
+    (hne : sylvester F G m n i j ≠ 0) :
+    (sylvester F G m n i j).natDegree + d*i.val ≤ budget d a b m n j := by
+  rw [sylvester,Matrix.of_apply] at hne ⊢
+  unfold budget
+  induction j using Fin.addCases with
+  | left j =>
+    rw [Fin.addCases_left] at hne
+    rw [Fin.addCases_left,Fin.addCases_left]
+    split at hne
+    next hj =>
+      rw [if_pos hj]
+      have h := ridge_iff.mp hg _ hne
+      conv => lhs;rhs;arg 2;rw [←Nat.sub_add_cancel hj.1]
+      rw [mul_add,←add_assoc]
+      exact Nat.add_le_add_right h _
+    contradiction
+  | right j =>
+    rw [Fin.addCases_right] at hne
+    rw [Fin.addCases_right,Fin.addCases_right]
+    split at hne
+    next hj =>
+      rw [if_pos hj]
+      have h := ridge_iff.mp hf _ hne
+      conv => lhs;rhs;arg 2;rw [←Nat.sub_add_cancel hj.1]
+      rw [mul_add,←add_assoc]
+      exact Nat.add_le_add_right h _
+    contradiction
+
+theorem row_numbers (m : ℕ) : (∑ i : Fin m,i.val)*2 + m = m*m := by
+  rw [Fin.sum_univ_eq_sum_range (fun i => i) m,sum_range_id_mul_two]
+  cases m with
+  | zero => rfl
+  | succ m => rw [Nat.add_sub_cancel];ring
+
+theorem budget_total (d a b m n : ℕ) :
+    (∑ j,budget d a b m n j) + d*m*n = (∑ i : Fin (m+n),d*i.val) + (m*b+n*a) := by
+  conv => lhs;lhs;rw [Fin.sum_univ_add]
+  simp only [budget,Fin.addCases_left,Fin.addCases_right,sum_add_distrib,sum_const,
+    card_univ,Fintype.card_fin,smul_eq_mul,←mul_sum]
+  have h : (∑ i : Fin m,i.val) + (∑ i : Fin n,i.val) + m*n = ∑ i : Fin (m+n),i.val := by
+    nlinarith only [row_numbers m,row_numbers n,row_numbers (m+n)]
+  rw [←h]
+  ring
+
+theorem degree_price (hf : ridge d F≤a) (hg : ridge d G≤b) (h : resultant F G m n ≠ 0) :
+    (resultant F G m n).natDegree + d*m*n ≤ m*b+n*a := by
+  have hl : d*m*n ≤ m*b+n*a := by
+    have := @budget_total d a b m n
+    by_contra! hlt
+    rw [resultant,Matrix.det_apply] at h
+    apply h
+    refine sum_eq_zero fun σ _ => ?_
+    suffices ∏ i,sylvester F G m n (σ i) i = 0 by rw [this,smul_zero]
+    by_contra hn
+    have hi := sum_le_sum (s:=univ) (fun i hi =>
+      budget_entry hf hg (σ i) i (prod_ne_zero_iff.mp hn i hi))
+    have he := Equiv.sum_comp σ (fun i => d*i.val)
+    rw [sum_add_distrib] at hi
+    omega
+  suffices (resultant F G m n).natDegree ≤ m*b+n*a - d*m*n by omega
+  rw [resultant,Matrix.det_apply]
+  refine natDegree_sum_le_of_forall_le _ _ fun σ _ => (natDegree_smul_le _ _).trans ?_
+  by_cases hn : ∏ i,sylvester F G m n (σ i) i = 0
+  · rw [hn,natDegree_zero];exact Nat.zero_le _
+  refine (natDegree_prod_le ..).trans ?_
+  have hi := sum_le_sum (s:=univ) (fun i hi =>
+    budget_entry hf hg (σ i) i (prod_ne_zero_iff.mp hn i hi))
+  have he := Equiv.sum_comp σ (fun i => d*i.val)
+  rw [sum_add_distrib] at hi
+  have := budget_total d a b m n
+  omega
+
+end Aster71.Spire
+end
+end UnitSpirePrice
+
+section UnitThirdDual
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 20000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Spire
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census Contact
+open scoped Classical
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {j₀ z₀ : Slot}
+
+
+def Ceiling (F : Form k) (u w : ℕ) :=
+  ∀ s : Slot,s.load=u → pencil F s ≠ 0 → w ≤ s.size
+
+def Near (u w v i : ℕ) (y : Slot) (t : Test) :=
+  (∀ p ∈ t, p.1.load ≤ v) ∧
+  (0 < applyTo y t ∧ applyTo y t < 2130706433) ∧
+  ∀ s ∈ bins u, u ≤ s.load+i → (s.load=u → w≤s.size) →
+    applyTo s t = if s=y then applyTo y t else 0
+
+instance (u w v i : ℕ) (y : Slot) (t : Test) : Decidable (Near u w v i y t) := by
+  unfold Near
+  infer_instance
+
+theorem extractNear [CharP k 2130706433] (htop : Ceiling F u w) (hu : Raw.index F ≤ u) (hf : lineX α ^ m ∣ tube α β F)
+    {t : Test} (ht : Near u w v i j₀ t) (hj : j₀.load=u) (hw : j₀.size=w) (hi : v+n+i < m+u) :
+    localX α ^ (i+1) ∣ part F β n j₀ := by
+  have hb := blended hu hf t ht.1 hi
+  have hm : j₀ ∈ bins u := mem_bins.mpr hj.le
+  let f := fun s => level F α β u n s * (applyTo s t : Polynomial k)
+  change localX α ^ (i+1) ∣ ∑ s ∈ bins u,f s at hb
+  rw [←add_sum_erase _ _ hm] at hb
+  have hd : localX α ^ (i+1) ∣ ∑ s ∈ (bins u).erase j₀,f s := by
+    refine Finset.dvd_sum fun s hs => ?_
+    obtain ⟨hne,hs⟩ := mem_erase.mp hs
+    by_cases hr : u ≤ s.load+i
+    · by_cases hp : pencil F s=0
+      · simp [f,level,part,hp,localCoeff]
+      simp [f,ht.2.2 _ hs hr (fun h => htop s h hp),hne]
+    exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (pow_dvd_pow _ (by omega : i+1≤u-s.load)) _) _
+  have hx := (dvd_add_left hd).mp hb
+  have hx₀ := ht.2.1
+  have hc : IsUnit ((applyTo j₀ t : ℤ) : Polynomial k) := by
+    obtain ⟨c,hc⟩ : ∃ c : ℕ,applyTo j₀ t = (c:ℤ) := ⟨(applyTo j₀ t).toNat,by omega⟩
+    rw [hc,Int.cast_natCast,←Polynomial.C_eq_natCast]
+    exact (isUnit_iff_ne_zero.mpr (mt (CharP.cast_eq_zero_iff k 2130706433 c).mp
+      (Nat.not_dvd_of_pos_of_lt (by omega) (by omega)))).map Polynomial.C
+  simpa only [f,level,hj,tsub_self,pow_zero,one_mul,hc.dvd_mul_right] using hx
+
+def adjTwo (w : ℕ) := if w≤3 then 0 else max 1 (w-4)
+def adjThree (w : ℕ) := if w≤5 then 0 else 1
+
+def reach (u w i : ℕ) := u-w+i+min (adjTwo w) (i+adjThree w)
+def Broad (s : Slot) := ∀ i<s.size, ∃ t,
+  Near s.load s.size (reach s.load s.size i) i s t
+
+theorem Broad.inverse (hp : Broad j₀) (i : ℕ) :
+    ∃ t, Near j₀.load j₀.size (reach j₀.load j₀.size i) i j₀ t := by
+  by_cases hi : j₀.size ≤ i
+  · have hl : j₀.size ≤ j₀.load := by unfold Slot.size Slot.load;omega
+    obtain ⟨hu,hv⟩ := diagonal (rfl : j₀.load=j₀.load) i
+    exact ⟨_,fun p hp => (hu p hp).trans (by unfold reach;omega),by rw [hv j₀ (mem_bins.mpr le_rfl) (by omega),if_pos rfl];decide,
+      fun s hs he _ => by rw [hv s hs he,hv j₀ (mem_bins.mpr le_rfl) (by omega),if_pos rfl]⟩
+  exact hp i (by omega)
+
+theorem Peak.broad (hp : Peak j₀) : Broad j₀ := by
+  intro i _
+  obtain ⟨t,hu,hv⟩ := hp.inverse i
+  exact ⟨t,fun p hp => (hu p hp).trans (by unfold reach;omega),by rw [hv j₀ (mem_bins.mpr le_rfl) (by omega),if_pos rfl];decide,
+    fun s hs he _ => by rw [hv s hs he,hv j₀ (mem_bins.mpr le_rfl) (by omega),if_pos rfl]⟩
+
+theorem high [CharP k 2130706433] (hc : Ceiling F j₀.load j₀.size)
+    (hu : Raw.index F ≤ j₀.load) (hf : lineX α ^ m ∣ tube α β F)
+    (hb : Broad j₀) (j i : ℕ)
+    (hi : 2*i+j+adjTwo j₀.size < m ∨ 3*i+j+adjThree j₀.size < m) :
+    localX α ^ (i+1) ∣ localCoeff β (pencil F j₀) j := by
+  have hl : j₀.size ≤ j₀.load := by unfold Slot.size Slot.load;omega
+  obtain ⟨t,ht⟩ := hb.inverse i
+  exact remove_units j₀ (extractNear hc hu hf ht rfl rfl (by unfold reach;omega))
+
+end Aster71.Spire
+end
+end UnitThirdDual
+
+section UnitCroppedPole
+set_option autoImplicit false
+
+section
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Clipped
+open Aster71.Contact MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {ι : Type} {pin msg : ι → k}
+
+variable {μ : ι → ℕ}
+structure MeterC (b u a w z m e δ : ℕ) : Prop where
+  size : b ≤ a
+  width : u ≤ w
+  cap : 2 ≤ z
+  high : ∃ n,m ≤ n ∧ BalancedC (a-b) (w-u) (z-2) n
+  localFee : ∀ j ≤ b+u,
+    cost a w z (m-e*j) ≤ δ + cost (a-b) (w-u) (z-2) (m-(e+1)*j)
+
+variable {δ : ℕ}
+
+theorem MeterC.fee [CharP k 2130706433] (h : MeterC H.totalDegree (Raw.index H) a w z m e δ)
+    (hh : H ∈ box k H.totalDegree (Raw.index H) 2) (hH : Atom R H) (hp : Precision α β H j) (d n : ℕ) :
+    finrank k ((physical k a w z d n).map
+      (modTestC H α β (a-H.totalDegree) (w-Raw.index H) (z-2) (m-e*j))) ≤ δ := by
+  obtain ⟨t,ht,hb⟩ := h.high
+  have hh := modTest_boundC (H:=H) hh
+    h.size h.width h.cap hp hb (show m-e*j-j ≤ t by omega)
+    (physical k a w z d n) phys_le
+  have hl := h.localFee j (contact_bound hH hp.divides)
+  rw [Nat.succ_mul,←Nat.sub_sub] at hl
+  exact Nat.le_of_add_le_add_right (hh.trans hl)
+
+
+section
+def reserveC (pin msg : ι → k) (μ : ι → ℕ) (H : Form k) (a w z d n : ℕ) : Submodule k (Form k) where
+  carrier := {F | F ∈ physical k a w z d n ∧ congruent pin msg μ H F}
+  zero_mem' := ⟨zero_mem _,fun _ => ⟨0,by rw [mul_zero,sub_zero,map_zero];exact dvd_zero _⟩⟩
+  add_mem' := by
+    rintro F G ⟨hF,h₁⟩ ⟨hG,h₂⟩
+    refine ⟨Submodule.add_mem _ hF hG,fun i => ?_⟩
+    obtain ⟨F',hf⟩ := h₁ i
+    obtain ⟨G',hg⟩ := h₂ i
+    use F'+G'
+    rw [mul_add,add_sub_add_comm,map_add]
+    exact dvd_add hf hg
+  smul_mem' := by
+    rintro c F ⟨hF,hh⟩
+    refine ⟨Submodule.smul_mem _ _ hF,fun i => ?_⟩
+    obtain ⟨G,hg⟩ := hh i
+    use c • G
+    rw [mul_smul_comm,←smul_sub,AlgHom.map_smul_of_tower,Algebra.smul_def]
+    exact dvd_mul_of_dvd_right hg _
+
+theorem in_reserveC : F ∈ reserveC pin msg μ H a w z d n ↔
+    F ∈ physical k a w z d n ∧ congruent pin msg μ H F := Iff.rfl
+
+theorem reserve_leC : reserveC pin msg μ H a w z d n ≤ physical k a w z d n :=
+  fun _ hf => hf.1
+
+instance finite_reserveC : Module.Finite k (reserveC pin msg μ H a w z d n) :=
+  Submodule.finiteDimensional_of_le reserve_leC
+
+variable [Fintype ι]
+
+theorem reserve_boundC [CharP k 2130706433] (h : MeterC H.totalDegree (Raw.index H) a w z m e δ)
+    (hh : H ∈ box k H.totalDegree (Raw.index H) 2) (hH : Raw.Atom R H) (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
+    (hc : Fintype.card ι=262144) (d n : ℕ) :
+    columns a w z d n ≤ 262144*δ+finrank k (reserveC pin msg (fun i => m-e*μ i) H a w z d n) := by
+  let f (i : ι) := modTestC H (pin i) (msg i) (a-H.totalDegree) (w-Raw.index H) (z-2) (m-e*μ i)
+  let T (i : ι) := Image (pin i) (m-e*μ i) ⧸ shadowC H (pin i) (msg i)
+    (a-H.totalDegree) (w-Raw.index H) (z-2) (m-e*μ i)
+  let _ : ∀ i,AddCommGroup (T i) := fun i => by unfold T;infer_instance
+  let _ : ∀ i,Module k (T i) := fun i => by unfold T;infer_instance
+  have ht := simultaneous (V:=physical k a w z d n)
+    (W:=reserveC pin msg (fun i => m-e*μ i) H a w z d n) (P:=T) f (by
+      intro F hF hh
+      refine in_reserveC.mpr ⟨hF,fun i => ?_⟩
+      obtain ⟨G,_,hg⟩ := modTest_zeroC.mp (hh i)
+      exact ⟨G,hg⟩)
+  rw [physical_dim] at ht
+  refine ht.trans (Nat.add_le_add_right ?_ _)
+  rw [←hc,←card_univ,←smul_eq_mul,←sum_const]
+  exact sum_le_sum fun i _ => h.fee hh hH (hp i) d n
+
+end
+
+end Aster71.Clipped
+end
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Clipped
+open Aster71.Contact Aster71.Banner MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+
+
+def rackC (k : Type) [Field k] (l a w z : ℕ) := Banner.palette l (box k a w z)
+
+theorem in_rackC : P ∈ rackC k l a w z ↔
+    P.natDegree≤l ∧ ∀ i,P.coeff i ∈ box k a w z := mem_palette
+
+theorem rackC_le : rackC k l a w z ≤ rack k l a w :=
+  palette_mono le_rfl (fun _ h => (caps.mp h).1)
+
+theorem rack_productC (hF : F ∈ box k b u r) (hP : P ∈ rackC k l a w z) :
+    LC F * P ∈ rackC k l (b+a) (u+w) (r+z) := by
+  obtain ⟨hd,h⟩ := in_rackC.mp hP
+  refine in_rackC.mpr ⟨(Polynomial.natDegree_C_mul_le ..).trans hd,fun i => ?_⟩
+  rw [Polynomial.coeff_C_mul]
+  exact product hF (h i)
+
+theorem rack_constC (D : Polynomial k) (hP : P ∈ rackC k l a w z) :
+    LC (cc D) * P ∈ rackC k l a w z := by
+  simpa only [zero_add] using rack_productC (const_box (a:=0) (w:=0) D) hP
+
+theorem rack_cC (hF : F ∈ box k a w z) : LC F ∈ rackC k 0 a w z := by
+  refine in_rackC.mpr ⟨by simp,fun i => ?_⟩
+  cases i with
+  | zero => rw [Polynomial.coeff_C_zero];exact hF
+  | succ i => rw [Polynomial.coeff_C_succ];exact zero_mem _
+
+theorem rack_xC (hP : P ∈ rackC k l a w z) : P*LV ∈ rackC k (l+1) a w z := by
+  obtain ⟨hd,hf⟩ := in_rackC.mp hP
+  refine in_rackC.mpr ⟨(Polynomial.natDegree_mul_le).trans
+    (Nat.add_le_add hd Polynomial.natDegree_X_le),fun i => ?_⟩
+  cases i with
+  | zero => rw [Polynomial.coeff_mul_X_zero];exact zero_mem _
+  | succ i => rw [Polynomial.coeff_mul_X];exact hf i
+
+theorem rack_lineC (hP : P ∈ rackC k l a w z) (A B : Polynomial k) :
+    P*line A B ∈ rackC k (l+1) a w z := by
+  have h₁ := rack_constC A (rack_xC hP)
+  have h₂ := rack_constC B hP
+  rw [Banner.line,mul_add,mul_left_comm P (LC (cc A)) LV,mul_comm P (LC (cc B))]
+  have h₃ : rackC k l a w z ≤ rackC k (l+1) a w z := palette_mono (Nat.le_succ l) le_rfl
+  exact Submodule.add_mem _ h₁ (h₃ h₂)
+
+theorem rack_line_powC (hP : P ∈ rackC k l a w z) (A B : Polynomial k) (i : ℕ) :
+    P*line A B^i ∈ rackC k (l+i) a w z := by
+  induction i with
+  | zero => rwa [pow_zero,mul_one,add_zero]
+  | succ i ih =>
+    rw [pow_succ,←mul_assoc,←Nat.add_assoc]
+    exact rack_lineC ih A B
+
+theorem polar_rackC (hP : P ∈ rackC k l a w z) (A B C D : Polynomial k) :
+    polar l (line A B) (line C D) P ∈ rackC k l a w z := by
+  obtain ⟨hd,hf⟩ := in_rackC.mp hP
+  rw [polar_sum hd]
+  refine Submodule.sum_mem _ fun i hi => ?_
+  have hx := rack_line_powC (rack_line_powC (rack_cC (hf i)) A B i) C D (l-i)
+  rwa [zero_add,Nat.add_sub_of_le (Nat.le_of_lt_succ (mem_range.mp hi))] at hx
+
+theorem stable_axis (A : Axis k) (P : Labels k) (hp : P ∈ rackC k l a w z) :
+    A.swap l P ∈ rackC k l a w z :=
+  polar_rackC hp _ _ _ _
+
+end Aster71.Clipped
+end
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Clipped
+open Aster71.Contact Aster71.Banner MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+
+
+theorem tag_past (hP : P ∈ rackC k l a w z) (i : ℕ) :
+    WeightCap tag z ((Polynomial.taylor (xx 0) P).coeff i) := by
+  rw [Polynomial.taylor_coeff,Polynomial.eval_eq_sum,Polynomial.sum_def]
+  apply WeightCap.sum
+  intro j _
+  rw [Polynomial.hasseDeriv_coeff]
+  have hf := (caps.mp ((in_rackC.mp hP).2 (j+i))).2
+  have hc : WeightCap tag 0 (((j+i).choose i:ℕ):Form k) := by
+    rw [← map_natCast (MvPolynomial.C (σ:=Coord) (R:=Polynomial k))]
+    exact WeightCap.const _
+  have hv : WeightCap tag 0 (xx 0 : Form k) := WeightCap.var 0
+  exact ((hc.mul hf).mul (hv.pow j)).mono (by omega)
+
+theorem divisible_x3 (F : Form k) (D : Polynomial k) (t : ℕ) :
+    cc D ∣ (xx 3 : Form k)^t * F ↔ cc D ∣ F := by
+  constructor
+  · intro h
+    rw [C_dvd_iff_dvd_coeff] at h ⊢
+    intro x
+    have hh := h (Finsupp.single 3 t+x)
+    rwa [MvPolynomial.X_pow_eq_monomial,coeff_monomial_mul,one_mul] at hh
+  · intro hd; exact dvd_mul_of_dvd_right hd _
+
+theorem pole_raised (S : Labels k) (D : Polynomial k) (b t : ℕ) :
+    LC (xx 3 ^ t)*S ∈ atPole D b ↔ S ∈ atPole D b := by
+  rw [at_iff,at_iff]
+  simp only [Polynomial.taylor_mul,Polynomial.taylor_C,Polynomial.coeff_C_mul,
+    ←map_pow,divisible_x3]
+
+theorem split_cancellation (hP : P ∈ rackC k l a w z)
+    (he : P-LC (xx 3^(z+1))*S ∈ atPole D b) : P ∈ atPole D b := by
+  rw [at_iff] at he ⊢
+  intro i hi
+  have hv := he i hi
+  rw [map_sub,Polynomial.taylor_mul,Polynomial.taylor_C,Polynomial.coeff_sub,
+    Polynomial.coeff_C_mul,←map_pow,C_dvd_iff_dvd_coeff] at hv
+  rw [←map_pow,C_dvd_iff_dvd_coeff]
+  intro x
+  by_cases ht : x 3 ≤ z
+  · specialize hv x
+    have hn : ¬ Finsupp.single (3:Coord) (z+1) ≤ x := by
+      intro h
+      have hh := h 3
+      simp only [Finsupp.single_eq_same] at hh
+      omega
+    rw [MvPolynomial.coeff_sub,X_pow_eq_monomial,coeff_monomial_mul',if_neg hn,sub_zero] at hv
+    exact hv
+  · have hh : x ∉ ((Polynomial.taylor (xx 0) P).coeff i).support :=
+      fun hx => ht (by rw [←tag_eq];exact tag_past hP i x hx)
+    rw [notMem_support_iff.mp hh]
+    exact dvd_zero _
+
+end Aster71.Clipped
+end
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Clipped
+open Aster71.Contact Aster71.Banner MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+
+
+open Aster71.Trim
+
+theorem mono_in_box (hx : x ∈ Contact.entries a w z) (A : Polynomial k) :
+    MvPolynomial.monomial x A ∈ box k a w z := by
+  refine mem_box.mpr fun y hy => ?_
+  have he : y=x := mem_singleton.mp (support_monomial_subset hy)
+  rwa [he]
+
+theorem raise_rack (ha : z≤a) (hw : 3*z≤w) (hP : P ∈ rack k l (a-z) (w-3*z)) :
+    LC (xx 3 ^ z)*P ∈ rack k l a w := by
+  have hx : Finsupp.single 3 z ∈ Contact.entries z (3*z) (3*z) := by
+    rw [entry,ord_eq,Finsupp.degree_single]
+    norm_num [Finsupp.single_apply]
+    omega
+  have ht : (xx 3:Form k)^z ∈ box k z (3*z) (3*z) := by
+    rw [MvPolynomial.X_pow_eq_monomial]
+    exact mono_in_box hx _
+  have hd := rack_product ht hP
+  rwa [Nat.add_sub_of_le ha,Nat.add_sub_of_le hw] at hd
+
+theorem const_power (hF : F ∈ box k a w z) (hi : i≤l) :
+    LC F * LV^i ∈ rackC k l a w z := by
+  have hh : LC F * LV^i ∈ rackC k (0+i) a w z := by
+    clear hi
+    induction i with
+    | zero => rw [pow_zero,mul_one];exact rack_cC hF
+    | succ i ih =>
+      rw [pow_succ,←mul_assoc,←Nat.add_assoc]
+      exact rack_xC ih
+  exact palette_mono (by omega : 0+i≤l) le_rfl hh
+
+theorem loose_eq : rackC k l a w w = rack k l a w := rfl
+
+def raised (k : Type) [Field k] (l a w j : ℕ) : Submodule k (Labels k) :=
+  (rack k l (a-j) (w-3*j)).map (LinearMap.mulLeft k (Polynomial.C ((MvPolynomial.X 3 : Form k)^j)))
+
+theorem rack_sum (k : Type) [Field k] (l : ℕ) (ha : z+1≤a) (hw : 3*(z+1)≤w) :
+    rack k l a w = rackC k l a w z ⊔ raised k l a w (z+1) := by
+  apply le_antisymm
+  · intro P hP
+    obtain ⟨hd,hf⟩ := in_rack.mp hP
+    rw [P.as_sum_range_C_mul_X_pow' (Nat.lt_succ_of_le hd)]
+    refine Submodule.sum_mem _ fun i hi => ?_
+    have hi' := Nat.le_of_lt_succ (mem_range.mp hi)
+    have hh := hf i
+    generalize P.coeff i = F at hh ⊢
+    rw [F.as_sum,map_sum,sum_mul]
+    refine Submodule.sum_mem _ fun x hx => ?_
+    obtain ⟨hd',ho,_⟩ := entry.mp (mem_box.mp hh x hx)
+    by_cases ht : x 3 ≤ z
+    · exact Submodule.mem_sup_left (const_power
+        (mono_in_box (entry.mpr ⟨hd',ho,ht⟩) _) hi')
+    · apply Submodule.mem_sup_right
+      let y := Trim.sub3 (z+1) x
+      have hxy : Trim.add3 (z+1) y=x := Trim.add3_sub3 x (by omega)
+      have hy : y ∈ Contact.entries (a-(z+1)) (w-3*(z+1)) (w-3*(z+1)) := by
+        have h₁ := Trim.add3_degree y (z+1)
+        have h₂ := Trim.add3_order y (z+1)
+        rw [hxy] at h₁ h₂
+        have := ord_eq y
+        rw [entry]
+        omega
+      refine ⟨_,const_power (mono_in_box hy (F.coeff x)) hi',?_⟩
+      rw [LinearMap.mulLeft_apply,←mul_assoc,←Polynomial.C_mul,mul_comm ((MvPolynomial.X 3 : Form k) ^ (z+1)),←monomial_add_single]
+      unfold Trim.add3 at hxy
+      rw [hxy]
+  · refine sup_le rackC_le ?_
+    rintro _ ⟨S,hS,rfl⟩
+    exact raise_rack ha hw hS
+
+end Aster71.Clipped
+end
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Clipped
+open Aster71.Contact Aster71.Banner MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+
+
+def shortPole (D : Polynomial k) (l a w z b : ℕ) :=
+  (rackC k l a w z).map (testPole D b)
+
+def longPole (D : Polynomial k) (l a w z b : ℕ) :=
+  (raised k l a w z).map (testPole D b)
+
+theorem short_le : shortPole D l a w z b ≤ poleImage D l a w b :=
+  Submodule.map_mono rackC_le
+
+theorem long_le (ha : z≤a) (hw : 3*z≤w) : longPole D l a w z b ≤ poleImage D l a w b := by
+  apply Submodule.map_mono
+  rintro _ ⟨P,hP,rfl⟩
+  exact raise_rack ha hw hP
+
+theorem long_rank (D : Polynomial k) (l a w z b : ℕ) :
+    finrank k (longPole D l a w z b) = finrank k (poleImage D l (a-z) (w-3*z) b) := by
+  let V := rack k l (a-z) (w-3*z)
+  let θ : Labels k →ₗ[k] Labels k := LinearMap.mulLeft k (LC (xx 3 ^ z))
+  let f := testPole D b
+  have h (S : Labels k) : (f.comp θ) S = 0 ↔ f S = 0 := by
+    change testPole D b (LC (xx 3 ^ z) * S) = 0 ↔ testPole D b S = 0
+    exact pole_eq_zero.trans ((pole_raised S D b z).trans pole_eq_zero.symm)
+  have he := Contact.same_rank V (f.comp θ) f h
+  rw [Submodule.map_comp] at he
+  exact he
+
+theorem short_separate (D : Polynomial k) (l a w z b : ℕ) :
+    Disjoint (shortPole D l a w z b) (longPole D l a w (z+1) b) := by
+  rw [Submodule.disjoint_def]
+  rintro _ ⟨P,hP,rfl⟩ ⟨_,⟨S,hS,rfl⟩,he⟩
+  rw [LinearMap.mulLeft_apply] at he
+  rw [pole_eq_zero]
+  apply split_cancellation (S:=S) hP
+  rw [←pole_eq_zero,map_sub,he,sub_self]
+
+theorem short_rank (hD : 0<D.natDegree) (ha : z+1≤a) (hw : 3*(z+1)≤w) (l b : ℕ) :
+    finrank k (poleImage D l a w b) = finrank k (shortPole D l a w z b) +
+      finrank k (poleImage D l (a-(z+1)) (w-3*(z+1)) b) := by
+  haveI : Module.Finite k (poleImage D l a w b) := pole_finite hD l a w b
+  haveI : Module.Finite k (shortPole D l a w z b) :=
+    Submodule.finiteDimensional_of_le short_le
+  haveI : Module.Finite k (longPole D l a w (z+1) b) :=
+    Submodule.finiteDimensional_of_le (long_le ha hw)
+  have hs : poleImage D l a w b =
+      shortPole D l a w z b ⊔ longPole D l a w (z+1) b := by
+    rw [poleImage,rack_sum k l ha hw,Submodule.map_sup];rfl
+  rw [hs,add_dim _ _ (short_separate ..),long_rank]
+
+end Aster71.Clipped
+end
+end
+end UnitCroppedPole
+
+section UnitCroppedReserve
+set_option autoImplicit false
+
+section
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Clipped
+open Aster71.Contact Aster71.Banner MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+
+
+open Aster71.Biv
+
+def mass (a w z : ℕ) := (Contact.entries a w z).card
+def degC (a w z : ℕ) := ∑ x ∈ Contact.entries a w z,x.degree
+def derC (a w z : ℕ) := ∑ x ∈ Contact.entries a w z,(x 1+x 2+x 3)
+def poleC (a w z : ℕ) := poleBox a w - poleBox (a-(z+1)) (w-3*(z+1))
+
+structure Fits (a w z : ℕ) : Prop where
+  tall : w≤a
+  deep : 3*(z+1)≤w
+  proper : poleFast (a-(z+1)) (w-3*(z+1)) ≤ poleFast a w
+
+theorem Fits.small (h : Fits a w z) : w-3*(z+1) ≤ a-(z+1) := by
+  have := h.tall
+  omega
+
+theorem Fits.first (h : Fits a w z) : z<a := by
+  have := h.deep
+  have := h.tall
+  omega
+
+theorem Fits.mass_sum (h : Fits a w z) :
+    sizeBox a w = mass a w z + sizeBox (a-(z+1)) (w-3*(z+1)) := by
+  simpa only [sum_const,smul_eq_mul,mul_one,Nat.sub_sub,mass,sizeBox] using
+    Trim.entries_split (w:=w) (n:=w-3*(z+1)) (by have := h.deep;omega) h.first
+      (fun _ => (1:ℕ))
+
+theorem Fits.deg_sum (h : Fits a w z) :
+    degBox a w = degC a w z + (degBox (a-(z+1)) (w-3*(z+1)) +
+      (z+1)*sizeBox (a-(z+1)) (w-3*(z+1))) := by
+  rw [degBox,Trim.entries_split (w:=w) (n:=w-3*(z+1)) (by have := h.deep;omega) h.first]
+  simp only [Trim.add3_degree,sum_add_distrib,sum_const,smul_eq_mul,Nat.sub_sub,degC,degBox,sizeBox]
+  ring
+
+theorem der_raise (x : Shape) (j : ℕ) :
+    Trim.add3 j x 1 + Trim.add3 j x 2 + Trim.add3 j x 3 = x 1 + x 2 + x 3 + j := by
+  rw [Trim.slot3]
+  simp only [Trim.add3,Finsupp.add_apply,Finsupp.single_apply]
+  norm_num
+  omega
+
+theorem Fits.der_sum (h : Fits a w z) :
+    derBox a w = derC a w z + (derBox (a-(z+1)) (w-3*(z+1)) +
+      (z+1)*sizeBox (a-(z+1)) (w-3*(z+1))) := by
+  rw [derBox,Trim.entries_split (w:=w) (n:=w-3*(z+1)) (by have := h.deep;omega) h.first]
+  simp only [der_raise,sum_add_distrib,sum_const,smul_eq_mul,Nat.sub_sub,derC,derBox,sizeBox]
+  ring
+
+theorem Fits.pole_sum (h : Fits a w z) :
+    poleBox a w = poleC a w z + poleBox (a-(z+1)) (w-3*(z+1)) := by
+  rw [poleC,pole_fast h.tall,pole_fast h.small,Nat.sub_add_cancel h.proper]
+
+end Aster71.Clipped
+end
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Clipped
+open Aster71.Contact Aster71.Banner MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+
+
+open Aster71.Biv
+
+theorem rankC (hD : 0<D.natDegree) (h : Fits a w z) (ha : a≤b) (hb : b≤l) :
+    finrank k (shortPole D l a w z b)+D.natDegree*((l+1)*degC a w z)=
+      D.natDegree*((l+1)*(b*mass a w z+derC a w z)+poleC a w z) := by
+  have hf := full_rank hD h.tall ha hb
+  have ht := full_rank hD h.small ((Nat.sub_le _ _).trans ha) hb
+  rw [short_rank hD h.first h.deep,h.deg_sum,h.mass_sum,h.der_sum,h.pole_sum] at hf
+  ring_nf at hf ht ⊢
+  omega
+
+def massC (a w z : ℕ) :=
+  massFast a w - massFast (a-(z+1)) (w-3*(z+1))
+def fullC (a w z : ℕ) :=
+  degFast a w - (degFast (a-(z+1)) (w-3*(z+1)) +
+    (z+1)*massFast (a-(z+1)) (w-3*(z+1)))
+def partC (a w z : ℕ) :=
+  derFast a w - (derFast (a-(z+1)) (w-3*(z+1)) +
+    (z+1)*massFast (a-(z+1)) (w-3*(z+1)))
+def extraC (a w z : ℕ) :=
+  poleFast a w - poleFast (a-(z+1)) (w-3*(z+1))
+
+theorem Fits.massC (h : Fits a w z) : mass a w z = Clipped.massC a w z := by
+  rw [Clipped.massC,←mass_fast h.tall,←mass_fast h.small,h.mass_sum,Nat.add_sub_cancel]
+
+theorem Fits.fullC (h : Fits a w z) : degC a w z = Clipped.fullC a w z := by
+  rw [Clipped.fullC,←deg_fast h.tall,←deg_fast h.small,←mass_fast h.small,h.deg_sum,Nat.add_sub_cancel]
+
+theorem Fits.partC (h : Fits a w z) : derC a w z = Clipped.partC a w z := by
+  rw [Clipped.partC,←der_fast h.tall,←der_fast h.small,←mass_fast h.small,h.der_sum,Nat.add_sub_cancel]
+
+theorem Fits.extraC (h : Fits a w z) : poleC a w z = Clipped.extraC a w z := by
+  rw [Clipped.extraC,poleC,pole_fast h.tall,pole_fast h.small]
+theorem linear_lowerC (a w z d n : ℕ) :
+    n*mass a w z ≤ Contact.columns a w z d n+d*degC a w z := by
+  rw [mass,mul_comm,←smul_eq_mul,←sum_const,Contact.columns,degC,mul_sum,←sum_add_distrib]
+  exact sum_le_sum fun x _ => by omega
+
+theorem linear_exactC (hn : d*a≤n) (w z : ℕ) :
+    n*mass a w z = Contact.columns a w z d n+d*degC a w z := by
+  rw [mass,mul_comm,←smul_eq_mul,←sum_const,Contact.columns,degC,mul_sum,←sum_add_distrib]
+  exact sum_congr rfl fun x hx =>
+    (Nat.sub_add_cancel ((Nat.mul_le_mul_left d (Contact.entry.mp hx).1).trans hn)).symm
+
+
+end Aster71.Clipped
+end
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Clipped
+open Aster71.Contact Aster71.Banner MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+
+
+theorem stretchC (hh : H ∈ box k c u 2) (hc : c≤a) (hu : u≤w) (hz : 2≤z)
+    (hP : P ∈ rackC k l (a-c) (w-u) (z-2)) : LC H*P ∈ rackC k l a w z := by
+  have hx := rack_productC hh hP
+  rwa [Nat.add_sub_of_le hc,Nat.add_sub_of_le hu,Nat.add_sub_of_le hz] at hx
+
+theorem phys_relax : physical k a w z d n ≤ physical k a w w d n :=
+  fun _ hf => relax hf
+
+def store (pin msg : ι → k) (μ : ι → ℕ) (H : Form k) (D : Polynomial k)
+    (π : Labels k →ₗ[k] Labels k) (l a w z d n : ℕ) :=
+  curtail (k:=k) (M:=Labels k) (atPole D a)
+    (rackC k l (a-H.totalDegree) (w-Raw.index H) (z-2))
+    (Banner.palette l (reserveC pin msg μ H a w z d n)) (LinearMap.mulLeft k (LC H)) π
+
+theorem in_store : P ∈ store pin msg μ H D π l a w z d n ↔
+    P ∈ Banner.palette l (reserveC pin msg μ H a w z d n) ∧
+      ∃ S ∈ rackC k l (a-H.totalDegree) (w-Raw.index H) (z-2),π P-LC H*S ∈ atPole D a := by
+  unfold store
+  exact in_curtail (M:=Labels k) (atPole D a)
+    (rackC k l (a-H.totalDegree) (w-Raw.index H) (z-2))
+    (Banner.palette l (reserveC pin msg μ H a w z d n))
+    (LinearMap.mulLeft k (LC H)) π P
+
+theorem store_le : store pin msg μ H D π l a w z d n ≤ Banner.palette l (physical k a w z d n) :=
+  fun _ hp => palette_mono le_rfl reserve_leC (in_store.mp hp).1
+
+theorem store_sub : store pin msg μ H D π l a w z d n ≤ archive pin msg μ H D π l a w d n := by
+  intro P hp
+  obtain ⟨hP,S,hS,he⟩ := in_store.mp hp
+  refine in_archive.mpr ⟨palette_mono le_rfl ?_ hP,S,rackC_le hS,he⟩
+  intro F hF
+  exact ⟨phys_relax hF.1,hF.2⟩
+
+instance store_finite : Module.Finite k (store pin msg μ H D π l a w z d n) :=
+  Submodule.finiteDimensional_of_le (K:=k) (V:=Labels k) store_sub
+
+theorem short_finite (hD : 0<D.natDegree) (l a w z b : ℕ) :
+    Module.Finite k (shortPole D l a w z b) := by
+  haveI := pole_finite hD l a w b
+  exact Submodule.finiteDimensional_of_le (K:=k) short_le
+
+theorem store_rank (hh : Raw.Atom R H) (hD : 0<D.natDegree)
+    (ha : H.totalDegree≤a) (hw : Raw.index H≤w) (hz : 2≤z)
+    (ht : H ∈ box k H.totalDegree (Raw.index H) 2)
+    (hp : ∀ P ∈ rackC k l a w z,π P ∈ rackC k l a w z)
+    (pin msg : ι → k) (μ : ι → ℕ) (d n : ℕ) :
+    (l+1)*finrank k (reserveC pin msg μ H a w z d n)+
+        finrank k (shortPole D l (a-H.totalDegree) (w-Raw.index H) (z-2) a) ≤
+      finrank k (shortPole D l a w z a)+finrank k (store pin msg μ H D π l a w z d n) := by
+  have hs := @curtail_bound k _ (Labels k) _ _ (rackC k l a w z) (atPole D a)
+    (rackC k l (a-H.totalDegree) (w-Raw.index H) (z-2))
+    (Banner.palette l (reserveC pin msg μ H a w z d n))
+  have h₁ := hs (LinearMap.mulLeft k (LC H)) π
+  have h₂ := h₁ (short_finite hD l a w z a) (palette_finite (l:=l) (V:=reserveC pin msg μ H a w z d n))
+  have h₃ := h₂ (fun P hP => hp P (palette_mono le_rfl (reserve_leC.trans phys_le) hP))
+  have h₄ := h₃ (fun P hP => stretchC ht ha hw hz hP)
+  have h₅ := h₄ (fun P => pole_cancel (P:=P) (b:=a) hh (Polynomial.ne_zero_of_natDegree_gt hD))
+  rw [←palette_dim]
+  exact h₅
+
+end Aster71.Clipped
+end
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Clipped
+open Aster71.Contact Aster71.Banner MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+
+def creditC (l a w z b u n L h : ℕ) :=
+  (l+1)*(n*mass a w z+L*mass (a-b) (w-u) (z-2)+131071*degC (a-b) (w-u) (z-2)+
+    h*derC (a-b) (w-u) (z-2))+h*poleC (a-b) (w-u) (z-2)
+
+def debitC (l a w z b u n h δ c : ℕ) :=
+  (l+1)*(n*mass (a-b) (w-u) (z-2)+131071*degC a w z+h*derC a w z+262144*δ+c)+h*poleC a w z
+
+
+theorem residual_columnsC {L : ℕ} (hn : L+131071*(a-b)≤n) (w z h : ℕ) :
+    (n+h*a)*mass (a-b) w z =
+      columns (a-b) w z (131071+h) (n+h*a-L)+(131071+h)*degC (a-b) w z+L*mass (a-b) w z := by
+  have he : (131071+h)*(a-b) ≤ n+h*a-L := by
+    rw [add_mul]
+    have := Nat.mul_le_mul_left h (Nat.sub_le a b)
+    omega
+  rw [←linear_exactC he,←add_mul,Nat.sub_add_cancel (by omega)]
+
+variable [Fintype ι] [CharP k 2130706433]
+
+theorem archive_surplusC (hh : Raw.Atom R H) (hD : 0<D.natDegree)
+    (ha : Fits a w z) (hw : Fits (a-H.totalDegree) (w-Raw.index H) (z-2)) (hl : a≤l)
+    (ht : H ∈ box k H.totalDegree (Raw.index H) 2)
+    (hp : ∀ P ∈ rackC k l a w z,π P ∈ rackC k l a w z)
+    (hf : ∀ i,Precision (pin i) (msg i) H (μ i)) (hc : Fintype.card ι=262144)
+    (hM : MeterC H.totalDegree (Raw.index H) a w z m e δ)
+    (hn : altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n)
+    (hg : debitC l a w z H.totalDegree (Raw.index H) n D.natDegree δ c <
+      creditC l a w z H.totalDegree (Raw.index H) n (altitude (131071+D.natDegree) H) D.natDegree) :
+    (l+1)*c+(l+1)*columns (a-H.totalDegree) (w-Raw.index H) (z-2)
+      (131071+D.natDegree) (n+D.natDegree*a-altitude (131071+D.natDegree) H) <
+      finrank k (store pin msg (fun i => m-e*μ i) H D π l a w z (131071+D.natDegree)
+        (n+D.natDegree*a)) := by
+  let h := D.natDegree
+  let L := altitude (131071+h) H
+  let b := H.totalDegree
+  let u := Raw.index H
+  have h₁ := linear_lowerC a w z (131071+h) (n+h*a)
+  have h₂ := residual_columnsC hn (w-u) (z-2) h
+  have h₃ := rankC hD ha le_rfl hl
+  have h₄ := rankC hD hw (Nat.sub_le _ _) hl
+  have h₅ := reserve_boundC hM ht hh hf hc (131071+h) (n+h*a)
+  have h₆ := store_rank hh hD hM.size hM.width hM.cap ht hp pin msg (fun i => m-e*μ i)
+    (131071+h) (n+h*a)
+  exact Aster71.Banner.paid (l+1) a n L h δ c _ _ _ _ _ _ (mass a w z) (mass (a-b) (w-u) (z-2))
+    (degC a w z) (degC (a-b) (w-u) (z-2)) (derC a w z) (derC (a-b) (w-u) (z-2))
+    (poleC a w z) (poleC (a-b) (w-u) (z-2)) h₁ h₂ h₃ h₄ h₅ h₆ hg
+
+end Aster71.Clipped
+end
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Clipped
+open Aster71.Contact Aster71.Banner MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+
+
+def endWeight {B : Type} [CommSemiring B] (F : MvPolynomial Coord B) := weightedTotalDegree tag F
+
+theorem endWeight_eq {B : Type} [CommSemiring B] (F : MvPolynomial Coord B) :
+    endWeight F = F.degreeOf 3 := by
+  rw [endWeight,weightedTotalDegree,degreeOf_eq_sup]
+  simp only [tag_eq]
+
+theorem clipped_box : F ∈ box k a w z ↔
+    F.totalDegree ≤ a ∧ Raw.index F ≤ w ∧ endWeight F ≤ z := by
+  rw [caps,full_box,endWeight,weightedTotalDegree,Finset.sup_le_iff]
+  exact and_assoc
+
+def multipleC (H : Form k) (a w z d n : ℕ) :=
+  (physical k (a-H.totalDegree) (w-Raw.index H) (z-2) d
+    (n-altitude d H)).map (LinearMap.mulLeft k H)
+
+instance multiple_finiteC : Module.Finite k (multipleC H a w z d n) := by
+  unfold multipleC
+  infer_instance
+
+theorem multiple_dimC (H : Form k) (a w z d n : ℕ) :
+    finrank k (multipleC H a w z d n) ≤
+      columns (a-H.totalDegree) (w-Raw.index H) (z-2) d (n-altitude d H) := by
+  rw [←physical_dim k]
+  exact Submodule.finrank_map_le ..
+
+theorem factor_physicalC (ht : endWeight H = 2) (hF : F ∈ physical k a w z d n) (hd : H ∣ F) :
+    F ∈ multipleC H a w z d n := by
+  by_cases h₀ : F = 0
+  · rw [h₀]
+    exact zero_mem _
+  obtain ⟨x,hx⟩ := support_nonempty.mpr h₀
+  have hn := (Nat.zero_le _).trans_lt (phys_mem.mp hF _ hx).2
+  obtain ⟨G,rfl⟩ := hd
+  obtain ⟨h₁,h₂⟩ := mul_ne_zero_iff.mp h₀
+  obtain ⟨hb,hh⟩ := (physical_iff hn).mp hF
+  rw [clipped_box,totalDegree_mul_of_isDomain h₁ h₂,index_mul h₁ h₂,
+    endWeight_eq,degreeOf_mul_eq h₁ h₂,←endWeight_eq H,←endWeight_eq G,ht] at hb
+  rw [altitude_mul h₁ h₂] at hh
+  refine ⟨G,(physical_iff (by omega)).mpr ⟨clipped_box.mpr ⟨by omega,by omega,by omega⟩,by omega⟩,rfl⟩
+
+
+variable {V : Submodule k (Labels k)}
+theorem layer_stopC (htop : endWeight H = 2) (hv : V≤Banner.palette l (physical k a w z d n))
+    (hh : ∀ P ∈ layer V H l a w d n r,LC H ∣ P) :
+    finrank k (layer V H l a w d n r) ≤ (l+1)*columns (a-H.totalDegree)
+      (w-Raw.index H) (z-2) d (n-Raw.altitude d H) := by
+  have he : layer V H l a w d n r ≤ Banner.palette l (multipleC H a w z d n) := by
+    intro P hP
+    obtain ⟨hd,hf⟩ := mem_palette.mp (hv hP.1)
+    have ht := (Polynomial.C_dvd_iff_dvd_coeff H P).mp (hh P hP)
+    exact mem_palette.mpr ⟨hd,fun i => factor_physicalC htop (hf i) (ht i)⟩
+  refine (Submodule.finrank_mono (R:=k) (M:=Labels k) he).trans ?_
+  rw [palette_dim]
+  exact Nat.mul_le_mul_left _ (multiple_dimC ..)
+
+end Aster71.Clipped
+end
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Clipped
+open Aster71.Contact Aster71.Banner MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+
+variable {E : Type} [Field E] [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+local notation "ν" => algebraMap (Polynomial k) E
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "CE" => MvPolynomial.C (σ:=Coord) (R:=E)
+local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
+variable {M : Type} [AddCommGroup M] [Module E M] {ρ : Labels k → M}
+  {V : Submodule k (Labels k)} {bill : ℕ → ℕ}
+
+variable {cap : ℕ → Submodule E M} {fees bdr : ℕ → ℕ}
+
+theorem sieveC [Module.Finite k V] (hz : faithful H E ρ) (htop : endWeight H = 2) (hv : V≤Banner.palette l (physical k a w z d n))
+    (h₀ : cap 0=⊥) (hc : Monotone cap)
+    (hf : ∀ t,Module.Finite E (cap t)) (hm : ∀ t≤w,finrank E (cap (t+1))=finrank E (cap t)+(l+1)*fees t)
+    (hV : ∀ P ∈ V,ρ P ∈ cap (w+1))
+    (hg : ∑ t ∈ range (w+1),fees t*bdr t ≤ c)
+    (hp : (l+1)*c+(l+1)*columns (a-H.totalDegree) (w-Raw.index H)
+      (z-2) d (n-Raw.altitude d H) < finrank k V) :
+    ∃ t≤w,∃ y ∈ fleet E ρ (layer V H l a w d n (bdr t)),y ∈ cap (t+1) ∧ y≠0 := by
+  by_contra! hx
+  have hr : ∀ t≤w,Disjoint (fleet E ρ (layer V H l a w d n (bdr t))) (cap (t+1)) :=
+    fun t ht => Submodule.disjoint_def.mpr (hx t ht)
+  have hs : ∀ P ∈ layer V H l a w d n (bdr w),LC H ∣ P :=
+    fun P hP => zero_factor hz (hx w le_rfl _ (enters hP) (hV P hP.1))
+  have hh : ∑ r ∈ range (bdr w),due w (fun t => (l+1)*fees t) bdr r ≤ (l+1)*c := by
+    apply (due_total ..).trans
+    simp_rw [Nat.mul_assoc]
+    rw [←mul_sum]
+    exact Nat.mul_le_mul_left _ hg
+  have hv' : V ≤ physically k l a w d n := hv.trans (palette_mono le_rfl phys_relax)
+  have hb := layer_bill (V:=V) (H:=H) (l:=l) (a:=a) (w:=w) (d:=d) (n:=n)
+    (bill:=due w (fun t => (l+1)*fees t) bdr) (m:=bdr w) hz
+    (fun r _ => fleet_limit h₀ hc hf hm hV hr r)
+  rw [layer_start hv'] at hb
+  exact hp.not_ge (hb.trans (Nat.add_le_add hh (layer_stopC htop hv hs)))
+
+
+end Aster71.Clipped
+end
+end
+end UnitCroppedReserve

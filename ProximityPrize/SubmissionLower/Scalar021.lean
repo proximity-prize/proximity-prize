@@ -1,11 +1,13 @@
--- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
-import ProximityPrize.SubmissionLower.PlaneCurve
-import ProximityPrize.SubmissionLower.Slateord7_22
+import ProximityPrize.SubmissionLower.PlaneGuard
+import ProximityPrize.SubmissionLower.Slateord7_8
 import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.RingTheory.Localization.Ideal
-import ProximityPrize.SubmissionLower.Scalar020
+
 set_option linter.all false
 set_option Elab.async false
+
+-- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
@@ -49,7 +51,7 @@ variable {b₀ u₀ : ℕ} {w₀ : K → ℕ} {a₀ : ℚ}
   [CharP E 2130706433]
 
 def stripFee (s v : ℕ) : ℕ :=
-  if v ≤ s ∧ 25 ≤ v ∧ s ≤ 438 ∧ 77750 ≤ Trace.slim s v then Trace.slim s v * 75216 + 117630 else 7707000000
+  if v ≤ s ∧ 25 ≤ v ∧ s ≤ 438 ∧ 77750 ≤ Trace.slim s v then Trace.slim s v * 75298 + 117790 else 7718000000
 
 theorem stripFee_pos (s v : ℕ) : 0 < stripFee s v := by
   unfold stripFee
@@ -61,7 +63,7 @@ theorem plane_strip (hm : Model B₀ R b₀ u₀)
     (hvar : i₀ ∈ R.vars) (ha : active R i₀) (hi : i₀ < 3)
     (hz : ∀ z ∈ T, ∀ i : Coord, i₀ < i → j₀ z i = 0)
     (hs : Speeds B₀ 6 s v₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(u₀-i₀.val)+1 ≤ v₀)
-    (hdeg : b₀ ≤ 229) (hR : ShortEq k R) :
+    (hdeg : b₀ ≤ 240) (hR : ShortEq k R) :
     RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 ((stripFee s v₀:ℚ)/(6:ℚ)^2) := by
   have hl : Law R i₀ b₀ u₀ := ⟨hm.law.ordinary,hm.law.index,ha⟩
   have hβ := hr.bounds.2.2.2.2.2.2.2.2.2.1
@@ -74,8 +76,8 @@ theorem plane_strip (hm : Model B₀ R b₀ u₀)
   let C₀ := (r.c+1:ℚ)/6
   have hpos : 0 < (Trace.slim s v₀:ℚ) := by
     exact_mod_cast (show 0 < Trace.slim s v₀ by have := (Trace.slim_base s v₀).1; omega)
-  let A : ℚ := if v₀ ≤ s ∧ 25 ≤ v₀ ∧ s ≤ 438 ∧ 77750 ≤ Trace.slim s v₀ then ((Trace.slim s v₀:ℚ)*75216)/6^2 else C₀*((r.surface:ℚ)/6)
-  have hc' : (r.c:ℚ)+1 ≤ 117630 := by exact_mod_cast (show r.c+1 ≤ 117630 by have := hr.tight;omega)
+  let A : ℚ := if v₀ ≤ s ∧ 25 ≤ v₀ ∧ s ≤ 438 ∧ 77750 ≤ Trace.slim s v₀ then ((Trace.slim s v₀:ℚ)*75298)/6^2 else C₀*((r.surface:ℚ)/6)
+  have hc' : (r.c:ℚ)+1 ≤ 117790 := by exact_mod_cast (show r.c+1 ≤ 117790 by have := hr.tight;omega)
   have ha' : C₀*(49584/6) ≤ A := by
     unfold A
     split
@@ -89,7 +91,7 @@ theorem plane_strip (hm : Model B₀ R b₀ u₀)
     unfold stripFee A
     split
     · unfold C₀;push_cast;linarith only [hc']
-    exact (hr.scalar_end (l:=6)).trans (div_le_div_of_nonneg_right (by norm_num) (by positivity))
+    exact hr.scalar_end (l:=6)
   have hdirect : A ≤ (stripFee s v₀:ℚ)/6^2 := le_trans (le_add_of_nonneg_right
     (by unfold C₀;positivity)) hent
   let M := coeff (B₀.chart E) P 2
@@ -169,9 +171,9 @@ theorem plane_strip (hm : Model B₀ R b₀ u₀)
         (by decide) hwidth hsp.1 hsp.2.1 hsp.2.2.1 hsp.2.2.2 hprime hdim h₃ htan h₁ h₂ hreg hbase hm.prime
         (hm.law.ordinary.trans hdeg) hR ha (fun z hz => (mem_filter.mp hz).2) hneq
       have hm' : ((Trace.slim s v₀:ℚ)/(6:ℚ))*(r.surface/6) ≤ A := by
-        rw [show A = ((Trace.slim s v₀:ℚ)*75216)/6^2 from if_pos hsp]
+        rw [show A = ((Trace.slim s v₀:ℚ)*75298)/6^2 from if_pos hsp]
         linarith only [mul_le_mul_of_nonneg_left
-          (show (r.surface:ℚ) ≤ 75216 by exact_mod_cast hr.ceiling.trans (by decide)) hpos.le]
+          (show (r.surface:ℚ) ≤ 75298 by exact_mod_cast hr.ceiling) hpos.le]
       have heavy : Heavy B₀ P S j₀ s v₀ 6 ((Trace.slim s v₀:ℚ)/(6:ℚ)) r.surface :=
         ⟨hprime,hdim,fun z hu => hv z (hS hu),hs.pos,hs.horizontal,hs.vertical,
           by positivity,hc₂,fun h₀ => h' (cap_mono h₀ (fun _ => le_rfl)
@@ -192,7 +194,7 @@ theorem Model.narrowIndex
     (hvar : i₀ ∈ R.vars) (ha : active R i₀) (hi : i₀ < 3)
     (ht : T.Nonempty) (he : ∀ z ∈ T,eval (j₀ z) R = 0)
     (hs : Speeds B₀ 6 s v₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(u₀-i₀.val)+1 ≤ v₀)
-    (hdeg : b₀ ≤ 229) :
+    (hdeg : b₀ ≤ 240) :
     (T.card:ℚ) ≤ ((stripFee s v₀:ℚ)/(6:ℚ)^2) * mixed B₀.a B₀.b b₀ u₀ 1 3 := by
   have hn := hd.length
   have h₀ := frozen hj i₀
@@ -407,7 +409,7 @@ structure Gate (a w b u r t z n m : ℕ) (s f κ ε τ σ : ℚ) : Prop where
   cap : costM b u s b u ≤ κ
   horizontal : ((a+3:ℕ):ℚ)*20 ≤ τ*s
   vertical : ((w+3:ℕ):ℚ) ≤ τ*vRate u
-  margin : 117630*costM b u s (a+3) (w+3)*τ*(density f n + κ/2) ≤ ε^2*f
+  margin : 117790*costM b u s (a+3) (w+3)*τ*(density f n + κ/2) ≤ ε^2*f
   valid : Valid (costH b u s) (costM b u s b u) (costM b u s r t)
     (costM b u s (a+3) (w+3) + ε + z*costM b u s r t) (density f n)
     a m (occupancy a w b u r t z a) κ σ
@@ -438,10 +440,10 @@ theorem blend (h₁ : Gate a w l u r t z n m s₁ f κ ε τ σ)
 variable (h : Gate a w b u r t z n m s f κ ε τ σ)
 include h
 
-theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 229)
-    (hl : 1 ≤ l) (hl' : l ≤ 229) (he : l*s = j) :
+theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 240)
+    (hl : 1 ≤ l) (hl' : l ≤ 240) (he : l*s = j) :
     ∃ B : Box Coord,∃ l, Gauge B b u l s := by
-  apply gauge hu (by omega) h.first _ hl (by omega) he
+  apply gauge hu (hb.trans (by decide)) h.first _ hl (hl'.trans (by decide)) he
   rcases b with _|b
   · simp only [Nat.zero_sub,Nat.cast_zero,mul_zero]
     exact le_trans (by positivity) h.first
@@ -450,7 +452,7 @@ theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 229)
   push_cast at hh
   linarith only [hh]
 
-theorem fit (hg : Gauge B b u l s) (ht : 0 ≤ τ) (hε : 0 < ε) (hf : 0 < f) :
+theorem fit (hg : Gauge B b u l s) (ht : 0 ≤ τ) (hε : 0 < ε) :
     Margin B b u l a w n f κ ε := by
   have hl : 0 < (l:ℚ) := Nat.cast_pos.mpr hg.speed.pos
   refine ⟨hε,τ,ht,?_,?_,?_⟩
@@ -460,19 +462,11 @@ theorem fit (hg : Gauge B b u l s) (ht : 0 ≤ τ) (hε : 0 < ε) (hf : 0 < f) :
     linarith only [h₁,h₂]
   · rw [hg.vert,Nat.cast_mul,←mul_assoc,div_mul_cancel₀ _ hl.ne']
     exact h.vertical
-  have hκ : 0 ≤ κ := le_trans (hg.mixed_eq b u ▸ charge_nonneg hg.toRoom l b u b u) h.cap
-  have hd : 0 ≤ density f n + κ / 2 := add_nonneg (mul_nonneg (div_nonneg (by norm_num) hf.le) (Nat.cast_nonneg n)) (by linarith only [hκ])
-  have hc := charge_nonneg hg.toRoom l b u (a+3) (w+3)
-  have hm : 117485*charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) ≤
-      117630*charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) := by
-    have h0 : 0 ≤ charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) := mul_nonneg (mul_nonneg hc ht) hd
-    linarith only [h0]
-  have hm' : 117630*charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) ≤ ε^2*f := by
+  apply le_trans _ (show 117790*charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) ≤ ε^2*f by
     rw [hg.mixed_eq]
-    exact h.margin
-  refine le_trans ?_ (hm.trans hm')
+    exact h.margin)
   exact mul_le_mul_of_nonneg_left (min_le_left _ _)
-    (mul_nonneg (mul_nonneg (by norm_num) hc) ht)
+    (mul_nonneg (mul_nonneg (by norm_num) (charge_nonneg hg.toRoom ..)) ht)
 
 end Gate
 
@@ -503,9 +497,9 @@ def Licensed (a w b u r t z n : ℕ) (f σ : ℚ) : Prop :=
   ∃ (B : Box Coord) (l m : ℕ) (s κ ε τ : ℚ),
     b ≤ m ∧ 0 < ε ∧ 0 ≤ τ ∧ Gauge B b u l s ∧ Gate a w b u r t z n m s f κ ε τ σ
 
-theorem bracket {s₁ s₂ : ℕ} (hl : l ≤ b) (hv : b ≤ v) (hc : v ≤ 229) :
+theorem bracket {s₁ s₂ : ℕ} (hl : l ≤ b) (hv : b ≤ v) (hc : v ≤ 240) :
     ∃ (p q : ℚ) (i j : ℕ),0 ≤ p ∧ 0 ≤ q ∧ p+q=1 ∧ (b:ℚ)=p*l+q*v ∧
-      1 ≤ i ∧ i ≤ 229 ∧ i*(p*s₁+q*s₂) = (j:ℚ) := by
+      1 ≤ i ∧ i ≤ 240 ∧ i*(p*s₁+q*s₂) = (j:ℚ) := by
   rcases lt_or_eq_of_le (hl.trans hv) with ht|ht
   · have h₀ : (0:ℚ) < (v:ℚ)-l := sub_pos.mpr (by exact_mod_cast ht)
     have h₁ : (l:ℚ) ≤ b := by exact_mod_cast hl
@@ -528,18 +522,18 @@ theorem Licensed.between {s₁ s₂ : ℕ}
     (h₁ : Gate a w l u r t z n v (s₁:ℚ) f κ ε τ σ)
     (h₂ : Gate a w v u r t z n v (s₂:ℚ) f κ ε τ σ)
     (hε : 0 < ε) (hτ : 0 ≤ τ)
-    (hu : 3 ≤ u) (hc : v ≤ 229) (hl : l ≤ b) (hv : b ≤ v) :
+    (hu : 3 ≤ u) (hc : v ≤ 240) (hl : l ≤ b) (hv : b ≤ v) :
     Licensed a w b u r t z n f σ := by
   obtain ⟨p,q,i,j,hp,hq,hs,hb,hi,hi',he⟩ := bracket (s₁:=s₁) (s₂:=s₂) hl hv hc
   have hh := Gate.blend h₁ h₂ hp hq hs hb rfl
   obtain ⟨B,l,hg⟩ := hh.gauge_for hu (hv.trans hc) hi hi' he
   exact ⟨B,l,_,_,_,_,_,hv,hε,hτ,hg,hh⟩
 
-theorem origin_gauge (hu : 3 ≤ u) (hb : b ≤ 229) :
+theorem origin_gauge (hu : 3 ≤ u) (hb : b ≤ 240) :
     ∃ B : Box Coord,∃ l,Gauge B b u l (originRate b u) := by
   have h₁ : 33*vRate u ≤ originRate b u := le_max_left ..
   have h₂ : 40*(b-1) ≤ originRate b u := le_max_right ..
-  exact gauge (l:=1) hu (by omega) (by exact_mod_cast h₁) (by exact_mod_cast h₂)
+  exact gauge (l:=1) hu (hb.trans (by decide)) (by exact_mod_cast h₁) (by exact_mod_cast h₂)
     (by decide) (by decide) (j:=originRate b u) (by simp)
 
 end Scalar7109.Layers

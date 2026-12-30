@@ -1,6 +1,4 @@
--- ArcCurve
--- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.Gate7101
+import ProximityPrize.SubmissionLower.Tiny7101
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.RingTheory.EuclideanDomain
 import Mathlib.Algebra.Polynomial.OfFn
@@ -8,8 +6,12 @@ import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Matrix.ToLin
+
 set_option linter.all false
 set_option Elab.async false
+
+-- ArcCurve
+-- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 section
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

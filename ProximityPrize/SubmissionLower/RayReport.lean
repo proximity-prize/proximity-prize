@@ -1,8 +1,10 @@
 import ProximityPrize.SubmissionLower.RayMain
 import ProximityPrize.SubmissionLower.RayTailA
 import ProximityPrize.SubmissionLower.RayTailB
+
 set_option linter.all false
 set_option Elab.async false
+
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 13000

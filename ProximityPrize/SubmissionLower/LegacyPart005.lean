@@ -32,8 +32,10 @@ import ArkLib.Data.MvPolynomial.WeightedDegree.Products
 import ArkLib.Data.Polynomial.Differential.OrderZeroPresentation
 import ArkLib.Data.Polynomial.ResultantDegree
 import Mathlib.Data.Int.Star
+
 set_option linter.all false
 set_option Elab.async false
+
 section GroupLegacyPart001
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 

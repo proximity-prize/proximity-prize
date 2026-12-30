@@ -1,0 +1,118 @@
+import ProximityPrize.SubmissionLower.ScripG1
+import ProximityPrize.SubmissionLower.HingeGross
+import ProximityPrize.SubmissionLower.Spring13
+import ProximityPrize.SubmissionLower.Spring18
+import ProximityPrize.SubmissionLower.Supply9
+import ProximityPrize.SubmissionLower.Spring38
+import ProximityPrize.SubmissionLower.Supply37
+import ProximityPrize.SubmissionLower.TaxChoice
+
+set_option linter.all false
+set_option Elab.async false
+
+set_option autoImplicit false
+set_option maxHeartbeats 26000000
+set_option maxRecDepth 22000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Tests
+open Layers Raw Census Finset Biv Tests
+theorem issue11x4p18675 : TaxBill 4 11 175000000000000000 18675000000000000 := by
+  refine ⟨start11_4_18675,160,67,[⟨7,5,5605000000000000,Or.inr (Or.inl Biv.owed11_4_18675_5_7_1121)⟩,
+    ⟨8,5,5605000000000000,Or.inr (Or.inl Biv.owed11_4_18675_5_8_1121)⟩,
+    ⟨9,5,5605000000000000,Or.inr (Or.inl Biv.owed11_4_18675_5_9_1121)⟩,
+    ⟨10,5,5605000000000000,Or.inr (Or.inl Biv.owed11_4_18675_5_10_1121)⟩,
+    ⟨11,5,5605000000000000,Or.inr (Or.inl Biv.owed11_4_18675_5_11_1121)⟩,
+    ⟨12,5,5605000000000000,Or.inr (Or.inl Biv.owed11_4_18675_5_12_1121)⟩,
+    ⟨13,5,5605000000000000,Or.inr (Or.inl Biv.owed11_4_18675_5_13_1121)⟩,
+    ⟨2,6,6726000000000000,Or.inr (Or.inl Biv.owed11_4_18675_6_2_1121)⟩,
+    ⟨3,6,6726000000000000,Or.inr (Or.inl Biv.owed11_4_18675_6_3_1121)⟩,
+    ⟨4,6,6726000000000000,Or.inr (Or.inl Biv.owed11_4_18675_6_4_1121)⟩,
+    ⟨5,6,6726000000000000,Or.inr (Or.inl Biv.owed11_4_18675_6_5_1121)⟩],
+    finalPath [107989271313919637483722670965913329969802479470941999406443392699108995735303132833491451904,22867617690145946066263395285363693484877419604248680644854081560510464,463587600679513006080],⟨by decide,by decide,Or.inl launchstart11_4_18675⟩,Passstart11_4_18675.valid,?_⟩
+  decide +kernel
+
+theorem paid11x4 : Funded 4 11 :=
+  ⟨175000000000000000,(PayPath.tax PayPath.start issue11x4p18675),by decide +kernel⟩
+
+theorem issue11x5p18875 : TaxBill 5 11 175000000000000000 18875000000000000 := by
+  refine ⟨start11_5_18875,160,67,[⟨7,5,5605000000000000,Or.inr (Or.inl Biv.owed11_5_18875_5_7_1121)⟩,
+    ⟨8,5,5605000000000000,Or.inr (Or.inl Biv.owed11_5_18875_5_8_1121)⟩,
+    ⟨9,5,5605000000000000,Or.inr (Or.inl Biv.owed11_5_18875_5_9_1121)⟩,
+    ⟨10,5,5605000000000000,Or.inr (Or.inl Biv.owed11_5_18875_5_10_1121)⟩,
+    ⟨11,5,5605000000000000,Or.inr (Or.inl Biv.owed11_5_18875_5_11_1121)⟩,
+    ⟨12,5,5605000000000000,Or.inr (Or.inl Biv.owed11_5_18875_5_12_1121)⟩,
+    ⟨2,6,6726000000000000,Or.inr (Or.inl Biv.owed11_5_18875_6_2_1121)⟩,
+    ⟨3,6,6726000000000000,Or.inr (Or.inl Biv.owed11_5_18875_6_3_1121)⟩,
+    ⟨4,6,6726000000000000,Or.inr (Or.inl Biv.owed11_5_18875_6_4_1121)⟩,
+    ⟨5,6,6726000000000000,Or.inr (Or.inl Biv.owed11_5_18875_6_5_1121)⟩],
+    finalPath [107989271313919637483722670965913329969802479470941999406443392699998765138539499906075197440,5582916402203520385766491571046673633121133934275180842623380226048,463587600679513006080],⟨by decide,by decide,Or.inl launchstart11_5_18875⟩,Passstart11_5_18875.valid,?_⟩
+  decide +kernel
+
+theorem paid11x5 : Funded 5 11 :=
+  ⟨175000000000000000,(PayPath.tax PayPath.start issue11x5p18875),by decide +kernel⟩
+
+theorem issue11x6p19075 : TaxBill 6 11 175000000000000000 19075000000000000 := by
+  refine ⟨start11_6_19075,160,67,[⟨7,5,5605000000000000,Or.inr (Or.inl Biv.owed11_6_19075_5_7_1121)⟩,
+    ⟨8,5,5605000000000000,Or.inr (Or.inl Biv.owed11_6_19075_5_8_1121)⟩,
+    ⟨9,5,5605000000000000,Or.inr (Or.inl Biv.owed11_6_19075_5_9_1121)⟩,
+    ⟨10,5,5605000000000000,Or.inr (Or.inl Biv.owed11_6_19075_5_10_1121)⟩,
+    ⟨11,5,5605000000000000,Or.inr (Or.inl Biv.owed11_6_19075_5_11_1121)⟩,
+    ⟨12,5,5605000000000000,Or.inr (Or.inl Biv.owed11_6_19075_5_12_1121)⟩,
+    ⟨2,6,6726000000000000,Or.inr (Or.inl Biv.owed11_6_19075_6_2_1121)⟩,
+    ⟨3,6,6726000000000000,Or.inr (Or.inl Biv.owed11_6_19075_6_3_1121)⟩,
+    ⟨4,6,6726000000000000,Or.inr (Or.inl Biv.owed11_6_19075_6_4_1121)⟩],
+    finalPath [26364568191874911495049480216287434074654606647628570550002694925882523651936263438598144,5582916402203520385766491571046673633121133934275180842623380226048,463587600679513006080],⟨by decide,by decide,Or.inl launchstart11_6_19075⟩,Passstart11_6_19075.valid,?_⟩
+  decide +kernel
+
+theorem paid11x6 : Funded 6 11 :=
+  ⟨175000000000000000,(PayPath.tax PayPath.start issue11x6p19075),by decide +kernel⟩
+
+theorem issue11x7p19275 : TaxBill 7 11 175000000000000000 19275000000000000 := by
+  refine ⟨start11_7_19275,160,67,[⟨7,5,5605000000000000,Or.inr (Or.inl Biv.owed11_7_19275_5_7_1121)⟩,
+    ⟨8,5,5605000000000000,Or.inr (Or.inl Biv.owed11_7_19275_5_8_1121)⟩,
+    ⟨9,5,5605000000000000,Or.inr (Or.inl Biv.owed11_7_19275_5_9_1121)⟩,
+    ⟨10,5,5605000000000000,Or.inr (Or.inl Biv.owed11_7_19275_5_10_1121)⟩,
+    ⟨11,5,5605000000000000,Or.inr (Or.inl Biv.owed11_7_19275_5_11_1121)⟩,
+    ⟨2,6,6726000000000000,Or.inr (Or.inl Biv.owed11_7_19275_6_2_1121)⟩,
+    ⟨3,6,6726000000000000,Or.inr (Or.inl Biv.owed11_7_19275_6_3_1121)⟩],
+    finalPath [6436662156219460814221064505929549330431681203481802554574767318317461610608621256704,1364943769989490776836103812140720219693878046077946144898416640,463587600679513006080],⟨by decide,by decide,Or.inl launchstart11_7_19275⟩,Passstart11_7_19275.valid,?_⟩
+  decide +kernel
+
+theorem paid11x7 : Funded 7 11 :=
+  ⟨175000000000000000,(PayPath.tax PayPath.start issue11x7p19275),by decide +kernel⟩
+
+theorem issue11x8p19475 : TaxBill 8 11 175000000000000000 19475000000000000 := by
+  refine ⟨start11_8_19475,160,67,[⟨7,5,5605000000000000,Or.inr (Or.inl Biv.owed11_8_19475_5_7_1121)⟩,
+    ⟨8,5,5605000000000000,Or.inr (Or.inl Biv.owed11_8_19475_5_8_1121)⟩,
+    ⟨9,5,5605000000000000,Or.inr (Or.inl Biv.owed11_8_19475_5_9_1121)⟩,
+    ⟨10,5,5605000000000000,Or.inr (Or.inl Biv.owed11_8_19475_5_10_1121)⟩,
+    ⟨2,6,6726000000000000,Or.inr (Or.inl Biv.owed11_8_19475_6_2_1121)⟩],
+    finalPath [1571450721733266800346939576642952635427810787512480220258508910611634685793533952,2260308457867479895781623742576271406560131188581463041769472,463587600679513006080],⟨by decide,by decide,Or.inl launchstart11_8_19475⟩,Passstart11_8_19475.valid,?_⟩
+  decide +kernel
+
+theorem paid11x8 : Funded 8 11 :=
+  ⟨175000000000000000,(PayPath.tax PayPath.start issue11x8p19475),by decide +kernel⟩
+
+theorem issue11x9p19675 : TaxBill 9 11 175000000000000000 19675000000000000 := by
+  refine ⟨start11_9_19675,160,67,[⟨7,5,5605000000000000,Or.inr (Or.inl Biv.owed11_9_19675_5_7_1121)⟩,
+    ⟨8,5,5605000000000000,Or.inr (Or.inl Biv.owed11_9_19675_5_8_1121)⟩,
+    ⟨9,5,5605000000000000,Or.inr (Or.inl Biv.owed11_9_19675_5_9_1121)⟩,
+    ⟨2,6,6726000000000000,Or.inr (Or.inl Biv.owed11_9_19675_6_2_1121)⟩],
+    finalPath [383654961360660839928452045075101674643635569072691866624066951798645860597760,620825359167318336257440649198634706022314391568455303168,463587600679513006080],⟨by decide,by decide,Or.inl launchstart11_9_19675⟩,Passstart11_9_19675.valid,?_⟩
+  decide +kernel
+
+theorem paid11x9 : Funded 9 11 :=
+  ⟨175000000000000000,(PayPath.tax PayPath.start issue11x9p19675),by decide +kernel⟩
+
+theorem issue11x10p19875 : TaxBill 10 11 175000000000000000 19875000000000000 := by
+  refine ⟨start11_10_19875,160,67,[⟨7,5,5605000000000000,Or.inr (Or.inl Biv.owed11_10_19875_5_7_1121)⟩,
+    ⟨8,5,5605000000000000,Or.inr (Or.inl Biv.owed11_10_19875_5_8_1121)⟩],
+    finalPath [93665762050942587873157233822979879678744867757498243363704772433618665472,164665116700370637298851242523232919404808151024795648,463587600679513006080],⟨by decide,by decide,Or.inl launchstart11_10_19875⟩,Passstart11_10_19875.valid,?_⟩
+  decide +kernel
+
+theorem paid11x10 : Funded 10 11 :=
+  ⟨175000000000000000,(PayPath.tax PayPath.start issue11x10p19875),by decide +kernel⟩
+
+end Aster71.Tests
+end

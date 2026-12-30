@@ -1,8 +1,10 @@
 import ProximityPrize.SubmissionLower.Sky037
-import ProximityPrize.SubmissionLower.Sky034
-import ProximityPrize.SubmissionLower.Sky041
+import ProximityPrize.SubmissionLower.Sky031
+import ProximityPrize.SubmissionLower.Sky035
+
 set_option linter.all false
 set_option Elab.async false
+
 set_option autoImplicit false
 set_option maxHeartbeats 48000000
 set_option maxRecDepth 32000

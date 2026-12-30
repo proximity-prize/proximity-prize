@@ -1,14 +1,16 @@
+import ProximityPrize.SubmissionLower.LegacyPart036
+import Mathlib.RingTheory.Adjoin.Basic
+import Mathlib.RingTheory.FiniteType
+import Mathlib.RingTheory.LocalRing.Basic
+
+set_option linter.all false
+set_option Elab.async false
+
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 /-
 Copyright (c) 2026 Jonas Hertner. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import ProximityPrize.SubmissionLower.LegacyPart036
-import Mathlib.RingTheory.Adjoin.Basic
-import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.LocalRing.Basic
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.PricePages7114
+import ProximityPrize.SubmissionLower.SexticTags
 import ProximityPrize.SubmissionLower.SexticEstimate
 set_option linter.all false
 set_option Elab.async false
@@ -210,7 +210,7 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 open scoped Classical
 variable {D T m M p h l q K : ℕ}
 
-def rate (p h : ℕ) : ℚ := ((9950+quoteHeight71 h:ℚ)*1000)/(129*p)
+def rate (p h : ℕ) : ℚ := ((9849+h:ℚ)*1000)/(129*p)
 def units (D T l : ℕ) : ℕ :=
   if l = 0 then 0 else D*T*l*l+(T+1)*1024^2
 
@@ -223,12 +223,12 @@ structure Stamp (D T m M p h l q K : ℕ) : Prop where
   distance : q < 10000
   floor : 8900 ≤ K
   ceil : 10000*(4000*10000+4001*(10000-q)) ≤ K*(10000-q)^2
-  small : (9950+quoteHeight71 h)*1000*D*(1024^2-l^2)*10000 ≤ q*129*p*m*1024^2
+  small : (9849+h)*1000*D*(1024^2-l^2)*10000 ≤ q*129*p*m*1024^2
   test : (D*T*(1024-l)*(K*1024+2000*l)+(T+1)*m*1000*1024^2 < M*m*m*1000*1024^2 ∨
     D*T*(1024-l)*(K*1024+1127*l)+(T+1)*m*3000*1024^2 < M*m*m*1000*1024^2) ∨
     (q ≤ 680 ∧ 0 < l ∧
-      D*T*(1024-l)*(8900*1024^2+1000*l^2)+3*((T+1)*m*1000*1024^2)*1024 <
-        M*m*m*1000*1024^2*1024+D*T*(1024-l)*(5200*l*1024))
+      D*T*(1024-l)*(8900*1024^4+4300*l^3*1024)+3*((T+1)*m*1000*1024^2)*1024^3 <
+        M*m*m*1000*1024^2*1024^3+D*T*(1024-l)*(5200*l*1024^3+2100*l^2*1024^2+1200*l^4))
 
 lemma Stamp.cost_le (a : Stamp D T m M p h l q K) :
     cost (q/10000) ≤ (K:ℚ)/1000 := by
@@ -558,7 +558,7 @@ theorem divUp_mul (x y : ℕ) (hy : 0 < y) : x ≤ divUp x y * y := by
 
 theorem stamp_ok (hm : 0 < m) (ht : a.stampTest D T m l = true) :
     ∃ q K : ℕ, Stamp D T m a.M p7000 a.top l q K := by
-  let q := divUp ((9950+quoteHeight71 a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
+  let q := divUp ((9849+a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
   let y := 10000-q
   let K := max 8900 (divUp (10000*(4000*10000+4001*y)) (y^2))
   simp only [stampTest,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at ht
@@ -566,7 +566,7 @@ theorem stamp_ok (hm : 0 < m) (ht : a.stampTest D T m l = true) :
   refine ⟨q,K,hm,hd,hl,hq,le_max_left _ _,?_,?_,?_⟩
   · have hy : 0 < y := Nat.sub_pos_of_lt hq
     exact le_trans (divUp_mul _ (y^2) (by positivity)) (Nat.mul_le_mul_right _ (le_max_right _ _))
-  · have hx := divUp_mul ((9950+quoteHeight71 a.top)*1000*D*(1024^2-l^2)*10000)
+  · have hx := divUp_mul ((9849+a.top)*1000*D*(1024^2-l^2)*10000)
       (129*2130706433*m*1024^2) (by positivity)
     change _ ≤ q*129*2130706433*m*1024^2
     simpa only [q,mul_assoc] using hx

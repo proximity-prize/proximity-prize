@@ -1,8 +1,11 @@
--- ShortCost
-import ProximityPrize.SubmissionLower.UpperCut
-import ProximityPrize.SubmissionLower.Slateord10_9
+import ProximityPrize.SubmissionLower.Arc021
+import ProximityPrize.SubmissionLower.BevelBank
+
 set_option linter.all false
 set_option Elab.async false
+
+-- ShortCost
+
 set_option autoImplicit false
 
 section ShortCost

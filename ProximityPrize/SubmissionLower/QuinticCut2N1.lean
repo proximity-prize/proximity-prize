@@ -1,8 +1,8 @@
-import ProximityPrize.SubmissionLower.QuinticSpectrum
-import ProximityPrize.SubmissionLower.QuinticPanel2N2
-import ProximityPrize.SubmissionLower.QuinticPanel2N3
-set_option linter.all false
+import ProximityPrize.SubmissionLower.QuinticKinetics
+import ProximityPrize.SubmissionLower.QuinticPanel3N1
+import ProximityPrize.SubmissionLower.QuinticPanel0N5
 
+set_option linter.all false
 set_option Elab.async false
 
 namespace PackedSmallQuinticCut2N1
@@ -33,8 +33,6 @@ def rows (n block ob rb pb sb tb header data : Nat) : List Nat :=
   (List.range n).map (atIndex n block ob rb pb sb tb header data)
 
 end PackedSmallQuinticCut2N1
-set_option linter.all false
-set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 34000000
 set_option maxRecDepth 26000

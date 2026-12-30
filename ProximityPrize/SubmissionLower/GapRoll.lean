@@ -1,12 +1,11 @@
-import ProximityPrize.SubmissionLower.Parity
-import ProximityPrize.SubmissionLower.LTieU
-import ProximityPrize.SubmissionLower.LinearCrop
-import ProximityPrize.SubmissionLower.BevelHalt
-import ProximityPrize.SubmissionLower.AffineSelect
-import ProximityPrize.SubmissionLower.Slateord9_16
-import ProximityPrize.SubmissionLower.Slateord8_12
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.BevelTangent
+import ProximityPrize.SubmissionLower.AffineQuick
+import ProximityPrize.SubmissionLower.Slateord9_17
+import ProximityPrize.SubmissionLower.Slateord7_14
+
 set_option linter.all false
+set_option Elab.async false
+
 set_option autoImplicit false
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 20000
@@ -23,23 +22,6 @@ def lane (χ : ℕ) : Scheme := ((if χ%2=1 then 31 else 30,0,false),false)
 theorem laneStride (χ : ℕ) : stride (lane χ)=1 := by
   unfold stride lane
   split_ifs <;> simp_all
-
-structure CardC (χ b u a w z l e c : ℕ) : Prop extends Basics (lane χ) b u a w l e where
-  supply : ∃ r : ℕ → ℕ,
-    (∑ t ∈ range (w+1),Clipped.incrementC a w z b u u t*r t)≤c ∧
-      ∀ t≤w,Mixed (lane χ) b u a w l e u t (r t)
-
-theorem cardC (h : pageMix (lane χ) b u a w l e i x xs=true) (hu : 0<u) (hn : u≠5)
-    (hf₁ : fitsTest a w z=true) (hf₂ : fitsTest (a-b) (w-u) (z-2)=true)
-    (hs : rowSeries (countC a w z b u u) w u u 0 i x xs≤c) :
-    CardC χ b u a w z l e c := by
-  obtain ⟨ha,hc⟩ := page_basic h
-  refine ⟨ha,bdr u u i x xs,?_,?_⟩
-  rw [rowSeries_eq _ hu (Nat.zero_le _),←range_eq_Ico] at hs
-  rw [totalC_eq (fits_sound hf₁) (fits_sound hf₂),totalC,Contact.loop_eq]
-  exact hs
-  intro t ht
-  simpa only [bdr,radius,if_neg hn,laneStride] using bdr_mix ha.positive le_rfl ht hc
 
 def lineChain (χ b u a w l e i x : ℕ) : List Node → Bool
   | [] => decide (u*w/(6*radius u)≤ i) &&
@@ -110,58 +92,8 @@ end
 namespace Aster71.Bevel
 open Swell
 
-def GapC (b u χ : ℕ) := ∃ a w z l d c, Affine.CardC χ b u a w z l d c ∧
-  Tilt.MapReady b u a w z w 2 u l d c χ
-
 def GapM (b u χ : ℕ) := ∃ a w l d c, Affine.LineCardM χ b u a w l d c ∧
   Tilt.MapReady b u a w w w u u l d c χ
-
-
-def GapClipSpan (b u χ lo hi g : ℕ) :=
-  ∀ h L,h≤1007 → (131071+h)*b≤L → lo≤L → L<hi →
-    ∃ a w z l d c, Affine.ClipLin.LineCardM χ b u a w z l d c ∧
-      Tilt.FundsB b u a w z w 1 u l d c χ g L h
-
-theorem GapClipSpan.ofCoverage {χ i j g b u a w z l d c : ℕ}
-    (card : Affine.ClipLin.LineCardM χ b u a w z l d c)
-    (cover : Tilt.Coverage b u a w z w 1 u l d c χ i j g g) :
-    GapClipSpan b u χ i j g := by
-  intro h L hh hd hi hj
-  exact ⟨a,w,z,l,d,c,card,cover h L g hh hd hi hj le_rfl le_rfl⟩
-
-theorem GapClipSpan.join {χ i j k g b u : ℕ}
-    (a : GapClipSpan b u χ i j g) (c : GapClipSpan b u χ j k g) :
-    GapClipSpan b u χ i k g := by
-  intro h L hh hd hi hk
-  rcases lt_or_ge L j with hj | hj
-  · exact a h L hh hd hi hj
-  · exact c h L hh hd hj hk
-
-def GapClipM (b u χ : ℕ) :=
-  ∀ g≤u, GapClipSpan b u χ (131071*b) ((b+u)*178334+1) g
-def GapLinSpan (b u χ lo hi g : ℕ) :=
-  ∀ h L,h≤1007 → (131071+h)*b≤L → lo≤L → L<hi →
-    ∃ a w l d c, Affine.LineCardM χ b u a w l d c ∧
-      Tilt.FundsB b u a w w w u u l d c χ g L h
-
-theorem GapLinSpan.ofCoverage {χ i j g b u a w l d c : ℕ}
-    (card : Affine.LineCardM χ b u a w l d c)
-    (cover : Tilt.Coverage b u a w w w u u l d c χ i j g g) :
-    GapLinSpan b u χ i j g := by
-  intro h L hh hd hi hj
-  exact ⟨a,w,l,d,c,card,cover h L g hh hd hi hj le_rfl le_rfl⟩
-
-theorem GapLinSpan.join {χ i j k g b u : ℕ}
-    (a : GapLinSpan b u χ i j g) (c : GapLinSpan b u χ j k g) :
-    GapLinSpan b u χ i k g := by
-  intro h L hh hd hi hk
-  rcases lt_or_ge L j with hj | hj
-  · exact a h L hh hd hi hj
-  · exact c h L hh hd hj hk
-
-def GapLinChoice (b u χ : ℕ) :=
-  ∀ g≤u, GapLinSpan b u χ (131071*b) ((b+u)*178334+1) g
-
 
 end Aster71.Bevel
 
@@ -201,39 +133,6 @@ variable {bdr : ℕ → ℕ}
 
 
 variable [Fintype ι] [CharP k 2130706433]
-theorem extraCrop (hh : Raw.Atom R H) (hD : 0<D.natDegree)
-    (hZ : Clipped.endWeight H = 2) (hQ : topPair H≤r₀) (hp₀ : w-Raw.index H≤q₀-r₀) (hS : topSlope H≤L₁)
-    (hs : topSlope H = L₁ ∨ a-H.totalDegree+(w-Raw.index H)≤L₀-L₁)
-    (hp : ∀ P ∈ shelf k l a w z q₀ L₀,π P ∈ shelf k l a w z q₀ L₀)
-    (hf : ∀ i,Precision (pin i) (msg i) H (μ i)) (hc : Fintype.card ι=262144)
-    (bal : Savings χ H.totalDegree (Raw.index H) (altitude (131071+D.natDegree) H)
-      D.natDegree L₁ (L₀-L₁) (a-H.totalDegree+(w-Raw.index H)) μ)
-    (hφ : principal φ (toE H))
-    (hM : Flexible χ ξ H.totalDegree (Raw.index H) (altitude (131071+D.natDegree) H)
-      D.natDegree l a w z q₀ L₀ 2 r₀ L₁ m e δ c)
-    (ht : ∑ t ∈ range (w+1),
-      Clipped.incrementC a w z H.totalDegree (Raw.index H) (width (toE H)) t*bdr t ≤ c) :
-    ∃ t≤w,∃ y ∈ towerSpace φ pin msg (fun i => payAt m e ξ (μ i)) H D π l a w
-      (131071+D.natDegree)
-      (limitAt (131071+D.natDegree) (altitude (131071+D.natDegree) H) m e+D.natDegree*a)
-      (bdr t),y ∈ roof φ l a w (t+1) ∧ y≠0 := by
-  have hh' := joint_box.mpr (show H.totalDegree≤H.totalDegree ∧
-    Raw.index H≤Raw.index H ∧ Clipped.endWeight H≤2 ∧ topPair H≤r₀ ∧ topSlope H≤L₁ from ⟨le_rfl,le_rfl,hZ.le,hQ,hS⟩)
-  have h₁ := archive_sliding hh hD hM.labels hM.root hM.rest hh' hp hf hc hM.meter bal hM.whole hM.extra
-  have hr (t : ℕ) := Clipped.roof_incrementC hφ (base_ne hh.prime.ne_zero)
-    ((base_degree _).le.trans hM.meter.size) ((base_index _).le.trans hM.meter.width)
-    ((Clipped.base_top H).trans hZ) hM.meter.cap l t
-  simp_rw [base_degree,base_index] at hr
-  obtain ⟨t,hw,y,hy,hs,hn⟩ := sieveC (project_faithful hφ hh) (Or.inl hZ) (Or.inr hp₀) hs store_le
-    (Clipped.roof_startC φ l a w z) (Clipped.roof_monoC φ l a w z)
-    (fun _ => Clipped.roof_finiteC) (fun t _ => hr t)
-    (fun P hP => Clipped.project_capC φ (palette_mono le_rfl (fun _ h => (DoubleCut.caps.mp (caps.mp (stock_le h)).1).1) (store_le hP))) ht h₁
-  refine ⟨t,hw,y,?_,Clipped.widen_roof φ hs,hn⟩
-  refine Submodule.span_mono (Set.image_mono ?_) hy
-  intro P h
-  exact ⟨store_sub h.1,h.2⟩
-
-
 theorem extraLin (hh : Raw.Atom R H) (hD : 0<D.natDegree)
     (hZ : Clipped.endWeight H ≤ t₀) (hz₀ : w-Raw.index H≤z-t₀) (hQ : topPair H≤r₀) (hp₀ : w-Raw.index H≤q₀-r₀) (hS : topSlope H≤L₁)
     (hs : topSlope H = L₁ ∨ a-H.totalDegree+(w-Raw.index H)≤L₀-L₁)
@@ -310,116 +209,6 @@ local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k�
 
 variable {χ : ℕ}
 
-theorem selectExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
-    (hn : income b u₁<I₀.card) (hgate : floorCash u₁≤cash b u₁)
-    (hinc : Affine.budget (Affine.lane χ) b u₁<I₀.card) (hx : floorCash u₁≤Affine.fuel (Affine.lane χ) b u₁)
-    (hp : core b u₁) (hr : ShortEq k₀ H)
-    (hm : u₁=5→ pderiv 2 (pderiv 3 H)≠0)
-    (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
-    (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
-    (hsmall : b*a<2130706433) (hl : l<18000000)
-    (hμ : 0<μ) (hk : (k:ℚ)<τ) (hτ : τ≤l)
-    (hu : Banner.width H*n<6*Affine.stride (Affine.lane χ)*(k+1))
-    (hslant : ∀z∈clearSet H J I₀,slanted φ (J z) μ τ (algebraMap E Φ (lifted E (ρ z))) h) :
-    1000000*((Affine.fuel (Affine.lane χ) b u₁:ℚ)+18) < shared l k μ τ (price b u₁ a w)
-      (price b u₁ (b-1) (u₁-2)) := by
-  let _ : CharP Φ 2130706433 := charP_of_injective_ringHom (algebraMap E Φ).injective _
-  have hsep : φ (pderiv 3 H)≠0 := fun he =>
-    partial_out hh.derivative (Ideal.mem_span_singleton.mpr ((hφ _).mp he))
-  obtain ⟨δ,hd⟩ := has_shift hφ hf g.d
-  obtain ⟨B,v,hB,hSet⟩ := regular hh g hn hgate hp hr hφ hf
-  have hv : Plane.Multiplicity φ δ (Affine.stride (Affine.lane χ)) := by
-    rw [Affine.laneStride]
-    exact Plane.single φ δ
-  have hb : H.totalDegree<2130706433 := hh.degree.le.trans_lt (hh.small.trans_lt (by decide))
-  rw [←hh.degree] at hsmall
-  have hguard := Plane.guarded hφ hf hsep hd hb hsmall hv hu h₀ hroof
-  obtain ⟨_,_,hu₀,_,_,_,hs,ht,_⟩ := bounds hp
-  let ζ : K →+* E := (lifted E).comp ρ
-  have hz : ∀ z,g.d (ζ z)=0 := fun _ => g.properties.deriv.constant _
-  have hsum := hSet.combined hf hd ζ.injective hz
-    (fun z he => g.jets.aligned z (hh.inside (mem_filter.mp he).1))
-    le_rfl (show u₁-3+1 ≤ u₁-2 by omega) h₀ hroof (hl.trans (by decide)) hμ hk hτ hguard
-    hslant
-  rw [hB.price_eq,hB.price_eq] at hsum
-  exact lt_of_lt_of_le (Affine.clear_price hh g hinc hx).1 hsum
-
-theorem selectBFExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
-    (hn : income b u₁<I₀.card) (hgate : floorCash u₁≤cash b u₁)
-    (hinc : Affine.budget (Affine.lane χ) b u₁<I₀.card) (hx : floorCash u₁≤Affine.fuel (Affine.lane χ) b u₁)
-    (hp : core b u₁) (hr : ShortEq k₀ H)
-    (hm : u₁=5→ pderiv 2 (pderiv 3 H)≠0)
-    (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
-    (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
-    (hsmall : b*a<2130706433) (hl : l<18000000)
-    (hμ : 0<μ) (hk₀ : 0<k) (hk : (k:ℚ)<τ) (hτ : τ≤l)
-    (hu : Banner.width H*n<6*Affine.stride (Affine.lane χ)*(k+1))
-    (hslant : ∀z∈clearSet H J I₀,slanted φ (J z) μ τ (algebraMap E Φ (lifted E (ρ z))) h) :
-    1000000*((Affine.fuel (Affine.lane χ) b u₁:ℚ)+18) < sharpened l k μ τ (price b u₁ a w)
-      (price b u₁ (b-1) (u₁-2)) := by
-  let _ : CharP Φ 2130706433 := charP_of_injective_ringHom (algebraMap E Φ).injective _
-  have hsep : φ (pderiv 3 H)≠0 := fun he =>
-    partial_out hh.derivative (Ideal.mem_span_singleton.mpr ((hφ _).mp he))
-  obtain ⟨δ,hd⟩ := has_shift hφ hf g.d
-  obtain ⟨B,v,hB,hSet⟩ := regular hh g hn hgate hp hr hφ hf
-  have hv : Plane.Multiplicity φ δ (Affine.stride (Affine.lane χ)) := by
-    rw [Affine.laneStride]
-    exact Plane.single φ δ
-  have hb : H.totalDegree<2130706433 := hh.degree.le.trans_lt (hh.small.trans_lt (by decide))
-  rw [←hh.degree] at hsmall
-  have hguard := Plane.guarded hφ hf hsep hd hb hsmall hv hu h₀ hroof
-  obtain ⟨_,_,hu₀,_,_,_,hs,ht,_⟩ := bounds hp
-  let ζ : K →+* E := (lifted E).comp ρ
-  have hz : ∀ z,g.d (ζ z)=0 := fun _ => g.properties.deriv.constant _
-  have hsum := hSet.facet hf hd ζ.injective hz
-    (fun z he => g.jets.aligned z (hh.inside (mem_filter.mp he).1))
-    le_rfl (show u₁-3+1 ≤ u₁-2 by omega) h₀ hroof (hl.trans (by decide)) hμ hk₀ hk hτ hguard
-    hslant
-  rw [hB.price_eq,hB.price_eq] at hsum
-  exact lt_of_lt_of_le (Affine.clear_price hh g hinc hx).1 hsum
-
-theorem rejectBExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
-    (hn : income b u₁<I₀.card) (hgate : floorCash u₁≤cash b u₁)
-    (hinc : Affine.budget (Affine.lane χ) b u₁<I₀.card) (hp : core b u₁) (hr : ShortEq k₀ H)
-    (hm : u₁=5→ pderiv 2 (pderiv 3 H)≠0)
-    (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
-    (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
-    (page : Affine.Basics (Affine.lane χ) b u₁ a w l e)
-    (hs : Affine.Mixed (Affine.lane χ) b u₁ a w l e (Banner.width H) n r)
-    (hd : d≤1007) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47263*j+d*i≤r → hazard u₁*j≤m →
-      h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
-    False := by
-  rcases hs with hs | hs
-  · obtain ⟨k,y,hu,hy,ho⟩ := hs
-    obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope page.positive
-    refine (hcost.toll hp page.bound hμ hk).not_gt
-      (selectExtra hh g hn hgate hinc page.floor hp hr hm hφ hf ρ h₀ hroof page.small page.bound
-        hμ hk hτ hu ?_)
-    intro z hz i j hij
-    have h₁ : 0<κ := lt_of_lt_of_le (by norm_num) hκ
-    have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
-    have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
-    have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47263:ℕ)≤κ)
-      h₂ hμ.le h₃ h₄ hij
-    exact ht z hz i j h₅ h₆
-  · obtain ⟨k,y,hu,hy,ho⟩ := hs
-    obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope page.positive
-    have hk₀ : 0<k := by exact_mod_cast ho.step
-    refine (hcost.toll hp page.bound hμ hk₀ hk).not_gt
-      (selectBFExtra hh g hn hgate hinc page.floor hp hr hm hφ hf ρ h₀ hroof page.small page.bound
-        hμ hk₀ hk hτ hu ?_)
-    intro z hz i j hij
-    have h₁ : 0<κ := lt_of_lt_of_le (by norm_num) hκ
-    have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
-    have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
-    have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47263:ℕ)≤κ)
-      h₂ hμ.le h₃ h₄ hij
-    exact ht z hz i j h₅ h₆
-
-
 theorem selectMExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (hn : income b u₁<I₀.card) (hgate : floorCash u₁≤cash b u₁)
     (hinc : Affine.budget (Affine.lane χ) b u₁<I₀.card) (hx : floorCash u₁≤Affine.fuel (Affine.lane χ) b u₁)
@@ -494,7 +283,6 @@ theorem selectMFExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ fami
   refine lt_of_lt_of_le (Affine.clear_price hh g hinc hx).1 (hsum.trans ?_)
   have hτ₀ := lt_of_le_of_lt (Nat.cast_nonneg k) hk
   have hτ₁ := sub_pos.mpr hk
-  have hW := shiftWidth_pos μ hτ₀ (by exact_mod_cast hk₀ : (0:ℚ)<k)
   unfold sharpened
   gcongr
 
@@ -508,8 +296,8 @@ theorem rejectMExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ famil
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roofLin φ l a w (n+1))
     (page : Affine.Basics (Affine.lane χ) b u₁ a w l e)
     (hs : Affine.MixedLin χ b u₁ z₀ 0 l e n r)
-    (hd : d≤1007) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47263*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤1049) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   obtain ⟨k,y,hu,hy,ho|ho⟩ := hs
@@ -523,7 +311,7 @@ theorem rejectMExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ famil
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47263:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
   · rw [←hW] at hu
@@ -537,7 +325,7 @@ theorem rejectMExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ famil
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47263:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
 
@@ -608,9 +396,9 @@ theorem Trace.split_labels (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     simpa only [Affine.budget,Affine.lane,he,if_true,show 30≤31 by decide] using hh.large
   refine ⟨30+2*(Raw.index H-6),Or.inl rfl,?_,by omega⟩
   have he : (30+2*(Raw.index H-6))%2≠1 := by omega
-  have hv : 250219999999999999 < (hits fam jets H).card := by
+  have hv : 250140000000000000 < (hits fam jets H).card := by
     push Not at hg
-    refine lt_of_lt_of_le (show 250219999999999999 < fam.labels.card by
+    refine lt_of_lt_of_le (show 250140000000000000 < fam.labels.card by
       rw [←g.seed.count];decide) (Finset.card_le_card ?_)
     intro z hz
     exact mem_filter.mpr ⟨hz,hg z hz⟩
@@ -622,49 +410,21 @@ theorem Trace.spill_reserve {χ L₀ L₁ y : ℕ} (τ : Trace ρ fam D S)
     (hg : χ%2=1 → ∃ z ∈ fam.labels, eval (jets z) (toE H) ≠ 0)
     (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i))
     (hs : topSlope H=L₁ ∨ y≤L₀-L₁)
-    (hlin : Raw.index H=6 → H.totalDegree≤11 → Clipped.endWeight H≤1 := by omega) :
+    (wide : Raw.index H=6 → 12≤H.totalDegree := by omega) :
     Savings χ H.totalDegree (Raw.index H) (altitude (131071+D.natDegree) H)
       D.natDegree L₁ (L₀-L₁) y μ := by
-  refine ⟨?_,by
-    intro hχ hb₁
-    have hu : Raw.index H=6 := by omega
-    have ht := hlin hu hb₁.le
-    have hb' : H.totalDegree≤16 := by omega
-    have hd : 131071≤131071+D.natDegree := by omega
-    by_cases he : Aster71.Contact.Triple.LineEight.summit H%2=0
-    · have a := Aster71.Contact.Triple.LineEight.plusReserve8 (grid_inj ρ) IRSProfile.card_index hp hu ht hb' he hd
-      have b := Aster71.Contact.Triple.LineEight.reserve9 (grid_inj ρ) IRSProfile.card_index hp hu ht hb' hd
-      simpa only [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm] using Nat.add_le_add b a
-    have a := Aster71.Contact.Triple.LineEight.reserve8 (grid_inj ρ) IRSProfile.card_index hp hu ht hb' hd
-    have ho : Aster71.Contact.Triple.LineEight.summit H%2=1 := by omega
-    have b := Aster71.Contact.Triple.LineEight.plusReserve9 (grid_inj ρ) IRSProfile.card_index hp hu ht hb' ho hd
-    simpa only [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm] using Nat.add_le_add b a⟩
+  refine ⟨?_,by omega⟩
   intro M
   have hu : (if χ≤31 then 6 else 7)=Raw.index H := by split <;> omega
   rw [Bevel.credit,if_pos (by omega : χ<100),Bevel.baseCredit,if_neg (show ¬χ<10 by omega),if_pos (show 30≤χ by omega),spill]
   try dsimp only
-  rw [hu,max_le_iff,max_le_iff,max_le_iff]
+  rw [hu,if_neg (by omega : ¬(Raw.index H=6 ∧ H.totalDegree≤11)),Nat.zero_max,max_le_iff,max_le_iff]
   have hv : ∀ n : ℕ, 1≤n → n≤(if L₀-L₁<y then L₁-H.totalDegree else 0) →
       H.totalDegree+n≤topSlope H := by
     intro n hn hn'
     split at hn' <;> omega
   generalize (if L₀-L₁<y then L₁-H.totalDegree else 0)=G at hv ⊢
-  refine ⟨?_,?_,?_,?_⟩
-  · split
-    next h =>
-      obtain ⟨h₆,h₁⟩ := h
-      split_ifs with h₇ h₈ h₉
-      · subst M
-        exact Aster71.Contact.Triple.LineEight.reserve7 (grid_inj ρ) IRSProfile.card_index hp h₆
-          (hlin h₆ h₁) (by omega) (by omega)
-      · subst M
-        exact Aster71.Contact.Triple.LineEight.reserve8 (grid_inj ρ) IRSProfile.card_index hp h₆
-          (hlin h₆ h₁) (by omega) (by omega)
-      · subst M
-        exact Aster71.Contact.Triple.LineEight.reserve9 (grid_inj ρ) IRSProfile.card_index hp h₆
-          (hlin h₆ h₁) (by omega) (by omega)
-      exact Nat.zero_le _
-    exact Nat.zero_le _
+  refine ⟨?_,?_,?_⟩
   · split
     next ht =>
       obtain ⟨z,hz,hz'⟩ := hg ht
@@ -681,49 +441,10 @@ theorem Trace.spill_reserve {χ L₀ L₁ y : ℕ} (τ : Trace ρ fam D S)
   · split
     next h =>
       have hin := slope_four (m:=M) (grid_inj ρ) IRSProfile.card_index hp rfl h.1
-        (hv 4 (by decide) h.2.1) hb h.2.2.1 h.2.2.2 (131071+D.natDegree) (by have := τ.tight;omega)
+        (hv 4 (by decide) h.2.1) hb h.2.2.1 h.2.2.2 (131071+D.natDegree) (by have := τ.short;omega)
       rw [Nat.mul_comm (H.totalDegree-1)]
       exact le_trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ (Nat.le_add_right ..)) _) hin
     exact Nat.zero_le _
-
-theorem Trace.gapCrop {χ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
-    (hq : Banner.width (toE H)=Raw.index H) (htop : Clipped.endWeight H = 2)
-    (hi : Raw.index H=6 ∨ Raw.index H=7) (hb : 8≤H.totalDegree)
-    (hgate : floorCash (Raw.index H)≤cash H.totalDegree (Raw.index H))
-    (hm : χ=30+2*(Raw.index H-6) ∨ χ=31+2*(Raw.index H-6))
-    (hinc : Affine.budget (Affine.lane χ) H.totalDegree (Raw.index H)<(hits fam jets H).card)
-    (hg : χ%2=1 → ∃ z ∈ fam.labels, eval (jets z) (toE H) ≠ 0)
-    (hp : Bevel.GapC H.totalDegree (Raw.index H) χ)
-    (hbig : Raw.index H=6 → 12≤H.totalDegree := by omega) : False := by
-  let d := 131071+D.natDegree
-  have hd : d≤132078 := (Nat.add_le_add_left τ.tight 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178334 := by
-    by_contra! he
-    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
-  obtain ⟨a,w,z₀,l,d₀,c,p,hfund⟩ := hp
-  obtain ⟨L₀,L₁,m,e,δ,ξ,hS,hS',he,hopt,hallow,hF⟩ := Bevel.Tilt.choose_funds hfund
-    τ.tight (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
-  have hξ : ξ=0 := by omega
-  subst ξ
-  simp only [Nat.mul_zero,Nat.add_zero] at he
-  obtain ⟨r,hr,hs⟩ := p.supply
-  have hr' : ∑ t ∈ range (w+1), Clipped.incrementC a w z₀ H.totalDegree (Raw.index H) (Banner.width (toE H)) t*r t ≤ c := by
-    rw [hq];exact hr
-  obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
-  choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
-  obtain ⟨n,hn,y,hy,hroof,h₀⟩ := Bevel.extraCrop hh.toAtom τ.positive htop (Bevel.index_caps H).2 le_rfl hS hS'
-    (bdr:=r) (π:=S.swap l) (fun P hv => Bevel.stable_axis S P hv) hμ IRSProfile.card_index
-      (τ.spill_reserve hi hb hm hg hμ hS') hφ hF hr'
-  have hoff : (fun i => payAt m e 0 (μ i)) = fun i => m-e*μ i := by
-    funext i
-    simp [payAt,Sprig.supplement]
-  rw [hoff] at hy
-  obtain ⟨table⟩ := g.table
-  exact rejectBExtra (χ:=χ) hh.full table hh.large hgate hinc hh.band (hh.toAtom.short g.seed) hh.mixed hφ hf
-    ρ h₀ hroof p.toBasics (by rw [hq]; exact hs n hn) τ.tight he
-    (fun z hz i j h₁ h₂ => τ.further hh hu hμ hφ hallow hy hz h₁ h₂)
-
 
 theorem Trace.gapLine {χ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
@@ -734,15 +455,15 @@ theorem Trace.gapLine {χ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hm : χ=30+2*(Raw.index H-6) ∨ χ=31+2*(Raw.index H-6))
     (hinc : Affine.budget (Affine.lane χ) H.totalDegree (Raw.index H)<(hits fam jets H).card)
     (hg : χ%2=1 → ∃ z ∈ fam.labels, eval (jets z) (toE H) ≠ 0)
-    (hp : Bevel.GapM H.totalDegree (Raw.index H) χ) : False := by
+    (hp : Bevel.GapM H.totalDegree (Raw.index H) χ) (wide : 12≤H.totalDegree := by omega) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132078 := (Nat.add_le_add_left τ.tight 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178334 := by
+  have hd : d≤132120 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178324 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,l,d₀,c,p,hfund⟩ := hp
   obtain ⟨L₀,L₁,m,e,δ,ξ,hS,hS',he,hopt,hallow,hF⟩ := Bevel.Tilt.choose_funds hfund
-    τ.tight (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
+    τ.short (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
   have hξ : ξ=0 := by omega
   subst ξ
   simp only [Nat.mul_zero,Nat.add_zero] at he
@@ -763,137 +484,15 @@ theorem Trace.gapLine {χ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   obtain ⟨n,hn,y,hy,hroof,h₀⟩ := Bevel.extraLin hh.toAtom τ.positive
     (Bevel.index_caps H).1 le_rfl (Bevel.index_caps H).2 le_rfl hS hS'
     (bdr:=r) (π:=S.swap l) (fun P hv => Bevel.stable_axis S P hv) hμ IRSProfile.card_index
-      (τ.spill_reserve hi hb hm hg hμ hS' (fun _ _ => by rw [←Clipped.base_top (E:=E) H];exact htop)) hφ hF (by rw [hw];exact hr)
+      (τ.spill_reserve hi hb hm hg hμ hS') hφ hF (by rw [hw];exact hr)
   have hoff : (fun i => payAt m e 0 (μ i)) = fun i => m-e*μ i := by
     funext i
     simp [payAt,Sprig.supplement]
   rw [hoff] at hy
   obtain ⟨table⟩ := g.table
   exact rejectMExtra (χ:=χ) hh.full table hh.large hgate hinc hh.band (hh.toAtom.short g.seed) pay htop hmix hw hφ hf
-    ρ h₀ hroof p.toBasics (hs n hn) τ.tight he
-    (fun z hz i j h₁ h₂ => τ.further hh hu hμ hφ hallow hy hz h₁ h₂)
-
-
-theorem Trace.gapClipLine {χ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
-    (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight (toE H) ≤ 1)
-    (hmix : pderiv 2 (pderiv 3 (toE H))≠0)
-    (hi : Raw.index H=6 ∨ Raw.index H=7) (hb : 8≤H.totalDegree)
-    (hgate : floorCash (Raw.index H)≤cash H.totalDegree (Raw.index H))
-    (hm : χ=30+2*(Raw.index H-6) ∨ χ=31+2*(Raw.index H-6))
-    (hinc : Affine.budget (Affine.lane χ) H.totalDegree (Raw.index H)<(hits fam jets H).card)
-    (hg : χ%2=1 → ∃ z ∈ fam.labels, eval (jets z) (toE H) ≠ 0)
-    (hp : Bevel.GapClipM H.totalDegree (Raw.index H) χ) : False := by
-  let d := 131071+D.natDegree
-  have hd : d≤132078 := (Nat.add_le_add_left τ.tight 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178334 := by
-    by_contra! he
-    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
-  have hG := slope_range H
-  have hfloor := altitude_degree d hh.prime.ne_zero
-  have hleft : 131071*H.totalDegree≤altitude d H :=
-    (Nat.mul_le_mul_right _ (Nat.le_add_right ..)).trans hfloor
-  obtain ⟨a,w,z,l,d₀,c,p,hfund⟩ :=
-    hp (topSlope H-H.totalDegree) (by omega)
-      D.natDegree (altitude d H) τ.tight hfloor hleft (Nat.lt_succ_of_le hL)
-  obtain ⟨L₀,L₁,m,e,δ,ξ,hS,hS',he,hopt,hallow,hF⟩ := hfund
-  rw [Nat.add_sub_of_le hG.1] at hS hS'
-  have hξ : ξ=0 := by omega
-  subst ξ
-  simp only [Nat.mul_zero,Nat.add_zero] at he
-  have hq : Banner.widthLin (toE H) ≤ 3 := by
-    refine Koala73.Loom.cap_equiv.mpr fun x hx => ?_
-    have h₁ : Contact.ord x≤6 := (Koala73.Loom.highest Fin.val (toE H) _ hx).trans
-      (hh.full.index.le.trans hu₆.le)
-    have h₂ : Finsupp.weight Clipped.tag x≤1 := (Koala73.Loom.highest Clipped.tag (toE H) _ hx).trans htop
-    rw [Clipped.tag_eq] at h₂
-    rw [Contact.ord_eq] at h₁
-    change Banner.tailLin x ≤ 3
-    rw [Banner.tail_eqLin]
-    omega
-  have hw := le_antisymm hq (Plane.mixed_widthLin hmix)
-  obtain ⟨z₀,pay,r,hr,hs⟩ := p.supply
-  obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
-  choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
-
-  have hZ : Clipped.endWeight H=1 := by
-    have hsep : pderiv 3 (toE H)≠0 := fun hz => hmix (by rw [hz,map_zero])
-    have hvar := mem_vars_iff_degreeOf_ne_zero.mpr (Plane.degree_if_partial hsep)
-    obtain ⟨x,hx,hx₃⟩ := (mem_vars_iff_mem_support 3).mp hvar
-    have h₁ := Koala73.Loom.highest Clipped.tag (toE H) _ hx
-    rw [Clipped.tag_eq] at h₁
-    change x 3 ≤ Clipped.endWeight (toE H) at h₁
-    have h₂ := Finsupp.mem_support_iff.mp hx₃
-    rw [←Clipped.base_top (E:=E) H]
-    omega
-  obtain ⟨n,hn,y,hy,hroof,h₀⟩ := Bevel.extraClipLin hh.toAtom τ.positive
-    hZ (Bevel.index_caps H).2 le_rfl hS hS'
-    (bdr:=r) (π:=S.swap l) (fun P hv => Bevel.stable_axis S P hv) hμ IRSProfile.card_index
-      (τ.spill_reserve hi hb hm hg hμ hS' (fun _ _ => by rw [←Clipped.base_top (E:=E) H];exact htop)) hφ hF (by rw [hw];exact hr)
-  have hoff : (fun i => payAt m e 0 (μ i)) = fun i => m-e*μ i := by
-    funext i
-    simp [payAt,Sprig.supplement]
-  rw [hoff] at hy
-  obtain ⟨table⟩ := g.table
-  exact rejectMExtra (χ:=χ) hh.full table hh.large hgate hinc hh.band (hh.toAtom.short g.seed) pay htop hmix hw hφ hf
-    ρ h₀ hroof p.toBasics (hs n hn) τ.tight he
-    (fun z hz i j h₁ h₂ => τ.further hh hu hμ hφ hallow hy hz h₁ h₂)
-
-
-theorem Trace.gapLineChoice {χ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
-    (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight (toE H) ≤ 1)
-    (hmix : pderiv 2 (pderiv 3 (toE H))≠0)
-    (hi : Raw.index H=6 ∨ Raw.index H=7) (hb : 8≤H.totalDegree)
-    (hgate : floorCash (Raw.index H)≤cash H.totalDegree (Raw.index H))
-    (hm : χ=30+2*(Raw.index H-6) ∨ χ=31+2*(Raw.index H-6))
-    (hinc : Affine.budget (Affine.lane χ) H.totalDegree (Raw.index H)<(hits fam jets H).card)
-    (hg : χ%2=1 → ∃ z ∈ fam.labels, eval (jets z) (toE H) ≠ 0)
-    (hp : Bevel.GapLinChoice H.totalDegree (Raw.index H) χ) : False := by
-  let d := 131071+D.natDegree
-  have hd : d≤132078 := (Nat.add_le_add_left τ.tight 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178334 := by
-    by_contra! he
-    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
-  have hG := slope_range H
-  have hfloor := altitude_degree d hh.prime.ne_zero
-  have hleft : 131071*H.totalDegree≤altitude d H :=
-    (Nat.mul_le_mul_right _ (Nat.le_add_right ..)).trans hfloor
-  obtain ⟨a,w,l,d₀,c,p,hfund⟩ :=
-    hp (topSlope H-H.totalDegree) (by omega)
-      D.natDegree (altitude d H) τ.tight hfloor hleft (Nat.lt_succ_of_le hL)
-  obtain ⟨L₀,L₁,m,e,δ,ξ,hS,hS',he,hopt,hallow,hF⟩ := hfund
-  rw [Nat.add_sub_of_le hG.1] at hS hS'
-  have hξ : ξ=0 := by omega
-  subst ξ
-  simp only [Nat.mul_zero,Nat.add_zero] at he
-  have hq : Banner.widthLin (toE H) ≤ 3 := by
-    refine Koala73.Loom.cap_equiv.mpr fun x hx => ?_
-    have h₁ : Contact.ord x≤6 := (Koala73.Loom.highest Fin.val (toE H) _ hx).trans
-      (hh.full.index.le.trans hu₆.le)
-    have h₂ : Finsupp.weight Clipped.tag x≤1 := (Koala73.Loom.highest Clipped.tag (toE H) _ hx).trans htop
-    rw [Clipped.tag_eq] at h₂
-    rw [Contact.ord_eq] at h₁
-    change Banner.tailLin x ≤ 3
-    rw [Banner.tail_eqLin]
-    omega
-  have hw := le_antisymm hq (Plane.mixed_widthLin hmix)
-  obtain ⟨z₀,pay,r,hr,hs⟩ := p.supply
-  obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
-  choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
-  obtain ⟨n,hn,y,hy,hroof,h₀⟩ := Bevel.extraLin hh.toAtom τ.positive
-    (Bevel.index_caps H).1 le_rfl (Bevel.index_caps H).2 le_rfl hS hS'
-    (bdr:=r) (π:=S.swap l) (fun P hv => Bevel.stable_axis S P hv) hμ IRSProfile.card_index
-      (τ.spill_reserve hi hb hm hg hμ hS' (fun _ _ => by rw [←Clipped.base_top (E:=E) H];exact htop)) hφ hF (by rw [hw];exact hr)
-  have hoff : (fun i => payAt m e 0 (μ i)) = fun i => m-e*μ i := by
-    funext i
-    simp [payAt,Sprig.supplement]
-  rw [hoff] at hy
-  obtain ⟨table⟩ := g.table
-  exact rejectMExtra (χ:=χ) hh.full table hh.large hgate hinc hh.band (hh.toAtom.short g.seed) pay htop hmix hw hφ hf
-    ρ h₀ hroof p.toBasics (hs n hn) τ.tight he
-    (fun z hz i j h₁ h₂ => τ.further hh hu hμ hφ hallow hy hz h₁ h₂)
-
+    ρ h₀ hroof p.toBasics (hs n hn) τ.short he
+    (fun z hz i j h₁ h₂ => τ.further hh (by omega) hμ hφ hallow hy hz h₁ h₂)
 
 
 

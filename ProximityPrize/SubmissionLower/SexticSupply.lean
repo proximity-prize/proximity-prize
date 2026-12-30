@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.QuinticSupply
+import ProximityPrize.SubmissionLower.SummitWeight
 import ProximityPrize.SubmissionLower.SexticPage
 set_option linter.all false
 set_option Elab.async false
@@ -51,11 +51,11 @@ def Ready (r : Book) : Prop :=
   r.p.c = 3*(r.lo-r.save) ∧ r.p.τ = 47284+r.lo-2*r.simple ∧
   0 < r.p.c ∧ r.p.c ≤ 3*r.p.τ ∧ 2*r.lo ≤ r.p.c ∧
   p7000*r.p.M+5000*p7000*r.p.hi ≤ r.fee*100000000000000 ∧
-  970 ≤ r.lo ∧ r.lo < r.p.top ∧ r.p.top ≤ 5464 ∧ r.simple ≤ r.lo ∧
-  Mixed.altitude r.x.S r.p.D r.p.W r.p.top ≤ 6*K1.p ∧
+  970 ≤ r.lo ∧ r.lo < r.p.top ∧ r.p.top ≤ 5516 ∧ r.simple ≤ r.lo ∧
+  Mixed.altitude r.x.S r.p.D r.p.W r.p.top ≤ 7*K1.p ∧
   2*r.J ≤ r.p.W ∧ r.p.W+2*r.J ≤ r.p.D ∧ 2*r.x.S+8*r.J ≤ r.p.W+2*r.p.D ∧
-  r.p.D*(131071+r.lo-2*r.lo) ≤ r.x.S*178334+r.p.W ∧
-  r.V < Page.reject ∧ 0 < r.margin (max r.lo (if r.lo = 1000 then 1082 else if r.lo = 1468 then 1513 else 1008) : ℕ) ∧ 0 < r.margin r.p.top ∧ (if r.lo = 1000 then 1082 else if r.lo = 1468 then 1513 else 1008) < r.p.top
+  r.p.D*(131071+r.lo-2*r.lo) ≤ r.x.S*178324+r.p.W ∧
+  r.V < Page.reject ∧ 0 < r.margin (max r.lo (if r.lo = 1000 then 1125 else if r.lo = 1468 then 1590 else 1049) : ℕ) ∧ 0 < r.margin r.p.top ∧ (if r.lo = 1000 then 1125 else if r.lo = 1468 then 1590 else 1049) < r.p.top
 instance (r : Book) : Decidable r.Ready := by unfold Ready;infer_instance
 
 structure Checked (r : Book) : Prop where
@@ -72,13 +72,13 @@ theorem interpolate (r : Book) (l t h : ℤ) :
   unfold margin Stock.bank
   ring
 
-theorem profit (ok : r.Checked) (low : r.lo ≤ h) (cut : (if r.lo = 1000 then 1082 else if r.lo = 1468 then 1513 else 1008) ≤ h) (high : h ≤ r.p.top) : 0 < r.margin h := by
+theorem profit (ok : r.Checked) (low : r.lo ≤ h) (cut : (if r.lo = 1000 then 1125 else if r.lo = 1468 then 1590 else 1049) ≤ h) (high : h ≤ r.p.top) : 0 < r.margin h := by
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlt,_,_,_,_,_,_,_,_,h₀,h₁,htop⟩ := ok.ready
-  have hl : ((max r.lo (if r.lo = 1000 then 1082 else if r.lo = 1468 then 1513 else 1008) : ℕ):ℤ) ≤ h := by exact_mod_cast (max_le low cut)
+  have hl : ((max r.lo (if r.lo = 1000 then 1125 else if r.lo = 1468 then 1590 else 1049) : ℕ):ℤ) ≤ h := by exact_mod_cast (max_le low cut)
   have ht : (h:ℤ) ≤ r.p.top := by exact_mod_cast high
-  have hl' : ((max r.lo (if r.lo = 1000 then 1082 else if r.lo = 1468 then 1513 else 1008) : ℕ):ℤ) < r.p.top := by omega
-  have hm := interpolate r (max r.lo (if r.lo = 1000 then 1082 else if r.lo = 1468 then 1513 else 1008) : ℕ) r.p.top h
-  have hh : 0 < ((r.p.top:ℤ)-((max r.lo (if r.lo = 1000 then 1082 else if r.lo = 1468 then 1513 else 1008) : ℕ):ℤ))*r.margin h := by
+  have hl' : ((max r.lo (if r.lo = 1000 then 1125 else if r.lo = 1468 then 1590 else 1049) : ℕ):ℤ) < r.p.top := by omega
+  have hm := interpolate r (max r.lo (if r.lo = 1000 then 1125 else if r.lo = 1468 then 1590 else 1049) : ℕ) r.p.top h
+  have hh : 0 < ((r.p.top:ℤ)-((max r.lo (if r.lo = 1000 then 1125 else if r.lo = 1468 then 1590 else 1049) : ℕ):ℤ))*r.margin h := by
     rw [hm]
     rcases lt_or_eq_of_le hl with h'|h'
     · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht) h₀.le) (mul_pos (sub_pos.mpr h') h₁)
@@ -119,7 +119,7 @@ variable {r : Book} {a b h m : ℕ}
 
 structure Window (r : Book) (a b h m : ℕ) : Prop where
   low : r.lo ≤ h
-  cutoff : (if r.lo = 1000 then 1082 else if r.lo = 1468 then 1513 else 1008) ≤ h
+  cutoff : (if r.lo = 1000 then 1125 else if r.lo = 1468 then 1590 else 1049) ≤ h
   high : h ≤ r.p.top
   simple : r.simple ≤ m
   cap : m ≤ h
@@ -285,7 +285,7 @@ theorem count_subset (l : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLi
     (hx : planeX F = 6) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*43 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178334 ≤ (marks r (g z)).card)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
     (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s U₀ h τ c)
     (fit : Mixed.Fits S d₀ w₀ J h) (ht : 2*h ≤ c) (hA : 0 < A) (hB : 0 < B)
     (hi : d₀ < 6*I₀ ∨ w₀ < I₀ ∨ A ≤ planeA F*I₀ ∨ B ≤ planeB F*I₀)
@@ -324,7 +324,7 @@ theorem subset_of_receipt (l : PlaneLaw P F d) (graph : InGraph P F H) (light : 
     (hx : planeX F = 6) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*43 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178334 ≤ (marks r (g z)).card)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
     (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s U₀ h τ c)
     (fit : Mixed.Fits S d₀ w₀ J h) (ht : 2*h ≤ c)
     (b : ℕ → ℕ → ℕ → ℕ) (hprice' : μ ≤ rate p7000 top)
@@ -362,7 +362,7 @@ theorem Book.label_bound (ok : book.Checked) (win : book.Window (planeA F) (plan
     (hx : planeX F = 6) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*43 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178334 ≤ (marks r (g z)).card)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
     (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s U₀ h (Book.tangent h m) (book.breadth h))
     (l : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
     (hprice' : μ ≤ rate p7000 book.p.top) :
@@ -390,12 +390,12 @@ variable {P : Ideal R} {F : R} {H : Raw} {g : Decoders} {s : K} {Γ U₀ : Finse
 variable {d h m l t j k : ℕ} {μ : ℚ}
 variable {r : I → K} {B₀ V : Polynomial K} {f : Decoders} {a : ℕ}
 
-theorem Lane.price (u : Lane l t j k) (cutoff : (if l = 1000 then 1082 else if l = 1468 then 1513 else 1008) ≤ h)
+theorem Lane.price (u : Lane l t j k) (cutoff : (if l = 1000 then 1125 else if l = 1468 then 1590 else 1049) ≤ h)
     (hl : l ≤ h) (hu : h ≤ t) (hm : j ≤ m) (hm' : m ≤ h) (hk : 3*k+m ≤ h)
     (hx : planeX F = 6) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (hb' : planeB F ≤ 24) (on₀ : On g s P Γ)
     (hp : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*43 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178334 ≤ (marks r (g z)).card)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
     (he : a+h = B₀.natDegree)
     (lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C)
     (law : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
@@ -411,7 +411,6 @@ theorem Lane.price (u : Lane l t j k) (cutoff : (if l = 1000 then 1082 else if l
   rw [← h₄]
   apply Book.label_bound hc win hx hy ha ha' hb on₀ hp hμ hr hs ch agree he hh law graph light
   apply hw.trans
-  have hprice := quoteMono71 hi
   unfold rate
   gcongr
 
@@ -432,15 +431,15 @@ variable {P : Ideal R} {F : R} {H : Raw} {g : Decoders} {s : K} {Γ U₀ : Finse
 variable {d h m : ℕ}
 variable {r : I → K} {B₀ V : Polynomial K} {f : Decoders} {a : ℕ}
 
-theorem weight_rate (h : ℕ) : weight72 h = rate p7000 h := by
-  unfold weight72 rate
-  norm_num [p7000]
+theorem weight_rate (hu : h ≤ 1124) : weight72_b h = rate p7000 h := by
+  unfold weight72_b rate
+  norm_num [p7000,jetRateBound,hu]
   <;> ring
 
-theorem weight_ceiling (hu : h ≤ 5464) : weight72 h * 43 ≤ 1/100 := by
-  have hx : (quoteHeight71 h:ℚ) ≤ 5464 := by exact_mod_cast (quoteLe71 h).trans hu
-  unfold weight72
-  norm_num [p7000]
+theorem weight_ceiling (hu : h ≤ 1124) : weight72_b h * 43 ≤ 1/100 := by
+  have hx : (h:ℚ) ≤ 1124 := by exact_mod_cast hu
+  unfold weight72_b
+  norm_num [p7000,jetRateBound,hu]
   linarith
 
 def Price6 (g : Decoders) (s : K) (U₀ : Finset K) (h m : ℕ) : Prop :=
@@ -450,16 +449,16 @@ def Price6 (g : Decoders) (s : K) (U₀ : Finset K) (h m : ℕ) : Prop :=
     PlaneLaw P F d → InGraph P F H → TwoLight P →
     Γ.card < charge (planeA F)*100000000000000
 
-theorem Lane.components (u : Lane 1008 1081 883 0)
-    (hl : 1008 ≤ h) (hu : h ≤ 1081) (hm : m ≤ h) (hs : 883 ≤ m)
-    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178334 ≤ (marks r (g z)).card)
+theorem Lane.components (u : Lane 1008 1124 883 0)
+    (hl : 1049 ≤ h) (hu : h ≤ 1124) (hm : m ≤ h) (hs : 883 ≤ m)
+    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
     (he : a+h = B₀.natDegree)
     (lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C) :
     Price6 g s U₀ h m := by
   intro P F H Γ d hsub hx hy ha ha' hb hb' on₀ law graph light
-  exact u.price (by norm_num; omega) hl hu hs hm (by omega) hx hy ha ha' hb hb' on₀
-    (samples72 ch agree he (by omega) (by omega) hsub) (weight_nn72 h) (weight_ceiling (by omega))
-    hsub ch agree he lif law graph light (weight_rate h).le
+  exact u.price (by norm_num; omega) (by omega) hu hs hm (by omega) hx hy ha ha' hb hb' on₀
+    (samples72_b ch agree he (by omega) (by omega) hsub) (weight_nn72_b h) (weight_ceiling (by omega))
+    hsub ch agree he lif law graph light (weight_rate hu).le
 end Iris71.Geo.Radial.Sextic.Catalog
 end
 end
