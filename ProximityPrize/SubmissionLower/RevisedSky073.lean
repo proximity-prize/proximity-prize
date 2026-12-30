@@ -1373,13 +1373,17 @@ theorem motionShared_valid {a b m n j t x h : ℕ} (ha : a ≤ 21100)
     motionShared.Accounts a m n j t x h := by
   simp only [Accounts,Budget,allFees,subFees,Plate.total,Plate.small,sites,
     d₀,target,motionShared] at *
-  have hz : 131071*100+x-h-131071 = 0 := by omega
-  rw [hz]
-  by_cases hc : 131071*100+x ≤ h
-  · rw [Nat.sub_eq_zero_of_le hc]
-    exact ⟨by omega, by linarith, by linarith⟩
+  by_cases hz : 131071*100+x ≤ h+131071
+  · have hz' : 131071*100+x-h-131071 = 0 := by omega
+    rw [hz']
+    by_cases hc : 131071*100+x ≤ h
+    · rw [Nat.sub_eq_zero_of_le hc]
+      exact ⟨by omega, by linarith, by linarith⟩
+    · have hd : (131071*100+x-h)+h = 131071*100+x := Nat.sub_add_cancel (by omega)
+      exact ⟨by linarith, by linarith, by linarith⟩
   · have hd : (131071*100+x-h)+h = 131071*100+x := Nat.sub_add_cancel (by omega)
-    exact ⟨by linarith, by linarith, by linarith⟩
+    have hd2 : (131071*100+x-h-131071)+131071 = 131071*100+x-h := Nat.sub_add_cancel (by omega)
+    exact ⟨by omega, by linarith, by linarith⟩
 end Stage
 end Miss
 end Pressure

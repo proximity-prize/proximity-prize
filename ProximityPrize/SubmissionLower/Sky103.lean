@@ -2120,7 +2120,7 @@ def Cue.test (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
   u.pre r lo hi && d.good q u.step u.num &&
     costCheck lo (r.al*u.A) (r.bl*u.B) (d.units q u.step u.num) (wall q)
 def easyCheck (r : Ticket) : Bool :=
-  decide (251*Dual.unit ≤ r.rate) ||
+  decide (265*Dual.unit ≤ r.rate) ||
   decide (r.x = 4 ∧ r.y = 1 ∧ r.bh ≤ 30 ∧
     342500*(2130706433*r.bh+30100) ≤ r.rate*10000000) ||
   decide (3 ≤ r.y ∧ 0 < tinyFee r.x r.y ∧

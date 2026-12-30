@@ -826,7 +826,7 @@ end
 end UnitLegacyPart219
 
 section UnitSummitBanks7101
-/- Adapted from eylonyogev’s 71.00 proof for the 178324 agreement threshold. -/
+/- Adapted from eylonyogev’s 71.00 proof for the 178315 agreement threshold. -/
 set_option linter.unusedSectionVars false
 /- RangeBanks71 -/
 section
@@ -836,10 +836,10 @@ open KShort
 open Lower6960
 def widths (rect : Fin 4) (i : Fin 17) : ℕ :=
   (([
-    [18162, 21972, 22143, 22117, 26529, 38355, 45499, 87490, 83120, 138912, 184171, 392886, 490551, 123165, 155843, 189825, 70871],
-    [14957, 18086, 18208, 18168, 21757, 31357, 37290, 71644, 68572, 113667, 150817, 322172, 403820, 101342, 128235, 156303, 58376],
-    [10089, 12035, 12299, 12645, 14129, 18164, 22259, 30604, 32455, 44860, 45939, 62862, 104433, 64624, 81975, 167481, 49815],
-    [9762, 11448, 11591, 10825, 12737, 15688, 19641, 26048, 24269, 30130, 37645, 55523, 63714, 61824, 76232, 89255, 45811]] : List (List ℕ)).getD rect.val []).getD i.val 0
+    [19922, 24295, 24453, 24752, 29862, 45053, 52883, 116724, 112709, 225266, 204050, 392886, 490551, 138655, 176694, 204761, 75538],
+    [16402, 19993, 20102, 20327, 24485, 36823, 43330, 95557, 92958, 184277, 167085, 322172, 403820, 114056, 145352, 168575, 62203],
+    [11407, 13763, 13963, 14255, 16239, 21228, 26280, 36730, 49498, 88448, 55074, 70649, 148661, 77595, 102549, 347195, 53443],
+    [10245, 12044, 12189, 11416, 13453, 16697, 20892, 28132, 26270, 32843, 38405, 55523, 63714, 65472, 80870, 92404, 47704]] : List (List ℕ)).getD rect.val []).getD i.val 0
 /- Each list has 17 entries, one for every permissible stage. The default
 entry is itself a certified row, so the rank lemma is total even without
 a proof about the length of either list. -/
@@ -922,7 +922,7 @@ def choose (r : Choice) (rect : Fin 4) (i : Fin 17) (w : ℕ) : P1_7.Bank :=
   | .r33 => Row33.bank w
 def bank (rect : Fin 4) (i : Fin 17) : P1_7.Bank :=
   choose (pick rect i) rect i (widths rect i)
-def reserve (i : Fin 17) := ([0, 1, 1, 1, 2, 4, 6, 10, 9, 12, 16, 25, 29, 26, 34, 42, 1] : List ℕ).getD i.val 0
+def reserve (i : Fin 17) := ([0, 1, 1, 1, 2, 4, 6, 10, 9, 12, 15, 23, 27, 26, 34, 40, 1] : List ℕ).getD i.val 0
 def freeReserve (i : Fin 17) := ([0, 1, 2, 7, 4, 6, 10, 16, 13, 13, 26, 21, 32, 64, 109, 10, 109] : List ℕ).getD i.val 0
 open P1_7_1_3 (blockEstimate block_append momentEstimate)
 namespace Row100
@@ -981,7 +981,7 @@ theorem rank (w : ℕ) : P3_7_1.BankOK (bank w) :=
     rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) receipt
 end Row107
-def freeWidth (i : Fin 17) : ℕ := ([770, 857, 905, 1622, 1117, 1340, 1843, 3523, 1879, 2264, 5700, 2511, 4386, 50934, 271272, 2956, 13183] : List ℕ).getD i.val 0
+def freeWidth (i : Fin 17) : ℕ := ([770, 857, 905, 1622, 1117, 1340, 1843, 3523, 1879, 2264, 5700, 2511, 4386, 50934, 271272, 2956, 13379] : List ℕ).getD i.val 0
 /- Only the shape parameters used by freeBank enter the rank calculation.
 The last coordinate is supplied by freeWidth at the point of use. -/
 namespace LocalFree3
@@ -1164,7 +1164,7 @@ set_option autoImplicit true
 namespace Research6969.FarSummitProfileArithmetic
 open Research6966.FarSourceArithmetic (Request fastPhase fastPhase_eq)
 open Lower6960.HelperSource (WidthGuard gain surplus gain_eq_compressed)
-abbrev agreement : ℕ := 178324
+abbrev agreement : ℕ := 178315
 abbrev firstHeight : ℕ := 5517
 abbrev heightCap : ℕ := 11324
 def value (q:Request) (h:ℕ) : ℤ :=
@@ -1958,7 +1958,7 @@ open K1_14_2_2_3 (shiftedWord)
 open P0_10R_1 (seed_projection section_bound component_height)
 open P1_7_4_1 (irreducible_cut)
 abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 11324 u deleted
-abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 178324 M Γ
+abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 178315 M Γ
 def word {u deleted} (M : Model u deleted) : I→L := fun i => algebraMap K L (M.word i)
 def OnMark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (A : Ideal Ambient) (γ : K) : Prop := OnJet A (M.label γ) (F.scalar γ)
@@ -1979,7 +1979,7 @@ theorem contact_at_mark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {s : Shape} {W r : ℕ} {P : Jet} (inside : P∈evaluated Crt (word M) s W)
-    (width : W+2*M.E.natDegree*r<s.m*178324)
+    (width : W+2*M.E.natDegree*r<s.m*178315)
     (γ : K) (hγ : γ∈Γ) :
     Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (r+1) P := by
   let B := F.mark γ hγ
@@ -2280,15 +2280,15 @@ open FarSummitRescueSource (bank reserve)
 open scoped Classical
 open HighCore82258_3 (envelope_caps)
 open K1_14_2_2_7 (seed_value_eq)
-def terminalShape : Shape := ⟨2407,3400,663,420000⟩
-def terminalCutoff : ℕ := terminalShape.m*178324-1
+def terminalShape : Shape := ⟨2407,3400,663,550000⟩
+def terminalCutoff : ℕ := terminalShape.m*178315-1
 def TerminalFits (s : Shape) : Prop :=
   0<s.m ∧ s.B≤terminalShape.B ∧ s.J≤terminalShape.J ∧ s.U≤terminalShape.U
 def TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (J : Ideal Ambient) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178324-1),toJet P∈J
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178315-1),toJet P∈J
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*178324-1) ∧
+    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*178315-1) ∧
       RowCaps P terminalShape ∧ toJet P∉J := by
   classical
   unfold TerminalPass at failed
@@ -2367,7 +2367,7 @@ theorem Run.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family M �
     intro γ hγ
     apply zero_of_contact (r:=0)
     exact contact_at_mark F Crt noPole residues inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178324)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178315)) (by decide : 0<1)) γ hγ
 private theorem mark_on_cut {J : Ideal Ambient} {P : Jet} {z : K} {S : (Polynomial K)}
     (on : OnJet J z S) (zero : jetAt P z S=0) :
     ∃ Q∈cutComponents J P,OnJet Q z S := by
@@ -2458,7 +2458,7 @@ def OnSurface {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (q : Surface) (γ : K) : Prop :=
   ∀ P∈q.asIdeal,jetAt P (M.label γ) (F.scalar γ)=0
 def SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (q : Surface) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178324-1),P∈q.asIdeal
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178315-1),P∈q.asIdeal
 theorem SurfacePass.original {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {w : I→L}
     {q : Surface} (pass : SurfacePass Crt w q) :
     ∀ P∈evaluated Crt w terminalShape terminalCutoff,P∈q.asIdeal :=

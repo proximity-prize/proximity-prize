@@ -353,8 +353,8 @@ theorem sharp_bound {q : I → ℕ} {E e H : ℕ} (hE : 2130706434 ≤ E) (he : 
     (hq : ∀ i, q i ≤ 5) (hh : 4*d₀ ≤ H)
     (hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
       205060*1476 + 2052*min (H-4*d₀) 267200) :
-    (198*E-e)*layers (plan.B-4) (plan.w-1) (depth-H) + (198*E+plan.B)*plan.fullFee <
-      198*E*layers plan.B plan.w depth + (198*E-e-plan.B)*plan.subFee q := by
+    (215*E-e)*layers (plan.B-4) (plan.w-1) (depth-H) + (215*E+plan.B)*plan.fullFee <
+      215*E*layers plan.B plan.w depth + (215*E-e-plan.B)*plan.subFee q := by
   let x := min (H-4*d₀) 267200
   have hd := depth_linear (x := x) (min_le_right ..)
   have ht : layers 96 23 (depth-H) ≤ layers 96 23 (depth-(4*d₀+x)) :=
@@ -373,11 +373,11 @@ theorem GridData.wide_sharp {A : I → Frame} {f : K → Polynomial L} {Γ : Fin
     (hq : ∀ i, q i ≤ 5)
     (hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
       205060*1476 + 2052*min (ht P-4*d₀) 267200) :
-    Γ.card ≤ 338085*E := by
+    Γ.card ≤ 363975*E := by
   have h := hg.reach hi hu hv hh hz he (p := Wide.plan) (by exact ⟨by decide,by decide⟩)
     (by decide) (fun z hz => Wide.floor (hg.hits z hz))
     (Wide.sharp_bound hE he hq (quartic_ht hu) hc)
-  change 10000*Γ.card ≤ 10000*172+10000*(198*E+24*E+172)+89000*171*(198*E+24*E+172) at h
+  change 10000*Γ.card ≤ 10000*172+10000*(215*E+24*E+172)+89000*171*(215*E+24*E+172) at h
   omega
 end Pressure
 end Quartz72
@@ -415,7 +415,7 @@ theorem index_or_price (hg : GridData A f Γ) (hi : Irreducible P)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E)
     (hf : Solves f Γ P) (hq : ∀ i, q i ≤ 5) (hh : Exact A P q)
     (ht : d₀ + 3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4) :
-    Γ.card ≤ 339972*E ∨
+    Γ.card ≤ 365000*E ∨
       (5932 < cnt q 4 ∧ cnt q 4 ≤ Pressure.ht P-4*d₀ ∧
         2*cnt q 3 + cnt q 4 + 2*cnt q 5 ≤ 3*d₀ + 3*(Pressure.ht P-4*d₀) ∧
         ∃ (z : L) (W : Root P z), W.I₀ ≠ 0) := by
@@ -428,7 +428,7 @@ theorem index_or_price (hg : GridData A f Γ) (hi : Irreducible P)
       (show 4 ≤ 5 by decide).trans (mem_filter.mp hil).2⟩
   have hd := crown_cap hh hg.injective (f := 0) (by simp) hz hu.le hv.le
   have hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
-      205060*1476+2052*min (Pressure.ht P-4*d₀) 267200 → Γ.card ≤ 339972*E :=
+      205060*1476+2052*min (Pressure.ht P-4*d₀) 267200 → Γ.card ≤ 365000*E :=
     fun h => (hg.wide_sharp hi hu hv hh hf hE (by omega) hq h).trans
       (Nat.mul_le_mul_right _ (by decide))
   by_cases hi₀ : W.I₀ = 0
@@ -1138,7 +1138,7 @@ namespace Pressure
 namespace Axis
 namespace Forced
 open Plate
-def rack : Plate := ⟨129,30,93,66,122,180,5932,262144,3565,255440,3345,232190,101711,209684,94550,2295,2265,192950⟩
+def rack : Plate := ⟨129,30,93,66,122,165,5932,262144,3565,255440,3345,232190,101711,209684,94550,2295,2265,192950⟩
 def extra (d : Plate) :=
   area (d.B-4) (d.w-1) (d.m+d.u-4) + d.v + d.y = d.F+d.p+d.c ∧
     d.f+d.e+d.F+d.p+d.c ≤ 10000000
@@ -1330,7 +1330,7 @@ variable {A : I → Frame} {P : Panel} {q : I → ℕ}
 def Sparse (A : I → Frame) (f : K → Polynomial L) (Γ : Finset K) (q : I → ℕ) (E : ℕ) :=
   ∀ i, 4 ≤ q i → (Γ.filter fun z => ¬(A i).hit (f z) (label z)).card ≤ 2*E
 theorem discard (h : Sparse A f Γ q E) :
-    (bad₄ rack.μ A (bump q) f Γ).card ≤ 3000*E := by
+    (bad₄ rack.μ A (bump q) f Γ).card ≤ 3200*E := by
   let R (z : K) (i : I) := 5 ≤ bump q i ∧ ¬(A i).hit (f z) (label z)
   have hb (i : I) : (Γ.filter fun z => R z i).card ≤
       if 5 ≤ bump q i then 2*E else 0 := by
@@ -1343,7 +1343,7 @@ theorem discard (h : Sparse A f Γ q E) :
   have hd := hc.trans (Nat.mul_le_mul_right _ (cnt_le ..))
   simp only [rack,sites] at hd ⊢
   omega
-theorem result_safe : (10000+89000*(rack.jet-1))*(rack.s+rack.w)+10000*3500 ≤
+theorem result_safe : (10000+89000*(rack.jet-1))*(rack.s+rack.w)+10000*3700 ≤
     10000*391970 := by decide
 theorem price (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irreducible P)
     (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (he : degreeOf 3 P ≤ E)
@@ -1359,7 +1359,7 @@ theorem price (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irreducible P)
     card_filter_add_card_filter_not _
   have hm' := budget rack rack_safe rack_match rack_extra rack_fits hq hl
     (cnt_le ..) hE he (quartic_ht hu) ha hb
-  have hδ : D + (bad₄ rack.μ A (bump q) f Γ).card ≤ 3500*E :=
+  have hδ : D + (bad₄ rack.μ A (bump q) f Γ).card ≤ 3700*E :=
     (Nat.add_le_add hd (discard hm)).trans (by omega)
   rw [← hs,← add_assoc]
   have hr := rate (R := Δ.card) hE rack_safe.2.2.2.2.2.1 result_safe hδ

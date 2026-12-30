@@ -62,14 +62,14 @@ def Match : Prop :=
   area (d.B-4) (d.w-1) (d.m-4) + d.v + d.y = d.F ∧
   area (d.B-4) (d.w-1) (d.m+d.u-5) + d.v + d.y = d.F+d.p
 def Budget (r a b k x δ h : ℕ) : Prop :=
-  d.s*(d.total k + d₀*d.H) + r*(d.c*h + d.w*δ + a*d.v + b*d.y) + 1000000 ≤
+  d.s*(d.total k + d₀*d.H) + r*(d.c*h + (d.w+1)*δ + d.w*220 + a*d.v + b*d.y) + 1000000 ≤
   d.s*(d.C*h) + r*(d.small k + d₀*d.t + d.c*(4*d₀+x+δ))
 def Valid : Prop :=
   ∀ (a b k x δ h : ℕ),
-    d.lo ≤ k → k ≤ d.hi → a ≤ sites → a+k ≤ 214891+d.μ+x →
+    d.lo ≤ k → k ≤ d.hi → a ≤ sites → a+k ≤ 214900+d.μ+x →
     b ≤ x+δ → a+k+2*b ≤ d₀+3*x+2*δ → x ≤ 131073+k →
     (δ = 0 ∨ x = 131073+k) → d.m*target+d.u*k ≤ h+d.u*d.μ →
-    d₀*d.B+x ≤ h ∧ d.Budget d.s a b k x δ h ∧ d.Budget (d.s-1) a b k x δ h
+    (d₀*d.B ≤ h ∧ d₀*d.B+x ≤ h+220) ∧ d.Budget d.s a b k x δ h ∧ d.Budget (d.s-1) a b k x δ h
 theorem fee_at (hm : d.Match) (i : ℕ) :
     area d.B d.w (d.m + if 5 ≤ i then d.u else 0) = d.f + if 5 ≤ i then d.e else 0 := by
   split
@@ -158,9 +158,9 @@ theorem fee_small (hm : d.Match) {q : I → ℕ} (hq : ∀ i, q i ≤ 5) :
   simp only [small,cnt,Scheme.subFee,plan,boost]
   exact d.fee_generic (by rw [IRSProfile.card_index]) hm hq
 theorem trim {a b k H μ : ℕ} (ha : a ≤ sites) (hb : b ≤ sites)
-    (hc : a+k ≤ 214891+μ+H) (hd : a+k+b+b ≤ d₀+3*H) (hf : b ≤ H) :
+    (hc : a+k ≤ 214900+μ+H) (hd : a+k+b+b ≤ d₀+3*H) (hf : b ≤ H) :
     ∃ x δ : ℕ, x+δ ≤ H ∧ δ ≤ d₀ ∧
-      a+k ≤ 214891+μ+x ∧ b ≤ x+δ ∧ a+k+2*b ≤ d₀+3*x+2*δ ∧ x ≤ 131073+k ∧
+      a+k ≤ 214900+μ+x ∧ b ≤ x+δ ∧ a+k+2*b ≤ d₀+3*x+2*δ ∧ x ≤ 131073+k ∧
       (δ = 0 ∨ x = 131073+k) := by
   unfold sites d₀ at *
   by_cases he : H ≤ 131073+k
@@ -189,15 +189,93 @@ namespace Pressure
 namespace Axis
 namespace Plate
 variable (d : Plate)
+theorem cut_slack {B w L₀ x y H : ℕ} (hb : 4 ≤ B) (hw : 1 ≤ w) (hw2 : w ≤ 150)
+    (hd0 : d₀*B ≤ L₀) (hd : d₀*B+x ≤ L₀+220) (hy : y ≤ d₀) (hh : 4*d₀+x+y ≤ H) :
+    layers (B-4) (w-1) (L₀-H) + d₀*weights (B-4) (w-1) +
+        cols (B-4) (w-1)*(4*d₀+x+y) ≤ cols (B-4) (w-1)*L₀ + (w+1)*y + w*220 := by
+  by_cases hle : d₀*B+x ≤ L₀
+  · have h1 := cut hb hw hle hy hh
+    have h2 : w*y ≤ (w+1)*y + w*220 := by nlinarith
+    omega
+  · have hstep : layers (B-4) (w-1) (L₀-H) ≤ layers (B-4) (w-1) (L₀-(4*d₀+x+y)) :=
+      layers_mono (Nat.sub_le_sub_left hh _)
+    have hsplit : d₀*B = d₀*(B-4) + 4*d₀ := by unfold d₀; omega
+    have hsum : layers (B-4) (w-1) (L₀-(4*d₀+x+y)) + d₀*weights (B-4) (w-1) +
+        cols (B-4) (w-1)*(4*d₀+x+y) ≤ cols (B-4) (w-1)*L₀ + (w+1)*y + w*220 := by
+      rw [layers, weights, cols, mul_sum, sum_mul, sum_mul, ← sum_add_distrib, ← sum_add_distrib]
+      have hterm : ∑ i ∈ range (B-4+1), ((min i (w-1)+1)*(L₀-(4*d₀+x+y)-d₀*i) +
+          d₀*(i*(min i (w-1)+1)) + (min i (w-1)+1)*(4*d₀+x+y)) ≤
+          ∑ i ∈ range (B-4+1), ((min i (w-1)+1)*L₀ +
+            (if i = B-4 then w*y + w*220 else 0) +
+            (if 5 ≤ B ∧ i = B-5 then y else 0)) := by
+        refine sum_le_sum fun i hi => ?_
+        have hui : i ≤ B-4 := Nat.le_of_lt_succ (mem_range.mp hi)
+        have hmw : min i (w-1)+1 ≤ w := by omega
+        by_cases htop : i = B-4
+        · subst htop
+          rw [if_pos rfl, if_neg (by omega), add_zero]
+          have h1 : (min (B-4) (w-1)+1) * (L₀-(4*d₀+x+y)-d₀*(B-4)) = 0 := by
+            have hz : L₀-(4*d₀+x+y)-d₀*(B-4) = 0 := by omega
+            rw [hz, mul_zero]
+          rw [h1, zero_add]
+          have h2 : d₀*(B-4) + (4*d₀+x+y) ≤ L₀ + y + 220 := by omega
+          have h3 : (min (B-4) (w-1)+1)*(d₀*(B-4)+(4*d₀+x+y)) ≤ (min (B-4) (w-1)+1)*(L₀+y+220) :=
+            Nat.mul_le_mul_left _ h2
+          have h4 : (min (B-4) (w-1)+1)*(y+220) ≤ w*(y+220) := Nat.mul_le_mul_right _ hmw
+          have h5 : d₀*((B-4)*(min (B-4) (w-1)+1)) = (min (B-4) (w-1)+1)*(d₀*(B-4)) := by ring
+          rw [h5, ← Nat.mul_add]
+          linarith only [h3, h4,
+            show (min (B-4) (w-1)+1)*(L₀+y+220) = (min (B-4) (w-1)+1)*L₀ + (min (B-4) (w-1)+1)*(y+220) by ring,
+            show w*(y+220) = w*y + w*220 by ring]
+        · by_cases htop2 : 5 ≤ B ∧ i = B-5
+          · rcases htop2 with ⟨hB5, rfl⟩
+            rw [if_neg htop, if_pos ⟨hB5, rfl⟩, add_zero]
+            have h5 : d₀*((B-5)*(min (B-5) (w-1)+1)) = (min (B-5) (w-1)+1)*(d₀*(B-5)) := by ring
+            rw [h5, ← Nat.mul_add, ← Nat.mul_add]
+            have hsplit5 : d₀*B = d₀*(B-5) + 5*d₀ := by unfold d₀; omega
+            by_cases hclip : d₀*(B-5) + (4*d₀+x+y) ≤ L₀
+            · have heq : L₀-(4*d₀+x+y)-d₀*(B-5) + d₀*(B-5) + (4*d₀+x+y) = L₀ := by omega
+              rw [heq]; exact Nat.le_add_right _ _
+            · have hz : L₀-(4*d₀+x+y)-d₀*(B-5) = 0 := by omega
+              rw [hz, zero_add]
+              have h2 : d₀*(B-5) + (4*d₀+x+y) ≤ L₀ + 220 := by unfold d₀ at *; omega
+              have hybig : w * 220 ≤ y := by unfold d₀ at *; omega
+              have h3 : (min (B-5) (w-1)+1)*(d₀*(B-5)+(4*d₀+x+y)) ≤ (min (B-5) (w-1)+1)*(L₀+220) :=
+                Nat.mul_le_mul_left _ h2
+              have h4 : (min (B-5) (w-1)+1)*220 ≤ w*220 := Nat.mul_le_mul_right _ hmw
+              linarith only [h3, h4, hybig,
+                show (min (B-5) (w-1)+1)*(L₀+220) = (min (B-5) (w-1)+1)*L₀ + (min (B-5) (w-1)+1)*220 by ring]
+          · rw [if_neg htop, if_neg htop2, add_zero, add_zero]
+            have hle2 : d₀*i + (4*d₀+x+y) ≤ L₀ := by
+              have hi2 : i + 2 ≤ B - 4 := by omega
+              have hmul : d₀*(i+2) ≤ d₀*(B-4) := Nat.mul_le_mul_left d₀ hi2
+              have : d₀*i + 2*d₀ = d₀*(i+2) := by ring
+              unfold d₀ at *
+              omega
+            have heq : L₀-(4*d₀+x+y)-d₀*i + d₀*i + (4*d₀+x+y) = L₀ := by omega
+            have h5 : d₀*(i*(min i (w-1)+1)) = (min i (w-1)+1)*(d₀*i) := by ring
+            rw [h5, ← Nat.mul_add, ← Nat.mul_add, heq]
+      have hrhs : ∑ i ∈ range (B-4+1), ((min i (w-1)+1)*L₀ +
+            (if i = B-4 then w*y + w*220 else 0) + (if 5 ≤ B ∧ i = B-5 then y else 0)) ≤
+          (∑ i ∈ range (B-4+1), (min i (w-1)+1)*L₀) + (w*y + w*220) + y := by
+        rw [sum_add_distrib, sum_add_distrib, sum_ite_eq', if_pos (mem_range.mpr (by omega))]
+        have h2 : ∑ i ∈ range (B-4+1), (if 5 ≤ B ∧ i = B-5 then y else 0) ≤ y := by
+          by_cases hB5 : 5 ≤ B
+          · simp only [hB5, true_and, sum_ite_eq', mem_range]; split_ifs <;> omega
+          · simp [hB5]
+        omega
+      linarith only [hterm, hrhs, show (w+1)*y = w*y + y by ring]
+    omega
+
 theorem interior (hs : d.Safe) (hm : d.Match)
     {q : I → ℕ} (hq : ∀ i, q i ≤ 5) {H x δ h r : ℕ}
-    (hd : d₀*d.B+x ≤ h) (hy : δ ≤ d₀) (hh : 4*d₀+x+δ ≤ H)
+    (hd : d₀*d.B ≤ h ∧ d₀*d.B+x ≤ h+220) (hy : δ ≤ d₀) (hh : 4*d₀+x+δ ≤ H)
     (hb : d.Budget r (cnt q 3) (cnt q 4) (cnt q 5) x δ h) :
     d.s*(d.plan q).fullFee + r*layers (d.B-4) (d.w-1) (h-H) + 1000000 ≤
     d.s*layers d.B d.w h + r*(d.plan q).subFee q := by
-  have hc := cut hs.1 hs.2.2.1 hd hy hh
+  have hc := cut_slack hs.1 hs.2.2.1 (by have := hs.2.2.2.2.2.1; unfold Plate.jet at this; omega) hd.1 hd.2 hy hh
   rw [hm.2.2.1,hm.2.2.2.1] at hc
-  have hl := linear (w := d.w) ((Nat.le_add_right _ _).trans hd)
+  have hl := linear (w := d.w) hd.1
   rw [hm.1,hm.2.1] at hl
   have hm' := d.fee_small hm hq
   rw [d.fee hm]
@@ -232,7 +310,7 @@ theorem rebate (a b : ℕ) : a ≤ a-b+b := by omega
 theorem budget {q : I → ℕ} {E e H : ℕ} (hs : d.Safe) (hm : d.Match) (hv : d.Valid)
     (hq : ∀ i, q i ≤ 5) (hl : d.lo ≤ cnt q 5) (hh : cnt q 5 ≤ d.hi)
     (hE : 2130706434 ≤ E) (he : e ≤ E) (hH : 4*d₀ ≤ H)
-    (hc : cnt q 3+cnt q 5 ≤ 214891+d.μ+(H-4*d₀))
+    (hc : cnt q 3+cnt q 5 ≤ 214900+d.μ+(H-4*d₀))
     (ha : cnt q 3+cnt q 5+cnt q 4+cnt q 4 ≤ d₀+3*(H-4*d₀))
     (hb : cnt q 4 ≤ H-4*d₀) :
     let h := d.depth (cnt q 5)
@@ -1702,8 +1780,8 @@ variable {B C D h m v e : ℕ}
 namespace Relay
 open Station (orders extra width power)
 theorem flex_bill (A : Relay e) (D h : ℕ) :
-    A.bill 98 (262*e) D h 55 12 ≤
-      1045*(262*e+1) + 3249*e + (if A.base.slope ≠ true then 372812*e+1431 else 0) := by
+    A.bill 98 (268*e) D h 55 12 ≤
+      1045*(268*e+1) + 3249*e + (if A.base.slope ≠ true then 381398*e+1431 else 0) := by
   refine (A.bill_le ..).trans ?_
   cases hs : A.base.slope
   · have h₀ : A.fee₀ 98 55 12 = 2476 := by
@@ -1723,9 +1801,9 @@ theorem flex_bill (A : Relay e) (D h : ℕ) :
     rw [h₀,h₁,ite_eq_right (by decide),add_zero]
 theorem flex_slack {e b D f : ℕ} (he : 2130706434 ≤ e) (hb : 1000 ≤ b)
     (hd : D ≤ 131071 + b) (hf : f ≤ 262144) :
-    262144*(1045*(262*e+1)+3249*e) + f*(372812*e+1431) +
-      (Pole.size 98 (262*e) 1 b + Pole.size 98 (262*e) p b) + (262*e+1)*(D*4851) <
-      (262*e+1)*(99*(98*b+98*b+(178324*55+f*12))) := by
+    262144*(1045*(268*e+1)+3249*e) + f*(381398*e+1431) +
+      (Pole.size 98 (268*e) 1 b + Pole.size 98 (268*e) p b) + (268*e+1)*(D*4851) <
+      (268*e+1)*(99*(98*b+98*b+(178315*55+f*12))) := by
   rw [size98,size98]
   unfold Soft.Twist.p
   have hde := Nat.mul_le_mul_right e hd
@@ -1736,12 +1814,12 @@ theorem flex_slack {e b D f : ℕ} (he : 2130706434 ≤ e) (hb : 1000 ≤ b)
   have hm₂ := Nat.mul_le_mul_right e hb
   have hprod : b*2130706434 + 1000*e ≤ b*e + 1000*2130706434 := by omega
   linarith only [hd,hde,hf,hfe,hprod,he,hb]
-def budgetHeight (b f : ℕ) := 98*b+98*b+(178324*55+f*12)
+def budgetHeight (b f : ℕ) := 98*b+98*b+(178315*55+f*12)
 theorem flex_budget (A : I → Relay e) {b D : ℕ} (he : 2130706434 ≤ e)
     (hb : 1000 ≤ b) (hd : D ≤ 131071 + b) :
-    (∑ i, (A i).bill 98 (262*e) D (budgetHeight b (residue (grid A))) 55 12) +
-      (Pole.size 98 (262*e) 1 b + Pole.size 98 (262*e) p b) <
-      finrank L (Series 98 (262*e) D (budgetHeight b (residue (grid A)))) := by
+    (∑ i, (A i).bill 98 (268*e) D (budgetHeight b (residue (grid A))) 55 12) +
+      (Pole.size 98 (268*e) 1 b + Pole.size 98 (268*e) p b) <
+      finrank L (Series 98 (268*e) D (budgetHeight b (residue (grid A)))) := by
   have hw : residue (grid A) ≤ 262144 := by
     unfold residue
     exact (card_filter_le _ _).trans (by rw [card_univ,IRSProfile.card_index])
@@ -1759,7 +1837,7 @@ theorem Input.flex_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (A : I → Relay e) (he : 2130706434 ≤ e)
     (hx : ∀ i, (A i).base.x = anchor i) (hy : ∀ i, (A i).base.y = symbol r i)
     (hw : ∀ z ∈ Γ, ∀ i, (A i).covers (liftPoly (g z)) (algebraMap K L z)) :
-    Γ.card ≤ 226450*e+96 := by
+    Γ.card ≤ 231635*e+96 := by
   have hinj : Function.Injective (fun i => (A i).base.x) := by
     exact (fun i j hij => anch_injective ((hx i).symm.trans (hij.trans (hx j))))
   have hb : 1000 ≤ B.natDegree := by
@@ -1770,8 +1848,8 @@ theorem Input.flex_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   have hr : avoids R (Relay.grid A) := fun i => by rw [hx]; exact hv i
   let D := 131071 + B.natDegree - a
   let L₀ := Relay.budgetHeight B.natDegree (residue (Relay.grid A))
-  obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := Relay.interpolation_poles P R A hinj hp hr hpr 98 (262*e) D 55 12
-    178324 L₀ (by rw [hP,hR]; exact le_rfl)
+  obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := Relay.interpolation_poles P R A hinj hp hr hpr 98 (268*e) D 55 12
+    178315 L₀ (by rw [hP,hR]; exact le_rfl)
     (by rw [hP,hR]; exact Relay.flex_budget A he hb (Nat.sub_le ..))
   have he' : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz'
@@ -1787,7 +1865,7 @@ theorem Input.quartic_flex (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     {H : Law} {e : ℕ} (hn : H ≠ 0) (hv : degreeOf 1 H ≤ 1)
     (hm : degreeOf 2 H < p) (hx : jetDegree H ≤ 4) (hl : degreeOf 0 (pderiv 1 H) ≤ 1)
     (he : seedDegree H ≤ e) (he₀ : 2130706434 ≤ e)
-    (hc : Counts g Γ H) : Γ.card ≤ 226450*e+96 := by
+    (hc : Counts g Γ H) : Γ.card ≤ 231635*e+96 := by
   let f (z : Γ) := liftPoly (g z)
   let l (z : Γ) := algebraMap K L z
   have ht (i : I) : Seven.Allowed f l (anchor i) (symbol r i) e := by
@@ -1833,7 +1911,7 @@ theorem weak_four (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hn : H ≠ 0) (hv : degreeOf 1 H ≤ 1) (hm : degreeOf 3 H = 0)
     (hx : jetDegree H ≤ 4) (hl : degreeOf 0 (pderiv 1 H) ≤ 1)
     (he : seedDegree H ≤ E) (hE : 2130706434 ≤ E)
-    (hc : Counts g Γ H) : Γ.card ≤ 226450*E+96 := by
+    (hc : Counts g Γ H) : Γ.card ≤ 231635*E+96 := by
   let f (z : Γ) := liftPoly (g z)
   let l (z : Γ) := algebraMap K L z
   have ht (i : I) : Seven.Allowed f l (anchor i) (symbol r i) E := by
@@ -1845,7 +1923,7 @@ theorem weak_four (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
 theorem raw_weak_four (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hn : P ≠ 0) (hv : degreeOf 1 P ≤ 1) (hx : jdeg P ≤ 4) (ht : Thin P)
     (he : degreeOf 3 P ≤ E) (hE : 2130706434 ≤ E)
-    (hf : Solves (raw g) Γ P) : Γ.card ≤ 226450*E+96 :=
+    (hf : Solves (raw g) Γ P) : Γ.card ≤ 231635*E+96 :=
   weak_four h hΓ (place_ne hn) ((place_deg₁ P).trans hv) (place_deg₃ P)
     ((place_jdeg P).trans hx) (place_slope ht) ((place_seed P).trans he) hE (place_count hf)
 variable {J : Switch} {f : Decoders}
@@ -1853,7 +1931,7 @@ theorem Transfer.weak_four (ht : Transfer J f g t) (h : Input r g t B V F a w)
     (hE : 2130706434 ≤ E) (hΓ : Γ ⊆ t)
     (hn : P ≠ 0) (hv : degreeOf 1 P = 1) (hu : jdeg P ≤ 4)
     (hl : degreeOf 0 (slope P) ≤ 1) (he : degreeOf 3 P + 4 ≤ E)
-    (hf : Solves (raw f) Γ P) : Γ.card ≤ 226450*E+96 := by
+    (hf : Solves (raw f) Γ P) : Γ.card ≤ 231635*E+96 := by
   have hb := ht.toBase
   have hc := hb.base_linear
   have hd : degreeOf 3 (J.map2.lift (jdeg P+degreeOf 1 P) P) ≤ E :=
@@ -3775,10 +3853,10 @@ namespace Bundle
 open Pressure (cnt)
 theorem slack {e b D n r : ℕ} (he : 10653532170 ≤ e) (hb : 1000 ≤ b)
     (hd : D ≤ 131071+b)
-    (hc : 11890000000 ≤ 53790*n + 66650*r) :
+    (hc : 11900000000 ≤ 53790*n + 66650*r) :
     262144*(903*(330*e+1)) + n*(585*(330*e+1)+660*e) + r*(831*(330*e+1)+5620*e) +
       (Pole.size 74 (330*e) 1 b + Pole.size 74 (330*e) p b) + (330*e+1)*(D*2775) <
-      (330*e+1)*(75*(74*b+74*b+(178324*42+(10*n+14*r)))) := by
+      (330*e+1)*(75*(74*b+74*b+(178315*42+(10*n+14*r)))) := by
   rw [size74,size74]
   unfold Soft.Twist.p
   have hde := Nat.mul_le_mul_right e hd
@@ -3789,7 +3867,7 @@ theorem slack {e b D n r : ℕ} (he : 10653532170 ≤ e) (hb : 1000 ≤ b)
   have hm₂ := Nat.mul_le_mul_right e hb
   have hprod : b*10653532170 + 1000*e ≤ b*e + 1000*10653532170 := by omega
   linarith only [hd,hde,hc,hce,hprod,he,hb,Nat.zero_le n,Nat.zero_le r]
-def height (b : ℕ) (q : I → ℕ) := 74*b+74*b+(178324*42+(10*cnt q 3+14*cnt q 4))
+def height (b : ℕ) (q : I → ℕ) := 74*b+74*b+(178315*42+(10*cnt q 3+14*cnt q 4))
 theorem sum_cap (A : I → Bundle e) {q : I → ℕ} (hf : ∀ i, (A i).Fits (q i)) :
     (∑ i, (A i).cap) = 10*cnt q 3+14*cnt q 4 := by
   have hu (i : I) : (A i).cap =
@@ -3802,7 +3880,7 @@ theorem sum_cap (A : I → Bundle e) {q : I → ℕ} (hf : ∀ i, (A i).Fits (q 
   rfl
 theorem budget (A : I → Bundle e) {q : I → ℕ} (hf : ∀ i, (A i).Fits (q i))
     {b D : ℕ} (he : 10653532170 ≤ e) (hb : 1000 ≤ b) (hd : D ≤ 131071+b)
-    (hc : 11890000000 ≤ 53790*cnt q 3+66650*cnt q 4) :
+    (hc : 11900000000 ≤ 53790*cnt q 3+66650*cnt q 4) :
     (∑ i, (A i).bill 74 (330*e) D (height b q) 42) +
       (Pole.size 74 (330*e) 1 b + Pole.size 74 (330*e) p b) <
       finrank L (Series 74 (330*e) D (height b q)) := by
@@ -3820,7 +3898,7 @@ variable {e : ℕ}
 theorem Input.bundle_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (A : I → Bundle e) (he : 10653532170 ≤ e) {q : I → ℕ}
     (hf : ∀ i, (A i).Fits (q i))
-    (hc : 11890000000 ≤ 53790*cnt q 3+66650*cnt q 4)
+    (hc : 11900000000 ≤ 53790*cnt q 3+66650*cnt q 4)
     (hx : ∀ i, (A i).base.x = anchor i) (hy : ∀ i, (A i).base.y = symbol r i)
     (hw : ∀ z ∈ Γ, ∀ i, (A i).covers (liftPoly (g z)) (algebraMap K L z)) :
     Γ.card ≤ 214731*e+74 := by
@@ -3835,7 +3913,7 @@ theorem Input.bundle_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   let D := 131071 + B.natDegree - a
   let L₀ := Bundle.height B.natDegree q
   obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := Bundle.interpolation_poles P R A hinj hp hr hpr 74 (330*e) D 42
-    178324 L₀ (by rw [hP,hR,Bundle.sum_cap A hf]; exact le_rfl)
+    178315 L₀ (by rw [hP,hR,Bundle.sum_cap A hf]; exact le_rfl)
     (by rw [hP,hR]; exact Bundle.budget A hf he hb (Nat.sub_le ..) hc)
   have he' : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz'
@@ -3868,10 +3946,10 @@ namespace Bundle
 open Pressure (cnt)
 theorem flex_slack {e b D n r : ℕ} (he : 2130706434 ≤ e) (hb : 1000 ≤ b)
     (hd : D ≤ 131071+b)
-    (hc : 11999000000 ≤ 53790*n + 66650*r) :
+    (hc : 12009000000 ≤ 53790*n + 66650*r) :
     262144*(903*(330*e+1)) + n*(585*(330*e+1)+660*e) + r*(831*(330*e+1)+5620*e) +
       (Pole.size 74 (330*e) 1 b + Pole.size 74 (330*e) p b) + (330*e+1)*(D*2775) <
-      (330*e+1)*(75*(74*b+74*b+(178324*42+(10*n+14*r)))) := by
+      (330*e+1)*(75*(74*b+74*b+(178315*42+(10*n+14*r)))) := by
   rw [size74,size74]
   unfold Soft.Twist.p
   have hde := Nat.mul_le_mul_right e hd
@@ -3884,7 +3962,7 @@ theorem flex_slack {e b D n r : ℕ} (he : 2130706434 ≤ e) (hb : 1000 ≤ b)
   linarith only [hd,hde,hc,hce,hprod,he,hb,Nat.zero_le n,Nat.zero_le r]
 theorem flex_budget (A : I → Bundle e) {q : I → ℕ} (hf : ∀ i, (A i).Fits (q i))
     {b D : ℕ} (he : 2130706434 ≤ e) (hb : 1000 ≤ b) (hd : D ≤ 131071+b)
-    (hc : 11999000000 ≤ 53790*cnt q 3+66650*cnt q 4) :
+    (hc : 12009000000 ≤ 53790*cnt q 3+66650*cnt q 4) :
     (∑ i, (A i).bill 74 (330*e) D (height b q) 42) +
       (Pole.size 74 (330*e) 1 b + Pole.size 74 (330*e) p b) <
       finrank L (Series 74 (330*e) D (height b q)) := by
@@ -3902,7 +3980,7 @@ variable {e : ℕ}
 theorem Input.bundle_flex (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (A : I → Bundle e) (he : 2130706434 ≤ e) {q : I → ℕ}
     (hf : ∀ i, (A i).Fits (q i))
-    (hc : 11999000000 ≤ 53790*cnt q 3+66650*cnt q 4)
+    (hc : 12009000000 ≤ 53790*cnt q 3+66650*cnt q 4)
     (hx : ∀ i, (A i).base.x = anchor i) (hy : ∀ i, (A i).base.y = symbol r i)
     (hw : ∀ z ∈ Γ, ∀ i, (A i).covers (liftPoly (g z)) (algebraMap K L z)) :
     Γ.card ≤ 214731*e+74 := by
@@ -3917,7 +3995,7 @@ theorem Input.bundle_flex (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   let D := 131071 + B.natDegree - a
   let L₀ := Bundle.height B.natDegree q
   obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := Bundle.interpolation_poles P R A hinj hp hr hpr 74 (330*e) D 42
-    178324 L₀ (by rw [hP,hR,Bundle.sum_cap A hf]; exact le_rfl)
+    178315 L₀ (by rw [hP,hR,Bundle.sum_cap A hf]; exact le_rfl)
     (by rw [hP,hR]; exact Bundle.flex_budget A hf he hb (Nat.sub_le ..) hc)
   have he' : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz'
@@ -4012,7 +4090,7 @@ theorem apply_bundle (ho : Output B V F g f w t) (h : Input r g t B V F a w)
     (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) ≤ 2)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E)
     (hh : Exact (frame r B V F w) P q)
-    (hc : 11999000000 ≤ 53790*cnt q 3+66650*cnt q 4) :
+    (hc : 12009000000 ≤ 53790*cnt q 3+66650*cnt q 4) :
     Γ.card ≤ 214731*(E+2)+74 := by
   have ht := possible ho h hΓ hp hi hu hv hb he hh
   unfold Bundle.Possible at ht
@@ -4140,21 +4218,21 @@ open scoped Classical
 namespace Pressure
 namespace Wide
 theorem comparison {E e u v : ℕ} (hE : 2130706434 ≤ E) (he : e ≤ E)
-    (hb : u ≤ 11987122712) (hs : u + 555264000 ≤ v) :
-    (198*E-e)*u + (198*E+100)*14064025600 <
-    198*E*13511567050 + (198*E-e-100)*v := by
-  have h := Nat.mul_le_mul_left (198*E-e-100) hs
+    (hb : u ≤ 11985737612) (hs : u + 556633000 ≤ v) :
+    (215*E-e)*u + (215*E+100)*14064025600 <
+    215*E*13510065175 + (215*E-e-100)*v := by
+  have h := Nat.mul_le_mul_left (215*E-e-100) hs
   rw [Nat.mul_add,Nat.sub_mul] at h
-  have h' := Nat.mul_le_mul_right 555264000
-    (show 197*E-100 ≤ 198*E-e-100 by omega)
+  have h' := Nat.mul_le_mul_right 556633000
+    (show 214*E-100 ≤ 215*E-e-100 by omega)
   rw [Nat.sub_mul] at h'
   omega
 theorem bound {q : I → ℕ} {E e H : ℕ} (hE : 2130706434 ≤ E) (he : e ≤ E)
     (hq : ∀ i, q i ≤ 5) (hh : 4*d₀ ≤ H)
     (hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
       205060*1476 + 2052*min (H-4*d₀) 267200) :
-    (198*E-e)*layers (plan.B-4) (plan.w-1) (depth-H) + (198*E+plan.B)*plan.fullFee <
-      198*E*layers plan.B plan.w depth + (198*E-e-plan.B)*plan.subFee q := by
+    (215*E-e)*layers (plan.B-4) (plan.w-1) (depth-H) + (215*E+plan.B)*plan.fullFee <
+      215*E*layers plan.B plan.w depth + (215*E-e-plan.B)*plan.subFee q := by
   let x := min (H-4*d₀) 267200
   have hd := depth_linear (x := x) (min_le_right ..)
   have ht : layers 96 23 (depth-H) ≤ layers 96 23 (depth-(4*d₀+x)) :=
@@ -4178,11 +4256,11 @@ theorem GridData.wide {A : I → Frame} {f : K → Polynomial L} {Γ : Finset K}
     (hq : ∀ i, q i ≤ 5)
     (hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
       205060*1476 + 2052*min (ht P-4*d₀) 267200) :
-    Γ.card ≤ 338085*E := by
+    Γ.card ≤ 363975*E := by
   have h := hg.reach hi hu hv hh hz he (p := Wide.plan) (by exact ⟨by decide,by decide⟩)
     (by decide) (fun z hz => Wide.floor (hg.hits z hz))
     (Wide.bound hE he hq (quartic_ht hu) hc)
-  change 10000*Γ.card ≤ 10000*172+10000*(198*E+24*E+172)+89000*171*(198*E+24*E+172) at h
+  change 10000*Γ.card ≤ 10000*172+10000*(215*E+24*E+172)+89000*171*(215*E+24*E+172) at h
   omega
 end Pressure
 end Quartz72
@@ -4208,7 +4286,7 @@ variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {
 variable {f : Decoders} {z : K} {A : Frame}
 theorem offset {n₃ n₄ n₅ H : ℕ} (h₃ : n₃ ≤ sites) (h₄ : n₄ ≤ sites) (h₅ : n₅ = 0)
     (hh : n₃ ≤ H - 3*d₀) (ht : 4*d₀ ≤ H)
-    (hc : ¬11999000000 ≤ 53790*n₃+66650*n₄) :
+    (hc : ¬12009000000 ≤ 53790*n₃+66650*n₄) :
     n₃*1476+n₄*1452+n₅*1428 ≤ 205060*1476 + 2052*min (H-4*d₀) 267200 := by
   unfold sites at h₃ h₄
   unfold d₀ at *
@@ -4218,9 +4296,9 @@ theorem tight {P : Panel} {E : ℕ} (ho : Output B V F g f w t) (h : Input r g t
     (hp : Solves (raw f) Γ P) (hi : Irreducible P)
     (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) = 2)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E) :
-    Γ.card ≤ 338085*E := by
+    Γ.card ≤ 363975*E := by
   obtain ⟨q,hq,hh⟩ := exists_profile₄ (frame r B V F w) hi hu.le hv
-  by_cases hc : 11999000000 ≤ 53790*cnt q 3+66650*cnt q 4
+  by_cases hc : 12009000000 ≤ 53790*cnt q 3+66650*cnt q 4
   · have h₀ := apply_bundle ho h hΓ hp hi hu hv hb.le he hE hh hc
     omega
   by_cases h₁ : Solves (raw f) Γ (tip P)
@@ -4275,7 +4353,7 @@ theorem quartic_piece (ho : Output B V F g f w t) (h : Input r g t B V F a w)
     (hp : Solves (raw f) Γ P) (hi : Irreducible P)
     (hu : jdeg P ≤ 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) ≤ n)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E)
-    (hJ : 338085 ≤ J) (hl : Last r g t B V F w E n J) :
+    (hJ : 363975 ≤ J) (hl : Last r g t B V F w E n J) :
     Γ.card ≤ J*E := by
   have ht := bank_transfer h ho
   have hj := Nat.mul_le_mul_right E hJ
@@ -4297,7 +4375,7 @@ theorem quartic_grid (ho : Output B V F g f w t) (h : Input r g t B V F a w)
     (hf : Solves (raw f) Γ P) (hn : P ≠ 0)
     (hu : jdeg P ≤ 4) (hv : degreeOf 1 P ≤ 1) (hb : Fan P n)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E)
-    (hJ : 338085 ≤ J) (hl : Last r g t B V F w E n J) :
+    (hJ : 363975 ≤ J) (hl : Last r g t B V F w E n J) :
     Γ.card ≤ (J+28)*E := by
   rw [Nat.add_mul]
   by_cases hz : degreeOf 1 P = 0

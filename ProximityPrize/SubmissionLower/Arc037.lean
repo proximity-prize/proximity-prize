@@ -132,6 +132,35 @@ theorem BelowLine.strict (h : BelowLine p q a b c) (k : OnLine p q i j l)
   unfold BelowLine at h
   omega
 
+theorem BelowLine.scale (h : BelowLine p q a b c) (k : ℕ) :
+    BelowLine p q (k*a) (k*b) (k*c) := by
+  unfold BelowLine at *
+  have h1 := Nat.mul_le_mul_left k h
+  rw [mul_add, mul_left_comm k (p+q), mul_left_comm k p, mul_left_comm k q] at h1
+  exact h1
+
+theorem belowLine_sliverStep {L₁ L₂ L₃ n₁ n₂ n₃ : ℕ} (K : ℕ)
+    (hL : OnLine p q L₁ L₂ L₃) (hn : OnLine p q n₁ n₂ n₃) :
+    BelowLine p q (Banner.sliverStep K (L₁ - n₁)) (Banner.sliverStep K (L₂ - n₂))
+      (Banner.sliverStep K (L₃ - n₃)) := by
+  rw [Banner.sliverStep_eq, Banner.sliverStep_eq, Banner.sliverStep_eq]
+  induction K with
+  | zero => simp [BelowLine]
+  | succ K ih =>
+    rw [sum_range_succ, sum_range_succ, sum_range_succ]
+    refine ih.add ?_
+    rw [Nat.sub_sub, Nat.sub_sub, Nat.sub_sub]
+    exact hL.cut (hn.add (OnLine.fixed p q (131071 * K)))
+
+theorem belowLine_sliver {L₁ L₂ L₃ n₁ n₂ n₃ : ℕ} (a b w u l : ℕ)
+    (hL : OnLine p q L₁ L₂ L₃) (hn : OnLine p q n₁ n₂ n₃) :
+    BelowLine p q ((l+1) * Banner.sliverAmt a b w u n₁ L₁)
+      ((l+1) * Banner.sliverAmt a b w u n₂ L₂)
+      ((l+1) * Banner.sliverAmt a b w u n₃ L₃) := by
+  unfold Banner.sliverAmt
+  exact ((belowLine_sliverStep 96 (hL.add (OnLine.fixed p q (131071 * (a - b)))) hn).scale
+    (momentN 0 (w - u))).scale (l + 1)
+
 end Aster71.Biv
 end
 end
@@ -160,13 +189,13 @@ theorem OnLine.columns (h : OnLine p q i j l) (a w d : ℕ) :
   exact sum_le_sum fun x _ => h.cut (OnLine.fixed p q (d*x.degree))
 
 def allowed (d L m e : ℕ) :=
-  d≤178324 ∧ e*(L+178324-d)+L≤m*178324
+  d≤178315 ∧ e*(L+178315-d)+L≤m*178315
 
 theorem allowed.mono (h : allowed d L m e) (hi : i≤L) : allowed d i m e := by
   exact ⟨h.1,(Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
     (Nat.add_le_add_right hi _) _)) hi).trans h.2⟩
 
-theorem allowed.fee (h : allowed d L m e) : e*(L+178324-d)≤m*178324 :=
+theorem allowed.fee (h : allowed d L m e) : e*(L+178315-d)≤m*178315 :=
   (Nat.le_add_right _ _).trans h.2
 
 theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
@@ -177,7 +206,7 @@ theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
 theorem OnLine.limits (h : OnLine p q i j l) (g : OnLine p q a b c)
     (hi : allowed a i m e) (hj : allowed b j m e) (hl : allowed c l m e) :
     OnLine p q (Contact.limitAt a i m e) (Contact.limitAt b j m e) (Contact.limitAt c l m e) := by
-  have he := (h.add (OnLine.fixed p q 178324)).sub g (hi.1.trans (Nat.le_add_left _ _))
+  have he := (h.add (OnLine.fixed p q 178315)).sub g (hi.1.trans (Nat.le_add_left _ _))
     (hj.1.trans (Nat.le_add_left _ _)) (hl.1.trans (Nat.le_add_left _ _))
   exact (OnLine.fixed p q _).sub (he.scale e) hi.fee hj.fee hl.fee
 
@@ -247,7 +276,7 @@ def Step.passes (d b u n i : ℕ) (x : Step) :=
   let e := x.step
   let j := x.high
   let δ := x.toll
-  decide (d≤178324 ∧ e*(j+178324-d)+j ≤ m*178324 ∧ Tests.Below b u (a+b) (w+u) n) &&
+  decide (d≤178315 ∧ e*(j+178315-d)+j ≤ m*178315 ∧ Tests.Below b u (a+b) (w+u) n) &&
     endTest d i b u a w m e δ && endTest d j b u a w m e δ && meterTest b u a w m e δ
 
 def usable (d b u n L : ℕ) :=
@@ -1503,10 +1532,11 @@ theorem reject (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
     (page : Page b u₁ a w l e c)
     (hs : Suitable b u₁ a w l e (Banner.width H) n r)
-    (hd : d≤1049) (he : e≤m)
+    (hd : d≤1004) (he : e≤m)
     (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
+  have hd : d≤1049 := hd.trans (by decide)
   obtain ⟨k,y,hu,hy,ho⟩ := hs
   obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope page.positive
   refine (hcost.toll hp page.bound hμ hk).not_gt
@@ -1561,7 +1591,7 @@ local notation "jets" => fieldJet E ρ fam
 
 structure Trace (ρ : K →+* k) (fam : Family) (D : Polynomial k) (S : Axis k) : Prop where
   positive : 0<D.natDegree
-  short : D.natDegree≤1049
+  short : D.natDegree≤1004
   fits : Contact.Fits fam (131071+D.natDegree)
   sites : ∀ i,IsCoprime D (localX (grid ρ i))
   clean : IsCoprime D S.determinant
@@ -1576,15 +1606,15 @@ theorem nonzero : D≠0 := fun he => τ.positive.ne' (by rw [he,Polynomial.natDe
 theorem hit (hz : z∈fam.labels) (hμ : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i))
     (hv : eval (state ((fam.g z).map ρ)) H=0)
     (hr : eval (state ((fam.g z).map ρ)) (pderiv 3 H)≠0) :
-    ∃ J : Finset I,∃ δ : ℕ,J.card=178324 ∧
+    ∃ J : Finset I,∃ δ : ℕ,J.card=178315 ∧
       Sprig.Hit (grid ρ) (word ρ fam) J μ H ((fam.g z).map ρ) (locator (grid ρ) J*D)
-        (131071+D.natDegree) (178324-(131071+D.natDegree)) δ 47253 := by
+        (131071+D.natDegree) (178315-(131071+D.natDegree)) δ 47253 := by
   obtain ⟨J,hJ,hits⟩ := chosen ρ fam hz
   have hp : ((fam.g z).map ρ).natDegree ≤ 131071+D.natDegree := (Polynomial.natDegree_map_le ..).trans (τ.fits z hz)
   have hs := regular_sum (grid_inj ρ) hp hits hμ hr
   change (∑ i ∈ J,μ i)+(131071+D.natDegree) ≤ altitude (131071+D.natDegree) H+J.card at hs
   have hn := τ.short
-  have hh : (∑ i ∈ J,μ i)≤altitude (131071+D.natDegree) H+(178324-(131071+D.natDegree)) := by
+  have hh : (∑ i ∈ J,μ i)≤altitude (131071+D.natDegree) H+(178315-(131071+D.natDegree)) := by
     omega
   obtain ⟨δ,he⟩ := Nat.exists_eq_add_of_le hh
   refine ⟨J,δ,hJ,grid_inj ρ,by omega,hp,?_,hits,?_,hμ,he.symm,hv,hr⟩
@@ -1595,9 +1625,9 @@ theorem hit (hz : z∈fam.labels) (hμ : ∀ i,Precision (grid ρ i) (word ρ fa
     rw [Polynomial.eval_mul,(locator_eval _ _ (grid_inj ρ) i).mpr hi,zero_mul]
 
 theorem cost_eq (ha : Biv.allowed (131071+D.natDegree)
-    (altitude (131071+D.natDegree) H) m e) (hc : J.card=178324) (a : ℕ) :
+    (altitude (131071+D.natDegree) H) m e) (hc : J.card=178315) (a : ℕ) :
     limitAt (131071+D.natDegree) (altitude (131071+D.natDegree) H) m e + D.natDegree*a +
-      e*(altitude (131071+D.natDegree) H+(178324-(131071+D.natDegree))) =
+      e*(altitude (131071+D.natDegree) H+(178315-(131071+D.natDegree))) =
       m*J.card+D.natDegree*a := by
   rw [hc,←Nat.add_sub_assoc ha.1]
   unfold limitAt
@@ -1660,7 +1690,7 @@ variable {L δ i' h' k' : ℕ}
 
 def Good (b u a w l m e δ c L h : ℕ) :=
   let n := limitAt (131071+h) L m e
-  debit l a w b u n h δ c < credit l a w b u n L h
+  debit l a w b u n h δ c + (l+1)*Banner.sliverAmt a b w u n L < credit l a w b u n L h
 
 theorem Good.linear (hp : 0<p+q)
     (hj : OnLine p q i j k) (hh : OnLine p q i' h' k')
@@ -1676,20 +1706,20 @@ theorem Good.linear (hp : 0<p+q)
   have hs := (((((ht.right (sizeBox a w)).add (hj.right (sizeBox (a-b) (w-u)))).add
     (OnLine.fixed p q (131071*degBox (a-b) (w-u)))).add
     (hh.right (derBox (a-b) (w-u)))).scale (l+1)).add (hh.right (poleBox (a-b) (w-u)))
-  exact hr.below.strict hs hp h₀ h₁
+  exact (hr.below.add (belowLine_sliver a b w u l hj ht)).strict hs hp h₀ h₁
 
-theorem allowed_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤1049) :
+theorem allowed_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤1004) :
     allowed (131071+h) L m e := by
-  have hx := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
+  have hx := Nat.mul_le_mul_left e (show L+178315-(131071+h)≤j+178315-131071 by omega)
   exact ⟨by omega,(Nat.add_le_add hx hl).trans ha.2⟩
 
-theorem lower_line (hh : h≤1049) (hline : OnLine p q 0 h 1049) (hi : i=131071*b ∨ 132120*b≤ i) :
-    OnLine p q i (max i ((131071+h)*b)) (max i (132120*b)) := by
+theorem lower_line (hh : h≤1004) (hline : OnLine p q 0 h 1004) (hi : i=131071*b ∨ 132075*b≤ i) :
+    OnLine p q i (max i ((131071+h)*b)) (max i (132075*b)) := by
   rcases hi with hi|hi
   · rw [hi,max_eq_right (Nat.mul_le_mul_right b (Nat.le_add_right ..)),
-      max_eq_right (Nat.mul_le_mul_right b (by decide : 131071≤132120))]
+      max_eq_right (Nat.mul_le_mul_right b (by decide : 131071≤132075))]
     exact ((OnLine.fixed p q 131071).add hline).right b
-  · have hx := (Nat.mul_le_mul_right b (show 131071+h≤132120 by omega)).trans hi
+  · have hx := (Nat.mul_le_mul_right b (show 131071+h≤132075 by omega)).trans hi
     rw [max_eq_left hx,max_eq_left hi]
     exact OnLine.fixed ..
 
@@ -1713,10 +1743,10 @@ open Biv Banner Contact
 variable {L δ : ℕ}
 
 theorem Good.trapezoid (hs : allowed 131071 j m e)
-    (hi : i=131071*b ∨ 132120*b≤ i) (hj : max i (132120*b)≤j)
-    (h₀ : Good b u a w l m e δ c i 0) (h₁ : Good b u a w l m e δ c (max i (132120*b)) 1049)
-    (h₂ : Good b u a w l m e δ c j 0) (h₃ : Good b u a w l m e δ c j 1049)
-    (hh : h≤1049) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
+    (hi : i=131071*b ∨ 132075*b≤ i) (hj : max i (132075*b)≤j)
+    (h₀ : Good b u a w l m e δ c i 0) (h₁ : Good b u a w l m e δ c (max i (132075*b)) 1004)
+    (h₂ : Good b u a w l m e δ c j 0) (h₃ : Good b u a w l m e δ c j 1004)
+    (hh : h≤1004) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
     Good b u a w l m e δ c L h := by
   obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
   have hh₀ := (max_le hl hd)
@@ -1734,7 +1764,7 @@ theorem Good.trapezoid (hs : allowed 131071 j m e)
 def corner (b u a w l m e δ c L h : ℕ) :=
   let n := limitAt (131071+h) L m e
   decide ((l+1)*(n*massFast (a-b) (w-u)+131071*degFast a w+h*derFast a w+262144*δ+c)
-    +h*poleFast a w <
+    +h*poleFast a w + (l+1)*Banner.sliverAmt a b w u n L <
     (l+1)*(n*massFast a w+L*massFast (a-b) (w-u)+131071*degFast (a-b) (w-u)+
       h*derFast (a-b) (w-u))+h*poleFast (a-b) (w-u))
 
@@ -1776,26 +1806,26 @@ def Block.passes (b u a w l d c i : ℕ) (x : Block) :=
   let e := x.scale
   let j := x.top
   let δ := x.charge
-  decide (d≤e ∧ (i=131071*b ∨ 132120*b≤ i) ∧ max i (132120*b)≤j ∧
-    e*(j+178324-131071)+j+131071*(a-b)≤m*178324) &&
-    corner b u a w l m e δ c i 0 && corner b u a w l m e δ c (max i (132120*b)) 1049 &&
-    corner b u a w l m e δ c j 0 && corner b u a w l m e δ c j 1049 &&
+  decide (d≤e ∧ (i=131071*b ∨ 132075*b≤ i) ∧ max i (132075*b)≤j ∧
+    (e*(j+178315-131071)+j≤m*178315 ∧ e*(j+178315-131071)+j+131071*(a-b)≤m*178315+96*131071)) &&
+    corner b u a w l m e δ c i 0 && corner b u a w l m e δ c (max i (132075*b)) 1004 &&
+    corner b u a w l m e δ c j 0 && corner b u a w l m e δ c j 1004 &&
     meterTest b u a w m e δ
 
 def Funds (b u a w l d c L h : ℕ) :=
   ∃ m e δ,d≤e ∧ allowed (131071+h) L m e ∧ Funding b u L h l a w m e δ c
 
 theorem Block.sound {x : Block} (p : Page b u a w l d c)
-    (hx : x.passes b u a w l d c i=true) (hh : h≤1049) (hl : i≤L) (hr : L≤x.top)
+    (hx : x.passes b u a w l d c i=true) (hh : h≤1004) (hl : i≤L) (hr : L≤x.top)
     (hd : (131071+h)*b≤L) :
     Funds b u a w l d c L h := by
   rcases x with ⟨m,e,j,δ⟩
   simp only [passes,Bool.and_eq_true,decide_eq_true_eq] at hx
-  obtain ⟨⟨⟨⟨⟨⟨he,hi,hj,hk⟩,h₀⟩,h₁⟩,h₂⟩,h₃⟩,hm⟩ := hx
+  obtain ⟨⟨⟨⟨⟨⟨he,hi,hj,⟨hk₁,hk₂⟩⟩,h₀⟩,h₁⟩,h₂⟩,h₃⟩,hm⟩ := hx
   change L≤j at hr
-  have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
-  have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
+  have ha : allowed 131071 j m e := ⟨by decide,hk₁⟩
+  have hw : L≤limitAt (131071+h) L m e ∧ L+131071*(a-b)≤limitAt (131071+h) L m e+96*131071 := by
+    have hv := Nat.mul_le_mul_left e (show L+178315-(131071+h)≤j+178315-131071 by omega)
     unfold limitAt
     omega
   exact ⟨m,e,δ,he,allowed_down ha hr hh,meter_sound hm,p.large,p.residual,p.labels,hw,
@@ -1808,7 +1838,7 @@ def finance (b u a w l d c : ℕ) : ℕ → List Block → Bool
   | i,x::xs => x.passes b u a w l d c i && finance b u a w l d c (x.top+1) xs
 
 def Plan (b u : ℕ) := ∃ a w l d c,Page b u a w l d c ∧
-  ∀ h L,h≤1049 → (131071+h)*b≤L → L≤(b+u)*178324 → Funds b u a w l d c L h
+  ∀ h L,h≤1004 → (131071+h)*b≤L → L≤(b+u)*178324 → Funds b u a w l d c L h
 
 end Aster71.Swell
 end
@@ -1990,7 +2020,7 @@ open scoped Classical
 variable {a b c d e f g h i j k l m n p q r s t u v w : ℕ}
 
 def Coverage (b u a w l d c i j : ℕ) :=
-  ∀ h L,h≤1049 → (131071+h)*b≤L → i≤L → L<j → Funds b u a w l d c L h
+  ∀ h L,h≤1004 → (131071+h)*b≤L → i≤L → L<j → Funds b u a w l d c L h
 
 def pack (b u a w l d c j : ℕ) : ℕ → List Block → Bool
   | i,[] => decide (j≤ i)
@@ -2172,7 +2202,7 @@ variable {L δ i' h' k' : ℕ}
 
 def GoodC (b u a w z l m e δ c L h : ℕ) :=
   let n := limitAt (131071+h) L m e
-  debitC l a w z b u n h δ c < creditC l a w z b u n L h
+  debitC l a w z b u n h δ c + (l+1)*Banner.sliverAmt a b w u n L < creditC l a w z b u n L h
 
 theorem GoodC.linear (hp : 0<p+q)
     (hj : OnLine p q i j k) (hh : OnLine p q i' h' k')
@@ -2188,13 +2218,13 @@ theorem GoodC.linear (hp : 0<p+q)
   have hs := (((((ht.right (mass a w z)).add (hj.right (mass (a-b) (w-u) (z-2)))).add
     (OnLine.fixed p q (131071*degC (a-b) (w-u) (z-2)))).add
     (hh.right (derC (a-b) (w-u) (z-2)))).scale (l+1)).add (hh.right (poleC (a-b) (w-u) (z-2)))
-  exact hr.below.strict hs hp h₀ h₁
+  exact (hr.below.add (belowLine_sliver a b w u l hj ht)).strict hs hp h₀ h₁
 
 theorem GoodC.trapezoid (hs : allowed 131071 j m e)
-    (hi : i=131071*b ∨ 132120*b≤ i) (hj : max i (132120*b)≤j)
-    (h₀ : GoodC b u a w z l m e δ c i 0) (h₁ : GoodC b u a w z l m e δ c (max i (132120*b)) 1049)
-    (h₂ : GoodC b u a w z l m e δ c j 0) (h₃ : GoodC b u a w z l m e δ c j 1049)
-    (hh : h≤1049) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
+    (hi : i=131071*b ∨ 132075*b≤ i) (hj : max i (132075*b)≤j)
+    (h₀ : GoodC b u a w z l m e δ c i 0) (h₁ : GoodC b u a w z l m e δ c (max i (132075*b)) 1004)
+    (h₂ : GoodC b u a w z l m e δ c j 0) (h₃ : GoodC b u a w z l m e δ c j 1004)
+    (hh : h≤1004) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
     GoodC b u a w z l m e δ c L h := by
   obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
   have hh₀ := (max_le hl hd)
@@ -2212,7 +2242,7 @@ theorem GoodC.trapezoid (hs : allowed 131071 j m e)
 def cornerC (b u a w z l m e δ c L h : ℕ) :=
   let n := limitAt (131071+h) L m e
   decide ((l+1)*(n*massC (a-b) (w-u) (z-2)+131071*fullC a w z+h*partC a w z+262144*δ+c)
-    +h*extraC a w z <
+    +h*extraC a w z + (l+1)*Banner.sliverAmt a b w u n L <
     (l+1)*(n*massC a w z+L*massC (a-b) (w-u) (z-2)+131071*fullC (a-b) (w-u) (z-2)+
       h*partC (a-b) (w-u) (z-2))+h*extraC (a-b) (w-u) (z-2))
 
@@ -2245,26 +2275,26 @@ def Block.passesC (b u a w z l d c i : ℕ) (x : Block) :=
   let e := x.scale
   let j := x.top
   let δ := x.charge
-  decide (d≤e ∧ (i=131071*b ∨ 132120*b≤ i) ∧ max i (132120*b)≤j ∧
-    e*(j+178324-131071)+j+131071*(a-b)≤m*178324) &&
-    cornerC b u a w z l m e δ c i 0 && cornerC b u a w z l m e δ c (max i (132120*b)) 1049 &&
-    cornerC b u a w z l m e δ c j 0 && cornerC b u a w z l m e δ c j 1049 &&
+  decide (d≤e ∧ (i=131071*b ∨ 132075*b≤ i) ∧ max i (132075*b)≤j ∧
+    (e*(j+178315-131071)+j≤m*178315 ∧ e*(j+178315-131071)+j+131071*(a-b)≤m*178315+96*131071)) &&
+    cornerC b u a w z l m e δ c i 0 && cornerC b u a w z l m e δ c (max i (132075*b)) 1004 &&
+    cornerC b u a w z l m e δ c j 0 && cornerC b u a w z l m e δ c j 1004 &&
     meterTestC b u a w z m e δ
 
 def FundsC (b u a w z l d c L h : ℕ) :=
   ∃ m e δ,d≤e ∧ allowed (131071+h) L m e ∧ Funded b u L h l a w z m e δ c
 
 theorem Block.soundC {x : Block} (p : PageC b u a w z l d c)
-    (hx : x.passesC b u a w z l d c i=true) (hh : h≤1049) (hl : i≤L) (hr : L≤x.top)
+    (hx : x.passesC b u a w z l d c i=true) (hh : h≤1004) (hl : i≤L) (hr : L≤x.top)
     (hd : (131071+h)*b≤L) :
     FundsC b u a w z l d c L h := by
   rcases x with ⟨m,e,j,δ⟩
   simp only [passesC,Bool.and_eq_true,decide_eq_true_eq] at hx
-  obtain ⟨⟨⟨⟨⟨⟨he,hi,hj,hk⟩,h₀⟩,h₁⟩,h₂⟩,h₃⟩,hm⟩ := hx
+  obtain ⟨⟨⟨⟨⟨⟨he,hi,hj,⟨hk₁,hk₂⟩⟩,h₀⟩,h₁⟩,h₂⟩,h₃⟩,hm⟩ := hx
   change L≤j at hr
-  have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
-  have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
+  have ha : allowed 131071 j m e := ⟨by decide,hk₁⟩
+  have hw : L≤limitAt (131071+h) L m e ∧ L+131071*(a-b)≤limitAt (131071+h) L m e+96*131071 := by
+    have hv := Nat.mul_le_mul_left e (show L+178315-(131071+h)≤j+178315-131071 by omega)
     unfold limitAt
     omega
   exact ⟨m,e,δ,he,allowed_down ha hr hh,meter_soundC hm,p.large,p.residual,p.labels,hw,
@@ -2273,10 +2303,10 @@ theorem Block.soundC {x : Block} (p : PageC b u a w z l d c)
       (corner_soundC p.large p.residual h₃) hh hl hr hd⟩
 
 def PlanC (b u : ℕ) := ∃ a w z l d c,PageC b u a w z l d c ∧
-  ∀ h L,h≤1049 → (131071+h)*b≤L → L≤(b+u)*178324 → FundsC b u a w z l d c L h
+  ∀ h L,h≤1004 → (131071+h)*b≤L → L≤(b+u)*178324 → FundsC b u a w z l d c L h
 
 def CoverageC (b u a w z l d c i j : ℕ) :=
-  ∀ h L,h≤1049 → (131071+h)*b≤L → i≤L → L<j → FundsC b u a w z l d c L h
+  ∀ h L,h≤1004 → (131071+h)*b≤L → i≤L → L<j → FundsC b u a w z l d c L h
 
 def packC (b u a w z l d c j : ℕ) : ℕ → List Block → Bool
   | i,[] => decide (j≤ i)
@@ -2364,10 +2394,11 @@ theorem rejectC {z₀ : ℕ} (hh : Full family J H b u₁ I₀) (g : Concrete k�
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roof φ l a w (n+1))
     (page : PageC b u₁ a w z₀ l e c)
     (hs : Suitable b u₁ a w l e (Banner.width H) n r)
-    (hd : d≤1049) (he : e≤m)
+    (hd : d≤1004) (he : e≤m)
     (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
+  have hd : d≤1049 := hd.trans (by decide)
   obtain ⟨k,y,hu,hy,ho⟩ := hs
   obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope page.positive
   refine (hcost.toll hp page.bound hμ hk).not_gt
@@ -2823,7 +2854,7 @@ open Banner
 variable {k i' h' k' : ℕ}
 def GoodB (b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h : ℕ) :=
   let n := limitAt (131071+h) L m e
-  debitC l a w z q₀ L₀ t₀ r₀ L₁ b u n h δ c < creditC l a w z q₀ L₀ t₀ r₀ L₁ b u n L h
+  debitC l a w z q₀ L₀ t₀ r₀ L₁ b u n h δ c + (l+1)*Banner.sliverAmt a b w u n L < creditC l a w z q₀ L₀ t₀ r₀ L₁ b u n L h
 
 theorem GoodB.linear (hp : 0<p+q)
     (hj : OnLine p q i j k) (hh : OnLine p q i' h' k')
@@ -2839,13 +2870,13 @@ theorem GoodB.linear (hp : 0<p+q)
   have hs := (((((ht.right (Bevel.count a w z q₀ L₀)).add (hj.right (Bevel.count (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))).add
     (OnLine.fixed p q (131071*Bevel.degree (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))).add
     (hh.right (Bevel.depth (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))).scale (l+1)).add (hh.right (Bevel.poles (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)))
-  exact hr.below.strict hs hp h₀ h₁
+  exact (hr.below.add (belowLine_sliver a b w u l hj ht)).strict hs hp h₀ h₁
 
 theorem GoodB.trapezoid (hs : allowed 131071 j m e)
-    (hi : i=131071*b ∨ 132120*b≤ i) (hj : max i (132120*b)≤j)
-    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0) (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132120*b)) 1049)
-    (h₂ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0) (h₃ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 1049)
-    (hh : h≤1049) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
+    (hi : i=131071*b ∨ 132075*b≤ i) (hj : max i (132075*b)≤j)
+    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0) (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132075*b)) 1004)
+    (h₂ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0) (h₃ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 1004)
+    (hh : h≤1004) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
     GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h := by
   obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
   have hh₀ := (max_le hl hd)
@@ -2863,7 +2894,7 @@ theorem GoodB.trapezoid (hs : allowed 131071 j m e)
 def cornerB (b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h : ℕ) :=
   let n := limitAt (131071+h) L m e
   decide ((l+1)*(n*valueCount (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)+131071*valueDegree a w z q₀ L₀+h*valueDepth a w z q₀ L₀+262144*δ+c)
-    +h*valuePoles a w z q₀ L₀ <
+    +h*valuePoles a w z q₀ L₀ + (l+1)*Banner.sliverAmt a b w u n L <
     (l+1)*(n*valueCount a w z q₀ L₀+L*valueCount (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)+131071*valueDegree (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)+
       h*valueDepth (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))+h*valuePoles (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))
 
@@ -2934,10 +2965,10 @@ def Ticket.check (b u a w z q₀ t₀ r₀ l d c g₀ g₁ i : ℕ) (x : Ticket)
   let δ := x.charge
   decide (a≤l ∧ a≤L₀ ∧ a-b≤L₀-L₁ ∧ (g₀=g₁ ∨ a-b+(w-u)≤L₀-L₁)) &&
   ready a w z q₀ L₀ && ready (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) &&
-  decide (d≤e ∧ (i=131071*b ∨ 132120*b≤ i) ∧ max i (132120*b)≤j ∧
-    e*(j+178324-131071)+j+131071*(a-b)≤m*178324) &&
-    cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0 && cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132120*b)) 1049 &&
-    cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0 && cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 1049 &&
+  decide (d≤e ∧ (i=131071*b ∨ 132075*b≤ i) ∧ max i (132075*b)≤j ∧
+    (e*(j+178315-131071)+j≤m*178315 ∧ e*(j+178315-131071)+j+131071*(a-b)≤m*178315+96*131071)) &&
+    cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0 && cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132075*b)) 1004 &&
+    cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0 && cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 1004 &&
     ticketMeter b u a w z q₀ L₀ t₀ r₀ L₁ m e δ
 
 
@@ -2947,18 +2978,18 @@ def FundsB (b u a w z q₀ t₀ r₀ l d c g L h : ℕ) :=
 
 theorem Ticket.sound (x : Ticket) (hg : g₀≤g) (hg' : g≤g₁)
     (hx : x.check b u a w z q₀ t₀ r₀ l d c g₀ g₁ i=true)
-    (hh : h≤1049) (hl : i≤L) (hr : L≤x.top) (hd : (131071+h)*b≤L) :
+    (hh : h≤1004) (hl : i≤L) (hr : L≤x.top) (hd : (131071+h)*b≤L) :
     FundsB b u a w z q₀ t₀ r₀ l d c g L h := by
   rcases x with ⟨m,e,j,δ,localY₀⟩
   simp only [check,Bool.and_eq_true,decide_eq_true_eq] at hx
-  obtain ⟨⟨⟨⟨⟨⟨⟨⟨ht,hA⟩,hB⟩,he,hi,hj,hk⟩,h₀⟩,h₁⟩,h₂⟩,h₃⟩,hm⟩ := hx
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨ht,hA⟩,hB⟩,he,hi,hj,⟨hk₁,hk₂⟩⟩,h₀⟩,h₁⟩,h₂⟩,h₃⟩,hm⟩ := hx
   obtain ⟨hM,hF⟩ := ready_sound hA
   obtain ⟨hN,hG⟩ := ready_sound hB
   obtain ⟨hL,hL₀,hL₁,hg₁⟩ := ht
   change L≤j at hr
-  have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
-  have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
+  have ha : allowed 131071 j m e := ⟨by decide,hk₁⟩
+  have hw : L≤limitAt (131071+h) L m e ∧ L+131071*(a-b)≤limitAt (131071+h) L m e+96*131071 := by
+    have hv := Nat.mul_le_mul_left e (show L+178315-(131071+h)≤j+178315-131071 by omega)
     unfold limitAt
     omega
   exact ⟨a+w-localY₀,b+g₁,m,e,δ,Nat.add_le_add_left hg' _,hg₁.imp_left
@@ -2998,7 +3029,7 @@ variable {L₀ L₁ t₀ δ localY₀ localY₁ X₀ : ℕ}
 variable {g₀ g₁ g₂ i' : ℕ}
 
 def Coverage (b u a w z q₀ t₀ r₀ l d c i j g₀ g₁ : ℕ) :=
-  ∀ h L g,h≤1049 → (131071+h)*b≤L → i≤L → L<j → g₀≤g → g≤g₁ →
+  ∀ h L g,h≤1004 → (131071+h)*b≤L → i≤L → L<j → g₀≤g → g≤g₁ →
     FundsB b u a w z q₀ t₀ r₀ l d c g L h
 
 def pack (b u a w z q₀ t₀ r₀ l d c g₀ g₁ j : ℕ) : ℕ → List Ticket → Bool
@@ -3041,7 +3072,7 @@ def MapReady (b u a w z q₀ t₀ r₀ l d c : ℕ) :=
   Coverage b u a w z q₀ t₀ r₀ l d c (131071*b) ((b+u)*178324+1) 0 u
 
 theorem choose_funds (hm : MapReady b u a w z q₀ t₀ r₀ l d c)
-    (hh : h≤1049) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178324) (H : Form k)
+    (hh : h≤1004) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178324) (H : Form k)
     (hb : H.totalDegree=b) (hu : Raw.index H=u) :
     ∃ L₀ L₁ m e δ,topSlope H≤L₁ ∧ (topSlope H=L₁ ∨ a-b+(w-u)≤L₀-L₁) ∧ d≤e ∧
       allowed (131071+h) L m e ∧ Funded b u L h l a w z q₀ L₀ t₀ r₀ L₁ m e δ c := by

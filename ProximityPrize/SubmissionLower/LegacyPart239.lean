@@ -2667,7 +2667,7 @@ end
 end UnitLegacyPart246
 
 section UnitSummitFactor7101
-/- Adapted from eylonyogev’s 71.00 proof for the 178324 agreement threshold. -/
+/- Adapted from eylonyogev’s 71.00 proof for the 178315 agreement threshold. -/
 set_option linter.unusedSectionVars false
 /- RangePure71 -/
 section
@@ -2702,7 +2702,7 @@ private theorem root_at_node {P : Ordinate} {z : L} {S : (Polynomial K)}
     (p:=specialize P z) (x:=liftPoly S)
   rw [commute,coe_evalRingHom,value] at eq
   exact eq.trans (h.trans eval_zero)
-theorem pure_node_price_summit8 {w s T} (W : Word 178324 142395 w s T)
+theorem pure_node_price_summit8 {w s T} (W : Word 178315 142395 w s T)
     (z : K → L) (inj : Set.InjOn z (T:Set K)) (P : Ordinate) (irr : Irreducible P)
     (pos : 0<P.natDegree) (pure : PureNodes w P)
     (marks : ∀ γ∈T, MarkedFiber P (z γ) (liftPoly (s γ))) :
@@ -3561,7 +3561,7 @@ open CurvatureSquares (Ordinate zView xView ordEval)
 open scoped Polynomial
 set_option maxRecDepth 15000
 set_option maxHeartbeats 2500000
-abbrev agreement : ℕ := 178324
+abbrev agreement : ℕ := 178315
 abbrev wordDegree : ℕ := 142395
 abbrev rate := MarkedEvaluation.rate
 theorem rate_mono : Monotone rate := by

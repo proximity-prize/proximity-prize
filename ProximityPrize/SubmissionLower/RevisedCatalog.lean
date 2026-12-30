@@ -44,7 +44,7 @@ theorem Fibre.flat_price72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant
   apply le_trans _ (mixed_frame_line hd hx hw')
   have hh : Chamber4 (flatCaps k n w) := flat_chamber k (le_max_right _ _)
   exact hf.weighted72 hd hu hz pk ht hΓ hn hh (hp.trans (le_max_left _ _))
-    (ht.jet_lam hh.2.1 hx hw') (frame_good ..) (frame_value f (flatCaps k n w))
+    (ht.jet_lam hh ⟨rfl,Or.inl rfl⟩ hx hw') (frame_good ..) (frame_value f (flatCaps k n w))
     (hf.flat_span hg hs)
 end Curve
 theorem Reading.flat72 (q : Reading (projected k C) D) (hp : C.IsPrime) (hd : dim C = 2)
@@ -88,6 +88,114 @@ section
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 23000
 namespace Iris71.Plane
+open Iris71.Dual
+open Iris71.Certificate.Corridor.Auction
+section
+variable {x y j d t r G D : ℚ}
+
+theorem pulse_bound (hG : 0 ≤ G) (hr : 0 < r) (h : 16 ≤ 5*G*r) (hj : j*r ≤ G) :
+    j ≤ 5/16*G^2 := by
+  apply le_of_mul_le_mul_right _ hr
+  linarith only [hj,mul_le_mul_of_nonneg_left h hG]
+
+theorem pulse_gap (hG : 0 ≤ G) (hx : θ*x ≤ G) (hD : 63/20*G ≤ D)
+    (hj : j ≤ 5/16*G^2) (hc : (1-θ)*D ≤ x) : j+x^2 ≤ D*x+2*x := by
+  have h₀ : 2*G ≤ x := by norm_num [θ] at hc; linarith only [hc,hD,hG]
+  have h₁ : x ≤ 3047/1000*G := by norm_num [θ] at hx; linarith only [hx,hG]
+  have h₂ : 0 ≤ x := by linarith only [h₀,hG]
+  linarith only [hj,h₂,sq_nonneg G,mul_le_mul_of_nonneg_right hD h₂,
+    mul_nonneg (sub_nonneg.mpr h₀) (sub_nonneg.mpr h₁),
+    mul_le_mul_of_nonneg_left h₁ hG]
+
+theorem pulse_area (x y : ℚ) : area x y ≤ 1823/1000*(fee θ x y)^2 := by
+  have h := area_square θ x y
+  have hp := sq_nonneg (fee θ x y)
+  norm_num [a,θ] at h hp ⊢
+  linarith only [h,hp]
+
+theorem pulse_cut (hxy : y ≤ x) (hy : 1 ≤ y) :
+    area x y+x-y ≤ 13/5*(fee θ x y)^2 := by
+  have hs := mul_nonneg (sub_nonneg.mpr hxy) (sub_nonneg.mpr hy)
+  norm_num [area,fee,θ]
+  linarith only [hs,sq_nonneg y,sq_nonneg (x-y),sq_nonneg (x-y-47/20*y)]
+
+theorem pulse_first (hxy : y ≤ x) (hy : 1 ≤ y)
+    (hb : 2 ≤ y ∨ y = 1 ∧ 4 ≤ x) : 1 ≤ 63/20*θ*(fee θ x y)/2 := by
+  rcases hb with hb|hb
+  · have h := slope.le_fee hxy
+    norm_num [θ] at h ⊢
+    linarith only [hb,h]
+  norm_num [θ,fee]
+  linarith only [hb.1,hb.2]
+
+theorem pulse_small (h : Proper x y d t j) (hb : 2 ≤ y ∨ y = 1 ∧ 4 ≤ x)
+    (hf : fee θ x y ≤ 47/20) :
+    j+area x y ≤ 63/20*curveFee θ x y d t*fee θ x y+x+y := by
+  have hp := pulse_first h.xy h.vertical hb
+  have h₁ : 2*area x y-2*y ≤ 63/20*(fee θ x y)^2 := by
+    rcases hb with hb|hb
+    · have hu := pow_le_pow_left₀ ((show 0 ≤ y by linarith only [hb]).trans
+        (slope.le_fee h.xy)) hf 2
+      linarith only [hu,pulse_area x y,hb]
+    rw [hb.1]
+    norm_num [θ,fee,area]
+    linarith only [sq_nonneg (28896/88024*x-(1+28896/88024)),
+      sq_nonneg (x-1),sq_nonneg (28896/88024*x+1-28896/88024)]
+  have h₂ : 0 ≤ area x y+x-y := by
+    linarith only [area_le h.xy h.vertical,h.xy,h.vertical]
+  unfold curveFee
+  linarith only [h.cutoff,h.vertical,h.xy,h₁,
+    mul_nonneg (sub_nonneg.mpr h.degree)
+      (sub_nonneg.mpr (show area x y+x-y ≤ 63/20*(fee θ x y)^2 by
+        linarith only [pulse_cut h.xy h.vertical,sq_nonneg (fee θ x y)])),
+    mul_le_mul_of_nonneg_right hp h.excess]
+
+theorem pulse_size (h : Proper x y d t j) (hb : 2 ≤ y ∨ y = 1 ∧ 4 ≤ x)
+    (hg : curveFee θ x y d t ≤ G) (hj : j ≤ 5/16*G^2) :
+    j+area x y ≤ 63/20*G*fee θ x y+x+y := by
+  have hf := (h.large slope).trans hg
+  have hn := h.vertical.trans h.xy
+  have hf₀ : 0 ≤ fee θ x y := (show 0 ≤ y by linarith only [h.vertical]).trans (slope.le_fee h.xy)
+  rcases le_total (fee θ x y) (47/20) with hu|hu
+  · linarith only [pulse_small h hb hu,mul_le_mul_of_nonneg_right hg hf₀]
+  rcases le_total G (4*fee θ x y) with hc|hc
+  · linarith only [hj,pulse_area x y,mul_le_mul_of_nonneg_right hf hf₀,
+      mul_le_mul_of_nonneg_left hc (hf₀.trans hf),mul_nonneg (hf₀.trans hf) hf₀,hn,h.vertical]
+  have ht : 1 ≤ 13/5*θ*fee θ x y/2 := by
+    norm_num [θ] at hu ⊢
+    linarith only [hu]
+  have h₀ : j ≤ 13/5*G*fee θ x y := by
+    have hd : 0 ≤ d := by linarith only [h.degree]
+    unfold curveFee at hg
+    linarith only [h.cutoff,mul_le_mul_of_nonneg_left (pulse_cut h.xy h.vertical) hd,
+      mul_le_mul_of_nonneg_right ht h.excess,mul_le_mul_of_nonneg_right hg hf₀]
+  linarith only [h₀,pulse_area x y,mul_le_mul_of_nonneg_right hc hf₀,
+    mul_nonneg (hf₀.trans hf) hf₀,hn,h.vertical]
+
+theorem Proper.pulse (h : Proper x y d t j) (hb : 2 ≤ y ∨ y = 1 ∧ 4 ≤ x)
+    (hr : 0 < r) (hj : j*r ≤ G) (hg : curveFee θ x y d t ≤ G) :
+    Room θ x y j (jetAt G r) := by
+  have hf := (h.large slope).trans hg
+  have hu := (slope.le_fee h.xy).trans hf
+  have hn : 0 ≤ G := by linarith only [hu,h.vertical]
+  have hx : θ*x ≤ G := by
+    unfold fee at hf
+    norm_num [θ] at hf ⊢
+    linarith only [hf,h.vertical]
+  by_cases hc : 16 ≤ 5*G*r
+  · have h₁ := jetAt_min hn r
+    have h₂ := pulse_bound hn hr hc hj
+    have h₃ := jetAt_fee hn r
+    refine ⟨?_,by linarith only [hu,h₃],?_,pulse_gap hn hx h₁ h₂⟩
+    · norm_num [θ] at hx
+      linarith only [hx,hn,h₁]
+    have h₄ : 0 ≤ fee θ x y :=
+      (show 0 ≤ y by linarith only [h.vertical]).trans (slope.le_fee h.xy)
+    linarith only [pulse_size h hb hg h₂,mul_le_mul_of_nonneg_right h₁ h₄]
+  rw [jetAt,if_neg hc]
+  exact h.room slope (hb.imp_right And.right) (hg.trans (jet_charge hn))
+end
+
 variable {θ x y j t r z D f G : ℚ}
 
 /-- The degree bound is convex in the fee on [G/z,G]. Using both endpoints
@@ -116,7 +224,8 @@ theorem Slope.squareRoom (hθ : Slope θ) (hxy : y ≤ x) (hy : 1 ≤ y) (hr : 0
     (hG : G = fee θ x y + θ*t/2)
     (hj : j*r ≤ G)
     (hz : 1 ≤ z) (hz' : θ*G ≤ 4*a θ*(z^2-z))
-    (h₁ : G ≤ D*a θ) (h₂ : 2 ≤ D*r) (h₃ : 1/(2*a θ)*G+1/r ≤ D)
+    (h₁ : G ≤ D*a θ ∨ (θ = Iris71.Dual.θ ∧ ∃ U : ℚ, G ≤ U ∧ 16 ≤ 5*U*r ∧ 63/20*U ≤ D))
+    (h₂ : 2 ≤ D*r) (h₃ : 1/(2*a θ)*G+1/r ≤ D)
     (h₄ : 1/(2*a θ)*G/z+z/r ≤ D) :
     Room θ x y j D := by
   have hy₀ : 0 ≤ y := by linarith only [hy]
@@ -124,9 +233,19 @@ theorem Slope.squareRoom (hθ : Slope θ) (hxy : y ≤ x) (hy : 1 ≤ y) (hr : 0
   have hf : 0 < fee θ x y := (show 0 < y by linarith only [hy]).trans_le (hθ.le_fee hxy)
   have hf' : fee θ x y ≤ G := by linarith only [hG,mul_nonneg hθ.pos.le ht]
   have hp := hf.trans_le hf'
-  have hd := hθ.horizontal hx hy₀ (hf'.trans h₁)
-  have hD := hx.trans hd
-  refine ⟨hd,hθ.vertical hxy hy₀ (hf'.trans h₁),?_,?_⟩
+  have hD : 0 ≤ D := by
+    apply nonneg_of_mul_nonneg_left _ hr
+    linarith only [h₂]
+  have hp' : G ≤ D*θ := by
+    rcases h₁ with h₁|⟨rfl,U,hu,_,hu'⟩
+    · exact h₁.trans (mul_le_mul_of_nonneg_left hθ.a_le hD)
+    norm_num [Iris71.Dual.θ]
+    linarith only [hp,hu,hu']
+  have hx' : θ*x ≤ G := by
+    unfold fee at hf'
+    linarith only [hf',mul_nonneg (sub_nonneg.mpr hθ.lt.le) hy₀]
+  refine ⟨le_of_mul_le_mul_left (by linarith only [hx',hp']) hθ.pos,
+    by linarith only [hp',hf',hθ.le_fee hxy],?_,?_⟩
   · have hgap : 4*a θ*(G-fee θ x y) ≤ θ*(fee θ x y)^2 := by
       have ht₁ : t ≤ area x y := by linarith only [ht',hx]
       rw [hG]
@@ -140,10 +259,11 @@ theorem Slope.squareRoom (hθ : Slope θ) (hxy : y ≤ x) (hy : 1 ≤ y) (hr : 0
       hr (by linarith only [hz] : 0 < z) hf.le hf' hz₁ hw hj h₃ h₄
     linarith only [hu,hx,hy₀]
   · intro hsmall
-    have hx' : θ*x ≤ D*a θ := by
-      have hh := hf'.trans h₁
-      unfold fee at hh
-      linarith only [hh,mul_nonneg (sub_nonneg.mpr hθ.lt.le) hy₀]
+    rcases h₁ with h₁|⟨rfl,U,hu,hc,hu'⟩
+    case inr =>
+      have hu₀ := hp.le.trans hu
+      exact pulse_gap hu₀ (hx'.trans hu) hu' (pulse_bound hu₀ hr hc (hj.trans hu)) hsmall
+    have hx' : θ*x ≤ D*a θ := hx'.trans h₁
     have hj₁ : j ≤ D*G/2 := by
       apply le_of_mul_le_mul_right _ hr
       linarith only [hj,mul_le_mul_of_nonneg_right h₂ hp.le]
@@ -174,8 +294,12 @@ theorem readInvariant (h : C.Reads P x y j)
     norm_num [val,unit,Certificate.rat,a,θ]
   apply h
   apply slope.squareRoom hxy hy hr ht ht' hG hj hz hb
-  · exact (hg.trans (jet_charge h₁)).trans (mul_le_mul_of_nonneg_right
-      ((le_max_left _ _).trans (le_max_left _ _)) slope.ap.le)
+  · have hm : jetAt G r ≤ inverseDegree G r z :=
+      (le_max_left _ _).trans (le_max_left _ _)
+    by_cases hs : 16 ≤ 5*G*r
+    · exact .inr ⟨rfl,G,hg,hs,(jetAt_min h₁ r).trans hm⟩
+    rw [jetAt,if_neg hs] at hm
+    exact .inl ((hg.trans (jet_charge h₁)).trans (mul_le_mul_of_nonneg_right hm slope.ap.le))
   · exact (div_le_iff₀ hr).mp ((le_max_right _ _).trans (le_max_left _ _))
   · exact (add_le_add hc (le_refl _)).trans ((le_max_left _ _).trans (le_max_right _ _))
   exact (add_le_add (div_le_div_of_nonneg_right hc (by linarith only [hz] : 0 ≤ z)) (le_refl _)).trans
@@ -287,22 +411,35 @@ variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite
 theorem Fibre.slab_weighted72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (hz : On G s J Γ) (p : Packet72 G s t h) (ht : Tuning72 P h) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) (hw : w ≤ d) (hp : 1 ≤ d)
-    (hx : (((max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))):ℕ):ℚ)*d+122880*w ≤ x)
+    (hx : (((jetCeiling71 h):ℕ):ℚ)*d+122848*w ≤ x)
     (hspan : ∀ q, aeval (R:=Generic 1) (jet f (pick (d,w,0,w))) q ∈
       space (Generic 1) (jet f (pick (d,w,0,w))) (Quartz71.Census.Slice (d,w,0,w))) :
     reciprocal x * Γ.card ≤ ((d:ℚ)-w)*mixed J [axisU]+w*mixed J [frame 1 1] := by
   have hh : Chamber4 (d,w,0,w) := flat_chamber true hw
-  have hx' : (lamMode1 178324 (131071+h) (d,w,0,w):ℚ) ≤ max 18720360 x := by
+  have hx' : (lamMode1 178315 (131071+h) (d,w,0,w):ℚ) ≤ max 18720360 x := by
     apply (Koala7014.RevisedJet22J.lam_scale (s:=(d,w,0,w)) hw ht.low ht.high).trans
     apply max_le_max le_rfl
     simpa only [Nat.cast_add,Nat.cast_ofNat] using hx
   have h₁ := hf.weighted72 hd hu hz p ht hΓ hn hh hp hx' (slab_good d w 0 0) (slab_value_mem f d w) hspan
   rw [slab_mixed (l:=[]) (by simp [ProperList]) hd hw] at h₁
   simpa only [Nat.cast_zero,zero_mul,add_zero] using h₁
+theorem Fibre.flat_weighted72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
+    (hz : On G s J Γ) (p : Packet72 G s t h) (ht : Tuning72 P h) (hΓ : Γ ⊆ t)
+    (hn : lineN J < p7000) (hw : w ≤ d) (hp : 1 ≤ d)
+    (hx : ((jetCeiling71 h:ℚ)+510)*d+59390*w ≤ x)
+    (hspan : ∀ q, aeval (R:=Generic 1) (jet f (pick (d,w,0,w))) q ∈
+      space (Generic 1) (jet f (pick (d,w,0,w))) (Quartz71.Census.Slice (d,w,0,w))) :
+    reciprocal x * Γ.card ≤ ((d:ℚ)-w)*mixed J [axisU]+w*mixed J [frame 1 1] := by
+  have hh : Chamber4 (d,w,0,w) := flat_chamber true hw
+  have hx' : (lamMode1 178315 (131071+h) (d,w,0,w):ℚ) ≤ max 18720360 x := by
+    exact (Koala7014.RevisedJet22J.lam_flat72 hw ht.high).trans (max_le_max le_rfl hx)
+  have h₁ := hf.weighted72 hd hu hz p ht hΓ hn hh hp hx' (slab_good d w 0 0) (slab_value_mem f d w) hspan
+  rw [slab_mixed (l:=[]) (by simp [ProperList]) hd hw] at h₁
+  simpa only [Nat.cast_zero,zero_mul,add_zero] using h₁
 theorem Fibre.value_weighted72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (hz : On G s J Γ) (p : Packet72 G s t h) (ht : Tuning72 P h) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) (hd' : 1 ≤ d)
-    (hx : (((max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))):ℕ):ℚ)*d ≤ x)
+    (hx : (((jetCeiling71 h):ℕ):ℚ)*d ≤ x)
     (hs : (minpoly (Generic 1) (f (MvPolynomial.X 0))).natDegree ≤ d+1) :
     reciprocal x * Γ.card ≤ d*mixed J [axisU] := by
   have hy : jet f (pick (d,0,0,0)) = ![f (MvPolynomial.X 0),0,0] := by simp [jet,pick]
@@ -318,8 +455,8 @@ theorem scalar_line72 (hp : J.IsPrime) (hd : dim J = 1) (hs : Nonconstant J 3)
   have h₂ := Nat.floor_le (by linarith only [h₀] : 0 ≤ D)
   apply via_line hp hd hs
   intro E _ _ _ _ _ f hf
-  have hx : (((max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))):ℕ):ℚ)*⌊D⌋₊ ≤ P.L*D := by
-    have h₃ : (max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))) ≤ P.L := by have := ht.jet;omega
+  have hx : (((jetCeiling71 h):ℕ):ℚ)*⌊D⌋₊ ≤ P.L*D := by
+    have h₃ : (jetCeiling71 h) ≤ P.L := (jetCeiling71_le_jetFrame72 h).trans ht.jet
     exact mul_le_mul (Nat.cast_le.mpr h₃) h₂ (Nat.cast_nonneg _) (Nat.cast_nonneg _)
   rw [hf.degree] at hD
   have h₄ := Nat.le_floor hD
@@ -449,7 +586,7 @@ variable {J : Ideal R} {τ E r : ℚ} {g : Decoders} {w : K} {t Γ : Finset K}
 variable {e : Dual.Entry} {c : Children N C i j}
 
 theorem Batch.panel (u : Batch c g w t E e) (s : Selection N G C E L f (Settlement.lane laneNo) i j)
-    (ok : Qualified p E height) (hh : h ≤ height) (lo : 1049 ≤ h) (hi : h ≤ 5516)
+    (ok : Qualified p E height) (hh : h ≤ height) (lo : 1004 ≤ h) (hi : h ≤ 5516)
     (pk : Packet72 g w t h) (fit : Fitted p i base E) (hM : 5411000 ≤ M)
     (hj : J ∈ u.nodes) (hd : c.dim J = 1) (ht : value 900000 < e.t) :
     Panel72 J p.sheet.law.phase g w (u.fibre J) := by
@@ -457,6 +594,8 @@ theorem Batch.panel (u : Batch c g w t E e) (s : Selection N G C E L f (Settleme
   rw [hd] at h₀
   have hp : Surface J := (h₀.resolve_left (by simp)).2
   obtain ⟨hf,hm,h₁,h₂,h₃⟩ := ok
+  have hjc := jetCeiling71_mono hh
+  have hjFrame := jetFrame72_mono hh
   have tune : Tuning72 p.sheet.law.phase h := ⟨lo,hi,by omega,by omega,by omega⟩
   have frame := Sheets.frame hf
   have he := fit.1.symm.trans_le hm
@@ -562,7 +701,7 @@ theorem Incident.large (v : Incident u N G C M P L) (s : Screen u p)
   intro x hx z hz' hz''
   apply s.span
   · intro r _
-    exact (Dual.jetDegree_pos (v.pos.trans_le hx)).trans_le ((le_max_left _ _).trans (le_max_left _ _))
+    exact (jetAt_pos (v.pos.trans_le hx) r).trans_le ((le_max_left _ _).trans (le_max_left _ _))
   intro J hj h r hr π
   have r₀ := π.reads q.prime (v.through J hj q.mem) q.free hp.vertical
   have h₁ := (mul_le_mul_of_nonneg_right (projected_N π.prime π.size π.seeds true) hr.2.1.le).trans
@@ -653,23 +792,27 @@ theorem Incident.low (v : Incident u N G C M P L) (s : Screen u p)
 theorem Incident.high (v : Incident u N G C M P L) (s : Screen u p)
     (hw : Widths P e) (q : PlaneLaw P F d) (a : Flow.Probe P F Q U D) (hn : Q ∉ P)
     (hb : 2 ≤ planeY F ∨ 4 ≤ planeX F) :
-    ∀ x ≥ e.G, p.sheet.law.Projected e (fun _ => jetDegree x) := by
+    ∀ x ≥ e.G, p.sheet.law.Projected e (jetAt x) := by
   intro x hg
-  have hp := jetDegree_pos (v.pos.trans_le hg)
-  apply s.project _ (fun _ _ => hp)
+  have hp := jetAt_pos (v.pos.trans_le hg)
+  apply s.project _ (fun u _ => hp u)
   intro J hj hd r hr π
   by_cases hm : Q ∈ J
   · have he := q.proper v.parent.prime v.parent.size v.parent.seeds a.polar hn π.prime π.size
       (v.through J hj) hm (projected_N π.prime π.size π.seeds true)
     have h₀ := π.reads q.prime (v.through J hj q.mem) q.free a.polar.vertical
-    exact Sheets.charge (h₀.proper he (by exact_mod_cast hb)
-      ((q.exactG v.parent.size).ge.trans (v.degree.le.trans hg)))
-      (mul_pos (val_pos (by decide)) hp)
+    have hh : 2 ≤ planeY F ∨ planeY F = 1 ∧ 4 ≤ planeX F := by
+      have := a.polar.vertical
+      omega
+    have h₁ := (mul_le_mul_of_nonneg_right (projected_N π.prime π.size π.seeds true) hr.2.1.le).trans
+      ((v.bound hj hd hr).trans hg)
+    exact Sheets.charge (h₀ _ (he.pulse (by exact_mod_cast hh) hr.2.1 h₁
+      ((q.exactG v.parent.size).ge.trans (v.degree.le.trans hg))))
+      (mul_pos (val_pos (by decide)) (hp r))
   apply Sheets.Card.PlaneCharge.widen (v.outside s hw q a hj hd hr π hm)
   apply mul_le_mul_of_nonneg_left _ (val_nn _)
   apply (div_le_iff₀ θ_pos).mpr
-  exact (hg.trans (jet_charge (v.pos.le.trans hg))).trans
-    (mul_le_mul_of_nonneg_left slope.a_le hp.le)
+  exact hg.trans (jetAt_fee (v.pos.le.trans hg) r)
 
 end Iris71.Certificate.Corridor.Auction
 end
@@ -690,21 +833,21 @@ variable {u : Batch c g w t E e} {P : Ideal R} {F Q U D : R} {d a b : ℕ}
 
 theorem Incident.flatValue (v : Incident u N G C M P L) (s : Screen u p)
     (q : PlaneLaw P F d) (hy : planeY F = 0) (he : 1 ≤ e.G) :
-    ∀ x ≥ e.G, p.sheet.law.Projected e (fun _ => jetDegree x) := by
+    ∀ x ≥ e.G, p.sheet.law.Projected e (jetAt x) := by
   have hx := (q.fee_le v.parent.size).trans v.degree.le
   rw [Plane.fee,hy,Nat.cast_zero,mul_zero,add_zero] at hx
   have h₁ : (planeX F:ℚ) ≤ e.G/θ := (le_div_iff₀ θ_pos).mpr (by rwa [mul_comm])
   have h₂ : 1 ≤ e.G/θ := (le_div_iff₀ θ_pos).mpr (by unfold θ;linarith only [he])
   intro x hg
-  have hp := jetDegree_pos (v.pos.trans_le hg)
-  apply s.span _ (fun _ _ => hp)
+  have hp := jetAt_pos (v.pos.trans_le hg)
+  apply s.span _ (fun u _ => hp u)
   intro J hj hd r hr π
   have hn := scalar_small π.prime π.size π.seeds q.prime (v.through J hj q.mem) q.free hy
   apply (π.scalar h₂ (hn.trans (h₁.trans (le_add_of_nonneg_right zero_le_one)))).mono
   apply mul_le_mul_of_nonneg_left _ (val_nn _)
   apply (div_le_iff₀ θ_pos).mpr
-  exact (hg.trans (jet_charge (v.pos.le.trans hg))).trans
-    (mul_le_mul_of_nonneg_left slope.a_le hp.le)
+  exact hg.trans (jetAt_fee (v.pos.le.trans hg) r)
+
 
 theorem Incident.polar (v : Incident u N G C M P L)
     (hw : Widths P e) (q : PlaneLaw P F d) (hn : ¬ FixedGraph P) (hy : 0 < planeY F)
@@ -725,7 +868,7 @@ structure CurveCase (p : Tariff) (e : Entry) (P : Ideal R) (k : ℕ) : Prop wher
   last : k ≤ 14
   kind : e.family = face k
   minDegree : Dual.val 15000000 ≤ e.G
-  low : k ≤ 11 → ∀ x ≥ e.G, e.G/2 + p.tax.lowRate x * e.N ≤ e.H
+  low : k ≤ 11 → ∀ x ≥ e.G, e.G/2 + p.tax.lowRate k x * e.N ≤ e.H
   cheap : k = 9 → e.N ≤ Dual.val 417619641
   plane : k = 12 → ∀ x ≥ e.G, e.G/2 + p.tax.highRate x * e.N ≤ e.H
   graph : k = 13 → 0 < p.tax.g₁ ∧
@@ -804,7 +947,7 @@ theorem Regular.projection_limits (q : Regular N C i j g w Γ Δ cut)
 
 theorem Regular.parentItem (q : Regular N C i j g w Γ Δ cut)
     (s : Selection N G C E L f (Settlement.lane k) i j) (hp : P ∈ sponsors N C i Δ cut) (hn : P ≠ ⊥)
-    (ok : Qualified p E top) (hh : h ≤ top) (lo : 1049 ≤ h) (hi : h ≤ 5516)
+    (ok : Qualified p E top) (hh : h ≤ top) (lo : 1004 ≤ h) (hi : h ≤ 5516)
     (pk : Packet72 g w Γ h) (fit : Fitted p i base E) (hM : 5411000 ≤ M)
     (cz : Limits M k D)
     (a : ParentCase p (WithGrade (postedRow N C i D Δ cut P) v) P) :
@@ -932,12 +1075,6 @@ open Iris71.Dual (Family)
 open scoped Classical
 variable {P : Ideal R} {F : R} {d : ℕ}
 variable {E : ℚ} {D : Certificate.Interval.Terms E}
-
-theorem first_new (F : R) : firstProjection.rate F =
-    3/4*intrinsic F + planeB F*88024/(4*276800) := by
-  rw [Projection.rate,seed_wt]
-  change 3/4 * intrinsic F + (planeB F:ℚ)*88024 / (4*((276799:ℕ)+1:ℚ)) = _
-  norm_num
 
 theorem first_grows (F : R) : firstPane.rate F ≤ firstProjection.rate F := by
   rw [first_new,first_eq]

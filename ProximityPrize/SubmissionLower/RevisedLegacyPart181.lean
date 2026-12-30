@@ -1639,8 +1639,8 @@ theorem curve_count (keep : Keep) (hk₂ : keep.second = false) (M : Model) {Γ 
     {x y : Class4} (hx : Chamber4 x.1) (hy : Chamber4 y.1)
     (hfx : HasCap4 f x) (hgy : HasCap4 g y)
     {l : Cap4} (hkeep : Admissible keep l) (hch : Chamber4 l) (hpos : 1 ≤ l.1)
-    {R : ℕ} (heps : 1000 * lamMode1 178324 (131071 + M.overhead.toNat) l < 129 * p7000)
-    (hk : Kcost1 178324 (131071 + M.overhead.toNat) l ≤ R)
+    {R : ℕ} (heps : 1000 * lamMode1 178315 (131071 + M.overhead.toNat) l < 129 * p7000)
+    (hk : Kcost1 178315 (131071 + M.overhead.toNat) l ≤ R)
     (h1 : x.1.1 + y.1.1 ≤ l.1 + 2)
     (h2 : x.1.2.1 + y.1.2.1 ≤ l.2.1 + 1)
     (h3 : x.1.2.2.1 + y.1.2.2.1 = 0)
@@ -1714,21 +1714,20 @@ theorem curve_count (keep : Keep) (hk₂ : keep.second = false) (M : Model) {Γ 
     rw [he] at hc
     have hi := isolatedCurve22J_of_minimalPrime (k := 0) (L0 := l)
       hch hpos (by
-        change 1000 * (0 * (l.1 - l.2.1) + (if 1000 ≤ l.1-l.2.1 then 114100 else 140839) + 0 * l.2.1) < 274861129857
-        split <;> simp) hc.isPrime hc1 hz hy0 hdeg
+        exact (Nat.mul_le_mul_left 1000 Koala7014.RevisedJet22J.lamMode1_intersection).trans_lt (by dsimp [p7000]; split_ifs <;> omega)) hc.isPrime hc1 hz hy0 hdeg
       chamber4_J0 hx hy
       (by change 1 + _ + _ ≤ l.1 + 3;omega)
       (by change 1 + _ + _ ≤ l.2.1 + 2;omega)
       (by change 1 + _ + _ ≤ l.2.2.1 + 1;omega)
       (by change 2 + _ + _ ≤ l.2.2.2 + 3;omega)
       hasCap4_X_2 hfx hgy hc
-    have hi' := selected_jet keep M F hlo hhi l C hkeep (retune (T' := 178324) (k' := 131071 + M.overhead.toNat) hi heps)
+    have hi' := selected_jet keep M F hlo hhi l C hkeep (retune (T' := 178315) (k' := 131071 + M.overhead.toNat) hi heps)
       (pts C) hsub (fun γ hγ f hf => by
         have h0 : C ≤ pointKer4 (Q γ) := (Finset.mem_filter.mp hγ).2
         exact RingHom.mem_ker.mp (h0 hf))
     rw [deg4Cap_eq_curveDeg4 hc1 hch] at hi'
     push_cast at hi'
-    have hkk : (Kcost1 178324 k l : ℚ) ≤ (R : ℚ) := by exact_mod_cast hk
+    have hkk : (Kcost1 178315 k l : ℚ) ≤ (R : ℚ) := by exact_mod_cast hk
     have hll := mul_le_mul_of_nonneg_right hkk hL
     unfold k at hll
     linarith
@@ -1793,8 +1792,8 @@ theorem value_plane (M : Model) (G : Family M t) (hlo : 0 ≤ M.overhead)
     (hhi : M.overhead ≤ 5516) (hΓ : Γ ⊆ t) (hp : P ≠ 0)
     (h₁ : P.degreeOf 1 = 0) (h₂ : P.degreeOf 2 = 0) (hd : P.degreeOf 0 ≤ d)
     (he : P.degreeOf 3 ≤ e) (hp0 : 1 ≤ l) (hl : d ≤ l + 1) (hdp : d < p7000)
-    (heps : 1000 * lamMode1 178324 (131071 + M.overhead.toNat) (l,0,0,0) < 129 * p7000)
-    (hk : Kcost1 178324 (131071 + M.overhead.toNat) (l,0,0,0) ≤ R)
+    (heps : 1000 * lamMode1 178315 (131071 + M.overhead.toNat) (l,0,0,0) < 129 * p7000)
+    (hk : Kcost1 178315 (131071 + M.overhead.toNat) (l,0,0,0) ≤ R)
     (hv : ∀ z ∈ Γ, eval (selectedJet value M G z) P = 0) :
     10000 * Γ.card ≤ 10000 * d + 10000 * e + R * l * e := by
   have hir : Irreducible (MvPolynomial.X 1 : Poly4) := prime_X.irreducible
@@ -2132,8 +2131,8 @@ theorem Input.scalar_cost (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hp : H ≠ 0) (h₁ : H.degreeOf 1 = 0) (h₂ : H.degreeOf 2 = 0)
     (hd : H.degreeOf 0 ≤ d) (he : H.degreeOf 3 ≤ e) (hp0 : 1 ≤ l)
     (hl : d ≤ l + 1) (hdp : d < p7000)
-    (heps : 1000 * lamMode1 178324 (131071 + (B.natDegree-a)) (l,0,0,0) < 129 * p7000)
-    (hk : Kcost1 178324 (131071 + (B.natDegree-a)) (l,0,0,0) ≤ R)
+    (heps : 1000 * lamMode1 178315 (131071 + (B.natDegree-a)) (l,0,0,0) < 129 * p7000)
+    (hk : Kcost1 178315 (131071 + (B.natDegree-a)) (l,0,0,0) ≤ R)
     (hv : ∀ z ∈ Γ, eval (scalarPoint g z) H = 0) :
     10000 * Γ.card ≤ 10000 * d + 10000 * e + R * l * e := by
   have ht : (model r (B.natDegree-a)).overhead ≤ 5516 := by
@@ -2438,11 +2437,11 @@ open scoped Classical
 namespace Pressure
 abbrev d₀ : ℕ := 131071
 abbrev sites : ℕ := 262144
-abbrev target : ℕ := 178324
+abbrev target : ℕ := 178315
 abbrev misses : ℕ := 192
-abbrev slack : ℕ := 47061
+abbrev slack : ℕ := 47052
 abbrev cap : ℕ := 309234
-abbrev far : ℕ := 215083
+abbrev far : ℕ := 215092
 def cols (B w : ℕ) := ∑ l ∈ range (B+1), (min l w + 1)
 def weights (B w : ℕ) := ∑ l ∈ range (B+1), l * (min l w + 1)
 def area (B w m : ℕ) := ∑ l ∈ range (B+1),

@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.RevisedQuartzCuts0
+import ProximityPrize.SubmissionLower.RevisedSky081
 import ProximityPrize.SubmissionLower.RevisedNorth053
 import ProximityPrize.SubmissionLower.QuinticKinetics
 import ProximityPrize.SubmissionLower.QuinticScene
@@ -194,45 +194,6 @@ open Koala7000.IsolatedJet22J (Poly4)
 variable {Δ : Finset K} {z₀ : K}
 open Slope Flow
 open Quartz72 (Law jetDegree Counts)
-theorem extract_narrow (hn : F ≠ 0) (hs : Slim F)
-    (hz : ∀ z ∈ Δ, aeval (point g w₀ z) F = 0) :
-    ∃ G : Law, G ≠ 0 ∧ jetDegree G ≤ wt (jetF slots) F ∧
-      degreeOf 1 G ≤ wt (idxF slots) F ∧ degreeOf 2 G ≤ wt (seedF slots 0) F ∧
-      degreeOf 3 G ≤ wt (seedF slots 1) F ∧ Counts g Δ G := by
-  obtain ⟨H,l⟩ := choose_lift hn
-  have hd (i : Fin 5) : degreeOf i (includeRaw H) ≤ degreeOf i F :=
-    degreeOf_le_iff.mpr fun m hm => degreeOf_le_iff.mp le_rfl m (l.small hm)
-  have hv : degreeOf 1 F ≤ wt (idxF slots) F := by
-    apply degreeOf_le_iff.mpr
-    intro m hm
-    exact (Nat.le_add_right _ (2*m 2)).trans (Finset.le_sup (f:=idxF slots) hm)
-  have hw : degreeOf 2 H = 0 := by
-    rw [← raw_var]
-    apply Nat.eq_zero_of_le_zero
-    apply (hd 2).trans
-    apply degreeOf_le_iff.mpr
-    intro m hm
-    have he : m 1 + 2*m 2 ≤ 1 := (Finset.le_sup (f:=idxF slots) hm).trans hs.y
-    omega
-  obtain ⟨G,hG⟩ := physical_pre hw
-  have hg : G ≠ 0 := by
-    intro hh
-    exact l.ne (by rw [← hG,hh,map_zero])
-  refine ⟨offset (moveSeeds w₀) G,(map_ne_zero_iff _ (translate (moveSeeds w₀)).injective).mpr hg,
-    ?_,?_,?_,?_,?_⟩
-  · change Quartz71.jetDegree (offset (moveSeeds w₀) G) ≤ _
-    rw [offset_width,← embed_width,hG]
-    exact Finset.sup_mono l.small
-  · rw [offset_degree,← embed_degree,hG]
-    exact (hd 1).trans hv
-  · rw [offset_degree,← embed_degree,hG,seed_wt]
-    exact hd 3
-  · rw [offset_degree,← embed_degree,hG,seed_wt]
-    exact hd 4
-  intro z hz'
-  change eval (Quartz71.point g z) (offset (moveSeeds w₀) G) = 0
-  apply coeffIn.injective
-  rw [← embed_eval,hG,raw_eval,l.zeros _ _ _ (hz z hz'),map_zero,map_zero]
 end DivisorBox
 end Iris71.Geo
 end
@@ -266,63 +227,6 @@ structure Available (F : R) (pay loss : ℚ) : Prop where
   sixth : 4 ≤ wt (jetF slots) F → 1 ≤ wt (idxF slots) F → 6 ≤ wt (seedF slots 1) F → (fourBill 6 : ℚ) ≤ pay*(2435/1000)+loss
   seventh : 4 ≤ wt (jetF slots) F → 1 ≤ wt (idxF slots) F → 7 ≤ wt (seedF slots 1) F → (fourBill 7 : ℚ) ≤ pay*(2499/1000)+loss
 
-theorem Available.bound {g J : Decoders} {w : K} {Γ Δ : Finset K} {r : I → K}
-    {B V : Polynomial K} {a : ℕ} {F : R} {pay loss : ℚ} (h : Available F pay loss)
-    (u : Quartz72.Input r g Γ B V J a w) (hs : Δ ⊆ Γ) (hn : F ≠ 0)
-    (ht : Slim F) (hz : ∀ z ∈ Δ, aeval (point g w z) F = 0) :
-    (Δ.card:ℚ) ≤ pay*movingFee F + loss := by
-  obtain ⟨q,hq,hx,hy,ha,hb,hc⟩ := extract_narrow hn ht hz
-  have hu := ha.trans ht.a
-  have hv := hb.trans ht.b
-  have small : Δ.card ≤ 617000000000000 → (Δ.card:ℚ) ≤ pay*movingFee F + loss := by
-    intro h₁
-    have h₂ : (Δ.card:ℚ) ≤ 617000000000000 := by exact_mod_cast h₁
-    exact h₂.trans (h.tiny.trans (le_add_of_nonneg_left (mul_nonneg h.nonneg (movingFee_nonneg F))))
-  by_cases h₀ : wt (idxF slots) F = 0
-  · have hE : Quartz72.seedDegree q ≤ 72500000000 := by unfold Quartz72.seedDegree Soft.Twist.p;omega
-    have h₁ := u.value_small hs hq ((Quartz72.degree0_jetDegree q).trans (hx.trans ht.x))
-      (Nat.eq_zero_of_le_zero (hy.trans h₀.le)) (hu.trans_lt (by decide)) hE
-      (by decide) (by decide) hc
-    apply small
-    omega
-  by_cases h3 : wt (jetF slots) F ≤ 3
-  · apply small
-    refine (u.general_cubic hs (E := 63921230000) (by decide) hq
-      (hu.trans_lt (by decide)) (hx.trans h3) (hy.trans ht.y) ?_ hc).trans (by decide)
-    unfold Quartz72.seedDegree Soft.Twist.p
-    omega
-  obtain ⟨hx',hb',ha',hz'⟩ := (ht.rate (Nat.pos_of_ne_zero h₀)).resolve_left h3
-  have hx₁ : (4:ℚ) ≤ wt (jetF slots) F := by exact_mod_cast (show 4 ≤ wt (jetF slots) F by omega)
-  have hx₂ : (1:ℚ) ≤ wt (idxF slots) F := by exact_mod_cast (show 1 ≤ wt (idxF slots) F by omega)
-  have pk : Ruling.Tuned.Agreement g w Γ (B.natDegree-a) :=
-    ⟨r,B,V,J,a,u.toChord,u.hits,by have := u.lower;omega⟩
-  have t := Ruling.Tuned.Quill.quartic_rest u pk (by have := u.upper;omega) hs hq (hx.trans hx')
-    (fun h => Nat.eq_zero_of_le_zero (hb.trans (hz' (h.trans_le hx)).le))
-    (hy.trans ht.y) (ha.trans ha') (hb.trans hb') hc
-  have payAt (b : ℕ) (s : ℚ) (hl : 4 ≤ b) (hd : degreeOf 3 q ≤ b)
-      (hp : (fourBill b:ℚ) ≤ pay*s+loss) (hf : s ≤ movingFee F) :
-      (Δ.card:ℚ) ≤ pay*movingFee F + loss := by
-    have ht : Δ.card ≤ fourBill b := t b hl hd
-    exact (Nat.cast_le.mpr ht).trans (hp.trans
-      (add_le_add (mul_le_mul_of_nonneg_left hf h.nonneg) le_rfl))
-  by_cases h₇ : 7 ≤ wt (seedF slots 1) F
-  · apply payAt 7 _ (by decide) (by omega) (h.seventh (by omega) (by omega) h₇)
-    have hi : (7:ℚ) ≤ wt (seedF slots 1) F := by exact_mod_cast h₇
-    rw [movingFee,staticFee,area_formula]
-    linarith only [hx₁,hx₂,hi]
-  by_cases h₆ : 6 ≤ wt (seedF slots 1) F
-  · apply payAt 6 _ (by decide) (by omega) (h.sixth (by omega) (by omega) h₆)
-    have hi : (6:ℚ) ≤ wt (seedF slots 1) F := by exact_mod_cast h₆
-    rw [movingFee,staticFee,area_formula]
-    linarith only [hx₁,hx₂,hi]
-  by_cases h₅ : 5 ≤ wt (seedF slots 1) F
-  · apply payAt 5 _ (by decide) (by omega) h.fifth
-    have hi : (5:ℚ) ≤ wt (seedF slots 1) F := by exact_mod_cast h₅
-    rw [movingFee,staticFee,area_formula]
-    linarith only [hx₁,hx₂,hi]
-  apply payAt 4 _ (by decide) (by omega) h.fourth
-  rw [movingFee,staticFee,area_formula]
-  linarith only [hx₁,hx₂,Nat.cast_nonneg (α:=ℚ) (wt (seedF slots 1) F)]
 end Iris71.Geo.DivisorBox
 end
 end
@@ -374,38 +278,6 @@ theorem fee_valid (d : Settlement.Frame) (u : ℚ) (h : 0 ≤ d.pay) (hl : d.tri
   norm_num [fourBill,Settlement.Frame.four,Settlement.p,Soft.Twist.p,Settlement.scale] at h7 ⊢
   linarith only [h7]
 
-theorem charge_of_shadow (d : Settlement.Frame) (hp : 0 ≤ d.pay)
-    (ss : WindowSurvey N G C E rows) (b : Bounded N (z*unitC C) G C)
-    (hf : Force N (z*unitC C) C F)
-    (u : Quartz72.Input r g Γ B₁ V₁ J a w) (hs : Δ ⊆ Γ)
-    (hz : ∀ v ∈ Δ, MvPolynomial.aeval (point g w v) F = 0) (loss : ℚ)
-    (hl : d.trim ≤ loss) (hw : TagShadow N C z (304/100) → ceilingFee d ≤ loss) :
-    (Δ.card:ℚ)/Settlement.scale ≤ d.pay*movingFee F + loss := by
-  have ha : Available F (d.pay*Settlement.scale) (loss*Settlement.scale) := by
-    refine fee_valid d loss hp hl ?_
-    intro hx hy h₆
-    rcases ss.tagAlternative b with q|q
-    · exact hw q
-    have hb := (q hf).2 hx hy
-    omega
-  have h₁ := ha.bound u hs hf.1 (b.moving hf) hz
-  apply (div_le_iff₀ (show 0 < Settlement.scale by norm_num [Settlement.scale])).mpr
-  linarith only [h₁]
-
-theorem charge_travelling (d : Settlement.Frame) (hp : 0 ≤ d.pay)
-    (ss : WindowSurvey N G C E rows) (b : Bounded N (z*unitC C) G C)
-    (u : Quartz72.Input r g Γ B₁ V₁ J a w) (sel : Assignment N C z g w Γ cut)
-    (hs : Δ ⊆ Γ) (hc : ∀ v ∈ Δ, cut v ∈ A₀)
-    (hr : Iris71.Geo.DivisorBox.Roots A₀ φ) (he : ∀ P ∈ A₀, DivisorBox.Early N (z*unitC C) P)
-    (hm : ∀ P ∈ A₀, ¬ Fixed (φ P))
-    (loss : ℚ) (hl : d.trim ≤ loss) (hw : TagShadow N C z (304/100) → ceilingFee d ≤ loss) :
-    (Δ.card:ℚ)/Settlement.scale ≤ d.pay*movingFee (∏ P ∈ A₀, φ P) + loss := by
-  refine charge_of_shadow d hp ss b (hr.force ?_) u hs (sel.product hs hc hr) loss hl hw
-  intro P hP
-  have hx := hr.span P hP
-  have hv := he P hP
-  obtain ⟨i,hi,hi'⟩ := moving_deriv b.weights (early_small hv b hx) (hm _ hP)
-  exact force_one b.weights.valid hv.1 (hr.prime P hP) hx hv.2.2 ⟨i,hi,hi'.le⟩
 end Iris71.Certificate.Corridor.Section
 end
 end

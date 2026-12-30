@@ -4731,30 +4731,187 @@ open Congruence Sheet
 variable {f : K → Polynomial L} {Γ : Finset K}
 variable {m : Bool}
 namespace Adjust
+namespace Ledger
+variable {Samples₀ Rows₀ k Space₀ : Type*} [Field k] [AddCommGroup Space₀] [Module k Space₀]
+
+/-- Charge each incidence once, by summing over the supporting indices. -/
+theorem tally [Fintype Rows₀] (Γ : Finset Samples₀) (U : Samples₀ → Rows₀ → Prop) (s : Rows₀ → Prop)
+    [∀ z, DecidablePred (U z)] [∀ j, DecidablePred fun z => U z j] [DecidablePred s]
+    {E : ℕ} (hb : ∀ j, (Γ.filter fun z => U z j).card ≤ if s j then E else 0) :
+    (∑ z ∈ Γ, (univ.filter (U z)).card) ≤ (univ.filter s).card * E := by
+  calc
+    _ = ∑ j, (Γ.filter fun z => U z j).card := by
+      simp only [Finset.card_filter]
+      rw [sum_comm]
+    _ ≤ ∑ j, if s j then E else 0 := sum_le_sum fun j _ => hb j
+    _ = _ := by rw [← sum_filter, sum_const, smul_eq_mul]
+
+/-- The slots at each sample record coefficients in decreasing degree order. -/
+abbrev Slots (Γ : Finset Samples₀) (δ : Samples₀ → ℕ) := Σ z : Γ, Fin (δ z)
+
+def gate (Γ : Finset Samples₀) (δ : Samples₀ → ℕ) (h : ℕ) (F : Samples₀ → Space₀ →ₗ[k] Polynomial k) :
+    Space₀ →ₗ[k] (Slots Γ δ → k) :=
+  LinearMap.pi fun t => (Polynomial.lcoeff k (h - 1 - t.2.val)).comp (F t.1)
+
+theorem rank (k : Type*) [Field k] (Γ : Finset Samples₀) (δ : Samples₀ → ℕ) :
+    finrank k (Slots Γ δ → k) = ∑ z ∈ Γ, δ z := by
+  simp only [Module.finrank_pi, Slots, Fintype.card_sigma, Fintype.card_fin,
+    Finset.univ_eq_attach, Finset.sum_attach]
+
+theorem degree {Γ : Finset Samples₀} {δ : Samples₀ → ℕ} {h : ℕ} {F : Samples₀ → Space₀ →ₗ[k] Polynomial k}
+    {Q : Space₀} {z : Samples₀} (hg : gate Γ δ h F Q = 0) (hz : z ∈ Γ)
+    (hn : F z Q ≠ 0) (hh : (F z Q).natDegree < h) :
+    (F z Q).natDegree + δ z < h := by
+  by_contra! bad
+  let n := (F z Q).natDegree
+  have hx : h - 1 - n < δ z := by unfold n; omega
+  have hc := congrFun hg (⟨⟨z, hz⟩, ⟨h - 1 - n, hx⟩⟩ : Slots Γ δ)
+  change (F z Q).coeff (h - 1 - (h - 1 - n)) = 0 at hc
+  rw [show h - 1 - (h - 1 - n) = (F z Q).natDegree by unfold n; omega,
+    Polynomial.coeff_natDegree] at hc
+  exact Polynomial.leadingCoeff_ne_zero.mpr hn hc
+
+set_option backward.isDefEq.respectTransparency true in
+/-- Count forced zeros before applying the above per-sample saving. -/
+theorem floor [Fintype Rows₀] {D F : Polynomial k} {u : ℕ} {α : Rows₀ → k}
+    (ha : Function.Injective α) (hn : F ≠ 0) (hd : D^u ∣ F)
+    (hs : ∀ j, D.eval (α j) ≠ 0) (m : Rows₀ → ℕ)
+    (hm : ∀ j, (Polynomial.X - Polynomial.C (α j))^(m j) ∣ F) :
+    (∑ j, m j) + u*D.natDegree ≤ F.natDegree := by
+  let b (j : Rows₀) := (Polynomial.X - Polynomial.C (α j))^m j
+  have hg : (∏ j, b j) ∣ F :=
+    Fintype.prod_dvd_of_coprime (fun i j hij =>
+      (Polynomial.pairwise_coprime_X_sub_C ha hij).pow) hm
+  have hp : IsCoprime (∏ j, b j) (D^u) := by
+    refine IsCoprime.prod_left fun i _ => ?_
+    exact ((Polynomial.irreducible_X_sub_C _).coprime_iff_not_dvd.mpr
+      fun h => hs i (Polynomial.dvd_iff_isRoot.mp h)).pow
+  have hh := Polynomial.natDegree_le_of_dvd (hp.mul_dvd hg hd) hn
+  rw [Polynomial.natDegree_mul (ne_zero_of_dvd_ne_zero hn hg) (ne_zero_of_dvd_ne_zero hn hd),
+    Polynomial.natDegree_prod_of_monic _ _ (fun i _ => (Polynomial.monic_X_sub_C _).pow _)] at hh
+  simpa only [b, Polynomial.natDegree_pow, Polynomial.natDegree_X_sub_C, mul_one] using hh
+
+end Ledger
+
+def excess (R : Cards P A q) (m : Bool) (d : Plan) (f : K → Polynomial L) (z : K) :=
+  limit m d * faults R (f z) (label z) + d.bM * R.movingLoss d (f z) (label z)
+
+theorem fault_sum (R : Cards P A q) (hi : Irreducible P) (hu : jdeg P ≤ 4)
+    (hv : degreeOf 1 P = 1) (he : degreeOf 3 P + 4 ≤ E) (hh : Exact A P q)
+    (f : K → Polynomial L) (Γ : Finset K) :
+    (∑ z ∈ Γ, faults R (f z) (label z)) ≤ 2*cnt q 4 * E := by
+  let U (z : K) (i : I) := loss (R i) (f z) (label z)
+  have hbound (i : I) :
+      (Γ.filter fun z => U z i).card ≤ if 4 ≤ q i then 2*E else 0 := by
+    unfold U
+    split
+    · rename_i hn
+      obtain ⟨hm,hd⟩ := marked (R i) hi hu hv he (hh.vanish i) hn
+      exact (Polynomial.card_le_natDegree_of_injOn_of_eval_eq_zero hm label.injective.injOn
+        (fun _ h => (mem_filter.mp h).2.2.2)).trans hd
+    · rename_i hn
+      have hz : (Γ.filter fun y => loss (R i) (f y) (label y)) = ∅ :=
+        eq_empty_of_forall_notMem (fun _ h => hn (mem_filter.mp h).2.2.1)
+      rw [hz,card_empty]
+  unfold faults cnt
+  rw [mul_comm 2, mul_assoc]
+  calc
+    _ = ∑ i, (Γ.filter fun z => U z i).card := by
+      unfold U
+      simp only [Finset.card_filter]
+      rw [sum_comm]
+    _ ≤ ∑ i, if 4 ≤ q i then 2*E else 0 := sum_le_sum fun i _ => hbound i
+    _ = _ := by rw [← sum_filter, sum_const, smul_eq_mul]
+
+theorem moving_sum (R : Cards P A q) (hu : jdeg P ≤ 4) (he : degreeOf 3 P + 4 ≤ E)
+    (hd : d.bM ≤ 128) (f : K → Polynomial L) (Γ : Finset K) :
+    (∑ z ∈ Γ, R.movingLoss d (f z) (label z)) ≤
+      Cards.count R.tags Tag.moving * ((d.bM+4)*E) := by
+  refine Ledger.tally Γ (fun z => R.drift d (f z) (label z))
+    (fun i => Tag.moving (R.tags i)) (E := (d.bM+4)*E) ?_
+  intro i
+  split
+  · rename_i hf
+    have hn := (R i).mobile hf
+    have he' := ((A i).move_seed _).trans ((Nat.add_le_add_left hu _).trans he)
+    exact (Polynomial.card_le_natDegree_of_injOn_of_eval_eq_zero
+      (hn.mark_ne hd) label.injective.injOn
+      (fun _ h => (mem_filter.mp h).2.2.2)).trans (mark_degree he' _)
+  · rename_i hf
+    have hz : (Γ.filter fun y => R.drift d (f y) (label y) i) = ∅ :=
+      eq_empty_of_forall_notMem (fun _ h => hf (mem_filter.mp h).2.2.1)
+    rw [hz,card_empty]
+
+theorem excess_rank (R : Cards P A q) (m : Bool) (hi : Irreducible P) (hu : jdeg P ≤ 4)
+    (hv : degreeOf 1 P = 1) (he : degreeOf 3 P + 4 ≤ E) (hh : Exact A P q)
+    (hd : d.bM ≤ 128) (f : K → Polynomial L) (Γ : Finset K) :
+    finrank L (Ledger.Slots Γ (excess R m d f) → L) ≤
+      E * (2 * cnt q 4 * limit m d + Cards.count R.tags Tag.moving * d.bM * (d.bM+4)) := by
+  rw [Ledger.rank]
+  simp only [excess, sum_add_distrib, ← mul_sum]
+  refine (Nat.add_le_add (Nat.mul_le_mul_left _ (fault_sum R hi hu hv he hh f Γ))
+    (Nat.mul_le_mul_left _ (moving_sum R hu he hd f Γ))).trans ?_
+  exact le_of_eq (by ring)
+
+set_option backward.isDefEq.respectTransparency true in
+def sampleMap (U : Submodule L Panel) (f : K → Polynomial L) (z : K) :
+    U →ₗ[L] Polynomial L where
+  toFun Q := sample (f z) (label z) Q.val
+  map_add' Q T := by
+    change sample (f z) (label z) (Q.val + T.val) = _
+    rw [map_add]
+  map_smul' c Q := by
+    change sample (f z) (label z) (c • Q.val) = c • sample (f z) (label z) Q.val
+    rw [MvPolynomial.smul_eq_C_mul, map_mul, sample, insert_C, Polynomial.smul_eq_C_mul]
+
 def fit (R : Cards P A q) (m : Bool) (d : Plan) (S h a u E : ℕ) :=
   Discount.combined P (primary m d R.tags) (fun i => backup d (R.tags i)) q R.second S h a u
-    (Pulse.prices (R.mobile d) d.B d.w S E + ∑ i, Cards.slopeFee d S E (R.tags i))
+    ((Pulse.prices (R.mobile d) d.B d.w S E + ∑ i, Cards.slopeFee d S E (R.tags i)) +
+      E * (2 * cnt q 4 * limit m d + Cards.count R.tags Tag.moving * d.bM * (d.bM+4)))
 theorem train {a : ℕ} {f : K → Polynomial L} (R : Cards P A q)
     {J : Switch} (hJ : Layout J a)
     (hi : Irreducible P) (hu : jdeg P = 4) (hv : degreeOf 1 P = 1)
     (hh : Exact A P q) (hz : Solves f Γ P) (he : degreeOf 3 P + 4 ≤ E)
-    (hs : (d.b₁+2)*E ≤ S)
+    (hs : (d.b₁+2)*E ≤ S) (hd : d.bM ≤ 128)
     (hb : Bounds (primary m d R.tags) P u S h) (hc : fit R m d S h a u E) :
     ∃ Q ∈ box d.B d.w S h, ¬P ∣ Q ∧ trained₄ A q (primary m d R.tags) P Q ∧
       trained₄ R.alt R.second (secondary d R.tags) P Q ∧ residue J P Q d.B u ∧
-      Pulse.trained P Q A f Γ (R.mobile d) ∧ R.inclined d Q f Γ := by
+      Pulse.trained P Q A f Γ (R.mobile d) ∧ R.inclined d Q f Γ ∧
+      ∀ z ∈ Γ, (f z).natDegree ≤ d₀ → sample (f z) (label z) Q ≠ 0 →
+        (sample (f z) (label z) Q).natDegree + excess R m d f z < h := by
   have H := R.sites d hi hu.le hv he hh hz
-  have hh' : finrank L (Pulse.Reports H d.B d.w S × R.Slopes d S h E) ≤
-      Pulse.prices (R.mobile d) d.B d.w S E + ∑ i, Cards.slopeFee d S E (R.tags i) := by
-    rw [finrank_prod]
-    exact Nat.add_le_add (Pulse.rank H d.B d.w S) (R.rank hu.le hv.le he hs h)
+  have hh' : finrank L ((Pulse.Reports H d.B d.w S × R.Slopes d S h E) ×
+      (Ledger.Slots Γ (excess R m d f) → L)) ≤
+      (Pulse.prices (R.mobile d) d.B d.w S E + ∑ i, Cards.slopeFee d S E (R.tags i)) +
+      E * (2 * cnt q 4 * limit m d + Cards.count R.tags Tag.moving * d.bM * (d.bM+4)) := by
+    rw [finrank_prod, finrank_prod]
+    exact Nat.add_le_add
+      (Nat.add_le_add (Pulse.rank H d.B d.w S) (R.rank hu.le hv.le he hs h))
+      (excess_rank R m hi hu.le hv he hh hd f Γ)
+  let F := sampleMap (box d.B d.w S h) f
   obtain ⟨Q,hn,ht,ht',hr,hq⟩ := @Discount.train
-    (Pulse.Reports H d.B d.w S × R.Slopes d S h E) inferInstance inferInstance
-    P (primary m d R.tags) A R.alt q R.second J a u S h
-    (Pulse.prices (R.mobile d) d.B d.w S E + ∑ i, Cards.slopeFee d S E (R.tags i)) (fun i => backup d (R.tags i))
-    hJ hi hu hv hh R.exact hb inferInstance ((Pulse.gate H d.B d.w S h).prod (R.slopeGate d S h E)) hh' hc
-  exact ⟨Q,Q.property,hn,ht,ht',hr,Pulse.gate_zero H (Q := Q) (congrArg Prod.fst hq),
-    R.incline hu.le hv.le he hs hz (U := Q) (congrArg Prod.snd hq)⟩
+    ((Pulse.Reports H d.B d.w S × R.Slopes d S h E) × (Ledger.Slots Γ (excess R m d f) → L))
+    inferInstance inferInstance P (primary m d R.tags) A R.alt q R.second J a u S h
+    ((Pulse.prices (R.mobile d) d.B d.w S E + ∑ i, Cards.slopeFee d S E (R.tags i)) +
+      E * (2 * cnt q 4 * limit m d + Cards.count R.tags Tag.moving * d.bM * (d.bM+4)))
+    (fun i => backup d (R.tags i)) hJ hi hu hv hh R.exact hb inferInstance
+    (((Pulse.gate H d.B d.w S h).prod (R.slopeGate d S h E)).prod
+      (Ledger.gate Γ (excess R m d f) h F)) hh' hc
+  have hpair := congrArg Prod.fst hq
+  refine ⟨Q,Q.property,hn,ht,ht',hr,Pulse.gate_zero H (Q := Q) (congrArg Prod.fst hpair),
+    R.incline hu.le hv.le he hs hz (U := Q) (congrArg Prod.snd hpair), ?_⟩
+  intro z hz' hf hne
+  have hn' : Q.val ≠ 0 := by
+    intro heq
+    apply hn
+    rw [heq]
+    exact dvd_zero _
+  have htop : Pressure.ht Q.val < h := (box_caps Q.property hn').2.2.2
+  have hgate : Ledger.gate Γ (excess R m d f) h F Q = 0 := congrArg Prod.snd hq
+  have hstep := Ledger.degree hgate hz'
+  have heval : F z Q = sample (f z) (label z) Q.val := rfl
+  rw [heval] at hstep
+  exact hstep hne ((sample_degree hf (label z) Q.val).trans_lt htop)
 end Adjust
 end Deck
 end Pressure
@@ -4795,19 +4952,21 @@ theorem zero (R : Cards P (frame r B V F w) q)
     (hm : Pulse.trained P Q (frame r B V F w) (raw f) Γ (R.mobile d))
     (hi' : R.inclined d Q (raw f) Γ)
     (hl : Loan R m (raw f z) (label z))
-    (hs : faults R (raw f z) (label z) ≤ μ)
-    (hd : R.movingLoss d (raw f z) (label z) ≤ ν)
-    (hx : Pressure.ht Q + d.k*Pressure.ht P + limit m d*μ + d.bM*ν < d.m*target + total R m d + u*a) :
+    (hdeg : sample (raw f z) (label z) Q ≠ 0 →
+      (sample (raw f z) (label z) Q).natDegree + excess R m d (raw f) z < h)
+    (hx : h + d.k*Pressure.ht P ≤ d.m*target + total R m d + u*a) :
     sample (raw f z) (label z) Q = 0 := by
   by_contra hn
   have hz := hΓ hy
   have h₀ := residue_dvd hr (bank_transfer hh ho).toBase (bank_fit hh ho hz)
     (bank_coprime hh hz _) hu hq he
   rw [bank_value hh] at h₀
-  have h₁ := floor_degree hg.injective (ho.degree hh hz) hn h₀ (lift_clean (hh.safe z hz))
+  have h₁ := Ledger.floor hg.injective hn h₀ (lift_clean (hh.safe z hz))
     _ (contact R hi hu.le hv hp hy he ht ht' hm hi')
   rw [lift_degree,hh.height z hz] at h₁
-  have h₂ := credit R (hg.hits z hy) hl hs hd
+  have h₂ := credit (d := d) R (hg.hits z hy) hl le_rfl le_rfl
+  have h₃ := hdeg hn
+  unfold excess at h₃
   omega
 theorem reach (R : Cards P (frame r B V F w) q)
     (hh : Input r g t B V F a w) (ho : Output B V F g f w t)
@@ -4817,14 +4976,13 @@ theorem reach (R : Cards P (frame r B V F w) q)
     (he : degreeOf 3 P + 4 ≤ E) (hb : Bounds (primary m d R.tags) P u S h)
     (hs' : (d.b₁+2)*E ≤ S)
     (hl : ∀ z ∈ Γ, Loan R m (raw f z) (label z))
-    (hs : ∀ z ∈ Γ, faults R (raw f z) (label z) ≤ μ)
-    (hd : ∀ z ∈ Γ, R.movingLoss d (raw f z) (label z) ≤ ν)
-    (hx : h + d.k*ht P + limit m d*μ + d.bM*ν ≤ d.m*target + total R m d + u*a)
+    (hd : d.bM ≤ 128)
+    (hx : h + d.k*ht P ≤ d.m*target + total R m d + u*a)
     (hc : fit R m d S h a u E) :
     let n := d.B+3*d.w
     let c := S+d.w*E+n
     10000*Γ.card ≤ 10000*n + 10000*c + 89000*(n-1)*c := by
-  obtain ⟨Q,hQ,hnd,ht,ht',hr,hm,hi'⟩ := train R (layout hh ho) hi hu hv hp hz he hs' hb hc
+  obtain ⟨Q,hQ,hnd,ht,ht',hr,hm,hi',hdeg⟩ := train R (layout hh ho) hi hu hv hp hz he hs' hd hb hc
   have hn : Q ≠ 0 := fun hz => hnd (hz ▸ dvd_zero _)
   obtain ⟨h₀,h₁,h₂,h₃⟩ := box_caps hQ hn
   have he' := (cancel_seed P h₁).trans
@@ -4835,7 +4993,7 @@ theorem reach (R : Cards P (frame r B V F w) q)
   intro z hy
   exact cancel_zero h₁ (hz z hy)
     (zero R hh ho hg hΓ hy hi hu hv hp (hz z hy) h₀ ht ht' hr hm hi' (hl z hy)
-      (hs z hy) (hd z hy) (by omega))
+      (hdeg z hy (ho.degree hh (hΓ hy))) hx)
 end Adjust
 end Deck
 end Pressure
@@ -4864,8 +5022,7 @@ variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {
 variable {f : Decoders} {z : K} {s n o : ℕ}
 variable {m : Bool}
 namespace Adjust
-def outside (d : Plan) (t : I → Tag) (q : I → ℕ) (μ ν : ℕ) :=
-  (2*cnt q 4 + μ)/(μ+1) + (Cards.count t Tag.moving*(d.bM+4)+ν)/(ν+1)
+def outside (d : Plan) (t : I → Tag) (q : I → ℕ) (μ ν : ℕ) : ℕ := 0
 theorem filter_reach (R : Cards P (frame r B V F w) q)
     (hh : Input r g t B V F a w) (ho : Output B V F g f w t)
     (hΓ : Γ ⊆ t) (hg : GridData (frame r B V F w) (raw f) Γ)
@@ -4880,33 +5037,14 @@ theorem filter_reach (R : Cards P (frame r B V F w) q)
     (hd : d.bM ≤ 128)
     (hp' : (10000+89000*(d.B+3*d.w-1))*(s+d.w) + 10000*(outside d R.tags q μ ν+1)
       ≤ 10000*391863) : Γ.card ≤ 391863*E := by
-  let Ω := Γ.filter fun z => ¬ μ < faults R (raw f z) (label z)
-  let Δ := Ω.filter fun z => ¬ ν < R.movingLoss d (raw f z) (label z)
-  have hΩ : Ω ⊆ Γ := filter_subset ..
-  have hΔ : Δ ⊆ Ω := filter_subset ..
-  have hs := hΔ.trans hΩ
-  have h₁ := debit_price (debit R hi hu.le hv he hp (raw f) Γ μ)
-  have hh' := R.mobile_debit hu.le he hd (raw f) Ω ν
-  rw [← mul_assoc] at hh'
-  have h₂ := debit_price hh'
-  have hsize : Γ.card ≤ Δ.card + outside d R.tags q μ ν * E := by
-    have h₃ : (Γ.filter fun z => μ < faults R (raw f z) (label z)).card + Ω.card =
-        Γ.card := card_filter_add_card_filter_not _
-    have h₄ : (Ω.filter fun z => ν < R.movingLoss d (raw f z) (label z)).card + Δ.card =
-        Ω.card := card_filter_add_card_filter_not _
-    unfold outside
-    rw [add_mul]
-    omega
-  have hc' := reach R hh ho (hs.trans hΓ) (hg.mono hs) hi hu hv hp
-    (fun z hz' => hz z (hs hz')) le_rfl hb (Nat.mul_le_mul_right _ hs') (fun z hz' => hl z (hs hz'))
-    (fun z hz' => le_of_not_gt (mem_filter.mp (hΔ hz')).2)
-    (fun z hz' => le_of_not_gt (mem_filter.mp hz').2) hx hc
+  have hx' : h + d.k*ht P ≤ d.m*target + total R m d + u*a := by omega
+  have hc' := reach R hh ho hΓ hg hi hu hv hp hz le_rfl hb (Nat.mul_le_mul_right _ hs')
+    hl hd hx' hc
   have hcost := price (hmin.trans (Nat.le_add_right _ 4)) he
     (show d.B+3*d.w ≤ 448 from hb.size) hp'
   unfold usage at hcost
   rw [add_mul s d.w] at hcost
   dsimp only at hc'
-  clear h₁ h₂ hh'
   omega
 end Adjust
 end Deck
@@ -5145,7 +5283,7 @@ structure Profile where
   once : ℕ
 namespace Profile
 variable (v : Profile)
-def Condition := v.a+1000 ≤ v.b ∧ v.b ≤ v.a+5516 ∧ v.b ≤ 21100 ∧
+def Condition := (v.a+1004 ≤ v.b ∧ 1004 ≤ v.b+v.a) ∧ v.b ≤ v.a+5516 ∧ v.b ≤ 21100 ∧
   v.m + v.low = sites ∧ v.n + v.third = v.m ∧ v.j + v.M + v.R + v.once = v.n ∧
   d₀+3*v.x ≤ v.m+2*v.n+v.j ∧ v.n+3*v.b ≤ v.x ∧
   2*v.m+v.n+3*v.j+6*v.b ≤ 3*d₀+3*v.x ∧ 3*v.m+v.n+4*v.j+8*v.b ≤ 4*d₀+5*v.x ∧
@@ -5160,6 +5298,8 @@ def second := 5*v.m+3*v.n+4*v.j+4*v.b ≤ 8*d₀+5*v.x
 def thirdBound := 3*v.m+2*v.n+2*v.j+2*v.b ≤ 5*d₀+3*v.x
 def charge (p : Round) := v.low*p.bill.low + v.third*p.bill.third + v.M*p.bill.mobile +
     v.once*p.bill.once + v.R*p.bill.twice + v.j*p.bill.fifth
+def penalty (p : Round) :=
+  2*v.n*limit p.boost p.d + v.M*p.d.bM*(p.d.bM+4)
 def credit (p : Round) :=
     v.M*gain p.boost p.d .mobile + v.once*gain p.boost p.d .once +
     v.R*gain p.boost p.d .twice + v.j*p.d.b₅
@@ -5169,14 +5309,12 @@ variable (p : Round) (v : Profile)
 def income := p.d.m*target + v.credit p + p.u*v.a
 def debt := p.d.k*(4*d₀+v.x) + limit p.boost p.d*p.μ + p.d.bM*p.ν
 def balance :=
-    v.charge p + p.bank*v.a + 1000000 + p.s*d₀*p.big + p.primaryRate*p.debt v ≤
+    (v.charge p + v.penalty p) + p.bank*v.a + 1000000 + p.s*d₀*p.big + p.primaryRate*p.debt v ≤
     p.primaryRate*p.income v + (p.s-1)*(d₀*p.small+p.sub*(4*d₀+v.x))
 def floor := d₀*p.d.B+v.x+p.debt v ≤ p.income v
 def ceiling := p.income v ≤ 80000000+p.debt v
-def loss := 2*v.n*(p.ν+1)+v.M*(p.d.bM+4)*(p.μ+1) +
-    2*(p.μ+1)*(p.ν+1) ≤ p.drop*(p.μ+1)*(p.ν+1)
-def Ready := p.balance v ∧ p.floor v ∧ p.loss v ∧ p.ceiling v
-def Failure := ¬p.balance v ∨ ¬p.floor v ∨ ¬p.loss v ∨ ¬p.ceiling v
+def Ready := p.balance v ∧ p.floor v ∧ p.ceiling v
+def Failure := ¬p.balance v ∨ ¬p.floor v ∨ ¬p.ceiling v
 theorem failure (h : ¬p.Ready v) : p.Failure v := by
   unfold Failure
   unfold Ready at h
@@ -5355,7 +5493,7 @@ theorem ceiling : ht C₀.P-4*d₀ ≤ 243346 := by
 theorem condition : (C₀.facts R).Condition := by
   obtain ⟨h₁,h₂,h₃⟩ := totals (a := a) R B.natDegree
   simp only [Profile.Condition,facts,profile] at h₁ h₂ h₃ ⊢
-  refine ⟨by have := h.lower; omega,h.upper,h.cap,h₁,h₂,h₃,?_,C₀.triple_height,C₀.moment_paid,C₀.flow_paid,
+  refine ⟨by have := h.lower; omega,by have := h.upper; omega,h.cap,h₁,h₂,h₃,?_,C₀.triple_height,C₀.moment_paid,C₀.flow_paid,
     C₀.cost.le,?_,?_,C₀.high.le,C₀.height.le⟩
   · have := C₀.ordered
     omega

@@ -1,14 +1,245 @@
+-- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import ProximityPrize.SubmissionLower.ScalarSection
-
+import ProximityPrize.SubmissionLower.BevelSpan
+import ProximityPrize.SubmissionLower.HingeStack
+import ProximityPrize.SubmissionLower.BevelRank
+import ProximityPrize.SubmissionLower.Scalar033
 set_option linter.all false
 set_option Elab.async false
-
--- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
-
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 18000
+set_option maxHeartbeats 9000000
+set_option maxRecDepth 32000
+
+
+open Aster71
+
+section
+
+noncomputable section
+namespace Scalar7109.Biv
+open Aster71.Biv
+open Finset
+open scoped Classical
+variable {a b c d e f g h i j l m n p q r s t u v w : ℕ}
+
+theorem trunc_columns (hd : 0<d) (a w n : ℕ) :
+    Contact.columns a w w d n=Contact.columns (min a (n/d)) w w d n := by
+  unfold Contact.columns
+  symm
+  refine sum_subset ?_ ?_
+  · intro x hx
+    obtain ⟨h₁,h₂⟩ := Contact.entry.mp hx
+    exact Contact.entry.mpr ⟨h₁.trans (min_le_left _ _),h₂⟩
+  intro x hx he
+  obtain ⟨h₁,h₂⟩ := Contact.entry.mp hx
+  apply Nat.sub_eq_zero_of_le
+  by_contra! h
+  apply he
+  exact Contact.entry.mpr ⟨le_min h₁ ((Nat.le_div_iff_mul_le hd).mpr (by
+    rw [mul_comm];exact h.le)),h₂⟩
+
+def columnsFast (a w d n : ℕ) :=
+  let k := min a (n/d)
+  n*massFast k w-d*degFast k w
+
+theorem columns_fast (hd : 0<d) (ha : w≤a) (hw : d*w≤n) :
+    Contact.columns a w w d n=columnsFast a w d n := by
+  have hh := (Nat.le_div_iff_mul_le hd).mpr (show w*d≤n by rw [mul_comm];exact hw)
+  rw [trunc_columns hd,linear_fast (le_min ha hh)
+    (show d*min a (n/d)≤n from (Nat.mul_le_mul_left d (min_le_right _ _)).trans
+      (Nat.mul_div_le n d))]
+  rfl
+
+theorem sources : Contact.TwoSurpluses := by
+  constructor
+  · rewrite [primary_cost,linear_fast (by decide) (by decide)]
+    decide +kernel
+  rewrite [cost_fast (by decide : 63000 ≤ 148213) 110060,
+    linear_fast (a:=148213) (w:=20813) (by decide) (by decide),
+    linear_fast (a:=146311) (w:=18851) (by decide) (by decide),
+    linear_fast (a:=144293) (w:=16757) (by decide) (by decide),
+    linear_fast (a:=142131) (w:=14495) (by decide) (by decide),
+    linear_fast (a:=139780) (w:=12003) (by decide) (by decide),
+    linear_fast (a:=137166) (w:=9164) (by decide) (by decide),
+    linear_fast (a:=134148) (w:=5673) (by decide) (by decide),
+    linear_fast (a:=146311) (w:=20813) (by decide) (by decide),
+    linear_fast (a:=144293) (w:=18851) (by decide) (by decide),
+    linear_fast (a:=142131) (w:=16757) (by decide) (by decide),
+    linear_fast (a:=139780) (w:=14495) (by decide) (by decide),
+    linear_fast (a:=137166) (w:=12003) (by decide) (by decide),
+    linear_fast (a:=134148) (w:=9164) (by decide) (by decide),
+    linear_fast (a:=130356) (w:=5673) (by decide) (by decide),
+    linear_fast (a:=148213) (w:=63000) (by decide) (by decide)]
+  decide +kernel
+
+end Scalar7109.Biv
+end
+end
+
+section
+noncomputable section
+namespace Aster71.Bevel.Flat
+open Aster71.Bevel Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ L : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+variable {Y₀ : ℕ}
+
+structure Plain (a w z p Y₀ m : ℕ) : Prop extends Fit a w z p Y₀ where
+  third_full : w ≤ z
+  pair_full : w ≤ p
+  bound : 3*m+5*Y₀ ≤ 3*a+w
+
+/-- Truncation only has to bound the effective gain, up to the remaining demand. -/
+theorem edge_plain {A B C D T P W Z₀ J : ℕ}
+    (hJ : J=C+2*D) (hS : B+2*C+3*D+s=W)
+    (hA : T = min A s)
+    (hw : 0 < m → 3*(m+s)+8*J ≤ 4*W)
+    (hp : W ≤ P) (hz : W ≤ Z₀) :
+    m-Tickets.pairedGain A B C s (Z₀-D) (P-(C+D)) = m-edge T (Z₀-D) := by
+  rcases Nat.eq_zero_or_pos m with he|he
+  · simp [he]
+  let U := min m (edge T (Z₀-D))
+  have h₁ : U ≤ m := min_le_left ..
+  have h₂ : U ≤ 3*T := (min_le_right ..).trans (min_le_left ..)
+  have h₃ := hw he
+  have h₄ : U ≤ Tickets.pairedGain A B C s (Z₀-D) (P-(C+D)) := by
+    have h₀ : U+2*J ≤ W := by omega
+    unfold Tickets.pairedGain Tickets.gain Tickets.limit
+    dsimp only
+    repeat' first | apply le_min | rw [Nat.le_div_iff_mul_le (by decide)]
+    all_goals omega
+  have h₅ : Tickets.pairedGain A B C s (Z₀-D) (P-(C+D)) ≤ edge T (Z₀-D) := by
+    let e := min (Z₀-D) (P-(C+D))
+    have he : Tickets.pairedGain A B C s (Z₀-D) (P-(C+D)) ≤ Tickets.gain A B C s e := min_le_left ..
+    have ht : Tickets.gain A B C s e ≤ edge T e := by
+      rw [hA]
+      rcases le_total A s with h|h
+      · rw [min_eq_left h]
+        exact min_le_left ..
+      rw [min_eq_right h]
+      exact (min_le_right ..).trans ((min_le_left ..).trans (min_le_left ..))
+    refine (he.trans ht).trans ?_
+    exact min_le_min le_rfl (Nat.add_le_add_left (min_le_left ..) _)
+  unfold U at h₄
+  omega
+
+theorem wide_split (hn : h+3*q ≤ 3*n) (e : ℕ) :
+    (∑ s ∈ range n,(h-level e s)) =
+      (∑ s ∈ range n,spent e q h s) + rowGain e h q := by
+  have ha := row_split (show h ≤ n+h by omega) (show q ≤ n+h by omega) e
+  rw [sum_range_add,sum_range_add] at ha
+  have hl : (∑ s ∈ range h, (h-level e (n+s))) = 0 := by
+    refine sum_eq_zero fun s _ => ?_
+    unfold level;omega
+  have hr : (∑ s ∈ range h,spent e q h (n+s)) = 0 := by
+    refine sum_eq_zero fun s _ => ?_
+    unfold spent level
+    split <;> omega
+  rwa [hl,hr,add_zero,add_zero] at ha
+
+theorem on_row (h : Plain a w z p Y₀ m) (hi : i < Y₀) (hj : j < Y₀-i)
+    (hd : d < j/2+1) (hs : s < w+d-2*j+1)
+    (ht : t ≤ a-w-i+s+j)
+    (ht' : min (a-w-i+s+j-t) s = q) :
+    Tickets.Joint.fee w z p (m-t) (a-w-i+s+j-t) (w+d-2*j-s) (j-2*d) d =
+      height a w i j m - (s+edge q (z-d)) := by
+  have ha := h.tall
+  have hw := h.narrow
+  have h₀ := h.bound
+  have h₁ := h.pair_full
+  have h₂ := h.third_full
+  have hm : w+d-2*j-s+2*(j-2*d)+3*d+s=w := by omega
+  have hs' : w-(w+d-2*j-s+2*(j-2*d)+3*d)=s := by omega
+  rw [Tickets.Joint.fee,Tickets.Joint.saved,hs',←Nat.sub_sub]
+  rw [edge_plain (W:=w) (P:=p) (Z₀:=z) (J:=j) (by omega) hm ht'.symm
+    (by omega) h₁ h₂]
+  unfold height
+  omega
+
+theorem release_eq (h : Plain a w z p Y₀ m) (hi : i < Y₀) (hj : j < Y₀-i)
+    (hd : d < j/2+1) (hs : s < w+d-2*j+1) :
+    Hinge.charge w z p m (point a w i j d s) = height a w i j m - ridge (z-d) s := by
+  have hh := on_row h hi hj hd hs (t:=0) (q:=s) (by omega) (by omega)
+  simp only [Nat.sub_zero] at hh
+  exact hh
+
+theorem take_eq (h : Plain a w z p Y₀ m) (hi : i < Y₀) (hj : j < Y₀-i)
+    (hd : d < j/2+1) (hs : s < w+d-2*j+1) :
+    paid a w z p Y₀ m (point a w i j d s) =
+      if Y₀-i-j ≤ s then height a w i j m - ((Y₀-i-j)+ridge (z-d) (s-(Y₀-i-j))) else 0 := by
+  have ha := h.tall
+  have hw := h.narrow
+  simp only [paid,kept_iff h.toFit hi hj hd hs]
+  split
+  next hv =>
+    have hdg := (info h.toFit hi hj hd hs).1
+    let r := offset (a+w-Y₀) (a-i)
+    have hr : a-w-i+s+j-r=s-(Y₀-i-j) := by unfold r offset;omega
+    rw [charge,hdg]
+    have hh := on_row h hi hj hd hs (t:=r) (q:=s-(Y₀-i-j)) (by unfold r offset;omega)
+      (by omega)
+    unfold ridge
+    rw [←add_assoc,Nat.add_sub_of_le hv]
+    exact hh
+  rfl
+
+theorem point_sum (h : Plain a w z p Y₀ m) (hi : i < Y₀) (hj : j < Y₀-i)
+    (hd : d < j/2+1) :
+    (∑ s ∈ range (w+d-2*j+1), Hinge.charge w z p m (point a w i j d s)) =
+      (∑ s ∈ range (w+d-2*j+1), paid a w z p Y₀ m (point a w i j d s)) +
+        rowGain (z-d) (height a w i j m) (Y₀-i-j) := by
+  have hh := h.bound
+  have hw := h.narrow
+  have he := wide_split (n:=w+d-2*j+1) (h:=height a w i j m) (q:=Y₀-i-j)
+    (by unfold height;omega) (z-d)
+  refine (sum_congr rfl fun s hs => release_eq h hi hj hd (mem_range.mp hs)).trans
+    (he.trans (congrArg (fun n => n+rowGain (z-d) (height a w i j m) (Y₀-i-j)) ?_))
+  exact sum_congr rfl fun s hs => (take_eq h hi hj hd (mem_range.mp hs)).symm
+
+theorem displayed (h : Plain a w z p Y₀ m) :
+    (∑ x ∈ (board w Y₀).image (display a w), Hinge.charge w z p m x) =
+      (∑ x ∈ (board w Y₀).image (display a w), paid a w z p Y₀ m x) +
+      savings a w z Y₀ m := by
+  rw [sum_image (display_inj h.toFit),sum_image (display_inj h.toFit)]
+  unfold board savings
+  simp only [sum_sigma,display]
+  rw [←sum_add_distrib]
+  refine sum_congr rfl fun i hi => ?_
+  rw [←sum_add_distrib]
+  refine sum_congr rfl fun j hj => ?_
+  rw [←sum_add_distrib]
+  exact sum_congr rfl fun d hd => point_sum h (mem_range.mp hi) (mem_range.mp hj) (mem_range.mp hd)
+
+/-- Identity for the full top-degree correction. The two sides use the same
+basis outside the listed rows. -/
+theorem charge_sum (h : Plain a w z p Y₀ m) :
+    (∑ x ∈ Hinge.pool a w z p,Hinge.charge w z p m x) =
+      bill a w z p (a+w-Y₀) m + savings a w z Y₀ m := by
+  have hs : tiles a w z p (a+w-Y₀) ⊆ Hinge.pool a w z p := by
+    rw [tiles];exact filter_subset _ _
+  have hp : ∑ x ∈ Hinge.pool a w z p,paid a w z p Y₀ m x = bill a w z p (a+w-Y₀) m := by
+    rw [←sum_subset hs (f:=paid a w z p Y₀ m) (fun x _ hx => by rw [paid,if_neg hx])]
+    exact sum_congr rfl fun x hx => by rw [paid,if_pos hx]
+  have hv := board_inside h.toFit
+  rw [←hp,←sum_sdiff hv,←sum_sdiff hv (f:=paid a w z p Y₀ m),displayed h,add_assoc]
+  exact congrArg (fun n => n+_) (sum_congr rfl fun x hx => off_board h.toFit
+    (mem_sdiff.mp hx).1 (mem_sdiff.mp hx).2)
+
+end Aster71.Bevel.Flat
+end
+end
+
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 18000
 open Aster71
@@ -275,7 +506,7 @@ variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 structure Source (ρ : K →+* k) (fam : Family) (R : Form k) (E : Type)
     [Field E] [Algebra (Polynomial k) E] : Prop where
   seed : Seed fam (fieldJet E ρ fam) R
-  fits : accepts (grid ρ) (word ρ fam) 70 R
+  fits : accepts (grid ρ) (word ρ fam) 72 R
   table : Nonempty (Concrete k fam (fieldJet E ρ fam))
 
 end Scalar7109.Contact
@@ -364,13 +595,13 @@ variable {ι : Type} {pin msg : ι → k}
 
 variable [CharP k 2130706433]
 
-theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178324 ≤ altitude d H)
-    (hf : F ≠ 0) (ha : altitude d F < m*178324) (hp : accepts pin msg m F)
+theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178315 ≤ altitude d H)
+    (hf : F ≠ 0) (ha : altitude d F < m*178315) (hp : accepts pin msg m F)
     (hb : F ∈ box k a w w) :
-    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178324 ∧ accepts pin msg n G := by
+    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178315 ∧ accepts pin msg n G := by
   suffices ∀ q,∀ F ∈ box k a w w,F.totalDegree < q → F ≠ 0 →
-      ∀ m,altitude d F < m*178324 → accepts pin msg m F →
-      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178324 ∧ accepts pin msg n G from
+      ∀ m,altitude d F < m*178315 → accepts pin msg m F →
+      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178315 ∧ accepts pin msg n G from
     this (F.totalDegree+1) F hb (Nat.lt_succ_self _) hf m ha hp
   intro q
   induction q with
@@ -433,7 +664,7 @@ def Fits (fam : Family) (d : ℕ) :=
   ∀ z ∈ fam.labels,(fam.g z).natDegree ≤ d
 
 theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
-    ∃ s : Finset I,s.card=178324 ∧
+    ∃ s : Finset I,s.card=178315 ∧
       ∀ i ∈ s,((fam.g z).map ρ).eval (grid ρ i) = word ρ fam i := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine ⟨s,hc,fun i hi => ?_⟩
@@ -441,10 +672,10 @@ theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
   rfl
 
 theorem tall_cost (h : Rich fam jets R H n) (g : Source ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178324 ≤ altitude d H)
+    (hh : (H.totalDegree+Raw.index H)*178315 ≤ altitude d H)
     (hd : d ≤ 131071) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
-      (94+H.totalDegree) (39+Raw.index H) := by
+      (97+H.totalDegree) (39+Raw.index H) := by
   obtain ⟨G,hb,hn,t,hg,ha⟩ := remove_tall h.toAtom hh g.seed.ne
     ((altitude_mono hd R).trans_lt g.seed.height) g.fits
     (full_box.mpr ⟨g.seed.degree,g.seed.order⟩)
@@ -513,14 +744,14 @@ local notation "jets" => fieldJet E ρ fam
 open Tests
 
 structure GridCertificate (d b u n : ℕ) : Prop where
-  tall : Below b u (94+b) (39+u) n
-  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178324 →
+  tall : Below b u (97+b) (39+u) n
+  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178315 →
     ∃ a w m e δ,Meter b u a w m e δ ∧ Gain d L b u a w m e δ ∧ Below b u (a+b) (w+u) n
 
 theorem grid_reject (g : Source ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
     (hd : d ≤ 131071) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178324 ≤ altitude d H
+  by_cases he : (H.totalDegree+Raw.index H)*178315 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   obtain ⟨a,w,m,e,δ,hm,hg,hc⟩ :=
     hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)
