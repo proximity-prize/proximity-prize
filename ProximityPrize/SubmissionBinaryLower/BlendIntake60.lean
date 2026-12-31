@@ -314,9 +314,9 @@ local notation "μ" => mapRingHom ι
 variable {U U₀:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss ℓ:ℕ}
 variable (a:udI D U P S r t u g ix loss)
 /-- The agreement gap bounds the fee on the actual set of agreements. -/
-theorem uAz5 (D:ubN) (A:Finset I) (many:1476580≤ A.card)
- (cap:∀i,D.k i≤3) (gap:udD.G_val D.W_F D.k A<85001) :
- 4*1476580+cost D≤(∑i∈A,uma D i)+320440+D.n3:=by
+theorem uAz5 (D:ubN) (A:Finset I) (many:1476501≤ A.card)
+ (cap:∀i,D.k i≤3) (gap:udD.G_val D.W_F D.k A<86001) :
+ 4*1476501+cost D≤(∑i∈A,uma D i)+321203+D.n3:=by
  have each (i:I) (hi:i∈A):
    1+(if D.k i=1 then 1 else 0)+3*(if D.k i=2 then 1 else 0)+
     5*(if 3≤D.k i then 1 else 0) ≤ uma D i+(if 3≤D.k i then 1 else 0)+(if D.k i=0 then 1 else 0):=by
@@ -339,19 +339,19 @@ theorem uAz5 (D:ubN) (A:Finset I) (many:1476580≤ A.card)
 
 /-- A contact of order five pays one more unit on every marked
 triple site. The remaining gap charge counts each such site once. -/
-noncomputable def fee78 (D:ubN):ℕ := 320440+D.n3
-theorem fee78_le (D:ubN):(fee78 D:ℤ)=320440+(D.n3:ℤ):=by
+noncomputable def fee78 (D:ubN):ℕ := 321203+D.n3
+theorem fee78_le (D:ubN):(fee78 D:ℤ)=321203+(D.n3:ℤ):=by
  simp [fee78]
 
-theorem direct78 (D:ubN) (A:Finset I) (many:1476580≤A.card)
- (cap:∀i,D.k i≤3) (gap:udD.G_val D.W_F D.k A<85001):
- 4*1476580+cost D≤(∑i∈A,uma D i)+fee78 D:=by
+theorem direct78 (D:ubN) (A:Finset I) (many:1476501≤A.card)
+ (cap:∀i,D.k i≤3) (gap:udD.G_val D.W_F D.k A<86001):
+ 4*1476501+cost D≤(∑i∈A,uma D i)+fee78 D:=by
  simpa only [fee78, Nat.add_assoc] using uAz5 D A many cap gap
 
 include a in
 theorem uCPE {j:K} (hj:j∈U) (δ:ℕ) {credit fee:ℕ}
- (many:4*1476580+credit≤(∑i∈uff D (P j) (S j*t) t,uma D i)+4*(ℓ+ucL D t)+fee):
- 2*(4*1048575+cost D)+4*1476580+credit+8*(S j*t).natDegree+2*δ ≤
+ (many:4*1476501+credit≤(∑i∈uff D (P j) (S j*t) t,uma D i)+4*(ℓ+ucL D t)+fee):
+ 2*(4*1048575+cost D)+4*1476501+credit+8*(S j*t).natDegree+2*δ ≤
     uAA2 D (4*1048575+cost D+δ) (udI.unJ D r t) (P j) (S j*t)+
     2*(4*r.natDegree+u.natDegree+5*t.natDegree)+4*(ℓ+ucL D t)+fee:=by
  let W:=udI.unJ D r t
@@ -372,8 +372,8 @@ theorem uCPE {j:K} (hj:j∈U) (δ:ℕ) {credit fee:ℕ}
   rw[←Finset.sum_image x_inj.injOn]
   exact Finset.sum_le_sum_of_subset inc
  have p₁:=Finset.sum_le_sum p
- change 4*1476580+credit≤(∑i∈F,uma D i)+4*(ℓ+ucL D t)+fee at many
- have pay:4*1476580+credit≤(∑v∈W,B v)+4*(ℓ+ucL D t)+fee:=by omega
+ change 4*1476501+credit≤(∑i∈F,uma D i)+4*(ℓ+ucL D t)+fee at many
+ have pay:4*1476501+credit≤(∑v∈W,B v)+4*(ℓ+ucL D t)+fee:=by omega
  have deg:=natDegree_le_of_dvd a.gt a.tn
  have db:(∑v∈W,r51 D (P j) (S j*t) v)+(4*r.natDegree+u.natDegree+4*t.natDegree+g.natDegree)=
     (liftH D (P j) (S j*t)).natDegree:=a.uBOb hj

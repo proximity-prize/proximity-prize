@@ -3,10 +3,10 @@ import ProximityPrize.SubmissionBinaryLower.F3Parity73
 import ProximityPrize.SubmissionBinaryLower.F3Contact73
 set_option Elab.async false
 set_option linter.all false
-private def _x0 (a s d:Nat):Nat:=Nat.xor a (Nat.shiftLeft d s)
-private def _x2 (a s1 d1 s2 d2:Nat):Nat:=Nat.xor (Nat.xor a (Nat.shiftLeft d1 s1)) (Nat.shiftLeft d2 s2)
-private def _xL (a k s d:Nat):Nat:=Nat.xor (Nat.shiftLeft a k) (Nat.shiftLeft d s)
-private def _xR (a k s d:Nat):Nat:=Nat.xor (Nat.shiftRight a k) (Nat.shiftLeft d s)
+private def _x0(a s d:Nat):Nat:=Nat.xor a (Nat.shiftLeft d s)
+private def _x2(a s1 d1 s2 d2:Nat):Nat:=Nat.xor (Nat.xor a (Nat.shiftLeft d1 s1)) (Nat.shiftLeft d2 s2)
+private def _xL(a k s d:Nat):Nat:=Nat.xor (Nat.shiftLeft a k) (Nat.shiftLeft d s)
+private def _xR(a k s d:Nat):Nat:=Nat.xor (Nat.shiftRight a k) (Nat.shiftLeft d s)
 private def _h0:=0xad70bf7d0096f002712f83d700be7e2f9fda8ebd138086b301d1d7ae37f06f1be7e01fef9ff999a08ae17ddfe7a087df3f02cf
 private def _h1:=0xbb85d7e20153871a25e1aefc3ac181ac1e5ac18f583ebac1849c32a57fdc9c31aa61dc4fd9d603be12b86e17021f67ad834f
 private def _h2:=0x2ee17052bfe9f10095c2f87f4707f4701fa3e2fd1c3fd1f97f474dc83ee1ffb578e95ff3a70e7ae17dae73ab1d7b069f
@@ -115,7 +115,6 @@ private abbrev JAU:=(jI 1160 0x180e77e5ba01ff)
 set_option maxRecDepth 22000
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsZhPayFst73
-
 section ProofsHPayYes73
 set_option maxHeartbeats 18500000
 set_option maxRecDepth 6500

@@ -44,9 +44,9 @@ noncomputable def atIndex (g : Store) (i : Nat) : Channels :=
 noncomputable def pay (g : Store) (d b : Nat) : Nat → Nat → Nat → Channels :=
  Nat.rec (motive := fun _ => Nat → Nat → Channels) (fun _ _ => Channels.zero)
   (fun _ rest pos k =>
-   let atRow := Nat.add pos (Nat.mod k (Nat.shiftLeft 1 d))
+   let h4 := Nat.add pos (Nat.mod k (Nat.shiftLeft 1 d))
    let w := Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d
-   accu w (atIndex g atRow) (rest (Nat.succ atRow) (Nat.shiftRight k b)))
+   accu w (atIndex g h4) (rest (Nat.succ h4) (Nat.shiftRight k b)))
 
 inductive Tree where
  | s (d b n k : Nat)
@@ -140,7 +140,7 @@ abbrev b16 {α : Type} (i : Nat) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 
 private def fc {α : Type} (x : Nat) (f : Nat → α) : α :=
   @Nat.rec (fun _ => α) (f 0) (fun m _ => f (Nat.succ m)) x
 
-private def fc3 {α : Type} (x y z : Nat) (f : Nat → Nat → Nat → α) : α :=
+private def h0 {α : Type} (x y z : Nat) (f : Nat → Nat → Nat → α) : α :=
   fc x fun x' => fc y fun y' => fc z fun z' => f x' y' z'
 
 def B32 : Nat := 4294967296
@@ -242,28 +242,28 @@ def overNat32 (p neg r : Nat) : Bool :=
 
 def extractTag32 (neg : Bool) (u v : Nat) : Nat :=
   let sh := Nat.mul 32 (Nat.add v 1)
-  let borrow := Nat.land (Nat.shiftRight u (Nat.sub sh 1)) 1
-  let d := Nat.add (Nat.land (Nat.shiftRight u sh) M32) borrow
+  let h6 := Nat.land (Nat.shiftRight u (Nat.sub sh 1)) 1
+  let d := Nat.add (Nat.land (Nat.shiftRight u sh) M32) h6
   @Bool.casesOn (fun _ => Nat) (Nat.beq d B32)
     (@Bool.casesOn (fun _ => Nat) (Nat.blt d H32)
       (Nat.add (Nat.shiftLeft (Nat.sub B32 d) 1) (@Bool.casesOn (fun _ => Nat) neg 1 0))
       (Nat.add (Nat.shiftLeft d 1) (@Bool.casesOn (fun _ => Nat) neg 0 1)))
     0
 
-def peelFast32 (p neg v rSign rmg : Nat) (rn : Bool) (rm : Nat) : Nat :=
-  let accNeg := Nat.blt p neg
-  let accU := @Bool.casesOn (fun _ => Nat) accNeg (Nat.sub p neg) (Nat.sub neg p)
-  let ta := extractTag32 accNeg accU v
+def peelFast32 (p neg v j4 rmg : Nat) (rn : Bool) (rm : Nat) : Nat :=
+  let j8 := Nat.blt p neg
+  let H3 := @Bool.casesOn (fun _ => Nat) j8 (Nat.sub p neg) (Nat.sub neg p)
+  let ta := extractTag32 j8 H3 v
   @Bool.casesOn (fun _ => Nat) (Nat.beq rmg 1)
     (@Bool.casesOn (fun _ => Nat) (Nat.beq rmg 0)
-      (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land ta 1) rSign)
+      (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land ta 1) j4)
         (Nat.div (Nat.shiftRight ta 1) rmg) 0)
       (let tr := extractTag32 rn rm v
        let rm2 := Nat.shiftRight tr 1
        @Bool.casesOn (fun _ => Nat) (Nat.beq rm2 0)
          (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land ta 1) (Nat.land tr 1))
            (Nat.div (Nat.shiftRight ta 1) rm2) 0) 0))
-    (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land ta 1) rSign)
+    (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land ta 1) j4)
       (Nat.shiftRight ta 1) 0)
 
 def execSym (cur : RArray EncF) (gRule gTerm nRules : Nat) :
@@ -275,13 +275,13 @@ def execSym (cur : RArray EncF) (gRule gTerm nRules : Nat) :
         (let tv := Nat.land (Nat.shiftRight gTerm (Nat.mul (Nat.sub sid nRules) 21)) 2097151
          let idx := Nat.land tv 511
          let v := Nat.land (Nat.shiftRight tv 9) 63
-         let rSign := Nat.land (Nat.shiftRight tv 15) 1
+         let j4 := Nat.land (Nat.shiftRight tv 15) 1
          let rmg := Nat.shiftRight tv 16
          @NCode.casesOn (fun _ => Bool) (projEnc (rget cur idx)) fun vn vm vr =>
-           let a := peelFast32 p neg v rSign rmg vn vm
+           let a := peelFast32 p neg v j4 rmg vn vm
            @Bool.casesOn (fun _ => Bool) vn
-             (fc3 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)) cont)
-             (fc3 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)) cont))
+             (h0 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)) cont)
+             (h0 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)) cont))
         (let pr := Nat.land (Nat.shiftRight gRule (Nat.mul sid 24)) 16777215
          ih (Nat.land pr 4095) p neg r fun p1 n1 r1 =>
          ih (Nat.shiftRight pr 12) p1 n1 r1 cont))
@@ -320,8 +320,8 @@ def runSeeds (cur : RArray EncF) (gRule gTerm nRules np : Nat) :
       readW (Nat.shiftRight u 9) fun w u' =>
       @NCode.casesOn (fun _ => Bool) (projEnc (rget cur idx)) fun vn vm vr =>
         @Bool.casesOn (fun _ => Bool) vn
-          (fc3 (Nat.add p (Nat.mul w vm)) neg (Nat.add r (Nat.mul w vr)) fun p' n' r' => ih p' n' r' u' cont)
-          (fc3 p (Nat.add neg (Nat.mul w vm)) (Nat.add r (Nat.mul w vr)) fun p' n' r' => ih p' n' r' u' cont))
+          (h0 (Nat.add p (Nat.mul w vm)) neg (Nat.add r (Nat.mul w vr)) fun p' n' r' => ih p' n' r' u' cont)
+          (h0 p (Nat.add neg (Nat.mul w vm)) (Nat.add r (Nat.mul w vr)) fun p' n' r' => ih p' n' r' u' cont))
 
 def evalLeaf (cur : RArray EncF) (gRule gTerm nRules u : Nat) (cont : Nat → Bool) : Bool :=
   runSeeds cur gRule gTerm nRules (Nat.land (Nat.shiftRight u 4) 63) (Nat.land u 15) 0 0 0 (Nat.shiftRight u 10) cont
@@ -354,27 +354,27 @@ def validRTree (gRule gTerm nRules : Nat) (zLD : RArray Nat) : RTree → RArray 
 
 section Sound
 
-private theorem fc_eq {α : Type} (x : Nat) (f : Nat → α) : fc x f = f x := by cases x <;> rfl
-private theorem fc3_eq {α : Type} (x y z : Nat) (f : Nat → Nat → Nat → α) : fc3 x y z f = f x y z := by
-  simp only [fc3, fc_eq]
-private theorem nat_add_eq (a b : Nat) : Nat.add a b = a + b := rfl
-private theorem nat_mul_eq (a b : Nat) : Nat.mul a b = a * b := rfl
-private theorem nat_sub_eq (a b : Nat) : Nat.sub a b = a - b := rfl
-private theorem shift1_eq (k : Nat) : Nat.shiftLeft 1 k = 2 ^ k := by
+private theorem h9 {α : Type} (x : Nat) (f : Nat → α) : fc x f = f x := by cases x <;> rfl
+private theorem j5 {α : Type} (x y z : Nat) (f : Nat → Nat → Nat → α) : h0 x y z f = f x y z := by
+  simp only [h0, h9]
+private theorem y8 (a b : Nat) : Nat.add a b = a + b := rfl
+private theorem z5 (a b : Nat) : Nat.mul a b = a * b := rfl
+private theorem p9 (a b : Nat) : Nat.sub a b = a - b := rfl
+private theorem j7 (k : Nat) : Nat.shiftLeft 1 k = 2 ^ k := by
   change 1 <<< k = 2 ^ k; rw [Nat.shiftLeft_eq, one_mul]
 
-private def addL : List Int → List Int → List Int
+private def z1 : List Int → List Int → List Int
   | [], ys => ys
   | x :: xs, [] => x :: xs
-  | x :: xs, y :: ys => (x + y) :: addL xs ys
+  | x :: xs, y :: ys => (x + y) :: z1 xs ys
 
-private def scaleL (c : Int) : List Int → List Int
+private def y2 (c : Int) : List Int → List Int
   | [] => []
-  | x :: xs => c * x :: scaleL c xs
+  | x :: xs => c * x :: y2 c xs
 
-private def unitL : Nat → List Int
+private def w5 : Nat → List Int
   | 0 => [1]
-  | n + 1 => 0 :: unitL n
+  | n + 1 => 0 :: w5 n
 
 private def dotV (ctx : Context) (i : Nat) : List Int → Int
   | [] => 0
@@ -392,119 +392,119 @@ private def sumAbs : List Int → Nat
   | [] => 0
   | c :: cs => c.natAbs + sumAbs cs
 
-private theorem dotV_addL (ctx : Context) : ∀ (i : Nat) (f g : List Int),
-    dotV ctx i (addL f g) = dotV ctx i f + dotV ctx i g
-  | _, [], g => by simp [addL, dotV]
-  | _, x :: f, [] => by simp [addL, dotV]
-  | i, x :: f, y :: g => by simp only [addL, dotV, dotV_addL ctx (i + 1) f g]; ring
+private theorem j3 (ctx : Context) : ∀ (i : Nat) (f g : List Int),
+    dotV ctx i (z1 f g) = dotV ctx i f + dotV ctx i g
+  | _, [], g => by simp [z1, dotV]
+  | _, x :: f, [] => by simp [z1, dotV]
+  | i, x :: f, y :: g => by simp only [z1, dotV, j3 ctx (i + 1) f g]; ring
 
-private theorem dotI_addL (ctx : Context) : ∀ (f g : List Int),
-    dotI ctx (addL f g) = dotI ctx f + dotI ctx g
-  | [], g => by simp [addL, dotI]
-  | x :: f, [] => by simp [addL, dotI]
-  | x :: f, y :: g => by simp only [addL, dotI, dotV_addL]; ring
+private theorem z0 (ctx : Context) : ∀ (f g : List Int),
+    dotI ctx (z1 f g) = dotI ctx f + dotI ctx g
+  | [], g => by simp [z1, dotI]
+  | x :: f, [] => by simp [z1, dotI]
+  | x :: f, y :: g => by simp only [z1, dotI, j3]; ring
 
-private theorem dotV_scaleL (ctx : Context) (c : Int) : ∀ (i : Nat) (f : List Int),
-    dotV ctx i (scaleL c f) = c * dotV ctx i f
-  | _, [] => by simp [scaleL, dotV]
-  | i, x :: f => by simp only [scaleL, dotV, dotV_scaleL ctx c (i + 1) f]; ring
+private theorem p3 (ctx : Context) (c : Int) : ∀ (i : Nat) (f : List Int),
+    dotV ctx i (y2 c f) = c * dotV ctx i f
+  | _, [] => by simp [y2, dotV]
+  | i, x :: f => by simp only [y2, dotV, p3 ctx c (i + 1) f]; ring
 
-private theorem dotI_scaleL (ctx : Context) (c : Int) : ∀ (f : List Int),
-    dotI ctx (scaleL c f) = c * dotI ctx f
-  | [] => by simp [scaleL, dotI]
-  | x :: f => by simp only [scaleL, dotI, dotV_scaleL]; ring
+private theorem y9 (ctx : Context) (c : Int) : ∀ (f : List Int),
+    dotI ctx (y2 c f) = c * dotI ctx f
+  | [] => by simp [y2, dotI]
+  | x :: f => by simp only [y2, dotI, p3]; ring
 
-private theorem evalB_addL (B : Int) : ∀ (f g : List Int),
-    evalB B (addL f g) = evalB B f + evalB B g
-  | [], g => by simp [addL, evalB]
-  | x :: f, [] => by simp [addL, evalB]
-  | x :: f, y :: g => by simp only [evalB, addL, evalB_addL B f g]; ring
+private theorem y7 (B : Int) : ∀ (f g : List Int),
+    evalB B (z1 f g) = evalB B f + evalB B g
+  | [], g => by simp [z1, evalB]
+  | x :: f, [] => by simp [z1, evalB]
+  | x :: f, y :: g => by simp only [evalB, z1, y7 B f g]; ring
 
-private theorem evalB_scaleL (B c : Int) : ∀ (f : List Int),
-    evalB B (scaleL c f) = c * evalB B f
-  | [] => by simp [scaleL, evalB]
-  | x :: f => by simp only [scaleL, evalB, evalB_scaleL B c f]; ring
+private theorem y4 (B c : Int) : ∀ (f : List Int),
+    evalB B (y2 c f) = c * evalB B f
+  | [] => by simp [y2, evalB]
+  | x :: f => by simp only [y2, evalB, y4 B c f]; ring
 
-private theorem sumAbs_addL : ∀ (f g : List Int), sumAbs (addL f g) ≤ sumAbs f + sumAbs g
-  | [], g => by simp [addL, sumAbs]
-  | x :: f, [] => by simp [addL, sumAbs]
+private theorem y5 : ∀ (f g : List Int), sumAbs (z1 f g) ≤ sumAbs f + sumAbs g
+  | [], g => by simp [z1, sumAbs]
+  | x :: f, [] => by simp [z1, sumAbs]
   | x :: f, y :: g => by
-    have ih := sumAbs_addL f g
+    have ih := y5 f g
     have hxy : (x + y).natAbs ≤ x.natAbs + y.natAbs := Int.natAbs_add_le x y
-    simp only [addL, sumAbs]; omega
+    simp only [z1, sumAbs]; omega
 
-private theorem sumAbs_scaleL (c : Int) : ∀ (f : List Int), sumAbs (scaleL c f) ≤ c.natAbs * sumAbs f
-  | [] => by simp [scaleL, sumAbs]
+private theorem y3 (c : Int) : ∀ (f : List Int), sumAbs (y2 c f) ≤ c.natAbs * sumAbs f
+  | [] => by simp [y2, sumAbs]
   | x :: f => by
-    have ih := sumAbs_scaleL c f
-    simp only [scaleL, sumAbs, Int.natAbs_mul, Nat.mul_add]; omega
+    have ih := y3 c f
+    simp only [y2, sumAbs, Int.natAbs_mul, Nat.mul_add]; omega
 
-private theorem dotV_unitL (ctx : Context) : ∀ (i j : Nat), dotV ctx i (unitL j) = ctx.get (i + j)
-  | i, 0 => by simp [unitL, dotV]
+private theorem p8 (ctx : Context) : ∀ (i j : Nat), dotV ctx i (w5 j) = ctx.get (i + j)
+  | i, 0 => by simp [w5, dotV]
   | i, j + 1 => by
-    simp only [unitL, dotV, zero_mul, zero_add, dotV_unitL ctx (i + 1) j]
+    simp only [w5, dotV, zero_mul, zero_add, p8 ctx (i + 1) j]
     congr 1; omega
 
-private theorem evalB_unitL (B : Int) : ∀ (j : Nat), evalB B (unitL j) = B ^ j
-  | 0 => by simp [unitL, evalB]
-  | j + 1 => by simp only [unitL, evalB, zero_add, evalB_unitL B j, pow_succ']
+private theorem p4 (B : Int) : ∀ (j : Nat), evalB B (w5 j) = B ^ j
+  | 0 => by simp [w5, evalB]
+  | j + 1 => by simp only [w5, evalB, zero_add, p4 B j, pow_succ']
 
-private theorem sumAbs_unitL : ∀ (j : Nat), sumAbs (unitL j) = 1
+private theorem p0 : ∀ (j : Nat), sumAbs (w5 j) = 1
   | 0 => by decide
-  | j + 1 => by simp [unitL, sumAbs, sumAbs_unitL j]
+  | j + 1 => by simp [w5, sumAbs, p0 j]
 
-private theorem evalB_zero_of_lt (B : Int) (hB : 0 < B) : ∀ (cs : List Int),
+private theorem z6 (B : Int) (hB : 0 < B) : ∀ (cs : List Int),
     (sumAbs cs : Int) < B → evalB B cs = 0 → ∀ (ctx : Context) (i : Nat), dotV ctx i cs = 0
   | [], _, _, _, _ => rfl
   | c :: cs, hrad, hev, ctx, i => by
     simp only [sumAbs, Nat.cast_add] at hrad
     simp only [evalB] at hev
-    have htail_zero : evalB B cs = 0 := by
+    have z4 : evalB B cs = 0 := by
       by_contra hne
-      have habs : 1 ≤ |evalB B cs| := Int.one_le_abs hne
+      have h7 : 1 ≤ |evalB B cs| := Int.one_le_abs hne
       have hc : |c| = (c.natAbs : Int) := Int.abs_eq_natAbs c
-      have hmul : B ≤ |B * evalB B cs| := by
+      have h8 : B ≤ |B * evalB B cs| := by
         rw [abs_mul, abs_of_pos hB]
-        exact le_mul_of_one_le_right (le_of_lt hB) habs
+        exact le_mul_of_one_le_right (le_of_lt hB) h7
       have hbc : B * evalB B cs = -c := by omega
-      rw [hbc, abs_neg, hc] at hmul
+      rw [hbc, abs_neg, hc] at h8
       omega
-    have hc0 : c = 0 := by rw [htail_zero, mul_zero, add_zero] at hev; exact hev
-    have ih := evalB_zero_of_lt B hB cs (by omega) htail_zero ctx (i + 1)
+    have hc0 : c = 0 := by rw [z4, mul_zero, add_zero] at hev; exact hev
+    have ih := z6 B hB cs (by omega) z4 ctx (i + 1)
     simp only [dotV, hc0, zero_mul, zero_add, ih]
 
-private def exprL : Expr → List Int
+private def y0 : Expr → List Int
   | .num k => [k]
-  | .var i => 0 :: unitL i
-  | .add a b => addL (exprL a) (exprL b)
-  | .sub a b => addL (exprL a) (scaleL (-1) (exprL b))
-  | .neg a => scaleL (-1) (exprL a)
-  | .mulL c a => scaleL c (exprL a)
-  | .mulR a c => scaleL c (exprL a)
+  | .var i => 0 :: w5 i
+  | .add a b => z1 (y0 a) (y0 b)
+  | .sub a b => z1 (y0 a) (y2 (-1) (y0 b))
+  | .neg a => y2 (-1) (y0 a)
+  | .mulL c a => y2 c (y0 a)
+  | .mulR a c => y2 c (y0 a)
 
-private theorem dotI_exprL (ctx : Context) : ∀ (e : Expr), dotI ctx (exprL e) = e.denote ctx
-  | .num k => by simp [exprL, dotI, dotV, Expr.denote]
-  | .var i => by simp [exprL, dotI, Expr.denote, Var.denote, dotV_unitL]
-  | .add a b => by simp [exprL, dotI_addL, dotI_exprL ctx a, dotI_exprL ctx b, Expr.denote]
-  | .sub a b => by simp [exprL, dotI_addL, dotI_scaleL, dotI_exprL ctx a, dotI_exprL ctx b, Expr.denote]; ring
-  | .neg a => by simp [exprL, dotI_scaleL, dotI_exprL ctx a, Expr.denote]
-  | .mulL c a => by simp [exprL, dotI_scaleL, dotI_exprL ctx a, Expr.denote]
-  | .mulR a c => by simp [exprL, dotI_scaleL, dotI_exprL ctx a, Expr.denote]; ring
+private theorem dotI_exprL (ctx : Context) : ∀ (e : Expr), dotI ctx (y0 e) = e.denote ctx
+  | .num k => by simp [y0, dotI, dotV, Expr.denote]
+  | .var i => by simp [y0, dotI, Expr.denote, Var.denote, p8]
+  | .add a b => by simp [y0, z0, dotI_exprL ctx a, dotI_exprL ctx b, Expr.denote]
+  | .sub a b => by simp [y0, z0, y9, dotI_exprL ctx a, dotI_exprL ctx b, Expr.denote]; ring
+  | .neg a => by simp [y0, y9, dotI_exprL ctx a, Expr.denote]
+  | .mulL c a => by simp [y0, y9, dotI_exprL ctx a, Expr.denote]
+  | .mulR a c => by simp [y0, y9, dotI_exprL ctx a, Expr.denote]; ring
 
-private theorem encExpr32_spec : ∀ (e : Expr),
-    evalB (B32 : Int) (exprL e) = ((encExpr32 e).p : Int) - (encExpr32 e).n ∧
-    sumAbs (exprL e) ≤ (encExpr32 e).r
+private theorem y1 : ∀ (e : Expr),
+    evalB (B32 : Int) (y0 e) = ((encExpr32 e).p : Int) - (encExpr32 e).n ∧
+    sumAbs (y0 e) ≤ (encExpr32 e).r
   | .num k => by
     cases k with
-    | ofNat m => simp [exprL, encExpr32, evalB, sumAbs]
+    | ofNat m => simp [y0, encExpr32, evalB, sumAbs]
     | negSucc m =>
-      simp only [exprL, encExpr32, evalB, sumAbs, Int.negSucc_eq, Nat.succ_eq_add_one]
+      simp only [y0, encExpr32, evalB, sumAbs, Int.negSucc_eq, Nat.succ_eq_add_one]
       constructor
       · push_cast; ring
       · have : (-(↑m + 1 : Int)).natAbs = m + 1 := by omega
         omega
   | .var i => by
-    simp only [exprL, encExpr32, evalB, evalB_unitL, sumAbs, sumAbs_unitL, nat_mul_eq, shift1_eq, Nat.succ_eq_add_one]
+    simp only [y0, encExpr32, evalB, p4, sumAbs, p0, z5, j7, Nat.succ_eq_add_one]
     constructor
     · simp only [Nat.cast_zero, sub_zero, zero_add, B32]
       have h32 : ((4294967296 : Nat) : Int) = (2 : Int) ^ 32 := by norm_num
@@ -512,46 +512,46 @@ private theorem encExpr32_spec : ∀ (e : Expr),
       norm_cast
     · omega
   | .add a b => by
-    obtain ⟨ha1, ha2⟩ := encExpr32_spec a
-    obtain ⟨hb1, hb2⟩ := encExpr32_spec b
+    obtain ⟨ha1, ha2⟩ := y1 a
+    obtain ⟨hb1, hb2⟩ := y1 b
     refine ⟨?_, ?_⟩
-    · change evalB _ (addL (exprL a) (exprL b)) = ↑((encExpr32 a).p + (encExpr32 b).p) - ↑((encExpr32 a).n + (encExpr32 b).n)
-      rw [evalB_addL, ha1, hb1]; push_cast; ring
-    · exact le_trans (sumAbs_addL _ _) (Nat.add_le_add ha2 hb2)
+    · change evalB _ (z1 (y0 a) (y0 b)) = ↑((encExpr32 a).p + (encExpr32 b).p) - ↑((encExpr32 a).n + (encExpr32 b).n)
+      rw [y7, ha1, hb1]; push_cast; ring
+    · exact le_trans (y5 _ _) (Nat.add_le_add ha2 hb2)
   | .sub a b => by
-    obtain ⟨ha1, ha2⟩ := encExpr32_spec a
-    obtain ⟨hb1, hb2⟩ := encExpr32_spec b
+    obtain ⟨ha1, ha2⟩ := y1 a
+    obtain ⟨hb1, hb2⟩ := y1 b
     refine ⟨?_, ?_⟩
-    · change evalB _ (addL (exprL a) (scaleL (-1) (exprL b))) =
+    · change evalB _ (z1 (y0 a) (y2 (-1) (y0 b))) =
         ↑((encExpr32 a).p + (encExpr32 b).n) - ↑((encExpr32 a).n + (encExpr32 b).p)
-      rw [evalB_addL, evalB_scaleL, ha1, hb1]; push_cast; ring
-    · change sumAbs (addL (exprL a) (scaleL (-1) (exprL b))) ≤ (encExpr32 a).r + (encExpr32 b).r
-      have h1 := sumAbs_scaleL (-1) (exprL b)
-      have h2 := sumAbs_addL (exprL a) (scaleL (-1) (exprL b))
+      rw [y7, y4, ha1, hb1]; push_cast; ring
+    · change sumAbs (z1 (y0 a) (y2 (-1) (y0 b))) ≤ (encExpr32 a).r + (encExpr32 b).r
+      have h1 := y3 (-1) (y0 b)
+      have h2 := y5 (y0 a) (y2 (-1) (y0 b))
       simp only [Int.natAbs_neg, Int.natAbs_one, one_mul] at h1; omega
   | .neg a => by
-    obtain ⟨ha1, ha2⟩ := encExpr32_spec a
+    obtain ⟨ha1, ha2⟩ := y1 a
     refine ⟨?_, ?_⟩
-    · change evalB _ (scaleL (-1) (exprL a)) = ↑(encExpr32 a).n - ↑(encExpr32 a).p
-      rw [evalB_scaleL, ha1]; ring
-    · have h1 := sumAbs_scaleL (-1) (exprL a)
+    · change evalB _ (y2 (-1) (y0 a)) = ↑(encExpr32 a).n - ↑(encExpr32 a).p
+      rw [y4, ha1]; ring
+    · have h1 := y3 (-1) (y0 a)
       simp only [Int.natAbs_neg, Int.natAbs_one, one_mul] at h1; exact le_trans h1 ha2
   | .mulL c a | .mulR a c => by
-    obtain ⟨ha1, ha2⟩ := encExpr32_spec a
+    obtain ⟨ha1, ha2⟩ := y1 a
     cases c with
     | ofNat m =>
       refine ⟨?_, ?_⟩
-      · change evalB _ (scaleL (Int.ofNat m) (exprL a)) = ↑(m * (encExpr32 a).p) - ↑(m * (encExpr32 a).n)
-        rw [evalB_scaleL, ha1]; simp only [Int.ofNat_eq_natCast]; push_cast; ring
-      · have h1 := sumAbs_scaleL (Int.ofNat m) (exprL a)
+      · change evalB _ (y2 (Int.ofNat m) (y0 a)) = ↑(m * (encExpr32 a).p) - ↑(m * (encExpr32 a).n)
+        rw [y4, ha1]; simp only [Int.ofNat_eq_natCast]; push_cast; ring
+      · have h1 := y3 (Int.ofNat m) (y0 a)
         change sumAbs _ ≤ m * (encExpr32 a).r
         simp only [Int.ofNat_eq_natCast, Int.natAbs_natCast] at h1
         exact le_trans h1 (Nat.mul_le_mul_left m ha2)
     | negSucc m =>
       refine ⟨?_, ?_⟩
-      · change evalB _ (scaleL (Int.negSucc m) (exprL a)) = ↑((m + 1) * (encExpr32 a).n) - ↑((m + 1) * (encExpr32 a).p)
-        rw [evalB_scaleL, ha1, Int.negSucc_eq]; push_cast; ring
-      · have h1 := sumAbs_scaleL (Int.negSucc m) (exprL a)
+      · change evalB _ (y2 (Int.negSucc m) (y0 a)) = ↑((m + 1) * (encExpr32 a).n) - ↑((m + 1) * (encExpr32 a).p)
+        rw [y4, ha1, Int.negSucc_eq]; push_cast; ring
+      · have h1 := y3 (Int.negSucc m) (y0 a)
         change sumAbs _ ≤ (m + 1) * (encExpr32 a).r
         have hna : (Int.negSucc m).natAbs = m + 1 := rfl
         rw [hna] at h1
@@ -572,10 +572,10 @@ def presentEnc (ctx : Context) : RArray EncF → Prop
   | .leaf ef => seenEnc ctx ef
   | .branch _ l r => presentEnc ctx l ∧ presentEnc ctx r
 
-private theorem good_zero (ctx : Context) : Good ctx 0 0 0 :=
+private theorem z8 (ctx : Context) : Good ctx 0 0 0 :=
   ⟨[], by simp [dotI, dotV], by simp [evalB], by simp [sumAbs]⟩
 
-private theorem good_normN3 {ctx : Context} {p n r : Nat} (h : Good ctx p n r) :
+private theorem p6 {ctx : Context} {p n r : Nat} (h : Good ctx p n r) :
     GoodNC ctx (normN3 p n r) := by
   obtain ⟨cs, hd, he, hr⟩ := h
   unfold normN3 GoodNC
@@ -585,103 +585,103 @@ private theorem good_normN3 {ctx : Context} {p n r : Nat} (h : Good ctx p n r) :
     have hlt : p < n := by
       have : ¬ (n ≤ p) := fun hle => by rw [Nat.ble_eq.mpr hle] at hb; cases hb
       omega
-    exact ⟨cs, hd, by rw [he, nat_sub_eq]; omega, hr⟩
+    exact ⟨cs, hd, by rw [he, p9]; omega, hr⟩
   | true =>
     dsimp only; rw [if_neg Bool.false_ne_true]
     have hle : n ≤ p := Nat.ble_eq.mp hb
-    exact ⟨cs, hd, by rw [he, nat_sub_eq]; omega, hr⟩
+    exact ⟨cs, hd, by rw [he, p9]; omega, hr⟩
 
-private theorem good_add_nc {ctx : Context} {p n r : Nat} {nc : NCode}
+private theorem p5 {ctx : Context} {p n r : Nat} {nc : NCode}
     (w : Nat) (h1 : Good ctx p n r) (h2 : GoodNC ctx nc) :
     (nc.neg = false → Good ctx (Nat.add p (Nat.mul w nc.mag)) n (Nat.add r (Nat.mul w nc.rad))) ∧
     (nc.neg = true → Good ctx p (Nat.add n (Nat.mul w nc.mag)) (Nat.add r (Nat.mul w nc.rad))) := by
   obtain ⟨c1, hd1, he1, hr1⟩ := h1
-  have step : ∀ {p2 n2 r2 : Nat}, Good ctx p2 n2 r2 →
+  have H2 : ∀ {p2 n2 r2 : Nat}, Good ctx p2 n2 r2 →
       Good ctx (Nat.add p (Nat.mul w p2)) (Nat.add n (Nat.mul w n2)) (Nat.add r (Nat.mul w r2)) := by
     rintro p2 n2 r2 ⟨c2, hd2, he2, hr2⟩
-    refine ⟨addL c1 (scaleL w c2), ?_, ?_, ?_⟩
-    · rw [dotI_addL, dotI_scaleL]
+    refine ⟨z1 c1 (y2 w c2), ?_, ?_, ?_⟩
+    · rw [z0, y9]
       have hw : (0 : Int) ≤ w := Int.natCast_nonneg w
       nlinarith
-    · simp only [nat_add_eq, nat_mul_eq]
-      rw [evalB_addL, evalB_scaleL, he1, he2]; push_cast; ring
-    · have ha := sumAbs_addL c1 (scaleL w c2)
-      have hs := sumAbs_scaleL (w : Int) c2
+    · simp only [y8, z5]
+      rw [y7, y4, he1, he2]; push_cast; ring
+    · have ha := y5 c1 (y2 w c2)
+      have hs := y3 (w : Int) c2
       simp only [Int.natAbs_natCast] at hs
       have hm := Nat.mul_le_mul_left w hr2
-      simp only [nat_add_eq, nat_mul_eq]; omega
+      simp only [y8, z5]; omega
   constructor
   · intro hf
     unfold GoodNC at h2; rw [hf, if_neg Bool.false_ne_true] at h2
-    have := step h2; simpa [nat_add_eq, nat_mul_eq] using this
+    have := H2 h2; simpa [y8, z5] using this
   · intro ht
     unfold GoodNC at h2; rw [ht, if_pos rfl] at h2
-    have := step h2; simpa [nat_add_eq, nat_mul_eq] using this
+    have := H2 h2; simpa [y8, z5] using this
 
-private theorem encFormula32_sound {ctx : Context} : ∀ {f : Formula}, seen ctx f → seenEnc ctx (encFormula32 f)
+private theorem y6 {ctx : Context} : ∀ {f : Formula}, seen ctx f → seenEnc ctx (encFormula32 f)
   | .le a b, h => by
     change a.denote ctx ≤ b.denote ctx at h
-    obtain ⟨ha1, ha2⟩ := encExpr32_spec a
-    obtain ⟨hb1, hb2⟩ := encExpr32_spec b
+    obtain ⟨ha1, ha2⟩ := y1 a
+    obtain ⟨hb1, hb2⟩ := y1 b
     change GoodNC ctx (@N3.casesOn (fun _ => NCode) (encExpr32 a) fun ap an ar =>
       @N3.casesOn (fun _ => NCode) (encExpr32 b) fun bp bn br =>
         normN3 (Nat.add ap bn) (Nat.add an bp) (Nat.add ar br))
     cases h1 : encExpr32 a with | mk ap an ar =>
     cases h2 : encExpr32 b with | mk bp bn br =>
     rw [h1] at ha1 ha2; rw [h2] at hb1 hb2; dsimp only at ha1 ha2 hb1 hb2 ⊢
-    apply good_normN3
-    refine ⟨addL (exprL a) (scaleL (-1) (exprL b)), ?_, ?_, ?_⟩
-    · rw [dotI_addL, dotI_scaleL, dotI_exprL, dotI_exprL]; omega
-    · rw [evalB_addL, evalB_scaleL, ha1, hb1]; simp only [nat_add_eq]; push_cast; ring
-    · have s1 := sumAbs_scaleL (-1) (exprL b)
-      have s2 := sumAbs_addL (exprL a) (scaleL (-1) (exprL b))
+    apply p6
+    refine ⟨z1 (y0 a) (y2 (-1) (y0 b)), ?_, ?_, ?_⟩
+    · rw [z0, y9, dotI_exprL, dotI_exprL]; omega
+    · rw [y7, y4, ha1, hb1]; simp only [y8]; push_cast; ring
+    · have s1 := y3 (-1) (y0 b)
+      have s2 := y5 (y0 a) (y2 (-1) (y0 b))
       simp only [Int.natAbs_neg, Int.natAbs_one, one_mul] at s1
-      simp only [nat_add_eq]; omega
+      simp only [y8]; omega
   | .lt a b, h => by
     change a.denote ctx < b.denote ctx at h
-    obtain ⟨ha1, ha2⟩ := encExpr32_spec a
-    obtain ⟨hb1, hb2⟩ := encExpr32_spec b
+    obtain ⟨ha1, ha2⟩ := y1 a
+    obtain ⟨hb1, hb2⟩ := y1 b
     change GoodNC ctx (@N3.casesOn (fun _ => NCode) (encExpr32 a) fun ap an ar =>
       @N3.casesOn (fun _ => NCode) (encExpr32 b) fun bp bn br =>
         normN3 (Nat.succ (Nat.add ap bn)) (Nat.add an bp) (Nat.succ (Nat.add ar br)))
     cases h1 : encExpr32 a with | mk ap an ar =>
     cases h2 : encExpr32 b with | mk bp bn br =>
     rw [h1] at ha1 ha2; rw [h2] at hb1 hb2; dsimp only at ha1 ha2 hb1 hb2 ⊢
-    apply good_normN3
-    refine ⟨addL (addL (exprL a) [1]) (scaleL (-1) (exprL b)), ?_, ?_, ?_⟩
-    · rw [dotI_addL, dotI_addL, dotI_scaleL, dotI_exprL, dotI_exprL]
+    apply p6
+    refine ⟨z1 (z1 (y0 a) [1]) (y2 (-1) (y0 b)), ?_, ?_, ?_⟩
+    · rw [z0, z0, y9, dotI_exprL, dotI_exprL]
       simp only [dotI, dotV, add_zero]; omega
-    · rw [evalB_addL, evalB_addL, evalB_scaleL, ha1, hb1]
-      simp only [evalB, mul_zero, add_zero, nat_add_eq, Nat.succ_eq_add_one]; push_cast; ring
-    · have s1 := sumAbs_scaleL (-1) (exprL b)
-      have s2 := sumAbs_addL (exprL a) [1]
-      have s3 := sumAbs_addL (addL (exprL a) [1]) (scaleL (-1) (exprL b))
+    · rw [y7, y7, y4, ha1, hb1]
+      simp only [evalB, mul_zero, add_zero, y8, Nat.succ_eq_add_one]; push_cast; ring
+    · have s1 := y3 (-1) (y0 b)
+      have s2 := y5 (y0 a) [1]
+      have s3 := y5 (z1 (y0 a) [1]) (y2 (-1) (y0 b))
       simp only [Int.natAbs_neg, Int.natAbs_one, one_mul, sumAbs] at s1 s2
-      simp only [nat_add_eq, Nat.succ_eq_add_one]; omega
-  | .alt _ _, h => h.imp encFormula32_sound encFormula32_sound
-  | .both _ _, h => ⟨encFormula32_sound h.1, encFormula32_sound h.2⟩
+      simp only [y8, Nat.succ_eq_add_one]; omega
+  | .alt _ _, h => h.imp y6 y6
+  | .both _ _, h => ⟨y6 h.1, y6 h.2⟩
 
 theorem encTree32_present {ctx : Context} : ∀ {t : RArray Formula}, present ctx t → presentEnc ctx (encTree32 t)
-  | .leaf _, h => encFormula32_sound h
+  | .leaf _, h => y6 h
   | .branch _ _ _, h => ⟨encTree32_present h.1, encTree32_present h.2⟩
 
-private theorem rget_present {ctx : Context} : ∀ {t : RArray EncF}, presentEnc ctx t → ∀ i, seenEnc ctx (rget t i)
+private theorem z2 {ctx : Context} : ∀ {t : RArray EncF}, presentEnc ctx t → ∀ i, seenEnc ctx (rget t i)
   | .leaf _, h, _ => h
   | .branch mid _ _, h, i => by
     change seenEnc ctx (@Bool.casesOn (fun _ => EncF) (Nat.blt i mid) (rget _ i) (rget _ i))
     cases Nat.blt i mid
-    · exact rget_present h.2 i
-    · exact rget_present h.1 i
+    · exact z2 h.2 i
+    · exact z2 h.1 i
 
-private theorem rset_present {ctx : Context} : ∀ {t : RArray EncF}, presentEnc ctx t → ∀ i {v},
+private theorem z3 {ctx : Context} : ∀ {t : RArray EncF}, presentEnc ctx t → ∀ i {v},
     seenEnc ctx v → presentEnc ctx (rset t i v)
   | .leaf _, _, _, _, hv => hv
   | .branch mid _ _, h, i, v, hv => by
     change presentEnc ctx (@Bool.casesOn (fun _ => RArray EncF) (Nat.blt i mid)
       (.branch mid _ (rset _ i v)) (.branch mid (rset _ i v) _))
     cases Nat.blt i mid
-    · exact ⟨h.1, rset_present h.2 i hv⟩
-    · exact ⟨rset_present h.1 i hv, h.2⟩
+    · exact ⟨h.1, z3 h.2 i hv⟩
+    · exact ⟨z3 h.1 i hv, h.2⟩
 
 theorem pickEnc_sound {ctx : Context} : ∀ {ef : EncF}, seenEnc ctx ef →
     seenEnc ctx (pickEnc false ef) ∨ seenEnc ctx (pickEnc true ef)
@@ -691,7 +691,7 @@ theorem pickEnc_sound {ctx : Context} : ∀ {ef : EncF}, seenEnc ctx ef →
 
 theorem stepEnc_sound {ctx : Context} {t : RArray EncF} (h : presentEnc ctx t) (i : Nat) :
     presentEnc ctx (stepEnc false i t) ∨ presentEnc ctx (stepEnc true i t) :=
-  (pickEnc_sound (rget_present h i)).imp (rset_present h i) (rset_present h i)
+  (pickEnc_sound (z2 h i)).imp (z3 h i) (z3 h i)
 
 theorem bkE {ctx : Context} {t : RArray EncF} (i : Nat)
     (l : presentEnc ctx (stepEnc false i t) → False)
@@ -699,19 +699,19 @@ theorem bkE {ctx : Context} {t : RArray EncF} (i : Nat)
     (h : presentEnc ctx t) : False :=
   (stepEnc_sound h i).elim l r
 
-private theorem projEnc_sound {ctx : Context} : ∀ {ef : EncF}, seenEnc ctx ef → GoodNC ctx (projEnc ef)
+private theorem w2 {ctx : Context} : ∀ {ef : EncF}, seenEnc ctx ef → GoodNC ctx (projEnc ef)
   | .atom _, h => h
-  | .alt _ _, _ => by unfold projEnc GoodNC; exact good_zero ctx
+  | .alt _ _, _ => by unfold projEnc GoodNC; exact z8 ctx
   | .both l _, h => by
     cases l with
     | atom _ => exact h.1
-    | alt _ _ => unfold projEnc GoodNC; exact good_zero ctx
-    | both _ _ => unfold projEnc GoodNC; exact good_zero ctx
+    | alt _ _ => unfold projEnc GoodNC; exact z8 ctx
+    | both _ _ => unfold projEnc GoodNC; exact z8 ctx
 
-private theorem overNat32_false {ctx : Context} {p n r : Nat}
+private theorem z7 {ctx : Context} {p n r : Nat}
     (hg : Good ctx p n r) (ho : overNat32 p n r = true) : False := by
   obtain ⟨cs, hd, hev, hr⟩ := hg
-  simp only [overNat32, Bool.and_eq_true, Nat.ble_eq, nat_add_eq, M32] at ho
+  simp only [overNat32, Bool.and_eq_true, Nat.ble_eq, y8, M32] at ho
   cases cs with
   | nil => simp only [evalB] at hev; omega
   | cons c0 tail =>
@@ -719,45 +719,45 @@ private theorem overNat32_false {ctx : Context} {p n r : Nat}
     simp only [evalB] at hev
     simp only [sumAbs] at hr
     have hB : (B32 : Int) = 4294967296 := rfl
-    have hBpos : (0 : Int) < (B32 : Int) := by rw [hB]; omega
-    have htail_zero : evalB (B32 : Int) tail = 0 := by
+    have j9 : (0 : Int) < (B32 : Int) := by rw [hB]; omega
+    have z4 : evalB (B32 : Int) tail = 0 := by
       by_contra hne
-      have habs : 1 ≤ |evalB (B32 : Int) tail| := Int.one_le_abs hne
-      have hmul : (B32 : Int) ≤ |(B32 : Int) * evalB (B32 : Int) tail| := by
-        rw [abs_mul, abs_of_pos hBpos]
-        exact le_mul_of_one_le_right (le_of_lt hBpos) habs
+      have h7 : 1 ≤ |evalB (B32 : Int) tail| := Int.one_le_abs hne
+      have h8 : (B32 : Int) ≤ |(B32 : Int) * evalB (B32 : Int) tail| := by
+        rw [abs_mul, abs_of_pos j9]
+        exact le_mul_of_one_le_right (le_of_lt j9) h7
       have hc0 : |c0| = (c0.natAbs : Int) := Int.abs_eq_natAbs c0
-      have hdiff : (B32 : Int) * evalB (B32 : Int) tail = (p : Int) - n - c0 := by omega
-      rw [hdiff] at hmul
-      have htri : |(p : Int) - n - c0| ≤ |(p : Int) - n| + |c0| := abs_sub ((p : Int) - n) c0
+      have H0 : (B32 : Int) * evalB (B32 : Int) tail = (p : Int) - n - c0 := by omega
+      rw [H0] at h8
+      have H4 : |(p : Int) - n - c0| ≤ |(p : Int) - n| + |c0| := abs_sub ((p : Int) - n) c0
       have hpn : |(p : Int) - n| = (p : Int) - n := abs_of_nonneg (by omega)
-      rw [hpn, hc0] at htri
+      rw [hpn, hc0] at H4
       omega
-    have hrad_lt : (sumAbs tail : Int) < (B32 : Int) := by omega
-    have hdot0 := evalB_zero_of_lt (B32 : Int) hBpos tail hrad_lt htail_zero ctx 0
-    rw [htail_zero, mul_zero, add_zero] at hev
-    rw [hdot0, add_zero] at hd
+    have h3 : (sumAbs tail : Int) < (B32 : Int) := by omega
+    have H1 := z6 (B32 : Int) j9 tail h3 z4 ctx 0
+    rw [z4, mul_zero, add_zero] at hev
+    rw [H1, add_zero] at hd
     omega
 
-private theorem execSym_succ (cur : RArray EncF) (gRule gTerm nRules fuel sid p neg r : Nat)
+private theorem w8 (cur : RArray EncF) (gRule gTerm nRules fuel sid p neg r : Nat)
     (cont : Nat → Nat → Nat → Bool) :
     execSym cur gRule gTerm nRules (fuel + 1) sid p neg r cont =
     @Bool.casesOn (fun _ => Bool) (Nat.blt sid nRules)
       (let tv := Nat.land (Nat.shiftRight gTerm (Nat.mul (Nat.sub sid nRules) 21)) 2097151
        let idx := Nat.land tv 511
        let v := Nat.land (Nat.shiftRight tv 9) 63
-       let rSign := Nat.land (Nat.shiftRight tv 15) 1
+       let j4 := Nat.land (Nat.shiftRight tv 15) 1
        let rmg := Nat.shiftRight tv 16
        @NCode.casesOn (fun _ => Bool) (projEnc (rget cur idx)) fun vn vm vr =>
-         let a := peelFast32 p neg v rSign rmg vn vm
+         let a := peelFast32 p neg v j4 rmg vn vm
          @Bool.casesOn (fun _ => Bool) vn
-           (fc3 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)) cont)
-           (fc3 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)) cont))
+           (h0 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)) cont)
+           (h0 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)) cont))
       (let pr := Nat.land (Nat.shiftRight gRule (Nat.mul sid 24)) 16777215
        execSym cur gRule gTerm nRules fuel (Nat.land pr 4095) p neg r fun p1 n1 r1 =>
        execSym cur gRule gTerm nRules fuel (Nat.shiftRight pr 12) p1 n1 r1 cont) := rfl
 
-private theorem execSym_false {ctx : Context} {cur : RArray EncF} (hcur : presentEnc ctx cur)
+private theorem j1 {ctx : Context} {cur : RArray EncF} (hcur : presentEnc ctx cur)
     (gRule gTerm nRules : Nat) (fuel : Nat) :
     ∀ sid p neg r cont,
     Good ctx p neg r →
@@ -767,21 +767,21 @@ private theorem execSym_false {ctx : Context} {cur : RArray EncF} (hcur : presen
   | zero => intro _ _ _ _ _ _ _; rfl
   | succ fuel ih =>
     intro sid p neg r cont hg hcont
-    rw [execSym_succ]
+    rw [w8]
     cases Nat.blt sid nRules <;> dsimp only
     · set tv := Nat.land (Nat.shiftRight gTerm (Nat.mul (Nat.sub sid nRules) 21)) 2097151
       set idx := Nat.land tv 511
-      have hnc : GoodNC ctx (projEnc (rget cur idx)) := projEnc_sound (rget_present hcur idx)
+      have hnc : GoodNC ctx (projEnc (rget cur idx)) := w2 (z2 hcur idx)
       cases hpr : projEnc (rget cur idx) with
       | mk vn vm vr =>
         rw [hpr] at hnc; dsimp only
-        have hcomb := good_add_nc (peelFast32 p neg (Nat.land (Nat.shiftRight tv 9) 63) (Nat.land (Nat.shiftRight tv 15) 1) (Nat.shiftRight tv 16) vn vm) hg hnc
-        cases vn <;> dsimp only <;> rw [fc3_eq]
-        · exact hcont _ _ _ (hcomb.1 rfl)
-        · exact hcont _ _ _ (hcomb.2 rfl)
+        have j6 := p5 (peelFast32 p neg (Nat.land (Nat.shiftRight tv 9) 63) (Nat.land (Nat.shiftRight tv 15) 1) (Nat.shiftRight tv 16) vn vm) hg hnc
+        cases vn <;> dsimp only <;> rw [j5]
+        · exact hcont _ _ _ (j6.1 rfl)
+        · exact hcont _ _ _ (j6.2 rfl)
     · exact ih _ p neg r _ hg fun p1 n1 r1 hg1 => ih _ p1 n1 r1 cont hg1 hcont
 
-private theorem execSym_cont_false (cur : RArray EncF) (gRule gTerm nRules : Nat) (fuel : Nat) :
+private theorem w6 (cur : RArray EncF) (gRule gTerm nRules : Nat) (fuel : Nat) :
     ∀ sid p neg r cont,
     (∀ p' n' r', cont p' n' r' = false) →
     execSym cur gRule gTerm nRules fuel sid p neg r cont = false := by
@@ -789,35 +789,35 @@ private theorem execSym_cont_false (cur : RArray EncF) (gRule gTerm nRules : Nat
   | zero => intro _ _ _ _ _ _; rfl
   | succ fuel ih =>
     intro sid p neg r cont hcont
-    rw [execSym_succ]
+    rw [w8]
     cases Nat.blt sid nRules <;> dsimp only
     · cases projEnc (rget cur _) with
       | mk vn vm vr =>
-        dsimp only; cases vn <;> dsimp only <;> rw [fc3_eq] <;> exact hcont _ _ _
+        dsimp only; cases vn <;> dsimp only <;> rw [j5] <;> exact hcont _ _ _
     · exact ih _ p neg r _ fun p1 n1 r1 => ih _ p1 n1 r1 cont hcont
 
-private theorem readSym_false (u : Nat) (k : Nat → Nat → Bool)
+private theorem w3 (u : Nat) (k : Nat → Nat → Bool)
     (h : ∀ s u', k s u' = false) : readSym u k = false := by
   unfold readSym
   cases Nat.beq (Nat.land u 1) 0 <;> dsimp only
   · cases Nat.beq (Nat.land u 2) 0 <;> exact h _ _
   · exact h _ _
 
-private theorem readW_false (u : Nat) (k : Nat → Nat → Bool)
+private theorem p7 (u : Nat) (k : Nat → Nat → Bool)
     (h : ∀ w u', k w u' = false) : readW u k = false := by
   unfold readW
   cases Nat.beq (Nat.land u 1) 0 <;> dsimp only
   · cases Nat.beq (Nat.land u 2) 0 <;> exact h _ _
   · exact h _ _
 
-private theorem runSyms_succ (cur : RArray EncF) (gRule gTerm nRules np p neg r u : Nat)
+private theorem w9 (cur : RArray EncF) (gRule gTerm nRules np p neg r u : Nat)
     (cont : Nat → Bool) :
     runSyms cur gRule gTerm nRules (np + 1) p neg r u cont =
     readSym u (fun sid u' =>
       execSym cur gRule gTerm nRules 32 sid p neg r fun p' n' r' =>
       runSyms cur gRule gTerm nRules np p' n' r' u' cont) := rfl
 
-private theorem runSyms_false {ctx : Context} {cur : RArray EncF} (hcur : presentEnc ctx cur)
+private theorem j2 {ctx : Context} {cur : RArray EncF} (hcur : presentEnc ctx cur)
     (gRule gTerm nRules : Nat) (np : Nat) :
     ∀ p neg r u cont, Good ctx p neg r →
     runSyms cur gRule gTerm nRules np p neg r u cont = false := by
@@ -827,14 +827,14 @@ private theorem runSyms_false {ctx : Context} {cur : RArray EncF} (hcur : presen
     change (overNat32 p neg r && cont u) = false
     cases ho : overNat32 p neg r
     · rfl
-    · exact False.elim (overNat32_false hg ho)
+    · exact False.elim (z7 hg ho)
   | succ np ih =>
     intro p neg r u cont hg
-    rw [runSyms_succ]
-    apply readSym_false; intro sid u'
-    exact execSym_false hcur gRule gTerm nRules 32 sid p neg r _ hg fun p' n' r' hg' => ih p' n' r' u' cont hg'
+    rw [w9]
+    apply w3; intro sid u'
+    exact j1 hcur gRule gTerm nRules 32 sid p neg r _ hg fun p' n' r' hg' => ih p' n' r' u' cont hg'
 
-private theorem runSyms_cont_false (cur : RArray EncF) (gRule gTerm nRules : Nat) (np : Nat) :
+private theorem w7 (cur : RArray EncF) (gRule gTerm nRules : Nat) (np : Nat) :
     ∀ p neg r u cont, (∀ u', cont u' = false) →
     runSyms cur gRule gTerm nRules np p neg r u cont = false := by
   induction np with
@@ -844,55 +844,55 @@ private theorem runSyms_cont_false (cur : RArray EncF) (gRule gTerm nRules : Nat
     rw [hc]; cases overNat32 p neg r <;> rfl
   | succ np ih =>
     intro p neg r u cont hc
-    rw [runSyms_succ]
-    apply readSym_false; intro sid u'
-    exact execSym_cont_false cur gRule gTerm nRules 32 sid p neg r _ fun p' n' r' => ih p' n' r' u' cont hc
+    rw [w9]
+    apply w3; intro sid u'
+    exact w6 cur gRule gTerm nRules 32 sid p neg r _ fun p' n' r' => ih p' n' r' u' cont hc
 
-private theorem runSeeds_succ (cur : RArray EncF) (gRule gTerm nRules np ns p neg r u : Nat)
+private theorem w4 (cur : RArray EncF) (gRule gTerm nRules np ns p neg r u : Nat)
     (cont : Nat → Bool) :
     runSeeds cur gRule gTerm nRules np (ns + 1) p neg r u cont =
     readW (Nat.shiftRight u 9) (fun w u' =>
       @NCode.casesOn (fun _ => Bool) (projEnc (rget cur (Nat.land u 511))) fun vn vm vr =>
         @Bool.casesOn (fun _ => Bool) vn
-          (fc3 (Nat.add p (Nat.mul w vm)) neg (Nat.add r (Nat.mul w vr)) fun p' n' r' =>
+          (h0 (Nat.add p (Nat.mul w vm)) neg (Nat.add r (Nat.mul w vr)) fun p' n' r' =>
             runSeeds cur gRule gTerm nRules np ns p' n' r' u' cont)
-          (fc3 p (Nat.add neg (Nat.mul w vm)) (Nat.add r (Nat.mul w vr)) fun p' n' r' =>
+          (h0 p (Nat.add neg (Nat.mul w vm)) (Nat.add r (Nat.mul w vr)) fun p' n' r' =>
             runSeeds cur gRule gTerm nRules np ns p' n' r' u' cont)) := rfl
 
-private theorem runSeeds_false {ctx : Context} {cur : RArray EncF} (hcur : presentEnc ctx cur)
+private theorem j0 {ctx : Context} {cur : RArray EncF} (hcur : presentEnc ctx cur)
     (gRule gTerm nRules np : Nat) (ns : Nat) :
     ∀ p neg r u cont, Good ctx p neg r →
     runSeeds cur gRule gTerm nRules np ns p neg r u cont = false := by
   induction ns with
-  | zero => intro p neg r u cont hg; exact runSyms_false hcur gRule gTerm nRules np p neg r u cont hg
+  | zero => intro p neg r u cont hg; exact j2 hcur gRule gTerm nRules np p neg r u cont hg
   | succ ns ih =>
     intro p neg r u cont hg
-    rw [runSeeds_succ]
-    apply readW_false; intro w u'
-    have hnc := projEnc_sound (rget_present hcur (Nat.land u 511))
+    rw [w4]
+    apply p7; intro w u'
+    have hnc := w2 (z2 hcur (Nat.land u 511))
     cases hpr : projEnc (rget cur (Nat.land u 511)) with
     | mk vn vm vr =>
       rw [hpr] at hnc; dsimp only
-      have hcomb := good_add_nc w hg hnc
-      cases vn <;> dsimp only <;> rw [fc3_eq]
-      · exact ih _ _ _ _ _ (hcomb.1 rfl)
-      · exact ih _ _ _ _ _ (hcomb.2 rfl)
+      have j6 := p5 w hg hnc
+      cases vn <;> dsimp only <;> rw [j5]
+      · exact ih _ _ _ _ _ (j6.1 rfl)
+      · exact ih _ _ _ _ _ (j6.2 rfl)
 
-private theorem runSeeds_cont_false (cur : RArray EncF) (gRule gTerm nRules np : Nat) (ns : Nat) :
+private theorem w0 (cur : RArray EncF) (gRule gTerm nRules np : Nat) (ns : Nat) :
     ∀ p neg r u cont, (∀ u', cont u' = false) →
     runSeeds cur gRule gTerm nRules np ns p neg r u cont = false := by
   induction ns with
-  | zero => intro p neg r u cont hc; exact runSyms_cont_false cur gRule gTerm nRules np p neg r u cont hc
+  | zero => intro p neg r u cont hc; exact w7 cur gRule gTerm nRules np p neg r u cont hc
   | succ ns ih =>
     intro p neg r u cont hc
-    rw [runSeeds_succ]
-    apply readW_false; intro w u'
+    rw [w4]
+    apply p7; intro w u'
     cases projEnc (rget cur _) with
     | mk vn vm vr =>
       dsimp only
-      cases vn <;> dsimp only <;> rw [fc3_eq] <;> exact ih _ _ _ _ _ hc
+      cases vn <;> dsimp only <;> rw [j5] <;> exact ih _ _ _ _ _ hc
 
-private theorem evalTree_succ (gRule gTerm nRules : Nat) (zLD : RArray Nat)
+private theorem w1 (gRule gTerm nRules : Nat) (zLD : RArray Nat)
     (depth : Nat) (cur : RArray EncF) (u : Nat) (cont : Nat → Bool) :
     evalTree gRule gTerm nRules zLD (depth + 1) cur u cont =
     (let tag := Nat.land u 3
@@ -905,18 +905,18 @@ private theorem evalTree_succ (gRule gTerm nRules : Nat) (zLD : RArray Nat)
         evalTree gRule gTerm nRules zLD depth (stepEnc false idx cur) (Nat.shiftRight u1 9)
           (fun uR => evalTree gRule gTerm nRules zLD depth (stepEnc true idx cur) uR cont))) := rfl
 
-private theorem evalTree_cont_false (gRule gTerm nRules : Nat) (zLD : RArray Nat) (depth : Nat) :
+private theorem z9 (gRule gTerm nRules : Nat) (zLD : RArray Nat) (depth : Nat) :
     ∀ cur u cont, (∀ u', cont u' = false) →
     evalTree gRule gTerm nRules zLD depth cur u cont = false := by
   induction depth with
   | zero => intro _ _ _ _; rfl
   | succ depth ih =>
     intro cur u cont hc
-    rw [evalTree_succ]; dsimp only
+    rw [w1]; dsimp only
     cases Nat.beq (Nat.land u 3) 0 <;> dsimp only
     · cases Nat.beq (Nat.land u 3) 1 <;> dsimp only
       · unfold evalLeaf
-        exact runSeeds_cont_false cur gRule gTerm nRules _ _ 0 0 0 _ cont hc
+        exact w0 cur gRule gTerm nRules _ _ 0 0 0 _ cont hc
       · exact ih cur _ _ fun _ => hc _
     · exact ih _ _ _ fun _ => ih _ _ _ hc
 
@@ -927,15 +927,15 @@ private theorem evalTree_false {ctx : Context} (gRule gTerm nRules : Nat) (zLD :
   | zero => intro _ _ _ _; rfl
   | succ depth ih =>
     intro cur u cont hcur
-    rw [evalTree_succ]; dsimp only
+    rw [w1]; dsimp only
     cases Nat.beq (Nat.land u 3) 0 <;> dsimp only
     · cases Nat.beq (Nat.land u 3) 1 <;> dsimp only
       · unfold evalLeaf
-        exact runSeeds_false hcur gRule gTerm nRules _ _ 0 0 0 _ cont (good_zero ctx)
+        exact j0 hcur gRule gTerm nRules _ _ 0 0 0 _ cont (z8 ctx)
       · exact ih cur _ _ hcur
     · cases stepEnc_sound hcur (Nat.land (Nat.shiftRight u 2) 511) with
       | inl hL => exact ih _ _ _ hL
-      | inr hR => exact evalTree_cont_false gRule gTerm nRules zLD depth _ _ _ fun _ => ih _ _ _ hR
+      | inr hR => exact z9 gRule gTerm nRules zLD depth _ _ _ fun _ => ih _ _ _ hR
 
 theorem streamFalse (gRule gTerm nRules : Nat) (zLD : RArray Nat)
     {c : Context} {cur : RArray EncF} (u : Nat)
@@ -981,30 +981,30 @@ theorem tautAlt32_sound {ctx : Context} {f : Formula} (ok : tautAlt32 f = true) 
         by_contra hnot
         have hba : b.denote ctx + 1 ≤ a.denote ctx := by omega
         have hdc : d.denote ctx + 1 ≤ c.denote ctx := by omega
-        obtain ⟨ha1, ha2⟩ := encExpr32_spec a
-        obtain ⟨hb1, hb2⟩ := encExpr32_spec b
-        obtain ⟨hc1, hc2⟩ := encExpr32_spec c
-        obtain ⟨hd1, hd2⟩ := encExpr32_spec d
+        obtain ⟨ha1, ha2⟩ := y1 a
+        obtain ⟨hb1, hb2⟩ := y1 b
+        obtain ⟨hc1, hc2⟩ := y1 c
+        obtain ⟨hd1, hd2⟩ := y1 d
         have hg : Good ctx
             (Nat.add (Nat.add (Nat.add (encExpr32 b).p (encExpr32 a).n) (Nat.add (encExpr32 d).p (encExpr32 c).n)) 2)
             (Nat.add (Nat.add (encExpr32 b).n (encExpr32 a).p) (Nat.add (encExpr32 d).n (encExpr32 c).p))
             (Nat.add (Nat.add (Nat.add (encExpr32 a).r (encExpr32 b).r) (Nat.add (encExpr32 c).r (encExpr32 d).r)) 2) := by
-          refine ⟨addL (addL (addL (exprL b) (scaleL (-1) (exprL a))) (addL (exprL d) (scaleL (-1) (exprL c)))) [2], ?_, ?_, ?_⟩
-          · rw [dotI_addL, dotI_addL, dotI_addL, dotI_addL, dotI_scaleL, dotI_scaleL,
+          refine ⟨z1 (z1 (z1 (y0 b) (y2 (-1) (y0 a))) (z1 (y0 d) (y2 (-1) (y0 c)))) [2], ?_, ?_, ?_⟩
+          · rw [z0, z0, z0, z0, y9, y9,
                 dotI_exprL, dotI_exprL, dotI_exprL, dotI_exprL]
             simp only [dotI, dotV, add_zero]; omega
-          · rw [evalB_addL, evalB_addL, evalB_addL, evalB_addL, evalB_scaleL, evalB_scaleL,
+          · rw [y7, y7, y7, y7, y4, y4,
                 ha1, hb1, hc1, hd1]
-            simp only [evalB, mul_zero, add_zero, nat_add_eq]; push_cast; ring
-          · have s1 := sumAbs_scaleL (-1) (exprL a)
-            have s2 := sumAbs_scaleL (-1) (exprL c)
-            have s3 := sumAbs_addL (exprL b) (scaleL (-1) (exprL a))
-            have s4 := sumAbs_addL (exprL d) (scaleL (-1) (exprL c))
-            have s5 := sumAbs_addL (addL (exprL b) (scaleL (-1) (exprL a))) (addL (exprL d) (scaleL (-1) (exprL c)))
-            have s6 := sumAbs_addL (addL (addL (exprL b) (scaleL (-1) (exprL a))) (addL (exprL d) (scaleL (-1) (exprL c)))) [2]
+            simp only [evalB, mul_zero, add_zero, y8]; push_cast; ring
+          · have s1 := y3 (-1) (y0 a)
+            have s2 := y3 (-1) (y0 c)
+            have s3 := y5 (y0 b) (y2 (-1) (y0 a))
+            have s4 := y5 (y0 d) (y2 (-1) (y0 c))
+            have s5 := y5 (z1 (y0 b) (y2 (-1) (y0 a))) (z1 (y0 d) (y2 (-1) (y0 c)))
+            have s6 := y5 (z1 (z1 (y0 b) (y2 (-1) (y0 a))) (z1 (y0 d) (y2 (-1) (y0 c)))) [2]
             simp only [Int.natAbs_neg, Int.natAbs_one, one_mul, sumAbs] at s1 s2 s6
-            simp only [nat_add_eq]; omega
-        exact overNat32_false hg ok
+            simp only [y8]; omega
+        exact z7 hg ok
 
 theorem uciRePair (gRule gTerm nRules : Nat) (zLD : RArray Nat)
     (c : Context) (t : RArray Formula) (p : RTree)
@@ -5053,9 +5053,9 @@ def uCON (d w q t : Nat) : Nat → Nat → Nat :=
  Nat.rec (motive := fun _ => Nat → Nat) (fun _ => 0)
   (fun _ rest k =>
     let g := k %ₙ (1 <<<ₙ t)
-    let large := Nat.beq (g+ₙ1) (1 <<<ₙ t)
-    let gap := bif large then (k >>>ₙ t) %ₙ (1 <<<ₙ d) else g
-    let rem := k >>>ₙ (bif large then t+ₙd else t)
+    let h5 := Nat.beq (g+ₙ1) (1 <<<ₙ t)
+    let gap := bif h5 then (k >>>ₙ t) %ₙ (1 <<<ₙ d) else g
+    let rem := k >>>ₙ (bif h5 then t+ₙd else t)
     let wid := bif Nat.beq q 0 then w else bif Nat.beq (rem %ₙ 2) 0 then q else w
     let u := bif Nat.beq q 0 then rem else rem >>>ₙ 1
     gap +ₙ (((u %ₙ (1 <<<ₙ wid)) +ₙ 1) <<<ₙ d) +ₙ (rest (u >>>ₙ wid) <<<ₙ (d+ₙw)))

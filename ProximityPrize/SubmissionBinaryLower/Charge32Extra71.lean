@@ -14,27 +14,27 @@ local notation "E" => FractionRing K[X]
 local notation "jK" => (algebraMap K L)
 local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
-variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
+variable {D:ubN}{s:ubh D}{p q:K[X]}{R T:E}
 theorem uASU
-  (flat71:∀ {S:Source K} {a:K[X]}, Frame S 128 16384 (linear emb high5) (linear emb low5) a →
-    S.e.natDegree=0 → S.U.natDegree=2048 → Cut S 1800 ∨ S.J.derivative.natDegree=0)
+  (flat71:∀ {S:Source K}{a:K[X]},Frame S 128 16384 (linear emb high5) (linear emb low5) a ->
+    S.e.natDegree=0->S.U.natDegree=2048->Cut S 1800\/S.J.derivative.natDegree=0)
   (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
-  (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j))
+  (j:ℕ)(J e:K[X])(Jn:J≠0)(en:e≠0)(df:(J*e).derivative≠0)
+  (gd:A.secondG B=J^(2^j))(ed:B.den=e^(2^j))
   (num:2^j*J.natDegree=524288+B.den.natDegree)
   (sites:Finset L):
   let U:=alphaY (C A.eta) B.num B.den
-  ((2^j:ℕ):ℤ)=32 → (U.natDegree:ℤ)=2048 → (B.den.natDegree:ℤ)=0 →
-  Mass (A.secondG B) U sites≤1800 ∨ (∑ x∈sites,uf0 j J x)≤0:=by
+  ((2^j:ℕ):ℤ)=32->(U.natDegree:ℤ)=2048->(B.den.natDegree:ℤ)=0 ->
+  Mass (A.secondG B) U sites<=1800\/(∑ x∈sites,uf0 j J x)<=0:=by
  intro U hj hy hz
  have hp:j=5:=Nat.pow_right_injective (by decide:2>(1:ℕ))
     (show (2:ℕ)^j=2^5 by norm_num;omega)
  subst j
- obtain ⟨S,a,f,ej,_,dy,sep,dz,bound⟩:=uAHP A B 5 J e Jn en gd ed num sites low5 high5 16384
+ obtain⟨S,a,f,ej,_,dy,sep,dz,bound⟩:=uAHP A B 5 J e Jn en gd ed num sites low5 high5 16384
    (by decide) (udv emb low5 6 unQ.1 unQ.2) split5
  change S.U.natDegree=U.natDegree at dy
- change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+ change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
  rcases flat71 f (by omega) (by omega) with cut|deg
  ·left
   exact bound 1800 (f.witness cut)
@@ -50,13 +50,13 @@ theorem uASU
  have J0:=(Polynomial.map_ne_zero_iff hjK).mpr Jn
  have e0:=(Polynomial.map_ne_zero_iff hjK).mpr en
  have diff:(J.map jK*e.map jK).derivative=((J*e).derivative).map jK:=by
-  rw[← Polynomial.map_mul,derivative_map]
+  rw[<- Polynomial.map_mul,derivative_map]
  have nz:(J.map jK*e.map jK).derivative≠0:=by
-  rw[diff]; exact (Polynomial.map_ne_zero_iff hjK).mpr df
+  rw[diff];exact(Polynomial.map_ne_zero_iff hjK).mpr df
  have hmass:=uAd5 (J.map jK) (e.map jK) J0 e0 nz sites
  rw[diff,natDegree_map_eq_of_injective hjK,dd,Nat.cast_zero] at hmass
  unfold uf0
- rw[← Finset.mul_sum]
+ rw[<- Finset.mul_sum]
  exact mul_nonpos_of_nonneg_of_nonpos (by positivity) hmass
 end
 end ProximityPrize.SubmissionBinaryLower.ucG

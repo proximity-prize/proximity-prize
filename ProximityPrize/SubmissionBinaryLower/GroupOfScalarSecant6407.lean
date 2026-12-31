@@ -16,7 +16,7 @@ section
 namespace ProximityPrize.SubmissionBinaryLower
 section
 noncomputable def triEval {F:Type*} [Field F]
-  (Q:Polynomial (Polynomial (Polynomial F))) (z:F) (P:Polynomial F):
+  (Q:Polynomial (Polynomial (Polynomial F)))(z:F)(P:Polynomial F):
   Polynomial F:=
  Polynomial.eval P
   (Polynomial.map (Polynomial.mapRingHom (Polynomial.evalRingHom z)) Q)
@@ -27,7 +27,7 @@ section DerivX
 variable {A:Type*} [CommRing A]
 noncomputable def dXPoly (f:Polynomial (Polynomial A)):Polynomial (Polynomial A):=
  ∑ j∈f.support,Polynomial.monomial j (Polynomial.derivative (f.coeff j))
-@[simp] theorem coeff_dXPoly (f:Polynomial (Polynomial A)) (j:ℕ):
+@[simp] theorem coeff_dXPoly (f:Polynomial (Polynomial A))(j:ℕ):
   (dXPoly f).coeff j=Polynomial.derivative (f.coeff j):=by
  classical
  simp only[dXPoly,Polynomial.finsetSum_coeff,Polynomial.coeff_monomial,Finsupp.single_apply]
@@ -41,7 +41,7 @@ noncomputable def dXPoly (f:Polynomial (Polynomial A)):Polynomial (Polynomial A)
  ·rw[Finset.sum_eq_zero]
   ·rw[Polynomial.notMem_support_iff.mp hj,Polynomial.derivative_zero]
   ·intro b hb
-   have:b≠j:=fun h=> hj (h ▸ hb)
+   have:b≠j:=fun h=>hj (h ▸ hb)
    simp[this]
 end DerivX
 section Twist
@@ -51,13 +51,13 @@ noncomputable def sqrtF:F →+* F:=((frobeniusEquiv F 2).symm:F ≃+* F).toRingH
  have h:=frobenius_apply_frobeniusEquiv_symm F 2 x
  rw[frobenius_def] at h
  exact h
-theorem uAmT:Function.Injective (sqrtF:F→F):=
+theorem uAmT:Function.Injective (sqrtF:F->F):=
  (frobeniusEquiv F 2).symm.injective
-noncomputable def mapYCoeffs {A:Type*} [CommRing A] (g:A→A)
+noncomputable def mapYCoeffs {A:Type*} [CommRing A](g:A->A)
   (f:Polynomial A):Polynomial A:=
  ∑ j∈f.support,Polynomial.monomial j (g (f.coeff j))
-theorem uBeD {A:Type*} [CommRing A] (g:A→A) (hg:g 0=0)
-  (f:Polynomial A) (j:ℕ):(mapYCoeffs g f).coeff j=g (f.coeff j):=by
+theorem uBeD{A:Type*} [CommRing A](g:A->A)(hg:g 0=0)
+  (f:Polynomial A)(j:ℕ):(mapYCoeffs g f).coeff j=g (f.coeff j):=by
  classical
  simp only[mapYCoeffs,Polynomial.finsetSum_coeff,Polynomial.coeff_monomial,Finsupp.single_apply]
  by_cases hj:j∈f.support
@@ -70,7 +70,7 @@ theorem uBeD {A:Type*} [CommRing A] (g:A→A) (hg:g 0=0)
  ·rw[Finset.sum_eq_zero]
   ·rw[Polynomial.notMem_support_iff.mp hj,hg]
   ·intro b hb
-   have:b≠j:=fun h=> hj (h ▸ hb)
+   have:b≠j:=fun h=>hj (h ▸ hb)
    simp[this]
 noncomputable def frobLift:
   Polynomial (Polynomial (Polynomial F)) →+* Polynomial (Polynomial (Polynomial F)):=
@@ -81,14 +81,14 @@ noncomputable def twistPoly (R:Polynomial (Polynomial (Polynomial F))):
   Polynomial (Polynomial (Polynomial F)):=
  (mapYCoeffs (Polynomial.contract 2) (Polynomial.contract 2 R)).map
   (Polynomial.mapRingHom (Polynomial.mapRingHom sqrtF))
-theorem uAFJ (A:Polynomial (Polynomial (Polynomial F))):
+theorem uAFJ(A:Polynomial (Polynomial (Polynomial F))):
   frobLift A=Polynomial.expand (Polynomial (Polynomial F)) 2
    ((A.map (Polynomial.mapRingHom (Polynomial.mapRingHom (frobenius F 2)))).map
     (Polynomial.expand (Polynomial F) 2).toRingHom):=by
  simp only[frobLift,RingHom.comp_apply,Polynomial.coe_mapRingHom]
  rfl
-theorem uATd (R:Polynomial (Polynomial (Polynomial F)))
-  (hY:R.derivative=0) (hX:dXPoly R=0):
+theorem uATd(R:Polynomial (Polynomial (Polynomial F)))
+  (hY:R.derivative=0)(hX:dXPoly R=0):
   frobLift (twistPoly R)=R:=by
  have hσ:(frobenius F 2).comp (sqrtF:F →+* F)=RingHom.id F:=by
   ext x
@@ -106,7 +106,7 @@ theorem uATd (R:Polynomial (Polynomial (Polynomial F)))
   rw[Polynomial.coeff_map,uBeD _ (by ext n;rw[Polynomial.coeff_contract (by norm_num)];simp)]
   have hd:Polynomial.derivative ((Polynomial.contract 2 R).coeff j)=0:=by
    rw[Polynomial.coeff_contract (by norm_num)]
-   rw[← coeff_dXPoly,hX,Polynomial.coeff_zero]
+   rw[<- coeff_dXPoly,hX,Polynomial.coeff_zero]
   exact Polynomial.expand_contract 2 hd (by norm_num)
  have hback:((mapYCoeffs (Polynomial.contract 2) (Polynomial.contract 2 R)).map
    (Polynomial.mapRingHom (Polynomial.mapRingHom (sqrtF:F →+* F)))).map
@@ -117,7 +117,7 @@ theorem uATd (R:Polynomial (Polynomial (Polynomial F)))
  unfold twistPoly
  rw[hback,hR1]
  exact Polynomial.expand_contract 2 hY (by norm_num)
-theorem uCA1 (B:Polynomial (Polynomial F)) (Q:Polynomial F):
+theorem uCA1(B:Polynomial (Polynomial F))(Q:Polynomial F):
   (B.map (frobenius (Polynomial F) 2)).eval (Q^2)=(B.eval Q)^2:=by
  calc
   (B.map (frobenius (Polynomial F) 2)).eval (Q^2) =
@@ -130,7 +130,7 @@ theorem uCA1 (B:Polynomial (Polynomial F)) (Q:Polynomial F):
   _=(B.eval Q)^2:=by
     rw[frobenius_def]
     rfl
-theorem uAm2 (A:Polynomial (Polynomial (Polynomial F))) (t:F)
+theorem uAm2(A:Polynomial (Polynomial (Polynomial F)))(t:F)
   (P:Polynomial F):
   triEval (frobLift A) (t^2) P=(triEval A t P)^2:=by
  have hhom:((Polynomial.mapRingHom (Polynomial.evalRingHom (t^2))).comp
@@ -142,7 +142,7 @@ theorem uAm2 (A:Polynomial (Polynomial (Polynomial F))) (t:F)
   ·intro b
    simp only[RingHom.comp_apply,Polynomial.coe_mapRingHom,Polynomial.map_C,
     AlgHom.toRingHom_eq_coe,RingHom.coe_coe,Polynomial.expand_C,
-    Polynomial.coe_evalRingHom,frobenius_def,← Polynomial.C_pow]
+    Polynomial.coe_evalRingHom,frobenius_def,<- Polynomial.C_pow]
    congr 1
    have h:=Polynomial.hom_eval₂ b (RingHom.id F) (frobenius F 2) t
    rw[Polynomial.eval_map]
@@ -152,16 +152,16 @@ theorem uAm2 (A:Polynomial (Polynomial (Polynomial F))) (t:F)
   ·simp[frobenius_def]
  unfold triEval
  rw[uAFJ,Polynomial.map_expand,Polynomial.expand_eval,Polynomial.map_map,
-  Polynomial.map_map,hhom,← Polynomial.map_map]
+  Polynomial.map_map,hhom,<- Polynomial.map_map]
  exact uCA1 _ P
-theorem uAGc (A:Polynomial (Polynomial (Polynomial F))):
+theorem uAGc(A:Polynomial (Polynomial (Polynomial F))):
   (frobLift A).natDegree=A.natDegree*2:=by
  rw[uAFJ,Polynomial.natDegree_expand]
  congr 1
  rw[Polynomial.natDegree_map_eq_of_injective,Polynomial.natDegree_map_eq_of_injective]
  ·exact Polynomial.map_injective _ (Polynomial.map_injective _ (frobenius_inj F 2))
  ·exact Polynomial.expand_injective (by norm_num)
-theorem uBd7 (A:Polynomial (Polynomial (Polynomial F))) (j a:ℕ):
+theorem uBd7(A:Polynomial (Polynomial (Polynomial F)))(j a:ℕ):
   ((frobLift A).coeff (j*2)).coeff (a*2) =
    ((A.coeff j).coeff a).map (frobenius F 2):=by
  rw[uAFJ,Polynomial.coeff_expand_mul (by norm_num),Polynomial.coeff_map,
@@ -170,7 +170,7 @@ theorem uBd7 (A:Polynomial (Polynomial (Polynomial F))) (j a:ℕ):
  rw[Polynomial.coeff_expand_mul (by norm_num),Polynomial.coe_mapRingHom,
   Polynomial.coeff_map]
  rfl
-theorem uA0L (A:Polynomial (Polynomial (Polynomial F)))
+theorem uA0L(A:Polynomial (Polynomial (Polynomial F)))
   (h:IsUnit (frobLift A)):IsUnit A:=by
  have h0:A.natDegree=0:=by
   have:=Polynomial.natDegree_eq_zero_of_isUnit h
@@ -180,7 +180,7 @@ theorem uA0L (A:Polynomial (Polynomial (Polynomial F)))
  rw[Polynomial.isUnit_C]
  set a₀:=A.coeff 0
  have h1:IsUnit ((a₀.map (Polynomial.mapRingHom (frobenius F 2))).map
-   (Polynomial.expand F 2).toRingHom |> fun x=> Polynomial.expand (Polynomial F) 2
+   (Polynomial.expand F 2).toRingHom |> fun x=>Polynomial.expand (Polynomial F) 2
     (a₀.map (Polynomial.mapRingHom (frobenius F 2)))):=by
   simpa [uAFJ] using h
  have h1':IsUnit (Polynomial.expand (Polynomial F) 2
@@ -203,18 +203,18 @@ theorem uA0L (A:Polynomial (Polynomial (Polynomial F)))
  intro hz
  apply h2
  rw[hz,map_zero]
-theorem uAha (R:Polynomial (Polynomial (Polynomial F)))
-  (hirr:Irreducible R) (hY:R.derivative=0) (hX:dXPoly R=0):
+theorem uAha(R:Polynomial (Polynomial (Polynomial F)))
+  (hirr:Irreducible R)(hY:R.derivative=0)(hX:dXPoly R=0):
   Irreducible (twistPoly R):=by
  have hR:=uATd R hY hX
- refine ⟨?_, ?_⟩
+ refine⟨?_, ?_⟩
  ·intro hu
   apply hirr.not_isUnit
-  rw[← hR]
+  rw[<- hR]
   exact hu.map frobLift
  ·intro a b hab
   have h:=hirr.isUnit_or_isUnit (show R=frobLift a*frobLift b by
-   rw[← hR,hab,map_mul])
+   rw[<- hR,hab,map_mul])
   rcases h with h | h
   ·exact Or.inl (uA0L a h)
   ·exact Or.inr (uA0L b h)
@@ -227,7 +227,7 @@ namespace ProximityPrize.SubmissionBinaryLower.uAnn
 open Polynomial ubi ubw
 set_option maxHeartbeats 1000000
 variable {K:Type*} [Field K] [CharP K 2]
-theorem uAuP (F:ContactPoly K) (linear:F.natDegree≤1) (P:K[X]):
+theorem uAuP(F:ContactPoly K)(linear:F.natDegree<=1)(P:K[X]):
   evalContact F P=(F.coeff 0).eval P+(F.coeff 1).eval P*P.derivative:=by
  have e:F=C (F.coeff 0)+C (F.coeff 1)*(Polynomial.X:ContactPoly K):=by
   ext i
@@ -236,5 +236,5 @@ theorem uAuP (F:ContactPoly K) (linear:F.natDegree≤1) (P:K[X]):
   ·simp[coeff_mul_X]
   ·rw[coeff_eq_zero_of_natDegree_lt (by omega:F.natDegree < i+2)]
    simp[coeff_mul_X]
- conv=> lhs;rw[e]
+ conv=>lhs;rw[e]
  simp[evalContact]

@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionBinaryLower.FlatNative70
 import ProximityPrize.SubmissionBinaryLower.BetaKOne42
 set_option Elab.async false
 set_option linter.all false
@@ -1726,7 +1725,7 @@ theorem native
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (tr:deg R=deg T+524288)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<533486):∃ c v l,Pass A r c v l:=by
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<535573):∃ c v l,Pass A r c v l:=by
  let a:=planeMap (D.gj 2)
  let f:=A.layer.next
  let d:=planeMap A.layer.den

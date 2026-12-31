@@ -2,20 +2,18 @@ import ProximityPrize.SubmissionBinaryLower.BPRowsB378b
 import ProximityPrize.SubmissionBinaryLower.BetaReceiptDefs76
 set_option Elab.async false
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.ufn.J60
 open ubQ.Jet60
 set_option maxHeartbeats 12500000
 set_option maxRecDepth 7000
--- BPROWS77 {
-def bpRdeep0 : Rate:=⟨6220307,3110141,7092643,1038170,107903,728414,426875⟩
-theorem bpLdeep0k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:bpHdeep0 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ) :
- 0 ≤ 2040362*H+1959638*a+107903*i+426875*m-1038170*x0+2449287*xC-112325*y+5101380*ρ-3999981*τ+6220307:=by
- obtain ⟨_,_,⟨_,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,f10,⟨f11,f11_1⟩,_,f13,f14,f15,f16,f17,⟨f19,f19_1⟩,f20,f21,f22,f23,⟨f27,f27_1⟩,_,⟨f29,f29_1⟩,_,_,_,f36,f37,f97,_,⟨_,f110_1⟩,_,f112,⟨f113,f113_1⟩,⟨f114,f114_1⟩,_,f108,_,_,⟨gC,_⟩,⟨g1,g1_1⟩,_,_,_,_,_,_,⟨g8,_⟩,⟨_,g9_1⟩⟩:=hh
+def bpRdeep0:Rate:=⟨6220307,3110141,7092643,1038170,107903,728414,426875⟩
+theorem bpLdeep0k0(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ)(hh:bpHdeep0 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ) :
+ 0<=2040362*H+1959638*a+107903*i+426875*m-1038170*x0+2449287*xC-112325*y+5101380*ρ-3999981*τ+6220307:=by
+ obtain⟨_,_,⟨_,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,f10,⟨f11,f11_1⟩,_,f13,f14,f15,f16,f17,⟨f19,f19_1⟩,f20,f21,f22,f23,⟨f27,f27_1⟩,_,⟨f29,f29_1⟩,_,_,_,f36,f37,f97,_,⟨_,f110_1⟩,_,f112,⟨f113,f113_1⟩,⟨f114,f114_1⟩,_,f108,_,_,⟨gC,_⟩,⟨g1,g1_1⟩,_,_,_,_,_,_,⟨g8,_⟩,⟨_,g9_1⟩⟩:=hh
  by_contra! bad0
- have bad : 0 ≤ -2040362*H-1959638*a-107903*i-426875*m+1038170*x0-2449287*xC+112325*y-5101380*ρ+3999981*τ-6220308 := by clear * - bad0;omega
+ have bad:0 <=-2040362*H-1959638*a-107903*i-426875*m+1038170*x0-2449287*xC+112325*y-5101380*ρ+3999981*τ-6220308:=by clear*-bad0;omega
  obtain f23|f23|f23:=f23
- ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+ ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
   ·obtain f22|f22:=f22
    ·linarith only[f22,f23]
    ·linarith only[bad,f10,f13,f14,f15,f20_1,f22,f23,f4_1,f9]
@@ -75,7 +73,7 @@ theorem bpLdeep0k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
        ·linarith only[bad,f10,f13,f15,f19_1,f21,f23,f4_1,f9,g1,h9]
        ·linarith only[bad,f10,f13,f15,f19_1,f21,f23,f4_1,f9,g1,h9]
    ·obtain h10|h10:=lt_or_ge t 1
-    ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+    ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
      ·linarith only[bad,f10,f13,f15,f19,f20,f23,f5,f6,f9,h10]
      ·linarith only[bad,f10,f13,f15,f16,f20_1,f23,f5,f6,f9,h10]
     ·obtain h11|h11:=lt_or_ge x6 1
@@ -197,7 +195,7 @@ theorem bpLdeep0k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
     ·linarith only[f19_1,f97]
    ·obtain h40|h40:=lt_or_ge t 1
     ·obtain h41|h41:=lt_or_ge x3 (-1)
-     ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+     ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
       ·linarith only[f13,f14,f19,f20,f36,f6,f7,h41]
       ·obtain h42|h42:=lt_or_ge ρ 1
        ·linarith only[f14,f20_1,f23,f36,f6,h41,h42]
@@ -236,20 +234,20 @@ theorem bpLdeep0k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
        ·linarith only[f19,f97]
        ·linarith only[f19_1,f97]
       ·linarith only[bad,f10,f13,f15,f16,f19_1,f23,f4_1,f9,g1,h49]
-theorem bpSdeep0k0 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 0 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  255069*((8*a+20*ρ-8*τ))+2040362*(H)-80914*(a)-112325*(y)-1959429*(τ)+2449287*(ucQ76 2 τ)+107903*(i)+426875*(m)-1038170*((a%2))+6220307:=by
+theorem bpSdeep0k0{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 0 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
+ (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
+ 0<=255069*((8*a+20*ρ-8*τ))+2040362*(H)-80914*(a)-112325*(y)-1959429*(τ)+2449287*(ucQ76 2 τ)+107903*(i)+426875*(m)-1038170*((a%2))+6220307:=by
  have hL:=bpLdeep0k0 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bpFdeep0 s dv info lev)
  linarith only[hL]
-theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpHdeep1 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ) :
- 0 ≤ 2040362*H+1959638*a+107903*i+426875*m-1038170*x0+2449287*xC-112325*y+5101380*ρ-3999981*τ+3110141:=by
- obtain ⟨_,_,_,⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨f11,f11_1⟩,f13,f14,f15,f16,f17,f18,⟨f19,f19_1⟩,f20,f21,f22,f26,⟨f31,f31_1⟩,⟨f32,f32_1⟩,⟨f33,f33_1⟩,_,⟨f35,f35_1⟩,_,_,_,f42,f43,f97,_,_,_,_,_,_,_,_,_,⟨gdv,_⟩,_,⟨g1,_⟩,⟨g2,g2_1⟩,_,_,_,_,⟨g7,g7_1⟩,_⟩:=hh
+theorem bpLdeep0k1(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ)(hh:bpHdeep1 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ) :
+ 0<=2040362*H+1959638*a+107903*i+426875*m-1038170*x0+2449287*xC-112325*y+5101380*ρ-3999981*τ+3110141:=by
+ obtain⟨_,_,_,⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨f11,f11_1⟩,f13,f14,f15,f16,f17,f18,⟨f19,f19_1⟩,f20,f21,f22,f26,⟨f31,f31_1⟩,⟨f32,f32_1⟩,⟨f33,f33_1⟩,_,⟨f35,f35_1⟩,_,_,_,f42,f43,f97,_,_,_,_,_,_,_,_,_,⟨gdv,_⟩,_,⟨g1,_⟩,⟨g2,g2_1⟩,_,_,_,_,⟨g7,g7_1⟩,_⟩:=hh
  by_contra! bad0
- have bad : 0 ≤ -2040362*H-1959638*a-107903*i-426875*m+1038170*x0-2449287*xC+112325*y-5101380*ρ+3999981*τ-3110142 := by clear * - bad0;omega
+ have bad:0 <=-2040362*H-1959638*a-107903*i-426875*m+1038170*x0-2449287*xC+112325*y-5101380*ρ+3999981*τ-3110142:=by clear*-bad0;omega
  obtain f26|⟨f26,f26_1⟩:=f26
  ·obtain f21|f21|f21|f21:=f21
-  ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+  ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
    ·obtain f22|f22:=f22
     ·linarith only[f21,f22]
     ·obtain h1|h1:=lt_or_ge x1 2
@@ -287,36 +285,36 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
               ·linarith only[bad,f10,f13,f15,f20_1,f21,f32,f4_1,f6_1,f9,h12,h14]
    ·linarith only[f20,f21]
   ·obtain f42|f42|f42|f42|f42|f42|f42|f42:=f42
-   ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+   ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
     ·obtain h17|h17:=lt_or_ge ρ 0
      ·linarith only[bad,f10,f13,f15,f20_1,f21,f42,f4_1,f9,h17]
      ·linarith only[bad,f10,f13,f15,f20_1,f42,f5,f7,f9,h17]
     ·linarith only[f20,f42]
    ·linarith only[f13,f19,f42,f6,f7]
-   ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+   ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
     ·obtain h18|h18:=lt_or_ge ρ 0
      ·linarith only[bad,f10,f15,f20_1,f21,f42,f4_1,f8,f9,h18]
      ·linarith only[bad,f10,f13,f15,f20,f20_1,f5,f7,f9,h18]
     ·linarith only[f20,f26,f42,f7]
    ·linarith only[f19,f26,f42,f7,f8]
-   ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+   ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
     ·linarith only[f13,f20_1,f42,f6,f7,f8]
     ·linarith only[f13,f19_1,f20,f42,f6,f7]
    ·linarith only[f13,f19,f26,f42,f6,f7,f8]
    ·obtain f43|f43|f43|f43|f43|f43|f43|f43:=f43
-    ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+    ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
      ·obtain h19|h19:=lt_or_ge ρ 0
       ·linarith only[bad,f10,f13,f15,f20_1,f21,f43,f4_1,f9,h19]
       ·linarith only[bad,f10,f13,f15,f20_1,f42,f43,f5,f6_1,f9,h19]
      ·linarith only[f20,f43]
     ·linarith only[f13,f19,f43,f6,f7]
-    ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+    ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
      ·obtain h20|h20:=lt_or_ge ρ 0
       ·linarith only[bad,f10,f15,f20_1,f21,f43,f4_1,f8,f9,h20]
       ·linarith only[bad,f10,f13,f15,f20,f20_1,f42,f5,f6_1,f9,h20]
      ·linarith only[f20,f26,f43,f7]
     ·linarith only[f19,f26,f43,f7,f8]
-    ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+    ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
      ·linarith only[f13,f20_1,f43,f6,f7,f8]
      ·linarith only[f13,f19_1,f20,f43,f6,f7]
     ·linarith only[f13,f26,f42,f43,f6,f7,f8]
@@ -324,14 +322,14 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
      ·obtain h22|h22:=lt_or_ge x6 0
       ·linarith only[f35_1,f43,h22]
       ·obtain h23|h23:=lt_or_ge t 1
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·obtain h24|h24:=lt_or_ge ρ 0
          ·linarith only[f19,f21,f6,f8,h23,h24]
          ·linarith only[bad,f10,f13,f15,f20,f20_1,f33,f43,f5,f6_1,f9,h24]
         ·linarith only[bad,f10,f13,f15,f19_1,f20,f42,f5,f6,f9,h23]
        ·obtain h25|h25:=lt_or_ge x3 0
         ·linarith only[bad,f10,f16,f19_1,f26,f3,f31_1,f33,f43,f4_1,f6_1,f9,h21,h25]
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[bad,f10,f15,f20,f20_1,f26,f4_1,f6_1,f9,g2_1,h21,h23]
          ·obtain h26|h26:=lt_or_ge x2 1
           ·linarith only[f11_1,f20,h26]
@@ -357,7 +355,7 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
         ·linarith only[bad,f10,f15,f16,f19_1,f21,f3,f32,f4_1,f6_1,f9,h31,h32]
        ·linarith only[bad,f10,f13,f15,f16,f19_1,f21,f3_1,f4_1,f9,h31]
       ·obtain h33|h33:=lt_or_ge x3 0
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[f19,f20,f26,f31_1,g2,h21,h33]
         ·obtain h34|h34:=lt_or_ge x6 0
          ·linarith only[f35_1,f43,h34]
@@ -390,14 +388,14 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
      ·obtain h45|h45:=lt_or_ge x5 0
       ·linarith only[f33_1,f42,h45]
       ·obtain h46|h46:=lt_or_ge t 1
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·obtain h47|h47:=lt_or_ge ρ 0
          ·linarith only[f19,f21,f6,f8,h46,h47]
          ·linarith only[bad,f10,f13,f15,f20,f20_1,f33,f5,f6_1,f9,h45,h47]
         ·linarith only[bad,f10,f13,f15,f19_1,f20,f33,f5,f6,f9,h45,h46]
        ·obtain h48|h48:=lt_or_ge x3 0
         ·linarith only[bad,f10,f16,f19_1,f26,f31_1,f42,f4_1,f6_1,f9,g2_1,h44,h48]
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[bad,f10,f15,f20,f20_1,f26,f4_1,f6_1,f9,g2_1,h44,h46]
          ·obtain h49|h49:=lt_or_ge x2 1
           ·linarith only[f11_1,f20,h49]
@@ -423,7 +421,7 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
         ·linarith only[bad,f10,f15,f16,f19_1,f21,f3,f32,f4_1,f6_1,f9,h54,h55]
        ·linarith only[bad,f10,f13,f15,f16,f19_1,f21,f3_1,f4_1,f9,h54]
       ·obtain h56|h56:=lt_or_ge x3 0
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[f19,f20,f26,f31_1,g2,h44,h56]
         ·obtain h57|h57:=lt_or_ge x5 0
          ·linarith only[f33_1,f42,h57]
@@ -437,7 +435,7 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
        ·linarith only[f19_1,f97,g2_1,h60]
        ·obtain h61|h61:=lt_or_ge t 3
         ·obtain h62|h62:=lt_or_ge x6 1
-         ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+         ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
           ·linarith only[f13,f19,f20,f21,f33_1,f43,f6,f97,h62]
           ·obtain h63|h63:=lt_or_ge x2 2
            ·linarith only[f11_1,f13,f20_1,f21,f33_1,f43,f6,f97,h62,h63]
@@ -453,7 +451,7 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
       ·linarith only[f19,f97]
       ·linarith only[f19_1,f97]
    ·obtain f43|f43|f43|f43|f43|f43|f43|f43:=f43
-    ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+    ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
      ·obtain h66|h66:=lt_or_ge x6 0
       ·linarith only[f13,f19,f26,f35_1,f42,f43,f6,f7,h66]
       ·obtain h67|h67:=lt_or_ge ρ 0
@@ -461,13 +459,13 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
        ·linarith only[bad,f10,f13,f15,f20_1,f43,f5,f6_1,f9,g7,h66,h67]
      ·linarith only[f20,f43]
     ·linarith only[f13,f19,f43,f6,f7]
-    ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+    ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
      ·obtain h68|h68:=lt_or_ge ρ 0
       ·linarith only[bad,f10,f15,f20_1,f21,f43,f4_1,f8,f9,h68]
       ·linarith only[bad,f10,f13,f15,f20,f20_1,f5,f7,f9,h68]
      ·linarith only[f20,f26,f43,f7]
     ·linarith only[f19,f26,f43,f7,f8]
-    ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+    ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
      ·linarith only[f13,f20_1,f43,f6,f7,f8]
      ·linarith only[f13,f19_1,f20,f43,f6,f7]
     ·linarith only[f13,f19,f26,f43,f6,f7,f8]
@@ -475,14 +473,14 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
      ·obtain h70|h70:=lt_or_ge x6 0
       ·linarith only[f35_1,f43,h70]
       ·obtain h71|h71:=lt_or_ge t 1
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·obtain h72|h72:=lt_or_ge ρ 0
          ·linarith only[f19,f21,f6,f8,h71,h72]
          ·linarith only[bad,f10,f13,f15,f20,f20_1,f33,f43,f5,f6_1,f9,h72]
         ·linarith only[bad,f10,f13,f15,f19_1,f20,f33,f43,f5,f6,f9,h71]
        ·obtain h73|h73:=lt_or_ge x3 0
         ·linarith only[bad,f10,f16,f19_1,f26,f31_1,f33,f43,f4_1,f6_1,f9,g2_1,h69,h73]
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[bad,f10,f15,f20,f20_1,f26,f3,f4_1,f6_1,f9,h69,h71]
          ·obtain h74|h74:=lt_or_ge x2 1
           ·linarith only[f11_1,f20,h74]
@@ -508,7 +506,7 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
         ·linarith only[bad,f10,f15,f16,f19_1,f21,f3,f32,f4_1,f6_1,f9,h79,h80]
        ·linarith only[bad,f10,f13,f15,f16,f19_1,f21,f3_1,f4_1,f9,h79]
       ·obtain h81|h81:=lt_or_ge x3 0
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[f19,f20,f26,f31_1,g2,h69,h81]
         ·obtain h82|h82:=lt_or_ge x6 0
          ·linarith only[f35_1,f43,h82]
@@ -536,7 +534,7 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
       ·linarith only[f19,f97]
       ·linarith only[f19_1,f97]
     ·obtain h91|h91:=lt_or_ge t 1
-     ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+     ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
       ·obtain h92|h92:=lt_or_ge ρ 0
        ·linarith only[f19,f21,f6,f8,h91,h92]
        ·linarith only[bad,f10,f13,f15,f20,f20_1,f4,f5,f9,h92]
@@ -590,7 +588,7 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
             ·linarith only[bad,f10,f11,f13,f16,f19_1,f21,f3_1,f4_1,f9,h106,h109]
          ·linarith only[bad,f10,f11,f13,f17,f19_1,f21,f3_1,f4_1,f9,h102,h105]
        ·obtain h111|h111:=lt_or_ge x3 0
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[f19,f20,f26,f31_1,g2,h102,h111]
          ·obtain h112|h112:=lt_or_ge x4 1
           ·linarith only[f32_1,h112,h91]
@@ -604,7 +602,7 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
          ·linarith only[bad,f10,f15,f16,f19_1,f21,f3,f32,f4_1,f6_1,f9,h114,h115]
         ·linarith only[bad,f10,f13,f15,f16,f19_1,f21,f3_1,f4_1,f9,h114]
        ·obtain h116|h116:=lt_or_ge x3 0
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[f19,f20,f26,f31_1,g2,h102,h116]
          ·obtain h117|h117:=lt_or_ge x4 1
           ·linarith only[f32_1,h117,h91]
@@ -649,7 +647,7 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
        ·linarith only[bad,f10,f13,f15,f16,f19_1,f21,f4_1,f9,f97]
        ·linarith only[f19,f97]
        ·linarith only[f19_1,f97]
-  ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+  ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
    ·obtain f22|f22:=f22
     ·linarith only[f20,f22]
     ·obtain h132|h132:=lt_or_ge x1 2
@@ -698,7 +696,7 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
     ·obtain h149|h149:=lt_or_ge x2 1
      ·linarith only[f11_1,f20,h149]
      ·linarith only[bad,f10,f11,f13,f16,f19_1,f21,f4_1,f5,f9,h149]
-  ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+  ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
    ·obtain h150|h150:=lt_or_ge x5 1
     ·obtain h151|h151:=lt_or_ge x6 0
      ·linarith only[f13,f19,f20,f26,f6,f7,g7_1,h151]
@@ -732,23 +730,23 @@ theorem bpLdeep0k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
    ·obtain h156|h156:=lt_or_ge x4 1
     ·linarith only[f19,f26,f32_1,f6,f7,h156]
     ·linarith only[bad,f10,f14,f15,f16,f19_1,f26,f32,f5,f6_1,f9,h156]
-theorem bpSdeep0k1 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 1 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  255069*((8*a+20*ρ-8*τ))+2040362*(H)-80914*(a)-112325*(y)-1959429*(τ)+2449287*(ucQ76 2 τ)+107903*(i)+426875*(m)-1038170*((a%2))+3110141:=by
+theorem bpSdeep0k1{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 1 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
+ (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
+ 0<=255069*((8*a+20*ρ-8*τ))+2040362*(H)-80914*(a)-112325*(y)-1959429*(τ)+2449287*(ucQ76 2 τ)+107903*(i)+426875*(m)-1038170*((a%2))+3110141:=by
  have hL:=bpLdeep0k1 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bpFdeep1 s dv info lev)
  linarith only[hL]
-theorem bpLdeep0k2 (H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ) (hh:bpHdeep2 H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ) :
- 0 ≤ 2040362*H+1959638*a+107903*i+426875*m-1038170*x0-728414*xA+2449287*xC-112325*y+5101380*ρ-3999981*τ:=by
- obtain ⟨_,_,⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,f10,f13,_,f15,f16,f17,⟨f19,f19_1⟩,f20,f21,f22,f26,f27,⟨f36,f36_1⟩,f97,_,⟨f110,f110_1⟩,⟨f111,_⟩,f112,_,⟨_,f114_1⟩,_,_,_,_,_,_,_,⟨_,g2_1⟩,_,_,_,_⟩:=hh
+theorem bpLdeep0k2(H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ)(hh:bpHdeep2 H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ) :
+ 0<=2040362*H+1959638*a+107903*i+426875*m-1038170*x0-728414*xA+2449287*xC-112325*y+5101380*ρ-3999981*τ:=by
+ obtain⟨_,_,⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,f10,f13,_,f15,f16,f17,⟨f19,f19_1⟩,f20,f21,f22,f26,f27,⟨f36,f36_1⟩,f97,_,⟨f110,f110_1⟩,⟨f111,_⟩,f112,_,⟨_,f114_1⟩,_,_,_,_,_,_,_,⟨_,g2_1⟩,_,_,_,_⟩:=hh
  by_contra! bad0
- have bad : 0 ≤ -2040362*H-1959638*a-107903*i-426875*m+1038170*x0+728414*xA-2449287*xC+112325*y-5101380*ρ+3999981*τ-1 := by clear * - bad0;omega
+ have bad:0 <=-2040362*H-1959638*a-107903*i-426875*m+1038170*x0+728414*xA-2449287*xC+112325*y-5101380*ρ+3999981*τ-1:=by clear*-bad0;omega
  obtain f21|f21|f21|f21:=f21
- ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+ ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
   ·obtain f22|f22:=f22
    ·linarith only[f21,f22]
    ·obtain h1|h1:=lt_or_ge t 1
-    ·obtain ⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩:=f26
+    ·obtain⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩:=f26
      ·linarith only[bad,f10,f13,f15,f20_1,f21,f22,f26,f26_1,f5,f9]
      ·linarith only[f13,f19,f26,f6,h1]
     ·obtain h2|h2:=lt_or_ge x1 1
@@ -776,7 +774,7 @@ theorem bpLdeep0k2 (H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ) (hh:bpHdee
              ·linarith only[bad,f10,f13,f15,f20_1,f21,f22,f27,f3_1,f4_1,f9,h12]
   ·linarith only[f20,f21]
  ·obtain h13|h13:=lt_or_ge x2 1
-  ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+  ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
    ·linarith only[bad,f10,f114_1,f13,f15,f20,f20_1,f21,f27,f5,f6,f9,h13]
    ·linarith only[f13,f20_1,f36_1,f6,f7,h13]
   ·obtain f97|f97|f97|f97|f97|f97|f97|f97|f97|f97:=f97
@@ -826,11 +824,11 @@ theorem bpLdeep0k2 (H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ) (hh:bpHdee
    ·linarith only[bad,f10,f13,f15,f16,f19_1,f21,f27,f4_1,f9,f97]
    ·linarith only[f19,f97]
    ·linarith only[f19_1,f97]
- ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+ ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
   ·obtain f22|f22:=f22
    ·linarith only[f20,f22]
    ·obtain h26|h26:=lt_or_ge t 1
-    ·obtain ⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩:=f26
+    ·obtain⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩:=f26
      ·linarith only[bad,f10,f13,f15,f20,f20_1,f22,f26,f26_1,f5,f9]
      ·linarith only[f13,f19,f26,f6,h26]
     ·obtain h27|h27:=lt_or_ge x1 1
@@ -859,11 +857,11 @@ theorem bpLdeep0k2 (H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ) (hh:bpHdee
   ·obtain h38|h38:=lt_or_ge x2 1
    ·linarith only[f13,f20_1,f36_1,f6,f7,h38]
    ·linarith only[bad,f10,f13,f15,f19_1,f20,f21,f27,f36,f4_1,f6_1,f9,h38]
- ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+ ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
   ·obtain f22|f22:=f22
    ·linarith only[f20,f22]
    ·obtain h39|h39:=lt_or_ge t 1
-    ·obtain ⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩:=f26
+    ·obtain⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩:=f26
      ·linarith only[bad,f10,f13,f15,f20,f20_1,f22,f26,f26_1,f5,f9]
      ·linarith only[f13,f19,f26,f6,h39]
     ·obtain h40|h40:=lt_or_ge x1 1
@@ -876,17 +874,17 @@ theorem bpLdeep0k2 (H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ) (hh:bpHdee
        ·linarith only[bad,f10,f112,f15,f20_1,f21,f27,f3_1,f6_1,f9,g2_1,h41,h43]
        ·linarith only[bad,f10,f112,f13,f15,f20_1,f21,f27,f3_1,f4_1,f9,h43]
   ·linarith only[bad,f10,f13,f15,f19_1,f20,f21,f27,f4_1,f5,f9]
-theorem bpSdeep0k2 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 2 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  255069*((8*a+20*ρ-8*τ))+2040362*(H)-80914*(a)-112325*(y)-1959429*(τ)+2449287*(ucQ76 2 τ)+107903*(i)+426875*(m)-1038170*((a%2))-728414*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
+theorem bpSdeep0k2{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 2 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
+ (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
+ 0<=255069*((8*a+20*ρ-8*τ))+2040362*(H)-80914*(a)-112325*(y)-1959429*(τ)+2449287*(ucQ76 2 τ)+107903*(i)+426875*(m)-1038170*((a%2))-728414*(if (1:ℤ)<=a then (1:ℤ) else 0)+0:=by
  have hL:=bpLdeep0k2 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bpFdeep2 s dv info lev)
  linarith only[hL]
-theorem bpLdeep0k3 (H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ:ℤ) (hh:bpHdeep3 H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ) :
- 0 ≤ 2040362*H+1959638*a+107903*i+426875*m-1038170*x0+2449287*xC-112325*y+5101380*ρ-3999981*τ-7092643:=by
- obtain ⟨_,_,_,⟨f6,f6_1⟩,_,f9,f10,⟨f11,f11_1⟩,f13,f14,f15,f16,⟨f19,f19_1⟩,f20,⟨f22,f22_1⟩,⟨f25,f25_1⟩,_,_,_,_,_,⟨f113,f113_1⟩,_,_,_,_,_,⟨gC,gC_1⟩,⟨g1,_⟩,_,_,_,_,⟨_,g6_1⟩⟩:=hh
+theorem bpLdeep0k3(H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ:ℤ)(hh:bpHdeep3 H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ) :
+ 0<=2040362*H+1959638*a+107903*i+426875*m-1038170*x0+2449287*xC-112325*y+5101380*ρ-3999981*τ-7092643:=by
+ obtain⟨_,_,_,⟨f6,f6_1⟩,_,f9,f10,⟨f11,f11_1⟩,f13,f14,f15,f16,⟨f19,f19_1⟩,f20,⟨f22,f22_1⟩,⟨f25,f25_1⟩,_,_,_,_,_,⟨f113,f113_1⟩,_,_,_,_,_,⟨gC,gC_1⟩,⟨g1,_⟩,_,_,_,_,⟨_,g6_1⟩⟩:=hh
  by_contra! bad0
- have bad : 0 ≤ -2040362*H-1959638*a-107903*i-426875*m+1038170*x0-2449287*xC+112325*y-5101380*ρ+3999981*τ+7092642 := by clear * - bad0;omega
+ have bad:0 <=-2040362*H-1959638*a-107903*i-426875*m+1038170*x0-2449287*xC+112325*y-5101380*ρ+3999981*τ+7092642:=by clear*-bad0;omega
  obtain h1|h1:=lt_or_ge x2 1
  ·linarith only[f13,f19,f22,f25_1,f6,h1]
  ·obtain h2|h2:=lt_or_ge x3 0
@@ -896,7 +894,7 @@ theorem bpLdeep0k3 (H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ:ℤ) (hh:bpHdeep3 
     ·linarith only[f113_1,f16,f19,f22,gC,h2,h3,h4]
     ·obtain h5|h5:=lt_or_ge x3 (-3)
      ·obtain h6|h6:=lt_or_ge xC 5
-      ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+      ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
        ·linarith only[f113_1,f19,f20,f22,h3,h5]
        ·linarith only[f113_1,f14,f16,f20_1,f22,h5,h6]
       ·obtain h7|h7:=lt_or_ge x1 4
@@ -911,22 +909,22 @@ theorem bpLdeep0k3 (H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ:ℤ) (hh:bpHdeep3 
       ·linarith only[bad,f10,f113,f19_1,f22_1,f25,f6_1,f9,g1,g6_1,gC_1,h1,h10,h4,h5]
   ·obtain h11|h11:=lt_or_ge τ 2
    ·obtain h12|h12:=lt_or_ge x1 1
-    ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+    ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
      ·linarith only[bad,f10,f14,f15,f20,f20_1,f22_1,f25,f6_1,f9,g1,g6_1,h1]
      ·linarith only[f11_1,f20,h12]
     ·linarith only[f11,h11,h12]
    ·linarith only[bad,f10,f113,f16,f19_1,f22_1,f25,f6_1,f9,g1,g6_1,h1,h11,h2]
-theorem bpSdeep0k3 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  255069*((8*a+20*ρ-8*τ))+2040362*(H)-80914*(a)-112325*(y)-1959429*(τ)+2449287*(ucQ76 2 τ)+107903*(i)+426875*(m)-1038170*((a%2))-7092643:=by
+theorem bpSdeep0k3{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 3 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
+ (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
+ 0<=255069*((8*a+20*ρ-8*τ))+2040362*(H)-80914*(a)-112325*(y)-1959429*(τ)+2449287*(ucQ76 2 τ)+107903*(i)+426875*(m)-1038170*((a%2))-7092643:=by
  have hL:=bpLdeep0k3 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bpFdeep3 s dv info lev)
  linarith only[hL]
-theorem bpLdeep0k4 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:bpHdeep4 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ) :
- 0 ≤ 2040362*H+1959638*a+107903*i+426875*m-1038170*x0+2449287*xC-112325*y+5101380*ρ-3999981*τ:=by
- obtain ⟨_,_,_,⟨f3,f3_1⟩,⟨_,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨f11,f11_1⟩,⟨f12,f12_1⟩,f13,f14,f15,f16,f17,f18,⟨f19,f19_1⟩,f20,_,f24,f31,⟨f33,f33_1⟩,⟨f34,f34_1⟩,⟨f35,f35_1⟩,_,⟨f37,f37_1⟩,_,_,_,f44,f45,f97,_,_,⟨f111,_⟩,_,⟨_,f113_1⟩,⟨_,f114_1⟩,_,_,_,⟨gdv,_⟩,⟨gC,_⟩,_,⟨g2,g2_1⟩,_,_,_,_,_,⟨g8,g8_1⟩,⟨g9,_⟩⟩:=hh
+theorem bpLdeep0k4(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ)(hh:bpHdeep4 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ) :
+ 0<=2040362*H+1959638*a+107903*i+426875*m-1038170*x0+2449287*xC-112325*y+5101380*ρ-3999981*τ:=by
+ obtain⟨_,_,_,⟨f3,f3_1⟩,⟨_,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨f11,f11_1⟩,⟨f12,f12_1⟩,f13,f14,f15,f16,f17,f18,⟨f19,f19_1⟩,f20,_,f24,f31,⟨f33,f33_1⟩,⟨f34,f34_1⟩,⟨f35,f35_1⟩,_,⟨f37,f37_1⟩,_,_,_,f44,f45,f97,_,_,⟨f111,_⟩,_,⟨_,f113_1⟩,⟨_,f114_1⟩,_,_,_,⟨gdv,_⟩,⟨gC,_⟩,_,⟨g2,g2_1⟩,_,_,_,_,_,⟨g8,g8_1⟩,⟨g9,_⟩⟩:=hh
  by_contra! bad0
- have bad : 0 ≤ -2040362*H-1959638*a-107903*i-426875*m+1038170*x0-2449287*xC+112325*y-5101380*ρ+3999981*τ-1 := by clear * - bad0;omega
+ have bad:0 <=-2040362*H-1959638*a-107903*i-426875*m+1038170*x0-2449287*xC+112325*y-5101380*ρ+3999981*τ-1:=by clear*-bad0;omega
  obtain f31|f31|f31:=f31
  ·obtain f44|f44|f44|f44|f44|f44|f44|f44:=f44
   ·obtain h1|h1:=lt_or_ge t 1
@@ -1259,13 +1257,13 @@ theorem bpLdeep0k4 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
   ·obtain h103|h103:=lt_or_ge t 1
    ·linarith only[bad,f10,f13,f14,f15,f31,f5,f6,f9,g9,gC,h103]
    ·linarith only[bad,f10,f13,f15,f20,f31,f4_1,f6_1,f9,g9,gC,h103]
-theorem bpSdeep0k4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  255069*((8*a+20*ρ-8*τ))+2040362*(H)-80914*(a)-112325*(y)-1959429*(τ)+2449287*(ucQ76 2 τ)+107903*(i)+426875*(m)-1038170*((a%2))+0:=by
+theorem bpSdeep0k4{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 4 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
+ (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
+ 0<=255069*((8*a+20*ρ-8*τ))+2040362*(H)-80914*(a)-112325*(y)-1959429*(τ)+2449287*(ucQ76 2 τ)+107903*(i)+426875*(m)-1038170*((a%2))+0:=by
  have hL:=bpLdeep0k4 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bpFdeep4 s dv info lev)
  linarith only[hL]
-theorem bpCdeep0 {j:ℕ} (lev:2≤j) :
+theorem bpCdeep0{j:ℕ}(lev:2<=j) :
  uAC676 ⟨255069,2040362,-80914,-112325,-1959429,2449287,0⟩ bpRdeep0 2 5 j:=by
  intro k a H ρ τ y t φ i m s div _ info
  have cap:=s.kind
@@ -1277,33 +1275,33 @@ theorem bpCdeep0 {j:ℕ} (lev:2≤j) :
   norm_num [bpRdeep0,Rate.pen,Rate.node,Mix.eval] at v ⊢
   linarith only[v]
  ·have v:=bpSdeep0k2 s div info lev
-  by_cases ap : (1:ℤ) ≤ a <;> norm_num [bpRdeep0,Rate.pen,Rate.node,Mix.eval,ap] at v ⊢ <;> linarith only[v]
+  by_cases ap:(1:ℤ)<=a<;>norm_num [bpRdeep0,Rate.pen,Rate.node,Mix.eval,ap] at v ⊢<;>linarith only[v]
  ·have v:=bpSdeep0k3 s div info lev
   norm_num [bpRdeep0,Rate.pen,Rate.node,Mix.eval] at v ⊢
   linarith only[v]
  ·have v:=bpSdeep0k4 s div info lev
   norm_num [bpRdeep0,Rate.pen,Rate.node,Mix.eval] at v ⊢
   linarith only[v]
-theorem bpEdeep0 {W A R H Y₀ S U C B n0 n1 v den E i m:ℤ}
- (b:Bounds W A R H Y₀ S U C B) (uc:4*U≤W+n0+n1)
+theorem bpEdeep0{W A R H Y₀ S U C B n0 n1 v den E i m:ℤ}
+ (b:Bounds W A R H Y₀ S U C B)(uc:4*U<=W+n0+n1)
  (paid:bpRdeep0.total
   ((⟨255069,2040362,-80914,-112325,-1959429,2449287,0⟩:Mix).eval
    (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m):
   boostedPaid76 bpRdeep0
    3999978 0 W n0 n1 v den E i m:=by
- obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
+ obtain⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold boostedPaid76
- simp only[bpRdeep0,Rate.total, Mix.eval] at paid ⊢
+ simp only[bpRdeep0,Rate.total,Mix.eval] at paid ⊢
  norm_num
- rcases ha with ha|ha <;> linarith only[hm,hu,hy,he,hc,hn,hb,ha,paid,uc]
-def bpRdeep1 : Rate:=⟨5816317,2909609,4364467,1088896,107903,38338,426875⟩
-theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:bpHdeep0 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ) :
- 0 ≤ 2545184*H+1454816*a+107903*i+426875*m-1088896*x0+3463630*xC-365911*y+3637040*ρ-3999982*τ+5816317:=by
- obtain ⟨_,_,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,f10,⟨f11,f11_1⟩,⟨f12,f12_1⟩,f13,f14,f15,f16,f17,⟨f19,f19_1⟩,f20,f21,_,f23,⟨f27,f27_1⟩,_,⟨f29,f29_1⟩,_,_,_,f36,f37,f97,_,⟨_,f110_1⟩,_,f112,⟨f113,f113_1⟩,⟨f114,f114_1⟩,_,_,_,_,⟨gC,_⟩,⟨g1,g1_1⟩,_,_,_,_,_,_,⟨g8,_⟩,⟨g9,g9_1⟩⟩:=hh
+ rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,ha,paid,uc]
+def bpRdeep1:Rate:=⟨5816317,2909609,4364467,1088896,107903,38338,426875⟩
+theorem bpLdeep1k0(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ)(hh:bpHdeep0 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ) :
+ 0<=2545184*H+1454816*a+107903*i+426875*m-1088896*x0+3463630*xC-365911*y+3637040*ρ-3999982*τ+5816317:=by
+ obtain⟨_,_,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,f10,⟨f11,f11_1⟩,⟨f12,f12_1⟩,f13,f14,f15,f16,f17,⟨f19,f19_1⟩,f20,f21,_,f23,⟨f27,f27_1⟩,_,⟨f29,f29_1⟩,_,_,_,f36,f37,f97,_,⟨_,f110_1⟩,_,f112,⟨f113,f113_1⟩,⟨f114,f114_1⟩,_,_,_,_,⟨gC,_⟩,⟨g1,g1_1⟩,_,_,_,_,_,_,⟨g8,_⟩,⟨g9,g9_1⟩⟩:=hh
  by_contra! bad0
- have bad : 0 ≤ -2545184*H-1454816*a-107903*i-426875*m+1088896*x0-3463630*xC+365911*y-3637040*ρ+3999982*τ-5816318 := by clear * - bad0;omega
+ have bad:0 <=-2545184*H-1454816*a-107903*i-426875*m+1088896*x0-3463630*xC+365911*y-3637040*ρ+3999982*τ-5816318:=by clear*-bad0;omega
  obtain f23|f23|f23:=f23
- ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+ ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
   ·linarith only[bad,f10,f13,f14,f15,f20_1,f23,f4_1,f9]
   ·linarith only[f20,f23]
  ·obtain f36|f36|f36|f36|f36|f36|f36|f36:=f36
@@ -1340,7 +1338,7 @@ theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
        ·linarith only[bad,f10,f13,f15,f19_1,f21,f23,f4_1,f9,g1,h3]
        ·obtain h4|h4:=lt_or_ge t 3
         ·obtain h5|h5:=lt_or_ge ρ 0
-         ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+         ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
           ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f6,f9,g1,h3,h4]
           ·linarith only[bad,f10,f13,f15,f20_1,f21,f6,f9,g1,h3,h4,h5]
          ·obtain f17|f17|f17:=f17
@@ -1374,7 +1372,7 @@ theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
        ·linarith only[bad,f10,f13,f15,f19_1,f21,f23,f4_1,f9,g1,h10]
        ·obtain h11|h11:=lt_or_ge t 3
         ·obtain h12|h12:=lt_or_ge ρ 0
-         ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+         ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
           ·linarith only[bad,f10,f114,f13,f15,f20,f20_1,f21,f4_1,f6_1,f9,h9]
           ·linarith only[bad,f10,f13,f15,f20_1,f21,f6,f9,g1,h10,h11,h12]
          ·obtain f17|f17|f17:=f17
@@ -1413,7 +1411,7 @@ theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
        ·linarith only[bad,f10,f13,f15,f19_1,f21,f23,f4_1,f9,g1,h16]
        ·obtain h17|h17:=lt_or_ge t 3
         ·obtain h18|h18:=lt_or_ge ρ 0
-         ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+         ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
           ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f6,f9,g1,h16,h17]
           ·linarith only[bad,f10,f13,f15,f20_1,f21,f6,f9,g1,h16,h17,h18]
          ·obtain f17|f17|f17:=f17
@@ -1436,7 +1434,7 @@ theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
        ·linarith only[bad,f10,f13,f15,f19_1,f21,f23,f4_1,f9,g1,h16]
        ·linarith only[bad,f10,f13,f15,f19_1,f21,f23,f4_1,f9,g1,h16]
    ·obtain h25|h25:=lt_or_ge t 1
-    ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+    ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
      ·linarith only[bad,f10,f13,f15,f19,f20,f23,f5,f6,f9,h25]
      ·obtain h26|h26:=lt_or_ge x4 0
       ·obtain f17|f17|f17:=f17
@@ -1462,7 +1460,7 @@ theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
        ·linarith only[bad,f10,f13,f15,f19_1,f21,f23,f4_1,f9,g1,h28]
        ·obtain h29|h29:=lt_or_ge t 3
         ·obtain h30|h30:=lt_or_ge x4 1
-         ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+         ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
           ·linarith only[f114,f19,f20,f23,f36,f37,g9,h27,h28,h30]
           ·obtain f17|f17|f17:=f17
            ·linarith only[f13,f17,f20_1,f23,f36,f37,f6,g9,h28,h30]
@@ -1527,7 +1525,7 @@ theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
      ·linarith only[f19_1,f97,g9_1,h45]
      ·obtain h46|h46:=lt_or_ge t 3
       ·obtain h47|h47:=lt_or_ge ρ 0
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[bad,f10,f13,f15,f20,f20_1,f23,f6,f9,g1,h45,h46]
         ·linarith only[bad,f10,f13,f15,f20_1,f23,f6,f9,g1,h45,h46,h47]
        ·obtain f17|f17|f17:=f17
@@ -1548,7 +1546,7 @@ theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
      ·linarith only[bad,f10,f12,f13,f16,f19_1,f36,f4_1,f5,f6_1,f9,h50]
     ·obtain h53|h53:=lt_or_ge x2 0
      ·obtain h54|h54:=lt_or_ge x6 2
-      ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+      ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
        ·linarith only[bad,f10,f12_1,f13,f15,f20,f20_1,f23,f4_1,f9,h53]
        ·obtain h55|h55:=lt_or_ge x8 2
         ·linarith only[bad,f10,f12_1,f15,f19_1,f20,f23,f4_1,f9,g1_1,h53,h55]
@@ -1590,7 +1588,7 @@ theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
      ·linarith only[f19_1,f97,g9_1,h66]
      ·obtain h67|h67:=lt_or_ge t 3
       ·obtain h68|h68:=lt_or_ge ρ 0
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[bad,f10,f13,f15,f20,f20_1,f23,f6,f9,g1,h66,h67]
         ·linarith only[bad,f10,f13,f15,f20_1,f23,f6,f9,g1,h66,h67,h68]
        ·obtain f17|f17|f17:=f17
@@ -1609,7 +1607,7 @@ theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
      ·linarith only[bad,f10,f12,f13,f16,f19_1,f36,f4_1,f5,f6_1,f9,h70]
     ·obtain h73|h73:=lt_or_ge x2 0
      ·obtain h74|h74:=lt_or_ge x6 2
-      ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+      ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
        ·linarith only[bad,f10,f12_1,f13,f15,f20,f20_1,f23,f4_1,f9,h73]
        ·obtain h75|h75:=lt_or_ge x8 2
         ·linarith only[bad,f10,f12_1,f15,f19_1,f20,f23,f9,g1,g9_1,h73,h75]
@@ -1641,7 +1639,7 @@ theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
       ·linarith only[f113_1,f27,f37,f97,h79]
       ·obtain h80|h80:=lt_or_ge x3 1
        ·linarith only[bad,f10,f113,f13,f15,f19_1,f23,f36,f5,f6,f9,h79,h80]
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[bad,f10,f13,f15,f20,f20_1,f23,f27,f4_1,f6_1,f9,h80]
         ·linarith only[bad,f10,f13,f15,f19_1,f20,f27,f4_1,f6,f9,f97,h80]
     ·obtain h81|h81:=lt_or_ge x3 3
@@ -1665,14 +1663,14 @@ theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
        ·linarith only[bad,f10,f113_1,f16,f19,f23,f27,f37,f6_1,f9,f97,g1,h88,h89]
       ·obtain h90|h90:=lt_or_ge x3 1
        ·linarith only[bad,f10,f113,f13,f15,f19_1,f23,f36,f5,f6,f9,h88,h90]
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[bad,f10,f13,f15,f20,f20_1,f23,f27,f4_1,f6_1,f9,h90]
         ·linarith only[bad,f10,f13,f15,f19_1,f20,f27,f4_1,f6_1,f9,f97,h90]
     ·obtain h91|h91:=lt_or_ge x8 2
      ·linarith only[f19_1,f97,g9_1,h91]
      ·obtain h92|h92:=lt_or_ge t 3
       ·obtain h93|h93:=lt_or_ge ρ 0
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[bad,f10,f13,f15,f20,f20_1,f23,f6,f9,g1,h91,h92]
         ·linarith only[bad,f10,f13,f15,f20_1,f23,f6,f9,g1,h91,h92,h93]
        ·obtain f17|f17|f17:=f17
@@ -1701,7 +1699,7 @@ theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
      ·linarith only[bad,f10,f12,f13,f16,f19_1,f27,f37,f4_1,f5,f6_1,f9,h100]
     ·obtain h103|h103:=lt_or_ge x2 0
      ·obtain h104|h104:=lt_or_ge x6 2
-      ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+      ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
        ·linarith only[bad,f10,f12_1,f13,f15,f20,f20_1,f23,f4_1,f9,h103]
        ·obtain h105|h105:=lt_or_ge x8 2
         ·linarith only[bad,f10,f12_1,f15,f19_1,f20,f23,f4_1,f9,g9_1,h103,h105]
@@ -1712,7 +1710,7 @@ theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
     ·linarith only[f19_1,f97]
    ·obtain h106|h106:=lt_or_ge t 1
     ·obtain h107|h107:=lt_or_ge x3 (-1)
-     ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+     ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
       ·linarith only[f13,f14,f19,f20,f36,f6,f7,h107]
       ·obtain h108|h108:=lt_or_ge ρ 1
        ·linarith only[f14,f20_1,f23,f36,f6,h107,h108]
@@ -1751,7 +1749,7 @@ theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
        ·linarith only[f19_1,f97]
       ·obtain h118|h118:=lt_or_ge t 3
        ·obtain h119|h119:=lt_or_ge x4 1
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[f114,f19,f20,f23,f36,f37,f6,g9,h114,h115,h119]
          ·obtain f17|f17|f17:=f17
           ·linarith only[f13,f17,f20_1,f23,f36,f37,f6,g9,h115,h119]
@@ -1765,20 +1763,20 @@ theorem bpLdeep1k0 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
         ·obtain h122|h122:=lt_or_ge x4 2
          ·linarith only[f37,h120,h122]
          ·linarith only[bad,f10,f13,f15,f16,f19_1,f23,f27,f29,f4_1,f6_1,f9,h122]
-theorem bpSdeep1k0 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 0 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  181852*((8*a+20*ρ-8*τ))+2545184*(H)-365911*(y)-2545166*(τ)+3463630*(ucQ76 2 τ)+107903*(i)+426875*(m)-1088896*((a%2))+5816317:=by
+theorem bpSdeep1k0{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 0 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
+ (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
+ 0<=181852*((8*a+20*ρ-8*τ))+2545184*(H)-365911*(y)-2545166*(τ)+3463630*(ucQ76 2 τ)+107903*(i)+426875*(m)-1088896*((a%2))+5816317:=by
  have hL:=bpLdeep1k0 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bpFdeep0 s dv info lev)
  linarith only[hL]
-theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpHdeep1 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ) :
- 0 ≤ 2545184*H+1454816*a+107903*i+426875*m-1088896*x0+3463630*xC-365911*y+3637040*ρ-3999982*τ+2909609:=by
- obtain ⟨_,_,_,⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨f11,f11_1⟩,f13,f14,f15,f16,f17,f18,⟨f19,f19_1⟩,f20,f21,f22,f26,⟨f31,f31_1⟩,⟨f32,f32_1⟩,⟨f33,f33_1⟩,_,⟨f35,f35_1⟩,_,_,_,f42,f43,f97,_,_,⟨f111,_⟩,_,_,⟨_,f114_1⟩,_,_,_,⟨gdv,_⟩,⟨gC,_⟩,⟨g1,_⟩,⟨g2,g2_1⟩,⟨g3,_⟩,⟨g4,_⟩,_,_,⟨g7,g7_1⟩,⟨g8,_⟩⟩:=hh
+theorem bpLdeep1k1(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ)(hh:bpHdeep1 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ) :
+ 0<=2545184*H+1454816*a+107903*i+426875*m-1088896*x0+3463630*xC-365911*y+3637040*ρ-3999982*τ+2909609:=by
+ obtain⟨_,_,_,⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨f11,f11_1⟩,f13,f14,f15,f16,f17,f18,⟨f19,f19_1⟩,f20,f21,f22,f26,⟨f31,f31_1⟩,⟨f32,f32_1⟩,⟨f33,f33_1⟩,_,⟨f35,f35_1⟩,_,_,_,f42,f43,f97,_,_,⟨f111,_⟩,_,_,⟨_,f114_1⟩,_,_,_,⟨gdv,_⟩,⟨gC,_⟩,⟨g1,_⟩,⟨g2,g2_1⟩,⟨g3,_⟩,⟨g4,_⟩,_,_,⟨g7,g7_1⟩,⟨g8,_⟩⟩:=hh
  by_contra! bad0
- have bad : 0 ≤ -2545184*H-1454816*a-107903*i-426875*m+1088896*x0-3463630*xC+365911*y-3637040*ρ+3999982*τ-2909610 := by clear * - bad0;omega
+ have bad:0 <=-2545184*H-1454816*a-107903*i-426875*m+1088896*x0-3463630*xC+365911*y-3637040*ρ+3999982*τ-2909610:=by clear*-bad0;omega
  obtain f26|⟨f26,f26_1⟩:=f26
  ·obtain f21|f21|f21|f21:=f21
-  ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+  ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
    ·obtain h1|h1:=lt_or_ge x5 0
     ·linarith only[f13,f19,f21,f26,f33_1,f6,f7,h1]
     ·obtain h2|h2:=lt_or_ge x6 0
@@ -1814,36 +1812,36 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
       ·linarith only[bad,f10,f13,f15,f20_1,f21,f5,f6_1,f9,g7,h2,h3]
    ·linarith only[f20,f21]
   ·obtain f42|f42|f42|f42|f42|f42|f42|f42:=f42
-   ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+   ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
     ·obtain h16|h16:=lt_or_ge ρ 0
      ·linarith only[bad,f10,f13,f15,f20_1,f21,f42,f4_1,f9,h16]
      ·linarith only[bad,f10,f13,f15,f20_1,f42,f5,f7,f9,h16]
     ·linarith only[f20,f42]
    ·linarith only[f13,f19,f42,f6,f7]
-   ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+   ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
     ·obtain h17|h17:=lt_or_ge ρ 0
      ·linarith only[bad,f10,f15,f20_1,f21,f42,f4_1,f8,f9,h17]
      ·linarith only[bad,f10,f13,f15,f20,f20_1,f5,f7,f9,h17]
     ·linarith only[f20,f26,f42,f7]
    ·linarith only[f19,f26,f42,f7,f8]
-   ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+   ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
     ·linarith only[f13,f20_1,f42,f6,f7,f8]
     ·linarith only[f13,f19_1,f20,f42,f6,f7]
    ·linarith only[f13,f19,f26,f42,f6,f7,f8]
    ·obtain f43|f43|f43|f43|f43|f43|f43|f43:=f43
-    ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+    ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
      ·obtain h18|h18:=lt_or_ge ρ 0
       ·linarith only[bad,f10,f13,f15,f20_1,f21,f43,f4_1,f9,h18]
       ·linarith only[bad,f10,f13,f15,f20_1,f42,f43,f5,f6_1,f9,h18]
      ·linarith only[f20,f43]
     ·linarith only[f13,f19,f43,f6,f7]
-    ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+    ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
      ·obtain h19|h19:=lt_or_ge ρ 0
       ·linarith only[bad,f10,f15,f20_1,f21,f43,f4_1,f8,f9,h19]
       ·linarith only[bad,f10,f13,f15,f20,f20_1,f42,f5,f6_1,f9,h19]
      ·linarith only[f20,f26,f43,f7]
     ·linarith only[f19,f26,f43,f7,f8]
-    ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+    ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
      ·linarith only[f13,f20_1,f43,f6,f7,f8]
      ·linarith only[f13,f19_1,f20,f43,f6,f7]
     ·linarith only[f13,f26,f42,f43,f6,f7,f8]
@@ -1851,7 +1849,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
      ·obtain h21|h21:=lt_or_ge x6 0
       ·linarith only[f35_1,f43,h21]
       ·obtain h22|h22:=lt_or_ge t 1
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·obtain h23|h23:=lt_or_ge ρ 0
          ·linarith only[f19,f21,f6,f8,h22,h23]
          ·linarith only[bad,f10,f13,f15,f20,f20_1,f33,f43,f5,f6_1,f9,h23]
@@ -1860,14 +1858,14 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
          ·linarith only[bad,f10,f11,f13,f16,f19_1,f33,f43,f5,f6,f9,h22,h24]
        ·obtain h25|h25:=lt_or_ge x3 0
         ·linarith only[bad,f10,f16,f19_1,f26,f3,f31_1,f33,f43,f4_1,f6_1,f9,h20,h25]
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[bad,f10,f15,f20,f20_1,f26,f4_1,f6_1,f9,g2_1,h20,h22]
          ·obtain h26|h26:=lt_or_ge x2 1
           ·linarith only[f11_1,f20,h26]
           ·linarith only[bad,f10,f11,f16,f19_1,f31,f4_1,f6_1,f9,g2_1,h20,h22,h25,h26]
      ·obtain f97|f97|f97|f97|f97|f97|f97|f97|f97|f97:=f97
       ·obtain h27|h27:=lt_or_ge x2 1
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f3_1,f4_1,f9,h20]
         ·linarith only[f11_1,f20,h27]
        ·linarith only[f11,f97,h27]
@@ -1889,7 +1887,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
         ·linarith only[f32_1,f97,h33]
         ·linarith only[bad,f10,f15,f16,f19_1,f21,f3,f32,f4_1,f6_1,f9,h32,h33]
        ·obtain h34|h34:=lt_or_ge x3 2
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[f19,f20,f26,f31_1,g2,h32,h34]
          ·obtain h35|h35:=lt_or_ge x4 2
           ·linarith only[f32_1,f97,h35]
@@ -1915,7 +1913,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
              ·linarith only[bad,f10,f15,f16,f19_1,f21,f3_1,f6_1,f9,g2_1,h41,h43]
              ·linarith only[bad,f10,f13,f15,f16,f19_1,f21,f3_1,f4_1,f9,h43]
       ·obtain h44|h44:=lt_or_ge x3 0
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[f19,f20,f26,f31_1,g2,h20,h44]
         ·obtain h45|h45:=lt_or_ge x6 0
          ·linarith only[f35_1,f43,h45]
@@ -1929,7 +1927,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
        ·linarith only[f19_1,f97,g2_1,h48]
        ·obtain h49|h49:=lt_or_ge t 3
         ·obtain h50|h50:=lt_or_ge ρ 0
-         ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+         ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
           ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f3_1,f6,f9,h48,h49]
           ·linarith only[f20,f20_1,f21,f6,h49,h50]
          ·obtain h51|h51:=lt_or_ge x6 0
@@ -1950,7 +1948,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
           ·linarith only[f32_1,h49,h58]
           ·linarith only[bad,f10,f15,f16,f19_1,f21,f32,f3_1,f6_1,f9,g2_1,h57,h58]
          ·obtain h59|h59:=lt_or_ge x3 2
-          ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+          ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
            ·linarith only[f19,f20,f26,f31_1,g2,h57,h59]
            ·obtain h60|h60:=lt_or_ge x4 2
             ·linarith only[f32_1,h49,h60]
@@ -1984,7 +1982,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
        ·linarith only[bad,f10,f13,f16,f17,f19_1,f33,f43,f4_1,f6_1,f9,f97]
        ·linarith only[bad,f10,f13,f17,f19_1,f3_1,f42,f4_1,f6_1,f9,f97,h20]
       ·obtain h71|h71:=lt_or_ge x3 2
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f4_1,f9,f97]
         ·obtain h72|h72:=lt_or_ge x1 3
          ·obtain h73|h73:=lt_or_ge x4 2
@@ -1998,7 +1996,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
             ·linarith only[bad,f10,f16,f20_1,f21,f31_1,f3_1,f6_1,f9,h71,h72,h74,h76]
             ·linarith only[bad,f10,f16,f20_1,f21,f31_1,f4_1,f9,f97,h71,h76]
        ·obtain h77|h77:=lt_or_ge x5 4
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f31,f4_1,f9,h71]
          ·linarith only[bad,f10,f13,f15,f19_1,f20,f31,f33_1,f4_1,f6,f9,h71,h77]
         ·obtain h78|h78:=lt_or_ge x6 2
@@ -2020,7 +2018,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
      ·obtain h85|h85:=lt_or_ge x5 0
       ·linarith only[f33_1,f42,h85]
       ·obtain h86|h86:=lt_or_ge t 1
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·obtain h87|h87:=lt_or_ge ρ 0
          ·linarith only[f19,f21,f6,f8,h86,h87]
          ·linarith only[bad,f10,f13,f15,f20,f20_1,f33,f5,f6_1,f9,h85,h87]
@@ -2029,14 +2027,14 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
          ·linarith only[bad,f10,f11,f13,f16,f19_1,f42,f5,f6,f9,h86,h88]
        ·obtain h89|h89:=lt_or_ge x3 0
         ·linarith only[bad,f10,f16,f19_1,f26,f31_1,f42,f4_1,f6_1,f9,g2_1,h84,h89]
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[bad,f10,f15,f20,f20_1,f26,f4_1,f6_1,f9,g2_1,h84,h86]
          ·obtain h90|h90:=lt_or_ge x2 1
           ·linarith only[f11_1,f20,h90]
           ·linarith only[bad,f10,f11,f16,f19_1,f3,f31,f4_1,f6_1,f9,h84,h86,h89,h90]
      ·obtain f97|f97|f97|f97|f97|f97|f97|f97|f97|f97:=f97
       ·obtain h91|h91:=lt_or_ge x2 1
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f3_1,f4_1,f9,h84]
         ·linarith only[f11_1,f20,h91]
        ·linarith only[f11,f97,h91]
@@ -2058,7 +2056,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
         ·linarith only[f32_1,f97,h97]
         ·linarith only[bad,f10,f15,f16,f19_1,f21,f3,f32,f4_1,f6_1,f9,h96,h97]
        ·obtain h98|h98:=lt_or_ge x3 2
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[f19,f20,f26,f31_1,g2,h96,h98]
          ·obtain h99|h99:=lt_or_ge x4 2
           ·linarith only[f32_1,f97,h99]
@@ -2082,7 +2080,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
             ·linarith only[bad,f10,f15,f16,f19_1,f21,f3_1,f6_1,f9,g2_1,h104,h106]
             ·linarith only[bad,f10,f13,f15,f16,f19_1,f21,f3_1,f4_1,f9,h106]
       ·obtain h107|h107:=lt_or_ge x3 0
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[f19,f20,f26,f31_1,g2,h107,h84]
         ·obtain h108|h108:=lt_or_ge x5 0
          ·linarith only[f33_1,f42,h108]
@@ -2096,7 +2094,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
        ·linarith only[f19_1,f97,g2_1,h111]
        ·obtain h112|h112:=lt_or_ge t 3
         ·obtain h113|h113:=lt_or_ge x6 1
-         ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+         ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
           ·linarith only[f13,f19,f20,f21,f33_1,f43,f6,f97,h113]
           ·obtain h114|h114:=lt_or_ge x2 2
            ·linarith only[f11_1,f13,f20_1,f21,f33_1,f43,f6,f97,h113,h114]
@@ -2109,7 +2107,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
           ·linarith only[f32_1,h112,h117]
           ·linarith only[bad,f10,f15,f16,f19_1,f21,f32,f3_1,f6_1,f9,g2_1,h116,h117]
          ·obtain h118|h118:=lt_or_ge x3 2
-          ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+          ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
            ·linarith only[f19,f20,f26,f31_1,g2,h116,h118]
            ·obtain h119|h119:=lt_or_ge x4 2
             ·linarith only[f32_1,h112,h119]
@@ -2141,7 +2139,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
        ·linarith only[bad,f10,f13,f16,f17,f19_1,f42,f4_1,f6_1,f9,f97]
        ·linarith only[bad,f10,f13,f17,f19_1,f3_1,f42,f4_1,f6_1,f9,f97,h84]
       ·obtain h129|h129:=lt_or_ge x3 2
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f3_1,f4_1,f9,h84]
         ·obtain h130|h130:=lt_or_ge x1 3
          ·obtain h131|h131:=lt_or_ge x4 2
@@ -2155,7 +2153,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
             ·linarith only[f43,h133,h134]
             ·linarith only[bad,f10,f16,f19_1,f21,f31_1,f33,f35,f4_1,f6_1,f9,f97,h129,h134]
        ·obtain h135|h135:=lt_or_ge x5 4
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f31,f4_1,f9,h129]
          ·linarith only[bad,f10,f13,f15,f19_1,f20,f31,f33_1,f4_1,f6,f9,h129,h135]
         ·obtain h136|h136:=lt_or_ge x1 4
@@ -2172,7 +2170,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
       ·linarith only[f19,f97]
       ·linarith only[f19_1,f97]
    ·obtain f43|f43|f43|f43|f43|f43|f43|f43:=f43
-    ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+    ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
      ·obtain h141|h141:=lt_or_ge x6 0
       ·linarith only[f13,f19,f26,f35_1,f42,f43,f6,f7,h141]
       ·obtain h142|h142:=lt_or_ge ρ 0
@@ -2180,13 +2178,13 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
        ·linarith only[bad,f10,f13,f15,f20_1,f43,f5,f6_1,f9,g7,h141,h142]
      ·linarith only[f20,f43]
     ·linarith only[f13,f19,f43,f6,f7]
-    ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+    ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
      ·obtain h143|h143:=lt_or_ge ρ 0
       ·linarith only[bad,f10,f15,f20_1,f21,f43,f4_1,f8,f9,h143]
       ·linarith only[bad,f10,f13,f15,f20,f20_1,f5,f7,f9,h143]
      ·linarith only[f20,f26,f43,f7]
     ·linarith only[f19,f26,f43,f7,f8]
-    ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+    ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
      ·linarith only[f13,f20_1,f43,f6,f7,f8]
      ·linarith only[f13,f19_1,f20,f43,f6,f7]
     ·linarith only[f13,f19,f26,f43,f6,f7,f8]
@@ -2194,7 +2192,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
      ·obtain h145|h145:=lt_or_ge x6 0
       ·linarith only[f35_1,f43,h145]
       ·obtain h146|h146:=lt_or_ge t 1
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·obtain h147|h147:=lt_or_ge ρ 0
          ·linarith only[f19,f21,f6,f8,h146,h147]
          ·linarith only[bad,f10,f13,f15,f20,f20_1,f33,f43,f5,f6_1,f9,h147]
@@ -2203,14 +2201,14 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
          ·linarith only[bad,f10,f11,f13,f16,f19_1,f33,f43,f5,f6,f9,h146,h148]
        ·obtain h149|h149:=lt_or_ge x3 0
         ·linarith only[bad,f10,f16,f19_1,f26,f31_1,f33,f43,f4_1,f6_1,f9,g2_1,h144,h149]
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[bad,f10,f15,f20,f20_1,f26,f3,f4_1,f6_1,f9,h144,h146]
          ·obtain h150|h150:=lt_or_ge x2 1
           ·linarith only[f11_1,f20,h150]
           ·linarith only[bad,f10,f11,f16,f19_1,f31,f4_1,f6_1,f9,g2_1,h144,h146,h149,h150]
      ·obtain f97|f97|f97|f97|f97|f97|f97|f97|f97|f97:=f97
       ·obtain h151|h151:=lt_or_ge x2 1
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f3_1,f4_1,f9,h144]
         ·linarith only[f11_1,f20,h151]
        ·linarith only[f11,f97,h151]
@@ -2232,7 +2230,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
         ·linarith only[f32_1,f97,h157]
         ·linarith only[bad,f10,f15,f16,f19_1,f21,f3,f32,f4_1,f6_1,f9,h156,h157]
        ·obtain h158|h158:=lt_or_ge x3 2
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[f19,f20,f26,f31_1,g2,h156,h158]
          ·obtain h159|h159:=lt_or_ge x4 2
           ·linarith only[f32_1,f97,h159]
@@ -2256,7 +2254,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
             ·linarith only[bad,f10,f15,f16,f19_1,f21,f3_1,f6_1,f9,g2_1,h164,h166]
             ·linarith only[bad,f10,f13,f15,f16,f19_1,f21,f3_1,f4_1,f9,h166]
       ·obtain h167|h167:=lt_or_ge x3 0
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[f19,f20,f26,f31_1,g2,h144,h167]
         ·obtain h168|h168:=lt_or_ge x6 0
          ·linarith only[f35_1,f43,h168]
@@ -2270,7 +2268,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
        ·linarith only[f19_1,f97,g2_1,h171]
        ·obtain h172|h172:=lt_or_ge t 3
         ·obtain h173|h173:=lt_or_ge ρ 0
-         ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+         ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
           ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f3_1,f6,f9,h171,h172]
           ·linarith only[f20,f20_1,f21,f6,h172,h173]
          ·obtain h174|h174:=lt_or_ge x2 2
@@ -2287,7 +2285,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
           ·linarith only[f32_1,h172,h179]
           ·linarith only[bad,f10,f15,f16,f19_1,f21,f32,f3_1,f6_1,f9,g2_1,h178,h179]
          ·obtain h180|h180:=lt_or_ge x3 2
-          ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+          ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
            ·linarith only[f19,f20,f26,f31_1,g2,h178,h180]
            ·obtain h181|h181:=lt_or_ge x4 2
             ·linarith only[f32_1,h172,h181]
@@ -2319,7 +2317,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
        ·linarith only[bad,f10,f13,f16,f17,f19_1,f33,f43,f4_1,f6_1,f9,f97]
        ·linarith only[bad,f10,f13,f17,f19_1,f33,f3_1,f43,f4_1,f6_1,f9,f97,h144]
       ·obtain h191|h191:=lt_or_ge x3 2
-       ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+       ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
         ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f4_1,f9,f97]
         ·obtain h192|h192:=lt_or_ge x1 3
          ·obtain h193|h193:=lt_or_ge x4 2
@@ -2346,7 +2344,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
       ·linarith only[f19,f97]
       ·linarith only[f19_1,f97]
     ·obtain h202|h202:=lt_or_ge t 1
-     ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+     ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
       ·obtain h203|h203:=lt_or_ge ρ 0
        ·linarith only[f19,f21,f6,f8,h202,h203]
        ·linarith only[bad,f10,f13,f15,f20,f20_1,f4,f5,f9,h203]
@@ -2377,7 +2375,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
        ·linarith only[bad,f10,f15,f16,f19_1,f26,f3,f32,f4_1,f6_1,f9,h211,h212]
       ·obtain f97|f97|f97|f97|f97|f97|f97|f97|f97|f97:=f97
        ·obtain h213|h213:=lt_or_ge x2 1
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f3_1,f4_1,f9,h211]
          ·linarith only[f11_1,f20,h213]
         ·linarith only[f11,f97,h213]
@@ -2398,7 +2396,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
              ·linarith only[bad,f10,f11,f13,f16,f19_1,f21,f31,f4_1,f9,h215,h219]
          ·linarith only[bad,f10,f11,f13,f17,f19_1,f21,f3_1,f4_1,f9,h211,h214]
        ·obtain h220|h220:=lt_or_ge x3 0
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[f19,f20,f26,f31_1,g2,h211,h220]
          ·obtain h221|h221:=lt_or_ge x4 1
           ·linarith only[f32_1,h202,h221]
@@ -2411,7 +2409,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
          ·linarith only[f32_1,f97,h224]
          ·linarith only[bad,f10,f15,f16,f19_1,f21,f3,f32,f4_1,f6_1,f9,h223,h224]
         ·obtain h225|h225:=lt_or_ge x3 2
-         ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+         ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
           ·linarith only[f19,f20,f26,f31_1,g2,h223,h225]
           ·obtain h226|h226:=lt_or_ge x4 2
            ·linarith only[f32_1,f97,h226]
@@ -2433,7 +2431,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
             ·linarith only[bad,f10,f15,f16,f19_1,f21,f3_1,f6_1,f9,g2_1,h230,h232]
             ·linarith only[bad,f10,f13,f15,f16,f19_1,f21,f3_1,f4_1,f9,h232]
        ·obtain h233|h233:=lt_or_ge x3 0
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[f19,f20,f26,f31_1,g2,h211,h233]
          ·obtain h234|h234:=lt_or_ge x4 1
           ·linarith only[f32_1,h202,h234]
@@ -2449,7 +2447,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
         ·linarith only[f19_1,f97,g2_1,h238]
         ·obtain h239|h239:=lt_or_ge t 3
          ·obtain h240|h240:=lt_or_ge ρ 0
-          ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+          ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
            ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f3_1,f6,f9,h238,h239]
            ·linarith only[f20,f20_1,f21,f6,h239,h240]
           ·obtain h241|h241:=lt_or_ge x2 2
@@ -2469,7 +2467,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
            ·linarith only[f32_1,h239,h246]
            ·linarith only[bad,f10,f15,f16,f19_1,f21,f32,f3_1,f6_1,f9,g2_1,h245,h246]
           ·obtain h247|h247:=lt_or_ge x3 2
-           ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+           ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
             ·linarith only[f19,f20,f26,f31_1,g2,h245,h247]
             ·obtain h248|h248:=lt_or_ge x4 2
              ·linarith only[f32_1,h239,h248]
@@ -2509,7 +2507,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
             ·linarith only[bad,f10,f11,f13,f16,f19_1,f31,f4_1,f9,f97,h257,h261]
         ·linarith only[bad,f10,f13,f17,f19_1,f21,f3_1,f4,f9,f97,h211]
        ·obtain h262|h262:=lt_or_ge x3 2
-        ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+        ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
          ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f3_1,f4_1,f9,h211]
          ·obtain h263|h263:=lt_or_ge x1 3
           ·obtain h264|h264:=lt_or_ge x4 2
@@ -2522,7 +2520,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
             ·linarith only[bad,f10,f16,f19_1,f21,f31_1,f33,f35,f4_1,f6_1,f9,f97,h262,h266]
         ·obtain h267|h267:=lt_or_ge x1 4
          ·obtain h268|h268:=lt_or_ge t 4
-          ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+          ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
            ·linarith only[bad,f10,f13,f15,f20,f20_1,f21,f31,f4_1,f9,h262]
            ·linarith only[bad,f10,f13,f15,f19_1,f20,f31,f4_1,f6,f9,h262,h268]
           ·linarith only[bad,f10,f15,f19_1,f21,f3,f31,f4_1,f6_1,f9,h262,h267,h268]
@@ -2535,7 +2533,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
            ·linarith only[bad,f10,f13,f15,f16,f19_1,f21,f3_1,f4_1,f9,h271]
        ·linarith only[f19,f97]
        ·linarith only[f19_1,f97]
-  ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+  ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
    ·obtain h272|h272:=lt_or_ge x5 0
     ·linarith only[f13,f19,f20,f26,f33_1,f6,f7,h272]
     ·obtain h273|h273:=lt_or_ge x6 0
@@ -2876,7 +2874,7 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
                  ·linarith only[bad,f10,f11,f13,f16,f19_1,f21,f4_1,f6_1,f9,h329,h416]
          ·linarith only[f20_1,f97]
          ·linarith only[f19_1,f97]
-  ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+  ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
    ·obtain h417|h417:=lt_or_ge x5 0
     ·linarith only[f13,f19,f20,f26,f33_1,f6,f7,h417]
     ·obtain h418|h418:=lt_or_ge x6 0
@@ -2912,23 +2910,23 @@ theorem bpLdeep1k1 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ) (hh:bpH
    ·obtain h424|h424:=lt_or_ge x4 1
     ·linarith only[f19,f26,f32_1,f6,f7,h424]
     ·linarith only[bad,f10,f14,f15,f16,f19_1,f26,f32,f4_1,f6_1,f9,h424]
-theorem bpSdeep1k1 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 1 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  181852*((8*a+20*ρ-8*τ))+2545184*(H)-365911*(y)-2545166*(τ)+3463630*(ucQ76 2 τ)+107903*(i)+426875*(m)-1088896*((a%2))+2909609:=by
+theorem bpSdeep1k1{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 1 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
+ (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
+ 0<=181852*((8*a+20*ρ-8*τ))+2545184*(H)-365911*(y)-2545166*(τ)+3463630*(ucQ76 2 τ)+107903*(i)+426875*(m)-1088896*((a%2))+2909609:=by
  have hL:=bpLdeep1k1 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bpFdeep1 s dv info lev)
  linarith only[hL]
-theorem bpLdeep1k2 (H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ) (hh:bpHdeep2 H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ) :
- 0 ≤ 2545184*H+1454816*a+107903*i+426875*m-1088896*x0-38338*xA+3463630*xC-365911*y+3637040*ρ-3999982*τ:=by
- obtain ⟨_,_,⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,f10,f13,_,f15,f16,f17,⟨f19,f19_1⟩,f20,f21,f22,f26,f27,⟨f36,f36_1⟩,f97,_,⟨f110,f110_1⟩,⟨f111,_⟩,f112,⟨f113,f113_1⟩,⟨_,f114_1⟩,_,_,_,_,_,_,_,⟨g2,g2_1⟩,_,_,_,_⟩:=hh
+theorem bpLdeep1k2(H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ)(hh:bpHdeep2 H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ) :
+ 0<=2545184*H+1454816*a+107903*i+426875*m-1088896*x0-38338*xA+3463630*xC-365911*y+3637040*ρ-3999982*τ:=by
+ obtain⟨_,_,⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,f10,f13,_,f15,f16,f17,⟨f19,f19_1⟩,f20,f21,f22,f26,f27,⟨f36,f36_1⟩,f97,_,⟨f110,f110_1⟩,⟨f111,_⟩,f112,⟨f113,f113_1⟩,⟨_,f114_1⟩,_,_,_,_,_,_,_,⟨g2,g2_1⟩,_,_,_,_⟩:=hh
  by_contra! bad0
- have bad : 0 ≤ -2545184*H-1454816*a-107903*i-426875*m+1088896*x0+38338*xA-3463630*xC+365911*y-3637040*ρ+3999982*τ-1 := by clear * - bad0;omega
+ have bad:0 <=-2545184*H-1454816*a-107903*i-426875*m+1088896*x0+38338*xA-3463630*xC+365911*y-3637040*ρ+3999982*τ-1:=by clear*-bad0;omega
  obtain f21|f21|f21|f21:=f21
- ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+ ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
   ·obtain f22|f22:=f22
    ·linarith only[f21,f22]
    ·obtain h1|h1:=lt_or_ge t 1
-    ·obtain ⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩:=f26
+    ·obtain⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩:=f26
      ·linarith only[bad,f10,f13,f15,f20_1,f21,f22,f26,f26_1,f5,f9]
      ·linarith only[f13,f19,f26,f6,h1]
     ·obtain h2|h2:=lt_or_ge x1 1
@@ -2944,7 +2942,7 @@ theorem bpLdeep1k2 (H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ) (hh:bpHdee
          ·linarith only[bad,f10,f13,f15,f20_1,f21,f22,f27,f3_1,f4_1,f9,h6]
   ·linarith only[f20,f21]
  ·obtain h7|h7:=lt_or_ge x2 1
-  ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+  ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
    ·linarith only[bad,f10,f114_1,f13,f15,f20,f20_1,f21,f27,f5,f6,f9,h7]
    ·linarith only[f13,f20_1,f36_1,f6,f7,h7]
   ·obtain f97|f97|f97|f97|f97|f97|f97|f97|f97|f97:=f97
@@ -2973,7 +2971,7 @@ theorem bpLdeep1k2 (H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ) (hh:bpHdee
       ·linarith only[bad,f10,f16,f17,f19_1,f21,f27,f3,f36,f4_1,f6_1,f9,h13,h7]
       ·linarith only[bad,f10,f17,f19_1,f21,f27,f3,f36,f4_1,f6_1,f9,h13,h14,h7]
     ·obtain h15|h15:=lt_or_ge ρ 1
-     ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+     ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
       ·linarith only[bad,f10,f15,f20,f20_1,f21,f27,f36,f3_1,f6_1,f9,f97,h13,h7]
       ·linarith only[bad,f10,f15,f20_1,f21,f27,f36,f3_1,f6_1,f9,f97,h13,h15,h7]
      ·obtain f17|f17|f17:=f17
@@ -3004,11 +3002,11 @@ theorem bpLdeep1k2 (H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ) (hh:bpHdee
    ·linarith only[bad,f10,f13,f15,f16,f19_1,f21,f27,f4_1,f9,f97]
    ·linarith only[f19,f97]
    ·linarith only[f19_1,f97]
- ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+ ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
   ·obtain f22|f22:=f22
    ·linarith only[f20,f22]
    ·obtain h24|h24:=lt_or_ge t 1
-    ·obtain ⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩:=f26
+    ·obtain⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩:=f26
      ·linarith only[bad,f10,f13,f15,f20,f20_1,f22,f26,f26_1,f5,f9]
      ·linarith only[f13,f19,f26,f6,h24]
     ·obtain h25|h25:=lt_or_ge x1 1
@@ -3035,11 +3033,11 @@ theorem bpLdeep1k2 (H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ) (hh:bpHdee
        ·obtain h35|h35:=lt_or_ge ρ 0
         ·linarith only[bad,f10,f110,f13,f16,f19_1,f21,f27,f4_1,f9,h31,h35]
         ·linarith only[bad,f10,f13,f16,f19_1,f21,f27,f36,f4_1,f6_1,f9,h34,h35]
- ·obtain ⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
+ ·obtain⟨f20,f20_1⟩|⟨f20,f20_1⟩:=f20
   ·obtain f22|f22:=f22
    ·linarith only[f20,f22]
    ·obtain h36|h36:=lt_or_ge t 1
-    ·obtain ⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩:=f26
+    ·obtain⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩:=f26
      ·linarith only[bad,f10,f13,f15,f20,f20_1,f22,f26,f26_1,f5,f9]
      ·linarith only[f13,f19,f26,f6,h36]
     ·obtain h37|h37:=lt_or_ge x1 1
@@ -3048,17 +3046,17 @@ theorem bpLdeep1k2 (H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ) (hh:bpHdee
       ·linarith only[bad,f10,f111,f13,f15,f19,f20,f22,f27,f3_1,f9,h37,h38]
       ·linarith only[bad,f10,f112,f13,f15,f20_1,f21,f27,f4_1,f6_1,f9,h38]
   ·linarith only[bad,f10,f13,f15,f19_1,f20,f21,f27,f4_1,f5,f9]
-theorem bpSdeep1k2 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 2 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  181852*((8*a+20*ρ-8*τ))+2545184*(H)-365911*(y)-2545166*(τ)+3463630*(ucQ76 2 τ)+107903*(i)+426875*(m)-1088896*((a%2))-38338*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
+theorem bpSdeep1k2{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 2 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
+ (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
+ 0<=181852*((8*a+20*ρ-8*τ))+2545184*(H)-365911*(y)-2545166*(τ)+3463630*(ucQ76 2 τ)+107903*(i)+426875*(m)-1088896*((a%2))-38338*(if (1:ℤ)<=a then (1:ℤ) else 0)+0:=by
  have hL:=bpLdeep1k2 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bpFdeep2 s dv info lev)
  linarith only[hL]
-theorem bpLdeep1k3 (H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ:ℤ) (hh:bpHdeep3 H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ) :
- 0 ≤ 2545184*H+1454816*a+107903*i+426875*m-1088896*x0+3463630*xC-365911*y+3637040*ρ-3999982*τ-4364467:=by
- obtain ⟨_,_,_,⟨f6,f6_1⟩,_,f9,f10,⟨f11,_⟩,f13,f14,f15,f16,⟨f19,f19_1⟩,_,⟨f22,f22_1⟩,⟨f25,f25_1⟩,_,_,_,_,_,⟨f113,f113_1⟩,_,_,_,_,⟨gdv,_⟩,⟨gC,gC_1⟩,⟨g1,_⟩,_,_,_,_,⟨_,g6_1⟩⟩:=hh
+theorem bpLdeep1k3(H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ:ℤ)(hh:bpHdeep3 H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ) :
+ 0<=2545184*H+1454816*a+107903*i+426875*m-1088896*x0+3463630*xC-365911*y+3637040*ρ-3999982*τ-4364467:=by
+ obtain⟨_,_,_,⟨f6,f6_1⟩,_,f9,f10,⟨f11,_⟩,f13,f14,f15,f16,⟨f19,f19_1⟩,_,⟨f22,f22_1⟩,⟨f25,f25_1⟩,_,_,_,_,_,⟨f113,f113_1⟩,_,_,_,_,⟨gdv,_⟩,⟨gC,gC_1⟩,⟨g1,_⟩,_,_,_,_,⟨_,g6_1⟩⟩:=hh
  by_contra! bad0
- have bad : 0 ≤ -2545184*H-1454816*a-107903*i-426875*m+1088896*x0-3463630*xC+365911*y-3637040*ρ+3999982*τ+4364466 := by clear * - bad0;omega
+ have bad:0 <=-2545184*H-1454816*a-107903*i-426875*m+1088896*x0-3463630*xC+365911*y-3637040*ρ+3999982*τ+4364466:=by clear*-bad0;omega
  obtain h1|h1:=lt_or_ge x2 1
  ·linarith only[f13,f19,f22,f25_1,f6,h1]
  ·obtain h2|h2:=lt_or_ge x3 0
@@ -3072,17 +3070,17 @@ theorem bpLdeep1k3 (H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ:ℤ) (hh:bpHdeep3 
     ·linarith only[bad,f10,f14,f15,f19_1,f22_1,f25,f6_1,f9,g1,g6_1,gdv,h1,h6]
     ·linarith only[f11,h5,h6]
    ·linarith only[bad,f10,f113,f16,f19_1,f22_1,f25,f6_1,f9,g1,g6_1,h1,h2,h5]
-theorem bpSdeep1k3 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  181852*((8*a+20*ρ-8*τ))+2545184*(H)-365911*(y)-2545166*(τ)+3463630*(ucQ76 2 τ)+107903*(i)+426875*(m)-1088896*((a%2))-4364467:=by
+theorem bpSdeep1k3{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 3 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
+ (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
+ 0<=181852*((8*a+20*ρ-8*τ))+2545184*(H)-365911*(y)-2545166*(τ)+3463630*(ucQ76 2 τ)+107903*(i)+426875*(m)-1088896*((a%2))-4364467:=by
  have hL:=bpLdeep1k3 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bpFdeep3 s dv info lev)
  linarith only[hL]
-theorem bpLdeep1k4 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:bpHdeep4 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ) :
- 0 ≤ 2545184*H+1454816*a+107903*i+426875*m-1088896*x0+3463630*xC-365911*y+3637040*ρ-3999982*τ:=by
- obtain ⟨_,_,_,⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨f11,f11_1⟩,⟨f12,f12_1⟩,f13,f14,f15,f16,f17,f18,⟨f19,f19_1⟩,f20,_,f24,f31,⟨f33,f33_1⟩,⟨f34,f34_1⟩,⟨f35,f35_1⟩,_,⟨f37,f37_1⟩,_,_,_,f44,f45,f97,_,_,⟨f111,_⟩,_,_,⟨_,f114_1⟩,_,_,_,⟨gdv,_⟩,⟨gC,_⟩,_,⟨g2,g2_1⟩,_,_,_,_,_,⟨_,g8_1⟩,⟨g9,_⟩⟩:=hh
+theorem bpLdeep1k4(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ)(hh:bpHdeep4 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ) :
+ 0<=2545184*H+1454816*a+107903*i+426875*m-1088896*x0+3463630*xC-365911*y+3637040*ρ-3999982*τ:=by
+ obtain⟨_,_,_,⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨f11,f11_1⟩,⟨f12,f12_1⟩,f13,f14,f15,f16,f17,f18,⟨f19,f19_1⟩,f20,_,f24,f31,⟨f33,f33_1⟩,⟨f34,f34_1⟩,⟨f35,f35_1⟩,_,⟨f37,f37_1⟩,_,_,_,f44,f45,f97,_,_,⟨f111,_⟩,_,_,⟨_,f114_1⟩,_,_,_,⟨gdv,_⟩,⟨gC,_⟩,_,⟨g2,g2_1⟩,_,_,_,_,_,⟨_,g8_1⟩,⟨g9,_⟩⟩:=hh
  by_contra! bad0
- have bad : 0 ≤ -2545184*H-1454816*a-107903*i-426875*m+1088896*x0-3463630*xC+365911*y-3637040*ρ+3999982*τ-1 := by clear * - bad0;omega
+ have bad:0 <=-2545184*H-1454816*a-107903*i-426875*m+1088896*x0-3463630*xC+365911*y-3637040*ρ+3999982*τ-1:=by clear*-bad0;omega
  obtain f31|f31|f31:=f31
  ·obtain f44|f44|f44|f44|f44|f44|f44|f44:=f44
   ·obtain h1|h1:=lt_or_ge t 1
@@ -3509,13 +3507,13 @@ theorem bpLdeep1k4 (H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ) (hh:
   ·obtain h148|h148:=lt_or_ge t 1
    ·linarith only[bad,f10,f13,f14,f15,f31,f5,f6,f9,g9,gC,h148]
    ·linarith only[bad,f10,f13,f15,f20,f31,f4_1,f6_1,f9,g9,gC,h148]
-theorem bpSdeep1k4 {j:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  181852*((8*a+20*ρ-8*τ))+2545184*(H)-365911*(y)-2545166*(τ)+3463630*(ucQ76 2 τ)+107903*(i)+426875*(m)-1088896*((a%2))+0:=by
+theorem bpSdeep1k4{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 4 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
+ (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
+ 0<=181852*((8*a+20*ρ-8*τ))+2545184*(H)-365911*(y)-2545166*(τ)+3463630*(ucQ76 2 τ)+107903*(i)+426875*(m)-1088896*((a%2))+0:=by
  have hL:=bpLdeep1k4 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bpFdeep4 s dv info lev)
  linarith only[hL]
-theorem bpCdeep1 {j:ℕ} (lev:2≤j) :
+theorem bpCdeep1{j:ℕ}(lev:2<=j) :
  uAC676 ⟨181852,2545184,0,-365911,-2545166,3463630,0⟩ bpRdeep1 2 5 j:=by
  intro k a H ρ τ y t φ i m s div _ info
  have cap:=s.kind
@@ -3527,24 +3525,23 @@ theorem bpCdeep1 {j:ℕ} (lev:2≤j) :
   norm_num [bpRdeep1,Rate.pen,Rate.node,Mix.eval] at v ⊢
   linarith only[v]
  ·have v:=bpSdeep1k2 s div info lev
-  by_cases ap : (1:ℤ) ≤ a <;> norm_num [bpRdeep1,Rate.pen,Rate.node,Mix.eval,ap] at v ⊢ <;> linarith only[v]
+  by_cases ap:(1:ℤ)<=a<;>norm_num [bpRdeep1,Rate.pen,Rate.node,Mix.eval,ap] at v ⊢<;>linarith only[v]
  ·have v:=bpSdeep1k3 s div info lev
   norm_num [bpRdeep1,Rate.pen,Rate.node,Mix.eval] at v ⊢
   linarith only[v]
  ·have v:=bpSdeep1k4 s div info lev
   norm_num [bpRdeep1,Rate.pen,Rate.node,Mix.eval] at v ⊢
   linarith only[v]
-theorem bpEdeep1 {W A R H Y₀ S U C B n0 n1 v den E i m:ℤ}
- (b:Bounds W A R H Y₀ S U C B) (uc:4*U≤W+n0+n1)
+theorem bpEdeep1{W A R H Y₀ S U C B n0 n1 v den E i m:ℤ}
+ (b:Bounds W A R H Y₀ S U C B)(uc:4*U<=W+n0+n1)
  (paid:bpRdeep1.total
   ((⟨181852,2545184,0,-365911,-2545166,3463630,0⟩:Mix).eval
    (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m):
   boostedPaid76 bpRdeep1
    3999979 0 W n0 n1 v den E i m:=by
- obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
+ obtain⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold boostedPaid76
- simp only[bpRdeep1,Rate.total, Mix.eval] at paid ⊢
+ simp only[bpRdeep1,Rate.total,Mix.eval] at paid ⊢
  norm_num
- rcases ha with ha|ha <;> linarith only[hm,hu,hy,he,hc,hn,hb,ha,paid,uc]
--- BPROWS77 }
+ rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,ha,paid,uc]
 end ProximityPrize.SubmissionBinaryLower.ufn.J60

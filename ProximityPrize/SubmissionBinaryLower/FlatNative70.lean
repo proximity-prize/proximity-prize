@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.FlatRows80
 import ProximityPrize.SubmissionBinaryLower.FlatLocalB78
 import ProximityPrize.SubmissionBinaryLower.FlatContact70
 import ProximityPrize.SubmissionBinaryLower.FlatSums70
@@ -1624,9 +1625,54 @@ private theorem next77 (d:Data) (D:ubN)
  clear * - ch
  omega
 
+private lemma s1_local {a o k p v r i l j q:ℤ} (s:LowSite75 a k p v r i l j)
+  (ho:0≤o) (hq:0≤q)
+  (u1:min (o+2*r) (q+2*(p-k))≤v-k)
+  (v1:min k (2*a+4*r)≤q+(v-k)):
+  0≤2*a-5*(a%2)+v+r+8*l-2*i:=by
+ obtain ⟨ha,ht,hk,ek,ev,ll,hi,il,jj,_,_,hv,fj,vl,reg,neg,_,ap,rp⟩:=s
+ have j0:0≤j:=by clear * - jj;omega
+ have ar:(a+r)%2=0:=by clear * - ap rp;omega
+ have h1:0≤2*a+v+r+8*l-2*i:=by clear * - ha hv fj vl ll il j0;omega
+ by_cases ha1:a%2=0
+ ·clear * - h1 ha1;omega
+ ·have ha_odd:a%2=1:=by clear * - ha ha1;omega
+  by_contra bad
+  rcases lt_or_ge (a+2*r) 0 with hn|hp
+  ·have hm:max 0 (-(a+2*r))=-(a+2*r):=max_eq_right (by omega)
+   rw[hm] at fj vl neg
+   rcases ll with rfl|rfl
+   ·have hi0:i=0:=by clear * - il hi;omega
+    subst i;clear * - bad ha ha_odd hn ar fj vl j0 ev;omega
+   ·rcases hi with rfl|rfl
+    ·clear * - bad ha ha_odd hn ar fj vl j0 ev;omega
+    ·by_cases hv4:v< -4
+     ·have hng:=neg rfl hv4;clear * - bad ha ha_odd hn ar fj vl j0 ev hng;omega
+     ·have hv_eq:v= -4:=by clear * - bad ha ha_odd hn ar fj vl j0 ev hv4;omega
+      have ha_eq:a=1:=by clear * - bad ha ha_odd hn ar fj vl j0 ev hv_eq;omega
+      have hr:=reg rfl ha_eq hv_eq
+      clear * - hn ha_eq hr;omega
+  ·have hm:max 0 (-(a+2*r))=0:=max_eq_left (by omega)
+   rw[hm] at vl
+   rcases ll with rfl|rfl
+   ·have hi0:i=0:=by clear * - il hi;omega
+    subst i
+    have hv0:v=0:=by clear * - bad ha ha_odd hp ar vl j0 ev;omega
+    have ha1':a=1:=by clear * - bad ha ha_odd hp ar vl hv0;omega
+    have hr1:r=1:=by clear * - bad ha1' hp ar vl hv0;omega
+    have hp1:1≤p:=by clear * - ht ap ha1';omega
+    clear * - ho hq hk ek u1 v1 hv0 ha1' hr1 hp1;omega
+   ·rcases hi with rfl|rfl
+    ·clear * - bad ha ha_odd hp ar vl j0 ev;omega
+    ·have hv4:v= -4:=by clear * - bad ha ha_odd hp ar vl j0 ev;omega
+     have ha1':a=1:=by clear * - bad ha ha_odd hp ar hv4;omega
+     have hr0:r=0:=by clear * - bad ha1' hp hv4;omega
+     clear * - ha1' hr0 ar;omega
+
 end Data
 def LowEnd75 (a o k p v r l i j z T t ε:ℤ):Prop:=
- 0≤2*(294*a-851*z+2*o+2*k+2360*v+2*p+2*r+10032*l-9014*j)+718*(k-2*r) ∨
+ (0≤2*(294*a-851*z+2*o+2*k+2360*v+2*p+2*r+10032*l-9014*j)+718*(k-2*r) ∧
+  0≤2*a-5*z+v+r+8*l-2*i) ∨
  0≤4*(a-z-k+2*p+4*l-2*j)+max (t+4*ε-a-2097156-4*T) 15 ∨
  (0≤161795*a-229601*z+2*o+202225*v+13091*p+80894*r-326704*i+1000032*l-362424*j ∧ Data.ExtraF77 a o k p v r l i j z T t ε)
 
@@ -1730,15 +1776,22 @@ theorem low75 {H:E} (hn:H≠0) (norm:H/d.a=(planeMap Ndom)^3*d.R^4+(planeMap Ndo
  unfold LowEnd75
  by_cases dn:rationalDerivative e≠0
  ·left
-  have se:=ujZ _ dn s (by intro x h;simp only[s,Finset.mem_union];exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr (.inl h)))))))))
-  have ch:=Finset.sum_le_sum (s:=s) (fun x _=>by
-   have ss:=sites x
-   have ⟨⟨u1,u2,u3⟩,⟨v1,v2,v3⟩⟩:=d.squareOrderBounds x
-   have ⟨e0,e1,e2⟩:=d.eAt75 hc.symm he.symm link dn ss
-   exact SquareE.lowESquareOrder (site x) (extra x) ss.hq ss.ho ss.keep71 (even70 x d.qn qd)
-    (even70 x d.onz d.od) u1 u2 u3 v1 v2 v3 (credits x) (ck x) e0 e1 e2)
-  simp only[atX,Finset.sum_const_zero,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,odd,sa,sk,sP,sV,sR,oi,sj,se,so] at ch
-  linarith only[ch,ol,d.eLink75 hc.symm link dn]
+  refine ⟨?_,?_⟩
+  ·have se:=ujZ _ dn s (by intro x h;simp only[s,Finset.mem_union];exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr (.inl h)))))))))
+   have ch:=Finset.sum_le_sum (s:=s) (fun x _=>by
+    have ss:=sites x
+    have ⟨⟨u1,u2,u3⟩,⟨v1,v2,v3⟩⟩:=d.squareOrderBounds x
+    have ⟨e0,e1,e2⟩:=d.eAt75 hc.symm he.symm link dn ss
+    exact SquareE.lowESquareOrder (site x) (extra x) ss.hq ss.ho ss.keep71 (even70 x d.qn qd)
+     (even70 x d.onz d.od) u1 u2 u3 v1 v2 v3 (credits x) (ck x) e0 e1 e2)
+   simp only[atX,Finset.sum_const_zero,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,odd,sa,sk,sP,sV,sR,oi,sj,se,so] at ch
+   linarith only[ch,ol,d.eLink75 hc.symm link dn]
+  ·have ch:=Finset.sum_le_sum (s:=s) (fun x _=>by
+    have ss:=sites x
+    have ⟨⟨u1,_,_⟩,⟨v1,_,_⟩⟩:=d.squareOrderBounds x
+    exact s1_local (site x) ss.ho ss.hq u1 v1)
+   simp only[atX,Finset.sum_const_zero,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,odd,sa,sV,sR,oi] at ch
+   linarith only[ch,ol]
  right
  have dn0:=not_ne_iff.mp dn
  rw[dn0,zero_mul] at link
@@ -1820,13 +1873,13 @@ theorem zIdentity78 (d:Data) {C O H W:E}
  linear_combination d.R^3*q
 
 set_option maxHeartbeats 5000000 in
-private theorem zParity78 (d:Data) {C O H W:E}
+private theorem zParity80 (d:Data) {C O H W:E}
     (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O)
-    (hd:rationalDerivative H=0) (wn:W≠0) (wd:rationalDerivative W=0)
+    (hd:rationalDerivative H=0) (wn:W≠0)
     (fr:rationalDerivative (d.R*d.P)=0)
     (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
     (x:L) :
-    (atX x d.o+atX x d.V+atX x d.P-3*atX x d.R)%4=0:=by
+    (2*atX x W+atX x d.o+atX x d.V+atX x d.P-3*atX x d.R)%4=0:=by
  let Z₀:=H*(d.R/d.P)+d.o*d.V^2/d.P^2
  have pn:=d.pn
  have z0:rationalDerivative Z₀=0:=by
@@ -1844,9 +1897,20 @@ private theorem zParity78 (d:Data) {C O H W:E}
     zln x (mul_ne_zero (pow_ne_zero _ wn) d.onz) d.vn,zln x (pow_ne_zero _ wn) d.onz,
     zln x (pow_ne_zero _ d.rn) (pow_ne_zero _ zn),zlp x wn,zlp x d.rn,zlp x zn] at o
  norm_num only [Nat.cast_ofNat] at o
- have w2:atX x W%2=0:=even70 x wn wd
  have z2:atX x Z₀%2=0:=even70 x zn z0
- clear * - w2 z2 o
+ clear * - z2 o
+ omega
+
+private theorem zParity78 (d:Data) {C O H W:E}
+    (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O)
+    (hd:rationalDerivative H=0) (wn:W≠0) (wd:rationalDerivative W=0)
+    (fr:rationalDerivative (d.R*d.P)=0)
+    (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+    (x:L) :
+    (atX x d.o+atX x d.V+atX x d.P-3*atX x d.R)%4=0:=by
+ have w2:atX x W%2=0:=even70 x wn wd
+ have z2:=zParity80 d cc oo eq hd wn fr hw x
+ clear * - w2 z2
  omega
 
 set_option maxHeartbeats 1500000 in
@@ -2139,324 +2203,100 @@ private theorem zRow78 {a k o p v r l j q w e:ℤ}
 set_option maxRecDepth 18000
 set_option maxHeartbeats 24000000
 
-namespace PriceZ79Flat
-open ugQ
-private theorem step78 (a:ℤ):0≤a ∨ 0≤ -a-1:=by omega
-private def tbl : Lean.RArray Formula := (.branch 54 (.branch 27 (.branch 13 (.branch 6 (.branch 3 (.branch 1 (.leaf (.alt (.le (.num 0) (.add (.num (-1)) (.neg (.var 0)))) (.le (.num 0) (.sub (.neg (.add (.num (-1)) (.neg (.var 0)))) (.num 1))))) (.branch 2 (.leaf (.alt (.le (.num 0) (.add (.add (.add (.add (.add (.mulL (2) (.var 1)) (.neg (.var 2))) (.neg (.var 3))) (.neg (.var 4))) (.mulL (-3) (.var 5))) (.mulL (3) (.var 6)))) (.le (.num 0) (.add (.add (.add (.mulL (2) (.var 1)) (.mulL (-2) (.var 7))) (.mulL (-5) (.var 5))) (.var 6))))) (.leaf (.alt (.le (.num 0) (.add (.add (.add (.add (.mulL (2) (.var 7)) (.mulL (4) (.var 5))) (.neg (.var 8))) (.neg (.var 4))) (.var 2))) (.le (.num 0) (.add (.add (.mulL (2) (.var 7)) (.mulL (4) (.var 5))) (.neg (.var 2)))))))) (.branch 4 (.leaf (.alt (.le (.num 0) (.neg (.var 9))) (.le (.num 0) (.add (.add (.neg (.var 7)) (.mulL (-2) (.var 5))) (.neg (.var 9)))))) (.branch 5 (.leaf (.alt (.le (.num 0) (.add (.add (.add (.var 3) (.mulL (2) (.var 5))) (.neg (.var 4))) (.var 2))) (.le (.num 0) (.add (.add (.add (.add (.var 3) (.mulL (2) (.var 5))) (.neg (.var 8))) (.mulL (-2) (.var 6))) (.mulL (2) (.var 2)))))) (.leaf (.alt (.le (.num 0) (.neg (.var 10))) (.le (.num 0) (.add (.var 10) (.num (-1))))))))) (.branch 9 (.branch 7 (.leaf (.alt (.le (.num 0) (.neg (.var 11))) (.le (.num 0) (.sub (.neg (.neg (.var 11))) (.num 1))))) (.branch 8 (.leaf (.alt (.le (.num 0) (.add (.num (-1)) (.neg (.var 5)))) (.le (.num 0) (.sub (.neg (.add (.num (-1)) (.neg (.var 5)))) (.num 1))))) (.leaf (.le (.num 0) (.var 12))))) (.branch 11 (.branch 10 (.leaf (.both (.le (.num 0) (.add (.mulL (2) (.var 0)) (.neg (.var 13)))) (.le (.num 0) (.add (.mulL (-2) (.var 0)) (.var 13))))) (.leaf (.le (.num 0) (.add (.add (.var 9) (.var 7)) (.mulL (2) (.var 5)))))) (.branch 12 (.leaf (.le (.num 0) (.add (.add (.add (.var 4) (.var 9)) (.mulL (-4) (.var 12))) (.mulL (4) (.var 10))))) (.leaf (.le (.num 0) (.add (.add (.var 13) (.neg (.var 1))) (.num (1))))))))) (.branch 20 (.branch 16 (.branch 14 (.leaf (.le (.num 0) (.add (.add (.add (.add (.add (.add (.add (.add (.num (-1)) (.var 3)) (.mulL (-7) (.var 6))) (.mulL (3) (.var 5))) (.mulL (-22) (.var 10))) (.mulL (16) (.var 12))) (.mulL (-3) (.var 13))) (.neg (.var 14))) (.neg (.var 15))))) (.branch 15 (.leaf (.le (.num 0) (.add (.add (.add (.add (.add (.add (.var 14) (.var 15)) (.neg (.var 7))) (.mulL (-2) (.var 4))) (.neg (.var 3))) (.var 6)) (.num (1))))) (.leaf (.both (.le (.num 0) (.add (.add (.mulL (2) (.var 11)) (.neg (.var 5))) (.neg (.var 6)))) (.le (.num 0) (.add (.add (.mulL (-2) (.var 11)) (.var 5)) (.var 6))))))) (.branch 18 (.branch 17 (.leaf (.alt (.le (.num 0) (.add (.add (.num (-1)) (.neg (.var 16))) (.var 17))) (.le (.num 0) (.sub (.neg (.add (.add (.num (-1)) (.neg (.var 16))) (.var 17))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.add (.add (.add (.mulL (2) (.var 14)) (.mulL (2) (.var 6))) (.neg (.var 2))) (.mulL (-3) (.var 3))) (.mulL (-3) (.var 4)))) (.alt (.le (.num 0) (.add (.add (.add (.add (.mulL (2) (.var 14)) (.mulL (-2) (.var 7))) (.mulL (-2) (.var 6))) (.neg (.var 4))) (.neg (.var 3)))) (.le (.num 0) (.add (.add (.add (.add (.mulL (2) (.var 14)) (.mulL (-2) (.var 7))) (.mulL (-2) (.var 3))) (.mulL (-2) (.var 5))) (.mulL (-2) (.var 4)))))))) (.branch 19 (.leaf (.le (.num 0) (.var 3))) (.leaf (.le (.num 0) (.add (.var 2) (.mulL (2) (.var 10)))))))) (.branch 23 (.branch 21 (.leaf (.both (.le (.num 0) (.add (.mulL (2) (.var 16)) (.neg (.var 14)))) (.le (.num 0) (.add (.mulL (-2) (.var 16)) (.var 14))))) (.branch 22 (.leaf (.both (.le (.num 0) (.add (.mulL (2) (.var 17)) (.neg (.var 15)))) (.le (.num 0) (.add (.mulL (-2) (.var 17)) (.var 15))))) (.leaf (.le (.num 0) (.var 7))))) (.branch 25 (.branch 24 (.leaf (.le (.num 0) (.var 10))) (.leaf (.le (.num 0) (.add (.add (.var 6) (.mulL (-4) (.var 12))) (.mulL (3) (.var 10)))))) (.branch 26 (.leaf (.alt (.le (.num 0) (.neg (.var 12))) (.le (.num 0) (.sub (.neg (.neg (.var 12))) (.num 1))))) (.leaf (.le (.num 0) (.var 8)))))))) (.branch 40 (.branch 33 (.branch 30 (.branch 28 (.leaf (.le (.num 0) (.add (.add (.add (.mulL (2) (.var 15)) (.neg (.var 8))) (.neg (.var 3))) (.num (2))))) (.branch 29 (.leaf (.le (.num 0) (.add (.add (.add (.mulL (2) (.var 4)) (.mulL (8) (.var 10))) (.var 7)) (.mulL (-8) (.var 12))))) (.leaf (.alt (.le (.num 0) (.neg (.var 10))) (.le (.num 0) (.neg (.var 12))))))) (.branch 31 (.leaf (.alt (.le (.num 0) (.neg (.var 7))) (.le (.num 0) (.sub (.neg (.neg (.var 7))) (.num 1))))) (.branch 32 (.leaf (.alt (.le (.num 0) (.add (.num (-2)) (.neg (.var 11)))) (.le (.num 0) (.sub (.neg (.add (.num (-2)) (.neg (.var 11)))) (.num 1))))) (.leaf (.le (.num 0) (.add (.num (1)) (.neg (.var 10)))))))) (.branch 36 (.branch 34 (.leaf (.le (.num 0) (.add (.add (.mulL (2) (.var 3)) (.num (2))) (.neg (.var 7))))) (.branch 35 (.leaf (.le (.num 0) (.add (.add (.mulL (2) (.var 8)) (.num (1))) (.neg (.var 7))))) (.leaf (.alt (.le (.num 0) (.neg (.var 18))) (.le (.num 0) (.sub (.neg (.neg (.var 18))) (.num 1))))))) (.branch 38 (.branch 37 (.leaf (.both (.le (.num 0) (.add (.mulL (2) (.var 18)) (.neg (.var 8)))) (.le (.num 0) (.add (.mulL (-2) (.var 18)) (.var 8))))) (.leaf (.alt (.le (.num 0) (.add (.add (.var 8) (.var 4)) (.mulL (-2) (.var 2)))) (.le (.num 0) (.add (.add (.add (.add (.var 8) (.var 4)) (.neg (.var 2))) (.mulL (-2) (.var 7))) (.mulL (-4) (.var 5))))))) (.branch 39 (.leaf (.alt (.le (.num 0) (.add (.add (.var 4) (.mulL (-4) (.var 12))) (.mulL (4) (.var 10)))) (.le (.num 0) (.add (.var 9) (.num (-2)))))) (.leaf (.le (.num 0) (.add (.add (.var 7) (.mulL (2) (.var 10))) (.mulL (-2) (.var 9))))))))) (.branch 47 (.branch 43 (.branch 41 (.leaf (.alt (.le (.num 0) (.neg (.var 9))) (.le (.num 0) (.sub (.neg (.neg (.var 9))) (.num 1))))) (.branch 42 (.leaf (.alt (.le (.num 0) (.add (.add (.num (-3)) (.neg (.var 16))) (.var 17))) (.le (.num 0) (.sub (.neg (.add (.add (.num (-3)) (.neg (.var 16))) (.var 17))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.neg (.var 10))) (.alt (.le (.num 0) (.neg (.var 9))) (.le (.num 0) (.add (.add (.var 4) (.var 9)) (.num (3))))))))) (.branch 45 (.branch 44 (.leaf (.alt (.le (.num 0) (.add (.num (1)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (1)) (.neg (.var 9)))) (.num 1))))) (.leaf (.le (.num 0) (.add (.add (.num (1)) (.var 8)) (.neg (.var 9)))))) (.branch 46 (.leaf (.le (.num 0) (.add (.add (.var 2) (.num (4))) (.mulL (-2) (.var 9))))) (.leaf (.alt (.le (.num 0) (.add (.num (1)) (.neg (.var 9)))) (.le (.num 0) (.add (.add (.add (.add (.mulL (4) (.var 3)) (.mulL (4) (.var 5))) (.num (7))) (.neg (.var 8))) (.neg (.var 9))))))))) (.branch 50 (.branch 48 (.leaf (.alt (.le (.num 0) (.add (.num (-3)) (.neg (.var 19)))) (.le (.num 0) (.sub (.neg (.add (.num (-3)) (.neg (.var 19)))) (.num 1))))) (.branch 49 (.leaf (.both (.le (.num 0) (.add (.mulL (2) (.var 19)) (.neg (.var 4)))) (.le (.num 0) (.add (.mulL (-2) (.var 19)) (.var 4))))) (.leaf (.alt (.le (.num 0) (.var 6)) (.le (.num 0) (.add (.num (-1)) (.neg (.var 6)))))))) (.branch 52 (.branch 51 (.leaf (.le (.num 0) (.var 9))) (.leaf (.alt (.le (.num 0) (.add (.add (.add (.var 8) (.mulL (2) (.var 6))) (.neg (.var 2))) (.neg (.var 4)))) (.le (.num 0) (.add (.add (.add (.add (.var 8) (.mulL (2) (.var 6))) (.mulL (-2) (.var 2))) (.neg (.var 3))) (.mulL (-2) (.var 5))))))) (.branch 53 (.leaf (.alt (.le (.num 0) (.add (.num (-2)) (.neg (.var 4)))) (.le (.num 0) (.var 4)))) (.leaf (.alt (.le (.num 0) (.add (.num (2)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (2)) (.neg (.var 9)))) (.num 1))))))))))) (.branch 81 (.branch 67 (.branch 60 (.branch 57 (.branch 55 (.leaf (.alt (.le (.num 0) (.add (.num (-2)) (.neg (.var 19)))) (.le (.num 0) (.sub (.neg (.add (.num (-2)) (.neg (.var 19)))) (.num 1))))) (.branch 56 (.leaf (.alt (.le (.num 0) (.add (.num (1)) (.neg (.var 18)))) (.le (.num 0) (.sub (.neg (.add (.num (1)) (.neg (.var 18)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (-3)) (.neg (.var 11)))) (.le (.num 0) (.sub (.neg (.add (.num (-3)) (.neg (.var 11)))) (.num 1))))))) (.branch 58 (.leaf (.alt (.le (.num 0) (.add (.neg (.var 16)) (.var 17))) (.le (.num 0) (.sub (.neg (.add (.neg (.var 16)) (.var 17))) (.num 1))))) (.branch 59 (.leaf (.alt (.le (.num 0) (.add (.num (3)) (.neg (.var 20)))) (.le (.num 0) (.sub (.neg (.add (.num (3)) (.neg (.var 20)))) (.num 1))))) (.leaf (.both (.le (.num 0) (.add (.mulL (2) (.var 20)) (.neg (.var 3)))) (.le (.num 0) (.add (.mulL (-2) (.var 20)) (.var 3)))))))) (.branch 63 (.branch 61 (.leaf (.alt (.le (.num 0) (.add (.num (-3)) (.neg (.var 21)))) (.le (.num 0) (.sub (.neg (.add (.num (-3)) (.neg (.var 21)))) (.num 1))))) (.branch 62 (.leaf (.alt (.le (.num 0) (.add (.add (.var 3) (.mulL (4) (.var 22))) (.neg (.var 8)))) (.le (.num 0) (.add (.add (.add (.var 3) (.mulL (4) (.var 22))) (.mulL (-3) (.var 4))) (.mulL (4) (.var 6)))))) (.leaf (.both (.le (.num 0) (.add (.mulL (2) (.var 21)) (.neg (.var 22)))) (.le (.num 0) (.add (.mulL (-2) (.var 21)) (.var 22))))))) (.branch 65 (.branch 64 (.leaf (.alt (.le (.num 0) (.add (.num (4)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (4)) (.neg (.var 9)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (-5)) (.neg (.var 11)))) (.le (.num 0) (.sub (.neg (.add (.num (-5)) (.neg (.var 11)))) (.num 1)))))) (.branch 66 (.leaf (.alt (.le (.num 0) (.add (.num (6)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (6)) (.neg (.var 9)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (-4)) (.neg (.var 19)))) (.le (.num 0) (.sub (.neg (.add (.num (-4)) (.neg (.var 19)))) (.num 1))))))))) (.branch 74 (.branch 70 (.branch 68 (.leaf (.alt (.le (.num 0) (.add (.num (3)) (.neg (.var 18)))) (.le (.num 0) (.sub (.neg (.add (.num (3)) (.neg (.var 18)))) (.num 1))))) (.branch 69 (.leaf (.alt (.le (.num 0) (.add (.num (-8)) (.neg (.var 0)))) (.le (.num 0) (.sub (.neg (.add (.num (-8)) (.neg (.var 0)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (8)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (8)) (.neg (.var 9)))) (.num 1))))))) (.branch 72 (.branch 71 (.leaf (.alt (.le (.num 0) (.add (.num (-5)) (.neg (.var 19)))) (.le (.num 0) (.sub (.neg (.add (.num (-5)) (.neg (.var 19)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (4)) (.neg (.var 18)))) (.le (.num 0) (.sub (.neg (.add (.num (4)) (.neg (.var 18)))) (.num 1)))))) (.branch 73 (.leaf (.alt (.le (.num 0) (.add (.num (-8)) (.neg (.var 11)))) (.le (.num 0) (.sub (.neg (.add (.num (-8)) (.neg (.var 11)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (10)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (10)) (.neg (.var 9)))) (.num 1)))))))) (.branch 77 (.branch 75 (.leaf (.alt (.le (.num 0) (.add (.num (-6)) (.neg (.var 19)))) (.le (.num 0) (.sub (.neg (.add (.num (-6)) (.neg (.var 19)))) (.num 1))))) (.branch 76 (.leaf (.alt (.le (.num 0) (.add (.num (5)) (.neg (.var 18)))) (.le (.num 0) (.sub (.neg (.add (.num (5)) (.neg (.var 18)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.add (.add (.num (5)) (.neg (.var 16))) (.neg (.var 17))) (.var 20))) (.le (.num 0) (.sub (.neg (.add (.add (.add (.num (5)) (.neg (.var 16))) (.neg (.var 17))) (.var 20))) (.num 1))))))) (.branch 79 (.branch 78 (.leaf (.alt (.le (.num 0) (.add (.num (13)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (13)) (.neg (.var 9)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (6)) (.neg (.var 18)))) (.le (.num 0) (.sub (.neg (.add (.num (6)) (.neg (.var 18)))) (.num 1)))))) (.branch 80 (.leaf (.alt (.le (.num 0) (.add (.num (-11)) (.neg (.var 11)))) (.le (.num 0) (.sub (.neg (.add (.num (-11)) (.neg (.var 11)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (14)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (14)) (.neg (.var 9)))) (.num 1)))))))))) (.branch 95 (.branch 88 (.branch 84 (.branch 82 (.leaf (.alt (.le (.num 0) (.add (.num (-8)) (.neg (.var 19)))) (.le (.num 0) (.sub (.neg (.add (.num (-8)) (.neg (.var 19)))) (.num 1))))) (.branch 83 (.leaf (.alt (.le (.num 0) (.add (.add (.mulL (3) (.var 4)) (.mulL (-4) (.var 6))) (.neg (.var 8)))) (.le (.num 0) (.add (.add (.add (.mulL (3) (.var 4)) (.mulL (-4) (.var 6))) (.neg (.var 3))) (.mulL (-4) (.var 22)))))) (.leaf (.alt (.le (.num 0) (.add (.add (.num (-3)) (.neg (.var 17))) (.mulL (-2) (.var 21)))) (.le (.num 0) (.sub (.neg (.add (.add (.num (-3)) (.neg (.var 17))) (.mulL (-2) (.var 21)))) (.num 1))))))) (.branch 86 (.branch 85 (.leaf (.alt (.le (.num 0) (.add (.num (2)) (.neg (.var 18)))) (.le (.num 0) (.sub (.neg (.add (.num (2)) (.neg (.var 18)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (-4)) (.neg (.var 11)))) (.le (.num 0) (.sub (.neg (.add (.num (-4)) (.neg (.var 11)))) (.num 1)))))) (.branch 87 (.leaf (.alt (.le (.num 0) (.add (.num (3)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (3)) (.neg (.var 9)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (-4)) (.neg (.var 5)))) (.le (.num 0) (.sub (.neg (.add (.num (-4)) (.neg (.var 5)))) (.num 1)))))))) (.branch 91 (.branch 89 (.leaf (.alt (.le (.num 0) (.add (.num (5)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (5)) (.neg (.var 9)))) (.num 1))))) (.branch 90 (.leaf (.alt (.le (.num 0) (.add (.num (-7)) (.neg (.var 11)))) (.le (.num 0) (.sub (.neg (.add (.num (-7)) (.neg (.var 11)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (9)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (9)) (.neg (.var 9)))) (.num 1))))))) (.branch 93 (.branch 92 (.leaf (.alt (.le (.num 0) (.add (.num (-7)) (.neg (.var 19)))) (.le (.num 0) (.sub (.neg (.add (.num (-7)) (.neg (.var 19)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (-10)) (.neg (.var 11)))) (.le (.num 0) (.sub (.neg (.add (.num (-10)) (.neg (.var 11)))) (.num 1)))))) (.branch 94 (.leaf (.alt (.le (.num 0) (.add (.num (7)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (7)) (.neg (.var 9)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.add (.num (-2)) (.neg (.var 16))) (.var 17))) (.le (.num 0) (.sub (.neg (.add (.add (.num (-2)) (.neg (.var 16))) (.var 17))) (.num 1))))))))) (.branch 102 (.branch 98 (.branch 96 (.leaf (.alt (.le (.num 0) (.add (.num (-9)) (.neg (.var 19)))) (.le (.num 0) (.sub (.neg (.add (.num (-9)) (.neg (.var 19)))) (.num 1))))) (.branch 97 (.leaf (.alt (.le (.num 0) (.add (.num (-13)) (.neg (.var 11)))) (.le (.num 0) (.sub (.neg (.add (.num (-13)) (.neg (.var 11)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (-10)) (.neg (.var 19)))) (.le (.num 0) (.sub (.neg (.add (.num (-10)) (.neg (.var 19)))) (.num 1))))))) (.branch 100 (.branch 99 (.leaf (.alt (.le (.num 0) (.add (.num (-14)) (.neg (.var 11)))) (.le (.num 0) (.sub (.neg (.add (.num (-14)) (.neg (.var 11)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (17)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (17)) (.neg (.var 9)))) (.num 1)))))) (.branch 101 (.leaf (.alt (.le (.num 0) (.add (.num (-11)) (.neg (.var 19)))) (.le (.num 0) (.sub (.neg (.add (.num (-11)) (.neg (.var 19)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (-16)) (.neg (.var 11)))) (.le (.num 0) (.sub (.neg (.add (.num (-16)) (.neg (.var 11)))) (.num 1)))))))) (.branch 105 (.branch 103 (.leaf (.alt (.le (.num 0) (.add (.num (-12)) (.neg (.var 19)))) (.le (.num 0) (.sub (.neg (.add (.num (-12)) (.neg (.var 19)))) (.num 1))))) (.branch 104 (.leaf (.alt (.le (.num 0) (.add (.num (-10)) (.neg (.var 5)))) (.le (.num 0) (.sub (.neg (.add (.num (-10)) (.neg (.var 5)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.add (.neg (.var 16)) (.neg (.var 17))) (.var 20))) (.le (.num 0) (.sub (.neg (.add (.add (.neg (.var 16)) (.neg (.var 17))) (.var 20))) (.num 1))))))) (.branch 107 (.branch 106 (.leaf (.alt (.le (.num 0) (.neg (.var 5))) (.le (.num 0) (.sub (.neg (.neg (.var 5))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (-1)) (.neg (.var 11)))) (.le (.num 0) (.sub (.neg (.add (.num (-1)) (.neg (.var 11)))) (.num 1)))))) (.branch 108 (.leaf (.alt (.le (.num 0) (.add (.add (.num (-1)) (.neg (.var 17))) (.mulL (-2) (.var 21)))) (.le (.num 0) (.sub (.neg (.add (.add (.num (-1)) (.neg (.var 17))) (.mulL (-2) (.var 21)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (-1)) (.neg (.var 17)))) (.le (.num 0) (.sub (.neg (.add (.num (-1)) (.neg (.var 17)))) (.num 1))))))))))))
-private theorem cert (c:Int.Internal.Linear.Context) (h:present c tbl) : False :=
- sumFalse c tbl
-  (.step 0 (.step 1 (.step 2 (.step 3 (.step 4 (.step 5 (.step 6 (.step 7 (.sum 15 13 0xc121828306860e100020044020805180e4830d059c034410) (.sum 15 12 0x100420208031412282c5060e0f2000401cc0320054410)) (.step 16 (.step 17 (.sum 15 16 0x1010307c8061022283450a0a159802401480812133418684910428035416) (.step 17 (.sum 16 18 0x1c1228222c1a2c282c2b3000343048024c244c265020542c641f700674169418942ec00c) (.sum 15 16 0x10104088a0d1426285050acc012020484890b160fb418800d105a217500c))) (.step 25 (.sum 17 18 0x182410000e0d070a438541c340e1b0a008500c2c1616120b0986040341f2a0c18031c065242e) (.sum 16 13 0xc38142e1c14241a241c30023424342634306416641878068032)))) (.step 17 (.step 29 (.sum 12 2 0x80a83a) (.step 30 (.sum 15 16 0x104430d061b1412283460f0e0a2000400480e9613300a6848f05a20c5006) (.step 7 (.step 31 (.sum 17 14 0x4828241a120e13078a82458022c04240f94000b4187a0b41102200dc410) (.sum 15 14 0xa0a141a28386008e0f9c24384c803901d303e6830f05a403500a)) (.sum 14 13 0x83c3048c1a3071000400900a5091426603a006905a418)))) (.step 17 (.sum 18 16 0x71102c420c088343614020641a19090a4142d098e00a39049000261059c000810622006) (.step 35 (.sum 17 17 0x18220e1b080205888341a1e2415048a84c5c1436121c008e08c800a500031059c8311806) (.sum 17 17 0x18220e1b07124584c300a18230d05068344424240415048e004a000520839061d82d1806))))) (.step 37 (.sum 16 15 0xc42141a141c14341c14204a2426242e300840024416541258068418a000) (.sum 16 14 0xc381416141a141c243040024008404a54128418842e8c149806a000))) (.step 38 (.step 25 (.step 17 (.step 6 (.step 5 (.step 4 (.step 7 (.sum 18 16 0x313814140711030220d090343619048641a30000c00234028e00e3c0218418901330410) (.sum 15 11 0x2008404104c28245060e0f2000401cc0320054410)) (.step 37 (.sum 20 17 0xc1e0100c0282202c360444e0541a0642e084140c444104101804a1804c288022d808424125141884000) (.step 40 (.sum 16 14 0x8220c36141a3430403250026008684a7412a418d050d414d42ee000) (.sum 16 15 0xc4e1412141a141c144420002002200424242806300a38504418604c8410)))) (.step 7 (.step 41 (.step 42 (.sum 12 2 0x80a854) (.step 42 (.sum 15 17 0xc1220006088c2a1c14383470a0e159c425004b09182934408821109aa0c704c) (.sum 16 18 0xc121000142618221c1a1c281c2b1c442032280230043052480648545418584c5c24900a))) (.step 43 (.step 31 (.step 4 (.step 35 (.sum 15 15 0x2008404104c20ac5048a0a1418288870790002448607d011a2084440) (.sum 19 17 0x1004048840c0881a1b044490c83420118560f0d4121f00446020a81f1a0003e830a110158264c410)) (.sum 17 17 0x18220e1b0802868343c1e222111110d010703e402b210517004e412802641042e831c000)) (.sum 16 16 0x100e141a1429142a143414361802184c1c241c2620522c1f3418503ea032d00a)) (.sum 16 15 0x8220c360c581412141a1c141c422000200220322c5a384c40564418800a))) (.sum 15 14 0x4110c34186c5048a0d2000400480c9613300a601cd091c264418))) (.step 16 (.sum 18 18 0x31381414071102428090ac343610080502221068a41f3000914265003140325909184186c132142e) (.sum 17 17 0xc1208000706838521c2a0e1a070d85004284c16120b0986040341f2a0c18031c065242e))) (.step 17 (.step 6 (.step 5 (.step 4 (.sum 19 16 0x489c0c0881a1a0343608828190683e0f0f00c250044a0209a092000a4a83098001402640410) (.step 40 (.sum 17 16 0x62104088286c241a16220d090801044102828150510004842e48262904a08314000) (.sum 17 15 0x4088286c241a12220b138600430041a1212018c830704c3a182614140158410))) (.step 31 (.step 4 (.sum 18 16 0x31381822070d81c580b050341a13078903e2600898082904914404d0614000521322410) (.sum 18 16 0x31102022090d83c421106844301c020841421160c00a38009004c410410412710620000)) (.sum 17 16 0xc11070d0386c24121a0d0d0b0800058022e1217098e0987c1f5a0c3c0fa8065b00a))) (.sum 17 16 0xc11070d0386c24121a0d0d0b0800058022e1217098e0987c1f5a0c3c0328065b42e)) (.step 6 (.step 5 (.step 4 (.step 7 (.sum 16 13 0xc4e14141c121c1a1c1c300030023008380e400a6418904cc410) (.sum 15 11 0x2008404104c28245060e0f2000401cc0320054410)) (.step 37 (.sum 20 16 0x100a0241e0400c08c4e0a41a0a41c0fc44114141f04a2c4103304c3e0023e0085e4127c418bc000) (.step 40 (.sum 16 14 0xc42141a141c1434204a30084002404c541258505c14642e8418a000) (.sum 16 15 0xc4e1412141a141c144420002002200424242806300a38504418604c8410)))) (.step 31 (.step 35 (.sum 16 16 0xc4e1002100414141424204c24122418341e3c444000603e644884109440c046) (.sum 17 16 0x6220c088686c641a36131e0111884900a4e24a9049c004e4109823500037099c418)) (.sum 16 14 0x8220c340c36141a142c18021c262424284c2c1f3418503e6032900a))) (.sum 16 14 0x8220c340c36141a142c18021c262424284c2c1f3418500c6032942e)))) (.sum 17 13 0xc420a20071386828441a220e15090c0046426321831061c0990032)) (.step 46 (.sum 12 2 0x84c85c) (.step 47 (.step 17 (.step 42 (.sum 20 16 0x4006040220443604c440505c0841a08c380c0020c4301045a1841822460294164405e5c05498410) (.step 42 (.sum 12 2 0x84c854) (.sum 19 16 0x8044110d8282e0841a1085c3000862180cc4420008430e0c20c224604800ca4151a2084405e))) (.step 17 (.step 42 (.sum 18 16 0x31101022050d81c1407108241a0b0e030020d1684c161718064181d0c0b05e3c1522410) (.step 42 (.sum 12 2 0x84c854) (.sum 19 15 0xc0101e22040220886c19108420d0945a1787030008902a1646030830710c1602f4c410))) (.step 5 (.sum 18 16 0x4088105c050d8241a0b11030020c0104438150c05806190606c161b180d05e7402ae410) (.step 42 (.sum 12 2 0x80a854) (.step 42 (.sum 12 2 0x84c854) (.sum 17 15 0x30502044105c0a1b070e04834245818010d168a8606418363022151a0bd100a)))))) (.step 17 (.step 5 (.step 35 (.sum 14 6 0x3110c4e402904c5122046) (.sum 18 16 0x80882436090e0285c11068484c18008643020010a00a31060cc494105920066411a8410)) (.sum 17 16 0x1011090d84870285c220d18008c82c64304002291858830cc5890035017b6099e00a)) (.step 17 (.step 5 (.sum 19 15 0xc1701e27040220886c210684e220c00218008390e0c0031841836014710c1102660410) (.sum 18 16 0x50e0185c0808824360d138441a18008600427160c00631060c461390c1805e74132000a)) (.step 5 (.step 35 (.sum 14 6 0x3110c4e402904c5122046) (.step 31 (.sum 19 16 0x60440c1701a1b05c380c8341f1104801090041400c350586a0f124183407c710c1800570410) (.sum 15 15 0x208842e0c3628346008c022438583eb125a0c4006909940fa823642e))) (.sum 17 15 0x408820b814360e1c09068600430042a1815160a8c25806320c281797099100a)))))))) (.step 3 (.step 17 (.step 49 (.step 5 (.step 16 (.step 4 (.sum 16 16 0xc121000180818221c1a1c281c2b28022c26302044245418600a88068c16a410) (.sum 15 18 0x4110c14183430906140c2b18844020805102028686008e093000682cd061c034410)) (.step 4 (.step 6 (.step 7 (.sum 15 13 0xc121828306860e100020044020805180e4830d059c034410) (.sum 15 12 0x100420208031412282c5060e0f2000401cc0320054410)) (.step 25 (.sum 17 18 0x182410000e0d070a438541c340e1b0a008500c2c1616120b0986040341f2a0c18031c065242e) (.sum 16 13 0xc2c142e1c14241a241c30023424342634306418741680328806))) (.sum 18 15 0x442e11110600421068841c230d0ac2442021b0027904ab006ad05ac410d9063c000))) (.sum 16 13 0xc2c14301c142062241a241c3002342434266418700a74168806)) (.step 4 (.step 29 (.sum 17 13 0xc14060d03070500428081e0912188a830641634031c001a0750410) (.step 5 (.sum 17 13 0xc14060d03070500428081e0912188a830641634031c001a0150410) (.step 35 (.step 7 (.sum 14 6 0x2018c14311100e5122046) (.sum 15 15 0x208861a0c362824506900020024074b099805300e6848e019e0b4418)) (.step 31 (.sum 17 14 0x4828241a120e13078a82458022c04240f94000b4187a0b41102200dc410) (.sum 15 15 0x208861b0c49208c5068c011c1f484cb091803303e682cd06201d600a))))) (.sum 18 16 0x808824360f108441a110905c4418188900825051000251049641661041f006810628000))) (.step 17 (.step 4 (.step 5 (.step 6 (.sum 17 16 0x811050d0286c2414120d0f078d004680838061d0498014d41870003905a000d8410) (.sum 16 17 0x102214341436241a24242426242c28082c1f34124802500c600080068416842e9418)) (.sum 18 16 0x71102c420c088343614020641a19090a4142d098e00a39049000261059c000810622006)) (.sum 17 16 0x62104088286c241a16220d090801044102a0a20009085c941652093801a08314000)) (.step 4 (.step 5 (.step 6 (.step 7 (.sum 17 16 0xc110709038681c3610050d0506834500e2a091c008e010a000720c4505a800d4410) (.sum 14 13 0x8022018c163090c265049418707a000904300ac03300e)) (.sum 17 17 0x2022121a090d868243426220d110e0901054242e0f98000f0048006420b2c031e831242e)) (.step 29 (.sum 12 2 0x80a83a) (.step 35 (.sum 17 17 0x18220e1b0d0689888541238011d098f8287c48401d230914000a416600539061e08d1806) (.sum 17 17 0x14301011090d848924046220d17108c824803a4801250993828c0006a0b3c02a48316806)))) (.sum 19 16 0x386810088221b0841a14008310b862220fc242b010840092208290065282ca904a120c54000)))) (.step 5 (.step 4 (.step 7 (.sum 16 14 0x1412141a141c200020022008300e38043c264418600664168410900a) (.step 6 (.sum 15 13 0x80210104018a091416283050b0e0f20006019002a0074410) (.step 16 (.step 17 (.sum 16 17 0x141f200a200c2022241a2428242b30024020441048064c384c64542664187424b00e) (.step 17 (.sum 14 13 0x8223068c2830ad02050e18027049c24709b000c03b418) (.sum 15 14 0x404102228345098a14142b300480812122438583ed062217500c))) (.sum 16 17 0xc2c141c1429142a143414362020241a3002300838063c64441f44386418800cc42e)))) (.sum 17 15 0x51084834241c1e1318020c86878044001290496014c006620b4104208314000)) (.step 38 (.step 17 (.step 29 (.sum 12 2 0x80a83a) (.step 31 (.step 4 (.step 35 (.sum 16 16 0xc4e1002104c1424145a241224183414341e3c44400044105440603e7448e046) (.sum 20 17 0x1004024420502205436054490a0460a41a13c1e174121a802208082703e2e000354184a04c4c44088410)) (.sum 19 16 0x50440b0d82a0d06442100082307852221103e2301049100c4012004c44824c10418a0c44000)) (.step 30 (.step 7 (.sum 14 5 0xc4e505144060f200e) (.sum 15 14 0x4110c34186c5048a0d2000400480e9613300a601cd091c264418)) (.step 7 (.step 41 (.sum 18 18 0x31381414071102428090ac343610148502221068a41f300091426500e9403e5909184186c132100a) (.sum 16 17 0x83c0c44100e141a1429142a14361802184c1c241c2620522c1f3418503ea03ad00a)) (.sum 13 4 0x40320f18c900e))))) (.step 17 (.step 4 (.step 29 (.sum 12 2 0x80a83a) (.step 31 (.sum 19 17 0x244408044110d82a120545a1083427078520a104402607c4e020c4011941260098c5061900040410) (.sum 17 16 0xc11070d0386c24121a0d0d0b0800058022e1217098e0987c1f5a0c3c0fa8075b00a))) (.sum 18 16 0x31102022090d83c421106844301c020841421160c00a38009004c410410412710620000)) (.step 31 (.step 4 (.sum 19 17 0xc5a028280911020110443609008210689a0f190023482474021301f3241868000f8132422078410) (.sum 19 16 0x383c0c0f82c1105c3616834300287402124442b8487a02174013641073098f104aea0c78000)) (.step 29 (.sum 12 2 0x80a83a) (.sum 16 14 0x8220c340c36141a142c18021c262424284c2c1f3418503e603a900a))))) (.sum 14 4 0x2010c5a401a04c))))) (.step 46 (.step 5 (.step 2 (.step 38 (.step 51 (.step 25 (.step 40 (.sum 15 12 0x1834307061814164064a009e095418b82970bb4287000) (.sum 18 13 0x741a1d070941229138d80436198f00248001405078029e418a41334410)) (.sum 18 12 0x1d068741c25048a00a290b0d80436198f00248001e418a41334032)) (.step 25 (.step 40 (.sum 15 12 0x18343070618104c4064a009e095418b0a17052e177000) (.step 3 (.sum 12 2 0x806850) (.sum 18 14 0xb138441a110704c4418008906625090c418480112006540297050681328410))) (.sum 19 14 0x2e160842e1b88841068820e1b06636848910495001360049000151062b02658032))) (.sum 12 2 0x84c85c)) (.sum 17 13 0x100a0a1c08170482c241a120e110c10004880446132904a08314000)) (.sum 16 12 0xc381416141a141c243040025412800a84188c14985ca000)) (.step 5 (.step 2 (.step 38 (.step 51 (.step 25 (.step 40 (.sum 15 12 0x18343070618104c4064a009e095418b0a17052e177000) (.sum 18 13 0x741a1d070941229138d80436198f00248001405078029e418a41334410)) (.sum 18 12 0x1d068741c25048a00a290b0d80436198f00248001e418a41334032)) (.step 25 (.step 40 (.sum 15 12 0x18343070618104c4064a009e095418b0a17052e177000) (.step 3 (.sum 12 2 0x806850) (.sum 18 14 0xb138441a110704c4418008906625090c418480112006540297050681328410))) (.sum 19 14 0x2e160842e1b88841068820e1b06636848910495001360049000151062b02658032))) (.step 51 (.step 17 (.step 52 (.step 35 (.sum 14 6 0x3110c4e402904c5122046) (.step 31 (.step 53 (.sum 19 16 0x20b808010101102436058881106830010841615828310607a0f1186a3c07c850c1580564410) (.step 54 (.step 55 (.sum 15 8 0x18703110a24146040d881ba0054410) (.sum 17 14 0x10b80c4e080204088286c1c14120d090e05892300228371906128614410)) (.sum 17 16 0x82e080104044243616220d050883460023e272104108c2c4186835401b24861342e))) (.step 3 (.sum 12 2 0x80684c) (.sum 17 17 0x85c080304088284c14360e0b0712448343002182319060e870941f6434480fa8015e410)))) (.sum 17 15 0x70e04044243612210911050cc441a240217138c004a068582631061a861a42e)) (.step 17 (.step 35 (.sum 14 6 0x3110c4e402904c5122046) (.step 31 (.sum 19 14 0xe22030220686c15078320d08004100cc240084e1c0a03e2483070028e2185c410) (.sum 17 16 0xc02061984044243612248b0e0808c441a30012b1396860c418620fb90baa099803e))) (.step 52 (.step 31 (.step 53 (.step 55 (.sum 15 10 0x4350c1418885078a181448407c81b98054410) (.sum 19 16 0x10b808088121b02c490882c110682837060021883031078820a1386a3007c78029121858410)) (.step 25 (.step 54 (.step 56 (.step 57 (.step 55 (.sum 15 8 0x18703110a24146040d881ba0054410) (.step 58 (.sum 16 13 0x85c0c160c490c60106c106e241e2430247640704074800aa410) (.step 60 (.step 61 (.sum 20 16 0x105c0407a06c440802208436084381041a1047c1100a14c4e18002200782a4143041858430a0410) (.step 63 (.sum 17 18 0x20f414771011081d04834242812158c00878704072223e14028c830687e360a1d0c100f18410) (.step 3 (.sum 12 2 0x80684c) (.step 37 (.sum 17 16 0x61c04088209414360a3b881d04834244e122d0a1f86004342e2e0a1906168610410) (.step 47 (.step 64 (.step 65 (.sum 20 15 0x105c02c440402204436084160841a0c002184181d41e22c14298823a080494304b00ac4410) (.step 66 (.step 67 (.sum 15 8 0x18703110a2414604108821a0054410) (.step 68 (.step 69 (.sum 17 18 0x10b80c49084308088483424281215890e080e464304001210414824a42e820c4622a48294088) (.step 70 (.step 71 (.sum 15 8 0x18703110a2414604118823a0054410) (.step 72 (.step 73 (.sum 20 15 0x105c02c440402204436044380841a0c0021541e184181d8921ec142a0903300a41430a4410) (.step 74 (.step 75 (.sum 15 8 0x18703110a2414604128825a0054410) (.step 76 (.sum 18 15 0xc4e0417014490825824140d1804022111dc5c38182508072202608428b1042d00a) (.step 77 (.sum 16 13 0x189a1c4e241a2429242b2476300240984c146418842eb430c410) (.step 78 (.sum 14 6 0x3110c4e402909a512209c) (.step 79 (.step 80 (.sum 20 17 0xc440105c040220441a044280442b0600208072084160c4181341e14c141b8a02609e294304300a84410) (.step 81 (.sum 18 17 0xc44041701460082884022110684428110ac4c38151386002201c8b4143106164306002bc410) (.sum 19 19 0x3110082e0402208834110a0221586002100e4310609a0f148042900c52198ac502609e628c3000cac217620a2))) (.sum 17 17 0x85c0624842704044241a1214090ac48703002203919061089cb41f6217400ca1135609e)))))) (.sum 18 17 0xc42031101022050d8241a0c00864181d078900424018906624248e090511860032a0252c42e))) (.sum 20 18 0x105c014140184a01c2603c4904022044360708e0841a0c00218418224382c41f3dc60580906300a7b08c90410))) (.sum 19 18 0x6220105c080441106822140442b0c004201c84e270b0041600c2c198620c1e4613e114f023200194542e))) (.sum 19 18 0x42e00c490210c0801810110241a04850090ac160b040720c826190e056300c0881c86054211c00552410))) (.sum 18 19 0x85c030d02022090682428090ac3002101c8641825078a00428018a0662a2092080611860032b10bb0084))) (.sum 19 18 0x42e00c14018680310818110341a068500d0ac240106072128303d0e0860f9846042100c0179b00548410)) (.sum 19 18 0x6220105c080441106822140442b0c004201c84e270b0041600c2c198620c1e4613e0fcf017a00194542e)))))) (.step 82 (.sum 17 8 0x61603110214834602218181b180150410) (.sum 16 10 0x8a40c7710741c602430247d306c4078600a8410))))) (.step 82 (.sum 16 7 0x8a40c341c602430306c600a8410) (.step 55 (.sum 16 10 0xc4e14141c44241e243034484070606e700a8410) (.step 83 (.step 61 (.sum 14 7 0x87a30d942a512606e829a47c) (.step 3 (.sum 12 2 0x80684c) (.step 63 (.sum 17 19 0x90684852242e18010d07870f440722e1b17124c0e06414320c250a94820ac16583738299c8f9087e) (.step 47 (.step 84 (.sum 15 8 0x18703110a24146040bc82a20054410) (.step 64 (.step 65 (.sum 17 15 0x3110283414290a15050d83004200a10390b078683038821e0a1420108610410) (.step 66 (.step 67 (.sum 15 8 0x18703110a2414604108821a0054410) (.step 68 (.step 69 (.sum 15 15 0x30686148c2a186c312483910863004704921830886114d051a0c542e) (.step 70 (.step 71 (.sum 15 8 0x18703110a2414604118823a0054410) (.sum 17 15 0x51243888208e220d110a48854443626271800900e49414620c350bac8618410)) (.sum 18 17 0x1444090682429090a824360b1383002101c858041619864181a018b4612e229608c800ca742e))) (.sum 17 17 0x141a0a14850a8286c14490c03062083870207210430d04c68c0608430441d0c160158410))) (.sum 17 19 0x50682852142a0a1b0512430041c1e1039082a0610034181c020e198800c40823a30b82120065642e))) (.sum 18 15 0xc420408814360512420a8090683002190608c382d07cf46058201800a7817a4410))) (.sum 18 18 0x7138241a090a4242a090d824490c008406e101c858041619864181a018987e2d185605e800ca942e))))) (.sum 19 18 0xc02018660689c10290220d044290885618008320a08072128c03106080531047d240d85c0291a184c410))))) (.sum 17 11 0x5068283818021a0c110e0983e646048382802980d90410)) (.sum 19 16 0x20b80b110201104436108342801050330c0021d89c61060c2181c4613c0d4800c9c0364b42e)) (.sum 19 14 0x82e020680588810088221b05438108342713860010f00a2882861061621858032))) (.sum 20 15 0x104c0105c02c440402204430044360841a0c0021841822c382841f3d0685003e7000aa4410)) (.sum 18 15 0x105c0b1104022110d8600418198841421068c0023b1394068581318418810c3342e)))) (.step 17 (.step 3 (.sum 12 2 0x80684c) (.sum 20 15 0x8022084360d05c1041a1800220c4422c382341624066304184000a500045c04c72006a0410)) (.step 17 (.sum 22 15 0x905c0700881c43609019824c440c90e03841a10b138480041500088e04c2a1060b100a4910c2a0410) (.step 3 (.sum 12 2 0x80684c) (.sum 20 15 0x8022084360d05c1041a1800220c4422c38234162c066304184000a580045c04c72006a0410)))))) (.step 3 (.sum 17 13 0x100a0a1c08018482c241a120e110c10004880446132904a08314000) (.sum 17 13 0x14381003090584834241c1805110c1000498044e132904a08314000))) (.step 2 (.step 38 (.step 17 (.step 51 (.step 43 (.sum 17 15 0x2170200810220a1b0906858b0404c2218200094824b056720a4002a08314000) (.sum 19 16 0x70b81c0883a1b0a44e1c834411008e2c180663c8247c0112001290567800121062602650410)) (.sum 21 16 0x9a220580882c86c1785c1620d0c1040640cc4fc5833a0a1e801148004bc04c6220936002a9083188000)) (.step 17 (.step 51 (.step 29 (.sum 12 2 0x80a83a) (.step 43 (.sum 16 15 0x8220c360c58141a18041866203a384c500274127856800a8414a418e000) (.sum 18 15 0x38220f0d83c581d068844e4504928044a19930024e1598440880026418a21332410))) (.sum 19 16 0x70b8140882a1b0a41a1c0cc410c0b62c1a414380088413120012441050014a904a420c54000)) (.step 3 (.sum 16 12 0xc2c141a141c204c243040025412800a841888068c14a000) (.step 51 (.step 29 (.sum 12 2 0x80a83a) (.step 43 (.sum 18 15 0x85c0808824360b160404c11068803a290c120026104a44189415a8414a802b0000) (.sum 18 15 0x85c0808824360b160441a18008644e2c010b06630018c41868131b056711028410))) (.sum 21 16 0x9a220580882c86c1785c1620d0c1040900cc4fc5833a0a24001148004bc04c6220936002a9083188000))))) (.step 3 (.sum 12 2 0x80684c) (.step 51 (.step 17 (.step 47 (.step 42 (.sum 12 2 0x80a854) (.step 42 (.sum 12 2 0x84c854) (.step 85 (.step 86 (.sum 19 16 0x20b8080101011024360588811068300108054158282d100620c0f41e23158782a90a1844410) (.step 66 (.sum 17 16 0x42e04010204414360c2a0705048342c38162c0b1806004344028421906128618410) (.sum 18 17 0x105c0808824360b110441a1800868061e2b088662a010c4183d079043065185e0aaa002b2084))) (.step 87 (.sum 17 17 0x85c08020408828281436120b0906858b030021a1c11180c830805e40572507d801520aa) (.sum 15 8 0x100c215061c10ae38c0c17a2084440))))) (.step 29 (.sum 12 2 0x80a83a) (.sum 18 16 0x21701022050d8241a0b1382c580c00848661601064181e018d4613e131a05e800ea700a))) (.step 17 (.step 29 (.sum 12 2 0x80a83a) (.step 47 (.step 42 (.sum 12 2 0x80a854) (.step 42 (.sum 12 2 0x84c854) (.step 85 (.step 66 (.sum 19 14 0x101102436048b00f0e01e270441a0a8c0180084a0a0a0841883065100d21844410) (.sum 17 16 0x81105050286c1458120d0c00870083866280519060e83c84616a18382aa01094410)) (.sum 18 15 0xc4404088143608018205409068300219060ac383507d6460682aa8440b017b4410)))) (.sum 18 15 0x1022050d814580906830020f13864181a010686622018e46142131c05e800ea500a))) (.step 29 (.sum 12 2 0x80a83a) (.step 47 (.step 42 (.sum 12 2 0x80a854) (.step 42 (.sum 12 2 0x84c854) (.step 85 (.step 86 (.sum 20 15 0x105c02c440402204436080540841a0c002184181d41e22c14298ac2b4403a0aa49430a4410) (.step 66 (.step 64 (.step 41 (.step 88 (.sum 18 17 0x85c031602022090682428090ac300210148405419060941e29050d0b0411012080510c30410) (.step 70 (.step 89 (.step 74 (.step 72 (.step 90 (.sum 18 17 0x85c031602022090682428090ac24380c00840521507864181c2d08414282410430511030410) (.step 91 (.step 92 (.step 81 (.sum 18 17 0x105c051601460082884022110684428110ac4c3813138600220148b4143106164305d103c410) (.sum 17 18 0x10b80c581011090684850242b18010d078689c4052222011184c17064183a0a20289c8618410)) (.sum 18 18 0x21700c58050502022090682428090ac24300c008405219060941f250e0e460482e1c0b6891030410)) (.sum 19 16 0x10b808088121b02c58088341800832270b004160cc30018620c1a46136168d02da001d4c00a))) (.sum 18 15 0xc42040881416050d81458090683002190608c382d07d046058241c440802528410)) (.sum 18 17 0x85c0808824360b16034141106860021a010686631060c41e451854410550c180b26402a2094)) (.sum 19 18 0x6220105c02828090c020110441a08850110ac300108052188304f0e0a20f9f46050164f8232522064410)) (.sum 19 16 0x10b808088121b02c58088341800832270b004160cc30018620c1a46136160d0232001d4c00a))) (.step 70 (.step 89 (.step 93 (.sum 20 15 0x105c02c440402204436080540841a0c002184181d41e22c14298ba2b4403a0b249430a4410) (.step 74 (.step 72 (.step 68 (.step 90 (.sum 20 15 0x105c02c440402204436080540841a0f430290023a4124403a524185cc14638b4740888300a) (.step 91 (.step 92 (.step 81 (.step 79 (.step 77 (.step 94 (.sum 18 17 0x85c031602022090682428090ac30021015040bc19060941e29050d09a41101209e510c30410) (.sum 16 15 0x100a141a1429142a1436145818021c1e209a20bc309e341434187430c410)) (.step 95 (.step 96 (.step 97 (.step 98 (.step 99 (.sum 19 15 0x2170101102436058b010150220d0600218830310787220104142218c60311121848410) (.step 100 (.step 101 (.step 102 (.sum 18 15 0x85c0518020220833024360b0e02c580f138441a15100600229050c418590c2c410) (.sum 18 17 0x85c0808824360b16034141106860021a010686631060c41e451854410550c180ca6402a20cc)) (.sum 19 16 0x10b808088121b02c58068281106830010843018830350e0720f9646038194a1101606448410)) (.sum 18 17 0x1c4e090682429090a824360916030021014858041619864181a018b4612e31960c8800ea900a))) (.sum 16 17 0x1414141a1429142a143614581802205224382c1f341834303440446050c480c2c410)) (.sum 18 17 0x85c0808824360b16034141106860021a010686631060c41e451854410550c180c06402a20c2)) (.sum 19 16 0x10b808088121b02c58068281106830010843018830350e0720f9646038180a1101605f48410)) (.sum 18 17 0x1c4e090682429090a824360916030021014858041619864181a018b4612e26960be800ea900a))) (.sum 18 14 0x31080c440408814360906830021906094382d07d046058279c4408028a8410)) (.sum 17 17 0x1444120d090a44854243618010e01070cc4052220815078c83074614a18282e1c145100a)) (.sum 17 17 0x8060a0d050a4285414360a2c0600830a820521a0c0f0e0b83e644046302c2e1882110b6)) (.sum 19 16 0x10b808088121b02c5a0883418008322707006110082c198620c17c6131168bc2da001d4c00a))) (.sum 18 15 0xc14031100c58070681c29070a81c360c1484c131707890882c240f440410c28410)) (.sum 17 17 0x8060a0d050a4285414360a2c0600830a820521a0c0f0e0b83e644046302c24188211094)) (.sum 20 17 0x105c02c4404022044360841a0c002184181d41e248042486626806278ba3a0b2514618003aa2094b000a))) (.step 67 (.step 103 (.sum 17 16 0xa0d050a4285414360c0108148489034141a0c0d160810c5c1f38672c2ca0075600a) (.sum 15 8 0x100c215061c10ce38c0c2322084440)) (.sum 16 18 0x8060854141a1429142a1436144918022052208634183c385c1f64407c60b0b2c410f08c))) (.step 104 (.step 60 (.step 61 (.sum 16 17 0xc380c4e1022107a141414361461208c2428242a2434247740d04410447c54408078) (.sum 19 21 0x441a0c0041b1383c110787a0f86c1f160420f0b428168542d1dc620c100802982858340f23e25c61780f1000ea58054b08c)) (.step 82 (.sum 16 7 0x8a40c341c602430308464408410) (.sum 18 14 0x21700c14030d00c420c290341e182009460311f4f430482118078b5103c410))) (.sum 16 15 0x141a1429142b14761802180418661c1e20d03080341834614430608ca00a)))) (.sum 19 16 0x10b8040180c56020220486c0b0d0220d0600218830450e0b20f9e46058100c1101e04248410)) (.sum 19 17 0x85c04044090d8161a0441a0c00431060620f11004220cc480189456180aa4c8c3000ea60425800a))) (.step 87 (.sum 20 15 0x185c06022064360643807c580b44e0c41a120021f414244184241f440ae840aa9003ac200a) (.sum 15 8 0x100c215061c10ae38c0c17a2084440))))) (.sum 19 16 0x10b808088121b02c58088341800832270b004160cc30018620c1a46136098d017a001d4c00a))))) (.step 17 (.step 29 (.sum 12 2 0x80a83a) (.step 42 (.sum 12 2 0x80a854) (.step 42 (.sum 12 2 0x84c854) (.sum 20 15 0x143804022044360685c07804084140841a0c00211854120661841820c5a2e04c7803aa800a)))) (.step 17 (.sum 17 14 0x2044105c0a1b070e04008241a160a0c00880cc5430320c191695099100a) (.step 29 (.sum 12 2 0x80a83a) (.step 42 (.sum 12 2 0x80a854) (.step 42 (.sum 12 2 0x84c854) (.sum 20 15 0x143804022044360685c084140841a0b8040c00211854160661841820c5a2e04c7803aa800a))))))))) (.sum 17 13 0x100a0a1c05168482c241a120e110c0f84c800244022904a08314000))))) (.step 1 (.step 31 (.step 38 (.step 94 (.step 17 (.sum 16 15 0x8220c1a0c260c280c2b10bc1424184c1c131c1e3000303e44308440e410) (.step 17 (.sum 19 15 0x51380c110184c03834070a00e1582414061781304c460f090002207c590c14a2046410) (.sum 18 16 0x51381822070681c24070a01c2b09050304c0c2f04c131707890002c0f90430751034410))) (.sum 16 13 0xc1a0c290c2a0c340c3610bc1c131c1e3000303e44405430c410)) (.step 3 (.sum 12 2 0x80684c) (.sum 17 11 0x5068283814380c03071386826484c3000190c0e8810410))) (.step 3 (.step 17 (.step 29 (.step 57 (.step 6 (.sum 16 16 0x8220c1a0c260c280c2b1072142418061c131c161c1e3000300c4430803ae410) (.sum 15 16 0x18264000c111c1a383e70a0e15a0024820c0318393c26883150934036c16)) (.step 25 (.step 6 (.sum 16 13 0xc1a0c290c2a0c340c3610721c131c1e3000300c403a5430c410) (.sum 16 17 0x141a1429142a143014341436180218061c161c1f1c241c262072300c34186032a42e)) (.sum 15 16 0x18703108801141328345098a14942a286850d90002072483100ca2174430))) (.step 6 (.step 57 (.step 5 (.sum 16 16 0x8220c1a0c260c280c2b1072142418061c131c161c1e3000300c4430800ae410) (.step 105 (.sum 16 15 0x8220c260c340c36141a142418061c1634136000641f90d2a03ac03ef00a) (.step 94 (.sum 15 16 0x183e408881f10d2283450a0a159440300482f12082c266830f0924034c16) (.sum 16 17 0x141a1429142a143014341436180218061c161c1f1c241c2620bc303e3418603aa00a)))) (.step 5 (.sum 16 13 0xc1a0c290c2a0c340c3610721c131c1e3000300c400a5430c410) (.sum 16 17 0x141a1429142a143014341436180218061c161c1f1c241c262072303e3418603aa00a))) (.step 57 (.sum 15 16 0x18264000c111c1a383e70a0e15a0024820c0318393c26883150934036c16) (.sum 16 17 0x141a1429142a143014341436180218061c161c1f1c241c262072300c3418603aa42e)))) (.step 17 (.step 6 (.step 57 (.step 5 (.sum 17 15 0x201810440c16060d030a0185610720a160704c383c30001806190c120152410) (.step 106 (.step 107 (.step 61 (.sum 14 6 0x21e8c3650a9434835a47c) (.step 29 (.sum 12 2 0x80a83a) (.step 105 (.sum 17 14 0x100c0822060b030d0186c141a0a160d04cc000841f5869380ea007d400a) (.sum 15 13 0x87a186830d8a151806382c834906b241e48f903532086440)))) (.step 108 (.sum 14 5 0xc2430d0c3650aa0d8) (.step 41 (.sum 15 16 0x20445068a14142b3004707ce121c2640a490b14032c16607cd061a186410) (.step 82 (.sum 17 17 0x14240c520704c386830001a0f8f06878523c2b240113098c07c70524a0c38361c861a00a) (.sum 18 18 0x608820d8090a430a40d0b0405215068542b1d09078021f07c7c2630358c47d3c0f8f418510c2300a))))) (.sum 15 13 0x822186830d8a0d14383004707ce121c264860c351a0c500a))) (.step 5 (.sum 16 13 0xc1a0c290c2a0c340c3610721c131c1e3000300c400a5430c410) (.sum 17 17 0x1c130e0f870e038842c1a16148b0a858682c3618000c008607c3426283919060e861000a))) (.step 57 (.sum 16 15 0x1c2c2022241a2428242b2c383002341f342434264072600c64186430c410) (.step 25 (.sum 16 17 0x141a1429142a143014341436180218061c161c1f1c241c262072300c34186032a42e) (.sum 15 16 0x18703108801141328345098a14942a286850d90002072483100ca2174430)))) (.step 6 (.step 5 (.step 57 (.sum 16 16 0x8220c1a0c1e0c240c280c2b1006100c10721416142c1c1330004430500ac410) (.sum 16 13 0xc1a0c290c2a0c340c3610721c131c1e3000300c400a5430c410)) (.step 29 (.sum 12 2 0x80a83a) (.sum 16 15 0x8220c340c36141a142c18021c26242428062c162c1f3418503e603a900a))) (.sum 17 17 0x2822161a0b0d86826541a2a1618000c0046426420fa30912860b0065a0b310620019b42e)))) (.step 57 (.step 17 (.step 5 (.sum 18 16 0x70b01c3808088241a090982428090ac30060d0584072110906413290c0c0003802a0410) (.sum 16 16 0x1022142614341436241a242434163c645430641368066c2c741fc000e03ef00a)) (.step 17 (.step 5 (.sum 17 14 0x18c810220a0b050682850142b0c03081c868263c2c30002402928618410) (.sum 17 14 0x204414160a1a050d84834641336321d0c0f00c941f4e1630002407d300a)) (.step 5 (.sum 18 15 0x1006050581c3808088241a090902428090ac3c2c101c8641330000e00a390c28410) (.sum 16 15 0x8220c240c340c361416141a2464300634133430441f442c6000803e900a)))) (.sum 16 14 0x141a1429142a142e1434143618061c2c1c642072341360007430c410)))) (.step 6 (.step 57 (.step 17 (.step 3 (.step 5 (.sum 16 16 0x8220c1a0c260c280c2b1072142418061c131c161c1e3000300c4430800ae410) (.step 31 (.sum 18 16 0x30500c44040881426050d8241a0909034160e01864131d078c000380f934306d1038410) (.sum 18 17 0x30220d09834340d0d854131906864241a008900625058a00035060d42c3b07cf430740fad00a))) (.step 29 (.sum 18 16 0x70b01c3808088241a090982428090ac30060d0584072110906413290c0c000380ea0410) (.step 5 (.sum 18 16 0x70b01c3808088241a090982428090ac30060d0584072110906413290c0c0003802a0410) (.step 31 (.step 38 (.step 94 (.sum 16 15 0x8220c1a0c260c280c2b10bc1424184c1c131c1e3000303e44308440e410) (.sum 16 13 0xc1a0c290c2a0c340c3610bc1c131c1e3000303e44405430c410)) (.sum 18 16 0x40881434050d8145a060181c380906824240d078384c180f8641330000d4403d0c28410)) (.sum 17 16 0x81105098286814360e1c09068484864133e162401928c8c000620fd00eb007de00a))))) (.step 17 (.step 31 (.step 38 (.step 94 (.sum 19 15 0x51380c110184c03834070a00e1582414061781304c460f090002207c590c14a2046410) (.sum 16 13 0xc1a0c290c2a0c340c3610bc1c131c1e3000303e44405430c410)) (.sum 18 14 0x30e01022050d8145807138241a10130641319078c000300f9643075103c410)) (.step 5 (.sum 18 14 0x30e01022050681428050ac1c2c081c834130d078600018030c4304802a4410) (.sum 17 14 0x187010220a09850d0286c2000120d0a008a8306c1f36161d0c1a07d300a))) (.step 3 (.step 29 (.sum 16 15 0x8220c1a0c1e0c240c280c2b0c2c0c38100c10721c1330004430503ac410) (.step 5 (.sum 16 15 0x8220c1a0c1e0c240c280c2b0c2c0c38100c10721c1330004430500ac410) (.step 31 (.sum 18 15 0x822030900c34030d8141405058141a080183413110786000200f8b4303d1020410) (.sum 17 14 0x10440c24061a030d8200c14160a0d060086830442c2e0fac0f98075200a)))) (.step 31 (.step 38 (.step 94 (.sum 18 16 0x51381822070681c24070a01c2b09050304c0c2f04c131707890002c0f90430751034410) (.sum 16 13 0xc1a0c290c2a0c340c3610bc1c131c1e3000303e44405430c410)) (.sum 17 11 0x5068283814380c03071386826484c3000190c0e8810410)) (.step 5 (.sum 17 15 0x201818c810220a0d050902850142b0a1c070b040e4341330001c028e8614410) (.sum 16 15 0x8220c240c340c360c38141a30063413343034643c2c441f6000803e900a)))))) (.sum 18 15 0x20020f0784418110b04c1a130a44c2a130d04c361c03090722704d3000850c3c410)) (.sum 17 12 0x12098d068683834381c0110000c86074183a162307e2019842e))))
-  h (by decide +kernel)
-theorem row {a o k p v r l j q h g w u b:ℤ}
- (ek:k%2=0) (fk:2*max 0 (-(a+2*r))≤k+4) (dj:l=0∨j=0)
- (qo:a-a%2≤2*q) (more:l=1→0<max 0 (-(a+2*r))→ -3≤v+max 0 (-(a+2*r)))
- (t2:min (v-k) (q+2*(p-k))≤o+2*r) (t3:min (v-k) (o+2*r)≤q+2*(p-k))
- (t4:min k (2*a+4*r)≤q+(v-k)) (ap:a+2*v+o-p-1≤h+g)
- (ha:0≤a) (ho:0≤o) (hq:0≤q) (keep:a≤2*o+2) (hk:-2*l≤k) (hl:l=0∨l=1) (hj:0≤j)
- (ev:v%2=0) (rp:(r+p)%2=0) (eq:q%2=0) (eo:o%2=0) (hh:h%2=0) (gg:g%2=0)
- (hp:4*j-3*l≤p) (hv:8*j≤2*v+8*l+a) (vl:4*j-4*l≤v+max 0 (-(a+2*r)))
- (fj:2*max 0 (-(a+2*r))≤a-a%2+2*l) (qf:max 0 (-(a+2*r))≤1+q)
- (po:a+2*r< -1→q-a-2*r≤4*o+4*r+7)
- (v3:min (q+(v-k)) k≤2*a+4*r)
- (zz:min (k+o+v) (2*a+2*r+2*p)+3*(r-p)≤2*w)
- (ce:k+3*o+3*v≤2*h+2*p ∨ 2*a+4*p+v+o≤2*h+2*p ∨ 2*a+2*p+2*o+2*r+2*v≤2*h+2*p)
- (du:w-1≤u) (ue:u%2=0) (dg:q+o-2≤2*g)
- (ob:min q (3*v-4*p)≤o+4*b) (bo:min q (o+4*b)≤3*v-4*p)
- (bb:b%2=0) :
- 0≤ -o+7*p-3*r+22*l-16*j+3*u+h+g:=by
+private theorem unified80 {a o k p v r l j q g w u:ℤ}
+ (ha:0≤a) (hk:-2*l≤k) (ev:v%2=0) (fk:2*max 0 (-(a+2*r))≤k+4) (casesL:l=0∨l=1) (ek:k%2=0) (eo:o%2=0) (hp:4*j-3*l≤p) (hv:8*j≤2*v+8*l+a) (hj:0≤j)
+ (ho:0≤o) (hq:0≤q) (eq:q%2=0) (rp:(r+p)%2=0)
+ (fj:2*max 0 (-(a+2*r))≤a-a%2+2*l)
+ (keep:a≤2*o+2) (qo:a-a%2≤2*q)
+ (ta:min (o+2*r) (q+2*(p-k))≤v-k∧min (v-k) (q+2*(p-k))≤o+2*r∧min (v-k) (o+2*r)≤q+2*(p-k))
+ (tb:min k (2*a+4*r)≤q+(v-k)∧min (q+(v-k)) (2*a+4*r)≤k∧min (q+(v-k)) k≤2*a+4*r)
+ (tc:min (k+o+v) (2*a+2*r+2*p)+3*(r-p)≤2*w∧min (2*w-3*(r-p)) (2*a+2*r+2*p)≤k+o+v∧min (2*w-3*(r-p)) (k+o+v)≤2*a+2*r+2*p)
+ (du:w-1≤u) (ue:u%2=0) (ge:g%2=0) (dg:q+o-2≤2*g)
+ (par:(2*w+o+v+p-3*r)%4=0)
+ :
+ 0≤o+p+r+4*l+2*u+g-2*w:=by
+ have td:=le_sub_iff_add_le.mpr tc.1
+ have te:=tc.2
+ clear tc
+ simp only [min_le_iff] at ta tb td te
  by_contra! bad
- have f0 := step78 ((-1)+(-(u/2)))
- have f1 : 0 ≤ (2)*w+(-k)+(-o)+(-v)+(-3)*r+(3)*p ∨ 0 ≤ (2)*w+(-2)*a+(-5)*r+p := by clear * - zz;omega
- have f2 : 0 ≤ (2)*a+(4)*r+(-q)+(-v)+k ∨ 0 ≤ (2)*a+(4)*r+(-k) := by clear * - v3;omega
- have f3 : 0 ≤ (-(max 0 (-(a+2*r)))) ∨ 0 ≤ (-a)+(-2)*r+(-(max 0 (-(a+2*r)))) := by clear * - ha;omega
- have f4 : 0 ≤ o+(2)*r+(-v)+k ∨ 0 ≤ o+(2)*r+(-q)+(-2)*p+(2)*k := by clear * - t2;omega
- have f5 : 0 ≤ (-l) ∨ 0 ≤ l+(-1) := by clear * - hl;omega
- have f6 := step78 ((-((r+p)/2)))
- have f7 := step78 ((-1)+(-r))
- have f8 : 0 ≤ j := by clear * - hj;omega
- have f9 : (0 ≤ (2)*(u/2)+(-u) ∧ 0 ≤ (-2)*(u/2)+u) := by clear * - ue;omega
- have f10 : 0 ≤ (max 0 (-(a+2*r)))+a+(2)*r := by clear * - ha;omega
- have f11 : 0 ≤ v+(max 0 (-(a+2*r)))+(-4)*j+(4)*l := by clear * - vl;omega
- have f12 : 0 ≤ u+(-w)+(1) := by clear * - du;omega
- have f13 : 0 ≤ (-1)+o+(-7)*p+(3)*r+(-22)*l+(16)*j+(-3)*u+(-h)+(-g) := by clear * - bad;omega
- have f14 : 0 ≤ h+g+(-a)+(-2)*v+(-o)+p+(1) := by clear * - ap;omega
- have f15 : (0 ≤ (2)*((r+p)/2)+(-r)+(-p) ∧ 0 ≤ (-2)*((r+p)/2)+r+p) := by clear * - rp;omega
- have f16 := step78 ((-1)+(-(h/2))+(g/2))
- have f17 : 0 ≤ (2)*h+(2)*p+(-k)+(-3)*o+(-3)*v ∨ 0 ≤ (2)*h+(-2)*a+(-2)*p+(-v)+(-o) ∨ 0 ≤ (2)*h+(-2)*a+(-2)*o+(-2)*r+(-2)*v := by clear * - ce;omega
- have f18 : 0 ≤ o := by clear * - ho;omega
- have f19 : 0 ≤ k+(2)*l := by clear * - hk;omega
- have f20 : (0 ≤ (2)*(h/2)+(-h) ∧ 0 ≤ (-2)*(h/2)+h) := by clear * - hh;omega
- have f21 : (0 ≤ (2)*(g/2)+(-g) ∧ 0 ≤ (-2)*(g/2)+g) := by clear * - gg;omega
- have f22 : 0 ≤ a := by clear * - ha;omega
- have f23 : 0 ≤ l := by clear * - hl;omega
- have f24 : 0 ≤ p+(-4)*j+(3)*l := by clear * - hp;omega
- have f25 := step78 ((-j))
- have f26 : 0 ≤ q := by clear * - hq;omega
- have f27 : 0 ≤ (2)*g+(-q)+(-o)+(2) := by clear * - dg;omega
- have f28 : 0 ≤ (2)*v+(8)*l+a+(-8)*j := by clear * - hv;omega
- have f29 : 0 ≤ (-l) ∨ 0 ≤ (-j) := by clear * - dj;omega
- have f30 := step78 ((-a))
- have f31 := step78 ((-2)+(-((r+p)/2)))
- have f32 : 0 ≤ (1)+(-l) := by clear * - hl;omega
- have f33 : 0 ≤ (2)*o+(2)+(-a) := by clear * - keep;omega
- have f34 : 0 ≤ (2)*q+(1)+(-a) := by clear * - qo;omega
- have f35 := step78 ((-(q/2)))
- have f36 : (0 ≤ (2)*(q/2)+(-q) ∧ 0 ≤ (-2)*(q/2)+q) := by clear * - eq;omega
- have f37 : 0 ≤ q+v+(-2)*k ∨ 0 ≤ q+v+(-k)+(-2)*a+(-4)*r := by clear * - t4;omega
- have f38 : 0 ≤ v+(-4)*j+(4)*l ∨ 0 ≤ (max 0 (-(a+2*r)))+(-2) := by clear * - vl ev;omega
- have f39 : 0 ≤ a+(2)*l+(-2)*(max 0 (-(a+2*r))) := by clear * - fj;omega
- have f40 := step78 ((-(max 0 (-(a+2*r)))))
- have f41 := step78 ((-3)+(-(h/2))+(g/2))
- have f42 : 0 ≤ (-l) ∨ 0 ≤ (-(max 0 (-(a+2*r)))) ∨ 0 ≤ v+(max 0 (-(a+2*r)))+(3) := by clear * - more hl;omega
- have f43 := step78 ((1)+(-(max 0 (-(a+2*r)))))
- have f44 : 0 ≤ (1)+q+(-(max 0 (-(a+2*r)))) := by clear * - qf;omega
- have f45 : 0 ≤ k+(4)+(-2)*(max 0 (-(a+2*r))) := by clear * - fk;omega
- have f46 : 0 ≤ (1)+(-(max 0 (-(a+2*r)))) ∨ 0 ≤ (4)*o+(4)*r+(7)+(-q)+(-(max 0 (-(a+2*r)))) := by clear * - po;omega
- have f47 := step78 ((-3)+(-(v/2)))
- have f48 : (0 ≤ (2)*(v/2)+(-v) ∧ 0 ≤ (-2)*(v/2)+v) := by clear * - ev;omega
- have f49 : 0 ≤ p ∨ 0 ≤ (-1)+(-p) := by clear * - ha;omega
- have f50 : 0 ≤ (max 0 (-(a+2*r))) := by clear * - ha;omega
- have f51 : 0 ≤ q+(2)*p+(-k)+(-v) ∨ 0 ≤ q+(2)*p+(-2)*k+(-o)+(-2)*r := by clear * - t3;omega
- have f52 : 0 ≤ (-2)+(-v) ∨ 0 ≤ v := by clear * - ev;omega
- have f53 := step78 ((2)+(-(max 0 (-(a+2*r)))))
- have f54 := step78 ((-2)+(-(v/2)))
- have f55 := step78 ((1)+(-(q/2)))
- have f56 := step78 ((-3)+(-((r+p)/2)))
- have f57 := step78 ((-(h/2))+(g/2))
- have f58 := step78 ((3)+(-(o/2)))
- have f59 : (0 ≤ (2)*(o/2)+(-o) ∧ 0 ≤ (-2)*(o/2)+o) := by clear * - eo;omega
- have f60 := step78 ((-3)+(-(b/2)))
- have f61 : 0 ≤ o+(4)*b+(-q) ∨ 0 ≤ o+(4)*b+(-3)*v+(4)*p := by clear * - ob;omega
- have f62 : (0 ≤ (2)*(b/2)+(-b) ∧ 0 ≤ (-2)*(b/2)+b) := by clear * - bb;omega
- have f63 := step78 ((4)+(-(max 0 (-(a+2*r)))))
- have f64 := step78 ((-5)+(-((r+p)/2)))
- have f65 := step78 ((6)+(-(max 0 (-(a+2*r)))))
- have f66 := step78 ((-4)+(-(v/2)))
- have f67 := step78 ((3)+(-(q/2)))
- have f68 := step78 ((-8)+(-(u/2)))
- have f69 := step78 ((8)+(-(max 0 (-(a+2*r)))))
- have f70 := step78 ((-5)+(-(v/2)))
- have f71 := step78 ((4)+(-(q/2)))
- have f72 := step78 ((-8)+(-((r+p)/2)))
- have f73 := step78 ((10)+(-(max 0 (-(a+2*r)))))
- have f74 := step78 ((-6)+(-(v/2)))
- have f75 := step78 ((5)+(-(q/2)))
- have f76 := step78 ((5)+(-(h/2))+(-(g/2))+(o/2))
- have f77 := step78 ((13)+(-(max 0 (-(a+2*r)))))
- have f78 := step78 ((6)+(-(q/2)))
- have f79 := step78 ((-11)+(-((r+p)/2)))
- have f80 := step78 ((14)+(-(max 0 (-(a+2*r)))))
- have f81 := step78 ((-8)+(-(v/2)))
- have f82 : 0 ≤ (3)*v+(-4)*p+(-q) ∨ 0 ≤ (3)*v+(-4)*p+(-o)+(-4)*b := by clear * - bo;omega
- have f83 := step78 ((-3)+(-(g/2))+(-2)*(b/2))
- have f84 := step78 ((2)+(-(q/2)))
- have f85 := step78 ((-4)+(-((r+p)/2)))
- have f86 := step78 ((3)+(-(max 0 (-(a+2*r)))))
- have f87 := step78 ((-4)+(-r))
- have f88 := step78 ((5)+(-(max 0 (-(a+2*r)))))
- have f89 := step78 ((-7)+(-((r+p)/2)))
- have f90 := step78 ((9)+(-(max 0 (-(a+2*r)))))
- have f91 := step78 ((-7)+(-(v/2)))
- have f92 := step78 ((-10)+(-((r+p)/2)))
- have f93 := step78 ((7)+(-(max 0 (-(a+2*r)))))
- have f94 := step78 ((-2)+(-(h/2))+(g/2))
- have f95 := step78 ((-9)+(-(v/2)))
- have f96 := step78 ((-13)+(-((r+p)/2)))
- have f97 := step78 ((-10)+(-(v/2)))
- have f98 := step78 ((-14)+(-((r+p)/2)))
- have f99 := step78 ((17)+(-(max 0 (-(a+2*r)))))
- have f100 := step78 ((-11)+(-(v/2)))
- have f101 := step78 ((-16)+(-((r+p)/2)))
- have f102 := step78 ((-12)+(-(v/2)))
- have f103 := step78 ((-10)+(-r))
- have f104 := step78 ((-(h/2))+(-(g/2))+(o/2))
- have f105 := step78 ((-r))
- have f106 := step78 ((-1)+(-((r+p)/2)))
- have f107 := step78 ((-1)+(-(g/2))+(-2)*(b/2))
- have f108 := step78 ((-1)+(-(g/2)))
- exact cert (.branch 11 (.branch 5 (.branch 2 (.branch 1 (.leaf (u/2)) (.leaf w)) (.branch 3 (.leaf k) (.branch 4 (.leaf o) (.leaf v)))) (.branch 8 (.branch 6 (.leaf r) (.branch 7 (.leaf p) (.leaf a))) (.branch 9 (.leaf q) (.branch 10 (.leaf (max 0 (-(a+2*r)))) (.leaf l))))) (.branch 17 (.branch 14 (.branch 12 (.leaf ((r+p)/2)) (.branch 13 (.leaf j) (.leaf u))) (.branch 15 (.leaf h) (.branch 16 (.leaf g) (.leaf (h/2))))) (.branch 20 (.branch 18 (.leaf (g/2)) (.branch 19 (.leaf (q/2)) (.leaf (v/2)))) (.branch 21 (.leaf (o/2)) (.branch 22 (.leaf (b/2)) (.leaf b)))))) ⟨⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨⟨f9,f10⟩,⟨f11,f12⟩⟩⟩⟩,⟨⟨⟨f13,⟨f14,f15⟩⟩,⟨⟨f16,f17⟩,⟨f18,f19⟩⟩⟩,⟨⟨f20,⟨f21,f22⟩⟩,⟨⟨f23,f24⟩,⟨f25,f26⟩⟩⟩⟩⟩,⟨⟨⟨⟨f27,⟨f28,f29⟩⟩,⟨f30,⟨f31,f32⟩⟩⟩,⟨⟨f33,⟨f34,f35⟩⟩,⟨⟨f36,f37⟩,⟨f38,f39⟩⟩⟩⟩,⟨⟨⟨f40,⟨f41,f42⟩⟩,⟨⟨f43,f44⟩,⟨f45,f46⟩⟩⟩,⟨⟨f47,⟨f48,f49⟩⟩,⟨⟨f50,f51⟩,⟨f52,f53⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f54,⟨f55,f56⟩⟩,⟨f57,⟨f58,f59⟩⟩⟩,⟨⟨f60,⟨f61,f62⟩⟩,⟨⟨f63,f64⟩,⟨f65,f66⟩⟩⟩⟩,⟨⟨⟨f67,⟨f68,f69⟩⟩,⟨⟨f70,f71⟩,⟨f72,f73⟩⟩⟩,⟨⟨f74,⟨f75,f76⟩⟩,⟨⟨f77,f78⟩,⟨f79,f80⟩⟩⟩⟩⟩,⟨⟨⟨⟨f81,⟨f82,f83⟩⟩,⟨⟨f84,f85⟩,⟨f86,f87⟩⟩⟩,⟨⟨f88,⟨f89,f90⟩⟩,⟨⟨f91,f92⟩,⟨f93,f94⟩⟩⟩⟩,⟨⟨⟨f95,⟨f96,f97⟩⟩,⟨⟨f98,f99⟩,⟨f100,f101⟩⟩⟩,⟨⟨f102,⟨f103,f104⟩⟩,⟨⟨f105,f106⟩,⟨f107,f108⟩⟩⟩⟩⟩⟩⟩
-end PriceZ79Flat
-
-namespace PriceZ79Live
-open ugQ
-private theorem step78 (a:ℤ):0≤a ∨ 0≤ -a-1:=by omega
-private def tbl : Lean.RArray Formula := (.branch 40 (.branch 20 (.branch 10 (.branch 5 (.branch 2 (.branch 1 (.leaf (.alt (.le (.num 0) (.add (.num (-1)) (.neg (.var 0)))) (.le (.num 0) (.sub (.neg (.add (.num (-1)) (.neg (.var 0)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.add (.var 1) (.mulL (4) (.var 2))) (.neg (.var 3)))) (.le (.num 0) (.add (.add (.add (.var 1) (.mulL (4) (.var 2))) (.mulL (-3) (.var 4))) (.mulL (4) (.var 5))))))) (.branch 3 (.leaf (.alt (.le (.num 0) (.add (.add (.add (.add (.mulL (2) (.var 6)) (.mulL (2) (.var 5))) (.neg (.var 7))) (.mulL (-3) (.var 1))) (.mulL (-3) (.var 4)))) (.alt (.le (.num 0) (.add (.add (.add (.add (.mulL (2) (.var 6)) (.mulL (-2) (.var 8))) (.mulL (-2) (.var 5))) (.neg (.var 4))) (.neg (.var 1)))) (.le (.num 0) (.add (.add (.add (.add (.mulL (2) (.var 6)) (.mulL (-2) (.var 8))) (.mulL (-2) (.var 1))) (.mulL (-2) (.var 9))) (.mulL (-2) (.var 4))))))) (.branch 4 (.leaf (.alt (.le (.num 0) (.add (.mulL (2) (.var 2)) (.mulL (-2) (.var 10)))) (.le (.num 0) (.add (.add (.add (.add (.mulL (2) (.var 2)) (.mulL (-2) (.var 9))) (.mulL (2) (.var 5))) (.neg (.var 6))) (.var 1))))) (.leaf (.alt (.le (.num 0) (.add (.add (.add (.add (.add (.mulL (2) (.var 10)) (.neg (.var 7))) (.neg (.var 1))) (.neg (.var 4))) (.mulL (-3) (.var 9))) (.mulL (3) (.var 5)))) (.le (.num 0) (.add (.add (.add (.mulL (2) (.var 10)) (.mulL (-2) (.var 8))) (.mulL (-5) (.var 9))) (.var 5)))))))) (.branch 7 (.branch 6 (.leaf (.le (.num 0) (.var 3))) (.leaf (.le (.num 0) (.add (.var 7) (.mulL (2) (.var 11)))))) (.branch 8 (.leaf (.le (.num 0) (.var 12))) (.branch 9 (.leaf (.le (.num 0) (.add (.add (.var 5) (.mulL (-4) (.var 12))) (.mulL (3) (.var 11))))) (.leaf (.le (.num 0) (.add (.add (.num (1)) (.var 3)) (.neg (.var 13))))))))) (.branch 15 (.branch 12 (.branch 11 (.leaf (.le (.num 0) (.add (.add (.add (.var 4) (.var 13)) (.mulL (-4) (.var 12))) (.mulL (4) (.var 11))))) (.leaf (.le (.num 0) (.add (.add (.var 14) (.neg (.var 10))) (.num (1)))))) (.branch 13 (.leaf (.le (.num 0) (.add (.add (.add (.mulL (2) (.var 15)) (.neg (.var 3))) (.neg (.var 1))) (.num (2))))) (.branch 14 (.leaf (.le (.num 0) (.add (.add (.var 16) (.neg (.var 2))) (.num (1))))) (.leaf (.both (.le (.num 0) (.add (.mulL (2) (.var 0)) (.neg (.var 16)))) (.le (.num 0) (.add (.mulL (-2) (.var 0)) (.var 16)))))))) (.branch 17 (.branch 16 (.leaf (.le (.num 0) (.add (.add (.add (.add (.add (.add (.add (.num (-1)) (.mulL (-5) (.var 5))) (.mulL (3) (.var 9))) (.mulL (-12) (.var 11))) (.mulL (5) (.var 12))) (.mulL (-2) (.var 14))) (.neg (.var 15))) (.neg (.var 16))))) (.leaf (.alt (.le (.num 0) (.neg (.var 13))) (.le (.num 0) (.add (.add (.neg (.var 8)) (.mulL (-2) (.var 9))) (.neg (.var 13))))))) (.branch 18 (.leaf (.le (.num 0) (.var 11))) (.branch 19 (.leaf (.le (.num 0) (.add (.add (.var 13) (.var 8)) (.mulL (2) (.var 9))))) (.leaf (.alt (.le (.num 0) (.add (.add (.add (.add (.mulL (2) (.var 8)) (.mulL (4) (.var 9))) (.neg (.var 3))) (.neg (.var 4))) (.var 7))) (.le (.num 0) (.add (.add (.mulL (2) (.var 8)) (.mulL (4) (.var 9))) (.neg (.var 7))))))))))) (.branch 30 (.branch 25 (.branch 22 (.branch 21 (.leaf (.alt (.le (.num 0) (.neg (.var 11))) (.le (.num 0) (.add (.var 11) (.num (-1)))))) (.leaf (.alt (.le (.num 0) (.add (.mulL (2) (.var 10)) (.mulL (-2) (.var 2)))) (.le (.num 0) (.add (.add (.add (.add (.mulL (2) (.var 10)) (.mulL (-2) (.var 9))) (.mulL (2) (.var 5))) (.neg (.var 6))) (.var 1)))))) (.branch 23 (.leaf (.alt (.le (.num 0) (.add (.num (-1)) (.neg (.var 17)))) (.le (.num 0) (.sub (.neg (.add (.num (-1)) (.neg (.var 17)))) (.num 1))))) (.branch 24 (.leaf (.both (.le (.num 0) (.add (.add (.mulL (2) (.var 17)) (.neg (.var 9))) (.neg (.var 5)))) (.le (.num 0) (.add (.add (.mulL (-2) (.var 17)) (.var 9)) (.var 5))))) (.leaf (.le (.num 0) (.add (.add (.var 8) (.mulL (2) (.var 11))) (.mulL (-2) (.var 13)))))))) (.branch 27 (.branch 26 (.leaf (.le (.num 0) (.add (.add (.add (.mulL (2) (.var 4)) (.mulL (8) (.var 11))) (.var 8)) (.mulL (-8) (.var 12))))) (.leaf (.alt (.le (.num 0) (.add (.num (1)) (.neg (.var 13)))) (.le (.num 0) (.sub (.neg (.add (.num (1)) (.neg (.var 13)))) (.num 1)))))) (.branch 28 (.leaf (.alt (.le (.num 0) (.add (.num (-3)) (.neg (.var 17)))) (.le (.num 0) (.sub (.neg (.add (.num (-3)) (.neg (.var 17)))) (.num 1))))) (.branch 29 (.leaf (.le (.num 0) (.add (.num (1)) (.neg (.var 11))))) (.leaf (.alt (.le (.num 0) (.add (.add (.mulL (3) (.var 4)) (.mulL (-4) (.var 5))) (.neg (.var 3)))) (.le (.num 0) (.add (.add (.add (.mulL (3) (.var 4)) (.mulL (-4) (.var 5))) (.neg (.var 1))) (.mulL (-4) (.var 2)))))))))) (.branch 35 (.branch 32 (.branch 31 (.leaf (.le (.num 0) (.add (.add (.var 7) (.num (4))) (.mulL (-2) (.var 13))))) (.leaf (.alt (.le (.num 0) (.neg (.var 12))) (.le (.num 0) (.sub (.neg (.neg (.var 12))) (.num 1)))))) (.branch 33 (.leaf (.alt (.le (.num 0) (.neg (.var 13))) (.le (.num 0) (.sub (.neg (.neg (.var 13))) (.num 1))))) (.branch 34 (.leaf (.le (.num 0) (.var 1))) (.leaf (.le (.num 0) (.var 8)))))) (.branch 37 (.branch 36 (.leaf (.alt (.le (.num 0) (.neg (.var 11))) (.le (.num 0) (.neg (.var 12))))) (.leaf (.alt (.le (.num 0) (.add (.num (-2)) (.neg (.var 18)))) (.le (.num 0) (.sub (.neg (.add (.num (-2)) (.neg (.var 18)))) (.num 1)))))) (.branch 38 (.leaf (.both (.le (.num 0) (.add (.mulL (2) (.var 18)) (.neg (.var 4)))) (.le (.num 0) (.add (.mulL (-2) (.var 18)) (.var 4))))) (.branch 39 (.leaf (.alt (.le (.num 0) (.add (.num (-2)) (.neg (.var 17)))) (.le (.num 0) (.sub (.neg (.add (.num (-2)) (.neg (.var 17)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.neg (.var 19))) (.le (.num 0) (.sub (.neg (.neg (.var 19))) (.num 1))))))))))) (.branch 60 (.branch 50 (.branch 45 (.branch 42 (.branch 41 (.leaf (.both (.le (.num 0) (.add (.mulL (2) (.var 19)) (.neg (.var 15)))) (.le (.num 0) (.add (.mulL (-2) (.var 19)) (.var 15))))) (.leaf (.alt (.le (.num 0) (.add (.num (-1)) (.neg (.var 20)))) (.le (.num 0) (.sub (.neg (.add (.num (-1)) (.neg (.var 20)))) (.num 1)))))) (.branch 43 (.leaf (.both (.le (.num 0) (.add (.mulL (2) (.var 20)) (.neg (.var 14)))) (.le (.num 0) (.add (.mulL (-2) (.var 20)) (.var 14))))) (.branch 44 (.leaf (.alt (.le (.num 0) (.neg (.var 10))) (.le (.num 0) (.sub (.neg (.neg (.var 10))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.neg (.var 17))) (.le (.num 0) (.sub (.neg (.neg (.var 17))) (.num 1)))))))) (.branch 47 (.branch 46 (.leaf (.alt (.le (.num 0) (.neg (.var 18))) (.le (.num 0) (.sub (.neg (.neg (.var 18))) (.num 1))))) (.leaf (.le (.num 0) (.var 13)))) (.branch 48 (.leaf (.alt (.le (.num 0) (.add (.add (.var 4) (.mulL (-4) (.var 12))) (.mulL (4) (.var 11)))) (.le (.num 0) (.add (.var 13) (.num (-2)))))) (.branch 49 (.leaf (.alt (.le (.num 0) (.add (.num (1)) (.neg (.var 13)))) (.le (.num 0) (.add (.add (.add (.add (.mulL (4) (.var 1)) (.mulL (4) (.var 9))) (.num (7))) (.neg (.var 3))) (.neg (.var 13)))))) (.leaf (.alt (.le (.num 0) (.add (.num (-3)) (.neg (.var 18)))) (.le (.num 0) (.sub (.neg (.add (.num (-3)) (.neg (.var 18)))) (.num 1))))))))) (.branch 55 (.branch 52 (.branch 51 (.leaf (.alt (.le (.num 0) (.add (.num (-2)) (.neg (.var 10)))) (.le (.num 0) (.sub (.neg (.add (.num (-2)) (.neg (.var 10)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.neg (.var 21))) (.le (.num 0) (.sub (.neg (.neg (.var 21))) (.num 1)))))) (.branch 53 (.leaf (.both (.le (.num 0) (.add (.mulL (2) (.var 21)) (.neg (.var 3)))) (.le (.num 0) (.add (.mulL (-2) (.var 21)) (.var 3))))) (.branch 54 (.leaf (.alt (.le (.num 0) (.add (.num (-4)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (-4)) (.neg (.var 9)))) (.num 1))))) (.leaf (.le (.num 0) (.add (.add (.mulL (2) (.var 1)) (.num (2))) (.neg (.var 8)))))))) (.branch 57 (.branch 56 (.leaf (.alt (.le (.num 0) (.add (.num (2)) (.neg (.var 13)))) (.le (.num 0) (.sub (.neg (.add (.num (2)) (.neg (.var 13)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (-4)) (.neg (.var 17)))) (.le (.num 0) (.sub (.neg (.add (.num (-4)) (.neg (.var 17)))) (.num 1)))))) (.branch 58 (.leaf (.alt (.le (.num 0) (.add (.num (1)) (.neg (.var 22)))) (.le (.num 0) (.sub (.neg (.add (.num (1)) (.neg (.var 22)))) (.num 1))))) (.branch 59 (.leaf (.both (.le (.num 0) (.add (.mulL (2) (.var 22)) (.neg (.var 1)))) (.le (.num 0) (.add (.mulL (-2) (.var 22)) (.var 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (-1)) (.neg (.var 23)))) (.le (.num 0) (.sub (.neg (.add (.num (-1)) (.neg (.var 23)))) (.num 1)))))))))) (.branch 70 (.branch 65 (.branch 62 (.branch 61 (.leaf (.both (.le (.num 0) (.add (.mulL (2) (.var 23)) (.neg (.var 6)))) (.le (.num 0) (.add (.mulL (-2) (.var 23)) (.var 6))))) (.leaf (.alt (.le (.num 0) (.add (.num (4)) (.neg (.var 13)))) (.le (.num 0) (.sub (.neg (.add (.num (4)) (.neg (.var 13)))) (.num 1)))))) (.branch 63 (.leaf (.alt (.le (.num 0) (.add (.num (-4)) (.neg (.var 18)))) (.le (.num 0) (.sub (.neg (.add (.num (-4)) (.neg (.var 18)))) (.num 1))))) (.branch 64 (.leaf (.alt (.le (.num 0) (.add (.num (-2)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (-2)) (.neg (.var 9)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (-1)) (.neg (.var 9)))) (.le (.num 0) (.sub (.neg (.add (.num (-1)) (.neg (.var 9)))) (.num 1)))))))) (.branch 67 (.branch 66 (.leaf (.alt (.le (.num 0) (.add (.num (-3)) (.neg (.var 10)))) (.le (.num 0) (.sub (.neg (.add (.num (-3)) (.neg (.var 10)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (-1)) (.neg (.var 19)))) (.le (.num 0) (.sub (.neg (.add (.num (-1)) (.neg (.var 19)))) (.num 1)))))) (.branch 68 (.leaf (.alt (.le (.num 0) (.add (.num (-2)) (.neg (.var 0)))) (.le (.num 0) (.sub (.neg (.add (.num (-2)) (.neg (.var 0)))) (.num 1))))) (.branch 69 (.leaf (.alt (.le (.num 0) (.add (.num (1)) (.neg (.var 17)))) (.le (.num 0) (.sub (.neg (.add (.num (1)) (.neg (.var 17)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.neg (.var 9))) (.le (.num 0) (.sub (.neg (.neg (.var 9))) (.num 1))))))))) (.branch 75 (.branch 72 (.branch 71 (.leaf (.alt (.le (.num 0) (.var 5)) (.le (.num 0) (.add (.num (-1)) (.neg (.var 5)))))) (.leaf (.alt (.le (.num 0) (.add (.num (1)) (.neg (.var 23)))) (.le (.num 0) (.sub (.neg (.add (.num (1)) (.neg (.var 23)))) (.num 1)))))) (.branch 73 (.leaf (.alt (.le (.num 0) (.add (.num (1)) (.neg (.var 19)))) (.le (.num 0) (.sub (.neg (.add (.num (1)) (.neg (.var 19)))) (.num 1))))) (.branch 74 (.leaf (.alt (.le (.num 0) (.add (.num (2)) (.neg (.var 23)))) (.le (.num 0) (.sub (.neg (.add (.num (2)) (.neg (.var 23)))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.add (.num (2)) (.neg (.var 19)))) (.le (.num 0) (.sub (.neg (.add (.num (2)) (.neg (.var 19)))) (.num 1)))))))) (.branch 78 (.branch 76 (.leaf (.alt (.le (.num 0) (.add (.num (1)) (.neg (.var 24)))) (.le (.num 0) (.sub (.neg (.add (.num (1)) (.neg (.var 24)))) (.num 1))))) (.branch 77 (.leaf (.both (.le (.num 0) (.add (.mulL (2) (.var 24)) (.neg (.var 7)))) (.le (.num 0) (.add (.mulL (-2) (.var 24)) (.var 7))))) (.leaf (.alt (.le (.num 0) (.add (.num (-2)) (.neg (.var 4)))) (.le (.num 0) (.var 4)))))) (.branch 79 (.leaf (.alt (.le (.num 0) (.neg (.var 23))) (.le (.num 0) (.sub (.neg (.neg (.var 23))) (.num 1))))) (.branch 80 (.leaf (.alt (.le (.num 0) (.neg (.var 24))) (.le (.num 0) (.sub (.neg (.neg (.var 24))) (.num 1))))) (.leaf (.alt (.le (.num 0) (.neg (.var 0))) (.le (.num 0) (.sub (.neg (.neg (.var 0))) (.num 1))))))))))))
-private theorem cert (c:Int.Internal.Linear.Context) (h:present c tbl) : False :=
- sumFalse c tbl
-  (.step 0 (.step 1 (.step 2 (.step 3 (.step 4 (.sum 16 14 0xc181008140a140c14121414141e180224102416541c641a740ea000) (.step 16 (.sum 16 15 0x8020c18140a141e2006241024163008340e541c6020641a64226424a000) (.step 19 (.step 20 (.step 21 (.step 22 (.sum 18 15 0x1430060081808060a81c1809090340a0d068341e170b864162c0b134105c0a3d40e) (.sum 19 16 0x1400429060a2051441e2900c65040da1822c2f5082ca2021b2123d41c8a0594506b7a117a000)) (.sum 19 18 0x80303432088301201024130841e11004240a860100c4141a8203c0a0820b1140a3883891069c0005440e)) (.step 26 (.sum 16 15 0x8020c181412141e2006241024163008340e5034541c6028641a6424a000) (.step 21 (.step 27 (.sum 17 14 0x100408080415030602824141a0a0f05090482c2c2e281b1d0412871740e) (.sum 18 15 0x200208020202a09060441211068441e15040782021058a0282f0c0d42f680da2834)) (.sum 16 18 0x80408200c0c0c140c180c321002102a141e143818341c1224102416341c441a6000940e)))) (.sum 16 14 0x8020c18140a141e20062410241630083026340c340e541c641aa000)))) (.step 20 (.step 19 (.step 29 (.step 4 (.sum 17 13 0x103a0e0c0c0206818341e240119058e814a4107a0e4906b281de000) (.sum 17 18 0x300818260e0c080e86004300618040d048683c34221a1215028c82cb4107a0e4906ba81de000)) (.step 4 (.sum 16 14 0xc181008140a140c14121414141e180224102416541c641a740ea000) (.sum 17 18 0x300818260e0c080e8600c30081a090d07868443424280115028c82cb4107a0e4906ba81de000))) (.step 16 (.step 4 (.sum 16 14 0xc1810081020140c1414141e1802240a24102416541c641a740ea000) (.sum 16 18 0x8040c0c0c181002100610081410141e1c0a1c142416242224243820540e541c641aa000)) (.step 4 (.sum 16 14 0xc181008140a140c14121414141e180224102416541c641a740ea000) (.sum 17 18 0x2008141810010801840102410120f0c0806050340a1a0a0e098882c4c0c52072907188354000)))) (.step 4 (.sum 16 14 0xc181008140a140c14121414141e180224102416541c641a740ea000) (.step 29 (.sum 17 18 0x107410040a0c050f038282002100308020483c3c1222081105888486028520e3103988354000) (.sum 17 18 0x107410040a0c050f03828200610040907850043c1222081105888486028520e3103988354000))))) (.step 2 (.step 29 (.step 3 (.step 20 (.step 19 (.step 21 (.step 22 (.step 4 (.sum 20 15 0x83a0180801c0c04c18060020782a0941a0941e0b40a1241616c2e2d02c414105a028d740e) (.sum 17 14 0x100408080415030602824141a0a0f05090482c2c2e28161d0412051740e)) (.step 4 (.sum 17 13 0x103a0e0c0c0206818341e240119058e814a4107a0e4906b281de000) (.sum 19 16 0x1400429060a2051441e2900c65040da1822c2f5082ca2021b2123d41c8a0594506b7a117a000))) (.step 31 (.step 32 (.step 4 (.sum 17 13 0x103a0e0c0c0206818341e240119058e814a4107a0e4906b281de000) (.sum 16 15 0x8020c18140a141e2006241024163008340e541c6040641a64226424a000)) (.step 16 (.sum 12 2 0x820840) (.step 22 (.step 4 (.sum 20 17 0x180201c420200402008020260203a034180402a0641a0641e08c0a0c4160c42e1802c28410300288240e) (.sum 21 17 0x183a022180120080900809008048150250601e8241241a0920f05d0904882c2542e250161cd041120517240e)) (.step 4 (.sum 18 18 0x4020102606008183a0a0103418140a8641a19078740a310592820570c1c42f75089e03ee00b3d840) (.sum 18 17 0x83a0600818040c020302a0d060540a19068641e2e080c416530c1a42f780f9f422d00b34840))))) (.step 4 (.sum 18 12 0x6008203a0d060600819030641a190786c0a1f108c41651043203e) (.sum 20 16 0x203a04c30060040600606008064180840a094240ac440c02a0c41a0c41e0f02818416324108c03e)))) (.step 4 (.sum 17 13 0x103a0e0c0c0206818341e240119058e814a4107a0e4906b281de000) (.sum 16 14 0x8020c18140a141e20062410241630083026340c340e541c641aa000))) (.step 16 (.step 4 (.sum 17 13 0x103a0e0c0c0206818341e240119058e814a4107a0e4906b281de000) (.sum 16 15 0x8020c18140a141e2006241024163008340e541c60206028641a6424a000)) (.step 4 (.sum 17 13 0x103a0e0c0c0206818341e240119058e814a4107a0e4906b281de000) (.step 26 (.sum 16 15 0x8020c181412141e2006241024163008340e5034541c6028641a6424a000) (.step 21 (.step 27 (.sum 17 14 0x100408080415030602824141a0a0f05090482c2c2e281b1d0412871740e) (.sum 18 15 0x200208020202a09060441211068441e15040782021058a0282f0c0d42f680da2834)) (.step 35 (.sum 12 2 0x828846) (.step 36 (.sum 16 8 0x834083a0c121c4a241030486438840e) (.step 27 (.sum 18 18 0x20080804030c00c4b04020102a04120141807048241a090782c2411058442e200d8c410350e2640e) (.sum 17 18 0x10040804062584020205410480a0c070284834241e1c1011058d860842f50232c0a2006d0834))))))))) (.step 4 (.sum 16 14 0xc181008140a140c14121414141e180224102416541c641a740ea000) (.step 38 (.step 39 (.sum 15 8 0x10043060a051450409c906920e4000) (.step 41 (.step 20 (.sum 17 16 0x40103060282414300a2888020409c241a120f090b86848404c220b200a14821e40e) (.step 26 (.sum 17 16 0x4010306028241451102709068483c441030041903908a8b03460143105988490052) (.step 27 (.sum 18 16 0x50c018020706030080d048341c0d078442e15090600019058641a200d8e43841043140e) (.sum 17 17 0x10020a0c0515040a424121228901388834441e240415041282c94305617bc0a280695036)))) (.sum 18 14 0x20080c1805028145108138241a090784455190b88052301310410610e3640e))) (.step 39 (.sum 15 8 0x10043060a051450409c906920e4000) (.step 43 (.step 41 (.step 31 (.step 32 (.sum 17 16 0x4010306028141451102709068483c441030041903908a8c040620b3108988490052) (.step 22 (.step 20 (.step 21 (.sum 17 14 0x100408080415030602824141a0a0f05090482c2c2e28161d0412051740e) (.sum 21 17 0x183a022180120080900809008048150250601e8241241a0920f05d0904882c2542e250161cd041120517240e)) (.sum 16 15 0x8020c18140a14512008204e241a241e44104416442f4444640e804cc028)) (.sum 18 17 0x180207060340a0d144445418138641a190788008201490416410c1642f780fa0040a108ac02c))) (.sum 20 16 0x380203c180442f064300740a074510804c0a4440c4240e0080e04e0e41a0e41e1c416344108a03e)) (.sum 20 17 0x642f0680206c180c04c0d40a0d451184301a04e1a41a1a41e240083042434455480565841068052de40e)) (.step 44 (.step 20 (.sum 20 17 0x83a0180401c180240a0300603444034510604e0641a0641e0c0560c4160c42e1805829410330288640e) (.sum 20 18 0x203a02c300542406004064180840a0c0060c451180081804e1841a1841e1e4103041634c443e42f7c04cc1028)) (.sum 20 18 0x203a02c300542406004064180840a0c0060c451180081804e1841a1841e1e4103041634c443e42f7c058c1422))))))) (.step 4 (.sum 17 13 0x103a0e0c0c0206818341e2c0119058e814a4107a0e4906b281de000) (.step 39 (.sum 15 8 0x10043060a051450409c906920e4000) (.step 43 (.step 41 (.step 31 (.step 32 (.sum 17 16 0x4010306028141451102709068483c441030041903908a8c040620b3108988490052) (.step 22 (.step 20 (.step 21 (.sum 17 14 0x100408080415030602824141a0a0f05090482c2c2e28161d0412051740e) (.sum 21 17 0x183a022180120100c00409008048150250601e8241241a0920f05d0904882c2542e250161cd041120517240e)) (.step 26 (.sum 17 16 0x4010306028241451102709068483c441030041903908a8b03460143105988490052) (.step 27 (.sum 18 16 0x50c018020706030080d048341c0d078442e15090600019058641a200d8e43841043140e) (.sum 18 17 0x18020706034120d144445418138641a190788008201490416410c1642f780fa3034a00a2c036)))) (.sum 18 17 0x180207060340a0d144445418138641a190788008201490416410c1642f780fa0040a108ac02c))) (.sum 17 15 0x20081830140a0a180511028a22008102709068483c2424121c110590821603e)) (.step 20 (.sum 19 15 0xa008160c0540a0a8a21802050270a41a1483c300a0602b0c444288aaa014962087e40e) (.step 26 (.sum 16 16 0x8020c1814121451204e241a241e441044556008640e8052b034c028c056c424) (.sum 19 16 0x50040b0602a09054510c01028138520d0a41e180ac310c0a22a9d03448870a014962087e40e)))) (.step 16 (.step 3 (.sum 14 5 0x806415941a5072000) (.step 20 (.step 45 (.sum 18 17 0xc0a03060103a05144180407128204e09068241e0c018305a0d11040561105890282d042240e) (.sum 18 17 0x10080a0102c0a0b0602c4b0d088500614168541c15078744420158a00029058a41a4d043340e)) (.step 38 (.sum 18 16 0x20080c1805028145108020204e09068241e10080441611090442e20130c410310e2640e) (.sum 16 15 0x8020c18140a14512008204e241a241e44104416442f4444640e804cc028)))) (.step 3 (.sum 18 12 0xa018300815068541e15144643819110905628138a41659043f40e) (.step 32 (.step 35 (.sum 18 17 0x83a0502814180601024510c01830200d170404e11068441e1911080562105890464d043840e) (.step 20 (.sum 18 17 0x83a0502814180601024510c01830200d170404e11068441e1911080562105890284d043840e) (.step 36 (.sum 15 10 0x402083a200c4100a08142428948121a1c440e) (.step 38 (.sum 16 19 0x8040c0a0c180c4b100610081048141c141e20002416241a242e304034243438404c5410f40e) (.sum 16 19 0x80408400c0a0c180c240c4b100610081048141c141e20002416241a2c44342f5046604cc028))))) (.step 38 (.sum 19 18 0x61800c3202008050280a0c014240400c0914420270441a0883c20158420b0a42e28098710414a1c6040e) (.sum 17 16 0x4010306028141451102709068483c242f20101010080984056220b111110821640e))))))))) (.step 3 (.step 4 (.sum 16 14 0xc181008140a140c14121414141e180224102416541c641a740ea000) (.step 16 (.sum 16 15 0x8020c18140a141e2006241024163008340e541c6020641a64226424a000) (.step 29 (.step 32 (.sum 16 15 0x8020c18140a141e2006241024163008340e541c6040641a64226424a000) (.step 22 (.step 21 (.step 20 (.sum 17 14 0x100408080415030602824141a0a0f05090482c2c2e28161d0412051740e) (.step 26 (.sum 16 15 0x8020c181412141e2006241024163008340e5034541c6028641a6424a000) (.step 27 (.sum 17 14 0x100408080415030602824141a0a0f05090482c2c2e281b1d0412871740e) (.sum 18 15 0x200208020202a09060441211068441e15040782021058a0282f0c0d42f680da2834)))) (.step 20 (.sum 18 18 0x40e8140a06008180407060302a0d048341c0d078342418000641619068642e300b13410540a3d40e) (.sum 19 17 0x34300d0041b060581d0d41e2100850018a814184123482c7909108152b4106a8390906b50006b40e))) (.sum 17 16 0xc100800848304008220511070883c541040002105908349c305a17b908a9081602c))) (.step 21 (.step 22 (.step 20 (.sum 17 14 0x100408080415030602824141a0a0f05090482c2c2e28161d0412051740e) (.step 26 (.sum 16 15 0x8020c181412141e2006241024163008340e5034541c6028641a6424a000) (.step 27 (.sum 17 14 0x100408080415030602824141a0a0f05090482c2c2e281b1d0412871740e) (.sum 18 15 0x200208020202a09060441211068441e15040782021058a0282f0c0d42f680da2834)))) (.sum 19 16 0x1400429060a2051441e2900c65040da1822c2f5082ca2021b2123d41c8a0594506b7a117a000)) (.step 31 (.step 32 (.sum 16 17 0xc18103a141e180218042006240a2416302a3040341034223424541c641a740ea000) (.step 22 (.step 20 (.sum 18 18 0x40e8140a060101c180a008302a0d048341c0d078342418000641619068642e300b13410540a3d40e) (.sum 19 17 0x34300d8302c0e86a0f108042300450018a814184123482c7909108152b4106a8390906b50006b40e)) (.sum 16 16 0x8020c1810081020140a141c141e20002416241a3430442f503e64227040802c))) (.sum 16 15 0x8020c180c300c441008140a141c141e1424143820002416241a4410b03e)))))) (.step 20 (.step 21 (.step 4 (.sum 16 14 0xc181008140a140c14121414141e180224102416541c641a740ea000) (.step 16 (.sum 16 16 0x8020c1810041008140a141e200624142416340e44224424541c6020641aa000) (.step 29 (.step 32 (.sum 16 17 0x8020c18102a103a141e1804240a241630063040341034223424541c641a740ea000) (.sum 19 16 0x207406010180103006068301208030150641a0c83c1d0283e180c416270806c0a0e2085240e)) (.step 32 (.sum 16 17 0xc18102a103a141e18021804240a241630063040341034223424541c641a740ea000) (.sum 19 16 0x207406010180303418080041208030150641a0c83c1d0283e180c416270806c0a0e2085240e))))) (.step 22 (.step 29 (.sum 18 18 0x40e814300600818040706024240c0a8341c0d078440a110b8600019058641a200b1102845043540e) (.sum 18 18 0x40e8140a060101c180a008302a0d048341c0d078342418000641619068642e300b13410540a3d40e)) (.step 4 (.sum 16 14 0xc181008140a140c14121414141e180224102416541c641a740ea000) (.sum 20 18 0x941014002144181480414c3221c30280082840a2841e29006434244542f504167a41c8a02ca241ade422f4000)))) (.step 29 (.step 21 (.sum 19 17 0x34300d0041b060581d0d02a1a83c42010a814184123482c7909108032b4106a8390906b50006b40e) (.sum 19 17 0x34300d0041b060581d0d02a1a83c42010a003150283082469058f2122b4106a8390906b50006b40e)) (.step 21 (.sum 19 17 0x34300d8302c0e868150d41e2100846008a814184123482c7909108032b4106a8390906b50006b40e) (.sum 19 17 0x34300d8302c0e868150d41e2100846008a003150283082469058f2122b4106a8390906b50006b40e))))))) (.step 27 (.step 4 (.step 47 (.step 21 (.sum 18 16 0x80a82c0a0b06030080d030541e16008642e29058c03635071241a4e179843868003540e) (.step 2 (.sum 17 17 0xc42080205028281814180c01080a8483c242e201b110588838641a3c2f200010871440e) (.step 2 (.sum 19 19 0x702810020402a08824110902e0c070080e8182a0085a0f0c42e2c82c600d8fa0e2885e54834b10e1f0006b40e) (.sum 18 19 0xc44060102008090302c120b0602c240c0a8480215078542e280d8a41635071241a490e1285e68003140e)))) (.step 48 (.sum 12 2 0x85e860) (.step 49 (.step 50 (.step 51 (.sum 14 8 0x3048c143128c684189066903a438) (.step 53 (.sum 19 17 0x2002048700a180220c04c4a0d8d22002042080841a1083c210f048310a06a1a0cc41058960a4240e) (.sum 17 14 0x10c00c6908330802048782c4a203213050a0c4642e5035300da481d2438))) (.sum 19 15 0x30c80636010020482409050120c0441a0883c20190420b0c42e3006c71041821c6840e)) (.step 20 (.sum 19 16 0x40040a180220c06c121001021068420f0843c1485c2c17870140e4142082c49040a01b5840e) (.sum 18 17 0x20020a18044181b048800821068841e210f0a42e3912d041649041403664179c0628103aa028))))) (.step 55 (.step 49 (.step 29 (.sum 16 7 0x83a0c0a1c4a241030626438840e) (.step 48 (.sum 14 6 0x2180c143129062903a438) (.step 51 (.sum 14 8 0x3048c143128c684189066903a438) (.step 3 (.step 56 (.sum 20 17 0x86002002034320441804c69080080841a0841e090660c42e0c86e0d424104161807024410244388040e) (.sum 16 15 0x8600c691066203a2410242f4006400840706438644a786e840e8424c062)) (.step 57 (.sum 16 13 0x8600c140c4a0c69106210662410242e2474403640728438a40e) (.step 59 (.step 2 (.sum 19 20 0x200409060123482c6c0801010198220d0441e0884818010321e06c321082821058623c0e475300ec701c9221c4040e) (.step 2 (.sum 16 11 0x8040c7510721410143214781c4a20763062b438c40e) (.sum 15 10 0x402086e184830c8a3a947840e481da2074438))) (.step 2 (.sum 21 20 0x4020030f0030740ac3206e0c0371a41f8f2108060c22506c020360cc1b41a0da0f07c1d8550dc2bc24180310d9058a08210d40e) (.step 2 (.sum 15 10 0x402083a200c41b8a08142428948189a1c440e) (.sum 19 19 0x2010081d04c320c830191a43a3c88006168943002060330c41a1883c381d8a43714c242c0c46105922087840e))))))))) (.sum 16 17 0x8020c120c181008141c141e186e1c4b20002416241a2424242e306240364410b40e)) (.step 35 (.sum 20 16 0x1c6c0300204c320543006412064180842e0c0080c41a0c41e100361042418416220462c4109840e) (.step 20 (.sum 20 16 0x1c6c0300204c320543006412064180842e0c0080c41a0c41e100361042418416220282c4109840e) (.step 48 (.sum 12 2 0x86086e) (.step 61 (.step 62 (.sum 19 16 0x18d804008103d024120483010020220d0441e08848130c8322508416180f831040c21c4040e) (.step 16 (.sum 12 2 0x82086e) (.step 56 (.sum 20 17 0x860020020441804c120644b080080841a0841e0b07a0c07c10416104241242e1e438240702a4108040e) (.step 53 (.sum 19 16 0x10c0080081a19044180982420020403d0841a1083c350908023104163085e901a9803848028) (.sum 13 5 0x82061841aa87186e))))) (.sum 19 15 0x218010010343208830130483218074241001021068420f0a07a1887041058c2085040e))))))) (.step 16 (.step 3 (.step 4 (.step 29 (.sum 16 14 0xc181008103a140c141e18021c0a241628202c14540e541c641aa000) (.step 22 (.step 2 (.step 21 (.step 20 (.sum 18 17 0x202a0b0282c180c020340c150785802190b8a416300b0d41c4906938204f051802868003540e) (.step 63 (.sum 16 16 0x8080c0c1c0a1c182002282a341a341e5c2f641668206c149028b036b40ed07e) (.step 38 (.sum 16 14 0x802080608080c0c20202414341a341c3c2e507e6000704c840e9438) (.step 64 (.sum 16 16 0x8080c0c1c0a1c182002282a341a341e5c2f641668206c149028b04cb40ed080) (.sum 15 12 0x10745068a0e1806301070310002442585cd0e28167080))))) (.step 35 (.sum 18 19 0xc24031b028040b0282c0c0b0604002140a8541e190b8a4162d070c02c410693c145008160005c11b540e) (.step 20 (.sum 18 19 0xc24031b028040b0282c0c0b0604002140a8541e190b8a4162d070c02c410693c145008160005c0a3540e) (.step 65 (.step 66 (.sum 15 6 0x6220c6c281450612284084) (.step 67 (.sum 17 18 0x21042002100209030585c3c1e1e28900a89838502c38421d05908349086521c300818829ec0e) (.sum 15 17 0xc2f206c90912362c1d583cb1458413c0e8011103220a5084a10d505b0106028))) (.step 38 (.step 63 (.sum 18 16 0x30900c6c04008240a0906034140e080441a110788046202088416410bdd07e800da4028) (.sum 17 17 0xc0a060c040202818141e0c010905880fc442e2a0e16080b828641a4026280018871140e)) (.step 64 (.sum 17 15 0x20081884140a0a0c060803828241a120f10118810444164217b820200992028) (.sum 15 12 0x10745068a0e1806301070310002442585cd0e28167080))))))) (.step 2 (.step 36 (.step 38 (.step 21 (.step 63 (.sum 18 17 0x100805030340a0d060400213128502a19068641e24120b42f310591820470516036681fa840e) (.sum 15 12 0x10745068a0e1806301070310002442585cd0e2826707e)) (.sum 15 11 0x201041d1006204040a8a08142428948121a1c440e)) (.step 64 (.step 21 (.sum 18 17 0x100805030340a0d060400213128502a19068641e24120b42f31059182047051604c68202840e) (.sum 18 19 0x10080503018020a010340a0d060502a15090641a190789c4a31059042f4705130485a081f08080132840e)) (.sum 15 11 0x20e8625100620104120a06142e388480b121c4080))) (.step 20 (.step 21 (.sum 18 16 0x20200c0c070281c1808008282a0d068341e1905868201b0507c2e35040f02c780a3f40e) (.sum 19 19 0x80102015044240b8141706038040740c150042d078621716416300587d071460a2a41a58050b2081f0006b40e)) (.sum 16 16 0x1002140a14182008240c241c241e244228202c142c4b40004416441a5048a028))) (.step 21 (.step 35 (.sum 18 16 0x20200c0c070281c1808008282a0d068341e1905868201b0507c2e35040f02c7811bf40e) (.step 20 (.sum 18 17 0x202a0b0282c180c020340c150785802190b8a416300b0d41c4906938204f051802868003540e) (.step 63 (.sum 16 16 0x8080c0c1c0a1c182002282a341a341e5c2f641668206c149028b036b40ed07e) (.step 38 (.sum 16 14 0x802080608080c0c20202414341a341c3c2e507e6000704c840e9438) (.step 64 (.sum 16 16 0x8080c0c1c0a1c182002282a341a341e5c2f641668206c149028b04cb40ed080) (.sum 16 15 0xc0a0c18141a141e183a24162c2e3028380648084c0c502c50466c42d080)))))) (.sum 18 18 0x40081c6c110284418190b8841e2a010c02c340190416540a9641c5b09184147906ac000ba083840e)))) (.step 66 (.sum 14 5 0xc0a3060c425142084) (.step 65 (.step 2 (.step 21 (.sum 15 14 0x401082a18844020841140c28345078a28a084482ca08160a540e) (.step 67 (.sum 15 14 0x4010c4220105030a0e141e28a2821104324164834a08160a540e) (.sum 16 17 0xc240c6c14221c4228042c0c341d341e34514082502a6084608664167c148020f40e))) (.step 2 (.step 21 (.sum 15 14 0x401082a18844020841140c28345078a28a084482ca08160a540e) (.sum 19 18 0xe178302c0c81419060401d0c41a1883c3202066060f4142c00c61058d4023502a6a848ed089f84144020)) (.step 21 (.sum 15 14 0x401082a18844020841140c28345078a28a084482ca08160a540e) (.sum 16 17 0x8020c0a0c181444145120042084241a241e24223424402a408244165c148820c40e)))) (.step 44 (.step 20 (.step 64 (.sum 18 17 0x14510821028020b0282c1811070641e1e0807c1420000a41a30208c416510be6080a00b2a422) (.sum 17 17 0xc0a060c040202818141e0c01090588100442e2a0e16080b828641a402c280018051140e)) (.sum 16 16 0x8021006342f441a441e44514c425008540c602c640e68206c1480848416c028)) (.step 20 (.step 68 (.step 31 (.step 69 (.sum 17 16 0x40103028183014510c10070504108241a120f100f8810444164217b822a00b12422) (.sum 15 12 0x10745068a0e1806301070310002442585cc0a2844708a)) (.sum 18 16 0x20080c0a030601451060801c1408210241a09078408211058642e30220e410600a3403e)) (.sum 16 16 0x8021006342f441a441e44514c425008540c6088640e68206c1480848416c422)) (.sum 16 16 0x8021006342f441a441e44514c425008540c6058640e68206c1480848416c028))))))) (.sum 17 15 0x31b0281414181207090786820441628031c0210838a41a74103b091e8450000)) (.step 4 (.step 22 (.step 2 (.step 21 (.step 20 (.sum 18 17 0x202a0b0282c180c020340c150785802190b8a416300b0d41c4906938204f051802868003540e) (.step 63 (.sum 17 17 0x804060604018481424181401100a88834441e3a17a1059204094145814380da081d107e) (.step 38 (.sum 16 14 0x80208040c0c100630203414441a441c542e707e8000a04cc40ed438) (.step 64 (.sum 16 16 0x8080c0c1c0a1c182002282a341a341e5c2f641668206c149028b04cb40ed080) (.sum 15 14 0x4020c0c18844018c101c1448349071a174000a10180b32077438))))) (.step 29 (.sum 17 15 0x4018283018040e06080a8483c2802201d11058a8147410520e3106a481d4000) (.step 20 (.sum 18 19 0xc44031b0200409028240c090603002100a8441e110b8802c21058841c31068f0203d0510000400a2840e) (.step 63 (.step 65 (.sum 19 17 0x300208870170902e360640a0c8302001040410840c1883431078783f1002a3082c8505134104840e) (.sum 19 17 0xc24018d81400832050641810838310787a0a0f8202000051068c041184165085f341fa801b54028)) (.step 38 (.sum 16 14 0x80208040c0c100630203414441a441c542e707e8000a04cc40ed438) (.step 66 (.sum 14 5 0xc0a3060c425142084) (.step 67 (.sum 17 17 0xc0a060c040202818141e0c010905880fc442e2a0e16080b828641a4016282198871140e) (.step 35 (.sum 12 2 0x828846) (.step 64 (.sum 14 16 0x20208202118c0c3050c1d3078c4231450804211086505942f8133028) (.sum 14 9 0x80420e8c0c401942e50e144280b3080)))))))))) (.step 2 (.sum 17 19 0x31b0285c1c0a0e0c080b06010340c1a0f0e01088446416360a1c018f848b40e5a0e38081c8356000) (.step 21 (.sum 18 18 0x40081c420b0282c180d0b8502a150786004180b0a41630018c42435070f41449069a0006c082340e) (.sum 18 18 0x40081c6c110284418190b8802a21078a804300b0d00641059641c5b09184147906ac000ba083840e)))) (.step 21 (.step 20 (.step 44 (.step 64 (.sum 16 16 0x8080c0c1c0a1c182002282a341a341e5c2f641668206c149422b02cb40ed080) (.sum 17 17 0xc0a060c040202818141e0c01090588100442e2a0e16080b828641a402c280018051140e)) (.step 69 (.sum 16 16 0x8080c0c1c0a1c182002282a341a341e5c2f641668206c149422b058b40ed08a) (.step 2 (.step 29 (.sum 19 16 0xc83030020620f0c8041e820420e8b605184163181864018f6212641c64114c906992114c000) (.step 68 (.sum 14 9 0x80420e8c0c401902850b9442822308a) (.step 66 (.sum 14 5 0xc0a3060c425142084) (.sum 17 17 0x802080208018885e6008320d19078c8a26c423a06202215040ac14604231039882d0422)))) (.step 2 (.sum 15 17 0xc0a18303108802100828185078a191444400c9059211340e6839022a20d6000) (.sum 16 16 0x140a14181442202a241e28042c322c444416441c44225006641a8000908aa40e))))) (.step 29 (.sum 17 13 0x1c1818040d030683c48022c1d19058e814a4107a0e4906b281de000) (.step 2 (.step 70 (.step 66 (.sum 14 5 0xc0a3060c425142084) (.sum 15 14 0x4011c4240108231206241a483c9145c103c148109103a20b6028)) (.sum 15 9 0x804107430308031438288490bd846402c)) (.step 2 (.sum 17 18 0x48142418141d0d110700840082010110308834441e221215040a884642f38032105980599028) (.sum 17 18 0x2074200412050906048842c3216361001880104020220611068883c44242217a00b1082d4028))))) (.step 66 (.sum 14 5 0xc0a3060c425142084) (.step 2 (.step 20 (.step 68 (.step 67 (.sum 15 14 0x4010c4220105030a0e141e28a2821104324164834a08160a540e) (.step 31 (.step 44 (.step 65 (.sum 17 18 0x385c20281212091b060b04004220613074983c4c513841200a9210890864a0b31051c0419c0e) (.step 64 (.sum 15 12 0x183a3078628908221084218a0b283e585f02028166422) (.sum 17 17 0xc0a060c040202818141e0c01090588100442e2a0e16080b828641a402c280018051140e))) (.step 69 (.sum 14 16 0x202082020f8c0c3050c1d3078c423145084421908a505942f8163422) (.sum 15 14 0x4020c0c18844018c101c1448349071a174000a11582232077028))) (.sum 16 17 0xc240c6c1008140c1414141d141e142e14511820208420862088241630283410b03e))) (.sum 17 17 0x802080208018885e6008320d19078c8a26c423a06202215040ac14604231039882d0422)) (.sum 17 17 0x802080208018885e6008320d19078c8a26c423a06200b15040ac14604231039882d0028)) (.step 2 (.sum 14 16 0x20108083030c1e3145006421141450594225091c0e7072020906b000) (.step 44 (.sum 16 17 0xc2e1058182a1c1e1c51200424222806308434163c1c44144424541a700080208c0e) (.sum 16 16 0x100614101804202a241a241e245130203414342f3444408444166058640e9422))))))) (.step 2 (.step 44 (.step 20 (.sum 18 19 0x2004090303c0a0f060400616008642e1c020741e280a0c05839058e4245b051741c7906a4820b8003740e) (.sum 16 18 0x146c1c0a1c181c422004240c3008341e4006541c6414641674248028841a940ea000d020)) (.sum 16 16 0x8020c42140a141818201c1420082410241a241e440e4416442f44448058c422)) (.step 2 (.step 29 (.step 39 (.sum 19 18 0x20040441e08888150402c1d084162100843060b2051d4504200c850892810254247409cf9072120d7c000) (.step 41 (.sum 17 17 0x802041d0306028141451102709068483c441030041903908a8c020620b3108988490052) (.step 44 (.step 20 (.sum 20 17 0x83a0180401c180240a0300603444034510604e0641a0641e0c42e0c455180521805829410330288640e) (.step 38 (.sum 20 18 0x83a0180401c180240a030060302003424034510604e0641a0641e0c4551242e180522404c2f410454389e40e) (.sum 21 18 0x60740545504802025060140a40c40a09003049144430102404e1220d0910785a820434162aa2217f0bd7e09929028))) (.sum 21 18 0x60740545504802025060140a40c40a09003049144430102404e1220d0910785a820434162aa2217f0bd7e0b129422)))) (.step 39 (.sum 19 18 0xe2202c320607410020220f08416168142d0607002124503800c710890010204244809ca1071620d50000) (.step 43 (.step 71 (.step 41 (.sum 16 13 0x83a0c4410061442180424783008408e6416645488208c24c052) (.sum 17 18 0x107414780c0208018411c241a120f0914458883008202711154c0ac68203612201490821640e)) (.step 72 (.step 45 (.step 22 (.sum 16 15 0x8060c0a0c180c791008108e141a141e142e2020202c241624244410b40e) (.sum 19 20 0xb07420020420d0841e138142706052080b4501c85e3c0187a3c900202082c410908625160903805878239082d42422)) (.sum 19 18 0x1a28058020b8141706030480800810040210784212084441482039070820b10c4b2c83470001082d42422)) (.step 45 (.step 73 (.step 41 (.sum 19 18 0x80101c6c0786410010220d0441e088a2202404207084782012451088c004284546082cd8081b21250052) (.sum 17 17 0x10020a050506038642451204811068883c7410422aa4021e845005284104309240ad440e)) (.step 74 (.sum 16 19 0x83a14501c0a1c181c4a200620082094241a241e2479305a402040924416442464106422e40e) (.sum 18 15 0x1002050281418070c824510b110400810080409411068441e11090841631042840e))) (.sum 16 17 0x8020c0a0c1814511c4b200820202090241a241e24242444305a441664106422e40e)))) (.step 20 (.step 45 (.sum 18 17 0xc0a03060103a05144180407128204e09068241e0c018305a0d11040561105890282d042240e) (.sum 17 16 0x14010b02858303008202b15070a83c64443e25a8001482ca41a62083c16ae81d8422)) (.step 36 (.sum 15 10 0x402083a200c4080a08142428948121a1c440e) (.sum 15 17 0x80218143060804102028385078a1214443896800120824164834c121a076028)))))) (.step 44 (.sum 17 18 0x30041c0a0e0c080104844242e18040d078800c4058320b230514848b41c720d4a082681d6000) (.sum 15 16 0x1004302860c1008281c5070a0f18203828800120b241a485e911202c6422)))))) (.step 44 (.step 20 (.step 72 (.step 41 (.step 4 (.step 64 (.step 21 (.step 19 (.step 47 (.sum 19 17 0x30080604c0f0602015060200c8281a00836050741e1683830200720b12028248344e178b0004340e) (.sum 18 16 0x70c024500c00834120d060402a10240441a110784c3218080841021058c05e3c0a3040e)) (.sum 19 17 0x60080e8141d06068010e41a1c83c4c0a8b22a16826301007303160292d0205a828c905a28146e40e)) (.step 22 (.step 2 (.step 48 (.step 19 (.step 47 (.sum 19 18 0x4130146c09818140102a0c05c0a10004280a8520f0c42e2882c59070c0162041a4f0bcb000178146c40e) (.sum 12 2 0x85e860)) (.sum 18 19 0x144208010240a090603002100a8441e110b87826200b08416210709c0c31068f0203d05100007c0a2840e)) (.step 19 (.step 47 (.sum 17 17 0xc42080205028281814180c01080a8483c242e2016110588838641a3c2f200010051440e) (.step 75 (.sum 14 9 0x8263048c143261020417909680a240e) (.sum 18 17 0x20020a1804414110605020150c86c1220020841021068841e21264a05e4025904164108b040e))) (.sum 18 19 0x144208010240a090603002100a8441e110b87826200b08416210709c0c31068f0203d05100007c0a2840e))) (.step 2 (.step 19 (.step 47 (.sum 19 17 0x1802038840801010040202606830100a82a050641a0c83c2a178620b0c42e300586904180147440e) (.sum 19 17 0x10080281806008140202820068140d0601e18044320a05419068320f0985e1882c4104088144240e)) (.sum 19 18 0x80401802050080d0281a0c0502a0c83419078341307c0c1004021050620b0f42e3c0587d04220147e40e)) (.step 19 (.step 47 (.sum 19 18 0xa06020040404c0c0201e0c0402a0b8141a0083a0f0842e1c82c400b09a0e1a41a390bc800a130004f40e) (.step 48 (.sum 12 2 0x85e860) (.step 75 (.sum 14 9 0x8263048c143261020417909680a240e) (.sum 18 17 0x20020a1804414110605020150c86c1220020841021068841e21264a05e4025904164108b040e)))) (.sum 20 19 0x4004060080740a074180802a0d0020e41e1042e1c4161e8262002c24c0c2641c3441a35020354144c000750288e40e)))) (.step 2 (.step 65 (.step 19 (.step 63 (.step 47 (.sum 18 17 0x1826080082c0c0d1b04004110605c0a200a8841a21078842f35089002c41059385e581fa640e) (.sum 17 17 0x10020e3608010404c24182015110488834441e2211110bcb864802040162105980bd840e)) (.sum 17 14 0x286418040c13070283884302a201011050c104942e883f481630051840e)) (.step 63 (.sum 18 18 0x8008346c10010440a110605028200a8841a21078842f2a098ec0c400b10416480812414581fa040e) (.sum 18 13 0x146c080103826100a85c0c18080641420208c42e481f980586103a3028))) (.step 66 (.sum 15 6 0x6220c6c281450612284084) (.step 47 (.sum 18 16 0x514420840a0082c0a0b060441c19078785e20000a41a30208c416510be6080a00b2a422) (.sum 18 17 0x1002050281418070c8241009144408411068441e1d088808221058bc3034080e42f700b2405e)))) (.step 2 (.sum 18 17 0x100805030144406008240e0a010340a0d0604432140a8641a19078c416410bd5080800b26422) (.step 47 (.sum 17 17 0x18020e21090c06008340a1a0c11090c054641a320f2a179881cc4166217d02030059a422) (.sum 17 17 0xc6c080108010481424181e19100808054441a220f150c1081c84164217a9089c0bd002c)))))) (.sum 16 17 0x80208080c0c14161454202020522414241a241c24443c2e40007058840e90289080)) (.step 19 (.step 47 (.step 32 (.sum 16 16 0x8020c0a0c18140e141c141e185e2000241a3008445460406416642264248052) (.step 22 (.step 21 (.sum 18 15 0x1450060081c0a07060202a08240241a09078441612178642e29040c02c600a3040e) (.step 2 (.sum 17 19 0x3108200810260a0c060084040202a102009028483c242e2016110588838641a4000221794051840e) (.step 2 (.sum 20 18 0xc3001802030040345004c1204c1805c240602a060900641a0641e0785e0c4161142e2202c23410400288c40e) (.sum 18 18 0x30c01802060101c12070602c240c0a8341c0d078542e18000641619068785e21040a02c4c0a2f40e)))) (.sum 16 16 0x80208200c42140a14101418185e2008241a241e44164c30542f64229840a02c))) (.step 48 (.sum 12 2 0x85e860) (.step 77 (.step 38 (.step 55 (.sum 20 16 0x860020020441804c1206414080080841a0841e10416104241106e1242e2404c2a410360289840e) (.sum 18 16 0x218020020c080343211040441813048800821068841e410590430510bdc422a00da806e)) (.sum 19 16 0x18d80400810100205e048140906020040441a0883c2105856190c42f241346013120144040e)) (.sum 15 16 0x1004304860c100828385078a12143030bc62690002410482c9069a074422)))) (.sum 19 17 0x146c0400411028220c050280c04019040320a0840e1083421078d0041d8263b81891151a20b48052))) (.step 39 (.sum 16 17 0x1002140a14101418141e145018201c321c5c204e24553028341c4052441a6000b40e) (.sum 18 16 0x4008140a050601c3209144404e11068441e131106020191708455300a1005241043840e))) (.step 73 (.step 2 (.step 19 (.step 4 (.sum 17 16 0x4010302838241c421004080984820241a120f0914480404028204811058b829440e) (.sum 20 19 0xc4401004010260140a0247803002040920543006c320a4240c0080c41a0c41e0c451140281809018416224108040e)) (.step 4 (.sum 16 16 0x100214422008241c241e24512826400040904416441a4c0c502050285414a40e) (.sum 18 18 0x2010147806008209218020602018098641419068641e1911064511b030c09031059002845043e40e))) (.step 2 (.step 41 (.step 4 (.step 48 (.sum 16 15 0xc320c6c10022008240c241c241e245140004060409044144416441aa40e) (.step 19 (.sum 18 17 0x1026061802002080a02c120d0c850201d030800821040841a2107884512505100904105b440e) (.sum 18 17 0x1026061801c120800820280d0c8502020020841021050841a2107884512503100904105b040e))) (.sum 20 18 0x3802038040743207478084540c4300e0920e41a0e41e0e4511005212008184241c090244162d4102f028a640e)) (.sum 18 16 0x20080804050c8147808248241a090782451102404455190b8805230160f410740a3a40e)) (.step 19 (.step 4 (.sum 17 16 0x4010302838241c421004080984820241a120f0914480404028204811058b829440e) (.sum 19 17 0xc440200808008123c0409208864130c040040841a1083c211444a12100902082c440a0c2085840e)) (.step 4 (.sum 17 16 0x801070c838d8202620041008080504410220a11068883c4451320620241082d840e) (.sum 19 18 0x80202002048f0102484004080201082821068420f084511104c230304a22100902082c61040c8145840e))))) (.step 3 (.step 4 (.step 48 (.sum 16 15 0xc320c6c10022008240c241c241e245140004060409044144416441aa40e) (.step 19 (.sum 18 17 0x1026061802002080a02c120d0c850201d030800821040841a2107884512505100904105b440e) (.sum 18 17 0x1026061801c120800820280d0c8502020020841021050841a2107884512503100904105b040e))) (.sum 20 16 0x300203412034180400604c320dc300e4510f0281441a1441e180081c0901e4242841640410c040e)) (.step 19 (.step 4 (.sum 18 16 0x40081c32071b0400810098440a11040441a1107844512008080282024084142105a840e) (.step 41 (.step 47 (.sum 19 17 0x3802078140f0603a2888454150bc300a062180e0901c83439078802912008308489105932087c40e) (.sum 18 16 0x40081412050601c320817824510b0c0400810240441a110784424140a0841631042840e)) (.sum 19 17 0x100202814050600c1001c32038b80914420480441a0883c211544a1710052240b06504138145c40e))) (.step 41 (.step 4 (.sum 16 19 0x146c20062410242f247928264008402040364092440e4414441a441e44516c0c80908416d422) (.sum 15 16 0x100c302860c0c7921245068a0f2008404c9031208242248a8d03a0294416)) (.sum 17 14 0x100c0c0a060c031e42124141a0a0f090b848aa4052202c180a0c821340e)))))) (.step 3 (.step 4 (.step 29 (.sum 17 13 0x1c1818040d030683c48022c1d19058e814a4107a0e4906b281de000) (.step 47 (.step 35 (.sum 12 2 0x828846) (.step 38 (.step 63 (.step 65 (.step 2 (.step 21 (.sum 16 15 0x8080c0c1c0a1c182002282a341a341e5c2f6416685e9028b036b40ed07e) (.sum 21 18 0x18780900209209049060268481346c0e6060740103c85c2441a1220f0b0208740543c04c2420b1450e0e40bd1440e)) (.step 2 (.step 21 (.sum 18 15 0x2c0a0b06030080d030541a150785802190b8882a29058c04c34209385e610e3540e) (.sum 18 18 0xc00864121906064241a0206c0c260109c2f31068c41e35111302a4c0d9841664179b0827c0a2840e)) (.step 21 (.sum 16 15 0x8080c0c1c0a1c182002282a341a341e5c2f6416685e9028b036b40ed07e) (.sum 16 14 0x8020c421412141814302004241a241e3424402a40824416585ec40e)))) (.sum 18 16 0x30480c24031b010020702824180c178441a110788046202088416410bdd07e800da4028)) (.sum 15 12 0x10745068a0e1806301070310002442585cd0e2826707e)) (.step 66 (.sum 14 5 0xc0a3060c425142084) (.step 67 (.sum 15 13 0x80218844020a06141c283c51450422086482c906942f540e) (.step 64 (.sum 14 15 0x808211885e3030c1d3078c4231450804211086505942f8133028) (.sum 14 14 0x20e8c1d3078c51401908442194166021c0c910a846c0a3080)))))) (.step 48 (.sum 12 2 0x85e860) (.step 49 (.sum 18 18 0x8008286011060444a1b048800820188841a21078842f210f09020250c900364105980288103a205e) (.sum 18 17 0x1432080082860110604430140806c1220020841021068841e210f0c44b4105980629817b8028))))) (.step 35 (.sum 12 2 0x828846) (.step 49 (.sum 19 16 0x18d8040081205024180801011040220d0441e1082c210bc46190e44a2006c70189021c4040e) (.step 26 (.sum 17 16 0x6360504828301c2f120f0c0d8882c68064404281196838d41a841a47092c0018028) (.sum 16 17 0x8020c421020141214181c4b2008241a241e306244165430642fa046c034c036e028))))) (.step 4 (.step 2 (.step 47 (.step 38 (.step 21 (.step 63 (.sum 16 15 0x8080c0c1c0a1c182002282a341a341e5c2f6416685e9028b036b40ed07e) (.sum 17 16 0x605030602010140c0a0f06008482c407e221715070b0bc641a4026280018871140e)) (.step 63 (.step 65 (.sum 20 18 0xc44050020a4120a4180a4240ac6c100041040c1042e1441a1441e180822002a2004c284162c4383f05e9840e) (.sum 19 17 0xc1201848031b0280105c0a0c83021070620f0f05e2000051068c041184165085f341fa801b54028)) (.sum 17 16 0x605030602010140c0a0f06008482c407e221715070b0bc641a4026280018871140e))) (.step 66 (.sum 14 5 0xc0a3060c425142084) (.step 67 (.sum 15 13 0x80218844020a06141c283c51450422086482c906942f540e) (.step 35 (.sum 12 2 0x828846) (.step 29 (.sum 18 18 0xa010403a110284808130784c51140185c1c1d030744224210941629068a42f2c001404c5a11a8028) (.step 32 (.step 64 (.sum 14 16 0x20208402118c0c3050c1d3078c4231450804211086505942f8133028) (.sum 15 18 0x4100c3218b84010804103a208c5074a0f1451400c8211043240c482cd10a0145080)) (.step 64 (.sum 15 17 0x820108030c8804104621005030a0e941e288451450422086482c90be0266028) (.sum 13 4 0x4102101889080)))))))) (.step 48 (.sum 12 2 0x85e860) (.step 49 (.sum 18 18 0x8008286011060444a1b048800820188841a21078842f210f09020250c900364105980288103a205e) (.sum 18 17 0x1432080082860110604430140806c1220020841021068841e210f0c44b4105980629817b8028)))) (.step 2 (.step 19 (.step 29 (.sum 17 13 0x1c1818040d030683c48022c1d19058e814a4107a0e4906b281de000) (.sum 18 19 0x1c420b060340e0f0c8483a14020502615078742f1f0487c2429058a804380d9341c54019841a800a26000)) (.step 29 (.sum 17 13 0x1c1818040d030683c48022c1d19058e814a4107a0e4906b281de000) (.sum 20 19 0x24320442f0803608412084180a82610008104101041e1203a1ac3c204162a0043d4245041c540066041a80028a0000))) (.step 19 (.step 48 (.step 29 (.sum 17 13 0x1c1818040d030683c48022c1d19058e814a4107a0e4906b281de000) (.step 47 (.step 21 (.step 38 (.step 63 (.sum 16 15 0x8080c0c1c0a1c182002282a341a341e5c2f6416685e9028b036b40ed07e) (.sum 17 16 0x605030602010140c0a0f06008482c407e221715070b0bc641a4026280018871140e)) (.step 35 (.sum 12 2 0x828846) (.sum 17 17 0xc440a05050604054241a120f0c0e8882c442f22211201100988860461224019408d8028))) (.step 35 (.sum 12 2 0x828846) (.step 38 (.step 63 (.sum 15 18 0x401080418143060815106028385078a12142f400080a101b24164834a17983f540e) (.sum 17 16 0x605030602010140c0a0f06008482c407e221715070b0bc641a4026280018871140e)) (.sum 17 17 0xc440a05050604054241a120f0c0e8882c442f222112010e00c804c443023091408d8028)))) (.sum 12 2 0x85e860))) (.step 29 (.sum 20 19 0xa4180f46c14008140261441e194101d40a1d42f1d8042103a2241222424284163a0363b0066241c7641aa5028c4000) (.step 47 (.step 21 (.step 38 (.step 63 (.sum 16 15 0x8080c0c1c0a1c182002282a341a341e5c2f6416685e9028b036b40ed07e) (.sum 17 16 0x605030602010140c0a0f06008482c407e221715070b0bc641a4026280018871140e)) (.step 35 (.sum 12 2 0x828846) (.sum 19 17 0x54120a8301a178441d094301405429068520f0dc422000851058a217974243008c8001940264c028))) (.step 35 (.sum 12 2 0x828846) (.step 26 (.step 38 (.step 63 (.sum 15 18 0x40108041068304860c102a28385078a12142f400080a101b24164834a17983f540e) (.sum 17 16 0x605030602010140c0a0f06008482c407e221715070b0bc641a4026280018871140e)) (.sum 17 17 0xc440a05050604054241a120f0c0e8882c442f222112010e00c804c441a23091408d8028)) (.sum 16 17 0x80210201412141814302008241a241e242f243c2c42385e4036440e441680288034)))) (.step 49 (.sum 18 18 0x8008286011060444a1b048800820188841a21078842f210f09020250c900364105980288103a205e) (.sum 18 17 0x1432080082860110604430140806c1220020841021068841e210f0c44b4105980629817b8028))))) (.step 29 (.sum 17 13 0x1c1818040d030683c48022c1d19058e814a4107a0e4906b281de000) (.step 47 (.step 21 (.step 38 (.step 63 (.sum 16 15 0x8080c0c1c0a1c182002282a341a341e5c2f6416685e9028b036b40ed07e) (.sum 17 16 0x605030602010140c0a0f06008482c407e221715070b0bc641a4026280018871140e)) (.step 35 (.sum 12 2 0x828846) (.sum 19 18 0x121804412088301a098361e0802a1083421078601d104162085e41108900215424400989001940235c028))) (.step 35 (.sum 12 2 0x828846) (.step 38 (.step 63 (.sum 19 18 0x1236028260587810008400208412108303509080151041a2083c701790207204164085f000da203f50028) (.sum 17 16 0x605030602010140c0a0f06008482c407e221715070b0bc641a4026280018871140e)) (.sum 19 18 0x122204412088301e0983e1e0802a1083421078601d104162085e411089002134243800c80131402360028)))) (.sum 14 4 0x2098c3c408205e)))))) (.step 48 (.step 47 (.step 38 (.step 2 (.sum 18 19 0x2004090f03c120f060400616008642e190e068601c020741e30130e41639091685e5d071e41ab8003740e) (.step 2 (.step 39 (.sum 16 18 0x8080c1e1416142e1804185e1c121c18204c28602c5030063c0e4424504e5c1c641ab000) (.step 29 (.step 35 (.sum 12 2 0x828846) (.step 59 (.step 41 (.sum 17 14 0x10740c1206170413030081c421a3c16020c0ecb4165a2a36181c8496052) (.sum 20 19 0x106001802018040203a024120342403478060760641a0641e064510c04e0c455180521842e3004c3b41069438ce40e)) (.step 41 (.sum 16 17 0x8060c120c180c791076141a141e142f20363008445450465860641664248052c028) (.sum 17 14 0x100c0c0a060c031e420ec141a0a0f090b848aa404c202919040c871340e)))) (.step 43 (.step 59 (.step 41 (.sum 16 15 0xc320c6c1004142e204c247830084076440e44386416645480608424c052) (.sum 20 17 0x1808020020240a024180305603432044510804e0841a0841e1045510c2e200522104c2f41045438ac40e)) (.step 72 (.step 36 (.sum 19 20 0xb07420020420d0841e138142706052080b4501c85e3c0187a3c900602082c410908625160903806c781d9082442028) (.sum 19 19 0x20020420f09802138142706052080b450200c04105882121042e2c1207312cf20e2004c4c834e4121e00042028)) (.step 36 (.step 78 (.step 41 (.sum 18 19 0x1002040101410090c824780b0bc409c11068441e11144503620240e80855151d02874181d41675092a052) (.sum 18 16 0x20080804050c8147808270241a090782451102404455190b8805230130f410750e3a40e)) (.step 74 (.sum 19 20 0xb07420020420d0841e138142706052080b4501c85e3c0187a3c900602082c410908625160943806c78271082442028) (.sum 18 17 0x1002050281418070c8245110020409411068441e150b868601b090841628130f43845043c40e))) (.sum 17 18 0x10040c0a060c0514438962008104809068483c30482030110588848442e321c201314821e40e)))) (.sum 19 17 0x80201008040180a0501418028640914420270441a0883c20158420b0a42e280986d0414a1c6040e)))) (.sum 18 18 0x71b0242e0d028341810130600819078680431058d00634179402851071640e69069a8606b0928000))) (.step 2 (.sum 19 18 0x8020140c0400c0f10834010940a128303107090041241e2d0bc60000f20d2441648888a10be80267c028) (.step 2 (.sum 19 17 0xc4202008080182c010740a0e8303107070040e41e230bc60000d20d1c4163c888810be002662028) (.sum 20 17 0x10040200602c42088020b40a0b4181041c160081641e1b85e200002641a2c4162e4443242f6404c9a028)))) (.sum 12 2 0x85e860)) (.step 2 (.step 35 (.sum 12 2 0x828846) (.step 38 (.step 21 (.step 19 (.step 47 (.sum 20 19 0x482a058040582608c180b0060c8080e0020e4120e42410c2e1141e2104c224163441c344384005e4541a68000ab40e) (.step 49 (.sum 18 19 0x8040303010060904824180a008402a11068441e1d0bc8416211288820230c8a85e380d90062550e3040e) (.sum 17 19 0x30c02830142f0c020609840542036120d0907858242c4218030e080882c644b382f2811980c57028))) (.step 47 (.sum 19 19 0x100103a09074180e8482001854130b0021885c38020720f0ec0c30098710594a1c2d05e5c838f106ae0006e40e) (.sum 13 5 0x82660640820bd438))) (.step 47 (.step 19 (.sum 20 19 0x482a05804058260680608c180c8080e0020e4120e42410c2e1141e2104c224163441c344384005e4541a68000ab40e) (.sum 19 19 0x100103a09074180e8482001854130b0021885c38020720f0ec0c30098710594a1c2d05e5c838f106ae0006e40e)) (.step 49 (.sum 20 17 0x860020020441804c1205020080080841a0841e0a05e10416154321842f2444a3003648062484388040e) (.sum 19 19 0x618010010400408830110f02e090802a108342107842178b02016860400d8820b1244b480c4a0119802f4a028)))) (.sum 19 17 0x10020400809030200304c320c814190603a210c00818834310789e22180463082c810be002668028))) (.step 2 (.step 29 (.step 38 (.step 36 (.step 41 (.sum 16 13 0x2430283a2c0a30084424443864166454742f7c4ac052e036f048) (.step 39 (.sum 15 9 0x80210743060a051450409c906920e4000) (.sum 18 15 0x802020e80c1805028145108138241a090784455190b88052301310410610e3640e))) (.sum 15 18 0x4010c12183030c0804141c283c50b8e121c4b400080a102624164834c121a08740e)) (.sum 18 17 0x1820071702002080e8241810020440a11070441e15040800021058841a27110b42f581321028)) (.step 35 (.sum 12 2 0x828846) (.step 36 (.step 38 (.step 39 (.step 21 (.step 47 (.sum 17 19 0x60a8383c200210020d058800c4412220c11090985c6c50402f241317838d04e6a0d390e2e0018c0e) (.sum 18 18 0x60e824500d0483418100a8404e11068441e1201058202105890063b0c1142f4c0a14046880da585e)) (.step 47 (.sum 17 19 0x60a8383c200210020a018682c4412220c11090985c6c50402f241317838d04e6a0d390e2e0018c0e) (.sum 17 17 0x1002100209140586434121a0c100a8809c441a220f20081082c90284e18310bf006de05e))) (.step 59 (.step 41 (.step 47 (.sum 18 19 0x28020a010547828118a05e281d8a41a29078a451490c1404e530bd8808751524424a40dac028c505ba052) (.sum 16 18 0x8020804143214781820200820462076241a241e2451404e441650285c30742fc85ee036)) (.sum 18 16 0x20080804050c81478081d8241a090782451101384455190b8805230130f410750e3a40e)) (.step 72 (.sum 18 20 0x50c0483a14020541a1507874121d060942425140a4162e018bc7937128f42f48241707664119b048780dba028) (.step 41 (.sum 20 19 0x283a0541205418078040a4510f006140901441a1441e214302c8083145432c2f4742459416620526404665036ae028) (.sum 19 17 0x100202814050600c1001c32038b80914420480441a0883c211544a171005224098650413a1c5c40e))))) (.sum 15 11 0x30c0622100420745090a1c2006485e912a024404c)) (.step 38 (.sum 15 18 0x4010c12183030c0804141c283c50b8e121c4b400080a102624164834c121a08740e) (.sum 16 16 0x8020c0a0c181008141c141e1c4b20002416241a242f24443048404c5046c028))))) (.step 35 (.sum 12 2 0x828846) (.step 49 (.sum 19 16 0x18d8040081205024180801011040220d0441e1082c210bc46190e44a2006c70189021c4040e) (.step 26 (.step 38 (.sum 18 19 0x1802070481c1808010242e0c020341e10018404c1905888342312ca4242d070e41a3c1191062580024028) (.sum 19 17 0x802020080801816210340a068300f12c30040641a0c83c1c188620b0e4442485e78119202648028)) (.sum 16 17 0x8020c421020141214181c4b2008241a241e306244165430642fa046c034c036e028)))))))))) (.step 4 (.step 66 (.sum 14 5 0xc0a3060c425142084) (.step 67 (.step 19 (.sum 16 18 0x8020c1c0c321086142f1442180818261c0a1c1e1c512058241a3084341638203c14ac0e) (.sum 18 18 0xb0c84002150bc5c1c1b108782628160a8082b078ac512c219041a460811c144903150845505a5c0e)) (.sum 18 17 0xc32090406c441c080741420020840c21074841e211088451390bd008440219041670162a422))) (.sum 16 16 0x80208200c140c320c42140a141014182008241a241e44164444542fa058f422)))))) (.step 66 (.sum 14 5 0xc0a3060c425142084) (.step 41 (.step 4 (.step 19 (.step 16 (.step 2 (.step 21 (.step 1 (.sum 16 16 0xc1810081020140c1414141d141e18022000240a2410302a6454740e8416c052) (.sum 16 17 0xc440c6c10022008202a240c241d241e24514000408444545020541480528416a40e)) (.step 22 (.sum 17 19 0x30b8205814240a21051b06008340c1e0e8f07878a2545430151c000e1089414501028149882d2c0e) (.sum 16 18 0xc2f102c2004240c242224422c1d2c1e2c513454402a500050846020605264148416bc0e))) (.step 2 (.step 21 (.step 1 (.sum 15 17 0x802101020806050c0c1828307460f0c51200040a8842141048a8d059e074052) (.sum 15 16 0x10043108804102a28185074a0f14514000821122a28205829014a20b540e)) (.sum 15 17 0x8041010303060e8c1e18a24000815108428285088a121c0e40409151a0b4052)) (.step 1 (.step 21 (.sum 16 16 0xc1810081020140c1414141d141e18022000240a2410302a6454740e8416c052) (.sum 16 16 0xc44241d241e245128044000408444224c24502a541464549820a40ea416c052)) (.step 21 (.sum 15 16 0x10043108804102a28185074a0f14514000821122a28205829014a20b540e) (.sum 16 18 0x8080c0c0c4218041c1d1c1e1c513000302a3084342234243c14445468206c0e74168052))))) (.step 21 (.step 1 (.sum 18 19 0x1820070501c320d0e04802120204c0a130305c1d170785c51240a8b0002c210e41041151b4168014aec0e) (.step 47 (.sum 16 16 0xc440c6c10022008202a240c241d241e2451400040844454505e80528416a40e) (.sum 18 18 0x60081808070f024540c080302a0d0c834380f0743c1e0f14440521817870001c21074102505a2c0e))) (.step 48 (.step 2 (.step 22 (.step 20 (.sum 18 19 0xc6c040101026050281820080a8241d0907824510a180342e100004084110504416180b07410340a2240e) (.step 47 (.sum 18 18 0x20980c0a040a0146c0d1084c0c14010641d19078645121150a02a30000c0843e17900525105a040e) (.sum 12 2 0x85e860))) (.step 47 (.sum 16 20 0xc2f1026102c140a140c20042020241424422c1d2c1e2c513454402a5000505e508460528416fc0e) (.sum 12 2 0x85e860))) (.step 2 (.step 20 (.sum 17 19 0x6010301018200c130702838281c32160e8b07858a23028181511150a00050842a0820149282d9c0e) (.sum 18 18 0x70c82c0a0b060400811030541d1507868041f050a000280a0bc24340a9140e4c18184548905b0052)) (.step 47 (.sum 16 16 0xc30241d241e2451280434223860400040844c24502a505e6454a40ea416c052) (.sum 12 2 0x85e860)))) (.step 2 (.step 47 (.step 22 (.sum 18 19 0xc2e04098102c05028246c11108740c200109c1d270789c5135151002a4c001308464179a0528105b4c0e) (.sum 16 17 0xc2f102c2004240c242224422c1d2c1e2c513454402a500050846052605e8416bc0e)) (.sum 18 15 0x1860080982418090f0343210020441d110785c121c08080002104084164817a440e)) (.step 2 (.step 20 (.sum 18 18 0x314410840602018260706030040c0a0340a0d0c83c1d0f078602a1c000741021150f4164014a2c0e) (.sum 16 18 0xc0a0c1210081418143c1c322004241d241e2c24302834104000402a6454a416c052e40e)) (.step 47 (.sum 19 18 0xc0401c3c03884190c054020cc1d1983c331447a1210410288a8540a8b42f1900032108a01496a0b5bc0e) (.sum 18 15 0x1860080982418090f0343210020441d110785c121c08080002104084164817a440e))))))) (.step 20 (.step 16 (.step 21 (.step 1 (.sum 15 17 0x802101020806050c0c1828307460f0c51200040a8842141048a8d059e074052) (.sum 15 16 0x10043108804102a28185074a0f14514000821122a28205829014a20b540e)) (.step 2 (.step 22 (.sum 17 18 0x18480c6c0802050304054241d120f091446828342e1c10100008108441630161d0416051e40e) (.sum 16 18 0xc2f102c2004240c242224422c1d2c1e2c513454402a500050846020605264148416bc0e)) (.step 2 (.sum 18 18 0x71102c0a0b060400811030541d15078680428000a4222b050bc24340a9140e5808184548905b0052) (.sum 16 18 0x8080c0c0c4218041c1d1c1e1c513000302a3084342234243c14445468206c0e74168052)))) (.step 2 (.step 29 (.step 21 (.step 1 (.sum 18 18 0xb06030080c080340c0d050344415074541e16008602821028a0002c0a9041049151c4169014b340e) (.sum 16 16 0x180218081c0c1c1d1c1e1c51203a240a3000302a3084541064549416c052cc0e)) (.step 22 (.sum 16 17 0x804083a0c0a0c0c0c42102a141d141e142e14512000202c2084241640285410f40e) (.sum 17 18 0x883a441e22289201090744c0a260613108a820642f4000202112054a45460164905a80a58422))) (.step 22 (.step 21 (.step 1 (.sum 17 13 0x802060c040a82814141d0a0f08000482c342e3016210418051b40e) (.sum 17 18 0x100408080606040802054142e0a1905170383a1c1e0e28880b0600030841a0b15040c0514c0e)) (.sum 18 18 0x51b020040e098402a11074441e111445c0c180806414190b88000202108416300b0e410740a3c40e)) (.step 1 (.step 21 (.sum 21 17 0xd83a0720c0710743883c2341012e178a202051818380002200112c0b0a48146d02a4b2113cd1525682de6052) (.sum 17 19 0x11074883c445124011201090744c0a260613108a820642f4000202112054a45460164905a80a58422)) (.step 21 (.sum 18 18 0xd110500214020741d1d078745122098a02a37030e0003821104545008144145c0a1e4168014ad40e) (.sum 16 19 0xc2f102c200424422c1d2c1e2c51302634544028402a50005084540c6020605264148416bc0e))))) (.step 2 (.step 21 (.step 1 (.sum 16 19 0x8261002100810201028140a1414141d141e14511c0c2000202a2084241044546416740e8052) (.sum 18 18 0xd110500214020741d1d078745122098a02a37030e0003821104545008144145c0a1e4168014ad40e)) (.sum 15 17 0x8041010307460f0c5120004080813102820544210a0a1c0c381c9151a0b4052)) (.step 1 (.step 21 (.sum 16 18 0x8260c181008102010281414141d141e18021c0c2000240a2410302a6454740e8416c052) (.sum 17 17 0x1444220e9107888a25004400020211304c9c0c5010280a94828b028622a5103a882d8052)) (.step 21 (.sum 18 18 0xd110500214020741d1d078745122098a02a37030e0003821104545008144145c0a1e4168014ad40e) (.sum 17 18 0x2010144218020d074683c34513000180a8c108682638101c0a0e8287c0c422a35039c82d0052)))))) (.step 47 (.step 21 (.step 1 (.sum 15 16 0x1004202042f0c0a1818307460f0c51200040a8842141048a8d059e074052) (.sum 15 15 0x2008621100820545030a0e941e28a28001042245450bd014a20b540e)) (.step 2 (.sum 17 18 0x187814240a360c0a068844c0c280219074c83c6451422a280a98000c084782f4014a882de40e) (.step 2 (.sum 19 18 0xa2101c44078240f06030040643c0e83a1d07844020e0001d0bc3f09088151740e3405081151720b40052) (.sum 17 18 0x1884246c1c021202098785c1d2e0f17144e054942458002c21170bcc4549607500a2e82d8052)))) (.step 16 (.sum 12 2 0x82085e) (.sum 14 4 0x2098c3c408205e))))) (.step 16 (.sum 15 14 0x60e8c1e18a2400084214103010703922a3020682cd089a124052) (.step 19 (.step 1 (.step 29 (.step 2 (.step 21 (.sum 17 16 0x6050400828301c120e18080a8483a241e180410000984864543a082905980a5240e) (.sum 17 17 0x18040c04060983884203a160e8b07858a2302a1e0511150a00050844029250594821bc0e)) (.step 2 (.step 20 (.step 21 (.sum 19 16 0x70040f0603014064300e0541d0283a0e8741e1201031090700012454348208105920294540e) (.step 32 (.sum 16 15 0xc0a0c180c42141d141e200024103008340e445460406416642264248052) (.sum 18 15 0x83a06010182007060240a0c0a8341d0d0784c301800064162a100e4103c0a2940e))) (.step 21 (.sum 18 16 0x80a038020f06054301c0a874121d074741e2c020e000450916454610424416b014bd40e) (.step 26 (.sum 16 15 0xc120c180c42141d141e200024103008340e445458346028641664248052) (.sum 18 15 0x83a0601018200706024120c0a8341d0d0784c30180006416320d0e4103d0e2940e)))) (.step 21 (.sum 17 16 0x6050400828301c120e18080a8483a241e180410000984864543a082905980a5240e) (.sum 17 17 0xc0a0e09070c0407430041a0e8d07868a24c243000180a8c10864545a0830149882dd40e)))) (.step 20 (.step 2 (.step 21 (.sum 19 16 0x70040f0603014064300e0541d0283a0e8741e1201031090700012454348208105920294540e) (.sum 17 18 0x300818080c13071084004203a160e8b07858a2302a1e0511150a00050844029250594821bc0e)) (.step 2 (.step 21 (.sum 19 16 0x70040f0603014064300e0541d0283a0e8741e1201031090700012454348208105920294540e) (.step 32 (.sum 16 15 0xc0a0c180c42141d141e200024103008340e445460406416642264248052) (.sum 18 16 0x2008083a06010182007060240a0c0a8341d0d0784c301800064162a100e4103c0a2940e))) (.step 21 (.sum 19 16 0x70040f0603014064300e0541d0283a0e8741e1201031090700012454348208105920294540e) (.sum 18 18 0xc00830280c0e8340a0d0c0480415074541e15144642421150902a28000a0844014924164d043340e)))) (.step 2 (.step 21 (.sum 18 16 0x80a038020f06054301c0a874121d074741e2c020e000450916454610424416b014bd40e) (.sum 18 19 0x18260c0a0346c13030600419074641e1914468021a0e8840a30000c02a30210c4545104180526105b240e)) (.step 2 (.step 21 (.sum 18 16 0x80a038020f06054301c0a874121d074741e2c020e000450916454610424416b014bd40e) (.step 26 (.sum 16 15 0xc120c180c42141d141e200024103008340e445458346028641664248052) (.sum 18 16 0x2008083a0601018200706024120c0a8341d0d0784c30180006416320d0e4103d0e2940e))) (.step 21 (.sum 18 16 0x80a038020f06054301c0a874121d074741e2c020e000450916454610424416b014bd40e) (.sum 19 18 0x18140643012004240e84a090d41d1a83c351446c02154243400068210d8151c4545e820d9059c0297b40e)))))) (.step 20 (.step 2 (.step 21 (.step 47 (.sum 18 17 0x38020f0283c18180a064301c0a8741d1d07890082a178c41031090e0004915204169014b740e) (.sum 17 15 0x4008281414180e18070c84054241d120f0c08080004416302f190412051a40e)) (.step 47 (.sum 18 18 0x71082422091b04808160105826170287c1d1f0787c512c0a8f0003c211045458179f4168014b2c0e) (.sum 17 18 0x18d8100408130504828281c32101509074483c245118100c17880004028204211040882d640e))) (.step 2 (.step 47 (.step 21 (.sum 18 17 0x38020f0283c18180a064301c0a8741d1d07890082a178c41031090e0004915204169014b740e) (.step 32 (.sum 16 15 0xc0a0c180c42141d141e200024103008340e445460406416642264248052) (.sum 16 15 0x8040820085e0c0a0c18102a141d141e1c3020002416384044105028d40e))) (.sum 17 14 0x18d8140a0a0c08020483a241e12120b0c060bc4000220b140a10821640e)) (.step 21 (.step 47 (.sum 18 17 0x38020f0283c18180a064301c0a8741d1d07890082a178c41031090e0004915204169014b740e) (.sum 17 15 0x4008281414180e18070c84054241d120f0c08080004416302f190412051a40e)) (.step 47 (.sum 18 16 0xc0a0343012010541d15078545119090741021150902a24178a0002821100524905a740e) (.sum 16 14 0x8040c300c32102a105e141d141e145120002028208424163410b40e))))) (.step 79 (.step 49 (.sum 18 16 0x30c00c6c05048141808020241d090782424090c8400011058444a201888410450e2640e) (.step 2 (.step 21 (.sum 18 18 0xe0083c120f0605c301c0a8741d1d078940e28020ac4b2d040e0003b09144545418a2416a00a28052) (.sum 22 20 0x1f1101f80407e0981fc1207f0901fc420cc0203f02a1010744041e101144504101911507e44b20000080084320148e44163f018a10028)) (.step 2 (.step 47 (.step 21 (.sum 18 18 0x60081c180c0a8341d0d0784438160985c981800074121d090900828178b09e4915184166503a4052) (.step 26 (.sum 16 17 0x804085e0c120c18102a140e1410141d141e2000300864546834702874248416c052) (.sum 16 15 0x8040820085e0c120c18102a141d141e1c3020002416403444105438d40e))) (.sum 13 8 0x4133049896c98810418a13d85e)) (.step 21 (.sum 17 20 0xc13072604004241816180c2787824402a220e91078a82070083e25a00011848e45478315905b8051c052) (.sum 18 20 0x20980c1203260109e130c0780421074841e211449c2429040e4543c0a8fc4b40001008470149e4167c18b9028))))) (.step 21 (.step 47 (.sum 18 17 0x24380e0083c120f0605c301c0a8741d1d078a0082a178b41038000ec24511522416a014b340e) (.step 49 (.sum 18 16 0x30c00c6c05048141808020241d090782424090c8400011058444a201888410450e2640e) (.sum 15 15 0x20086090c1820545074a0f18203860712d000241660c4d04282f740e))) (.step 49 (.sum 18 16 0x30c00c6c05048141808020241d090782424090c8400011058444a201888410450e2640e) (.step 2 (.sum 17 18 0x38641c6c12080c0106932441d220f1114488a8602a304f1912d00008052404230189882de028) (.step 2 (.step 26 (.sum 15 14 0x60e8c1e18a2400084214103010703922a30286068d059a124052) (.sum 16 16 0x80408200c120c180c4b102a1062141d141e1c3020002416343840344410b40e)) (.step 27 (.sum 18 17 0x14300601024240c0a8341d0d078344b0d144442e150e0600018188608419058803635042540e) (.sum 21 18 0x685e060360da180a20105883a2c41e162288d90906e8204a4542881514512cb0000580844a0292881894482d35028))))))))) (.sum 15 13 0xc1d183c3144800108428206020c131c0c381c9151a0b4052)))) (.step 3 (.step 4 (.step 38 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052304c44106438dc0e) (.step 20 (.step 44 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052305844106028dc0e) (.step 16 (.sum 16 17 0x140e145518062052341a341e342f345140084020440c44144442541660586084c422) (.sum 16 18 0x8200c140c6c1006143214551c422052241a241e245128082c0c2c2f3416408450589422))) (.step 16 (.sum 16 17 0x140e145518062052341a341e342f345140084020440c441444425416604c6084c028) (.sum 20 18 0x24100d8200dc140dc3211006154552241a2241e224512880828c0c28c422a0522ec2f2f416440845d04c9f028)))) (.step 38 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052304c44106438dc0e) (.step 44 (.step 20 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052305844106028dc0e) (.sum 14 13 0x8083074c1e31450004211410505942f5111c0e8133028)) (.sum 14 13 0x8083074c1e31450004211410505942f5111c0e8163422)))) (.step 4 (.step 2 (.step 16 (.step 38 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052304c44106438dc0e) (.step 80 (.step 29 (.step 20 (.step 44 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052305844106028dc0e) (.sum 20 18 0xc8040e41c1883a18c0a190061c0a0240082441e244512d41030c0c30c423241a3242f480844841664058c8422)) (.sum 20 18 0xc8040e41c1883a18c0a190061c0a0240082441e244512d41030c0c30c423241a3242f48084484166404cc8028)) (.sum 17 14 0x3008183a0e0609074483c245118030d10880004084222a9d04100a5240e)) (.sum 14 13 0x8082080c0c3050c1d3078c4231450844281410505bc0e))) (.step 38 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052304c44106438dc0e) (.step 20 (.sum 16 13 0x141d141e145118201c441c5c200020842455302840525410f40e) (.sum 18 14 0x11074441e11144541020000808421154d82037110dc5c3d0bd0052781321028)))) (.step 2 (.step 29 (.step 35 (.step 31 (.step 45 (.step 44 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052305844106046dc0e) (.step 80 (.sum 17 19 0x50604010240c120f0c01070744416260517128c00c6444501f2907160b4c41a6217d028288458058) (.sum 16 13 0x83a0c0a18081c0c1c1d1c1e1c421c51308430a034165410cc0e))) (.sum 17 18 0x30082c4218030d1108010440c222a9712cc834641e3228a0149082cb05a60423d0426845e40e)) (.sum 19 17 0xc4406008151082e19060060c08c2002042060845518834310786228900522082c60210f2086803e)) (.step 45 (.step 44 (.step 20 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052305844106028dc0e) (.step 38 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052304c44106438dc0e) (.step 80 (.sum 18 19 0x1442080e8240a0a01038080f0303c1e0f1445006151106c1c1c210741629068a42f342811846501323028) (.sum 16 13 0x83a0c0a18081c0c1c1d1c1e1c421c51308430a034165410cc0e)))) (.step 80 (.sum 17 19 0x50604010240c120f0c01070744416260517128c00c644450232907160b4c41a6217d028288458058) (.sum 16 13 0x83a0c0a18081c0c1c1d1c1e1c421c51308430a034165410cc0e))) (.sum 17 18 0x30082c4218030d1108010440c222a9712cc834641e3228a0149082cb05a60423d0426845e40e))) (.step 45 (.step 20 (.sum 18 16 0x6010183a09074241e0914430060d110344a10000408411154605a20148d4103c0a2a40e) (.step 36 (.step 38 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052304c44106438dc0e) (.sum 19 17 0x441d0883c111442a080800010108211546c020d83a200a46c018da221b44a42050a90bdb0245404c)) (.sum 14 14 0x2020c0c3074c1e3108c4b314500041210845041416703a028))) (.sum 14 14 0x2020c0c3074c1e3108c4b314500041690845041416703a422))) (.step 44 (.step 20 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052305844106028dc0e) (.step 16 (.step 38 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052304c44106438dc0e) (.sum 17 19 0x51543008205218030d110881c58082e0617108c834641e32289f0bd10408c145a0b30211e099b028)) (.step 38 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052304c44106438dc0e) (.sum 18 14 0x11074441e11144541020000808421154d82037110dc5c3d0bd0052781321028)))) (.sum 18 18 0x91542c6c0c0104052180186442210388c322c020b40c31068c41e31144f42f590598084781636422)))) (.step 44 (.step 20 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052305844106028dc0e) (.step 38 (.sum 16 12 0xc1d0c1e0c511000108414551c2e2052304c44106438dc0e) (.sum 14 13 0x8083074c1e31450004211410505942f5111c0e8133028))) (.sum 14 13 0x8083074c1e31450004211410505942f5111c0e8163422)))))))
-  h (by decide +kernel)
-theorem row {a o k p v r l j q h g w u b m:ℤ}
- (ek:k%2=0) (fk:2*max 0 (-(a+2*r))≤k+4) (dj:l=0∨j=0)
- (ha:0≤a) (ho:0≤o) (hq:0≤q) (keep:a≤2*o+2) (hk:-2*l≤k) (hl:l=0∨l=1) (hj:0≤j)
- (ev:v%2=0) (rp:(r+p)%2=0) (eq:q%2=0) (eo:o%2=0) (hh:h%2=0) (gg:g%2=0)
- (hp:4*j-3*l≤p) (hv:8*j≤2*v+8*l+a) (vl:4*j-4*l≤v+max 0 (-(a+2*r)))
- (fj:2*max 0 (-(a+2*r))≤a-a%2+2*l) (qf:max 0 (-(a+2*r))≤1+q)
- (po:a+2*r< -1→q-a-2*r≤4*o+4*r+7)
- (v3:min (q+(v-k)) k≤2*a+4*r)
- (zz:min (k+o+v) (2*a+2*r+2*p)+3*(r-p)≤2*w)
- (ce:k+3*o+3*v≤2*h+2*p ∨ 2*a+4*p+v+o≤2*h+2*p ∨ 2*a+2*p+2*o+2*r+2*v≤2*h+2*p)
- (du:w-1≤u) (ue:u%2=0) (dg:q+o-2≤2*g)
- (ob:min q (3*v-4*p)≤o+4*b) (bo:min q (o+4*b)≤3*v-4*p)
- (dm:b-1≤m) (me:m%2=0) (bb:2*w≤2*b∨2*(r-p)+h-o≤2*b) (bw:2*b≤2*w∨2*(r-p)+h-o≤2*w) :
- 0≤5*p-3*r+12*l-5*j+2*u+g+m:=by
- by_contra! bad
- have f0 := step78 ((-1)+(-(m/2)))
- have f1 : 0 ≤ o+(4)*b+(-q) ∨ 0 ≤ o+(4)*b+(-3)*v+(4)*p := by clear * - ob;omega
- have f2 : 0 ≤ (2)*h+(2)*p+(-k)+(-3)*o+(-3)*v ∨ 0 ≤ (2)*h+(-2)*a+(-2)*p+(-v)+(-o) ∨ 0 ≤ (2)*h+(-2)*a+(-2)*o+(-2)*r+(-2)*v := by clear * - ce;omega
- have f3 : 0 ≤ (2)*b+(-2)*w ∨ 0 ≤ (2)*b+(-2)*r+(2)*p+(-h)+o := by clear * - bb;omega
- have f4 : 0 ≤ (2)*w+(-k)+(-o)+(-v)+(-3)*r+(3)*p ∨ 0 ≤ (2)*w+(-2)*a+(-5)*r+p := by clear * - zz;omega
- have f5 : 0 ≤ q := by clear * - hq;omega
- have f6 : 0 ≤ k+(2)*l := by clear * - hk;omega
- have f7 : 0 ≤ j := by clear * - hj;omega
- have f8 : 0 ≤ p+(-4)*j+(3)*l := by clear * - hp;omega
- have f9 : 0 ≤ (1)+q+(-(max 0 (-(a+2*r)))) := by clear * - qf;omega
- have f10 : 0 ≤ v+(max 0 (-(a+2*r)))+(-4)*j+(4)*l := by clear * - vl;omega
- have f11 : 0 ≤ u+(-w)+(1) := by clear * - du;omega
- have f12 : 0 ≤ (2)*g+(-q)+(-o)+(2) := by clear * - dg;omega
- have f13 : 0 ≤ m+(-b)+(1) := by clear * - dm;omega
- have f14 : (0 ≤ (2)*(m/2)+(-m) ∧ 0 ≤ (-2)*(m/2)+m) := by clear * - me;omega
- have f15 : 0 ≤ (-1)+(-5)*p+(3)*r+(-12)*l+(5)*j+(-2)*u+(-g)+(-m) := by clear * - bad;omega
- have f16 : 0 ≤ (-(max 0 (-(a+2*r)))) ∨ 0 ≤ (-a)+(-2)*r+(-(max 0 (-(a+2*r)))) := by clear * - ha;omega
- have f17 : 0 ≤ l := by clear * - hl;omega
- have f18 : 0 ≤ (max 0 (-(a+2*r)))+a+(2)*r := by clear * - ha;omega
- have f19 : 0 ≤ (2)*a+(4)*r+(-q)+(-v)+k ∨ 0 ≤ (2)*a+(4)*r+(-k) := by clear * - v3;omega
- have f20 : 0 ≤ (-l) ∨ 0 ≤ l+(-1) := by clear * - hl;omega
- have f21 : 0 ≤ (2)*w+(-2)*b ∨ 0 ≤ (2)*w+(-2)*r+(2)*p+(-h)+o := by clear * - bw;omega
- have f22 := step78 ((-1)+(-((r+p)/2)))
- have f23 : (0 ≤ (2)*((r+p)/2)+(-r)+(-p) ∧ 0 ≤ (-2)*((r+p)/2)+r+p) := by clear * - rp;omega
- have f24 : 0 ≤ a+(2)*l+(-2)*(max 0 (-(a+2*r))) := by clear * - fj;omega
- have f25 : 0 ≤ (2)*v+(8)*l+a+(-8)*j := by clear * - hv;omega
- have f26 := step78 ((1)+(-(max 0 (-(a+2*r)))))
- have f27 := step78 ((-3)+(-((r+p)/2)))
- have f28 : 0 ≤ (1)+(-l) := by clear * - hl;omega
- have f29 : 0 ≤ (3)*v+(-4)*p+(-q) ∨ 0 ≤ (3)*v+(-4)*p+(-o)+(-4)*b := by clear * - bo;omega
- have f30 : 0 ≤ k+(4)+(-2)*(max 0 (-(a+2*r))) := by clear * - fk;omega
- have f31 := step78 ((-j))
- have f32 := step78 ((-(max 0 (-(a+2*r)))))
- have f33 : 0 ≤ o := by clear * - ho;omega
- have f34 : 0 ≤ a := by clear * - ha;omega
- have f35 : 0 ≤ (-l) ∨ 0 ≤ (-j) := by clear * - dj;omega
- have f36 := step78 ((-2)+(-(v/2)))
- have f37 : (0 ≤ (2)*(v/2)+(-v) ∧ 0 ≤ (-2)*(v/2)+v) := by clear * - ev;omega
- have f38 := step78 ((-2)+(-((r+p)/2)))
- have f39 := step78 ((-(g/2)))
- have f40 : (0 ≤ (2)*(g/2)+(-g) ∧ 0 ≤ (-2)*(g/2)+g) := by clear * - gg;omega
- have f41 := step78 ((-1)+(-(u/2)))
- have f42 : (0 ≤ (2)*(u/2)+(-u) ∧ 0 ≤ (-2)*(u/2)+u) := by clear * - ue;omega
- have f43 := step78 ((-w))
- have f44 := step78 ((-((r+p)/2)))
- have f45 := step78 ((-(v/2)))
- have f46 : 0 ≤ (max 0 (-(a+2*r))) := by clear * - ha;omega
- have f47 : 0 ≤ v+(-4)*j+(4)*l ∨ 0 ≤ (max 0 (-(a+2*r)))+(-2) := by clear * - vl ev;omega
- have f48 : 0 ≤ (1)+(-(max 0 (-(a+2*r)))) ∨ 0 ≤ (4)*o+(4)*r+(7)+(-q)+(-(max 0 (-(a+2*r)))) := by clear * - po;omega
- have f49 := step78 ((-3)+(-(v/2)))
- have f50 := step78 ((-2)+(-w))
- have f51 := step78 ((-(q/2)))
- have f52 : (0 ≤ (2)*(q/2)+(-q) ∧ 0 ≤ (-2)*(q/2)+q) := by clear * - eq;omega
- have f53 := step78 ((-4)+(-r))
- have f54 : 0 ≤ (2)*o+(2)+(-a) := by clear * - keep;omega
- have f55 := step78 ((2)+(-(max 0 (-(a+2*r)))))
- have f56 := step78 ((-4)+(-((r+p)/2)))
- have f57 := step78 ((1)+(-(o/2)))
- have f58 : (0 ≤ (2)*(o/2)+(-o) ∧ 0 ≤ (-2)*(o/2)+o) := by clear * - eo;omega
- have f59 := step78 ((-1)+(-(h/2)))
- have f60 : (0 ≤ (2)*(h/2)+(-h) ∧ 0 ≤ (-2)*(h/2)+h) := by clear * - hh;omega
- have f61 := step78 ((4)+(-(max 0 (-(a+2*r)))))
- have f62 := step78 ((-4)+(-(v/2)))
- have f63 := step78 ((-2)+(-r))
- have f64 := step78 ((-1)+(-r))
- have f65 := step78 ((-3)+(-w))
- have f66 := step78 ((-1)+(-(g/2)))
- have f67 := step78 ((-2)+(-(m/2)))
- have f68 := step78 ((1)+(-((r+p)/2)))
- have f69 := step78 ((-r))
- have f70 : 0 ≤ p ∨ 0 ≤ (-1)+(-p) := by clear * - ha;omega
- have f71 := step78 ((1)+(-(h/2)))
- have f72 := step78 ((1)+(-(g/2)))
- have f73 := step78 ((2)+(-(h/2)))
- have f74 := step78 ((2)+(-(g/2)))
- have f75 := step78 ((1)+(-(k/2)))
- have f76 : (0 ≤ (2)*(k/2)+(-k) ∧ 0 ≤ (-2)*(k/2)+k) := by clear * - ek;omega
- have f77 : 0 ≤ (-2)+(-v) ∨ 0 ≤ v := by clear * - ev;omega
- have f78 := step78 ((-(h/2)))
- have f79 := step78 ((-(k/2)))
- have f80 := step78 ((-(m/2)))
- exact cert (.branch 12 (.branch 6 (.branch 3 (.branch 1 (.leaf (m/2)) (.branch 2 (.leaf o) (.leaf b))) (.branch 4 (.leaf q) (.branch 5 (.leaf v) (.leaf p)))) (.branch 9 (.branch 7 (.leaf h) (.branch 8 (.leaf k) (.leaf a))) (.branch 10 (.leaf r) (.branch 11 (.leaf w) (.leaf l))))) (.branch 18 (.branch 15 (.branch 13 (.leaf j) (.branch 14 (.leaf (max 0 (-(a+2*r)))) (.leaf u))) (.branch 16 (.leaf g) (.branch 17 (.leaf m) (.leaf ((r+p)/2))))) (.branch 21 (.branch 19 (.leaf (v/2)) (.branch 20 (.leaf (g/2)) (.leaf (u/2)))) (.branch 23 (.branch 22 (.leaf (q/2)) (.leaf (o/2))) (.branch 24 (.leaf (h/2)) (.leaf (k/2))))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,⟨f3,f4⟩⟩⟩,⟨⟨f5,f6⟩,⟨f7,⟨f8,f9⟩⟩⟩⟩,⟨⟨⟨f10,f11⟩,⟨f12,⟨f13,f14⟩⟩⟩,⟨⟨f15,f16⟩,⟨f17,⟨f18,f19⟩⟩⟩⟩⟩,⟨⟨⟨⟨f20,f21⟩,⟨f22,⟨f23,f24⟩⟩⟩,⟨⟨f25,f26⟩,⟨f27,⟨f28,f29⟩⟩⟩⟩,⟨⟨⟨f30,f31⟩,⟨f32,⟨f33,f34⟩⟩⟩,⟨⟨f35,f36⟩,⟨f37,⟨f38,f39⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f40,f41⟩,⟨f42,⟨f43,f44⟩⟩⟩,⟨⟨f45,f46⟩,⟨f47,⟨f48,f49⟩⟩⟩⟩,⟨⟨⟨f50,f51⟩,⟨f52,⟨f53,f54⟩⟩⟩,⟨⟨f55,f56⟩,⟨f57,⟨f58,f59⟩⟩⟩⟩⟩,⟨⟨⟨⟨f60,f61⟩,⟨f62,⟨f63,f64⟩⟩⟩,⟨⟨f65,f66⟩,⟨f67,⟨f68,f69⟩⟩⟩⟩,⟨⟨⟨f70,f71⟩,⟨f72,⟨f73,f74⟩⟩⟩,⟨⟨f75,⟨f76,f77⟩⟩,⟨f78,⟨f79,f80⟩⟩⟩⟩⟩⟩⟩
-end PriceZ79Live
+ have hl:0≤l:=by clear * - casesL;omega
+ have odd : o+p+r+4*l+g≤0:=by clear * - du bad eo ge rp;omega
+ have low: -(2*(a+2*r))≤a-a%2+2*l:=by clear * - fj;omega
+ have lowp: -3*l≤p:=by clear * - hp hj;omega
+ have cases:a=0∨a=1∨a=2∨a=6:=by
+  clear * - odd ha ho hq hl eo eq rp ge dg keep qo low lowp
+  omega
+ have hv0:0≤2*v+8*l+a:=by clear * - hv hj;omega
+ have fk0: -2*(a+2*r)≤k+4:=by clear * - fk;omega
+ obtain ⟨s2,s1,s0⟩:=ta
+ obtain ⟨s5,s4,s3⟩:=tb
+ have s8:=td
+ obtain ⟨s7,s6⟩:=te
+ rcases cases with rfl|rfl|rfl|rfl
+ ·rcases casesL with rfl|rfl
+  ·have c: (o= 0 ∧ p= 0 ∧ r= 0 ∧ q= 0 ∧ g= 0) ∨ (o= 0 ∧ p= 0 ∧ r= 0 ∧ q= 2 ∧ g= 0):=by
+    clear * - odd ho hq eo eq rp ge dg keep qo low lowp
+    omega
+   rcases c with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl,rfl⟩
+   ·clear * - s6 s8 hk hv0 par du bad ue;omega
+   ·clear * - s2 s6 s8 hk par du bad ue;omega
+  ·clear * - odd ho hq eo eq rp ge dg keep qo low lowp;omega
+ ·rcases casesL with rfl|rfl
+  ·have c: (o= 0 ∧ p= 0 ∧ r= 0 ∧ q= 0 ∧ g= 0) ∨ (o= 0 ∧ p= 0 ∧ r= 0 ∧ q= 2 ∧ g= 0):=by
+    clear * - odd ho hq eo eq rp ge dg keep qo low lowp
+    omega
+   rcases c with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl,rfl⟩
+   ·clear * - s0 s4 s7 s8 hv0 du bad ue;omega
+   ·clear * - s0 s2 s4 s5;omega
+  ·have c: (o= 0 ∧ p= -3 ∧ r= -1 ∧ q= 0 ∧ g= 0) ∨ (o= 0 ∧ p= -3 ∧ r= -1 ∧ q= 2 ∧ g= 0):=by
+    clear * - odd ho hq eo eq rp ge dg keep qo low lowp
+    omega
+   rcases c with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl,rfl⟩
+   ·clear * - s6 s8 hk hv0 par du bad ue;omega
+   ·clear * - s2 s6 s8 hk par du bad ue;omega
+ ·rcases casesL with rfl|rfl
+  ·have c: (o= 0 ∧ p= 0 ∧ r= 0 ∧ q= 2 ∧ g= 0) ∨ (o= 0 ∧ p= 1 ∧ r= -1 ∧ q= 2 ∧ g= 0):=by
+    clear * - odd ho hq eo eq rp ge dg keep qo low lowp
+    omega
+   rcases c with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl,rfl⟩
+   ·clear * - s0 s2 s4 s5;omega
+   ·clear * - s0 s1 s5 s7 s8 ek hv0 du bad ue;omega
+  ·have c: (o= 0 ∧ p= -3 ∧ r= -1 ∧ q= 2 ∧ g= 0) ∨ (o= 0 ∧ p= -2 ∧ r= -2 ∧ q= 2 ∧ g= 0):=by
+    clear * - odd ho hq eo eq rp ge dg keep qo low lowp
+    omega
+   rcases c with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl,rfl⟩
+   ·clear * - s0 s2 s4 s5;omega
+   ·clear * - s2 s3 s6 s8 hk du bad ue;omega
+ ·rcases casesL with rfl|rfl
+  ·have c: (o= 2 ∧ p= 0 ∧ r= -4 ∧ q= 4 ∧ g= 2):=by
+    clear * - odd ho hq eo eq rp ge dg keep qo low lowp
+    omega
+   rcases c with ⟨rfl,rfl,rfl,rfl,rfl⟩
+   ·clear * - s2 s3 s6 s8 hk du bad ue;omega
+  ·have c: (o= 2 ∧ p= -3 ∧ r= -5 ∧ q= 4 ∧ g= 2):=by
+    clear * - odd ho hq eo eq rp ge dg keep qo low lowp
+    omega
+   rcases c with ⟨rfl,rfl,rfl,rfl,rfl⟩
+   ·clear * - s0 s3 ev hv0 fk0;omega
 
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 4900
-private theorem zAt79 (d:Data) (x:L) {i l j:ℤ}
- (s:Site d x i l) (dj:l=0∨j=0)
- (credit:j=0 ∨ j=1 ∧ 4-3*l≤atX x d.k ∧ 4-3*l≤atX x d.P ∧
-    4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
- (ex:Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) i l)
- (po:atX x d.a+2*atX x d.R< -1 → atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
- (qd:rationalDerivative d.Q=0) (fr:rationalDerivative (d.R*d.P)=0)
- (dn:d.den≠0) (an:d.aux≠0)
- {C O H W J:E} (cn:C≠0) (on:O≠0) (hn:H≠0) (wn:W≠0) (jn:J≠0)
- (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O)
- (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
- (hd:rationalDerivative H=0) (wd:rationalDerivative W≠0)
- (jq:J^2=d.Q*d.o) (jd:rationalDerivative J≠0)
- (ap:atX x d.a+2*atX x d.V+atX x d.o-atX x d.P-1≤atX x H+atX x (rationalDerivative J)) :
- let o:=atX x d.o
- let p:=atX x d.P
- let v:=atX x d.V
- let r:=atX x d.R
- let q:=atX x d.Q
- let h:=atX x H
- let g:=atX x (rationalDerivative J)
- let u:=atX x (rationalDerivative W)
- let w:=atX x W
- ∀b:ℤ,min q (3*v-4*p)≤o+4*b → min q (o+4*b)≤3*v-4*p →
- (b%2=0 → 0≤ -o+7*p-3*r+22*l-16*j+3*u+h+g) ∧
- (∀m:ℤ,b-1≤m → m%2=0 → (2*w≤2*b∨2*(r-p)+h-o≤2*b) →
-    (2*b≤2*w∨2*(r-p)+h-o≤2*w) → 0≤5*p-3*r+12*l-5*j+2*u+g+m):=by
- dsimp only
- intro b ob bo
- have hj:0≤j:=by clear * - credit;omega
- have hp:4*j-3*l≤atX x d.P:=by have ht:=s.ht;clear * - ht credit;omega
- have hv:8*j≤2*atX x d.V+8*l+atX x d.a:=by
-  have hv:=s.hv;have fj:=s.fj;have ll:=s.lo;have one:=s.one
-  clear * - hv fj ll one credit dj;omega
- have vl:4*j-4*l≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)):=by
-  have v0:=s.v0;have ll:=s.lo;clear * - v0 ll credit;omega
- have rp:(atX x d.R+atX x d.P)%2=0:=by
-  rw[←zln x d.rn d.pn]
-  exact even70 x (mul_ne_zero d.rn d.pn) fr
- have ce:atX x d.k+3*atX x d.o+3*atX x d.V≤2*atX x H+2*atX x d.P ∨
-     2*atX x d.a+4*atX x d.P+atX x d.V+atX x d.o≤2*atX x H+2*atX x d.P ∨
-     2*atX x d.a+2*atX x d.P+2*atX x d.o+2*atX x d.R+2*atX x d.V≤2*atX x H+2*atX x d.P:=by
-  have t:=congrArg (atX x) cc
-  rw[zlp x cn,zln x d.vn an] at t
-  have xh:=congrArg (atX x) eq
-  rw[zln x hn d.pn,zln x cn on] at xh
-  have yo:=congrArg (atX x) oo
-  rw[zlp x on] at yo
-  norm_num only[Nat.cast_ofNat] at t yo
-  obtain ⟨⟨dg,_⟩,⟨au,_⟩⟩:=zlD d x dn an
-  clear * - dg au t yo xh;omega
- have du:atX x W-1≤atX x (rationalDerivative W):=by
-  have w:=zls x wn wd;clear * - w;omega
- have dg:atX x d.Q+atX x d.o-2≤2*atX x (rationalDerivative J):=by
-  have w:=zls x jn jd
-  have r:=congrArg (atX x) jq
-  rw[zlp x jn,zln x d.qn d.onz] at r
-  norm_num only [Nat.cast_ofNat] at r
-  clear * - w r;omega
- obtain ⟨⟨_,t2,t3⟩,⟨t4,_,v3⟩⟩:=d.squareOrderBounds x
- have zz:=(zOrder77 d x wn hw).1
- have ge:=even70 x jd (uhJ (rationalOdd J))
- have ue:=even70 x wd (uhJ (rationalOdd W))
- constructor
- ·exact PriceZ79Flat.row s.ek ex.1.1 dj s.qord ex.2.2 t2 t3 t4 ap
-   s.ha s.ho s.hq s.keep71 s.hk s.lo hj s.ev rp (even70 x d.qn qd) (even70 x d.onz d.od)
-   (even70 x hn hd) ge hp hv vl s.fj ex.1.2 po v3 zz ce du ue dg ob bo
- intro m
- exact PriceZ79Live.row s.ek ex.1.1 dj
-   s.ha s.ho s.hq s.keep71 s.hk s.lo hj s.ev rp (even70 x d.qn qd) (even70 x d.onz d.od)
-   (even70 x hn hd) ge hp hv vl s.fj ex.1.2 po v3 zz ce du ue dg ob bo
+private theorem contactDeg78 (d:Data) {W:E}
+    (hw:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3) (wn:W≠0)
+    (ne:2*spatialDegree d.V≠spatialDegree d.k+2*spatialDegree d.P) :
+    spatialDegree d.k+spatialDegree d.R-spatialDegree d.P≤2*spatialDegree W:=by
+ have a:=mul_ne_zero d.kn d.rn
+ have b:=mul_ne_zero d.rn (pow_ne_zero 2 d.vn)
+ have c:=pow_ne_zero 3 d.pn
+ have h₁:=ukm (show W^2+d.R*d.V^2/d.P^3≠0 by
+   rw[hw,add_assoc,CharTwo.add_self_eq_zero,add_zero];exact div_ne_zero a d.pn)
+ have h₂:=ukm (show W^2+d.k*d.R/d.P≠0 by
+   rw[hw,add_comm (d.k*d.R/d.P),add_assoc,CharTwo.add_self_eq_zero,add_zero];exact div_ne_zero b c)
+ rw[hw,add_assoc,CharTwo.add_self_eq_zero,add_zero,←hw] at h₁
+ rw[hw,add_comm (d.k*d.R/d.P),add_assoc,CharTwo.add_self_eq_zero,add_zero,add_comm (d.R*d.V^2/d.P^3),←hw] at h₂
+ rw[udA wn,ufz a d.pn,uc8 d.kn d.rn,ufz b c,uc8 d.rn (pow_ne_zero 2 d.vn),udA d.vn,udA d.pn] at h₁ h₂
+ clear * - h₁ h₂ ne;omega
 
 private theorem zCoeffs79 (d:Data) {B Y₀:E} (yy:Y₀^2=d.o*d.V) (yd:rationalDerivative Y₀≠0)
  (hb:d.o*B^4=d.Q+d.V^3/d.P^4) :
@@ -2492,23 +2332,9 @@ private theorem zCoeffs79 (d:Data) {B Y₀:E} (yy:Y₀^2=d.o*d.V) (yd:rationalDe
  norm_num only [Nat.cast_ofNat] at de ⊢
  clear * - de yd0;omega
 
-private theorem zBord79 (d:Data) (x:L) {B:E} (bn:B≠0)
- (hb:d.o*B^4=d.Q+d.V^3/d.P^4) :
- min (atX x d.Q) (3*atX x d.V-4*atX x d.P)≤atX x d.o+4*atX x B ∧
- min (atX x d.Q) (atX x d.o+4*atX x B)≤3*atX x d.V-4*atX x d.P:=by
- have t:=zlw x (mul_ne_zero d.onz (pow_ne_zero 4 bn)) d.qn
-    (div_ne_zero (pow_ne_zero 3 d.vn) (pow_ne_zero 4 d.pn)) hb
- rw[zln x d.onz (pow_ne_zero _ bn),zlp x bn,
-    zlq x (pow_ne_zero _ d.vn) (pow_ne_zero _ d.pn),zlp x d.vn,zlp x d.pn] at t
- norm_num only[Nat.cast_ofNat] at t
- exact ⟨t.1,by rw[min_comm];exact t.2.2⟩
 
-def ZPrice79 (a o p v r l j t:ℤ):Prop:=
- 0≤2*(-o+7*p-3*r+22*l-16*j)+3*(a+r-o)+2*(a+2*p-r)+(o+3*v-4*p) ∨
- 0≤8*(5*p-3*r+12*l-5*j)+8*(a+r-o)+4*(o+3*v-4*p)+(2*t-2*o) ∨
- 0≤8*(5*p-3*r+12*l-5*j)+8*(a+r-o)+4*(o+3*v-4*p)+(6*v-8*p-2*o) ∨
- 0≤8*(5*p-3*r+12*l-5*j)+8*(a+r-o)+4*(o+3*v-4*p)+16
-
+def ZPrice79 (a o k p v r l j t:ℤ):Prop:=
+ 0≤2*a+2*r+8*l+o+3*v-2*k
 private theorem zPrice79 (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2)) (cap:∀i,D.k i≤3)
  (sites:∀x:L,Site d x (uem D x) (ucY D x))
  (credits:∀x:L,uk3 D x=0 ∨ uk3 D x=1 ∧
@@ -2527,8 +2353,10 @@ private theorem zPrice79 (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2)) (cap:∀i,D
  (nc:2*spatialDegree C≤2*spatialDegree d.a+6*spatialDegree d.P-spatialDegree d.o-2*spatialDegree d.R)
  (lim:2*spatialDegree (rationalDerivative W)≤spatialDegree d.a+spatialDegree d.R-spatialDegree d.o)
  (ext79:∃Y₀:E,Y₀^2=d.o*d.V ∧ rationalDerivative Y₀≠0 ∧
-      ∀x:L,atX x d.a+atX x d.P+atX x d.o+atX x d.V-1≤atX x H+atX x (rationalDerivative Y₀)) :
- ZPrice79 (spatialDegree d.a) (spatialDegree d.o) (spatialDegree d.P)
+      ∀x:L,atX x d.a+atX x d.P+atX x d.o+atX x d.V-1≤atX x H+atX x (rationalDerivative Y₀))
+ (hw2:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3)
+ (ne:2*spatialDegree d.V≠spatialDegree d.k+2*spatialDegree d.P) :
+ ZPrice79 (spatialDegree d.a) (spatialDegree d.o) (spatialDegree d.k) (spatialDegree d.P)
    (spatialDegree d.V) (spatialDegree d.R) ((D.n0+D.n1:ℕ):ℤ) D.n3 t:=by
  unfold ZPrice79
  obtain ⟨U,hu⟩:=(uh9 (H/d.o)).mp (by rw[uv7 _ _ d.onz,hd,d.od];ring)
@@ -2538,73 +2366,197 @@ private theorem zPrice79 (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2)) (cap:∀i,D
  have hb:d.o*B^4=d.Q+d.V^3/d.P^4:=zFourth77 d cc oo eq hu hw
  obtain ⟨Y₀,yy,yd,ay⟩:=ext79
  obtain ⟨J,jn,jq,jd,je,jcap⟩:=zCoeffs79 d yy yd hb
- have atJ (x:L):atX x d.a+2*atX x d.V+atX x d.o-atX x d.P-1≤atX x H+atX x (rationalDerivative J):=by
-  have a:=ay x
-  rw[je,zlq x (mul_ne_zero yd d.vn) (pow_ne_zero _ d.pn),zln x yd d.vn,zlp x d.pn]
+ have wc:=d.contactDeg78 hw2 wn ne
+ have out:=div_ne_zero (mul_ne_zero (pow_ne_zero 2 wd) jd) (pow_ne_zero 2 wn)
+ have sl:=d.abSum77 D ad cap _ out 0 1 0 1 0 1 4 0 0 0 1 (fun x=>by
+  rw[zlq x (mul_ne_zero (pow_ne_zero 2 wd) jd) (pow_ne_zero 2 wn),
+    zln x (pow_ne_zero 2 wd) jd,zlp x wd,zlp x wn]
   norm_num only [Nat.cast_ofNat]
-  linarith only[a]
- have row (x:L):=zAt79 d x (sites x) (disjoint75 D x) (credits x) (extra x) (po x) qd fr dn an
-     cn on hn wn jn cc oo eq hw hd wd jq jd (atJ x)
- by_cases bd:rationalDerivative B=0
- ·left
-  have hn0:=mul_ne_zero (mul_ne_zero hn (pow_ne_zero 3 wd)) jd
-  have sl:=d.abSum77 D ad cap _ hn0 0 (-1) 0 7 0 (-3) 22 0 (-16) 0 1 (fun x=>by
-   rw[zln x (mul_ne_zero hn (pow_ne_zero _ wd)) jd,zln x hn (pow_ne_zero _ wd),zlp x wd]
-   norm_num only [Nat.cast_ofNat]
-   have someB:∃r:ℤ,r%2=0 ∧ min (atX x d.Q) (3*atX x d.V-4*atX x d.P)≤atX x d.o+4*r ∧
-       min (atX x d.Q) (atX x d.o+4*r)≤3*atX x d.V-4*atX x d.P:=by
-    by_cases bz:B=0
-    ·have qq:d.Q=d.V^3/d.P^4:=by
-      rw[bz,zero_pow (by decide : 4≠0),mul_zero] at hb
-      exact add_right_cancel (hb.symm.trans (CharTwo.add_self_eq_zero _).symm)
-     have qq0:=congrArg (atX x) qq
-     rw[zlq x (pow_ne_zero _ d.vn) (pow_ne_zero _ d.pn),zlp x d.vn,zlp x d.pn] at qq0
-     norm_num only [Nat.cast_ofNat] at qq0
-     refine ⟨2*atX x d.Q,?_⟩
-     have qo:=(sites x).hq;have oo:=(sites x).ho
-     clear * - qq0 qo oo;omega
-    exact ⟨atX x B,even70 x bz bd,zBord79 d x bz hb⟩
-   obtain ⟨m,me,mo,om⟩:=someB
-   have a:=(row x m mo om).1 me
-   linarith only [a]) (by decide)
-  rw[uc8 (mul_ne_zero hn (pow_ne_zero _ wd)) jd,uc8 hn (pow_ne_zero _ wd),udA wd] at sl
-  have foo:=congrArg spatialDegree oo
-  have fee:=congrArg spatialDegree eq
-  rw[udA on] at foo
-  rw[uc8 hn d.pn,uc8 cn on] at fee
-  norm_num only [Nat.cast_ofNat] at foo sl
-  linarith only[sl,foo,fee,jcap,nc,lim]
- right
- have bn0:B≠0:=fun e=>bd (by rw[e,umm])
- have hn0:=mul_ne_zero (mul_ne_zero (pow_ne_zero 2 wd) jd) bd
- have sl:=d.abSum77 D ad cap _ hn0 0 0 0 5 0 (-3) 12 0 (-5) 0 1 (fun x=>by
-  obtain ⟨ob,bo⟩:=zBord79 d x bn0 hb
-  have du:=zls x bn0 bd
-  have em:=even70 x bd (uhJ (rationalOdd B))
-  have zu:=congrArg (atX x) hu
-  rw[zlq x hn d.onz,zlp x un] at zu
-  have ⟨bu,wu,_⟩:=zlw x bn0 wn (mul_ne_zero (div_ne_zero d.rn d.pn) un) (show B=W+d.R/d.P*U from rfl)
-  rw[zln x (div_ne_zero d.rn d.pn) un,zlq x d.rn d.pn] at bu wu
-  norm_num only [Nat.cast_ofNat] at zu
-  have a:=(row x _ ob bo).2 (atX x (rationalDerivative B)) (by clear * - du;omega) em (by clear * - zu bu;omega) (by clear * - zu wu;omega)
-  rw[zln x (mul_ne_zero (pow_ne_zero _ wd) jd) bd,zln x (pow_ne_zero _ wd) jd,zlp x wd]
-  norm_num only [Nat.cast_ofNat]
-  linarith only [a]) (by decide)
- rw[uc8 (mul_ne_zero (pow_ne_zero _ wd) jd) bd,uc8 (pow_ne_zero _ wd) jd,udA wd] at sl
+  have s:=sites x
+  have hj:0≤uk3 D x:=by have:=credits x;clear * - this;omega
+  have hp:4*uk3 D x-3*ucY D x≤atX x d.P:=by have ht:=s.ht;have:=credits x;clear * - ht this;omega
+  have hv:8*uk3 D x≤2*atX x d.V+8*ucY D x+atX x d.a:=by
+   have hv:=s.hv;have fj:=s.fj;have ll:=s.lo;have one:=s.one
+   have jj:=credits x;have lj:=disjoint75 D x
+   clear * - hv fj ll one jj lj;omega
+  have rp:(atX x d.R+atX x d.P)%2=0:=by
+   rw[←zln x d.rn d.pn]
+   exact even70 x (mul_ne_zero d.rn d.pn) fr
+  have du:atX x W-1≤atX x (rationalDerivative W):=by
+   have w:=zls x wn wd;clear * - w;omega
+  have dg:atX x d.Q+atX x d.o-2≤2*atX x (rationalDerivative J):=by
+   have w:=zls x jn jd
+   have rr:=congrArg (atX x) jq
+   rw[zlp x jn,zln x d.qn d.onz] at rr
+   norm_num only [Nat.cast_ofNat] at rr
+   clear * - w rr;omega
+  obtain ⟨ta,tb⟩:=d.squareOrderBounds x
+  have row:=unified80 s.ha s.hk s.ev (extra x).1.1 s.lo s.ek (even70 x d.onz d.od) hp hv hj
+   s.ho s.hq (even70 x d.qn qd) rp s.fj s.keep71 s.qord ta tb (zOrder77 d x wn hw) du
+   (even70 x wd (uhJ (rationalOdd W))) (even70 x jd (uhJ (rationalOdd J))) dg
+   (zParity80 d cc oo eq hd wn fr hw x)
+  change 0≤atX x d.o+atX x d.P+atX x d.R+4*ucY D x+2*atX x (rationalDerivative W)+atX x (rationalDerivative J)-2*atX x W at row
+  linarith only[row]) (by decide)
+ rw[ufz (mul_ne_zero (pow_ne_zero 2 wd) jd) (pow_ne_zero 2 wn),
+   uc8 (pow_ne_zero 2 wd) jd,udA wd,udA wn] at sl
  norm_num only [Nat.cast_ofNat] at sl
- rcases zBound77 d bg bn hb bd with bound|bound|bound
- ·left;linarith only[bound,bt,jcap,sl,lim]
- ·right;left;linarith only[bound,jcap,sl,lim]
- ·right;right;linarith only[bound,jcap,sl,lim]
+ linarith only [sl,jcap,lim,wc]
 
+private lemma z80_00_pos {a o k p v r q uX:ℤ}
+  (ha:0≤a) (kl:0≤k) (ev:v%2=0) (ek:k%2=0) (hp:0≤p) (hq:0≤q) (rp:(r+p)%2=0)
+  (qo:a-a%2≤2*q) (vl:0≤v) (h:0≤a+2*r)
+  (u1:min (o+2*r) (q+2*(p-k))≤v-k) (u2:min (v-k) (q+2*(p-k))≤o+2*r) (u3:min (v-k) (o+2*r)≤q+2*(p-k))
+  (par:(o+v+p-3*r)%4=0) (ue:uX%2=0) (ux1:k+r-p-2≤2*uX):0≤(a-a%2)+2*p+3*v+4*uX:=by
+ by_contra! bad
+ have hk0:k=0:=by clear * - bad ha kl ek ev vl ux1 h;omega
+ have hv0:v=0:=by clear * - bad ha kl ev vl ux1 h hk0;omega
+ have hu0:2*uX=r-p-2:=by clear * - bad ha kl vl ux1 h hk0 hv0 ue rp;omega
+ subst k;subst v
+ rcases (show o+2*r=0 ∨ q+2*p=0 by clear * - u1 u2 u3 hq hp;omega) with hu|hu
+ ·clear * - hu par hu0 ue rp;omega
+ ·clear * - hu bad ha h hq hp qo hu0 ue rp;omega
+
+private lemma z80_01_pos {a o k p v r q uX:ℤ}
+  (ha:0≤a) (kl:-2≤k) (ev:v%2=0) (ek:k%2=0) (hp:-3≤p) (ho:0≤o) (hq:0≤q) (rp:(r+p)%2=0)
+  (qo:a-a%2≤2*q) (vl:-4≤v) (h:0≤a+2*r)
+  (u1:min (o+2*r) (q+2*(p-k))≤v-k) (u2:min (v-k) (q+2*(p-k))≤o+2*r) (u3:min (v-k) (o+2*r)≤q+2*(p-k))
+  (v1:min k (2*a+4*r)≤q+(v-k)) (v2:min (q+(v-k)) (2*a+4*r)≤k) (v3:min (q+(v-k)) k≤2*a+4*r)
+  (ue:uX%2=0) (ux1:k+r-p-2≤2*uX):0≤(a-a%2)+2*p+3*v+18+4*uX:=by
+ by_contra! bad
+ have hk0:k=-2:=by clear * - bad ha kl ek ev vl ux1 h;omega
+ have hv0:v=-4:=by clear * - bad ha kl ev vl ux1 h hk0;omega
+ have hu0:2*uX=r-p-4:=by clear * - bad ha kl vl ux1 h hk0 hv0 ue rp;omega
+ subst k;subst v
+ have hq0:q=0:=by clear * - hq h v1 v2 v3;omega
+ have hp3:p=-3:=by clear * - hq0 ha h ho qo hp u1 u2 u3;omega
+ clear * - bad ha h hq0 qo hp3 rp hu0;omega
+
+private lemma z80_10_pos {a o k p v r q uX:ℤ}
+  (ha:0≤a) (k4:4≤k) (p4:4≤p) (ev:v%2=0) (ek:k%2=0) (hq:0≤q) (rp:(r+p)%2=0)
+  (qo:a-a%2≤2*q) (vl:4≤v) (h:0≤a+2*r)
+  (u1:min (o+2*r) (q+2*(p-k))≤v-k) (u2:min (v-k) (q+2*(p-k))≤o+2*r) (u3:min (v-k) (o+2*r)≤q+2*(p-k))
+  (par:(o+v+p-3*r)%4=0) (ue:uX%2=0) (ux1:k+r-p-2≤2*uX):0≤(a-a%2)+2*p+3*v-20+4*uX:=by
+ by_contra! bad
+ have hk0:k=4:=by clear * - bad ha k4 ek ev vl ux1 h;omega
+ have hv0:v=4:=by clear * - bad ha k4 ev vl ux1 h hk0;omega
+ have hu0:2*uX=r-p+2:=by clear * - bad ha k4 vl ux1 h hk0 hv0 ue rp;omega
+ subst k;subst v
+ rcases (show o+2*r=0 ∨ q+2*(p-4)=0 by clear * - u1 u2 u3 hq p4;omega) with hu|hu
+ ·clear * - hu par hu0 ue rp;omega
+ ·clear * - hu bad ha h hq p4 qo hu0 ue rp;omega
+
+private lemma z80_00_neg {a o k p v r q w uX:ℤ}
+  (ha:0≤a) (kl:0≤k) (ev:v%2=0) (kr:2*(-(a+2*r))≤k+4) (ek:k%2=0) (eo:o%2=0) (hp:0≤p) (hv:0≤2*v+a)
+  (ho:0≤o) (hq:0≤q) (eq:q%2=0) (rp:(r+p)%2=0) (fj:2*(-(a+2*r))≤a-a%2) (keep:a≤2*o+2) (qo:a-a%2≤2*q)
+  (vl:0≤v+(-(a+2*r))) (h:a+2*r<0)
+  (u1:min (o+2*r) (q+2*(p-k))≤v-k) (u2:min (v-k) (q+2*(p-k))≤o+2*r) (u3:min (v-k) (o+2*r)≤q+2*(p-k))
+  (v1:min k (2*a+4*r)≤q+(v-k)) (v2:min (q+(v-k)) (2*a+4*r)≤k) (v3:min (q+(v-k)) k≤2*a+4*r)
+  (wl:min (k+o+v) (2*a+2*r+2*p)+3*(r-p)≤2*w) (wm:min (2*w-3*(r-p)) (2*a+2*r+2*p)≤k+o+v)
+  (wu:min (2*w-3*(r-p)) (k+o+v)≤2*a+2*r+2*p) (wd:w%2=0) (par:(o+v+p-3*r)%4=0) (ue:uX%2=0)
+  (ux1:k+r-p-2≤2*uX) (ux2:r+2*v-3*p-2≤2*uX):0≤(a-a%2)+2*p+3*v+4*uX:=by
+ by_contra! bad
+ have eq_v:q+(v-k)=2*a+4*r:=by clear * - kl h v1 v2 v3;omega
+ have hge:v-k≤o+2*r:=by clear * - eq_v keep qo ha ho hq h eo eq;omega
+ rcases (show (v-k=q+2*(p-k) ∧ v-k≤o+2*r) ∨ (v-k=o+2*r ∧ o+2*r≤q+2*(p-k)) by clear * - hge u1 u2 u3;omega) with ⟨eq_u,ule⟩|⟨eq_u,ule⟩
+ ·have hv_eq:v=a+2*r+p:=by clear * - eq_v eq_u;omega
+  have hq_eq:q=k+a+2*r-p:=by clear * - eq_v eq_u;omega
+  rcases (show (2*w-3*(r-p)=2*a+2*r+2*p ∧ 2*a+2*r+2*p≤k+o+v) ∨ (k+o+v=2*a+2*r+2*p ∧ 2*a+2*r+2*p≤2*w-3*(r-p)) ∨ (2*w-3*(r-p)=k+o+v ∧ k+o+v≤2*a+2*r+2*p) by clear * - wl wm wu;omega) with ⟨hww,hle⟩|⟨hww,hle⟩|⟨hww,hle⟩
+  ·clear * - bad ha kl ev kr ek eo hp hv ho hq eq rp fj keep qo vl h hv_eq hq_eq ule hww hle wd par ue ux1 ux2;lia
+  ·clear * - bad ha kl ev kr ek eo hp hv ho hq eq rp fj keep qo vl h hv_eq hq_eq ule hww hle wd par ue ux1 ux2;omega
+  ·clear * - bad ha kl ev kr ek eo hp hv ho hq eq rp fj keep qo vl h hv_eq hq_eq ule hww hle wd par ue ux1 ux2;omega
+ ·clear * - bad eq_v eq_u ule keep qo ha ho hq h eo eq vl hp kl hv fj ev rp ek ue ux1 ux2 wl wm wu wd par;omega
+
+private lemma z80_01_neg {a o k p v r q w uX:ℤ}
+  (ha:0≤a) (kl:-2≤k) (ev:v%2=0) (kr:2*(-(a+2*r))≤k+4) (ek:k%2=0) (eo:o%2=0) (hp:-3≤p) (hv:0≤2*v+8+a)
+  (ho:0≤o) (hq:0≤q) (eq:q%2=0) (rp:(r+p)%2=0) (fj:2*(-(a+2*r))≤a-a%2+2) (keep:a≤2*o+2) (qo:a-a%2≤2*q)
+  (p1:-3≤v+(-(a+2*r))) (h:a+2*r<0)
+  (u1:min (o+2*r) (q+2*(p-k))≤v-k) (u2:min (v-k) (q+2*(p-k))≤o+2*r) (u3:min (v-k) (o+2*r)≤q+2*(p-k))
+  (v1:min k (2*a+4*r)≤q+(v-k)) (v2:min (q+(v-k)) (2*a+4*r)≤k) (v3:min (q+(v-k)) k≤2*a+4*r)
+  (wl:min (k+o+v) (2*a+2*r+2*p)+3*(r-p)≤2*w) (wm:min (2*w-3*(r-p)) (2*a+2*r+2*p)≤k+o+v)
+  (wu:min (2*w-3*(r-p)) (k+o+v)≤2*a+2*r+2*p) (wd:w%2=0) (par:(o+v+p-3*r)%4=0) (ue:uX%2=0)
+  (ux1:k+r-p-2≤2*uX) (ux2:r+2*v-3*p-2≤2*uX):0≤(a-a%2)+2*p+3*v+18+4*uX:=by
+ by_contra! bad
+ have hvv:v-(a+2*r)=-3:=by clear * - bad ha kl ev kr ek fj p1 ux1 h;omega
+ have hu0:2*uX=k+r-p-2:=by clear * - bad ha kl ev kr ek fj p1 ux1 h hvv ue rp;omega
+ have ha_odd:a%2=1:=by clear * - hvv ev;omega
+ rcases (show 2*a+4*r<k ∨ (k=-2 ∧ a+2*r=-1) by clear * - kl kr h ek;omega) with hlt|⟨hk2,har1⟩
+ ·have eq_v:q+(v-k)=2*a+4*r:=by clear * - hlt v1 v2 v3;omega
+  have hge:v-k≤o+2*r:=by clear * - eq_v keep qo ha ho hq h ha_odd eo eq;omega
+  rcases (show (v-k=q+2*(p-k) ∧ v-k≤o+2*r) ∨ (v-k=o+2*r ∧ o+2*r≤q+2*(p-k)) by clear * - hge u1 u2 u3;omega) with ⟨eq_u,ule⟩|⟨eq_u,ule⟩
+  ·have hp3:p=-3:=by clear * - eq_v eq_u hvv;omega
+   rcases (show (2*w-3*(r-p)=2*a+2*r+2*p ∧ 2*a+2*r+2*p≤k+o+v) ∨ (k+o+v=2*a+2*r+2*p ∧ 2*a+2*r+2*p≤2*w-3*(r-p)) ∨ (2*w-3*(r-p)=k+o+v ∧ k+o+v≤2*a+2*r+2*p) by clear * - wl wm wu;omega) with ⟨hww,hle⟩|⟨hww,hle⟩|⟨hww,hle⟩
+   ·clear * - bad ha kl ev kr ek eo hp3 hv ho hq eq rp fj keep qo h hvv hu0 ha_odd eq_v eq_u ule hww hle wd par ue ux2;omega
+   ·clear * - bad ha kl ev kr ek eo hp3 hv ho hq eq rp fj keep qo h hvv hu0 ha_odd eq_v eq_u ule hww hle wd par ue ux2;omega
+   ·clear * - bad ha kl ev kr ek eo hp3 hv ho hq eq rp fj keep qo h hvv hu0 ha_odd eq_v eq_u ule hww hle wd par ue ux2;omega
+  ·clear * - bad ha kl ev kr ek eo hp hv ho hq eq rp fj keep qo h hvv hu0 ha_odd eq_v eq_u ule wl wm wu wd par ue ux2;omega
+ ·subst k
+  have hv4:v=-4:=by clear * - hvv har1;omega
+  subst v
+  rcases (show o+2*r=-2 ∨ q+2*p+4=-2 ∨ (o+2*r=q+2*p+4 ∧ q+2*p+4≤-2) by clear * - u1 u2 u3;omega) with hu|hu|⟨hu,hle⟩
+  ·clear * - bad ha hp hv ho hq eo eq rp fj keep qo har1 ha_odd hu0 ux2 hu par ue;omega
+  ·clear * - bad ha hp hv ho hq eo eq rp fj keep qo har1 ha_odd hu0 ux2 hu wl wm wu wd par ue;omega
+  ·clear * - bad ha hp hv ho hq eo eq rp fj keep qo har1 ha_odd hu0 ux2 hu hle wl wm wu wd par ue;omega
+
+private lemma z80_10_neg {a o k p v r q w uX:ℤ}
+  (ha:0≤a) (k4:4≤k) (p4:4≤p) (ev:v%2=0) (kr:2*(-(a+2*r))≤k+4) (ek:k%2=0) (eo:o%2=0) (hv:8≤2*v+a)
+  (ho:0≤o) (hq:0≤q) (eq:q%2=0) (rp:(r+p)%2=0) (fj:2*(-(a+2*r))≤a-a%2) (keep:a≤2*o+2) (qo:a-a%2≤2*q)
+  (vl:4≤v+(-(a+2*r))) (h:a+2*r<0)
+  (u1:min (o+2*r) (q+2*(p-k))≤v-k) (u2:min (v-k) (q+2*(p-k))≤o+2*r) (u3:min (v-k) (o+2*r)≤q+2*(p-k))
+  (v1:min k (2*a+4*r)≤q+(v-k)) (v2:min (q+(v-k)) (2*a+4*r)≤k) (v3:min (q+(v-k)) k≤2*a+4*r)
+  (wl:min (k+o+v) (2*a+2*r+2*p)+3*(r-p)≤2*w) (wm:min (2*w-3*(r-p)) (2*a+2*r+2*p)≤k+o+v)
+  (wu:min (2*w-3*(r-p)) (k+o+v)≤2*a+2*r+2*p) (wd:w%2=0) (par:(o+v+p-3*r)%4=0) (ue:uX%2=0)
+  (ux1:k+r-p-2≤2*uX) (ux2:r+2*v-3*p-2≤2*uX):0≤(a-a%2)+2*p+3*v-20+4*uX:=by
+ by_contra! bad
+ have eq_v:q+(v-k)=2*a+4*r:=by clear * - k4 h v1 v2 v3;omega
+ have hge:v-k≤o+2*r:=by clear * - eq_v keep qo ha ho hq h eo eq;omega
+ rcases (show (v-k=q+2*(p-k) ∧ v-k≤o+2*r) ∨ (v-k=o+2*r ∧ o+2*r≤q+2*(p-k)) by clear * - hge u1 u2 u3;omega) with ⟨eq_u,ule⟩|⟨eq_u,ule⟩
+ ·have hv_eq:v=a+2*r+p:=by clear * - eq_v eq_u;omega
+  have hq_eq:q=k+a+2*r-p:=by clear * - eq_v eq_u;omega
+  rcases (show (2*w-3*(r-p)=2*a+2*r+2*p ∧ 2*a+2*r+2*p≤k+o+v) ∨ (k+o+v=2*a+2*r+2*p ∧ 2*a+2*r+2*p≤2*w-3*(r-p)) ∨ (2*w-3*(r-p)=k+o+v ∧ k+o+v≤2*a+2*r+2*p) by clear * - wl wm wu;omega) with ⟨hww,hle⟩|⟨hww,hle⟩|⟨hww,hle⟩
+  ·clear * - bad ha k4 p4 ev kr ek eo hv ho hq eq rp fj keep qo vl h hv_eq hq_eq ule hww hle wd par ue ux1 ux2;lia
+  ·clear * - bad ha k4 p4 ev kr ek eo hv ho hq eq rp fj keep qo vl h hv_eq hq_eq ule hww hle wd par ue ux1 ux2;omega
+  ·clear * - bad ha k4 p4 ev kr ek eo hv ho hq eq rp fj keep qo vl h hv_eq hq_eq ule hww hle wd par ue ux1 ux2;omega
+ ·clear * - bad eq_v eq_u ule keep qo ha ho hq h eo eq vl p4 k4 hv fj ev rp ek ue ux1 ux2 wl wm wu wd par;omega
+
+private theorem zArith80 {a o k p v r l j q w uX:ℤ}
+  (ha:0≤a) (kl:-2*l≤k) (ev:v%2=0) (kr:2*max 0 (-(a+2*r))≤k+4) (lo:l=0∨l=1) (ek:k%2=0) (eo:o%2=0)
+  (hp:4*j-3*l≤p) (hv:8*j≤2*v+8*l+a) (jj:j=0∨j=1) (lj:l=0∨j=0) (ho:0≤o) (hq:0≤q) (eq:q%2=0) (rp:(r+p)%2=0)
+  (fj:2*max 0 (-(a+2*r))≤a-a%2+2*l) (keep:a≤2*o+2) (qo:a-a%2≤2*q)
+  (vl:4*j-4*l≤v+max 0 (-(a+2*r))) (pol:l=1→0<max 0 (-(a+2*r))→-3≤v+max 0 (-(a+2*r)))
+  (kj:j=1→4≤k∧4≤p)
+  (u1:min (o+2*r) (q+2*(p-k))≤v-k) (u2:min (v-k) (q+2*(p-k))≤o+2*r) (u3:min (v-k) (o+2*r)≤q+2*(p-k))
+  (v1:min k (2*a+4*r)≤q+(v-k)) (v2:min (q+(v-k)) (2*a+4*r)≤k) (v3:min (q+(v-k)) k≤2*a+4*r)
+  (wl:min (k+o+v) (2*a+2*r+2*p)+3*(r-p)≤2*w) (wm:min (2*w-3*(r-p)) (2*a+2*r+2*p)≤k+o+v)
+  (wu:min (2*w-3*(r-p)) (k+o+v)≤2*a+2*r+2*p) (wd:w%2=0) (par:(o+v+p-3*r)%4=0) (ue:uX%2=0)
+  (ux1:k+r-p-2≤2*uX) (ux2:r+2*v-3*p-2≤2*uX):0≤(a-a%2)+2*p+3*v+18*l-20*j+4*uX:=by
+ rcases jj with rfl|rfl
+ ·rcases lo with rfl|rfl
+  ·by_cases h:a+2*r<0
+   ·rw[max_eq_right (by omega)] at kr fj vl
+    simpa using z80_00_neg ha (by omega) ev kr ek eo (by omega) (by omega) ho hq eq rp (by simpa using fj) keep qo (by simpa using vl) h u1 u2 u3 v1 v2 v3 wl wm wu wd par ue ux1 ux2
+   ·rw[max_eq_left (by omega)] at vl
+    simpa using z80_00_pos ha (by omega) ev ek (by omega) hq rp qo (by omega) (by omega) u1 u2 u3 par ue ux1
+  ·by_cases h:a+2*r<0
+   ·rw[max_eq_right (by omega)] at kr fj vl pol
+    simpa using z80_01_neg ha (by omega) ev kr ek eo (by omega) (by omega) ho hq eq rp (by simpa using fj) keep qo (pol rfl (by omega)) h u1 u2 u3 v1 v2 v3 wl wm wu wd par ue ux1 ux2
+   ·rw[max_eq_left (by omega)] at vl
+    simpa using z80_01_pos ha (by omega) ev ek (by omega) ho hq rp qo (by omega) (by omega) u1 u2 u3 v1 v2 v3 ue ux1
+ ·have l0:l=0:=by clear * - lj;omega
+  subst l
+  obtain ⟨k4,p4⟩:=kj rfl
+  by_cases h:a+2*r<0
+  ·rw[max_eq_right (by omega)] at kr fj vl
+   simpa using z80_10_neg ha k4 p4 ev kr ek eo (by omega) ho hq eq rp (by simpa using fj) keep qo (by simpa using vl) h u1 u2 u3 v1 v2 v3 wl wm wu wd par ue ux1 ux2
+  ·rw[max_eq_left (by omega)] at vl
+   simpa using z80_10_pos ha k4 p4 ev ek hq rp qo (by omega) (by omega) u1 u2 u3 par ue ux1
 
 def ExtraZ77 (a o k p v r l i j z t:ℤ):Prop:=
  let x:=a-z+8*p-4*r+20*l-16*j
  2*v=k+2*p ∨
- 0≤7*(a-z)+6*p+8*v+4*r+54*l-16*i-16*j ∨
- (0≤x+2*(a+r-o) ∧ ZPrice79 a o p v r l j t) ∨ 0≤x+t-o ∨ 0≤x+3*v-4*p-o ∨ 0≤x+8
+ (0≤7*(a-z)+6*p+8*v+4*r+54*l-16*i-16*j ∧ 0≤a-z-4*p+7*v+2*r+18*l-20*j) ∨
+ (0≤x+2*(a+r-o) ∧ ZPrice79 a o k p v r l j t) ∨ 0≤x+t-o ∨ 0≤x+3*v-4*p-o ∨ 0≤x+8
 
-set_option maxHeartbeats 2600000 in
+set_option maxHeartbeats 4000000 in
 private theorem zJoin77 (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2)) (cap:∀i,D.k i≤3)
     (sites:∀x:L,Site d x (uem D x) (ucY D x))
     (credits:∀x:L,uk3 D x=0 ∨ uk3 D x=1 ∧
@@ -2642,34 +2594,116 @@ private theorem zJoin77 (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2)) (cap:∀i,D.
      ufz (mul_ne_zero d.rn (pow_ne_zero 2 d.vn)) (pow_ne_zero 3 d.pn),
      uc8 d.rn (pow_ne_zero 2 d.vn),udA d.vn,udA d.pn] at j
   clear * - j;omega
+ by_cases ne:2*spatialDegree d.V=spatialDegree d.k+2*spatialDegree d.P
+ ·exact .inl ne
  right
  by_cases wd:rationalDerivative W=0
  ·left
-  have sl:=d.abSum77 D ad cap d.a d.an 7 0 0 6 8 4 54 (-16) (-16) (-7) 0 (fun x=>by
-   have ss:=sites x
-   have jj:=credits x
-   have lj:=disjoint75 D x
-   have j0:0≤uk3 D x:=by clear * - jj;omega
-   have hv:uem D x+8*uk3 D x≤2*atX x d.V+8*ucY D x+atX x d.a:=by
-    have hv:=ss.hv;have fj:=ss.fj;have ll:=ss.lo;have il:=ss.sub;clear * - hv fj ll il jj lj;omega
-   have kl:-2≤atX x d.k:=by
-    have ll:=ss.lo
-    have u:=ss.hk
-    clear * - ll u;omega
-   have rp:(atX x d.R+atX x d.P)%2=0:=by
-    rw[←zln x d.rn d.pn]
-    exact even70 x (mul_ne_zero d.rn d.pn) fr
-   have vl:4*uk3 D x-4*ucY D x≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)):=by
-    have v0:=ss.v0;have ll:=ss.lo;clear * - v0 ll jj;omega
-   obtain ⟨⟨u1,u2,u3⟩,⟨v1,v2,v3⟩⟩:=d.squareOrderBounds x
-   obtain ⟨wl,_,wu⟩:=zOrder77 d x wn hw
-   have row:=zArith78 ss.ha ss.ht ss.hk ss.ev ss.lo ss.one ss.sub j0 hv ss.fj ss.reg
-    (extra x).2.1 ss.ho (even70 x d.onz d.od) ss.qord u1 u3 v1 v2 v3
-    ss.ek rp ss.hq ss.keep71 (extra x).1.1 (extra x).2.2 lj vl u2 wl wu
-    (even70 x wn wd) (zParity78 d cc oo eq hd wn wd fr hw x)
-    (zCorner77 d x ss.ho kl dn an cn on hn wn cc oo eq hd wd hw)
-   clear * - row;omega) (by decide)
-  linarith only [sl]
+  refine ⟨?_,?_⟩
+  ·have sl:=d.abSum77 D ad cap d.a d.an 7 0 0 6 8 4 54 (-16) (-16) (-7) 0 (fun x=>by
+    have ss:=sites x
+    have jj:=credits x
+    have lj:=disjoint75 D x
+    have j0:0≤uk3 D x:=by clear * - jj;omega
+    have hv:uem D x+8*uk3 D x≤2*atX x d.V+8*ucY D x+atX x d.a:=by
+     have hv:=ss.hv;have fj:=ss.fj;have ll:=ss.lo;have il:=ss.sub;clear * - hv fj ll il jj lj;omega
+    have kl:-2≤atX x d.k:=by
+     have ll:=ss.lo;have u:=ss.hk;clear * - ll u;omega
+    have rp:(atX x d.R+atX x d.P)%2=0:=by
+     rw[←zln x d.rn d.pn];exact even70 x (mul_ne_zero d.rn d.pn) fr
+    have vl:4*uk3 D x-4*ucY D x≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)):=by
+     have v0:=ss.v0;have ll:=ss.lo;clear * - v0 ll jj;omega
+    obtain ⟨⟨u1,u2,u3⟩,⟨v1,v2,v3⟩⟩:=d.squareOrderBounds x
+    obtain ⟨wl,_,wu⟩:=zOrder77 d x wn hw
+    have row:=zArith78 ss.ha ss.ht ss.hk ss.ev ss.lo ss.one ss.sub j0 hv ss.fj ss.reg
+     (extra x).2.1 ss.ho (even70 x d.onz d.od) ss.qord u1 u3 v1 v2 v3
+     ss.ek rp ss.hq ss.keep71 (extra x).1.1 (extra x).2.2 lj vl u2 wl wu
+     (even70 x wn wd) (zParity78 d cc oo eq hd wn wd fr hw x)
+     (zCorner77 d x ss.ho kl dn an cn on hn wn cc oo eq hd wd hw)
+    clear * - row;omega) (by decide)
+   linarith only [sl]
+  ·obtain ⟨R₀,hr0⟩:=(uh9 (d.R*d.P)).mp fr
+   have r0n:R₀≠0:=fun z=>mul_ne_zero d.rn d.pn (by rw[hr0,z,zero_pow (by decide)])
+   let L₀:=R₀*d.V/d.P^2
+   have l0n:L₀≠0:=div_ne_zero (mul_ne_zero r0n d.vn) (pow_ne_zero 2 d.pn)
+   have hl0:L₀^2=d.R*d.V^2/d.P^3:=by
+    unfold L₀;rw[div_pow,mul_pow,←hr0];field_simp [d.pn]
+   let X₀:=W+L₀
+   have hx0:X₀^2=d.k*d.R/d.P:=by
+    unfold X₀;rw[add_pow_char _ _ 2,hw',hl0,add_assoc,CharTwo.add_self_eq_zero,add_zero]
+   have x0n:X₀≠0:=fun z=>div_ne_zero (mul_ne_zero d.kn d.rn) d.pn (by rw[←hx0,z,zero_pow (by decide)])
+   have vd:rationalDerivative d.V=0:=by
+    rw[V,d.rel,ugO,kd,ufR,ugO,ugO d.Q,d.od,qd,uhJ,uhJ];ring
+   have dlx:rationalDerivative X₀=rationalDerivative L₀:=by
+    unfold X₀;rw[ufR,wd,zero_add]
+   have dl:rationalDerivative L₀≠0:=by
+    intro dl0
+    have hL:rationalDerivative L₀=rationalDerivative R₀*(d.V/d.P^2):=by
+     unfold L₀;rw[show R₀*d.V/d.P^2=R₀*(d.V/d.P^2) by ring,ugO,uv7 _ _ (pow_ne_zero 2 d.pn),vd,uhJ];ring
+    rw[dl0] at hL
+    have dr0:rationalDerivative R₀=0:=(mul_eq_zero.mp hL.symm).resolve_right (div_ne_zero d.vn (pow_ne_zero 2 d.pn))
+    obtain ⟨Y₀,yy,yd,_⟩:=ext79
+    have zid:=d.zIdentity78 cc oo eq hw
+    let Z₀:=H*(d.R/d.P)+d.o*d.V^2/d.P^2
+    have sqeq:(W*Y₀*R₀)^2=(d.R^2*Z₀)^2:=by
+     rw[mul_pow,mul_pow,yy,←hr0,mul_pow]
+     change W^2*(d.o*d.V)*(d.R*d.P)=(d.R^2)^2*Z₀^2
+     have hmul:=congrArg (·*d.R) zid
+     change (W^2*d.o*d.V*d.P)*d.R=(d.R^3*Z₀^2)*d.R at hmul
+     linear_combination hmul
+    have prod_eq:W*Y₀*R₀=d.R^2*Z₀:=by
+     have h0:(W*Y₀*R₀+d.R^2*Z₀)^2=0:=by rw[add_pow_char _ _ 2,sqeq,CharTwo.add_self_eq_zero]
+     have h1:W*Y₀*R₀+d.R^2*Z₀=0:=by by_contra hne;exact pow_ne_zero 2 hne h0
+     exact add_right_cancel (h1.trans (CharTwo.add_self_eq_zero _).symm)
+    have dz0:rationalDerivative Z₀=0:=by
+     unfold Z₀;have hq:rationalDerivative (d.R/d.P)=0:=by rw[uv7 _ _ d.pn,←ugO,fr,zero_div]
+     rw[ufR,ugO,hd,hq,uv7 _ _ (pow_ne_zero 2 d.pn),ugO,d.od,uhJ,uhJ];ring
+    have dp0:rationalDerivative (W*Y₀*R₀)=0:=by rw[prod_eq,ugO,uhJ,dz0];ring
+    have dpl:rationalDerivative (W*Y₀*R₀)=W*R₀*rationalDerivative Y₀:=by rw[ugO,ugO W,wd,dr0];ring
+    rw[dpl] at dp0
+    exact yd ((mul_eq_zero.mp dp0).resolve_left (mul_ne_zero wn r0n))
+   have dx0:rationalDerivative X₀≠0:=by rw[dlx];exact dl
+   have sl2:=d.abSum77 D ad cap _ dl 1 0 0 2 3 0 18 0 (-20) (-1) 4 (fun x=>by
+    have ss:=sites x
+    have jj:=credits x
+    have lj:=disjoint75 D x
+    have hp:4*uk3 D x-3*ucY D x≤atX x d.P:=by have ht:=ss.ht;clear * - ht jj;omega
+    have hv:8*uk3 D x≤2*atX x d.V+8*ucY D x+atX x d.a:=by
+     have hv:=ss.hv;have fj:=ss.fj;have ll:=ss.lo;have one:=ss.one;clear * - hv fj ll one jj lj;omega
+    have j01:uk3 D x=0 ∨ uk3 D x=1:=jj.imp_right And.left
+    have kj:uk3 D x=1 → 4≤atX x d.k ∧ 4≤atX x d.P:=by
+     intro hj;rcases jj with h0|⟨_,hk1,hp1,_⟩
+     ·omega
+     ·have l0:ucY D x=0:=by clear * - lj hj;omega
+      rw[l0] at hk1 hp1;exact ⟨by omega,by omega⟩
+    have rp:(atX x d.R+atX x d.P)%2=0:=by rw[←zln x d.rn d.pn];exact even70 x (mul_ne_zero d.rn d.pn) fr
+    have vl:4*uk3 D x-4*ucY D x≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)):=by
+     have v0:=ss.v0;have ll:=ss.lo;clear * - v0 ll jj;omega
+    obtain ⟨⟨u1,u2,u3⟩,⟨v1,v2,v3⟩⟩:=d.squareOrderBounds x
+    obtain ⟨wl,wm,wu⟩:=zOrder77 d x wn hw
+    have ue:atX x (rationalDerivative L₀)%2=0:=even70 x dl (uhJ (rationalOdd L₀))
+    have ux1:atX x d.k+atX x d.R-atX x d.P-2≤2*atX x (rationalDerivative L₀):=by
+     have h1:=zls x x0n dx0;rw[dlx] at h1
+     have h2:=congrArg (atX x) hx0
+     rw[zlp x x0n,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn] at h2
+     norm_num only [Nat.cast_ofNat] at h2;omega
+    have ux2:atX x d.R+2*atX x d.V-3*atX x d.P-2≤2*atX x (rationalDerivative L₀):=by
+     have h1:=zls x l0n dl
+     have h2:=congrArg (atX x) hl0
+     rw[zlp x l0n,zlq x (mul_ne_zero d.rn (pow_ne_zero 2 d.vn)) (pow_ne_zero 3 d.pn),
+        zln x d.rn (pow_ne_zero 2 d.vn),zlp x d.vn,zlp x d.pn] at h2
+     norm_num only [Nat.cast_ofNat] at h2;omega
+    have row:=zArith80 ss.ha ss.hk ss.ev (extra x).1.1 ss.lo ss.ek (even70 x d.onz d.od)
+     hp hv j01 lj ss.ho ss.hq (even70 x d.qn qd) rp ss.fj ss.keep71 ss.qord vl (extra x).2.2 kj
+     u1 u2 u3 v1 v2 v3 wl wm wu (even70 x wn wd) (zParity78 d cc oo eq hd wn wd fr hw x) ue ux1 ux2
+    clear * - row;linarith only [row]) (by decide)
+   have degL:2*spatialDegree (rationalDerivative L₀)≤spatialDegree d.R+2*spatialDegree d.V-3*spatialDegree d.P:=by
+    have u:=ujh L₀ dl
+    have hdeg:=congrArg spatialDegree hl0
+    rw[udA l0n,ufz (mul_ne_zero d.rn (pow_ne_zero 2 d.vn)) (pow_ne_zero 3 d.pn),
+       uc8 d.rn (pow_ne_zero 2 d.vn),udA d.vn,udA d.pn] at hdeg
+    norm_num only [Nat.cast_ofNat] at hdeg;omega
+   linarith only [sl2,degL]
  right
  have sl:=d.abSum77 D ad cap _ wd 1 0 0 8 0 (-4) 20 0 (-16) (-1) 4 (fun x=>by
   have ss:=sites x
@@ -2689,7 +2723,7 @@ private theorem zJoin77 (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2)) (cap:∀i,D.
  have lim:=zTop77 d bg bn cn on hn cc oo eq hd nc hw wd
  rcases lim with lim|lim|lim|lim
  ·left
-  exact ⟨by linarith only [lim,sl],zPrice79 d D ad cap sites credits extra po qd fr bg bn bt dn an cn on hn wn cc oo eq hw hd wd nc lim ext79⟩
+  exact ⟨by linarith only [lim,sl],zPrice79 d D ad cap sites credits extra po qd fr bg bn bt dn an cn on hn wn cc oo eq hw hd wd nc lim ext79 hw' ne⟩
  ·right;left;linarith only [lim,sl,bt]
  ·right;right;left;linarith only [lim,sl]
  ·right;right;right;linarith only [lim,sl]
@@ -3379,10 +3413,55 @@ private theorem contactHBSite79 (d:Data) (x:L) {i l j:ℤ} (s:Site d x i l) (dj:
  exact liveHB79 s.ha s.hk s.ek s.ev ll1 ii s.sub jj hp hv fv rp s.ho ex.1.2 po u2 u3 v3
   (even70 x d.onz d.od) hh ce co lj bb df
 
+def CloserPay80 (a o k p v r l i j z T t ε:ℤ):Prop:=
+ 0≤4*(-o+6*p-2*r+26*l-8*i-4*j+2*(a+2*p-r))+(t+4*ε-a-2097156-4*T) ∨
+ 0≤8*(2*p-r+5*l-131072)+(t+4*ε-a-2097156-4*T) ∨
+ 0≤16*(4*p-3*r+11*l-2*i-7*j)+3*(t+4*ε-a-2097156-4*T)+2*(o+3*v+3*r-5*p)+8*131072
+
+def GL80 (a o k p v r l i j z T t ε:ℤ):Prop:=
+ let g:=2*(k+r-p)
+ let u:=t+4*ε-a-2097156-4*T
+ let f:=4*(o+3*v+3*r-5*p)
+ let d:=2*(o+3*v+3*r-5*p)
+ let s:=4*(r+2*v-3*p)
+ let c:=8*(14*p-v-10*r+28*l-25*j)+6*u
+ 0≤c+(d+u+f) ∨ 0≤c+(g+2*u) ∨ 0≤c+(g+s+2*d) ∨
+ 0≤8*(-a+z+9*p-8*r+19*l-17*j)+2*u+4*g+2*(g+s-f) ∨
+ 0≤8*(-a+z+9*p+v-9*r+22*l-20*j)+u+4*g+2*(g+u-f)
+def QPrice80 (a o k p v r l i j z T t ε:ℤ):Prop:=
+ let y:=t+4*ε-a-2097156-4*T
+ let f:=o+3*v+3*r-5*p
+ let b:=o+v+3*p-5*r
+ let s:=r+2*v-3*p
+ let c:=8*(2*o+30*p-2*v-25*r+41*l-34*j)+9*y-16*b+6*f+8*s
+ 0≤4*(2*a+2*o+10*p+4*v-12*r+18*l-17*j-2*z)+y-8*b+f-4*131072+2*s ∨
+ 0≤c+8*131072+4*s ∨ 0≤c-8*131072+y+4*f ∨
+ (32*131072+4*s≤3*y ∨ 0≤3*(3*p-2*r+7*l-5*j)+2*131072+s) ∨
+ 0≤4*(o+17*p-2*v-13*r+26*l-4*i-19*j)+3*y-4*b-4*131072+2*s+3*f ∨
+ 0≤8*(a+4*o+29*p+v-29*r+38*l-8*i-27*j-z-131072-4*b+2*s)+5*y+6*f ∨
+ 0≤4*(a+4*o+29*p+v-29*r+38*l-8*i-27*j-z+131072-4*b)+2*y+10*s+f ∨
+ 0≤8*(-4*a+10*o+107*p-11*v-100*r+145*l-48*i-71*j+4*z+3*131072-10*b+4*s)+27*y+26*f ∨
+ 0≤8*(-a+2*o+18*p+v-20*r+26*l-4*i-16*j+z+4*131072-2*b)+3*y+4*s
+def CloserGuard80 (a o k p v r l i j z T t ε:ℤ) (last:Prop):Prop:=
+ k+r-p=524288 → o+3*v+3*r-5*p<524288 →
+ r+2*v-3*p≤o+3*v+3*r-5*p → 31≤4*(o+3*v+3*r-5*p) →
+ t+4*ε-a-2097156-4*T≤4*(o+3*v+3*r-5*p) →
+ 4*(r+2*v-3*p)≤t+4*ε-a-2097156-4*T → 127≤t+4*ε-a-2097156-4*T →
+ CloserPay80 a o k p v r l i j z T t ε ∨ GL80 a o k p v r l i j z T t ε ∨ last
+def More80 (a o k p v r l i j z T t ε:ℤ):Prop:=
+ let y:=t+4*ε-a-2097156-4*T
+ let f:=o+3*v+3*r-5*p
+ let b:=o+v+3*p-5*r
+ let s:=r+2*v-3*p
+ 0≤8*(-a+16*p+v-14*r+42*l-4*i-26*j+z)+5*y+2*f+40*131072 ∨
+ 0≤8*(11*p-v-8*r+21*l-17*j)+5*y+4*f+4*131072 ∨
+ 0≤4*(-3*a-2*o+47*p-8*v-31*r+96*l-2*i-74*j+3*z)+12*y+40*131072+8*b+f+4*s ∨
+ 0≤4*(-a+o+26*p-5*v-20*r+38*l-8*i-20*j+z)+4*y-4*131072-4*b+7*f+2*s
 def HBPrice79 (a o k p v r l i j z T t ε:ℤ):Prop:=
  8*(o+v-3*r-7*l+8*j)≤(t+4*ε-a-2097156-4*T)+4*(o+v+3*p-5*r)+8*(a+2*p-r)-4*(k+r-p) ∨
  2*(o+v-3*r-7*l+8*j)≤2*(o+2*v-r-p)+(4*p+t+o-4*r)-(k+r-p) ∨
- 0≤4*(-a-o+5*p-3*r+24*l-4*i-11*j+z)+(t+4*ε-a-2097156-4*T)+8*(a+2*p-r)
+ 0≤4*(-a-o+5*p-3*r+24*l-4*i-11*j+z)+(t+4*ε-a-2097156-4*T)+8*(a+2*p-r) ∧
+ CloserGuard80 a o k p v r l i j z T t ε (More80 a o k p v r l i j z T t ε ∨ QPrice80 a o k p v r l i j z T t ε)
 
 def ExtraE78 (a o k p v r l i j z T t ε:ℤ):Prop:=
  2*v=k+2*p ∨
@@ -3458,22 +3537,6 @@ private theorem contactHBLimit79 (d:Data) {C O H W B:E}
  clear * - dl bo oe ce nc
  omega
 
-private theorem contactDeg78 (d:Data) {W:E}
-    (hw:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3) (wn:W≠0)
-    (ne:2*spatialDegree d.V≠spatialDegree d.k+2*spatialDegree d.P) :
-    spatialDegree d.k+spatialDegree d.R-spatialDegree d.P≤2*spatialDegree W:=by
- have a:=mul_ne_zero d.kn d.rn
- have b:=mul_ne_zero d.rn (pow_ne_zero 2 d.vn)
- have c:=pow_ne_zero 3 d.pn
- have h₁:=ukm (show W^2+d.R*d.V^2/d.P^3≠0 by
-   rw[hw,add_assoc,CharTwo.add_self_eq_zero,add_zero];exact div_ne_zero a d.pn)
- have h₂:=ukm (show W^2+d.k*d.R/d.P≠0 by
-   rw[hw,add_comm (d.k*d.R/d.P),add_assoc,CharTwo.add_self_eq_zero,add_zero];exact div_ne_zero b c)
- rw[hw,add_assoc,CharTwo.add_self_eq_zero,add_zero,←hw] at h₁
- rw[hw,add_comm (d.k*d.R/d.P),add_assoc,CharTwo.add_self_eq_zero,add_zero,add_comm (d.R*d.V^2/d.P^3),←hw] at h₂
- rw[udA wn,ufz a d.pn,uc8 d.kn d.rn,ufz b c,uc8 d.rn (pow_ne_zero 2 d.vn),udA d.vn,udA d.pn] at h₁ h₂
- clear * - h₁ h₂ ne;omega
-
 private theorem w1eq78 {a o k p v r l i j u:ℤ}
    (h:0≤a+2*p+v-r+9*l-5*j-a%2+u):
    0≤1*a+0*o+0*k+2*p+1*v+(-1)*r+9*l+0*i+(-5)*j+(-1)*(a%2)+1*u:=by omega
@@ -3486,6 +3549,2739 @@ private theorem w1out78 {a o k p v r l i j z u:ℤ}
 private theorem w2out78 {a o k p v r l i j z u:ℤ}
    (h:0≤1*a+0*o+0*k+4*p+0*v+(-2)*r+10*l+0*i+(-1)*j+(-1)*z+2*u) (b:2*u≤r+2*v-3*p):
    0≤a+4*p-2*r+10*l-j-z+(r+2*v-3*p):=by omega
+
+private theorem fourMax80 {a b c d:E} (hn:a+b+c+d≠0) (ha:a≠0) (hb:b≠0) :
+ spatialDegree (a+b+c+d)≤max (max (spatialDegree a) (spatialDegree b)) (max (spatialDegree c) (spatialDegree d)):=by
+ rw [add_assoc (a+b)] at hn ⊢
+ by_cases r:a+b=0
+ ·rw[r,zero_add] at hn ⊢
+  exact (ukm hn).trans (le_max_right _ _)
+ by_cases s:c+d=0
+ ·rw[s,add_zero]
+  exact (ukm r).trans (le_max_left _ _)
+ exact (ukm hn).trans (max_le_max (ukm r) (ukm s))
+
+private theorem gUpper80 (d:Data) {N w L0 F g:E}
+    (norm:N/d.a=(planeMap Ndom)^3*d.R^4+(planeMap Ndom)^4*d.T^4)
+    (nn:N≠0) (ws:w^2=d.R/d.T) (ln:L0≠0) (fn:F≠0) (gg:g^2=w+L0+F) (gd:rationalDerivative g≠0) :
+    16*spatialDegree (rationalDerivative g) ≤
+    max (max (spatialDegree N-spatialDegree d.a-6291456-4*spatialDegree d.T) 31)
+      (max (8*spatialDegree L0) (8*spatialDegree F)):=by
+ obtain ⟨l,j,lp,ls,_,de⟩:=usP 5 (by decide)
+ change l.natDegree<32 at ls
+ change Ndom=l+j^32 at de
+ have low:planeMap l≠0:=nz _ (fun z=>by rw[z,natDegree_zero] at lp;omega)
+ let M:=planeMap Ndom
+ have mn:M≠0:=Mn
+ have ds:spatialDegree M=2097152:=by unfold M;rw[spatialDegree_algebraMap,udu];rfl
+ have form:N/d.a=M^3*((w^8+M)*d.T^4):=by
+  rw[norm,show 8=2*4 by rfl,pow_mul,ws,div_pow,add_mul,div_mul_cancel₀ _ (pow_ne_zero 4 d.tn)]
+  unfold M;ring
+ have wn:w^8+M≠0:=by intro z;exact div_ne_zero nn d.an (by rw[form,z,zero_mul,mul_zero])
+ have dw:=congrArg spatialDegree form
+ rw[ufz nn d.an,uc8 (pow_ne_zero _ mn) (mul_ne_zero wn (pow_ne_zero _ d.tn)),udA mn,ds,
+   uc8 wn (pow_ne_zero _ d.tn),udA d.tn] at dw
+ let h:=g+(planeMap j)^2
+ have hd:rationalDerivative h=rationalDerivative g:=by unfold h;rw[ufR,uhJ,add_zero]
+ have hz:h≠0:=by intro z;exact gd (by rw[←hd,z,umm])
+ have eq:h^16=w^8+M+planeMap l+L0^8+F^8:=by
+  have eq1:M=planeMap l+(planeMap j)^32:=by unfold M;rw[de,map_add,map_pow]
+  have eq2:g^16=w^8+L0^8+F^8:=by
+   rw[show 16=2*8 by rfl,pow_mul,gg,show 8=(2:ℕ)^3 by decide,add_pow_char_pow _ _ 2,add_pow_char_pow _ _ 2]
+  unfold h
+  rw[show 16=(2:ℕ)^4 by decide,add_pow_char_pow _ _ 2,←pow_mul,eq1]
+  change g^16+(planeMap j)^32=_
+  rw[eq2]
+  linear_combination -planeMap l*CharTwo.two_eq_zero (R:=E)
+ have lt:=ujh h (by rwa[hd])
+ have lg:=fourMax80 (show w^8+M+planeMap l+L0^8+F^8≠0 by rw[←eq];exact pow_ne_zero _ hz) wn low
+ rw[←eq,udA hz,spatialDegree_algebraMap,udA ln,udA fn] at lg
+ rw[hd] at lt
+ clear * - dw lg lt ls
+ omega
+
+private theorem threeMax80 {a b c:E} (hn:a+b+c≠0) :
+ spatialDegree (a+b+c) ≤ max (max (spatialDegree a) (spatialDegree b)) (spatialDegree c):=by
+ by_cases ab:a+b=0
+ ·rw[ab,zero_add];exact le_max_right _ _
+ exact (ukm hn).trans (max_le_max (ukm ab) le_rfl)
+
+theorem rootsHB80 (d:Data) {N H W B:E}
+    (norm:N/d.a=(planeMap Ndom)^3*d.R^4+(planeMap Ndom)^4*d.T^4)
+    (nn:N≠0) (hn:H≠0) (bn:B≠0)
+    (fl:rationalDerivative (d.R*d.T)=0)
+    (hw':W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3)
+    (bs:B^2=d.o*d.V*d.P^3/d.R^5)
+    (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+    (hb:rationalDerivative (H*B)=0)
+    (same:spatialDegree d.k+spatialDegree d.R-spatialDegree d.P=524288)
+    (big:spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P<524288)
+    (dom:spatialDegree d.R+2*spatialDegree d.V-3*spatialDegree d.P≤
+      spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P)
+    (lower:31≤4*(spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P))
+    (cap:spatialDegree N-spatialDegree d.a-6291456-4*spatialDegree d.T≤
+      4*(spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P)) :
+    ∃ X0 L0 F g:E, X0≠0 ∧ L0≠0 ∧ F≠0 ∧ g≠0 ∧ X0^2=d.R/d.T ∧
+      L0^2=d.R*d.V^2/d.P^3 ∧ W=X0+L0 ∧ F=d.o*d.V^2/(d.R*d.P)/B ∧
+      g^2=H/B ∧ g^2=W+F ∧
+      2*spatialDegree X0=524288 ∧ 2*spatialDegree L0=spatialDegree d.R+2*spatialDegree d.V-3*spatialDegree d.P ∧
+      2*spatialDegree F=spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P ∧
+      4*spatialDegree g=524288 ∧
+      (rationalDerivative g≠0 → 4*spatialDegree (rationalDerivative g)≤
+       spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P):=by
+ have wr:rationalDerivative (d.R/d.T)=0:=by rw[uv7 _ _ d.tn,←ugO,fl,zero_div]
+ obtain ⟨X0,xsq⟩:=(uh9 _).mp wr
+ have xs:=xsq.symm
+ have xn:X0≠0:=fun x=>div_ne_zero d.rn d.tn (by rw[xsq,x,zero_pow (by decide)])
+ have xx:X0^2=d.k*d.R/d.P:=by
+  rw[xs]; unfold P
+  field_simp [d.kn,d.tn]
+ let L0:=W+X0
+ have wx:W=X0+L0:=by unfold L0;rw[←add_assoc,add_comm X0 W,add_assoc,CharTwo.add_self_eq_zero,add_zero]
+ have ls:L0^2=d.R*d.V^2/d.P^3:=by
+  unfold L0
+  rw[add_pow_char _ _ 2,hw',xx,add_comm (d.k*d.R/d.P),add_assoc,CharTwo.add_self_eq_zero,add_zero]
+ have vl:=mul_ne_zero d.rn (pow_ne_zero 2 d.vn)
+ have ln:L0≠0:=fun x=>div_ne_zero vl (pow_ne_zero 3 d.pn) (by rw[←ls,x,zero_pow (by decide)])
+ let F:=d.o*d.V^2/(d.R*d.P)/B
+ have fo:=mul_ne_zero d.onz (pow_ne_zero 2 d.vn)
+ have fn:F≠0:=div_ne_zero (div_ne_zero fo (mul_ne_zero d.rn d.pn)) bn
+ have rh:rationalDerivative (H/B)=0:=by rw[uv7 _ _ bn,←ugO,hb,zero_div]
+ obtain ⟨g,hg⟩:=(uh9 _).mp rh
+ have gn:g≠0:=fun x=>div_ne_zero hn bn (by rw[hg,x,zero_pow (by decide)])
+ have gw:g^2=W+F:=by
+  have e:=congrArg (fun a:E=>a/B) be
+  rw[mul_div_cancel_right₀ _ bn,add_div] at e
+  rw[e,add_assoc,show d.o*d.V^2/(d.R*d.P)/B=F from rfl,CharTwo.add_self_eq_zero,add_zero,hg]
+ have dx:=congrArg spatialDegree xx
+ rw[udA xn,ufz (mul_ne_zero d.kn d.rn) d.pn,uc8 d.kn d.rn] at dx
+ have dl:=congrArg spatialDegree ls
+ rw[udA ln,ufz vl (pow_ne_zero _ d.pn),uc8 d.rn (pow_ne_zero _ d.vn),udA d.vn,udA d.pn] at dl
+ have db:=congrArg spatialDegree bs
+ rw[udA bn,ufz (mul_ne_zero (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn)) (pow_ne_zero _ d.rn),
+   uc8 (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn),uc8 d.onz d.vn,udA d.pn,udA d.rn] at db
+ have df:2*spatialDegree F=spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P:=by
+  unfold F
+  rw[ufz (div_ne_zero fo (mul_ne_zero d.rn d.pn)) bn,ufz fo (mul_ne_zero d.rn d.pn),
+   uc8 d.onz (pow_ne_zero _ d.vn),udA d.vn,uc8 d.rn d.pn]
+  clear * - db
+  omega
+ have eq:g^2=X0+L0+F:=gw.trans (congrArg (·+F) wx)
+ have dg:4*spatialDegree g=524288:=by
+  have xg:X0=g^2+F+L0:=by rw[eq,add_assoc (X0+L0),CharTwo.add_self_eq_zero,add_zero,add_assoc,CharTwo.add_self_eq_zero,add_zero]
+  have up:=threeMax80 (show X0+L0+F≠0 by rw[←eq];exact pow_ne_zero 2 gn)
+  have down:=threeMax80 (show g^2+F+L0≠0 by rw[←xg];exact xn)
+  rw[←eq,udA gn] at up
+  rw[←xg,udA gn] at down
+  clear * - up down df dl dx same big dom
+  omega
+ refine ⟨X0,L0,F,g,xn,ln,fn,gn,xs,ls,wx,rfl,hg.symm,gw,by omega,by omega,df,dg,?_⟩
+ intro gd
+ have du:=gUpper80 d norm nn xs ln fn eq gd
+ clear * - du dl df cap dom lower
+ omega
+private theorem oddHB80 (x:L) {a:E} (an:a≠0) (h:atX x a%2=1) :
+ atX x (rationalDerivative a)=atX x a-1:=by
+ unfold atX
+ rw[←uh8]
+ exact (uq2 x (en70 an) h).2
+
+private theorem evenD80 (x:L) {a:E} (an:rationalDerivative a≠0) :
+ atX x (rationalDerivative a)%2=0:=by
+ apply even70 x an
+ exact uhJ (rationalOdd a)
+
+set_option maxHeartbeats 4800000 in
+private theorem closerSite80 (d:Data) (x:L) {i l j:ℤ} (s:Site d x i l) (dj:l=0∨j=0)
+  (credit:j=0 ∨ j=1 ∧ 4-3*l≤atX x d.k ∧ 4-3*l≤atX x d.P ∧
+    4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
+  (ex:Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) i l)
+  (po:atX x d.a+2*atX x d.R< -1 → atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
+  (qd:rationalDerivative d.Q=0) (fr:rationalDerivative (d.R*d.P)=0)
+  (dn:d.den≠0) (an:d.aux≠0)
+  {C O H W B:E} (cn:C≠0) (on:O≠0) (hn:H≠0) (wn:W≠0) (bn:B≠0)
+  (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O)
+  (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+  (dh:rationalDerivative H≠0)
+  (wd:rationalDerivative W≠0)
+  (bs:B^2=d.o*d.V*d.P^3/d.R^5) (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+  (de:rationalDerivative (H*B)*W=rationalDerivative W*B*H+d.o*d.V^2/(d.R*d.P)*rationalDerivative H)
+  (curve:∃w:ℤ,2*w=2*atX x C+2*atX x d.P-atX x d.V ∧
+        (w-w%2≤atX x (rationalDerivative H)+atX x d.R+atX x d.P ∨
+        2*atX x d.P+(atX x d.a+atX x d.P-(atX x d.a+atX x d.P)%2)≤atX x (rationalDerivative H)+atX x d.R+atX x d.P)) 
+  (hb:rationalDerivative (H*B)=0)
+  {g:E} (gn:g≠0) (gs:g^2=H/B)
+  (ws:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3) :
+  (rationalDerivative g=0 → 0≤ -atX x d.o+6*atX x d.P-2*atX x d.R+26*l-8*i-4*j+
+    2*atX x (rationalDerivative W)+2*atX x H) ∧
+  (rationalDerivative g≠0 → rationalDerivative (W*g)=0 →
+    0≤2*atX x d.P-atX x d.R+5*l+atX x (rationalDerivative g)) ∧
+  (rationalDerivative g≠0 → ∀ U:E,U≠0 → rationalDerivative (W*g)=rationalDerivative g*U^2 →
+    rationalDerivative U≠0 → 0≤4*atX x d.P-3*atX x d.R+11*l-2*i-7*j+
+    atX x (rationalDerivative W)+atX x (rationalDerivative g)+atX x (rationalDerivative U)):=by
+ have ll:=s.lo
+ have ll0:0≤l:=by clear * - ll;omega
+ have ll1:l≤1:=by clear * - ll;omega
+ have ii:0≤ i:=by have m:=s.one;clear * - m;omega
+ have jj:0≤ j:=by clear * - credit;omega
+ have hp:4*j-3*l≤atX x d.P:=by have ht:=s.ht;clear * - ht credit;omega
+ have fv:4*j-4*l≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)):=by
+  have g:=s.v0;clear * - ll credit g;omega
+ have hv:i+8*j≤2*atX x d.V+8*l+atX x d.a:=by
+  have g:=s.hv;have f:=s.fj;have il:=s.sub
+  clear * - ll credit g f il;omega
+ have rp:(atX x d.R+atX x d.P)%2=0:=by
+  rw[←zln x d.rn d.pn]
+  exact even70 x (mul_ne_zero d.rn d.pn) fr
+ have t:=congrArg (atX x) cc
+ rw[zlp x cn,zln x d.vn an] at t
+ have xh:=congrArg (atX x) eq
+ rw[zln x hn d.pn,zln x cn on] at xh
+ have yo:=congrArg (atX x) oo
+ rw[zlp x on] at yo
+ norm_num only[Nat.cast_ofNat] at t yo
+ have hh:2*atX x H=2*atX x C+atX x d.o-2*atX x d.P:=by clear * - xh yo;omega
+ have co:i-8*l+8*j≤atX x C:=by
+  have b:=d.bound x s dn an j credit
+  clear * - b t;omega
+ have ce:atX x d.k+2*atX x d.o+3*atX x d.V≤2*atX x C ∨
+     2*atX x d.a+4*atX x d.P+atX x d.V≤2*atX x C ∨
+     2*atX x d.a+2*atX x d.P+atX x d.o+2*atX x d.R+2*atX x d.V≤2*atX x C:=by
+  obtain ⟨⟨dg,_⟩,⟨au,_⟩⟩:=zlD d x dn an
+  clear * - dg au t;omega
+ obtain ⟨⟨u1,u2,u3⟩,⟨v1,v2,v3⟩⟩:=d.squareOrderBounds x
+ have zz:=(zOrder77 d x wn hw).1
+ have zu:=(zOrder77 d x wn hw).2.1
+ have zv:=(zOrder77 d x wn hw).2.2
+ have dy:=zls x hn dh
+ obtain ⟨w,jw,cv⟩:=curve
+ have jcase:j=0 ∨ j=1:=by clear * - credit;omega
+ have lj:l+j≤1:=by clear * - jcase ll1 dj;omega
+ have bb:=congrArg (atX x) bs
+ rw[zlp x bn,zlq x (mul_ne_zero (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn)) (pow_ne_zero _ d.rn),
+    zln x (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn),zln x d.onz d.vn,zlp x d.pn,zlp x d.rn] at bb
+ norm_num only [Nat.cast_ofNat] at bb
+ have db:rationalDerivative W*B*H=d.o*d.V^2/(d.R*d.P)*rationalDerivative H:=by
+  rw[hb,zero_mul] at de
+  exact add_right_cancel (de.symm.trans (CharTwo.add_self_eq_zero _).symm)
+ have db' :=congrArg (atX x) db
+ rw[zln x (mul_ne_zero wd bn) hn,zln x wd bn,
+    zln x (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn)) dh,
+    zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at db'
+ norm_num only [Nat.cast_ofNat] at db'
+ have ca:4*j-2*l≤atX x d.k:=by have hk:=s.hk;clear * - hk credit dj;omega
+ have t1:=And.intro u1 (And.intro u2 u3)
+ have t2:=And.intro v1 (And.intro v2 v3)
+ have t3:=And.intro zz (And.intro zu zv)
+ have OE:=even70 x d.onz d.od
+ have QE:=even70 x d.qn qd
+ have dw:=zls x wn wd
+ have eu:=evenD80 x wd
+ have ey:=evenD80 x dh
+ have uw:=oddHB80 x wn
+ have hy:=oddHB80 x hn
+ have gg:=congrArg (atX x) gs
+ rw[zlp x gn,zlq x hn bn] at gg
+ have tb:=zlw x (mul_ne_zero wn bn) hn
+    (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero 2 d.vn)) (mul_ne_zero d.rn d.pn)) be
+ rw[zln x wn bn,zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at tb
+ have tw:=zlw x (pow_ne_zero 2 wn) (div_ne_zero (mul_ne_zero d.kn d.rn) d.pn)
+    (div_ne_zero (mul_ne_zero d.rn (pow_ne_zero 2 d.vn)) (pow_ne_zero 3 d.pn)) ws
+ rw[zlp x wn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn,
+    zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at tw
+ norm_num only [Nat.cast_ofNat] at gg tb tw
+ rw[sub_add_eq_sub_sub] at tb db'
+ constructor
+ ·intro dg
+  exact Closer0HB80.row s.ha s.ho s.hq ll0 ll1 ii s.sub jj lj s.ev QE rp ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po ex.2.1 t1 t2 t3 hh ce co dw eu s.reg s.neg dy ey jw cv bb db' gg tb hy tw (even70 x gn dg)
+ constructor
+ ·intro dg zero
+  have dz:=zero
+  rw[ugO,show (0:E)=W*rationalDerivative g+W*rationalDerivative g from (CharTwo.add_self_eq_zero _).symm] at dz
+  have dj:=congrArg (atX x) (add_right_cancel dz)
+  rw[zln x wd gn,zln x wn dg,add_comm (atX x W)] at dj
+  have gz:atX x (W*g)%2=0:=even70 x (mul_ne_zero wn gn) zero
+  rw[zln x wn gn] at gz
+  exact Closer1HB80.row s.ha s.ho ll0 ll1 ii jj s.ek QE ca hp hv fv s.keep71 s.qord ex.1.1 s.fj po t1 t2 t3 hh ce co dw dy ey jw cv bb db' gg tb hy tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn) dj
+ intro dg U un rel ud
+ have dz:=rel
+ rw[ugO,add_comm] at dz
+ have ht:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) (mul_ne_zero wn dg) (mul_ne_zero wd gn) dz.symm
+ rw[zln x dg (pow_ne_zero _ un),zlp x un,zln x wn dg,zln x wd gn,add_comm (atX x (rationalDerivative W))] at ht
+ have kt:=zls x (mul_ne_zero wn gn) (show rationalDerivative (W*g)≠0 by rw[rel];exact mul_ne_zero dg (pow_ne_zero _ un))
+ rw[zln x wn gn,rel,zln x dg (pow_ne_zero _ un),zlp x un] at kt
+ norm_num only [Nat.cast_ofNat] at ht kt
+ exact Closer2HB80.row s.ha s.ho s.hq ll0 ll1 ii s.sub jj lj OE s.ev rp ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po t1 t2 t3 hh ce co dw eu s.neg dy ey jw cv bb db' gg tb uw hy tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn) kt ht (zls x un ud) (evenD80 x ud)
+set_option maxHeartbeats 4800000 in
+private theorem closerSiteB80 (d:Data) (x:L) {i l j:ℤ} (s:Site d x i l) (dj:l=0∨j=0)
+  (credit:j=0 ∨ j=1 ∧ 4-3*l≤atX x d.k ∧ 4-3*l≤atX x d.P ∧
+    4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
+  (ex:Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) i l)
+  (po:atX x d.a+2*atX x d.R< -1 → atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
+  (qd:rationalDerivative d.Q=0) (fr:rationalDerivative (d.R*d.P)=0)
+  (dn:d.den≠0) (an:d.aux≠0)
+  {C O H W B:E} (cn:C≠0) (on:O≠0) (hn:H≠0) (wn:W≠0) (bn:B≠0)
+  (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O)
+  (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+  (dh:rationalDerivative H≠0)
+  (wd:rationalDerivative W≠0)
+  (bs:B^2=d.o*d.V*d.P^3/d.R^5) (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+  (de:rationalDerivative (H*B)*W=rationalDerivative W*B*H+d.o*d.V^2/(d.R*d.P)*rationalDerivative H)
+  (curve:∃w:ℤ,2*w=2*atX x C+2*atX x d.P-atX x d.V ∧
+        (w-w%2≤atX x (rationalDerivative H)+atX x d.R+atX x d.P ∨
+        2*atX x d.P+(atX x d.a+atX x d.P-(atX x d.a+atX x d.P)%2)≤atX x (rationalDerivative H)+atX x d.R+atX x d.P)) 
+  (hb:rationalDerivative (H*B)=0)
+  {g:E} (gn:g≠0) (gs:g^2=H/B)
+  (ws:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3)
+  {U V0 X0 L0:E} (dg:rationalDerivative g≠0) (un:U≠0)
+  (rel:rationalDerivative (W*g)=rationalDerivative g*U^2)
+  (vn:V0≠0) (vs:V0^2=U)
+  (xn:X0≠0) (ln:L0≠0) (xs:X0^2=d.k*d.R/d.P) (ls:L0^2=d.R*d.V^2/d.P^3)
+  (wx:W=X0+L0) (nd:rationalDerivative (g*L0)≠0) :
+  (rationalDerivative (g*V0)≠0 →
+    0≤ -atX x d.a+16*atX x d.P+atX x d.V-14*atX x d.R+42*l-4*i-26*j+atX x d.a%2+
+      4*atX x (rationalDerivative W)+2*atX x (rationalDerivative g)+4*atX x (rationalDerivative (g*V0)) ∧
+    0≤11*atX x d.P-atX x d.V-8*atX x d.R+21*l-17*j+
+      5*atX x (rationalDerivative W)+atX x (rationalDerivative g)+atX x (rationalDerivative (g*V0))) ∧
+  (∀ T0:E,T0≠0 → T0^2=g*V0 →
+   (rationalDerivative T0=0 →
+     0≤ -3*atX x d.a-2*atX x d.o+47*atX x d.P-8*atX x d.V-31*atX x d.R+96*l-2*i-74*j+
+      3*(atX x d.a%2)+24*atX x (rationalDerivative W)+4*atX x H+atX x (rationalDerivative g)+2*atX x (rationalDerivative (g*L0))) ∧
+   (rationalDerivative T0≠0 →
+     0≤ -atX x d.a+atX x d.o+26*atX x d.P-5*atX x d.V-20*atX x d.R+38*l-8*i-20*j+
+       atX x d.a%2+8*atX x (rationalDerivative W)-2*atX x H+3*atX x (rationalDerivative g)+atX x (rationalDerivative (g*L0))+8*atX x (rationalDerivative T0))) :=by
+ have ll:=s.lo
+ have ll0:0≤l:=by clear * - ll;omega
+ have ll1:l≤1:=by clear * - ll;omega
+ have ii:0≤ i:=by have m:=s.one;clear * - m;omega
+ have jj:0≤ j:=by clear * - credit;omega
+ have hp:4*j-3*l≤atX x d.P:=by have ht:=s.ht;clear * - ht credit;omega
+ have fv:4*j-4*l≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)):=by
+  have g:=s.v0;clear * - ll credit g;omega
+ have hv:i+8*j≤2*atX x d.V+8*l+atX x d.a:=by
+  have g:=s.hv;have f:=s.fj;have il:=s.sub
+  clear * - ll credit g f il;omega
+ have rp:(atX x d.R+atX x d.P)%2=0:=by
+  rw[←zln x d.rn d.pn]
+  exact even70 x (mul_ne_zero d.rn d.pn) fr
+ have t:=congrArg (atX x) cc
+ rw[zlp x cn,zln x d.vn an] at t
+ have xh:=congrArg (atX x) eq
+ rw[zln x hn d.pn,zln x cn on] at xh
+ have yo:=congrArg (atX x) oo
+ rw[zlp x on] at yo
+ norm_num only[Nat.cast_ofNat] at t yo
+ have hh:2*atX x H=2*atX x C+atX x d.o-2*atX x d.P:=by clear * - xh yo;omega
+ have co:i-8*l+8*j≤atX x C:=by
+  have b:=d.bound x s dn an j credit
+  clear * - b t;omega
+ have ce:atX x d.k+2*atX x d.o+3*atX x d.V≤2*atX x C ∨
+     2*atX x d.a+4*atX x d.P+atX x d.V≤2*atX x C ∨
+     2*atX x d.a+2*atX x d.P+atX x d.o+2*atX x d.R+2*atX x d.V≤2*atX x C:=by
+  obtain ⟨⟨dg,_⟩,⟨au,_⟩⟩:=zlD d x dn an
+  clear * - dg au t;omega
+ obtain ⟨⟨u1,u2,u3⟩,⟨v1,v2,v3⟩⟩:=d.squareOrderBounds x
+ have zz:=(zOrder77 d x wn hw).1
+ have zu:=(zOrder77 d x wn hw).2.1
+ have zv:=(zOrder77 d x wn hw).2.2
+ have dy:=zls x hn dh
+ obtain ⟨w,jw,cv⟩:=curve
+ have jcase:j=0 ∨ j=1:=by clear * - credit;omega
+ have lj:l+j≤1:=by clear * - jcase ll1 dj;omega
+ have bb:=congrArg (atX x) bs
+ rw[zlp x bn,zlq x (mul_ne_zero (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn)) (pow_ne_zero _ d.rn),
+    zln x (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn),zln x d.onz d.vn,zlp x d.pn,zlp x d.rn] at bb
+ norm_num only [Nat.cast_ofNat] at bb
+ have db:rationalDerivative W*B*H=d.o*d.V^2/(d.R*d.P)*rationalDerivative H:=by
+  rw[hb,zero_mul] at de
+  exact add_right_cancel (de.symm.trans (CharTwo.add_self_eq_zero _).symm)
+ have db' :=congrArg (atX x) db
+ rw[zln x (mul_ne_zero wd bn) hn,zln x wd bn,
+    zln x (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn)) dh,
+    zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at db'
+ norm_num only [Nat.cast_ofNat] at db'
+ have ca:4*j-2*l≤atX x d.k:=by have hk:=s.hk;clear * - hk credit dj;omega
+ have t1:=And.intro u1 (And.intro u2 u3)
+ have t2:=And.intro v1 (And.intro v2 v3)
+ have t3:=And.intro zz (And.intro zu zv)
+ have OE:=even70 x d.onz d.od
+ have QE:=even70 x d.qn qd
+ have dw:=zls x wn wd
+ have eu:=evenD80 x wd
+ have ey:=evenD80 x dh
+ have uw:=oddHB80 x wn
+ have hy:=oddHB80 x hn
+ have gg:=congrArg (atX x) gs
+ rw[zlp x gn,zlq x hn bn] at gg
+ have tb:=zlw x (mul_ne_zero wn bn) hn
+    (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero 2 d.vn)) (mul_ne_zero d.rn d.pn)) be
+ rw[zln x wn bn,zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at tb
+ have tw:=zlw x (pow_ne_zero 2 wn) (div_ne_zero (mul_ne_zero d.kn d.rn) d.pn)
+    (div_ne_zero (mul_ne_zero d.rn (pow_ne_zero 2 d.vn)) (pow_ne_zero 3 d.pn)) ws
+ rw[zlp x wn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn,
+    zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at tw
+ norm_num only [Nat.cast_ofNat] at gg tb tw
+ rw[sub_add_eq_sub_sub] at tb db'
+ have dz:=rel
+ rw[ugO,add_comm] at dz
+ have ht:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) (mul_ne_zero wn dg) (mul_ne_zero wd gn) dz.symm
+ rw[zln x dg (pow_ne_zero _ un),zlp x un,zln x wn dg,zln x wd gn,add_comm (atX x (rationalDerivative W))] at ht
+ have kt:=zls x (mul_ne_zero wn gn) (show rationalDerivative (W*g)≠0 by rw[rel];exact mul_ne_zero dg (pow_ne_zero _ un))
+ rw[zln x wn gn,rel,zln x dg (pow_ne_zero _ un),zlp x un] at kt
+ norm_num only [Nat.cast_ofNat] at ht kt
+
+ have wgodd:=oddHB80 x (mul_ne_zero wn gn)
+ rw[zln x wn gn,rel,zln x dg (pow_ne_zero _ un),zlp x un] at wgodd
+ have vv:=congrArg (atX x) vs
+ rw[zlp x vn] at vv
+ norm_num only [Nat.cast_ofNat] at wgodd vv
+ constructor
+ ·intro dx
+  have xo:=zls x (mul_ne_zero gn vn) dx
+  have xe:=evenD80 x dx
+  have xi:=oddHB80 x (mul_ne_zero gn vn)
+  rw[zln x gn vn] at xo xi
+  exact ⟨Closer3HB80.row s.ha s.ho s.hq ll0 ll1 ii s.sub jj lj s.ek OE s.ev QE rp ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po ex.2.2 ex.2.1 t1 t2 t3 hh ce co dw eu s.reg dy ey jw cv bb db' gg tb uw hy tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn) kt wgodd ht vv xo xe,Closer4HB80.row s.ha s.ho s.hq ll0 ll1 ii jj lj s.ek OE s.ev QE rp ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po ex.2.2 t1 t2 t3 hh ce co dw eu dy ey jw cv bb db' gg tb uw hy tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn) kt wgodd ht vv xo xe⟩
+ intro T0 tn ts
+ have tt:=congrArg (atX x) ts
+ rw[zlp x tn,zln x gn vn] at tt
+ have xx:=congrArg (atX x) xs
+ rw[zlp x xn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn] at xx
+ have xl:=congrArg (atX x) ls
+ rw[zlp x ln,zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at xl
+ norm_num only [Nat.cast_ofNat] at tt xx xl
+ obtain ⟨hd0,ha0⟩:=zlD d x dn an
+ rw[show atX x d.aux=2*atX x C-atX x d.V by clear * - t;omega] at ha0
+ have dl:=zls x (mul_ne_zero gn ln) nd
+ have dn2:=evenD80 x nd
+ have do2:=oddHB80 x (mul_ne_zero gn ln)
+ rw[zln x gn ln] at dl do2
+ have mi:rationalDerivative g*U^2=rationalDerivative (g*X0)+rationalDerivative (g*L0):=by
+  rw[←rel,wx,add_mul,mul_comm X0,mul_comm L0,ufR]
+ have mp:min (atX x (rationalDerivative (g*L0))) (atX x (rationalDerivative g)+2*atX x U)≥
+   atX x g+atX x X0-(atX x g+atX x X0)%2 ∨
+   atX x (rationalDerivative (g*L0))=atX x (rationalDerivative g)+2*atX x U:=by
+  by_cases h:rationalDerivative (g*X0)=0
+  ·right;rw[h,zero_add] at mi
+   rw[←mi,zln x dg (pow_ne_zero _ un),zlp x un];rfl
+  have ij:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) h nd mi
+  rw[zln x dg (pow_ne_zero _ un),zlp x un] at ij
+  norm_num only [Nat.cast_ofNat] at ij
+  have io:=zls x (mul_ne_zero gn xn) h
+  rw[zln x gn xn] at io
+  clear * - ij io;omega
+ constructor
+ ·intro td
+  exact Closer11HB80.row s.ha s.ho s.hq ll0 ll1 ii s.sub jj lj s.ek OE s.ev QE rp ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po ex.2.2 ex.2.1 t1 t2 t3 hh co dw eu s.neg dy ey jw cv bb db' gg tb hd0 ha0 uw hy tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn) kt wgodd ht vv (even70 x tn td) tt xx xl dl dn2 do2 mp
+ intro td
+ have xo:=zls x tn td
+ have xe:=evenD80 x td
+ have xi:=oddHB80 x tn
+ exact Closer13HB80.row s.ha s.ho s.hq ll0 ll1 ii s.sub jj lj s.ek OE s.ev QE rp ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po ex.2.1 t1 t2 t3 hh ce co dw eu s.reg s.neg dy ey jw cv bb db' gg tb hd0 ha0 uw hy tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn) kt wgodd ht vv xo xe xi tt xx xl dl dn2 do2 mp
+set_option maxHeartbeats 4200000 in
+theorem closerSplit80 (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2)) (cap:∀i,D.k i≤3)
+    (sites:∀x:L,Site d x (uem D x) (ucY D x))
+    (credits:∀x:L,uk3 D x=0 ∨ uk3 D x=1 ∧
+     4-3*ucY D x≤atX x d.k ∧ 4-3*ucY D x≤atX x d.P ∧
+     4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
+    (extra:∀x:L,Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) (uem D x) (ucY D x))
+    (po:∀x:L,atX x d.a+2*atX x d.R< -1 →
+      atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
+    (kd:rationalDerivative d.k=0) (qd:rationalDerivative d.Q=0)
+    (fl:rationalDerivative (d.R*d.T)=0) {g:E} (gl:g^2=d.lam)
+    {N:E} (nn:N≠0) (norm:N/d.a=(planeMap Ndom)^3*d.R^4+(planeMap Ndom)^4*d.T^4)
+    (t ε:ℤ) (nd:spatialDegree N≤t+4194300+4*ε)
+    {C O H:E} (dn:d.den≠0) (an:d.aux≠0) (cn:C≠0) (on:O≠0) (hn:H≠0)
+    (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O) (dh:rationalDerivative H≠0)
+    (nc:2*spatialDegree C≤2*spatialDegree d.a+6*spatialDegree d.P-spatialDegree d.o-2*spatialDegree d.R)
+    (upper:2*spatialDegree (rationalDerivative H)+4*spatialDegree d.R≤4*spatialDegree d.P+(t+spatialDegree d.o))
+    (cv:∀x:L,∃w:ℤ,2*w=2*atX x C+2*atX x d.P-atX x d.V ∧
+        (w-w%2≤atX x (rationalDerivative H)+atX x d.R+atX x d.P ∨
+        2*atX x d.P+(atX x d.a+atX x d.P-(atX x d.a+atX x d.P)%2)≤atX x (rationalDerivative H)+atX x d.R+atX x d.P))
+    {W B:E} (fr:rationalDerivative (d.R*d.P)=0)
+    (wn:W≠0) (wd:rationalDerivative W≠0) (bn:B≠0)
+    (dw:8*spatialDegree (rationalDerivative W)≤t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T)
+    (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+    (de:rationalDerivative (H*B)*W=rationalDerivative W*B*H+d.o*d.V^2/(d.R*d.P)*rationalDerivative H)
+    (hw':W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3)
+    (bs:B^2=d.o*d.V*d.P^3/d.R^5)
+    (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+    (hb:rationalDerivative (H*B)=0)
+    (same:spatialDegree d.k+spatialDegree d.R-spatialDegree d.P=524288)
+    (big:spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P<524288)
+    (dom:spatialDegree d.R+2*spatialDegree d.V-3*spatialDegree d.P≤
+      spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P)
+    (lower:31≤4*(spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P))
+    (capY:t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T≤
+      4*(spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P))
+    (small:4*(spatialDegree d.R+2*spatialDegree d.V-3*spatialDegree d.P)≤t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T)
+    (yy:31≤t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T) :
+    CloserPay80 (spatialDegree d.a) (spatialDegree d.o) (spatialDegree d.k)
+      (spatialDegree d.P) (spatialDegree d.V) (spatialDegree d.R)
+      ((D.n0+D.n1:ℕ):ℤ) D.n1 D.n3 (uby.denominator (D.gj 2)).natDegree (spatialDegree d.T) t ε ∨
+    ∃ X0 L0 g0 U F:E, F≠0 ∧ g0^2=W+F ∧ 2*spatialDegree F=spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P ∧ X0≠0 ∧ L0≠0 ∧ g0≠0 ∧ U≠0 ∧ X0^2=d.R/d.T ∧
+      L0^2=d.R*d.V^2/d.P^3 ∧ W=X0+L0 ∧ g0^2=H/B ∧
+      2*spatialDegree W=524288 ∧ 4*spatialDegree g0=524288 ∧
+      rationalDerivative g0≠0 ∧ 4*spatialDegree (rationalDerivative g0)≤
+       spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P ∧
+      rationalDerivative U=0 ∧ rationalDerivative (W*g0)=rationalDerivative g0*U^2:=by
+ have cN:spatialDegree N-spatialDegree d.a-6291456-4*spatialDegree d.T≤
+       t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T:=by linarith only[nd]
+ obtain ⟨X0,L0,F,g0,xn,ln,fn,gn,xs,ls,wx,fe,gs,gw,dx,dl,df,dg,gdUp⟩:=
+  d.rootsHB80 norm nn hn bn fl hw' bs be hb same big dom lower (cN.trans capY)
+ have ew:2*spatialDegree W=524288:=by
+  have e₁:=ukm (show W+F≠0 by rw[←gw];exact pow_ne_zero 2 gn)
+  have fw:W=g0^2+F:=by rw[gw,add_assoc,CharTwo.add_self_eq_zero,add_zero]
+  have e₂:=ukm (show g0^2+F≠0 by rwa[←fw])
+  rw[←gw,udA gn] at e₁
+  rw[←fw,udA gn] at e₂
+  clear * - e₁ e₂ dg df big
+  omega
+ have rows (x:L):=d.closerSite80 x (sites x) (disjoint75 D x) (credits x) (extra x) (po x)
+   qd fr dn an cn on hn wn bn cc oo eq hw dh wd bs be de (cv x) hb gn gs hw'
+ by_cases gd:rationalDerivative g0=0
+ ·left;left
+  have sum:=d.abSum77 D ad cap _ (mul_ne_zero wd hn) 0 (-1) 0 6 0 (-2) 26 (-8) (-4) 0 2 (fun x=>by
+    rw[zln x wd hn];linarith only[(rows x).1 gd]) (by decide)
+  rw[uc8 wd hn] at sum
+  have oe:=congrArg spatialDegree oo
+  rw[udA on,show ((2:ℕ):ℤ)=2 by rfl] at oe
+  have ce:=congrArg spatialDegree eq
+  rw[uc8 hn d.pn,uc8 cn on] at ce
+  linarith only[sum,oe,ce,nc,dw]
+ have gu:=gdUp gd
+ by_cases wg:rationalDerivative (W*g0)=0
+ ·left;right;left
+  have sum:=d.abSum77 D ad cap _ gd 0 0 0 2 0 (-1) 5 0 0 0 1 (fun x=>by
+    linarith only[(rows x).2.1 gd wg]) (by decide)
+  rw[ugO,show (0:E)=W*rationalDerivative g0+W*rationalDerivative g0 from (CharTwo.add_self_eq_zero _).symm] at wg
+  have eqd:=congrArg spatialDegree (add_right_cancel wg)
+  rw[uc8 wd gn,uc8 wn gd] at eqd
+  linarith only[sum,ew,dg,eqd,dw]
+ obtain ⟨U,uu⟩:=(uh9 _).mp (show rationalDerivative (rationalDerivative (W*g0)/rationalDerivative g0)=0 by
+   rw[uv7 _ _ gd,show rationalDerivative (rationalDerivative (W*g0))=0 from uhJ (rationalOdd _),
+     show rationalDerivative (rationalDerivative g0)=0 from uhJ (rationalOdd _)]
+   ring)
+ have un:U≠0:=by intro e;apply div_ne_zero wg gd;rw[uu,e,zero_pow (by decide)]
+ have uu':rationalDerivative (W*g0)=rationalDerivative g0*U^2:=by rw[←uu,mul_div_cancel₀ _ gd]
+ by_cases ud:rationalDerivative U=0
+ ·exact .inr ⟨X0,L0,g0,U,F,fn,gw,df,xn,ln,gn,un,xs,ls,wx,gs,ew,dg,gd,gu,ud,uu'⟩
+ left;right;right
+ have hh:U^2=X0+L0+g0*rationalDerivative W/rationalDerivative g0:=by
+  rw[←uu,←wx,ugO,mul_comm (rationalDerivative W),add_comm,add_div,mul_div_cancel_right₀ _ gd]
+ have du:=d.gUpper80 norm nn xs ln (div_ne_zero (mul_ne_zero gn wd) gd) hh ud
+ rw[ufz (mul_ne_zero gn wd) gd,uc8 gn wd] at du
+ have up:8*(2*spatialDegree (rationalDerivative U)+spatialDegree (rationalDerivative g0))≤
+     8*spatialDegree g0+(t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T):=by
+  have bound:=ujh g0 gd
+  clear * - du dw cN yy small dl bound
+  omega
+ have sum:=d.abSum77 D ad cap _ (mul_ne_zero (mul_ne_zero wd gd) ud) 0 0 0 4 0 (-3) 11 (-2) (-7) 0 1 (fun x=>by
+   rw[zln x (mul_ne_zero wd gd) ud,zln x wd gd]
+   linarith only[(rows x).2.2 gd U un uu' ud]) (by decide)
+ rw[uc8 (mul_ne_zero wd gd) ud,uc8 wd gd] at sum
+ linarith only[sum,dw,gu,up,dg]
+private theorem contactAux80 {X0 L0 F J0 Z0:E} {y:ℤ} (k:ℕ)
+ (h:Z0^(k:ℕ)=X0+L0+F) (nzZ:Z0≠0) (ln:L0≠0) (fn:F≠0)
+ (u:X0^8+J0^128≠0 → spatialDegree (X0^8+J0^128)≤y)
+ (lu:8*spatialDegree L0≤y)
+ (tt:k=2∨k=4) (m:ℕ) (me:m*k=16) (kn:Z0+J0^m≠0) :
+ ((8*k:ℕ):ℤ)*spatialDegree (Z0+J0^m)≤max y (8*spatialDegree F):=by
+ have e:(Z0+J0^m)^(8*k)=X0^8+J0^128+L0^8+F^8:=by
+  rw[mul_comm 8 k,pow_mul]
+  have r:(Z0+J0^m)^k=Z0^k+(J0^m)^k:=by
+   rcases tt with rfl|rfl
+   ·exact add_pow_char _ _ 2
+   exact add_pow_char_pow _ _ 2 2
+  rw[r,h,←pow_mul,me,show 8=(2:ℕ)^3 by decide,add_pow_char_pow _ _ 2,
+    add_pow_char_pow _ _ 2,add_pow_char_pow _ _ 2,←pow_mul]
+  ring
+ have ub:=threeMax80 (show X0^8+J0^128+L0^8+F^8≠0 by rw[←e];exact pow_ne_zero _ kn)
+ by_cases z:X0^8+J0^128=0
+ ·rw[z,zero_add] at e
+  have t:=ukm (show L0^8+F^8≠0 by rw[←e];exact pow_ne_zero _ kn)
+  rw[←e,udA kn,udA ln,udA fn] at t
+  exact t.trans (max_le_max lu le_rfl)
+ rw[←e,udA kn,udA ln,udA fn] at ub
+ exact ub.trans (max_le_max (max_le (u z) lu) le_rfl)
+private theorem upperV80 (d:Data) {N X0 L0 W F g0 U V0:E} {y:ℤ}
+  (norm:N/d.a=(planeMap Ndom)^3*d.R^4+(planeMap Ndom)^4*d.T^4)
+  (nn:N≠0) (ws:X0^2=d.R/d.T) (ln:L0≠0) (wx:W=X0+L0)
+  (gn:g0≠0) (dg:4*spatialDegree g0=524288) (gd:rationalDerivative g0≠0)
+  (fn:F≠0) (ff:g0^2=W+F)
+  (wd:rationalDerivative W≠0) (uu:rationalDerivative (W*g0)=rationalDerivative g0*U^2)
+  (vn:V0≠0) (vs:V0^2=U)
+  (dwY:8*spatialDegree (rationalDerivative W)≤y)
+  (cn:spatialDegree N-spatialDegree d.a-6291456-4*spatialDegree d.T≤y)
+  (ews:spatialDegree W=262144) (yy:127≤y) (ly:8*spatialDegree L0≤y) (fy:y≤8*spatialDegree F) :
+  (rationalDerivative (g0*V0)≠0 →
+    4*spatialDegree (rationalDerivative (g0*V0))+spatialDegree (rationalDerivative g0)≤5*spatialDegree g0+y/8 ∨
+    2*spatialDegree (rationalDerivative (g0*V0))≤2*spatialDegree (rationalDerivative g0)+spatialDegree g0) ∧
+  (∀T0:E,T0≠0 → T0^2=g0*V0 → rationalDerivative T0≠0 →
+   8*(8*spatialDegree (rationalDerivative T0)+spatialDegree (rationalDerivative g0))≤40*spatialDegree g0+y ∨
+   8*spatialDegree (rationalDerivative T0)≤2*spatialDegree F+2*spatialDegree g0):=by
+ obtain ⟨l,j,lp,ls,_,de⟩:=usP 7 (by decide)
+ change l.natDegree<128 at ls
+ change Ndom=l+j^128 at de
+ let P0:=planeMap j
+ have low:planeMap l≠0:=nz _ (fun z=>by rw[z,natDegree_zero] at lp;omega)
+ let M:=planeMap Ndom
+ have mn:M≠0:=Mn
+ have ds:spatialDegree M=2097152:=by unfold M;rw[spatialDegree_algebraMap,udu];rfl
+ have form:N/d.a=M^3*((X0^8+M)*d.T^4):=by
+  rw[norm,show 8=2*4 by rfl,pow_mul,ws,div_pow,add_mul,div_mul_cancel₀ _ (pow_ne_zero 4 d.tn)]
+  unfold M;ring
+ have wn:X0^8+M≠0:=by intro z;exact div_ne_zero nn d.an (by rw[form,z,zero_mul,mul_zero])
+ have dw:=congrArg spatialDegree form
+ rw[ufz nn d.an,uc8 (pow_ne_zero _ mn) (mul_ne_zero wn (pow_ne_zero _ d.tn)),udA mn,ds,
+   uc8 wn (pow_ne_zero _ d.tn),udA d.tn] at dw
+ have eq1:M=planeMap l+P0^128:=by unfold M P0;rw[de,map_add,map_pow]
+ have eq2:P0^128=M+planeMap l:=by rw[eq1,add_comm (planeMap l),add_assoc,CharTwo.add_self_eq_zero,add_zero]
+ have pn:P0≠0:=by
+  intro he
+  rw[he,zero_pow (by decide),add_zero] at eq1
+  rw[eq1,spatialDegree_algebraMap] at ds
+  omega
+ have ps:spatialDegree P0≤16384:=by
+  have t:=ukm (show M+planeMap l≠0 by rw[←eq2];exact pow_ne_zero 128 pn)
+  rw[←eq2,udA pn,ds,spatialDegree_algebraMap l] at t
+  clear * - t ls;omega
+ have ue (hn:X0^8+P0^128≠0):spatialDegree (X0^8+P0^128)≤y:=by
+  rw[eq2,←add_assoc] at hn ⊢
+  have t:=ukm hn
+  rw[spatialDegree_algebraMap] at t
+  clear * - t dw cn yy ls;omega
+ let J:=g0*rationalDerivative W/rationalDerivative g0
+ have jn:J≠0:=div_ne_zero (mul_ne_zero gn wd) gd
+ have sj:spatialDegree J=spatialDegree g0+spatialDegree (rationalDerivative W)-spatialDegree (rationalDerivative g0):=by
+  unfold J;rw[ufz (mul_ne_zero gn wd) gd,uc8 gn wd]
+ have v4:V0^4=X0+L0+J:=by
+  rw[show 4=2*2 by rfl,pow_mul,vs,←wx]
+  have v:=uu
+  rw[ugO] at v
+  unfold J
+  field_simp
+  <;>linear_combination -v
+ have gU:=ujh g0 gd
+ have vbig:4*spatialDegree V0≤max (2*spatialDegree g0) (spatialDegree J):=by
+  have t:=ukm (show W+J≠0 by rw[wx,←v4];exact pow_ne_zero 4 vn)
+  rw[wx,←v4,udA vn] at t
+  have ew:spatialDegree (X0+L0)≤2*spatialDegree g0:=by rw[←wx,ews];clear * - dg;omega
+  exact t.trans (max_le_max ew le_rfl)
+ have ce (h:V0+P0^4≠0):32*spatialDegree (V0+P0^4)≤8*spatialDegree g0+y-8*spatialDegree (rationalDerivative g0):=by
+  have t:=contactAux80 4 v4 vn ln jn ue ly (Or.inr rfl) 4 rfl h
+  clear * - t sj gU dwY
+  omega
+ constructor
+ ·intro vdn
+  rw[ugO] at vdn ⊢
+  have aj:=uc8 gd vn
+  by_cases vd:rationalDerivative V0=0
+  ·rw[vd,mul_zero,add_zero,aj]
+   clear * - vbig sj gU dwY;omega
+  have t:=ukm vdn
+  rw[aj,uc8 gn vd] at t
+  have hd:rationalDerivative (V0+P0^4)=rationalDerivative V0:=by rw[ufR,show 4=2*2 by rfl,pow_mul,uhJ,add_zero]
+  have ht:=ujh (V0+P0^4) (by rwa[hd])
+  rw[hd] at ht
+  have ct:=ce (by intro z;apply vd;rw[←hd,z,umm])
+  clear * - ct ht t vbig sj dwY gU
+  omega
+ intro T0 tn ts td
+ have deq:rationalDerivative (T0+P0^6)=rationalDerivative T0:=by rw[ufR,show 6=3*2 by rfl,pow_mul,uhJ,add_zero]
+ have bound:=ujh (T0+P0^6) (by rwa[deq])
+ rw[deq] at bound
+ have nz0:T0+P0^6≠0:=by intro z;apply td;rw[←deq,z,umm]
+ have gn0:g0+P0^8≠0:=by
+  intro z
+  apply gd
+  have h:=congrArg rationalDerivative z
+  rw[ufR,show 8=4*2 by rfl,pow_mul,uhJ,add_zero,umm] at h
+  exact h
+ have cg:=contactAux80 2 (ff.trans (by rw[wx])) gn ln fn ue ly (Or.inl rfl) 8 rfl gn0
+ have hq:(T0+P0^6)^2=g0*(V0+P0^4)+(g0+P0^8)*P0^4:=by
+  rw[add_pow_char _ _ 2,ts]
+  linear_combination -g0*P0^4*CharTwo.two_eq_zero (R:=E)
+ have np:=pow_ne_zero 4 pn
+ by_cases vz:V0+P0^4=0
+ ·rw[vz,mul_zero,zero_add] at hq
+  have e:=congrArg spatialDegree hq
+  rw[udA nz0,uc8 gn0 np,udA pn] at e
+  right;clear * - e bound cg fy ps dg;omega
+ have bd:=ukm (show g0*(V0+P0^4)+(g0+P0^8)*P0^4≠0 by rw[←hq];exact pow_ne_zero _ nz0)
+ rw[←hq,udA nz0,uc8 gn vz,uc8 gn0 np,udA pn] at bd
+ have ct:=ce vz
+ clear * - bd ct bound cg fy ps dg
+ omega
+set_option maxHeartbeats 4800000 in
+private theorem glSite80 (d:Data) (x:L) {i l j:ℤ} (s:Site d x i l) (dj:l=0∨j=0)
+  (credit:j=0 ∨ j=1 ∧ 4-3*l≤atX x d.k ∧ 4-3*l≤atX x d.P ∧
+    4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
+  (ex:Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) i l)
+  (po:atX x d.a+2*atX x d.R< -1 → atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
+  (qd:rationalDerivative d.Q=0) (fr:rationalDerivative (d.R*d.P)=0)
+  (dn:d.den≠0) (an:d.aux≠0)
+  {C O H W B:E} (cn:C≠0) (on:O≠0) (hn:H≠0) (wn:W≠0) (bn:B≠0)
+  (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O)
+  (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+  (dh:rationalDerivative H≠0)
+  (wd:rationalDerivative W≠0)
+  (bs:B^2=d.o*d.V*d.P^3/d.R^5) (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+  (de:rationalDerivative (H*B)*W=rationalDerivative W*B*H+d.o*d.V^2/(d.R*d.P)*rationalDerivative H)
+  (curve:∃w:ℤ,2*w=2*atX x C+2*atX x d.P-atX x d.V ∧
+        (w-w%2≤atX x (rationalDerivative H)+atX x d.R+atX x d.P ∨
+        2*atX x d.P+(atX x d.a+atX x d.P-(atX x d.a+atX x d.P)%2)≤atX x (rationalDerivative H)+atX x d.R+atX x d.P)) 
+  (hb:rationalDerivative (H*B)=0)
+  {g:E} (gn:g≠0) (gs:g^2=H/B)
+  (ws:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3)
+  (dg:rationalDerivative g≠0)
+  {U X0 L0:E} (un:U≠0) (ud:rationalDerivative U=0)
+  (rel:rationalDerivative (W*g)=rationalDerivative g*U^2)
+  (xn:X0≠0) (ln:L0≠0) (wx:W=X0+L0) (xx:X0^2=d.k*d.R/d.P)
+  (lle:L0^2=d.R*d.V^2/d.P^3) (gl0:rationalDerivative (g*L0)=0)
+  (ld:rationalDerivative L0≠0) (dl:rationalDerivative L0*g=rationalDerivative g*L0) :
+  let Zr:=rationalDerivative g*(rationalDerivative W*U^2+g^2*rationalDerivative X0)
+  (Zr≠0 → 0≤14*atX x d.P-atX x d.V-10*atX x d.R+28*l-25*j+6*atX x (rationalDerivative W)+atX x Zr) ∧
+  (Zr=0 →
+    0≤ -atX x d.a+atX x d.a%2+9*atX x d.P-8*atX x d.R+19*l-17*j+
+      4*atX x (rationalDerivative W)+4*atX x g-2*atX x (rationalDerivative g) ∧
+    0≤ -atX x d.a+atX x d.a%2+9*atX x d.P+atX x d.V-9*atX x d.R+22*l-20*j+
+      atX x (rationalDerivative W)+4*atX x g+2*atX x (rationalDerivative g)):=by
+ intro Zr
+ have ll:=s.lo
+ have ll0:0≤l:=by clear * - ll;omega
+ have ll1:l≤1:=by clear * - ll;omega
+ have ii:0≤ i:=by have m:=s.one;clear * - m;omega
+ have jj:0≤ j:=by clear * - credit;omega
+ have hp:4*j-3*l≤atX x d.P:=by have ht:=s.ht;clear * - ht credit;omega
+ have fv:4*j-4*l≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)):=by
+  have g:=s.v0;clear * - ll credit g;omega
+ have hv:i+8*j≤2*atX x d.V+8*l+atX x d.a:=by
+  have g:=s.hv;have f:=s.fj;have il:=s.sub
+  clear * - ll credit g f il;omega
+ have rp:(atX x d.R+atX x d.P)%2=0:=by
+  rw[←zln x d.rn d.pn]
+  exact even70 x (mul_ne_zero d.rn d.pn) fr
+ have t:=congrArg (atX x) cc
+ rw[zlp x cn,zln x d.vn an] at t
+ have xh:=congrArg (atX x) eq
+ rw[zln x hn d.pn,zln x cn on] at xh
+ have yo:=congrArg (atX x) oo
+ rw[zlp x on] at yo
+ norm_num only[Nat.cast_ofNat] at t yo
+ have hh:2*atX x H=2*atX x C+atX x d.o-2*atX x d.P:=by clear * - xh yo;omega
+ have co:i-8*l+8*j≤atX x C:=by
+  have b:=d.bound x s dn an j credit
+  clear * - b t;omega
+ have ce:atX x d.k+2*atX x d.o+3*atX x d.V≤2*atX x C ∨
+     2*atX x d.a+4*atX x d.P+atX x d.V≤2*atX x C ∨
+     2*atX x d.a+2*atX x d.P+atX x d.o+2*atX x d.R+2*atX x d.V≤2*atX x C:=by
+  obtain ⟨⟨dg,_⟩,⟨au,_⟩⟩:=zlD d x dn an
+  clear * - dg au t;omega
+ obtain ⟨⟨u1,u2,u3⟩,⟨v1,v2,v3⟩⟩:=d.squareOrderBounds x
+ have zz:=(zOrder77 d x wn hw).1
+ have zu:=(zOrder77 d x wn hw).2.1
+ have zv:=(zOrder77 d x wn hw).2.2
+ have dy:=zls x hn dh
+ obtain ⟨w,jw,cv⟩:=curve
+ have jcase:j=0 ∨ j=1:=by clear * - credit;omega
+ have lj:l+j≤1:=by clear * - jcase ll1 dj;omega
+ have bb:=congrArg (atX x) bs
+ rw[zlp x bn,zlq x (mul_ne_zero (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn)) (pow_ne_zero _ d.rn),
+    zln x (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn),zln x d.onz d.vn,zlp x d.pn,zlp x d.rn] at bb
+ norm_num only [Nat.cast_ofNat] at bb
+ have db:rationalDerivative W*B*H=d.o*d.V^2/(d.R*d.P)*rationalDerivative H:=by
+  rw[hb,zero_mul] at de
+  exact add_right_cancel (de.symm.trans (CharTwo.add_self_eq_zero _).symm)
+ have db' :=congrArg (atX x) db
+ rw[zln x (mul_ne_zero wd bn) hn,zln x wd bn,
+    zln x (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn)) dh,
+    zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at db'
+ norm_num only [Nat.cast_ofNat] at db'
+ have ca:4*j-2*l≤atX x d.k:=by have hk:=s.hk;clear * - hk credit dj;omega
+ have t1:=And.intro u1 (And.intro u2 u3)
+ have t2:=And.intro v1 (And.intro v2 v3)
+ have t3:=And.intro zz (And.intro zu zv)
+ have OE:=even70 x d.onz d.od
+ have QE:=even70 x d.qn qd
+ have dw:=zls x wn wd
+ have eu:=evenD80 x wd
+ have ey:=evenD80 x dh
+ have uw:=oddHB80 x wn
+ have hy:=oddHB80 x hn
+ have gg:=congrArg (atX x) gs
+ rw[zlp x gn,zlq x hn bn] at gg
+ have tb:=zlw x (mul_ne_zero wn bn) hn
+    (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero 2 d.vn)) (mul_ne_zero d.rn d.pn)) be
+ rw[zln x wn bn,zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at tb
+ have tw:=zlw x (pow_ne_zero 2 wn) (div_ne_zero (mul_ne_zero d.kn d.rn) d.pn)
+    (div_ne_zero (mul_ne_zero d.rn (pow_ne_zero 2 d.vn)) (pow_ne_zero 3 d.pn)) ws
+ rw[zlp x wn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn,
+    zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at tw
+ norm_num only [Nat.cast_ofNat] at gg tb tw
+ rw[sub_add_eq_sub_sub] at tb db'
+ have dz:=rel
+ rw[ugO,add_comm] at dz
+ have ht:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) (mul_ne_zero wn dg) (mul_ne_zero wd gn) dz.symm
+ rw[zln x dg (pow_ne_zero _ un),zlp x un,zln x wn dg,zln x wd gn,add_comm (atX x (rationalDerivative W))] at ht
+ norm_num only [Nat.cast_ofNat] at ht
+ have xo:=congrArg (atX x) xx
+ rw[zlp x xn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn] at xo
+ have no:=congrArg (atX x) lle
+ rw[zlp x ln,zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+   zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at no
+ norm_num only [Nat.cast_ofNat] at xo no
+ have ge:(atX x g+atX x L0)%2=0:=by
+  rw[←zln x gn ln]
+  exact even70 x (mul_ne_zero gn ln) gl0
+ have ze:atX x U%2=0:=even70 x un ud
+ have Xz:rationalDerivative (X0*g)=rationalDerivative g*U^2:=by
+  rw[wx,add_mul,ufR,mul_comm L0,gl0,add_zero] at rel
+  exact rel
+ have kt:=zls x (mul_ne_zero xn gn) (show rationalDerivative (X0*g)≠0 by rw[Xz];exact mul_ne_zero dg (pow_ne_zero _ un))
+ rw[zln x xn gn,Xz,zln x dg (pow_ne_zero _ un),zlp x un] at kt
+ norm_num only [Nat.cast_ofNat] at kt
+ constructor
+ ·intro nz
+  have subn:rationalDerivative W*U^2+g^2*rationalDerivative X0≠0:=fun h=>nz (by unfold Zr;rw[h,mul_zero])
+  have ng:atX x g-atX x L0%2≤atX x (rationalDerivative g):=by
+   have q:=zls x gn dg;clear * - q ge;omega
+  have ngo:atX x L0%2=1→atX x (rationalDerivative g)=atX x g-1:=by
+   have q:=oddHB80 x gn;clear * - q ge;omega
+  have gx:(atX x g+atX x X0)%2=(atX x X0+atX x L0)%2:=by clear * - ge;omega
+  have gt:atX x X0+atX x g-(atX x X0+atX x L0)%2≤atX x (rationalDerivative g)+2*atX x U:=by clear * - ge kt;omega
+  have eqg:atX x g%2=atX x L0%2:=by clear * - ge;omega
+  have eqh:atX x H%2=atX x B%2:=by clear * - gg;omega
+  have hb2:atX x H-atX x B%2≤atX x (rationalDerivative H):=by clear * - eqh dy;omega
+  have mu:atX x (rationalDerivative g)+atX x (rationalDerivative W)+2*atX x U≤atX x Zr ∨
+    atX x (rationalDerivative g)+2*atX x g+(atX x X0-atX x X0%2)≤atX x Zr:=by
+   unfold Zr
+   rw[zln x dg subn]
+   by_cases xd:rationalDerivative X0=0
+   ·left;rw[xd,mul_zero,add_zero,zln x wd (pow_ne_zero _ un),zlp x un,add_assoc];rfl
+   have tt:=zlw x subn (mul_ne_zero wd (pow_ne_zero _ un)) (mul_ne_zero (pow_ne_zero _ gn) xd) rfl
+   rw[zln x wd (pow_ne_zero _ un),zlp x un,zln x (pow_ne_zero _ gn) xd,zlp x gn] at tt
+   norm_num only [Nat.cast_ofNat] at tt
+   have q:=zls x xn xd;clear * - tt q;omega
+  exact ILocal3HB80.row s.ha s.ho s.hq ll0 ll1 ii s.sub jj lj s.ek OE s.ev QE ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po ex.2.2 t1 t2 t3 hh ce co dw eu dy ey jw cv bb db' gg tb uw hy tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn) xo no ge ze ht kt mu ng ngo gt hb2 gx eqg eqh
+ intro ez
+ have eh:rationalDerivative W*U^2=g^2*rationalDerivative X0:=by
+  have eq0:= (mul_eq_zero.mp ez).resolve_left dg
+  exact add_right_cancel (eq0.trans (CharTwo.add_self_eq_zero _).symm)
+ have xd:rationalDerivative X0≠0:=fun e=>mul_ne_zero wd (pow_ne_zero _ un) (by rw[eh,e,mul_zero])
+ have zeq:=congrArg (atX x) eh
+ rw[zln x wd (pow_ne_zero _ un),zlp x un,zln x (pow_ne_zero _ gn) xd,zlp x gn,
+    add_comm (atX x (rationalDerivative W))] at zeq
+ norm_num only [Nat.cast_ofNat] at zeq
+ have dlv:=congrArg (atX x) dl
+ rw[zln x ld gn,zln x dg ln] at dlv
+ have dxw:rationalDerivative X0=rationalDerivative W+rationalDerivative L0:=by
+  rw[wx,ufR,add_assoc,CharTwo.add_self_eq_zero,add_zero]
+ have ds:=zlw x xd wd ld dxw
+ rw[show atX x (rationalDerivative L0)=atX x (rationalDerivative g)+atX x L0-atX x g by clear * - dlv;omega] at ds
+ exact ⟨ILocal4HB80.row s.ha s.ho s.hq ll0 ll1 ii jj lj s.ek s.ev QE ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po ex.2.2 t1 t2 t3 hh ce co dw eu dy ey jw cv bb db' gg tb uw hy tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn) xo no ge ze ht kt (zls x xn xd) zeq ds,ILocal5HB80.row s.ha s.ho s.hq ll0 ll1 ii s.sub jj lj s.ek OE s.ev QE rp ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po ex.2.2 t1 t2 t3 hh ce co dw eu dy ey jw cv bb db' gg tb uw hy tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn) xo no ze ht kt (zls x xn xd) zeq ds⟩
+set_option maxHeartbeats 8000000 in
+theorem glClose80 (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2)) (cap:∀i,D.k i≤3)
+    (sites:∀x:L,Site d x (uem D x) (ucY D x))
+    (credits:∀x:L,uk3 D x=0 ∨ uk3 D x=1 ∧
+     4-3*ucY D x≤atX x d.k ∧ 4-3*ucY D x≤atX x d.P ∧
+     4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
+    (extra:∀x:L,Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) (uem D x) (ucY D x))
+    (po:∀x:L,atX x d.a+2*atX x d.R< -1 →
+      atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
+    (kd:rationalDerivative d.k=0) (qd:rationalDerivative d.Q=0)
+    (fl:rationalDerivative (d.R*d.T)=0) {g:E} (gl:g^2=d.lam)
+    {N:E} (nn:N≠0) (norm:N/d.a=(planeMap Ndom)^3*d.R^4+(planeMap Ndom)^4*d.T^4)
+    (t ε:ℤ) (nd:spatialDegree N≤t+4194300+4*ε)
+    {C O H:E} (dn:d.den≠0) (an:d.aux≠0) (cn:C≠0) (on:O≠0) (hn:H≠0)
+    (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O) (dh:rationalDerivative H≠0)
+    (nc:2*spatialDegree C≤2*spatialDegree d.a+6*spatialDegree d.P-spatialDegree d.o-2*spatialDegree d.R)
+    (upper:2*spatialDegree (rationalDerivative H)+4*spatialDegree d.R≤4*spatialDegree d.P+(t+spatialDegree d.o))
+    (cv:∀x:L,∃w:ℤ,2*w=2*atX x C+2*atX x d.P-atX x d.V ∧
+        (w-w%2≤atX x (rationalDerivative H)+atX x d.R+atX x d.P ∨
+        2*atX x d.P+(atX x d.a+atX x d.P-(atX x d.a+atX x d.P)%2)≤atX x (rationalDerivative H)+atX x d.R+atX x d.P))
+    {W B X0 L0 G0:E} (fr:rationalDerivative (d.R*d.P)=0)
+    (wn:W≠0) (wd:rationalDerivative W≠0) (bn:B≠0) (xn:X0≠0) (ln:L0≠0) (gn:G0≠0) (gd:rationalDerivative G0≠0)
+    (wx:W=X0+L0) (xx:X0^2=d.k*d.R/d.P) (ll:L0^2=d.R*d.V^2/d.P^3)
+    (gg:G0^2=H/B) (bb:B^2=d.o*d.V*d.P^3/d.R^5)
+    (ws:2*spatialDegree W=spatialDegree d.k+spatialDegree d.R-spatialDegree d.P) (gs:2*spatialDegree G0=spatialDegree W)
+    (dg:4*spatialDegree (rationalDerivative G0) ≤ (spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P))
+    (gl0:rationalDerivative (G0*L0)=0)
+    (dw:8*spatialDegree (rationalDerivative W)≤t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T)
+    (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+    (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+    (de:rationalDerivative (H*B)*W=rationalDerivative W*B*H+d.o*d.V^2/(d.R*d.P)*rationalDerivative H)
+    (hb:rationalDerivative (H*B)=0)
+    {U:E} (un:U≠0) (ud:rationalDerivative U=0) (uu:rationalDerivative (W*G0)=rationalDerivative G0*U^2)
+    {F:E} (fn:F≠0) (ff:G0^2=W+F) (fs:2*spatialDegree F=spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P) :
+    GL80 (spatialDegree d.a) (spatialDegree d.o) (spatialDegree d.k)
+      (spatialDegree d.P) (spatialDegree d.V) (spatialDegree d.R)
+      ((D.n0+D.n1:ℕ):ℤ) D.n1 D.n3 (uby.denominator (D.gj 2)).natDegree (spatialDegree d.T) t ε:=by
+ have dl:rationalDerivative L0*G0=rationalDerivative G0*L0:=by
+  rw[ugO,mul_comm G0,add_comm] at gl0
+  exact add_right_cancel (gl0.trans (CharTwo.add_self_eq_zero _).symm)
+ have ld:rationalDerivative L0≠0:=fun e=>mul_ne_zero gd ln (by rw[←dl,e,zero_mul])
+ have w2:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3:=by rw[wx,add_pow_char _ _ 2,xx,ll]
+ let M:=rationalDerivative G0
+ let Y₀:=rationalDerivative W
+ let Zr:=M*(Y₀*U^2+G0^2*rationalDerivative X0)
+ have mn:M≠0:=gd
+ have yn:Y₀≠0:=wd
+ have dwx:rationalDerivative X0=Y₀+rationalDerivative L0:=by
+  unfold Y₀
+  rw[wx,ufR,add_assoc,CharTwo.add_self_eq_zero,add_zero]
+ have zz:Zr=G0*Y₀^2+G0*L0*M^2+F*(M*Y₀):=by
+  have uq:M*U^2=Y₀*G0+W*M:=by unfold Y₀ M;rw[←ugO,uu]
+  have gf:W+G0^2=F:=by rw[ff,←add_assoc,CharTwo.add_self_eq_zero,zero_add]
+  change rationalDerivative L0*G0=M*L0 at dl
+  calc
+   Zr=(M*U^2)*Y₀+M*G0^2*rationalDerivative X0:=by unfold Zr;ring
+   _=G0*Y₀^2+G0*M*(rationalDerivative L0*G0)+(W+G0^2)*(M*Y₀):=by rw[uq,dwx];ring
+   _=_:=by rw[dl,gf];ring
+ have sn:=mul_ne_zero mn yn
+ have fn0:=mul_ne_zero fn sn
+ have n1:=mul_ne_zero gn (pow_ne_zero 2 yn)
+ have n2:=mul_ne_zero (mul_ne_zero gn ln) (pow_ne_zero 2 mn)
+ have o1:=uc8 gn (pow_ne_zero 2 yn)
+ rw[udA yn] at o1
+ have o2:=uc8 (mul_ne_zero gn ln) (pow_ne_zero 2 mn)
+ rw[uc8 gn ln,udA mn] at o2
+ have o3:=uc8 fn sn
+ rw[uc8 mn yn] at o3
+ have ol:=congrArg spatialDegree ll
+ rw[udA ln,ufz (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    uc8 d.rn (pow_ne_zero _ d.vn),udA d.vn,udA d.pn] at ol
+ norm_num only [Nat.cast_ofNat] at o1 o2 ol
+ have row (x:L):=d.glSite80 x (sites x) (disjoint75 D x) (credits x) (extra x) (po x)
+   qd fr dn an cn on hn wn bn cc oo eq hw dh wd bb be de (cv x) hb gn gg w2 gd un ud uu xn ln wx xx ll gl0 ld dl
+ change 4*spatialDegree M≤_ at dg
+ change 8*spatialDegree Y₀≤_ at dw
+ unfold GL80
+ by_cases nz:Zr≠0
+ ·have out:=mul_ne_zero (pow_ne_zero 6 yn) nz
+  have sum:=d.abSum77 D ad cap _ out 0 0 0 14 (-1) (-10) 28 0 (-25) 0 1 (fun x=>by
+   rw[zln x (pow_ne_zero _ yn) nz,zlp x yn]
+   norm_num only [Nat.cast_ofNat]
+   have h:= (row x).1 nz
+   change 0≤14*atX x d.P-atX x d.V-10*atX x d.R+28*ucY D x-25*uk3 D x+6*atX x Y₀+atX x Zr at h
+   linarith only[h]) (by decide)
+  rw[uc8 (pow_ne_zero _ yn) nz,udA yn] at sum
+  norm_num only[Nat.cast_ofNat] at sum
+  have ub:=zlL (show G0*Y₀^2+G0*L0*M^2+F*(M*Y₀)≠0 by rwa[←zz]) _ _ _
+    (fun _=>le_of_eq o1) (fun _=>le_of_eq o2) (fun _=>le_of_eq o3)
+  rw[←zz] at ub
+  rcases ub with v|v|v
+  ·right;left;linarith only[ws,gs,sum,v,dw]
+  ·right;right;left;linarith only[ws,gs,sum,v,dw,dg,ol]
+  ·left;linarith only[sum,v,dw,dg,fs]
+ replace nz:Zr=0:=not_ne_iff.mp nz
+ have rel0:G0*Y₀^2+G0*L0*M^2=F*(M*Y₀):=by
+  exact add_right_cancel ((zz.symm.trans nz).trans (CharTwo.add_self_eq_zero _).symm)
+ have up:=ukm (show G0*Y₀^2+G0*L0*M^2≠0 by rwa[rel0])
+ rw[rel0,o1,o2,o3] at up
+ right;right;right
+ rcases le_max_iff.mp up with c|c
+ ·right
+  have out:=mul_ne_zero (mul_ne_zero yn (pow_ne_zero 4 gn)) (pow_ne_zero 2 mn)
+  have sum:=d.abSum77 D ad cap _ out (-1) 0 0 9 1 (-9) 22 0 (-20) 1 1 (fun x=>by
+   rw[zln x (mul_ne_zero yn (pow_ne_zero _ gn)) (pow_ne_zero _ mn),zln x yn (pow_ne_zero _ gn),zlp x gn,zlp x mn]
+   norm_num only [Nat.cast_ofNat]
+   linarith only[((row x).2 nz).2]) (by decide)
+  rw[uc8 (mul_ne_zero yn (pow_ne_zero _ gn)) (pow_ne_zero _ mn),uc8 yn (pow_ne_zero _ gn),udA gn,udA mn] at sum
+  norm_num only [Nat.cast_ofNat] at sum
+  linarith only[ws,gs,sum,c,dw,fs]
+ ·left
+  have out:=div_ne_zero (mul_ne_zero (pow_ne_zero 4 yn) (pow_ne_zero 4 gn)) (pow_ne_zero 2 mn)
+  have sum:=d.abSum77 D ad cap _ out (-1) 0 0 9 0 (-8) 19 0 (-17) 1 1 (fun x=>by
+   rw[zlq x (mul_ne_zero (pow_ne_zero _ yn) (pow_ne_zero _ gn)) (pow_ne_zero _ mn),
+      zln x (pow_ne_zero _ yn) (pow_ne_zero _ gn),zlp x yn,zlp x gn,zlp x mn]
+   norm_num only [Nat.cast_ofNat]
+   linarith only[((row x).2 nz).1]) (by decide)
+  rw[ufz (mul_ne_zero (pow_ne_zero _ yn) (pow_ne_zero _ gn)) (pow_ne_zero _ mn),
+     uc8 (pow_ne_zero _ yn) (pow_ne_zero _ gn),udA yn,udA gn,udA mn] at sum
+  norm_num only [Nat.cast_ofNat] at sum
+  linarith only[ws,gs,sum,c,dw,fs,ol]
+private def crt80 (g a b:E):Prop:=rationalDerivative (g*a)=rationalDerivative g*b^2
+
+private theorem crtGet80 {g:E} (gd:rationalDerivative g≠0) (a:E) : ∃b,crt80 g a b:=by
+ obtain ⟨b,eq⟩:=(uh9 _).mp (show rationalDerivative (rationalDerivative (g*a)/rationalDerivative g)=0 by
+   rw[uv7 _ _ gd,show rationalDerivative (rationalDerivative (g*a))=0 from uhJ (rationalOdd _),
+     show rationalDerivative (rationalDerivative g)=0 from uhJ (rationalOdd _)]
+   ring)
+ exact ⟨b,by unfold crt80;rw[←eq,mul_div_cancel₀ _ gd]⟩
+
+private theorem crtAdd80 {g a b c e:E} (h:crt80 g a b) (k:crt80 g c e):
+ crt80 g (a+c) (b+e):=by
+ unfold crt80 at *
+ rw[mul_add,ufR,h,k,add_pow_char _ _ 2,mul_add]
+
+private theorem crtOrd80 {g a b:E} (gn:g≠0) (gd:rationalDerivative g≠0)
+ (h:crt80 g a b) (bn:b≠0) :
+ a≠0 ∧ (∀x:L,atX x g+atX x a-1≤atX x (rationalDerivative g)+2*atX x b) ∧
+  spatialDegree (rationalDerivative g)+2*spatialDegree b≤spatialDegree g+spatialDegree a:=by
+ unfold crt80 at h
+ have n:rationalDerivative (g*a)≠0:=by rw[h];exact mul_ne_zero gd (pow_ne_zero 2 bn)
+ have an:a≠0:=by intro z;apply n;rw[z,mul_zero,umm]
+ refine ⟨an,?_,?_⟩
+ ·intro x
+  have v:=zls x (mul_ne_zero gn an) n
+  rw[h,zln x gd (pow_ne_zero _ bn),zlp x bn,zln x gn an] at v
+  norm_num only [Nat.cast_ofNat] at v
+  omega
+ ·have v:=ujh _ n
+  rw[h,uc8 gd (pow_ne_zero _ bn),udA bn,uc8 gn an] at v
+  norm_num only [Nat.cast_ofNat] at v
+  omega
+
+private theorem c3data80 {g a b c e:E} (gn:g≠0) (gd:rationalDerivative g≠0)
+ (u:crt80 g a b) (v:crt80 g b c) (w:crt80 g c e) (en:e≠0) :
+ (∀x:L,7*atX x g+atX x a-7≤7*atX x (rationalDerivative g)+8*atX x e) ∧
+ 7*spatialDegree (rationalDerivative g)+8*spatialDegree e≤7*spatialDegree g+spatialDegree a:=by
+ obtain ⟨cn,hw,sw⟩:=crtOrd80 gn gd w en
+ obtain ⟨bn,hv,sv⟩:=crtOrd80 gn gd v cn
+ obtain ⟨_,hu,su⟩:=crtOrd80 gn gd u bn
+ exact ⟨fun x=>by linarith only[hu x,hv x,hw x],by linarith only[su,sv,sw]⟩
+
+private theorem c3descent80 {g X0 L0 W U V0 T0:E} (gd:rationalDerivative g≠0)
+ (wx:W=X0+L0) (uu:rationalDerivative (W*g)=rationalDerivative g*U^2)
+ (vs:V0^2=U) (ts:T0^2=g*V0) (ud:rationalDerivative U=0) :
+ ∃R R2 R3:E, crt80 g L0 R ∧ crt80 g R R2 ∧ crt80 g R2 R3 ∧
+  crt80 g X0 (U+R) ∧ crt80 g (U+R) (V0+R2) ∧ crt80 g (V0+R2) R3:=by
+ obtain ⟨R,h⟩:=crtGet80 gd L0
+ obtain ⟨R2,k⟩:=crtGet80 gd R
+ obtain ⟨R3,u⟩:=crtGet80 gd R2
+ have r:crt80 g W U:=by unfold crt80;rw[mul_comm g];exact uu
+ have s:crt80 g U V0:=by unfold crt80;rw[ugO,ud,mul_zero,add_zero,vs]
+ have t:crt80 g V0 0:=by unfold crt80;rw[←ts,uhJ,zero_pow (by decide),mul_zero]
+ refine ⟨R,R2,R3,h,k,u,?_,crtAdd80 s k,?_⟩
+ ·have hv:=crtAdd80 r h
+  rwa[wx,add_assoc,CharTwo.add_self_eq_zero,add_zero] at hv
+ ·have hv:=crtAdd80 t u
+  rwa[zero_add] at hv
+private theorem c2bounds80 {g a b c:E} (gn:g≠0) (gd:rationalDerivative g≠0)
+ (u:crt80 g a b) (v:crt80 g b c) (cn:c≠0) :
+ (∀x:L,3*atX x g+atX x a-3≤3*atX x (rationalDerivative g)+4*atX x c) ∧
+ 3*spatialDegree (rationalDerivative g)+4*spatialDegree c≤3*spatialDegree g+spatialDegree a:=by
+ obtain ⟨bn,hv,sv⟩:=crtOrd80 gn gd v cn
+ obtain ⟨_,hu,su⟩:=crtOrd80 gn gd u bn
+ exact ⟨fun x=>by linarith only[hu x,hv x],by linarith only[su,sv]⟩
+private theorem txdeg80 {g a b c e TX T0:E} (gn:g≠0) (gd:rationalDerivative g≠0)
+ (u:crt80 g a b) (v:crt80 g b c) (ts:T0^2=g*e) (t0:rationalDerivative T0≠0)
+ (tx:TX^2=g*(e+c)) (dt:rationalDerivative TX≠0) :
+ 8*spatialDegree (rationalDerivative TX)+3*spatialDegree (rationalDerivative g)≤7*spatialDegree g+spatialDegree a ∨
+ spatialDegree (rationalDerivative TX)≤spatialDegree (rationalDerivative T0):=by
+ have s:(TX+T0)^2=g*c:=by rw[add_pow_char _ _ 2,tx,ts,mul_add,add_comm _ (g*c),add_assoc,CharTwo.add_self_eq_zero,add_zero]
+ have e0:rationalDerivative (TX+T0)+rationalDerivative T0=rationalDerivative TX:=by rw[ufR,add_assoc,CharTwo.add_self_eq_zero,add_zero]
+ by_cases w:rationalDerivative (TX+T0)=0
+ ·right;rw[w,zero_add] at e0;rw[e0]
+ have jn:TX+T0≠0:=fun z=>w (by rw[z,umm])
+ have cn:c≠0:=by intro z;apply pow_ne_zero 2 jn;rw[s,z,mul_zero]
+ have r:=congrArg spatialDegree s
+ rw[udA jn,uc8 gn cn] at r
+ norm_num only[Nat.cast_ofNat] at r
+ have i:=ukm (show rationalDerivative (TX+T0)+rationalDerivative T0≠0 by rwa[e0])
+ rw[e0] at i
+ rcases le_max_iff.mp i with h|h
+ ·left;linarith only[h,r,ujh _ w,(c2bounds80 gn gd u v cn).2]
+ right;exact h
+private theorem qApp80 (d:Data) {N X0 L0 W F g0:E} {y:ℤ}
+  (norm:N/d.a=(planeMap Ndom)^3*d.R^4+(planeMap Ndom)^4*d.T^4)
+  (nn:N≠0) (ws:X0^2=d.R/d.T) (ln:L0≠0) (wx:W=X0+L0)
+  (gn:g0≠0) (dg:4*spatialDegree g0=524288) (gd:rationalDerivative g0≠0)
+  (fn:F≠0) (ff:g0^2=W+F)
+  (cn:spatialDegree N-spatialDegree d.a-6291456-4*spatialDegree d.T≤y)
+  (yy:127≤y) (ly:8*spatialDegree L0≤y) (fy:y≤8*spatialDegree F) :
+ ∃A:E,A≠0 ∧ spatialDegree A=16384 ∧ g0+A^8≠0 ∧ 2*spatialDegree (g0+A^8)≤spatialDegree F:=by
+ obtain ⟨l,j,lp,ls,_,de⟩:=usP 7 (by decide)
+ change l.natDegree<128 at ls
+ change Ndom=l+j^128 at de
+ let P0:=planeMap j
+ have low:planeMap l≠0:=nz _ (fun z=>by rw[z,natDegree_zero] at lp;omega)
+ let M:=planeMap Ndom
+ have mn:M≠0:=Mn
+ have ds:spatialDegree M=2097152:=by unfold M;rw[spatialDegree_algebraMap,udu];rfl
+ have form:N/d.a=M^3*((X0^8+M)*d.T^4):=by
+  rw[norm,show 8=2*4 by rfl,pow_mul,ws,div_pow,add_mul,div_mul_cancel₀ _ (pow_ne_zero 4 d.tn)]
+  unfold M;ring
+ have wn:X0^8+M≠0:=by intro z;exact div_ne_zero nn d.an (by rw[form,z,zero_mul,mul_zero])
+ have dw:=congrArg spatialDegree form
+ rw[ufz nn d.an,uc8 (pow_ne_zero _ mn) (mul_ne_zero wn (pow_ne_zero _ d.tn)),udA mn,ds,
+   uc8 wn (pow_ne_zero _ d.tn),udA d.tn] at dw
+ have eq1:M=planeMap l+P0^128:=by unfold M P0;rw[de,map_add,map_pow]
+ have eq2:P0^128=M+planeMap l:=by rw[eq1,add_comm (planeMap l),add_assoc,CharTwo.add_self_eq_zero,add_zero]
+ have pn:P0≠0:=by
+  intro he
+  rw[he,zero_pow (by decide),add_zero] at eq1
+  rw[eq1,spatialDegree_algebraMap] at ds
+  omega
+ have ps:spatialDegree P0≤16384:=by
+  have t:=ukm (show M+planeMap l≠0 by rw[←eq2];exact pow_ne_zero 128 pn)
+  rw[←eq2,udA pn,ds,spatialDegree_algebraMap l] at t
+  clear * - t ls;omega
+ have ue (hn:X0^8+P0^128≠0):spatialDegree (X0^8+P0^128)≤y:=by
+  rw[eq2,←add_assoc] at hn ⊢
+  have t:=ukm hn
+  rw[spatialDegree_algebraMap] at t
+  clear * - t dw cn yy ls;omega
+ have ps0:spatialDegree P0=16384:=by
+  have t:=ukm (show planeMap l+P0^128≠0 by rw[←eq1];exact mn)
+  rw[←eq1,udA pn,ds,spatialDegree_algebraMap] at t
+  norm_num only[Nat.cast_ofNat] at t
+  clear * - t ps ls;omega
+ have nu:g0+P0^8≠0:=by
+  intro z;apply gd
+  have u:=congrArg rationalDerivative z
+  rw[ufR,show 8=4*2 by rfl,pow_mul,uhJ,add_zero,umm] at u
+  exact u
+ refine ⟨P0,pn,ps0,nu,?_⟩
+ rw[wx] at ff
+ have r:=contactAux80 2 ff gn ln fn ue ly (Or.inl rfl) 8 rfl nu
+ clear * - r fy;omega
+private theorem yBuild80 {g R R2:E} (gd:rationalDerivative g≠0)
+ (w:crt80 g R R2) : ∃Y0:E,Y0^2=g*(R+R2^2):=by
+ obtain ⟨Y0,h⟩:=(uh9 _).mp (show rationalDerivative (g*(R+R2^2))=0 by
+  rw[mul_add,ufR,w,ugO,uhJ,mul_zero,add_zero,CharTwo.add_self_eq_zero])
+ exact ⟨Y0,h.symm⟩
+private theorem yLocal80 {g S R R2 X0 U Y0:E} (gn:g≠0) (gd:rationalDerivative g≠0)
+ (x0:crt80 g X0 S) (w1:crt80 g R R2) (ud:rationalDerivative U=0) (su:S=U+R)
+ (yy:Y0^2=g*(R+R2^2)) (yd:rationalDerivative Y0≠0) (x:L) :
+ 5*atX x g+atX x X0-7≤4*atX x (rationalDerivative Y0)+3*atX x (rationalDerivative g):=by
+ have yn:Y0≠0:=by intro z;apply yd;rw[z,umm]
+ have z:rationalDerivative g*Y0^2=g^2*rationalDerivative S:=by
+  have ww:=w1
+  unfold crt80 at ww
+  rw[ugO] at ww
+  rw[yy,su,ufR,ud,zero_add]
+  calc
+   _=g*(rationalDerivative g*R+rationalDerivative g*R2^2):=by ring
+   _=_:=by rw[←ww,←add_assoc,CharTwo.add_self_eq_zero,zero_add];ring
+ have sn:rationalDerivative S≠0:=by intro e;apply mul_ne_zero gd (pow_ne_zero 2 yn);rw[z,e,mul_zero]
+ have ns:S≠0:=by intro e;apply sn;rw[e,umm]
+ have a:=(crtOrd80 gn gd x0 ns).2.1 x
+ have b:=congrArg (atX x) z
+ rw[zln x gd (pow_ne_zero 2 yn),zln x (pow_ne_zero 2 gn) sn,zlp x yn,zlp x gn] at b
+ norm_num only[Nat.cast_ofNat] at b
+ have c:=zls x ns sn;have e:=zls x yn yd
+ clear * - a b c e;omega
+private theorem yDeg80 {g R R2 L0 A Y0:E} (gn:g≠0) (gd:rationalDerivative g≠0)
+ (w0:crt80 g L0 R) (w1:crt80 g R R2) (yh:Y0^2=g*(R+R2^2))
+ (zz:rationalDerivative (g*R2)=0) (yd:rationalDerivative Y0≠0)
+ (an:A≠0) (bn:g+A^8≠0) (ag:8*spatialDegree A=spatialDegree g)
+ (f:ℤ) (fa:2*spatialDegree (g+A^8)≤f) (df:2*spatialDegree (rationalDerivative g)≤f) :
+  4*spatialDegree (rationalDerivative Y0)+3*spatialDegree (rationalDerivative g)≤3*spatialDegree g+spatialDegree L0+f:=by
+ have rn:R≠0:=by
+  intro z
+  have b:rationalDerivative g*R2^2=0:=by rw[←w1,z,mul_zero,umm]
+  have c:= (mul_eq_zero.mp b).resolve_left gd
+  have h:Y0^2=0:=by rw[yh,z,c,zero_add,mul_zero]
+  apply yd;rw[eq_zero_of_pow_eq_zero h,umm]
+ have sd:=(crtOrd80 gn gd w0 rn).2.2
+ let T:=A^4*Y0+g*R2
+ have de:rationalDerivative T=A^4*rationalDerivative Y0:=by
+  unfold T;rw[ufR,ugO,zz,add_zero,show 4=2*2 by rfl,pow_mul,uhJ,zero_mul,zero_add]
+ have du:rationalDerivative T≠0:=by rw[de];exact mul_ne_zero (pow_ne_zero 4 an) yd
+ have dd:=ujh _ du
+ rw[de,uc8 (pow_ne_zero _ an) yd,udA an] at dd
+ have tn:T≠0:=by intro e;apply du;rw[e,umm]
+ have e:T^2=A^8*g*R+g*(g+A^8)*R2^2:=by
+  unfold T;rw[add_pow_char _ _ 2,mul_pow,mul_pow,yh];ring
+ have le:2*spatialDegree T≤spatialDegree (A^8*g*R) ∨
+   R2≠0 ∧ 2*spatialDegree T≤spatialDegree (g*(g+A^8)*R2^2):=by
+  have s:=ukm (show A^8*g*R+g*(g+A^8)*R2^2≠0 by rw[←e];exact pow_ne_zero 2 tn)
+  by_cases h:R2=0
+  ·rw[h,zero_pow (by decide),mul_zero,add_zero] at e
+   left;rw[←e,udA tn];exact le_rfl
+  rw[←e,udA tn] at s
+  exact (le_max_iff.mp s).imp_right (fun k=>⟨h,k⟩)
+ norm_num only[Nat.cast_ofNat] at dd
+ rcases le with u|⟨h,u⟩
+ ·rw[uc8 (mul_ne_zero (pow_ne_zero 8 an) gn) rn,uc8 (pow_ne_zero 8 an) gn,udA an] at u
+  norm_num only[Nat.cast_ofNat] at u
+  linarith only[dd,u,sd,ag,df]
+ rw[uc8 (mul_ne_zero gn bn) (pow_ne_zero 2 h),uc8 gn bn,udA h] at u
+ norm_num only[Nat.cast_ofNat] at u
+ linarith only[dd,u,ag,fa,(c2bounds80 gn gd w0 w1 h).2]
+private theorem ksLocal80 {g S X0 R R2 L0 U V0 Y0 J0 T0 TX K0:E} (gn:g≠0) (gd:rationalDerivative g≠0)
+ (x0:crt80 g X0 S) (x1:crt80 g S (V0+R2)) (w0:crt80 g L0 R) (w1:crt80 g R R2)
+ (ud:rationalDerivative U=0) (su:S=U+R)
+ (yy:Y0^2=g*(R+R2^2)) (jq:J0^2=Y0) (en:V0+R2≠0)
+ (tn:T0≠0) (ttn:TX≠0) (tx:TX^2=g*(V0+R2))
+ (ll:(TX+T0)^2=g*R2) (ln:TX+T0≠0)
+ (kn:K0≠0) (ke:K0=g*J0+TX*(TX+T0)) (x:L) :
+ ∃r₀:ℤ, 5*atX x g+atX x X0-3≤8*r₀+3*atX x (rationalDerivative g) ∧
+    7*atX x g+atX x X0-3≤8*atX x TX+3*atX x (rationalDerivative g) ∧
+    6*atX x g+atX x (rationalDerivative (g*L0))-2≤8*atX x (TX+T0)+3*atX x (rationalDerivative g) ∧
+    min (atX x TX) (atX x T0)≤atX x (TX+T0) ∧
+    min (atX x g+r₀) (atX x TX+atX x (TX+T0))≤atX x K0:=by
+ have z:rationalDerivative g*Y0^2=g^2*rationalDerivative S:=by
+  have ww:=w1
+  unfold crt80 at ww
+  rw[ugO] at ww
+  rw[yy,su,ufR,ud,zero_add]
+  calc
+   _=g*(rationalDerivative g*R+rationalDerivative g*R2^2):=by ring
+   _=_:=by rw[←ww,←add_assoc,CharTwo.add_self_eq_zero,zero_add];ring
+ have rt: R2≠0:=by intro e;apply pow_ne_zero 2 ln;rw[ll,e,mul_zero]
+ obtain ⟨rn,hv,_⟩:=crtOrd80 gn gd w1 rt
+ have ie:=congrArg (atX x) ll
+ have jt:=congrArg (atX x) tx
+ have n:=show rationalDerivative (g*L0)=rationalDerivative g*R^2 from w0
+ have no:=congrArg (atX x) n
+ rw[zln x gd (pow_ne_zero _ rn),zlp x rn] at no
+ rw[zlp x ln,zln x gn rt] at ie
+ rw[zlp x ttn,zln x gn en] at jt
+ norm_num only[Nat.cast_ofNat] at ie jt no
+ have aux:∃r₀:ℤ, 5*atX x g+atX x X0-3≤8*r₀+3*atX x (rationalDerivative g) ∧
+    min (atX x g+r₀) (atX x TX+atX x (TX+T0))≤atX x K0:=by
+  by_cases j:J0=0
+  ·rw[j,mul_zero,zero_add] at ke
+   refine ⟨max 0 (5*atX x g+atX x X0-3-3*atX x (rationalDerivative g)),?_,?_⟩
+   ·clear * - x X0 g;omega
+   rw[ke,zln x ttn ln];exact min_le_right _ _
+  have yn:Y0≠0:=jq ▸ pow_ne_zero 2 j
+  have sn:rationalDerivative S≠0:=by intro e;apply mul_ne_zero gd (pow_ne_zero 2 yn);rw[z,e,mul_zero]
+  have ns:S≠0:=by intro e;apply sn;rw[e,umm]
+  have a:=(crtOrd80 gn gd x0 ns).2.1 x
+  have b:=congrArg (atX x) z
+  have c:=congrArg (atX x) jq
+  rw[zln x gd (pow_ne_zero 2 yn),zln x (pow_ne_zero 2 gn) sn,zlp x yn,zlp x gn] at b
+  rw[zlp x j] at c
+  norm_num only[Nat.cast_ofNat] at b c
+  refine ⟨atX x J0,?_,?_⟩
+  ·have e:=zls x ns sn
+   clear * - a b c e;omega
+  have w:=(zlw x kn (mul_ne_zero gn j) (mul_ne_zero ttn ln) ke).1
+  rwa[zln x gn j,zln x ttn ln] at w
+ obtain ⟨r,h,k⟩:=aux
+ refine ⟨r,h,?_,?_,(zlw x ln ttn tn rfl).1,k⟩
+ ·linarith only[jt,(c2bounds80 gn gd x0 x1 en).1 x]
+ linarith only[ie,no,hv x]
+private theorem kDeg80 {g W U V0 R R2 L0 F J0 TX T0 K0:E} (gn:g≠0) (gd:rationalDerivative g≠0)
+ (w0:crt80 g L0 R) (w1:crt80 g R R2)
+ (ff:g^2=W+F) (fn:F≠0) (wd:rationalDerivative W≠0) (ud:rationalDerivative U=0)
+ (uu:rationalDerivative (W*g)=rationalDerivative g*U^2)
+ (vs:V0^2=U) (jq:J0^4=g*(R+R2^2))
+ (tx:TX^2=g*(V0+R2)) (ll:(TX+T0)^2=g*R2) (ln:TX+T0≠0)
+ (kn:K0≠0) (ke:K0=g*J0+TX*(TX+T0))
+ (dg:2*spatialDegree (rationalDerivative g)≤spatialDegree F) :
+ 8*spatialDegree K0+3*spatialDegree (rationalDerivative g)≤11*spatialDegree g+spatialDegree L0+spatialDegree F ∨
+ 8*spatialDegree K0+4*spatialDegree (rationalDerivative g)≤12*spatialDegree g+spatialDegree L0+spatialDegree (rationalDerivative W) ∨
+ 8*spatialDegree K0+6*spatialDegree (rationalDerivative g)≤14*spatialDegree g+2*spatialDegree L0:=by
+ have rn:R2≠0:=by intro z;apply pow_ne_zero 2 ln;rw[ll,z,mul_zero]
+ obtain ⟨nr,_,sr⟩:=crtOrd80 gn gd w1 rn
+ have sl:=(crtOrd80 gn gd w0 nr).2.2
+ have nu:g+U≠0:=by
+  intro z;apply gd
+  have h:=congrArg rationalDerivative z
+  rwa[ufR,ud,add_zero,umm] at h
+ have du:(g+U)^2=F+g*rationalDerivative W/rationalDerivative g:=by
+  have e:U^2=W+g*rationalDerivative W/rationalDerivative g:=by
+   rw[ugO] at uu
+   field_simp
+   <;>linear_combination -uu
+  rw[add_pow_char _ _ 2,ff,e,add_add_add_comm,CharTwo.add_self_eq_zero,zero_add]
+ have su:=ukm (show F+g*rationalDerivative W/rationalDerivative g≠0 by rw[←du];exact pow_ne_zero 2 nu)
+ rw[←du,udA nu,ufz (mul_ne_zero gn wd) gd,uc8 gn wd] at su
+ have e:K0^4=g^4*(g*R+(g+U)*R2^2+R2^4):=by
+  rw[ke,show 4=2*2 by rfl,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,
+     ←pow_mul,←pow_mul,mul_pow,show 2*2=4 by decide,jq,show (TX*(TX+T0))^4=((TX*(TX+T0))^2)^2 by ring,
+     mul_pow,tx,ll,mul_pow,mul_pow,add_pow_char _ _ 2,vs]
+  ring
+ have nz:g*R+(g+U)*R2^2+R2^4≠0:=by intro z;apply pow_ne_zero 4 kn;rw[e,z,mul_zero]
+ have ek:=congrArg spatialDegree e
+ rw[udA kn,uc8 (pow_ne_zero 4 gn) nz,udA gn] at ek
+ have hi:=threeMax80 nz
+ rw[uc8 gn nr,uc8 nu (pow_ne_zero 2 rn),udA rn,udA rn] at hi
+ norm_num only[Nat.cast_ofNat] at ek hi su
+ clear * - ek hi su sl sr dg;omega
+set_option maxHeartbeats 4800000 in
+private theorem siteQ80 (d:Data) (x:L) {i l j:ℤ} (s:Site d x i l) (dj:l=0∨j=0)
+  (credit:j=0 ∨ j=1 ∧ 4-3*l≤atX x d.k ∧ 4-3*l≤atX x d.P ∧
+    4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
+  (ex:Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) i l)
+  (po:atX x d.a+2*atX x d.R< -1 → atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
+  (qd:rationalDerivative d.Q=0) (fr:rationalDerivative (d.R*d.P)=0)
+  (dn:d.den≠0) (an:d.aux≠0)
+  {C O H W B:E} (cn:C≠0) (on:O≠0) (hn:H≠0) (wn:W≠0) (bn:B≠0)
+  (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O)
+  (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+  (dh:rationalDerivative H≠0)
+  (wd:rationalDerivative W≠0)
+  (bs:B^2=d.o*d.V*d.P^3/d.R^5) (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+  (de:rationalDerivative (H*B)*W=rationalDerivative W*B*H+d.o*d.V^2/(d.R*d.P)*rationalDerivative H)
+  (curve:∃w:ℤ,2*w=2*atX x C+2*atX x d.P-atX x d.V ∧
+        (w-w%2≤atX x (rationalDerivative H)+atX x d.R+atX x d.P ∨
+        2*atX x d.P+(atX x d.a+atX x d.P-(atX x d.a+atX x d.P)%2)≤atX x (rationalDerivative H)+atX x d.R+atX x d.P)) 
+  (hb:rationalDerivative (H*B)=0)
+  {g:E} (gn:g≠0) (gs:g^2=H/B)
+  (ws:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3)
+  {U V0 X0 L0:E} (dg:rationalDerivative g≠0) (un:U≠0)
+  (rel:rationalDerivative (W*g)=rationalDerivative g*U^2)
+  (vn:V0≠0) (vs:V0^2=U)
+  (xn:X0≠0) (ln:L0≠0) (xs:X0^2=d.k*d.R/d.P) (ls:L0^2=d.R*d.V^2/d.P^3)
+  (wx:W=X0+L0) (nd:rationalDerivative (g*L0)≠0)
+  {T0:E} (tn:T0≠0) (ts:T0^2=g*V0)
+  {Z0:E} (hz:7*atX x g+atX x X0-7≤7*atX x (rationalDerivative g)+8*atX x Z0)
+  (hl:7*atX x g+atX x L0-7≤7*atX x (rationalDerivative g)+8*atX x Z0) :
+  0≤2*atX x d.a+2*atX x d.o+10*atX x d.P+4*atX x d.V-12*atX x d.R+18*l-17*j-2*(atX x d.a%2)+
+     2*atX x (rationalDerivative W)-4*atX x H+atX x (rationalDerivative g)+8*atX x Z0+7*atX x (rationalDerivative g):=by
+ have ll:=s.lo
+ have ll0:0≤l:=by clear * - ll;omega
+ have ll1:l≤1:=by clear * - ll;omega
+ have ii:0≤ i:=by have m:=s.one;clear * - m;omega
+ have jj:0≤ j:=by clear * - credit;omega
+ have hp:4*j-3*l≤atX x d.P:=by have ht:=s.ht;clear * - ht credit;omega
+ have fv:4*j-4*l≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)):=by
+  have g:=s.v0;clear * - ll credit g;omega
+ have hv:i+8*j≤2*atX x d.V+8*l+atX x d.a:=by
+  have g:=s.hv;have f:=s.fj;have il:=s.sub
+  clear * - ll credit g f il;omega
+ have rp:(atX x d.R+atX x d.P)%2=0:=by
+  rw[←zln x d.rn d.pn]
+  exact even70 x (mul_ne_zero d.rn d.pn) fr
+ have t:=congrArg (atX x) cc
+ rw[zlp x cn,zln x d.vn an] at t
+ have xh:=congrArg (atX x) eq
+ rw[zln x hn d.pn,zln x cn on] at xh
+ have yo:=congrArg (atX x) oo
+ rw[zlp x on] at yo
+ norm_num only[Nat.cast_ofNat] at t yo
+ have hh:2*atX x H=2*atX x C+atX x d.o-2*atX x d.P:=by clear * - xh yo;omega
+ have co:i-8*l+8*j≤atX x C:=by
+  have b:=d.bound x s dn an j credit
+  clear * - b t;omega
+ have ce:atX x d.k+2*atX x d.o+3*atX x d.V≤2*atX x C ∨
+     2*atX x d.a+4*atX x d.P+atX x d.V≤2*atX x C ∨
+     2*atX x d.a+2*atX x d.P+atX x d.o+2*atX x d.R+2*atX x d.V≤2*atX x C:=by
+  obtain ⟨⟨dg,_⟩,⟨au,_⟩⟩:=zlD d x dn an
+  clear * - dg au t;omega
+ obtain ⟨⟨u1,u2,u3⟩,⟨v1,v2,v3⟩⟩:=d.squareOrderBounds x
+ have zz:=(zOrder77 d x wn hw).1
+ have zu:=(zOrder77 d x wn hw).2.1
+ have zv:=(zOrder77 d x wn hw).2.2
+ have dy:=zls x hn dh
+ obtain ⟨w,jw,cv⟩:=curve
+ have jcase:j=0 ∨ j=1:=by clear * - credit;omega
+ have lj:l+j≤1:=by clear * - jcase ll1 dj;omega
+ have bb:=congrArg (atX x) bs
+ rw[zlp x bn,zlq x (mul_ne_zero (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn)) (pow_ne_zero _ d.rn),
+    zln x (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn),zln x d.onz d.vn,zlp x d.pn,zlp x d.rn] at bb
+ norm_num only [Nat.cast_ofNat] at bb
+ have db:rationalDerivative W*B*H=d.o*d.V^2/(d.R*d.P)*rationalDerivative H:=by
+  rw[hb,zero_mul] at de
+  exact add_right_cancel (de.symm.trans (CharTwo.add_self_eq_zero _).symm)
+ have db' :=congrArg (atX x) db
+ rw[zln x (mul_ne_zero wd bn) hn,zln x wd bn,
+    zln x (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn)) dh,
+    zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at db'
+ norm_num only [Nat.cast_ofNat] at db'
+ have ca:4*j-2*l≤atX x d.k:=by have hk:=s.hk;clear * - hk credit dj;omega
+ have t1:=And.intro u1 (And.intro u2 u3)
+ have t2:=And.intro v1 (And.intro v2 v3)
+ have t3:=And.intro zz (And.intro zu zv)
+ have OE:=even70 x d.onz d.od
+ have QE:=even70 x d.qn qd
+ have dw:=zls x wn wd
+ have eu:=evenD80 x wd
+ have ey:=evenD80 x dh
+ have uw:=oddHB80 x wn
+ have hy:=oddHB80 x hn
+ have gg:=congrArg (atX x) gs
+ rw[zlp x gn,zlq x hn bn] at gg
+ have tb:=zlw x (mul_ne_zero wn bn) hn
+    (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero 2 d.vn)) (mul_ne_zero d.rn d.pn)) be
+ rw[zln x wn bn,zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at tb
+ have tw:=zlw x (pow_ne_zero 2 wn) (div_ne_zero (mul_ne_zero d.kn d.rn) d.pn)
+    (div_ne_zero (mul_ne_zero d.rn (pow_ne_zero 2 d.vn)) (pow_ne_zero 3 d.pn)) ws
+ rw[zlp x wn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn,
+    zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at tw
+ norm_num only [Nat.cast_ofNat] at gg tb tw
+ rw[sub_add_eq_sub_sub] at tb db'
+ have dz:=rel
+ rw[ugO,add_comm] at dz
+ have ht:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) (mul_ne_zero wn dg) (mul_ne_zero wd gn) dz.symm
+ rw[zln x dg (pow_ne_zero _ un),zlp x un,zln x wn dg,zln x wd gn,add_comm (atX x (rationalDerivative W))] at ht
+ have kt:=zls x (mul_ne_zero wn gn) (show rationalDerivative (W*g)≠0 by rw[rel];exact mul_ne_zero dg (pow_ne_zero _ un))
+ rw[zln x wn gn,rel,zln x dg (pow_ne_zero _ un),zlp x un] at kt
+ norm_num only [Nat.cast_ofNat] at ht kt
+
+ have wgodd:=oddHB80 x (mul_ne_zero wn gn)
+ rw[zln x wn gn,rel,zln x dg (pow_ne_zero _ un),zlp x un] at wgodd
+ have vv:=congrArg (atX x) vs
+ rw[zlp x vn] at vv
+ norm_num only [Nat.cast_ofNat] at wgodd vv
+ have tt:=congrArg (atX x) ts
+ rw[zlp x tn,zln x gn vn] at tt
+ have xx:=congrArg (atX x) xs
+ rw[zlp x xn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn] at xx
+ have xl:=congrArg (atX x) ls
+ rw[zlp x ln,zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at xl
+ norm_num only [Nat.cast_ofNat] at tt xx xl
+ obtain ⟨hd0,ha0⟩:=zlD d x dn an
+ rw[show atX x d.aux=2*atX x C-atX x d.V by clear * - t;omega] at ha0
+ have dl:=zls x (mul_ne_zero gn ln) nd
+ have dn2:=evenD80 x nd
+ have do2:=oddHB80 x (mul_ne_zero gn ln)
+ rw[zln x gn ln] at dl do2
+ have mi:rationalDerivative g*U^2=rationalDerivative (g*X0)+rationalDerivative (g*L0):=by
+  rw[←rel,wx,add_mul,mul_comm X0,mul_comm L0,ufR]
+ have mp:min (atX x (rationalDerivative (g*L0))) (atX x (rationalDerivative g)+2*atX x U)≥
+   atX x g+atX x X0-(atX x g+atX x X0)%2 ∨
+   atX x (rationalDerivative (g*L0))=atX x (rationalDerivative g)+2*atX x U:=by
+  by_cases h:rationalDerivative (g*X0)=0
+  ·right;rw[h,zero_add] at mi
+   rw[←mi,zln x dg (pow_ne_zero _ un),zlp x un];rfl
+  have ij:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) h nd mi
+  rw[zln x dg (pow_ne_zero _ un),zlp x un] at ij
+  norm_num only [Nat.cast_ofNat] at ij
+  have io:=zls x (mul_ne_zero gn xn) h
+  rw[zln x gn xn] at io
+  clear * - ij io;omega
+ exact Closer21HB80.row (E0:=atX x Z0) s.ha s.ho s.hq ll0 ll1 ii s.sub jj lj s.ek OE s.ev QE rp ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po t1 t2 t3 hh co dw eu dy ey jw cv bb db' gg tb hd0 ha0 uw hy tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn) kt wgodd ht vv tt xx xl dl do2 mp (by linarith only[hz]) (by linarith only[hl])
+set_option maxHeartbeats 4800000 in
+private theorem siteQ22 (d:Data) (x:L) {i l j:ℤ} (s:Site d x i l) (dj:l=0∨j=0)
+  (credit:j=0 ∨ j=1 ∧ 4-3*l≤atX x d.k ∧ 4-3*l≤atX x d.P ∧
+    4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
+  (ex:Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) i l)
+  (po:atX x d.a+2*atX x d.R< -1 → atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
+  (qd:rationalDerivative d.Q=0) (fr:rationalDerivative (d.R*d.P)=0)
+  (dn:d.den≠0) (an:d.aux≠0)
+  {C O H W B:E} (cn:C≠0) (on:O≠0) (hn:H≠0) (wn:W≠0) (bn:B≠0)
+  (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O)
+  (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+  (dh:rationalDerivative H≠0)
+  (wd:rationalDerivative W≠0)
+  (bs:B^2=d.o*d.V*d.P^3/d.R^5) (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+  (de:rationalDerivative (H*B)*W=rationalDerivative W*B*H+d.o*d.V^2/(d.R*d.P)*rationalDerivative H)
+  (curve:∃w:ℤ,2*w=2*atX x C+2*atX x d.P-atX x d.V ∧
+        (w-w%2≤atX x (rationalDerivative H)+atX x d.R+atX x d.P ∨
+        2*atX x d.P+(atX x d.a+atX x d.P-(atX x d.a+atX x d.P)%2)≤atX x (rationalDerivative H)+atX x d.R+atX x d.P)) 
+  (hb:rationalDerivative (H*B)=0)
+  {g:E} (gn:g≠0) (gs:g^2=H/B)
+  (ws:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3)
+  {U V0 X0 L0:E} (dg:rationalDerivative g≠0) (un:U≠0)
+  (rel:rationalDerivative (W*g)=rationalDerivative g*U^2)
+  (vn:V0≠0) (vs:V0^2=U)
+  (xn:X0≠0) (ln:L0≠0) (xs:X0^2=d.k*d.R/d.P) (ls:L0^2=d.R*d.V^2/d.P^3)
+  (wx:W=X0+L0) (nd:rationalDerivative (g*L0)≠0)
+  {T0:E} (tn:T0≠0) (ts:T0^2=g*V0)
+  {E0 TX:E} (en:E0≠0) (ttn:TX≠0) (tx:TX^2=g*E0)
+  (txd:rationalDerivative TX≠0)
+  (he:3*atX x g+atX x X0-3≤3*atX x (rationalDerivative g)+4*atX x E0) :
+  0≤2*atX x d.o+30*atX x d.P-2*atX x d.V-25*atX x d.R+41*l-34*j+
+   9*atX x (rationalDerivative W)-4*atX x H+3*atX x (rationalDerivative g)+2*atX x (rationalDerivative (g*L0))+
+   8*atX x (rationalDerivative TX)+3*atX x (rationalDerivative g):=by
+ have ll:=s.lo
+ have ll0:0≤l:=by clear * - ll;omega
+ have ll1:l≤1:=by clear * - ll;omega
+ have ii:0≤ i:=by have m:=s.one;clear * - m;omega
+ have jj:0≤ j:=by clear * - credit;omega
+ have hp:4*j-3*l≤atX x d.P:=by have ht:=s.ht;clear * - ht credit;omega
+ have fv:4*j-4*l≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)):=by
+  have g:=s.v0;clear * - ll credit g;omega
+ have hv:i+8*j≤2*atX x d.V+8*l+atX x d.a:=by
+  have g:=s.hv;have f:=s.fj;have il:=s.sub
+  clear * - ll credit g f il;omega
+ have rp:(atX x d.R+atX x d.P)%2=0:=by
+  rw[←zln x d.rn d.pn]
+  exact even70 x (mul_ne_zero d.rn d.pn) fr
+ have t:=congrArg (atX x) cc
+ rw[zlp x cn,zln x d.vn an] at t
+ have xh:=congrArg (atX x) eq
+ rw[zln x hn d.pn,zln x cn on] at xh
+ have yo:=congrArg (atX x) oo
+ rw[zlp x on] at yo
+ norm_num only[Nat.cast_ofNat] at t yo
+ have hh:2*atX x H=2*atX x C+atX x d.o-2*atX x d.P:=by clear * - xh yo;omega
+ have co:i-8*l+8*j≤atX x C:=by
+  have b:=d.bound x s dn an j credit
+  clear * - b t;omega
+ have ce:atX x d.k+2*atX x d.o+3*atX x d.V≤2*atX x C ∨
+     2*atX x d.a+4*atX x d.P+atX x d.V≤2*atX x C ∨
+     2*atX x d.a+2*atX x d.P+atX x d.o+2*atX x d.R+2*atX x d.V≤2*atX x C:=by
+  obtain ⟨⟨dg,_⟩,⟨au,_⟩⟩:=zlD d x dn an
+  clear * - dg au t;omega
+ obtain ⟨⟨u1,u2,u3⟩,⟨v1,v2,v3⟩⟩:=d.squareOrderBounds x
+ have zz:=(zOrder77 d x wn hw).1
+ have zu:=(zOrder77 d x wn hw).2.1
+ have zv:=(zOrder77 d x wn hw).2.2
+ have dy:=zls x hn dh
+ obtain ⟨w,jw,cv⟩:=curve
+ have jcase:j=0 ∨ j=1:=by clear * - credit;omega
+ have lj:l+j≤1:=by clear * - jcase ll1 dj;omega
+ have bb:=congrArg (atX x) bs
+ rw[zlp x bn,zlq x (mul_ne_zero (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn)) (pow_ne_zero _ d.rn),
+    zln x (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn),zln x d.onz d.vn,zlp x d.pn,zlp x d.rn] at bb
+ norm_num only [Nat.cast_ofNat] at bb
+ have db:rationalDerivative W*B*H=d.o*d.V^2/(d.R*d.P)*rationalDerivative H:=by
+  rw[hb,zero_mul] at de
+  exact add_right_cancel (de.symm.trans (CharTwo.add_self_eq_zero _).symm)
+ have db' :=congrArg (atX x) db
+ rw[zln x (mul_ne_zero wd bn) hn,zln x wd bn,
+    zln x (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn)) dh,
+    zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at db'
+ norm_num only [Nat.cast_ofNat] at db'
+ have ca:4*j-2*l≤atX x d.k:=by have hk:=s.hk;clear * - hk credit dj;omega
+ have t1:=And.intro u1 (And.intro u2 u3)
+ have t2:=And.intro v1 (And.intro v2 v3)
+ have t3:=And.intro zz (And.intro zu zv)
+ have OE:=even70 x d.onz d.od
+ have QE:=even70 x d.qn qd
+ have dw:=zls x wn wd
+ have eu:=evenD80 x wd
+ have ey:=evenD80 x dh
+ have uw:=oddHB80 x wn
+ have hy:=oddHB80 x hn
+ have gg:=congrArg (atX x) gs
+ rw[zlp x gn,zlq x hn bn] at gg
+ have tb:=zlw x (mul_ne_zero wn bn) hn
+    (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero 2 d.vn)) (mul_ne_zero d.rn d.pn)) be
+ rw[zln x wn bn,zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at tb
+ have tw:=zlw x (pow_ne_zero 2 wn) (div_ne_zero (mul_ne_zero d.kn d.rn) d.pn)
+    (div_ne_zero (mul_ne_zero d.rn (pow_ne_zero 2 d.vn)) (pow_ne_zero 3 d.pn)) ws
+ rw[zlp x wn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn,
+    zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at tw
+ norm_num only [Nat.cast_ofNat] at gg tb tw
+ rw[sub_add_eq_sub_sub] at tb db'
+ have dz:=rel
+ rw[ugO,add_comm] at dz
+ have ht:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) (mul_ne_zero wn dg) (mul_ne_zero wd gn) dz.symm
+ rw[zln x dg (pow_ne_zero _ un),zlp x un,zln x wn dg,zln x wd gn,add_comm (atX x (rationalDerivative W))] at ht
+ have kt:=zls x (mul_ne_zero wn gn) (show rationalDerivative (W*g)≠0 by rw[rel];exact mul_ne_zero dg (pow_ne_zero _ un))
+ rw[zln x wn gn,rel,zln x dg (pow_ne_zero _ un),zlp x un] at kt
+ norm_num only [Nat.cast_ofNat] at ht kt
+
+ have wgodd:=oddHB80 x (mul_ne_zero wn gn)
+ rw[zln x wn gn,rel,zln x dg (pow_ne_zero _ un),zlp x un] at wgodd
+ have vv:=congrArg (atX x) vs
+ rw[zlp x vn] at vv
+ norm_num only [Nat.cast_ofNat] at wgodd vv
+ have tt:=congrArg (atX x) ts
+ rw[zlp x tn,zln x gn vn] at tt
+ have xx:=congrArg (atX x) xs
+ rw[zlp x xn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn] at xx
+ have xl:=congrArg (atX x) ls
+ rw[zlp x ln,zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at xl
+ norm_num only [Nat.cast_ofNat] at tt xx xl
+ obtain ⟨hd0,ha0⟩:=zlD d x dn an
+ rw[show atX x d.aux=2*atX x C-atX x d.V by clear * - t;omega] at ha0
+ have dl:=zls x (mul_ne_zero gn ln) nd
+ have dn2:=evenD80 x nd
+ have do2:=oddHB80 x (mul_ne_zero gn ln)
+ rw[zln x gn ln] at dl do2
+ have mi:rationalDerivative g*U^2=rationalDerivative (g*X0)+rationalDerivative (g*L0):=by
+  rw[←rel,wx,add_mul,mul_comm X0,mul_comm L0,ufR]
+ have mp:min (atX x (rationalDerivative (g*L0))) (atX x (rationalDerivative g)+2*atX x U)≥
+   atX x g+atX x X0-(atX x g+atX x X0)%2 ∨
+   atX x (rationalDerivative (g*L0))=atX x (rationalDerivative g)+2*atX x U:=by
+  by_cases h:rationalDerivative (g*X0)=0
+  ·right;rw[h,zero_add] at mi
+   rw[←mi,zln x dg (pow_ne_zero _ un),zlp x un];rfl
+  have ij:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) h nd mi
+  rw[zln x dg (pow_ne_zero _ un),zlp x un] at ij
+  norm_num only [Nat.cast_ofNat] at ij
+  have io:=zls x (mul_ne_zero gn xn) h
+  rw[zln x gn xn] at io
+  clear * - ij io;omega
+ have mp2:(atX x g+atX x X0)%2=1 →
+   min (atX x (rationalDerivative (g*L0))) (atX x (rationalDerivative g)+2*atX x U)≤atX x g+atX x X0-1:=by
+  intro ho
+  have h:rationalDerivative (g*X0)≠0:=by
+   intro he
+   have hz:atX x (g*X0)%2=0:=even70 x (mul_ne_zero gn xn) he
+   rw[zln x gn xn] at hz
+   exact zero_ne_one (hz.symm.trans ho)
+  have j1:=oddHB80 x (mul_ne_zero gn xn)
+  rw[zln x gn xn] at j1
+  have ij:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) h nd mi
+  rw[zln x dg (pow_ne_zero _ un),zlp x un] at ij
+  norm_num only [Nat.cast_ofNat] at ij
+  specialize j1 ho
+  clear * - ij j1;omega
+ have xeq:=congrArg (atX x) tx
+ rw[zlp x ttn,zln x gn en] at xeq
+ norm_num only [Nat.cast_ofNat] at xeq
+ have txo:=zls x ttn txd
+ have txe:=evenD80 x txd
+ exact Closer22HB80.row s.ha s.ho s.hq ll0 ll1 ii s.sub jj lj s.ek OE s.ev QE ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po ex.2.2 t1 t2 t3 hh co dw eu dy ey jw cv bb db' gg tb hd0 ha0 uw hy tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn) kt wgodd ht vv tt xx xl dl dn2 do2 mp mp2 (by clear * - he xeq txo;omega) txe
+set_option maxHeartbeats 4800000 in
+private theorem siteQ23 (d:Data) (x:L) {i l j:ℤ} (s:Site d x i l) (dj:l=0∨j=0)
+  (credit:j=0 ∨ j=1 ∧ 4-3*l≤atX x d.k ∧ 4-3*l≤atX x d.P ∧
+    4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
+  (ex:Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) i l)
+  (po:atX x d.a+2*atX x d.R< -1 → atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
+  (qd:rationalDerivative d.Q=0) (fr:rationalDerivative (d.R*d.P)=0)
+  (dn:d.den≠0) (an:d.aux≠0)
+  {C O H W B:E} (cn:C≠0) (on:O≠0) (hn:H≠0) (wn:W≠0) (bn:B≠0)
+  (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O)
+  (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+  (dh:rationalDerivative H≠0)
+  (wd:rationalDerivative W≠0)
+  (bs:B^2=d.o*d.V*d.P^3/d.R^5) (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+  (de:rationalDerivative (H*B)*W=rationalDerivative W*B*H+d.o*d.V^2/(d.R*d.P)*rationalDerivative H)
+  (curve:∃w:ℤ,2*w=2*atX x C+2*atX x d.P-atX x d.V ∧
+        (w-w%2≤atX x (rationalDerivative H)+atX x d.R+atX x d.P ∨
+        2*atX x d.P+(atX x d.a+atX x d.P-(atX x d.a+atX x d.P)%2)≤atX x (rationalDerivative H)+atX x d.R+atX x d.P)) 
+  (hb:rationalDerivative (H*B)=0)
+  {g:E} (gn:g≠0) (gs:g^2=H/B)
+  (ws:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3) (dg:rationalDerivative g≠0) :
+  0≤3*atX x d.P-2*atX x d.R+7*l-5*j+2*atX x (rationalDerivative g):=by
+ have ll:=s.lo
+ have ll0:0≤l:=by clear * - ll;omega
+ have ll1:l≤1:=by clear * - ll;omega
+ have ii:0≤ i:=by have m:=s.one;clear * - m;omega
+ have jj:0≤ j:=by clear * - credit;omega
+ have hp:4*j-3*l≤atX x d.P:=by have ht:=s.ht;clear * - ht credit;omega
+ have fv:4*j-4*l≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)):=by
+  have g:=s.v0;clear * - ll credit g;omega
+ have hv:i+8*j≤2*atX x d.V+8*l+atX x d.a:=by
+  have g:=s.hv;have f:=s.fj;have il:=s.sub
+  clear * - ll credit g f il;omega
+ have rp:(atX x d.R+atX x d.P)%2=0:=by
+  rw[←zln x d.rn d.pn]
+  exact even70 x (mul_ne_zero d.rn d.pn) fr
+ have t:=congrArg (atX x) cc
+ rw[zlp x cn,zln x d.vn an] at t
+ have xh:=congrArg (atX x) eq
+ rw[zln x hn d.pn,zln x cn on] at xh
+ have yo:=congrArg (atX x) oo
+ rw[zlp x on] at yo
+ norm_num only[Nat.cast_ofNat] at t yo
+ have hh:2*atX x H=2*atX x C+atX x d.o-2*atX x d.P:=by clear * - xh yo;omega
+ have co:i-8*l+8*j≤atX x C:=by
+  have b:=d.bound x s dn an j credit
+  clear * - b t;omega
+ have ce:atX x d.k+2*atX x d.o+3*atX x d.V≤2*atX x C ∨
+     2*atX x d.a+4*atX x d.P+atX x d.V≤2*atX x C ∨
+     2*atX x d.a+2*atX x d.P+atX x d.o+2*atX x d.R+2*atX x d.V≤2*atX x C:=by
+  obtain ⟨⟨dg,_⟩,⟨au,_⟩⟩:=zlD d x dn an
+  clear * - dg au t;omega
+ obtain ⟨⟨u1,u2,u3⟩,⟨v1,v2,v3⟩⟩:=d.squareOrderBounds x
+ have zz:=(zOrder77 d x wn hw).1
+ have zu:=(zOrder77 d x wn hw).2.1
+ have zv:=(zOrder77 d x wn hw).2.2
+ have dy:=zls x hn dh
+ obtain ⟨w,jw,cv⟩:=curve
+ have jcase:j=0 ∨ j=1:=by clear * - credit;omega
+ have lj:l+j≤1:=by clear * - jcase ll1 dj;omega
+ have bb:=congrArg (atX x) bs
+ rw[zlp x bn,zlq x (mul_ne_zero (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn)) (pow_ne_zero _ d.rn),
+    zln x (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn),zln x d.onz d.vn,zlp x d.pn,zlp x d.rn] at bb
+ norm_num only [Nat.cast_ofNat] at bb
+ have db:rationalDerivative W*B*H=d.o*d.V^2/(d.R*d.P)*rationalDerivative H:=by
+  rw[hb,zero_mul] at de
+  exact add_right_cancel (de.symm.trans (CharTwo.add_self_eq_zero _).symm)
+ have db' :=congrArg (atX x) db
+ rw[zln x (mul_ne_zero wd bn) hn,zln x wd bn,
+    zln x (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn)) dh,
+    zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at db'
+ norm_num only [Nat.cast_ofNat] at db'
+ have ca:4*j-2*l≤atX x d.k:=by have hk:=s.hk;clear * - hk credit dj;omega
+ have t1:=And.intro u1 (And.intro u2 u3)
+ have t2:=And.intro v1 (And.intro v2 v3)
+ have t3:=And.intro zz (And.intro zu zv)
+ have OE:=even70 x d.onz d.od
+ have QE:=even70 x d.qn qd
+ have dw:=zls x wn wd
+ have eu:=evenD80 x wd
+ have ey:=evenD80 x dh
+ have uw:=oddHB80 x wn
+ have hy:=oddHB80 x hn
+ have gg:=congrArg (atX x) gs
+ rw[zlp x gn,zlq x hn bn] at gg
+ have tb:=zlw x (mul_ne_zero wn bn) hn
+    (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero 2 d.vn)) (mul_ne_zero d.rn d.pn)) be
+ rw[zln x wn bn,zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at tb
+ have tw:=zlw x (pow_ne_zero 2 wn) (div_ne_zero (mul_ne_zero d.kn d.rn) d.pn)
+    (div_ne_zero (mul_ne_zero d.rn (pow_ne_zero 2 d.vn)) (pow_ne_zero 3 d.pn)) ws
+ rw[zlp x wn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn,
+    zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at tw
+ norm_num only [Nat.cast_ofNat] at gg tb tw
+ rw[sub_add_eq_sub_sub] at tb db'
+ exact Closer23HB80.row s.ha s.ho ll0 ll1 ii jj lj OE s.ev QE rp ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po ex.2.2 t1 t2 t3 hh ce co dw eu dy jw cv bb db' gg tb uw tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn)
+set_option maxHeartbeats 4900000 in
+private theorem qZero23 (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2)) (cap:∀i,D.k i≤3)
+    (sites:∀x:L,Site d x (uem D x) (ucY D x))
+    (credits:∀x:L,uk3 D x=0 ∨ uk3 D x=1 ∧
+     4-3*ucY D x≤atX x d.k ∧ 4-3*ucY D x≤atX x d.P ∧
+     4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
+    (extra:∀x:L,Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) (uem D x) (ucY D x))
+    (po:∀x:L,atX x d.a+2*atX x d.R< -1 →
+      atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
+    (qd:rationalDerivative d.Q=0) (t ε:ℤ)
+    {C O H:E} (dn:d.den≠0) (an:d.aux≠0) (cn:C≠0) (on:O≠0) (hn:H≠0)
+    (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O) (dh:rationalDerivative H≠0)
+    (cv:∀x:L,∃w:ℤ,2*w=2*atX x C+2*atX x d.P-atX x d.V ∧
+        (w-w%2≤atX x (rationalDerivative H)+atX x d.R+atX x d.P ∨
+        2*atX x d.P+(atX x d.a+atX x d.P-(atX x d.a+atX x d.P)%2)≤atX x (rationalDerivative H)+atX x d.R+atX x d.P))
+    {W B G0 L0 U V0 R R2:E} (fr:rationalDerivative (d.R*d.P)=0)
+    (wn:W≠0) (wd:rationalDerivative W≠0) (bn:B≠0) (gn:G0≠0) (gd:rationalDerivative G0≠0)
+    (gg:G0^2=H/B) (bb:B^2=d.o*d.V*d.P^3/d.R^5)
+    (ws:2*spatialDegree W=524288) (gs:2*spatialDegree G0=spatialDegree W)
+    (lh:2*spatialDegree L0=spatialDegree d.R+2*spatialDegree d.V-3*spatialDegree d.P)
+    (dw:8*spatialDegree (rationalDerivative W)≤t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T)
+    (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+    (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+    (de:rationalDerivative (H*B)*W=rationalDerivative W*B*H+d.o*d.V^2/(d.R*d.P)*rationalDerivative H)
+    (hb:rationalDerivative (H*B)=0) (ws0:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3)
+    (un:U≠0) (uu:rationalDerivative (W*G0)=rationalDerivative G0*U^2)
+    (vn:V0≠0) (vs:V0^2=U)
+    (w0:crt80 G0 L0 R) (w1:crt80 G0 R R2) (en:V0+R2=0) :
+    32*131072+4*(spatialDegree d.R+2*spatialDegree d.V-3*spatialDegree d.P)≤3*(t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T) ∨
+    0≤3*(3*spatialDegree d.P-2*spatialDegree d.R+7*((D.n0+D.n1:ℕ):ℤ)-5*D.n3)+2*131072+(spatialDegree d.R+2*spatialDegree d.V-3*spatialDegree d.P):=by
+ have ee:V0=R2:=add_right_cancel (en.trans (CharTwo.add_self_eq_zero R2).symm)
+ rw[←ee] at w1
+ have cb:=(c2bounds80 gn gd w0 w1 vn).2
+ have vu:=congrArg spatialDegree vs
+ rw[udA vn,show ((2:ℕ):ℤ)=2 by rfl] at vu
+ have eqw:W*rationalDerivative G0=rationalDerivative G0*U^2+rationalDerivative W*G0:=by
+  rw[←uu,ugO,add_comm (rationalDerivative W*G0),add_assoc,CharTwo.add_self_eq_zero,add_zero]
+ have sw:=ukm (show rationalDerivative G0*U^2+rationalDerivative W*G0≠0 by rw[←eqw];exact mul_ne_zero wn gd)
+ rw[←eqw,uc8 wn gd,uc8 gd (pow_ne_zero _ un),udA un,uc8 wd gn,show ((2:ℕ):ℤ)=2 by rfl] at sw
+ have sum:=d.abSum77 D ad cap _ gd 0 0 0 3 0 (-2) 7 0 (-5) 0 2 (fun x=>by
+  have row:=d.siteQ23 x (sites x) (disjoint75 D x) (credits x) (extra x) (po x)
+   qd fr dn an cn on hn wn bn cc oo eq hw dh wd bb be de (cv x) hb gn gg ws0 gd
+  linarith only[row]) (by decide)
+ rcases le_max_iff.mp sw with h|h
+ ·right;linarith only[h,ws,gs,lh,cb,vu,sum]
+ by_cases s:3*spatialDegree (rationalDerivative G0)≤spatialDegree G0+spatialDegree L0
+ ·right;linarith only[sum,s,ws,gs,lh]
+ left;linarith only[s,ws,gs,lh,dw,h]
+set_option maxHeartbeats 4800000 in
+private theorem siteQ24 (d:Data) (x:L) {i l j:ℤ} (s:Site d x i l) (dj:l=0∨j=0)
+  (credit:j=0 ∨ j=1 ∧ 4-3*l≤atX x d.k ∧ 4-3*l≤atX x d.P ∧
+    4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
+  (ex:Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) i l)
+  (po:atX x d.a+2*atX x d.R< -1 → atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
+  (qd:rationalDerivative d.Q=0) (fr:rationalDerivative (d.R*d.P)=0)
+  (dn:d.den≠0) (an:d.aux≠0)
+  {C O H W B:E} (cn:C≠0) (on:O≠0) (hn:H≠0) (wn:W≠0) (bn:B≠0)
+  (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O)
+  (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+  (dh:rationalDerivative H≠0)
+  (wd:rationalDerivative W≠0)
+  (bs:B^2=d.o*d.V*d.P^3/d.R^5) (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+  (de:rationalDerivative (H*B)*W=rationalDerivative W*B*H+d.o*d.V^2/(d.R*d.P)*rationalDerivative H)
+  (curve:∃w:ℤ,2*w=2*atX x C+2*atX x d.P-atX x d.V ∧
+        (w-w%2≤atX x (rationalDerivative H)+atX x d.R+atX x d.P ∨
+        2*atX x d.P+(atX x d.a+atX x d.P-(atX x d.a+atX x d.P)%2)≤atX x (rationalDerivative H)+atX x d.R+atX x d.P)) 
+  (hb:rationalDerivative (H*B)=0)
+  {g:E} (gn:g≠0) (gs:g^2=H/B)
+  (ws:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3)
+  {U V0 X0 L0:E} (dg:rationalDerivative g≠0) (un:U≠0)
+  (rel:rationalDerivative (W*g)=rationalDerivative g*U^2)
+  (vn:V0≠0) (vs:V0^2=U)
+  (xn:X0≠0) (ln:L0≠0) (xs:X0^2=d.k*d.R/d.P) (ls:L0^2=d.R*d.V^2/d.P^3)
+  (wx:W=X0+L0) (nd:rationalDerivative (g*L0)≠0)
+  {T0:E} (tn:T0≠0) (ts:T0^2=g*V0)
+  {Y0:E} (yd:rationalDerivative Y0≠0)
+  (he:5*atX x g+atX x X0-7≤4*atX x (rationalDerivative Y0)+3*atX x (rationalDerivative g)) :
+  0≤atX x d.o+17*atX x d.P-2*atX x d.V-13*atX x d.R+26*l-4*i-19*j+
+   6*atX x (rationalDerivative W)-2*atX x H+atX x (rationalDerivative g)+
+   4*atX x (rationalDerivative Y0)+3*atX x (rationalDerivative g):=by
+ have ll:=s.lo
+ have ll0:0≤l:=by clear * - ll;omega
+ have ll1:l≤1:=by clear * - ll;omega
+ have ii:0≤ i:=by have m:=s.one;clear * - m;omega
+ have jj:0≤ j:=by clear * - credit;omega
+ have hp:4*j-3*l≤atX x d.P:=by have ht:=s.ht;clear * - ht credit;omega
+ have fv:4*j-4*l≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)):=by
+  have g:=s.v0;clear * - ll credit g;omega
+ have hv:i+8*j≤2*atX x d.V+8*l+atX x d.a:=by
+  have g:=s.hv;have f:=s.fj;have il:=s.sub
+  clear * - ll credit g f il;omega
+ have rp:(atX x d.R+atX x d.P)%2=0:=by
+  rw[←zln x d.rn d.pn]
+  exact even70 x (mul_ne_zero d.rn d.pn) fr
+ have t:=congrArg (atX x) cc
+ rw[zlp x cn,zln x d.vn an] at t
+ have xh:=congrArg (atX x) eq
+ rw[zln x hn d.pn,zln x cn on] at xh
+ have yo:=congrArg (atX x) oo
+ rw[zlp x on] at yo
+ norm_num only[Nat.cast_ofNat] at t yo
+ have hh:2*atX x H=2*atX x C+atX x d.o-2*atX x d.P:=by clear * - xh yo;omega
+ have co:i-8*l+8*j≤atX x C:=by
+  have b:=d.bound x s dn an j credit
+  clear * - b t;omega
+ have ce:atX x d.k+2*atX x d.o+3*atX x d.V≤2*atX x C ∨
+     2*atX x d.a+4*atX x d.P+atX x d.V≤2*atX x C ∨
+     2*atX x d.a+2*atX x d.P+atX x d.o+2*atX x d.R+2*atX x d.V≤2*atX x C:=by
+  obtain ⟨⟨dg,_⟩,⟨au,_⟩⟩:=zlD d x dn an
+  clear * - dg au t;omega
+ obtain ⟨⟨u1,u2,u3⟩,⟨v1,v2,v3⟩⟩:=d.squareOrderBounds x
+ have zz:=(zOrder77 d x wn hw).1
+ have zu:=(zOrder77 d x wn hw).2.1
+ have zv:=(zOrder77 d x wn hw).2.2
+ have dy:=zls x hn dh
+ obtain ⟨w,jw,cv⟩:=curve
+ have jcase:j=0 ∨ j=1:=by clear * - credit;omega
+ have lj:l+j≤1:=by clear * - jcase ll1 dj;omega
+ have bb:=congrArg (atX x) bs
+ rw[zlp x bn,zlq x (mul_ne_zero (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn)) (pow_ne_zero _ d.rn),
+    zln x (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn),zln x d.onz d.vn,zlp x d.pn,zlp x d.rn] at bb
+ norm_num only [Nat.cast_ofNat] at bb
+ have db:rationalDerivative W*B*H=d.o*d.V^2/(d.R*d.P)*rationalDerivative H:=by
+  rw[hb,zero_mul] at de
+  exact add_right_cancel (de.symm.trans (CharTwo.add_self_eq_zero _).symm)
+ have db' :=congrArg (atX x) db
+ rw[zln x (mul_ne_zero wd bn) hn,zln x wd bn,
+    zln x (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn)) dh,
+    zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at db'
+ norm_num only [Nat.cast_ofNat] at db'
+ have ca:4*j-2*l≤atX x d.k:=by have hk:=s.hk;clear * - hk credit dj;omega
+ have t1:=And.intro u1 (And.intro u2 u3)
+ have t2:=And.intro v1 (And.intro v2 v3)
+ have t3:=And.intro zz (And.intro zu zv)
+ have OE:=even70 x d.onz d.od
+ have QE:=even70 x d.qn qd
+ have dw:=zls x wn wd
+ have eu:=evenD80 x wd
+ have ey:=evenD80 x dh
+ have uw:=oddHB80 x wn
+ have hy:=oddHB80 x hn
+ have gg:=congrArg (atX x) gs
+ rw[zlp x gn,zlq x hn bn] at gg
+ have tb:=zlw x (mul_ne_zero wn bn) hn
+    (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero 2 d.vn)) (mul_ne_zero d.rn d.pn)) be
+ rw[zln x wn bn,zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at tb
+ have tw:=zlw x (pow_ne_zero 2 wn) (div_ne_zero (mul_ne_zero d.kn d.rn) d.pn)
+    (div_ne_zero (mul_ne_zero d.rn (pow_ne_zero 2 d.vn)) (pow_ne_zero 3 d.pn)) ws
+ rw[zlp x wn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn,
+    zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at tw
+ norm_num only [Nat.cast_ofNat] at gg tb tw
+ rw[sub_add_eq_sub_sub] at tb db'
+ have dz:=rel
+ rw[ugO,add_comm] at dz
+ have ht:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) (mul_ne_zero wn dg) (mul_ne_zero wd gn) dz.symm
+ rw[zln x dg (pow_ne_zero _ un),zlp x un,zln x wn dg,zln x wd gn,add_comm (atX x (rationalDerivative W))] at ht
+ have kt:=zls x (mul_ne_zero wn gn) (show rationalDerivative (W*g)≠0 by rw[rel];exact mul_ne_zero dg (pow_ne_zero _ un))
+ rw[zln x wn gn,rel,zln x dg (pow_ne_zero _ un),zlp x un] at kt
+ norm_num only [Nat.cast_ofNat] at ht kt
+
+ have wgodd:=oddHB80 x (mul_ne_zero wn gn)
+ rw[zln x wn gn,rel,zln x dg (pow_ne_zero _ un),zlp x un] at wgodd
+ have vv:=congrArg (atX x) vs
+ rw[zlp x vn] at vv
+ norm_num only [Nat.cast_ofNat] at wgodd vv
+ have tt:=congrArg (atX x) ts
+ rw[zlp x tn,zln x gn vn] at tt
+ have xx:=congrArg (atX x) xs
+ rw[zlp x xn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn] at xx
+ have xl:=congrArg (atX x) ls
+ rw[zlp x ln,zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at xl
+ norm_num only [Nat.cast_ofNat] at tt xx xl
+ obtain ⟨hd0,ha0⟩:=zlD d x dn an
+ rw[show atX x d.aux=2*atX x C-atX x d.V by clear * - t;omega] at ha0
+ have dl:=zls x (mul_ne_zero gn ln) nd
+ have dn2:=evenD80 x nd
+ have do2:=oddHB80 x (mul_ne_zero gn ln)
+ rw[zln x gn ln] at dl do2
+ have mi:rationalDerivative g*U^2=rationalDerivative (g*X0)+rationalDerivative (g*L0):=by
+  rw[←rel,wx,add_mul,mul_comm X0,mul_comm L0,ufR]
+ have mp:min (atX x (rationalDerivative (g*L0))) (atX x (rationalDerivative g)+2*atX x U)≥
+   atX x g+atX x X0-(atX x g+atX x X0)%2 ∨
+   atX x (rationalDerivative (g*L0))=atX x (rationalDerivative g)+2*atX x U:=by
+  by_cases h:rationalDerivative (g*X0)=0
+  ·right;rw[h,zero_add] at mi
+   rw[←mi,zln x dg (pow_ne_zero _ un),zlp x un];rfl
+  have ij:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) h nd mi
+  rw[zln x dg (pow_ne_zero _ un),zlp x un] at ij
+  norm_num only [Nat.cast_ofNat] at ij
+  have io:=zls x (mul_ne_zero gn xn) h
+  rw[zln x gn xn] at io
+  clear * - ij io;omega
+ have mp2:(atX x g+atX x X0)%2=1 →
+   min (atX x (rationalDerivative (g*L0))) (atX x (rationalDerivative g)+2*atX x U)≤atX x g+atX x X0-1:=by
+  intro ho
+  have h:rationalDerivative (g*X0)≠0:=by
+   intro he
+   have hz:atX x (g*X0)%2=0:=even70 x (mul_ne_zero gn xn) he
+   rw[zln x gn xn] at hz
+   exact zero_ne_one (hz.symm.trans ho)
+  have j1:=oddHB80 x (mul_ne_zero gn xn)
+  rw[zln x gn xn] at j1
+  have ij:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) h nd mi
+  rw[zln x dg (pow_ne_zero _ un),zlp x un] at ij
+  norm_num only [Nat.cast_ofNat] at ij
+  specialize j1 ho
+  clear * - ij j1;omega
+ exact Closer24HB80.row s.ha s.ho s.hq ll0 ll1 ii s.sub jj lj s.ek OE s.ev QE ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po ex.2.2 ex.2.1 t1 t2 t3 hh co dw eu s.reg s.neg dy ey jw cv bb db' gg tb hd0 ha0 uw hy tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn) kt wgodd ht vv tt xx xl dl dn2 do2 mp mp2 he (evenD80 x yd)
+set_option maxHeartbeats 4800000 in
+private theorem kSite80 (d:Data) (x:L) {i l j:ℤ} (s:Site d x i l) (dj:l=0∨j=0)
+  (credit:j=0 ∨ j=1 ∧ 4-3*l≤atX x d.k ∧ 4-3*l≤atX x d.P ∧
+    4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
+  (ex:Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) i l)
+  (po:atX x d.a+2*atX x d.R< -1 → atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
+  (qd:rationalDerivative d.Q=0) (fr:rationalDerivative (d.R*d.P)=0)
+  (dn:d.den≠0) (an:d.aux≠0)
+  {C O H W B:E} (cn:C≠0) (on:O≠0) (hn:H≠0) (wn:W≠0) (bn:B≠0)
+  (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O)
+  (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+  (dh:rationalDerivative H≠0)
+  (wd:rationalDerivative W≠0)
+  (bs:B^2=d.o*d.V*d.P^3/d.R^5) (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+  (de:rationalDerivative (H*B)*W=rationalDerivative W*B*H+d.o*d.V^2/(d.R*d.P)*rationalDerivative H)
+  (curve:∃w:ℤ,2*w=2*atX x C+2*atX x d.P-atX x d.V ∧
+        (w-w%2≤atX x (rationalDerivative H)+atX x d.R+atX x d.P ∨
+        2*atX x d.P+(atX x d.a+atX x d.P-(atX x d.a+atX x d.P)%2)≤atX x (rationalDerivative H)+atX x d.R+atX x d.P)) 
+  (hb:rationalDerivative (H*B)=0)
+  {g:E} (gn:g≠0) (gs:g^2=H/B)
+  (ws:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3)
+  {U V0 X0 L0:E} (dg:rationalDerivative g≠0) (un:U≠0)
+  (rel:rationalDerivative (W*g)=rationalDerivative g*U^2)
+  (vn:V0≠0) (vs:V0^2=U)
+  (xn:X0≠0) (ln:L0≠0) (xs:X0^2=d.k*d.R/d.P) (ls:L0^2=d.R*d.V^2/d.P^3)
+  (wx:W=X0+L0) (nd:rationalDerivative (g*L0)≠0)
+  {T0:E} (tn:T0≠0) (ts:T0^2=g*V0)
+  (td:rationalDerivative T0≠0)
+  {TX K0:E} (dt:rationalDerivative TX=0) (ttn:TX≠0)
+  (aux:∃r₀:ℤ, 5*atX x g+atX x X0-3≤8*r₀+3*atX x (rationalDerivative g) ∧
+    7*atX x g+atX x X0-3≤8*atX x TX+3*atX x (rationalDerivative g) ∧
+    6*atX x g+atX x (rationalDerivative (g*L0))-2≤8*atX x (TX+T0)+3*atX x (rationalDerivative g) ∧
+    min (atX x TX) (atX x T0)≤atX x (TX+T0) ∧
+    min (atX x g+r₀) (atX x TX+atX x (TX+T0))≤atX x K0) :
+  (0≤atX x d.a+4*atX x d.o+29*atX x d.P+atX x d.V-29*atX x d.R+38*l-8*i-27*j-atX x d.a%2+
+   4*atX x (rationalDerivative W)-8*atX x H+atX x (rationalDerivative g)+3*atX x (rationalDerivative (g*L0))+
+   8*atX x K0+6*atX x (rationalDerivative g)) ∧
+  (0≤ -4*atX x d.a+10*atX x d.o+107*atX x d.P-11*atX x d.V-100*atX x d.R+145*l-48*i-71*j+4*(atX x d.a%2)+
+   24*atX x (rationalDerivative W)-20*atX x H+9*atX x (rationalDerivative g)+6*atX x (rationalDerivative (g*L0))+
+   3*(8*atX x (rationalDerivative T0)+atX x (rationalDerivative g))+2*(8*atX x K0+3*atX x (rationalDerivative g))):=by
+ have ll:=s.lo
+ have ll0:0≤l:=by clear * - ll;omega
+ have ll1:l≤1:=by clear * - ll;omega
+ have ii:0≤ i:=by have m:=s.one;clear * - m;omega
+ have jj:0≤ j:=by clear * - credit;omega
+ have hp:4*j-3*l≤atX x d.P:=by have ht:=s.ht;clear * - ht credit;omega
+ have fv:4*j-4*l≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)):=by
+  have g:=s.v0;clear * - ll credit g;omega
+ have hv:i+8*j≤2*atX x d.V+8*l+atX x d.a:=by
+  have g:=s.hv;have f:=s.fj;have il:=s.sub
+  clear * - ll credit g f il;omega
+ have rp:(atX x d.R+atX x d.P)%2=0:=by
+  rw[←zln x d.rn d.pn]
+  exact even70 x (mul_ne_zero d.rn d.pn) fr
+ have t:=congrArg (atX x) cc
+ rw[zlp x cn,zln x d.vn an] at t
+ have xh:=congrArg (atX x) eq
+ rw[zln x hn d.pn,zln x cn on] at xh
+ have yo:=congrArg (atX x) oo
+ rw[zlp x on] at yo
+ norm_num only[Nat.cast_ofNat] at t yo
+ have hh:2*atX x H=2*atX x C+atX x d.o-2*atX x d.P:=by clear * - xh yo;omega
+ have co:i-8*l+8*j≤atX x C:=by
+  have b:=d.bound x s dn an j credit
+  clear * - b t;omega
+ have ce:atX x d.k+2*atX x d.o+3*atX x d.V≤2*atX x C ∨
+     2*atX x d.a+4*atX x d.P+atX x d.V≤2*atX x C ∨
+     2*atX x d.a+2*atX x d.P+atX x d.o+2*atX x d.R+2*atX x d.V≤2*atX x C:=by
+  obtain ⟨⟨dg,_⟩,⟨au,_⟩⟩:=zlD d x dn an
+  clear * - dg au t;omega
+ obtain ⟨⟨u1,u2,u3⟩,⟨v1,v2,v3⟩⟩:=d.squareOrderBounds x
+ have zz:=(zOrder77 d x wn hw).1
+ have zu:=(zOrder77 d x wn hw).2.1
+ have zv:=(zOrder77 d x wn hw).2.2
+ have dy:=zls x hn dh
+ obtain ⟨w,jw,cv⟩:=curve
+ have jcase:j=0 ∨ j=1:=by clear * - credit;omega
+ have lj:l+j≤1:=by clear * - jcase ll1 dj;omega
+ have bb:=congrArg (atX x) bs
+ rw[zlp x bn,zlq x (mul_ne_zero (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn)) (pow_ne_zero _ d.rn),
+    zln x (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn),zln x d.onz d.vn,zlp x d.pn,zlp x d.rn] at bb
+ norm_num only [Nat.cast_ofNat] at bb
+ have db:rationalDerivative W*B*H=d.o*d.V^2/(d.R*d.P)*rationalDerivative H:=by
+  rw[hb,zero_mul] at de
+  exact add_right_cancel (de.symm.trans (CharTwo.add_self_eq_zero _).symm)
+ have db' :=congrArg (atX x) db
+ rw[zln x (mul_ne_zero wd bn) hn,zln x wd bn,
+    zln x (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn)) dh,
+    zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at db'
+ norm_num only [Nat.cast_ofNat] at db'
+ have ca:4*j-2*l≤atX x d.k:=by have hk:=s.hk;clear * - hk credit dj;omega
+ have t1:=And.intro u1 (And.intro u2 u3)
+ have t2:=And.intro v1 (And.intro v2 v3)
+ have t3:=And.intro zz (And.intro zu zv)
+ have OE:=even70 x d.onz d.od
+ have QE:=even70 x d.qn qd
+ have dw:=zls x wn wd
+ have eu:=evenD80 x wd
+ have ey:=evenD80 x dh
+ have uw:=oddHB80 x wn
+ have hy:=oddHB80 x hn
+ have gg:=congrArg (atX x) gs
+ rw[zlp x gn,zlq x hn bn] at gg
+ have tb:=zlw x (mul_ne_zero wn bn) hn
+    (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero 2 d.vn)) (mul_ne_zero d.rn d.pn)) be
+ rw[zln x wn bn,zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at tb
+ have tw:=zlw x (pow_ne_zero 2 wn) (div_ne_zero (mul_ne_zero d.kn d.rn) d.pn)
+    (div_ne_zero (mul_ne_zero d.rn (pow_ne_zero 2 d.vn)) (pow_ne_zero 3 d.pn)) ws
+ rw[zlp x wn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn,
+    zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at tw
+ norm_num only [Nat.cast_ofNat] at gg tb tw
+ rw[sub_add_eq_sub_sub] at tb db'
+ have dz:=rel
+ rw[ugO,add_comm] at dz
+ have ht:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) (mul_ne_zero wn dg) (mul_ne_zero wd gn) dz.symm
+ rw[zln x dg (pow_ne_zero _ un),zlp x un,zln x wn dg,zln x wd gn,add_comm (atX x (rationalDerivative W))] at ht
+ have kt:=zls x (mul_ne_zero wn gn) (show rationalDerivative (W*g)≠0 by rw[rel];exact mul_ne_zero dg (pow_ne_zero _ un))
+ rw[zln x wn gn,rel,zln x dg (pow_ne_zero _ un),zlp x un] at kt
+ norm_num only [Nat.cast_ofNat] at ht kt
+
+ have wgodd:=oddHB80 x (mul_ne_zero wn gn)
+ rw[zln x wn gn,rel,zln x dg (pow_ne_zero _ un),zlp x un] at wgodd
+ have vv:=congrArg (atX x) vs
+ rw[zlp x vn] at vv
+ norm_num only [Nat.cast_ofNat] at wgodd vv
+ have tt:=congrArg (atX x) ts
+ rw[zlp x tn,zln x gn vn] at tt
+ have xx:=congrArg (atX x) xs
+ rw[zlp x xn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn] at xx
+ have xl:=congrArg (atX x) ls
+ rw[zlp x ln,zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at xl
+ norm_num only [Nat.cast_ofNat] at tt xx xl
+ obtain ⟨hd0,ha0⟩:=zlD d x dn an
+ rw[show atX x d.aux=2*atX x C-atX x d.V by clear * - t;omega] at ha0
+ have dl:=zls x (mul_ne_zero gn ln) nd
+ have dn2:=evenD80 x nd
+ have do2:=oddHB80 x (mul_ne_zero gn ln)
+ rw[zln x gn ln] at dl do2
+ have mi:rationalDerivative g*U^2=rationalDerivative (g*X0)+rationalDerivative (g*L0):=by
+  rw[←rel,wx,add_mul,mul_comm X0,mul_comm L0,ufR]
+ have mp:min (atX x (rationalDerivative (g*L0))) (atX x (rationalDerivative g)+2*atX x U)≥
+   atX x g+atX x X0-(atX x g+atX x X0)%2 ∨
+   atX x (rationalDerivative (g*L0))=atX x (rationalDerivative g)+2*atX x U:=by
+  by_cases h:rationalDerivative (g*X0)=0
+  ·right;rw[h,zero_add] at mi
+   rw[←mi,zln x dg (pow_ne_zero _ un),zlp x un];rfl
+  have ij:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) h nd mi
+  rw[zln x dg (pow_ne_zero _ un),zlp x un] at ij
+  norm_num only [Nat.cast_ofNat] at ij
+  have io:=zls x (mul_ne_zero gn xn) h
+  rw[zln x gn xn] at io
+  clear * - ij io;omega
+ have mp2:(atX x g+atX x X0)%2=1 →
+   min (atX x (rationalDerivative (g*L0))) (atX x (rationalDerivative g)+2*atX x U)≤atX x g+atX x X0-1:=by
+  intro ho
+  have h:rationalDerivative (g*X0)≠0:=by
+   intro he
+   have hz:atX x (g*X0)%2=0:=even70 x (mul_ne_zero gn xn) he
+   rw[zln x gn xn] at hz
+   exact zero_ne_one (hz.symm.trans ho)
+  have j1:=oddHB80 x (mul_ne_zero gn xn)
+  rw[zln x gn xn] at j1
+  have ij:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) h nd mi
+  rw[zln x dg (pow_ne_zero _ un),zlp x un] at ij
+  norm_num only [Nat.cast_ofNat] at ij
+  specialize j1 ho
+  clear * - ij j1;omega
+ have xo:=zls x tn td
+ have xe:=evenD80 x td
+ have xi:=oddHB80 x tn
+ obtain ⟨r₀,r75,r76,r78,r79,r80⟩:=aux
+ have r77:=even70 x ttn dt
+ constructor
+ ·exact Closer25HB80.row s.ha s.ho s.hq ll0 ll1 ii s.sub jj lj s.ek OE s.ev QE rp ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po ex.2.2 ex.2.1 t1 t2 t3 hh co dw eu s.reg s.neg dy ey jw cv bb db' gg tb hd0 ha0 uw hy tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn) kt wgodd ht vv tt xx xl dl dn2 do2 mp r75 r76 r77 r78 r79 r80
+ exact Closer26HB80.row s.ha s.ho s.hq ll0 ll1 ii s.sub jj lj s.ek OE s.ev QE rp ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po ex.2.2 ex.2.1 t1 t2 t3 hh ce co dw eu s.reg s.neg dy ey jw cv bb db' gg tb hd0 ha0 uw hy tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn) kt wgodd ht vv xo xe xi tt xx xl dl dn2 do2 mp mp2 r75 r76 r77 r78 r79 r80
+set_option maxHeartbeats 4900000 in
+private theorem kData80 {G0 L0 R R2 V0 T0 TX J0 Y0 U X0:E}
+    (gn:G0≠0) (gd:rationalDerivative G0≠0)
+    (w0:crt80 G0 L0 R) (w1:crt80 G0 R R2)
+    (x0:crt80 G0 X0 (U+R)) (x1:crt80 G0 (U+R) (V0+R2))
+    (ud:rationalDerivative U=0)
+    (td:rationalDerivative T0≠0) (ts:T0^2=G0*V0)
+    (en:V0+R2≠0) (tx:TX^2=G0*(V0+R2)) (dt:rationalDerivative TX=0)
+    (yh:Y0^2=G0*(R+R2^2)) (jq:J0^2=Y0)
+    (k0:G0*J0+TX*(TX+T0)=0) :
+    TX+T0≠0 ∧
+    8*spatialDegree (TX+T0)+3*spatialDegree (rationalDerivative G0)≤7*spatialDegree G0+spatialDegree L0 ∧
+    ∀ x:L,
+    atX x TX%2=0 ∧
+    (min (atX x T0) (atX x TX)≤atX x (TX+T0) ∧
+     min (atX x (TX+T0)) (atX x TX)≤atX x T0 ∧
+     min (atX x (TX+T0)) (atX x T0)≤atX x TX) ∧
+    atX x (TX+T0)-atX x (TX+T0)%2≤atX x (rationalDerivative T0) ∧
+    (atX x (TX+T0)%2=1→atX x (rationalDerivative T0)=atX x (TX+T0)-1) ∧
+    5*atX x G0+atX x X0-3≤8*(atX x TX+atX x (TX+T0)-atX x G0)+3*atX x (rationalDerivative G0) ∧
+    7*atX x G0+atX x X0-3≤8*atX x TX+3*atX x (rationalDerivative G0) ∧
+    7*atX x G0+atX x L0-3≤8*atX x (TX+T0)+3*atX x (rationalDerivative G0) ∧
+    atX x G0+atX x R-(atX x G0+atX x R)%2≤atX x (rationalDerivative G0)+4*atX x (TX+T0)-2*atX x G0 ∧
+    ((atX x G0+atX x R)%2=1→atX x (rationalDerivative G0)+4*atX x (TX+T0)-2*atX x G0=atX x G0+atX x R-1) ∧
+    atX x (rationalDerivative (G0*L0))=atX x (rationalDerivative G0)+2*atX x R:=by
+ have sn:TX≠0:=fun z=>mul_ne_zero gn en (by rw[←tx,z,zero_pow (by decide)])
+ have tn:T0≠0:=by intro z;apply td;rw[z,umm]
+ have ds:rationalDerivative (TX+T0)=rationalDerivative T0:=by rw[ufR,dt,zero_add]
+ have tl:TX+T0≠0:=by intro z;apply td;rw[←ds,z,umm]
+ have tls:(TX+T0)^2=G0*R2:=by
+  rw[add_pow_char _ _ 2,tx,ts,mul_add,add_comm _ (G0*R2),add_assoc,CharTwo.add_self_eq_zero,add_zero]
+ have cn:R2≠0:=by intro z;apply pow_ne_zero 2 tl;rw[tls,z,mul_zero]
+ have rn:=(crtOrd80 gn gd w1 cn).1
+ have kk:G0*J0=TX*(TX+T0):=add_right_cancel (k0.trans (CharTwo.add_self_eq_zero _).symm)
+ have jn:J0≠0:=fun z=>mul_ne_zero sn tl (by rw[←kk,z,mul_zero])
+ have yn:Y0≠0:=by rw[←jq];exact pow_ne_zero 2 jn
+ have z:rationalDerivative G0*Y0^2=G0^2*rationalDerivative (U+R):=by
+  have ww:=w1
+  unfold crt80 at ww
+  rw[ugO] at ww
+  rw[yh,ufR,ud,zero_add]
+  calc
+   _=G0*(rationalDerivative G0*R+rationalDerivative G0*R2^2):=by ring
+   _=_:=by rw[←ww,←add_assoc,CharTwo.add_self_eq_zero,zero_add];ring
+ have dr:rationalDerivative (U+R)≠0:=fun e=>mul_ne_zero gd (pow_ne_zero 2 yn) (by rw[z,e,mul_zero])
+ have sr:U+R≠0:=by intro e;apply dr;rw[e,umm]
+ have sd:=congrArg spatialDegree tls
+ rw[udA tl,uc8 gn cn,show ((2:ℕ):ℤ)=2 by rfl] at sd
+ refine ⟨tl,by linarith only[sd,(c2bounds80 gn gd w0 w1 cn).2],?_⟩
+ intro x
+ have tri:=zlw x tl tn sn (add_comm _ _)
+ have low:=zls x tl (show rationalDerivative (TX+T0)≠0 by rwa[ds])
+ have oe:=oddHB80 x tl
+ rw[ds] at low oe
+ have xh:=congrArg (atX x) tx
+ rw[zlp x sn,zln x gn en] at xh
+ have lh:=congrArg (atX x) tls
+ rw[zlp x tl,zln x gn cn] at lh
+ have hh:=congrArg (atX x) kk
+ rw[zln x gn jn,zln x sn tl] at hh
+ have jh:=congrArg (atX x) jq
+ rw[zlp x jn] at jh
+ have dh:=congrArg (atX x) z
+ rw[zln x gd (pow_ne_zero 2 yn),zln x (pow_ne_zero 2 gn) dr,zlp x gn,zlp x yn] at dh
+ have dr0:rationalDerivative (G0*R)≠0:=by rw[show rationalDerivative (G0*R)=_ from w1];exact mul_ne_zero gd (pow_ne_zero 2 cn)
+ have rw1:rationalDerivative (G0*R)=rationalDerivative G0*R2^2:=w1
+ have rw0:rationalDerivative (G0*L0)=rationalDerivative G0*R^2:=w0
+ have wy:=zls x (mul_ne_zero gn rn) dr0
+ have we:=oddHB80 x (mul_ne_zero gn rn)
+ rw[zln x gn rn,rw1,zln x gd (pow_ne_zero _ cn),zlp x cn] at wy we
+ have rr:=congrArg (atX x) rw0
+ rw[zln x gd (pow_ne_zero _ rn),zlp x rn] at rr
+ norm_num only [Nat.cast_ofNat] at rr xh lh jh dh wy we
+ refine ⟨even70 x sn dt,tri,low,oe,?_,?_,?_,?_,?_,rr⟩
+ ·have va:=(crtOrd80 gn gd x0 sr).2.1 x
+  have vb:=zls x sr dr
+  clear * - va vb hh dh jh;omega
+ ·linarith only[xh,(c2bounds80 gn gd x0 x1 en).1 x]
+ ·linarith only[lh,(c2bounds80 gn gd w0 w1 cn).1 x]
+ ·linarith only[lh,wy]
+ ·intro e;linarith only[lh,we e]
+
+set_option maxHeartbeats 4800000 in
+private theorem siteQ27 (d:Data) (x:L) {i l j:ℤ} (s:Site d x i l) (dj:l=0∨j=0)
+  (credit:j=0 ∨ j=1 ∧ 4-3*l≤atX x d.k ∧ 4-3*l≤atX x d.P ∧
+    4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
+  (ex:Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) i l)
+  (po:atX x d.a+2*atX x d.R< -1 → atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
+  (qd:rationalDerivative d.Q=0) (fr:rationalDerivative (d.R*d.P)=0)
+  (dn:d.den≠0) (an:d.aux≠0)
+  {C O H W B:E} (cn:C≠0) (on:O≠0) (hn:H≠0) (wn:W≠0) (bn:B≠0)
+  (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O)
+  (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+  (dh:rationalDerivative H≠0)
+  (wd:rationalDerivative W≠0)
+  (bs:B^2=d.o*d.V*d.P^3/d.R^5) (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+  (de:rationalDerivative (H*B)*W=rationalDerivative W*B*H+d.o*d.V^2/(d.R*d.P)*rationalDerivative H)
+  (curve:∃w:ℤ,2*w=2*atX x C+2*atX x d.P-atX x d.V ∧
+        (w-w%2≤atX x (rationalDerivative H)+atX x d.R+atX x d.P ∨
+        2*atX x d.P+(atX x d.a+atX x d.P-(atX x d.a+atX x d.P)%2)≤atX x (rationalDerivative H)+atX x d.R+atX x d.P)) 
+  (hb:rationalDerivative (H*B)=0)
+  {g:E} (gn:g≠0) (gs:g^2=H/B)
+  (ws:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3)
+  {U V0 X0 L0:E} (dg:rationalDerivative g≠0) (un:U≠0)
+  (rel:rationalDerivative (W*g)=rationalDerivative g*U^2)
+  (vn:V0≠0) (vs:V0^2=U)
+  (xn:X0≠0) (ln:L0≠0) (xs:X0^2=d.k*d.R/d.P) (ls:L0^2=d.R*d.V^2/d.P^3)
+  (wx:W=X0+L0) (nd:rationalDerivative (g*L0)≠0)
+  {T0 TX R:E} (tn:T0≠0) (ts:T0^2=g*V0) (td:rationalDerivative T0≠0)
+  (ke:    atX x TX%2=0 ∧
+    (min (atX x T0) (atX x TX)≤atX x (TX+T0) ∧
+     min (atX x (TX+T0)) (atX x TX)≤atX x T0 ∧
+     min (atX x (TX+T0)) (atX x T0)≤atX x TX) ∧
+    atX x (TX+T0)-atX x (TX+T0)%2≤atX x (rationalDerivative T0) ∧
+    (atX x (TX+T0)%2=1→atX x (rationalDerivative T0)=atX x (TX+T0)-1) ∧
+    5*atX x g+atX x X0-3≤8*(atX x TX+atX x (TX+T0)-atX x g)+3*atX x (rationalDerivative g) ∧
+    7*atX x g+atX x X0-3≤8*atX x TX+3*atX x (rationalDerivative g) ∧
+    7*atX x g+atX x L0-3≤8*atX x (TX+T0)+3*atX x (rationalDerivative g) ∧
+    atX x g+atX x R-(atX x g+atX x R)%2≤atX x (rationalDerivative g)+4*atX x (TX+T0)-2*atX x g ∧
+    ((atX x g+atX x R)%2=1→atX x (rationalDerivative g)+4*atX x (TX+T0)-2*atX x g=atX x g+atX x R-1) ∧
+    atX x (rationalDerivative (g*L0))=atX x (rationalDerivative g)+2*atX x R) :
+  0≤ -atX x d.a+2*atX x d.o+18*atX x d.P+atX x d.V-20*atX x d.R+26*l-4*i-16*j+atX x d.a%2+
+   2*atX x (rationalDerivative W)-4*atX x H+
+   8*atX x (rationalDerivative T0)+atX x (rationalDerivative g)+
+   8*atX x (TX+T0)+3*atX x (rationalDerivative g):=by
+ have ll:=s.lo
+ have ll0:0≤l:=by clear * - ll;omega
+ have ll1:l≤1:=by clear * - ll;omega
+ have ii:0≤ i:=by have m:=s.one;clear * - m;omega
+ have jj:0≤ j:=by clear * - credit;omega
+ have hp:4*j-3*l≤atX x d.P:=by have ht:=s.ht;clear * - ht credit;omega
+ have fv:4*j-4*l≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)):=by
+  have g:=s.v0;clear * - ll credit g;omega
+ have hv:i+8*j≤2*atX x d.V+8*l+atX x d.a:=by
+  have g:=s.hv;have f:=s.fj;have il:=s.sub
+  clear * - ll credit g f il;omega
+ have rp:(atX x d.R+atX x d.P)%2=0:=by
+  rw[←zln x d.rn d.pn]
+  exact even70 x (mul_ne_zero d.rn d.pn) fr
+ have t:=congrArg (atX x) cc
+ rw[zlp x cn,zln x d.vn an] at t
+ have xh:=congrArg (atX x) eq
+ rw[zln x hn d.pn,zln x cn on] at xh
+ have yo:=congrArg (atX x) oo
+ rw[zlp x on] at yo
+ norm_num only[Nat.cast_ofNat] at t yo
+ have hh:2*atX x H=2*atX x C+atX x d.o-2*atX x d.P:=by clear * - xh yo;omega
+ have co:i-8*l+8*j≤atX x C:=by
+  have b:=d.bound x s dn an j credit
+  clear * - b t;omega
+ have ce:atX x d.k+2*atX x d.o+3*atX x d.V≤2*atX x C ∨
+     2*atX x d.a+4*atX x d.P+atX x d.V≤2*atX x C ∨
+     2*atX x d.a+2*atX x d.P+atX x d.o+2*atX x d.R+2*atX x d.V≤2*atX x C:=by
+  obtain ⟨⟨dg,_⟩,⟨au,_⟩⟩:=zlD d x dn an
+  clear * - dg au t;omega
+ obtain ⟨⟨u1,u2,u3⟩,⟨v1,v2,v3⟩⟩:=d.squareOrderBounds x
+ have zz:=(zOrder77 d x wn hw).1
+ have zu:=(zOrder77 d x wn hw).2.1
+ have zv:=(zOrder77 d x wn hw).2.2
+ have dy:=zls x hn dh
+ obtain ⟨w,jw,cv⟩:=curve
+ have jcase:j=0 ∨ j=1:=by clear * - credit;omega
+ have lj:l+j≤1:=by clear * - jcase ll1 dj;omega
+ have bb:=congrArg (atX x) bs
+ rw[zlp x bn,zlq x (mul_ne_zero (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn)) (pow_ne_zero _ d.rn),
+    zln x (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn),zln x d.onz d.vn,zlp x d.pn,zlp x d.rn] at bb
+ norm_num only [Nat.cast_ofNat] at bb
+ have db:rationalDerivative W*B*H=d.o*d.V^2/(d.R*d.P)*rationalDerivative H:=by
+  rw[hb,zero_mul] at de
+  exact add_right_cancel (de.symm.trans (CharTwo.add_self_eq_zero _).symm)
+ have db' :=congrArg (atX x) db
+ rw[zln x (mul_ne_zero wd bn) hn,zln x wd bn,
+    zln x (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn)) dh,
+    zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at db'
+ norm_num only [Nat.cast_ofNat] at db'
+ have ca:4*j-2*l≤atX x d.k:=by have hk:=s.hk;clear * - hk credit dj;omega
+ have t1:=And.intro u1 (And.intro u2 u3)
+ have t2:=And.intro v1 (And.intro v2 v3)
+ have t3:=And.intro zz (And.intro zu zv)
+ have OE:=even70 x d.onz d.od
+ have QE:=even70 x d.qn qd
+ have dw:=zls x wn wd
+ have eu:=evenD80 x wd
+ have ey:=evenD80 x dh
+ have uw:=oddHB80 x wn
+ have hy:=oddHB80 x hn
+ have gg:=congrArg (atX x) gs
+ rw[zlp x gn,zlq x hn bn] at gg
+ have tb:=zlw x (mul_ne_zero wn bn) hn
+    (div_ne_zero (mul_ne_zero d.onz (pow_ne_zero 2 d.vn)) (mul_ne_zero d.rn d.pn)) be
+ rw[zln x wn bn,zlq x (mul_ne_zero d.onz (pow_ne_zero _ d.vn)) (mul_ne_zero d.rn d.pn),
+    zln x d.onz (pow_ne_zero _ d.vn),zlp x d.vn,zln x d.rn d.pn] at tb
+ have tw:=zlw x (pow_ne_zero 2 wn) (div_ne_zero (mul_ne_zero d.kn d.rn) d.pn)
+    (div_ne_zero (mul_ne_zero d.rn (pow_ne_zero 2 d.vn)) (pow_ne_zero 3 d.pn)) ws
+ rw[zlp x wn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn,
+    zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at tw
+ norm_num only [Nat.cast_ofNat] at gg tb tw
+ rw[sub_add_eq_sub_sub] at tb db'
+ have dz:=rel
+ rw[ugO,add_comm] at dz
+ have ht:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) (mul_ne_zero wn dg) (mul_ne_zero wd gn) dz.symm
+ rw[zln x dg (pow_ne_zero _ un),zlp x un,zln x wn dg,zln x wd gn,add_comm (atX x (rationalDerivative W))] at ht
+ have kt:=zls x (mul_ne_zero wn gn) (show rationalDerivative (W*g)≠0 by rw[rel];exact mul_ne_zero dg (pow_ne_zero _ un))
+ rw[zln x wn gn,rel,zln x dg (pow_ne_zero _ un),zlp x un] at kt
+ norm_num only [Nat.cast_ofNat] at ht kt
+
+ have wgodd:=oddHB80 x (mul_ne_zero wn gn)
+ rw[zln x wn gn,rel,zln x dg (pow_ne_zero _ un),zlp x un] at wgodd
+ have vv:=congrArg (atX x) vs
+ rw[zlp x vn] at vv
+ norm_num only [Nat.cast_ofNat] at wgodd vv
+ have tt:=congrArg (atX x) ts
+ rw[zlp x tn,zln x gn vn] at tt
+ have xx:=congrArg (atX x) xs
+ rw[zlp x xn,zlq x (mul_ne_zero d.kn d.rn) d.pn,zln x d.kn d.rn] at xx
+ have xl:=congrArg (atX x) ls
+ rw[zlp x ln,zlq x (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    zln x d.rn (pow_ne_zero _ d.vn),zlp x d.vn,zlp x d.pn] at xl
+ norm_num only [Nat.cast_ofNat] at tt xx xl
+ obtain ⟨hd0,ha0⟩:=zlD d x dn an
+ rw[show atX x d.aux=2*atX x C-atX x d.V by clear * - t;omega] at ha0
+ have dl:=zls x (mul_ne_zero gn ln) nd
+ have dn2:=evenD80 x nd
+ have do2:=oddHB80 x (mul_ne_zero gn ln)
+ rw[zln x gn ln] at dl do2
+ have mi:rationalDerivative g*U^2=rationalDerivative (g*X0)+rationalDerivative (g*L0):=by
+  rw[←rel,wx,add_mul,mul_comm X0,mul_comm L0,ufR]
+ have mp:min (atX x (rationalDerivative (g*L0))) (atX x (rationalDerivative g)+2*atX x U)≥
+   atX x g+atX x X0-(atX x g+atX x X0)%2 ∨
+   atX x (rationalDerivative (g*L0))=atX x (rationalDerivative g)+2*atX x U:=by
+  by_cases h:rationalDerivative (g*X0)=0
+  ·right;rw[h,zero_add] at mi
+   rw[←mi,zln x dg (pow_ne_zero _ un),zlp x un];rfl
+  have ij:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) h nd mi
+  rw[zln x dg (pow_ne_zero _ un),zlp x un] at ij
+  norm_num only [Nat.cast_ofNat] at ij
+  have io:=zls x (mul_ne_zero gn xn) h
+  rw[zln x gn xn] at io
+  clear * - ij io;omega
+ have mp2:(atX x g+atX x X0)%2=1 →
+   min (atX x (rationalDerivative (g*L0))) (atX x (rationalDerivative g)+2*atX x U)≤atX x g+atX x X0-1:=by
+  intro ho
+  have h:rationalDerivative (g*X0)≠0:=by
+   intro he
+   have hz:atX x (g*X0)%2=0:=even70 x (mul_ne_zero gn xn) he
+   rw[zln x gn xn] at hz
+   exact zero_ne_one (hz.symm.trans ho)
+  have j1:=oddHB80 x (mul_ne_zero gn xn)
+  rw[zln x gn xn] at j1
+  have ij:=zlw x (mul_ne_zero dg (pow_ne_zero 2 un)) h nd mi
+  rw[zln x dg (pow_ne_zero _ un),zlp x un] at ij
+  norm_num only [Nat.cast_ofNat] at ij
+  specialize j1 ho
+  clear * - ij j1;omega
+ have xo:=zls x tn td
+ have xe:=evenD80 x td
+ have xi:=oddHB80 x tn
+ obtain ⟨j75,j76,j77,j78,j79,j80,j81,j82,j83,j84⟩:=ke
+ exact Closer27HB80.row s.ha s.ho s.hq ll0 ll1 ii s.sub jj lj s.ek OE s.ev QE ca hp hv fv s.keep71 s.qord ex.1.1 ex.1.2 s.fj po ex.2.2 ex.2.1 t1 t2 t3 hh ce co dw eu s.neg dy ey jw cv bb db' gg tb hd0 ha0 uw hy tw (zls x gn dg) (evenD80 x dg) (oddHB80 x gn) kt wgodd ht vv xo xe xi tt xx xl dl dn2 do2 mp mp2 j75 j76 j77 j78 j79 j80 j81 j82 j83 j84
+set_option maxHeartbeats 7900000 in
+private theorem kFinish80 (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2)) (cap:∀i,D.k i≤3)
+    (sites:∀x:L,Site d x (uem D x) (ucY D x))
+    (credits:∀x:L,uk3 D x=0 ∨ uk3 D x=1 ∧
+     4-3*ucY D x≤atX x d.k ∧ 4-3*ucY D x≤atX x d.P ∧
+     4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
+    (extra:∀x:L,Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) (uem D x) (ucY D x))
+    (po:∀x:L,atX x d.a+2*atX x d.R< -1 →
+      atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
+    (kd:rationalDerivative d.k=0) (qd:rationalDerivative d.Q=0)
+    (fl:rationalDerivative (d.R*d.T)=0) {g:E} (gl:g^2=d.lam)
+    {N:E} (nn:N≠0) (norm:N/d.a=(planeMap Ndom)^3*d.R^4+(planeMap Ndom)^4*d.T^4)
+    (t ε:ℤ) (nd:spatialDegree N≤t+4194300+4*ε)
+    {C O H:E} (dn:d.den≠0) (an:d.aux≠0) (cn:C≠0) (on:O≠0) (hn:H≠0)
+    (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O) (dh:rationalDerivative H≠0)
+    (nc:2*spatialDegree C≤2*spatialDegree d.a+6*spatialDegree d.P-spatialDegree d.o-2*spatialDegree d.R)
+    (upper:2*spatialDegree (rationalDerivative H)+4*spatialDegree d.R≤4*spatialDegree d.P+(t+spatialDegree d.o))
+    (cv:∀x:L,∃w:ℤ,2*w=2*atX x C+2*atX x d.P-atX x d.V ∧
+        (w-w%2≤atX x (rationalDerivative H)+atX x d.R+atX x d.P ∨
+        2*atX x d.P+(atX x d.a+atX x d.P-(atX x d.a+atX x d.P)%2)≤atX x (rationalDerivative H)+atX x d.R+atX x d.P))
+    {W B X0 L0 G0:E} (fr:rationalDerivative (d.R*d.P)=0)
+    (wn:W≠0) (wd:rationalDerivative W≠0) (bn:B≠0) (xn:X0≠0) (ln:L0≠0) (gn:G0≠0) (gd:rationalDerivative G0≠0)
+    (wx:W=X0+L0) (xx:X0^2=d.k*d.R/d.P) (ll:L0^2=d.R*d.V^2/d.P^3)
+    (gg:G0^2=H/B) (bb:B^2=d.o*d.V*d.P^3/d.R^5)
+    (ws:2*spatialDegree W=spatialDegree d.k+spatialDegree d.R-spatialDegree d.P) (gs:2*spatialDegree G0=spatialDegree W)
+    (dg:4*spatialDegree (rationalDerivative G0) ≤ (spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P))
+    (gl0:rationalDerivative (G0*L0)≠0)
+    (dw:8*spatialDegree (rationalDerivative W)≤t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T)
+    (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+    (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+    (de:rationalDerivative (H*B)*W=rationalDerivative W*B*H+d.o*d.V^2/(d.R*d.P)*rationalDerivative H)
+    (hb:rationalDerivative (H*B)=0)
+    {U:E} (un:U≠0) (ud:rationalDerivative U=0) (uu:rationalDerivative (W*G0)=rationalDerivative G0*U^2)
+    {F:E} (fn:F≠0) (ff:G0^2=W+F) (fs:2*spatialDegree F=spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P)
+    (xs:X0^2=d.R/d.T)
+    (same:spatialDegree d.k+spatialDegree d.R-spatialDegree d.P=524288)
+    (yy:31≤t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T)
+    (small:4*(spatialDegree d.R+2*spatialDegree d.V-3*spatialDegree d.P)≤t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T)
+    (capY:t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T≤8*spatialDegree F)
+    (big:spatialDegree F<262144)
+    {V0 T0:E} (vn:V0≠0) (vs:V0^2=U) (tn:T0≠0) (ts:T0^2=G0*V0)
+    (td:rationalDerivative T0≠0)
+    (tc:8*(8*spatialDegree (rationalDerivative T0)+spatialDegree (rationalDerivative G0))≤
+        40*spatialDegree G0+(t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T))
+    {R R2 TX J0 Y0:E}
+    (w0:crt80 G0 L0 R) (w1:crt80 G0 R R2)
+    (x0:crt80 G0 X0 (U+R)) (x1:crt80 G0 (U+R) (V0+R2))
+    (en:V0+R2≠0) (tx:TX^2=G0*(V0+R2)) (dt:rationalDerivative TX=0)
+    (yh:Y0^2=G0*(R+R2^2)) (jq:J0^2=Y0)
+    (k0:G0*J0+TX*(TX+T0)=0) :
+    0≤8*(-spatialDegree d.a+2*spatialDegree d.o+18*spatialDegree d.P+spatialDegree d.V-20*spatialDegree d.R+
+      26*((D.n0+D.n1:ℕ):ℤ)-4*D.n1-16*D.n3+(uby.denominator (D.gj 2)).natDegree+4*131072-
+      2*(spatialDegree d.o+spatialDegree d.V+3*spatialDegree d.P-5*spatialDegree d.R))+
+      3*(t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T)+4*(spatialDegree d.R+2*spatialDegree d.V-3*spatialDegree d.P):=by
+ have bh:=congrArg spatialDegree bb
+ rw[udA bn,ufz (mul_ne_zero (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn)) (pow_ne_zero _ d.rn),
+    uc8 (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn),uc8 d.onz d.vn,udA d.pn,udA d.rn] at bh
+ have gh:=congrArg spatialDegree gg
+ rw[udA gn,ufz hn bn] at gh
+ have lh:=congrArg spatialDegree ll
+ rw[udA ln,ufz (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    uc8 d.rn (pow_ne_zero _ d.vn),udA d.vn,udA d.pn] at lh
+ norm_num only[Nat.cast_ofNat] at bh gh lh
+ have ws0:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3:=by rw[wx,add_pow_char _ _ 2,xx,ll]
+ obtain ⟨tl,capT,hx⟩:=kData80 gn gd w0 w1 x0 x1 ud td ts en tx dt yh jq k0
+ have rows (x:L):=d.siteQ27 x (sites x) (disjoint75 D x) (credits x) (extra x) (po x)
+    qd fr dn an cn on hn wn bn cc oo eq hw dh wd bb be de (cv x) hb gn gg ws0 gd un uu vn vs xn ln xx ll wx gl0 tn ts td (hx x)
+ have nn1:=mul_ne_zero (pow_ne_zero 2 wd) (pow_ne_zero 4 gd)
+ have nn2:=mul_ne_zero (pow_ne_zero 8 td) (pow_ne_zero 8 tl)
+ have nn0:=mul_ne_zero nn1 nn2
+ have sum:=d.abSum77 D ad cap _ (div_ne_zero nn0 (pow_ne_zero 4 hn)) (-1) 2 0 18 1 (-20) 26 (-4) (-16) 1 1 (fun x=>by
+  rw[zlq x nn0 (pow_ne_zero 4 hn),zln x nn1 nn2,zln x (pow_ne_zero 2 wd) (pow_ne_zero 4 gd),
+     zln x (pow_ne_zero 8 td) (pow_ne_zero 8 tl),zlp x wd,zlp x gd,zlp x td,zlp x tl,zlp x hn]
+  norm_num only [Nat.cast_ofNat]
+  linarith only[rows x]) (by decide)
+ rw[ufz nn0 (pow_ne_zero 4 hn),uc8 nn1 nn2,uc8 (pow_ne_zero 2 wd) (pow_ne_zero 4 gd),
+    uc8 (pow_ne_zero 8 td) (pow_ne_zero 8 tl),udA wd,udA gd,udA td,udA tl,udA hn] at sum
+ norm_num only [Nat.cast_ofNat] at sum
+ linarith only[sum,capT,tc,gs,ws,same,dw,gh,bh,lh]
+set_option maxHeartbeats 8600000 in
+theorem qClose80 (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2)) (cap:∀i,D.k i≤3)
+    (sites:∀x:L,Site d x (uem D x) (ucY D x))
+    (credits:∀x:L,uk3 D x=0 ∨ uk3 D x=1 ∧
+     4-3*ucY D x≤atX x d.k ∧ 4-3*ucY D x≤atX x d.P ∧
+     4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
+    (extra:∀x:L,Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) (uem D x) (ucY D x))
+    (po:∀x:L,atX x d.a+2*atX x d.R< -1 →
+      atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
+    (kd:rationalDerivative d.k=0) (qd:rationalDerivative d.Q=0)
+    (fl:rationalDerivative (d.R*d.T)=0) {g:E} (gl:g^2=d.lam)
+    {N:E} (nn:N≠0) (norm:N/d.a=(planeMap Ndom)^3*d.R^4+(planeMap Ndom)^4*d.T^4)
+    (t ε:ℤ) (nd:spatialDegree N≤t+4194300+4*ε)
+    {C O H:E} (dn:d.den≠0) (an:d.aux≠0) (cn:C≠0) (on:O≠0) (hn:H≠0)
+    (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O) (dh:rationalDerivative H≠0)
+    (nc:2*spatialDegree C≤2*spatialDegree d.a+6*spatialDegree d.P-spatialDegree d.o-2*spatialDegree d.R)
+    (upper:2*spatialDegree (rationalDerivative H)+4*spatialDegree d.R≤4*spatialDegree d.P+(t+spatialDegree d.o))
+    (cv:∀x:L,∃w:ℤ,2*w=2*atX x C+2*atX x d.P-atX x d.V ∧
+        (w-w%2≤atX x (rationalDerivative H)+atX x d.R+atX x d.P ∨
+        2*atX x d.P+(atX x d.a+atX x d.P-(atX x d.a+atX x d.P)%2)≤atX x (rationalDerivative H)+atX x d.R+atX x d.P))
+    {W B X0 L0 G0:E} (fr:rationalDerivative (d.R*d.P)=0)
+    (wn:W≠0) (wd:rationalDerivative W≠0) (bn:B≠0) (xn:X0≠0) (ln:L0≠0) (gn:G0≠0) (gd:rationalDerivative G0≠0)
+    (wx:W=X0+L0) (xx:X0^2=d.k*d.R/d.P) (ll:L0^2=d.R*d.V^2/d.P^3)
+    (gg:G0^2=H/B) (bb:B^2=d.o*d.V*d.P^3/d.R^5)
+    (ws:2*spatialDegree W=spatialDegree d.k+spatialDegree d.R-spatialDegree d.P) (gs:2*spatialDegree G0=spatialDegree W)
+    (dg:4*spatialDegree (rationalDerivative G0) ≤ (spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P))
+    (gl0:rationalDerivative (G0*L0)≠0)
+    (dw:8*spatialDegree (rationalDerivative W)≤t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T)
+    (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+    (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+    (de:rationalDerivative (H*B)*W=rationalDerivative W*B*H+d.o*d.V^2/(d.R*d.P)*rationalDerivative H)
+    (hb:rationalDerivative (H*B)=0)
+    {U:E} (un:U≠0) (ud:rationalDerivative U=0) (uu:rationalDerivative (W*G0)=rationalDerivative G0*U^2)
+    {F:E} (fn:F≠0) (ff:G0^2=W+F) (fs:2*spatialDegree F=spatialDegree d.o+3*spatialDegree d.V+3*spatialDegree d.R-5*spatialDegree d.P)
+    (xs:X0^2=d.R/d.T)
+    (same:spatialDegree d.k+spatialDegree d.R-spatialDegree d.P=524288)
+    (yy:127≤t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T)
+    (small:4*(spatialDegree d.R+2*spatialDegree d.V-3*spatialDegree d.P)≤t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T)
+    (capY:t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T≤8*spatialDegree F)
+    (big:spatialDegree F<262144)
+    {V0 T0:E} (vn:V0≠0) (vs:V0^2=U) (tn:T0≠0) (ts:T0^2=G0*V0)
+    (td:rationalDerivative T0≠0)
+    (tc:8*(8*spatialDegree (rationalDerivative T0)+spatialDegree (rationalDerivative G0))≤
+        40*spatialDegree G0+(t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T)) :
+    QPrice80 (spatialDegree d.a) (spatialDegree d.o) (spatialDegree d.k)
+      (spatialDegree d.P) (spatialDegree d.V) (spatialDegree d.R)
+      ((D.n0+D.n1:ℕ):ℤ) D.n1 D.n3 (uby.denominator (D.gj 2)).natDegree (spatialDegree d.T) t ε:=by
+ have bh:=congrArg spatialDegree bb
+ rw[udA bn,ufz (mul_ne_zero (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn)) (pow_ne_zero _ d.rn),
+    uc8 (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn),uc8 d.onz d.vn,udA d.pn,udA d.rn] at bh
+ have gh:=congrArg spatialDegree gg
+ rw[udA gn,ufz hn bn] at gh
+ have lh:=congrArg spatialDegree ll
+ rw[udA ln,ufz (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    uc8 d.rn (pow_ne_zero _ d.vn),udA d.vn,udA d.pn] at lh
+ norm_num only[Nat.cast_ofNat] at bh gh lh
+ have ws0:W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3:=by rw[wx,add_pow_char _ _ 2,xx,ll]
+ obtain ⟨R,R2,R3,w0,w1,w2,x0,x1,x2⟩:=c3descent80 gd wx uu vs ts ud
+ by_cases nz3:R3=0
+ case neg =>
+  unfold QPrice80;left
+  obtain ⟨hl,sl⟩:=c3data80 gn gd w0 w1 w2 nz3
+  have hx:=(c3data80 gn gd x0 x1 x2 nz3).1
+  have rows (x:L):=d.siteQ80 x (sites x) (disjoint75 D x) (credits x) (extra x) (po x)
+    qd fr dn an cn on hn wn bn cc oo eq hw dh wd bb be de (cv x) hb gn gg ws0 gd un uu vn vs xn ln xx ll wx gl0 tn ts (hx x) (hl x)
+  have nn0:=mul_ne_zero (mul_ne_zero (pow_ne_zero 2 wd) (pow_ne_zero 8 gd)) (pow_ne_zero 8 nz3)
+  have sum:=d.abSum77 D ad cap _ (div_ne_zero nn0 (pow_ne_zero 4 hn)) 2 2 0 10 4 (-12) 18 0 (-17) (-2) 1 (fun x=>by
+    rw[zlq x nn0 (pow_ne_zero 4 hn),zln x (mul_ne_zero (pow_ne_zero 2 wd) (pow_ne_zero 8 gd)) (pow_ne_zero 8 nz3),
+       zln x (pow_ne_zero 2 wd) (pow_ne_zero 8 gd),zlp x wd,zlp x gd,zlp x nz3,zlp x hn]
+    norm_num only [Nat.cast_ofNat]
+    linarith only[rows x]) (by decide)
+  rw[ufz nn0 (pow_ne_zero 4 hn),uc8 (mul_ne_zero (pow_ne_zero 2 wd) (pow_ne_zero 8 gd)) (pow_ne_zero 8 nz3),
+     uc8 (pow_ne_zero 2 wd) (pow_ne_zero 8 gd),udA wd,udA gd,udA nz3,udA hn] at sum
+  norm_num only [Nat.cast_ofNat] at sum
+  linarith only[sum,bh,gh,lh,ws,gs,same,dw,dg,sl]
+ have z2:crt80 G0 (V0+R2) 0:=by rwa [nz3] at x2
+ unfold crt80 at z2
+ rw[zero_pow (by decide),mul_zero] at z2
+ obtain ⟨TX,tx0⟩:=(uh9 _).mp z2
+ have tx:=tx0.symm
+ by_cases en:V0+R2=0
+ ·unfold QPrice80;right;right;right;left
+  exact d.qZero23 D ad cap sites credits extra po qd t ε dn an cn on hn cc oo eq dh cv fr wn wd bn gn gd gg bb
+    (ws.trans same) gs lh dw hw be de hb ws0 un uu vn vs w0 w1 en
+ have ttn:TX≠0:=fun z=>mul_ne_zero gn en (by rw[←tx,z,zero_pow (by decide)])
+ by_cases dt:rationalDerivative TX=0
+ case neg =>
+  unfold QPrice80;right
+  have hx:=(c2bounds80 gn gd x0 x1 en).1
+  have rows (x:L):=d.siteQ22 x (sites x) (disjoint75 D x) (credits x) (extra x) (po x)
+    qd fr dn an cn on hn wn bn cc oo eq hw dh wd bb be de (cv x) hb gn gg ws0 gd un uu vn vs xn ln xx ll wx gl0 tn ts en ttn tx dt (hx x)
+  have nn1:=mul_ne_zero (pow_ne_zero 9 wd) (pow_ne_zero 6 gd)
+  have nn2:=mul_ne_zero (pow_ne_zero 2 gl0) (pow_ne_zero 8 dt)
+  have nn0:=mul_ne_zero nn1 nn2
+  have sum:=d.abSum77 D ad cap _ (div_ne_zero nn0 (pow_ne_zero 4 hn)) 0 2 0 30 (-2) (-25) 41 0 (-34) 0 1 (fun x=>by
+    rw[zlq x nn0 (pow_ne_zero 4 hn),zln x nn1 nn2,zln x (pow_ne_zero 9 wd) (pow_ne_zero 6 gd),
+       zln x (pow_ne_zero 2 gl0) (pow_ne_zero 8 dt),zlp x wd,zlp x gd,zlp x gl0,zlp x dt,zlp x hn]
+    norm_num only [Nat.cast_ofNat]
+    linarith only[rows x]) (by decide)
+  rw[ufz nn0 (pow_ne_zero 4 hn),uc8 nn1 nn2,uc8 (pow_ne_zero 9 wd) (pow_ne_zero 6 gd),
+     uc8 (pow_ne_zero 2 gl0) (pow_ne_zero 8 dt),udA wd,udA gd,udA gl0,udA dt,udA hn] at sum
+  norm_num only [Nat.cast_ofNat] at sum
+  have mm:=ujh _ gl0
+  rw[uc8 gn ln] at mm
+  rcases txdeg80 gn gd w0 w1 ts td tx dt with dv|dv
+  ·left;linarith only[sum,bh,gh,lh,ws,gs,same,dw,dg,mm,dv]
+  right;left;linarith only[sum,bh,gh,lh,ws,gs,same,dw,dg,mm,dv,tc]
+ obtain ⟨Y0,yh⟩:=yBuild80 gd w1
+ by_cases yd:rationalDerivative Y0=0
+ case neg =>
+  unfold QPrice80;right;right;right;right;left
+  have xh:=yLocal80 gn gd x0 w1 ud rfl yh yd
+  have rows (x:L):=d.siteQ24 x (sites x) (disjoint75 D x) (credits x) (extra x) (po x)
+    qd fr dn an cn on hn wn bn cc oo eq hw dh wd bb be de (cv x) hb gn gg ws0 gd un uu vn vs xn ln xx ll wx gl0 tn ts yd (xh x)
+  have nn1:=mul_ne_zero (pow_ne_zero 6 wd) (pow_ne_zero 4 gd)
+  have nn0:=mul_ne_zero nn1 (pow_ne_zero 4 yd)
+  have sum:=d.abSum77 D ad cap _ (div_ne_zero nn0 (pow_ne_zero 2 hn)) 0 1 0 17 (-2) (-13) 26 (-4) (-19) 0 1 (fun x=>by
+    rw[zlq x nn0 (pow_ne_zero 2 hn),zln x nn1 (pow_ne_zero 4 yd),zln x (pow_ne_zero 6 wd) (pow_ne_zero 4 gd),
+       zlp x wd,zlp x gd,zlp x yd,zlp x hn]
+    norm_num only [Nat.cast_ofNat]
+    linarith only[rows x]) (by decide)
+  rw[ufz nn0 (pow_ne_zero 2 hn),uc8 nn1 (pow_ne_zero 4 yd),uc8 (pow_ne_zero 6 wd) (pow_ne_zero 4 gd),
+     udA wd,udA gd,udA yd,udA hn] at sum
+  norm_num only [Nat.cast_ofNat] at sum
+  have zv:rationalDerivative (G0*R2)=0:=by rw[w2,nz3,zero_pow (by decide),mul_zero]
+  have gg0:4*spatialDegree G0=524288:=by linarith only[ws,gs,same]
+  obtain ⟨A0,aa,da,ba,fa⟩:=d.qApp80 norm nn xs ln wx gn gg0 gd fn ff
+    (by linarith only[nd]) yy (by linarith only[small,lh]) capY
+  have le:=yDeg80 gn gd w0 w1 yh zv yd aa ba (by linarith only[da,gg0]) (spatialDegree F) fa (by linarith only[dg,fs])
+  linarith only[sum,bh,gh,lh,ws,gs,same,dw,dg,le,fs]
+ obtain ⟨J0,j0⟩:=(uh9 _).mp yd
+ have jq:=j0.symm
+ have ll0:(TX+T0)^2=G0*R2:=by
+  rw[add_pow_char _ _ 2,tx,ts,mul_add,add_comm _ (G0*R2),add_assoc,CharTwo.add_self_eq_zero,add_zero]
+ have ltn:TX+T0≠0:=by
+  intro e;apply td
+  have u:=congrArg rationalDerivative e
+  rwa[ufR,dt,zero_add,umm] at u
+ by_cases k0:G0*J0+TX*(TX+T0)=0
+ case pos =>
+  unfold QPrice80;right;right;right;right;right
+  right;right;right
+  exact d.kFinish80 D ad cap sites credits extra po kd qd fl gl nn norm t ε nd dn an cn on hn cc oo eq dh nc upper cv
+    fr wn wd bn xn ln gn gd wx xx ll gg bb ws gs dg gl0 dw hw be de hb un ud uu fn ff fs xs same
+    (by linarith only[yy]) small capY big vn vs tn ts td tc w0 w1 x0 x1 en tx dt yh jq k0
+ case neg =>
+  unfold QPrice80;right;right;right;right;right
+  have aux:=ksLocal80 gn gd x0 x1 w0 w1 ud rfl yh jq en tn ttn tx ll0 ltn k0 rfl
+  have rows (x:L):=d.kSite80 x (sites x) (disjoint75 D x) (credits x) (extra x) (po x)
+    qd fr dn an cn on hn wn bn cc oo eq hw dh wd bb be de (cv x) hb gn gg ws0 gd un uu vn vs xn ln xx ll wx gl0 tn ts td dt ttn (aux x)
+  have kv:=kDeg80 gn gd w0 w1 ff fn wd ud uu vs (J0:=J0) (by rw[show 4=2*2 by rfl,pow_mul,jq,yh]) tx ll0 ltn k0 rfl (by linarith only[fs,dg])
+  have mm:=ujh _ gl0
+  rw[uc8 gn ln] at mm
+  rcases kv with v1|v2
+  ·right;right;left
+   have nn0:=(mul_ne_zero (mul_ne_zero (pow_ne_zero 24 wd) (pow_ne_zero 18 gd)) (mul_ne_zero (pow_ne_zero 6 gl0) (mul_ne_zero (pow_ne_zero 24 td) (pow_ne_zero 16 k0))))
+   have sum:=d.abSum77 D ad cap _ (div_ne_zero nn0 (pow_ne_zero 20 hn)) (-4) 10 0 107 (-11) (-100) 145 (-48) (-71) 4 1 (fun x=>by
+     rw[zlq x nn0 (pow_ne_zero 20 hn),
+        zln x (mul_ne_zero (pow_ne_zero 24 wd) (pow_ne_zero 18 gd)) (mul_ne_zero (pow_ne_zero 6 gl0) (mul_ne_zero (pow_ne_zero 24 td) (pow_ne_zero 16 k0))),
+        zln x (pow_ne_zero 24 wd) (pow_ne_zero 18 gd),
+        zln x (pow_ne_zero 6 gl0) (mul_ne_zero (pow_ne_zero 24 td) (pow_ne_zero 16 k0)),
+        zln x (pow_ne_zero 24 td) (pow_ne_zero 16 k0),
+        zlp x wd,
+        zlp x gd,
+        zlp x gl0,
+        zlp x td,
+        zlp x k0,
+        zlp x hn]
+     norm_num only[Nat.cast_ofNat]
+     linarith only[(rows x).2]) (by decide)
+   rw[ufz nn0 (pow_ne_zero 20 hn),
+        uc8 (mul_ne_zero (pow_ne_zero 24 wd) (pow_ne_zero 18 gd)) (mul_ne_zero (pow_ne_zero 6 gl0) (mul_ne_zero (pow_ne_zero 24 td) (pow_ne_zero 16 k0))),
+        uc8 (pow_ne_zero 24 wd) (pow_ne_zero 18 gd),
+        uc8 (pow_ne_zero 6 gl0) (mul_ne_zero (pow_ne_zero 24 td) (pow_ne_zero 16 k0)),
+        uc8 (pow_ne_zero 24 td) (pow_ne_zero 16 k0),
+        udA wd,
+        udA gd,
+        udA gl0,
+        udA td,
+        udA k0,
+        udA hn] at sum
+   norm_num only[Nat.cast_ofNat] at sum
+   linarith only[sum,bh,gh,lh,ws,gs,same,dw,dg,fs,mm,tc,v1]
+  have nn0:=(mul_ne_zero (mul_ne_zero (pow_ne_zero 4 wd) (pow_ne_zero 7 gd)) (mul_ne_zero (pow_ne_zero 3 gl0) (pow_ne_zero 8 k0)))
+  have sum:=d.abSum77 D ad cap _ (div_ne_zero nn0 (pow_ne_zero 8 hn)) 1 4 0 29 1 (-29) 38 (-8) (-27) (-1) 1 (fun x=>by
+    rw[zlq x nn0 (pow_ne_zero 8 hn),
+       zln x (mul_ne_zero (pow_ne_zero 4 wd) (pow_ne_zero 7 gd)) (mul_ne_zero (pow_ne_zero 3 gl0) (pow_ne_zero 8 k0)),
+       zln x (pow_ne_zero 4 wd) (pow_ne_zero 7 gd),
+       zln x (pow_ne_zero 3 gl0) (pow_ne_zero 8 k0),
+       zlp x wd,
+       zlp x gd,
+       zlp x gl0,
+       zlp x k0,
+       zlp x hn]
+    norm_num only[Nat.cast_ofNat]
+    linarith only[(rows x).1]) (by decide)
+  rw[ufz nn0 (pow_ne_zero 8 hn),
+       uc8 (mul_ne_zero (pow_ne_zero 4 wd) (pow_ne_zero 7 gd)) (mul_ne_zero (pow_ne_zero 3 gl0) (pow_ne_zero 8 k0)),
+       uc8 (pow_ne_zero 4 wd) (pow_ne_zero 7 gd),
+       uc8 (pow_ne_zero 3 gl0) (pow_ne_zero 8 k0),
+       udA wd,
+       udA gd,
+       udA gl0,
+       udA k0,
+       udA hn] at sum
+  norm_num only[Nat.cast_ofNat] at sum
+  rcases v2 with v2|v2
+  ·left;linarith only[sum,bh,gh,lh,ws,gs,same,dw,dg,fs,mm,v2]
+  right;left;linarith only[sum,bh,gh,lh,ws,gs,same,dw,dg,fs,mm,v2]
+set_option maxHeartbeats 12500000 in
+theorem closerFinish80 (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2)) (cap:∀i,D.k i≤3)
+    (sites:∀x:L,Site d x (uem D x) (ucY D x))
+    (credits:∀x:L,uk3 D x=0 ∨ uk3 D x=1 ∧
+     4-3*ucY D x≤atX x d.k ∧ 4-3*ucY D x≤atX x d.P ∧
+     4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
+    (extra:∀x:L,Strong75 (atX x d.a) (atX x d.k) (atX x d.V) (atX x d.R) (atX x d.Q) (uem D x) (ucY D x))
+    (po:∀x:L,atX x d.a+2*atX x d.R< -1 →
+      atX x d.Q-atX x d.a-2*atX x d.R≤4*atX x d.o+4*atX x d.R+7)
+    (kd:rationalDerivative d.k=0) (qd:rationalDerivative d.Q=0)
+    (fl:rationalDerivative (d.R*d.T)=0) {g:E} (gl:g^2=d.lam)
+    {N:E} (nn:N≠0) (norm:N/d.a=(planeMap Ndom)^3*d.R^4+(planeMap Ndom)^4*d.T^4)
+    (t ε:ℤ) (nd:spatialDegree N≤t+4194300+4*ε)
+    {C O H:E} (dn:d.den≠0) (an:d.aux≠0) (cn:C≠0) (on:O≠0) (hn:H≠0)
+    (cc:C^2=d.V*d.aux) (oo:O^2=d.o) (eq:H*d.P=C*O) (dh:rationalDerivative H≠0)
+    (nc:2*spatialDegree C≤2*spatialDegree d.a+6*spatialDegree d.P-spatialDegree d.o-2*spatialDegree d.R)
+    (upper:2*spatialDegree (rationalDerivative H)+4*spatialDegree d.R≤4*spatialDegree d.P+(t+spatialDegree d.o))
+    (cv:∀x:L,∃w:ℤ,2*w=2*atX x C+2*atX x d.P-atX x d.V ∧
+        (w-w%2≤atX x (rationalDerivative H)+atX x d.R+atX x d.P ∨
+        2*atX x d.P+(atX x d.a+atX x d.P-(atX x d.a+atX x d.P)%2)≤atX x (rationalDerivative H)+atX x d.R+atX x d.P))
+    {W B:E} (fr:rationalDerivative (d.R*d.P)=0)
+    (wn:W≠0) (wd:rationalDerivative W≠0) (bn:B≠0)
+    (dw:8*spatialDegree (rationalDerivative W)≤t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T)
+    (hw:W^2=(d.R/d.P)^3*(d.k*d.o*d.V+d.lam*d.a^2*d.R^2*d.P^2))
+    (de:rationalDerivative (H*B)*W=rationalDerivative W*B*H+d.o*d.V^2/(d.R*d.P)*rationalDerivative H)
+    (hw':W^2=d.k*d.R/d.P+d.R*d.V^2/d.P^3)
+    (bs:B^2=d.o*d.V*d.P^3/d.R^5)
+    (be:W*B=H+d.o*d.V^2/(d.R*d.P))
+    (hb:rationalDerivative (H*B)=0) :
+    CloserGuard80 (spatialDegree d.a) (spatialDegree d.o) (spatialDegree d.k)
+      (spatialDegree d.P) (spatialDegree d.V) (spatialDegree d.R)
+      ((D.n0+D.n1:ℕ):ℤ) D.n1 D.n3 (uby.denominator (D.gj 2)).natDegree (spatialDegree d.T) t ε
+      (More80 (spatialDegree d.a) (spatialDegree d.o) (spatialDegree d.k) (spatialDegree d.P) (spatialDegree d.V) (spatialDegree d.R) ((D.n0+D.n1:ℕ):ℤ) D.n1 D.n3 (uby.denominator (D.gj 2)).natDegree (spatialDegree d.T) t ε ∨ QPrice80 (spatialDegree d.a) (spatialDegree d.o) (spatialDegree d.k) (spatialDegree d.P) (spatialDegree d.V) (spatialDegree d.R) ((D.n0+D.n1:ℕ):ℤ) D.n1 D.n3 (uby.denominator (D.gj 2)).natDegree (spatialDegree d.T) t ε):=by
+ intro same big dom lower capY small yy
+ rcases d.closerSplit80 D ad cap sites credits extra po kd qd fl gl nn norm t ε nd dn an cn on hn cc oo eq dh nc upper cv
+   fr wn wd bn dw hw de hw' bs be hb same big dom lower capY small (by linarith only[yy]) with
+   pay|⟨X0,L0,g0,U,F,fn,gw,df,xn,ln,gn,un,xs,ls,wx,gs,ew,dg,gd,gu,ud,uu'⟩
+ ·exact .inl pay
+ right
+ have xx:X0^2=d.k*d.R/d.P:=by rw[xs];unfold P;field_simp [d.kn,d.tn]
+ have ws:2*spatialDegree W=spatialDegree d.k+spatialDegree d.R-spatialDegree d.P:=ew.trans same.symm
+ have gz:2*spatialDegree g0=spatialDegree W:=by linarith only[ew,dg]
+ by_cases ng:rationalDerivative (g0*L0)=0
+ ·left
+  exact d.glClose80 D ad cap sites credits extra po kd qd fl gl nn norm t ε nd dn an cn on hn cc oo eq dh nc upper cv
+    fr wn wd bn xn ln gn gd wx xx ls gs bs ws gz gu ng dw hw be de hb un ud uu' fn gw df
+ right
+ obtain ⟨V0,vs⟩:=(uh9 _).mp ud
+ have vn:V0≠0:=fun e=>un (by rw[vs,e,zero_pow (by decide)])
+ have dl:=congrArg spatialDegree ls
+ rw[udA ln,ufz (mul_ne_zero d.rn (pow_ne_zero _ d.vn)) (pow_ne_zero _ d.pn),
+    uc8 d.rn (pow_ne_zero _ d.vn),udA d.vn,udA d.pn] at dl
+ norm_num only[Nat.cast_ofNat] at dl
+ have cs:=d.upperV80 norm nn xs ln wx gn dg gd fn gw wd uu' vn vs.symm dw (by linarith only[nd])
+   (by linarith only[ew]) yy (by linarith only[small,dl]) (by linarith only[df,capY])
+ have rows (x:L):=d.closerSiteB80 x (sites x) (disjoint75 D x) (credits x) (extra x) (po x)
+   qd fr dn an cn on hn wn bn cc oo eq hw dh wd bs be de (cv x) hb gn gs hw' gd un uu' vn vs.symm xn ln xx ls wx ng
+ by_cases dx:rationalDerivative (g0*V0)=0
+ case neg =>
+  left
+  unfold More80
+  dsimp only
+  rcases cs.1 dx with y|y
+  ·left
+   have sum:=d.abSum77 D ad cap _ (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 wd) gd) (pow_ne_zero 2 dx)) (-1) 0 0 16 1 (-14) 42 (-4) (-26) 1 2 (fun x=>by
+    rw[zln x (mul_ne_zero (pow_ne_zero _ wd) gd) (pow_ne_zero _ dx),zln x (pow_ne_zero _ wd) gd,zlp x wd,zlp x dx]
+    norm_num only [Nat.cast_ofNat]
+    linarith only[((rows x).1 dx).1]) (by decide)
+   rw[uc8 (mul_ne_zero (pow_ne_zero _ wd) gd) (pow_ne_zero _ dx),uc8 (pow_ne_zero _ wd) gd,udA wd,udA dx] at sum
+   have yy':=Int.ediv_mul_le (t+4*ε-spatialDegree d.a-2097156-4*spatialDegree d.T) (by decide : (8:ℤ)≠0)
+   norm_num only [Nat.cast_ofNat] at sum
+   linarith only[sum,dw,gu,dg,y,yy']
+  right;left
+  have sum:=d.abSum77 D ad cap _ (mul_ne_zero (mul_ne_zero (pow_ne_zero 5 wd) gd) dx) 0 0 0 11 (-1) (-8) 21 0 (-17) 0 1 (fun x=>by
+   rw[zln x (mul_ne_zero (pow_ne_zero _ wd) gd) dx,zln x (pow_ne_zero _ wd) gd,zlp x wd]
+   norm_num only [Nat.cast_ofNat]
+   linarith only[((rows x).1 dx).2]) (by decide)
+  rw[uc8 (mul_ne_zero (pow_ne_zero _ wd) gd) dx,uc8 (pow_ne_zero _ wd) gd,udA wd] at sum
+  norm_num only [Nat.cast_ofNat] at sum
+  linarith only[sum,dw,gu,dg,y]
+ obtain ⟨T0,ts⟩:=(uh9 _).mp dx
+ have tn:T0≠0:=fun e=>mul_ne_zero gn vn (by rw[ts,e,zero_pow (by decide)])
+ have db:=congrArg spatialDegree bs
+ rw[udA bn,ufz (mul_ne_zero (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn)) (pow_ne_zero _ d.rn),
+    uc8 (mul_ne_zero d.onz d.vn) (pow_ne_zero _ d.pn),uc8 d.onz d.vn,udA d.pn,udA d.rn] at db
+ have hh:=congrArg spatialDegree gs
+ rw[udA gn,ufz hn bn] at hh
+ norm_num only [Nat.cast_ofNat] at db hh
+ have dn' :=ujh _ ng
+ rw[uc8 gn ln] at dn'
+ by_cases td:rationalDerivative T0=0
+ ·left
+  unfold More80
+  dsimp only
+  right;right;left
+  have sum:=d.abSum77 D ad cap _ (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 24 wd) (pow_ne_zero 4 hn)) gd) (pow_ne_zero 2 ng)) (-3) (-2) 0 47 (-8) (-31) 96 (-2) (-74) 3 1 (fun x=>by
+   rw[zln x (mul_ne_zero (mul_ne_zero (pow_ne_zero _ wd) (pow_ne_zero _ hn)) gd) (pow_ne_zero _ ng),
+     zln x (mul_ne_zero (pow_ne_zero _ wd) (pow_ne_zero _ hn)) gd,zln x (pow_ne_zero _ wd) (pow_ne_zero _ hn),zlp x wd,zlp x hn,zlp x ng]
+   norm_num only [Nat.cast_ofNat]
+   linarith only[((rows x).2 T0 tn ts.symm).1 td]) (by decide)
+  rw[uc8 (mul_ne_zero (mul_ne_zero (pow_ne_zero _ wd) (pow_ne_zero _ hn)) gd) (pow_ne_zero _ ng),
+    uc8 (mul_ne_zero (pow_ne_zero _ wd) (pow_ne_zero _ hn)) gd,uc8 (pow_ne_zero _ wd) (pow_ne_zero _ hn),udA wd,udA hn,udA ng] at sum
+  norm_num only [Nat.cast_ofNat] at sum
+  linarith only[sum,dw,gu,dg,db,hh,dn',dl]
+ rcases cs.2 T0 tn ts.symm td with tc|tc
+ ·right
+  exact d.qClose80 D ad cap sites credits extra po kd qd fl gl nn norm t ε nd dn an cn on hn cc oo eq dh nc upper cv
+    fr wn wd bn xn ln gn gd wx xx ls gs bs ws gz gu ng dw hw be de hb un ud uu' fn gw df xs same
+    (by linarith only[yy]) small (by linarith only[capY,df]) (by linarith only[big,df]) vn vs.symm tn ts.symm td tc
+ left
+ unfold More80
+ dsimp only
+ right;right;right
+ have sum:=d.abSum77 D ad cap _ (mul_ne_zero (mul_ne_zero (div_ne_zero (pow_ne_zero 8 wd) (pow_ne_zero 2 hn)) (pow_ne_zero 3 gd)) (mul_ne_zero ng (pow_ne_zero 8 td))) (-1) 1 0 26 (-5) (-20) 38 (-8) (-20) 1 1 (fun x=>by
+  rw[zln x (mul_ne_zero (div_ne_zero (pow_ne_zero _ wd) (pow_ne_zero _ hn)) (pow_ne_zero _ gd)) (mul_ne_zero ng (pow_ne_zero _ td)),
+    zln x (div_ne_zero (pow_ne_zero _ wd) (pow_ne_zero _ hn)) (pow_ne_zero _ gd),zlq x (pow_ne_zero _ wd) (pow_ne_zero _ hn),zln x ng (pow_ne_zero _ td),zlp x wd,zlp x hn,zlp x gd,zlp x td]
+  norm_num only [Nat.cast_ofNat]
+  linarith only[((rows x).2 T0 tn ts.symm).2 td]) (by decide)
+ rw[uc8 (mul_ne_zero (div_ne_zero (pow_ne_zero _ wd) (pow_ne_zero _ hn)) (pow_ne_zero _ gd)) (mul_ne_zero ng (pow_ne_zero _ td)),
+   uc8 (div_ne_zero (pow_ne_zero _ wd) (pow_ne_zero _ hn)) (pow_ne_zero _ gd),ufz (pow_ne_zero _ wd) (pow_ne_zero _ hn),uc8 ng (pow_ne_zero _ td),udA wd,udA hn,udA gd,udA td] at sum
+ norm_num only [Nat.cast_ofNat] at sum
+ linarith only[sum,dw,gu,dg,db,hh,dn',dl,df,tc]
 
 set_option maxHeartbeats 4700000 in
 theorem eJoin78 (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2)) (cap:∀i,D.k i≤3)
@@ -3567,6 +6363,7 @@ theorem eJoin78 (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2)) (cap:∀i,D.k i≤3)
   unfold HBPrice79
   by_cases hb:rationalDerivative (H*B)=0
   ·right;right
+   refine ⟨?_,d.closerFinish80 D ad cap sites credits extra po kd qd fl gl nn norm t ε nd dn an cn on hn cc oo eq dh nc upper cv fr wn wd bn dw hw de hw' bs be hb⟩
    have wp:=mul_ne_zero wd hn
    have zz:=d.abSum77 D ad cap _ wp (-1) (-1) 0 5 0 (-3) 24 (-4) (-11) 1 2 (fun x=>by
     rw[zln x wd hn]

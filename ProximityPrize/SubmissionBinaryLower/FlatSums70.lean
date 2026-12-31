@@ -160,10 +160,10 @@ private theorem uDCM {a o p v r i l w:ℤ}
   (eq:o+2*v=a+3*p) (h:w=2*a+3*r+p-v)
   (fj:2*max 0 (-(a+2*r))≤a-a%2+2*l)
   (lo:l=0∨l=1):
-  p+r+i-v-l≤w-w%2:=by
+  a+p+2*r-v≤w-w%2:=by
  have hw:w%2=(a+r)%2:=by omega
  have hn:0≤a+r:=by omega
- have hx:w%2≤2*(a+r):=by rw[hw];omega
+ have hx:w%2≤a+r:=by rw[hw];omega
  omega
 theorem uAlO (x:L) {i l:ℤ} (s:Site d x i l)
    (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam):
@@ -230,7 +230,7 @@ theorem uCNN (x:L) {i l:ℤ} (s:Site d x i l)
 theorem uBlB (x:L) {i l:ℤ} (s:Site d x i l)
    (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam)
    (z:rationalDerivative d.root≠0):
-  atX x d.P+atX x d.R+i-atX x d.V-l≤atX x (rationalDerivative d.root):=by
+  atX x d.a+atX x d.P+2*atX x d.R-atX x d.V≤atX x (rationalDerivative d.root):=by
  obtain ⟨eq,h,_⟩:=d.uAlO x s dn nn gl
  apply le_trans (uDCM s.sub s.ha (even70 x d.onz d.od) s.ev eq h s.fj s.lo)
  unfold atX
@@ -301,21 +301,27 @@ theorem zly {a q o k p v r i l j h e:ℤ}
   let dd:=o/2+v+p-(h+v)/2
   let bb:=2*p-o/2-3*(v/2)
   let xx:=a-(h+v+o)/2+4*p-v
-  0≤ -a+o-2*p+2*v-4*i+16*l+2*j+h+a%2+2*(max (dd-dd%2) (min (bb-bb%2) (xx-xx%2))-dd):=by
+  0≤ -a+o-2*p+3*v-4*i+20*l-16*j+h+a%2+2*(max (dd-dd%2) (min (bb-bb%2) (xx-xx%2))-dd):=by
  have subh:k+2*o+2*v≤h∨2*a+4*p≤h∨2*a+2*p+o+2*r+v≤h:=by clear * - ak am;omega
  have jn:0≤j:=by clear * - credit;omega
- suffices (a/2+v/2)%2≤ -(a/2)+o/2-p+v-2*i+8*l+h/2∨
-    ((a/2+v/2)%2≤ -(a/2)-o/2-v-2*i+8*l+2*(h/2)∧
-     (a/2+v/2)%2≤a-a/2-o/2-v-2*i+8*l+2*p+h/2) by
+ suffices (a/2)%2≤ -(a/2)+o/2-p+v-2*i+10*l+v/2-8*j+h/2∨
+    ((a/2)%2≤ -(a/2)-o/2-v-2*i+10*l+v/2-8*j+2*(h/2)∧
+     (a/2)%2≤a-a/2-o/2-v-2*i+10*l+v/2-8*j+2*p+h/2) by
   clear * - this ev oEven he jn
   dsimp only
   omega
- rcases subh with g|g|g
- ·clear * - g one ab aj hk fj hq qord ai al v0 ht ek keep71 ho lo sub hv ev he oEven ha
+ rcases subh with g|g|g <;> rcases credit with hj|hj
+ ·clear * - g hj ev lo sub oEven he ho keep71 ht hv v0 qord al uord0 ab ai one ek hk fj hq ha ze
   lia
- ·clear * - g ht ev ho ha lo sub hv he oEven
+ ·clear * - g hj ev sub one he ha ho keep71 hv  qord ab
   lia
- ·clear * - g one ho ek fj v0 ab aj oEven ht hk keep71 hq ha lo sub hv he ev
+ ·clear * - g hj ev lo sub ha ho ht hv
+  lia
+ ·clear * - g hj ev sub ha hv  qord aj al ab
+  lia
+ ·clear * - g hj ev lo sub oEven he ho keep71 ht hv v0 qord al uord0 ab ai one ek hk fj hq ha ze aj keyord0
+  rcases lo with ho1|ho1 <;> lia (liaSteps := 60000)
+ ·clear * - g hj ev sub fj he keep71  qord uord0 ab keyord0
   lia
 theorem zlz {a q o k p v r i l j h:ℤ}
  (lo:l=0∨l=1)
@@ -555,7 +561,7 @@ theorem zlM (d:Data) {b hh ww:E} (bg:d.Q^2=d.lam*b+planeMap Ndom*d.o^2)
 end Data
 def K5I (a o p v r t u l i b z j cost:ℤ):Prop:=
  let w:=a+v+4*l-4*j-z
- let q:= -a+o-2*p+2*v-4*i+16*l+2*j+(2*a+6*p-(o+2*r+v))+z
+ let q:= -a+o-2*p+3*v-4*i+20*l-16*j+(2*a+6*p-(o+2*r+v))+z
  let g:=a+2*v-4*i+10*l-8*j+z
  let h:=a+p+r-i+5*l-2*j-z
  (0≤4*(w+2*t-u)+cost∨0≤w+2*t-u+2)∨
@@ -587,7 +593,7 @@ theorem zlE (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2))
  linarith only[ch,ol]
 theorem zlF (d:Data) (D:ubN) (ad:d.a=planeMap (D.gj 2))
  (cap:∀i,D.k i≤3) (hn:d.aux≠0) {y:E} (yn:y≠0)
- (h:∀x:L,0≤ -atX x d.a+atX x d.o-2*atX x d.P+2*atX x d.V-4*uem D x+16*ucY D x+2*uk3 D x+atX x d.aux+(atX x d.a%2)+2*atX x y):0≤ -spatialDegree d.a+spatialDegree d.o-2*spatialDegree d.P+2*spatialDegree d.V-4*(D.n1:ℤ)+16*((D.n0:ℤ)+D.n1)+2*(D.n3:ℤ)+spatialDegree d.aux+((uby.denominator (D.gj 2)).natDegree:ℤ)+2*spatialDegree y:=by
+ (h:∀x:L,0≤ -atX x d.a+atX x d.o-2*atX x d.P+3*atX x d.V-4*uem D x+20*ucY D x-16*uk3 D x+atX x d.aux+(atX x d.a%2)+2*atX x y):0≤ -spatialDegree d.a+spatialDegree d.o-2*spatialDegree d.P+3*spatialDegree d.V-4*(D.n1:ℤ)+20*((D.n0:ℤ)+D.n1)-16*(D.n3:ℤ)+spatialDegree d.aux+((uby.denominator (D.gj 2)).natDegree:ℤ)+2*spatialDegree y:=by
  let q:=ui8 D∪(uqV D∪(((D.gj 2).map jK).roots.toFinset∪(support (ext d.a)∪(support (ext d.o)∪(support (ext d.P)∪(support (ext d.V)∪(support (ext d.aux)∪(support (ext y)))))))))
  have oi:=urE D q Finset.subset_union_left
  have sj:=u8w D cap q (by intro x hx;simp only [q,Finset.mem_union];exact (.inr (.inl hx)))
@@ -1212,7 +1218,7 @@ def Bound (a o k u r t l i b z j cost:ℤ):Prop:=
       0≤a+o+p+2*r-8*i+8*l-8*j-4*z)∨
     8*(a+p-v+r-l+j)-4*o≤
        max (max (b+2*o) (15+4*o)) (2*(a+v-p)))∨
-    4*(p+r+i-v-l)≤
+    4*(a+p+2*r-v)≤
      max (max (b+2*o) (7+4*o)) (2*(a+v-p))))
 namespace Data
 variable (d:Data)
@@ -1303,7 +1309,7 @@ theorem uCMF (D:ubN) (ad:d.a=planeMap (D.gj 2))
   have ch:=Finset.sum_le_sum (s:=s) (fun x _=>d.uBlB x (sites x) dn nn gl z)
   simp only[atX,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,sp,sa,oi,sv,sd,sr,sj] at ch
   apply le_trans _ (d.uBlL bg bn dn nn gl z)
-  linarith only[ch,ol]
+  linarith only[ch]
  left
  have hn:d.aux≠0:=fun e=>nn (by rw[d.cancel,e,zero_mul])
  have sh:=ujZ _ hn s

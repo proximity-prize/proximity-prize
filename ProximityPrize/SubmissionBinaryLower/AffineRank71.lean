@@ -8,7 +8,7 @@ open ucw
 open Polynomial
 open scoped Classical BigOperators
 noncomputable section
-variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]}
+variable {F:Type} [Field F] [CharP F 2]{S:Source F}{p:F[X]}
 local notation "Ix" => Fin 5 ⊕ Fin 2
 end
 end ProximityPrize.SubmissionBinaryLower.ucG.utN

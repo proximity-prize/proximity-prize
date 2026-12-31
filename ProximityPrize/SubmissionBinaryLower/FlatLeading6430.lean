@@ -15,24 +15,24 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0 :=
- fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-private theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
+private theorem nz(p:K[X])(pn:p≠0):planeMap p≠0 :=
+ fun z=>pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
+private theorem Mn:planeMap Ndom≠0:=nz _ (fun z=>by
  have h:=udu
  rw[z,natDegree_zero] at h
  omega)
-theorem uAsC {D:ubN} (S:ubh D)
-  (p0:S.P0≠0) (bn:D.gj 1≠0) (p q r:K[X]) (qn:q≠0)
+theorem uAsC{D:ubN}(S:ubh D)
+  (p0:S.P0≠0)(bn:D.gj 1≠0)(p q r:K[X])(qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (cap:∀ i,D.k i≤3)
-  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (q2:q^2=(D.gj 2*D.gj 1).derivative)(r2:r^2=(D.gj 1*D.gj 0).derivative)
+  (cap:∀ i,D.k i<=3)
+  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 \/
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-  (x:L) (mem:x∈uqV D) :
-  4≤ord x (ext (udG p q r)) +
+  (x:L)(mem:x∈uqV D) :
+  4<=ord x (ext (udG p q r)) +
     max 0 (-ord x (ext (ukS S p q))) +
     ord x (ext (ud5 S q r)):=by
- obtain ⟨i,hi3,ix'⟩:=Finset.mem_map.mp mem
+ obtain⟨i,hi3,ix'⟩:=Finset.mem_map.mp mem
  have hk3:D.k i=3:=(Finset.mem_filter.mp hi3).2
  have ix:x=jK (BinaryIRSProfile.domain i):=ix'.symm
  let v:=ext (planeValue S)
@@ -70,35 +70,35 @@ theorem uAsC {D:ubN} (S:ubh D)
  have Ve:V=v+Y₀:=by simp only[V,v,Y₀,map_add]
  have Pe:P₀=P+Q*Y₀:=by simp only[P₀,P,Q,Y₀,map_add,map_mul]
  have Be:B₀=B+Q*Y₀^2:=by simp only[B₀,B,Q,Y₀,map_add,map_mul,map_pow]
- obtain ⟨e₁,e₂,e₃⟩:=uuy Q P B v Y₀
- have line':M*J=Q*V+P₀:=by rw[Ve,Pe,e₁]; exact line
- have det':M^2*k=P₀^2+Q*B₀:=by rw[Pe,Be,e₂]; exact det
- have quot':M^2*U=B₀+Q*V^2:=by rw[Be,Ve,e₃]; exact quot
+ obtain⟨e₁,e₂,e₃⟩:=uuy Q P B v Y₀
+ have line':M*J=Q*V+P₀:=by rw[Ve,Pe,e₁];exact line
+ have det':M^2*k=P₀^2+Q*B₀:=by rw[Pe,Be,e₂];exact det
+ have quot':M^2*U=B₀+Q*V^2:=by rw[Be,Ve,e₃];exact quot
  have me:ord x M=1:=ulo x ⟨i,ix⟩
- obtain ⟨pc,qc,rc,mix⟩:=uADj S i (by omega) (cap i)
+ obtain⟨pc,qc,rc,mix⟩:=uADj S i (by omega) (cap i)
   (primitive i) bn p q r qn p2 q2 r2 x ix
  simp only[hk3,ite_true] at pc qc rc mix
- obtain ⟨m,hm,mq,km,um,_,pp,pos⟩:=uADn
+ obtain⟨m,hm,mq,km,um,_,pp,pos⟩:=uADn
   (p:=P₀) (q:=Q) (r:=B₀) (V:=V) (M:=M) (k:=k) (U:=U)
   x qN mN kN uN det' quot' me 1 (by decide) pc qc rc mix
- change 4≤ord x k+max 0 (-ord x J)+ord x U
+ change 4<=ord x k+max 0 (-ord x J)+ord x U
  by_cases h:ord x Q < m
- ·obtain ⟨vn,vo⟩:=pos (by omega)
+ ·obtain⟨vn,vo⟩:=pos (by omega)
   have e:=(uATl x qN vn mN line' (pp.imp_right (by omega))).2
   omega
  ·omega
-theorem uAef {D:ubN} (S:ubh D)
-  (bn:D.gj 1≠0) (p q r:K[X]) (qn:q≠0)
+theorem uAef{D:ubN}(S:ubh D)
+  (bn:D.gj 1≠0)(p q r:K[X])(qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
+  (q2:q^2=(D.gj 2*D.gj 1).derivative)(r2:r^2=(D.gj 1*D.gj 0).derivative)
   (On:rationalOdd (udN D)≠0)
-  (qFlat:q.derivative=0) (productFlat:umN D q=0)
-  (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
+  (qFlat:q.derivative=0)(productFlat:umN D q=0)
+  (R T:E)(norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap:∀ i,D.k i≤3) (x:L) :
+  (cap:∀ i,D.k i<=3)(x:L) :
   let a:=ext (planeMap (D.gj 2))
   let J:=ext (ukS S p q)
-  2*max 0 (-ord x J)≤ ord x a-ord x a%2+2*ucY D x:=by
+  2*max 0 (-ord x J)<=ord x a-ord x a%2+2*ucY D x:=by
  let a:=ext (planeMap (D.gj 2))
  let b:=ext (planeMap (D.gj 1))
  let v:=ext (planeValue S)
@@ -121,84 +121,84 @@ theorem uAef {D:ubN} (S:ubh D)
   dsimp only[M,lam]
   rw[uh8,ufU,ue4.1]
  have mdN:rationalDerivative M≠0:=md.symm ▸ ln
- have md0:ord x (rationalDerivative M)=0:=by rw[md]; exact l0
- have a0:0≤ ord x a:=by dsimp only[a]; rw[ucj]; positivity
- have b0:0≤ ord x b:=by dsimp only[b]; rw[ucj]; positivity
- have P0:0≤ ord x P:=by dsimp only[P]; rw[ucj]; positivity
- have Q0:0≤ ord x Q:=by dsimp only[Q]; rw[ucj]; positivity
- have Pv:0≤ ord x (P^2*v):=umt S 2 0 p p2 x
- have Qv:0≤ ord x (Q^2*v):=umt S 2 1 q q2 x
- have aD:rationalDerivative (a*v)=0∨0≤ ord x (rationalDerivative (a*v)) :=
+ have md0:ord x (rationalDerivative M)=0:=by rw[md];exact l0
+ have a0:0<=ord x a:=by dsimp only[a];rw[ucj];positivity
+ have b0:0<=ord x b:=by dsimp only[b];rw[ucj];positivity
+ have P0:0<=ord x P:=by dsimp only[P];rw[ucj];positivity
+ have Q0:0<=ord x Q:=by dsimp only[Q];rw[ucj];positivity
+ have Pv:0<=ord x (P^2*v):=umt S 2 0 p p2 x
+ have Qv:0<=ord x (Q^2*v):=umt S 2 1 q q2 x
+ have aD:rationalDerivative (a*v)=0\/0<=ord x (rationalDerivative (a*v)) :=
   Or.inr (u1m S 2 x)
- have bD:rationalDerivative (b*v)=0∨0≤ ord x (rationalDerivative (b*v)) :=
+ have bD:rationalDerivative (b*v)=0\/0<=ord x (rationalDerivative (b*v)) :=
   Or.inr (u1m S 1 x)
- change 2*max 0 (-ord x J)≤ ord x a-ord x a%2+2*low
- have ln0:0≤ low:=by unfold low ucY; split<;>omega
+ change 2*max 0 (-ord x J)<=ord x a-ord x a%2+2*low
+ have ln0:0<=low:=by unfold low ucY;split<;>omega
  by_cases jp:ord x J<0
  swap
  ·omega
- have jN:J≠0:=fun e => by rw[e,uli] at jp; omega
+ have jN:J≠0:=fun e=>by rw[e,uli] at jp;omega
  rw[max_eq_right (by linarith only[jp])]
  have line:Q*v+P=M*J:=by
   have h:planeMap q*planeValue S+planeMap p=planeMap Ndom*ukS S p q:=by
    unfold ukS
    rw[mul_comm (planeMap Ndom),div_mul_cancel₀ _ Mn]
   simpa only [Q,v,P,M,J,map_add,map_mul] using congrArg ext h
- obtain ⟨gamma,_,lin₀⟩:=u0r S p q p2 q2 R T norm
+ obtain⟨gamma,_,lin₀⟩:=u0r S p q p2 q2 R T norm
  let g:=ext (planeMap (C gamma))
  let w:=ext R
  have lin:Q*v+P=M*a*(g*w)^2:=by
   simpa only [Q,v,P,M,a,g,w,map_add,map_mul,map_pow] using congrArg ext lin₀
  have jEq:J=a*(g*w)^2:=by
   apply mul_left_cancel₀ mN
-  rw[←mul_assoc]
+  rw[<-mul_assoc]
   exact line.symm.trans lin
  have aFlat:rationalDerivative (a*J/Q)=0:=by
   rw[jEq,show a*(a*(g*w)^2)=(a*g*w)^2 by ring,
    uv7 _ _ Qn,uhJ,qflat,zero_mul,mul_zero,add_zero,zero_div]
- have rows {W Py:G} (e:ℤ) (me:ord x M=e)
-   (ec:(e=0∧low=0)∨e=1∧(low=0∨low=1))
-   (lin:Q*W+Py=M*J) (p1:Py=0∨e-low≤ ord x Py)
-   (cl:rationalDerivative (a*W)=0∨0≤ ord x (rationalDerivative (a*W)))
-   (cb:rationalDerivative (b*W)=0∨2*(e-low)≤ ord x (rationalDerivative (b*W)))
-   (contact:W≠0 → ord x W≤0 →
-    (e-low≤2*ord x Q+ord x W)∧(Py=0∨3*(e-low)≤2*ord x Py+ord x W)) :
-   2*(-ord x J)≤ ord x a-ord x a%2+2*low:=by
-  obtain ⟨th,pm⟩:=uCER x Qn mN jN lin e low me ec Q0 jp p1 contact
-  by_cases simple : -ord x J≤low
+ have rows {W Py:G}(e:ℤ)(me:ord x M=e)
+   (ec:(e=0/\low=0)\/e=1/\(low=0\/low=1))
+   (lin:Q*W+Py=M*J)(p1:Py=0\/e-low<=ord x Py)
+   (cl:rationalDerivative (a*W)=0\/0<=ord x (rationalDerivative (a*W)))
+   (cb:rationalDerivative (b*W)=0\/2*(e-low)<=ord x (rationalDerivative (b*W)))
+   (contact:W≠0->ord x W<=0 ->
+    (e-low<=2*ord x Q+ord x W)/\(Py=0\/3*(e-low)<=2*ord x Py+ord x W)) :
+   2*(-ord x J)<=ord x a-ord x a%2+2*low:=by
+  obtain⟨th,pm⟩:=uCER x Qn mN jN lin e low me ec Q0 jp p1 contact
+  by_cases simple:-ord x J<=low
   ·omega
   have po:=pm (lt_of_not_ge simple)
-  have strict:Py=0∨ord x J< ord x Py-1:=po.imp_right (by
+  have strict:Py=0\/ord x J< ord x Py-1:=po.imp_right (by
    rcases ec with h|⟨h,c⟩
    ·omega
    ·rcases c with h|h<;>omega)
   have alpha:=uDdm x aN Qn jN lin aFlat mdN md0 cl strict
   omega
- have off {e:ℤ} (me:ord x M=e) (z:low=e) (ec:(e=0∧low=0)∨e=1∧(low=0∨low=1)) :
-   2*(-ord x J)≤ ord x a-ord x a%2+2*low:=by
-  have py:P=0∨e-low≤ ord x P:=Or.inr (by rw[z,sub_self]; exact P0)
-  have bdc:rationalDerivative (b*v)=0∨2*(e-low)≤ ord x (rationalDerivative (b*v)):=by
+ have off {e:ℤ}(me:ord x M=e)(z:low=e)(ec:(e=0/\low=0)\/e=1/\(low=0\/low=1)) :
+   2*(-ord x J)<=ord x a-ord x a%2+2*low:=by
+  have py:P=0\/e-low<=ord x P:=Or.inr (by rw[z,sub_self];exact P0)
+  have bdc:rationalDerivative (b*v)=0\/2*(e-low)<=ord x (rationalDerivative (b*v)):=by
    rw[z,sub_self,mul_zero]
    exact bD
-  have pc (vn:v≠0) (_:ord x v≤0) :
-    (e-low≤2*ord x Q+ord x v)∧(P=0∨3*(e-low)≤2*ord x P+ord x v):=by
+  have pc (vn:v≠0)(_:ord x v<=0) :
+    (e-low<=2*ord x Q+ord x v)/\(P=0\/3*(e-low)<=2*ord x P+ord x v):=by
    rw[z,sub_self,mul_zero]
    rw[ord_mul x (pow_ne_zero _ Qn) vn,ord_pow x Qn] at Qv
-   refine ⟨Qv,?_⟩
+   refine⟨Qv,?_⟩
    by_cases pn:P=0
    ·exact Or.inl pn
    rw[ord_mul x (pow_ne_zero _ pn) vn,ord_pow x pn] at Pv
    exact Or.inr Pv
   exact rows e me ec line py aD bdc pc
  by_cases loc:∃ i:I,x=jK (BinaryIRSProfile.domain i)
- ·obtain ⟨i,ix⟩:=loc
+ ·obtain⟨i,ix⟩:=loc
   have me:ord x M=1:=ulo x ⟨i,ix⟩
-  by_cases hi:2≤ D.k i
+  by_cases hi:2<=D.k i
   ·have lc:low=0:=by
     unfold low ucY
     apply if_neg
     intro hx
-    obtain ⟨n,z,e⟩:=Finset.mem_map.mp hx
+    obtain⟨n,z,e⟩:=Finset.mem_map.mp hx
     change jK (BinaryIRSProfile.domain n)=x at e
     have ni:=BinaryIRSProfile.domain.injective ((jK).injective (e.trans ix))
     have bad:=(Finset.mem_filter.mp z).2
@@ -214,26 +214,26 @@ theorem uAef {D:ubN} (S:ubh D)
     have c:=(uuy Q P 0 v Y₁).1
     rw[Ve,Pe,c]
     exact line
-   have p1:P₁=0∨1-low≤ ord x P₁:=by
+   have p1:P₁=0\/1-low<=ord x P₁:=by
     rw[lc,sub_zero,ix]
     apply uqD _ _ 1
     have c:=(uAGg i hi p q r p2 q2 r2).1
-    exact c.imp (by intro z; rw[z,map_zero]) (by intro h; rw[ord_algebraMap]; exact_mod_cast h)
-   obtain ⟨ac,bc⟩:=u4x S i (cap i)
-   have ac':rationalDerivative (a*V)=0∨0≤ ord x (rationalDerivative (a*V)):=by
+    exact c.imp (by intro z;rw[z,map_zero]) (by intro h;rw[ord_algebraMap];exact_mod_cast h)
+   obtain⟨ac,bc⟩:=u4x S i (cap i)
+   have ac':rationalDerivative (a*V)=0\/0<=ord x (rationalDerivative (a*V)):=by
     unfold a V
-    rw[←map_mul,uh8,ix]
-    exact uqD _ _ 0 (ac.imp_right ((by positivity:(0:ℤ)≤↑(2*D.k i-4:ℕ)).trans ·))
-   have bc':rationalDerivative (b*V)=0∨2*(1-low)≤ ord x (rationalDerivative (b*V)):=by
+    rw[<-map_mul,uh8,ix]
+    exact uqD _ _ 0 (ac.imp_right ((by positivity:(0:ℤ)<=↑(2*D.k i-4:ℕ)).trans ·))
+   have bc':rationalDerivative (b*V)=0\/2*(1-low)<=ord x (rationalDerivative (b*V)):=by
     unfold b V
-    rw[lc,←map_mul,uh8,ix]
-    have two:(2:ℤ)≤↑(2*D.k i-2:ℕ):=by omega
+    rw[lc,<-map_mul,uh8,ix]
+    have two:(2:ℤ)<=↑(2*D.k i-2:ℕ):=by omega
     exact uqD _ _ 2 (bc.imp_right (two.trans ·))
-   obtain ⟨_,contact⟩:=uAH0 S p q r qn bn p2 q2 r2 i hi (cap i) x ix
+   obtain⟨_,contact⟩:=uAH0 S p q r qn bn p2 q2 r2 i hi (cap i) x ix
    refine rows 1 me (Or.inr ⟨rfl,Or.inl lc⟩) Lin p1 ac' bc' ?_
    intro n o
    rw[lc,sub_zero]
-   exact ⟨(contact n o).2.1,(contact n o).1⟩
+   exact⟨(contact n o).2.1,(contact n o).1⟩
   ·have lc:low=1:=by
     unfold low ucY
     apply if_pos
@@ -244,6 +244,6 @@ theorem uAef {D:ubN} (S:ubh D)
    unfold low ucY
    apply if_neg
    intro hx
-   obtain ⟨i,_,eq⟩:=Finset.mem_map.mp hx
+   obtain⟨i,_,eq⟩:=Finset.mem_map.mp hx
    exact loc ⟨i,eq.symm⟩
   exact off me lc (Or.inl ⟨rfl,lc⟩)
