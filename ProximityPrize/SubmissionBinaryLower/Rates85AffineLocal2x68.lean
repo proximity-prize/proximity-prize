@@ -3,7 +3,6 @@ import ProximityPrize.SubmissionBinaryLower.Rates85AlignCore85
 import ProximityPrize.SubmissionBinaryLower.Rates85Ledger65_s4_joint_01
 import ProximityPrize.SubmissionBinaryLower.Rates85LongDueShort70
 import ProximityPrize.SubmissionBinaryLower.Rates85TZThree66
-import ProximityPrize.SubmissionBinaryLower.Rates85LocalG128At128x65
 set_option Elab.async false
 set_option linter.all false
 private def _x0 (a s d:Nat):Nat:=Nat.xor a (Nat.shiftLeft d s)

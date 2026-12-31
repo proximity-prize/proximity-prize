@@ -12,7 +12,7 @@ local notation "A" => Polynomial K
 local notation "B" => Polynomial (Polynomial K)
 local notation "P" => ContactPoly (Polynomial K)
 local notation (priority:=high) "X" => Polynomial.X
-def peak (h:B) (H:ℕ):Prop:=∀i,(h.coeff i).natDegree<=H
+def peak (h:B) (H:ℕ):Prop:=∀i,(h.coeff i).natDegree≤H
 theorem peak.pow {h:B} {H:ℕ} (hh:peak h H) (n:ℕ):peak (h^n) (n*H):=by
  induction n with
  | zero=>intro i;simp [coeff_one];split <;> simp
@@ -29,11 +29,11 @@ theorem d_square (h:B) (b:ℕ):derivative (h^(2*b))=0:=by
 theorem inside_box {h:B} {H:ℕ} (hh:peak h H) (b M N:ℕ)
  (v:Rect K (M-b*h.natDegree) (N-2*b*H)) (i:ℕ)
  (hi:(h^(2*b)*writeRect _ _ v).coeff i≠0):
- i<2*M/\((h^(2*b)*writeRect _ _ v).coeff i).natDegree<N:=by
+ i<2*M∧((h^(2*b)*writeRect _ _ v).coeff i).natDegree<N:=by
  rw[coeff_mul] at hi ⊢
  have u (t:ℕ×ℕ) (ht:t∈Finset.antidiagonal i)
    (hn:(h^(2*b)).coeff t.1*(writeRect _ _ v).coeff t.2≠0):
-    i<2*M/\((h^(2*b)).coeff t.1*(writeRect _ _ v).coeff t.2).natDegree<N:=by
+    i<2*M∧((h^(2*b)).coeff t.1*(writeRect _ _ v).coeff t.2).natDegree<N:=by
    obtain ⟨a,c⟩:=box_write v t.2 (right_ne_zero_of_mul hn)
    have d:=le_natDegree_of_ne_zero (left_ne_zero_of_mul hn)
    rw[natDegree_pow,mul_assoc] at d
@@ -46,7 +46,7 @@ theorem inside_box {h:B} {H:ℕ} (hh:peak h H) (b M N:ℕ)
  apply natDegree_sum_le_of_forall_le
  intro x hx
  by_cases d:(h^(2*b)).coeff x.1*(writeRect _ _ v).coeff x.2=0
- .rw[d,natDegree_zero];omega
+ ·rw[d,natDegree_zero];omega
  have:=u x hx d;omega
 theorem inside_inj {h:B} {H:ℕ} (hh:peak h H) (hn:h≠0) (b M N:ℕ):
  Function.Injective (inside h b M N H):=by
@@ -59,13 +59,13 @@ abbrev Tests (h:B) (b M N H:ℕ):=Rect K M N ⧸ LinearMap.range (inside h b M N
 def test (h:B) (b M N H:ℕ):B→ₗ[K]Tests h b M N H :=
  (LinearMap.range (inside h b M N H)).mkQ.comp (scan M N)
 theorem test_rank {h:B} {H:ℕ} (hh:peak h H) (hn:h≠0) (b M N:ℕ):
- Module.finrank K (Tests h b M N H)<=b*h.natDegree*N+M*(2*b*H):=by
+ Module.finrank K (Tests h b M N H)≤b*h.natDegree*N+M*(2*b*H):=by
  have e:=Submodule.finrank_quotient_add_finrank (LinearMap.range (inside h b M N H))
  rw[LinearMap.finrank_range_of_inj (inside_inj hh hn b M N)] at e
  have fd (u v:ℕ):Module.finrank K (Rect K u v)=u*v:=by simp[Rect,Module.finrank_pi,Module.finrank_pi_fintype]
  rw[fd,fd] at e
- have u:=Nat.mul_le_mul_right N (show M<=(M-b*h.natDegree)+b*h.natDegree by omega)
- have v:=Nat.mul_le_mul_left (M-b*h.natDegree) (show N<=N-2*b*H+2*b*H by omega)
+ have u:=Nat.mul_le_mul_right N (show M≤(M-b*h.natDegree)+b*h.natDegree by omega)
+ have v:=Nat.mul_le_mul_left (M-b*h.natDegree) (show N≤N-2*b*H+2*b*H by omega)
  have l:=Nat.mul_le_mul_right (2*b*H) (Nat.sub_le M (b*h.natDegree))
  rw[add_mul] at u
  rw[Nat.mul_add] at v

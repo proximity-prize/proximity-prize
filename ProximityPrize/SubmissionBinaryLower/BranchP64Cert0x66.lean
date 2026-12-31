@@ -1,9 +1,7 @@
 import Mathlib.Tactic.Linarith
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Extra53
-import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.SpRateF73
-import ProximityPrize.SubmissionBinaryLower.Rates85LocalPay72PriceProofG25663x262tr2
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf

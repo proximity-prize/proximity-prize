@@ -11,11 +11,11 @@ set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 section CharTwoHasse
 variable {F:Type*} [Field F] [CharP F 2]
-theorem uCNV (M J E source:F[X]) (j i:ℕ)
+theorem uCNV (M J E source:F[X]) (j i cut79:ℕ) (ceiling:cut79≤4*2^j)
   (hlin: ∀ n:ℕ,M.coeff n≠0 → ∃ r:ℕ,n=2^r)
   (hloc:J^(2^(j+2))=M*E^(2^(j+2))+source)
-  (lower:2*2^j+4*(2^j*E.natDegree)≤source.natDegree):
-  4*(2^j*(hasseD i J E).natDegree)+2*2^j≤4*(2^j*E.natDegree)+source.natDegree:=by
+  (lower:cut79+4*(2^j*E.natDegree)≤source.natDegree):
+  4*(2^j*(hasseD i J E).natDegree)+cut79≤4*(2^j*E.natDegree)+source.natDegree:=by
  let ℓ:=2^(j+2)
  by_cases hi:i=0
  ·subst i
@@ -30,8 +30,8 @@ theorem uCNV (M J E source:F[X]) (j i:ℕ)
  have hdeg_lhs:((hasseD i J E)^ℓ).natDegree=ℓ*(hasseD i J E).natDegree:=
   natDegree_pow _ _
 
- have hden:2*2^j+ℓ*E.natDegree≤source.natDegree:=by rw[hℓ,mul_assoc];exact lower
- let b:=ℓ*E.natDegree+source.natDegree-2*2^j
+ have hden:cut79+ℓ*E.natDegree≤source.natDegree:=by rw[hℓ,mul_assoc];exact lower
+ let b:=ℓ*E.natDegree+source.natDegree-cut79
  have hdeg1:(E^ℓ*hasseDeriv (i*ℓ) source).natDegree≤b:=by
   have ub:=uAGd (i*ℓ) source
   have step:ℓ≤ i*ℓ:=Nat.le_mul_of_pos_left _ (by omega)
@@ -82,7 +82,7 @@ theorem uCNV (M J E source:F[X]) (j i:ℕ)
    ((hasseDeriv i E)^ℓ*source)).trans (max_le hdeg1 hdeg2)
   exact max_le ha (hdeg3.trans (by unfold b;omega))
 
- have ans:ℓ*(hasseD i J E).natDegree+2*2^j≤ℓ*E.natDegree+source.natDegree:=by
+ have ans:ℓ*(hasseD i J E).natDegree+cut79≤ℓ*E.natDegree+source.natDegree:=by
   unfold b at htot
   omega
  rw[hℓ,mul_assoc,mul_assoc] at ans
@@ -97,12 +97,12 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
 attribute [local irreducible] Ndom
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
-theorem uBFj (A:NativeAlphaData s p q R T)
+theorem uBFcut79 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j))
-  (i:ℕ)
-  (lower:2*2^j+4*B.den.natDegree≤(alphaY (C A.eta) B.num B.den).natDegree):
-  4*(2^j*(hasseD i J e).natDegree)+2*2^j ≤
+  (i cut79:ℕ) (ceiling:cut79≤4*2^j)
+  (lower:cut79+4*B.den.natDegree≤(alphaY (C A.eta) B.num B.den).natDegree):
+  4*(2^j*(hasseD i J e).natDegree)+cut79 ≤
    4*B.den.natDegree+(alphaY (C A.eta) B.num B.den).natDegree:=by
  let Y₁:=alphaY (C A.eta) B.num B.den
  let source:=(C A.gamma)^4*Y₁
@@ -120,13 +120,21 @@ theorem uBFj (A:NativeAlphaData s p q R T)
   have ⟨h,_⟩:=uzT 21 le_rfl
   rw[upX] at h
   exact h
- have hcap:=uCNV Ndom J e source j i hlin hloc
+ have hcap:=uCNV Ndom J e source j i cut79 ceiling hlin hloc
  have hden:B.den.natDegree=2^j*e.natDegree:=by rw[ed,natDegree_pow]
  rw[hden,← sd]
  apply hcap
  rw[sd]
  rw[hden] at lower
  exact lower
+theorem uBFj (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+  (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j))
+  (i:ℕ)
+  (lower:2*2^j+4*B.den.natDegree≤(alphaY (C A.eta) B.num B.den).natDegree):
+  4*(2^j*(hasseD i J e).natDegree)+2*2^j ≤
+   4*B.den.natDegree+(alphaY (C A.eta) B.num B.den).natDegree:=by
+ exact uBFcut79 A B j J e gd ed i (2*2^j) (by omega) lower
 end NativeSpecializations
 end ProximityPrize.SubmissionBinaryLower.ufC
 end

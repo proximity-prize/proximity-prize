@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfThirdGlobal6438
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionWitness6430
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
@@ -20,12 +19,12 @@ variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 private theorem uCc8 (x:L) {a b c P Q Z₀ J₀:EL}
- (an:a≠0) (qn:Q≠0) (jn:J₀≠0) (ha:ord x a=3) (hb:1<=ord x b)
- (hc:c=0 \/ 3<=ord x c) (hq:ord x Q=7) (hj:ord x J₀=8)
+ (an:a≠0) (qn:Q≠0) (jn:J₀≠0) (ha:ord x a=3) (hb:1≤ord x b)
+ (hc:c=0 ∨ 3≤ord x c) (hq:ord x Q=7) (hj:ord x J₀=8)
  (rel:a*Z₀^2=b*P^2+c*Q^2) (det:P^2+J₀^2=Q*Z₀):
- P=0 \/ 6<=ord x P:=by
+ P=0 ∨ 6≤ord x P:=by
  by_cases pn:P=0
- .exact .inl pn
+ ·exact .inl pn
  right
  by_contra! hh
  obtain ⟨nz,od⟩:=uiJ x (pow_ne_zero 2 pn) (pow_ne_zero 2 jn)
@@ -37,20 +36,20 @@ private theorem uCc8 (x:L) {a b c P Q Z₀ J₀:EL}
  have lo:=uhn x ne (u:=1+2*ord x P) (v:=17)
   (by
    by_cases bn:b=0
-   .left;rw[bn,zero_mul]
+   ·left;rw[bn,zero_mul]
    right;rw[ord_mul x bn (pow_ne_zero 2 pn),ord_pow x pn];norm_num;omega)
   (by
    by_cases cn:c=0
-   .left;rw[cn,zero_mul]
+   ·left;rw[cn,zero_mul]
    have cl:=hc.resolve_left cn
    right;rw[ord_mul x cn (pow_ne_zero 2 qn),ord_pow x qn,hq];norm_num;omega)
- rw[<-rel,ord_mul x an (pow_ne_zero 2 zn),ord_pow x zn,ha] at lo
+ rw[←rel,ord_mul x an (pow_ne_zero 2 zn),ord_pow x zn,ha] at lo
  norm_num at lo od
  omega
 theorem uDLP (data:A.TerminalData B r) (input:NativeInputs A r)
  (i:BinaryIRSProfile.Index) (two:D.k i=2) (x:L) (atNode:x=(algebraMap K L) (BinaryIRSProfile.domain i))
  (ha:ord x (ext (planeMap (D.gj 2)))=3)
- (hb:1<=ord x (ext (planeMap (D.gj 1))))
+ (hb:1≤ord x (ext (planeMap (D.gj 1))))
  (hq:ord x (ext (planeMap q))=7)
  (hk:ord x (ext A.terminalK)=7) :
  let M:=ext (planeMap Ndom)
@@ -60,7 +59,7 @@ theorem uDLP (data:A.TerminalData B r) (input:NativeInputs A r)
  let R0:=ext R
  let c:=ext (planeMap (C A.gamma))
  let rem:= a*V + (M/Q)*(c*a*R0)^2
- rem=0 \/ 2<=ord x rem:=by
+ rem=0 ∨ 2≤ord x rem:=by
  intro M V a Q R0 c rem
  let y:=C (D.y i)
  let P:=ext (planeMap (p+q*y))
@@ -77,13 +76,13 @@ theorem uDLP (data:A.TerminalData B r) (input:NativeInputs A r)
  have jn:J₀≠0:=mul_ne_zero mn kn
  have hj:ord x J₀=8:=by
   rw[ord_mul x mn kn,hk,ulo x ⟨i,atNode⟩];decide
- have dc:ext (planeMap d)=0 \/ 3<=ord x (ext (planeMap d)):=by
+ have dc:ext (planeMap d)=0 ∨ 3≤ord x (ext (planeMap d)):=by
   by_cases dn:d=0
-  .left;rw[dn,map_zero,map_zero]
+  ·left;rw[dn,map_zero,map_zero]
   right
-  have low:2*D.k i-1<=d.rootMultiplicity (BinaryIRSProfile.domain i):=
+  have low:2*D.k i-1≤d.rootMultiplicity (BinaryIRSProfile.domain i):=
    (le_rootMultiplicity_iff dn).mpr (uqS i)
-  rw[atNode,ucj,<-eq_rootMultiplicity_map (algebraMap K L).injective]
+  rw[atNode,ucj,←eq_rootMultiplicity_map (algebraMap K L).injective]
   omega
  obtain ⟨ps,rs⟩:=urZ p q r y input.p2 input.q2 input.r2
  have eq:=uAWM (D.gj 2) (D.gj 1) d (p+q*y) q (r+q*y^2) ps input.q2 rs
@@ -95,7 +94,7 @@ theorem uDLP (data:A.TerminalData B r) (input:NativeInputs A r)
   simp only[udG,map_div₀,map_add,map_pow,map_mul] at dd
   rw[div_eq_iff (pow_ne_zero 2 mn)] at dd
   unfold P J₀ Z₀ Q M
-  rw[mul_pow,mul_comm _ ((ext A.terminalK)^2),<-dd]
+  rw[mul_pow,mul_comm _ ((ext A.terminalK)^2),←dd]
   simp only[map_add,map_mul,map_pow,add_pow_char _ _ 2]
   linear_combination (ext (planeMap p))^2*CharTwo.two_eq_zero (R:=EL)
  have pay:=uCc8 x (P:=P) (Z₀:=Z₀) an qn jn ha hb dc hq hj (by simpa only[P,Z₀,Q,map_add,map_mul,map_pow] using rel) det
@@ -109,7 +108,7 @@ theorem uDLP (data:A.TerminalData B r) (input:NativeInputs A r)
   linear_combination M*(c*a*R0)^2*CharTwo.two_eq_zero (R:=EL)
  rw[remeq]
  by_cases pn:P=0
- .left;rw[pn,mul_zero,zero_div]
+ ·left;rw[pn,mul_zero,zero_div]
  right
  rw[ord_div x (mul_ne_zero an pn) qn,ord_mul x an pn,ha,hq]
  have:=pay.resolve_left pn

@@ -1,9 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.UnitChain72
-import ProximityPrize.Benchmark.BinaryTargetLower
-import Mathlib.Tactic.Linarith
 import ProximityPrize.SubmissionBinaryLower.CashKernel70
-import ProximityPrize.SubmissionBinaryLower.BlockDarbouxVertPrice51
-import ProximityPrize.SubmissionBinaryLower.CashHit70
 set_option Elab.async false
 set_option linter.all false
 section ProofsUnitRate72
@@ -25,12 +21,12 @@ attribute [local irreducible] Ndom
 theorem unitBoost76 (D:ubN) (c:ℕ) (sm:c≤D.n0) :
  (0:ℤ)≤udI.Ledger.boost76 D 1 1 1 0 c 8 ∧
  udI.Ledger.boost76 D 1 1 1 0 D.n0 8≤
- udI.Ledger.boost76 D 1 1 1 0 c 8+136490*((D.n0:ℤ)-c):=by
+ udI.Ledger.boost76 D 1 1 1 0 c 8+190381*((D.n0:ℤ)-c):=by
  unfold udI.Ledger.boost76
- simp only[if_true,if_false,if_neg (show ¬((8:ℤ)=11 ∧ 42000<udI.Ledger.bad D) by omega),if_pos (show (8:ℤ)=8 from rfl)]
+ simp only[udI.Ledger.gain78,udI.Ledger.return78,if_true,if_false,if_neg (show ¬((8:ℤ)=11 ∧ 42000<udI.Ledger.bad D) by omega),if_pos (show (8:ℤ)=8 from rfl),if_neg (by decide:(11:ℤ)≠8),if_pos (show (11:ℤ)=11 from rfl)]
  omega
 noncomputable def uwb (D:ubN):ℤ:=
- 345556128000-1100000*((D.W_F:ℤ)-5242874)-20000*(back49 D 1 1 1:ℤ)-
+ 346204128000-1100000*((D.W_F:ℤ)-5242874)-20000*(back49 D 1 1 1:ℤ)-
   1433000*D.n0-1403000*D.n1+1346750*D.n3-udI.Ledger.boost76 D 1 1 1 0 D.n0 8
 def uAZQ (D:ubN):Prop:=
  0<uwb D ∧ D.n0+D.n1+D.n3≤16500 ∧
@@ -39,52 +35,87 @@ def uAZQ (D:ubN):Prop:=
 
 theorem uDz6 (l c:ℕ) (ps:uAZQ D) (sm:c≤D.n0) {B:ℕ}
   (ofr:uAot l c B):
-  ∃s:ℤ,udI.Ledger.uAXv D (2*(l+2401)) s (B-765001) ∧
-   udI.Ledger.rate D 1 1 1 0 (l+2401) s c:=by
- obtain ⟨a,r,lr,credit,low,lower,mid,third,high⟩:=ofr
+  ∃s:ℤ,udI.Ledger.uAXv D (2*(l+2481)) s (B-7651) ∧
+   udI.Ledger.rate D 1 1 1 0 (l+2481) s c:=by
+ obtain ⟨a,r,lr,credit,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10⟩:=ofr
  obtain ⟨base,ex,p,q⟩:=ps
  have hx:uhK D 0=0:=Nat.min_eq_left (Nat.zero_le _)
  have ub:=(unitBoost76 D D.n0 le_rfl).1
- have boost78:(-2850191360:ℤ)+10240*((D.W_F:ℤ)-5242874)+3328*(back49 D 1 1 1:ℤ)-183040*D.n0-129184*D.n1-26050*D.n3 ≤udI.Ledger.boost76 D 1 1 1 0 D.n0 8:=by
-  unfold udI.Ledger.boost76
-  simp only[if_true,if_false,if_neg (show ¬((8:ℤ)=11 ∧ 42000<udI.Ledger.bad D) by omega),if_pos (show (8:ℤ)=8 from rfl),natDegree_one]
-  have h:ucL D 1=0:=by have:=ulf D (show (1:K[X])≠0 from one_ne_zero);rw[natDegree_one] at this;omega
-  rw[h]
-  omega
  have wh:=D.hWF_lo
  unfold wY at wh
  have facts: ∃y w:ℤ,ulC (y-a) w B c ∧
-    1000*((H D:ℤ)+4*((D.n0:ℤ)+D.n1)+↑(2*(l+2401))-2*1479061-1048575)≤
-    1000*w+min (750000+2726*((D.n0:ℤ)+D.n1+D.n3)) (420000+2907*((D.n0:ℤ)+D.n1+D.n3)) ∧
+    1000*((H D:ℤ)+4*((D.n0:ℤ)+D.n1)+↑(2*(l+2481))-2*1479061-1048575)≤
+    1000*w+2726*((D.n0:ℤ)+D.n1+D.n3) ∧
     uwb D+8000*((D.n0:ℤ)+D.n1+D.n3)≤10000*(y-430000):=by
-  by_cases g:396000≤back49 D 1 1 1
-  ·refine ⟨458300,498598+2*r,high,?_,by clear * - q;omega⟩
-   unfold N47.H
+  -- The residual credit controls both the returned amount and W_F.
+  -- A large credit therefore forces a smaller main diagonal.
+  have ex79:(D.n0:ℤ)+D.n1+D.n3≤16500:=by exact_mod_cast ex
+  have q79:=q
+  by_cases h0:uwb D+8000*((D.n0:ℤ)+D.n1+D.n3)≤237700000
+  ·refine ⟨453770,507297+2*r,b0,?_,h0⟩
+   clear * - wh lr base ub
    unfold uwb at base
-   clear * - wh g lr base ub boost78
-   omega
-  by_cases h:280000≤back49 D 1 1 1
-  ·refine ⟨457264,500707+2*r,third,?_,by clear * - p g;omega⟩
    unfold N47.H
-   unfold uwb at base
-   clear * - wh h lr base ub boost78
    omega
-  by_cases k:168000≤back49 D 1 1 1
-  ·refine ⟨456220,502744+2*r,mid,?_,by clear * - p h;omega⟩
+  by_cases h1:uwb D+8000*((D.n0:ℤ)+D.n1+D.n3)≤239500000
+  ·refine ⟨453950,507035+2*r,b1,?_,h1⟩
+   clear * - wh lr p h0 ex79 ub
+   unfold uwb at p h0
    unfold N47.H
-   unfold uwb at base
-   clear * - wh k lr base ub boost78
    omega
-  by_cases j:77000≤back49 D 1 1 1
-  ·refine ⟨455212,504398+2*r,lower,?_,by clear * - p k;omega⟩
+  by_cases h2:uwb D+8000*((D.n0:ℤ)+D.n1+D.n3)≤241980000
+  ·refine ⟨454198,506670+2*r,b2,?_,h2⟩
+   clear * - wh lr p h1 ex79 ub
+   unfold uwb at p h1
    unfold N47.H
-   unfold uwb at base
-   clear * - wh j lr base ub boost78
    omega
-  refine ⟨454393,505798+2*r,low,?_,by clear * - p j;omega⟩
+  by_cases h3:uwb D+8000*((D.n0:ℤ)+D.n1+D.n3)≤245420000
+  ·refine ⟨454542,506166+2*r,b3,?_,h3⟩
+   clear * - wh lr p h2 ex79 ub
+   unfold uwb at p h2
+   unfold N47.H
+   omega
+  by_cases h4:uwb D+8000*((D.n0:ℤ)+D.n1+D.n3)≤248850000
+  ·refine ⟨454885,505468+2*r,b4,?_,h4⟩
+   clear * - wh lr p h3 ex79 ub
+   unfold uwb at p h3
+   unfold N47.H
+   omega
+  by_cases h5:uwb D+8000*((D.n0:ℤ)+D.n1+D.n3)≤253620000
+  ·refine ⟨455362,504772+2*r,b5,?_,h5⟩
+   clear * - wh lr p h4 ex79 ub
+   unfold uwb at p h4
+   unfold N47.H
+   omega
+  by_cases h6:uwb D+8000*((D.n0:ℤ)+D.n1+D.n3)≤258920000
+  ·refine ⟨455892,503804+2*r,b6,?_,h6⟩
+   clear * - wh lr p h5 ex79 ub
+   unfold uwb at p h5
+   unfold N47.H
+   omega
+  by_cases h7:uwb D+8000*((D.n0:ℤ)+D.n1+D.n3)≤265140000
+  ·refine ⟨456514,502729+2*r,b7,?_,h7⟩
+   clear * - wh lr p h6 ex79 ub
+   unfold uwb at p h6
+   unfold N47.H
+   omega
+  by_cases h8:uwb D+8000*((D.n0:ℤ)+D.n1+D.n3)≤272320000
+  ·refine ⟨457232,501467+2*r,b8,?_,h8⟩
+   clear * - wh lr p h7 ex79 ub
+   unfold uwb at p h7
+   unfold N47.H
+   omega
+  by_cases h9:uwb D+8000*((D.n0:ℤ)+D.n1+D.n3)≤279600000
+  ·refine ⟨457960,500010+2*r,b9,?_,h9⟩
+   clear * - wh lr p h8 ex79 ub
+   unfold uwb at p h8
+   unfold N47.H
+   omega
+  have h10:=q79
+  refine ⟨458300,498532+2*r,b10,?_,h10⟩
+  clear * - wh lr p h9 ex79 ub
+  unfold uwb at p h9
   unfold N47.H
-  unfold uwb at base
-  clear * - wh lr base ub boost78
   omega
  obtain ⟨y,w,ticket,hw,cash⟩:=facts
  obtain ⟨N,hN,s,d,m,e,x,b,p',u1,u2,u3,u4,u5,ka,lv⟩:=
@@ -106,27 +137,29 @@ theorem uDz6 (l c:ℕ) (ps:uAZQ D) (sm:c≤D.n0) {B:ℕ}
  omega
 end ProximityPrize.SubmissionBinaryLower.ucD.uc3
 end ProofsUnitRate72
+
+section ProofsFlexCuts60
 section UnitScalarCash65
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 theorem uDz4 (t n m v τ tags ℓ o:ℤ)
-  (mu:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<291205000000)
+  (mu:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<291457000000)
   (pn:0≤ n) (pm:0≤ m) (pv:0≤ v) (pt:0≤ tags) (qn:ℓ≤ n)
   (cap:11*v≤7*t-2097166+8*(n+m))
   (wide:10*v+o≤7*t-2097166+8*(n+m))
   (half:2*ℓ≤n+2) (quarter:4*ℓ≤n+300) (on0:0≤o)
-  (tl:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(tags-v)<295979000000)
+  (tl:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(tags-v)<296332000000)
   (dτ:τ≤ t)
-  (bad:4300000000000≤349856128000000-1100000000*t-1450000000*n-1420000000*m+1329750000*v+
+  (bad:4300000000000≤350504128000000-1100000000*t-1450000000*n-1420000000*m+1329750000*v+
     17000000*(n+m+v)):
-  171000≤t∧t≤374000∧
-  4579650000+39400*v+5050*o+202775*0+285418*0+54042*0+
-    354475*0+63642*0+216184*ℓ+216184*0<19433*t+17866*m+94536*0+21066*n∧
-  21*(ℓ+0)+8*(0+0)+2*0+4≤142300∧
-  21*(ℓ+0)+8*(0+0)+2*0+4+t+4*n+2*m+2*0+4*0+0+0≤480737∧
-  7085000+4*n+2*m+2*0+4*0+0+0≤7147740+t∧
-  t+2*(4*n+2*m+2*0+4*0+0+0)+4*0+17*0+0≤663917:=by
+  169000≤t∧t≤375938∧
+  4914338165+40600*v+5050*o+202775*0+279762*0+52628*0+
+    354475*0+62228*0+213356*ℓ+213356*0<20847*t+20694*m+83224*0+23894*n∧
+  21*(ℓ+0)+8*(0+0)+2*0+4≤133600∧
+  21*(ℓ+0)+8*(0+0)+2*0+4+t+4*n+2*m+2*0+4*0+0+0≤481350∧
+  7086000+4*n+2*m+2*0+4*0+0+0≤7147460+t∧
+  t+2*(4*n+2*m+2*0+4*0+0+0)+4*0+17*0+0≤663450:=by
   refine ⟨?_,?_,?_,?_,?_,?_,?_⟩<;>linarith
 end ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 end UnitScalarCash65
@@ -136,24 +169,22 @@ namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 theorem uDKC (t n m v τ tags ℓ o:ℤ)
-  (mu:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<291205000000)
-  (sh:1000*t+1278*(2*n+m)≤317877000+1210*v)
-  (F:ℤ) (f₁:F≤318981+2*v) (f₂:F≤t+4*n+2*m) (f₃:t≤F)
   (pn:0≤ n) (pm:0≤ m) (pv:0≤ v) (pt:0≤ tags) (qn:ℓ≤ n)
   (cap:11*v≤7*t-2097166+8*(n+m))
   (wide:10*v+o≤7*t-2097166+8*(n+m))
   (pl:0≤ℓ) (on0:0≤o)
-  (tl:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(tags-v)<295979000000)
+  (tl:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(tags-v)<296332000000)
   (dτ:τ≤ t)
+  (mu78:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<291457000000)
   (δ:ℤ) (pos:0≤δ) (gl:2*ℓ≤n+δ)
-  (bad:4300000000000+1600000000*δ≤349856128000000-1100000000*t-1450000000*n-1420000000*m+1329750000*v+
+  (bad:4300000000000+1600000000*δ≤350504128000000-1100000000*t-1450000000*n-1420000000*m+1329750000*v+
     17000000*(n+m+v)):
-  ℓ+0≤1476660∧0≤(2*(4*1048575+t-4*0-0-5*0)+4*1476660-4*ℓ-4*0+t-F)∧(2*(4*1048575+t-4*0-0-5*0)+4*1476660-4*ℓ-4*0+t-F)+8*(0+0-0)≤15100000∧
-  104*(1048575+0)+24*t+80*(0+0-0)+500≤8*(2*(4*1048575+t-4*0-0-5*0)+4*1476660-4*ℓ-4*0+t-F)∧
-  (4*(20*1048575+9*t+20*0+14-20*0-9*0-19*0)+56*2097152-56*n-44*m-158*v+18*(7*t-2097166+8*(n+m)-12*0-3*0-18*0-18*0-5*0-5*0))+200+324*(1048575+0)+360*(0+0-0)<36*(2*(4*1048575+t-4*0-0-5*0)+4*1476660-4*ℓ-4*0+t-F)+23999900∧
-  10000*(4*(20*1048575+9*t+20*0+14-20*0-9*0-19*0)+56*2097152-56*n-44*m-158*v+18*(7*t-2097166+8*(n+m)-12*0-3*0-18*0-18*0-5*0-5*0))+4000000+3056400*(1048575+0)+2256800*(0+0-0)+240000*t<364000*(2*(4*1048575+t-4*0-0-5*0)+4*1476660-4*ℓ-4*0+t-F)∧
-  2*(10000*(4*(20*1048575+9*t+20*0+14-20*0-9*0-19*0)+56*2097152-56*n-44*m-158*v+18*(7*t-2097166+8*(n+m)-12*0-3*0-18*0-18*0-5*0-5*0))+4000000+3056400*(1048575+0)+2256800*(0+0-0)+240000*t)<2*(364000*(2*(4*1048575+t-4*0-0-5*0)+4*1476660-4*ℓ-4*0+t-F))+15999*((1048575+0)-3*t-6)∧
-  100*(4*(20*1048575+9*t+20*0+14-20*0-9*0-19*0)+56*2097152-56*n-44*m-158*v+18*(7*t-2097166+8*(n+m)-12*0-3*0-18*0-18*0-5*0-5*0))+80000+36321*(1048575+0)+32562*(0+0-0)+2400*t<4020*(2*(4*1048575+t-4*0-0-5*0)+4*1476660-4*ℓ-4*0+t-F)+439*(2*(1048575+0)-3*t-6):=by
+  ℓ+0≤1476580∧0≤(2*(4*1048575+t-4*0-0-5*0)+4*1476580-4*ℓ-4*0+(t+ℓ)-(320440+v))∧(2*(4*1048575+t-4*0-0-5*0)+4*1476580-4*ℓ-4*0+(t+ℓ)-(320440+v))+8*(0+0-0)≤15100000∧
+  104*(1048575+0)+24*t+80*(0+0-0)+500≤8*(2*(4*1048575+t-4*0-0-5*0)+4*1476580-4*ℓ-4*0+(t+ℓ)-(320440+v))∧
+  (4*(20*1048575+9*t+20*0+14-20*0-9*0-19*0)+56*2097152-56*n-44*m-129*v+18*(7*t-2097166+8*(n+m)-12*0-3*0-18*0-18*0-5*0-5*0))+200+324*(1048575+0)+360*(0+0-0)<36*(2*(4*1048575+t-4*0-0-5*0)+4*1476580-4*ℓ-4*0+(t+ℓ)-(320440+v))+23999900∧
+  10000*(4*(20*1048575+9*t+20*0+14-20*0-9*0-19*0)+56*2097152-56*n-44*m-129*v+18*(7*t-2097166+8*(n+m)-12*0-3*0-18*0-18*0-5*0-5*0))+4000000+3056400*(1048575+0)+2256800*(0+0-0)+240000*t<364000*(2*(4*1048575+t-4*0-0-5*0)+4*1476580-4*ℓ-4*0+(t+ℓ)-(320440+v))∧
+  2*(10000*(4*(20*1048575+9*t+20*0+14-20*0-9*0-19*0)+56*2097152-56*n-44*m-129*v+18*(7*t-2097166+8*(n+m)-12*0-3*0-18*0-18*0-5*0-5*0))+4000000+3050724*(1048575+0)+2247048*(0+0-0)+240000*t)<2*(363600*(2*(4*1048575+t-4*0-0-5*0)+4*1476580-4*ℓ-4*0+(t+ℓ)-(320440+v)))+14399*((1048575+0)-3*t-6)∧
+  100*(4*(20*1048575+9*t+20*0+14-20*0-9*0-19*0)+56*2097152-56*n-44*m-129*v+18*(7*t-2097166+8*(n+m)-12*0-3*0-18*0-18*0-5*0-5*0))+80000+36321*(1048575+0)+32562*(0+0-0)+2400*t<4020*(2*(4*1048575+t-4*0-0-5*0)+4*1476580-4*ℓ-4*0+(t+ℓ)-(320440+v))+439*(2*(1048575+0)-3*t-6):=by
   refine ⟨?_,?_,?_,?_,?_,?_,?_,?_⟩<;>linarith
 end ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 end UnitBlendCuts60
@@ -163,31 +194,33 @@ namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 theorem uDKE (t n m v τ tags ℓ δ:ℤ)
-  (mu:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<291205000000)
   (pn:0≤ n) (pm:0≤ m) (pv:0≤ v) (pt:0≤ tags) (qn:ℓ≤ n)
   (cap:11*v≤7*t-2097166+8*(n+m))
-  (tl:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(tags-v)<295979000000)
+  (tl:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(tags-v)<296332000000)
   (dτ:τ≤ t)
-  (re:1000000*t+2457319*n+1228544*m-1085106*v-63156*τ+50796*(tags-v)<301839286233)
-  (cros:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ+31034*(tags-v)<295823000000)
-  (sh:1000*t+1278*(2*n+m)≤317877000+1210*v)
-  (cut:ℓ=0 ∨ 4*ℓ+t≤318981+2*v)
+  (re:1000000*t+2457319*n+1228544*m-1085106*v-63156*τ+50796*(tags-v)<302435567580)
+  (cros:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ+31034*(tags-v)<296314000000)
+  (ra78:1000000*t+2475327*n+1237537*m-1099190*v-63112*τ+48622*(tags-v)<302386503977)
+  (sh:1000*t+1278*(2*n+m)≤318431000+1210*v)
+  (cut:ℓ=0 ∨ 4*ℓ+t≤320440+2*v)
   (pos:0≤δ) (loss:2*ℓ≤n+δ)
-  (gift:ℤ) (gpos:0≤gift) (pad:160*ℓ≤gift+47*n+12000) (actual:160*ℓ≤gift+47*n-40*δ+12000)
-  (bad:((if n+m+v≤7707 ∧ n-δ≤132 then 4400000000000 else 4300000000000):ℤ)+1600000000*δ≤349856128000000-1100000000*t-1450000000*n-1420000000*m+1329750000*v+
+  (gift:ℤ) (gpos:0≤gift) (pad:160*ℓ≤gift+48*n+12000) (actual:160*ℓ≤gift+48*n-40*δ+12000)
+  (bad:((if n+m+v≤7707 ∧ n-δ≤132 then 4400000000000 else 4300000000000):ℤ)+1600000000*δ≤350504128000000-1100000000*t-1450000000*n-1420000000*m+1329750000*v+
     17000000*(n+m+v)):
-  (27200*t+2191*n+33643*m+1200*tags+98280*ℓ <
-    43600*v+1200*τ+8373013232+192*gift) ∧
-  (712170*t+754533*m+3868830*ℓ+(if gift=0 then 0 else 2813*n) <
-    797967*n+966375*v+224603415081+6187*gift) ∧
+  (25200*t+8155*n+30955*m+1200*tags+74412*ℓ <
+    30000*v+1200*τ+7754150875+180*gift) ∧
+  (712170*t+720783*m+3868830*ℓ+(if gift=0 then 0 else 7500*n) <
+    797967*n+966375*v+224293908681+7500*gift) ∧
   (8393997*t+10986960*m+34312320*ℓ <
-    3013040*n+12400000*v+2837154453969):=by
+    3013040*n+12400000*v+2834409468369):=by
   split_ifs at bad with h
-  ·rcases cut with cut|cut <;> refine ⟨?_,?_,?_⟩ <;> first | linarith | (split_ifs<;>linarith)
+  ·rcases cut with cut|cut <;> refine ⟨?_,?_,?_⟩ <;> first | linarith | (split <;> linarith)
   have cases:7708≤n+m+v ∨ δ+133≤n:=by omega
-  rcases cases with large|many <;> rcases cut with cut|cut <;> refine ⟨?_,?_,?_⟩ <;> first | linarith | (split_ifs<;>linarith)
+  rcases cases with large|many <;> rcases cut with cut|cut <;> refine ⟨?_,?_,?_⟩ <;> first | linarith | (split <;> linarith)
 end ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 end UnitFlexCuts60
+end ProofsFlexCuts60
+
 section ProofsCashTotal70
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 open Polynomial ucn ubl ubi ubY ubY.ubN
@@ -198,7 +231,7 @@ open ueD
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 1300000
-set_option maxRecDepth 25600
+set_option maxRecDepth 13000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
@@ -262,21 +295,21 @@ theorem uCBY (he:t.tier.e=13∨t.tier.e=14) (safe:t.Safe70):
   linarith only [pay,b,t.totalRes]
 
 theorem uj4 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) (gift:ℝ)
- (safe:t.Safe70) (q:ℕ) (upper:gift≤8*((ℓ:ℝ)-q)-(D.n0:ℝ)*7/20)
- (cash:∀i:↥t.labels,(1476660:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))):
+ (safe:t.Safe70) (q:ℕ) (upper:gift≤8*((ℓ:ℝ)-q)-(D.n0:ℝ)*8/20)
+ (cash:∀i:↥t.labels,(1476580:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))):
  let z:=ueJ t.tier.e
  let η:=ue3 t.tier.e
  let ax:=need60 D T ℓ
- uc2 t.tier.e/8*gift+uc2 t.tier.e*(D.n0:ℝ)*7/160 ≤ uc2 t.tier.e/n₀*massK t.W pZ+
+ uc2 t.tier.e/8*gift+uc2 t.tier.e*(D.n0:ℝ)*8/160 ≤ uc2 t.tier.e/n₀*massK t.W pZ+
   (6*(z/n₀)*η-6*(z/n₀)^2)*(massK t.W p₀-n₀*ax):=by
  intro z η ax
- have b(i:↥t.labels):(1476660:ℝ)-q≤∑x∈places t.W,((p₀ x i:ℝ)+(pZ x i:ℝ)):=by
+ have b(i:↥t.labels):(1476580:ℝ)-q≤∑x∈places t.W,((p₀ x i:ℝ)+(pZ x i:ℝ)):=by
   rw[on_grid t.inc _ (by simp[wage]) (fun x off=>by simp[wage,u7v D T off,u7T D off])]
   exact cash i
  have p:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>b i)
  rw[Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Finset.sum_comm] at p
  simp only [Finset.sum_add_distrib] at p
- have m:n₀*(1476660-q)≤massK t.W p₀+massK t.W pZ:=p
+ have m:n₀*(1476580-q)≤massK t.W p₀+massK t.W pZ:=p
  have np:(70000000:ℝ)≤n₀:=by rw[Fintype.card_coe]; exact_mod_cast (show 70000000≤t.labels.card from t.n)
  have nn:0<n₀:=by linarith only[np]
  have r:uc2 t.tier.e/n₀≤6*(z/n₀)*η-6*(z/n₀)^2:=by
@@ -288,15 +321,15 @@ theorem uj4 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) (gi
  have k:uc2 t.tier.e/n₀*n₀=uc2 t.tier.e:=div_mul_cancel₀ _ nn.ne'
  dsimp only[ax]
  rw[←mul_assoc,k] at g
- have u:uc2 t.tier.e/n₀*(n₀*need60 D T ℓ)=uc2 t.tier.e*(1476660-(ℓ:ℝ)):=by
+ have u:uc2 t.tier.e/n₀*(n₀*need60 D T ℓ)=uc2 t.tier.e*(1476580-(ℓ:ℝ)):=by
   have dz:ucL D T=0:=by rw[safe.1];simp[ucL]
   rw[←mul_assoc,k,need60,dz,Nat.cast_zero,sub_zero]
  linarith only[g,w,u,mul_le_mul_of_nonneg_left upper up.le]
 
 theorem line70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) (gift budget:ℝ)
  (valid:t.Gift70 ℓ gift)
- (ax0:0≤need60 D T ℓ) (ax1:need60 D T ℓ≤1476660)
- (width:b+T.natDegree≤10665) (hht:H₀≤4587680)
+ (ax0:0≤need60 D T ℓ) (ax1:need60 D T ℓ≤1476580)
+ (width:b+T.natDegree≤10988) (hht:H₀≤4590206)
  (bound:(∑x∈places t.W,t.uk6 x)+(∑x∈places t.W,t.home70 x)≤budget):
  let w:ℝ:=W₀
  let ht:ℝ:=H₀
@@ -305,7 +338,7 @@ theorem line70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) 
  let r:ℝ:=(b:ℝ)+T.natDegree
  let ax:=need60 D T ℓ
  6*z*(ht+4*r+η*ax)-3*z^2*(w+2*r)≤
-  budget-uc2 t.tier.e/8*gift+(if t.tier.e=14∧gift≠0 then (1:ℝ)/8*D.n0 else 0)-(29-3*(η+3)^2)*(2097152-(D.n0:ℝ)-D.n1)-
+  budget-uc2 t.tier.e/8*gift+(if t.tier.e=14∧gift≠0 then (1:ℝ)/3*D.n0 else 0)-(29-3*(η+3)^2)*(2097152-(D.n0:ℝ)-D.n1)-
   uhc t.tier.e*t.tier.G+
   ((t.tier.e:ℝ)*ht+4*t.tier.J-4*t.tier.e*w)+70+(t.tier.G:ℝ)/100000:=by
  by_cases paidZero:gift=0
@@ -332,8 +365,8 @@ theorem line70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) 
  ·norm_num only [massV,areaD,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] at p
   unfold w ht z η ax
   norm_num only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
-  have offset:(if t.tier.e=14∧gift≠0 then (1:ℝ)/8*D.n0 else 0)=
-      zeroCost70 t.tier.e*(D.n0:ℝ)-uc2 t.tier.e*(D.n0:ℝ)*7/160:=by
+  have offset:(if t.tier.e=14∧gift≠0 then (1:ℝ)/3*D.n0 else 0)=
+      zeroCost70 t.tier.e*(D.n0:ℝ)-uc2 t.tier.e*(D.n0:ℝ)*8/160:=by
    rcases he with h|h <;> norm_num[h,paidZero,zeroCost70,uc2] <;> ring
   rw[offset]
   linear_combination (norm := ring_nf) p + paid <;> exact le_rfl
@@ -678,9 +711,8 @@ theorem uBVd [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+uhc e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    ≤(if e=13 then 1/50 else 31/2)*(c:ℝ)+(if e=13 then 401/50 else 19)*t:=by
-  have p:=uBVa (bound:=if e=13 then 1/50 else 31/2) pos (.inr ⟨ze,rfl⟩) lo hi hd bd rn hn vp qn pq fn raw
-  by_cases h:e=13 <;> simpa only[h,if_pos,if_neg,if_true,if_false] using p
+    ≤(if e=13 then 1/2 else 31/2)*(c:ℝ)+(if e=13 then 10 else 19)*t:=by
+  exact uBVa pos (.inr ⟨ze,rfl⟩) lo hi hd bd rn hn vp qn pq fn raw
 end
 end Outside
 end ProximityPrize.SubmissionBinaryLower.ucH.Push
@@ -709,7 +741,7 @@ theorem uBFw [Fintype I] [Infinite L] {z:ℝ}
   let n:ℝ:=Fintype.card I
   6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+uhc e*varG w G g x-
    varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
-    ≤(if e=13 then 1/50 else 31/2)*(c:ℝ)+(if e=13 then 401/50 else 19)*tord T x:=by
+    ≤(if e=13 then 1/2 else 31/2)*(c:ℝ)+(if e=13 then 10 else 19)*tord T x:=by
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
   have bd:(chart w J B x).natDegree≤ e:=by
@@ -743,9 +775,9 @@ namespace ProximityPrize.SubmissionBinaryLower.ucH.Push
 section
 theorem earn60 (e:ℕ) (lo:13≤e) (hi:e≤15) (n v j u a k q c t:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
   (te:a=n*(4*j+u)) (ke:n*n*j≤k)
-  (fee:6*(uzk e/n)*a+v-q-3*(uzk e/n)^2*k≤(if e=13 then 1/50 else 31/2)*c+(if e=13 then 401/50 else 19)*t):
+  (fee:6*(uzk e/n)*a+v-q-3*(uzk e/n)^2*k≤(if e=13 then 1/2 else 31/2)*c+(if e=13 then 10 else 19)*t):
   6*(ueJ e/n)*a+v-q-3*(ueJ e/n)^2*k≤
-    (if e=13 then 1/50 else 31/2)*c+(if e=13 then 401/50 else 19)*t+(if e=13 then 849/50 else if e=14 then 14 else 12)*u-(if e=13 then 269/10 else 44)*j:=by
+    (if e=13 then 1/2 else 31/2)*c+(if e=13 then 10 else 19)*t+(if e=13 then 33/2 else if e=14 then 14 else 12)*u-(if e=13 then 297/16 else 44)*j:=by
   rw[te] at fee ⊢
   have p:=mul_nonneg (sq_nonneg n) jj
   have pu:=mul_nonneg (sq_nonneg n) uu
@@ -903,9 +935,9 @@ variable {P Q:I→ L[X]} {M:I→ℕ} {B:L[X][X]}
 /-- The determinant and the degree bound control the same sum of contacts. -/
 theorem uBgN (n j u c v K R:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
   (cu:c≤u) (uj:u≤j) (det:n*n*j≤K) (vol:v=0)
-  (fee:6*(4/n)*(n*(4*j+u))+20/3*v-R-3*(4/n)^2*K≤0*c+28/3*0):
+  (fee:6*(4/n)*(n*(4*j+u))+20/3*v-R-3*(4/n)^2*K≤0*c+14/3*0):
   6*(ueJ 14/n)*(n*(4*j+u))+uhc 14*v-R-3*(ueJ 14/n)^2*K≤
-   31*u-7071/100*j:=by
+   31*u-7139/100*j:=by
   have k:j≤(1/n)^2*K:=by field_simp;linarith only[det]
   have eq (q:ℝ):6*(q/n)*(n*(4*j+u))=6*q*(4*j+u):=by field_simp
   have sq (q:ℝ):3*(q/n)^2*K=3*q^2*((1/n)^2*K):=by ring
@@ -913,22 +945,21 @@ theorem uBgN (n j u c v K R:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
   norm_num[ueJ,uhc] at fee k vol ⊢
   linarith only[vol,k,fee,jj,uu,cu,uj]
 
-/-- On the denominator divisor the lost order is exactly twice its
+/-- On the denominator divisor the lost order is at most its
 multiplicity.  The residual contact still forces a negative contribution. -/
-theorem uBgP (n j u c v K R qcost lead:ℝ) (nl:0≤lead) (tr:2317/500*min (10*j+3*u+2*v) (14*j)≤lead+121*((1/n)^2*K-j)) (vv:0≤v) (np:0<n) (jj:0≤j) (uu:0≤u)
-  (cu:3*c≤3*j+qcost) (nn:0≤qcost) (uj:u≤j) (det:n*n*j≤K) (vol:v=0 ∨ 10*j+3*u+2*v≤14*(1/n)^2*K)
-  (fee4:6*(4/n)*(n*(4*j+u))+20/3*v-R-3*(4/n)^2*K≤0*c+28/3*j)
-  (fee:6*((14/3)/n)*(n*(4*j+u))+28/3*v-R-3*((14/3)/n)^2*K≤2*c+28/3*j):
+theorem uBgP (n j u c v K R qcost lead:ℝ) (nl:0≤lead) (tr:2317/500*min (11*j+3*u+2*v) (14*j)≤lead+121*((1/n)^2*K-j)) (vv:0≤v) (np:0<n) (jj:0≤j) (uu:0≤u)
+  (cu:3*c≤3*j+qcost) (nn:0≤qcost) (uj:u≤j) (det:n*n*j≤K) (vol:v=0 ∨ 11*j+3*u+2*v≤14*(1/n)^2*K)
+  (fee:6*((14/3)/n)*(n*(4*j+u))+28/3*v-R-3*((14/3)/n)^2*K≤2*c+14/3*j):
   6*(ueJ 14/n)*(n*(4*j+u))+uhc 14*v-R-3*(ueJ 14/n)^2*K≤
-   (-2121/20)*j+14*u+(17/3)*qcost+lead:=by
+   (-116)*j+13*u+2*c+(11/2)*qcost+lead:=by
   have k:j≤(1/n)^2*K:=by field_simp;linarith only[det]
   have eq (q:ℝ):6*(q/n)*(n*(4*j+u))=6*q*(4*j+u):=by field_simp
   have sq (q:ℝ):3*(q/n)^2*K=3*q^2*((1/n)^2*K):=by ring
-  rw[eq,sq] at fee fee4 ⊢
-  norm_num[ueJ,uhc] at fee fee4 k vol ⊢
+  rw[eq,sq] at fee ⊢
+  norm_num[ueJ,uhc] at fee k vol ⊢
   rw[mul_min_of_nonneg _ _ (by norm_num:(0:ℝ)≤2317/500),min_le_iff] at tr
   norm_num at tr
-  rcases vol with h|h <;> rcases tr with tr|tr <;> linarith only[h,k,fee,fee4,jj,uu,cu,nn,uj,nl,tr,vv]
+  rcases vol with h|h <;> rcases tr with tr|tr <;> linarith only[h,k,fee,jj,uu,cu,nn,uj,nl,tr,vv]
 
 namespace Frame
 variable {w G H J e:ℕ} {g h:L[X][X]} (f:Frame w G H J e g h B P Q)
@@ -945,7 +976,7 @@ theorem pole65 (pos:0< Fintype.card I) (he:e=14)
    let n:ℝ:=Fintype.card I
    6*(ueJ e/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+uhc e*varG w G g x-
     varRes w H J e h B x-3*(ueJ e/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)
-      ≤31*u₀-7071/100*j):=by
+      ≤31*u₀-7139/100*j):=by
   subst e
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
@@ -984,7 +1015,7 @@ include f in
 theorem uC8M (pos:0< Fintype.card I) (he:e=14)
   (x:Option L) (j u₀:ℕ)
   (raw:∀i,X^(3*valueG w H 4 h P Q x i+2*varG w G g x) ∣
-    X^(2*j)*form (chart w J B x) e (up w P Q x i) (dn Q x i))
+    X^j*form (chart w J B x) e (up w P Q x i) (dn Q x i))
   (p:Option L→ I→ℕ) (pe:p x=fun _=>0)
   (val:∀i,valueG w H 4 h P Q x i=4*j+u₀)
   (ke:(Fintype.card I:ℝ)*Fintype.card I*j≤∑i,∑l,metric w G H g h P Q p x i l):
@@ -992,10 +1023,10 @@ theorem uC8M (pos:0< Fintype.card I) (he:e=14)
   (∀qcost:ℝ,0≤qcost → 3*(c:ℝ)≤3*j+qcost → u₀≤j →
    ∀lead:ℝ,0≤lead →
    let n:ℝ:=Fintype.card I
-   (2317/500*min (10*(j:ℝ)+3*u₀+2*varG w G g x) (14*j)≤lead+121*((1/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)-j)) →
+   (2317/500*min (11*(j:ℝ)+3*u₀+2*varG w G g x) (14*j)≤lead+121*((1/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)-j)) →
    6*(ueJ e/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+uhc e*varG w G g x-
     varRes w H J e h B x-3*(ueJ e/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)
-      ≤(-2121/20)*j+14*u₀+(17/3)*qcost+lead):=by
+      ≤(-116)*j+13*u₀+2*c+(11/2)*qcost+lead):=by
   subst e
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
@@ -1017,7 +1048,7 @@ theorem uC8M (pos:0< Fintype.card I) (he:e=14)
    simp only[val,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,N]
   rw[sum]
   refine uBgP N j u₀ c _ _ _ qcost lead nl alt (Nat.cast_nonneg (varG w G g x)) (by unfold N;exact_mod_cast pos) (by positivity)
-   (by positivity) cu nn (by exact_mod_cast uj) ke ?_ ?_ ?_
+   (by positivity) cu nn (by exact_mod_cast uj) ke ?_ ?_
   ·by_cases zero:varG w G g x=0
    ·exact Or.inl (by rw[zero,Nat.cast_zero])
    right
@@ -1027,27 +1058,16 @@ theorem uC8M (pos:0< Fintype.card I) (he:e=14)
    have d:=uAsE (P:=up w P Q x) (Q:=dn Q x)
      (M:=capV (valueG w H 4 h P Q x) (fun _=>0) (varG w G g x))
      pos bd prB (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x)
-     (10*j+3*u₀+2*varG w G g x)
+     (11*j+3*u₀+2*varG w G g x)
      (fun i=>by rw[capV,val];omega)
      (fun i=>by
        have h0:=raw i
-       rw[val,show 3*(4*j+u₀)+2*varG w G g x=2*j+(10*j+3*u₀+2*varG w G g x) by omega,
+       rw[val,show 3*(4*j+u₀)+2*varG w G g x=j+(11*j+3*u₀+2*varG w G g x) by omega,
          pow_add,mul_dvd_mul_iff_left (pow_ne_zero _ X_ne_zero)] at h0
        exact h0)
    dsimp only[N] at d ⊢
    push_cast at d
    linarith only[d]
-  ·rw[←sum]
-   rw[v] at hd rn
-   unfold valueG at raw
-   rw[v] at fn raw
-   unfold metric valueG varRes
-   rw[pe,v]
-   have pay:=Outside.uApu (P:=up w P Q x) (Q:=dn Q x) (c:=c) (h:=u) (B:=chart w J B x)
-    (v:=varG w G g x) (t:=j) (e:=14) (bound:=0) (z:=4) (rate:=20/3)
-    pos ⟨rfl,.inl ⟨rfl,rfl,rfl⟩⟩ (by decide) (by decide) hd bd rn pr (f.posPrim x)
-    (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x) fn (by simpa using raw)
-   simpa only[N,if_neg (by decide:¬(14:ℕ)=13)] using pay
   rw[←sum]
   rw[v] at hd rn
   unfold valueG at raw
@@ -1116,7 +1136,7 @@ variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
 include NL sd in
 theorem uAk5 (rn:r≠0) (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (rx:(μ r).eval x=0):
-  t.net68 (some x)≤(if t.tier.e=13 then 17 else if t.tier.e=14 then 31 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=14 then ((-211/2):ℝ) else if t.tier.e=13 then (-165/16) else 3)*ordK(x,T)-(if t.tier.e=13 then 269/10 else if t.tier.e=14 then 7071/100 else 40)*ordK(x,r):=by
+  t.net68 (some x)≤(if t.tier.e=13 then 17 else if t.tier.e=14 then 31 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=14 then ((-211/2):ℝ) else if t.tier.e=13 then (-129/16) else 3)*ordK(x,T)-(if t.tier.e=13 then 297/16 else if t.tier.e=14 then 7139/100 else 40)*ordK(x,r):=by
   have off:=t.miss60 sd x rx
   have tx:token D (some x)=0:=by rw[token,off_marks D off]
   let p:=wage t.P t.Q (target D) (marksLow D T)
@@ -1202,9 +1222,9 @@ theorem uAk5 (rn:r≠0) (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime
   simp only [if_neg he]
   have pay:=earn60 t.tier.e t.tier.low t.tier.high N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
    (Nat.cast_nonneg _) (Nat.cast_nonneg _) te ke fee
-  have e:(if t.tier.e=13 then 1/50 else 31/2)*(c:ℝ)+(if t.tier.e=13 then 401/50 else 19)*tord (μ T) (some x)+
-    (if t.tier.e=13 then 849/50 else if t.tier.e=14 then 14 else 12)*ordK(x,U)-(if t.tier.e=13 then 269/10 else 44)*ordK(x,r)≤
-    (if t.tier.e=13 then 17 else if t.tier.e=14 then 31 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=13 then (-165/16) else 3)*ordK(x,T)-(if t.tier.e=13 then 269/10 else 40)*ordK(x,r):=by
+  have e:(if t.tier.e=13 then 1/2 else 31/2)*(c:ℝ)+(if t.tier.e=13 then 10 else 19)*tord (μ T) (some x)+
+    (if t.tier.e=13 then 33/2 else if t.tier.e=14 then 14 else 12)*ordK(x,U)-(if t.tier.e=13 then 297/16 else 44)*ordK(x,r)≤
+    (if t.tier.e=13 then 17 else if t.tier.e=14 then 31 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=13 then (-129/16) else 3)*ordK(x,T)-(if t.tier.e=13 then 297/16 else 40)*ordK(x,r):=by
    rw[show tord (μ T) (some x)=ordK(x,T) from rfl]
    have hc:(c:ℝ)≤ordK(x,U):=by exact_mod_cast ch
    have hu:0≤(ordK(x,U):ℝ):=Nat.cast_nonneg _

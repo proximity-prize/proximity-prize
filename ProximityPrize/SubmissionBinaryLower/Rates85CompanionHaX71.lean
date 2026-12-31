@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.SpRateF73
-import ProximityPrize.SubmissionBinaryLower.BranchP64Cert0x66
 set_option Elab.async false
 set_option linter.all false
 private def _x0 (a s d:Nat):Nat:=Nat.xor a (Nat.shiftLeft d s)

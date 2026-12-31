@@ -13,8 +13,9 @@ local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 noncomputable section
+
 theorem uAkK (t:K[X]) (tn:t≠0) (V:Finset L) :
- (∑ x∈V,25*max (2*ord x (ext (planeMap t))-2) 0)<=(ukG t:ℤ):=by
+ (∑ x∈V,25*max (2*ord x (ext (planeMap t))-2) 0)≤(ukG t:ℤ):=by
  let p:=t.map jK
  have pn:p≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr tn
  let S:=p.roots.toFinset
@@ -22,34 +23,35 @@ theorem uAkK (t:K[X]) (tn:t≠0) (V:Finset L) :
      50*((p.rootMultiplicity x:ℤ)-if x∈S then 1 else 0):=by
   rw[ucj]
   change 25*max (2*(p.rootMultiplicity x:ℤ)-2) 0=_
-  simp only[S,Multiset.mem_toFinset,Polynomial.mem_roots pn,<-rootMultiplicity_pos pn]
+  simp only[S,Multiset.mem_toFinset,Polynomial.mem_roots pn,←rootMultiplicity_pos pn]
   split <;> omega
  simp_rw[one]
- rw[<-Finset.mul_sum]
- have sub:(∑x∈V,((p.rootMultiplicity x:ℤ)-if x∈S then 1 else 0))<=
+ rw[←Finset.mul_sum]
+ have sub:(∑x∈V,((p.rootMultiplicity x:ℤ)-if x∈S then 1 else 0))≤
      ∑x∈S,((p.rootMultiplicity x:ℤ)-if x∈S then 1 else 0):=by
   apply le_trans (b:=∑x∈V∪S,((p.rootMultiplicity x:ℤ)-if x∈S then 1 else 0))
-  .apply Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_union_left)
+  ·apply Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_union_left)
    intro x hx _
-   simp only[S,Multiset.mem_toFinset,Polynomial.mem_roots pn,<-rootMultiplicity_pos pn]
+   simp only[S,Multiset.mem_toFinset,Polynomial.mem_roots pn,←rootMultiplicity_pos pn]
    split <;> omega
   apply le_of_eq
   symm
   apply Finset.sum_subset (Finset.subset_union_right)
   intro x hx hn
-  simp only[S,Multiset.mem_toFinset,Polynomial.mem_roots pn,<-rootMultiplicity_pos pn] at hn ⊢
+  simp only[S,Multiset.mem_toFinset,Polynomial.mem_roots pn,←rootMultiplicity_pos pn] at hn ⊢
   split <;> omega
  have s:(∑x∈S,p.rootMultiplicity x)=t.natDegree:=by
-  simp only[<-count_roots,S,Multiset.toFinset_sum_count_eq,<-(IsAlgClosed.splits p).natDegree_eq_card_roots]
+  simp only[←count_roots,S,Multiset.toFinset_sum_count_eq,←(IsAlgClosed.splits p).natDegree_eq_card_roots]
   exact natDegree_map _
  have value:(∑x∈S,((p.rootMultiplicity x:ℤ)-if x∈S then 1 else 0))=(t.natDegree:ℤ)-S.card:=by
-  rw[Finset.sum_sub_distrib,<-Nat.cast_sum,s]
+  rw[Finset.sum_sub_distrib,←Nat.cast_sum,s]
   simp[Finset.sum_ite_mem]
  rw[value] at sub
- change _<=(↑(50*(t.natDegree-S.card):ℕ):ℤ)
+ change _≤(↑(50*(t.natDegree-S.card):ℕ):ℤ)
  omega
 end
 end ProximityPrize.SubmissionBinaryLower.ubQ
+
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 open Polynomial ucn ubl ubi ubY ubY.ubN
 open ueP ucP udk uef uby
@@ -62,7 +64,7 @@ local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 variable {D:ubN} {t:K[X]}
 theorem uBVz (ct:ChartNative47 D) (tp:uh7 D t) :
-    ukG t<=50*udI.Ledger.tCut50 D t:=by
+    ukG t≤50*udI.Ledger.tCut50 D t:=by
  let r:=EuclideanDomain.gcd t (D.gj 0)
  have rt:r∣t:=EuclideanDomain.gcd_dvd_left _ _
  have rc:r∣D.gj 0:=EuclideanDomain.gcd_dvd_right _ _
@@ -71,16 +73,16 @@ theorem uBVz (ct:ChartNative47 D) (tp:uh7 D t) :
   apply (zcop _ _).mpr
   intro x
   by_cases h:zmap x r=0
-  .right
+  ·right
    have van {p:K[X]} (rp:r∣p):zmap x p=0:=by obtain ⟨w,rfl⟩:=rp; rw[map_mul,h,zero_mul]
    have ht:=van rt
    have n:zmap x (D.gj 0).derivative≠0:=by
     refine uAHS ct x ?_ ?_ (van rc) ?_ ?_ (van (rt.trans m1))
      (van (rt.trans ((dvd_pow_self _ (by decide:3≠0)).trans m2)))
-    .rw[ea,map_mul,map_pow,ht];simp
-    .rw[eb,map_mul,map_pow,ht];simp
-    .rw[ea,derivative_mul,ufG,zero_mul,zero_add,map_mul,map_pow,ht];simp
-    .rw[eb,derivative_mul,uc9,zero_mul,zero_add,map_mul,map_pow,ht];simp
+    ·rw[ea,map_mul,map_pow,ht];simp
+    ·rw[eb,map_mul,map_pow,ht];simp
+    ·rw[ea,derivative_mul,ufG,zero_mul,zero_add,map_mul,map_pow,ht];simp
+    ·rw[eb,derivative_mul,uc9,zero_mul,zero_add,map_mul,map_pow,ht];simp
    obtain ⟨c,hc⟩:=rc
    rw[hc,derivative_mul,map_add,map_mul,map_mul,h,zero_mul,add_zero] at n
    exact left_ne_zero_of_mul n
@@ -94,11 +96,12 @@ theorem uBVz (ct:ChartNative47 D) (tp:uh7 D t) :
    hq,Polynomial.map_mul,eval_mul,hx,zero_mul]
  have bd:=Finset.card_le_card sub
  rw[Multiset.toFinset_card_of_nodup (nodup_roots sep.map),
-   <-(IsAlgClosed.splits _).natDegree_eq_card_roots,natDegree_map] at bd
- change 50*(t.natDegree-(t.map jK).roots.toFinset.card)<=50*(t.natDegree-r.natDegree)
+   ←(IsAlgClosed.splits _).natDegree_eq_card_roots,natDegree_map] at bd
+ change 50*(t.natDegree-(t.map jK).roots.toFinset.card)≤50*(t.natDegree-r.natDegree)
  omega
 end ugW
 end ProximityPrize.SubmissionBinaryLower.ubQ.ub2
+
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
@@ -106,7 +109,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 theorem uAp3 {g t:K[X]} (sep:g.Separable) (gt:g∣t) (tn:t≠0):
-   50*g.natDegree+ukG t<=50*t.natDegree:=by
+   50*g.natDegree+ukG t≤50*t.natDegree:=by
  have sub:(g.map jK).roots.toFinset⊆(t.map jK).roots.toFinset:=by
   intro x hx
   have gn:g≠0:=ne_zero_of_dvd_ne_zero tn gt
@@ -116,7 +119,7 @@ theorem uAp3 {g t:K[X]} (sep:g.Separable) (gt:g∣t) (tn:t≠0):
    hq,Polynomial.map_mul,eval_mul,hx,zero_mul]
  have bd:=Finset.card_le_card sub
  rw[Multiset.toFinset_card_of_nodup (nodup_roots sep.map),
-   <-(IsAlgClosed.splits _).natDegree_eq_card_roots,natDegree_map] at bd
+   ←(IsAlgClosed.splits _).natDegree_eq_card_roots,natDegree_map] at bd
  have gd:=natDegree_le_of_dvd gt tn
  unfold ukG
  omega

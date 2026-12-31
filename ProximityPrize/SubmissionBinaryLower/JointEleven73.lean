@@ -11,52 +11,75 @@ open Polynomial ubl
 local notation (priority := high) "X" => Polynomial.X
 local notation "emb" => (algebraMap BF64 Fld)
 section
-def low11:List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0x60b3545d0fa0453e,elt 0x5b97c47763182a81,elt 0x57ae11b595aedc48,elt 0x89ac285eb45d26d2,elt 0xabe6d8e0784ce5e9,elt 0x2475e42db56f0e73,elt 0xe50fb9e2a4a1585f,elt 0x242a2b93ad08b51d,elt 0x572a9b3e30ef6c7b,elt 92055202510182831,elt 0xcae13fee7303b66b]
-def high11:List BF64:=[elt 0x2c4d234c22a163f9,elt 0xf7ece0094e1d8485,elt 0xc390d2bf4440a452,elt 0x60f90bb4fc386b57,elt 0xabb85e588b764b14,elt 0xd33be712609609d6,elt 0x40dff52cd303867f,elt 0x578d4125c99cb8f0,1]
-private lemma uDJo:row21=plus low11 (shift 13 high11):=by decide +kernel
-lemma uDdG:Ndom=linear emb low11+(linear emb high11)^(2^13):=by
- have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X]);rw[tower_row,uDJo,lplus,lshift,upX] at t;simpa only [linear,eval₂_C_X] using t.symm
-private def uAfK:List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0x60b3545d0fa0453e,elt 0x5b97c47763182a81,elt 0x63a347bae4fd0dd6,elt 0xb5c6a1d4370b957d,elt 0x62f88131aba5c651,elt 0x936b9d5162830560,elt 0x3c8988b5c3fa7749,elt 0xa4e284b9eb5ac230,elt 0x4db49ea4a294881a,elt 0x7dcbe9761c189a07]
-private lemma uBZD:combine 4 (elt 1) (elt 0xcae13fee7303b66b) low11 high11=uAfK ++ List.replicate 1 0:=by decide +kernel
-private def uAfL:List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0x60b3545d0fa0453e,elt 0xd77955ec32248a9e,elt 0xb249870797b9dae8,elt 0x2de7917f8b2b1142,elt 0xe46e41d90f835e26,elt 0xa516b1246903b1ae,elt 0x407b65cb3043220,elt 0x7a2819cb67ee99c1,elt 0x4c0d7d69511102db]
-private lemma uBZE:combine 3 (elt 1) (elt 0x7dcbe9761c189a07) uAfK high11=uAfL ++ List.replicate 1 0:=by decide +kernel
-private def uAfQ:List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0xbadcef6861f3da13,elt 0x43ffff6f7b7608e5,elt 0xaf34dd2a8af28d09,elt 0x3f91a6beec3f824b,elt 0x25689afdc48a2f8,elt 0x69debe508539753,elt 0xdd5fdbc66d0f4b0,elt 0xb99e77e308f3750]
-private lemma uBZO:combine 2 (elt 1) (elt 0x4c0d7d69511102db) uAfL high11=uAfQ ++ List.replicate 1 0:=by decide +kernel
-private def uAfR:List BF64:=[elt 0xd1a5130963a5418d,elt 0x26ac4c0271d6eaf2,elt 0xc196e10544d706b2,elt 0x1ea21e7eb152cda5,elt 0x9c2f87af84a83ec4,elt 0xe2f67272c0346378,elt 0x375415a746bf571e,elt 0x36b3e1e2e482102d,elt 0x72beb40e42e65416]
-private lemma uBZP:combine 1 (elt 1) (elt 0xb99e77e308f3750) uAfQ high11=uAfR ++ List.replicate 1 0:=by decide +kernel
-private def uAFV:List BF64:=[elt 0x9d97e97dbb7d9200,elt 0xfa5f675e90a02502,elt 0x50ec3428cd3b66aa,elt 0xdaaf3a98ccb7be02,elt 0x56a791380b2cd085,elt 0x8248c5a6d14a8d6b,elt 0x8f0941d1465b7347,elt 0xcf03ceb5efb689df]
-private lemma uBZQ:combine 0 (elt 1) (elt 0x72beb40e42e65416) uAfR high11=uAFV ++ List.replicate 1 0:=by decide +kernel
-private def uAfS:List BF64:=[elt 0x314153e6c20fca0a,elt 0x7dbb31a7d14a7bfd,elt 0x58d642fd98d84335,elt 0xdd9c0548f8ff169f,elt 0x66fa170d9ab66bc1,elt 0x596ec0d92c2c7028,elt 0xb2d64868bd6a3a7c,elt 0x7ab91d502b50d932]
-private lemma uBZR:combine 1 (elt 0x23524564375be7bf) (elt 1) high11 uAFV=uAfS ++ List.replicate 1 0:=by decide +kernel
-private def uAFW:List BF64:=[elt 0xf31455ddd50c0ed0,elt 0xd6b3669e66d388c2,elt 0x46be892f8b2d8ac5,elt 0x2217294c70850aaa,elt 0x77866a04545035ae,elt 0x67757904f9cde5dc,elt 0x5fbd9574e40bc4bf]
-private lemma uBZS:combine 0 (elt 0xcf03ceb5efb689df) (elt 0x7ab91d502b50d932) uAfS uAFV=uAFW ++ List.replicate 1 0:=by decide +kernel
-private def uAfT:List BF64:=[elt 0x8a2eab3a8b7067a7,elt 0x1a242efab6fd1fd3,elt 0x619da3c60f5f7e17,elt 0xbb356d0c836b7900,elt 0xb4e1e7b5561a67af,elt 0x38e27fd166ce1b4d,elt 0x8a3f237aaba948ce]
-private lemma uBZT:combine 1 (elt 0xf811b0288aba83fe) (elt 0xcf03ceb5efb689df) uAFV uAFW=uAfT ++ List.replicate 1 0:=by decide +kernel
-private def uAFX:List BF64:=[elt 0x709425a0e359ce29,elt 0xca6664f635c4d35b,elt 0x959826af28f51a28,elt 0x63c1141c5119b6ed,elt 0xc89916eab8fbf3a5,elt 0x706fc4c93748426a]
-private lemma uBZU:combine 0 (elt 0x5fbd9574e40bc4bf) (elt 0x8a3f237aaba948ce) uAfT uAFW=uAFX ++ List.replicate 1 0:=by decide +kernel
-private def uAfU:List BF64:=[elt 0xf2a326caaf39f4d5,elt 0x4066521faf21e8e0,elt 0x3a5bc953b951b9bf,elt 0xa20d6d212fcbaa3a,elt 0xfef140cdfc40c315,elt 0xd9ed1c69716ab212]
-private lemma uBZV:combine 1 (elt 0xc214cb4061b36284) (elt 0x5fbd9574e40bc4bf) uAFW uAFX=uAfU ++ List.replicate 1 0:=by decide +kernel
-private def uAFS:List BF64:=[elt 0x8f420cce1fbe2a3f,elt 0x9f906b366450624e,elt 0xe5b2c11ece68ab83,elt 0xd714821e9bacd56d,elt 0x90ce1648bbd062cc]
-private lemma uBZF:combine 0 (elt 0x706fc4c93748426a) (elt 0xd9ed1c69716ab212) uAfU uAFX=uAFS ++ List.replicate 1 0:=by decide +kernel
-private def uAfM:List BF64:=[elt 0x43fa6b5912b089b8,elt 0xe2481ad5369632c9,elt 0x959200fdd0995e55,elt 0x2f7ba1bd3e5e5f85,elt 0xcd32f61d20e53af9]
-private lemma uBZG:combine 1 (elt 0x9e42261c0ed9e6ca) (elt 0x706fc4c93748426a) uAFX uAFS=uAfM ++ List.replicate 1 0:=by decide +kernel
-private def uAFT:List BF64:=[elt 0x747d2698dca09ccb,elt 0x8c842005d9f79c5f,elt 0x4f6fc0a02f1bb5cf,elt 0x4ed34a1e7ec750ad]
-private lemma uBZH:combine 0 (elt 0x90ce1648bbd062cc) (elt 0xcd32f61d20e53af9) uAfM uAFS=uAFT ++ List.replicate 1 0:=by decide +kernel
-private def uAfN:List BF64:=[elt 0xb6b0aa8ac9e3cd16,elt 0x43699c4b95e6bd8b,elt 0x19bfeaa89191018c,elt 0xdb942a0b78da3f1a]
-private lemma uBZI:combine 1 (elt 0xa24f3b63a7ac5856) (elt 0x90ce1648bbd062cc) uAFS uAFT=uAfN ++ List.replicate 1 0:=by decide +kernel
-private def uAFU:List BF64:=[elt 0xfa57234aa3e7495c,elt 0x7e417e5bb7b6c085,elt 0x997f57df9bbaee85]
-private lemma uBZJ:combine 0 (elt 0x4ed34a1e7ec750ad) (elt 0xdb942a0b78da3f1a) uAfN uAFT=uAFU ++ List.replicate 1 0:=by decide +kernel
-private def uAfO:List BF64:=[elt 0x5be11c036b11bb82,elt 0x24849c11717c21c,elt 0xb8127208e7c42546]
-private lemma uBZK:combine 1 (elt 0x9c9f8542fe942c4c) (elt 0x4ed34a1e7ec750ad) uAFT uAFU=uAfO ++ List.replicate 1 0:=by decide +kernel
-private def uATi:List BF64:=[elt 0x823ad3e95f1488d0,elt 0xf1482b2b32b1f66f]
-private lemma uBZL:combine 0 (elt 0x997f57df9bbaee85) (elt 0xb8127208e7c42546) uAfO uAFU=uATi ++ List.replicate 1 0:=by decide +kernel
-private def uAfP:List BF64:=[elt 0x24c51608df18e4b3,elt 0xbfafaed3b5f5e214]
-private lemma uBZM:combine 1 (elt 0x21ef3c13fa37ea3) (elt 0x997f57df9bbaee85) uAFU uATi=uAfP ++ List.replicate 1 0:=by decide +kernel
-private def uAwF:List BF64:=[elt 0x16608e25e1318b29]
-private lemma uBZN:combine 0 (elt 0xf1482b2b32b1f66f) (elt 0xbfafaed3b5f5e214) uAfP uATi=uAwF ++ List.replicate 1 0:=by decide +kernel
-lemma uCOT {E:Type*} [Field E] [CharP E 2](ι:BF64 →+* E)(x:E)(v:leval ι low11 x=0)(a:leval ι high11 x=0):x=0:=by
- have n:=lcombine ι 4 1 (elt 1) (elt 0xcae13fee7303b66b) uAfK uBZD v a;have o:=lcombine ι 3 1 (elt 1) (elt 0x7dcbe9761c189a07) uAfL uBZE n a;have p:=lcombine ι 2 1 (elt 1) (elt 0x4c0d7d69511102db) uAfQ uBZO o a;have q:=lcombine ι 1 1 (elt 1) (elt 0xb99e77e308f3750) uAfR uBZP p a;have e:=lcombine ι 0 1 (elt 1) (elt 0x72beb40e42e65416) uAFV uBZQ q a;have r:=lcombine ι 1 1 (elt 0x23524564375be7bf) (elt 1) uAfS uBZR a e;have f:=lcombine ι 0 1 (elt 0xcf03ceb5efb689df) (elt 0x7ab91d502b50d932) uAFW uBZS r e;have s:=lcombine ι 1 1 (elt 0xf811b0288aba83fe) (elt 0xcf03ceb5efb689df) uAfT uBZT e f;have g:=lcombine ι 0 1 (elt 0x5fbd9574e40bc4bf) (elt 0x8a3f237aaba948ce) uAFX uBZU s f;have t:=lcombine ι 1 1 (elt 0xc214cb4061b36284) (elt 0x5fbd9574e40bc4bf) uAfU uBZV f g;have b:=lcombine ι 0 1 (elt 0x706fc4c93748426a) (elt 0xd9ed1c69716ab212) uAFS uBZF t g;have j:=lcombine ι 1 1 (elt 0x9e42261c0ed9e6ca) (elt 0x706fc4c93748426a) uAfM uBZG g b;have c:=lcombine ι 0 1 (elt 0x90ce1648bbd062cc) (elt 0xcd32f61d20e53af9) uAFT uBZH j b;have k:=lcombine ι 1 1 (elt 0xa24f3b63a7ac5856) (elt 0x90ce1648bbd062cc) uAfN uBZI b c;have d:=lcombine ι 0 1 (elt 0x4ed34a1e7ec750ad) (elt 0xdb942a0b78da3f1a) uAFU uBZJ k c;have l:=lcombine ι 1 1 (elt 0x9c9f8542fe942c4c) (elt 0x4ed34a1e7ec750ad) uAfO uBZK c d;have h:=lcombine ι 0 1 (elt 0x997f57df9bbaee85) (elt 0xb8127208e7c42546) uATi uBZL l d;have m:=lcombine ι 1 1 (elt 0x21ef3c13fa37ea3) (elt 0x997f57df9bbaee85) uAfP uBZM d h;have i:=lcombine ι 0 1 (elt 0xf1482b2b32b1f66f) (elt 0xbfafaed3b5f5e214) uAwF uBZN m h;have w:ι (elt 0x16608e25e1318b29)≠0:=(_root_.map_ne_zero ι).mpr (by decide +kernel)
- change ι (elt 0x16608e25e1318b29)*x+0=0 at i;exact (mul_eq_zero.mp (by simpa using i:ι (elt 0x16608e25e1318b29)*x=0)).resolve_left w
+def low11:List BF64:=[elt 15106501456131604877, elt 16495366075478174036, elt 6968005807143142718, elt 6599959795977431681, elt 6318006798845402184, elt 9920348466408400594, elt 12386826283731707369, elt 2627256842609167987, elt 16505615542411941983, elt 2605943247650469149, elt 6281003321732852859, elt 92055202510182831, elt 14619036158785730155]
+def high11:List BF64:=[elt 3192246520781038585, elt 17864900152441799813, elt 14091994952967955538, elt 6987629168795609943, elt 12373743710590356244, elt 15221013431744596438, elt 4674724511101453951, elt 6308770283568019696, 1]
+private theorem uDJo:row21=plus low11 (shift 13 high11):=by decide +kernel
+theorem uDdG:Ndom=linear emb low11+(linear emb high11)^(2^13):=by
+ have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
+ rw[tower_row,uDJo,lplus,lshift,upX] at t
+ simpa only [linear,eval₂_C_X] using t.symm
+private def uAfK:List BF64:=[elt 15106501456131604877, elt 16495366075478174036, elt 6968005807143142718, elt 6599959795977431681, elt 7179661098989981142, elt 13098334499082311037, elt 7131592060274329169, elt 10622757118954112352, elt 4362168028343465801, elt 11881204701009199664, elt 5599274666667837466, elt 9064595368500042247]
+private theorem uBZD:combine 4 (elt 1) (elt 14619036158785730155) low11 high11=uAfK ++ List.replicate 1 0:=by decide +kernel
+private def uAfL:List BF64:=[elt 15106501456131604877, elt 16495366075478174036, elt 6968005807143142718, elt 15526535663278394014, elt 12846947878731111144, elt 3307772428308648258, elt 16460166088609717798, elt 11895890235684532654, elt 290401210245329440, elt 8802313833108380097, elt 5480174212864869083]
+private theorem uBZE:combine 3 (elt 1) (elt 9064595368500042247) uAfK high11=uAfL ++ List.replicate 1 0:=by decide +kernel
+private def uAfQ:List BF64:=[elt 15106501456131604877, elt 16495366075478174036, elt 13464900217529948691, elt 4899915773880174821, elt 12624958830215859465, elt 4580625634950087243, elt 168473424481002232, elt 476796504490874707, elt 996981878153082032, elt 835953735020525392]
+private theorem uBZO:combine 2 (elt 1) (elt 5480174212864869083) uAfL high11=uAfQ ++ List.replicate 1 0:=by decide +kernel
+private def uAfR:List BF64:=[elt 15106501456131604877, elt 2786685842819050226, elt 13949584308572718770, elt 2207360296854670757, elt 11254363181736804036, elt 16354384934019031928, elt 3986835378320398110, elt 3941742463491903533, elt 8268243939243742230]
+private theorem uBZP:combine 1 (elt 1) (elt 835953735020525392) uAfQ high11=uAfR ++ List.replicate 1 0:=by decide +kernel
+private def uAFV:List BF64:=[elt 11355801711663747584, elt 18041252288120497410, elt 5831092967384508074, elt 15757878049136688642, elt 6244119078264164485, elt 9387970743520365931, elt 10306841589298459463, elt 14916993671587334623]
+private theorem uBZQ:combine 0 (elt 1) (elt 8268243939243742230) uAfR high11=uAFV ++ List.replicate 1 0:=by decide +kernel
+private def uAfS:List BF64:=[elt 3549210231908059658, elt 9059889672226503677, elt 6401377577312207669, elt 15968644189722187423, elt 7420268683243973569, elt 6444300155795304488, elt 12886566998458907260, elt 8843131573479987506]
+private theorem uBZR:combine 1 (elt 2545173036145567679) (elt 1) high11 uAFV=uAfS ++ List.replicate 1 0:=by decide +kernel
+private def uAFW:List BF64:=[elt 17515719262001172176, elt 15470821975463790786, elt 5097662665521466053, elt 2456477530035915434, elt 8612687904219608494, elt 7454997820459574748, elt 6898834533476189375]
+private theorem uBZS:combine 0 (elt 14916993671587334623) (elt 8843131573479987506) uAfS uAFV=uAFW ++ List.replicate 1 0:=by decide +kernel
+private def uAfT:List BF64:=[elt 9957084094098597799, elt 1883682198494453715, elt 7033958264079351319, elt 13489808159370082560, elt 13033953562606593967, elt 4098979148210248525, elt 9961719910539806926]
+private theorem uBZT:combine 1 (elt 17875262084182868990) (elt 14916993671587334623) uAFV uAFW=uAfT ++ List.replicate 1 0:=by decide +kernel
+private def uAFX:List BF64:=[elt 8112150201740414505, elt 14584455451912754011, elt 10779408241859566120, elt 7188048592112301805, elt 14454609676403995557, elt 8101910623157764714]
+private theorem uBZU:combine 0 (elt 6898834533476189375) (elt 9961719910539806926) uAfT uAFW=uAFX ++ List.replicate 1 0:=by decide +kernel
+private def uAfU:List BF64:=[elt 17483860830347457749, elt 4640486762087573728, elt 4205176038509099455, elt 11677109398144789050, elt 18370535608465539861, elt 15703238714910749202]
+private theorem uBZV:combine 1 (elt 13985026220269724292) (elt 6898834533476189375) uAFW uAFX=uAfU ++ List.replicate 1 0:=by decide +kernel
+private def uAFS:List BF64:=[elt 10322827375321950783, elt 11497807730032271950, elt 16551503918596139907, elt 15498155285661144429, elt 10434301888308470476]
+private theorem uBZF:combine 0 (elt 8101910623157764714) (elt 15703238714910749202) uAfU uAFX=uAFS ++ List.replicate 1 0:=by decide +kernel
+private def uAfM:List BF64:=[elt 4898345575028656568, elt 16305311953941050057, elt 10777677948377456213, elt 3421506176085286789, elt 14786151131577137913]
+private theorem uBZG:combine 1 (elt 11403719108405618378) (elt 8101910623157764714) uAFX uAFS=uAfM ++ List.replicate 1 0:=by decide +kernel
+private def uAFT:List BF64:=[elt 8393907718466870475, elt 10125253071739526239, elt 5724005445628835279, elt 5679965049880793261]
+private theorem uBZH:combine 0 (elt 10434301888308470476) (elt 14786151131577137913) uAfM uAFS=uAFT ++ List.replicate 1 0:=by decide +kernel
+private def uAfN:List BF64:=[elt 13164209223873318166, elt 4857585521547197835, elt 1855459581217538444, elt 15822317619619970842]
+private theorem uBZI:combine 1 (elt 11695632056505358422) (elt 10434301888308470476) uAFS uAFT=uAfN ++ List.replicate 1 0:=by decide +kernel
+private def uAFU:List BF64:=[elt 18038925635940206940, elt 9097691654654443653, elt 11060655827747270277]
+private theorem uBZJ:combine 0 (elt 5679965049880793261) (elt 15822317619619970842) uAfN uAFT=uAFU ++ List.replicate 1 0:=by decide +kernel
+private def uAfO:List BF64:=[elt 6620603728218143618, elt 164462480063971868, elt 13263789235133228358]
+private theorem uBZK:combine 1 (elt 11285885713999211596) (elt 5679965049880793261) uAFT uAFU=uAfO ++ List.replicate 1 0:=by decide +kernel
+private def uATi:List BF64:=[elt 9384045772855871696, elt 17386193825997911663]
+private theorem uBZL:combine 0 (elt 11060655827747270277) (elt 13263789235133228358) uAfO uAFU=uATi ++ List.replicate 1 0:=by decide +kernel
+private def uAfP:List BF64:=[elt 2649548183135904947, elt 13812450806482723348]
+private theorem uBZM:combine 1 (elt 152827448699092643) (elt 11060655827747270277) uAFU uATi=uAfP ++ List.replicate 1 0:=by decide +kernel
+private def uAwF:List BF64:=[elt 1612444959941692201]
+private theorem uBZN:combine 0 (elt 17386193825997911663) (elt 13812450806482723348) uAfP uATi=uAwF ++ List.replicate 1 0:=by decide +kernel
+theorem uCOT {E:Type*} [Field E] [CharP E 2] (ι:BF64 →+* E)
+  (x:E) (xlow11:leval ι low11 x=0) (xhigh11:leval ι high11 x=0):x=0:=by
+ have xgcd11_0:=lcombine ι 4 1 (elt 1) (elt 14619036158785730155) uAfK uBZD xlow11 xhigh11
+ have xgcd11_1:=lcombine ι 3 1 (elt 1) (elt 9064595368500042247) uAfL uBZE xgcd11_0 xhigh11
+ have xgcd11_2:=lcombine ι 2 1 (elt 1) (elt 5480174212864869083) uAfQ uBZO xgcd11_1 xhigh11
+ have xgcd11_3:=lcombine ι 1 1 (elt 1) (elt 835953735020525392) uAfR uBZP xgcd11_2 xhigh11
+ have xgcd11_4:=lcombine ι 0 1 (elt 1) (elt 8268243939243742230) uAFV uBZQ xgcd11_3 xhigh11
+ have xgcd11_5:=lcombine ι 1 1 (elt 2545173036145567679) (elt 1) uAfS uBZR xhigh11 xgcd11_4
+ have xgcd11_6:=lcombine ι 0 1 (elt 14916993671587334623) (elt 8843131573479987506) uAFW uBZS xgcd11_5 xgcd11_4
+ have xgcd11_7:=lcombine ι 1 1 (elt 17875262084182868990) (elt 14916993671587334623) uAfT uBZT xgcd11_4 xgcd11_6
+ have xgcd11_8:=lcombine ι 0 1 (elt 6898834533476189375) (elt 9961719910539806926) uAFX uBZU xgcd11_7 xgcd11_6
+ have xgcd11_9:=lcombine ι 1 1 (elt 13985026220269724292) (elt 6898834533476189375) uAfU uBZV xgcd11_6 xgcd11_8
+ have xgcd11_10:=lcombine ι 0 1 (elt 8101910623157764714) (elt 15703238714910749202) uAFS uBZF xgcd11_9 xgcd11_8
+ have xgcd11_11:=lcombine ι 1 1 (elt 11403719108405618378) (elt 8101910623157764714) uAfM uBZG xgcd11_8 xgcd11_10
+ have xgcd11_12:=lcombine ι 0 1 (elt 10434301888308470476) (elt 14786151131577137913) uAFT uBZH xgcd11_11 xgcd11_10
+ have xgcd11_13:=lcombine ι 1 1 (elt 11695632056505358422) (elt 10434301888308470476) uAfN uBZI xgcd11_10 xgcd11_12
+ have xgcd11_14:=lcombine ι 0 1 (elt 5679965049880793261) (elt 15822317619619970842) uAFU uBZJ xgcd11_13 xgcd11_12
+ have xgcd11_15:=lcombine ι 1 1 (elt 11285885713999211596) (elt 5679965049880793261) uAfO uBZK xgcd11_12 xgcd11_14
+ have xgcd11_16:=lcombine ι 0 1 (elt 11060655827747270277) (elt 13263789235133228358) uATi uBZL xgcd11_15 xgcd11_14
+ have xgcd11_17:=lcombine ι 1 1 (elt 152827448699092643) (elt 11060655827747270277) uAfP uBZM xgcd11_14 xgcd11_16
+ have xgcd11_18:=lcombine ι 0 1 (elt 17386193825997911663) (elt 13812450806482723348) uAwF uBZN xgcd11_17 xgcd11_16
+ have nz:ι (elt 1612444959941692201)≠0:=(_root_.map_ne_zero ι).mpr (by decide +kernel)
+ change ι (elt 1612444959941692201)*x+0=0 at xgcd11_18
+ exact (mul_eq_zero.mp (by simpa using xgcd11_18:ι (elt 1612444959941692201)*x=0)).resolve_left nz
 end
 end ProximityPrize.SubmissionBinaryLower.ucw
 end

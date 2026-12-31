@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.Rates85AlignCore85
-import ProximityPrize.SubmissionBinaryLower.Rates85LocalPay72PriceProofG25663x100
 set_option Elab.async false
 set_option linter.all false
 private def _sR (a k:Nat):Nat:=Nat.shiftRight a k

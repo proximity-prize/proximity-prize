@@ -10,38 +10,67 @@ open scoped Classical BigOperators
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
 variable {S:Source F} {B:ℕ}
-lemma probe (no:¬Cut S B)(W:F[X][X])(l:W.natDegree<=B)(c:∀ (R:Type) [CommRing R] [CharP R 2](σ:F →+* R)(x y:R),
-    y^S.ℓ=0 -> S.J.eval₂ σ x=0 -> S.U.eval₂ σ x=0 -> IsUnit (S.e.eval₂ σ x) ->
-    see σ x y W=0)(i:ℕ):
+-- A low degree identity on all the joint jets extends coefficient by
+-- coefficient to the entire line. Otherwise a single coefficient
+-- already gives a witness with multiplicity one.
+theorem probe (no:¬Cut S B) (W:F[X][X]) (wd:W.natDegree≤B)
+ (zero:∀ (R:Type) [CommRing R] [CharP R 2] (σ:F →+* R) (x y:R),
+    y^S.ℓ=0 → S.J.eval₂ σ x=0 → S.U.eval₂ σ x=0 → IsUnit (S.e.eval₂ σ x) →
+    see σ x y W=0) (i:ℕ):
  (Polynomial.X:F[X])^S.ℓ∣W.coeff i:=by
- apply X_pow_dvd_iff.mpr;intro k hk;let T:F[X]:=∑ j∈Finset.range (B+1),C ((W.coeff j).coeff k)*Polynomial.X^j
- have deg:T.natDegree<=B:=by
-  unfold T;apply natDegree_sum_le_of_forall_le;intro j hj;exact (natDegree_C_mul_le _ _).trans (by rw[natDegree_X_pow];exact Nat.le_of_lt_succ (Finset.mem_range.mp hj))
- have h:T=0:=by
+ apply X_pow_dvd_iff.mpr
+ intro k hk
+ let T:F[X]:=∑ j∈Finset.range (B+1),C ((W.coeff j).coeff k)*Polynomial.X^j
+ have deg:T.natDegree≤B:=by
+  unfold T
+  apply natDegree_sum_le_of_forall_le
+  intro j hj
+  exact (natDegree_C_mul_le _ _).trans (by rw[natDegree_X_pow];exact Nat.le_of_lt_succ (Finset.mem_range.mp hj))
+ have tn:T=0:=by
   by_contra ne
-  apply no;refine ⟨1,by decide,T,ne,by omega,?_⟩
-  intro R _ _ σ x y nil hJ hU he;rw[pow_one] at nil;rw[nil,add_zero];let I:=Ideal.span ({((Polynomial.X:R[X])^S.ℓ)}:Set R[X]);let A:=R[X] ⧸ I;let q:R[X] →+* A:=Ideal.Quotient.mk I;let z:R →+* A:=q.comp C;let τ:F →+* A:=z.comp σ;let V:R[X]:=∑ j∈Finset.range (B+1),(W.coeff j).map σ*C (x^j)
-  have d:(Polynomial.X:R[X])^S.ℓ∣V:=by
-   rw[<- Ideal.mem_span_singleton,<- Ideal.Quotient.eq_zero_iff_mem];change q V=0;rcases subsingleton_or_nontrivial A with hs|ht
-   .exact Subsingleton.elim _ _
+  apply no
+  refine ⟨1,by decide,T,ne,by omega,?_⟩
+  intro R _ _ σ x y nil hJ hU he
+  rw[pow_one] at nil
+  rw[nil,add_zero]
+  let I:=Ideal.span ({((Polynomial.X:R[X])^S.ℓ)}:Set R[X])
+  let A:=R[X] ⧸ I
+  let q:R[X] →+* A:=Ideal.Quotient.mk I
+  let z:R →+* A:=q.comp C
+  let τ:F →+* A:=z.comp σ
+  let V:R[X]:=∑ j∈Finset.range (B+1), (W.coeff j).map σ*C (x^j)
+  have div:(Polynomial.X:R[X])^S.ℓ∣V:=by
+   rw[← Ideal.mem_span_singleton,← Ideal.Quotient.eq_zero_iff_mem]
+   change q V=0
+   rcases subsingleton_or_nontrivial A with hs|ht
+   ·exact Subsingleton.elim _ _
    letI:Nontrivial A:=ht
    letI:CharP A 2:=charP_of_injective_ringHom τ.injective 2
-   have g:(q Polynomial.X)^S.ℓ=0:=by
-    rw[<-map_pow];exact (Ideal.Quotient.eq_zero_iff_mem).mpr (Ideal.mem_span_singleton_self _)
+   have ny:(q Polynomial.X)^S.ℓ=0:=by
+    rw[←map_pow];exact (Ideal.Quotient.eq_zero_iff_mem).mpr (Ideal.mem_span_singleton_self _)
    have ev (p:F[X]):p.eval₂ τ (z x)=z (p.eval₂ σ x):=by
     have e:eval₂RingHom τ (z x)=z.comp (eval₂RingHom σ x):=by ext <;> simp[τ]
     exact DFunLike.congr_fun e p
-   have a:=c A τ (z x) (q Polynomial.X) g
+   have main:=zero A τ (z x) (q Polynomial.X) ny
      (by rw[ev,hJ,map_zero]) (by rw[ev,hU,map_zero]) (by rw[ev];exact he.map z)
-   have f:eval₂RingHom τ (q Polynomial.X)=q.comp (mapRingHom σ):=by
+   have inn:eval₂RingHom τ (q Polynomial.X)=q.comp (mapRingHom σ):=by
     ext <;> simp[τ,z]
-   have b:W=∑ j∈Finset.range (B+1),C (W.coeff j)*Polynomial.X^j:=
-    by simpa only[C_mul_X_pow_eq_monomial] using (as_sum_range' W (B+1) (Nat.lt_succ_of_le l))
-   rw[b] at a;unfold V;rw[map_sum] at a ⊢;apply Eq.trans _ a;refine Finset.sum_congr rfl fun j _=>?_
-   rw[map_mul,map_mul,map_pow (see _ _ _),see_eval,see_X];change _=eval₂RingHom τ (q Polynomial.X) _*_;rw[f];simp[z]
-  have co:=X_pow_dvd_iff.mp d k hk;simp only[V,finsetSum_coeff,coeff_mul_C,coeff_map] at co;simpa [T] using co
- by_cases e:i<=B
- .have t:=congrArg (fun p:F[X]=>p.coeff i) h
+   have form:W=∑ j∈Finset.range (B+1),C (W.coeff j)*Polynomial.X^j:=
+    by simpa only [C_mul_X_pow_eq_monomial] using (as_sum_range' W (B+1) (Nat.lt_succ_of_le wd))
+   rw[form] at main
+   unfold V
+   rw[map_sum] at main ⊢
+   apply Eq.trans _ main
+   refine Finset.sum_congr rfl fun j _=>?_
+   rw[map_mul,map_mul,map_pow (see _ _ _),see_eval,see_X]
+   change _=eval₂RingHom τ (q Polynomial.X) _*_
+   rw[inn]
+   simp [z]
+  have co:=X_pow_dvd_iff.mp div k hk
+  simp only [V,finsetSum_coeff,coeff_mul_C,coeff_map] at co
+  simpa [T] using co
+ by_cases e:i≤B
+ ·have t:=congrArg (fun p:F[X]=>p.coeff i) tn
   simpa [T,finsetSum_coeff,coeff_C_mul_X_pow,Finset.mem_range,e] using t
  rw[coeff_eq_zero_of_natDegree_lt (show W.natDegree < i by omega),coeff_zero]
 end
@@ -56,54 +85,87 @@ noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
 variable {S:Source F} {B k c r D P:ℕ} {h l p:F[X]}
 variable {ι:Type} [Fintype ι]
-def Test (P:ℕ)(a:ι->F[X]):Prop :=
- ∀ w:ι->F,(Polynomial.X:F[X])^P ∣ ∑i,C (w i)*a i -> ∀ i,w i=0
-lemma via (no:¬Cut S B)(W:ι->F[X][X])(T:ι->F[X])(d a b:ℕ)(s:∀i,(W i).natDegree<=c)(td:∀i,(T i).natDegree<=d)(aa:∀ (R:Type) [CommRing R] [CharP R 2](σ:F →+* R)(x y:R),
-    y^S.ℓ=0 -> S.J.eval₂ σ x=0 -> S.U.eval₂ σ x=0 -> IsUnit (S.e.eval₂ σ x) ->
+def Test (P:ℕ) (Q₀:ι→F[X]):Prop :=
+ ∀ w:ι→F,(Polynomial.X:F[X])^P ∣ ∑i,C (w i)*Q₀ i → ∀ i,w i=0
+theorem via (no:¬Cut S B)
+ (W:ι→F[X][X]) (T:ι→F[X]) (d a b:ℕ)
+ (wd:∀i,(W i).natDegree≤c) (td:∀i,(T i).natDegree≤d)
+ (atShift:∀ (R:Type) [CommRing R] [CharP R 2] (σ:F →+* R) (x y:R),
+    y^S.ℓ=0 → S.J.eval₂ σ x=0 → S.U.eval₂ σ x=0 → IsUnit (S.e.eval₂ σ x) →
     ∀i,(S.e.eval₂ σ x)^a*(eval₂RingHom σ (x+y)) (T i) =
-       (S.e.eval₂ σ x)^b*see σ x y (W i))(test:Test S.ℓ (fun i=>(W i).coeff c))(ac:c+k<=B)(ah:0<r)(ag:r<=S.ℓ)(ae:d+k<(B+1)*r)(ad:(c+k+1)*r<Fintype.card ι*(k+1)):False:=by
- let V (j:ι × Fin (k+1)):=W j.1*(Polynomial.X+C Polynomial.X)^j.2.val;let Q (j:ι × Fin (k+1)):=T j.1*Polynomial.X^j.2.val
- have o:((Polynomial.X:F[X][X])+C Polynomial.X).natDegree<=1:=
+       (S.e.eval₂ σ x)^b*see σ x y (W i))
+ (test:Test S.ℓ (fun i=>(W i).coeff c))
+ (cheap:c+k≤B) (pos:0<r) (low:r≤S.ℓ)
+ (high:d+k<(B+1)*r) (count:(c+k+1)*r<Fintype.card ι*(k+1)):False:=by
+ let V (j:ι × Fin (k+1)):=W j.1*(Polynomial.X+C Polynomial.X)^j.2.val
+ let Q (j:ι × Fin (k+1)):=T j.1*Polynomial.X^j.2.val
+ have sd:((Polynomial.X:F[X][X])+C Polynomial.X).natDegree≤1:=
    natDegree_add_le _ _ |>.trans (max_le natDegree_X.le (by simp))
- have p (j:ι × Fin (k+1)):(V j).natDegree<=c+j.2.val:=
-  natDegree_mul_le.trans (Nat.add_le_add (s _) (by rw[natDegree_pow];simpa using Nat.mul_le_mul_left j.2.val o))
- have cut (j:ι × Fin (k+1)):(V j).natDegree<=c+k:=(p j).trans (by omega)
- obtain ⟨w,wn,z⟩:=vanish V (c+k) r cut (by simpa only[Fintype.card_prod,Fintype.card_fin] using ad)
- let f:=∑j,C (C (w j))*V j;let R₀:=∑j,C (w j)*Q j
- have sy:f.natDegree<=B:=(natDegree_sum_le_of_forall_le _ _ fun j _=>
-    (natDegree_C_mul_le _ _).trans (cut j)).trans ac
+ have box (j:ι × Fin (k+1)):(V j).natDegree≤c+j.2.val:=
+  natDegree_mul_le.trans (Nat.add_le_add (wd _) (by rw[natDegree_pow];simpa using Nat.mul_le_mul_left j.2.val sd))
+ have cut (j:ι × Fin (k+1)):(V j).natDegree≤c+k:=(box j).trans (by omega)
+ obtain ⟨w,wn,z⟩:=vanish V (c+k) r cut (by simpa only [Fintype.card_prod,Fintype.card_fin] using count)
+ let Q₀:=∑j,C (C (w j))*V j
+ let R₀:=∑j,C (w j)*Q j
+ have sy:Q₀.natDegree≤B:=(natDegree_sum_le_of_forall_le _ _ fun j _=>
+    (natDegree_C_mul_le _ _).trans (cut j)).trans cheap
  have ev (R:Type) [CommRing R] [CharP R 2] (σ:F →+* R) (x y:R)
   (nil:y^S.ℓ=0) (hj:S.J.eval₂ σ x=0) (hu:S.U.eval₂ σ x=0) (he:IsUnit (S.e.eval₂ σ x)):
-  (S.e.eval₂ σ x)^a*(eval₂RingHom σ (x+y)) R₀=(S.e.eval₂ σ x)^b*see σ x y f:=by
-  unfold f R₀;rw[map_sum,map_sum,Finset.mul_sum,Finset.mul_sum];refine Finset.sum_congr rfl fun j _=>?_
-  simp only[Q,V,map_mul,map_add,map_pow,see_scalar,see_X,see_eval,eval₂_X];simp only[coe_eval₂RingHom,eval₂_C,eval₂_X];have h:=aa R σ x y nil hj hu he j.1;simp only[coe_eval₂RingHom] at h;linear_combination σ (w j)*(x+y)^j.2.val*h
+  (S.e.eval₂ σ x)^a*(eval₂RingHom σ (x+y)) R₀=(S.e.eval₂ σ x)^b*see σ x y Q₀:=by
+  unfold Q₀ R₀
+  rw[map_sum,map_sum,Finset.mul_sum,Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _=>?_
+  simp only[Q,V,map_mul,map_add,map_pow,see_scalar,see_X,see_eval,eval₂_X]
+  simp only [coe_eval₂RingHom,eval₂_C,eval₂_X]
+  have h:=atShift R σ x y nil hj hu he j.1
+  simp only [coe_eval₂RingHom] at h
+  linear_combination σ (w j)*(x+y)^j.2.val*h
  have rz:R₀=0:=by
   by_contra ne
-  apply no;refine ⟨r,ah,R₀,ne,?_,?_⟩
-  .apply lt_of_le_of_lt _ ae
-   apply natDegree_sum_le_of_forall_le;intro i _;refine (natDegree_C_mul_le _ _).trans (natDegree_mul_le.trans (Nat.add_le_add (td _) ?_));rw[natDegree_X_pow];omega
-  intro R _ _ σ x y nil hj hu he;apply (he.pow a).mul_right_inj.mp;rw[mul_zero,ev R σ x y (pow_eq_zero_of_le ag nil) hj hu he,see_zero σ x y r nil f z,mul_zero]
- have ab (n:ℕ): (Polynomial.X:F[X])^S.ℓ∣f.coeff n:=by
-  apply probe no f sy _ n;intro R _ _ σ x y nil hj hu he;apply (he.pow b).mul_right_inj.mp;rw[mul_zero,<-ev R σ x y nil hj hu he,rz,map_zero,mul_zero]
- have all (t:Fin (k+1)) (up:∀i:ι,∀u:Fin (k+1),t.val<u.val->w (i,u)=0):
+  apply no
+  refine ⟨r,pos,R₀,ne,?_,?_⟩
+  ·apply lt_of_le_of_lt _ high
+   apply natDegree_sum_le_of_forall_le
+   intro i _
+   refine (natDegree_C_mul_le _ _).trans (natDegree_mul_le.trans (Nat.add_le_add (td _) ?_))
+   rw[natDegree_X_pow];omega
+  intro R _ _ σ x y nil hj hu he
+  apply (he.pow a).mul_right_inj.mp
+  rw[mul_zero,ev R σ x y (pow_eq_zero_of_le low nil) hj hu he,see_zero σ x y r nil Q₀ z,mul_zero]
+ have vanishY (n:ℕ): (Polynomial.X:F[X])^S.ℓ∣Q₀.coeff n:=by
+  apply probe no Q₀ sy _ n
+  intro R _ _ σ x y nil hj hu he
+  apply (he.pow b).mul_right_inj.mp
+  rw[mul_zero,←ev R σ x y nil hj hu he,rz,map_zero,mul_zero]
+ have all (t:Fin (k+1)) (up:∀i:ι,∀u:Fin (k+1),t.val<u.val→w (i,u)=0):
     ∀i,w (i,t)=0:=by
-  have eq:f.coeff (c+t.val)=∑i:ι,C (w (i,t))*(W i).coeff c:=by
-   unfold f;rw[Fintype.sum_prod_type,finsetSum_coeff];refine Finset.sum_congr rfl fun i _=>?_
+  have eq:Q₀.coeff (c+t.val)=∑i:ι,C (w (i,t))*(W i).coeff c:=by
+   unfold Q₀
+   rw[Fintype.sum_prod_type,finsetSum_coeff]
+   refine Finset.sum_congr rfl fun i _=>?_
    rw[finsetSum_coeff,Finset.sum_eq_single t]
-   .rw[coeff_C_mul]
-    unfold V;rw[coeff_mul_add_eq_of_natDegree_le (s i) (by rw[natDegree_pow];simpa using Nat.mul_le_mul_left t.val o)]
-    have q:=coeff_pow_of_natDegree_le (m:=t.val) o;simp at q;dsimp only;rw[q,mul_one]
-   .intro u _ ne
-    rw[coeff_C_mul];rcases lt_or_gt_of_ne (Fin.val_ne_of_ne ne) with l|g
-    .rw[coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt (p (i,u)) (by dsimp;omega)),mul_zero]
+   ·rw[coeff_C_mul]
+    unfold V
+    rw[coeff_mul_add_eq_of_natDegree_le (wd i) (by rw[natDegree_pow];simpa using Nat.mul_le_mul_left t.val sd)]
+    have q:=coeff_pow_of_natDegree_le (m:=t.val) sd
+    simp at q
+    dsimp only
+    rw[q,mul_one]
+   ·intro u _ ne
+    rw[coeff_C_mul]
+    rcases lt_or_gt_of_ne (Fin.val_ne_of_ne ne) with l|g
+    ·rw[coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt (box (i,u)) (by dsimp;omega)),mul_zero]
     rw[up i u g,map_zero,zero_mul]
    simp
-  exact test (fun i=>w (i,t)) (eq ▸ ab _)
- apply wn;funext ⟨i,t⟩;change w (i,t)=0
+  exact test (fun i=>w (i,t)) (eq ▸ vanishY _)
+ apply wn
+ funext ⟨i,t⟩
+ change w (i,t)=0
  suffices ∀u:Fin (k+1),∀i,w (i,u)=0 from this t i
- have af (n:ℕ) (u:Fin (k+1)) (lt:k < u.val+n):∀i,w (i,u)=0:=by
+ have step (n:ℕ) (u:Fin (k+1)) (lt:k < u.val+n):∀i,w (i,u)=0:=by
   induction n generalizing u with
   | zero=>omega
   | succ n ih=>exact all u fun i v h=>ih v (by omega) i
- exact fun u=>af (k+1) u (by omega)
+ exact fun u=>step (k+1) u (by omega)
 end
+end ProximityPrize.SubmissionBinaryLower.ucG.umB

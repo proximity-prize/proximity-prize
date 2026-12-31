@@ -5,167 +5,1380 @@ namespace ProximityPrize.SubmissionBinaryLower.ubP.Gap74
 open Lean (RArray)
 open Int.Internal.Linear
 structure Channels where
- pos:Nat
- neg:Nat
- rad:Nat
-def Channels.read (u:Channels) : Code :=
- ⟨(u.pos:ℤ) - u.neg,Int.ofNat u.rad⟩
-def enough (u:Channels) : Bool :=
+ pos : Nat
+ neg : Nat
+ rad : Nat
+def Channels.read (u : Channels) : Code :=
+ ⟨(u.pos:ℤ) - u.neg, Int.ofNat u.rad⟩
+
+def enough (u : Channels) : Bool :=
  Nat.ble (Nat.succ u.neg) u.pos &&
- Nat.ble (Nat.succ (Nat.add u.rad u.pos)) (Nat.add u.neg 0x100000000000000000000)
-lemma excessive {c:Context} {u:Channels}(p:Can c u.read)(b : enough u) : False:=by
- apply excess p;simp only[enough,Bool.and_eq_true,Nat.ble_eq] at b;change u.neg.succ <= u.pos /\ (u.rad+u.pos).succ <= u.neg+0x100000000000000000000 at b;simp only[uzV,Channels.read,Bool.and_eq_true,decide_eq_true_eq,base67];constructor
- .apply decide_eq_true;omega
- .apply decide_eq_true
-  change (u.rad:ℤ) + (↑u.pos - ↑u.neg) < 0x100000000000000000000;omega
-def Channels.zero:Channels:=⟨0,0,0⟩
-def Channels.plus (u v:Channels) : Channels :=
- ⟨Nat.add u.pos v.pos,Nat.add u.neg v.neg,Nat.add u.rad v.rad⟩
-def Channels.minus (u v:Channels) : Channels :=
- ⟨Nat.add u.pos v.neg,Nat.add u.neg v.pos,Nat.add u.rad v.rad⟩
-def Channels.times (c:Nat)(u:Channels) : Channels :=
- ⟨Nat.mul c u.pos,Nat.mul c u.neg,Nat.mul c u.rad⟩
-def Channels.scale:Int -> Channels -> Channels
- | .ofNat n,u=>u.times n
- | .negSucc n,u=>(Channels.mk u.neg u.pos u.rad).times (Nat.succ n)
-def Channels.constant (x:Int) : Channels :=
- ⟨x.toNat,(Int.neg x).toNat,x.natAbs⟩
-def Channels.variableAt (i:Nat) : Channels :=
- ⟨Nat.shiftLeft 1 (Nat.mul 80 (Nat.succ i)),0,1⟩
-lemma Channels.plus_ok (u v:Channels) :
- (u.plus v).read = inc u.read v.read:=by
- change Code.mk ((↑(u.pos+v.pos):ℤ)-↑(u.neg+v.neg)) ↑(u.rad+v.rad) = _;simp [inc,read];ring
-lemma Channels.minus_ok (u v:Channels) :
- (u.minus v).read = diff u.read v.read:=by
- change Code.mk ((↑(u.pos+v.neg):ℤ)-↑(u.neg+v.pos)) ↑(u.rad+v.rad) = _;simp [diff,read];ring
-lemma Channels.times_ok (u:Channels)(n:Nat) :
- (u.times n).read = mul (n:ℤ) u.read:=by
- change Code.mk ((↑(n*u.pos):ℤ)-↑(n*u.neg)) ↑(n*u.rad) = _;simp [mul,read,mul_sub]
-lemma Channels.scale_ok (u:Channels)(n:Int) :
- (scale n u).read = mul n u.read:=by
- cases n with
- | ofNat m=>exact times_ok u m
- | negSucc m =>
-   rw [scale,times_ok,Int.negSucc_eq];simp only[mul,read,abs_neg,Code.mk.injEq];exact ⟨by simp only[Nat.succ_eq_add_one,Nat.cast_add,Nat.cast_one];ring,rfl⟩
-lemma Channels.constant_ok (x:Int) : (constant x).read = atom x:=by
- have b : (x.toNat:ℤ) - (-x).toNat = x:=by omega
- change Code.mk ((x.toNat:ℤ) - (-x).toNat) (x.natAbs:ℤ) = _;rw [b,Int.natCast_natAbs]
- rfl
-lemma Channels.var_ok (i:Nat) : (variableAt i).read = coeff (i+1):=by
- unfold coeff;unfold variableAt read;rw [Nat.cast_zero,sub_zero];change Code.mk ((1 <<< (80 * (i+1)) : ℕ) : ℤ) 1 = _;rw [Nat.shiftLeft_eq,one_mul,pow_mul,Nat.cast_pow]
- rfl
-noncomputable def encN:Expr -> Channels :=
- Expr.rec (motive:=fun _=>Channels) Channels.constant Channels.variableAt
-  (fun _ _ x y=>x.plus y) (fun _ _ x y=>x.minus y) (fun _ x=>Channels.scale (-1) x)
-  (fun k _ x=>Channels.scale k x) (fun _ k x=>Channels.scale k x)
-lemma encN_ok (a:Expr) : (encN a).read = encode a:=by
- induction a with
- | num k=>exact Channels.constant_ok k
- | var i=>exact Channels.var_ok i
- | add a b h k=>exact (Channels.plus_ok (encN a) (encN b)).trans (congrArg₂ inc h k)
- | sub a b h k=>exact (Channels.minus_ok (encN a) (encN b)).trans (congrArg₂ diff h k)
- | neg a h=>exact (Channels.scale_ok (encN a) (-1)).trans (congrArg (mul (-1)) h)
- | mulL n a h | mulR a n h=>exact (Channels.scale_ok (encN a) n).trans (congrArg (mul n) h)
-noncomputable def rowN:Formula -> Channels
- | .le a b=>(encN a).minus (encN b)
- | .lt a b=>((encN a).plus (Channels.constant 1)).minus (encN b)
- | _=>Channels.zero
-lemma rowN_ok (a:Formula) : (rowN a).read = row a:=by
- cases a <;> simp only[rowN,row,Channels.plus_ok,Channels.minus_ok,Channels.constant_ok,encN_ok] <;> rfl
-lemma extractN {c:Context} {x:Formula}(h : seen c x)(b:Bool) :
- Can c (rowN (project b x)).read:=by rw [rowN_ok];exact extract h b
-def accu (m:Nat)(x y:Channels) : Channels:=(x.times m).plus y
-lemma accu_ok {c:Context} {x y:Channels}(m:Nat)(p:Can c x.read)(q:Can c y.read) : Can c (accu m x y).read:=by
- rw [accu,Channels.plus_ok,Channels.times_ok];exact combine m p q
-noncomputable def atIndex (g:Store)(i:Nat) : Channels :=
- Nat.casesOn (motive:=fun _=>Channels) i (rowN (project false (g 0)))
-  (fun j=>rowN (project false (g (Nat.succ j))))
-lemma atIndex_ok {c:Context} {g:Store}(h : known c g)(i:Nat) :
-    Can c (atIndex g i).read:=by
- cases i <;> exact extractN (h _) false
-noncomputable def pay (g:Store)(d b:Nat) : Nat -> Nat -> Nat -> Channels :=
- Nat.rec (motive:=fun _=>Nat -> Nat -> Channels) (fun _ _=>Channels.zero)
+ Nat.ble (Nat.succ (Nat.add u.rad u.pos)) (Nat.add u.neg 1208925819614629174706176)
+def Channels.zero : Channels := ⟨0,0,0⟩
+
+def Channels.plus (u v : Channels) : Channels :=
+ ⟨Nat.add u.pos v.pos, Nat.add u.neg v.neg, Nat.add u.rad v.rad⟩
+def Channels.minus (u v : Channels) : Channels :=
+ ⟨Nat.add u.pos v.neg, Nat.add u.neg v.pos, Nat.add u.rad v.rad⟩
+def Channels.times (c : Nat) (u : Channels) : Channels :=
+ ⟨Nat.mul c u.pos, Nat.mul c u.neg, Nat.mul c u.rad⟩
+def Channels.scale : Int → Channels → Channels
+ | .ofNat n, u => u.times n
+ | .negSucc n, u => (Channels.mk u.neg u.pos u.rad).times (Nat.succ n)
+def Channels.constant (x : Int) : Channels :=
+ ⟨x.toNat, (Int.neg x).toNat, x.natAbs⟩
+def Channels.variableAt (i : Nat) : Channels :=
+ ⟨Nat.shiftLeft 1 (Nat.mul 80 (Nat.succ i)), 0, 1⟩
+noncomputable def encN : Expr → Channels :=
+ Expr.rec (motive := fun _ => Channels) Channels.constant Channels.variableAt
+  (fun _ _ x y => x.plus y) (fun _ _ x y => x.minus y) (fun _ x => Channels.scale (-1) x)
+  (fun k _ x => Channels.scale k x) (fun _ k x => Channels.scale k x)
+noncomputable def rowN : Formula → Channels
+ | .le a b => (encN a).minus (encN b)
+ | .lt a b => ((encN a).plus (Channels.constant 1)).minus (encN b)
+ | _ => Channels.zero
+def accu (m : Nat) (x y : Channels) : Channels := (x.times m).plus y
+noncomputable def atIndex (g : Store) (i : Nat) : Channels :=
+ Nat.casesOn (motive := fun _ => Channels) i (rowN (project false (g 0)))
+  (fun j => rowN (project false (g (Nat.succ j))))
+noncomputable def pay (g : Store) (d b : Nat) : Nat → Nat → Nat → Channels :=
+ Nat.rec (motive := fun _ => Nat → Nat → Channels) (fun _ _ => Channels.zero)
   (fun _ rest pos k =>
-   let a:=Nat.add pos (Nat.mod k (Nat.shiftLeft 1 d));let w:=Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d
-   accu w (atIndex g a) (rest (Nat.succ a) (Nat.shiftRight k b)))
-lemma pay_ok {c:Context} {g:Store}(h : known c g)(d b n a k:Nat) :
-    Can c (pay g d b n a k).read:=by
- induction n generalizing a k with
- | zero=>exact zero_ok _
- | succ n ih =>
-   let e:=Nat.add a (Nat.mod k (Nat.shiftLeft 1 d));let w:=Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d;exact accu_ok w (atIndex_ok h e) (ih (e+1) (Nat.shiftRight k b))
+   let atRow := Nat.add pos (Nat.mod k (Nat.shiftLeft 1 d))
+   let w := Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d
+   accu w (atIndex g atRow) (rest (Nat.succ atRow) (Nat.shiftRight k b)))
+
 inductive Tree where
- | s (d b n k:Nat)
- | d (i:Nat)(p q:Tree)
-noncomputable def accepts (g:Store) : Tree -> Bool
- | .s d b n k=>enough (pay g d b n 0 k)
- | .d i p q=>accepts (follow g i false) p && accepts (follow g i true) q
-lemma udp {c:Context} {g:Store}(p:Tree)(a : known c g)(h : accepts g p) : False:=by
- induction p generalizing g with
- | s d b n k=>exact excessive (pay_ok a d b n 0 k) h
- | d i p q l r =>
-   rw [accepts,Bool.and_eq_true] at h;exact (choose a i).elim (fun u=>l u h.1) (fun v=>r v h.2)
-lemma uci (c:Context)(t:RArray Formula)(p:Tree)(h : present c t)(a : accepts t.get p) : False :=
- udp p (load h) a
-noncomputable def fc {α:Type}(x:Nat)(f:Nat->α):α:=Nat.rec (f 0) (fun n _=>f (Nat.succ n)) x
-lemma fce {α:Type}(x:Nat)(f:Nat->α):fc x f = f x:=by cases x<;>rfl
-noncomputable def rk (f:Formula)(c:Channels->Bool):Bool :=
- Formula.casesOn (motive:=fun _=>Bool) f (fun a b=>c ((encN a).minus (encN b)))
-  (fun a b=>c (((encN a).plus (Channels.constant 1)).minus (encN b))) (fun _ _=>c Channels.zero) (fun p _=>c (rowN p))
-lemma rke (f:Formula)(c:Channels->Bool):rk f c = c (rowN (project false f)):=by cases f<;>rfl
-noncomputable def pZ (g:Store)(d b:Nat):Nat->Nat->Nat->(Nat->Nat->Nat->Bool)->Bool :=
- Nat.rec (motive:=fun _=>Nat->Nat->(Nat->Nat->Nat->Bool)->Bool) (fun _ _ c=>c 0 0 0)
-  (fun _ rest pos k c=>fc (Nat.add pos (Nat.mod k (Nat.shiftLeft 1 d))) fun r=>rk (g r) fun u =>
-   Channels.rec (motive:=fun _=>Bool) (fun p n q=>rest (Nat.succ r) (Nat.shiftRight k b) fun P N R =>
+ | s (d b n k : Nat)
+ | d (i : Nat) (p q : Tree)
+noncomputable def accepts (g : Store) : Tree → Bool
+ | .s d b n k => enough (pay g d b n 0 k)
+ | .d i p q => accepts (follow g i false) p && accepts (follow g i true) q
+
+noncomputable def fc {α:Type} (x:Nat) (f:Nat→α):α:=Nat.rec (f 0) (fun n _ => f (Nat.succ n)) x
+theorem fce {α:Type} (x:Nat) (f:Nat→α):fc x f = f x:=by cases x<;>rfl
+noncomputable def rk (f:Formula) (c:Channels→Bool):Bool :=
+ Formula.casesOn (motive:=fun _ => Bool) f (fun a b => c ((encN a).minus (encN b)))
+  (fun a b => c (((encN a).plus (Channels.constant 1)).minus (encN b))) (fun _ _ => c Channels.zero) (fun p _ => c (rowN p))
+theorem rke (f:Formula) (c:Channels→Bool):rk f c = c (rowN (project false f)):=by cases f<;>rfl
+noncomputable def pZ (g:Store) (d b:Nat):Nat→Nat→Nat→(Nat→Nat→Nat→Bool)→Bool :=
+ Nat.rec (motive:=fun _ => Nat→Nat→(Nat→Nat→Nat→Bool)→Bool) (fun _ _ c => c 0 0 0)
+  (fun _ rest pos k c => fc (Nat.add pos (Nat.mod k (Nat.shiftLeft 1 d))) fun r => rk (g r) fun u =>
+   Channels.rec (motive:=fun _ => Bool) (fun p n q => rest (Nat.succ r) (Nat.shiftRight k b) fun P N R =>
     c (Nat.add (Nat.mul (Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d) p) P) (Nat.add (Nat.mul (Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d) n) N) (Nat.add (Nat.mul (Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d) q) R)) u)
-lemma pZe (g:Store)(d b n:Nat):∀ pos k c,pZ g d b n pos k c =
+theorem pZe (g:Store) (d b n:Nat):∀ pos k c,pZ g d b n pos k c =
    c (pay g d b n pos k).pos (pay g d b n pos k).neg (pay g d b n pos k).rad:=by
  induction n with
- | zero=>exact fun _ _ _=>rfl
+ | zero => exact fun _ _ _ => rfl
  | succ n x =>
    intro pos k c
-   change (fc (Nat.add pos (Nat.mod k (Nat.shiftLeft 1 d))) fun r=>rk (g r) fun u =>
-    Channels.rec (motive:=fun _=>Bool) (fun p n' q=>pZ g d b n (Nat.succ r) (Nat.shiftRight k b) fun P N R =>
+   change (fc (Nat.add pos (Nat.mod k (Nat.shiftLeft 1 d))) fun r => rk (g r) fun u =>
+    Channels.rec (motive:=fun _ => Bool) (fun p n' q => pZ g d b n (Nat.succ r) (Nat.shiftRight k b) fun P N R =>
      c (Nat.add (Nat.mul (Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d) p) P) (Nat.add (Nat.mul (Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d) n') N) (Nat.add (Nat.mul (Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d) q) R)) u) = _
-   have e:∀ r,rowN (project false (g r)) = atIndex g r:=fun r=>by cases r<;>rfl
-   simp only[fce,rke,x,e];rfl
+   have e:∀ r,rowN (project false (g r)) = atIndex g r:=fun r => by cases r<;>rfl
+   simp only [fce,rke,x,e]; rfl
 def nb (m r:Nat):Bool:=Nat.beq (Nat.land 1 (Nat.shiftRight m r)) 0
-lemma nbt (m r:Nat):nb m r = true↔m.testBit r = false:=by
- unfold nb Nat.testBit;change (Nat.beq (1 &&& m >>> r) 0 = true)↔_;simp
-lemma nbl {m i r:Nat}(c:nb (Nat.lor m (Nat.shiftLeft 1 i)) r = true):r ≠ i /\ nb m r = true:=by
- rw [nbt] at c ⊢;change (m ||| 1 <<< i).testBit r = false at c
- rw [Nat.testBit_or,Bool.or_eq_false_iff] at c;refine ⟨?_,c.1⟩;rintro rfl;simp [Nat.one_shiftLeft] at c
-noncomputable def aM (g:Store):Tree->Store->Nat->Bool :=
- Tree.rec (fun d b n k G m=>fc d fun d=>fc b fun b=>fc k fun k =>
-   pZ (fun r=>@Bool.rec (fun _=>Formula) (G r) (g r) (nb m r)) d b n 0 k fun P N R=>enough ⟨P,N,R⟩)
-  (fun i _ _ x y G m=>fc i fun i=>fc (Nat.lor m (Nat.shiftLeft 1 i)) fun m=>x (follow G i false) m && y (follow G i true) m)
-lemma aMe (g:Store)(p:Tree):∀ G m,(∀ r,nb m r = true->G r = g r)->aM g p G m = accepts G p:=by
+theorem nbt (m r:Nat):nb m r = true↔m.testBit r = false:=by
+ unfold nb Nat.testBit
+ change (Nat.beq (1 &&& m >>> r) 0 = true)↔_
+ simp
+theorem nbl {m i r:Nat} (c:nb (Nat.lor m (Nat.shiftLeft 1 i)) r = true):r ≠ i ∧ nb m r = true:=by
+ rw [nbt] at c ⊢
+ change (m ||| 1 <<< i).testBit r = false at c
+ rw [Nat.testBit_or,Bool.or_eq_false_iff] at c
+ refine ⟨?_,c.1⟩
+ rintro rfl
+ simp [Nat.one_shiftLeft] at c
+noncomputable def aM (g:Store):Tree→Store→Nat→Bool :=
+ Tree.rec (fun d b n k G m => fc d fun d => fc b fun b => fc k fun k =>
+   pZ (fun r => @Bool.rec (fun _ => Formula) (G r) (g r) (nb m r)) d b n 0 k fun P N R => enough ⟨P,N,R⟩)
+  (fun i _ _ x y G m => fc i fun i => fc (Nat.lor m (Nat.shiftLeft 1 i)) fun m => x (follow G i false) m && y (follow G i true) m)
+theorem aMe (g:Store) (p:Tree):∀ G m,(∀ r,nb m r = true→G r = g r)→aM g p G m = accepts G p:=by
  induction p with
  | s d b n k =>
    intro G m H
-   change (fc d fun d=>fc b fun b=>fc k fun k =>
-     pZ (fun r=>@Bool.rec (fun _=>Formula) (G r) (g r) (nb m r)) d b n 0 k fun P N R=>enough ⟨P,N,R⟩) = _
-   have e:(fun r=>@Bool.rec (fun _=>Formula) (G r) (g r) (nb m r)) = G:=by
+   change (fc d fun d => fc b fun b => fc k fun k =>
+     pZ (fun r => @Bool.rec (fun _ => Formula) (G r) (g r) (nb m r)) d b n 0 k fun P N R => enough ⟨P,N,R⟩) = _
+   have e:(fun r => @Bool.rec (fun _ => Formula) (G r) (g r) (nb m r)) = G:=by
     funext r
     cases c:nb m r
-    . rfl
-    . exact (H r c).symm
-   rw [fce,fce,fce,pZe,e];rfl
+    · rfl
+    · exact (H r c).symm
+   rw [fce,fce,fce,pZe,e]; rfl
  | d i p q x y =>
    intro G m H
-   have K (s:Bool):∀ r,nb (Nat.lor m (Nat.shiftLeft 1 i)) r = true->follow G i s r = g r:=by
-    intro r c;obtain ⟨u,v⟩:=nbl c;unfold follow
+   have K (s:Bool):∀ r,nb (Nat.lor m (Nat.shiftLeft 1 i)) r = true→follow G i s r = g r:=by
+    intro r c
+    obtain ⟨u,v⟩:=nbl c
+    unfold follow
     cases e:Nat.beq r i
-    . exact H r v
-    . exact (u (Nat.eq_of_beq_eq_true e)).elim
-   change (fc i fun i=>fc (Nat.lor m (Nat.shiftLeft 1 i)) fun m=>aM g p (follow G i false) m && aM g q (follow G i true) m) = _
-   rw [fce,fce,x _ _ (K false),y _ _ (K true)];rfl
+    · exact H r v
+    · exact (u (Nat.eq_of_beq_eq_true e)).elim
+   change (fc i fun i => fc (Nat.lor m (Nat.shiftLeft 1 i)) fun m => aM g p (follow G i false) m && aM g q (follow G i true) m) = _
+   rw [fce,fce,x _ _ (K false),y _ _ (K true)]; rfl
 noncomputable instance {g:Store} {p:Tree}:Decidable (accepts g p = true) :=
- if h:aM g p g 0 = true then isTrue (aMe g p g 0 (fun _ _=>rfl)▸h) else instDecidableEqBool _ _
+ if h:aM g p g 0 = true then isTrue (aMe g p g 0 (fun _ _ => rfl)▸h) else instDecidableEqBool _ _
 end ProximityPrize.SubmissionBinaryLower.ubP.Gap74
+-- AG_BIN2_P6_GAP_REPAIR77_V5
+namespace ProximityPrize.SubmissionBinaryLower.ubP.Gap74RePair
+open Lean (RArray)
+open Int.Internal.Linear
+open ubP (Formula seen present)
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 8000
+noncomputable section
+
+abbrev b2 {α : Type} (i : Nat) (x0 x1 : α) : RArray α :=
+  .branch (Nat.add i 1) (.leaf x0) (.leaf x1)
+abbrev b4 {α : Type} (i : Nat) (x0 x1 x2 x3 : α) : RArray α :=
+  .branch (Nat.add i 2) (b2 i x0 x1) (b2 (Nat.add i 2) x2 x3)
+abbrev b8 {α : Type} (i : Nat) (x0 x1 x2 x3 x4 x5 x6 x7 : α) : RArray α :=
+  .branch (Nat.add i 4) (b4 i x0 x1 x2 x3) (b4 (Nat.add i 4) x4 x5 x6 x7)
+abbrev b16 {α : Type} (i : Nat) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 : α) : RArray α :=
+  .branch (Nat.add i 8) (b8 i x0 x1 x2 x3 x4 x5 x6 x7) (b8 (Nat.add i 8) x8 x9 x10 x11 x12 x13 x14 x15)
+
+private def fc {α : Type} (x : Nat) (f : Nat → α) : α :=
+  @Nat.rec (fun _ => α) (f 0) (fun m _ => f (Nat.succ m)) x
+
+private def fc3 {α : Type} (x y z : Nat) (f : Nat → Nat → Nat → α) : α :=
+  fc x fun x' => fc y fun y' => fc z fun z' => f x' y' z'
+
+def B32 : Nat := 4294967296
+def H32 : Nat := 2147483648
+def M32 : Nat := 4294967295
+
+structure N3 where
+  p : Nat
+  n : Nat
+  r : Nat
+
+structure NCode where
+  neg : Bool
+  mag : Nat
+  rad : Nat
+
+inductive EncF where
+  | atom (v : NCode)
+  | alt (l r : EncF)
+  | both (l r : EncF)
+
+def encExpr32 (e : Expr) : N3 :=
+  @Expr.rec (fun _ => N3)
+    (fun k => @Int.casesOn (fun _ => N3) k
+      (fun m => ⟨m, 0, m⟩)
+      (fun m => let m' := Nat.succ m; ⟨0, m', m'⟩))
+    (fun i => ⟨Nat.shiftLeft 1 (Nat.mul 32 (Nat.succ i)), 0, 1⟩)
+    (fun _ _ a b => @N3.casesOn (fun _ => N3) a fun ap an ar =>
+      @N3.casesOn (fun _ => N3) b fun bp bn br =>
+        ⟨Nat.add ap bp, Nat.add an bn, Nat.add ar br⟩)
+    (fun _ _ a b => @N3.casesOn (fun _ => N3) a fun ap an ar =>
+      @N3.casesOn (fun _ => N3) b fun bp bn br =>
+        ⟨Nat.add ap bn, Nat.add an bp, Nat.add ar br⟩)
+    (fun _ a => @N3.casesOn (fun _ => N3) a fun ap an ar => ⟨an, ap, ar⟩)
+    (fun k _ a => @Int.casesOn (fun _ => N3) k
+      (fun m => @N3.casesOn (fun _ => N3) a fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
+      (fun m => let m' := Nat.succ m; @N3.casesOn (fun _ => N3) a fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩))
+    (fun _ k a => @Int.casesOn (fun _ => N3) k
+      (fun m => @N3.casesOn (fun _ => N3) a fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
+      (fun m => let m' := Nat.succ m; @N3.casesOn (fun _ => N3) a fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩))
+    e
+
+def normN3 (p n r : Nat) : NCode :=
+  @Bool.casesOn (fun _ => NCode) (Nat.ble n p)
+    ⟨true, Nat.sub n p, r⟩
+    ⟨false, Nat.sub p n, r⟩
+
+def encFormula32 (f : Formula) : EncF :=
+  @Formula.rec (fun _ => EncF)
+    (fun a b =>
+      @N3.casesOn (fun _ => EncF) (encExpr32 a) fun ap an ar =>
+      @N3.casesOn (fun _ => EncF) (encExpr32 b) fun bp bn br =>
+        .atom (normN3 (Nat.add ap bn) (Nat.add an bp) (Nat.add ar br)))
+    (fun a b =>
+      @N3.casesOn (fun _ => EncF) (encExpr32 a) fun ap an ar =>
+      @N3.casesOn (fun _ => EncF) (encExpr32 b) fun bp bn br =>
+        .atom (normN3 (Nat.succ (Nat.add ap bn)) (Nat.add an bp) (Nat.succ (Nat.add ar br))))
+    (fun _ _ l r => .alt l r)
+    (fun _ _ l r => .both l r)
+    f
+
+def encTree32 (t : RArray Formula) : RArray EncF :=
+  @RArray.rec Formula (fun _ => RArray EncF)
+    (fun f => .leaf (encFormula32 f))
+    (fun mid _ _ l r => .branch mid l r) t
+
+def rget {α : Type} (t : RArray α) (i : Nat) : α :=
+  @RArray.rec α (fun _ => α)
+    (fun x => x)
+    (fun mid _ _ l r => @Bool.casesOn (fun _ => α) (Nat.blt i mid) r l) t
+
+def rset {α : Type} (t : RArray α) (i : Nat) (v : α) : RArray α :=
+  @RArray.rec α (fun _ => RArray α)
+    (fun _ => .leaf v)
+    (fun mid a b l r => @Bool.casesOn (fun _ => RArray α) (Nat.blt i mid)
+      (.branch mid a r) (.branch mid l b)) t
+
+def pickEnc (s : Bool) (ef : EncF) : EncF :=
+  @EncF.casesOn (fun _ => EncF) ef
+    (fun v => .atom v)
+    (fun l r => @Bool.casesOn (fun _ => EncF) s l r)
+    (fun l r => .both l r)
+
+def stepEnc (s : Bool) (i : Nat) (t : RArray EncF) : RArray EncF :=
+  rset t i (pickEnc s (rget t i))
+
+def projEnc (ef : EncF) : NCode :=
+  @EncF.casesOn (fun _ => NCode) ef
+    (fun v => v)
+    (fun _ _ => ⟨false, 0, 0⟩)
+    (fun l _ =>
+      @EncF.casesOn (fun _ => NCode) l
+        (fun v => v)
+        (fun _ _ => ⟨false, 0, 0⟩)
+        (fun _ _ => ⟨false, 0, 0⟩))
+
+def overNat32 (p neg r : Nat) : Bool :=
+  Nat.ble (Nat.add neg 1) p && Nat.ble (Nat.add r p) (Nat.add neg M32)
+
+def extractTag32 (neg : Bool) (u v : Nat) : Nat :=
+  let sh := Nat.mul 32 (Nat.add v 1)
+  let borrow := Nat.land (Nat.shiftRight u (Nat.sub sh 1)) 1
+  let d := Nat.add (Nat.land (Nat.shiftRight u sh) M32) borrow
+  @Bool.casesOn (fun _ => Nat) (Nat.beq d B32)
+    (@Bool.casesOn (fun _ => Nat) (Nat.blt d H32)
+      (Nat.add (Nat.shiftLeft (Nat.sub B32 d) 1) (@Bool.casesOn (fun _ => Nat) neg 1 0))
+      (Nat.add (Nat.shiftLeft d 1) (@Bool.casesOn (fun _ => Nat) neg 0 1)))
+    0
+
+def peelFast32 (p neg v rSign rmg : Nat) (rn : Bool) (rm : Nat) : Nat :=
+  let accNeg := Nat.blt p neg
+  let accU := @Bool.casesOn (fun _ => Nat) accNeg (Nat.sub p neg) (Nat.sub neg p)
+  let ta := extractTag32 accNeg accU v
+  @Bool.casesOn (fun _ => Nat) (Nat.beq rmg 1)
+    (@Bool.casesOn (fun _ => Nat) (Nat.beq rmg 0)
+      (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land ta 1) rSign)
+        (Nat.div (Nat.shiftRight ta 1) rmg) 0)
+      (let tr := extractTag32 rn rm v
+       let rm2 := Nat.shiftRight tr 1
+       @Bool.casesOn (fun _ => Nat) (Nat.beq rm2 0)
+         (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land ta 1) (Nat.land tr 1))
+           (Nat.div (Nat.shiftRight ta 1) rm2) 0) 0))
+    (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land ta 1) rSign)
+      (Nat.shiftRight ta 1) 0)
+
+def execSym (cur : RArray EncF) (gRule gTerm nRules : Nat) :
+    Nat → Nat → Nat → Nat → Nat → (Nat → Nat → Nat → Bool) → Bool :=
+  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → (Nat → Nat → Nat → Bool) → Bool)
+    (fun _ _ _ _ _ => false)
+    (fun _ ih sid p neg r cont =>
+      @Bool.casesOn (fun _ => Bool) (Nat.blt sid nRules)
+        (let tv := Nat.land (Nat.shiftRight gTerm (Nat.mul (Nat.sub sid nRules) 21)) 2097151
+         let idx := Nat.land tv 511
+         let v := Nat.land (Nat.shiftRight tv 9) 63
+         let rSign := Nat.land (Nat.shiftRight tv 15) 1
+         let rmg := Nat.shiftRight tv 16
+         @NCode.casesOn (fun _ => Bool) (projEnc (rget cur idx)) fun vn vm vr =>
+           let a := peelFast32 p neg v rSign rmg vn vm
+           @Bool.casesOn (fun _ => Bool) vn
+             (fc3 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)) cont)
+             (fc3 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)) cont))
+        (let pr := Nat.land (Nat.shiftRight gRule (Nat.mul sid 24)) 16777215
+         ih (Nat.land pr 4095) p neg r fun p1 n1 r1 =>
+         ih (Nat.shiftRight pr 12) p1 n1 r1 cont))
+
+def readSym (u : Nat) (k : Nat → Nat → Bool) : Bool :=
+  @Bool.casesOn (fun _ => Bool) (Nat.beq (Nat.land u 1) 0)
+    (@Bool.casesOn (fun _ => Bool) (Nat.beq (Nat.land u 2) 0)
+      (k (Nat.land (Nat.shiftRight u 2) 4095) (Nat.shiftRight u 14))
+      (k (Nat.add 64 (Nat.land (Nat.shiftRight u 2) 255)) (Nat.shiftRight u 10)))
+    (k (Nat.land (Nat.shiftRight u 1) 63) (Nat.shiftRight u 7))
+
+def runSyms (cur : RArray EncF) (gRule gTerm nRules : Nat) :
+    Nat → Nat → Nat → Nat → Nat → (Nat → Bool) → Bool :=
+  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → (Nat → Bool) → Bool)
+    (fun p neg r u cont => overNat32 p neg r && cont u)
+    (fun _ ih p neg r u cont =>
+      readSym u fun sid u' =>
+      execSym cur gRule gTerm nRules 32 sid p neg r fun p' n' r' =>
+      ih p' n' r' u' cont)
+
+def readW (u : Nat) (k : Nat → Nat → Bool) : Bool :=
+  @Bool.casesOn (fun _ => Bool) (Nat.beq (Nat.land u 1) 0)
+    (@Bool.casesOn (fun _ => Bool) (Nat.beq (Nat.land u 2) 0)
+      (let wb := Nat.land (Nat.shiftRight u 2) 31
+       let u1 := Nat.shiftRight u 7
+       k (Nat.add 1 (Nat.land u1 (Nat.sub (Nat.shiftLeft 1 wb) 1))) (Nat.shiftRight u1 wb))
+      (k (Nat.add 2 (Nat.land (Nat.shiftRight u 2) 15)) (Nat.shiftRight u 6)))
+    (k 1 (Nat.shiftRight u 1))
+
+def runSeeds (cur : RArray EncF) (gRule gTerm nRules np : Nat) :
+    Nat → Nat → Nat → Nat → Nat → (Nat → Bool) → Bool :=
+  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → (Nat → Bool) → Bool)
+    (fun p neg r u cont => runSyms cur gRule gTerm nRules np p neg r u cont)
+    (fun _ ih p neg r u cont =>
+      let idx := Nat.land u 511
+      readW (Nat.shiftRight u 9) fun w u' =>
+      @NCode.casesOn (fun _ => Bool) (projEnc (rget cur idx)) fun vn vm vr =>
+        @Bool.casesOn (fun _ => Bool) vn
+          (fc3 (Nat.add p (Nat.mul w vm)) neg (Nat.add r (Nat.mul w vr)) fun p' n' r' => ih p' n' r' u' cont)
+          (fc3 p (Nat.add neg (Nat.mul w vm)) (Nat.add r (Nat.mul w vr)) fun p' n' r' => ih p' n' r' u' cont))
+
+def evalLeaf (cur : RArray EncF) (gRule gTerm nRules u : Nat) (cont : Nat → Bool) : Bool :=
+  runSeeds cur gRule gTerm nRules (Nat.land (Nat.shiftRight u 4) 63) (Nat.land u 15) 0 0 0 (Nat.shiftRight u 10) cont
+
+def evalTree (gRule gTerm nRules : Nat) (zLD : RArray Nat) :
+    Nat → RArray EncF → Nat → (Nat → Bool) → Bool :=
+  @Nat.rec (fun _ => RArray EncF → Nat → (Nat → Bool) → Bool)
+    (fun _ _ _ => false)
+    (fun _ ih cur u cont =>
+      let tag := Nat.land u 3
+      let u1 := Nat.shiftRight u 2
+      @Bool.casesOn (fun _ => Bool) (Nat.beq tag 0)
+        (@Bool.casesOn (fun _ => Bool) (Nat.beq tag 1)
+          (evalLeaf cur gRule gTerm nRules u1 cont)
+          (ih cur (rget zLD (Nat.land u1 4095)) (fun _ => cont (Nat.shiftRight u1 12))))
+        (let idx := Nat.land u1 511
+         ih (stepEnc false idx cur) (Nat.shiftRight u1 9) (fun uR => ih (stepEnc true idx cur) uR cont)))
+
+inductive RTree where
+  | d (i : Nat) (l r : RTree)
+  | c (u : Nat)
+
+def validStream (gRule gTerm nRules : Nat) (zLD : RArray Nat) (cur : RArray EncF) (u : Nat) : Bool :=
+  evalTree gRule gTerm nRules zLD 256 cur u (fun _ => true)
+
+def validRTree (gRule gTerm nRules : Nat) (zLD : RArray Nat) : RTree → RArray EncF → Bool :=
+  @RTree.rec (fun _ => RArray EncF → Bool)
+    (fun i _ _ ihl ihr cur => ihl (stepEnc false i cur) && ihr (stepEnc true i cur))
+    (fun u cur => validStream gRule gTerm nRules zLD cur u)
+
+section Sound
+
+private theorem fc_eq {α : Type} (x : Nat) (f : Nat → α) : fc x f = f x := by cases x <;> rfl
+private theorem fc3_eq {α : Type} (x y z : Nat) (f : Nat → Nat → Nat → α) : fc3 x y z f = f x y z := by
+  simp only [fc3, fc_eq]
+private theorem nat_add_eq (a b : Nat) : Nat.add a b = a + b := rfl
+private theorem nat_mul_eq (a b : Nat) : Nat.mul a b = a * b := rfl
+private theorem nat_sub_eq (a b : Nat) : Nat.sub a b = a - b := rfl
+private theorem shift1_eq (k : Nat) : Nat.shiftLeft 1 k = 2 ^ k := by
+  change 1 <<< k = 2 ^ k; rw [Nat.shiftLeft_eq, one_mul]
+
+private def addL : List Int → List Int → List Int
+  | [], ys => ys
+  | x :: xs, [] => x :: xs
+  | x :: xs, y :: ys => (x + y) :: addL xs ys
+
+private def scaleL (c : Int) : List Int → List Int
+  | [] => []
+  | x :: xs => c * x :: scaleL c xs
+
+private def unitL : Nat → List Int
+  | 0 => [1]
+  | n + 1 => 0 :: unitL n
+
+private def dotV (ctx : Context) (i : Nat) : List Int → Int
+  | [] => 0
+  | c :: cs => c * ctx.get i + dotV ctx (i + 1) cs
+
+private def dotI (ctx : Context) : List Int → Int
+  | [] => 0
+  | c :: cs => c + dotV ctx 0 cs
+
+private def evalB (B : Int) : List Int → Int
+  | [] => 0
+  | c :: cs => c + B * evalB B cs
+
+private def sumAbs : List Int → Nat
+  | [] => 0
+  | c :: cs => c.natAbs + sumAbs cs
+
+private theorem dotV_addL (ctx : Context) : ∀ (i : Nat) (f g : List Int),
+    dotV ctx i (addL f g) = dotV ctx i f + dotV ctx i g
+  | _, [], g => by simp [addL, dotV]
+  | _, x :: f, [] => by simp [addL, dotV]
+  | i, x :: f, y :: g => by simp only [addL, dotV, dotV_addL ctx (i + 1) f g]; ring
+
+private theorem dotI_addL (ctx : Context) : ∀ (f g : List Int),
+    dotI ctx (addL f g) = dotI ctx f + dotI ctx g
+  | [], g => by simp [addL, dotI]
+  | x :: f, [] => by simp [addL, dotI]
+  | x :: f, y :: g => by simp only [addL, dotI, dotV_addL]; ring
+
+private theorem dotV_scaleL (ctx : Context) (c : Int) : ∀ (i : Nat) (f : List Int),
+    dotV ctx i (scaleL c f) = c * dotV ctx i f
+  | _, [] => by simp [scaleL, dotV]
+  | i, x :: f => by simp only [scaleL, dotV, dotV_scaleL ctx c (i + 1) f]; ring
+
+private theorem dotI_scaleL (ctx : Context) (c : Int) : ∀ (f : List Int),
+    dotI ctx (scaleL c f) = c * dotI ctx f
+  | [] => by simp [scaleL, dotI]
+  | x :: f => by simp only [scaleL, dotI, dotV_scaleL]; ring
+
+private theorem evalB_addL (B : Int) : ∀ (f g : List Int),
+    evalB B (addL f g) = evalB B f + evalB B g
+  | [], g => by simp [addL, evalB]
+  | x :: f, [] => by simp [addL, evalB]
+  | x :: f, y :: g => by simp only [evalB, addL, evalB_addL B f g]; ring
+
+private theorem evalB_scaleL (B c : Int) : ∀ (f : List Int),
+    evalB B (scaleL c f) = c * evalB B f
+  | [] => by simp [scaleL, evalB]
+  | x :: f => by simp only [scaleL, evalB, evalB_scaleL B c f]; ring
+
+private theorem sumAbs_addL : ∀ (f g : List Int), sumAbs (addL f g) ≤ sumAbs f + sumAbs g
+  | [], g => by simp [addL, sumAbs]
+  | x :: f, [] => by simp [addL, sumAbs]
+  | x :: f, y :: g => by
+    have ih := sumAbs_addL f g
+    have hxy : (x + y).natAbs ≤ x.natAbs + y.natAbs := Int.natAbs_add_le x y
+    simp only [addL, sumAbs]; omega
+
+private theorem sumAbs_scaleL (c : Int) : ∀ (f : List Int), sumAbs (scaleL c f) ≤ c.natAbs * sumAbs f
+  | [] => by simp [scaleL, sumAbs]
+  | x :: f => by
+    have ih := sumAbs_scaleL c f
+    simp only [scaleL, sumAbs, Int.natAbs_mul, Nat.mul_add]; omega
+
+private theorem dotV_unitL (ctx : Context) : ∀ (i j : Nat), dotV ctx i (unitL j) = ctx.get (i + j)
+  | i, 0 => by simp [unitL, dotV]
+  | i, j + 1 => by
+    simp only [unitL, dotV, zero_mul, zero_add, dotV_unitL ctx (i + 1) j]
+    congr 1; omega
+
+private theorem evalB_unitL (B : Int) : ∀ (j : Nat), evalB B (unitL j) = B ^ j
+  | 0 => by simp [unitL, evalB]
+  | j + 1 => by simp only [unitL, evalB, zero_add, evalB_unitL B j, pow_succ']
+
+private theorem sumAbs_unitL : ∀ (j : Nat), sumAbs (unitL j) = 1
+  | 0 => by decide
+  | j + 1 => by simp [unitL, sumAbs, sumAbs_unitL j]
+
+private theorem evalB_zero_of_lt (B : Int) (hB : 0 < B) : ∀ (cs : List Int),
+    (sumAbs cs : Int) < B → evalB B cs = 0 → ∀ (ctx : Context) (i : Nat), dotV ctx i cs = 0
+  | [], _, _, _, _ => rfl
+  | c :: cs, hrad, hev, ctx, i => by
+    simp only [sumAbs, Nat.cast_add] at hrad
+    simp only [evalB] at hev
+    have htail_zero : evalB B cs = 0 := by
+      by_contra hne
+      have habs : 1 ≤ |evalB B cs| := Int.one_le_abs hne
+      have hc : |c| = (c.natAbs : Int) := Int.abs_eq_natAbs c
+      have hmul : B ≤ |B * evalB B cs| := by
+        rw [abs_mul, abs_of_pos hB]
+        exact le_mul_of_one_le_right (le_of_lt hB) habs
+      have hbc : B * evalB B cs = -c := by omega
+      rw [hbc, abs_neg, hc] at hmul
+      omega
+    have hc0 : c = 0 := by rw [htail_zero, mul_zero, add_zero] at hev; exact hev
+    have ih := evalB_zero_of_lt B hB cs (by omega) htail_zero ctx (i + 1)
+    simp only [dotV, hc0, zero_mul, zero_add, ih]
+
+private def exprL : Expr → List Int
+  | .num k => [k]
+  | .var i => 0 :: unitL i
+  | .add a b => addL (exprL a) (exprL b)
+  | .sub a b => addL (exprL a) (scaleL (-1) (exprL b))
+  | .neg a => scaleL (-1) (exprL a)
+  | .mulL c a => scaleL c (exprL a)
+  | .mulR a c => scaleL c (exprL a)
+
+private theorem dotI_exprL (ctx : Context) : ∀ (e : Expr), dotI ctx (exprL e) = e.denote ctx
+  | .num k => by simp [exprL, dotI, dotV, Expr.denote]
+  | .var i => by simp [exprL, dotI, Expr.denote, Var.denote, dotV_unitL]
+  | .add a b => by simp [exprL, dotI_addL, dotI_exprL ctx a, dotI_exprL ctx b, Expr.denote]
+  | .sub a b => by simp [exprL, dotI_addL, dotI_scaleL, dotI_exprL ctx a, dotI_exprL ctx b, Expr.denote]; ring
+  | .neg a => by simp [exprL, dotI_scaleL, dotI_exprL ctx a, Expr.denote]
+  | .mulL c a => by simp [exprL, dotI_scaleL, dotI_exprL ctx a, Expr.denote]
+  | .mulR a c => by simp [exprL, dotI_scaleL, dotI_exprL ctx a, Expr.denote]; ring
+
+private theorem encExpr32_spec : ∀ (e : Expr),
+    evalB (B32 : Int) (exprL e) = ((encExpr32 e).p : Int) - (encExpr32 e).n ∧
+    sumAbs (exprL e) ≤ (encExpr32 e).r
+  | .num k => by
+    cases k with
+    | ofNat m => simp [exprL, encExpr32, evalB, sumAbs]
+    | negSucc m =>
+      simp only [exprL, encExpr32, evalB, sumAbs, Int.negSucc_eq, Nat.succ_eq_add_one]
+      constructor
+      · push_cast; ring
+      · have : (-(↑m + 1 : Int)).natAbs = m + 1 := by omega
+        omega
+  | .var i => by
+    simp only [exprL, encExpr32, evalB, evalB_unitL, sumAbs, sumAbs_unitL, nat_mul_eq, shift1_eq, Nat.succ_eq_add_one]
+    constructor
+    · simp only [Nat.cast_zero, sub_zero, zero_add, B32]
+      have h32 : ((4294967296 : Nat) : Int) = (2 : Int) ^ 32 := by norm_num
+      rw [h32, ← pow_succ', ← pow_mul, mul_comm 32 (i + 1)]
+      norm_cast
+    · omega
+  | .add a b => by
+    obtain ⟨ha1, ha2⟩ := encExpr32_spec a
+    obtain ⟨hb1, hb2⟩ := encExpr32_spec b
+    refine ⟨?_, ?_⟩
+    · change evalB _ (addL (exprL a) (exprL b)) = ↑((encExpr32 a).p + (encExpr32 b).p) - ↑((encExpr32 a).n + (encExpr32 b).n)
+      rw [evalB_addL, ha1, hb1]; push_cast; ring
+    · exact le_trans (sumAbs_addL _ _) (Nat.add_le_add ha2 hb2)
+  | .sub a b => by
+    obtain ⟨ha1, ha2⟩ := encExpr32_spec a
+    obtain ⟨hb1, hb2⟩ := encExpr32_spec b
+    refine ⟨?_, ?_⟩
+    · change evalB _ (addL (exprL a) (scaleL (-1) (exprL b))) =
+        ↑((encExpr32 a).p + (encExpr32 b).n) - ↑((encExpr32 a).n + (encExpr32 b).p)
+      rw [evalB_addL, evalB_scaleL, ha1, hb1]; push_cast; ring
+    · change sumAbs (addL (exprL a) (scaleL (-1) (exprL b))) ≤ (encExpr32 a).r + (encExpr32 b).r
+      have h1 := sumAbs_scaleL (-1) (exprL b)
+      have h2 := sumAbs_addL (exprL a) (scaleL (-1) (exprL b))
+      simp only [Int.natAbs_neg, Int.natAbs_one, one_mul] at h1; omega
+  | .neg a => by
+    obtain ⟨ha1, ha2⟩ := encExpr32_spec a
+    refine ⟨?_, ?_⟩
+    · change evalB _ (scaleL (-1) (exprL a)) = ↑(encExpr32 a).n - ↑(encExpr32 a).p
+      rw [evalB_scaleL, ha1]; ring
+    · have h1 := sumAbs_scaleL (-1) (exprL a)
+      simp only [Int.natAbs_neg, Int.natAbs_one, one_mul] at h1; exact le_trans h1 ha2
+  | .mulL c a | .mulR a c => by
+    obtain ⟨ha1, ha2⟩ := encExpr32_spec a
+    cases c with
+    | ofNat m =>
+      refine ⟨?_, ?_⟩
+      · change evalB _ (scaleL (Int.ofNat m) (exprL a)) = ↑(m * (encExpr32 a).p) - ↑(m * (encExpr32 a).n)
+        rw [evalB_scaleL, ha1]; simp only [Int.ofNat_eq_natCast]; push_cast; ring
+      · have h1 := sumAbs_scaleL (Int.ofNat m) (exprL a)
+        change sumAbs _ ≤ m * (encExpr32 a).r
+        simp only [Int.ofNat_eq_natCast, Int.natAbs_natCast] at h1
+        exact le_trans h1 (Nat.mul_le_mul_left m ha2)
+    | negSucc m =>
+      refine ⟨?_, ?_⟩
+      · change evalB _ (scaleL (Int.negSucc m) (exprL a)) = ↑((m + 1) * (encExpr32 a).n) - ↑((m + 1) * (encExpr32 a).p)
+        rw [evalB_scaleL, ha1, Int.negSucc_eq]; push_cast; ring
+      · have h1 := sumAbs_scaleL (Int.negSucc m) (exprL a)
+        change sumAbs _ ≤ (m + 1) * (encExpr32 a).r
+        have hna : (Int.negSucc m).natAbs = m + 1 := rfl
+        rw [hna] at h1
+        exact le_trans h1 (Nat.mul_le_mul_left (m + 1) ha2)
+
+def Good (ctx : Context) (p n r : Nat) : Prop :=
+  ∃ cs : List Int, dotI ctx cs ≤ 0 ∧ evalB (B32 : Int) cs = (p : Int) - n ∧ sumAbs cs ≤ r
+
+def GoodNC (ctx : Context) (nc : NCode) : Prop :=
+  if nc.neg then Good ctx 0 nc.mag nc.rad else Good ctx nc.mag 0 nc.rad
+
+def seenEnc (ctx : Context) : EncF → Prop
+  | .atom nc => GoodNC ctx nc
+  | .alt l r => seenEnc ctx l ∨ seenEnc ctx r
+  | .both l r => seenEnc ctx l ∧ seenEnc ctx r
+
+def presentEnc (ctx : Context) : RArray EncF → Prop
+  | .leaf ef => seenEnc ctx ef
+  | .branch _ l r => presentEnc ctx l ∧ presentEnc ctx r
+
+private theorem good_zero (ctx : Context) : Good ctx 0 0 0 :=
+  ⟨[], by simp [dotI, dotV], by simp [evalB], by simp [sumAbs]⟩
+
+private theorem good_normN3 {ctx : Context} {p n r : Nat} (h : Good ctx p n r) :
+    GoodNC ctx (normN3 p n r) := by
+  obtain ⟨cs, hd, he, hr⟩ := h
+  unfold normN3 GoodNC
+  cases hb : Nat.ble n p with
+  | false =>
+    dsimp only; rw [if_pos rfl]
+    have hlt : p < n := by
+      have : ¬ (n ≤ p) := fun hle => by rw [Nat.ble_eq.mpr hle] at hb; cases hb
+      omega
+    exact ⟨cs, hd, by rw [he, nat_sub_eq]; omega, hr⟩
+  | true =>
+    dsimp only; rw [if_neg Bool.false_ne_true]
+    have hle : n ≤ p := Nat.ble_eq.mp hb
+    exact ⟨cs, hd, by rw [he, nat_sub_eq]; omega, hr⟩
+
+private theorem good_add_nc {ctx : Context} {p n r : Nat} {nc : NCode}
+    (w : Nat) (h1 : Good ctx p n r) (h2 : GoodNC ctx nc) :
+    (nc.neg = false → Good ctx (Nat.add p (Nat.mul w nc.mag)) n (Nat.add r (Nat.mul w nc.rad))) ∧
+    (nc.neg = true → Good ctx p (Nat.add n (Nat.mul w nc.mag)) (Nat.add r (Nat.mul w nc.rad))) := by
+  obtain ⟨c1, hd1, he1, hr1⟩ := h1
+  have step : ∀ {p2 n2 r2 : Nat}, Good ctx p2 n2 r2 →
+      Good ctx (Nat.add p (Nat.mul w p2)) (Nat.add n (Nat.mul w n2)) (Nat.add r (Nat.mul w r2)) := by
+    rintro p2 n2 r2 ⟨c2, hd2, he2, hr2⟩
+    refine ⟨addL c1 (scaleL w c2), ?_, ?_, ?_⟩
+    · rw [dotI_addL, dotI_scaleL]
+      have hw : (0 : Int) ≤ w := Int.natCast_nonneg w
+      nlinarith
+    · simp only [nat_add_eq, nat_mul_eq]
+      rw [evalB_addL, evalB_scaleL, he1, he2]; push_cast; ring
+    · have ha := sumAbs_addL c1 (scaleL w c2)
+      have hs := sumAbs_scaleL (w : Int) c2
+      simp only [Int.natAbs_natCast] at hs
+      have hm := Nat.mul_le_mul_left w hr2
+      simp only [nat_add_eq, nat_mul_eq]; omega
+  constructor
+  · intro hf
+    unfold GoodNC at h2; rw [hf, if_neg Bool.false_ne_true] at h2
+    have := step h2; simpa [nat_add_eq, nat_mul_eq] using this
+  · intro ht
+    unfold GoodNC at h2; rw [ht, if_pos rfl] at h2
+    have := step h2; simpa [nat_add_eq, nat_mul_eq] using this
+
+private theorem encFormula32_sound {ctx : Context} : ∀ {f : Formula}, seen ctx f → seenEnc ctx (encFormula32 f)
+  | .le a b, h => by
+    change a.denote ctx ≤ b.denote ctx at h
+    obtain ⟨ha1, ha2⟩ := encExpr32_spec a
+    obtain ⟨hb1, hb2⟩ := encExpr32_spec b
+    change GoodNC ctx (@N3.casesOn (fun _ => NCode) (encExpr32 a) fun ap an ar =>
+      @N3.casesOn (fun _ => NCode) (encExpr32 b) fun bp bn br =>
+        normN3 (Nat.add ap bn) (Nat.add an bp) (Nat.add ar br))
+    cases h1 : encExpr32 a with | mk ap an ar =>
+    cases h2 : encExpr32 b with | mk bp bn br =>
+    rw [h1] at ha1 ha2; rw [h2] at hb1 hb2; dsimp only at ha1 ha2 hb1 hb2 ⊢
+    apply good_normN3
+    refine ⟨addL (exprL a) (scaleL (-1) (exprL b)), ?_, ?_, ?_⟩
+    · rw [dotI_addL, dotI_scaleL, dotI_exprL, dotI_exprL]; omega
+    · rw [evalB_addL, evalB_scaleL, ha1, hb1]; simp only [nat_add_eq]; push_cast; ring
+    · have s1 := sumAbs_scaleL (-1) (exprL b)
+      have s2 := sumAbs_addL (exprL a) (scaleL (-1) (exprL b))
+      simp only [Int.natAbs_neg, Int.natAbs_one, one_mul] at s1
+      simp only [nat_add_eq]; omega
+  | .lt a b, h => by
+    change a.denote ctx < b.denote ctx at h
+    obtain ⟨ha1, ha2⟩ := encExpr32_spec a
+    obtain ⟨hb1, hb2⟩ := encExpr32_spec b
+    change GoodNC ctx (@N3.casesOn (fun _ => NCode) (encExpr32 a) fun ap an ar =>
+      @N3.casesOn (fun _ => NCode) (encExpr32 b) fun bp bn br =>
+        normN3 (Nat.succ (Nat.add ap bn)) (Nat.add an bp) (Nat.succ (Nat.add ar br)))
+    cases h1 : encExpr32 a with | mk ap an ar =>
+    cases h2 : encExpr32 b with | mk bp bn br =>
+    rw [h1] at ha1 ha2; rw [h2] at hb1 hb2; dsimp only at ha1 ha2 hb1 hb2 ⊢
+    apply good_normN3
+    refine ⟨addL (addL (exprL a) [1]) (scaleL (-1) (exprL b)), ?_, ?_, ?_⟩
+    · rw [dotI_addL, dotI_addL, dotI_scaleL, dotI_exprL, dotI_exprL]
+      simp only [dotI, dotV, add_zero]; omega
+    · rw [evalB_addL, evalB_addL, evalB_scaleL, ha1, hb1]
+      simp only [evalB, mul_zero, add_zero, nat_add_eq, Nat.succ_eq_add_one]; push_cast; ring
+    · have s1 := sumAbs_scaleL (-1) (exprL b)
+      have s2 := sumAbs_addL (exprL a) [1]
+      have s3 := sumAbs_addL (addL (exprL a) [1]) (scaleL (-1) (exprL b))
+      simp only [Int.natAbs_neg, Int.natAbs_one, one_mul, sumAbs] at s1 s2
+      simp only [nat_add_eq, Nat.succ_eq_add_one]; omega
+  | .alt _ _, h => h.imp encFormula32_sound encFormula32_sound
+  | .both _ _, h => ⟨encFormula32_sound h.1, encFormula32_sound h.2⟩
+
+theorem encTree32_present {ctx : Context} : ∀ {t : RArray Formula}, present ctx t → presentEnc ctx (encTree32 t)
+  | .leaf _, h => encFormula32_sound h
+  | .branch _ _ _, h => ⟨encTree32_present h.1, encTree32_present h.2⟩
+
+private theorem rget_present {ctx : Context} : ∀ {t : RArray EncF}, presentEnc ctx t → ∀ i, seenEnc ctx (rget t i)
+  | .leaf _, h, _ => h
+  | .branch mid _ _, h, i => by
+    change seenEnc ctx (@Bool.casesOn (fun _ => EncF) (Nat.blt i mid) (rget _ i) (rget _ i))
+    cases Nat.blt i mid
+    · exact rget_present h.2 i
+    · exact rget_present h.1 i
+
+private theorem rset_present {ctx : Context} : ∀ {t : RArray EncF}, presentEnc ctx t → ∀ i {v},
+    seenEnc ctx v → presentEnc ctx (rset t i v)
+  | .leaf _, _, _, _, hv => hv
+  | .branch mid _ _, h, i, v, hv => by
+    change presentEnc ctx (@Bool.casesOn (fun _ => RArray EncF) (Nat.blt i mid)
+      (.branch mid _ (rset _ i v)) (.branch mid (rset _ i v) _))
+    cases Nat.blt i mid
+    · exact ⟨h.1, rset_present h.2 i hv⟩
+    · exact ⟨rset_present h.1 i hv, h.2⟩
+
+theorem pickEnc_sound {ctx : Context} : ∀ {ef : EncF}, seenEnc ctx ef →
+    seenEnc ctx (pickEnc false ef) ∨ seenEnc ctx (pickEnc true ef)
+  | .atom _, h => Or.inl h
+  | .alt _ _, h => h
+  | .both _ _, h => Or.inl h
+
+theorem stepEnc_sound {ctx : Context} {t : RArray EncF} (h : presentEnc ctx t) (i : Nat) :
+    presentEnc ctx (stepEnc false i t) ∨ presentEnc ctx (stepEnc true i t) :=
+  (pickEnc_sound (rget_present h i)).imp (rset_present h i) (rset_present h i)
+
+theorem bkE {ctx : Context} {t : RArray EncF} (i : Nat)
+    (l : presentEnc ctx (stepEnc false i t) → False)
+    (r : presentEnc ctx (stepEnc true i t) → False)
+    (h : presentEnc ctx t) : False :=
+  (stepEnc_sound h i).elim l r
+
+private theorem projEnc_sound {ctx : Context} : ∀ {ef : EncF}, seenEnc ctx ef → GoodNC ctx (projEnc ef)
+  | .atom _, h => h
+  | .alt _ _, _ => by unfold projEnc GoodNC; exact good_zero ctx
+  | .both l _, h => by
+    cases l with
+    | atom _ => exact h.1
+    | alt _ _ => unfold projEnc GoodNC; exact good_zero ctx
+    | both _ _ => unfold projEnc GoodNC; exact good_zero ctx
+
+private theorem overNat32_false {ctx : Context} {p n r : Nat}
+    (hg : Good ctx p n r) (ho : overNat32 p n r = true) : False := by
+  obtain ⟨cs, hd, hev, hr⟩ := hg
+  simp only [overNat32, Bool.and_eq_true, Nat.ble_eq, nat_add_eq, M32] at ho
+  cases cs with
+  | nil => simp only [evalB] at hev; omega
+  | cons c0 tail =>
+    simp only [dotI] at hd
+    simp only [evalB] at hev
+    simp only [sumAbs] at hr
+    have hB : (B32 : Int) = 4294967296 := rfl
+    have hBpos : (0 : Int) < (B32 : Int) := by rw [hB]; omega
+    have htail_zero : evalB (B32 : Int) tail = 0 := by
+      by_contra hne
+      have habs : 1 ≤ |evalB (B32 : Int) tail| := Int.one_le_abs hne
+      have hmul : (B32 : Int) ≤ |(B32 : Int) * evalB (B32 : Int) tail| := by
+        rw [abs_mul, abs_of_pos hBpos]
+        exact le_mul_of_one_le_right (le_of_lt hBpos) habs
+      have hc0 : |c0| = (c0.natAbs : Int) := Int.abs_eq_natAbs c0
+      have hdiff : (B32 : Int) * evalB (B32 : Int) tail = (p : Int) - n - c0 := by omega
+      rw [hdiff] at hmul
+      have htri : |(p : Int) - n - c0| ≤ |(p : Int) - n| + |c0| := abs_sub ((p : Int) - n) c0
+      have hpn : |(p : Int) - n| = (p : Int) - n := abs_of_nonneg (by omega)
+      rw [hpn, hc0] at htri
+      omega
+    have hrad_lt : (sumAbs tail : Int) < (B32 : Int) := by omega
+    have hdot0 := evalB_zero_of_lt (B32 : Int) hBpos tail hrad_lt htail_zero ctx 0
+    rw [htail_zero, mul_zero, add_zero] at hev
+    rw [hdot0, add_zero] at hd
+    omega
+
+private theorem execSym_succ (cur : RArray EncF) (gRule gTerm nRules fuel sid p neg r : Nat)
+    (cont : Nat → Nat → Nat → Bool) :
+    execSym cur gRule gTerm nRules (fuel + 1) sid p neg r cont =
+    @Bool.casesOn (fun _ => Bool) (Nat.blt sid nRules)
+      (let tv := Nat.land (Nat.shiftRight gTerm (Nat.mul (Nat.sub sid nRules) 21)) 2097151
+       let idx := Nat.land tv 511
+       let v := Nat.land (Nat.shiftRight tv 9) 63
+       let rSign := Nat.land (Nat.shiftRight tv 15) 1
+       let rmg := Nat.shiftRight tv 16
+       @NCode.casesOn (fun _ => Bool) (projEnc (rget cur idx)) fun vn vm vr =>
+         let a := peelFast32 p neg v rSign rmg vn vm
+         @Bool.casesOn (fun _ => Bool) vn
+           (fc3 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)) cont)
+           (fc3 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)) cont))
+      (let pr := Nat.land (Nat.shiftRight gRule (Nat.mul sid 24)) 16777215
+       execSym cur gRule gTerm nRules fuel (Nat.land pr 4095) p neg r fun p1 n1 r1 =>
+       execSym cur gRule gTerm nRules fuel (Nat.shiftRight pr 12) p1 n1 r1 cont) := rfl
+
+private theorem execSym_false {ctx : Context} {cur : RArray EncF} (hcur : presentEnc ctx cur)
+    (gRule gTerm nRules : Nat) (fuel : Nat) :
+    ∀ sid p neg r cont,
+    Good ctx p neg r →
+    (∀ p' n' r', Good ctx p' n' r' → cont p' n' r' = false) →
+    execSym cur gRule gTerm nRules fuel sid p neg r cont = false := by
+  induction fuel with
+  | zero => intro _ _ _ _ _ _ _; rfl
+  | succ fuel ih =>
+    intro sid p neg r cont hg hcont
+    rw [execSym_succ]
+    cases Nat.blt sid nRules <;> dsimp only
+    · set tv := Nat.land (Nat.shiftRight gTerm (Nat.mul (Nat.sub sid nRules) 21)) 2097151
+      set idx := Nat.land tv 511
+      have hnc : GoodNC ctx (projEnc (rget cur idx)) := projEnc_sound (rget_present hcur idx)
+      cases hpr : projEnc (rget cur idx) with
+      | mk vn vm vr =>
+        rw [hpr] at hnc; dsimp only
+        have hcomb := good_add_nc (peelFast32 p neg (Nat.land (Nat.shiftRight tv 9) 63) (Nat.land (Nat.shiftRight tv 15) 1) (Nat.shiftRight tv 16) vn vm) hg hnc
+        cases vn <;> dsimp only <;> rw [fc3_eq]
+        · exact hcont _ _ _ (hcomb.1 rfl)
+        · exact hcont _ _ _ (hcomb.2 rfl)
+    · exact ih _ p neg r _ hg fun p1 n1 r1 hg1 => ih _ p1 n1 r1 cont hg1 hcont
+
+private theorem execSym_cont_false (cur : RArray EncF) (gRule gTerm nRules : Nat) (fuel : Nat) :
+    ∀ sid p neg r cont,
+    (∀ p' n' r', cont p' n' r' = false) →
+    execSym cur gRule gTerm nRules fuel sid p neg r cont = false := by
+  induction fuel with
+  | zero => intro _ _ _ _ _ _; rfl
+  | succ fuel ih =>
+    intro sid p neg r cont hcont
+    rw [execSym_succ]
+    cases Nat.blt sid nRules <;> dsimp only
+    · cases projEnc (rget cur _) with
+      | mk vn vm vr =>
+        dsimp only; cases vn <;> dsimp only <;> rw [fc3_eq] <;> exact hcont _ _ _
+    · exact ih _ p neg r _ fun p1 n1 r1 => ih _ p1 n1 r1 cont hcont
+
+private theorem readSym_false (u : Nat) (k : Nat → Nat → Bool)
+    (h : ∀ s u', k s u' = false) : readSym u k = false := by
+  unfold readSym
+  cases Nat.beq (Nat.land u 1) 0 <;> dsimp only
+  · cases Nat.beq (Nat.land u 2) 0 <;> exact h _ _
+  · exact h _ _
+
+private theorem readW_false (u : Nat) (k : Nat → Nat → Bool)
+    (h : ∀ w u', k w u' = false) : readW u k = false := by
+  unfold readW
+  cases Nat.beq (Nat.land u 1) 0 <;> dsimp only
+  · cases Nat.beq (Nat.land u 2) 0 <;> exact h _ _
+  · exact h _ _
+
+private theorem runSyms_succ (cur : RArray EncF) (gRule gTerm nRules np p neg r u : Nat)
+    (cont : Nat → Bool) :
+    runSyms cur gRule gTerm nRules (np + 1) p neg r u cont =
+    readSym u (fun sid u' =>
+      execSym cur gRule gTerm nRules 32 sid p neg r fun p' n' r' =>
+      runSyms cur gRule gTerm nRules np p' n' r' u' cont) := rfl
+
+private theorem runSyms_false {ctx : Context} {cur : RArray EncF} (hcur : presentEnc ctx cur)
+    (gRule gTerm nRules : Nat) (np : Nat) :
+    ∀ p neg r u cont, Good ctx p neg r →
+    runSyms cur gRule gTerm nRules np p neg r u cont = false := by
+  induction np with
+  | zero =>
+    intro p neg r u cont hg
+    change (overNat32 p neg r && cont u) = false
+    cases ho : overNat32 p neg r
+    · rfl
+    · exact False.elim (overNat32_false hg ho)
+  | succ np ih =>
+    intro p neg r u cont hg
+    rw [runSyms_succ]
+    apply readSym_false; intro sid u'
+    exact execSym_false hcur gRule gTerm nRules 32 sid p neg r _ hg fun p' n' r' hg' => ih p' n' r' u' cont hg'
+
+private theorem runSyms_cont_false (cur : RArray EncF) (gRule gTerm nRules : Nat) (np : Nat) :
+    ∀ p neg r u cont, (∀ u', cont u' = false) →
+    runSyms cur gRule gTerm nRules np p neg r u cont = false := by
+  induction np with
+  | zero =>
+    intro p neg r u cont hc
+    change (overNat32 p neg r && cont u) = false
+    rw [hc]; cases overNat32 p neg r <;> rfl
+  | succ np ih =>
+    intro p neg r u cont hc
+    rw [runSyms_succ]
+    apply readSym_false; intro sid u'
+    exact execSym_cont_false cur gRule gTerm nRules 32 sid p neg r _ fun p' n' r' => ih p' n' r' u' cont hc
+
+private theorem runSeeds_succ (cur : RArray EncF) (gRule gTerm nRules np ns p neg r u : Nat)
+    (cont : Nat → Bool) :
+    runSeeds cur gRule gTerm nRules np (ns + 1) p neg r u cont =
+    readW (Nat.shiftRight u 9) (fun w u' =>
+      @NCode.casesOn (fun _ => Bool) (projEnc (rget cur (Nat.land u 511))) fun vn vm vr =>
+        @Bool.casesOn (fun _ => Bool) vn
+          (fc3 (Nat.add p (Nat.mul w vm)) neg (Nat.add r (Nat.mul w vr)) fun p' n' r' =>
+            runSeeds cur gRule gTerm nRules np ns p' n' r' u' cont)
+          (fc3 p (Nat.add neg (Nat.mul w vm)) (Nat.add r (Nat.mul w vr)) fun p' n' r' =>
+            runSeeds cur gRule gTerm nRules np ns p' n' r' u' cont)) := rfl
+
+private theorem runSeeds_false {ctx : Context} {cur : RArray EncF} (hcur : presentEnc ctx cur)
+    (gRule gTerm nRules np : Nat) (ns : Nat) :
+    ∀ p neg r u cont, Good ctx p neg r →
+    runSeeds cur gRule gTerm nRules np ns p neg r u cont = false := by
+  induction ns with
+  | zero => intro p neg r u cont hg; exact runSyms_false hcur gRule gTerm nRules np p neg r u cont hg
+  | succ ns ih =>
+    intro p neg r u cont hg
+    rw [runSeeds_succ]
+    apply readW_false; intro w u'
+    have hnc := projEnc_sound (rget_present hcur (Nat.land u 511))
+    cases hpr : projEnc (rget cur (Nat.land u 511)) with
+    | mk vn vm vr =>
+      rw [hpr] at hnc; dsimp only
+      have hcomb := good_add_nc w hg hnc
+      cases vn <;> dsimp only <;> rw [fc3_eq]
+      · exact ih _ _ _ _ _ (hcomb.1 rfl)
+      · exact ih _ _ _ _ _ (hcomb.2 rfl)
+
+private theorem runSeeds_cont_false (cur : RArray EncF) (gRule gTerm nRules np : Nat) (ns : Nat) :
+    ∀ p neg r u cont, (∀ u', cont u' = false) →
+    runSeeds cur gRule gTerm nRules np ns p neg r u cont = false := by
+  induction ns with
+  | zero => intro p neg r u cont hc; exact runSyms_cont_false cur gRule gTerm nRules np p neg r u cont hc
+  | succ ns ih =>
+    intro p neg r u cont hc
+    rw [runSeeds_succ]
+    apply readW_false; intro w u'
+    cases projEnc (rget cur _) with
+    | mk vn vm vr =>
+      dsimp only
+      cases vn <;> dsimp only <;> rw [fc3_eq] <;> exact ih _ _ _ _ _ hc
+
+private theorem evalTree_succ (gRule gTerm nRules : Nat) (zLD : RArray Nat)
+    (depth : Nat) (cur : RArray EncF) (u : Nat) (cont : Nat → Bool) :
+    evalTree gRule gTerm nRules zLD (depth + 1) cur u cont =
+    (let tag := Nat.land u 3
+     let u1 := Nat.shiftRight u 2
+     @Bool.casesOn (fun _ => Bool) (Nat.beq tag 0)
+       (@Bool.casesOn (fun _ => Bool) (Nat.beq tag 1)
+         (evalLeaf cur gRule gTerm nRules u1 cont)
+         (evalTree gRule gTerm nRules zLD depth cur (rget zLD (Nat.land u1 4095)) (fun _ => cont (Nat.shiftRight u1 12))))
+       (let idx := Nat.land u1 511
+        evalTree gRule gTerm nRules zLD depth (stepEnc false idx cur) (Nat.shiftRight u1 9)
+          (fun uR => evalTree gRule gTerm nRules zLD depth (stepEnc true idx cur) uR cont))) := rfl
+
+private theorem evalTree_cont_false (gRule gTerm nRules : Nat) (zLD : RArray Nat) (depth : Nat) :
+    ∀ cur u cont, (∀ u', cont u' = false) →
+    evalTree gRule gTerm nRules zLD depth cur u cont = false := by
+  induction depth with
+  | zero => intro _ _ _ _; rfl
+  | succ depth ih =>
+    intro cur u cont hc
+    rw [evalTree_succ]; dsimp only
+    cases Nat.beq (Nat.land u 3) 0 <;> dsimp only
+    · cases Nat.beq (Nat.land u 3) 1 <;> dsimp only
+      · unfold evalLeaf
+        exact runSeeds_cont_false cur gRule gTerm nRules _ _ 0 0 0 _ cont hc
+      · exact ih cur _ _ fun _ => hc _
+    · exact ih _ _ _ fun _ => ih _ _ _ hc
+
+private theorem evalTree_false {ctx : Context} (gRule gTerm nRules : Nat) (zLD : RArray Nat) (depth : Nat) :
+    ∀ cur u cont, presentEnc ctx cur →
+    evalTree gRule gTerm nRules zLD depth cur u cont = false := by
+  induction depth with
+  | zero => intro _ _ _ _; rfl
+  | succ depth ih =>
+    intro cur u cont hcur
+    rw [evalTree_succ]; dsimp only
+    cases Nat.beq (Nat.land u 3) 0 <;> dsimp only
+    · cases Nat.beq (Nat.land u 3) 1 <;> dsimp only
+      · unfold evalLeaf
+        exact runSeeds_false hcur gRule gTerm nRules _ _ 0 0 0 _ cont (good_zero ctx)
+      · exact ih cur _ _ hcur
+    · cases stepEnc_sound hcur (Nat.land (Nat.shiftRight u 2) 511) with
+      | inl hL => exact ih _ _ _ hL
+      | inr hR => exact evalTree_cont_false gRule gTerm nRules zLD depth _ _ _ fun _ => ih _ _ _ hR
+
+theorem streamFalse (gRule gTerm nRules : Nat) (zLD : RArray Nat)
+    {c : Context} {cur : RArray EncF} (u : Nat)
+    (h : presentEnc c cur) (ok : validStream gRule gTerm nRules zLD cur u = true) : False := by
+  have hf : validStream gRule gTerm nRules zLD cur u = false :=
+    evalTree_false gRule gTerm nRules zLD 256 cur u _ h
+  rw [hf] at ok
+  exact Bool.false_ne_true ok
+
+theorem rtreeFalse (gRule gTerm nRules : Nat) (zLD : RArray Nat)
+    {c : Context} {cur : RArray EncF} (p : RTree)
+    (h : presentEnc c cur) (ok : validRTree gRule gTerm nRules zLD p cur = true) : False := by
+  induction p generalizing cur with
+  | c u => exact streamFalse gRule gTerm nRules zLD u h ok
+  | d i l r ihl ihr =>
+    change (validRTree gRule gTerm nRules zLD l (stepEnc false i cur) &&
+            validRTree gRule gTerm nRules zLD r (stepEnc true i cur)) = true at ok
+    rw [Bool.and_eq_true] at ok
+    exact (stepEnc_sound h i).elim (fun hL => ihl hL ok.1) (fun hR => ihr hR ok.2)
+
+def tautAlt32 (f : Formula) : Bool :=
+  match f with
+  | .alt (.le a b) (.le c d) =>
+    let ea := encExpr32 a; let eb := encExpr32 b
+    let ec := encExpr32 c; let ed := encExpr32 d
+    overNat32
+      (Nat.add (Nat.add (Nat.add eb.p ea.n) (Nat.add ed.p ec.n)) 2)
+      (Nat.add (Nat.add eb.n ea.p) (Nat.add ed.n ec.p))
+      (Nat.add (Nat.add (Nat.add ea.r eb.r) (Nat.add ec.r ed.r)) 2)
+  | _ => false
+
+theorem tautAlt32_sound {ctx : Context} {f : Formula} (ok : tautAlt32 f = true) : seen ctx f := by
+  cases f with
+  | le _ _ | lt _ _ | both _ _ => cases ok
+  | alt f1 f2 =>
+    cases f1 with
+    | lt _ _ | alt _ _ | both _ _ => cases ok
+    | le a b =>
+      cases f2 with
+      | lt _ _ | alt _ _ | both _ _ => cases ok
+      | le c d =>
+        change a.denote ctx ≤ b.denote ctx ∨ c.denote ctx ≤ d.denote ctx
+        by_contra hnot
+        have hba : b.denote ctx + 1 ≤ a.denote ctx := by omega
+        have hdc : d.denote ctx + 1 ≤ c.denote ctx := by omega
+        obtain ⟨ha1, ha2⟩ := encExpr32_spec a
+        obtain ⟨hb1, hb2⟩ := encExpr32_spec b
+        obtain ⟨hc1, hc2⟩ := encExpr32_spec c
+        obtain ⟨hd1, hd2⟩ := encExpr32_spec d
+        have hg : Good ctx
+            (Nat.add (Nat.add (Nat.add (encExpr32 b).p (encExpr32 a).n) (Nat.add (encExpr32 d).p (encExpr32 c).n)) 2)
+            (Nat.add (Nat.add (encExpr32 b).n (encExpr32 a).p) (Nat.add (encExpr32 d).n (encExpr32 c).p))
+            (Nat.add (Nat.add (Nat.add (encExpr32 a).r (encExpr32 b).r) (Nat.add (encExpr32 c).r (encExpr32 d).r)) 2) := by
+          refine ⟨addL (addL (addL (exprL b) (scaleL (-1) (exprL a))) (addL (exprL d) (scaleL (-1) (exprL c)))) [2], ?_, ?_, ?_⟩
+          · rw [dotI_addL, dotI_addL, dotI_addL, dotI_addL, dotI_scaleL, dotI_scaleL,
+                dotI_exprL, dotI_exprL, dotI_exprL, dotI_exprL]
+            simp only [dotI, dotV, add_zero]; omega
+          · rw [evalB_addL, evalB_addL, evalB_addL, evalB_addL, evalB_scaleL, evalB_scaleL,
+                ha1, hb1, hc1, hd1]
+            simp only [evalB, mul_zero, add_zero, nat_add_eq]; push_cast; ring
+          · have s1 := sumAbs_scaleL (-1) (exprL a)
+            have s2 := sumAbs_scaleL (-1) (exprL c)
+            have s3 := sumAbs_addL (exprL b) (scaleL (-1) (exprL a))
+            have s4 := sumAbs_addL (exprL d) (scaleL (-1) (exprL c))
+            have s5 := sumAbs_addL (addL (exprL b) (scaleL (-1) (exprL a))) (addL (exprL d) (scaleL (-1) (exprL c)))
+            have s6 := sumAbs_addL (addL (addL (exprL b) (scaleL (-1) (exprL a))) (addL (exprL d) (scaleL (-1) (exprL c)))) [2]
+            simp only [Int.natAbs_neg, Int.natAbs_one, one_mul, sumAbs] at s1 s2 s6
+            simp only [nat_add_eq]; omega
+        exact overNat32_false hg ok
+
+theorem uciRePair (gRule gTerm nRules : Nat) (zLD : RArray Nat)
+    (c : Context) (t : RArray Formula) (p : RTree)
+    (h : present c t) (ok : validRTree gRule gTerm nRules zLD p (encTree32 t) = true) : False :=
+  rtreeFalse gRule gTerm nRules zLD p (encTree32_present h) ok
+
+end Sound
+end
+
+namespace L
+theorem _Z0 {v0 v1 v2 v3:ℤ}:(0≤((min (if (((v0+(min (((v0+(3*(1-0)))+1)/2) (((((v1+1)/2)+1)-0)+1)))-1)≤0) then 0 else ((v0+(min (((v0+(3*(1-0)))+1)/2) (((((v1+1)/2)+1)-0)+1)))-1)) ((1+v2)+(2*v3))))+(-1)*((if (((v0+(min (((v0+(3*(1-0)))+1)/2) (((((v1+1)/2)+1)-0)+1)))-1)≤0) then 0 else ((v0+(min (((v0+(3*(1-0)))+1)/2) (((((v1+1)/2)+1)-0)+1)))-1)))∨0≤ -1+(-1)*v2+(-2)*v3+((min (if (((v0+(min (((v0+(3*(1-0)))+1)/2) (((((v1+1)/2)+1)-0)+1)))-1)≤0) then 0 else ((v0+(min (((v0+(3*(1-0)))+1)/2) (((((v1+1)/2)+1)-0)+1)))-1)) ((1+v2)+(2*v3))))):=by omega
+theorem _Z1 {v0 v1 v2 v3:ℤ}:(0≤((min (if (((v0+(min (((v0+(3*(1-1)))+1)/2) (((((v1+1)/2)+1)-1)+1)))-1)≤0) then 0 else ((v0+(min (((v0+(3*(1-1)))+1)/2) (((((v1+1)/2)+1)-1)+1)))-1)) ((1+v2)+(2*v3))))+(-1)*((if (((v0+(min (((v0+(3*(1-1)))+1)/2) (((((v1+1)/2)+1)-1)+1)))-1)≤0) then 0 else ((v0+(min (((v0+(3*(1-1)))+1)/2) (((((v1+1)/2)+1)-1)+1)))-1)))∨0≤ -1+(-1)*v2+(-2)*v3+((min (if (((v0+(min (((v0+(3*(1-1)))+1)/2) (((((v1+1)/2)+1)-1)+1)))-1)≤0) then 0 else ((v0+(min (((v0+(3*(1-1)))+1)/2) (((((v1+1)/2)+1)-1)+1)))-1)) ((1+v2)+(2*v3))))):=by omega
+theorem _Z2 {v0:ℤ}:0≤1+(-1)*v0+2*(((v0)/2)):=by omega
+theorem _Z3 {v0:ℤ}:0≤(-1)*v0+2*(((1+v0)/2)):=by omega
+theorem _Z4 {v0 v1 v2:ℤ}:0≤1+((if (((v0-((v1+1)/2))-v2)≤0) then 0 else ((v0-((v1+1)/2))-v2)))+(-2)*((((if (((v0-((v1+1)/2))-v2)≤0) then 0 else ((v0-((v1+1)/2))-v2))+1)/2)):=by omega
+theorem _Z5 {v0:ℤ}:0≤2*((v0+1)/2)+(-1)*v0:=by omega
+theorem _Z6 {v0:ℤ}:0≤v0+(-2)*(((v0)/2)):=by omega
+theorem _Z7 {v0 v1:ℤ}:(0≤1+(-1)*v0+(-1)*((min (((v0+(3*(1-0)))+1)/2) (((((v1+1)/2)+1)-0)+1)))∨0≤1+(-1)*v0+((if (((v0+(min (((v0+(3*(1-0)))+1)/2) (((((v1+1)/2)+1)-0)+1)))-1)≤0) then 0 else ((v0+(min (((v0+(3*(1-0)))+1)/2) (((((v1+1)/2)+1)-0)+1)))-1)))+(-1)*((min (((v0+(3*(1-0)))+1)/2) (((((v1+1)/2)+1)-0)+1)))):=by omega
+theorem _Z8 {v0 v1:ℤ}:(0≤1+(-1)*v0+(-1)*((min (((v0+(3*(1-1)))+1)/2) (((((v1+1)/2)+1)-1)+1)))∨0≤1+(-1)*v0+((if (((v0+(min (((v0+(3*(1-1)))+1)/2) (((((v1+1)/2)+1)-1)+1)))-1)≤0) then 0 else ((v0+(min (((v0+(3*(1-1)))+1)/2) (((((v1+1)/2)+1)-1)+1)))-1)))+(-1)*((min (((v0+(3*(1-1)))+1)/2) (((((v1+1)/2)+1)-1)+1)))):=by omega
+theorem _Z9 {v0 v1 v2:ℤ}:(0≤ -1+(-1)*v0+v1+(-1)*(((v2+1)/2))∨0≤(-1)*((if (((v1-((v2+1)/2))-v0)≤0) then 0 else ((v1-((v2+1)/2))-v0)))):=by omega
+theorem _Z10 {v0 v1 v2:ℤ}:(0≤v0+(-1)*v1+(((v2+1)/2))∨0≤(-1)*v0+v1+(-1)*(((v2+1)/2))+(-1)*((if (((v1-((v2+1)/2))-v0)≤0) then 0 else ((v1-((v2+1)/2))-v0)))):=by omega
+theorem _Z11 {v0 v1 v2:ℤ}:0≤1+((if ((((v0-((v1+1)/2))-v2)-0)≤0) then 0 else (((v0-((v1+1)/2))-v2)-0)))+(-2)*((((if ((((v0-((v1+1)/2))-v2)-0)≤0) then 0 else (((v0-((v1+1)/2))-v2)-0))+1)/2)):=by omega
+theorem _Z12 {v0 v1 v2 v3:ℤ}:(0≤((min (if (((v0+(min (((v0+(3*(0-0)))+1)/2) (((((v1+1)/2)+0)-0)+0)))-1)≤0) then 0 else ((v0+(min (((v0+(3*(0-0)))+1)/2) (((((v1+1)/2)+0)-0)+0)))-1)) ((0+v2)+(2*v3))))+(-1)*((if (((v0+(min (((v0+(3*(0-0)))+1)/2) (((((v1+1)/2)+0)-0)+0)))-1)≤0) then 0 else ((v0+(min (((v0+(3*(0-0)))+1)/2) (((((v1+1)/2)+0)-0)+0)))-1)))∨0≤(-1)*v2+(-2)*v3+((min (if (((v0+(min (((v0+(3*(0-0)))+1)/2) (((((v1+1)/2)+0)-0)+0)))-1)≤0) then 0 else ((v0+(min (((v0+(3*(0-0)))+1)/2) (((((v1+1)/2)+0)-0)+0)))-1)) ((0+v2)+(2*v3))))):=by omega
+theorem _Z13 {v0 v1 v2:ℤ}:(0≤3+v0+(-1)*((max (v0+(3*1)) (max (((4*v1)+(4*1))-1) ((((2*v1)+v0)+(2*1))-v2))))∨0≤(-1)*((max (v0+(3*1)) (max (((4*v1)+(4*1))-1) ((((2*v1)+v0)+(2*1))-v2))))+((max (((4*v1)+(4*1))-1) ((((2*v1)+v0)+(2*1))-v2)))):=by omega
+theorem _Z14 {v0 v1 v2:ℤ}:(0≤v0+(-1)*((max (v0+(3*0)) (max (((4*v1)+(4*0))-1) ((((2*v1)+v0)+(2*0))-v2))))∨0≤(-1)*((max (v0+(3*0)) (max (((4*v1)+(4*0))-1) ((((2*v1)+v0)+(2*0))-v2))))+((max (((4*v1)+(4*0))-1) ((((2*v1)+v0)+(2*0))-v2)))):=by omega
+theorem _Z15 {v0 v1:ℤ}:0≤v0+(-1)*v1+(-2)*(((v0-v1)/2)):=by omega
+theorem _Z16 {v0 v1 v2:ℤ}:(0≤(-1)*((max (0) (v0-(((1+v1)/2))-v2)))∨0≤(-1)*((max (0) (v0-(((1+v1)/2))-v2)))+v0+(-1)*(((1+v1)/2))+(-1)*v2):=by omega
+theorem _Z17 {v0 v1:ℤ}:(0≤ -1+(-1)*v0+2*v1∨0≤(-1)*((if (((2*v1)-v0)≤0) then 0 else ((2*v1)-v0)))):=by omega
+theorem _Z18 {v0 v1 v2:ℤ}:(0≤ -1+(-1)*v0+v1+(-1)*(((v2+1)/2))∨0≤(-1)*((if ((((v1-((v2+1)/2))-v0)-0)≤0) then 0 else (((v1-((v2+1)/2))-v0)-0)))):=by omega
+theorem _Z19 {v0 v1 v2:ℤ}:0≤1+((max (0) (v0-(((1+v1)/2))-v2)))+(-2)*(((1+((max (0) (v0-(((1+v1)/2))-v2))))/2)):=by omega
+theorem _Z20 {v0:ℤ}:(0≤ -1+(-1)*v0∨0≤(-1)*((if ((-v0)≤0) then 0 else (-v0)))):=by omega
+theorem _Z21 {v0 v1:ℤ}:(0≤v0+(-2)*v1∨0≤(-1)*v0+2*v1+(-1)*((if (((2*v1)-v0)≤0) then 0 else ((2*v1)-v0)))):=by omega
+theorem _Z22 {v0 v1 v2:ℤ}:(0≤v0+(-1)*v1+(((v2+1)/2))∨0≤(-1)*v0+v1+(-1)*(((v2+1)/2))+(-1)*((if ((((v1-((v2+1)/2))-v0)-0)≤0) then 0 else (((v1-((v2+1)/2))-v0)-0)))):=by omega
+theorem _Z23 {v0 v1:ℤ}:(0≤(-1)*((max (0) (2*v0-v1)))∨0≤(-1)*((max (0) (2*v0-v1)))+2*v0+(-1)*v1):=by omega
+theorem _Z24 {v0 v1:ℤ}:(0≤((min (((v0+(3*(1-0)))+1)/2) (((((v1+1)/2)+1)-0)+1)))+(-1)*((((v0+(3*(1-0)))+1)/2))∨0≤ -2+(-1)*(((v1+1)/2))+((min (((v0+(3*(1-0)))+1)/2) (((((v1+1)/2)+1)-0)+1)))):=by omega
+theorem _Z25 {v0 v1:ℤ}:(0≤((min (((v0+(3*(1-1)))+1)/2) (((((v1+1)/2)+1)-1)+1)))+(-1)*((((v0+(3*(1-1)))+1)/2))∨0≤ -1+(-1)*(((v1+1)/2))+((min (((v0+(3*(1-1)))+1)/2) (((((v1+1)/2)+1)-1)+1)))):=by omega
+theorem _Z26 {v0 v1 v2:ℤ}:(0≤3+4*v0+(-1)*((max (((4*v0)+(4*1))-1) ((((2*v0)+v1)+(2*1))-v2)))∨0≤2+v1+(-1)*v2+2*v0+(-1)*((max (((4*v0)+(4*1))-1) ((((2*v0)+v1)+(2*1))-v2)))):=by omega
+theorem _Z27 {v0 v1 v2:ℤ}:(0≤ -1+4*v0+(-1)*((max (((4*v0)+(4*0))-1) ((((2*v0)+v1)+(2*0))-v2)))∨0≤v1+(-1)*v2+2*v0+(-1)*((max (((4*v0)+(4*0))-1) ((((2*v0)+v1)+(2*0))-v2)))):=by omega
+theorem _Z28 {v0:ℤ}:0≤1+(-1)*v0+2*((v0/2)):=by omega
+theorem _Z29 {v0 v1:ℤ}:(0≤(-1)*(((v0+1)/2))+((min ((v0+1)/2) (v1-v0)))∨0≤(-1)*v1+v0+((min ((v0+1)/2) (v1-v0)))):=by omega
+theorem _Z30 {v0:ℤ}:(0≤v0∨0≤(-1)*((if ((-v0)≤0) then 0 else (-v0)))+(-1)*v0):=by omega
+theorem _Z31 {v0 v1 v2 v3:ℤ}:(0≤(-1)*((max (-v0-v1) (-v2-v3)))+(-1)*v0+(-1)*v1∨0≤(-1)*((max (-v0-v1) (-v2-v3)))+(-1)*v2+(-1)*v3):=by omega
+theorem _Z32 {v0:ℤ}:0≤(-1)*v0+2*(((v0+1)/2)):=by omega
+theorem _Z33 {v0 v1:ℤ}:0≤v0+(-1)*v1+(-8)*(((v0-v1)/8)):=by omega
+theorem _Z34 {v0 v1:ℤ}:(0≤1+(-1)*v0+(-1)*((min (((v0+(3*(0-0)))+1)/2) (((((v1+1)/2)+0)-0)+0)))∨0≤1+(-1)*v0+((if (((v0+(min (((v0+(3*(0-0)))+1)/2) (((((v1+1)/2)+0)-0)+0)))-1)≤0) then 0 else ((v0+(min (((v0+(3*(0-0)))+1)/2) (((((v1+1)/2)+0)-0)+0)))-1)))+(-1)*((min (((v0+(3*(0-0)))+1)/2) (((((v1+1)/2)+0)-0)+0)))):=by omega
+theorem _Z35 {v0 v1 v2:ℤ}:0≤1+((if ((((v0-((v1+1)/2))-v2)-1)≤0) then 0 else (((v0-((v1+1)/2))-v2)-1)))+(-2)*((((if ((((v0-((v1+1)/2))-v2)-1)≤0) then 0 else (((v0-((v1+1)/2))-v2)-1))+1)/2)):=by omega
+theorem _Z36 {v0 v1:ℤ}:0≤1+(-1)*v0+v1+2*(((v0-v1)/2)):=by omega
+theorem _Z37 {v0 v1 v2:ℤ}:(0≤v0+(-1)*((max (v0+(3*0)) (max (((4*v1)+(4*0))-0) ((((2*v1)+v0)+(2*0))-v2))))∨0≤(-1)*((max (v0+(3*0)) (max (((4*v1)+(4*0))-0) ((((2*v1)+v0)+(2*0))-v2))))+((max (((4*v1)+(4*0))-0) ((((2*v1)+v0)+(2*0))-v2)))):=by omega
+theorem _Z38 {v0 v1 v2:ℤ}:(0≤ -2+(-1)*v0+v1+(-1)*(((v2+1)/2))∨0≤(-1)*((if ((((v1-((v2+1)/2))-v0)-1)≤0) then 0 else (((v1-((v2+1)/2))-v0)-1)))):=by omega
+theorem _Z39 {v0:ℤ}:0≤v0+(-4)*(((v0)/4)):=by omega
+theorem _Z40 {v0:ℤ}:0≤v0+(-2)*((v0/2)):=by omega
+theorem _Z41 {v0 v1 v2:ℤ}:(0≤1+v0+(-1)*v1+(((v2+1)/2))∨0≤ -1+(-1)*v0+v1+(-1)*(((v2+1)/2))+(-1)*((if ((((v1-((v2+1)/2))-v0)-1)≤0) then 0 else (((v1-((v2+1)/2))-v0)-1)))):=by omega
+theorem _Z42 {v0 v1:ℤ}:0≤(-1)*v0+v1+4*((v0-v1)/4)+3:=by omega
+theorem _Z43 {v0 v1 v2:ℤ}:(0≤4*v0+(-1)*((max (((4*v0)+(4*0))-0) ((((2*v0)+v1)+(2*0))-v2)))∨0≤v1+(-1)*v2+2*v0+(-1)*((max (((4*v0)+(4*0))-0) ((((2*v0)+v1)+(2*0))-v2)))):=by omega
+theorem _Z44 {v0 v1:ℤ}:(0≤((min ((((1+v0)/2))) (v1-v0)))+(-1)*(((1+v0)/2))∨0≤((min ((((1+v0)/2))) (v1-v0)))+(-1)*v1+v0):=by omega
+theorem _Z45 {v0 v1:ℤ}:(0≤ -2+v0+((min (((v0+(3*(1-0)))+1)/2) (((((v1+1)/2)+1)-0)+1)))∨0≤(-1)*((if (((v0+(min (((v0+(3*(1-0)))+1)/2) (((((v1+1)/2)+1)-0)+1)))-1)≤0) then 0 else ((v0+(min (((v0+(3*(1-0)))+1)/2) (((((v1+1)/2)+1)-0)+1)))-1)))):=by omega
+theorem _Z46 {v0 v1:ℤ}:(0≤((min (((v0+(3*(0-0)))+1)/2) (((((v1+1)/2)+0)-0)+0)))+(-1)*((((v0+(3*(0-0)))+1)/2))∨0≤(-1)*(((v1+1)/2))+((min (((v0+(3*(0-0)))+1)/2) (((((v1+1)/2)+0)-0)+0)))):=by omega
+theorem _Z47 {v0:ℤ}:0≤(-1)*v0+2*((v0+3*((1:ℤ)-(1:ℤ))+1)/2):=by omega
+theorem _Z48 {v0:ℤ}:0≤(-1)*v0+-3+2*((v0+3*((1:ℤ)-(0:ℤ))+1)/2):=by omega
+theorem _Z49 {v0 v1 v2 v3:ℤ}:(0≤(-1)*v0+(-1)*v1+(-1)*((max ((-v0)-v1) ((-v2)-v3)))∨0≤(-1)*v2+(-1)*v3+(-1)*((max ((-v0)-v1) ((-v2)-v3)))):=by omega
+theorem _Z50 {v0 v1:ℤ}:0≤3+(-1)*v0+v1+4*(((v0-v1)/4)):=by omega
+theorem _Z51 {v0 v1:ℤ}:0≤v0+(-1)*v1+(-4)*(((v0-v1)/4)):=by omega
+theorem _Z52 {v0 v1 v2:ℤ}:(0≤ -1+(-1)*((max (4*v0+4*0-1) (2*v0+v1+2*0-v2)))+4*v0∨0≤(-1)*((max (4*v0+4*0-1) (2*v0+v1+2*0-v2)))+2*v0+v1+(-1)*v2):=by omega
+theorem _Z53 {v0 v1 v2:ℤ}:(0≤3+(-1)*((max (4*v0+4*1-1) (2*v0+v1+2*1-v2)))+4*v0∨0≤2+(-1)*((max (4*v0+4*1-1) (2*v0+v1+2*1-v2)))+2*v0+v1+(-1)*v2):=by omega
+theorem _Z54 {v0 v1:ℤ}:0≤1+(-1)*v0+(-1)*v1+2*(((v0+v1)/2)):=by omega
+theorem _Z55 {v0:ℤ}:0≤2*(v0/2)+(-1)*v0+1:=by omega
+theorem _Z56 {v0 v1 v2:ℤ}:(0≤(-1)*((max (v0+3*0) (((max (4*v1+4*0-1) (2*v1+v0+2*0-v2))))))+v0∨0≤(-1)*((max (v0+3*0) (((max (4*v1+4*0-1) (2*v1+v0+2*0-v2))))))+((max (4*v1+4*0-1) (2*v1+v0+2*0-v2)))):=by omega
+theorem _Z57 {v0 v1 v2:ℤ}:(0≤(-1)*((max (0) (v0-(((1+v1)/2))-v2-1+0)))∨0≤ -1+(-1)*((max (0) (v0-(((1+v1)/2))-v2-1+0)))+v0+(-1)*(((1+v1)/2))+(-1)*v2):=by omega
+theorem _Z58 {v0 v1 v2:ℤ}:(0≤3+(-1)*((max (v0+3*1) (((max (4*v1+4*1-1) (2*v1+v0+2*1-v2))))))+v0∨0≤(-1)*((max (v0+3*1) (((max (4*v1+4*1-1) (2*v1+v0+2*1-v2))))))+((max (4*v1+4*1-1) (2*v1+v0+2*1-v2)))):=by omega
+theorem _Z59 {v0:ℤ}:0≤ -3+(-1)*v0+2*((((v0+(3*(1-0)))+1)/2)):=by omega
+theorem _Z60 {v0 v1 v2:ℤ}:0≤1+((if (((((v0-((v1+1)/2))-v2)-1)+0)≤0) then 0 else ((((v0-((v1+1)/2))-v2)-1)+0)))+(-2)*((((if (((((v0-((v1+1)/2))-v2)-1)+0)≤0) then 0 else ((((v0-((v1+1)/2))-v2)-1)+0))+1)/2)):=by omega
+theorem _Z61 {v0:ℤ}:0≤(-1)*v0+2*((((v0+(3*(1-1)))+1)/2)):=by omega
+theorem _Z62 {v0 v1:ℤ}:0≤v0+(-1)*v1+(-16)*(((v0-v1)/16)):=by omega
+theorem _Z63 {v0 v1 v2:ℤ}:0≤(-1)*((if ((((v0-((v1+1)/2))-v2)-0)≤0) then 0 else (((v0-((v1+1)/2))-v2)-0)))+2*((((if ((((v0-((v1+1)/2))-v2)-0)≤0) then 0 else (((v0-((v1+1)/2))-v2)-0))+1)/2)):=by omega
+theorem _Z64 {v0 v1 v2:ℤ}:0≤1+((max (0) (v0-(((1+v1)/2))-v2-1+0)))+(-2)*(((1+((max (0) (v0-(((1+v1)/2))-v2-1+0))))/2)):=by omega
+theorem _Z65 {v0:ℤ}:(0≤v0∨0≤((if ((-v0)≤0) then 0 else (-v0)))+v0):=by omega
+theorem _Z66 {v0:ℤ}:0≤(-1)*v0+4*((v0)/4)+3:=by omega
+theorem _Z67 {v0 v1:ℤ}:0≤v0+v1+(-2)*(((v0+v1)/2)):=by omega
+theorem _Z68 {v0:ℤ}:0≤(-1)*v0+-3+2*((v0+3*(1-0)+1)/2):=by omega
+theorem _Z69 {v0 v1:ℤ}:0≤15+(-1)*v0+v1+16*(((v0-v1)/16)):=by omega
+theorem _Z70 {v0 v1 v2:ℤ}:0≤((max (0) (v0-(((1+v1)/2))-v2))):=by omega
+theorem _Z71 {v0:ℤ}:0≤1+(-1)*(((v0)/2))+2*((((((v0)/2)))/2)):=by omega
+theorem _Z72 {v0:ℤ}:0≤(-1)*v0+2*((v0+3*((0:ℤ)-(0:ℤ))+1)/2):=by omega
+theorem _Z73 {v0 v1 v2:ℤ}:(0≤ -2+(-1)*v0+v1+(-1)*(((v2+1)/2))∨0≤(-1)*((if (((((v1-((v2+1)/2))-v0)-1)+0)≤0) then 0 else ((((v1-((v2+1)/2))-v0)-1)+0)))):=by omega
+theorem _Z74 {v0 v1 v2:ℤ}:0≤((max (0) (v0-(((1+v1)/2))-v2)))+(-1)*v0+(((1+v1)/2))+v2:=by omega
+theorem _Z75 {v0 v1 v2:ℤ}:0≤ -2+(-1)*v0+v1+(-2)*v2+((max (((4*v2)+(4*1))-1) ((((2*v2)+v0)+(2*1))-v1))):=by omega
+theorem _Z76 {v0:ℤ}:0≤1+v0+(-2)*(((1+v0)/2)):=by omega
+theorem _Z77 {v0:ℤ}:0≤v0+(-2)*(v0/2):=by omega
+theorem _Z78 {v0 v1 v2:ℤ}:(0≤(-1)*((max (0) (v0-(((1+v1)/2))-v2-0)))∨0≤(-1)*((max (0) (v0-(((1+v1)/2))-v2-0)))+v0+(-1)*(((1+v1)/2))+(-1)*v2):=by omega
+theorem _Z79 {v0:ℤ}:0≤(((v0)/2))+(-2)*((((((v0)/2)))/2)):=by omega
+theorem _Z80 {v0 v1:ℤ}:0≤v0+v1+(-2)*(((v1+v0)/2)):=by omega
+theorem _Z81 {v0:ℤ}:0≤(-1)*v0+2*(((v0)/2))+1:=by omega
+theorem _Z82 {v0 v1:ℤ}:0≤1+(-1)*(((v0-v1)/2))+2*((((((v0-v1)/2)))/2)):=by omega
+theorem _Z83 {v0:ℤ}:0≤(-1)*v0+2*((v0+3*(1-1)+1)/2):=by omega
+theorem _Z84 {v0 v1:ℤ}:(0≤(-1)*v0+((min v0 v1))∨0≤(-1)*v1+((min v0 v1))):=by omega
+theorem _Z85 {v0 v1 v2:ℤ}:0≤1+((max (0) (v0-(((1+v1)/2))-v2-0)))+(-2)*(((1+((max (0) (v0-(((1+v1)/2))-v2-0))))/2)):=by omega
+theorem _Z86 {v0:ℤ}:0≤1+(-1)*(((v0)/4))+2*((((((v0)/4)))/2)):=by omega
+theorem _Z87 {v0:ℤ}:0≤3+(-1)*v0+4*(((v0)/4)):=by omega
+theorem _Z88 {v0:ℤ}:0≤(-1)*v0+2*((((v0+(3*(0-0)))+1)/2)):=by omega
+theorem _Z89 {v0 v1 v2:ℤ}:(0≤(-1)*((max (4*v0+4*0-0) (2*v0+v1+2*0-v2)))+4*v0∨0≤(-1)*((max (4*v0+4*0-0) (2*v0+v1+2*0-v2)))+2*v0+v1+(-1)*v2):=by omega
+theorem _Z90 {v0 v1 v2 v3:ℤ}:(0≤(-4)*v0+v1+(-1)*((max (v1-(4*v0)) ((-v2)-(4*v3))))∨0≤(-1)*v2+(-4)*v3+(-1)*((max (v1-(4*v0)) ((-v2)-(4*v3))))):=by omega
+theorem _Z91 {v0 v1 v2:ℤ}:(0≤ -1+(-1)*v0+v1+(-1)*(((v2+1)/2))∨0≤((if ((((v1-((v2+1)/2))-v0)-0)≤0) then 0 else (((v1-((v2+1)/2))-v0)-0)))):=by omega
+theorem _Z92 {v0 v1:ℤ}:0≤7+(-1)*v0+v1+8*(((v0-v1)/8)):=by omega
+theorem _Z93 {v0:ℤ}:(0≤ -1+v0∨0≤(-1)*((if 0<v0 then 1 else 0))):=by omega
+theorem _Z94 {v0 v1 v2:ℤ}:0≤(-1)*((max (0) (v0-(((1+v1)/2))-v2)))+2*(((1+((max (0) (v0-(((1+v1)/2))-v2))))/2)):=by omega
+theorem _Z95 {v0 v1:ℤ}:(0≤ -2+v0+((min (((v0+(3*(1-1)))+1)/2) (((((v1+1)/2)+1)-1)+1)))∨0≤((if (((v0+(min (((v0+(3*(1-1)))+1)/2) (((((v1+1)/2)+1)-1)+1)))-1)≤0) then 0 else ((v0+(min (((v0+(3*(1-1)))+1)/2) (((((v1+1)/2)+1)-1)+1)))-1)))):=by omega
+theorem _Z96 {v0 v1:ℤ}:0≤31+(-1)*v0+v1+32*(((v0-v1)/32)):=by omega
+theorem _Z97 {v0 v1:ℤ}:0≤(-1)*((min ((((1+v0)/2))) (v1-v0)))+v1+(-1)*v0:=by omega
+theorem _Z98 {v0 v1 v2:ℤ}:(0≤(-1)*((max (v0+3*0) (((max (4*v1+4*0-0) (2*v1+v0+2*0-v2))))))+v0∨0≤(-1)*((max (v0+3*0) (((max (4*v1+4*0-0) (2*v1+v0+2*0-v2))))))+((max (4*v1+4*0-0) (2*v1+v0+2*0-v2)))):=by omega
+theorem _Z99 {v0:ℤ}:0≤(-1)*v0+2*((v0+3*(0-0)+1)/2):=by omega
+theorem _Z100 {v0:ℤ}:(0≤(-1)*v0∨0≤ -1+((if 0<v0 then 1 else 0))):=by omega
+theorem _Z101 {v0 v1 v2:ℤ}:0≤(-1)*v0+v1+(-2)*v2+((max (((4*v2)+(4*0))-1) ((((2*v2)+v0)+(2*0))-v1))):=by omega
+theorem _Z102 {v0 v1 v2:ℤ}:(0≤(-1)*((max (0) (v0-(((1+v1)/2))-v2-0+0)))∨0≤(-1)*((max (0) (v0-(((1+v1)/2))-v2-0+0)))+v0+(-1)*(((1+v1)/2))+(-1)*v2):=by omega
+theorem _Z103 {v0 v1 v2:ℤ}:(0≤(-1)*((max (0) (v0-(((1+v1)/2))-v2-1+1)))∨0≤(-1)*((max (0) (v0-(((1+v1)/2))-v2-1+1)))+v0+(-1)*(((1+v1)/2))+(-1)*v2):=by omega
+theorem _Z104 {v0 v1 v2:ℤ}:(0≤1+v0+(-1)*v1+(((v2+1)/2))∨0≤ -1+(-1)*v0+v1+(-1)*(((v2+1)/2))+(-1)*((if (((((v1-((v2+1)/2))-v0)-1)+0)≤0) then 0 else ((((v1-((v2+1)/2))-v0)-1)+0)))):=by omega
+theorem _Z105 {v0:ℤ}:0≤v0+(-4)*((v0/4)):=by omega
+theorem _Z106 {v0 v1:ℤ}:(0≤((min (v0) (v1)))+(-1)*v0∨0≤((min (v0) (v1)))+(-1)*v1):=by omega
+theorem _Z107 {v0 v1 v2 v3:ℤ}:0≤((max (-(min (v0+v1) (v2+v3))) 0))+((min (v0+v1) (v2+v3))):=by omega
+theorem _Z108 {v0 v1:ℤ}:0≤v0+(-1)*v1+(-64)*(((v0-v1)/64)):=by omega
+theorem _Z109 {v0 v1 v2:ℤ}:0≤1+((max (0) (v0-(((1+v1)/2))-v2-0+0)))+(-2)*(((1+((max (0) (v0-(((1+v1)/2))-v2-0+0))))/2)):=by omega
+theorem _Z110 {v0 v1 v2:ℤ}:0≤1+((max (0) (v0-(((1+v1)/2))-v2-1+1)))+(-2)*(((1+((max (0) (v0-(((1+v1)/2))-v2-1+1))))/2)):=by omega
+theorem _Z111 {v0 v1:ℤ}:0≤((max (0) (2*v0-v1))):=by omega
+theorem _Z112 {v0 v1:ℤ}:0≤(((v0-v1)/2))+(-2)*((((((v0-v1)/2)))/2)):=by omega
+theorem _Z113 {v0:ℤ}:0≤v0+(-8)*(((v0)/8)):=by omega
+theorem _Z114 {v0 v1 v2:ℤ}:(0≤v0+(-1)*v1+(((v2+1)/2))∨0≤v0+(-1)*v1+(((v2+1)/2))+((if (((v1-((v2+1)/2))-v0)≤0) then 0 else ((v1-((v2+1)/2))-v0)))):=by omega
+theorem _Z115 {v0 v1:ℤ}:0≤(-1)*((min ((((1+v0)/2))) (v1-v0)))+(((1+v0)/2)):=by omega
+theorem _Z116 {v0 v1 v2 v3:ℤ}:(0≤(-1)*((max (v0-4*v1) (-v2-4*v3)))+v0+(-4)*v1∨0≤(-1)*((max (v0-4*v1) (-v2-4*v3)))+(-1)*v2+(-4)*v3):=by omega
+theorem _L0 {v0 v1 v2:ℤ} (h:(v0=(v1+(2*v2)))):0≤(-1)*v0+v1+2*v2:=by omega
+theorem _L1 {v0 v1 v2 v3:ℤ} (h:((v0+v1)=((2*v2)+v3))):0≤(-1)*v0+(-1)*v1+2*v2+v3:=by omega
+theorem _L2 {v0:ℤ} (h:(v0≤1)):0≤1+(-1)*v0:=by omega
+theorem _L3 {v0 v1 v2 v3:ℤ} (h:((2*v0)=(((v1+(4*(0:ℤ)))-(2*v2))-(4*v3)))):0≤2*v0+(-1)*v1+2*v2+4*v3:=by omega
+theorem _L4 {v0 v1:ℤ} (h:v0=0∨v1=0):(0≤(-1)*v0∨0≤(-1)*v1):=by omega
+theorem _L5 {v0 v1 v2 v3:ℤ} (h:((2*v0)=(((v1+(4*(0:ℤ)))-(2*v2))-(4*v3)))):0≤(-2)*v0+v1+(-2)*v2+(-4)*v3:=by omega
+theorem _L6 {v0 v1 v2:ℤ} (h:(v0=((2*v1)+v2))):0≤v0+(-2)*v1+(-1)*v2:=by omega
+theorem _L7 {v0 v1 v2 v3 v4 v5:ℤ} (h:(v0=((((v1+v2)+v3)-v4)-v5))):0≤v0+(-1)*v1+(-1)*v2+(-1)*v3+v4+v5:=by omega
+theorem _L8 {v0 v1 v2:ℤ} (h:(v0=(v1+(2*v2)))):0≤v0+(-1)*v1+(-2)*v2:=by omega
+theorem _L9 {v0 v1:ℤ} (h:(v0≤(2*v1))):0≤(-1)*v0+2*v1:=by omega
+theorem _L10 {v0 v1:ℤ} (h:(((-v0)-1)≤(4*v1))):0≤1+v0+4*v1:=by omega
+theorem _L11 {v0 v1:ℤ} (h:(v0=v1)):0≤v0+(-1)*v1:=by omega
+theorem _L12 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:(((((v0+v1)-v2)-v3)-(((if (((v4-((v5+1)/2))-v2)≤0) then 0 else ((v4-((v5+1)/2))-v2))+1)/2))≤v6)):0≤v2+(-1)*v0+(-1)*v1+v6+v3+((((if (((v4-((v5+1)/2))-v2)≤0) then 0 else ((v4-((v5+1)/2))-v2))+1)/2)):=by omega
+theorem _L13 {v0 v1 v2 v3:ℤ} (h:(1:ℤ)=1→v0=(if 0<v1 then 1 else 0)∧v2=(if 0<v3 then 1 else 0)):(0≤v1+-1∨0≤(-1)*v0):=by omega
+theorem _L14 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:(((((v0+v1)-v2)-v3)-(((max 0 ((v4-((v5+1)/2))-v2))+1)/2))≤v6)):0≤(-1)*v0+(-1)*v1+v2+v3+(((1+((max (0) (v4-(((1+v5)/2))-v2))))/2))+v6:=by omega
+theorem _L15 {v0 v1 v2 v3 v4 v5:ℤ} (h:v0-(0:ℤ)-v1-(max 0 (v2-(v3+1)/2-v4-(0:ℤ))+1)/2≤v5):(0≤2*v5+(-2)*v0+1+2*v1∨0≤2*v5+(-2)*v0+1+2*v1+v2+(-1)*((v3+1)/2)+(-1)*v4):=by omega
+theorem _L16 {v0 v1:ℤ} (h:(v0=v1)):0≤(-1)*v0+v1:=by omega
+theorem _L17 {v0 v1 v2 v3 v4 v5:ℤ} (h:0<v0→min (max 0 (v1+min ((v1+3*((1:ℤ)-(1:ℤ))+1)/2) ((v0+1)/2+(1:ℤ)-(1:ℤ)+(1:ℤ))-1)) ((1:ℤ)+v2+2*v3)≤2*(v4+2*v5)+2*v3+v1+(1:ℤ)-(1:ℤ)-v0):(0≤(-1)*v0∨0≤2*v4+4*v5+v1+-1+(-1)*v0+(-1)*v2∨0≤2*v4+4*v5+2*v3+1+(-1)*v0+(-1)*((v1+3*((1:ℤ)-(1:ℤ))+1)/2)∨0≤2*v4+4*v5+2*v3+(-1)*v0+(-1)*((v0+1)/2)):=by omega
+theorem _L18 {v0 v1 v2:ℤ} (h:(v0=(v1+(2*v2)))):0≤v1+(-1)*v0+2*v2:=by omega
+theorem _L19 {v0:ℤ} (h:(v0≥(-(0:ℤ)))):0≤v0:=by omega
+theorem _L20 {v0 v1 v2:ℤ} (h:(v0=((2*v1)+v2))):0≤(-1)*v0+2*v1+v2:=by omega
+theorem _L21 {v0 v1 v2 v3 v4 v5:ℤ} (h:0<v0→min (max 0 (v1+min ((v1+3*((1:ℤ)-(0:ℤ))+1)/2) ((v0+1)/2+(1:ℤ)-(0:ℤ)+(1:ℤ))-1)) ((1:ℤ)+v2+2*v3)≤2*(v4+2*v5)+2*v3+v1+(1:ℤ)-(0:ℤ)-v0):(0≤(-1)*v0∨0≤2*v4+4*v5+v1+(-1)*v0+(-1)*v2∨0≤2*v4+4*v5+2*v3+2+(-1)*v0+(-1)*((v1+3*((1:ℤ)-(0:ℤ))+1)/2)∨0≤2*v4+4*v5+2*v3+(-1)*v0+(-1)*((v0+1)/2)):=by omega
+theorem _L22 {v0 v1 v2 v3 v4 v5:ℤ} (h:2*v0=v1+2*v2-v3-2*v4-4*v5):0≤2*v0+(-1)*v1+(-2)*v2+v3+2*v4+4*v5:=by omega
+theorem _L23 {v0 v1:ℤ} (h:(((2*((v0+1)/2))-(2*(0:ℤ)))≤v1)):0≤(-2)*(((1+v0)/2))+v1:=by omega
+theorem _L24 {v0 v1 v2 v3 v4 v5:ℤ} (h:(v0=((((v1+(2*v2))+v3)-v4)-(2*v5)))):0≤(-1)*v0+v1+2*v2+v3+(-1)*v4+(-2)*v5:=by omega
+theorem _L25 {v0 v1 v2 v3 v4 v5:ℤ} (h:((v0>0) → ((min (if (((v1+(min (((v1+(3*((1:ℤ)-(0:ℤ))))+1)/2) (((((v0+1)/2)+(1:ℤ))-(0:ℤ))+(1:ℤ))))-1)≤0) then 0 else ((v1+(min (((v1+(3*((1:ℤ)-(0:ℤ))))+1)/2) (((((v0+1)/2)+(1:ℤ))-(0:ℤ))+(1:ℤ))))-1)) (((1:ℤ)+v2)+(2*v3)))≤((((((2*(v4+(2*v5)))+(2*v3))+v1)+(1:ℤ))-(0:ℤ))-v0)))):(0≤(-1)*v0∨0≤1+v1+(-1)*v0+2*v4+4*v5+2*v3+(-1)*((min (if (((v1+(min (((v1+(3*(1-0)))+1)/2) (((((v0+1)/2)+1)-0)+1)))-1)≤0) then 0 else ((v1+(min (((v1+(3*(1-0)))+1)/2) (((((v0+1)/2)+1)-0)+1)))-1)) ((1+v2)+(2*v3))))):=by omega
+theorem _L26 {v0 v1 v2 v3 v4 v5:ℤ} (h:((v0>0) → ((min (if (((v1+(min (((v1+(3*((1:ℤ)-(1:ℤ))))+1)/2) (((((v0+1)/2)+(1:ℤ))-(1:ℤ))+(1:ℤ))))-1)≤0) then 0 else ((v1+(min (((v1+(3*((1:ℤ)-(1:ℤ))))+1)/2) (((((v0+1)/2)+(1:ℤ))-(1:ℤ))+(1:ℤ))))-1)) (((1:ℤ)+v2)+(2*v3)))≤((((((2*(v4+(2*v5)))+(2*v3))+v1)+(1:ℤ))-(1:ℤ))-v0)))):(0≤(-1)*v0∨0≤v1+(-1)*v0+2*v4+4*v5+2*v3+(-1)*((min (if (((v1+(min (((v1+(3*(1-1)))+1)/2) (((((v0+1)/2)+1)-1)+1)))-1)≤0) then 0 else ((v1+(min (((v1+(3*(1-1)))+1)/2) (((((v0+1)/2)+1)-1)+1)))-1)) ((1+v2)+(2*v3))))):=by omega
+theorem _L27 {v0 v1:ℤ} (h:v0=max 0 (-v1)):(0≤(-1)*v0∨0≤(-1)*v0+(-1)*v1):=by omega
+theorem _L28 {v0:ℤ} (h:0≤v0+(0:ℤ)):0≤v0:=by omega
+theorem _L29 {v0 v1:ℤ} (h:(((v0-v1)%2)=0)):0≤(-1)*v0+v1+2*(((v0-v1)/2)):=by omega
+theorem _L30 {v0 v1 v2 v3 v4 v5:ℤ} (h:(v0=((((v1+(2*v2))+v3)-v4)-(2*v5)))):0≤v0+(-1)*v1+(-2)*v2+(-1)*v3+v4+2*v5:=by omega
+theorem _L31 {v0 v1 v2 v3:ℤ} (h:((v0+v1)=((2*v2)+v3))):0≤v0+v1+(-2)*v2+(-1)*v3:=by omega
+theorem _L32 {v0 v1 v2 v3:ℤ} (h:(1:ℤ)=1→v0=(if 0<v1 then 1 else 0)∧v2=(if 0<v3 then 1 else 0)):(0≤(-1)*v3∨0≤v2+-1):=by omega
+theorem _L33 {v0 v1 v2 v3:ℤ} (h:(1:ℤ)=1→v0=(if 0<v1 then 1 else 0)∧v2=(if 0<v3 then 1 else 0)):(0≤v3+-1∨0≤(-1)*v2):=by omega
+theorem _L34 {v0:ℤ} (h:v0≤1):0≤(-1)*v0+1:=by omega
+theorem _L35 {v0 v1 v2 v3 v4 v5:ℤ} (h:((2*v0)=((((v1+(2*v2))-v3)-(2*v4))-(4*v5)))):0≤2*v0+(-1)*v1+(-2)*v2+v3+2*v4+4*v5:=by omega
+theorem _L36 {v0 v1 v2 v3 v4 v5:ℤ} (h:(v0=((((v1+v2)+v3)-v4)-v5))):0≤(-1)*v0+v1+v2+v3+(-1)*v4+(-1)*v5:=by omega
+theorem _L37 {v0 v1 v2 v3:ℤ} (h:(1:ℤ)=1→v0=(if 0<v1 then 1 else 0)∧v2=(if 0<v3 then 1 else 0)):(0≤(-1)*v1∨0≤v0+-1):=by omega
+theorem _L38 {v0 v1 v2 v3 v4 v5:ℤ} (h:((2*v0)=((((v1+(2*v2))-v3)-(2*v4))-(4*v5)))):0≤(-2)*v0+v1+2*v2+(-1)*v3+(-2)*v4+(-4)*v5:=by omega
+theorem _L39 {v0:ℤ} (h:(v0≥(-(1:ℤ)))):0≤1+v0:=by omega
+theorem _L40 {v0 v1 v2 v3 v4 v5:ℤ} (h:((((v0-(0:ℤ))-v1)-(((if ((((v2-((v3+1)/2))-v4)-(0:ℤ))≤0) then 0 else (((v2-((v3+1)/2))-v4)-(0:ℤ)))+1)/2))≤v5)):0≤(-1)*v0+v1+v5+((((if ((((v2-((v3+1)/2))-v4)-0)≤0) then 0 else (((v2-((v3+1)/2))-v4)-0))+1)/2)):=by omega
+theorem _L41 {v0 v1:ℤ} (h:v0≤v1):0≤v1+(-1)*v0:=by omega
+theorem _L42 {v0 v1 v2 v3:ℤ} (h:v0+2*min v1 v2≤v3):(0≤v3+(-1)*v0+(-2)*v1∨0≤v3+(-1)*v0+(-2)*v2):=by omega
+theorem _L43 {v0 v1:ℤ} (h:(v0=(if ((-v1)≤0) then 0 else (-v1)))):0≤(-1)*v0+((if ((-v1)≤0) then 0 else (-v1))):=by omega
+theorem _L44 {v0 v1 v2 v3:ℤ} (h:v0=max (v1+3*(1:ℤ)) (max (4*v2+4*(1:ℤ)-(1:ℤ)) (2*v2+v1+2*(1:ℤ)-v3))):(0≤v1+3+(-1)*v0∨0≤3+4*v2+(-1)*v0∨0≤v1+(-1)*v3+2+2*v2+(-1)*v0):=by omega
+theorem _L45 {v0 v1 v2 v3 v4 v5:ℤ} (h:2*v0=v1+2*v2-v3-2*v4-4*v5):0≤(-2)*v0+v1+2*v2+(-1)*v3+(-2)*v4+(-4)*v5:=by omega
+theorem _L46 {v0 v1:ℤ} (h:(((v0-v1)%8)=0)):0≤(-1)*v0+v1+8*(((v0-v1)/8)):=by omega
+theorem _L47 {v0 v1 v2:ℤ} (h:v0=2*v1+v2):0≤(-1)*v0+2*v1+v2:=by omega
+theorem _L48 {v0 v1:ℤ} (h:(((2*((v0+1)/2))-(2*(1:ℤ)))≤v1)):0≤2+(-2)*(((1+v0)/2))+v1:=by omega
+theorem _L49 {v0 v1 v2 v3 v4 v5:ℤ} (h:v0-(1:ℤ)-v1-(max 0 (v2-(v3+1)/2-v4-(1:ℤ))+1)/2≤v5):(0≤2*v5+(-2)*v0+3+2*v1∨0≤2*v5+(-2)*v0+2+2*v1+v2+(-1)*((v3+1)/2)+(-1)*v4):=by omega
+theorem _L50 {v0:ℤ} (h:v0%2=0):0≤(-1)*v0+2*((v0)/2):=by omega
+theorem _L51 {v0 v1 v2 v3:ℤ} (h:v0=max (v1+3*(0:ℤ)) (max (4*v2+4*(0:ℤ)-(1:ℤ)) (2*v2+v1+2*(0:ℤ)-v3))):(0≤v1+(-1)*v0∨0≤ -1+4*v2+(-1)*v0∨0≤v1+(-1)*v3+2*v2+(-1)*v0):=by omega
+theorem _L52 {v0 v1 v2 v3 v4 v5:ℤ} (h:0<v0→min (max 0 (v1+min ((v1+3*((1:ℤ)-(0:ℤ))+1)/2) ((v0+1)/2+(1:ℤ)-(0:ℤ)+(1:ℤ))-1)) ((1:ℤ)+v2+2*v3)≤2*(v4+2*v5)+2*v3+v1+(1:ℤ)-(0:ℤ)-v0):(0≤(-1)*v0∨0≤2*v4+4*v5+v1+(-1)*v0+(-1)*v2∨0≤2*v4+4*v5+2*v3+2+(-1)*v0+(-1)*((v1+3*(1-0)+1)/2)∨0≤2*v4+4*v5+2*v3+(-1)*v0+(-1)*((v0+1)/2)):=by omega
+theorem _L53 {v0:ℤ} (h:v0%2=0):0≤v0+(-2)*((v0)/2):=by omega
+theorem _L54 {v0 v1:ℤ} (h:(((v0≥v1)∨(v0≥0))∧((v1≥v0)∨(v1≥0))∧((v0≤0)∨(v1≤0)))):(0≤v1+(-1)*v0∨0≤v1):=by omega
+theorem _L55 {v0 v1 v2:ℤ} (h:(((v0≥v1)∨(v0≥v2))∧((v1≥v0)∨(v1≥v2))∧((v2≥v0)∨(v2≥v1)))):(0≤v0+(-1)*v1∨0≤v0+(-1)*v2):=by omega
+theorem _L56 {v0 v1:ℤ} (h:(((v0≥v1)∨(v0≥0))∧((v1≥v0)∨(v1≥0))∧((v0≤0)∨(v1≤0)))):(0≤(-1)*v0∨0≤(-1)*v1):=by omega
+theorem _L57 {v0 v1 v2 v3 v4:ℤ} (h:(((2*v0)≥(2*(v1+v2))) ∨ ((2*v0)≥(2*(v3+v4))))):(0≤(-1)*v1+(-1)*v2+v0∨0≤(-1)*v3+(-1)*v4+v0):=by omega
+theorem _L58 {v0:ℤ} (h:((v0%2)=0)):0≤(-1)*v0+2*(((v0)/2)):=by omega
+theorem _L59 {v0 v1:ℤ} (h:0≤v0+v1+3*(0:ℤ)):0≤v0+v1:=by omega
+theorem _L60 {v0 v1:ℤ} (h:(v0≤(2*v1))):0≤2*v1+(-1)*v0:=by omega
+theorem _L61 {v0 v1 v2 v3 v4 v5:ℤ} (h:((2*v0)=((((v1+(2*v2))-v3)-(2*v4))-(4*v5)))):0≤2*v4+(-1)*v1+(-2)*v2+v3+4*v5+2*v0:=by omega
+theorem _L62 {v0 v1:ℤ} (h:((v0=0) ∨ (v1=0))):(0≤(-1)*v0∨0≤(-1)*v1):=by omega
+theorem _L63 {v0 v1 v2:ℤ} (h:(v0≤((2*v1)-v2))):0≤(-1)*v0+2*v1+(-1)*v2:=by omega
+theorem _L64 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:((v0>0)→((v0≤(max ((-v1)-v2) ((-v3)-v4)))∧((4*v0)≤(max (v5-(4*v1)) ((-v6)-(4*v4))))))):(0≤(-1)*v0∨0≤(-1)*v0+((max (-v1-v2) (-v3-v4)))):=by omega
+theorem _L65 {v0 v1 v2 v3 v4 v5:ℤ} (h:0<v0→min (max 0 (v1+min ((v1+3*((0:ℤ)-(0:ℤ))+1)/2) ((v0+1)/2+(0:ℤ)-(0:ℤ)+(0:ℤ))-1)) ((0:ℤ)+v2+2*v3)≤2*(v4+2*v5)+2*v3+v1+(0:ℤ)-(0:ℤ)-v0):(0≤(-1)*v0∨0≤2*v4+4*v5+v1+(-1)*v0+(-1)*v2∨0≤2*v4+4*v5+2*v3+1+(-1)*v0+(-1)*((v1+3*((0:ℤ)-(0:ℤ))+1)/2)∨0≤2*v4+4*v5+2*v3+(-1)*v0+(-1)*((v0+1)/2)+1):=by omega
+theorem _L66 {v0 v1 v2:ℤ} (h:(v0≤((if (((2*v1)-v2)≤0) then 0 else ((2*v1)-v2))+(2*(0:ℤ))))):0≤(-1)*v0+((if (((2*v1)-v2)≤0) then 0 else ((2*v1)-v2))):=by omega
+theorem _L67 {v0 v1:ℤ} (h:(v0+v1)%2=0):0≤(-1)*v0+(-1)*v1+2*((v0+v1)/2):=by omega
+theorem _L68 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:0≤6*v0-4*v1-2*v2+v3+11*v4-4*v5-v3%2+28*(0:ℤ)-6*(0:ℤ)+3*v6):0≤6*v0+(-4)*v1+(-2)*v2+2*(((v3)/2))+11*v4+(-4)*v5+3*v6:=by omega
+theorem _L69 {v0 v1:ℤ} (h:-v0-1+(1:ℤ)≤4*v1):0≤v0+4*v1:=by omega
+theorem _L70 {v0 v1 v2 v3:ℤ} (h:(((v0-v1)<((v1+1)/2)) → ((((v0-v1)-(0:ℤ))-v2)=(2*v3)))):(0≤v0+(-1)*v1+(-1)*(((v1+1)/2))∨0≤(-1)*v2+v0+(-1)*v1+(-2)*v3):=by omega
+theorem _L71 {v0 v1:ℤ} (h:(v0≤v1)):0≤(-1)*v0+v1:=by omega
+theorem _L72 {v0 v1 v2:ℤ} (h:(v0≤((max 0 ((2*v1)-v2))+(2*(0:ℤ))))):0≤(-1)*v0+((max (0) (2*v1-v2))):=by omega
+theorem _L73 {v0:ℤ} (h:((v0%4)=0)):0≤(-1)*v0+4*(((v0)/4)):=by omega
+theorem _L74 {v0 v1 v2 v3 v4:ℤ} (h:((((v0-v1)-v2)-(v3%2))≤v4)):0≤(-1)*v0+v1+v2+v3+(-2)*(((v3)/2))+v4:=by omega
+theorem _L75 {v0 v1 v2 v3 v4 v5 v6 v7:ℤ} (h:((((((2*v0)+v1)-v2)-(2*v3))≥((((-v4)-v5)+(2*v6))-(2*v3))) ∨ (((((2*v0)+v1)-v2)-(2*v3))≥(2*v7)))):(0≤v5+v4+(-2)*v6+(-1)*v2+2*v0+v1∨0≤(-1)*v2+2*v0+(-2)*v3+v1+(-2)*v7):=by omega
+theorem _L76 {v0 v1 v2 v3:ℤ} (h:((2*v0)=(((v1+(4*(1:ℤ)))-(2*v2))-(4*v3)))):0≤ -4+2*v0+(-1)*v1+2*v2+4*v3:=by omega
+theorem _L77 {v0 v1 v2:ℤ} (h:(v0=((2*v1)+v2))):0≤(-1)*v0+v2+2*v1:=by omega
+theorem _L78 {v0 v1 v2 v3:ℤ} (h:(v0=(max (v1+(3*(0:ℤ))) (max (((4*v2)+(4*(0:ℤ)))-(1:ℤ)) ((((2*v2)+v1)+(2*(0:ℤ)))-v3))))):0≤(-1)*v0+((max (v1+(3*0)) (max (((4*v2)+(4*0))-1) ((((2*v2)+v1)+(2*0))-v3)))):=by omega
+theorem _L79 {v0 v1 v2 v3:ℤ} (h:(v0=(max (v1+(3*(1:ℤ))) (max (((4*v2)+(4*(1:ℤ)))-(1:ℤ)) ((((2*v2)+v1)+(2*(1:ℤ)))-v3))))):0≤(-1)*v0+((max (v1+(3*1)) (max (((4*v2)+(4*1))-1) ((((2*v2)+v1)+(2*1))-v3)))):=by omega
+theorem _L80 {v0 v1 v2:ℤ} (h:v0≤max 0 (2*v1-v2)+2*(0:ℤ)):(0≤(-1)*v0∨0≤(-1)*v0+2*v1+(-1)*v2):=by omega
+theorem _L81 {v0 v1 v2 v3 v4 v5:ℤ} (h:(v0=((((v1+(2*v2))+v3)-v4)-(2*v5)))):0≤(-1)*v4+v1+2*v2+(-2)*v5+v3+(-1)*v0:=by omega
+theorem _L82 {v0 v1 v2 v3:ℤ} (h:v0-v1<(v1+1)/2→v0-v1-(1:ℤ)-v2=2*v3):(0≤v0+(-1)*v1+(-1)*((v1+1)/2)∨0≤v0+(-1)*v1+-1+(-1)*v2+(-2)*v3):=by omega
+theorem _L83 {v0 v1 v2:ℤ} (h:(((v0≥v1)∨(v0≥v2))∧((v1≥v0)∨(v1≥v2))∧((v2≥v0)∨(v2≥v1)))):(0≤v2+(-1)*v0∨0≤v2+(-1)*v1):=by omega
+theorem _L84 {v0 v1:ℤ} (h:(v0+v1)%2=0):0≤v0+v1+(-2)*((v0+v1)/2):=by omega
+theorem _L85 {v0 v1 v2 v3:ℤ} (h:v0+v1=2*v2+v3):0≤v0+v1+(-2)*v2+(-1)*v3:=by omega
+theorem _L86 {v0 v1 v2:ℤ} (h:(v0=(v1+(2*v2)))):0≤(-1)*v1+v0+(-2)*v2:=by omega
+theorem _L87 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:(((((((((((6*v0)-(4*v1))-(2*v2))+v3)+(11*v4))-(4*v5))-(v3%2))+(28*(0:ℤ)))-(6*(0:ℤ)))+(3*v6))≥0)):0≤(-4)*v5+6*v0+(-4)*v1+11*v4+(-2)*v2+3*v6+2*((v3/2)):=by omega
+theorem _L88 {v0 v1 v2 v3:ℤ} (h:2*v0=v1+4*(0:ℤ)-2*v2-4*v3):0≤(-2)*v0+v1+(-2)*v2+(-4)*v3:=by omega
+theorem _L89 {v0 v1 v2 v3 v4 v5:ℤ} (h:0<v0→min (max 0 (v1+min ((v1+3*((1:ℤ)-(1:ℤ))+1)/2) ((v0+1)/2+(1:ℤ)-(1:ℤ)+(1:ℤ))-1)) ((1:ℤ)+v2+2*v3)≤2*(v4+2*v5)+2*v3+v1+(1:ℤ)-(1:ℤ)-v0):(0≤(-1)*v0∨0≤2*v4+4*v5+v1+-1+(-1)*v0+(-1)*v2∨0≤2*v4+4*v5+2*v3+1+(-1)*v0+(-1)*((v1+3*(1-1)+1)/2)∨0≤2*v4+4*v5+2*v3+(-1)*v0+(-1)*((v0+1)/2)):=by omega
+theorem _L90 {v0 v1 v2 v3 v4 v5:ℤ} (h:((v0>0) → ((min (if (((v1+(min (((v1+(3*((0:ℤ)-(0:ℤ))))+1)/2) (((((v0+1)/2)+(0:ℤ))-(0:ℤ))+(0:ℤ))))-1)≤0) then 0 else ((v1+(min (((v1+(3*((0:ℤ)-(0:ℤ))))+1)/2) (((((v0+1)/2)+(0:ℤ))-(0:ℤ))+(0:ℤ))))-1)) (((0:ℤ)+v2)+(2*v3)))≤((((((2*(v4+(2*v5)))+(2*v3))+v1)+(0:ℤ))-(0:ℤ))-v0)))):(0≤(-1)*v0∨0≤v1+(-1)*v0+2*v4+4*v5+2*v3+(-1)*((min (if (((v1+(min (((v1+(3*(0-0)))+1)/2) (((((v0+1)/2)+0)-0)+0)))-1)≤0) then 0 else ((v1+(min (((v1+(3*(0-0)))+1)/2) (((((v0+1)/2)+0)-0)+0)))-1)) ((0+v2)+(2*v3))))):=by omega
+theorem _L91 {v0 v1 v2 v3 v4 v5:ℤ} (h:v0-v1-v2+v3-v4-v3%2≤v5):0≤v5+(-1)*v0+v1+v2+v4+(-2)*(v3/2):=by omega
+theorem _L92 {v0 v1 v2 v3 v4 v5:ℤ} (h:((((v0-(1:ℤ))-v1)-(((if ((((v2-((v3+1)/2))-v4)-(1:ℤ))≤0) then 0 else (((v2-((v3+1)/2))-v4)-(1:ℤ)))+1)/2))≤v5)):0≤1+(-1)*v0+v1+v5+((((if ((((v2-((v3+1)/2))-v4)-1)≤0) then 0 else (((v2-((v3+1)/2))-v4)-1))+1)/2)):=by omega
+theorem _L93 {v0 v1 v2 v3:ℤ} (h:(((v0-v1)<((v1+1)/2))→((((v0-v1)-(0:ℤ))-v2)=(2*v3)))):(0≤v0+(-1)*v1+(-1)*(((1+v1)/2))∨0≤v0+(-1)*v1+(-1)*v2+(-2)*v3):=by omega
+theorem _L94 {v0 v1:ℤ} (h:v0%2=v1):0≤v0+(-1)*v1+(-2)*(v0/2):=by omega
+theorem _L95 {v0 v1 v2 v3 v4 v5:ℤ} (h:(v0=((((v1+v2)+v3)-v4)-v5))):0≤v4+(-1)*v1+(-1)*v2+v5+(-1)*v3+v0:=by omega
+theorem _L96 {v0 v1:ℤ} (h:(v0≥((2*((v1+1)/2))-(2*(0:ℤ))))):0≤v0+(-2)*(((v1+1)/2)):=by omega
+theorem _L97 {v0 v1 v2 v3 v4 v5:ℤ} (h:(v0=((((v1+(2*v2))+v3)-v4)-(2*v5)))):0≤v4+(-1)*v1+(-2)*v2+2*v5+(-1)*v3+v0:=by omega
+theorem _L98 {v0 v1 v2:ℤ} (h:(v0=((2*v1)+v2))):0≤v0+(-1)*v2+(-2)*v1:=by omega
+theorem _L99 {v0 v1 v2 v3 v4 v5:ℤ} (h:(((v0-v1)≥(2*(v2+v3))) ∨ ((v0-v1)≥(2*(v4+v5))))):(0≤(-2)*v2+(-2)*v3+(-1)*v1+v0∨0≤(-1)*v1+(-2)*v4+(-2)*v5+v0):=by omega
+theorem _L100 {v0 v1:ℤ} (h:0≤v0+v1+3*(1:ℤ)):0≤v0+v1+3:=by omega
+theorem _L101 {v0 v1:ℤ} (h:v0%2=v1):0≤(-1)*v0+v1+2*(v0/2):=by omega
+theorem _L102 {v0 v1 v2 v3 v4 v5:ℤ} (h:((((v0-v1)≥(2*(v2+v3)))∨((v0-v1)≥(2*(v4+v5))))∧(((2*(v2+v3))≥(v0-v1))∨((2*(v2+v3))≥(2*(v4+v5))))∧(((2*(v4+v5))≥(v0-v1))∨((2*(v4+v5))≥(2*(v2+v3)))))):(0≤v0+(-1)*v1+(-2)*v2+(-2)*v3∨0≤v0+(-1)*v1+(-2)*v4+(-2)*v5):=by omega
+theorem _L103 {v0 v1:ℤ} (h:(((v0-v1)%4)=0)):0≤(-1)*v0+v1+4*(((v0-v1)/4)):=by omega
+theorem _L104 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:v0+v1-v2-v3-(max 0 (v4-(v5+1)/2-v2)+1)/2≤v6):(0≤2*v6+(-2)*v0+(-2)*v1+2*v2+2*v3+1∨0≤2*v6+(-2)*v0+(-2)*v1+v2+2*v3+1+v4+(-1)*((v5+1)/2)):=by omega
+theorem _L105 {v0 v1 v2:ℤ} (h:(((v0-v1)-((v0-v1)%2))≤v2)):0≤(-2)*(((v0-v1)/2))+v2:=by omega
+theorem _L106 {v0 v1 v2 v3:ℤ} (h:((v0>0)→(((v1+(1:ℤ))-(1:ℤ))≤(v2+(2*v3))))):(0≤(-1)*v0∨0≤(-1)*v1+v2+2*v3):=by omega
+theorem _L107 {v0 v1 v2 v3:ℤ} (h:(1:ℤ)=1→(0:ℤ)=0→v0=0→v1≤v2∨2*v1≤v3):(0≤v0+-1∨0≤(-1)*v0+-1∨0≤(-1)*v1+v2∨0≤(-2)*v1+v3):=by omega
+theorem _L108 {v0 v1:ℤ} (h:((v0≥v1) ∨ (v0≥0))):(0≤v0+(-1)*v1∨0≤v0):=by omega
+theorem _L109 {v0 v1 v2:ℤ} (h:0<v0→v1=2*v0-v2):(0≤(-1)*v0∨0≤(-2)*v0+v2+v1):=by omega
+theorem _L110 {v0 v1:ℤ} (h:((((-v0)-1)+(1:ℤ))≤(4*v1))):0≤4*v1+v0:=by omega
+theorem _L111 {v0 v1 v2 v3:ℤ} (h:(((v0-v1)<((v1+1)/2)) → ((((v0-v1)-(1:ℤ))-v2)=(2*v3)))):(0≤v0+(-1)*v1+(-1)*(((v1+1)/2))∨0≤ -1+(-1)*v2+v0+(-1)*v1+(-2)*v3):=by omega
+theorem _L112 {v0 v1:ℤ} (h:(((v0+v1)+(3*(0:ℤ)))≥0)):0≤v0+v1:=by omega
+theorem _L113 {v0:ℤ} (h:((v0+(0:ℤ))≥0)):0≤v0:=by omega
+theorem _L114 {v0 v1 v2 v3 v4 v5:ℤ} (h:v0=v1+2*v2+v3-v4-2*v5):0≤v0+(-1)*v1+(-2)*v2+(-1)*v3+v4+2*v5:=by omega
+theorem _L115 {v0 v1 v2 v3:ℤ} (h:((2*v0)=(((v1+(4*(0:ℤ)))-(2*v2))-(4*v3)))):0≤(-2)*v2+v1+(-4)*v3+(-2)*v0:=by omega
+theorem _L116 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:(((((v0+v1)-v2)-v3)-(((max 0 ((((v4-((v5+1)/2))-v2)-(1:ℤ))+(0:ℤ)))+1)/2))≤v6)):0≤(-1)*v0+(-1)*v1+v2+v3+(((1+((max (0) (v4-(((1+v5)/2))-v2-1+0))))/2))+v6:=by omega
+theorem _L117 {v0 v1 v2 v3:ℤ} (h:min ((v0+1)/2) (v1-v0)-(0:ℤ)≤v2+2*v3):(0≤(-1)*((v0+1)/2)+v2+2*v3∨0≤(-1)*v1+v0+v2+2*v3):=by omega
+theorem _L118 {v0 v1 v2 v3 v4 v5:ℤ} (h:((2*v0)=((((v1+(2*v2))-v3)-(2*v4))-(4*v5)))):0≤(-2)*v4+v1+2*v2+(-1)*v3+(-4)*v5+(-2)*v0:=by omega
+theorem _L119 {v0 v1:ℤ} (h:(((v0≥v1)∨(v0≥0))∧((v1≥v0)∨(v1≥0))∧((v0≤0)∨(v1≤0)))):(0≤v0+(-1)*v1∨0≤v0):=by omega
+theorem _L120 {v0 v1:ℤ} (h:((v0=0)∨(v1=0))):(0≤(-1)*v0∨0≤(-1)*v1):=by omega
+theorem _L121 {v0:ℤ} (h:((v0%2)=0)):0≤(-1)*v0+2*((v0/2)):=by omega
+theorem _L122 {v0 v1 v2 v3:ℤ} (h:((2*v0)=(((v1+(4*(1:ℤ)))-(2*v2))-(4*v3)))):0≤4+(-2)*v0+v1+(-2)*v2+(-4)*v3:=by omega
+theorem _L123 {v0 v1 v2:ℤ} (h:4*((v0-v1)/4)≤v2):0≤v2+(-4)*((v0-v1)/4):=by omega
+theorem _L124 {v0 v1 v2 v3 v4 v5:ℤ} (h:v0=v1+v2+v3-v4-v5):0≤(-1)*v0+v1+v2+v3+(-1)*v4+(-1)*v5:=by omega
+theorem _L125 {v0 v1 v2 v3:ℤ} (h:((2*v0)=(((v1+(4*(0:ℤ)))-(2*v2))-(4*v3)))):0≤2*v2+(-1)*v1+4*v3+2*v0:=by omega
+theorem _L126 {v0 v1:ℤ} (h:((v0≤0) ∨ (v1≤0))):(0≤(-1)*v0∨0≤(-1)*v1):=by omega
+theorem _L127 {v0 v1 v2:ℤ} (h:(1:ℤ)=1→v0=0∨0<v1→v1+1≤v2+2*(1:ℤ)):(0≤(-1)*v1∨0≤(-1)*v1+v2+1):=by omega
+theorem _L128 {v0 v1 v2 v3:ℤ} (h:(v0=(max (v1+(3*(0:ℤ))) (max (((4*v2)+(4*(0:ℤ)))-(1:ℤ)) ((((2*v2)+v1)+(2*(0:ℤ)))-v3))))):0≤(-1)*v0+((max (v1+3*0) (((max (4*v2+4*0-1) (2*v2+v1+2*0-v3)))))):=by omega
+theorem _L129 {v0 v1 v2:ℤ} (h:((v0≥v1) ∨ (v0≥v2))):(0≤v0+(-1)*v1∨0≤(-1)*v2+v0):=by omega
+theorem _L130 {v0 v1 v2 v3:ℤ} (h:v0=max (v1+3*(0:ℤ)) (max (4*v2+4*(0:ℤ)-(0:ℤ)) (2*v2+v1+2*(0:ℤ)-v3))):(0≤v1+(-1)*v0∨0≤4*v2+(-1)*v0∨0≤v1+(-1)*v3+2*v2+(-1)*v0):=by omega
+theorem _L131 {v0 v1 v2 v3 v4 v5:ℤ} (h:v0=v1+v2+v3-v4-v5):0≤v0+(-1)*v1+(-1)*v2+(-1)*v3+v4+v5:=by omega
+theorem _L132 {v0 v1:ℤ} (h:((((-v0)-1)+(1:ℤ))≤(4*v1))):0≤v0+4*v1:=by omega
+theorem _L133 {v0 v1 v2 v3 v4 v5:ℤ} (h:0<v0→min (max 0 (v1+min ((v1+3*((0:ℤ)-(0:ℤ))+1)/2) ((v0+1)/2+(0:ℤ)-(0:ℤ)+(0:ℤ))-1)) ((0:ℤ)+v2+2*v3)≤2*(v4+2*v5)+2*v3+v1+(0:ℤ)-(0:ℤ)-v0):(0≤(-1)*v0∨0≤2*v4+4*v5+v1+(-1)*v0+(-1)*v2∨0≤2*v4+4*v5+2*v3+1+(-1)*v0+(-1)*((v1+3*(0-0)+1)/2)∨0≤2*v4+4*v5+2*v3+(-1)*v0+(-1)*((v0+1)/2)+1):=by omega
+theorem _L134 {v0 v1 v2 v3 v4 v5:ℤ} (h:(v0=((((v1+v2)+v3)-v4)-v5))):0≤(-1)*v4+v1+v2+(-1)*v5+v3+(-1)*v0:=by omega
+theorem _L135 {v0 v1 v2 v3:ℤ} (h:(v0=(max (v1+(3*(1:ℤ))) (max (((4*v2)+(4*(1:ℤ)))-(1:ℤ)) ((((2*v2)+v1)+(2*(1:ℤ)))-v3))))):0≤(-1)*v0+((max (v1+3*1) (((max (4*v2+4*1-1) (2*v2+v1+2*1-v3)))))):=by omega
+theorem _L136 {v0 v1:ℤ} (h:(((v0+v1)+(3*(0:ℤ)))≥0)):0≤v1+v0:=by omega
+theorem _L137 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:v0+v1-v2-v3-(max 0 (v4-(v5+1)/2-v2-(1:ℤ)+(0:ℤ))+1)/2≤v6):(0≤2*v6+(-2)*v0+(-2)*v1+2*v2+2*v3+1∨0≤2*v6+(-2)*v0+(-2)*v1+v2+2*v3+v4+(-1)*((v5+1)/2)):=by omega
+theorem _L138 {v0 v1 v2:ℤ} (h:((v0≥v1) ∨ (v0≥v2))):(0≤v0+(-1)*v1∨0≤v0+(-1)*v2):=by omega
+theorem _L139 {v0 v1:ℤ} (h:(((v0+v1)%2)=0)):0≤(-1)*v0+(-1)*v1+2*(((v0+v1)/2)):=by omega
+theorem _L140 {v0 v1 v2:ℤ} (h:v0=v1+2*v2):0≤v0+(-1)*v1+(-2)*v2:=by omega
+theorem _L141 {v0 v1 v2 v3:ℤ} (h:v0-v1<(v1+1)/2→v0-v1-(0:ℤ)-v2=2*v3):(0≤v0+(-1)*v1+(-1)*((v1+1)/2)∨0≤v0+(-1)*v1+(-1)*v2+(-2)*v3):=by omega
+theorem _L142 {v0 v1 v2 v3:ℤ} (h:(v0=(max (v1+(3*(0:ℤ))) (max (((4*v2)+(4*(0:ℤ)))-(0:ℤ)) ((((2*v2)+v1)+(2*(0:ℤ)))-v3))))):0≤(-1)*v0+((max (v1+(3*0)) (max (((4*v2)+(4*0))-0) ((((2*v2)+v1)+(2*0))-v3)))):=by omega
+theorem _L143 {v0 v1:ℤ} (h:(v0≥((2*((v1+1)/2))-(2*(1:ℤ))))):0≤2+v0+(-2)*(((v1+1)/2)):=by omega
+theorem _L144 {v0 v1:ℤ} (h:(v0-v1)%32=0):0≤v0+(-1)*v1+(-32)*((v0-v1)/32):=by omega
+theorem _L145 {v0 v1 v2 v3 v4 v5:ℤ} (h:v0=v1+2*v2+v3-v4-2*v5):0≤(-1)*v0+v1+2*v2+v3+(-1)*v4+(-2)*v5:=by omega
+theorem _L146 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:0<v0→v0≤max (-(v1+v2)) (-(v3+v4))∧4*v0≤max (v5-4*v1) (-v6-4*v4)):(0≤(-1)*v0∨0≤(-1)*v0+(-1)*v1+(-1)*v2∨0≤(-1)*v0+(-1)*v3+(-1)*v4):=by omega
+theorem _L147 {v0 v1 v2 v3:ℤ} (h:(((v0-v1)<((v1+1)/2))→((((v0-v1)-(1:ℤ))-v2)=(2*v3)))):(0≤v0+(-1)*v1+(-1)*(((1+v1)/2))∨0≤ -1+v0+(-1)*v1+(-1)*v2+(-2)*v3):=by omega
+theorem _L148 {v0 v1 v2 v3 v4:ℤ} (h:v0-v1-v2+4*(v3/4)≤v4):0≤v4+(-1)*v0+v1+v2+(-4)*((v3)/4):=by omega
+theorem _L149 {v0 v1 v2 v3:ℤ} (h:(((min ((v0+1)/2) (v1-v0))-(1:ℤ))≤(v2+(2*v3)))):0≤1+v2+2*v3+(-1)*((min ((v0+1)/2) (v1-v0))):=by omega
+theorem _L150 {v0 v1:ℤ} (h:(v0-v1)%32=0):0≤(-1)*v0+v1+32*((v0-v1)/32):=by omega
+theorem _L151 {v0 v1 v2 v3 v4:ℤ} (h:(((((((((15*v0)-(20*v1))+(3*v2))+(6*v3))+(2*v4))-(v2%2))+(50*(0:ℤ)))-(2*(0:ℤ)))≥0)):0≤15*v0+(-20)*v1+2*v2+6*v3+2*v4+2*(((v2)/2)):=by omega
+theorem _L152 {v0 v1 v2 v3:ℤ} (h:2*v0=v1+4*(1:ℤ)-2*v2-4*v3):0≤2*v0+(-1)*v1+-4+2*v2+4*v3:=by omega
+theorem _L153 {v0 v1 v2:ℤ} (h:(1:ℤ)=1→v0=0∨0<v1→v1+1≤v2+2*(1:ℤ)):(0≤v0+-1∨0≤(-1)*v0+-1∨0≤(-1)*v1+v2+1):=by omega
+theorem _L154 {v0 v1 v2:ℤ} (h:(((v0-v1)-((v0-v1)%16))≤v2)):0≤(-16)*(((v0-v1)/16))+v2:=by omega
+theorem _L155 {v0 v1 v2:ℤ} (h:(v0≤((max 0 ((2*v1)-v2))+(2*(1:ℤ))))):0≤2+(-1)*v0+((max (0) (2*v1-v2))):=by omega
+theorem _L156 {v0 v1 v2 v3:ℤ} (h:(((1:ℤ)=1) → (((v0≤0) ∨ (v1=1)) ∧ ((v0>0) ∨ (v1=0)) ∧ ((v2≤0) ∨ (v3=1)) ∧ ((v2>0) ∨ (v3=0))))):(0≤ -1+v2∨0≤(-1)*v3):=by omega
+theorem _L157 {v0 v1:ℤ} (h:(v0-v1)%64=0):0≤v0+(-1)*v1+(-64)*((v0-v1)/64):=by omega
+theorem _L158 {v0 v1 v2:ℤ} (h:((-((v0+v1)%2))≤v2)):0≤v0+v1+(-2)*(((v0+v1)/2))+v2:=by omega
+theorem _L159 {v0 v1 v2 v3:ℤ} (h:((v0>0)→(((v1+(0:ℤ))-(0:ℤ))≤(v2+(2*v3))))):(0≤(-1)*v0∨0≤(-1)*v1+v2+2*v3):=by omega
+theorem _L160 {v0 v1 v2 v3:ℤ} (h:2*v0=v1+4*(0:ℤ)-2*v2-4*v3):0≤2*v0+(-1)*v1+2*v2+4*v3:=by omega
+theorem _L161 {v0 v1:ℤ} (h:(v0=(if ((-v1)≤0) then 0 else (-v1)))):0≤v0+(-1)*((if ((-v1)≤0) then 0 else (-v1))):=by omega
+theorem _L162 {v0 v1:ℤ} (h:(v0-v1)%64=0):0≤(-1)*v0+v1+64*((v0-v1)/64):=by omega
+theorem _L163 {v0 v1:ℤ} (h:((v0%2)=v1)):0≤(-1)*v0+2*(((v0)/2))+v1:=by omega
+theorem _L164 {v0 v1 v2 v3 v4:ℤ} (h:v0+4*(0:ℤ)≥v1-v2∨v0+4*(0:ℤ)≥2*v3+4*v4):(0≤v0+(-1)*v1+v2∨0≤v0+(-2)*v3+(-4)*v4):=by omega
+theorem _L165 {v0 v1:ℤ} (h:(((v0-v1)%16)=0)):0≤(-1)*v0+v1+16*(((v0-v1)/16)):=by omega
+theorem _L166 {v0 v1 v2:ℤ} (h:v0≤2*v1-v2):0≤2*v1+(-1)*v0+(-1)*v2:=by omega
+theorem _L167 {v0 v1 v2 v3 v4:ℤ} (h:(((((((((9*v0)-(12*v1))+(2*v2))-(12*v3))+(8*v4))-(12*(v2%2)))+(40*(0:ℤ)))+(144*(0:ℤ)))≥0)):0≤9*v0+(-12)*v1+(-10)*v2+(-12)*v3+8*v4+24*(((v2)/2)):=by omega
+theorem _L168 {v0 v1:ℤ} (h:((v0%2)=v1)):0≤v0+(-2)*(((v0)/2))+(-1)*v1:=by omega
+theorem _L169 {v0 v1:ℤ} (h:(((v0+v1)%2)=0)):0≤(-1)*v1+(-1)*v0+2*(((v0+v1)/2)):=by omega
+theorem _L170 {v0 v1 v2:ℤ} (h:v0=2*v1+v2):0≤v0+(-2)*v1+(-1)*v2:=by omega
+theorem _L171 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:((v0>0) → ((v0≤(max ((-v1)-v2) ((-v3)-v4))) ∧ ((4*v0)≤(max (v5-(4*v1)) ((-v6)-(4*v4))))))):(0≤(-1)*v0∨0≤(-1)*v0+((max ((-v1)-v2) ((-v3)-v4)))):=by omega
+theorem _L172 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:0<v0→v0≤max (-(v1+v2)) (-(v3+v4))∧4*v0≤max (v5-4*v1) (-v6-4*v4)):(0≤(-1)*v0∨0≤(-4)*v0+v5+(-4)*v1∨0≤(-4)*v0+(-1)*v6+(-4)*v4):=by omega
+theorem _L173 {v0 v1 v2 v3:ℤ} (h:v0+v1=2*v2+v3):0≤(-1)*v0+(-1)*v1+2*v2+v3:=by omega
+theorem _L174 {v0 v1 v2:ℤ} (h:((4*((v0-v1)/4))≤v2)):0≤(-4)*(((v0-v1)/4))+v2:=by omega
+theorem _L175 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:((((((((((((17*v0)-(3*v1))-(16*v2))+(5*v3))+(10*v4))-(5*v5))-(6*(v3%2)))+(59*(0:ℤ)))-(16*(0:ℤ)))+(2*v6))+(7*(0:ℤ)))≥0)):0≤17*v0+(-3)*v1+(-16)*v2+(-1)*v3+10*v4+(-5)*v5+12*(((v3)/2))+2*v6:=by omega
+theorem _L176 {v0 v1 v2:ℤ} (h:((((v0-v1)+v2)+2)≥0)):0≤2+(-1)*v1+v0+v2:=by omega
+theorem _L177 {v0 v1 v2:ℤ} (h:(v0≤((if (((2*v1)-v2)≤0) then 0 else ((2*v1)-v2))+(2*(1:ℤ))))):0≤2+(-1)*v0+((if (((2*v1)-v2)≤0) then 0 else ((2*v1)-v2))):=by omega
+theorem _L178 {v0 v1 v2 v3:ℤ} (h:(((1:ℤ)=1) → (((v0≤0) ∨ (v1=1)) ∧ ((v0>0) ∨ (v1=0)) ∧ ((v2≤0) ∨ (v3=1)) ∧ ((v2>0) ∨ (v3=0))))):(0≤ -1+v0∨0≤(-1)*v1):=by omega
+theorem _L179 {v0 v1 v2 v3 v4 v5:ℤ} (h:((((-(v0%2))-v1)≤v2) ∨ (((v3-v1)-((v4-v5)%2))≤v2))):(0≤v0+v1+v2+(-2)*((v0/2))∨0≤v4+(-1)*v5+v1+(-1)*v3+v2+(-2)*(((v4-v5)/2))):=by omega
+theorem _L180 {v0 v1 v2 v3:ℤ} (h:2*v0=v1+4*(1:ℤ)-2*v2-4*v3):0≤(-2)*v0+v1+4+(-2)*v2+(-4)*v3:=by omega
+theorem _L181 {v0 v1 v2 v3:ℤ} (h:(((min ((v0+1)/2) (v1-v0))-(0:ℤ))≤(v2+(2*v3)))):0≤(-1)*((min ((((1+v0)/2))) (v1-v0)))+v2+2*v3:=by omega
+theorem _L182 {v0 v1 v2 v3:ℤ} (h:(((min ((v0+1)/2) (v1-v0))-(0:ℤ))≤(v2+(2*v3)))):0≤v2+2*v3+(-1)*((min ((v0+1)/2) (v1-v0))):=by omega
+theorem _L183 {v0 v1 v2 v3:ℤ} (h:((v0>0) → (((v1+(1:ℤ))-(1:ℤ))≤(v2+(2*v3))))):(0≤(-1)*v0∨0≤v2+(-1)*v1+2*v3):=by omega
+theorem _L184 {v0 v1:ℤ} (h:-(v0+1)≤4*v1):0≤4*v1+v0+1:=by omega
+theorem _L185 {v0 v1:ℤ} (h:(((v0+v1)+(3*(1:ℤ)))≥0)):0≤3+v0+v1:=by omega
+theorem _L186 {v0 v1:ℤ} (h:(((v0+v1)+(3*(1:ℤ)))≥0)):0≤3+v1+v0:=by omega
+theorem _L187 {v0 v1:ℤ} (h:((v0+v1)≥0)):0≤v1+v0:=by omega
+theorem _L188 {v0 v1 v2 v3:ℤ} (h:(((1:ℤ)=1) → (((v0≤0) ∨ (v1=1)) ∧ ((v0>0) ∨ (v1=0)) ∧ ((v2≤0) ∨ (v3=1)) ∧ ((v2>0) ∨ (v3=0))))):(0≤(-1)*v2∨0≤ -1+v3):=by omega
+theorem _L189 {v0 v1:ℤ} (h:v0=max 0 (-v1)):0≤v0+v1:=by omega
+theorem _L190 {v0 v1 v2 v3:ℤ} (h:(((min ((v0+1)/2) (v1-v0))-(1:ℤ))≤(v2+(2*v3)))):0≤1+(-1)*((min ((((1+v0)/2))) (v1-v0)))+v2+2*v3:=by omega
+theorem _L191 {v0 v1 v2 v3 v4 v5:ℤ} (h:((((v0-(0:ℤ))-v1)-(((max 0 (((v2-((v3+1)/2))-v4)-(0:ℤ)))+1)/2))≤v5)):0≤(-1)*v0+v1+(((1+((max (0) (v2-(((1+v3)/2))-v4-0))))/2))+v5:=by omega
+theorem _L192 {v0 v1 v2:ℤ} (h:v0≤max 0 (2*v1-v2)+2*(1:ℤ)):(0≤(-1)*v0+2∨0≤(-1)*v0+2*v1+(-1)*v2+2):=by omega
+theorem _L193 {v0 v1 v2:ℤ} (h:v0≤max 0 (2*v1-v2)+2*(1:ℤ)):(0≤(-1)*v0+2∨0≤(-1)*v0+2+2*v1+(-1)*v2):=by omega
+theorem _L194 {v0 v1:ℤ} (h:((v0≥v1) ∨ (v0≥0))):(0≤(-1)*v1+v0∨0≤v0):=by omega
+theorem _L195 {v0 v1:ℤ} (h:((v0-(v0%4))≤v1)):0≤(-4)*(((v0)/4))+v1:=by omega
+theorem _L196 {v0 v1 v2 v3:ℤ} (h:((v0>0)→(((v1+(0:ℤ))-(1:ℤ))≤(v2+(2*v3))))):(0≤(-1)*v0∨0≤1+(-1)*v1+v2+2*v3):=by omega
+theorem _L197 {v0 v1 v2 v3:ℤ} (h:min ((v0+1)/2) (v1-v0)-(1:ℤ)≤v2+2*v3):(0≤(-1)*((v0+1)/2)+1+v2+2*v3∨0≤(-1)*v1+v0+1+v2+2*v3):=by omega
+theorem _L198 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:(((((v0+v1)-v2)-v3)-(((if (((((v4-((v5+1)/2))-v2)-(1:ℤ))+(0:ℤ))≤0) then 0 else ((((v4-((v5+1)/2))-v2)-(1:ℤ))+(0:ℤ)))+1)/2))≤v6)):0≤v2+(-1)*v0+(-1)*v1+v6+v3+((((if (((((v4-((v5+1)/2))-v2)-1)+0)≤0) then 0 else ((((v4-((v5+1)/2))-v2)-1)+0))+1)/2)):=by omega
+theorem _L199 {v0 v1 v2 v3 v4 v5:ℤ} (h:((((((((((9*v0)-v1)-(10*v2))+(2*v3))+(4*v4))-v5)-(3*(v3%2)))+(31*(0:ℤ)))+(3*(0:ℤ)))≥0)):0≤9*v0+(-1)*v1+(-10)*v2+(-1)*v3+4*v4+(-1)*v5+6*(((v3)/2)):=by omega
+theorem _L200 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:0≤35*v0-67*v1+17*v2+34*v3-v4-17*(v2%2)+138*(0:ℤ)-21*(0:ℤ)+32*v5+v6+(0:ℤ)):0≤35*v0+(-67)*v1+34*v3+(-1)*v4+34*(((v2)/2))+32*v5+v6:=by omega
+theorem _L201 {v0 v1 v2:ℤ} (h:((v0≥v1) ∨ (v0≥v2))):(0≤(-1)*v1+v0∨0≤(-1)*v2+v0):=by omega
+theorem _L202 {v0 v1 v2 v3 v4 v5 v6 v7:ℤ} (h:(((((((((((7*v0)-(3*v1))-(6*v2))-v3)+(2*v4))+(24*(0:ℤ)))+(3*v5))-(2*v6))+(2*(0:ℤ)))+(2*v7))≥0)):0≤7*v0+(-3)*v1+(-6)*v2+(-1)*v3+2*v4+3*v5+(-2)*v6+2*v7:=by omega
+theorem _L203 {v0 v1 v2:ℤ} (h:((((1:ℤ)=1) ∧ ((v0=0) ∨ (v1>0))) → ((v1+1)≤(v2+(2*(1:ℤ)))))):(0≤(-1)*v1∨0≤1+(-1)*v1+v2):=by omega
+theorem _L204 {v0 v1 v2 v3 v4 v5:ℤ} (h:(((((((((((4*v0)-(2*v1))-(1*v2))+(2*v3))-(3*v4))-(5*(v3%2)))+(17*(0:ℤ)))-(8*(0:ℤ)))+(1*v5))+(1*(0:ℤ)))≥0)):0≤4*v0+(-2)*v1+(-1)*v2+(-3)*v3+(-3)*v4+10*(((v3)/2))+v5:=by omega
+theorem _L205 {v0 v1 v2 v3:ℤ} (h:((v0>0) → (((v1+(0:ℤ))-(0:ℤ))≤(v2+(2*v3))))):(0≤(-1)*v0∨0≤v2+(-1)*v1+2*v3):=by omega
+theorem _L206 {v0 v1 v2:ℤ} (h:(1:ℤ)=1→v0=1→v1= -2→0≤v2):(0≤(-1)*v0∨0≤v0+-2∨0≤v1+1∨0≤(-1)*v1+-3∨0≤v2):=by omega
+theorem _L207 {v0 v1 v2:ℤ} (h:((v0>0)→(v1=((2*v0)-v2)))):(0≤(-1)*v0∨0≤v1+(-2)*v0+v2):=by omega
+theorem _L208 {v0 v1 v2 v3 v4:ℤ} (h:((((v0-v1)-v2)-(v3%2))≤v4)):0≤(-1)*v0+v1+v3+v2+(-2)*((v3/2))+v4:=by omega
+theorem _L209 {v0 v1 v2 v3:ℤ} (h:((2*v0)=(((v1+(4*(1:ℤ)))-(2*v2))-(4*v3)))):0≤ -4+2*v2+(-1)*v1+4*v3+2*v0:=by omega
+theorem _L210 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:((((((((((((17*v0)-(3*v1))-(16*v2))+(5*v3))+(10*v4))-(5*v5))-(6*(v3%2)))+(59*(1:ℤ)))-(16*(1:ℤ)))+(2*v6))+(7*(0:ℤ)))≥0)):0≤43+17*v0+(-3)*v1+(-16)*v2+(-1)*v3+10*v4+(-5)*v5+12*(((v3)/2))+2*v6:=by omega
+theorem _L211 {v0 v1 v2:ℤ} (h:v0+2*((v1-v0)/4)≤v2):0≤(-1)*v0+v2+(-2)*((v1-v0)/4):=by omega
+theorem _L212 {v0 v1:ℤ} (h:2*((v0+1)/2)-2*(0:ℤ)≤v1):0≤v1+(-2)*((v0+1)/2):=by omega
+theorem _L213 {v0 v1 v2:ℤ} (h:v0=v1+2*v2):0≤(-1)*v0+v1+2*v2:=by omega
+theorem _L214 {v0 v1 v2 v3 v4 v5 v6 v7:ℤ} (h:(((((((((((7*v0)-(3*v1))-(6*v2))-v3)+(2*v4))+(24*(1:ℤ)))+(3*v5))-(2*v6))+(2*(0:ℤ)))+(2*v7))≥0)):0≤24+7*v0+(-3)*v1+(-6)*v2+(-1)*v3+2*v4+3*v5+(-2)*v6+2*v7:=by omega
+theorem _L215 {v0 v1 v2 v3:ℤ} (h:((v0+(2*(min v1 v2)))≤v3)):0≤(-1)*v0+v3+(-2)*((min v1 v2)):=by omega
+theorem _L216 {v0 v1 v2 v3 v4:ℤ} (h:((((v0-v1)-v2)-(4*((v3/4)%2)))≤v4)):0≤(-1)*v0+v1+v2+4*(((v3)/4))+(-8)*((((((v3)/4)))/2))+v4:=by omega
+theorem _L217 {v0 v1 v2:ℤ} (h:((v0+(2*((v1-v0)/4)))≤v2)):0≤(-1)*v0+(-2)*(((v1-v0)/4))+v2:=by omega
+theorem _L218 {v0 v1:ℤ} (h:((v0%2)=v1)):0≤v0+(-1)*v1+(-2)*((v0/2)):=by omega
+theorem _L219 {v0 v1 v2:ℤ} (h:(((0:ℤ)≥(v0-(4*v1))) ∨ ((0:ℤ)≥(4*(v2-v1))))):(0≤(-1)*v0+4*v1∨0≤(-1)*v2+v1):=by omega
+theorem _L220 {v0 v1 v2 v3:ℤ} (h:(v0=(max (v1+(3*(0:ℤ))) (max (((4*v2)+(4*(0:ℤ)))-(0:ℤ)) ((((2*v2)+v1)+(2*(0:ℤ)))-v3))))):0≤(-1)*v0+((max (v1+3*0) (((max (4*v2+4*0-0) (2*v2+v1+2*0-v3)))))):=by omega
+theorem _L221 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:((((((((((((8*v0)-(1*v1))-(8*v2))+(3*v3))+(9*v4))-(4*v5))-(5*(v3%2)))+(31*(0:ℤ)))-(17*(0:ℤ)))+(2*v6))+(24*(0:ℤ)))≥0)):0≤8*v0+(-1)*v1+(-8)*v2+(-2)*v3+9*v4+(-4)*v5+10*(((v3)/2))+2*v6:=by omega
+theorem _L222 {v0:ℤ} (h:((v0%4)=0)):0≤(-1)*v0+4*((v0/4)):=by omega
+theorem _L223 {v0 v1:ℤ} (h:((v0%2)=v1)):0≤(-1)*v0+v1+2*((v0/2)):=by omega
+theorem _L224 {v0 v1 v2 v3 v4 v5:ℤ} (h:(((((((((((4*v0)-(2*v1))-(1*v2))+(2*v3))-(3*v4))-(5*(v3%2)))+(17*(0:ℤ)))-(8*(0:ℤ)))+(1*v5))+(1*(1:ℤ)))≥0)):0≤1+4*v0+(-2)*v1+(-1)*v2+(-3)*v3+(-3)*v4+10*(((v3)/2))+v5:=by omega
+theorem _L225 {v0 v1 v2 v3 v4 v5:ℤ} (h:(((((((((((4*v0)-(2*v1))-(1*v2))+(2*v3))-(3*v4))-(5*(v3%2)))+(17*(1:ℤ)))-(8*(1:ℤ)))+(1*v5))+(1*(0:ℤ)))≥0)):0≤9+4*v0+(-2)*v1+(-1)*v2+(-3)*v3+(-3)*v4+10*(((v3)/2))+v5:=by omega
+theorem _L226 {v0 v1 v2:ℤ} (h:(((v0-v1)-((v0-v1)%32))≤v2)):0≤(-32)*(((v0-v1)/32))+v2:=by omega
+theorem _L227 {v0:ℤ} (h:((v0%4)=0)):0≤(-1)*v0+4*((v0)/4):=by omega
+theorem _L228 {v0 v1:ℤ} (h:((v0+v1)≥0)):0≤v0+v1:=by omega
+theorem _L229 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:(((((v0+v1)-v2)-v3)-(((max 0 ((((v4-((v5+1)/2))-v2)-(1:ℤ))+(1:ℤ)))+1)/2))≤v6)):0≤(-1)*v0+(-1)*v1+v2+v3+(((1+((max (0) (v4-(((1+v5)/2))-v2-1+1))))/2))+v6:=by omega
+theorem _L230 {v0 v1 v2 v3:ℤ} (h:((v0+(2*(min v1 v2)))≤v3)):0≤(-1)*v0+(-2)*((min (v1) (v2)))+v3:=by omega
+theorem _L231 {v0 v1 v2 v3 v4 v5:ℤ} (h:v0≤ -v1-2*min (v2+v3) (v4+v5)):(0≤(-1)*v0+(-1)*v1+(-2)*v2+(-2)*v3∨0≤(-1)*v0+(-1)*v1+(-2)*v4+(-2)*v5):=by omega
+theorem _L232 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:0≤6*v0-4*v1-2*v2+v3+11*v4-4*v5-v3%2+28*(1:ℤ)-6*(0:ℤ)+3*v6):0≤6*v0+(-4)*v1+(-2)*v2+2*(((v3)/2))+11*v4+(-4)*v5+28+3*v6:=by omega
+theorem _L233 {v0 v1 v2 v3 v4 v5 v6:ℤ} (h:0≤6*v0-4*v1-2*v2+v3+11*v4-4*v5-v3%2+28*(1:ℤ)-6*(1:ℤ)+3*v6):0≤6*v0+(-4)*v1+(-2)*v2+2*(((v3)/2))+11*v4+(-4)*v5+22+3*v6:=by omega
+theorem _L234 {v0 v1 v2:ℤ} (h:(((v0-v1)-((v0-v1)%2))≤v2)):0≤v2+(-2)*(((v0-v1)/2)):=by omega
+theorem _L235 {v0:ℤ} (h:((v0%4)=0)):0≤v0+(-4)*((v0)/4):=by omega
+theorem _L236 {v0 v1 v2 v3 v4 v5 v6 v7:ℤ} (h:0≤v0-5*v1+12*v2-v3+6*(1:ℤ)+4*v4+5*v5-v6+2*(0:ℤ)+2*v7):0≤v0+(-5)*v1+12*v2+(-1)*v3+6+4*v4+5*v5+(-1)*v6+2*v7:=by omega
+theorem _L237 {v0:ℤ} (h:((v0%8)=0)):0≤(-1)*v0+8*(((v0)/8)):=by omega
+theorem _L238 {v0 v1 v2 v3:ℤ} (h:0<v0→v1+(1:ℤ)-(1:ℤ)≤v2+2*v3):(0≤(-1)*v0∨0≤(-1)*v1+v2+2*v3):=by omega
+theorem _L239 {v0 v1:ℤ} (h:(v0-v1)%8=0):0≤v0+(-1)*v1+(-8)*((v0-v1)/8):=by omega
+theorem _L240 {v0 v1 v2 v3 v4 v5 v6 v7:ℤ} (h:0≤v0-5*v1+12*v2-v3+6*(0:ℤ)+4*v4+5*v5-v6+2*(0:ℤ)+2*v7):0≤v0+(-5)*v1+12*v2+(-1)*v3+4*v4+5*v5+(-1)*v6+2*v7:=by omega
+end L
+end ProximityPrize.SubmissionBinaryLower.ubP.Gap74RePair
 namespace ProximityPrize.SubmissionBinaryLower.uhf
-def uev (e i b H:ℤ):Prop:=(e=0/\i=0/\b=0/\H=0)\/(e=1/\i=0/\b=0/\H=0)\/(e=1/\i=0/\b=0/\H=1)\/(e=1/\i=1/\b=0/\H=0)\/(e=1/\i=1/\b=1/\H=0)
+def uev (e i b H:ℤ):Prop:=(e=0∧i=0∧b=0∧H=0)∨(e=1∧i=0∧b=0∧H=0)∨(e=1∧i=0∧b=0∧H=1)∨(e=1∧i=1∧b=0∧H=0)∨(e=1∧i=1∧b=1∧H=0)
 end ProximityPrize.SubmissionBinaryLower.uhf
+
 namespace ProximityPrize.SubmissionBinaryLower.uhf
 open Lean (RArray)
 open Int.Internal.Linear
@@ -173,14 +1386,14 @@ open ubP
 set_option autoImplicit false
 set_option maxRecDepth 24500
 set_option maxHeartbeats 300000000
-private abbrev l {α:Type}:=@RArray.leaf α
-private abbrev b {α:Type}:=@RArray.branch α
-private abbrev q:=Formula.le (.num 0)
-private abbrev o:=Formula.alt
-private abbrev k:=Expr.num
-private abbrev a:=Expr.add
-private abbrev m:=Expr.mulL
-private abbrev v:=Expr.var
+private abbrev l {α:Type} := @RArray.leaf α
+private abbrev b {α:Type} := @RArray.branch α
+private abbrev q := Formula.le (.num 0)
+private abbrev o := Formula.alt
+private abbrev k := Expr.num
+private abbrev a := Expr.add
+private abbrev m := Expr.mulL
+private abbrev v := Expr.var
 abbrev jVa:=(v 30)
 abbrev jVGS:=(a (k 1) jVa)
 abbrev jVB:=(v 10)
@@ -3829,1720 +5042,39 @@ abbrev jV5w:=(q (a (a jVo jVBS) jVb))
 abbrev jV5x:=(o jVCW (q (a jVd2 jVO)))
 abbrev jV5y:=(a (a (a jVHq jVf) (v 5)) jVB9)
 end ProximityPrize.SubmissionBinaryLower.uhf
+
 namespace ProximityPrize.SubmissionBinaryLower.ubP
 section
 local infixl:75 " >>>ₙ " => Nat.shiftRight
 local infixl:75 " <<<ₙ " => Nat.shiftLeft
 local infixl:70 " %ₙ " => Nat.mod
 local infixl:65 " +ₙ " => Nat.add
-def uCON (d w q t:Nat) : Nat -> Nat -> Nat :=
- Nat.rec (motive:=fun _=>Nat -> Nat) (fun _=>0)
+def uCON (d w q t : Nat) : Nat → Nat → Nat :=
+ Nat.rec (motive := fun _ => Nat → Nat) (fun _ => 0)
   (fun _ rest k =>
-    let g:=k %ₙ (1 <<<ₙ t);let b:=Nat.beq (g+ₙ1) (1 <<<ₙ t);let e:=bif b then (k >>>ₙ t) %ₙ (1 <<<ₙ d) else g;let a:=k >>>ₙ (bif b then t+ₙd else t);let c:=bif Nat.beq q 0 then w else bif Nat.beq (a %ₙ 2) 0 then q else w;let u:=bif Nat.beq q 0 then a else a >>>ₙ 1
-    e +ₙ (((u %ₙ (1 <<<ₙ c)) +ₙ 1) <<<ₙ d) +ₙ (rest (u >>>ₙ c) <<<ₙ (d+ₙw)))
-abbrev jU (h k:Nat) : Gap74.Tree :=
- let d:=(h >>>ₙ 7) %ₙ 16;let w:=h >>>ₙ 20
+    let g := k %ₙ (1 <<<ₙ t)
+    let large := Nat.beq (g+ₙ1) (1 <<<ₙ t)
+    let gap := bif large then (k >>>ₙ t) %ₙ (1 <<<ₙ d) else g
+    let rem := k >>>ₙ (bif large then t+ₙd else t)
+    let wid := bif Nat.beq q 0 then w else bif Nat.beq (rem %ₙ 2) 0 then q else w
+    let u := bif Nat.beq q 0 then rem else rem >>>ₙ 1
+    gap +ₙ (((u %ₙ (1 <<<ₙ wid)) +ₙ 1) <<<ₙ d) +ₙ (rest (u >>>ₙ wid) <<<ₙ (d+ₙw)))
+abbrev jU (h k : Nat) : Gap74.Tree :=
+ let d := (h >>>ₙ 7) %ₙ 16
+ let w := h >>>ₙ 20
  Gap74.Tree.s d (d+ₙw) (h%ₙ128) (uCON d w ((h >>>ₙ 15)%ₙ32) ((h >>>ₙ 11)%ₙ16) (h%ₙ128) k)
 end
 end ProximityPrize.SubmissionBinaryLower.ubP
+
 namespace ProximityPrize.SubmissionBinaryLower.uhf
-abbrev uA:=ubP.Gap74.Tree.s 6 8 3
-abbrev uB:=ubP.Gap74.Tree.s 7 9 3
-abbrev uD:=ubP.Gap74.Tree.s 5 7 3
-abbrev uE:=ubP.Gap74.Tree.s 6 8 5
-abbrev uF:=ubP.jU 7442964
-abbrev uG:=ubP.Gap74.Tree.s 6 9 5
-abbrev uI:=ubP.Gap74.Tree.s 6 8 4
-abbrev uJ:=ubP.jU 7442965
-abbrev uK:=ubP.Gap74.Tree.s 6 8 6
 abbrev uL:=ubP.Gap74.Tree.s 6 7 2
-abbrev uM:=ubP.Gap74.Tree.s 6 9 3
-abbrev uO:=ubP.Gap74.Tree.s 5 6 2
-abbrev uP:=ubP.Gap74.Tree.s 5 7 5
 abbrev uR:=ubP.Gap74.Tree.s 5 8 9
-abbrev uS:=ubP.jU 7442967
 abbrev uU:=ubP.Gap74.Tree.s 6 9 8
-abbrev uW:=ubP.Gap74.Tree.s 5 8 11
-abbrev uAA:=ubP.Gap74.Tree.s 5 8 7
-abbrev uAB:=ubP.Gap74.Tree.s 5 8 8
-abbrev uAC:=ubP.Gap74.Tree.s 5 8 10
-abbrev uAD:=ubP.jU 7442968
-abbrev uAE:=ubP.Gap74.Tree.s 4 6 3
-abbrev uAF:=ubP.Gap74.Tree.s 6 9 7
-abbrev uAG:=ubP.jU 5313046
-abbrev uAH:=ubP.jU 10721951
-abbrev uAI:=ubP.Gap74.Tree.s 5 8 5
-abbrev uAJ:=ubP.jU 7442963
-abbrev uAK:=ubP.jU 10721952
-abbrev uAL:=ubP.jU 7442966
-abbrev uAM:=ubP.jU 9640607
-abbrev uAN:=ubP.Gap74.Tree.s 5 7 4
-abbrev uAO:=ubP.Gap74.Tree.s 7 9 5
-abbrev uAP:=ubP.jU 8524311
-abbrev uAQ:=ubP.Gap74.Tree.s 5 8 6
-abbrev uAR:=ubP.Gap74.Tree.s 7 10 4
-abbrev uAS:=ubP.jU 8524312
-abbrev uAT:=ubP.jU 8559262
-abbrev uAU:=ubP.Gap74.Tree.s 5 8 12
-abbrev uAV:=ubP.jU 7475738
-abbrev uAW:=ubP.Gap74.Tree.s 7 11 4
-abbrev uAX:=ubP.jU 7442969
-abbrev uAY:=ubP.jU 9640609
-abbrev uAZ:=ubP.Gap74.Tree.s 5 8 13
-abbrev uAa:=ubP.jU 6361618
-abbrev uAb:=ubP.jU 8559264
-abbrev uAc:=ubP.Gap74.Tree.s 6 9 6
-abbrev uAd:=ubP.jU 6361622
-abbrev uAe:=ubP.jU 6361624
-abbrev uAf:=ubP.jU 6394392
-abbrev uAg:=ubP.jU 9640604
-abbrev uAh:=ubP.jU 10721950
-abbrev uAi:=ubP.jU 11803297
-abbrev uAj:=ubP.jU 6361621
-abbrev uAk:=ubP.Gap74.Tree.s 4 8 14
-abbrev uAl:=ubP.jU 11803295
-abbrev uAm:=ubP.jU 4264468
-abbrev uAn:=ubP.jU 7477914
-abbrev uAo:=ubP.jU 8557080
-abbrev uAp:=ubP.jU 8559263
-abbrev uAq:=ubP.jU 9607839
-abbrev uAr:=ubP.Gap74.Tree.s 5 8 4
-abbrev uAs:=ubP.jU 10721953
-abbrev uAt:=ubP.jU 6394394
-abbrev uAu:=ubP.jU 6396439
-abbrev uAv:=ubP.jU 7442971
-abbrev uAw:=ubP.Gap74.Tree.s 4 8 16
-abbrev uAx:=ubP.Gap74.Tree.s 4 8 17
-abbrev uAy:=ubP.Gap74.Tree.s 6 11 4
-abbrev uAz:=ubP.Gap74.Tree.s 6 9 4
-abbrev uA0:=ubP.Gap74.Tree.s 6 9 9
-abbrev uA1:=ubP.jU 10721949
-abbrev uA2:=ubP.jU 5315224
-abbrev uA3:=ubP.jU 6361620
-abbrev uA4:=ubP.jU 8557081
-abbrev uA5:=ubP.jU 9640475
-abbrev uA6:=ubP.Gap74.Tree.s 4 7 16
-abbrev uA7:=ubP.Gap74.Tree.s 7 9 4
-abbrev uA8:=ubP.jU 6396565
-abbrev uA9:=ubP.jU 7475740
-abbrev uBA:=ubP.jU 8524313
-abbrev uBB:=ubP.jU 8559257
-abbrev uBC:=ubP.jU 9607836
-abbrev uBD:=ubP.jU 9640603
-abbrev uBE:=ubP.jU 9640605
-abbrev uBF:=ubP.jU 9640606
-abbrev uBG:=ubP.jU 9640608
-abbrev uBH:=ubP.Gap74.Tree.s 5 7 6
-abbrev uBI:=ubP.jU 5313049
-abbrev uBJ:=ubP.jU 6361619
-abbrev uBK:=ubP.jU 7442970
-abbrev uBL:=ubP.jU 8524309
-abbrev uBM:=ubP.jU 8559261
-abbrev uBN:=ubP.jU 9640611
-abbrev uBO:=ubP.Gap74.Tree.s 4 8 15
-abbrev uBP:=ubP.jU 5345813
-abbrev uBQ:=ubP.jU 7410198
-abbrev uBR:=ubP.jU 8559260
-abbrev uBS:=ubP.Gap74.Tree.s 6 10 4
-abbrev uBT:=ubP.Gap74.Tree.s 6 9 11
-abbrev uBU:=ubP.jU 11803296
-abbrev uBV:=ubP.jU 4264470
-abbrev uBW:=ubP.jU 6394391
-abbrev uBX:=ubP.jU 7475736
-abbrev uBY:=ubP.jU 7477916
-abbrev uBZ:=ubP.jU 9640610
-abbrev uBa:=ubP.Gap74.Tree.s 4 5 2
-abbrev uBb:=ubP.Gap74.Tree.s 5 9 10
-abbrev uBc:=ubP.Gap74.Tree.s 5 9 12
-abbrev uBd:=ubP.Gap74.Tree.s 6 10 5
-abbrev uBe:=ubP.Gap74.Tree.s 7 10 3
-abbrev uBf:=ubP.jU 10689184
-abbrev uBg:=ubP.jU 4231700
-abbrev uBh:=ubP.jU 6361623
-abbrev uBi:=ubP.jU 6394393
-abbrev uBj:=ubP.jU 6396568
-abbrev uBk:=ubP.Gap74.Tree.s 4 7 14
-abbrev uBl:=ubP.Gap74.Tree.s 8 10 3
-abbrev uBm:=ubP.jU 4264469
-abbrev uBn:=ubP.jU 6363803
-abbrev uBo:=ubP.jU 6396438
-abbrev uBp:=ubP.jU 6396566
-abbrev uBq:=ubP.jU 8557082
-abbrev uBr:=ubP.jU 8557083
-abbrev uBs:=ubP.jU 8559258
-abbrev uBt:=ubP.jU 9607840
-abbrev uBu:=ubP.jU 9673376
-abbrev uBv:=ubP.Gap74.Tree.s 4 8 18
-abbrev uBw:=ubP.Gap74.Tree.s 5 9 14
-abbrev uBx:=ubP.Gap74.Tree.s 6 8 7
-abbrev uBy:=ubP.jU 11803294
-abbrev uBz:=ubP.jU 5315094
-abbrev uB0:=ubP.jU 6394390
-abbrev uB1:=ubP.jU 6396571
-abbrev uB2:=ubP.jU 7477915
-abbrev uB3:=ubP.jU 7510683
-abbrev uB4:=ubP.jU 9605658
-abbrev uB5:=ubP.jU 9607833
-abbrev uB6:=ubP.Gap74.Tree.s 4 7 11
-abbrev uB7:=ubP.Gap74.Tree.s 5 7 7
-abbrev uB8:=ubP.jU 10689185
-abbrev uB9:=ubP.jU 10721954
-abbrev uCA:=ubP.jU 5313045
-abbrev uCB:=ubP.jU 5313048
-abbrev uCC:=ubP.jU 6361744
-abbrev uCD:=ubP.jU 6394389
-abbrev uCE:=ubP.jU 6396572
-abbrev uCF:=ubP.jU 7443093
-abbrev uCG:=ubP.jU 7475735
-abbrev uCH:=ubP.jU 7477786
-abbrev uCI:=ubP.jU 8524314
-abbrev uCJ:=ubP.jU 8524315
-abbrev uCK:=ubP.jU 8559259
-abbrev uCL:=ubP.jU 9673374
-abbrev uCM:=ubP.Gap74.Tree.s 5 7 9
-abbrev uCN:=ubP.Gap74.Tree.s 6 9 10
-abbrev uCO:=ubP.jU 10721948
-abbrev uCP:=ubP.jU 5313044
-abbrev uCQ:=ubP.jU 5313047
-abbrev uCR:=ubP.jU 5315221
-abbrev uCS:=ubP.jU 5315222
-abbrev uCT:=ubP.jU 5345812
-abbrev uCU:=ubP.jU 6361743
-abbrev uCV:=ubP.jU 7410196
-abbrev uCW:=ubP.jU 7410200
-abbrev uCX:=ubP.jU 7475734
-abbrev uCY:=ubP.jU 8526362
-abbrev uCZ:=ubP.jU 8559135
-abbrev uCa:=ubP.jU 9607838
-abbrev uCb:=ubP.Gap74.Tree.s 3 7 21
-abbrev uCc:=ubP.Gap74.Tree.s 5 7 8
-abbrev uCd:=ubP.Gap74.Tree.s 6 8 8
-abbrev uCe:=ubP.Gap74.Tree.s 6 9 12
-abbrev uCf:=ubP.jU 10689183
-abbrev uCg:=ubP.jU 12884638
-abbrev uCh:=ubP.jU 12884642
-abbrev uCi:=ubP.jU 4231701
-abbrev uCj:=ubP.jU 6363797
-abbrev uCk:=ubP.jU 6394395
-abbrev uCl:=ubP.jU 6396575
-abbrev uCm:=ubP.jU 7445014
-abbrev uCn:=ubP.jU 8524310
-abbrev uCo:=ubP.jU 8559256
-abbrev uCp:=ubP.jU 8559266
-abbrev uCq:=ubP.jU 9605657
-abbrev uCr:=ubP.jU 9640474
-abbrev uCs:=ubP.Gap74.Tree.s 5 8 14
-abbrev uCt:=ubP.Gap74.Tree.s 5 9 9
-abbrev uCu:=ubP.Gap74.Tree.s 6 10 7
-abbrev uCv:=ubP.jU 10721955
-abbrev uCw:=ubP.jU 5313042
-abbrev uCx:=ubP.jU 5313043
-abbrev uCy:=ubP.jU 5313050
-abbrev uCz:=ubP.jU 6361626
-abbrev uC0:=ubP.jU 6394396
-abbrev uC1:=ubP.jU 6396567
-abbrev uC2:=ubP.jU 6429334
-abbrev uC3:=ubP.jU 6429335
-abbrev uC4:=ubP.jU 7445013
-abbrev uC5:=ubP.jU 7445015
-abbrev uC6:=ubP.jU 7475741
-abbrev uC7:=ubP.jU 7477912
-abbrev uC8:=ubP.jU 7508504
-abbrev uC9:=ubP.jU 8557084
-abbrev uDA:=ubP.jU 8559131
-abbrev uDB:=ubP.jU 8561309
-abbrev uDC:=ubP.jU 9638429
-abbrev uDD:=ubP.jU 9638432
-abbrev uDE:=ubP.Gap74.Tree.s 4 5 3
-abbrev uDF:=ubP.Gap74.Tree.s 4 8 20
-abbrev uDG:=ubP.Gap74.Tree.s 4 9 23
-abbrev uDH:=ubP.jU 10721946
-abbrev uDI:=ubP.jU 10754719
-abbrev uDJ:=ubP.jU 12884639
-abbrev uDK:=ubP.jU 4231702
-abbrev uDL:=ubP.jU 5315095
-abbrev uDM:=ubP.jU 5315220
-abbrev uDN:=ubP.jU 6363793
-abbrev uDO:=ubP.jU 6396563
-abbrev uDP:=ubP.jU 6396569
-abbrev uDQ:=ubP.jU 6427159
-abbrev uDR:=ubP.jU 7410201
-abbrev uDS:=ubP.jU 7445011
-abbrev uDT:=ubP.jU 7477787
-abbrev uDU:=ubP.jU 7477917
-abbrev uDV:=ubP.jU 8526491
-abbrev uDW:=ubP.jU 9605655
-abbrev uDX:=ubP.jU 9638426
-abbrev uDY:=ubP.jU 9638428
-abbrev uDZ:=ubP.jU 9673371
-abbrev uDa:=ubP.Gap74.Tree.s 4 7 13
-abbrev uDb:=ubP.Gap74.Tree.s 4 7 15
-abbrev uDc:=ubP.Gap74.Tree.s 4 8 13
-abbrev uDd:=ubP.Gap74.Tree.s 4 8 21
-abbrev uDe:=ubP.Gap74.Tree.s 4 9 25
-abbrev uDf:=ubP.Gap74.Tree.s 5 6 3
-abbrev uDg:=ubP.Gap74.Tree.s 5 8 15
-abbrev uDh:=ubP.Gap74.Tree.s 5 9 7
-abbrev uDi:=ubP.Gap74.Tree.s 6 10 6
-abbrev uDj:=ubP.jU 11803298
-abbrev uDk:=ubP.jU 3183124
-abbrev uDl:=ubP.jU 4264466
-abbrev uDm:=ubP.jU 4264471
-abbrev uDn:=ubP.jU 4264472
-abbrev uDo:=ubP.jU 5313051
-abbrev uDp:=ubP.jU 5313172
-abbrev uDq:=ubP.jU 5315097
-abbrev uDr:=ubP.jU 5345814
-abbrev uDs:=ubP.jU 6361628
-abbrev uDt:=ubP.jU 6363671
-abbrev uDu:=ubP.jU 6363800
-abbrev uDv:=ubP.jU 6396442
-abbrev uDw:=ubP.jU 6396570
-abbrev uDx:=ubP.jU 6427160
-abbrev uDy:=ubP.jU 7410195
-abbrev uDz:=ubP.jU 7410199
-abbrev uD0:=ubP.jU 7445142
-abbrev uD1:=ubP.jU 7477785
-abbrev uD2:=ubP.jU 7477913
-abbrev uD3:=ubP.jU 8526488
-abbrev uD4:=ubP.jU 8526494
-abbrev uD5:=ubP.jU 9638427
-abbrev uD6:=ubP.jU 9640473
-abbrev uD7:=ubP.jU 9640601
-abbrev uD8:=ubP.jU 9673373
-abbrev uD9:=ubP.jU 9673375
-abbrev uEA:=ubP.Gap74.Tree.s 4 8 19
-abbrev uEB:=ubP.Gap74.Tree.s 4 9 21
-abbrev uEC:=ubP.Gap74.Tree.s 7 8 2
-abbrev uED:=ubP.jU 11770527
-abbrev uEE:=ubP.jU 11770530
-abbrev uEF:=ubP.jU 11803293
-abbrev uEG:=ubP.jU 12884636
-abbrev uEH:=ubP.jU 5313041
-abbrev uEI:=ubP.jU 5315226
-abbrev uEJ:=ubP.jU 5345816
-abbrev uEK:=ubP.jU 5347863
-abbrev uEL:=ubP.jU 6361625
-abbrev uEM:=ubP.jU 6363792
-abbrev uEN:=ubP.jU 6394523
-abbrev uEO:=ubP.jU 6396441
-abbrev uEP:=ubP.jU 6396564
-abbrev uEQ:=ubP.jU 6396573
-abbrev uER:=ubP.jU 6427161
-abbrev uES:=ubP.jU 7475737
-abbrev uET:=ubP.jU 7477910
-abbrev uEU:=ubP.jU 7477911
-abbrev uEV:=ubP.jU 7510684
-abbrev uEW:=ubP.jU 8491540
-abbrev uEX:=ubP.jU 8491543
-abbrev uEY:=ubP.jU 8526363
-abbrev uEZ:=ubP.jU 8559133
-abbrev uEa:=ubP.jU 8559265
-abbrev uEb:=ubP.jU 9605660
-abbrev uEc:=ubP.jU 9607841
-abbrev uEd:=ubP.jU 9638558
-abbrev uEe:=ubP.jU 9640602
-abbrev uEf:=ubP.Gap74.Tree.s 3 7 23
-abbrev uEg:=ubP.Gap74.Tree.s 4 8 12
-abbrev uEh:=ubP.Gap74.Tree.s 4 9 19
-abbrev uEi:=ubP.Gap74.Tree.s 4 9 20
-abbrev uEj:=ubP.Gap74.Tree.s 5 8 16
-abbrev uEk:=ubP.Gap74.Tree.s 5 9 15
-abbrev uEl:=ubP.Gap74.Tree.s 5 9 17
-abbrev uEm:=ubP.Gap74.Tree.s 7 10 5
-abbrev uEn:=ubP.jU 10723996
-abbrev uEo:=ubP.jU 10723997
-abbrev uEp:=ubP.jU 10754721
-abbrev uEr:=ubP.jU 3183125
-abbrev uEs:=ubP.jU 4264467
-abbrev uEt:=ubP.jU 4266645
-abbrev uEu:=ubP.jU 5280399
-abbrev uEv:=ubP.jU 5315093
-abbrev uEw:=ubP.jU 5315098
-abbrev uEx:=ubP.jU 5345817
-abbrev uEy:=ubP.jU 5347988
-abbrev uEz:=ubP.jU 6361617
-abbrev uE0:=ubP.jU 6363795
-abbrev uE1:=ubP.jU 6363796
-abbrev uE2:=ubP.jU 6394397
-abbrev uE3:=ubP.jU 6396440
-abbrev uE4:=ubP.jU 7410194
-abbrev uE5:=ubP.jU 7443092
-abbrev uE6:=ubP.jU 7445148
-abbrev uE7:=ubP.jU 7475865
-abbrev uE8:=ubP.jU 7475868
-abbrev uE9:=ubP.jU 7477784
-abbrev uFA:=ubP.jU 8557079
-abbrev uFB:=ubP.jU 8559130
-abbrev uFC:=ubP.jU 8559132
-abbrev uFD:=ubP.jU 8592025
-abbrev uFE:=ubP.jU 9607835
-abbrev uFF:=ubP.jU 9607837
-abbrev uFG:=ubP.jU 9640476
-abbrev uFH:=ubP.jU 9673377
-abbrev uFI:=ubP.Gap74.Tree.s 4 7 12
-abbrev uFJ:=ubP.Gap74.Tree.s 5 8 17
-abbrev uFK:=ubP.Gap74.Tree.s 5 8 3
-abbrev uFL:=ubP.Gap74.Tree.s 7 10 6
-abbrev uFM:=ubP.jU 10656415
-abbrev uFN:=ubP.jU 10689182
-abbrev uFO:=ubP.jU 10721947
-abbrev uFP:=ubP.jU 11770526
-abbrev uFQ:=ubP.jU 12884640
-abbrev uFR:=ubP.jU 12884643
-abbrev uFS:=ubP.jU 5315223
-abbrev uFT:=ubP.jU 5347992
-abbrev uFU:=ubP.jU 5347993
-abbrev uFV:=ubP.jU 6361616
-abbrev uFW:=ubP.jU 6361746
-abbrev uFX:=ubP.jU 6363673
-abbrev uFY:=ubP.jU 6363794
-abbrev uFZ:=ubP.jU 6363799
-abbrev uFa:=ubP.jU 7410197
-abbrev uFb:=ubP.jU 7410202
-abbrev uFc:=ubP.jU 7445012
-abbrev uFd:=ubP.jU 7445149
-abbrev uFe:=ubP.jU 7475739
-abbrev uFf:=ubP.jU 7477790
-abbrev uFg:=ubP.jU 7508508
-abbrev uFh:=ubP.jU 8491539
-abbrev uFi:=ubP.jU 8491544
-abbrev uFj:=ubP.jU 8524441
-abbrev uFk:=ubP.jU 8526359
-abbrev uFl:=ubP.jU 8557085
-abbrev uFm:=ubP.jU 9607834
-abbrev uFn:=ubP.jU 9607842
-abbrev uFo:=ubP.jU 9640477
-abbrev uFp:=ubP.jU 9640481
-abbrev uFq:=ubP.jU 9642653
-abbrev uFr:=ubP.Gap74.Tree.s 5 9 16
-abbrev uFs:=ubP.Gap74.Tree.s 6 7 3
-abbrev uFt:=ubP.jU 10656416
-abbrev uFu:=ubP.jU 10689181
-abbrev uFv:=ubP.jU 10719771
-abbrev uFw:=ubP.jU 10719773
-abbrev uFx:=ubP.jU 3183121
-abbrev uFy:=ubP.jU 5315091
-abbrev uFz:=ubP.jU 5315217
-abbrev uF0:=ubP.jU 5315227
-abbrev uF1:=ubP.jU 5345811
-abbrev uF2:=ubP.jU 5345815
-abbrev uF3:=ubP.jU 6363667
-abbrev uF4:=ubP.jU 6363672
-abbrev uF5:=ubP.jU 6394519
-abbrev uF6:=ubP.jU 6394521
-abbrev uF7:=ubP.jU 6396437
-abbrev uF8:=ubP.jU 6396561
-abbrev uF9:=ubP.jU 6396574
-abbrev uGA:=ubP.jU 6429333
-abbrev uGB:=ubP.jU 6429339
-abbrev uGC:=ubP.jU 7442838
-abbrev uGD:=ubP.jU 7445143
-abbrev uGE:=ubP.jU 7477909
-abbrev uGF:=ubP.jU 7477918
-abbrev uGG:=ubP.jU 8491542
-abbrev uGH:=ubP.jU 8491545
-abbrev uGI:=ubP.jU 8524308
-abbrev uGJ:=ubP.jU 8526360
-abbrev uGK:=ubP.jU 8526493
-abbrev uGL:=ubP.jU 8559254
-abbrev uGM:=ubP.jU 8592029
-abbrev uGN:=ubP.jU 9607706
-abbrev uGO:=ubP.jU 9607709
-abbrev uGP:=ubP.jU 9607831
-abbrev uGQ:=ubP.jU 9607832
-abbrev uGR:=ubP.jU 9638430
-abbrev uGS:=ubP.jU 9640599
-abbrev uGT:=ubP.jU 9673369
-abbrev uGU:=ubP.jU 9673372
-abbrev uGV:=ubP.Gap74.Tree.s 3 9 23
-abbrev uGW:=ubP.Gap74.Tree.s 4 7 17
-abbrev uGX:=ubP.Gap74.Tree.s 5 7 10
-abbrev uGY:=ubP.Gap74.Tree.s 6 10 3
-abbrev uGZ:=ubP.Gap74.Tree.s 6 9 13
-abbrev uGa:=ubP.Gap74.Tree.s 7 11 5
-abbrev uGb:=ubP.jU 10689180
-abbrev uGc:=ubP.jU 10721818
-abbrev uGd:=ubP.jU 10721826
-abbrev uGe:=ubP.jU 11770528
-abbrev uGf:=ubP.jU 11803289
-abbrev uGg:=ubP.jU 11803292
-abbrev uGh:=ubP.jU 11836061
-abbrev uGi:=ubP.jU 13900446
-abbrev uGj:=ubP.jU 4264591
-abbrev uGk:=ubP.jU 4264593
-abbrev uGl:=ubP.jU 4266644
-abbrev uGm:=ubP.jU 5282451
-abbrev uGn:=ubP.jU 5315216
-abbrev uGo:=ubP.jU 5347987
-abbrev uGp:=ubP.jU 6363669
-abbrev uGq:=ubP.jU 6363798
-abbrev uGr:=ubP.jU 6363801
-abbrev uGs:=ubP.jU 6363802
-abbrev uGt:=ubP.jU 6394388
-abbrev uGu:=ubP.jU 6394522
-abbrev uGv:=ubP.jU 6396443
-abbrev uGw:=ubP.jU 6396445
-abbrev uGx:=ubP.jU 6427162
-abbrev uGy:=ubP.jU 6429207
-abbrev uGz:=ubP.jU 6429341
-abbrev uG0:=ubP.jU 7445139
-abbrev uG1:=ubP.jU 7445141
-abbrev uG2:=ubP.jU 7445146
-abbrev uG3:=ubP.jU 7445147
-abbrev uG4:=ubP.jU 7475866
-abbrev uG5:=ubP.jU 7477792
-abbrev uG6:=ubP.jU 7477919
-abbrev uG7:=ubP.jU 7508505
-abbrev uG8:=ubP.jU 7508507
-abbrev uG9:=ubP.jU 7510680
-abbrev uHA:=ubP.jU 7510681
-abbrev uHB:=ubP.jU 7510685
-abbrev uHC:=ubP.jU 8526486
-abbrev uHD:=ubP.jU 8526490
-abbrev uHE:=ubP.jU 8526497
-abbrev uHF:=ubP.jU 8557077
-abbrev uHG:=ubP.jU 8557078
-abbrev uHH:=ubP.jU 8559134
-abbrev uHI:=ubP.jU 8559255
-abbrev uHJ:=ubP.jU 8559267
-abbrev uHK:=ubP.jU 8592032
-abbrev uHL:=ubP.jU 8592033
-abbrev uHM:=ubP.jU 9607705
-abbrev uHN:=ubP.jU 9607843
-abbrev uHO:=ubP.jU 9638554
-abbrev uHP:=ubP.jU 9642656
-abbrev uHQ:=ubP.jU 9673378
-abbrev uHR:=ubP.Gap74.Tree.s 4 9 15
-abbrev uHS:=ubP.Gap74.Tree.s 5 7 11
-abbrev uHT:=ubP.Gap74.Tree.s 5 9 11
-abbrev uHU:=ubP.Gap74.Tree.s 5 9 13
-abbrev uHV:=ubP.Gap74.Tree.s 6 10 9
-abbrev uHW:=ubP.Gap74.Tree.s 6 8 9
-abbrev uHX:=ubP.jU 10687002
-abbrev uHY:=ubP.jU 10721824
-abbrev uHZ:=ubP.jU 11737758
-abbrev uHa:=ubP.jU 11770529
-abbrev uHb:=ubP.jU 11836064
-abbrev uHc:=ubP.jU 11836065
-abbrev uHd:=ubP.jU 4231698
-abbrev uHe:=ubP.jU 4266643
-abbrev uHf:=ubP.jU 4266647
-abbrev uHg:=ubP.jU 5280279
-abbrev uHh:=ubP.jU 5282450
-abbrev uHi:=ubP.jU 5315099
-abbrev uHj:=ubP.jU 5315225
-abbrev uHk:=ubP.jU 6363674
-abbrev uHl:=ubP.jU 6394517
-abbrev uHm:=ubP.jU 6394518
-abbrev uHn:=ubP.jU 6429336
-abbrev uHo:=ubP.jU 6429340
-abbrev uHp:=ubP.jU 7443094
-abbrev uHq:=ubP.jU 7443097
-abbrev uHr:=ubP.jU 7445021
-abbrev uHs:=ubP.jU 7475864
-abbrev uHt:=ubP.jU 7477782
-abbrev uHu:=ubP.jU 7510554
-abbrev uHv:=ubP.jU 8491541
-abbrev uHw:=ubP.jU 8524316
-abbrev uHx:=ubP.jU 8526358
-abbrev uHy:=ubP.jU 8526361
-abbrev uHz:=ubP.jU 8526492
-abbrev uH0:=ubP.jU 8559128
-abbrev uH1:=ubP.jU 8589851
-abbrev uH2:=ubP.jU 8589853
-abbrev uH3:=ubP.jU 8592030
-abbrev uH4:=ubP.jU 9605656
-abbrev uH5:=ubP.jU 9605661
-abbrev uH6:=ubP.jU 9607707
-abbrev uH7:=ubP.jU 9640478
-abbrev uH8:=ubP.jU 9642654
-abbrev uH9:=ubP.jU 9673379
-abbrev uIA:=ubP.Gap74.Tree.s 3 7 20
-abbrev uIB:=ubP.Gap74.Tree.s 4 7 19
-abbrev uIC:=ubP.Gap74.Tree.s 4 9 16
-abbrev uID:=ubP.Gap74.Tree.s 4 9 17
-abbrev uIE:=ubP.Gap74.Tree.s 5 9 8
-abbrev uIF:=ubP.Gap74.Tree.s 6 10 8
-abbrev uIG:=ubP.Gap74.Tree.s 6 8 10
-abbrev uIH:=ubP.Gap74.Tree.s 6 9 14
-abbrev uII:=ubP.Gap74.Tree.s 7 9 6
-abbrev uIJ:=ubP.Gap74.Tree.s 7 9 8
-abbrev uIK:=ubP.jU 10687009
-abbrev uIL:=ubP.jU 10689187
-abbrev uIM:=ubP.jU 10719776
-abbrev uIN:=ubP.jU 10754720
-abbrev uIO:=ubP.jU 11770397
-abbrev uIP:=ubP.jU 11770398
-abbrev uIQ:=ubP.jU 11801246
-abbrev uIR:=ubP.jU 11803165
-abbrev uIS:=ubP.jU 11803290
-abbrev uIT:=ubP.jU 12884637
-abbrev uIU:=ubP.jU 3185298
-abbrev uIV:=ubP.jU 4231699
-abbrev uIW:=ubP.jU 4264465
-abbrev uIX:=ubP.jU 4266517
-abbrev uIY:=ubP.jU 5280276
-abbrev uIZ:=ubP.jU 5313040
-abbrev uIa:=ubP.jU 5313175
-abbrev uIb:=ubP.jU 5313177
-abbrev uIc:=ubP.jU 5345946
-abbrev uId:=ubP.jU 5347994
-abbrev uIe:=ubP.jU 6363670
-abbrev uIf:=ubP.jU 6394387
-abbrev uIg:=ubP.jU 6396560
-abbrev uIh:=ubP.jU 6398616
-abbrev uIi:=ubP.jU 6427163
-abbrev uIj:=ubP.jU 6427289
-abbrev uIk:=ubP.jU 6429210
-abbrev uIl:=ubP.jU 6429337
-abbrev uIm:=ubP.jU 7412248
-abbrev uIn:=ubP.jU 7442962
-abbrev uIo:=ubP.jU 7445017
-abbrev uIp:=ubP.jU 7445145
-abbrev uIq:=ubP.jU 7475609
-abbrev uIr:=ubP.jU 7475743
-abbrev uIs:=ubP.jU 7479963
-abbrev uIt:=ubP.jU 7508509
-abbrev uIu:=ubP.jU 7510679
-abbrev uIv:=ubP.jU 8524438
-abbrev uIw:=ubP.jU 8526487
-abbrev uIx:=ubP.jU 8526496
-abbrev uIy:=ubP.jU 8559129
-abbrev uIz:=ubP.jU 8559137
-abbrev uI0:=ubP.jU 8561310
-abbrev uI1:=ubP.jU 8561312
-abbrev uI2:=ubP.jU 8592023
-abbrev uI3:=ubP.jU 9575069
-abbrev uI4:=ubP.jU 9605659
-abbrev uI5:=ubP.jU 9605785
-abbrev uI6:=ubP.jU 9607830
-abbrev uI7:=ubP.jU 9638425
-abbrev uI8:=ubP.jU 9640483
-abbrev uI9:=ubP.jU 9640612
-abbrev uJA:=ubP.Gap74.Tree.s 5 9 18
-abbrev uJB:=ubP.Gap74.Tree.s 5 9 6
-abbrev uJC:=ubP.jU 10656417
-abbrev uJD:=ubP.jU 10689186
-abbrev uJE:=ubP.jU 10691229
-abbrev uJF:=ubP.jU 10719770
-abbrev uJG:=ubP.jU 10721819
-abbrev uJH:=ubP.jU 10721945
-abbrev uJI:=ubP.jU 10723998
-abbrev uJJ:=ubP.jU 10756765
-abbrev uJK:=ubP.jU 11801116
-abbrev uJL:=ubP.jU 11801120
-abbrev uJM:=ubP.jU 11803287
-abbrev uJN:=ubP.jU 11836060
-abbrev uJO:=ubP.jU 11836063
-abbrev uJP:=ubP.jU 12819100
-abbrev uJQ:=ubP.jU 12819101
-abbrev uJR:=ubP.jU 12819102
-abbrev uJS:=ubP.jU 12917408
-abbrev uJT:=ubP.jU 4233878
-abbrev uJU:=ubP.jU 4264592
-abbrev uJV:=ubP.jU 5282449
-abbrev uJW:=ubP.jU 5312919
-abbrev uJX:=ubP.jU 5313173
-abbrev uJY:=ubP.jU 5345941
-abbrev uJZ:=ubP.jU 6361500
-abbrev uJa:=ubP.jU 6361747
-abbrev uJb:=ubP.jU 6361748
-abbrev uJc:=ubP.jU 6361749
-abbrev uJd:=ubP.jU 6363677
-abbrev uJe:=ubP.jU 6396562
-abbrev uJf:=ubP.jU 6427156
-abbrev uJg:=ubP.jU 6427158
-abbrev uJh:=ubP.jU 7412243
-abbrev uJi:=ubP.jU 7442961
-abbrev uJj:=ubP.jU 7443098
-abbrev uJk:=ubP.jU 7445018
-abbrev uJl:=ubP.jU 7445144
-abbrev uJm:=ubP.jU 7445151
-abbrev uJn:=ubP.jU 7475742
-abbrev uJo:=ubP.jU 7475863
-abbrev uJp:=ubP.jU 7477783
-abbrev uJq:=ubP.jU 7508632
-abbrev uJr:=ubP.jU 7510553
-abbrev uJs:=ubP.jU 7510686
-abbrev uJt:=ubP.jU 8491417
-abbrev uJu:=ubP.jU 8526367
-abbrev uJv:=ubP.jU 8557086
-abbrev uJw:=ubP.jU 8557210
-abbrev uJx:=ubP.jU 8559136
-abbrev uJy:=ubP.jU 8561308
-abbrev uJz:=ubP.jU 8589852
-abbrev uJ0:=ubP.jU 8591900
-abbrev uJ1:=ubP.jU 8592031
-abbrev uJ2:=ubP.jU 9640479
-abbrev uJ3:=ubP.jU 9640600
-abbrev uJ4:=ubP.jU 9640613
-abbrev uJ5:=ubP.jU 9671195
-abbrev uJ6:=ubP.jU 9671197
-abbrev uJ7:=ubP.Gap74.Tree.s 3 7 24
-abbrev uJ8:=ubP.Gap74.Tree.s 3 8 22
-abbrev uJ9:=ubP.Gap74.Tree.s 3 9 25
-abbrev uKA:=ubP.Gap74.Tree.s 4 11 23
-abbrev uKB:=ubP.Gap74.Tree.s 4 7 9
-abbrev uKC:=ubP.Gap74.Tree.s 4 8 11
-abbrev uKD:=ubP.Gap74.Tree.s 5 8 18
-abbrev uKE:=ubP.jU 10687001
-abbrev uKF:=ubP.jU 10687004
-abbrev uKG:=ubP.jU 10687007
-abbrev uKH:=ubP.jU 10689049
-abbrev uKI:=ubP.jU 10719774
-abbrev uKJ:=ubP.jU 10719898
-abbrev uKK:=ubP.jU 10719903
-abbrev uKL:=ubP.jU 10721942
-abbrev uKM:=ubP.jU 10754712
-abbrev uKN:=ubP.jU 10754713
-abbrev uKO:=ubP.jU 10754714
-abbrev uKP:=ubP.jU 10754717
-abbrev uKQ:=ubP.jU 11768350
-abbrev uKR:=ubP.jU 11801117
-abbrev uKS:=ubP.jU 11803299
-abbrev uKT:=ubP.jU 11803301
-abbrev uKU:=ubP.jU 11805346
-abbrev uKV:=ubP.jU 12851869
-abbrev uKW:=ubP.jU 12884641
-abbrev uKX:=ubP.jU 12917407
-abbrev uKY:=ubP.jU 13867675
-abbrev uKZ:=ubP.jU 13867679
-abbrev uKa:=ubP.jU 13900439
-abbrev uKb:=ubP.jU 13965982
-abbrev uKc:=ubP.jU 13965983
-abbrev uKd:=ubP.jU 13965987
-abbrev uKe:=ubP.jU 3183246
-abbrev uKf:=ubP.jU 3185297
-abbrev uKg:=ubP.jU 4231703
-abbrev uKh:=ubP.jU 4231828
-abbrev uKi:=ubP.jU 4264473
-abbrev uKj:=ubP.jU 4264596
-abbrev uKk:=ubP.jU 4266515
-abbrev uKl:=ubP.jU 4266648
-abbrev uKm:=ubP.jU 5280273
-abbrev uKn:=ubP.jU 5310996
-abbrev uKo:=ubP.jU 5315092
-abbrev uKp:=ubP.jU 5315218
-abbrev uKq:=ubP.jU 5345942
-abbrev uKr:=ubP.jU 5347990
-abbrev uKs:=ubP.jU 6296088
-abbrev uKt:=ubP.jU 6359565
-abbrev uKu:=ubP.jU 6361498
-abbrev uKv:=ubP.jU 6361629
-abbrev uKw:=ubP.jU 6361745
-abbrev uKx:=ubP.jU 6363804
-abbrev uKy:=ubP.jU 6394266
-abbrev uKz:=ubP.jU 6396436
-abbrev uK0:=ubP.jU 6427286
-abbrev uK1:=ubP.jU 6429338
-abbrev uK2:=ubP.jU 7410059
-abbrev uK3:=ubP.jU 7410073
-abbrev uK4:=ubP.jU 7412247
-abbrev uK5:=ubP.jU 7442839
-abbrev uK6:=ubP.jU 7442840
-abbrev uK7:=ubP.jU 7442842
-abbrev uK8:=ubP.jU 7443091
-abbrev uK9:=ubP.jU 7443099
-abbrev uLA:=ubP.jU 7477791
-abbrev uLB:=ubP.jU 7508506
-abbrev uLC:=ubP.jU 7508633
-abbrev uLD:=ubP.jU 7510678
-abbrev uLE:=ubP.jU 7510682
-abbrev uLF:=ubP.jU 8491668
-abbrev uLG:=ubP.jU 8524186
-abbrev uLH:=ubP.jU 8524442
-abbrev uLI:=ubP.jU 8526364
-abbrev uLJ:=ubP.jU 8526365
-abbrev uLK:=ubP.jU 8526489
-abbrev uLL:=ubP.jU 8557088
-abbrev uLM:=ubP.jU 8557213
-abbrev uLN:=ubP.jU 8557214
-abbrev uLO:=ubP.jU 8559268
-abbrev uLP:=ubP.jU 8589855
-abbrev uLQ:=ubP.jU 8592024
-abbrev uLR:=ubP.jU 9572888
-abbrev uLS:=ubP.jU 9605665
-abbrev uLT:=ubP.jU 9605786
-abbrev uLU:=ubP.jU 9605790
-abbrev uLV:=ubP.jU 9605791
-abbrev uLW:=ubP.jU 9605792
-abbrev uLX:=ubP.jU 9607708
-abbrev uLY:=ubP.jU 9607710
-abbrev uLZ:=ubP.jU 9640598
-abbrev uLa:=ubP.jU 9642655
-abbrev uLb:=ubP.jU 9673370
-abbrev uLc:=ubP.Gap74.Tree.s 3 9 24
-abbrev uLd:=ubP.Gap74.Tree.s 4 7 18
-abbrev uLe:=ubP.Gap74.Tree.s 4 8 22
-abbrev uLf:=ubP.Gap74.Tree.s 4 9 24
-abbrev uLg:=ubP.Gap74.Tree.s 5 7 12
-abbrev uLh:=ubP.Gap74.Tree.s 5 9 20
-abbrev uLi:=ubP.Gap74.Tree.s 6 10 10
-abbrev uLj:=ubP.Gap74.Tree.s 7 10 8
-abbrev uLk:=ubP.jU 10656414
-abbrev uLl:=ubP.jU 10719768
-abbrev uLm:=ubP.jU 10721816
-abbrev uLn:=ubP.jU 10721823
-abbrev uLo:=ubP.jU 10723999
-abbrev uLp:=ubP.jU 10724000
-abbrev uLq:=ubP.jU 10724001
-abbrev uLr:=ubP.jU 11737756
-abbrev uLs:=ubP.jU 11737759
-abbrev uLt:=ubP.jU 11770522
-abbrev uLu:=ubP.jU 11770525
-abbrev uLv:=ubP.jU 11803163
-abbrev uLw:=ubP.jU 11803291
-abbrev uLx:=ubP.jU 11836058
-abbrev uLy:=ubP.jU 12819099
-abbrev uLz:=ubP.jU 12851873
-abbrev uL0:=ubP.jU 12884635
-abbrev uL1:=ubP.jU 12917409
-abbrev uL2:=ubP.jU 13965984
-abbrev uL3:=ubP.jU 13998752
-abbrev uL4:=ubP.jU 15014562
-abbrev uL5:=ubP.jU 3183245
-abbrev uL6:=ubP.jU 3185296
-abbrev uL7:=ubP.jU 4231697
-abbrev uL8:=ubP.jU 4231704
-abbrev uL9:=ubP.jU 4231949
-abbrev uMA:=ubP.jU 4233747
-abbrev uMB:=ubP.jU 4233877
-abbrev uMC:=ubP.jU 4266640
-abbrev uMD:=ubP.jU 4266642
-abbrev uME:=ubP.jU 4266646
-abbrev uMF:=ubP.jU 4266652
-abbrev uMG:=ubP.jU 5280277
-abbrev uMH:=ubP.jU 5280280
-abbrev uMI:=ubP.jU 5280397
-abbrev uMJ:=ubP.jU 5313168
-abbrev uMK:=ubP.jU 5313170
-abbrev uML:=ubP.jU 5315090
-abbrev uMM:=ubP.jU 5317265
-abbrev uMN:=ubP.jU 5317270
-abbrev uMO:=ubP.jU 5345943
-abbrev uMP:=ubP.jU 5345945
-abbrev uMQ:=ubP.jU 6361750
-abbrev uMR:=ubP.jU 6363675
-abbrev uMS:=ubP.jU 6394386
-abbrev uMT:=ubP.jU 6396444
-abbrev uMU:=ubP.jU 6396446
-abbrev uMV:=ubP.jU 6396576
-abbrev uMW:=ubP.jU 6396821
-abbrev uMX:=ubP.jU 6429208
-abbrev uMY:=ubP.jU 6429330
-abbrev uMZ:=ubP.jU 7410074
-abbrev uMa:=ubP.jU 7442972
-abbrev uMb:=ubP.jU 7442973
-abbrev uMc:=ubP.jU 7445019
-abbrev uMd:=ubP.jU 7445022
-abbrev uMe:=ubP.jU 7475610
-abbrev uMf:=ubP.jU 7475732
-abbrev uMg:=ubP.jU 7477788
-abbrev uMh:=ubP.jU 7479959
-abbrev uMi:=ubP.jU 7508503
-abbrev uMj:=ubP.jU 8491546
-abbrev uMk:=ubP.jU 8557209
-abbrev uMl:=ubP.jU 8559127
-abbrev uMm:=ubP.jU 8559253
-abbrev uMn:=ubP.jU 8561304
-abbrev uMo:=ubP.jU 8561307
-abbrev uMp:=ubP.jU 8589854
-abbrev uMq:=ubP.jU 8591901
-abbrev uMr:=ubP.jU 8592026
-abbrev uMs:=ubP.jU 8592027
-abbrev uMt:=ubP.jU 8592034
-abbrev uMu:=ubP.jU 9605787
-abbrev uMv:=ubP.jU 9605789
-abbrev uMw:=ubP.jU 9607844
-abbrev uMx:=ubP.jU 9609885
-abbrev uMy:=ubP.jU 9638424
-abbrev uMz:=ubP.jU 9638559
-abbrev uM0:=ubP.jU 9671193
-abbrev uM1:=ubP.jU 9673367
-abbrev uM2:=ubP.jU 9675421
-abbrev uM3:=ubP.Gap74.Tree.s 3 7 22
-abbrev uM4:=ubP.Gap74.Tree.s 4 12 21
-abbrev uM5:=ubP.Gap74.Tree.s 4 9 22
-abbrev uM6:=ubP.Gap74.Tree.s 5 10 14
-abbrev uM7:=ubP.Gap74.Tree.s 5 10 18
-abbrev uM8:=ubP.Gap74.Tree.s 7 10 7
-abbrev uM9:=ubP.Gap74.Tree.s 8 12 4
-abbrev uNA:=ubP.jU 10654101
-abbrev uNB:=ubP.jU 10656409
-abbrev uNC:=ubP.jU 10656412
-abbrev uND:=ubP.jU 10656418
-abbrev uNE:=ubP.jU 10687005
-abbrev uNF:=ubP.jU 10689177
-abbrev uNG:=ubP.jU 10689179
-abbrev uNH:=ubP.jU 10719769
-abbrev uNI:=ubP.jU 10721820
-abbrev uNJ:=ubP.jU 10721827
-abbrev uNK:=ubP.jU 10721830
-abbrev uNL:=ubP.jU 10721958
-abbrev uNM:=ubP.jU 10752542
-abbrev uNN:=ubP.jU 10754718
-abbrev uNO:=ubP.jU 10754722
-abbrev uNP:=ubP.jU 11768347
-abbrev uNQ:=ubP.jU 11770531
-abbrev uNR:=ubP.jU 11803164
-abbrev uNS:=ubP.jU 11803300
-abbrev uNT:=ubP.jU 11805341
-abbrev uNU:=ubP.jU 11805343
-abbrev uNV:=ubP.jU 12819096
-abbrev uNW:=ubP.jU 12849692
-abbrev uNX:=ubP.jU 12849693
-abbrev uNY:=ubP.jU 12851872
-abbrev uNZ:=ubP.jU 12882463
-abbrev uNa:=ubP.jU 12882592
-abbrev uNb:=ubP.jU 12886687
-abbrev uNc:=ubP.jU 13867678
-abbrev uNd:=ubP.jU 13933214
-abbrev uNe:=ubP.jU 3183123
-abbrev uNf:=ubP.jU 3185294
-abbrev uNg:=ubP.jU 4231823
-abbrev uNh:=ubP.jU 4231825
-abbrev uNi:=ubP.jU 4233748
-abbrev uNj:=ubP.jU 4233879
-abbrev uNk:=ubP.jU 4264342
-abbrev uNl:=ubP.jU 4264343
-abbrev uNm:=ubP.jU 4264595
-abbrev uNn:=ubP.jU 4264597
-abbrev uNo:=ubP.jU 4266641
-abbrev uNp:=ubP.jU 5280272
-abbrev uNq:=ubP.jU 5280278
-abbrev uNr:=ubP.jU 5280400
-abbrev uNs:=ubP.jU 5282452
-abbrev uNt:=ubP.jU 5313052
-abbrev uNu:=ubP.jU 5313178
-abbrev uNv:=ubP.jU 5313179
-abbrev uNw:=ubP.jU 5315102
-abbrev uNx:=ubP.jU 5315219
-abbrev uNy:=ubP.jU 5315228
-abbrev uNz:=ubP.jU 5347989
-abbrev uN0:=ubP.jU 6361499
-abbrev uN1:=ubP.jU 6361753
-abbrev uN2:=ubP.jU 6363668
-abbrev uN3:=ubP.jU 6363790
-abbrev uN4:=ubP.jU 6363805
-abbrev uN5:=ubP.jU 6394400
-abbrev uN6:=ubP.jU 6394520
-abbrev uN7:=ubP.jU 6394526
-abbrev uN8:=ubP.jU 6396435
-abbrev uN9:=ubP.jU 6396693
-abbrev uOA:=ubP.jU 6427157
-abbrev uOB:=ubP.jU 6427164
-abbrev uOC:=ubP.jU 6427165
-abbrev uOD:=ubP.jU 6427287
-abbrev uOE:=ubP.jU 6427288
-abbrev uOF:=ubP.jU 6429209
-abbrev uOG:=ubP.jU 6429331
-abbrev uOH:=ubP.jU 6429332
-abbrev uOI:=ubP.jU 7410324
-abbrev uOJ:=ubP.jU 7412242
-abbrev uOK:=ubP.jU 7442841
-abbrev uOL:=ubP.jU 7445016
-abbrev uOM:=ubP.jU 7445023
-abbrev uON:=ubP.jU 7475861
-abbrev uOO:=ubP.jU 7477780
-abbrev uOP:=ubP.jU 7477781
-abbrev uOQ:=ubP.jU 7477920
-abbrev uOR:=ubP.jU 7477921
-abbrev uOS:=ubP.jU 7508636
-abbrev uOT:=ubP.jU 7510551
-abbrev uOU:=ubP.jU 7510556
-abbrev uOV:=ubP.jU 8460821
-abbrev uOW:=ubP.jU 8493588
-abbrev uOX:=ubP.jU 8493590
-abbrev uOY:=ubP.jU 8524185
-abbrev uOZ:=ubP.jU 8526495
-abbrev uOa:=ubP.jU 8557087
-abbrev uOb:=ubP.jU 8557206
-abbrev uOc:=ubP.jU 8557207
-abbrev uOd:=ubP.jU 8557211
-abbrev uOe:=ubP.jU 8589978
-abbrev uOf:=ubP.jU 8591898
-abbrev uOg:=ubP.jU 8591899
-abbrev uOh:=ubP.jU 9572890
-abbrev uOi:=ubP.jU 9605664
-abbrev uOj:=ubP.jU 9638431
-abbrev uOk:=ubP.jU 9638433
-abbrev uOl:=ubP.jU 9640480
-abbrev uOm:=ubP.jU 9642651
-abbrev uOn:=ubP.jU 9642652
-abbrev uOo:=ubP.jU 9671194
-abbrev uOp:=ubP.Gap74.Tree.s 2 6 13
-abbrev uOq:=ubP.Gap74.Tree.s 3 8 21
-abbrev uOr:=ubP.Gap74.Tree.s 3 8 26
-abbrev uOs:=ubP.Gap74.Tree.s 3 9 26
-abbrev uOt:=ubP.Gap74.Tree.s 4 10 25
-abbrev uOu:=ubP.Gap74.Tree.s 4 14 24
-abbrev uOv:=ubP.Gap74.Tree.s 4 14 26
-abbrev uOw:=ubP.Gap74.Tree.s 4 7 10
-abbrev uOx:=ubP.Gap74.Tree.s 4 9 13
-abbrev uOy:=ubP.Gap74.Tree.s 5 10 8
-abbrev uOz:=ubP.Gap74.Tree.s 5 9 19
-abbrev uO0:=ubP.jU 10656413
-abbrev uO1:=ubP.jU 10658461
-abbrev uO2:=ubP.jU 10687003
-abbrev uO3:=ubP.jU 10687132
-abbrev uO4:=ubP.jU 10687135
-abbrev uO5:=ubP.jU 10689048
-abbrev uO6:=ubP.jU 10689057
-abbrev uO7:=ubP.jU 10689178
-abbrev uO8:=ubP.jU 10691228
-abbrev uO9:=ubP.jU 10691230
-abbrev uPA:=ubP.jU 10721821
-abbrev uPB:=ubP.jU 10721822
-abbrev uPC:=ubP.jU 10721825
-abbrev uPD:=ubP.jU 10721957
-abbrev uPE:=ubP.jU 10723993
-abbrev uPF:=ubP.jU 10724002
-abbrev uPG:=ubP.jU 10754715
-abbrev uPH:=ubP.jU 11768348
-abbrev uPI:=ubP.jU 11770520
-abbrev uPJ:=ubP.jU 11772573
-abbrev uPK:=ubP.jU 11801113
-abbrev uPL:=ubP.jU 11801241
-abbrev uPM:=ubP.jU 11801244
-abbrev uPN:=ubP.jU 11803167
-abbrev uPO:=ubP.jU 11803168
-abbrev uPP:=ubP.jU 11836059
-abbrev uPQ:=ubP.jU 11836062
-abbrev uPR:=ubP.jU 12819104
-abbrev uPS:=ubP.jU 12819105
-abbrev uPT:=ubP.jU 12851871
-abbrev uPU:=ubP.jU 12882462
-abbrev uPV:=ubP.jU 12882464
-abbrev uPW:=ubP.jU 12882588
-abbrev uPX:=ubP.jU 12882591
-abbrev uPY:=ubP.jU 12884509
-abbrev uPZ:=ubP.jU 12886689
-abbrev uPa:=ubP.jU 12917405
-abbrev uPb:=ubP.jU 12917410
-abbrev uPc:=ubP.jU 13867545
-abbrev uPd:=ubP.jU 13867680
-abbrev uPe:=ubP.jU 13900448
-abbrev uPf:=ubP.jU 13933210
-abbrev uPg:=ubP.jU 13965985
-abbrev uPh:=ubP.jU 13965988
-abbrev uPi:=ubP.jU 3183122
-abbrev uPj:=ubP.jU 3183128
-abbrev uPk:=ubP.jU 3183374
-abbrev uPl:=ubP.jU 4231696
-abbrev uPm:=ubP.jU 4231824
-abbrev uPn:=ubP.jU 4231832
-abbrev uPo:=ubP.jU 4231833
-abbrev uPp:=ubP.jU 4233868
-abbrev uPq:=ubP.jU 4233872
-abbrev uPr:=ubP.jU 4233880
-abbrev uPs:=ubP.jU 4235918
-abbrev uPt:=ubP.jU 4264599
-abbrev uPu:=ubP.jU 4264718
-abbrev uPv:=ubP.jU 4266518
-abbrev uPw:=ubP.jU 5280274
-abbrev uPx:=ubP.jU 5280275
-abbrev uPy:=ubP.jU 5280398
-abbrev uPz:=ubP.jU 5282322
 abbrev uP0:=ubP.jU 5282445
 abbrev uP1:=ubP.jU 5282446
 abbrev uP2:=ubP.jU 5282453
-abbrev uP3:=ubP.jU 5312922
 abbrev uP4:=ubP.jU 5313039
-abbrev uP5:=ubP.jU 5313053
-abbrev uP6:=ubP.jU 5313171
 abbrev uP7:=ubP.jU 5315089
 abbrev uP8:=ubP.jU 5315096
 abbrev uP9:=ubP.jU 5315230
-abbrev uQA:=ubP.jU 5317268
-abbrev uQB:=ubP.jU 5345810
-abbrev uQC:=ubP.jU 5347991
-abbrev uQD:=ubP.jU 5348243
-abbrev uQE:=ubP.jU 6361497
-abbrev uQF:=ubP.jU 6361754
-abbrev uQG:=ubP.jU 6363791
-abbrev uQH:=ubP.jU 6363932
-abbrev uQI:=ubP.jU 6394264
-abbrev uQJ:=ubP.jU 6396447
-abbrev uQK:=ubP.jU 6396698
-abbrev uQL:=ubP.jU 6398615
-abbrev uQM:=ubP.jU 6429214
-abbrev uQN:=ubP.jU 6429345
-abbrev uQO:=ubP.jU 7410187
-abbrev uQP:=ubP.jU 7410203
-abbrev uQQ:=ubP.jU 7412379
-abbrev uQR:=ubP.jU 7443090
-abbrev uQS:=ubP.jU 7443095
-abbrev uQT:=ubP.jU 7443096
-abbrev uQU:=ubP.jU 7445010
-abbrev uQV:=ubP.jU 7475611
-abbrev uQW:=ubP.jU 7475612
-abbrev uQX:=ubP.jU 7475744
-abbrev uQY:=ubP.jU 7475870
-abbrev uQZ:=ubP.jU 7477908
-abbrev uQa:=ubP.jU 7479960
-abbrev uQb:=ubP.jU 7479962
-abbrev uQc:=ubP.jU 7508501
-abbrev uQd:=ubP.jU 7508502
-abbrev uQe:=ubP.jU 7508634
-abbrev uQf:=ubP.jU 7508637
-abbrev uQg:=ubP.jU 7508764
-abbrev uQh:=ubP.jU 7510552
-abbrev uQi:=ubP.jU 7510559
-abbrev uQj:=ubP.jU 7510689
-abbrev uQk:=ubP.jU 8458773
-abbrev uQl:=ubP.jU 8493595
-abbrev uQm:=ubP.jU 8493720
-abbrev uQn:=ubP.jU 8524184
-abbrev uQo:=ubP.jU 8526366
-abbrev uQp:=ubP.jU 8528536
-abbrev uQq:=ubP.jU 8528545
-abbrev uQr:=ubP.jU 8556953
-abbrev uQs:=ubP.jU 8556957
-abbrev uQt:=ubP.jU 8557212
-abbrev uQu:=ubP.jU 8559125
-abbrev uQv:=ubP.jU 8559126
-abbrev uQw:=ubP.jU 8559385
-abbrev uQx:=ubP.jU 8561311
-abbrev uQy:=ubP.jU 8589856
-abbrev uQz:=ubP.jU 8591895
-abbrev uQ0:=ubP.jU 8592021
-abbrev uQ1:=ubP.jU 8592022
-abbrev uQ2:=ubP.jU 8592028
-abbrev uQ3:=ubP.jU 9574939
-abbrev uQ4:=ubP.jU 9575067
-abbrev uQ5:=ubP.jU 9575068
-abbrev uQ6:=ubP.jU 9575070
-abbrev uQ7:=ubP.jU 9605654
-abbrev uQ8:=ubP.jU 9605795
-abbrev uQ9:=ubP.jU 9607702
-abbrev uRA:=ubP.jU 9638434
-abbrev uRB:=ubP.jU 9638556
-abbrev uRC:=ubP.jU 9640482
-abbrev uRD:=ubP.jU 9640596
-abbrev uRE:=ubP.jU 9640597
-abbrev uRF:=ubP.jU 9642658
-abbrev uRG:=ubP.jU 9671192
-abbrev uRH:=ubP.jU 9671198
-abbrev uRI:=ubP.jU 9673245
-abbrev uRJ:=ubP.Gap74.Tree.s 4 10 20
-abbrev uRK:=ubP.Gap74.Tree.s 5 10 10
-abbrev uRL:=ubP.Gap74.Tree.s 6 10 11
-abbrev uRM:=ubP.jU 10656287
-abbrev uRN:=ubP.jU 10656410
-abbrev uRO:=ubP.jU 10687130
-abbrev uRP:=ubP.jU 10689051
-abbrev uRQ:=ubP.jU 10689176
-abbrev uRR:=ubP.jU 10691232
-abbrev uRS:=ubP.jU 10719772
-abbrev uRT:=ubP.jU 10719775
-abbrev uRU:=ubP.jU 10719897
-abbrev uRV:=ubP.jU 10719901
-abbrev uRW:=ubP.jU 10721817
-abbrev uRX:=ubP.jU 10721943
-abbrev uRY:=ubP.jU 10721944
-abbrev uRZ:=ubP.jU 10722075
-abbrev uRa:=ubP.jU 10723992
-abbrev uRb:=ubP.jU 10723995
-abbrev uRc:=ubP.jU 10754587
-abbrev uRd:=ubP.jU 10754716
-abbrev uRe:=ubP.jU 10754723
-abbrev uRf:=ubP.jU 11737629
-abbrev uRg:=ubP.jU 11737757
-abbrev uRh:=ubP.jU 11770395
-abbrev uRi:=ubP.jU 11770396
-abbrev uRj:=ubP.jU 11770400
-abbrev uRk:=ubP.jU 11770533
-abbrev uRl:=ubP.jU 11801118
-abbrev uRm:=ubP.jU 11801119
-abbrev uRn:=ubP.jU 11801247
-abbrev uRo:=ubP.jU 11803288
-abbrev uRp:=ubP.jU 11835932
-abbrev uRq:=ubP.jU 11836066
-abbrev uRr:=ubP.jU 12849820
-abbrev uRs:=ubP.jU 12851866
-abbrev uRt:=ubP.jU 12851867
-abbrev uRu:=ubP.jU 12851870
-abbrev uRv:=ubP.jU 12851874
-abbrev uRw:=ubP.jU 12917404
-abbrev uRx:=ubP.jU 13867677
-abbrev uRy:=ubP.jU 13900449
-abbrev uRz:=ubP.jU 13933085
-abbrev uR0:=ubP.jU 13933215
-abbrev uR1:=ubP.jU 13933218
-abbrev uR2:=ubP.jU 13965980
-abbrev uR3:=ubP.jU 13965981
-abbrev uR4:=ubP.jU 13968032
-abbrev uR5:=ubP.jU 3183247
-abbrev uR6:=ubP.jU 3183499
-abbrev uR7:=ubP.jU 3185170
-abbrev uR8:=ubP.jU 3185171
-abbrev uR9:=ubP.jU 3185301
-abbrev uSA:=ubP.jU 3185422
-abbrev uSB:=ubP.jU 4231573
-abbrev uSC:=ubP.jU 4231695
-abbrev uSD:=ubP.jU 4231827
-abbrev uSE:=ubP.jU 4231829
-abbrev uSF:=ubP.jU 4233746
-abbrev uSG:=ubP.jU 4233751
-abbrev uSH:=ubP.jU 4233874
-abbrev uSI:=ubP.jU 4233882
-abbrev uSJ:=ubP.jU 4268818
-abbrev uSK:=ubP.jU 5280271
-abbrev uSL:=ubP.jU 5280396
-abbrev uSM:=ubP.jU 5280402
-abbrev uSN:=ubP.jU 5282319
-abbrev uSO:=ubP.jU 5282325
-abbrev uSP:=ubP.jU 5282328
-abbrev uSQ:=ubP.jU 5282447
-abbrev uSR:=ubP.jU 5282454
-abbrev uSS:=ubP.jU 5282458
-abbrev uST:=ubP.jU 5312918
-abbrev uSU:=ubP.jU 5313167
-abbrev uSV:=ubP.jU 5313174
-abbrev uSW:=ubP.jU 5315101
-abbrev uSX:=ubP.jU 5317267
-abbrev uSY:=ubP.jU 5345818
-abbrev uSZ:=ubP.jU 5345940
-abbrev uSa:=ubP.jU 5345948
-abbrev uSb:=ubP.jU 5347859
-abbrev uSc:=ubP.jU 5347862
-abbrev uSd:=ubP.jU 5347864
-abbrev uSe:=ubP.jU 5347996
-abbrev uSf:=ubP.jU 5348115
-abbrev uSg:=ubP.jU 6298262
-abbrev uSh:=ubP.jU 6328857
-abbrev uSi:=ubP.jU 6361495
-abbrev uSj:=ubP.jU 6361627
-abbrev uSk:=ubP.jU 6361756
-abbrev uSl:=ubP.jU 6363665
-abbrev uSm:=ubP.jU 6363789
-abbrev uSn:=ubP.jU 6394398
-abbrev uSo:=ubP.jU 6396577
-abbrev uSp:=ubP.jU 6396692
-abbrev uSq:=ubP.jU 6398612
-abbrev uSr:=ubP.jU 6427155
-abbrev uSs:=ubP.jU 6427292
-abbrev uSt:=ubP.jU 6429206
-abbrev uSu:=ubP.jU 7410072
-abbrev uSv:=ubP.jU 7410193
-abbrev uSw:=ubP.jU 7410325
-abbrev uSx:=ubP.jU 7412245
-abbrev uSy:=ubP.jU 7412252
-abbrev uSz:=ubP.jU 7440916
-abbrev uS0:=ubP.jU 7442845
-abbrev uS1:=ubP.jU 7442974
-abbrev uS2:=ubP.jU 7445020
-abbrev uS3:=ubP.jU 7445140
-abbrev uS4:=ubP.jU 7475607
-abbrev uS5:=ubP.jU 7475733
-abbrev uS6:=ubP.jU 7475867
-abbrev uS7:=ubP.jU 7477789
-abbrev uS8:=ubP.jU 7510550
-abbrev uS9:=ubP.jU 7510555
-abbrev uTA:=ubP.jU 7510687
-abbrev uTB:=ubP.jU 8493587
-abbrev uTC:=ubP.jU 8493591
-abbrev uTD:=ubP.jU 8493719
-abbrev uTE:=ubP.jU 8493722
-abbrev uTF:=ubP.jU 8524307
-abbrev uTG:=ubP.jU 8524318
-abbrev uTH:=ubP.jU 8526357
-abbrev uTI:=ubP.jU 8528538
-abbrev uTJ:=ubP.jU 8528540
-abbrev uTK:=ubP.jU 8556955
-abbrev uTL:=ubP.jU 8557215
-abbrev uTM:=ubP.jU 8559138
-abbrev uTN:=ubP.jU 8559390
-abbrev uTO:=ubP.jU 8561306
-abbrev uTP:=ubP.jU 8561313
-abbrev uTQ:=ubP.jU 8589850
-abbrev uTR:=ubP.jU 9540118
-abbrev uTS:=ubP.jU 9572885
-abbrev uTT:=ubP.jU 9574943
-abbrev uTU:=ubP.jU 9575073
-abbrev uTV:=ubP.jU 9605663
-abbrev uTW:=ubP.jU 9605788
-abbrev uTX:=ubP.jU 9607715
-abbrev uTY:=ubP.jU 9609884
-abbrev uTZ:=ubP.jU 9609891
-abbrev uTa:=ubP.jU 9638551
-abbrev uTb:=ubP.jU 9638562
-abbrev uTc:=ubP.jU 9640614
-abbrev uTd:=ubP.jU 9642657
-abbrev uTe:=ubP.jU 9671325
-abbrev uTf:=ubP.jU 9673247
-abbrev uTg:=ubP.jU 9675420
-abbrev uTh:=ubP.jU 10656283
-abbrev uTi:=ubP.jU 10658466
-abbrev uTj:=ubP.jU 10687006
-abbrev uTk:=ubP.jU 10687131
-abbrev uTl:=ubP.jU 10689053
-abbrev uTm:=ubP.jU 10689054
-abbrev uTn:=ubP.jU 10689175
-abbrev uTo:=ubP.jU 10689189
-abbrev uTp:=ubP.jU 10719767
-abbrev uTq:=ubP.jU 10719902
-abbrev uTr:=ubP.jU 10719904
-abbrev uTs:=ubP.jU 10719905
-abbrev uTt:=ubP.jU 10721828
-abbrev uTu:=ubP.jU 10721829
-abbrev uTv:=ubP.jU 10721956
-abbrev uTw:=ubP.jU 10721959
-abbrev uTx:=ubP.jU 10723994
-abbrev uTy:=ubP.jU 10752543
-abbrev uTz:=ubP.jU 10754710
-abbrev uT0:=ubP.jU 10756764
-abbrev uT1:=ubP.jU 11768355
-abbrev uT2:=ubP.jU 11768480
-abbrev uT3:=ubP.jU 11770393
-abbrev uT4:=ubP.jU 11770401
-abbrev uT5:=ubP.jU 11770519
-abbrev uT6:=ubP.jU 11772576
-abbrev uT7:=ubP.jU 11801121
-abbrev uT8:=ubP.jU 11801238
-abbrev uT9:=ubP.jU 11803162
-abbrev uUA:=ubP.jU 11803169
-abbrev uUB:=ubP.jU 11803171
-abbrev uUC:=ubP.jU 11803285
-abbrev uUD:=ubP.jU 11803422
-abbrev uUE:=ubP.jU 11805339
-abbrev uUF:=ubP.jU 11835936
-abbrev uUG:=ubP.jU 12786335
-abbrev uUH:=ubP.jU 12819094
-abbrev uUI:=ubP.jU 12819103
-abbrev uUJ:=ubP.jU 12849694
-abbrev uUK:=ubP.jU 12849697
-abbrev uUL:=ubP.jU 12851737
-abbrev uUM:=ubP.jU 12851745
-abbrev uUN:=ubP.jU 12853917
-abbrev uUO:=ubP.jU 12853919
-abbrev uUP:=ubP.jU 12882468
-abbrev uUQ:=ubP.jU 12884631
-abbrev uUR:=ubP.jU 12884644
-abbrev uUS:=ubP.jU 12917406
-abbrev uUT:=ubP.jU 13867674
-abbrev uUU:=ubP.jU 13867676
-abbrev uUV:=ubP.jU 13869725
-abbrev uUW:=ubP.jU 13933212
-abbrev uUX:=ubP.jU 13933216
-abbrev uUY:=ubP.jU 13933217
-abbrev uUZ:=ubP.jU 13963803
-abbrev uUa:=ubP.jU 13968034
-abbrev uUb:=ubP.jU 13998753
-abbrev uUc:=ubP.jU 14949022
-abbrev uUd:=ubP.jU 15014561
-abbrev uUe:=ubP.jU 15047327
-abbrev uUf:=ubP.jU 15047328
-abbrev uUg:=ubP.jU 16095905
-abbrev uUh:=ubP.jU 3183129
-abbrev uUi:=ubP.jU 3183248
-abbrev uUj:=ubP.jU 3183249
-abbrev uUk:=ubP.jU 3185173
-abbrev uUl:=ubP.jU 3185299
-abbrev uUm:=ubP.jU 3185300
-abbrev uUn:=ubP.jU 3187467
-abbrev uUo:=ubP.jU 3187473
-abbrev uUp:=ubP.jU 4198934
-abbrev uUq:=ubP.jU 4233869
-abbrev uUr:=ubP.jU 4233870
-abbrev uUs:=ubP.jU 4233876
-abbrev uUt:=ubP.jU 4233881
-abbrev uUu:=ubP.jU 4235922
-abbrev uUv:=ubP.jU 4236045
-abbrev uUw:=ubP.jU 4236047
-abbrev uUx:=ubP.jU 4264463
-abbrev uUy:=ubP.jU 4264475
-abbrev uUz:=ubP.jU 4264598
-abbrev uU0:=ubP.jU 4266513
-abbrev uU1:=ubP.jU 4266514
-abbrev uU2:=ubP.jU 4266520
-abbrev uU3:=ubP.jU 5247510
-abbrev uU4:=ubP.jU 5249685
-abbrev uU5:=ubP.jU 5276298
-abbrev uU6:=ubP.jU 5282324
-abbrev uU7:=ubP.jU 5282448
-abbrev uU8:=ubP.jU 5310997
-abbrev uU9:=ubP.jU 5313176
-abbrev uVA:=ubP.jU 5315100
-abbrev uVB:=ubP.jU 5315212
-abbrev uVC:=ubP.jU 5317266
-abbrev uVD:=ubP.jU 5317269
-abbrev uVE:=ubP.jU 5345819
-abbrev uVF:=ubP.jU 5345820
-abbrev uVG:=ubP.jU 5347865
-abbrev uVH:=ubP.jU 5347995
-abbrev uVI:=ubP.jU 6296087
-abbrev uVJ:=ubP.jU 6298263
-abbrev uVK:=ubP.jU 6298265
-abbrev uVL:=ubP.jU 6328854
-abbrev uVM:=ubP.jU 6328855
-abbrev uVN:=ubP.jU 6331164
-abbrev uVO:=ubP.jU 6357516
-abbrev uVP:=ubP.jU 6359568
-abbrev uVQ:=ubP.jU 6361494
-abbrev uVR:=ubP.jU 6361631
-abbrev uVS:=ubP.jU 6361752
-abbrev uVT:=ubP.jU 6361755
-abbrev uVU:=ubP.jU 6361757
-abbrev uVV:=ubP.jU 6363807
-abbrev uVW:=ubP.jU 6365843
-abbrev uVX:=ubP.jU 6365848
-abbrev uVY:=ubP.jU 6392341
-abbrev uVZ:=ubP.jU 6394267
-abbrev uVa:=ubP.jU 6396691
-abbrev uVb:=ubP.jU 6396697
-abbrev uVc:=ubP.jU 6396703
-abbrev uVd:=ubP.jU 6398610
-abbrev uVe:=ubP.jU 6398611
-abbrev uVf:=ubP.jU 6398613
-abbrev uVg:=ubP.jU 6398619
-abbrev uVh:=ubP.jU 6427284
-abbrev uVi:=ubP.jU 6429213
-abbrev uVj:=ubP.jU 7344666
-abbrev uVk:=ubP.jU 7410068
-abbrev uVl:=ubP.jU 7410069
-abbrev uVm:=ubP.jU 7410071
-abbrev uVn:=ubP.jU 7410075
-abbrev uVo:=ubP.jU 7410323
-abbrev uVp:=ubP.jU 7412246
-abbrev uVq:=ubP.jU 7443100
-abbrev uVr:=ubP.jU 7445153
-abbrev uVs:=ubP.jU 7445272
-abbrev uVt:=ubP.jU 7475860
-abbrev uVu:=ubP.jU 7475871
-abbrev uVv:=ubP.jU 7475872
-abbrev uVw:=ubP.jU 7477793
-abbrev uVx:=ubP.jU 7477794
-abbrev uVy:=ubP.jU 7477905
-abbrev uVz:=ubP.jU 7477907
-abbrev uV0:=ubP.jU 7508382
-abbrev uV1:=ubP.jU 7508630
-abbrev uV2:=ubP.jU 7508635
-abbrev uV3:=ubP.jU 7508638
-abbrev uV4:=ubP.jU 7508639
-abbrev uV5:=ubP.jU 7510558
-abbrev uV6:=ubP.jU 7510675
-abbrev uV7:=ubP.jU 7510688
-abbrev uV8:=ubP.jU 7510812
-abbrev uV9:=ubP.jU 7512727
-abbrev uWA:=ubP.jU 7512733
-abbrev uWB:=ubP.jU 8458771
-abbrev uWC:=ubP.jU 8491412
-abbrev uWD:=ubP.jU 8491415
-abbrev uWE:=ubP.jU 8491547
-abbrev uWF:=ubP.jU 8493594
-abbrev uWG:=ubP.jU 8495768
-abbrev uWH:=ubP.jU 8524183
-abbrev uWI:=ubP.jU 8524187
-abbrev uWJ:=ubP.jU 8524188
-abbrev uWK:=ubP.jU 8524320
-abbrev uWL:=ubP.jU 8524440
-abbrev uWM:=ubP.jU 8524446
-abbrev uWN:=ubP.jU 8524447
-abbrev uWO:=ubP.jU 8526371
-abbrev uWP:=ubP.jU 8528539
-abbrev uWQ:=ubP.jU 8528541
-abbrev uWR:=ubP.jU 8557216
-abbrev uWS:=ubP.jU 8559250
-abbrev uWT:=ubP.jU 8561436
-abbrev uWU:=ubP.jU 8589848
-abbrev uWV:=ubP.jU 8589977
-abbrev uWW:=ubP.jU 8591896
-abbrev uWX:=ubP.jU 8591897
-abbrev uWY:=ubP.jU 8591903
-abbrev uWZ:=ubP.jU 8591904
-abbrev uWa:=ubP.jU 8594076
-abbrev uWb:=ubP.jU 8594082
-abbrev uWc:=ubP.jU 9513739
-abbrev uWd:=ubP.jU 9572893
-abbrev uWe:=ubP.jU 9605530
-abbrev uWf:=ubP.jU 9605531
-abbrev uWg:=ubP.jU 9605533
-abbrev uWh:=ubP.jU 9607714
-abbrev uWi:=ubP.jU 9607845
-abbrev uWj:=ubP.jU 9609883
-abbrev uWk:=ubP.jU 9638423
-abbrev uWl:=ubP.jU 9638553
-abbrev uWm:=ubP.jU 9638555
-abbrev uWn:=ubP.jU 9638560
-abbrev uWo:=ubP.jU 9640470
-abbrev uWp:=ubP.jU 9640471
-abbrev uWq:=ubP.jU 9640484
-abbrev uWr:=ubP.jU 9640736
-abbrev uWs:=ubP.jU 9642650
-abbrev uWt:=ubP.jU 9671196
-abbrev uWu:=ubP.jU 9673366
-abbrev uWv:=ubP.jU 9673368
-abbrev uWw:=ubP.jU 10623644
-abbrev uWx:=ubP.jU 10651928
-abbrev uWy:=ubP.jU 10654104
-abbrev uWz:=ubP.jU 10687000
-abbrev uW0:=ubP.jU 10687008
-abbrev uW1:=ubP.jU 10687014
-abbrev uW2:=ubP.jU 10687129
-abbrev uW3:=ubP.jU 10687134
-abbrev uW4:=ubP.jU 10687137
-abbrev uW5:=ubP.jU 10689055
-abbrev uW6:=ubP.jU 10689188
-abbrev uW7:=ubP.jU 10691227
-abbrev uW8:=ubP.jU 10691235
-abbrev uW9:=ubP.jU 10719780
-abbrev uXA:=ubP.jU 10719899
-abbrev uXB:=ubP.jU 10721941
-abbrev uXC:=ubP.jU 10724003
-abbrev uXD:=ubP.jU 10752541
-abbrev uXE:=ubP.jU 10752544
-abbrev uXF:=ubP.jU 10752666
-abbrev uXG:=ubP.jU 10754586
-abbrev uXH:=ubP.jU 10754592
-abbrev uXI:=ubP.jU 10754595
-abbrev uXJ:=ubP.jU 11704991
-abbrev uXK:=ubP.jU 11735578
-abbrev uXL:=ubP.jU 11737754
-abbrev uXM:=ubP.jU 11737761
-abbrev uXN:=ubP.jU 11737762
-abbrev uXO:=ubP.jU 11768349
-abbrev uXP:=ubP.jU 11768474
-abbrev uXQ:=ubP.jU 11768476
-abbrev uXR:=ubP.jU 11768478
-abbrev uXS:=ubP.jU 11770402
-abbrev uXT:=ubP.jU 11770524
-abbrev uXU:=ubP.jU 11770532
-abbrev uXV:=ubP.jU 11772570
-abbrev uXW:=ubP.jU 11772575
-abbrev uXX:=ubP.jU 11801115
-abbrev uXY:=ubP.jU 11801242
-abbrev uXZ:=ubP.jU 11801243
-abbrev uXa:=ubP.jU 11801251
-abbrev uXb:=ubP.jU 11803286
-abbrev uXc:=ubP.jU 11805340
-abbrev uXd:=ubP.jU 11805345
-abbrev uXe:=ubP.jU 11833884
-abbrev uXf:=ubP.jU 11833886
-abbrev uXg:=ubP.jU 11836055
-abbrev uXh:=ubP.jU 11836056
-abbrev uXi:=ubP.jU 11836067
-abbrev uXj:=ubP.jU 11838109
-abbrev uXk:=ubP.jU 12786330
-abbrev uXl:=ubP.jU 12786331
-abbrev uXm:=ubP.jU 12786333
-abbrev uXn:=ubP.jU 12818971
-abbrev uXo:=ubP.jU 12819097
-abbrev uXp:=ubP.jU 12819106
-abbrev uXq:=ubP.jU 12821148
-abbrev uXr:=ubP.jU 12851743
-abbrev uXs:=ubP.jU 12851875
-abbrev uXt:=ubP.jU 12853916
-abbrev uXu:=ubP.jU 12882465
-abbrev uXv:=ubP.jU 12882587
-abbrev uXw:=ubP.jU 12884506
-abbrev uXx:=ubP.jU 12884507
-abbrev uXy:=ubP.jU 12884510
-abbrev uXz:=ubP.jU 12884515
-abbrev uX0:=ubP.jU 12884517
-abbrev uX1:=ubP.jU 12886684
-abbrev uX2:=ubP.jU 12917278
-abbrev uX3:=ubP.jU 12917413
-abbrev uX4:=ubP.jU 13900445
-abbrev uX5:=ubP.jU 13931038
-abbrev uX6:=ubP.jU 13933083
-abbrev uX7:=ubP.jU 13933213
-abbrev uX8:=ubP.jU 13963804
-abbrev uX9:=ubP.jU 13963809
-abbrev uYA:=ubP.jU 13965855
-abbrev uYB:=ubP.jU 13965858
-abbrev uYC:=ubP.jU 13965986
-abbrev uYD:=ubP.jU 13998750
-abbrev uYE:=ubP.jU 14000796
-abbrev uYF:=ubP.jU 14949016
-abbrev uYG:=ubP.jU 16030370
-abbrev uYH:=ubP.jU 16063133
-abbrev uYI:=ubP.jU 16128670
-abbrev uYJ:=ubP.jU 3183126
-abbrev uYK:=ubP.jU 3183244
-abbrev uYL:=ubP.jU 3183250
-abbrev uYM:=ubP.jU 3183372
-abbrev uYN:=ubP.jU 3185293
-abbrev uYO:=ubP.jU 3185302
-abbrev uYP:=ubP.jU 3185423
-abbrev uYQ:=ubP.jU 3187466
-abbrev uYR:=ubP.jU 3187472
-abbrev uYS:=ubP.jU 3187595
-abbrev uYT:=ubP.jU 4201107
-abbrev uYU:=ubP.jU 4231574
-abbrev uYV:=ubP.jU 4231705
-abbrev uYW:=ubP.jU 4231822
-abbrev uYX:=ubP.jU 4231831
-abbrev uYY:=ubP.jU 4231948
-abbrev uYZ:=ubP.jU 4231952
-abbrev uYa:=ubP.jU 4233749
-abbrev uYb:=ubP.jU 4233750
-abbrev uYc:=ubP.jU 4233752
-abbrev uYd:=ubP.jU 4233871
-abbrev uYe:=ubP.jU 4233873
-abbrev uYf:=ubP.jU 4233875
-abbrev uYg:=ubP.jU 4233883
-abbrev uYh:=ubP.jU 4233997
-abbrev uYi:=ubP.jU 4235921
-abbrev uYj:=ubP.jU 4235923
-abbrev uYk:=ubP.jU 4235927
-abbrev uYl:=ubP.jU 4264589
-abbrev uYm:=ubP.jU 4264601
-abbrev uYn:=ubP.jU 4266519
-abbrev uYo:=ubP.jU 4266650
-abbrev uYp:=ubP.jU 4266653
-abbrev uYq:=ubP.jU 4266768
-abbrev uYr:=ubP.jU 4266770
-abbrev uYs:=ubP.jU 4268686
-abbrev uYt:=ubP.jU 4268688
-abbrev uYu:=ubP.jU 4268694
-abbrev uYv:=ubP.jU 4268695
-abbrev uYw:=ubP.jU 4268816
-abbrev uYx:=ubP.jU 4268821
-abbrev uYy:=ubP.jU 4268823
-abbrev uYz:=ubP.jU 5249683
-abbrev uY0:=ubP.jU 5280269
-abbrev uY1:=ubP.jU 5280401
-abbrev uY2:=ubP.jU 5284494
-abbrev uY3:=ubP.jU 5310872
-abbrev uY4:=ubP.jU 5313054
-abbrev uY5:=ubP.jU 5313169
-abbrev uY6:=ubP.jU 5313180
-abbrev uY7:=ubP.jU 5313182
-abbrev uY8:=ubP.jU 5315229
-abbrev uY9:=ubP.jU 5315231
-abbrev uZA:=ubP.jU 5315344
-abbrev uZB:=ubP.jU 5315353
-abbrev uZC:=ubP.jU 5317393
-abbrev uZD:=ubP.jU 5343640
-abbrev uZE:=ubP.jU 5345808
-abbrev uZF:=ubP.jU 5345938
-abbrev uZG:=ubP.jU 5345944
-abbrev uZH:=ubP.jU 5347860
-abbrev uZI:=ubP.jU 5347986
-abbrev uZJ:=ubP.jU 5347997
-abbrev uZK:=ubP.jU 5348121
-abbrev uZL:=ubP.jU 5350043
-abbrev uZM:=ubP.jU 6328851
-abbrev uZN:=ubP.jU 6328852
-abbrev uZO:=ubP.jU 6359567
-abbrev uZP:=ubP.jU 6361496
-abbrev uZQ:=ubP.jU 6361630
-abbrev uZR:=ubP.jU 6361740
-abbrev uZS:=ubP.jU 6361741
-abbrev uZT:=ubP.jU 6361742
-abbrev uZU:=ubP.jU 6363664
-abbrev uZV:=ubP.jU 6363666
-abbrev uZW:=ubP.jU 6363787
-abbrev uZX:=ubP.jU 6363788
-abbrev uZY:=ubP.jU 6392215
-abbrev uZZ:=ubP.jU 6392343
-abbrev uZa:=ubP.jU 6394262
-abbrev uZb:=ubP.jU 6394263
-abbrev uZc:=ubP.jU 6394399
-abbrev uZd:=ubP.jU 6394401
-abbrev uZe:=ubP.jU 6394515
-abbrev uZf:=ubP.jU 6394647
-abbrev uZg:=ubP.jU 6396558
-abbrev uZh:=ubP.jU 6396699
-abbrev uZi:=ubP.jU 6398617
-abbrev uZj:=ubP.jU 6398621
-abbrev uZk:=ubP.jU 6427295
-abbrev uZl:=ubP.jU 6427419
-abbrev uZm:=ubP.jU 6429212
-abbrev uZn:=ubP.jU 6429342
-abbrev uZo:=ubP.jU 6429343
-abbrev uZp:=ubP.jU 6429461
-abbrev uZq:=ubP.jU 6431387
-abbrev uZr:=ubP.jU 6431392
-abbrev uZs:=ubP.jU 7410070
-abbrev uZt:=ubP.jU 7410192
-abbrev uZu:=ubP.jU 7410326
-abbrev uZv:=ubP.jU 7410329
-abbrev uZw:=ubP.jU 7412250
-abbrev uZx:=ubP.jU 7412371
-abbrev uZy:=ubP.jU 7412374
-abbrev uZz:=ubP.jU 7412375
-abbrev uZ0:=ubP.jU 7442837
-abbrev uZ1:=ubP.jU 7443102
-abbrev uZ2:=ubP.jU 7443224
-abbrev uZ3:=ubP.jU 7445137
-abbrev uZ4:=ubP.jU 7445138
-abbrev uZ5:=ubP.jU 7445150
-abbrev uZ6:=ubP.jU 7473687
-abbrev uZ7:=ubP.jU 7475608
-abbrev uZ8:=ubP.jU 7475747
-abbrev uZ9:=ubP.jU 7475862
-abbrev uaA:=ubP.jU 7477906
-abbrev uaB:=ubP.jU 7477926
-abbrev uaC:=ubP.jU 7480219
-abbrev uaD:=ubP.jU 7508378
-abbrev uaE:=ubP.jU 7508379
-abbrev uaF:=ubP.jU 7508511
-abbrev uaG:=ubP.jU 7508631
-abbrev uaH:=ubP.jU 7510549
-abbrev uaI:=ubP.jU 7512728
-abbrev uaJ:=ubP.jU 7512731
-abbrev uaK:=ubP.jU 8491667
-abbrev uaL:=ubP.jU 8491671
-abbrev uaM:=ubP.jU 8493589
-abbrev uaN:=ubP.jU 8493601
-abbrev uaO:=ubP.jU 8493716
-abbrev uaP:=ubP.jU 8493727
-abbrev uaQ:=ubP.jU 8524319
-abbrev uaR:=ubP.jU 8524321
-abbrev uaS:=ubP.jU 8524322
-abbrev uaT:=ubP.jU 8524437
-abbrev uaU:=ubP.jU 8524444
-abbrev uaV:=ubP.jU 8526356
-abbrev uaW:=ubP.jU 8526483
-abbrev uaX:=ubP.jU 8526498
-abbrev uaY:=ubP.jU 8526616
-abbrev uaZ:=ubP.jU 8526620
-abbrev uaa:=ubP.jU 8526622
-abbrev uab:=ubP.jU 8556949
-abbrev uac:=ubP.jU 8556952
-abbrev uad:=ubP.jU 8557076
-abbrev uae:=ubP.jU 8557089
-abbrev uaf:=ubP.jU 8557092
-abbrev uag:=ubP.jU 8557208
-abbrev uah:=ubP.jU 8559139
-abbrev uai:=ubP.jU 8559252
-abbrev uaj:=ubP.jU 8559384
-abbrev uak:=ubP.jU 8559388
-abbrev ual:=ubP.jU 8589858
-abbrev uam:=ubP.jU 8589982
-abbrev uan:=ubP.jU 8591894
-abbrev uao:=ubP.jU 8592035
-abbrev uap:=ubP.jU 8594077
-abbrev uaq:=ubP.jU 9572762
-abbrev uar:=ubP.jU 9572886
-abbrev uas:=ubP.jU 9572887
-abbrev uat:=ubP.jU 9575062
-abbrev uau:=ubP.jU 9575065
-abbrev uav:=ubP.jU 9575066
-abbrev uaw:=ubP.jU 9575071
-abbrev uax:=ubP.jU 9577117
-abbrev uay:=ubP.jU 9601566
-abbrev uaz:=ubP.jU 9605532
-abbrev ua0:=ubP.jU 9605662
-abbrev ua1:=ubP.jU 9607712
-abbrev ua2:=ubP.jU 9607829
-abbrev ua3:=ubP.jU 9609886
-abbrev ua4:=ubP.jU 9609888
-abbrev ua5:=ubP.jU 9638296
-abbrev ua6:=ubP.jU 9638301
-abbrev ua7:=ubP.jU 9638435
-abbrev ua8:=ubP.jU 9640729
-abbrev ua9:=ubP.jU 9642648
-abbrev ubA:=ubP.jU 9671191
-abbrev ubB:=ubP.jU 9671200
-abbrev ubC:=ubP.jU 9671323
-abbrev ubD:=ubP.jU 9673242
-abbrev ubE:=ubP.jU 9673243
-abbrev ubF:=ubP.jU 9673380
-abbrev ubG:=ubP.jU 9673498
-abbrev ubH:=ubP.jU 9675423
-abbrev ubI:=ubP.jU 9675424
 end ProximityPrize.SubmissionBinaryLower.uhf

@@ -101,6 +101,10 @@ def urT (e:ℕ) (B:BiPoly L):ℝ:=
 theorem uAF3 (e:ℕ) (B:BiPoly L):0≤urT e B:=by
  unfold urT
  split<;>positivity
+/-- At a zero-order site the cash argument only needs the hits for
+which the leading form is a unit. Group them by their common residue. -/
+def safeWage79 (a p:I→ℕ) : I→ℕ :=
+ if ∀i,p i=1→a i=0 then p else fun _=>0
 namespace Outside
 variable {h B:L[X][X]} {e c v t:ℕ} {P Q:I→ L[X]}
 section
@@ -119,6 +123,36 @@ theorem uDyl [Infinite L] (y:L) (hd:h.natDegree=4):
   obtain ⟨a,ne⟩:=ex
   have hn:form h 4 (f a) 1≠0:=by rwa[form_one _ _ _ hd.le]
   exact ⟨_,Or.inr ⟨f a,hn,le_rfl,fun i=>by simp[f]⟩⟩
+private theorem safeTrial79 (y:L) (hd:h.natDegree=4)
+  (a b:I→ℕ) (nz:∀i,form h 4 (P i) (Q i)≠0)
+  (eq:∀i,b i=(form h 4 (P i) (Q i)).rootMultiplicity 0)
+  (le:∀i,b i≤a i)
+  (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0):
+  Trial h 4 P Q (safeWage79 a (fun i=>if (P i).eval 0=y*(Q i).eval 0 then 1 else 0)) 0:=by
+ unfold safeWage79
+ split
+ case isFalse=>exact Or.inl (fun _=>rfl)
+ rename_i ok
+ by_cases hit:∃i,(P i).eval 0=y*(Q i).eval 0
+ case neg=>exact Or.inl fun i=>if_neg (fun hi=>hit ⟨i,hi⟩)
+ obtain ⟨i,atY⟩:=hit
+ have q0:(Q i).eval 0≠0:=by
+  intro q
+  exact (pq i).elim (fun nn=>nn (by rw[atY,q,mul_zero])) (fun nn=>nn q)
+ have low:=le i
+ rw[ok i (if_pos atY),eq i] at low
+ have ne:(evalRingHom (0:L)) (form h 4 (P i) (Q i))≠0:=
+  fun h0=>(Nat.not_lt_of_ge low) ((rootMultiplicity_pos (nz i)).mpr h0)
+ have cap:(h.map (evalRingHom (0:L))).natDegree≤4:=natDegree_map_le.trans hd.le
+ rw[form_map] at ne
+ change form (h.map (evalRingHom (0:L))) 4 ((P i).eval 0) ((Q i).eval 0)≠0 at ne
+ rw[form_eval _ _ _ _ q0 cap,atY,mul_div_cancel_right₀ _ q0] at ne
+ have hn:(evalRingHom (0:L)) (form h 4 (C y) 1)≠0:=by
+  rw[form_map,map_one,form_one _ _ _ cap,coe_evalRingHom,eval_C]
+  exact right_ne_zero_of_mul ne
+ have pn:form h 4 (C y) 1≠0:=fun h0=>hn (by rw[h0,map_zero])
+ have hu:¬(form h 4 (C y) 1).IsRoot 0:=hn
+ exact Or.inr ⟨C y,pn,(rootMultiplicity_eq_zero hu).le,fun i=>by rw[eval_C]⟩
 theorem uCed [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   (ee:e=13∨e=14) (y:L) (tt:t=0) (pv:0<v) (ze:z=ueJ e) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
   (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
@@ -130,10 +164,10 @@ theorem uCed [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   let n:ℝ:=Fintype.card I
   let a:=fun i=>rootMultiplicity 0 (form (C (X^c)*h) 4 (P i) (Q i))
   let M:=capV a (fun _=>0) v
-  let hits:=fun i=>if (P i).eval 0=y*(Q i).eval 0 then (1:ℕ) else 0
+  let hits:=safeWage79 a (fun i=>if (P i).eval 0=y*(Q i).eval 0 then (1:ℕ) else 0)
   6*(z/n)*(∑i,(a i:ℝ))+uhc e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    +(if e=13 then 128/5 else (44:ℝ))/n*(∑i,(hits i:ℝ))≤(if e=13 then 17 else if e=14 then 17 else 27)*(c:ℝ)+19*t+urT e B:=by
+    +(if e=13 then 24 else (160/3:ℝ))/n*(∑i,(hits i:ℝ))≤(if e=13 then 14 else if e=14 then 33/2 else 27)*(c:ℝ)+19*t+urT e B:=by
   subst t z
   intro n a M hits
   let b:=fun i=>rootMultiplicity 0 (form h 4 (P i) (Q i))
@@ -169,13 +203,23 @@ theorem uCed [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
    rw[natDegree_mul (C_ne_zero.mpr (pow_ne_zero c X_ne_zero))
     (show h≠0 by intro e;rw[e,Polynomial.map_zero] at hn;contradiction),natDegree_C,zero_add] at hd
    exact hd
-  obtain ⟨w,tr⟩:=uDyl (P:=P) (Q:=Q) y hh
-  have tiny (i:I):hits i≤1:=by unfold hits;split<;>decide
+  have tr:Trial h 4 P Q hits 0:=safeTrial79 y hh a b
+    (fun i=>(charge _ _ _ _ _ (fn i)).1) (fun _=>rfl)
+    (fun i=>by rw[eq];omega) pq
+  have tiny (i:I):hits i≤1:=by
+   unfold hits safeWage79
+   split
+   · change (if (P i).eval 0=y*(Q i).eval 0 then (1:ℕ) else 0)≤1
+     split
+     · exact le_rfl
+     · exact Nat.zero_le 1
+   · exact Nat.zero_le 1
   have fit (i:I):hits i≤M i:=by have:=cap i;have:=tiny i;omega
-  obtain ⟨R,T,H,U,rp,_,_,_,hr,_,_,uo,vol,bd'⟩:=data.uATY (fun i=>by have:=cap i;omega)
-    fit tr (c:=0) (V:=V) (fun i=>by simp[demand]) ⟨fn0,hs⟩ (if e=13 then 3/5 else 41/50) (by split<;>norm_num)
+  obtain ⟨R,T,H,U,rp,_,_,_,hr,hw,_,uo,_,vol,bd'⟩:=data.uATY (fun i=>by have:=cap i;omega)
+    fit tr (c:=0) (V:=V) (fun i=>by simp[demand]) ⟨fn0,hs⟩ 1 (by norm_num)
+  rw[Nat.cast_zero] at hw
   have np:0<n:=by unfold n;exact_mod_cast pos
-  have q:=bd' (ueJ e/n) ((if e=13 then 41/50 else 43/50)*V)
+  have q:=bd' (ueJ e/n) ((1:ℝ)/2*V)
   rw [show ueJ e/n*(Fintype.card I:ℝ)=ueJ e from div_mul_cancel₀ _ np.ne'] at q
   have cost:rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)=
       rootMultiplicity 0 (resultant h B 4 e)+c*e:=by
@@ -196,10 +240,10 @@ theorem uCed [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   have h0:0≤1/n*(∑i,(hits i:ℝ)):=by positivity
   have nd (x:ℝ):x/n=x*(1/n):=by ring
   rcases ee with rfl|rfl <;> norm_num[uhc,ueJ] at vol q ⊢ <;>
-   (first | rw[nd 7] at q ⊢ | rw[nd (89/10)] at q ⊢) <;>
-   (first | rw[nd (128/5)] | rw[nd (44)]) <;>
+   (first | rw[nd (13/2)] at q ⊢ | rw[nd (89/10)] at q ⊢) <;>
+   (first | rw[nd (24)] | rw[nd (160/3)]) <;>
    linarith only[q,ve,mul_le_mul_of_nonneg_left vol vp0,mul_nonneg vp0 rp,
-    Nat.cast_nonneg (α:=ℝ) c,vg,cost0,hr,rp,r2,mul_le_mul_of_nonneg_left uo vp0,hm,h0]
+    Nat.cast_nonneg (α:=ℝ) c,vg,cost0,hr,hw,rp,r2,mul_le_mul_of_nonneg_left uo vp0,hm,h0]
 theorem uAz4 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   (ee:e=13∨e=14) (tt:t=0) (pv:0<v) (ze:z=ueJ e) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
   (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
@@ -213,7 +257,7 @@ theorem uAz4 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+uhc e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    +(if e=13 then 29/2 else if e=14∧t=0 then 12 else 0)*(v:ℝ)≤(if e=13 then 19 else if e=14 then 68/5 else 27)*(c:ℝ)+19*t+urT e B:=by
+    +(if e=13 then 11 else if e=14∧t=0 then 12 else 0)*(v:ℝ)≤(if e=13 then 19 else if e=14 then 68/5 else 27)*(c:ℝ)+19*t+urT e B:=by
   subst t z
   intro n a M
   let b:=fun i=>rootMultiplicity 0 (form h 4 (P i) (Q i))
@@ -245,10 +289,10 @@ theorem uAz4 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
    refine ⟨B,bd,by simp,rfl,fun _=>rfl,fun j _=>?_⟩
    rw[show 2*b j+demand b (fun _=>0) V 0 j=3*b j+V by unfold demand;omega]
    exact re.raw j
-  obtain ⟨R,T,H,U,rp,_,_,_,_,_,_,_,vol,bd'⟩:=data.uATY (fun i=>by have:=cap i;omega)
+  obtain ⟨R,T,H,U,rp,_,_,_,_,_,_,_,_,vol,bd'⟩:=data.uATY (fun i=>by have:=cap i;omega)
     (fun i=>Nat.zero_le _) re.trial (c:=0) (V:=V) (fun _=>rfl) ⟨fn0,hs⟩ 0 (by norm_num)
   have np:0<n:=by unfold n;exact_mod_cast pos
-  have q:=bd' (ueJ e/n) ((if e=13 then 7/13 else 5/8)*V)
+  have q:=bd' (ueJ e/n) ((if e=13 then 1/2 else 5/8)*V)
   rw [show ueJ e/n*(Fintype.card I:ℝ)=ueJ e from div_mul_cancel₀ _ np.ne'] at q
   have cost:rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)=
       rootMultiplicity 0 (resultant h B 4 e)+c*e:=by
@@ -277,7 +321,7 @@ theorem uBVZ [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+uhc e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    +(if e=13 then (if t=0 then 29/2 else 8) else if e=14∧t=0 then 12 else 0)*(v:ℝ)≤(if e=13 then 19 else if e=14 then 68/5 else 27)*(c:ℝ)+19*t+urT e B:=by
+    +(if e=13 then (if t=0 then 11 else 8) else if e=14∧t=0 then 12 else 0)*(v:ℝ)≤(if e=13 then 19 else if e=14 then 68/5 else 27)*(c:ℝ)+19*t+urT e B:=by
   have pay (he:e=14) (r:ℕ) (div:C (X^r)∣B):(r:ℝ)≤(500/2317)*urT e B:=by
    have mul:r≤(B.coeff 14).rootMultiplicity 0:=by
     apply (le_rootMultiplicity_iff (a:=0) (top he)).mpr
@@ -329,7 +373,7 @@ theorem uD0B [Fintype I] [Infinite L] {z:ℝ}
   let n:ℝ:=Fintype.card I
   6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+uhc e*varG w G g x-
    varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
-    +(if e=13 then 128/5 else (44:ℝ))/n*(∑i,((if ((up w P Q x i).eval 0=y*(dn Q x i).eval 0) then 1 else 0:ℕ):ℝ))≤(if e=13 then 17 else if e=14 then 17 else 27)*(c:ℝ)+19*tord T x+urT e (chart w J B x):=by
+    +(if e=13 then 24 else (160/3:ℝ))/n*(∑i,(safeWage79 (valueG w H 4 h P Q x) (fun k=>if (up w P Q x k).eval 0=y*(dn Q x k).eval 0 then 1 else 0) i:ℝ))≤(if e=13 then 14 else if e=14 then 33/2 else 27)*(c:ℝ)+19*tord T x+urT e (chart w J B x):=by
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
   have bd:(chart w J B x).natDegree≤ e:=by
@@ -368,7 +412,7 @@ theorem uDz9 [Fintype I] [Infinite L] {z:ℝ}
   let n:ℝ:=Fintype.card I
   6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+uhc e*varG w G g x-
    varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
-    +(if e=13 then (if tord T x=0 then 29/2 else 8) else if e=14∧tord T x=0 then 12 else 0)*(varG w G g x:ℝ)≤(if e=13 then 19 else if e=14 then 68/5 else 27)*(c:ℝ)+19*tord T x+urT e (chart w J B x):=by
+    +(if e=13 then (if tord T x=0 then 11 else 8) else if e=14∧tord T x=0 then 12 else 0)*(varG w G g x:ℝ)≤(if e=13 then 19 else if e=14 then 68/5 else 27)*(c:ℝ)+19*tord T x+urT e (chart w J B x):=by
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
   have bd:(chart w J B x).natDegree≤ e:=by
@@ -471,7 +515,7 @@ theorem uBEq (b₀:ℝ) (bound:(∑x∈places t.W,t.net68 x)≤b₀):
 include NL in
 theorem uBPt (x:Option L) (hx:¬token D x=1)
   (zero:∀y,x=some y→ marksLow D T y=0):
-  ∃c:ℕ,(C (X^c):BiPoly L)∣chart W₀ H₀ h₀ x∧t.net68 x+(if t.tier.e=13 then (if tord (μ T) x=0 then 29/2 else 8) else if t.tier.e=14∧tord (μ T) x=0 then 12 else 0)*(varG W₀ t.tier.G a x:ℝ)≤(if t.tier.e=13 then 19 else if t.tier.e=14 then 68/5 else 27)*(c:ℝ)+19*tord (μ T) x:=by
+  ∃c:ℕ,(C (X^c):BiPoly L)∣chart W₀ H₀ h₀ x∧t.net68 x+(if t.tier.e=13 then (if tord (μ T) x=0 then 11 else 8) else if t.tier.e=14∧tord (μ T) x=0 then 12 else 0)*(varG W₀ t.tier.G a x:ℝ)≤(if t.tier.e=13 then 19 else if t.tier.e=14 then 68/5 else 27)*(c:ℝ)+19*tord (μ T) x:=by
   have tx:token D x=0:=by have:=token_le D x;omega
   let p:=wage t.P t.Q (target D) (marksLow D T)
   have px:p x=fun _=>0:=by
@@ -627,9 +671,9 @@ set_option maxRecDepth 6300
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.ucH.Push
 theorem uBFV (z η n w H G q p N A r budget:ℝ)
-  (zl:13/2≤ z) (zu:z≤46/5) (hl:19/10≤ η) (nn:70000000≤ n) (wl:0≤ w) (hlH:0≤ H)
-  (hu:H≤4587680) (gl:0≤ G) (nl:0≤ N) (nu:N≤2097152)
-  (al:0≤ A) (au:A≤1476660) (ru:r≤10665)
+  (zl:13/2≤ z) (zu:z≤46/5) (hl:1≤ η) (nn:70000000≤ n) (wl:0≤ w) (hlH:0≤ H)
+  (hu:H≤4590206) (gl:0≤ G) (nl:0≤ N) (nu:N≤2097152)
+  (al:0≤ A) (au:A≤1476580) (ru:r≤10988)
   (ql:0≤ q) (qu:q≤ n*r) (pn:n*A≤ p)
   (ineq:6*(z/n)*(n*H+4*q)+6*(z/n)*η*p-
   3*(z/n)^2*(3*(n*H+4*q)+2*n*G+2*p+n*N+(n-1)*(n*w+2*q))≤ budget):
@@ -722,9 +766,9 @@ theorem uCBX:
   apply sub_le_sub
   ·exact sub_le_sub le_rfl t.totalRes
   ·exact mul_le_mul_of_nonneg_left t.uAXq (by positivity)
-theorem line60 (ax budget:ℝ) (ax0:0≤ax) (ax1:ax≤1476660)
+theorem line60 (ax budget:ℝ) (ax0:0≤ax) (ax1:ax≤1476580)
  (cnt:(Fintype.card (↥t.labels):ℝ)*ax≤massK t.W (wage t.P t.Q (target D) (marksLow D T)))
- (width:b+T.natDegree≤10665) (hht:H₀≤4587680)
+ (width:b+T.natDegree≤10988) (hht:H₀≤4590206)
  (bound:(∑x∈places t.W,t.uk6 x)≤budget):
  let w:ℝ:=W₀
  let ht:ℝ:=H₀
@@ -799,14 +843,14 @@ local notation "ψ" => algebraMap L[X] Ω
 local notation "V("y")" => eval₂RingHom ψ y
 namespace ugi
 variable {T:K[X]} {ι':Type} {R S':ι'→ L[X]}
-def need60 (D:ubN) (T:K[X]) (ℓ:ℕ):ℝ:=1476660-(ℓ:ℝ)-ucL D T
+def need60 (D:ubN) (T:K[X]) (ℓ:ℕ):ℝ:=1476580-(ℓ:ℝ)-ucL D T
 theorem uBGH {ℓ:ℕ} {c p q:K[X]} {A B:K[X]}
   (pa:p=c*A) (qb:q*T=c*B) (unit:IsCoprime q Ndom)
-  (many:1476660≤(uff D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+ucL D T):
+  (many:1476580≤(uff D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+ucL D T):
   need60 D T ℓ≤∑j:I,((if (μ A).eval (point j)=ι (D.y j)*(μ B).eval (point j)
       then badgeLow D T j else 0:ℕ):ℝ):=by
   let J:=uff D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)
-  have u:(1476660:ℝ)≤(J.card:ℝ)+ℓ+ucL D T:=by exact_mod_cast many
+  have u:(1476580:ℝ)≤(J.card:ℝ)+ℓ+ucL D T:=by exact_mod_cast many
   refine le_trans (b:=(J.card:ℝ)) (by unfold need60;linarith only[u]) ?_
   rw[show (J.card:ℝ)=∑i:I,if i∈J then (1:ℝ) else 0 by
     rw[←Finset.sum_filter,show Finset.univ.filter (fun i=>i∈J)=J by ext i; exact

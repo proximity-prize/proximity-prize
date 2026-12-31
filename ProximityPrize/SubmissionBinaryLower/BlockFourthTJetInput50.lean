@@ -21,12 +21,12 @@ attribute [local irreducible] Ndom
 open ucb ucZ ucK ubw
 open ucD
 namespace ubr
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I-> K} {g:Model u₀ u₁ q} {P:K-> K[X]} {Az:K-> Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 namespace T47
 open Matrix
-def tail50 (t R V S A B c m n:K[X]):Fin 7-> K[X]:=
+def tail50 (t R V S A B c m n:K[X]):Fin 7→ K[X]:=
  let H:=R*V
  let L:=R*S.derivative+R.derivative*S
  ![0,(t*H*c).derivative,t*(H*m+L*c),(t*H*B).derivative,
@@ -61,7 +61,7 @@ theorem raw50 (D:ubN) (t A B m e u n:K[X])
  simp only[liftC,liftF,liftH,pa,pb,pm,pe,derivative_mul,ufG,uc9] at graph
  unfold ph50
  linear_combination graph
-theorem row50 (t R V S A B c m e:K[X]) (a b:Fin 7-> K[X]) (i:Fin 7):
+theorem row50 (t R V S A B c m e:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7):
   let H:=R*V
   let L:=R*S.derivative+R.derivative*S
   let u:=a i
@@ -71,7 +71,7 @@ theorem row50 (t R V S A B c m e:K[X]) (a b:Fin 7-> K[X]) (i:Fin 7):
    ((t*H).derivative*n*u+t*L*u^2)*ph50 A B c u n:=by
  norm_num[tail50,dotProduct,Fin.sum_univ_succ,projVandermonde_apply,Fin.rev,ph50,derivative_mul]
  <;> ring
-theorem uAtZ (D:ubN) (t R V S A B m e:K[X]) (a b:Fin 7-> K[X]) (i:Fin 7)
+theorem uAtZ (D:ubN) (t R V S A B m e:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7)
   (pa:D.gj 2=t^4*A) (pb:D.gj 1=t^2*B) (pm:Mi D 1=t*m) (pe:Mi D 2=t^3*e)
   (tn:t≠0) (graph:liftC D (a i) (b i*t)=0)
   (da:t∣t.derivative*A) (db:t∣t.derivative*B) (dc:t∣t.derivative*D.gj 0)
@@ -82,7 +82,7 @@ theorem uAtZ (D:ubN) (t R V S A B m e:K[X]) (a b:Fin 7-> K[X]) (i:Fin 7)
  let n:=b i
  have H:=elim50 t R V S W xx u n sl ue ne
  have d:t∣t.derivative*ph50 A B (D.gj 0) u n:=by
-  simp only[ph50,mul_add,<-mul_assoc]
+  simp only[ph50,mul_add,←mul_assoc]
   exact dvd_add (dvd_add (dvd_mul_of_dvd_left da _) (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left db _) _))
    (dvd_mul_of_dvd_left dc _)
  obtain ⟨C₀,h₀⟩:=d
@@ -97,23 +97,23 @@ end
 end ubr
 section
 def Jet50 (D:ubN) (t:K[X]):Prop:=
- ∃A B m n H L:K[X],D.gj 2=t^4*A/\D.gj 1=t^2*B/\ubr.Mi D 1=t*m/\ubr.Mi D 2=t^3*n /\
- IsCoprime t H/\t^2∣(t*H*A).derivative/\t^2∣(t*H*B).derivative/\t^2∣(t*H*D.gj 0).derivative /\
- t∣H*m+L*D.gj 0/\t∣H*n+L*B/\t∣L*A
+ ∃A B m n H L:K[X],D.gj 2=t^4*A∧D.gj 1=t^2*B∧ubr.Mi D 1=t*m∧ubr.Mi D 2=t^3*n ∧
+ IsCoprime t H∧t^2∣(t*H*A).derivative∧t^2∣(t*H*B).derivative∧t^2∣(t*H*D.gj 0).derivative ∧
+ t∣H*m+L*D.gj 0∧t∣H*n+L*B∧t∣L*A
 namespace ubr
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I-> K} {g:Model u₀ u₁ q} {P:K-> K[X]} {Az:K-> Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
-theorem jet50 (x:Pin f w g P Az) (hq:q=1\/q=2) (rt:IsCoprime (p.r u.z) v.t):
+theorem jet50 (x:Pin f w g P Az) (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t):
   Jet50 (x.d u.z u.hz.mem).D v.t:=by
  let d:=x.d u.z u.hz.mem
  obtain ⟨⟨E,pe⟩,⟨M,pm⟩,A,B,pa,pb,da,db,dc⟩:=u.uAXl x hq rt
  rw[x.m2 _ u.hz.mem] at pe
  rw[x.m1 _ u.hz.mem] at pm
  rw[x.c _ u.hz.mem] at dc
- have l:7<= u.V.card:=le_trans (by decide) u.size
+ have l:7≤ u.V.card:=le_trans (by decide) u.size
  let e:Fin 7 ↪ ↥u.V:=(Fin.castLEEmb l).trans (Fintype.equivFinOfCardEq (Fintype.card_coe u.V)).symm.toEmbedding
  let z:=fun l:Fin 7=>(e l).val
  let m:=fun l:Fin 7=>u.numer (z l)
@@ -127,6 +127,6 @@ theorem jet50 (x:Pin f w g P Az) (hq:q=1\/q=2) (rt:IsCoprime (p.r u.z) v.t):
   (by unfold n Pencil.r LinearJet.x;linear_combination -C (u.z^q)*p.r₁*CharTwo.two_eq_zero (R:=K[X]))
  have sols:=T47.solve m n _ _ cop ok
  have one (R:K[X]) (h:v.t^2∣v.t*R):v.t∣R:=
-  (mul_dvd_mul_iff_left v.tn).mp (by rwa [<-pow_two])
+  (mul_dvd_mul_iff_left v.tn).mp (by rwa [←pow_two])
  exact ⟨A,B,M,E,_,_,(x.a u.z u.hz.mem).symm.trans pa,(x.b u.z u.hz.mem).symm.trans pb,
   pm,pe,rt.symm.mul_right v.cop,sols 5,sols 3,sols 1,one _ (sols 2),one _ (sols 4),one _ (sols 6)⟩

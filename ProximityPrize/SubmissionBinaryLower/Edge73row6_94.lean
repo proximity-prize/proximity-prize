@@ -1,105 +1,153 @@
 import ProximityPrize.SubmissionBinaryLower.TEdge70
-import ProximityPrize.SubmissionBinaryLower.TerminalCompanion6407
 set_option Elab.async false
 set_option linter.all false
 open ProximityPrize.SubmissionBinaryLower.CutSumF
-private abbrev _q0:=(_p (_s _v5 (_n 16)))
-private abbrev _q1:=(_p (_s (_n 16) _v5))
-private abbrev _q2:=(_p (_s (_s _v2 _v8) (_m 2 _v10)))
-private abbrev _q3:=(_p (_s (_a (_m 2 _v10) _v8) _v2))
-private abbrev _q4:=(_p (_s (_n 1) _v8))
-private abbrev _q5:=(_p (_s (_s (_n 1) _v0) _v1))
-private abbrev _q6:=(_p (_a (_s (_s (_m 2 _v4) _v3) (_m 4 _v1)) (_m 3 _v0)))
-private abbrev _q7:=(_p (_a (_s _v11 _v9) (_m 4 _v5)))
-private abbrev _q8:=(_p (_s _v9 (_m 4 _v5)))
-private abbrev _q9:=(_le (_s (_s (_s (_m 8 _v4) (_m 4 _v3)) (_n 34)) (_m 31 _v0)) _v13)
-private abbrev _q10:=(_al (_p (_s (_s (_s _v2 _v3) _v4) _v5)) (_al (_p (_s (_a (_s _v4 _v2) _v3) _v5)) (_bo (_p (_a (_s _v4 _v2) _v3)) (_p (_s (_s _v2 _v3) _v4)))))
-private abbrev _q11:=(_al (_p _v6) (_al (_p (_s (_s (_s _v2 _v3) _v4) _v5)) (_al (_p (_s (_a (_s _v4 _v2) _v3) (_m 3 _v5))) (_p (_s _v7 (_m 4 _v5))))))
-private abbrev _q12:=(_al (_p _v6) (_al (_p (_s (_s (_s _v2 _v3) _v4) _v5)) (_p (_s (_a (_s _v4 _v2) _v3) _v5))))
-private abbrev _q13:=(_al (_p (_g _v1)) (_bo (_p (_s _v2 (_n 2))) (_p (_g _v3))))
-private abbrev _q14:=(_al (_p (_s _v9 (_m 12 _v5))) (_al (_p (_s (_m 4 _v5) _v9)) (_p (_s _v11 _v9))))
-private abbrev _q15:=(_al (_p (_s _v9 (_m 8 _v5))) (_al (_p (_s _v6 (_m 6 _v5))) (_al (_p (_a (_a (_s (_s (_m 3 _v5) _v12) (_m 2 _v9)) _v3) _v2)) (_p (_a (_a (_s (_m 6 _v5) (_m 2 _v9)) _v2) _v0)))))
-private abbrev _q16:=(_p (_s (_n (-1)) (_a (_a (_a (_a (_a (_s (_a (_s (_s (_m 45 _v2) (_m 45 _v8)) (_m 27 _v9)) (_m 39 _v0)) (_m 55 _v1)) (_m 18 _v6)) (_m 38 _v8)) (_m 14 _v11)) (_m 4 _v7)) (_m 1 _v13))))
-private abbrev _q17:=(_al (_p (_s _v9 (_m 8 _v5))) (_al (_p _v6) (_al (_p (_s (_a (_s (_m 5 _v5) _v4) _v2) _v3)) (_p (_s (_a (_s _v4 _v2) _v3) (_m 9 _v5))))))
-private abbrev _q18:=(_al (_p (_g _v1)) (_bo (_p (_s _v12 (_n 1))) (_p (_s (_n 1) _v12))))
-private abbrev _q19:=(_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 3 _v4) (_m 16 _v2)) (_m 19 _v8)) (_m 11 _v9)) (_m 25 _v0)) (_m 38 _v1)) (_m 8 _v6)) (_m 7 _v8)) (_m 5 _v11)) (_m 2 _v7))))
+private abbrev _cq519_0:_F:=(_p (_s _v5 (_n 16)))
+private abbrev _cq519_1:_F:=(_p (_s (_n 16) _v5))
+private abbrev _cq519_2:_F:=(_p (_s (_s _v2 _v8) (_m 2 _v10)))
+private abbrev _cq519_3:_F:=(_p (_s (_a (_m 2 _v10) _v8) _v2))
+private abbrev _cq519_4:_F:=(_p (_s (_n 1) _v8))
+private abbrev _cq519_5:_F:=(_p (_s (_s (_n 1) _v0) _v1))
+private abbrev _cq519_6:_F:=(_p (_a (_s (_s (_m 2 _v4) _v3) (_m 4 _v1)) (_m 3 _v0)))
+private abbrev _cq519_7:_F:=(_p (_a (_s _v11 _v9) (_m 4 _v5)))
+private abbrev _cq519_8:_F:=(_p (_s _v9 (_m 4 _v5)))
+private abbrev _cq519_9:_F:=(_le (_s (_s (_s (_m 8 _v4) (_m 4 _v3)) (_n 34)) (_m 31 _v0)) _v13)
+private abbrev _cq519_10:_F:=(_al (_p (_s (_s (_s _v2 _v3) _v4) _v5)) (_al (_p (_s (_a (_s _v4 _v2) _v3) _v5)) (_bo (_p (_a (_s _v4 _v2) _v3)) (_p (_s (_s _v2 _v3) _v4)))))
+private abbrev _cq519_11:_F:=(_al (_p _v6) (_al (_p (_s (_s (_s _v2 _v3) _v4) _v5)) (_al (_p (_s (_a (_s _v4 _v2) _v3) (_m 3 _v5))) (_p (_s _v7 (_m 4 _v5))))))
+private abbrev _cq519_12:_F:=(_al (_p _v6) (_al (_p (_s (_s (_s _v2 _v3) _v4) _v5)) (_p (_s (_a (_s _v4 _v2) _v3) _v5))))
+private abbrev _cq519_13:_F:=(_al (_p (_g _v1)) (_bo (_p (_s _v2 (_n 2))) (_p (_g _v3))))
+private abbrev _cq519_14:_F:=(_al (_p (_s _v9 (_m 12 _v5))) (_al (_p (_s (_m 4 _v5) _v9)) (_p (_s _v11 _v9))))
+private abbrev _cq519_15:_F:=(_al (_p (_s _v9 (_m 8 _v5))) (_al (_p (_s _v6 (_m 6 _v5))) (_al (_p (_a (_a (_s (_s (_m 3 _v5) _v12) (_m 2 _v9)) _v3) _v2)) (_p (_a (_a (_s (_m 6 _v5) (_m 2 _v9)) _v2) _v0)))))
+private abbrev _cq519_16:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_a (_a (_s (_a (_s (_s (_m 45 _v2) (_m 45 _v8)) (_m 27 _v9)) (_m 39 _v0)) (_m 55 _v1)) (_m 18 _v6)) (_m 38 _v8)) (_m 14 _v11)) (_m 4 _v7)) (_m 1 _v13))))
+private abbrev _cq519_17:_F:=(_al (_p (_s _v9 (_m 8 _v5))) (_al (_p _v6) (_al (_p (_s (_a (_s (_m 5 _v5) _v4) _v2) _v3)) (_p (_s (_a (_s _v4 _v2) _v3) (_m 9 _v5))))))
+private abbrev _cq519_18:_F:=(_al (_p (_g _v1)) (_bo (_p (_s _v12 (_n 1))) (_p (_s (_n 1) _v12))))
+private abbrev _cq519_19:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 3 _v4) (_m 16 _v2)) (_m 19 _v8)) (_m 11 _v9)) (_m 25 _v0)) (_m 38 _v1)) (_m 8 _v6)) (_m 7 _v8)) (_m 5 _v11)) (_m 2 _v7))))
 section ProofsEdge73row6_94
 set_option maxRecDepth 8200
 set_option maxHeartbeats 2200000
 namespace ProximityPrize.SubmissionBinaryLower.T60
-def uvn:EdgeRate70:=⟨0,45,-45,-27,39,-55,18,38,14,4⟩
+def uvn : EdgeRate70 :=⟨0,45,-45,-27,39,-55,18,38,14,4⟩
 variable {i v k r e w g a c x D h fund:ℤ}
-private lemma uB8W (j:EdgeCore70 i v k r e w g a c x D h)(l:EdgeCase070 i v k r e w g a c x D h)(d:h=16)(W:0<=fund)(S:8*k-4*w-34-31*i<=fund) : 0<=uvn.value i v k r e g c x D+1*fund:=by
- obtain ⟨L,o,N,p,M,m,n,f,q,H,O,U,F⟩:=j;obtain ⟨G,V,b,P,s,t,u,B,A,C⟩:=l;have E:0<=h-16 /\ 0<=16-h:=by clear*-d;omega
- have z:¬0<g:=by clear*-G d;omega
- suffices y:0<=45*r-45*e-27*g+39*i-55*v+18*D+38*0+14*c+4*x+1*fund by
-  simp only[EdgeRate70.value,uvn,if_neg z];linarith only[y]
+private theorem uB8W (j:EdgeCore70 i v k r e w g a c x D h) (l:EdgeCase070 i v k r e w g a c x D h)
+ (d:h=16) (W:0≤fund) (S:8*k-4*w-34-31*i≤fund) : 0≤uvn.value i v k r e g c x D+1*fund:=by
+ obtain ⟨L,o,N,p,M,m,n,f,q,H,O,U,F⟩:=j
+ obtain ⟨G,V,b,P,s,t,u,B,A,C⟩:=l
+ have E:0≤h-16 ∧ 0≤16-h:=by clear * - d;omega
+ have hg:¬0<g:=by clear * - G d;omega
+ suffices answer:0≤45*r-45*e-27*g+39*i-55*v+18*D+38*0+14*c+4*x+1*fund by
+  simp only[EdgeRate70.value,uvn,if_neg hg]
+  linarith only[answer]
  by_contra! hn
- have K:0<=-1-(45*r-45*e-27*g+39*i-55*v+18*D+38*0+14*c+4*x+1*fund):=by clear*-hn;omega
- exact _goL 15 5 [i,v,r,w,k,h,D,x,e,g,((r-e)/2),c,(0:ℤ),fund] [_q10,_q11,_q12,_q0,_q1,_q2,_q3,(_p _v9),(_p (_g _v9)),(_p _v11),(_p (_s (_n (-1)) (_a (_a (_a (_a (_a (_s (_a (_s (_s (_m 45 _v2) (_m 45 _v8)) (_m 27 _v9)) (_m 39 _v0)) (_m 55 _v1)) (_m 18 _v6)) (_m 38 (_n 0))) (_m 14 _v11)) (_m 4 _v7)) (_m 1 _v13)))),(_p _v0),_q4,_q5,(_p _v7),_q13,_q9,(_p (_a _v6 _v5)),(_p (_s (_a _v2 _v0) _v3)),(_p _v13),(_al (_p _v3) (_p (_a _v4 _v3))),_q6,(_p _v2),(_p (_a _v4 _v0))] (_C 10 (-1) (_W 0x42413ca6) (_J 20 (_J 0 (_W 0x2fc399e02225869591d1504e1c700e5a3c8430f21875c038) (_J 0 (_J 1 (_W 0x1511e8510a45b048a6001208c9f8e4910c8) (_J 1 (_W 0x42400) (_J 1 (_W 0x1511e850220148b60914c00241193f189c9) (_W 0x1511e8502202b60914c00241193f18948c8)))) (_J 2 (_J 15 (_W 0x2b23c1db04a76001208ca39112) (_C 10 0 (_W 0x422f88a6) (_W 0x56470fc8916c5747001208ca39112))) (_J 2 (_W 0x8020) (_W 0x42bc02))))) (_J 0 (_W 0x2911c8880521d847066001208d119470) (_J 0 (_J 1 (_W 0x1511e8510a45b048a6001208c9f8e4910c8) (_J 1 (_W 0x42400) (_J 1 (_W 0x1511e850220148b60914c00241193f189c9) (_W 0x1511e8502202b60914c00241193f18948c8)))) (_J 2 (_J 15 (_W 0x2b23c1db04a76001208ca39112) (_C 10 0 (_W 0x422f88a6) (_W 0x56470fc8916c5747001208ca39112))) (_J 2 (_W 0x8020) (_W 0x42bc02))))))) 24 ⟨A,B,C,E.1,E.2,F.1,F.2,G.1,G.2,H,K,L,M,N,O,P,S,U,V,W,b,f,m,n⟩ (by decide +kernel)
-private lemma uB8X (C:EdgeCore70 i v k r e w g a c x D h)(E:EdgeCase170 i v k r e w g a c x D h)(A:h=16)(T:0<=fund)(F:8*k-4*w-34-31*i<=fund) : 0<=uvn.value i v k r e g c x D+1*fund:=by
- obtain ⟨U,V,G,W,H,b,d,K,f,L,M,N,j⟩:=C;obtain ⟨B,O,l,m,n,o,p,q,s,t,u,P,y,z,Ua,Ub⟩:=E;have Q:0<=h-16 /\ 0<=16-h:=by clear*-A;omega
- have hg:0<g:=by clear*-B A;omega
- suffices aa:0<=45*r-45*e-27*g+39*i-55*v+18*D+38*e+14*c+4*x+1*fund by
-  simp only[EdgeRate70.value,uvn,if_pos hg];linarith only[aa]
+ have K:0≤-1-(45*r-45*e-27*g+39*i-55*v+18*D+38*0+14*c+4*x+1*fund):=by clear * - hn;omega
+ exact _go 15 (_B 7 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L r))) (_B 5 (_B 4 (_L w) (_L k)) (_B 6 (_L h) (_L D)))) (_B 10 (_B 8 (_L x) (_B 9 (_L e) (_L g))) (_B 12 (_B 11 (_L ((r-e)/2)) (_L c)) (_B 13 (_L (0:ℤ)) (_L fund))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq519_10) (_B 2 (_L _cq519_11) (_L _cq519_12))) (_B 5 (_B 4 (_L _cq519_0) (_L _cq519_1)) (_B 6 (_L _cq519_2) (_L _cq519_3)))) (_B 10 (_B 8 (_L (_p _v9)) (_B 9 (_L (_p (_g _v9))) (_L (_p _v11)))) (_B 12 (_B 11 (_L (_p (_s (_n (-1)) (_a (_a (_a (_a (_a (_s (_a (_s (_s (_m 45 _v2) (_m 45 _v8)) (_m 27 _v9)) (_m 39 _v0)) (_m 55 _v1)) (_m 18 _v6)) (_m 38 (_n 0))) (_m 14 _v11)) (_m 4 _v7)) (_m 1 _v13))))) (_L (_p _v0))) (_B 13 (_L _cq519_4) (_L _cq519_5))))) (_B 21 (_B 17 (_B 15 (_L (_p _v7)) (_B 16 (_L _cq519_13) (_L _cq519_9))) (_B 19 (_B 18 (_L (_p (_a _v6 _v5))) (_L (_p (_s (_a _v2 _v0) _v3)))) (_B 20 (_L (_p _v13)) (_L (_al (_p _v3) (_p (_a _v4 _v3))))))) (_B 24 (_B 22 (_L _cq519_6) (_B 23 (_L (_p _v2)) (_L (_p (_a _v4 _v0))))) (_B 26 (_B 25 (_L _0) (_L _0)) (_B 27 (_L _0) (_L _0)))))) (_C 10 (-1) (_V 4 0x116010c01060218) (_J 20 (_J 0 (_V 13 0x11824c455fc5f84321c0f84013c34044829487085a11140e0513050a) (_J 0 (_J 1 (_V 14 0xe09040c080308001201370d0c121b082905040e330b52180110010a) (_J 1 (_V 3 0x20301000101) (_J 1 (_V 14 0xe09040c06030801370d0c121b0829051211040e330b52180110010a) (_V 14 0xe09040c060308000401370d0c121b0829051211330b52180110010a)))) (_J 2 (_J 15 (_V 10 0xe091202370f1b082d05040e270b01135a18010a) (_C 10 0 (_V 4 0x10c010f0106021b) (_V 10 0xe091202370d1b082d05040e5e0b01135a1b010a))) (_J 2 (_V 3 0x10301020100) (_V 3 0x10301020119))))) (_J 0 (_V 13 0xe0904152d0c1b032d00270d2d141b081211040e230b0110010a) (_J 0 (_J 1 (_V 14 0xe09040c080308001201370d0c121b082905040e330b52180110010a) (_J 1 (_V 3 0x20301000101) (_J 1 (_V 14 0xe09040c06030801370d0c121b0829051211040e330b52180110010a) (_V 14 0xe09040c060308000401370d0c121b0829051211330b52180110010a)))) (_J 2 (_J 15 (_V 10 0xe091202370f1b082d05040e270b01135a18010a) (_C 10 0 (_V 4 0x10c010f0106021b) (_V 10 0xe091202370d1b082d05040e5e0b01135a1b010a))) (_J 2 (_V 3 0x10301020100) (_V 3 0x10301020119))))))) 24 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E.1,E.2⟩,⟨F.1,F.2⟩⟩⟩,⟨⟨G.1,⟨G.2,H⟩⟩,⟨⟨K,L⟩,⟨M,N⟩⟩⟩⟩,⟨⟨⟨O,⟨P,S⟩⟩,⟨⟨U,V⟩,⟨W,b⟩⟩⟩,⟨⟨f,⟨m,n⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uB8X (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
+ (A:h=16) (T:0≤fund) (F:8*k-4*w-34-31*i≤fund) : 0≤uvn.value i v k r e g c x D+1*fund:=by
+ obtain ⟨U,V,G,W,H,b,d,K,f,L,M,N,j⟩:=C
+ obtain ⟨B,O,l,m,n,o,p,q,s,t,u,P,y,z,Ua,Ub⟩:=E
+ have Q:0≤h-16 ∧ 0≤16-h:=by clear * - A;omega
+ have hg:0<g:=by clear * - B A;omega
+ suffices answer:0≤45*r-45*e-27*g+39*i-55*v+18*D+38*e+14*c+4*x+1*fund by
+  simp only[EdgeRate70.value,uvn,if_pos hg]
+  linarith only[answer]
  by_contra! hn
- have S:0<=-1-(45*r-45*e-27*g+39*i-55*v+18*D+38*e+14*c+4*x+1*fund):=by clear*-hn;omega
+ have S:0≤-1-(45*r-45*e-27*g+39*i-55*v+18*D+38*e+14*c+4*x+1*fund):=by clear * - hn;omega
  linarith only[S,F,M,N,B,O,G,P,Q,H,K,L]
-private lemma uB8Y (f:EdgeCore70 i v k r e w g a c x D h)(j:EdgeCase270 i v k r e w g a c x D h)(b:h=16)(H:0<=fund)(O:8*k-4*w-34-31*i<=fund) : 0<=uvn.value i v k r e g c x D+1*fund:=by
- obtain ⟨P,n,L,o,C,Q,p,S,l,d,E,q,T⟩:=f;obtain ⟨W,U,s,V,A,t,u,y,z,Ua,Ub,m,K,Uc,M,Ud,Ue,B⟩:=j;have G:0<=h-16 /\ 0<=16-h:=by clear*-b;omega
- have hg:0<g:=by clear*-W b;omega
- suffices aa:0<=45*r-45*e-27*g+39*i-55*v+18*D+38*e+14*c+4*x+1*fund by
-  simp only[EdgeRate70.value,uvn,if_pos hg];linarith only[aa]
+private theorem uB8Y (f:EdgeCore70 i v k r e w g a c x D h) (j:EdgeCase270 i v k r e w g a c x D h)
+ (b:h=16) (H:0≤fund) (O:8*k-4*w-34-31*i≤fund) : 0≤uvn.value i v k r e g c x D+1*fund:=by
+ obtain ⟨P,n,L,o,C,Q,p,S,l,d,E,q,T⟩:=f
+ obtain ⟨W,U,s,V,A,t,u,y,z,Ua,Ub,m,K,Uc,M,Ud,Ue,B⟩:=j
+ have G:0≤h-16 ∧ 0≤16-h:=by clear * - b;omega
+ have hg:0<g:=by clear * - W b;omega
+ suffices answer:0≤45*r-45*e-27*g+39*i-55*v+18*D+38*e+14*c+4*x+1*fund by
+  simp only[EdgeRate70.value,uvn,if_pos hg]
+  linarith only[answer]
  by_contra! hn
- have F:0<=-1-(45*r-45*e-27*g+39*i-55*v+18*D+38*e+14*c+4*x+1*fund):=by clear*-hn;omega
- exact _goL 21 5 [i,v,r,w,k,h,D,x,e,g,((r-e)/2),c,a,fund] [_q14,_q15,_q4,(_p _v7),_q16,_q0,_q1,(_p _v13),(_p (_a (_a (_s _v6 _v9) _v2) _v0)),_q5,(_al (_p (_g _v1)) (_p (_s _v2 (_n 2)))),_q9,(_p _v0),(_p _v2),_q6,_q2,_q3,(_p (_s _v8 _v1)),_q7,_q8,(_p _v11),(_p _v12),(_p (_a (_s _v4 _v2) _v3)),(_p (_s (_s _v2 _v3) _v4))] (_C 10 (-1) (_W 0x210fc40ae2) (_J 1 (_J 0 (_W 0xd951216c51917322014802433168) (_J 0 (_W 0x52c00) (_W 0x8f2484621320449e80120e834090))) (_J 1 (_J 0 (_W 0xd951216c51917322014802433168) (_J 0 (_J 10 (_W 0x89512552e41d8db21012488070) (_W 0x44aae8e6385b110122a088070)) (_W 0x992485a211e01c94801213834090))) (_J 1 (_W 0x71c4b225547810213c0d7b1f24d0b57c391a8c3c0a5e9e19c7267b4781262c24d962040b0255479) (_W 0x4ce4b14bc5cc31d4f199c2c21296008a1296318758e0670b0c7059))))) 24 ⟨A,B,C,E,F,G.1,G.2,H,K,L,M,O,P,Q,S,T.1,T.2,U,V,W,d,l,m.1,m.2⟩ (by decide +kernel)
-private lemma uB8Z (l:EdgeCore70 i v k r e w g a c x D h)(m:EdgeCase370 i v k r e w g a c x D h)(f:h=16)(H:0<=fund)(Q:8*k-4*w-34-31*i<=fund) : 0<=uvn.value i v k r e g c x D+1*fund:=by
- obtain ⟨S,n,T,o,O,q,s,C,E,P,F,K,j⟩:=l;obtain ⟨L,p,t,U,u,A,y,z,Ua,Ub,Uc,B,V,W,M⟩:=m;have N:0<=h-16 /\ 0<=16-h:=by clear*-f;omega
- have d:0<g:=by clear*-L f;omega
- suffices b:0<=45*r-45*e-27*g+39*i-55*v+18*D+38*e+14*c+4*x+1*fund by
-  simp only[EdgeRate70.value,uvn,if_pos d];linarith only[b]
+ have F:0≤-1-(45*r-45*e-27*g+39*i-55*v+18*D+38*e+14*c+4*x+1*fund):=by clear * - hn;omega
+ exact _go 21 (_B 7 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L r))) (_B 5 (_B 4 (_L w) (_L k)) (_B 6 (_L h) (_L D)))) (_B 10 (_B 8 (_L x) (_B 9 (_L e) (_L g))) (_B 12 (_B 11 (_L ((r-e)/2)) (_L c)) (_B 13 (_L a) (_L fund))))) (_B 12 (_B 6 (_B 3 (_B 1 (_L _cq519_14) (_B 2 (_L _cq519_15) (_L _cq519_4))) (_B 4 (_L (_p _v7)) (_B 5 (_L _cq519_16) (_L _cq519_0)))) (_B 9 (_B 7 (_L _cq519_1) (_B 8 (_L (_p _v13)) (_L (_p (_a (_a (_s _v6 _v9) _v2) _v0))))) (_B 10 (_L _cq519_5) (_B 11 (_L (_al (_p (_g _v1)) (_p (_s _v2 (_n 2))))) (_L _cq519_9))))) (_B 18 (_B 15 (_B 13 (_L (_p _v0)) (_B 14 (_L (_p _v2)) (_L _cq519_6))) (_B 16 (_L _cq519_2) (_B 17 (_L _cq519_3) (_L (_p (_s _v8 _v1)))))) (_B 21 (_B 19 (_L _cq519_7) (_B 20 (_L _cq519_8) (_L (_p _v11)))) (_B 23 (_B 22 (_L (_p _v12)) (_L (_p (_a (_s _v4 _v2) _v3)))) (_B 24 (_L (_p (_s (_s _v2 _v3) _v4))) (_L _0)))))) (_C 10 (-1) (_V 4 0x10d010201100218) (_J 1 (_J 0 (_V 12 0x23020405120805000e1237111b0f0403150c010736180104) (_J 0 (_V 3 0x40501010100) (_V 12 0x40e1b0d180228050501120816090e0011110403010b0104))) (_J 1 (_J 0 (_V 12 0x23020405120805000e1237111b0f0403150c010736180104) (_J 0 (_J 10 (_V 11 0x260d1201370a0d000e12070f0403270c01070e180104) (_V 10 0x70212012d0a37090d000e1204035e0c01070104)) (_V 12 0x40e200d1d021e0505010d0811090e0016110403010b0104))) (_J 1 (_V 14 0x10220a504aac29509350a38204428233db0a144aac28114be0a2031c82971a8d0a246bdc293049c0a0da01efc2c049c284) (_V 12 0xce8294c40e019d0a08109828506390a041098288099d0a24297c293ec030a07310b3b04))))) 24 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F,G.1⟩⟩⟩,⟨⟨G.2,⟨H,K⟩⟩,⟨L,⟨M,O⟩⟩⟩⟩,⟨⟨⟨P,⟨Q,S⟩⟩,⟨T.1,⟨T.2,U⟩⟩⟩,⟨⟨V,⟨W,d⟩⟩,⟨⟨l,m.1⟩,⟨m.2,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uB8Z (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase370 i v k r e w g a c x D h)
+ (f:h=16) (H:0≤fund) (Q:8*k-4*w-34-31*i≤fund) : 0≤uvn.value i v k r e g c x D+1*fund:=by
+ obtain ⟨S,n,T,o,O,q,s,C,E,P,F,K,j⟩:=l
+ obtain ⟨L,p,t,U,u,A,y,z,Ua,Ub,Uc,B,V,W,M⟩:=m
+ have N:0≤h-16 ∧ 0≤16-h:=by clear * - f;omega
+ have hg:0<g:=by clear * - L f;omega
+ suffices answer:0≤45*r-45*e-27*g+39*i-55*v+18*D+38*e+14*c+4*x+1*fund by
+  simp only[EdgeRate70.value,uvn,if_pos hg]
+  linarith only[answer]
  by_contra! hn
- have G:0<=-1-(45*r-45*e-27*g+39*i-55*v+18*D+38*e+14*c+4*x+1*fund):=by clear*-hn;omega
- exact _goL 22 5 [i,v,r,w,k,h,D,x,e,g,((r-e)/2),c,a,fund] [_q17,(_p (_a (_s (_s _v3 (_m 2 _v9)) _v12) _v2)),(_p (_s (_s (_a (_m 2 _v9) _v12) _v2) _v3)),_q6,(_p _v12),(_p _v7),_q16,(_p _v13),(_p (_a _v6 _v5)),_q8,_q18,_q0,_q1,_q4,(_p _v11),_q9,(_p _v0),_q5,_q7,(_p (_s (_s (_a (_m 2 _v2) _v0) (_m 4 _v1)) _v3)),(_p (_s (_a (_a (_s (_a (_m 4 _v9) (_m 4 _v2)) (_m 2 _v8)) (_m 5 _v0)) (_n 2)) (_m 5 _v3))),_q2,_q3,(_p _v1),(_p _v8),(_p (_s _v8 _v1))] (_J 0 (_W 0x4958b0322c781df73d08a966934b3096e7a26873c08696088cb111e5824c93c22b9649324f048c678) (_J 0 (_W 0x4958b0322c7b1152c0efb9e2934b2335e7966b2c88696088cb111e5824c93c22b9649324f04d0e78) (_J 0 (_C 8 0 (_W 0x14204c238511288c088000908c3a518110) (_C 10 21 (_W 0x813a86c2b69123185012808) (_J 10 (_W 0x8cc9628879983a531ce10ec8f4b222a596b1c44441d07601c5d8210) (_W 0x4982b1121548c11811000127a518110)))) (_W 0x1567d41e070e4381542c8b05e1d0ae968434b22c32808c168460b0ee38)))) 26 ⟨A,B.1,B.2,C,E,F,G,H,K,L,M,N.1,N.2,O,P,Q,S,T,U,V,W,j.1,j.2,n,o,p⟩ (by decide +kernel)
-lemma uAuE (height:h=16) : uvn.Good72 1 h:=by refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩;intro i v k r e w g a c x D facts fund pos floor;rcases facts with ⟨base,cur|cur|cur|cur⟩;{exact uB8W base cur height pos floor};{exact uB8X base cur height pos floor};{exact uB8Y base cur height pos floor};{exact uB8Z base cur height pos floor}
+ have G:0≤-1-(45*r-45*e-27*g+39*i-55*v+18*D+38*e+14*c+4*x+1*fund):=by clear * - hn;omega
+ exact _go 22 (_B 7 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L r))) (_B 5 (_B 4 (_L w) (_L k)) (_B 6 (_L h) (_L D)))) (_B 10 (_B 8 (_L x) (_B 9 (_L e) (_L g))) (_B 12 (_B 11 (_L ((r-e)/2)) (_L c)) (_B 13 (_L a) (_L fund))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq519_17) (_B 2 (_L (_p (_a (_s (_s _v3 (_m 2 _v9)) _v12) _v2))) (_L (_p (_s (_s (_a (_m 2 _v9) _v12) _v2) _v3))))) (_B 5 (_B 4 (_L _cq519_6) (_L (_p _v12))) (_B 6 (_L (_p _v7)) (_L _cq519_16)))) (_B 10 (_B 8 (_L (_p _v13)) (_B 9 (_L (_p (_a _v6 _v5))) (_L _cq519_8))) (_B 12 (_B 11 (_L _cq519_18) (_L _cq519_0)) (_B 13 (_L _cq519_1) (_L _cq519_4))))) (_B 21 (_B 17 (_B 15 (_L (_p _v11)) (_B 16 (_L _cq519_9) (_L (_p _v0)))) (_B 19 (_B 18 (_L _cq519_5) (_L _cq519_7)) (_B 20 (_L (_p (_s (_s (_a (_m 2 _v2) _v0) (_m 4 _v1)) _v3))) (_L (_p (_s (_a (_a (_s (_a (_m 4 _v9) (_m 4 _v2)) (_m 2 _v8)) (_m 5 _v0)) (_n 2)) (_m 5 _v3))))))) (_B 25 (_B 23 (_B 22 (_L _cq519_2) (_L _cq519_3)) (_B 24 (_L (_p _v1)) (_L (_p _v8)))) (_B 27 (_B 26 (_L (_p (_s _v8 _v1))) (_L _0)) (_B 28 (_L _0) (_L _0)))))) (_J 0 (_V 14 0x24ca0a1011602830a4e0a3612e028b02570a50645c29324ca0a0491902801df80a489a2028808900a14043828701160a3c0890286) (_J 0 (_V 14 0x1df80a38932828404580a0c293828d19b00a2c095c29419170a4c932828126880a0019b028908900a14043828701160a3c0890286) (_J 0 (_C 8 0 (_V 13 0xe0e1b0409031b01120013191b09120804050c1001071a1a0106) (_C 10 21 (_V 11 0x3040103050d0e0b0301031102000609051607170a1b) (_J 10 (_V 15 0x9c10340c08f828c01160a289c046801504b3455b02060170c40181c066829ba31a0606) (_V 13 0xe0e0903070d1b0a1b01131112001b09120804051f1001070106)))) (_V 14 0x17c3804642841f18015e0a2d1051e44c046428101550a45e001cc4804382883c050f0f0f06)))) 26 ⟨⟨⟨⟨A,⟨B.1,B.2⟩⟩,⟨⟨C,E⟩,⟨F,G⟩⟩⟩,⟨⟨H,⟨K,L⟩⟩,⟨⟨M,N.1⟩,⟨N.2,O⟩⟩⟩⟩,⟨⟨⟨P,⟨Q,S⟩⟩,⟨⟨T,U⟩,⟨V,W⟩⟩⟩,⟨⟨⟨j.1,j.2⟩,⟨n,o⟩⟩,⟨⟨p,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+theorem uAuE (height:h=16) : uvn.Good72 1 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts fund pos floor
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ ·exact uB8W base cur height pos floor
+ ·exact uB8X base cur height pos floor
+ ·exact uB8Y base cur height pos floor
+ ·exact uB8Z base cur height pos floor
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsEdge73row6_94
+
 section ProofsEdge73row6_40
 set_option maxRecDepth 8200
 set_option maxHeartbeats 2200000
 namespace ProximityPrize.SubmissionBinaryLower.T60
-def utb:EdgeRate70:=⟨3,16,-19,-11,25,-38,8,7,5,2⟩
+def utb : EdgeRate70 :=⟨3,16,-19,-11,25,-38,8,7,5,2⟩
 variable {i v k r e w g a c x D h fund:ℤ}
-private lemma uB8S (j:EdgeCore70 i v k r e w g a c x D h)(l:EdgeCase070 i v k r e w g a c x D h)(f:h=16)(o:0<=fund)(p:8*k-4*w-34-31*i<=fund) : 0<=utb.value i v k r e g c x D+0*fund:=by
- obtain ⟨O,q,P,s,G,m,n,V,t,H,N,S,C⟩:=j;obtain ⟨E,W,T,B,u,y,z,F,A,K⟩:=l;have L:0<=h-16 /\ 0<=16-h:=by clear*-f;omega
- have d:¬0<g:=by clear*-E f;omega
- suffices b:0<=3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*0+5*c+2*x by
-  simp only[EdgeRate70.value,utb,if_neg d];linarith only[b]
+private theorem uB8S (j:EdgeCore70 i v k r e w g a c x D h) (l:EdgeCase070 i v k r e w g a c x D h)
+ (f:h=16) (o:0≤fund) (p:8*k-4*w-34-31*i≤fund) : 0≤utb.value i v k r e g c x D+0*fund:=by
+ obtain ⟨O,q,P,s,G,m,n,V,t,H,N,S,C⟩:=j
+ obtain ⟨E,W,T,B,u,y,z,F,A,K⟩:=l
+ have L:0≤h-16 ∧ 0≤16-h:=by clear * - f;omega
+ have hg:¬0<g:=by clear * - E f;omega
+ suffices answer:0≤3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*0+5*c+2*x by
+  simp only[EdgeRate70.value,utb,if_neg hg]
+  linarith only[answer]
  by_contra! hn
- have M:0<=-1-(3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*0+5*c+2*x):=by clear*-hn;omega
- exact _goL 13 5 [i,v,r,w,k,h,D,x,e,g,((r-e)/2),c] [_q10,_q13,_q2,_q3,(_p _v9),(_p (_g _v9)),_q11,_q4,(_p _v11),_q12,_q0,_q1,(_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 3 _v4) (_m 16 _v2)) (_m 19 _v8)) (_m 11 _v9)) (_m 25 _v0)) (_m 38 _v1)) (_m 8 _v6)) (_m 7 (_n 0))) (_m 5 _v11)) (_m 2 _v7)))),(_p _v7),(_p _v0),_q5,(_p (_a _v6 _v5)),(_al (_p _v3) (_p (_a _v4 _v3))),_q6,(_p (_s (_a _v2 _v0) _v3)),(_p _v2),(_p (_a _v4 _v0))] (_C 10 (-1) (_W 0x42419c63) (_J 0 (_J 17 (_W 0x1aa8a0f6387a02440834bd13e0bc39b689e38) (_W 0x100f0c862174020392d04c41a0d0)) (_J 0 (_J 6 (_W 0x15a456e43280404a5a0a320190d128) (_J 6 (_W 0x42ca0) (_J 6 (_J 1 (_W 0x2b48ab24c804042d050500c868391) (_C 10 0 (_W 0x42438c21) (_W 0x2e40bb21c86b008085a4a019132))) (_W 0x15a45590e432884a5a0a020190d128)))) (_J 9 (_C 3 0 (_J 1 (_W 0x94b907e7c020590d40c89839028) (_C 10 0 (_W 0x424b8c21) (_W 0xb91288ee4358040b21a81913128))) (_W 0x4e80b00bea0908164341110642)) (_J 9 (_W 0x4008e0) (_W 0x20ce004f)))))) 22 ⟨A,B,C.1,C.2,E.1,E.2,F,G,H,K,L.1,L.2,M,N,O,P,S,T,V,W,m,n⟩ (by decide +kernel)
-private lemma uB8T (C:EdgeCore70 i v k r e w g a c x D h)(E:EdgeCase170 i v k r e w g a c x D h)(A:h=16)(S:0<=fund)(T:8*k-4*w-34-31*i<=fund) : 0<=utb.value i v k r e g c x D+0*fund:=by
- obtain ⟨F,U,G,V,H,W,K,b,d,L,M,N,f⟩:=C;obtain ⟨B,j,l,m,n,o,p,q,s,t,u,O,y,z,Ua,Ub⟩:=E;have P:0<=h-16 /\ 0<=16-h:=by clear*-A;omega
- have hg:0<g:=by clear*-B A;omega
- suffices aa:0<=3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*e+5*c+2*x by
-  simp only[EdgeRate70.value,utb,if_pos hg];linarith only[aa]
+ have M:0≤-1-(3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*0+5*c+2*x):=by clear * - hn;omega
+ exact _go 13 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L r))) (_B 4 (_L w) (_B 5 (_L k) (_L h)))) (_B 9 (_B 7 (_L D) (_B 8 (_L x) (_L e))) (_B 10 (_L g) (_B 11 (_L ((r-e)/2)) (_L c))))) (_B 13 (_B 6 (_B 3 (_B 1 (_L _cq519_10) (_B 2 (_L _cq519_13) (_L _cq519_2))) (_B 4 (_L _cq519_3) (_B 5 (_L (_p _v9)) (_L (_p (_g _v9)))))) (_B 9 (_B 7 (_L _cq519_11) (_B 8 (_L _cq519_4) (_L (_p _v11)))) (_B 11 (_B 10 (_L _cq519_12) (_L _cq519_0)) (_B 12 (_L _cq519_1) (_L (_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 3 _v4) (_m 16 _v2)) (_m 19 _v8)) (_m 11 _v9)) (_m 25 _v0)) (_m 38 _v1)) (_m 8 _v6)) (_m 7 (_n 0))) (_m 5 _v11)) (_m 2 _v7))))))))) (_B 20 (_B 16 (_B 14 (_L (_p _v7)) (_B 15 (_L (_p _v0)) (_L _cq519_5))) (_B 18 (_B 17 (_L (_p (_a _v6 _v5))) (_L (_al (_p _v3) (_p (_a _v4 _v3))))) (_B 19 (_L _cq519_6) (_L (_p (_s (_a _v2 _v0) _v3)))))) (_B 23 (_B 21 (_L (_p _v2)) (_B 22 (_L (_p (_a _v4 _v0))) (_L _0))) (_B 25 (_B 24 (_L _0) (_L _0)) (_B 26 (_L _0) (_L _0)))))) (_C 10 (-1) (_V 4 0x114010701030216) (_J 0 (_J 17 (_V 12 0x19082c1207155f07280a50000e0f7c11370528100a0d050c) (_V 12 0x50801121307080a1000220f11110b050810020d380e010c)) (_J 0 (_J 6 (_V 13 0x5080307030a03000806260f03130b051002020d3c0e2016010c) (_J 6 (_V 3 0x20a01000106) (_J 6 (_J 1 (_V 13 0x5080307010a0306260103130b0510020810020d160e2016010c) (_C 10 0 (_V 4 0x107010101030218) (_V 12 0x508010a0306260f03170b0513020810020d3f0e2618010c))) (_V 13 0x5080307030a03000206260f03130b05100208103c0e2016010c)))) (_J 9 (_C 3 0 (_J 1 (_V 11 0x5080809030026010b051302020d190e03182616010c) (_C 10 0 (_V 4 0x10701010103021a) (_V 11 0x50808090300260f0b051302020d3f0e261a0318010c))) (_V 12 0x5080912120708090f17020f0b050102020d18180216010c)) (_J 9 (_V 3 0x10a01090100) (_V 3 0x10a01090117)))))) 22 ⟨⟨⟨⟨A,⟨B,C.1⟩⟩,⟨C.2,⟨E.1,E.2⟩⟩⟩,⟨⟨F,⟨G,H⟩⟩,⟨⟨K,L.1⟩,⟨L.2,M⟩⟩⟩⟩,⟨⟨⟨N,⟨O,P⟩⟩,⟨⟨S,T⟩,⟨V,W⟩⟩⟩,⟨⟨m,⟨n,_r0⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uB8T (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
+ (A:h=16) (S:0≤fund) (T:8*k-4*w-34-31*i≤fund) : 0≤utb.value i v k r e g c x D+0*fund:=by
+ obtain ⟨F,U,G,V,H,W,K,b,d,L,M,N,f⟩:=C
+ obtain ⟨B,j,l,m,n,o,p,q,s,t,u,O,y,z,Ua,Ub⟩:=E
+ have P:0≤h-16 ∧ 0≤16-h:=by clear * - A;omega
+ have hg:0<g:=by clear * - B A;omega
+ suffices answer:0≤3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*e+5*c+2*x by
+  simp only[EdgeRate70.value,utb,if_pos hg]
+  linarith only[answer]
  by_contra! hn
- have Q:0<=-1-(3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*e+5*c+2*x):=by clear*-hn;omega
+ have Q:0≤-1-(3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*e+5*c+2*x):=by clear * - hn;omega
  linarith only[Q,F,M,N,B,G,O,P,H,K,L]
-private lemma uB8U (f:EdgeCore70 i v k r e w g a c x D h)(j:EdgeCase270 i v k r e w g a c x D h)(b:h=16)(l:0<=fund)(m:8*k-4*w-34-31*i<=fund) : 0<=utb.value i v k r e g c x D+0*fund:=by
- obtain ⟨E,n,N,o,L,W,p,F,d,U,G,q,V⟩:=f;obtain ⟨P,Q,s,S,B,t,u,y,z,Ua,Ub,H,O,M,Uc,Ud,Ue,A⟩:=j;have C:0<=h-16 /\ 0<=16-h:=by clear*-b;omega
- have hg:0<g:=by clear*-P b;omega
- suffices aa:0<=3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*e+5*c+2*x by
-  simp only[EdgeRate70.value,utb,if_pos hg];linarith only[aa]
+private theorem uB8U (f:EdgeCore70 i v k r e w g a c x D h) (j:EdgeCase270 i v k r e w g a c x D h)
+ (b:h=16) (l:0≤fund) (m:8*k-4*w-34-31*i≤fund) : 0≤utb.value i v k r e g c x D+0*fund:=by
+ obtain ⟨E,n,N,o,L,W,p,F,d,U,G,q,V⟩:=f
+ obtain ⟨P,Q,s,S,B,t,u,y,z,Ua,Ub,H,O,M,Uc,Ud,Ue,A⟩:=j
+ have C:0≤h-16 ∧ 0≤16-h:=by clear * - b;omega
+ have hg:0<g:=by clear * - P b;omega
+ suffices answer:0≤3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*e+5*c+2*x by
+  simp only[EdgeRate70.value,utb,if_pos hg]
+  linarith only[answer]
  by_contra! hn
- have K:0<=-1-(3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*e+5*c+2*x):=by clear*-hn;omega
- exact _goL 15 5 [i,v,r,w,k,h,D,x,e,g,((r-e)/2),c,a] [_q15,_q14,_q0,_q1,(_p _v0),_q6,(_p _v7),(_p (_a (_s _v4 _v2) _v3)),(_p (_s (_s _v2 _v3) _v4)),_q19,_q4,(_al (_p (_s _v6 _v9)) (_p (_s (_a _v2 _v0) _v5))),_q5,(_p (_a (_a (_s _v6 _v9) _v2) _v0)),_q8,(_p (_s _v8 _v1)),_q7,(_p _v11),_q2,_q3,(_p _v2),(_p _v12)] (_C 10 (-1) (_W 0x2120047057) (_J 11 (_J 0 (_J 1 (_W 0xb131e2d0d49c324200805314809) (_J 1 (_W 0x52000) (_W 0xf6311ca920100400488d06808))) (_J 0 (_J 1 (_W 0xb131e2d0d49c324200805314809) (_J 1 (_W 0x5898f1686289c0200801914888c8) (_W 0x41a3118a920100400688506808))) (_J 0 (_W 0x1a667c95872ca387a1941a1388103214039c21cd30) (_W 0x2d4ac58864050080200ec4c88f0)))) (_J 0 (_W 0x16ac8621d0140200803b16908) (_J 0 (_W 0xb544310060140200803b12908) (_J 0 (_W 0x5199f2760f421473941a03881012160394a1ca30) (_W 0xb50b0c8622140200803b189e8)))))) 22 ⟨A,B,C.1,C.2,E,F,G,H.1,H.2,K,L,M,N,O,P,Q,S,U,V.1,V.2,W,d⟩ (by decide +kernel)
-private lemma uB8V (m:EdgeCore70 i v k r e w g a c x D h)(n:EdgeCase370 i v k r e w g a c x D h)(f:h=16)(o:0<=fund)(p:8*k-4*w-34-31*i<=fund) : 0<=utb.value i v k r e g c x D+0*fund:=by
- obtain ⟨K,q,L,s,C,t,u,O,T,P,E,M,j⟩:=m;obtain ⟨Q,l,U,S,y,A,z,Ua,Ub,Uc,N,B,V,Ud,F⟩:=n;have G:0<=h-16 /\ 0<=16-h:=by clear*-f;omega
- have d:0<g:=by clear*-Q f;omega
- suffices b:0<=3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*e+5*c+2*x by
-  simp only[EdgeRate70.value,utb,if_pos d];linarith only[b]
+ have K:0≤-1-(3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*e+5*c+2*x):=by clear * - hn;omega
+ exact _go 15 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L r))) (_B 4 (_L w) (_B 5 (_L k) (_L h)))) (_B 9 (_B 7 (_L D) (_B 8 (_L x) (_L e))) (_B 11 (_B 10 (_L g) (_L ((r-e)/2))) (_B 12 (_L c) (_L a))))) (_B 11 (_B 5 (_B 2 (_B 1 (_L _cq519_15) (_L _cq519_14)) (_B 3 (_L _cq519_0) (_B 4 (_L _cq519_1) (_L (_p _v0))))) (_B 8 (_B 6 (_L _cq519_6) (_B 7 (_L (_p _v7)) (_L (_p (_a (_s _v4 _v2) _v3))))) (_B 9 (_L (_p (_s (_s _v2 _v3) _v4))) (_B 10 (_L _cq519_19) (_L _cq519_4))))) (_B 17 (_B 14 (_B 12 (_L (_al (_p (_s _v6 _v9)) (_p (_s (_a _v2 _v0) _v5)))) (_B 13 (_L _cq519_5) (_L (_p (_a (_a (_s _v6 _v9) _v2) _v0))))) (_B 15 (_L _cq519_8) (_B 16 (_L (_p (_s _v8 _v1))) (_L _cq519_7)))) (_B 20 (_B 18 (_L (_p _v11)) (_B 19 (_L _cq519_2) (_L _cq519_3))) (_B 21 (_L (_p _v2)) (_B 22 (_L (_p _v12)) (_L _0)))))) (_C 10 (-1) (_V 4 0x114010a01130216) (_J 11 (_J 0 (_J 1 (_V 13 0x1050402080b01071d0c02010510050f11120206330422160109) (_J 1 (_V 3 0x40201000101) (_V 12 0x10509142e0a10020200080d01070501220f02060e040109))) (_J 0 (_J 1 (_V 13 0x1050402080b01071d0c02010510050f11120206330422160109) (_J 1 (_V 13 0x1051d0a04020800010706010510220f11120206160422160109) (_V 12 0x1050b142e0a0c020200060d01070501220f020610040109))) (_J 0 (_V 13 0x1911331516053c0ac3023300280b1d08660c570e0a06a1040509) (_V 12 0x51101050c0a16021100080b0107220c1f0e020627040109)))) (_J 0 (_V 12 0x1050c0a05020200090b080d0107220c0510020627040109) (_J 0 (_V 12 0x1050c0a030202000b0b060d0107220c0510020627040109) (_J 0 (_V 13 0x19111b150e053c0a4b021b00280d0d08860c270e0a06b1040509) (_V 12 0x51101050c0a06020900080d0107220c0f0e020627040109)))))) 22 ⟨⟨⟨⟨A,B⟩,⟨C.1,⟨C.2,E⟩⟩⟩,⟨⟨F,⟨G,H.1⟩⟩,⟨H.2,⟨K,L⟩⟩⟩⟩,⟨⟨⟨M,⟨N,O⟩⟩,⟨P,⟨Q,S⟩⟩⟩,⟨⟨U,⟨V.1,V.2⟩⟩,⟨W,⟨d,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uB8V (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase370 i v k r e w g a c x D h)
+ (f:h=16) (o:0≤fund) (p:8*k-4*w-34-31*i≤fund) : 0≤utb.value i v k r e g c x D+0*fund:=by
+ obtain ⟨K,q,L,s,C,t,u,O,T,P,E,M,j⟩:=m
+ obtain ⟨Q,l,U,S,y,A,z,Ua,Ub,Uc,N,B,V,Ud,F⟩:=n
+ have G:0≤h-16 ∧ 0≤16-h:=by clear * - f;omega
+ have hg:0<g:=by clear * - Q f;omega
+ suffices answer:0≤3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*e+5*c+2*x by
+  simp only[EdgeRate70.value,utb,if_pos hg]
+  linarith only[answer]
  by_contra! hn
- have H:0<=-1-(3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*e+5*c+2*x):=by clear*-hn;omega
- exact _goL 15 5 [i,v,r,w,k,h,D,x,e,g,((r-e)/2),c,a] [_q17,(_p (_a (_s (_s _v3 (_m 2 _v9)) _v12) _v2)),(_p (_s (_s (_a (_m 2 _v9) _v12) _v2) _v3)),_q4,(_p _v7),_q18,_q0,_q1,_q19,(_p _v0),_q5,(_p (_a _v6 _v5)),(_al (_p (_s _v9 (_m 8 _v5))) (_al (_p _v6) (_al (_p (_s (_a (_s _v5 _v4) _v2) _v3)) (_p (_s (_a (_s _v4 _v2) _v3) (_m 5 _v5)))))),_q6,(_p _v11),_q8,_q7,(_p _v12),(_al (_p (_s _v9 (_m 8 _v5))) (_p (_s (_m 4 _v5) _v9))),(_p (_s (_s (_a (_m 2 _v2) _v0) (_m 4 _v1)) _v3)),_q2,_q3,(_p (_s _v8 _v1))] (_J 0 (_W 0xa71720a4ba668258e2a471132e390a1f45c83d0) (_J 0 (_W 0xa58e938b91020a43ad747112f4428498e5c84d0) (_J 0 (_C 2 44 (_W 0x4da9d16e0d1d390121de210144e80b0) (_J 5 (_W 0x2154a1a82724980178a90080a2500) (_C 4 42 (_W 0x4d84f4a0040888d04909ce07c120e89f0a8) (_J 12 (_W 0x4f9190fa0f4194714038691222c53002194698270) (_J 12 (_W 0x2d798040a068ad0de0140c120e8831) (_J 12 (_W 0x10613da1a72321c86b00a46404051c9) (_C 10 22 (_W 0xa40c3422394042400) (_J 18 (_W 0x7e89f2322f4194714038691222c53002194698270) (_W 0x62894811322145aca321285700672092a))))))))) (_W 0x4c8870a9ca3a08413870529c621a8870e8)))) 23 ⟨A,B.1,B.2,C,E,F,G.1,G.2,H,K,L,M,N,O,P,Q,S,T,U,V,j.1,j.2,l⟩ (by decide +kernel)
-lemma uAdw (height:h=16) : utb.Good72 0 h:=by refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩;intro i v k r e w g a c x D facts fund pos floor;rcases facts with ⟨base,cur|cur|cur|cur⟩;{exact uB8S base cur height pos floor};{exact uB8T base cur height pos floor};{exact uB8U base cur height pos floor};{exact uB8V base cur height pos floor}
+ have H:0≤-1-(3*k+16*r-19*e-11*g+25*i-38*v+8*D+7*e+5*c+2*x):=by clear * - hn;omega
+ exact _go 15 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L r))) (_B 4 (_L w) (_B 5 (_L k) (_L h)))) (_B 9 (_B 7 (_L D) (_B 8 (_L x) (_L e))) (_B 11 (_B 10 (_L g) (_L ((r-e)/2))) (_B 12 (_L c) (_L a))))) (_B 13 (_B 6 (_B 3 (_B 1 (_L _cq519_17) (_B 2 (_L (_p (_a (_s (_s _v3 (_m 2 _v9)) _v12) _v2))) (_L (_p (_s (_s (_a (_m 2 _v9) _v12) _v2) _v3))))) (_B 4 (_L _cq519_4) (_B 5 (_L (_p _v7)) (_L _cq519_18)))) (_B 9 (_B 7 (_L _cq519_0) (_B 8 (_L _cq519_1) (_L _cq519_19))) (_B 11 (_B 10 (_L (_p _v0)) (_L _cq519_5)) (_B 12 (_L (_p (_a _v6 _v5))) (_L (_al (_p (_s _v9 (_m 8 _v5))) (_al (_p _v6) (_al (_p (_s (_a (_s _v5 _v4) _v2) _v3)) (_p (_s (_a (_s _v4 _v2) _v3) (_m 5 _v5))))))))))) (_B 20 (_B 16 (_B 14 (_L _cq519_6) (_B 15 (_L (_p _v11)) (_L _cq519_8))) (_B 18 (_B 17 (_L _cq519_7) (_L (_p _v12))) (_B 19 (_L (_al (_p (_s _v9 (_m 8 _v5))) (_p (_s (_m 4 _v5) _v9)))) (_L (_p (_s (_s (_a (_m 2 _v2) _v0) (_m 4 _v1)) _v3)))))) (_B 23 (_B 21 (_L _cq519_2) (_B 22 (_L _cq519_3) (_L (_p (_s _v8 _v1))))) (_B 25 (_B 24 (_L _0) (_L _0)) (_B 26 (_L _0) (_L _0)))))) (_J 0 (_V 13 0x2611090d480398061d1326014c0a28001e10300b0c04aa090608) (_J 0 (_V 13 0x1e0e2611090d940328061d13260130004c160a0f0c045e090608) (_J 0 (_C 2 44 (_V 13 0x50e1811090d0c0341061801020a0f00250f080b020417170108) (_J 5 (_V 13 0x311020d0c0321071e05030101000510080b020413090c170108) (_C 4 42 (_V 13 0xa0e120d18033d0619051901040a07001c0f100b040417190208) (_J 12 (_V 13 0x5834f00c048c28633053301480c660a1d001910280b0a04a1090508) (_J 12 (_V 12 0xa0e030d18030b0508130b01100c200a0404410905170208) (_J 12 (_V 13 0x50e0c03040608050801080c260a050f080b02043f090b190108) (_C 10 22 (_V 9 0x2030306010501010100020f0215041a0119) (_J 18 (_V 13 0x5834f00c048c28633053301660a1d0019104812280b0a04a1090508) (_V 14 0x3d0703180302030c1c0a05100c120a161614080b020435092c1a0108))))))))) (_V 13 0x80e0d1124031d0616130d011a0a09000710180b06044f090308)))) 23 ⟨⟨⟨⟨A,⟨B.1,B.2⟩⟩,⟨C,⟨E,F⟩⟩⟩,⟨⟨G.1,⟨G.2,H⟩⟩,⟨⟨K,L⟩,⟨M,N⟩⟩⟩⟩,⟨⟨⟨O,⟨P,Q⟩⟩,⟨⟨S,T⟩,⟨U,V⟩⟩⟩,⟨⟨j.1,⟨j.2,l⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+theorem uAdw (height:h=16) : utb.Good72 0 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts fund pos floor
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ ·exact uB8S base cur height pos floor
+ ·exact uB8T base cur height pos floor
+ ·exact uB8U base cur height pos floor
+ ·exact uB8V base cur height pos floor
+end ProximityPrize.SubmissionBinaryLower.T60
+end ProofsEdge73row6_40

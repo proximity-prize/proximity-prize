@@ -10,59 +10,68 @@ namespace uoN
 open Polynomial BCHKSSubstitutionVanish usk
 section Helpers
 variable {F:Type} [Field F]
-noncomputable def urG (Q:Polynomial (Polynomial (Polynomial F)))(a:F):
+noncomputable def urG (Q:Polynomial (Polynomial (Polynomial F))) (x₀:F):
   Polynomial (Polynomial F):=
- Polynomial.map (Polynomial.evalRingHom (Polynomial.C a)) Q
-noncomputable def biEval (H:Polynomial (Polynomial F))(y z:F):F:=
+ Polynomial.map (Polynomial.evalRingHom (Polynomial.C x₀)) Q
+noncomputable def biEval (H:Polynomial (Polynomial F)) (y z:F):F:=
  Polynomial.eval y (Polynomial.map (Polynomial.evalRingHom z) H)
-lemma uCA0 (A:Polynomial (Polynomial F))(x z:F):
+lemma uCA0 (A:Polynomial (Polynomial F)) (x z:F):
   Polynomial.eval x (Polynomial.map (Polynomial.evalRingHom z) A) =
    Polynomial.eval z (Polynomial.eval (Polynomial.C x) A):=by
  induction A using Polynomial.induction_on' with
  | add A B hA hB=> simp[hA,hB]
  | monomial n a=> simp[Polynomial.map_monomial,Polynomial.eval_monomial]
-lemma uAEs (Q:Polynomial (Polynomial (Polynomial F)))(P:Polynomial F)(a z:F):
-  Polynomial.eval a (triEval Q z P) =
-   biEval (urG Q a) (Polynomial.eval a P) z:=by
+lemma uAEs (Q:Polynomial (Polynomial (Polynomial F)))
+  (P:Polynomial F) (x₀ z:F):
+  Polynomial.eval x₀ (triEval Q z P) =
+   biEval (urG Q x₀) (Polynomial.eval x₀ P) z:=by
  induction Q using Polynomial.induction_on' with
  | add Q R hQ hR=>
    calc
-    Polynomial.eval a (triEval (Q+R) z P) =
-      Polynomial.eval a (triEval Q z P) +
-       Polynomial.eval a (triEval R z P):=by simp[triEval,specializeZ]
-    _=biEval (urG Q a) (Polynomial.eval a P) z +
-       biEval (urG R a) (Polynomial.eval a P) z:=by rw[hQ,hR]
-    _=biEval (urG (Q+R) a) (Polynomial.eval a P) z:=by
+    Polynomial.eval x₀ (triEval (Q+R) z P) =
+      Polynomial.eval x₀ (triEval Q z P) +
+       Polynomial.eval x₀ (triEval R z P):=by simp[triEval,specializeZ]
+    _=biEval (urG Q x₀) (Polynomial.eval x₀ P) z +
+       biEval (urG R x₀) (Polynomial.eval x₀ P) z:=by rw[hQ,hR]
+    _=biEval (urG (Q+R) x₀) (Polynomial.eval x₀ P) z:=by
        simp[urG,biEval]
  | monomial n A=>
    simp[triEval,specializeZ,urG,biEval,Polynomial.map_monomial,
     Polynomial.eval_monomial,uCA0]
-lemma uAGa (c:Polynomial (Polynomial F))(x:F)(D:ℕ)(h: ∀ a,(c.coeff a).natDegree≤D):(c.eval (Polynomial.C x)).natDegree≤D:=by
- rw[Polynomial.eval_eq_sum,Polynomial.sum_def];apply Polynomial.natDegree_sum_le_of_forall_le;intro a _;rw[← Polynomial.C_pow];exact (Polynomial.natDegree_mul_le).trans (by simpa using h a)
-lemma uCBa [Fintype F](p:Polynomial (RatFunc F))(b:p≠0)(a:p.natDegree<Fintype.card F):
+theorem uAGa (c:Polynomial (Polynomial F)) (x:F) (D:ℕ)
+  (h: ∀ a,(c.coeff a).natDegree≤D):(c.eval (Polynomial.C x)).natDegree≤D:=by
+ rw[Polynomial.eval_eq_sum,Polynomial.sum_def]
+ apply Polynomial.natDegree_sum_le_of_forall_le
+ intro a _
+ rw[← Polynomial.C_pow]
+ exact (Polynomial.natDegree_mul_le).trans (by simpa using h a)
+theorem uCBa [Fintype F] (p:Polynomial (RatFunc F)) (hne:p≠0)
+  (hdeg:p.natDegree<Fintype.card F):
   ∃ x₀:F,Polynomial.eval (algebraMap F (RatFunc F) x₀) p≠0:=by
  by_contra hgood
  push Not at hgood
- exact b (Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero
-  p (FaithfulSMul.algebraMap_injective F (RatFunc F)) hgood a)
-lemma u7K {P H:F[X]} {m n:ℕ} {y:F}(e:P.natDegree≤m)(d:H.natDegree≤n)(k:0 < m+n)(i:P.eval y=0)(h:H.eval y=0):
+ exact hne (Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero
+  p (FaithfulSMul.algebraMap_injective F (RatFunc F)) hgood hdeg)
+theorem u7K {P H:F[X]} {m n:ℕ} {y:F}
+  (hPdeg:P.natDegree≤m) (hHdeg:H.natDegree≤n)
+  (hsize:0 < m+n) (hP:P.eval y=0) (hH:H.eval y=0):
   Polynomial.resultant P H m n=0:=by
- by_cases c:P≠0∨H≠0
- ·have g:Polynomial.resultant P H=0:=by
+ by_cases hne:P≠0∨H≠0
+ ·have hstd:Polynomial.resultant P H=0:=by
    rw[Polynomial.resultant_eq_zero_iff]
-   refine ⟨c,?_⟩
+   refine ⟨hne, ?_⟩
    rintro ⟨a,b,hab⟩
-   have f:=congrArg (fun q:F[X]=> q.eval y) hab
-   simp[Polynomial.eval_add,Polynomial.eval_mul,i,h] at f
-  have j:P.natDegree+(m-P.natDegree)=m:=Nat.add_sub_of_le e
-  have hn:H.natDegree+(n-H.natDegree)=n:=Nat.add_sub_of_le d
-  rw[← j,← hn,Polynomial.resultant_add_left_deg]
+   have heval:=congrArg (fun q:F[X]=> q.eval y) hab
+   simp[Polynomial.eval_add,Polynomial.eval_mul,hP,hH] at heval
+  have hm:P.natDegree+(m-P.natDegree)=m:=Nat.add_sub_of_le hPdeg
+  have hn:H.natDegree+(n-H.natDegree)=n:=Nat.add_sub_of_le hHdeg
+  rw[← hm,← hn,Polynomial.resultant_add_left_deg]
   ·rw[Polynomial.resultant_add_right_deg]
-   ·simp[g]
+   ·simp[hstd]
    ·exact le_rfl
   ·exact le_rfl
- ·push Not at c
-  rcases c with ⟨rfl,rfl⟩
+ ·push Not at hne
+  rcases hne with ⟨rfl,rfl⟩
   rcases m with _ | m<;>rcases n with _ | n<;>simp_all
 end Helpers
 section LemmaR
@@ -164,39 +173,48 @@ section Pairs
 variable {F:Type} [Field F] [Fintype F] [DecidableEq F] [NormalizationMonoid F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 omit [Fintype F] in
-lemma uDdB (Q R:Tri)(e:R∈factors Q)(h0:R.natDegree=0)(z:F)(P:F[X])(b:triEval R z P=0):
+theorem uDdB (Q R:Tri) (hR:R∈factors Q)
+  (h0:R.natDegree=0) (z:F) (P:F[X]) (hRz:triEval R z P=0):
   specializeZ Q z=0:=by
- have a:R=C (R.coeff 0):=eq_C_of_natDegree_eq_zero h0
- have d:specializeZ R z=0:=by
+ have hRC:R=C (R.coeff 0):=eq_C_of_natDegree_eq_zero h0
+ have hspec:specializeZ R z=0:=by
   have:triEval R z P=Polynomial.map (Polynomial.evalRingHom z) (R.coeff 0):=by
-   rw[a];simp[triEval,specializeZ]
-  rw[this] at b;rw[a];simp[specializeZ,b]
+   rw[hRC]
+   simp[triEval,specializeZ]
+  rw[this] at hRz
+  rw[hRC]
+  simp[specializeZ,hRz]
  obtain ⟨c,hc⟩:=UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors (α:=Tri)
-  (Multiset.mem_toFinset.mp e)
- rw[hc,← uAXQ,map_mul,uAXQ,d,zero_mul]
+  (Multiset.mem_toFinset.mp hR)
+ rw[hc,← uAXQ,map_mul,uAXQ,hspec,zero_mul]
 omit [Fintype F] in
-lemma uCbx (Q R G:Tri)(i:R∈factors Q)(g:G∈factors Q)(f:R≠G):
+theorem uCbx (Q R G:Tri) (hR:R∈factors Q) (hG:G∈factors Q) (hne:R≠G):
   ¬ R∣G:=by
- intro a;have c:=Multiset.mem_toFinset.mp i;have b:=Multiset.mem_toFinset.mp g;have e:=(UniqueFactorizationMonoid.prime_of_normalized_factor (α:=Tri) R c).irreducible;have d:=(UniqueFactorizationMonoid.prime_of_normalized_factor (α:=Tri) G b).irreducible;have h:=normalize_eq_normalize a (e.dvd_symm d a)
- rw[UniqueFactorizationMonoid.normalize_normalized_factor (α:=Tri) R c,
-  UniqueFactorizationMonoid.normalize_normalized_factor (α:=Tri) G b] at h
- exact f h
+ intro hdvd
+ have hR':=Multiset.mem_toFinset.mp hR
+ have hG':=Multiset.mem_toFinset.mp hG
+ have hRi:=(UniqueFactorizationMonoid.prime_of_normalized_factor (α:=Tri) R hR').irreducible
+ have hGi:=(UniqueFactorizationMonoid.prime_of_normalized_factor (α:=Tri) G hG').irreducible
+ have h:=normalize_eq_normalize hdvd (hRi.dvd_symm hGi hdvd)
+ rw[UniqueFactorizationMonoid.normalize_normalized_factor (α:=Tri) R hR',
+  UniqueFactorizationMonoid.normalize_normalized_factor (α:=Tri) G hG'] at h
+ exact hne h
 omit [Fintype F] [DecidableEq F] [NormalizationMonoid F] in
-lemma uASg (R:Tri)(j a:ℕ):
+lemma uASg (R:Tri) (j a:ℕ):
   ((R.coeff j).coeff a).natDegree≤ucT.YZ.uiM R 1:=by
- by_cases b:R.coeff j=0
- ·simp[b]
- ·have h1:=ucT.YZ.ukg R 1 j b
+ by_cases hj:R.coeff j=0
+ ·simp[hj]
+ ·have h1:=ucT.YZ.ukg R 1 j hj
   have h2:=Polynomial.Bivariate.coeff_natDegree_le_degreeX (R.coeff j) a
   omega
 omit [Fintype F] [DecidableEq F] [NormalizationMonoid F] in
-lemma u32 (R:Tri)(k j:ℕ):
+lemma u32 (R:Tri) (k j:ℕ):
   (R.coeff j).natDegree≤ucT.Weighted.ubm R k:=by
- by_cases a:R.coeff j=0
- ·simp[a]
- ·have:=ucT.Weighted.ukg R k j a
+ by_cases hj:R.coeff j=0
+ ·simp[hj]
+ ·have:=ucT.Weighted.ukg R k j hj
   omega
-noncomputable def pairSet (Q:Tri)(S:Finset F)(P:F→F[X])(e:Tri × Tri):Finset F:=
+noncomputable def pairSet (Q:Tri) (S:Finset F) (P:F→F[X]) (e:Tri × Tri):Finset F:=
  (casePair Q S P).filter fun z=> triEval e.1 z (P z)=0∧triEval e.2 z (P z)=0
 theorem uBXO (Q:Tri) (hQ:Q≠0) (k:ℕ)
   (hF:2*Q.natDegree*ucT.Weighted.ubm Q k<Fintype.card F)
@@ -305,39 +323,48 @@ namespace unf
 open Polynomial BCHKSSubstitutionVanish ucV uoN
 section Line
 variable {F:Type} [Field F]
-noncomputable def lineEval (G:Polynomial (Polynomial (Polynomial F)))(x:F)(y:F[X]):
+noncomputable def lineEval (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
   F[X]:=
  (urG G x).eval y
-lemma uCAz (G:Polynomial (Polynomial (Polynomial F)))(x:F)(y:F[X])(z:F):
+lemma uCAz (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]) (z:F):
   (lineEval G x y).eval z=biEval (urG G x) (y.eval z) z:=by
- unfold lineEval biEval;rw[eval_map,← coe_evalRingHom,← Polynomial.eval₂_hom]
-lemma uCSn (G:Polynomial (Polynomial (Polynomial F)))(x z:F)(y P:F[X])(h0:triEval G z P=0)(a:P.eval x=y.eval z):(lineEval G x y).eval z=0:=by rw[uCAz,← a,← uAEs,h0,eval_zero]
-lemma uA26 (G:Polynomial (Polynomial (Polynomial F)))(x:F)(y:F[X]):
+ unfold lineEval biEval
+ rw[eval_map,← coe_evalRingHom,← Polynomial.eval₂_hom]
+lemma uCSn (G:Polynomial (Polynomial (Polynomial F))) (x z:F) (y P:F[X])
+  (h0:triEval G z P=0) (hmatch:P.eval x=y.eval z):(lineEval G x y).eval z=0:=by
+ rw[uCAz,← hmatch,← uAEs,h0,eval_zero]
+lemma uA26 (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
   lineEval G x y=((lineShift G x y).coeff 0).coeff 0:=by
- rw[uAF9,coeff_zero_eq_eval_zero,eval_comp];simp[lineEval,evalXAt,urG]
-lemma uCSm {G:Polynomial (Polynomial (Polynomial F))}(c:G≠0)(x:F)(y:F[X]):lineEval G x y=0↔0<lineOrd G x y:=by
+ rw[uAF9,coeff_zero_eq_eval_zero,eval_comp]
+ simp[lineEval,evalXAt,urG]
+lemma uCSm {G:Polynomial (Polynomial (Polynomial F))} (hG:G≠0) (x:F)
+  (y:F[X]):lineEval G x y=0↔0<lineOrd G x y:=by
  rw[uA26,← Nat.one_le_iff_ne_zero.trans (Nat.pos_iff_ne_zero.symm),
-  ← ordGE_iff c]
+  ← ordGE_iff hG]
  constructor
  ·intro h a b hab
   have ha:a=0:=by omega
-  have d:b=0:=by omega
-  subst ha d
+  have hb:b=0:=by omega
+  subst ha hb
   exact h
  ·intro h
   exact h 0 0 (by omega)
 end Line
 section Counts
 variable {F ι:Type} [Field F] [DecidableEq F] [Fintype ι] [DecidableEq ι]
-noncomputable def lam (ω:ι ↪ F)(y:ι→F[X])(R:Polynomial (Polynomial (Polynomial F))):
+noncomputable def lam (ω:ι ↪ F) (y:ι→F[X]) (R:Polynomial (Polynomial (Polynomial F))):
   Finset ι:=
  Finset.univ.filter fun i=> 0<lineOrd R (ω i) (y i)
-lemma uDg1 (ω:ι ↪ F)(y:ι→F[X])(R:Polynomial (Polynomial (Polynomial F)))(f:R≠0)(d:ℕ)(c: ∀ i,(lineEval R (ω i) (y i)).natDegree≤d)(a:Finset F)(P:F→F[X])(Az:F→Finset ι)(h0: ∀ z∈a,triEval R z (P z)=0)(b: ∀ z∈a,∀ i∈Az z,(P z).eval (ω i)=(y i).eval z):
-  ∑ z∈a,(Az z \ lam ω y R).card ≤
+theorem uDg1 (ω:ι ↪ F) (y:ι→F[X])
+  (R:Polynomial (Polynomial (Polynomial F))) (hR:R≠0) (d:ℕ)
+  (hdeg: ∀ i,(lineEval R (ω i) (y i)).natDegree≤d) (Vs:Finset F) (P:F→F[X])
+  (Az:F→Finset ι) (h0: ∀ z∈Vs,triEval R z (P z)=0)
+  (hmatch: ∀ z∈Vs,∀ i∈Az z,(P z).eval (ω i)=(y i).eval z):
+  ∑ z∈Vs,(Az z \ lam ω y R).card ≤
    (Finset.univ \ lam ω y R).card*d:=by
  classical
- have e: ∑ z∈a,(Az z \ lam ω y R).card =
-   ∑ i∈Finset.univ \ lam ω y R,(a.filter fun z=> i∈Az z).card:=by
+ have hdc: ∑ z∈Vs,(Az z \ lam ω y R).card =
+   ∑ i∈Finset.univ \ lam ω y R,(Vs.filter fun z=> i∈Az z).card:=by
   have h1: ∀ z,(Az z \ lam ω y R).card =
     ∑ i∈Finset.univ \ lam ω y R,if i∈Az z then 1 else 0:=by
    intro z
@@ -345,38 +372,39 @@ lemma uDg1 (ω:ι ↪ F)(y:ι→F[X])(R:Polynomial (Polynomial (Polynomial F)))(
    congr 1
    ext i
    simp[and_comm]
-  have h2: ∀ i,(a.filter fun z=> i∈Az z).card =
-    ∑ z∈a,if i∈Az z then 1 else 0:=fun i=> Finset.card_filter _ _
+  have h2: ∀ i,(Vs.filter fun z=> i∈Az z).card =
+    ∑ z∈Vs,if i∈Az z then 1 else 0:=fun i=> Finset.card_filter _ _
   simp only[h1,h2]
   exact Finset.sum_comm
- rw[e,← smul_eq_mul]
+ rw[hdc,← smul_eq_mul]
  apply Finset.sum_le_card_nsmul
  intro i hi
- have g:lineEval R (ω i) (y i)≠0:=by
-  rw[Ne,uCSm f]
+ have hg:lineEval R (ω i) (y i)≠0:=by
+  rw[Ne,uCSm hR]
   simpa [lam] using hi
  calc
-  (a.filter fun z=> i∈Az z).card≤(lineEval R (ω i) (y i)).roots.toFinset.card:=by
+  (Vs.filter fun z=> i∈Az z).card≤(lineEval R (ω i) (y i)).roots.toFinset.card:=by
     apply Finset.card_le_card
     intro z hz
     rw[Finset.mem_filter] at hz
-    rw[Multiset.mem_toFinset,mem_roots g,IsRoot.def]
-    exact uCSn R (ω i) z (y i) (P z) (h0 z hz.1) (b z hz.1 i hz.2)
+    rw[Multiset.mem_toFinset,mem_roots hg,IsRoot.def]
+    exact uCSn R (ω i) z (y i) (P z) (h0 z hz.1) (hmatch z hz.1 i hz.2)
   _≤(lineEval R (ω i) (y i)).roots.card:=Multiset.toFinset_card_le _
   _≤(lineEval R (ω i) (y i)).natDegree:=card_roots' _
-  _≤_:=c i
+  _≤_:=hdeg i
 end Counts
 section FullLine
 variable {F:Type} [Field F] [DecidableEq F]
-lemma uCAu {R:Polynomial (Polynomial (Polynomial F))}(e:Irreducible R)(k:1≤R.natDegree)(x:F)(y:F[X])(g:lineOrd R x y=R.natDegree):
+theorem uCAu {R:Polynomial (Polynomial (Polynomial F))} (hirr:Irreducible R)
+  (hpos:1≤R.natDegree) (x:F) (y:F[X]) (hfull:lineOrd R x y=R.natDegree):
   ∃ c:F[X],c≠0∧c.natDegree≤ucT.YZ.uiM R 1 ∧
    evalXAt R x=C c*((Polynomial.X:Polynomial (Polynomial F))-C y)^R.natDegree:=by
- have l:R≠0:=e.ne_zero
- have m:evalXAt R x≠0:=uAd3 e k x
+ have hR0:R≠0:=hirr.ne_zero
+ have hE:evalXAt R x≠0:=uAd3 hirr hpos x
  set h:=R.natDegree
  set E':=(evalXAt R x).comp ((Polynomial.X:Polynomial (Polynomial F))+C y)
- have j:=(ordGE_iff l x y h).mpr g.ge
- have q:E'.natDegree≤h:=by
+ have hord:=(ordGE_iff hR0 x y h).mpr hfull.ge
+ have hE'deg:E'.natDegree≤h:=by
   simp only[E',natDegree_comp,natDegree_X_add_C,mul_one]
   exact natDegree_map_le
  have hE':E'=C (E'.coeff h)*(Polynomial.X:Polynomial (Polynomial F))^h:=by
@@ -385,54 +413,57 @@ lemma uCAu {R:Polynomial (Polynomial (Polynomial F))}(e:Irreducible R)(k:1≤R.n
   split_ifs with hb
   ·rw[hb]
   ·rcases Nat.lt_or_gt_of_ne hb with hlt | hgt
-   ·have:=j 0 b (by omega)
+   ·have:=hord 0 b (by omega)
     rwa [uAF9] at this
    ·exact coeff_eq_zero_of_natDegree_lt (by omega)
- have d:evalXAt R x=C (E'.coeff h)*((Polynomial.X:Polynomial (Polynomial F))-C y)^h:=by
-  have i:evalXAt R x=E'.comp ((Polynomial.X:Polynomial (Polynomial F))-C y):=by
+ have hEeq:evalXAt R x=C (E'.coeff h)*((Polynomial.X:Polynomial (Polynomial F))-C y)^h:=by
+  have hinv:evalXAt R x=E'.comp ((Polynomial.X:Polynomial (Polynomial F))-C y):=by
    simp only[E',comp_assoc]
    simp
-  rw[i,hE']
+  rw[hinv,hE']
   simp[mul_comp]
- refine ⟨E'.coeff h,?_,?_,d⟩
+ refine ⟨E'.coeff h, ?_, ?_,hEeq⟩
  ·intro h0
-  apply m
-  rw[d,h0]
+  apply hE
+  rw[hEeq,h0]
   simp
- ·have n:E'.coeff h=(evalXAt R x).coeff h:=by
-   rw[d,coeff_C_mul]
+ ·have hc:E'.coeff h=(evalXAt R x).coeff h:=by
+   rw[hEeq,coeff_C_mul]
    have:(((Polynomial.X:Polynomial (Polynomial F))-C y)^h).coeff h=1:=by
-    have p:(((Polynomial.X:Polynomial (Polynomial F))-C y)^h).Monic:=(monic_X_sub_C y).pow h
-    have o:(((Polynomial.X:Polynomial (Polynomial F))-C y)^h).natDegree=h:=by
+    have hm:(((Polynomial.X:Polynomial (Polynomial F))-C y)^h).Monic:=(monic_X_sub_C y).pow h
+    have hd:(((Polynomial.X:Polynomial (Polynomial F))-C y)^h).natDegree=h:=by
      rw[natDegree_pow,natDegree_X_sub_C,mul_one]
-    have:=p.coeff_natDegree
-    rwa [o] at this
+    have:=hm.coeff_natDegree
+    rwa [hd] at this
    rw[this,mul_one]
-  rw[n]
+  rw[hc]
   simp only[evalXAt,coeff_map,coe_evalRingHom]
   calc
    ((R.coeff h).eval (C x)).natDegree≤Polynomial.Bivariate.degreeX (R.coeff h):=
      uAGa _ x _
       (fun a=> Polynomial.Bivariate.coeff_natDegree_le_degreeX _ a)
    _≤ucT.YZ.uiM R 1:=by
-     by_cases f:R.coeff h=0
-     ·simp[f,Polynomial.Bivariate.degreeX]
-     ·have:=ucT.YZ.ukg R 1 h f
+     by_cases hj:R.coeff h=0
+     ·simp[hj,Polynomial.Bivariate.degreeX]
+     ·have:=ucT.YZ.ukg R 1 h hj
       omega
-lemma uBXT {ι:Type} [DecidableEq ι](ω:ι ↪ F)(y:ι→F[X])
-  {R:Polynomial (Polynomial (Polynomial F))}(d:Irreducible R)(e:1≤R.natDegree)(i:ι)(b:lineOrd R (ω i) (y i)=R.natDegree)(a:Finset F)(P:F→F[X])(Az:F→Finset ι)(h0: ∀ z∈a,triEval R z (P z)=0)(f: ∀ z∈a,(P z).eval (ω i)=(y i).eval z→i∈Az z):
-  (a.filter fun z=> i ∉ Az z).card≤ucT.YZ.uiM R 1:=by
+theorem uBXT {ι:Type} [DecidableEq ι] (ω:ι ↪ F) (y:ι→F[X])
+  {R:Polynomial (Polynomial (Polynomial F))} (hirr:Irreducible R) (hpos:1≤R.natDegree)
+  (i:ι) (hfull:lineOrd R (ω i) (y i)=R.natDegree) (Vs:Finset F) (P:F→F[X])
+  (Az:F→Finset ι) (h0: ∀ z∈Vs,triEval R z (P z)=0)
+  (hAz: ∀ z∈Vs,(P z).eval (ω i)=(y i).eval z→i∈Az z):
+  (Vs.filter fun z=> i ∉ Az z).card≤ucT.YZ.uiM R 1:=by
  classical
- obtain ⟨c,hc0,hcdeg,hEeq⟩:=uCAu d e (ω i) (y i) b
+ obtain ⟨c,hc0,hcdeg,hEeq⟩:=uCAu hirr hpos (ω i) (y i) hfull
  calc
-  (a.filter fun z=> i ∉ Az z).card≤c.roots.toFinset.card:=by
+  (Vs.filter fun z=> i ∉ Az z).card≤c.roots.toFinset.card:=by
     apply Finset.card_le_card
     intro z hz
     rw[Finset.mem_filter] at hz
     rw[Multiset.mem_toFinset,mem_roots hc0,IsRoot.def]
     by_contra hcz
     apply hz.2
-    apply f z hz.1
+    apply hAz z hz.1
     have h1:=uAEs R (P z) (ω i) z
     rw[h0 z hz.1,eval_zero] at h1
     have h2:urG R (ω i)=evalXAt R (ω i):=rfl
@@ -449,7 +480,7 @@ section DerivX
 variable {A:Type*} [CommRing A]
 noncomputable def dXPoly (f:Polynomial (Polynomial A)):Polynomial (Polynomial A):=
  ∑ j∈f.support,Polynomial.monomial j (Polynomial.derivative (f.coeff j))
-@[simp] theorem coeff_dXPoly (f:Polynomial (Polynomial A))(j:ℕ):
+@[simp] theorem coeff_dXPoly (f:Polynomial (Polynomial A)) (j:ℕ):
   (dXPoly f).coeff j=Polynomial.derivative (f.coeff j):=by
  classical
  simp only[dXPoly,Polynomial.finsetSum_coeff,Polynomial.coeff_monomial,Finsupp.single_apply]
@@ -465,18 +496,19 @@ noncomputable def dXPoly (f:Polynomial (Polynomial A)):Polynomial (Polynomial A)
   ·intro b hb
    have:b≠j:=fun h=> hj (h ▸ hb)
    simp[this]
-lemma uA9O (f:Polynomial (Polynomial A)):
+theorem uA9O (f:Polynomial (Polynomial A)):
   (dXPoly f).natDegree≤f.natDegree:=by
- rw[Polynomial.natDegree_le_iff_coeff_eq_zero];intro j hj
+ rw[Polynomial.natDegree_le_iff_coeff_eq_zero]
+ intro j hj
  rw[coeff_dXPoly,Polynomial.coeff_eq_zero_of_natDegree_lt (by exact_mod_cast hj),
   Polynomial.derivative_zero]
-lemma dXPoly_map {B:Type*} [CommRing B](φ:A →+* B)(f:Polynomial (Polynomial A)):
+theorem dXPoly_map {B:Type*} [CommRing B] (φ:A →+* B) (f:Polynomial (Polynomial A)):
   (dXPoly f).map (Polynomial.mapRingHom φ) =
    dXPoly (f.map (Polynomial.mapRingHom φ)):=by
  refine Polynomial.ext_iff.2 fun j=> ?_
  simp[Polynomial.coeff_map,Polynomial.derivative_map]
-lemma uBlD
-  (f:Polynomial (Polynomial A))(P:Polynomial A)(b:f.derivative=0):
+theorem uBlD
+  (f:Polynomial (Polynomial A)) (P:Polynomial A) (hf:f.derivative=0):
   Polynomial.derivative (f.eval P)=(dXPoly f).eval P:=by
  rw[Polynomial.eval_eq_sum_range' (Nat.lt_succ_self f.natDegree),
   Polynomial.eval_eq_sum_range' (lt_of_le_of_lt (uA9O f)
@@ -485,11 +517,11 @@ lemma uBlD
  apply Finset.sum_congr rfl
  intro j _
  rw[Polynomial.derivative_mul,coeff_dXPoly]
- have a:f.coeff j*Polynomial.derivative (P^j)=0:=by
+ have hzero:f.coeff j*Polynomial.derivative (P^j)=0:=by
   cases j with
   | zero=> simp
   | succ i=>
-   have h:=congrArg (fun g=> g.coeff i) b
+   have h:=congrArg (fun g=> g.coeff i) hf
    simp only[Polynomial.coeff_derivative,Polynomial.coeff_zero] at h
    rw[Polynomial.derivative_pow]
    calc
@@ -500,37 +532,54 @@ lemma uBlD
       push_cast
       ring
     _=0:=by rw[h,zero_mul]
- rw[a,add_zero]
+ rw[hzero,add_zero]
 end DerivX
 section Dead
 variable {F:Type} [Field F] [Fintype F] [DecidableEq F]
-lemma uBkr (R:Polynomial (Polynomial (Polynomial F)))(g:dXPoly R≠0):
+theorem uBkr (R:Polynomial (Polynomial (Polynomial F)))
+  (hX:dXPoly R≠0):
   Polynomial.Bivariate.degreeX (dXPoly R)<Polynomial.Bivariate.degreeX R:=by
  classical
- obtain ⟨j₀,hj₀⟩:=Polynomial.support_nonempty.mpr g
- have c: ∀ j∈(dXPoly R).support,
+ obtain ⟨j₀,hj₀⟩:=Polynomial.support_nonempty.mpr hX
+ have hlt: ∀ j∈(dXPoly R).support,
    ((dXPoly R).coeff j).natDegree<Polynomial.Bivariate.degreeX R:=by
-  intro j hj;have a:(dXPoly R).coeff j≠0:=Polynomial.mem_support_iff.mp hj;rw[coeff_dXPoly] at a ⊢
-  have h:R.coeff j≠0:=by
-   intro b;rw[b,Polynomial.derivative_zero] at a;exact a rfl
-  have d:(R.coeff j).natDegree≠0:=by
-   intro b;apply a;rw[Polynomial.eq_C_of_natDegree_eq_zero b,Polynomial.derivative_C]
-  have h1:=Polynomial.natDegree_derivative_lt d
+  intro j hj
+  have hne:(dXPoly R).coeff j≠0:=Polynomial.mem_support_iff.mp hj
+  rw[coeff_dXPoly] at hne ⊢
+  have hc:R.coeff j≠0:=by
+   intro hz
+   rw[hz,Polynomial.derivative_zero] at hne
+   exact hne rfl
+  have hdeg:(R.coeff j).natDegree≠0:=by
+   intro hz
+   apply hne
+   rw[Polynomial.eq_C_of_natDegree_eq_zero hz,Polynomial.derivative_C]
+  have h1:=Polynomial.natDegree_derivative_lt hdeg
   have h2:(R.coeff j).natDegree≤Polynomial.Bivariate.degreeX R:=by
    unfold Polynomial.Bivariate.degreeX
    exact Finset.le_sup (f:=fun n=> (R.coeff n).natDegree)
-    (Polynomial.mem_support_iff.mpr h)
+    (Polynomial.mem_support_iff.mpr hc)
   omega
- have e:0<Polynomial.Bivariate.degreeX R:=by
-  have:=c j₀ hj₀;omega
- unfold Polynomial.Bivariate.degreeX;exact (Finset.sup_lt_iff (by exact e)).mpr c
-lemma uCbw (R:Polynomial (Polynomial (Polynomial F)))(a:dXPoly R≠0): ¬ R∣dXPoly R:=by
+ have hpos:0<Polynomial.Bivariate.degreeX R:=by
+  have:=hlt j₀ hj₀
+  omega
+ unfold Polynomial.Bivariate.degreeX
+ exact (Finset.sup_lt_iff (by exact hpos)).mpr hlt
+theorem uCbw (R:Polynomial (Polynomial (Polynomial F)))
+  (hX:dXPoly R≠0): ¬ R∣dXPoly R:=by
  rintro ⟨M,hM⟩
- have d:R≠0:=by
-  rintro rfl;simp at hM;exact a hM
- have c:M≠0:=by
-  rintro rfl;simp at hM;exact a hM
- have b:=Polynomial.Bivariate.degreeX_mul R M d c;rw[← hM] at b;have:=uBkr R a;omega
+ have hR:R≠0:=by
+  rintro rfl
+  simp at hM
+  exact hX hM
+ have hM0:M≠0:=by
+  rintro rfl
+  simp at hM
+  exact hX hM
+ have hdeg:=Polynomial.Bivariate.degreeX_mul R M hR hM0
+ rw[← hM] at hdeg
+ have:=uBkr R hX
+ omega
 theorem uAaG (R:Polynomial (Polynomial (Polynomial F)))
   (hirr:Irreducible R) (hpos:0<R.natDegree) (hY:R.derivative=0)
   (hX:dXPoly R≠0) (DX:ℕ) (hXcap: ∀ j,(R.coeff j).natDegree≤DX)
@@ -582,11 +631,11 @@ namespace uzz
 open Polynomial ReedSolomon ReedSolomon.HiddenDerivative
 variable {F ι:Type} [Field F] [DecidableEq F] [Fintype ι] [DecidableEq ι]
 omit [DecidableEq F] [Fintype ι] [DecidableEq ι] in
-lemma u4u {p:F[X]} {c D:ℕ}(h:p.degree<c)(b:c≤D+1):
+lemma u4u {p:F[X]} {c D:ℕ} (h:p.degree<c) (hc:c≤D+1):
   p.natDegree≤D:=by
- by_cases a:p=0
- ·simp[a]
- ·have:=(natDegree_lt_iff_degree_lt a).mpr h
+ by_cases hp:p=0
+ ·simp[hp]
+ ·have:=(natDegree_lt_iff_degree_lt hp).mpr h
   omega
 end uzz
 end ProximityPrize.SubmissionBinaryLower
@@ -596,5 +645,5 @@ namespace ProximityPrize.SubmissionBinaryLower
 namespace u3e
 open Polynomial BCHKSSubstitutionVanish ucV unf uzz uiw
 variable {F ι:Type} [Field F] [DecidableEq F] [Fintype ι] [DecidableEq ι]
-noncomputable def lineOf (u₀ u₁:ι→F)(i:ι):F[X]:=
+noncomputable def lineOf (u₀ u₁:ι→F) (i:ι):F[X]:=
  (Polynomial.C (u₀ i):F[X])+Polynomial.X*Polynomial.C (u₁ i)
