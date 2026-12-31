@@ -1,4 +1,3 @@
--- Ported from Harry0597 (65f503b22); Sites.quintic widened to 968..1211 with +800
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.RingTheory.Polynomial.Content
@@ -1080,7 +1079,7 @@ open scoped Polynomial Classical
 variable {K I J R : Type} [Field K] [Fintype I] [Fintype J] [Fintype R]
 variable [Infinite K] [NeZero (2:K)] {F : Global K} {h x : ℕ}
 
-theorem Sites.quintic (z : Sites K I J R h) (hl : 968 ≤ h) (hu : h ≤ 1211)
+theorem Sites.quintic (z : Sites K I J R h) (hl : 1004 ≤ h) (hu : h ≤ 1208)
     (hF : Prime F) (hz : MvPolynomial.degreeOf 2 F=1) (hq : F.support.sup jet=5)
     (hx : altitude (131071+h) F = 5*(131071+h)-1+x)
     (hc : Rational.SmallFactors (Rational.bi K (layer 1 F))) :

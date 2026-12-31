@@ -1,7 +1,6 @@
--- Ported from Harry0597 (65f503b22) and adapted for espitau 71.16
 import ProximityPrize.SubmissionLower.ContactSites
 import ProximityPrize.SubmissionLower.ContactLift
-import ProximityPrize.SubmissionLower.QuinticCurve
+import ProximityPrize.SubmissionLower.QuinticSupply
 set_option autoImplicit false
 set_option linter.all false
 set_option Elab.async false

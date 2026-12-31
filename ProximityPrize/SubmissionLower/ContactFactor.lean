@@ -1,4 +1,3 @@
--- Ported from Harry0597 (65f503b22)
 import ProximityPrize.SubmissionLower.ContactTransfer
 import ProximityPrize.SubmissionLower.ContactEmbed
 import Mathlib.Algebra.MvPolynomial.PDeriv

@@ -1,13 +1,11 @@
+-- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart037
 import ProximityPrize.SubmissionLower.LegacyPart042
 import Mathlib.RingTheory.AdicCompletion.Algebra
 import Mathlib.RingTheory.AdicCompletion.RingHom
 import Mathlib.RingTheory.Valuation.LocalSubring
-
 set_option linter.all false
 set_option Elab.async false
-
--- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

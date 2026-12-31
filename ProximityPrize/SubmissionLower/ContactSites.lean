@@ -1,4 +1,3 @@
--- Ported from Harry0597 (65f503b22); unused 71.15 renew theorems trimmed (uses Q5.graph_reserve_80)
 import ProximityPrize.SubmissionLower.ContactArith
 import ProximityPrize.SubmissionLower.ContactPolar
 import ProximityPrize.SubmissionLower.ContactPrimitive

@@ -1,4 +1,3 @@
--- Ported from Harry0597 (65f503b22)
 import Mathlib.Tactic
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import Mathlib.RingTheory.Localization.Integer

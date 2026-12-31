@@ -1,4 +1,3 @@
--- Ported from Harry0597 (65f503b22); unused 71.15 renew section trimmed
 import ProximityPrize.SubmissionLower.ContactComplete
 
 set_option Elab.async false
@@ -611,5 +610,3 @@ theorem Q6.pure (hl : 968 ≤ h) (hu : h ≤ 1211) (he : E ≤ 2*h)
     20*S+29*E ≤ 20*(3*262144+327700)+29*x := by omega
 
 end Koala29.Contact
-
-set_option autoImplicit false

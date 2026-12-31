@@ -1,4 +1,3 @@
--- Ported from Harry0597 (65f503b22)
 import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv

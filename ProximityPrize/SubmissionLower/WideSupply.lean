@@ -1,5 +1,5 @@
--- Ported from Harry0597 (65f503b22) and adapted for espitau 71.16 (+ SecantCost.TallySums)
-import ProximityPrize.SubmissionLower.QuinticCurve
+import ProximityPrize.SubmissionLower.WideView
+import ProximityPrize.SubmissionLower.QuinticSupply
 import Mathlib.Algebra.BigOperators.Intervals
 set_option autoImplicit false
 set_option linter.all false
@@ -117,18 +117,96 @@ theorem lower_le (d w L : ℕ) (hl : min d (w/2) ≤ L) :
   rw [hq,hb]
   omega
 
+def retained (d w : ℕ) :=
+  lower d w - (quad 0 1 (min d (w/2)+1-2998)+3)/4
+
+def earn (d w j k : ℕ) :=
+  if k ≤ 2*j+3000 then unit d w (j+1) k else 0
+
+theorem earn_le (d w L k : ℕ) :
+    16 * (∑ j ∈ range L, unit d w (j+1) k) ≤
+      16 * (∑ j ∈ range L, earn d w j k) + 6*((k-2998)*(k-2998+1)) := by
+  let t := (k-2999)/2
+  have hp : (∑ j ∈ range L, unit d w (j+1) k) ≤
+      (∑ j ∈ range L, earn d w j k) + 3 * (∑ j ∈ range t, (j+1)) := by
+    have hb : (∑ j ∈ range L, if j < t then j+1 else 0) ≤ ∑ j ∈ range t, (j+1) := by
+      rw [← sum_filter]
+      apply sum_le_sum_of_subset; intro j hj; exact mem_range.mpr (mem_filter.mp hj).2
+    apply le_trans _ (Nat.add_le_add_left (Nat.mul_le_mul_left 3 hb) _)
+    rw [mul_sum,←sum_add_distrib]
+    apply sum_le_sum
+    intro j _
+    unfold earn
+    split
+    · omega
+    next h =>
+      rw [if_pos (show j < t by unfold t; omega)]
+      unfold unit
+      split <;> omega
+  have hs : 2 * (∑ j ∈ range t, (j+1)) = t*(t+1) := by
+    have hh := sum_min t t
+    rw [show (∑ j ∈ range t, min (j+1) t) = ∑ j ∈ range t, (j+1) from
+      by apply sum_congr rfl; intro j hj; exact min_eq_left (mem_range.mp hj)] at hh
+    simpa using hh
+  by_cases hh : k ≤ 2999
+  · have ht : t = 0 := by unfold t;omega
+    rw [ht] at hp
+    simp only [range_zero,sum_empty,mul_zero,add_zero] at hp
+    omega
+  have hr : (2*t)*(2*(t+1)) ≤ (k-2998)*(k-2998+1) :=
+    Nat.mul_le_mul (by unfold t;omega) (by unfold t;omega)
+  rw [show 2*t*(2*(t+1)) = 4*(t*(t+1)) by ring] at hr
+  omega
+
+theorem retained_le (d w L : ℕ) (hL : min d (w/2) ≤ L) :
+    retained d w ≤ 4*(∑ k ∈ range (min d (w/2)+1), ∑ j ∈ range L, earn d w j k) := by
+  let U := min d (w/2)+1
+  have ht : 6 * (∑ k ∈ range U, (k-2998)*(k-2998+1)) = quad 0 1 (U-2998) := by
+    rw [quad_eq]
+    congr 1
+    have hf : (∑ k ∈ range U, (k-2998)*(k-2998+1)) = ∑ k ∈ Ico 2998 U, (k-2998)*(k-2998+1) := by
+      symm
+      apply sum_subset (fun k hk => mem_range.mpr (mem_Ico.mp hk).2)
+      intro k hk hn
+      simp only [mem_range,mem_Ico] at hk hn
+      rw [show k-2998 = 0 by omega,zero_mul]
+    rw [hf,sum_Ico_eq_sum_range]
+    simp
+  have hm := sum_le_sum (s:=range U) (fun k _ => earn_le d w L k)
+  rw [sum_add_distrib,← mul_sum,← mul_sum,← mul_sum,ht] at hm
+  have hl := lower_le d w L hL
+  unfold retained
+  unfold U at hm
+  omega
+
+theorem earnings (q : Tray) (i j : ℕ) :
+    halfDiscount q i (j+1) = ∑ k ∈ range (limit q i+1),
+      earn (q.depth i) (q.room i) j k * (q.A-q.a*i) * (q.B-q.b*i) := by
+  unfold halfDiscount
+  have he : pivotCap q i (j+1) = min (limit q i) (2*j+3000) := by simp [pivotCap]
+  rw [he]
+  let f := fun k => earn (q.depth i) (q.room i) j k * (q.A-q.a*i) * (q.B-q.b*i)
+  trans ∑ k ∈ range (min (limit q i) (2*j+3000)+1), f k
+  · apply sum_congr rfl
+    intro k hk
+    rw [mem_range] at hk
+    unfold f earn
+    rw [if_pos (by omega)]
+    unfold unit cutWeight
+    split <;> simp
+  apply sum_subset (range_mono (by omega))
+  intro k hk hn
+  simp only [mem_range] at hk hn
+  simp [f,earn,show ¬ k ≤ 2*j+3000 by omega]
+
 theorem lower_discount (q : Tray) (i : ℕ) :
-    lower (q.depth i) (q.room i) * (q.A-q.a*i) * (q.B-q.b*i) ≤
-      4 * (∑ j ∈ range (limit q 0), discount q i (j+1)) := by
+    retained (q.depth i) (q.room i) * (q.A-q.a*i) * (q.B-q.b*i) ≤
+      4 * (∑ j ∈ range (limit q 0), halfDiscount q i (j+1)) := by
   have hL : min (q.depth i) (q.room i/2) ≤ limit q 0 := by
     unfold limit Tray.depth Tray.room
     omega
-  have h := lower_le (q.depth i) (q.room i) (limit q 0) hL
-  have he (j k : ℕ) : cutWeight q i j k =
-      unit (q.depth i) (q.room i) j k * (q.A-q.a*i) * (q.B-q.b*i) := by
-    unfold cutWeight unit
-    split <;> simp
-  simp_rw [discount,he,← Finset.sum_mul]
+  have h := retained_le (q.depth i) (q.room i) (limit q 0) hL
+  simp_rw [earnings,← Finset.sum_mul]
   rw [Finset.sum_comm,← mul_assoc,← mul_assoc]
   exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ h)
 
@@ -137,12 +215,12 @@ end SecantCost
 namespace SecantCost
 
 def tally (D W A B a b n : ℕ) : ℕ :=
-  blocks (fun i => lower (D-5*i) (W-i) * (A-a*i) * (B-b*i)) n
+  blocks (fun i => retained (D-5*i) (W-i) * (A-a*i) * (B-b*i)) n
 
 theorem tally_le {D W A B a b ahi bhi n : ℕ} (ha : a ≤ ahi) (hb : b ≤ bhi) (hb₀ : 0 < b) :
     tally D W A B ahi bhi n ≤
-      4 * saving ⟨5,1,a,b,A,B,D,W⟩ (min n ((B-1)/b+1)) := by
-  let f (i : ℕ) := lower (D-5*i) (W-i) * (A-ahi*i) * (B-bhi*i)
+      4 * halfSaving ⟨5,1,a,b,A,B,D,W⟩ (min n ((B-1)/b+1)) := by
+  let f (i : ℕ) := retained (D-5*i) (W-i) * (A-ahi*i) * (B-bhi*i)
   have he : ∑ i ∈ range (min n ((B-1)/b+1)), f i = ∑ i ∈ range n, f i := by
     apply sum_subset (range_mono (min_le_left _ _))
     intro i hi hno
@@ -151,7 +229,7 @@ theorem tally_le {D W A B a b ahi bhi n : ℕ} (ha : a ≤ ahi) (hb : b ≤ bhi)
     have := Nat.mul_le_mul_right i hb
     rw [mul_comm i b] at hlt
     simp only [f, show B-bhi*i=0 by omega, mul_zero]
-  rw [tally,blocks_eq,← he,saving,mul_sum]
+  rw [tally,blocks_eq,← he,halfSaving,mul_sum]
   apply sum_le_sum
   intro i _
   refine le_trans ?_ (lower_discount ⟨5,1,a,b,A,B,D,W⟩ i)
@@ -159,27 +237,6 @@ theorem tally_le {D W A B a b ahi bhi n : ℕ} (ha : a ≤ ahi) (hb : b ≤ bhi)
   exact Nat.mul_le_mul (Nat.mul_le_mul_left _
       (Nat.sub_le_sub_left (Nat.mul_le_mul_right i ha) A))
       (Nat.sub_le_sub_left (Nat.mul_le_mul_right i hb) B)
-
-
-structure TallySums (D W n U V Z₂ : ℕ) : Prop where
-  zero : blocks (fun i => lower (D-5*i) (W-i)) n = U
-  one : blocks (fun i => lower (D-5*i) (W-i) * i) n = V
-  two : blocks (fun i => lower (D-5*i) (W-i) * i * i) n = Z₂
-
-theorem TallySums.calcTally {D W n U V Z₂ : ℕ} (r : TallySums D W n U V Z₂)
-    {A B a b T : ℕ} (ha : a*n ≤ A) (hb : b*n ≤ B)
-    (ht : T + V*(a*B+A*b) = U*(A*B) + Z₂*(a*b)) :
-    tally D W A B a b n = T := by
-  suffices h : tally D W A B a b n + V*(a*B+A*b) = T + V*(a*B+A*b) from Nat.add_right_cancel h
-  rw [ht,←r.zero,←r.one,←r.two]
-  unfold tally
-  simp only [blocks_eq,Finset.sum_mul,← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  have hi' : i ≤ n := Nat.le_of_lt (Finset.mem_range.mp hi)
-  obtain ⟨x,hx⟩ := Nat.exists_eq_add_of_le ((Nat.mul_le_mul_left a hi').trans ha)
-  obtain ⟨y,hy⟩ := Nat.exists_eq_add_of_le ((Nat.mul_le_mul_left b hi').trans hb)
-  rw [hx,hy,Nat.add_sub_cancel_left,Nat.add_sub_cancel_left]
-  ring
 
 end SecantCost
 
@@ -198,32 +255,28 @@ open scoped Classical
 variable {i j k τ t c cut p M m n R₀ d e : ℕ} {μ : ℚ} {q : Tray}
 
 
-theorem Table.wide {τ₀ : ℕ} {b : ℕ → ℕ → ℚ} (tab : Table q i τ₀ 1 cut p7000 M R₀ μ b) (hlarge : q.capW < τ₀)
+theorem HalfTable.wide {b : ℕ → ℕ → ℚ} (tab : HalfTable q i τ c cut p7000 M R₀ μ b)
     (hc : 0 < c) (hu : 0 < τ) (hw : q.capW < p7000) (t : ℕ) :
-    WidePricing q i τ t c cut p7000 M R₀ μ b := by
+    halfWidePricing q i τ t c cut p7000 M R₀ μ b := by
   refine ⟨tab.nonneg,?_⟩
   intro n hn
   let k := min (limit q i) ((n-start i τ t cut)/c)
   let m := fun j => (n-(start i τ t cut+c*j))/τ
   have hk : k ≤ limit q i := min_le_left _ _
   have hh (j : ℕ) (hj : j ≤ k) := pricing_time (q:=q) hc hu hn hj
-  have hp (j : ℕ) (hj : j ≤ k) := tab.price j (limit q i) (m j)
-    (hj.trans hk) le_rfl (by
-      have hlim : limit q i ≤ q.capW := by unfold limit Tray.room;omega
-      rw [one_mul,Nat.mul_succ]
-      omega)
+  have hp (j : ℕ) (hj : j ≤ k) := tab.price j k (m j) hj hk (hh j hj).2.2.1
   have hprice (j : ℕ) (hj : j ≤ k) := (hp j hj).2
   unfold PriceAt at hprice
   choose! u s hs using hprice
   have hkd : k ≤ q.depth i := hk.trans (min_le_left _ _)
   have hkw : 2*k ≤ q.room i := by unfold limit at hk;omega
-  let row : WideRow q i τ t c (n+1) p7000 M μ :=
+  let row : halfWideRow q i τ t c (n+1) p7000 M μ :=
     ⟨k,fun j => cut+m j+1,u,s,hkd,hkw,fun j hj => factorial_ne
       (by unfold Tray.room at hkw;omega),fun j hj => (hh j hj).2.2.2,
       fun j hj => (hp j hj).1,fun _ _ => Nat.succ_pos _,fun j hj => (hs j hj).1,
       fun j hj => (hs j hj).2.1,fun j hj => (hs j hj).2.2.1,fun j hj => (hs j hj).2.2.2.1⟩
   refine ⟨row,rfl,?_⟩
-  unfold WideRow.pay wideCharge residual
+  unfold halfWideRow.pay wideCharge residual
   refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg (range_mono (Nat.succ_le_succ hk))
     (fun j hj _ => course_nn (tab.nonneg j (Nat.le_of_lt_succ (mem_range.mp hj))) _ _ _))
   apply sum_le_sum
@@ -266,8 +319,8 @@ theorem bound (hor : Orthogonal F H) (l : PlaneLaw P F d) (graph : InGraph P F H
     (U : ℕ → System) (hU : ∀ n, U n ≤ bin (tray F A B d₀ w₀) 0 0)
     (hon : ∀ n, ∀ v ∈ U n, ∀ z ∈ Γ, WOrd (jetWeights τ t c) (point g s z) v (n+1))
     (hend : bin (tray F A B d₀ w₀) I₀ 0 = ⊥) (b : ℕ → ℕ → ℕ → ℚ)
-    (hpay : ∀ i < I₀, WidePricing (tray F A B d₀ w₀) i τ t c cut p7000 M R₀ μ (b i)) (H₀ : ℕ)
-    (hsurplus : bill (tray F A B d₀ w₀) τ t c cut I₀ R₀ b - (c:ℚ)*saving (tray F A B d₀ w₀) I₀ < ∑ n ∈ range H₀, (finrank Ω (U n):ℚ)) :
+    (hpay : ∀ i < I₀, halfWidePricing (tray F A B d₀ w₀) i τ t c cut p7000 M R₀ μ (b i)) (H₀ : ℕ)
+    (hsurplus : bill (tray F A B d₀ w₀) τ t c cut I₀ R₀ b - (c:ℚ)*halfSaving (tray F A B d₀ w₀) I₀ < ∑ n ∈ range H₀, (finrank Ω (U n):ℚ)) :
     Γ.card < M + 2900*p7000*planeB F := by
   obtain ⟨G,law,Hg⟩ := hor
   letI : Fact (Irreducible (plane F)) := ⟨law.irred⟩
@@ -285,7 +338,7 @@ theorem bound (hor : Orthogonal F H) (l : PlaneLaw P F d) (graph : InGraph P F H
     (mem_filter.mp (hsub hz)).2
   apply hsurplus.not_ge
   obtain ⟨L,T,den,num,gdata,hden⟩ := Hg
-  exact total_orthogonal (Z₅:=point g s) (Y₂:=pair g s) (p:=p7000) law l gdata hx hy hden
+  exact halfTotal_orthogonal (Z₅:=point g s) (Y₂:=pair g s) (p:=p7000) law l gdata hx hy hden
     (fun z hz => (hok z hz).1) (fun z hz => (hok z hz).2) hc₀ ht hc (fun z _ => seeds_eq g s z)
     (fun z _ => rfl) (pair_injective g s).injOn (restrict_price hprice hΓ) hμ U hU
     (fun n v hv z hz => hon n v hv z (hΓ hz)) hend b (by rw [hcard];exact hpay) H₀
@@ -313,20 +366,20 @@ theorem count_subset (hor : Orthogonal F H) (l : PlaneLaw P F d) (graph : InGrap
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178315 ≤ (marks r (g z)).card)
-    (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s U₀ h τ c)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178305 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h) (hlift : HasMixedLift g s U₀ h τ c)
     (fit : Mixed.Fits S d₀ w₀ J h) (ht : 2*h ≤ c) (hA : 0 < A) (hB : 0 < B)
     (hi : d₀ < 5*I₀ ∨ w₀ < I₀ ∨ A ≤ planeA F*I₀ ∨ B ≤ planeB F*I₀)
     (b : ℕ → ℕ → ℕ → ℚ)
-    (hpay : ∀ i < I₀, WidePricing (tray F A B d₀ w₀) i τ (2*h) c cut p7000 M R₀ μ (b i))
-    (hsurplus : 36 * (bill (tray F A B d₀ w₀) τ (2*h) c cut I₀ R₀ b - (c:ℚ)*saving (tray F A B d₀ w₀) I₀) <
+    (hpay : ∀ i < I₀, halfWidePricing (tray F A B d₀ w₀) i τ (2*h) c cut p7000 M R₀ μ (b i))
+    (hsurplus : 36 * (bill (tray F A B d₀ w₀) τ (2*h) c cut I₀ R₀ b - (c:ℚ)*halfSaving (tray F A B d₀ w₀) I₀) <
       (income S d₀ w₀ J (A-1) (B-1) h:ℚ)) :
     Γ.card < M + 2900*p7000*planeB F := by
-  obtain ⟨U,u⟩ := obtain_mixed (A-1) (B-1) ch agree he hlift fit ht
+  obtain ⟨nh,U,u⟩ := obtain_mixed (A-1) (B-1) ch agree he hlift fit ht
   have hh := fit.low
   refine bound hor l graph light hx hy ha ha' hb on₀ hprice hμ hr (by omega) ht u.cap
     (bundle g s U₀ A B d₀ w₀ τ (2*h) c) (fun _ => bundle_box F hA hB)
-    (fun _ _ hv _ hz => bundle_contact _ hv _ (hs hz)) ?_ b hpay (altitude S d₀ w₀ h) ?_
+    (fun _ _ hv _ hz => bundle_contact _ hv _ (hs hz)) ?_ b hpay (altitude S d₀ w₀ nh) ?_
   · apply bin_empty
     simpa only [tray,hx,hy,one_mul,mul_zero,add_zero] using hi
   · exact lt_of_mul_lt_mul_left (hsurplus.trans_le u.sum_rank) (by norm_num)
@@ -340,11 +393,11 @@ namespace Iris71.Geo.Radial.Quintic.Wide
 variable {q : Tray} {τ t c cut p I₀ R₀ : ℕ}
 lemma surplus {R : ℤ} {b : ℕ → ℕ → ℕ → ℕ}
     (h : 36 * (spending q τ t c cut p I₀ R₀ b:ℤ) <
-      6*1024^2*R + 36*6*1024^2*c*saving q I₀) :
+      6*1024^2*R + 36*6*1024^2*c*halfSaving q I₀) :
     36 * (bill q τ t c cut I₀ R₀ (fun i j m => quoteUnits p (b i j m)) -
-      (c:ℚ)*saving q I₀) < (R:ℚ) := by
+      (c:ℚ)*halfSaving q I₀) < (R:ℚ) := by
   have hh : 36 * (spending q τ t c cut p I₀ R₀ b:ℚ) <
-      6*1024^2*(R:ℚ) + 36*6*1024^2*c*saving q I₀ := by exact_mod_cast h
+      6*1024^2*(R:ℚ) + 36*6*1024^2*c*halfSaving q I₀ := by exact_mod_cast h
   rw [spending_eq] at hh
   linarith only [hh]
 end Iris71.Geo.Radial.Quintic.Wide
@@ -379,18 +432,17 @@ structure Receipt (q : Tray) (τ t c S J h cut I₀ R₀ M τ₀ c₀ lo hi top 
   motion : 0 < c
   ceiling : τ*c₀ ≤ τ₀*c
   cost : p7000*M + 2900*p7000*q.b ≤ fee*100000000000000
-  cover : ∀ i < I₀, ∀ j ≤ limit q i, ∀ m, Covers q lo hi τ₀ c₀ cut p7000 M top i j m
+  cover : ∀ i < I₀, ∀ j ≤ limit q i, ∀ m, halfCovers q lo hi τ₀ c₀ cut p7000 M top i j m
     (if m < R₀ then b i j m else 0)
   surplus : 36 * (spending q τ t c cut p7000 I₀ R₀ b:ℤ) <
-    6*1024^2 * income S q.capD q.capW J (q.A-1) (q.B-1) h + 36*6*1024^2*c*saving q I₀
-  fringe : c₀ = 1 ∧ q.capW < τ₀
+    6*1024^2 * income S q.capD q.capW J (q.A-1) (q.B-1) h + 36*6*1024^2*c*halfSaving q I₀
 
 theorem subset_of_receipt (hor : Orthogonal F H) (l : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178315 ≤ (marks r (g z)).card)
-    (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s U₀ h τ c)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178305 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h) (hlift : HasMixedLift g s U₀ h τ c)
     (fit : Mixed.Fits S d₀ w₀ J h) (ht : 2*h ≤ c)
     (b : ℕ → ℕ → ℕ → ℕ) (hprice' : μ ≤ rate p7000 top)
     (rc : Receipt (tray F A B d₀ w₀) τ (2*h) c S J h cut I₀ R₀ M τ₀ c₀ lo hi top fee b) :
@@ -401,10 +453,9 @@ theorem subset_of_receipt (hor : Orthogonal F H) (l : PlaneLaw P F d) (graph : I
   refine count_subset hor l graph light hx hy ha ha' hb on₀ hprice hμ hr hs ch agree he hlift fit ht
     rc.tag rc.span rc.endBox (fun i j m => quoteUnits p7000 (b i j m)) ?_ (surplus rc.surplus)
   intro i hi'
-  have w := rc.fringe
-  have tab := of_cells (τ:=τ₀) (c:=1) rc.low rc.high rc.tag rc.budget (rc.active i hi')
-      rc.steps (by decide) (by rw [w.1]) hμ hprice' (b i) (rc.cover i hi')
-  exact tab.wide w.2 hc hτ rc.char (2*h)
+  have tab := halfOfCells rc.low rc.high rc.tag rc.budget (rc.active i hi')
+      rc.steps hc rc.ceiling hμ hprice' (b i) (rc.cover i hi')
+  exact tab.wide hc hτ rc.char (2*h)
 end Iris71.Geo.Radial.Quintic.Wide
 end
 end
@@ -421,16 +472,13 @@ variable {a : Page} {q : Tray} {i j k u v I₀ : ℕ}
 
 open Atlas71.Physical.Mixed Atlas71.Physical ProximityPrize.Benchmark
 variable {h J S τ c fee : ℕ}
-theorem Audit.wideReceipt (ok : a.Audit 0 a.stop v) (hv : v < reject) (fit : a.Within q τ c I₀ fee)
-    (hwide : a.c = 1 ∧ a.W < a.τ)
+theorem halfAudit.wideReceipt (ok : a.halfAudit 0 a.stop v) (hv : v < reject) (fit : a.Within q τ c I₀ fee)
     (hs : 36*(a.totalSix q τ (2*h) c I₀ v:ℤ) <
-      6*1024^2*Atlas71.Physical.Mixed.income S q.capD q.capW J (q.A-1) (q.B-1) h + 36*6*1024^2*c*saving q I₀) :
+      6*1024^2*Atlas71.Physical.Mixed.income S q.capD q.capW J (q.A-1) (q.B-1) h + 36*6*1024^2*c*halfSaving q I₀) :
     ∃ b, Wide.Receipt q τ (2*h) c S J h a.cut I₀ a.length a.M a.τ a.c a.lo a.hi a.top fee b := by
   obtain ⟨b,hb,hc⟩ := ok.afford hv fit.matchesTray fit.bound
   refine ⟨b,fit.positive,fit.span,fit.char,fit.budget,fit.low,fit.high,fit.active,fit.endBox,
-    fit.steps,fit.motion,fit.ceiling,fit.cost,hc,?_,hwide.1,?_⟩
-  swap
-  · rw [fit.matchesTray.room]; exact hwide.2
+    fit.steps,fit.motion,fit.ceiling,fit.cost,hc,?_⟩
   have hh : spending q τ (2*h) c a.cut p7000 I₀ a.length b ≤ a.totalSix q τ (2*h) c I₀ v :=
     Nat.add_le_add_left (Nat.mul_le_mul_left _ hb) _
   exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left (Int.ofNat_le.mpr hh) (by decide)) hs
@@ -468,7 +516,7 @@ structure Book where
 namespace Book
 def rail (r : Book) (b : ℕ) := min r.p.stop ((r.p.B-1)/b+1)
 def panel (r : Book) (a b : ℕ) : Tray := ⟨5,1,a,b,r.A,r.p.B,r.p.D,r.p.W⟩
-def tangent (h m : ℕ) := 47284+h-2*m
+def tangent (h m : ℕ) := 47275+h-2*m
 def breadth (r : Book) (h : ℕ) := 3*(h-r.save)
 def full (r : Book) := jets6 (r.p.D+1) (r.p.W+1)*r.A*r.p.B
 def tail (r : Book) := r.tailCount*r.A*r.p.B
@@ -478,27 +526,34 @@ def margin (r : Book) (h : ℤ) : ℤ :=
   6*1024^2*r.x.bank r.J r.A r.p.B h -
     36*(1024^2*(2*h*r.F+y*r.p.cut*r.full+z*r.tail-6*z*r.rebate)+6*y*p7000*r.V)
 
+def highMargin (r : Book) (h : ℤ) : ℤ :=
+  let y : ℤ := 47275+h-2*((r.lo:ℤ)-3*r.save)
+  let z : ℤ := 3*h
+  6*1024^2*r.x.bank r.J r.A r.p.B h -
+    36*(1024^2*(2*h*r.F+y*r.p.cut*r.full+z*r.tail-6*z*r.rebate)+6*y*p7000*r.V)
+
 def Ready (r : Book) : Prop :=
   r.x.D=r.p.D ∧ r.x.W=r.p.W ∧ 0<r.A ∧ 0<r.p.B ∧ 0<r.p.lo ∧
   r.p.W < p7000 ∧ r.A+r.ah*(r.p.W+r.p.W/2) ≤ p7000 ∧
   (r.p.D < 5*r.p.stop ∨ r.p.W < r.p.stop ∨ r.p.B ≤ r.p.lo*r.p.stop) ∧
-  r.base = 3*(r.lo-r.save) ∧ r.p.τ = 47284+r.lo-2*r.simple ∧
+  r.base = 3*(r.lo-r.save) ∧ r.p.τ = 47275+r.lo-2*r.simple ∧
   0 < r.base ∧ r.base ≤ 3*r.p.τ ∧ 2*r.lo ≤ r.base ∧
   p7000*r.p.M+2900*p7000*r.p.hi ≤ r.fee*100000000000000 ∧
-  970 ≤ r.lo ∧ r.lo < r.p.top ∧ r.p.top ≤ 5516 ∧ r.simple ≤ r.lo ∧
+  970 ≤ r.lo ∧ r.lo < r.p.top ∧ r.p.top ≤ 5526 ∧ r.simple ≤ r.lo ∧
   Mixed.altitude r.x.S r.p.D r.p.W r.p.top ≤ 6*K1.p ∧
   2*r.J ≤ r.p.W ∧ r.p.W+2*r.J ≤ r.p.D ∧ 2*r.x.S+8*r.J ≤ r.p.W+2*r.p.D ∧
-  r.p.D*(131071+r.lo-2*r.lo) ≤ r.x.S*178315+r.p.W ∧
-  r.V < Page.reject ∧ 0 < r.margin (max r.lo (1033 : ℕ) : ℕ) ∧ 0 < r.margin r.p.top ∧ (1033 : ℕ) < r.p.top
+  r.p.D*(131071+r.lo-2*r.lo) ≤ r.x.S*178305+r.p.W ∧
+  r.V < Page.reject ∧ 0 < r.margin (max r.lo (1043 : ℕ) : ℕ) ∧ 0 < r.margin r.p.top ∧ (1043 : ℕ) < r.p.top ∧
+  (r.save = 0 ∨ (3*r.save ≤ r.lo ∧ 0 < r.highMargin r.lo ∧ 0 < r.highMargin r.p.top))
 instance (r : Book) : Decidable r.Ready := by unfold Ready;infer_instance
 
 structure Checked (r : Book) : Prop where
   stock : r.x.Verified
-  audit : r.p.Audit 0 r.p.stop r.V
+  audit : r.p.halfAudit 0 r.p.stop r.V
   drift : Quintic.drift r.p.D r.p.W r.A r.p.B 5 r.al r.p.lo r.p.stop = r.F
   tails : depthTail r.p.D r.p.W = r.tailCount
   ready : r.Ready
-  wide : r.p.c = 1 ∧ r.p.W < r.p.τ
+  wide : r.p.c = r.base ∧ r.p.W < r.p.τ
   paid : 4*r.rebate ≤ SecantCost.tally r.p.D r.p.W r.A r.p.B r.ah r.p.hi r.p.stop
 
 variable {r : Book} {a b h m : ℕ}
@@ -508,13 +563,33 @@ theorem interpolate (r : Book) (l t h : ℤ) :
   unfold margin Stock.bank
   ring
 
-theorem profit (ok : r.Checked) (low : r.lo ≤ h) (cut : (1033 : ℕ) ≤ h) (high : h ≤ r.p.top) : 0 < r.margin h := by
-  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlt,_,_,_,_,_,_,_,_,h₀,h₁,htop⟩ := ok.ready
-  have hl : ((max r.lo (1033 : ℕ) : ℕ):ℤ) ≤ h := by exact_mod_cast (max_le low cut)
+theorem profit (ok : r.Checked) (low : r.lo ≤ h) (cut : (1043 : ℕ) ≤ h) (high : h ≤ r.p.top) : 0 < r.margin h := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlt,_,_,_,_,_,_,_,_,h₀,h₁,htop,_⟩ := ok.ready
+  have hl : ((max r.lo (1043 : ℕ) : ℕ):ℤ) ≤ h := by exact_mod_cast (max_le low cut)
   have ht : (h:ℤ) ≤ r.p.top := by exact_mod_cast high
-  have hl' : ((max r.lo (1033 : ℕ) : ℕ):ℤ) < r.p.top := by omega
-  have hm := interpolate r (max r.lo (1033 : ℕ) : ℕ) r.p.top h
-  have hh : 0 < ((r.p.top:ℤ)-((max r.lo (1033 : ℕ) : ℕ):ℤ))*r.margin h := by
+  have hl' : ((max r.lo (1043 : ℕ) : ℕ):ℤ) < r.p.top := by omega
+  have hm := interpolate r (max r.lo (1043 : ℕ) : ℕ) r.p.top h
+  have hh : 0 < ((r.p.top:ℤ)-((max r.lo (1043 : ℕ) : ℕ):ℤ))*r.margin h := by
+    rw [hm]
+    rcases lt_or_eq_of_le hl with h'|h'
+    · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht) h₀.le) (mul_pos (sub_pos.mpr h') h₁)
+    · exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr (h' ▸ hl')) h₀)
+        (mul_nonneg (sub_nonneg.mpr hl) h₁.le)
+  exact pos_of_mul_pos_right hh (sub_nonneg.mpr hl'.le)
+
+theorem highInterpolate (r : Book) (l t h : ℤ) :
+    (t-l)*r.highMargin h=(t-h)*r.highMargin l+(h-l)*r.highMargin t := by
+  unfold highMargin Stock.bank
+  ring
+
+theorem highProfit (ok : r.Checked) (low : r.lo ≤ h) (save : r.save ≠ 0) (high : h ≤ r.p.top) : 0 < r.highMargin h := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlt,_,_,_,_,_,_,_,_,_,_,_,hopt⟩ := ok.ready
+  obtain ⟨_,h₀,h₁⟩ := hopt.resolve_left save
+  have hl : (r.lo:ℤ) ≤ h := by exact_mod_cast low
+  have ht : (h:ℤ) ≤ r.p.top := by exact_mod_cast high
+  have hl' : (r.lo:ℤ) < r.p.top := by omega
+  have hm := highInterpolate r r.lo r.p.top h
+  have hh : 0 < ((r.p.top:ℤ)-(r.lo:ℤ))*r.highMargin h := by
     rw [hm]
     rcases lt_or_eq_of_le hl with h'|h'
     · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht) h₀.le) (mul_pos (sub_pos.mpr h') h₁)
@@ -555,7 +630,7 @@ variable {r : Book} {a b h m : ℕ}
 
 structure Window (r : Book) (a b h m : ℕ) : Prop where
   low : r.lo ≤ h
-  cutoff : (1033 : ℕ) ≤ h
+  cutoff : (1043 : ℕ) ≤ h
   high : h ≤ r.p.top
   simple : r.simple ≤ m
   cap : m ≤ h
@@ -565,14 +640,11 @@ theorem fits (ok : r.Checked) (w : r.Window a b h m) : Mixed.Fits r.x.S r.p.D r.
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlo,_,htop,_,hh,hw,hd,hsize,hbase,_⟩ := ok.ready
   have low := w.low
   have high := w.high
-  have h6 : Mixed.altitude r.x.S r.p.D r.p.W h ≤ 6*K1.p := by
-    apply le_trans _ hh
+  refine ⟨by omega,?_,hw,hd,hsize,?_,by omega⟩
+  · apply le_trans _ hh
     unfold Mixed.altitude
     gcongr
-  have h7 : Mixed.altitude r.x.S r.p.D r.p.W h ≤ 7*K1.p :=
-    h6.trans (by change 6*2130706433 ≤ 7*2130706433; omega)
-  refine ⟨by omega,h7,hw,hd,hsize,?_,by omega⟩
-  exact le_trans (Nat.mul_le_mul_left _ (by omega)) hbase
+  · exact le_trans (Nat.mul_le_mul_left _ (by omega)) hbase
 
 theorem height (ok : r.Checked) (w : r.Window a b h m) :
     2*h ≤ r.breadth h ∧ tangent h m ≤ r.p.τ+(h-r.lo) ∧ r.breadth h = r.base+3*(h-r.lo) ∧
@@ -592,8 +664,8 @@ theorem within (ok : r.Checked) (w : r.Window a b h m) :
   obtain ⟨_,ha',hb,hb'⟩ := w.tags
   have hp : 0 < b := hlo.trans_le hb
   have hz := height ok w
-  refine ⟨⟨rfl,rfl,rfl,rfl,rfl⟩,ha,hB,hw,?_,hb,hb',min_le_left _ _,?_,?_,by rw [ok.wide.1];decide,
-    (by omega),le_trans (Nat.mul_le_mul_left _ (show r.p.c ≤ r.base from by rw [ok.wide.1];omega)) hz.2.2.2,?_⟩
+  refine ⟨⟨rfl,rfl,rfl,rfl,rfl⟩,ha,hB,hw,?_,hb,hb',min_le_left _ _,?_,?_,by rw [ok.wide.1];exact hc,
+    (by omega),le_trans (Nat.mul_le_mul_left _ (show r.p.c ≤ r.base from by rw [ok.wide.1])) hz.2.2.2,?_⟩
   · exact le_trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ ha') r.A) hmax
   · intro i hi
     change b*i < r.p.B
@@ -629,7 +701,7 @@ variable {r : Book} {a b h m : ℕ}
 theorem cash (ok : r.Checked) (w : r.Window a b h m) :
     36*(r.p.totalSix (r.panel a b) (tangent h m) (2*h) (r.breadth h) (r.rail b) r.V : ℤ) <
       6*1024^2*Mixed.income r.x.S r.p.D r.p.W r.J (r.A-1) (r.p.B-1) h +
-        36*6*1024^2*r.breadth h*saving (r.panel a b) (r.rail b) := by
+        36*6*1024^2*r.breadth h*halfSaving (r.panel a b) (r.rail b) := by
   obtain ⟨hd,hw,ha,hB,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_⟩ := ok.ready
   have hx := profit ok w.low w.cutoff w.high
   have hs := Stock.bank_le ok.stock r.J r.A r.p.B h ha hB (fits ok w).stop
@@ -650,19 +722,63 @@ theorem cash (ok : r.Checked) (w : r.Window a b h m) :
   unfold margin at hx
   dsimp only at hx
   have hb : 0 < b := lt_of_lt_of_le ok.ready.2.2.2.2.1 w.tags.2.2.1
-  have hsav : 4*r.rebate ≤ 4*saving (r.panel a b) (r.rail b) :=
+  have hsav : 4*r.rebate ≤ 4*halfSaving (r.panel a b) (r.rail b) :=
     ok.paid.trans (SecantCost.tally_le w.tags.2.1 w.tags.2.2.2 hb)
-  have hsav' : (r.rebate:ℤ) ≤ saving (r.panel a b) (r.rail b) := by omega
+  have hsav' : (r.rebate:ℤ) ≤ halfSaving (r.panel a b) (r.rail b) := by omega
   have hsav'' := mul_le_mul_of_nonneg_left hsav' (show (0:ℤ) ≤ r.breadth h by omega)
   have h₂ : (r.breadth h:ℤ) = r.base+3*((h:ℤ)-r.lo) := by omega
   rw [h₂] at hsav'' ⊢
   linarith only [hh,hx,hs,hsav'']
 
+theorem highCash (ok : r.Checked) (w : r.Window a b h m) (hm : h < m+3*r.save) :
+    36*(r.p.totalSix (r.panel a b) (tangent h m) (2*h) ((3*h)) (r.rail b) r.V : ℤ) <
+      6*1024^2*Mixed.income r.x.S r.p.D r.p.W r.J (r.A-1) (r.p.B-1) h +
+        36*6*1024^2*(3*h)*halfSaving (r.panel a b) (r.rail b) := by
+  obtain ⟨hd,hw,ha,hB,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_⟩ := ok.ready
+  have hm' := w.cap
+  have hu := w.high
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,top,_⟩ := ok.ready
+  have hx := highProfit ok w.low (by omega) w.high
+  have hs := Stock.bank_le ok.stock r.J r.A r.p.B h ha hB (fits ok w).stop
+  rw [hd,hw] at hs
+  have hy := height ok w
+  have low := w.low
+  have hh : (r.p.totalSix (r.panel a b) (tangent h m) (2*h) ((3*h)) (r.rail b) r.V : ℤ) ≤
+      1024^2*(2*(h:ℤ)*r.F+(47275+h-2*((r.lo:ℤ)-3*r.save))*r.p.cut*r.full+
+        (3*(h:ℤ))*r.tail)+6*(47275+h-2*((r.lo:ℤ)-3*r.save))*p7000*r.V := by
+    have h₁ : (tangent h m:ℤ) ≤ 47275+h-2*((r.lo:ℤ)-3*r.save) := by unfold tangent;omega
+    have h₃ := drift_le ok w.tags.1 w.tags.2.2.1
+    have h₄ : boxSix (r.panel a b) 0 0 = r.full := by simp [panel,boxSix,full]
+    rw [Page.totalSix,h₄,tail_eq ok]
+    push_cast
+    gcongr
+  unfold highMargin at hx
+  dsimp only at hx
+  have hb : 0 < b := lt_of_lt_of_le ok.ready.2.2.2.2.1 w.tags.2.2.1
+  have hsav : 4*r.rebate ≤ 4*halfSaving (r.panel a b) (r.rail b) :=
+    ok.paid.trans (SecantCost.tally_le w.tags.2.1 w.tags.2.2.2 hb)
+  have hsav' : (r.rebate:ℤ) ≤ halfSaving (r.panel a b) (r.rail b) := by omega
+  have hsav'' := mul_le_mul_of_nonneg_left hsav' (show (0:ℤ) ≤ (3*h) by omega)
+  linarith only [hh,hx,hs,hsav'']
+
+
+def coupled (r : Book) (h m : ℕ) := if m+3*r.save ≤ h then r.breadth h else 3*h
+theorem normal_le (r : Book) (h m : ℕ) : r.breadth h ≤ r.coupled h m := by
+  unfold coupled breadth; split <;> omega
 theorem produce (ok : r.Checked) (w : r.Window a b h m) :
-    ∃ f, Receipt (r.panel a b) (tangent h m) (2*h) (r.breadth h) r.x.S r.J h r.p.cut (r.rail b)
+    ∃ f, Receipt (r.panel a b) (tangent h m) (2*h) (r.coupled h m) r.x.S r.J h r.p.cut (r.rail b)
       r.p.length r.p.M r.p.τ r.p.c r.p.lo r.p.hi r.p.top r.fee f := by
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hv,_⟩ := ok.ready
-  exact ok.audit.wideReceipt hv (within ok w) ok.wide (cash ok w)
+  have h₀ := within ok w
+  have hb := normal_le r h m
+  have hfit : r.p.Within (r.panel a b) (tangent h m) (r.coupled h m) (r.rail b) r.fee :=
+    { h₀ with motion := h₀.motion.trans_le hb
+              ceiling := h₀.ceiling.trans (Nat.mul_le_mul_left _ hb) }
+  apply ok.audit.wideReceipt hv hfit
+  unfold coupled
+  split
+  · exact cash ok w
+  next hm => exact highCash ok w (by omega)
 
 end Iris71.Geo.Radial.Quintic.Wide.Book
 end
@@ -692,6 +808,41 @@ theorem Row.extend (m : ℕ) (u : Row l t s k f A B x m) (v : Row l t s k f A B 
   · exact v a b ha ha' h hb'
 
 
+def Column (l t s k f g A B : ℕ) : Prop :=
+  Row l t s k f A B 1 16
+
+def Lane (l t s k : ℕ) (peak : Bool) : Prop :=
+  Column l t s k (if peak then 730 else 785) (if peak then 980 else 1050) 1 900 ∧
+  Column l t s k (if peak then 770 else 830) (if peak then 980 else 1050) 901 3000 ∧
+  Column l t s k (if peak then 830 else 870) (if peak then 980 else 1050) 3001 6000 ∧
+  Column l t s k (if peak then 919 else 960) (if peak then 980 else 1050) 6001 11000
+
+theorem Column.find {g : ℕ} (c : Column l t s k f g A B) {a b : ℕ} (ha : A ≤ a) (ha' : a ≤ B)
+    (hb : 0 < b) (hb' : b ≤ 16) :
+    ∃ r : Book, r.Checked ∧ r.lo=l ∧ r.p.top=t ∧ r.simple=s ∧ r.save=k ∧
+      r.fee=(if 80 < b then g else f) ∧ r.al ≤ a ∧ a ≤ r.ah ∧ r.p.lo ≤ b ∧ b ≤ r.p.hi := by
+  rw [if_neg (show ¬ 80 < b by omega)]
+  exact c a b ha ha' hb hb'
+
+theorem Lane.find {peak : Bool} (u : Lane l t s k peak) {a b : ℕ}
+    (ha : 0 < a) (ha' : a ≤ 11000) (hb : 0 < b) (hb' : b ≤ 16) :
+    ∃ r : Book, r.Checked ∧ r.lo=l ∧ r.p.top=t ∧ r.simple=s ∧ r.save=k ∧
+      r.fee=Quintic.Catalog.charge peak a b ∧ r.al ≤ a ∧ a ≤ r.ah ∧ r.p.lo ≤ b ∧ b ≤ r.p.hi := by
+  unfold Quintic.Catalog.charge
+  by_cases h : a ≤ 900
+  · simp only [if_pos h]
+    exact Column.find u.1 ha h hb hb'
+  simp only [if_neg h]
+  by_cases j : a ≤ 3000
+  · simp only [if_pos j]
+    exact Column.find u.2.1 (by omega) j hb hb'
+  simp only [if_neg j]
+  by_cases k' : a ≤ 6000
+  · simp only [if_pos k']
+    exact Column.find u.2.2.1 (by omega) k' hb hb'
+  simp only [if_neg k']
+  exact Column.find u.2.2.2 (by omega) ha' hb hb'
+
 end Iris71.Geo.Radial.Quintic.Wide.Catalog
 end
 
@@ -716,8 +867,8 @@ theorem Book.label_bound (hor : Orthogonal F H) (ok : book.Checked) (win : book.
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178315 ≤ (marks r (g z)).card)
-    (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s U₀ h (Book.tangent h m) (book.breadth h))
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178305 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h) (hlift : HasMixedLift g s U₀ h (Book.tangent h m) (book.coupled h m))
     (l : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
     (hprice' : μ ≤ rate p7000 book.p.top) :
     Γ.card < book.fee*100000000000000 := by
@@ -726,8 +877,51 @@ theorem Book.label_bound (hor : Orthogonal F H) (ok : book.Checked) (win : book.
     simp only [tray,hx,hy,Book.panel]
   rw [← hf] at hb'
   exact subset_of_receipt hor l graph light hx hy ha ha' hb on₀ hprice hμ hr hs ch agree he hlift
-    (Book.fits ok win) (Book.height ok win).1 b hprice' hb'
+    (Book.fits ok win) ((Book.height ok win).1.trans (Book.normal_le book h m)) b hprice' hb'
 end Iris71.Geo.Radial.Quintic.Wide
 end
 end
 
+section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic.Wide.Catalog
+open Gauss MvPolynomial Koala73.Geometry Atlas71.Multi Atlas71.Physical Module Finset Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Atlas71.Lift Atlas71.Physical.Mixed
+open scoped Classical
+variable {P : Ideal R} {F : R} {H : Raw} {g : Decoders} {s : K} {Γ U₀ : Finset K}
+variable {d h m l t j k : ℕ} {μ : ℚ} {peak : Bool}
+variable {r : I → K} {B₀ V : Polynomial K} {f : Decoders} {a : ℕ}
+
+theorem Lane.price (hor : Orthogonal F H) (u : Lane l t j k peak) (cutoff : (1043 : ℕ) ≤ h)
+    (hl : l ≤ h) (hu : h ≤ t) (hm : j ≤ m) (hm' : m ≤ h) (hk : 3*k+m ≤ h)
+    (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
+    (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (hb' : planeB F ≤ 16) (on₀ : On g s P Γ)
+    (hp : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178305 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h)
+    (lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47275+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C)
+    (law : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
+    (hw : μ ≤ rate p7000 h) :
+    Γ.card < Quintic.Catalog.charge peak (planeA F) (planeB F)*100000000000000 := by
+  obtain ⟨b,hc,h₀,h₁,h₂,h₃,h₄,ht⟩ := u.find ha ha' hb hb'
+  have win : b.Window (planeA F) (planeB F) h m := ⟨by omega,cutoff,by omega,by omega,hm',ht⟩
+  have hi : h ≤ b.p.top := win.high
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,cap,_⟩ := hc.ready
+  have hh : HasMixedLift g s U₀ h (Book.tangent h m) (b.coupled h m) := by
+    unfold Book.coupled Book.tangent Book.breadth
+    split <;> apply lif <;> omega
+  rw [← h₄]
+  apply Book.label_bound hor hc win hx hy ha ha' hb on₀ hp hμ hr hs ch agree he hh law graph light
+  apply hw.trans
+  have hprice := quoteMono71 hi
+  unfold rate
+  gcongr
+
+
+end Iris71.Geo.Radial.Quintic.Wide.Catalog
+end
+end

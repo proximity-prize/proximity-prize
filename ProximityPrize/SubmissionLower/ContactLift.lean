@@ -1,4 +1,3 @@
--- Ported from Harry0597 (65f503b22) and adapted for espitau 71.16 (A=178315, 1033..1165)
 import ProximityPrize.SubmissionLower.ContactPrimitive
 import ProximityPrize.SubmissionLower.QuinticCurve
 set_option autoImplicit false
@@ -27,10 +26,12 @@ def centered (w z : K) := algebraMap K L (z-w)
 theorem pair_eq (g : Decoders) (w z : K) :
     pair g w z = ![includePoly (Polynomial.C (centered w z)), includePoly (liftPoly (g z))] := rfl
 
-theorem cap_weight {j : ℕ} (hi : j ≤ 1165) : weight72 j * 256 ≤ 1/50 := by
-  have hj : (j : ℚ) ≤ 1165 := by exact_mod_cast hi
-  unfold weight72
-  norm_num [p7000]
+theorem cap_weight {j : ℕ} (hi : j ≤ 1208) : weight72 j * 256 ≤ 1/50 := by
+  have hq : quoteHeight71 j ≤ 1128 := by
+    unfold quoteHeight71
+    split_ifs <;> omega
+  have hq' : (quoteHeight71 j : ℚ) ≤ 1128 := by exact_mod_cast hq
+  norm_num [weight72,p7000]
   linarith
 
 def parametrized (n : ℕ) (g : Decoders) (w z : K) : Fin 5 → Ω :=
@@ -92,12 +93,12 @@ theorem descend (law : PlaneLaw P F d) (hy : planeY F = 1)
 theorem quote_from_chord {r : I → K} {Γ : Finset K}
     {B V : Polynomial K} {G₀ : Decoders} {a j : ℕ}
     (h : Chord r g Γ B V G₀ a w)
-    (hits : ∀ z ∈ Γ, 178315 ≤ (marks r (g z)).card)
-    (hsize : a+j=B.natDegree) (lo : 1033 ≤ j) (hi : j ≤ 1165) (hs : Δ ⊆ Γ) :
+    (hits : ∀ z ∈ Γ, 178305 ≤ (marks r (g z)).card)
+    (hsize : a+j=B.natDegree) (lo : 1004 ≤ j) (hi : j ≤ 1208) (hs : Δ ⊆ Γ) :
     Quote Δ (fun z => ![includePoly (Polynomial.C (centered w z)),
       includePoly (liftPoly (g z))]) (weight72 j) := by
   intro f hf hw hv
-  refine simple_bound72 (h:=j) h hits hsize (by omega) (by omega) hs hf hw ?_
+  refine simple_bound72 (h:=j) h hits (by omega) (by omega) (by omega) hs hf hw ?_
   intro z hz
   rw [MvPolynomial.aeval_eq_eval,pair_eq]
   exact hv z hz

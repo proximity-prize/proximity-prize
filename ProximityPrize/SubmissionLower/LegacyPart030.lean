@@ -15,10 +15,8 @@ import ArkLib.ToMathlib.RingTheory.Nullstellensatz.FiniteZeroLocus
 import ArkLib.ToMathlib.RingTheory.MvPolynomial.AffineHilbertAlgHom
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Algebra.Ring.Equiv
-
 set_option linter.all false
 set_option Elab.async false
-
 section GroupLegacyPart006
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 

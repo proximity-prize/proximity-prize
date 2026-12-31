@@ -1,8 +1,7 @@
-import ProximityPrize.SubmissionLower.LegacyPart175
-
+import ProximityPrize.SubmissionLower.LiftLine
+import ProximityPrize.SubmissionLower.LiftMotion
 set_option linter.all false
 set_option Elab.async false
-
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 620000
@@ -77,7 +76,7 @@ lemma zero_order (hP : P ∈ TriWeightedAmbient D w t u A₀ A₁ k W) (hk : 2 �
     (hpole : B ∣ R*atL ((tangent U)^[j] P) z (liftPoly f))
     (hcost : W+τ*j+R.natDegree ≤ S*T + B.natDegree) :
     atL ((tangent U)^[j] P) z (liftPoly f) = 0 := by
-  let F := P0_9_4.line (specialize P z) (liftPoly f) U
+  let F := line (specialize P z) (liftPoly f) U
   let Q := atL ((tangent U)^[j] P) z (liftPoly f)
   have he : Q = Polynomial.C (j.factorial:L)*F.coeff j := tangent_value _ _ _ _ _
   have hc (i : I) (hi : i ∈ A) :

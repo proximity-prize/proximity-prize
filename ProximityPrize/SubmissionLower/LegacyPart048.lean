@@ -1,3 +1,4 @@
+-- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart038
 import Mathlib.Algebra.Algebra.Subalgebra.Tower
 import Mathlib.Algebra.CharP.Lemmas
@@ -22,11 +23,8 @@ import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib.RingTheory.KrullDimension.Polynomial
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.RingTheory.Ideal.GoingUp
-
 set_option linter.all false
 set_option Elab.async false
-
--- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

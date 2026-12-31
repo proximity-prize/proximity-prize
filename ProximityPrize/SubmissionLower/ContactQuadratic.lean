@@ -1,4 +1,3 @@
--- Ported from Harry0597 (65f503b22)
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.RingTheory.Polynomial.SmallDegreeVieta
 import Mathlib.Tactic
