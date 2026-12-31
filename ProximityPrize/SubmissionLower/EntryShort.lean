@@ -1,0 +1,7 @@
+import ProximityPrize.SubmissionLower.EntryShortPage0
+import ProximityPrize.SubmissionLower.EntryShortPage1
+import ProximityPrize.SubmissionLower.EntryShortPage2
+import ProximityPrize.SubmissionLower.EntryShortPage3
+import ProximityPrize.SubmissionLower.EntryShortPage4
+import ProximityPrize.SubmissionLower.EntryShortPage5
+import ProximityPrize.SubmissionLower.EntryShortPage6
