@@ -1,5 +1,4 @@
--- Ported from Harry0597 (65f503b22); unused 71.15 renew section trimmed
-import ProximityPrize.SubmissionLower.ContactComplete
+import ProximityPrize.SubmissionLower.ContactFactor
 
 set_option Elab.async false
 set_option linter.all false
@@ -345,14 +344,14 @@ theorem physical (s : ℕ) (hs : s ≤ 6) :
   rcases hx with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> rw [rank_one] <;> decide +kernel
 
 theorem ranks :
-    rank 1 91 33 = 103802 ∧ rank 1 122 33 = 199189 ∧
-    rank 1 117 32 = 177463 ∧ rank 1 118 32 = 180829 := by
+    rank 1 91 33 = 103802 ∧ rank 1 120 33 = 192049 ∧
+    rank 1 115 32 = 170830 ∧ rank 1 116 32 = 174130 := by
   simp only [rank_one]
   decide +kernel
 
 theorem counts {h x : ℕ} (hl : 968 ≤ h) (hu : h ≤ 1211) (hx : x ≤ 470000) :
     let k := (131071+h)
-    let U := (16225754+244*h)
+    let U := (16225754+240*h)
     let V := U+34-5*k
     volume k U 33 + 257516*k = 3689*(U+1) ∧
     volume k (V-x) 32 + 3375*x + 230164*k ≤ 3432*(V+1) := by
@@ -393,10 +392,10 @@ theorem reserve80 {h x E S a b : ℕ}
     (ha : a ≤ 11000) (hb : b ≤ 80) (hs : 50*S+71*E ≤ 50*(2*262144+3*(131071+h)+800)+71*x)
     (ht : S ≤ 6*262144) :
     let k := (131071+h)
-    let U := (16225754+244*h)
+    let U := (16225754+240*h)
     let V := U+34-5*k
     reserve h E (volume k U 33) (volume k (V-min x 470000) 32) S
-      1065353216 12123 a b 157 151 103802 101332 2376 199189 177463 3366 := by
+      1065353216 12123 a b 157 151 103802 101332 2376 192049 170830 3300 := by
   intro k U V
   have hG := counts hl hu (min_le_right x 470000)
   dsimp only at hG
@@ -415,10 +414,10 @@ theorem reserve100 {h x E S a b : ℕ}
     (ha : a ≤ 11000) (hb : b ≤ 100) (hs : 50*S+71*E ≤ 50*(2*262144+3*(131071+h)+800)+71*x)
     (ht : S ≤ 6*262144) :
     let k := (131071+h)
-    let U := (16225754+244*h)
+    let U := (16225754+240*h)
     let V := U+34-5*k
     reserve h E (volume k U 33) (volume k (V-min x 470000) 32) S
-      1065353216 16528 a b 157 151 103802 101332 2376 199189 177463 3366 := by
+      1065353216 16528 a b 157 151 103802 101332 2376 192049 170830 3300 := by
   intro k U V
   have hG := counts hl hu (min_le_right x 470000)
   dsimp only at hG
@@ -613,3 +612,86 @@ theorem Q6.pure (hl : 968 ≤ h) (hu : h ≤ 1211) (he : E ≤ 2*h)
 end Koala29.Contact
 
 set_option autoImplicit false
+set_option linter.all false
+set_option maxHeartbeats 1700000
+set_option maxRecDepth 15000
+set_option Elab.async false
+namespace Koala29.Contact.Q5
+open Finset
+theorem counts15 {h x : ℕ} (hl : 1024 ≤ h) (hu : h ≤ 1208) (hx : x ≤ 470000) :
+    let k := (131071+h)
+    let U := (16225754+240*h)
+    let V := U+34-5*k
+    volume k U 33 + 257516*k = 3689*(U+1) ∧
+    volume k (V-x) 32 + 3375*x + 230164*k ≤ 3432*(V+1) := by
+  intro k U V
+  have hk : 0 < k := by unfold k; omega
+  constructor
+  · have h1 : 124 ≤ U/k := (Nat.le_div_iff_mul_le hk).mpr (by unfold U k; omega)
+    have h2 : U/k < 125 := (Nat.div_lt_iff_lt_mul hk).mpr (by unfold U k; omega)
+    have h := volume_form k U 33
+    rw [show U/k=124 by omega,
+        show mass 33 124 = 257516 by decide +kernel,
+        show size 33 124 = 3689 by decide +kernel] at h
+    exact h
+  have h1 : 116 ≤ (V-x)/k := (Nat.le_div_iff_mul_le hk).mpr (by unfold V U k; omega)
+  have h2 : (V-x)/k < 120 := (Nat.div_lt_iff_lt_mul hk).mpr (by unfold V U k; omega)
+  have h := volume_form k (V-x) 32
+  have hh : (V-x)/k=116 ∨ (V-x)/k=117 ∨ (V-x)/k=118 ∨ (V-x)/k=119 := by omega
+  rcases hh with he|he|he|he
+  · rw [he,show mass 32 116 = 218482 by decide +kernel,
+        show size 32 116 = 3333 by decide +kernel] at h
+    unfold V U k at *
+    omega
+  · rw [he,show mass 32 117 = 222343 by decide +kernel,
+        show size 32 117 = 3366 by decide +kernel] at h
+    unfold V U k at *
+    omega
+  · rw [he,show mass 32 118 = 226237 by decide +kernel,
+        show size 32 118 = 3399 by decide +kernel] at h
+    unfold V U k at *
+    omega
+  · rw [he,show mass 32 119 = 230164 by decide +kernel,
+        show size 32 119 = 3432 by decide +kernel] at h
+    unfold V U k at *
+    omega
+
+theorem renew80 {h x E S a b : ℕ}
+    (hl : 1024 ≤ h) (hu : h ≤ 1208) (he : E ≤ 2*h)
+    (ha : a ≤ 11000) (hb : b ≤ 80) (hs : 50*S+71*E ≤ 50*(2*262144+3*(131071+h)+1018)+71*x)
+    (ht : S ≤ 6*262144) :
+    let k := (131071+h)
+    let U := (16225754+240*h)
+    let V := U+34-5*k
+    reserve h E (volume k U 33) (volume k (V-min x 470000) 32) S
+      1065353216 12123 a b 157 151 103802 101332 2376 192049 170830 3300 := by
+  intro k U V
+  have hG := counts15 hl hu (min_le_right x 470000)
+  dsimp only at hG
+  unfold reserve
+  unfold V U k
+  apply enlarge (r:=11000) (s:=80) _ ha hb
+  all_goals omega
+
+theorem renew100 {h x E S a b : ℕ}
+    (hl : 1024 ≤ h) (hu : h ≤ 1208) (he : E ≤ 2*h)
+    (ha : a ≤ 11000) (hb : b ≤ 100) (hs : 50*S+71*E ≤ 50*(2*262144+3*(131071+h)+1018)+71*x)
+    (ht : S ≤ 6*262144) :
+    let k := (131071+h)
+    let U := (16225754+240*h)
+    let V := U+34-5*k
+    reserve h E (volume k U 33) (volume k (V-min x 470000) 32) S
+      1065353216 16528 a b 157 151 103802 101332 2376 192049 170830 3300 := by
+  intro k U V
+  have hG := counts15 hl hu (min_le_right x 470000)
+  dsimp only at hG
+  unfold reserve
+  unfold V U k
+  apply enlarge (r:=11000) (s:=100) _ ha hb
+  all_goals omega
+
+
+theorem low_rate {h x E S : ℕ} (hu : h ≤ 1208) (he : E ≤ 2*h)
+    (hs : S+E ≤ 2*262144+3*(131071+h)+x) :
+    50*S+71*E ≤ 50*(2*262144+3*(131071+h)+1018)+71*x := by omega
+end Koala29.Contact.Q5

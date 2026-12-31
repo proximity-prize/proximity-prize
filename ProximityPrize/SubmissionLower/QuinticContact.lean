@@ -1,8 +1,68 @@
--- Ported from Harry0597 (65f503b22) and adapted for espitau 71.16 (uses Q5.graph_reserve_80)
-import ProximityPrize.SubmissionLower.ContactOrders
+import ProximityPrize.SubmissionLower.ContactLift
+import ProximityPrize.SubmissionLower.QuinticSupply
 import ProximityPrize.SubmissionLower.ContactFactor
-import ProximityPrize.SubmissionLower.SitePole
 import ProximityPrize.SubmissionLower.WideSupply
+
+section PackSitePole
+set_option autoImplicit false
+set_option linter.all false
+set_option Elab.async false
+set_option maxHeartbeats 1700000
+set_option maxRecDepth 15000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo.Radial.Interp
+open Atlas71 Atlas71.Multi Finset Koala29.Contact
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open K1_14 (L liftPoly)
+open K1_14_1 (PoleData nodeL MarkResidues)
+open scoped Classical
+variable {h : ℕ} {r : K1.I → K} {g : Decoders} {t : Finset K} {w : K}
+
+def poleSide (D : PoleData h) (hh : h < K1.p) (i : Fin 2) :
+    Side L (RootsOf (D.block i)) h :=
+  Side.fromRoots (D.block i) (D.constant i) (D.slope i) (D.offset i)
+    (IsAlgClosed.splits _) (D.degree i) (D.determinant i)
+    (fun n hn he hz => (not_le_of_gt (he.trans_lt hh))
+      (Nat.le_of_dvd hn ((CharP.cast_eq_zero_iff L K1.p n).mp hz)))
+
+def poleSites (D : PoleData h) (hh : h < K1.p)
+    (hn : ∀ j i, (D.block j).eval (nodeL i) ≠ 0) (r : K1.I → K) :
+    Sites L K1.I (RootsOf (D.block 0)) (RootsOf (D.block 1)) h :=
+  Sites.fromSides nodeL (fun i => algebraMap K L (r i)) (poleSide D hh 0) (poleSide D hh 1)
+    (Fintype.card_fin _) ((algebraMap K L).injective.comp K1.node.injective)
+    Subtype.val_injective Subtype.val_injective D.coprime (hn 0) (hn 1)
+
+theorem poleSites_marked (D : PoleData h) (hh : h < K1.p)
+    (hn : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
+    {T : ℕ} {z : K} (hr : MarkResidues D (z-w) (g z))
+    (hc : T ≤ (marks r (g z)).card) :
+    (poleSites D hh hn r).marked T (centered w z) ((centered w z)^2130706433) (liftPoly (g z)) := by
+  refine ⟨⟨marks r (g z),hc,?_⟩,hr 0,hr 1⟩
+  intro i hi
+  change (liftPoly (g z)).eval (nodeL i) = algebraMap K L (r i)
+  have h := (Finset.mem_filter.mp hi).2
+  dsimp only [liftPoly,nodeL]
+  rw [Polynomial.eval_map_apply,h]
+
+theorem sites_available {B V : Polynomial K} {F : Decoders} {a T : ℕ}
+    (ch : Chord r g t B V F a w) (agree : ∀ z ∈ t, T ≤ (marks r (g z)).card)
+    (hh : h < K1.p) (lo : h ≤ B.natDegree) (hi : B.natDegree ≤ a+h) :
+    ∃ (D : PoleData h) (hn : ∀ j i, (D.block j).eval (nodeL i) ≠ 0),
+      (∀ z ∈ t, (liftPoly (g z)).natDegree ≤ 131071+h) ∧
+      ∀ z ∈ t, (poleSites D hh hn r).marked T (centered w z) ((centered w z)^2130706433)
+        (liftPoly (g z)) := by
+  obtain ⟨D,_,hn,hr,_⟩ := Atlas71.Lift.Mixed7112.lift_charts ch lo
+  refine ⟨D,hn,?_,fun z hz => poleSites_marked D hh hn (hr z hz) (agree z hz)⟩
+  intro z hz
+  rw [liftPoly,Polynomial.natDegree_map]
+  have := ch.degree z hz
+  omega
+end Iris71.Geo.Radial.Interp
+end
+end PackSitePole
+
+section PackQuinticContact
 set_option autoImplicit false
 set_option Elab.async false
 set_option linter.all false
@@ -154,12 +214,12 @@ open scoped Classical
 variable {P : Ideal R} {F : R} {H : Raw} {g : Decoders} {s : K} {Γ U₀ : Finset K}
 variable {d h : ℕ} {r : I → K} {B₀ V : Polynomial K} {f : Decoders} {a : ℕ}
 
-theorem small_price (hor : ¬ Orthogonal F H) (cutoff : 1033 ≤ h) (hu : h ≤ 1165)
+theorem small_price (hor : ¬ Orthogonal F H) (cutoff : 1024 ≤ h) (hu : h ≤ 1208)
     (hx : planeX F = 5) (hy : planeY F = 1)
     (ha' : planeA F ≤ 11000) (hb' : planeB F ≤ 80) (on₀ : On g s P Γ)
     (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s)
-    (agree : ∀ z ∈ U₀, 178315 ≤ (marks r (g z)).card)
-    (he : a+h = B₀.natDegree)
+    (agree : ∀ z ∈ U₀, 178305 ≤ (marks r (g z)).card)
+    (he : (a+1024 ≤ B₀.natDegree ∧ 1024 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h)
     (law : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P) :
     Γ.card < 730*100000000000000 := by
   obtain ⟨c,hc,hprop⟩ := graph.lift.proportional graph.proportional
@@ -167,25 +227,130 @@ theorem small_price (hor : ¬ Orthogonal F H) (cutoff : 1033 ≤ h) (hu : h ≤ 
     Interp.descend (H:=H) law hy on₀ hc hprop
   have hsmall := factors_of_narrow hor law graph hx hy includePoly_injective hprime hz hw htr
   rw [hx] at hq
-  have hm : h < K1.p := hu.trans_lt (show 1165 < K1.p by decide)
-  have agree0 : ∀ z ∈ U₀, 178305 ≤ (marks r (g z)).card :=
-    fun z hz => (show 178305 ≤ 178315 by decide).trans (agree z hz)
-  obtain ⟨D,hn,hg,hh⟩ := sites_available (h:=h) ch agree0 hm (by omega) he.ge
+  let m := B₀.natDegree - a
+  have hl : 1024 ≤ m := by unfold m; omega
+  have hu' : m ≤ 1208 := by unfold m; omega
+  have heq : a + m = B₀.natDegree := by unfold m; omega
+  have hm : m < K1.p := hu'.trans_lt (show 1208 < K1.p by decide)
+  obtain ⟨D,hn,hg,hh⟩ := sites_available (h:=m) ch agree hm (by omega) heq.ge
   let z := poleSites D hm hn r
-  let k := 131071 + h
+  let k := 131071 + m
   have hf := altitude_floor hz hq k (by unfold k; omega)
   let x := altitude k f₀ - (5*k-1)
-  have hX : altitude (131071+h) f₀ = 5*(131071+h)-1+x := (Nat.add_sub_of_le hf).symm
+  have hX : altitude (131071+m) f₀ = 5*(131071+m)-1+x := (Nat.add_sub_of_le hf).symm
   letI : NeZero (2:K1_14.L) := ⟨by
     intro h2
     have h2' := (CharP.cast_eq_zero_iff K1_14.L K1.p 2).mp (by simpa using h2)
     exact (show ¬ K1.p ∣ 2 by decide) h2'⟩
-  have order := z.quintic (by omega) (by omega) hprime hz hq hX hsmall
-  have bound := Q5.graph_reserve_80 z (by omega) (by omega) hprime hz hq (h₃.trans_le ha') (h₄.trans_le hb')
+  have order := z.quintic (by omega) hu' hprime hz hq hX hsmall
+  have bound := Q5.graph_renew_80 z hl hu' hprime hz hq (h₃.trans_le ha') (h₄.trans_le hb')
     hX.ge order includePoly includePoly_injective Γ (fun t => K1_14.liftPoly (g t))
     (centered s) (fun t ht => hg t (hs ht)) hon (fun t ht => hh t (hs ht))
-    (quote_from_chord ch agree he cutoff hu hs) (weight_nn72 h) (cap_weight hu)
+    (quote_from_chord ch agree heq (by omega) hu' hs) (weight_nn72 m) (cap_weight hu')
   exact lt_of_le_of_lt (Nat.le_add_right _ _) bound
 
 end Iris71.Geo.Radial.Quintic.Wide.Catalog
 end
+
+section
+set_option autoImplicit false
+set_option Elab.async false
+set_option linter.all false
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 15000
+noncomputable section
+namespace Koala29.Contact
+open Finset MvPolynomial
+open scoped Classical
+variable {K I J R E τ : Type} [Field K] [Infinite K] [Field E] [Fintype I] [Fintype J] [Fintype R]
+variable {F : Global K} {h x : ℕ}
+
+namespace Q5
+
+theorem bill1 {a b : ℕ} (ha : a ≤ 11000) (hb : b ≤ 2) :
+    1065353215+33*a < 2130706433 ∧
+    2305*(1065353215+33*a+2130706433*(12122+33*b))+256+2130706433*2900*b <
+      600*100000000000000 := by omega
+
+theorem graph_renew_1 (z : Sites K I J R h)
+    (hl : 1024 ≤ h) (hu : h ≤ 1208) (hF : Prime F)
+    (hz : degreeOf 2 F=1) (hq : F.support.sup jet=5)
+    (ha : degreeOf 3 F ≤ 11000) (hb : degreeOf 4 F ≤ 2)
+    (hx : 5*(131071+h)-1+x ≤ altitude (131071+h) F)
+    (hs : ∀ r : I → ℕ, z.atOrder F 6 r → 50*(∑ i, r i)+71*z.faults F ≤ 50*(2*262144+3*(131071+h)+1018)+71*x)
+    (φ : Polynomial K →+* E) (hφ : Function.Injective φ)
+    (Δ : Finset τ) (g : τ → Polynomial K) (s : τ → K)
+    (hg : ∀ t ∈ Δ, (g t).natDegree ≤ (131071+h))
+    (hon : ∀ t ∈ Δ, sample (g t) (s t) (s t ^ 2130706433) F = 0)
+    (hits : ∀ t ∈ Δ, z.marked 178305 (s t) (s t ^ 2130706433) (g t))
+    {w : ℚ} (hquote : Quote Δ (fun t => ![φ (Polynomial.C (s t)),φ (g t)]) w)
+    (hw : 0 ≤ w) (hmax : w * 256 ≤ 1/50) :
+    Δ.card + 2130706433*2900*degreeOf 4 F < 600*100000000000000 := by
+  have hh := floorrenew (by omega) hu
+  have u := Window.of_prime (q:=4) (A:=1065353216) (B:=12123)
+    (k:=(131071+h)) (U:=(16225754+240*h)) (m:=33) hF hz hq (by omega) (by omega) (by omega)
+  have hcost := costrenew_80 z u (by omega) hu ha (hb.trans (by decide)) hx (hs _ (z.hasOrder u))
+  obtain ⟨hwide,hfee⟩ := bill1 ha hb
+  have hh' : (16225754+240*h)/(131071+h)+33*4=256 := by omega
+  have hc := z.price_graph (q:=4) u hF hz hq hcost (by omega) (by decide)
+    (by decide) (by decide) hwide φ hφ Δ g s hg hon hits (by omega)
+    hquote hw (by rw [hh'];norm_num;exact hmax)
+  rw [hh'] at hc
+  omega
+
+end Q5
+end Koala29.Contact
+end
+
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic.Wide.Catalog
+open Gauss MvPolynomial Koala73.Geometry Atlas71.Multi Atlas71.Physical Module Finset Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Atlas71.Lift Atlas71.Physical.Mixed
+open Iris71.Geo.Radial.Interp Koala29.Contact
+open scoped Classical
+variable {P : Ideal R} {F : R} {H : Raw} {g : Decoders} {s : K} {Γ U₀ : Finset K}
+variable {d h : ℕ} {r : I → K} {B₀ V : Polynomial K} {f : Decoders} {a : ℕ}
+
+theorem unit_price (hor : ¬ Orthogonal F H) (cutoff : 1024 ≤ h) (hu : h ≤ 1208)
+    (hx : planeX F = 5) (hy : planeY F = 1)
+    (ha' : planeA F ≤ 11000) (hb' : planeB F ≤ 2) (on₀ : On g s P Γ)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s)
+    (agree : ∀ z ∈ U₀, 178305 ≤ (marks r (g z)).card)
+    (he : (a+1024 ≤ B₀.natDegree ∧ 1024 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h)
+    (law : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P) :
+    Γ.card < 600*100000000000000 := by
+  obtain ⟨c,hc,hprop⟩ := graph.lift.proportional graph.proportional
+  obtain ⟨f₀,hprime,⟨w,hw,htr⟩,hz,h₃,h₄,hq,hon⟩ :=
+    Interp.descend (H:=H) law hy on₀ hc hprop
+  have hsmall := factors_of_narrow hor law graph hx hy includePoly_injective hprime hz hw htr
+  rw [hx] at hq
+  let m := B₀.natDegree - a
+  have hl : 1024 ≤ m := by unfold m; omega
+  have hu' : m ≤ 1208 := by unfold m; omega
+  have heq : a + m = B₀.natDegree := by unfold m; omega
+  have hm : m < K1.p := hu'.trans_lt (show 1208 < K1.p by decide)
+  obtain ⟨D,hn,hg,hh⟩ := sites_available (h:=m) ch agree hm (by omega) heq.ge
+  let z := poleSites D hm hn r
+  let k := 131071 + m
+  have hf := altitude_floor hz hq k (by unfold k; omega)
+  let x := altitude k f₀ - (5*k-1)
+  have hX : altitude (131071+m) f₀ = 5*(131071+m)-1+x := (Nat.add_sub_of_le hf).symm
+  letI : NeZero (2:K1_14.L) := ⟨by
+    intro h2
+    have h2' := (CharP.cast_eq_zero_iff K1_14.L K1.p 2).mp (by simpa using h2)
+    exact (show ¬ K1.p ∣ 2 by decide) h2'⟩
+  have order := z.quintic (by omega) hu' hprime hz hq hX hsmall
+  have bound := Q5.graph_renew_1 z (by omega) hu' hprime hz hq (h₃.trans_le ha') (h₄.trans_le hb')
+    hX.ge order includePoly includePoly_injective Γ (fun t => K1_14.liftPoly (g t))
+    (centered s) (fun t ht => hg t (hs ht)) hon (fun t ht => hh t (hs ht))
+    (quote_from_chord ch agree heq (by omega) hu' hs) (weight_nn72 m) (cap_weight hu')
+  exact lt_of_le_of_lt (Nat.le_add_right _ _) bound
+
+end Iris71.Geo.Radial.Quintic.Wide.Catalog
+end
+end
+end PackQuinticContact

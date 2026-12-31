@@ -1,7 +1,7 @@
--- Ported from Harry0597 (65f503b22)
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.RingTheory.Polynomial.SmallDegreeVieta
 import Mathlib.Tactic
+
 set_option autoImplicit false
 set_option linter.all false
 set_option Elab.async false

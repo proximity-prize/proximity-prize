@@ -1,6 +1,5 @@
--- Ported from Harry0597 (65f503b22)
 import ProximityPrize.SubmissionLower.ContactSites
-import ProximityPrize.SubmissionLower.ContactRational
+import ProximityPrize.SubmissionLower.ContactFactor
 set_option autoImplicit false
 set_option linter.all false
 set_option Elab.async false

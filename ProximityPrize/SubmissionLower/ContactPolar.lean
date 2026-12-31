@@ -1,5 +1,4 @@
--- Ported from Harry0597 (65f503b22)
-import ProximityPrize.SubmissionLower.ContactComplete
+import ProximityPrize.SubmissionLower.ContactFactor
 import Mathlib.Algebra.MvPolynomial.Funext
 set_option autoImplicit false
 set_option linter.all false

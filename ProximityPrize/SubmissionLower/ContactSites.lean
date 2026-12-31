@@ -1,7 +1,6 @@
--- Ported from Harry0597 (65f503b22); unused 71.15 renew theorems trimmed (uses Q5.graph_reserve_80)
 import ProximityPrize.SubmissionLower.ContactArith
 import ProximityPrize.SubmissionLower.ContactPolar
-import ProximityPrize.SubmissionLower.ContactPrimitive
+import ProximityPrize.SubmissionLower.ContactFactor
 set_option autoImplicit false
 set_option linter.all false
 set_option Elab.async false
@@ -591,25 +590,25 @@ def Sites.affordable (z : Sites K I J R h)
     volume k (U-Y+m) (m-1)*(A-a)*(B-b) + ∑ i, f (z.nodes u M j i) < volume k U m*A*B
 
 namespace Q5
-theorem floorreserve {h : ℕ} (hl : 968 ≤ h) (hu : h ≤ 1211) : (16225754+244*h)/(131071+h)=124 := by
+theorem floorreserve {h : ℕ} (hl : 968 ≤ h) (hu : h ≤ 1211) : (16225754+240*h)/(131071+h)=124 := by
   have hk : 0 < (131071+h) := by omega
-  have h1 : 124 ≤ (16225754+244*h)/(131071+h) := (Nat.le_div_iff_mul_le hk).mpr (by omega)
-  have h2 : (16225754+244*h)/(131071+h) < 125 := (Nat.div_lt_iff_lt_mul hk).mpr (by omega)
+  have h1 : 124 ≤ (16225754+240*h)/(131071+h) := (Nat.le_div_iff_mul_le hk).mpr (by omega)
+  have h2 : (16225754+240*h)/(131071+h) < 125 := (Nat.div_lt_iff_lt_mul hk).mpr (by omega)
   omega
 
 theorem costreserve_80 (z : Sites K I J R h)
-    (u : Window F 5 6 (131071+h) (16225754+244*h) 33 1065353216 12123 a b)
+    (u : Window F 5 6 (131071+h) (16225754+240*h) 33 1065353216 12123 a b)
     (hl : 968 ≤ h) (hu : h ≤ 1211) (ha : a ≤ 11000) (hb : b ≤ 80)
     (hx : 5*(131071+h)-1+x ≤ Y)
     (hs : 50*z.contact u+71*z.faults F ≤ 50*(2*262144+3*(131071+h)+800)+71*x) :
-    z.affordable u 91 122 Y := by
+    z.affordable u 91 120 Y := by
   intro f hf
   obtain ⟨hr,hp,hv,hc⟩ := ranks
-  have hU : (16225754+244*h)/(131071+h)+33=157 := by rw [floorreserve hl hu]
+  have hU : (16225754+240*h)/(131071+h)+33=157 := by rw [floorreserve hl hu]
   have hC := reserve80 hl hu (z.faults_le F) ha hb hs (z.contact_le u)
   dsimp only at hC
   have hz := z.total_price u f hf (by omega) hU (by decide : 157=6+151)
-    (M:=91) (j:=122) (c:=3366) (by decide) (by decide) hr hp hv hc physical hC
+    (M:=91) (j:=120) (c:=3300) (by decide) (by decide) hr hp hv hc physical hC
   refine lt_of_le_of_lt ?_ hz
   apply Nat.add_le_add_right
   apply Nat.mul_le_mul_right
@@ -617,18 +616,63 @@ theorem costreserve_80 (z : Sites K I J R h)
   exact volume_mono _ _ (by omega)
 
 theorem costreserve_100 (z : Sites K I J R h)
-    (u : Window F 5 6 (131071+h) (16225754+244*h) 33 1065353216 16528 a b)
+    (u : Window F 5 6 (131071+h) (16225754+240*h) 33 1065353216 16528 a b)
     (hl : 968 ≤ h) (hu : h ≤ 1211) (ha : a ≤ 11000) (hb : b ≤ 100)
     (hx : 5*(131071+h)-1+x ≤ Y)
     (hs : 50*z.contact u+71*z.faults F ≤ 50*(2*262144+3*(131071+h)+800)+71*x) :
-    z.affordable u 91 122 Y := by
+    z.affordable u 91 120 Y := by
   intro f hf
   obtain ⟨hr,hp,hv,hc⟩ := ranks
-  have hU : (16225754+244*h)/(131071+h)+33=157 := by rw [floorreserve hl hu]
+  have hU : (16225754+240*h)/(131071+h)+33=157 := by rw [floorreserve hl hu]
   have hC := reserve100 hl hu (z.faults_le F) ha hb hs (z.contact_le u)
   dsimp only at hC
   have hz := z.total_price u f hf (by omega) hU (by decide : 157=6+151)
-    (M:=91) (j:=122) (c:=3366) (by decide) (by decide) hr hp hv hc physical hC
+    (M:=91) (j:=120) (c:=3300) (by decide) (by decide) hr hp hv hc physical hC
+  refine lt_of_le_of_lt ?_ hz
+  apply Nat.add_le_add_right
+  apply Nat.mul_le_mul_right
+  apply Nat.mul_le_mul_right
+  exact volume_mono _ _ (by omega)
+end Q5
+namespace Q5
+theorem floorrenew {h : ℕ} (hl : 1024 ≤ h) (hu : h ≤ 1208) : (16225754+240*h)/(131071+h)=124 := by
+  have hk : 0 < (131071+h) := by omega
+  have h1 : 124 ≤ (16225754+240*h)/(131071+h) := (Nat.le_div_iff_mul_le hk).mpr (by omega)
+  have h2 : (16225754+240*h)/(131071+h) < 125 := (Nat.div_lt_iff_lt_mul hk).mpr (by omega)
+  omega
+
+theorem costrenew_80 (z : Sites K I J R h)
+    (u : Window F 5 6 (131071+h) (16225754+240*h) 33 1065353216 12123 a b)
+    (hl : 1024 ≤ h) (hu : h ≤ 1208) (ha : a ≤ 11000) (hb : b ≤ 80)
+    (hx : 5*(131071+h)-1+x ≤ Y)
+    (hs : 50*z.contact u+71*z.faults F ≤ 50*(2*262144+3*(131071+h)+1018)+71*x) :
+    z.affordable u 91 120 Y := by
+  intro f hf
+  obtain ⟨hr,hp,hv,hc⟩ := ranks
+  have hU : (16225754+240*h)/(131071+h)+33=157 := by rw [floorrenew hl hu]
+  have hC := renew80 hl hu (z.faults_le F) ha hb hs (z.contact_le u)
+  dsimp only at hC
+  have hz := z.total_price u f hf (by omega) hU (by decide : 157=6+151)
+    (M:=91) (j:=120) (c:=3300) (by decide) (by decide) hr hp hv hc physical hC
+  refine lt_of_le_of_lt ?_ hz
+  apply Nat.add_le_add_right
+  apply Nat.mul_le_mul_right
+  apply Nat.mul_le_mul_right
+  exact volume_mono _ _ (by omega)
+
+theorem costrenew_100 (z : Sites K I J R h)
+    (u : Window F 5 6 (131071+h) (16225754+240*h) 33 1065353216 16528 a b)
+    (hl : 1024 ≤ h) (hu : h ≤ 1208) (ha : a ≤ 11000) (hb : b ≤ 100)
+    (hx : 5*(131071+h)-1+x ≤ Y)
+    (hs : 50*z.contact u+71*z.faults F ≤ 50*(2*262144+3*(131071+h)+1018)+71*x) :
+    z.affordable u 91 120 Y := by
+  intro f hf
+  obtain ⟨hr,hp,hv,hc⟩ := ranks
+  have hU : (16225754+240*h)/(131071+h)+33=157 := by rw [floorrenew hl hu]
+  have hC := renew100 hl hu (z.faults_le F) ha hb hs (z.contact_le u)
+  dsimp only at hC
+  have hz := z.total_price u f hf (by omega) hU (by decide : 157=6+151)
+    (M:=91) (j:=120) (c:=3300) (by decide) (by decide) hr hp hv hc physical hC
   refine lt_of_le_of_lt ?_ hz
   apply Nat.add_le_add_right
   apply Nat.mul_le_mul_right
@@ -742,10 +786,10 @@ theorem graph_reserve_80 (z : Sites K I J R h)
     Δ.card + 2130706433*2900*degreeOf 4 F < 730*100000000000000 := by
   have hh := floorreserve hl hu
   have u := Window.of_prime (q:=4) (A:=1065353216) (B:=12123)
-    (k:=(131071+h)) (U:=(16225754+244*h)) (m:=33) hF hz hq (by omega) (by omega) (by omega)
+    (k:=(131071+h)) (U:=(16225754+240*h)) (m:=33) hF hz hq (by omega) (by omega) (by omega)
   have hcost := costreserve_80 z u hl hu ha hb hx (hs _ (z.hasOrder u))
   obtain ⟨hwide,hfee⟩ := bill80 ha hb
-  have hh' : (16225754+244*h)/(131071+h)+33*4=256 := by omega
+  have hh' : (16225754+240*h)/(131071+h)+33*4=256 := by omega
   have hc := z.price_graph (q:=4) u hF hz hq hcost (by omega) (by decide)
     (by decide) (by decide) hwide φ hφ Δ g s hg hon hits (by omega)
     hquote hw (by rw [hh'];norm_num;exact hmax)
@@ -768,10 +812,10 @@ theorem graph_reserve_100 (z : Sites K I J R h)
     Δ.card + 2130706433*2900*degreeOf 4 F < 980*100000000000000 := by
   have hh := floorreserve hl hu
   have u := Window.of_prime (q:=4) (A:=1065353216) (B:=16528)
-    (k:=(131071+h)) (U:=(16225754+244*h)) (m:=33) hF hz hq (by omega) (by omega) (by omega)
+    (k:=(131071+h)) (U:=(16225754+240*h)) (m:=33) hF hz hq (by omega) (by omega) (by omega)
   have hcost := costreserve_100 z u hl hu ha hb hx (hs _ (z.hasOrder u))
   obtain ⟨hwide,hfee⟩ := bill100 ha hb
-  have hh' : (16225754+244*h)/(131071+h)+33*4=256 := by omega
+  have hh' : (16225754+240*h)/(131071+h)+33*4=256 := by omega
   have hc := z.price_graph (q:=4) u hF hz hq hcost (by omega) (by decide)
     (by decide) (by decide) hwide φ hφ Δ g s hg hon hits (by omega)
     hquote hw (by rw [hh'];norm_num;exact hmax)
@@ -779,6 +823,60 @@ theorem graph_reserve_100 (z : Sites K I J R h)
   omega
 end Q5
 
+namespace Q5
+
+theorem graph_renew_80 (z : Sites K I J R h)
+    (hl : 1024 ≤ h) (hu : h ≤ 1208) (hF : Prime F)
+    (hz : degreeOf 2 F=1) (hq : F.support.sup jet=5)
+    (ha : degreeOf 3 F ≤ 11000) (hb : degreeOf 4 F ≤ 80)
+    (hx : 5*(131071+h)-1+x ≤ altitude (131071+h) F)
+    (hs : ∀ r : I → ℕ, z.atOrder F 6 r → 50*(∑ i, r i)+71*z.faults F ≤ 50*(2*262144+3*(131071+h)+1018)+71*x)
+    (φ : Polynomial K →+* E) (hφ : Function.Injective φ)
+    (Δ : Finset τ) (g : τ → Polynomial K) (s : τ → K)
+    (hg : ∀ t ∈ Δ, (g t).natDegree ≤ (131071+h))
+    (hon : ∀ t ∈ Δ, sample (g t) (s t) (s t ^ 2130706433) F = 0)
+    (hits : ∀ t ∈ Δ, z.marked 178305 (s t) (s t ^ 2130706433) (g t))
+    {w : ℚ} (hquote : Quote Δ (fun t => ![φ (Polynomial.C (s t)),φ (g t)]) w)
+    (hw : 0 ≤ w) (hmax : w * 256 ≤ 1/50) :
+    Δ.card + 2130706433*2900*degreeOf 4 F < 730*100000000000000 := by
+  have hh := floorrenew hl hu
+  have u := Window.of_prime (q:=4) (A:=1065353216) (B:=12123)
+    (k:=(131071+h)) (U:=(16225754+240*h)) (m:=33) hF hz hq (by omega) (by omega) (by omega)
+  have hcost := costrenew_80 z u hl hu ha hb hx (hs _ (z.hasOrder u))
+  obtain ⟨hwide,hfee⟩ := bill80 ha hb
+  have hh' : (16225754+240*h)/(131071+h)+33*4=256 := by omega
+  have hc := z.price_graph (q:=4) u hF hz hq hcost (by omega) (by decide)
+    (by decide) (by decide) hwide φ hφ Δ g s hg hon hits (by omega)
+    hquote hw (by rw [hh'];norm_num;exact hmax)
+  rw [hh'] at hc
+  omega
+
+theorem graph_renew_100 (z : Sites K I J R h)
+    (hl : 1024 ≤ h) (hu : h ≤ 1208) (hF : Prime F)
+    (hz : degreeOf 2 F=1) (hq : F.support.sup jet=5)
+    (ha : degreeOf 3 F ≤ 11000) (hb : degreeOf 4 F ≤ 100)
+    (hx : 5*(131071+h)-1+x ≤ altitude (131071+h) F)
+    (hs : ∀ r : I → ℕ, z.atOrder F 6 r → 50*(∑ i, r i)+71*z.faults F ≤ 50*(2*262144+3*(131071+h)+1018)+71*x)
+    (φ : Polynomial K →+* E) (hφ : Function.Injective φ)
+    (Δ : Finset τ) (g : τ → Polynomial K) (s : τ → K)
+    (hg : ∀ t ∈ Δ, (g t).natDegree ≤ (131071+h))
+    (hon : ∀ t ∈ Δ, sample (g t) (s t) (s t ^ 2130706433) F = 0)
+    (hits : ∀ t ∈ Δ, z.marked 178305 (s t) (s t ^ 2130706433) (g t))
+    {w : ℚ} (hquote : Quote Δ (fun t => ![φ (Polynomial.C (s t)),φ (g t)]) w)
+    (hw : 0 ≤ w) (hmax : w * 256 ≤ 1/50) :
+    Δ.card + 2130706433*2900*degreeOf 4 F < 980*100000000000000 := by
+  have hh := floorrenew hl hu
+  have u := Window.of_prime (q:=4) (A:=1065353216) (B:=16528)
+    (k:=(131071+h)) (U:=(16225754+240*h)) (m:=33) hF hz hq (by omega) (by omega) (by omega)
+  have hcost := costrenew_100 z u hl hu ha hb hx (hs _ (z.hasOrder u))
+  obtain ⟨hwide,hfee⟩ := bill100 ha hb
+  have hh' : (16225754+240*h)/(131071+h)+33*4=256 := by omega
+  have hc := z.price_graph (q:=4) u hF hz hq hcost (by omega) (by decide)
+    (by decide) (by decide) hwide φ hφ Δ g s hg hon hits (by omega)
+    hquote hw (by rw [hh'];norm_num;exact hmax)
+  rw [hh'] at hc
+  omega
+end Q5
 
 namespace Q6
 

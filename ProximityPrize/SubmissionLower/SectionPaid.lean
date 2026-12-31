@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.LegacyPart181
+import ProximityPrize.SubmissionLower.Sky029
 set_option autoImplicit false
 set_option linter.all false
 set_option Elab.async false

@@ -1,7 +1,8 @@
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import ProximityPrize.SubmissionLower.FS16FastScalar37
-import ProximityPrize.SubmissionLower.Query7108
+import ProximityPrize.SubmissionLower.FastScalar37
+import ProximityPrize.SubmissionLower.Upper7101
 set_option Elab.async false
+set_option linter.all false
 
 /- Scalar7101 -/
 set_option linter.all false
@@ -17,12 +18,12 @@ set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 20000
-open FS16Aster71
+open Aster71
 
 section
 
 noncomputable section
-namespace FS16Scalar7109.Biv
+namespace Scalar7109.Biv
 open Finset
 open scoped Classical
 variable {a b c d e f g h i j l m n p q r s t u v w : ℕ}
@@ -84,14 +85,14 @@ theorem BelowLine.strict (h : BelowLine p q a b c) (k : OnLine p q i j l)
   unfold BelowLine at h
   omega
 
-end FS16Scalar7109.Biv
+end Scalar7109.Biv
 end
 end
 
 section
 
 noncomputable section
-namespace FS16Scalar7109.Biv
+namespace Scalar7109.Biv
 open Finset
 open scoped Classical
 variable {a b c d e f g h i j l m n p q r s t u v w : ℕ}
@@ -108,13 +109,13 @@ theorem OnLine.columns (h : OnLine p q i j l) (a w d : ℕ) :
   exact sum_le_sum fun x _ => h.cut (OnLine.fixed p q (d*x.degree))
 
 def allowed (d L m e : ℕ) :=
-  d≤178315 ∧ e*(L+178315-d)+L≤m*178315
+  d≤178305 ∧ e*(L+178305-d)+L≤m*178305
 
 theorem allowed.mono (h : allowed d L m e) (hi : i≤L) : allowed d i m e := by
   exact ⟨h.1,(Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
     (Nat.add_le_add_right hi _) _)) hi).trans h.2⟩
 
-theorem allowed.fee (h : allowed d L m e) : e*(L+178315-d)≤m*178315 :=
+theorem allowed.fee (h : allowed d L m e) : e*(L+178305-d)≤m*178305 :=
   (Nat.le_add_right _ _).trans h.2
 
 theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
@@ -125,7 +126,7 @@ theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
 theorem OnLine.limits (h : OnLine p q i j l) (g : OnLine p q a b c)
     (hi : allowed a i m e) (hj : allowed b j m e) (hl : allowed c l m e) :
     OnLine p q (Contact.limitAt a i m e) (Contact.limitAt b j m e) (Contact.limitAt c l m e) := by
-  have he := (h.add (OnLine.fixed p q 178315)).sub g (hi.1.trans (Nat.le_add_left _ _))
+  have he := (h.add (OnLine.fixed p q 178305)).sub g (hi.1.trans (Nat.le_add_left _ _))
     (hj.1.trans (Nat.le_add_left _ _)) (hl.1.trans (Nat.le_add_left _ _))
   exact (OnLine.fixed p q _).sub (he.scale e) hi.fee hj.fee hl.fee
 
@@ -149,14 +150,14 @@ theorem interpolate {δ : ℕ} (h₁ : relaxed d i b u a w m e δ)
     (he.columns (a-b) (w-u) d)).add (OnLine.fixed p q (d*degBox a w)).below)
   exact relaxed.sound (hr.strict (hx.right _) hp h₁ h₂)
 
-end FS16Scalar7109.Biv
+end Scalar7109.Biv
 end
 end
 
 section
 
 noncomputable section
-namespace FS16Scalar7109.Biv
+namespace Scalar7109.Biv
 open Finset
 open scoped Classical
 variable {a b c d e f g h i j l m n p q r s t u v w : ℕ}
@@ -191,7 +192,7 @@ def Step.passes (d b u n i : ℕ) (x : Step) :=
   let e := x.step
   let j := x.high
   let δ := x.toll
-  decide (d≤178315 ∧ e*(j+178315-d)+j ≤ m*178315 ∧ Tests.Below b u (a+b) (w+u) n) &&
+  decide (d≤178305 ∧ e*(j+178305-d)+j ≤ m*178305 ∧ Tests.Below b u (a+b) (w+u) n) &&
     endTest d i b u a w m e δ && endTest d j b u a w m e δ && meterTest b u a w m e δ
 
 def usable (d b u n L : ℕ) :=
@@ -205,11 +206,11 @@ theorem Step.sound {x : Step} (h : x.passes d b u n i=true) (hi : i≤L) (hl : L
   exact ⟨_,_,_,_,_,meter_sound hm,interpolate (end_sound h₁) (end_sound h₂) ⟨hd,he⟩ hi hl,hb⟩
 
 def schedule (d b u n : ℕ) : ℕ → List Step → Bool
-  | i,[] => decide ((b+u)*178315 < i)
+  | i,[] => decide ((b+u)*178305 < i)
   | i,x::xs => x.passes d b u n i && schedule d b u n (x.high+1) xs
 
 theorem schedule_sound {xs : List Step} (h : schedule d b u n i xs=true)
-    (hi : i≤L) (hl : L≤(b+u)*178315) : usable d b u n L := by
+    (hi : i≤L) (hl : L≤(b+u)*178305) : usable d b u n L := by
   induction xs generalizing i with
   | nil =>
     rw [schedule,decide_eq_true_eq] at h
@@ -228,14 +229,14 @@ theorem grid_sound {xs : List Step} (h : gridTest d b u n xs=true) :
   rw [gridTest,Bool.and_eq_true] at h
   exact ⟨of_decide_eq_true h.1,fun _ hi hl => schedule_sound h.2 hi hl⟩
 
-end FS16Scalar7109.Biv
+end Scalar7109.Biv
 end
 end
 
-namespace FS16Scalar7109.Biv
+namespace Scalar7109.Biv
 set_option maxHeartbeats 48000000 in
 set_option maxRecDepth 24000 in
-theorem terminal11 {j : ℕ} (hi : 1490001 ≤ j) (hl : j ≤ 2674725) :
+theorem terminal11 {j : ℕ} (hi : 1490001 ≤ j) (hl : j ≤ 2674575) :
     usable 131071 11 4 7000000000000000 j :=
   schedule_sound (xs:=[
     ⟨9462,4438,9153,247,1545000,181219739220949⟩,
@@ -443,12 +444,12 @@ theorem terminal13 : Contact.GridCertificate 131071 13 4 7000000000000000 :=
     ⟨6163,3891,6552,156,2303922,79150094052177⟩,
     ⟨5898,4149,6604,143,2843922,97998386895989⟩,
     ⟨4326,3187,4776,92,3031508,33358685621998⟩]) (by decide +kernel)
-end FS16Scalar7109.Biv
+end Scalar7109.Biv
 
 section
 noncomputable section
-namespace FS16Scalar7109.Biv
-open FS16Aster71.Bevel FS16Aster71.Bevel.Flat Finset
+namespace Scalar7109.Biv
+open Aster71.Bevel Aster71.Bevel.Flat Finset
 open scoped Classical
 variable {a b d e i j l m n p q u w y L δ r x : ℕ}
 
@@ -469,7 +470,7 @@ def entryFee (d L b u a w y r m e δ : ℕ) :=
   volumeTest b u a w y r d (Contact.limitAt d L m e) L δ
 
 def interval (b u d r n i l a w y m e δ : ℕ) :=
-  decide ((d≤178315 ∧ e*(l+178315-d)+l≤m*178315) ∧ d*a≤Contact.limitAt d l m e ∧ Tests.Below b u (a+b) (w+u) n) &&
+  decide ((d≤178305 ∧ e*(l+178305-d)+l≤m*178305) ∧ d*a≤Contact.limitAt d l m e ∧ Tests.Below b u (a+b) (w+u) n) &&
   meter b u a w y r m e δ &&
   entryFee d i b u a w y r m e δ && entryFee d l b u a w y r m e δ
 
@@ -530,7 +531,7 @@ variable {B : ℕ}
 variable {rare : Bool}
 
 def pairTest (B : ℕ) (rare : Bool) (G r i l a w zCap P y m e δ f U : ℕ) :=
-  decide ((131071≤178315 ∧ e*(l+178315-131071)+l≤m*178315) ∧
+  decide ((131071≤178305 ∧ e*(l+178305-131071)+l≤m*178305) ∧
     131071*a≤Contact.limitAt 131071 l m e ∧ 131071*B ≤ i ∧ Tests.Below B 4 (a+B) (w+4) 7000000000000000) &&
   Four.ticket B rare a w zCap P y G r m e U f l δ &&
   Four.volumeTest B a w zCap P y G r (Contact.limitAt 131071 i m e) i (Four.tariff B rare f i δ) &&
@@ -659,7 +660,7 @@ theorem group_5_1 (hs : 5 ≤ G ∧ G ≤ 9) (hr : r=1 ∨ r=2)
 
 set_option maxHeartbeats 48000000 in
 set_option maxRecDepth 24000 in
-theorem remainder5 (hi : 1460001 ≤ j) (hl : j ≤ 1604835) :
+theorem remainder5 (hi : 1460001 ≤ j) (hl : j ≤ 1604745) :
     usable 131071 5 4 7000000000000000 j :=
   schedule_sound (xs:=[
     ⟨11963,7082,11957,362,1525000,738701357588946⟩,
@@ -762,7 +763,7 @@ theorem group_6_1 (hs : 6 ≤ G ∧ G ≤ 10) (hr : r=1 ∨ r=2)
 
 set_option maxHeartbeats 48000000 in
 set_option maxRecDepth 24000 in
-theorem remainder6 (hi : 1460001 ≤ j) (hl : j ≤ 1783150) :
+theorem remainder6 (hi : 1460001 ≤ j) (hl : j ≤ 1783050) :
     usable 131071 6 4 7000000000000000 j :=
   schedule_sound (xs:=[
     ⟨14000,7323,13705,394,1508750,1069553319376803⟩,
@@ -867,7 +868,7 @@ theorem group_7_1 (hs : 7 ≤ G ∧ G ≤ 11) (hr : r=1 ∨ r=2)
 
 set_option maxHeartbeats 48000000 in
 set_option maxRecDepth 24000 in
-theorem remainder7 (hi : 1460001 ≤ j) (hl : j ≤ 1961465) :
+theorem remainder7 (hi : 1460001 ≤ j) (hl : j ≤ 1961355) :
     usable 131071 7 4 7000000000000000 j :=
   schedule_sound (xs:=[
     ⟨13650,7028,13319,379,1508750,936403331646959⟩,
@@ -974,7 +975,7 @@ theorem group_8_1 (hs : 8 ≤ G ∧ G ≤ 12) (hr : r=1 ∨ r=2)
 
 set_option maxHeartbeats 48000000 in
 set_option maxRecDepth 24000 in
-theorem remainder8 (hi : 1500001 ≤ j) (hl : j ≤ 2139780) :
+theorem remainder8 (hi : 1500001 ≤ j) (hl : j ≤ 2139660) :
     usable 131071 8 4 7000000000000000 j :=
   schedule_sound (xs:=[
     ⟨11963,6269,11774,335,1548750,582828207892646⟩,
@@ -1119,7 +1120,7 @@ theorem group_9_0 (hs : 12 ≤ G ∧ G ≤ 13) (hr : r=1 ∨ r=2)
 
 set_option maxHeartbeats 48000000 in
 set_option maxRecDepth 24000 in
-theorem remainder9 (hi : 1460001 ≤ j) (hl : j ≤ 2318095) :
+theorem remainder9 (hi : 1460001 ≤ j) (hl : j ≤ 2317965) :
     usable 131071 9 4 7000000000000000 j :=
   schedule_sound (xs:=[
     ⟨12597,5959,12096,331,1487000,566350264493681⟩,
@@ -1250,7 +1251,7 @@ theorem group_10_0 (hs : 12 ≤ G ∧ G ≤ 14) (hr : r=1 ∨ r=2)
 
 set_option maxHeartbeats 48000000 in
 set_option maxRecDepth 24000 in
-theorem remainder10 (hi : 1440001 ≤ j) (hl : j ≤ 2496410) :
+theorem remainder10 (hi : 1440001 ≤ j) (hl : j ≤ 2496270) :
     usable 131071 10 4 7000000000000000 j :=
   schedule_sound (xs:=[
     ⟨11516,5330,10944,297,1442026,372569550473150⟩,
@@ -1282,17 +1283,17 @@ theorem weightedCases (hb : 5 ≤ B ∧ B ≤ 10) (hs : B ≤ G ∧ G ≤ B+4) (
   · exact group_9_1 (by omega) hr hi hl
   · exact group_10_1 (by omega) hr hi hl
 
-end FS16Scalar7109.Biv
+end Scalar7109.Biv
 end
 end
 
 section
 
 noncomputable section
-namespace FS16Scalar7109.Contact
+namespace Scalar7109.Contact
 open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
-open FS16Aster71.Census
-open FS16Scalar7109.Layers FS16Scalar7109.Raw FS16Scalar7109.Census
+open Aster71.Census
+open Scalar7109.Layers Scalar7109.Raw Scalar7109.Census
 open scoped Classical Pointwise
 local notation "Coord" => Fin 4
 
@@ -1315,7 +1316,7 @@ variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 
 local notation "jets" => fieldJet E ρ fam
 
-open FS16Aster71.Bevel FS16Aster71.Bevel.Flat
+open Aster71.Bevel Aster71.Bevel.Flat
 
 theorem slope_cost (h : Rich fam jets R H n) (g : Source ρ fam R E)
     (hd : Fits fam d) (hm : meter H.totalDegree (Raw.index H) a w j (topSlope H) m e δ=true)
@@ -1324,10 +1325,10 @@ theorem slope_cost (h : Rich fam jets R H n) (g : Source ρ fam R E)
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
       (a+H.totalDegree) (w+Raw.index H) := by
   choose μ hμ using fun i => precision_exists h.toAtom.native (grid ρ i) (word ρ fam i)
-  have ha : FS16Aster71.Raw.Atom R H := ⟨h.prime,h.divides,h.positive⟩
-  have ht : ∀ i,FS16Aster71.Contact.Precision (grid ρ i) (word ρ fam i) H (μ i) :=
+  have ha : Aster71.Raw.Atom R H := ⟨h.prime,h.divides,h.positive⟩
+  have ht : ∀ i,Aster71.Contact.Precision (grid ρ i) (word ρ fam i) H (μ i) :=
     fun i => ⟨(hμ i).divides,(hμ i).next⟩
-  obtain ⟨F,hF,hn,he⟩ := FS16Aster71.Bevel.Flat.separate ha ht IRSProfile.card_index hm hg
+  obtain ⟨F,hF,hn,he⟩ := Aster71.Bevel.Flat.separate ha ht IRSProfile.card_index hm hg
   change F ∈ physical k a w w d (limitAt d (altitude d H) m e) at hF
   obtain ⟨table⟩ := g.table
   have hf : F ≠ 0 := fun h => hn (h ▸ dvd_zero H)
@@ -1342,7 +1343,7 @@ theorem slope_cost (h : Rich fam jets R H n) (g : Source ρ fam R E)
 
 theorem slope11_reject (g : Source ρ fam R E) (h : Rich fam jets R H 7000000000000000)
     (hb : H.totalDegree=11) (hu : Raw.index H=4) (hd : Fits fam 131071) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178315 ≤ altitude 131071 H
+  by_cases he : (H.totalDegree+Raw.index H)*178305 ≤ altitude 131071 H
   · have h₁ := (tall_cost h g he (le_refl 131071) hd).le
     rw [hb,hu] at h₁
     exact (Tests.Below.sound (b:=11) (u:=4) (a:=97+11) (w:=39+4)
@@ -1373,19 +1374,19 @@ theorem pair_reject {B : ℕ} (h : Rich fam jets R H 7000000000000000) (g : Sour
     intro hzero
     apply h.full.derivative
     rw [pderiv_map,hzero,map_zero]
-  have ht : FS16Aster71.Clipped.endWeight H = 1 := by
+  have ht : Aster71.Clipped.endWeight H = 1 := by
     have he := Four.cap_four hu
-    have hh : FS16Aster71.Clipped.endWeight H ≠ 0 := by
-      rw [FS16Aster71.Clipped.endWeight_eq]
+    have hh : Aster71.Clipped.endWeight H ≠ 0 := by
+      rw [Aster71.Clipped.endWeight_eq]
       exact fun hh => hd' (pderiv_eq_zero_of_degreeOf_eq_zero hh)
     omega
   choose μ hμ using fun i => precision_exists h.toAtom.native (grid ρ i) (word ρ fam i)
-  have ha : FS16Aster71.Raw.Atom R H := ⟨h.prime,h.divides,h.positive⟩
-  have hprec : ∀ i,FS16Aster71.Contact.Precision (grid ρ i) (word ρ fam i) H (μ i) :=
+  have ha : Aster71.Raw.Atom R H := ⟨h.prime,h.divides,h.positive⟩
+  have hprec : ∀ i,Aster71.Contact.Precision (grid ρ i) (word ρ fam i) H (μ i) :=
     fun i => ⟨(hμ i).divides,(hμ i).next⟩
   have ready : ∃ rare : Bool,
-      Biv.canPair B rare (topSlope H) (FS16Aster71.DoubleCut.topPair H) (altitude 131071 H) ∧
-      Four.credit B rare (topSlope H) (FS16Aster71.DoubleCut.topPair H) (altitude 131071 H) ≤
+      Biv.canPair B rare (topSlope H) (Aster71.DoubleCut.topPair H) (altitude 131071 H) ∧
+      Four.credit B rare (topSlope H) (Aster71.DoubleCut.topPair H) (altitude 131071 H) ≤
         ∑ i,Four.coupon B rare (μ i) := by
     have hr := Four.topPair_cases hu ht
     by_cases hh : 13 ≤ topSlope H
@@ -1397,13 +1398,13 @@ theorem pair_reject {B : ℕ} (h : Rich fam jets R H 7000000000000000) (g : Sour
         Four.slope_credit (grid_inj ρ) IRSProfile.card_index hprec hb hu hh _ _⟩
     by_cases bad : ∃ x∈H.support,x.degree=9 ∧ 3≤x 1+x 2+x 3
     · obtain ⟨x,hx,hdeg,hg⟩ := bad
-      have hx' : Finsupp.weight FS16Aster71.Bevel.slope x ≤ topSlope H :=
-        Finset.le_sup (f:=Finsupp.weight FS16Aster71.Bevel.slope) hx
-      rw [FS16Aster71.Bevel.slope_eq,hdeg] at hx'
-      have he : Finsupp.weight FS16Aster71.Bevel.slope x=topSlope H := by
-        rw [FS16Aster71.Bevel.slope_eq,hdeg]
+      have hx' : Finsupp.weight Aster71.Bevel.slope x ≤ topSlope H :=
+        Finset.le_sup (f:=Finsupp.weight Aster71.Bevel.slope) hx
+      rw [Aster71.Bevel.slope_eq,hdeg] at hx'
+      have he : Finsupp.weight Aster71.Bevel.slope x=topSlope H := by
+        rw [Aster71.Bevel.slope_eq,hdeg]
         omega
-      have hw : x 0 ≤ 6 := by rw [FS16Aster71.Contact.deg_eq] at hdeg;omega
+      have hw : x 0 ≤ 6 := by rw [Aster71.Contact.deg_eq] at hdeg;omega
       have htotal : x.degree ≤ H.totalDegree := le_totalDegree hx
       have hcases : B=9 ∨ B=10 := by omega
       rcases hcases with rfl | rfl
@@ -1411,13 +1412,13 @@ theorem pair_reject {B : ℕ} (h : Rich fam jets R H 7000000000000000) (g : Sour
           Four.nine_credit (grid_inj ρ) IRSProfile.card_index hprec hx he hdeg (by omega) _ _⟩
       exact ⟨false,Biv.group_10_0 (by omega) hr hi hl,
         Four.crest_credit (grid_inj ρ) IRSProfile.card_index hprec hx he (.inl ⟨hdeg,hw⟩) _ _⟩
-    have hbox := FS16Scalar7109.Prism.mk_box (hb.le.trans hB.2) hu (by omega) (by
+    have hbox := Scalar7109.Prism.mk_box (hb.le.trans hB.2) hu (by omega) (by
       intro x hx hdeg
       by_contra! h3
       exact bad ⟨x,hx,hdeg,by omega⟩)
     refine ⟨true,Biv.weightedCases hB hs (by omega) hr hi hl,?_⟩
     exact Four.level_credit (B:=B) (j:=altitude 131071 H) IRSProfile.card_index
-      (FS16Scalar7109.Prism.allowance E ρ hd hbox hu hb hB.2
+      (Scalar7109.Prism.allowance E ρ hd hbox hu hb hB.2
         (m:=altitude 131071 H-131071*B) (by omega) μ hprec) _ _
   obtain ⟨rare,ready,hcredit⟩ := ready
   obtain ⟨a,w,zCap,P,y,m,e,U,f,δ,hm,hg,hc⟩ := ready
@@ -1439,7 +1440,7 @@ theorem pair_reject {B : ℕ} (h : Rich fam jets R H 7000000000000000) (g : Sour
 
 theorem slope5_reject (g : Source ρ fam R E) (h : Rich fam jets R H 7000000000000000)
     (hb : H.totalDegree=5) (hu : Raw.index H=4) (hd : Fits fam 131071) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178315 ≤ altitude 131071 H
+  by_cases he : (H.totalDegree+Raw.index H)*178305 ≤ altitude 131071 H
   · have h₁ := (tall_cost h g he (le_refl 131071) hd).le
     rw [hb,hu] at h₁
     exact (Tests.Below.sound (b:=5) (u:=4) (a:=97+5) (w:=39+4)
@@ -1458,7 +1459,7 @@ theorem slope5_reject (g : Source ρ fam R E) (h : Rich fam jets R H 70000000000
 
 theorem slope6_reject (g : Source ρ fam R E) (h : Rich fam jets R H 7000000000000000)
     (hb : H.totalDegree=6) (hu : Raw.index H=4) (hd : Fits fam 131071) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178315 ≤ altitude 131071 H
+  by_cases he : (H.totalDegree+Raw.index H)*178305 ≤ altitude 131071 H
   · have h₁ := (tall_cost h g he (le_refl 131071) hd).le
     rw [hb,hu] at h₁
     exact (Tests.Below.sound (b:=6) (u:=4) (a:=97+6) (w:=39+4)
@@ -1477,7 +1478,7 @@ theorem slope6_reject (g : Source ρ fam R E) (h : Rich fam jets R H 70000000000
 
 theorem slope7_reject (g : Source ρ fam R E) (h : Rich fam jets R H 7000000000000000)
     (hb : H.totalDegree=7) (hu : Raw.index H=4) (hd : Fits fam 131071) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178315 ≤ altitude 131071 H
+  by_cases he : (H.totalDegree+Raw.index H)*178305 ≤ altitude 131071 H
   · have h₁ := (tall_cost h g he (le_refl 131071) hd).le
     rw [hb,hu] at h₁
     exact (Tests.Below.sound (b:=7) (u:=4) (a:=97+7) (w:=39+4)
@@ -1496,7 +1497,7 @@ theorem slope7_reject (g : Source ρ fam R E) (h : Rich fam jets R H 70000000000
 
 theorem slope8_reject (g : Source ρ fam R E) (h : Rich fam jets R H 7000000000000000)
     (hb : H.totalDegree=8) (hu : Raw.index H=4) (hd : Fits fam 131071) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178315 ≤ altitude 131071 H
+  by_cases he : (H.totalDegree+Raw.index H)*178305 ≤ altitude 131071 H
   · have h₁ := (tall_cost h g he (le_refl 131071) hd).le
     rw [hb,hu] at h₁
     exact (Tests.Below.sound (b:=8) (u:=4) (a:=97+8) (w:=39+4)
@@ -1515,7 +1516,7 @@ theorem slope8_reject (g : Source ρ fam R E) (h : Rich fam jets R H 70000000000
 
 theorem slope9_reject (g : Source ρ fam R E) (h : Rich fam jets R H 7000000000000000)
     (hb : H.totalDegree=9) (hu : Raw.index H=4) (hd : Fits fam 131071) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178315 ≤ altitude 131071 H
+  by_cases he : (H.totalDegree+Raw.index H)*178305 ≤ altitude 131071 H
   · have h₁ := (tall_cost h g he (le_refl 131071) hd).le
     rw [hb,hu] at h₁
     exact (Tests.Below.sound (b:=9) (u:=4) (a:=97+9) (w:=39+4)
@@ -1534,7 +1535,7 @@ theorem slope9_reject (g : Source ρ fam R E) (h : Rich fam jets R H 70000000000
 
 theorem slope_reject (g : Source ρ fam R E) (h : Rich fam jets R H 7000000000000000)
     (hb : H.totalDegree=10) (hu : Raw.index H=4) (hd : Fits fam 131071) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178315 ≤ altitude 131071 H
+  by_cases he : (H.totalDegree+Raw.index H)*178305 ≤ altitude 131071 H
   · have h₁ := (tall_cost h g he (le_refl 131071) hd).le
     rw [hb,hu] at h₁
     exact (Tests.Below.sound (b:=10) (u:=4) (a:=97+10) (w:=39+4)
@@ -1551,14 +1552,14 @@ theorem slope_reject (g : Source ρ fam R E) (h : Rich fam jets R H 700000000000
   exact hc.sound.not_ge (grid_cost h g hd hm hg).le
 
 
-end FS16Scalar7109.Contact
+end Scalar7109.Contact
 end
 end
 
 noncomputable section
-namespace FS16Scalar7109
+namespace Scalar7109
 open Koala73.Protocol
-open FS16Scalar7109.Layers FS16Scalar7109.Contact
+open Scalar7109.Layers Scalar7109.Contact
 open scoped Classical
 set_option maxHeartbeats 1500000 in
 theorem scalar_false (fam : Family) (hcount : 10000000000000000 = fam.labels.card)
@@ -1659,7 +1660,7 @@ theorem scalar_false (fam : Family) (hcount : 10000000000000000 = fam.labels.car
   · intro H h hb hu
     exact Contact.slope5_reject (ρ:=ρ) ⟨hF,ha,⟨g⟩⟩ h hb hu (fun _ hz => hdeg hz)
 
-end FS16Scalar7109
+end Scalar7109
 end
 
 section
@@ -1739,11 +1740,11 @@ theorem scalar_list : CJ0.ScalarList A mereScalarCap := by
     · simp [hz]
     exact Nat.le_of_lt_succ ((natDegree_lt_iff_degree_lt hz).mpr (hs' _ (hg _ hx)).1 :
       (g x).natDegree < 131072)
-  have hm : ∀ x ∈ t, 178315 ≤ (marks w (g x)).card :=
+  have hm : ∀ x ∈ t, 178305 ≤ (marks w (g x)).card :=
     fun x hx => (hs' _ (hg x hx)).2
-  let fam : FS16Aster71.Family := ⟨w,g,t,by rw [ht]; decide,hm,
+  let fam : Aster71.Family := ⟨w,g,t,by rw [ht]; decide,hm,
     fun {x} hx => (hd x hx).trans (by decide),hn⟩
-  exact FS16Scalar7109.scalar_false fam ht.symm (fun {x} hx => hd x hx)
+  exact Scalar7109.scalar_false fam ht.symm (fun {x} hx => hd x hx)
 end Koala7101.Protocol
 end
 end

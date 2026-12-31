@@ -1,12 +1,10 @@
 import ProximityPrize.SubmissionLower.RibbonTiny
 import ProximityPrize.SubmissionLower.RibbonPort
-import ProximityPrize.SubmissionLower.RevisedCatalog
-import ProximityPrize.SubmissionLower.SummitWeight
-import ProximityPrize.SubmissionLower.LinesPhysical7112
+import ProximityPrize.SubmissionLower.QuinticSupply
+import ProximityPrize.SubmissionLower.RevisedService
 
-set_option linter.all false
 set_option Elab.async false
-
+set_option linter.all false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 namespace Iris71.Geo.Radial.Sea
@@ -16,18 +14,20 @@ class Mode where
   tip : ℕ
   low : 910 ≤ start
   long : 40000 ≤ tip
-  small : shift ≤ 99
+  small : shift ≤ 114
 variable [band : Mode]
-def principal (l : ℕ) := 779906530890254092*l-267231053150479110268
+def principal (l : ℕ) := 779977433023629508*l-277185325853324148458
 def opening := band.start+band.shift
 def baseCost := opening*15246162770275635472368
 noncomputable def density (_h a b : ℕ) : ℚ :=
   ((principal opening:ℚ) - (baseCost:ℚ)*(1/a+1/b))/(band.start*88021*15356474362984:ℚ)
 end Iris71.Geo.Radial.Sea
 
+set_option linter.all false
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
+set_option Elab.async false
 /- IrisRadialEnvelope -/
 section
 set_option maxHeartbeats 3800000
@@ -46,16 +46,16 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 
 
 def Site (g : Decoders) (w : K) (t : Finset K) (h : ℕ) : Prop :=
-  Packet72 g w t (h+band.shift) ∧ 970 ≤ h+band.shift ∧ h+band.shift ≤ 5516 ∧
+  Packet72 g w t (h+band.shift) ∧ 1004 ≤ h+band.shift ∧ h+band.shift ≤ 5526 ∧
     band.start ≤ h ∧ 2*(h+band.shift) ≤ 3*h ∧
     Atlas71.Lift.HasMixedLift g w t (h+band.shift) (band.tip+h) (3*h)
 def liftSpace (g : Decoders) (w : K) (t : Finset K) (h A B i : ℕ) : System :=
   Atlas71.Physical.Mixed.bundle g w t A B 88021 28892 (band.tip+h) (3*h) (3*h) i
-def rayRadius (h d m : ℕ) : ℚ := ((jetRateBound (h+band.shift))+band.shift+h)*d / ((129/1000)*p7000*m:ℚ)
+def rayRadius (h d m : ℕ) : ℚ := (9961+quoteHeight71 (h+band.shift))*d / ((129/1000)*p7000*m:ℚ)
 def WideValue : Prop :=
   ∀ {g : Decoders} {w : K} {t Γ : Finset K} {h d e m : ℕ}
     {f : MvPolynomial (Fin 2) Ω},
-  Site g w t h → 910 ≤ h → h ≤ 5516 → Γ ⊆ t →
+  Site g w t h → 910 ≤ h → h ≤ 5526 → Γ ⊆ t →
   0 < m → rayRadius h d m < 1 → f ≠ 0 → degreeOf 0 f ≤ e → degreeOf 1 f ≤ d →
   (∀ z ∈ Γ, f ∈ thick ![point g w z 3,point g w z 0] m) →
   (Γ.card:ℚ)*m^2 ≤ cost (rayRadius h d m)*d*e + (e+(d:ℚ))*m
@@ -75,7 +75,7 @@ structure Fits (r : Tangent) (q : Tray) (h : ℕ) : Prop where
   first : q.a*(q.y*q.A+28892+(2*q.y-1)*14446) < p7000
   second : q.b*q.B < p7000
   Lpos : 0 < r.L
-  Lbound : ((jetRateBound (h+band.shift))+band.shift+h:ℚ) ≤ r.L*((129/1000)*p7000)
+  Lbound : (9961+quoteHeight71 (h+band.shift):ℚ) ≤ r.L*((129/1000)*p7000)
   ebound : (band.tip+h:ℚ) ≤ r.e*(3*h)
   α : 0 ≤ r.α
   β : 0 < r.β
@@ -97,7 +97,7 @@ def envelope (r : Tangent) (q : Tray) (i j τ : ℕ) : ℚ :=
 def OrderPrice : Prop :=
   ∀ {g : Decoders} {s : K} {t Γ : Finset K} {h n i A B d : ℕ}
     {P : Ideal R} {F Q : R} {G : Root F} {H : Raw} {r : Tangent},
-    Site g s t h → 910 ≤ h → h ≤ 5516 → Γ ⊆ t →
+    Site g s t h → 910 ≤ h → h ≤ 5526 → Γ ⊆ t →
     PlaneLaw P F d → InGraph P F H → Law F (jetH H) (topH H) (botH H) G →
     Fits r (tray F A B) h →
     (∀ z ∈ Γ, Regular F (jetH H) (botH H) (point g s z)) →
@@ -107,10 +107,10 @@ def OrderPrice : Prop :=
 def BadPrice : Prop :=
   ∀ {g : Decoders} {s : K} {t Γ : Finset K} {h d : ℕ}
     {P : Ideal R} {F : R} {G : Root F} {H : Raw} {L : ℚ},
-    Site g s t h → 910 ≤ h → h ≤ 5516 → Γ ⊆ t →
+    Site g s t h → 910 ≤ h → h ≤ 5526 → Γ ⊆ t →
     PlaneLaw P F d → InGraph P F H → Law F (jetH H) (topH H) (botH H) G →
     TwoLight P → On g s P Γ → (∀ z ∈ Γ, ¬Regular F (jetH H) (botH H) (point g s z)) →
-    6*planeY F*planeA F < p7000 → ((jetRateBound (h+band.shift))+band.shift+h:ℚ) ≤ L*((129/1000)*p7000) →
+    6*planeY F*planeA F < p7000 → (9961+quoteHeight71 (h+band.shift):ℚ) ≤ L*((129/1000)*p7000) →
     L*badDegree (planeX F) (planeY F) < 1 →
     let m : ℚ := badDegree (planeX F) (planeY F)
     let k : ℚ := badHeight (planeY F) (planeA F) (planeB F)
@@ -205,7 +205,7 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 variable {g : Decoders} {s : K} {t Γ : Finset K} {h m : ℕ}
 variable {H : Raw} {r : Tangent}
 theorem radius_cap {u : ℚ} (hp : 0 < m)
-    (hu : ((jetRateBound (h+band.shift))+band.shift+h:ℚ) ≤ u*((129/1000)*p7000)) :
+    (hu : (9961+quoteHeight71 (h+band.shift):ℚ) ≤ u*((129/1000)*p7000)) :
     rayRadius h d m ≤ u*d/m := by
   have h₀ : 0 < (129/1000:ℚ)*p7000 := by unfold p7000;norm_num
   have h₁ : 0 < (m:ℚ) := by positivity
@@ -231,9 +231,11 @@ end Iris71.Geo.Radial.Sea
 end
 end
 
+set_option linter.all false
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
+set_option Elab.async false
 noncomputable section
 namespace Iris71.Geo.Radial.Sea
 variable [band : Mode]
@@ -241,9 +243,9 @@ open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry MvPolynomial
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 def SupplyPrice7101 : Prop :=
   ∀ {g : Decoders} {w : K} {t : Finset K} {h A B : ℕ},
-  Site g w t h → 910 ≤ h → h ≤ 5516 → 0 < A → A < p7000 → 0 < B → B < p7000 →
+  Site g w t h → 910 ≤ h → h ≤ 5526 → 0 < A → A < p7000 → 0 < B → B < p7000 →
   density h A B * (h*88021) * (A*B*15356474362984) ≤
-   ∑ i ∈ Finset.range (Atlas71.Physical.Mixed.altitude 64485 88021 28892 (h+band.shift)), (Module.finrank Ω (liftSpace g w t h A B i) : ℚ)
+   ∑ i ∈ Finset.range (Atlas71.Physical.Mixed.altitude 64450 88021 28892 (h+band.shift)), (Module.finrank Ω (liftSpace g w t h A B i) : ℚ)
 end Iris71.Geo.Radial.Sea
 end
 /- AtlasRayScale71 -/
@@ -319,7 +321,7 @@ variable {g : Decoders} {s : K} {t Γ : Finset K} {h m : ℕ}
 variable {H : Raw} {r : Tangent}
 variable {f : MvPolynomial (Fin 2) Ω} {E b : ℕ} {v : ℚ}
 theorem Fits.measure (p : Fits r q h) (v₀ : WideValue)
-    (pk : Site g s t h) (hl : 910 ≤ h) (hh : h ≤ 5516) (hs : Γ ⊆ t)
+    (pk : Site g s t h) (hl : 910 ≤ h) (hh : h ≤ 5526) (hs : Γ ⊆ t)
     (hp : 0 < m) (hf : f ≠ 0) (he : degreeOf 0 f ≤ E) (hd : degreeOf 1 f ≤ d)
     (hc : ∀ z ∈ Γ, f ∈ thick ![point g s z 3,point g s z 0] m)
     (hb : 0 < b) (ht : r.μ*p7000*b < (Γ.card:ℚ)) (hk : (E:ℚ) ≤ p7000*b*v) :
@@ -639,9 +641,11 @@ end
 
 
 
+set_option linter.all false
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
+set_option Elab.async false
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Dual Flow Ruling
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
@@ -653,7 +657,7 @@ namespace Radial
 variable [band : Sea.Mode]
 def smallCost (lo x y b : ℕ) : ℕ :=
   Quartz72.Pressure.Tiny.whole x y
-    (2130706433*(min b (if lo = 1644 then 120 else 2000))+11010+2000000*y)
+    (2130706433*(min b (if lo = 1687 then 120 else 2000))+11010+2000000*y)
 
 theorem small_mono {b B : ℕ} (lo x y : ℕ) (hb : b ≤ B) :
     smallCost lo x y b ≤ smallCost lo x y B := by
@@ -698,9 +702,15 @@ structure Cue where
   step : ℕ
   num : ℕ
   alt : Bool := false
+/-- Rescale the existing tangents at the new height cap. Each resulting
+entry is verified independently by the cubic and counting inequalities. -/
+def Cue.reprice (u : Cue) (d a : ℕ) : Cue :=
+  let m := u.μ-d
+  { u with μ := m, α := u.α+a, β := (u.μ*u.β+m-1)/m }
+
 def scale12 : ℕ := 1000000000000
-def quoteTop (hi : ℕ) := if hi=1165 then 1109 else hi
-def capL (hi : ℕ) := (9950+band.shift+quoteTop hi)*1000*scale12/(129*p7000)+1
+def finalQuote71 (l : ℕ) := if l = 5526 then 5517 else quoteHeight71 l
+def capL (hi : ℕ) := (9961+finalQuote71 (hi+band.shift))*1000*scale12/(129*p7000)+1
 def Cue.slope (_u : Cue) (hi : ℕ) := capL hi
 def capE (lo : ℕ) := (band.tip+lo)*scale12/(3*lo)+1
 def Cue.tangent (u : Cue) (lo hi : ℕ) : Tangent :=
@@ -708,7 +718,7 @@ def Cue.tangent (u : Cue) (lo hi : ℕ) : Tangent :=
     rat scale12 u.c,rat scale12 u.t,rat scale12 (capE lo)⟩
 def Cue.box (u : Cue) (r : Ticket) (a b : ℕ) : Tray := ⟨r.x,r.y,a,b,u.A,u.B⟩
 def Cue.basic (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
-  decide (910 ≤ lo ∧ hi ≤ 5516 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧
+  decide (910 ≤ lo ∧ hi ≤ 5526 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧
     0 < u.A ∧ 0 < u.B ∧ 0 < u.β ∧ 6*r.y*r.ah < p7000 ∧
     r.ah * (r.y*u.A+28892+(2*r.y-1)*14446) < p7000 ∧ r.bh*u.B < p7000)
 def Cue.cubic (u : Cue) (hi : ℕ) : Bool :=
@@ -727,11 +737,68 @@ def Cue.fees (u : Cue) (r : Ticket) (hi : ℕ) : Bool :=
   decide ((capL hi)*d < scale12 ∧
     ((4*scale12^2+5*scale12*v)*d+v^2)*k + (d+u.μ*p7000*r.bh)*v^2
       ≤ r.rate*10000000*v^2)
+def lnS {α : Type} (x : ℕ) (f : ℕ → α) : α := Nat.casesOn x (f 0) (fun n => f n.succ)
+theorem lnS_eq {α : Type} (x : ℕ) (f : ℕ → α) : lnS x f = f x := by cases x <;> rfl
+def withTicket {α : Type} (r : Ticket) (f : Ticket → α) : α :=
+  match r with
+  | ⟨x, y, al, ah, bl, bh, rate⟩ =>
+    lnS x fun x => lnS y fun y => lnS al fun al => lnS ah fun ah =>
+    lnS bl fun bl => lnS bh fun bh => lnS rate fun rate => f ⟨x, y, al, ah, bl, bh, rate⟩
+theorem withTicket_eq {α : Type} (r : Ticket) (f : Ticket → α) : withTicket r f = f r := by
+  rcases r with ⟨x, y, al, ah, bl, bh, rate⟩; simp only [withTicket, lnS_eq]
+def withCue {α : Type} (u : Cue) (f : Cue → α) : α :=
+  match u with
+  | ⟨A, B, μ, α, β, c, t, step, num, alt⟩ =>
+    lnS A fun A => lnS B fun B => lnS μ fun μ => lnS α fun α => lnS β fun β =>
+    lnS c fun c => lnS t fun t => lnS step fun step => lnS num fun num =>
+    f ⟨A, B, μ, α, β, c, t, step, num, alt⟩
+theorem withCue_eq {α : Type} (u : Cue) (f : Cue → α) : withCue u f = f u := by
+  rcases u with ⟨A, B, μ, α, β, c, t, step, num, alt⟩; simp only [withCue, lnS_eq]
+
+def Cue.buildStrict (r : Ticket) (A B a t s num : ℕ) : Cue :=
+  withTicket r fun r =>
+  lnS A fun A => lnS B fun B => lnS a fun a => lnS t fun t => lnS num fun num =>
+  lnS (r.y*(3*r.x-1)+(r.x-r.y)*(3*r.y)) fun d =>
+  lnS (6*r.y*(r.ah+2130706433*r.bh)) fun w =>
+  lnS (1000000000000-s*d) fun v =>
+  lnS (v*v) fun vv =>
+  lnS (((r.rate*10000000-d)*vv-((4000000000000000000000000+5000000000000*v)*d+vv)*w)/(2130706433*r.bh*vv)) fun m =>
+  lnS (4*s*a*1000000000000/(t*t)) fun c =>
+  lnS ((c+8001000000000-a+2*t)*1000000000000) fun u =>
+  lnS (m*(2*t+s)*2130706433-1000000000000) fun z =>
+  lnS (40*(a+s)*m) fun e =>
+  lnS (max ((u*2130706433+z-1)/z) ((89000000000000000000000000+40000000000000*(a+s)+e-1)/e)) fun b =>
+  lnS (min (min A B) (min ((88021+r.x)/r.x) ((28892+r.y)/r.y))) fun n =>
+  lnS (max 3 (2*((n+num-1)/num/2)+1)) fun step =>
+  ⟨A,B,m,a,b,c,t,step,num,false⟩
+
 def Cue.pre (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
   u.basic r lo hi && u.cubic hi && u.fees r hi
+
+def Cue.preFast (u : Cue) (r : Ticket) (lo hi sL : ℕ) : Bool :=
+  u.basic r lo hi &&
+  (lnS (u.μ*u.β) fun mb => lnS (mb - scale12) fun lead =>
+   lnS (u.α + sL) fun asL => lnS (u.t * u.t) fun tt =>
+   decide (scale12 ≤ mb ∧
+     1000*(u.c*p7000*scale12+u.β*scale12)+8001*p7000*scale12^2 ≤
+       1000*(2*lead*u.t*p7000+u.μ*sL*u.β*p7000+u.α*scale12*p7000) ∧
+     1000*(lead*tt+4*sL*scale12^2) ≤ 8001*u.α*scale12^2+2000*u.c*u.t*scale12 ∧
+     u.c*tt ≤ 4*sL*u.α*scale12 ∧
+     89*scale12^2 ≤ 40*lead*asL ∧
+     u.β ≤ p7000*asL)) &&
+  (lnS (badDegree r.x r.y) fun d => lnS (badHeight r.y r.ah r.bh) fun k =>
+   lnS (sL*d) fun ld => lnS (scale12 - ld) fun v => lnS (v*v) fun vv =>
+   decide (ld < scale12 ∧
+     ((4*scale12^2+5*scale12*v)*d+vv)*k + (d+u.μ*p7000*r.bh)*vv
+       ≤ r.rate*10000000*vv))
+
+theorem Cue.preFast_eq (u : Cue) (r : Ticket) (lo hi : ℕ) :
+    u.preFast r lo hi (capL hi) = u.pre r lo hi := by
+  unfold Cue.preFast Cue.pre Cue.cubic Cue.fees Cue.slope
+  simp only [lnS_eq, sq]
 def Covered (r : Ticket) (a b : ℕ) : Prop := r.al ≤ a ∧ a ≤ r.ah ∧ r.bl ≤ b ∧ b ≤ r.bh
 def Coherent (u : Cue) (r : Ticket) (lo hi : ℕ) : Prop :=
-  910 ≤ lo ∧ hi ≤ 5516 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧ 0 < u.A ∧ 0 < u.B ∧
+  910 ≤ lo ∧ hi ≤ 5526 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧ 0 < u.A ∧ 0 < u.B ∧
   ∀ a b h, Covered r a b → lo ≤ h → h ≤ hi →
     Fits (u.tangent lo hi) (u.box r a b) h ∧ a*u.A < p7000 ∧ 6*r.y*a < p7000 ∧
     (let d : ℚ := badDegree r.x r.y
@@ -1397,8 +1464,112 @@ def flatUnits (q : Tray) (p l : ℕ) (up : Bool) : ℕ :=
   else 4*p*ink q (l+(p+1)/2) 0
 def diagUnits (q : Tray) (p l a b : ℕ) : ℕ :=
   (p-2)*ink q l a+(p+2)*ink q (l+p) b+p*(ink q l b+ink q (l+p) a)
+def withPitch {α : Type} (d : Pitch) (f : Pitch → α) : α :=
+  match d with
+  | ⟨c, u, v, t, z, y⟩ =>
+    lnS c fun c => lnS u fun u => lnS v fun v => lnS t fun t => lnS z fun z => lnS y fun y =>
+    f ⟨c, u, v, t, z, y⟩
+theorem withPitch_eq {α : Type} (d : Pitch) (f : Pitch → α) : withPitch d f = f d := by
+  rcases d with ⟨c, u, v, t, z, y⟩; simp only [withPitch, lnS_eq]
+
+def Cue.pitchFast (u : Cue) (r : Ticket) (e sL : ℕ) : Pitch :=
+  lnS (2*r.x*r.y - r.y*r.y) fun d =>
+  lnS (sL + u.α) fun α =>
+  lnS (e*(α*(d-r.x)+u.β*(2*r.y-1))) fun z =>
+  lnS (2*e*(α*(r.y*88021+(r.x-r.y)*28892)+u.β*(r.y*u.B+28893))) fun c =>
+  lnS (2*e*(α*d+2*u.β*r.y)) fun b =>
+  lnS (denRoof - 2*e*(α*(2*r.x-r.y)+2*u.β)) fun v₀ =>
+  lnS (max v₀ (2*z)) fun v =>
+  ⟨c,b,v,1,0,r.y⟩
+theorem Cue.pitchFast_eq (u : Cue) (r : Ticket) (lo hi : ℕ) :
+    u.pitchFast r (capE lo) (capL hi) = u.pitch r lo hi := by
+  unfold Cue.pitchFast Cue.pitch Cue.slope; simp only [lnS_eq, sq]
+
+def jets6F (d w : ℕ) : ℕ :=
+  lnS d fun d => lnS w fun w =>
+  if Nat.ble (2*d) w then d*(d+1)*(d+2)
+  else
+    lnS (w - d - 1) fun r =>
+    3*((w+1)/2)*((w+2)/2)*(2*d+1-w) + r*(r+1)*(r+2)
+theorem jets6F_eq (d w : ℕ) : jets6F d w = jets6 d w := by
+  unfold jets6F jets6 three; simp only [lnS_eq, Nat.ble_eq]
+
+def ink0F (q : Tray) (i : ℕ) : ℕ :=
+  lnS (q.A - i) fun ai => if Nat.beq ai 0 then 0 else
+  lnS (q.B - i) fun bi => if Nat.beq bi 0 then 0 else
+  lnS (88022 - q.x*i) fun dd => if Nat.beq dd 0 then 0 else
+  lnS (28893 - q.y*i) fun ww => if Nat.beq ww 0 then 0 else
+  jets6F dd ww * ai * bi
+theorem ink0F_eq (q : Tray) (i : ℕ) : ink0F q i = ink q i 0 := by
+  unfold ink0F ink rawMass
+  simp only [lnS_eq, Nat.beq_eq, Nat.sub_zero, Nat.mul_zero]
+  split
+  · rename_i h; rw [h, Nat.mul_zero, Nat.zero_mul]
+  split
+  · rename_i _ h; rw [h, Nat.mul_zero]
+  split
+  · rename_i _ _ h; rw [h]; simp [jets6, three]
+  split
+  · rename_i _ _ _ h; rw [h]
+    by_cases hd : 2 * (88022 - q.x * i) ≤ 0
+    · have hd0 : 88022 - q.x * i = 0 := by omega
+      simp [jets6, three, hd0]
+    · simp [jets6, three, hd]
+  rw [jets6F_eq]
+
+def flatUpLoop (q : Tray) (p : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ
+  | 0, _, _, acc => acc
+  | k+1, l, prev, acc =>
+    lnS (l + p) fun l' =>
+    lnS (ink0F q l') fun nxt =>
+    lnS (acc + 2*((p-1)*prev + (p+1)*nxt)) fun acc' =>
+    flatUpLoop q p k l' nxt acc'
+
+theorem flatUpLoop_eq (q : Tray) (p k l acc : ℕ) :
+    flatUpLoop q p k l (ink q l 0) acc = acc + sumN k (fun i => flatUnits q p (l + p*i) true) := by
+  induction k generalizing l acc with
+  | zero => simp [flatUpLoop, sumN]
+  | succ k ih =>
+    simp only [flatUpLoop, lnS_eq, ink0F_eq]
+    rw [ih, sumN_eq, sumN_eq, Finset.sum_range_succ']
+    have hs : ∑ x ∈ Finset.range k, flatUnits q p (l + p + p * x) true =
+        ∑ x ∈ Finset.range k, flatUnits q p (l + p * (x + 1)) true :=
+      Finset.sum_congr rfl fun x _ => by rw [Nat.mul_add, Nat.mul_one, Nat.add_assoc, Nat.add_comm p (p * x)]
+    rw [hs]
+    simp only [Nat.mul_zero, Nat.add_zero, flatUnits, ite_true]; omega
+
+def flatDnLoop (q : Tray) (p : ℕ) : ℕ → ℕ → ℕ → ℕ
+  | 0, _, acc => acc
+  | k+1, l, acc =>
+    lnS (acc + 4*p*ink0F q l) fun acc' =>
+    lnS (l + p) fun l' =>
+    flatDnLoop q p k l' acc'
+
+theorem flatDnLoop_eq (q : Tray) (p k l acc : ℕ) :
+    flatDnLoop q p k l acc = acc + sumN k (fun i => 4*p*ink q (l + p*i) 0) := by
+  induction k generalizing l acc with
+  | zero => simp [flatDnLoop, sumN]
+  | succ k ih =>
+    simp only [flatDnLoop, lnS_eq, ink0F_eq]
+    rw [ih, sumN_eq, sumN_eq, Finset.sum_range_succ']
+    simp only [Nat.mul_zero, Nat.add_zero]
+    have hs : ∑ x ∈ Finset.range k, 4*p*ink q (l + p + p*x) 0 =
+        ∑ x ∈ Finset.range k, 4*p*ink q (l + p*(x+1)) 0 :=
+      Finset.sum_congr rfl fun x _ => by rw [Nat.mul_add, Nat.mul_one, Nat.add_assoc, Nat.add_comm p (p * x)]
+    rw [hs]; omega
+
 def Pitch.flat (d : Pitch) (q : Tray) (p k : ℕ) :=
-  sumN k fun i => flatUnits q p (p*i) (decide (d.u ≤ denRoof))
+  if Nat.ble d.u denRoof then flatUpLoop q p k 0 (ink0F q 0) 0
+  else flatDnLoop q p k ((p+1)/2) 0
+
+theorem Pitch.flat_eq (d : Pitch) (q : Tray) (p k : ℕ) :
+    d.flat q p k = sumN k (fun i => flatUnits q p (p*i) (decide (d.u ≤ denRoof))) := by
+  unfold Pitch.flat
+  by_cases h : d.u ≤ denRoof
+  · simp only [Nat.ble_eq, h, ite_true, decide_true, ink0F_eq, flatUpLoop_eq, Nat.zero_add]
+  · simp only [Nat.ble_eq, h, ite_false, decide_false, flatDnLoop_eq, Nat.zero_add, sumN_eq]
+    exact Finset.sum_congr rfl fun i _ => by simp only [flatUnits, Bool.false_eq_true, ite_false, Nat.add_comm]
+
 def Pitch.diag (d : Pitch) (q : Tray) (p k : ℕ) :=
   sumN k fun i =>
     let l := p*i
@@ -1406,18 +1577,62 @@ def Pitch.diag (d : Pitch) (q : Tray) (p k : ℕ) :=
     diagUnits q p l (if j = 0 then 0 else d.stop l-1) (j-1)
 def wall (q : Tray) := 6*q.A*q.B*15356474362984
 def Pitch.units (d : Pitch) (q : Tray) (p k : ℕ) :=
-  4*d.c*wall q + denRoof*d.flat q p k +
-  4*d.v*column q.A q.B 0 + 4*d.t*column q.A q.B (d.stop 0) +
-  d.z*d.y*d.diag q p k - d.u*d.flat q p k
+  lnS (d.flat q p k) fun fl =>
+  lnS (if Nat.beq d.z 0 then 0 else d.z*d.y*d.diag q p k) fun dg =>
+  lnS (d.stop 0) fun s0 =>
+  lnS (column q.A q.B 0) fun c0 =>
+  lnS (if Nat.beq s0 0 then c0 else column q.A q.B s0) fun cs =>
+  4*d.c*wall q + denRoof*fl + 4*d.v*c0 + 4*d.t*cs + dg - d.u*fl
+
+theorem Pitch.units_box (d : Pitch) (u : Cue) (r : Ticket) (a b a' b' p k : ℕ) :
+    d.units (u.box r a b) p k = d.units (u.box r a' b') p k := by
+  unfold Pitch.units
+  simp only [lnS_eq, Pitch.flat_eq]
+  rfl
+
+theorem Pitch.units_eq (d : Pitch) (q : Tray) (p k : ℕ) :
+    d.units q p k = 4*d.c*wall q + denRoof*d.flat q p k +
+      4*d.v*column q.A q.B 0 + 4*d.t*column q.A q.B (d.stop 0) +
+      d.z*d.y*d.diag q p k - d.u*d.flat q p k := by
+  unfold Pitch.units
+  simp only [lnS_eq, Nat.beq_eq]
+  have hz : (if d.z = 0 then 0 else d.z*d.y*d.diag q p k) = d.z*d.y*d.diag q p k := by
+    split
+    · rename_i h; simp [h]
+    · rfl
+  have hs : (if d.stop 0 = 0 then column q.A q.B 0 else column q.A q.B (d.stop 0)) = column q.A q.B (d.stop 0) := by
+    split
+    · rename_i h; rw [h]
+    · rfl
+  rw [hz, hs]
+
 def costCheck (lo A B cap wall : ℕ) : Bool :=
-  let w := 4*denRoof*wall
-  decide (3*cap*A*B*band.start*15356474362984 + w*(A+B)*baseCost <
-    w*A*B*principal opening)
+  lnS (4*denRoof*wall) fun w =>
+  lnS (A*B) fun ab =>
+  Nat.blt (3*cap*ab*band.start*15356474362984 + w*(A+B)*baseCost) (w*ab*principal opening)
+
+theorem costCheck_eq (lo A B cap wall : ℕ) :
+    costCheck lo A B cap wall =
+      decide (3*cap*A*B*band.start*15356474362984 + (4*denRoof*wall)*(A+B)*baseCost <
+        (4*denRoof*wall)*A*B*principal opening) := by
+  unfold costCheck; simp only [lnS_eq]
+  exact Bool.eq_iff_iff.mpr (by rw [Nat.blt_eq, decide_eq_true_eq]; simp only [Nat.mul_assoc])
+
 def Cue.test (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
+  withTicket r fun r => withCue u fun u =>
+  lnS (capL hi) fun sL => lnS (capE lo) fun e =>
   let q := u.box r r.al r.bl
-  let d := u.pitch r lo hi
-  u.pre r lo hi && d.good q u.step u.num &&
-    costCheck lo (r.al*u.A) (r.bl*u.B) (d.units q u.step u.num) (wall q)
+  u.preFast r lo hi sL &&
+  withPitch (u.pitchFast r e sL) fun d =>
+  d.good q u.step u.num &&
+    lnS (wall q) fun wq =>
+    costCheck lo (r.al*u.A) (r.bl*u.B) (d.units q u.step u.num) wq
+
+theorem Cue.test_eq (u : Cue) (r : Ticket) (lo hi : ℕ) :
+    u.test r lo hi = (u.pre r lo hi && (u.pitch r lo hi).good (u.box r r.al r.bl) u.step u.num &&
+      costCheck lo (r.al*u.A) (r.bl*u.B) ((u.pitch r lo hi).units (u.box r r.al r.bl) u.step u.num) (wall (u.box r r.al r.bl))) := by
+  unfold Cue.test
+  simp only [withTicket_eq, withCue_eq, lnS_eq, Cue.preFast_eq, withPitch_eq, Cue.pitchFast_eq, Bool.and_assoc]
 def easyCheck (lo : ℕ) (r : Ticket) : Bool :=
   decide (265*Dual.unit ≤ r.rate) ||
   decide (r.x = 4 ∧ r.y = 1 ∧ r.bh ≤ 30 ∧
@@ -1672,7 +1887,7 @@ theorem Pitch.flat_sum (h : d.good q p n = true) (g : Grid (mass q)) :
     d.roof.u*(4*series (p*n) (fun i => mass q i 0)) ≤ d.roof.u*d.flat q p n := by
   have hh := sum_le_sum (s:=range n) fun i _ => flat_segment h g (p*i)
   rw [← Finset.mul_sum,← Finset.mul_sum,← Finset.mul_sum,total_segments] at hh
-  rw [flat,sumN_eq,Nat.cast_sum]
+  rw [flat_eq,sumN_eq,Nat.cast_sum]
   exact hh
 theorem Pitch.diag_segment (h : d.good q p n = true) (g : Grid (mass q)) (l : ℕ) :
     4*segment (fun i => mass q i (d.stop i)) l p ≤
@@ -1717,7 +1932,7 @@ theorem Pitch.mean_bound (h : d.good q p n = true) (g : Grid (mass q)) :
   have hi := flat_sum h g
   have hj := mul_le_mul_of_nonneg_left (diag_sum h g)
     (show (0:ℚ) ≤ d.z*(d.y:ℚ) by positivity)
-  unfold units
+  rw [units_eq]
   apply le_trans _ (nat_sub_up _ _)
   refine (mul_le_mul_of_nonneg_left hm (by norm_num : (0:ℚ) ≤ 4)).trans ?_
   rw [ledger,first_mass,first_full,first_column]
@@ -1827,6 +2042,7 @@ variable {d : Pitch} {q : Tray} {l p k n : ℕ}
 theorem density_compare {A B c w : ℕ} (hl : 0 < lo) (ha : 0 < A) (hb : 0 < B)
     (hc : costCheck lo A B c w = true) :
     3*(c:ℚ) < 4*denRoof*88021*(w:ℚ)*density lo A B := by
+  rw [costCheck_eq] at hc
   have hx := Nat.cast_lt (α:=ℚ) |>.mpr (of_decide_eq_true hc)
   push_cast at hx
   unfold density
@@ -1967,8 +2183,8 @@ theorem layer_bin (ha : 0 < q.a*q.A) (hb : 0 < q.b*q.B) (n : ℕ) :
   simp only [allowed,Nat.mul_zero,Nat.add_zero]
   exact ⟨hx,hy,by omega,by omega⟩
 def layerRank (g : Decoders) (s : K) (t : Finset K) (h : ℕ) (q : Tray) :=
-  ∑ n ∈ range (Atlas71.Physical.Mixed.altitude 64485 88021 28892 (h+band.shift)), (finrank Ω (liftSpace g s t h (q.a*q.A) (q.b*q.B) n):ℚ)
-theorem layer_lower (sp : SupplyPrice7101) (pk : Site g s t h) (hl : 910 ≤ h) (hh : h ≤ 5516)
+  ∑ n ∈ range (Atlas71.Physical.Mixed.altitude 64450 88021 28892 (h+band.shift)), (finrank Ω (liftSpace g s t h (q.a*q.A) (q.b*q.B) n):ℚ)
+theorem layer_lower (sp : SupplyPrice7101) (pk : Site g s t h) (hl : 910 ≤ h) (hh : h ≤ 5526)
     (ha : 0 < q.a*q.A) (ha' : q.a*q.A < p7000)
     (hb : 0 < q.b*q.B) (hb' : q.b*q.B < p7000) :
     density h (q.a*q.A) (q.b*q.B)*h*88021*wall q*q.a*q.b ≤ 6*layerRank g s t h q := by
@@ -1993,7 +2209,7 @@ theorem Law.layer_upper (p : Law F J N D G) (l : PlaneLaw P F 1)
   exact Law.integrate p l ha hb (layer_bin (q:=tray F A B) (Nat.mul_pos ha hA) (Nat.mul_pos hb hB))
     (fun i _ j k hj => mul_le_mul_of_nonneg_left (he.mono i hj) hn)
     (fun i hi j => mul_nonneg hn (he.nonneg hi.le j))
-    (hh.right _ 0 le_rfl) (fun n i _ => hu n i) (Atlas71.Physical.Mixed.altitude 64485 88021 28892 (h+band.shift))
+    (hh.right _ 0 le_rfl) (fun n i _ => hu n i) (Atlas71.Physical.Mixed.altitude 64450 88021 28892 (h+band.shift))
 end Iris71.Geo.Radial.Sea
 end
 end
@@ -2036,7 +2252,7 @@ theorem Cue.regular (op : OrderPrice) (sp : SupplyPrice7101) (pk : Site g s t h)
   by_contra! hbig
   obtain ⟨h₀,h₁,hy₀,hxy,h₂,h₃,hA,hB,coh⟩ := he
   obtain ⟨fit,ha',_⟩ := coh _ _ _ hc hl hh
-  simp only [test,Bool.and_eq_true] at ok
+  simp only [test_eq,Bool.and_eq_true] at ok
   obtain ⟨⟨_,hgood⟩,hcost⟩ := ok
   let q := tray F u.A u.B
   let d := u.pitch r lo hi
@@ -2046,7 +2262,7 @@ theorem Cue.regular (op : OrderPrice) (sp : SupplyPrice7101) (pk : Site g s t h)
   have hg : d.good q u.step u.num = true := eq.symm ▸
     (show d.good (u.box r (planeA F) (planeB F)) u.step u.num = true from hgood)
   have hv : costCheck lo (r.al*u.A) (r.bl*u.B) (d.units q u.step u.num) (wall q) = true := by
-    rw [eq];exact hcost
+    rw [eq, d.units_box u r (planeA F) (planeB F) r.al r.bl]; exact hcost
   have hl' := h₀.trans hl
   have hh' := hh.trans h₁
   have hr := d.deficit hg (mass_grid l ha hb) (by omega : 0 < lo)
@@ -2082,11 +2298,16 @@ theorem scale_pos : 0 < (scale12:ℚ) := by norm_num [scale12]
 theorem capL_pos (hi : ℕ) : 0 < rat scale12 (capL hi) :=
   div_pos (by unfold capL; positivity) scale_pos
 theorem capL_bound (hh : h ≤ hi) :
-    ((jetRateBound (h+band.shift))+band.shift+h:ℚ) ≤ rat scale12 (capL hi) * ((129/1000)*p7000) := by
+    (9961+quoteHeight71 (h+band.shift):ℚ) ≤ rat scale12 (capL hi) * ((129/1000)*p7000) := by
   have hp : 0 < 129*p7000 := by decide
-  have hn : ((jetRateBound (h+band.shift))+band.shift+h)*1000*scale12 ≤ (129*p7000)*capL hi :=
-    (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
-      (show (jetRateBound (h+band.shift))+band.shift+h ≤ 9950+band.shift+quoteTop hi by have := band.small; unfold quoteTop jetRateBound; split_ifs <;> omega))).trans
+  have hm : quoteHeight71 (h+band.shift) ≤ finalQuote71 (hi+band.shift) := by
+    apply (quoteMono71 (Nat.add_le_add_right hh band.shift)).trans
+    unfold finalQuote71
+    split
+    · unfold quoteHeight71; split_ifs <;> omega
+    exact le_rfl
+  have hn : (9961+quoteHeight71 (h+band.shift))*1000*scale12 ≤ (129*p7000)*capL hi :=
+    (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.add_le_add_left hm _))).trans
       (Nat.lt_mul_div_succ _ hp).le
   have ht := Nat.cast_le (α:=ℚ) |>.mpr hn
   push_cast at ht
@@ -2274,7 +2495,7 @@ theorem Cue.valid (op : OrderPrice) (bp : BadPrice) (sp : SupplyPrice7101)
     (ok : u.test r lo hi = true) : r.validSea lo hi := by
   intro P F H g s t Γ h N pk hl hh ht hz l gr light hx hy ha ha' hb hb' _ _ hn _ _
   have hpre := ok
-  simp only [Cue.test,Bool.and_eq_true] at hpre
+  simp only [Cue.test_eq,Bool.and_eq_true] at hpre
   have he := coherent hpre.1.1
   have hc : Covered r (planeA F) (planeB F) := ⟨ha,ha',hb,hb'⟩
   obtain ⟨G,p⟩ := make_law l gr (he.2.2.1.trans_eq hy.symm)
@@ -2844,7 +3065,7 @@ theorem raw (p : Pitch) (q : Tray) (r k : ℕ) (g : Grid (mass q))
       ((denRoof:ℚ)-p.u)*series (r*k) (fun i => mass q i 0)) ≤ (p.units q r k:ℚ) := by
   have h := p.flat_sum hg g
   simp only [Pitch.roof] at h
-  unfold Pitch.units
+  rw [Pitch.units_eq]
   apply le_trans _ (nat_sub_up _ _)
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
   linarith only [h,show 0 ≤ (4:ℚ)*p.t*column q.A q.B (p.stop 0) by positivity,
@@ -2953,7 +3174,7 @@ theorem LayerCaps.finish_clip (a : LayerCaps q i j d w A B τ) (p : Fits r q h)
 def TrimPrice : Prop :=
   ∀ {g : Decoders} {s : K} {t Γ : Finset K} {h n i A B d : ℕ}
     {P : Ideal R} {F Q : R} {G : Root F} {H : Raw} {r : Tangent},
-    Site g s t h → 910 ≤ h → h ≤ 5516 → Γ ⊆ t →
+    Site g s t h → 910 ≤ h → h ≤ 5526 → Γ ⊆ t →
     PlaneLaw P F d → InGraph P F H → Law F (jetH H) (topH H) (botH H) G →
     Fits r (tray F A B) h →
     (∀ z ∈ Γ, Regular F (jetH H) (botH H) (point g s z)) →
@@ -3050,11 +3271,36 @@ structure Beam where
   z : ℕ
   s : ℕ
   g : ℕ
+def withBeam {α : Type} (t : Beam) (f : Beam → α) : α :=
+  match t with
+  | ⟨c, u, v, z, s, g⟩ =>
+    lnS c fun c => lnS u fun u => lnS v fun v => lnS z fun z => lnS s fun s => lnS g fun g =>
+    f ⟨c, u, v, z, s, g⟩
+theorem withBeam_eq {α : Type} (t : Beam) (f : Beam → α) : withBeam t f = f t := by
+  rcases t with ⟨c, u, v, z, s, g⟩; simp only [withBeam, lnS_eq]
+
 def Cue.beam (u : Cue) (r : Ticket) (lo hi : ℕ) : Beam :=
   let v := denRoof-u.vert r lo hi
   let z := 2*u.bend r lo hi
   let s := 2*capE lo*u.β*r.y
   ⟨u.origin r lo hi,u.horiz r lo hi,v,z,s+(s*z+(v-z)-1)/(v-z),s⟩
+
+def Cue.beamFast (u : Cue) (r : Ticket) (e sL : ℕ) : Beam :=
+  lnS (sL + u.α) fun α =>
+  lnS (2*r.x*r.y - r.y*r.y) fun d =>
+  lnS (2*e*(α*(r.y*88021+(r.x-r.y)*28892)+u.β*(r.y*u.B+28893))) fun org =>
+  lnS (2*e*(α*d+2*u.β*r.y)) fun hor =>
+  lnS (denRoof - 2*e*(α*(2*r.x-r.y)+2*u.β)) fun v =>
+  lnS (2*(e*(α*(d-r.x)+u.β*(2*r.y-1)))) fun z =>
+  lnS (2*e*u.β*r.y) fun s =>
+  lnS (v - z) fun vz =>
+  lnS (s + (s*z + vz - 1)/vz) fun ss =>
+  ⟨org, hor, v, z, ss, s⟩
+
+theorem Cue.beamFast_eq (u : Cue) (r : Ticket) (lo hi : ℕ) :
+    u.beamFast r (capE lo) (capL hi) = u.beam r lo hi := by
+  unfold Cue.beamFast Cue.beam Cue.origin Cue.horiz Cue.vert Cue.bend Cue.slope
+  simp only [lnS_eq, sq]
 namespace Beam
 def pad : ℕ := 740740740740740740741
 def mulAt (h : ℕ) := (3*h:ℚ)/denRoof
@@ -3137,7 +3383,7 @@ theorem Cue.short (hy : 0 < r.y) (hx : r.y ≤ r.x)
 
 theorem Cue.beam_excludes {P : Ideal R} {F : R} {G : Root F} {H : Raw}
     {g : Decoders} {s : K} {t Γ : Finset K} {d n : ℕ}
-    (tp : TrimPrice) (pk : Site g s t h) (hl : 910 ≤ h) (hh : h ≤ 5516)
+    (tp : TrimPrice) (pk : Site g s t h) (hl : 910 ≤ h) (hh : h ≤ 5526)
     (ht : Γ ⊆ t) (l : PlaneLaw P F d) (gr : InGraph P F H)
     (p : Law F (jetH H) (topH H) (botH H) G)
     (fit : Fits (u.tangent lo hi) (tray F u.A u.B) h)
@@ -3269,11 +3515,24 @@ variable {P : Ideal R} {F J D N : R} {G : Root F} {H : Raw} {A B n : ℕ}
 variable {g : Decoders} {s : K} {t Γ : Finset K} {q : Tray} {d : Pitch}
 
 def Cue.tiltTest (u : Cue) (r : Ticket) (lo hi : ℕ) :=
+  withTicket r fun r => withCue u fun u =>
+  lnS (capL hi) fun sL => lnS (capE lo) fun e =>
   let q := u.box r r.al r.bl
-  let t := u.beam r lo hi
-  let d := t.pitch u.B
-  u.pre r lo hi && t.check u.B && d.good q u.step u.num &&
-    costCheck lo (r.al*u.A) (r.bl*u.B) (d.units q u.step u.num) (wall q)
+  u.preFast r lo hi sL &&
+  withBeam (u.beamFast r e sL) fun t =>
+  t.check u.B &&
+  withPitch (t.pitch u.B) fun d =>
+  d.good q u.step u.num &&
+    lnS (wall q) fun wq =>
+    costCheck lo (r.al*u.A) (r.bl*u.B) (d.units q u.step u.num) wq
+
+theorem Cue.tiltTest_eq (u : Cue) (r : Ticket) (lo hi : ℕ) :
+    u.tiltTest r lo hi =
+      (u.pre r lo hi && (u.beam r lo hi).check u.B &&
+       ((u.beam r lo hi).pitch u.B).good (u.box r r.al r.bl) u.step u.num &&
+       costCheck lo (r.al*u.A) (r.bl*u.B) (((u.beam r lo hi).pitch u.B).units (u.box r r.al r.bl) u.step u.num) (wall (u.box r r.al r.bl))) := by
+  unfold Cue.tiltTest
+  simp only [withTicket_eq, withCue_eq, lnS_eq, Cue.preFast_eq, withBeam_eq, Cue.beamFast_eq, withPitch_eq, Bool.and_assoc]
 theorem Cue.tilt_regular (tp : TrimPrice) (sp : SupplyPrice7101) (pk : Site g s t h)
     (ht : Γ ⊆ t) (hl : lo ≤ h) (hh : h ≤ hi)
     (l : PlaneLaw P F 1) (gr : InGraph P F H)
@@ -3285,7 +3544,7 @@ theorem Cue.tilt_regular (tp : TrimPrice) (sp : SupplyPrice7101) (pk : Site g s 
   by_contra! hbig
   obtain ⟨h₀,h₁,hy₀,hxy,h₂,h₃,hA,hB,coh⟩ := he
   obtain ⟨fit,ha',_⟩ := coh _ _ _ hc hl hh
-  simp only [tiltTest,Bool.and_eq_true] at ok
+  simp only [tiltTest_eq,Bool.and_eq_true] at ok
   obtain ⟨⟨⟨_,hok⟩,hgood⟩,hcost⟩ := ok
   let q := tray F u.A u.B
   let d := (u.beam r lo hi).pitch u.B
@@ -3295,7 +3554,7 @@ theorem Cue.tilt_regular (tp : TrimPrice) (sp : SupplyPrice7101) (pk : Site g s 
   have hg : d.good q u.step u.num = true := eq.symm ▸
     (show d.good (u.box r (planeA F) (planeB F)) u.step u.num = true from hgood)
   have hv : costCheck lo (r.al*u.A) (r.bl*u.B) (d.units q u.step u.num) (wall q) = true := by
-    rw [eq];exact hcost
+    rw [eq, d.units_box u r (planeA F) (planeB F) r.al r.bl]; exact hcost
   have hl' := h₀.trans hl
   have hh' := hh.trans h₁
 
@@ -3306,13 +3565,13 @@ theorem Cue.tilt_regular (tp : TrimPrice) (sp : SupplyPrice7101) (pk : Site g s 
     (Nat.mul_le_mul_right u.A hc.1) (Nat.mul_le_mul_right u.B hc.2.2.1)
     ha hb hok hg hv (fun _ => fit'.layers_le)
     (fun _ i _ => beam_excludes tp pk hl' hh' ht l gr p fit' hs hbig eq hy₀ hxy hok i)
-    (Atlas71.Physical.Mixed.altitude 64485 88021 28892 (h+band.shift))
+    (Atlas71.Physical.Mixed.altitude 64450 88021 28892 (h+band.shift))
   exact he.not_ge hw
 theorem Cue.tilt_valid (tp : TrimPrice) (bp : BadPrice) (sp : SupplyPrice7101)
     (ok : u.tiltTest r lo hi = true) : r.validSea lo hi := by
   intro P F H g s t Γ h N pk hl hh ht hz l gr light hx hy ha ha' hb hb' _ _ hn _ _
   have hpre := ok
-  simp only [Cue.tiltTest,Bool.and_eq_true] at hpre
+  simp only [Cue.tiltTest_eq,Bool.and_eq_true] at hpre
   have he := coherent hpre.1.1.1
   have hc : Covered r (planeA F) (planeB F) := ⟨ha,ha',hb,hb'⟩
   obtain ⟨G,p⟩ := make_law l gr (he.2.2.1.trans_eq hy.symm)
@@ -3339,122 +3598,6 @@ end
 
 
 section
-set_option autoImplicit false
-set_option maxHeartbeats 1900000
-set_option maxRecDepth 18000
-set_option backward.isDefEq.respectTransparency false
-namespace Atlas71.Physical.Mixed.Numeric
-open Koala7054.Columns Koala7000.TriNodeRank Koala7000.Plucker
-private theorem extendCols (f : ℕ → ℤ) (m n : ℕ) (p : ℕ → ℤ)
-    (a b : ℤ) (ha : tally f m = a)
-    (hd : ∀ k : ℕ, k < n → 60 * f (m+k) = p (k+1) - p k)
-    (hb : 60*b = 60*a + (p n - p 0)) : tally f (m+n) = b := by
-  suffices he : 60 * tally f (m+n) = 60 * tally f m + (p n - p 0) by
-    rw [ha, ← hb] at he
-    omega
-  clear hb
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    have h₀ := ih (fun k hk => hd k (Nat.lt_succ_of_lt hk))
-    rw [Nat.add_succ, tally, mul_add, h₀, hd n (Nat.lt_succ_self _)]
-    ring
-
-/-- Pair consecutive columns in the middle range where the two clipped
-lengths agree. This removes a division by two from the summand. -/
-private theorem extendPairs (f : ℕ → ℤ) (m n : ℕ) (p : ℕ → ℤ)
-    (a b : ℤ) (ha : tally f m = a)
-    (hd : ∀ k : ℕ, k < n →
-      60 * (f (m+2*k) + f (m+2*k+1)) = p (k+1) - p k)
-    (hb : 60*b = 60*a + (p n - p 0)) : tally f (m+2*n) = b := by
-  suffices he : 60 * tally f (m+2*n) = 60 * tally f m + (p n - p 0) by
-    rw [ha, ← hb] at he
-    omega
-  clear hb
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    have h₀ := ih (fun k hk => hd k (Nat.lt_succ_of_lt hk))
-    rw [show m+2*n.succ = m+2*n+1+1 by omega, tally, tally, add_assoc,
-      mul_add, h₀, hd n (Nat.lt_succ_self _)]
-    ring
-
-private theorem score88021_64485_0 : tally (columnRank 64485 88021 28892) 1785 = 70031349180478140 := by
-  refine extendCols (columnRank 64485 88021 28892) 0 1785
-    (fun i => let x := (i:ℤ); 240*x^4-54260040*x^3+1414061922360*x^2+1414116182640*x)
-    0 70031349180478140 (by rfl) ?_ (by decide)
-  intro k hk
-  have hc0 : min (radius 28892 (0+k)+1)
-      (((((64485:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((0+k):ℕ)+radius 28892 (0+k)-1)+1).toNat/2) = (0+k)+1 := by
-    unfold radius; omega
-  have hr0 : radius 28892 (0+k) = (0+k) := by unfold radius; omega
-  simp only [columnRank]
-  rw [hc0, hr0]
-  simp only [quadratic]
-  push_cast
-  ring
-
-private theorem score88021_64485_1 : tally (columnRank 64485 88021 28892) 5355 = 541469762473516380 := by
-  refine extendPairs (columnRank 64485 88021 28892) 1785 1785
-    (fun i => let x := (i:ℤ); 10320*x^4-420375840*x^3+4512350288280*x^2+9072842012642040*x)
-    70031349180478140 541469762473516380 score88021_64485_0 ?_ (by decide)
-  intro k hk
-  have hc0 : min (radius 28892 (1785+2*k)+1)
-      (((((64485:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1785+2*k):ℕ)+radius 28892 (1785+2*k)-1)+1).toNat/2) = 1785-k := by
-    unfold radius; omega
-  have hr0 : radius 28892 (1785+2*k) = (1785+2*k) := by unfold radius; omega
-  have hc1 : min (radius 28892 (1785+2*k+1)+1)
-      (((((64485:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1785+2*k+1):ℕ)+radius 28892 (1785+2*k+1)-1)+1).toNat/2) = 1785-k := by
-    unfold radius; omega
-  have hr1 : radius 28892 (1785+2*k+1) = (1785+2*k+1) := by unfold radius; omega
-  simp only [columnRank]
-  rw [hc0, hc1, hr0, hr1]
-  simp only [quadratic]
-  push_cast [Nat.cast_sub (show k ≤ 1785 by omega)]
-  ring
-
-private theorem score88021_64485_2 : tally (columnRank 64485 88021 28892) 14447 = 2538467288632296000 := by
-  refine extendCols (columnRank 64485 88021 28892) 5355 9092
-    (fun i => let x := (i:ℤ); 630*x^4-43336260*x^3+614632178970*x^2+10699236430635060*x)
-    541469762473516380 2538467288632296000 score88021_64485_1 ?_ (by decide)
-  intro k hk
-  have hc0 : min (radius 28892 (5355+k)+1)
-      (((((64485:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((5355+k):ℕ)+radius 28892 (5355+k)-1)+1).toNat/2) = 0 := by
-    unfold radius; omega
-  have hr0 : radius 28892 (5355+k) = (5355+k) := by unfold radius; omega
-  simp only [columnRank]
-  rw [hc0, hr0]
-  simp only [quadratic]
-  push_cast
-  ring
-
-private theorem score88021_64485_3 : tally (columnRank 64485 88021 28892) 28893 = 3396922077076781472 := by
-  refine extendCols (columnRank 64485 88021 28892) 14447 14446
-    (fun i => let x := (i:ℤ); -810*x^4+51629580*x^3-1231388143830*x^2+13021620307660980*x)
-    2538467288632296000 3396922077076781472 score88021_64485_2 ?_ (by decide)
-  intro k hk
-  have hc0 : min (radius 28892 (14447+k)+1)
-      (((((64485:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((14447+k):ℕ)+radius 28892 (14447+k)-1)+1).toNat/2) = 0 := by
-    unfold radius; omega
-  have hr0 : radius 28892 (14447+k) = (28892-(14447+k)) := by unfold radius; omega
-  simp only [columnRank]
-  rw [hc0, hr0]
-  simp only [quadratic]
-  push_cast [Nat.cast_sub (show (14447+k) ≤ 28892 by omega)]
-  ring
-
-theorem score88021_64485 : nodeFee 88021 28892 64485 = 3396922077076781472 := score88021_64485_3
-
-def x88021_64485 : Stock := ⟨88021,28892,64485,15356474362984,783135738549456708,288523230842019288,15246162770275635472368,283076839756398456,73943983647320536⟩
-theorem valid88021_64485 : x88021_64485.Verified := by
-  apply Stock.verify x88021_64485 369979375806035561475168 4427
-  · exact (stats88021).trans (by decide)
-  · exact (score88021_64485).trans (by decide)
-  · decide
-end Atlas71.Physical.Mixed.Numeric
-end
-
-section
 set_option maxHeartbeats 3800000
 set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
@@ -3470,16 +3613,16 @@ variable {r : I → K} {g F : Decoders} {t : Finset K} {B V : Polynomial K}
 variable {a h τ C : ℕ} {w : K}
 
 def credit (A B h : ℕ) : ℤ :=
-  36*((A:ℤ)*B*(779906530890254092*h-267231053150479110268) -
+  36*((A:ℤ)*B*(779977433023629508*h-277185325853324148458) -
     ((A:ℤ)+B)*h*15246162770275635472368)
 
 theorem full_credit (A B h : ℕ) (ha : 0 < A) (hb : 0 < B) (hh : 2*h ≤ 131071+h) :
-    credit A B h ≤ 36*balance h 64485 178315 (131071+h) 88021 28892 28892 (28892/2) 0 0 (A-1) (B-1) +
-      (((A-1:ℕ):ℤ)+1)*(((B-1:ℕ):ℤ)+1)*rebate 64485 88021 28892 4836 (131071+h-2*h) (64485*178315) 0 := by
+    credit A B h ≤ 36*balance h 64450 178305 (131071+h) 88021 28892 28892 (28892/2) 0 0 (A-1) (B-1) +
+      (((A-1:ℕ):ℤ)+1)*(((B-1:ℕ):ℤ)+1)*rebate 64450 88021 28892 4800 (131071+h-2*h) (64450*178305) 0 := by
   have hc : Fintype.card I = 262144 := Fintype.card_fin _
-  have hx := valid88021_64485
+  have hx := valid88021_64450
   obtain ⟨ct,cd,ci,cg,cr,_⟩ := hx
-  unfold x88021_64485 at ct cd ci cg cr
+  unfold x88021_64450 at ct cd ci cg cr
   dsimp only at ct cd ci cg cr
   unfold credit balance rebate locBase ambBase
   rw [units,ct,cd,ci,cr,hc]
@@ -3489,38 +3632,42 @@ theorem full_credit (A B h : ℕ) (ha : 0 < A) (hb : 0 < B) (hh : 2*h ≤ 131071
   linarith only [hl,show 0 ≤ (A:ℤ)*B by positivity]
 
 theorem obtain_full (A₀ B₀ : ℕ) (ha : 0 < A₀) (hb : 0 < B₀) (c : Chord r g t B V F a w)
-    (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
-    (he : a+h = B.natDegree) (hlift : HasMixedLift g w t h τ C)
-    (hC : 7 ≤ C) (hlo : 970 ≤ h) (hhi : h ≤ 5516) :
-    ∃ U, Donor 88021 28892 (altitude 64485 88021 28892 h) (A₀-1) (B₀-1) g w t h τ C C
+    (agree : ∀ z ∈ t, 178305 ≤ (marks r (g z)).card)
+    (he : (a+1070 ≤ B.natDegree ∧ 1070 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h) (hlift : HasMixedLift g w t h τ C)
+    (hlo : 1004 ≤ h) (hhi : h ≤ 5526) :
+    ∃ nh ≤ h, ∃ U, Donor 88021 28892 (altitude 64450 88021 28892 nh) (A₀-1) (B₀-1) g w t (2*nh-h) τ C C
       (credit A₀ B₀ h) U := by
-  obtain ⟨low,hcap,Dpole,⟨Crt⟩,hnode,hres,q,hsize,hsplit⟩ := hlift
+  obtain ⟨low,hcap,nh,hd,hh,hlower,hdegAll,Dpole,⟨Crt⟩,hnode,hres,q,hsize,hsplit⟩ := hlift
+  have hshift : 131071+(2*nh-h)-2*nh = 131071+h-2*h := by omega
   obtain ⟨m₀⟩ := (hsplit 0).motion
   obtain ⟨m₁⟩ := (hsplit 1).motion
   let word : I → L := fun i => algebraMap K L (r i)
-  have hi : altitude 64485 88021 28892 h ≤ 7*K1.p := by
+  have hi : altitude 64450 88021 28892 nh ≤ 6*K1.p := by
     unfold altitude
-    change _ ≤ 7*2130706433
+    change _ ≤ 6*2130706433
     omega
-  refine ⟨impose Crt word 64485 88021 28892 0 0,hC,le_rfl,hcap,hi,?_,?_⟩
-  · have hp : h < K1.p := by change h < 2130706433; omega
-    have hr := Diag.physical_rank_up (by omega : 0 < h) hp Dpole Crt word 64485 178315
-      (131071+h) 88021 28892 0 0 (A₀-1) (B₀-1) 4836 (by decide) (by decide) (by decide)
+  refine ⟨nh,hd,impose Crt word 64450 88021 28892 0 0,low,le_rfl,hcap,hi,?_,?_⟩
+  · have hp : nh < K1.p := by change nh < 2130706433; omega
+    have hr := Diag.physical_rank_up (by omega : 0 < nh) hp Dpole Crt word 64450 178305
+      (131071+(2*nh-h)) 88021 28892 0 0 (A₀-1) (B₀-1) 4800 (by decide) (by decide) (by decide)
       (by omega) (by omega)
-    exact (full_credit A₀ B₀ h ha hb (by omega)).trans hr
+    rw [hshift] at hr
+    refine (full_credit A₀ B₀ h ha hb (by omega)).trans (le_trans ?_ hr)
+    exact add_le_add (mul_le_mul_of_nonneg_left
+      (balance_trim hd hh 64450 178305 88021 28892 (A₀-1) (B₀-1))
+      (by decide : (0:ℤ) ≤ 36)) le_rfl
   intro i ih P hP z hz u v m hm
-  have hdeg : (liftPoly (g z)).natDegree ≤ 131071+h := by
+  have hdeg : (liftPoly (g z)).natDegree ≤ 131071+(2*nh-h) := by
     rw [liftPoly,Polynomial.natDegree_map]
-    have hh := c.degree z hz
-    omega
+    exact hdegAll z hz
   have hit : ∀ j ∈ marks r (g z), (liftPoly (g z)).eval (nodeL j) = word j := by
     intro j hj
     have hj' := (Finset.mem_filter.mp hj).2
     dsimp only [liftPoly,nodeL,word]
     rw [Polynomial.eval_map_apply,hj']
   obtain ⟨ha',⟨hp,h₀⟩,h₁⟩ := hP
-  exact order_motion7 m₀ m₁ ha' (by omega) (by omega) hp hdeg (marks r (g z)) (agree z hz)
-    hit (hres z hz) hnode h₀ h₁ hsize hC hcap (ih.trans_le hi)
+  exact order_motion m₀ m₁ ha' (by omega) (by omega) hp hdeg (marks r (g z)) (agree z hz)
+    hit (hres z hz) hnode h₀ h₁ hsize low hcap (ih.trans_le hi)
     (Nat.sub_add_cancel ih.le).le (by rw [mul_add,←add_assoc];exact hm)
 end Atlas71.Physical.Mixed.Numeric
 
@@ -3532,13 +3679,13 @@ theorem cover_price {h A B : ℕ} (hh : band.start ≤ h) (ha : 0 < A) (hb : 0 <
     36*(density h A B * (h*88021) * (A*B*15356474362984)) ≤ (credit A B (h+band.shift):ℚ) := by
   have h0 := band.low
   have hd := band.small
-  have hp : 267231053150479110268 ≤ 779906530890254092*opening := by unfold opening;omega
+  have hp : 277185325853324148458 ≤ 779977433023629508*opening := by unfold opening;omega
   have hi : (band.start:ℚ) ≤ h := by exact_mod_cast hh
   have ha' : (0:ℚ) < A := by exact_mod_cast ha
   have hb' : (0:ℚ) < B := by exact_mod_cast hb
   have hl' : (0:ℚ) < band.start := by exact_mod_cast (show 0 < band.start by omega)
-  have hc : 0 ≤ 267231053150479110268 - 779906530890254092*(band.shift:ℚ) := by
-    have : (band.shift:ℚ) ≤ 99 := by exact_mod_cast hd
+  have hc : 0 ≤ 277185325853324148458 - 779977433023629508*(band.shift:ℚ) := by
+    have : (band.shift:ℚ) ≤ 114 := by exact_mod_cast hd
     linarith
   unfold density baseCost principal credit
   push_cast [Nat.cast_sub hp]
@@ -3553,8 +3700,8 @@ theorem cover_price {h A B : ℕ} (hh : band.start ≤ h) (ha : 0 < A) (hb : 0 <
 theorem donor_price : SupplyPrice7101 := by
   intro g w t h A B pk _ _ ha _ hb _
   obtain ⟨⟨r,B₀,V,F,a,c,agree,he⟩,lo,hi,hs,_,hlift⟩ := pk
-  obtain ⟨U,hu⟩ := obtain_full A B ha hb c agree he hlift (by omega) lo hi
-  exact le_of_mul_le_mul_left ((cover_price hs ha hb).trans hu.sum_rank) (by norm_num : (0:ℚ) < 36)
+  obtain ⟨nh,hd,U,hu⟩ := obtain_full A B ha hb c agree he hlift lo hi
+  exact le_of_mul_le_mul_left ((cover_price hs ha hb).trans (hu.sum_rank_upper (Atlas71.Physical.Mixed.altitude_le 64450 88021 28892 hd))) (by norm_num : (0:ℚ) < 36)
 end Iris71.Geo.Radial.Sea
 end
 end
@@ -3566,9 +3713,9 @@ variable [band : Mode]
 theorem wide_price : WideValue := by
   intro g w t Γ h d e m f pk _ _ hs hp hl hf ha hd hv
   obtain ⟨⟨r,B,V,F,a,ch,agree,eq⟩,lo,hi,_⟩ := pk
-  refine repeat_bound (pair_injective g w).injOn (samples72_b ch agree eq (by omega) hi hs)
-    (weight_nn72_b _) hp hl ?_ hf ha hd hv
-  unfold weight72_b rayRadius
+  refine repeat_bound (pair_injective g w).injOn (samples72 ch agree (by omega) (by omega) hi hs)
+    (weight_nn72 _) hp hl ?_ hf ha hd hv
+  unfold weight72 rayRadius
   push_cast
   have hm : (0:ℚ) < m := by exact_mod_cast hp
   have hp₀ : (0:ℚ) < p7000 := by norm_num [p7000]

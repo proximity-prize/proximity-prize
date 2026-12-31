@@ -8,11 +8,8 @@ import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.FreeModule.Basic
 import Mathlib.RingTheory.EuclideanDomain
 import Mathlib.Tactic.Linarith
-
 set_option linter.all false
 set_option Elab.async false
-
-section UnitTiny7101
 /- The order-three pivot is shared by both interpolation problems. -/
 set_option linter.unusedSectionVars false
 /- PivotCount71 -/
@@ -524,26 +521,3 @@ variable {x : ι ↪ F} {y : ι → F} {a : F} {g D : ℕ}
 end Koala73.Pivot7101
 end
 end
-end UnitTiny7101
-
-section UnitGate7101
-/- GoalPacket7101 -/
-section GateDefinitions
-namespace GoalPacket7101
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-def ExcludeAt (budget lower upper : ℕ) : Prop :=
-  ∀ {r : I → K} {g : Decoders} {t : Finset K} {B V : Polynomial K}
-    {F : Decoders} {a : ℕ} {w : K},
-    Chord r g t B V F a w →
-    budget = t.card →
-    (∀ z ∈ t, 178315 ≤ (marks r (g z)).card) →
-    a + lower ≤ B.natDegree →
-    B.natDegree ≤ a + upper → False
-
-abbrev Exclude (lower upper : ℕ) := ExcludeAt 245700000000000000 lower upper
-
-def Low : Prop := ExcludeAt 245700000000000000 1 969
-def High : Prop := ExcludeAt 250220000000000000 970 5516
-end GoalPacket7101
-end GateDefinitions
-end UnitGate7101

@@ -1,358 +1,11 @@
+import ProximityPrize.SubmissionLower.EnhanceForce
 import ProximityPrize.SubmissionLower.GateMass7112
-import ProximityPrize.SubmissionLower.North055
+import ProximityPrize.SubmissionLower.Sky056
 import ProximityPrize.SubmissionLower.SkyPackedRows
-import ProximityPrize.SubmissionLower.Cross
-import ProximityPrize.SubmissionLower.Sky031
-
+import ProximityPrize.SubmissionLower.JointSources
+import ProximityPrize.SubmissionLower.JointAlign
 set_option linter.all false
 set_option Elab.async false
-
-
--- Adapted from Harry0597 65f503b22 Prolong.lean
-section
-set_option maxHeartbeats 2500000
-set_option maxRecDepth 18000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Geo.DivisorBox
-
-open MvPolynomial Atlas71 Atlas71.Multi Koala73.Geometry Flow Ruling
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-open scoped Classical
-variable {F : R} {g : Decoders} {w₀ : K}
-
-/-- At jet index one, project the coefficients to the base field. If the
-projection is a multiple of the original equation, differentiate along the
-physical jets. Its second jet coefficient then certifies nondivisibility. -/
-theorem prolong (hy : wt (idxF slots) F = 1) :
-    ∃ V : R, ¬ F ∣ V ∧ wt (jetF slots) V ≤ wt (jetF slots) F ∧
-      wt (idxF slots) V ≤ 2 ∧
-      (∀ j : Fin 2, wt (seedF slots j) V ≤ wt (seedF slots j) F) ∧
-      (∀ z : K, MvPolynomial.aeval (point g w₀ z) F = 0 →
-        MvPolynomial.aeval (point g w₀ z) V = 0) := by
-  have hw : degreeOf 2 F = 0 := by
-    apply Nat.eq_zero_of_le_zero
-    apply degreeOf_le_iff.mpr
-    intro m hm
-    have h : m 1 + 2*m 2 ≤ 1 := (Finset.le_sup (f:=idxF slots) hm).trans hy.le
-    omega
-  have h₁ : planeY F = 1 := by
-    have he : wt (idxF slots) F = planeY F := by
-      apply le_antisymm
-      · apply Finset.sup_le
-        intro m hm
-        change m 1 + 2*m 2 ≤ degreeOf 1 F
-        rw [Nat.eq_zero_of_le_zero (degreeOf_le_iff.mp hw.le m hm)]
-        exact degreeOf_le_iff.mp le_rfl m hm
-      · apply degreeOf_le_iff.mpr
-        intro m hm
-        exact (Nat.le_add_right (m 1) (2*m 2)).trans (Finset.le_sup (f:=idxF slots) hm)
-    exact he.symm.trans hy
-  have hf : F ≠ 0 := by
-    intro hz
-    rw [hz] at h₁
-    simp [planeY] at h₁
-  obtain ⟨H,l⟩ := Flow.choose_lift hf
-  have hs : Ruling.Bound H (wt (jetF slots) F) 1 (fun j => wt (seedF slots j) F) := by
-    apply Ruling.bound_raw.mpr
-    apply (box_mem slots).mpr
-    have hi : wt (idxF slots) (includeRaw H) ≤ wt (idxF slots) F := Finset.sup_mono l.small
-    exact ⟨Finset.sup_mono l.small,hi.trans hy.le,fun _ => Finset.sup_mono l.small⟩
-  by_cases hd : F ∣ includeRaw H
-  · obtain ⟨_,hn⟩ := l.regular (by omega) (by rw [h₁];decide) hw hd
-    have hfree := (l.fits hw).free
-    have hk := (box_mem slots).mp (Ruling.bound_raw.mp hs.move)
-    refine ⟨includeRaw (Flow.move H),?_,hk.1,hk.2.1,hk.2.2,?_⟩
-    · rintro ⟨Q,hQ⟩
-      apply hn
-      have hz : pderiv 2 F = 0 := pderiv_eq_zero_of_notMem_vars
-        (fun h => mem_vars_iff_degreeOf_ne_zero.mp h hw)
-      have he : pderiv 2 (includeRaw (Flow.move H)) = includeRaw (Flow.slope H) := by
-        rw [includeRaw,pderiv_map,Ruling.active_slope hfree]
-      rw [←he,hQ]
-      simp only [Derivation.leibniz,smul_eq_mul,hz,mul_zero,add_zero,zero_add]
-      exact dvd_mul_right _ _
-    intro z hz
-    rw [raw_eval,move_eval _ _ _ _ hfree,l.zeros g w₀ z hz,dX_zero,map_zero]
-  have hk := (box_mem slots).mp (Ruling.bound_raw.mp hs)
-  refine ⟨includeRaw H,hd,hk.1,hk.2.1.trans (by decide),hk.2.2,?_⟩
-  intro z hz
-  rw [raw_eval,l.zeros g w₀ z hz,map_zero]
-
-end Iris71.Geo.DivisorBox
-end
-end
-
--- Adapted from Harry0597 65f503b22 EnhanceForce.lean
-section
-set_option maxHeartbeats 3000000
-set_option maxRecDepth 18000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Geo.DivisorBox
-open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset
-open MvPolynomial (aeval)
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-open scoped Classical
-variable {F Q V H : R} {i j l G C : ℕ} {t : ℚ} {x : Fin 5 → Ω}
-variable {N : Net Ω (Fin 5)} {A : Fin 2 → ℕ}
-
-def Presented (N : Net Ω (Fin 5)) (C : ℕ) : Prop :=
-  ∃ (g : Decoders) (w : K) (Γ : Finset K) (G : ℕ) (A : Fin 2 → ℕ), 2*C ≤ G ∧
-    ∀ (i : ℕ) (f : R), f ∈ N.V i ↔ f ∈ boxSpace slots Ω 88021 28892 A ∧
-      ∀ x ∈ marks5 g w Γ, WOrd (loadWeights G C) x f i
-
-private theorem first_factor (hy : wt (idxF slots) H = 1) :
-    ∃ F : R, F ∣ H ∧ Prime F ∧ wt (idxF slots) F = 1 := by
-  induction H using UniqueFactorizationMonoid.induction_on_prime with
-  | h₁ => simp [wt] at hy
-  | h₂ c hc =>
-    obtain ⟨q,hq,rfl⟩ := MvPolynomial.isUnit_iff_eq_C_of_isReduced.mp hc
-    have hu := hq.ne_zero
-    simp [wt,MvPolynomial.support_C,hu,idxF] at hy
-  | h₃ f q hf hq ih =>
-    have he : wt (idxF slots) q + wt (idxF slots) f = 1 :=
-      (sup_weight_mul_field _ (idxF_add slots) hq.ne_zero hf).symm.trans hy
-    by_cases h : wt (idxF slots) q = 1
-    · exact ⟨q,dvd_mul_right ..,hq,h⟩
-    obtain ⟨F,hd,hF,hf⟩ := ih (by omega)
-    exact ⟨F,hd.trans (dvd_mul_left ..),hF,hf⟩
-
-private theorem size_swap {u : (Fin 5 →₀ ℕ) → ℕ}
-    (hu : ∀ a b, u (a+b) = u a + u b) (hl : l ≤ j)
-    (hf : F ≠ 0) (hq : Q ≠ 0) (hv : V ≠ 0) (hd : wt u V ≤ 2 * wt u F) :
-    wt u (F^(j-l) * (Q*V^l)) ≤ wt u (F^(j+l)*Q) := by
-  have mul {f g : R} (h : f ≠ 0) (h' : g ≠ 0) :
-      wt u (f*g) = wt u f + wt u g := sup_weight_mul_field _ hu h h'
-  rw [mul (pow_ne_zero _ hf) (mul_ne_zero hq (pow_ne_zero _ hv)),
-    mul hq (pow_ne_zero _ hv),mul (pow_ne_zero _ hf) hq,
-    wt_pow hu hf,wt_pow hu hv,wt_pow hu hf,Nat.add_mul,Nat.sub_mul]
-  have hd' := Nat.mul_le_mul_left l hd
-  rw [show l * (2 * wt u F) = 2 * (l * wt u F) by ring] at hd'
-  have := Nat.mul_le_mul_right (wt u F) hl
-  omega
-
-private theorem box_swap (hl : l ≤ j)
-    (hf : F ≠ 0) (hq : Q ≠ 0) (hv : V ≠ 0) (hy : wt (idxF slots) F = 1)
-    (h₀ : wt (jetF slots) V ≤ wt (jetF slots) F)
-    (h₁ : wt (idxF slots) V ≤ 2)
-    (h₂ : ∀ i, wt (seedF slots i) V ≤ wt (seedF slots i) F)
-    (hs : F^(j+l)*Q ∈ boxSpace slots Ω 88021 28892 A) :
-    F^(j-l) * (Q*V^l) ∈ boxSpace slots Ω 88021 28892 A := by
-  obtain ⟨a,b,c⟩ := (box_mem slots).mp hs
-  exact (box_mem slots).mpr
-    ⟨(size_swap (jetF_add slots) hl hf hq hv (by omega)).trans a,
-     (size_swap (idxF_add slots) hl hf hq hv (by omega)).trans b,
-     fun i => (size_swap (seedF_add slots i) hl hf hq hv
-       (by have := h₂ i;omega)).trans (c i)⟩
-
-private def order (w : Fin 5 → ℕ) (x : Fin 5 → Ω) (F : R) := lowest w (around x F)
-
-private theorem order_mul (w : Fin 5 → ℕ) (x : Fin 5 → Ω)
-    (hf : F ≠ 0) (hq : Q ≠ 0) : order w x (F*Q) = order w x F + order w x Q := by
-  unfold order
-  rw [map_mul]
-  exact lowest_mul _ ((map_ne_zero_iff _ (around_injective x)).mpr hf)
-    ((map_ne_zero_iff _ (around_injective x)).mpr hq)
-
-private theorem order_pow (w : Fin 5 → ℕ) (x : Fin 5 → Ω)
-    (hf : F ≠ 0) (n : ℕ) : order w x (F^n) = n * order w x F := by
-  induction n with
-  | zero =>
-    rw [pow_zero,Nat.zero_mul]
-    have hs := order_mul w x (one_ne_zero : (1:R) ≠ 0) one_ne_zero
-    rw [one_mul] at hs
-    omega
-  | succ n ih =>
-    rw [pow_succ,order_mul w x (pow_ne_zero _ hf) hf,ih,Nat.succ_mul]
-
-private theorem weight_gap (hg : 2*C ≤ G) (d : Fin 5 →₀ ℕ) :
-    d = 0 ∨ Finsupp.weight (loadWeights G C) d = C ∨
-      2*C ≤ Finsupp.weight (loadWeights G C) d := by
-  rw [weight_formula]
-  rcases Nat.eq_zero_or_pos (headSize d) with h|h
-  · rw [h,mul_zero,zero_add]
-    rcases Nat.eq_zero_or_pos (tailSize d) with u|u
-    · left
-      unfold headSize at h
-      unfold tailSize at u
-      ext k
-      fin_cases k <;> simp <;> omega
-    by_cases h₁ : tailSize d = 1
-    · exact Or.inr (Or.inl (by rw [h₁,mul_one]))
-    exact Or.inr (Or.inr (by rw [mul_comm 2];exact Nat.mul_le_mul_left _ (by omega)))
-  exact Or.inr (Or.inr (hg.trans ((Nat.le_mul_of_pos_right _ h).trans (Nat.le_add_right _ _))))
-
-private theorem order_gap (hg : 2*C ≤ G) (hf : F ≠ 0)
-    (hp : 0 < order (loadWeights G C) x F) :
-    order (loadWeights G C) x F = C ∨ 2*C ≤ order (loadWeights G C) x F := by
-  have hn := (map_ne_zero_iff _ (around_injective x)).mpr hf
-  obtain ⟨d,_,he⟩ := Finset.exists_mem_eq_inf'
-    (MvPolynomial.support_nonempty.mpr hn) (Finsupp.weight (loadWeights G C))
-  unfold order lowest at hp ⊢
-  rw [dite_eq_left hn,he] at hp ⊢
-  exact (weight_gap hg d).resolve_left (by rintro rfl;simp at hp)
-
-private theorem order_adjacent (hg : 2*C ≤ G) (hf : F ≠ 0) (hv : V ≠ 0)
-    (he : aeval x F = 0 → aeval x V = 0)
-    (hp : 0 < order (loadWeights G C) x F) :
-    C ≤ order (loadWeights G C) x V := by
-  have h : WOrd (loadWeights G C) x F 1 := (WOrd.iff_lowest hf).mpr hp
-  have hz := he (h.vanish (by decide))
-  apply (WOrd.iff_lowest hv).mp
-  intro d hd
-  rcases weight_gap hg d with e|e|e
-  · subst d
-    exact False.elim ((MvPolynomial.mem_support_iff.mp hd) ((around_eval _ _).trans hz))
-  · exact e.ge
-  omega
-
-private theorem order_swap (hl : l ≤ j) (hg : 2*C ≤ G)
-    (hf : F ≠ 0) (hq : Q ≠ 0) (hv : V ≠ 0)
-    (he : aeval x F = 0 → aeval x V = 0)
-    (hs : WOrd (loadWeights G C) x (F^(j+l)*Q) i) :
-    WOrd (loadWeights G C) x (F^(j-l) * (Q*V^l)) (min (i-l*C) ((j+(j-l))*C)) := by
-  let w := loadWeights G C
-  have h : i ≤ order w x (F^(j+l)*Q) :=
-    (WOrd.iff_lowest (mul_ne_zero (pow_ne_zero _ hf) hq)).mp hs
-  apply (WOrd.iff_lowest (mul_ne_zero (pow_ne_zero _ hf) (mul_ne_zero hq (pow_ne_zero _ hv)))).mpr
-  change _ ≤ order w x (F^(j-l) * (Q*V^l))
-  rw [order_mul _ _ (pow_ne_zero _ hf) hq,order_pow _ _ hf] at h
-  rw [order_mul _ _ (pow_ne_zero _ hf) (mul_ne_zero hq (pow_ne_zero _ hv)),
-    order_mul _ _ hq (pow_ne_zero _ hv),order_pow _ _ hf,order_pow _ _ hv]
-  by_cases h₀ : order w x F = 0
-  · rw [h₀,mul_zero] at h ⊢
-    omega
-  have hV : C ≤ order w x V := order_adjacent hg hf hv he (Nat.pos_of_ne_zero h₀)
-  have hlV := Nat.mul_le_mul_left l hV
-  have hlC := Nat.mul_le_mul_right C hl
-  rcases order_gap (x:=x) hg hf (Nat.pos_of_ne_zero h₀) with e|e
-  · change order w x F = C at e
-    rw [e,Nat.add_mul] at h
-    rw [e,Nat.sub_mul]
-    omega
-  have hlF : (j-l)*(2*C) ≤ (j-l)*order w x F := Nat.mul_le_mul_left _ e
-  rw [show (j-l)*(2*C) = 2*((j-l)*C) by ring,Nat.sub_mul] at hlF
-  rw [Nat.add_mul,Nat.sub_mul]
-  omega
-
-private theorem gate_swap (hl : l ≤ j) (ht : t < (j:ℚ)*C)
-    (hi : t + (j:ℚ)*C < i) :
-    t + ((j-l : ℕ):ℚ)*C < ↑(min (i-l*C) ((j+(j-l))*C) : ℕ) := by
-  rw [Nat.cast_min]
-  apply lt_min
-  · have hc : (i:ℚ) - l*C ≤ ↑(i-l*C:ℕ) := by
-      rw [sub_le_iff_le_add]
-      exact_mod_cast (show i ≤ i-l*C+l*C by omega)
-    rw [Nat.cast_sub hl]
-    exact lt_of_lt_of_le (by linarith only [hi]) hc
-  push_cast
-  linarith only [ht]
-
-private theorem Presented.step (pr : Presented N C) (hf : Force N t C H)
-    (hp : Prime F) (hd : F ∣ H) (hy : wt (idxF slots) F = 1)
-    (hl : l ≤ j) (ht : t < (j:ℚ)*C) (hi : i ≤ N.T) (hu : t + (j:ℚ)*C < i)
-    (hq : F^(j+l)*Q ∈ N.V i) : F ∣ Q := by
-  by_cases hn : Q = 0
-  · rw [hn];exact dvd_zero _
-  obtain ⟨g,w,Γ,G,A,hg,ha⟩ := pr
-  obtain ⟨V,hv,h₀,h₁,h₂,he⟩ := prolong (g:=g) (w₀:=w) hy
-  have hz : V ≠ 0 := fun h => hv (h.symm ▸ dvd_zero _)
-  let d := min (i-l*C) ((j+(j-l))*C)
-  have hle : d ≤ N.T := le_trans (min_le_left ..) ((Nat.sub_le _ _).trans hi)
-  have hp' := (ha _ _).mp hq
-  have hm : F^(j-l) * (Q*V^l) ∈ N.V d := by
-    apply (ha _ _).mpr
-    refine ⟨box_swap hl hp.ne_zero hn hz hy h₀ h₁ h₂ hp'.1,?_⟩
-    rintro x ⟨v,hv',rfl⟩
-    exact order_swap hl hg hp.ne_zero hn hz (he v) (hp'.2 _ ⟨v,hv',rfl⟩)
-  have hd' := (pow_dvd_pow_of_dvd hd _).trans
-    (hf.2 _ hle _ (gate_swap hl ht hu) _ hm)
-  rw [pow_succ] at hd'
-  have hdiv : F ∣ Q*V^l :=
-    (mul_dvd_mul_iff_left (pow_ne_zero _ hp.ne_zero)).mp hd'
-  exact (hp.dvd_or_dvd hdiv).resolve_right (fun h => hv (hp.dvd_of_dvd_pow h))
-
-private theorem Presented.more (pr : Presented N C) (hf : Force N t C H)
-    (hp : Prime F) (hd : F ∣ H) (hy : wt (idxF slots) F = 1)
-    (ht : t < (j:ℚ)*C) (hi : i ≤ N.T) (hu : t + (j:ℚ)*C < i)
-    {f : R} (hq : f ∈ N.V i) (r : ℕ) (hr : r ≤ j) :
-    F^(j+r+1) ∣ f := by
-  induction r with
-  | zero => exact (pow_dvd_pow_of_dvd hd _).trans (hf.2 i hi j hu f hq)
-  | succ r ih =>
-    have hv : F^(j+(r+1)) ∣ f := by rw [← add_assoc];exact ih (by omega)
-    obtain ⟨Q,rfl⟩ := hv
-    have hb := pr.step hf hp hd hy hr ht hi hu hq
-    rw [pow_succ]
-    exact mul_dvd_mul_left _ hb
-
-private theorem positive_jet (hy : wt (idxF slots) F = 1) :
-    1 ≤ wt (jetF slots) F := by
-  by_contra h
-  have hz : wt (idxF slots) F ≤ 0 := by
-    apply Finset.sup_le
-    intro d hd
-    have hu : jetF slots d ≤ 0 := (Finset.le_sup (f:=jetF slots) hd).trans (show wt (jetF slots) F ≤ 0 by omega)
-    unfold jetF at hu
-    unfold idxF
-    omega
-  omega
-
-/-- When the index of the common divisor is one, an additional first-order
-factor can be forced repeatedly above the second copy of the gate. -/
-theorem Presented.boost (pr : Presented N C) (hf : Force N t C H)
-    (hy : wt (idxF slots) H = 1) (hr : l ≤ j)
-    (ht : 0 < l → t < (j:ℚ)*C) (hi : i ≤ N.T) (hu : t + (j:ℚ)*C < i) :
-    ∃ W : R, W ≠ 0 ∧ (∀ f ∈ N.V i, W ∣ f) ∧
-      (j+1)*wt (jetF slots) H + l ≤ wt (jetF slots) W ∧
-      (j+1)*wt (idxF slots) H + l ≤ wt (idxF slots) W ∧
-      ∀ a, (j+1)*wt (seedF slots a) H ≤ wt (seedF slots a) W := by
-  obtain ⟨F,hd,hp,hy'⟩ := first_factor hy
-  refine ⟨H^(j+1)*F^l,mul_ne_zero (pow_ne_zero _ hf.1) (pow_ne_zero _ hp.ne_zero),?_,?_,?_,?_⟩
-  · intro f h
-    have hdiv := hf.2 _ hi _ hu _ h
-    rcases Nat.eq_zero_or_pos l with e|hpos
-    · rw [e,pow_zero,mul_one]; exact hdiv
-    have hm := pr.more hf hp hd hy' (ht hpos) hi hu h l hr
-    obtain ⟨S,hS⟩ := hd
-    have hs : S ≠ 0 := by rintro rfl;exact hf.1 (by rw [hS,mul_zero])
-    have hrp : IsRelPrime F S := by
-      apply hp.irreducible.isRelPrime_iff_not_dvd.mpr
-      rintro ⟨T,hT⟩
-      have hT' : T ≠ 0 := by rintro rfl;exact hs (by rw [hT,mul_zero])
-      have h₁ : wt (idxF slots) H = wt (idxF slots) F + wt (idxF slots) S := by
-        rw [hS];exact sup_weight_mul_field _ (idxF_add slots) hp.ne_zero hs
-      have h₂ : wt (idxF slots) S = wt (idxF slots) F + wt (idxF slots) T := by
-        rw [hT];exact sup_weight_mul_field _ (idxF_add slots) hp.ne_zero hT'
-      omega
-    have hp' : F^(j+l+1)*S^(j+1) ∣ f :=
-      (IsRelPrime.pow hrp).mul_dvd hm ((pow_dvd_pow_of_dvd (show S ∣ H by
-        rw [hS];exact dvd_mul_left ..) _).trans hdiv)
-    rw [hS,mul_pow,show F^(j+1)*S^(j+1)*F^l = F^(j+l+1)*S^(j+1) by
-      rw [show j+l+1=j+1+l by omega,pow_add];ring]
-    exact hp'
-  · have hw : wt (jetF slots) (H^(j+1)*F^l) =
-        wt (jetF slots) (H^(j+1)) + wt (jetF slots) (F^l) :=
-      sup_weight_mul_field _ (jetF_add slots) (pow_ne_zero _ hf.1) (pow_ne_zero _ hp.ne_zero)
-    rw [hw,wt_pow (jetF_add slots) hf.1,wt_pow (jetF_add slots) hp.ne_zero]
-    exact Nat.add_le_add_left (Nat.le_mul_of_pos_right _ (positive_jet hy')) _
-  · have hw : wt (idxF slots) (H^(j+1)*F^l) =
-        wt (idxF slots) (H^(j+1)) + wt (idxF slots) (F^l) :=
-      sup_weight_mul_field _ (idxF_add slots) (pow_ne_zero _ hf.1) (pow_ne_zero _ hp.ne_zero)
-    rw [hw,wt_pow (idxF_add slots) hf.1,wt_pow (idxF_add slots) hp.ne_zero,hy',mul_one]
-  · intro a
-    have hw : wt (seedF slots a) (H^(j+1)*F^l) =
-        wt (seedF slots a) (H^(j+1)) + wt (seedF slots a) (F^l) :=
-      sup_weight_mul_field _ (seedF_add slots a) (pow_ne_zero _ hf.1) (pow_ne_zero _ hp.ne_zero)
-    rw [hw,wt_pow (seedF_add slots a) hf.1]
-    exact Nat.le_add_right _ _
-
-end Iris71.Geo.DivisorBox
-end
-end
-
-section UnitTwoPane7112
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 2500000
@@ -362,8 +15,6 @@ set_option backward.isDefEq.respectTransparency false
 namespace Atlas71.Physical.Revised
 def limits : Fin 2 → ℕ := ![3119999,276799]
 end Atlas71.Physical.Revised
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -466,8 +117,6 @@ def secondProjection : Projection where
 
 end Iris71.Geo
 end
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -560,8 +209,6 @@ end Projection
 
 end Iris71.Geo
 end
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -631,8 +278,6 @@ end Projection
 
 end Iris71.Geo
 end
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -690,8 +335,6 @@ end Projection
 
 end Iris71.Geo
 end
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -767,8 +410,6 @@ end Projection
 
 end Iris71.Geo
 end
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -825,8 +466,6 @@ def Projection.lens (p : Projection) : Lens (Fin 4) (Fin 1) (Fin 1) where
 
 end Iris71.Geo
 end
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -872,8 +511,6 @@ end Projection
 
 end Iris71.Geo
 end
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -893,8 +530,6 @@ structure WindowSurvey (N : Net Ω (Fin 5)) (G C : ℕ) (E : ℚ) {M : ℕ}
     tab.R i ≤ 6 * (finrank Ω (N.V j):ℚ) / (92151602049024 * ∏ u, ((Atlas71.Physical.Revised.limits u:ℚ)+1))
 end Iris71.Geo
 end
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -928,8 +563,6 @@ theorem tuned_transverse_width (hc : c ≠ 0) (hpr : Primitive V)
 end Iris71.Geo
 end
 
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -990,8 +623,6 @@ theorem tuned_transverse_rank
   linarith only [hh]
 end Iris71.Geo
 end
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -1038,8 +669,6 @@ theorem WindowSurvey.synchronized (ss : WindowSurvey N G C E tab) {i : ℕ}
   exact ⟨t,d,f,ht,he,q,u,ss.cross hi he he q u⟩
 end Iris71.Geo
 end
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -1120,8 +749,6 @@ theorem tuned_reverse_rank
 end Iris71.Geo
 end
 
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -1153,8 +780,6 @@ theorem WindowSurvey.reverseSynchronized (ss : WindowSurvey N G C E tab) {i : �
   exact ⟨t,d,f,ht,he,q,u,tuned_reverse_rank (ss.box t) hm q u⟩
 end Iris71.Geo
 end
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -1188,8 +813,6 @@ theorem other_width (hc : c ≠ 0) (hpr : Primitive V)
 end Iris71.Geo
 end
 
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -1252,8 +875,6 @@ theorem other_rank
 end Iris71.Geo
 end
 
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -1301,8 +922,6 @@ theorem WindowSurvey.otherSynchronized (ss : WindowSurvey N G C E tab) {i : ℕ}
 end Iris71.Geo
 end
 
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -1383,8 +1002,6 @@ theorem opposite_rank
 end Iris71.Geo
 end
 
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -1447,8 +1064,6 @@ lemma Alignment.same {R : ℚ} (p : Residual4 R) : Alignment p 5 p.toResidual3 :
 end Motion
 end Iris71
 
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -1566,11 +1181,11 @@ open Finset Koala73.Geometry
 open scoped Classical
 variable {a b s r z x u y q m δ : ℚ} {j l : ℕ} {d : ℕ → ℕ}
 def childBandClock (u s b δ : ℚ) :=
-  band u (if u ≤ s then s else δ) b
+  band u δ b
 def endRunClock (u s b δ : ℚ) := run4 (band u s b) (band u s b * childBandClock u s b δ) (band u s b * childBandClock u s b δ * (b/(u+b)))
 def endFeeClock (u s b δ : ℚ) := fee4 (band u s b) (band u s b * childBandClock u s b δ) (band u s b * childBandClock u s b δ * (b/(u+b))) u s
 theorem childBandClock_pos (hu : 0 < u) (hs : 0 < s) (hδ : 0 < δ) (hb : 0 ≤ b) : 0 < childBandClock u s b δ :=
-  band_pos hu (by split; exact hs; exact hδ) hb
+  band_pos hu hδ hb
 theorem end_factorsClock (hu : 0 < u) (hs : 0 < s) (hδ : 0 < δ) (hb : 0 ≤ b) :
     Factors 4 (endRunClock u s b δ) (endFeeClock u s b δ) := by
   have := band_pos hu hs hb
@@ -1582,10 +1197,7 @@ theorem child_shiftClock (hu : 0 < u) (hs : 0 < s) (hδ : 0 < δ) (hδs : δ ≤
   have hb : 0 ≤ b := by linarith
   have ha := band_pos hu hs hb
   have hd := childBandClock_pos hu hs hδ hb
-  have hrc : r ≤ (if u ≤ s then s else δ) := by
-    split
-    · exact hr.trans (hδs)
-    exact hr
+  have hrc := hr
   refine ⟨by linarith,?_,fun _ hj _ hh => run4_post (by omega : l ≤ 2) le_rfl hj hh⟩
   intro j hj _
   interval_cases j
@@ -1602,16 +1214,22 @@ variable {E : (Fin 3 ⊕ κ) ≃ σ} {A : κ → ℕ} {V : Submodule K (MvPolyno
 variable {R : ℚ}
 theorem LayerData.stream_terminalClock (p : LayerData E A V 4 R d) (hu : 0 < u) (hb : 0 ≤ b) (s : ℚ) (hδs : δ ≤ s) :
     stream (endFeeClock u s b δ) 4 (ratio d) =
-    if u ≤ s then p.four.pre (b/(u+b)) else p.four.post ((s+b)/(u+b)) ((δ+b)/(u+b)) (b/(u+b)) := by
+    if u ≤ s then p.four.early (Iris71.Residual4.clockBand δ b u) (b/(u+b))
+    else p.four.post ((s+b)/(u+b)) ((δ+b)/(u+b)) (b/(u+b)) := by
   rw [endFeeClock,stream_four,p.unit]
-  simp only [Iris71.Residual4.pre,Iris71.Residual4.post,LayerData.four,LayerData.three]
+  simp only [Iris71.Residual4.early,Iris71.Residual4.post,LayerData.four,LayerData.three]
   split
   next hs =>
-    rw [childBandClock, if_pos hs, band,clip_eq (show 0 < u+b by positivity) (by linarith only [hs])]
+    have hm : min (u+b) (δ+b) = min u δ + b := by
+      rcases le_total u δ with hl|hl
+      · rw [min_eq_left (show u+b ≤ δ+b by linarith),min_eq_left hl]
+      rw [min_eq_right (show δ+b ≤ u+b by linarith),min_eq_right hl]
+    rw [show band u s b = 1 from clip_eq (show 0 < u+b by positivity) (by linarith only [hs])]
+    simp only [Iris71.Residual4.clockBand,childBandClock,band,clip,hm]
     ring
   next hs =>
     have hcs := hδs
-    simp only [childBandClock, if_neg hs, band,clip,
+    simp only [childBandClock, band,clip,
       min_eq_right (by linarith only [hs] : s+b ≤ u+b),
       min_eq_right (by linarith only [hs,hcs] : δ+b ≤ u+b)]
     ring
@@ -1695,8 +1313,6 @@ section
 set_option maxHeartbeats 1250000
 set_option maxRecDepth 12000
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -1866,8 +1482,6 @@ theorem Choice.bound {n j g : ℕ} {W : ℕ → ℚ → Prop} {priced : ℕ → 
 
 end Iris71.Certificate.Window
 
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -2201,8 +1815,6 @@ theorem timedTest.sound {a₀ z₀ : ℚ}
 
 end Iris71.Certificate
 
-set_option maxHeartbeats 800000
-set_option maxRecDepth 36000
 noncomputable section
 namespace Iris71.Geo
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -2246,10 +1858,7 @@ lemma Active.witness (ha : Active N C rows r r.hi) (hr : r.check = true)
     (hL : Focus N firstProjection.π fourSlots (rest firstProjection.o Atlas71.Physical.Revised.limits) (unitC C) 4 rows)
     (hR : Focus N secondProjection.π fourSlots (rest secondProjection.o Atlas71.Physical.Revised.limits) (unitC C) 4 rows) :
     Witness rows r := by
-  obtain ⟨hs,hc,hle,_⟩ := clock_range hr
-  intro a hb hu hz
-  obtain ⟨P,hp⟩ := EitherPane.row ha hL hR a hb hu hz
-  exact ⟨P,hp.widen (sub_pos.mpr hz) hs hc (Dual.val_nn _) (rat_nonneg _ _) hle⟩
+  exact EitherPane.row ha hL hR
 
 theorem locate {f : ℕ} (first : r.first M f = true) (rt : Route M r l)
     (hL : Focus N firstProjection.π fourSlots (rest firstProjection.o Atlas71.Physical.Revised.limits) (unitC C) 4 rows)
@@ -2574,6 +2183,7 @@ end Iris71.Certificate.Corridor
 namespace Iris71.Certificate.Corridor
 set_option maxRecDepth 36000
 set_option maxHeartbeats 36000000
+def fees0 : List (ℕ × ℕ) := [(358,4125714),(523,5081485),(597,5396420),(632,5523864),(664,5628975),(673,5656634),(679,5675843),(688,5703943),(694,5722205),(704,5751808),(710,5769073),(719,5794279),(724,5807926),(732,5829233),(738,5844791),(742,5854962),(749,5872377),(755,5886918),(761,5901104),(766,5912655),(770,5921720),(776,5935025),(780,5943701),(784,5952223),(788,5960591),(794,5972854),(800,5984774),(807,5998248),(815,6013080),(832,6042608),(844,6061837),(879,6110417),(908,6142362),(944,6171796),(979,6189812),(1024,6199157)]
 def fees1 : List (ℕ × ℕ) := [(122,1918148),(429,4622383),(559,5312092),(636,5622715),(692,5807336),(728,5910461),(764,6000688),(795,6068081),(829,6131332),(863,6183711),(907,6235818),(956,6273645),(1024,6292167)]
 def fees2 : List (ℕ × ℕ) := [(164,2432840),(455,4870154),(575,5485785),(651,5784613),(698,5937193),(743,6064057),(789,6172226),(834,6257779),(888,6334984),(947,6388805),(1024,6413170)]
 def fees3 : List (ℕ × ℕ) := [(302,3707416),(505,4995010),(600,5407867),(663,5625851),(687,5700863),(731,5826605),(766,5912655),(796,5976866),(829,6037593),(863,6089585),(906,6140397),(955,6178572),(1024,6199157)]
@@ -2581,6 +2191,7 @@ def fees4 : List (ℕ × ℕ) := [(425,4559917),(614,5459982),(770,5921720),(916
 def shape0 : Shape := ⟨154,0,0,0⟩
 def parts0 : List Block := [⟨265,15581833229070954080501760000000⟩,⟨306,4600161530011482516357120000000⟩]
 theorem ready0 : shape0.sound parts0 = true := by decide +kernel
+theorem certified0_0 : Licensed shape0 48 fees0 := license ready0 (by decide +kernel)
 theorem certified1_0 : Licensed shape0 52 fees1 := license ready0 (by decide +kernel)
 theorem certified2_0 : Licensed shape0 53 fees2 := license ready0 (by decide +kernel)
 theorem certified3_0 : Licensed shape0 49 fees3 := license ready0 (by decide +kernel)
@@ -2588,6 +2199,7 @@ theorem certified4_0 : Licensed shape0 34 fees4 := license ready0 (by decide +ke
 def shape1 : Shape := ⟨122,12,0,0⟩
 def parts1 : List Block := [⟨147,9970775471990439369768960000000⟩,⟨160,6891780123876651077468160000000⟩,⟨167,3698523810857646994489344000000⟩,⟨63,649498392175568052289536000000⟩,⟨8,112452538383369158787072000000⟩,⟨176,577904345775564210044928000000⟩]
 theorem ready1 : shape1.sound parts1 = true := by decide +kernel
+theorem certified0_1 : Licensed shape1 48 fees0 := license ready1 (by decide +kernel)
 theorem certified1_1 : Licensed shape1 52 fees1 := license ready1 (by decide +kernel)
 theorem certified2_1 : Licensed shape1 53 fees2 := license ready1 (by decide +kernel)
 theorem certified3_1 : Licensed shape1 49 fees3 := license ready1 (by decide +kernel)
@@ -2595,6 +2207,7 @@ theorem certified4_1 : Licensed shape1 34 fees4 := license ready1 (by decide +ke
 def shape2 : Shape := ⟨108,19,0,0⟩
 def parts2 : List Block := [⟨161,10541815315344705796964352000000⟩,⟨179,6819957957804246450044928000000⟩,⟨252,3855612179052259425386496000000⟩,⟨223,537617766132376594808832000000⟩]
 theorem ready2 : shape2.sound parts2 = true := by decide +kernel
+theorem certified0_2 : Licensed shape2 48 fees0 := license ready2 (by decide +kernel)
 theorem certified1_2 : Licensed shape2 52 fees1 := license ready2 (by decide +kernel)
 theorem certified2_2 : Licensed shape2 53 fees2 := license ready2 (by decide +kernel)
 theorem certified3_2 : Licensed shape2 49 fees3 := license ready2 (by decide +kernel)
@@ -2602,6 +2215,7 @@ theorem certified4_2 : Licensed shape2 34 fees4 := license ready2 (by decide +ke
 def shape3 : Shape := ⟨99,22,0,0⟩
 def parts3 : List Block := [⟨168,10844680786823289671516160000000⟩,⟨188,6811799295319136777797632000000⟩,⟨134,2498330843684432718594048000000⟩,⟨120,1141568117341034769285120000000⟩,⟨279,604480479486196193427456000000⟩]
 theorem ready3 : shape3.sound parts3 = true := by decide +kernel
+theorem certified0_3 : Licensed shape3 48 fees0 := license ready3 (by decide +kernel)
 theorem certified1_3 : Licensed shape3 52 fees1 := license ready3 (by decide +kernel)
 theorem certified2_3 : Licensed shape3 53 fees2 := license ready3 (by decide +kernel)
 theorem certified3_3 : Licensed shape3 49 fees3 := license ready3 (by decide +kernel)
@@ -2609,6 +2223,7 @@ theorem certified4_3 : Licensed shape3 34 fees4 := license ready3 (by decide +ke
 def shape4 : Shape := ⟨94,24,0,0⟩
 def parts4 : List Block := [⟨173,11038610892779366210076672000000⟩,⟨199,6847480361622169245450240000000⟩,⟨115,2032512041205777684234240000000⟩,⟨124,1173583942300464854335488000000⟩,⟨325,653390971353624339283968000000⟩]
 theorem ready4 : shape4.sound parts4 = true := by decide +kernel
+theorem certified0_4 : Licensed shape4 48 fees0 := license ready4 (by decide +kernel)
 theorem certified1_4 : Licensed shape4 52 fees1 := license ready4 (by decide +kernel)
 theorem certified2_4 : Licensed shape4 53 fees2 := license ready4 (by decide +kernel)
 theorem certified3_4 : Licensed shape4 49 fees3 := license ready4 (by decide +kernel)
@@ -2616,6 +2231,7 @@ theorem certified4_4 : Licensed shape4 34 fees4 := license ready4 (by decide +ke
 def shape5 : Shape := ⟨90,25,0,0⟩
 def parts5 : List Block := [⟨173,11032994667300862889558016000000⟩,⟨200,6865302917851922143641600000000⟩,⟨115,2028075161299957677293568000000⟩,⟨126,1193390706600540638281728000000⟩,⟨364,690042439699766515335168000000⟩]
 theorem ready5 : shape5.sound parts5 = true := by decide +kernel
+theorem certified0_5 : Licensed shape5 48 fees0 := license ready5 (by decide +kernel)
 theorem certified1_5 : Licensed shape5 52 fees1 := license ready5 (by decide +kernel)
 theorem certified2_5 : Licensed shape5 53 fees2 := license ready5 (by decide +kernel)
 theorem certified3_5 : Licensed shape5 49 fees3 := license ready5 (by decide +kernel)
@@ -2623,6 +2239,7 @@ theorem certified4_5 : Licensed shape5 34 fees4 := license ready5 (by decide +ke
 def shape6 : Shape := ⟨85,26,0,0⟩
 def parts6 : List Block := [⟨183,11513086880500278827679744000000⟩,⟨204,6723412125633867467980800000000⟩,⟨103,1763396345771223234379776000000⟩,⟨129,1221682119814504412872704000000⟩,⟨345,713974395895877845647360000000⟩,⟨71,1868828152792092770304000000⟩]
 theorem ready6 : shape6.sound parts6 = true := by decide +kernel
+theorem certified0_6 : Licensed shape6 48 fees0 := license ready6 (by decide +kernel)
 theorem certified1_6 : Licensed shape6 52 fees1 := license ready6 (by decide +kernel)
 theorem certified2_6 : Licensed shape6 53 fees2 := license ready6 (by decide +kernel)
 theorem certified3_6 : Licensed shape6 49 fees3 := license ready6 (by decide +kernel)
@@ -2630,6 +2247,7 @@ theorem certified4_6 : Licensed shape6 34 fees4 := license ready6 (by decide +ke
 def shape7 : Shape := ⟨81,27,0,0⟩
 def parts7 : List Block := [⟨182,11458464154261900477857792000000⟩,⟨218,7022199283695267127492608000000⟩,⟨89,1471776993666922663378944000000⟩,⟨129,1220816057026860105596928000000⟩,⟨351,716800776915119486533632000000⟩,⟨101,2116179307745388527616000000⟩]
 theorem ready7 : shape7.sound parts7 = true := by decide +kernel
+theorem certified0_7 : Licensed shape7 48 fees0 := license ready7 (by decide +kernel)
 theorem certified1_7 : Licensed shape7 52 fees1 := license ready7 (by decide +kernel)
 theorem certified2_7 : Licensed shape7 53 fees2 := license ready7 (by decide +kernel)
 theorem certified3_7 : Licensed shape7 49 fees3 := license ready7 (by decide +kernel)
@@ -2637,6 +2255,7 @@ theorem certified4_7 : Licensed shape7 34 fees4 := license ready7 (by decide +ke
 def shape8 : Shape := ⟨76,28,0,0⟩
 def parts8 : List Block := [⟨183,11509887382235513326927872000000⟩,⟨203,6692446582489962291658752000000⟩,⟨103,1765406525106024512225280000000⟩,⟨128,1214137537623812229562368000000⟩,⟨341,710512433462643366297600000000⟩,⟨73,1785592897578487775232000000⟩]
 theorem ready8 : shape8.sound parts8 = true := by decide +kernel
+theorem certified0_8 : Licensed shape8 48 fees0 := license ready8 (by decide +kernel)
 theorem certified1_8 : Licensed shape8 52 fees1 := license ready8 (by decide +kernel)
 theorem certified2_8 : Licensed shape8 53 fees2 := license ready8 (by decide +kernel)
 theorem certified3_8 : Licensed shape8 49 fees3 := license ready8 (by decide +kernel)
@@ -2644,6 +2263,7 @@ theorem certified4_8 : Licensed shape8 34 fees4 := license ready8 (by decide +ke
 def shape9 : Shape := ⟨71,29,0,0⟩
 def parts9 : List Block := [⟨183,11514350831743041261797376000000⟩,⟨203,6693653490078758602014720000000⟩,⟨102,1747426888309769229828096000000⟩,⟨127,1203473195170914924232704000000⟩,⟨322,685093071923237757911040000000⟩,⟨59,1499617285450534748160000000⟩]
 theorem ready9 : shape9.sound parts9 = true := by decide +kernel
+theorem certified0_9 : Licensed shape9 48 fees0 := license ready9 (by decide +kernel)
 theorem certified1_9 : Licensed shape9 52 fees1 := license ready9 (by decide +kernel)
 theorem certified2_9 : Licensed shape9 53 fees2 := license ready9 (by decide +kernel)
 theorem certified3_9 : Licensed shape9 49 fees3 := license ready9 (by decide +kernel)
@@ -2651,6 +2271,7 @@ theorem certified4_9 : Licensed shape9 34 fees4 := license ready9 (by decide +ke
 def shape10 : Shape := ⟨62,30,0,0⟩
 def parts10 : List Block := [⟨177,11288272286348685109886976000000⟩,⟨202,6939603015732544154370048000000⟩,⟨115,2031192864616995610951680000000⟩,⟨125,1183309159388096692224000000000⟩,⟨344,652729961525366485942272000000⟩]
 theorem ready10 : shape10.sound parts10 = true := by decide +kernel
+theorem certified0_10 : Licensed shape10 48 fees0 := license ready10 (by decide +kernel)
 theorem certified1_10 : Licensed shape10 52 fees1 := license ready10 (by decide +kernel)
 theorem certified2_10 : Licensed shape10 53 fees2 := license ready10 (by decide +kernel)
 theorem certified3_10 : Licensed shape10 49 fees3 := license ready10 (by decide +kernel)
@@ -2658,6 +2279,7 @@ theorem certified4_10 : Licensed shape10 34 fees4 := license ready10 (by decide 
 def shape11 : Shape := ⟨53,32,0,0⟩
 def parts11 : List Block := [⟨165,10690436047374354901893120000000⟩,⟨188,6847707037271921046061056000000⟩,⟨249,3566084912250321898045440000000⟩,⟨300,595570556171983218278400000000⟩]
 theorem ready11 : shape11.sound parts11 = true := by decide +kernel
+theorem certified0_11 : Licensed shape11 48 fees0 := license ready11 (by decide +kernel)
 theorem certified1_11 : Licensed shape11 52 fees1 := license ready11 (by decide +kernel)
 theorem certified2_11 : Licensed shape11 53 fees2 := license ready11 (by decide +kernel)
 theorem certified3_11 : Licensed shape11 49 fees3 := license ready11 (by decide +kernel)
@@ -2665,6 +2287,7 @@ theorem certified4_11 : Licensed shape11 34 fees4 := license ready11 (by decide 
 def shape12 : Shape := ⟨35,34,0,0⟩
 def parts12 : List Block := [⟨163,10679866056148687134916608000000⟩,⟨178,6788091025350851309862912000000⟩,⟨253,3848320289879466184802304000000⟩,⟨255,525155211867577767690240000000⟩]
 theorem ready12 : shape12.sound parts12 = true := by decide +kernel
+theorem certified0_12 : Licensed shape12 48 fees0 := license ready12 (by decide +kernel)
 theorem certified1_12 : Licensed shape12 52 fees1 := license ready12 (by decide +kernel)
 theorem certified2_12 : Licensed shape12 53 fees2 := license ready12 (by decide +kernel)
 theorem certified3_12 : Licensed shape12 49 fees3 := license ready12 (by decide +kernel)
@@ -2672,6 +2295,7 @@ theorem certified4_12 : Licensed shape12 34 fees4 := license ready12 (by decide 
 def shape13 : Shape := ⟨0,38,0,0⟩
 def parts13 : List Block := [⟨160,10671696401936206151024640000000⟩,⟨169,6771547119685205668921344000000⟩,⟨234,3766858726409690131464192000000⟩,⟨197,415157342939561461284864000000⟩]
 theorem ready13 : shape13.sound parts13 = true := by decide +kernel
+theorem certified0_13 : Licensed shape13 48 fees0 := license ready13 (by decide +kernel)
 theorem certified1_13 : Licensed shape13 52 fees1 := license ready13 (by decide +kernel)
 theorem certified2_13 : Licensed shape13 53 fees2 := license ready13 (by decide +kernel)
 theorem certified3_13 : Licensed shape13 49 fees3 := license ready13 (by decide +kernel)
@@ -2679,6 +2303,7 @@ theorem certified4_13 : Licensed shape13 34 fees4 := license ready13 (by decide 
 def shape14 : Shape := ⟨6,1,0,0⟩
 def parts14 : List Block := [⟨192,15428967287483462854901760000000⟩,⟨116,9115186657335121818943488000000⟩,⟨76,5888648741794220451299328000000⟩,⟨86,6584532441300645093310464000000⟩,⟨7,532282877398555281063936000000⟩,⟨56,4238444751917157502156800000000⟩,⟨22,1655497872969653385953280000000⟩,⟨21,1575206111961800989212672000000⟩,⟨181,13374134742604393268379648000000⟩,⟨11,801159025945164594020352000000⟩,⟨47,3408242921495779520544768000000⟩,⟨7,505545532403155860455424000000⟩,⟨7,505016440140256965033984000000⟩,⟨131,9352960155906071819452416000000⟩,⟨2,141357309046945236910080000000⟩,⟨67,4710668311217845427503104000000⟩,⟨120,8317318705972549213224960000000⟩,⟨3,205974085308276346454016000000⟩,⟨141,9574106820542625780596736000000⟩,⟨51,3411787544618673320755200000000⟩,⟨25,1662583988516847585067008000000⟩,⟨16,1060656501811963811069952000000⟩,⟨22,1454083620381828513792000000000⟩,⟨109,7130892481998401581350912000000⟩,⟨20,1295216829893956369121280000000⟩,⟨43,2770929383973296483598336000000⟩,⟨55,3516874728632778381852672000000⟩,⟨31,1968778065448182947512320000000⟩,⟨8,506500300057363076874240000000⟩,⟨8,505856788377036342165504000000⟩,⟨40,2519648553262890363125760000000⟩,⟨7,439288275929849969246208000000⟩,⟨1,62717811804560014442496000000⟩,⟨32,2001628709566229728198656000000⟩,⟨32,1991419319681568479379456000000⟩,⟨32,1981241407581495566008320000000⟩,⟨48,2952847270877964691046400000000⟩,⟨32,1955934041411076772331520000000⟩,⟨15,913374335284288025001984000000⟩,⟨1,60815191895893420277760000000⟩,⟨25,1517139459508069028855808000000⟩,⟨49,2955858371521281820459008000000⟩,⟨49,2932453372458368906035200000000⟩,⟨49,2909168090617226408755200000000⟩,⟨8,472761978397193618325504000000⟩,⟨11,649037871593006856929280000000⟩,⟨23,1353319301739643379122176000000⟩,⟨50,2924464849296307008307200000000⟩,⟨8,465691898771145479946240000000⟩,⟨25,1451344405668424829632512000000⟩,⟨33,1906656176968842259464192000000⟩,⟨42,2411685998300315185053696000000⟩,⟨11,628868296098974835671040000000⟩,⟨65,3692742048243122050695168000000⟩,⟨51,2869579307353063165526016000000⟩,⟨51,2845273857474476727336960000000⟩,⟨25,1385897967505045148663808000000⟩,⟨9,497505916573784065179648000000⟩,⟨18,992756901806741315911680000000⟩,⟨34,1867034604273612910755840000000⟩,⟨9,492427871635350447194112000000⟩,⟨69,3750560915526715546533888000000⟩,⟨52,2797716504804290238873600000000⟩,⟨1,53558894377392943398912000000⟩,⟨79,4202624575963959172005888000000⟩,⟨8,422433733845402318274560000000⟩,⟨105,5491118414111517676929024000000⟩,⟨2,103634778874790718996480000000⟩,⟨135,6913235355597789578919936000000⟩,⟨36,1816358930433376274350080000000⟩,⟨19,954049972249410681176064000000⟩,⟨146,7226231469792412036497408000000⟩,⟨46,2238577590719624753184768000000⟩,⟨84,4041081446605789905027072000000⟩,⟨28,1333673634198194890997760000000⟩,⟨80,3773952224997588043038720000000⟩,⟨129,5972410353787259312406528000000⟩,⟨63,2866503931047401152315392000000⟩,⟨92,4127359918432166778765312000000⟩,⟨100,4408010590989817951027200000000⟩,⟨192,8238016491374230697410560000000⟩,⟨66,2764250044905402259734528000000⟩,⟨126,5182542697596681170976768000000⟩,⟨59,2384428850919649734819840000000⟩,⟨133,5277210923696578258010112000000⟩,⟨192,7382498099527349446901760000000⟩,⟨192,7109308229046132856061952000000⟩,⟨16,580295995753991019429888000000⟩,⟨176,6261714679229272264015872000000⟩,⟨115,3972506036968142016086016000000⟩,⟨45,1529193779709741620527104000000⟩,⟨32,1078846132471542155575296000000⟩,⟨192,6324854563355305445425152000000⟩,⟨192,6074877029411587306291200000000⟩,⟨192,5830553859128956437921792000000⟩,⟨192,5591825564318097903452160000000⟩,⟨3,85508723035313734680576000000⟩,⟨189,5273123933754383031336960000000⟩,⟨192,5130915648354438088753152000000⟩,⟨192,4908615050823006934794240000000⟩,⟨165,4044815758699796845559808000000⟩,⟨27,646855617306291521716224000000⟩,⟨192,4480025135714367449333760000000⟩,⟨192,4273616841758529244102656000000⟩,⟨192,4072387005949258814717952000000⟩,⟨192,3876276140097241224314880000000⟩,⟨192,3685224756013161536028672000000⟩,⟨192,3499173365507704812994560000000⟩,⟨192,3318062480391556118347776000000⟩,⟨192,3141832612475400515223552000000⟩,⟨192,2970424273569923066757120000000⟩,⟨192,2803777975485808836083712000000⟩,⟨192,2641834230033742886338560000000⟩,⟨69,910746655197622047866880000000⟩,⟨123,1573786893826788232790016000000⟩,⟨192,2331816444268496082173952000000⟩,⟨192,2183623427576685354024960000000⟩,⟨192,2039895010759663159345152000000⟩,⟨147,1467395478779216987160576000000⟩,⟨45,433176226848897574109184000000⟩,⟨192,1765594023992724622934016000000⟩,⟨192,1634902477664178407473152000000⟩,⟨192,1508437578453160978022400000000⟩,⟨192,1386139838170357397716992000000⟩,⟨192,1267949768626452729692160000000⟩,⟨192,1153807881632132037083136000000⟩,⟨192,1043654688998080383025152000000⟩,⟨192,937430702534982830653440000000⟩,⟨192,835076434053524443103232000000⟩,⟨192,736532395364390283509760000000⟩,⟨192,888949462944125458317312000000⟩,⟨192,1048679984157641939091456000000⟩,⟨192,838512670457577439494144000000⟩,⟨192,658499784720824175427584000000⟩,⟨192,506305063512468262748160000000⟩,⟨192,379592243397595817312256000000⟩,⟨192,276025060941292954976256000000⟩,⟨192,193267252708645791596544000000⟩,⟨192,128982555264740443029504000000⟩,⟨192,80834705174663025131520000000⟩,⟨192,46487439003499653758976000000⟩,⟨192,23604493316336444768256000000⟩,⟨192,9849604678259514015744000000⟩,⟨192,2886509654354977357824000000⟩,⟨192,378944809708950650880000000⟩,⟨78,2673969712933109760000000⟩]
 theorem ready14 : shape14.sound parts14 = true := by decide +kernel
+theorem certified0_14 : Licensed shape14 3 fees0 := license ready14 (by decide +kernel)
 theorem certified1_14 : Licensed shape14 3 fees1 := license ready14 (by decide +kernel)
 theorem certified2_14 : Licensed shape14 3 fees2 := license ready14 (by decide +kernel)
 theorem certified3_14 : Licensed shape14 3 fees3 := license ready14 (by decide +kernel)
@@ -2686,6 +2311,7 @@ theorem certified4_14 : Licensed shape14 3 fees4 := license ready14 (by decide +
 def shape15 : Shape := ⟨4,1,0,8⟩
 def parts15 : List Block := [⟨192,15426658947804492255020974080000⟩,⟨113,8878305026084417790887854080000⟩,⟨79,6119748763909640411928330240000⟩,⟨82,6277000450568919740779069440000⟩,⟨7,532319484377637362616238080000⟩,⟨57,4314052124442378976816005120000⟩,⟨21,1580202532909964902166691840000⟩,⟨25,1874761684035476337855037440000⟩,⟨177,13075158003200036334930493440000⟩,⟨15,1092226002924671979025858560000⟩,⟨43,3117462414630872199124746240000⟩,⟨8,577774053939821864642150400000⟩,⟨7,504980268143882818470543360000⟩,⟨133,9494195347806715679995330560000⟩,⟨1,70663334417598928807526400000⟩,⟨67,4710324905963630166131343360000⟩,⟨120,8317679961590816677216911360000⟩,⟨5,343284927070901915560181760000⟩,⟨141,9573646572026166477056901120000⟩,⟨51,3412260681280917148296806400000⟩,⟨27,1795713143826801812750991360000⟩,⟨16,1060615495837572364715950080000⟩,⟨23,1520068411140295071207260160000⟩,⟨110,7195880668354980244598292480000⟩,⟨16,1036531036222031705265930240000⟩,⟨48,3094240068548154317891174400000⟩,⟨56,3580973014932494112215531520000⟩,⟨33,2095683489973901594198016000000⟩,⟨8,506426766220050130678579200000⟩,⟨8,505796846328615171037593600000⟩,⟨39,2456755915518092860973383680000⟩,⟨1,62799800919253018544701440000⟩,⟨8,502029491957883829766062080000⟩,⟨33,2064260318990888722067619840000⟩,⟨33,2053655400006047611669708800000⟩,⟨32,1981327896417798831829155840000⟩,⟨50,3076017035660411900225126400000⟩,⟨33,2016995302368420913081221120000⟩,⟨2,121906686352008072438743040000⟩,⟨15,913082081924574243575562240000⟩,⟨25,1517021161686462453952020480000⟩,⟨50,3016195403459715680462438400000⟩,⟨51,3052120887767488625710202880000⟩,⟨50,2968491568033226480969318400000⟩,⟨1,59128627185757761023508480000⟩,⟨8,472707948679249926849822720000⟩,⟨34,2002337239565327469694156800000⟩,⟨51,2983328377206538419398246400000⟩,⟨9,523962933291933698194145280000⟩,⟨26,1509470061202173696532807680000⟩,⟨35,2022139290097672755609600000000⟩,⟨29,1666957965127860768567459840000⟩,⟨14,801982515509324777190850560000⟩,⟨79,4491991507073422718565089280000⟩,⟨52,2925884588484290362579353600000⟩,⟨47,2623610738716762618755809280000⟩,⟨7,389058964017800992724090880000⟩,⟨36,1993953353313196785779343360000⟩,⟨18,992647334035075076637327360000⟩,⟨36,1976666882076731134889164800000⟩,⟨8,437700921153193620209664000000⟩,⟨73,3967962450319005754251018240000⟩,⟨14,755632431026427818315612160000⟩,⟨41,2203076399891743578335477760000⟩,⟨82,4362337925985858504747909120000⟩,⟨10,528017417462580172742983680000⟩,⟨59,3097817872623122906913177600000⟩,⟨52,2705613988954797516033884160000⟩,⟨140,7170624883488862811974533120000⟩,⟨2,101245383768055010269593600000⟩,⟨38,1917328405490789526963486720000⟩,⟨152,7549904838992471652866457600000⟩,⟨23,1125923492144683410330746880000⟩,⟨138,6665620946721918903425433600000⟩,⟨30,1428812018007056773247139840000⟩,⟨1,47501789656014773865676800000⟩,⟨192,8974267930696716052542259200000⟩,⟨29,1330401717973491528216084480000⟩,⟨163,7357197006471515549498081280000⟩,⟨3,133507185609610270510940160000⟩,⟨189,8274235326132082578837995520000⟩,⟨192,8134592016828500880780165120000⟩,⟨7,291499300658841256997683200000⟩,⟨185,7576541503562899028713144320000⟩,⟨15,603656697376831386581729280000⟩,⟨177,7004326581335470391631544320000⟩,⟨192,7354314685365657672729231360000⟩,⟨192,7106931109521861884069806080000⟩,⟨26,943718270545606443561123840000⟩,⟨166,5922011206249943483854356480000⟩,⟨159,5507445547908206417915412480000⟩,⟨33,1123162005167732500400701440000⟩,⟨17,575956990976615328472104960000⟩,⟨175,5825506953550212244218839040000⟩,⟨192,6178198097586596206828584960000⟩,⟨192,5960710298968206737387028480000⟩,⟨192,5748901675659202681393643520000⟩,⟨165,4775491603474378747084800000000⟩,⟨27,767182591447330409160376320000⟩,⟨192,5341930664292432879707750400000⟩,⟨192,5146574731582662169916866560000⟩,⟨192,4956510884878266945377402880000⟩,⟨192,4771644452539698724963614720000⟩,⟨71,1718718430044388412644392960000⟩,⟨121,2873163173157602215274741760000⟩,⟨192,4417129345774757373856972800000⟩,⟨192,4247295529442195282759516160000⟩,⟨192,4082288843663082274978529280000⟩,⟨192,3922018818170777871235153920000⟩,⟨192,3766395822973223192619909120000⟩,⟨192,3615331068352940960592691200000⟩,⟨192,3468736604867035496982773760000⟩,⟨192,3326525323347192723988807680000⟩,⟨192,3188610954899680164178821120000⟩,⟨192,3054908070905346940490219520000⟩,⟨192,2925332083019623776229785600000⟩,⟨192,2799799243172522995073679360000⟩,⟨192,2678226643568638521067438080000⟩,⟨187,2495313010917652544484802560000⟩,⟨5,65219205769493334141173760000⟩,⟨192,2446634735281802192533585920000⟩,⟨192,2336453812380946187943936000000⟩,⟨192,2229909901287498190380072960000⟩,⟨192,2126924295578960125734420480000⟩,⟨192,2027419129107415520268779520000⟩,⟨192,1931317375999529500614328320000⟩,⟨42,409994715314379195953971200000⟩,⟨150,1428548135342169597817651200000⟩,⟨192,1749020207754301727110594560000⟩,⟨192,1662674942243198228370554880000⟩,⟨192,1579433389348229825660190720000⟩,⟨192,1499222724568969647457566720000⟩,⟨192,1421970963679572422610124800000⟩,⟨192,1347606962728774480334684160000⟩,⟨192,1276060418039893750217441280000⟩,⟨192,1207261866210829762213969920000⟩,⟨192,1141142684114063646649221120000⟩,⟨192,1077635088896658134217523200000⟩,⟨192,1016672137980257555982581760000⟩,⟨192,958187729061087843377479680000⟩,⟨192,902116600109956528204677120000⟩,⟨192,848394329372252742636011520000⟩,⟨192,796957335367947219212697600000⟩,⟨192,747742876891592290845327360000⟩,⟨192,700689053012321890813870080000⟩,⟨192,655734803073851552767672320000⟩,⟨192,612819906694478410725457920000⟩,⟨192,571884983767081199075328000000⟩,⟨192,532871494459120252574760960000⟩,⟨192,495721739212637506350612480000⟩,⟨192,460378858744256495899115520000⟩,⟨192,426786834045182357085880320000⟩,⟨192,394890486381201826145894400000⟩,⟨192,364635477292683239683522560000⟩,⟨192,335968308594576534672506880000⟩,⟨192,308836322376413248455966720000⟩,⟨192,283187701002306518746398720000⟩,⟨192,258971467110951083625676800000⟩,⟨192,236137483615623281545052160000⟩,⟨192,214636453704181051325153280000⟩,⟨192,194419920839063932155985920000⟩,⟨192,175440268757293063596933120000⟩,⟨192,157650721470471185576755200000⟩,⟨192,141005343264782638393589760000⟩,⟨192,125459038700993362714951680000⟩,⟨192,110967552614450899577733120000⟩,⟨192,97487470115084390388203520000⟩,⟨192,84976216587404576922009600000⟩,⟨192,73392057690503801324175360000⟩,⟨192,62694099358056006109102080000⟩,⟨192,52842287798316734160568320000⟩,⟨192,57805481844960909758300160000⟩,⟨192,67535096025997917259038720000⟩,⟨192,50252906004547343745024000000⟩,⟨192,36306027480202506047324160000⟩,⟨192,25294809856724142768783360000⟩,⟨192,16834967558793684980858880000⟩,⟨192,10557580032013256223621120000⟩,⟨192,6109091742905672505753600000⟩,⟨192,3151312178914442304552960000⟩,⟨192,1361415848403766565928960000⟩,⟨192,431942280658538704404480000⟩,⟨192,70796025884344603115520000⟩,⟨117,1483489954269285580800000⟩]
 theorem ready15 : shape15.sound parts15 = true := by decide +kernel
+theorem certified0_15 : Licensed shape15 3 fees0 := license ready15 (by decide +kernel)
 theorem certified1_15 : Licensed shape15 3 fees1 := license ready15 (by decide +kernel)
 theorem certified2_15 : Licensed shape15 3 fees2 := license ready15 (by decide +kernel)
 theorem certified3_15 : Licensed shape15 3 fees3 := license ready15 (by decide +kernel)
@@ -2693,6 +2319,7 @@ theorem certified4_15 : Licensed shape15 3 fees4 := license ready15 (by decide +
 def shape16 : Shape := ⟨3,2,0,0⟩
 def parts16 : List Block := [⟨1500,107802878676239893266432000000000⟩,⟨1500,81957275725423756050432000000000⟩,⟨1500,60332968531641090834432000000000⟩,⟨1500,42607614150123897618432000000000⟩,⟨1500,28458869636104176402432000000000⟩,⟨1500,17564392044813927186432000000000⟩,⟨1500,9601838431485149970432000000000⟩,⟨1500,4248865851349844754432000000000⟩,⟨1500,1183131359640011538432000000000⟩,⟨946,69140063391042681962496000000⟩]
 theorem ready16 : shape16.sound parts16 = true := by decide +kernel
+theorem certified0_16 : Licensed shape16 3 fees0 := license ready16 (by decide +kernel)
 theorem certified1_16 : Licensed shape16 3 fees1 := license ready16 (by decide +kernel)
 theorem certified2_16 : Licensed shape16 3 fees2 := license ready16 (by decide +kernel)
 theorem certified3_16 : Licensed shape16 3 fees3 := license ready16 (by decide +kernel)
@@ -2700,6 +2327,7 @@ theorem certified4_16 : Licensed shape16 3 fees4 := license ready16 (by decide +
 def shape17 : Shape := ⟨9,0,0,0⟩
 def parts17 : List Block := [⟨1500,111002998858880201588736000000000⟩,⟨1500,88576976027981722484736000000000⟩,⟨1500,66150953197083243380736000000000⟩,⟨1500,43724930366184764276736000000000⟩,⟨1500,29885202311289083248508928000000⟩,⟨1500,6442790463251044171776000000000⟩,⟨780,89452485993813017886720000000⟩]
 theorem ready17 : shape17.sound parts17 = true := by decide +kernel
+theorem certified0_17 : Licensed shape17 3 fees0 := license ready17 (by decide +kernel)
 theorem certified1_17 : Licensed shape17 3 fees1 := license ready17 (by decide +kernel)
 theorem certified2_17 : Licensed shape17 3 fees2 := license ready17 (by decide +kernel)
 theorem certified3_17 : Licensed shape17 3 fees3 := license ready17 (by decide +kernel)
@@ -2707,6 +2335,7 @@ theorem certified4_17 : Licensed shape17 3 fees4 := license ready17 (by decide +
 def shape18 : Shape := ⟨0,0,0,31⟩
 def parts18 : List Block := [⟨192,15475527982006704033906032640000⟩,⟨192,15139123733968736248355880960000⟩,⟨7,545591274405803411326894080000⟩,⟨185,14257128211524965051478835200000⟩,⟨15,1142295044607250113547468800000⟩,⟨9,684391467443926334381752320000⟩,⟨70,5297812603073393491397836800000⟩,⟨26,1956370281375379833826836480000⟩,⟨72,5385445841392850904101683200000⟩,⟨172,12673741206477628743674757120000⟩,⟨20,1456169783377204148030668800000⟩,⟨50,3624454747232440610291712000000⟩,⟨9,649979021172464297725132800000⟩,⟨8,577138592581182950804029440000⟩,⟨125,8941934380830777247334400000000⟩,⟨32,2266211821743563982986280960000⟩,⟨79,5554699464184998947696148480000⟩,⟨81,5636191207850334389922693120000⟩,⟨58,3999006146170967179823677440000⟩,⟨134,9121692099569962355231293440000⟩,⟨32,2154077072397574721136230400000⟩,⟨87,5809158634820040923645214720000⟩,⟨18,1193271245909059417366855680000⟩,⟨26,1718394207690100864871301120000⟩,⟨29,1909392836886185822485217280000⟩,⟨93,6071456063527043102244864000000⟩,⟨70,4517851907549166423500390400000⟩,⟨29,1858581778588784438209413120000⟩,⟨32,2041942323051585459286179840000⟩,⟨35,2222674709326589857038336000000⟩,⟨8,506470339087095968075612160000⟩,⟨9,569081026954349486014464000000⟩,⟨44,2771533519113726435805102080000⟩,⟨8,502017071046662800775577600000⟩,⟨35,2189457710008604756685619200000⟩,⟨21,1308308803038411414723624960000⟩,⟨14,869970109122794510112522240000⟩,⟨35,2167100114313807092986675200000⟩,⟨52,3199049605975765511503872000000⟩,⟨35,2139312816807415710960844800000⟩,⟨18,1095865133073847065398476800000⟩,⟨26,1577696489150349689805864960000⟩,⟨12,726086985145078812086108160000⟩,⟨40,2410799379249886011614822400000⟩,⟨53,3171819261346985152252477440000⟩,⟨52,3087060865417987173171855360000⟩,⟨9,531794032664984892596551680000⟩,⟨34,2002328902445223026023464960000⟩,⟨4,234874564426024351645040640000⟩,⟨49,2865363888500555545891307520000⟩,⟨9,523909558101595022622720000000⟩,⟨26,1509364376267637483365990400000⟩,⟨35,2022095136521833674139238400000⟩,⟨43,2468984764469609664137134080000⟩,⟨30,1712555033651891431597670400000⟩,⟨49,2779510721032532517287362560000⟩,⟨52,2925721154444916685744373760000⟩,⟨52,2901045669237270611196641280000⟩,⟨35,1938733244002659528061747200000⟩,⟨4,220857720757775693913784320000⟩,⟨14,771852203445053905993728000000⟩,⟨35,1921805350119455582689689600000⟩,⟨8,437700199839750991081635840000⟩,⟨70,3804963999109332346699776000000⟩,⟨52,2797598442789831298669608960000⟩,⟨13,695544066133763125519319040000⟩,⟨66,3507433413442295440378429440000⟩,⟨9,475206501683988846638530560000⟩,⟨104,5437653403100076121380618240000⟩,⟨13,672766695172859056706027520000⟩,⟨118,6036120170544658349709066240000⟩,⟨35,1765940968704294727188480000000⟩,⟨39,1954594626112298602655907840000⟩,⟨118,5829371726437990648173035520000⟩,⟨74,3590879790885293245830266880000⟩,⟨48,2302499715574888507008614400000⟩,⟨26,1238408567545216164774543360000⟩,⟨118,5542938986165211436669992960000⟩,⟨74,3411252479188804587769036800000⟩,⟨118,5336190542058543735133962240000⟩,⟨22,980829636552393206075228160000⟩,⟨170,7430209136656987331277619200000⟩,⟨143,6045891867570185781525872640000⟩,⟨49,2028742657601226970276823040000⟩,⟨108,4394148022345359610879672320000⟩,⟨84,3344082254788085355372871680000⟩,⟨192,7401826029095477180702392320000⟩,⟨160,5911212890328338925512294400000⟩,⟨32,1154208890729170469639946240000⟩,⟨192,6729017533019541609602088960000⟩,⟨3,102471675793949392085975040000⟩,⟨35,1189434394002726398951424000000⟩,⟨154,5100707215184898033014538240000⟩,⟨192,6056209036943606038501785600000⟩,⟨192,5719804788905638252951633920000⟩,⟨46,1320416640675313622828974080000⟩,⟨146,4062983900192356844572508160000⟩,⟨192,5046996292829702681851330560000⟩,⟨151,3732932506304348616366489600000⟩,⟨41,977659538487386279934689280000⟩,⟨192,4374187796753767110751027200000⟩,⟨192,4037783548715799325200875520000⟩,⟨192,3701379300677831539650723840000⟩,⟨192,3364975052639863754100572160000⟩,⟨192,3028570804601895968550420480000⟩,⟨192,2692166556563928183000268800000⟩,⟨10,131000203398556712455372800000⟩,⟨182,2224762105127403684994744320000⟩,⟨185,1951644424347278692378214400000⟩,⟨7,67713636140713919521751040000⟩,⟨192,1682953812450024826349813760000⟩,⟨192,1346549564412057040799662080000⟩,⟨192,1010145316374089255249510400000⟩,⟨192,673741068336121469699358720000⟩,⟨192,337336820298153684149207040000⟩,⟨97,42517111507395799355228160000⟩]
 theorem ready18 : shape18.sound parts18 = true := by decide +kernel
+theorem certified0_18 : Licensed shape18 3 fees0 := license ready18 (by decide +kernel)
 theorem certified1_18 : Licensed shape18 3 fees1 := license ready18 (by decide +kernel)
 theorem certified2_18 : Licensed shape18 3 fees2 := license ready18 (by decide +kernel)
 theorem certified3_18 : Licensed shape18 3 fees3 := license ready18 (by decide +kernel)
@@ -2714,6 +2343,7 @@ theorem certified4_18 : Licensed shape18 3 fees4 := license ready18 (by decide +
 def shape19 : Shape := ⟨0,0,35001,0⟩
 def parts19 : List Block := [⟨3,238962427358725413495845683200⟩,⟨2,154737831679299663631928524800⟩,⟨1,75997779871694648206373683200⟩,⟨3,222508795743263210180758732800⟩,⟨1,72341417290480825247465472000⟩,⟨1,71427326645177369507738419200⟩,⟨1,70513235999873913768011366400⟩,⟨2,138284200063837460316841574400⟩,⟨1,67770964063963546548830208000⟩,⟨1,66856873418660090809103155200⟩,⟨2,130971474901409814399025152000⟩,⟨1,64114601482749723589921996800⟩,⟨1,63200510837446267850194944000⟩,⟨1,62286420192142812110467891200⟩,⟨1,61372329546839356370740838400⟩,⟨1,60458238901535900631013785600⟩,⟨1,59544148256232444891286732800⟩,⟨1,58630057610928989151559680000⟩,⟨1,57715966965625533411832627200⟩,⟨1,56801876320322077672105574400⟩,⟨1,55887785675018621932378521600⟩,⟨1,54973695029715166192651468800⟩,⟨1,54059604384411710452924416000⟩,⟨1,53145513739108254713197363200⟩,⟨1,52231423093804798973470310400⟩,⟨1,51317332448501343233743257600⟩,⟨1,50403241803197887494016204800⟩,⟨1,49489151157894431754289152000⟩,⟨1,48575060512590976014562099200⟩,⟨1,47660969867287520274835046400⟩,⟨2,92579667798664673330488934400⟩,⟨1,44918697931377153055653888000⟩,⟨3,129271549922310724728599347200⟩,⟨2,81610580055023204453764300800⟩,⟨4,152252072366404940030803968000⟩,⟨2,70641492311381735577039667200⟩,⟨1,33949610187735684178929254400⟩,⟨5,156036691259126584798740480000⟩,⟨5,133184425126540191305564160000⟩,⟨12,226405374482743973681194598400⟩,⟨4,46217557511204074222465843200⟩,⟨11,51685804918276105584299212800⟩]
 theorem ready19 : shape19.sound parts19 = true := by decide +kernel
+theorem certified0_19 : Licensed shape19 3 fees0 := license ready19 (by decide +kernel)
 theorem certified1_19 : Licensed shape19 3 fees1 := license ready19 (by decide +kernel)
 theorem certified2_19 : Licensed shape19 3 fees2 := license ready19 (by decide +kernel)
 theorem certified3_19 : Licensed shape19 3 fees3 := license ready19 (by decide +kernel)
@@ -2721,6 +2351,7 @@ theorem certified4_19 : Licensed shape19 3 fees4 := license ready19 (by decide +
 def shape20 : Shape := ⟨5,1,0,1⟩
 def parts20 : List Block := [⟨192,15443941564804287110593904640000⟩,⟨139,10933453385679270253724467200000⟩,⟨53,4114786427900022712637030400000⟩,⟨121,9283289332588321478092554240000⟩,⟨8,608366832329160009683435520000⟩,⟨62,4692245774019372087204741120000⟩,⟨1,75351663258408990938234880000⟩,⟨21,1580043302110085181485875200000⟩,⟨171,12696878190291734434338570240000⟩,⟨47,3437375568907703805939548160000⟩,⟨63,4572391564387444363556290560000⟩,⟨7,505569635066510599374766080000⟩,⟨8,577186179397967507509739520000⟩,⟨67,4808659233233090732029378560000⟩,⟨77,5470866764455077454404648960000⟩,⟨72,5062262026194843127063511040000⟩,⟨43,2998845709155916240312074240000⟩,⟨87,6011870467315350235258552320000⟩,⟨105,7157366948407840084556513280000⟩,⟨51,3437923194886058427558297600000⟩,⟨82,5475230616103890999216537600000⟩,⟨18,1193270936033389487004057600000⟩,⟨24,1586225556900482559179489280000⟩,⟨17,1120259726747096479208570880000⟩,⟨101,6599251896511787022172815360000⟩,⟨68,4388969267222098405832294400000⟩,⟨23,1474710417885403926257172480000⟩,⟨37,2362021734436663028530544640000⟩,⟨34,2159289967875573833308569600000⟩,⟨9,569781355083536081729617920000⟩,⟨9,569036093655815023121694720000⟩,⟨42,2645601458999612830091182080000⟩,⟨9,564797153094203421974200320000⟩,⟨35,2189365622618824797318512640000⟩,⟨17,1059348054818474331226767360000⟩,⟨17,1056706650618100907285053440000⟩,⟨36,2229013803778785840717987840000⟩,⟨52,3198858668150042611607961600000⟩,⟨36,2200232220905348672603258880000⟩,⟨17,1034925528782610843897692160000⟩,⟨27,1638356532184295004453765120000⟩,⟨7,423685710200504057691340800000⟩,⟨45,2713207150007476497792368640000⟩,⟨54,3231935496434822700947374080000⟩,⟨54,3205979608263125486439628800000⟩,⟨9,531813991386278530388459520000⟩,⟨30,1767547999741197104309698560000⟩,⟨6,352556174328991334828605440000⟩,⟨55,3217001569409184590946631680000⟩,⟨8,465714081579861864075755520000⟩,⟨28,1625586108877146419470172160000⟩,⟨36,2079975650850559840363315200000⟩,⟨46,2641329972626407833129615360000⟩,⟨13,743133053696974987869388800000⟩,⟨70,3976394096025875538518999040000⟩,⟨55,3094742338331767251110461440000⟩,⟨56,3124432192833193946162135040000⟩,⟨11,610587496228446419177963520000⟩,⟨27,1494365820428014506163077120000⟩,⟨19,1047884314760039252546519040000⟩,⟨37,2031867143258458695292846080000⟩,⟨10,547171129025707672073502720000⟩,⟨76,4131055268083201896401633280000⟩,⟨23,1240659153662991900326461440000⟩,⟨35,1879508710696602530545827840000⟩,⟨86,4575080626161400892898017280000⟩,⟨10,528024007164676441097502720000⟩,⟨61,3203163567023013245487513600000⟩,⟨55,2862019039239959438567669760000⟩,⟨137,7022399646984464399691939840000⟩,⟨11,557290269190484596728299520000⟩,⟨40,2018343337774267558430638080000⟩,⟨141,7013235000157286259726581760000⟩,⟨41,2009880734166951290441072640000⟩,⟨143,6907437004511997557523578880000⟩,⟨8,381749522471149485104824320000⟩,⟨23,1094785469484856368098181120000⟩,⟨169,7920169901279437903649832960000⟩,⟨61,2805568934816820021402009600000⟩,⟨131,5930904858647626074229309440000⟩,⟨41,1830053413282460347669708800000⟩,⟨151,6633510108512042507533516800000⟩,⟨192,8196165683342542786721218560000⟩,⟨53,2216120684550184160628572160000⟩,⟨139,5718100856190589151587860480000⟩,⟨67,2708057681151129544082227200000⟩,⟨125,4969614810514401495411425280000⟩,⟨192,7426460068837281762131312640000⟩,⟨192,7180525940020620459481497600000⟩,⟨85,3101700546735755572504166400000⟩,⟨107,3838111361288515724165775360000⟩,⟨192,6704259910701087624596029440000⟩,⟨27,924189322616324224269189120000⟩,⟨52,1767129757518995589786992640000⟩,⟨113,3782492940812732165876613120000⟩,⟨192,6248410446706276085126922240000⟩,⟨192,6027997530961000848398745600000⟩,⟨192,5812515751741596363742248960000⟩,⟨192,5601907722121561910925066240000⟩,⟨26,742664963989075328744325120000⟩,⟨166,4653451226229450626744156160000⟩,⟨192,5195084039194246148747427840000⟩,⟨192,4998754287254609327790489600000⟩,⟨192,4807070087649631515479900160000⟩,⟨101,2453334930993958690872360960000⟩,⟨91,2166639797679499229579182080000⟩,⟨192,4437411633664362937114951680000⟩,⟨192,4259324361004750145653309440000⟩,⟨192,4085656604121152312023449600000⟩,⟨192,3916352191484231387955855360000⟩,⟨192,3751355086608778510954659840000⟩,⟨192,3590609388053714004297646080000⟩,⟨192,3434059329422087377036247040000⟩,⟨192,3281649279361077323995545600000⟩,⟨192,3133323741561991725774274560000⟩,⟨192,2989027354760267648744816640000⟩,⟨192,2848704892735471345053204480000⟩,⟨192,2712301264311298252619120640000⟩,⟨192,2579761513355572995135897600000⟩,⟨13,169976311720049913460162560000⟩,⟨179,2281054507060199468610355200000⟩,⟨192,2326054494541410408663613440000⟩,⟨192,2204777989639268255929466880000⟩,⟨192,2087146888118164290656010240000⟩,⟨192,1973106909066569065404825600000⟩,⟨93,915782125253849420904529920000⟩,⟨99,946821781363232897606615040000⟩,⟨192,1755583869946432974083850240000⟩,⟨192,1651992923275479142005473280000⟩,⟨192,1551777325869208117932195840000⟩,⟨192,1454883472036736383293849600000⟩,⟨192,1361257891131309605293916160000⟩,⟨192,1270847247550302636909527040000⟩,⟨192,1183598340735219516891463680000⟩,⟨192,1099458105171693469764157440000⟩,⟨192,1018373610389486905825689600000⟩,⟨192,940292060962491421147791360000⟩,⟨192,865160796508727797575843840000⟩,⟨192,792927291690346002728878080000⟩,⟨192,723539156213625189999575040000⟩,⟨192,656944134828973698554265600000⟩,⟨192,593090107330929053332930560000⟩,⟨192,531925088558157965049200640000⟩,⟨192,473397228393456330190356480000⟩,⟨192,417454811763749231017328640000⟩,⟨192,367570167245310136815452160000⟩,⟨192,609843329137645695003525120000⟩,⟨192,489513257868897232339599360000⟩,⟨192,386207249163718935262003200000⟩,⟨192,298611688705832565882224640000⟩,⟨192,225416713404770602246471680000⟩,⟨192,165316211395876238335672320000⟩,⟨192,117007822040303384065474560000⟩,⟨192,79192935925016665286246400000⟩,⟨192,50576694862791423783075840000⟩,⟨192,29867991892213717275770880000⟩,⟨192,15779471277680319418859520000⟩,⟨192,7027528509398719801589760000⟩,⟨192,2332310303387123947929600000⟩,⟨192,417714601474453316567040000⟩,⟨132,11884562223561721774080000⟩]
 theorem ready20 : shape20.sound parts20 = true := by decide +kernel
+theorem certified0_20 : Licensed shape20 3 fees0 := license ready20 (by decide +kernel)
 theorem certified1_20 : Licensed shape20 3 fees1 := license ready20 (by decide +kernel)
 theorem certified2_20 : Licensed shape20 3 fees2 := license ready20 (by decide +kernel)
 theorem certified3_20 : Licensed shape20 3 fees3 := license ready20 (by decide +kernel)
@@ -2728,6 +2359,7 @@ theorem certified4_20 : Licensed shape20 3 fees4 := license ready20 (by decide +
 def shape21 : Shape := ⟨4,1,326,0⟩
 def parts21 : List Block := [⟨192,15314244568233919158355388006400⟩,⟨9,701870375101888722121850880000⟩,⟨105,8084303549598653964621014630400⟩,⟨5,380212668855450427124809728000⟩,⟨37,2800214569261303968465027072000⟩,⟨14,1053430367253372491445986918400⟩,⟨22,1648637130569534187337403596800⟩,⟨110,8120297866077459502063445606400⟩,⟨38,2758011453498373550600984985600⟩,⟨5,361109037946825676116367769600⟩,⟨5,360689322469551108387884236800⟩,⟨34,2441718895666893853335434035200⟩,⟨53,3768197382100851661238737305600⟩,⟨44,3093366113697618818691327590400⟩,⟨78,5406485337638810666605530316800⟩,⟨17,1165325973397097785386939187200⟩,⟨78,5287654516989143266571766988800⟩,⟨51,3405204806686163829129845145600⟩,⟨10,662890600042762172086576742400⟩,⟨15,991397148565535971770315571200⟩,⟨38,2495825813234251737474387148800⟩,⟨34,2214089072424834936542724096000⟩,⟨41,2646186989220169788757023129600⟩,⟨36,2302199669659151131971040051200⟩,⟨22,1397156088954104036656821043200⟩,⟨5,316506021172609797885159014400⟩,⟨5,316130251810467737235161088000⟩,⟨26,1637755000339880872961468006400⟩,⟨6,376490473414299658642902220800⟩,⟨17,1063769813873914863102905548800⟩,⟨3,187274237141550103306960896000⟩,⟨22,1369193446611217445410661990400⟩,⟨21,1300181456102010307082492313600⟩,⟨32,1968560651850286627767346790400⟩,⟨21,1283587541979016508235133747200⟩,⟨11,669742006134239748927966412800⟩,⟨16,970977786956939502635109580800⟩,⟨33,1990722328543671783917145292800⟩,⟨32,1915127998264158361832757657600⟩,⟨1,59604446273978587152384000000⟩,⟨32,1899708469178290384120263475200⟩,⟨6,354537202700829483856782950400⟩,⟨21,1236771866676751522697104588800⟩,⟨34,1988878607282331302163893452800⟩,⟨5,291075976788520472952097996800⟩,⟨17,986981654286218258520735744000⟩,⟨22,1271122908818497527460803379200⟩,⟨28,1607802790509113380212886732800⟩,⟨27,1539827611016243113023543705600⟩,⟨24,1360077849777378375069165158400⟩,⟨34,1912890827518186280833253376000⟩,⟨34,1896693090760470441423509913600⟩,⟨23,1273920288710401209249261158400⟩,⟨11,606666291847800851731238092800⟩,⟨23,1263076263028573460066716876800⟩,⟨6,328295834841840968503001088000⟩,⟨37,2013540179168058159794946048000⟩,⟨9,486941434190976808925960601600⟩,⟨36,1936692986686927361633746944000⟩,⟨52,2766357574700610383657828352000⟩,⟨6,316843327059323692972179456000⟩,⟨72,3764443116310022232327861043200⟩,⟨17,878728796489116424693219328000⟩,⟨73,3729931068525832052349507993600⟩,⟨24,1210983721325482182716384870400⟩,⟨95,4720009884958515211773699686400⟩,⟨16,783496449990888854289304780800⟩,⟨88,4250880369587206821801767731200⟩,⟨19,904934812849711976525384908800⟩,⟨69,3248282107351759757411863756800⟩,⟨72,3326477439535508324002155724800⟩,⟨105,4737353017570144939295834112000⟩,⟨15,665867807056905072208301260800⟩,⟨192,8286925119583237271261282304000⟩,⟨35,1464091210117051373483930419200⟩,⟨126,5154344393265389402617046630400⟩,⟨31,1240528612091665995438568243200⟩,⟨192,7445508499075736896845801062400⟩,⟨142,5248958704273395550614690201600⟩,⟨50,1797295251163369663328550912000⟩,⟨150,5236061349794433938289524736000⟩,⟨31,1053392537649869028076761907200⟩,⟨11,371445719969593829487240806400⟩,⟨192,6289147515671904221856792576000⟩,⟨192,5930702778683627577491639500800⟩,⟨161,4706337911381452982763572428800⟩,⟨31,878935621348521471791569305600⟩,⟨192,5252570951899919951102843289600⟩,⟨192,4932309248090506671448758681600⟩,⟨102,2494210370072395925902550630400⟩,⟨90,2129995300934448800262822297600⟩,⟨192,4327980508162111732083641548800⟩,⟨192,4043357084877552812292990566400⟩,⟨192,3770061764282480596141316505600⟩,⟨192,3507823947314275219234986393600⟩,⟨192,3256376072718384323438837760000⟩,⟨192,3015453617048323056876178636800⟩,⟨192,2784795094665674073928787558400⟩,⟨148,1995502876719189481228153651200⟩,⟨44,568639181020898054008759910400⟩,⟨192,2353239096249281107699276185600⟩,⟨192,2151833837979039964473065472000⟩,⟨192,1959676948523216784973941964800⟩,⟨3,29143970428266747795131596800⟩,⟨189,1747378160855465007080905113600⟩,⟨192,1602126127470572566111951257600⟩,⟨192,1436248716101794416872757657600⟩,⟨192,1278652714003520011607998464000⟩,⟨192,1129103975809939561025686732800⟩,⟨192,987371393963310782092306022400⟩,⟨192,853226898713958898032810393600⟩,⟨192,726445458120276638330624409600⟩,⟨192,606805078048724238727643136000⟩,⟨192,494086802173829441224232140800⟩,⟨192,388074711978187494079227494400⟩,⟨192,288555926752461151809935769600⟩,⟨192,195320603595380675192134041600⟩,⟨192,108161937413743831260069888000⟩,⟨162,27802832601819339174680985600⟩]
 theorem ready21 : shape21.sound parts21 = true := by decide +kernel
+theorem certified0_21 : Licensed shape21 3 fees0 := license ready21 (by decide +kernel)
 theorem certified1_21 : Licensed shape21 3 fees1 := license ready21 (by decide +kernel)
 theorem certified2_21 : Licensed shape21 3 fees2 := license ready21 (by decide +kernel)
 theorem certified3_21 : Licensed shape21 3 fees3 := license ready21 (by decide +kernel)
@@ -2735,6 +2367,7 @@ theorem certified4_21 : Licensed shape21 3 fees4 := license ready21 (by decide +
 def shape22 : Shape := ⟨1,2,65,0⟩
 def parts22 : List Block := [⟨1500,108307790221969358291042304000000⟩,⟨1500,83186595369275372421218304000000⟩,⟨1500,61916208261232732471394304000000⟩,⟨1500,44249579892588830441570304000000⟩,⟨1500,29939661258091058331746304000000⟩,⟨1500,18739403352486808141922304000000⟩,⟨1500,10401757170523471872098304000000⟩,⟨1500,4679673706948441522274304000000⟩,⟨1500,1326103956509109092450304000000⟩,⟨946,78764605335836717003046912000⟩]
 theorem ready22 : shape22.sound parts22 = true := by decide +kernel
+theorem certified0_22 : Licensed shape22 3 fees0 := license ready22 (by decide +kernel)
 theorem certified1_22 : Licensed shape22 3 fees1 := license ready22 (by decide +kernel)
 theorem certified2_22 : Licensed shape22 3 fees2 := license ready22 (by decide +kernel)
 theorem certified3_22 : Licensed shape22 3 fees3 := license ready22 (by decide +kernel)
@@ -2742,6 +2375,7 @@ theorem certified4_22 : Licensed shape22 3 fees4 := license ready22 (by decide +
 def shape23 : Shape := ⟨1,2,54,1⟩
 def parts23 : List Block := [⟨1500,108305746682828197835804029747200⟩,⟨1500,83197627935895038134963581747200⟩,⟨1500,61953208236941668696395133747200⟩,⟨1500,44311880983882541488098685747200⟩,⟨1500,30017488433997484478074237747200⟩,⟨1500,18818321703931701634321789747200⟩,⟨1500,10467120769695772924841341747200⟩,⟨1500,4721074466665654317632893747200⟩,⟨1500,1341820489582677780696445747200⟩,⟨946,79934854003350280182152036352⟩]
 theorem ready23 : shape23.sound parts23 = true := by decide +kernel
+theorem certified0_23 : Licensed shape23 3 fees0 := license ready23 (by decide +kernel)
 theorem certified1_23 : Licensed shape23 3 fees1 := license ready23 (by decide +kernel)
 theorem certified2_23 : Licensed shape23 3 fees2 := license ready23 (by decide +kernel)
 theorem certified3_23 : Licensed shape23 3 fees3 := license ready23 (by decide +kernel)
@@ -2749,6 +2383,7 @@ theorem certified4_23 : Licensed shape23 3 fees4 := license ready23 (by decide +
 def shape24 : Shape := ⟨1,2,43,2⟩
 def parts24 : List Block := [⟨1500,108301714679629350342076288204800⟩,⟨1500,83197297358689523970729856204800⟩,⟨1500,61966288349054879348631424204800⟩,⟨1500,44339626238574824987780992204800⟩,⟨1500,30055334835569553400178560204800⟩,⟨1500,18858523168830041097824128204800⟩,⟨1500,10501385487618048592717696204800⟩,⟨1500,4743201261666120396859264204800⟩,⟨1500,1350335181177585022248832204800⟩,⟨946,80574560926182885958089965568⟩]
 theorem ready24 : shape24.sound parts24 = true := by decide +kernel
+theorem certified0_24 : Licensed shape24 3 fees0 := license ready24 (by decide +kernel)
 theorem certified1_24 : Licensed shape24 3 fees1 := license ready24 (by decide +kernel)
 theorem certified2_24 : Licensed shape24 3 fees2 := license ready24 (by decide +kernel)
 theorem certified3_24 : Licensed shape24 3 fees3 := license ready24 (by decide +kernel)
@@ -2756,6 +2391,7 @@ theorem certified4_24 : Licensed shape24 3 fees4 := license ready24 (by decide +
 def shape25 : Shape := ⟨1,2,32,3⟩
 def parts25 : List Block := [⟨1500,108295694212372815809859079372800⟩,⟨1500,83185603637658829928517127372800⟩,⟨1500,61955448597572364428103175372800⟩,⟨1500,44332815656665680940617223372800⟩,⟨1500,30053200462807265098059271372800⟩,⟨1500,18860007747181826532429319372800⟩,⟨962,7529430879663939609735595032576⟩,⟨1500,6527574642276468768430148812800⟩,⟨1500,2311532925663627434317892812800⟩,⟨1484,314398726034268174635470159872⟩]
 theorem ready25 : shape25.sound parts25 = true := by decide +kernel
+theorem certified0_25 : Licensed shape25 3 fees0 := license ready25 (by decide +kernel)
 theorem certified1_25 : Licensed shape25 3 fees1 := license ready25 (by decide +kernel)
 theorem certified2_25 : Licensed shape25 3 fees2 := license ready25 (by decide +kernel)
 theorem certified3_25 : Licensed shape25 3 fees3 := license ready25 (by decide +kernel)
@@ -2763,6 +2399,7 @@ theorem certified4_25 : Licensed shape25 3 fees4 := license ready25 (by decide +
 def shape26 : Shape := ⟨1,2,21,4⟩
 def parts26 : List Block := [⟨1500,108287685281058594239152403251200⟩,⟨1500,83162546772802956008325395251200⟩,⟨1500,61920688982494123934810387251200⟩,⟨1500,44291449238155109346607379251200⟩,⟨1500,30011085315710619571716371251200⟩,⟨1500,18822775438987057938137363251200⟩,⟨1500,10476618279712523773870355251200⟩,⟨1500,4729632957516812406915347251200⟩,⟨1500,1345759039931415165272339251200⟩,⟨946,80262349537805225300464238592⟩]
 theorem ready26 : shape26.sound parts26 = true := by decide +kernel
+theorem certified0_26 : Licensed shape26 3 fees0 := license ready26 (by decide +kernel)
 theorem certified1_26 : Licensed shape26 3 fees1 := license ready26 (by decide +kernel)
 theorem certified2_26 : Licensed shape26 3 fees2 := license ready26 (by decide +kernel)
 theorem certified3_26 : Licensed shape26 3 fees3 := license ready26 (by decide +kernel)
@@ -2770,6 +2407,7 @@ theorem certified4_26 : Licensed shape26 3 fees4 := license ready26 (by decide +
 def shape27 : Shape := ⟨1,2,10,5⟩
 def parts27 : List Block := [⟨1500,108277687885686685629956259840000⟩,⟨1500,83128126764121902210154659840000⟩,⟨1500,61862009503820157868753059840000⟩,⟨1500,44215526983043110205751459840000⟩,⟨1500,29928989394279616821149859840000⟩,⟨1500,18746826244245735314948259840000⟩,⟨1500,10417586353884723287146659840000⟩,⟨1500,4693937858367038337745059840000⟩,⟨1500,1332668207090338066743459840000⟩,⟨946,79310431226594958866900582400⟩]
 theorem ready27 : shape27.sound parts27 = true := by decide +kernel
+theorem certified0_27 : Licensed shape27 3 fees0 := license ready27 (by decide +kernel)
 theorem certified1_27 : Licensed shape27 3 fees1 := license ready27 (by decide +kernel)
 theorem certified2_27 : Licensed shape27 3 fees2 := license ready27 (by decide +kernel)
 theorem certified3_27 : Licensed shape27 3 fees3 := license ready27 (by decide +kernel)
@@ -2777,6 +2415,7 @@ theorem certified4_27 : Licensed shape27 3 fees4 := license ready27 (by decide +
 def shape28 : Shape := ⟨1,2,0,6⟩
 def parts28 : List Block := [⟨1500,108240756964038616808816640000000⟩,⟨1500,83023387968964138564976640000000⟩,⟨1500,61706013588408239521136640000000⟩,⟨1500,44031588614593639677296640000000⟩,⟨1500,29743067839743059033456640000000⟩,⟨1500,18583406056079217589616640000000⟩,⟨1500,10295558055824835345776640000000⟩,⟨1500,4622478631202632301936640000000⟩,⟨1500,1307122574435328458096640000000⟩,⟨946,77486828251697107744849920000⟩]
 theorem ready28 : shape28.sound parts28 = true := by decide +kernel
+theorem certified0_28 : Licensed shape28 3 fees0 := license ready28 (by decide +kernel)
 theorem certified1_28 : Licensed shape28 3 fees1 := license ready28 (by decide +kernel)
 theorem certified2_28 : Licensed shape28 3 fees2 := license ready28 (by decide +kernel)
 theorem certified3_28 : Licensed shape28 3 fees3 := license ready28 (by decide +kernel)
@@ -2784,6 +2423,7 @@ theorem certified4_28 : Licensed shape28 3 fees4 := license ready28 (by decide +
 def shape29 : Shape := ⟨2,2,0,1⟩
 def parts29 : List Block := [⟨233,18642149183063022051645849600000⟩,⟨326,24955660550389313017426083840000⟩,⟨501,35873643335791022360513740800000⟩,⟨383,25476975332181538511427993600000⟩,⟨152,9659049772444284217959383040000⟩,⟨81,5044533823606200830664376320000⟩,⟨75,4607848139771351014657228800000⟩,⟨89,5390022591317420121571983360000⟩,⟨76,4536291227380707908026368000000⟩,⟨30,1773910050357316103983595520000⟩,⟨46,2701698464745267933543137280000⟩,⟨38,2215198172004841349209128960000⟩,⟨46,2661504163438069301469511680000⟩,⟨47,2696784300913039870155816960000⟩,⟨46,2617415323288974726520504320000⟩,⟨47,2651957605223369153605140480000⟩,⟨47,2629470721977884442608271360000⟩,⟨55,3048636742030280676456529920000⟩,⟨71,3890497280046390935753195520000⟩,⟨80,4323319204851806673614929920000⟩,⟨89,4735207721249487489543045120000⟩,⟨98,5124167721700623873076101120000⟩,⟨82,4215882028762616151166156800000⟩,⟨42,2134264366264533834910924800000⟩,⟨25,1262370092201712185366937600000⟩,⟨25,1256401275117805912906137600000⟩,⟨8,400790488804775396337254400000⟩,⟨25,1248547694580886305020313600000⟩,⟨34,1688510658276916171047567360000⟩,⟨8,395706971850868113148477440000⟩,⟨9,444447852054411880214691840000⟩,⟨25,1230569784342560669014425600000⟩,⟨17,833427463405351099666268160000⟩,⟨9,440127220423835246165360640000⟩,⟨8,390586221329610032794828800000⟩,⟨17,828004576846827380214988800000⟩,⟨60,2900792808048521544750858240000⟩,⟨155,7339428205763190348721029120000⟩,⟨212,9683995152616564081042391040000⟩,⟨263,11458080962826174278894223360000⟩,⟨329,13494059021463393011012075520000⟩,⟨422,15996727722343105987335290880000⟩,⟨554,18879400043619922116435640320000⟩,⟨516,15552551858709988961318338560000⟩,⟨236,6497063266410672502363914240000⟩,⟨294,7578419061324785477106401280000⟩,⟨346,8216371926779253291871764480000⟩,⟨201,4438440569697807838722785280000⟩,⟨221,4607014484831153128290385920000⟩,⟨200,3930530674374873069767884800000⟩,⟨87,1640869721535804525591920640000⟩,⟨74,1363433749988294611501056000000⟩,⟨60,1083984387173053092353802240000⟩,⟨91,1607744480699316320407388160000⟩,⟨872,13311512234870646199992975360000⟩,⟨1500,15248494917010324048674816000000⟩,⟨364,2492341977695200335467642880000⟩,⟨1500,6498336259977153003749376000000⟩,⟨1500,2248288737307961344229376000000⟩,⟨1399,277630752116037434513817600000⟩]
 theorem ready29 : shape29.sound parts29 = true := by decide +kernel
+theorem certified0_29 : Licensed shape29 3 fees0 := license ready29 (by decide +kernel)
 theorem certified1_29 : Licensed shape29 3 fees1 := license ready29 (by decide +kernel)
 theorem certified2_29 : Licensed shape29 3 fees2 := license ready29 (by decide +kernel)
 theorem certified3_29 : Licensed shape29 3 fees3 := license ready29 (by decide +kernel)
@@ -2791,6 +2431,7 @@ theorem certified4_29 : Licensed shape29 3 fees4 := license ready29 (by decide +
 def shape30 : Shape := ⟨2,2,21,0⟩
 def parts30 : List Block := [⟨1500,108355579968263884876938608640000⟩,⟨1500,83326370483325508557143408640000⟩,⟨1500,62129568807708810675748208640000⟩,⟨1500,44505863060043781632753008640000⟩,⟨721,16107512055124613215037305651200⟩,⟨1500,24436093402277811712805437440000⟩,⟨1500,14598518546547209197963837440000⟩,⟨1500,7482216439933557620722237440000⟩,⟨1500,2857039178994732181080637440000⟩,⟨1500,499347708211808079039037440000⟩,⟨225,1087048844388108765167616000⟩]
 theorem ready30 : shape30.sound parts30 = true := by decide +kernel
+theorem certified0_30 : Licensed shape30 3 fees0 := license ready30 (by decide +kernel)
 theorem certified1_30 : Licensed shape30 3 fees1 := license ready30 (by decide +kernel)
 theorem certified2_30 : Licensed shape30 3 fees2 := license ready30 (by decide +kernel)
 theorem certified3_30 : Licensed shape30 3 fees3 := license ready30 (by decide +kernel)
@@ -2798,6 +2439,7 @@ theorem certified4_30 : Licensed shape30 3 fees4 := license ready30 (by decide +
 def shape31 : Shape := ⟨2,3,0,0⟩
 def parts31 : List Block := [⟨1500,103666778756328555675648000000000⟩,⟨1500,70951458317078938779648000000000⟩,⟨1500,44669418076640969883648000000000⟩,⟨1500,24639340128582648987648000000000⟩,⟨1500,10679906566471976091648000000000⟩,⟨1500,2609799483876951195648000000000⟩,⟨630,68984168101287124008960000000⟩]
 theorem ready31 : shape31.sound parts31 = true := by decide +kernel
+theorem certified0_31 : Licensed shape31 3 fees0 := license ready31 (by decide +kernel)
 theorem certified1_31 : Licensed shape31 3 fees1 := license ready31 (by decide +kernel)
 theorem certified2_31 : Licensed shape31 3 fees2 := license ready31 (by decide +kernel)
 theorem certified3_31 : Licensed shape31 3 fees3 := license ready31 (by decide +kernel)
@@ -2817,6 +2459,11 @@ theorem from_prices {M f : ℕ} {L : Layers (value M)} {r : Bin} {l : List Bin}
   · exact h₀
   exact (of_decide_eq_true (List.all_eq_true.mp h a ha)).resolve_left hk.ne'
 
+theorem approved0 {L : Layers (value 11912438)} {s : ℕ}
+    (h : Ticketed L (Iris71.Geo.Prices 6199157 (b0_0::lane0)) s) :
+    Ticketed L (available fees0) s :=
+  from_prices (by decide +kernel) (by decide +kernel) h
+
 theorem approved1 {L : Layers (value 12176043)} {s : ℕ}
     (h : Ticketed L (Iris71.Geo.Prices 6292167 (b1_0::lane1)) s) :
     Ticketed L (available fees1) s :=
@@ -2827,12 +2474,12 @@ theorem approved2 {L : Layers (value 12559854)} {s : ℕ}
     Ticketed L (available fees2) s :=
   from_prices (by decide +kernel) (by decide +kernel) h
 
-theorem approved3 {L : Layers (value 12087628)} {s : ℕ}
+theorem approved3 {L : Layers (value 12096628)} {s : ℕ}
     (h : Ticketed L (Iris71.Geo.Prices 6199157 (b3_0::lane3)) s) :
     Ticketed L (available fees3) s :=
   from_prices (by decide +kernel) (by decide +kernel) h
 
-theorem approved4 {L : Layers (value 13747660)} {s : ℕ}
+theorem approved4 {L : Layers (value 13706000)} {s : ℕ}
     (h : Ticketed L (Iris71.Geo.Prices 6199157 (b4_0::lane4)) s) :
     Ticketed L (available fees4) s :=
   from_prices (by decide +kernel) (by decide +kernel) h
@@ -3273,7 +2920,29 @@ theorem travelling_sum (hs : Iris71.Geo.DivisorBox.Roots A₀ φ) (he : ∀ P �
   have hl := he P hP
   obtain ⟨i,hi,hw⟩ := moving_deriv th.weights (early_small hl th hx) (hm _ hP)
   exact force_one th.weights.valid hl.1 (hs.prime P hP) hx hl.2.2 ⟨i,hi,hw.le⟩
-theorem charges1 : Rates 52 fees1 := ⟨certified1_0,certified1_1,certified1_2,certified1_3,certified1_4,certified1_5,certified1_6,certified1_7,certified1_8,certified1_9,certified1_10,certified1_11,certified1_12,certified1_13,certified1_14,certified1_15,certified1_16,certified1_17,certified1_18,certified1_19,certified1_20,certified1_21,certified1_22,certified1_23,certified1_24,certified1_25,certified1_26,certified1_27,certified1_28,certified1_29,certified1_30,certified1_31⟩
+theorem charges0 : Rates 48 fees0 := ⟨
+  certified0_0,certified0_1,certified0_2,certified0_3,certified0_4,
+  certified0_5,certified0_6,certified0_7,certified0_8,certified0_9,
+  certified0_10,certified0_11,certified0_12,certified0_13,certified0_14,
+  certified0_15,certified0_16,certified0_17,certified0_18,certified0_19,
+  certified0_20,certified0_21,
+  certified0_22,certified0_23,certified0_24,certified0_25,certified0_26,certified0_27,certified0_28,certified0_29,certified0_30,certified0_31⟩
+theorem bounds0 {L : Layers (value 11912438)}
+    (m : Meter N h b₀ L) (hd : G ≤ b₀*(48*h)) (q : Weigh N G (3*h*b₀))
+    (hL : Focus N firstProjection.π fourSlots (rest firstProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L)
+    (hR : Focus N secondProjection.π fourSlots (rest secondProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L) :
+    ∃ i j, Located N (3*h*b₀) L (Prices 6199157 (b0_0::lane0)) (b0_0::lane0) i j ∧
+      Bounded N (value (j.gap+215100)*unitC (3*h*b₀)) G (3*h*b₀) := by
+  obtain ⟨i,j,a⟩ := locate first0 route0 hL hR
+  exact ⟨i,j,a,m.bounded (approved0 a.good) hd charges0 q⟩
+
+theorem charges1 : Rates 52 fees1 := ⟨
+  certified1_0,certified1_1,certified1_2,certified1_3,certified1_4,
+  certified1_5,certified1_6,certified1_7,certified1_8,certified1_9,
+  certified1_10,certified1_11,certified1_12,certified1_13,certified1_14,
+  certified1_15,certified1_16,certified1_17,certified1_18,certified1_19,
+  certified1_20,certified1_21,
+  certified1_22,certified1_23,certified1_24,certified1_25,certified1_26,certified1_27,certified1_28,certified1_29,certified1_30,certified1_31⟩
 theorem bounds1 {L : Layers (value 12176043)}
     (m : Meter N h b₀ L) (hd : G ≤ b₀*(52*h)) (q : Weigh N G (3*h*b₀))
     (hL : Focus N firstProjection.π fourSlots (rest firstProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L)
@@ -3283,7 +2952,13 @@ theorem bounds1 {L : Layers (value 12176043)}
   obtain ⟨i,j,a⟩ := locate first1 route1 hL hR
   exact ⟨i,j,a,m.bounded (approved1 a.good) hd charges1 q⟩
 
-theorem charges2 : Rates 53 fees2 := ⟨certified2_0,certified2_1,certified2_2,certified2_3,certified2_4,certified2_5,certified2_6,certified2_7,certified2_8,certified2_9,certified2_10,certified2_11,certified2_12,certified2_13,certified2_14,certified2_15,certified2_16,certified2_17,certified2_18,certified2_19,certified2_20,certified2_21,certified2_22,certified2_23,certified2_24,certified2_25,certified2_26,certified2_27,certified2_28,certified2_29,certified2_30,certified2_31⟩
+theorem charges2 : Rates 53 fees2 := ⟨
+  certified2_0,certified2_1,certified2_2,certified2_3,certified2_4,
+  certified2_5,certified2_6,certified2_7,certified2_8,certified2_9,
+  certified2_10,certified2_11,certified2_12,certified2_13,certified2_14,
+  certified2_15,certified2_16,certified2_17,certified2_18,certified2_19,
+  certified2_20,certified2_21,
+  certified2_22,certified2_23,certified2_24,certified2_25,certified2_26,certified2_27,certified2_28,certified2_29,certified2_30,certified2_31⟩
 theorem bounds2 {L : Layers (value 12559854)}
     (m : Meter N h b₀ L) (hd : G ≤ b₀*(53*h)) (q : Weigh N G (3*h*b₀))
     (hL : Focus N firstProjection.π fourSlots (rest firstProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L)
@@ -3293,8 +2968,14 @@ theorem bounds2 {L : Layers (value 12559854)}
   obtain ⟨i,j,a⟩ := locate first2 route2 hL hR
   exact ⟨i,j,a,m.bounded (approved2 a.good) hd charges2 q⟩
 
-theorem charges3 : Rates 49 fees3 := ⟨certified3_0,certified3_1,certified3_2,certified3_3,certified3_4,certified3_5,certified3_6,certified3_7,certified3_8,certified3_9,certified3_10,certified3_11,certified3_12,certified3_13,certified3_14,certified3_15,certified3_16,certified3_17,certified3_18,certified3_19,certified3_20,certified3_21,certified3_22,certified3_23,certified3_24,certified3_25,certified3_26,certified3_27,certified3_28,certified3_29,certified3_30,certified3_31⟩
-theorem bounds3 {L : Layers (value 12087628)}
+theorem charges3 : Rates 49 fees3 := ⟨
+  certified3_0,certified3_1,certified3_2,certified3_3,certified3_4,
+  certified3_5,certified3_6,certified3_7,certified3_8,certified3_9,
+  certified3_10,certified3_11,certified3_12,certified3_13,certified3_14,
+  certified3_15,certified3_16,certified3_17,certified3_18,certified3_19,
+  certified3_20,certified3_21,
+  certified3_22,certified3_23,certified3_24,certified3_25,certified3_26,certified3_27,certified3_28,certified3_29,certified3_30,certified3_31⟩
+theorem bounds3 {L : Layers (value 12096628)}
     (m : Meter N h b₀ L) (hd : G ≤ b₀*(49*h)) (q : Weigh N G (3*h*b₀))
     (hL : Focus N firstProjection.π fourSlots (rest firstProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L)
     (hR : Focus N secondProjection.π fourSlots (rest secondProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L) :
@@ -3303,8 +2984,14 @@ theorem bounds3 {L : Layers (value 12087628)}
   obtain ⟨i,j,a⟩ := locate first3 route3 hL hR
   exact ⟨i,j,a,m.bounded (approved3 a.good) hd charges3 q⟩
 
-theorem charges4 : Rates 34 fees4 := ⟨certified4_0,certified4_1,certified4_2,certified4_3,certified4_4,certified4_5,certified4_6,certified4_7,certified4_8,certified4_9,certified4_10,certified4_11,certified4_12,certified4_13,certified4_14,certified4_15,certified4_16,certified4_17,certified4_18,certified4_19,certified4_20,certified4_21,certified4_22,certified4_23,certified4_24,certified4_25,certified4_26,certified4_27,certified4_28,certified4_29,certified4_30,certified4_31⟩
-theorem bounds4 {L : Layers (value 13747660)}
+theorem charges4 : Rates 34 fees4 := ⟨
+  certified4_0,certified4_1,certified4_2,certified4_3,certified4_4,
+  certified4_5,certified4_6,certified4_7,certified4_8,certified4_9,
+  certified4_10,certified4_11,certified4_12,certified4_13,certified4_14,
+  certified4_15,certified4_16,certified4_17,certified4_18,certified4_19,
+  certified4_20,certified4_21,
+  certified4_22,certified4_23,certified4_24,certified4_25,certified4_26,certified4_27,certified4_28,certified4_29,certified4_30,certified4_31⟩
+theorem bounds4 {L : Layers (value 13706000)}
     (m : Meter N h b₀ L) (hd : G ≤ b₀*(34*h)) (q : Weigh N G (3*h*b₀))
     (hL : Focus N firstProjection.π fourSlots (rest firstProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L)
     (hR : Focus N secondProjection.π fourSlots (rest secondProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L) :
@@ -3429,271 +3116,3 @@ structure Selection (N : Net Ω (Fin 5)) (G C : ℕ) (E : ℚ) {M : ℕ}
 
 end Iris71.Certificate.Corridor
 end
-end UnitTwoPane7112
-
-section UnitRevisedCut
-set_option autoImplicit false
-section
-set_option autoImplicit false
-set_option maxHeartbeats 1800000
-set_option maxRecDepth 14000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Certificate.Corridor.Section
-open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-open Iris71.Geo
-open scoped Classical
-variable {N : Net Ω (Fin 5)} {J P : Ideal R} {G C : ℕ} {z : ℚ}
-variable {g : Decoders} {w : K} {Γ : Finset K} {cut : K → Ideal R}
-
-def atDim (z : ℚ) : ℕ → ℚ
-  | 1 => value 45000
-  | 2 => value 215000
-  | 3 => value 900000
-  | 4 => z
-  | _ => 0
-structure Pick (N : Net Ω (Fin 5)) (C : ℕ) (z : ℚ) (J : Ideal R) : Prop where
-  prime : J.IsPrime
-  proper : dim J < 5
-  small : age N C J ≤ atDim z (dim J)
-  pure : ∀ P : Ideal R, P.IsPrime → P < J → dim P < 5 → atDim z (dim P) < age N C P
-structure Assignment (N : Net Ω (Fin 5)) (C : ℕ) (z : ℚ)
-    (g : Decoders) (w : K) (Γ : Finset K) (cut : K → Ideal R) : Prop where
-  has : ∀ v ∈ Γ, Pick N C z (cut v)
-  onMark : ∀ v ∈ Γ, cut v ≤ stamp g w v
-
-theorem chooseCut (C : ℕ) (z : ℚ) (hz : ∀ v ∈ Γ, N.top (stamp g w v) = 0) :
-    ∃ cut, Assignment N C z g w Γ cut := by
-  have there (v) (h : v ∈ Γ) : ∃ J, Pick N C z J ∧ J ≤ stamp g w v := by
-    let U := (Finset.range 5).filter fun d =>
-      ∃ J : Ideal R, J.IsPrime ∧ J ≤ stamp g w v ∧ dim J = d ∧ age N C J ≤ atDim z d
-    have h₀ : 0 ∈ U := by
-      refine mem_filter.mpr ⟨mem_range.mpr (by decide),_,stamp_prime ..,le_rfl,stamp_dim ..,?_⟩
-      simp [age,hz v h,atDim]
-    have hh : U.Nonempty := ⟨_,h₀⟩
-    obtain ⟨hd,J,hj,hle,he,ht⟩ := mem_filter.mp (max'_mem U hh)
-    refine ⟨J,⟨hj,he.trans_lt (mem_range.mp hd),by rw [he];exact ht,?_⟩,hle⟩
-    intro P hp hl hu
-    by_contra! hg
-    have hm : dim P ∈ U := mem_filter.mpr ⟨mem_range.mpr hu,P,hp,hl.le.trans hle,rfl,hg⟩
-    have hs := dim_strict hp hl hj.ne_top
-    exact hs.not_ge ((le_max' _ _ hm).trans he.symm.le)
-  choose! u hu hv using there
-  exact ⟨u,hu,hv⟩
-
-theorem Pick.antichain (q : Pick N C z J) (r : Pick N C z P) (h : J ≤ P) : J = P := by
-  by_contra h₀
-  exact q.small.not_gt (r.pure J q.prime (lt_of_le_of_ne h h₀) q.proper)
-
-theorem Pick.over (h : Pick N C z J) (d : ℕ) (hd : d < 5) : Over N C J d (atDim z d) := by
-  intro P hp hj he
-  exact he ▸ (h.pure P hp hj (he ▸ hd)).le
-
-theorem Pick.divisor {E : ℚ} (p : Pick N C z J) (s : ScaleEq G C E) (hd : dim J = 4) :
-    DivisorBox.Early N (z*Atlas71.Physical.factor C) J := by
-  have h := p.small
-  rw [hd] at h
-  exact ⟨p.prime,hd,(div_le_iff₀ s.fac).mp h⟩
-
-def divisors (Γ : Finset K) (cut : K → Ideal R) := Γ.filter fun v => dim (cut v) = 4
-
-theorem Assignment.divisors {E : ℚ} (h : Assignment N C z g w Γ cut)
-    (s : ScaleEq G C E) :
-    ∀ P ∈ (Section.divisors Γ cut).image cut, DivisorBox.Early N (z*Atlas71.Physical.factor C) P := by
-  intro P hp
-  obtain ⟨v,hv,rfl⟩ := mem_image.mp hp
-  obtain ⟨hs,hd⟩ := mem_filter.mp hv
-  exact (h.has v hs).divisor s hd
-
-theorem Assignment.product {A : Finset (Ideal R)} {φ : Ideal R → R} {Δ : Finset K}
-    (h : Assignment N C z g w Γ cut) (hs : Δ ⊆ Γ) (hc : ∀ v ∈ Δ, cut v ∈ A)
-    (hr : DivisorBox.Roots A φ) :
-    ∀ v ∈ Δ, MvPolynomial.aeval (point g w v) (∏ P ∈ A, φ P) = 0 := by
-  intro v hv
-  apply h.onMark v (hs hv)
-  rw [hr.span _ (hc v hv)]
-  exact Ideal.mem_span_singleton.mpr (dvd_prod_of_mem _ (hc v hv))
-end Iris71.Certificate.Corridor.Section
-end
-end
-end UnitRevisedCut
-
-section UnitRevisedOwners
-set_option autoImplicit false
-section
-set_option maxHeartbeats 1800000
-set_option maxRecDepth 18000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Certificate.Corridor.Section
-open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-open Iris71.Geo
-open MvPolynomial (degreeOf pderiv)
-open scoped Classical
-variable {N : Net Ω (Fin 5)} {G C M d b₁ : ℕ} {E z b t : ℚ} {rows : Layers (value M)}
-variable {g : Decoders} {w₀ : K} {Γ Δ : Finset K} {cut : K → Ideal R}
-variable {A₀ : Finset (Ideal R)} {φ : Ideal R → R} {J P : Ideal R}
-variable {r : I → K} {B₁ V₁ : Polynomial K} {a : ℕ} {F : R}
-local notation "unitC" => Atlas71.Physical.factor
-local notation "whole" => AlgHom.id Ω R
-
-variable {i₁ j₁ : Bin} {I₀ : Finset (Ideal R)}
-def closeTime (i : Bin) (N : Net Ω (Fin 5)) (C : ℕ) (P : Ideal R) :=
-  if P = ⊥ then value i.stop else max (value 215000) (age N C P)
-def gateTime (j : Bin) := value (j.gap+215100)
-theorem Pick.clear (q : Pick N C (gateTime j₁) J) :
-    Over N C J 4 (value 215000+value j₁.gap) := by
-  refine fun M hm hl hd => le_trans ?_ (q.over 4 (by decide) M hm hl hd)
-  norm_num [atDim,gateTime,value,rat]
-  linarith
-
-def mine (I : Finset (Ideal R)) (owner : Ideal R → Ideal R) (P : Ideal R) := I.filter fun J => owner J = P
-structure Chosen (N : Net Ω (Fin 5)) (C : ℕ) (i₁ : Bin) (J P : Ideal R) : Prop where
-  cover : P ≤ J
-  real : P ≠ ⊥ → P.IsPrime ∧ dim P = 3 ∧ age N C P ≤ (value i₁.stop)
-  least : ∀ M : Ideal R, M.IsPrime → dim M = 3 → M ≤ J → (if P = ⊥ then (value i₁.stop) else age N C P) ≤ age N C M
-theorem findOwner (N : Net Ω (Fin 5)) (C : ℕ) (i₁ : Bin) (J : Ideal R) :
-    ∃ P, Chosen N C i₁ J P := by
-  by_cases h : ∃ j, ∃ P : Ideal R, P.IsPrime ∧ dim P = 3 ∧ P ≤ J ∧
-      age N C P ≤ (value i₁.stop) ∧ j = N.top P
-  · obtain ⟨P,hp,hd,hj,ht,he⟩ := Nat.find_spec h
-    refine ⟨P,hj,fun _ => ⟨hp,hd,ht⟩,?_⟩
-    intro M hm hm' hl
-    have hn : P ≠ ⊥ := by intro hb;rw [hb,dim_zero_ideal,Fintype.card_fin] at hd;omega
-    rw [ite_eq_right hn]
-    rcases le_total (value i₁.stop) (age N C M) with ha|ha
-    · exact ht.trans ha
-    have hh : N.top P ≤ N.top M := he.symm.trans_le (Nat.find_min' h ⟨M,hm,hm',hl,ha,rfl⟩)
-    exact div_le_div_of_nonneg_right (Nat.cast_le.mpr hh) (by unfold Atlas71.Physical.factor;positivity)
-  refine ⟨⊥,bot_le,fun he => (he rfl).elim,?_⟩
-  intro M hm hd hl
-  rw [ite_eq_left rfl]
-  exact le_of_not_ge fun ht => h ⟨_,M,hm,hd,hl,ht,rfl⟩
-def seating (N : Net Ω (Fin 5)) (C : ℕ) (i₁ : Bin) (J : Ideal R) := (findOwner N C i₁ J).choose
-theorem seated (N : Net Ω (Fin 5)) (C : ℕ) (i₁ : Bin) (J : Ideal R) :
-    Chosen N C i₁ J (seating N C i₁ J) := (findOwner N C i₁ J).choose_spec
-theorem Chosen.high (hc : value 900000 < value i₁.stop) (h : Chosen N C i₁ J P) : closeTime i₁ N C P ≤ (value i₁.stop) := by
-  unfold closeTime;split
-  · exact le_rfl
-  next hn => exact max_le ((show value 215000 < value 900000 by norm_num [value,rat]).trans hc).le (h.real hn).2.2
-theorem Chosen.high3 (h : Chosen N C i₁ J P) (q : Pick N C (gateTime j₁) J) (hd : dim J = 3) :
-    closeTime i₁ N C P ≤ (value 900000) := by
-  have ht := q.small
-  rw [hd] at ht
-  have hm : (if P = ⊥ then (value i₁.stop) else age N C P) ≤ (value 900000) :=
-    (h.least J q.prime hd le_rfl).trans ht
-  unfold closeTime
-  split <;> rename_i he
-  · rwa [ite_eq_left he] at hm
-  rw [ite_eq_right he] at hm
-  exact max_le (show value 215000 < value 900000 by norm_num [value,rat]).le hm
-theorem Chosen.low (hc : value 900000 < value i₁.stop) (h : Chosen N C i₁ J P) (q : Pick N C (gateTime j₁) J) (hd : dim J ≤ 2) :
-    (value 900000) < closeTime i₁ N C P := by
-  unfold closeTime;split
-  · exact hc
-  next hn =>
-    obtain ⟨hp,he,_⟩ := h.real hn
-    have hl : P < J := lt_of_le_of_ne h.cover (by rintro rfl;omega)
-    have ht := q.pure P hp hl (by omega)
-    rw [he] at ht
-    exact lt_of_lt_of_le ht (le_max_right _ _)
-theorem Chosen.early (h : Chosen N C i₁ J P) (q : Pick N C (gateTime j₁) J) (hn : P ≠ ⊥) :
-    Early N C P (value 215000) (value j₁.gap) (closeTime i₁ N C P) := by
-  refine ⟨by rw [closeTime,ite_eq_right hn];exact le_max_right _ _,?_⟩
-  intro M hm hl hd
-  exact q.clear M hm (hl.trans_le h.cover) hd
-theorem Pick.later {τ : ℚ} (q : Pick N C (gateTime j₁) J) (hd : 1 ≤ dim J) (hu : dim J ≤ 2)
-    (hs : Over N C J 3 τ) : Later N C J (rankKid J) (value 215000) (value j₁.gap) (value 170000) (τ-(value 215000)) := by
-  refine ⟨?_,q.clear,by rw [add_sub_cancel];exact hs,(q.over 2 (by decide))⟩
-  have h := q.small
-  unfold rankKid
-  interval_cases he : dim J
-  · change age N C J ≤ value 45000 at h
-    have hh : value 45000 = baseTime (value 215000) (value 170000) (1-1) := by
-      norm_num [baseTime,value,rat]
-    rwa [← hh]
-  exact h
-theorem Chosen.later (h : Chosen N C i₁ J P) (q : Pick N C (gateTime j₁) J) (hd : 1 ≤ dim J) (hu : dim J ≤ 2) :
-    Later N C J (rankKid J) (value 215000) (value j₁.gap) (value 170000) (closeTime i₁ N C P-(value 215000)) := by
-  apply q.later hd hu
-  intro M hm hl he
-  have hh := h.least M hm he hl.le
-  unfold closeTime;split <;> rename_i hn
-  · rwa [ite_eq_left hn] at hh
-  rw [ite_eq_right hn] at hh
-  exact max_le ((show value 215000 < value 900000 by norm_num [value,rat]).le.trans (q.over 3 (by decide) M hm hl he)) hh
-def fiber (Δ : Finset K) (cut : K → Ideal R) (J : Ideal R) :=
-  Δ.filter fun z => cut z = J
-theorem fiber_mem {v : K} : v ∈ fiber Δ cut J ↔ v ∈ Δ ∧ cut v = J := mem_filter
-theorem fiber_sum (Δ : Finset K) (cut : K → Ideal R) (hh : ∀ v ∈ Δ, cut v ∈ I₀) :
-    (∑ J ∈ I₀, ((fiber Δ cut J).card:ℚ)) = Δ.card := by
-  have h := sum_fiberwise_of_maps_to hh (fun _ => (1:ℚ))
-  simpa [fiber] using h
-theorem fiber_disjoint (Δ : Finset K) (cut : K → Ideal R) (I₀ : Finset (Ideal R)) :
-    Set.PairwiseDisjoint (I₀:Set (Ideal R)) (fiber Δ cut) := by
-  intro i _ j _ h
-  exact Finset.disjoint_left.mpr fun _ h₁ h₂ =>
-    h ((fiber_mem.mp h₁).2.symm.trans (fiber_mem.mp h₂).2)
-theorem Assignment.fiber_on (q : Assignment N C (gateTime j₁) g w₀ Γ cut) (hs : Δ ⊆ Γ) :
-    On g w₀ J (fiber Δ cut J) := by
-  intro z hz f hf
-  obtain ⟨h,he⟩ := fiber_mem.mp hz
-  rw [← he] at hf
-  exact q.onMark z (hs h) hf
-def home (N : Net Ω (Fin 5)) (C : ℕ) (i₁ : Bin) (cut : K → Ideal R) := seating N C i₁ ∘ cut
-def sponsors (N : Net Ω (Fin 5)) (C : ℕ) (i₁ : Bin) (Δ : Finset K) (cut : K → Ideal R) :=
-  insert ⊥ (Δ.image (home N C i₁ cut))
-def kids (Δ : Finset K) (cut : K → Ideal R) := (Δ.image cut).filter fun J => dim J ≤ 2
-def Usable (N : Net Ω (Fin 5)) (C : ℕ) (i₁ : Bin) (J : Ideal R) : Prop :=
-  1 ≤ dim J ∧ dim J ≤ 3 ∧
-  (dim J ≤ 2 → Child J (rankKid J)) ∧
-  (seating N C i₁ J ≠ ⊥ → Parent (seating N C i₁ J) (isAxis (seating N C i₁ J)))
-structure Regular (N : Net Ω (Fin 5)) (C : ℕ) (i₁ : Bin) (j₁ : Bin)
-    (g : Decoders) (w₀ : K) (Γ Δ : Finset K) (cut : K → Ideal R) : Prop
-    extends Assignment N C (gateTime j₁) g w₀ Γ cut where
-  time : value 900000 < value i₁.stop
-  sub : Δ ⊆ Γ
-  ok : ∀ z ∈ Δ, Usable N C i₁ (cut z)
-namespace Regular
-variable (q : Regular N C i₁ j₁ g w₀ Γ Δ cut)
-include q
-theorem kid (h : J ∈ kids Δ cut) :
-    Pick N C (gateTime j₁) J ∧ 1 ≤ dim J ∧ dim J ≤ 2 ∧ Child J (rankKid J) := by
-  obtain ⟨hi,hd⟩ := mem_filter.mp h
-  obtain ⟨v,hv,rfl⟩ := mem_image.mp hi
-  exact ⟨q.has v (q.sub hv),(q.ok v hv).1,hd,(q.ok v hv).2.2.1 hd⟩
-theorem sponsor (hp : P ∈ sponsors N C i₁ Δ cut) (hn : P ≠ ⊥) :
-    Parent P (isAxis P) ∧ Early N C P (value 215000) (value j₁.gap) (closeTime i₁ N C P) ∧
-      closeTime i₁ N C P ≤ (value i₁.stop) := by
-  obtain ⟨v,hv,rfl⟩ := mem_image.mp ((mem_insert.mp hp).resolve_left hn)
-  have h := seated N C i₁ (cut v)
-  exact ⟨(q.ok v hv).2.2.2 hn,h.early (q.has v (q.sub hv)) hn,h.high q.time⟩
-theorem sponsors_on : On g w₀ P (fiber Δ (home N C i₁ cut) P) := by
-  intro z hz F hf
-  obtain ⟨hv,he⟩ := fiber_mem.mp hz
-  rw [←he] at hf
-  exact q.onMark z (q.sub hv) ((seated N C i₁ (cut z)).cover hf)
-theorem cover (ht : (value 900000) < closeTime i₁ N C P) :
-    ((fiber Δ (home N C i₁ cut) P).card:ℚ) ≤
-      ∑ i ∈ mine (kids Δ cut) (seating N C i₁) P, ((fiber Δ cut i).card:ℚ) := by
-  let I := mine (kids Δ cut) (seating N C i₁) P
-  have hs : fiber Δ (home N C i₁ cut) P ⊆ I.biUnion (fiber Δ cut) := by
-    intro v hv
-    obtain ⟨h,he⟩ := fiber_mem.mp hv
-    have hh := (q.ok v h).2.1
-    have hl : dim (cut v) ≤ 2 := by
-      by_contra! hn
-      rw [← he] at ht
-      exact ht.not_ge ((seated N C i₁ (cut v)).high3 (q.has v (q.sub h)) (by omega))
-    exact mem_biUnion.mpr ⟨cut v, mem_filter.mpr ⟨mem_filter.mpr ⟨mem_image_of_mem cut h,hl⟩,he⟩,
-      fiber_mem.mpr ⟨h,rfl⟩⟩
-  have h := card_le_card hs
-  rw [card_biUnion (fiber_disjoint Δ cut I)] at h
-  exact_mod_cast h
-end Regular
-end Iris71.Certificate.Corridor.Section
-end
-end
-end UnitRevisedOwners
