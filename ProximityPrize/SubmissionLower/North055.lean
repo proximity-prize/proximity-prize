@@ -2497,8 +2497,11 @@ theorem Tight.cheap_static (th : Tight N t G C) (hf : Force N t G F) :
   norm_num
   omega
 structure Slim (F : R) : Prop where
-  x : wt (jetF slots) F ≤ 6
-  y : wt (idxF slots) F ≤ 1
+  x : wt (jetF slots) F ≤ 8
+  y : wt (idxF slots) F ≤ 2
+  second : 1 < wt (idxF slots) F → (wt (jetF slots) F ≤ 1 ∧
+    wt (seedF slots 0) F + 11 * wt (seedF slots 1) F ≤ 64) ∨
+    (wt (jetF slots) F ≤ 2 ∧ wt (seedF slots 0) F ≤ 20 ∧ wt (seedF slots 1) F = 0)
   a : wt (seedF slots 0) F ≤ 35000
   b : wt (seedF slots 1) F ≤ 30
   rate : 0 < wt (idxF slots) F → wt (jetF slots) F ≤ 3 ∨

@@ -645,8 +645,8 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 
 local notation "ν" => algebraMap (Polynomial k) E
 
-def longSum : ℚ := 36424127570857747791725512/46204
-def shortSum : ℚ := 13585919402752646752/46204
+def longSum : ℚ := 36746216010266658174496646/46211
+def shortSum : ℚ := 13712536182502284532/46211
 
 structure Setup (f : Family) (y : K → Coord → E) where
   basis : f.Basis
@@ -663,7 +663,7 @@ structure Concrete (k : Type) [Field k] [Algebra (Polynomial k) E]
   base_eq : base = algebraMap (Polynomial k) E Polynomial.X
   properties : PhysicalBase k d ι 2130706433
   fromFamily : CharP k 2130706433 ∧ ∃ ρ : K →+* k,
-    (∀ z∈f.labels, (f.g z).natDegree ≤ 132120) ∧
+    (∀ z∈f.labels, (f.g z).natDegree ≤ 132104) ∧
     y = fun z i => algebraMap (Polynomial k) E
       (let P := (f.g z).map ρ
        ![P,Polynomial.derivative P,Polynomial.derivative (Polynomial.derivative P),

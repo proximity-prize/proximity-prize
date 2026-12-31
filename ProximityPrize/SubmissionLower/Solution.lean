@@ -9,6 +9,6 @@ set_option Elab.async false
 set_option autoImplicit false
 
 namespace ProximityPrize.Benchmark
-theorem candidate : ProtocolClaim 7115 102 319 :=
+theorem candidate : ProtocolClaim 7116 417 1304 :=
   join7115 Koala7101.Protocol.scalar_list lower15full upper15full
 end ProximityPrize.Benchmark

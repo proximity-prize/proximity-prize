@@ -1357,7 +1357,7 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionShared : Stage := ⟨⟨100,24,73,86,196,80,0,262144,2225,123950,2052,109720,50525,179300,46072,1428,1404,163048⟩,2,30,175,3125,2832,51,11625,8424,625⟩
+def motionShared : Stage := ⟨⟨100,24,73,86,196,75,0,262144,2225,123950,2052,109720,50525,179300,46072,1428,1404,163048⟩,2,30,175,3125,2832,51,11625,8424,625⟩
 theorem motionShared_safe : motionShared.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
@@ -1518,7 +1518,7 @@ theorem chosen (D : Standard P) (hg : GridData A f Γ) (hh : Exact A P q) (hi : 
     (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) = 3)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E) (hf : Solves f Γ P)
     (ht : d₀+3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
-    (hc : 205060*1476+2052*min (Pressure.ht P-4*d₀) 267200 <
+    (hc : 204976*1476+2052*min (Pressure.ht P-4*d₀) 266525 <
       cnt q 3*1476+cnt q 4*1452+cnt q 5*1428)
     (hx : cnt q 4 ≤ Pressure.ht P-4*d₀) (hm : Frequent A f Γ q E) :
     ∃ (z : K) (_ : z ∈ Γ) (W : Root P (label z)),
@@ -2829,9 +2829,9 @@ structure Fixed (h : Input r g t B V F a w) (E : ℕ) where
   max : ∀ i, q i ≤ 5
   exact_order : Exact (frame r B V F w) P q
   ordered : d₀+3*(ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4
-  high : 5932 < cnt q 4
+  high : 5945 < cnt q 4
   height_lower : cnt q 4 + B.natDegree ≤ ht P-4*d₀
-  range : 205060*1476+2052*min (ht P-4*d₀) 267200 <
+  range : 204976*1476+2052*min (ht P-4*d₀) 266525 <
     cnt q 3*1476+cnt q 4*1452+cnt q 5*1428
   moment : 2*cnt q 3+cnt q 4+3*cnt q 5 ≤ 3*d₀+3*(ht P-4*d₀)
   flow : 3*cnt q 3+cnt q 4+4*cnt q 5 ≤ 4*d₀+5*(ht P-4*d₀)
@@ -4071,7 +4071,7 @@ theorem center_tall (h : Input r g t B V F a w) (hE : 2130706434 ≤ E)
   rcases index_or_price hg hi hu hv hb he hE hp hq hh ht with hcost|⟨hn,hx,_,hz⟩
   · exact hcost.trans (Nat.mul_le_mul_right _ (by decide))
   by_cases hl : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
-      205060*1476+2052*min (Pressure.ht P-4*d₀) 267200
+      204976*1476+2052*min (Pressure.ht P-4*d₀) 266525
   · exact (hg.wide_sharp hi hu hv hh hp hE (by omega) hq hl).trans
       (Nat.mul_le_mul_right _ (by decide))
   by_cases hbad : Γ.card ≤ 391972*E

@@ -542,7 +542,7 @@ theorem fee_rows (m : ℕ) : rows 120 33 (clipped (rowBill m)) = bill m := by
 def subtotal (g : ℕ → ℕ → ℕ → ℕ) (d : ℕ) :=
   if d ≤ 33 then
     loop (fun c => loop (fun b => g b c d) (120-3*d-2*c+1)) ((120-3*d)/2+1) else 0
-def capacity := clipped (rowArea 132120 (204*178324))
+def capacity := clipped (rowArea 132104 (204*178315))
 def demand := clipped (rowBill 204)
 
 end Aster71.Contact.JointSeed
@@ -559,15 +559,15 @@ namespace Aster71.Contact.JointSeed
 open Finset
 open scoped Classical
 
-theorem sum0 : subtotal capacity 0 = 11367275907336 ∧ subtotal demand 0 = 37995825 := by decide +kernel
-theorem sum7 : subtotal capacity 7 = 8101104922896 ∧ subtotal demand 7 = 29449966 := by decide +kernel
-theorem sum11 : subtotal capacity 11 = 6427463270016 ∧ subtotal demand 11 = 24616910 := by decide +kernel
-theorem sum12 : subtotal capacity 12 = 6032499520536 ∧ subtotal demand 12 = 23415521 := by decide +kernel
-theorem sum18 : subtotal capacity 18 = 3874898834520 ∧ subtotal demand 18 = 16330922 := by decide +kernel
-theorem sum21 : subtotal capacity 21 = 2952599750640 ∧ subtotal demand 21 = 12981585 := by decide +kernel
-theorem sum25 : subtotal capacity 25 = 1904633437656 ∧ subtotal demand 25 = 8871820 := by decide +kernel
-theorem sum30 : subtotal capacity 30 = 901886086656 ∧ subtotal demand 30 = 4532502 := by decide +kernel
-theorem sum33 : subtotal capacity 33 = 470913901920 ∧ subtotal demand 33 = 2492622 := by decide +kernel
+theorem sum0 : subtotal capacity 0 = 11367868763216 ∧ subtotal demand 0 = 37995825 := by decide +kernel
+theorem sum7 : subtotal capacity 7 = 8101527292096 ∧ subtotal demand 7 = 29449966 := by decide +kernel
+theorem sum11 : subtotal capacity 11 = 6427796815240 ∧ subtotal demand 11 = 24616910 := by decide +kernel
+theorem sum12 : subtotal capacity 12 = 6032812009416 ∧ subtotal demand 12 = 23415521 := by decide +kernel
+theorem sum18 : subtotal capacity 18 = 3875096146040 ∧ subtotal demand 18 = 16330922 := by decide +kernel
+theorem sum21 : subtotal capacity 21 = 2952748086040 ∧ subtotal demand 21 = 12981585 := by decide +kernel
+theorem sum25 : subtotal capacity 25 = 1904726871396 ∧ subtotal demand 25 = 8871820 := by decide +kernel
+theorem sum30 : subtotal capacity 30 = 901928814080 ∧ subtotal demand 30 = 4532502 := by decide +kernel
+theorem sum33 : subtotal capacity 33 = 470935730056 ∧ subtotal demand 33 = 2492622 := by decide +kernel
 
 end Aster71.Contact.JointSeed
 end
@@ -931,7 +931,7 @@ theorem fee_rows (m : ℕ) : rows 96 26 (clipped (rowBill m)) = bill m := by
 def subtotal (g : ℕ → ℕ → ℕ → ℕ) (d : ℕ) :=
   if d ≤ 26 then
     loop (fun c => loop (fun b => g b c d) (96-3*d-2*c+1)) ((96-3*d)/2+1) else 0
-def capacity := clipped (rowArea 132120 (165*178324-0))
+def capacity := clipped (rowArea 132104 (165*178315-0))
 def demand (m : ℕ) := clipped (rowBill m)
 
 end Aster71.Contact.JointSeed.FourthLeft
@@ -948,13 +948,13 @@ namespace Aster71.Contact.JointSeed.FourthLeft
 open Finset
 open scoped Classical
 
-theorem sum0 : subtotal capacity 0 = 4818365090880 ∧ subtotal (demand 165) 0 = 16159821 := by decide +kernel
-theorem sum7 : subtotal capacity 7 = 3122689080600 ∧ subtotal (demand 165) 7 = 11640026 := by decide +kernel
-theorem sum11 : subtotal capacity 11 = 2285233657080 ∧ subtotal (demand 165) 11 = 9100912 := by decide +kernel
-theorem sum12 : subtotal capacity 12 = 2092053633600 ∧ subtotal (demand 165) 12 = 8474151 := by decide +kernel
-theorem sum18 : subtotal capacity 18 = 1087434621720 ∧ subtotal (demand 165) 18 = 4889937 := by decide +kernel
-theorem sum21 : subtotal capacity 21 = 698129406900 ∧ subtotal (demand 165) 21 = 3314907 := by decide +kernel
-theorem sum25 : subtotal capacity 25 = 307413109080 ∧ subtotal (demand 165) 25 = 1578796 := by decide +kernel
+theorem sum0 : subtotal capacity 0 = 4818614826916 ∧ subtotal (demand 165) 0 = 16159821 := by decide +kernel
+theorem sum7 : subtotal capacity 7 = 3122850157730 ∧ subtotal (demand 165) 7 = 11640026 := by decide +kernel
+theorem sum11 : subtotal capacity 11 = 2285350275890 ∧ subtotal (demand 165) 11 = 9100912 := by decide +kernel
+theorem sum12 : subtotal capacity 12 = 2092159983560 ∧ subtotal (demand 165) 12 = 8474151 := by decide +kernel
+theorem sum18 : subtotal capacity 18 = 1087487990202 ∧ subtotal (demand 165) 18 = 4889937 := by decide +kernel
+theorem sum21 : subtotal capacity 21 = 698162829189 ∧ subtotal (demand 165) 21 = 3314907 := by decide +kernel
+theorem sum25 : subtotal capacity 25 = 307427317186 ∧ subtotal (demand 165) 25 = 1578796 := by decide +kernel
 
 end Aster71.Contact.JointSeed.FourthLeft
 end

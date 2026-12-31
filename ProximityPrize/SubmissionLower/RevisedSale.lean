@@ -23,7 +23,7 @@ variable {e : Entry} {w : Span} {k l u cap top q : ℕ} {p : Tariff} {a : Bounds
 /-- Common constraints for the five possible families of components. -/
 structure Component (p : Tariff) (w : Span) (e : Entry) : Prop where
   points : 0 ≤ e.N
-  ceiling : e.N ≤ 251
+  ceiling : e.N ≤ 265
   late : e.t ≤ val w.time
   pay : e.Q ≤ rat 200 p.hi
   control : val p.tax.s * e.Q ≤ e.H
@@ -118,7 +118,7 @@ theorem Curve.covers (f : Curve p w e k l u cap top q) (c : Component p w e) :
     · rename_i h
       exact ((val_half _).trans hx).trans_eq (f.front h.1).1.symm
     exact val_zero.le.trans c.left.2
-  · change e.N ≤ val (251*unit)
+  · change e.N ≤ val (265*unit)
     rw [val_whole]; norm_num; exact c.ceiling
   · simp only [Tariff.direct]
     split
@@ -215,15 +215,15 @@ def numbers (p : Tariff) (w : Span) (k l d v y : ℕ) : Inputs :=
   if k ≤ 11 then
     ⟨«over» (f.low*reciprocalN (f.L₀*lowDegreeN d)) (lowDegreeN d),
       if k=9 then w.C else if k=10 then min w.C w.h else w.H,
-      if k=9 then 417619641 else 251*unit,p.project w.r (lowDegreeN d) w.C⟩
+      if k=9 then 417619641 else 265*unit,p.project w.r (lowDegreeN d) w.C⟩
   else
     let h := w.H-l/2
     let n := reciprocalN (f.L₂*d)
     let u := if k=12 then «over» (f.high*n) (areaCostN d) else if k=13 then
       «over» unit (timesUp f.g₁ (timesUp d d)+timesUp f.g₂ (timesUp h h)+timesUp f.g₃ (timesUp d h))
       else 0
-    let top := if k=14 ∧ 0 < n then min (251*unit)
-      (timesUp f.d₁ (timesUp d h)+timesUp f.d₂ y) else 251*unit
+    let top := if k=14 ∧ 0 < n then min (265*unit)
+      (timesUp f.d₁ (timesUp d h)+timesUp f.d₂ y) else 265*unit
     let q := p.project w.r (if k=12 then jetDegreeN d else Tariff.inv d w.r v) w.H
     ⟨u,w.H,top,q⟩
 
@@ -245,7 +245,7 @@ structure FixedData (p : Tariff) (w : Span) (e : Entry) (k : ℕ) : Prop where
 theorem FixedData.covers (f : FixedData p w e k) (c : Component p w e) :
     (p.fixed k w).Covers e := by
   have hz : val 0*e.N=0 := by simp
-  have hv : e.N ≤ val (251*unit) := by rw [val_whole];norm_num;exact c.ceiling
+  have hv : e.N ≤ val (265*unit) := by rw [val_whole];norm_num;exact c.ceiling
   have he := c.left
   have h₀ := hz.le.trans he.1
   have h₁ := hz.le.trans he.2
@@ -300,14 +300,14 @@ theorem Assessment.route (u : Assessment m s e P) : RouteData m s.kind P e :=
     (u.rate x v y hx hy).covers (u.component x hx)⟩
 
 def QuotePanel.Assessed (p : QuotePanel) (e : Entry) :=
-  (0 ≤ e.N ∧ e.N ≤ 251 ∧ e.t ≤ val p.stop ∧ value p.free.q*e.N ≤ e.Q ∧
+  (0 ≤ e.N ∧ e.N ≤ 265 ∧ e.t ≤ val p.stop ∧ value p.free.q*e.N ≤ e.Q ∧
    0 ≤ e.g ∧ 0 ≤ e.h ∧ 0 ≤ e.H ∧ 0 ≤ e.J) ∨
   ∃ s ∈ p.scripts, ∃ P, Assessment p.sheet s e P
 
 theorem QuotePanel.Assessed.classified (z : b.Assessed e) : b.Classified e := by
   rcases z with ⟨hn,hm,ht,hq,hg,hh,hH,hJ⟩|⟨v,hv,P,hP⟩
   · have hz : val 0*e.N=0 := by simp
-    have hv : e.N ≤ val (251*unit) := by rw [val_whole];norm_num;exact hm
+    have hv : e.N ≤ val (265*unit) := by rw [val_whole];norm_num;exact hm
     have hh' : val 0*e.N ≤ val 0 := hz.le.trans val_zero.ge
     exact Or.inl ⟨hn,ht,hq,hz.le.trans hg,hz.le.trans hh,hz.le.trans hH,hz.le.trans hJ,
       val_zero.le.trans hg,val_zero.le.trans hh,hv,hh',hh'⟩
@@ -429,7 +429,7 @@ structure Observed (b : QuotePanel) (e : Entry) : Prop where
   start : val 215000 ≤ e.t
   stop : e.t ≤ val b.stop
   count : 0 ≤ e.N
-  ceiling : e.N ≤ 251
+  ceiling : e.N ≤ 265
   debit : 0 ≤ e.Q
   pay : e.Q ≤ rat 200 b.sheet.law.hi
   control : val b.sheet.law.tax.s * e.Q ≤ e.H
@@ -594,12 +594,12 @@ def Tariff.Sleeping (p : Tariff) (e : Entry) :=
     ∀ y ≥ 0, (x^2*z/reciprocal (p.tax.L₂*x))^3 ≤ y^4 →
       e.N ≤ val p.tax.d₁*x*z + val p.tax.d₂*y
 
-theorem Tariff.Sleeping.ceiling (h₀ : p.Sleeping e) (hn : e.N ≤ 251)
+theorem Tariff.Sleeping.ceiling (h₀ : p.Sleeping e) (hn : e.N ≤ 265)
     (hg : e.G ≤ val g) (hh : e.J-e.G/2 ≤ val h)
     (hu : 0 < p.phase.recN g → (p.phase.argument g h)^3*unit ≤ y^4) :
-    e.N ≤ val (if 0 < reciprocalN (p.tax.L₂*g) then min (251*unit)
-      (timesUp p.tax.d₁ (timesUp g h)+timesUp p.tax.d₂ y) else 251*unit) := by
-  have hl : e.N ≤ val (251*unit) := by rw [val_whole];norm_num;exact hn
+    e.N ≤ val (if 0 < reciprocalN (p.tax.L₂*g) then min (265*unit)
+      (timesUp p.tax.d₁ (timesUp g h)+timesUp p.tax.d₂ y) else 265*unit) := by
+  have hl : e.N ≤ val (265*unit) := by rw [val_whole];norm_num;exact hn
   split
   next hp =>
     rw [val_min,val_add]
@@ -787,10 +787,10 @@ theorem Profile.height (u : Profile p e k) (a : w.range.Inside e) :
   dsimp only
   split <;> simp only [if_neg ht,if_neg he] <;> exact hh
 
-theorem Profile.count (u : Profile p e k) (a : w.range.Inside e) (hn : e.N ≤ 251)
+theorem Profile.count (u : Profile p e k) (a : w.range.Inside e) (hn : e.N ≤ 265)
     (hl : val l ≤ e.G) (hg : e.G ≤ val g) (hs : e.G/2 ≤ e.J)
     (legal : p.roots w k l g v y = true) : e.N ≤ val (numbers p w k l g v y).top := by
-  have ht : e.N ≤ val (251*unit) := by rw [val_whole];norm_num;exact hn
+  have ht : e.N ≤ val (265*unit) := by rw [val_whole];norm_num;exact hn
   by_cases hq : k = 14
   · have hh := (floor_half hl hs (u.back a (by omega))).2
     simp only [Tariff.roots,decide_eq_true_eq] at legal
@@ -1415,7 +1415,7 @@ structure Witness (b : QuotePanel) (r : Entry) : Prop where
 
 theorem Witness.apply (ok : b.well = true) (hl : Auction.Licensed b.sheet.book)
     (ha : b.indexed = true) (hs : val 215000 ≤ r.t) (ht : r.t ≤ val b.stop)
-    (hn : 0 ≤ r.N) (hc : r.N ≤ 251) (hq : 0 ≤ r.Q) (hm : r.Q ≤ rat 200 b.sheet.law.hi)
+    (hn : 0 ≤ r.N) (hc : r.N ≤ 265) (hq : 0 ≤ r.Q) (hm : r.Q ≤ rat 200 b.sheet.law.hi)
     (hg : 0 ≤ r.G) (h₁ : r.G/2 ≤ r.H) (h₂ : r.G/2 ≤ r.J)
     (w : 0 < r.N → Witness b r) : b.Assessed r := by
   have hH : 0 ≤ r.H := ((div_nonneg hg (by norm_num : (0:ℚ) ≤ 2))).trans h₁
@@ -1453,7 +1453,7 @@ theorem second_half (A : Ideal R) (axis : Bool) (he : 0 < E) (hp : Parent A axis
 
 theorem Regular.spot (q : Regular N C i j g w Γ Δ cut)
     (s : Selection N G C E L f (lane k) i j)
-    (hn : 250220000000000000 = Γ.card) (hb : b.stop = i.stop)
+    (hn : 264940000000000000 = Γ.card) (hb : b.stop = i.stop)
     (hi : b.sheet.law.hi = i.hi) (ok : b.well = true) (hl : Auction.Licensed b.sheet.book)
     (ha : b.indexed = true) (hp : P ∈ sponsors N C i Δ cut)
     (hw : 0 < (postedRow N C i D Δ cut P).N → Witness b (postedRow N C i D Δ cut P)) :
@@ -1477,7 +1477,7 @@ theorem Regular.spot (q : Regular N C i j g w Γ Δ cut)
     degree.1 degree.2.1 degree.2.2 hw
   · rw [hb]; exact reg.stop P hp
   · refine (netSamples_le _ _).trans ?_
-    have hc : (fiber Δ (home N C i cut) P).card ≤ 250220000000000000 :=
+    have hc : (fiber Δ (home N C i cut) P).card ≤ 264940000000000000 :=
       (card_le_card (show fiber Δ (home N C i cut) P ⊆ Γ from
         fun z hz => q.sub (fiber_mem.mp hz).1)).trans_eq hn.symm
     have hc' := (Nat.cast_le (α:=ℚ)).mpr hc

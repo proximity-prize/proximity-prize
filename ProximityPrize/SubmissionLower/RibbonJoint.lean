@@ -27,7 +27,7 @@ variable {P : Ideal R} {F : R} {d : ℕ} {E : ℚ} {g : Decoders} {w : K} {t : F
 variable {e : Entry} {c : Children N C i j} {a : Bounds}
 
 theorem Batch.payPlane (u : Batch c g w t E e) (s : Selection N G C E L f (Settlement.lane laneNo) i j)
-    (ok : Qualified p E height) (hh : h ≤ height) (lo : 1049 ≤ h) (hi : h ≤ 5516)
+    (ok : Qualified p E height) (hh : h ≤ height) (lo : 1033 ≤ h) (hi : h ≤ 5516)
     (pk : Packet72 g w t h) (fit : Fitted p i base E) (hM : 5411000 ≤ M)
     (hc : Edge72.Checks p.sheet.law.tax) (he : 0 ≤ e.N)
     (through : ∀ J ∈ u.nodes, P ≤ J) (pl : PlaneLaw P F d) (hy : 1 ≤ planeY F)

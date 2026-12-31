@@ -26,19 +26,19 @@ def feasible (d b u i : ℕ) (x : Step) :=
   let e := x.step
   let j := x.high
   let δ := x.toll
-  decide (d≤178324 ∧ e*(j+178324-d)+j ≤ m*178324) &&
+  decide (d≤178315 ∧ e*(j+178315-d)+j ≤ m*178315) &&
     endTest d i b u a w m e δ && endTest d j b u a w m e δ && meterTest b u a w m e δ
 
 def pairFits (b u n c v p : ℕ) (x : Step) :=
   decide (Below b u (x.total+c+b) (x.width+v+u) n ∧ Below c v (x.total+b+c) (x.width+u+v) p)
 
 def walk (d b u : ℕ) : ℕ → List Step → Bool
-  | i,[] => decide ((b+u)*178324 ≤ i)
+  | i,[] => decide ((b+u)*178315 ≤ i)
   | i,x::xs => feasible d b u i x && walk d b u x.high xs
 
 theorem traverse {xs : List Step} (h : walk d (b+c) (u+v) i xs=true)
     (hf : xs.all (pairFits b u n c v p)=true)
-    (hi : i≤L) (hl : L≤(b+c+(u+v))*178324) (hj : i<L) :
+    (hi : i≤L) (hl : L≤(b+c+(u+v))*178315) (hj : i<L) :
     ∃ a w m e δ,Meter (b+c) (u+v) a w m e δ ∧ Gain d L (b+c) (u+v) a w m e δ ∧
       Below b u (a+c+b) (w+v+u) n ∧ Below c v (a+b+c) (w+u+v) p := by
   induction xs generalizing i with
@@ -104,86 +104,86 @@ def phaseG88 : List Step := [
   ⟨2267,997,2098,16,4718235,1704424464565⟩,
   ⟨2267,997,2118,16,4928730,1744408434020⟩,
   ⟨2146,1052,2058,16,5349720,1806862446186⟩]
-theorem phaseG88_ok : walk 132120 15 15 1981800 phaseG88 = true := by decide +kernel
-theorem owed8_3_46000_7_12_11254 : Contact.JointCertificate 132120 3 8 46000000000000000 12 7 78778000000000000 :=
+theorem phaseG88_ok : walk 132104 15 15 1981560 phaseG88 = true := by decide +kernel
+theorem owed8_3_46000_7_12_11254 : Contact.JointCertificate 132104 3 8 46000000000000000 12 7 78778000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_4_46000_7_11_11297 : Contact.JointCertificate 132120 4 8 46000000000000000 11 7 79079000000000000 :=
+theorem owed8_4_46000_7_11_11297 : Contact.JointCertificate 132104 4 8 46000000000000000 11 7 79079000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_34000_6_11_2592 : Contact.JointCertificate 132120 4 9 34000000000000000 11 6 15552000000000000 :=
+theorem owed9_4_34000_6_11_2592 : Contact.JointCertificate 132104 4 9 34000000000000000 11 6 15552000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_15425_6_11_2807 : Contact.JointCertificate 132120 4 9 15425000000000000 11 6 16842000000000000 :=
+theorem owed9_4_15425_6_11_2807 : Contact.JointCertificate 132104 4 9 15425000000000000 11 6 16842000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_63500_6_11_3974 : Contact.JointCertificate 132120 4 9 63500000000000000 11 6 23844000000000000 :=
+theorem owed9_4_63500_6_11_3974 : Contact.JointCertificate 132104 4 9 63500000000000000 11 6 23844000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_4_83500_5_11_2387 : Contact.JointCertificate 132120 4 10 83500000000000000 11 5 11935000000000000 :=
+theorem owed10_4_83500_5_11_2387 : Contact.JointCertificate 132104 4 10 83500000000000000 11 5 11935000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_5_46000_7_10_11404 : Contact.JointCertificate 132120 5 8 46000000000000000 10 7 79828000000000000 :=
+theorem owed8_5_46000_7_10_11404 : Contact.JointCertificate 132104 5 8 46000000000000000 10 7 79828000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_27500_6_10_2592 : Contact.JointCertificate 132120 5 9 27500000000000000 10 6 15552000000000000 :=
+theorem owed9_5_27500_6_10_2592 : Contact.JointCertificate 132104 5 9 27500000000000000 10 6 15552000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_15625_6_10_2891 : Contact.JointCertificate 132120 5 9 15625000000000000 10 6 17346000000000000 :=
+theorem owed9_5_15625_6_10_2891 : Contact.JointCertificate 132104 5 9 15625000000000000 10 6 17346000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_63500_6_10_3503 : Contact.JointCertificate 132120 5 9 63500000000000000 10 6 21018000000000000 :=
+theorem owed9_5_63500_6_10_3503 : Contact.JointCertificate 132104 5 9 63500000000000000 10 6 21018000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_5_83500_5_10_2111 : Contact.JointCertificate 132120 5 10 83500000000000000 10 5 10555000000000000 :=
+theorem owed10_5_83500_5_10_2111 : Contact.JointCertificate 132104 5 10 83500000000000000 10 5 10555000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_6_46000_7_9_11617 : Contact.JointCertificate 132120 6 8 46000000000000000 9 7 81319000000000000 :=
+theorem owed8_6_46000_7_9_11617 : Contact.JointCertificate 132104 6 8 46000000000000000 9 7 81319000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_34000_6_9_2592 : Contact.JointCertificate 132120 6 9 34000000000000000 9 6 15552000000000000 :=
+theorem owed9_6_34000_6_9_2592 : Contact.JointCertificate 132104 6 9 34000000000000000 9 6 15552000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_15825_6_9_2807 : Contact.JointCertificate 132120 6 9 15825000000000000 9 6 16842000000000000 :=
+theorem owed9_6_15825_6_9_2807 : Contact.JointCertificate 132104 6 9 15825000000000000 9 6 16842000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_63500_6_9_3024 : Contact.JointCertificate 132120 6 9 63500000000000000 9 6 18144000000000000 :=
+theorem owed9_6_63500_6_9_3024 : Contact.JointCertificate 132104 6 9 63500000000000000 9 6 18144000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_6_83500_5_9_1848 : Contact.JointCertificate 132120 6 10 83500000000000000 9 5 9240000000000000 :=
+theorem owed10_6_83500_5_9_1848 : Contact.JointCertificate 132104 6 10 83500000000000000 9 5 9240000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_7_46000_7_8_12504 : Contact.JointCertificate 132120 7 8 46000000000000000 8 7 87528000000000000 :=
+theorem owed8_7_46000_7_8_12504 : Contact.JointCertificate 132104 7 8 46000000000000000 8 7 87528000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_7_34000_6_8_2592 : Contact.JointCertificate 132120 7 9 34000000000000000 8 6 15552000000000000 :=
+theorem owed9_7_34000_6_8_2592 : Contact.JointCertificate 132104 7 9 34000000000000000 8 6 15552000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_7_63500_6_8_2615 : Contact.JointCertificate 132120 7 9 63500000000000000 8 6 15690000000000000 :=
+theorem owed9_7_63500_6_8_2615 : Contact.JointCertificate 132104 7 9 63500000000000000 8 6 15690000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_7_16025_6_8_2807 : Contact.JointCertificate 132120 7 9 16025000000000000 8 6 16842000000000000 :=
+theorem owed9_7_16025_6_8_2807 : Contact.JointCertificate 132104 7 9 16025000000000000 8 6 16842000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_7_83500_5_8_1620 : Contact.JointCertificate 132120 7 10 83500000000000000 8 5 8100000000000000 :=
+theorem owed10_7_83500_5_8_1620 : Contact.JointCertificate 132104 7 10 83500000000000000 8 5 8100000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_8_46000_7_7_14446 : Contact.JointCertificate 132120 8 8 46000000000000000 7 7 101122000000000000 :=
+theorem owed8_8_46000_7_7_14446 : Contact.JointCertificate 132104 8 8 46000000000000000 7 7 101122000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_8_55000_6_7_1933 : Contact.JointCertificate 132120 8 9 55000000000000000 7 6 11598000000000000 :=
+theorem owed9_8_55000_6_7_1933 : Contact.JointCertificate 132104 8 9 55000000000000000 7 6 11598000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_8_83500_5_7_1358 : Contact.JointCertificate 132120 8 10 83500000000000000 7 5 6790000000000000 :=
+theorem owed10_8_83500_5_7_1358 : Contact.JointCertificate 132104 8 10 83500000000000000 7 5 6790000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_9_46000_7_6_10131 : Contact.JointCertificate 132120 9 8 46000000000000000 6 7 70917000000000000 :=
+theorem owed8_9_46000_7_6_10131 : Contact.JointCertificate 132104 9 8 46000000000000000 6 7 70917000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_9_55000_6_6_1772 : Contact.JointCertificate 132120 9 9 55000000000000000 6 6 10632000000000000 :=
+theorem owed9_9_55000_6_6_1772 : Contact.JointCertificate 132104 9 9 55000000000000000 6 6 10632000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_151000_8_5_4278 : Contact.JointCertificate 132120 10 7 151000000000000000 5 8 34224000000000000 :=
+theorem owed7_10_151000_8_5_4278 : Contact.JointCertificate 132104 10 7 151000000000000000 5 8 34224000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_10_46000_7_5_11507 : Contact.JointCertificate 132120 10 8 46000000000000000 5 7 80549000000000000 :=
+theorem owed8_10_46000_7_5_11507 : Contact.JointCertificate 132104 10 8 46000000000000000 5 7 80549000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_10_55000_6_5_1678 : Contact.JointCertificate 132120 10 9 55000000000000000 5 6 10068000000000000 :=
+theorem owed9_10_55000_6_5_1678 : Contact.JointCertificate 132104 10 9 55000000000000000 5 6 10068000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_11_151000_8_4_4144 : Contact.JointCertificate 132120 11 7 151000000000000000 4 8 33152000000000000 :=
+theorem owed7_11_151000_8_4_4144 : Contact.JointCertificate 132104 11 7 151000000000000000 4 8 33152000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_11_46000_7_4_11109 : Contact.JointCertificate 132120 11 8 46000000000000000 4 7 77763000000000000 :=
+theorem owed8_11_46000_7_4_11109 : Contact.JointCertificate 132104 11 8 46000000000000000 4 7 77763000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_11_55000_6_4_1587 : Contact.JointCertificate 132120 11 9 55000000000000000 4 6 9522000000000000 :=
+theorem owed9_11_55000_6_4_1587 : Contact.JointCertificate 132104 11 9 55000000000000000 4 6 9522000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_12_210000_9_3_2580 : Contact.JointCertificate 132120 12 6 210000000000000000 3 9 23220000000000000 :=
+theorem owed6_12_210000_9_3_2580 : Contact.JointCertificate 132104 12 6 210000000000000000 3 9 23220000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_12_171800_9_3_3056 : Contact.JointCertificate 132120 12 6 171800000000000000 3 9 27504000000000000 :=
+theorem owed6_12_171800_9_3_3056 : Contact.JointCertificate 132104 12 6 171800000000000000 3 9 27504000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_12_12150_9_3_3402 : Contact.JointCertificate 132120 12 6 12150000000000000 3 9 30618000000000000 :=
+theorem owed6_12_12150_9_3_3402 : Contact.JointCertificate 132104 12 6 12150000000000000 3 9 30618000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_12_126000_9_3_6053 : Contact.JointCertificate 132120 12 6 126000000000000000 3 9 54477000000000000 :=
+theorem owed6_12_126000_9_3_6053 : Contact.JointCertificate 132104 12 6 126000000000000000 3 9 54477000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_12_46000_9_3_7633 : Contact.JointCertificate 132120 12 6 46000000000000000 3 9 68697000000000000 :=
+theorem owed6_12_46000_9_3_7633 : Contact.JointCertificate 132104 12 6 46000000000000000 3 9 68697000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_12_171800_8_3_3918 : Contact.JointCertificate 132120 12 7 171800000000000000 3 8 31344000000000000 :=
+theorem owed7_12_171800_8_3_3918 : Contact.JointCertificate 132104 12 7 171800000000000000 3 8 31344000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_12_46000_7_3_8865 : Contact.JointCertificate 132120 12 8 46000000000000000 3 7 62055000000000000 :=
+theorem owed8_12_46000_7_3_8865 : Contact.JointCertificate 132104 12 8 46000000000000000 3 7 62055000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_12_63500_6_3_1763 : Contact.JointCertificate 132120 12 9 63500000000000000 3 6 10578000000000000 :=
+theorem owed9_12_63500_6_3_1763 : Contact.JointCertificate 132104 12 9 63500000000000000 3 6 10578000000000000 :=
   walked phaseG88_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG90 : List Step := [
@@ -209,32 +209,32 @@ def phaseG90 : List Step := [
   ⟨1322,582,1226,9,4863124,205299313628⟩,
   ⟨1279,601,1205,9,5084764,209372570762⟩,
   ⟨1279,601,1185,8,5528044,213250266275⟩]
-theorem phaseG90_ok : walk 132120 15 16 1981800 phaseG90 = true := by decide +kernel
-theorem owed10_4_17050_6_11_2314 : Contact.JointCertificate 132120 4 10 17050000000000000 11 6 13884000000000000 :=
+theorem phaseG90_ok : walk 132104 15 16 1981560 phaseG90 = true := by decide +kernel
+theorem owed10_4_17050_6_11_2314 : Contact.JointCertificate 132104 4 10 17050000000000000 11 6 13884000000000000 :=
   walked phaseG90_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_4_18675_5_11_1121 : Contact.JointCertificate 132120 4 11 18675000000000000 11 5 5605000000000000 :=
+theorem owed11_4_18675_5_11_1121 : Contact.JointCertificate 132104 4 11 18675000000000000 11 5 5605000000000000 :=
   walked phaseG90_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_5_17250_6_10_2314 : Contact.JointCertificate 132120 5 10 17250000000000000 10 6 13884000000000000 :=
+theorem owed10_5_17250_6_10_2314 : Contact.JointCertificate 132104 5 10 17250000000000000 10 6 13884000000000000 :=
   walked phaseG90_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_5_18875_5_10_1121 : Contact.JointCertificate 132120 5 11 18875000000000000 10 5 5605000000000000 :=
+theorem owed11_5_18875_5_10_1121 : Contact.JointCertificate 132104 5 11 18875000000000000 10 5 5605000000000000 :=
   walked phaseG90_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_6_17450_6_9_2450 : Contact.JointCertificate 132120 6 10 17450000000000000 9 6 14700000000000000 :=
+theorem owed10_6_17450_6_9_2450 : Contact.JointCertificate 132104 6 10 17450000000000000 9 6 14700000000000000 :=
   walked phaseG90_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_6_19075_5_9_1121 : Contact.JointCertificate 132120 6 11 19075000000000000 9 5 5605000000000000 :=
+theorem owed11_6_19075_5_9_1121 : Contact.JointCertificate 132104 6 11 19075000000000000 9 5 5605000000000000 :=
   walked phaseG90_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_7_17650_6_8_2314 : Contact.JointCertificate 132120 7 10 17650000000000000 8 6 13884000000000000 :=
+theorem owed10_7_17650_6_8_2314 : Contact.JointCertificate 132104 7 10 17650000000000000 8 6 13884000000000000 :=
   walked phaseG90_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_7_19275_5_8_1121 : Contact.JointCertificate 132120 7 11 19275000000000000 8 5 5605000000000000 :=
+theorem owed11_7_19275_5_8_1121 : Contact.JointCertificate 132104 7 11 19275000000000000 8 5 5605000000000000 :=
   walked phaseG90_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_8_17850_6_7_2314 : Contact.JointCertificate 132120 8 10 17850000000000000 7 6 13884000000000000 :=
+theorem owed10_8_17850_6_7_2314 : Contact.JointCertificate 132104 8 10 17850000000000000 7 6 13884000000000000 :=
   walked phaseG90_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_8_19475_5_7_1121 : Contact.JointCertificate 132120 8 11 19475000000000000 7 5 5605000000000000 :=
+theorem owed11_8_19475_5_7_1121 : Contact.JointCertificate 132104 8 11 19475000000000000 7 5 5605000000000000 :=
   walked phaseG90_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_9_18050_6_6_2164 : Contact.JointCertificate 132120 9 10 18050000000000000 6 6 12984000000000000 :=
+theorem owed10_9_18050_6_6_2164 : Contact.JointCertificate 132104 9 10 18050000000000000 6 6 12984000000000000 :=
   walked phaseG90_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_11_18450_6_4_2314 : Contact.JointCertificate 132120 11 10 18450000000000000 4 6 13884000000000000 :=
+theorem owed10_11_18450_6_4_2314 : Contact.JointCertificate 132104 11 10 18450000000000000 4 6 13884000000000000 :=
   walked phaseG90_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_12_18650_6_3_2113 : Contact.JointCertificate 132120 12 10 18650000000000000 3 6 12678000000000000 :=
+theorem owed10_12_18650_6_3_2113 : Contact.JointCertificate 132104 12 10 18650000000000000 3 6 12678000000000000 :=
   walked phaseG90_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG28 : List Step := [
@@ -261,16 +261,16 @@ def phaseG28 : List Step := [
   ⟨13529,5547,12336,105,3919429,1699741538926505⟩,
   ⟨13529,5547,12343,103,4010441,1717135917432090⟩,
   ⟨13529,5547,12372,102,4101452,1734859882634293⟩]
-theorem phaseG28_ok : walk 132120 9 14 1189080 phaseG28 = true := by decide +kernel
-theorem owed7_5_46000_7_4_4778 : Contact.JointCertificate 132120 5 7 46000000000000000 4 7 33446000000000000 :=
+theorem phaseG28_ok : walk 132104 9 14 1188936 phaseG28 = true := by decide +kernel
+theorem owed7_5_46000_7_4_4778 : Contact.JointCertificate 132104 5 7 46000000000000000 4 7 33446000000000000 :=
   walked phaseG28_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_5_106000_7_4_6881 : Contact.JointCertificate 132120 5 7 106000000000000000 4 7 48167000000000000 :=
+theorem owed7_5_106000_7_4_6881 : Contact.JointCertificate 132104 5 7 106000000000000000 4 7 48167000000000000 :=
   walked phaseG28_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_6_9325_9_3_9312 : Contact.JointCertificate 132120 6 5 9325000000000000 3 9 83808000000000000 :=
+theorem owed5_6_9325_9_3_9312 : Contact.JointCertificate 132104 6 5 9325000000000000 3 9 83808000000000000 :=
   walked phaseG28_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_6_46000_9_3_10677 : Contact.JointCertificate 132120 6 5 46000000000000000 3 9 96093000000000000 :=
+theorem owed5_6_46000_9_3_10677 : Contact.JointCertificate 132104 6 5 46000000000000000 3 9 96093000000000000 :=
   walked phaseG28_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_6_46000_7_3_4721 : Contact.JointCertificate 132120 6 7 46000000000000000 3 7 33047000000000000 :=
+theorem owed7_6_46000_7_3_4721 : Contact.JointCertificate 132104 6 7 46000000000000000 3 7 33047000000000000 :=
   walked phaseG28_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG8 : List Step := [
@@ -285,14 +285,14 @@ def phaseG8 : List Step := [
   ⟨5118,2098,4518,37,3531827,35571765882534⟩,
   ⟨5118,2098,4536,36,3727478,36309340973088⟩,
   ⟨5118,2098,4552,35,3923128,37054290673130⟩]
-theorem phaseG8_ok : walk 132120 6 16 792720 phaseG8 = true := by decide +kernel
-theorem owed7_3_11975_9_3_3494 : Contact.JointCertificate 132120 3 7 11975000000000000 3 9 31446000000000000 :=
+theorem phaseG8_ok : walk 132104 6 16 792624 phaseG8 = true := by decide +kernel
+theorem owed7_3_11975_9_3_3494 : Contact.JointCertificate 132104 3 7 11975000000000000 3 9 31446000000000000 :=
   walked phaseG8_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_3_46000_9_3_10678 : Contact.JointCertificate 132120 3 7 46000000000000000 3 9 96102000000000000 :=
+theorem owed7_3_46000_9_3_10678 : Contact.JointCertificate 132104 3 7 46000000000000000 3 9 96102000000000000 :=
   walked phaseG8_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_3_46000_8_3_11981 : Contact.JointCertificate 132120 3 8 46000000000000000 3 8 95848000000000000 :=
+theorem owed8_3_46000_8_3_11981 : Contact.JointCertificate 132104 3 8 46000000000000000 3 8 95848000000000000 :=
   walked phaseG8_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_4_83500_6_2_1792 : Contact.JointCertificate 132120 4 10 83500000000000000 2 6 10752000000000000 :=
+theorem owed10_4_83500_6_2_1792 : Contact.JointCertificate 132104 4 10 83500000000000000 2 6 10752000000000000 :=
   walked phaseG8_ok (by decide +kernel) (by decide +kernel)
 
 end Aster71.Biv
@@ -327,74 +327,74 @@ def phaseG77 : List Step := [
   ⟨2347,962,2143,16,4548575,1672604880627⟩,
   ⟨2268,998,2103,16,4756182,1717743262914⟩,
   ⟨2147,1052,2042,16,5171396,1772631812201⟩]
-theorem phaseG77_ok : walk 132120 14 15 1849680 phaseG77 = true := by decide +kernel
-theorem owed8_3_46000_7_11_13610 : Contact.JointCertificate 132120 3 8 46000000000000000 11 7 95270000000000000 :=
+theorem phaseG77_ok : walk 132104 14 15 1849456 phaseG77 = true := by decide +kernel
+theorem owed8_3_46000_7_11_13610 : Contact.JointCertificate 132104 3 8 46000000000000000 11 7 95270000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_4_46000_7_10_11794 : Contact.JointCertificate 132120 4 8 46000000000000000 10 7 82558000000000000 :=
+theorem owed8_4_46000_7_10_11794 : Contact.JointCertificate 132104 4 8 46000000000000000 10 7 82558000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_34000_6_10_2592 : Contact.JointCertificate 132120 4 9 34000000000000000 10 6 15552000000000000 :=
+theorem owed9_4_34000_6_10_2592 : Contact.JointCertificate 132104 4 9 34000000000000000 10 6 15552000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_15425_6_10_2807 : Contact.JointCertificate 132120 4 9 15425000000000000 10 6 16842000000000000 :=
+theorem owed9_4_15425_6_10_2807 : Contact.JointCertificate 132104 4 9 15425000000000000 10 6 16842000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_63500_6_10_3600 : Contact.JointCertificate 132120 4 9 63500000000000000 10 6 21600000000000000 :=
+theorem owed9_4_63500_6_10_3600 : Contact.JointCertificate 132104 4 9 63500000000000000 10 6 21600000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_4_83500_5_10_2207 : Contact.JointCertificate 132120 4 10 83500000000000000 10 5 11035000000000000 :=
+theorem owed10_4_83500_5_10_2207 : Contact.JointCertificate 132104 4 10 83500000000000000 10 5 11035000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_5_46000_7_9_12014 : Contact.JointCertificate 132120 5 8 46000000000000000 9 7 84098000000000000 :=
+theorem owed8_5_46000_7_9_12014 : Contact.JointCertificate 132104 5 8 46000000000000000 9 7 84098000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_27500_6_9_2592 : Contact.JointCertificate 132120 5 9 27500000000000000 9 6 15552000000000000 :=
+theorem owed9_5_27500_6_9_2592 : Contact.JointCertificate 132104 5 9 27500000000000000 9 6 15552000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_15625_6_9_2891 : Contact.JointCertificate 132120 5 9 15625000000000000 9 6 17346000000000000 :=
+theorem owed9_5_15625_6_9_2891 : Contact.JointCertificate 132104 5 9 15625000000000000 9 6 17346000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_63500_6_9_3140 : Contact.JointCertificate 132120 5 9 63500000000000000 9 6 18840000000000000 :=
+theorem owed9_5_63500_6_9_3140 : Contact.JointCertificate 132104 5 9 63500000000000000 9 6 18840000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_5_83500_5_9_1926 : Contact.JointCertificate 132120 5 10 83500000000000000 9 5 9630000000000000 :=
+theorem owed10_5_83500_5_9_1926 : Contact.JointCertificate 132104 5 10 83500000000000000 9 5 9630000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_6_46000_7_8_12927 : Contact.JointCertificate 132120 6 8 46000000000000000 8 7 90489000000000000 :=
+theorem owed8_6_46000_7_8_12927 : Contact.JointCertificate 132104 6 8 46000000000000000 8 7 90489000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_34000_6_8_2592 : Contact.JointCertificate 132120 6 9 34000000000000000 8 6 15552000000000000 :=
+theorem owed9_6_34000_6_8_2592 : Contact.JointCertificate 132104 6 9 34000000000000000 8 6 15552000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_63500_6_8_2703 : Contact.JointCertificate 132120 6 9 63500000000000000 8 6 16218000000000000 :=
+theorem owed9_6_63500_6_8_2703 : Contact.JointCertificate 132104 6 9 63500000000000000 8 6 16218000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_15825_6_8_2807 : Contact.JointCertificate 132120 6 9 15825000000000000 8 6 16842000000000000 :=
+theorem owed9_6_15825_6_8_2807 : Contact.JointCertificate 132104 6 9 15825000000000000 8 6 16842000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_6_83500_5_8_1659 : Contact.JointCertificate 132120 6 10 83500000000000000 8 5 8295000000000000 :=
+theorem owed10_6_83500_5_8_1659 : Contact.JointCertificate 132104 6 10 83500000000000000 8 5 8295000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_7_46000_7_7_10510 : Contact.JointCertificate 132120 7 8 46000000000000000 7 7 73570000000000000 :=
+theorem owed8_7_46000_7_7_10510 : Contact.JointCertificate 132104 7 8 46000000000000000 7 7 73570000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_7_63500_6_7_2288 : Contact.JointCertificate 132120 7 9 63500000000000000 7 6 13728000000000000 :=
+theorem owed9_7_63500_6_7_2288 : Contact.JointCertificate 132104 7 9 63500000000000000 7 6 13728000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_7_34000_6_7_2592 : Contact.JointCertificate 132120 7 9 34000000000000000 7 6 15552000000000000 :=
+theorem owed9_7_34000_6_7_2592 : Contact.JointCertificate 132104 7 9 34000000000000000 7 6 15552000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_7_16025_6_7_2807 : Contact.JointCertificate 132120 7 9 16025000000000000 7 6 16842000000000000 :=
+theorem owed9_7_16025_6_7_2807 : Contact.JointCertificate 132104 7 9 16025000000000000 7 6 16842000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_7_83500_5_7_1404 : Contact.JointCertificate 132120 7 10 83500000000000000 7 5 7020000000000000 :=
+theorem owed10_7_83500_5_7_1404 : Contact.JointCertificate 132104 7 10 83500000000000000 7 5 7020000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_8_46000_7_6_11844 : Contact.JointCertificate 132120 8 8 46000000000000000 6 7 82908000000000000 :=
+theorem owed8_8_46000_7_6_11844 : Contact.JointCertificate 132104 8 8 46000000000000000 6 7 82908000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_8_55000_6_6_1815 : Contact.JointCertificate 132120 8 9 55000000000000000 6 6 10890000000000000 :=
+theorem owed9_8_55000_6_6_1815 : Contact.JointCertificate 132104 8 9 55000000000000000 6 6 10890000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_9_46000_7_5_13819 : Contact.JointCertificate 132120 9 8 46000000000000000 5 7 96733000000000000 :=
+theorem owed8_9_46000_7_5_13819 : Contact.JointCertificate 132104 9 8 46000000000000000 5 7 96733000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_9_55000_6_5_1714 : Contact.JointCertificate 132120 9 9 55000000000000000 5 6 10284000000000000 :=
+theorem owed9_9_55000_6_5_1714 : Contact.JointCertificate 132104 9 9 55000000000000000 5 6 10284000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_151000_8_4_4023 : Contact.JointCertificate 132120 10 7 151000000000000000 4 8 32184000000000000 :=
+theorem owed7_10_151000_8_4_4023 : Contact.JointCertificate 132104 10 7 151000000000000000 4 8 32184000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_10_46000_7_4_10441 : Contact.JointCertificate 132120 10 8 46000000000000000 4 7 73087000000000000 :=
+theorem owed8_10_46000_7_4_10441 : Contact.JointCertificate 132104 10 8 46000000000000000 4 7 73087000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_10_55000_6_4_1621 : Contact.JointCertificate 132120 10 9 55000000000000000 4 6 9726000000000000 :=
+theorem owed9_10_55000_6_4_1621 : Contact.JointCertificate 132104 10 9 55000000000000000 4 6 9726000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_11_11950_9_3_3643 : Contact.JointCertificate 132120 11 6 11950000000000000 3 9 32787000000000000 :=
+theorem owed6_11_11950_9_3_3643 : Contact.JointCertificate 132104 11 6 11950000000000000 3 9 32787000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_11_151000_9_3_3969 : Contact.JointCertificate 132120 11 6 151000000000000000 3 9 35721000000000000 :=
+theorem owed6_11_151000_9_3_3969 : Contact.JointCertificate 132104 11 6 151000000000000000 3 9 35721000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_11_46000_9_3_7420 : Contact.JointCertificate 132120 11 6 46000000000000000 3 9 66780000000000000 :=
+theorem owed6_11_46000_9_3_7420 : Contact.JointCertificate 132104 11 6 46000000000000000 3 9 66780000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_11_151000_8_3_4276 : Contact.JointCertificate 132120 11 7 151000000000000000 3 8 34208000000000000 :=
+theorem owed7_11_151000_8_3_4276 : Contact.JointCertificate 132104 11 7 151000000000000000 3 8 34208000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_11_46000_7_3_9200 : Contact.JointCertificate 132120 11 8 46000000000000000 3 7 64400000000000000 :=
+theorem owed8_11_46000_7_3_9200 : Contact.JointCertificate 132104 11 8 46000000000000000 3 7 64400000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_11_55000_6_3_1557 : Contact.JointCertificate 132120 11 9 55000000000000000 3 6 9342000000000000 :=
+theorem owed9_11_55000_6_3_1557 : Contact.JointCertificate 132104 11 9 55000000000000000 3 6 9342000000000000 :=
   walked phaseG77_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG46 : List Step := [
@@ -422,30 +422,30 @@ def phaseG46 : List Step := [
   ⟨10101,4141,9265,76,4176403,542914200389992⟩,
   ⟨10101,4141,9306,76,4270302,548801914567469⟩,
   ⟨9491,4461,8970,78,4458100,572956932365037⟩]
-theorem phaseG46_ok : walk 132120 11 14 1453320 phaseG46 = true := by decide +kernel
-theorem owed8_3_46000_6_8_8878 : Contact.JointCertificate 132120 3 8 46000000000000000 8 6 53268000000000000 :=
+theorem phaseG46_ok : walk 132104 11 14 1453144 phaseG46 = true := by decide +kernel
+theorem owed8_3_46000_6_8_8878 : Contact.JointCertificate 132104 3 8 46000000000000000 8 6 53268000000000000 :=
   walked phaseG46_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_4_46000_6_7_9774 : Contact.JointCertificate 132120 4 8 46000000000000000 7 6 58644000000000000 :=
+theorem owed8_4_46000_6_7_9774 : Contact.JointCertificate 132104 4 8 46000000000000000 7 6 58644000000000000 :=
   walked phaseG46_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_63500_5_7_1679 : Contact.JointCertificate 132120 4 9 63500000000000000 7 5 8395000000000000 :=
+theorem owed9_4_63500_5_7_1679 : Contact.JointCertificate 132104 4 9 63500000000000000 7 5 8395000000000000 :=
   walked phaseG46_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_5_46000_6_6_12759 : Contact.JointCertificate 132120 5 8 46000000000000000 6 6 76554000000000000 :=
+theorem owed8_5_46000_6_6_12759 : Contact.JointCertificate 132104 5 8 46000000000000000 6 6 76554000000000000 :=
   walked phaseG46_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_6_46000_7_5_4404 : Contact.JointCertificate 132120 6 7 46000000000000000 5 7 30828000000000000 :=
+theorem owed7_6_46000_7_5_4404 : Contact.JointCertificate 132104 6 7 46000000000000000 5 7 30828000000000000 :=
   walked phaseG46_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_6_46000_6_5_7382 : Contact.JointCertificate 132120 6 8 46000000000000000 5 6 44292000000000000 :=
+theorem owed8_6_46000_6_5_7382 : Contact.JointCertificate 132104 6 8 46000000000000000 5 6 44292000000000000 :=
   walked phaseG46_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_7_46000_7_4_4337 : Contact.JointCertificate 132120 7 7 46000000000000000 4 7 30359000000000000 :=
+theorem owed7_7_46000_7_4_4337 : Contact.JointCertificate 132104 7 7 46000000000000000 4 7 30359000000000000 :=
   walked phaseG46_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_7_46000_6_4_9208 : Contact.JointCertificate 132120 7 8 46000000000000000 4 6 55248000000000000 :=
+theorem owed8_7_46000_6_4_9208 : Contact.JointCertificate 132104 7 8 46000000000000000 4 6 55248000000000000 :=
   walked phaseG46_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_8_9725_9_3_7280 : Contact.JointCertificate 132120 8 5 9725000000000000 3 9 65520000000000000 :=
+theorem owed5_8_9725_9_3_7280 : Contact.JointCertificate 132104 8 5 9725000000000000 3 9 65520000000000000 :=
   walked phaseG46_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_8_46000_9_3_11341 : Contact.JointCertificate 132120 8 5 46000000000000000 3 9 102069000000000000 :=
+theorem owed5_8_46000_9_3_11341 : Contact.JointCertificate 132104 8 5 46000000000000000 3 9 102069000000000000 :=
   walked phaseG46_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_8_46000_7_3_4272 : Contact.JointCertificate 132120 8 7 46000000000000000 3 7 29904000000000000 :=
+theorem owed7_8_46000_7_3_4272 : Contact.JointCertificate 132104 8 7 46000000000000000 3 7 29904000000000000 :=
   walked phaseG46_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_8_46000_6_3_12672 : Contact.JointCertificate 132120 8 8 46000000000000000 3 6 76032000000000000 :=
+theorem owed8_8_46000_6_3_12672 : Contact.JointCertificate 132104 8 8 46000000000000000 3 6 76032000000000000 :=
   walked phaseG46_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG31 : List Step := [
@@ -462,30 +462,30 @@ def phaseG31 : List Step := [
   ⟨1813,743,1613,12,4049473,582032891342⟩,
   ⟨1813,743,1628,12,4253787,595362802624⟩,
   ⟨1813,743,1642,12,4458100,607930827234⟩]
-theorem phaseG31_ok : walk 132120 9 16 1189080 phaseG31 = true := by decide +kernel
-theorem owed9_4_63500_7_5_3600 : Contact.JointCertificate 132120 4 9 63500000000000000 5 7 25200000000000000 :=
+theorem phaseG31_ok : walk 132104 9 16 1188936 phaseG31 = true := by decide +kernel
+theorem owed9_4_63500_7_5_3600 : Contact.JointCertificate 132104 4 9 63500000000000000 5 7 25200000000000000 :=
   walked phaseG31_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_4_83500_6_5_2009 : Contact.JointCertificate 132120 4 10 83500000000000000 5 6 12054000000000000 :=
+theorem owed10_4_83500_6_5_2009 : Contact.JointCertificate 132104 4 10 83500000000000000 5 6 12054000000000000 :=
   walked phaseG31_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_5_46000_8_4_7389 : Contact.JointCertificate 132120 5 8 46000000000000000 4 8 59112000000000000 :=
+theorem owed8_5_46000_8_4_7389 : Contact.JointCertificate 132104 5 8 46000000000000000 4 8 59112000000000000 :=
   walked phaseG31_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_63500_7_4_3395 : Contact.JointCertificate 132120 5 9 63500000000000000 4 7 23765000000000000 :=
+theorem owed9_5_63500_7_4_3395 : Contact.JointCertificate 132104 5 9 63500000000000000 4 7 23765000000000000 :=
   walked phaseG31_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_5_83500_6_4_1890 : Contact.JointCertificate 132120 5 10 83500000000000000 4 6 11340000000000000 :=
+theorem owed10_5_83500_6_4_1890 : Contact.JointCertificate 132104 5 10 83500000000000000 4 6 11340000000000000 :=
   walked phaseG31_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_5_17250_6_4_2314 : Contact.JointCertificate 132120 5 10 17250000000000000 4 6 13884000000000000 :=
+theorem owed10_5_17250_6_4_2314 : Contact.JointCertificate 132104 5 10 17250000000000000 4 6 13884000000000000 :=
   walked phaseG31_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_6_12575_9_3_3351 : Contact.JointCertificate 132120 6 7 12575000000000000 3 9 30159000000000000 :=
+theorem owed7_6_12575_9_3_3351 : Contact.JointCertificate 132104 6 7 12575000000000000 3 9 30159000000000000 :=
   walked phaseG31_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_6_46000_9_3_6918 : Contact.JointCertificate 132120 6 7 46000000000000000 3 9 62262000000000000 :=
+theorem owed7_6_46000_9_3_6918 : Contact.JointCertificate 132104 6 7 46000000000000000 3 9 62262000000000000 :=
   walked phaseG31_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_6_46000_8_3_7519 : Contact.JointCertificate 132120 6 8 46000000000000000 3 8 60152000000000000 :=
+theorem owed8_6_46000_8_3_7519 : Contact.JointCertificate 132104 6 8 46000000000000000 3 8 60152000000000000 :=
   walked phaseG31_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_63500_7_3_3213 : Contact.JointCertificate 132120 6 9 63500000000000000 3 7 22491000000000000 :=
+theorem owed9_6_63500_7_3_3213 : Contact.JointCertificate 132104 6 9 63500000000000000 3 7 22491000000000000 :=
   walked phaseG31_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_6_83500_6_3_1780 : Contact.JointCertificate 132120 6 10 83500000000000000 3 6 10680000000000000 :=
+theorem owed10_6_83500_6_3_1780 : Contact.JointCertificate 132104 6 10 83500000000000000 3 6 10680000000000000 :=
   walked phaseG31_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_7_83500_6_2_1679 : Contact.JointCertificate 132120 7 10 83500000000000000 2 6 10074000000000000 :=
+theorem owed10_7_83500_6_2_1679 : Contact.JointCertificate 132104 7 10 83500000000000000 2 6 10074000000000000 :=
   walked phaseG31_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG5 : List Step := [
@@ -509,10 +509,10 @@ def phaseG5 : List Step := [
   ⟨15700,6437,14037,126,3393120,2896105047999114⟩,
   ⟨15700,6437,14078,125,3479800,2926730083894198⟩,
   ⟨15700,6437,14139,125,3566480,2957890735086341⟩]
-theorem phaseG5_ok : walk 132120 6 14 792720 phaseG5 = true := by decide +kernel
-theorem owed5_3_8725_9_3_10676 : Contact.JointCertificate 132120 3 5 8725000000000000 3 9 96084000000000000 :=
+theorem phaseG5_ok : walk 132104 6 14 792624 phaseG5 = true := by decide +kernel
+theorem owed5_3_8725_9_3_10676 : Contact.JointCertificate 132104 3 5 8725000000000000 3 9 96084000000000000 :=
   walked phaseG5_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_3_46000_7_3_6071 : Contact.JointCertificate 132120 3 7 46000000000000000 3 7 42497000000000000 :=
+theorem owed7_3_46000_7_3_6071 : Contact.JointCertificate 132104 3 7 46000000000000000 3 7 42497000000000000 :=
   walked phaseG5_ok (by decide +kernel) (by decide +kernel)
 
 end Aster71.Biv
@@ -554,50 +554,50 @@ def phaseG123 : List Step := [
   ⟨1751,770,1631,12,5008059,621432614305⟩,
   ⟨1698,798,1615,12,5446376,651560582854⟩,
   ⟨1698,798,1608,11,5884692,676064127375⟩]
-theorem phaseG123_ok : walk 132120 18 15 2378160 phaseG123 = true := by decide +kernel
-theorem owed9_4_34000_6_14_2765 : Contact.JointCertificate 132120 4 9 34000000000000000 14 6 16590000000000000 :=
+theorem phaseG123_ok : walk 132104 18 15 2377872 phaseG123 = true := by decide +kernel
+theorem owed9_4_34000_6_14_2765 : Contact.JointCertificate 132104 4 9 34000000000000000 14 6 16590000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_15425_6_14_2807 : Contact.JointCertificate 132120 4 9 15425000000000000 14 6 16842000000000000 :=
+theorem owed9_4_15425_6_14_2807 : Contact.JointCertificate 132104 4 9 15425000000000000 14 6 16842000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_4_17050_5_14_2314 : Contact.JointCertificate 132120 4 10 17050000000000000 14 5 11570000000000000 :=
+theorem owed10_4_17050_5_14_2314 : Contact.JointCertificate 132104 4 10 17050000000000000 14 5 11570000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_27500_6_13_2592 : Contact.JointCertificate 132120 5 9 27500000000000000 13 6 15552000000000000 :=
+theorem owed9_5_27500_6_13_2592 : Contact.JointCertificate 132104 5 9 27500000000000000 13 6 15552000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_15625_6_13_2891 : Contact.JointCertificate 132120 5 9 15625000000000000 13 6 17346000000000000 :=
+theorem owed9_5_15625_6_13_2891 : Contact.JointCertificate 132104 5 9 15625000000000000 13 6 17346000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_5_17250_5_13_2314 : Contact.JointCertificate 132120 5 10 17250000000000000 13 5 11570000000000000 :=
+theorem owed10_5_17250_5_13_2314 : Contact.JointCertificate 132104 5 10 17250000000000000 13 5 11570000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_34000_6_12_2592 : Contact.JointCertificate 132120 6 9 34000000000000000 12 6 15552000000000000 :=
+theorem owed9_6_34000_6_12_2592 : Contact.JointCertificate 132104 6 9 34000000000000000 12 6 15552000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_15825_6_12_2807 : Contact.JointCertificate 132120 6 9 15825000000000000 12 6 16842000000000000 :=
+theorem owed9_6_15825_6_12_2807 : Contact.JointCertificate 132104 6 9 15825000000000000 12 6 16842000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_7_34000_6_11_2592 : Contact.JointCertificate 132120 7 9 34000000000000000 11 6 15552000000000000 :=
+theorem owed9_7_34000_6_11_2592 : Contact.JointCertificate 132104 7 9 34000000000000000 11 6 15552000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_7_16025_6_11_2807 : Contact.JointCertificate 132120 7 9 16025000000000000 11 6 16842000000000000 :=
+theorem owed9_7_16025_6_11_2807 : Contact.JointCertificate 132104 7 9 16025000000000000 11 6 16842000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_8_16225_6_10_2534 : Contact.JointCertificate 132120 8 9 16225000000000000 10 6 15204000000000000 :=
+theorem owed9_8_16225_6_10_2534 : Contact.JointCertificate 132104 8 9 16225000000000000 10 6 15204000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_9_16425_6_9_2534 : Contact.JointCertificate 132120 9 9 16425000000000000 9 6 15204000000000000 :=
+theorem owed9_9_16425_6_9_2534 : Contact.JointCertificate 132104 9 9 16425000000000000 9 6 15204000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_151000_8_8_4473 : Contact.JointCertificate 132120 10 7 151000000000000000 8 8 35784000000000000 :=
+theorem owed7_10_151000_8_8_4473 : Contact.JointCertificate 132104 10 7 151000000000000000 8 8 35784000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_10_16625_6_8_2534 : Contact.JointCertificate 132120 10 9 16625000000000000 8 6 15204000000000000 :=
+theorem owed9_10_16625_6_8_2534 : Contact.JointCertificate 132104 10 9 16625000000000000 8 6 15204000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_10_63500_5_8_1180 : Contact.JointCertificate 132120 10 10 63500000000000000 8 5 5900000000000000 :=
+theorem owed10_10_63500_5_8_1180 : Contact.JointCertificate 132104 10 10 63500000000000000 8 5 5900000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_11_16825_6_7_2534 : Contact.JointCertificate 132120 11 9 16825000000000000 7 6 15204000000000000 :=
+theorem owed9_11_16825_6_7_2534 : Contact.JointCertificate 132104 11 9 16825000000000000 7 6 15204000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_12_171800_8_6_4173 : Contact.JointCertificate 132120 12 7 171800000000000000 6 8 33384000000000000 :=
+theorem owed7_12_171800_8_6_4173 : Contact.JointCertificate 132104 12 7 171800000000000000 6 8 33384000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_13_183000_8_5_3714 : Contact.JointCertificate 132120 13 7 183000000000000000 5 8 29712000000000000 :=
+theorem owed7_13_183000_8_5_3714 : Contact.JointCertificate 132104 13 7 183000000000000000 5 8 29712000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_15_12510_9_3_2740 : Contact.JointCertificate 132120 15 6 12510000000000000 3 9 24660000000000000 :=
+theorem owed6_15_12510_9_3_2740 : Contact.JointCertificate 132104 15 6 12510000000000000 3 9 24660000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_15_151000_9_3_3983 : Contact.JointCertificate 132120 15 6 151000000000000000 3 9 35847000000000000 :=
+theorem owed6_15_151000_9_3_3983 : Contact.JointCertificate 132104 15 6 151000000000000000 3 9 35847000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_15_46000_9_3_7420 : Contact.JointCertificate 132120 15 6 46000000000000000 3 9 66780000000000000 :=
+theorem owed6_15_46000_9_3_7420 : Contact.JointCertificate 132104 15 6 46000000000000000 3 9 66780000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_15_46000_7_3_7090 : Contact.JointCertificate 132120 15 8 46000000000000000 3 7 49630000000000000 :=
+theorem owed8_15_46000_7_3_7090 : Contact.JointCertificate 132104 15 8 46000000000000000 3 7 49630000000000000 :=
   walked phaseG123_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG113 : List Step := [
@@ -634,22 +634,22 @@ def phaseG113 : List Step := [
   ⟨1282,564,1169,8,4975029,181023101416⟩,
   ⟨1238,582,1152,8,5429861,185959698793⟩,
   ⟨1282,564,1208,8,5884692,196137269638⟩]
-theorem phaseG113_ok : walk 132120 17 16 2246040 phaseG113 = true := by decide +kernel
-theorem owed11_4_18675_5_13_1121 : Contact.JointCertificate 132120 4 11 18675000000000000 13 5 5605000000000000 :=
+theorem phaseG113_ok : walk 132104 17 16 2245768 phaseG113 = true := by decide +kernel
+theorem owed11_4_18675_5_13_1121 : Contact.JointCertificate 132104 4 11 18675000000000000 13 5 5605000000000000 :=
   walked phaseG113_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_5_18875_5_12_1121 : Contact.JointCertificate 132120 5 11 18875000000000000 12 5 5605000000000000 :=
+theorem owed11_5_18875_5_12_1121 : Contact.JointCertificate 132104 5 11 18875000000000000 12 5 5605000000000000 :=
   walked phaseG113_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_6_19075_5_11_1121 : Contact.JointCertificate 132120 6 11 19075000000000000 11 5 5605000000000000 :=
+theorem owed11_6_19075_5_11_1121 : Contact.JointCertificate 132104 6 11 19075000000000000 11 5 5605000000000000 :=
   walked phaseG113_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_7_19275_5_10_1121 : Contact.JointCertificate 132120 7 11 19275000000000000 10 5 5605000000000000 :=
+theorem owed11_7_19275_5_10_1121 : Contact.JointCertificate 132104 7 11 19275000000000000 10 5 5605000000000000 :=
   walked phaseG113_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_8_19475_5_9_1121 : Contact.JointCertificate 132120 8 11 19475000000000000 9 5 5605000000000000 :=
+theorem owed11_8_19475_5_9_1121 : Contact.JointCertificate 132104 8 11 19475000000000000 9 5 5605000000000000 :=
   walked phaseG113_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_9_19675_5_8_1121 : Contact.JointCertificate 132120 9 11 19675000000000000 8 5 5605000000000000 :=
+theorem owed11_9_19675_5_8_1121 : Contact.JointCertificate 132104 9 11 19675000000000000 8 5 5605000000000000 :=
   walked phaseG113_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_10_19875_5_7_1121 : Contact.JointCertificate 132120 10 11 19875000000000000 7 5 5605000000000000 :=
+theorem owed11_10_19875_5_7_1121 : Contact.JointCertificate 132104 10 11 19875000000000000 7 5 5605000000000000 :=
   walked phaseG113_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_11_20075_5_6_1043 : Contact.JointCertificate 132120 11 11 20075000000000000 6 5 5215000000000000 :=
+theorem owed11_11_20075_5_6_1043 : Contact.JointCertificate 132104 11 11 20075000000000000 6 5 5215000000000000 :=
   walked phaseG113_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG100 : List Step := [
@@ -673,22 +673,22 @@ def phaseG100 : List Step := [
   ⟨1237,606,1172,9,5032784,198414674263⟩,
   ⟨1307,575,1200,8,5257312,200971212278⟩,
   ⟨1307,575,1216,8,5706368,207580979197⟩]
-theorem phaseG100_ok : walk 132120 16 16 2113920 phaseG100 = true := by decide +kernel
-theorem owed11_4_18675_5_12_1121 : Contact.JointCertificate 132120 4 11 18675000000000000 12 5 5605000000000000 :=
+theorem phaseG100_ok : walk 132104 16 16 2113664 phaseG100 = true := by decide +kernel
+theorem owed11_4_18675_5_12_1121 : Contact.JointCertificate 132104 4 11 18675000000000000 12 5 5605000000000000 :=
   walked phaseG100_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_5_18875_5_11_1121 : Contact.JointCertificate 132120 5 11 18875000000000000 11 5 5605000000000000 :=
+theorem owed11_5_18875_5_11_1121 : Contact.JointCertificate 132104 5 11 18875000000000000 11 5 5605000000000000 :=
   walked phaseG100_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_6_19075_5_10_1121 : Contact.JointCertificate 132120 6 11 19075000000000000 10 5 5605000000000000 :=
+theorem owed11_6_19075_5_10_1121 : Contact.JointCertificate 132104 6 11 19075000000000000 10 5 5605000000000000 :=
   walked phaseG100_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_7_19275_5_9_1121 : Contact.JointCertificate 132120 7 11 19275000000000000 9 5 5605000000000000 :=
+theorem owed11_7_19275_5_9_1121 : Contact.JointCertificate 132104 7 11 19275000000000000 9 5 5605000000000000 :=
   walked phaseG100_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_8_19475_5_8_1121 : Contact.JointCertificate 132120 8 11 19475000000000000 8 5 5605000000000000 :=
+theorem owed11_8_19475_5_8_1121 : Contact.JointCertificate 132104 8 11 19475000000000000 8 5 5605000000000000 :=
   walked phaseG100_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_9_19675_5_7_1121 : Contact.JointCertificate 132120 9 11 19675000000000000 7 5 5605000000000000 :=
+theorem owed11_9_19675_5_7_1121 : Contact.JointCertificate 132104 9 11 19675000000000000 7 5 5605000000000000 :=
   walked phaseG100_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_12_18650_6_4_2113 : Contact.JointCertificate 132120 12 10 18650000000000000 4 6 12678000000000000 :=
+theorem owed10_12_18650_6_4_2113 : Contact.JointCertificate 132104 12 10 18650000000000000 4 6 12678000000000000 :=
   walked phaseG100_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_13_18850_6_3_2164 : Contact.JointCertificate 132120 13 10 18850000000000000 3 6 12984000000000000 :=
+theorem owed10_13_18850_6_3_2164 : Contact.JointCertificate 132104 13 10 18850000000000000 3 6 12984000000000000 :=
   walked phaseG100_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG13 : List Step := [
@@ -714,10 +714,10 @@ def phaseG13 : List Step := [
   ⟨15700,6437,14141,125,3568557,2959074623341446⟩,
   ⟨15700,6437,14182,124,3656681,2990400415705680⟩,
   ⟨15700,6437,14221,123,3744804,3021328878524434⟩]
-theorem phaseG13_ok : walk 132120 7 14 924840 phaseG13 = true := by decide +kernel
-theorem owed5_4_8925_9_3_10677 : Contact.JointCertificate 132120 4 5 8925000000000000 3 9 96093000000000000 :=
+theorem phaseG13_ok : walk 132104 7 14 924728 phaseG13 = true := by decide +kernel
+theorem owed5_4_8925_9_3_10677 : Contact.JointCertificate 132104 4 5 8925000000000000 3 9 96093000000000000 :=
   walked phaseG13_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_4_46000_7_3_5796 : Contact.JointCertificate 132120 4 7 46000000000000000 3 7 40572000000000000 :=
+theorem owed7_4_46000_7_3_5796 : Contact.JointCertificate 132104 4 7 46000000000000000 3 7 40572000000000000 :=
   walked phaseG13_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG1 : List Step := [
@@ -740,8 +740,8 @@ def phaseG1 : List Step := [
   ⟨15700,6437,13950,128,3217684,2833596552588331⟩,
   ⟨15700,6437,13992,127,3302920,2863717226555676⟩,
   ⟨15700,6437,14053,127,3388156,2894430512331778⟩]
-theorem phaseG1_ok : walk 132120 5 14 660600 phaseG1 = true := by decide +kernel
-theorem owed5_2_8525_9_3_10676 : Contact.JointCertificate 132120 2 5 8525000000000000 3 9 96084000000000000 :=
+theorem phaseG1_ok : walk 132104 5 14 660520 phaseG1 = true := by decide +kernel
+theorem owed5_2_8525_9_3_10676 : Contact.JointCertificate 132104 2 5 8525000000000000 3 9 96084000000000000 :=
   walked phaseG1_ok (by decide +kernel) (by decide +kernel)
 
 end Aster71.Biv
@@ -781,54 +781,54 @@ def phaseG75 : List Step := [
   ⟨7215,3391,6830,58,4600148,194126008006397⟩,
   ⟨7602,3345,7181,58,4796610,214080919302249⟩,
   ⟨7602,3345,7216,57,4993072,218599021577094⟩]
-theorem phaseG75_ok : walk 132120 14 14 1849680 phaseG75 = true := by decide +kernel
-theorem owed8_3_46000_6_11_14688 : Contact.JointCertificate 132120 3 8 46000000000000000 11 6 88128000000000000 :=
+theorem phaseG75_ok : walk 132104 14 14 1849456 phaseG75 = true := by decide +kernel
+theorem owed8_3_46000_6_11_14688 : Contact.JointCertificate 132104 3 8 46000000000000000 11 6 88128000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_4_46000_6_10_8318 : Contact.JointCertificate 132120 4 8 46000000000000000 10 6 49908000000000000 :=
+theorem owed8_4_46000_6_10_8318 : Contact.JointCertificate 132104 4 8 46000000000000000 10 6 49908000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_63500_5_10_2455 : Contact.JointCertificate 132120 4 9 63500000000000000 10 5 12275000000000000 :=
+theorem owed9_4_63500_5_10_2455 : Contact.JointCertificate 132104 4 9 63500000000000000 10 5 12275000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_5_46000_6_9_8796 : Contact.JointCertificate 132120 5 8 46000000000000000 9 6 52776000000000000 :=
+theorem owed8_5_46000_6_9_8796 : Contact.JointCertificate 132104 5 8 46000000000000000 9 6 52776000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_63500_5_9_2138 : Contact.JointCertificate 132120 5 9 63500000000000000 9 5 10690000000000000 :=
+theorem owed9_5_63500_5_9_2138 : Contact.JointCertificate 132104 5 9 63500000000000000 9 5 10690000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_6_46000_6_8_9555 : Contact.JointCertificate 132120 6 8 46000000000000000 8 6 57330000000000000 :=
+theorem owed8_6_46000_6_8_9555 : Contact.JointCertificate 132104 6 8 46000000000000000 8 6 57330000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_7_151000_8_7_5202 : Contact.JointCertificate 132120 7 6 151000000000000000 7 8 41616000000000000 :=
+theorem owed6_7_151000_8_7_5202 : Contact.JointCertificate 132104 7 6 151000000000000000 7 8 41616000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_7_46000_7_7_6381 : Contact.JointCertificate 132120 7 7 46000000000000000 7 7 44667000000000000 :=
+theorem owed7_7_46000_7_7_6381 : Contact.JointCertificate 132104 7 7 46000000000000000 7 7 44667000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_7_46000_6_7_10898 : Contact.JointCertificate 132120 7 8 46000000000000000 7 6 65388000000000000 :=
+theorem owed8_7_46000_6_7_10898 : Contact.JointCertificate 132104 7 8 46000000000000000 7 6 65388000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_8_46000_7_6_6379 : Contact.JointCertificate 132120 8 7 46000000000000000 6 7 44653000000000000 :=
+theorem owed7_8_46000_7_6_6379 : Contact.JointCertificate 132104 8 7 46000000000000000 6 7 44653000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_8_46000_6_6_15194 : Contact.JointCertificate 132120 8 8 46000000000000000 6 6 91164000000000000 :=
+theorem owed8_8_46000_6_6_15194 : Contact.JointCertificate 132104 8 8 46000000000000000 6 6 91164000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_9_151000_8_5_4428 : Contact.JointCertificate 132120 9 6 151000000000000000 5 8 35424000000000000 :=
+theorem owed6_9_151000_8_5_4428 : Contact.JointCertificate 132104 9 6 151000000000000000 5 8 35424000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_9_46000_7_5_6710 : Contact.JointCertificate 132120 9 7 46000000000000000 5 7 46970000000000000 :=
+theorem owed7_9_46000_7_5_6710 : Contact.JointCertificate 132104 9 7 46000000000000000 5 7 46970000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_9_46000_6_5_12477 : Contact.JointCertificate 132120 9 8 46000000000000000 5 6 74862000000000000 :=
+theorem owed8_9_46000_6_5_12477 : Contact.JointCertificate 132104 9 8 46000000000000000 5 6 74862000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_10_151000_8_4_4226 : Contact.JointCertificate 132120 10 6 151000000000000000 4 8 33808000000000000 :=
+theorem owed6_10_151000_8_4_4226 : Contact.JointCertificate 132104 10 6 151000000000000000 4 8 33808000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_151000_7_4_4754 : Contact.JointCertificate 132120 10 7 151000000000000000 4 7 33278000000000000 :=
+theorem owed7_10_151000_7_4_4754 : Contact.JointCertificate 132104 10 7 151000000000000000 4 7 33278000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_46000_7_4_6506 : Contact.JointCertificate 132120 10 7 46000000000000000 4 7 45542000000000000 :=
+theorem owed7_10_46000_7_4_6506 : Contact.JointCertificate 132104 10 7 46000000000000000 4 7 45542000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_10_46000_6_4_10771 : Contact.JointCertificate 132120 10 8 46000000000000000 4 6 64626000000000000 :=
+theorem owed8_10_46000_6_4_10771 : Contact.JointCertificate 132104 10 8 46000000000000000 4 6 64626000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_11_10325_9_3_5619 : Contact.JointCertificate 132120 11 5 10325000000000000 3 9 50571000000000000 :=
+theorem owed5_11_10325_9_3_5619 : Contact.JointCertificate 132104 11 5 10325000000000000 3 9 50571000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_11_46000_9_3_11171 : Contact.JointCertificate 132120 11 5 46000000000000000 3 9 100539000000000000 :=
+theorem owed5_11_46000_9_3_11171 : Contact.JointCertificate 132104 11 5 46000000000000000 3 9 100539000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_11_151000_8_3_4323 : Contact.JointCertificate 132120 11 6 151000000000000000 3 8 34584000000000000 :=
+theorem owed6_11_151000_8_3_4323 : Contact.JointCertificate 132104 11 6 151000000000000000 3 8 34584000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_11_151000_7_3_4697 : Contact.JointCertificate 132120 11 7 151000000000000000 3 7 32879000000000000 :=
+theorem owed7_11_151000_7_3_4697 : Contact.JointCertificate 132104 11 7 151000000000000000 3 7 32879000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_11_46000_7_3_4980 : Contact.JointCertificate 132120 11 7 46000000000000000 3 7 34860000000000000 :=
+theorem owed7_11_46000_7_3_4980 : Contact.JointCertificate 132104 11 7 46000000000000000 3 7 34860000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_11_46000_6_3_11984 : Contact.JointCertificate 132120 11 8 46000000000000000 3 6 71904000000000000 :=
+theorem owed8_11_46000_6_3_11984 : Contact.JointCertificate 132104 11 8 46000000000000000 3 6 71904000000000000 :=
   walked phaseG75_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG48 : List Step := [
@@ -850,42 +850,42 @@ def phaseG48 : List Step := [
   ⟨2436,999,2205,17,4238536,1883364296140⟩,
   ⟨2436,999,2225,17,4437480,1925386883725⟩,
   ⟨2360,1038,2187,17,4636424,1989955547135⟩]
-theorem phaseG48_ok : walk 132120 11 15 1453320 phaseG48 = true := by decide +kernel
-theorem owed8_3_46000_7_8_10102 : Contact.JointCertificate 132120 3 8 46000000000000000 8 7 70714000000000000 :=
+theorem phaseG48_ok : walk 132104 11 15 1453144 phaseG48 = true := by decide +kernel
+theorem owed8_3_46000_7_8_10102 : Contact.JointCertificate 132104 3 8 46000000000000000 8 7 70714000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_4_46000_7_7_11088 : Contact.JointCertificate 132120 4 8 46000000000000000 7 7 77616000000000000 :=
+theorem owed8_4_46000_7_7_11088 : Contact.JointCertificate 132104 4 8 46000000000000000 7 7 77616000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_63500_6_7_2477 : Contact.JointCertificate 132120 4 9 63500000000000000 7 6 14862000000000000 :=
+theorem owed9_4_63500_6_7_2477 : Contact.JointCertificate 132104 4 9 63500000000000000 7 6 14862000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_34000_6_7_2592 : Contact.JointCertificate 132120 4 9 34000000000000000 7 6 15552000000000000 :=
+theorem owed9_4_34000_6_7_2592 : Contact.JointCertificate 132104 4 9 34000000000000000 7 6 15552000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_15425_6_7_2807 : Contact.JointCertificate 132120 4 9 15425000000000000 7 6 16842000000000000 :=
+theorem owed9_4_15425_6_7_2807 : Contact.JointCertificate 132104 4 9 15425000000000000 7 6 16842000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_4_83500_5_7_1489 : Contact.JointCertificate 132120 4 10 83500000000000000 7 5 7445000000000000 :=
+theorem owed10_4_83500_5_7_1489 : Contact.JointCertificate 132104 4 10 83500000000000000 7 5 7445000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_5_46000_7_6_12454 : Contact.JointCertificate 132120 5 8 46000000000000000 6 7 87178000000000000 :=
+theorem owed8_5_46000_7_6_12454 : Contact.JointCertificate 132104 5 8 46000000000000000 6 7 87178000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_63500_6_6_2265 : Contact.JointCertificate 132120 5 9 63500000000000000 6 6 13590000000000000 :=
+theorem owed9_5_63500_6_6_2265 : Contact.JointCertificate 132104 5 9 63500000000000000 6 6 13590000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_6_46000_7_5_5628 : Contact.JointCertificate 132120 6 8 46000000000000000 5 7 39396000000000000 :=
+theorem owed8_6_46000_7_5_5628 : Contact.JointCertificate 132104 6 8 46000000000000000 5 7 39396000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_63500_6_5_2126 : Contact.JointCertificate 132120 6 9 63500000000000000 5 6 12756000000000000 :=
+theorem owed9_6_63500_6_5_2126 : Contact.JointCertificate 132104 6 9 63500000000000000 5 6 12756000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_7_46000_7_4_5889 : Contact.JointCertificate 132120 7 8 46000000000000000 4 7 41223000000000000 :=
+theorem owed8_7_46000_7_4_5889 : Contact.JointCertificate 132104 7 8 46000000000000000 4 7 41223000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_7_63500_6_4_1999 : Contact.JointCertificate 132120 7 9 63500000000000000 4 6 11994000000000000 :=
+theorem owed9_7_63500_6_4_1999 : Contact.JointCertificate 132104 7 9 63500000000000000 4 6 11994000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_8_171800_9_3_4029 : Contact.JointCertificate 132120 8 6 171800000000000000 3 9 36261000000000000 :=
+theorem owed6_8_171800_9_3_4029 : Contact.JointCertificate 132104 8 6 171800000000000000 3 9 36261000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_8_11350_9_3_4712 : Contact.JointCertificate 132120 8 6 11350000000000000 3 9 42408000000000000 :=
+theorem owed6_8_11350_9_3_4712 : Contact.JointCertificate 132104 8 6 11350000000000000 3 9 42408000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_8_126000_9_3_5984 : Contact.JointCertificate 132120 8 6 126000000000000000 3 9 53856000000000000 :=
+theorem owed6_8_126000_9_3_5984 : Contact.JointCertificate 132104 8 6 126000000000000000 3 9 53856000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_8_46000_9_3_10198 : Contact.JointCertificate 132120 8 6 46000000000000000 3 9 91782000000000000 :=
+theorem owed6_8_46000_9_3_10198 : Contact.JointCertificate 132104 8 6 46000000000000000 3 9 91782000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_8_46000_7_3_6222 : Contact.JointCertificate 132120 8 8 46000000000000000 3 7 43554000000000000 :=
+theorem owed8_8_46000_7_3_6222 : Contact.JointCertificate 132104 8 8 46000000000000000 3 7 43554000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_8_55000_6_3_1634 : Contact.JointCertificate 132120 8 9 55000000000000000 3 6 9804000000000000 :=
+theorem owed9_8_55000_6_3_1634 : Contact.JointCertificate 132104 8 9 55000000000000000 3 6 9804000000000000 :=
   walked phaseG48_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG37 : List Step := [
@@ -911,18 +911,18 @@ def phaseG37 : List Step := [
   ⟨11784,4831,10753,90,4002410,986704674528912⟩,
   ⟨11784,4831,10800,90,4094865,997285623737712⟩,
   ⟨10772,5063,10129,90,4279776,931368205386866⟩]
-theorem phaseG37_ok : walk 132120 10 14 1321200 phaseG37 = true := by decide +kernel
-theorem owed7_5_106000_7_5_5938 : Contact.JointCertificate 132120 5 7 106000000000000000 5 7 41566000000000000 :=
+theorem phaseG37_ok : walk 132104 10 14 1321040 phaseG37 = true := by decide +kernel
+theorem owed7_5_106000_7_5_5938 : Contact.JointCertificate 132104 5 7 106000000000000000 5 7 41566000000000000 :=
   walked phaseG37_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_5_46000_7_5_12218 : Contact.JointCertificate 132120 5 7 46000000000000000 5 7 85526000000000000 :=
+theorem owed7_5_46000_7_5_12218 : Contact.JointCertificate 132104 5 7 46000000000000000 5 7 85526000000000000 :=
   walked phaseG37_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_6_46000_7_4_4241 : Contact.JointCertificate 132120 6 7 46000000000000000 4 7 29687000000000000 :=
+theorem owed7_6_46000_7_4_4241 : Contact.JointCertificate 132104 6 7 46000000000000000 4 7 29687000000000000 :=
   walked phaseG37_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_7_9525_9_3_8151 : Contact.JointCertificate 132120 7 5 9525000000000000 3 9 73359000000000000 :=
+theorem owed5_7_9525_9_3_8151 : Contact.JointCertificate 132104 7 5 9525000000000000 3 9 73359000000000000 :=
   walked phaseG37_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_7_46000_9_3_10678 : Contact.JointCertificate 132120 7 5 46000000000000000 3 9 96102000000000000 :=
+theorem owed5_7_46000_9_3_10678 : Contact.JointCertificate 132104 7 5 46000000000000000 3 9 96102000000000000 :=
   walked phaseG37_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_7_46000_7_3_4170 : Contact.JointCertificate 132120 7 7 46000000000000000 3 7 29190000000000000 :=
+theorem owed7_7_46000_7_3_4170 : Contact.JointCertificate 132104 7 7 46000000000000000 3 7 29190000000000000 :=
   walked phaseG37_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG69 : List Step := [
@@ -946,12 +946,12 @@ def phaseG69 : List Step := [
   ⟨1049,493,971,7,4895700,94952805268⟩,
   ⟨1049,493,981,7,5122710,97355846763⟩,
   ⟨1082,476,977,6,5349720,96648256543⟩]
-theorem phaseG69_ok : walk 132120 13 17 1717560 phaseG69 = true := by decide +kernel
-theorem owed12_4_20300_5_9_1121 : Contact.JointCertificate 132120 4 12 20300000000000000 9 5 5605000000000000 :=
+theorem phaseG69_ok : walk 132104 13 17 1717352 phaseG69 = true := by decide +kernel
+theorem owed12_4_20300_5_9_1121 : Contact.JointCertificate 132104 4 12 20300000000000000 9 5 5605000000000000 :=
   walked phaseG69_ok (by decide +kernel) (by decide +kernel)
-theorem owed12_5_20500_5_8_1121 : Contact.JointCertificate 132120 5 12 20500000000000000 8 5 5605000000000000 :=
+theorem owed12_5_20500_5_8_1121 : Contact.JointCertificate 132104 5 12 20500000000000000 8 5 5605000000000000 :=
   walked phaseG69_ok (by decide +kernel) (by decide +kernel)
-theorem owed12_6_20700_5_7_1121 : Contact.JointCertificate 132120 6 12 20700000000000000 7 5 5605000000000000 :=
+theorem owed12_6_20700_5_7_1121 : Contact.JointCertificate 132104 6 12 20700000000000000 7 5 5605000000000000 :=
   walked phaseG69_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG67 : List Step := [
@@ -976,8 +976,8 @@ def phaseG67 : List Step := [
   ⟨2297,1011,2107,16,4583633,1772584570328⟩,
   ⟨2376,974,2186,16,4788353,1800654490389⟩,
   ⟨2297,1011,2146,16,4993072,1853841639712⟩]
-theorem phaseG67_ok : walk 132120 13 15 1717560 phaseG67 = true := by decide +kernel
-theorem owed9_6_15825_6_7_2807 : Contact.JointCertificate 132120 6 9 15825000000000000 7 6 16842000000000000 :=
+theorem phaseG67_ok : walk 132104 13 15 1717352 phaseG67 = true := by decide +kernel
+theorem owed9_6_15825_6_7_2807 : Contact.JointCertificate 132104 6 9 15825000000000000 7 6 16842000000000000 :=
   walked phaseG67_ok (by decide +kernel) (by decide +kernel)
 
 end Aster71.Biv
@@ -1021,76 +1021,76 @@ def phaseG97 : List Step := [
   ⟨6455,2840,6075,49,4743008,110456192929256⟩,
   ⟨6455,2840,6102,48,4945245,112863553307901⟩,
   ⟨5441,2938,5354,45,5349720,89966241764760⟩]
-theorem phaseG97_ok : walk 132120 16 14 2113920 phaseG97 = true := by decide +kernel
-theorem owed8_3_46000_6_13_12504 : Contact.JointCertificate 132120 3 8 46000000000000000 13 6 75024000000000000 :=
+theorem phaseG97_ok : walk 132104 16 14 2113664 phaseG97 = true := by decide +kernel
+theorem owed8_3_46000_6_13_12504 : Contact.JointCertificate 132104 3 8 46000000000000000 13 6 75024000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_4_46000_6_12_13734 : Contact.JointCertificate 132120 4 8 46000000000000000 12 6 82404000000000000 :=
+theorem owed8_4_46000_6_12_13734 : Contact.JointCertificate 132104 4 8 46000000000000000 12 6 82404000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_63500_5_12_3014 : Contact.JointCertificate 132120 4 9 63500000000000000 12 5 15070000000000000 :=
+theorem owed9_4_63500_5_12_3014 : Contact.JointCertificate 132104 4 9 63500000000000000 12 5 15070000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_5_46000_6_11_15670 : Contact.JointCertificate 132120 5 8 46000000000000000 11 6 94020000000000000 :=
+theorem owed8_5_46000_6_11_15670 : Contact.JointCertificate 132104 5 8 46000000000000000 11 6 94020000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_63500_5_11_2675 : Contact.JointCertificate 132120 5 9 63500000000000000 11 5 13375000000000000 :=
+theorem owed9_5_63500_5_11_2675 : Contact.JointCertificate 132104 5 9 63500000000000000 11 5 13375000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_6_46000_6_10_8919 : Contact.JointCertificate 132120 6 8 46000000000000000 10 6 53514000000000000 :=
+theorem owed8_6_46000_6_10_8919 : Contact.JointCertificate 132104 6 8 46000000000000000 10 6 53514000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_63500_5_10_2482 : Contact.JointCertificate 132120 6 9 63500000000000000 10 5 12410000000000000 :=
+theorem owed9_6_63500_5_10_2482 : Contact.JointCertificate 132104 6 9 63500000000000000 10 5 12410000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_7_151000_8_9_5334 : Contact.JointCertificate 132120 7 6 151000000000000000 9 8 42672000000000000 :=
+theorem owed6_7_151000_8_9_5334 : Contact.JointCertificate 132104 7 6 151000000000000000 9 8 42672000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_7_46000_6_9_9622 : Contact.JointCertificate 132120 7 8 46000000000000000 9 6 57732000000000000 :=
+theorem owed8_7_46000_6_9_9622 : Contact.JointCertificate 132104 7 8 46000000000000000 9 6 57732000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_7_63500_5_9_2145 : Contact.JointCertificate 132120 7 9 63500000000000000 9 5 10725000000000000 :=
+theorem owed9_7_63500_5_9_2145 : Contact.JointCertificate 132104 7 9 63500000000000000 9 5 10725000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_8_171800_8_8_4179 : Contact.JointCertificate 132120 8 6 171800000000000000 8 8 33432000000000000 :=
+theorem owed6_8_171800_8_8_4179 : Contact.JointCertificate 132104 8 6 171800000000000000 8 8 33432000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_8_46000_7_8_8483 : Contact.JointCertificate 132120 8 7 46000000000000000 8 7 59381000000000000 :=
+theorem owed7_8_46000_7_8_8483 : Contact.JointCertificate 132104 8 7 46000000000000000 8 7 59381000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_8_46000_6_8_10764 : Contact.JointCertificate 132120 8 8 46000000000000000 8 6 64584000000000000 :=
+theorem owed8_8_46000_6_8_10764 : Contact.JointCertificate 132104 8 8 46000000000000000 8 6 64584000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_9_151000_8_7_4658 : Contact.JointCertificate 132120 9 6 151000000000000000 7 8 37264000000000000 :=
+theorem owed6_9_151000_8_7_4658 : Contact.JointCertificate 132104 9 6 151000000000000000 7 8 37264000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_9_46000_7_7_6627 : Contact.JointCertificate 132120 9 7 46000000000000000 7 7 46389000000000000 :=
+theorem owed7_9_46000_7_7_6627 : Contact.JointCertificate 132104 9 7 46000000000000000 7 7 46389000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_9_46000_6_7_12801 : Contact.JointCertificate 132120 9 8 46000000000000000 7 6 76806000000000000 :=
+theorem owed8_9_46000_6_7_12801 : Contact.JointCertificate 132104 9 8 46000000000000000 7 6 76806000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_10_151000_8_6_4446 : Contact.JointCertificate 132120 10 6 151000000000000000 6 8 35568000000000000 :=
+theorem owed6_10_151000_8_6_4446 : Contact.JointCertificate 132104 10 6 151000000000000000 6 8 35568000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_151000_7_6_4219 : Contact.JointCertificate 132120 10 7 151000000000000000 6 7 29533000000000000 :=
+theorem owed7_10_151000_7_6_4219 : Contact.JointCertificate 132104 10 7 151000000000000000 6 7 29533000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_46000_7_6_7362 : Contact.JointCertificate 132120 10 7 46000000000000000 6 7 51534000000000000 :=
+theorem owed7_10_46000_7_6_7362 : Contact.JointCertificate 132104 10 7 46000000000000000 6 7 51534000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_10_46000_6_6_13220 : Contact.JointCertificate 132120 10 8 46000000000000000 6 6 79320000000000000 :=
+theorem owed8_10_46000_6_6_13220 : Contact.JointCertificate 132104 10 8 46000000000000000 6 6 79320000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_11_151000_8_5_4439 : Contact.JointCertificate 132120 11 6 151000000000000000 5 8 35512000000000000 :=
+theorem owed6_11_151000_8_5_4439 : Contact.JointCertificate 132104 11 6 151000000000000000 5 8 35512000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_11_151000_7_5_4940 : Contact.JointCertificate 132120 11 7 151000000000000000 5 7 34580000000000000 :=
+theorem owed7_11_151000_7_5_4940 : Contact.JointCertificate 132104 11 7 151000000000000000 5 7 34580000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_11_46000_7_5_6755 : Contact.JointCertificate 132120 11 7 46000000000000000 5 7 47285000000000000 :=
+theorem owed7_11_46000_7_5_6755 : Contact.JointCertificate 132104 11 7 46000000000000000 5 7 47285000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_11_46000_6_5_7098 : Contact.JointCertificate 132120 11 8 46000000000000000 5 6 42588000000000000 :=
+theorem owed8_11_46000_6_5_7098 : Contact.JointCertificate 132104 11 8 46000000000000000 5 6 42588000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_12_171800_7_4_3902 : Contact.JointCertificate 132120 12 7 171800000000000000 4 7 27314000000000000 :=
+theorem owed7_12_171800_7_4_3902 : Contact.JointCertificate 132104 12 7 171800000000000000 4 7 27314000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_12_126000_7_4_6787 : Contact.JointCertificate 132120 12 7 126000000000000000 4 7 47509000000000000 :=
+theorem owed7_12_126000_7_4_6787 : Contact.JointCertificate 132104 12 7 126000000000000000 4 7 47509000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_12_46000_7_4_10124 : Contact.JointCertificate 132120 12 7 46000000000000000 4 7 70868000000000000 :=
+theorem owed7_12_46000_7_4_10124 : Contact.JointCertificate 132104 12 7 46000000000000000 4 7 70868000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_12_46000_6_4_15162 : Contact.JointCertificate 132120 12 8 46000000000000000 4 6 90972000000000000 :=
+theorem owed8_12_46000_6_4_15162 : Contact.JointCertificate 132104 12 8 46000000000000000 4 6 90972000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_13_10425_9_3_4800 : Contact.JointCertificate 132120 13 5 10425000000000000 3 9 43200000000000000 :=
+theorem owed5_13_10425_9_3_4800 : Contact.JointCertificate 132104 13 5 10425000000000000 3 9 43200000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_13_46000_9_3_8139 : Contact.JointCertificate 132120 13 5 46000000000000000 3 9 73251000000000000 :=
+theorem owed5_13_46000_9_3_8139 : Contact.JointCertificate 132104 13 5 46000000000000000 3 9 73251000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_13_171800_8_3_4721 : Contact.JointCertificate 132120 13 6 171800000000000000 3 8 37768000000000000 :=
+theorem owed6_13_171800_8_3_4721 : Contact.JointCertificate 132104 13 6 171800000000000000 3 8 37768000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_13_183000_7_3_3736 : Contact.JointCertificate 132120 13 7 183000000000000000 3 7 26152000000000000 :=
+theorem owed7_13_183000_7_3_3736 : Contact.JointCertificate 132104 13 7 183000000000000000 3 7 26152000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_13_146000_7_3_5705 : Contact.JointCertificate 132120 13 7 146000000000000000 3 7 39935000000000000 :=
+theorem owed7_13_146000_7_3_5705 : Contact.JointCertificate 132104 13 7 146000000000000000 3 7 39935000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_13_78000_7_3_6439 : Contact.JointCertificate 132120 13 7 78000000000000000 3 7 45073000000000000 :=
+theorem owed7_13_78000_7_3_6439 : Contact.JointCertificate 132104 13 7 78000000000000000 3 7 45073000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_13_46000_6_3_13782 : Contact.JointCertificate 132120 13 8 46000000000000000 3 6 82692000000000000 :=
+theorem owed8_13_46000_6_3_13782 : Contact.JointCertificate 132104 13 8 46000000000000000 3 6 82692000000000000 :=
   walked phaseG97_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG24 : List Step := [
@@ -1107,30 +1107,30 @@ def phaseG24 : List Step := [
   ⟨1813,743,1600,12,3876924,570576605622⟩,
   ⟨1813,743,1615,12,4078350,583784704897⟩,
   ⟨1813,743,1630,12,4279776,597127693135⟩]
-theorem phaseG24_ok : walk 132120 8 16 1056960 phaseG24 = true := by decide +kernel
-theorem owed8_4_46000_8_4_8565 : Contact.JointCertificate 132120 4 8 46000000000000000 4 8 68520000000000000 :=
+theorem phaseG24_ok : walk 132104 8 16 1056832 phaseG24 = true := by decide +kernel
+theorem owed8_4_46000_8_4_8565 : Contact.JointCertificate 132104 4 8 46000000000000000 4 8 68520000000000000 :=
   walked phaseG24_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_63500_7_4_3485 : Contact.JointCertificate 132120 4 9 63500000000000000 4 7 24395000000000000 :=
+theorem owed9_4_63500_7_4_3485 : Contact.JointCertificate 132104 4 9 63500000000000000 4 7 24395000000000000 :=
   walked phaseG24_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_4_83500_6_4_1936 : Contact.JointCertificate 132120 4 10 83500000000000000 4 6 11616000000000000 :=
+theorem owed10_4_83500_6_4_1936 : Contact.JointCertificate 132104 4 10 83500000000000000 4 6 11616000000000000 :=
   walked phaseG24_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_4_17050_6_4_2314 : Contact.JointCertificate 132120 4 10 17050000000000000 4 6 13884000000000000 :=
+theorem owed10_4_17050_6_4_2314 : Contact.JointCertificate 132104 4 10 17050000000000000 4 6 13884000000000000 :=
   walked phaseG24_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_5_12375_9_3_3396 : Contact.JointCertificate 132120 5 7 12375000000000000 3 9 30564000000000000 :=
+theorem owed7_5_12375_9_3_3396 : Contact.JointCertificate 132104 5 7 12375000000000000 3 9 30564000000000000 :=
   walked phaseG24_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_5_106000_9_3_6918 : Contact.JointCertificate 132120 5 7 106000000000000000 3 9 62262000000000000 :=
+theorem owed7_5_106000_9_3_6918 : Contact.JointCertificate 132104 5 7 106000000000000000 3 9 62262000000000000 :=
   walked phaseG24_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_5_46000_9_3_10678 : Contact.JointCertificate 132120 5 7 46000000000000000 3 9 96102000000000000 :=
+theorem owed7_5_46000_9_3_10678 : Contact.JointCertificate 132104 5 7 46000000000000000 3 9 96102000000000000 :=
   walked phaseG24_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_5_46000_8_3_8787 : Contact.JointCertificate 132120 5 8 46000000000000000 3 8 70296000000000000 :=
+theorem owed8_5_46000_8_3_8787 : Contact.JointCertificate 132104 5 8 46000000000000000 3 8 70296000000000000 :=
   walked phaseG24_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_63500_7_3_3289 : Contact.JointCertificate 132120 5 9 63500000000000000 3 7 23023000000000000 :=
+theorem owed9_5_63500_7_3_3289 : Contact.JointCertificate 132104 5 9 63500000000000000 3 7 23023000000000000 :=
   walked phaseG24_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_5_83500_6_3_1819 : Contact.JointCertificate 132120 5 10 83500000000000000 3 6 10914000000000000 :=
+theorem owed10_5_83500_6_3_1819 : Contact.JointCertificate 132104 5 10 83500000000000000 3 6 10914000000000000 :=
   walked phaseG24_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_5_17250_6_3_2314 : Contact.JointCertificate 132120 5 10 17250000000000000 3 6 13884000000000000 :=
+theorem owed10_5_17250_6_3_2314 : Contact.JointCertificate 132104 5 10 17250000000000000 3 6 13884000000000000 :=
   walked phaseG24_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_6_83500_6_2_1715 : Contact.JointCertificate 132120 6 10 83500000000000000 2 6 10290000000000000 :=
+theorem owed10_6_83500_6_2_1715 : Contact.JointCertificate 132104 6 10 83500000000000000 2 6 10290000000000000 :=
   walked phaseG24_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG21 : List Step := [
@@ -1156,10 +1156,10 @@ def phaseG21 : List Step := [
   ⟨15674,6426,14202,123,3743993,3001339559707799⟩,
   ⟨15674,6426,14242,122,3833561,3032948035793234⟩,
   ⟨15674,6426,14280,121,3923128,3064170214149545⟩]
-theorem phaseG21_ok : walk 132120 8 14 1056960 phaseG21 = true := by decide +kernel
-theorem owed5_5_9125_9_3_10659 : Contact.JointCertificate 132120 5 5 9125000000000000 3 9 95931000000000000 :=
+theorem phaseG21_ok : walk 132104 8 14 1056832 phaseG21 = true := by decide +kernel
+theorem owed5_5_9125_9_3_10659 : Contact.JointCertificate 132104 5 5 9125000000000000 3 9 95931000000000000 :=
   walked phaseG21_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_5_46000_7_3_5332 : Contact.JointCertificate 132120 5 7 46000000000000000 3 7 37324000000000000 :=
+theorem owed7_5_46000_7_3_5332 : Contact.JointCertificate 132104 5 7 46000000000000000 3 7 37324000000000000 :=
   walked phaseG21_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG25 : List Step := [
@@ -1175,12 +1175,12 @@ def phaseG25 : List Step := [
   ⟨1398,573,1240,9,4032958,212054098388⟩,
   ⟨1353,595,1216,9,4245529,217052798548⟩,
   ⟨1398,573,1230,8,4458100,217970918015⟩]
-theorem phaseG25_ok : walk 132120 8 17 1056960 phaseG25 = true := by decide +kernel
-theorem owed11_4_18675_6_4_1121 : Contact.JointCertificate 132120 4 11 18675000000000000 4 6 6726000000000000 :=
+theorem phaseG25_ok : walk 132104 8 17 1056832 phaseG25 = true := by decide +kernel
+theorem owed11_4_18675_6_4_1121 : Contact.JointCertificate 132104 4 11 18675000000000000 4 6 6726000000000000 :=
   walked phaseG25_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_5_18875_6_3_1121 : Contact.JointCertificate 132120 5 11 18875000000000000 3 6 6726000000000000 :=
+theorem owed11_5_18875_6_3_1121 : Contact.JointCertificate 132104 5 11 18875000000000000 3 6 6726000000000000 :=
   walked phaseG25_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_6_19075_6_2_1121 : Contact.JointCertificate 132120 6 11 19075000000000000 2 6 6726000000000000 :=
+theorem owed11_6_19075_6_2_1121 : Contact.JointCertificate 132104 6 11 19075000000000000 2 6 6726000000000000 :=
   walked phaseG25_ok (by decide +kernel) (by decide +kernel)
 
 end Aster71.Biv
@@ -1224,64 +1224,64 @@ def phaseG86 : List Step := [
   ⟨7013,3086,6602,53,4772697,154471445838931⟩,
   ⟨7013,3086,6633,52,4972047,157827072430149⟩,
   ⟨7013,3086,6692,52,5171396,161268648105142⟩]
-theorem phaseG86_ok : walk 132120 15 14 1981800 phaseG86 = true := by decide +kernel
-theorem owed8_3_46000_6_12_16598 : Contact.JointCertificate 132120 3 8 46000000000000000 12 6 99588000000000000 :=
+theorem phaseG86_ok : walk 132104 15 14 1981560 phaseG86 = true := by decide +kernel
+theorem owed8_3_46000_6_12_16598 : Contact.JointCertificate 132104 3 8 46000000000000000 12 6 99588000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_4_46000_6_11_10674 : Contact.JointCertificate 132120 4 8 46000000000000000 11 6 64044000000000000 :=
+theorem owed8_4_46000_6_11_10674 : Contact.JointCertificate 132104 4 8 46000000000000000 11 6 64044000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_63500_5_11_2713 : Contact.JointCertificate 132120 4 9 63500000000000000 11 5 13565000000000000 :=
+theorem owed9_4_63500_5_11_2713 : Contact.JointCertificate 132104 4 9 63500000000000000 11 5 13565000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_5_46000_6_10_11693 : Contact.JointCertificate 132120 5 8 46000000000000000 10 6 70158000000000000 :=
+theorem owed8_5_46000_6_10_11693 : Contact.JointCertificate 132104 5 8 46000000000000000 10 6 70158000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_63500_5_10_2389 : Contact.JointCertificate 132120 5 9 63500000000000000 10 5 11945000000000000 :=
+theorem owed9_5_63500_5_10_2389 : Contact.JointCertificate 132104 5 9 63500000000000000 10 5 11945000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_6_46000_6_9_13357 : Contact.JointCertificate 132120 6 8 46000000000000000 9 6 80142000000000000 :=
+theorem owed8_6_46000_6_9_13357 : Contact.JointCertificate 132104 6 8 46000000000000000 9 6 80142000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_63500_5_9_2082 : Contact.JointCertificate 132120 6 9 63500000000000000 9 5 10410000000000000 :=
+theorem owed9_6_63500_5_9_2082 : Contact.JointCertificate 132104 6 9 63500000000000000 9 5 10410000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_7_151000_8_8_5116 : Contact.JointCertificate 132120 7 6 151000000000000000 8 8 40928000000000000 :=
+theorem owed6_7_151000_8_8_5116 : Contact.JointCertificate 132104 7 6 151000000000000000 8 8 40928000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_7_46000_6_8_16502 : Contact.JointCertificate 132120 7 8 46000000000000000 8 6 99012000000000000 :=
+theorem owed8_7_46000_6_8_16502 : Contact.JointCertificate 132104 7 8 46000000000000000 8 6 99012000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_8_171800_8_7_4428 : Contact.JointCertificate 132120 8 6 171800000000000000 7 8 35424000000000000 :=
+theorem owed6_8_171800_8_7_4428 : Contact.JointCertificate 132104 8 6 171800000000000000 7 8 35424000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_8_46000_7_7_7349 : Contact.JointCertificate 132120 8 7 46000000000000000 7 7 51443000000000000 :=
+theorem owed7_8_46000_7_7_7349 : Contact.JointCertificate 132104 8 7 46000000000000000 7 7 51443000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_8_46000_6_7_9666 : Contact.JointCertificate 132120 8 8 46000000000000000 7 6 57996000000000000 :=
+theorem owed8_8_46000_6_7_9666 : Contact.JointCertificate 132104 8 8 46000000000000000 7 6 57996000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_9_151000_8_6_4272 : Contact.JointCertificate 132120 9 6 151000000000000000 6 8 34176000000000000 :=
+theorem owed6_9_151000_8_6_4272 : Contact.JointCertificate 132104 9 6 151000000000000000 6 8 34176000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_9_46000_7_6_7816 : Contact.JointCertificate 132120 9 7 46000000000000000 6 7 54712000000000000 :=
+theorem owed7_9_46000_7_6_7816 : Contact.JointCertificate 132104 9 7 46000000000000000 6 7 54712000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_9_46000_6_6_12931 : Contact.JointCertificate 132120 9 8 46000000000000000 6 6 77586000000000000 :=
+theorem owed8_9_46000_6_6_12931 : Contact.JointCertificate 132104 9 8 46000000000000000 6 6 77586000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_10_151000_8_5_4471 : Contact.JointCertificate 132120 10 6 151000000000000000 5 8 35768000000000000 :=
+theorem owed6_10_151000_8_5_4471 : Contact.JointCertificate 132104 10 6 151000000000000000 5 8 35768000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_151000_7_5_4798 : Contact.JointCertificate 132120 10 7 151000000000000000 5 7 33586000000000000 :=
+theorem owed7_10_151000_7_5_4798 : Contact.JointCertificate 132104 10 7 151000000000000000 5 7 33586000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_46000_7_5_6989 : Contact.JointCertificate 132120 10 7 46000000000000000 5 7 48923000000000000 :=
+theorem owed7_10_46000_7_5_6989 : Contact.JointCertificate 132104 10 7 46000000000000000 5 7 48923000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_10_46000_6_5_9023 : Contact.JointCertificate 132120 10 8 46000000000000000 5 6 54138000000000000 :=
+theorem owed8_10_46000_6_5_9023 : Contact.JointCertificate 132104 10 8 46000000000000000 5 6 54138000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_11_151000_8_4_4272 : Contact.JointCertificate 132120 11 6 151000000000000000 4 8 34176000000000000 :=
+theorem owed6_11_151000_8_4_4272 : Contact.JointCertificate 132104 11 6 151000000000000000 4 8 34176000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_11_151000_7_4_4736 : Contact.JointCertificate 132120 11 7 151000000000000000 4 7 33152000000000000 :=
+theorem owed7_11_151000_7_4_4736 : Contact.JointCertificate 132104 11 7 151000000000000000 4 7 33152000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_11_46000_7_4_5786 : Contact.JointCertificate 132120 11 7 46000000000000000 4 7 40502000000000000 :=
+theorem owed7_11_46000_7_4_5786 : Contact.JointCertificate 132104 11 7 46000000000000000 4 7 40502000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_11_46000_6_4_6427 : Contact.JointCertificate 132120 11 8 46000000000000000 4 6 38562000000000000 :=
+theorem owed8_11_46000_6_4_6427 : Contact.JointCertificate 132104 11 8 46000000000000000 4 6 38562000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_12_10425_9_3_5200 : Contact.JointCertificate 132120 12 5 10425000000000000 3 9 46800000000000000 :=
+theorem owed5_12_10425_9_3_5200 : Contact.JointCertificate 132104 12 5 10425000000000000 3 9 46800000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_12_46000_9_3_9655 : Contact.JointCertificate 132120 12 5 46000000000000000 3 9 86895000000000000 :=
+theorem owed5_12_46000_9_3_9655 : Contact.JointCertificate 132104 12 5 46000000000000000 3 9 86895000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_12_171800_7_3_4447 : Contact.JointCertificate 132120 12 7 171800000000000000 3 7 31129000000000000 :=
+theorem owed7_12_171800_7_3_4447 : Contact.JointCertificate 132104 12 7 171800000000000000 3 7 31129000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_12_126000_7_3_5764 : Contact.JointCertificate 132120 12 7 126000000000000000 3 7 40348000000000000 :=
+theorem owed7_12_126000_7_3_5764 : Contact.JointCertificate 132104 12 7 126000000000000000 3 7 40348000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_12_46000_7_3_9572 : Contact.JointCertificate 132120 12 7 46000000000000000 3 7 67004000000000000 :=
+theorem owed7_12_46000_7_3_9572 : Contact.JointCertificate 132104 12 7 46000000000000000 3 7 67004000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_12_46000_6_3_13127 : Contact.JointCertificate 132120 12 8 46000000000000000 3 6 78762000000000000 :=
+theorem owed8_12_46000_6_3_13127 : Contact.JointCertificate 132104 12 8 46000000000000000 3 6 78762000000000000 :=
   walked phaseG86_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG78 : List Step := [
@@ -1307,28 +1307,28 @@ def phaseG78 : List Step := [
   ⟨1337,588,1227,9,4693463,210057493013⟩,
   ⟨1337,588,1239,9,4912215,215101416026⟩,
   ⟨1267,621,1204,9,5349720,222897127267⟩]
-theorem phaseG78_ok : walk 132120 14 16 1849680 phaseG78 = true := by decide +kernel
-theorem owed10_4_17050_6_10_2314 : Contact.JointCertificate 132120 4 10 17050000000000000 10 6 13884000000000000 :=
+theorem phaseG78_ok : walk 132104 14 16 1849456 phaseG78 = true := by decide +kernel
+theorem owed10_4_17050_6_10_2314 : Contact.JointCertificate 132104 4 10 17050000000000000 10 6 13884000000000000 :=
   walked phaseG78_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_4_18675_5_10_1121 : Contact.JointCertificate 132120 4 11 18675000000000000 10 5 5605000000000000 :=
+theorem owed11_4_18675_5_10_1121 : Contact.JointCertificate 132104 4 11 18675000000000000 10 5 5605000000000000 :=
   walked phaseG78_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_5_17250_6_9_2314 : Contact.JointCertificate 132120 5 10 17250000000000000 9 6 13884000000000000 :=
+theorem owed10_5_17250_6_9_2314 : Contact.JointCertificate 132104 5 10 17250000000000000 9 6 13884000000000000 :=
   walked phaseG78_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_5_18875_5_9_1121 : Contact.JointCertificate 132120 5 11 18875000000000000 9 5 5605000000000000 :=
+theorem owed11_5_18875_5_9_1121 : Contact.JointCertificate 132104 5 11 18875000000000000 9 5 5605000000000000 :=
   walked phaseG78_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_6_17450_6_8_2450 : Contact.JointCertificate 132120 6 10 17450000000000000 8 6 14700000000000000 :=
+theorem owed10_6_17450_6_8_2450 : Contact.JointCertificate 132104 6 10 17450000000000000 8 6 14700000000000000 :=
   walked phaseG78_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_6_19075_5_8_1121 : Contact.JointCertificate 132120 6 11 19075000000000000 8 5 5605000000000000 :=
+theorem owed11_6_19075_5_8_1121 : Contact.JointCertificate 132104 6 11 19075000000000000 8 5 5605000000000000 :=
   walked phaseG78_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_7_17650_6_7_2314 : Contact.JointCertificate 132120 7 10 17650000000000000 7 6 13884000000000000 :=
+theorem owed10_7_17650_6_7_2314 : Contact.JointCertificate 132104 7 10 17650000000000000 7 6 13884000000000000 :=
   walked phaseG78_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_7_19275_5_7_1121 : Contact.JointCertificate 132120 7 11 19275000000000000 7 5 5605000000000000 :=
+theorem owed11_7_19275_5_7_1121 : Contact.JointCertificate 132104 7 11 19275000000000000 7 5 5605000000000000 :=
   walked phaseG78_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_8_17850_6_6_2314 : Contact.JointCertificate 132120 8 10 17850000000000000 6 6 13884000000000000 :=
+theorem owed10_8_17850_6_6_2314 : Contact.JointCertificate 132104 8 10 17850000000000000 6 6 13884000000000000 :=
   walked phaseG78_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_9_18050_6_5_2164 : Contact.JointCertificate 132120 9 10 18050000000000000 5 6 12984000000000000 :=
+theorem owed10_9_18050_6_5_2164 : Contact.JointCertificate 132104 9 10 18050000000000000 5 6 12984000000000000 :=
   walked phaseG78_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_11_18450_6_3_2314 : Contact.JointCertificate 132120 11 10 18450000000000000 3 6 13884000000000000 :=
+theorem owed10_11_18450_6_3_2314 : Contact.JointCertificate 132104 11 10 18450000000000000 3 6 13884000000000000 :=
   walked phaseG78_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG49 : List Step := [
@@ -1350,18 +1350,18 @@ def phaseG49 : List Step := [
   ⟨1428,585,1277,9,4394570,229820578251⟩,
   ⟨1428,585,1288,9,4604659,234698274380⟩,
   ⟨1428,585,1300,9,4814748,240071025619⟩]
-theorem phaseG49_ok : walk 132120 11 16 1453320 phaseG49 = true := by decide +kernel
-theorem owed10_4_17050_6_7_2314 : Contact.JointCertificate 132120 4 10 17050000000000000 7 6 13884000000000000 :=
+theorem phaseG49_ok : walk 132104 11 16 1453144 phaseG49 = true := by decide +kernel
+theorem owed10_4_17050_6_7_2314 : Contact.JointCertificate 132104 4 10 17050000000000000 7 6 13884000000000000 :=
   walked phaseG49_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_4_18675_5_7_1121 : Contact.JointCertificate 132120 4 11 18675000000000000 7 5 5605000000000000 :=
+theorem owed11_4_18675_5_7_1121 : Contact.JointCertificate 132104 4 11 18675000000000000 7 5 5605000000000000 :=
   walked phaseG49_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_5_17250_6_6_2314 : Contact.JointCertificate 132120 5 10 17250000000000000 6 6 13884000000000000 :=
+theorem owed10_5_17250_6_6_2314 : Contact.JointCertificate 132104 5 10 17250000000000000 6 6 13884000000000000 :=
   walked phaseG49_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_7_17650_6_4_2314 : Contact.JointCertificate 132120 7 10 17650000000000000 4 6 13884000000000000 :=
+theorem owed10_7_17650_6_4_2314 : Contact.JointCertificate 132104 7 10 17650000000000000 4 6 13884000000000000 :=
   walked phaseG49_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_8_12975_9_3_3268 : Contact.JointCertificate 132120 8 7 12975000000000000 3 9 29412000000000000 :=
+theorem owed7_8_12975_9_3_3268 : Contact.JointCertificate 132104 8 7 12975000000000000 3 9 29412000000000000 :=
   walked phaseG49_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_8_17850_6_3_2314 : Contact.JointCertificate 132120 8 10 17850000000000000 3 6 13884000000000000 :=
+theorem owed10_8_17850_6_3_2314 : Contact.JointCertificate 132104 8 10 17850000000000000 3 6 13884000000000000 :=
   walked phaseG49_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG2 : List Step := [
@@ -1382,10 +1382,10 @@ def phaseG2 : List Step := [
   ⟨8571,3514,7586,65,3384863,266809760359742⟩,
   ⟨8571,3514,7620,65,3475672,269747914626299⟩,
   ⟨8571,3514,7568,61,3566480,272177515195417⟩]
-theorem phaseG2_ok : walk 132120 5 15 660600 phaseG2 = true := by decide +kernel
-theorem owed6_2_10150_9_3_5834 : Contact.JointCertificate 132120 2 6 10150000000000000 3 9 52506000000000000 :=
+theorem phaseG2_ok : walk 132104 5 15 660520 phaseG2 = true := by decide +kernel
+theorem owed6_2_10150_9_3_5834 : Contact.JointCertificate 132104 2 6 10150000000000000 3 9 52506000000000000 :=
   walked phaseG2_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_2_46000_9_3_10677 : Contact.JointCertificate 132120 2 6 46000000000000000 3 9 96093000000000000 :=
+theorem owed6_2_46000_9_3_10677 : Contact.JointCertificate 132104 2 6 46000000000000000 3 9 96093000000000000 :=
   walked phaseG2_ok (by decide +kernel) (by decide +kernel)
 
 end Aster71.Biv
@@ -1419,60 +1419,60 @@ def phaseG66 : List Step := [
   ⟨2327,1024,2158,17,4583633,1873364427626⟩,
   ⟨2405,986,2207,16,4788353,1890150341394⟩,
   ⟨2405,986,2226,16,4993072,1929998769065⟩]
-theorem phaseG66_ok : walk 132120 13 15 1717560 phaseG66 = true := by decide +kernel
-theorem owed8_3_46000_7_10_14034 : Contact.JointCertificate 132120 3 8 46000000000000000 10 7 98238000000000000 :=
+theorem phaseG66_ok : walk 132104 13 15 1717352 phaseG66 = true := by decide +kernel
+theorem owed8_3_46000_7_10_14034 : Contact.JointCertificate 132104 3 8 46000000000000000 10 7 98238000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_4_46000_7_9_10361 : Contact.JointCertificate 132120 4 8 46000000000000000 9 7 72527000000000000 :=
+theorem owed8_4_46000_7_9_10361 : Contact.JointCertificate 132104 4 8 46000000000000000 9 7 72527000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_34000_6_9_2592 : Contact.JointCertificate 132120 4 9 34000000000000000 9 6 15552000000000000 :=
+theorem owed9_4_34000_6_9_2592 : Contact.JointCertificate 132104 4 9 34000000000000000 9 6 15552000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_15425_6_9_2807 : Contact.JointCertificate 132120 4 9 15425000000000000 9 6 16842000000000000 :=
+theorem owed9_4_15425_6_9_2807 : Contact.JointCertificate 132104 4 9 15425000000000000 9 6 16842000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_63500_6_9_3185 : Contact.JointCertificate 132120 4 9 63500000000000000 9 6 19110000000000000 :=
+theorem owed9_4_63500_6_9_3185 : Contact.JointCertificate 132104 4 9 63500000000000000 9 6 19110000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_4_83500_5_9_1938 : Contact.JointCertificate 132120 4 10 83500000000000000 9 5 9690000000000000 :=
+theorem owed10_4_83500_5_9_1938 : Contact.JointCertificate 132104 4 10 83500000000000000 9 5 9690000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_5_46000_7_8_10891 : Contact.JointCertificate 132120 5 8 46000000000000000 8 7 76237000000000000 :=
+theorem owed8_5_46000_7_8_10891 : Contact.JointCertificate 132104 5 8 46000000000000000 8 7 76237000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_27500_6_8_2592 : Contact.JointCertificate 132120 5 9 27500000000000000 8 6 15552000000000000 :=
+theorem owed9_5_27500_6_8_2592 : Contact.JointCertificate 132104 5 9 27500000000000000 8 6 15552000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_63500_6_8_2775 : Contact.JointCertificate 132120 5 9 63500000000000000 8 6 16650000000000000 :=
+theorem owed9_5_63500_6_8_2775 : Contact.JointCertificate 132104 5 9 63500000000000000 8 6 16650000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_15625_6_8_2891 : Contact.JointCertificate 132120 5 9 15625000000000000 8 6 17346000000000000 :=
+theorem owed9_5_15625_6_8_2891 : Contact.JointCertificate 132104 5 9 15625000000000000 8 6 17346000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_5_83500_5_8_1673 : Contact.JointCertificate 132120 5 10 83500000000000000 8 5 8365000000000000 :=
+theorem owed10_5_83500_5_8_1673 : Contact.JointCertificate 132104 5 10 83500000000000000 8 5 8365000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_6_46000_7_7_12187 : Contact.JointCertificate 132120 6 8 46000000000000000 7 7 85309000000000000 :=
+theorem owed8_6_46000_7_7_12187 : Contact.JointCertificate 132104 6 8 46000000000000000 7 7 85309000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_63500_6_7_2348 : Contact.JointCertificate 132120 6 9 63500000000000000 7 6 14088000000000000 :=
+theorem owed9_6_63500_6_7_2348 : Contact.JointCertificate 132104 6 9 63500000000000000 7 6 14088000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_34000_6_7_2592 : Contact.JointCertificate 132120 6 9 34000000000000000 7 6 15552000000000000 :=
+theorem owed9_6_34000_6_7_2592 : Contact.JointCertificate 132104 6 9 34000000000000000 7 6 15552000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_6_83500_5_7_1421 : Contact.JointCertificate 132120 6 10 83500000000000000 7 5 7105000000000000 :=
+theorem owed10_6_83500_5_7_1421 : Contact.JointCertificate 132104 6 10 83500000000000000 7 5 7105000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_7_46000_7_6_14078 : Contact.JointCertificate 132120 7 8 46000000000000000 6 7 98546000000000000 :=
+theorem owed8_7_46000_7_6_14078 : Contact.JointCertificate 132104 7 8 46000000000000000 6 7 98546000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_7_63500_6_6_2147 : Contact.JointCertificate 132120 7 9 63500000000000000 6 6 12882000000000000 :=
+theorem owed9_7_63500_6_6_2147 : Contact.JointCertificate 132104 7 9 63500000000000000 6 6 12882000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_8_46000_7_5_9993 : Contact.JointCertificate 132120 8 8 46000000000000000 5 7 69951000000000000 :=
+theorem owed8_8_46000_7_5_9993 : Contact.JointCertificate 132104 8 8 46000000000000000 5 7 69951000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_8_55000_6_5_1753 : Contact.JointCertificate 132120 8 9 55000000000000000 5 6 10518000000000000 :=
+theorem owed9_8_55000_6_5_1753 : Contact.JointCertificate 132104 8 9 55000000000000000 5 6 10518000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_9_46000_7_4_11367 : Contact.JointCertificate 132120 9 8 46000000000000000 4 7 79569000000000000 :=
+theorem owed8_9_46000_7_4_11367 : Contact.JointCertificate 132104 9 8 46000000000000000 4 7 79569000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_9_55000_6_4_1656 : Contact.JointCertificate 132120 9 9 55000000000000000 4 6 9936000000000000 :=
+theorem owed9_9_55000_6_4_1656 : Contact.JointCertificate 132104 9 9 55000000000000000 4 6 9936000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_10_11750_9_3_3930 : Contact.JointCertificate 132120 10 6 11750000000000000 3 9 35370000000000000 :=
+theorem owed6_10_11750_9_3_3930 : Contact.JointCertificate 132104 10 6 11750000000000000 3 9 35370000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_10_151000_9_3_4033 : Contact.JointCertificate 132120 10 6 151000000000000000 3 9 36297000000000000 :=
+theorem owed6_10_151000_9_3_4033 : Contact.JointCertificate 132104 10 6 151000000000000000 3 9 36297000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_10_46000_9_3_7420 : Contact.JointCertificate 132120 10 6 46000000000000000 3 9 66780000000000000 :=
+theorem owed6_10_46000_9_3_7420 : Contact.JointCertificate 132104 10 6 46000000000000000 3 9 66780000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_151000_8_3_4065 : Contact.JointCertificate 132120 10 7 151000000000000000 3 8 32520000000000000 :=
+theorem owed7_10_151000_8_3_4065 : Contact.JointCertificate 132104 10 7 151000000000000000 3 8 32520000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_10_46000_7_3_13464 : Contact.JointCertificate 132120 10 8 46000000000000000 3 7 94248000000000000 :=
+theorem owed8_10_46000_7_3_13464 : Contact.JointCertificate 132104 10 8 46000000000000000 3 7 94248000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_10_55000_6_3_1564 : Contact.JointCertificate 132120 10 9 55000000000000000 3 6 9384000000000000 :=
+theorem owed9_10_55000_6_3_1564 : Contact.JointCertificate 132104 10 9 55000000000000000 3 6 9384000000000000 :=
   walked phaseG66_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG55 : List Step := [
@@ -1500,36 +1500,36 @@ def phaseG55 : List Step := [
   ⟨9481,3887,8720,71,4255051,425099870492845⟩,
   ⟨8575,4030,8086,70,4445738,380810837005167⟩,
   ⟨8575,4030,8135,69,4636424,389408908102868⟩]
-theorem phaseG55_ok : walk 132120 12 14 1585440 phaseG55 = true := by decide +kernel
-theorem owed8_3_46000_6_9_11482 : Contact.JointCertificate 132120 3 8 46000000000000000 9 6 68892000000000000 :=
+theorem phaseG55_ok : walk 132104 12 14 1585248 phaseG55 = true := by decide +kernel
+theorem owed8_3_46000_6_9_11482 : Contact.JointCertificate 132104 3 8 46000000000000000 9 6 68892000000000000 :=
   walked phaseG55_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_4_46000_6_8_13220 : Contact.JointCertificate 132120 4 8 46000000000000000 8 6 79320000000000000 :=
+theorem owed8_4_46000_6_8_13220 : Contact.JointCertificate 132104 4 8 46000000000000000 8 6 79320000000000000 :=
   walked phaseG55_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_63500_5_8_1938 : Contact.JointCertificate 132120 4 9 63500000000000000 8 5 9690000000000000 :=
+theorem owed9_4_63500_5_8_1938 : Contact.JointCertificate 132104 4 9 63500000000000000 8 5 9690000000000000 :=
   walked phaseG55_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_5_46000_6_7_7984 : Contact.JointCertificate 132120 5 8 46000000000000000 7 6 47904000000000000 :=
+theorem owed8_5_46000_6_7_7984 : Contact.JointCertificate 132104 5 8 46000000000000000 7 6 47904000000000000 :=
   walked phaseG55_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_63500_5_7_1634 : Contact.JointCertificate 132120 5 9 63500000000000000 7 5 8170000000000000 :=
+theorem owed9_5_63500_5_7_1634 : Contact.JointCertificate 132104 5 9 63500000000000000 7 5 8170000000000000 :=
   walked phaseG55_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_6_46000_7_6_6081 : Contact.JointCertificate 132120 6 7 46000000000000000 6 7 42567000000000000 :=
+theorem owed7_6_46000_7_6_6081 : Contact.JointCertificate 132104 6 7 46000000000000000 6 7 42567000000000000 :=
   walked phaseG55_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_6_46000_6_6_9898 : Contact.JointCertificate 132120 6 8 46000000000000000 6 6 59388000000000000 :=
+theorem owed8_6_46000_6_6_9898 : Contact.JointCertificate 132104 6 8 46000000000000000 6 6 59388000000000000 :=
   walked phaseG55_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_7_46000_7_5_6064 : Contact.JointCertificate 132120 7 7 46000000000000000 5 7 42448000000000000 :=
+theorem owed7_7_46000_7_5_6064 : Contact.JointCertificate 132104 7 7 46000000000000000 5 7 42448000000000000 :=
   walked phaseG55_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_7_46000_6_5_13466 : Contact.JointCertificate 132120 7 8 46000000000000000 5 6 80796000000000000 :=
+theorem owed8_7_46000_6_5_13466 : Contact.JointCertificate 132104 7 8 46000000000000000 5 6 80796000000000000 :=
   walked phaseG55_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_8_46000_7_4_6061 : Contact.JointCertificate 132120 8 7 46000000000000000 4 7 42427000000000000 :=
+theorem owed7_8_46000_7_4_6061 : Contact.JointCertificate 132104 8 7 46000000000000000 4 7 42427000000000000 :=
   walked phaseG55_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_8_46000_6_4_9384 : Contact.JointCertificate 132120 8 8 46000000000000000 4 6 56304000000000000 :=
+theorem owed8_8_46000_6_4_9384 : Contact.JointCertificate 132104 8 8 46000000000000000 4 6 56304000000000000 :=
   walked phaseG55_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_9_9925_9_3_6603 : Contact.JointCertificate 132120 9 5 9925000000000000 3 9 59427000000000000 :=
+theorem owed5_9_9925_9_3_6603 : Contact.JointCertificate 132104 9 5 9925000000000000 3 9 59427000000000000 :=
   walked phaseG55_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_9_46000_9_3_10494 : Contact.JointCertificate 132120 9 5 46000000000000000 3 9 94446000000000000 :=
+theorem owed5_9_46000_9_3_10494 : Contact.JointCertificate 132104 9 5 46000000000000000 3 9 94446000000000000 :=
   walked phaseG55_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_9_46000_7_3_6394 : Contact.JointCertificate 132120 9 7 46000000000000000 3 7 44758000000000000 :=
+theorem owed7_9_46000_7_3_6394 : Contact.JointCertificate 132104 9 7 46000000000000000 3 7 44758000000000000 :=
   walked phaseG55_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_9_46000_6_3_13231 : Contact.JointCertificate 132120 9 8 46000000000000000 3 6 79386000000000000 :=
+theorem owed8_9_46000_6_3_13231 : Contact.JointCertificate 132104 9 8 46000000000000000 3 6 79386000000000000 :=
   walked phaseG55_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG30 : List Step := [
@@ -1553,26 +1553,26 @@ def phaseG30 : List Step := [
   ⟨7984,3273,7214,58,3990024,215117697688873⟩,
   ⟨7984,3273,7246,58,4086608,217455376318937⟩,
   ⟨7701,3388,7086,58,4279776,220047127529876⟩]
-theorem phaseG30_ok : walk 132120 9 15 1189080 phaseG30 = true := by decide +kernel
-theorem owed8_3_46000_7_6_6316 : Contact.JointCertificate 132120 3 8 46000000000000000 6 7 44212000000000000 :=
+theorem phaseG30_ok : walk 132104 9 15 1188936 phaseG30 = true := by decide +kernel
+theorem owed8_3_46000_7_6_6316 : Contact.JointCertificate 132104 3 8 46000000000000000 6 7 44212000000000000 :=
   walked phaseG30_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_4_46000_7_5_6617 : Contact.JointCertificate 132120 4 8 46000000000000000 5 7 46319000000000000 :=
+theorem owed8_4_46000_7_5_6617 : Contact.JointCertificate 132104 4 8 46000000000000000 5 7 46319000000000000 :=
   walked phaseG30_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_63500_6_5_2243 : Contact.JointCertificate 132120 4 9 63500000000000000 5 6 13458000000000000 :=
+theorem owed9_4_63500_6_5_2243 : Contact.JointCertificate 132104 4 9 63500000000000000 5 6 13458000000000000 :=
   walked phaseG30_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_5_46000_7_4_7005 : Contact.JointCertificate 132120 5 8 46000000000000000 4 7 49035000000000000 :=
+theorem owed8_5_46000_7_4_7005 : Contact.JointCertificate 132104 5 8 46000000000000000 4 7 49035000000000000 :=
   walked phaseG30_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_63500_6_4_2101 : Contact.JointCertificate 132120 5 9 63500000000000000 4 6 12606000000000000 :=
+theorem owed9_5_63500_6_4_2101 : Contact.JointCertificate 132104 5 9 63500000000000000 4 6 12606000000000000 :=
   walked phaseG30_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_6_10950_9_3_5470 : Contact.JointCertificate 132120 6 6 10950000000000000 3 9 49230000000000000 :=
+theorem owed6_6_10950_9_3_5470 : Contact.JointCertificate 132104 6 6 10950000000000000 3 9 49230000000000000 :=
   walked phaseG30_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_6_87500_9_3_7915 : Contact.JointCertificate 132120 6 6 87500000000000000 3 9 71235000000000000 :=
+theorem owed6_6_87500_9_3_7915 : Contact.JointCertificate 132104 6 6 87500000000000000 3 9 71235000000000000 :=
   walked phaseG30_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_6_46000_9_3_10678 : Contact.JointCertificate 132120 6 6 46000000000000000 3 9 96102000000000000 :=
+theorem owed6_6_46000_9_3_10678 : Contact.JointCertificate 132104 6 6 46000000000000000 3 9 96102000000000000 :=
   walked phaseG30_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_6_46000_7_3_7518 : Contact.JointCertificate 132120 6 8 46000000000000000 3 7 52626000000000000 :=
+theorem owed8_6_46000_7_3_7518 : Contact.JointCertificate 132104 6 8 46000000000000000 3 7 52626000000000000 :=
   walked phaseG30_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_63500_6_3_1974 : Contact.JointCertificate 132120 6 9 63500000000000000 3 6 11844000000000000 :=
+theorem owed9_6_63500_6_3_1974 : Contact.JointCertificate 132104 6 9 63500000000000000 3 6 11844000000000000 :=
   walked phaseG30_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG40 : List Step := [
@@ -1589,18 +1589,18 @@ def phaseG40 : List Step := [
   ⟨1772,727,1597,12,4222021,543933728935⟩,
   ⟨1713,754,1566,12,4429223,555843667580⟩,
   ⟨1772,727,1594,11,4636424,562086020027⟩]
-theorem phaseG40_ok : walk 132120 10 16 1321200 phaseG40 = true := by decide +kernel
-theorem owed10_4_17050_6_6_2314 : Contact.JointCertificate 132120 4 10 17050000000000000 6 6 13884000000000000 :=
+theorem phaseG40_ok : walk 132104 10 16 1321040 phaseG40 = true := by decide +kernel
+theorem owed10_4_17050_6_6_2314 : Contact.JointCertificate 132104 4 10 17050000000000000 6 6 13884000000000000 :=
   walked phaseG40_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_63500_7_5_3507 : Contact.JointCertificate 132120 5 9 63500000000000000 5 7 24549000000000000 :=
+theorem owed9_5_63500_7_5_3507 : Contact.JointCertificate 132104 5 9 63500000000000000 5 7 24549000000000000 :=
   walked phaseG40_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_6_17450_6_4_2450 : Contact.JointCertificate 132120 6 10 17450000000000000 4 6 14700000000000000 :=
+theorem owed10_6_17450_6_4_2450 : Contact.JointCertificate 132104 6 10 17450000000000000 4 6 14700000000000000 :=
   walked phaseG40_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_7_12775_9_3_3308 : Contact.JointCertificate 132120 7 7 12775000000000000 3 9 29772000000000000 :=
+theorem owed7_7_12775_9_3_3308 : Contact.JointCertificate 132104 7 7 12775000000000000 3 9 29772000000000000 :=
   walked phaseG40_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_7_46000_9_3_6441 : Contact.JointCertificate 132120 7 7 46000000000000000 3 9 57969000000000000 :=
+theorem owed7_7_46000_9_3_6441 : Contact.JointCertificate 132104 7 7 46000000000000000 3 9 57969000000000000 :=
   walked phaseG40_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_7_17650_6_3_2314 : Contact.JointCertificate 132120 7 10 17650000000000000 3 6 13884000000000000 :=
+theorem owed10_7_17650_6_3_2314 : Contact.JointCertificate 132104 7 10 17650000000000000 3 6 13884000000000000 :=
   walked phaseG40_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG41 : List Step := [
@@ -1616,14 +1616,14 @@ def phaseG41 : List Step := [
   ⟨1281,602,1171,9,4378055,201750783830⟩,
   ⟨1369,561,1216,8,4596402,203345194556⟩,
   ⟨1369,561,1227,8,4814748,207867199352⟩]
-theorem phaseG41_ok : walk 132120 10 17 1321200 phaseG41 = true := by decide +kernel
-theorem owed11_5_18875_6_5_1121 : Contact.JointCertificate 132120 5 11 18875000000000000 5 6 6726000000000000 :=
+theorem phaseG41_ok : walk 132104 10 17 1321040 phaseG41 = true := by decide +kernel
+theorem owed11_5_18875_6_5_1121 : Contact.JointCertificate 132104 5 11 18875000000000000 5 6 6726000000000000 :=
   walked phaseG41_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_6_19075_6_4_1121 : Contact.JointCertificate 132120 6 11 19075000000000000 4 6 6726000000000000 :=
+theorem owed11_6_19075_6_4_1121 : Contact.JointCertificate 132104 6 11 19075000000000000 4 6 6726000000000000 :=
   walked phaseG41_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_7_19275_6_3_1121 : Contact.JointCertificate 132120 7 11 19275000000000000 3 6 6726000000000000 :=
+theorem owed11_7_19275_6_3_1121 : Contact.JointCertificate 132104 7 11 19275000000000000 3 6 6726000000000000 :=
   walked phaseG41_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_8_19475_6_2_1121 : Contact.JointCertificate 132120 8 11 19475000000000000 2 6 6726000000000000 :=
+theorem owed11_8_19475_6_2_1121 : Contact.JointCertificate 132104 8 11 19475000000000000 2 6 6726000000000000 :=
   walked phaseG41_ok (by decide +kernel) (by decide +kernel)
 
 end Aster71.Biv
@@ -1662,42 +1662,42 @@ def phaseG64 : List Step := [
   ⟨7823,3677,7374,64,4427600,263212552758216⟩,
   ⟨7823,3677,7417,63,4621174,269190729282145⟩,
   ⟨8230,3621,7758,62,4814748,294578599841450⟩]
-theorem phaseG64_ok : walk 132120 13 14 1717560 phaseG64 = true := by decide +kernel
-theorem owed8_3_46000_6_10_15402 : Contact.JointCertificate 132120 3 8 46000000000000000 10 6 92412000000000000 :=
+theorem phaseG64_ok : walk 132104 13 14 1717352 phaseG64 = true := by decide +kernel
+theorem owed8_3_46000_6_10_15402 : Contact.JointCertificate 132104 3 8 46000000000000000 10 6 92412000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_4_46000_6_9_11538 : Contact.JointCertificate 132120 4 8 46000000000000000 9 6 69228000000000000 :=
+theorem owed8_4_46000_6_9_11538 : Contact.JointCertificate 132104 4 8 46000000000000000 9 6 69228000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_63500_5_9_2197 : Contact.JointCertificate 132120 4 9 63500000000000000 9 5 10985000000000000 :=
+theorem owed9_4_63500_5_9_2197 : Contact.JointCertificate 132104 4 9 63500000000000000 9 5 10985000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_5_46000_6_8_13389 : Contact.JointCertificate 132120 5 8 46000000000000000 8 6 80334000000000000 :=
+theorem owed8_5_46000_6_8_13389 : Contact.JointCertificate 132104 5 8 46000000000000000 8 6 80334000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_63500_5_8_1886 : Contact.JointCertificate 132120 5 9 63500000000000000 8 5 9430000000000000 :=
+theorem owed9_5_63500_5_8_1886 : Contact.JointCertificate 132104 5 9 63500000000000000 8 5 9430000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_6_46000_6_7_12358 : Contact.JointCertificate 132120 6 8 46000000000000000 7 6 74148000000000000 :=
+theorem owed8_6_46000_6_7_12358 : Contact.JointCertificate 132104 6 8 46000000000000000 7 6 74148000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_7_151000_8_6_5256 : Contact.JointCertificate 132120 7 6 151000000000000000 6 8 42048000000000000 :=
+theorem owed6_7_151000_8_6_5256 : Contact.JointCertificate 132104 7 6 151000000000000000 6 8 42048000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_7_46000_7_6_7104 : Contact.JointCertificate 132120 7 7 46000000000000000 6 7 49728000000000000 :=
+theorem owed7_7_46000_7_6_7104 : Contact.JointCertificate 132104 7 7 46000000000000000 6 7 49728000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_7_46000_6_6_9490 : Contact.JointCertificate 132120 7 8 46000000000000000 6 6 56940000000000000 :=
+theorem owed8_7_46000_6_6_9490 : Contact.JointCertificate 132104 7 8 46000000000000000 6 6 56940000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_8_46000_7_5_7152 : Contact.JointCertificate 132120 8 7 46000000000000000 5 7 50064000000000000 :=
+theorem owed7_8_46000_7_5_7152 : Contact.JointCertificate 132104 8 7 46000000000000000 5 7 50064000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_8_46000_6_5_12783 : Contact.JointCertificate 132120 8 8 46000000000000000 5 6 76698000000000000 :=
+theorem owed8_8_46000_6_5_12783 : Contact.JointCertificate 132104 8 8 46000000000000000 5 6 76698000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_9_46000_7_4_7650 : Contact.JointCertificate 132120 9 7 46000000000000000 4 7 53550000000000000 :=
+theorem owed7_9_46000_7_4_7650 : Contact.JointCertificate 132104 9 7 46000000000000000 4 7 53550000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_9_46000_6_4_10481 : Contact.JointCertificate 132120 9 8 46000000000000000 4 6 62886000000000000 :=
+theorem owed8_9_46000_6_4_10481 : Contact.JointCertificate 132104 9 8 46000000000000000 4 6 62886000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_10_10125_9_3_6062 : Contact.JointCertificate 132120 10 5 10125000000000000 3 9 54558000000000000 :=
+theorem owed5_10_10125_9_3_6062 : Contact.JointCertificate 132104 10 5 10125000000000000 3 9 54558000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_10_46000_9_3_8978 : Contact.JointCertificate 132120 10 5 46000000000000000 3 9 80802000000000000 :=
+theorem owed5_10_46000_9_3_8978 : Contact.JointCertificate 132104 10 5 46000000000000000 3 9 80802000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_151000_7_3_4189 : Contact.JointCertificate 132120 10 7 151000000000000000 3 7 29323000000000000 :=
+theorem owed7_10_151000_7_3_4189 : Contact.JointCertificate 132104 10 7 151000000000000000 3 7 29323000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_46000_7_3_6538 : Contact.JointCertificate 132120 10 7 46000000000000000 3 7 45766000000000000 :=
+theorem owed7_10_46000_7_3_6538 : Contact.JointCertificate 132104 10 7 46000000000000000 3 7 45766000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_10_46000_6_3_6076 : Contact.JointCertificate 132120 10 8 46000000000000000 3 6 36456000000000000 :=
+theorem owed8_10_46000_6_3_6076 : Contact.JointCertificate 132104 10 8 46000000000000000 3 6 36456000000000000 :=
   walked phaseG64_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG162 : List Step := [
@@ -1743,20 +1743,20 @@ def phaseG162 : List Step := [
   ⟨1689,743,1587,11,5508378,563991982654⟩,
   ⟨1634,768,1568,11,5964021,585714436777⟩,
   ⟨1634,768,1599,11,6419664,614304467018⟩]
-theorem phaseG162_ok : walk 132120 21 15 2774520 phaseG162 = true := by decide +kernel
-theorem owed10_7_17650_5_14_2314 : Contact.JointCertificate 132120 7 10 17650000000000000 14 5 11570000000000000 :=
+theorem phaseG162_ok : walk 132104 21 15 2774184 phaseG162 = true := by decide +kernel
+theorem owed10_7_17650_5_14_2314 : Contact.JointCertificate 132104 7 10 17650000000000000 14 5 11570000000000000 :=
   walked phaseG162_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_8_17850_5_13_2314 : Contact.JointCertificate 132120 8 10 17850000000000000 13 5 11570000000000000 :=
+theorem owed10_8_17850_5_13_2314 : Contact.JointCertificate 132104 8 10 17850000000000000 13 5 11570000000000000 :=
   walked phaseG162_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_10_16625_6_11_2534 : Contact.JointCertificate 132120 10 9 16625000000000000 11 6 15204000000000000 :=
+theorem owed9_10_16625_6_11_2534 : Contact.JointCertificate 132104 10 9 16625000000000000 11 6 15204000000000000 :=
   walked phaseG162_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_11_16825_6_10_2534 : Contact.JointCertificate 132120 11 9 16825000000000000 10 6 15204000000000000 :=
+theorem owed9_11_16825_6_10_2534 : Contact.JointCertificate 132104 11 9 16825000000000000 10 6 15204000000000000 :=
   walked phaseG162_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_12_17025_6_9_2635 : Contact.JointCertificate 132120 12 9 17025000000000000 9 6 15810000000000000 :=
+theorem owed9_12_17025_6_9_2635 : Contact.JointCertificate 132104 12 9 17025000000000000 9 6 15810000000000000 :=
   walked phaseG162_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_13_17225_6_8_2635 : Contact.JointCertificate 132120 13 9 17225000000000000 8 6 15810000000000000 :=
+theorem owed9_13_17225_6_8_2635 : Contact.JointCertificate 132104 13 9 17225000000000000 8 6 15810000000000000 :=
   walked phaseG162_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_14_17425_6_7_2635 : Contact.JointCertificate 132120 14 9 17425000000000000 7 6 15810000000000000 :=
+theorem owed9_14_17425_6_7_2635 : Contact.JointCertificate 132104 14 9 17425000000000000 7 6 15810000000000000 :=
   walked phaseG162_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG173 : List Step := [
@@ -1802,12 +1802,12 @@ def phaseG173 : List Step := [
   ⟨1615,759,1536,11,5675151,543158462698⟩,
   ⟨1615,759,1567,11,6136570,570294707978⟩,
   ⟨1671,735,1596,10,6597988,588692697387⟩]
-theorem phaseG173_ok : walk 132120 22 15 2906640 phaseG173 = true := by decide +kernel
-theorem owed10_8_17850_5_14_2314 : Contact.JointCertificate 132120 8 10 17850000000000000 14 5 11570000000000000 :=
+theorem phaseG173_ok : walk 132104 22 15 2906288 phaseG173 = true := by decide +kernel
+theorem owed10_8_17850_5_14_2314 : Contact.JointCertificate 132104 8 10 17850000000000000 14 5 11570000000000000 :=
   walked phaseG173_ok (by decide +kernel) (by decide +kernel)
-theorem owed10_9_18050_5_13_2164 : Contact.JointCertificate 132120 9 10 18050000000000000 13 5 10820000000000000 :=
+theorem owed10_9_18050_5_13_2164 : Contact.JointCertificate 132104 9 10 18050000000000000 13 5 10820000000000000 :=
   walked phaseG173_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_14_17425_6_8_2635 : Contact.JointCertificate 132120 14 9 17425000000000000 8 6 15810000000000000 :=
+theorem owed9_14_17425_6_8_2635 : Contact.JointCertificate 132104 14 9 17425000000000000 8 6 15810000000000000 :=
   walked phaseG173_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG112 : List Step := [
@@ -1839,12 +1839,12 @@ def phaseG112 : List Step := [
   ⟨1774,781,1651,12,5057557,659380266446⟩,
   ⟨1774,781,1666,12,5273827,674123461640⟩,
   ⟨1721,809,1650,12,5706368,706660949687⟩]
-theorem phaseG112_ok : walk 132120 17 15 2246040 phaseG112 = true := by decide +kernel
-theorem owed10_4_17050_5_13_2314 : Contact.JointCertificate 132120 4 10 17050000000000000 13 5 11570000000000000 :=
+theorem phaseG112_ok : walk 132104 17 15 2245768 phaseG112 = true := by decide +kernel
+theorem owed10_4_17050_5_13_2314 : Contact.JointCertificate 132104 4 10 17050000000000000 13 5 11570000000000000 :=
   walked phaseG112_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_9_16425_6_8_2534 : Contact.JointCertificate 132120 9 9 16425000000000000 8 6 15204000000000000 :=
+theorem owed9_9_16425_6_8_2534 : Contact.JointCertificate 132104 9 9 16425000000000000 8 6 15204000000000000 :=
   walked phaseG112_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_10_16625_6_7_2534 : Contact.JointCertificate 132120 10 9 16625000000000000 7 6 15204000000000000 :=
+theorem owed9_10_16625_6_7_2534 : Contact.JointCertificate 132104 10 9 16625000000000000 7 6 15204000000000000 :=
   walked phaseG112_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG17 : List Step := [
@@ -1860,10 +1860,10 @@ def phaseG17 : List Step := [
   ⟨1413,579,1241,9,3860409,216843662103⟩,
   ⟨1413,579,1252,9,4070093,221588242411⟩,
   ⟨1413,579,1264,9,4279776,226820216011⟩]
-theorem phaseG17_ok : walk 132120 7 17 924840 phaseG17 = true := by decide +kernel
-theorem owed11_4_18675_6_3_1121 : Contact.JointCertificate 132120 4 11 18675000000000000 3 6 6726000000000000 :=
+theorem phaseG17_ok : walk 132104 7 17 924728 phaseG17 = true := by decide +kernel
+theorem owed11_4_18675_6_3_1121 : Contact.JointCertificate 132104 4 11 18675000000000000 3 6 6726000000000000 :=
   walked phaseG17_ok (by decide +kernel) (by decide +kernel)
-theorem owed11_5_18875_6_2_1121 : Contact.JointCertificate 132120 5 11 18875000000000000 2 6 6726000000000000 :=
+theorem owed11_5_18875_6_2_1121 : Contact.JointCertificate 132104 5 11 18875000000000000 2 6 6726000000000000 :=
   walked phaseG17_ok (by decide +kernel) (by decide +kernel)
 
 end Aster71.Biv
@@ -1908,106 +1908,106 @@ def phaseG121 : List Step := [
   ⟨5569,2450,5284,41,5082329,63360279185674⟩,
   ⟨5569,2450,5301,40,5290342,64715649093643⟩,
   ⟨5081,2490,4987,39,5706368,58165985489158⟩]
-theorem phaseG121_ok : walk 132120 18 14 2378160 phaseG121 = true := by decide +kernel
-theorem owed8_3_46000_6_15_12640 : Contact.JointCertificate 132120 3 8 46000000000000000 15 6 75840000000000000 :=
+theorem phaseG121_ok : walk 132104 18 14 2377872 phaseG121 = true := by decide +kernel
+theorem owed8_3_46000_6_15_12640 : Contact.JointCertificate 132104 3 8 46000000000000000 15 6 75840000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_4_46000_6_14_13588 : Contact.JointCertificate 132120 4 8 46000000000000000 14 6 81528000000000000 :=
+theorem owed8_4_46000_6_14_13588 : Contact.JointCertificate 132104 4 8 46000000000000000 14 6 81528000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_63500_5_14_3667 : Contact.JointCertificate 132120 4 9 63500000000000000 14 5 18335000000000000 :=
+theorem owed9_4_63500_5_14_3667 : Contact.JointCertificate 132104 4 9 63500000000000000 14 5 18335000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_5_46000_6_13_15006 : Contact.JointCertificate 132120 5 8 46000000000000000 13 6 90036000000000000 :=
+theorem owed8_5_46000_6_13_15006 : Contact.JointCertificate 132104 5 8 46000000000000000 13 6 90036000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_63500_5_13_3293 : Contact.JointCertificate 132120 5 9 63500000000000000 13 5 16465000000000000 :=
+theorem owed9_5_63500_5_13_3293 : Contact.JointCertificate 132104 5 9 63500000000000000 13 5 16465000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_6_46000_6_12_12848 : Contact.JointCertificate 132120 6 8 46000000000000000 12 6 77088000000000000 :=
+theorem owed8_6_46000_6_12_12848 : Contact.JointCertificate 132104 6 8 46000000000000000 12 6 77088000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_63500_5_12_2939 : Contact.JointCertificate 132120 6 9 63500000000000000 12 5 14695000000000000 :=
+theorem owed9_6_63500_5_12_2939 : Contact.JointCertificate 132104 6 9 63500000000000000 12 5 14695000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_7_151000_8_11_5361 : Contact.JointCertificate 132120 7 6 151000000000000000 11 8 42888000000000000 :=
+theorem owed6_7_151000_8_11_5361 : Contact.JointCertificate 132104 7 6 151000000000000000 11 8 42888000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_7_46000_6_11_14532 : Contact.JointCertificate 132120 7 8 46000000000000000 11 6 87192000000000000 :=
+theorem owed8_7_46000_6_11_14532 : Contact.JointCertificate 132104 7 8 46000000000000000 11 6 87192000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_7_63500_5_11_2605 : Contact.JointCertificate 132120 7 9 63500000000000000 11 5 13025000000000000 :=
+theorem owed9_7_63500_5_11_2605 : Contact.JointCertificate 132104 7 9 63500000000000000 11 5 13025000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_8_171800_8_10_4494 : Contact.JointCertificate 132120 8 6 171800000000000000 10 8 35952000000000000 :=
+theorem owed6_8_171800_8_10_4494 : Contact.JointCertificate 132104 8 6 171800000000000000 10 8 35952000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_8_46000_6_10_15132 : Contact.JointCertificate 132120 8 8 46000000000000000 10 6 90792000000000000 :=
+theorem owed8_8_46000_6_10_15132 : Contact.JointCertificate 132104 8 8 46000000000000000 10 6 90792000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_8_55000_5_10_1982 : Contact.JointCertificate 132120 8 9 55000000000000000 10 5 9910000000000000 :=
+theorem owed9_8_55000_5_10_1982 : Contact.JointCertificate 132104 8 9 55000000000000000 10 5 9910000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_9_151000_8_9_4690 : Contact.JointCertificate 132120 9 6 151000000000000000 9 8 37520000000000000 :=
+theorem owed6_9_151000_8_9_4690 : Contact.JointCertificate 132104 9 6 151000000000000000 9 8 37520000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_9_46000_7_9_8054 : Contact.JointCertificate 132120 9 7 46000000000000000 9 7 56378000000000000 :=
+theorem owed7_9_46000_7_9_8054 : Contact.JointCertificate 132104 9 7 46000000000000000 9 7 56378000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_9_46000_6_9_16916 : Contact.JointCertificate 132120 9 8 46000000000000000 9 6 101496000000000000 :=
+theorem owed8_9_46000_6_9_16916 : Contact.JointCertificate 132104 9 8 46000000000000000 9 6 101496000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_9_55000_5_9_1721 : Contact.JointCertificate 132120 9 9 55000000000000000 9 5 8605000000000000 :=
+theorem owed9_9_55000_5_9_1721 : Contact.JointCertificate 132104 9 9 55000000000000000 9 5 8605000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_10_151000_8_8_4577 : Contact.JointCertificate 132120 10 6 151000000000000000 8 8 36616000000000000 :=
+theorem owed6_10_151000_8_8_4577 : Contact.JointCertificate 132104 10 6 151000000000000000 8 8 36616000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_151000_7_8_4267 : Contact.JointCertificate 132120 10 7 151000000000000000 8 7 29869000000000000 :=
+theorem owed7_10_151000_7_8_4267 : Contact.JointCertificate 132104 10 7 151000000000000000 8 7 29869000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_46000_7_8_6199 : Contact.JointCertificate 132120 10 7 46000000000000000 8 7 43393000000000000 :=
+theorem owed7_10_46000_7_8_6199 : Contact.JointCertificate 132104 10 7 46000000000000000 8 7 43393000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_10_46000_6_8_12620 : Contact.JointCertificate 132120 10 8 46000000000000000 8 6 75720000000000000 :=
+theorem owed8_10_46000_6_8_12620 : Contact.JointCertificate 132104 10 8 46000000000000000 8 6 75720000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_11_151000_8_7_4383 : Contact.JointCertificate 132120 11 6 151000000000000000 7 8 35064000000000000 :=
+theorem owed6_11_151000_8_7_4383 : Contact.JointCertificate 132104 11 6 151000000000000000 7 8 35064000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_11_151000_7_7_4186 : Contact.JointCertificate 132120 11 7 151000000000000000 7 7 29302000000000000 :=
+theorem owed7_11_151000_7_7_4186 : Contact.JointCertificate 132104 11 7 151000000000000000 7 7 29302000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_11_46000_7_7_6806 : Contact.JointCertificate 132120 11 7 46000000000000000 7 7 47642000000000000 :=
+theorem owed7_11_46000_7_7_6806 : Contact.JointCertificate 132104 11 7 46000000000000000 7 7 47642000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_11_46000_6_7_12130 : Contact.JointCertificate 132120 11 8 46000000000000000 7 6 72780000000000000 :=
+theorem owed8_11_46000_6_7_12130 : Contact.JointCertificate 132104 11 8 46000000000000000 7 6 72780000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_12_171800_8_6_3448 : Contact.JointCertificate 132120 12 6 171800000000000000 6 8 27584000000000000 :=
+theorem owed6_12_171800_8_6_3448 : Contact.JointCertificate 132104 12 6 171800000000000000 6 8 27584000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_12_171800_7_6_3951 : Contact.JointCertificate 132120 12 7 171800000000000000 6 7 27657000000000000 :=
+theorem owed7_12_171800_7_6_3951 : Contact.JointCertificate 132104 12 7 171800000000000000 6 7 27657000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_12_126000_7_6_7214 : Contact.JointCertificate 132120 12 7 126000000000000000 6 7 50498000000000000 :=
+theorem owed7_12_126000_7_6_7214 : Contact.JointCertificate 132104 12 7 126000000000000000 6 7 50498000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_12_46000_7_6_7669 : Contact.JointCertificate 132120 12 7 46000000000000000 6 7 53683000000000000 :=
+theorem owed7_12_46000_7_6_7669 : Contact.JointCertificate 132104 12 7 46000000000000000 6 7 53683000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_12_46000_6_6_11870 : Contact.JointCertificate 132120 12 8 46000000000000000 6 6 71220000000000000 :=
+theorem owed8_12_46000_6_6_11870 : Contact.JointCertificate 132104 12 8 46000000000000000 6 6 71220000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_13_171800_8_5_4736 : Contact.JointCertificate 132120 13 6 171800000000000000 5 8 37888000000000000 :=
+theorem owed6_13_171800_8_5_4736 : Contact.JointCertificate 132104 13 6 171800000000000000 5 8 37888000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_13_183000_7_5_3789 : Contact.JointCertificate 132120 13 7 183000000000000000 5 7 26523000000000000 :=
+theorem owed7_13_183000_7_5_3789 : Contact.JointCertificate 132104 13 7 183000000000000000 5 7 26523000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_13_146000_7_5_4091 : Contact.JointCertificate 132120 13 7 146000000000000000 5 7 28637000000000000 :=
+theorem owed7_13_146000_7_5_4091 : Contact.JointCertificate 132104 13 7 146000000000000000 5 7 28637000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_13_78000_7_5_6218 : Contact.JointCertificate 132120 13 7 78000000000000000 5 7 43526000000000000 :=
+theorem owed7_13_78000_7_5_6218 : Contact.JointCertificate 132104 13 7 78000000000000000 5 7 43526000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_13_46000_7_5_16839 : Contact.JointCertificate 132120 13 7 46000000000000000 5 7 117873000000000000 :=
+theorem owed7_13_46000_7_5_16839 : Contact.JointCertificate 132104 13 7 46000000000000000 5 7 117873000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_13_46000_6_5_11339 : Contact.JointCertificate 132120 13 8 46000000000000000 5 6 68034000000000000 :=
+theorem owed8_13_46000_6_5_11339 : Contact.JointCertificate 132104 13 8 46000000000000000 5 6 68034000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_14_151000_8_4_3702 : Contact.JointCertificate 132120 14 6 151000000000000000 4 8 29616000000000000 :=
+theorem owed6_14_151000_8_4_3702 : Contact.JointCertificate 132104 14 6 151000000000000000 4 8 29616000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_14_160000_7_4_3876 : Contact.JointCertificate 132120 14 7 160000000000000000 4 7 27132000000000000 :=
+theorem owed7_14_160000_7_4_3876 : Contact.JointCertificate 132104 14 7 160000000000000000 4 7 27132000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_14_99000_7_4_5120 : Contact.JointCertificate 132120 14 7 99000000000000000 4 7 35840000000000000 :=
+theorem owed7_14_99000_7_4_5120 : Contact.JointCertificate 132104 14 7 99000000000000000 4 7 35840000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_14_46000_7_4_11355 : Contact.JointCertificate 132120 14 7 46000000000000000 4 7 79485000000000000 :=
+theorem owed7_14_46000_7_4_11355 : Contact.JointCertificate 132104 14 7 46000000000000000 4 7 79485000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_14_46000_6_4_13703 : Contact.JointCertificate 132120 14 8 46000000000000000 4 6 82218000000000000 :=
+theorem owed8_14_46000_6_4_13703 : Contact.JointCertificate 132104 14 8 46000000000000000 4 6 82218000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_15_10425_9_3_4160 : Contact.JointCertificate 132120 15 5 10425000000000000 3 9 37440000000000000 :=
+theorem owed5_15_10425_9_3_4160 : Contact.JointCertificate 132104 15 5 10425000000000000 3 9 37440000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_15_46000_9_3_8885 : Contact.JointCertificate 132120 15 5 46000000000000000 3 9 79965000000000000 :=
+theorem owed5_15_46000_9_3_8885 : Contact.JointCertificate 132104 15 5 46000000000000000 3 9 79965000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_15_151000_8_3_4267 : Contact.JointCertificate 132120 15 6 151000000000000000 3 8 34136000000000000 :=
+theorem owed6_15_151000_8_3_4267 : Contact.JointCertificate 132104 15 6 151000000000000000 3 8 34136000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_15_193000_7_3_3537 : Contact.JointCertificate 132120 15 7 193000000000000000 3 7 24759000000000000 :=
+theorem owed7_15_193000_7_3_3537 : Contact.JointCertificate 132104 15 7 193000000000000000 3 7 24759000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_15_160000_7_3_3805 : Contact.JointCertificate 132120 15 7 160000000000000000 3 7 26635000000000000 :=
+theorem owed7_15_160000_7_3_3805 : Contact.JointCertificate 132104 15 7 160000000000000000 3 7 26635000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_15_99000_7_3_5233 : Contact.JointCertificate 132120 15 7 99000000000000000 3 7 36631000000000000 :=
+theorem owed7_15_99000_7_3_5233 : Contact.JointCertificate 132104 15 7 99000000000000000 3 7 36631000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_15_46000_7_3_14102 : Contact.JointCertificate 132120 15 7 46000000000000000 3 7 98714000000000000 :=
+theorem owed7_15_46000_7_3_14102 : Contact.JointCertificate 132104 15 7 46000000000000000 3 7 98714000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_15_46000_6_3_6275 : Contact.JointCertificate 132120 15 8 46000000000000000 3 6 37650000000000000 :=
+theorem owed8_15_46000_6_3_6275 : Contact.JointCertificate 132104 15 8 46000000000000000 3 6 37650000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_16_46000_6_2_7370 : Contact.JointCertificate 132120 16 8 46000000000000000 2 6 44220000000000000 :=
+theorem owed8_16_46000_6_2_7370 : Contact.JointCertificate 132104 16 8 46000000000000000 2 6 44220000000000000 :=
   walked phaseG121_ok (by decide +kernel) (by decide +kernel)
 
 end Aster71.Biv
@@ -2052,92 +2052,92 @@ def phaseG109 : List Step := [
   ⟨5980,2631,5660,45,4912669,82827745194026⟩,
   ⟨5980,2631,5682,44,5117794,84610718327898⟩,
   ⟨5028,2715,4970,41,5528044,66867939393556⟩]
-theorem phaseG109_ok : walk 132120 17 14 2246040 phaseG109 = true := by decide +kernel
-theorem owed8_3_46000_6_14_13042 : Contact.JointCertificate 132120 3 8 46000000000000000 14 6 78252000000000000 :=
+theorem phaseG109_ok : walk 132104 17 14 2245768 phaseG109 = true := by decide +kernel
+theorem owed8_3_46000_6_14_13042 : Contact.JointCertificate 132104 3 8 46000000000000000 14 6 78252000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_4_46000_6_13_14278 : Contact.JointCertificate 132120 4 8 46000000000000000 13 6 85668000000000000 :=
+theorem owed8_4_46000_6_13_14278 : Contact.JointCertificate 132104 4 8 46000000000000000 13 6 85668000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_4_63500_5_13_3390 : Contact.JointCertificate 132120 4 9 63500000000000000 13 5 16950000000000000 :=
+theorem owed9_4_63500_5_13_3390 : Contact.JointCertificate 132104 4 9 63500000000000000 13 5 16950000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_5_46000_6_12_16181 : Contact.JointCertificate 132120 5 8 46000000000000000 12 6 97086000000000000 :=
+theorem owed8_5_46000_6_12_16181 : Contact.JointCertificate 132104 5 8 46000000000000000 12 6 97086000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_5_63500_5_12_3024 : Contact.JointCertificate 132120 5 9 63500000000000000 12 5 15120000000000000 :=
+theorem owed9_5_63500_5_12_3024 : Contact.JointCertificate 132104 5 9 63500000000000000 12 5 15120000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_6_46000_6_11_11072 : Contact.JointCertificate 132120 6 8 46000000000000000 11 6 66432000000000000 :=
+theorem owed8_6_46000_6_11_11072 : Contact.JointCertificate 132104 6 8 46000000000000000 11 6 66432000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_6_63500_5_11_2677 : Contact.JointCertificate 132120 6 9 63500000000000000 11 5 13385000000000000 :=
+theorem owed9_6_63500_5_11_2677 : Contact.JointCertificate 132104 6 9 63500000000000000 11 5 13385000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_7_151000_8_10_5196 : Contact.JointCertificate 132120 7 6 151000000000000000 10 8 41568000000000000 :=
+theorem owed6_7_151000_8_10_5196 : Contact.JointCertificate 132104 7 6 151000000000000000 10 8 41568000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_7_46000_6_10_12321 : Contact.JointCertificate 132120 7 8 46000000000000000 10 6 73926000000000000 :=
+theorem owed8_7_46000_6_10_12321 : Contact.JointCertificate 132104 7 8 46000000000000000 10 6 73926000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_7_63500_5_10_2350 : Contact.JointCertificate 132120 7 9 63500000000000000 10 5 11750000000000000 :=
+theorem owed9_7_63500_5_10_2350 : Contact.JointCertificate 132104 7 9 63500000000000000 10 5 11750000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_8_171800_8_9_4555 : Contact.JointCertificate 132120 8 6 171800000000000000 9 8 36440000000000000 :=
+theorem owed6_8_171800_8_9_4555 : Contact.JointCertificate 132104 8 6 171800000000000000 9 8 36440000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_8_46000_6_9_14414 : Contact.JointCertificate 132120 8 8 46000000000000000 9 6 86484000000000000 :=
+theorem owed8_8_46000_6_9_14414 : Contact.JointCertificate 132104 8 8 46000000000000000 9 6 86484000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed9_8_55000_5_9_1767 : Contact.JointCertificate 132120 8 9 55000000000000000 9 5 8835000000000000 :=
+theorem owed9_8_55000_5_9_1767 : Contact.JointCertificate 132104 8 9 55000000000000000 9 5 8835000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_9_151000_8_8_4640 : Contact.JointCertificate 132120 9 6 151000000000000000 8 8 37120000000000000 :=
+theorem owed6_9_151000_8_8_4640 : Contact.JointCertificate 132104 9 6 151000000000000000 8 8 37120000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_9_46000_7_8_7108 : Contact.JointCertificate 132120 9 7 46000000000000000 8 7 49756000000000000 :=
+theorem owed7_9_46000_7_8_7108 : Contact.JointCertificate 132104 9 7 46000000000000000 8 7 49756000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_9_46000_6_8_16026 : Contact.JointCertificate 132120 9 8 46000000000000000 8 6 96156000000000000 :=
+theorem owed8_9_46000_6_8_16026 : Contact.JointCertificate 132104 9 8 46000000000000000 8 6 96156000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_10_151000_8_7_4443 : Contact.JointCertificate 132120 10 6 151000000000000000 7 8 35544000000000000 :=
+theorem owed6_10_151000_8_7_4443 : Contact.JointCertificate 132104 10 6 151000000000000000 7 8 35544000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_151000_7_7_4710 : Contact.JointCertificate 132120 10 7 151000000000000000 7 7 32970000000000000 :=
+theorem owed7_10_151000_7_7_4710 : Contact.JointCertificate 132104 10 7 151000000000000000 7 7 32970000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_10_46000_7_7_6297 : Contact.JointCertificate 132120 10 7 46000000000000000 7 7 44079000000000000 :=
+theorem owed7_10_46000_7_7_6297 : Contact.JointCertificate 132104 10 7 46000000000000000 7 7 44079000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_10_46000_6_7_9852 : Contact.JointCertificate 132120 10 8 46000000000000000 7 6 59112000000000000 :=
+theorem owed8_10_46000_6_7_9852 : Contact.JointCertificate 132104 10 8 46000000000000000 7 6 59112000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_11_151000_8_6_4381 : Contact.JointCertificate 132120 11 6 151000000000000000 6 8 35048000000000000 :=
+theorem owed6_11_151000_8_6_4381 : Contact.JointCertificate 132104 11 6 151000000000000000 6 8 35048000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_11_151000_7_6_4642 : Contact.JointCertificate 132120 11 7 151000000000000000 6 7 32494000000000000 :=
+theorem owed7_11_151000_7_6_4642 : Contact.JointCertificate 132104 11 7 151000000000000000 6 7 32494000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_11_46000_7_6_6972 : Contact.JointCertificate 132120 11 7 46000000000000000 6 7 48804000000000000 :=
+theorem owed7_11_46000_7_6_6972 : Contact.JointCertificate 132104 11 7 46000000000000000 6 7 48804000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_11_46000_6_6_14209 : Contact.JointCertificate 132120 11 8 46000000000000000 6 6 85254000000000000 :=
+theorem owed8_11_46000_6_6_14209 : Contact.JointCertificate 132104 11 8 46000000000000000 6 6 85254000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_12_171800_8_5_3438 : Contact.JointCertificate 132120 12 6 171800000000000000 5 8 27504000000000000 :=
+theorem owed6_12_171800_8_5_3438 : Contact.JointCertificate 132104 12 6 171800000000000000 5 8 27504000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_12_171800_7_5_4375 : Contact.JointCertificate 132120 12 7 171800000000000000 5 7 30625000000000000 :=
+theorem owed7_12_171800_7_5_4375 : Contact.JointCertificate 132104 12 7 171800000000000000 5 7 30625000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_12_126000_7_5_5669 : Contact.JointCertificate 132120 12 7 126000000000000000 5 7 39683000000000000 :=
+theorem owed7_12_126000_7_5_5669 : Contact.JointCertificate 132104 12 7 126000000000000000 5 7 39683000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_12_46000_7_5_7947 : Contact.JointCertificate 132120 12 7 46000000000000000 5 7 55629000000000000 :=
+theorem owed7_12_46000_7_5_7947 : Contact.JointCertificate 132104 12 7 46000000000000000 5 7 55629000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_12_46000_6_5_14724 : Contact.JointCertificate 132120 12 8 46000000000000000 5 6 88344000000000000 :=
+theorem owed8_12_46000_6_5_14724 : Contact.JointCertificate 132104 12 8 46000000000000000 5 6 88344000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_13_171800_8_4_4328 : Contact.JointCertificate 132120 13 6 171800000000000000 4 8 34624000000000000 :=
+theorem owed6_13_171800_8_4_4328 : Contact.JointCertificate 132104 13 6 171800000000000000 4 8 34624000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_13_183000_7_4_3971 : Contact.JointCertificate 132120 13 7 183000000000000000 4 7 27797000000000000 :=
+theorem owed7_13_183000_7_4_3971 : Contact.JointCertificate 132104 13 7 183000000000000000 4 7 27797000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_13_146000_7_4_5230 : Contact.JointCertificate 132120 13 7 146000000000000000 4 7 36610000000000000 :=
+theorem owed7_13_146000_7_4_5230 : Contact.JointCertificate 132104 13 7 146000000000000000 4 7 36610000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_13_78000_7_4_7569 : Contact.JointCertificate 132120 13 7 78000000000000000 4 7 52983000000000000 :=
+theorem owed7_13_78000_7_4_7569 : Contact.JointCertificate 132104 13 7 78000000000000000 4 7 52983000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_13_46000_7_4_14574 : Contact.JointCertificate 132120 13 7 46000000000000000 4 7 102018000000000000 :=
+theorem owed7_13_46000_7_4_14574 : Contact.JointCertificate 132104 13 7 46000000000000000 4 7 102018000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_13_46000_6_4_11458 : Contact.JointCertificate 132120 13 8 46000000000000000 4 6 68748000000000000 :=
+theorem owed8_13_46000_6_4_11458 : Contact.JointCertificate 132104 13 8 46000000000000000 4 6 68748000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_14_10425_9_3_4456 : Contact.JointCertificate 132120 14 5 10425000000000000 3 9 40104000000000000 :=
+theorem owed5_14_10425_9_3_4456 : Contact.JointCertificate 132104 14 5 10425000000000000 3 9 40104000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed5_14_46000_9_3_6623 : Contact.JointCertificate 132120 14 5 46000000000000000 3 9 59607000000000000 :=
+theorem owed5_14_46000_9_3_6623 : Contact.JointCertificate 132104 14 5 46000000000000000 3 9 59607000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed6_14_151000_8_3_3602 : Contact.JointCertificate 132120 14 6 151000000000000000 3 8 28816000000000000 :=
+theorem owed6_14_151000_8_3_3602 : Contact.JointCertificate 132104 14 6 151000000000000000 3 8 28816000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_14_160000_7_3_4350 : Contact.JointCertificate 132120 14 7 160000000000000000 3 7 30450000000000000 :=
+theorem owed7_14_160000_7_3_4350 : Contact.JointCertificate 132104 14 7 160000000000000000 3 7 30450000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_14_99000_7_3_6030 : Contact.JointCertificate 132120 14 7 99000000000000000 3 7 42210000000000000 :=
+theorem owed7_14_99000_7_3_6030 : Contact.JointCertificate 132104 14 7 99000000000000000 3 7 42210000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed7_14_46000_7_3_12079 : Contact.JointCertificate 132120 14 7 46000000000000000 3 7 84553000000000000 :=
+theorem owed7_14_46000_7_3_12079 : Contact.JointCertificate 132104 14 7 46000000000000000 3 7 84553000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_14_46000_6_3_11794 : Contact.JointCertificate 132120 14 8 46000000000000000 3 6 70764000000000000 :=
+theorem owed8_14_46000_6_3_11794 : Contact.JointCertificate 132104 14 8 46000000000000000 3 6 70764000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
-theorem owed8_15_46000_6_2_7512 : Contact.JointCertificate 132120 15 8 46000000000000000 2 6 45072000000000000 :=
+theorem owed8_15_46000_6_2_7512 : Contact.JointCertificate 132104 15 8 46000000000000000 2 6 45072000000000000 :=
   walked phaseG109_ok (by decide +kernel) (by decide +kernel)
 
 def phaseG59 : List Step := [
@@ -2161,10 +2161,10 @@ def phaseG59 : List Step := [
   ⟨1094,481,997,7,4723152,96730058672⟩,
   ⟨1094,481,1007,7,4947274,99114994857⟩,
   ⟨1062,499,992,7,5171396,102557849606⟩]
-theorem phaseG59_ok : walk 132120 12 17 1585440 phaseG59 = true := by decide +kernel
-theorem owed12_4_20300_5_8_1121 : Contact.JointCertificate 132120 4 12 20300000000000000 8 5 5605000000000000 :=
+theorem phaseG59_ok : walk 132104 12 17 1585248 phaseG59 = true := by decide +kernel
+theorem owed12_4_20300_5_8_1121 : Contact.JointCertificate 132104 4 12 20300000000000000 8 5 5605000000000000 :=
   walked phaseG59_ok (by decide +kernel) (by decide +kernel)
-theorem owed12_5_20500_5_7_1121 : Contact.JointCertificate 132120 5 12 20500000000000000 7 5 5605000000000000 :=
+theorem owed12_5_20500_5_7_1121 : Contact.JointCertificate 132104 5 12 20500000000000000 7 5 5605000000000000 :=
   walked phaseG59_ok (by decide +kernel) (by decide +kernel)
 
 end Aster71.Biv
@@ -2211,8 +2211,8 @@ def jointAdditional0 : List Step := [
   ⟨1805,794,1689,13,4841286,693714226771⟩,
   ⟨1682,824,1589,12,5273827,668273752592⟩,
   ⟨1730,813,1656,12,5706368,720458765398⟩]
-theorem jointAdditional0_ok : walk 132120 17 15 2246040 jointAdditional0 = true := by decide +kernel
-theorem owed6_2_46000_9_15_2023 : Contact.JointCertificate 132120 2 6 46000000000000000 15 9 18207000000000000 :=
+theorem jointAdditional0_ok : walk 132104 17 15 2245768 jointAdditional0 = true := by decide +kernel
+theorem owed6_2_46000_9_15_2023 : Contact.JointCertificate 132104 2 6 46000000000000000 15 9 18207000000000000 :=
   walked jointAdditional0_ok (by decide +kernel) (by decide +kernel)
 
 def jointAdditional1 : List Step := [
@@ -2236,8 +2236,8 @@ def jointAdditional1 : List Step := [
   ⟨5412,2381,5113,38,5227218,59169059536837⟩,
   ⟨5412,2381,5128,37,5446376,60436180797951⟩,
   ⟨5041,2470,4895,36,5884692,58840651276156⟩]
-theorem jointAdditional1_ok : walk 132120 18 15 2378160 jointAdditional1 = true := by decide +kernel
-theorem owed6_3_46000_9_15_6000 : Contact.JointCertificate 132120 3 6 46000000000000000 15 9 54000000000000000 :=
+theorem jointAdditional1_ok : walk 132104 18 15 2377872 jointAdditional1 = true := by decide +kernel
+theorem owed6_3_46000_9_15_6000 : Contact.JointCertificate 132104 3 6 46000000000000000 15 9 54000000000000000 :=
   walked jointAdditional1_ok (by decide +kernel) (by decide +kernel)
 
 end Aster71.Biv

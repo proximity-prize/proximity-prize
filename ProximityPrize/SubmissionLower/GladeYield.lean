@@ -75,7 +75,7 @@ theorem Trace.receive (τ : Trace ρ fam D S) (hh : PrimeCase fam jets R H)
   obtain ⟨s,hs,rfl,hj,hc⟩ := hs
   have ht := fun i => (hμ i).divides
   have hb : sz < 2130706433 := by omega
-  have hd : 131071+D.natDegree ≤ 132120 := by have := τ.short;omega
+  have hd : 131071+D.natDegree ≤ 132104 := by have := τ.short;omega
   have bs : Broad s := enough s (by omega)
   specialize pay _ hv.1 hv.2
   split at pay

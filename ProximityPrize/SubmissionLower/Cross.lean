@@ -2002,16 +2002,16 @@ open K1_13_6 (GeoField)
 open scoped Polynomial BigOperators TensorProduct Pointwise
 noncomputable section
 open Koala7000.StaticDiff
-abbrev T7000 : ℕ := 178324
+abbrev T7000 : ℕ := 178315
 def Cstat (k : ℕ) : ℕ :=
   max (4 * k) (2 + (2 * k * (n7000 - T7000) + (T7000 - k) - 1) / (T7000 - k))
-theorem Cstat_upper {k : ℕ} (hk : k ≤ 136587) : Cstat k ≤ 548615 := by
+theorem Cstat_upper {k : ℕ} (hk : k ≤ 136587) : Cstat k ≤ 548792 := by
   unfold Cstat
   apply max_le
   · omega
   have hd : 0 < T7000 - k := by unfold T7000;omega
   have hh := (Nat.div_lt_iff_lt_mul hd).mpr (show 2*k*(n7000-T7000)+(T7000-k)-1 <
-      548614*(T7000-k) by unfold T7000 n7000;omega)
+      548791*(T7000-k) by unfold T7000 n7000;omega)
   omega
 structure Data71 where
   overhead : ℕ
@@ -2721,10 +2721,10 @@ theorem static_lower_count (M : Data71) {Γ : Finset K}
     {R : Poly4} (hRne : R ≠ 0) (hRcap : HasCap4 R ((d0, d0, 0, d0), 0))
     {Γ_R : Finset K} (hsub : Γ_R ⊆ Γ)
     (honR : ∀ γ ∈ Γ_R, MvPolynomial.eval (staticJetPoint M F γ) R = 0) :
-    (Γ_R.card : ℚ) ≤ 548615 * (d0 : ℚ) ^ 2 := by
+    (Γ_R.card : ℚ) ≤ 548792 * (d0 : ℚ) ^ 2 := by
   classical
   set k := b7000 + M.overhead
-  have hC_le_cp : (Cstat k : ℚ) ≤ 548615 := by exact_mod_cast Cstat_upper (by unfold k b7000;omega)
+  have hC_le_cp : (Cstat k : ℚ) ≤ 548792 := by exact_mod_cast Cstat_upper (by unfold k b7000;omega)
   suffices hgen : ∀ (D : ℕ) (P : Poly4) (Γ_P : Finset K),
       P ≠ 0 → P.totalDegree ≤ D → D < p7000 →
       IsZFree P → (∀ m ∈ P.support, m 2 = 0) →
@@ -2739,7 +2739,7 @@ theorem static_lower_count (M : Data71) {Γ : Finset K}
       (fun m hm => Nat.eq_zero_of_le_zero (hRcap m hm).2.1) hsub honR
     have htdQ : (R.totalDegree : ℚ) ≤ (d0 : ℚ) := by exact_mod_cast htd_le
     calc (Γ_R.card : ℚ) ≤ (Cstat k : ℚ) * (R.totalDegree : ℚ) ^ 2 := hres
-      _ ≤ (548615 : ℚ) * (d0 : ℚ) ^ 2 :=
+      _ ≤ (548792 : ℚ) * (d0 : ℚ) ^ 2 :=
           mul_le_mul hC_le_cp (sq_le_sq' (by linarith) htdQ) (sq_nonneg _) (by norm_num)
   intro D
   induction D using Nat.strong_induction_on with

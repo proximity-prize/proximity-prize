@@ -340,7 +340,7 @@ def GraphCut (δ₁ : ℕ) (B₀ : Box Coord) (j₀ : K → Coord → E) (l s v�
     (Pole.mover d R).check d b ι u n r.x ∉ G →
     ¬ Cap (load G T j₀ (fun _ => 1)) 2 (((1464300000+8692100*(δ₁:ℚ))/(l:ℚ)^2)*coeff (B₀.chart E) G 2) →
     ∃ D, G ≤ D ∧ Trace B₀ D (incident D T j₀) j₀ l s v₀ 37500 ∧
-      Still ((Pole.mover d R).differential d) D (646*(r.x-18808))
+      Still ((Pole.mover d R).differential d) D (646*(r.x-18809))
         ((Pole.mover d R).check d b ι u n r.x)
 
 end Aster71
@@ -552,12 +552,12 @@ theorem graph_cut {δ₁ : ℕ} (hs : Speeds B l s v) (hs' : 76 ≤ s) (hv : v=7
   rw [←hbase] at hsep hd hcheck hex
   have hd' := (graph_dimension hq he hsep).symm.trans hd
   have hh := room hs hs' hv hdata hsep he
-  have ht : 0 < r.x-18808 := by
+  have ht : 0 < r.x-18809 := by
     obtain ⟨_,hx,_⟩ := hr.bounds
     omega
-  have hcost : r.wt b.d + 1 ≤ 75298*(r.x-18808) :=
-    ((show r.wt b.d < r.surface * (r.x - 18808) from hr.charges.1)).trans_le (Nat.mul_le_mul_right _ hmax)
-  generalize hδ : (18808:ℕ) = δ at ht hcost ⊢
+  have hcost : r.wt b.d + 1 ≤ 75298*(r.x-18809) :=
+    ((show r.wt b.d < r.surface * (r.x - 18809) from hr.charges.1)).trans_le (Nat.mul_le_mul_right _ hmax)
+  generalize hδ : (18809:ℕ) = δ at ht hcost ⊢
   have hvan := hj.check hreg rfl b (y:=r.x) hδ (by omega) hn
   obtain ⟨P,hle,hprime,h₁,hheavy⟩ :=
     expensive (hrel Q hq hbase hh) hs hs' hv hh hq he hd hd' hD (hdata.check d b ι u hr hn)
@@ -1453,7 +1453,7 @@ def MotionData (g : Concrete k fam jets) : Prop :=
     w ≤ 1100000000 ∧ ∀ z ∈ fam.labels, 24 * eval (jets z) X₀ = eval (jets z) Y₀ * g.d (jets z 3)
 
 set_option maxHeartbeats 3200000 in
-theorem fast_launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120) (g : Concrete k fam (fieldJet E ρ fam)) :
+theorem fast_launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132104) (g : Concrete k fam (fieldJet E ρ fam)) :
     ∃ F, Launch ρ fam F E ∧ ((F.totalDegree ≤ 222 ∧ Raw.index F ≤ 96) ∨ MotionData (ρ:=ρ) g) := by
   obtain ⟨A,Q,h⟩ := exists_equation ρ fam fit
   by_cases hQ : Q = 0
@@ -1470,14 +1470,14 @@ theorem fast_launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120) (g :
   obtain ⟨F,hF⟩ := launch (E:=E) ρ fam fit
   have hQ' : toE Q ≠ 0 := (map_ne_zero_iff _ (MvPolynomial.map_injective _
     (IsFractionRing.injective (Polynomial k) E))).mpr hQ
-  exact ⟨F,hF,Or.inr ⟨toE A,toE Q,165*178324-132120,h.bounds,hQ',
+  exact ⟨F,hF,Or.inr ⟨toE A,toE Q,165*178315-132104,h.bounds,hQ',
     polyBox_map (altitude_iff.mp h.gh.le),by decide,h.law g.properties.deriv⟩⟩
 
 
 def MoreData (g : Concrete k fam jets) : Prop :=
   ∃ V, Pole.Extra g.d jets fam.labels V
 
-theorem complete_launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120)
+theorem complete_launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132104)
     (g : Concrete k fam (fieldJet E ρ fam)) :
     ∃ F, Launch ρ fam F E ∧
       ((F.totalDegree ≤ 137 ∧ Raw.index F ≤ 61) ∨ (MoreData (ρ:=ρ) g ∧
@@ -1795,7 +1795,7 @@ variable {p q : ℕ}
 
 open JointSeed.Fourth
 
-theorem basin_motion (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120)
+theorem basin_motion (ρ : K →+* k) (fam : Family) (fit : Fits fam 132104)
     (g : Concrete k fam (fieldJet E ρ fam)) :
     ∃ (X₀ Y₀ : MvPolynomial Coord E) (w : ℕ), WideBounds X₀ Y₀ ∧ Y₀ ≠ 0 ∧ PolyBox k w Y₀ ∧
       w ≤ 1100000000 ∧ ∀ z ∈ fam.labels, 24 * eval (fieldJet E ρ fam z) X₀ = eval (fieldJet E ρ fam z) Y₀ * g.d (fieldJet E ρ fam z 3) := by
@@ -1806,7 +1806,7 @@ theorem basin_motion (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120)
     have hn : A ≠ 0 := h.live.resolve_right (by simp)
     have hA' : toE A ≠ 0 := (map_ne_zero_iff _ (MvPolynomial.map_injective _
       (IsFractionRing.injective (Polynomial k) E))).mpr hn
-    refine ⟨toE A,toE A,165*178324,⟨hb.first,hb.next,hb.first,hb.next⟩,hA',
+    refine ⟨toE A,toE A,165*178315,⟨hb.first,hb.next,hb.first,hb.next⟩,hA',
       polyBox_map (altitude_iff.mp h.fh.le),by decide,?_⟩
     intro z hz
     have hh := h.law g.properties.deriv z hz
@@ -1815,11 +1815,11 @@ theorem basin_motion (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120)
     rw [(mul_eq_zero.mp hh).resolve_left h₂,mul_zero,zero_mul]
   have hQ' : toE Q ≠ 0 := (map_ne_zero_iff _ (MvPolynomial.map_injective _
     (IsFractionRing.injective (Polynomial k) E))).mpr hQ
-  exact ⟨toE A,toE Q,165*178324-132120,
+  exact ⟨toE A,toE Q,165*178315-132104,
     ⟨hb.first,hb.next,hb.lead.mono (by decide),hb.endCap.mono (by decide)⟩,hQ',
     polyBox_map (altitude_iff.mp h.gh.le),by decide,h.law g.properties.deriv⟩
 
-theorem basin_extra (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120)
+theorem basin_extra (ρ : K →+* k) (fam : Family) (fit : Fits fam 132104)
     (g : Concrete k fam (fieldJet E ρ fam)) :
     ∃ V, Pole.Extra g.d (fieldJet E ρ fam) fam.labels V 64 := by
   obtain ⟨V,hV⟩ := JointSeed.Quintic.exists_equation ρ fam fit

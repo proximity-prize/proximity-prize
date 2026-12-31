@@ -1987,7 +1987,7 @@ variable {μ : ι → ℕ}
 
 /-- For the sloped rows the lower bound also uses the top coefficient. -/
 def quota (b _s M : ℕ) : ℕ :=
-  if M≤7 then (M-1)*178324+2*131071
+  if M≤7 then (M-1)*178315+2*131071
   else if M=8 ∧ b≤10 then 1441783
   else 0
 

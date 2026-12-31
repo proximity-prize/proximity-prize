@@ -76,9 +76,7 @@ def venue (i : Bin) : Concert :=
   if i.lo = 7537 then cell53 else
   if i.lo = 7549 then cell54 else
   if i.lo = 7645 then cell55 else
-  if i.lo = 7800 then cell56 else
-  if i.lo = 8100 then cell57 else
-  cell58
+  cell56
 
 structure Ready (i : Bin) : Prop where
   good : Certified (venue i)
@@ -152,8 +150,6 @@ theorem all_ready : ∀ i ∈ bp0 :: peakLane, Ready i := by
     prepend_ready (i := bp54) ⟨seal54,rfl,rfl,rfl⟩ <|
     prepend_ready (i := bp55) ⟨seal55,rfl,rfl,rfl⟩ <|
     prepend_ready (i := bp56) ⟨seal56,rfl,rfl,rfl⟩ <|
-    prepend_ready (i := bp57) ⟨seal57,rfl,rfl,rfl⟩ <|
-    prepend_ready (i := bp58) ⟨seal58,rfl,rfl,rfl⟩ <|
     fun j hj => by simp at hj
 
 theorem quotes {i : Bin} (hi : i ∈ bp0::peakLane) {e : Entry} {z : ℚ}

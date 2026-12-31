@@ -856,12 +856,12 @@ variable {D : Polynomial k} {S : Banner.Axis k}
 theorem entryGuard : limits broad (fun b u =>
     decide (Below b u (275+b) (120+u) (openingPrice b u))) = true := by decide +kernel
 
-theorem entryPoint (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120)
+theorem entryPoint (ρ : K →+* k) (fam : Family) (fit : Fits fam 132104)
     (hc : fam.labels.card = 250220000000000000) (τ : Swell.Trace ρ fam D S)
-    (close : ∀ {f : Family} {R H : Form k}, Source ρ f R E → Fits f 132120 →
+    (close : ∀ {f : Family} {R H : Form k}, Source ρ f R E → Fits f 132104 →
       Swell.Trace ρ f D S → PrimeCase f (fieldJet E ρ f) R H →
       edgePeak H.totalDegree (Raw.index H) → False) :
-    ∃ f : Family, ∃ R : Form k, Source ρ f R E ∧ Fits f 132120 ∧ Swell.Trace ρ f D S ∧
+    ∃ f : Family, ∃ R : Form k, Source ρ f R E ∧ Fits f 132104 ∧ Swell.Trace ρ f D S ∧
       ∃ H, Opening f (fieldJet E ρ f) R H ∧
         (Raw.index H ≤ 12 ∧ H.totalDegree ≤ broad.limit (Raw.index H)) := by
   obtain ⟨g⟩ := realized (E:=E) Biv.sources ρ fam (fun {_} hz => (fit _ hz).trans (by decide))
@@ -877,7 +877,7 @@ theorem entryPoint (ρ : K →+* k) (fam : Family) (fit : Fits fam 132120)
   obtain ⟨T,hsub,ht,ct⟩ := exists_subsuperset_card_eq hi lim (by omega)
   let f : Family := ⟨fam.r,fam.g,T,by omega,fun z hz => fam.mass z (ht hz),
     fun {_} hz => fam.degree (ht hz),fun _ hx _ hy he => fam.inj (ht hx) (ht hy) he⟩
-  have fit' : Fits f 132120 := fun _ hz => (fit _ (ht hz)).trans (by decide)
+  have fit' : Fits f 132104 := fun _ hz => (fit _ (ht hz)).trans (by decide)
   have trace : Swell.Trace ρ f D S := ⟨τ.positive,τ.short,fun _ hz => τ.fits _ (ht hz),
     τ.sites,τ.clean,fun _ hz => τ.residue _ (ht hz)⟩
   have hf : Seed f (fieldJet E ρ f) F :=

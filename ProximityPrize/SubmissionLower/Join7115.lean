@@ -52,7 +52,7 @@ theorem restrict {n : ℕ} (h : Chord r g t B V F a w)
 theorem exclude_large {n l u : ℕ} (proof : ExcludeAt n l u)
     (hn : 132973481616967378 ≤ n)
     (h : Chord r g t B V F a w) (ht : n ≤ t.card)
-    (mass : ∀ z ∈ t, 178324 ≤ (marks r (g z)).card)
+    (mass : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
     (lo : a + l ≤ B.natDegree) (hi : B.natDegree ≤ a + u) : False := by
   obtain ⟨s, hs, eq, small⟩ := restrict h hn ht
   exact proof small eq (fun z hz => mass z (hs hz)) lo hi
@@ -63,14 +63,14 @@ end
 namespace ProximityPrize.Benchmark
 open Koala73.Slices.Orbit.Hemlock7101
 
-theorem join7115 (scalar : CJ0.ScalarList 178324 24719999999999999)
-    (lower : GoalPacket7101.ExcludeAt 250220000000000000 1 1049)
-    (upper : GoalPacket7101.ExcludeAt 250220000000000000 1049 5516) :
-    ProtocolClaim 7115 102 319 := by
+theorem join7115 (scalar : CJ0.ScalarList 178315 9999999999999999)
+    (lower : GoalPacket7101.ExcludeAt 250220000000000000 1 1032)
+    (upper : GoalPacket7101.ExcludeAt 264940000000000000 1033 5516) :
+    ProtocolClaim 7116 417 1304 := by
   apply reduction scalar
   intro r g t B V F a w h ht hm lo hi
   have hb := pole_bound h (by omega) hm hi
-  by_cases cut : B.natDegree ≤ a + 1049
-  · exact GoalPacket7101.exclude_large lower (by decide) h ht hm (by omega) cut
+  by_cases cut : B.natDegree ≤ a + 1032
+  · exact GoalPacket7101.exclude_large lower (by decide) h (by omega) hm (by omega) cut
   exact GoalPacket7101.exclude_large upper (by decide) h ht hm (by omega) (by omega)
 end ProximityPrize.Benchmark

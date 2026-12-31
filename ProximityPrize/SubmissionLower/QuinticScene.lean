@@ -15,8 +15,7 @@ set_option Elab.async false
 section UnitQuinticScene
 namespace Iris71.Geo.Radial.Quintic.Catalog
 theorem schedule : Schedule :=
-  ⟨⟨col0_0,col1_0,col2_0,col3_0⟩,
-   ⟨col0_1,col1_1,col2_1,col3_1⟩,
+  ⟨⟨col0_1,col1_1,col2_1,col3_1⟩,
    ⟨col0_2,col1_2,col2_2,col3_2⟩,
    ⟨col0_3,col1_3,col2_3,col3_3⟩,
    ⟨col0_4,col1_4,col2_4,col3_4⟩⟩
@@ -35,10 +34,10 @@ variable {g : Decoders} {s : K} {U₀ : Finset K} {h : ℕ}
 variable {r : I → K} {B₀ V : Polynomial K} {f : Decoders} {a : ℕ}
 
 /-- Price every light quintic in one chord, with the same motion index and price schedule. -/
-theorem quintic_prices (hl : 1049 ≤ h) (hu : h ≤ 5516)
-    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
+theorem quintic_prices (hl : 1033 ≤ h) (hu : h ≤ 5516)
+    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178315 ≤ (marks r (g z)).card)
     (he : a+h = B₀.natDegree) :
-    ∃ m ≤ h, Price5 g s U₀ h m ∧
+    ∃ m ≤ h, ((1166 ≤ h ∨ m < 827) → Price5 g s U₀ h m) ∧
       ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C :=
   schedule.chord (by omega) hu ch agree he
 end Iris71.Geo.Radial.Quintic
@@ -926,10 +925,10 @@ variable {a h τ C : ℕ} {w : K} {U : Submodule L Source2}
 variable {A₀ B₀ : ℕ}
 open Atlas71.Crop Atlas71.Crop.Diag Koala7000.Plucker
 def principal (S D w P A B h : ℕ) : ℤ :=
-  36 * balance h S 178324 (131071+h) D w w (w/2) 0 0 A B +
-    ((A:ℤ)+1)*(B+1)*rebate S D w P (131071+h-2*h) (S*178324) 0
+  36 * balance h S 178315 (131071+h) D w w (w/2) 0 0 A B +
+    ((A:ℤ)+1)*(B+1)*rebate S D w P (131071+h-2*h) (S*178315) 0
 theorem obtain_uniform (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
-    (agree : ∀ z ∈ t, 178324 ≤ (marks r (g z)).card)
+    (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
     (he : a+h = B.natDegree) (hlift : HasMixedLift g w t h τ C)
     {S D W P : ℕ} (fit : Fits S D W P h) (hsplitC : 2*h ≤ C) :
     ∃ U, Donor D W (altitude S D W h) A₀ B₀ g w t h τ C C (principal S D W P A₀ B₀ h) U := by
@@ -942,7 +941,7 @@ theorem obtain_uniform (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
   refine ⟨impose Crt word S D W 0 0,low.trans hsplitC,le_rfl,hcap,hi,?_,?_⟩
   · have hk := fit.stop
     have hp : h < K1.p := by change h < 2130706433; omega
-    exact Diag.physical_rank_up (by omega : 0 < h) hp Dpole Crt word S 178324 (131071+h)
+    exact Diag.physical_rank_up (by omega : 0 < h) hp Dpole Crt word S 178315 (131071+h)
       D W 0 0 A₀ B₀ P fit.width fit.diameter fit.size fit.start fit.stop
   intro i ih P hP z hz u v m hm
   have hdeg : (liftPoly (g z)).natDegree ≤ 131071+h := by
@@ -1008,7 +1007,7 @@ def Conditions (p : Panel) : Prop :=
   p.x.D = 88021 ∧ p.x.W = 28892 ∧
   970 ≤ p.lo ∧ p.lo < p.top ∧ p.top ≤ 5516 ∧
   2*p.J ≤ p.x.W ∧ p.x.W+2*p.J ≤ p.x.D ∧ 2*p.x.S+8*p.J ≤ p.x.W+2*p.x.D ∧
-  p.x.D*(131071+p.lo-2*p.lo) ≤ p.x.S*178324+p.x.W ∧
+  p.x.D*(131071+p.lo-2*p.lo) ≤ p.x.S*178315+p.x.W ∧
   altitude p.x.S p.x.D p.x.W p.top ≤ 7*K1.p ∧
   1000 ≤ p.slope ∧ 1000*(47284+p.lo-2*p.simple) ≤ p.slope*p.cost p.lo ∧
   p.simple ≤ p.lo ∧ 3*p.save ≤ p.lo ∧ 0 ≤ p.profit p.lo ∧ 0 ≤ p.profit p.top
@@ -1154,15 +1153,15 @@ namespace Atlas71.Physical.Mixed.Numeric
 open Koala73.Geometry Koala6971.Order2 Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open K1_14 Atlas71.Lift Iris71.Geo.Radial.Quintic
 
-def panel0 : Panel := ⟨x88021_64486,4817,1091,1124,908,0,11912438,15959⟩
+def panel0 : Panel := ⟨x88021_64486,4817,1135,1165,827,0,11912438,15959⟩
 theorem valid0 : panel0.Ready := ⟨valid88021_64486,by decide +kernel⟩
-def panel1 : Panel := ⟨x88021_64486,4817,1049,1124,820,43,12176043,16374⟩
+def panel1 : Panel := ⟨x88021_64486,4817,1033,1165,737,69,12176043,16374⟩
 theorem valid1 : panel1.Ready := ⟨valid88021_64486,by decide +kernel⟩
-def panel2 : Panel := ⟨x88021_64486,4817,1049,1124,0,74,12559854,17484⟩
+def panel2 : Panel := ⟨x88021_64486,4817,1033,1165,0,99,12559854,17484⟩
 theorem valid2 : panel2.Ready := ⟨valid88021_64486,by decide +kernel⟩
-def panel3 : Panel := ⟨x88021_64487,4786,1125,1589,0,0,12087628,16095⟩
+def panel3 : Panel := ⟨x88021_64487,4786,1166,1643,0,0,12087628,16095⟩
 theorem valid3 : panel3.Ready := ⟨valid88021_64487,by decide +kernel⟩
-def panel4 : Panel := ⟨x88021_64504,4309,1590,5516,0,0,13747660,11070⟩
+def panel4 : Panel := ⟨x88021_64504,4309,1644,5516,0,0,13747660,11070⟩
 theorem valid4 : panel4.Ready := ⟨valid88021_64504,by decide +kernel⟩
 
 variable {r : I → K} {g f : Decoders} {t : Finset K} {w : K} {B V : Polynomial K}
@@ -1173,11 +1172,11 @@ def Panel.matches (p : Panel) (h m : ℕ) : Prop :=
 
 def bill (h m : ℕ) := 47284+h-2*m
 
-def panel (h m : ℕ) := if h ≤ 1124 then
-  if 908 ≤ m then panel0 else if 820 ≤ m then panel1 else panel2
-  else if h ≤ 1589 then panel3 else panel4
+def panel (h m : ℕ) := if h ≤ 1165 then
+  if 827 ≤ m then panel0 else if 737 ≤ m then panel1 else panel2
+  else if h ≤ 1643 then panel3 else panel4
 
-theorem selection (hl : 1049 ≤ h) (hu : h ≤ 5516) (hm : m ≤ h) (hc : (1125 ≤ h ∨ m < 908)) :
+theorem selection (hl : 1033 ≤ h) (hu : h ≤ 5516) (hm : m ≤ h) (hc : (1166 ≤ h ∨ m < 827)) :
     (panel h m).Ready ∧ (panel h m).matches h m := by
   unfold panel
   split_ifs
@@ -1188,7 +1187,7 @@ theorem selection (hl : 1049 ≤ h) (hu : h ≤ 5516) (hm : m ≤ h) (hc : (1125
   · exact ⟨valid4,by simp [Panel.matches,panel4];omega⟩
 
 theorem Panel.obtain_layer (ok : p.Ready) (hh : p.matches h m) (hm : m ≤ h)
-    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178324 ≤ (marks r (g z)).card)
+    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
     (he : a+h = B.natDegree)
     (lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g w t h τ C) :
     ∃ U, p.Works g w t h (bill h m) U := by
@@ -1204,14 +1203,14 @@ theorem Panel.obtain_layer (ok : p.Ready) (hh : p.matches h m) (hm : m ≤ h)
 def CommonLift (g : Decoders) (w : K) (t : Finset K) (h m : ℕ) : Prop :=
   ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C
 
-theorem supply72 (hl : 1125 ≤ h) (hu : h ≤ 5516)
-    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178324 ≤ (marks r (g z)).card)
+theorem supply72 (hl : 1166 ≤ h) (hu : h ≤ 5516)
+    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
     (he : a+h = B.natDegree) :
-    ∃ m ≤ h, (Catalog.Price5 g w t h m ∧ (1125 ≤ h ∨ m < 908) ∧ CommonLift g w t h m) ∧ (panel h m).Ready ∧ (panel h m).matches h m ∧
+    ∃ m ≤ h, (Catalog.Price5 g w t h m ∧ (1166 ≤ h ∨ m < 827) ∧ CommonLift g w t h m) ∧ (panel h m).Ready ∧ (panel h m).matches h m ∧
       ∃ U, (panel h m).Works g w t h (bill h m) U := by
   obtain ⟨m,hm,pr,lf⟩ := quintic_prices (by omega) hu ch agree he
   obtain ⟨ok,hh⟩ := selection (by omega) hu hm (.inl hl)
-  exact ⟨m,hm,⟨pr,.inl hl,lf⟩,ok,hh,Panel.obtain_layer ok hh hm ch agree he lf⟩
+  exact ⟨m,hm,⟨pr (.inl hl),.inl hl,lf⟩,ok,hh,Panel.obtain_layer ok hh hm ch agree he lf⟩
 end Atlas71.Physical.Mixed.Numeric
 end
 end
@@ -1474,7 +1473,7 @@ theorem select1 (r : View panel1 h m) (u : panel1.Works g w t h (bill h m) U) :
     Picked g w t h panel1 6292167 1 := by
   have hx := r.read u
   obtain ⟨i,j,hl,hb⟩ := bounds1 (r.meter u) (G:=(panel1.cost h*panel1.slope))
-    (by change 3*(h-43)*16374 ≤ 1000*(52*(h-43));omega)
+    (by change 3*(h-69)*16374 ≤ 1000*(52*(h-69));omega)
     hx.weights hx.left hx.right
   exact ⟨_,_,i,j,⟨hx,hl,hb⟩,
     Settlement.audit.safe Settlement.audited1 hl.row hl.chosen hl.adjacent,fun _ hz => r.sample hz⟩
@@ -1483,7 +1482,7 @@ theorem select2 (r : View panel2 h m) (u : panel2.Works g w t h (bill h m) U) :
     Picked g w t h panel2 6413170 2 := by
   have hx := r.read u
   obtain ⟨i,j,hl,hb⟩ := bounds2 (r.meter u) (G:=(panel2.cost h*panel2.slope))
-    (by change 3*(h-74)*17484 ≤ 1000*(53*(h-74));omega)
+    (by change 3*(h-99)*17484 ≤ 1000*(53*(h-99));omega)
     hx.weights hx.left hx.right
   exact ⟨_,_,i,j,⟨hx,hl,hb⟩,
     Settlement.audit.safe Settlement.audited2 hl.row hl.chosen hl.adjacent,fun _ hz => r.sample hz⟩
@@ -1509,21 +1508,21 @@ theorem select4 (r : View panel4 h m) (u : panel4.Works g w t h (bill h m) U) :
 end View
 open View
 def Five (g : Decoders) (w : K) (t : Finset K) (h m : ℕ) :=
-  if h ≤ 1124 then
-    if 908 ≤ m then Picked g w t h panel0 6199157 0 else
-    if 820 ≤ m then Picked g w t h panel1 6292167 1 else
+  if h ≤ 1165 then
+    if 827 ≤ m then Picked g w t h panel0 6199157 0 else
+    if 737 ≤ m then Picked g w t h panel1 6292167 1 else
     Picked g w t h panel2 6413170 2
-  else if h ≤ 1589 then Picked g w t h panel3 6199157 3 else
+  else if h ≤ 1643 then Picked g w t h panel3 6199157 3 else
     Picked g w t h panel4 6199157 4
 
 open Iris71.Geo.Radial.Quintic
 variable {r : Koala73.Protocol.I → K1.K} {f : Decoders} {B V : Polynomial K1.K} {a : ℕ}
 
 /-- One lift determines both the divisor prices and the pressure window. -/
-theorem passage (hl : 1125 ≤ h) (hu : h ≤ 5516)
-    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178324 ≤ (marks r (g z)).card)
+theorem passage (hl : 1166 ≤ h) (hu : h ≤ 5516)
+    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
     (he : a+h = B.natDegree) :
-    ∃ m ≤ h, (Catalog.Price5 g w t h m ∧ (1125 ≤ h ∨ m < 908) ∧ CommonLift g w t h m) ∧ Five g w t h m := by
+    ∃ m ≤ h, (Catalog.Price5 g w t h m ∧ (1166 ≤ h ∨ m < 827) ∧ CommonLift g w t h m) ∧ Five g w t h m := by
   obtain ⟨m,hm,pr,ok,hh,U,u⟩ := supply72 hl hu ch agree he
   refine ⟨m,hm,pr,?_⟩
   have v : View (panel h m) h m := ⟨ok,hh,Donor.hi u⟩
@@ -1551,9 +1550,9 @@ open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Auction
 open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open scoped Classical
 
-def band (h m : ℕ) := if h ≤ 1124 then
-    if 908 ≤ m then 0 else if 820 ≤ m then 1 else 2
-  else if h ≤ 1589 then 3 else 4
+def band (h m : ℕ) := if h ≤ 1165 then
+    if 827 ≤ m then 0 else if 737 ≤ m then 1 else 2
+  else if h ≤ 1643 then 3 else 4
 
 def advance (k : ℕ) := if k = 1 then 6292167 else if k = 2 then 6413170 else 6199157
 
@@ -1571,12 +1570,12 @@ theorem open_five (d : Five g w t h m) :
 structure Scene (g : Decoders) (w : K) (t : Finset K) (h m : ℕ)
     (N : Net Ω (Fin 5)) (rows : Layers (Dual.val (panel h m).mass)) (i j : Bin) : Prop where
   data : ∃ (r : I → K) (B V : Polynomial K) (f : Decoders) (a : ℕ),
-    Chord r g t B V f a w ∧ (∀ z ∈ t, 178324 ≤ (marks r (g z)).card) ∧ a+h=B.natDegree
-  count : 250220000000000000 = t.card
-  low : 1049 ≤ h
+    Chord r g t B V f a w ∧ (∀ z ∈ t, 178315 ≤ (marks r (g z)).card) ∧ a+h=B.natDegree
+  count : 264940000000000000 = t.card
+  low : 1033 ≤ h
   high : h ≤ 5516
   simple : m ≤ h
-  five : Catalog.Price5 g w t h m ∧ (1125 ≤ h ∨ m < 908) ∧ CommonLift g w t h m
+  five : Catalog.Price5 g w t h m ∧ (1166 ≤ h ∨ m < 827) ∧ CommonLift g w t h m
   sel : Selection N ((panel h m).cost h*(panel h m).slope) ((panel h m).cost h*1000)
     ((panel h m).slope/1000) rows (advance (band h m)) (Settlement.lane (band h m)) i j
   hits : ∀ z ∈ t, N.top (RingHom.ker (MvPolynomial.aeval (R:=Ω) (point g w z))) = 0
@@ -1587,11 +1586,11 @@ def Collected : Prop :=
       ((panel h m).slope/1000) i j t.card)
 
 theorem exclude72 (hcol : Collected) (c : Chord r g t B V f a w)
-    (hn : 250220000000000000 = t.card)
-    (agree : ∀ z ∈ t, 178324 ≤ (marks r (g z)).card)
-    (lo : a + 1125 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5516) : False := by
+    (hn : 264940000000000000 = t.card)
+    (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (lo : a + 1166 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5516) : False := by
   let h := B.natDegree-a
-  have hl : 1125 ≤ h := by unfold h;omega
+  have hl : 1166 ≤ h := by unfold h;omega
   have hu : h ≤ 5516 := by unfold h;omega
   have he : a+h=B.natDegree := by unfold h;omega
   obtain ⟨m,hm,pr,hd⟩ := passage hl hu c agree he
@@ -2027,7 +2026,7 @@ open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open scoped Classical
 variable {g : Decoders} {w : K} {t : Finset K} {h m : ℕ}
 variable {N : Net Ω (Fin 5)} {rows : Layers (Dual.val (panel h m).mass)} {i j : Bin}
-theorem audit_panel (h m : ℕ) (hl : 1049 ≤ h) :
+theorem audit_panel (h m : ℕ) (hl : 1033 ≤ h) :
     Settlement.audit (panel h m).mass (panel h m).slope
       (Settlement.price (band h m)) (Settlement.lane (band h m)) = true := by
   unfold band panel
@@ -2274,7 +2273,7 @@ def wide (d : Frame) := d.bill - d.trim +
   max d.trim (max (Frame.four 6-2435/1000*d.pay) (Frame.four 7-2499/1000*d.pay))
 
 def adjust (k M E : ℕ) (i j : Bin) :=
-  budget ((fees k i).thin (group k i) i.hi) + wide (mkFrame M E i j) < 25022/100
+  budget ((fees k i).thin (group k i) i.hi) + wide (mkFrame M E i j) < 26494/100
 instance (k M E : ℕ) (i j : Bin) : Decidable (adjust k M E i j) := by unfold adjust;infer_instance
 
 def testWindow (k M E : ℕ) := (lane k).all fun i => (lane k).all fun j =>
@@ -2325,7 +2324,7 @@ structure Statement (N : Net Ω (Fin 5)) (C M slope k : ℕ) (E : ℚ) (i j : Bi
 theorem Statement.bound {slope card : ℕ} (a : Statement N C M slope k E i j card) (hk : k ≤ 4)
     (s : Selection N G C E L f (Settlement.lane k) i j)
     (hf : (Settlement.mkFrame M slope i j).safe (Settlement.price k i)) :
-    (ok : testWindow k M slope = true) → card < 250220000000000000 := by
+    (ok : testWindow k M slope = true) → card < 264940000000000000 := by
   intro ok
   have hq := (max_lt_iff.mp (a.children.both s)).1
   have hv := verified k hk i s.located.row
@@ -2365,7 +2364,7 @@ open scoped Classical
 variable {g f : Decoders} {w : K} {t : Finset K} {r : I → K}
 variable {B V : Polynomial K} {a h m : ℕ}
 
-theorem adjusted (h m : ℕ) (hl : 1049 ≤ h) :
+theorem adjusted (h m : ℕ) (hl : 1033 ≤ h) :
     testWindow (band h m) (panel h m).mass (panel h m).slope = true := by
   unfold band panel
   split_ifs
@@ -2380,11 +2379,11 @@ def Accounted72 : Prop :=
       ((panel h m).slope/1000) i j t.card)
 
 theorem exclude_accounted (hcol : Accounted72) (c : Chord r g t B V f a w)
-    (hn : 250220000000000000 = t.card)
-    (agree : ∀ z ∈ t, 178324 ≤ (marks r (g z)).card)
-    (lo : a + 1125 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5516) : False := by
+    (hn : 264940000000000000 = t.card)
+    (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (lo : a + 1166 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5516) : False := by
   let h := B.natDegree-a
-  have hl : 1125 ≤ h := by unfold h;omega
+  have hl : 1166 ≤ h := by unfold h;omega
   have hu : h ≤ 5516 := by unfold h;omega
   have he : a+h=B.natDegree := by unfold h;omega
   obtain ⟨m,hm,pr,hd⟩ := passage hl hu c agree he
@@ -2439,7 +2438,7 @@ theorem weighted {k M e : ℕ} {i j : Bin} {card : ℕ} {x : ℚ}
     (loss : (card:ℚ)/scale ≤ (∑ a ∈ I, (r a).N) + x + (mkFrame M e i j).bill ∨
       ((card:ℚ)/scale ≤ (∑ a ∈ I, (r a).N) + x + wide (mkFrame M e i j)) ∧
       (∀ b ∈ (fees k i).lots, b.Trim (group k i) I r)) :
-    card < 250220000000000000 := by
+    card < 264940000000000000 := by
   have hv := verified k hk i hi
   simp only [Scheme.valid,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true] at hv
   have hu (y : ℕ) := combined (y:=y) hc (spare_value hk hi) hx hq

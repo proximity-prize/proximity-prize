@@ -759,7 +759,7 @@ theorem Motion.Small.check {W : Coord → ℕ} (h : M.Small W s) (d : Derivation
 
 theorem JetData.check (h : JetData f ι u d j T i n)
     (hm : ∀ z ∈ T, M.Regular d (j z)) (h₀ : M.value = 0)
-    (basis : f.Basis) {y δ : ℕ} (hδ : 18808=δ) (hy : δ ≤ y) (hn : 2*y ≤ n) :
+    (basis : f.Basis) {y δ : ℕ} (hδ : 18809=δ) (hy : δ ≤ y) (hn : 2*y ≤ n) :
     ∀ z ∈ T, M.check d basis ι u n y ∈ thick (j z) (y-δ) := by
   intro z hz
   have hc : ∀ a ∈ T, j a M.value = (translate ι u (f.g a)).coeff 0 :=
@@ -778,8 +778,8 @@ theorem Heavy.singular (h : Heavy B P T j s v l c r.surface)
   have hfee : Tariff B s v (M.check d basis ι u n r.x) (r.wt basis.d) :=
     ⟨hs.check _ _ _ _ h' hn,hv.check _ _ _ _ h' hn⟩
   have ht := hr.charges.1
-  have hw : 18808 < r.x := by omega
-  generalize hδ : (18808:ℕ) = δ at hw ht
+  have hw : 18809 < r.x := by omega
+  generalize hδ : (18809:ℕ) = δ at hw ht
   exact h.contains hfee (t:=r.x-δ) (by omega)
     (ht.le.trans_eq (mul_comm _ _)) (hJ.check hm h₀ basis hδ hw.le hn)
 
@@ -794,8 +794,8 @@ theorem Heavy.singular_graph (h : Heavy B P T j s v l c r.graph)
   have hfee : Tariff B s v (M.check d basis ι u n r.x) (r.wt basis.d) :=
     ⟨hs.check _ _ _ _ h' hn,hv.check _ _ _ _ h' hn⟩
   have ht := hr.charges.2.1
-  have hw : 18808 < r.x := by omega
-  generalize hδ : (18808:ℕ) = δ at hw ht
+  have hw : 18809 < r.x := by omega
+  generalize hδ : (18809:ℕ) = δ at hw ht
   exact h.still hfee (t:=r.x-δ) (by omega)
     (by rw [mul_comm _ r.graph];omega)
     (hJ.check hm h₀ basis hδ hw.le hn)

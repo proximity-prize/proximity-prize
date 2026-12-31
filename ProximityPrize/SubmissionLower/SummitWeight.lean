@@ -21,21 +21,21 @@ variable {g : Decoders} {w : K}
 variable {a b u v r c : ℚ}
 variable {μ : ℚ}
 open Koala7014.IsolatedJet22J (Kcost172 lamMode172 n7014)
-def jetRateBound (h : ℕ) := if h ≤ 1124 then 9849 else if h ≤ 1200 then 9864 else 9882
+def jetRateBound (h : ℕ) := if h ≤ 1165 then 9861 else if h ≤ 1200 then 9876 else 9894
 def weight72_b (h : ℕ) : ℚ := ((jetRateBound h)+h)/((129/1000)*p7000:ℚ)
 theorem weight_nn72_b (h : ℕ) : 0 ≤ weight72_b h := by unfold weight72_b; positivity
 theorem lam_d72_b (lo : 970 ≤ h) (hi : h ≤ 5516) (d : ℕ) :
-    lamMode172 178324 (131071+h) (d,0,0,0) ≤ max 18720360 (((jetRateBound h)+h)*d) := by
-  have hh : lamMode172 178324 (131071+h) (d,0,0,0) = (9766+h)*d+140839 := by
-    simp [lamMode172, show 131071+h-121305=9766+h by omega]
+    lamMode172 178315 (131071+h) (d,0,0,0) ≤ max 18720360 (((jetRateBound h)+h)*d) := by
+  have hh : lamMode172 178315 (131071+h) (d,0,0,0) = (9778+h)*d+140851 := by
+    simp [lamMode172, show 131071+h-121293=9778+h by omega]
   unfold jetRateBound
   split
-  · rw [hh, show 9849+h=9766+h+83 by omega, add_mul (9766+h) 83 d]
-    have hu := Nat.mul_le_mul_right d (show 9766+h ≤ 10890 by omega)
+  · rw [hh, show 9861+h=9778+h+83 by omega, add_mul (9778+h) 83 d]
+    have hu := Nat.mul_le_mul_right d (show 9778+h ≤ 10943 by omega)
     omega
   split
-  · rw [hh, show 9864+h=9766+h+98 by omega, add_mul (9766+h) 98 d]
-    have hu := Nat.mul_le_mul_right d (show 9766+h ≤ 10966 by omega)
+  · rw [hh, show 9876+h=9778+h+98 by omega, add_mul (9778+h) 98 d]
+    have hu := Nat.mul_le_mul_right d (show 9778+h ≤ 10978 by omega)
     omega
   · simpa using Koala7014.IsolatedJet22J.lam_upper72 (s:=(d,0,0,0)) (Nat.zero_le d) lo hi
 theorem weight_eps72_b (hl : weight72_b h*d < 1) :
@@ -48,17 +48,17 @@ theorem weight_eps72_b (hl : weight72_b h*d < 1) :
     linarith
   exact_mod_cast hr
 theorem eps72_b (lo : 970 ≤ h) (hi : h ≤ 5516) (hl : weight72_b h*d < 1) :
-    1000 * lamMode172 178324 (131071+h) (d,0,0,0) < 129 * p7000 := by
+    1000 * lamMode172 178315 (131071+h) (d,0,0,0) < 129 * p7000 := by
   have ha := lam_d72_b lo hi d
   have hb := weight_eps72_b hl
   unfold p7000 at *
   omega
 theorem below_p72_b (hl : weight72_b h*d < 1) : d < p7000 := by
   have hx := weight_eps72_b hl
-  have ha : 9849 ≤ jetRateBound h := by unfold jetRateBound; split_ifs <;> decide
+  have ha : 9861 ≤ jetRateBound h := by unfold jetRateBound; split_ifs <;> decide
   nlinarith
 theorem val_price72_b (lo : 970 ≤ h) (hi : h ≤ 5516) (hl : weight72_b h*d < 1) :
-    (Kcost172 178324 (131071+h) (d,0,0,0):ℚ) ≤ 10000*cost (weight72_b h*d) := by
+    (Kcost172 178315 (131071+h) (d,0,0,0):ℚ) ≤ 10000*cost (weight72_b h*d) := by
   have hx := eps72_b lo hi hl
   have hm := cost_lower (mul_nonneg (weight_nn72_b h) (Nat.cast_nonneg d)) hl
   have hr := lam_d72_b lo hi d
@@ -100,15 +100,15 @@ variable {μ : ℚ}
 open Quartz71.Curve (Model Family72 selectedJet72 value)
 open Koala7014.IsolatedJet22J (Kcost172 lamMode172)
 theorem num_bound72_b (lo : 970 ≤ h) (hi : h ≤ 5516) (hl : weight72_b h*d < 1)
-    (h₀ : 10000 * Δ.card ≤ 10000*d + 10000*e + Kcost172 178324 (131071+h) (d,0,0,0)*d*e) :
+    (h₀ : 10000 * Δ.card ≤ 10000*d + 10000*e + Kcost172 178315 (131071+h) (d,0,0,0)*d*e) :
     (Δ.card:ℚ) ≤ cost (weight72_b h*d)*(e*(d:ℚ)) + (e+(d:ℚ)) := by
   have hn : 10000 * (Δ.card:ℚ) ≤ 10000*d + 10000*e +
-      (Kcost172 178324 (131071+h) (d,0,0,0):ℚ)*d*e := by exact_mod_cast h₀
+      (Kcost172 178315 (131071+h) (d,0,0,0):ℚ)*d*e := by exact_mod_cast h₀
   have hd := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (val_price72_b lo hi hl)
     (Nat.cast_nonneg d)) (Nat.cast_nonneg e)
   linarith only [hd,hn]
 theorem simple_bound72_b {r : I → K} {B V : Polynomial K} {G₀ : Decoders} {a : ℕ}
-    (q : Chord r g Γ B V G₀ a w) (hits : ∀ z ∈ Γ, 178324 ≤ (marks r (g z)).card)
+    (q : Chord r g Γ B V G₀ a w) (hits : ∀ z ∈ Γ, 178315 ≤ (marks r (g z)).card)
     (heq : a+h=B.natDegree) (lo : 970 ≤ h) (hi : h ≤ 5516)
     (hs : Δ ⊆ Γ) (hf : f ≠ 0) (hl : weight72_b h*depth f < 1)
     (hv : ∀ z ∈ Δ, aeval (pair g w z) f = 0) :
@@ -130,13 +130,13 @@ theorem simple_bound72_b {r : I → K} {B V : Polynomial K} {G₀ : Decoders} {a
     funext i
     fin_cases i <;> rfl
   refine num_bound72_b (d:=degreeOf 1 f) (e:=degreeOf 0 f) lo hi hl ?_
-  have hp : 1000 * lamMode172 178324 (131071 + M.overhead.toNat) (degreeOf 1 f,0,0,0) < 129*p7000 := by
+  have hp : 1000 * lamMode172 178315 (131071 + M.overhead.toNat) (degreeOf 1 f,0,0,0) < 129*p7000 := by
     simpa only [M,Int.toNat_natCast] using eps72_b (d:=degreeOf 1 f) lo hi hl
   have ht := Quartz71.Curve.value_plane72 M G (by simp [M]) (by simp [M]; omega) hs hn h₁ h₂ hd ha
     he (Nat.le_succ _) (below_p72_b hl) hp le_rfl (fun z hz => hf _ (by rw [hy];exact hv z hz))
   simpa only [M,Int.toNat_natCast] using ht
 theorem samples72_b {r : I → K} {B V : Polynomial K} {G₀ : Decoders} {a : ℕ}
-    (q : Chord r g Γ B V G₀ a w) (hits : ∀ z ∈ Γ, 178324 ≤ (marks r (g z)).card)
+    (q : Chord r g Γ B V G₀ a w) (hits : ∀ z ∈ Γ, 178315 ≤ (marks r (g z)).card)
     (heq : a+h=B.natDegree) (lo : 970 ≤ h) (hi : h ≤ 5516)
     (hs : Δ ⊆ Γ) : PointPrice (pair g w) Δ (weight72_b h) := by
   intro f hf hl

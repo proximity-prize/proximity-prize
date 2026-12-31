@@ -11,14 +11,14 @@ namespace Aster71.Contact.JointSeed.Quintic
 open Finset
 open scoped Classical
 section
-private theorem data4_0r0 : subtotal 4 (capacity 4) 0 = 515593578024 := by decide +kernel
-private theorem data4_0r1 : subtotal 4 (capacity 4) 1 = 461802980712 := by decide +kernel
-private theorem data4_0r2 : subtotal 4 (capacity 4) 2 = 410312796096 := by decide +kernel
-private theorem data4_0r3 : subtotal 4 (capacity 4) 3 = 361200233688 ∧ subtotal 4 (capacity 4) 4 = 314542503000 ∧ subtotal 4 (capacity 4) 5 = 270416813544 := by decide +kernel
-private theorem data4_0r6 : subtotal 4 (capacity 4) 6 = 228900374832 ∧ subtotal 4 (capacity 4) 7 = 190916464440 ∧ subtotal 4 (capacity 4) 8 = 155711241984 ∧ subtotal 4 (capacity 4) 9 = 124223135328 := by decide +kernel
-private theorem data4_0r10 : subtotal 4 (capacity 4) 10 = 95683550160 ∧ subtotal 4 (capacity 4) 11 = 71046502920 ∧ subtotal 4 (capacity 4) 12 = 49530446784 ∧ subtotal 4 (capacity 4) 13 = 32108554008 ∧ subtotal 4 (capacity 4) 14 = 0 := by decide +kernel
+private theorem data4_0r0 : subtotal 4 (capacity 4) 0 = 515620270636 := by decide +kernel
+private theorem data4_0r1 : subtotal 4 (capacity 4) 1 = 461826842344 := by decide +kernel
+private theorem data4_0r2 : subtotal 4 (capacity 4) 2 = 410333936152 := by decide +kernel
+private theorem data4_0r3 : subtotal 4 (capacity 4) 3 = 361218770208 ∧ subtotal 4 (capacity 4) 4 = 314558562660 ∧ subtotal 4 (capacity 4) 5 = 270430531656 := by decide +kernel
+private theorem data4_0r6 : subtotal 4 (capacity 4) 6 = 228911895344 ∧ subtotal 4 (capacity 4) 7 = 190925982650 ∧ subtotal 4 (capacity 4) 8 = 155718918578 ∧ subtotal 4 (capacity 4) 9 = 124229181792 := by decide +kernel
+private theorem data4_0r10 : subtotal 4 (capacity 4) 10 = 95688143870 ∧ subtotal 4 (capacity 4) 11 = 71049866310 ∧ subtotal 4 (capacity 4) 12 = 49532758184 ∧ subtotal 4 (capacity 4) 13 = 32110030632 ∧ subtotal 4 (capacity 4) 14 = 0 := by decide +kernel
 private theorem data4_0r15 : subtotal 4 (capacity 4) 15 = 0 ∧ subtotal 4 (capacity 4) 16 = 0 := by decide +kernel
-private def data4_0 (d : ℕ) := ([515593578024,461802980712,410312796096,361200233688,314542503000,270416813544,228900374832,190916464440,155711241984,124223135328,95683550160,71046502920,49530446784,32108554008,0,0,0] : List ℕ)[d]?.getD 0
+private def data4_0 (d : ℕ) := ([515620270636,461826842344,410333936152,361218770208,314558562660,270430531656,228911895344,190925982650,155718918578,124229181792,95688143870,71049866310,49532758184,32110030632,0,0,0] : List ℕ)[d]?.getD 0
 private theorem test4_0 (d : ℕ) (hd : d<wt 4/3+1) : subtotal 4 (capacity 4) d = data4_0 d := by
   change d < 17 at hd
   interval_cases d
@@ -39,7 +39,7 @@ private theorem test4_0 (d : ℕ) (hd : d<wt 4/3+1) : subtotal 4 (capacity 4) d 
   · exact data4_0r10.2.2.2.2
   · exact data4_0r15.1
   · exact data4_0r15.2
-private theorem calc4_0 : size 4 = 3281989175520 := by
+private theorem calc4_0 : size 4 = 3282155691016 := by
   rw [← col_rows 4]
   refine Eq.trans (table 4 (capacity 4) data4_0 test4_0) ?_
   decide +kernel
@@ -331,7 +331,7 @@ private theorem calc4_9 : bill 4 83 = 8247664 := by
   rw [← fee_rows 4 83]
   refine Eq.trans (table 4 (demand 4 83) data4_9 test4_9) ?_
   decide +kernel
-theorem layer4 : size 4 = 3281989175520 ∧ total 4 = 12468057 := by
+theorem layer4 : size 4 = 3282155691016 ∧ total 4 = 12468057 := by
   refine ⟨calc4_0,?_⟩
   simp only [total,sum_range_succ,sum_range_zero,Nat.reduceMul,Nat.reduceSub,calc4_1,calc4_2,calc4_3,calc4_4,calc4_5,calc4_6,calc4_7,calc4_8,calc4_9]
   <;> decide +kernel

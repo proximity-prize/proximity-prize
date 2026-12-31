@@ -3,8 +3,6 @@ import ProximityPrize.SubmissionLower.SummitSupport7114
 import ProximityPrize.SubmissionLower.SummitSorted7114
 set_option Elab.async false
 set_option linter.all false
-set_option Elab.async false
-set_option linter.all false
 section
 set_option autoImplicit false
 set_option maxRecDepth 36000
@@ -16,13 +14,13 @@ open Iris71.Dual
 variable {p : Tariff} {w : Span} {e : Entry} {k l u cap top q : ℕ} {m : Program} {x : Part} {v y : ℕ}
 
 def supplement (a : Price) (k l u upper : ℕ) : Price :=
-  let fee := if k=9 then 417619641 else 251*unit
+  let fee := if k=9 then 417619641 else 265*unit
   let sz := max (portion unit fee) (portion a.q (upper*500000))
   let b := max a.direct (u+times (l/2) sz)
   {a with direct := b, h := if k=9 then 0 else b, fee := fee}
 
 theorem supplement_ok (f : Curve p w e k l u cap top q) (c : Component p w e)
-    (ht : top = if k=9 then 417619641 else 251*unit) :
+    (ht : top = if k=9 then 417619641 else 265*unit) :
     (supplement (p.direct w k l u cap top q) k l u p.hi).Covers e := by
   let a := p.direct w k l u cap top q
   let sz := max (portion unit top) (portion q (p.hi*500000))
@@ -67,17 +65,51 @@ theorem curve_cover (hk : 9 ≤ k) (h : Evaluated m.sheet x k v y e)
 def Uses (k : ℕ) := k=10 ∨ 12 ≤ k
 instance (k : ℕ) : Decidable (Uses k) := by unfold Uses;infer_instance
 
+def ordinaryGrade (k : ℕ) (e : Entry) : Entry :=
+  {e with family := if k = 10 then .front else e.family}
+
+theorem ordinaryGrade.other (h : k ≠ 10) : ordinaryGrade k e = e := by
+  simp [ordinaryGrade,h]
+
+private theorem cover_front {a₀ : Price} (a : a₀.Covers e) (hh : e.h = e.H) :
+    (Program.ordinaryPrice 10 a₀).Covers (ordinaryGrade 10 e) := by
+  simp only [Program.ordinaryPrice,if_pos rfl]
+  refine ⟨a.nonneg,a.late,a.child,?_,a.left.trans_eq hh,a.direct,a.reverse,?_,
+    a.height.trans_eq hh,a.fee,?_,a.second⟩
+  · change value 0 * e.N ≤ 0
+    simp [value,rat]
+  · change value 0 ≤ 0
+    exact val_zero.le
+  change value 0 * e.N ≤ _
+  rw [show value 0 = 0 by norm_num [value,rat],zero_mul]
+  exact val_nn _
+
+theorem ordinary_cover (hk : 9 ≤ k) (h : Evaluated m.sheet x k v y e)
+    (c : Component m.sheet.law (m.sheet.window x) e) :
+    (Program.ordinaryPrice k (m.price x k v y)).Covers (ordinaryGrade k e) := by
+  have a := curve_cover (m:=m) hk h c
+  by_cases he : k = 10
+  · subst k
+    simp only [Evaluated,if_neg (show ¬10 ≤ 3 by decide),if_neg (show ¬10 < 9 by decide)] at h
+    have hh : e.h = e.H := (h.front (by decide)).1
+    exact cover_front a hh
+  rw [ordinaryGrade.other he,Program.ordinaryPrice,if_neg he]
+  exact a
+
 theorem curve_bid (hk : 9 ≤ k) (h : Evaluated m.sheet x k v y e)
     (c : Component m.sheet.law (m.sheet.window x) e) :
-    Applies (m.bid x k v y) e (if Uses k then e.G else 0) := by
+    Applies (m.bid x k v y) (ordinaryGrade k e) (if Uses k then e.G else 0) := by
   have a := (curve_cover (m:=m) hk h c).applies c.pay
+  have aa := (ordinary_cover (m:=m) hk h c).applies c.pay
   simp only [Program.bid,if_neg (show ¬(3 < k ∧ k < 9) by omega),Uses]
   split
   · next hu =>
       have hb : value (m.price x k v y).g * e.N ≤ e.g := (curve_cover (m:=m) hk h c).base
       simp only [Evaluated,if_neg (show ¬k ≤ 3 by omega),if_neg (show ¬k < 9 by omega)] at h
-      exact apply_extended a (hb.trans_eq (h.jet (by omega)).1) h.g
-  exact apply_extended a (by simp [value,rat]) (by simp [value,rat])
+      exact apply_extended aa (hb.trans_eq (h.jet (by omega)).1) h.g
+  next hu =>
+    rw [ordinaryGrade.other (show k ≠ 10 by omega)]
+    exact apply_extended a (by simp [value,rat]) (by simp [value,rat])
 
 theorem axis_bid (hk : 3 < k) (hu : k < 9) (h : Evaluated m.sheet x k v y e)
     (c : Component m.sheet.law (m.sheet.window x) e) :
@@ -172,8 +204,6 @@ theorem layouts : ∀ i ∈ bp0 :: peakLane, Layout (venue i) := by
     add_layout (i:=bp54) ⟨rfl,rfl,rfl,by decide +kernel⟩ <|
     add_layout (i:=bp55) ⟨rfl,rfl,rfl,by decide +kernel⟩ <|
     add_layout (i:=bp56) ⟨rfl,rfl,rfl,by decide +kernel⟩ <|
-    add_layout (i:=bp57) ⟨rfl,rfl,rfl,by decide +kernel⟩ <|
-    add_layout (i:=bp58) ⟨rfl,rfl,rfl,by decide +kernel⟩ <|
     fun _ h => by simp at h
 
 theorem minorPeak {s : Script} {Q : ℕ → Prop} (hs : s ∈ c.scripts) (hd : s.kind ≤ 3)
@@ -212,22 +242,25 @@ theorem small (h : Observed c.panel e) (a : c.panel.well = true)
   | back hf he => exact minor h (k:=2) a (by decide) (by decide) ⟨by simp,fun _ => he,by simp⟩
   | proper hf he => exact minor h (k:=3) a (by decide) (by decide) ⟨by simp,by simp,fun _ _ => ⟨hf,he⟩⟩
 
-
 theorem curve {s : Script} {P : ℕ → Prop} (hs : s ∈ c.scripts) (hk : 9 ≤ s.kind)
-    (f : Assessment c.core.sheet s e P) : Classified c e (if Uses s.kind then e.G else 0) := by
-  refine Or.inr ⟨s,hs,P,⟨f.split,f.cap,?_,?_⟩,f.start⟩
+    (f : Assessment c.core.sheet s e P) : Classified c (ordinaryGrade s.kind e) (if Uses s.kind then e.G else 0) := by
+  have old {x : Part} (hx : x.Holds c.core.sheet s.kind P (ordinaryGrade s.kind e)) :
+      x.Holds c.core.sheet s.kind P e :=
+    ⟨hx.order,hx.stop,hx.before,hx.after,hx.path,hx.near,hx.far⟩
+  refine Or.inr ⟨s,hs,P,⟨f.split,fun x hx => f.cap x (old hx),?_,?_⟩,
+    ⟨f.start.order,f.start.stop,f.start.before,f.start.after,f.start.path,f.start.near,f.start.far⟩⟩
   · intro x hx
-    simp [Program.vacant,f.route.occupied hx,not_lt.mpr hk]
-  exact fun x v y hx hl => curve_bid (m:=c.core) hk (f.rate x v y hx hl) (f.component x hx)
+    simp [Program.vacant,f.route.occupied (old hx),not_lt.mpr hk]
+  exact fun x v y hx hl => curve_bid (m:=c.core) hk (f.rate x v y (old hx) hl) (f.component x (old hx))
 
 theorem profile (h : Observed c.panel e) (a : c.panel.well = true)
-    (u : Profile c.panel.sheet.law e k) : Classified c e (if Uses k then e.G else 0) := by
+    (u : Profile c.panel.sheet.law e k) : Classified c (ordinaryGrade k e) (if Uses k then e.G else 0) := by
   have hk := u.first
   have hl := u.last
   have hmem : k ∈ kinds := by simp [kinds];omega
   obtain ⟨s,hs,rfl⟩ := QuotePanel.script a hmem
   obtain ⟨h₀,ht,_⟩ := QuotePanel.setup a
-  refine curve (P:=fun _ => True) hs hk ⟨?_,?_,?_,?_,?_,?_⟩
+  refine curve (e:=e) (P:=fun _ => True) hs hk ⟨?_,?_,?_,?_,?_,?_⟩
   · have hc := (h.rows _ le_rfl (h.stop.trans (congrArg val ht).ge)).2.2.2.2.2.1
     have hh : e.G ≤ val (2*(c.panel.sheet.row c.panel.sheet.n).C) := by
       rw [val_scale];norm_num;linarith only [hc,h.low]
@@ -239,7 +272,6 @@ theorem profile (h : Observed c.panel e) (a : c.panel.well = true)
   · exact fun _ v => h.component v
   exact fun _ _ _ hw he => h.direct a u hw he
 
-
 structure Alerts (c : Concert) (e : Entry) (x : ℕ) : Prop where
   third : (flagsPeak x).testBit 1 = true → ∀ j ≤ c.core.sheet.n,
     e.t ≤ val (c.core.sheet.tick j) → e.J ≤ val (c.core.sheet.row j).H
@@ -247,7 +279,7 @@ structure Alerts (c : Concert) (e : Entry) (x : ℕ) : Prop where
     e.t ≤ val (c.core.sheet.tick j) → e.H ≤ val (c.core.sheet.row j).H
   pair : (flagsPeak x).testBit 3 = true → c.core.screened = true → val 900001 < e.t
 
-def Along (x i : ℕ) := Path boundsPeak x i ∧ i < 9920
+def Along (x i : ℕ) := Path boundsPeak x i ∧ i < 9928
 
 theorem Along.next {i : ℕ} (h : Along x i) (hl : (boundsPeak i).l ≠ 0) :
     Along x (boundsPeak i).l ∨ Along x (boundsPeak i).r := by

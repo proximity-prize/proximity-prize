@@ -3,14 +3,11 @@ import ProximityPrize.SubmissionLower.SummitCeiling7114
 import ProximityPrize.SubmissionLower.Sailing14
 set_option Elab.async false
 set_option linter.all false
-set_option Elab.async false
-set_option linter.all false
 section
 set_option autoImplicit false
 set_option maxRecDepth 36000
 set_option maxHeartbeats 36000000
 set_option backward.isDefEq.respectTransparency false
-noncomputable section
 noncomputable section
 namespace Iris71.Certificate.Corridor.Section
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -77,12 +74,12 @@ def Concert.panel (c : Concert) : QuotePanel := ⟨c.core.sheet,c.stop,c.scripts
 
 structure TermsChecked (b : QuotePanel) : Prop where
   ok : b.well = true
-  lines : Lines.Ready b.sheet.law (15386/1000)
-  frame : Sheets.GoodFrame b.sheet.law.phase (15386/1000)
+  lines : Lines.Ready b.sheet.law (15058/1000)
+  frame : Sheets.GoodFrame b.sheet.law.phase (15058/1000)
   upper : b.sheet.law.hi ≤ 8420
-  initial : 10973 ≤ b.sheet.law.phase.L₀
-  side : 88024*10973+122840*28896 ≤ 88024*b.sheet.law.phase.L
-  base : 2*(131071+1124) ≤ b.sheet.law.phase.L₂
+  initial : 11015 ≤ b.sheet.law.phase.L₀
+  side : 88024*11015+122880*28896 ≤ 88024*b.sheet.law.phase.L
+  base : 2*(131071+1165) ≤ b.sheet.law.phase.L₂
 
 private theorem add_panel {i : Bin} {l : List Bin}
     (h : TermsChecked (venue i).panel) (t : ∀ j ∈ l, TermsChecked (venue j).panel) :
@@ -151,25 +148,23 @@ theorem all_terms : ∀ i ∈ bp0 :: peakLane, TermsChecked (venue i).panel := b
     add_panel (i:=bp54) (by constructor <;> decide +kernel) <|
     add_panel (i:=bp55) (by constructor <;> decide +kernel) <|
     add_panel (i:=bp56) (by constructor <;> decide +kernel) <|
-    add_panel (i:=bp57) (by constructor <;> decide +kernel) <|
-    add_panel (i:=bp58) (by constructor <;> decide +kernel) <|
     fun _ h => by simp at h
 
-variable {N : Net Ω (Fin 5)} {G C h : ℕ} {L : Layers (value 11673472)}
+variable {N : Net Ω (Fin 5)} {G C h : ℕ} {L : Layers (value 11372577)}
 variable {g : Decoders} {w : K} {t : Finset K} {i j : Bin}
 
-theorem service (pk : Packet72 g w t h) (lo : 1049 ≤ h) (hi : h ≤ 1124)
-    (s : Selection N G C (15386/1000) L 6199157 (bp0::peakLane) i j) :
-    Service g w t N C i j (15386/1000) (venue i).panel := by
+theorem service (pk : Packet72 g w t h) (lo : 1033 ≤ h) (hi : h ≤ 1165)
+    (s : Selection N G C (15058/1000) L 5135242 (bp0::peakLane) i j) :
+    Service g w t N C i j (15058/1000) (venue i).panel := by
   let p := (venue i).panel
   have u : TermsChecked p := all_terms i s.located.row
   have hh : p.sheet.law.hi = i.hi := (all_ready i s.located.row).high
-  have hj : (max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))) ≤ 10958 := by omega
+  have hj : (max (9846+h) (max (9850+h-(1165-h)) (9901+h-(1694-h)))) ≤ 11015 := by omega
   have tune : Tuning72 p.sheet.law.phase h := by
     have := u.base
     refine ⟨lo,by omega,?_,?_,by omega⟩
-    · exact hj.trans ((by decide : 10958 ≤ 10973).trans u.initial)
-    exact le_trans ((Nat.add_le_add_right (Nat.mul_le_mul_left 88024 hj) (122880*28896)).trans (by decide : 88024*10958+122880*28896 ≤ 88024*10973+122840*28896)) u.side
+    · exact hj.trans u.initial
+    exact le_trans (Nat.add_le_add_right (Nat.mul_le_mul_left 88024 hj) (122880*28896)) u.side
   refine ⟨Lines.pricedList pk lo (by omega) s hh u.lines,?_⟩
   intro c J hj hd Γ hg hon e r hr he
   unfold Children.samples Children.loss
@@ -177,7 +172,6 @@ theorem service (pk : Packet72 g w t h) (lo : 1049 ≤ h) (hi : h ≤ 1124)
   exact Sheets.surfacePayPeak s c hj hd (hh.symm.trans_le u.upper) (by decide) hr he pk tune
     (Sheets.frame u.frame) hg hon
 end Iris71.Certificate.Corridor.Auction.Peak
-end
 end
 section
 set_option autoImplicit false
@@ -187,9 +181,14 @@ set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace Iris71.Certificate.Corridor.Auction.Peak
 open Iris71.Geo Iris71.Census Iris71.Link Iris71.Dual
-theorem balancePeak : 2*max (122880+((10988:ℕ):ℚ)) (((10988:ℕ):ℚ)/θ) ≤ ((267816:ℕ):ℚ) := by norm_num [θ]
-theorem weightPeak : ((51340:ℕ):ℚ) ≤ ((267816:ℕ):ℚ)*Plane.a θ := by norm_num [Plane.a,θ]
-def Specs (i : Bin) := Numbers72 (venue i).core.sheet.law ∧ Ends72 (venue i).panel
+theorem balancePeak : 2*max (122880+((11015:ℕ):ℚ)) (((11015:ℕ):ℚ)/θ) ≤ ((267790:ℕ):ℚ) := by norm_num [θ]
+theorem weightPeak : ((51358:ℕ):ℚ) ≤ ((267790:ℕ):ℚ)*Plane.a θ := by norm_num [Plane.a,θ]
+
+def EndsPeak72 (b : QuotePanel) : Prop :=
+  b.stop ≤ b.sheet.tick b.sheet.n ∧ (b.sheet.row b.sheet.n).G ≤ 425*unit ∧ (b.sheet.row b.sheet.n).H ≤ 640*unit
+instance (b : QuotePanel) : Decidable (EndsPeak72 b) := by unfold EndsPeak72; infer_instance
+
+def Specs (i : Bin) := Numbers72 (venue i).core.sheet.law ∧ EndsPeak72 (venue i).panel
 private theorem add_specs {i : Bin} {l : List Bin}
     (h : Specs i) (t : ∀ j ∈ l, Specs j) : ∀ j ∈ i::l, Specs j := by
   intro j hj
@@ -256,17 +255,15 @@ theorem specs : ∀ i ∈ bp0 :: peakLane, Specs i := by
     add_specs (i:=bp54) ⟨⟨balancePeak,rfl,rfl,by decide +kernel,by decide +kernel,rfl,rfl,rfl,by decide +kernel,weightPeak⟩,by decide +kernel⟩ <|
     add_specs (i:=bp55) ⟨⟨balancePeak,rfl,rfl,by decide +kernel,by decide +kernel,rfl,rfl,rfl,by decide +kernel,weightPeak⟩,by decide +kernel⟩ <|
     add_specs (i:=bp56) ⟨⟨balancePeak,rfl,rfl,by decide +kernel,by decide +kernel,rfl,rfl,rfl,by decide +kernel,weightPeak⟩,by decide +kernel⟩ <|
-    add_specs (i:=bp57) ⟨⟨balancePeak,rfl,rfl,by decide +kernel,by decide +kernel,rfl,rfl,rfl,by decide +kernel,weightPeak⟩,by decide +kernel⟩ <|
-    add_specs (i:=bp58) ⟨⟨balancePeak,rfl,rfl,by decide +kernel,by decide +kernel,rfl,rfl,rfl,by decide +kernel,weightPeak⟩,by decide +kernel⟩ <|
     fun _ h => by simp at h
 
 theorem TermsChecked.tuning {p : QuotePanel} {h : ℕ} (u : TermsChecked p)
-    (lo : 1049 ≤ h) (hi : h ≤ 1124) : Tuning72 p.sheet.law.phase h := by
-  have hj : (max (9834+h) (max (9838+h-(1130-h)) (9889+h-(1640-h)))) ≤ 10958 := by omega
+    (lo : 1033 ≤ h) (hi : h ≤ 1165) : Tuning72 p.sheet.law.phase h := by
+  have hj : (max (9846+h) (max (9850+h-(1165-h)) (9901+h-(1694-h)))) ≤ 11015 := by omega
   have := u.base
   refine ⟨lo,by omega,?_,?_,by omega⟩
-  · exact hj.trans ((by decide : 10958 ≤ 10973).trans u.initial)
-  exact le_trans ((Nat.add_le_add_right (Nat.mul_le_mul_left 88024 hj) (122880*28896)).trans (by decide : 88024*10958+122880*28896 ≤ 88024*10973+122840*28896)) u.side
+  · exact hj.trans u.initial
+  exact le_trans (Nat.add_le_add_right (Nat.mul_le_mul_left 88024 hj) (122880*28896)) u.side
 end Iris71.Certificate.Corridor.Auction.Peak
 end
 
@@ -448,7 +445,7 @@ theorem Regular.allowancePeak (q : Regular N C i j g w t Δ cut)
   rw [max_eq_right ((lt_max_iff.mp hy).resolve_left (lt_irrefl _)).le]
   rw [div_mul_cancel₀ _ Settlement.Frame.scale_pos.ne',sub_add_cancel]
 
-theorem Regular.livePeak (lowH : 1049 ≤ h) (q : Regular N C i j g w t Δ cut)
+theorem Regular.livePeak (lowH : 1033 ≤ h) (q : Regular N C i j g w t Δ cut)
     (s : Selection N G C E L f (bp0::peakLane) i j) (d : PeakLimits M D)
     (ha : Tuned.Agreement g w t h) (hs : Span72 h) (he : 11 ≤ E)
     (hp : P ∈ sponsors N C i Δ cut) (hn : P ≠ ⊥)

@@ -101,7 +101,7 @@ theorem readySpecial (sp : Special b u) : Ready b u := by
     · exact ready7x17
 
 theorem closeSpecial (τ : Trace ρ fam D S)
-    (src : Source ρ fam R E) (fit : Contact.Fits fam 132120)
+    (src : Source ρ fam R E) (fit : Contact.Fits fam 132104)
     (hh : PrimeCase fam jets R H) (sp : Special sz wt) : False := by
   have g : Inlet ρ fam R E := ⟨src.seed,fit,src.table⟩
   have bounds : 2≤sz ∧ sz≤17 ∧ 6≤wt ∧ wt≤7 := by unfold Special at sp;omega
@@ -145,6 +145,6 @@ end
 end
 
 namespace ProximityPrize.Benchmark
-theorem lower15full : GoalPacket7101.ExcludeAt 250220000000000000 1 1049 :=
+theorem lower15full : GoalPacket7101.ExcludeAt 250220000000000000 1 1032 :=
   AsterFinal14.low Aster71.Swell.noInner
 end ProximityPrize.Benchmark

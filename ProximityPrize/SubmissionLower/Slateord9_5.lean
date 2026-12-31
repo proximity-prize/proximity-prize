@@ -31,13 +31,13 @@ def twinLeft (d L b u a w m e A U M r₁ p q δ : ℕ) :=
   let n := limitAt d L m e
   262144*δ+p*columns (a-b) (w-u) (w-u) d (n-L)
     +p*(d*degBox a w)+q*(d*degBox A U)
-    < p*(n*sizeBox a w)+q*((M*178324-r₁*L)*sizeBox A U)
+    < p*(n*sizeBox a w)+q*((M*178315-r₁*L)*sizeBox A U)
 
 theorem twinLeft.sound (hx : twinLeft d L b u a w m e A U M r₁ p q δ) :
     TwinGain d L b u a w m e A U M r₁ p q δ := by
   have hx' := hx.trans_le (Nat.add_le_add
     (Nat.mul_le_mul_left p (linear_lower a w d (limitAt d L m e)))
-    (Nat.mul_le_mul_left q (linear_lower A U d (M*178324-r₁*L))))
+    (Nat.mul_le_mul_left q (linear_lower A U d (M*178315-r₁*L))))
   rw [mul_add,mul_add q] at hx'
   unfold TwinGain
   dsimp only
@@ -45,7 +45,7 @@ theorem twinLeft.sound (hx : twinLeft d L b u a w m e A U M r₁ p q δ) :
 
 theorem twinInterpolation (h₁ : twinLeft d i b u a w m e A U M r₁ p q δ)
     (h₂ : twinLeft d l b u a w m e A U M r₁ p q δ) (h₃ : Biv.allowed d l m e)
-    (hf : r₁*l≤M*178324) (hi : i≤j) (hl : j≤l) :
+    (hf : r₁*l≤M*178315) (hi : i≤j) (hl : j≤l) :
     TwinGain d j b u a w m e A U M r₁ p q δ := by
   obtain ⟨r,s,hr,hg⟩ := weights hi hl
   have ha := h₃.mono (hi.trans hl)
@@ -66,7 +66,7 @@ def twinEnd (d L b u a w m e A U M r₁ p q δ : ℕ) :=
   decide (0<d ∧ w≤a ∧ w-u≤a-b ∧ U≤A ∧ d*(w-u)≤n-L ∧
     262144*δ+p*columnsFast (a-b) (w-u) d (n-L)
       +p*(d*degFast a w)+q*(d*degFast A U)
-      < p*(n*massFast a w)+q*((M*178324-r₁*L)*massFast A U))
+      < p*(n*massFast a w)+q*((M*178315-r₁*L)*massFast A U))
 
 theorem twinEnd.sound (h₀ : twinEnd d L b u a w m e A U M r₁ p q δ=true) :
     twinLeft d L b u a w m e A U M r₁ p q δ := by
@@ -105,7 +105,7 @@ structure TwinStep where
   bill : ℕ
 
 def TwinStep.test (b u n A U i : ℕ) (x : TwinStep) :=
-  let d := 132120
+  let d := 132104
   let a := x.degree
   let w := x.width
   let m := x.depth
@@ -116,7 +116,7 @@ def TwinStep.test (b u n A U i : ℕ) (x : TwinStep) :=
   let p := x.first
   let q := x.second
   let δ := x.bill
-  decide (e*(j+178324-d)+j ≤ m*178324 ∧ 0<r₁ ∧ r₁*j≤M*178324 ∧ M≤204 ∧
+  decide (e*(j+178315-d)+j ≤ m*178315 ∧ 0<r₁ ∧ r₁*j≤M*178315 ∧ M≤204 ∧
     Tests.Below b u (a+b) (w+u) n) &&
     twinEnd d i b u a w m e A U M r₁ p q δ &&
     twinEnd d j b u a w m e A U M r₁ p q δ && twinMeterTest b u a w m e A U M r₁ p q δ
@@ -129,11 +129,11 @@ theorem TwinStep.sound {x : TwinStep} (h : x.test b u n A U i=true)
     twinInterpolation (twinEnd.sound h₁) (twinEnd.sound h₂) ⟨by decide,he⟩ hf hi hl,hb,hm⟩
 
 def twinSchedule (b u n A U : ℕ) : ℕ → List TwinStep → Bool
-  | i,[] => decide ((b+u)*178324 < i)
+  | i,[] => decide ((b+u)*178315 < i)
   | i,x::xs => x.test b u n A U i && twinSchedule b u n A U (x.high+1) xs
 
 theorem twinSchedule.sound {xs : List TwinStep} (h : twinSchedule b u n A U i xs=true)
-    (hi : i≤L) (hl : L≤(b+u)*178324) : TwinUsable L b u n A U := by
+    (hi : i≤L) (hl : L≤(b+u)*178315) : TwinUsable L b u n A U := by
   induction xs generalizing i with
   | nil =>
     rw [twinSchedule,decide_eq_true_eq] at h
@@ -146,7 +146,7 @@ theorem twinSchedule.sound {xs : List TwinStep} (h : twinSchedule b u n A U i xs
 
 def twinTest (b u n A U : ℕ) (xs : List TwinStep) :=
   decide ((A+b≤275 ∧ U+u≤120) ∧ Tests.Below b u (275+b) (120+u) n) &&
-    twinSchedule b u n A U (132120*b) xs
+    twinSchedule b u n A U (132104*b) xs
 
 theorem twinTest.sound {xs : List TwinStep} (h : twinTest b u n A U xs=true) :
     TwinPlan b u n A U := by
@@ -274,14 +274,14 @@ theorem unit_precision (α β : k) : Precision α β 1 0 := by
   have := Polynomial.natDegree_le_of_dvd hh (by simp)
   simp [localX] at this
 
-theorem rise (hh : h≤1049) (H : Form k) :
-    altitude 132120 H ≤ altitude (131071+h) H + 1049*H.totalDegree := by
+theorem rise (hh : h≤1032) (H : Form k) :
+    altitude 132104 H ≤ altitude (131071+h) H + 1033*H.totalDegree := by
   apply altitude_iff.mpr
   intro x hx
   have hb := Raw.ceiling (131071+h) H x hx
   have ht : x.sum (fun _ v => v) ≤ H.totalDegree := Finset.le_sup (f:=fun y : Shape => y.sum fun _ v => v) hx
   change Finsupp.degree x ≤ H.totalDegree at ht
-  nlinarith only [hb,Nat.mul_le_mul_left 1049 ht,Nat.zero_le (h*Finsupp.degree x)]
+  nlinarith only [hb,Nat.mul_le_mul_left 1033 ht,Nat.zero_le (h*Finsupp.degree x)]
 
 variable {o : Tiers} {μ₀ : I → ℕ}
 theorem hybrid_reject (τ : Swell.Trace ρ fam D S) (hh : Rich fam jets R H n)
@@ -323,23 +323,23 @@ structure Joined (b u n A U L h : ℕ) : Prop where
     Allows b u 0 0 n x ∧ o.test b u a w l e x (w/3) (2*w/3)=true ∧
     Biv.allowed (131071+h) L m e ∧ L+131071*(a-b)≤limitAt (131071+h) L m e ∧
     0<p ∧ Cross b u a w l m e (o.cost a w b u (w/3) (2*w/3)) p
-      (262144*δ+q*(132120*degBox A U)+p*262144) (q*r*sizeBox A U)
-      (q*(M*178324*sizeBox A U)) L h
+      (262144*δ+q*(132104*degBox A U)+p*262144) (q*r*sizeBox A U)
+      (q*(M*178315*sizeBox A U)) L h
 
 structure JointSeed (b u n A U : ℕ) : Prop where
   reduced : A+b≤275 ∧ U+u≤120
   tall : Below b u (275+b) (120+u) n
-  care : ∀ L h, h≤1049 → (131071+h)*b≤L → L≤(b+u)*178324 → Joined b u n A U L h
+  care : ∀ L h, h≤1032 → (131071+h)*b≤L → L≤(b+u)*178315 → Joined b u n A U L h
 
 theorem JointSeed.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
-    (fit : Fits fam 132120) (τ : Swell.Trace ρ fam D S)
+    (fit : Fits fam 132104) (τ : Swell.Trace ρ fam D S)
     (s : JointSeed H.totalDegree (Raw.index H) n A U) :
     ∃ F : Form k, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U := by
-  by_cases ht : (H.totalDegree+Raw.index H)*178324 ≤ altitude 132120 H
+  by_cases ht : (H.totalDegree+Raw.index H)*178315 ≤ altitude 132104 H
   · exact False.elim (s.tall.sound.not_ge (tall_cost h src ht le_rfl fit).le)
   let d := 131071+D.natDegree
   let L₀ := altitude d H
-  have hd : d≤132120 := by have := τ.short; unfold d; omega
+  have hd : d≤132104 := by have := τ.short; unfold d; omega
   have hl := (altitude_mono hd H).trans (le_of_not_ge ht)
   obtain ⟨a,w,l,m,e,M,r,p,q,δ,x,o,hr,hM,ha,hw,hlabels,hm,hx,htest,had,hbound,hp,hgood⟩ :=
     (s.care L₀ _ τ.short (altitude_degree _ h.prime.ne_zero) hl).witness
@@ -347,9 +347,9 @@ theorem JointSeed.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
   let cap := limitAt d L₀ m e+D.natDegree*a
   have hrank := hybrid_rank hm h.toAtom hμ IRSProfile.card_index d cap
   let v := ∑ i,shortCost A U (M-r*μ i)
-  have he : v < columns A U U 132120 (M*178324-r*L₀) := by
+  have he : v < columns A U U 132104 (M*178315-r*L₀) := by
     by_contra! hle
-    have hcol := (linear_lower A U 132120 (M*178324-r*L₀)).trans
+    have hcol := (linear_lower A U 132104 (M*178315-r*L₀)).trans
       (Nat.add_le_add_right hle _)
     let t := ∑ i,leftRank H a w d cap (m-e*μ i) (grid ρ i) (word ρ fam i)
     have hb : t ≤ 262144*(t/262144+1) := by omega
@@ -371,12 +371,12 @@ theorem JointSeed.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
       rw [pow_succ',mul_assoc,altitude_mul hH (mul_ne_zero (pow_ne_zero _ hH) h0),
         ih, Nat.succ_mul]
       omega
-  have hf : altitude d (H^r*F) < M*178324 := by
+  have hf : altitude d (H^r*F) < M*178315 := by
     rw [hx]
     have := (altitude_mono hd F).trans_lt hh
-    change altitude d F < M*178324-r*altitude d H at this
+    change altitude d F < M*178315-r*altitude d H at this
     omega
-  have hk : altitude 132120 (H*F) < 204*178324 := by
+  have hk : altitude 132104 (H*F) < 204*178315 := by
     rw [altitude_mul hH h0]
     have h₁ := rise τ.short H
     have h₂ := Nat.mul_le_mul_right L₀ (show 1≤r from hr)
@@ -399,7 +399,7 @@ theorem JointSeed.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
   intro z hz
   have hv : eval (jets z) (toE (H^r*F)) = 0 := by
     rw [←aeval_eq_eval,←thick_one]
-    exact sample_order (j:=0) (g:=178324-d) hz (τ.fits z hz) (by omega)
+    exact sample_order (j:=0) (g:=178315-d) hz (τ.fits z hz) (by omega)
       (by rw [mul_zero,add_zero];exact hf) had
   rw [map_mul,map_pow,eval_mul,eval_pow] at hv
   rw [map_mul,eval_mul]
@@ -425,17 +425,17 @@ structure Bridge where
 def Bridge.test (b u n A U i : ℕ) (y : Bridge) :=
   let ⟨j,a,w,l,m,e,M,r,p,q,δ,x,o⟩ := y
   decide (0<r ∧ M≤198 ∧ w≤a ∧ w-u≤a-b ∧ a≤l ∧ U≤A ∧
-    (i=131071*b ∨ 132120*b≤ i) ∧ max i (132120*b)≤j ∧
-    e*(j+178324-131071)+j+131071*(a-b)≤m*178324 ∧
+    (i=131071*b ∨ 132103*b≤ i) ∧ max i (132103*b)≤j ∧
+    e*(j+178315-131071)+j+131071*(a-b)≤m*178315 ∧
     Allows b u 0 0 n x ∧ 0<p) &&
     o.test b u a w l e x (w/3) (2*w/3) &&
     (let bound := crossTest b u a w l m e (o.cost a w b u (w/3) (2*w/3)) p
-       (262144*δ+q*(132120*degFast A U)+p*262144) (q*r*massFast A U)
-       (q*(M*178324*massFast A U))
-     bound i 0 && bound (max i (132120*b)) 1049 && bound j 0 && bound j 1049) &&
+       (262144*δ+q*(132104*degFast A U)+p*262144) (q*r*massFast A U)
+       (q*(M*178315*massFast A U))
+     bound i 0 && bound (max i (132103*b)) 1032 && bound j 0 && bound j 1032) &&
     twinMeterTest b u a w m e A U M r p q δ
 
-theorem Bridge.sound {y : Bridge} (hy : y.test b u n A U i=true) (hh : h≤1049)
+theorem Bridge.sound {y : Bridge} (hy : y.test b u n A U i=true) (hh : h≤1032)
     (hl : i≤L) (hr : L≤y.top) (hd : (131071+h)*b≤L) :
     Joined b u n A U L h := by
   rcases y with ⟨j,a,w,l,m,e,M,r,p,q,δ,x,o⟩
@@ -444,7 +444,7 @@ theorem Bridge.sound {y : Bridge} (hy : y.test b u n A U i=true) (hh : h≤1049)
   change L≤j at hr
   have had : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hb : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178315-(131071+h)≤j+178315-131071 by omega)
     unfold limitAt
     omega
   refine ⟨a,w,l,m,e,M,r,p,q,δ,x,o,ht,hM,hw,hu,ha,twinMeterTest.sound hm,hx,ho,
@@ -457,7 +457,7 @@ def bridges (b u n A U j : ℕ) : ℕ → List Bridge → Bool
   | i,[] => decide (j≤ i)
   | i,y::ys => y.test b u n A U i && bridges b u n A U j (y.top+1) ys
 
-theorem bridges.sound {ys : List Bridge} (hy : bridges b u n A U j i ys=true) (hh : h≤1049)
+theorem bridges.sound {ys : List Bridge} (hy : bridges b u n A U j i ys=true) (hh : h≤1032)
     (hi : i≤L) (hl : L<j) (hd : (131071+h)*b≤L) : Joined b u n A U L h := by
   induction ys generalizing i with
   | nil =>
@@ -470,7 +470,7 @@ theorem bridges.sound {ys : List Bridge} (hy : bridges b u n A U j i ys=true) (h
     exact ih hy.2 (by omega)
 
 def Band (b u n A U i j : ℕ) :=
-  ∀ L h, h≤1049 → i≤L → L<j → (131071+h)*b≤L → Joined b u n A U L h
+  ∀ L h, h≤1032 → i≤L → L<j → (131071+h)*b≤L → Joined b u n A U L h
 
 theorem bandOf (ys : List Bridge) (hy : bridges b u n A U j i ys=true) :
     Band b u n A U i j :=
@@ -484,7 +484,7 @@ theorem Band.append (s : Band b u n A U i j) (t : Band b u n A U j l) :
   exact t _ _ hh hj hl hd
 
 theorem bridged (hy : Band b u n A U (131071*b) j)
-    (ht : (A+b≤275 ∧ U+u≤120) ∧ Tests.Below b u (275+b) (120+u) n ∧ (b+u)*178324<j) :
+    (ht : (A+b≤275 ∧ U+u≤120) ∧ Tests.Below b u (275+b) (120+u) n ∧ (b+u)*178315<j) :
     JointSeed b u n A U :=
   ⟨ht.1,ht.2.1,fun L h hh hd hl => hy L h hh
     ((Nat.mul_le_mul_right b (Nat.le_add_right ..)).trans hd) (hl.trans_lt ht.2.2) hd⟩
@@ -543,7 +543,7 @@ def appliesSolo (b u x : ℕ) (z : Coupon) :=
 
 def Solo (b u n : ℕ) :=
   Below b u (275+b) (120+u) n ∧
-  ∀ L h : ℕ,h≤1049 → (131071+h)*b≤L → L<(b+u)*178324 →
+  ∀ L h : ℕ,h≤1032 → (131071+h)*b≤L → L<(b+u)*178315 →
    ∃ (a w l m e δ p : ℕ) (o : Tiers), Allows b u 0 0 n p ∧
      o.test b u a w l e p (w/3) (2*w/3)=true ∧ allowed (131071+h) L m e ∧
      Funding b u L h l a w m e δ (o.cost a w b u (w/3) (2*w/3))
@@ -570,11 +570,11 @@ theorem solo {x : ℕ} (zs : List Coupon) (hr : ready b u (131071*b) zs=true)
 
 theorem Solo.reject (s : Solo H.totalDegree (Raw.index H) n)
     (src : Source ρ fam R E) (h : Rich fam jets R H n)
-    (fit : Fits fam 132120) (τ : Swell.Trace ρ fam D S) : False := by
-  by_cases ht : (H.totalDegree+Raw.index H)*178324 ≤ altitude 132120 H
+    (fit : Fits fam 132104) (τ : Swell.Trace ρ fam D S) : False := by
+  by_cases ht : (H.totalDegree+Raw.index H)*178315 ≤ altitude 132104 H
   · exact s.1.sound.not_ge (tall_cost h src ht le_rfl fit).le
   let d := 131071+D.natDegree
-  have hd : d≤132120 := by have := τ.short;unfold d;omega
+  have hd : d≤132104 := by have := τ.short;unfold d;omega
   have hl := (altitude_mono hd H).trans_lt (lt_of_not_ge ht)
   obtain ⟨a,w,l,m,e,δ,p,o,hx,htest,ha,hM⟩ :=
     s.2 _ _ τ.short (altitude_degree _ h.prime.ne_zero) hl
@@ -587,12 +587,12 @@ theorem Solo.reject (s : Solo H.totalDegree (Raw.index H) n)
 
 theorem degreeTwenty : Solo 20 5 145000000000000000 :=
   solo (x:=144969119633) [
-    ⟨48000,26880,336000,289797121763758522203,⟨49692,881,2869362,282801780054412003⟩,⟨5786522,9021851,12599012,16320427,20112444,23944168⟩,⟨0,0,0,0,0,0⟩⟩,
-    ⟨48000,26880,336000,289797121763758522203,⟨50356,855,3096325,298450837614388786⟩,⟨5786522,9021851,12599012,16320427,20112444,23944168⟩,⟨0,0,0,0,0,0⟩⟩,
-    ⟨48000,26880,336000,289797121763758522203,⟨51011,832,3323287,314167001254808891⟩,⟨5786522,9021851,12599012,16320427,20112444,23944168⟩,⟨0,0,0,0,0,0⟩⟩,
-    ⟨48000,26880,336000,289797121763758522203,⟨50901,774,3550250,329236140169143887⟩,⟨5786522,9021851,12599012,16320427,20112444,23944168⟩,⟨0,0,0,0,0,0⟩⟩,
-    ⟨48000,26880,336000,289797121763758522203,⟨52828,772,4004175,361550534451495822⟩,⟨5786522,9021851,12599012,16320427,20112444,23944168⟩,⟨0,0,0,0,0,0⟩⟩,
-    ⟨48000,26880,336000,289797121763758522203,⟨53103,705,4458100,392014357414303842⟩,⟨5786522,9021851,12599012,16320427,20112444,23944168⟩,⟨0,0,0,0,0,0⟩⟩]
+    ⟨48000,26880,336000,289797121763758522203,⟨49695,881,2869362,282844162377799839⟩,⟨5786522,9021851,12599012,16320427,20112444,23944168⟩,⟨0,0,0,0,0,0⟩⟩,
+    ⟨48000,26880,336000,289797121763758522203,⟨50359,855,3096325,298495469713895524⟩,⟨5786522,9021851,12599012,16320427,20112444,23944168⟩,⟨0,0,0,0,0,0⟩⟩,
+    ⟨48000,26880,336000,289797121763758522203,⟨51014,832,3323287,314213220342588530⟩,⟨5786522,9021851,12599012,16320427,20112444,23944168⟩,⟨0,0,0,0,0,0⟩⟩,
+    ⟨48000,26880,336000,289797121763758522203,⟨50904,774,3550250,329283888569352637⟩,⟨5786522,9021851,12599012,16320427,20112444,23944168⟩,⟨0,0,0,0,0,0⟩⟩,
+    ⟨48000,26880,336000,289797121763758522203,⟨52831,772,4004175,361601365420744981⟩,⟨5786522,9021851,12599012,16320427,20112444,23944168⟩,⟨0,0,0,0,0,0⟩⟩,
+    ⟨48000,26880,336000,289797121763758522203,⟨53106,705,4458100,392069124680105384⟩,⟨5786522,9021851,12599012,16320427,20112444,23944168⟩,⟨0,0,0,0,0,0⟩⟩]
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 end Aster71.Contact
@@ -680,7 +680,7 @@ variable {p q : ℕ}
 
 variable {W : Trial} {A U floor : ℕ}
 
-theorem recoverSecond (src : Source ρ fam R E) (fit : Fits fam 132120)
+theorem recoverSecond (src : Source ρ fam R E) (fit : Fits fam 132104)
     (h : Rich fam jets R H floor) (hn : (hits fam jets H).card ≤ n)
     (hs : 0<A ∧ 0<U ∧ ∃ F, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U) (hw : Trimmed W A U)
     (h₁ : W.r≤H.totalDegree) (h₂ : W.t≤Raw.index H)
@@ -713,7 +713,7 @@ theorem recoverSecond (src : Source ρ fam R E) (fit : Fits fam 132120)
   have ret := hG.return_to src.seed h.divides q.toSetup hg hl
   exact ⟨G,ret,⟨ret.toAtom,hg.full,hg.large⟩,hk,H*F,hF,hG,hx,hy,h'.divides⟩
 
-theorem compactSecond (src : Source ρ fam R E) (fit : Fits fam 132120)
+theorem compactSecond (src : Source ρ fam R E) (fit : Fits fam 132104)
     (h : Rich fam jets R H floor) (hn : (hits fam jets H).card ≤ n)
     (hs : Compact H.totalDegree (Raw.index H) floor A U) (hw : Trimmed W A U)
     (h₁ : W.r≤H.totalDegree) (h₂ : W.t≤Raw.index H)
@@ -728,7 +728,7 @@ theorem compactSecond (src : Source ρ fam R E) (fit : Fits fam 132120)
 
 variable {D : Polynomial k} {S : Banner.Axis k}
 
-theorem advanceCompact {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132120)
+theorem advanceCompact {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132104)
     (τ : Swell.Trace ρ fam D S)
     (h : Rich fam jets R H floor) (pick : ShortPick fam jets R H)
     (early : ∀ {G : Form k} {n : ℕ}, Rich fam jets R G n → Raw.index G ≤ 4 →

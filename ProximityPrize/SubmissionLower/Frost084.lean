@@ -602,12 +602,12 @@ structure Family where
   r : I → K
   g : Decoders
   labels : Finset K
-  count : 250220000000000000 = labels.card
-  mass : ∀ z ∈ labels, 178324 ≤ (marks r (g z)).card
+  count : 264940000000000000 = labels.card
+  mass : ∀ z ∈ labels, 178315 ≤ (marks r (g z)).card
   gap : ℕ
-  low : 19048 ≤ gap
-  high : gap ≤ 21042
-  degree : ∀ {z}, z ∈ labels → (g z).natDegree ≤ 94503+2*gap
+  low : 18876 ≤ gap
+  high : gap ≤ 21051
+  degree : ∀ {z}, z ∈ labels → (g z).natDegree ≤ 94485+2*gap
   inj : Set.InjOn g (labels : Set K)
   tight : ∀ {z}, z ∈ labels → (g z).natDegree ≤ 136587
 namespace Family
@@ -620,12 +620,12 @@ theorem mem_hits : i ∈ f.hits z ↔ eval (P1.node i) (f.g z) = f.r i := by
   simp only [hits, marks, mem_filter, mem_univ, true_and]
 theorem mem_misses : i ∈ f.misses z ↔ eval (P1.node i) (f.g z) ≠ f.r i := by
   rw [misses, mem_compl, mem_hits]
-theorem size_misses (hz : z ∈ f.labels) : (f.misses z).card ≤ 83820 := by
-  have hh : 178324 ≤ (f.hits z).card := f.mass z hz
+theorem size_misses (hz : z ∈ f.labels) : (f.misses z).card ≤ 83829 := by
+  have hh : 178315 ≤ (f.hits z).card := f.mass z hz
   rw [misses, card_compl, IRSProfile.card_index]
   omega
 theorem choose_hits (hz : z ∈ f.labels) :
-    ∃ s ⊆ f.hits z, s.card = 178324 :=
+    ∃ s ⊆ f.hits z, s.card = 178315 :=
   exists_subset_card_eq (f.mass z hz)
 theorem pair_hits (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) :
     (f.hits z ∩ f.hits y).card ≤ 136587 := by
@@ -671,7 +671,7 @@ theorem miss_ne (z : K) : f.missLoc z ≠ 0 := locator_ne _ _
 theorem miss_eval (z : K) (i : I) :
     eval (P1.node i) (f.missLoc z) = 0 ↔ i ∈ f.misses z :=
   locator_eval P1.node _ P1.node.injective i
-theorem miss_degree (hz : z ∈ f.labels) : (f.missLoc z).natDegree ≤ 83820 := by
+theorem miss_degree (hz : z ∈ f.labels) : (f.missLoc z).natDegree ≤ 83829 := by
   rw [missLoc, locator_degree]
   exact f.size_misses hz
 theorem interpolate (z : K) (i : I) :
@@ -1002,7 +1002,7 @@ theorem locator_simple {E J : Type} [Field E] (x : J → E) (s : Finset J)
 namespace Family
 variable (f : Family) {z y : K}
 theorem fits (hz : z ∈ f.labels) :
-    Fit (94504+2*f.gap) (178324+2*f.gap) (f.g z*f.missLoc z) (f.missLoc z) := by
+    Fit (94486+2*f.gap) (178315+2*f.gap) (f.g z*f.missLoc z) (f.missLoc z) := by
   have h := f.miss_degree hz
   refine ⟨natDegree_mul_le.trans ?_, .inr (by omega)⟩
   have := f.degree hz
@@ -1016,19 +1016,19 @@ theorem independent (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) 
     (f.g z - f.g y)*f.missLoc z*f.missLoc y by ring]
   exact mul_ne_zero (mul_ne_zero (sub_ne_zero.mpr (f.distinct hz hy hne)) (f.miss_ne z))
     (f.miss_ne y)
-structure Basis extends Duo P1.node f.r univ (94504+2*f.gap) where
+structure Basis extends Duo P1.node f.r univ (94486+2*f.gap) where
   d : ℕ
-  leftSize : a + d = (178324+f.gap)
-  rightSize : b = (178324+f.gap) + d
+  leftSize : a + d = (178315+f.gap)
+  rightSize : b = (178315+f.gap) + d
   range : d ≤ f.gap
 theorem basis : Nonempty f.Basis := by
-  obtain ⟨b,hle⟩ := Duo.ordered P1.node f.r univ (94504+2*f.gap)
+  obtain ⟨b,hle⟩ := Duo.ordered P1.node f.r univ (94486+2*f.gap)
   obtain ⟨z,hz,y,hy,hne⟩ := f.pair
   have bound := b.bound P1.node.injective (f.fits_matches z) (f.fits hz)
     (f.fits_matches y) (f.fits hy) (f.independent hz hy hne)
   have ht := b.sum
   rw [card_univ, IRSProfile.card_index] at ht
-  exact ⟨⟨b,b.b-(178324+f.gap),by omega,by omega, by omega⟩⟩
+  exact ⟨⟨b,b.b-(178315+f.gap),by omega,by omega, by omega⟩⟩
 theorem one_simple_root {i : I} (hi : i ∈ f.misses z) :
     ¬ (Polynomial.X-C (P1.node i))*(Polynomial.X-C (P1.node i)) ∣ f.missLoc z := by
   exact locator_simple P1.node _ P1.node.injective hi
@@ -1053,8 +1053,8 @@ variable {f : Family} (b : f.Basis) {z : K}
 structure Locator (z : K) where
   L : Polynomial K
   M : Polynomial K
-  smallL : Small b.a (178324+2*f.gap) L
-  smallM : Small b.b (178324+2*f.gap) M
+  smallL : Small b.a (178315+2*f.gap) L
+  smallM : Small b.b (178315+2*f.gap) M
   numerator : f.g z * f.missLoc z = L*b.P + M*b.R
   denominator : f.missLoc z = L*b.Q + M*b.S
 theorem exists_locator (hz : z ∈ f.labels) : Nonempty (b.Locator z) := by
@@ -2468,7 +2468,7 @@ open Matrix Polynomial Finset Koala73.Geometry ProximityPrize.Benchmark Koala73.
 open scoped Classical
 variable {E F σ : Type} [Field E] [Field F]
   {f : Family} {b : f.Basis} {z : K} {ι : K →+* E} {u : E}
-  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s (94504+2*f.gap)}
+  {ρ : E →+* F} {s : Finset I} {g : Duo P1.node f.r s (94486+2*f.gap)}
   {D : MvPolynomial σ E} {V W : Polynomial (MvPolynomial σ E)}
   {j : σ → E} {A B : Polynomial F} {n t y a k m : ℕ}
 theorem basic_order {D : MvPolynomial σ E} {V W : Polynomial (MvPolynomial σ E)}

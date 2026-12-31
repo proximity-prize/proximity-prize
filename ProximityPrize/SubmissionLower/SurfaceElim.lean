@@ -1195,7 +1195,7 @@ theorem Trace.long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ 79256)
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
   have hc := Motion.controlled h₁ h₂ hreg
   have hc' := hr.charges.1
-  generalize hδ : (18808:ℕ) = δ at hc' hb
+  generalize hδ : (18809:ℕ) = δ at hc' hb
   let t := r.x-δ
   have ht' : 0 < t := by unfold t;omega
   have hlen : 3958*t < 2130706433 := by unfold t;omega

@@ -14,9 +14,9 @@ namespace Iris71.Certificate.Corridor.Auction.Peak
 open Iris71.Geo Iris71.Motion Finset Iris71.Certificate.Data Interval
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry
 open Ribbon.Store (Cards)
-variable {G C k : ℕ} {E : ℚ} {L : Layers (value 11673472)} {i j : Bin}
-variable {F : Motion} {mode d factor : ℕ} {rt pt : ℕ → ℕ} {cut : ℚ} {cfg : DualRate}
-variable {ι : Type} {I : Finset ι} {w t N' u : ι → ℚ} {m : Manifest} {a : Times} {c : Cards} {p : Sheet}
+variable {G C k : ℕ} {E : ℚ} {L : Layers (value 11372577)} {i j : Bin}
+variable {F : MotionB} {mode d factor : ℕ} {rt pt : ℕ → ℕ} {cut : ℚ} {cfg : DualRateB}
+variable {ι : Type} {I : Finset ι} {w t N' u : ι → ℚ} {m : ManifestB} {a : Times} {c : Cards} {p : Sheet}
 variable {W z h : ℕ}
 theorem expandedPeak {N : Net Ω (Fin 5)} {cost : ℕ → ℕ → Prop} {l : List Bin}
     (sv : WindowSurvey N G C E L) (loc : Located N C L cost l i j)
@@ -25,11 +25,11 @@ theorem expandedPeak {N : Net Ω (Fin 5)} {cost : ℕ → ℕ → Prop} {l : Lis
       (value 170000) (rat 200 i.lo) :=
     fun a ha hr hz => EitherPane.row loc.lower sv.left sv.right a ha hr hz
   obtain ⟨hs,hδ,hδs⟩ := span_limits loc.valid
-  unfold Manifest.clock at hc
+  unfold ManifestB.clock at hc
   unfold maxClock
   by_cases hlo : i.lo = 0
   · rw [ite_eq_left hlo] at hc ⊢
-    have ha : 11673472 ≤ 100000000 := by decide
+    have ha : 11372577 ≤ 100000000 := by decide
     apply PayTable.free (by decide) (by decide)
     exact (Dual.val_le.mpr ha).trans (by norm_num [Dual.val,Dual.unit,rat])
   simp only [hlo,if_false] at hc ⊢
@@ -43,7 +43,6 @@ theorem expandedPeak {N : Net Ω (Fin 5)} {cost : ℕ → ℕ → Prop} {l : Lis
     (rat_pos (by decide) (Nat.pos_of_ne_zero hlo)) le_rfl (strip_nonneg _ _) e
   rw [add_sub_cancel] at w
   exact w
-
 
 theorem reduce_coarse {s v : ℚ} (hc : CoarseSource L (value 215000) s v I u t)
     (hn : ∀ x ∈ I, 0 ≤ w x) (hu : ∀ x ∈ I, w x ≤ u x) :
@@ -76,10 +75,10 @@ theorem scaled_limit (hf : 0 < factor) (ha : factor*h ≤ W)
     field_simp
   rwa [eq] at goal
 
-def OuterSource (L : Layers (value 11673472)) (i : Bin) (I : Finset ι) (w t : ι → ℚ) :=
-  CoarseSource L (value 215000) (value i.gap) ((15386/1000)*Dual.V) I w t
+def OuterSource (L : Layers (value 11372577)) (i : Bin) (I : Finset ι) (w t : ι → ℚ) :=
+  CoarseSource L (value 215000) (value i.gap) ((15058/1000)*Dual.V) I w t
 
-theorem Stamped.boundary (ok : Stamped m i p)
+theorem StampedB.boundary (ok : StampedB m i p)
     (hx : PayTable L 8192 100000000 (maxClock i m.widths))
     (hc : OuterSource L i I w t) (hs : m.outer.has z W 1 h = true) :
     AtMass I w t (value W) (value z) := by
@@ -88,10 +87,10 @@ theorem Stamped.boundary (ok : Stamped m i p)
   unfold OuterSource at hc
   rw [←billPeak.hc.heavy,←billPeak.hc.volume] at hc
   have pay := Ribbon.Store.payOuter (F:=mgPeak) hc Ribbon.Store.average hx okgPeak
-    (allN_eq.mp ok.outer h hl)
+    (Supply.check_sound ok.outer hl)
   exact pay.mono (Dual.val_le.mpr hw) (Dual.val_le.mpr hz)
 
-theorem Stamped.wide (ok : Stamped m i p)
+theorem StampedB.wide (ok : StampedB m i p)
     (hx : PayTable L 8192 100000000 (maxClock i m.widths))
     (hc : OuterSource L i I u t) (hf : 0 < factor)
     (hn : ∀ x ∈ I, 0 ≤ w x) (hu : ∀ x ∈ I, w x ≤ factor*u x)
@@ -104,27 +103,27 @@ theorem Stamped.wide (ok : Stamped m i p)
     (fun x tx => (div_le_iff₀ hf').mpr (by rw [mul_comm]; exact hu x tx))) (h:=h) ?_
   exact decide_eq_true ⟨hl,hz,by simp⟩
 
-def Charges (c : Cards) (d : DualRate) (I : Finset ι) (w t : ι → ℚ) :=
-  ∀ {z W h}, c.supports d z W h = true → AtMass I w t (value W) (value z)
+def ChargesB (c : Cards) (d : DualRateB) (I : Finset ι) (w t : ι → ℚ) :=
+  ∀ {z W h}, c.supportsB d z W h = true → AtMass I w t (value W) (value z)
 
-theorem issued (H : F.Timed cut mode L I w t N' (value 215000) (value i.gap)
+theorem issuedB (H : F.TimedB cut mode L I w t N' (value 215000) (value i.gap)
     (value (i.stop-215000)) (value 170000) (rat 200 i.lo))
     (hd : d = if mode = 3 then 2 else 3)
     (hR : Roots 8192 100000000 (d+1) rt pt)
     (hX : PayTable L 8192 100000000 (maxClock i m.widths))
     (hi : i.check = true) (hC : cfg.Valid F 100000000 cut)
-    (audit : c.ok (config i d) 11673472 rt pt (maxClock i m.widths) = true) :
-    Charges c cfg I w t := by
+    (audit : c.okB (config i d) 11372577 rt pt (maxClock i m.widths) = true) :
+    ChargesB c cfg I w t := by
   obtain ⟨hs,hδ,hδs⟩ := span_limits hi
   intro z W h hit
-  exact Ribbon.Store.pay (m:=config i d) H hd hs hδ hδs hR hX hC audit hit
+  exact Ribbon.Store.payB (m:=config i d) H hd hs hδ hδs hR hX hC audit hit
 
-theorem Stamped.ranges (ok : Stamped m i p)
+theorem StampedB.ranges (ok : StampedB m i p)
     (hx : PayTable L 8192 100000000 (maxClock i m.widths))
     (hc : OuterSource L i I u t) (hf : 0 < factor)
     (hn : ∀ x ∈ I, 0 ≤ w x) (hu : ∀ x ∈ I, w x ≤ factor*u x)
     (cap : (∑ x ∈ I,u x) ≤ 1460)
-    (made : Charges c cfg I w t) (go : a.goal i m.outer factor c cfg = true) :
+    (made : ChargesB c cfg I w t) (go : a.goalB i m.outer factor c cfg = true) :
     a.ranges.Ready 100000000 215000 i.stop I w t := by
   apply Rows.ready (by decide) go
   intro j hj hg
@@ -158,20 +157,20 @@ namespace Iris71.Certificate.Corridor.Auction.Peak
 open Iris71.Geo Iris71.Motion Finset Iris71.Certificate.Data Interval
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry
 open Ribbon.Store (Cards)
-variable {G C : ℕ} {L : Layers (value 11673472)} {i j : Bin} {N : Net Ω (Fin 5)}
+variable {G C : ℕ} {L : Layers (value 11372577)} {i j : Bin} {N : Net Ω (Fin 5)}
 variable {pool : Finset (Ideal R)} {r : Ideal R → Dual.Entry} {b : Ideal R → Bool}
-variable {m : Manifest} {p : Sheet} {z : Ideal R → ℚ}
+variable {m : ManifestB} {p : Sheet} {z : Ideal R → ℚ}
 
-def Fifth (L : Layers (value 11673472)) (i : Bin) (pool : Finset (Ideal R))
+def FifthB (L : Layers (value 11372577)) (i : Bin) (pool : Finset (Ideal R))
     (r : Ideal R → Dual.Entry) (z : Ideal R → ℚ) :=
-  mZPeak.Timed (baseProjection.cutoff mZPeak) 3 L pool z
+  mZPeakB.TimedB (baseProjection.cutoff mZPeakB.toMotion) 3 L pool z
     (fun P => (r P).t) (fun P => (r P).N)
     (value 215000) (value i.gap) (value (i.stop-215000)) (value 170000) (rat 200 i.lo)
 
-theorem Stamped.receipt (ok : Stamped m i p)
-    (s : Selection N G C (15386/1000) L 6199157 (bp0::peakLane) i j)
-    (src : FourSources billPeak N C L i pool r) (reg : Register N C (15386/1000) i pool b r)
-    (fifth : Fifth L i pool r z) (hz : ∀ P ∈ pool, z P ≤ 2*(r P).H)
+theorem StampedB.receipt (ok : StampedB m i p)
+    (s : Selection N G C (15058/1000) L 5135242 (bp0::peakLane) i j)
+    (src : FourSourcesB billPeakB N C L i pool r) (reg : Register N C (15058/1000) i pool b r)
+    (fifth : FifthB L i pool r z) (hz : ∀ P ∈ pool, z P ≤ 2*(r P).H)
     (a : Lot) (ha : a ∈ p.rate.lots) :
     GridBound pool (fun P => row (r P) (z P) a.slot) a := by
   have sv := s.survey
@@ -198,11 +197,13 @@ theorem Stamped.receipt (ok : Stamped m i p)
     · exact le_rfl
     exact src.B.nonneg P hp
 
-  have cg : Charges m.g.cards dgPeak pool (fun P => (r P).g) (fun P => (r P).t) := issued src.jet rfl Ribbon.Store.cubic hx s.located.valid billPeak.gv
-    (Bool.and_eq_true_iff.mp ok.base).1
-  have ch : Charges m.h.cards dhPeak pool (fun P => (r P).h) (fun P => (r P).t) := issued src.plane rfl Ribbon.Store.quartic hx s.located.valid billPeak.hv
-    (Bool.and_eq_true_iff.mp ok.front).1
-  have cz : Charges m.z dZPeak pool z (fun P => (r P).t) := issued fifth rfl Ribbon.Store.cubic hx s.located.valid okZPeak ok.fifth
+  have cg : ChargesB m.g_cards dgPeakB pool (fun P => (r P).g) (fun P => (r P).t) :=
+    issuedB src.jet rfl Ribbon.Store.cubic hx s.located.valid billPeakB.gv ok.baseCards
+  have ch : ChargesB m.h.cards dhPeakB pool (fun P => (r P).h) (fun P => (r P).t) :=
+    issuedB src.plane rfl Ribbon.Store.quartic hx s.located.valid billPeakB.hv
+      (Bool.and_eq_true_iff.mp ok.front).1
+  have cz : ChargesB m.z dZPeakB pool z (fun P => (r P).t) :=
+    issuedB fifth rfl Ribbon.Store.cubic hx s.located.valid okZPeakB ok.fifth
   have rg := ok.ranges hx src.B (by decide : 0 < 2) src.jet.nonneg
     (by simpa only [Nat.cast_ofNat] using hg) base cg ok.g
   have rh := ok.ranges hx src.B (by decide : 0 < 1) src.plane.nonneg
@@ -210,9 +211,9 @@ theorem Stamped.receipt (ok : Stamped m i p)
   have rz := ok.ranges hx src.B (by decide : 0 < 2) fifth.nonneg
     (by simpa only [Nat.cast_ofNat] using hz) base cz ok.z
   have rb := ok.ranges hx src.B (by decide : 0 < 1) src.B.nonneg
-    (by simp) base (c:=[]) (cfg:=dgPeak) (by intro _ _ _ h; simp [Ribbon.Store.Cards.supports] at h) ok.side
+    (by simp) base (c:=[]) (cfg:=dgPeakB) (by intro _ _ _ h; simp [Ribbon.Store.Cards.supportsB] at h) ok.side
   have rj := ok.ranges hx src.J (by decide : 0 < 1) src.J.nonneg
-    (by simp) capJ (c:=[]) (cfg:=dgPeak) (by intro _ _ _ h; simp [Ribbon.Store.Cards.supports] at h) ok.side
+    (by simp) capJ (c:=[]) (cfg:=dgPeakB) (by intro _ _ _ h; simp [Ribbon.Store.Cards.supportsB] at h) ok.side
   obtain ⟨hs,good⟩ := Bool.and_eq_true_iff.mp (List.all_eq_true.mp ok.fees a ha)
   have lim : a.slot ≤ 4 := of_decide_eq_true hs
   let u := (m.choose a.slot).ranges

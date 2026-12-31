@@ -49,7 +49,7 @@ def supplement (m e v j : ℕ) := m + v*(j-9)-e*j
 
 theorem excess_count {L : ℕ} (hs : (∑ i ∈ J, μ i)+δ=L+γ)
     (hr : (∑ i ∈ J,(min (μ i) 9-3))+4*d ≤ L)
-    (hc : J.card=178324) (hd : d+γ=178324) (h₀ : 131071≤d) :
+    (hc : J.card=178315) (hd : d+γ=178315) (h₀ : 131071≤d) :
     36449 ≤ (∑ i∈J,(μ i-9))+δ := by
   have hsum : (∑ i∈J,μ i) ≤ (∑ i∈J,(μ i-9))+(∑ i∈J,(min (μ i) 9-3))+∑ _i∈J,(3:ℕ) := by
     rw [←sum_add_distrib,←sum_add_distrib]
@@ -169,11 +169,11 @@ variable {ι : Type} {pin msg : ι → k}
 variable {μ : ι → ℕ}
 
 def Balance [Fintype ι] (L : ℕ) (μ : ι → ℕ) :=
-  ∀ M, M*178324 ≤ (∑ i, (M-μ i)) + L
+  ∀ M, M*178315 ≤ (∑ i, (M-μ i)) + L
 
 theorem unmarked [CharP k 2130706433] [Fintype ι] (hi : Function.Injective pin)
     {P : Polynomial k} (hp : P.natDegree ≤ d) {J : Finset ι}
-    (hs : ∀ i ∈ J, P.eval (pin i) = msg i) (hc : J.card=178324)
+    (hs : ∀ i ∈ J, P.eval (pin i) = msg i) (hc : J.card=178315)
     (hμ : ∀ i, Precision (pin i) (msg i) H (μ i))
     (hn : eval (state P) H ≠ 0) : Balance (altitude d H) μ := by
   have hr := (roots_bound (J:=J) (μ:=μ) hi hn
@@ -194,7 +194,7 @@ theorem payAt_le (ht : 5*ξ≤e) (m j : ℕ) : payAt m e ξ j ≤ m := by
 
 def quota (χ b M : ℕ) :=
   if 2 ≤ M ∧ M ≤ 7 then
-    if χ = 5 ∧ M = 7 then 1441783 else (M-1)*178324+2*131071
+    if χ = 5 ∧ M = 7 then 1441783 else (M-1)*178315+2*131071
   else if M = 8 then
     if χ = 2 then 1572854
     else if χ = 3 then 1463277
@@ -206,29 +206,29 @@ def quota (χ b M : ℕ) :=
 
 def enhanced (χ b M L₁ g h : ℕ) :=
   let d := 131071+h
-  max (if b=11 ∧ χ%10=0 ∧ L₁=12 ∧ M=9 then 618832+8*d else 0) (max (if b=11 ∧ χ%10=0 ∧ L₁=11 ∧ M=9 then 6*178324+83810+4*d else 0) (max (if χ=18 ∧ M=9 then 1416006+2*d else 0)
-    (max (if χ=17 ∧ M=9 then min (262144+178324+9*d) (178324+11*d) else 0)
+  max (if b=11 ∧ χ%10=0 ∧ L₁=12 ∧ M=9 then 618832+8*d else 0) (max (if b=11 ∧ χ%10=0 ∧ L₁=11 ∧ M=9 then 6*178315+83810+4*d else 0) (max (if χ=18 ∧ M=9 then 1416006+2*d else 0)
+    (max (if χ=17 ∧ M=9 then min (262144+178315+9*d) (178315+11*d) else 0)
     (max (if χ=17 ∧ M=10 then 524286+10*d else 0)
-    (max (if b=8 ∧ M=8 then 6*178324+3*d else 0) (max (if b=9 ∧ χ=26 ∧ M=8 then 6*178324+3*d else 0)
+    (max (if b=8 ∧ M=8 then 6*178315+3*d else 0) (max (if b=9 ∧ χ=26 ∧ M=8 then 6*178315+3*d else 0)
     (max (if b=9 ∧ χ=27 ∧ M=7 then 262144+9*d else 0)
     (max (if b=10 ∧ χ=26 ∧ M=10 then 524288+10*d else 0)
     (max (if b=10 ∧ χ=26 ∧ M=8 then 524286+8*d else 0)
     (max (if b=10 ∧ χ=27 ∧ M=9 then 524288+9*d else 0)
     (max (if b=10 ∧ χ=28 ∧ M=8 then 262144+10*d else 0)
-    (max (if b=10 ∧ χ=28 ∧ M=9 then 3*178324+83810+8*d else 0)
+    (max (if b=10 ∧ χ=28 ∧ M=9 then 3*178315+83810+8*d else 0)
     (max (if b=10 ∧ χ=29 ∧ M=10 then 524288+10*d else 0)
-    (max (if b=10 ∧ χ=29 ∧ M=9 then 3*178324+83810+8*d else 0)
-    (max (if b=10 ∧ χ=29 ∧ M=8 then 6*178324+3*d else 0)
+    (max (if b=10 ∧ χ=29 ∧ M=9 then 3*178315+83810+8*d else 0)
+    (max (if b=10 ∧ χ=29 ∧ M=8 then 6*178315+3*d else 0)
     (max (if b=12 ∧ g=3 ∧ χ=14 ∧ M=10 then 524286+10*d else 0)
     (max (if b=12 ∧ g=3 ∧ χ=16 ∧ M=9 then 524286+9*d else 0)
-    (max (if χ<20 then M*178324 else 0)
-    (max (if 2≤M ∧ M≤7 then (M-1)*178324+2*d else 0)
+    (max (if χ<20 then M*178315 else 0)
+    (max (if 2≤M ∧ M≤7 then (M-1)*178315+2*d else 0)
     (max (if M=8 ∧ b≤10 then 262144+9*d else 0)
     (max (if 4≤g ∧ b-3≤M ∧ b≤13 then 262144+(b-1)*d else 0)
-    (max (if M=9 ∧ b=12 ∧ (3≤g ∨ χ=25) then min (262144+178324+9*d) (178324+11*d) else 0)
+    (max (if M=9 ∧ b=12 ∧ (3≤g ∨ χ=25) then min (262144+178315+9*d) (178315+11*d) else 0)
     (max (if M=8 ∧ χ%10=1 then 262144+10*d else 0)
-    (max (if M=9 ∧ χ%10=3 then 2*262144+5*178324+2*d else 0)
-    (max (if M=9 ∧ χ%10=0 then 6*178324+4*d else 0)
+    (max (if M=9 ∧ χ%10=3 then 2*262144+5*178315+2*d else 0)
+    (max (if M=9 ∧ χ%10=0 then 6*178315+4*d else 0)
     (max (if 5≤g ∧ b-4≤M then 262144+(b-1)*d else 0)
     (max (if 6≤g ∧ b-5≤M then 262144+b*d else 0)
     (max (if 5≤g ∧ b-2≤M ∧ b≤12 then 262144+b*d else 0)
@@ -236,7 +236,7 @@ def enhanced (χ b M L₁ g h : ℕ) :=
 
 def spill (χ b M g : ℕ) :=
   let u := if χ≤31 then 6 else 7
-  max (if u=6 ∧ b≤11 then (if M=7 then 1310710 else if M=8 then 1441781 else if M=9 then 1572852 else 0) else 0) (max (if χ%2=1 then M*178324 else 0)
+  max (if u=6 ∧ b≤11 then (if M=7 then 1310710 else if M=8 then 1441781 else if M=9 then 1572852 else 0) else 0) (max (if χ%2=1 then M*178315 else 0)
     (max (if u≤g+1 ∧ b<M+g then 262144+(b+g-u)*131071 else 0)
       (if u=6 ∧ 4≤g ∧ b≤13 ∧ b≤M+3 then 262144+(b-1)*131071 else 0)))
 
@@ -1056,11 +1056,11 @@ variable {L₀ L₁ t₀ δ trim₀ trim₁ X₀ : ℕ}
 variable {M B C J V Z₁ h₀ χ ξ : ℕ}
 
 def atHeight (χ b x y L₁ M B V C J Z₁ h₀ : ℕ) :=
-  decide (262144*(C-(1049-h₀)*Z₁) ≤
+  decide (262144*(C-(1032-h₀)*Z₁) ≤
     B*(credit χ b (mainOrder M) L₁ x y h₀-J)+V*(credit χ b (bonusOrder M) L₁ x y h₀-J) + extraWeight M*(credit χ b (extraOrder M) L₁ x y h₀-J))
 
 /-- Discrete convexity between a height and the last two heights. -/
-def Chord (h a b c : ℕ) := (1049-h)*b ≤ a+(1048-h)*c
+def Chord (h a b c : ℕ) := (1032-h)*b ≤ a+(1031-h)*c
 
 theorem Chord.high {h a b c a' b' c' : ℕ} (hx : Chord h a b c)
     (hy : Chord h a' b' c') : Chord h (max a a') (max b b') (max c c') := by
@@ -1071,19 +1071,19 @@ theorem Chord.high {h a b c a' b' c' : ℕ} (hx : Chord h a b c)
   rw [max_eq_left he]
   exact hx.trans (Nat.add_le_add (le_max_left ..) (Nat.mul_le_mul_left _ (le_max_left ..)))
 
-theorem Chord.line {h : ℕ} (x y : ℕ) (hh : h≤1048) :
-    Chord h (x+y*(131071+h)) (x+y*(131071+1048)) (x+y*(131071+1049)) := by
+theorem Chord.line {h : ℕ} (x y : ℕ) (hh : h≤1031) :
+    Chord h (x+y*(131071+h)) (x+y*(131071+1031)) (x+y*(131071+1032)) := by
   unfold Chord
-  have h₀ : 1049-h = 1048-h+1 := by omega
+  have h₀ : 1032-h = 1031-h+1 := by omega
   rw [h₀]
-  have h₁ : h+(1048-h) = 1048 := by omega
+  have h₁ : h+(1031-h) = 1031 := by omega
   nlinarith only [congrArg (fun v : ℕ => v*y) h₁]
 
-theorem Chord.flat {h : ℕ} (x : ℕ) (hh : h≤1048) : Chord h x x x := by
+theorem Chord.flat {h : ℕ} (x : ℕ) (hh : h≤1031) : Chord h x x x := by
   simpa using Chord.line x 0 hh
 
-theorem baseCredit_chord (χ b M L₁ x y h : ℕ) (hl : 1≤h) (hh : h≤1048) :
-    Chord h (baseCredit χ b M L₁ x y h) (baseCredit χ b M L₁ x y 1048) (baseCredit χ b M L₁ x y 1049) := by
+theorem baseCredit_chord (χ b M L₁ x y h : ℕ) (hl : 1≤h) (hh : h≤1031) :
+    Chord h (baseCredit χ b M L₁ x y h) (baseCredit χ b M L₁ x y 1031) (baseCredit χ b M L₁ x y 1032) := by
   unfold baseCredit
   split
   · exact Chord.flat _ hh
@@ -1098,28 +1098,28 @@ theorem baseCredit_chord (χ b M L₁ x y h : ℕ) (hl : 1≤h) (hh : h≤1048) 
   all_goals rw [min_eq_left (by omega),min_eq_left (by decide),min_eq_left (by decide)]
   all_goals exact Chord.line _ _ hh
 
-theorem credit_chord (χ b M L₁ x y h : ℕ) (hl : 1≤h) (hh : h≤1048) :
-    Chord h (credit χ b M L₁ x y h) (credit χ b M L₁ x y 1048) (credit χ b M L₁ x y 1049) := by
+theorem credit_chord (χ b M L₁ x y h : ℕ) (hl : 1≤h) (hh : h≤1031) :
+    Chord h (credit χ b M L₁ x y h) (credit χ b M L₁ x y 1031) (credit χ b M L₁ x y 1032) := by
   unfold credit
   split
   · exact baseCredit_chord _ _ _ _ _ _ _ hl hh
   apply Chord.high (baseCredit_chord _ _ _ _ _ _ _ hl hh)
-  have line (p q : ℕ) : Chord h (p+q*h) (p+q*1048) (p+q*1049) := by
+  have line (p q : ℕ) : Chord h (p+q*h) (p+q*1031) (p+q*1032) := by
     unfold Chord
-    have h₀ : 1049-h=1048-h+1 := by omega
+    have h₀ : 1032-h=1031-h+1 := by omega
     rw [h₀]
-    have h₁ : h+(1048-h)=1048 := by omega
+    have h₁ : h+(1031-h)=1031 := by omega
     nlinarith only [congrArg (fun v : ℕ => v*q) h₁]
   exact line _ _
 
-theorem Chord.net {h a b c : ℕ} (hx : Chord h a b c) (hh : h≤1048) (J : ℕ) :
+theorem Chord.net {h a b c : ℕ} (hx : Chord h a b c) (hh : h≤1031) (J : ℕ) :
     Chord h (a-J) (b-J) (c-J) := by
   unfold Chord at *
   rw [Nat.mul_sub]
   apply Nat.sub_le_iff_le_add.mpr
   apply hx.trans
-  rw [show 1049-h=1048-h+1 by omega,add_mul,one_mul]
-  have hy : (1048-h)*c ≤ (1048-h)*((c-J)+J) := Nat.mul_le_mul_left _ (by omega)
+  rw [show 1032-h=1031-h+1 by omega,add_mul,one_mul]
+  have hy : (1031-h)*c ≤ (1031-h)*((c-J)+J) := Nat.mul_le_mul_left _ (by omega)
   rw [mul_add] at hy
   omega
 
@@ -1128,46 +1128,46 @@ def grant (χ b x y L₁ M B V J h : ℕ) :=
 
 def endCheck (χ b x y L₁ M B V C J Z₁ : ℕ) :=
   let f := grant χ b x y L₁ M B V J
-  decide (262144*C ≤ f 1049 ∧ f 1049 ≤ f 1048+262144*Z₁) &&
+  decide (262144*C ≤ f 1032 ∧ f 1032 ≤ f 1031+262144*Z₁) &&
     atHeight χ b x y L₁ M B V C J Z₁ 0
 
 theorem endCheck_sound {x y : ℕ} (ht : endCheck χ b x y L₁ M B V C J Z₁=true)
-    (hs : h₀≤1049) : atHeight χ b x y L₁ M B V C J Z₁ h₀=true := by
+    (hs : h₀≤1032) : atHeight χ b x y L₁ M B V C J Z₁ h₀=true := by
   simp only [endCheck,Bool.and_eq_true,decide_eq_true_eq] at ht
   obtain ⟨⟨ha,hb⟩,hc⟩ := ht
   by_cases hlo : h₀=0
   · rwa [hlo]
   rw [atHeight,decide_eq_true_eq]
-  by_cases hhi : h₀=1049
+  by_cases hhi : h₀=1032
   · rw [hhi,Nat.sub_self,zero_mul,Nat.sub_zero]
     exact ha
-  have hh : h₀≤1048 := by omega
+  have hh : h₀≤1031 := by omega
   have he (i : ℕ) := (credit_chord χ b i L₁ x y h₀ (by omega) hh).net hh J
   let f := grant χ b x y L₁ M B V J
-  have hq : (1049-h₀)*f 1048 ≤ f h₀ + (1048-h₀)*f 1049 := by
+  have hq : (1032-h₀)*f 1031 ≤ f h₀ + (1031-h₀)*f 1032 := by
     have hm := he (mainOrder M)
     have hn := he (bonusOrder M)
     have ho := he (extraOrder M)
     unfold Chord at hm hn ho
     unfold f grant
     nlinarith only [Nat.mul_le_mul_left B hm,Nat.mul_le_mul_left V hn,Nat.mul_le_mul_left (extraWeight M) ho]
-  change f 1049 ≤ f 1048+262144*Z₁ at hb
-  change 262144*C ≤ f 1049 at ha
+  change f 1032 ≤ f 1031+262144*Z₁ at hb
+  change 262144*C ≤ f 1032 at ha
   rw [Nat.mul_sub]
   apply Nat.sub_le_iff_le_add.mpr
   apply ha.trans
-  change f 1049 ≤ f h₀+_
-  have hz := Nat.mul_le_mul_left (1049-h₀) hb
-  rw [show 1049-h₀=1048-h₀+1 by omega] at hz hq ⊢
+  change f 1032 ≤ f h₀+_
+  have hz := Nat.mul_le_mul_left (1032-h₀) hb
+  rw [show 1032-h₀=1031-h₀+1 by omega] at hz hq ⊢
   nlinarith only [hz,hq]
 
 def singleRefund (χ b x y L₁ M B V C J Z₁ : ℕ) :=
   if Z₁=0 then atHeight χ b x y L₁ M B V C J Z₁ 0
   else if endCheck χ b x y L₁ M B V C J Z₁=true then true
-  else Tests.check (atHeight χ b x y L₁ M B V C J Z₁) 1050
+  else Tests.check (atHeight χ b x y L₁ M B V C J Z₁) 1033
 
 theorem singleRefund_sound {x y : ℕ} (ht : singleRefund χ b x y L₁ M B V C J Z₁=true)
-    (hl : L ≤ J) (hs : h₀≤1049) : Pays χ b u L h₀ L₁ x y M B V (C-(1049-h₀)*Z₁) := by
+    (hl : L ≤ J) (hs : h₀≤1032) : Pays χ b u L h₀ L₁ x y M B V (C-(1032-h₀)*Z₁) := by
   intro ι _ μ bal
   have hh := bal.1 (mainOrder M)
   have hh' := bal.1 (bonusOrder M)
@@ -1194,7 +1194,7 @@ def refundTest (χ b x y L₁ M B V C J Z₁ : ℕ) :=
   singleRefund χ b x y L₁ M B V C J Z₁ || decide (χ=31 ∧ b=11 ∧ M=9 ∧ V=B ∧ Z₁=0 ∧ 262144*C ≤ B*(3145704-J-J))
 
 theorem refund_sound {x y : ℕ} (ht : refundTest χ b x y L₁ M B V C J Z₁=true)
-    (hl : L ≤ J) (hs : h₀≤1049) : Pays χ b u L h₀ L₁ x y M B V (C-(1049-h₀)*Z₁) := by
+    (hl : L ≤ J) (hs : h₀≤1032) : Pays χ b u L h₀ L₁ x y M B V (C-(1032-h₀)*Z₁) := by
   rw [refundTest,Bool.or_eq_true,decide_eq_true_eq] at ht
   rcases ht with ht|⟨rfl,rfl,rfl,rfl,rfl,hC⟩
   · exact singleRefund_sound ht hl hs
@@ -1322,11 +1322,11 @@ def slideTest (b u a w z p L₀ t₀ r₀ L₁ m e δ M B C J V ξ χ Z₁ : ℕ
     (b+u+1)
 
 theorem slide_sound {L : ℕ} (h : slideTest b u a w z p L₀ t₀ r₀ L₁ m e δ M B C J V ξ χ Z₁=true)
-    (hl : L ≤ J) (hheight : h₀≤1049) : Sliding χ ξ b u a w z p L₀ t₀ r₀ L₁ m e (δ+(1049-h₀)*Z₁) L h₀ := by
+    (hl : L ≤ J) (hheight : h₀≤1032) : Sliding χ ξ b u a w z p L₀ t₀ r₀ L₁ m e (δ+(1032-h₀)*Z₁) L h₀ := by
   unfold slideTest at h
   rw [Bool.and_eq_true,Bool.and_eq_true,Bool.and_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨⟨he,hξ,ha,hw,hz,hp,hL⟩,ht⟩,h⟩ := h
-  refine ⟨hξ,ha,hw,hz,hp,hL,M,B,V,C-(1049-h₀)*Z₁,refund_sound he hl hheight,fun j hj => ?_⟩
+  refine ⟨hξ,ha,hw,hz,hp,hL,M,B,V,C-(1032-h₀)*Z₁,refund_sound he hl hheight,fun j hj => ?_⟩
   have hx := Tests.checked h (Nat.lt_succ_of_le hj)
   simp only [Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at hx
   rcases hx with ⟨hpay,(h₁|⟨⟨⟨h₁,h₂⟩,hh⟩,h₃⟩)|⟨⟨⟨h₁,h₂,h₃,h₄⟩,hh⟩,h₅⟩⟩
@@ -1958,7 +1958,7 @@ theorem Trace.further (τ : Trace ρ fam D S)
       (S.swap l) l a w (131071+D.natDegree)
       (limitAt (131071+D.natDegree) (altitude (131071+D.natDegree) H) m e+D.natDegree*a) r)
     (hz : z ∈ clearSet (toE H) jets (hits fam jets H))
-    (h₁ : 47253*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e) :
+    (h₁ : 47244*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e) :
     y ∈ Sprig.touch φ (jets z) (algebraMap E Φ (lifted E (ρ z))) i (j+1) := by
   obtain ⟨hz',hr⟩ := mem_filter.mp hz
   obtain ⟨hl,hv⟩ := mem_filter.mp hz'
@@ -2571,10 +2571,10 @@ theorem Cross.linear (hp : 0<p+q)
   exact hD.below.strict hC hp h₀ h₁
 
 theorem Cross.trapezoid (hs : allowed 131071 j m e)
-    (hi : i=131071*b ∨ 132120*b≤ i) (hj : max i (132120*b)≤j)
-    (h₀ : Cross b u a w l m e c z cashX cashY cashZ i 0) (h₁ : Cross b u a w l m e c z cashX cashY cashZ (max i (132120*b)) 1049)
-    (h₂ : Cross b u a w l m e c z cashX cashY cashZ j 0) (h₃ : Cross b u a w l m e c z cashX cashY cashZ j 1049)
-    (hh : h≤1049) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
+    (hi : i=131071*b ∨ 132103*b≤ i) (hj : max i (132103*b)≤j)
+    (h₀ : Cross b u a w l m e c z cashX cashY cashZ i 0) (h₁ : Cross b u a w l m e c z cashX cashY cashZ (max i (132103*b)) 1032)
+    (h₂ : Cross b u a w l m e c z cashX cashY cashZ j 0) (h₃ : Cross b u a w l m e c z cashX cashY cashZ j 1032)
+    (hh : h≤1032) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
     Cross b u a w l m e c z cashX cashY cashZ L h := by
   obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
   have hh₀ := (max_le hl hd)
@@ -2672,7 +2672,7 @@ variable {B V : Polynomial K} {F : Decoders} {w₀ : K}
 
 theorem exact_trace [IsAlgClosed k] (ρ : K →+* k)
     (h : Chord fam.r fam.g fam.labels B V F a w₀)
-    (lo : a+1≤B.natDegree) (hi : B.natDegree≤a+1049) :
+    (lo : a+1≤B.natDegree) (hi : B.natDegree≤a+1032) :
     ∃ D : Polynomial k,D.natDegree=B.natDegree-a ∧ Trace ρ fam D (axis ρ F V w₀) := by
   have ht : B.natDegree-a ≤ (B.map ρ).natDegree := by
     rw [Polynomial.natDegree_map]

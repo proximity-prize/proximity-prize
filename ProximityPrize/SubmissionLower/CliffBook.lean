@@ -104,7 +104,7 @@ theorem found {p : Part} {ps : List Part} {ys : List Ledger}
 
 def Bonded (P : Pay) (b u w v : ℕ) :=
   ∀ {ι : Type} [Fintype ι] {S : Split ι} {μ : ι → ℕ} {d L : ℕ},
-    S.Valid b u w d L μ → (∀ i,μ i ≤ 2*S.vertical i+S.full i+v) → Fintype.card ι=262144 → d≤132120 → award P b L d μ
+    S.Valid b u w d L μ → (∀ i,μ i ≤ 2*S.vertical i+S.full i+v) → Fintype.card ι=262144 → d≤132104 → award P b L d μ
 
 theorem bonded {ys : List Ledger}
     (h : inspect P b u w v ys (atlas (b-w) (b-w))=true) : Bonded P b u w v := by
@@ -115,7 +115,7 @@ theorem bonded {ys : List Ledger}
 
 def Backed (P : Pay) (b u w : ℕ) :=
   ∀ {ι : Type} [Fintype ι] {S : Split ι} {μ : ι → ℕ} {d L : ℕ},
-    S.Valid b u w d L μ → Fintype.card ι=262144 → d≤132120 → award P b L d μ
+    S.Valid b u w d L μ → Fintype.card ι=262144 → d≤132104 → award P b L d μ
 
 theorem backed {ys : List Ledger}
     (h : inspect P b u w (adjTwo w) ys (atlas (b-w) (b-w))=true) : Backed P b u w := by

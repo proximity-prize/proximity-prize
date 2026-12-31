@@ -548,7 +548,7 @@ variable {A B P : Polynomial k}
 
 def Comparison (pin msg : ι → k) (d : ℕ) :=
   ∀ A B : Polynomial k,B ≠ 0 → ∃ P : Polynomial k,P.natDegree ≤ d ∧ P*B ≠ A ∧
-  ∃ J : Finset ι, 178324 ≤ J.card ∧ ∀ i ∈ J,P.eval (pin i)=msg i
+  ∃ J : Finset ι, 178315 ≤ J.card ∧ ∀ i ∈ J,P.eval (pin i)=msg i
 
 theorem linear_height (d : ℕ) (hn : F≠0) (hd : F.natDegree=1) :
     F.coeff 1 ≠ 0 ∧ (F.coeff 1).natDegree ≤ excess d F ∧
@@ -592,7 +592,7 @@ theorem linear_local (hf : F ≠ 0) (hp : F.IsPrimitive) (hd : F.natDegree=1)
 theorem compare_count (hi : Function.Injective pin) (hn : Fintype.card ι=262144)
     (h : Comparison pin msg d) (hb : B≠0) (ha : A.natDegree ≤ d+e) (hb' : B.natDegree ≤ e)
     (hh : ∀ i ∈ J,B.eval (pin i)≠0 ∧ A.eval (pin i)=msg i * B.eval (pin i)) :
-    J.card ≤ d+(83820+e) := by
+    J.card ≤ d+(83829+e) := by
   obtain ⟨P,hp,hne,L,hl,hh'⟩ := h A B hb
   have hu : (P*B-A).natDegree ≤ d+e :=
     (natDegree_sub_le ..).trans (max_le (natDegree_mul_le.trans (Nat.add_le_add hp hb')) ha)
@@ -626,8 +626,8 @@ theorem single_site [CharP k 2130706433] (hp : Prime H) (hl : 2 ≤ H.totalDegre
     (ht : ∀ i,lineX (pin i) ^ (μ i) ∣ tube (pin i) (msg i) H)
     (h : Comparison pin msg d)
     (hf : F ≠ 0) (hF : F.IsPrimitive) (hd : F.natDegree=1) :
-    (∑ i,plainAt (pin i) (msg i) F) ≤ d+(83820+excess d F) ∧
-    (∑ i,plainAt (pin i) (msg i) F * μ i) ≤ altitude d H + 83820*Raw.index H +
+    (∑ i,plainAt (pin i) (msg i) F) ≤ d+(83829+excess d F) ∧
+    (∑ i,plainAt (pin i) (msg i) F * μ i) ≤ altitude d H + 83829*Raw.index H +
       (H.totalDegree+2*Raw.index H)*excess d F := by
   obtain ⟨hb,hb',ha⟩ := linear_height d hf hd
   have hh (i) (hi : i ∈ sites pin msg F) :=
@@ -724,8 +724,8 @@ theorem central_sites [CharP k 2130706433] (hp : Prime H) (hl : 2 ≤ H.totalDeg
     (ht : ∀ i,lineX (pin i) ^ (μ i) ∣ tube (pin i) (msg i) H)
     (h : Comparison pin msg d) (hw : 0<w)
     (hf : F ≠ 0) (hF : F.IsPrimitive) (hd : 0<F.natDegree) (hs : F.natDegree<2130706433) :
-    (∑ i,fullAt w (pin i) (msg i) F) ≤ d+(83820+excess d F) ∧
-    (∑ i,fullAt w (pin i) (msg i) F * μ i) ≤ altitude d H + 83820*Raw.index H +
+    (∑ i,fullAt w (pin i) (msg i) F) ≤ d+(83829+excess d F) ∧
+    (∑ i,fullAt w (pin i) (msg i) F * μ i) ≤ altitude d H + 83829*Raw.index H +
       (H.totalDegree+2*Raw.index H)*excess d F := by
   obtain ⟨n,hf₀⟩ : ∃ n,F.natDegree=n+1 := ⟨F.natDegree-1,by omega⟩
   let L := univ.filter fun i => F.natDegree≤pitch w (pin i) (msg i) F
@@ -796,8 +796,8 @@ structure Valid (b u w d L : ℕ) (μ : ι → ℕ) : Prop where
   cap : (∑ i,s.vertical i) + (∑ j ∈ s.S,j*s.slack j) + d*(s.mass+w) ≤ L
   sites : ∀ j ∈ s.S,∀ i,s.more j i ≤ s.low j i ∧ s.late j i ≤ s.more j i ∧ s.low j i+s.more j i+s.late j i ≤ s.rank j
   line : ∀ j ∈ s.S,
-    (∑ i,s.center j i) ≤ d+(83820+s.slack j) ∧
-    (∑ i,s.center j i*μ i) ≤ L+83820*u+(b+2*u)*s.slack j
+    (∑ i,s.center j i) ≤ d+(83829+s.slack j) ∧
+    (∑ i,s.center j i*μ i) ≤ L+83829*u+(b+2*u)*s.slack j
   branch : ∀ j ∈ s.S,(∑ i,s.disc j i) ≤
     d*s.rank j*(s.rank j-1) + 2*(s.rank j-1)*s.slack j
   contact : ∀ j ∈ s.S,∀ l ∈ s.S,j≠l → (∑ i,s.cross j l i) ≤
@@ -1318,10 +1318,10 @@ theorem pile_sum {α : Type} (xs : List α) (f : ι → α → ℕ) :
   | cons i l ih => simp only [pile_cons,sum_add_distrib,ih]
 
 def fixed (b u : ℕ) (p : Band) :=
-   p.disc*(132120*p.rank*(p.rank-1))+p.count*215940+p.slope*(132120*b+83820*u)
+   p.disc*(132104*p.rank*(p.rank-1))+p.count*215933+p.slope*(132104*b+83829*u)
 def own (b u : ℕ) (p : Band) :=
    p.disc*(2*(p.rank-1))+p.count+p.slope*(b+2*u)
-def pair (p q : Band) := p.join q*(132120*p.rank*q.rank)
+def pair (p q : Band) := p.join q*(132104*p.rank*q.rank)
 def spread (p q : Band) := p.join q*q.rank
 
 def flat (b u : ℕ) (xs : List Band) (p : Band) :=
@@ -1331,7 +1331,7 @@ def drift (b u : ℕ) (xs : List Band) (p : Band) :=
   own b u p + pile xs (spread p) + pile xs (fun q => q.join p*q.rank)
 
 theorem basic (h : S.Valid b u w d L μ)
-    (hd : d≤132120) (ha : L ≤ 132120*b+A)
+    (hd : d≤132104) (ha : L ≤ 132104*b+A)
     (hx : xs.map key = scheme S) (hp : p∈xs) :
     (∑ i,(charge p (obs S w i p) + bonus p (obs S w i p)*μ i)) ≤
       fixed b u p + p.slope*A + own b u p * S.slack p.times := by
@@ -1343,7 +1343,7 @@ theorem basic (h : S.Valid b u w d L μ)
   have h₂ := (sum_le_sum (s:=univ) (fun i _ => center_le (w:=w) hx i hp)).trans hf
   have h₃ := (sum_le_sum (s:=univ) (fun i _ =>
     Nat.mul_le_mul_right (μ i) (center_le (w:=w) hx i hp))).trans hg
-  have h₀ : d*p.rank*(p.rank-1)≤132120*p.rank*(p.rank-1) :=
+  have h₀ : d*p.rank*(p.rank-1)≤132104*p.rank*(p.rank-1) :=
     Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ hd)
   change (∑ i, ((p.disc*(obs S w i p).norm + p.count*(obs S w i p).full p.rank) +
     p.slope*(obs S w i p).full p.rank*μ i)) ≤ _
@@ -1354,7 +1354,7 @@ theorem basic (h : S.Valid b u w d L μ)
   linarith only [Nat.mul_le_mul_left p.disc h₀,Nat.mul_le_mul_left p.count hd,Nat.mul_le_mul_left p.slope ha]
 
 theorem coupled (h : S.Valid b u w d L μ)
-    (hd : d≤132120) (hx : xs.map key = scheme S) (hp : p∈xs) (hq : q∈xs) :
+    (hd : d≤132104) (hx : xs.map key = scheme S) (hp : p∈xs) (hq : q∈xs) :
     (∑ i,p.join q*(obs S w i p).dot (obs S w i q)) ≤
       pair p q + spread p q * S.slack p.times + p.join q*p.rank*S.slack q.times := by
   by_cases hh : p.times=q.times
@@ -1365,7 +1365,7 @@ theorem coupled (h : S.Valid b u w d L μ)
   have hc := h.contact _ hi _ hj hh
   rw [he,hj'] at hc
   have hb := (sum_le_sum (s:=univ) (fun i _ => dot_le (w:=w) S i p q)).trans hc
-  have h₀ : d*p.rank*q.rank ≤ 132120*p.rank*q.rank :=
+  have h₀ : d*p.rank*q.rank ≤ 132104*p.rank*q.rank :=
     Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ hd)
   rw [←mul_sum]
   refine (Nat.mul_le_mul_left _ hb).trans ?_
@@ -1373,7 +1373,7 @@ theorem coupled (h : S.Valid b u w d L μ)
   linarith only [Nat.mul_le_mul_left (p.join q) h₀]
 
 theorem loose (h : S.Valid b u w d L μ)
-    (hd : d≤132120) (ha : L ≤ 132120*b+A)
+    (hd : d≤132104) (ha : L ≤ 132104*b+A)
     (hx : xs.map key = scheme S) (hp : p∈xs) :
     (∑ i, fare (obs S w i) xs (μ i) p) ≤
       flat b u xs p + p.slope*A + (own b u p + pile xs (spread p)) * S.slack p.times +
