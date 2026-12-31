@@ -1,4 +1,0 @@
-import ProximityPrize.SubmissionLower.FS16Arc064
-import ProximityPrize.SubmissionLower.FS16Bentcrop6_16
-set_option Elab.async false
-set_option linter.all false

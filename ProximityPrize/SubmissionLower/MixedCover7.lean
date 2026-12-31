@@ -1,0 +1,175 @@
+import ProximityPrize.SubmissionLower.TwinRowData
+import ProximityPrize.SubmissionLower.MixedBand
+set_option linter.all false
+
+set_option Elab.async false
+
+private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
+set_option Elab.async false
+set_option linter.all false
+set_option maxHeartbeats 36000000
+set_option maxRecDepth 32000
+namespace Aster71.Step14
+open Bevel TwinRowData
+section
+private theorem mc4P0:MixedCovered ⟨9,7,3,0,0,0⟩ 2 1179639 1630474:=
+ mixedScanned (xs:=readSequence 1179639 [(rt722,0x6445ea10f5e7b570954536770f63377557fda),(rt726,0x662abce4af08bb41f342fa776b7337756b521),(rt722,0x679c23d726fb00a2d142c8780c933775798b1),(rt723,0x689ee38a709fe8ebbd420e7852233775838ca),(rt725,0x69a932d12f74548e25412c788f6337758e109)]) Kq
+private theorem mc4P1:MixedCovered ⟨9,7,3,0,0,0⟩ 2 1630474 1785938:=
+ mixedScanned (xs:=readSequence 1630474 [(rt725,0x6aae7e89580db906c74136790bc3377598325),(rt724,0x6b886cd2c81d4cb2b041167966733775a0954),(rt726,0x6c3c096a54e136f51540e879aac33775a77e7),(rt726,0x6cd515975c09bddc9b403c79bb433775ad704),(rt724,0x6d7b431c6d8e77ac803f7e79cbf33775b4051)]) Kq
+private theorem mc4P2:MixedCovered ⟨9,7,3,0,0,0⟩ 2 1785938 1909563:=
+ mixedScanned (xs:=readSequence 1785938 [(rt724,0x6e2bd03ff9c3f6f95b3f8c7a20e33775bae84),(rt724,0x6ed99e962dfe2b74643f967a72f33775c1a66),(rt724,0x6f7b0a639ea723d6f83f9a7abd233775c7e21),(rt724,0x700a440dd820ce9f6b3f987afce33775cd650),(rt724,0x70876ff69381437cf53f987b35133775d233a)]) Kq
+private theorem mc4P3:MixedCovered ⟨9,7,3,0,0,0⟩ 2 1909563 1930000:=
+ mixedScanned (xs:=readSequence 1909563 [(rt725,0x70efa54dac61d5e8933f0c7b33a33775d6381),(rt726,0x7108397ec0707621b93e947b15633775d730f)]) Kq
+theorem n2Ka:MixedCovered ⟨9,7,3,0,0,0⟩ 2 1179639 1930000:=((mc4P0.join mc4P1).join (mc4P2.join mc4P3))
+private theorem mc4P4:MixedCovered ⟨10,7,3,0,0,0⟩ 0 1310710 1761929:=
+ mixedScanned (xs:=readSequence 1310710 [(rt737,0x6bd50de2cbb7788103454878973391e570831),(rt759,0x6e271b9e05fe1adf06448079728391e586434),(rt750,0x6fdac3bf04ce896c87428279a61391e596820),(rt737,0x714b6aaff4c2ec58cd42c07a5b3391e5a3c17),(rt729,0x7269b996110bac38d142247aa96391e5ae288)]) Kq
+private theorem mc4P5:MixedCovered ⟨10,7,3,0,0,0⟩ 0 1761929 1949982:=
+ mixedScanned (xs:=readSequence 1761929 [(rt727,0x7384b748c97b2f069e40b87ab35391e5b8b0f),(rt750,0x749ca6f498ce8ce13c40fc7b426391e5c2d26),(rt750,0x75a0f33c91e5caf7c440fe7bb3c391e5cc41e),(rt750,0x76899b88eda2c7f55540fc7c178391e5d4aa6),(rt728,0x775113c0a10cec52fc3f127bc48391e5dc11d)]) Kq
+private theorem mc4P6:MixedCovered ⟨10,7,3,0,0,0⟩ 0 1949982 1950000:=
+ mixedScanned (xs:=readSequence 1949982 [(rt750,0x775840db7376f9f05840fc7c700391e5dc12f)]) Kq
+theorem n2I6:MixedCovered ⟨10,7,3,0,0,0⟩ 0 1310710 1950000:=(mc4P4.join (mc4P5.join mc4P6))
+private theorem mc4P7:MixedCovered ⟨11,7,3,0,0,0⟩ 3 1441781 1894817:=
+ mixedScanned (xs:=readSequence 1441781 [(rt757,0x94d66086a69ec4a0b44a2e81b7042c71916b4),(rt757,0x97bb8e42bc6032cec448588237f42c71a596c),(rt757,0x99bcabb8ba2cb8b7aa485882eb442c71b3132),(rt752,0x9bd995cfd653a586f1462a82f7f42c71c1ec7),(rt758,0x9dbcf810ccf8d245e2468083b8b42c71ce9a0)]) Kq
+private theorem mc4P8:MixedCovered ⟨11,7,3,0,0,0⟩ 3 1894817 1990000:=
+ mixedScanned (xs:=readSequence 1894817 [(rt758,0x9f52cb1a5a2670bdd6467e8442942c71d94bb),(rt751,0xa0e57d572524cb44f044a28427b42c71e44ac),(rt758,0xa1322931c3bdf9faf4467e84e5242c71e5d6f)]) Kq
+theorem n2Jh:MixedCovered ⟨11,7,3,0,0,0⟩ 3 1441781 1990000:=(mc4P7.join mc4P8)
+private theorem mc4P9:MixedCovered ⟨11,7,3,0,0,0⟩ 0 1441781 1907006:=
+ mixedScanned (xs:=readSequence 1441781 [(rt760,0x94ae84f9703bdcb2b34a3481aef42c7190b29),(rt757,0x97ca55f5f7210d50f548588241e42c71a6561),(rt757,0x99e98dcd36c6cfdaa4485882ff342c71b492f),(rt761,0x9c147b2181d131807646448318842c71c3c74),(rt758,0x9e201770c9df0b4c8c467e83de942c71d193d)]) Kq
+private theorem mc4P10:MixedCovered ⟨11,7,3,0,0,0⟩ 0 1907006 1990000:=
+ mixedScanned (xs:=readSequence 1907006 [(rt758,0x9fceb1a1c818edbeb5467e8471342c71dce4f),(rt751,0xa1137772267f5c9d0844a2843b442c71e5d6f)]) Kq
+theorem n2Je:MixedCovered ⟨11,7,3,0,0,0⟩ 0 1441781 1990000:=(mc4P9.join mc4P10)
+private theorem mc4P11:MixedCovered ⟨13,7,3,0,0,0⟩ 6 1703923 2151276:=
+ mixedScanned (xs:=readSequence 1703923 [(rt736,0xb5dafc6eecb32f8d5049e2870514634dc6b49),(rt739,0xb9898f7124c03d160d490e87dbc4634ddbf9f),(rt736,0xbc9a816d7265de71b9472e881f14634dedf4b),(rt736,0xbf970700c9442dcd3d473a890304634dff08f),(rt738,0xc20549f69854431bfa454e88ff24634e0d36b)]) Kq
+private theorem mc4P12:MixedCovered ⟨13,7,3,0,0,0⟩ 6 2151276 2160000:=
+ mixedScanned (xs:=readSequence 2151276 [(rt736,0xc276846c1bd22fb881472e89d3e4634e0f57f)]) Kq
+theorem n2JA:MixedCovered ⟨13,7,3,0,0,0⟩ 6 1703923 2160000:=(mc4P11.join mc4P12)
+theorem n2JG:MixedCovered ⟨14,7,3,0,0,0⟩ 4 1834994 2280000:=
+ mixedScanned (xs:=readSequence 1834994 [(rt741,0x7825ff88331e27110b419a7956240031ef74d),(rt755,0x7af669217276520b6640427a0604003208f19),(rt743,0x7d5e1a6c4c385d37a83e647a4ac400321edd8),(rt744,0x7eef36d18511834b1d3e9c7aff9400322ca3f)]) Kq
+theorem n2JP:MixedCovered ⟨15,7,3,0,0,0⟩ 5 1966065 2320000:=
+ mixedScanned (xs:=readSequence 1966065 [(rt745,0xac68e085ea4bb3e37c45a2844824b2de189a1),(rt746,0xb100684e3e29dc274d43e4850d24b2de3667f)]) Kq
+theorem n2JS:MixedCovered ⟨16,7,3,0,0,0⟩ 0 2097136 2380000:=
+ mixedScanned (xs:=readSequence 2097136 [(rt747,0xa7650680057fe22edc436e81bfa4a9223efd5),(rt748,0xa84b6456f7196551e642e881d1e4a922450df)]) Kq
+theorem n2J0:MixedCovered ⟨17,7,3,0,0,0⟩ 0 2228207 2480000:=
+ mixedScanned (xs:=readSequence 2228207 [(rt749,0x1590ce20cf6d18e8aa4500e9a8f15e1365d77f)]) Kq
+end
+section
+private theorem mc5P0:MixedCovered ⟨9,7,3,0,0,0⟩ 3 1179639 1634910:=
+ mixedScanned (xs:=readSequence 1179639 [(rt722,0x648942355e3aff06c54536772f1337755a7b6),(rt726,0x666464a04de831cba142fa77863337756d7e6),(rt722,0x67c6f6d56c4867714d42c878202337757b231),(rt723,0x68c0f193ce0063f267420e786173377584cf8),(rt725,0x69c68746eab83120e8412e789cf337758f25d)]) Kq
+private theorem mc5P1:MixedCovered ⟨9,7,3,0,0,0⟩ 3 1634910 1784157:=
+ mixedScanned (xs:=readSequence 1634910 [(rt725,0x6ac7eef77c7b5301b141367916f3377599215),(rt724,0x6b9c777684b3d8de1a4114796e733775a14da),(rt722,0x6c3af8d8c548707586407a7987433775a7653),(rt725,0x6ccfb247d8f569bb8b402e79b3c33775ad2da),(rt724,0x6d71877f79d24bcd3d3f7879c4f33775b395c)]) Kq
+private theorem mc5P2:MixedCovered ⟨9,7,3,0,0,0⟩ 3 1784157 1906474:=
+ mixedScanned (xs:=readSequence 1784157 [(rt724,0x6e1aa7ecb832a14ec63f807a14733775ba2d4),(rt724,0x6ec73710506c1f39ae3f947a69633775c0e36),(rt724,0x6f687dffd1a55280b43f9a7ab4333775c71e5),(rt724,0x6ff88c1996d82869513f9a7af5033775cca9b),(rt724,0x707528bdfad6552b873f967b2b933775d1729)]) Kq
+private theorem mc5P3:MixedCovered ⟨9,7,3,0,0,0⟩ 3 1906474 1930000:=
+ mixedScanned (xs:=readSequence 1906474 [(rt726,0x70d78041387e7331b93e947afef33775d53e9),(rt726,0x7109c7d182ae56e3cc3e947b15733775d730f)]) Kq
+theorem n2Kb:MixedCovered ⟨9,7,3,0,0,0⟩ 3 1179639 1930000:=((mc5P0.join mc5P1).join (mc5P2.join mc5P3))
+private theorem mc5P4:MixedCovered ⟨10,7,3,0,0,0⟩ 1 1310710 1762157:=
+ mixedScanned (xs:=readSequence 1310710 [(rt737,0x6bf3ab1f4a0555e232454878a41391e57185e),(rt759,0x6e2b17c385554be4d1448079732391e5864ff),(rt728,0x6fd76bfaa26aaf3a4b428479a42391e5964cd),(rt728,0x71589545b9babf975742847a4e9391e5a43dd),(rt729,0x726ca09cf9d17f57e341e07a948391e5ae36c)]) Kq
+private theorem mc5P5:MixedCovered ⟨10,7,3,0,0,0⟩ 1 1762157 1945555:=
+ mixedScanned (xs:=readSequence 1762157 [(rt727,0x73851e568cf78fb24340b27ab0b391e5b8a25),(rt750,0x7496b7470adfa42a8140fc7b3ed391e5c2860),(rt750,0x7593da1cb04fffe20140fe7bad1391e5cbb29),(rt750,0x7674b4b8897eeeb05740fc7c0d7391e5d3d2b),(rt729,0x77358f185d955885993f007bb1b391e5dafd2)]) Kq
+private theorem mc5P6:MixedCovered ⟨10,7,3,0,0,0⟩ 1 1945555 1950000:=
+ mixedScanned (xs:=readSequence 1945555 [(rt750,0x775a78aa8c773e31c540fc7c701391e5dc12f)]) Kq
+theorem n2I7:MixedCovered ⟨10,7,3,0,0,0⟩ 1 1310710 1950000:=(mc5P4.join (mc5P5.join mc5P6))
+private theorem mc5P7:MixedCovered ⟨11,7,3,0,0,0⟩ 4 1441781 1892579:=
+ mixedScanned (xs:=readSequence 1441781 [(rt751,0x94c05cc47d019c30d149da8196242c7190d4a),(rt753,0x979cffc1b018a50db4480e8216242c71a4c5a),(rt757,0x998defd74165e3e3c7485882d9542c71b1b9c),(rt752,0x9b94c6b3178c991a52461482d7b42c71bffc3),(rt761,0x9da797295930723d1c463c839a842c71ce0e2)]) Kq
+private theorem mc5P8:MixedCovered ⟨11,7,3,0,0,0⟩ 4 1892579 1990000:=
+ mixedScanned (xs:=readSequence 1892579 [(rt758,0x9f31cb0641c0e9673e467e8435c42c71d84e9),(rt753,0xa0c2bb7b8a1c4f1724443883f6142c71e3578),(rt758,0xa13688ee91ddc6c2d4467e84e5242c71e5d6f)]) Kq
+theorem n2Ji:MixedCovered ⟨11,7,3,0,0,0⟩ 4 1441781 1990000:=(mc5P7.join mc5P8)
+private theorem mc5P9:MixedCovered ⟨11,7,3,0,0,0⟩ 1 1441781 1907198:=
+ mixedScanned (xs:=readSequence 1441781 [(rt760,0x94e94be01a3bc3b0514a3481c2542c71921e4),(rt753,0x97ec6f74c94ab60cc84854824b242c71a7203),(rt757,0x99f76b56370d42132448588302a42c71b4d52),(rt761,0x9c21c1586c0d03ba884644831bd42c71c408f),(rt761,0x9e24300d418893eba1464483cb542c71d19fd)]) Kq
+private theorem mc5P10:MixedCovered ⟨11,7,3,0,0,0⟩ 1 1907198 1990000:=
+ mixedScanned (xs:=readSequence 1907198 [(rt758,0x9fcd955fd754103191467e846f842c71dcc3a),(rt751,0xa11781f6ad56e8607244a2843b442c71e5d6f)]) Kq
+theorem n2Jf:MixedCovered ⟨11,7,3,0,0,0⟩ 1 1441781 1990000:=(mc5P9.join mc5P10)
+private theorem mc5P11:MixedCovered ⟨13,7,3,0,0,0⟩ 7 1703923 2147044:=
+ mixedScanned (xs:=readSequence 1703923 [(rt736,0xb5e0ba4687f691d63a49e2870514634dc6b49),(rt739,0xb97fa827dbd237710b490e87d744634ddba42),(rt736,0xbc8ebc1a4a983d0194472e881a44634ded968),(rt736,0xbf8693a541cb59c364473888fc04634dfe8eb),(rt740,0xc1dc9c24d2e3c0a464453e88ebd4634e0c2e3)]) Kq
+private theorem mc5P12:MixedCovered ⟨13,7,3,0,0,0⟩ 7 2147044 2160000:=
+ mixedScanned (xs:=readSequence 2147044 [(rt736,0xc27be87f32104fc95b472e89d3e4634e0f57f)]) Kq
+theorem n2JB:MixedCovered ⟨13,7,3,0,0,0⟩ 7 1703923 2160000:=(mc5P11.join mc5P12)
+theorem n2JH:MixedCovered ⟨14,7,3,0,0,0⟩ 5 1834994 2280000:=
+ mixedScanned (xs:=readSequence 1834994 [(rt741,0x77e683a4b613fa78a1419a793a640031ed27a),(rt755,0x7aa811ce7d7a4e0d17404279e46400320618b),(rt743,0x7d03a1b2c4d7c22ee63e647a24f400321b916),(rt744,0x7ef38de5de85bd55ee3e9c7aff9400322ca3f)]) Kq
+theorem n2JQ:MixedCovered ⟨15,7,3,0,0,0⟩ 6 1966065 2320000:=
+ mixedScanned (xs:=readSequence 1966065 [(rt745,0xacac91d864e429a66445a2845b04b2de1a13a),(rt746,0xb10cf4bcacdeb0623d43e4850e94b2de3667f)]) Kq
+theorem n2JT:MixedCovered ⟨16,7,3,0,0,0⟩ 1 2097136 2380000:=
+ mixedScanned (xs:=readSequence 2097136 [(rt747,0xa76d7db0509eab1ba8436e81bf94a9223efc1),(rt748,0xa85317ec5f49c4d07c42e881d1e4a922450df)]) Kq
+theorem n2J1:MixedCovered ⟨17,7,3,0,0,0⟩ 1 2228207 2480000:=
+ mixedScanned (xs:=readSequence 2228207 [(rt749,0x159221854098e2c13e4500e9a8f15e1365d77f)]) Kq
+end
+section
+private theorem mc6P0:MixedCovered ⟨9,7,3,0,0,0⟩ 4 1179639 1632185:=
+ mixedScanned (xs:=readSequence 1179639 [(rt722,0x648b1a7de07123ee884536772f1337755a7b6),(rt726,0x665dc32bdf9bce2f5142fa77824337756d2c7),(rt722,0x67bffd8e4667b313ef42c8781c3337757ad0f),(rt723,0x68b626169ca27c9c3a420e785bb3377584564),(rt726,0x69b6b6bfbd42554014412278917337758e7b8)]) Kq
+private theorem mc6P1:MixedCovered ⟨9,7,3,0,0,0⟩ 4 1632185 1779569:=
+ mixedScanned (xs:=readSequence 1632185 [(rt725,0x6ab91e9ceae6b5316c4136790f83377598827),(rt724,0x6b8da84f31f12881d941147967033775a0ae7),(rt726,0x6c294f68a52f3caaee4076797d433775a6a82),(rt722,0x6cbac1fb7532e99440405279b4c33775ac4cd),(rt724,0x6d564cae9a3f82f5d13f7079b5533775b2770)]) Kq
+private theorem mc6P2:MixedCovered ⟨9,7,3,0,0,0⟩ 4 1779569 1901902:=
+ mixedScanned (xs:=readSequence 1779569 [(rt724,0x6dfe0b5c34d78bd88a3f7e7a06433775b9045),(rt724,0x6ea75e61b514bd75203f8e7a58533775bf98e),(rt724,0x6f48e5f0fd251183cd3f987aa4b33775c5d98),(rt724,0x6fda7240237ff8b8643f9c7ae7933775cb74a),(rt724,0x7059661bf34435236a3f9e7b21433775d054d)]) Kq
+private theorem mc6P3:MixedCovered ⟨9,7,3,0,0,0⟩ 4 1901902 1930000:=
+ mixedScanned (xs:=readSequence 1901902 [(rt724,0x70bb953ea484c686523ed07b06733775d419f),(rt726,0x710b0ea110743b1dff3e947b15633775d730f)]) Kq
+theorem n2Kc:MixedCovered ⟨9,7,3,0,0,0⟩ 4 1179639 1930000:=((mc6P0.join mc6P1).join (mc6P2.join mc6P3))
+private theorem mc6P4:MixedCovered ⟨10,7,3,0,0,0⟩ 2 1310710 1761859:=
+ mixedScanned (xs:=readSequence 1310710 [(rt737,0x6c1325417e6b692803454878b15391e572905),(rt759,0x6e2d6a1413a0f6bfab448079730391e5864d7),(rt728,0x6fd5159c4258d0937f426e799bd391e59628d),(rt728,0x7157f5c9bb4806d4f442847a4d7391e5a4264),(rt729,0x726d1a95ce7d98db01420c7aa19391e5ae242)]) Kq
+private theorem mc6P5:MixedCovered ⟨10,7,3,0,0,0⟩ 2 1761859 1941040:=
+ mixedScanned (xs:=readSequence 1761859 [(rt727,0x737ed8cafa05892c5640a87aa9d391e5b8542),(rt750,0x748a4aba157e4e1f2540fc7b387391e5c1fd6),(rt727,0x758345a5dc191e00d640a47b874391e5cb138),(rt750,0x765fcb642ab077c96240fc7c036391e5d2fb0),(rt727,0x771a5302fab899e0733f3a7bb92391e5d9e2f)]) Kq
+private theorem mc6P6:MixedCovered ⟨10,7,3,0,0,0⟩ 2 1941040 1950000:=
+ mixedScanned (xs:=readSequence 1941040 [(rt750,0x775c91710e648895b140fc7c700391e5dc12f)]) Kq
+theorem n2I8:MixedCovered ⟨10,7,3,0,0,0⟩ 2 1310710 1950000:=(mc6P4.join (mc6P5.join mc6P6))
+private theorem mc6P7:MixedCovered ⟨11,7,3,0,0,0⟩ 5 1441781 1890537:=
+ mixedScanned (xs:=readSequence 1441781 [(rt751,0x94f2f28d031102b22949da81a6942c71920aa),(rt753,0x97abef0544459865ca480e821a142c71a511c),(rt758,0x99780b481d5b492a16467e823cf42c71b157f),(rt751,0x9b8d819957c25c01f9461282d3642c71bfb3a),(rt761,0x9d986dc0a19fdbbb31462e838f542c71cd8e8)]) Kq
+private theorem mc6P8:MixedCovered ⟨11,7,3,0,0,0⟩ 5 1890537 1990000:=
+ mixedScanned (xs:=readSequence 1890537 [(rt758,0x9f11b0a8abf9da0bad467e8429442c71d7579),(rt752,0xa09a3213fbdf43d3a1443083e4742c71e2298),(rt758,0xa13b9acf78318cca76467e84e5342c71e5d6f)]) Kq
+theorem n2Jj:MixedCovered ⟨11,7,3,0,0,0⟩ 5 1441781 1990000:=(mc6P7.join mc6P8)
+private theorem mc6P9:MixedCovered ⟨11,7,3,0,0,0⟩ 2 1441781 1904819:=
+ mixedScanned (xs:=readSequence 1441781 [(rt760,0x94fe8e50ccaea8bd284a3481c8642c7192901),(rt757,0x97e94e97e5f3b979d048588249942c71a6ea1),(rt757,0x99eeebe8d28a89e1d8485882fe542c71b4822),(rt761,0x9c0e5f9320a85c9da046448313b42c71c367e),(rt761,0x9e11c8049cdfaa545a464483c3d42c71d10b2)]) Kq
+private theorem mc6P10:MixedCovered ⟨11,7,3,0,0,0⟩ 2 1904819 1990000:=
+ mixedScanned (xs:=readSequence 1904819 [(rt758,0x9fad9e308cf05ae73a467e8463142c71dbcde),(rt751,0xa11b8c7dbcf4baa0dc44a2843b442c71e5d6f)]) Kq
+theorem n2Jg:MixedCovered ⟨11,7,3,0,0,0⟩ 2 1441781 1990000:=(mc6P9.join mc6P10)
+theorem n2Ju:MixedCovered ⟨13,7,3,0,0,0⟩ 0 1703923 2160000:=
+ mixedScanned (xs:=readSequence 1703923 [(rt762,0xb661a189b0b6eee03b4aee878c14634dc9ff8),(rt739,0xba21c649abc47d75d7490e881284634de00dd),(rt738,0xbdc8a3eb414a57686b478688a104634df5698),(rt736,0xc0d957a4c6e810e689472e896544634e06e39),(rt736,0xc25663f7eaf0ef8014472e89d3f4634e0f57f)]) Kq
+theorem n2JJ:MixedCovered ⟨14,7,3,0,0,0⟩ 7 1834994 2280000:=
+ mixedScanned (xs:=readSequence 1834994 [(rt755,0x774731832cde8f3cc8411278c6d40031e79c3),(rt763,0x7a0eab139dbb2fe79b3fd07979f4003200b72),(rt743,0x7c2febca33c1c9cac23e2879b674003213f8f),(rt744,0x7e6182af6d400bcf533e9c7ac2240032274da),(rt744,0x7efc647a1ca4178fa43e9c7affa400322ca3f)]) Kq
+theorem n2JN:MixedCovered ⟨15,7,3,0,0,0⟩ 3 1966065 2320000:=
+ mixedScanned (xs:=readSequence 1966065 [(rt745,0xabe9a615d1f32d5b7645a28424d4b2de15d7c),(rt746,0xb0ad83dad13849305643e484f814b2de34c29),(rt746,0xb0f0da46bd81617e3843e4850cb4b2de3667f)]) Kq
+theorem n2JY:MixedCovered ⟨16,7,3,0,0,0⟩ 6 2097136 2380000:=
+ mixedScanned (xs:=readSequence 2097136 [(rt747,0xa798047533b46b0b7d432881a514a9223f397),(rt748,0xa87967b0760fc44e1342e881d1d4a922450df)]) Kq
+theorem n2J6:MixedCovered ⟨17,7,3,0,0,0⟩ 6 2228207 2480000:=
+ mixedScanned (xs:=readSequence 2228207 [(rt756,0x157a2ce928427467d464e0c996555e1365d77f)]) Kq
+end
+section
+private theorem mc7P0:MixedCovered ⟨9,7,3,0,0,0⟩ 0 1179639 1636348:=
+ mixedScanned (xs:=readSequence 1179639 [(rt764,0x645f4e5ef72f841a07458a772fd3377558da4),(rt726,0x66446d82d7dd3ad4d24308777cc337756c6b9),(rt722,0x67b13ad494223209c842c678174337757a75a),(rt723,0x68ba726595f1f069f2420e786073377584ba7),(rt725,0x69cb617b14f5b22b3d413678a38337758f7fb)]) Kq
+private theorem mc7P1:MixedCovered ⟨9,7,3,0,0,0⟩ 0 1636348 1794532:=
+ mixedScanned (xs:=readSequence 1636348 [(rt725,0x6acecc1d97b9d606114136791be33775998ac),(rt725,0x6bb3d84709647d1f8c413c7987933775a25f5),(rt722,0x6c5936be35a9483efe4054798b333775a8bb3),(rt724,0x6cfba94b52e95710253f7e7992e33775af215),(rt724,0x6dae2ad4f142840aef3f8c79e8f33775b61e3)]) Kq
+private theorem mc7P2:MixedCovered ⟨9,7,3,0,0,0⟩ 0 1794532 1916234:=
+ mixedScanned (xs:=readSequence 1794532 [(rt724,0x6e647732b06554ff973f967a3f133775bd361),(rt724,0x6f1183079cdcc80b253f967a8d533775c3e82),(rt724,0x6fb0c65ad054c0ca493f987ad5d33775ca0d7),(rt724,0x703ea88d81da8115383f9a7b16533775cf833),(rt724,0x70af0b53c3e136583d3ede7b08233775d3d49)]) Kq
+private theorem mc7P3:MixedCovered ⟨9,7,3,0,0,0⟩ 0 1916234 1930000:=
+ mixedScanned (xs:=readSequence 1916234 [(rt726,0x7105646c072c387ec53e947b15633775d730f)]) Kq
+theorem n2J8:MixedCovered ⟨9,7,3,0,0,0⟩ 0 1179639 1930000:=((mc7P0.join mc7P1).join (mc7P2.join mc7P3))
+private theorem mc7P4:MixedCovered ⟨10,7,3,0,0,0⟩ 6 1310710 1752489:=
+ mixedScanned (xs:=readSequence 1310710 [(rt737,0x6c534c2fdc86490fd8450078b82391e574a83),(rt727,0x6e4b3d46d28534fd20440a795c1391e587304),(rt750,0x6fe97a2274d2726726425479999391e5969d3),(rt729,0x713800c6f13017e20a42267a1ea391e5a2b19),(rt727,0x72351fbe1ed1dcd13441a27a646391e5abda8)]) Kq
+private theorem mc7P5:MixedCovered ⟨10,7,3,0,0,0⟩ 6 1752489 1922222:=
+ mixedScanned (xs:=readSequence 1752489 [(rt727,0x73318912cdd6017f3d40887a7a7391e5b5358),(rt750,0x7425a7c7077ee2192b40fc7b08e391e5be01f),(rt727,0x751d0bca281d7ffdbd40967b535391e5c7196),(rt728,0x75ea519c39bc54862b40447b8f3391e5ce7e1),(rt728,0x76a61e5166e31510cd40407bde2391e5d54ad)]) Kq
+private theorem mc7P6:MixedCovered ⟨10,7,3,0,0,0⟩ 6 1922222 1950000:=
+ mixedScanned (xs:=readSequence 1922222 [(rt729,0x7757e98339f02db80c3ee87bb3b391e5dbe2e),(rt750,0x7766c7aa49e2d33fef40fc7c700391e5dc12f)]) Kq
+theorem n2Jc:MixedCovered ⟨10,7,3,0,0,0⟩ 6 1310710 1950000:=(mc7P4.join (mc7P5.join mc7P6))
+private theorem mc7P7:MixedCovered ⟨11,7,3,0,0,0⟩ 6 1441781 1884365:=
+ mixedScanned (xs:=readSequence 1441781 [(rt751,0x94c894715dba72e4bb49da8196242c7190d4a),(rt752,0x978d7d9f7608c9954747dc81fe942c71a4298),(rt751,0x996f7867cdb5cf602647328270e42c71b0ec1),(rt751,0x9b7682925897b6d185460682c6442c71befd3),(rt761,0x9d638e94f1039a4b2d4600836c542c71cc0cc)]) Kq
+private theorem mc7P8:MixedCovered ⟨11,7,3,0,0,0⟩ 6 1884365 1990000:=
+ mixedScanned (xs:=readSequence 1884365 [(rt752,0x9ed8da139fd25c1f62453283a4242c71d5eb4),(rt752,0xa055ff533e94876195442283c7542c71e03b8),(rt751,0xa12bb6fc025deb8d9f44a2843b442c71e5d6f)]) Kq
+theorem n2Jk:MixedCovered ⟨11,7,3,0,0,0⟩ 6 1441781 1990000:=(mc7P7.join mc7P8)
+private theorem mc7P9:MixedCovered ⟨12,7,3,0,0,0⟩ 0 1572852 2048033:=
+ mixedScanned (xs:=readSequence 1572852 [(rt733,0x200a6ec5811c58f4883104582252b031af734),(rt733,0x20ab35e994bd5446692f9c5864c2b031c41e1),(rt733,0x213900fd9ab691c80a2f9c590052b031d5e4f),(rt731,0x21aa20a7025ee98f162e4c5907f2b031e46df),(rt735,0x22255c5cf8dbedcfec2e64599552b031f4020)]) Kq
+private theorem mc7P10:MixedCovered ⟨12,7,3,0,0,0⟩ 0 2048033 2120000:=
+ mixedScanned (xs:=readSequence 2048033 [(rt735,0x22940a76884fc6cb2d2e645a0b72b03201dc7),(rt735,0x22b1e763483675242e2e645a2b32b0320593f)]) Kq
+theorem n2Jm:MixedCovered ⟨12,7,3,0,0,0⟩ 0 1572852 2120000:=(mc7P9.join mc7P10)
+private theorem mc7P11:MixedCovered ⟨13,7,3,0,0,0⟩ 5 1703923 2159587:=
+ mixedScanned (xs:=readSequence 1703923 [(rt736,0xb5d53eaa8a30d55ccf49e2870514634dc6b49),(rt739,0xb9929c79948f2c94a4490e87e004634ddc4b0),(rt740,0xbcd21f29343bdb9af7474c883be4634def530),(rt736,0xbfcccef4525c114e9b472e890fa4634e00580),(rt740,0xc2599e8bfc72bdf1af4556891c14634e0f3e2)]) Kq
+private theorem mc7P12:MixedCovered ⟨13,7,3,0,0,0⟩ 5 2159587 2160000:=
+ mixedScanned (xs:=readSequence 2159587 [(rt736,0xc27157af38da15ca9c472e89d3f4634e0f57f)]) Kq
+theorem n2Jz:MixedCovered ⟨13,7,3,0,0,0⟩ 5 1703923 2160000:=(mc7P11.join mc7P12)
+theorem n2JF:MixedCovered ⟨14,7,3,0,0,0⟩ 3 1834994 2280000:=
+ mixedScanned (xs:=readSequence 1834994 [(rt741,0x780023debbcbe667c4419a7948440031ee4e4),(rt755,0x7afa3df7fd819c800d40427a09640032093ab),(rt743,0x7d85210bec5d8e53603e647a5c040032205ea),(rt744,0x7eeadfccdb364a19fa3e9c7aff9400322ca3f)]) Kq
+theorem n2JO:MixedCovered ⟨15,7,3,0,0,0⟩ 4 1966065 2320000:=
+ mixedScanned (xs:=readSequence 1966065 [(rt745,0xac281b65979d0f330245a2843624b2de17321),(rt746,0xb0dfafbedc839b094d43e4850564b2de35d3b),(rt746,0xb0f794e6dcfc7c58d343e4850cb4b2de3667f)]) Kq
+theorem n2JZ:MixedCovered ⟨16,7,3,0,0,0⟩ 7 2097136 2380000:=
+ mixedScanned (xs:=readSequence 2097136 [(rt747,0xa7aa94e2e55796ea64432881a834a9223f7a4),(rt748,0xa8814ece01fce9e62e42e881d1e4a922450df)]) Kq
+theorem n2J7:MixedCovered ⟨17,7,3,0,0,0⟩ 7 2228207 2480000:=
+ mixedScanned (xs:=readSequence 2228207 [(rt756,0x157b7a7925dc17f4d7e4e0c996555e1365d77f)]) Kq
+end
+end Aster71.Step14
