@@ -1,0 +1,7 @@
+import ProximityPrize.SubmissionLower.EntryTrailL3
+import ProximityPrize.SubmissionLower.EntryStripFirst
+import ProximityPrize.SubmissionLower.EntryRiseFinal
+import ProximityPrize.SubmissionLower.EntryDuetFinal
+set_option linter.all false
+
+set_option Elab.async false

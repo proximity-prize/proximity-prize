@@ -1,0 +1,798 @@
+import ProximityPrize.SubmissionLower.HingeEdges
+import ProximityPrize.SubmissionLower.BevelTangent
+import ProximityPrize.SubmissionLower.Arc051
+set_option linter.all false
+
+set_option Elab.async false
+
+private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
+set_option autoImplicit false
+section
+-- PairWalk
+set_option linter.all false
+set_option Elab.async false
+set_option autoImplicit false
+
+section PairWalk
+set_option autoImplicit false
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+namespace Aster71.Biv
+open Tests Contact
+variable{a b c d e h i j k l m n p q r s t u v w L:ℕ}
+
+def feasible(d b u i:ℕ)(x:Step):=
+ let a:=x.total
+ let w:=x.width
+ let m:=x.depth
+ let e:=x.step
+ let j:=x.high
+ let δ:=x.toll
+ decide (d≤178305∧e*(j+178305-d)+j≤ m*178305) &&
+  endTest d i b u a w m e δ && endTest d j b u a w m e δ && meterTest b u a w m e δ
+
+def pairFits(d b u n c v p:ℕ)(x:Step):=
+ decide (PairBudget d b u n c v x.total x.width x.depth ∧
+  PairBudget d c v p b u x.total x.width x.depth)
+
+def walk(d b u:ℕ):ℕ→ List Step→Bool
+ | i,[]=>decide ((b+u)*178305≤ i)
+ | i,x::xs=>feasible d b u i x && walk d b u x.high xs
+
+theorem traverse{xs:List Step}(h:walk d (b+c) (u+v) i xs=true)
+  (hf:xs.all (pairFits d b u n c v p)=true)
+  (hi:i≤L)(hl:L≤(b+c+(u+v))*178305)(hj:i<L):
+  ∃a w m e δ,Meter (b+c) (u+v) a w m e δ∧Gain d L (b+c) (u+v) a w m e δ ∧
+   PairBudget d b u n c v a w m∧PairBudget d c v p b u a w m:=by
+ induction xs generalizing i with
+ | nil=>
+  rw[walk,decide_eq_true_eq] at h
+  omega
+ | cons x xs ih=>
+  rw[walk,Bool.and_eq_true] at h
+  rw[List.all_cons,Bool.and_eq_true,pairFits,decide_eq_true_eq] at hf
+  by_cases hx:L≤x.high
+  · have he:=h.1
+    simp only[feasible,Bool.and_eq_true,decide_eq_true_eq] at he
+    obtain⟨⟨⟨⟨hd,he⟩,h₁⟩,h₂⟩,hm⟩:=he
+    exact⟨_,_,_,_,_,meter_sound hm,
+     interpolate (end_sound h₁) (end_sound h₂) ⟨hd,he⟩ hi hx,hf.1⟩
+  exact ih h.2 hf.2 (by omega) (by omega)
+
+theorem walked {x:Step} {xs:List Step}
+  (h:walk d (b+c) (u+v) (d*(b+c)) (x::xs)=true)
+  (hf:(x::xs).all (pairFits d b u n c v p)=true)
+  (hc:Below b u (251+b) (109+u) n∧Below c v (251+c) (109+v) p) :
+  JointCertificate d b u n c v p:=by
+ refine ⟨hc.1,hc.2,fun L hi hl => ?_⟩
+ rw [walk,Bool.and_eq_true] at h
+ rw [List.all_cons,Bool.and_eq_true,pairFits,decide_eq_true_eq] at hf
+ by_cases hx:L≤x.high
+ · have he:=h.1
+   simp only [feasible,Bool.and_eq_true,decide_eq_true_eq] at he
+   obtain ⟨⟨⟨⟨hd,he⟩,h₁⟩,h₂⟩,hm⟩:=he
+   exact ⟨_,_,_,_,_,meter_sound hm,
+    interpolate (end_sound h₁) (end_sound h₂) ⟨hd,he⟩ hi hx,hf.1⟩
+ exact traverse h.2 hf.2 (by omega) hl (by omega)
+end Aster71.Biv
+end
+end PairWalk
+namespace Aster71.Swell
+
+def attachTiers:List Coupon→ List (Tiers×Tiers)→ List Coupon
+ | z::zs,t::ts=>{ z with fst:=t.1,snd:=t.2 } :: attachTiers zs ts
+ | zs,_=>zs
+
+theorem ready.attach{b u i:ℕ}{zs:List Coupon}(hr:ready b u i zs=true)
+  (ts:List (Tiers×Tiers)):ready b u i (attachTiers zs ts)=true:=by
+ induction zs generalizing i ts with
+ | nil=>cases ts<;>exact hr
+ | cons z zs ih=>
+  cases ts with
+  | nil=>exact hr
+  | cons t ts=>
+   rw[ready,Bool.and_eq_true] at hr
+   rw[attachTiers,ready,Bool.and_eq_true]
+   exact⟨hr.1,ih hr.2 ts⟩
+
+def blank:Tiers:=⟨0,0,[]⟩
+end Aster71.Swell
+end
+section
+set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
+set_option maxHeartbeats 45000000
+set_option maxRecDepth 60000
+noncomputable section
+namespace Aster71.Tests
+def r103(n y:Nat):List Window:=
+ (List.range n).map fun i=>let x:=y >>> (94*i);⟨((x >>> 0)%256),((x >>> 8)%256),((x >>> 16)%16384),((x >>> 30)%16384),((x >>> 44)%549755813888),((x >>> 83)%64),((x >>> 89)%32)⟩
+end Aster71.Tests
+
+namespace Aster71
+def t103(n y:Nat):List (Nat×Nat):=
+ (List.range n).map fun i=>let x:=y >>> (53*i);(x%2097152,(x >>> 21)%4294967296)
+end Aster71
+
+namespace Aster71.Swell
+open Biv
+section
+local infixl:65 (priority := high) " + " => Nat.add
+local infixl:65 (priority := high) " - " => Nat.sub
+local infixl:70 (priority := high) " * " => Nat.mul
+local infixl:70 (priority := high) " / " => Nat.div
+local infixl:70 (priority := high) " % " => Nat.mod
+local infixr:80 (priority := high) " ^ " => Nat.pow
+/-- Values of the first two moments for an index 6*(q+4)+r.
+This expands the four-term formulas once for each residue class. -/
+private def tierMoments(q r:ℕ):ℕ×ℕ:=
+ let a:=(q+5)*(q+6)*(q+7)/6
+ let b:=(q+4)*(q+5)*(q+6)/6
+ let c:=(q+3)*(q+4)*(q+5)/6
+ let d:=(q+5)*(q+6)*(q+7)*(q+8)/24
+ let e:=(q+4)*(q+5)*(q+6)*(q+7)/24
+ let f:=(q+3)*(q+4)*(q+5)*(q+6)/24
+ let g:=(q+2)*(q+3)*(q+4)*(q+5)/24
+ match r with
+ | 0=>(a*1+(b*19+c*16),d*0+(e*65+(f*245+g*86)))
+ | 1=>(a*2+(b*23+c*11),d*1+(e*97+(f*244+g*54)))
+ | 2=>(a*4+(b*25+c*7),d*4+(e*134+(f*227+g*31)))
+ | 3=>(a*7+(b*25+c*4),d*10+(e*173+(f*197+g*16)))
+ | 4=>(a*11+(b*23+c*2),d*21+(e*208+(f*160+g*7)))
+ | _=>(a*16+(b*19+c*1),d*38+(e*236+(f*119+g*3)))
+
+end
+private def momentsSmall(w:ℕ):ℕ×ℕ:=
+ if 4≤w/6 then tierMoments (w/6-4) (w%6) else (momentN 0 w,momentN 1 w)
+
+private theorem momentsSmall_eq(w:ℕ):
+  momentsSmall w=(momentN 0 w,momentN 1 w):=by
+ unfold momentsSmall
+ split
+ · next hn=>
+    obtain⟨q,hq⟩:=Nat.exists_eq_add_of_le' hn
+    have hr:=Nat.mod_lt w (by decide:0<6)
+    unfold momentN
+    rw[hq,Nat.add_sub_cancel]
+    generalize w%6=r at *
+    interval_cases r<;>rfl
+ · rfl
+
+private def fxWord {α:Type} (x:ℕ)(f:ℕ→α):α:=Nat.casesOn (Nat.add x 1) (f 0) f
+private theorem fxWord_eq {α:Type}(x:ℕ)(f:ℕ→α):fxWord x f=f x:=rfl
+
+section
+local infixl:65 (priority := high) " + " => Nat.add
+local infixl:65 (priority := high) " - " => Nat.sub
+local infixl:70 (priority := high) " * " => Nat.mul
+local infixl:70 (priority := high) " / " => Nat.div
+local infixl:70 (priority := high) " % " => Nat.mod
+local infixr:80 (priority := high) " ^ " => Nat.pow
+private def fxcutTest(c m n t x y z r:ℕ):=
+ Nat.blt (980*(m+n*x)*(y*z)+t*(x*r)) (c*(x*r)*(y*z))
+private def fxplainGross(b u a w:ℕ):ℕ:=
+ let s:=plainHorizontal b u
+ let t:=vertical u
+ 117624^2*t*((6*u*a+6*w*b)*t+12*u*w*s-11*u*w*t)
+
+private def fxplainBill(b u a w:ℕ):ℕ:=(fxplainGross b u a w+35999999)/36000000
+
+private def fxplainBillRate(b u:ℕ):=fxplainBill b u (b-1) (u-2)
+private def fxplainBoth(b u a w l:ℕ):=2*l*fxplainBill b u a w
+private def fxplainDrift(b u l:ℕ):=l*fxplainBillRate b u
+private def fxplainNodeTest(b u a w l e p k y:ℕ):=
+ let m:=fxplainBoth b u a w l
+ let n:=fxplainDrift b u l
+ ((Nat.blt 0 k && Nat.blt (980*k) y) && Nat.ble y (980*l)) &&
+  fxcutTest p (980*(m+n)) n (39*980*m*47234) y (y-980*k) (38*y+40*980*k) y &&
+  fxcutTest p (980*(m+n)) n (39*980*(m*hazard u)*y) y (y-980*k) ((38*y+40*980*k)*e) y
+private theorem fxcutTest_eq(c m n t x y z r:ℕ):
+ fxcutTest c m n t x y z r=cutTest c m n t x y z r:=by
+ apply Bool.eq_iff_iff.mpr
+ simp only [fxcutTest,cutTest,Nat.blt_eq,decide_eq_true_eq] <;> rfl
+private theorem fxplain_eq(b u a w l e p k y:ℕ):
+ fxplainNodeTest b u a w l e p k y=plainNodeTest b u a w l e p k y:=by
+ apply Bool.eq_iff_iff.mpr
+ simp only [fxplainNodeTest,plainNodeTest,fxcutTest_eq,Nat.blt_eq,Nat.ble_eq,
+  Bool.and_eq_true,decide_eq_true_eq,and_assoc] <;> rfl
+private def boxMass(a w:ℕ):=
+ let t:=momentsSmall w
+ (a+1)*t.1-t.2
+
+private theorem boxMass_eq(a w:ℕ):boxMass a w=massFast a w:=by
+ simp only[boxMass,momentsSmall_eq,massFast] <;> rfl
+
+private def prefixSmall(a w j:ℕ):=
+ fxWord j fun j=>
+ fxWord (w-j) fun d=>
+ (2*boxMass (a-d) j+d*(boxMass a j+boxMass (a-d+1) j)
+  -d*(boxMass (a-1) (j-1)+boxMass (a-d) (j-1)))/2
+
+private theorem prefixSmall_eq(a w j:ℕ):prefixSmall a w j=prefixMass a w j:=by
+ simp only[prefixSmall,fxWord_eq,boxMass_eq,prefixMass] <;> rfl
+
+private def rebateSmall(a w b u z q:ℕ):List (ℕ×ℕ)→ℕ
+ | []=>0
+ | p::ps=>
+  fxWord (Tiers.stop w u q p.1) fun s=>
+  (if q<s then (prefixSmall a w s-prefixSmall (a-b) (w-u) (s-q))*(Tiers.first z ps-p.2)
+   else 0)+rebateSmall a w b u z q ps
+
+private theorem rebateSmall_eq(a w b u z q:ℕ)(xs:List (ℕ×ℕ)):
+  rebateSmall a w b u z q xs=Tiers.rebate a w b u z q xs:=by
+ induction xs with
+ | nil=>rfl
+ | cons x xs ih=>simp only[rebateSmall,fxWord_eq,Tiers.rebate,prefixSmall_eq,ih] <;> rfl
+
+private def quickTier(h:Tiers)(b u a w l e p i j:ℕ):=
+ decide (admitted b u∧0<e∧4≤ i∧i≤ j∧j+u≤w∧w≤a∧w-u≤a-b ∧
+  b*a<2130706433∧l<4000000∧Tiers.valid h.z h.levels=true ∧
+  Tests.check (fun q=>decide ((boxMass a w-boxMass (a-b) (w-u))*h.z ≤
+   h.cap+rebateSmall a w b u h.z (q+3) h.levels)) (u-2)=true) &&
+ fxplainNodeTest b u a w l e p (u*w/6) h.z &&
+ h.levels.all (fun t=>fxplainNodeTest b u a w l e p t.1 t.2)
+
+private theorem quickTier_eq(h:Tiers)(b u a w l e p i j:ℕ):
+  quickTier h b u a w l e p i j=h.test b u a w l e p i j:=by
+ simp only[quickTier,Tiers.test,fxplain_eq,boxMass_eq,rebateSmall_eq] <;> rfl
+
+private def compactFit(b u c v x y:ℕ)(z:Coupon):=
+ let i:=z.w/3
+ let j:=2*z.w/3
+ quickTier z.fst b u z.a z.w z.l z.block.scale x i j &&
+  quickTier z.snd c v z.a z.w z.l z.block.scale y i j &&
+  decide (z.fst.cost z.a z.w b u i j+z.snd.cost z.a z.w c v i j≤z.c)
+
+private theorem compactFit_eq(b u c v x y:ℕ):
+  compactFit b u c v x y=fitsOne b u c v x y:=by
+ funext z
+ simp only[compactFit,fitsOne,quickTier_eq] <;> rfl
+
+end
+
+theorem n0J4{b u c v x y:ℕ}{zs:List Coupon}
+  (h:zs.all (compactFit b u c v x y)=true):
+  zs.all (fitsOne b u c v x y)=true:=by
+ rw[compactFit_eq] at h
+ exact h
+
+
+open Tests in
+theorem routeReceipt{b u n c v p:ℕ}(x y:ℕ){zs:List Coupon}
+  (hr:ready (b+c) (u+v) (131071*(b+c)) zs=true)
+  (ts:List (Tiers×Tiers))
+  (hf:(attachTiers zs ts).all (compactFit b u c v x y)=true)
+  (hc:Allows b u c v n x∧Allows c v b u p y ∧
+   Below b u (251+b) (109+u) n∧Below c v (251+c) (109+v) p):
+  JointPlan b u n c v p:=
+ planned (x:=x) (y:=y) (ready.attach hr ts) (n0J4 hf) hc
+end Aster71.Swell
+
+namespace Aster71.Contact
+open Swell Biv Tests
+
+private def compactBridge(b u n A U i:ℕ)(y:Bridge):=
+ let⟨j,a,w,l,m,e,M,r,p,q,δ,δ₀,x,o⟩:=y
+ let slope:=(q*r*massFast A U+262144*p-1)/(262144*p)
+ decide (0<r∧M≤186∧w≤a∧w-u≤a-b∧a≤l∧U≤A ∧
+  (i=131071*b∨132051*b≤ i)∧max i (132051*b)≤j ∧
+  e*(j+178305-131071)+j+131071*(a-b)≤ m*178305 ∧
+  Allows b u 0 0 n x∧0<p ∧
+  262144*δ+q*(132051*degFast A U)+q*r*(980*b)*massFast A U ≤
+   p*(262144*δ₀)+q*(M*178305*massFast A U)) &&
+  quickTier o b u a w l e x (w/3) (2*w/3) &&
+  corner b u a w l m e (δ₀+slope*i) o.cap i 0 &&
+  corner b u a w l m e (δ₀+slope*max i (132051*b)) o.cap (max i (132051*b)) 980 &&
+  corner b u a w l m e (δ₀+slope*j) o.cap j 0 &&
+  corner b u a w l m e (δ₀+slope*j) o.cap j 980 &&
+  twinMeterTest b u a w m e A U M r p q δ
+
+private theorem compactBridge_eq(b u n A U i:ℕ)(y:Bridge):
+  compactBridge b u n A U i y=y.test b u n A U i:=by
+ cases y
+ simp only[compactBridge,Bridge.test,quickTier_eq]
+
+private def compactBands(b u n A U j:ℕ):ℕ→ List Bridge→Bool
+ | i,[]=>decide (j≤ i)
+ | i,y::ys=>compactBridge b u n A U i y && compactBands b u n A U j (y.top+1) ys
+
+private theorem compactBands_eq(b u n A U j i:ℕ)(ys:List Bridge):
+  compactBands b u n A U j i ys=bridges b u n A U j i ys:=by
+ induction ys generalizing i with
+ | nil=>rfl
+ | cons y ys ih=>simp only[compactBands,bridges,compactBridge_eq,ih]
+
+theorem n0J3{b u n A U j i:ℕ}{ys:List Bridge}
+  (h:compactBands b u n A U j i ys=true):
+  bridges b u n A U j i ys=true:=by
+ rw[compactBands_eq] at h
+ exact h
+end Aster71.Contact
+
+namespace Aster71.Tests
+-- A run of single-window rows has a common upper endpoint and right value.
+-- The remaining fields use 8, 14, 6, 5 and 39 bits, respectively.
+def sameEnd(h:ℕ):ℕ→ℕ→ List (List Window)
+ | 0,_=>[]
+ | n+1,v=>
+  [⟨v%256,h,(v/256)%16384,40*(h-1),(v/8589934592)%549755813888,
+   (v/4194304)%64,(v/268435456)%32⟩]::sameEnd h n (v/4722366482869645213696)
+
+def firstRun(h:ℕ)(xs:List (List Window)):ℕ→ℕ→ List (List Window)
+ | 0,_=>xs
+ | n+1,i=>[⟨(i+2)/3,h,0,0,0,0,0⟩]::firstRun h xs n (i+1)
+end Aster71.Tests
+
+namespace Aster71.Swell
+section
+local infixl:65 (priority := high) " + " => Nat.add
+local infixl:65 (priority := high) " - " => Nat.sub
+local infixl:70 (priority := high) " * " => Nat.mul
+local infixl:70 (priority := high) " / " => Nat.div
+local infixl:70 (priority := high) " % " => Nat.mod
+local infixr:80 (priority := high) " ^ " => Nat.pow
+-- Each knot stores a 19-bit position followed by a scaled ordinate.
+def fundKnots(u w:ℕ):ℕ→ℕ→ List (ℕ×ℕ)
+ | 0,_=>[]
+ | Nat.succ n,v=>fxWord v fun v=>(v%524288,((v/524288)%w)*u)::fundKnots u w n (v/(524288*w))
+
+-- Two bits select the units for the cap and ordinates. The next four bits
+-- give the number of knots, before the scaled cap, last ordinate and knots.
+def fundTier(x:ℕ):Tiers:=
+ fxWord (x%4) fun r=>
+ let c:=if r=0 then 70368744177664 else if r=1 then 288230376151711744 else if r=2 then 18446744073709551616 else 1180591620717411303424
+ let u:=if r=0 then 1 else if r=1 then 256 else if r=2 then 8192 else 131072
+ let f:=154742504910672534362390528/c
+ let w:=1073741824/u
+ fxWord (x/64) fun h=>
+ ⟨(h%f)*c,((h/f)%w)*u,fundKnots u w ((x/4)%16) ((h/f)/w)⟩
+
+def tp17(x y:ℕ):Tiers×Tiers:=(fundTier x,fundTier y)
+end
+end Aster71.Swell
+end
+end
+set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
+set_option maxHeartbeats 45000000
+set_option maxRecDepth 60000
+noncomputable section
+namespace Aster71.Biv
+def n4Ai:List Step:=[⟨3325,1902,3567,34,5905262,13266698610320⟩,⟨3331,1898,3614,30,7065208,14879793786313⟩,⟨3331,1898,3741,29,8025030,16595924640065⟩]
+theorem n4CQ:walk 132051 36 9 4753836 n4Ai=true:=Kq
+theorem n4CR:Contact.JointCertificate 132051 8 5 22000000000000000 28 4 8300000000000000:=walked n4CQ Kq Kq
+theorem n4CS:Contact.JointCertificate 132051 9 5 23500000000000000 27 4 7656000000000000:=walked n4CQ Kq Kq
+theorem n4CT:Contact.JointCertificate 132051 12 6 177100000000000000 24 3 1887000000000000:=walked n4CQ Kq Kq
+theorem n4CU:Contact.JointCertificate 132051 12 6 220000000000000000 24 3 1800000000000000:=walked n4CQ Kq Kq
+theorem n4CV:Contact.JointCertificate 132051 13 6 170800000000000000 23 3 1812000000000000:=walked n4CQ Kq Kq
+theorem n4CW:Contact.JointCertificate 132051 17 6 170000000000000000 19 3 1308000000000000:=walked n4CQ Kq Kq
+end Aster71.Biv
+end
+noncomputable section
+namespace Aster71.Swell
+def n4tH:List Coupon:=[⟨200261,91552,482721,97306574988817884774400,⟨193743,2181,3756725,84255189739249111296⟩,blank,blank⟩,⟨121367,56096,286678,13680854804040997928960,⟨118689,1276,4070553,12166935063719873304⟩,blank,blank⟩,⟨134586,71214,300615,30750722370873822543872,⟨135687,1460,4440485,25828524768557983190⟩,blank,blank⟩,⟨35000,21733,96832,241624171720426389504,⟨36488,385,4931556,177843022066405803⟩,blank,blank⟩,⟨35000,22262,69734,263442563802664534016,⟨37373,367,5603707,204861980362727546⟩,blank,blank⟩,⟨35000,22400,40131,368934881474191032320,⟨37737,340,6241690,224199399260683773⟩,blank,blank⟩]
+theorem n4tI:ready 25 10 3276775 n4tH=true:=Kq
+theorem n4tJ:JointPlan 13 5 23500000000000000 12 5 7720000000000000:=
+ routeReceipt 23462913423 7685795799 n4tI [tp17 0x98895021228008c7 0xa90950212b800907,tp17 0x5d85b4d0b2000147 0x6785b4d0b7800147,tp17 0x75073e80e1000307 0x7f873e80e6800307,tp17 0x8eec046be08951800005605 0x8cc7800007b41,tp17 0x90200487608c28800005c05 0x8ed2000008381,tp17 0x11900000242 0x11c40000242] Kq Kq
+theorem n4tK:JointPlan 14 5 23500000000000000 11 5 6735000000000000:=
+ routeReceipt 23460031047 6703678175 n4tI [tp17 0x9989502123000907 0xaa8950212c0008c7,tp17 0x5e05b4d0b2000147 0x6805b4d0b7800147,tp17 0x75873e80e1800307 0x80073e80e70002c7,tp17 0x8f89046be0897a000005985 0x8d02800007701,tp17 0x90a090ec118a0000186 0x11e00000202,tp17 0x11920000242 0x11c80000202] Kq Kq
+theorem n4tP:JointPlan 15 5 11800000000000000 10 5 7925000000000000:=
+ routeReceipt 11757148671 7896560551 n4tI [tp17 0xa5095021290009c7 0xa489502128800847,tp17 0x6485b4d0b6000187 0x6485b4d0b5800147,tp17 0x7c873e80e5000347 0x7c873e80e50002c7,tp17 0x986a1b046be08bdc5a00000606f204 0x8ba941800007124380,tp17 0x97170487608e1f800006645 0x8df7000007901,tp17 0x11b60000282 0x11b40000202] Kq Kq
+theorem n4tQ:JointPlan 7 6 137800000000000000 18 4 3828000000000000:=
+ routeReceipt 137764327709 3804894869 n4tI [tp17 0xe80ee6a0788773515a00080b 0xe9069f6153800c47,tp17 0x238824854126612428350200046ca 0x23f8103b034360006e06,tp17 0x1e461ee884330000b9c6 0x32a01ee8827580f7443fea000e6ca,tp17 0x1b8660e260070c1038980a443800004a09 0x22234096e80de55025ba0a7b4800008109,tp17 0x724073f014fa0000186 0xf2009a980b7404d4c135a000020a,tp17 0x150c0000282 0x11300000242] Kq Kq
+theorem n4tR:JointPlan 8 6 158800000000000000 17 4 3944000000000000:=
+ routeReceipt 158759323904 3922209232 n4tI [tp17 0x238823c30567e0026c86 0x3dc223c302fae0beb85208002afca,tp17 0x15be15e9835020005686 0x261c15e981ccc074dc3280000608a,tp17 0x1b661bd144332000c286 0x2dee1bd1421780945c3dfc000d90a,tp17 0xc6a0cbbc0486043e8148a000014a 0xd7e05a8c14380000206,tp17 0x722f039f80a7d38000064c5 0xabc4026a60967d000007c85,tp17 0x150c0000282 0x10e20000242] Kq Kq
+theorem n4tS:JointPlan 9 6 162200000000000000 16 4 4012000000000000:=
+ routeReceipt 162154320099 3991523596 n4tI [tp17 0x8f08f0c15a800a47 0xed08f0c0b802fae13f800a4b,tp17 0x15d210af4c1a880000166145 0x1f018074dc188f500017f905,tp17 0x6e06f4510d800347 0xb106f45080025170f200034b,tp17 0x864087d414920000186 0xece087d00b2e02d44139c00001ca,tp17 0x7292039f80a7fe8000069c5 0xa27f026a6092fb800007405,tp17 0x15100000282 0x10a20000242] Kq Kq
+theorem n4tT:JointPlan 10 6 167100000000000000 15 4 4012000000000000:=
+ routeReceipt 167049316294 3992837959 n4tI [tp17 0x23c823c3056ae0029886 0x307217d744e200028306,tp17 0x15e415e98351e0005cc6 0x1dac0e9b830120005a46,tp17 0x1b8e1bd144354000d246 0x235c128b83b3a000cbc6,tp17 0x8697043ea0a4b2000006445 0x1c8aa087d00a84b016a2099270000066c9,tp17 0x730073f0150600001c6 0x9b604d4c120a00001c6,tp17 0x151200002c2 0x10700000202] Kq Kq
+theorem n4tU:JointPlan 11 6 169800000000000000 14 4 4012000000000000:=
+ routeReceipt 169744312489 3994152323 n4tI [tp17 0x7a8773515b800b47 0xeb89ef10b604f781320008cb,tp17 0x12aa12428352e00062c6 0x24341858c1b760c2c42f080004dca,tp17 0x5e05cba10e0003c7 0xb087ba208083dd10e88002cb,tp17 0x72607130149e00001c6 0xe8a096e80aea04b7412b0000018a,tp17 0xaa40adec150a00001c6 0xb34073f011b400001c6,tp17 0x151600002c2 0x10400000202] Kq Kq
+theorem n4tV:JointPlan 12 6 177100000000000000 13 4 2516000000000000:=
+ routeReceipt 177039308684 2499466686 n4tI [tp17 0xe98ee6a07a8773515b80098b 0xf6869f615e800b07,tp17 0x23be2485412b8124283538000540a 0x2610103b035ea0006246,tp17 0x2d422e5d01774172e84372000bfca 0x2cf2149b041b8000d946,tp17 0xdde0e260072c0713014a2000018a 0x11ce096e80ec004b7415a000001ca,tp17 0x7383039f80a8680000078c5 0x1f49009a980c114026a609e91000006649,tp17 0x151800002c2 0x11740000202] Kq Kq
+theorem n4tW:JointPlan 12 6 220000000000000000 13 4 2400000000000000:=
+ routeReceipt 219939308684 2383466686 n4tI [tp17 0x3a103b9a81e381dcd45696002558a 0x3fb61a7d85942002cd06,tp17 0x239624854127c124283510000538a 0x2766103b037000006506,tp17 0xb48b97405d05cba10d80030b 0xba0526c10c000387,tp17 0x1b9840e2600716e038980a48a800005c09 0x24a42096e80f577025ba0b0b3000007349,tp17 0x72a3039f80a806000007845 0x2007e09a980c821026a60a13f8000068c9,tp17 0x151000002c2 0x11a40000202] Kq Kq
+theorem n4tL:JointPlan 13 6 170800000000000000 12 4 2416000000000000:=
+ routeReceipt 170734304879 2400781050 n4tI [tp17 0xd38d6930538478615c000a0b 0xe805f5d158000a87,tp17 0x205a20de40cb00af4c355000058ca 0x23dc0e9b834f40005d86,tp17 0xa40a6e803e837a210e80034b 0xa904a2e102800347,tp17 0x1bce60e26007373038980a561000006089 0xf18f0324e0a983800006e85,tp17 0x742073f015160000206 0xf4c09a980baa04d4c1384000018a,tp17 0x151c0000302 0x11480000202] Kq Kq
+theorem n4tM:JointPlan 14 6 171800000000000000 11 4 3560000000000000:=
+ routeReceipt 171729301074 3546095413 n4tI [tp17 0x1f0a1dcd457180030ac6 0x2af613de049b80021c06,tp17 0x12f81242835620006cc6 0x19fa0c2c42d520004b46,tp17 0x2d742e5d017b8172e843a2000ce0a 0x3814000d2c2,tp17 0x73fc038980a59b000007a45 0x9e4b025ba08f53800005645,tp17 0xab60adec151c0000206 0xa8a073f011240000186,tp17 0x15200000302 0xfec00001c2] Kq Kq
+theorem n4tN:JointPlan 17 6 170000000000000000 8 4 1744000000000000:=
+ routeReceipt 169914289659 1734038504 n4tI [tp17 0xd50d6930580478615e000b4b 0xd705f5d14a800887,tp17 0x20a420de40d540af4c359a000648a 0x21260e9b832d00004bc6,tp17 0xa58a6e8041837a21100003cb 0x9c04a2e0f88002c7,tp17 0x195a60cbbc04fe1021f40a661000007389 0xd65102d460a122000005585,tp17 0x75d4039f80a96f800009245 0xaa68026a6095fb800005245,tp17 0x152c0000342 0x10d80000182] Kq Kq
+theorem n4tO:JointPlan 10 7 129000000000000000 15 3 1575000000000000:=
+ routeReceipt 128920308061 1570734079 n4tI [tp17 0x247022c4c66140038606 0x233e0ee6836640019b06,tp17 0x1642154dc3e900007dc6 0x15500921421700003986,tp17 0x1bc41b0b84f320011ac6 0x18f40b974298e0008446,tp17 0x8794042060c1f28000085c5 0x7c4d01c4c06a540000045c5,tp17 0xc8f4065740c5890000089c5 0x6607000005441,tp17 0x18b00000382 0xbe20000142] Kq Kq
+end Aster71.Swell
+end
+noncomputable section
+namespace Aster71.Biv
+def n4vo:List Step:=[⟨2566,1295,2532,26,4349089,3023893608976⟩,⟨1710,966,1714,17,4813558,792582437659⟩,⟨1484,845,1523,14,5234839,499926047800⟩,⟨1484,845,1525,14,5656120,501555884370⟩,⟨1484,847,1521,12,6742308,556103599245⟩,⟨1484,845,1643,13,7311694,632318249088⟩]
+theorem n4vp:walk 132051 31 10 4093581 n4vo=true:=Kq
+theorem n4vq:Contact.JointCertificate 132051 16 5 11800000000000000 15 5 9650000000000000:=walked n4vp Kq Kq
+theorem n4vr:Contact.JointCertificate 132051 17 5 11800000000000000 14 5 9465000000000000:=walked n4vp Kq Kq
+theorem n4vz:Contact.JointCertificate 132051 18 5 11800000000000000 13 5 9385000000000000:=walked n4vp Kq Kq
+theorem n4vA:Contact.JointCertificate 132051 19 5 11800000000000000 12 5 8915000000000000:=walked n4vp Kq Kq
+theorem n4vB:Contact.JointCertificate 132051 20 5 11800000000000000 11 5 23910000000000000:=walked n4vp Kq Kq
+theorem n4vC:Contact.JointCertificate 132051 7 6 137800000000000000 24 4 3828000000000000:=walked n4vp Kq Kq
+theorem n4vD:Contact.JointCertificate 132051 8 6 158800000000000000 23 4 3944000000000000:=walked n4vp Kq Kq
+theorem n4vE:Contact.JointCertificate 132051 9 6 162200000000000000 22 4 4012000000000000:=walked n4vp Kq Kq
+theorem n4vF:Contact.JointCertificate 132051 10 6 167100000000000000 21 4 4012000000000000:=walked n4vp Kq Kq
+theorem n4vG:Contact.JointCertificate 132051 11 6 169800000000000000 20 4 4012000000000000:=walked n4vp Kq Kq
+theorem n4vs:Contact.JointCertificate 132051 12 6 52000000000000000 19 4 4236000000000000:=walked n4vp Kq Kq
+theorem n4vt:Contact.JointCertificate 132051 12 6 177100000000000000 19 4 2516000000000000:=walked n4vp Kq Kq
+theorem n4vu:Contact.JointCertificate 132051 12 6 220000000000000000 19 4 2400000000000000:=walked n4vp Kq Kq
+theorem n4vv:Contact.JointCertificate 132051 13 6 170800000000000000 18 4 2416000000000000:=walked n4vp Kq Kq
+theorem n4vw:Contact.JointCertificate 132051 14 6 171800000000000000 17 4 3560000000000000:=walked n4vp Kq Kq
+theorem n4vx:Contact.JointCertificate 132051 17 6 170000000000000000 14 4 1744000000000000:=walked n4vp Kq Kq
+theorem n4vy:Contact.JointCertificate 132051 10 7 129000000000000000 21 3 1575000000000000:=walked n4vp Kq Kq
+end Aster71.Biv
+end
+noncomputable section
+namespace Aster71.Swell
+section
+def n4Bh:List Coupon:=[⟨117227,47628,399422,8226959626498308308992,⟨106331,1200,2947514,7216224918674992192⟩,blank,blank⟩,⟨67873,27578,138126,852585452656763338752,⟨61960,668,3172271,837628624352615092⟩,blank,blank⟩,⟨35000,14268,102268,65360319179562942464,⟨32215,338,3371680,61331396570554300⟩,blank,blank⟩,⟨59951,26237,93667,619695308726180249600,⟨56129,595,3564339,626533491349225543⟩,blank,blank⟩,⟨192824,80725,511295,63751947518740210384896,⟨180695,1823,3761667,62963368713213669072⟩,blank,blank⟩,⟨35000,16918,92557,112774567900240412672,⟨33839,360,3965129,94518570956084964⟩,blank,blank⟩,⟨38381,18867,55366,141809345066642178048,⟨37426,385,4214042,146520445566175000⟩,blank,blank⟩,⟨35000,19952,75037,161265880619301208064,⟨35173,367,4535303,144177679019459788⟩,blank,blank⟩,⟨86741,53789,130812,7790002376252313305088,⟨89745,924,4963637,6879522943750421812⟩,blank,blank⟩,⟨35000,20159,35000,276701161105643274240,⟨33852,277,5171686,160213869518564554⟩,blank,blank⟩]
+theorem n4Bi:ready 18 11 2359278 n4Bh=true:=Kq
+theorem n4Bj:JointPlan 3 6 14160000000000000 15 5 8475000000000000:=
+ routeReceipt 14133131177 8430601795 n4Bi [tp17 0x18140f810338600038c6 0x1d8419d7014660ceb8286e000314a,tp17 0xc0e08fa01c3a0000606 0x10060ef600a2e077b016a6000054a,tp17 0x6df402528079ce000001c85 0x114a207bd805d1601ef605fbf0000018c9,tp17 0xa8a088a41a360000446 0xec80e3c008ec071e0153a000040a,tp17 0x960691c1550006c7 0xc08af2e07f0579710d00060b,tp17 0x9ba0842c118800000c6 0x80206e240df000000c6,tp17 0x739a031220955b800003c85 0x14f060a3c406252028f007933800003989,tp17 0x7e41033f40a0ea000004005 0x167e00ad3006cbc02b4c081220000041c9,tp17 0x13b01182434e00002d46 0x10de0e9742afa0003b06,tp17 0x13be0000182 0x101200001c2] Kq Kq
+theorem n4Bk:JointPlan 4 6 14160000000000000 14 5 8090000000000000:=
+ routeReceipt 14131888296 8048772409 n4Bi [tp17 0x185e0f81033ce0003b06 0x1d6a19d7014400ceb8285a000300a,tp17 0xc2c08fa01c520000646 0xffe0ef600a1e077b016a0000050a,tp17 0x6f2b0252807a68000001d85 0x113ca07bd805c7101ef605f98800001809,tp17 0xa9e088a41a460000486 0xec20e3c008e0071e0153400003ca,tp17 0x978691c156800707 0xc00af2e07e0579710c8005cb,tp17 0x9ce0842c119c00000c6 0x7fa06e240dec00000c6,tp17 0x746803122095b4800003f85 0x14e800a3c4061de028f00791c8000037c9,tp17 0x7f50033f40a172800004385 0x167240ad3006c1e02b4c08101800003f49,tp17 0x13ce1182435000003006 0x10cc0e9742af200038c6,tp17 0x13c800001c2 0x100e00001c2] Kq Kq
+theorem n4Bu:JointPlan 5 6 14160000000000000 13 5 8345000000000000:=
+ routeReceipt 14130645416 8306943023 n4Bi [tp17 0x18a60f81034160003d46 0x1cfa19d7013980ceb8280a0002dca,tp17 0xc4808fa01c6a0000686 0xfd40ef6009dc077b0168200004ca,tp17 0x705e0252807b03000001ec5 0x1101a07bd80599f01ef605ef0000001709,tp17 0xab4088a41a5800004c6 0xea40e3c008b0071e01520000038a,tp17 0x990691c158000787 0xbe0af2e07a8579710b00058b,tp17 0x78c0581c11ae00000c6 0x6200496c0dd800000c6,tp17 0x7535031220960e000004245 0x14c620a3c406005028f0078bf800003549,tp17 0x805e033f40a1fb800004745 0x164540ad30069ba02b4c08085000003c49,tp17 0x13ee11824351e0003306 0x10840e9742ad40003606,tp17 0x13d200001c2 0x100600001c2] Kq Kq
+theorem n4Bv:JointPlan 6 6 14160000000000000 12 5 7620000000000000:=
+ routeReceipt 14129402535 7585113637 n4Bi [tp17 0x1ac36094d61a2ed8000f64c5 0x1546407c081407e8000c7b05,tp17 0xc6408fa01c8400006c6 0xfd80ef6009e2077b0168600004ca,tp17 0x7b3502c9607b9e800001f05 0x62060252805f00000001945,tp17 0xac8088a41a6800004c6 0xea80e3c008b4071e01522000038a,tp17 0x9a8691c1598007c7 0xbe0af2e07b0579710b00058b,tp17 0x79d802c0e08dff800003185 0x622d024b606ec3000002ac5,tp17 0x76010312209667800004545 0x14c840a3c406023028f0078c5800003389,tp17 0x816a033f40a285000004b45 0x164720ad30069d402b4c0808a800003a09,tp17 0x140c908c121a9e60000d7245 0x1085c074ba156a70000cf285,tp17 0x13dc00001c2 0x10060000182] Kq Kq
+theorem n4Bw:JointPlan 7 6 14160000000000000 11 5 7695000000000000:=
+ routeReceipt 14127200861 7663284250 n4Bi [tp17 0x1b06129ac34a80004006 0x1a8a17418106407c0827cc0002b8a,tp17 0xc8008fa01c9c0000706 0xfb40ef6009aa077b0166c000048a,tp17 0x7cb302c9607c3b800002005 0x5fcf0252805e72000001845,tp17 0xadb9044520d3c8000013845 0x1d1c20e3c00889a038f00a88600000d089,tp17 0x9c0691c15b000807 0xbc0af2e0778579710980054b,tp17 0x7b0402c0e08e98000003385 0x5fd0024b606e418000028c5,tp17 0x76cc03122096c1800004845 0x14ab60a3c405e8d028f007876800003189,tp17 0x8274033f40a30f800004f05 0x1620a0ad30067c202b4c08020800003749,tp17 0x142c11824355c00038c6 0x1d261d2e8104a0e9742abe000290a,tp17 0x13e80000202 0xffe0000182] Kq Kq
+theorem n4Bx:JointPlan 7 6 137800000000000000 11 5 4785000000000000:=
+ routeReceipt 137767200861 4753284250 n4Bi [tp17 0x172c174182d4a00032c6 0x1a2a1361429600003346,tp17 0xd360d7741a0e00005c6 0xd880b38816fc0000586,tp17 0x6e69037bc06c5a000001a05 0x78ac02e72061b7000001985,tp17 0xc780ccf818b80000446 0xc220aad015720000406,tp17 0x9c09daa132800687 0xa608363111800647,tp17 0x81c0842c100200000c6 0x86006e240e2600000c6,tp17 0x8efd049b208e07000003fc5 0x875f03d6a07a38000003a85,tp17 0x66ff033f40968a800004605 0x72d702b4c0826b8000044c5,tp17 0x19721a438329600032c6 0x177e15e302b440003086,tp17 0x12f400001c2 0x102a0000182] Kq Kq
+theorem n4By:JointPlan 8 6 52000000000000000 10 5 6435000000000000:=
+ routeReceipt 51961696676 6406454864 n4Bi [tp17 0x18ee174182ee40003706 0x17ec1361428060002e86,tp17 0xdd40d7741aa00000606 0xcae0b38816820000506,tp17 0x75aa037bc06fd4800001c05 0x6f3602e7205eea000001785,tp17 0xce40ccf8191e0000486 0xb8a0aad0152000003c6,tp17 0xa509daa13b800707 0x9a0836310a8005c7,tp17 0x8860842c106c00000c6 0x7d406e240dd600000c6,tp17 0x9310049b209007800004345 0x81be03d6a078b3000003705,tp17 0x6e16033f40996d000004b45 0x693b02b4c0806c000003f85,tp17 0x1a1c1a438333c0003646 0x16ac15e302ace0002d46,tp17 0x132c0000202 0x10040000182] Kq Kq
+theorem n4Bz:JointPlan 8 6 158800000000000000 10 5 4930000000000000:=
+ routeReceipt 158761696676 4901454864 n4Bi [tp17 0x172a174182d480003406 0x195e1361428e40003086,tp17 0xd340d7741a0e0000606 0xd3a0b38816d00000546,tp17 0x6e60037bc06c56000001ac5 0x754c02e72060b3800001885,tp17 0xc780ccf818b80000486 0xbea0aad0155400003c6,tp17 0x9b89daa132800687 0xa18836310f000607,tp17 0x81c0842c100200000c6 0x82c06e240e0800000c6,tp17 0x8efe049b208e07800004205 0x854a03d6a079a7000003805,tp17 0x97f204df00968e0000046c5 0x90ac040f2081a9800003e45,tp17 0x19741a43832960003546 0x172e15e302b160002e06,tp17 0x12f400001c2 0x101c0000182] Kq Kq
+theorem n4BA:JointPlan 9 6 33000000000000000 9 5 6375000000000000:=
+ routeReceipt 32956192490 6349625478 n4Bi [tp17 0x15220f81030d20003f06 0x13020ceb827c20002e46,tp17 0xe860d7741b4c0000686 0xc840b388166a00004c6,tp17 0x616102528073fe800001fc5 0x571e01ef605e5f000001745,tp17 0x9c0088a419960000506 0xe8a0e3c00884071e0150e000034a,tp17 0x860691c1460007c7 0x77857971098005c7,tp17 0x90b40421608741800003145 0x7b640371206e25800002445,tp17 0x6c8b0312209269800004a05 0x14a500a3c405e31028f007865000002dc9,tp17 0x75fb033f409cea000005145 0x1615a0ad300672902b4c080020000032c9,tp17 0x12c81182434060003c06 0x10360e9742ab60002d06,tp17 0x13700000202 0xffc0000182] Kq Kq
+theorem n4BB:JointPlan 9 6 162200000000000000 9 5 5015000000000000:=
+ routeReceipt 162156192490 4989625478 n4Bi [tp17 0x1740174182d5c00035c6 0x18a81361428760002e46,tp17 0xd3c0d7741a140000606 0xcf60b38816aa0000506,tp17 0x6ebe037bc06c81000001b85 0x725002e7205fd1800001745,tp17 0xc7e0ccf818bc0000486 0xbba0aad0153a00003c6,tp17 0x9c09daa1330006c7 0x9e0836310d0005c7,tp17 0x81fa6b042160803896800002d3b084 0x6f6865000003495f40,tp17 0x8f35049b208e22800004445 0x837703d6a07929000003585,tp17 0x984604df0096b70000049c5 0x8e42040f208100800003b05,tp17 0x197e1a43832a00003786 0x16e815e302af00002b86,tp17 0x12f60000202 0x100e0000182] Kq Kq
+theorem n4Bl:JointPlan 10 6 52000000000000000 8 5 6020000000000000:=
+ routeReceipt 51950688305 5997796091 n4Bi [tp17 0x198e174182f800003b46 0x173413614279c0002ac6,tp17 0xe0e0d7741ad60000686 0xc6a0b388165c00004c6,tp17 0x7843037bc07127000001e45 0x6c3002e7205e0d0000015c5,tp17 0xd0a20667c0ca1f800013205 0xb578055680a82100000d705,tp17 0xa889daa13f000787 0x9608363108800547,tp17 0x8b2104216084a3000003145 0x7a460371206dd68000022c5,tp17 0x94b7049b2090d5800004885 0x7fe303d6a07835000003285,tp17 0x70ec2d033f409aa50e00000529b504 0x65d47c02b4c07fbefd000003944e84,tp17 0x1a661a43833840003b86 0x166415e302aa60002906,tp17 0x13440000202 0xff60000182] Kq Kq
+theorem n4Bm:JointPlan 10 6 167100000000000000 8 5 5015000000000000:=
+ routeReceipt 167050688305 4992796091 n4Bi [tp17 0x1754174182d6c0003746 0x180a1361428180002c06,tp17 0xd440d7741a1a0000646 0xcba0b388168800004c6,tp17 0x6f0d037bc06ca5800001c45 0x6fb502e7205f0f800001645,tp17 0xc820ccf818c000004c6 0xb900aad015220000386,tp17 0x9c89daa133000707 0x9a8836310b000587,tp17 0x8247042160805e800002f05 0x6eb68000032c1,tp17 0x8f64049b208e3a000004685 0x81e103d6a078bc800003305,tp17 0x988e04df0096db000004cc5 0x8c27040f20806e0000037c5,tp17 0x19861a43832a80003a06 0x16ac15e302ace0002946,tp17 0x12fa0000202 0x10040000182] Kq Kq
+theorem n4Bn:JointPlan 11 6 52000000000000000 7 5 5825000000000000:=
+ routeReceipt 51945184119 5805966705 n4Bi [tp17 0x19dc174182fd00003d86 0x16ca13614275e0002906,tp17 0xe2a0d7741af200006c6 0xc420b38816460000486,tp17 0x798c037bc071d2000001f45 0x6a7302e7205d8f8000014c5,tp17 0xd1e0ccf819580000506 0xb3c0aad014f60000346,tp17 0x7f0691c140800807 0x7285797107800547,tp17 0x8c88042160854d000003345 0x789a0371206d61800002145,tp17 0x698f031220913d000004e45 0x147940a3c405bbf028f0077ee0000029c9,tp17 0x7252033f409b42800005685 0x15d9a0ad30063e002b4c07f5e000002d89,tp17 0x12621182433a800040c6 0xfd40e9742a900002846,tp17 0x13500000202 0xfee0000142] Kq Kq
+theorem n4Bo:JointPlan 11 6 169800000000000000 7 5 5015000000000000:=
+ routeReceipt 169745184119 4995966705 n4Bi [tp17 0x176a174182d800003906 0x17681361427ba00029c6,tp17 0xd4a0d7741a220000686 0xc7e0b38816660000486,tp17 0x6f68037bc06ccf800001d45 0x6d0e02e7205e4c800001505,tp17 0xc8710667c0c627800013145 0xb640055680a85700000d045,tp17 0x9d09daa133800747 0x9708363109000547,tp17 0x829e0421608088800003085 0x6e038000030c1,tp17 0x8f99049b208e54000004905 0x804703d6a0784f8000030c5,tp17 0x98df04df009702800004fc5 0x8a04040f207fdb8000034c5,tp17 0x19901a43832b20003c86 0x166e15e302aac0002706,tp17 0x12fc0000202 0xff80000142] Kq Kq
+theorem n4Bp:JointPlan 12 6 52000000000000000 6 5 5295000000000000:=
+ routeReceipt 51939679934 5279137319 n4Bi [tp17 0x1a2a1741830200003fc6 0x168e13614273e0002746,tp17 0xe480d7741b0e0000706 0xc2c0b388163a0000446,tp17 0x5dbf025280727e0000021c5 0x523601ef605d4a800001485,tp17 0xd31a0667c0cb5c800014685 0xb2be055680a76780000c645,tp17 0x818691c142800847 0x7105797106800507,tp17 0x8e00842c10c00000106 0x77a06e240da40000086,tp17 0x6a9a03122091a4800005145 0x1469a0a3c405adc028f0077c38000027c9,tp17 0x73b4033f409be0800005a45 0x15c320ad300629e02b4c07f20800002b09,tp17 0x1289d08c1219e5c80010e105 0xfac0074ba15402800097085,tp17 0x135c0000242 0xfea0000142] Kq Kq
+theorem n4Bq:JointPlan 12 6 177100000000000000 6 5 3145000000000000:=
+ routeReceipt 177039679934 3129137319 n4Bi [tp17 0x1776174182d8a0003a86 0x18fa1361428a80002a86,tp17 0xd500d7741a260000686 0xd140b38816bc0000486,tp17 0x6f9e037bc06ce8800001e05 0x73a502e7206036800001545,tp17 0xc8c0ccf818c80000506 0xbca0aad015420000346,tp17 0x9d89daa134000787 0x9f8836310e000547,tp17 0x82d304216080a3000003205 0x6f98000002fc1,tp17 0x8fba049b208e64000004b45 0x83d903d6a07943800002fc5,tp17 0x6870033f40971c000005605 0x6c3b02b4c08108800003545,tp17 0x19961a43832b80003ec6 0x16e615e302aee0002586,tp17 0x12fe0000202 0x10100000142] Kq Kq
+theorem n4Br:JointPlan 12 6 220000000000000000 6 5 3000000000000000:=
+ routeReceipt 219939679934 2984137319 n4Bi [tp17 0x173c174182d580003a06 0x19401361428d20002ac6,tp17 0xd3a0d7741a120000686 0xd2e0b38816ca0000486,tp17 0x6eab037bc06c78000001dc5 0x74cd02e720608e800001585,tp17 0xc7e0ccf818bc0000506 0xbdc0aad0154e0000346,tp17 0x9c09daa132800747 0xa10836310e800547,tp17 0x81f704216080370000031c5 0x6fe3000002fc1,tp17 0x8f33049b208e21800004b05 0x848203d6a07971000002fc5,tp17 0x677b033f4096bb0000055c5 0x6d5302b4c08142000003585,tp17 0x197e1a43832a20003e86 0x16fc15e302afa0002586,tp17 0x12f80000202 0x10140000142] Kq Kq
+theorem n4Bs:JointPlan 13 6 170800000000000000 5 5 3020000000000000:=
+ routeReceipt 170734175749 3006990871 n4Bi [tp17 0x179c174182dac0003c46 0x18341361428320002806,tp17 0xd5c0d7741a3000006c6 0xcca0b38816900000446,tp17 0x7036037bc06d2f800001ec5 0x705f02e7205f41800001445,tp17 0xc9310667c0c682800014345 0xb940055680a92680000c3c5,tp17 0x9e09daa134800787 0x9b0836310b800507,tp17 0x836304216080e98000033c5 0x6eb1000002d81,tp17 0x9012049b208e8f800004dc5 0x81ca03d6a078b6800002d45,tp17 0x6913033f40975d000005985 0x688002b4c080470000031c5,tp17 0x19a41a43832c60004146 0x169415e302ac00002346,tp17 0x13040000242 0x10000000142] Kq Kq
+theorem n4Bt:JointPlan 10 7 129000000000000000 8 4 2100000000000000:=
+ routeReceipt 128924759602 2089830973 n4Bi [tp17 0x2480242d013fc1216835cc0003f8a 0x270414ac0205e0a5602f5c0002fca,tp17 0x256be12da0077e6032440f5dd00001c2c9 0xe50a039740b8a38000120c5,tp17 0x15c2b3e0ad6405dfb5a02b580807e09000002040dc8 0x9905b70210606cedb20000018700c4,tp17 0x2343811ef406b9402fd20e8938000151c9 0xbf02036a80a34700000c7c5,tp17 0x3d523d50820c61ea845aa2001f34a 0x331a175b84a9a0016c86,tp17 0x7e0a03dac0975c800003e05 0x1673a069b8085870119e07801000002309,tp17 0x1945a0ce5804b0a022640a6e8800005009 0x139cc075e806e29013a6072af000002a49,tp17 0x1af2c0da38051570245e0b1628000056c9 0x176b407cb0080e4014c8082d2000003309,tp17 0x23f424c4c0d020c4183b6a000410a 0x154e0e01c28740002506,tp17 0x163e0000282 0xee20000142] Kq Kq
+end
+section
+def n4BY:List Coupon:=[⟨108387,42102,277254,5839547420833679933440,⟨97895,1047,3055145,4898697983365068412⟩,blank,blank⟩,⟨69221,27461,199154,996124179980315787264,⟨63253,661,3288224,878217611333864463⟩,blank,blank⟩,⟨191786,81276,464050,68474314001609855598592,⟨178228,1869,3505681,60970936650697759765⟩,blank,blank⟩,⟨35000,15070,97932,81947146975912656896,⟨32863,338,3712832,71896019864302990⟩,blank,blank⟩,⟨121600,56353,201248,13464105561174910697472,⟨116378,1208,3935503,12573215073917864018⟩,blank,blank⟩,⟨127757,61317,268347,18686551746667775787008,⟨124151,1271,4193451,17075912686988426831⟩,blank,blank⟩,⟨35491,17643,98036,140079962809731907584,⟨34895,348,4459249,113425470847098538⟩,blank,blank⟩,⟨129258,75335,269564,35270174668932662689792,⟨131801,1341,4842025,29343803488767212171⟩,blank,blank⟩,⟨135871,86773,311442,56299462912961551532032,⟨143204,1422,5383358,46657361554471773096⟩,blank,blank⟩,⟨35000,17809,74505,221360928884514619392,⟨34876,292,5528354,128945652591136156⟩,blank,blank⟩]
+theorem n4BZ:ready 20 11 2621420 n4BY=true:=Kq
+theorem n4B0:JointPlan 3 6 14160000000000000 17 5 8475000000000000:=
+ routeReceipt 14131775307 8423684093 n4BZ [tp17 0x18fc148ec2c560002206 0x154211218237200023c6,tp17 0xd5608f041d5a0000686 0xbb607730174800006c6,tp17 0x92869d41528006c7 0x808583010f000787,tp17 0x6ffc0273e07f76800002085 0x62e9020b406543800002405,tp17 0x1e321b840386400050c6 0x198e16ee02dca0005c86,tp17 0x197413f5c3e640007186 0x167010a2032440008786,tp17 0xa4df044ea093758000030c5 0x88e40396e0752e000003885,tp17 0xa38932312f800347 0x8887a9d0f5000407,tp17 0x22181c3f0579c0013186 0x1e081789c46b0001b446,tp17 0x12640000142 0xea40000142] Kq Kq
+theorem n4B1:JointPlan 4 6 14160000000000000 16 5 8090000000000000:=
+ routeReceipt 14130532427 8041854706 n4BZ [tp17 0x1934148ec2c860002346 0x153211218236800022c6,tp17 0xd7c08f041d7e00006c6 0xba807730174200006c6,tp17 0x94069d4153800707 0x800583010f000747,tp17 0x712f0273e080108000021c5 0x6275020b406528800002305,tp17 0x1e5c1b840388a0005406 0x198016ee02dc20005a06,tp17 0x19ae13f5c3e9a0007706 0x165810a20323a0008346,tp17 0xa662044ea09422800003305 0x887d0396e075108000036c5,tp17 0xa489323130800347 0x8807a9d0f4800407,tp17 0x22761c3f057ea0014686 0x1de81789c46a0001a406,tp17 0x12780000142 0xea00000142] Kq Kq
+theorem n4Cc:JointPlan 5 6 14160000000000000 15 5 8345000000000000:=
+ routeReceipt 14129289546 8300025320 n4BZ [tp17 0x196a148ec2cb80002486 0x14cc11218232e0002186,tp17 0xda008f041da40000706 0xb500773017180000686,tp17 0x95869d4155000747 0x7c8583010d000707,tp17 0x725f0273e080ab800002345 0x5faa020b4064810000021c5,tp17 0x1e881b84038b20005786 0x193016ee02d9600056c6,tp17 0x19e813f5c3ed20007c86 0x15d210a2032000007e46,tp17 0xa7e8044ea094d0800003585 0x86310396e07468800003485,tp17 0xa589323131800387 0x8687a9d0f40003c7,tp17 0x22d41c3f0583a0015b86 0x1d461789c46540019146,tp17 0x128c0000142 0xe8e0000142] Kq Kq
+theorem n4Cf:JointPlan 6 6 14160000000000000 14 5 7620000000000000:=
+ routeReceipt 14128046666 7578195934 n4BZ [tp17 0x19a4148ec2ce800025c6 0x14e211218233a00020c6,tp17 0xdc608f041dc80000746 0xb640773017200000646,tp17 0x96869d41568007c7 0x7d8583010d8006c7,tp17 0x738d0273e081478000024c5 0x6040020b4064a38000020c5,tp17 0x1eb21b84038d80005b06 0x194016ee02da00005446,tp17 0x1a2013f5c3f0a0008206 0x15ec10a20320c0007a86,tp17 0xa971044ea0957f0000037c5 0x869f0396e07488000003305,tp17 0xa6893231328003c7 0x8687a9d0f4000387,tp17 0x23321c3f0588a00170c6 0x1d601789c46600018286,tp17 0x12a00000182 0xe920000142] Kq Kq
+theorem n4Cg:JointPlan 7 6 14160000000000000 13 5 7695000000000000:=
+ routeReceipt 14125844991 7656366548 n4BZ [tp17 0x19dc148ec2d1a0002706 0x148e11218230a0001f86,tp17 0xdea08f041dee0000786 0xb1a0773016fe0000606,tp17 0x98069d4158000807 0x7a8583010c000687,tp17 0x74b90273e081e4000002605 0x5de9020b406419800001f85,tp17 0x1731d092c01c7f98001866c5 0x12ea507a4a16bd1800153785,tp17 0x1a5a13f5c3f400008786 0x157a10a2031dc00075c6,tp17 0xaaff044ea0962f000003a45 0x84b40396e073fd000003105,tp17 0xa8093231338003c7 0x8587a9d0f3000387,tp17 0x23921c3f058dc0018606 0x1cd61789c46200017086,tp17 0x12b40000182 0xe820000142] Kq Kq
+theorem n4Ch:JointPlan 7 6 137800000000000000 13 5 4785000000000000:=
+ routeReceipt 137765844991 4746366548 n4BZ [tp17 0x1454148ec27e80002046 0x245c0002d82,tp17 0xd4c0d6881a1400005c6 0xf320b2c817ee0000646,tp17 0x9c89ebe134000687 0xa9884491150006c7,tp17 0x742a03ade07253000001e45 0x81450310e067c2000002085,tp17 0x1ac61b840351a0005486 0x1ab616ee02e700005506,tp17 0x1d3e1df0839e40007286 0x1e1418f30331c0007686,tp17 0x8774044ea085ac800003085 0x77960000046c1,tp17 0x8f8932311c800387 0x8e07a9d0f8800387,tp17 0xa58a97a147800547 0xa388d3b11f0005c7,tp17 0x10d80000142 0xeea0000142] Kq Kq
+theorem n4Ci:JointPlan 8 6 52000000000000000 12 5 6435000000000000:=
+ routeReceipt 51960340806 6399537161 n4BZ [tp17 0x1594148ec290c00022c6 0x23440002b42,tp17 0xe300d6881aea0000646 0xdec0b2c8172800005c6,tp17 0xa489ebe13c000707 0x9d0844910d800647,tp17 0x7b1e03ade075c30000020c5 0x77190310e064b8800001dc5,tp17 0x6f06e100d8000187 0x6585bb80b7000147,tp17 0x7a077c20ec800207 0x71063cc0c88001c7,tp17 0x8f1b044ea08962000003485 0x74950000042c1,tp17 0x95093231218003c7 0x8687a9d0f4000347,tp17 0xac0a97a14e0005c7 0x9b08d3b119800587,tp17 0x11440000142 0xe920000142] Kq Kq
+theorem n4Cj:JointPlan 8 6 158800000000000000 12 5 4930000000000000:=
+ routeReceipt 158760340806 4894537161 n4BZ [tp17 0x1452148ec27e60002146 0x24000002c02,tp17 0xd4a0d6881a120000606 0xec80b2c817ac0000606,tp17 0x9c89ebe1340006c7 0xa588449112800687,tp17 0x744075bc0e4a0000086 0x7e00621c0cd80000086,tp17 0x1ac61b84035180005746 0x1a3c16ee02e2a0005186,tp17 0x1d3e1df0839e40007646 0x1d7818f3032c20007106,tp17 0x8776044ea085ad000003245 0x7691800004401,tp17 0x8f8932311c800387 0x8b87a9d0f7000387,tp17 0xa58a97a147800587 0xa088d3b11d800587,tp17 0x10da0000142 0xecc0000142] Kq Kq
+theorem n4Ck:JointPlan 9 6 33000000000000000 11 5 6375000000000000:=
+ routeReceipt 32954836621 6342707775 n4BZ [tp17 0x16f300a4761532a000095545 0x118aa8000a73c1,tp17 0xf340d6881bec00006c6 0xdb40b2c817060000586,tp17 0x83869d41458007c7 0x7b0583010c800647,tp17 0x83f003ade079e3000002385 0x75560310e06436000001c85,tp17 0x7386e100dc800187 0x6485bb80b6800147,tp17 0x176813f5c3c8e0008806 0x158c10a2031e20006e06,tp17 0x98a4044ea08ddd800003905 0x7410800004081,tp17 0x9b89323128000407 0x8587a9d0f3000347,tp17 0xb48a97a156000647 0x9988d3b119000547,tp17 0x11c60000182 0xe840000142] Kq Kq
+theorem n4Cl:JointPlan 9 6 162200000000000000 11 5 5015000000000000:=
+ routeReceipt 162154836621 4982707775 n4BZ [tp17 0x1462148ec27f40002246 0x23b20002ac2,tp17 0xd560d6881a1c0000646 0xe6c0b2c8177400005c6,tp17 0x9c89ebe1348006c7 0xa208449110800647,tp17 0x747f03ade0727c000002045 0x7b0a0310e065e1000001d85,tp17 0x6b86e100d5000187 0x6785bb80b8000147,tp17 0x75877c20e8000207 0x74063cc0ca0001c7,tp17 0x87dc044ea085df800003445 0x75b2800004181,tp17 0x900932311c8003c7 0x8987a9d0f5800347,tp17 0xa60a97a1480005c7 0x9e08d3b11b800547,tp17 0x10de0000182 0xeb20000142] Kq Kq
+theorem n4B2:JointPlan 10 6 52000000000000000 10 5 6020000000000000:=
+ routeReceipt 51949332435 5990878389 n4BZ [tp17 0x1606148ec29780002546 0x230200028c2,tp17 0xe800d6881b3c00006c6 0xd9a0b2c816f80000546,tp17 0xa789ebe13f000787 0x9a0844910c0005c7,tp17 0x7df003ade07718000002345 0x747d0310e063f7800001b85,tp17 0x1c081b84036560006046 0x18ea16ee02d700004986,tp17 0x1efe1df083b980008406 0x1bc218f3031cc0006586,tp17 0x9249044ea08ae4000003905 0x73cf000003e81,tp17 0x9789323124000407 0x8487a9d0f3000307,tp17 0xaf0a97a151000647 0x9888d3b118800507,tp17 0x11700000182 0xe7c0000102] Kq Kq
+theorem n4B3:JointPlan 10 6 167100000000000000 10 5 5015000000000000:=
+ routeReceipt 167049332435 4985878389 n4BZ [tp17 0x146e148ec28000002306 0x23700002942,tp17 0xd600d6881a260000646 0xe1e0b2c817460000586,tp17 0x9d09ebe134800707 0x9f0844910f000607,tp17 0x74cc03ade072a1000002145 0x78960310e06528000001c45,tp17 0x6b86e100d5000187 0x6605bb80b7000147,tp17 0x75877c20e8800207 0x72063cc0c90001c7,tp17 0x8834044ea0860a800003605 0x74f7000003f01,tp17 0x900932311d0003c7 0x8787a9d0f4800347,tp17 0xa68a97a148800607 0x9c08d3b11a800507,tp17 0x10e40000182 0xe9e0000102] Kq Kq
+theorem n4B4:JointPlan 11 6 52000000000000000 9 5 5825000000000000:=
+ routeReceipt 51943828250 5799049002 n4BZ [tp17 0x163e148ec29ae0002686 0x22da0002782,tp17 0xea80d6881b640000706 0xd6a0b2c816dc0000506,tp17 0xa909ebe1408007c7 0x980844910b000587,tp17 0x7f5f03ade077c4800002485 0x72fb0310e06389800001a85,tp17 0x1c361b840368200063c6 0x18b416ee02d5400046c6,tp17 0x1f3e1df083bd60008906 0x1b7c18f3031a60006146,tp17 0x93e7044ea08ba7000003b85 0x735e000003c41,tp17 0x9889323125000447 0x8387a9d0f2000307,tp17 0xb08a97a1528006c7 0x9708d3b1178004c7,tp17 0x11860000182 0xe700000102] Kq Kq
+theorem n4B5:JointPlan 11 6 169800000000000000 9 5 5015000000000000:=
+ routeReceipt 169743828250 4989049002 n4BZ [tp17 0x147e148ec280c0002406 0x232e0002802,tp17 0xd69606b440d170000019945 0xb8ae80001c6c1,tp17 0x9d89ebe135000747 0x9c0844910d0005c7,tp17 0x752303ade072cb800002245 0x76170310e0646e000001b05,tp17 0x1ae81b840353a0006046 0x192016ee02d8e0004786,tp17 0x1d6c1df083a1200082c6 0x1c0818f3031f20006286,tp17 0x8897044ea0863b000003805 0x743b000003c81,tp17 0x908932311d800407 0x8587a9d0f3800307,tp17 0xa68a97a149000647 0x9988d3b1190004c7,tp17 0x10ea0000182 0xe880000102] Kq Kq
+theorem n4B6:JointPlan 12 6 52000000000000000 8 5 5295000000000000:=
+ routeReceipt 51938324064 5272219616 n4BZ [tp17 0x1676148ec29e600027c6 0x22d00002682,tp17 0xed00d6881b8e0000746 0xd5c0b2c816d40000506,tp17 0xaa89ebe142000807 0x978844910a800587,tp17 0x80d303ade07871800002605 0x727d0310e06366000001985,tp17 0x1c661b84036b00006746 0x18a216ee02d4a0004406,tp17 0x16d613f5c3c140009446 0x14d610a2031980006106,tp17 0x958a044ea08c6b800003dc5 0x7334000003a01,tp17 0x9989323126000447 0x8307a9d0f20002c7,tp17 0xb20a97a154000707 0x9688d3b117000487,tp17 0x119c0000182 0xe6c0000102] Kq Kq
+theorem n4B7:JointPlan 12 6 177100000000000000 8 5 3145000000000000:=
+ routeReceipt 177038324064 3122219616 n4BZ [tp17 0x1486148ec28140002506 0x24260002802,tp17 0xd700d6881a3400006c6 0xef20b2c817c60000586,tp17 0x9d89ebe135000787 0xa6884491138005c7,tp17 0x755803ade072e5000002345 0x7eed0310e0670c800001b85,tp17 0x1aee1b84035400006306 0x1a5616ee02e3a0004746,tp17 0x1d761df083a1c0008706 0x1d9618f3032d200062c6,tp17 0x88d5044ea086590000039c5 0x76ba800003bc1,tp17 0x908932311d800447 0x8b87a9d0f7000307,tp17 0xa70a97a1490006c7 0xa088d3b11d0004c7,tp17 0x10ec0000182 0xed00000102] Kq Kq
+theorem n4B8:JointPlan 12 6 220000000000000000 8 5 3000000000000000:=
+ routeReceipt 219938324064 2977219616 n4BZ [tp17 0x145e148ec27f000024c6 0x244e0002842,tp17 0xd540d6881a1a00006c6 0xf200b2c817e20000586,tp17 0x9c89ebe134000787 0xa8884491148005c7,tp17 0x747203ade07275800002305 0x80570310e0677a000001bc5,tp17 0x1ad01b840352400062c6 0x1a8a16ee02e5600047c6,tp17 0x1d4e1df0839f40008686 0x1dd618f3032f80006346,tp17 0x87db044ea085de800003985 0x7724800003c01,tp17 0x900932311c800407 0x8c87a9d0f7800307,tp17 0xa60a97a148000687 0xa188d3b11e0004c7,tp17 0x10de0000182 0xedc0000102] Kq Kq
+theorem n4B9:JointPlan 13 6 52000000000000000 7 5 5755000000000000:=
+ routeReceipt 51932819879 5735390230 n4BZ [tp17 0x16ac148ec2a1e0002906 0x226e0002502,tp17 0xefa0d6881bb80000786 0xce00b2c8168e00004c6,tp17 0xac89ebe143800847 0x9308449108000507,tp17 0x824b03ade07920000002745 0x6eaa0310e06253000001805,tp17 0x1c961b84036de0006ac6 0x181c16ee02d0200040c6,tp17 0x172213f5c3c5400099c6 0x13ee10a20313a0005b86,tp17 0x9731044ea08d30800004045 0x7224000003781,tp17 0x9b09323127800487 0x8087a9d0f08002c7,tp17 0xb38a97a155800747 0x9388d3b115800447,tp17 0x11b20000182 0xe4e0000102] Kq Kq
+theorem n4Ca:JointPlan 13 6 170800000000000000 7 5 3020000000000000:=
+ routeReceipt 170732819879 3000390230 n4BZ [tp17 0x14a0148ec282c0002606 0x23dc00026c2,tp17 0xd840d6881a460000706 0xe9c0b2c817920000546,tp17 0x9e89ebe1360007c7 0xa388449111800587,tp17 0x75e903ade0732c800002445 0x7c2f0310e06639800001a45,tp17 0x1b001b84035540006646 0x19f216ee02e020004406,tp17 0x76877c20e9000247 0x74863cc0ca800187,tp17 0x8979044ea086a9800003bc5 0x75e0000003981,tp17 0x910932311e000447 0x8987a9d0f58002c7,tp17 0xa78a97a149800707 0x9e08d3b11b800447,tp17 0x10f60000182 0xeb60000102] Kq Kq
+theorem n4Cb:JointPlan 14 6 171800000000000000 6 5 4450000000000000:=
+ routeReceipt 171727315693 4433560844 n4BZ [tp17 0x14b2148ec283a0002706 0x229a0002442,tp17 0xd900d6881a500000706 0x16ac0000682,tp17 0x9f09ebe136800807 0x9508449109000507,tp17 0x7646b003ade0735a9f000002543e44 0x62c51e0000021d0080,tp17 0x6c86e100d58001c7 0x6185bb80b4800107,tp17 0x77077c20e9800247 0x6c063cc0c5800187,tp17 0x89e5044ea086de000003dc5 0x72860000035c1,tp17 0x918932311e000487 0x8107a9d0f1000287,tp17 0xa80a97a14a000747 0x9488d3b116000407,tp17 0x10fc0000182 0xe580000102] Kq Kq
+theorem n4Cd:JointPlan 17 6 170000000000000000 3 5 2180000000000000:=
+ routeReceipt 169910803137 2167682642 n4BZ [tp17 0x14ea148ec286e0002a06 0x23920002242,tp17 0xdb80d6881a760000786 0xe400b2c8175a0000486,tp17 0xa089ebe137800887 0x9f8844910f0004c7,tp17 0x778803ade073fa800002885 0x78ed0310e06544000001645,tp17 0x1b381b840358a0007246 0x197216ee02dbc0003906,tp17 0x77877c20ea800287 0x72063cc0c9000147,tp17 0x8b5a044ea08793800004385 0x74bd8000030c1,tp17 0x928932311f800507 0x8607a9d0f3800247,tp17 0xa90a97a14b800807 0x9988d3b119000387,tp17 0x111000001c2 0xe960000102] Kq Kq
+theorem n4Ce:JointPlan 10 7 129000000000000000 10 4 2100000000000000:=
+ routeReceipt 128922144711 2086773348 n4BZ [tp17 0x1ff21ffa811380ffd42f3c000280a 0x1cfa092302a260002386,tp17 0x29e5614db80b55d0536e0f75a80001c789 0x311840beb01501102fac0e9360000195c9,tp17 0x3d6a3dbb820a81eddc5af0001f78a 0x37c4178444e9c001a806,tp17 0x16e9c0b7200620402dc8087700000025c9 0x1a092068a40b01d01a2807cbc800002109,tp17 0x25ea2685c0e680cd743e7c0006a0a 0x1c580eacc2f260004a46,tp17 0x298a29ea4101e0df8c444600090ca 0x29ba17f381f8807fbc3748000698a,tp17 0x1abb40d668070890359a09e30800003cc9 0xc55d01ea008ea7800003905,tp17 0x32d8337f8130e112a853b00010d0a 0x29ce139e4422a000d106,tp17 0x3aaa3b51415e013c5c6080001b00a 0x3af821e502c700b4c44e300014b0a,tp17 0x13e800001c2 0x11340000142] Kq Kq
+end
+end Aster71.Swell
+end
+noncomputable section
+namespace Aster71.Biv
+def n4C5:List Step:=[⟨6657,2474,5581,65,1759095,56205191845221⟩,⟨6247,2321,5243,61,1767030,43675250287544⟩,⟨7004,2644,5916,67,1928158,72553739900941⟩,⟨6789,2551,5738,65,1929288,63593121658960⟩,⟨7102,2691,6032,67,2042233,78618324237128⟩,⟨6034,2280,5128,57,2045144,40781311146579⟩,⟨6635,2575,5686,64,2130492,63515281474310⟩,⟨6112,2372,5242,59,2138616,45800208462059⟩,⟨5961,2334,5128,57,2209956,42566955340072⟩,⟨4768,1849,4111,45,2275070,17269424534499⟩,⟨6148,2386,5304,58,2283684,47940826914380⟩,⟨5425,2086,4680,50,2339938,28778004059726⟩,⟨6186,2379,5338,57,2341981,48734398997683⟩,⟨4556,1755,3944,42,2393184,14472504230369⟩,⟨6186,2379,5358,57,2402837,49185286570683⟩,⟨6637,2589,5777,62,2450824,67445573179247⟩,⟨5779,2253,5034,54,2459310,38771622619624⟩,⟨6181,2470,5402,58,2511059,53530284108687⟩,⟨6607,2624,5778,62,2519006,69200971037277⟩,⟨5703,2302,5010,54,2572638,39894991044112⟩,⟨6438,2585,5659,61,2574447,64256880776067⟩,⟨6427,2553,5633,59,2608929,62845779869291⟩,⟨6645,2639,5828,61,2619778,71914877086460⟩,⟨5293,2180,4675,50,2667680,31192862069489⟩,⟨5708,2352,5046,54,2678220,42306989628738⟩,⟨4658,1919,4130,44,2733782,18883497177029⟩,⟨5708,2352,5065,54,2742089,42700143046691⟩,⟨4143,1710,3685,39,2792969,11961271492308⟩,⟨5632,2328,5012,53,2803234,41095645436602⟩,⟨4797,2003,4280,45,2862519,22205000739733⟩,⟨5649,2352,5043,53,2869972,42560676892871⟩,⟨3949,1648,3538,37,2937440,10283236379862⟩,⟨5649,2352,5065,53,2944398,43018516129728⟩,⟨3950,1671,3554,37,3012485,10682698950245⟩,⟨6285,2637,5659,59,3016187,67624579231179⟩,⟨4383,1905,3978,42,3094032,17278460860159⟩,⟨5930,2559,5387,57,3094602,57242375385032⟩,⟨4375,1894,3973,41,3142102,17216327563178⟩,⟨4375,1894,3975,41,3189603,17237563617357⟩,⟨4176,1840,3811,39,3240937,14997074987520⟩,⟨4176,1840,3813,39,3292272,15016376098326⟩,⟨4058,1843,3750,39,3355943,14439416890975⟩,⟨4058,1843,3752,39,3419614,14458272656432⟩,⟨3973,1820,3698,38,3495500,13764941368551⟩,⟨3973,1820,3700,38,3571387,13783187948770⟩,⟨4052,1981,3831,40,3729368,17338965843143⟩,⟨3973,1820,3691,36,3745014,14080326406768⟩]
+theorem n4C6:walk 132051 9 12 1188459 n4C5=true:=Kq
+theorem n4C7:Contact.JointCertificate 132051 5 6 14160000000000000 4 6 10014000000000000:=walked n4C6 Kq Kq
+theorem n4C8:Contact.JointCertificate 132051 6 6 14160000000000000 3 6 9144000000000000:=walked n4C6 Kq Kq
+theorem n4C9:Contact.JointCertificate 132051 7 6 137800000000000000 2 6 5742000000000000:=walked n4C6 Kq Kq
+end Aster71.Biv
+end
+noncomputable section
+namespace Aster71.Swell
+section
+def n4FY:List Coupon:=[⟨106679,43954,156863,6928770012310998614016,⟨97396,964,3462164,5731430368669015711⟩,blank,blank⟩,⟨85421,35587,119589,2988372539940947361792,⟨78525,754,3672062,2476537846127216795⟩,blank,blank⟩,⟨227000,98966,317800,195240339276141894303744,⟨211181,2065,3778770,137352498403969076904⟩,blank,blank⟩,⟨67294,29285,99771,1524738689842555125760,⟨62808,601,3909044,1074869634740048874⟩,blank,blank⟩,⟨111236,50920,175406,12580679458269914202112,⟨105361,1017,4087941,9112589599580297040⟩,blank,blank⟩,⟨61366,28083,85452,1415211146904904663040,⟨58102,549,4170151,852352258279740542⟩,blank,blank⟩,⟨35000,17048,35000,154482263311830220800,⟨33568,322,4289573,104161672097233306⟩,blank,blank⟩,⟨60357,28562,84499,1346612317380797267968,⟨57973,538,4458901,887150889669263733⟩,blank,blank⟩,⟨49008,24490,49008,636124440166827819008,⟨48014,454,4657301,443152923273172339⟩,blank,blank⟩,⟨90668,48784,116444,10330176681277348904960,⟨89994,840,4905657,6249625872760280812⟩,blank,blank⟩,⟨222522,125754,311530,414258531663295400640512,⟨224629,2049,5264617,262829828688708565601⟩,blank,blank⟩,⟨195638,124223,333163,370705768905267149275136,⟨204128,1846,5777075,213536820423882970679⟩,blank,blank⟩,⟨36661,23463,60336,608742554432415203328,⟨38925,339,6241690,282777877912311061⟩,blank,blank⟩]
+theorem n4FZ:ready 23 12 3014633 n4FY=true:=Kq
+theorem n4F0:JointPlan 12 6 14160000000000000 11 6 12786000000000000:=
+ routeReceipt 14091915966 12723920532 n4FZ [tp17 0x1f2219c10120c089582f400002dca 0x1f3e19c101228089582f5a0002cca,tp17 0x1b32172b010bc0b958261c00012ca 0x10ce0b95826300001546,tp17 0xb7880dc1a5801387 0xb8080dc1a6801307,tp17 0xde0098841f8200009c6 0xdf4098841f920000986,tp17 0x1fc018dd036fa0005206 0x1fdc18dd037140005006,tp17 0x11080db641de60000786 0x1df20000a82,tp17 0x98808530116e0000106 0x98e0853011720000106,tp17 0xd20094c01e680000806 0xd30094c01e7400007c6,tp17 0xdaa0bf54190000003c6 0xdb00bf54190600003c6,tp17 0x1c8017d2032f80003886 0x33060004e42,tp17 0xe10a3be212802747 0xe18a3be213802607,tp17 0x1338f29f216802187 0x217002d03,tp17 0x192c00003c2 0x193200003c2] Kq Kq
+theorem n4F1:JointPlan 12 6 52000000000000000 11 6 6354000000000000:=
+ routeReceipt 51931915966 6291920532 n4FZ [tp17 0x1cfe1c9d80ffe0e4ec2aaa000250a 0x29ec1c9d81e860e4ec36b4000380a,tp17 0x153a14da0094e06f342282000100a 0x1f8c14da0156806f342bee000180a,tp17 0xa409aa217f801087 0x11989aa21e30016c7,tp17 0xc2e0b7081c700000846 0x15be0b708247c0000b86,tp17 0x21a421268126010934317c0003c4a 0x23fc109343fde0006746,tp17 0xe160db641b300000686 0x223e0000c02,tp17 0x85cc04298082958000033c5 0xb761042980990b800004045,tp17 0xa1c094c01ba80000706 0x12d8094c022d20000986,tp17 0xc020bf5417720000386 0x10640bf541b6a0000446,tp17 0x183817d202efe0003206 0x393800057c2,tp17 0xae0a3be1e6002287 0x13c0a3be259802dc7,tp17 0xae0a1bf1e2801dc7 0x1560a1bf269002947,tp17 0x16c40000382 0x1cfe0000442] Kq Kq
+theorem n4Gc:JointPlan 13 6 14160000000000000 10 6 13512000000000000:=
+ routeReceipt 14085911400 13455925098 n4FZ [tp17 0x3f7ae19c1012a5c044ac17e728000bed09 0x164e40895a173500000b8cc5,tp17 0x1baa172b011320b958268c000138a 0x101e0b95825740001446,tp17 0xbc080dc1aa801447 0xb0880dc19e801207,tp17 0xe5c098841fe20000a46 0xd42098841ef00000906,tp17 0x208818dd037aa0005606 0x1e9418dd035f00004b46,tp17 0x116a0db641e3c0000806 0x1d640000a02,tp17 0x9b00853011900000106 0x94e0853011380000106,tp17 0xd90094c01ec00000886 0xc7c094c01de20000786,tp17 0xde00bf5419320000406 0xd560bf5418b40000386,tp17 0x1d1217d20337a0003b46 0x32300004ac2,tp17 0x1320f59d2188027c7 0x1218f59d20a002287,tp17 0x13b0f29f21d802347 0x20b802a83,tp17 0x197e0000402 0x18ac0000382] Kq Kq
+theorem n4Gn:JointPlan 13 6 52000000000000000 10 6 6906000000000000:=
+ routeReceipt 51925911400 6849925098 n4FZ [tp17 0x1a6619c100bec089582ace000270a 0x24a419c10176c089583434000330a,tp17 0x178c172b00cfa0b958229e000104a 0x15a40b95829fa0001806,tp17 0x8f880dc180801187 0xea880dc1ce801547,tp17 0xab0098841c8600008c6 0x12240988422cc0000ac6,tp17 0x19e818dd031a60004806 0x269018dd03cd40005a86,tp17 0xe2c0db641b4600006c6 0x20c40000b02,tp17 0x86608530105c0000106 0xacc08530128e0000106,tp17 0xe69606f920dde100001b7c5 0x10a7480002d641,tp17 0xc100bf54177e0000386 0xf700bf541a980000406,tp17 0x185a17d202f1e00033c6 0x370c0005202,tp17 0xfc8f59d1e7802287 0x1600f59d240802807,tp17 0xfc8f29f1e4801dc7 0x24b802f83,tp17 0x16d800003c2 0x1ba00000402] Kq Kq
+theorem n4Gx:JointPlan 14 6 14160000000000000 9 6 13068000000000000:=
+ routeReceipt 14079906834 13017929663 n4FZ [tp17 0x205e19c10133c089583060000320a 0x1dcc19c1010a0089582e06000284a,tp17 0x1c24172b011c20b95826fc000148a 0xfd00b95825240001386,tp17 0xc2080dc1af001547 0xad880dc19b801147,tp17 0xed80988420440000ac6 0xd02098841eaa00008c6,tp17 0x215618dd0385c0005a06 0x1e0618dd035720004806,tp17 0x11cc0db641e920000846 0x1d2600009c2,tp17 0x9d60853011b40000106 0x93408530111e0000106,tp17 0xe00094c01f1a00008c6 0xc2e094c01da20000706,tp17 0xe180bf5419640000446 0xd300bf5418900000386,tp17 0x1da617d2033fe0003e06 0x31d00004802,tp17 0xef8a3be21e802b87 0xd10a3be2058021c7,tp17 0x1438f29f224802547 0x206802883,tp17 0x19d20000442 0x186e0000382] Kq Kq
+theorem n4Gy:JointPlan 14 6 52000000000000000 9 6 6816000000000000:=
+ routeReceipt 51919906834 6765929663 n4FZ [tp17 0x1a8a19c100c2a089582af0000288a 0x1c0a112b4331e0003486,tp17 0x17a8172b00d1e0b95822b800010ca 0x14820b958291e00016c6,tp17 0x91080dc182001207 0xde880dc1c5801407,tp17 0xacc098841c9e0000906 0x112809884220e0000a06,tp17 0x1a1618dd031d20004a86 0x24f818dd03b7a0005506,tp17 0xe420db641b5a0000706 0x201a0000a82,tp17 0x8700853010660000106 0xa7e08530124a0000106,tp17 0xe800df241bd20000746 0x20a20000b02,tp17 0xc1c0bf54178c00003c6 0xf040bf541a3800003c6,tp17 0x187c17d202f3e00035c6 0x360e0004e02,tp17 0xfe0f59d1e90023c7 0x2350033c3,tp17 0xfe8f29f1e6001f07 0x23d802cc3,tp17 0x16ec00003c2 0x1afc00003c2] Kq Kq
+theorem n4Gz:JointPlan 14 6 171800000000000000 9 6 5340000000000000:=
+ routeReceipt 171719906834 5289929663 n4FZ [tp17 0x193419c1009920895829a200025ca 0x26fe19c101a7a08958364a000354a,tp17 0x169c172b00bbc0b95821b20000fca 0x17c80b9582b9a00018c6,tp17 0x82880dc177001147 0x101080dc1df8015c7,tp17 0x9a8098841bbe0000886 0x13f409884242c0000b06,tp17 0x187818dd030420004706 0x297018dd03f400005d46,tp17 0xd760db641a9400006c6 0x21f20000b42,tp17 0x81c0853010120000106 0xb500853013020000106,tp17 0xdaf406f920d83b80001b2c5 0x113f400002dbc1,tp17 0xba40bf5417160000386 0x102c0bf541b3a0000406,tp17 0x174c17d202e1600033c6 0x38ac00051c2,tp17 0xf10f59d1dc002247 0x1758f59d252802887,tp17 0xef0f29f1d7001dc7 0x260002f83,tp17 0x163a00003c2 0x1c940000402] Kq Kq
+theorem n4GA:JointPlan 15 6 14160000000000000 8 6 13212000000000000:=
+ routeReceipt 14073902268 13167934229 n4FZ [tp17 0x210019c1013ce0895830f2000344a 0x1d2019c100fd6089582d64000264a,tp17 0x1ca0172b012560b9582770000158a 0xf4e0b95824a40001286,tp17 0xc8880dc1b4001647 0xa8080dc196001087,tp17 0xf580988420a80000b46 0xc96098841e3e0000846,tp17 0x222618dd039100005e06 0x1d2a18dd034ac0004446,tp17 0x12320db641eec0000886 0x1cc40000942,tp17 0x9fd20429808eb1800004085 0x907504298087aa800003085,tp17 0xe74094c01f740000946 0xbcc094c01d3e00006c6,tp17 0xe500bf5419980000446 0xcf20bf5418580000346,tp17 0x1e3e17d2034840004106 0x313c00044c2,tp17 0xf70a3be224802d87 0xc98a3be1ff001fc7,tp17 0x14b8f29f22b802747 0x1fe802643,tp17 0x1a280000482 0x18120000342] Kq Kq
+theorem n4GB:JointPlan 15 6 52000000000000000 8 6 7146000000000000:=
+ routeReceipt 51913902268 7101934229 n4FZ [tp17 0x1d681c9d810860e4ec2b1200028ca 0x17940e4ec31700003186,tp17 0x17c4172b00d400b95822d4000114a 0x12cc0b95827ce0001506,tp17 0x92880dc1830012c7 0xcc880dc1b7801287,tp17 0xae8098841cb60000946 0xfae0988420ec0000946,tp17 0x69863740c8000147 0x8a863740e6000147,tp17 0xe580db641b700000746 0x1f1c0000a02,tp17 0x87810429808369800003905 0x8f1c800004c41,tp17 0xe980df241be80000786 0x1f9e0000a42,tp17 0xc28405faa0bcb600000ed05 0xcd32000013a81,tp17 0x189e17d202f600003786 0x34940004982,tp17 0xff8f59d1ea802507 0x2248030c3,tp17 0x1000f29f1e7802047 0x229802983,tp17 0x17000000402 0x1a100000382] Kq Kq
+theorem n4GC:JointPlan 16 6 14160000000000000 7 6 16290000000000000:=
+ routeReceipt 14067897702 16251938795 n4FZ [tp17 0x4344c19c10145a5044ac18c278000d9109 0x13efc0895a160b700009d085,tp17 0x1d1e172b012ec0b95827e4000168a 0xe320b95823a00001146,tp17 0xce880dc1b9001707 0x9c080dc18b000f47,tp17 0xfda09884210c0000bc6 0xbaa098841d5e0000786,tp17 0x22fa18dd039c60006246 0x1b7818dd0331e0003f06,tp17 0x12980db641f440000906 0x1c0000008c2,tp17 0xa260853011fc0000146 0x8b40853010a600000c6,tp17 0x12ee0df241fd00000946 0x1c760000902,tp17 0xe8a0bf5419ca0000486 0xc7a0bf5417e60000306,tp17 0x1ed617d20350c00043c6 0x301c0004102,tp17 0x1468f59d22a802e07 0x1080f59d1f2801c87,tp17 0x1540f29f233002987 0x1f00023c3,tp17 0x1a7e0000482 0x17640000302] Kq Kq
+theorem n4F2:JointPlan 16 6 52000000000000000 7 6 6420000000000000:=
+ routeReceipt 51907897702 6381938795 n4FZ [tp17 0x1d8c1c9d810b20e4ec2b360002a0a 0x17440e4ec31340002fc6,tp17 0x17e0172b00d620b95822f000011ca 0x128c0b958279e0001446,tp17 0x94080dc184001347 0xc9880dc1b50011c7,tp17 0xb06098841cce0000986 0xf740988420c00000906,tp17 0x6a063740c9000147 0x89063740e4800147,tp17 0xe6e0db641b860000786 0x1ef000009c2,tp17 0x881404298083b0800003ac5 0x8e86800004981,tp17 0xeae0df241bfe00007c6 0x1f700000a02,tp17 0xc35605faa0bd1b00000f445 0xcc56800012fc1,tp17 0x18c017d202f800003986 0x344600046c2,tp17 0x1010f59d1ec002647 0x221002ec3,tp17 0x1020f29f1e98021c7 0x2250027c3,tp17 0x17160000402 0x19d80000342] Kq Kq
+theorem n4F3:JointPlan 17 6 14160000000000000 6 6 7404000000000000:=
+ routeReceipt 14061893136 7368340622 n4FZ [tp17 0x24e01c9d818780e4ec321c000374a 0x225c1c9d815880e4ec2fca000264a,tp17 0x1b8414da0107a06f34285a000180a 0x197a14da00eac06f342682000108a,tp17 0xea89aa21be001787 0xd189aa21a9801007,tp17 0x11ee0b70821720000bc6 0xfe80b7081fce0000806,tp17 0x2b34212681ce8109343a7e0005c8a 0x18ec10934376e00046c6,tp17 0x13020db641f9e0000946 0x1e1e0000942,tp17 0xa500853012200000146 0x99c08530117e00000c6,tp17 0xf62094c0202e0000a06 0xd5e094c01e9c00006c6,tp17 0xec40bf5419fe00004c6 0xdc20bf5419160000346,tp17 0x1f7217d20359400046c6 0x331c00042c2,tp17 0x1068a3be230803207 0xe20a3be213801f07,tp17 0x1188a1bf23a002d87 0xea0a1bf216001a87,tp17 0x1ad400004c2 0x19240000302] Kq Kq
+theorem n4F4:JointPlan 17 6 170000000000000000 6 6 2616000000000000:=
+ routeReceipt 169901893136 2580340622 n4FZ [tp17 0x10c560895b06550c338202298e112b409d8c044ac14e0d80008c4d1 0x1bc448895b0c2ec03382055a1e112b426960044ac1f68d0000eadd1,tp17 0x5ad502e5601ec1e0f7200887603dc810e5780003e7cd 0xa21602e56045b520f7201ea4c03dc8191d08000631cd,tp17 0x2ab02af405dec0047346 0x5d862af4088ec005dec6,tp17 0x12b61310c09c6098841bd400007ca 0x1d300cb5c29be0000c46,tp17 0x1d601dd6013fe13e400b5209f2030680003dce 0x31e213e40490400069c6,tp17 0xd8a0db641aa80000746 0x26b00000bc2,tp17 0x82408530101c0000106 0xd680853014ca0000106,tp17 0x972094c01b1c00007c6 0x18ac094c0274000009c6,tp17 0xbb00bf5417220000406 0x13160bf541db80000406,tp17 0x176a17d202e3600038c6 0x3f000005242,tp17 0xa50a3be1dd002787 0x1900a3be299002bc7,tp17 0xa38a1bf1d88022c7 0x1b20a1bf2af0026c7,tp17 0x164c0000402 0x203a0000402] Kq Kq
+theorem n4F5:JointPlan 18 6 14160000000000000 5 6 7764000000000000:=
+ routeReceipt 14055888570 7729696491 n4FZ [tp17 0x4b0901c9d8193d807276195900000e6949 0x438061c9d81500f07276179bb800090a89,tp17 0x380e614da010e230379a14677800063289 0x31fba14da00e30d0379a1308480003e8c9,tp17 0xf089aa21c2801887 0xcc09aa21a5000f47,tp17 0x126e0b70821da0000c46 0xf740b7081f6e00007c6,tp17 0x2c00212681dde109343b3a00060ca 0x18121093436c20004306,tp17 0x136c0db641ffa00009c6 0x1dca00008c2,tp17 0xa780853012440000146 0x97808530115e00000c6,tp17 0xfdc094c0208a0000a86 0xcf4094c01e460000646,tp17 0xefe0bf541a3200004c6 0xd8e0bf5418e60000306,tp17 0x201017d20361e00049c6 0x32a00003fc2,tp17 0x10e8a3be236803447 0xdb8a3be20e801d47,tp17 0x1220a1bf241802fc7 0xe28a1bf20f8018c7,tp17 0x1b2c0000502 0x18da0000302] Kq Kq
+theorem n4F6:JointPlan 19 6 14160000000000000 4 6 12384000000000000:=
+ routeReceipt 14049884004 12351052361 n4FZ [tp17 0x262c1c9d81a080e4ec334c0003c4a 0x1f141c9d812700e4ec2cb0000200a,tp17 0x1c8e14da0118406f3429480001a0a 0x16de14da00bc606f3424160000dca,tp17 0xf709aa21c8001987 0xb509aa2190000dc7,tp17 0x12f00b70822420000cc6 0xd820b7081dc000006c6,tp17 0x2cce212681ed6109343bf6000654a 0x14f21093433ca0003b86,tp17 0x13d80db6420560000a06 0x1c540000842,tp17 0xaa20853012680000146 0x8d60853010c800000c6,tp17 0x1058094c020ea0000b06 0xb5a094c01ccc00005c6,tp17 0xf3a0bf541a680000506 0xcac0bf54181400002c6,tp17 0x20b217d2036a80004d06 0x308e0003b02,tp17 0x1168a3be23d0036c7 0xc08a3be1f7001a07,tp17 0x12c0a1bf249003247 0xc30a1bf1f5801587,tp17 0x1b860000542 0x17a400002c2] Kq Kq
+theorem n4F7:JointPlan 20 6 14160000000000000 3 6 12384000000000000:=
+ routeReceipt 14043879438 12352408231 n4FZ [tp17 0x26d61c9d81ad40e4ec33e60003eca 0x1ef01c9d812480e4ec2c8e0001eca,tp17 0x1d1814da0123806f3429c20001b0a 0x16c214da00ba006f3423fa0000d4a,tp17 0xfd09aa21cd001a87 0xb409aa218f000d07,tp17 0x13740b70822aa0000d46 0xd6c0b7081daa0000686,tp17 0x2da0212681fd2109343cb600069ca 0x14c61093433a00003906,tp17 0x14460db6420b40000a86 0x1c4000007c2,tp17 0xacc08530128e0000146 0x8ce0853010c000000c6,tp17 0x10d4094c0214a0000b86 0xb44094c01cb60000586,tp17 0xf760bf541a9c0000546 0xc9e0bf54180800002c6,tp17 0x215417d2037340005006 0x306e0003882,tp17 0x11f0a3be243003907 0xbe8a3be1f6001887,tp17 0x1360a1bf2508034c7 0xc10a1bf1f4001447,tp17 0x1be00000582 0x17900000282] Kq Kq
+theorem n4F8:JointPlan 3 7 16520000000000000 20 5 10210000000000000:=
+ routeReceipt 16460193689 10143301812 n4FZ [tp17 0x1d1a1909c34ce0003086 0x13ec11e2823b60002846,tp17 0x176c1445c2aa00001486 0x10000e7ac1cd80001146,tp17 0x1020e1821d8001207 0x1408015c3,tp17 0x135a10ae823260000906 0x17be0000ac2,tp17 0x21b61d01c3d2e0004c86 0x294a0005e02,tp17 0x10b5b80002a241 0xb551800022941,tp17 0x9dc2000005241 0x74470377e06cce800003205,tp17 0x21f80000b02 0xca00b9f017080000686,tp17 0xe25b000015201 0xa6a604fb809c3480000d005,tp17 0x39260004c82 0x150e13d9827180003146,tp17 0x2508031c3 0xda0ccad194802107,tp17 0x24f0028c3 0xd90ca2f191801d87,tp17 0x1bda0000382 0x12f20000382] Kq Kq
+theorem n4F9:JointPlan 4 7 16520000000000000 19 5 7505000000000000:=
+ routeReceipt 16457952353 7441760663 n4FZ [tp17 0x159c10b1434fa00032c6 0x10500bec424220002a86,tp17 0x17921445c2ac20001546 0x10960e7ac1d2a0001146,tp17 0x1038e1821d98012c7 0x144001583,tp17 0x137a10ae823440000946 0x18020000ac2,tp17 0x88074070f6000147 0x5f852e00a7800147,tp17 0x21860000b02 0xce00b6d416e60000646,tp17 0x9e18648000054ccf00 0x7716450377e06d8e6a800003131044,tp17 0x22120000b42 0xd0a0b9f017420000686,tp17 0xf100df341c5c00003c6 0x13aa00004c2,tp17 0x394e0004f82 0x15a013d98276c00030c6,tp17 0x2528033c3 0xe00ccad1980020c7,tp17 0x251002a83 0xdf0ca2f196001d07,tp17 0x1bf40000382 0x13260000342] Kq Kq
+theorem n4Ga:JointPlan 5 7 16520000000000000 18 5 8105000000000000:=
+ routeReceipt 16455711017 8045219515 n4FZ [tp17 0x15ca10b1435260003486 0xfc80bec423e80002906,tp17 0x17b81445c2ae40001606 0x10460e7ac1cfe0001086,tp17 0x1058e1821db001347 0x142001503,tp17 0x139c10ae8236200009c6 0x17de0000a42,tp17 0x222e1d01c3d980005286 0x175014b8029800004086,tp17 0x21a20000b42 0xca60b6d416c60000606,tp17 0xa8db04db009e6f8000039c5 0x6d250000043c1,tp17 0x222e0000b82 0xcd00b9f017220000646,tp17 0xf200df341c6c00003c6 0x13960000482,tp17 0x39760005242 0x155013d98273e0002f06,tp17 0x2540035c3 0xdc8ccad196001f87,tp17 0x253002c83 0xdb8ca2f193801bc7,tp17 0x1c0c00003c2 0x13080000342] Kq Kq
+theorem n4Gb:JointPlan 6 7 16520000000000000 17 5 8105000000000000:=
+ routeReceipt 16453469682 8048678366 n4FZ [tp17 0x15ffa0858a1aa838000d9205 0xf8f805f6211e7580009e045,tp17 0x17de1445c2b0800016c6 0x10240e7ac1cec0001006,tp17 0x1070e1821dc801407 0x141001483,tp17 0x13bc10ae823800000a06 0x17ce0000a02,tp17 0x8a074070f7800187 0x5c852e00a6000107,tp17 0x21bc0000bc2 0xc8e0b6d416b800005c6,tp17 0xa99604db009ec6800003bc5 0x6cfa000004201,tp17 0x224a0000c02 0xcb80b9f017140000606,tp17 0xf320df341c7a0000406 0x13900000482,tp17 0x399e0005542 0x152e13d98272a0002d46,tp17 0x2560037c3 0xdb8ccad195001e47,tp17 0x255002e83 0xda0ca2f192801ac7,tp17 0x1c2600003c2 0x12fc0000342] Kq Kq
+theorem n4Gd:JointPlan 7 7 16520000000000000 16 5 8105000000000000:=
+ routeReceipt 16451228346 8052137217 n4FZ [tp17 0x163610b14357e0003846 0x190017d880f580bec423b8000208a,tp17 0x18041445c2b2a0001746 0x10040e7ac1cda0000f86,tp17 0x1088e1821de001487 0x140801403,tp17 0x13de10ae8239c0000a46 0x17c000009c2,tp17 0x8b074070f8800187 0x5c052e00a5800107,tp17 0x21d60000c02 0xc760b6d416ac00005c6,tp17 0xaa5204db009f1e000003e05 0x6ccf800004041,tp17 0x22640000c42 0xca00b9f0170800005c6,tp17 0xf420df341c8a0000406 0x13880000442,tp17 0x39c80005802 0x150e13d9827180002bc6,tp17 0x2578039c3 0xda0ccad194801d47,tp17 0x257803083 0xd88ca2f1918019c7,tp17 0x1c3e0000402 0x12f20000302] Kq Kq
+theorem n4Ge:JointPlan 8 7 16520000000000000 15 5 6260000000000000:=
+ routeReceipt 16448987010 6210596069 n4FZ [tp17 0x166e10b1435aa0003a06 0x197217d8810140bec42408000208a,tp17 0x182c1445c2b4c0001806 0x10720e7ac1d160000f86,tp17 0xc5096561df0015c7 0x143001383,tp17 0x140010ae823bc0000ac6 0x17f200009c2,tp17 0x8c074070f9000187 0x5e852e00a7000107,tp17 0x21f20000c42 0xcc40b6d416d60000586,tp17 0xab209b6013f00000106 0xdac0000102,tp17 0x113f7800032301 0xceca05cf80b988800016a85,tp17 0xf520df341c9a0000446 0x13a00000442,tp17 0x39f00005b02 0x157813d9827540002b06,tp17 0x14a11e8c2598028c7 0x197002883,tp17 0x259803243 0xdd0ca2f194801947,tp17 0x1c580000442 0x13160000302] Kq Kq
+theorem n4Gf:JointPlan 9 7 16520000000000000 14 5 6145000000000000:=
+ routeReceipt 16442736174 6099054920 n4FZ [tp17 0x16fa10b14361c0003c46 0x195217d880fe00bec423f20001f4a,tp17 0x12680d83c2ba60001986 0x1462134e80caa09a741d040000d4a,tp17 0x32502595878ae0059d46 0x5082004b8c2,tp17 0x145610ae824080000b06 0x17e40000982,tp17 0x8e074070fb800187 0x5d852e00a6800107,tp17 0x22360000cc2 0xcae0b6d416ca0000586,tp17 0xacf404db00a056000004285 0x6d31800003d01,tp17 0x136c1045422c60000906 0x17260000802,tp17 0xf7e0df341cc20000486 0x13980000402,tp17 0x3a580005e42 0x155813d9827420002946,tp17 0x14f11e8c25e002ac7 0x196002743,tp17 0x25f003483 0xdc0ca2f193801847,tp17 0x1c9a0000442 0x130a00002c2] Kq Kq
+theorem n4Gg:JointPlan 10 7 16520000000000000 13 5 9320000000000000:=
+ routeReceipt 16433521794 9277513771 n4FZ [tp17 0x17e010b1436d40003f46 0x186017d880e4a0bec4234a0001cca,tp17 0x131c0d83c2c380001ac6 0x13aa134e80b7009a741c840000c4a,tp17 0xd1096561e90017c7 0x7e06b6213d000d47,tp17 0xfe35058f81242500002f005 0xbbbf000023a81,tp17 0x24801d01c3faa0006406 0x160e14b8028d00003606,tp17 0x22a60000d42 0xc060b6d416700000506,tp17 0xb00a04db00a1c2000004585 0x6c09800003ac1,tp17 0x13ec1045423380000986 0x16cc0000782,tp17 0xfc40df341d020000486 0x13640000402,tp17 0x3b000006202 0x147413d9826c20002706,tp17 0x15791e8c265802d07 0x190802583,tp17 0x268003743 0xd20ca2f18d001687,tp17 0x1d040000482 0x12bc00002c2] Kq Kq
+theorem n4Gh:JointPlan 10 7 129000000000000000 13 5 2625000000000000:=
+ routeReceipt 128913521794 2582513771 n4FZ [tp17 0x18cc1909c30c20003346 0x17ac11e2825e60002646,tp17 0x14101445c277400015c6 0x12e20e7ac1e820001046,tp17 0xdf0e1821b6801387 0x152001383,tp17 0x108610ae8207c00009c6 0x191e00009c2,tp17 0x1cc01d01c38800005306 0x2bac0005382,tp17 0x1f1c0000bc2 0xe820b6d417d600005c6,tp17 0x98009b6012ca0000106 0xe160000102,tp17 0x1fa20000c42 0xea60b9f0182e0000606,tp17 0xda40df341afe0000446 0x14320000402,tp17 0x35e60005982 0x17da13d9828d00002b46,tp17 0x22c803ac3 0xf78ccad1a7801cc7,tp17 0x227003143 0xf78ca2f1a8001947,tp17 0x1a000000402 0x13fc0000302] Kq Kq
+theorem n4Gi:JointPlan 11 7 16520000000000000 12 5 6100000000000000:=
+ routeReceipt 16424307414 6060972623 n4FZ [tp17 0x27e42162818ce10b14379000038ca 0xf540bec423b60002246,tp17 0x13d40d83c2cca0001c06 0x1422134e80c3e09a741cd80000c4a,tp17 0xd8896561ef0018c7 0x8686b62140800d07,tp17 0x10840b1f025040000c86 0xa1407f1817be0000686,tp17 0x25861d01c409000068c6 0x16e814b8029460003586,tp17 0x23160000dc2 0xc720b6d416aa0000506,tp17 0xb32f04db00a331800004845 0x6cc5800003941,tp17 0x146e1045423ac0000a06 0x17060000782,tp17 0x100c0df341d4400004c6 0x138600003c2,tp17 0x3bac00065c2 0x150413d9827120002646,tp17 0x16011e8c26d002f47 0x194002483,tp17 0x16891b0f271002947 0x191001f83,tp17 0x1d7000004c2 0x12ec00002c2] Kq Kq
+theorem n4Gj:JointPlan 11 7 166000000000000000 12 5 4740000000000000:=
+ routeReceipt 165904307414 4700972623 n4FZ [tp17 0x18ac1909c30a20003446 0x14ac11e28242000021c6,tp17 0x13f61445c275c0001646 0x10940e7ac1d280000e46,tp17 0xde0e1821b5801407 0x143801243,tp17 0x107010ae8206800009c6 0x18000000902,tp17 0x1c9a1d01c385c00054c6 0x29ba0004d82,tp17 0xf84500002fd01 0xb70e00001c801,tp17 0x97809b6012c40000106 0xdb20000102,tp17 0x1f900000c82 0xd020b9f0173e0000546,tp17 0xd9a0df341af20000446 0x13a600003c2,tp17 0x35ce0005bc2 0x159213d98276400026c6,tp17 0x22b803c43 0xdf8ccad1978019c7,tp17 0x2258032c3 0xde0ca2f195801687,tp17 0x19f20000442 0x131e00002c2] Kq Kq
+theorem n4Gk:JointPlan 12 7 16520000000000000 11 5 6100000000000000:=
+ routeReceipt 16415093034 6064431474 n4FZ [tp17 0x259e1e0bc14fc0a03c384e0003cca 0x10d20e4ec23960002006,tp17 0x20b61b07814920d83c2d60000194a 0xc0209a741cc00000e06,tp17 0xe0896561f5801a07 0x8486b6213f800c87,tp17 0x112a0b1f025860000d06 0x9e407f1817aa0000646,tp17 0x26921d01c417a0006dc6 0x16a814b8029220003386,tp17 0x238a0000e02 0xc520b6d4169800004c6,tp17 0xb66204db00a4a5000004b45 0x6c8d000003781,tp17 0x14f41045424220000a46 0x16f40000742,tp17 0x1053906f9a0ec2a000013805 0x9bd680000e641,tp17 0x223c1bca43c580004a46 0x26fa0003542,tp17 0x16891e8c2750031c7 0x193002343,tp17 0x17311b0f27a002b87 0x190001e43,tp17 0x1dde0000502 0x12dc0000282] Kq Kq
+theorem n4Gl:JointPlan 12 7 166000000000000000 11 5 5120000000000000:=
+ routeReceipt 165895093034 5084431474 n4FZ [tp17 0x18be1909c30b200035c6 0x142a11e2823d80002046,tp17 0x14041445c27680001706 0x10300e7ac1cf20000dc6,tp17 0xde8e1821b6801487 0x141801183,tp17 0x107c10ae820720000a46 0x17d200008c2,tp17 0x1cae1d01c386e0005746 0x296a0004ac2,tp17 0xf893800030f81 0xb5d200001b841,tp17 0x97b704db009634800004185 0x6cff0000037c1,tp17 0x1f9a0000cc2 0xcbc0b9f017160000506,tp17 0xda00df341af80000446 0x139000003c2,tp17 0x35dc0005e82 0x152e13d98272a0002506,tp17 0x22c003e03 0xdb0ccad195001887,tp17 0x226803483 0xda0ca2f192801547,tp17 0x19fa0000442 0x12fa0000282] Kq Kq
+theorem n4Gm:JointPlan 13 7 16520000000000000 10 5 7965000000000000:=
+ routeReceipt 16405878654 7932890326 n4FZ [tp17 0x26721e0bc15ac0a03c390e0003f8a 0xfec0e4ec232e0001e46,tp17 0x215a1b07815540d83c2df60001a8a 0xb3a09a741c700000d46,tp17 0xe8896561fc001b07 0x7c06b6213c000bc7,tp17 0x11d20b1f026080000dc6 0x93e07f1817680000606,tp17 0x27a61d01c42660007306 0x15d214b8028b000030c6,tp17 0x23fe0000e82 0xbea0b6d416600000486,tp17 0xb9a304db00a61c000004e85 0x6bd5800003581,tp17 0x10bc0ad8c249a0000b46 0x16be0000702,tp17 0x109da06f9a0ee408000144c5 0x9ad700000ddc1,tp17 0x23021bca43d080004e06 0x26ac0003302,tp17 0x17191e8c27c803447 0x18f8021c3,tp17 0x17d91b0f283802e07 0x18c001cc3,tp17 0x1e4c0000542 0x12ae0000282] Kq Kq
+theorem n4Go:JointPlan 13 7 110000000000000000 10 5 3705000000000000:=
+ routeReceipt 109885878654 3672890326 n4FZ [tp17 0x193e1909c313000037c6 0x14e211e2824400002006,tp17 0x14681445c27cc00017c6 0x10bc0e7ac1d400000d86,tp17 0xe28e1821ba801547 0x144801143,tp17 0x10d210ae820c60000a86 0x18120000882,tp17 0x1d481d01c39060005b06 0x29da0004982,tp17 0x1f5e0000cc2 0xcf60b6d416f200004c6,tp17 0x99af04db00972c8000043c5 0x6db0000003681,tp17 0x1fe60000d42 0xd1c0b9f0174c0000506,tp17 0xdcc0df341b240000486 0x13ae00003c2,tp17 0x364c00061c2 0x15b213d9827760002446,tp17 0x11f11e8c231002b07 0x198802283,tp17 0x22c0036c3 0xdf8ca2f1960014c7,tp17 0x1a3e0000482 0x13280000282] Kq Kq
+theorem n4Gp:JointPlan 14 7 16520000000000000 9 5 9280000000000000:=
+ routeReceipt 16396664274 9251349177 n4FZ [tp17 0x274c1e0bc16c60a03c39d200042ca 0x15be1576009ea0727422f8000194a,tp17 0x1f8818538120e081bc2e900001c4a 0xc6a0b9581c460000c46,tp17 0x10a8b468202001b87 0x89880dc13a800b07,tp17 0x127e0b1f0268e0000e46 0x8e407f18174400005c6,tp17 0x208c1356843580007c06 0x1b9e1ba000f720dd002874000280a,tp17 0x15aa0fff424720000b06 0x16420000682,tp17 0xbcf304db00a797000005185 0x6b758000033c1,tp17 0x11559056c61288700002e405 0xb4f980001a401,tp17 0x10e8f06f9a0f05c800015205 0x9a5100000d5c1,tp17 0x23cc1bca43dba0005186 0x26820003102,tp17 0x1268bf082848038c7 0x920887318d8016c7,tp17 0x18891b0f28d0030c7 0x18a001b83,tp17 0x1ebe0000582 0x12940000242] Kq Kq
+theorem n4Gq:JointPlan 14 7 85000000000000000 9 5 5930000000000000:=
+ routeReceipt 84876664274 5901349177 n4FZ [tp17 0x19c41909c31b00003a06 0x134e11e2823600001d86,tp17 0x14d21445c283000018c6 0xf860e7ac1c960000c86,tp17 0xe70e1821be801607 0x13d801043,tp17 0x112c10ae8211c0000b06 0x17860000802,tp17 0x1dea1d01c39a00005ec6 0x28e60004582,tp17 0x1faa0000d42 0xc1a0b6d4167a0000486,tp17 0x9bb704db00982a800004645 0x6c29000003401,tp17 0x20360000d82 0xc440b9f016d600004c6,tp17 0xdfa0df341b5200004c6 0x136a0000382,tp17 0x36be0006502 0x148813d9826ce0002186,tp17 0x12411e8c236002d07 0x191002083,tp17 0x232003903 0xd28ca2f18d801307,tp17 0x1a8200004c2 0x12c20000242] Kq Kq
+theorem n4Gr:JointPlan 14 7 166000000000000000 9 5 5020000000000000:=
+ routeReceipt 165876664274 4991349177 n4FZ [tp17 0x18de1909c30d20003886 0x13ae11e2823940001dc6,tp17 0x141e1445c27820001806 0xfd00e7ac1cbe0000cc6,tp17 0xdf8e1821b7801587 0x13f801083,tp17 0x109210ae820880000ac6 0x17a60000842,tp17 0x1cd81d01c38960005c06 0x291e0004602,tp17 0x1f280000d02 0xc4e0b6d416960000486,tp17 0x983e04db009677000004545 0x6c83000003441,tp17 0x1fb00000d82 0xc780b9f016f200004c6,tp17 0xdac0df341b040000486 0x137a0000382,tp17 0x35fa0006382 0x14ce13d9826f400021c6,tp17 0x8b500105f82 0x35ba332b4649e0058ec6,tp17 0x228003803 0xd58ca2f18f801347,tp17 0x1a0e00004c2 0x12d80000242] Kq Kq
+theorem n4Gs:JointPlan 15 7 16520000000000000 8 5 9280000000000000:=
+ routeReceipt 16387449894 9254808028 n4FZ [tp17 0x504f41e0bc17ec70501e1d4ba800116889 0x2b34c15760099be0393a1170a800060809,tp17 0x20361853812f6081bc2f2c0001d8a 0x11721160407aa05cac1c360000a4a,tp17 0x1128b468208801cc7 0x88080dc139800a87,tp17 0x14fc0d58827140000e86 0xa1a0988417380000546,tp17 0x21cc13568444c0008206 0x1b7a1ba000f340dd00285c000264a,tp17 0x16340fff424ea0000b86 0x16380000642,tp17 0xc05004db00a9160000054c5 0x6e8c0377e06b50000002105,tp17 0x11f40ad8c258c0000c46 0x85e07bf416940000486,tp17 0x11360df341e500000586 0x9ea09f7013440000246,tp17 0x249a1bca43e6e0005546 0x26720002f42,tp17 0x1310bf0828c803b87 0x908887318d001587,tp17 0x1440bcb4296803547 0x8f086ca189001287,tp17 0x1f3000005c2 0x128a0000242] Kq Kq
+theorem n4Gt:JointPlan 15 7 85000000000000000 8 5 6015000000000000:=
+ routeReceipt 84867449894 5989808028 n4FZ [tp17 0x19e61909c31d00003b86 0x130c11e28233c0001c46,tp17 0x14ec1445c284a0001946 0xf540e7ac1c7a0000c06,tp17 0xe80e1821bf8016c7 0x13c800fc3,tp17 0x114410ae821320000b46 0x177000007c2,tp17 0x1e121d01c39c80006146 0x28bc0004342,tp17 0x1fbe0000d82 0xbf60b6d416660000446,tp17 0x9c3f04db00986c800004845 0x6be8000003241,tp17 0x10243800037481 0xc1ec05cf80b6100000113c5,tp17 0xe060df341b5e00004c6 0x135e0000342,tp17 0x36dc00067c2 0x145613d9826b20002006,tp17 0x12591e8c237802e87 0x190001f43,tp17 0x233803ac3 0xd08ca2f18c001207,tp17 0x1a9400004c2 0x12b00000242] Kq Kq
+theorem n4Gu:JointPlan 15 7 166000000000000000 8 5 3260000000000000:=
+ routeReceipt 165867449894 3234808028 n4FZ [tp17 0x18ee1909c30e200039c6 0x148e11e2824100001dc6,tp17 0x142a1445c278e0001886 0x107c0e7ac1d1c0000cc6,tp17 0xe00e1821b8001607 0x143001043,tp17 0x109e10ae820940000b06 0x17f40000802,tp17 0x1cec1d01c38aa0005e86 0x29a200044c2,tp17 0x1f320000d42 0xcc60b6d416d60000486,tp17 0x988204db009698800004705 0x6d548000032c1,tp17 0x1fba0000dc2 0xcec0b9f017320000486,tp17 0xdb20df341b0a00004c6 0x139e0000382,tp17 0x360a0006642 0x156a13d98274c0002106,tp17 0x11c11e8c22e002d47 0x196801fc3,tp17 0x2290039c3 0xdc0ca2f1940012c7,tp17 0x1a1800004c2 0x130c0000242] Kq Kq
+theorem n4Gv:JointPlan 16 7 166000000000000000 7 5 4740000000000000:=
+ routeReceipt 165858235514 4718266880 n4FZ [tp17 0x19001909c30f20003b06 0x133e11e2823580001b86,tp17 0x14381445c279c0001946 0xf7a0e7ac1c8e0000bc6,tp17 0xe08e1821b8801687 0x13d800f83,tp17 0x10aa10ae8209e0000b46 0x178000007c2,tp17 0x1d001d01c38be0006106 0x28d80004142,tp17 0x1f3a0000d82 0xc100b6d416740000446,tp17 0x98c604db0096ba0000048c5 0x6c13000003081,tp17 0x1fc40000e02 0xc380b9f016d00000446,tp17 0xdb80df341b1000004c6 0x13660000342,tp17 0x361a00068c2 0x147413d9826c20001ec6,tp17 0x11c91e8c22f002ec7 0x190801e03,tp17 0x229803b83 0xd18ca2f18d001107,tp17 0x1a200000502 0x12ba0000242] Kq Kq
+theorem n4Gw:JointPlan 17 7 16520000000000000 6 5 4650000000000000:=
+ routeReceipt 16369021134 4631725731 n4FZ [tp17 0x2fe824b90242c175e81a480a03c3c2c000478e 0x1a681a3b011f610b140aba072742334000154e,tp17 0x24021b07818860d83c30680001f8a 0x1390134e80de60cdf008ee066f81c74000090e,tp17 0x1338c873216001f07 0x9988f2d13c000a07,tp17 0x178a2076a01412e00003e405 0xb6cd054bc0bb3f000013585,tp17 0x312a22cec1f300b9a4463e0007eca 0x124c1093428b00002a46,tp17 0x17500fff425de0000c86 0x16600000602,tp17 0x9940679415840000186 0x500049fc0d7c0000086,tp17 0x14f80d04026860000d06 0xa12094c016bc0000406,tp17 0xdae094cc1edc0000646 0x72806a48135a0000246,tp17 0x26401bca43fdc0005cc6 0x26a60002c02,tp17 0x1658e53d29d003fc7 0xad0a3be18f801347,tp17 0x15e0bcb42aa803b47 0x94886ca18b8010c7,tp17 0x201a0000642 0x12a80000202] Kq Kq
+end
+section
+def n4Mo:List Coupon:=[⟨46634,19468,82969,304371277216207601664,⟨43112,422,3683086,221343509242945422⟩,blank,blank⟩,⟨90894,39153,127251,4482558809911421042688,⟨84667,808,3891193,3496634401718908106⟩,blank,blank⟩,⟨49781,21962,104413,443298318521332662272,⟨47089,443,4174703,342677739163993826⟩,blank,blank⟩,⟨107909,49666,180273,12119510856427175411712,⟨103520,977,4367504,8466401126501703336⟩,blank,blank⟩,⟨69629,33218,133113,2415370552151344414720,⟨67573,628,4603832,1628689287274161784⟩,blank,blank⟩,⟨37999,19583,74995,272377705463367598080,⟨37513,346,4884630,175783527770216453⟩,blank,blank⟩,⟨168573,100236,239645,153606037901779436306432,⟨171595,1606,5244857,96214330243871247101⟩,blank,blank⟩,⟨120751,77281,152126,48791638074961764024320,⟨125640,1131,5764137,31496705419424455538⟩,blank,blank⟩,⟨227000,141926,317800,566960679105463068917760,⟨242458,2069,6465617,406596229312159850725⟩,blank,blank⟩,⟨35000,20157,35000,350488137400481480704,⟨37003,302,6598358,195501325951524148⟩,blank,blank⟩]
+theorem n4Mp:ready 25 12 3276775 n4Mo=true:=Kq
+theorem n4Mq:JointPlan 19 6 14160000000000000 6 6 12384000000000000:=
+ routeReceipt 14048528134 12346984752 n4Mp [tp17 0x233d80c2ac0cbd8030aa0be2a000009e89 0xaf2b049000a2330000061c5,tp17 0x1f4616f0c131407a582d4a00024ca 0x12260f4b427dc0001746,tp17 0x577701c988240ec098800ef95026200e15200001014d 0x422c41c988183ec09880089ab026200ba55000007e8d,tp17 0x21c4136683b6a0006846 0x17ae1366833260003906,tp17 0x19740e6ac29240001546 0x11aa0e6ac22a60000b46,tp17 0xf155043fe0c28e000009a45 0xa620043fe0a32e000004ec5,tp17 0xdb882841c6801547 0x9a88284192800b07,tp17 0x27e61928055c6001b706 0x1cfc192804cd2000de46,tp17 0x55fc37708a17c013fb86 0x3f64377088e6600a0846,tp17 0x15e40000302 0x13ea00001c2] Kq Kq
+theorem n4Mr:JointPlan 12 7 16520000000000000 13 5 6100000000000000:=
+ routeReceipt 16412478143 6056937296 n4Mp [tp17 0xdb01046f80ce1e80000acc5 0x7f46032b208003800005585,tp17 0x16740ede831c80002946 0x1638153dc0d960a9ec1fc8000120a,tp17 0x167010ae40f62085701e14000040a 0xcec0bea0085c05f501226000020a,tp17 0x1e5012dc840960006786 0x119e0d790287a00034c6,tp17 0x15a00c9d82c3e00014c6 0xc0e0902c1b300000a86,tp17 0xcbb103b7e0d0938000094c5 0x6ffd02a7e08002000004a85,tp17 0x11d0e4671f3001307 0xae0a325142800a47,tp17 0xd50b01817b000647 0x8407dc80f8000387,tp17 0x1340d7992c4004b47 0xb5099ff1c9002987,tp17 0x18600000302 0x101a00001c2] Kq Kq
+theorem n4Ms:JointPlan 13 7 16520000000000000 12 5 7965000000000000:=
+ routeReceipt 16403263763 7925396148 n4Mp [tp17 0xf07f04edc0d17280000b405 0x7ff90385407e0f800004f45,tp17 0x17460ede8326c0002b06 0x15ae153dc0caa0a9ec1f68000110a,tp17 0x171410ae41028085701ea8000044a 0xc7e0bea007aa05f5011d800001ca,tp17 0x1f9412dc841900006cc6 0x105a0d79027f40003186,tp17 0x16a00c9d82d020001606 0xb220902c1ace00009c6,tp17 0xd55f03b7e0d445800009d05 0x67bb02a7e07e300000045c5,tp17 0x1240e4671f9801407 0xa90a32513f8009c7,tp17 0xda0b01817f800687 0x8087dc80f6000347,tp17 0x13f0d7992cd004f87 0xab899ff1c4802707,tp17 0x189c0000302 0xffc0000182] Kq Kq
+theorem n4Mt:JointPlan 14 7 16520000000000000 11 5 9280000000000000:=
+ routeReceipt 16394049383 9243854999 n4Mp [tp17 0xf8bb04edc0d4d380000bc85 0x7be30385407d0c800004b85,tp17 0x1a9c11d7c33140002c06 0x1378131e00912065f41f36000108a,tp17 0x2c8c20f0340ed7a028080f9ef000011e09 0x2cd50157201065c0726005b0b01c9808d7c80000614d,tp17 0x9005a8910a8001c7 0x47840ab09f0000c7,tp17 0x199e0f2342dca0001686 0xc120ad001a9a0000906,tp17 0xf1ca047640d80700000a205 0x70ea032fe07d43800004005,tp17 0xe7898441ff8015c7 0x7686cc313e0009c7,tp17 0xaa07565183800707 0x59853da0f5000347,tp17 0x16f902b82d6005187 0xc10b8cc1c28023c7,tp17 0x18d80000342 0xfec0000182] Kq Kq
+theorem n4Mu:JointPlan 15 7 16520000000000000 10 5 9280000000000000:=
+ routeReceipt 16384835003 9247313850 n4Mp [tp17 0x1079c052cc0d84180000c545 0x1579e0a8fc063a402a3e07cb5000003f89,tp17 0x23421ac38149e08ebc33bc000298a 0xdc00cbe81f260001206,tp17 0x16f60f03412ee0a0200fba050101fd8000048e 0xb200ab9008160726005840393011a2000018e,tp17 0x253016a24439000074c6 0x11a0102ac27960002c06,tp17 0x1a9e0f2342e9400017c6 0xbec0ad001a8a00008c6,tp17 0xfb69047640dbd880000aac5 0x6f82032fe07cf1800003d45,tp17 0xef89844205801707 0x7586cc313d800947,tp17 0x2bc41d59461e0001d546 0x161e14f683d0a000c006,tp17 0x17a902b82df0055c7 0xbf8b8cc1c1802207,tp17 0x19140000342 0xfe60000182] Kq Kq
+theorem n4Mv:JointPlan 16 7 16520000000000000 9 5 9385000000000000:=
+ routeReceipt 16375620623 9355772702 n4Mp [tp17 0x2886a0e31c0e82c038c60dbbd00000bc09 0x80a903cd607c54800004605,tp17 0x24021ac38159c08ebc34680002b8a 0xd960cbe81f140001146,tp17 0xdbc684dd805aec81bcd025148085700fc970163c1039a000012911 0x3061c17d401138607f140590f01fc408c9580000578d,tp17 0x267816a2444940007a46 0x1164102ac277c0002a06,tp17 0x1cf1d0869017b0a000062945 0xcc420601c0d3a58000205c5,tp17 0x1119704f520dfb980000b245 0x77ac038a807c99000003a05,tp17 0x3de62611082f4005f7c6 0x1ce61b30c4f2a0022a06,tp17 0xb48756518c0007c7 0xa48a7b5057853da0f400028b,tp17 0x186102b82e8805a47 0x1121153207005c661c0801c4b,tp17 0x19500000342 0xfe00000182] Kq Kq
+end
+section
+def n4ii:List Coupon:=[⟨407169,159210,566644,1029475893265582656585728,⟨360830,3859,2795180,1001922387222603003168⟩,blank,blank⟩,⟨717415,286373,973087,10397470403658241349255168,⟨643082,6688,3037604,10393568677797137664466⟩,blank,blank⟩,⟨617897,254543,832566,6957226420887704811077632,⟨557607,5696,3189177,6209841659493391234958⟩,blank,blank⟩,⟨721686,300370,996674,12529618870673886163238912,⟨657311,6599,3378802,12106500027879241210601⟩,blank,blank⟩,⟨715919,306657,979005,15315815095566976839319552,⟨656864,6569,3497365,12617217709477581687760⟩,blank,blank⟩,⟨796496,347520,1073698,24550402752818568054702080,⟨739515,7436,3645608,20474939272136507105348⟩,blank,blank⟩,⟨414177,186642,570423,1782693347283291068170240,⟨389165,3894,3830957,1638494434752570530728⟩,blank,blank⟩,⟨636325,299395,825084,14504748652134115273867264,⟨603179,6045,3946821,10120089720155697547889⟩,blank,blank⟩,⟨677677,327979,887523,20243604520441451619811328,⟨647612,6438,4091711,14061273058020233735451⟩,blank,blank⟩,⟨644384,325406,803576,15620407733712068955602944,⟨623380,6178,4272841,12849824715641300880435⟩,blank,blank⟩,⟨740616,411930,993151,36114297677745611771740160,⟨732590,7379,4499285,28193950186036359761026⟩,blank,blank⟩,⟨797531,481909,975480,71633577178649648246554624,⟨808085,8189,4782361,46715755202093544747106⟩,blank,blank⟩,⟨646444,415168,821055,44034886861138724206411776,⟨660294,6547,4993352,23493009835333696221583⟩,blank,blank⟩]
+theorem n4ij:ready 16 12 2097136 n4ii=true:=Kq
+theorem n4ik:JointPlan 12 6 220000000000000000 4 6 3600000000000000:=
+ routeReceipt 219936661510 3571797905 n4ij [tp17 0x1ae9bc3910610a88067858d8258805b0f 0x21d163611938b1b030b007f0b,tp17 0x2d2ae9c31e71f12c1030f89643783930f 0x4212e9c32f0974e15720506cb,tp17 0x282a96df14994b6f3bf82604b 0x29794b6f4d3036107,tp17 0x28b29e7815214f3c46c848c4b 0x3faa9e782f614f3c5bc05d10b,tp17 0x18c98f4b48405e087 0x31e98f4b5cf86cac7,tp17 0x1c09c48051d898647 0x3721c4806848ac887,tp17 0x1949a09c0d10d04e2bf80a18b 0x20f1387538000d807,tp17 0x181185d646784e4c7 0x57e071ac3,tp17 0x1a59ab0e4d386dec7 0x60309e003,tp17 0x1a11a7b44c9066687 0x2e91a7b45dd068547,tp17 0x20f2185e60f0f12c7 0x3a9a185e7680eccc7,tp17 0x2662737c7149a3187 0x868210f83,tp17 0x61a138b43 0x74690e183] Kq Kq
+end
+section
+def n4jm:List Coupon:=[⟨209096,82594,432462,89116220620090843856896,⟨186896,2078,2800499,67540544938271619133⟩,blank,blank⟩,⟨767658,313761,1507264,12810525889428335215247360,⟨702630,7623,3188220,13907732540658616385414⟩,blank,blank⟩,⟨689723,292991,1306406,9862662399473254028804096,⟨639416,6788,3430583,10138140827624721462589⟩,blank,blank⟩,⟨730651,322630,1365637,16691204333702761007808512,⟨684695,7251,3582078,14113499188193734725592⟩,blank,blank⟩,⟨391205,177664,726166,1462753018068872604942336,⟨370827,3887,3771479,1262111069184739924771⟩,blank,blank⟩,⟨787763,371475,1471919,23953023392735557935169536,⟨758569,7891,4008282,23190206830251182334415⟩,blank,blank⟩,⟨759135,386875,1378916,22245887909178181190418432,⟨749651,7851,4304320,24501070481805680149937⟩,blank,blank⟩,⟨800045,473779,1309689,43811755044823133470064640,⟨815563,8589,4674379,43506205625139511563831⟩,blank,blank⟩,⟨778862,504660,1222953,65363455081019476814069760,⟨817684,8431,5136991,50244735606114852355139⟩,blank,blank⟩,⟨502838,344201,744342,18639180507886489658458112,⟨526629,5186,5350020,10049071412574747285279⟩,blank,blank⟩]
+theorem n4jn:ready 19 11 2490349 n4jm=true:=Kq
+theorem n4jo:JointPlan 10 7 129000000000000000 9 4 2100000000000000:=
+ routeReceipt 128923452156 2088302160 n4jn [tp17 0x21021f5dc5c16002b586 0x481e0020242,tp17 0xfb9aff56ccac2cc4546da06622845da331155d5018f00d2 0xd95a91e88c0f074ba09f783a5d098841d2e90cf01172e52,tp17 0x36e37a292532517014f128b851804ac0f 0x2781531c3e2037c87,tp17 0x1f99ea1b59a88bc87 0x2779180f43d851207,tp17 0x213a1bc611590de331600a50b 0x2538090c3,tp17 0x3bcbc7611fb9e3b06730bc80b 0x2fe99e974da080847,tp17 0x5c3de73a4d2ceb5b3e1bef7c2f0af39d20b1f7be13b8fbdf6b48a839b 0x37323fb42a891fda4f387e34b,tp17 0x5e1e063f4bacd1cc273a68e616c9347383015c353 0x3f2ac1062e8160835d28e7a4b,tp17 0x2fb2fea08b622fb07 0x3149b61261d931647,tp17 0x5f08a6683 0x428050483] Kq Kq
+end
+section
+def n4jy:List Coupon:=[⟨552681,223648,618931,4775493105801928722350080,⟨498241,5059,3194109,3842175130072204183214⟩,blank,blank⟩,⟨649750,267839,729641,9272366589114548377092096,⟨590885,5878,3388238,7816321973178176435512⟩,blank,blank⟩,⟨659544,276279,719158,10775259722287812966350848,⟨603183,5933,3509595,8709828372565068121343⟩,blank,blank⟩,⟨689822,295219,752949,13307628748726660212195328,⟨638581,6322,3661357,11109227749325170956736⟩,blank,blank⟩,⟨704235,304690,777511,16788012846601588734689280,⟨653927,6387,3756221,12489840867633224577862⟩,blank,blank⟩,⟨792057,349269,857244,26989505041220739807576064,⟨739495,7149,3874824,21098944958806479334927⟩,blank,blank⟩,⟨775677,349499,839881,26311845450928945719410688,⟨732646,7116,4023106,20686252423688224521818⟩,blank,blank⟩,⟨663653,307813,721734,14769201175174815405834240,⟨633782,6114,4208465,12052437815011929964232⟩,blank,blank⟩,⟨646980,311763,688255,14208420155334045036707840,⟨626957,6014,4440243,12140710848343276609174⟩,blank,blank⟩,⟨721877,373081,747609,37045784466491649290141696,⟨704490,6691,4585130,22153219969416987905508⟩,blank,blank⟩,⟨362103,198871,366917,2793279774617395143901184,⟨357870,3396,4766329,1629214471258780472720⟩,blank,blank⟩,⟨705717,415016,711935,55895110282865838160609280,⟨708623,6716,4992928,27905900303987754034710⟩,blank,blank⟩,⟨657683,407658,659686,50133823173764870999900160,⟨672431,6329,5276217,24358727372689949930668⟩,blank,blank⟩,⟨661970,430979,668870,59673003469161554331566080,⟨687043,6294,5630448,28944310572402829271657⟩,blank,blank⟩,⟨618499,422134,659215,52781890179034024553480192,⟨654367,5827,6063356,25647546692074863003693⟩,blank,blank⟩]
+theorem n4jz:ready 22 12 2883562 n4jy=true:=Kq
+theorem n4jA:JointPlan 12 6 177100000000000000 10 6 3774000000000000:=
+ routeReceipt 177032593901 3718603032 n4jz [tp17 0x1e51f3360fc0f99b34b816f8b 0x34b1f33629a0f99b48e02744b,tp17 0x2a4ab97f1c71d0ff0f20e87f3f202a80f 0x447ab97f34015cbf57804f7cb,tp17 0x2b9acf7a165967bd411833f4b 0x45b2cf7a348167bd59685728b,tp17 0x280292f814b1497c45904228b 0x43f292f83501497c5ed06df8b,tp17 0x205210f947c857687 0x3f6a10f9626886c87,tp17 0x2f530b9e187185cf52487e10b 0x46ba48b67008e2647,tp17 0x2f530c211871861052507be8b 0x45d249196f58dbe47,tp17 0x29b2af151581578a488048a0b 0x459aaf1535c9578a61d075c4b,tp17 0x349b65df1fd209ec0c10adf9496844a0f 0x4512b7e634c95bf361d074c8b,tp17 0x1de1e5c857d0ad547 0x739139083,tp17 0xfe902f22ed00d447 0x3cc817703,tp17 0x211a1c6261a0ec4c7 0x7d9999e43,tp17 0x5fe12ce03 0x7a7166a43,tp17 0x6561667c3 0x81a9aa7c3,tp17 0x63513b543 0x80a97aa83] Kq Kq
+theorem n4jB:JointPlan 12 6 220000000000000000 10 6 3600000000000000:=
+ routeReceipt 219932593901 3544603032 n4jz [tp17 0x1e39f3360f98f99b34a016e0b 0x3609f3362b38f99b4a082854b,tp17 0x328344ff260273bf1999a27f0da0d13f3f0828513 0x427a73bf349139df58e85198b,tp17 0x2b7acf7a163167bd410033c4b 0x4742cf7a366167bd5ad05978b,tp17 0x31bb37b61e21ee3a0b60a4be45703d4cf 0x45a292f83701497c604070dcb,tp17 0x2ff3197618718cbb47b04a4cb 0x414a10f963f089e07,tp17 0x2f330b9e183985cf52287d9cb 0x48e248b671c0e7987,tp17 0x2f330c211839861052307b74b 0x47e249197100e0c87,tp17 0x2992af151551578a4860485cb 0x474aaf1537c9578a634078c4b,tp17 0x348365df1fba09ec0bc8adf949504464f 0x46b2b7e636b15bf3633877a8b,tp17 0x1db9e5c857b0acf07 0x75293d5c3,tp17 0xfd102f22ec00d3c7 0x3d9017bc3,tp17 0x20f21c626180ebd07 0x7f299efc3,tp17 0x5fc12c7c3 0x7bf16b083,tp17 0x6541660c3 0x8341afb83,tp17 0x63313af03 0x82597fa03] Kq Kq
+theorem n4jC:JointPlan 13 6 170800000000000000 9 6 3624000000000000:=
+ routeReceipt 170726589335 3574607598 n4jz [tp17 0x1e61f3360fd8f99b34c017a4b 0x32f9f3362790f99b476024ecb,tp17 0x2a5ab97f15d15cbf3f302ffcb 0x4272b97f31995cbf55b04abcb,tp17 0x2baacf7a167167bd4128357cb 0x3779dfa6579859207,tp17 0x281292f814d1497c45a04434b 0x41ba92f83261497c5ce86748b,tp17 0x3023197618b98cbb47e04cd8b 0x36f18cbb606082787,tp17 0x372b8d8e1c49c6c752608258b 0x3e09c6c76dc0dad07,tp17 0x2f6b0c211891861052687fecb 0x430249196d18cf287,tp17 0x29c2af151599578a48904b00b 0x3aaa034f5fd078787,tp17 0x2a42b7e615d15bf349784c44b 0x42dab7e632195bf35fe06d48b,tp17 0x1df9e5c857e8b3707 0x715129e03,tp17 0xff102f22ed80dc07 0x3ba016443,tp17 0x61b95f383 0x7b39848c3,tp17 0x5ff937303 0x782153543,tp17 0x657973583 0x7f2992903,tp17 0x636947283 0x7e0964503] Kq Kq
+end
+end Aster71.Swell
+end
+noncomputable section
+namespace Aster71.Biv
+section
+def n4ky:List Step:=[⟨6153,2899,5931,58,4200751,89082911875009⟩,⟨3576,1739,3482,34,4367886,11034659260427⟩,⟨3359,1705,3312,32,4621284,9677235178703⟩,⟨3258,1799,3268,31,4998629,10677836461538⟩,⟨1417,844,1441,13,5583781,468086289887⟩,⟨1378,887,1422,12,6320231,529647315785⟩,⟨1246,846,1297,10,7212258,427783347461⟩,⟨1637,1192,1753,13,7490028,1615324628841⟩]
+theorem n4kz:walk 132051 31 11 4093581 n4ky=true:=Kq
+theorem n4kA:Contact.JointCertificate 132051 10 6 14160000000000000 21 5 10540000000000000:=walked n4kz Kq Kq
+theorem n4kB:Contact.JointCertificate 132051 11 6 14160000000000000 20 5 10770000000000000:=walked n4kz Kq Kq
+end
+section
+def n4kC:List Step:=[⟨4280,1629,3687,36,2552239,11831468776592⟩,⟨3982,1548,3463,34,2676920,9388808585738⟩,⟨3235,1252,2816,27,2756627,4090927527621⟩,⟨5319,2083,4669,45,2870528,31176387928777⟩,⟨3981,1606,3512,34,2939184,10423752373118⟩,⟨3077,1238,2719,26,2992220,3723334398201⟩,⟨4035,1631,3577,34,3071559,11237882527370⟩,⟨2949,1209,2627,25,3135131,3316839804492⟩,⟨4110,1680,3675,35,3190248,12573997042678⟩,⟨3666,1522,3286,31,3272752,8269672632749⟩,⟨3547,1473,3180,30,3274377,7251830337421⟩,⟨4119,1713,3709,35,3341869,13358910455398⟩,⟨4223,1735,3797,35,3400882,14518780400551⟩,⟨4153,1751,3763,35,3496815,14455143850397⟩,⟨3073,1338,2797,26,3574314,4647472514716⟩,⟨2706,1189,2480,23,3695490,2883383691854⟩,⟨3059,1356,2818,26,3793456,4860964681610⟩,⟨2133,965,1976,18,3949703,1211560684937⟩,⟨2123,985,1987,18,4060229,1279734059692⟩,⟨2123,985,1989,18,4170755,1282899526296⟩,⟨1339,639,1262,11,4481084,219384291976⟩,⟨1295,696,1253,11,4927948,256297043356⟩,⟨1280,784,1274,11,5528354,340717572374⟩]
+theorem n4kD:walk 132051 18 13 2376918 n4kC=true:=Kq
+theorem n4kE:Contact.JointCertificate 132051 15 7 166000000000000000 3 6 3912000000000000:=walked n4kD Kq Kq
+theorem n4kF:Contact.JointCertificate 132051 13 7 110000000000000000 5 6 4446000000000000:=walked n4kD Kq Kq
+theorem n4kG:Contact.JointCertificate 132051 11 7 166000000000000000 7 6 5688000000000000:=walked n4kD Kq Kq
+theorem n4kH:Contact.JointCertificate 132051 12 7 166000000000000000 6 6 6144000000000000:=walked n4kD Kq Kq
+theorem n4kI:Contact.JointCertificate 132051 14 7 166000000000000000 4 6 6024000000000000:=walked n4kD Kq Kq
+theorem n4kJ:Contact.JointCertificate 132051 16 7 166000000000000000 2 6 5688000000000000:=walked n4kD Kq Kq
+theorem n4kK:Contact.JointCertificate 132051 14 7 85000000000000000 4 6 7116000000000000:=walked n4kD Kq Kq
+theorem n4kL:Contact.JointCertificate 132051 16 7 85000000000000000 2 6 6918000000000000:=walked n4kD Kq Kq
+theorem n4kM:Contact.JointCertificate 132051 15 7 85000000000000000 3 6 7218000000000000:=walked n4kD Kq Kq
+end
+section
+def n4kN:List Step:=[⟨4011,1560,3484,34,2674724,9671272700615⟩,⟨2955,1164,2581,25,2775561,2952738626093⟩,⟨3764,1481,3304,32,2841885,7855332503688⟩,⟨3803,1508,3340,32,2893208,8352308625917⟩,⟨3773,1506,3332,32,2966088,8281169293584⟩,⟨3591,1436,3171,30,3012405,6855865984727⟩,⟨3777,1540,3354,32,3081604,8786692007057⟩,⟨3681,1493,3276,31,3135498,7907204239097⟩,⟨3775,1538,3371,32,3179063,8874202622781⟩,⟨3805,1566,3404,32,3247355,9415943576710⟩,⟨2718,1137,2442,23,3298740,2541925529692⟩,⟨4780,1979,4300,40,3373946,24148433556712⟩,⟨3703,1531,3333,31,3375024,8666038378427⟩,⟨3713,1548,3350,31,3439737,8967946805980⟩,⟨3915,1652,3555,33,3533987,11488728875658⟩,⟨3676,1551,3340,31,3538295,8934303149308⟩,⟨2648,1125,2408,22,3617475,2451172134892⟩,⟨3063,1338,2813,26,3737964,4713080552960⟩,⟨3061,1337,2812,26,3739951,4701835638940⟩,⟨2608,1158,2404,22,3842786,2584853822718⟩,⟨2152,975,1995,18,4003786,1266942514810⟩,⟨2049,942,1914,17,4118343,1096209424168⟩,⟨2049,942,1916,17,4232900,1099015151941⟩,⟨1237,595,1164,10,4395595,162774293913⟩,⟨1237,595,1166,10,4558291,163459655485⟩,⟨1490,819,1458,13,5018645,478188470263⟩,⟨930,581,932,8,5698874,99333648075⟩,⟨1896,1298,1412,0,5706688,2215290371600⟩]
+theorem n4kO:walk 132051 19 13 2508969 n4kN=true:=Kq
+theorem n4kP:Contact.JointCertificate 132051 4 7 16520000000000000 15 6 9006000000000000:=walked n4kO Kq Kq
+theorem n4kQ:Contact.JointCertificate 132051 15 7 166000000000000000 4 6 3912000000000000:=walked n4kO Kq Kq
+theorem n4k1:Contact.JointCertificate 132051 13 7 110000000000000000 6 6 4446000000000000:=walked n4kO Kq Kq
+theorem n4k9:Contact.JointCertificate 132051 8 7 16520000000000000 11 6 7512000000000000:=walked n4kO Kq Kq
+theorem n4la:Contact.JointCertificate 132051 5 7 16520000000000000 14 6 9726000000000000:=walked n4kO Kq Kq
+theorem n4lb:Contact.JointCertificate 132051 11 7 166000000000000000 8 6 5688000000000000:=walked n4kO Kq Kq
+theorem n4lc:Contact.JointCertificate 132051 9 7 16520000000000000 10 6 7374000000000000:=walked n4kO Kq Kq
+theorem n4ld:Contact.JointCertificate 132051 6 7 16520000000000000 13 6 9726000000000000:=walked n4kO Kq Kq
+theorem n4le:Contact.JointCertificate 132051 3 7 16520000000000000 16 6 12252000000000000:=walked n4kO Kq Kq
+theorem n4lf:Contact.JointCertificate 132051 7 7 136000000000000000 12 6 9726000000000000:=walked n4kO Kq Kq
+theorem n4kR:Contact.JointCertificate 132051 7 7 16520000000000000 12 6 9786000000000000:=walked n4kO Kq Kq
+theorem n4kS:Contact.JointCertificate 132051 12 7 166000000000000000 7 6 6144000000000000:=walked n4kO Kq Kq
+theorem n4kT:Contact.JointCertificate 132051 12 7 16520000000000000 7 6 7374000000000000:=walked n4kO Kq Kq
+theorem n4kU:Contact.JointCertificate 132051 7 8 18880000000000000 12 5 10080000000000000:=walked n4kO Kq Kq
+theorem n4kV:Contact.JointCertificate 132051 6 8 18880000000000000 13 5 10080000000000000:=walked n4kO Kq Kq
+theorem n4kW:Contact.JointCertificate 132051 11 7 158000000000000000 8 6 7320000000000000:=walked n4kO Kq Kq
+theorem n4kX:Contact.JointCertificate 132051 11 7 16520000000000000 8 6 7374000000000000:=walked n4kO Kq Kq
+theorem n4kY:Contact.JointCertificate 132051 5 8 18880000000000000 14 5 10195000000000000:=walked n4kO Kq Kq
+theorem n4kZ:Contact.JointCertificate 132051 14 7 166000000000000000 5 6 6024000000000000:=walked n4kO Kq Kq
+theorem n4k0:Contact.JointCertificate 132051 16 7 166000000000000000 3 6 5688000000000000:=walked n4kO Kq Kq
+theorem n4k2:Contact.JointCertificate 132051 4 8 18880000000000000 15 5 10195000000000000:=walked n4kO Kq Kq
+theorem n4k3:Contact.JointCertificate 132051 12 7 158000000000000000 7 6 7320000000000000:=walked n4kO Kq Kq
+theorem n4k4:Contact.JointCertificate 132051 10 7 16520000000000000 9 6 11196000000000000:=walked n4kO Kq Kq
+theorem n4k5:Contact.JointCertificate 132051 14 7 85000000000000000 5 6 7116000000000000:=walked n4kO Kq Kq
+theorem n4k6:Contact.JointCertificate 132051 16 7 85000000000000000 3 6 6918000000000000:=walked n4kO Kq Kq
+theorem n4k7:Contact.JointCertificate 132051 15 7 85000000000000000 4 6 7218000000000000:=walked n4kO Kq Kq
+theorem n4k8:Contact.JointCertificate 132051 10 7 114000000000000000 9 6 11184000000000000:=walked n4kO Kq Kq
+end
+section
+def n4mG:List Step:=[⟨3382,1214,2655,27,1108740,3712712099406⟩,⟨3404,1243,2758,27,1642327,4245492289158⟩,⟨2004,737,1638,15,1949559,531272227968⟩,⟨2986,1128,2482,23,2180333,2855997328316⟩,⟨2010,763,1694,15,2524555,614376672117⟩,⟨2793,1076,2384,21,2746126,2433855931301⟩,⟨3477,1363,2992,26,2923808,6185927194141⟩,⟨1934,766,1677,14,3193509,617147195898⟩,⟨2345,989,2073,18,3393729,1547193069727⟩,⟨1866,800,1665,14,3688252,658366176590⟩,⟨3302,1463,2973,25,3745014,7075467809024⟩]
+theorem n4mH:walk 132051 6 15 792306 n4mG=true:=Kq
+theorem n4mI:Contact.JointCertificate 132051 3 9 21240000000000000 3 6 8862000000000000:=walked n4mH Kq Kq
+end
+end Aster71.Biv
+end
+noncomputable section
+namespace Aster71.Swell
+section
+def n4m8:List Coupon:=[⟨616497,234167,1598737,3443785757632688772087808,⟨535966,7647,1882962,3591584570897396215758⟩,blank,blank⟩,⟨544549,211057,1453828,1907836059079336666333184,⟨480910,6767,2076810,2358551157906769277923⟩,blank,blank⟩,⟨593132,234124,1566771,2934950769103484500312064,⟨528148,7317,2197995,3517144948908380450696⟩,blank,blank⟩,⟨631801,253629,1624912,4418954436345270508716032,⟨564877,7716,2273765,4744167997392561192593⟩,blank,blank⟩,⟨736747,298085,1874449,7892199644263673434734592,⟨661520,8852,2368627,9065173091028298107105⟩,blank,blank⟩,⟨452009,186200,1203339,1085443314785217436188672,⟨410710,5518,2487278,1360323907353658961920⟩,blank,blank⟩,⟨667434,280842,1704108,6724649871606374784303104,⟨608759,8074,2561446,6835885442731615212111⟩,blank,blank⟩,⟨693264,297400,1884416,7743500440285500739158016,⟨638930,8535,2654164,8412334831434022027304⟩,blank,blank⟩,⟨737001,321003,1864220,9089374887903349625061376,⟨683267,8955,2770097,11310039008191136903406⟩,blank,blank⟩,⟨740770,335611,1864570,12651219807607779527491584,⟨694931,9279,2842608,12666218985750724100800⟩,blank,blank⟩,⟨789910,362044,1985599,16901349642190460219817984,⟨743044,9714,2933275,17037911303171362374833⟩,blank,blank⟩,⟨762808,360634,1861059,15956876345616531177078784,⟨727807,9628,3046670,16112129845117123138645⟩,blank,blank⟩,⟨795488,395552,1898623,19787896154844530856689664,⟨768306,10114,3188444,21667566973501634685051⟩,blank,blank⟩,⟨755405,406640,1746362,19080721774034801485938688,⟨743229,9818,3365664,21406336058288005342807⟩,blank,blank⟩,⟨751308,452612,1702970,26591645665038972198322176,⟨758817,10132,3587202,27469810744962794235196⟩,blank,blank⟩,⟨470248,304248,1011026,7116606289684555337039872,⟨482062,6412,3745014,5020382328738944008439⟩,blank,blank⟩]
+theorem n4m9:ready 12 9 1572852 n4m8=true:=Kq
+theorem n4na:JointPlan 4 6 14160000000000000 8 3 4854000000000000:=
+ routeReceipt 14138848428 4852121839 n4m9 [tp17 0x1c6930e73c6822787 0xd2898731cf00b1c7,tp17 0x264225a0199912d036881314b 0x128912d00be889681a18062cb,tp17 0x2a5a61b21c1930d93c681c1cb 0xd18986c1ce80abc7,tp17 0x1df94a3f41482c007 0xe00a51f1f400e7c7,tp17 0x35bb084322f984214cb846f4b 0x1060c21024b01b687,tp17 0x1dc99fa014b0cfd030080a9cb 0xe68cfd009a067e816f00388b,tp17 0x20716dae48203e007 0xf48b6d7228014d07,tp17 0x22b1833d4ca04ca07 0x1060c19e249819dc7,tp17 0x396343f22479a1f9523055f4b 0x1148d0fc275822587,tp17 0x2581b4fe558871f07 0x290835803,tp17 0x2841d7695c5898007 0x2c4047b03,tp17 0x2759d5935b708eb07 0x2bf844803,tp17 0x2a2a030a63d8c0307 0x14590185301045b47,tp17 0x29ea117a65f8bfc07 0x2232117a146908bd31383cc8b,tp17 0x2cf24d5670b0fb3c7 0x162126ab368864b47,tp17 0x4b5844243 0x24881a0c3] Kq Kq
+theorem n4nb:JointPlan 3 6 14160000000000000 9 3 5085000000000000:=
+ routeReceipt 14139865330 5082852049 n4m9 [tp17 0x1c2130e73c3021407 0xd7898731d180bbc7,tp17 0x261225a0195912d036581260b 0x12b912d00c2889681a380688b,tp17 0x2a2261b21bc930d93c301b0cb 0xd60986c1d080b547,tp17 0x1da94a3f41102a587 0xe50a51f1f600f4c7,tp17 0x8a6e6108531ce13f2e46 0x68826108442e830840934a062a10a,tp17 0x767867e8051ae33f40bf60028b60a 0x302226f705c22010c086,tp17 0x20216dae47e03b907 0x22a01d703,tp17 0x2251833d4c6049887 0x10b8c19e24c01b607,tp17 0x391b43f22419a1f951f0526cb 0x11a8d0fc278024607,tp17 0x2521b4fe55406d107 0x2930381c3,tp17 0x27d9d7695c0891647 0x2c684b303,tp17 0x26f1d5935b28884c7 0x2c2047ec3,tp17 0x29c2030a6390b7247 0x14b9018530404a2c7,tp17 0x298a117a65b0b5e87 0x226a117a14c908bd316040f0b,tp17 0x2c924d567060ec907 0x168126ab36b06bf47,tp17 0x4b2040ac3 0x24a01bb43] Kq Kq
+end
+section
+def n4nw:List Coupon:=[⟨401287,158997,1024173,696549056223272669020160,⟨359200,4928,2276160,753463652311714684115⟩,blank,blank⟩,⟨537009,217189,1368148,2028256404392512619282432,⟨485799,6449,2469989,2605352318418978734391⟩,blank,blank⟩,⟨778674,324078,1984350,10794149188219291547205632,⟨710491,9332,2591184,12460869227095147737120⟩,blank,blank⟩,⟨448950,188605,1200387,1125103814543692972163072,⟨415160,5441,2742682,1442117773773684969968⟩,blank,blank⟩,⟨733546,319953,1847510,11340763108611452980690944,⟨683441,8914,2837375,11271292839632025756134⟩,blank,blank⟩,⟨322634,143092,796248,419110025354681012715520,⟨302384,3872,2955748,445463404467037207975⟩,blank,blank⟩,⟨637823,291953,1557286,6292553338423802247249920,⟨607821,7863,3103752,7451862101830708606395⟩,blank,blank⟩,⟨610938,292051,1466414,5381597775831803459796992,⟨590833,7575,3288854,7082281088757482276185⟩,blank,blank⟩,⟨778877,410474,1755824,33081357804122582133243904,⟨765216,9952,3404552,23349444972970765795769⟩,blank,blank⟩,⟨709385,401873,1637050,28085094065246497497153536,⟨706034,9150,3549256,19136871931754063059373⟩,blank,blank⟩,⟨515321,310615,1179246,9350285636081897523118080,⟨520336,6680,3730164,6253942222669052870143⟩,blank,blank⟩,⟨732104,465716,1567485,44319409441731620330536960,⟨752337,9538,3956311,29621796008951107114098⟩,blank,blank⟩,⟨545725,364208,1187002,15726660979576635972911104,⟨573124,7153,4239038,10598173415850831725670⟩,blank,blank⟩,⟨643800,444425,909348,34531124314363563213848576,⟨563110,3702,4280016,22058860332976626402446⟩,blank,blank⟩]
+theorem n4nx:ready 15 9 1966065 n4nw=true:=Kq
+theorem n4ny:JointPlan 7 6 14160000000000000 8 3 4617000000000000:=
+ routeReceipt 14132979449 4615101086 n4nx [tp17 0x1d119e0e1370cf0729500698b 0x8e8678313a802487,tp17 0x2d5a93dc2291d7541a491acc15105e44388014b93 0x158949ee1088ebaa0c188d6609302f221ad006213,tp17 0x3b3b4bf426b9a5fa54386ad4b 0x1511195127e823f07,tp17 0x24ba0e3d1e91a4fe1580d27f12a0693f31300b613 0x1171071e0c189ddf0838349f17480384f,tp17 0x2561a09b52b86fb07 0x1168d04d274822007,tp17 0x19e974a21080ba5124f003bcb 0x119001d03,tp17 0x2e0a8bae1f1145d74b003db0b 0x1210f46123b815987,tp17 0x37632edf2dc28be61e5945f31958a2f94ab835e53 0x1a71976f160945f20e30a2f90b78517c23a010e93,tp17 0x67d94df43 0x31c067e03,tp17 0x65891a383 0x30a0597c3,tp17 0x4e405d883 0x25801e383,tp17 0x7491b91c3 0x381891743,tp17 0x5b189be43 0x2be034403,tp17 0x72b956c83 0x3650723c3] Kq Kq
+theorem n4nz:JointPlan 6 6 14160000000000000 9 3 4572000000000000:=
+ routeReceipt 14134780819 4569831296 n4nx [tp17 0x1ce99e0e1340cf072930065cb 0x940678313d0026c7,tp17 0x2d2293dc2261d7541a091acc14c05e44385013f93 0x13491acc0e98bc880ae85e441b0006b8f,tp17 0x3aeb4bf42659a5fa53e866f8b 0x1298d2fd283827e47,tp17 0x248a0e3d1e69a4fe1540d27f1258693f31000af13 0xef8d27e0a48693f177803f0b,tp17 0x2501a09b52706b807 0x1208d04d2790243c7,tp17 0x19c974a21058ba5124d00398b 0x11a801e83,tp17 0x3432f84b20d97c254ac03b48b 0x1020be1223f817fc7,tp17 0xdc6ecbb7cb5e2a2f987800517cc63bc28be529ea0ce3dd2 0x5990517c83b0028be48f6004ea88a,tp17 0x678941e83 0x32086dcc3,tp17 0x65410f503 0x30e05ed83,tp17 0x4e0859a83 0x25b0201c3,tp17 0x7441a5d03 0x38589ae43,tp17 0x5ae094c03 0x2c1037c43,tp17 0x724145ec3 0x36b07a6c3] Kq Kq
+theorem n4nA:JointPlan 5 6 14160000000000000 10 3 5007000000000000:=
+ routeReceipt 14135797721 5004561505 n4nx [tp17 0x1cc99e0e1308cf0729080624b 0x950678313d8028c7,tp17 0x275a35981dc179101688bc88382013a4f 0x13591acc0ea8bc880b005e441b08070cf,tp17 0x3a9b4bf425f9a5fa53a06324b 0x12b8d2fd284829d47,tp17 0x245a0e3d19413bbe1210693f30d80adcf 0x11b9071e0c809ddf08d8349f178003f4f,tp17 0x24a9a09b5228675c7 0x1228d04d27a026107,tp17 0x1030ba5124b0040c7 0x8105d2811b001807,tp17 0x33f2f84b20917c254a8038e8b 0x1038be12240019387,tp17 0x36e32edf24c9e8ec1890a2f94a403308f 0x1ad1976f1268f4760c50517c23e813ccf,tp17 0x674136043 0x321873483,tp17 0x64f1045c3 0x30f063dc3,tp17 0x4dd055d03 0x25b821e03,tp17 0x73f192a03 0x3868a3d83,tp17 0x5aa08d943 0x2c203b203,tp17 0x71d135443 0x36c081f83] Kq Kq
+theorem n4nB:JointPlan 4 6 14160000000000000 11 3 4854000000000000:=
+ routeReceipt 14136814623 4851291715 n4nx [tp17 0x12d8cf0728e806e87 0xe70cf0609b0678314000250b,tp17 0x272a35981d8179101640bc8837f012e4f 0x13a91acc0d208d661b4807e4b,tp17 0x3a534bf42599a5fa53585f60b 0x1370d2fd28982c5c7,tp17 0x242a0e3d19113bbe11c8693f30a80a70f 0xf50d27e0ad0693f17b00468b,tp17 0x2449a09b51e863447 0x12d8d04d27f028687,tp17 0x1008ba51249803e07 0x8585d2811d801987,tp17 0x33b2f84b20417c254a483688b 0x10d0be1224481ad07,tp17 0x36a32edf2489e8ec1828a2f94a0830bcf 0x16e145f20f78a2f92428162cb,tp17 0x66f12a1c3 0x3260794c3,tp17 0x64a8f9903 0x3138695c3,tp17 0x4d9851fc3 0x25f023d43,tp17 0x73a17f883 0x38b0ad7c3,tp17 0x5a6086783 0x2c583eb83,tp17 0x715924a83 0x37308a7c3] Kq Kq
+theorem n4nC:JointPlan 3 6 14160000000000000 12 3 5085000000000000:=
+ routeReceipt 14137831525 5082021924 n4nx [tp17 0x12a8cf0728c806a87 0xe88cf0609d067831410026cb,tp17 0x26f235981d49791015f0bc8837b81220f 0x13c91acc0d508d661b600844b,tp17 0x3a034bf42539a5fa53105ba0b 0x13b0d2fd28c02e7c7,tp17 0x1de9a4fe1488d27f30780a70b 0x1219071e0d089ddf0990349f17c80470f,tp17 0x23f1a09b51a05f307 0x281036e83,tp17 0xfe0ba51247803b87 0x8785d2811e001ac7,tp17 0x3372f84b1ff17c254a083430b 0x1108be1224601c287,tp17 0x2cc28be61d0945f349c830b0b 0x1b49976f1318f4760d50517c24401654f,tp17 0x66a91e583 0x32807efc3,tp17 0x6460eed43 0x31506e7c3,tp17 0x4d604e2c3 0x260025a43,tp17 0x73516c883 0x38d0b6b83,tp17 0x5a207f603 0x2c70422c3,tp17 0x70e9143c3 0x3758925c3] Kq Kq
+end
+section
+def n4nX:List Coupon:=[⟨514278,201385,530554,3514621254875733450293248,⟨453618,4429,2995157,2754326697743517052189⟩,blank,blank⟩,⟨676103,270109,698065,10136559655479693451198464,⟨603766,5741,3268579,8862220507255267958650⟩,blank,blank⟩,⟨717425,294449,717601,13324157031416703970443264,⟨646936,6039,3482684,12174592297374240498207⟩,blank,blank⟩,⟨432232,180569,449093,2116800775946318467039232,⟨393847,3689,3631423,1693407952796461654773⟩,blank,blank⟩,⟨505184,215044,506887,4503957033036924122562560,⟨462302,4299,3724447,3318711417643720478926⟩,blank,blank⟩,⟨755116,324972,758781,22923547499469975278583808,⟨694011,6371,3840764,17182688600766878495726⟩,blank,blank⟩,⟨538952,236228,541877,6062337972383907043082240,⟨500700,4620,3986268,4712410978570039688674⟩,blank,blank⟩,⟨445625,197993,454075,2790918591375960321294336,⟨417046,3784,4168160,2315408529010394448893⟩,blank,blank⟩,⟨635063,295306,639182,15275674980462584855003136,⟨600184,5492,4281903,10623840490954206309023⟩,blank,blank⟩,⟨361556,171649,366459,1709496666798811567357952,⟨343930,3116,4424170,1185024798036716303704⟩,blank,blank⟩,⟨577391,284516,587649,12363155452152731169456128,⟨555241,5016,4602053,8503131521268070099378⟩,blank,blank⟩,⟨513186,266547,515283,8916178407795290644938752,⟨501053,4531,4824554,6077830449319699839033⟩,blank,blank⟩,⟨776904,448712,803189,63570136409149729044168704,⟨777771,7155,5102750,41129111886074976126613⟩,blank,blank⟩,⟨763991,477194,768356,84903426995513351297040384,⟨779583,7069,5450496,47157344738683451790486⟩,blank,blank⟩,⟨775999,509369,801445,124819229691969027465805824,⟨800279,7122,5706688,57334658025133283724885⟩,blank,blank⟩]
+theorem n4nY:ready 19 13 2490349 n4nX=true:=Kq
+theorem n4nZ:JointPlan 10 7 129000000000000000 9 6 3150000000000000:=
+ routeReceipt 128914050998 3099768250 n4nY [tp17 0x255263d8134131ec37a01388b 0x34fa0c7028d9063843201afcb,tp17 0x401c1f1c35936f422b12bf68208a0f8e16795fb40d28afda4a983271b 0x49e2f1a73b31c431313096bb5a4053b8f,tp17 0x45d47e303a5bbe7d2eeafeca23723f1818697f650e28bfb25148452db 0x582bd9e04f53359046e291403f21ecf0388948a033f8a45061406b2db,tp17 0x1cc9d63a0ef8eb1d31e00bc0b 0x2be1930e2328c9873c001044b,tp17 0x147146ac3b581c447 0x374a30022a19180146881f58b,tp17 0x271a7ab659b08d087 0x4d9ad5623da16ab16ad0a25cb,tp17 0x259a672d13793396413020b0b 0x31718b784d182f8c7,tp17 0x1f8a039a105101cd36a80fecb 0x34e2286f29e94b7622506e7c41001504f,tp17 0x1be9c09951785bc07 0x37f180835f786e6c7,tp17 0x103904c02f580a447 0x2098df8037900c5c7,tp17 0x1ad1b0354e784a807 0x356172765ba059207,tp17 0x642e653a525d40d95386 0xc17c56c4552640feb146,tp17 0x2a1aa9a37ba187a87 0x4eea48428c89c1b07,tp17 0x2cb2d4e78361ce487 0x933295683,tp17 0x8c4341683 0x9e0332903] Kq Kq
+end
+section
+def n4o7:List Coupon:=[⟨233726,97787,291607,182825680514535366066176,⟨216097,2097,3718206,140961296683708809897⟩,blank,blank⟩,⟨785686,339374,936807,25170213353695208988999680,⟨732651,6984,3912414,19691486029365455738877⟩,blank,blank⟩,⟨658698,290814,792891,12875532215544087675142144,⟨622114,5851,4155285,10498383863005452420291⟩,blank,blank⟩,⟨793739,365630,1755520,41154243306588240626057216,⟨757280,7117,4307092,24631888654166370229285⟩,blank,blank⟩,⟨645187,305544,731513,16645161260494781966974976,⟨621739,5786,4496946,11667011261251976438128⟩,blank,blank⟩,⟨587562,290499,1258348,15025389556870493658677248,⟨574560,5319,4734337,9046773471644686267958⟩,blank,blank⟩,⟨725648,386119,1523355,42946381386837270984654848,⟨725078,6729,5031078,25491392380039193798113⟩,blank,blank⟩,⟨698312,415774,1368582,55568086403927115229560832,⟨713852,6561,5402051,28985407203827397678999⟩,blank,blank⟩,⟨702457,448196,1309429,82296680696969307139080192,⟨734694,6583,5865770,36323750429022601833356⟩,blank,blank⟩,⟨799994,540370,1495488,167368932294245248252510208,⟨853126,7312,6415775,73411249403112094555151⟩,blank,blank⟩,⟨726616,511368,1321455,129360965656868908750077952,⟨778856,6394,6776692,56646154753546633791366⟩,blank,blank⟩]
+theorem n4o8:ready 26 12 3407846 n4o7=true:=Kq
+theorem n4o9:JointPlan 10 7 129000000000000000 16 5 2625000000000000:=
+ routeReceipt 128909599457 2571272505 n4o8 [tp17 0x968948c1b1001407 0xb406a1b152801087,tp17 0x2072038a5dd0ad307 0x25f1703e48d08ecc7,tp17 0x1bc9b9c650685b587 0x20593b8d3e504b807,tp17 0x663149503 0x31e18cbb53e0cbdc7,tp17 0x1cf9d0265458675c7 0x40b86da03,tp17 0x5110797c3 0x25e93b3642104b607,tp17 0x6b915dc43 0x3079a2f75718daa07,tp17 0x73899f543 0x3099c3245c81066c7,tp17 0x7c6a07883 0x62f9a0e83,tp17 0x9604073c3 0x77a34d3c3,tp17 0x8df316643 0x714a91783] Kq Kq
+theorem n4pa:JointPlan 4 7 16520000000000000 22 5 7505000000000000:=
+ routeReceipt 16454030016 7430519397 n4o8 [tp17 0xb90948c1d08012c7 0x9006a1b141001147,tp17 0x2752038a6448a1107 0x1e99703e456097307,tp17 0x21a9b9c655e854887 0x1a213b8d3b6850407,tp17 0x73093eac3 0x26698cbb4d38d0107,tp17 0x2289d02659885d507 0x3e0879703,tp17 0x5a6872fc3 0x1d813b363cf04e1c7,tp17 0x76f943803 0x2611a2f750b0e6647,tp17 0x7e2971a43 0x56596be43,tp17 0x86e1c2e43 0x5cc1d3f83,tp17 0xa2b370f83 0x6ffbba983,tp17 0x99da9a5c3 0x6a02ea583] Kq Kq
+theorem n4pl:JointPlan 8 7 16520000000000000 18 5 6260000000000000:=
+ routeReceipt 16445064673 6199354802 n4o8 [tp17 0xbe0948c1d5801547 0x8f86a1b141000fc7,tp17 0x289a038a6558b8887 0x1e71703e455088a07,tp17 0x22c9b9c656d861307 0x1a013b8d3b5848647,tp17 0x35ba2b6d754903d87 0x4d18f08c3,tp17 0x2399d0265a706c487 0x3e006e783,tp17 0x2959b94b5c205e2c7 0x3cd05a103,tp17 0x35424a8d79210a907 0x508908a83,tp17 0x8041b0a03 0x2691c3245630facc7,tp17 0x890a16343 0x5c919fa03,tp17 0xa55c20443 0x6fc34bf83,tp17 0x9c63264c3 0x69d291c43] Kq Kq
+theorem n4po:JointPlan 17 7 16520000000000000 9 5 6505000000000000:=
+ routeReceipt 16365098797 6475484464 n4o8 [tp17 0x1560fea60ea87f53206001acb 0x940886b138800b07,tp17 0x517c07153532038a6f60e718b 0x20b1eafd43a05ecc7,tp17 0x3ec2f5542a917aaa5f887aa0b 0x229a1cf214490e7939f02b64b,tp17 0x5a9ae4918b399ac47 0x259210fa4a007cb87,tp17 0x2e01d02662d89e607 0x17214b893cb03ac87,tp17 0x448237616ca0961c7 0x1c9995453a882e187,tp17 0x57d2f2238dd1ac147 0x256a1aab4d9885047,tp17 0x50a277999452047c7 0x20b1c3245348a5387,tp17 0x9d732a743 0x2281e65259a0cfd87,tp17 0xbeae63743 0x6c1a43a83,tp17 0xb494f2143 0x6649be003] Kq Kq
+theorem n4pp:JointPlan 9 7 16520000000000000 17 5 6145000000000000:=
+ routeReceipt 16438813837 6087813653 n4o8 [tp17 0xc20948c1d9001647 0x8e06a1b140800f47,tp17 0x296a038a6608bfb87 0x1e29703e4530848c7,tp17 0x2381b9c6577065107 0x299a771b19c13b8d3b403b5cb,tp17 0x37a22b6d76c110c47 0x4cd8e9f83,tp17 0x2449d0265b0870c47 0x3de06b883,tp17 0x2ac1b94b5d3862fc7 0x3ca857883,tp17 0x37024a8d7a8118b07 0x505100d03,tp17 0x8199c3883 0x2629c32455f0f1747,tp17 0x8a6a2ec43 0x5c5991d43,tp17 0xa70c53b03 0x6f7b2eb83,tp17 0x9e034f403 0x698a7a403] Kq Kq
+theorem n4pq:JointPlan 22 6 14160000000000000 4 6 23004000000000000:=
+ routeReceipt 14029836502 22969018557 n4o8 [tp17 0x1328da460d906d231c780184b 0xad0a3b417c000cc7,tp17 0x487b73c930c1b9e461e8d238b 0x265a4d3052406de87,tp17 0x383289232761449154087058b 0x1fd1e6da467839bc7,tp17 0x549a7ac67cf97f047 0x2bfa7ac65b288f787,tp17 0x2a318dd856e091687 0x1ad98dd849c8424c7,tp17 0x4029e65361788d847 0x2181e653481834147,tp17 0x524a86677f2998047 0x2c0a86675f6093587,tp17 0x4c921d5f84d1f50c7 0x25821d5f6600ae9c7,tp17 0x8cd2fe8c3 0x6d9142a43,tp17 0xaad61ca43 0x842277a43,tp17 0xa1f4c5543 0x7d01ded03] Kq Kq
+theorem n4pr:JointPlan 21 6 14160000000000000 5 6 12384000000000000:=
+ routeReceipt 14035841068 12347662687 n4o8 [tp17 0x12d0da460d286d231c300178b 0xbb0a3b418a000e07,tp17 0x477373c92f89b9e460f8ca68b 0x29524d30551078087,tp17 0x374289232649449153386c14b 0x2bea89231a61449148e836e0b,tp17 0x51fa7ac67ad96dec7 0x32527ac660d8a4207,tp17 0x29298dd856108c2c7 0x1d698dd84c10486c7,tp17 0x3e29e6535fd8871c7 0x2629e6534c403b607,tp17 0x4fca86677d2985747 0x31ba86676478a7887,tp17 0x4a021d5f82d9de147 0x2b021d5f6ac8c5e87,tp17 0x8adae08c3 0x725160803,tp17 0xa865dd583 0x89eab4d43,tp17 0x9f9c92bc3 0x82720e883] Kq Kq
+theorem n4ps:JointPlan 5 7 16520000000000000 21 5 8105000000000000:=
+ routeReceipt 16451788680 8033978248 n4o8 [tp17 0xba0948c1d2001387 0x8c06a1b13f8010c7,tp17 0x27a2038a6488a6d87 0x1db9703e450091f47,tp17 0x21f1b9c6562857b07 0x19613b8d3b184d747,tp17 0x739948f43 0x24f18cbb4c88c7987,tp17 0x22c9d02659c861087 0x3dc0762c3,tp17 0x5ad876f83 0x1c713b363c684aec7,tp17 0x77814f8c3 0x24b9a2f75000dccc7,tp17 0x7ea981243 0x25a1c32455b110947,tp17 0x8769d7783 0x5c11c3b83,tp17 0xa35b9c443 0x6f2b98a03,tp17 0x9a7abcec3 0x693acf283] Kq Kq
+theorem n4pt:JointPlan 20 6 14160000000000000 6 6 12384000000000000:=
+ routeReceipt 14041845634 12346306817 n4o8 [tp17 0x1280da460cc86d231be80168b 0xbc0a3b418b000e87,tp17 0x467373c92e51b9e46008c2c0b 0x298a4d3055487c8c7,tp17 0x365a892325294491526867dcb 0x2289e6da491841947,tp17 0x4f627ac678b95d407 0x32da7ac66148ab407,tp17 0x28298dd8554887187 0x1d998dd84c404b847,tp17 0x3c31e6535e4880ec7 0x2689e6534c983e207,tp17 0x4d5286677b3173607 0x3232866764e8afdc7,tp17 0x477a1d5f80f1c7c87 0x2b821d5f6b30d12c7,tp17 0x88eac3443 0x72c171c83,tp17 0xa5fd9f843 0x8a6ad9043,tp17 0x9d4c61583 0x82f22b8c3] Kq Kq
+theorem n4pu:JointPlan 6 7 16520000000000000 20 5 8105000000000000:=
+ routeReceipt 16449547344 8037437099 n4o8 [tp17 0xbb8948c1d3001407 0x8a06a1b13e801047,tp17 0x27f2038a64d0acb47 0x1d61703e44d88dc47,tp17 0x2239b9c656605ad47 0x19193b8d3af84b387,tp17 0x7429534c3 0x24698cbb4c48c1607,tp17 0x2311d0265a0064c47 0x3da873483,tp17 0x5b487afc3 0x1c093b363c3848847,tp17 0x78095bb03 0x2439a2f74fc0d5787,tp17 0x7f3190dc3 0x2529c3245571071c7,tp17 0x87f1ec303 0x5bd9b5e83,tp17 0xa403c7e03 0x6edb7b103,tp17 0x9b1adfbc3 0x68f2b7983] Kq Kq
+theorem n4pb:JointPlan 11 7 16520000000000000 15 5 6145000000000000:=
+ routeReceipt 16420385077 6094731356 n4o8 [tp17 0xcf8948c1e4001847 0x8a06a1b13e800e47,tp17 0x2c2a038a6848d12c7 0x1d49703e44d07bf47,tp17 0x25e1b9c659686e707 0x2922771b19013b8d3af03750b,tp17 0x3df22b6d7b9932947 0x4c30dc803,tp17 0x2689d0265ce87b607 0x19814b893d984ad07,tp17 0x2f79b94b60e06f787 0x3c2052383,tp17 0x3ce24a8d7f193cc47 0x4fa8f0943,tp17 0x8611f0d03 0x24e9c3245550de187,tp17 0x8ef268c03 0x5bb175843,tp17 0xacaccd003 0x6eaaf2f03,tp17 0xa363af743 0x68c24a5c3] Kq Kq
+theorem n4pc:JointPlan 19 6 14160000000000000 7 6 12384000000000000:=
+ routeReceipt 14047850200 12343904991 n4o8 [tp17 0x1230da460c686d231ba0015cb 0xbd0a3b418c000f07,tp17 0x456b73c92d19b9e45f18bb30b 0x29ca4d30558081207,tp17 0x3572892324194491519863c4b 0x22c1e6da4940440c7,tp17 0x4cd27ac676a94d147 0x335a7ac661b8b2607,tp17 0x27298dd8548082147 0x1dc98dd84c704e9c7,tp17 0x3a39e6535cb87adc7 0x26f1e6534ce840e87,tp17 0x4461f6c279396cb47 0x2a91f6c26550bd907,tp17 0x44fa1d5f7f11b2107 0x2c021d5f6b98dc887,tp17 0x86faa6843 0x732983143,tp17 0xa39562d83 0x8af2fd9c3,tp17 0x9b0431203 0x837248c83] Kq Kq
+theorem n4pd:JointPlan 14 7 16520000000000000 12 5 9280000000000000:=
+ routeReceipt 16392741937 9240107910 n4o8 [tp17 0xe48948c1f4801b47 0xd60d43607a06a1b138000a8b,tp17 0x308a038a6bc8ecfc7 0x2e3ae07c1a19703e43885a60b,tp17 0x308a37ff5c68799c7 0x227a1cf214110e7939d82fd8b,tp17 0x480a2b6d833969f87 0x1ee18cbb49d88f407,tp17 0x2a29d0265fd88c507 0x16f94b893ca041587,tp17 0x3701b94b669883dc7 0x17f93b363a7035447,tp17 0x464a4a8d864177ac7 0x1f39a2f74d789b287,tp17 0x46fa77998d09b7307 0x533102683,tp17 0x9602c5b43 0x598947703,tp17 0xb5758ff03 0x6c0291fc3,tp17 0xabcc4a403 0x6639fcf43] Kq Kq
+theorem n4pe:JointPlan 7 7 16520000000000000 19 5 8155000000000000:=
+ routeReceipt 16447306009 8090895951 n4o8 [tp17 0xbc8948c1d48014c7 0x8886a1b13e000fc7,tp17 0x2842038a6510b2907 0x1d01703e44b0898c7,tp17 0x2281b9c656a05e047 0x18c93b8d3ad848f87,tp17 0x74b95dbc3 0x23d18cbb4c00bb147,tp17 0x2351d0265a3868807 0x3d8870583,tp17 0x5bb07f003 0x1b913b363c00460c7,tp17 0x789167f03 0x23b1a2f74f80ce287,tp17 0x7fb9a0b03 0x24a1c3245528fd887,tp17 0x8882012c3 0x5b91a7d83,tp17 0xa4abf3d03 0x6e835d683,tp17 0x9bc302f43 0x689a9fc03] Kq Kq
+theorem n4pf:JointPlan 12 7 16520000000000000 14 5 6145000000000000:=
+ routeReceipt 16411170697 6098190207 n4o8 [tp17 0x357e252307a460064486 0x21d61a86c4f560036946,tp17 0x2d9a038a6970da407 0x2fd2e07c1cd9703e44a064dcb,tp17 0x2719b9c65a6073407 0x28ea771b18a13b8d3ac83550b,tp17 0x413a2b6d7e1944687 0x4bd8d5c83,tp17 0x27b9d0265de080e87 0x19294b893d7848287,tp17 0x31e9b94b62c076087 0x3be04f9c3,tp17 0x3ff24a8d81714fc07 0x4f58e8983,tp17 0x885a08603 0x2449c3245500d4887,tp17 0x914286e43 0x5b61678c3,tp17 0xaf8d0c2c3 0x6e42d5583,tp17 0xa623e1943 0x685a32903] Kq Kq
+theorem n4pg:JointPlan 3 7 16520000000000000 23 5 10210000000000000:=
+ routeReceipt 16456271351 10132060545 n4o8 [tp17 0xb78948c1cf001207 0x8786a1b13d801147,tp17 0x2712038a64009b5c7 0x1cd1703e44a0974c7,tp17 0x2169b9c655b051747 0x18a13b8d3ac850607,tp17 0x7279347c3 0x23818cbb4bd8ce147,tp17 0x2249d026595059a47 0x3d787b0c3,tp17 0x5a006f103 0x1b613b363be84da47,tp17 0x7671378c3 0x2371a2f74f60e5b07,tp17 0x7da1622c3 0x55116fec3,tp17 0x8661ae903 0x5b71da0c3,tp17 0xa20b46003 0x6e63c7dc3,tp17 0x993a78103 0x6882f5583] Kq Kq
+theorem n4ph:JointPlan 18 6 14160000000000000 8 6 7764000000000000:=
+ routeReceipt 14053854765 7717900425 n4o8 [tp17 0x11e0da460c086d231b58014cb 0xdb8a3b41a6801107,tp17 0x447373c92be9b9e45e30b3e0b 0x30124d305b0893347,tp17 0x348a89232301449150c85fb8b 0x317289231fc944914e00447cb,tp17 0x4a4a7ac674a13d5c7 0x41427ac66d50dbe07,tp17 0x26298dd853c07d2c7 0x22a18dd850f058a47,tp17 0x3851e6535b3075007 0x3131e65355784f647,tp17 0x487a8667775150b07 0x3f3a86676fd8dfb47,tp17 0x42821d5f7d319ce07 0x387a1d5f758908607,tp17 0x85128a783 0x7d19b5d83,tp17 0xa13d27dc3 0x971b655c3,tp17 0x98c4020c3 0x8ef299683] Kq Kq
+theorem n4pi:JointPlan 13 7 16520000000000000 13 5 7965000000000000:=
+ routeReceipt 16401956317 7921649059 n4o8 [tp17 0xdd8948c1ef001a47 0xd90d43607f06a1b13a000b0b,tp17 0x2f0a038a6a98e3787 0x2ec2e07c1b11703e43e85ed4b,tp17 0x2861b9c65b6878447 0x280a771b17213b8d3a303224b,tp17 0x449a2b6d80a156e07 0x20898cbb4a8897187,tp17 0x28f1d0265ed8868c7 0x17c14b893ce844607,tp17 0x3471b94b64a87cd87 0x19293b363af038307,tp17 0x43124a8d83d163587 0x20b1a2f74e20a3e07,tp17 0x43e277998aa99eec7 0x53d10da03,tp17 0x93a2a5f83 0x5a29563c3,tp17 0xb27d4d383 0x6cc2b1043,tp17 0xa8f4153c3 0x66f215c43] Kq Kq
+theorem n4pj:JointPlan 17 6 14160000000000000 9 6 7428000000000000:=
+ routeReceipt 14059859331 7375895859 n4o8 [tp17 0x1190da460bb86d231b100140b 0xe90a3b41b1801247,tp17 0x437373c92ac1b9e45d48acb0b 0x32ba4d305d509da47,tp17 0x33aa892321f1449150005bccb 0x33a2892321e944914ff849c4b,tp17 0x47ca7ac672992e0c7 0x475a7ac67248f2a07,tp17 0x25318dd852f878547 0x24f98dd852d05f047,tp17 0x3669e65359a86f447 0x35c9e653592857987,tp17 0x461a8667756940107 0x44ea86677470f6cc7,tp17 0x40121d5f7b5988407 0x3e421d5f79f9238c7,tp17 0x42ba47968331ecc07 0x8191d7783,tp17 0x9ee4ee043 0x9ca3ab4c3,tp17 0x968bd41c3 0x943ad0903] Kq Kq
+theorem n4pk:JointPlan 16 6 14160000000000000 10 6 16290000000000000:=
+ routeReceipt 14065863897 16231891293 n4o8 [tp17 0x1358fea70c387f531ad00134b 0xa487f5318e801147,tp17 0x427b73c92999b9e45c60a5acb 0x22e9b9e4561894a87,tp17 0x32d2892320f144914f385800b 0x2359e6da49c84b847,tp17 0x3de9dc1470a128687 0x2c39dc146310cea87,tp17 0x24418dd8523873a07 0x1e618dd84cf858047,tp17 0x2f717a4158306d007 0x22417a414e004bcc7,tp17 0x3cd1f6c2738939907 0x2c61f6c266c8d9407,tp17 0x3daa1d5f798174207 0x6d2961a43,tp17 0x815a54603 0x74d1b94c3,tp17 0x9c9cb5cc3 0x8d1370483,tp17 0x9453a7143 0x8582a4883] Kq Kq
+theorem n4pm:JointPlan 15 6 14160000000000000 11 6 13212000000000000:=
+ routeReceipt 14071868463 13147886727 n4o8 [tp17 0x1310fea70be07f531a880124b 0xb107f5319b001287,tp17 0x418b73c92879b9e45b809ed8b 0x2591b9e458b09fa47,tp17 0x31f28923203944914e785474b 0x25e1e6da4c08517c7,tp17 0x3b51dc146ea919907 0x3341dc146888e7687,tp17 0x23518dd851786efc7 0x20718dd84f205e687,tp17 0x2d817a4156b067787 0x27697a41521054a07,tp17 0x3a61f6c271a9296c7 0x32c1f6c26bd0f2107,tp17 0x3b521d5f77b960ac7 0x72017df83,tp17 0x7f8a3a503 0x79b1dc9c3,tp17 0x9a547eb03 0x930bb9503,tp17 0x922b7b583 0x8b32de0c3] Kq Kq
+theorem n4pn:JointPlan 14 6 14160000000000000 12 6 13068000000000000:=
+ routeReceipt 14077873029 12997882161 n4o8 [tp17 0x12c8fea70ba07f531a480118b 0xb607f531a0001347,tp17 0x409b73c92761b9e45a98982cb 0x2689b9e459b8a6c47,tp17 0x311a89231f8144914db050fcb 0x26e9e6da4cf055587,tp17 0x38c1dc146cb90b287 0x3631dc146ac8f6087,tp17 0x22698dd850c06a787 0x21798dd8500062fc7,tp17 0x2b997a41554062207 0x29a17a4153c05a107,tp17 0x3801f6c26fd919d47 0x3581f6c26df101cc7,tp17 0x39021d5f75f14db47 0x741191bc3,tp17 0x7dba20c03 0x7bc9f5fc3,tp17 0x981448ec3 0x95abeebc3,tp17 0x900350803 0x8db308743] Kq Kq
+end
+end Aster71.Swell
+end

@@ -1,0 +1,651 @@
+import ProximityPrize.SubmissionLower.SquareWideBridge
+import ProximityPrize.SubmissionLower.EntrySeedGrid
+import ProximityPrize.SubmissionLower.MidPlan
+import ProximityPrize.SubmissionLower.SwellTwin
+set_option linter.all false
+
+set_option Elab.async false
+
+private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
+private theorem Dp{p:Prop}(h:p:=by decide):p:=h
+set_option Elab.async false
+set_option autoImplicit false
+set_option linter.all false
+section
+set_option linter.unusedSectionVars false
+/- AsterCoastContact71 -/
+section
+/-! Read the rational-span interpolation output on the regular part of the common factor. -/
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Swell
+open Finset
+open scoped Classical
+variable{a b c d e h i j l m n p q r s t u v w:ℕ}
+
+open MvPolynomial Module Koala73.Geometry Koala73.Loom
+open Layers Raw Census Contact Banner Tests
+open ProximityPrize.Benchmark Koala73.Protocol
+open scoped Pointwise
+local notation "Coord" => Fin 4
+variable{k:Type} [Field k]{fam:Family}{ρ:K →+* k}{z:K}
+ {R H:Form k}{D:Polynomial k}{S:Axis k}{δ γ:ℕ}
+ {μ:I→ℕ}{J:Finset I}{P:Polynomial k}
+
+variable{E Φ:Type} [Field E][Field Φ][Algebra E Φ]
+ [Algebra (Polynomial k) E][IsFractionRing (Polynomial k) E]
+ [CharP k 2130706433][CharP E 2130706433][Infinite E]
+ {φ:MvPolynomial Coord E →ₐ[E] Φ}
+ {y:Polynomial Φ}
+
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "jets" => fieldJet E ρ fam
+open Bevel Step14
+variable{χ paid G T M L₀:ℕ}
+
+theorem JetTrace.wide_consume(τ:JetTrace ρ fam D S)(g:MidConcrete k fam jets)
+  (hh:WideSite fam jets R H)(hn:981≤D.natDegree)(ht:D.natDegree≤1042)
+  (hu:Raw.index H≤14)
+  (hg:Bevel.topSlope H=H.totalDegree+G)(hG:G≤Raw.index H)
+  (hT:Clipped.endWeight H=T)(hT':3*T≤Raw.index H)
+  (hm:pderiv 2 (pderiv 3 (toE H))≠0↔M=1)
+  (hfee:mid_cost χ<(hits fam jets H).card)
+  (hout:paid=1→ SufficientOutside ρ fam E H)
+  (hq:SquareOffer H.totalDegree (Raw.index H) χ paid G T M (altitude (131071+D.natDegree) H)):
+  False:=by
+ obtain⟨s,x,hp,hs,hi,hj,hcash,hslope,hend,hmode⟩:=hq
+ rw[SquareCard.good,Bool.and_eq_true,Bool.and_eq_true,decide_eq_true_eq] at hp
+ rw[SquareCard.valid,Bool.and_eq_true,decide_eq_true_eq] at hs
+ obtain⟨⟨⟨hgate,hfuel,hsmall,hl,he,hb,hw⟩,hchain⟩,hcheck⟩:=hp
+ obtain⟨⟨hy,hpaid⟩,hwin⟩:=hs
+ have hbudget:mid_cost s.money<(hits fam jets H).card:=
+  lt_of_le_of_lt (Nat.div_le_div_right (Nat.mul_le_mul_left _ hcash)) hfee
+ have hsl:topSlope H=H.totalDegree+s.g ∨
+   s.a-H.totalDegree+(s.w-Raw.index H)≤s.a+s.w-x.trim-(H.totalDegree+s.g):=by
+  omega
+ refine τ.wide_finish (x:=x) (xs:=s.xs) g hh hn ht Dp hu (by omega) hsl
+  (by omega) (by omega) hgate hbudget hfuel hsmall hl he hchain hwin hi hj
+  (hpaid.imp_right hout) ?_
+ intro F _ _ ψ hψ hA
+ have hc:modeCheck s.mode s.a s.w s.z H.totalDegree (Raw.index H) s.t s.y G s.c s.xs=true:=by
+  rcases hslope with hslope | ⟨h₀,h₁,h₂⟩
+  · rwa[hslope] at hcheck
+  rw[h₀,h₁,h₂] at hcheck
+  rw[h₀,h₂]
+  exact modeCheck_zero hG hcheck
+ rw[←hy] at hA ⊢
+ refine modeReady hc hψ (base_ne hh.prime.ne_zero) hA (base_degree H) (base_index H)
+  ((SlopeTrim.base_pair H).le.trans (Bevel.index_caps H).2)
+  ((SlopeTrim.base_slope H).trans hg) hh.full.derivative
+  (Plane.partial_width hh.full.derivative) ((Banner.width_bound _).trans hh.full.index.le) ?_
+ unfold modeHyp
+ rw[Clipped.base_top]
+ by_cases hm₀:s.mode=0
+ · rw[if_pos hm₀]
+   exact⟨by omega,fun h=>⟨by omega,False.elim (by have hl:=hh.band.2.2.1;omega)⟩⟩
+ rw[if_neg hm₀]
+ refine⟨by omega,?_⟩
+ split
+ next hc₁=>exact not_ne_iff.mp (mt hm.mp (by omega))
+ next hc₁=>exact hm.mpr (by omega)
+
+theorem JetTrace.wide_apply(τ:JetTrace ρ fam D S)(g:MidConcrete k fam jets)
+  (hh:WideSite fam jets R H)(hn:981≤D.natDegree)(ht:D.natDegree≤1042)
+  (hu:Raw.index H≤14)(hfee:mid_cost χ<(hits fam jets H).card)
+  (hout:paid=1→ SufficientOutside ρ fam E H)
+  (hs:SquareWide H.totalDegree (Raw.index H) χ paid 16 0 2
+   (132052*H.totalDegree) ((H.totalDegree+Raw.index H)*178305+1))
+  (hj:altitude (131071+D.natDegree) H<(H.totalDegree+Raw.index H)*178305+1):
+  False:=by
+ have hi:132052*H.totalDegree≤altitude (131071+D.natDegree) H:=
+  (Nat.mul_le_mul_right _ (show 132052≤131071+D.natDegree by omega)).trans
+   (altitude_degree _ hh.prime.ne_zero)
+ have he:Clipped.endWeight H≤Raw.index H/3:=by
+  refine Finset.sup_le fun x hx=> ?_
+  have hx':Contact.ord x≤Raw.index H:=Finset.le_sup (f:=Finsupp.weight Fin.val) hx
+  rw[Clipped.tag_eq]
+  rw[Contact.ord_eq] at hx'
+  omega
+ have hpos:Clipped.endWeight H≠0:=by
+  rw[←Clipped.base_top (E:=E),Clipped.endWeight_eq]
+  exact fun h=>hh.full.derivative (pderiv_eq_zero_of_degreeOf_eq_zero h)
+ have hmx:∃m:ℕ,m≤1∧(pderiv 2 (pderiv 3 (toE H))≠0↔m=1):=by
+  by_cases hv:pderiv 2 (pderiv 3 (toE H))≠0
+  · exact⟨1,le_rfl,iff_of_true hv rfl⟩
+  exact⟨0,by decide,iff_of_false hv Dp⟩
+ obtain⟨m,hm₁,hm⟩:=hmx
+ obtain⟨hl,hr⟩:=Bevel.slope_range H
+ have hG:Bevel.topSlope H-H.totalDegree≤Raw.index H:=by omega
+ have hT:3*Clipped.endWeight H≤Raw.index H:=by omega
+ exact τ.wide_consume g hh hn ht hu (Nat.add_sub_of_le hl).symm hG rfl hT hm hfee hout
+  (hs _ _ _ _ hG (by omega) hT hm₁ (fun h=>hm.mp (False.elim (by have hl:=hh.band.2.2.1;omega)))
+   (.inl rfl) (.inl rfl) (.inl rfl) hi hj)
+end Aster71.Swell
+end
+end
+end
+section
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+open Aster71.Contact
+noncomputable section
+namespace Aster71.Swell
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census ProximityPrize.Benchmark Koala73.Protocol Banner Biv Swell
+open scoped Classical Pointwise
+
+local notation "Coord" => Fin 4
+variable{k E:Type} [Field k][Field E][Algebra (Polynomial k) E]
+ [IsFractionRing (Polynomial k) E][CharP k 2130706433][CharP E 2130706433][Infinite E]
+ {fam:Family}{ρ:K →+* k}{H R:Form k}{D:Polynomial k}{S:Axis k}
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "jets" => fieldJet E ρ fam
+
+variable{T:Finset K}{F:Form k}
+
+
+private theorem wide_mapped_frame{a w:ℕ}(h:F∈box k a w w):toE F∈flat.frame E a w:=by
+ rw[flat_mem,base_degree,base_index]
+ exact full_box.mp h
+
+private theorem wide_tall_cost(hA:Atom R H)
+  (h:Full fam jets (toE H) H.totalDegree (Raw.index H) T)(g:MidConcrete k fam jets)
+  (fit:Contact.Fits fam 132125)(ht:(H.totalDegree+Raw.index H)*178305≤altitude 132125 H):
+  (T.card:ℚ)≤ mid_slice H.totalDegree (Raw.index H) 292 128:=by
+ obtain⟨F,hF,hne⟩:=JointSeed.Ordinary.pick (JointSeed.Ordinary.ranked ρ fam)
+ have f:=JointSeed.Ordinary.to_raw hF hne
+ obtain⟨G,hG,hn,m,hh,ha⟩:=remove_tall hA ht f.ne f.height f.local_contact
+  (full_box.mpr ⟨f.degree,f.order⟩)
+ refine h.mid_intersection g.toMidSetup (wide_mapped_frame hG)
+  (fun he=>hn ((local_dvd hA.prime hA.degree_pos).mp he)) ?_
+ intro z hz
+ have hz':=h.inside hz
+ rw[←aeval_eq_eval,←thick_one]
+ exact sample_order (j:=0) (g:=46180) hz' (fit z hz') Dp
+  (by rw[mul_zero,add_zero];exact hh) ha
+
+
+
+
+variable{b u n q χ c:ℕ}
+
+/-- An inequality for all altitudes.  The discrete cover supplies the low part
+and the ordinary joint equation supplies the high part. -/
+structure WideTable(b u n:ℕ):Prop where
+ band:WideSpan b u
+ tall:MidGrid.Quote (117768^2) b u 292 128 n
+ cover:∃χ,mid_cost χ≤n∧WideEnough b u χ ∧
+  SquareWide b u χ 0 16 0 2 (132052*b) ((b+u)*178305+1)
+
+theorem WideTable.direct(h:WideSpan b u)
+  (ht:MidGrid.Quote (117768^2) b u 292 128 n)
+  (hc:mid_cost χ≤n)(he:WideEnough b u χ)
+  (hs:SquareWide b u χ 0 16 0 2 (132052*b) ((b+u)*178305+1)):
+  WideTable b u n:=⟨h,ht,χ,hc,he,hs⟩
+
+
+theorem WideTable.bound(p:WideTable H.totalDegree (Raw.index H) n)
+  (τ:JetTrace ρ fam D S)(a:Entry.Leading ρ fam E R H c)(g:MidConcrete k fam jets)
+  (hn:981≤D.natDegree)(ht:D.natDegree≤1042):
+  (hits fam jets H).card≤n:=by
+ by_contra! hlarge
+ have h:Full fam jets (toE H) H.totalDegree (Raw.index H) (hits fam jets H):=
+  ⟨a.incidence,a.active,p.band.2.1.trans Dp⟩
+ have hc:131071+D.natDegree≤132125:=by omega
+ by_cases hh:(H.totalDegree+Raw.index H)*178305≤altitude (131071+D.natDegree) H
+ · have fit:Contact.Fits fam 132125:=fun z hz=>(τ.fits z hz).trans hc
+   have hcost:=wide_tall_cost a.toAtom h g fit (hh.trans (altitude_mono hc H))
+   exact(not_lt_of_ge (Nat.cast_le.mpr hlarge.le:(n:ℚ)≤_)) (hcost.trans_lt p.tall.basic)
+ obtain⟨χ,hχ,he,hs⟩:=p.cover
+ have hinc:=hχ.trans_lt hlarge
+ obtain⟨hcr,h₁,h₂⟩:=Affine.square_clear_price (σ:=Affine.squareLane χ) h g hinc he.1
+ have hx:1000000*(Affine.squareFuel (Affine.squareLane χ) H.totalDegree (Raw.index H)+18) <
+   (clearSet (toE H) jets (hits fam jets H)).card:=by exact_mod_cast mid_restore hcr
+ have site:WideSite fam jets R H:=⟨a.toAtom,h,a.short,p.band,he.2.trans_lt hx,by omega⟩
+ exact τ.wide_apply g site hn ht p.band.2.2.2 hinc (by intro h;omega) hs (by omega)
+
+end Aster71.Swell
+end
+end
+noncomputable section
+namespace Aster71.Swell.Wide
+open Step14 Bevel Banner Tests
+set_option maxHeartbeats 2800000
+set_option maxRecDepth 28000
+structure Row where
+ a:ℕ
+ w:ℕ
+ z:ℕ
+ l:ℕ
+ e:ℕ
+ c:ℕ
+ y:ℕ
+ nodes:Nodes
+ top:ℕ
+ m:ℕ
+ δ:ℕ
+
+abbrev income:=249250000000000000
+abbrev bound:=249997750000000000
+
+def Row.card(x:Row)(u g t:ℕ):SquareCard:=
+ ⟨x.a,x.w,x.z,x.l,x.e,x.c,if t=0 then u else t,if g=16 then u else g,x.y,0,income,x.nodes⟩
+def Row.win(x:Row)(i:ℕ):Bevel.Window:=
+ ⟨i,x.top,x.y,x.m,x.e,x.δ,0,0,0,0⟩
+def check(b u g t j:ℕ):ℕ→ List Row→Bool
+ | i,[]=>decide (j≤ i)
+ | i,x::xs=>
+  let s:=x.card u g t
+  decide (0<s.t∧s.g≤u) && s.good b u && s.accept u income g t 2 &&
+   s.valid b u 0 (x.win i) && check b u g t j (x.top+1) xs
+
+theorem sound{b u g t i j:ℕ}{xs:List Row}
+  (hu:u≤15)(hc:check b u g t j i xs=true):
+  SquareWide b u income 0 g t 2 i j:=by
+ induction xs generalizing i with
+ | nil=>
+  rw[check,decide_eq_true_eq] at hc
+  intro G T M L hG hT hT' hM hM' hg ht hm hi hj
+  omega
+ | cons x xs ih=>
+  simp only[check,Bool.and_eq_true,decide_eq_true_eq] at hc
+  obtain⟨⟨⟨⟨⟨ht,hg⟩,ha⟩,hk⟩,hv⟩,htl⟩:=hc
+  refine SquareWide.join (j:=x.top+1) (SquareCard.cover_wide ha hk ?_ hu ht hg) (ih htl)
+  exact fun L hl hr=>⟨x.win i,hv,hl,Nat.le_of_lt_succ hr⟩
+end Aster71.Swell.Wide
+end
+namespace Aster71.Swell.Wide
+set_option maxHeartbeats 2800000
+set_option maxRecDepth 28000
+noncomputable section
+-- The n-step mesh uses the nearest integers to 10^12 * (i/n)^(29/20).
+-- These are proposals for the abscissae. The original Wide.check conditions
+-- still validate every point, independently of how the mesh was chosen.
+def mesh3:List ℕ:=[203317228327,555479037573,1000000000000]
+def mesh6:List ℕ:=[74418461433,203317228327,366021423986,555479037573,767692315206,1000000000000]
+def mesh12:List ℕ:=[27238751225,74418461433,133971682817,203317228327,280991834395,366021423986,457698354691,555479037573,658929319071,767692315206,881468073097,1000000000000]
+def mesh24:List ℕ:=[9969966511,27238751225,49036506119,74418461433,102849031354,133971682817,167527403540,203317228327,241182247673,280991834395,322636199314,366021423986,411066003186,457698354691,505854974515,555479037573,606519314588,658929319071,712666625227,767692315206,823970525855,881468073097,940154137678,1000000000000]
+def mesh46:List ℕ:=[3881513885,10604608448,19090924645,28972644094,40041252177,52157943207,65221878353,79155596355,93897230460,109395924808,125608936205,142499700260,160036485305,178191422902,196939789639,216259462336,236130496377,256534793612,277455836803,298878474426,320788744217,343173726928,366021423986,389320654260,413060966261,437232562951,461826236923,486833314185,512245605136,538055361607,564255239017,590838262909,617797799224,645127527797,672821418642,700873710665,729278892480,758031685088,787127026182,816560055888,846326103780,876420677029,906839449556,937578252087,968633063019,1000000000000]
+def mesh85:List ℕ:=[1593465106,4353474966,7837334393,11894044120,16438003327,21412228573,26775322825,32495486167,38547320645,44909948570,51565822719,58499932434,65699251018,73152337732,80849042956,88780284533,96937874666,105314383581,113903030510,122697595350,131692346216,140881979414,150261569208,159826525445,169572557510,179495643458,189592003401,199858076435,210290500510,220886094795,231641844144,242554885355,253622494971,264842078395,276211160157,287727375173,299388460873,311192250087,323136664602,335219709310,347439466877,359794092876,372281811336,384900910660,397649739871,410526705161,423530266703,436658935709,449911271704,463285879998,476781409344,490396549750,504130030451,517980618010,531947114549,546028356095,560223211026,574530578619,588949387686,603478595294,618117185556,632864168498,647718578990,662679475736,677745940317,692917076299,708192008369,723569881541,739049860378,754631128279,770312886782,786094354914,801974768571,817953379921,834029456850,850202282417,866471154351,882835384559,899294298661,915847235549,932493546962,949232597077,966063762126,982986430021,1000000000000]
+
+private def wideNodes(last:ℕ):List ℕ→ℕ→ List Node
+ | [],_=>[]
+ | s::ss,v=>
+  ⟨(s*last+500000000000)/1000000000000,v%2147483648⟩ ::
+   wideNodes last ss (v >>> 31)
+
+-- A row stores a, w, thousandths of w for z, l, e, c, y, origin, top,
+-- m and delta in 21,20,10,23,14,90,18,29,23,21,79 bits from the low end.
+-- The first node is at one. All its ordinates have 31-bit fields.
+def wideRow(u:ℕ)(grid:List ℕ)(v:ℕ):Row:=
+ let w:=(v >>> 21)%2^20
+ let last:=u*w/(if u=5 then 12 else 6)
+ ⟨v%2^21,w,w*((v >>> 41)%1024)/1000,
+  (v >>> 51)%2^23,(v >>> 74)%2^14,(v >>> 88)%2^90,
+  (v >>> 178)%2^18,⟨(v >>> 196)%2^29,
+  ⟨1,(v >>> 348)%2147483648⟩ :: wideNodes last grid (v >>> 379)⟩,
+  (v >>> 225)%2^23,(v >>> 248)%2^21,(v >>> 269)%2^79⟩
+
+end
+end Aster71.Swell.Wide
+namespace Aster71.Swell
+open Bevel Step14
+set_option maxHeartbeats 9500000
+set_option maxRecDepth 42000
+section
+namespace Wide.B27U14
+private theorem K3a0:SquareWide 27 14 income 0 16 0 2 4365404 4817027:=
+ sound (xs:=[wideRow 14 mesh6 0x3545af2c535b35c87c749ff0adf059c0ddcaa68145b81201e480c6000a94b7cfc85ada9d482de22883e0a1e47ed4000000023fe041a4a0202f6ecb81820317c97d02a2c23171b,
+  wideRow 14 mesh6 0x6204dc509955cb20e4d850d13f97280196c9cd4252b80c836dd9fb0078078daa4b920e798c53b468b435e36dd8080000001981d71182f4f234d938b2b9458a3afd04da8259eba,
+  wideRow 14 mesh6 0x6a16299ca5e113f8f7612e6158fc3f21b5b33bc27aaa7803aa713600a2e533967e269262c65a10e8e48b23aa6f43000000229929fde69a18f1c95482f1c5deff7d0542ca6013e,
+  wideRow 14 mesh12 0x1ae7f06a2fd28d345427c4e8925e9448fb127001a7992542bc9c82046bad3086f3b3e40aac18fa109924c0205920003b236af00a971164ef47857d8b45a5be9301043b234bc000000239cfe1c2d5b1756a062f2ed05eb67fd0555945fc78]) Dp Kq
+
+private theorem K3a1:SquareWide 27 14 income 0 16 0 2 4817027 5609685:=
+ sound (xs:=[wideRow 14 mesh6 0x54e5ba1884b14410c5c095e1136ae7615c604441f5158b02d782e900404fff3d43964722784649797b9562d780f60000000db2e7b35741202f247752428476ea7d04373a49fc3,
+  wideRow 14 mesh3 0x53d912c0617a941464b1b2285731e5003bccb29273ca6b079e488a4f9c71a85731c5d000000d49b8555cb2c7ab12973c45d885e5a7d08587a8ed0f,
+  wideRow 14 mesh12 0x1a3a4c8d2e983e0e51f235388e6b1288f40c75819b2e9042a6bcbb44451c2186aed91c0a2caa800f707c941dc07d80360b442008ba898e406ad89eb38535dca3d1a8360b24f0000001dda2b96a2e22748be6362a74533b17d0537c856013,
+  wideRow 14 mesh3 0x36732d103f217178403120f0359f85f009fbe7396968ce4ddde55560ab31a8359f66b00000023a160c183e5dd40994fb2b204f7837d0570045701f]) Dp Kq
+
+private theorem K3a2:SquareWide 27 14 income 0 16 0 2 5609685 6848213:=
+ sound (xs:=[wideRow 14 mesh3 0x52d1f3485fdea518608d7c204fb0ba3037429771b3c580459bc830ceb291a84fb09af000000bef3ad65ce01ac709ba4540f8734697d08497e84989,
+  wideRow 14 mesh3 0x3539803c3d8b60a43d9365b831cd7fb009b5ffd2f0e4fdaa5085485ab9f1a831cd6070000002094bbe7e919293e7ccbd2884460a8fd05553055531,
+  wideRow 14 mesh3 0x33e4973a3c457f403de6f2283251c3a008ea276df7d3aa9548c52ba5c577a83251a460000001d4ba1ca353df0e429321265c49a08fd052bbe52bc0,
+  wideRow 14 mesh3 0x26f561102d9a928830e70da8280e24a002d30bb751e5ed6f1e63d81fd0fda8280de89000000093836cc14efa38c37a2e1af43ccfd7d03d8343d83a]) Dp Kq
+
+private theorem K3a3:SquareWide 27 14 income 0 16 0 2 6848213 7310506:=
+ sound (xs:=[wideRow 14 mesh3 0x2c8aecf4338748c033ae5f282763ca300542b0932afa81628a2475bbda05202763aaf0000000feee70e1fe7826fd3e5c1dfc347d5fd0475d0475d8,
+  wideRow 14 mesh3 0x3f5134d248d1b9804669af2833855ba0167070d4aa31dc1c19c662cbdf195233853c5000000416240109465e73ebb60e29f83ee7f7d0662e4662e7]) Dp Kq
+
+private theorem K3a4:SquareWide 27 14 income 0 0 0 2 3565404 4158164:=
+ sound (xs:=[wideRow 14 mesh12 0x18c80d1a2c1136f04d97f234870f8118e7e8d71187d0774289561c041c09bb867e94090a0e038010573e9c201d28c03b26f4400817c8da3e5f2d4ffae576187300a63b26d522d12c01bd235e447018070b2761303063a687d04e56660f4e,
+  wideRow 14 mesh12 0x18462ed92b28e87e4bfbdd10843b6780e2fe03417f5e2c427b0276840403b38656956809cab5ec0fccdfa01f013ee839075e4007509ec1d4f711fe1f454a2a76f7a639073f22e0340192d66f961713a8d70b032e5c5f1e87d04ccdc5d55b,
+  wideRow 14 mesh12 0x194763512cf218524f20816c89b317d0ec5fa2f18f326822953218c42e53b7069920ce0a30cdc21054173c200383503ad63b60088b76c4032762470c4579bf7aeea63ad61c32fa0c01d4e361a40fb7241e5c562f70619bd7d04ffce60237,
+  wideRow 14 mesh6 0x41a308c866b20658994f7c00d63812011108c641909766825e49f7001822c357b0e208f98e38b1a7ee5a625e48041e9a4005365265e90ac84ea1ca51ec83e95a7d033f9a3db21]) Dp Kq
+
+private theorem K3a5:SquareWide 27 14 income 0 0 0 2 4158164 4365404:=
+ sound (xs:=[wideRow 14 mesh6 0x4d67671879103700b4a08c90fc1cbf81408623c1d343cf02be0c27002de43c77bacb59ab50421bd82dca62be0a34252c4009ea5a2eb8c40555187db23a0478e9fd03d5cc47860,
+  wideRow 14 mesh3 0x35f955443ee5e32c41dd76083bf064b00ad6c41761c80223d3a5bbbb8538b63bf0458331d4026e611febfb49a821861630d85ff03fd055b4c631a1]) Dp Kq
+
+private theorem K3a6:SquareWide 27 14 income 0 1 0 2 3565404 4158164:=
+ sound (xs:=[wideRow 14 mesh12 0x1999b23d2d86323250290e888b881eb8ef98845194d1acc29eed76c43f1f4886b649210a64ea8c10e3e9c4213231e03d2646b00936d32a1893bd7262e5a4287300a63d262782efd401fb13b7b69f96591936d431c46717d7d050eac6427c,
+  wideRow 14 mesh12 0x11afaf5e1f7269c8375d5300605a03b0a567fbb1175ea261cec74202ed463e849ed76a0723e7960b85146c169b7a4029961870020fa342750896b8b5a3da9e76f7a62995f9421f0c00718f1934f1392df6bc1821c4456c2fd037f3c4401c,
+  wideRow 14 mesh12 0x16bee1a428712e4c473309007be7e210d4b32751673a7c8253058603c3449305f053c0092c81340eb29b381cd1486034f731d0059a4e7ca9a17f96e1e4ed6e7aeea634f712a2b08c01338c71e360d4f870e1532aac57e7f7d047f765685e,
+  wideRow 14 mesh12 0x1096a9391d7d9ffc33e91ae45a51ba889b00375105ae0841b1367d02bcbf8e0450970206a69d900aa799d014dfada8265655e0019368164aec242fd383951a7ee5a6265636c1f0580056257c78f860d9d86cf21f1c3f5defd0348963e61a]) Dp Kq
+
+private theorem K3a7:SquareWide 27 14 income 0 1 0 2 4158164 4365404:=
+ sound (xs:=[wideRow 14 mesh6 0x7cca0ad0c3354d0123547f7196d5a5c205d28142f517a0047109ff0138ce42418073c41efc6b04c82dca6471080c3b0080435a7d6a05096bd39c3ff397c744287d062dfe73e1a,
+  wideRow 14 mesh3 0x353af6563e0bd1cc410f03883b4332800a4c907e3099106f0f45aa788538b63b43135326e8024e86d9cc36b17706aca830305f06ffd05480261fab]) Dp Kq
+
+private theorem K3a8:SquareWide 27 14 income 0 2 0 2 3565404 4158164:=
+ sound (xs:=[wideRow 14 mesh12 0x1a49541f2ebe8f6a524f28dc8f45daf8f60584c19fadb4a2b0f052045c52c086e47f290aac9da61158341c2216e2303ecbba000a402cd5db5851906885cb537300a63ecb9ae30c4802340c95f0ffe7d85965ba331869de2fd05315666e1b,
+  wideRow 14 mesh12 0x1101be821e3d6e14353dee385ca9c2d09f1631310cb8dfa1bd35cb02d0feff047299e806e08e040b185f0415c74d282811d65001c4ac964488a7502d03b63776f7a62811b7320898006151a3041bf86c10b477207842fd17d035c9c41858,
+  wideRow 14 mesh12 0x112751601e800ea035b2c7f85d742ec0a06f88510efb2be1c0e7e2c2d6dacb047b867206ed78aa0b18ec8815c30d782800e25001d058dea52e30d4b703b7bd7aeea62800c3320960006394abab909a03bc308d202c427b87d036430414ad,
+  wideRow 14 mesh12 0x109a29221d84093c33f4c2645a66d9d09b26686105f38481b1b34942bda4e48452409506a9d92a0aacf13814eaffe8266c6ad001962aa4102cb8c3cea3974b7ee5a6266c4ba1f22c00569f38aaf41985c7b8401f243f9047d0349223e8d5]) Dp Kq
+
+private theorem K3a9:SquareWide 27 14 income 0 2 0 2 4158164 4365404:=
+ sound (xs:=[wideRow 14 mesh6 0x649f34d89d6941b0eaf0b3f14822d161a1cbd282635faf0395e34d008462401c1470c47a325656e82dca6395e15a2fdec01c80f99b8bff2864b752e2e585df157d04fb6a5d81a,
+  wideRow 14 mesh3 0x2ae29a1031fca6bc346912782fb6cb400451665ae130f1bd48448e088538b62fb6ac12939800f84b09e075a20783bc7026c84c8577d0441444ebe1]) Dp Kq
+
+private theorem K3a10:SquareWide 27 14 income 0 3 0 2 3565404 4111393:=
+ sound (xs:=[wideRow 14 mesh12 0x1c74372f32997d16591970209b18a6310a54e271c203cc02e9e49604b8b7b08776d1bf0b8ff0f012c9329424ecc5b844062c400e145839205f0fe190c645fd7300a644060d235a540306ca05544b1a6872f95f374c72c27fd059eca6f664,
+  wideRow 14 mesh12 0x121112a420200bc43890021062722c78a905aaf11d863bc1d9166142fe3ca784ba4acd075012d00bcbeef8172865602a9c9f200240b950d52998097843f1a676f7a62a9c7ff23140007c0355ab5ae217348aa3227c474f5fd03921a45a08,
+  wideRow 14 mesh6 0x565bb260872a4540c9e7e8211a70b5e168e9bf8214e16f03251e7900493939817a9d1bcd564b07b7981403251c8629e8c00fe2dce97d0c551c0efb42884536e7fd0444d2529d4,
+  wideRow 14 mesh12 0x1773c93029b2a42049688d807fbf3fd8db4934e172558342656089c3e0e0a3861ed4110973b1740f24c1481db0732836901360065aa0aad47213b5788516467d7840368ff432bd30015b0884434b77062f26712c005a9267d04a36258ea1]) Dp Kq
+
+private theorem K3a11:SquareWide 27 14 income 0 3 0 2 4111393 4365404:=
+ sound (xs:=[wideRow 14 mesh12 0x213a9aa13b1305f667fc6ef8b4eda5b1368197720c3a896363e470457bf19488a52b260d53a59015324ca4297e50984c26e320194148c9e43330bea7a72361816f404c26c3f3ef800562af7e98ee1fc3ad6ecc3d347d2797d0693a67c15f,
+  wideRow 14 mesh6 0x5db531b4929981a0dad0d66131a4b0c18539c8c239c61c034fb7b9006324d1f2f556931b024ffab8538b634fb5c62bd6001553b4ca7cb298e2530362a6056423fd04a3a25683a]) Dp Kq
+
+private theorem K3a12:SquareWide 27 14 income 0 4 0 2 3565404 4111393:=
+ sound (xs:=[wideRow 14 mesh12 0x14e17929252203e8416347e871d32118c377e1814a4c25c2238148c37755ce857b0397087dfe540dcc1f181b1f4b8031f878d00418095eed39d863cf449bea7300a631f859b27e3800e10fab5920d23b930d4b2894545a47d041fb251dde,
+  wideRow 14 mesh24 0x1242c6512279f7de40f173507a086868e4b35801ab5f81a31c240245c615528aadff6113acaa4e2415dd8041ddff0877991b30d7ee2e41838000c2b300e084c88fc6086e23bc0ece76081a08e2502fc571105acce740b1f250c163e4a182b283a20025c5fd26bd7f6c43fc3fe6376f7a62b281b02389000818abac7b5b92b0e471f22dc48522fd039bae4688a,
+  wideRow 14 mesh6 0x4fd5ba4c7cf77e30bab37d91053f66014e0d3f01ee060682ea03340035a08c4683069ae00e457407981402ea014226df400ba081ad73a1074622fab25744d732fd03f1f64c7f8,
+  wideRow 14 mesh24 0x12d4f450238d836e42f78cd87dd40768ebcbfbc1b899332334b47c05f386fa8b01b94e14462de4252de9e843d9aec87b2b8660de5062e18ecfd702c6d93c84eaf74808a917880f31ffe81aaec6d830b039905c6935c0b4f698c169ed3182bde1d9002a5bd43762838a04a8416bb7d78402bddfe623448009044790cc243015de808235448e20fd03b94a477c4]) Dp Kq
+
+private theorem K3a13:SquareWide 27 14 income 0 4 0 2 4111393 4365404:=
+ sound (xs:=[wideRow 14 mesh12 0x25549b70425edc0474d6d51ccb503bd15cf8c3a24d487683cfdbb9c62b3edc89bb1af50f0447a617e4b0b02ecb386055ea3b60289ef79d3b999b2948480e1b816f4055ea1c34638008a015157e874e245b3d3044d48d92e7d07628a8c255,
+  wideRow 14 mesh6 0x735e5368b47ebe090d6e03a178662341df7e9982be83c10414f8bc00e4358d73314968a836628d08538b6414f6c935dd8031133469577188fd6cfd3342c6a6e8fd05b5ec6aa04]) Dp Kq
+
+private theorem K3a14:SquareWide 27 14 income 0 5 0 2 3565404 4017851:=
+ sound (xs:=[wideRow 14 mesh24 0x1561b2d8285ec5584c0c76a08ee864d10bd65701f489e343a4829d46c3672a8c82e090170d25de2a48e25c4d31e3488c31c3f0fd2d4421c67a11832abf2e059d761309e6fc0c116821ac1ea40df0388edbe06ba41ce0d3192841a63250833382a30048199d52ae0d8e92264b8e17300a633380b129c2000f7396edc29e7c436cbf6298c568777d0438de53e38,
+  wideRow 14 mesh12 0x19df4d642e019c325101b0a48cff6be0f218ce519901e422a5c8ca844a014c86c6e8a70a7d0ef210eb80b82138e9903d244d2009869c5543f68f8dd965a945758a403d242df343bc020c8f738fdae0b87eca04316466569fd051cb264456,
+  wideRow 14 mesh12 0xd63b47317ced1be29eabeec48f3e6907d3ec850d38ea1615e7f37c237974103804da40569d54608bbcc5011247bd01f8a16b000aefa418a18ed27c262ede67813da1f89f791a548002578b8cf68d438de30db199034b34fd02a59433a07,
+  wideRow 14 mesh6 0x625f42e899f956f0e60387b141ca24019b4860c25f94530395dcc2007bdce7d0ec56b225ea55a1d7a9d74395dad02f89801aca4c5bb1b588cba99162e285f2fe7d04dcba5e20e]) Dp Kq
+
+private theorem K3a15:SquareWide 27 14 income 0 5 0 2 4017851 4365404:=
+ sound (xs:=[wideRow 14 mesh6 0x551463dc8520d450c6c68f1115d4d4c1625a58c208ca8c0313b6250044af1580ccf28f182249bb17d270e313b43229ca800ed8d89723a08d4cdf0b427e4514f47d04359650940,
+  wideRow 14 mesh24 0x1052b69c1ed0f3fc3a0b6de06d0ff4d8cc6039b17de17202c7523c052871cb098a159a119227a020388c503acc8e586abbe5a0c0a35c21598cca4267db2a8442965607803ab20d284a881718c5c029dbefd04f5f33c09b586b4136b0d6825a54b70017c531f0d9fdc4d844385f6811e0e25a52c41e36c0050b9402287a29ab73f2d1e143e257fd033a663d599,
+  wideRow 14 mesh12 0x1df1f202353bd6005db30614a30449c117bcd501d836fea30d9ecb84f0020607c79a9b0bfb9962130ec1fc254b61a8446d194010a8e07aa916ffef1ac66e548538b6446cfa13776003887955c22118788af7ca37247064a7d05edd26ef9a]) Dp Kq
+
+private theorem K3a16:SquareWide 27 14 income 0 6 0 2 3565404 4017851:=
+ sound (xs:=[wideRow 14 mesh24 0x14d40fc027535a7a4a14c2788b35f43104e88b31e797c0a38c64bf8696a11f0c301142167492a6293114504b333488889269a0f6a3b641babe06c315d51e0578659309a5ab5a10f569801dda7988371782e068d9da80cda086419b410c831e44780040d1ac1914604c94a4498c67300a631e42862a2b400de7ec990e7a54b6091692874544e07d041ce051a81,
+  wideRow 14 mesh12 0x1c16c59d31f2e07a57f31ebc99161bc906dcac31bc1b7962dffd3844a8677a875c518b0b64ef3c126086282415d7c8426a0fe00d3780a8d4466f293d66248c758a404269f0b39bf802d8b6f05d8923168d0f1935986f3f1fd058cac6ccca,
+  wideRow 14 mesh12 0xceeeed216ff5aa2287dd7e04679bda079001770cc6767e152afef02249121836283ad053c64dc087253901094f0081e832d00009897807a8802611802d4f57813da1e830dd19c980020aa7e992b49b85c6c6918b0330c97d028e5a31ebe,
+  wideRow 14 mesh12 0x138976d522bcfcbe3d290d706a70de10b6bb9fb134a5e921ff50ae833befbc851b2ba707e4631c0ca4615018cabea82d9311f003131de7f7fe862e24e43f207a9d742d92f2d26cf000a886156242c18dfb05e624a44ba8bfd03dcc64aad9]) Dp Kq
+
+private theorem K3a17:SquareWide 27 14 income 0 6 0 2 4017851 4365404:=
+ sound (xs:=[wideRow 14 mesh6 0x593d64808ba77298d08ec9c1239b112174389a02242039033cbd240053afcd06d86144bf8e4d9157d270e33cbb312b3fc0120ba9081948064541f5c29dc55b63fd0469dc54d31,
+  wideRow 14 mesh6 0x3a4ae9585b37673888342db0be645320f2df19c165129b02177579000f22e85eb35d71212e325a67fb0a821773861bd8400342aefc778ffb05374521adc36f137d02e23a36f3c,
+  wideRow 14 mesh6 0x83abc238ce04726933919601adcaf0a223dae2c323fd0284b6077f01876b4eb4ca48cf405471647833aee4b6058c3e5f005414ceaa7adc7622e333b3ca47bcdafd0684147ad58,
+  wideRow 14 mesh3 0x22337aa827e447d429fbac7826521bc001c5b67fc6523a23bea3a8068538b62651fc92001400658012d370b744f688ff1ef43dbef7d0363f83f4da]) Dp Kq
+
+private theorem K3a18:SquareWide 27 14 income 0 7 0 2 3565404 4017851:=
+ sound (xs:=[wideRow 14 mesh85 0xb1f3efe95e3e1d32b13833c54c08608a6b80cb947e6600284c8d744f3aafec9bbcaf0132104832595f82849d5d2549103d2991cc055822f03bcc44930060868f814907fae46205bf5463f7366087c6258e0f3c4fae1dd9cef43a785b48727ef010e0241661b6a7a9435a3586068e881e8cd1e81e190ecc8830f61c945fa29ae0babc37016c7c0262c72b7f056b14f38a9058ac14967e6a281b69f84e199d009804fc9127c509423f32a4445e1c19087c72f0107b01721ffd8edc3e1131f0785c70a0e94a2001c3f2d9436b1cfb869da4d80ccc295818be3b382fd126d85c5d9c50b2579d815836b40298208a8501025709a6566a129b536423e095f0452fa4108574c4a1018d8a81f19c1303ce22b90776402c0ea899a01cd9651038e23110705ed240de63c901b8e90a836b9fb506cda8540d8d24a41b06b54035f4ff306be35cc0d7c6b981abfdf88353e9b000543ef28feb50fc3eba4e8267300a6353e7bd2eb2c012149f1e8fa342201dbbb2b3059eb77d04648657297,
+  wideRow 14 mesh12 0x209c91e139fe16ca661dc708b1c07e21313adba203b9b54356c46145690b7b088d42240d3e57a4155cdc1829f44d204d3a39b01829a34603d7c1c1c84726a7758a404d3a1a8443100530a9497596a8cd192f763e40816da7d06711e7eb8e,
+  wideRow 14 mesh12 0xcdbb6ee16dd568c284255b84612e1c078516ae0cb44964150d73b0221ab4a035e2a150536471a0868785810824b501e6209d000959fb27f10ea930502d1ee7813da1e61eaa1a200001ffc93e3233e6f7080a7188c32e1bfd028a6c31bb1,
+  wideRow 14 mesh12 0x13fd376c238b1e303e9496486ceb32d8baffdc213be292020b5fe9034fa281053ab85908163f240cf4931c19695b602eb8f3100362cd20c1c693ddd9445ac07a9d742eb8d3f2815800b9393750d4ae36be25d825804da83fd03f3684c9c4]) Dp Kq
+
+private theorem K3a19:SquareWide 27 14 income 0 7 0 2 4017851 4365404:=
+ sound (xs:=[wideRow 14 mesh6 0x5da53db8928ed9b8dae45231321e618186ec9ac240539e036709cf0065aad17d45573f8dfc517817d270e36707dd2dbf8015ea8b259f0966672972f2bec5a3407d04a162591cb,
+  wideRow 14 mesh6 0x406a7bd464cda6989687e6e0d2732c010c8dd9018b2c598250599100169252dd1c86e9d9a237a567fb0a8250579e1f1dc004dd6c7150f5f41f2a0251dac3cd8a7d032fa43cbbf,
+  wideRow 14 mesh12 0x1cca7bca332f7c6a5a1a12b89cc668a90d10c071c649ef62f0278e04c0ddd5077e96f70b8e6e44126211ac23fd9808420f7c800e5e6ab14e90a35f4b46357f833aee420f5d6361b4030bdc902be31b540e3411350c6ca80fd05b2966ba83,
+  wideRow 14 mesh3 0x29a11dae30919510333018902ec4b03003e7cd3e2e9b3aee3a64756e8538b62ec491026fe000df672979fe905098aa2325b04b82dfd0420264d39d]) Dp Kq
+
+private theorem K3a20:SquareWide 27 14 income 0 8 0 2 3565404 3914837:=
+ sound (xs:=[wideRow 14 mesh12 0x180f57a42ac9b1d44b595ee4832bf788e1460ae17cb2462277226703ff12358652235709cca7680fe93fcc1f47f6f839a3799007338e5a36efab92e7854e5570c5b639a35a6372e4018e39ea917355a57d134e2eb0614b07d04c0225eaa3,
+  wideRow 14 mesh12 0x1e3d07a135c628ea5eb13bd4a4d686011b132781de56b6a318e9c685051a4e07f008cd0c4ce54213f8c7f427421e504853a6a011ef6dd249ca95ac19c6a99a72657448538784396403de18faf1c8a76291c4c23aac7a0f9fd05f8c076792,
+  wideRow 14 mesh24 0xdadb6fb19d3823830a69f8c5b6c3330ab5807114035cdc2548d7d84539eff0800f3570ebf12a61b0ccab83161d8f059ae9440a1f4430122b77ec206989483976ce8065552bc0b21bc501397856023e6dac04444f14085d2d8810ba5b102075f0e000bfa25e1b96f554f143004974ef0e2075d1c1daf40029243df06760025de2ae1a18367c77d02b37a35423,
+  wideRow 14 mesh12 0x195d6ffb2d1ab4404f6b21808a3bfc50ed5a47b190fea2c29882cf4434838e06a4fc8f0a489d861095d508209082003bee265008d256b8431949ca42458e0c7778a83bee073358ac01e45ce327c8b05d3b995a306464601fd050304620e5]) Dp Kq
+
+private theorem K3a21:SquareWide 27 14 income 0 8 0 2 3914837 4246663:=
+ sound (xs:=[wideRow 14 mesh12 0x1e35cefb35b89e385e97d808a4a6e1211ab94451ddab9fa317a16a8502932907eada1a0c41942e13a291842687196846dca0b011c10c4e97b85e21b70698cc7a024246dc8193dc9403ca5d97c47a1adaa5e39e38b0760d5fd05f7de74418,
+  wideRow 14 mesh12 0xd272a421762cd2e292bd7c847a5d7b87afd8a30cfb6d281580abbc22cee1d836ef1f2054d86be087e3f4810a6ab081e9a0c9000a1c4841de546d5c842dbc47c8bdc1e99ed61a64400228c604c2e384f0d688118a832ba4fd0299e432159,
+  wideRow 14 mesh6 0x5b2c45a88eb34628d5289c512a2c28817cf7f702324ffe034a48b6005b1d3b428384d3ae804efc57f157634a46c42c8180139dd16af89dbfbf170112a0456ce1fd0481c4565bf,
+  wideRow 14 mesh6 0x39ce8ed85a73dbf0870d69e0bcc19620f0b6f60161a316821278d2000eb13ff9456820e6343200b81990c21276df1ba8400326c47bb07639444830a1aa43668afd02dc2e36632]) Dp Kq
+
+private theorem K3a22:SquareWide 27 14 income 0 8 0 2 4246663 4365404:=
+ sound (xs:=[wideRow 14 mesh12 0x1c6115a33274867e58d1d5189a8d683109449d81bfea7fa2e5b2c6c4b0284b0764beb70b67ca3c1202ee38233d0a5840a3d3e00d7fd5e4afa48f10ea2616608538b640a3b4b3482c02dc5359bc837ca54c126b335869cb3fd059d60697e7]) Dp Kq
+
+private theorem K3a23:SquareWide 27 14 income 0 9 0 2 3565404 3914837:=
+ sound (xs:=[wideRow 14 mesh12 0x14f32c232541ee04419c7bc07238dae0c42b6e714b870d4225a58c037b0f42858185760889b3b40ddc65281b407d683237a5f00425fd0944eafd7473249fc970c5b6323786d3181000e55b77a8c71fac30e1bd28a454c94fd0422d452858,
+  wideRow 14 mesh12 0x2265bb603d2b7a326bb6ff94bb819c9941ffbe62201a692385e93bc5b5b50389072ab60dfd184416b4267c2c9fff38523549e01e1076e0b356837db0c794a072657452352ac5007c067bd6d08369e5a87955ed42ac8a9a87d06cb1486d62,
+  wideRow 14 mesh24 0xf3f25b11cc9794c363a905465e7dba8befded9164ee6a8298f8c9c4d2ad0c88ec05f510703ec61e278b90370d13b863fafe10b48e8e81441fabc24239d60401361a071004680c6a4afc15daa66028094a304c22ea8095400f412a801e8243408c0012840339e1c26e2482358e974ef0e2433e9922b98003f9798c7f0522accc27a1d143cca07d0302ac3b6a0,
+  wideRow 14 mesh24 0x1c61ec5935963b6464f16a24bdaea8e1637cd132984ff484d58f1508f9a8b1109a1ce81e95fc1a3819bcd86667e608b9f496a14fc323025a98de8432b4868770cb140d1da04c170aa614288719c04a50f4308d45c50114e1164229c22c8432740300dde92ca412429219ac639467778a843272113e86802f79113581b4db51094a1362470939fd059b5e6de62]) Dp Kq
+
+private theorem K3a24:SquareWide 27 14 income 0 9 0 2 3914837 4246663:=
+ sound (xs:=[wideRow 14 mesh12 0x1eb234fe36961b24601e6a80a75010f91f4e1021e5702d43249135c517b14f080c9cb10c76da5813f674b0272c8830480e55e012e63474262eb07cc506b3087a0242480e36b40d4c040a5ef5fb15fdbe8c1fe439907828e7d06103876109,
+  wideRow 14 mesh12 0x13d16437233d08183e0ad2646bfa8530b9613e513922314206c80ac3481cae052e9c320802fe380cd4f4c8192a96002e442590034529b47768ddebe14450c87c8bdc2e4406628c8400b28a894907d17abf252f25284ce7d7d03eade4ba62,
+  wideRow 14 mesh12 0x14561b2d242906e63faa45b06ecda910be3a7c31415269221457b1835e0e1685513387083834920d135178199f9e002f127730039e4fb60b6c3542bf2469077f15762f125812820000c4dece51eab359b5be77257c4dc197d0405184d2d6,
+  wideRow 14 mesh6 0x5e4c13f0938d5928dc501e2133ef01a188bc2a82411cb0836171050067dfb83083d5fc31625182181990c3616f122d7180164fd1e7044a73dbf29d02b7058cd87d04aa4e58a67]) Dp Kq
+
+private theorem K3a25:SquareWide 27 14 income 0 9 0 2 4246663 4365404:=
+ sound (xs:=[wideRow 14 mesh24 0x1cd037a83665437e6674cb00c08126a968bb3612a2046dc4e77006491a6b9910d5c6461f01efbc38db653867bfee20bc50649153d70e4261832d843e1d9e8782eb1a0d38aeee172ec5d028ac3658493539208aa837410f3423c21e6847841b295d00e57545a49d189d454e62e1b8538b641b276b354ac03095a2746567bf9ce1ef8341c6ba4c7d05b3206b1be]) Dp Kq
+
+private theorem K3a26:SquareWide 27 14 income 0 10 0 2 3565404 3957983:=
+ sound (xs:=[wideRow 14 mesh24 0x120bbbb6221261d0402f04f8789c65e0e20c05e1a67041a313004a45b539720a8f0eda1374300223af678041255368764f4e90d5a6c4e17f82dc82ac20b704bce5ea085ad1600eaf5bf419d8b8802f9e8b105a9ab5a0b1a9b5c163536b82b1a45000246accbfe68e93895c3f9827300a62b1a25e2c060007d7c17bd21f7247874ef22e448aa37d03904a46a51,
+  wideRow 14 mesh12 0x1b89441630f7f264563adc90961b669901c6c5a1b395d2e2d208d104923326873a3c3b0b32c5a2120d65e42374f6f8414643b00c4825eed42d9b5b48a609a8758a40414624941d6802a4d53761750ba19ff560347c6d8217d0570226b075,
+  wideRow 14 mesh12 0xb9b055f14a32c0624569e843f4030806c9b3fc0b77dc1c13016a0c1eca8c2030a883104b528a407970cb40ee738981b6db10000635cdd21238488c3428bac7729fe1b6d91e1a98800154f2682e0e87ef3a28416202de997d024afc2cfc4,
+  wideRow 14 mesh12 0xfd248ec1c2270d8318a4378563b621094124a80fa2cf4419e9e96429fc84e8425ae2c066ba11a0a4808a8142c7438251aa8400156084c5e1708f44b83747778c9bc251a89123b28004941b997ed37722796681da83dc01fd0320203d0af]) Dp Kq
+
+private theorem K3a27:SquareWide 27 14 income 0 10 0 2 3957983 4308533:=
+ sound (xs:=[wideRow 14 mesh12 0x185f8c0d2b575c4c4c50975084d58d00e415a971815892c27e98c3440a91530662c72709e23b960fd47d9c1f0f0e00391ec6600786826b646bad2beb05527f7b5356391ea7434858019ad2e230ee45b8ee83992db45f25ffd04d0c25d92d,
+  wideRow 14 mesh12 0x20dc91153a6e3d9666df9db8b309e4d1335e0872072b40835c15598570b10a8896ece10d46de181543c99429b3bb504ca8fe0018bf4f48619e3fada20728727ddcf04ca8ded44038054440c7e7b43252e943423d9c7f6b7fd067f187d2b3,
+  wideRow 14 mesh6 0x5b38756c8ec5c2f8d542c9b12a4cc3617d17b9823256f1834a54f5005b8c93a2f141d1cf184f1a980668a34a53032d084013a92ad0f89d4329a58fd2a0856cddfd04826e564bb,
+  wideRow 14 mesh12 0x158bfa4f264efe0e43704ddc7559ec20c96d132154229da23345e2038f90ca059df20808ab1c4a0dca05d41b0146e03194e670048a7cde8fe6e7c85aa4a96a837c683194c7428ae400f5d29a1e9cd99482586c27b451b3d7d04432e50dae]) Dp Kq
+
+private theorem K3a28:SquareWide 27 14 income 0 10 0 2 4308533 4365404:=
+ sound (xs:=[wideRow 14 mesh6 0x54a46f1c8466aff8c59501b113e0e7615f03968200b60a02fba5d2004322a9cda06fe8481e48b758538b62fba3df26ff400e5c3557ea6e0074dfcc826504d490fd04312c4ec52]) Dp Kq
+
+private theorem K3a29:SquareWide 27 14 income 0 11 0 2 3565404 3957983:=
+ sound (xs:=[wideRow 14 mesh12 0x11b220801f77c2683768daf46072de28a59d99a117d22aa1cfc301c2ef6d5c84a3a505072efb700b9c9e4416ceec7029fde500021648fda086aac16ba3e0f47300a629fdc5d339e00073fdbb371dae3fff521121f4466f67d037eea44fbc,
+  wideRow 14 mesh12 0x1deed275353acbd05dbb2a58a328c771182db8e1d96a1e4310ad0c84f78e8187da19460c2970ba139a6880267f824846dd3db0112abf65b3a9a666354690a0758a4046dd1e94c63c03b2d9abce3355374350f8390876b65fd05e98674642,
+  wideRow 14 mesh12 0xc03eb42155dc30c259f3440417c776870723290bdfba2613adbce41fe20ef8326329a04e0272407dbcc8c0f6e4e201c6650000072203147477dbdc2e2a2927729fe1c6630e1d56c001882af9233edc0f202f516e42f8b87d025fac2e926,
+  wideRow 14 mesh12 0x166f245827e4e172463f5cec7a474ef0d1f8b09162c579c24bfd40c3b8bc5185e1d77d091ba3be0e9500901c9cfee034a0c53005664480f77c32191964e5f078c9bc34a0a60354e00128766719f76bbc691eae2a08579e47d046e76568ca]) Dp Kq
+
+private theorem K3a30:SquareWide 27 14 income 0 11 0 2 3957983 4308533:=
+ sound (xs:=[wideRow 14 mesh12 0x15a9f7702686031843d504a47611b130cabbbd4156843fe2379f2b439798ae85ad1f8d08c924a20e1139481b997d1832c1df1004b243eb807b6b583d84bad97b535632c1bfe31a180100a85e849e78934648f9289854877fd0447b6532b6,
+  wideRow 14 mesh24 0x212fa94f3ea7634476048058ddc19f399f935da3088e11a5a68e478a7d77fb9366fdd023bdb292418c34d077a1bed0d931c0c188139b62bf7677c4e6236588adc7c10f49f3121ad657d02f274ae055f33b70a32c76813f92f2c27f25e584d7992d019c22d765d8e5f63d4c73b217ddcf04d7973a483c00579be3da40405721b92ee3e3080dadfd068f4c7e784,
+  wideRow 14 mesh12 0x1349dc40224be18e3c61df7c69163680b4682cf130b76ba1f8cb168331597f850a612107ca24740c640cc0184776802c98fb8002ef8bda7ebcab9e32642fc280668a2c98dc526a24009f59470f76a968da4989238c499e57d03d03449190,
+  wideRow 14 mesh12 0x148b8ada24872e22404e34a46fe6e640c013e8c1445cf362192f5ec3656bc1855ba547084546a40d27822c19c37ed82f4e21c003c10a6b8eb0bdd0e48471fb837c682f4e0292753800cb565ec8c65d478e399b25d84dff6fd0410584d1b7]) Dp Kq
+
+private theorem K3a31:SquareWide 27 14 income 0 11 0 2 4308533 4365404:=
+ sound (xs:=[wideRow 14 mesh6 0x665886b4a019dfe8eef027f14dabd921a8afddc26cd635039c7f90008fcdc0c190b5e298ae5801a8538b639c7d9e2f29801ebec035e8e896102e1da2e545da60fd05116e5f5ae]) Dp Kq
+
+private theorem K3a32:SquareWide 27 14 income 0 12 0 2 3565404 4034688:=
+ sound (xs:=[wideRow 14 mesh6 0x3f37e12862f9d67893eae6e0cf1a77410931d9c18991ea825803da00155dc82aaa45af4d72378af7300a625801e72c62c004b0792671ee9085816231e503ed7c7d031f423dc60,
+  wideRow 14 mesh12 0x124111e32075cc083927e180637c45d0aad2e251209b1161de49740306dffb04c87923076764e00beda3a8176b4f502b18ef10025e27d890d84ca987c3ff6876f7a62b18cff337a00082d5250acebc461dc72522bc4818a7d039b4446ade,
+  wideRow 14 mesh12 0x130bbac721de86dc3ba3dce467d12060b246c2c12d3b1ac1f34a3f832917a584feff7507bce76e0c627674184d85302cb3d1c002cdc26486a1b6793ee428607897642cb3b2a308e4009a54b26e44cbc59c6e4323a84a74ffd03c3004980b,
+  wideRow 14 mesh12 0x121d83e0203681f238b849dc62b9dd78a9846cd11e645021da989f0300da4904bed26b07580d2e0bc0f1b8170edec02a66d7c00249ecb8c24d82f20263f2fb7b20fe2a66b8a2cab0007d8cab2cdf5be883bb3521e84692ffd0394484575f]) Dp Kq
+
+private theorem K3a33:SquareWide 27 14 income 0 12 0 2 4034688 4365404:=
+ sound (xs:=[wideRow 14 mesh24 0x182523db2d95c65a55ddede8a158afb12e5ed1b2350612441c887f47a202a70e1e2db91a01d5342fb2857c570e5eb89e0efd311d569c61fffc4b8390d401065148b00b216a88138a7584225726b03e8ecdd076c56e40e89ecc01d13d98038653c1007395e4ff8b029deb48543417daa9838651ce393d80189aef0b8e8c030c2bec52d345dd0d7d04c5a45c1b9,
+  wideRow 14 mesh12 0x1d564b7e342a8c545bd992549fdd82b9127a3b11cfad4263004a9444dc64a287ad8f680be022b812e4190c250706204408d2900fce56bef29db1cdd32662ab8034324408b363ec2403586e285cc0b0f384bd513614708427d05cc326f9a5,
+  wideRow 14 mesh6 0x71b8f888b1f53c8109bc5391737c4be1d9f73cc2b9233f0415073700dce8b10144fb2031566283982425641505443912402f5bcba271aec23ca1ee034606b514fd05a0146b134,
+  wideRow 14 mesh12 0x175bc2ad2987f754491d9eac7f3d0710da6a21f170dd1aa262f1a843dcef7a8618878609699cf80eddcc9c1d18d060356472e006437b3f92120f9d8f8508c68538b6356453c2b58401529881fe5219df48d9802a48578a57d049e9057567]) Dp Kq
+
+private theorem K3a34:SquareWide 27 14 income 0 13 0 2 3565404 4107768:=
+ sound (xs:=[wideRow 14 mesh6 0x3599aec453e584a87d541080af569140e01be6014b1d8e81f7207b000af0e5805d0fbe62822ed017300a61f71e892a61c0026d16ad465c06aba343a19743433bfd02a638341b7,
+  wideRow 14 mesh12 0x10204a671cac5082327b20f057da62d896d16a00febb8e41a5f8adc2ab36908436900e0682c6820a7a5598148e917025ce2770016ccdf53c21e95c4bc382c879329625ce0843044c004f3fb8f8a3d4a1c9215d1e983f03a7d03303e3dc37,
+  wideRow 14 mesh12 0xc2673da159af9e4260a9034423651e071af3a80c00df4613e3d3702037dde032e5a7704ebe43e07df9de40f7198201c6552b0007679ae3bf7b1b71d02a5b17bbc301c65338200d000196fcc3a9ab6415fafe316b82f36bfd0266a62e832,
+  wideRow 14 mesh12 0x1a6f5ed02f00f15c52c15ccc90068570f74203e1a1a3eb42b3e27f846057e506e8e52b0aae2b08111871ec2185faf03d9f0c100a6a2037523465a2bca5c4ac7d5bee3d9eece4182c0238c26c4c2a131bc18c1f317c663b07d0539d8650ba]) Dp Kq
+
+private theorem K3a35:SquareWide 27 14 income 0 13 0 2 4107768 4365404:=
+ sound (xs:=[wideRow 14 mesh12 0x12c71f162163e65c3aca76d466539aa8afb0812128cc35e1ebc93f031c8ebe84ea3c9e079a3ddc0c15906017af29102b83dd1002a3f2ad84e7e8ffe5c414087fe5882b83bdf2d688008fd362a829a05404bd93228c47f497d03b5f64750c,
+  wideRow 14 mesh6 0x5f1f891494e029a0de5d97513700ebc18d3a624249d188036d5753006ca51cb320bcf825245296d8213e436d55603394001747290826e09ceb4883a2bcc5a592fd04b3f259dad,
+  wideRow 14 mesh6 0x546cf3ac84206958c555029113f2a181604f0d4207069d03034fde0043356b641d49c4d9a848f4e8416fa3034deb256dc00e5ac2f46f2c558e20077263c4ed86fd042cb64f4eb,
+  wideRow 14 mesh3 0x51dcda2c5f8b67e864e7a8805c4cd5903aea19d37a1425e02ea8cccc8538b65c4cb67457e80d26734323827783c816944a1c955d4fd081bea98902]) Dp Kq
+
+private theorem K3a36:SquareWide 27 14 income 0 14 0 2 3565404 4137702:=
+ sound (xs:=[wideRow 14 mesh6 0x4e9515c87b0094c0b7c1510101196f0148ad62c1e5d6cc02e2abe700335c813c38141d75d24517f7300a62e2a9f53e20400b552dde733a9ac5c019225604c8d77d03e23c4cfc9,
+  wideRow 14 mesh6 0x3d2fcd805fc835608f1cd9c0c84a67810037ba417b54df824065f20012dd851fec8405fb1435caa79329624063ff2be000041aaa5074e76b904be101d183c1af7d0305ea3b3db,
+  wideRow 14 mesh12 0xe5769b0197fecdc2ce4dae44e212128861fa1d0e2886e81773fa9025f8a9183bf093705c9cc3c09410f3c122455482156eac000e4b4a1eaff22b0f7431d8d7bbc302156cba2a9600031884a74911a2944b90c1ac43730ffd02d5ec36b98,
+  wideRow 14 mesh12 0x1e787a40362de6465f6378a4a602d9291d007d11e1641b231d7d9b850b557c87f6d79b0c4f55be13b09d2c269b6f7046f5ec70124c5bcdc58b2ff9db86a2687e45ca46f5cd552ef403ec33857a0fa578e6815a38f075c5a7d06061874010]) Dp Kq
+
+private theorem K3a37:SquareWide 27 14 income 0 14 0 2 4137702 4365404:=
+ sound (xs:=[wideRow 14 mesh12 0x12d84a8721820ddc3afeb5f866acb590b045225129bda2a1ed42d2031ebb3b04ed20db079d4ca20c1984f017b517682b8bb4c002acd2e9630e0d47398416d480cf642b8b95a306500091f400a0787ef375809222a447db37d03b9aa4761d,
+  wideRow 14 mesh85 0xfb149f19ee28b363cc6703677925a78eb3536e1ce9711238d9e2a66fc4af40dbb0e4f9afbcc0535046c3668257c70cc8a5a29919f6b83146cb7260b661fcbdc49a9174456732da1cc645978fb2caf63451157b60002a165290526f2394a169f9e93bf8cbd26a56bca4b9afcf893dd2a3921170a7235043f844fee7c886c1ea61071b0de20182b023e9db09c7a1def00ee10bc71cfeb630387ab49c6df83b60d606f841a05d6603299e18c625929f8bf0f421172fd74a2d004abc574b6408a9404a6147fc63a27b441744cdc8be094b77f411f9945e22be4d5c431f39c0819cf140fa2ba2c1e2a83e43a2d9c80702a7de0d8325fa1a0a5ccc322e712060b57c40ba6b46e1677f8942b5b5ad053bd53f0a3946e8140f5150276f4ee04dacee40994d3c012f266a82589b8284a814c5094202b2126f146c24c11d184960486092c090c12581218245f90004862f760148a615467c269216a66cd9f83a2284862d834cfb80458f481352ea0ab5886eb39b0777947d0634aa76188,
+  wideRow 14 mesh6 0x616b03d4986c3ea8e38d70813df7c4c1954378025285790374fb6600771b2b919df0eecd6c541fd8538b6374f9731a59c0195d0a3583d1525cb82cf2c285a0667d04d22a5b375]) Dp Kq
+
+private theorem K3a38:SquareWide 27 14 income 0 16 0 2 3565404 4365404:=by
+ apply SquareWide.gaps
+ intro g hg
+ interval_cases g
+ · exact(K3a4.join K3a5)
+ · exact(K3a6.join K3a7)
+ · exact(K3a8.join K3a9)
+ · exact(K3a10.join K3a11)
+ · exact(K3a12.join K3a13)
+ · exact(K3a14.join K3a15)
+ · exact(K3a16.join K3a17)
+ · exact(K3a18.join K3a19)
+ · exact((K3a20.join K3a21).join K3a22)
+ · exact((K3a23.join K3a24).join K3a25)
+ · exact((K3a26.join K3a27).join K3a28)
+ · exact((K3a29.join K3a30).join K3a31)
+ · exact(K3a32.join K3a33)
+ · exact(K3a34.join K3a35)
+ · exact(K3a36.join K3a37)
+
+theorem table:WideTable 27 14 bound:=
+ WideTable.direct (χ:=income) Dp Dp Dp Dp (K3a38.join (((K3a0.join K3a1).join K3a2).join K3a3))
+end Wide.B27U14
+end
+section
+namespace Wide.B32U11
+private theorem K4a0:SquareWide 32 11 income 0 16 0 2 4225664 5600128:=
+ sound (xs:=[wideRow 11 mesh3 0x338833ac3beea5003e143fc0437b38c013194d5a663b5d866e06df2d8c7afe437b1970000003af1ae7a618aca7ca627d441c9992dfd0686806fd1a,
+  wideRow 11 mesh3 0x2a86a642315cccfc328d5a6034387610083f02c88d0d18f477a562fa9800fe343856c00000019f1818f6a591913ce999337c70e4efd0565c65663c,
+  wideRow 11 mesh3 0x1fb4a0fa24e46ff8264eaab827132f2002c0029f373ad1e089441b48a386fe27130fd00000008207b9b98161feff95eb24bc54a6a7d04031641b69,
+  wideRow 11 mesh3 0x1ce5f774216e5f24218c78f0206c0a1001ecb3404f7d0289bac3aec8aae6fe206beaa00000005898506804dabee57af11f883ff67fd03aeda3aee8]) Dp Kq
+
+private theorem K4a1:SquareWide 32 11 income 0 16 0 2 5600128 6566784:=
+ sound (xs:=[wideRow 11 mesh3 0x16a838e01a3d19ec1a7f2548192ed6a000be7e4910d65da4c6c2e233b246fe192eb740000000216843ca427b2317748817ac314b67d02e23e2e253,
+  wideRow 11 mesh3 0x19b3e8e61dd5f5041e8ba9901cb348b0014093bf76b5eb19b7c342f0b9a6fe1cb329400000003720f21801f48a91314319b83897f7d03430834312,
+  wideRow 11 mesh3 0x29c94d2630a9c2cc32bea6e02f40e49008d8d896c1a534c437454812c106fe2f40c5300000017f55e15c9b17a3d0a0c228145eb2ffd05481a54833,
+  wideRow 11 mesh3 0x214ad98626e90aac2960a168262bab000398e28cc689f83a3e64307ac866fe262b8ba000000099a6ce289008b61a12cc1ea04ddc3fd04307a4309a]) Dp Kq
+
+private theorem K4a2:SquareWide 32 11 income 0 16 0 2 6566784 7272443:=
+ sound (xs:=[wideRow 11 mesh3 0x1d28db7421ce82e8225a84d81e966cb0023d77c34ac128758823b4adcd1f501e964d400000005b42232633a3d45fcd7b1a7838adafd03b4c03b4cd,
+  wideRow 11 mesh3 0x43baae524ea425b4509d2018475cfef041ca4e2ffcd07a7ff1c89778d1d7a2475cdf9000000a5a41e17a62e4b6afd9993c04850dffd08978c89798,
+  wideRow 11 mesh3 0x1d8252482251e1b4238374e81f4140400263828c90d8e1c0d0e3bc54d68ff41f4120e00000005f455c2cd42471ecb70f19843aaf67d03bc5c3bc74,
+  wideRow 11 mesh3 0x2edeeace36bbd69439ed183832b328300f3e11244235f0eafe45e753ddeff432b308d00000025ae07e1ee2c4427eac45270061a4c7d05e7625e773]) Dp Kq
+
+private theorem K4a3:SquareWide 32 11 income 0 16 0 2 7272443 7667116:=
+ sound (xs:=[wideRow 11 mesh3 0x1ef3bf962448d0782731877821b1bdb002f0ba61fbca511319c3e134e9fb5621b19e5000000071f130250070e650ee191850419997d03e1483e154]) Dp Kq
+
+theorem table:WideTable 32 11 bound:=
+ WideTable.direct (χ:=income) Dp Dp Dp Dp (((K4a0.join K4a1).join K4a2).join K4a3)
+end Wide.B32U11
+end
+section
+namespace Wide.B19U13
+private theorem K5a0:SquareWide 19 13 income 0 16 0 2 2508988 3562983:=
+ sound (xs:=[wideRow 13 mesh12 0xaa3dac712e36b4621301210399beaf0629078b0a5b5d4c110b68301b53faf82a78af3042c999c071246100de38938198f0360006057955e8cb5c54fa2a0b45e92d6198ee410000000115ee69e35afbb9fda7f1a0041d2afd024ad82f721,
+  wideRow 13 mesh3 0x1f720f0824608cd42482d8b824acbbb001c96df7daef7fe21b03d9e2634b2824ac9c5000000055e8eee83c1a727dea6b250c5c4097d036430453f7,
+  wideRow 13 mesh6 0x3bddb9405d534ce08a7c7050bf543da0ed9d76c15e1d5402284bdd00170b75f3f34d14f45a3a07b68037a22849e80000000427565418fce02094e55229c56960fd033a9840b01,
+  wideRow 13 mesh6 0x42bf2fc0680c18c09a628670d543d54108c31fc183453802616074002345c645d7cd3e68ae403e16cbbcc2615e7f000000065295398dee8b5d2931625e45f296fd0399ba4716b]) Dp Kq
+
+private theorem K5a1:SquareWide 19 13 income 0 16 0 2 3562983 4181643:=
+ sound (xs:=[wideRow 13 mesh6 0x7b84d2fcc083d1c91d938db18a4abfc1e8ea0cc2c4c1ac045720f2019604e30e710709ea187587e71741e4571efc00000048af3bcf65bb719df3c3144c4ac6f5fd06aa9881073,
+  wideRow 13 mesh6 0x2dbaee24474f403869ddba8092641c80b6278341073fe9019d5c1400077bef46858a5de52e2b111762c7019d5a1e0000000157396a2a6f62eba9e6118ec40fc67d0276d02ef13,
+  wideRow 13 mesh6 0xa2264ba8fc910b69764562f203be5da27c959cc3876a668579abf10493857cf4cf842872549722d7ae4c2579a9fc000000d01611f163212d5a2130c56d0d43dafd08c4e4a371c,
+  wideRow 13 mesh3 0x31fb3000399b64903882bb50350f82300a5489e395d6a9b85d85c28a7f9d14350f62d0000001e82909a30aacec090ca1356c7f7b8fd056a3062711]) Dp Kq
+
+private theorem K5a2:SquareWide 19 13 income 0 16 0 2 4181643 4887302:=
+ sound (xs:=[wideRow 13 mesh3 0x319ad01a391471603769f7b832fd7c1009d6f776184b02dc2825a44e84556632fd5cb0000001cf189ae44d84c5fa7a2533ec77a19fd0562845fab6,
+  wideRow 13 mesh3 0x2cff76e633aece203192aab02c838560066e497dae81ccf4a2a502d9890db82c8366000000012fc8a61c071f72d98f592df465b837d04e55a54367,
+  wideRow 13 mesh3 0x3b3c3d0c43e605484042cbb0381720b0127f914876613b016ee66f1b8dc60a381701400000036fe993a9e0af41169e5f3adc7c5987d0676046b1de,
+  wideRow 13 mesh3 0x3b4f41d6441834404124d2d838b92f3011bc6417240669e50bc64b3c95260a38b90fd00000035484a7dc8d19975a6ee1393c80faf7d0674c267539]) Dp Kq
+
+private theorem K5a3:SquareWide 19 13 income 0 16 0 2 4887302 5705761:=
+ sound (xs:=[wideRow 13 mesh3 0x731ee46283f1d00c7cc97f886ab213b1052b29e693d4717871cc58d29c860a6ab1f45000002f4afec8bc2cfb46067a756de8eadb17d0c8edac8eeb,
+  wideRow 13 mesh3 0x323a1c48397c5c4435d8abe02cc0353009c9a8eec1fe1ee7d8a568b4a3bbc82cc015c0000001b6b4df7dce17c136d3fd2e5c5ea2afd057d1457d1e,
+  wideRow 13 mesh6 0x6a51b58ca55e84d8f47a62414f636001999d14821b0f5b0326637200c7a63d28dbd40432545c5aaae2040326617b000000210ec192534d150f942ba306c71d637d05c6c65c6d4]) Dp Kq
+
+theorem table:WideTable 19 13 bound:=
+ WideTable.direct (χ:=income) Dp Dp Dp Dp (((K5a0.join K5a1).join K5a2).join K5a3)
+end Wide.B19U13
+end
+section
+namespace Wide.B21U13
+private theorem K6a0:SquareWide 21 13 income 0 16 0 2 2773092 3614687:=
+ sound (xs:=[wideRow 13 mesh3 0x266c26fc2c92333c2d7b88982e94b27003f8bc21aba68d5885c4b8ea6026c62e949320000000c6932c15cd9f9fe069592de06ea877d04213e554d3,
+  wideRow 13 mesh6 0x5222c67c802f67d0be9136e108350b014ad15201ef87ab831618eb00522346915d217c04305039d64df1831616f60000000f51346d3888c86cbdbfa3030750ef7d0469f859e1f,
+  wideRow 13 mesh6 0x617a46bc981de538e21dd461396ab1018833c842470372039f250000a0b7c488ab6878e6925e61669976a39f230b0000001de1be1bfe0705608fbbd382888c12fd053d5c68eb2,
+  wideRow 13 mesh6 0x3966a5bc5993f0888528a0f0b8940ac0e6ff7a81551f8f021d742600133d5e4cebcffe5cec375006e4fbc21d7231000000038cd7f6b18bb63d0e625207c4f989fd0315d23d112]) Dp Kq
+
+private theorem K6a1:SquareWide 21 13 income 0 16 0 2 3614687 4233347:=
+ sound (xs:=[wideRow 13 mesh6 0x2ff293d04acfe5406f2daa009a073a00c0843b4119d48e81bdc71700093bbe39ef70fc4a702dc2e73080e1bdc52200000001b2e1fe6499d8065097f1aa0410987d02941c3223c,
+  wideRow 13 mesh6 0x72c1b0dcb2fc66d109d250116fd57521ca7899029800840414bcf7012a38fb28e38bf5c78c6c54677c060414bb0200000036b74bb12cbf3fb3058e63e84965817d062dda75c71,
+  wideRow 13 mesh6 0x85df975cd0baf5d135d1b281ac40a862146ed702fab54e84a9ad8f021dbe39566a45873d267cc997c78b24a9ab9a000000634e83c2143ab42138ac54774a991b7d073770869e5,
+  wideRow 13 mesh3 0x34c1f78a3cfc1bfc3cea9ae8397c40600cd5f737c5edce61a5661263813104397c211000000271a77b4c50fd9609fbfc372880b23fd05b1f268045]) Dp Kq
+
+private theorem K6a2:SquareWide 21 13 income 0 16 0 2 4233347 4939006:=
+ sound (xs:=[wideRow 13 mesh3 0x3d8f0b0a470ef5f0465d9728412c5be017256f95aefad7ddb2e6f6c485e956412c3c900000046a2ceff57a2167f54b223ee48f1aefd06a81a76542,
+  wideRow 13 mesh3 0x573e7f1e6481ad70624a50d859edd7c05b47b27fdd271a4474a9c1f68aa1a859edb86000001162bb108f4bbb2743664358f0c1d457d09751aa3ba6,
+  wideRow 13 mesh3 0x3c5c8b704565cc3c42ff49483bc61a2014398001b9cb10f558669cab8f59fa3bc5fad0000003dda5ce9fc4a7f84becd43bfc7d0f1fd068f3c6dfdf,
+  wideRow 13 mesh3 0x2669cff22c3594282af63c0825f3dd60031b0ec68a2c0123d084130196b9fa25f3be100000009afd7cd76b97a4018f4d24ec50a287d042b4842bba]) Dp Kq
+
+private theorem K6a3:SquareWide 21 13 income 0 16 0 2 4939006 5918957:=
+ sound (xs:=[wideRow 13 mesh3 0x2728d5dc2d01f1902b5b86282555f18003784405da6993f263842bec9e19fa2555d220000000a75b0e0cb86ba89268e124644c849fd0441ce441e5,
+  wideRow 13 mesh3 0x37d988d24013f6f43d05812033a354a00ee36322292342ba7566031da579fa33a33540000002b517bd3de53b5c0f142333606681c7d0615a8615cf,
+  wideRow 13 mesh3 0x94d9c9a4aa8e723ca0fef9e8862d566308bdbda7b4adac8e33502de0acd9fa862d36f0000088af2912bf9cb3d9eb9c1b87850377e7d103e3703e6c,
+  wideRow 13 mesh3 0x2ac4365630fc6d082e219f7025b6d7f005728177b2e11cc1ed04a9bdb4a1d825b6b880000000ee4c6fb436bf2118785f25ac475d0fd04ab324ab35]) Dp Kq
+
+private theorem K6a4:SquareWide 21 13 income 0 16 0 2 5918957 6062371:=
+ sound (xs:=[wideRow 13 mesh3 0x3d0b19144595dc783f5f2e003133bd9017821cbe947bb51e4806b420b9024431339e20000003df9219572f96e6eaa508351054cdb7d06b42a6b437]) Dp Kq
+
+theorem table:WideTable 21 13 bound:=
+ WideTable.direct (χ:=income) Dp Dp Dp Dp ((((K6a0.join K6a1).join K6a2).join K6a3).join K6a4)
+end Wide.B21U13
+end
+end Aster71.Swell
+set_option maxRecDepth 42000
+set_option maxHeartbeats 9500000
+namespace Aster71.Swell
+open Bevel Step14
+namespace Wide.B20U14
+private theorem K7a0:SquareWide 20 14 income 0 16 0 2 2641040 3695035:=
+ sound (xs:=[wideRow 14 mesh12 0x118d68631f2d1fbe36d0cff45f3c7080a320c7b112b08dc1c5126142d8d6bf0472c34906c116620b51080c162979a828adc03002304ac6f1a930709e4401ba629a7e28ada0e00000006d9ef526f2a4348bd31f2508566897d037f5048bde,
+  wideRow 14 mesh6 0x5b33a4b08e60af30d3c5ff0125dfe16170abb5c20c6943833872470062f57efc5525ff7a74528156752d0338705300000013708e2db3d4f2234444e2e586b6b97d048bdc5d469,
+  wideRow 14 mesh6 0x59f59b908c735018d0ef85c122030ec16c08e042030e490328b5cf005d803f1874d1459d3c512046c0b22328b3da0000001236c85b6d641b32965f12cfc694707d047bae5b204,
+  wideRow 14 mesh6 0x670b6fa0a0dd08c0ef42f6614bff4801a0683cc24960fc0393a9d2009e7e981d2f8aa7c6945c0d570c374393a7dd0000001ed0b73c8a3ab93f9c79332a476bfa7d05230e66a31]) Dp Kq
+
+private theorem K7a1:SquareWide 20 14 income 0 16 0 2 3695035 4313695:=
+ sound (xs:=[wideRow 14 mesh12 0x260924cd438ca5ee76bfca28ce44e5996136a222528964c3d411338627343089997d760e894446178238902dc9b8b853a515602e8a53ddff8e1dd4eaa86daf757bc653a4f610000008ec62096e7705069a6c72497cacfd27d0795f895526,
+  wideRow 14 mesh12 0x2c91452b4f22ad968b1603bcf1868d599d6eaf02b78abda479bcf2c72f78ad0b30c4b310e4d0d41b4c64843517fb2860e02680568de7b938621aa9c929d0117a341860e007300000108a42252135f70f4b6d735618c77907d08e670ac023,
+  wideRow 14 mesh6 0x4f2dbba07b82c838b77886d0fdf892213cc60801b622a502a3bc91003501a1f624475ce11a44fc07eec6a2a3ba9c0000000a363a7b201e3bef4dc37258c560bbfd03f5064b04c,
+  wideRow 14 mesh6 0x558d317085674fd0c60c0a5111d7170154a88601d370e082cb7eeb00471ce5d4f66d73cd6649bd083a4bc2cb7cf60000000daa4a601c139a6a559ef27d459fcefd0447da4f9b8]) Dp Kq
+
+private theorem K7a2:SquareWide 20 14 income 0 16 0 2 4313695 4932355:=
+ sound (xs:=[wideRow 14 mesh3 0x22353b8a278cdc68278bd87022f484e001c9c171d10e78bcc503a4cb885d0e22f465900000005b71a9fdce01312de7c31f40454e7fd036d923e7cb,
+  wideRow 14 mesh3 0x4aa0d21e5628370455612de04a203a1027691fc0e77ce4182387d14d8d15604a201ac0000007e22e24ce96bc7971e84b42c0905b47d077df484ff9,
+  wideRow 14 mesh3 0x29f97e0830618bf42f76dfc82865339003d655a0ae8480fe2ea4527e91cdb228651440000000c4b1fc24e996b26f855c24b84d036fd0438e448f53,
+  wideRow 14 mesh3 0x5f9783366df662586a846da05879e150638d00a2a591a8e1f269a1e39686045879c200000014054a2aac4457b2975cbd5198a4383fd09a3a6a13a2]) Dp Kq
+
+private theorem K7a3:SquareWide 20 14 income 0 16 0 2 4932355 5916562:=
+ sound (xs:=[wideRow 14 mesh6 0xd16e153145ea9a39e23d62f296a0ad832c4eccc426ca8a06092be1086c5797708f8ea4d92aa3cd79de60460929eb000001a8b8ccf8a5cfd43b5b6cb56acb5f6e7d0a8c4ca8e3f,
+  wideRow 14 mesh3 0x2da72b02347623903279297828cd0de0050aace86c2ada595ba481f3a5460428ccee80000000fefd5d068ec5c577299025684a6ce7d049c0449c05,
+  wideRow 14 mesh3 0x462c7fb4508628804cbfafe83d1e1fb01d1a5d4c516f8c953446ff30aca6043d1e00500000059097967d11e319796e1738f06c8ae7d0719047192c,
+  wideRow 14 mesh3 0x35ae70a03d954c503a9764782dd69ad00a40050ec9d32d16be855f03b48f222dd67b70000001e78e8410388b132795222a344fd68fd056e6a56e70]) Dp Kq
+
+private theorem K7a4:SquareWide 20 14 income 0 16 0 2 5916562 6062371:=
+ sound (xs:=[wideRow 14 mesh3 0x4d13d53c57fd39fc50f25e803c70a8e02d50afd4f38eca026247c71bb902443c7089700000081dd99d551dd48174075a3c1060558fd07d8967d8ba]) Dp Kq
+
+theorem table:WideTable 20 14 bound:=
+ WideTable.direct (χ:=income) Dp Dp Dp Dp ((((K7a0.join K7a1).join K7a2).join K7a3).join K7a4)
+end Wide.B20U14
+end Aster71.Swell
