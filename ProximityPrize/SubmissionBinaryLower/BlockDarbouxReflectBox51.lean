@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFlatten6407
 import Mathlib.Algebra.Polynomial.Reverse
-set_option Elab.async false
+set_option Elab.async true
 set_option linter.all false
 section
 namespace ProximityPrize.SubmissionBinaryLower.ucD

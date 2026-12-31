@@ -40,9 +40,9 @@ private theorem uAvD {F:Type*} [Field F] [CharP F 2] (p:F[X]) (pn:p≠0):
  exact Int.ofNat_le.mpr (Polynomial.natDegree_le_of_dvd dv pn)
 private theorem uCED (D:ubN)
   (aCap:((D.gj 2).natDegree:ℤ)≤(D.W_F:ℤ)-5242874)
-  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<335856001+1053*(D.n3:ℤ))
-  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤319566000+1197*(D.n3:ℤ))
-  (pr:294888234316≤1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)
+  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<336766001+1053*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤320179000+1197*(D.n3:ℤ))
+  (pr:295443361945≤1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)
     -1153087*(D.n3:ℤ)-81240*((uby.denominator (D.gj 2)).natDegree:ℤ)):
   ujH D:=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
@@ -51,22 +51,22 @@ private theorem uCED (D:ubN)
  have za:z≤((D.gj 2).natDegree:ℤ):=uAvD _ D.ucc
  change ((D.gj 2).natDegree:ℤ)≤t at aCap
  unfold ujH
- by_cases heavy73:298584*1000000≤1000000*t+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
+ by_cases heavy73:299181*1000000≤1000000*t+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
    1147673*(D.n3:ℤ)-72576*z+22780*(ucu.nativeExceptional D:ℤ)
  ·iterate 9 right
   exact Or.inl (Or.inl heavy73)
  push Not at heavy73
- by_cases pr7:297055*1000000≤1000000*t+2460846*(D.n0:ℤ)+1230349*(D.n1:ℤ)-1146553*(D.n3:ℤ)-75293*z+144*(ucu.nativeExceptional D:ℤ)
+ by_cases pr7:297636*1000000≤1000000*t+2460846*(D.n0:ℤ)+1230349*(D.n1:ℤ)-1146553*(D.n3:ℤ)-75293*z+144*(ucu.nativeExceptional D:ℤ)
  ·iterate 7 right
   exact .inl pr7
  push Not at pr7
- by_cases pr10:296314*1000000≤1000000*t+2434298*(D.n0:ℤ)+1217079*(D.n1:ℤ)-1122903*(D.n3:ℤ)-74742*z+31034*(ucu.nativeExceptional D:ℤ)
+ by_cases pr10:296892*1000000≤1000000*t+2434298*(D.n0:ℤ)+1217079*(D.n1:ℤ)-1122903*(D.n3:ℤ)-74742*z+31034*(ucu.nativeExceptional D:ℤ)
  ·iterate 9 right
   left
   iterate 1 right
   exact .inl pr10
  push Not at pr10
- by_cases pr16:296526*1000000≤1000000*t+2446384*(D.n0:ℤ)+1223102*(D.n1:ℤ)-1143624*(D.n3:ℤ)-74742*z+147*(ucu.nativeExceptional D:ℤ)
+ by_cases pr16:297101*1000000≤1000000*t+2446384*(D.n0:ℤ)+1223102*(D.n1:ℤ)-1143624*(D.n3:ℤ)-74742*z+147*(ucu.nativeExceptional D:ℤ)
  ·iterate 9 right
   left
   iterate 7 right
@@ -76,18 +76,18 @@ private theorem uCED (D:ubN)
  left
  refine ⟨?_,pr⟩
  intro actual73
- change 1000*t+1360*l<335856001+1053*(D.n3:ℤ) at gateI
+ change 1000*t+1360*l<336766001+1053*(D.n3:ℤ) at gateI
  have lval:l=(D.n0:ℤ)+D.n1:=by simp[l]
  have n0:0≤(D.n0:ℤ):=by positivity
  have n1:0≤(D.n1:ℤ):=by positivity
  have n3:0≤(D.n3:ℤ):=by positivity
- change 0≤1788184254-t-3288*z-2770*(D.n0:ℤ)-2770*(D.n1:ℤ)-66*(D.n3:ℤ)-2770*(ucu.nativeExceptional D:ℤ)
+ change 0≤1787079676-t-3288*z-2770*(D.n0:ℤ)-2770*(D.n1:ℤ)-66*(D.n3:ℤ)-2770*(ucu.nativeExceptional D:ℤ)
  linarith only[pr7,pr10,pr16,pr,n0,n3]
 set_option maxHeartbeats 3200000 in
 private theorem zArithmetic79 (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
   (same:4*ρ=2097152+4*T) (loss:(1048576+φ)-e= -u)
   (bc:b≤2*t-2) (ep:0≤ex)
-  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<287526*1000000)
+  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<288012*1000000)
   (p:l=n0+n1) (n0p:0≤ n0) (n1p:0≤ n1) (vp:0≤ v) (zp:0≤ z)
   (za:z≤a) (aCap:a≤ t) (ecap:0≤ε) (kcap:k+ε+5≤2*t)
   (phiCap:2*φ+ε+3≤2*t) (Rlo:524288+4*v≤ρ+k+3*l)
@@ -95,60 +95,265 @@ private theorem zArithmetic79 (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
   (h:2*a+4*ρ≤e) (h1:e≤2*φ+2*ε-2)
   (cg77:φ+2*ρ+(k+u)-2*(k+T)≤2*(a+(k+T))+5*(k+u)+28*l-4*n1-20*v)
   (q:0≤a-z+8*(k+T)-4*ρ+20*l-16*v+2*(a+ρ-φ))
-  (zz79:uxW.Data.ZPrice79 a φ (k+T) (k+u) ρ l v t) :
- 0 < -12447338321846329919332+42739698067056100*t+101565868415174038*n0+50778561907684082*n1-48334597151232780*v+73138656432*ex-3732617117364672*z ∧
- 0 < -12448065168844764109092+42739695966637732*t+101566343648287062*n0+50779039636696050*n1-48332486485022796*v+553363134000*ex-3732824068167744*z ∧
- 0 < -12448703134798019139588+42739489015834660*t+101566823527159638*n0+50779519515568626*n1-48332414209688012*v+1033242006576*ex-3732409983121664*z ∧
- 0 < -24894676624578043391414+85479396068474126*t+203131736674367934*n0+101557123737384864*n1-96669194228235428*v+146277312864*ex-7465234228996846*z ∧
- 0 < -24896130318574911770934+85479391867637390*t+203132687140593982*n0+101558079195408800*n1-96664972895815460*v+1106726268000*ex-7465648130602990*z ∧
- 0 < -24897406250481421831926+85478977966031246*t+203133646898339134*n0+101559038953153952*n1-96664828345145892*v+2066484013152*ex-7464819960510830*z:=by
- have bridge:0 < -291269348827+1000000*t+2376382*n0+1188088*n1-1130907*v+1*ex-87339*z:=by
+  (zz79:uxW.Data.ZPrice79 a φ k (k+T) (k+u) ρ l v t) :
+ 0 < -12196578179022757109422+41803429818798478*t+99340951603731412*n0+49666200084204182*n1-47275770902681184*v+73138656432*ex-3650848175445378*z ∧
+ 0 < -12197330000806971592228+41803427652742036*t+99341441687879218*n0+49666692742247774*n1-47273594278152138*v+568370148924*ex-3651061593461046*z ∧
+ 0 < -12197987705747916199795+41803214234726368*t+99341936562966562*n0+49667187617335118*n1-47273519744213142*v+1063245236268*ex-3650634568257276*z ∧
+ 0 < -24393156338896522974962+83606859571958882*t+198681903051482682*n0+99332400090425064*n1-94551541731132236*v+146277312864*ex-7301696345158258*z ∧
+ 0 < -24394659982464951940574+83606855239845998*t+198682883219778294*n0+99333385406512248*n1-94547188482074144*v+1136740297848*ex-7302123181189594*z ∧
+ 0 < -24395975392346841155708+83606428403814662*t+198683872969952982*n0+99334375156686936*n1-94547039414196152*v+2126490472536*ex-7301269130782054*z:=by
+ have bridge:0 < -291795449921+1000000*t+2376382*n0+1188089*n1-1130907*v+1*ex-87339*z:=by
   unfold uxW.Data.ZPrice79 at zz79
-  rcases zz79 with new79|new79|new79|new79 <;>
-    linarith only[same,loss,ep,p,n0p,zp,aCap,kcap,phiCap,Rlo,h,h1,cg77,q,comb,y,new79]
+  linarith only[Rlo,aCap,cg77,comb,ep,h,h1,kcap,loss,n0p,p,phiCap,same,za,zz79]
  refine ⟨?_,?_,?_,?_,?_,?_⟩ <;> linarith only [bridge,n0p,n1p,zp,vp,ep]
 
 set_option maxHeartbeats 3200000 in
-private theorem hbArithmetic79 (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
+private theorem hbArithmeticGL (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
   (same:4*ρ=2097152+4*T) (loss:(1048576+φ)-e= -u)
   (bc:b≤2*t-2) (ep:0≤ex)
-  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<287526*1000000)
-  (x5:1000000*t+2284487*n0+1142110*n1-1125920*v-108072*z+117*ex<285458*1000000)
-  (x16:1000000*t+2446384*n0+1223102*n1-1143624*v-74742*z+147*ex<296526*1000000)
-  (x19:1000000*t+2336795*n0+1168273*n1-1114047*v-90374*z+119*ex<289773*1000000)
+  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<288012*1000000)
+  (x5:1000000*t+2284487*n0+1142110*n1-1125920*v-108072*z+117*ex<285921*1000000)
+  (x16:1000000*t+2446384*n0+1223102*n1-1143624*v-74742*z+147*ex<297101*1000000)
+  (x19:1000000*t+2336795*n0+1168273*n1-1114047*v-90374*z+119*ex<290282*1000000)
   (p:l=n0+n1) (n0p:0≤ n0) (n1p:0≤ n1) (vp:0≤ v) (zp:0≤ z)
   (za:z≤a) (aCap:a≤ t) (ecap:0≤ε) (kcap:k+ε+5≤2*t)
   (phiCap:2*φ+ε+3≤2*t) (Rlo:524288+4*v≤ρ+k+3*l)
   (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
   (h:2*a+4*ρ≤e) (h1:e≤2*φ+2*ε-2)
-  (bill:uxW.Data.HBPrice79 a φ k (k+T) (k+u) ρ l n1 v z T t ε) :
- 0 < -12447338321846329919332+42739698067056100*t+101565868415174038*n0+50778561907684082*n1-48334597151232780*v+73138656432*ex-3732617117364672*z ∧
- 0 < -12448065168844764109092+42739695966637732*t+101566343648287062*n0+50779039636696050*n1-48332486485022796*v+553363134000*ex-3732824068167744*z ∧
- 0 < -12448703134798019139588+42739489015834660*t+101566823527159638*n0+50779519515568626*n1-48332414209688012*v+1033242006576*ex-3732409983121664*z ∧
- 0 < -24894676624578043391414+85479396068474126*t+203131736674367934*n0+101557123737384864*n1-96669194228235428*v+146277312864*ex-7465234228996846*z ∧
- 0 < -24896130318574911770934+85479391867637390*t+203132687140593982*n0+101558079195408800*n1-96664972895815460*v+1106726268000*ex-7465648130602990*z ∧
- 0 < -24897406250481421831926+85478977966031246*t+203133646898339134*n0+101559038953153952*n1-96664828345145892*v+2066484013152*ex-7464819960510830*z:=by
- have bridge:0 < -291269348827+1000000*t+2376382*n0+1188088*n1-1130907*v+1*ex-87339*z:=by
-  unfold uxW.Data.HBPrice79 at bill
-  rcases bill with bill|bill|bill
-  ·exfalso;linarith only[same,loss,ep,y,x5,x16,p,n0p,vp,aCap,kcap,phiCap,comb,h,h1,bill]
-  ·exfalso;linarith only[same,loss,ep,y,p,n0p,n1p,vp,za,aCap,kcap,phiCap,comb,h,h1,bill]
-  ·linarith only[same,ep,y,x19,p,n0p,aCap,kcap,phiCap,Rlo,comb,h,h1,bill]
+  (bill:0≤4*(-a-φ+5*(k+T)-3*ρ+24*l-4*n1-11*v+z)+(t+4*ε-a-2097156-4*T)+8*(a+2*(k+T)-ρ))
+  (gl:uxW.Data.GL80 a φ k (k+T) (k+u) ρ l n1 v z T t ε)
+  (nb:¬ut2.uARE80b t n0 n1 v ex z) (nc:¬ut2.uARE80c t n0 n1 v ex z) :
+ 0 < -12196578179022757109422+41803429818798478*t+99340951603731412*n0+49666200084204182*n1-47275770902681184*v+73138656432*ex-3650848175445378*z ∧
+ 0 < -12197330000806971592228+41803427652742036*t+99341441687879218*n0+49666692742247774*n1-47273594278152138*v+568370148924*ex-3651061593461046*z ∧
+ 0 < -12197987705747916199795+41803214234726368*t+99341936562966562*n0+49667187617335118*n1-47273519744213142*v+1063245236268*ex-3650634568257276*z ∧
+ 0 < -24393156338896522974962+83606859571958882*t+198681903051482682*n0+99332400090425064*n1-94551541731132236*v+146277312864*ex-7301696345158258*z ∧
+ 0 < -24394659982464951940574+83606855239845998*t+198682883219778294*n0+99333385406512248*n1-94547188482074144*v+1136740297848*ex-7302123181189594*z ∧
+ 0 < -24395975392346841155708+83606428403814662*t+198683872969952982*n0+99334375156686936*n1-94547039414196152*v+2126490472536*ex-7301269130782054*z:=by
+ have bridge:0 < -291795449921+1000000*t+2376382*n0+1188089*n1-1130907*v+1*ex-87339*z:=by
+  unfold ut2.uARE80b at nb
+  unfold ut2.uARE80c at nc
+  unfold uxW.Data.GL80 at gl
+  rcases gl with gl|gl|gl|gl|gl
+  ·linarith only[Rlo,aCap,comb,h,h1,nb,nc,kcap,loss,n0p,p,phiCap,same,vp,gl]
+  ·linarith only[Rlo,aCap,comb,ep,h,h1,kcap,loss,n0p,p,phiCap,same,vp,x5,y,gl]
+  ·linarith only[Rlo,aCap,comb,h,h1,nb,nc,kcap,loss,n0p,p,phiCap,same,vp,gl]
+  ·linarith only[aCap,bill,comb,h,h1,nb,nc,kcap,loss,n0p,p,phiCap,same,vp,gl]
+  ·linarith only[aCap,bill,comb,h,h1,nc,kcap,loss,n0p,n1p,p,phiCap,same,zp,gl]
  refine ⟨?_,?_,?_,?_,?_,?_⟩ <;> linarith only[bridge,n0p,n1p,zp,vp,ep]
+set_option maxHeartbeats 9200000 in
+private theorem hbArithmeticQ (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
+  (same:4*ρ=2097152+4*T) (loss:(1048576+φ)-e= -u)
+  (bc:b≤2*t-2) (ep:0≤ex)
+  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<288012*1000000)
+  (x5:1000000*t+2284487*n0+1142110*n1-1125920*v-108072*z+117*ex<285921*1000000)
+  (x16:1000000*t+2446384*n0+1223102*n1-1143624*v-74742*z+147*ex<297101*1000000)
+  (x19:1000000*t+2336795*n0+1168273*n1-1114047*v-90374*z+119*ex<290282*1000000)
+  (p:l=n0+n1) (n0p:0≤ n0) (n1p:0≤ n1) (vp:0≤ v) (zp:0≤ z)
+  (za:z≤a) (aCap:a≤ t) (ecap:0≤ε) (kcap:k+ε+5≤2*t)
+  (phiCap:2*φ+ε+3≤2*t) (Rlo:524288+4*v≤ρ+k+3*l)
+  (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
+  (h:2*a+4*ρ≤e) (h1:e≤2*φ+2*ε-2)
+  (nb:¬ut2.uARE80b t n0 n1 v ex z) (nc:¬ut2.uARE80c t n0 n1 v ex z)
+  (nm:¬ut2.uARE80m t n0 n1 v ex z)
+  (nq:¬ut2.uARE80q t n0 n1 v ex z)
+  (bill:0≤4*(-a-φ+5*(k+T)-3*ρ+24*l-4*n1-11*v+z)+(t+4*ε-a-2097156-4*T)+8*(a+2*(k+T)-ρ))
+  (row:uxW.Data.QPrice80 a φ k (k+T) (k+u) ρ l n1 v z T t ε) : 0 < -291795449921+1000000*t+2376382*n0+1188089*n1-1130907*v+1*ex-87339*z:=by
+ by_contra bridge
+ unfold ut2.uARE80b at nb
+ unfold ut2.uARE80c at nc
+ unfold ut2.uARE80m at nm
+ have zz:z≤432678:=by linarith only[bridge,same,loss,ep,y,p,n0p,n1p,vp,za,aCap,kcap,phiCap,Rlo,comb,h,h1,bill,x16,x19]
+ have nq0:=le_of_not_gt (fun x=>nq ⟨zz,x⟩)
+ unfold uxW.Data.QPrice80 at row
+ rcases row with row|row|row|(row|row)|row|row|row|row|row
+ ·linarith only[row,same,loss,ep,y,p,n0p,zp,aCap,kcap,phiCap,Rlo,h,h1,x16,bill]
+ ·linarith only[row,nq0,kcap,loss,h1,h,comb,nb,phiCap,Rlo,aCap,same,vp,p,n0p]
+ ·linarith only[row,comb,h,h1,kcap,vp,aCap,x19,ep,y,Rlo,loss,same,phiCap,p,n0p]
+ ·linarith only[bridge,loss,ep,x16,p,n0p,n1p,vp,zp,aCap,ecap,kcap,Rlo,comb,row]
+ ·linarith only[bridge,h,x19,kcap,aCap,ep,h1,Rlo,n0p,zp,comb,p,phiCap,x16,same,loss,row]
+ ·linarith only[row,loss,same,p,n0p,vp,aCap,kcap,phiCap,Rlo,comb,h,h1,nb,nq0]
+ ·linarith only[row,loss,p,h1,h,comb,phiCap,kcap,Rlo,aCap,za,same,nm,zp,n0p]
+ ·linarith only[row,phiCap,h,h1,kcap,comb,p,nq0,same,aCap,vp,Rlo,n0p,nb,loss]
+ ·linarith only[row,same,loss,p,n0p,vp,aCap,kcap,phiCap,Rlo,comb,h,h1,nb,nq0]
+ linarith only[bridge,row,h1,h,comb,Rlo,phiCap,kcap,aCap,vp,p,n0p,nb,same,nm]
+set_option maxHeartbeats 9200000 in
+private theorem hbArithmetic79 (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
+  (same:4*ρ=2097152+4*T) (loss:(1048576+φ)-e= -u)
+  (bc:b≤2*t-2) (ep:0≤ex)
+  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<288012*1000000)
+  (x5:1000000*t+2284487*n0+1142110*n1-1125920*v-108072*z+117*ex<285921*1000000)
+  (x16:1000000*t+2446384*n0+1223102*n1-1143624*v-74742*z+147*ex<297101*1000000)
+  (x19:1000000*t+2336795*n0+1168273*n1-1114047*v-90374*z+119*ex<290282*1000000)
+  (p:l=n0+n1) (n0p:0≤ n0) (n1p:0≤ n1) (vp:0≤ v) (zp:0≤ z)
+  (za:z≤a) (aCap:a≤ t) (ecap:0≤ε) (kcap:k+ε+5≤2*t)
+  (phiCap:2*φ+ε+3≤2*t) (Rlo:524288+4*v≤ρ+k+3*l)
+  (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
+  (h:2*a+4*ρ≤e) (h1:e≤2*φ+2*ε-2)
+  (x8:1000000*t+2276421*n0+1138094*n1-1113172*v-105408*z+125*ex<285994*1000000)
+  (x11:1000000*t+2137647*n0+1068663*n1-1070781*v-129025*z+104*ex<280195*1000000)
+  (more:2097152+2*φ+8*v+n1≤2*e+2*k+8*l+a)
+  (neg:1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z<295443361945)
+  (fg:2*φ+4*(k+u)≤2*a+6*(k+T))
+  (q2:0≤8*(6*(k+T)+(k+u)-3*ρ-2*n1+25*l-17*v)+4*(4*(k+T)+t+φ-4*ρ)+3*(t+4*ε-a-2097156-4*T))
+  (nb:¬ut2.uARE80b t n0 n1 v ex z) (nc:¬ut2.uARE80c t n0 n1 v ex z)
+  (nm:¬ut2.uARE80m t n0 n1 v ex z)
+  (nq:¬ut2.uARE80q t n0 n1 v ex z)
+  (hb:uxW.Data.HBPrice79 a φ k (k+T) (k+u) ρ l n1 v z T t ε) :
+ 0 < -12196578179022757109422+41803429818798478*t+99340951603731412*n0+49666200084204182*n1-47275770902681184*v+73138656432*ex-3650848175445378*z ∧
+ 0 < -12197330000806971592228+41803427652742036*t+99341441687879218*n0+49666692742247774*n1-47273594278152138*v+568370148924*ex-3651061593461046*z ∧
+ 0 < -12197987705747916199795+41803214234726368*t+99341936562966562*n0+49667187617335118*n1-47273519744213142*v+1063245236268*ex-3650634568257276*z ∧
+ 0 < -24393156338896522974962+83606859571958882*t+198681903051482682*n0+99332400090425064*n1-94551541731132236*v+146277312864*ex-7301696345158258*z ∧
+ 0 < -24394659982464951940574+83606855239845998*t+198682883219778294*n0+99333385406512248*n1-94547188482074144*v+1136740297848*ex-7302123181189594*z ∧
+ 0 < -24395975392346841155708+83606428403814662*t+198683872969952982*n0+99334375156686936*n1-94547039414196152*v+2126490472536*ex-7301269130782054*z:=by
+ by_cases bridge:0 < -291795449921+1000000*t+2376382*n0+1188089*n1-1130907*v+1*ex-87339*z
+ ·refine ⟨?_,?_,?_,?_,?_,?_⟩ <;> linarith only[bridge,n0p,n1p,zp,vp,ep]
+ unfold uxW.Data.HBPrice79 at hb
+ rcases hb with bill|bill|⟨bill,cl⟩
+ ·exfalso;linarith only[same,loss,ep,y,x5,x16,p,n0p,vp,aCap,kcap,phiCap,comb,h,h1,bill]
+ ·exfalso;linarith only[same,loss,ep,y,p,n0p,n1p,vp,za,aCap,kcap,phiCap,comb,h,h1,bill]
+ unfold uxW.Data.CloserGuard80 at cl
+ unfold ut2.uARE80m at nm
+ specialize cl (by linarith only[same])
+  (by linarith only[bridge,same,x19,fg,h1,h,Rlo,phiCap,kcap,za,vp,n0p,p,ep,q2,x16])
+  (by linarith only[bridge,loss,ep,y,x16,n0p,p,zp,n1p,aCap,ecap,kcap,comb,same,h1])
+  (by linarith only[bridge,more,kcap,phiCap,aCap,loss,vp,p,n0p,h1,comb,x11,y,h,same,ep])
+  (by linarith only[bridge,h1,x11,n0p,kcap,p,comb,aCap,more,loss,phiCap,ep,h,x5,same,bill])
+  (by linarith only[bridge,h1,aCap,fg,h,same])
+  (by linarith only[bridge,same,p,n0p,n1p,vp,zp,aCap,kcap,phiCap,comb,h,h1,nm])
+ rcases cl with row|gl|last0
+ ·exfalso
+  unfold uxW.Data.CloserPay80 at row
+  rcases row with row|row|row
+  ·linarith only[bridge,row,ep,n0p,comb,Rlo,y,aCap,kcap,h1,x8,h,phiCap,x5,p,same]
+  ·linarith only[bridge,row,h,Rlo,n0p,neg,comb,kcap,phiCap,h1,y,ep,p,more,aCap,same]
+  ·linarith only[bridge,row,kcap,h,h1,aCap,x19,ep,y,comb,loss,zp,phiCap,p,n0p,Rlo,same]
+ ·exact hbArithmeticGL t a k e φ ε z v l n0 n1 ρ T u b ex same loss bc ep y x5 x16 x19 p n0p n1p vp zp za aCap ecap kcap phiCap Rlo comb h h1 bill gl nb nc
+ rcases last0 with row|last0
+ ·unfold uxW.Data.More80 at row
+  dsimp only at row
+  unfold ut2.uARE80b at nb
+  unfold ut2.uARE80c at nc
+  exfalso
+  rcases row with row|row|row|row
+  ·linarith only[bridge,row,x16,h1,nb,h,comb,Rlo,phiCap,kcap,loss,aCap,ep,vp,n0p,p,same]
+  ·linarith only[bridge,row,n0p,p,loss,vp,aCap,ep,kcap,phiCap,Rlo,comb,h,nm,h1,same,x19]
+  ·linarith only[bridge,row,h,phiCap,Rlo,nm,kcap,aCap,p,vp,h1,nc,comb,loss,n0p,same]
+  ·linarith only[bridge,row,ep,aCap,n0p,kcap,h,phiCap,Rlo,loss,p,comb,vp,nb,h1,same,x19]
+ exact (bridge (hbArithmeticQ t a k e φ ε z v l n0 n1 ρ T u b ex same loss bc ep y x5 x16 x19 p n0p n1p vp zp za aCap ecap kcap phiCap Rlo comb h h1 nb nc nm nq bill last0)).elim
 
+private theorem payK5A (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
+  (same:4*ρ=2097152+4*T) (loss:(1048576+φ)-e= -u)
+  (bc:b≤2*t-2) (ep:0≤ex)
+  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<288012*1000000)
+  (x5:1000000*t+2284487*n0+1142110*n1-1125920*v-108072*z+117*ex<285921*1000000)
+  (x8:1000000*t+2276421*n0+1138094*n1-1113172*v-105408*z+125*ex<285994*1000000)
+  (x11:1000000*t+2137647*n0+1068663*n1-1070781*v-129025*z+104*ex<280195*1000000)
+  (x19:1000000*t+2336795*n0+1168273*n1-1114047*v-90374*z+119*ex<290282*1000000)
+  (neg:1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z<295443361945)
+  (ec:ex+3*v≤296264)
+  (w:φ+2*ρ+(k+u)≤2*a+6*(k+T)+(k+u)-2*n1+16*l-16*v)
+  (p:l=n0+n1) (n0p:0≤ n0) (vp:0≤ v) (zp:0≤ z)
+  (aCap:a≤ t) (kcap:k+ε+5≤2*t)
+  (phiCap:2*φ+ε+3≤2*t) (Rlo:524288+4*v≤ρ+k+3*l)
+  (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
+  (more:2097152+2*φ+8*v+n1≤2*e+2*k+8*l+a)
+  (h:2*a+4*ρ≤e) (h1:e≤2*φ+2*ε-2)
+  (live:uxW.K5I a φ (k+T) (k+u) ρ T u l n1 b z v (t+4*ε-a-2097156-4*T))
+  (e75:0≤2*(294*a-851*z+2*φ+2*k+2360*(k+u)+2*(k+T)+2*ρ+10032*l-9014*v)+718*(k-2*ρ))
+  (s1:0≤2*a-5*z+(k+u)+ρ+8*l-2*n1) : False:=by
+ unfold uxW.K5I at live
+ dsimp only at live
+ rcases live with (m|m)|(m|m|m|m)|m|(m|m)|m
+ ·linarith only[n0p,vp,zp,aCap,kcap,phiCap,more,h,h1,w,neg,m,same,p]
+ ·linarith only[ep,n0p,vp,zp,aCap,kcap,phiCap,more,h,h1,neg,x5,m,same,p]
+ ·linarith only[bc,ep,n0p,aCap,kcap,phiCap,Rlo,comb,h1,y,x19,e75,s1,m,same,loss,p]
+ ·linarith only[ep,n0p,aCap,kcap,phiCap,Rlo,comb,h1,y,x19,e75,s1,m,same,loss,p]
+ ·linarith only[ep,n0p,aCap,kcap,phiCap,Rlo,comb,h,h1,x8,x11,s1,m,same,loss,p]
+ ·linarith only[ep,n0p,aCap,kcap,phiCap,Rlo,h,h1,w,y,x19,s1,m,same,loss,p]
+ ·linarith only[ep,n0p,aCap,kcap,phiCap,Rlo,comb,h,h1,x8,e75,s1,m,same,loss,p]
+ ·linarith only[ep,n0p,aCap,kcap,phiCap,Rlo,more,h,h1,w,neg,y,m,same,p]
+ ·linarith only[ep,n0p,aCap,kcap,phiCap,Rlo,more,h,h1,ec,x11,x19,m,same,p]
+ ·linarith only[ep,n0p,vp,aCap,kcap,phiCap,more,h,h1,w,x5,e75,m,same,loss,p]
+private theorem payK5B (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
+  (same:4*ρ=2097152+4*T) (loss:(1048576+φ)-e= -u)
+  (bc:b≤2*t-2) (ep:0≤ex)
+  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<288012*1000000)
+  (x5:1000000*t+2284487*n0+1142110*n1-1125920*v-108072*z+117*ex<285921*1000000)
+  (x8:1000000*t+2276421*n0+1138094*n1-1113172*v-105408*z+125*ex<285994*1000000)
+  (x18:1000000*t+2418879*n0+1209322*n1-1118652*v-76475*z+30003*ex<295961*1000000)
+  (x10:1000000*t+2434298*n0+1217079*n1-1122903*v-74742*z+31034*ex<296892*1000000)
+  (x11:1000000*t+2137647*n0+1068663*n1-1070781*v-129025*z+104*ex<280195*1000000)
+  (x16:1000000*t+2446384*n0+1223102*n1-1143624*v-74742*z+147*ex<297101*1000000)
+  (x19:1000000*t+2336795*n0+1168273*n1-1114047*v-90374*z+119*ex<290282*1000000)
+  (p:l=n0+n1) (n0p:0≤ n0) (n1p:0≤ n1) (vp:0≤ v) (zp:0≤ z)
+  (za:z≤a) (aCap:a≤ t) (ecap:0≤ε) (kcap:k+ε+5≤2*t)
+  (phiCap:2*φ+ε+3≤2*t) (Rlo:524288+4*v≤ρ+k+3*l)
+  (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
+  (more:2097152+2*φ+8*v+n1≤2*e+2*k+8*l+a)
+  (h:2*a+4*ρ≤e) (h1:e≤2*φ+2*ε-2)
+  (live:uxW.K5I a φ (k+T) (k+u) ρ T u l n1 b z v (t+4*ε-a-2097156-4*T))
+  (f75:0≤161795*a-229601*z+2*φ+202225*(k+u)+13091*(k+T)+80894*ρ-326704*n1+1000032*l-362424*v)
+  (s:0≤3*a-4*k+8*(k+T)+(k+u)+17*l+4*φ-5*v+(t+4*ε-a-2097156-4*T)) : False:=by
+ unfold uxW.K5I at live
+ dsimp only at live
+ rcases live with (m|m)|(m|m|m|m)|m|(m|m)|m
+ ·linarith only[m,za,h,vp,zp,aCap,phiCap,h1,p,kcap,ep,same,Rlo,n0p,x16]
+ ·linarith only[m,ecap,za,p,y,n0p,aCap,phiCap,vp,same,ep,kcap,h1,h,zp]
+ ·linarith only[m,h,bc,n0p,kcap,aCap,ep,vp,loss,p,same,phiCap,h1,comb,x8,Rlo,f75]
+ ·linarith only[m,same,x8,p,ep,phiCap,n0p,comb,loss,vp,h,aCap,h1,Rlo,kcap,f75]
+ ·linarith only[m,n0p,comb,p,same,n1p,aCap,h,za,y,kcap,h1,phiCap,Rlo,ep]
+ ·linarith only[m,h,n0p,y,kcap,loss,phiCap,f75,same,aCap,n1p,h1,za,Rlo,p,ep]
+ ·linarith only[m,same,n0p,h1,h,phiCap,p,Rlo,f75,comb,loss,aCap,x8,kcap,vp,ep]
+ ·linarith only[m,n0p,vp,more,h,kcap,x16,phiCap,zp,ep,aCap,p,h1,Rlo,same]
+ ·linarith only[m,zp,aCap,h,x16,h1,comb,n0p,phiCap,ep,za,Rlo,kcap,p,same]
+ ·linarith only[m,phiCap,kcap,h,comb,same,p,ep,loss,Rlo,aCap,s,n0p,zp,x8,h1]
+private theorem payK5F (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
+  (same:4*ρ=2097152+4*T) (loss:(1048576+φ)-e= -u)
+  (bc:b≤2*t-2) (ep:0≤ex)
+  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<288012*1000000)
+  (x5:1000000*t+2284487*n0+1142110*n1-1125920*v-108072*z+117*ex<285921*1000000)
+  (x8:1000000*t+2276421*n0+1138094*n1-1113172*v-105408*z+125*ex<285994*1000000)
+  (x18:1000000*t+2418879*n0+1209322*n1-1118652*v-76475*z+30003*ex<295961*1000000)
+  (x10:1000000*t+2434298*n0+1217079*n1-1122903*v-74742*z+31034*ex<296892*1000000)
+  (x11:1000000*t+2137647*n0+1068663*n1-1070781*v-129025*z+104*ex<280195*1000000)
+  (x16:1000000*t+2446384*n0+1223102*n1-1143624*v-74742*z+147*ex<297101*1000000)
+  (x19:1000000*t+2336795*n0+1168273*n1-1114047*v-90374*z+119*ex<290282*1000000)
+  (p:l=n0+n1) (n0p:0≤ n0) (n1p:0≤ n1) (vp:0≤ v) (zp:0≤ z)
+  (za:z≤a) (aCap:a≤ t) (ecap:0≤ε) (kcap:k+ε+5≤2*t)
+  (phiCap:2*φ+ε+3≤2*t) (Rlo:524288+4*v≤ρ+k+3*l)
+  (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
+  (more:2097152+2*φ+8*v+n1≤2*e+2*k+8*l+a)
+  (h:2*a+4*ρ≤e) (h1:e≤2*φ+2*ε-2)
+  (live:uxW.K5I a φ (k+T) (k+u) ρ T u l n1 b z v (t+4*ε-a-2097156-4*T))
+  (cg77:2*ρ+2*a-(t+φ)≤2*a+4*(k+T)-2*ρ+4*(k+u)-4*n1+28*l-16*v)
+  (q:0≤3*(k+T)+2*(k+u)+14*l-4*v+t+φ-k-ρ) :
+  0 < -291795449921+1000000*t+2376382*n0+1188089*n1-1130907*v+1*ex-87339*z:=by
+ unfold uxW.K5I at live
+ dsimp only at live
+ rcases live with (m|m)|(m|m|m|m)|m|(m|m)|m
+ ·linarith only[m,aCap,p,za,x16,zp,h,Rlo,phiCap,ep,same,vp,kcap,h1,n0p]
+ ·linarith only[m,za,h1,kcap,n0p,same,p,vp,ep,aCap,zp,h,phiCap,y,ecap]
+ ·linarith only[m,h,kcap,n0p,x18,q,same,bc,loss,h1,aCap,comb,Rlo,p,phiCap,ep]
+ ·linarith only[m,phiCap,y,loss,kcap,aCap,p,ep,same,h,Rlo,q,x16,h1,n0p,comb]
+ ·linarith only[m,n0p,y,Rlo,phiCap,za,h,p,h1,comb,kcap,same,ep,aCap,n1p]
+ ·linarith only[m,x18,q,kcap,phiCap,aCap,comb,Rlo,h,p,same,n0p,h1,za,loss,ep]
+ ·linarith only[m,x19,n0p,comb,kcap,p,h,loss,ep,q,same,Rlo,x16,phiCap,h1,aCap]
+ ·linarith only[m,ep,kcap,h1,x16,phiCap,n0p,aCap,more,p,zp,vp,same,Rlo,h]
+ ·linarith only[m,za,aCap,comb,zp,h,phiCap,x16,n0p,p,same,ep,kcap,Rlo,h1]
+ ·linarith only[m,comb,h,vp,y,same,aCap,ep,h1,kcap,phiCap,loss,p,n0p,Rlo,cg77]
 set_option maxHeartbeats 24000000 in
 open uxW in
 private theorem uCEO (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
   (same:4*ρ=2097152+4*T) (loss:(1048576+φ)-e= -u)
   (bc:b≤2*t-2) (ep:0≤ex)
-  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<287526*1000000)
-  (x5:1000000*t+2284487*n0+1142110*n1-1125920*v-108072*z+117*ex<285458*1000000)
-  (x8:1000000*t+2276421*n0+1138094*n1-1113172*v-105408*z+125*ex<285527*1000000)
-  (x18:1000000*t+2418879*n0+1209322*n1-1118652*v-76475*z+30003*ex<295392*1000000)
-  (x10:1000000*t+2434298*n0+1217079*n1-1122903*v-74742*z+31034*ex<296314*1000000)
-  (x11:1000000*t+2137647*n0+1068663*n1-1070781*v-129025*z+104*ex<279781*1000000)
-  (x16:1000000*t+2446384*n0+1223102*n1-1143624*v-74742*z+147*ex<296526*1000000)
-  (x19:1000000*t+2336795*n0+1168273*n1-1114047*v-90374*z+119*ex<289773*1000000)
+  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<288012*1000000)
+  (x5:1000000*t+2284487*n0+1142110*n1-1125920*v-108072*z+117*ex<285921*1000000)
+  (x8:1000000*t+2276421*n0+1138094*n1-1113172*v-105408*z+125*ex<285994*1000000)
+  (x18:1000000*t+2418879*n0+1209322*n1-1118652*v-76475*z+30003*ex<295961*1000000)
+  (x10:1000000*t+2434298*n0+1217079*n1-1122903*v-74742*z+31034*ex<296892*1000000)
+  (x11:1000000*t+2137647*n0+1068663*n1-1070781*v-129025*z+104*ex<280195*1000000)
+  (x16:1000000*t+2446384*n0+1223102*n1-1143624*v-74742*z+147*ex<297101*1000000)
+  (x19:1000000*t+2336795*n0+1168273*n1-1114047*v-90374*z+119*ex<290282*1000000)
   (flat:FlatGate75 t a k T l ε z→Limit75 a φ k u ρ T b l n1 v z t ε)
   (bd:Bound a φ k u ρ T l n1 b z v (t+4*ε-a-2097156-4*T))
   (p:l=n0+n1) (n0p:0≤ n0) (n1p:0≤ n1) (vp:0≤ v) (zp:0≤ z)
@@ -158,8 +363,8 @@ private theorem uCEO (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
   (cmp:e≤φ+t-4∨e≤2*φ+2*ε-2)
   (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
   (more:2097152+2*φ+8*v+n1≤2*e+2*k+8*l+a):
-  294888234316≤1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z ∨
-   (ex+3*v≤292844 → ut2.uARE75 t n0 n1 v ex z):=by
+  295443361945≤1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z ∨
+   (ex+3*v≤296264 → ut2.ARESquare80 t n0 n1 v ex z):=by
  rcases le_max_iff.mp pole with h|h
  ·rcases cmp with h1|h1<;>(left; linarith)
  rcases cmp with h1|h1
@@ -169,10 +374,18 @@ private theorem uCEO (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
  rcases bd with w|(⟨w,cx79⟩|⟨w,fg,live⟩)|⟨eq,odd71,(⟨w,bill⟩|w)|w⟩
  ·(left; linarith only[p,n0p,n1p,zp,aCap,kcap,phiCap,Rlo,h,h1,comb,w,same,loss])
  ·(left; linarith only[same,loss,ep,x19,p,n0p,n1p,vp,za,aCap,kcap,phiCap,Rlo,h1,w,cx79])
- ·by_cases ok:294888234316≤1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z
+ ·by_cases ok:295443361945≤1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z
   ·exact .inl ok
   right
   intro ec
+  by_cases hb80:ut2.uARE80b t n0 n1 v ex z
+  ·exact (.inr (.inl hb80))
+  by_cases hc80:ut2.uARE80c t n0 n1 v ex z
+  ·exact (.inr (.inr (.inl hc80)))
+  by_cases hm80:ut2.uARE80m t n0 n1 v ex z
+  ·exact (.inr (.inr (.inr (.inl hm80))))
+  by_cases hq80:ut2.uARE80q t n0 n1 v ex z
+  ·exact (.inr (.inr (.inr (.inr hq80))))
   have neg:=lt_of_not_ge ok
   have gl:FlatGate75 t a k T l ε z:=by
    unfold FlatGate75
@@ -184,7 +397,7 @@ private theorem uCEO (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
   rcases lt with hit|hit
   ·unfold LowEnd75 at hit
    rcases hit with e75|w75|f75
-   ·exfalso;linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss,bc,ec,neg,x5,x8,x18,x19,e75]
+   ·obtain ⟨e75,s1⟩:=e75;exfalso;exact payK5A t a k e φ ε z v l n0 n1 ρ T u b ex same loss bc ep y x5 x8 x11 x19 neg ec w p n0p vp zp aCap kcap phiCap Rlo comb more h h1 live e75 s1
    ·exfalso
     rcases max_choice (t+4*ε-a-2097156-4*T) 15 with mx|mx <;>
      rw[mx] at w75 <;> linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss,bc,ec,neg,x5,x8,x18,w75]
@@ -192,10 +405,14 @@ private theorem uCEO (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
     exfalso
     unfold uxW.Data.ExtraF77 at plus
     rcases plus with s|s|s|s
-    ·linarith only[same,loss,ep,x5,x11,p,n0p,vp,zp,aCap,kcap,phiCap,h,h1,w,s]
+    ·linarith only[ep,n0p,vp,aCap,kcap,phiCap,Rlo,more,h,h1,x11,w,s,same,loss,p]
     ·linarith only[same,loss,ep,x18,x19,p,n0p,aCap,kcap,phiCap,Rlo,comb,more,h1,w,h,f75,s]
-    ·rcases max_choice (t+4*ε-a-2097156-4*T) 31 with mx|mx <;>
-      rw[mx] at s <;> linarith only[Rlo,aCap,comb,ep,f75,h,h1,kcap,loss,more,n0p,p,phiCap,same,s,x5,y,x11,zp]
+
+    ·rcases max_choice (t+4*ε-a-2097156-4*T) 31 with mx|mx
+     ·rw[mx] at s
+      exact payK5B t a k e φ ε z v l n0 n1 ρ T u b ex same loss bc ep y x5 x8 x18 x10 x11 x16 x19 p n0p n1p vp zp za aCap ecap kcap phiCap Rlo comb more h h1 live f75 s
+     ·rw[mx] at s
+      linarith only[Rlo,aCap,comb,ep,f75,h,h1,kcap,loss,more,n0p,p,phiCap,same,s,x5,y,x11,zp,vp,x8,x16,x18,x19,w]
     ·linarith only[Rlo,aCap,comb,ep,f75,h,h1,kcap,loss,more,n0p,p,phiCap,same,s,x5,y,x11,zp]
   obtain ⟨ap,ng⟩:=hit ⟨by linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss,bc,ec,neg,x5,x8,x18],by linarith only[bc],by linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss,bc,ec,neg,x5,x8,x18]⟩
   unfold CGate75 at ng
@@ -205,9 +422,9 @@ private theorem uCEO (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
    push Not at u77
    apply ng
    refine ⟨?_,?_,u77.1,?_,?_⟩
-   ·linarith only[aCap,ap,comb,ep,h1,kcap,loss,n0p,p,phiCap,same,x8,y,zp]
+   ·linarith only[ep,n0p,vp,aCap,kcap,phiCap,comb,more,h1,x5,x11,same,loss,p]
    ·linarith only[Rlo,aCap,ep,h,h1,kcap,loss,n0p,p,phiCap,same,vp,w,x16,za]
-   ·linarith only[Rlo,aCap,comb,ep,h,h1,kcap,loss,n0p,p,phiCap,same,vp,x18,y]
+   ·linarith only[ep,n0p,vp,za,aCap,kcap,phiCap,Rlo,comb,h,h1,x19,same,loss,p]
    ·by_cases h77:2*(a+(k+T))+5*(k+u)+28*l-4*n1-20*v<φ+2*ρ+(k+u)-2*(k+T)
     ·exact .inl h77
     exact .inr (u77.2 (le_of_not_gt h77))
@@ -216,7 +433,7 @@ private theorem uCEO (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
    by_cases hb1:t<226200
    ·left
     constructor <;> rcases alt77 with ⟨cg77,_⟩|⟨cg77,_⟩ <;>
-     linarith only[Rlo,aCap,cg77,comb,ep,h,h1,kcap,loss,n0p,p,phiCap,same,vp,x18,x19,za,w,y,x8,x16,x5,hb1]
+     linarith only[Rlo,aCap,cg77,comb,more,ep,h,h1,kcap,loss,n0p,p,phiCap,same,vp,x18,x19,za,w,y,x8,x16,x5,neg,hb1]
    right
    by_cases hb2:t<240350
    ·left
@@ -239,29 +456,40 @@ private theorem uCEO (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
    refine ⟨le_of_not_gt hb4,?_⟩
    rcases alt77 with ⟨cg77,_⟩|⟨cg77,_⟩ <;>
     linarith only[Rlo,aCap,cg77,comb,ep,h,h1,kcap,loss,n0p,p,phiCap,same,vp,x18,x19,za,w,y,x8,x16,x5,hb4]
-  have room77:0≤1111331816-1*t-2616*n0-2616*n1-394*v-2616*ex-3386*z:=by
-   linarith only[Rlo,aCap,comb,h,h1,kcap,n0p,p,phiCap,same,vp,w,x18,za]
+  have mkRoom (br:0 < -12196578179022757109422+41803429818798478*t+99340951603731412*n0+49666200084204182*n1-47275770902681184*v+73138656432*ex-3650848175445378*z) :
+    0≤1110288068-1*t-2616*n0-2616*n1-394*v-2616*ex-3386*z:=by
+   linarith only[Rlo,aCap,comb,h,h1,kcap,n0p,p,phiCap,same,vp,x18,za,br,n1p,zp,ep]
+  have nb80:1000000*t+2318706*n0+1159278*n1-1111318*v-95195*z≤288695319827:=by
+   unfold ut2.uARE80b at hb80;omega
+  left
   unfold ut2.uARE75
   rcases alt77 with ⟨cg77,ed78⟩|⟨cg77,bound77⟩
   ·unfold uxW.Data.ExtraE78 at ed78
    rcases ed78 with q|q|⟨q,hb79⟩|q|q
    ·exfalso;linarith only[same,loss,ep,p,n0p,vp,za,aCap,kcap,phiCap,Rlo,comb,h,h1,cg77,q,x18,x19,y]
-   ·refine ⟨high,room77,?_,?_,?_,?_,?_,?_⟩ <;>
+   ·have bridge:=payK5F t a k e φ ε z v l n0 n1 ρ T u b ex same loss bc ep y x5 x8 x18 x10 x11 x16 x19 p n0p n1p vp zp za aCap ecap kcap phiCap Rlo comb more h h1 live cg77 q
+    have b0:0 < -12196578179022757109422+41803429818798478*t+99340951603731412*n0+49666200084204182*n1-47275770902681184*v+73138656432*ex-3650848175445378*z:=by
+     linarith only[bridge,n0p,n1p,zp,vp,ep]
+    refine ⟨high,mkRoom b0,b0,?_,?_,?_,?_,?_⟩ <;> linarith only [bridge,n0p,n1p,zp,vp,ep]
+   ·have hb6:=hbArithmetic79 t a k e φ ε z v l n0 n1 ρ T u b ex same loss bc ep y x5 x16 x19 p n0p n1p vp zp za aCap ecap kcap phiCap Rlo comb h h1 x8 x11 more neg fg q hb80 hc80 hm80 hq80 hb79
+    exact ⟨high,mkRoom hb6.1,hb6⟩
+   all_goals
+    have b0:0 < -12196578179022757109422+41803429818798478*t+99340951603731412*n0+49666200084204182*n1-47275770902681184*v+73138656432*ex-3650848175445378*z:=by
      linarith only[same,loss,ep,y,p,n0p,za,aCap,kcap,phiCap,Rlo,comb,h,h1,cg77,q,w]
-   ·exact ⟨high,room77,hbArithmetic79 t a k e φ ε z v l n0 n1 ρ T u b ex same loss bc ep y x5 x16 x19 p n0p n1p vp zp za aCap ecap kcap phiCap Rlo comb h h1 hb79⟩
-   all_goals refine ⟨high,room77,?_,?_,?_,?_,?_,?_⟩ <;>
+    refine ⟨high,mkRoom b0,b0,?_,?_,?_,?_,?_⟩ <;>
      linarith only[same,loss,ep,y,p,n0p,za,aCap,kcap,phiCap,Rlo,comb,h,h1,cg77,q,w]
   ·unfold uxW.Data.ExtraZ77 at bound77
    dsimp only at bound77
-   rcases bound77 with q|q|q|q|q|q
+   rcases bound77 with q|⟨q1,q2⟩|q|q|q|q
    ·exfalso;linarith only[Rlo,aCap,ep,h,h1,kcap,loss,n0p,p,phiCap,same,vp,x16,za,zp,q]
-   ·exfalso;linarith only[same,loss,ep,y,x18,p,n0p,aCap,kcap,phiCap,Rlo,comb,h,h1,cg77,q]
+   ·exfalso;linarith only[ep,n0p,kcap,phiCap,Rlo,comb,h,h1,x18,nb80,cg77,q1,q2,same,loss,p]
    ·obtain ⟨q,zz79⟩:=q
-    exact ⟨high,room77,zArithmetic79 t a k e φ ε z v l n0 n1 ρ T u b ex same loss bc ep y p n0p n1p vp zp za aCap ecap kcap phiCap Rlo comb h h1 cg77 q zz79⟩
+    have z6:=zArithmetic79 t a k e φ ε z v l n0 n1 ρ T u b ex same loss bc ep y p n0p n1p vp zp za aCap ecap kcap phiCap Rlo comb h h1 cg77 q zz79
+    exact ⟨high,mkRoom z6.1,z6⟩
    ·exfalso;linarith only[same,loss,ep,y,x18,p,n0p,aCap,kcap,phiCap,Rlo,comb,h,h1,cg77,q]
    ·exfalso;linarith only[same,loss,ep,y,x18,p,n0p,zp,aCap,kcap,phiCap,Rlo,comb,h,h1,q]
-   ·exfalso;linarith only[same,ep,y,x5,p,n0p,aCap,kcap,phiCap,Rlo,comb,more,h,h1,q]
- ·(left; linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,w,bill])
+   ·exfalso;linarith only[ep,n0p,aCap,kcap,phiCap,Rlo,comb,h,h1,x18,nb80,cg77,q,same,loss,p]
+ ·(left; linarith only[ep,n0p,vp,kcap,phiCap,Rlo,more,h,h1,x5,odd71,bill,same,loss,p,eq])
  ·rcases le_max_iff.mp w with r1|r1
   ·rcases le_max_iff.mp r1 with r2|r2
    ·(left; linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,r2])
@@ -271,7 +499,7 @@ private theorem uCEO (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
   ·rcases le_max_iff.mp b1 with b2|b2
    ·(left; linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,b2])
    (left; linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,b2])
-  (left; linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,b1])
+  (left; linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,x5,ep,eq,odd71,same,loss,bc,b1])
 theorem uCEK {D:ubN}
   (s:ubh D) (p0:s.P0≠0)
   (p q r:K[X]) (qn:q≠0)
@@ -281,9 +509,9 @@ theorem uCEK {D:ubN}
   (qd:q.derivative=0) (prod:umN D q=0)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<533486)
-  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<335856001+1053*(D.n3:ℤ))
-  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤319566000+1197*(D.n3:ℤ))
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<535573)
+  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<336766001+1053*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤320179000+1197*(D.n3:ℤ))
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
@@ -447,50 +675,50 @@ theorem uCEK {D:ubN}
   linarith only[sum1,slots,loss]
  by_contra no
  have y:1000000*t+2316888*(D.n0:ℤ)+1158323*(D.n1:ℤ)-1124016*(D.n3:ℤ)-98910*z+
-    129*(ucu.nativeExceptional D:ℤ)<287526*1000000:=by
+    129*(ucu.nativeExceptional D:ℤ)<288012*1000000:=by
   apply lt_of_not_ge;intro bad;apply no
   unfold ujH
   iterate 6 right
   exact .inl bad
- have x5:1000000*t+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-1125920*(D.n3:ℤ)-108072*z+117*(ucu.nativeExceptional D:ℤ)<285458*1000000:=by
+ have x5:1000000*t+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-1125920*(D.n3:ℤ)-108072*z+117*(ucu.nativeExceptional D:ℤ)<285921*1000000:=by
   apply lt_of_not_ge;intro bad;apply no
   unfold ujH
   iterate 5 right
   exact .inl bad
- have x8:1000000*t+2276421*(D.n0:ℤ)+1138094*(D.n1:ℤ)-1113172*(D.n3:ℤ)-105408*z+125*(ucu.nativeExceptional D:ℤ)<285527*1000000:=by
+ have x8:1000000*t+2276421*(D.n0:ℤ)+1138094*(D.n1:ℤ)-1113172*(D.n3:ℤ)-105408*z+125*(ucu.nativeExceptional D:ℤ)<285994*1000000:=by
   apply lt_of_not_ge;intro bad;apply no
   unfold ujH
   iterate 8 right
   exact .inl bad
- have x18:1000000*t+2418879*(D.n0:ℤ)+1209322*(D.n1:ℤ)-1118652*(D.n3:ℤ)-76475*z+30003*(ucu.nativeExceptional D:ℤ)<295392*1000000:=by
+ have x18:1000000*t+2418879*(D.n0:ℤ)+1209322*(D.n1:ℤ)-1118652*(D.n3:ℤ)-76475*z+30003*(ucu.nativeExceptional D:ℤ)<295961*1000000:=by
   apply lt_of_not_ge;intro bad;apply no
   unfold ujH
   iterate 9 right
   left
   iterate 9 right
   exact .inl bad
- have x10:1000000*t+2434298*(D.n0:ℤ)+1217079*(D.n1:ℤ)-1122903*(D.n3:ℤ)-74742*z+31034*(ucu.nativeExceptional D:ℤ)<296314*1000000:=by
+ have x10:1000000*t+2434298*(D.n0:ℤ)+1217079*(D.n1:ℤ)-1122903*(D.n3:ℤ)-74742*z+31034*(ucu.nativeExceptional D:ℤ)<296892*1000000:=by
   apply lt_of_not_ge;intro bad;apply no
   unfold ujH
   iterate 9 right
   left
   iterate 1 right
   exact .inl bad
- have x11:1000000*t+2137647*(D.n0:ℤ)+1068663*(D.n1:ℤ)-1070781*(D.n3:ℤ)-129025*z+104*(ucu.nativeExceptional D:ℤ)<279781*1000000:=by
+ have x11:1000000*t+2137647*(D.n0:ℤ)+1068663*(D.n1:ℤ)-1070781*(D.n3:ℤ)-129025*z+104*(ucu.nativeExceptional D:ℤ)<280195*1000000:=by
   apply lt_of_not_ge;intro bad;apply no
   unfold ujH
   iterate 9 right
   left
   iterate 2 right
   exact .inl bad
- have x16:1000000*t+2446384*(D.n0:ℤ)+1223102*(D.n1:ℤ)-1143624*(D.n3:ℤ)-74742*z+147*(ucu.nativeExceptional D:ℤ)<296526*1000000:=by
+ have x16:1000000*t+2446384*(D.n0:ℤ)+1223102*(D.n1:ℤ)-1143624*(D.n3:ℤ)-74742*z+147*(ucu.nativeExceptional D:ℤ)<297101*1000000:=by
   apply lt_of_not_ge;intro bad;apply no
   unfold ujH
   iterate 9 right
   left
   iterate 7 right
   exact .inl bad
- have x19:1000000*t+2336795*(D.n0:ℤ)+1168273*(D.n1:ℤ)-1114047*(D.n3:ℤ)-90374*z+119*(ucu.nativeExceptional D:ℤ)<289773*1000000:=by
+ have x19:1000000*t+2336795*(D.n0:ℤ)+1168273*(D.n1:ℤ)-1114047*(D.n3:ℤ)-90374*z+119*(ucu.nativeExceptional D:ℤ)<290282*1000000:=by
   apply lt_of_not_ge;intro bad;apply no
   unfold ujH
   iterate 9 right

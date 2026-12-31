@@ -532,6 +532,123 @@ theorem uCbQ (j:I) (kj:2≤D.k j) (m:utl D j)
  have ee:=(loc_factor _ _ oo).trans (Twin.Cool.Link.Root.u1a.off_dvd f)
  have v:=f.paid51 j 3 (by rw[show (3:ℕ)=1+2 from rfl,pow_add,pow_one];exact mul_dvd_mul ee (pow_dvd_pow_of_dvd ((prime_X_sub_C _).dvd_of_dvd_pow tail) 2))
  omega
+theorem noC80 (j:I) (one:(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)≤3):
+ ¬(X-C (BinaryIRSProfile.domain j))^2∣f.C0:=by
+ intro h
+ have v:=f.paid51 j (2*2) (by rw[pow_mul];exact dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd h 2) _)
+ omega
+theorem uBAH80 (j:I) (pr:(Push.chart W₀ H₀ h₀ (some (point j))).map (evalRingHom 0)≠0) (kj:2≤D.k j) (m:utl D j)
+ (one:(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)≤3):s.U_eval j≠0:=by
+ let x:=BinaryIRSProfile.domain j
+ let l:=X-C x
+ intro z
+ have hp:j∈planeIndices s:=Finset.mem_filter.mpr ⟨Finset.mem_univ _,z⟩
+ have hi:j∈ueL s:=Finset.mem_filter.mpr ⟨hp,kj⟩
+ by_cases dz:(delta s).eval x=0
+ ·have rz:s.R.eval x=0:=by
+   rw[show s.R.eval x=(delta s).eval x*D.y j from uvu s hp,dz,zero_mul]
+  have rn:s.R.derivative.eval x≠0:=by
+   have u:=dR (RingHom.id K) x s ((vroot _ _ (uiH s)).mpr (by simpa using dz)) (by simpa using rz)
+   simpa using u
+  have t (k:Fin 3):(D.gj k).eval x=0:=by
+   have u:=congrArg (fun p:K[X]=>p.eval x) (uk2 s k)
+   rw[derivative_mul] at u
+   change ((D.gj k).derivative*s.R+D.gj k*s.R.derivative).eval x=
+    (delta s*((D.Pj k).comp (X^2))).eval x at u
+   rw[eval_add,eval_mul,rz,mul_zero,zero_add,eval_mul,eval_mul,dz,zero_mul] at u
+   exact (mul_eq_zero.mp u).resolve_right rn
+  apply pr
+  rw[u5q]
+  simp only[Polynomial.map_add,Polynomial.map_mul,map_C,coe_evalRingHom,uBPR,show ∀k,(D.gj k).eval (BinaryIRSProfile.domain j)=0 from t,_root_.map_zero,zero_mul,zero_add]
+ have gd:l∣loc (ueL s):=loc_factor _ _ hi
+ have gn: ¬ l∣loc (off s):=by
+  intro od
+  have d:l^2∣Ndom:=by
+   rw[loc_split s,pow_two]
+   exact mul_dvd_mul (dvd_mul_of_dvd_right od _) gd
+  obtain ⟨P,e⟩:=d
+  have u:=f.md
+  rw[e,derivative_mul,uc9,zero_mul,zero_add] at u
+  have pc:=congrArg (fun p:K[X]=>p.eval x) u
+  simp[l,Ne.symm f.mn] at pc
+ have si:l^8∣(f.p^2+f.q*f.r)^2:=by
+  rw[add_pow_char _ _ 2,mul_pow,f.p2,f.q2,f.r2]
+  exact uA8e _ _ _ _ _ m.1 m.2
+ have tf:l^4∣f.p^2+f.q*f.r:=by
+  exact (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:(2:ℕ)≠0)).mp
+   (by rw[←pow_mul];exact si)
+ rw[f.ck] at tf
+ have cp1:IsCoprime l (delta s):=(irreducible_X_sub_C x).coprime_iff_not_dvd.mpr
+  (fun h=>dz (dvd_iff_isRoot.mp h))
+ have cp2:IsCoprime l (loc (off s)):=(irreducible_X_sub_C x).coprime_iff_not_dvd.mpr gn
+ rw[show delta s*loc (ueL s)^2*loc (off s)^4*f.C0=
+   (delta s*loc (off s)^4)*(loc (ueL s)^2*f.C0) by ring] at tf
+ have df:=((cp1.mul_right cp2.pow_right).pow_left).dvd_of_dvd_mul_left tf
+ apply noC80 f j one
+ refine f.u8i (u:=2) x f.md ?_ (ujw j)
+ rw[loc_split s,mul_pow,mul_assoc];exact dvd_mul_of_dvd_right df _
+theorem uCbQ80 (j:I) (fc:f.C0.derivative=0) (pr:(Push.chart W₀ H₀ h₀ (some (point j))).map (evalRingHom 0)≠0) (kj:2≤D.k j) (m:utl D j)
+ (one:(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)≤3)
+ (P Q:L[X]) (qe:Q.eval 0≠0) (hit:P.eval 0=ι (D.y j)*Q.eval 0)
+ (H:X^5∣form (Push.chart W₀ H₀ h₀ (some (point j))) 4 P Q)
+ (F:X^5∣form ((D.f0.map μ).map (shifted (point j))) 5 P Q):False:=by
+ let τ:=tr51 j
+ let G:=fun k=>τ (D.gj k)
+ let B:=fun k=>τ (D.gj k).derivative
+ let M:=fun k=>τ ((D.Pj k).comp (X^2))
+ let J:=fun k=>B k*P+M k*Q
+ let U:=τ s.R*Q+τ (delta s)*P
+ let ξ:=loc (ueL s)^2*loc (off s)^4*f.C0
+ have sy (k:Fin 3):B k*τ s.R+G k*τ s.R.derivative=τ (delta s)*M k:=by
+  have d:=uk2 s k
+  rw[derivative_mul] at d
+  simpa only [B,G,M,delta,_root_.map_add,_root_.map_mul] using congrArg τ d
+ have br (i k:Fin 3) (z:K[X]) (sq:z^2=(D.gj i*D.gj k).derivative):
+    (τ z)^2*U=τ (delta s)*(G i*J k+G k*J i):=by
+  rw[←_root_.map_pow,sq,derivative_mul,_root_.map_add,_root_.map_mul,_root_.map_mul]
+  exact uAYp.bracket (sy i) (sy k) P Q
+ have ck:(τ f.p)^2+τ f.q*τ f.r=τ (delta s)*τ ξ:=by
+  unfold ξ
+  simpa only [_root_.map_add,_root_.map_mul,_root_.map_pow,mul_assoc] using congrArg τ f.ck
+ obtain ⟨hd,hm⟩:=mid60 j kj m
+ have mm:X^2∣J 1:=dvd_add (dvd_mul_of_dvd_left hd _) (dvd_mul_of_dvd_left hm _)
+ rw[uCGL] at H
+ rw[uCGK] at F
+ have nine:=uAYp.discriminant P Q X (uDjS j (uiH s))
+   (br 2 0 _ f.p2) (br 2 1 _ f.q2) (br 1 0 _ f.r2) ck
+   ((uxO j _ _).mpr m.1) mm H F
+ have un:U.eval 0≠0:=by
+  have nn:ι (s.U_eval j)≠0:=(_root_.map_ne_zero_iff ι ι.injective).mpr (uBAH80 f j pr kj m one)
+  have eq:U.eval 0=ι (s.U_eval j)*Q.eval 0:=by
+   unfold U τ
+   rw[eval_add,eval_mul,eval_mul,uBPR,uBPR,hit,U_eval,delta,eval_comp,eval_pow,eval_X,
+    _root_.map_add,_root_.map_mul]
+   ring
+  rw[eq];exact mul_ne_zero nn qe
+ have cp:IsCoprime X (U*Q^4):=by
+  apply irreducible_X.coprime_iff_not_dvd.mpr
+  rw[X_dvd_iff,coeff_zero_eq_eval_zero,eval_mul,eval_pow]
+  exact mul_ne_zero un (pow_ne_zero _ qe)
+ rw[mul_assoc,mul_pow] at nine
+ have raw:(X-C (BinaryIRSProfile.domain j))^9∣ξ^2:=by
+  rw[←uxO,_root_.map_pow]
+  exact cp.pow.dvd_of_dvd_mul_right nine
+ have tail:(X-C (BinaryIRSProfile.domain j))^1∣f.C0^2:=by
+  refine f.u8i (u:=8) _ f.md ?_ (ujw j)
+  apply dvd_trans raw
+  rw[loc_split s]
+  exact ⟨loc (low D)^8*loc (ueL s)^4,by unfold ξ;ring⟩
+ rw[pow_one] at tail
+ have ca:(X-C (BinaryIRSProfile.domain j))∣f.C0:=(prime_X_sub_C _).dvd_of_dvd_pow tail
+ obtain ⟨g,hg⟩:=ca
+ rw[hg,derivative_mul,derivative_X_sub_C,one_mul] at fc
+ have ga:(X-C (BinaryIRSProfile.domain j))∣g:=by
+  refine ⟨-g.derivative,?_⟩
+  rw[mul_neg]
+  exact eq_neg_of_add_eq_zero_left fc
+ apply noC80 f j one
+ rw[hg,pow_two]
+ exact mul_dvd_mul_left _ ga
 end Survey
 end ugi
 end
@@ -1005,7 +1122,7 @@ theorem Bench.uCWB [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   (reward:ℝ) (r14:e=14→ reward=0) (paid:reward=0∨reward=1∧A₄.eval 0=0∧(B.coeff e).eval 0=0∧∀i,(Q i).eval 0≠0)
   (fare:ℝ) (price:uiI e≤fare ∨ e=13∧20≤fare∧(0<d₀∨reward=0∧¬X^2∣h.eval (C x))):
   uqx h B e P Q a p g+reward≤fare+(0:ℝ)+
-   (if e=13 then (15:ℝ) else if e=14 then 33/2 else 27)*d₀:=by
+   (if e=13 then (15:ℝ) else if e=14 then 16 else 27)*d₀:=by
  obtain ⟨v',eq,_⟩:=v.toWall.reduce fac
  have unique:=uCEa N src ex fe v.pq ye slo v.hit
  have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
@@ -1020,9 +1137,9 @@ theorem Bench.uCWB [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   exact pp
  have nn:(0:ℝ)≤0:=le_rfl
  have lift (fee:uqx h B e P Q a p g≤unT e+(0:ℝ)+
-      (if e=13 then (14:ℝ) else if e=14 then 33/2 else 27)*d₀):
+      (if e=13 then (14:ℝ) else if e=14 then 16 else 27)*d₀):
     uqx h B e P Q a p g+reward≤fare+(0:ℝ)+
-      (if e=13 then (15:ℝ) else if e=14 then 33/2 else 27)*d₀:=by
+      (if e=13 then (15:ℝ) else if e=14 then 16 else 27)*d₀:=by
    have r1:reward≤1:=by rcases paid with u|⟨u,_⟩<;>rw[u]<;>norm_num
    have rz:reward≤(if e=14 then (0:ℝ) else 1):=by split;exact (r14 ‹_›).le;exact r1
    have dd:=Nat.cast_nonneg (α:=ℝ) d₀
@@ -1061,7 +1178,7 @@ theorem Bench.uCWB [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
  subst d₀
  have same:h=H:=by simpa using fac
  subst H
- have base:unT e≤unT e+(0:ℝ)+ (if e=13 then (14:ℝ) else if e=14 then 33/2 else 27)*(0:ℕ):=by
+ have base:unT e≤unT e+(0:ℝ)+ (if e=13 then (14:ℝ) else if e=14 then 16 else 27)*(0:ℕ):=by
   rw[Nat.cast_zero,mul_zero,add_zero]
   exact le_add_of_le_of_nonneg le_rfl nn
  by_cases two:X^2∣h.eval (C x)
@@ -1252,7 +1369,7 @@ theorem uCWD79 (j:I) (hj:D.k j=1)
     ¬X^2∣(Push.chart W₀ H₀ h₀ (some (point j))).eval (C (ι (D.y j))))):
   ∃d:ℕ,(C (X^d):BiPoly L)∣Push.chart W₀ H₀ h₀ (some (point j))∧
    t.uk6 (some (point j))+reward≤fare d+
-    (if t.tier.e=13 then (15:ℝ) else if t.tier.e=14 then 33/2 else 27)*d:=by
+    (if t.tier.e=13 then (15:ℝ) else if t.tier.e=14 then 16 else 27)*d:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp
    (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)
@@ -1366,7 +1483,7 @@ theorem uCWD (j:I) (hj:D.k j=1)
   (reward:ℝ) (paid:reward=0∨reward=1∧(μ (D.gj 2)).eval (point j)=0∧t.tier.e=13∧μ (D.gj 2)∣A.coeff 13):
   ∃d:ℕ,(C (X^d):BiPoly L)∣Push.chart W₀ H₀ h₀ (some (point j))∧
    t.uk6 (some (point j))+reward≤uiI t.tier.e+
-    (if t.tier.e=13 then (33/2:ℝ) else if t.tier.e=14 then 33/2 else 27)*d:=by
+    (if t.tier.e=13 then (33/2:ℝ) else if t.tier.e=14 then 16 else 27)*d:=by
   obtain ⟨d,dv,z⟩:=t.uCWD79 NL j hj cl reward paid (fun _=>uiI t.tier.e) (fun _ _=>Or.inl le_rfl)
   refine ⟨d,dv,?_⟩
   split_ifs at z ⊢ <;> linarith only[z,Nat.cast_nonneg (α:=ℝ) d]

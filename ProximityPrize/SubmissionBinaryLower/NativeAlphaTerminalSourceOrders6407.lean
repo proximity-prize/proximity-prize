@@ -15,18 +15,18 @@ local notation "G" => FractionRing L[X]
 local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-private theorem nz (x:K[X]) (h:x≠0):planeMap x≠0:=
+private theorem nz(x:K[X])(h:x≠0):planeMap x≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-theorem NativeAlphaData.TerminalData.cross_order {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
-  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
-  (data:A.TerminalData B r) (x:L):
+theorem NativeAlphaData.TerminalData.cross_order{D:ubN}{s:ubh D}
+  {p q:K[X]}{R T:E}{A:NativeAlphaData s p q R T}
+  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}{r:K[X]}
+  (data:A.TerminalData B r)(x:L):
   ord x (ext A.P)=ord x (ext B.next)+2*ord x (ext (A.terminalCross B)):=by
- have e (u:E) (hn:u≠0):ext u≠0:=(_root_.map_ne_zero ext).mpr hn
+ have e (u:E)(hn:u≠0):ext u≠0:=(_root_.map_ne_zero ext).mpr hn
  have fn:=e _ B.next_ne
  have wn:=e _ (nz _ data.cross_ne)
  have gn:=e _ (nz _ (C_ne_zero.mpr A.gamma_ne))
- have h:=congrArg (ord x ∘ ext) (A.cross_eq B)
+ have h:=congrArg (ord x∘ext) (A.cross_eq B)
  have o:ord x (ext A.P)=ord x (ext B.next)+2*ord x (ext (planeMap (A.cross B))):=by
   simpa only [Function.comp_apply,map_mul,map_pow,ord_mul x fn (pow_ne_zero 2 wn),
    ord_pow x wn,Nat.cast_ofNat] using h
@@ -42,15 +42,15 @@ local notation "E" => FractionRing K[X]
 local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-theorem NativeAlphaData.TerminalData.source_orders {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
-  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
-  (data:A.TerminalData B r) (x:L):
+theorem NativeAlphaData.TerminalData.source_orders{D:ubN}{s:ubh D}
+  {p q:K[X]}{R T:E}{A:NativeAlphaData s p q R T}
+  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}{r:K[X]}
+  (data:A.TerminalData B r)(x:L):
   let M:=ord x (ext (planeMap Ndom))
   let g:=ord x (ext (planeMap (A.secondG B)))
   let zd:=ord x (ext (planeMap B.den))
   let zz:=ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))
-  (g=0∨zd=0)∧(0< zd→ zz=0)∧(M=0→0< g→ zz=0):=by
+  (g=0\/zd=0)/\(0< zd->zz=0)/\(M=0->0< g->zz=0):=by
  let a:=(A.secondG B).map jK
  let b:=B.den.map jK
  let source:=(alphaY (C A.eta) B.num B.den).map jK
@@ -58,26 +58,26 @@ theorem NativeAlphaData.TerminalData.source_orders {D:ubN} {s:ubh D}
  let M:=Ndom.map jK
  have an:a≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr data.secondG_ne
  have bn:b≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr B.den_ne
- have Mn:M≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr (fun z=> by
+ have Mn:M≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr (fun z=>by
   have h:=udu
   rw[z,natDegree_zero] at h
   omega)
  have cp:IsCoprime a b:=(A.u8l B).map (Polynomial.mapRingHom jK)
  have no_common (e:a.eval x=0):b.eval x≠0:=by
   intro en
-  obtain ⟨u,v,h⟩:=cp
+  obtain⟨u,v,h⟩:=cp
   have bad:=congrArg (eval x) h
   simp only[eval_add,eval_mul,eval_one,e,en,mul_zero,add_zero] at bad
   exact zero_ne_one bad
  have eq:M.eval x*(b.eval x)^4=γ^4*source.eval x+(a.eval x)^4:=by
-  have e:=congrArg (fun p:K[X]=> (p.map jK).eval x) B.locator
+  have e:=congrArg (fun p:K[X]=>(p.map jK).eval x) B.locator
   simpa only [M,a,b,source,γ,NativeAlphaData.secondG,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_add,Polynomial.map_C,
    eval_mul,eval_pow,eval_add,eval_C] using e
  dsimp only
  simp only[ucj]
- change ((a.rootMultiplicity x:ℤ)=0∨(b.rootMultiplicity x:ℤ)=0) ∧
-  (0<(b.rootMultiplicity x:ℤ)→(source.rootMultiplicity x:ℤ)=0) ∧
-  ((M.rootMultiplicity x:ℤ)=0→0<(a.rootMultiplicity x:ℤ)→(source.rootMultiplicity x:ℤ)=0)
+ change ((a.rootMultiplicity x:ℤ)=0\/(b.rootMultiplicity x:ℤ)=0) /\
+  (0<(b.rootMultiplicity x:ℤ)->(source.rootMultiplicity x:ℤ)=0) /\
+  ((M.rootMultiplicity x:ℤ)=0->0<(a.rootMultiplicity x:ℤ)->(source.rootMultiplicity x:ℤ)=0)
  have z (h:source.eval x≠0):(source.rootMultiplicity x:ℤ)=0:=by rw[rootMultiplicity_eq_zero h,Nat.cast_zero]
  constructor
  ·by_cases ar:a.eval x=0

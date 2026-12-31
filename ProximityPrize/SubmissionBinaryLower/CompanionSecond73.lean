@@ -49,6 +49,29 @@ private theorem uAHo (u:G) (un:u≠0) (e:∀x:L,ord x u%2=0) :
  rw[ujp _ _ Finset.subset_union_left Finset.subset_union_right] at nonneg
  exact (not_lt.mpr nonneg) neg
 
+theorem pairParity80 {R T g z:G} (rn:R≠0) (tn:T≠0) (gn:g≠0) (zn:z≠0)
+ (un:z*R+g*T≠0) (h:∀y:L,(ord y R-ord y T)%4=0) (k:∀y:L,(ord y g-ord y z)%2=0) (x:L):
+ (ord x (z*R+g*T)-ord x T-ord x z)%2=0:=by
+ obtain ⟨p,hp⟩:=uAHo (R/T) (div_ne_zero rn tn) (by
+  intro y
+  rw[ord_div y rn tn]
+  have e:=h y
+  omega)
+ obtain ⟨q,hq⟩:=uAHo (g/z) (div_ne_zero gn zn) (by
+  intro y
+  rw[ord_div y gn zn]
+  exact k y)
+ have eq:(z*R+g*T)/(T*z)=(p+q)^2:=by
+  rw[add_pow_char _ _ 2,←hp,←hq]
+  field_simp
+ have sn:p+q≠0:=by
+  intro e
+  apply div_ne_zero un (mul_ne_zero tn zn)
+  rw[eq,e,zero_pow (by decide)]
+ have hh:=congrArg (ord x) eq
+ rw[ord_div x un (mul_ne_zero tn zn),ord_mul x tn zn,ord_pow x sn] at hh
+ omega
+
 private theorem uBE4 (u:G) (un:u≠0) (e:∀ x:L,ord x u%4=0): ∃ v:G,u=v^4:=by
  obtain ⟨v,h⟩:=uAHo u un (by intro x;have t:=e x;omega)
  have vn:v≠0:=by intro z;apply un;rw[h,z,zero_pow (by decide)]

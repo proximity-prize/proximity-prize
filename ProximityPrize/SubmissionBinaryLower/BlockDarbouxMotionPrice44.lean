@@ -762,13 +762,13 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 8192
 noncomputable section
 structure uol (t b z ix:ℕ):Prop where
- tlo:169000≤t
- thi:t≤375938
- blo:b≤10988
- zlo:z≤5115
- ilo:ix≤4992
- mix:b+z≤10988
- room65:4*b+17*z+13*ix+167000≤t
+ tlo:164950≤t
+ thi:t≤378334
+ blo:b≤11315
+ zlo:z≤5259
+ ilo:ix≤5133
+ mix:b+z≤11315
+ room65:4*b+17*z+13*ix+163400≤t
 def uADR (t b z ix δ S T c cut:ℕ):Prop:=
  ∃ (q:Layout) (k:ℕ),
   q.ws=1048575+b+2*z+ix∧q.D=b+z ∧
@@ -811,20 +811,20 @@ private theorem trimCost (n a p:ℕ):
     omega
    rw[v,add_mul (n+1) 1 (p+1),one_mul,add_mul _ (n+1) a]
    omega
-private theorem fit (f:uol t b z ix) (de:δ≤4*ix+2) (s:63086000+8*t≤ S+246000)
+private theorem fit (f:uol t b z ix) (de:δ≤4*ix+2) (s:63084420+8*t≤ S+251600)
   (j:Fin 3) (k:Fin 2):trim (nn j k) (ws b z ix-2*(b+z)) (pp t b z ix δ S j k)*(ws b z ix-2*(b+z))≤ pp t b z ix δ S j k:=by
  unfold trim
  split
  ·assumption
  rcases f with ⟨ta,tb,bb,zz,ii,bz,cost65⟩
  fin_cases j<;>fin_cases k<;>norm_num[nn,pp,W,R,ws]<;>ring_nf<;>omega
-private theorem pay (f:uol t b z ix) (de:δ≤4*ix+2) (s:63086000+8*t≤ S+246000)
+private theorem pay (f:uol t b z ix) (de:δ≤4*ix+2) (s:63084420+8*t≤ S+251600)
   (j:Fin 3) (k:Fin 2):
   2*pp t b z ix δ S j k+2*70*(b+z)+4*j.val*W t b z ix δ+k.val*R t b z ix δ ≤
   2*(S+68*z-1-6*(b+z))+12*(b+z)+(52*j.val+5*k.val)*(b+z):=by
  rcases f with ⟨ta,tb,bb,zz,ii,bz,cost65⟩
  fin_cases j<;>fin_cases k<;>norm_num[pp,W,R,ws]<;>ring_nf<;>omega
-private def lay (f:uol t b z ix) (de:δ≤4*ix+2) (s:63086000+8*t≤ S+246000):Layout where
+private def lay (f:uol t b z ix) (de:δ≤4*ix+2) (s:63084420+8*t≤ S+251600):Layout where
  D:=b+z
  ws:=ws b z ix
  R:=R t b z ix δ
@@ -841,7 +841,7 @@ private def lay (f:uol t b z ix) (de:δ≤4*ix+2) (s:63086000+8*t≤ S+246000):L
     (by fin_cases j<;>fin_cases k<;>decide)
  fit:=fit f de s
  pay:=pay f de s
-private theorem dim (f:uol t b z ix) (de:δ≤4*ix+2) (s:63086000+8*t≤ S+246000):
+private theorem dim (f:uol t b z ix) (de:δ≤4*ix+2) (s:63084420+8*t≤ S+251600):
   (lay f de s).ceiling≤124∧(lay f de s).col 1≤69∧(lay f de s).col 2≤12:=by
  have col (j:Fin 3):(lay f de s).col j≤max (2*nn j 0) (5+2*nn j 1):=
   max_le_max (Nat.mul_le_mul_left _ (trimLe _ _ _)) (Nat.add_le_add_left (Nat.mul_le_mul_left _ (trimLe _ _ _)) _)
@@ -863,7 +863,7 @@ private theorem cents (N U S V C:ℕ):
  have y:=Nat.mul_le_mul_left (N+1) p
  have z:=(show ∀ x y:ℕ,x≤ x-y+y from by omega) ((N+1)*((2*S-2+V-C)/2+1)) (((N+1)*N/2)*U)
  linarith only[y,z]
-private theorem cells (f:uol t b z ix) (de:δ≤4*ix+2) (s:63086000+8*t≤ S+246000):
+private theorem cells (f:uol t b z ix) (de:δ≤4*ix+2) (s:63084420+8*t≤ S+251600):
   404*S+15286*z≤2*(lay f de s).count+fee t b z ix δ:=by
  have each (j:Fin 3) (k:Fin 2):2*(nn j k+1)*(S+68*z)+(nn j k+1)*((52*j.val+5*k.val)*(b+z))
    ≤2*cell (lay f de s) j k+(nn j k+1)*(1+(2*70*(b+z)+4*j.val*W t b z ix δ+k.val*R t b z ix δ))
@@ -884,7 +884,7 @@ private theorem cells (f:uol t b z ix) (de:δ≤4*ix+2) (s:63086000+8*t≤ S+246
  unfold fee
  linarith only[bu,a00,a01,a10,a11,a20,a21]
 private def amt (t b z ix δ T:ℕ):=2*T-(W t b z ix δ+3*(b+z))
-private theorem positive (f:uol t b z ix) (de:δ≤4*ix+2) (tr:6912020+2*t≤ T+246000) (tight:13631475+4*b+17*z+ix+3*t+3*δ≤2*T):
+private theorem positive (f:uol t b z ix) (de:δ≤4*ix+2) (tr:6912099+2*t≤ T+251600) (tight:13631475+4*b+17*z+ix+3*t+3*δ≤2*T):
   2≤ amt t b z ix δ T:=by
  rcases f with ⟨ta,tb,bb,zz,ii,bz,cost65⟩
  unfold amt W
@@ -892,11 +892,11 @@ private theorem positive (f:uol t b z ix) (de:δ≤4*ix+2) (tr:6912020+2*t≤ T+
 -- Spend the extra 32 orders once on the length. Raising k by the same
 -- amount keeps the second inequality valid even without any new credit there.
 private theorem offer {c cut:ℕ} (f:uol t b z ix) (de:δ≤4*ix+2)
-  (s:63086000+8*t≤ S+246000)
-  (tr:6912020+2*t≤ T+246000)
+  (s:63084420+8*t≤ S+251600)
+  (tr:6912099+2*t≤ T+251600)
   (tight:13631475+4*b+17*z+ix+3*t+3*δ≤2*T)
   (room:2*c+44*amt t b z ix δ T+fee t b z ix δ<404*S+12224*cut):uADR t b z ix δ S T c cut:=by
- have s₁:63086000+8*t≤ (S+32*cut)+246000:=by omega
+ have s₁:63084420+8*t≤ (S+32*cut)+251600:=by omega
  obtain ⟨ht,hc,hd⟩:=dim f de s₁
  have hk:=positive f de tr tight
  refine ⟨lay f de s₁,2*amt t b z ix δ T+32*cut,rfl,rfl,rfl,?_,rfl,ht,hc,hd,
@@ -917,20 +917,20 @@ private theorem offer {c cut:ℕ} (f:uol t b z ix) (de:δ≤4*ix+2)
  ·have:=cells f de s₁
   omega
 def uABt (t b z ix δ S T E cut c₀ c₁:ℕ) (bonus:ℕ:=0):Prop:=
- 2*(36*c₀+14*c₁)+50*fee t b z ix δ+5656*(7250020+2*E) <
-   50*(404*S+44*(W t b z ix δ+3*(b+z)))+1256*T+656448*cut+611200*bonus
+ 2*(39*c₀+11*c₁)+50*fee t b z ix δ+4444*(7241999+2*E) <
+   50*(404*S+44*(W t b z ix δ+3*(b+z)))+44*T+646752*cut+611200*bonus
 theorem uDKV {t b z ix δ S T E cut c₀ c₁ bonus:ℕ}
-  (cost:2*(36*c₀+14*c₁)+50*(15635301307+13826*b+16551*z+1177*t+1177*δ+10203*ix)+5656*(7250020+2*E) <
-   50*(404*S+44*(13631473+b+14*z+ix+3*t+3*δ+3*(b+z)))+1256*T+656448*cut+611200*bonus):
+  (cost:2*(39*c₀+11*c₁)+50*(15635301307+13826*b+16551*z+1177*t+1177*δ+10203*ix)+4444*(7241999+2*E) <
+   50*(404*S+44*(13631473+b+14*z+ix+3*t+3*δ+3*(b+z)))+44*T+646752*cut+611200*bonus):
   uABt t b z ix δ S T E cut c₀ c₁ bonus:=cost
 /-- With six copies of the residual degree in the second plan, each
     cancelled degree supplies eight additional units to the second offer. -/
-theorem offers {cut bonus:ℕ} (f:uol t b z ix) (de:δ≤4*ix+2) (e:E+3*1476580=4*1048575+t+66440)
-  {Debt:ℕ} (s:64438000+8*E≤ S+Debt) (sd:Debt≤137300) (tr:7250020+2*E+Debt≤ T+246000)
+theorem offers {cut bonus:ℕ} (f:uol t b z ix) (de:δ≤4*ix+2) (e:E+3*1476501=4*1048575+t+70253)
+  {Debt:ℕ} (s:64404020+8*E≤ S+Debt) (sd:Debt≤141200) (tr:7241999+2*E+Debt≤ T+251600)
   (tight:13631475+4*b+17*z+ix+3*t+3*δ≤2*T)
   (cost:uABt t b z ix δ S T E cut c₀ c₁ bonus):
-  uADR t b z ix δ S T c₀ (cut+bonus)∨uADR t b z ix δ (S+T+8*cut-(7250020+2*E)) T c₁ (cut+bonus):=by
- have ht:6912020+2*t≤ T+246000:=by omega
+  uADR t b z ix δ S T c₀ (cut+bonus)∨uADR t b z ix δ (S+T+8*cut-(7241999+2*E)) T c₁ (cut+bonus):=by
+ have ht:6912099+2*t≤ T+251600:=by omega
  by_cases a:2*c₀+44*amt t b z ix δ T+fee t b z ix δ<404*S+12224*(cut+bonus)
  ·exact Or.inl (offer f de (by omega) ht tight a)
  refine Or.inr (offer f de (by omega) ht tight ?_)

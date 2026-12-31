@@ -7,8 +7,8 @@ namespace ProximityPrize.SubmissionBinaryLower.uvB
 noncomputable section
 set_option maxHeartbeats 70000000
 set_option maxRecDepth 8000
-theorem LB {a b : Int} (h : a < b → False) : b ≤ a := Int.not_lt.mp h
-theorem XF {p : Prop} (h : False) : p := False.elim h
+theorem LB{a b:Int}(h:a < b->False):b<=a:=Int.not_lt.mp h
+theorem XF{p:Prop}(h:False):p:=False.elim h
 def xv0:FQ.E:=.v 0
 def xv1:FQ.E:=.v 1
 def xv2:FQ.E:=.v 2
@@ -614,20 +614,20 @@ def Aey:FQ.R:=.le xv8 (.k 1653)
 def Aez:FQ.R:=.le xv8 (.k 22)
 def AeE:FQ.R:=.le xv9 (.k 239)
 @[reducible] def Afv:List FQ.C:=[⟨[AC,AI],[1,1]⟩,⟨[AI,AC],[1,1]⟩,⟨[Yi,Sg],[1,1]⟩,⟨[Gr,Ft],[1,1]⟩,⟨[Oh,Lk],[1,1]⟩,⟨[Of,Lj],[1,1]⟩]
-theorem Afw:FQ.allOk 1 Afv=true:=by decide +kernel
+theorem Afw:FQ.allOk 1 Afv=true:=by decide+kernel
 @[reducible] def Afx:List FQ.C:=[⟨[AI,AY,CE],[2,1,1]⟩,⟨[AJ,AY,CF],[1,1,1]⟩,⟨[AC,A4,E9],[1,2,1]⟩,⟨[BI,AC,CD],[1,1,1]⟩,⟨[AI,CE,AY],[2,1,1]⟩,⟨[IH,Jo,Acy],[4,1,1]⟩,⟨[IH,Jo,AcC],[4,1,1]⟩,⟨[IH,Jo,P3],[4,1,1]⟩,⟨[AC,P2,CD],[1,1,1]⟩,⟨[IG,Jo,Acw],[4,1,1]⟩,⟨[IG,Jo,AcB],[4,1,1]⟩,⟨[IG,Jo,AcE],[4,1,1]⟩,⟨[Yv,F1,A4],[1,2,1]⟩,⟨[An,Y2,A4],[2,1,1]⟩,⟨[AJ,Uf,Aa1],[1,1,1]⟩,⟨[AJ,L2,Pw],[1,1,1]⟩,⟨[AI,Y1,Ao],[1,1,2]⟩,⟨[Y3,Ao,Acq],[1,2,1]⟩,⟨[Ty,AaY,A4],[1,1,2]⟩,⟨[AJ,TQ,Aa0],[1,1,1]⟩,⟨[AC,BI,CD],[1,1,1]⟩,⟨[Fs,NU,Pu],[1,1,1]⟩]
-theorem Afy:FQ.allOk 2 Afx=true:=by decide +kernel
+theorem Afy:FQ.allOk 2 Afx=true:=by decide+kernel
 @[reducible] def Afz:List FQ.C:=[⟨[BW,CK],[1,1]⟩,⟨[Ff,EC],[1,1]⟩,⟨[QI,YI],[1,1]⟩,⟨[AJ,Iw,A4,Dv],[3,1,1,2]⟩,⟨[Yu,Za],[1,1]⟩,⟨[QK,YR],[1,1]⟩,⟨[YR,QK],[1,1]⟩,⟨[Ys,Y9],[1,1]⟩,⟨[QJ,YO],[1,1]⟩,⟨[YO,QJ],[1,1]⟩,⟨[AJ,BY,V9,Bw],[3,1,1,3]⟩]
-theorem AfA:FQ.allOk 3 Afz=true:=by decide +kernel
+theorem AfA:FQ.allOk 3 Afz=true:=by decide+kernel
 @[reducible] def AfD:List FQ.C:=[⟨[An,Ao,Dx,CS,AL,AK],[4,1,1,1,2,3]⟩,⟨[Ix,CN,Hi,Ab,DK,Kx],[12,-6,1,-6,2,10]⟩,⟨[An,Ao,Dx,CS,AK,AL],[4,1,1,1,3,2]⟩,⟨[AJ,Ao,Bg,YW,AbU,L1],[2,7,3,1,2,3]⟩,⟨[IH,CN,Rz,Cf,Ui,Qs],[8,-4,1,4,4,8]⟩,⟨[Ix,QO,H3,A7,IF,Adc],[12,1,6,-6,2,10]⟩,⟨[AJ,DL,Kv,U2,M0,AbI],[2,2,1,1,1,2]⟩,⟨[IG,QP,H3,A7,IF,Adf],[12,1,6,-6,2,10]⟩,⟨[Dm,FJ,Cf,IB,Adq,Rx],[-4,4,4,8,8,1]⟩]
-theorem AfE:FQ.allOk 5 AfD=true:=by decide +kernel
+theorem AfE:FQ.allOk 5 AfD=true:=by decide+kernel
 @[reducible] def AfF:List FQ.C:=[⟨[AJ,Ao,Ea,DY,A7,A8],[2,1,1,1,-3,1]⟩,⟨[An,E6,Fn,De,A8,A7],[1,1,1,2,-3,1]⟩,⟨[BA,Qu,Dn,A8,Pj],[1,1,-5,1,1]⟩,⟨[An,GN,V4,SJ,Aas,XE,Qz],[1,1,4,-2,1,1,3]⟩,⟨[An,CR,C1,Zv,Aca],[4,4,4,1,4]⟩,⟨[An,CR,C1,OF,PX],[4,4,4,1,4]⟩,⟨[An,AV,Av,II,Ia,HI,KE],[3,2,3,4,1,1,6]⟩,⟨[AJ,Ao,Ea,A7,A8,DY],[2,1,1,-3,1,1]⟩,⟨[AJ,IB,BM,RT,Bs,C5,AbP],[10,12,-6,1,-6,2,10]⟩,⟨[An,BA,Lt,Dn,M3,NV,G7],[1,1,-1,-1,1,1,3]⟩,⟨[AJ,Ao,Bg,II,HH,AbT,C4],[5,3,3,4,1,6,3]⟩,⟨[AJ,Ao,Bg,Aw,M7,HJ,PW],[5,3,3,3,4,1,6]⟩,⟨[AJ,DL,BM,Hp,Bs,C5,Kd],[10,12,-6,1,-6,2,10]⟩,⟨[An,Dn,Aao,Eb,AdE,A8],[1,-3,1,2,1,1]⟩,⟨[BA,II,Ax,Ao,LJ,KE,EE],[1,4,3,3,1,6,2]⟩,⟨[EE,M6,AbL,Tc,Ao,C4,Eb],[3,4,6,1,3,3,5]⟩,⟨[An,Ao,Ade,II,S6,If,CW],[3,3,6,4,1,2,1]⟩,⟨[Wn,Gb,G6,S9,Ml,AbJ,Ay],[3,4,5,1,3,6,3]⟩,⟨[Ph,Ay,P4,G6,A7,Bs],[1,1,1,2,-3,1]⟩,⟨[AJ,IB,BM,RS,AbS,Bs,C5],[10,12,-6,1,10,-6,2]⟩,⟨[AJ,F5,BM,RR,Bs,C5,AbQ],[10,12,-6,1,-6,2,10]⟩,⟨[AJ,Ao,Bg,Aw,Wm,HJ,Ab9],[5,3,3,3,4,1,6]⟩,⟨[AJ,Ao,AbG,U9,Pg,Mk,Zw],[4,4,4,4,4,4,1]⟩,⟨[Dm,Ab,Eb,M4,IB,AbK,RP],[-6,-6,10,2,12,10,1]⟩,⟨[EE,MK,Iz,PS,Ti,AO,Ao],[3,4,3,6,1,5,3]⟩]
-theorem AfG:FQ.allOk 6 AfF=true:=by decide +kernel
+theorem AfG:FQ.allOk 6 AfF=true:=by decide+kernel
 @[reducible] def AfH:List FQ.C:=[⟨[An,AV,Av,V4,FE,FA,FX,AdJ],[3,3,5,6,1,-1,1,9]⟩,⟨[An,AV,Ir,Ade,HF,EM,Hy,Ay],[3,3,1,9,1,6,-1,5]⟩,⟨[Dm,A7,AbN,Acs,Gb,VM,Ab,AO],[-1,-5,3,1,2,1,-1,3]⟩,⟨[Dt,HB,Hq,RX,Pv,LZ,AL,KF],[4,12,8,-3,4,4,12,12]⟩,⟨[An,GN,II,CW,HK,XU,IT,Aee],[3,3,4,3,1,2,3,8]⟩,⟨[An,AV,Av,II,FE,FA,FX,QA],[3,3,5,6,1,-1,1,9]⟩,⟨[AJ,BY,II,Ep,KD,Kk,Ab,A8],[3,1,2,-1,1,3,-5,-1]⟩,⟨[Dm,AbL,Ad3,Bo,Ta,Hq,FK,RQ],[12,4,12,12,4,8,4,-3]⟩,⟨[An,BX,XI,Tk,PQ,Ad2,EM,XS],[3,3,3,1,3,8,4,2]⟩,⟨[AC,Ao,Tn,Vp,Lv,EG,AL,QS],[17,2,2,1,-62,62,22,-4]⟩,⟨[AI,Ao,Tm,A8,MV,VK,Ml,QT],[22,2,2,-62,17,1,62,-4]⟩,⟨[An,Tl,A8,MV,AK,VL,Ml,QR],[2,2,-62,17,22,1,62,-4]⟩,⟨[AJ,Ao,Bg,V4,Ep,We,AaC,Ace],[1,3,2,2,-1,2,1,3]⟩,⟨[An,Ao,LM,Aed,CW,If,Pf,AdC],[39,1,1,1,1,38,8,4]⟩,⟨[An,Ao,LM,Aeb,CW,If,Pf,AdD],[39,1,1,1,1,38,8,4]⟩]
-theorem AfI:FQ.allOk 7 AfH=true:=by decide +kernel
+theorem AfI:FQ.allOk 7 AfH=true:=by decide+kernel
 @[reducible] def AfL:List FQ.C:=[⟨[An,AV,Av,Aw,Bx,F7,Bu,Le,Aej],[14,6,6,2,2,12,-6,1,10]⟩,⟨[An,AV,Av,Bc,F6,Mm,Lu,Rr,Cg],[14,6,2,2,2,5,-1,1,1]⟩,⟨[An,AV,Av,Aw,Bx,EL,Bu,Hm,Aep],[14,6,6,2,2,12,-6,1,10]⟩,⟨[An,AV,Av,Bc,F9,Mm,Lu,Rs,Cg],[14,6,2,2,2,5,-1,1,1]⟩,⟨[HL,Eb,Aan,Aw,Az,Ach,Vy,Ad1,Zb],[1,3,12,1,43,4,43,1,1]⟩,⟨[EE,S7,Hx,Aef,Ao,S2,Vr,R1],[8,4,8,12,12,12,4,-3]⟩,⟨[ED,Ek,Ax,EG,Az,EA,Aw,R6,M1],[5,-1,2,6,14,2,1,1,2]⟩,⟨[An,Vt,Ic,Ax,Va,Ay,RZ,SC,IE],[14,5,6,1,2,2,1,-1,2]⟩,⟨[An,AV,Av,Bc,Bt,SN,Ru,FJ,AP],[14,6,2,2,4,8,1,10,4]⟩,⟨[AJ,Du,Dr,SA,Z7,CM,DH,Aea],[14,4,12,8,3,6,6,12]⟩,⟨[Bc,Hb,Pp,LK,Av,An,AV,Bi,Ro],[2,4,1,1,2,51,43,1,-1]⟩,⟨[Bc,Hb,Pp,LK,Av,An,AV,Bi,YG],[2,4,1,1,2,51,43,1,1]⟩,⟨[Aaj,Adb,Vm,Vs,Bi,AdC,Ad7,AdR,AN],[28,40,1,195,195,20,12,3,24]⟩,⟨[Bc,Hb,Pp,LK,Av,An,AV,Bi,Rn],[2,4,1,1,2,51,43,1,-1]⟩,⟨[Bc,Hb,Pp,LK,Av,An,AV,Bi,Rp],[2,4,1,1,2,51,43,1,-1]⟩,⟨[Bc,Hb,Pp,LK,Av,An,AV,Bi,YP],[2,4,1,1,2,51,43,1,1]⟩,⟨[An,Vl,YB,Ic,ZY,Adg,Bo,AdZ],[155,1,6,155,10,60,30,3]⟩,⟨[ED,Ek,Ax,EG,Az,EA,Aw,R7,Wq],[5,-1,2,6,14,2,1,1,2]⟩,⟨[An,Ao,FT,QV,Az,FV,FO,Fz,Ga],[14,1,6,1,2,5,2,-1,2]⟩]
-theorem AfM:FQ.allOk 8 AfL=true:=by decide +kernel
+theorem AfM:FQ.allOk 8 AfL=true:=by decide+kernel
 @[reducible] def AfN:List FQ.C:=[⟨[An,Ao,Av,CU,ID,Dz,Ds,RM,Aez,XN],[14,6,2,2,12,6,-6,1,16,6]⟩,⟨[AJ,Ao,Bg,Aw,Ax,Bz,Ga,Bv,Lf,GS],[10,14,6,6,2,2,12,-6,1,10]⟩,⟨[An,Ao,Av,CU,EL,Dz,Ds,Ho,KJ,IX],[14,6,2,2,12,6,-6,1,16,6]⟩,⟨[An,Fg,EF,FF,FB,ST,Sd,XT,KK,J4],[3,1,3,1,4,4,-1,2,4,1]⟩,⟨[AJ,Ao,Bg,Aw,Ax,Bz,V8,Bv,RV,Acm],[10,14,6,6,2,2,12,-6,1,10]⟩,⟨[AJ,Ao,Bg,CO,SH,Sa,FZ,GM,Acd,Aey],[20,42,42,25,50,-10,15,1,5,2]⟩,⟨[AJ,Ao,Bg,Aw,By,EM,Fy,RN,Ack,Cg],[10,14,6,2,2,12,-6,1,10,6]⟩,⟨[AJ,Ao,Bg,CO,Fw,Li,FZ,GM,Kk,QF],[20,42,42,25,50,-10,15,1,5,2]⟩,⟨[An,Acx,S8,S2,Hx,AdI,Ab7,XR,VI,QQ],[3,4,1,4,4,1,1,2,3,-1]⟩,⟨[JL,Hr,Ig,AA,SY,It,De,Ad9,Acb,QM],[1,25,42,42,50,15,20,2,5,-10]⟩,⟨[EE,Ao,AbH,Ax,SR,De,Bi,ID,Vc,Sb],[6,14,10,6,-6,10,2,12,2,1]⟩,⟨[BA,CO,Ao,Aec,Ay,Vb,Bi,M2,XM,Se],[6,-6,14,16,6,2,2,12,6,1]⟩,⟨[Dm,Fo,Ad0,Az,Vf,AA,IB,Cf,VO,RP],[-4,24,20,56,8,8,8,4,24,-1]⟩,⟨[AJ,Ao,Bg,Aw,Ax,F9,Mj,Lz,R4,GS],[8,16,8,4,4,12,2,-6,1,10]⟩,⟨[AJ,Ao,Av,Aw,V5,H9,HC,RW,CM,Acl],[8,8,4,4,12,2,-6,1,8,10]⟩,⟨[EE,Ao,Mf,AO,Az,SM,Av,Ga,Acn,Lb],[6,14,2,10,6,-6,2,12,10,1]⟩]
-theorem AfO:FQ.allOk 9 AfN=true:=by decide +kernel
+theorem AfO:FQ.allOk 9 AfN=true:=by decide+kernel
 end
 end ProximityPrize.SubmissionBinaryLower.uvB

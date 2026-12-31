@@ -16,28 +16,28 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace ubr
 open Matrix
-variable {S:Finset K} {q:ℕ} (f:ubr S q)
+variable {S:Finset K}{q:ℕ}(f:ubr S q)
 noncomputable section
 namespace udK
-variable {f} (s:f.udK)
-theorem bothFlat (hard:f.Hard) (wider:f.Wider) (gready:f.urN)
-  (hq:q=1∨q=2) (hs:10000000000≤ S.card) (flat: ∀i,s.T i=0):
-  ∃U:Finset K,∃sub:U⊆S,500000000≤ U.card∧(f.restrict sub).Dependent:=by
+variable {f}(s:f.udK)
+theorem bothFlat(hard:f.Hard)(wider:f.Wider)(gready:f.urN)
+  (hq:q=1\/q=2)(hs:10000000000<=S.card)(flat: ∀i,s.T i=0):
+  ∃U:Finset K,∃sub:U⊆S,500000000<=U.card/\(f.restrict sub).Dependent:=by
  rcases s.normalizeSquare hard gready hq (by omega) flat with ⟨U,sub,large,dep⟩|⟨t,P,mass,n,k,lower⟩
- ·exact ⟨U,sub,by omega,dep⟩
- obtain ⟨g⟩:=t.uux mass P n k
- obtain ⟨r,⟨l⟩⟩:=g.prepared hard.1 gready hq (by omega)
- obtain ⟨j⟩:=Square.frame l (Finset.card_pos.mp (by omega))
- obtain ⟨U,us,cap,A,an,ad,cut⟩:=j.pick gready hq hs wider
- refine ⟨U,us,cap,?_⟩
+ ·exact⟨U,sub,by omega,dep⟩
+ obtain⟨g⟩:=t.uux mass P n k
+ obtain⟨r,⟨l⟩⟩:=g.prepared hard.1 gready hq (by omega)
+ obtain⟨j⟩:=Square.frame l (Finset.card_pos.mp (by omega))
+ obtain⟨U,us,cap,A,an,ad,cut⟩:=j.pick gready hq hs wider
+ refine⟨U,us,cap,?_⟩
  by_contra nd
- obtain ⟨D,dn,dd,dv,du⟩:=t.uDyr us nd A cut
+ obtain⟨D,dn,dd,dv,du⟩:=t.uDyr us nd A cut
  have sh:=lower l.cap l.limits
  rw[g.dn,natDegree_pow] at sh
  exact j.close (by omega) D A dn an dd ad dv du
@@ -48,14 +48,14 @@ section
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
 namespace ubr
-variable {S:Finset K} {q:ℕ} (f:ubr S q)
-theorem uCHi (hard:f.Hard) (wider:f.Wider) (gready:f.urN)
-  (hq:q=1∨q=2) (hs:10000000000≤ S.card):
-  ∃U:Finset K,∃sub:U⊆S,100000000≤ U.card∧(f.restrict sub).Dependent:=by
+variable {S:Finset K}{q:ℕ}(f:ubr S q)
+theorem uCHi(hard:f.Hard)(wider:f.Wider)(gready:f.urN)
+  (hq:q=1\/q=2)(hs:10000000000<=S.card):
+  ∃U:Finset K,∃sub:U⊆S,100000000<=U.card/\(f.restrict sub).Dependent:=by
  apply f.uBN5 hard gready.1 gready.2.1 hq hs
  intro s flat
- obtain ⟨U,sub,sz,dep⟩:=s.bothFlat hard wider gready hq hs flat
- exact ⟨U,sub,by omega,dep⟩
+ obtain⟨U,sub,sz,dep⟩:=s.bothFlat hard wider gready hq hs flat
+ exact⟨U,sub,by omega,dep⟩
 end ubr
 end
 end ProximityPrize.SubmissionBinaryLower.ubQ.ub2
@@ -74,37 +74,37 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1300000
 namespace ubr
 open Matrix
-variable {S:Finset K} {q:ℕ} {f:ubr S q}
+variable {S:Finset K}{q:ℕ}{f:ubr S q}
 noncomputable section
 namespace udK
 variable {s:f.udK}
 namespace Square
-variable (g:s.Square) {r:f.Rich} (p:Parts (s:=s) r)
+variable (g:s.Square){r:f.Rich}(p:Parts (s:=s) r)
 section
-theorem op_L47 (a κ J:K[X]):
+theorem op_L47(a κ J:K[X]):
   op a κ J=a*L κ (a*J)+a.derivative^2*J:=by
  rw[u4F]
  unfold L op
  ring
-theorem uAVz (a κ J E:K[X]):
+theorem uAVz(a κ J E:K[X]):
   op (a*E) κ (E*J)=E^3*op a κ J:=by
  have sq:L κ (E^2)=E.derivative^2:=by rw[L,ulk,uc9,mul_zero,add_zero]
  rw[op_L47,op_L47,show a*E*(E*J)=E^2*(a*J) by ring,u4F,
   sq,uc9,zero_mul,add_zero,derivative_mul,add_pow_char _ _ 2]
  linear_combination a^2*E*J*E.derivative^2*CharTwo.two_eq_zero (R:=K[X])
-theorem uCcl (a κ J:K[X]) (flat:L κ a=0):
+theorem uCcl(a κ J:K[X])(flat:L κ a=0):
   op a κ (J^2)=(a*J).derivative^2:=by
  have sq:L κ (J^2)=J.derivative^2:=by rw[L,ulk,uc9,mul_zero,add_zero]
  rw[op_L47,u4F,flat,sq,uc9,zero_mul,mul_zero,derivative_mul,add_pow_char _ _ 2]
  ring
-theorem op_H47 (a κ b E l m:K[X]) (en:E≠0) (ln:l≠0)
-  (flat:L κ (a*E)=0) (mm:m^2=b*l*E):
+theorem op_H47(a κ b E l m:K[X])(en:E≠0)(ln:l≠0)
+  (flat:L κ (a*E)=0)(mm:m^2=b*l*E):
   E*l^2*op a κ (l*b^3)=b^2*(a*l*m).derivative^2:=by
  have rel:E*(l*b^3)=(m*b)^2:=by rw[mul_pow,mm];ring
  have id:l^2*((a*E)*(m*b))=m^2*(a*l*m):=by
@@ -114,13 +114,13 @@ theorem op_H47 (a κ b E l m:K[X]) (en:E≠0) (ln:l≠0)
   uc9,zero_mul,zero_add] at d
  have o:=uAVz a κ (l*b^3) E
  rw[rel,uCcl _ _ _ flat] at o
- have op:=congrArg (fun x:K[X]=> x^2) d
+ have op:=congrArg (fun x:K[X]=>x^2) d
  rw[mul_pow,mul_pow,mm,o] at op
  apply mul_left_cancel₀ (pow_ne_zero 2 (mul_ne_zero en ln))
  linear_combination op
-theorem uCcg (a κ b E l m H G t δ n R:K[X])
-  (en:E≠0) (ln:l≠0) (bn:b≠0) (tn:t≠0)
-  (flat:L κ (a*E)=0) (mm:m^2=b*l*E)
+theorem uCcg(a κ b E l m H G t δ n R:K[X])
+  (en:E≠0)(ln:l≠0)(bn:b≠0)(tn:t≠0)
+  (flat:L κ (a*E)=0)(mm:m^2=b*l*E)
   (opq:(b*t)^4*(G^4*E)=(H*b*t*(R*t+δ*n))^2*op a κ (l*b^3)):
   H*(R*t+δ*n)*(a*l*m).derivative=t*E*l*G^2:=by
  have d:=op_H47 _ _ _ _ _ _ en ln flat mm
@@ -129,71 +129,71 @@ theorem uCcg (a κ b E l m H G t δ n R:K[X])
  linear_combination -E*l^2*opq-(H*b*t*(R*t+δ*n))^2*d
 end
 section
-theorem uAdt (A β Fp d M γ m h t:K[X]):
+theorem uAdt(A β Fp d M γ m h t:K[X]):
   (A^2*Fp^2+M*β^2*d^2+γ*m*h*t)^2+M*(A*d+β*Fp)^4=
   (A^4+M*β^4)*(Fp^4+M*d^4)+γ^2*m^2*h^2*t^2:=by
  rw[add_pow_char _ _ 2,add_pow_char _ _ 2,
    show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2]
  ring
-theorem uB7g (x y M t J:K[X]) (md:IsUnit M.derivative)
-  (eq:x^2+M*y^4=t^4*J):t∣y∧t^2∣x:=by
+theorem uB7g(x y M t J:K[X])(md:IsUnit M.derivative)
+  (eq:x^2+M*y^4=t^4*J):t∣y/\t^2∣x:=by
  have d0:=congrArg derivative eq
  rw[derivative_add,uc9,zero_add,derivative_mul,ufG,
   mul_zero,add_zero,derivative_mul (f:=t^4),ufG,zero_mul,zero_add] at d0
  have dl:t^4∣y^4:=md.dvd_mul_left.mp ⟨_,d0⟩
  have dL:t^4∣x^2:=by
-  refine ⟨J-M*(Classical.choose dl),?_⟩
+  refine⟨J-M*(Classical.choose dl),?_⟩
   linear_combination eq-M*Classical.choose_spec dl
  rw[show t^4=(t^2)^2 by ring] at dL
- exact ⟨(UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:4≠0)).mp dl,
+ exact⟨(UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:4≠0)).mp dl,
   (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp dL⟩
-theorem uCTa (a b E l m A β γ M t v h Fp d:K[X])
+theorem uCTa(a b E l m A β γ M t v h Fp d:K[X])
   (md:IsUnit M.derivative)
-  (ae:γ^2*a*E=A^4+M*β^4) (be:m^2=b*l*E)
+  (ae:γ^2*a*E=A^4+M*β^4)(be:m^2=b*l*E)
   (jet:t^2*(l*v)=Fp^4+M*d^4)
   (row:t^2∣a*v+b*h^2):
-  t^2∣d^4∧t∣A*d+β*Fp∧t^2∣A^2*Fp^2+M*β^2*d^2+γ*m*h*t:=by
- obtain ⟨P,ep⟩:=row
+  t^2∣d^4/\t∣A*d+β*Fp/\t^2∣A^2*Fp^2+M*β^2*d^2+γ*m*h*t:=by
+ obtain⟨P,ep⟩:=row
  have dj:=congrArg derivative jet
  rw[derivative_mul,uc9,zero_mul,zero_add,derivative_add,
   ufG,zero_add,derivative_mul (f:=M),ufG,mul_zero,add_zero] at dj
  have dd:t^2∣d^4:=md.dvd_mul_left.mp ⟨_,dj.symm⟩
- refine ⟨dd,uB7g (A^2*Fp^2+M*β^2*d^2+γ*m*h*t) (A*d+β*Fp) M t (γ^2*E*l*P) md ?_⟩
- rw[uAdt,←ae,←jet,be]
+ refine⟨dd,uB7g (A^2*Fp^2+M*β^2*d^2+γ*m*h*t) (A*d+β*Fp) M t (γ^2*E*l*P) md ?_⟩
+ rw[uAdt,<-ae,<-jet,be]
  linear_combination γ^2*E*l*t^2*ep
 namespace Parts
 variable (p:Parts (s:=s) r)
-def FF (z:K):=part p.A (C (z^q))
-def BB (z:K):=part p.B (C (z^q))
-def dd (z:K):=g.hz z+p.BB z
-theorem zw (z:K):
+def FF(z:K):=part p.A (C (z^q))
+def BB(z:K):=part p.B (C (z^q))
+def dd(z:K):=g.hz z+p.BB z
+theorem zw(z:K):
   r.l*s.wz z=p.FF z^4+Ndom*p.BB z^4:=by
  unfold FF BB wz part zc47
  rw[show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,add_pow_char_pow _ _ 2 2]
  linear_combination p.eq 0+C (z^q)^4*p.eq 1
-theorem jet (z:K):
+theorem jet(z:K):
   g.t^2*(r.l*s.vz z)=p.FF z^4+Ndom*(p.dd g z)^4:=by
  have e:=p.zw z
  rw[g.wz_formula] at e
  unfold dd
- rw[show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,←r.hl] at *
+ rw[show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,<-r.hl] at *
  linear_combination e-r.l*f.H*(g.hz z)^4*CharTwo.two_eq_zero (R:=K[X])
 end Parts
 end
 section
 open ucb
 section
-theorem uDda (σ:ubh D):
+theorem uDda(σ:ubh D):
   loc (ugY D)=loc (off σ)*loc (ueL σ):=by
  have hd:Disjoint (off σ) (ueL σ):=by
   refine Finset.disjoint_left.mpr ?_
   intro x h g
-  exact (Finset.mem_filter.mp h).2.2 (Finset.mem_filter.mp g).1
+  exact(Finset.mem_filter.mp h).2.2 (Finset.mem_filter.mp g).1
  have e:ugY D=off σ∪ueL σ:=by
   ext x;by_cases g:x∈planeIndices σ<;>simp[ugY,off,ueL,g]
  rw[e,loc,Finset.prod_union hd]
  rfl
-structure AbRow (g:s.Square) (p:Parts (s:=s) r) (z:K) where
+structure AbRow (g:s.Square)(p:Parts (s:=s) r)(z:K) where
  hz:z∈S
  wide:f.Wide
  D:ubN
@@ -209,13 +209,13 @@ structure AbRow (g:s.Square) (p:Parts (s:=s) r) (z:K) where
  lh:r.l=loc (low D)
  hh:f.H=loc (off σ)*loc (ueL σ)
  mh1:r.M1 z=Mi D 1
-theorem uBSx (wide:f.Wide) (h:f.utM):
-  ∃ r:f.Rich,∃ wt:ℕ,∃ orders:I→ℕ,∀ t:Parts (s:=s) r,∀z∈S,∃ y:AbRow g t z,cost y.D+r.l.natDegree=wt∧y.D.k=orders:=by
- obtain ⟨_,_,u,wt,orders,h⟩:=h
- refine ⟨u,wt+1-5242875+u.l.natDegree,orders,?_⟩
+theorem uBSx(wide:f.Wide)(h:f.utM):
+  ∃ r:f.Rich,∃ wt:ℕ,∃ orders:I→ℕ,∀ t:Parts (s:=s) r,∀z∈S,∃ y:AbRow g t z,cost y.D+r.l.natDegree=wt/\y.D.k=orders:=by
+ obtain⟨_,_,u,wt,orders,h⟩:=h
+ refine⟨u,wt+1-5242875+u.l.natDegree,orders,?_⟩
  intro t z hz
- obtain ⟨D,σ,⟨w,flat,nop,_,_,_,tail⟩,eqwt,ok,a,b,c,h1,_,_,_,_,hh⟩:=h z hz
- obtain ⟨e⟩:=w.cool flat
+ obtain⟨D,σ,⟨w,flat,nop,_,_,_,tail⟩,eqwt,ok,a,b,c,h1,_,_,_,_,hh⟩:=h z hz
+ obtain⟨e⟩:=w.cool flat
  have hq: ¬uwT D:=by
   intro o;apply nop;unfold ujH
   iterate 10 right
@@ -226,11 +226,11 @@ theorem uBSx (wide:f.Wide) (h:f.utM):
   apply mul_left_cancel₀ f.hn
   rw[u.hl,loc_split σ,ho]
   ring
- refine ⟨⟨hz,wide,D,σ,w,e,hq,nop,tail,a,b,c,lh,ho,h1⟩,?_,ok⟩
+ refine⟨⟨hz,wide,D,σ,w,e,hq,nop,tail,a,b,c,lh,ho,h1⟩,?_,ok⟩
  change D.W_F+1-5242875+u.l.natDegree=_
  rw[eqwt]
 namespace AbRow
-variable {g:s.Square} {p:Parts (s:=s) r} {z:K}
+variable {g:s.Square}{p:Parts (s:=s) r}{z:K}
 variable (y:AbRow g p z)
 def A:=y.c.α
 def β:=y.c.β
@@ -246,40 +246,40 @@ theorem en:y.E≠0:=y.w.en
 theorem qn:y.Q≠0:=y.w.qn
 theorem dn:y.Δ≠0:=y.w.dn
 theorem dn':delta y.σ≠0:=uiH _
-theorem low:r.l≠0:=by intro n;exact ndomN (by rw[←r.hl,n,mul_zero])
+theorem low:r.l≠0:=by intro n;exact ndomN (by rw[<-r.hl,n,mul_zero])
 include y in
 theorem b_ne:f.b z≠0:=by
  intro h;apply y.w.m0
  apply mul_left_cancel₀ ndomN
- rw[←y.w.mm,←y.b,h,mul_zero,zero_mul,mul_zero]
+ rw[<-y.w.mm,<-y.b,h,mul_zero,zero_mul,mul_zero]
 theorem mm:y.c.n^2=f.b z*r.l*y.E:=by
  rw[y.c.m2,E]
  congr 1
  apply mul_left_cancel₀ ndomN
- rw[←y.w.mm,←y.b,←y.lh,←r.hl]
+ rw[<-y.w.mm,<-y.b,<-y.lh,<-r.hl]
  ring
 theorem aeq:Ndom.derivative*f.a z*y.E=y.A^4+Ndom*y.β^4:=by
  rw[A,β,y.c.a4,E,y.a,y.w.md,add_assoc,CharTwo.add_self_eq_zero,add_zero]
 theorem beq:y.m^2=Ndom.derivative*(f.b z*r.l*y.E):=by
- rw[m,mul_pow,←map_pow,y.w.mg,←y.w.md,y.mm]
+ rw[m,mul_pow,<-map_pow,y.w.mg,<-y.w.md,y.mm]
 theorem qeq:y.Q^2=(f.a z*(f.H*f.b z)).derivative:=by rw[y.a,y.b];exact y.w.q2
 theorem qmu:y.Q*r.l*y.E=y.c.n*y.A^2:=by rw[y.lh];exact y.c.qh
 theorem qd:y.Δ∣y.Q:=⟨_,y.w.qd⟩
 theorem dd2:y.Δ^2=delta y.σ:=y.w.dd
-theorem first:g.t∣y.A*(p.dd g z)+y.β*p.FF z ∧
+theorem first:g.t∣y.A*(p.dd g z)+y.β*p.FF z /\
   g.t^2∣y.A^2*p.FF z^2+Ndom*y.β^2*(p.dd g z)^2+y.m*g.hz z*g.t:=by
  have md:IsUnit Ndom.derivative:=by
   rw[y.w.md,isUnit_C,isUnit_iff_ne_zero];exact y.w.mn
  have ae:(C y.w.γ)^2*f.a z*y.E=y.A^4+Ndom*y.β^4:=by
-  rw[←map_pow,y.w.mg,←y.w.md,y.aeq]
+  rw[<-map_pow,y.w.mg,<-y.w.md,y.aeq]
  have e:=s.vz_dvd z y.hz
  rw[g.dn,g.uz_sq] at e
- exact (uCTa _ _ _ _ _ _ _ _ _ _ _ _ _ _ md ae y.mm (p.jet g z) e).2
+ exact(uCTa _ _ _ _ _ _ _ _ _ _ _ _ _ _ md ae y.mm (p.jet g z) e).2
 end AbRow
 end
 section
-theorem uCEN (M a β α κ:K[X]) (μ:K) (mn:μ≠0)
-  (mh:hasseDeriv 2 M=κ*M.derivative) (e:C μ*a=α^4+M*β^4):
+theorem uCEN(M a β α κ:K[X])(μ:K)(mn:μ≠0)
+  (mh:hasseDeriv 2 M=κ*M.derivative)(e:C μ*a=α^4+M*β^4):
   L κ a=0:=by
  apply mul_left_cancel₀ (C_ne_zero.mpr mn)
  rw[mul_zero]
@@ -289,7 +289,7 @@ theorem uCEN (M a β α κ:K[X]) (μ:K) (mn:μ≠0)
   derivative_C,show hasseDeriv 2 (C μ)=0 by simp[hasseDeriv_C],mh,zero_mul,mul_zero,zero_add,add_zero] at z
  linear_combination z+κ*M.derivative*β^4*CharTwo.two_eq_zero (R:=K[X])
 namespace AbRow
-variable {g:s.Square} {p:Parts (s:=s) r} {z:K}
+variable {g:s.Square}{p:Parts (s:=s) r}{z:K}
 variable (y:AbRow g p z)
 theorem phase:
   y.J*(y.σ.R*g.t+delta y.σ*g.nz z)=g.t*y.E*Ndom:=by
@@ -297,20 +297,20 @@ theorem phase:
  have k:g.κ=y.w.κ:=mul_right_cancel₀ d (g.mh.symm.trans y.w.mh)
  have f0:L g.κ (f.a z*y.E)=0:=by
   apply uCEN Ndom _ y.β y.A _ y.w.μ y.w.mn g.mh
-  rw[←mul_assoc,←y.w.md,y.aeq]
+  rw[<-mul_assoc,<-y.w.md,y.aeq]
  have eq:=g.op_eq r y.wide z y.hz y.b_ne y.σ y.a y.b y.q0 y.mh1
- rw[k,y.w.oe,←k,twist] at eq
+ rw[k,y.w.oe,<-k,twist] at eq
  have d:=uCcg (f.a z) g.κ _ y.E _ _ _ _ _ _ _ _ y.en
   (low (r:=r)) y.b_ne g.tn f0 y.mm eq
  apply mul_left_cancel₀ f.hn
- rw[J,←r.hl]
+ rw[J,<-r.hl]
  rw[y.hh] at d ⊢
  linear_combination loc (off y.σ)^2*d
 theorem jn:y.J≠0:=by
  intro e
  have n:=y.phase
  rw[e,zero_mul] at n
- exact (mul_ne_zero (mul_ne_zero g.tn y.en) ndomN) n.symm
+ exact(mul_ne_zero (mul_ne_zero g.tn y.en) ndomN) n.symm
 theorem jd:y.J.derivative=0:=by rw[J,derivative_mul,uc9,
   ukK,mul_zero,zero_mul,zero_add]
 theorem uCTh:
@@ -323,7 +323,7 @@ theorem vder:
    Ndom^2*Ndom.derivative*p.FF z^4:=by
  have eq:Ndom^3*(p.FF z^4+Ndom*p.BB z^4)=
    (r.l*g.nz z)^4+g.t^2*r.l^4*part s.V (C (z^q)^4):=by
-  rw[←p.zw,←r.hl]
+  rw[<-p.zw,<-r.hl]
   linear_combination r.l^4*g.wz_main z
  rw[show Ndom^3*(p.FF z^4+Ndom*p.BB z^4)=
    (Ndom^2*Ndom)*p.FF z^4+(Ndom*p.BB z)^4 by ring] at eq
@@ -338,8 +338,8 @@ theorem residue:
   delta y.σ*(Mi y.D 2*part s.V (C (z^q)^4)+Mi y.D 1*(g.nz z)^2+g.t^2*Mi y.D 0)=
   f.a z*y.σ.R*(part s.V (C (z^q)^4)).derivative:=by
  have e:y.D.gj 2*y.σ.R*part s.V (C (z^q)^4)+y.D.gj 1*y.σ.R*(g.nz z)^2 =
-    g.t^2*(y.D.gj 0*y.σ.R):=by
-  rw[←y.a,←y.b,←y.q0]
+   g.t^2*(y.D.gj 0*y.σ.R):=by
+  rw[<-y.a,<-y.b,<-y.q0]
   linear_combination y.σ.R*g.uBFM z y.hz
  have de:=congrArg derivative e
  rw[derivative_add,derivative_mul,uk2,derivative_mul (f:=y.D.gj 1*y.σ.R),
@@ -357,26 +357,26 @@ structure Root4 where
  ln:l.natDegree<4
  eq:Ndom=l+m^4
 theorem root4:Nonempty Root4:=by
- obtain ⟨l,m,_,ln,_,eq⟩:=usP 2 (by decide)
- exact ⟨⟨l,m,ln,eq⟩⟩
+ obtain⟨l,m,_,ln,_,eq⟩:=usP 2 (by decide)
+ exact⟨⟨l,m,ln,eq⟩⟩
 namespace AbRow
-variable {g:s.Square} {p:Parts (s:=s) r} {z:K}
+variable {g:s.Square}{p:Parts (s:=s) r}{z:K}
 variable (y:AbRow g p z)
-def u (k:Root4):=y.A+k.m*y.β
-theorem lo (k:Root4):
+def u(k:Root4):=y.A+k.m*y.β
+theorem lo(k:Root4):
   Ndom.derivative*f.a z*y.E=y.u k^4+k.l*y.β^4:=by
  rw[y.aeq,u,show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,mul_pow,k.eq];ring
 theorem acaps:
-  (f.a z).natDegree≤377998∧r.l.natDegree≤115347∧y.E.natDegree≤149677 ∧
-  (Twin.core47 (f.a z)).natDegree≤93335 ∧
-  (Twin.core47 (f.a z)).natDegree+2*y.E.natDegree≤309668∧cost y.D≤377998:=by
- obtain ⟨_,c,e,_,_,t,_,g,_⟩:=y.w.u4d y.unpaid
+  (f.a z).natDegree<=380289/\r.l.natDegree<=118694/\y.E.natDegree<=154051 /\
+  (Twin.core47 (f.a z)).natDegree<=96157 /\
+  (Twin.core47 (f.a z)).natDegree+2*y.E.natDegree<=318952/\cost y.D<=380289:=by
+ obtain⟨_,c,e,_,_,t,_,g,_⟩:=y.w.u4d y.unpaid
  rw[y.a]
- exact ⟨(degABC _).1.trans t,r.ld,e,c,g,t⟩
-theorem uD0a (k:Root4):
-  4*(y.u k).natDegree+2097163+8*y.D.n3≤8*(cost y.D+r.l.natDegree):=by
+ exact⟨(degABC _).1.trans t,r.ld,e,c,g,t⟩
+theorem uD0a(k:Root4):
+  4*(y.u k).natDegree+2097163+8*y.D.n3<=8*(cost y.D+r.l.natDegree):=by
  have b:y.β^4=(f.a z*y.E).derivative:=by
-  rw[y.a,E,β,←y.w.js,y.c.jj,←pow_mul]
+  rw[y.a,E,β,<-y.w.js,y.c.jj,<-pow_mul]
  have bd:=congrArg natDegree b
  rw[natDegree_pow] at bd
  have d:=natDegree_derivative_le (f.a z*y.E)
@@ -388,58 +388,58 @@ theorem uD0a (k:Root4):
  have lo:y.u k^4=Ndom.derivative*f.a z*y.E+k.l*y.β^4:=by
   rw[y.lo k,add_assoc,CharTwo.add_self_eq_zero,add_zero]
  have u:=natDegree_add_le (Ndom.derivative*f.a z*y.E) (k.l*y.β^4)
- rw[←lo,natDegree_pow] at u
+ rw[<-lo,natDegree_pow] at u
  have h:=natDegree_mul_le (p:=k.l) (q:=y.β^4)
  rw[natDegree_pow] at h
  have l:=k.ln
  have a:=(degABC y.D).1
- rw[←y.a] at a
+ rw[<-y.a] at a
  have sy:=y.w.cap.syz
  have raw:=y.w.cap.raw
- rw[←y.lh] at sy raw
+ rw[<-y.lh] at sy raw
  unfold E at *
  omega
-theorem bcaps (k:Root4):
-  (y.u k).natDegree≤131918∧y.β.natDegree≤131918 ∧
+theorem bcaps(k:Root4):
+  (y.u k).natDegree<=133585/\y.β.natDegree<=133585 /\
   4*y.A.natDegree=2097152+4*y.β.natDegree:=by
- obtain ⟨a,_,e,_⟩:=y.acaps
+ obtain⟨a,_,e,_⟩:=y.acaps
  have b:y.β^4=(f.a z*y.E).derivative:=by
-  rw[y.a,E,β,←y.w.js,y.c.jj,←pow_mul]
- have bd:4*y.β.natDegree≤527675:=by
-  rw[←natDegree_pow,b]
-  exact ((natDegree_derivative_le _).trans (Nat.sub_le _ _)).trans (natDegree_mul_le.trans (Nat.add_le_add a e))
+  rw[y.a,E,β,<-y.w.js,y.c.jj,<-pow_mul]
+ have bd:4*y.β.natDegree<=534340:=by
+  rw[<-natDegree_pow,b]
+  exact((natDegree_derivative_le _).trans (Nat.sub_le _ _)).trans (natDegree_mul_le.trans (Nat.add_le_add a e))
  have dn:Ndom.derivative.natDegree=0:=by rw[y.w.md,natDegree_C]
- have s:(Ndom.derivative*f.a z*y.E).natDegree≤527675:=by
-  refine natDegree_mul_le.trans (Nat.add_le_add (show (Ndom.derivative*f.a z).natDegree≤377998 from ?_) e)
+ have s:(Ndom.derivative*f.a z*y.E).natDegree<=534340:=by
+  refine natDegree_mul_le.trans (Nat.add_le_add (show (Ndom.derivative*f.a z).natDegree<=380289 from ?_) e)
   exact natDegree_mul_le.trans (by rw[dn,zero_add];exact a)
  have v:=ab_small _ _ _ y.aeq (s.trans (by decide)) y.bn
  have lo:y.u k^4=Ndom.derivative*f.a z*y.E+k.l*y.β^4:=by
   rw[y.lo k,add_assoc,CharTwo.add_self_eq_zero,add_zero]
  have u:=natDegree_add_le (Ndom.derivative*f.a z*y.E) (k.l*y.β^4)
- rw[←lo,natDegree_pow] at u
+ rw[<-lo,natDegree_pow] at u
  have h:=natDegree_mul_le (p:=k.l) (q:=y.β^4)
  rw[natDegree_pow] at h
  have l:=k.ln
- exact ⟨by omega,by omega,v.2⟩
-theorem cgdiv {F:Type*} [Field F] {a b e:F[X]} (d0:e∣a*b) (d1:e∣a.derivative*b):
+ exact⟨by omega,by omega,v.2⟩
+theorem cgdiv{F:Type*} [Field F]{a b e:F[X]}(d0:e∣a*b)(d1:e∣a.derivative*b):
   e∣Twin.core47 a*b:=by
  rw[Twin.core47,EuclideanDomain.gcd_eq_gcd_ab,add_mul,mul_right_comm a,
-    mul_right_comm a.derivative]
+   mul_right_comm a.derivative]
  exact dvd_add (dvd_mul_of_dvd_left d0 _) (dvd_mul_of_dvd_left d1 _)
-theorem cgdvd {F:Type*} [Field F] (a:F[X]):Twin.core47 a∣a:=EuclideanDomain.gcd_dvd_left _ _
-theorem uArN {F:Type*} [Field F] (a:F[X]):∃ u v:F[X],Twin.core47 a=a*u+a.derivative*v:=by
- exact ⟨_,_,EuclideanDomain.gcd_eq_gcd_ab _ _⟩
-theorem cgne {F:Type*} [Field F] {a:F[X]} (an:a≠0):Twin.core47 a≠0:=by
+theorem cgdvd{F:Type*} [Field F](a:F[X]):Twin.core47 a∣a:=EuclideanDomain.gcd_dvd_left _ _
+theorem uArN{F:Type*} [Field F](a:F[X]):∃ u v:F[X],Twin.core47 a=a*u+a.derivative*v:=by
+ exact⟨_,_,EuclideanDomain.gcd_eq_gcd_ab _ _⟩
+theorem cgne{F:Type*} [Field F]{a:F[X]}(an:a≠0):Twin.core47 a≠0:=by
  intro n
  exact an (zero_dvd_iff.mp (n ▸ cgdvd a))
-theorem ldiv (k:Root4) (e:K[X]) (da:e∣y.u k) (db:e∣y.β):
-  e.natDegree≤62224∧3*e.natDegree≤(Twin.core47 (y.D.gj 2)).natDegree+y.E.natDegree:=by
- obtain ⟨_,_,_,_,cap,_⟩:=y.acaps
+theorem ldiv(k:Root4)(e:K[X])(da:e∣y.u k)(db:e∣y.β):
+  e.natDegree<=64105/\3*e.natDegree<=(Twin.core47 (y.D.gj 2)).natDegree+y.E.natDegree:=by
+ obtain⟨_,_,_,_,cap,_⟩:=y.acaps
  have u:IsUnit Ndom.derivative:=by rw[y.w.md,isUnit_C,isUnit_iff_ne_zero];exact y.w.mn
  have d:e^4∣f.a z*y.E:=u.dvd_mul_left.mp (by
-  rw[←mul_assoc,y.lo k];exact dvd_add (pow_dvd_pow_of_dvd da _) (dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd db _) _))
+  rw[<-mul_assoc,y.lo k];exact dvd_add (pow_dvd_pow_of_dvd da _) (dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd db _) _))
  have dd:e^4∣(f.a z*y.E).derivative:=by
-  obtain ⟨a,ea⟩:=d
+  obtain⟨a,ea⟩:=d
   rw[ea,derivative_mul,ufG,zero_mul,zero_add]
   exact dvd_mul_right _ _
  have s0:e^4∣(f.a z).derivative*y.E^2:=by
@@ -447,12 +447,12 @@ theorem ldiv (k:Root4) (e:K[X]) (da:e∣y.u k) (db:e∣y.β):
   rw[derivative_mul,show y.E*((f.a z).derivative*y.E+f.a z*y.E.derivative)-
    f.a z*y.E*y.E.derivative=(f.a z).derivative*y.E^2 by ring] at this
   exact this
- have s1:e^4∣f.a z*y.E^2:=by rw[pow_two,←mul_assoc];exact dvd_mul_of_dvd_left d _
+ have s1:e^4∣f.a z*y.E^2:=by rw[pow_two,<-mul_assoc];exact dvd_mul_of_dvd_left d _
  have t:=cgdiv s1 s0
  have cn:=cgne (f.an z y.hz)
  have h:=natDegree_le_of_dvd t (mul_ne_zero cn (pow_ne_zero _ y.en))
  rw[natDegree_mul cn (pow_ne_zero _ y.en),natDegree_pow,natDegree_pow] at h
- have d3:e^3∣f.a z*y.E:=dvd_trans (pow_dvd_pow _ (show 3≤4 from by decide)) d
+ have d3:e^3∣f.a z*y.E:=dvd_trans (pow_dvd_pow _ (show 3<=4 from by decide)) d
  have h3:e^3∣(f.a z).derivative*y.E:=by
   let i:=algebraMap K (AlgebraicClosure K)
   have an:=f.an z y.hz
@@ -473,32 +473,32 @@ theorem ldiv (k:Root4) (e:K[X]) (da:e∣y.u k) (db:e∣y.β):
  have q:=natDegree_le_of_dvd (cgdiv d3 h3) (mul_ne_zero cn y.en)
  rw[natDegree_mul cn y.en,natDegree_pow] at q
  rw[y.a] at q h
- exact ⟨(y.w.uCNF y.unpaid _ q h).1,q⟩
+ exact⟨(y.w.uCNF y.unpaid _ q h).1,q⟩
 end AbRow
 end
 namespace AbRow
-variable {g:s.Square} {p:Parts (s:=s) r} {z:K}
+variable {g:s.Square}{p:Parts (s:=s) r}{z:K}
 variable (y:AbRow g p z)
 theorem rd:
-  y.σ.R.natDegree≤2*y.Δ.natDegree+1048575+over47 y.σ:=by
+  y.σ.R.natDegree<=2*y.Δ.natDegree+1048575+over47 y.σ:=by
  have e:=congrArg natDegree y.dd2
  rw[natDegree_pow] at e
  unfold over47
  norm_num[wY] at *
  omega
-theorem qbound (k:Root4):
-  2*y.m.natDegree+4*y.β.natDegree+over47 y.σ≤2*(cost y.D+r.l.natDegree+y.E.natDegree):=by
- obtain ⟨a,l,e,_,_,t⟩:=y.acaps
- obtain ⟨_,_,u⟩:=y.bcaps k
+theorem qbound(k:Root4):
+  2*y.m.natDegree+4*y.β.natDegree+over47 y.σ<=2*(cost y.D+r.l.natDegree+y.E.natDegree):=by
+ obtain⟨a,l,e,_,_,t⟩:=y.acaps
+ obtain⟨_,_,u⟩:=y.bcaps k
  have q:=congrArg natDegree y.qmu
  rw[natDegree_mul (mul_ne_zero y.qn (low (r:=r))) y.en,natDegree_mul y.qn (low (r:=r)),
   natDegree_mul y.c.nn (pow_ne_zero _ y.an),natDegree_pow] at q
  have mn:y.m.natDegree=y.c.n.natDegree:=by rw[m,natDegree_mul y.w.γn y.c.nn,natDegree_C,zero_add]
- have cb:2*y.Q.natDegree+over47 y.σ≤2097152+2*cost y.D:=by
-  obtain ⟨a,b,c⟩:=degABC y.D
+ have cb:2*y.Q.natDegree+over47 y.σ<=2097152+2*cost y.D:=by
+  obtain⟨a,b,c⟩:=degABC y.D
   by_cases h:over47 y.σ=0
   ·have hq:=natDegree_derivative_le (y.D.gj 2*y.D.gj 1)
-   rw[←y.w.q2,natDegree_pow] at hq
+   rw[<-y.w.q2,natDegree_pow] at hq
    have g:=natDegree_mul_le (p:=y.D.gj 2) (q:=y.D.gj 1)
    unfold Q
    norm_num[wY] at b
@@ -516,7 +516,7 @@ theorem qbound (k:Root4):
    unfold delta Mi
    linear_combination y.D.gj 2*h1+y.D.gj 1*h2-y.D.gj 2*y.D.gj 1*y.σ.R.derivative*CharTwo.two_eq_zero (R:=K[X])
   have db:=natDegree_mul_le (p:=delta y.σ) (q:=y.D.gj 2*Mi y.D 1+y.D.gj 1*Mi y.D 2)
-  rw[←op,natDegree_mul (pow_ne_zero _ y.qn) rr,natDegree_pow] at db
+  rw[<-op,natDegree_mul (pow_ne_zero _ y.qn) rr,natDegree_pow] at db
   have d:=natDegree_add_le (y.D.gj 2*Mi y.D 1) (y.D.gj 1*Mi y.D 2)
   have d1:=natDegree_mul_le (p:=y.D.gj 2) (q:=Mi y.D 1)
   have d2:=natDegree_mul_le (p:=y.D.gj 1) (q:=Mi y.D 2)
@@ -525,80 +525,80 @@ theorem qbound (k:Root4):
   norm_num[Mi,ujX,wY,cost] at db d1 d2 d a b t b1 b2 ⊢
   omega
  omega
-theorem u7Z (k:Root4):
-  2*y.Δ.natDegree+over47 y.σ≤755996 ∧
-  2*y.J.natDegree+4*y.Δ.natDegree+3*over47 y.σ+4*y.β.natDegree+8*y.D.n3+10≤
+theorem u7Z(k:Root4):
+  2*y.Δ.natDegree+over47 y.σ<=760577 /\
+  2*y.J.natDegree+4*y.Δ.natDegree+3*over47 y.σ+4*y.β.natDegree+8*y.D.n3+10<=
   8*(cost y.D+r.l.natDegree)+2*y.E.natDegree:=by
  have short:=y.w.cap.short
  have short63:=y.w.width63
- rw[←y.lh] at short63
+ rw[<-y.lh] at short63
  have v:=(y.w.u4d y.unpaid).2.2.2.2.1
  have l:=y.w.cap.syz
- rw[←y.lh,←y.dd2,natDegree_pow] at l
- rw[←y.lh] at short
+ rw[<-y.lh,<-y.dd2,natDegree_pow] at l
+ rw[<-y.lh] at short
  have a:=(degABC y.D).1
- rw[←y.a] at a
+ rw[<-y.a] at a
  have m:=y.qbound k
  have mn:y.m.natDegree=y.c.n.natDegree:=by rw[AbRow.m,natDegree_mul y.w.γn y.c.nn,natDegree_C,zero_add]
  have j:=natDegree_mul_le (p:=loc (off y.σ)^2) (q:=(f.a z*r.l*y.c.n).derivative)
- change y.J.natDegree≤_ at j
+ change y.J.natDegree<=_ at j
  rw[natDegree_pow] at j
  have s:=natDegree_derivative_le (f.a z*r.l*y.c.n)
  have x:=natDegree_mul_le (p:=f.a z*r.l) (q:=y.c.n)
  have x2:=natDegree_mul_le (p:=f.a z) (q:=r.l)
  constructor<;>omega
-theorem big {B κ:ℕ} (k:Root4) (ud:2*(g.nz z).natDegree+B+2*r.l.natDegree≤2097148+4*κ):
-  (1048577+y.E.natDegree≤ y.J.natDegree+2*y.Δ.natDegree+over47 y.σ ∧
-    4*y.β.natDegree+over47 y.σ+2097164+8*y.D.n3≤8*(cost y.D+r.l.natDegree)) ∨
-  (2097156+2*(g.t.natDegree+r.l.natDegree)+B+2*y.E.natDegree≤2*y.J.natDegree+4*y.Δ.natDegree+4*κ):=by
+theorem big{B κ:ℕ}(k:Root4)(ud:2*(g.nz z).natDegree+B+2*r.l.natDegree<=2097148+4*κ):
+  (1048577+y.E.natDegree<=y.J.natDegree+2*y.Δ.natDegree+over47 y.σ /\
+    4*y.β.natDegree+over47 y.σ+2097164+8*y.D.n3<=8*(cost y.D+r.l.natDegree)) \/
+  (2097156+2*(g.t.natDegree+r.l.natDegree)+B+2*y.E.natDegree<=2*y.J.natDegree+4*y.Δ.natDegree+4*κ):=by
  have d:=natDegree_mul_le (p:=y.J) (q:=y.σ.R*g.t+delta y.σ*g.nz z)
  rw[y.phase,natDegree_mul (mul_ne_zero g.tn y.en) ndomN,
   natDegree_mul g.tn y.en,udu] at d
  have a:=natDegree_add_le (y.σ.R*g.t) (delta y.σ*g.nz z)
  have b:=natDegree_mul_le (p:=y.σ.R) (q:=g.t)
  have c:=natDegree_mul_le (p:=delta y.σ) (q:=g.nz z)
- rw[←y.dd2,natDegree_pow] at c
- rw[←y.dd2] at a d
+ rw[<-y.dd2,natDegree_pow] at c
+ rw[<-y.dd2] at a d
  have r:=y.rd
  have w:=y.u7Z k
  omega
 end AbRow
 section
 structure Measure (t B j d o β m w k l v:ℤ):Prop where
- nn:0≤ o∧0≤ B∧0≤ w∧0≤ m∧0≤ v∧0≤ l
- tcap:2*t+B≤4*k
- bcap:2*B+l+2097156≤8*k
- dcap:2*d+o+4*v+5≤2*k
- bdcap:β≤131918
- wcap:4*w+2097156+B≤2*t+4*k
- lower:(1048577+m≤ j+2*d+o∧4*β+o+2097164+8*v≤8*k)∨2097156+2*t+B+2*m≤2*j+4*d+4*k
- caps:k≤377998∧l≤115347∧m≤149677∧3*v≤ m
- wid:1000*k+266*l≤318825000+1186*v
- joint:m+2097166+8*v≤7*k+l
- u7Z:2*j+4*d+3*o+4*β+8*v+10≤8*k+2*m
+ nn:0<=o/\0<=B/\0<=w/\0<=m/\0<=v/\0<=l
+ tcap:2*t+B<=4*k
+ bcap:2*B+l+2097156<=8*k
+ dcap:2*d+o+4*v+5<=2*k
+ bdcap:β<=133585
+ wcap:4*w+2097156+B<=2*t+4*k
+ lower:(1048577+m<=j+2*d+o/\4*β+o+2097164+8*v<=8*k)\/2097156+2*t+B+2*m<=2*j+4*d+4*k
+ caps:k<=380289/\l<=118694/\m<=154051/\3*v<=m
+ wid:1000*k+266*l<=319387000+1186*v
+ joint:m+2097166+8*v<=7*k+l
+ u7Z:2*j+4*d+3*o+4*β+8*v+10<=8*k+2*m
 end
 section
-theorem uCTi (a b l t d Fp M h v L0:K[X]) (tn:t≠0)
-  (jet:t^2*(l*v)=Fp^4+M*d^4) (row:t^2∣a*v+b*h^2)
-  (fdiv:t∣L0*Fp) (ddiv:t∣L0*d):t^2∣l*b*L0^4*h^2:=by
+theorem uCTi(a b l t d Fp M h v L0:K[X])(tn:t≠0)
+  (jet:t^2*(l*v)=Fp^4+M*d^4)(row:t^2∣a*v+b*h^2)
+  (fdiv:t∣L0*Fp)(ddiv:t∣L0*d):t^2∣l*b*L0^4*h^2:=by
  have dv:t^2∣l*v*L0^4:=by
-  apply (mul_dvd_mul_iff_left (pow_ne_zero 2 tn)).mp
-  rw[←mul_assoc,jet,show t^2*t^2=t^4 by ring,
+  apply(mul_dvd_mul_iff_left (pow_ne_zero 2 tn)).mp
+  rw[<-mul_assoc,jet,show t^2*t^2=t^4 by ring,
    show (Fp^4+M*d^4)*L0^4=(L0*Fp)^4+M*(L0*d)^4 by ring]
   exact dvd_add (pow_dvd_pow_of_dvd fdiv _) (dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd ddiv _) _)
  have:=dvd_sub (dvd_mul_of_dvd_left row (l*L0^4)) (dvd_mul_of_dvd_left dv a)
  rw[show (a*v+b*h^2)*(l*L0^4)-l*v*L0^4*a=l*b*L0^4*h^2 by ring] at this
  exact this
-variable {F:Type*} [Field F] (i:K →+* F) (x:F)
-theorem uCNp (x1 x2 z1 z2 w:K[X]) (x1n:x1≠0) (z1n:z1≠0)
-  (eq:x1*x2=z1*(z2+w)) (z2n:z2≠0)
+variable {F:Type*} [Field F](i:K →+* F)(x:F)
+theorem uCNp(x1 x2 z1 z2 w:K[X])(x1n:x1≠0)(z1n:z1≠0)
+  (eq:x1*x2=z1*(z2+w))(z2n:z2≠0)
   (wx:At4 i x w (v4 i x z2+1)):
-  x2≠0∧v4 i x x1+v4 i x x2=v4 i x z1+v4 i x z2:=by
+  x2≠0/\v4 i x x1+v4 i x x2=v4 i x z1+v4 i x z2:=by
  have u:z2+w≠0:=by
   intro e
   have d:=(eq_neg_of_add_eq_zero_right e).trans (CharTwo.neg_eq _)
   rw[d] at wx
-  exact (by have:=wx z2n;omega)
+  exact(by have:=wx z2n;omega)
  have n:x2≠0:=right_ne_zero_of_mul (eq.symm ▸ mul_ne_zero z1n u)
  have v:v4 i x (z2+w)=v4 i x z2:=by
   by_cases wn:w=0
@@ -606,34 +606,34 @@ theorem uCNp (x1 x2 z1 z2 w:K[X]) (x1n:x1≠0) (z1n:z1≠0)
   have b:=wx wn
   rw[(vtri i x u z2n wn rfl).2 (by omega)]
   omega
- rw[←vmul i x x1n n,eq,vmul i x z1n u,v]
- exact ⟨n,rfl⟩
+ rw[<-vmul i x x1n n,eq,vmul i x z1n u,v]
+ exact⟨n,rfl⟩
 namespace AbRow
-variable {g:s.Square} {p:Parts (s:=s) r} {z:K}
+variable {g:s.Square}{p:Parts (s:=s) r}{z:K}
 variable (y:AbRow g p z)
 theorem j_even:v4 i x y.J%2=0:=by
- obtain ⟨a,b⟩:=(uiP _).mp y.jd
+ obtain⟨a,b⟩:=(uiP _).mp y.jd
  have n:a≠0:=fun h=>y.jn (by rw[b,h,zero_pow (by decide:2≠0)])
  rw[b,vpow i x n]
  omega
-theorem hcharge (high:v4 i x Ndom+v4 i x y.E< v4 i x y.J):
-  g.hz z≠0∧v4 i x g.t+v4 i x y.E+v4 i x r.l=
+theorem hcharge(high:v4 i x Ndom+v4 i x y.E< v4 i x y.J):
+  g.hz z≠0/\v4 i x g.t+v4 i x y.E+v4 i x r.l=
    2*v4 i x y.Δ+v4 i x y.J+v4 i x (g.hz z):=by
  have e:=y.uCTh
  have a:At4 i x (y.J*(y.σ.R+delta y.σ*f.msg z)) (v4 i x (y.E*Ndom)+1):=by
   rw[vmul i x y.en ndomN]
-  exact ((a4 i x y.J).mul (a40 i x _)).weaken (by omega)
- obtain ⟨n,b⟩:=uCNp i x _ _ _ _ _ (mul_ne_zero (mul_ne_zero y.dn' y.jn) f.hn)
+  exact((a4 i x y.J).mul (a40 i x _)).weaken (by omega)
+ obtain⟨n,b⟩:=uCNp i x _ _ _ _ _ (mul_ne_zero (mul_ne_zero y.dn' y.jn) f.hn)
   g.tn e (mul_ne_zero y.en ndomN) a
  rw[vmul i x (mul_ne_zero y.dn' y.jn) f.hn,vmul i x y.dn' y.jn,
-  ←y.dd2,vpow i x y.dn,vmul i x y.en ndomN,←r.hl,vmul i x f.hn (low (r:=r))] at b
- exact ⟨n,by omega⟩
-theorem high (high:v4 i x Ndom+v4 i x y.E< v4 i x y.J)
-  {L0:K[X]} (ln:L0≠0)
-  (fd:g.t∣L0*p.FF z) (dd:g.t∣L0*p.dd g z):
-  2*v4 i x y.J+4*v4 i x y.Δ ≤
+  <-y.dd2,vpow i x y.dn,vmul i x y.en ndomN,<-r.hl,vmul i x f.hn (low (r:=r))] at b
+ exact⟨n,by omega⟩
+theorem high(high:v4 i x Ndom+v4 i x y.E< v4 i x y.J)
+  {L0:K[X]}(ln:L0≠0)
+  (fd:g.t∣L0*p.FF z)(dd:g.t∣L0*p.dd g z):
+  2*v4 i x y.J+4*v4 i x y.Δ <=
    4*v4 i x L0+v4 i x (f.b z)+2*v4 i x y.E+3*v4 i x r.l:=by
- obtain ⟨hn,hc⟩:=y.hcharge i x high
+ obtain⟨hn,hc⟩:=y.hcharge i x high
  have e:=s.vz_dvd z y.hz
  rw[g.dn,g.uz_sq] at e
  have div:=uCTi _ _ _ _ _ _ _ _ _ _ g.tn (p.jet g z) e fd dd
@@ -646,41 +646,41 @@ theorem high (high:v4 i x Ndom+v4 i x y.E< v4 i x y.J)
 end AbRow
 end
 section
-variable {F:Type*} [Field F] (i:K →+* F) (x:F)
+variable {F:Type*} [Field F](i:K →+* F)(x:F)
 namespace AbRow
-variable {g:s.Square} {p:Parts (s:=s) r} {z:K}
+variable {g:s.Square}{p:Parts (s:=s) r}{z:K}
 variable (y:AbRow g p z)
 theorem vmn:v4 i x y.m=v4 i x y.c.n:=by rw[m,vmul i x y.w.γn y.c.nn,vconst,zero_add]
 theorem vmb:2*v4 i x y.m=v4 i x (f.b z)+v4 i x r.l+v4 i x y.E:=by
  have e:=congrArg (v4 i x) y.mm
  rw[vpow i x y.c.nn,vmul i x (mul_ne_zero y.b_ne (low (r:=r))) y.en,
-  vmul i x y.b_ne (low (r:=r)),←y.vmn i x] at e
+  vmul i x y.b_ne (low (r:=r)),<-y.vmn i x] at e
  exact e
 theorem vqa:4*v4 i x y.A+v4 i x (f.b z) =
   v4 i x (f.a z*(f.H*f.b z)).derivative+v4 i x r.l+v4 i x y.E:=by
  have e:=congrArg (v4 i x) y.qmu
  rw[vmul i x (mul_ne_zero y.qn (low (r:=r))) y.en,vmul i x y.qn (low (r:=r)),
-  vmul i x y.c.nn (pow_ne_zero _ y.an),vpow i x y.an,←y.vmn i x] at e
- rw[←y.qeq,vpow i x y.qn]
+  vmul i x y.c.nn (pow_ne_zero _ y.an),vpow i x y.an,<-y.vmn i x] at e
+ rw[<-y.qeq,vpow i x y.qn]
  have:=y.vmb i x
  omega
-theorem va:v4 i x (f.a z)+v4 i x y.m≤ v4 i x y.J+1:=by
+theorem va:v4 i x (f.a z)+v4 i x y.m<=v4 i x y.J+1:=by
  have u:=((a40 i x (loc (off y.σ)^2)).mul
   (((a4 i x (f.a z)).mul (a40 i x r.l)).mul (a4 i x y.c.n)).deriv)
  rw[y.vmn i x];have h:=u y.jn;unfold J;omega
-theorem vj:v4 i x y.J≤ v4 i x g.t+v4 i x y.E+v4 i x Ndom:=by
+theorem vj:v4 i x y.J<=v4 i x g.t+v4 i x y.E+v4 i x Ndom:=by
  have dv:y.J∣g.t*y.E*Ndom:=⟨_,y.phase.symm⟩
  have h:=vdvd i x (mul_ne_zero (mul_ne_zero g.tn y.en) ndomN) dv
  rw[vmul i x (mul_ne_zero g.tn y.en) ndomN,vmul i x g.tn y.en] at h;exact h
-theorem uCYm (nt:v4 i x g.t=0) (nm:v4 i x Ndom=0) (d:0< v4 i x y.Δ):
-  2*v4 i x (f.a z)+2*v4 i x y.σ.R+2*v4 i x y.J≤
+theorem uCYm(nt:v4 i x g.t=0)(nm:v4 i x Ndom=0)(d:0< v4 i x y.Δ):
+  2*v4 i x (f.a z)+2*v4 i x y.σ.R+2*v4 i x y.J<=
    3*v4 i x y.E+2*v4 i x (Twin.core47 (f.a z)):=by
- have d2:0< v4 i x (delta y.σ):=by rw[←y.dd2,vpow i x y.dn];omega
- obtain ⟨rn,rp⟩:=dR_mul i x y.σ d2
+ have d2:0< v4 i x (delta y.σ):=by rw[<-y.dd2,vpow i x y.dn];omega
+ obtain⟨rn,rp⟩:=dR_mul i x y.σ d2
  have an:=f.an z y.hz
- have cr:v4 i x (f.a z)-1≤v4 i x (Twin.core47 (f.a z)):=by
-  apply (show At4 i x (Twin.core47 (f.a z)) (v4 i x (f.a z)-1) from ?_) (cgne an)
-  obtain ⟨g₁,g₂,h₁⟩:=uArN (f.a z)
+ have cr:v4 i x (f.a z)-1<=v4 i x (Twin.core47 (f.a z)):=by
+  apply(show At4 i x (Twin.core47 (f.a z)) (v4 i x (f.a z)-1) from ?_) (cgne an)
+  obtain⟨g₁,g₂,h₁⟩:=uArN (f.a z)
   rw[h₁]
   apply At4.add
   ·apply At4.weaken ((a4 i x (f.a z)).mul (a40 i x _))
@@ -688,7 +688,7 @@ theorem uCYm (nt:v4 i x g.t=0) (nm:v4 i x Ndom=0) (d:0< v4 i x y.Δ):
   apply At4.weaken ((a4 i x (f.a z)).deriv.mul (a40 i x _))
   omega
  have cn:=vnn i x (Twin.core47 (f.a z))
- have bound:v4 i x y.J+v4 i x y.σ.R≤v4 i x y.E:=by
+ have bound:v4 i x y.J+v4 i x y.σ.R<=v4 i x y.E:=by
   have h:At4 i x (y.σ.R*g.t+delta y.σ*g.nz z) (v4 i x y.σ.R):=by
    apply At4.add
    ·apply At4.weaken ((a4 i x y.σ.R).mul (a40 i x g.t))
@@ -705,14 +705,14 @@ theorem uCYm (nt:v4 i x g.t=0) (nm:v4 i x Ndom=0) (d:0< v4 i x y.Δ):
  have m:=vnn i x y.m
  have n:=vnn i x (f.a z)
  have e:=vnn i x y.E
- by_cases ep:2≤v4 i x y.E
+ by_cases ep:2<=v4 i x y.E
  ·omega
  have:=y.j_even i x
  have mv:=y.vmb i x
  have:=vnn i x (f.b z)
  have:=vnn i x r.l
  have ar:=vparity i x y.σ d2
- rw[←y.a] at ar
+ rw[<-y.a] at ar
  have rp0:=vnn i x y.σ.R
  omega
 theorem move_div:delta y.σ∣f.a z*y.σ.R*(Ndom^2*p.FF z^4):=by
@@ -721,26 +721,26 @@ theorem move_div:delta y.σ∣f.a z*y.σ.R*(Ndom^2*p.FF z^4):=by
  rw[show Ndom.derivative*(f.a z*y.σ.R*(Ndom^2*p.FF z^4))=
   g.t^2*r.l^4*(f.a z*y.σ.R*(part s.V (C (z^q)^4)).derivative) by
    linear_combination -(f.a z*y.σ.R)*(vder (g:=g) (p:=p) (z:=z))]
- rw[←y.residue]
+ rw[<-y.residue]
  exact dvd_mul_of_dvd_right (dvd_mul_right _ _) _
-theorem moving (nt:v4 i x g.t=0) (nm:v4 i x Ndom=0) (fn:p.FF z≠0):
-  4*v4 i x y.Δ+2*v4 i x y.J≤8*v4 i x (p.FF z)+3*v4 i x y.E+2*v4 i x (Twin.core47 (f.a z)):=by
+theorem moving(nt:v4 i x g.t=0)(nm:v4 i x Ndom=0)(fn:p.FF z≠0):
+  4*v4 i x y.Δ+2*v4 i x y.J<=8*v4 i x (p.FF z)+3*v4 i x y.E+2*v4 i x (Twin.core47 (f.a z)):=by
  have hc:=vnn i x (Twin.core47 (f.a z))
  by_cases d:0< v4 i x y.Δ
- case neg=> have:=vnn i x (p.FF z);have h:=vnn i x y.E;have:=y.vj i x;omega
- have r:=(dR_mul i x y.σ (by rw[←y.dd2,vpow i x y.dn];omega)).1
+ case neg=>have:=vnn i x (p.FF z);have h:=vnn i x y.E;have:=y.vj i x;omega
+ have r:=(dR_mul i x y.σ (by rw[<-y.dd2,vpow i x y.dn];omega)).1
  have an:=f.an z y.hz
  have mn:=pow_ne_zero 2 ndomN
  have ff:=pow_ne_zero 4 fn
  have a:=vdvd i x (mul_ne_zero (mul_ne_zero an r) (mul_ne_zero mn ff)) y.move_div
- rw[←y.dd2,vpow i x y.dn,vmul i x (mul_ne_zero an r) (mul_ne_zero mn ff),
+ rw[<-y.dd2,vpow i x y.dn,vmul i x (mul_ne_zero an r) (mul_ne_zero mn ff),
    vmul i x an r,vmul i x mn ff,vpow i x fn,vpow i x ndomN] at a
  have h:=y.uCYm i x nt nm d
  omega
 end AbRow
 end
 section
-theorem uCPW (a b c t n v P Q R:K[X])
+theorem uCPW(a b c t n v P Q R:K[X])
   (row:a*v+b*n^2=t^2*c)
   (p:P^2=(a*c).derivative)
   (q:Q^2=(a*b).derivative)
@@ -750,81 +750,81 @@ theorem uCPW (a b c t n v P Q R:K[X])
  have E2:(a*b)*v+b^2*n^2=t^2*(b*c):=by linear_combination b*row
  have e1:=congrArg derivative E1
  have e2:=congrArg derivative E2
- rw[derivative_add,derivative_mul (f:=a*b),←q,uc9,mul_zero,add_zero,
+ rw[derivative_add,derivative_mul (f:=a*b),<-q,uc9,mul_zero,add_zero,
   derivative_mul (f:=a^2),uc9,zero_mul,zero_add,
-  derivative_mul (f:=t^2),uc9,zero_mul,zero_add,←p] at e1
- rw[derivative_add,derivative_mul (f:=a*b),←q,derivative_mul (f:=b^2),
+  derivative_mul (f:=t^2),uc9,zero_mul,zero_add,<-p] at e1
+ rw[derivative_add,derivative_mul (f:=a*b),<-q,derivative_mul (f:=b^2),
   uc9,uc9,zero_mul,mul_zero,zero_add,add_zero,
-  derivative_mul (f:=t^2),uc9,zero_mul,zero_add,←r] at e2
+  derivative_mul (f:=t^2),uc9,zero_mul,zero_add,<-r] at e2
  have E:=congrArg (fun x:K[X]=>x^2) e1
  change (Q^2*n^2+a^2*v.derivative)^2=(t^2*P^2)^2 at E
  rw[add_pow_char _ _ 2] at E
  rw[add_pow_char _ _ 2]
  linear_combination -E-Q^2*t^2*e2
-theorem uCPV (a b t N W V Fp A G μ q l H:K[X]) (nn:N≠0)
-  (hl:H*l=N) (Wf:l*W=Fp^4)
+theorem uCPV(a b t N W V Fp A G μ q l H:K[X])(nn:N≠0)
+  (hl:H*l=N)(Wf:l*W=Fp^4)
   (jet:t^2*l^4*V=N^2*μ*Fp^4)
   (id:t^4*(H^2*A)^2=q^4*(H^3*W)+q^2*a*(H*b)*t^2*V+a^4*V^2)
   (qq:(q*l)^2=μ*a*(b*l)+N*G^2):
   (t^4*l^2*A)^2=(q*l*G*Fp^2*t^2)^2+μ^2*a^4*Fp^8:=by
- have x:t^4*l^8*(H^3*W)=t^4*l^4*N^3*Fp^4:=by rw[←hl,←Wf];ring
+ have x:t^4*l^8*(H^3*W)=t^4*l^4*N^3*Fp^4:=by rw[<-hl,<-Wf];ring
  have y:t^4*l^8*(q^2*a*(H*b)*t^2*V)=t^4*l^3*q^2*a*b*N^3*μ*Fp^4:=by
-  rw[←hl] at jet ⊢
+  rw[<-hl] at jet ⊢
   linear_combination t^4*l^4*q^2*a*(H*b)*jet
  have y2:t^4*l^8*V^2=N^4*μ^2*Fp^8:=by
   rw[show t^4*l^8*V^2=(t^2*l^4*V)^2 by ring,jet];ring
  have e:(q*l)^2+μ*a*(b*l)=N*G^2:=by
   rw[qq,add_comm (μ*a*(b*l)),add_assoc,CharTwo.add_self_eq_zero,add_zero]
- have z:l^8*H^4=l^4*N^4:=by rw[←hl];ring
+ have z:l^8*H^4=l^4*N^4:=by rw[<-hl];ring
  apply mul_left_cancel₀ (pow_ne_zero 4 nn)
  linear_combination t^4*l^8*id+q^4*x+y+a^4*y2-t^8*A^2*z+
   (q*l)^2*t^4*N^3*Fp^4*e
 end
 section
 include g in
-theorem uBQO (z:K) (hz:z∈S):s.wz z≠0:=by
+theorem uBQO(z:K)(hz:z∈S):s.wz z≠0:=by
  intro n
  apply f.noRoot z hz (g.nz z) _ g.tn
  rw[g.row_actual z hz,n,mul_zero]
 namespace Parts
 include g in
-theorem uBQd (z:K):(r.l*s.wz z).natDegree+4*r.l.natDegree≤721516:=by
+theorem uBQd(z:K):(r.l*s.wz z).natDegree+4*r.l.natDegree<=721516:=by
  have b:=part_deg (n:=721516-5*r.l.natDegree) (A:=s.W)
   (fun i=>by have:=g.W60 r i;omega) (z^q) 4
  have h:s.wz z=part s.W (C (z^q)^4):=by
-  rw[wz,zc47,←pow_mul]
+  rw[wz,zc47,<-pow_mul]
  rw[h]
  have d:=natDegree_mul_le (p:=r.l) (q:=part s.W (C (z^q)^4))
  have:=r.ld
  omega
 include g in
-theorem zw_small (z:K):(r.l*s.wz z).natDegree≤721516:=by
+theorem zw_small(z:K):(r.l*s.wz z).natDegree<=721516:=by
  have:=uBQd (r:=r) g z;omega
 include g in
-theorem fn (z:K) (hz:z∈S):p.FF z≠0:=by
+theorem fn(z:K)(hz:z∈S):p.FF z≠0:=by
  by_cases n:p.BB z=0
  ·intro a
   have d:r.l*s.wz z≠0:=mul_ne_zero (AbRow.low (r:=r)) (uBQO (g:=g) z hz)
   apply d;rw[p.zw,n,a];simp
- ·exact (ab_small _ _ _ (p.zw z) (zw_small g z) n).1
-theorem fd (z:K):g.t∣(p.FF z)^2:=by
+ ·exact(ab_small _ _ _ (p.zw z) (zw_small g z) n).1
+theorem fd(z:K):g.t∣(p.FF z)^2:=by
  rw[FF,part,add_pow_char _ _ 2,mul_pow]
  exact dvd_add (p.adiv g _) (dvd_mul_of_dvd_right (p.adiv g _) _)
 include g in
-theorem pair (z y:K):p.FF z*p.BB y=p.FF y*p.BB z:=by
+theorem pair(z y:K):p.FF z*p.BB y=p.FF y*p.BB z:=by
  unfold FF BB part
  linear_combination (C (y^q)-C (z^q))*p.pair_AB g 0 1
 end Parts
-theorem uDAm (T A0 l Fq μ a G Q:K[X])
-  (tn:T≠0) (gn:G≠0) (qn:Q≠0) (fn:Fq≠0) (vd:T∣Fq^2)
-  (fd:4*Fq.natDegree+4*l.natDegree≤729256) (ad:a.natDegree≤328105+G.natDegree) (ld:l.natDegree≤115347)
-  (cap:A0.natDegree≤2*(328105+G.natDegree)) (md:μ.natDegree=0)
+theorem uDAm(T A0 l Fq μ a G Q:K[X])
+  (tn:T≠0)(gn:G≠0)(qn:Q≠0)(fn:Fq≠0)(vd:T∣Fq^2)
+  (fd:4*Fq.natDegree+4*l.natDegree<=729256)(ad:a.natDegree<=328939+G.natDegree)(ld:l.natDegree<=118694)
+  (cap:A0.natDegree<=2*(328939+G.natDegree))(md:μ.natDegree=0)
   (qd:Q.natDegree=1048576+G.natDegree)
   (e:(T^4*l^2*A0)^2=(Q*G*Fq^2*T^2)^2+μ^2*a^4*Fq^8):False:=by
  have eq:(Q*G*Fq^2*T^2)^2=(T^4*l^2*A0)^2+μ^2*a^4*Fq^8:=by
   rw[e,add_assoc,CharTwo.add_self_eq_zero,add_zero]
  have v:=natDegree_add_le ((T^4*l^2*A0)^2) (μ^2*a^4*Fq^8)
- rw[←eq,natDegree_pow,natDegree_mul (mul_ne_zero (mul_ne_zero qn gn) (pow_ne_zero _ fn))
+ rw[<-eq,natDegree_pow,natDegree_mul (mul_ne_zero (mul_ne_zero qn gn) (pow_ne_zero _ fn))
   (pow_ne_zero _ tn),natDegree_mul (mul_ne_zero qn gn) (pow_ne_zero _ fn),
   natDegree_mul qn gn,natDegree_pow,natDegree_pow,natDegree_pow] at v
  have t:=natDegree_le_of_dvd vd (pow_ne_zero _ fn)
@@ -836,36 +836,33 @@ theorem uDAm (T A0 l Fq μ a G Q:K[X])
  omega
 end
 namespace AbRow
-variable {g:s.Square} {p:Parts (s:=s) r} {z:K}
+variable {g:s.Square}{p:Parts (s:=s) r}{z:K}
 variable (y:AbRow g p z)
 def orig:=delta y.σ*loc (off y.σ)^2*y.w.C0
--- A triple label contributes three middle contacts. Removing the
--- one simple locator factor leaves at least two orders in m. Differentiating
--- the product defining g squared therefore leaves a root of g.
-theorem uCHj:y.D.n3≤y.w.g.natDegree:=by
- let H:=Finset.univ.filter fun j:I=>3≤y.D.k j
+theorem uCHj:y.D.n3<=y.w.g.natDegree:=by
+ let H:=Finset.univ.filter fun j:I=>3<=y.D.k j
  have div:loc H∣y.w.g:=by
   let i:=algebraMap K (AlgebraicClosure K)
   apply utX i (udS _)
   intro x gn
   by_cases pos:0<v4 i x (loc H)
-  case neg=>exact (le_of_not_gt pos).trans (vnn ..)
+  case neg=>exact(le_of_not_gt pos).trans (vnn ..)
   have dv:loc H∣Ndom:=by
    rw[uAXz]
    exact Finset.prod_dvd_prod_of_subset _ _ _ (Finset.subset_univ _)
   have upper:=vdvd i x ndomN dv
   have simple:=vnode i x
-  obtain ⟨j,hj,hx⟩:=vloc i x pos
-  have jk:3≤y.D.k j:=(Finset.mem_filter.mp hj).2
+  obtain⟨j,hj,hx⟩:=vloc i x pos
+  have jk:3<=y.D.k j:=(Finset.mem_filter.mp hj).2
   let ℓ:K[X]:=X-C (BinaryIRSProfile.domain j)
   have yn:ℓ≠0:=X_sub_C_ne_zero _
   have yl:0<v4 i x ℓ:=by
-   apply (vroot i x yn).mpr
+   apply(vroot i x yn).mpr
    rw[hx,veval];simp[ℓ]
   have prod:=mul_ne_zero ndomN y.w.m0
   have bn:y.D.gj 1≠0:=left_ne_zero_of_mul (show y.D.gj 1*loc (ub2.low y.D)^2≠0 by
    rw[y.w.mm];exact prod)
-  have d:ℓ^3∣y.D.gj 1:=(pow_dvd_pow _ (by omega:3≤2*y.D.k j-3)).trans
+  have d:ℓ^3∣y.D.gj 1:=(pow_dvd_pow _ (by omega:3<=2*y.D.k j-3)).trans
     (ujA.ul2 (D:=y.D) j)
   have v:=vdvd i x bn d
   rw[vpow i x yn] at v
@@ -874,30 +871,29 @@ theorem uCHj:y.D.n3≤y.w.g.natDegree:=by
   have mb:=m prod
   rw[vmul i x ndomN y.w.m0] at mb
   have h:=((a40 i x (y.D.gj 2)).mul (a4 i x y.w.m)).deriv
-  rw[←y.w.gg] at h
+  rw[<-y.w.gg] at h
   have b:=h (pow_ne_zero _ gn)
   rw[vpow i x gn] at b
   omega
  have a:=natDegree_le_of_dvd div y.w.gn
  unfold ubN.n3
- exact (loc_deg H).symm.le.trans a
-
-theorem kg67:cost y.D+r.l.natDegree≤328105+y.w.g.natDegree:=by
+ exact(loc_deg H).symm.le.trans a
+theorem kg67:cost y.D+r.l.natDegree<=328939+y.w.g.natDegree:=by
  have sh:=y.w.width63
- rw[←y.lh] at sh
+ rw[<-y.lh] at sh
  have v:=(y.w.u4d y.unpaid).2.2.2.2.1
  have tr:=y.uCHj
  omega
-theorem opcap:y.orig.natDegree≤2*(328105+y.w.g.natDegree):=by
+theorem opcap:y.orig.natDegree<=2*(328939+y.w.g.natDegree):=by
  have kg:=y.kg67
- obtain ⟨_,l,_,_,_,t⟩:=y.acaps
+ obtain⟨_,l,_,_,_,t⟩:=y.acaps
  have sh:=y.w.cap.short
  have wt:=y.w.uAnS
- rw[←y.lh] at wt
- rw[←y.lh] at sh
+ rw[<-y.lh] at wt
+ rw[<-y.lh] at sh
  have v:=(y.w.u4d y.unpaid).2.2.2.2.1
  have b:=y.w.cd
- rw[←y.lh] at b
+ rw[<-y.lh] at b
  have a:=natDegree_mul_le (p:=delta y.σ*loc (off y.σ)^2) (q:=y.w.C0)
  have c:=natDegree_mul_le (p:=delta y.σ) (q:=loc (off y.σ)^2)
  rw[natDegree_pow] at c
@@ -915,36 +911,36 @@ theorem bb:p.BB z≠0:=by
   (by rw[y.a,y.q0];exact y.w.p2) (by rw[y.a,y.b];exact y.w.q2)
   (by rw[y.b,y.q0];exact y.w.r2)
  have ck:y.w.p^2+y.w.q*y.w.r=f.H^2*y.orig:=by rw[y.w.ck,y.hh,orig];ring
- rw[ck,←g.wz_main z] at eq
+ rw[ck,<-g.wz_main z] at eq
  have mb:y.w.m=f.b z*r.l:=by
   apply mul_right_cancel₀ y.w.en
-  rw[←y.c.m2,y.mm,E]
+  rw[<-y.c.m2,y.mm,E]
  have qq:(y.w.q*r.l)^2=Ndom.derivative*f.a z*(f.b z*r.l)+Ndom*y.w.g^2:=by
-  rw[y.w.md,y.a,←mb,y.lh,y.w.qq]
+  rw[y.w.md,y.a,<-mb,y.lh,y.w.qq]
  have iv:=uCPV _ _ _ _ _ _ _ _ _ _ _ _ _ ndomN r.hl w
   (vder (g:=g) (p:=p) (z:=z)) eq qq
- obtain ⟨_,l,_⟩:=y.acaps
- have a:(f.a z).natDegree≤328105+y.w.g.natDegree:=by
+ obtain⟨_,l,_⟩:=y.acaps
+ have a:(f.a z).natDegree<=328939+y.w.g.natDegree:=by
   rw[y.a]
-  exact (degABC _).1.trans ((Nat.le_add_right _ _).trans y.kg67)
+  exact(degABC _).1.trans ((Nat.le_add_right _ _).trans y.kg67)
  exact uDAm g.t y.orig r.l (p.FF z) Ndom.derivative (f.a z) y.w.g y.w.Q
   g.tn y.w.gn y.w.nQ fn (p.fd g z) (fd.trans (by decide)) a l y.opcap (by rw[y.w.md,natDegree_C])
-  (y.w.deg_Q y.w.gn) (by rw[Twin.Q,←y.lh];exact iv)
+  (y.w.deg_Q y.w.gn) (by rw[Twin.Q,<-y.lh];exact iv)
 end AbRow
 namespace Parts
 include g
-theorem tmin {z:K} (y:AbRow g p z):691168≤2*g.t.natDegree:=by
+theorem tmin{z:K}(y:AbRow g p z):691168<=2*g.t.natDegree:=by
  by_contra! h
  have b (j:Fin 2):p.B j=0:=by by_contra n;have:=p.degree_B g j n;omega
  apply y.bb
  simp[BB,part,b]
-theorem bd {z:K} (y:AbRow g p z) (j:Fin 2):
-  4*(p.B j).natDegree+691168≤2*g.t.natDegree:=by
+theorem bd{z:K}(y:AbRow g p z)(j:Fin 2):
+  4*(p.B j).natDegree+691168<=2*g.t.natDegree:=by
  by_cases n:p.B j=0
  ·rw[n,natDegree_zero];exact p.tmin g y
  ·have:=p.degree_B g _ n;omega
-theorem bdz {z:K} (y:AbRow g p z):
-  4*(p.BB z).natDegree+691168≤2*g.t.natDegree:=by
+theorem bdz{z:K}(y:AbRow g p z):
+  4*(p.BB z).natDegree+691168<=2*g.t.natDegree:=by
  have b:=natDegree_add_le (p.B 0) (C (z^q)*p.B 1)
  have t:=natDegree_mul_le (p:=C (z^q)) (q:=p.B 1)
  rw[natDegree_C] at t
@@ -952,7 +948,7 @@ theorem bdz {z:K} (y:AbRow g p z):
  have b1:=p.bd g y 1
  unfold BB part
  omega
-theorem fdz {z:K} (y:AbRow g p z):(p.FF z).natDegree≤714480:=by
+theorem fdz{z:K}(y:AbRow g p z):(p.FF z).natDegree<=714480:=by
  have a:=(ab_small _ _ _ (p.zw z) (zw_small g z) y.bb).2
  have b:=p.bdz g y
  have t:=g.tt60

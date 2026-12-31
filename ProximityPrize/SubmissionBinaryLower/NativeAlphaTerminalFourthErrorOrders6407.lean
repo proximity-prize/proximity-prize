@@ -13,14 +13,14 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
 local notation "ι" => algebraMap L[X] EL
-local notation (priority := high) "X" => Polynomial.X
-private theorem nz (f:K[X]) (h:f≠0):planeMap f≠0:=
+local notation (priority:=high) "X" => Polynomial.X
+private theorem nz(f:K[X])(h:f≠0):planeMap f≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
 namespace NativeAlphaData
-variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
+variable {D:ubN}{s:ubh D}{p q r:K[X]}{R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
+theorem TerminalData.fourth_error_orders(data:TerminalData A B r)(z:L):
   let d:=ord z (ext (A.terminalD B))
   let g:=ord z (ext (planeMap (A.secondG B)))
   let v:=ord z (ext (A.terminalV B))
@@ -30,7 +30,7 @@ theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
   let yd:=ord z (ext (planeMap A.layer.den))
   let y:=ord z (ext (A.terminalY B))
   let f:=ord z (ext B.next)
-  ord z (ext data.fourthErrA)=zd+a+2*(g-3*d)+2*sc-v ∧
+  ord z (ext data.fourthErrA)=zd+a+2*(g-3*d)+2*sc-v /\
    ord z (ext data.fourthErrB)=g-d+sc+y+yd+f+v:=by
  let D₀:=ext (A.terminalD B)
  let vVal:=ext (A.terminalV B)
@@ -43,7 +43,7 @@ theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
  let F₂:=ext B.next
  let γ:=ext (planeMap (C A.gamma))
  let a:=ext (planeMap (D.gj 2))
- have lift (u:E) (un:u≠0):ext u≠0:=(_root_.map_ne_zero ext).mpr un
+ have lift (u:E)(un:u≠0):ext u≠0:=(_root_.map_ne_zero ext).mpr un
  have dn:D₀≠0:=lift _ data.den_ne
  have vn:vVal≠0:=lift _ data.terminalV_ne
  have sn:sVal≠0:=lift _ data.S_ne
@@ -64,7 +64,7 @@ theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
  have right:ext data.fourthErrB=(gVal/D₀)*sVal*yVal*ydVal*F₂*vVal:=by
   simp only[TerminalData.fourthErrB,gVal,D₀,sVal,yVal,ydVal,F₂,vVal,map_mul,map_div₀]
  change ord z (ext data.fourthErrA)=ord z zdVal+ord z a+
-   2*(ord z gVal-3*ord z D₀)+2*ord z sVal-ord z vVal ∧
+   2*(ord z gVal-3*ord z D₀)+2*ord z sVal-ord z vVal /\
   ord z (ext data.fourthErrB)=ord z gVal-ord z D₀+ord z sVal+ord z yVal+
    ord z ydVal+ord z F₂+ord z vVal
  constructor

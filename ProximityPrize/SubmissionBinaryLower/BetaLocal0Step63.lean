@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BetaLocal9aStep63
-set_option Elab.async false
+set_option Elab.async true
 set_option linter.all false
 
 section LocalBCertL063

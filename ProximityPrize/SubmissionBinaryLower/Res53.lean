@@ -426,6 +426,47 @@ theorem uCSW {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
   unfold O cap67;dsimp only
   omega
  split_ifs at bill ⊢ <;> (dsimp only [O,w,r] at *;omega)
+theorem zero78 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
+ (pr:TerminalPointRows kind n) (pay:Meter kind n ρ)
+ (hz:n.secondNumerator=0)
+ (hr:2*n.terminalDenominator+n.finalSource=3)
+ (hw:2≤n.secondNumerator-n.firstDirection):
+ 5≤n.leading ∧ 1≤n.determinantRoot ∧
+ 40*n.determinantRoot+5*n.leading-60≤ρ:=by
+ have sh:=uABY pr
+ have he:n.finalSource=1:=by have:=pr.second_source_simple;omega
+ have kn:kind.isNode=0:=by
+  have hy:=pr.originY1
+  have hi:kind.isNode=0∨kind.isNode=1:=by cases kind <;> decide
+  by_contra h
+  specialize hy (by omega)
+  rw [hz, if_neg (by decide : ¬(0:ℤ)<0)] at hy
+  omega
+ have low:kind.lowAllowance=0 ∧ kind.threeCredit=0:=by
+  clear * - kn
+  cases kind <;> first | exact ⟨rfl,rfl⟩ | contradiction
+ have wd:= (sh.atZero hz).2.1 he
+ have ks:= (sh.basic hz.ge).2.2
+ have ha:=sh.lead
+ have u:=sh.pay
+ have m:=sh.mid
+ have fa:=sh.factor
+ have y:=sh.org
+ have p:=sh.poly
+ have g:=sh.num
+ have q:=pr.wronskian
+ have tp:=sh.triP
+ have sw:n.firstDirection= -2:=by omega
+ have k:1≤n.determinantRoot:=by omega
+ have al:5≤n.leading:=by
+  clear * - u m fa y p g tp sw hz hr low k
+  omega
+ have ok:Limits n kind.isNode 0:=by
+  unfold Limits
+  clear * - kn m fa y p g q sw hz hr u he al low
+  constructor<;>omega
+ have bill:=(pay 0 ok (by omega)).2 rfl
+ exact ⟨al,k,by omega⟩
 theorem high {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
  (pr:TerminalPointRows kind n) (pay:Meter kind n ρ)
  (pos:0<n.secondNumerator):
@@ -529,6 +570,8 @@ structure Reserve53 (k r w e v i a G ρ T u:ℤ):Prop where
   5*(8*k-4*w+a+e)-104-20*(2*r-w)-10*a≤3*ρ
  litZ:G=0 → T=0 → uct.SZ k r w a e i v ρ
  litZ67:G=0 → T=0 → uct.SZ67 k r w a e i v ρ
+ three78:G=0 → v≤0 ∨ w≤ -1 ∧ e≤0 ∧ 5≤2*k-w ∧ 2≤r ∧ a≤1 ∧ 1≤a
+ zero78:G=0 -> T=0 -> r=3 -> 2≤w -> 5≤a ∧ 1≤k ∧ 40*k+5*a-60≤ρ
  litH:0<G → r<w → w=2*G+a-r → T=0 → uct.SH k r w a e i v ρ
 theorem Reserve53.raw {ρ:ℤ} (pos:0≤ρ): Reserve53 0 0 0 0 0 0 0 0 ρ 0 0:=by
  constructor<;>intros<;>(first | omega | left;omega)
@@ -661,7 +704,7 @@ private theorem uDiq {n:TerminalPointNumbers} {kind:TerminalSiteKind}
   (by clear * - ro sr de;omega) (uA80 sh) (Int.ofNat_le.mpr guard)
  obtain ⟨floor,large,z,mid⟩:=po
  rw[p2] at large mid
- refine ⟨by omega,?_,floor,large,?_,?_,uDis sh,fun _ h=>z (by omega),mid,?_,?_,?_,?_⟩
+ refine ⟨by omega,?_,floor,large,?_,?_,uDis sh,fun _ h=>z (by omega),mid,?_,?_,?_,?_,?_,?_⟩
  ·have lo:=sh.low
   clear * - add odd v0 dn lo
   refine ⟨by omega,by omega,fun h=>v0 (by omega),?_,by omega,by omega⟩
@@ -696,6 +739,38 @@ private theorem uDiq {n:TerminalPointNumbers} {kind:TerminalSiteKind}
  ·intro z t
   have dz:d=0:=by omega
   have l:=uct.uCSW pr (meter cp (by omega)) ext0 z
+  subst d
+  simpa only [Int.zero_emod,mul_zero,sub_zero,add_zero] using l
+ .intro hz3
+  by_cases trivialV:kind.threeCredit≤0
+  · exact Or.inl trivialV
+  right
+  have kn:kind=.three:=by cases kind <;> first | rfl | contradiction | exact False.elim (trivialV (by decide))
+  subst kind
+  have v:TerminalSiteKind.three.threeCredit=1:=rfl
+  have dz:d=0:=by omega
+  have org:=pr.originY1 rfl
+  rw[hz3,if_neg (by decide : ¬(0:ℤ)<0)] at org
+  have th:=pr.three_resultant rfl
+  have lead:=pr.three_leading rfl
+  have mid:=pr.three_middle rfl
+  have fst:=pr.first_factor
+  have ots:=pr.first_source_simple
+  have pol:=pr.polar_triangle
+  have pe:=pr.polar_eq
+  have den:=pr.D_eq
+  have num:=pr.first_numerator_nonneg
+  have sec:=pr.second_factor
+  have xp:=pr.cross_polynomial_nonneg
+  have phi:=pr.phi_eq
+  have we:=pr.w_eq
+  clear * - dz org th lead mid fst ots pol pe den num sec xp phi we sr de hz3
+  subst d
+  simp only[Int.zero_emod,mul_zero,sub_zero,add_zero]
+  omega
+ .intro z t
+  have dz:d=0:=by omega
+  have l:=uct.zero78 pr (meter cp (by omega)) z
   subst d
   simpa only [Int.zero_emod,mul_zero,sub_zero,add_zero] using l
  ·intro gp hw he ht

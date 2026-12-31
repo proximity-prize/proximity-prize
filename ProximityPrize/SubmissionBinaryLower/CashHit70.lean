@@ -96,12 +96,12 @@ theorem uCDs (ct:ChartNative47 D) (P:K[X])
  exact (_root_.map_ne_zero_iff ι (ι).injective).mpr (uCbR ct j kj P graph hit)
 
 theorem uCXk (P:K[X]) (ℓ:ℕ)
- (many:1479061≤(uff D P 1 1).card+(ℓ+2481)):
- (1476580:ℝ)-ℓ≤∑j:I,((wage (fun _:Unit=>μ P) (fun _=>1) (target D) (marksLow D 1) (some (point j)) ():ℝ)+
+ (many:1479061≤(uff D P 1 1).card+(ℓ+2560)):
+ (1476501:ℝ)-ℓ≤∑j:I,((wage (fun _:Unit=>μ P) (fun _=>1) (target D) (marksLow D 1) (some (point j)) ():ℝ)+
  (wage (fun _:Unit=>μ P) (fun _=>1) (target D) (idle70 D) (some (point j)) ():ℝ)):=by
  let J:=uff D P 1 1
- change 1479061≤J.card+(ℓ+2481) at many
- have h:(1476580:ℝ)≤(J.card:ℝ)+ℓ:=by exact_mod_cast (by omega:1476580≤J.card+ℓ)
+ change 1479061≤J.card+(ℓ+2560) at many
+ have h:(1476501:ℝ)≤(J.card:ℝ)+ℓ:=by exact_mod_cast (by omega:1476501≤J.card+ℓ)
  apply le_trans (sub_le_iff_le_add.mpr h)
  rw[show (J.card:ℝ)=∑i:I,if i∈J then (1:ℝ) else 0 by
     rw[←Finset.sum_filter,show Finset.univ.filter (fun i=>i∈J)=J by ext i; exact

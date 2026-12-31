@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionWitness6430
-set_option Elab.async false
+set_option Elab.async true
 set_option linter.all false
 section UnitGroupOfGradedShearCapture6407
 section
@@ -1679,12 +1679,12 @@ theorem uDHL {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   exact zero
  linear_combination (pZ.map (evalRingHom z)).comp (X^2)*e-b2-X*c2
 theorem uATU (D:ubN) (upper:D.W_F<5872020)
-  (gap:udD.G_val D.W_F D.k D.Az<85001):
+  (gap:udD.G_val D.W_F D.k D.Az<86001):
   2*D.W_F-6*wY+2<∑ i∈D.Az,2*D.k i:=by
  have g:=udD.uDg0 D.W_F D.k D.Az
  have h:=D.hWF_lo
  have many:=D.hAz_card
- change 1476580≤ D.Az.card at many
+ change 1476501≤ D.Az.card at many
  rw[Finset.sum_sub_distrib,Finset.sum_const] at g
  simp only[nsmul_eq_mul,Nat.cast_id,mul_one] at g
  have cast:((∑ i∈D.Az,2*D.k i:ℕ):ℤ)=∑ i∈D.Az,2*(D.k i:ℤ):=by
@@ -1698,7 +1698,7 @@ theorem uDHM {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I)
   (d: ∀ z∈S,NativeAt f z (P z) (Az z))
   (detLoad:3*f.WF-8*wY+1<2*(∑ i:I,ubN.detOrd (f.k i)))
-  (gap: ∀ z∈S,udD.G_val f.WF f.k (Az z)<85001)
+  (gap: ∀ z∈S,udD.G_val f.WF f.k (Az z)<86001)
   (pd: ∀ z∈S,(P z).natDegree≤ wY)
   (agree: ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
   (bad: ∀ z∈S,ufs u₀ u₁ (Az z)):
