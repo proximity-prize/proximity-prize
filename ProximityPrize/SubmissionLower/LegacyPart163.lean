@@ -1,8 +1,9 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart162
 import Mathlib.Algebra.Order.Sub.Prod
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+noncomputable section
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section

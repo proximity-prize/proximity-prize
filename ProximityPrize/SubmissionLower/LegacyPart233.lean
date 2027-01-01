@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionLower.CrossingCharts
+set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 section
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section ZMerged_R6960RetainedCrossingComparison
@@ -697,18 +697,17 @@ theorem paired_bound(x z:L)(nx:x≠0)(nz:z≠0)[IsReduced (Crossing E x z)]
  change finrank L C≤n at rankz
  let s:=(-tz).toNat
  let t:=(-tx).toNat
- have ds:tz= -(s:ℤ):=by dsimp[s];omega
- have dt:tx= -(t:ℤ):=by dsimp[t];omega
- exact⟨finite,s,t,dt ▸ xt,ds ▸ zt,by omega⟩
+ have ds:tz= -(s:ℤ):=by dsimp[s];clear * - ez hz' rankz; omega
+ have dt:tx= -(t:ℤ):=by dsimp[t];clear * - ex hx rankx; omega
+ exact⟨finite,s,t,dt ▸ xt,ds ▸ zt,by clear * - ex ez bound hx covered rankx rankz ds dt; omega⟩
 open RetainedCompression (Curve ordinate view height)
 end Lower6960.RetainedSurfaceClass
 end
 end Merged_R6960RetainedSurfaceDimension
 end
 section
+section
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
@@ -1093,7 +1092,7 @@ theorem actual_scaled_word_sheet(p:ℕ)[CharP (FractionRing (Polynomial k)) p]
  have lcn:P.leadingCoeff≠0:=leadingCoeff_ne_zero.mpr Pn
  have rlc:j P.leadingCoeff≠0:=by
   by_contra zero
-  have drop:=natDegree_map_lt' zero (by omega:0<P.natDegree)
+  have drop:=natDegree_map_lt' zero (by clear * - large dim full; omega:0<P.natDegree)
   exact(full.not_lt drop).elim
  let γ:=algebraMap A E P.leadingCoeff*b.gen
  let f:=P.integralNormalization
@@ -1126,7 +1125,7 @@ theorem actual_scaled_word_sheet(p:ℕ)[CharP (FractionRing (Polynomial k)) p]
  have qs:q.Separable:=by
   rw[qeq]
   have d:raw.natDegree=P.natDegree:=full
-  exact integralNormalization_separable p raw (by rw[d];omega) (by rw[d];exact small) sep
+  exact integralNormalization_separable p raw (by rw[d];clear * - large dim full fd d; omega) (by rw[d];exact small) sep
  have qdeg:q.natDegree=P.natDegree:=(fm.natDegree_map j).trans fd
  let s:=algebraMap (Polynomial k) K S
  let y:=j P.leadingCoeff*s
@@ -1310,8 +1309,6 @@ end GroupLegacyPart232
 end
 section
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section Merged_R6960MarkedWordResidues
@@ -1793,8 +1790,7 @@ end
 end Merged_R6960MarkedWordResidues
 end Merged_R6960MarkedWordResidues
 end
+end
 section
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
 end

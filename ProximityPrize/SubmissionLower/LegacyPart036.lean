@@ -3,14 +3,14 @@ import ProximityPrize.SubmissionLower.LegacyPart035
 import Mathlib.Algebra.Polynomial.Basic
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.RingTheory.Filtration
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 namespace SurfaceBlowup7000
-set_option autoImplicit false
 open IsLocalRing LocalSurface2D7000 SurfaceAtlas7000
 open scoped Classical
-section naf9
+section nai2
 def K0Field(C:Type*)[Field C]:Type _:=
  RatFunc (RatFunc C)
 namespace K0Field
@@ -106,7 +106,7 @@ lemma evalPoly2_injective_of_trans{C K:Type*} [Field C][Field K][Algebra C K]
  rw[RingHom.mem_ker] at hq
  rw[Ideal.mem_bot]
  exact AddMonoidAlgebra.ext_iff.mpr (Finsupp.ext fun k=>hu_inj ((hv_trans q hq k).trans (map_zero _).symm))
-lemma ndm6(C:Type*)[Field C](bX bz:Bool):
+lemma nc5X(C:Type*)[Field C](bX bz:Bool):
   Function.Injective (evalPoly2 (C:=C)
    (if bX then (K0Field.X0 C)⁻¹ else K0Field.X0 C)
    (if bz then (K0Field.z0 C)⁻¹ else K0Field.z0 C)):=by
@@ -186,7 +186,7 @@ lemma ndm6(C:Type*)[Field C](bX bz:Bool):
    rw[Polynomial.aeval_monomial,Polynomial.aeval_monomial,map_mul,map_pow, ←hu_eq,
     ←IsScalarTower.algebraMap_apply C (RatFunc C) (K0Field C)]
  rw[h1,hck,map_zero]
-theorem npf5{C K:Type*} [Field C][IsAlgClosed C]
+theorem nob7{C K:Type*} [Field C][IsAlgClosed C]
   [Field K][Algebra C K](A:Subalgebra C K)
   (e:Polynomial (Polynomial C) ≃ₐ[C] A)(m:Ideal A) [m.IsMaximal]:
   LocalSurface2D7000.IsSmoothLocal2D (locSubalgebra A m):=by
@@ -280,7 +280,7 @@ theorem npf5{C K:Type*} [Field C][IsAlgClosed C]
  have hsm_loc:LocalSurface2D7000.IsSmoothLocal2D (Localization.AtPrime m):=
   HirzebruchJung7000.isSmoothLocal2D_atPrime_of_quotient_poly u hu_ne0 m hu_mem eQuot
  exact LocalSurface2D7000.IsSmoothLocal2D.of_ringEquiv (locSubalgebraEquiv A m)
-noncomputable def naf9(C:Type*)[Field C]:ProjModel C (K0Field C) where
+noncomputable def nai2(C:Type*)[Field C]:ProjModel C (K0Field C) where
  numCoords:=3
  coords:= ![1,K0Field.X0 C,K0Field.z0 C,K0Field.X0 C*K0Field.z0 C]
  coords_ne_zero:=by
@@ -403,80 +403,80 @@ noncomputable def naf9(C:Type*)[Field C]:ProjModel C (K0Field C) where
      _=_:=by rw[hnd']
   · intro x y h
     exact⟨1,by simp[Subtype.ext h]⟩
-noncomputable def naJ9(C:Type*)[Field C](j:Fin 4):
-  Polynomial (Polynomial C) ≃ₐ[C] (naf9 C).affineChart j:=by
+noncomputable def naY5(C:Type*)[Field C](j:Fin 4):
+  Polynomial (Polynomial C) ≃ₐ[C] (nai2 C).affineChart j:=by
  let bX:Bool:=j == 1 || j == 3
  let bz:Bool:=j == 2 || j == 3
  let u:K0Field C:=if bX then (K0Field.X0 C)⁻¹ else K0Field.X0 C
  let v:K0Field C:=if bz then (K0Field.z0 C)⁻¹ else K0Field.z0 C
  have hX0:=K0Field.X0_ne_zero C
  have hz0:=K0Field.z0_ne_zero C
- have hu_mem:u∈(naf9 C).affineChart j:=by
+ have hu_mem:u∈(nai2 C).affineChart j:=by
   fin_cases j
-  · change K0Field.X0 C∈(naf9 C).affineChart 0
-    have h:=(naf9 C).ratio_mem_affineChart 1 0
-    have heq:(naf9 C).coords 1/(naf9 C).coords 0=K0Field.X0 C:=by
+  · change K0Field.X0 C∈(nai2 C).affineChart 0
+    have h:=(nai2 C).ratio_mem_affineChart 1 0
+    have heq:(nai2 C).coords 1/(nai2 C).coords 0=K0Field.X0 C:=by
      change K0Field.X0 C/1=K0Field.X0 C;ring
     exact heq ▸ h
-  · change (K0Field.X0 C)⁻¹∈(naf9 C).affineChart 1
-    have h:=(naf9 C).ratio_mem_affineChart 0 1
-    have heq:(naf9 C).coords 0/(naf9 C).coords 1=(K0Field.X0 C)⁻¹:=by
+  · change (K0Field.X0 C)⁻¹∈(nai2 C).affineChart 1
+    have h:=(nai2 C).ratio_mem_affineChart 0 1
+    have heq:(nai2 C).coords 0/(nai2 C).coords 1=(K0Field.X0 C)⁻¹:=by
      change 1/K0Field.X0 C=(K0Field.X0 C)⁻¹;exact one_div _
     exact heq ▸ h
-  · change K0Field.X0 C∈(naf9 C).affineChart 2
-    have h:=(naf9 C).ratio_mem_affineChart 3 2
-    have heq:(naf9 C).coords 3/(naf9 C).coords 2=K0Field.X0 C:=by
+  · change K0Field.X0 C∈(nai2 C).affineChart 2
+    have h:=(nai2 C).ratio_mem_affineChart 3 2
+    have heq:(nai2 C).coords 3/(nai2 C).coords 2=K0Field.X0 C:=by
      change K0Field.X0 C*K0Field.z0 C/K0Field.z0 C=K0Field.X0 C;field_simp [hz0]
     exact heq ▸ h
-  · change (K0Field.X0 C)⁻¹∈(naf9 C).affineChart 3
-    have h:=(naf9 C).ratio_mem_affineChart 2 3
-    have heq:(naf9 C).coords 2/(naf9 C).coords 3=(K0Field.X0 C)⁻¹:=by
+  · change (K0Field.X0 C)⁻¹∈(nai2 C).affineChart 3
+    have h:=(nai2 C).ratio_mem_affineChart 2 3
+    have heq:(nai2 C).coords 2/(nai2 C).coords 3=(K0Field.X0 C)⁻¹:=by
      change K0Field.z0 C/(K0Field.X0 C*K0Field.z0 C)=(K0Field.X0 C)⁻¹;field_simp [hX0,hz0]
     exact heq ▸ h
- have hv_mem:v∈(naf9 C).affineChart j:=by
+ have hv_mem:v∈(nai2 C).affineChart j:=by
   fin_cases j
-  · change K0Field.z0 C∈(naf9 C).affineChart 0
-    have h:=(naf9 C).ratio_mem_affineChart 2 0
-    have heq:(naf9 C).coords 2/(naf9 C).coords 0=K0Field.z0 C:=by
+  · change K0Field.z0 C∈(nai2 C).affineChart 0
+    have h:=(nai2 C).ratio_mem_affineChart 2 0
+    have heq:(nai2 C).coords 2/(nai2 C).coords 0=K0Field.z0 C:=by
      change K0Field.z0 C/1=K0Field.z0 C;ring
     exact heq ▸ h
-  · change K0Field.z0 C∈(naf9 C).affineChart 1
-    have h:=(naf9 C).ratio_mem_affineChart 3 1
-    have heq:(naf9 C).coords 3/(naf9 C).coords 1=K0Field.z0 C:=by
+  · change K0Field.z0 C∈(nai2 C).affineChart 1
+    have h:=(nai2 C).ratio_mem_affineChart 3 1
+    have heq:(nai2 C).coords 3/(nai2 C).coords 1=K0Field.z0 C:=by
      change K0Field.X0 C*K0Field.z0 C/K0Field.X0 C=K0Field.z0 C;field_simp [hX0]
     exact heq ▸ h
-  · change (K0Field.z0 C)⁻¹∈(naf9 C).affineChart 2
-    have h:=(naf9 C).ratio_mem_affineChart 0 2
-    have heq:(naf9 C).coords 0/(naf9 C).coords 2=(K0Field.z0 C)⁻¹:=by
+  · change (K0Field.z0 C)⁻¹∈(nai2 C).affineChart 2
+    have h:=(nai2 C).ratio_mem_affineChart 0 2
+    have heq:(nai2 C).coords 0/(nai2 C).coords 2=(K0Field.z0 C)⁻¹:=by
      change 1/K0Field.z0 C=(K0Field.z0 C)⁻¹;exact one_div _
     exact heq ▸ h
-  · change (K0Field.z0 C)⁻¹∈(naf9 C).affineChart 3
-    have h:=(naf9 C).ratio_mem_affineChart 1 3
-    have heq:(naf9 C).coords 1/(naf9 C).coords 3=(K0Field.z0 C)⁻¹:=by
+  · change (K0Field.z0 C)⁻¹∈(nai2 C).affineChart 3
+    have h:=(nai2 C).ratio_mem_affineChart 1 3
+    have heq:(nai2 C).coords 1/(nai2 C).coords 3=(K0Field.z0 C)⁻¹:=by
      change K0Field.X0 C/(K0Field.X0 C*K0Field.z0 C)=(K0Field.z0 C)⁻¹;field_simp [hX0,hz0]
     exact heq ▸ h
- let φ:Polynomial (Polynomial C) →ₐ[C] (naf9 C).affineChart j:=
-  (evalPoly2 u v).codRestrict ((naf9 C).affineChart j) fun q=>by
+ let φ:Polynomial (Polynomial C) →ₐ[C] (nai2 C).affineChart j:=
+  (evalPoly2 u v).codRestrict ((nai2 C).affineChart j) fun q=>by
    induction q using Polynomial.induction_on' with
-   | add q₁ q₂ h₁ h₂=>rw[map_add];exact((naf9 C).affineChart j).add_mem h₁ h₂
+   | add q₁ q₂ h₁ h₂=>rw[map_add];exact((nai2 C).affineChart j).add_mem h₁ h₂
    | monomial n p=>
     rw[←Polynomial.C_mul_X_pow_eq_monomial,map_mul,map_pow,evalPoly2_C,evalPoly2_X]
-    refine((naf9 C).affineChart j).mul_mem ?_ (((naf9 C).affineChart j).pow_mem hv_mem n)
+    refine((nai2 C).affineChart j).mul_mem ?_ (((nai2 C).affineChart j).pow_mem hv_mem n)
     induction p using Polynomial.induction_on' with
-    | add p₁ p₂ h₁ h₂=>rw[map_add];exact((naf9 C).affineChart j).add_mem h₁ h₂
+    | add p₁ p₂ h₁ h₂=>rw[map_add];exact((nai2 C).affineChart j).add_mem h₁ h₂
     | monomial m c=>
      rw[Polynomial.aeval_monomial]
-     exact((naf9 C).affineChart j).mul_mem
-      (((naf9 C).affineChart j).algebraMap_mem c)
-      (((naf9 C).affineChart j).pow_mem hu_mem m)
+     exact((nai2 C).affineChart j).mul_mem
+      (((nai2 C).affineChart j).algebraMap_mem c)
+      (((nai2 C).affineChart j).pow_mem hu_mem m)
  have hφ_inj:Function.Injective φ:=fun q₁ q₂ h=>
-  ndm6 C bX bz (congr_arg Subtype.val h)
+  nc5X C bX bz (congr_arg Subtype.val h)
  have hφ_surj:Function.Surjective φ:=by
   rintro ⟨x,hx⟩
   suffices hx_rng:x∈(evalPoly2 u v).range by
    obtain⟨q,hq⟩:=hx_rng
    exact⟨q,Subtype.ext hq⟩
-  have hle:(naf9 C).affineChart j≤(evalPoly2 u v).range:=by
+  have hle:(nai2 C).affineChart j≤(evalPoly2 u v).range:=by
    dsimp only[ProjModel.affineChart]
    rw[Algebra.adjoin_le_iff]
    rintro _ ⟨i,rfl⟩
@@ -485,9 +485,9 @@ noncomputable def naJ9(C:Type*)[Field C](j:Fin 4):
    have h1_rng:(1:K0Field C)∈(evalPoly2 (C:=C) u v).range:=(evalPoly2 (C:=C) u v).range.one_mem
    have hbX:bX=decide (j.1%2=1):=by fin_cases j<;>rfl
    have hbz:bz=decide (j.1/2=1):=by fin_cases j<;>rfl
-   have hcoord:∀k:Fin 4,(naf9 C).coords k =
+   have hcoord:∀k:Fin 4,(nai2 C).coords k =
      (if k.1%2=1 then K0Field.X0 C else 1)*(if k.1/2=1 then K0Field.z0 C else 1):=by
-    intro k;fin_cases k<;>dsimp[naf9]<;>ring
+    intro k;fin_cases k<;>dsimp[nai2]<;>ring
    dsimp only
    rw[hcoord i,hcoord j,mul_div_mul_comm]
    refine(evalPoly2 (C:=C) u v).range.mul_mem ?_ ?_
@@ -509,14 +509,14 @@ noncomputable def naJ9(C:Type*)[Field C](j:Fin 4):
  exact AlgEquiv.ofBijective φ ⟨hφ_inj,hφ_surj⟩
 noncomputable def P1xP1(C:Type*)[Field C][IsAlgClosed C]:
   SmoothProjSurface C (K0Field C) where
- toProjModel:=naf9 C
+ toProjModel:=nai2 C
  smooth_at:=by
   intro P
   obtain⟨j,m,hm,hO⟩:=P.2
   have hsm:LocalSurface2D7000.IsSmoothLocal2D
-    (@locSubalgebra C (K0Field C) _ _ _ ((naf9 C).affineChart j) m hm.isPrime):=
-   @npf5 C (K0Field C) _ _ _ _ ((naf9 C).affineChart j)
-    (naJ9 C j) m hm
+    (@locSubalgebra C (K0Field C) _ _ _ ((nai2 C).affineChart j) m hm.isPrime):=
+   @nob7 C (K0Field C) _ _ _ _ ((nai2 C).affineChart j)
+    (naY5 C j) m hm
   exact LocalSurface2D7000.IsSmoothLocal2D.of_ringEquiv
    (Subalgebra.equivOfEq _ _ hO.symm).toRingEquiv
 lemma inv_mem_of_notMem_maximalIdeal{C K:Type*} [Field C][Field K][Algebra C K]
@@ -532,7 +532,7 @@ lemma inv_mem_of_notMem_maximalIdeal{C K:Type*} [Field C][Field K][Algebra C K]
  have heq:x⁻¹=(u⁻¹:Rˣ).1.1:=by
   apply mul_left_cancel₀ hx0;rw[mul_inv_cancel₀ hx0,h1]
  exact heq ▸ (u⁻¹:Rˣ).1.2
-end naf9
+end nai2
 section HomogBlowup
 variable{C K:Type*} [Field C][Field K][Algebra C K]
 def Dominates(S' S:ProjModel C K):Prop:=

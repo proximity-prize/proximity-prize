@@ -1,12 +1,12 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart039
 import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 namespace SmoothAdjunction7000
-set_option autoImplicit false
 open IsDedekindDomain IsLocalRing
 open LocalSurface2D7000 SurfaceAtlas7000 SurfaceBlowup7000 PointBlowup7000
 open SurfaceInter7000 SurfaceCanonical7000

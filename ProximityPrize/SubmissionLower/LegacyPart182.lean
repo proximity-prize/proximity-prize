@@ -221,8 +221,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.MvPolynomial
 import Mathlib.Algebra.Squarefree.Basic
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
@@ -1064,7 +1065,6 @@ abbrev OneSeedFrac(F:Type) [Field F]:=FractionRing (Polynomial F)
 end P1_7_1_1
 end
 section
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 namespace P1_7_1_1_2
 noncomputable section

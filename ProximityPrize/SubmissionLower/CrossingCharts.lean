@@ -6,8 +6,8 @@ import Mathlib.RingTheory.TensorProduct.Quotient
 import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.RingTheory.Polynomial.Ideal
 import Mathlib.RingTheory.Polynomial.Quotient
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section GroupLegacyPart229
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 set_option maxHeartbeats 1600000

@@ -1,20 +1,16 @@
 import ProximityPrize.SubmissionLower.FareBook2
-import ProximityPrize.SubmissionLower.FarePoint7112
+import ProximityPrize.SubmissionLower.PeakLedger7114
 import ProximityPrize.SubmissionLower.AxisBook4
-import ProximityPrize.SubmissionLower.PriceAtlas7112
-import ProximityPrize.SubmissionLower.FareBook0
-import ProximityPrize.SubmissionLower.FareBook1
+import ProximityPrize.SubmissionLower.RevisedInvoice
 import ProximityPrize.SubmissionLower.FareBook3
-import ProximityPrize.SubmissionLower.RevisedPick
-import ProximityPrize.SubmissionLower.RevisedWave
-import ProximityPrize.SubmissionLower.RevisedEnrol
+import ProximityPrize.SubmissionLower.RevisedToll
 import ProximityPrize.SubmissionLower.RevisedClosing
 import ProximityPrize.SubmissionLower.PortVotes1
+set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 32000
 set_option backward.isDefEq.respectTransparency false
@@ -96,9 +92,6 @@ theorem audited4:Licensed forest4:=
 end Iris71.Certificate.Corridor.Auction
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 32000
 set_option backward.isDefEq.respectTransparency false
@@ -113,164 +106,95 @@ theorem consSurvey{k:ℕ}{l:List Bin}{i:Bin}
  rcases List.mem_cons.mp hj with rfl|h'
  · exact h
  exact ht j h'
-theorem ngb4:Surveyed na01:=⟨by decide+kernel,audited1,by decide+kernel⟩
-theorem ngb5:Surveyed na02:=⟨by decide+kernel,audited1,by decide+kernel⟩
-theorem ngb6:Surveyed na03:=⟨by decide+kernel,audited1,by decide+kernel⟩
-theorem ngb7:Surveyed na04:=⟨by decide+kernel,audited2,by decide+kernel⟩
-theorem ngb8:Surveyed na05:=⟨by decide+kernel,audited2,by decide+kernel⟩
-theorem ngb9:Surveyed na06:=⟨by decide+kernel,audited2,by decide+kernel⟩
-theorem ngc0:Surveyed na07:=⟨by decide+kernel,audited3,by decide+kernel⟩
-theorem ngc1:Surveyed na08:=⟨by decide+kernel,audited3,by decide+kernel⟩
-theorem ngc2:Surveyed na09:=⟨by decide+kernel,audited3,by decide+kernel⟩
-theorem ngc3:Surveyed na1a:=⟨by decide+kernel,audited1,by decide+kernel⟩
-theorem ngc4:Surveyed na1b:=⟨by decide+kernel,audited1,by decide+kernel⟩
-theorem ngc5:Surveyed na1c:=⟨by decide+kernel,audited1,by decide+kernel⟩
-theorem ngc6:Surveyed na1d:=⟨by decide+kernel,audited2,by decide+kernel⟩
-theorem ngc7:Surveyed na1e:=⟨by decide+kernel,audited2,by decide+kernel⟩
-theorem ngc8:Surveyed na1f:=⟨by decide+kernel,audited2,by decide+kernel⟩
-theorem ngc9:Surveyed na1g:=⟨by decide+kernel,audited3,by decide+kernel⟩
-theorem ngd0:Surveyed na1h:=⟨by decide+kernel,audited3,by decide+kernel⟩
-theorem ngd1:Surveyed na1i:=⟨by decide+kernel,audited3,by decide+kernel⟩
-theorem ngd2:Surveyed na0l:=⟨by decide+kernel,audited1,by decide+kernel⟩
-theorem ngd3:Surveyed na1j:=⟨by decide+kernel,audited1,by decide+kernel⟩
-theorem ngd4:Surveyed na1k:=⟨by decide+kernel,audited1,by decide+kernel⟩
-theorem ngd5:Surveyed na1l:=⟨by decide+kernel,audited1,by decide+kernel⟩
-theorem ngd6:Surveyed na1m:=⟨by decide+kernel,audited2,by decide+kernel⟩
-theorem ngd7:Surveyed na1n:=⟨by decide+kernel,audited2,by decide+kernel⟩
-theorem ngd8:Surveyed na0m:=⟨by decide+kernel,audited3,by decide+kernel⟩
-theorem ngd9:Surveyed na1o:=⟨by decide+kernel,audited3,by decide+kernel⟩
-theorem nge0:Surveyed na1p:=⟨by decide+kernel,audited3,by decide+kernel⟩
-theorem nge1:Surveyed na1q:=⟨by decide+kernel,audited3,by decide+kernel⟩
-theorem nge2:Surveyed na1r:=⟨by decide+kernel,audited1,by decide+kernel⟩
-theorem nge3:Surveyed na1s:=⟨by decide+kernel,audited1,by decide+kernel⟩
-theorem nge4:Surveyed na1t:=⟨by decide+kernel,audited1,by decide+kernel⟩
-theorem nge5:Surveyed na0n:=⟨by decide+kernel,audited2,by decide+kernel⟩
-theorem nge6:Surveyed na1u:=⟨by decide+kernel,audited2,by decide+kernel⟩
-theorem nge7:Surveyed na1v:=⟨by decide+kernel,audited2,by decide+kernel⟩
-theorem nge8:Surveyed na1w:=⟨by decide+kernel,audited3,by decide+kernel⟩
-theorem ngb1:Surveyed na0Y:=⟨by decide+kernel,audited3,by decide+kernel⟩
-theorem ngb2:Surveyed na0Z:=⟨by decide+kernel,audited3,by decide+kernel⟩
-theorem ngb3:Surveyed na00:=⟨by decide+kernel,audited4,by decide+kernel⟩
+theorem nfm7:Surveyed na7c:=⟨by decide+kernel,audited1,by decide+kernel⟩
+theorem nfm8:Surveyed na7d:=⟨by decide+kernel,audited1,by decide+kernel⟩
+theorem nfm9:Surveyed na7e:=⟨by decide+kernel,audited1,by decide+kernel⟩
+theorem nfn0:Surveyed panel19:=⟨by decide+kernel,audited2,by decide+kernel⟩
+theorem nfn1:Surveyed na7f:=⟨by decide+kernel,audited2,by decide+kernel⟩
+theorem nfn2:Surveyed na7g:=⟨by decide+kernel,audited2,by decide+kernel⟩
+theorem nfn3:Surveyed na7h:=⟨by decide+kernel,audited3,by decide+kernel⟩
+theorem nfn4:Surveyed na7i:=⟨by decide+kernel,audited3,by decide+kernel⟩
+theorem nfn5:Surveyed na7j:=⟨by decide+kernel,audited3,by decide+kernel⟩
+theorem nfn6:Surveyed na7k:=⟨by decide+kernel,audited1,by decide+kernel⟩
+theorem nfn7:Surveyed na7l:=⟨by decide+kernel,audited1,by decide+kernel⟩
+theorem nfn8:Surveyed na7m:=⟨by decide+kernel,audited1,by decide+kernel⟩
+theorem nfn9:Surveyed na7n:=⟨by decide+kernel,audited2,by decide+kernel⟩
+theorem nfo0:Surveyed na7o:=⟨by decide+kernel,audited2,by decide+kernel⟩
+theorem nfo1:Surveyed na7p:=⟨by decide+kernel,audited2,by decide+kernel⟩
+theorem nfo2:Surveyed na7q:=⟨by decide+kernel,audited3,by decide+kernel⟩
+theorem nfo3:Surveyed na7r:=⟨by decide+kernel,audited3,by decide+kernel⟩
+theorem nfo4:Surveyed na7s:=⟨by decide+kernel,audited3,by decide+kernel⟩
+theorem nfo5:Surveyed na6k:=⟨by decide+kernel,audited1,by decide+kernel⟩
+theorem nfo6:Surveyed na7t:=⟨by decide+kernel,audited1,by decide+kernel⟩
+theorem nfo7:Surveyed na7u:=⟨by decide+kernel,audited1,by decide+kernel⟩
+theorem nfo8:Surveyed na7v:=⟨by decide+kernel,audited1,by decide+kernel⟩
+theorem nfo9:Surveyed na7w:=⟨by decide+kernel,audited2,by decide+kernel⟩
+theorem nfp0:Surveyed na7x:=⟨by decide+kernel,audited2,by decide+kernel⟩
+theorem nfp1:Surveyed na6l:=⟨by decide+kernel,audited3,by decide+kernel⟩
+theorem nfp2:Surveyed na7y:=⟨by decide+kernel,audited3,by decide+kernel⟩
+theorem nfp3:Surveyed na7z:=⟨by decide+kernel,audited3,by decide+kernel⟩
+theorem nfp4:Surveyed na7A:=⟨by decide+kernel,audited3,by decide+kernel⟩
+theorem nfp5:Surveyed na7B:=⟨by decide+kernel,audited1,by decide+kernel⟩
+theorem nfp6:Surveyed na7C:=⟨by decide+kernel,audited1,by decide+kernel⟩
+theorem nfp7:Surveyed na7D:=⟨by decide+kernel,audited1,by decide+kernel⟩
+theorem nfp8:Surveyed na6m:=⟨by decide+kernel,audited2,by decide+kernel⟩
+theorem nfp9:Surveyed na7E:=⟨by decide+kernel,audited2,by decide+kernel⟩
+theorem nfq0:Surveyed na7F:=⟨by decide+kernel,audited2,by decide+kernel⟩
+theorem nfq1:Surveyed na7G:=⟨by decide+kernel,audited3,by decide+kernel⟩
+theorem nfm4:Surveyed na69:=⟨by decide+kernel,audited3,by decide+kernel⟩
+theorem nfm5:Surveyed na7a:=⟨by decide+kernel,audited3,by decide+kernel⟩
+theorem nfm6:Surveyed na7b:=⟨by decide+kernel,audited4,by decide+kernel⟩
 theorem survey0:∀i∈Settlement.lane 0,Surveyed (venue 0 i):=
  fun _ h=>by simp[Settlement.lane] at h
 theorem survey1:∀i∈Settlement.lane 1,Surveyed (venue 1 i):=
- consSurvey ngd2 <|
- consSurvey nge2 <|
- consSurvey ngb4 <|
- consSurvey ngc3 <|
- consSurvey ngd3 <|
- consSurvey nge3 <|
- consSurvey ngb5 <|
- consSurvey ngc4 <|
- consSurvey ngd4 <|
- consSurvey nge4 <|
- consSurvey ngb6 <|
- consSurvey ngc5 <|
- consSurvey ngd5 <|
+ consSurvey nfo5 <|
+ consSurvey nfp5 <|
+ consSurvey nfm7 <|
+ consSurvey nfn6 <|
+ consSurvey nfo6 <|
+ consSurvey nfp6 <|
+ consSurvey nfm8 <|
+ consSurvey nfn7 <|
+ consSurvey nfo7 <|
+ consSurvey nfp7 <|
+ consSurvey nfm9 <|
+ consSurvey nfn8 <|
+ consSurvey nfo8 <|
  (by simp)
 theorem survey2:∀i∈Settlement.lane 2,Surveyed (venue 2 i):=
- consSurvey nge5 <|
- consSurvey ngb7 <|
- consSurvey ngc6 <|
- consSurvey ngd6 <|
- consSurvey nge6 <|
- consSurvey ngb8 <|
- consSurvey ngc7 <|
- consSurvey ngd7 <|
- consSurvey nge7 <|
- consSurvey ngb9 <|
- consSurvey ngc8 <|
+ consSurvey nfp8 <|
+ consSurvey nfn0 <|
+ consSurvey nfn9 <|
+ consSurvey nfo9 <|
+ consSurvey nfp9 <|
+ consSurvey nfn1 <|
+ consSurvey nfo0 <|
+ consSurvey nfp0 <|
+ consSurvey nfq0 <|
+ consSurvey nfn2 <|
+ consSurvey nfo1 <|
  (by simp)
 theorem survey3:∀i∈Settlement.lane 3,Surveyed (venue 3 i):=
- consSurvey ngd8 <|
- consSurvey nge8 <|
- consSurvey ngc0 <|
- consSurvey ngc9 <|
- consSurvey ngd9 <|
- consSurvey ngb1 <|
- consSurvey ngc1 <|
- consSurvey ngd0 <|
- consSurvey nge0 <|
- consSurvey ngb2 <|
- consSurvey ngc2 <|
- consSurvey ngd1 <|
- consSurvey nge1 <|
+ consSurvey nfp1 <|
+ consSurvey nfq1 <|
+ consSurvey nfn3 <|
+ consSurvey nfo2 <|
+ consSurvey nfp2 <|
+ consSurvey nfm4 <|
+ consSurvey nfn4 <|
+ consSurvey nfo3 <|
+ consSurvey nfp3 <|
+ consSurvey nfm5 <|
+ consSurvey nfn5 <|
+ consSurvey nfo4 <|
+ consSurvey nfp4 <|
  (by simp)
 theorem survey4:∀i∈Settlement.lane 4,Surveyed (venue 4 i):=
- consSurvey ngb3 <|
+ consSurvey nfm6 <|
  (by simp[lane4])
 end Iris71.Certificate.Corridor.Auction
 end
 section
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
-noncomputable section
-namespace Iris71.Certificate.Corridor.Section
-set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
-open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-open Iris71.Geo Auction Settlement
-open scoped Classical
-variable{N:Net Ω (Fin 5)}{C G M k f e h:ℕ}{L:Layers (value M)}
-variable{g:Decoders}{w:K}{Γ Δ:Finset K}{cut:K→Ideal R}
-variable{i j:Bin}{A:Ideal R}{E:ℚ}
-open Iris71.Dual
-variable{b:QuotePanel}{r:Entry}{D:Certificate.Interval.Terms E}{P:Ideal R}
-set_option maxHeartbeats 3400000
-set_option maxRecDepth 24000
-structure Witness(b:QuotePanel) (r:Entry):Prop where
- plain:b.sheet.law.Paid r (fun _=>0)
- early:r.Q<val b.free.q*r.N→ r.t<val b.stop →
-  val b.sheet.law.tax.s*r.Q≤r.H∧Item b r ∧
-  ∀j≤b.sheet.n,r.t≤val (b.sheet.tick j) →
-   let z:=b.sheet.row j
-   r.sG≤val z.G∧r.sH≤val (if r.family= .front then z.J else z.H)∧r.sJ≤val z.J∧r.g≤val z.g ∧
-   r.h≤val z.h∧r.H≤val z.C∧r.J≤val z.C
-theorem Witness.apply(ok:b.well=true)(hl:Auction.Licensed b.sheet.book)
-  (ha:b.indexed=true)(hs:val 215000≤r.t)(ht:r.t≤val b.stop)
-  (hn:0≤r.N)(hc:r.N≤265)(hq:0≤r.Q)(hm:r.Q≤rat 200 b.sheet.law.hi)
-  (hg:0≤r.G)(h₁:r.G/2≤r.H)(h₂:r.G/2≤r.J)
-  (w:0<r.N→ Witness b r):b.Assessed r:=by
- have hH:0≤r.H:=((div_nonneg hg (by norm_num:(0:ℚ)≤2))).trans h₁
- have hJ:0≤r.J:=(div_nonneg hg (by norm_num)).trans h₂
- have free:val b.free.q*r.N≤r.Q→ b.Assessed r:=by
-  intro h
-  have hg':0≤r.g:=by unfold Entry.g;split<;>first | exact hg | exact le_rfl
-  have hh':0≤r.h:=by unfold Entry.h;split<;>first | exact hH | exact le_rfl
-  exact Or.inl ⟨hn,hc,ht,h,hg',hh',hH,hJ⟩
- rcases hn.eq_or_lt with u|u
- · exact free (by rw[←u,mul_zero];exact hq)
- rcases le_or_gt (val b.free.q*r.N) r.Q with z|z
- · exact free z
- have a:=w u
- rcases ht.eq_or_lt with h|h
- · let z:Span:=⟨b.stop,b.stop,0,0,0,0,0,0⟩
-   obtain⟨_,_,hu,hc'⟩:=QuotePanel.setup ok
-   have hv:=a.plain.local (w:=z) (q:=0) hc' hn hq h.ge (fun _=>val_zero.le)
-   rw[show z.r=b.stop-215000 from if_neg (not_le.mpr hu)] at hv
-   apply free
-   simp only[QuotePanel.free]
-   exact hv
- obtain⟨h₀,hp,hr⟩:=a.early z h
- exact hp.assessed ⟨hs,ht,hn,hc,hq,hm,h₀,hg,hH,hJ,h₁,h₂,a.plain,hr⟩ ok hl ha
-theorem second_half(A:Ideal R)(axis:Bool)(he:0<E)(hp:Parent A axis):
-  (multiplier axis E*degreeG A)/2≤ secondProjection.actual E axis A:=by
- change multiplier axis E*degreeG A/2 ≤
-  multiplier axis E*(degreeG A/2+secondProjection.I A/(4*secondProjection.β))
- rw[mul_div_assoc]
- apply mul_le_mul_of_nonneg_left _ (mult_pos he _).le
- have hi:0≤ secondProjection.I A:=div_nonneg
-  (mixed_nonneg ((repeat_pair jet_good secondProjection.gu).cons jet_good) hp.size.le) (by norm_num)
- exact le_add_of_nonneg_right (div_nonneg hi (mul_pos (by norm_num) secondProjection.β_pos).le)
-end Iris71.Certificate.Corridor.Section
-end
-end
-section
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 noncomputable section
 namespace Iris71.Certificate.Corridor.Section
 set_option backward.isDefEq.respectTransparency false
@@ -320,12 +244,8 @@ end Iris71.Certificate.Corridor.Section
 end
 end
 section
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 noncomputable section
 namespace Iris71.Certificate.Corridor.Section
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
@@ -392,11 +312,11 @@ open Atlas71.Multi Iris71 Iris71.Geo
 open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Section
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 22000
-def nc68:Prop:=
+def nc0l:Prop:=
  ∀{g w t h m N rows i j},(s:Scene g w t h m N rows i j) →
   ∀cut,Assignment N ((panel h m).cost h*1000) (gateTime j) g w t cut →
-  Nonempty (Allocation N ((panel h m).cost h*1000) (naH0 h m s.high) rows i j g w t cut)
-theorem reported(a:nc68):na60:=by
+  Nonempty (Allocation N ((panel h m).cost h*1000) (naT4 h m s.high) rows i j g w t cut)
+theorem reported(a:nc0l):nbB5:=by
  intro g w t h m N rows i j s cut sel
  obtain⟨r⟩:=a s cut sel
  have hk:band h m≤4:=by unfold Atlas71.Physical.Mixed.Numeric.band;split_ifs<;>decide
@@ -405,66 +325,141 @@ end Atlas71.Physical.Mixed.Numeric
 end
 end
 section
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
-noncomputable section
-namespace Atlas71.Physical.Mixed.Numeric
+section
+set_option maxHeartbeats 3400000
+set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
-open Atlas71.Multi Iris71 Iris71.Geo
-open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Section Iris71.Certificate.Corridor.Auction
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 22000
-def AllRows(k M:ℕ):=
- ∀i∈Settlement.lane k,(book72 k i).Complete k M i
-structure Pressure72:Prop where
- first:AllRows 0 11912438
- second:AllRows 1 12176043
- third:AllRows 2 12559854
- fourth:AllRows 3 12113000
- last:AllRows 4 13706000
-theorem Pressure72.applies(u:Pressure72)(h m:ℕ):
-  AllRows (band h m) (panel h m).mass:=by
- unfold Atlas71.Physical.Mixed.Numeric.panel Atlas71.Physical.Mixed.Numeric.band
- split_ifs
- · exact u.first
- · exact u.second
- · exact u.third
- · exact u.fourth
- exact u.last
-end Atlas71.Physical.Mixed.Numeric
+noncomputable section
+namespace Iris71.Certificate.Corridor.Section
+open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Iris71.Geo Auction Settlement
+open scoped Classical
+variable {N : Net Ω (Fin 5)} {C G M k f e h : ℕ} {L : Layers (value M)}
+variable {g : Decoders} {w : K} {Γ Δ : Finset K} {cut : K → Ideal R}
+variable {i j : Bin} {A : Ideal R} {E : ℚ}
+
+/-- A projection can only be used if the residual count pays the required rate. -/
+def assign (D : Certificate.Interval.Terms E) (P : Ideal R) (r : Dual.Entry) : Dual.Family :=
+  if P = ⊥ then .base
+  else if firstProjection.lens.Screen D.h P ∧ D.h.f*r.H ≤ r.N then
+    if baseProjection.Screen D.g P ∧ D.g.f*r.G ≤ r.N then .full else .front
+  else .base
+
+def choose (N : Net Ω (Fin 5)) (C : ℕ) (i : Bin) (D : Certificate.Interval.Terms E)
+    (Δ : Finset K) (cut : K → Ideal R) (P : Ideal R) : Dual.Family :=
+  assign D P (registerRow N C i E Δ cut (fun _ => .base) P)
+
+def postedRow (N : Net Ω (Fin 5)) (C : ℕ) (i : Bin) (D : Certificate.Interval.Terms E)
+    (Δ : Finset K) (cut : K → Ideal R) :=
+  registerRow N C i E Δ cut (choose N C i D Δ cut)
+
+end Iris71.Certificate.Corridor.Section
+end
 end
 end
 section
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
+noncomputable section
+namespace Iris71.Certificate.Corridor.Section
+set_option backward.isDefEq.respectTransparency false
+open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Iris71.Geo Auction Settlement
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{C G M k f e h:ℕ}{L:Layers (value M)}
+variable{g:Decoders}{w:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{i j:Bin}{A:Ideal R}{E:ℚ}
+open Iris71.Dual
+variable{b:QuotePanel}{r:Entry}{D:Certificate.Interval.Terms E}{P:Ideal R}
+set_option maxHeartbeats 3400000
+set_option maxRecDepth 24000
+structure Witness(b:QuotePanel) (r:Entry):Prop where
+ plain:b.sheet.law.Paid r (fun _=>0)
+ early:r.Q<val b.free.q*r.N→ r.t<val b.stop →
+  val b.sheet.law.tax.s*r.Q≤r.H∧Item b r ∧
+  ∀j≤b.sheet.n,r.t≤val (b.sheet.tick j) →
+   let z:=b.sheet.row j
+   r.sG≤val z.G∧r.sH≤val (if r.family= .front then z.J else z.H)∧r.sJ≤val z.J∧r.g≤val z.g ∧
+   r.h≤val z.h∧r.H≤val z.C∧r.J≤val z.C
+theorem second_half(A:Ideal R)(axis:Bool)(he:0<E)(hp:Parent A axis):
+  (multiplier axis E*degreeG A)/2≤ secondProjection.actual E axis A:=by
+ change multiplier axis E*degreeG A/2 ≤
+  multiplier axis E*(degreeG A/2+secondProjection.I A/(4*secondProjection.β))
+ rw[mul_div_assoc]
+ apply mul_le_mul_of_nonneg_left _ (mult_pos he _).le
+ have hi:0≤ secondProjection.I A:=div_nonneg
+  (mixed_nonneg ((repeat_pair jet_good secondProjection.gu).cons jet_good) hp.size.le) (by norm_num)
+ exact le_add_of_nonneg_right (div_nonneg hi (mul_pos (by norm_num) secondProjection.β_pos).le)
+end Iris71.Certificate.Corridor.Section
+end
+end
+section
+section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 22000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Atlas71.Physical.Mixed.Numeric
+open Atlas71.Multi Iris71 Iris71.Geo
+open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Section Iris71.Certificate.Corridor.Auction
+
+def AllRows (k M : ℕ) :=
+  ∀ i ∈ Settlement.lane k, (book72 k i).Complete k M i
+
+structure Pressure72 : Prop where
+  first : AllRows 0 11912438
+  second : AllRows 1 12176043
+  third : AllRows 2 12559854
+  fourth : AllRows 3 12113000
+  last : AllRows 4 13706000
+
+def Prices72 : Prop :=
+  ∀ {g w t h m N rows i j}, (s : Scene g w t h m N rows i j) →
+    ∀ cut, Assignment N ((panel h m).cost h*1000) (gateTime j) g w t cut →
+    let C := (panel h m).cost h*1000
+    let Δ := keepOnly N C i t cut
+    let plan := naT4 h m s.high
+    ∀ P ∈ sponsors N C i Δ cut, (venue (band h m) i).Assessed (postedRow N C i plan.terms Δ cut P)
+
+end Atlas71.Physical.Mixed.Numeric
+end
+end
+end
+section
 section
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 25000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace Iris71.Certificate.Corridor.Auction
-theorem audited{k:ℕ}{i:Bin}(hk:k≤4)(hi:i∈Settlement.lane k):
-  Surveyed (venue k i):=by
- interval_cases k
- · exact survey0 i hi
- · exact survey1 i hi
- · exact survey2 i hi
- · exact survey3 i hi
- exact survey4 i hi
+theorem audited {k : ℕ} {i : Bin} (hk : k ≤ 4) (hi : i ∈ Settlement.lane k) :
+    Surveyed (venue k i) := by
+  interval_cases k
+  · exact survey0 i hi
+  · exact survey1 i hi
+  · exact survey2 i hi
+  · exact survey3 i hi
+  exact survey4 i hi
 end Iris71.Certificate.Corridor.Auction
 namespace Atlas71.Physical.Mixed.Numeric
 open Atlas71.Multi Iris71 Iris71.Geo
 open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Section Iris71.Certificate.Corridor.Auction
+
+def Field72 : Prop :=
+  ∀ {g w t h m N rows i j}, (s : Scene g w t h m N rows i j) →
+    ∀ cut, Assignment N ((panel h m).cost h*1000) (gateTime j) g w t cut →
+    let C := (panel h m).cost h*1000
+    let Δ := keepOnly N C i t cut
+    let plan := naT4 h m s.high
+    ∀ P ∈ sponsors N C i Δ cut,
+      let r := postedRow N C i plan.terms Δ cut P
+      0 < r.N → Witness (venue (band h m) i) r
+
 end Atlas71.Physical.Mixed.Numeric
 end
 end
 end
 section
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 namespace Iris71.Certificate.Corridor.Auction
 set_option maxHeartbeats 10000000
 set_option maxRecDepth 48000
@@ -478,91 +473,91 @@ theorem morePanels{k slope cap:ℕ}{l:List Bin}{i:Bin}
  rcases List.mem_cons.mp hj with rfl|u
  · exact h
  exact next j u
-theorem enablesBand0:∀i∈Settlement.lane 0,Enables (venue 0 i) 15959 1256:=
+theorem enablesBand0:∀i∈Settlement.lane 0,Enables (venue 0 i) 15959 1293:=
  fun _ h=>by simp[Settlement.lane] at h
-theorem nm5H:Enables na0l 16374 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5R:Enables na1r 16374 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5p:Enables na01 16374 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5y:Enables na1a 16374 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5I:Enables na1j 16374 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5S:Enables na1s 16374 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5q:Enables na02 16374 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5z:Enables na1b 16374 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5J:Enables na1k 16374 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5T:Enables na1t 16374 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5r:Enables na03 16374 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5A:Enables na1c 16374 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5K:Enables na1l 16374 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem enablesBand1:∀i∈Settlement.lane 1,Enables (venue 1 i) 16374 1256:=
- morePanels (i:=b1_0) nm5H <|
- morePanels (i:=b1_1) nm5R <|
- morePanels (i:=b1_2) nm5p <|
- morePanels (i:=b1_3) nm5y <|
- morePanels (i:=b1_4) nm5I <|
- morePanels (i:=b1_5) nm5S <|
- morePanels (i:=b1_6) nm5q <|
- morePanels (i:=b1_7) nm5z <|
- morePanels (i:=b1_8) nm5J <|
- morePanels (i:=b1_9) nm5T <|
- morePanels (i:=b1_10) nm5r <|
- morePanels (i:=b1_11) nm5A <|
- morePanels (i:=b1_12) nm5K <|
+theorem nk8s:Enables na6k 16374 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8C:Enables na7B 16374 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8a:Enables na7c 16374 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8j:Enables na7k 16374 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8t:Enables na7t 16374 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8D:Enables na7C 16374 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8b:Enables na7d 16374 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8k:Enables na7l 16374 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8u:Enables na7u 16374 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8E:Enables na7D 16374 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8c:Enables na7e 16374 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8l:Enables na7m 16374 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8v:Enables na7v 16374 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem enablesBand1:∀i∈Settlement.lane 1,Enables (venue 1 i) 16374 1293:=
+ morePanels (i:=b1_0) nk8s <|
+ morePanels (i:=b1_1) nk8C <|
+ morePanels (i:=b1_2) nk8a <|
+ morePanels (i:=b1_3) nk8j <|
+ morePanels (i:=b1_4) nk8t <|
+ morePanels (i:=b1_5) nk8D <|
+ morePanels (i:=b1_6) nk8b <|
+ morePanels (i:=b1_7) nk8k <|
+ morePanels (i:=b1_8) nk8u <|
+ morePanels (i:=b1_9) nk8E <|
+ morePanels (i:=b1_10) nk8c <|
+ morePanels (i:=b1_11) nk8l <|
+ morePanels (i:=b1_12) nk8v <|
  (by simp[Iris71.Certificate.Corridor.lane4])
-theorem nm5U:Enables na0n 17484 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5s:Enables na04 17484 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5B:Enables na1d 17484 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5L:Enables na1m 17484 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5V:Enables na1u 17484 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5t:Enables na05 17484 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5C:Enables na1e 17484 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5M:Enables na1n 17484 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5W:Enables na1v 17484 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5u:Enables na06 17484 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5D:Enables na1f 17484 1256:=⟨by decide+kernel,by decide+kernel⟩
-theorem enablesBand2:∀i∈Settlement.lane 2,Enables (venue 2 i) 17484 1256:=
- morePanels (i:=b2_0) nm5U <|
- morePanels (i:=b2_1) nm5s <|
- morePanels (i:=b2_2) nm5B <|
- morePanels (i:=b2_3) nm5L <|
- morePanels (i:=b2_4) nm5V <|
- morePanels (i:=b2_5) nm5t <|
- morePanels (i:=b2_6) nm5C <|
- morePanels (i:=b2_7) nm5M <|
- morePanels (i:=b2_8) nm5W <|
- morePanels (i:=b2_9) nm5u <|
- morePanels (i:=b2_10) nm5D <|
+theorem nk8F:Enables na6m 17484 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8d:Enables panel19 17484 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8m:Enables na7n 17484 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8w:Enables na7w 17484 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8G:Enables na7E 17484 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8e:Enables na7f 17484 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8n:Enables na7o 17484 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8x:Enables na7x 17484 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8H:Enables na7F 17484 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8f:Enables na7g 17484 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8o:Enables na7p 17484 1293:=⟨by decide+kernel,by decide+kernel⟩
+theorem enablesBand2:∀i∈Settlement.lane 2,Enables (venue 2 i) 17484 1293:=
+ morePanels (i:=b2_0) nk8F <|
+ morePanels (i:=b2_1) nk8d <|
+ morePanels (i:=b2_2) nk8m <|
+ morePanels (i:=b2_3) nk8w <|
+ morePanels (i:=b2_4) nk8G <|
+ morePanels (i:=b2_5) nk8e <|
+ morePanels (i:=b2_6) nk8n <|
+ morePanels (i:=b2_7) nk8x <|
+ morePanels (i:=b2_8) nk8H <|
+ morePanels (i:=b2_9) nk8f <|
+ morePanels (i:=b2_10) nk8o <|
  (by simp[Iris71.Certificate.Corridor.lane4])
-theorem nm5N:Enables na0m 16095 1747:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5X:Enables na1w 16095 1747:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5v:Enables na07 16095 1747:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5E:Enables na1g 16095 1747:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5O:Enables na1o 16095 1747:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5m:Enables na0Y 16095 1747:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5w:Enables na08 16095 1747:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5F:Enables na1h 16095 1747:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5P:Enables na1p 16095 1747:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5n:Enables na0Z 16095 1747:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5x:Enables na09 16095 1747:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5G:Enables na1i 16095 1747:=⟨by decide+kernel,by decide+kernel⟩
-theorem nm5Q:Enables na1q 16095 1747:=⟨by decide+kernel,by decide+kernel⟩
-theorem enablesBand3:∀i∈Settlement.lane 3,Enables (venue 3 i) 16095 1747:=
- morePanels (i:=b3_0) nm5N <|
- morePanels (i:=b3_1) nm5X <|
- morePanels (i:=b3_2) nm5v <|
- morePanels (i:=b3_3) nm5E <|
- morePanels (i:=b3_4) nm5O <|
- morePanels (i:=b3_5) nm5m <|
- morePanels (i:=b3_6) nm5w <|
- morePanels (i:=b3_7) nm5F <|
- morePanels (i:=b3_8) nm5P <|
- morePanels (i:=b3_9) nm5n <|
- morePanels (i:=b3_10) nm5x <|
- morePanels (i:=b3_11) nm5G <|
- morePanels (i:=b3_12) nm5Q <|
+theorem nk8y:Enables na6l 16095 1801:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8I:Enables na7G 16095 1801:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8g:Enables na7h 16095 1801:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8p:Enables na7q 16095 1801:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8z:Enables na7y 16095 1801:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk77:Enables na69 16095 1801:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8h:Enables na7i 16095 1801:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8q:Enables na7r 16095 1801:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8A:Enables na7z 16095 1801:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk78:Enables na7a 16095 1801:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8i:Enables na7j 16095 1801:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8r:Enables na7s 16095 1801:=⟨by decide+kernel,by decide+kernel⟩
+theorem nk8B:Enables na7A 16095 1801:=⟨by decide+kernel,by decide+kernel⟩
+theorem enablesBand3:∀i∈Settlement.lane 3,Enables (venue 3 i) 16095 1801:=
+ morePanels (i:=b3_0) nk8y <|
+ morePanels (i:=b3_1) nk8I <|
+ morePanels (i:=b3_2) nk8g <|
+ morePanels (i:=b3_3) nk8p <|
+ morePanels (i:=b3_4) nk8z <|
+ morePanels (i:=b3_5) nk77 <|
+ morePanels (i:=b3_6) nk8h <|
+ morePanels (i:=b3_7) nk8q <|
+ morePanels (i:=b3_8) nk8A <|
+ morePanels (i:=b3_9) nk78 <|
+ morePanels (i:=b3_10) nk8i <|
+ morePanels (i:=b3_11) nk8r <|
+ morePanels (i:=b3_12) nk8B <|
  (by simp[Iris71.Certificate.Corridor.lane4])
-theorem nm5o:Enables na00 10751 5547:=⟨by decide+kernel,by decide+kernel⟩
-theorem enablesBand4:∀i∈Settlement.lane 4,Enables (venue 4 i) 10751 5547:=
- morePanels (i:=b4_0) nm5o <|
+theorem nk79:Enables na7b 10751 5566:=⟨by decide+kernel,by decide+kernel⟩
+theorem enablesBand4:∀i∈Settlement.lane 4,Enables (venue 4 i) 10751 5566:=
+ morePanels (i:=b4_0) nk79 <|
  (by simp[Iris71.Certificate.Corridor.lane4])
 end Iris71.Certificate.Corridor.Auction
 noncomputable section
@@ -572,16 +567,16 @@ open Atlas71.Multi Iris71 Iris71.Geo
 open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Section Iris71.Certificate.Corridor.Auction
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 33000
-theorem bandService(h m:ℕ)(hi:h≤5547):
+theorem bandService(h m:ℕ)(hi:h≤5566):
   5411000≤(panel h m).mass∧ ∃cap,h≤cap ∧
    ∀i∈Settlement.lane (band h m),Enables (venue (band h m) i) (panel h m).slope cap:=by
  unfold Atlas71.Physical.Mixed.Numeric.panel Atlas71.Physical.Mixed.Numeric.band
  split_ifs
- · exact⟨by decide,1256,by omega,enablesBand0⟩
- · exact⟨by decide,1256,by omega,enablesBand1⟩
- · exact⟨by decide,1256,by omega,enablesBand2⟩
- · exact⟨by decide,1747,by omega,enablesBand3⟩
- · exact⟨by decide,5547,by omega,enablesBand4⟩
+ · exact⟨by decide,1293,by omega,enablesBand0⟩
+ · exact⟨by decide,1293,by omega,enablesBand1⟩
+ · exact⟨by decide,1293,by omega,enablesBand2⟩
+ · exact⟨by decide,1801,by omega,enablesBand3⟩
+ · exact⟨by decide,5566,by omega,enablesBand4⟩
 theorem Scene.service{g w t h m N rows i j}(s:Scene g w t h m N rows i j):
   Service g w t N ((panel h m).cost h*1000) i j ((panel h m).slope/1000)
    (venue (band h m) i):=by
@@ -596,12 +591,8 @@ end Atlas71.Physical.Mixed.Numeric
 end
 end
 section
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 noncomputable section
 namespace Iris71.Certificate.Corridor.Section
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
@@ -669,11 +660,7 @@ end Iris71.Certificate.Corridor.Section
 end
 end
 section
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 section
-set_option autoImplicit false
 set_option maxHeartbeats 3100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -716,18 +703,31 @@ def Regular.batch{lanes:List Bin}(q:Regular N C i j g w Γ Δ cut)
   rw[Children.samples,q.loss_eq]
   exact le_rfl
  price:=le_rfl
+def Early(b:QuotePanel)(r:Entry):Prop:=
+ r.Q<val b.free.q*r.N→ r.t<val b.stop →
+  val b.sheet.law.tax.s*r.Q≤r.H∧Item b r ∧
+  ∀j≤b.sheet.n,r.t≤val (b.sheet.tick j) →
+   let z:=b.sheet.row j
+   r.sG≤val z.G∧r.sH≤val (if r.family= .front then z.J else z.H)∧r.sJ≤val z.J∧r.g≤val z.g ∧
+   r.h≤val z.h∧r.H≤val z.C∧r.J≤val z.C
 end Iris71.Certificate.Corridor.Section
 namespace Atlas71.Physical.Mixed.Numeric
 open Atlas71.Multi Iris71 Iris71.Geo
 open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Section Iris71.Certificate.Corridor.Auction
+def nEG3:Prop:=
+ ∀{g w t h m N rows i j},(s:Scene g w t h m N rows i j) →
+  ∀cut,Assignment N ((panel h m).cost h*1000) (gateTime j) g w t cut →
+  let C:=(panel h m).cost h*1000
+  let Δ:=keepOnly N C i t cut
+  let plan:=naT4 h m s.high
+  ∀P∈sponsors N C i Δ cut,
+   let r:=postedRow N C i plan.terms Δ cut P
+   0<r.N→Early (venue (band h m) i) r
 end Atlas71.Physical.Mixed.Numeric
 end
 end
 end
 section
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 /- AtlasFamily71 -/
 section
 set_option maxHeartbeats 1250000
@@ -794,7 +794,6 @@ end Iris71.Geo
 end
 end
 section
-set_option autoImplicit false
 set_option maxHeartbeats 3100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -868,12 +867,8 @@ end
 end
 end
 section
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 noncomputable section
 namespace Iris71.Certificate.Corridor.Section
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
@@ -998,11 +993,7 @@ end Iris71.Certificate.Corridor.Section
 end
 end
 section
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 section
-set_option autoImplicit false
 set_option maxHeartbeats 3400000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -1104,23 +1095,23 @@ end Iris71.Certificate.Corridor.Section
 namespace Atlas71.Physical.Mixed.Numeric
 open Atlas71.Multi Iris71 Iris71.Geo
 open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Section Iris71.Certificate.Corridor.Auction
-def nc7f:Prop:=
+def nc0s:Prop:=
  ∀{g w t h m N rows i j},(s:Scene g w t h m N rows i j) →
   ∀cut,Assignment N ((panel h m).cost h*1000) (gateTime j) g w t cut →
   let C:=(panel h m).cost h*1000
   let Δ:=keepOnly N C i t cut
-  let plan:=naH0 h m s.high
+  let plan:=naT4 h m s.high
   ∀P∈sponsors N C i Δ cut,
    let r:=postedRow N C i plan.terms Δ cut P
    P≠ ⊥ → OpenGroup (venue (band h m) i) r→Offer (venue (band h m) i) plan.terms P r
-theorem fee_ratios(h m:ℕ)(hi:h≤5547):
-  (naH0 h m hi).terms.g.f=3/100∧(naH0 h m hi).terms.h.f=303/10000:=by
- exact(naH0 h m hi).ratios
-theorem group_allocated(f:nc7f):nc68:=by
+theorem fee_ratios(h m:ℕ)(hi:h≤5566):
+  (naT4 h m hi).terms.g.f=3/100∧(naT4 h m hi).terms.h.f=303/10000:=by
+ exact(naT4 h m hi).ratios
+theorem group_allocated(f:nc0s):nc0l:=by
  intro g w t h m N rows i j s cut sel
  let C:=(panel h m).cost h*1000
  let Δ:=keepOnly N C i t cut
- let plan:=naH0 h m s.high
+ let plan:=naT4 h m s.high
  have ht:median<value i.stop:=lt_of_eq_of_lt
   (show median=Settlement.mid by norm_num[median,Settlement.mid,value,Iris71.Certificate.rat]) s.safe.2.2.1
  have keep:=sel.keep ht
@@ -1144,9 +1135,6 @@ end
 end
 end
 section
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
@@ -1165,8 +1153,8 @@ variable{E:Type} [Field E][Algebra Ω E][Algebra (Generic 1) E]
 variable[IsScalarTower Ω (Generic 1) E][Module.Finite (Generic 1) E]{f:R →ₐ[Ω] E}
 variable{E':Type} [Field E'][Algebra Ω E'][Algebra (Generic 1) E']
 variable[IsScalarTower Ω (Generic 1) E']{g:R →ₐ[Ω] E'}
-theorem Fibre.ndq7(hf:Fibre J f)(hd:dim J≤1)(hu:Nonconstant J 0)
-  (hz:On G b J Γ)(pk:nae0 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
+theorem Fibre.nc6C(hf:Fibre J f)(hd:dim J≤1)(hu:Nonconstant J 0)
+  (hz:On G b J Γ)(pk:naf3 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
   (hn:lineN J<p7000)(hp:1≤d)(hD:(d:ℚ)≤D)(hw:88024*(w:ℚ)≤28896*D)
   (hg:Fibre (projected k J) g)(hspan:lifted g d w= ⊤):
   reciprocal (P.L*D)*Γ.card≤D*lineH J:=by
@@ -1183,13 +1171,13 @@ theorem Fibre.ndq7(hf:Fibre J f)(hd:dim J≤1)(hu:Nonconstant J 0)
   simp only[Nat.cast_zero,mul_zero];positivity
  apply le_trans _ (mixed_frame_line hd hx hw')
  have hh:Chamber4 (flatCaps k n w):=flat_chamber k (le_max_right _ _)
- exact hf.nb1v hd hu hz pk ht hΓ hn hh (hp.trans (le_max_left _ _))
+ exact hf.nb6c hd hu hz pk ht hΓ hn hh (hp.trans (le_max_left _ _))
   (ht.jet_lam hh ⟨rfl,Or.inl rfl⟩ hx hw') (frame_good ..) (frame_value f (flatCaps k n w))
   (hf.flat_span hg hs)
 end Curve
 theorem Reading.flat72(q:Reading (projected k C) D)(hp:C.IsPrime)(hd:dim C=2)
   (hi:seedIdeal C= ⊥)(hH:surfaceJ C≤3490000)(hn:surfaceN C<p7000)
-  (hg:On G b C Γ)(pk:nae0 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
+  (hg:On G b C Γ)(pk:naf3 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
   (hL:P.L≤72936)(hu:101/100*D≤3252):
   (surfaceSheet C hd.le Γ.card).Span P (val 101000000*D):=by
  have hp':(projected k C).IsPrime:=hp.comap _
@@ -1202,7 +1190,7 @@ theorem Reading.flat72(q:Reading (projected k C) D)(hp:C.IsPrime)(hd:dim C=2)
  rw[show val 101000000=101/100 by norm_num[val,Certificate.rat,unit]]
  have h₀:=(Nat.cast_nonneg d).trans hD
  apply sheet_span hd.le hL (by positivity) hu
- apply nc2Q hp hd hi hn hg pk ht hΓ (reciprocal_nn _) _ le_rfl
+ apply ncp3 hp hd hi hn hg pk ht hΓ (reciprocal_nn _) _ le_rfl
  · intro J hj hdJ hl hm hs hv hn' Γ' hsub hg'
    apply via_line hj hdJ hs
    intro E _ _ _ _ _ f hf
@@ -1215,7 +1203,7 @@ theorem Reading.flat72(q:Reading (projected k C) D)(hp:C.IsPrime)(hd:dim C=2)
    rw[hgp.vanish,pEquation,map_sub,map_pow,sub_eq_zero] at hm'
    have hl':projected k C≤projected k J:=Ideal.comap_mono hl
    obtain⟨d',w',he,hD',hw',hz'⟩:=hf₀.padded (δ:=101/100) (Or.inl rfl) hp' hd' hi' hz hD hw hH' hgp hj' hdJ' hs' hl' hm'
-   exact(hf.ndq7 hdJ.le hv hg' pk ht (hsub.trans hΓ) hn' (h₁.trans he) hD' hw' hgp hz').trans
+   exact(hf.nc6C hdJ.le hv hg' pk ht (hsub.trans hΓ) hn' (h₁.trans he) hD' hw' hgp hz').trans
     (le_add_of_nonneg_right (mul_nonneg (reciprocal_nn _) (lineN_nn hdJ.le)))
  have he:(1:ℚ)≤d:=by exact_mod_cast h₁
  have hv:reciprocal (P.L*(101/100*D))≤10/89:=min_le_left _ _
@@ -1454,7 +1442,7 @@ structure Panel72(C:Ideal R) (P:Phase) (G:Decoders) (b:K) (Γ:Finset K):Prop whe
  reverse:surfaceJ C≤3490000
  small:surfaceN C<p7000
  samples:On G b C Γ
- packet:∃t h,nae0 G b t h∧Tuning72 P h∧Γ⊆t
+ packet:∃t h,naf3 G b t h∧Tuning72 P h∧Γ⊆t
  weight:P.L≤72936
  baseline:(surfaceSheet C size.le Γ.card).Span P 3252
 theorem Panel72.flat(a:Panel72 C P G b Γ){k:Bool}(qr:Reading (projected k C) D):
@@ -1528,46 +1516,42 @@ variable{P:Phase}{D x:ℚ}
 variable[Algebra (Generic 1) E][IsScalarTower Ω (Generic 1) E][Module.Finite (Generic 1) E]
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 12000
-theorem Fibre.nB1g(hf:Fibre J f)(hd:dim J≤1)(hu:Nonconstant J 0)
-  (hz:On G s J Γ)(p:nae0 G s t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
+theorem Fibre.nBC8(hf:Fibre J f)(hd:dim J≤1)(hu:Nonconstant J 0)
+  (hz:On G s J Γ)(p:naf3 G s t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
   (hn:lineN J<p7000)(hw:w≤d)(hp:1≤d)
-  (hx:(((naq4 h):ℕ):ℚ)*d+122185*w≤x)
+  (hx:(((nav3 h):ℕ):ℚ)*d+122185*w≤x)
   (hspan:∀q,aeval (R:=Generic 1) (jet f (pick (d,w,0,w))) q ∈
    space (Generic 1) (jet f (pick (d,w,0,w))) (Quartz71.Census.Slice (d,w,0,w))):
   reciprocal x*Γ.card≤((d:ℚ)-w)*mixed J [axisU]+w*mixed J [frame 1 1]:=by
  have hh:Chamber4 (d,w,0,w):=flat_chamber true hw
- have hx':(lamMode1 178295 (131071+h) (d,w,0,w):ℚ)≤ max 18720360 x:=by
-  apply(Koala7014.RevisedJet22J.lam_scale (s:=(d,w,0,w)) hw ht.low ht.high).trans
-  apply max_le_max le_rfl
-  simpa only[Nat.cast_add,Nat.cast_ofNat] using hx
- have h₁:=hf.nb1v hd hu hz p ht hΓ hn hh hp (Or.inl hx') (slab_good d w 0 0) (slab_value_mem f d w) hspan
+ have hx':=Koala7014.RevisedJet22J.lam_scale (s:=(d,w,0,w)) hw ht.low ht.high hx
+ have h₁:=hf.nb6c hd hu hz p ht hΓ hn hh hp hx' (slab_good d w 0 0) (slab_value_mem f d w) hspan
  rw[slab_mixed (l:=[]) (by simp[ProperList]) hd hw] at h₁
  simpa only[Nat.cast_zero,zero_mul,add_zero] using h₁
-theorem Fibre.nm9W(hf:Fibre J f)(hd:dim J≤1)(hu:Nonconstant J 0)
-  (hz:On G s J Γ)(p:nae0 G s t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
+theorem Fibre.nl2Z(hf:Fibre J f)(hd:dim J≤1)(hu:Nonconstant J 0)
+  (hz:On G s J Γ)(p:naf3 G s t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
   (hn:lineN J<p7000)(hw:w≤d)(hp:1≤d)
-  (hx:((naq4 h:ℚ)+513)*d+59370*w≤x)
+  (hx:((nav3 h:ℚ)+513)*d+59370*w≤x)
   (hspan:∀q,aeval (R:=Generic 1) (jet f (pick (d,w,0,w))) q ∈
    space (Generic 1) (jet f (pick (d,w,0,w))) (Quartz71.Census.Slice (d,w,0,w))):
   reciprocal x*Γ.card≤((d:ℚ)-w)*mixed J [axisU]+w*mixed J [frame 1 1]:=by
  have hh:Chamber4 (d,w,0,w):=flat_chamber true hw
- have hx':(lamMode1 178295 (131071+h) (d,w,0,w):ℚ)≤ max 18720360 x:=by
-  exact(Koala7014.RevisedJet22J.npx9 hw ht.high).trans (max_le_max le_rfl hx)
- have h₁:=hf.nb1v hd hu hz p ht hΓ hn hh hp (Or.inl hx') (slab_good d w 0 0) (slab_value_mem f d w) hspan
+ have hx':=Koala7014.RevisedJet22J.not4 hw ht.high hx
+ have h₁:=hf.nb6c hd hu hz p ht hΓ hn hh hp hx' (slab_good d w 0 0) (slab_value_mem f d w) hspan
  rw[slab_mixed (l:=[]) (by simp[ProperList]) hd hw] at h₁
  simpa only[Nat.cast_zero,zero_mul,add_zero] using h₁
-theorem Fibre.nc66(hf:Fibre J f)(hd:dim J≤1)(hu:Nonconstant J 0)
-  (hz:On G s J Γ)(p:nae0 G s t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
+theorem Fibre.nc0f(hf:Fibre J f)(hd:dim J≤1)(hu:Nonconstant J 0)
+  (hz:On G s J Γ)(p:naf3 G s t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
   (hn:lineN J<p7000)(hd':1≤d)
-  (hx:(((naq4 h):ℕ):ℚ)*d≤x)
+  (hx:(((nav3 h):ℕ):ℚ)*d≤x)
   (hs:(minpoly (Generic 1) (f (MvPolynomial.X 0))).natDegree≤d+1):
   reciprocal x*Γ.card≤d*mixed J [axisU]:=by
  have hy:jet f (pick (d,0,0,0))= ![f (MvPolynomial.X 0),0,0]:=by simp[jet,pick]
- have hh:=hf.nB1g hd hu hz p ht hΓ hn (Nat.zero_le _) hd'
+ have hh:=hf.nBC8 hd hu hz p ht hΓ hn (Nat.zero_le _) hd'
   (x:=x) (by simpa using hx) (by rw[hy];exact scalar_caps hs)
  simpa only[Nat.cast_zero,zero_mul,add_zero,sub_zero] using hh
-theorem nA9U(hp:J.IsPrime)(hd:dim J=1)(hs:Nonconstant J 3)
-  (hu:Nonconstant J 0)(hz:On G s J Γ)(p:nae0 G s t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
+theorem nz8f(hp:J.IsPrime)(hd:dim J=1)(hs:Nonconstant J 3)
+  (hu:Nonconstant J 0)(hz:On G s J Γ)(p:naf3 G s t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
   (hn:lineN J<p7000)(hD:lineN J≤D):
   reciprocal (P.L*D)*Γ.card≤D*lineH J:=by
  have h₀:=(lineN_pos hp hd hs).trans hD
@@ -1575,12 +1559,12 @@ theorem nA9U(hp:J.IsPrime)(hd:dim J=1)(hs:Nonconstant J 3)
  have h₂:=Nat.floor_le (by linarith only[h₀]:0≤D)
  apply via_line hp hd hs
  intro E _ _ _ _ _ f hf
- have hx:(((naq4 h):ℕ):ℚ)*⌊D⌋₊ ≤ P.L*D:=by
-  have h₃:(naq4 h)≤P.L:=(npg2 h).trans ht.jet
+ have hx:(((nav3 h):ℕ):ℚ)*⌊D⌋₊ ≤ P.L*D:=by
+  have h₃:(nav3 h)≤P.L:=(nob9 h).trans ht.jet
   exact mul_le_mul (Nat.cast_le.mpr h₃) h₂ (Nat.cast_nonneg _) (Nat.cast_nonneg _)
  rw[hf.degree] at hD
  have h₄:=Nat.le_floor hD
- have hh:=hf.nc66 hd.le hu hz p ht hΓ hn h₁ hx
+ have hh:=hf.nc0f hd.le hu hz p ht hΓ hn h₁ hx
   ((minpoly.natDegree_le _).trans (h₄.trans (Nat.le_succ _)))
  exact hh.trans (mul_le_mul h₂ (value_le hd.le)
   (mixed_nonneg (l:=[axisU]) (by simpa[ProperList] using axisU_good) hd.le)
@@ -1593,7 +1577,7 @@ namespace Iris71.Dual
 open Plane Census
 variable{x g h a₁ b H n N j:ℚ}{P:Phase}
 set_option maxHeartbeats 1250000
-theorem ng3U(hg:1≤g)(hu:awayDegree g≤3252)(hh:g/2≤h)
+theorem nf19(hg:1≤g)(hu:awayDegree g≤3252)(hh:g/2≤h)
   (ha:a₁≤1000000)(hb:2*a θ*b≤4*Certificate.Corridor.Auction.Lines.B*h)(hH:0≤H)(hn:0≤n)
   (hx:0≤x)(hd:x*awayDegree g≤reciprocal (P.L*awayDegree g))(ht:x*(8*h)≤1)
   (hc:N≤(g+1)/θ*H+(p*b+a₁)*n):
@@ -1631,18 +1615,18 @@ theorem Panel72.away(c:Panel72 C P G s Γ)(q:PlaneLaw Z₀ F d)
    intro x hx h₀ h₂
    have hy:=away_low (P:=P) h₁ hx h₀
    have hz:=mul_nonneg p_pos.le Certificate.Corridor.Auction.Sheets.B_pos.le
-   have hu:=nc2Q c.prime c.size c.seeds c.small c.samples pk ht hΓ hx hy
+   have hu:=ncp3 c.prime c.size c.seeds c.small c.samples pk ht hΓ hx hy
     (show x≤p*Certificate.Corridor.Auction.Lines.B+x from le_add_of_nonneg_left hz)
    have ht':x*Γ.card≤awayRate x*(p7000*surfaceH C+surfaceJ C)+(p*Certificate.Corridor.Auction.Lines.B+x)*surfaceN C:=by
     apply hu
     intro J hj hdJ hl he hs hv hn' Γ' hsub hg'
     by_cases hm:Q∈J
     · have ha₀:=q.accident hd hg u c.prime c.size hn hj hdJ hl hs he hm
-      have hcost:=nA9U hj hdJ hs hv hg' pk ht (hsub.trans hΓ) hn'
+      have hcost:=nz8f hj hdJ hs hv hg' pk ht (hsub.trans hΓ) hn'
        (away_accident h₁ ha (surfaceN_nn c.size.le) hc c.reverse ha₀)
       exact(away_scalar h₁ hD c.weight (lineH_nn hdJ.le) (Nat.cast_nonneg _) hx h₀ hcost).trans
        (le_add_of_nonneg_right (mul_nonneg (add_nonneg hz hx) (lineN_nn hdJ.le)))
-    exact ng3U h₁ hD hh ha hb (lineH_nn hdJ.le) (lineN_nn hdJ.le) hx h₀ h₂
+    exact nf19 h₁ hD hh ha hb (lineH_nn hdJ.le) (lineN_nn hdJ.le) hx h₀ h₂
      (q.away hd hg u hj hdJ hs he hm hg' (fun v hv=>hQ v (hsub hv)))
    apply sheet_after c.size.le hx (mul_nonneg p_pos.le (Certificate.Corridor.Auction.Sheets.mass_nn (surfaceSheet C c.size.le Γ.card)))
    rw[p_eq] at ht'
@@ -1701,16 +1685,16 @@ variable{laneNo:ℕ}{i j:Bin}{p:QuotePanel}{base:Scheme}
 variable{J:Ideal R}{τ E r:ℚ}{g:Decoders}{w:K}{t Γ:Finset K}
 variable{e:Dual.Entry}{c:Children N C i j}
 theorem Batch.panel(u:Batch c g w t E e)(s:Selection N G C E L f (Settlement.lane laneNo) i j)
-  (ok:Qualified p E height)(hh:h≤height)(lo:1075≤h)(hi:h≤5547)
-  (pk:nae0 g w t h)(fit:Fitted p i base E)(hM:5411000≤M)
+  (ok:Qualified p E height)(hh:h≤height)(lo:1108≤h)(hi:h≤5566)
+  (pk:naf3 g w t h)(fit:Fitted p i base E)(hM:5411000≤M)
   (hj:J∈u.nodes)(hd:c.dim J=1)(ht:value 900000<e.t):
   Panel72 J p.sheet.law.phase g w (u.fibre J):=by
  have h₀:=c.valid J (u.some hj)
  rw[hd] at h₀
  have hp:Surface J:=(h₀.resolve_left (by simp)).2
  obtain⟨hf,hm,h₁,h₂,h₃⟩:=ok
- have hjc:=na55 hh
- have hjFrame:=na56 hh
+ have hjc:=nbs3 hh
+ have hjFrame:=nbs5 hh
  have tune:Tuning72 p.sheet.law.phase h:=⟨lo,hi,by omega,by omega,by omega⟩
  have frame:=Sheets.frame hf
  have he:i.hi≤8420:=fit.1.symm.trans_le (hm.trans (by decide))
@@ -1720,7 +1704,7 @@ theorem Batch.panel(u:Batch c g w t E e)(s:Selection N G C E L f (Settlement.lan
  refine⟨hp.prime,hp.size,hp.seeds,hH,hn,u.onCurve J hj,⟨t,h,pk,tune,u.subset J hj⟩,frame.bound,?_⟩
  apply cart.1.mono
  rw[show Dual.val 101000000=101/100 by norm_num[Dual.val,rat,Dual.unit]]
- exact nb2a frame.slope ht
+ exact nb9g frame.slope ht
 end
 section
 set_option maxHeartbeats 3300000
@@ -1931,17 +1915,6 @@ theorem Incident.flatValue(v:Incident u N G C M P L)(s:Screen u p)
  apply mul_le_mul_of_nonneg_left _ (val_nn _)
  apply(div_le_iff₀ θ_pos).mpr
  exact hg.trans (jetAt_fee (v.pos.le.trans hg) r)
-theorem Incident.polar(v:Incident u N G C M P L)
-  (hw:Widths P e)(q:PlaneLaw P F d)(hn:¬ FixedGraph P)(hy:0<planeY F)
-  (half:e.G/2≤e.J):∃Q U D,Flow.Probe P F Q U D∧Q∉P:=by
- have hq:(planeY F:ℚ)≤e.G:=
-  (slope.le_fee (by exact_mod_cast q.xy)).trans ((q.fee_le v.parent.size).trans v.degree.le)
- have hl:(planeY F:ℚ)<p7000:=by
-  apply lt_of_le_of_lt hq
-  norm_num[p7000]
-  linarith only[hq,half,hw.reverse]
- obtain⟨Q,U,D,a⟩:=Flow.probe q hy (by exact_mod_cast hl)
- exact⟨Q,U,D,a,fun hz=>hn ⟨F,Q,U,D,d,_,_,q,a.polar,hz,a.regular hz⟩⟩
 structure CurveCase(p:Tariff) (e:Entry) (P:Ideal R) (k:ℕ):Prop where
  ordinary:isAxis P=false
  view:dim (planeIdeal P)=3
@@ -2026,8 +1999,8 @@ theorem Regular.projection_limits(q:Regular N C i j g w Γ Δ cut)
  linarith only[hh,small]
 theorem Regular.parentItem(q:Regular N C i j g w Γ Δ cut)
   (s:Selection N G C E L f (Settlement.lane k) i j)(hp:P∈sponsors N C i Δ cut)(hn:P≠ ⊥)
-  (ok:Qualified p E top)(hh:h≤top)(lo:1075≤h)(hi:h≤5547)
-  (pk:nae0 g w Γ h)(fit:Fitted p i base E)(hM:5411000≤M)
+  (ok:Qualified p E top)(hh:h≤top)(lo:1108≤h)(hi:h≤5566)
+  (pk:naf3 g w Γ h)(fit:Fitted p i base E)(hM:5411000≤M)
   (cz:Limits M k D)
   (a:ParentCase p (WithGrade (postedRow N C i D Δ cut P) v) P):
   Item p (WithGrade (postedRow N C i D Δ cut P) v):=by
@@ -2104,20 +2077,20 @@ open Atlas71.Multi Iris71 Iris71.Geo
 open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Section Iris71.Certificate.Corridor.Auction
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 24000
-def nc7a:Prop:=
+def nc0n:Prop:=
  ∀{g w t h m N rows i j},(s:Scene g w t h m N rows i j) →
   ∀cut,Assignment N ((panel h m).cost h*1000) (gateTime j) g w t cut →
   let C:=(panel h m).cost h*1000
   let Δ:=keepOnly N C i t cut
-  let plan:=naH0 h m s.high
+  let plan:=naT4 h m s.high
   ∀P∈sponsors N C i Δ cut,
    let r:=postedRow N C i plan.terms Δ cut P
    P≠ ⊥ → OpenGroup (venue (band h m) i) r→ Classified (venue (band h m) i) plan.terms P r
-theorem classified_groups(f:nc7a):nc7f:=by
+theorem classified_groups(f:nc0n):nc0s:=by
  intro g w t h m N rows i j s cut sel
  let C:=(panel h m).cost h*1000
  let Δ:=keepOnly N C i t cut
- let plan:=naH0 h m s.high
+ let plan:=naT4 h m s.high
  have ht:median<value i.stop:=lt_of_eq_of_lt
   (show median=Settlement.mid by norm_num[median,Settlement.mid,value,Iris71.Certificate.rat]) s.safe.2.2.1
  have keep:=sel.keep ht
@@ -2136,9 +2109,6 @@ end Atlas71.Physical.Mixed.Numeric
 end
 end
 section
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 section
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 28000
@@ -2161,15 +2131,15 @@ theorem first_grows(F:R):firstPane.rate F≤firstProjection.rate F:=by
  rw[show(planeB F:ℚ)/(4*Dual.B)=(planeB F:ℚ)*(1/(4*Dual.B)) by ring,
   mul_div_assoc]
  exact mul_le_mul_of_nonneg_left (by norm_num[Dual.B]) (Nat.cast_nonneg _)
-def naJ6(v:Family)(P:Ideal R):Prop:=
+def naY2(v:Family)(P:Ideal R):Prop:=
  match v with
  | .full=>Classified .full P
  | .front=>Classified .front P
  | .weak=> ∃F d,PlaneLaw P F d∧1≤planeY F∧5≤planeX F∧1≤planeB F
  | _=>True
-def na3S(D:Certificate.Interval.Terms E):Prop:=
+def nbf2(D:Certificate.Interval.Terms E):Prop:=
  D.g.Y=weakTop∧D.h.Y=3389035031273/1149396914400
-theorem naJ6.directions{v:Family}(f:naJ6 v P)(b:na3S D):
+theorem naY2.directions{v:Family}(f:naY2 v P)(b:nbf2 D):
   (v.useG→ baseProjection.Screen D.g P) ∧
   (v.useH→firstProjection.lens.Screen D.h P):=by
  have ha:D.h.Y≤halfTop:=by rw[b.2];norm_num[halfTop]
@@ -2205,21 +2175,21 @@ namespace Atlas71.Physical.Mixed.Numeric
 open Iris71.Geo Iris71.Certificate
 open Atlas71.Multi Iris71 Iris71.Geo
 open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Section Iris71.Certificate.Corridor.Auction
-def na61:Prop:=
+def nbB6:Prop:=
  ∀{g w t h m N rows i j},(s:Scene g w t h m N rows i j) →
   ∀cut,Assignment N ((panel h m).cost h*1000) (gateTime j) g w t cut →
   let C:=(panel h m).cost h*1000
   let Δ:=keepOnly N C i t cut
-  let plan:=naH0 h m s.high
+  let plan:=naT4 h m s.high
   ∀P∈sponsors N C i Δ cut,
    let r:=postedRow N C i plan.terms Δ cut P
    P≠ ⊥ → OpenGroup (venue (band h m) i) r →
    ∃v:Dual.Family,let y:=WithGrade r v
-    naJ6 v P∧ParentCase (venue (band h m) i) y P∧CapsAt (venue (band h m) i) y
-theorem shaped(s:na61):nc7a:=by
+    naY2 v P∧ParentCase (venue (band h m) i) y P∧CapsAt (venue (band h m) i) y
+theorem shaped(s:nbB6):nc0n:=by
  intro g w t h m N rows i j b cut sel _ _ _ P hp _ hn ho
  obtain⟨v,hv,c,l⟩:=s b cut sel P hp hn ho
- have good:na3S (naH0 h m b.high).terms:=(naH0 h m b.high).gates
+ have good:nbf2 (naT4 h m b.high).terms:=(naT4 h m b.high).gates
  have pass:=hv.directions good
  exact⟨v,pass.1,pass.2,c,l⟩
 end Atlas71.Physical.Mixed.Numeric

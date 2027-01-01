@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionLower.Sky028
-import ProximityPrize.SubmissionLower.LiftOrder
+import ProximityPrize.SubmissionLower.Sky022
 import ProximityPrize.SubmissionLower.LegacyPart155
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.Tactic
@@ -11,19 +11,15 @@ import Mathlib.RingTheory.Polynomial.DegreeLT
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.Algebra.Polynomial.RingDivision
 import ProximityPrize.SubmissionLower.PricePages7114
-import ProximityPrize.SubmissionLower.LiftGate
+import ProximityPrize.SubmissionLower.QuinticTopGridCPlans
 import ProximityPrize.SubmissionLower.CropPole
-import ProximityPrize.SubmissionLower.CropWeight
-import ProximityPrize.SubmissionLower.PluckerShear
-import ProximityPrize.SubmissionLower.LegacyPart178
+import ProximityPrize.SubmissionLower.LegacyPart168
 import ProximityPrize.SubmissionLower.Sky105
 import ProximityPrize.SubmissionLower.JetVolume7111
+set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 15000
 set_option backward.isDefEq.respectTransparency false
@@ -364,9 +360,6 @@ end
 end Atlas71.Lift
 end
 section
-set_option autoImplicit false
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 12000
 noncomputable section
@@ -392,7 +385,7 @@ theorem peel(V:Submodule L L[X])[Module.Finite L V](hv:0<finrank L V)
    have hl:=z.range.finrank_le
    rw[Module.finrank_self] at hl
    have:=z.finrank_range_add_finrank_ker
-   omega
+   clear * - hP hl this; omega
  rintro _ ⟨g,hg,rfl⟩ hne
  change (g:L[X])≠0 at hne
  have hu:(g:L[X]).natDegree≤f.natDegree:=by
@@ -524,8 +517,6 @@ theorem directions(V:Submodule L L[X])[Module.Finite L V](hr:3≤finrank L V)
  ring
 end Atlas71.Lift.Wronskian
 end
-set_option linter.all false
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 12000
 namespace P0_9_4
@@ -608,9 +599,6 @@ end P0_9_4
 end
 section
 namespace Atlas71.Lift.PoleDirections
-set_option Elab.async false
-set_option autoImplicit false
-set_option linter.all false
 section
 open Polynomial Module
 set_option maxHeartbeats 1600000
@@ -650,7 +638,7 @@ theorem tangent_space{G M₀ M₁:L[X]}(hG:G.Monic)(h₀:M₀.Monic)(h₁:M₁.M
    rw[rank_poly] at hr
    rw[Module.finrank_prod,Module.finrank_prod,rank_poly,rank_poly,rank_poly] at hp
    unfold n at hr
-   have aux (a b r s t:ℕ) (h:a+b=r+s+t+3) (k:a≤r+(s+t)):3≤b:=by omega
+   have aux (a b r s t:ℕ) (h:a+b=r+s+t+3) (k:a≤r+(s+t)):3≤b:=by clear * - hG h₀ h₁ h k; omega
    exact aux _ _ _ _ _ hr hp
  · rintro _ ⟨p,hp,rfl⟩
    have hT:=LinearMap.mem_ker.mp hp
@@ -817,10 +805,7 @@ end
 end
 end Atlas71.Lift.PoleDirections
 namespace Atlas71.Lift
-set_option Elab.async false
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option linter.all false
 section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 24000
@@ -954,7 +939,7 @@ theorem order_motion_distinct(m₀:Motion (Dpole.block 0) C q)(m₁:Motion (Dpol
   (fun i=>residueAt Dpole i (seedPair z i)) (fun i=>Dpole.offset i*Dpole.constant i)
   (locator_monic nodeL A) Dpole.monic hh₀ Dpole.determinant hroots
  letI:=fh
- have hdV (U) (hu:U∈V):U.natDegree≤T+2*b₀+2:=(hvDir U hu).1.trans (by omega)
+ have hdV (U) (hu:U∈V):U.natDegree≤T+2*b₀+2:=(hvDir U hu).1.trans (by clear * - hcardA hlen; omega)
  have hz (s:ℕ):∀l d,τ*s+C*(l+d)≤v →
    OrderAt (specialize (mixed l d P) z) (liftPoly f) (s+1):=by
   induction s using Nat.strong_induction_on with
@@ -964,17 +949,17 @@ theorem order_motion_distinct(m₀:Motion (Dpole.block 0) C q)(m₁:Motion (Dpol
    intro U hu j hj
    have hjm:j≤ s:=Nat.le_of_lt_succ hj
    have hjt:=Nat.mul_le_mul_left τ hjm
-   have hc':τ*j+C*(l+d)≤v:=by omega
+   have hc':τ*j+C*(l+d)≤v:=by clear * - hs hjt; omega
    have hjp:j<p:=by
     have:=Nat.mul_le_mul_right j (hl.trans hc)
-    omega
+    clear * - hv hc' this; omega
    have hU:=(hdV U hu).trans hsize
    have hr:R∣U:=(hvDir U hu).2.1
    have hmatch:∀i,Admissible Dpole z U i:=(hvDir U hu).2.2
    have he:atL ((tangent U)^[j] (mixed l d P)) z (liftPoly f)=0:=by
     apply zero_order (mixed_amb hP l d) hk hW (mixed_phys hp l d) hdeg A hcardA
      (fun i hi=>hhits i (hsub hi)) hB (mul_ne_zero (m₀.weight_ne l) (m₁.weight_ne d))
-     hn hr hU (pole_order_distinct m₀ m₁ hres h0 h1 hmatch hc hc' (fun r hr=>ih r (by omega)))
+     hn hr hU (pole_order_distinct m₀ m₁ hres h0 h1 hmatch hc hc' (fun r hr=>ih r (by clear * - hj hr; omega)))
     rw[hd,Polynomial.natDegree_mul (m₀.weight_ne l) (m₁.weight_ne d)]
     have:=m₀.weight_cost l
     have:=m₁.weight_cost d
@@ -988,13 +973,10 @@ end
 end Atlas71.Lift
 end
 section
-set_option linter.all false
-set_option Elab.async false
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 namespace Koala7000.Plucker
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1800000
 noncomputable section
@@ -1004,7 +986,7 @@ open K1_14 (L liftPoly)
 open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair MarkResidues residueAt otherBlock seedInField)
 open K1_14_1_7 (Parameter GenericField Seed SeedFrac Exponent specialPoint genericPoint liftAt residue)
 open K1_14_1_7_3 (BlockLift blockLift movingBlock movingBlock_spec movingBlock_degree generic_injective constGeneric genericBlock deriv_eval_ne_zero constant_eval_ne_zero generic_den generic_centre other_invol sum_other specialSeed seedEmbed seedEmbed_ne_zero)
-open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nai6 seedCoeff_coeff_eq nau1 forward2Raw)
+open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nam8 seedCoeff_coeff_eq naE7 forward2Raw)
 open scoped Polynomial BigOperators
 def thinBlockPoleSpace{h:ℕ}{D:PoleData h}(Crt:CRTLift D)
   (i:Fin 2)(Lpole g:ℕ):Submodule L Source2 where
@@ -1062,7 +1044,7 @@ lemma mem_thinBlockPoleSpace_of_sliceSpace{h:ℕ}{D:PoleData h}(Crt:CRTLift D)
   change coeffAt2 (sourceHasse2 i r _) e a s =
    (((sourceHasse2 i r (otherSlice i m P) *
     MvPolynomial.C (Polynomial.C (MvPolynomial.X (otherBlock i)^m))).coeff e).coeff a).coeff s
-  rw[nai6,seedCoeff_coeff_eq,mul_comm (otherSlice i m P),
+  rw[nam8,seedCoeff_coeff_eq,mul_comm (otherSlice i m P),
    MvPolynomial.coeff_C_mul,Polynomial.coeff_C_mul,MvPolynomial.X_pow_eq_monomial,
    MvPolynomial.coeff_monomial_mul',mul_comm (sourceHasse2 i r (otherSlice i m P)),
    MvPolynomial.coeff_C_mul,Polynomial.coeff_C_mul,MvPolynomial.coeff_monomial_mul']
@@ -1078,7 +1060,7 @@ lemma mem_thinBlockPoleSpace_of_sliceSpace{h:ℕ}{D:PoleData h}(Crt:CRTLift D)
   · rw[if_pos (hiff.mpr hle),if_pos hle,one_mul,one_mul]
     change ((s i+r).choose r:L)*_=coeffAt2 (sourceHasse2 i r (otherSlice i m P)) e a
      (s-Finsupp.single (otherBlock i) m)
-    rw[nai6,seedCoeff_coeff_eq]
+    rw[nam8,seedCoeff_coeff_eq]
     have hsi:(s-Finsupp.single (otherBlock i) m) i=s i:=by
      simp[Finsupp.single_eq_of_ne hoth_ne.symm]
     have hsub:s+Finsupp.single i r-Finsupp.single (otherBlock i) m =
@@ -1096,7 +1078,6 @@ end Koala7000.Plucker
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 namespace Koala7054.Contact
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 510000
 set_option maxRecDepth 14000
@@ -1106,7 +1087,7 @@ open MvPolynomial Polynomial Finset
 open K1 (I K p node)
 open K1_14 (L liftPoly)
 open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair MarkResidues residueAt otherBlock seedInField)
-open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nai6 seedCoeff_coeff_eq nau1 forward2Raw)
+open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nam8 seedCoeff_coeff_eq naE7 forward2Raw)
 open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum triIndexSum triPhysical_codim_le)
 open Koala7000.Plucker
 open scoped Classical Polynomial BigOperators
@@ -1130,8 +1111,6 @@ lemma validAt.of_thin(hv:P∈thinBlockPoleSliceSpace Crt i n g)
  exact dvd_mul_of_dvd_right h0 _
 end
 end Koala7054.Contact
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 620000
 set_option maxRecDepth 15000
 set_option backward.isDefEq.respectTransparency false
@@ -1161,100 +1140,7 @@ lemma lower_mixed{r l:ℕ}(hsplit:2*h≤C)(hc:C≤τ)(he:r+l≤j)
  have ht:=Nat.mul_le_mul_right l hc
  have ht':=Nat.mul_le_mul_right l (show 2*h≤τ by omega)
  simp only[Nat.mul_add] at *
- omega
-lemma mixed_pole_order{g:ℕ}(m₀:Motion (Dpole.block 0) (C) q)(m₁:Motion (Dpole.block 1) (C) q)
-  (hres:MarkResidues Dpole z f)
-  (h0:P∈thinBlockPoleSliceSpace Crt 0 n g)
-  (h1:P∈singleBlockPoleSliceSpace Crt 1 n 0)
-  (hu:m₀.M*m₁.M∣U)(hg:v≤g)(hl:6≤2*h)(hsplit:2*h≤C)(hc:C≤τ)(hcost:τ*j+2*h*a+C*b≤v)
-  (ih:∀r<j, ∀l d,τ*r+2*h*l+C*d≤v →
-   atL ((tangent U)^[r] (mixed l d P)) z (liftPoly f)=0):
-  ((Dpole.block 0)^(n-2*a)*(Dpole.block 1)^n) ∣
-   m₁.weight b*atL ((tangent U)^[j] (mixed a b P)) z (liftPoly f):=by
- apply Dpole.coprime.pow.mul_dvd
- · have hkeep:=thin_keep h0 b
-   rw[show K1_14_1.otherBlock 0=1 by decide] at hkeep
-   have ha:a≤g:=by
-    have he:=Nat.mul_le_mul_right a (show 1≤2*h by omega)
-    rw[one_mul] at he
-    omega
-   have he:=validAt.of_thin hkeep ha
-   rw[mixed,(seed_comm 1 0).iterate_iterate b a]
-   apply dvd_mul_of_dvd_right _ _
-   have hlower:Lower z (liftPoly f) U 0 j ((src 0)^[a] ((src 1)^[b] P)):=by
-    intro r l hr hl'
-    rw[←Function.iterate_add_apply,(seed_comm 0 1).iterate_iterate (l+a) b]
-    exact ih r hr (l+a) b (lower_mixed hsplit hc hl' hcost).1
-   have hh:=(protectedAt.start he).atMoving hres hlower m₀.split m₀.regular ((dvd_mul_right _ _).trans hu)
-   rw[one_mul] at hh
-   exact hh
- · have hkeep:=keep_slice h1 a
-   rw[show K1_14_1.otherBlock 1=0 by decide] at hkeep
-   have he:=validAt.of_high hkeep (a:=0) le_rfl
-   rw[Function.iterate_zero_apply] at he
-   apply m₁.controls he b hres ((dvd_mul_left _ _).trans hu)
-   intro r l hr hl'
-   rw[←Function.iterate_add_apply]
-   exact ih r hr a (l+b) (lower_mixed hsplit hc hl' hcost).2
-theorem order_mixed_motion{g:ℕ}(m₀:Motion (Dpole.block 0) (C) q)(m₁:Motion (Dpole.block 1) (C) q)
-  (hP:P∈TriWeightedAmbient D w t u A₀ A₁ k W)(hk:2≤k)
-  (hW:0<W)(hp:P∈physical2 word S)(hdeg:(liftPoly f).natDegree≤k)
-  (hits:Finset I)(hcard:T≤hits.card)
-  (hhits:∀j∈hits,(liftPoly f).eval (nodeL j)=word j)
-  (hres:MarkResidues Dpole z f)(hnode:∀i j,(Dpole.block i).eval (nodeL j)≠0)
-  (h0:P∈thinBlockPoleSliceSpace Crt 0 n g)
-  (h1:P∈singleBlockPoleSliceSpace Crt 1 n 0)
-  (hsize:T+2*q+2≤k+τ)(hg:v≤g)(hl:6≤2*h)(hsplit:2*h≤C)(hc:C≤τ)(hv:v<6*p)
-  (hbase:W+v≤S*T+2*h*n)
-  (hcost:τ*m+2*h*a+C*b≤v):
-  OrderAt (specialize (mixed a b P) z) (liftPoly f) (m+1):=by
- let H:=m₀.M*m₁.M
- have hn₀:=(Dpole.monic 0).ne_zero
- have hn₁:=(Dpole.monic 1).ne_zero
- have hH:H≠0:=mul_ne_zero m₀.ne m₁.ne
- obtain⟨A,hsub,hcardA⟩:=Finset.exists_subset_card_eq hcard
- let R:=locator nodeL A
- have hR:R≠0:=(locator_monic nodeL A).ne_zero
- apply order_of_locator_lines _ _ (R*H) (mul_ne_zero hR hH)
- intro V hV j hj
- let U:=R*H*V
- have hU:U.natDegree≤k+τ:=by
-  have hlen:R.natDegree=T:=(locator_natDegree _ _).trans hcardA
-  have hlen':H.natDegree≤2*q:=
-   Polynomial.natDegree_mul_le.trans (by have:=m₀.size;have:=m₁.size;omega)
-  exact Polynomial.natDegree_mul_le.trans (by
-   rw[Polynomial.natDegree_mul hR hH,hlen]
-   omega)
- have hr:R∣U:=dvd_mul_of_dvd_left (dvd_mul_right _ _) _
- have hh:H∣U:=dvd_mul_of_dvd_left (dvd_mul_left _ _) _
- have hz (s:ℕ):∀l d,τ*s+2*h*l+C*d≤v →
-   atL ((tangent U)^[s] (mixed l d P)) z (liftPoly f)=0:=by
-  induction s using Nat.strong_induction_on with
-  | ind s ih=>
-   intro l d hs
-   let B:=Dpole.block 0^(n-2*l)*Dpole.block 1^n
-   have hB:B≠0:=mul_ne_zero (pow_ne_zero _ hn₀) (pow_ne_zero _ hn₁)
-   have hd:2*h*n≤B.natDegree+2*h*l:=by
-    rw[show B=_ from rfl,Polynomial.natDegree_mul (pow_ne_zero _ hn₀) (pow_ne_zero _ hn₁),
-     Polynomial.natDegree_pow,Polynomial.natDegree_pow,Dpole.degree,Dpole.degree]
-    have hh':=Nat.mul_le_mul_right h (show n≤n-2*l+2*l by omega)
-    linarith only[hh']
-   have hn (i:I):B.eval (nodeL i)≠0:=by
-    rw[show B=_ from rfl,Polynomial.eval_mul,Polynomial.eval_pow,Polynomial.eval_pow]
-    exact mul_ne_zero (pow_ne_zero _ (hnode 0 i)) (pow_ne_zero _ (hnode 1 i))
-   apply zero_order (mixed_amb hP l d) hk hW (mixed_phys hp l d) hdeg A hcardA
-    (fun i hi=>hhits i (hsub hi)) hB (m₁.weight_ne d)
-    hn hr hU (mixed_pole_order m₀ m₁ hres h0 h1 hh hg hl hsplit hc hs ih)
-   have:=m₁.weight_cost d
-   omega
- have hjm:j≤ m:=Nat.le_of_lt_succ hj
- have hjt:=Nat.mul_le_mul_left τ hjm
- have hjp:j<p:=by
-  have:=Nat.mul_le_mul_right j (hl.trans (hsplit.trans hc))
-  omega
- have he:=hz j a b (by omega)
- rw[tangent_value] at he
- exact(mul_eq_zero.mp he).resolve_left (factorial_regular hjp).ne_zero
+ clear * - hcost ht ht' hu; omega
 end
 end
 section
@@ -1337,7 +1223,7 @@ theorem order_mixed_motion_distinct{g:ℕ}(m₀:Motion (Dpole.block 0) (C) q)(m�
   (fun i=>residueAt Dpole i (seedPair z i)) (fun i=>Dpole.offset i*Dpole.constant i)
   (locator_monic nodeL A) Dpole.monic hh₀ Dpole.determinant hroots
  letI:=fh
- have hdV (U) (hu:U∈V):U.natDegree≤T+2*b₀+2:=(hvDir U hu).1.trans (by omega)
+ have hdV (U) (hu:U∈V):U.natDegree≤T+2*b₀+2:=(hvDir U hu).1.trans (by clear * - hcardA hlen; omega)
  have hz (s:ℕ):∀l d,τ*s+2*h*l+C*d≤v →
    OrderAt (specialize (mixed l d P) z) (liftPoly f) (s+1):=by
   induction s using Nat.strong_induction_on with
@@ -1348,7 +1234,7 @@ theorem order_mixed_motion_distinct{g:ℕ}(m₀:Motion (Dpole.block 0) (C) q)(m�
    have hd:2*h*n≤B.natDegree+2*h*l:=by
     rw[show B=_ from rfl,Polynomial.natDegree_mul (pow_ne_zero _ hn₀) (pow_ne_zero _ hn₁),
      Polynomial.natDegree_pow,Polynomial.natDegree_pow,Dpole.degree,Dpole.degree]
-    have hh':=Nat.mul_le_mul_right h (show n≤n-2*l+2*l by omega)
+    have hh':=Nat.mul_le_mul_right h (show n≤n-2*l+2*l by clear * -; omega)
     linarith only[hh']
    have hn (i:I):B.eval (nodeL i)≠0:=by
     rw[show B=_ from rfl,Polynomial.eval_mul,Polynomial.eval_pow,Polynomial.eval_pow]
@@ -1357,26 +1243,25 @@ theorem order_mixed_motion_distinct{g:ℕ}(m₀:Motion (Dpole.block 0) (C) q)(m�
    intro U hu j hj
    have hjm:j≤ s:=Nat.le_of_lt_succ hj
    have hjt:=Nat.mul_le_mul_left τ hjm
-   have hc':τ*j+2*h*l+C*d≤v:=by omega
+   have hc':τ*j+2*h*l+C*d≤v:=by clear * - hs hjt; omega
    have hjp:j<p:=by
     have:=Nat.mul_le_mul_right j (hl.trans (hsplit.trans hc))
-    omega
+    clear * - hv hc' this; omega
    have hU:=(hdV U hu).trans hsize
    have hr:R∣U:=(hvDir U hu).2.1
    have hmatch:∀i,Admissible Dpole z U i:=(hvDir U hu).2.2
    have he:atL ((tangent U)^[j] (mixed l d P)) z (liftPoly f)=0:=by
     apply zero_order (mixed_amb hP l d) hk hW (mixed_phys hp l d) hdeg A hcardA
      (fun i hi=>hhits i (hsub hi)) hB (m₁.weight_ne d)
-     hn hr hU (mixed_pole_order_distinct m₀ m₁ hres h0 h1 hmatch hg hl hsplit hc hc' (fun r hr=>ih r (by omega)))
+     hn hr hU (mixed_pole_order_distinct m₀ m₁ hres h0 h1 hmatch hg hl hsplit hc hc' (fun r hr=>ih r (by clear * - hj hr; omega)))
     have:=m₁.weight_cost d
-    omega
+    clear * - hbase hd hc' this; omega
    rw[tangent_value] at he
    exact(mul_eq_zero.mp he).resolve_left (factorial_regular hjp).ne_zero
  exact hz m a b hcost
 end
 end
 end Atlas71.Lift
-set_option autoImplicit false
 noncomputable section
 namespace Iris71.Geo.Ruling
 set_option backward.isDefEq.respectTransparency false
@@ -1464,9 +1349,9 @@ private theorem price_poly(hl:1/3*b<a)(hk:a≤b):
 private theorem price(hb:0<b)(hk:a≤b)(hl:1/3*b<a)
   (hd:r*a≤17/250*b):
   r<1∧cost r*(a-1/3*b)+7/3*(b-a)≤89/15*a:=by
- have ha:0<a:=by linarith
- have ht:0<a-17/250*b:=by linarith
- have hu:17/250*b/a<1:=(div_lt_iff₀ ha).mpr (by linarith)
+ have ha:0<a:=by linarith only [hb,hl]
+ have ht:0<a-17/250*b:=by linarith only [hb,hl]
+ have hu:17/250*b/a<1:=(div_lt_iff₀ ha).mpr (by linarith only [hb,hl])
  have he:=(le_div_iff₀ ha).mpr hd
  refine⟨he.trans_lt hu,le_trans (add_le_add_left
   (mul_le_mul_of_nonneg_right (cost_mono he hu) (sub_nonneg.mpr hl.le)) _) ?_⟩
@@ -1474,7 +1359,7 @@ private theorem price(hb:0<b)(hk:a≤b)(hl:1/3*b<a)
  rw[max_mul_of_nonneg _ _ (sub_nonneg.mpr hl.le),←max_add_add_right]
  refine max_le (by linarith only[hk]) ?_
  rw[show 1-17/250*b/a=(a-17/250*b)/a by field_simp]
- have ht':0<a*250-17*b:=by linarith
+ have ht':0<a*250-17*b:=by linarith only [hb,hl]
  field_simp
  try field_simp
  linarith only[price_poly hl hk]
@@ -1505,7 +1390,7 @@ private theorem heavy(hb:0<b)(hk:a≤b)(hl:1/3*b<a)(n:ℕ):
  rw[if_pos (by omega:0<n),meter,min_eq_left hx]
  have hh:6≤(n:ℚ)*(n-1):=by nlinarith only[ht,sq_nonneg ((n:ℚ)-3)]
  have he:=mul_le_mul_of_nonneg_left hh (mul_nonneg ha.le (sub_nonneg.mpr hk))
- linarith only[he,mul_nonneg (sub_nonneg.mpr hk) (show 0≤6*a-2/3*b by linarith)]
+ linarith only[he,mul_nonneg (sub_nonneg.mpr hk) (show 0≤6*a-2/3*b by linarith only [hb,hl])]
 private theorem combine(hb:0≤b)(hv:0≤v)(hr:0≤r):
   meter (1/3) b (v+r)≤ meter (1/3) b v+meter (1/3) b r+2*v*r:=by
  have hx:min b (v+r)=min b (min b v+min b r):=by
@@ -1845,7 +1730,7 @@ theorem jet_remove(hf:F≠0)(ha:aeval z (pderiv 3 F)≠0)(ht:t≤ s)
   simpa only[one_mul] using h.raise 1 he
  | succ i ih=>
   rw[pow_succ',mul_assoc] at h
-  exact(ih (remove_first hf ha h)).lower (by rw[Nat.mul_succ];omega)
+  exact(ih (remove_first hf ha h)).lower (by rw[Nat.mul_succ];clear * -; omega)
 theorem Law.jet_visit(p:Law F J N D G)(hz:Regular F J D z)
   (ha:aeval z (pderiv 3 F)≠0)(ht:t≤ s)(hu:s≤u)
   (h:WOrd (jetWeights u t s) z (F^i*Q) n)
@@ -2027,15 +1912,15 @@ theorem size{d w j δ:ℕ}(hj:j≤d)(hw:2*j≤w)(A B a b:ℕ)(x:Fin 3):
   rw[Nat.mul_add,Nat.mul_sub] at hm
   have hs:=Nat.mul_le_mul_left n hle
   rw[mul_comm (δ-j),show j*(2*n)=n*(2*j) by ring]
-  omega
+  clear * - hm hs; omega
  fin_cases x
  · simp[ceiling,increment,divisor]
-   omega
+   clear * - hj hle hwid; omega
  · simp[ceiling,increment,divisor]
    have hone:=one a
    have:=Nat.mul_le_mul_left a hle
    rw[show a*(2*j)=j*(2*a) by ring] at this
-   omega
+   clear * - hone this; omega
  · simp[ceiling,increment,divisor]
    have hone:=one b
    have:=Nat.mul_le_mul_left b hle
@@ -2046,12 +1931,6 @@ theorem collapse_size{A B p:ℕ}(ha:A<p)(x:ℕ)(hb:B<x):
   A+p*B<p*x:=by
  have h:p*(B+1)≤p*x:=Nat.mul_le_mul_left p hb
  rw[Nat.mul_add,mul_one] at h
- omega
-theorem excess{n τ C j k m cut:ℕ}(hc:0<C)
-  (ht:n<τ*m+C*j)(hk:τ*cut+C*k≤n)(hj:j≤k):
-  C*(k-j)<τ*(m-cut):=by
- rw[Nat.mul_sub,Nat.mul_sub]
- have hh:=Nat.mul_le_mul_left C hj
  omega
 end Quintic
 end
@@ -2106,7 +1985,7 @@ theorem atom_bound{e:Fin 5 →₀ ℕ}(c:Ω)(x:Fin 3)
     ((degreeOf_pow_le _ _ _).trans (Nat.mul_le_mul_left _ (hl x))))))) (le_refl _)).trans ?_
  · have hmul (n:ℕ):e 1*n+(U-(e 1+2*e 2))*n+e 2*(2*n)=n*U:=by
     rw[show e 2*(2*n)=(2*e 2)*n by ring,←Nat.add_mul,←Nat.add_mul,
-     show e 1+(U-(e 1+2*e 2))+2*e 2=U by omega,mul_comm]
+     show e 1+(U-(e 1+2*e 2))+2*e 2=U by clear * - hw; omega,mul_comm]
    have h₁:=hmul a
    have h₂:=hmul b
    fin_cases x<;>simp[degreeOf_X,divisor,topSize,increment,ceiling]<;>omega
@@ -2125,7 +2004,7 @@ theorem project_bound(hq:Dims Q d w A B)(hk:degreeOf 2 Q≤j+δ)
    degreeOf x (C (Q.coeff e)*atom L T U e)+e 2*increment a b x≤ceiling d U A B a b x:=by
   obtain⟨h₁,h₂,h₃,h₄⟩:=hq e he
   have hz:=(monomial_le_degreeOf 2 he).trans hk
-  exact atom_bound _ _ hl ht h₁ (le_min h₂ (by omega)) h₃ h₄
+  exact atom_bound _ _ hl ht h₁ (le_min h₂ (by clear * - h₁ hz; omega)) h₃ h₄
  obtain⟨e,he,he'⟩:=Finset.exists_ne_zero_of_sum_ne_zero hn
  rw[monomial_project,Polynomial.coeff_C_mul_X_pow] at he'
  have hz:n=e 2:=by split at he'<;>first | contradiction | omega
@@ -2183,7 +2062,7 @@ private theorem scalars{E:Type} [Field E](l t y:E)(hl:l≠0)(h:l*y=t)
   (r s:ℕ)(hs:r+2*s≤U):
   t^r*l^(U-(r+2*s))=l^U*y^r*((l^2)⁻¹)^s:=by
  have hh:l^U=l^(U-(r+2*s))*l^r*(l^2)^s:=by
-  rw[←pow_mul,←pow_add,←pow_add,show U-(r+2*s)+r+2*s=U by omega]
+  rw[←pow_mul,←pow_add,←pow_add,show U-(r+2*s)+r+2*s=U by clear * - hs; omega]
  have hn:=pow_ne_zero s (pow_ne_zero 2 hl)
  rw[←h,hh,mul_pow,inv_pow]
  field_simp
@@ -2215,7 +2094,7 @@ theorem project_eq[Fact (Irreducible (plane F))]
  refine Finset.sum_congr rfl fun e he=>project_monomial_eq e _ hl hr ?_
  have h:=(hq e he).1
  have hz:=(monomial_le_degreeOf 2 he).trans hk
- exact le_min (hq e he).2.1 (by omega)
+ exact le_min (hq e he).2.1 (by clear * - h hz; omega)
 end Quintic
 end
 end
@@ -2252,7 +2131,7 @@ theorem split_linear(h:Dims Q 5 1 a b):
  let f:=unpack 1 Q
  let v:=fun i=>pull (f.coeff i)
  have hv (i):rename baseSlots (v i)=f.coeff i:=
-  pull_eq (unpack_clean ..) (Nat.eq_zero_of_le_zero ((h.unpackV (i:=i)).bound.trans (by omega)))
+  pull_eq (unpack_clean ..) (Nat.eq_zero_of_le_zero ((h.unpackV (i:=i)).bound.trans (by clear * -; omega)))
  have hx:f.natDegree≤1:=(unpack_degree ..).trans
   (degreeOf_le_iff.mpr fun e he=>by have:=(h e he).2.1;omega)
  have dim (i:ℕ) (x:Fin 3):degreeOf x (v i)≤(![5-i,a,b]:Fin 3→ℕ) x:=by
@@ -2349,7 +2228,7 @@ theorem numerator_bound(hl:∀x,degreeOf x L≤divisor a b x)
  · have h₀:=hl x
    have h₁:=hw x
    have h₂:=degreeOf_pow_le x L 2
-   exact(degreeOf_mul_le x _ _).trans (by omega)
+   exact(degreeOf_mul_le x _ _).trans (by clear * - key h₀ h₁ h₂; omega)
  · by_cases h:degreeOf 0 L=0
    · have hz:pderiv 0 L=0:=
       pderiv_eq_zero_of_notMem_vars (fun hm=>mem_vars_iff_degreeOf_ne_zero.mp hm h)
@@ -2546,7 +2425,7 @@ theorem Data.slice{V:Type} [AddCommGroup V][Module Ω V][Module.Finite Ω V]
    simpa only[P,LinearMap.comp_apply,clearing,Nat.add_zero,Nat.zero_add] using
     project_bound (j:=0) (δ:=k) (hq v) (by simpa using hk v) g.lead_bound g.top_bound x l
  · intro j hj x
-   have h:=size (δ:=k-j) (hj.trans hd) (by omega:2*j≤w) A B a b x
+   have h:=size (δ:=k-j) (hj.trans hd) (by clear * - hw hj; omega:2*j≤w) A B a b x
    rw[clearing,add_assoc d j _,Nat.add_sub_of_le hj] at h
    exact h
  intro j hj v hjets z hz
@@ -2605,7 +2484,7 @@ instance bin_finite (q:Tray) (i j:ℕ):Module.Finite Ω (bin q i j):=by
  rw[boxSpace,mem_restrictSupport_iff]
  intro e he
  obtain⟨h₁,h₂,h₃,h₄⟩:=mem_bin.mp hQ _ he
- refine⟨show e 0+e 1+e 2≤q.capD by omega,show e 1+2*e 2≤q.capW by omega,?_⟩
+ refine⟨show e 0+e 1+e 2≤q.capD by omega,show e 1+2*e 2≤q.capW by clear * - h₂; omega,?_⟩
  intro k;fin_cases k
  · exact(Nat.le_add_right (e 3) _).trans h₃.le
  exact(Nat.le_add_right (e 4) _).trans h₄.le
@@ -2639,7 +2518,7 @@ theorem mul_bin(p:PlaneLaw P F d):
  simp only[tray,planeX,planeA,planeB,wt,Nat.mul_succ]
  have hi:=p.index
  unfold wt at hi
- omega
+ clear * - hi; omega
 end
 section
 variable{q:Tray}{e:Vector5}{U:System}
@@ -2720,17 +2599,17 @@ instance (q:Tray) (i j:ℕ):Fintype (ShelfBox q i j):=by
 def toShelf(q:Tray)(i j:ℕ)(e: ↥({e | allowed q i j e}:Set Vector5)):ShelfBox q i j:=by
  have h:allowed q i j e.val:=e.property
  unfold allowed at h
- refine⟨⟨⟨e.val 2,by omega⟩,⟨e.val 1,by dsimp only;omega⟩,⟨e.val 0,by dsimp only;omega⟩⟩,
+ refine⟨⟨⟨e.val 2,by omega⟩,⟨e.val 1,by dsimp only;omega⟩,⟨e.val 0,by dsimp only;clear * - h; omega⟩⟩,
   ⟨e.val 3,?_⟩,⟨e.val 4,?_⟩⟩
- · omega
- omega
+ · clear * - h; omega
+ clear * - h; omega
 def ofShelf(q:Tray)(i j:ℕ)(z:ShelfBox q i j): ↥({e | allowed q i j e}:Set Vector5):=by
  rcases z with ⟨⟨⟨w,hw⟩,⟨v,hv⟩,⟨u,hu⟩⟩,⟨a,ha⟩,⟨b,hb⟩⟩
  refine⟨Finsupp.equivFunOnFinite.symm ![u,v,w,a,b],?_⟩
  change u+v+w+q.x*i+j≤q.capD∧v+2*w+q.y*i+2*j≤q.capW ∧
   a+q.a*i<q.A∧b+q.b*i<q.B
  dsimp only at hv hu
- omega
+ clear * - hv hu ha hb; omega
 def shelfEquiv(q:Tray)(i j:ℕ):
   ↥({e | allowed q i j e}:Set Vector5) ≃ ShelfBox q i j where
  toFun:=toShelf q i j
@@ -2877,7 +2756,7 @@ theorem step_bound(law:Law F (jetH H) (topH H) (botH H) G)(l:PlaneLaw P F d)
  have hdim:finrank Ω (successive U F i)+finrank Ω (bin q (i+1) j) ≤
    finrank Ω S+finrank Ω (bin q i j):=by
   dsimp only[S,T,B₀,V,q] at *
-  omega
+  clear * - h₂ h₄ h₅ h₆; omega
  have hr:=Nat.cast_le (α:=ℚ) |>.mpr hdim
  simp only[Nat.cast_add] at hr
  change (finrank Ω (successive U F i):ℚ)-finrank Ω (successive U F (i+1)) ≤
@@ -2929,7 +2808,7 @@ lemma fringe_size{v:R}(hv:v∈fringe q i (k+1)):
  · intro e he
    obtain⟨h₁,h₂,h₃,h₄⟩:=mem_bin.mp hv.1 e he
    unfold Tray.depth Tray.room Tray.left Tray.right
-   omega
+   clear * - h₁ h₂ h₃ h₄; omega
  rw[degreeOf_le_iff]
  intro e he
  exact Nat.le_of_lt_succ ((mem_restrictSupport_iff Ω).mp hv.2 he)
@@ -2992,7 +2871,7 @@ theorem bin_anti{i j k l:ℕ}(q:Tray)(hi:i≤k)(hj:j≤l):bin q k l≤bin q i j:
  have ha':=Nat.mul_le_mul_left q.a hi
  have hb':=Nat.mul_le_mul_left q.b hi
  unfold allowed
- omega
+ clear * - hj hx hy ha hb hx' hy' ha' hb'; omega
 lemma strip_nn(q:Tray)(i j:ℕ):0≤ strip q i j:=
  sub_nonneg.mpr (Nat.cast_le.mpr (Submodule.finrank_mono (bin_anti q (Nat.le_succ i) le_rfl)))
 lemma bin_empty{q:Tray}{i j:ℕ}
@@ -3004,7 +2883,7 @@ lemma bin_empty{q:Tray}{i j:ℕ}
  by_contra hn
  obtain⟨e,he⟩:=support_nonempty.mpr hn
  obtain⟨h₀,h₁,h₂,h₃⟩:=mem_bin.mp hf e he
- omega
+ clear * - h h₀ h₁ h₂ h₃; omega
 def limit(q:Tray)(i:ℕ):=min (q.depth i) (q.room i/2)
 lemma strip_end(q:Tray)(i k:ℕ)(h:limit q i≤k):strip q i (k+1)=0:=by
  have he:bin q i (k+1)= ⊥ := by
@@ -3131,7 +3010,7 @@ lemma amount_sum{q:Tray}{i τ t c cut p M R₀:ℕ}{μ:ℚ}{b:ℕ→ℕ→ℚ}
   (∑n∈range H₀,amount q i τ t c cut R₀ n b) ≤
    (start i τ t cut:ℚ)*strip q i 0 +
    c*(∑j∈range (limit q 0),strip q i (j+1))+τ*volume q i R₀ b:=by
- have hlim:limit q i≤limit q 0:=by unfold limit Tray.depth Tray.room;omega
+ have hlim:limit q i≤limit q 0:=by unfold limit Tray.depth Tray.room;clear * -; omega
  unfold amount upfront residual volume
  rw[sum_add_distrib,sum_add_distrib]
  refine add_le_add (add_le_add (pulse_sum (strip_nn ..) ..) ?_) ?_
@@ -3204,7 +3083,6 @@ end Iris71.Geo.Radial.Quintic
 end
 noncomputable section
 namespace Iris71.Geo.Radial
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open Atlas71 Atlas71.Multi Gauss MvPolynomial Module Finset
 open Koala73.Geometry
@@ -3332,7 +3210,6 @@ set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
 section
-set_option autoImplicit false
 set_option maxHeartbeats 4500000
 set_option backward.isDefEq.respectTransparency false
 namespace Koala7000.Plucker
@@ -3360,7 +3237,7 @@ theorem shear_factor(q j i y h:ℕ)(hi:i≤y):
   shearCoeff (F:=F) q j i y h =
    (-1:F)^(y-i)*((y+h-i).choose h:F)*((q-j).choose (y+h-i):F):=by
  have he:=Nat.choose_mul (n:=q-j) (k:=y+h-i) (s:=h) (by omega)
- rw[show y+h-i-h=y-i by omega] at he
+ rw[show y+h-i-h=y-i by clear * - hi; omega] at he
  rw[shearCoeff,if_pos hi,mul_assoc,←Nat.cast_mul,←he,Nat.cast_mul]
  ring
 /-- If derivatives of order r lose two powers of the local parameter,
@@ -3395,7 +3272,7 @@ theorem exists_thin_kernel(w t u L g q k:ℕ):
    refine(LinearMap.range Φ).finrank_le.trans ?_
    rw[Module.finrank_pi,Fintype.card_coe]
   change cols.card-rows.card≤Module.finrank F (LinearMap.ker Φ)
-  omega
+  clear * - hnull hrg; omega
  let b:=Module.finBasis F (LinearMap.ker Φ)
  let emb:Fin (thinCount w t u L q k)→Fin (Module.finrank F (LinearMap.ker Φ)):=Fin.castLE hker_dim
  let v:Fin (thinCount w t u L q k)→(cols→F):=fun idx=>(b (emb idx)).1
@@ -3439,7 +3316,7 @@ theorem exists_thin_kernel(w t u L g q k:ℕ):
         unfold discard at hzd
         have hs:(y+h,i)∈rows:=by
          simp only[rows,cols,mem_filter,mem_product,mem_range,discard]
-         omega
+         clear * - hh ht hzi hzd hv hz; omega
         let rr:rows:=⟨_,hs⟩
         have hc:=hΦ0 rr
         let p:F:=(-1)^(y-i)*((y+h-i).choose h:F)
@@ -3472,7 +3349,7 @@ theorem exists_thin_kernel(w t u L g q k:ℕ):
      change ((shearL (hasseY r (∑ji:cols,_))).coeff e).coeff d=0
      rw[map_sum,map_sum,MvPolynomial.coeff_sum,Polynomial.finsetSum_coeff]
      by_cases hact:e 0+e 1+e 2+r=q∧d+w+3*r=q+k+e 2+2*(e 0+r)
-     · have hyh:=shear_zero (e 2) (e 0+r) (by omega)
+     · have hyh:=shear_zero (e 2) (e 0+r) (by clear * - hdL hact; omega)
        have hterm (ji:cols):
          ((shearL (hasseY r (v idx ji •
           MvPolynomial.monomial (jetMon3 (q-ji.1.1) (ji.1.1-ji.1.2) ji.1.2)
@@ -3483,16 +3360,16 @@ theorem exists_thin_kernel(w t u L g q k:ℕ):
         rw[map_smul,map_smul,MvPolynomial.coeff_smul,Polynomial.coeff_smul,smul_eq_mul]
         change v idx ji*((localShear F (hasseY r _)).coeff e).coeff d=_
         rw[coeff_localShear_hasseY_monomial q ji.1.1 ji.1.2 (k+ji.1.1+ji.1.2-w) r
-          hji.2.1 (by omega) e d]
+          hji.2.1 (by clear * - hji; omega) e d]
         by_cases hrj:r≤q-ji.1.1
         · by_cases hie:ji.1.2≤e 2
-          · rw[if_pos ⟨hact.1,by omega,hie⟩];ring
+          · rw[if_pos ⟨hact.1,by clear * - hact hji hrj hie; omega,hie⟩];ring
           · rw[if_neg (fun h=>hie h.2.2),mul_zero]
             simp only[shearCoeff,if_neg hie,mul_zero]
         · have hsc0:shearCoeff (F:=F) q ji.1.1 ji.1.2 (e 2) (e 0+r)=0:=by
            simp only[shearCoeff]
            split_ifs
-           · rw[Nat.choose_eq_zero_of_lt (by omega:q-ji.1.1<e 0+r)];simp
+           · rw[Nat.choose_eq_zero_of_lt (by clear * - hact hrj; omega:q-ji.1.1<e 0+r)];simp
            · rfl
           rw[hsc0,mul_zero,mul_zero,mul_zero,ite_self,mul_zero]
        simp_rw [hterm, ←Finset.mul_sum]
@@ -3503,13 +3380,13 @@ theorem exists_thin_kernel(w t u L g q k:ℕ):
        rw[map_smul,map_smul,MvPolynomial.coeff_smul,Polynomial.coeff_smul,smul_eq_mul]
        change v idx ji*((localShear F (hasseY r _)).coeff e).coeff d=0
        rw[coeff_localShear_hasseY_monomial q ji.1.1 ji.1.2 (k+ji.1.1+ji.1.2-w) r
-         hji.2.1 (by omega) e d]
+         hji.2.1 (by clear * - hji; omega) e d]
        by_cases hrj:r≤q-ji.1.1
-       · rw[if_neg (fun hc=>hact ⟨hc.1,by omega⟩),mul_zero]
+       · rw[if_neg (fun hc=>hact ⟨hc.1,by clear * - hji hrj hc; omega⟩),mul_zero]
        · have hsc0:shearCoeff (F:=F) q ji.1.1 ji.1.2 (e 2) (e 0+r)=0:=by
           simp only[shearCoeff]
           split_ifs
-          · rw[Nat.choose_eq_zero_of_lt (by omega:q-ji.1.1<e 0+r)];simp
+          · rw[Nat.choose_eq_zero_of_lt (by clear * - hrj; omega:q-ji.1.1<e 0+r)];simp
           · rfl
          rw[hsc0,mul_zero,ite_self,mul_zero]
    · rfl
@@ -3521,7 +3398,6 @@ end
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 section
 section
-set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option backward.isDefEq.respectTransparency false
 namespace Koala7000.Plucker
@@ -3866,7 +3742,7 @@ theorem thin_centered_mem_ker(i:Fin 2)(B L D g:ℕ)(a b c':F)(hb:b≠0)
     have hY2:Y2=MvPolynomial.X 1+MvPolynomial.C Polynomial.X*MvPolynomial.X 2:=add_comm _ _
     rw[hevalC,hY1,hY2,Polynomial.coeff_mul_C]
     refine dvd_mul_of_dvd_right (dvd_trans ?_ (fwdX_C_dvd_of_localTrunc_zero inc (L-2*j) (hasseY j (V m)) (hVker m j (hj.trans hr)))) _
-    exact map_dvd MvPolynomial.C (pow_dvd_pow Polynomial.X (by omega))
+    exact map_dvd MvPolynomial.C (pow_dvd_pow Polynomial.X (by clear * - hj; omega))
   ·
    have hdvd_X:Polynomial.X^(r+1)∣(liftJR Δ)^j:=by
     have h1:Polynomial.X∣liftJR Δ:=by
@@ -3895,7 +3771,6 @@ end
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 section
 section
-set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option backward.isDefEq.respectTransparency false
 namespace Koala7000.Plucker
@@ -3996,15 +3871,15 @@ private theorem thin_pole_grade_kernel_ge(F:Type)[Field F](i:Fin 2)
     rw[Polynomial.coeff_smul,Polynomial.coeff_monomial,Finsupp.single_apply] at hji_nz
     split_ifs at hji_nz with haeq
     · subst haeq
-      have hqeq:q.1-ji.1.1+(ji.1.1-ji.1.2)+ji.1.2=q.1:=by omega
+      have hqeq:q.1-ji.1.1+(ji.1.1-ji.1.2)+ji.1.2=q.1:=by clear * - hcardSig hji; omega
       refine⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_⟩
       · simp only[jetMon3_zero,jetMon3_one,jetMon3_two];omega
-      · simp only[jetMon3_zero,jetMon3_one,jetMon3_two];omega
+      · simp only[jetMon3_zero,jetMon3_one,jetMon3_two];clear * - hcardSig hji hqeq; omega
       · simp only[jetMon3_two];omega
-      · simp only[jetMon3_one,jetMon3_two];omega
+      · simp only[jetMon3_one,jetMon3_two];clear * - hcardSig hji hqeq; omega
       · simp only[jetMon3_zero,jetMon3_one,jetMon3_two,degV];omega
-      · omega
-      · simp only[jetMon3_one,jetMon3_two];omega
+      · clear * - hcardSig hji hqeq; omega
+      · simp only[jetMon3_one,jetMon3_two];clear * - hcardSig hji hqeq; omega
     · simp at hji_nz
   · simp at hji_nz
  have hV_li:LinearIndependent F V:=by
@@ -4039,7 +3914,7 @@ private theorem thin_pole_grade_kernel_ge(F:Type)[Field F](i:Fin 2)
         simp only[e0,jetMon3_one,jetMon3_two] at h1 h2
         have hji':=ji'.2
         simp only[colsOf,Finset.mem_filter,Finset.mem_product,Finset.mem_range] at hji'
-        exact Prod.ext (by omega) h2
+        exact Prod.ext (by clear * - hcardSig hji h1 h2 hji'; omega) h2
        simp[MvPolynomial.coeff_smul,MvPolynomial.coeff_monomial,hene]
      · intro h';exact(h' (Finset.mem_univ _)).elim
    · intro q' _ hqne
@@ -4049,7 +3924,7 @@ private theorem thin_pole_grade_kernel_ge(F:Type)[Field F](i:Fin 2)
       by_contra hnz
       have hs:=hV_supp (eqvSig.symm ⟨q',jx⟩) e0 a0 hnz
       have hdeg_e0:e0 0+e0 1+e0 2=q.1:=by
-       simp only[e0,jetMon3_zero,jetMon3_one,jetMon3_two];omega
+       simp only[e0,jetMon3_zero,jetMon3_one,jetMon3_two];clear * - hcardSig hji hqne hs; omega
       have:q'.1=q.1:=by simpa[degV,hdeg_e0] using hs.2.1.symm
       exact hqne (Fin.ext this)
      rw[h0,mul_zero]
@@ -4242,7 +4117,7 @@ private theorem thin_pole_grade_kernel_ge(F:Type)[Field F](i:Fin 2)
      · by_cases hnz:((V idx).coeff d).coeff r.1.2=0
        · simp[hnz]
        · have hs:=hV_supp idx d r.1.2 hnz
-         have hsub:d 0-r.1.1 0=degV idx-(r.1.1 0+r.1.1 1+r.1.1 2):=by omega
+         have hsub:d 0-r.1.1 0=degV idx-(r.1.1 0+r.1.1 1+r.1.1 2):=by clear * - hcardSig h hs; omega
          rw[hsub]
          exact(Polynomial.natDegree_C_mul_le _ _).trans (Polynomial.natDegree_X_pow_le _)
      · simp
@@ -4251,7 +4126,7 @@ private theorem thin_pole_grade_kernel_ge(F:Type)[Field F](i:Fin 2)
      split_ifs with h
      · by_cases hnz:((V idx).coeff d).coeff r.1.2=0
        · simp[hnz]
-       · have hs:=hV_supp idx d r.1.2 hnz;omega
+       · have hs:=hV_supp idx d r.1.2 hnz;clear * - hcardSig hlt h hs; omega
      · rfl
   have hdegM (σ:Fin s ↪ GradeRows):
     (Matrix.of fun idx j=>M idx (σ j)).det.natDegree≤thinGradeG D w t₀ u L g k.1:=by
@@ -4292,7 +4167,7 @@ private theorem thin_pole_grade_kernel_ge(F:Type)[Field F](i:Fin 2)
            rw[hr] at hr2
            simp only[Finset.mem_coe,colsOf,Finset.mem_filter,Finset.mem_product,
             Finset.mem_range,proj]
-           refine⟨⟨by omega,by omega⟩,by omega,by omega,by omega,by omega⟩
+           refine⟨⟨by omega,by omega⟩,by omega,by omega,by omega,by clear * - hcardSig hr2; omega⟩
          · intro r1 hr1 r2 hr2 hproj
            simp only[Finset.mem_coe,Finset.mem_filter,Finset.mem_univ,true_and] at hr1 hr2
            have h1:=(Finset.mem_filter.mp r1.2).2
@@ -4302,10 +4177,10 @@ private theorem thin_pole_grade_kernel_ge(F:Type)[Field F](i:Fin 2)
            dsimp only[proj] at hp1 hp2
            apply Subtype.ext;apply Prod.ext
            · ext idx';fin_cases idx'
-             · change r1.1.1 0=r2.1.1 0;omega
-             · change r1.1.1 1=r2.1.1 1;omega
+             · change r1.1.1 0=r2.1.1 0;clear * - hcardSig hr1 hr2 h1 h2 hp1; omega
+             · change r1.1.1 1=r2.1.1 1;clear * - hcardSig h1 h2 hp1 hp2; omega
              · change r1.1.1 2=r2.1.1 2;omega
-           · omega
+           · clear * - hcardSig h1 h2 hp1 hp2; omega
         exact hcard_le
      have hsub_sum: ∑j:Fin s,(degV (π j)-((σ j).1.1 0+(σ j).1.1 1+(σ j).1.1 2)) +
        ∑j:Fin s,((σ j).1.1 0+(σ j).1.1 1+(σ j).1.1 2) =
@@ -4314,7 +4189,7 @@ private theorem thin_pole_grade_kernel_ge(F:Type)[Field F](i:Fin 2)
       exact Finset.sum_congr rfl fun j _=>Nat.sub_add_cancel (hvalid j)
      unfold thinGradeG
      dsimp only[Matrix.of_apply,s] at hprod_le hsum_degV hsum_degR hsub_sum ⊢
-     omega
+     clear * - hcardSig hprod_le hsum_degV hsum_degR hsub_sum; omega
    · push Not at hvalid
      obtain⟨j0,hj0⟩:=hvalid
      have h0: ∏j:Fin s,M (π j) (σ j)=0:=
@@ -4330,7 +4205,7 @@ private theorem thin_pole_grade_kernel_ge(F:Type)[Field F](i:Fin 2)
    rw[mul_comm s (B+1)] at h1
    have hcard:m= ∑idx:Fin s,(B+1-colDeg (N idx)):=by
     simp[m,ShiftIdx,Fintype.card_sigma]
-   omega
+   clear * - hNdeg h1 hcard; omega
   let polyEntryOf (x:ShiftIdx) (e:Fin 3 →₀ ℕ) (aX:ℕ):Polynomial F:=
    if h:(e,aX)∈GradeRows then Polynomial.X^(x.2:ℕ)*N x.1 ⟨(e,aX),h⟩ else 0
   have hpoly_deg (x:ShiftIdx) (e:Fin 3 →₀ ℕ) (aX:ℕ):(polyEntryOf x e aX).natDegree≤B:=by
@@ -4340,7 +4215,7 @@ private theorem thin_pole_grade_kernel_ge(F:Type)[Field F](i:Fin 2)
      have h2:=Polynomial.natDegree_X_pow_le (R:=F) (x.2:ℕ)
      have h3:=natDegree_le_colDeg (N x.1) ⟨(e,aX),h⟩
      have h4:(x.2:ℕ)<B+1-colDeg (N x.1):=x.2.2
-     omega
+     clear * - h h1 h2 h3; omega
    · simp
   let toSrc (x:ShiftIdx):TrueSource2 F:=
    ∑r∈GradeRows,
@@ -4391,7 +4266,7 @@ private theorem thin_pole_grade_kernel_ge(F:Type)[Field F](i:Fin 2)
       by_contra! hall;apply MvPolynomial.mem_support_iff.mp he
       apply Polynomial.ext;intro aX;simpa using hall aX
      have hs:=hV_supp idx e aX haX
-     have hD:=(eqvSig idx).1.2;dsimp only[degV] at hs;omega)
+     have hD:=(eqvSig idx).1.2;dsimp only[degV] at hs;clear * - hcardSig hs; omega)
     (fun idx r hr=>hvblk_ker (eqvSig idx).1 (eqvSig idx).2 r hr)
     (fun idx=>Polynomial.X^(x.2:ℕ)*cN x.1 idx)
     (polyEntryOf x)
@@ -4461,7 +4336,7 @@ private theorem thin_pole_grade_kernel_ge(F:Type)[Field F](i:Fin 2)
    simp only[GradeRows,Finset.mem_filter,Finset.mem_product,mem_triSupportFinset,
     TriSupport,Finset.mem_range,jetMon3_zero,jetMon3_one,jetMon3_two]
    have hdTri:=hs.1;unfold TriSupport at hdTri
-   exact⟨⟨⟨by omega,by omega,hdTri.2.2.1,hdTri.2.2.2⟩,hs.2.2.1⟩,hs.2.2.2⟩
+   exact⟨⟨⟨by omega,by clear * - hcardSig hs hdTri; omega,hdTri.2.2.1,hdTri.2.2.2⟩,hs.2.2.1⟩,hs.2.2.2⟩
   let vecs:Fin m→ThinPoleKer F i B L D w t₀ u g a b c':=fun t_idx=>
    ⟨⟨toSrc (eqvM t_idx),htoSrc_slice (eqvM t_idx)⟩,htoSrc_ker (eqvM t_idx)⟩
   refine⟨m,vecs,hm_ge, ?_, ?_⟩
@@ -4556,7 +4431,7 @@ theorem thin_pole_kernel_finrank_ge(F:Type)[Field F](i:Fin 2)
        apply Finset.sum_eq_zero;intro j _
        have h0:sourceCoeff2 (vecsG k' j).1.1 e aX sv=0:=by
         by_contra hnz
-        exact hkne (Fin.ext (by have:=hsuppG k' j e aX sv hnz;omega))
+        exact hkne (Fin.ext (by have:=hsuppG k' j e aX sv hnz;clear * - hgr this; omega))
        rw[h0,mul_zero]
      · intro h';exact(h' (Finset.mem_univ _)).elim
    · apply Finset.sum_eq_zero;intro j _
@@ -4593,7 +4468,7 @@ theorem thin_pole_kernel_finrank_ge(F:Type)[Field F](i:Fin 2)
    rw[←Finset.mul_sum,Fin.sum_univ_eq_sum_range];rfl
   have hG: ∑k:Fin (w+L),thinGradeG D w t₀ u L g k.1=thinG D w t₀ u L g:=by
    rw[Fin.sum_univ_eq_sum_range];rfl
-  omega
+  clear * - h1 h2 hU hG; omega
  exact hsum_ge.trans hcard_le
 end SimplePoleKerSec
 end
@@ -4603,7 +4478,6 @@ end
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 section
 section
-set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option backward.isDefEq.respectTransparency false
 namespace Koala7000.Plucker
@@ -4614,7 +4488,7 @@ open K1_14 (L liftPoly)
 open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair MarkResidues residueAt otherBlock seedInField)
 open K1_14_1_7 (Parameter GenericField Seed SeedFrac Exponent specialPoint genericPoint liftAt residue)
 open K1_14_1_7_3 (BlockLift blockLift movingBlock movingBlock_spec movingBlock_degree generic_injective constGeneric genericBlock deriv_eval_ne_zero constant_eval_ne_zero generic_den generic_centre other_invol sum_other specialSeed seedEmbed seedEmbed_ne_zero)
-open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nai6 seedCoeff_coeff_eq nau1 forward2Raw)
+open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nam8 seedCoeff_coeff_eq naE7 forward2Raw)
 open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum triIndexSum triPhysical_codim_le)
 open scoped Polynomial BigOperators
 set_option maxSynthPendingDepth 16 in
@@ -5000,14 +4874,14 @@ theorem thinSlice_pole_codim_le_of_simple
                           rw [← map_pow Polynomial.C, ← Polynomial.C_eq_natCast, mul_assoc, ← map_mul Polynomial.C,
                             Polynomial.coeff_X_pow_mul']
                           split_ifs with hja'
-                          · rw [Polynomial.coeff_C, if_neg (by omega)]
+                          · rw [Polynomial.coeff_C, if_neg (by clear * - hlo hja hja'; omega)]
                           · rfl
                         · intro h'; exact (h' (Finset.mem_range.mpr (by omega))).elim
                       · refine ⟨0, ?_⟩
                         rw [map_zero]; apply Finset.sum_eq_zero; intro j hj
                         rw [Finset.mem_range] at hj
                         rw [← map_pow Polynomial.C, ← Polynomial.C_eq_natCast, mul_assoc, ← map_mul Polynomial.C,
-                          Polynomial.coeff_X_pow_mul', if_pos (by omega), Polynomial.coeff_C, if_neg (by omega)]
+                          Polynomial.coeff_X_pow_mul', if_pos (by omega), Polynomial.coeff_C, if_neg (by clear * - hlo hab hj; omega)]
                     obtain ⟨c0, hc0⟩ := hc_const
                     rw [hc0, mul_comm, MvPolynomial.coeff_C_mul, show ((P.1.coeff e).coeff b).coeff s = 0 from h0 b, mul_zero]
                   exact hzero
@@ -5114,7 +4988,7 @@ theorem thinSlice_pole_codim_le_of_simple
                   · simp
                   · intro l hl; rw [Finset.mem_range] at hl
                     rw [← map_pow Polynomial.C, ← Polynomial.C_eq_natCast, mul_assoc, ← map_mul Polynomial.C,
-                      Polynomial.coeff_X_pow_mul', if_pos (by omega), Polynomial.coeff_C, if_neg (by omega)]
+                      Polynomial.coeff_X_pow_mul', if_pos (by omega), Polynomial.coeff_C, if_neg (by clear * - hlo hjb hl; omega)]
                   · intro l hl; rw [Finset.mem_range] at hl
                     rw [← map_pow Polynomial.C, ← Polynomial.C_eq_natCast, mul_assoc, ← map_mul Polynomial.C,
                       Polynomial.coeff_X_pow_mul', if_pos (by omega), Polynomial.coeff_C, if_neg (by omega)]
@@ -5148,7 +5022,7 @@ theorem thinSlice_pole_codim_le_of_simple
         have hlt : q0.natDegree < h * Lpole := by
           by_contra hge; push Not at hge
           exact Polynomial.leadingCoeff_ne_zero.mpr hqne (hq0_deg q0.natDegree hge)
-        omega
+        clear * - hlo hdeg_le hdeg_H hlt; omega
       have hc := congrArg (fun f : Polynomial GenericField => f.coeff a) hq0_zero
       rwa [hcoeffS_coeff, Polynomial.coeff_zero] at hc
     have hcrt_bij : Function.Bijective crtMap := by
@@ -5299,7 +5173,7 @@ theorem thinSlice_pole_codim_le_of_simple
     have hle_ker : Module.finrank GenericField K_pre ≤
         Module.finrank GenericField (LinearMap.ker (M.map genericPoint).mulVecLin) :=
       Submodule.finrank_mono hK_le
-    omega
+    clear * - hlo hoth_ne htoSlice_bij hcrt_bij hK_dim hKprod_dim hsum_ge hle_ker; omega
   have hrank_le : (M.map specialPoint).rank ≤ (M.map genericPoint).rank :=
     K1_14_1_7.specialization_rank_le M
   have hspec_rn := finrank_ker_add_rank_matrix (M.map specialPoint)
@@ -5308,12 +5182,12 @@ theorem thinSlice_pole_codim_le_of_simple
   have hle_sub : K_low ≤ (B + 1) * Lpole * triCount Dcap w t₀ u := by
     have h1 : h * K_low ≤ h * ((B + 1) * Lpole * triCount Dcap w t₀ u) := by
       have : BasisIdx.card = h * ((B + 1) * Lpole * triCount Dcap w t₀ u) := by rw [hBasis_card]; ring
-      omega
+      clear * - hlo hBasis_card hgen_ker hspec_rn hgen_rn hslice_dim this; omega
     exact Nat.le_of_mul_le_mul_left h1 hlo
   have hmul_sub : h * ((B + 1) * Lpole * triCount Dcap w t₀ u - K_low) =
       BasisIdx.card - h * K_low := by
     rw [Nat.mul_sub, hBasis_card]; congr 1; ring
-  omega
+  clear * - hlo hBasis_card hspec_ker hgen_ker hrank_le hspec_rn hgen_rn hslice_dim hmul_sub; omega
 set_option maxSynthPendingDepth 16 in
 theorem thinSlice_pole_codim_le
   {h:ℕ}(hlo:0<h)(hhi:h<K1.p)(D:PoleData h)(Crt:CRTLift D)
@@ -5334,7 +5208,6 @@ end
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 section
 section
-set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option backward.isDefEq.respectTransparency false
 namespace Koala7000.Plucker
@@ -5345,7 +5218,7 @@ open K1_14 (L liftPoly)
 open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair MarkResidues residueAt otherBlock seedInField)
 open K1_14_1_7 (Parameter GenericField Seed SeedFrac Exponent specialPoint genericPoint liftAt residue)
 open K1_14_1_7_3 (BlockLift blockLift movingBlock movingBlock_spec movingBlock_degree generic_injective constGeneric genericBlock deriv_eval_ne_zero constant_eval_ne_zero generic_den generic_centre other_invol sum_other specialSeed seedEmbed seedEmbed_ne_zero)
-open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nai6 seedCoeff_coeff_eq nau1 forward2Raw)
+open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nam8 seedCoeff_coeff_eq naE7 forward2Raw)
 open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum triIndexSum triPhysical_codim_le)
 open scoped Polynomial BigOperators
 set_option maxSynthPendingDepth 16 in
@@ -5475,10 +5348,10 @@ theorem thinBlockPole_codim_le
            · rw[Polynomial.degree_eq_natDegree hm0,
               Polynomial.degree_eq_natDegree hH_pow_monic.ne_zero,hH_pow_deg] at hltm
              have hlt_nat:(q %ₘ H_pow).natDegree<h*Lpole:=by exact_mod_cast hltm
-             rw[Polynomial.coeff_eq_zero_of_natDegree_lt (by omega),MvPolynomial.coeff_zero] at hlc
+             rw[Polynomial.coeff_eq_zero_of_natDegree_lt (by clear * - hge hlt_nat; omega),MvPolynomial.coeff_zero] at hlc
              exact hlc rfl
           have hcomm:h*Lpole=Lpole*h:=mul_comm _ _
-          exact_mod_cast (by omega:(evS (q %ₘ H_pow)).natDegree<Lpole*h)
+          exact_mod_cast (by clear * - hlt' hcomm; omega:(evS (q %ₘ H_pow)).natDegree<Lpole*h)
        have hrem0:evS (q %ₘ H_pow)=0:=Polynomial.eq_zero_of_dvd_of_degree_lt hdvd hdeg_lt
        simpa[hevS_coeff] using congrArg (fun r:Polynomial L=>r.coeff a) hrem0
       apply hzero_coeff
@@ -5600,7 +5473,7 @@ theorem thinBlockPole_codim_le
     Module.finrank L (Slice⊓thinBlockPoleSpace Crt i Lpole g:Submodule L Source2):=
    thinSlice_pole_codim_le hlo hhi D Crt i A_act Lpole Dcap w t₀ u g
   rw[hker_eq] at hadd
-  omega
+  clear * - hU hrect_bounds hH_pow_monic hH_pow_deg hadd hker_eq hcodim; omega
  haveI:Module.Finite L (Slice ⧸ KerSlice):=Module.Finite.of_surjective KerSlice.mkQ (Submodule.mkQ_surjective _)
  have htarget:Module.finrank L (Fin (A_oth+1)→ Slice ⧸ KerSlice) ≤
    (A_oth+1)*h*((A_act+1)*Lpole*triCount Dcap w t₀ u -
@@ -5610,14 +5483,13 @@ theorem thinBlockPole_codim_le
   exact Nat.mul_le_mul_left (A_oth+1) hquot_le
  have hnull:=Φ.finrank_range_add_finrank_ker
  have hrange:=(LinearMap.range Φ).finrank_le.trans htarget
- omega
+ clear * - hU hrect_bounds hH_pow_monic hH_pow_deg hker_le hnull hrange; omega
 end
 end Koala7000.Plucker
 end
 end
 end
 namespace Koala7000.Plucker
-set_option autoImplicit false
 open Finset Koala7054.Columns Koala7000.TriNodeRank
 variable{D w q k:ℕ}
 set_option maxHeartbeats 1400000
@@ -5632,7 +5504,7 @@ lemma thinRows_bound(t u:ℕ)(hq:q≤D):
    i.2≤ i.1∧i.1≤q∧i.1+i.2≤w∧(k<w∨q+k+i.1<w+(D+w)):=by
   rw[←hs] at hi
   simp only[mem_filter,mem_product,mem_range,discard] at hi
-  omega
+  clear * - hi; omega
  let P:=fun i:ℕ×ℕ=>q+k+i.1+i.2<w+(D+w)
  rw[←card_filter_add_card_filter_not (s:=s) P]
  apply Nat.add_le_add
@@ -5642,7 +5514,7 @@ lemma thinRows_bound(t u:ℕ)(hq:q≤D):
      simp only[SetLike.mem_coe,mem_filter,P] at hi
      have:=hm i hi.1
      simp only[SetLike.mem_coe,mem_filter,mem_product,mem_range]
-     omega
+     clear * - hi this; omega
    · intro i hi j hj h
      simp only[SetLike.mem_coe,mem_filter] at hi hj
      have:=hm i hi.1
@@ -5654,7 +5526,7 @@ lemma thinRows_bound(t u:ℕ)(hq:q≤D):
    simp only[mem_filter,P] at hi
    have:=hm i hi.1
    simp only[fringe,mem_filter,layer_mem]
-   omega
+   clear * - hq hi this; omega
 def thinLoss(D w:ℕ):ℕ:= ∑q∈range (D+1), ∑i∈layer q w,i.2
 lemma fringe_sum(D w q:ℕ):
   ∑k∈range (w+(D+w)),(fringe D w q k).card≤ ∑i∈layer q w,i.2:=by
@@ -5668,7 +5540,7 @@ lemma fringe_sum(D w q:ℕ):
    omega
  · intro k hk j hj e
    simp only[SetLike.mem_coe,mem_filter,mem_range,card_range] at hk hj e
-   omega
+   clear * - e hk hj; omega
 lemma thinLoss_eq(hw:w≤D):
   (thinLoss D w:ℤ)=(triIndexSum D w w (w/2):ℤ) -
    2*(triDegreeSum D w w (w/2):ℤ)+D*(triCount D w w (w/2):ℤ):=by
@@ -5681,25 +5553,21 @@ lemma thinLoss_eq(hw:w≤D):
  rw[he,support_degree hw,support_count,Nat.cast_sum,Finset.mul_sum]
  simp only[mul_add,sum_add_distrib,mul_comm (D:ℤ)]
  ring
-lemma thinLoss_value:thinLoss 88021 28892=73943983647320536:=by
- have h:=thinLoss_eq (w:=28892) (D:=88021) (by decide)
- rw[Atlas71.Physical.count,Atlas71.Physical.degree,Atlas71.Physical.income] at h
- exact_mod_cast (show(thinLoss 88021 28892:ℤ)=73943983647320536 by rw[h];norm_num)
 lemma thinGreedy_lipschitz(c:ℕ→ℕ)(m q z y:ℕ)(h:q+m≤D+1)(hzy:z≤y):
   greedyFillGo c m q y≤greedyFillGo c m q z+D*(y-z):=by
  induction m generalizing q z y with
  | zero=>simp[greedyFillGo]
  | succ m ih=>
   simp only[greedyFillGo]
-  have ht:=ih (q+1) (z-min z (c q)) (y-min y (c q)) (by omega) (by omega)
+  have ht:=ih (q+1) (z-min z (c q)) (y-min y (c q)) (by omega) (by clear * - hzy; omega)
   have hh:=Nat.mul_le_mul_right (min y (c q)-min z (c q)) (show q≤D by omega)
-  have hr:y-z=min y (c q)-min z (c q)+((y-min y (c q))-(z-min z (c q))):=by omega
+  have hr:y-z=min y (c q)-min z (c q)+((y-min y (c q))-(z-min z (c q))):=by clear * - hzy; omega
   rw[hr,Nat.mul_add]
   rw[Nat.mul_sub,Nat.mul_sub] at hh
-  have hz:=Nat.mul_le_mul_left q (show min z (c q)≤ min y (c q) by omega)
+  have hz:=Nat.mul_le_mul_left q (show min z (c q)≤ min y (c q) by clear * - hzy; omega)
   have hx:=Nat.mul_le_mul_left D (show min z (c q)≤ min y (c q) by omega)
   rw[Nat.mul_sub D (min y (c q))]
-  omega
+  clear * - hzy ht hh hr hz; omega
 theorem thin_comparison(D w:ℕ)(t₀:ℕ)(u g:ℕ):
   pluckerU D w t₀ u (D+w) 0≤thinU D w t₀ u (D+w) g+thinLoss D w ∧
   thinG D w t₀ u (D+w) g≤pluckerG D w t₀ u (D+w) 0+D*thinLoss D w:=by
@@ -5714,7 +5582,7 @@ theorem thin_comparison(D w:ℕ)(t₀:ℕ)(u g:ℕ):
   refine sum_le_sum fun q hq=> ?_
   have:=thinRows_bound (w:=w) (k:=k) t₀ u (Nat.le_of_lt_succ (mem_range.mp hq))
   unfold chosenCount thinCount uCount
-  omega
+  clear * - this; omega
  constructor
  · refine le_trans ?_ (Nat.add_le_add_left hs _)
    unfold pluckerU thinU
@@ -5732,10 +5600,9 @@ theorem thin_comparison(D w:ℕ)(t₀:ℕ)(u g:ℕ):
     (D+1) 0 _ _ (by omega) hz
    have hd:=Nat.mul_le_mul_left D (Nat.sub_le_iff_le_add'.mpr (hu k))
    unfold thinGradeG gradeG greedyFill
-   omega
+   clear * - hn hf hd; omega
 end Koala7000.Plucker
 namespace Atlas71.Crop.Diag
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxSynthPendingDepth 16
 set_option synthInstance.maxHeartbeats 180000
@@ -5811,7 +5678,7 @@ theorem mixed_rank_up
   change ((M0-(P0-G0):ℕ):ℤ)≤_
   have hP0:(P0:ℤ)=(A+1:ℤ)*thinU D w t u (D+w) g:=by simp[P0]
   have hM0:(M0:ℤ)=(A+1:ℤ)*(D+w)*triCount D w t u:=by simp[M0]
-  rw[←hP0, ←hM0];omega
+  rw[←hP0, ←hM0];clear * - hbd hP0 hM0; omega
  have hsub (A g:ℕ):(((A+1)*(D+w)*triCount D w t u-((A+1)*pluckerU D w t u (D+w) g-pluckerG D w t u (D+w) g):ℕ):ℤ) ≤
     ((A+1:ℤ)*(D+w)*triCount D w t u -
      ((A+1:ℤ)*pluckerU D w t u (D+w) g-pluckerG D w t u (D+w) g)):=by
@@ -5826,7 +5693,7 @@ theorem mixed_rank_up
   change ((M0-(P0-G0):ℕ):ℤ)≤_
   have hP0:(P0:ℤ)=(A+1:ℤ)*pluckerU D w t u (D+w) g:=by simp[P0]
   have hM0:(M0:ℤ)=(A+1:ℤ)*(D+w)*triCount D w t u:=by simp[M0]
-  rw[←hP0, ←hM0];omega
+  rw[←hP0, ←hM0];clear * - hbd hP0 hM0; omega
  have hc2:(Module.finrank L U1:ℤ) ≤
    ((B+1:ℤ)*(h:ℤ))*(((A+1)*(D+w)*triCount D w t u -
     ((A+1)*thinU D w t u (D+w) g-thinG D w t u (D+w) g):ℕ):ℤ) +
@@ -5935,7 +5802,7 @@ theorem choose_layer(hi:i<H₀):
  let W:=H₀-(i+1)
  let T:=Amb D₀ W₀ A₀ B₀ (131071+h)
  have le:layer D₀ W₀ H₀ A₀ B₀ U h i≤T (W+1):=by
-  rw[show W+1=H₀-i by unfold W;omega]
+  rw[show W+1=H₀-i by unfold W;clear * - hi; omega]
   exact inf_le_left
  obtain⟨n,f,hn,hf,ht⟩:=split_basis (E:=L) (M:=Source2) (layer D₀ W₀ H₀ A₀ B₀ U h i) (T W)
  have li:=free_layer (fun a=>le (hf a)) ht
@@ -5944,7 +5811,7 @@ theorem choose_layer(hi:i<H₀):
   · exact fun _ h=>⟨h.2,h.1.2⟩
   · exact le_inf (layer_le (Nat.le_succ _)) inf_le_left
  rw[eq] at hn
- rw[show drop D₀ W₀ H₀ A₀ B₀ U h i=n by unfold drop;omega]
+ rw[show drop D₀ W₀ H₀ A₀ B₀ U h i=n by unfold drop;clear * - hn; omega]
  exact⟨f,hf,li⟩
 open MvPolynomial (mem_restrictSupport_iff)
 open Iris71.Geo (slots)
@@ -5953,7 +5820,7 @@ variable{P:Source2}
 theorem entry_box(hp:P∈layer D₀ W₀ H₀ A₀ B₀ U h i):
   entry P∈boxSpace slots BaseField D₀ W₀ ![A₀,B₀]:=by
  have hh:=sourceToPoly5_caps (triWeightedAmbient_le_rect _ _ _ _ _ _ _ _ hp.1)
- simp only[Koala7014.Bezout4Cap.cap4OfRow,min_eq_left (show W₀≤W₀+W₀/2 by omega)] at hh
+ simp only[Koala7014.Bezout4Cap.cap4OfRow,min_eq_left (show W₀≤W₀+W₀/2 by clear * -; omega)] at hh
  apply(mem_restrictSupport_iff _).mpr
  intro r hr
  obtain⟨hd,_,hw,ha,hb⟩:=box5 (d:=D₀) (w:=W₀) (t:=W₀)
@@ -5966,7 +5833,6 @@ end Atlas71.Physical.Mixed
 end
 noncomputable section
 namespace Atlas71.Lift
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open K1_14_1 (PoleData CRTLift nodeL MarkResidues)
@@ -5978,14 +5844,13 @@ def HasMixedLift(g:Decoders)(w:K)(t:Finset K)(h τ C:ℕ):Prop:=
   ∃nh≤h,h≤2*nh∧6≤2*nh∧(∀z∈t,(g z).natDegree≤131071+(2*nh-h)) ∧
   ∃D:PoleData nh,Nonempty (CRTLift D)∧(∀j i,(D.block j).eval (nodeL i)≠0) ∧
    (∀z∈t,MarkResidues D (z-w) (g z)) ∧
-   ∃b,178295+2*b+2≤131071+(2*nh-h)+τ ∧
+   ∃b,178286+2*b+2≤131071+(2*nh-h)+τ ∧
     b≤nh∧(∀i,SplitAt (D.block i) C nh) ∧
     ∀i,(D.block i).natDegree≤b+(D.block i).roots.toFinset.card
 end Atlas71.Lift
 end
 noncomputable section
 namespace Atlas71.Physical.Mixed
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 section
 open Atlas71.Physical
@@ -6013,19 +5878,19 @@ structure Donor(D₀ W₀ H₀ A₀ B₀:ℕ) (g:Decoders) (w:K) (t:Finset K) (h
   ∀a b m:ℕ,τ*m+C₀*a+C₁*b≤ i →
    OrderAt (specialize (mixed a b P) (z-w)) (liftPoly (g z)) (m+1)
 open Atlas71.Crop Atlas71.Crop.Diag Koala7000.Plucker
-def altitude(S D w h:ℕ):=S*178295+2*h*(D+w)
+def altitude(S D w h:ℕ):=S*178286+2*h*(D+w)
 /-- The bound is scaled by 36 to avoid taking a floor on the diagonal refund. -/
 def income(S D w P A B h:ℕ):ℤ:=
- 36*(balance h S 178295 (131071+h) D w w (w/2) 0 0 A B -
+ 36*(balance h S 178286 (131071+h) D w w (w/2) 0 0 A B -
     ((B:ℤ)+1)*h*((A:ℤ)+1+D)*(thinLoss D w:ℤ)) +
-   ((A:ℤ)+1)*(B+1)*rebate S D w P (131071+h-2*h) (S*178295) 0
+   ((A:ℤ)+1)*(B+1)*rebate S D w P (131071+h-2*h) (S*178286) 0
 structure Fits(S D w P h:ℕ):Prop where
  low:6≤2*h
  high:altitude S D w h≤6*K1.p
  width:2*P≤w
  diameter:w+2*P≤D
  size:2*S+8*P≤w+2*D
- start:D*(131071+h-2*h)≤S*178295+w
+ start:D*(131071+h-2*h)≤S*178286+w
  stop:2*h≤131071+h
 /-- Lowering the pole degree by one and the degree bound by two preserves
     the main rank term. Only the nonnegative Plücker loss decreases. -/
@@ -6044,12 +5909,12 @@ theorem altitude_le{h nh:ℕ}(S D w:ℕ)(hd:nh≤h):
  unfold altitude
  gcongr
 theorem obtain_mixed(A₀ B₀:ℕ)(c:Chord r g t B V F a w)
-  (agree:∀z∈t,178295≤(marks r (g z)).card)
-  (he:(a+953≤B.natDegree∧1075≤B.natDegree+a)∧h≤B.natDegree+a∧B.natDegree≤a+h)(hlift:HasMixedLift g w t h τ C)
+  (agree:∀z∈t,178286≤(marks r (g z)).card)
+  (he:(a+924≤B.natDegree∧1108≤B.natDegree+a)∧h≤B.natDegree+a∧B.natDegree≤a+h)(hlift:HasMixedLift g w t h τ C)
   {S D W P:ℕ}(fit:Fits S D W P h)(hsplitC:2*h≤C):
   ∃nh U,Donor D W (altitude S D W nh) A₀ B₀ g w t (2*nh-h) τ (2*h) C (income S D W P A₀ B₀ h) U:=by
  obtain⟨_,hcap,nh,hd,hh,hlower,hdegAll,Dpole,⟨Crt⟩,hnode,hres,q,hsize,hqsmall,hsplit,hroots⟩:=hlift
- have hshift:131071+(2*nh-h)-2*nh=131071+h-2*h:=by omega
+ have hshift:131071+(2*nh-h)-2*nh=131071+h-2*h:=by clear * - hh; omega
  obtain⟨m₀⟩:=(hsplit 0).motion
  obtain⟨m₁⟩:=(hsplit 1).motion
  let word:I→ L:=fun i=>algebraMap K L (r i)
@@ -6058,12 +5923,12 @@ theorem obtain_mixed(A₀ B₀:ℕ)(c:Chord r g t B V F a w)
  refine⟨nh,thinImpose Crt word S D W (altitude S D W nh) 0,low,hsplitC,hcap,hi,?_,?_⟩
  · have hk:=fit.stop
    have hp:nh<K1.p:=by change nh<2130706433;omega
-   have hr:=mixed_rank_up (by omega:0<nh) hp Dpole Crt word S 178295 (131071+(2*nh-h))
+   have hr:=mixed_rank_up (by omega:0<nh) hp Dpole Crt word S 178286 (131071+(2*nh-h))
     D W (altitude S D W nh) 0 A₀ B₀ P fit.width fit.diameter fit.size
-     (by rw[hshift];exact fit.start) (by omega)
-   have hearn:=thinBalance_bound nh S 178295 (131071+(2*nh-h)) D W W (W/2)
+     (by rw[hshift];exact fit.start) (by clear * - hd hh hshift low hk; omega)
+   have hearn:=thinBalance_bound nh S 178286 (131071+(2*nh-h)) D W W (W/2)
     (altitude S D W nh) A₀ B₀
-   have hbalance:=balance_trim hd hh S 178295 D W A₀ B₀
+   have hbalance:=balance_trim hd hh S 178286 D W A₀ B₀
    have hcost:((B₀:ℤ)+1)*nh*((A₀:ℤ)+1+D)*(thinLoss D W:ℤ) ≤
      ((B₀:ℤ)+1)*h*((A₀:ℤ)+1+D)*(thinLoss D W:ℤ):=by
     gcongr
@@ -6083,9 +5948,9 @@ theorem obtain_mixed(A₀ B₀:ℕ)(c:Chord r g t B V F a w)
   rw[Polynomial.eval_map_apply,hj']
  obtain⟨ha,⟨hp,h₀⟩,h₁⟩:=hP
  have hhfit:=fit.stop
- exact order_mixed_motion_distinct m₀ m₁ ha (by omega) (by omega) hp hdeg (marks r (g z)) (agree z hz)
+ exact order_mixed_motion_distinct m₀ m₁ ha (by omega) (by clear * - ih; omega) hp hdeg (marks r (g z)) (agree z hz)
   hit (hres z hz) hnode h₀ h₁ hsize (by change nh<2130706433;omega)
-  (by change 178295+2*q+2<2130706433;omega) hroots ih.le hlower (by omega) hcap (ih.trans_le hi)
+  (by change 178286+2*q+2<2130706433;clear * - he hd hqsmall low hhfit; omega) hroots ih.le hlower (by omega) hcap (ih.trans_le hi)
   (Nat.sub_add_cancel ih.le).le
   ((Nat.add_le_add_right (Nat.add_le_add_left
    (Nat.mul_le_mul_right u (Nat.mul_le_mul_left 2 hd)) _) _).trans hm)
@@ -6132,7 +5997,7 @@ theorem Donor.tag_support(s:Donor D₀ W₀ H₀ A B g w t h τ C₀ C₁ R U)(h
  | zero=>
   have hm':headSize d<p7000:=by
    have h₀:=Nat.mul_le_mul_right (headSize d) (hh'.trans s.cap)
-   omega
+   clear * - hx hm h₀; omega
   have ht':=ht
   unfold tailSize at ht'
   exact jet_support ht rfl hm' (s.contact i hi P hp z hz a b _
@@ -6142,22 +6007,22 @@ theorem Donor.tag_support(s:Donor D₀ W₀ H₀ A B g w t h τ C₀ C₁ R U)(h
    have h₀:=Nat.mul_le_mul_right (d 3+a) hh
    have h₁:=Nat.mul_le_mul_right (d 4+b) hh'
    unfold tailSize at ht
-   omega
+   clear * - hx ht hm h₀ h₁; omega
   unfold tailSize at ht
   by_cases hz₃:0<d 3
   · have hd':=remove_support hd hz₃ (by omega)
     rw[z_mixed] at hd'
     refine ih ?_ ?_ hd'
-    · simp[tailSize];omega
+    · simp[tailSize];clear * - ht hz₃; omega
     · simp[headSize] at hm ⊢
-      rw[show d 3-1+(a+1)=d 3+a by omega]
+      rw[show d 3-1+(a+1)=d 3+a by clear * - ht hz₃; omega]
       exact hm
   · have hd':=remove_support hd (by omega:0<d 4) (by omega)
     rw[v_mixed] at hd'
     refine ih ?_ ?_ hd'
-    · simp[tailSize];omega
+    · simp[tailSize];clear * - ht hz₃; omega
     · simp[headSize] at hm ⊢
-      rw[show d 4-1+(b+1)=d 4+b by omega]
+      rw[show d 4-1+(b+1)=d 4+b by clear * - ht hz₃; omega]
       exact hm
 theorem Donor.level_order(s:Donor D₀ W₀ H₀ A B g w t h τ C₀ C₁ R U)(hi:i<H₀)
   (hp:P∈layer D₀ W₀ H₀ A B U h i)(hz:z∈t):
@@ -6292,8 +6157,8 @@ theorem count(l:PlaneLaw P F d)(graph:InGraph P F H)(light:TwoLight P)
   (hx:planeX F=5)(hy:planeY F=1)(ha:0<planeA F)
   (ha':planeA F≤11000)(hb:0<planeB F)(on₀:On g s P Γ)
   (hprice:PointPrice (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
-  (ch:Chord r g Γ B₀ V f a s)(agree:∀z∈Γ,178295≤(marks r (g z)).card)
-  (he:(a+953≤B₀.natDegree∧1075≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s Γ h τ c)
+  (ch:Chord r g Γ B₀ V f a s)(agree:∀z∈Γ,178286≤(marks r (g z)).card)
+  (he:(a+924≤B₀.natDegree∧1108≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s Γ h τ c)
   (fit:Mixed.Fits S d₀ w₀ J h)(ht:2*h≤c)(hA:0<A)(hB:0<B)
   (hi:d₀<5*I₀∨w₀<I₀∨A≤planeA F*I₀∨B≤planeB F*I₀)
   (b:ℕ→ℕ→ℕ→ℚ)
@@ -6303,7 +6168,7 @@ theorem count(l:PlaneLaw P F d)(graph:InGraph P F H)(light:TwoLight P)
   Γ.card<M+2900*p7000*planeB F:=by
  obtain⟨nh,U,u⟩:=obtain_mixed (A-1) (B-1) ch agree he hlift fit ht
  have hh:=fit.low
- refine bound l graph light hx hy ha ha' hb on₀ hprice hμ hr (by omega) ht u.cap
+ refine bound l graph light hx hy ha ha' hb on₀ hprice hμ hr (by clear * - he ht; omega) ht u.cap
   (bundle g s Γ A B d₀ w₀ τ (2*h) c) (fun _=>bundle_box F hA hB)
   (fun _ _ hv _ hz=>bundle_contact _ hv _ hz) ?_ b hpay (altitude S d₀ w₀ nh) ?_
  · apply bin_empty
@@ -6342,7 +6207,7 @@ lemma pricing_time(hc:0<c)(hu:0<τ)(hx:start i τ t cut≤n)
   rw[mul_comm τ (m+1)];exact(Nat.div_lt_iff_lt_mul hu).mp (Nat.lt_succ_self _)
  rw[Nat.mul_sub,Nat.add_sub_cancel,Nat.mul_add τ cut m]
  unfold start at *
- omega
+ clear * - hx hk hj' hm hm'; omega
 theorem Table.pricing{b:ℕ→ℕ→ℚ}(tab:Table q i τ c cut p7000 M R₀ μ b)
   (hc:0<c)(hu:0<τ)(hw:q.capW<p7000)(t:ℕ):
   Pricing q i τ t c cut p7000 M R₀ μ b:=by
@@ -6357,10 +6222,10 @@ theorem Table.pricing{b:ℕ→ℕ→ℚ}(tab:Table q i τ c cut p7000 M R₀ μ 
  unfold PriceAt at hprice
  choose! u s hs using hprice
  have hkd:k≤q.depth i:=hk.trans (min_le_left _ _)
- have hkw:2*k≤q.room i:=by unfold limit at hk;omega
+ have hkw:2*k≤q.room i:=by unfold limit at hk;clear * - hk; omega
  let row:Row q i τ t c (n+1) p7000 M μ:=
   ⟨k,fun j=>cut+m j+1,u,s,hkd,hkw,fun j hj=>factorial_ne
-   (by unfold Tray.room at hkw;omega),fun j hj=>(hh j hj).2.2.2,
+   (by unfold Tray.room at hkw;clear * - hw hkw hj; omega),fun j hj=>(hh j hj).2.2.2,
    fun j hj=>(hp j hj).1,fun _ _=>Nat.succ_pos _,fun j hj=>(hs j hj).1,
    fun j hj=>(hs j hj).2.1,fun j hj=>(hs j hj).2.2.1,fun j hj=>(hs j hj).2.2.2.1⟩
  refine⟨row,rfl,?_⟩
@@ -6410,7 +6275,7 @@ lemma Voucher.apply(a:Voucher μ D E m M v u s z)(hn:m≤n)(hd:d≤D)(he:e≤E)
  have hy:=a.hi
  have hu:=a.start
  have hw:0≤1-s:=sub_nonneg.mpr hy
- have hw':0≤1-s^2:=by nlinarith
+ have hw':0≤1-s^2:=by nlinarith only [hy,hx]
  have hz:0≤cost u:=le_trans (by norm_num:(0:ℚ)≤89/10) (le_max_left _ _)
  have hz':=hz.trans a.cost_le
  have hn':(m:ℚ)≤n:=Nat.cast_le.mpr hn
@@ -6449,7 +6314,7 @@ section
 variable{D T m M p h l q K:ℕ}
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 16000
-def rate(p h:ℕ):ℚ:=((10002+nai4 h:ℚ)*1000)/(129*p)
+def rate(p h:ℕ):ℚ:=((10002+nam6 h:ℚ)*1000)/(129*p)
 def units(D T l:ℕ):ℕ:=
  if l=0 then 0 else D*T*l*l+(T+1)*1024^2
 /-- The angular parameters are on lattices of denominators 1024 and 10000.
@@ -6461,7 +6326,7 @@ structure Stamp(D T m M p h l q K:ℕ):Prop where
  distance:q<10000
  floor:8900≤K
  ceil:10000*(4000*10000+4001*(10000-q))≤K*(10000-q)^2
- small:(10002+nai4 h)*1000*D*(1024^2-l^2)*10000≤q*129*p*m*1024^2
+ small:(10002+nam6 h)*1000*D*(1024^2-l^2)*10000≤q*129*p*m*1024^2
  test:(D*T*(1024-l)*(K*1024+2000*l)+(T+1)*m*1000*1024^2<M*m*m*1000*1024^2 ∨
   D*T*(1024-l)*(K*1024+1127*l)+(T+1)*m*3000*1024^2<M*m*m*1000*1024^2) ∨
   (q≤680∧0<l ∧
@@ -6473,9 +6338,9 @@ lemma Stamp.cost_le(a:Stamp D T m M p h l q K):
  have hf:(8900:ℚ)≤K:=by exact_mod_cast a.floor
  have hc:=Nat.cast_le (α:=ℚ) |>.mpr a.ceil
  push_cast [Nat.cast_sub a.distance.le] at hc
- have hh:0<1-(q:ℚ)/10000:=by linarith
+ have hh:0<1-(q:ℚ)/10000:=by linarith only [hd]
  unfold cost
- refine max_le (by linarith) ?_
+ refine max_le (by linarith only [hf]) ?_
  field_simp
  linarith only[hc]
 lemma Stamp.smallness(a:Stamp D T m M p h l q K):
@@ -6492,7 +6357,7 @@ lemma Stamp.voucher(a:Stamp D T m M p h l q K):
  have hd:(q:ℚ)<10000:=by exact_mod_cast a.distance
  have hD:(D:ℚ)+1≤p:=by exact_mod_cast a.power
  have hl:(l:ℚ)≤1024:=by exact_mod_cast a.angle
- refine⟨a.positive,by positivity,by linarith,by positivity,by linarith,a.cost_le,a.smallness,?_,?_⟩
+ refine⟨a.positive,by positivity,by linarith only [hl],by positivity,by linarith,a.cost_le,a.smallness,?_,?_⟩
  · have hp:=Nat.cast_pos (α:=ℚ) |>.mpr (Nat.zero_lt_of_lt a.power)
    have h₂:=mul_le_mul_of_nonneg_left hD (Nat.cast_nonneg (α:=ℚ) m)
    rcases a.test with (ht|ht)|⟨hu,hs,ht⟩
@@ -6512,7 +6377,7 @@ lemma Stamp.voucher(a:Stamp D T m M p h l q K):
      linarith only[h₁,h₂]
    · have hq:(q:ℚ)≤680:=by exact_mod_cast hu
      have hs':(0:ℚ)<l:=by exact_mod_cast hs
-     refine Or.inr ⟨by linarith,by positivity,?_⟩
+     refine Or.inr ⟨by linarith only [hq],by positivity,?_⟩
      have hh:=Nat.cast_lt (α:=ℚ) |>.mpr ht
      push_cast [Nat.cast_sub a.angle] at hh
      have h₁:=mul_lt_mul_of_pos_left hh hp
@@ -6548,7 +6413,7 @@ theorem shift_le(hratio:τ*c₀≤τ₀*c)(hc:0<c)(h₀:0<c₀)
  have hz:(k-j)*c₀<τ₀*(m+1):=by
   apply lt_of_mul_lt_mul_left _ hc.le
   linarith only[hx,hy]
- omega
+ clear * - hz; omega
 theorem tag_le{B:ℕ}(hl:lo≤b)(hu:b≤hi)(hi₀:i₀≤ i)
   (hB:b*i<B)(hg:g≤δ):
   B-b*i-1+b*g+1≤tagCap B lo hi i₀ δ:=by
@@ -6561,13 +6426,13 @@ theorem tag_le{B:ℕ}(hl:lo≤b)(hu:b≤hi)(hi₀:i₀≤ i)
  · have hh:=Nat.mul_le_mul_right (δ-i₀) hu
    rw[Nat.mul_sub] at hh
    rw[Nat.sub_eq_zero_of_le h,mul_zero]
-   omega
+   clear * - h₁ h₂ hB' hh; omega
  · have hh:=Nat.mul_le_mul_right (i₀-δ) hl
    have hx:=Nat.mul_le_mul_left b (by omega:δ≤ i₀)
    rw[Nat.mul_sub b] at hh
    rw[Nat.sub_eq_zero_of_le (by omega:δ≤ i₀),mul_zero,add_zero]
    apply Nat.le_sub_of_add_le
-   omega
+   clear * - h₁ h₂ hB' hh hx; omega
 private lemma subtract_le{a b c d:ℕ}(h:a≤b)(k:c≤d):a-d≤b-c:=by omega
 theorem sizes_le(hl:lo≤q.b)(hu:q.b≤hi)
   (ha:0<q.A)(ha':q.A+q.a*(q.capW+q.capW/2)≤p)(hb:q.b*i<q.B)
@@ -6594,7 +6459,7 @@ theorem sizes_le(hl:lo≤q.b)(hu:q.b≤hi)
    ((Nat.sub_le _ _).trans ((Nat.sub_le _ _).trans hk'')))
  have hc:=Nat.mul_le_mul_left q.a hg'
  have ht:=tag_le hl hu hi₀ hb hg
- have hr:q.left i+q.a*g<p:=by unfold Tray.left;omega
+ have hr:q.left i+q.a*g<p:=by unfold Tray.left;clear * - ha ha' hc; omega
  change q.left i+q.a*g<p∧q.depth i-j+4*g≤jetCap q i₀ j₀ δ ∧
   q.left i+q.a*g+p*(q.right i+q.b*g)≤_
  refine⟨hr,?_,?_⟩
@@ -6602,7 +6467,7 @@ theorem sizes_le(hl:lo≤q.b)(hu:q.b≤hi)
  refine le_trans ?_ (Nat.mul_le_mul_left p ht)
  rw[Nat.mul_succ]
  unfold Tray.right
- omega
+ clear * - hr; omega
 end
 section
 variable{i j m n τ c c₀ τ₀ p lo hi δ cut M R₀ h:ℕ}{q:Tray}{μ:ℚ}
@@ -6634,7 +6499,7 @@ theorem of_cells(hl:lo≤q.b)(hu:q.b≤hi)
     have hw:q.room i≤q.room i₀:=
      Nat.sub_le_sub_left (Nat.mul_le_mul_left q.y hi₀) q.capW
     have hx:limit q i≤limit q i₀:=min_le_min hd (Nat.div_le_div_right hw)
-    omega
+    clear * - hj hk hj₀ hδ hx; omega
  obtain⟨hA,hD,hE⟩:=sizes_le hl hu ha ha' hb hi₀ hj₀ hk hs
  refine⟨hA,?_⟩
  obtain⟨u',s',hu',hl',ha'',hc',hpay⟩:=
@@ -6730,8 +6595,8 @@ theorem count_of_receipt(l:PlaneLaw P F d)(graph:InGraph P F H)(light:TwoLight P
   (hx:planeX F=5)(hy:planeY F=1)(ha:0<planeA F)
   (ha':planeA F≤11000)(hb:0<planeB F)(on₀:On g s P Γ)
   (hprice:PointPrice (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
-  (ch:Chord r g Γ B₀ V f a s)(agree:∀z∈Γ,178295≤(marks r (g z)).card)
-  (he:(a+953≤B₀.natDegree∧1075≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s Γ h τ c)
+  (ch:Chord r g Γ B₀ V f a s)(agree:∀z∈Γ,178286≤(marks r (g z)).card)
+  (he:(a+924≤B₀.natDegree∧1108≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s Γ h τ c)
   (fit:Mixed.Fits S d₀ w₀ J h)(ht:2*h≤c)
   (b:ℕ→ℕ→ℕ→ℕ)(hprice':μ≤rate p7000 top)
   (rc:Receipt (tray F A B d₀ w₀) τ (2*h) c S J h cut I₀ R₀ M τ₀ c₀ lo hi top fee b):
@@ -6765,15 +6630,16 @@ theorem divUp_mul(x y:ℕ)(hy:0<y):x≤divUp x y*y:=by
  omega
 theorem stamp_ok(hm:0< m)(ht:a.stampTest D T m l=true):
   ∃q K:ℕ,Stamp D T m a.M p7000 a.top l q K:=by
- let q:=divUp ((10002+nai4 a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
+ let q:=divUp ((10002+nam6 a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
  let y:=10000-q
  let K:=max 8900 (divUp (10000*(4000*10000+4001*y)) (y^2))
  simp only[stampTest,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at ht
  obtain⟨⟨⟨hd,hl⟩,hq⟩,ht⟩:=ht
+ rw[or_comm] at ht
  refine⟨q,K,hm,hd,hl,hq,le_max_left _ _,?_,?_,?_⟩
  · have hy:0<y:=Nat.sub_pos_of_lt hq
    exact le_trans (divUp_mul _ (y^2) (by positivity)) (Nat.mul_le_mul_right _ (le_max_right _ _))
- · have hx:=divUp_mul ((10002+nai4 a.top)*1000*D*(1024^2-l^2)*10000)
+ · have hx:=divUp_mul ((10002+nam6 a.top)*1000*D*(1024^2-l^2)*10000)
     (129*2130706433*m*1024^2) (by positivity)
    change _≤q*129*2130706433*m*1024^2
    simpa only[q,mul_assoc] using hx
@@ -6927,7 +6793,7 @@ theorem take_part{n j r w u:ℕ}(f:ℕ→ℕ)(hn:n≤u)
    · calc
       _≤ ∑_∈Ico j b,w:=sum_le_sum fun _ hy=>h _ (mem_Ico.mp hy).1
       _=w*(b-j):=by rw[sum_const,Nat.card_Ico,smul_eq_mul,mul_comm]
-      _≤_:=Nat.mul_le_mul_left w (by unfold b;omega)
+      _≤_:=Nat.mul_le_mul_left w (by unfold b;clear * - hn hj hb hc; omega)
    · by_cases ht:j+r≤n
      · simp[b,min_eq_left ht]
      simp[b,min_eq_right (le_of_not_ge ht)]
@@ -6965,7 +6831,7 @@ theorem line_ok(h:a.Matches q)(ha:0<a.step)(w:List ℕ)(i:ℕ)
   (hr:a.row i 0 w<reject):
   ∑x∈Ico i (min a.stop (i+a.di)),a.line q x≤a.row i 0 w:=by
  let n:=min a.di (a.stop-i)
- have hn: #(Ico i (min a.stop (i+a.di)))=n:=by rw[Nat.card_Ico];unfold n;omega
+ have hn: #(Ico i (min a.stop (i+a.di)))=n:=by rw[Nat.card_Ico];unfold n;clear * -; omega
  by_cases h₀:n=0
  · rw[card_eq_zero.mp (hn.trans h₀),sum_empty];exact Nat.zero_le _
  apply le_of_mul_le_mul_right _ (Nat.pos_of_ne_zero h₀)

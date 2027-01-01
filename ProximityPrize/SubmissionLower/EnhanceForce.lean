@@ -1,9 +1,8 @@
-import ProximityPrize.SubmissionLower.Sky057
+import ProximityPrize.SubmissionLower.Sky105
+set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 noncomputable section
 namespace Iris71.Geo.DivisorBox
 set_option backward.isDefEq.respectTransparency false
@@ -74,9 +73,6 @@ end Iris71.Geo.DivisorBox
 end
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 noncomputable section
 namespace Iris71.Geo.DivisorBox
 set_option backward.isDefEq.respectTransparency false

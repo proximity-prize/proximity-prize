@@ -1,13 +1,12 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart033
 import Mathlib.RingTheory.Finiteness.Basic
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 100000
 namespace HirzebruchJung7000
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open IsLocalRing LocalSurface2D7000
 def dot2(m w:ℤ×ℤ):ℤ:=m.1*w.1+m.2*w.2
 structure HJFan(n q:ℕ) where
@@ -43,7 +42,7 @@ def buildTail(x₀ y₀ x₁ y₁:ℕ)(hy₁:0<y₁)(hy:y₁<y₀):
    have hmod:(y₀+y₁-1)%y₁<y₁:=Nat.mod_lt _ hy₁
    have hcomm:y₁*b=b*y₁:=mul_comm y₁ b
    dsimp only[y₂,b] at *
-   omega
+   clear * - hy hdiv hmod hcomm; omega
   let recRes:=buildTail x₁ y₁ x₂ y₂ hy₂_pos hy₂_lt
   ((x₁,y₁) :: recRes.1,b :: recRes.2)
 termination_by y₁
@@ -78,25 +77,25 @@ private lemma buildTail_spec(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
   intro x₀ y₀ x₁ hy₁ hy hx hdet hcong0 hcong1
   let b:ℕ:=(y₀+y₁-1)/y₁
   have hb_ge2:2≤b:=by
-   have:2*y₁≤y₀+y₁-1:=by omega
+   have:2*y₁≤y₀+y₁-1:=by clear * - hy; omega
    exact(Nat.le_div_iff_mul_le hy₁).mpr this
   have hby1_ge:y₀≤b*y₁:=by
    have hdiv:y₀+y₁-1=y₁*b+(y₀+y₁-1)%y₁:=(Nat.div_add_mod _ _).symm
    have hmod:(y₀+y₁-1)%y₁<y₁:=Nat.mod_lt _ hy₁
    have:y₁*b=b*y₁:=mul_comm y₁ b
-   omega
+   clear * - hdiv hmod this; omega
   have hby1_lt:b*y₁-y₀<y₁:=by
    have hdiv:y₀+y₁-1=y₁*b+(y₀+y₁-1)%y₁:=(Nat.div_add_mod _ _).symm
    have:y₁*b=b*y₁:=mul_comm y₁ b
-   omega
+   clear * - hy₁ hy hby1_ge hdiv this; omega
   let x₂:ℕ:=b*x₁-x₀
   let y₂:ℕ:=b*y₁-y₀
   have hbx1_ge:x₀+x₁<b*x₁:=by
    have h2x:2*x₁≤b*x₁:=Nat.mul_le_mul_right x₁ hb_ge2
-   omega
-  have hx1_lt:x₁<x₂:=by dsimp only[x₂];omega
-  have hx_rec:x₀+x₂=b*x₁:=by dsimp only[x₂];omega
-  have hy_rec:y₀+y₂=b*y₁:=by dsimp only[y₂];omega
+   clear * - hx h2x; omega
+  have hx1_lt:x₁<x₂:=by dsimp only[x₂];clear * - hx hbx1_ge; omega
+  have hx_rec:x₀+x₂=b*x₁:=by dsimp only[x₂];clear * - hx1_lt; omega
+  have hy_rec:y₀+y₂=b*y₁:=by dsimp only[y₂];clear * - hby1_ge hx_rec; omega
   have hdet2:(x₁:ℤ)*y₂-(y₁:ℤ)*x₂= -(n:ℤ):=by
    have hx_z:(x₂:ℤ)=(b:ℤ)*x₁-x₀:=by omega
    have hy_z:(y₂:ℤ)=(b:ℤ)*y₁-y₀:=by omega
@@ -114,19 +113,19 @@ private lemma buildTail_spec(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
   · have hx2_eq:x₂=n:=by
      rw[h0,Nat.cast_zero,mul_zero,zero_sub] at hdet2
      rw[h0,Nat.cast_zero,zero_sub] at hcong2
-     have hmul:(y₁:ℤ)*x₂=n:=by linarith
+     have hmul:(y₁:ℤ)*x₂=n:=by linarith only [hdet2]
      have hdvd_qx:(n:ℤ)∣(q:ℤ)*x₂:=by
       obtain⟨t,ht⟩:=hcong2
-      exact⟨-t,by linarith⟩
+      exact⟨-t,by linarith only [ht]⟩
      have hcop_z:IsCoprime (n:ℤ) (q:ℤ):=Nat.isCoprime_iff_coprime.mpr hcop
      have hdvd_x:(n:ℤ)∣(x₂:ℤ):=hcop_z.dvd_of_dvd_mul_left hdvd_qx
-     have hx2_pos:0<x₂:=by omega
+     have hx2_pos:0<x₂:=by clear * - hbx1_ge hx_rec; omega
      have hn_le:(n:ℤ)≤(x₂:ℤ):=Int.le_of_dvd (by omega) hdvd_x
      have hx2_le:(x₂:ℤ)≤(n:ℤ):=by
       have:(1:ℤ)*x₂≤(y₁:ℤ)*x₂:=
        mul_le_mul_of_nonneg_right (by omega) (by omega)
-      linarith
-     omega
+      linarith only [hdet2,this]
+     clear * - hdet hdet2 hn_le hx2_le; omega
     have hres:buildTail x₀ y₀ x₁ y₁ hy₁ hy=([(x₁,y₁),(x₂,0)],[b]):=by
      rw[buildTail]
      simp only[b,x₂,y₂,h0, ↓reduceDIte]
@@ -136,7 +135,7 @@ private lemma buildTail_spec(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
       have hk0:k=0:=by simp at hk;omega
       subst hk0;exact hb_ge2
     · intro j hj
-      have hj':j=0∨j=1:=by simp at hj;omega
+      have hj':j=0∨j=1:=by simp at hj;clear * - hj; omega
       rcases hj' with rfl | rfl
       · exact hx
       · exact hx1_lt
@@ -151,7 +150,7 @@ private lemma buildTail_spec(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
       · exact hdet
       · simpa[h0] using hdet2
     · intro k hk
-      have hk':k=0∨k=1∨k=2:=by simp at hk;omega
+      have hk':k=0∨k=1∨k=2:=by simp at hk;clear * - hk; omega
       rcases hk' with rfl | rfl | rfl
       · exact hcong0
       · exact hcong1
@@ -173,7 +172,7 @@ private lemma buildTail_spec(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
     rcases hih with ⟨hbs_pos,hlen,hr0,hr1,hlast,hb_ge,hx_st,hy_st,hdet_i,hcong_i,hrec_i⟩
     set tail:=buildTail x₁ y₁ x₂ y₂ hy₂_pos hby1_lt
     have hlen':tail.1.length=tail.2.length+1:=by
-     simp only[List.length_cons] at hlen;omega
+     simp only[List.length_cons] at hlen;clear * - hby1_lt hy₂_pos hlen; omega
     have htail1_ne:tail.1≠[]:=by
      intro hnil
      have:tail.1.length=0:=by simp[hnil]
@@ -205,7 +204,7 @@ private lemma buildTail_spec(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
     · intro k hk hkb
       cases k with
       | zero=>
-       have ht0:tail.1[0]'(by omega)=(x₂,y₂):=by
+       have ht0:tail.1[0]'(by clear * - hby1_lt hy₂_pos hbs_pos hlen hlen'; omega)=(x₂,y₂):=by
         have h1:((x₁,y₁) :: tail.1)[1]? = some (x₂,y₂):=hr1
         simp only[List.getElem?_cons_succ] at h1
         have hlt:0<tail.1.length:=by omega
@@ -214,7 +213,7 @@ private lemma buildTail_spec(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
        simp only[List.getElem_cons_zero,List.getElem_cons_succ,ht0]
        exact⟨hx_rec,hy_rec⟩
       | succ k=>
-       exact hrec_i k (by simp only[List.length_cons] at hk ⊢;omega) (by simp only[List.length_cons] at hkb ⊢;omega)
+       exact hrec_i k (by simp only[List.length_cons] at hk ⊢;omega) (by simp only[List.length_cons] at hkb ⊢;clear * - hby1_lt hy₂_pos hlen hlen' hkb; omega)
 def ofCoprime(n q:ℕ)(hn:2≤n)(hq1:1≤q)(hqn:q<n)(hcop:Nat.Coprime n q):
   HJFan n q:=by
  have hspec:=buildTail_spec n q hn hq1 hqn hcop q 0 n 1 (by omega) hqn (by omega)
@@ -244,7 +243,7 @@ def ofCoprime(n q:ℕ)(hn:2≤n)(hq1:1≤q)(hqn:q<n)(hcop:Nat.Coprime n q):
      have h1:rays.getLast? = some (rays[rays.length-1]'hlt):=
       (List.getLast?_eq_getElem? (l:=rays)).trans (List.getElem?_eq_getElem hlt)
      rw[hlast] at h1
-     have hidx:bs.length+1=rays.length-1:=by omega
+     have hidx:bs.length+1=rays.length-1:=by clear * - hq1 hqn hbs_pos hlen hlen' hlt; omega
      simpa[hidx] using (Option.some.inj h1).symm
     hx_strict:=fun j=>hx_st j.1 (by omega)
     hy_strict:=fun j=>hy_st j.1 (by omega)
@@ -442,8 +441,8 @@ lemma abs_pair_dualX_le(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
  have hprod2_nn:0≤((F.ray j.succ).1:ℤ)*(F.ray k).2:=by positivity
  rw[abs_le]
  constructor
- · nlinarith
- · nlinarith
+ · nlinarith only [hn,hmul,hprod1,hprod2_nn]
+ · nlinarith only [hn,hmul,hprod2,hprod1_nn]
 lemma abs_pair_dualY_le(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
   |F.pair (F.dualY j) k| ≤ (n:ℤ):=by
  have hn0:(0:ℤ)<n:=by omega
@@ -464,8 +463,8 @@ lemma abs_pair_dualY_le(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
  have hprod2_nn:0≤((F.ray j.castSucc).1:ℤ)*(F.ray k).2:=by positivity
  rw[abs_le]
  constructor
- · nlinarith
- · nlinarith
+ · nlinarith only [hn,hmul,hprod2,hprod1_nn]
+ · nlinarith only [hn,hmul,hprod1,hprod2_nn]
 def weight(k:Fin (F.r+2)):ℤ:=
  (n:ℤ)*(k.1:ℤ)*((F.r+1-k.1:ℕ):ℤ)
 lemma weight_zero:F.weight ⟨0,by omega⟩=0:=by simp[weight]
@@ -485,7 +484,7 @@ lemma weight_strict_concave(k:Fin F.r):
   unfold weight
   have ha:((F.r+1-k.1:ℕ):ℤ)=(F.r:ℤ)+1-k.1:=by omega
   have hb':((F.r+1-(k.1+1):ℕ):ℤ)=(F.r:ℤ)-k.1:=by omega
-  have hc:((F.r+1-(k.1+2):ℕ):ℤ)=(F.r:ℤ)-1-k.1:=by omega
+  have hc:((F.r+1-(k.1+2):ℕ):ℤ)=(F.r:ℤ)-1-k.1:=by clear * - hb'; omega
   simp only[Nat.cast_add,Nat.cast_one,Nat.cast_ofNat]
   rw[ha,hb',hc]
   ring
@@ -551,7 +550,7 @@ lemma pair_vertex_ge_add_two_n(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2))
   have hcv:=F.weight_strict_concave ⟨t,ht⟩
   dsimp only at h0 h1 h2 hpr hcv
   rw[h0,h1,h2,mul_sub]
-  linarith
+  linarith only [ht,hpr,hcv]
  have hright:∀d:ℕ,j.1+1+d<F.r+2 →
    0≤g (j.1+1+d) ∧
    (1≤d→2*(n:ℤ)≤g (j.1+1+d)∧g (j.1+d)≤g (j.1+1+d)):=by
@@ -566,8 +565,8 @@ lemma pair_vertex_ge_add_two_n(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2))
    | zero=>
     have hst:=hstep j.1 (by omega)
     rw[hg_j,hg_j1,mul_zero,zero_add,zero_add] at hst
-    have hge:2*(n:ℤ)≤g (j.1+2):=by linarith
-    refine⟨by linarith,fun _=>⟨hge,by rw[hg_j1];linarith⟩⟩
+    have hge:2*(n:ℤ)≤g (j.1+2):=by linarith only [hst]
+    refine⟨by linarith only [hn,hst],fun _=>⟨hge,by rw[hg_j1];linarith only [hn,hst]⟩⟩
    | succ d=>
     have ih_prev:=ih (by omega)
     have⟨h2n_prev,hmono_prev⟩:=ih_prev.2 (by omega)
@@ -585,7 +584,7 @@ lemma pair_vertex_ge_add_two_n(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2))
      mul_le_mul_of_nonneg_right hb ih_prev.1
     have hst':g (j.1+d+1)+g (j.1+d+3) ≥
       (F.b ⟨j.1+d+1,by omega⟩:ℤ)*g (j.1+d+2)+2*(n:ℤ):=hst
-    refine⟨by linarith,fun _=>⟨by linarith,by linarith⟩⟩
+    refine⟨by linarith only [hd,hn,h2n_prev,hmono_prev,hst,hmul],fun _=>⟨by linarith only [hd,hn,h2n_prev,hmono_prev,hst,hmul],by linarith only [hd,hn,hmono_prev,hst,hmul]⟩⟩
  have hleft:∀d:ℕ,d≤j.1 →
    0≤g (j.1-d) ∧
    (1≤d→2*(n:ℤ)≤g (j.1-d)∧g (j.1-d+1)≤g (j.1-d)):=by
@@ -602,32 +601,32 @@ lemma pair_vertex_ge_add_two_n(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2))
     have heq1:j.1-1+1=j.1:=by omega
     have heq2:j.1-1+2=j.1+1:=by omega
     rw[heq1,heq2,hg_j,hg_j1] at hst
-    refine⟨by linarith,fun _=>⟨by linarith,by rw[heq1,hg_j];linarith⟩⟩
+    refine⟨by linarith only [hd,hn,hst],fun _=>⟨by linarith only [hd,hst],by rw[heq1,hg_j];linarith only [hd,hn,hst]⟩⟩
    | succ d=>
     have ih_prev:=ih (by omega)
     have⟨h2n_prev,hmono_prev⟩:=ih_prev.2 (by omega)
     have hst:=hstep (j.1-(d+2)) (by omega)
     have hb:(2:ℤ)≤F.b ⟨j.1-(d+2),by omega⟩:=by
      exact_mod_cast F.hb_ge ⟨j.1-(d+2),by omega⟩
-    have heq1:j.1-(d+2)+1=j.1-(d+1):=by omega
+    have heq1:j.1-(d+2)+1=j.1-(d+1):=by clear * - hd; omega
     have heq2:j.1-(d+2)+2=j.1-(d+1)+1:=by omega
     rw[heq1,heq2] at hst
     have hmul:2*g (j.1-(d+1))≤(F.b ⟨j.1-(d+2),by omega⟩:ℤ)*g (j.1-(d+1)):=
      mul_le_mul_of_nonneg_right hb ih_prev.1
-    refine⟨by linarith,fun _=>⟨by linarith,by rw[heq1];linarith⟩⟩
+    refine⟨by linarith only [hd,heq1,hn,h2n_prev,hmono_prev,hst,hmul],fun _=>⟨by linarith only [hd,heq1,hn,h2n_prev,hmono_prev,hst,hmul],by rw[heq1];linarith only [hd,heq1,hn,hmono_prev,hst,hmul]⟩⟩
  have hcases:k.1<j.1∨j.1+1<k.1:=by
   have h1:k.1≠j.1:=fun h=>hk1 (Fin.ext h)
   have h2:k.1≠j.1+1:=fun h=>hk2 (Fin.ext h)
   omega
  rcases hcases with hlt | hgt
  · have h:=(hleft (j.1-k.1) (by omega)).2 (by omega)
-   have heq:j.1-(j.1-k.1)=k.1:=by omega
+   have heq:j.1-(j.1-k.1)=k.1:=by clear * - hlt; omega
    rw[heq,hg_val k] at h
-   linarith
+   linarith only [h]
  · have h:=(hright (k.1-(j.1+1)) (by omega)).2 (by omega)
    have heq:j.1+1+(k.1-(j.1+1))=k.1:=by omega
    rw[heq,hg_val k] at h
-   linarith
+   linarith only [h]
 lemma pair_vertex_ge(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
   F.weight k≤F.pair (F.vertex j) k:=by
  by_cases h1:k=j.castSucc
@@ -635,7 +634,7 @@ lemma pair_vertex_ge(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
  · by_cases h2:k=j.succ
    · subst h2;exact le_of_eq (F.pair_vertex_right hn j).symm
    · have:=F.pair_vertex_ge_add_two_n hn j k h1 h2
-     linarith
+     linarith only [hn,this]
 lemma pair_vertex_add_dualX_ge(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
   F.weight k≤F.pair ((F.vertex j).1+(F.dualX j).1,(F.vertex j).2+(F.dualX j).2) k:=by
  rw[F.pair_add hn (F.vertex_mem j) (F.dualX_mem j)]
@@ -645,7 +644,7 @@ lemma pair_vertex_add_dualX_ge(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
    · subst h2;rw[F.pair_vertex_right hn,F.pair_dualX_right hn];omega
    · have hv:=F.pair_vertex_ge_add_two_n hn j k h1 h2
      have hx:=(abs_le.mp (F.abs_pair_dualX_le hn j k)).1
-     linarith
+     linarith only [hn,hv,hx]
 lemma pair_vertex_add_dualY_ge(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
   F.weight k≤F.pair ((F.vertex j).1+(F.dualY j).1,(F.vertex j).2+(F.dualY j).2) k:=by
  rw[F.pair_add hn (F.vertex_mem j) (F.dualY_mem j)]
@@ -655,7 +654,7 @@ lemma pair_vertex_add_dualY_ge(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
    · subst h2;rw[F.pair_vertex_right hn,F.pair_dualY_right hn];omega
    · have hv:=F.pair_vertex_ge_add_two_n hn j k h1 h2
      have hy:=(abs_le.mp (F.abs_pair_dualY_le hn j k)).1
-     linarith
+     linarith only [hn,hv,hy]
 lemma vertex_snd_zero:(F.vertex ⟨0,by omega⟩).2=0:=by
  dsimp only[vertex,dualX,dualY]
  have h0:(⟨0,by omega⟩:Fin (F.r+1)).castSucc=⟨0,by omega⟩:=rfl
@@ -697,7 +696,7 @@ theorem exists_vertex_convex_dominance(hn:0<n){m:ℤ×ℤ}(hm:InDualLattice n q 
       by_cases hnext:(F.vertex ⟨F.r-s,by omega⟩).1≤ m.1
       · refine⟨⟨F.r-(s+1),by omega⟩, ?_, ?_⟩
         · have hidx:(⟨F.r-(s+1),by omega⟩:Fin F.r).succ=⟨F.r-s,by omega⟩:=
-           Fin.ext (by simp only[Fin.val_succ];omega)
+           Fin.ext (by simp only[Fin.val_succ];clear * - hs; omega)
           rw[hidx];exact hnext
         · exact hlt
       · push Not at hnext
@@ -748,7 +747,7 @@ theorem exists_vertex_convex_dominance(hn:0<n){m:ℤ×ℤ}(hm:InDualLattice n q 
        ((l₁+l₂:ℕ):ℤ)*dot2 m (F.rayZ ⟨j.1+1,by omega⟩):=
       mul_le_mul_of_nonneg_left hdot_m (by positivity)
      rw[Nat.cast_add] at h1 ⊢
-     linarith
+     linarith only [h1]
     have hy_pos:(0:ℤ)<((F.ray ⟨j.1+1,by omega⟩).2:ℤ):=by
      have:=F.ray_y_pos_of_lt (k:=⟨j.1+1,by omega⟩) (by dsimp only;omega)
      omega
@@ -901,7 +900,7 @@ theorem weightedOrd_mul{C:Type*} [Field C]{w:ℕ×ℕ}(_hw1:1≤w.1)(hw2:1≤w.2
   have h2:dg≤a₂*w.1+b₂*w.2:=weightedOrd_le_of_coeff_ne_zero w (right_ne_zero_of_mul ha_ne)
   have hsum:a*w.1+b*w.2=(a₁*w.1+b₁*w.2)+(a₂*w.1+b₂*w.2):=by
    rw[←ha_mem, ←hb_mem];ring
-  omega
+  clear * - hab h1 h2 hsum; omega
  have hle:weightedOrd w (f*g)≤df+dg:=by
   have hex_f:∃a₁:ℕ, ∃b₁:ℕ,a₁*w.1+b₁*w.2=df ∧
     PowerSeries.coeff a₁ (PowerSeries.coeff b₁ f)≠0:=by
@@ -939,12 +938,12 @@ theorem weightedOrd_mul{C:Type*} [Field C]{w:ℕ×ℕ}(_hw1:1≤w.1)(hw2:1≤w.2
        have h2:dg≤ i₂*w.1+b₂*w.2:=weightedOrd_le_of_coeff_ne_zero w hgi
        have hsum:(i₁*w.1+b₁*w.2)+(i₂*w.1+b₂*w.2)=df+dg:=by
         have hmul:(i₁+i₂)*w.1=(a₁+a₂)*w.1:=congr_arg (· * w.1) hi_mem
-        linarith
-       have heq1:i₁*w.1+b₁*w.2=df:=by omega
-       have heq2:i₂*w.1+b₂*w.2=dg:=by omega
+        linarith only [h1,h2,hab₁,hab₂,hmul]
+       have heq1:i₁*w.1+b₁*w.2=df:=by clear * - hex_f hex_g hab₁ hab₂ h1 h2 hsum; omega
+       have heq2:i₂*w.1+b₂*w.2=dg:=by clear * - hex_f hex_g hab₁ hab₂ h1 h2 hsum; omega
        have hle1:=ha₁_min i₁ b₁ heq1 hfi
        have hle2:=ha₂_min i₂ b₂ heq2 hgi
-       exact hi_ne (Prod.ext (by omega) (by omega))
+       exact hi_ne (Prod.ext (by omega) (by clear * - hex_f hex_g hi_mem hle1 hle2; omega))
      · intro hnot;exact absurd (Finset.mem_antidiagonal.mpr (rfl:a₁+a₂=a₁+a₂)) hnot
    · rintro ⟨j₁,j₂⟩ hj_mem hj_ne
      rw[Finset.mem_antidiagonal] at hj_mem
@@ -960,20 +959,20 @@ theorem weightedOrd_mul{C:Type*} [Field C]{w:ℕ×ℕ}(_hw1:1≤w.1)(hw2:1≤w.2
      have hsum:(i₁*w.1+j₁*w.2)+(i₂*w.1+j₂*w.2)=df+dg:=by
       have h1':(i₁+i₂)*w.1=(a₁+a₂)*w.1:=congr_arg (· * w.1) hi_mem
       have h2':(j₁+j₂)*w.2=(b₁+b₂)*w.2:=congr_arg (· * w.2) hj_mem
-      linarith
-     have heq1:i₁*w.1+j₁*w.2=df:=by omega
-     have heq2:i₂*w.1+j₂*w.2=dg:=by omega
+      linarith only [h1,h2,hab₁,hab₂,h1',h2']
+     have heq1:i₁*w.1+j₁*w.2=df:=by clear * - hex_f hex_g hab₁ hab₂ h1 h2 hsum; omega
+     have heq2:i₂*w.1+j₂*w.2=dg:=by clear * - hex_f hex_g hab₁ hab₂ h1 h2 hsum; omega
      have hle1:=ha₁_min i₁ j₁ heq1 hfi
      have hle2:=ha₂_min i₂ j₂ heq2 hgi
-     have hi1_eq:i₁=a₁:=by omega
+     have hi1_eq:i₁=a₁:=by clear * - hex_f hex_g hi_mem hle1 hle2; omega
      have hj1_eq:j₁=b₁:=by
-      have:j₁*w.2=b₁*w.2:=by rw[hi1_eq] at heq1;omega
+      have:j₁*w.2=b₁*w.2:=by rw[hi1_eq] at heq1;clear * - hex_f hex_g hab₁ heq1; omega
       exact Nat.eq_of_mul_eq_mul_right (by omega) this
-     exact hj_ne (Prod.ext hj1_eq (by omega))
+     exact hj_ne (Prod.ext hj1_eq (by clear * - hex_f hex_g hj_mem hj1_eq; omega))
    · intro hnot;exact absurd (Finset.mem_antidiagonal.mpr (rfl:b₁+b₂=b₁+b₂)) hnot
   have hle':=weightedOrd_le_of_coeff_ne_zero w hcoeff_ne
-  have hsum:(a₁+a₂)*w.1+(b₁+b₂)*w.2=df+dg:=by linarith
-  omega
+  have hsum:(a₁+a₂)*w.1+(b₁+b₂)*w.2=df+dg:=by linarith only [hab₁,hab₂]
+  clear * - hge hex_f hex_g hab₁ hab₂ hle' hsum; omega
  exact le_antisymm hle hge
 noncomputable def zmono2(C:Type*)[Field C](m:ℤ×ℤ):
   FractionRing (PowerSeries (PowerSeries C)):=
@@ -1899,7 +1898,7 @@ theorem pow_maximalIdeal_le_hjIdeal(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(hn:0
       by_contra hne
       have hge:=hf_deg a b hne
       have:2*n^2*F.r=2*M:=by simp[M];ring
-      omega
+      clear * - ha hb hge this; omega
  rw[hf_eq]
  exact Ideal.add_mem _ (Ideal.mul_mem_right _ _ huM_mem) (Ideal.mul_mem_right _ _ hvM_mem)
 theorem isSmoothLocal2D_atPrime_of_quotient_poly
@@ -2237,7 +2236,7 @@ lemma hasPosWeightedVal_mul_of_mem(C:Type*)[Field C](w:ℕ×ℕ)
      · rcases h2 with rfl | h2
        · exact absurd rfl hf₂
        · omega
-lemma nf43(C:Type*)[Field C](m:ℤ×ℤ):
+lemma ne7d(C:Type*)[Field C](m:ℤ×ℤ):
   ∃a₁ b₁ a₂ b₂:ℕ,
    (a₁:ℤ)-(a₂:ℤ)=m.1∧(b₁:ℤ)-(b₂:ℤ)=m.2 ∧
    zmono2 C m =
@@ -2251,7 +2250,7 @@ lemma zmono2_mem_weightedValSubalgebra(C:Type*)[Field C](w:ℕ×ℕ)
   (hw1:0<w.1)(hw2:0<w.2)(m:ℤ×ℤ)
   (hge:0≤ m.1*(w.1:ℤ)+m.2*(w.2:ℤ)):
   zmono2 C m∈weightedValSubalgebra C w hw1 hw2:=by
- obtain⟨a₁,b₁,a₂,b₂,ha,hb,heq⟩:=nf43 C m
+ obtain⟨a₁,b₁,a₂,b₂,ha,hb,heq⟩:=ne7d C m
  change ∃f g:PowerSeries (PowerSeries C),g≠0 ∧
   zmono2 C m=algebraMap (PowerSeries (PowerSeries C)) _ f/algebraMap (PowerSeries (PowerSeries C)) _ g ∧
   (f=0∨weightedOrd w g≤weightedOrd w f)
@@ -2259,17 +2258,17 @@ lemma zmono2_mem_weightedValSubalgebra(C:Type*)[Field C](w:ℕ×ℕ)
  rw[weightedOrd_mono2,weightedOrd_mono2]
  have h:((a₂*w.1+b₂*w.2:ℕ):ℤ)≤((a₁*w.1+b₁*w.2:ℕ):ℤ):=by
   push_cast
-  nlinarith
+  nlinarith only [hge,ha,hb]
  exact_mod_cast h
 lemma zmono2_hasPosWeightedVal(C:Type*)[Field C](w:ℕ×ℕ)(m:ℤ×ℤ)
   (hpos:0< m.1*(w.1:ℤ)+m.2*(w.2:ℤ)):
   HasPosWeightedVal C w (zmono2 C m):=by
- obtain⟨a₁,b₁,a₂,b₂,ha,hb,heq⟩:=nf43 C m
+ obtain⟨a₁,b₁,a₂,b₂,ha,hb,heq⟩:=ne7d C m
  refine⟨mono2 C a₁ b₁,mono2 C a₂ b₂,mono2_ne_zero C a₂ b₂,heq,Or.inr ?_⟩
  rw[weightedOrd_mono2,weightedOrd_mono2]
  have h:((a₂*w.1+b₂*w.2:ℕ):ℤ)<((a₁*w.1+b₁*w.2:ℕ):ℤ):=by
   push_cast
-  nlinarith
+  nlinarith only [hpos,ha,hb]
  exact_mod_cast h
 lemma HJFan.ray_fst_pos_of_pos{n q:ℕ}(F:HJFan n q)(k:Fin (F.r+2))(hk:0<k.1):
   0<(F.ray k).1:=by
@@ -2298,7 +2297,7 @@ lemma HJFan.ray_snd_pos_of_lt{n q:ℕ}(F:HJFan n q)(k:Fin (F.r+2))(hk:k.1<F.r+1)
   have h1:(⟨F.r-d,by omega⟩:Fin (F.r+1)).castSucc=⟨F.r+1-(d+1),by omega⟩:=by
    ext;simp
   have h2:(⟨F.r-d,by omega⟩:Fin (F.r+1)).succ=⟨F.r+1-d,by omega⟩:=by
-   ext;simp;omega
+   ext;simp;clear * - hd; omega
   rw[h1,h2] at hst
   omega
 theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
@@ -2345,7 +2344,7 @@ theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
     have hnn:(0:ℤ)≤(a:ℤ)*((F.ray j.castSucc).1:ℤ) +
       (b:ℤ)*((F.ray j.castSucc).2:ℤ):=by positivity
     have hn0:(0:ℤ)<(n:ℤ):=by omega
-    nlinarith
+    nlinarith only [hn,hmul,hnn]
    have hp2_pos:0<F.pair ((a:ℤ),(b:ℤ)) j.succ:=by
     have hmul:=F.mul_pair hm_lat j.succ
     dsimp only[dot2,HJFan.rayZ] at hmul
@@ -2353,9 +2352,9 @@ theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
      have hw1z:(1:ℤ)≤(w.1:ℤ):=by omega
      have hw2z:(1:ℤ)≤(w.2:ℤ):=by omega
      have habz:(1:ℤ)≤(a:ℤ)+(b:ℤ):=by omega
-     nlinarith
+     nlinarith only [hab_pos,hw1,hw2]
     have hn0:(0:ℤ)<(n:ℤ):=by omega
-    nlinarith
+    nlinarith only [hmul,hpos]
    let k₁:ℕ:=(F.pair ((a:ℤ),(b:ℤ)) j.castSucc).toNat
    let k₂:ℕ:=(F.pair ((a:ℤ),(b:ℤ)) j.succ-1).toNat
    refine⟨xj^k₁*yj^k₂, ?_⟩
@@ -2369,7 +2368,7 @@ theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
      F.pair ((a:ℤ),(b:ℤ)) j.succ*(F.dualY j).2),
     zmono2_smul,zmono2_smul]
    have hk1:F.pair ((a:ℤ),(b:ℤ)) j.castSucc=(k₁:ℤ):=by omega
-   have hk2:F.pair ((a:ℤ),(b:ℤ)) j.succ=1+(k₂:ℤ):=by omega
+   have hk2:F.pair ((a:ℤ),(b:ℤ)) j.succ=1+(k₂:ℤ):=by clear * - hp2_pos; omega
    rw[hk1,hk2,zpow_natCast,zpow_add₀ (by
     have hu:algebraMap (PowerSeries (PowerSeries C))
       (FractionRing (PowerSeries (PowerSeries C)))
@@ -2459,7 +2458,7 @@ theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
     have hmp:=F.mul_pair (F.dualX_mem j) j.succ
     rw[F.pair_dualX_right hn j,mul_zero] at hmp
     change 0=(F.dualX j).1*(w.1:ℤ)+(F.dualX j).2*(w.2:ℤ) at hmp
-    linarith
+    linarith only [hmp]
   · apply zmono2_mem_weightedValSubalgebra C w hw1 hw2
     have hmp:=F.mul_pair (F.dualY_mem j) j.succ
     rw[F.pair_dualY_right hn j,mul_one] at hmp
@@ -2535,7 +2534,7 @@ theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
    · intro d hd hdne
      have hd_lt:d<D:=by have:=Finset.mem_range.mp hd;omega
      rw[PowerSeries.coeff_C_mul,PowerSeries.coeff_C_mul,coeff_mono2_eq]
-     have hne_b:D*w.1≠d*w.1:=by nlinarith
+     have hne_b:D*w.1≠d*w.1:=by nlinarith only [hw1,hd_lt]
      simp[hne_b]
    · intro hnot;exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self D)) hnot
   have hS_ne0:S≠0:=by
@@ -2615,16 +2614,16 @@ theorem hjChart_quotient_x_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
      have hw1z:(1:ℤ)≤(w.1:ℤ):=by omega
      have hw2z:(1:ℤ)≤(w.2:ℤ):=by omega
      have habz:(1:ℤ)≤(a:ℤ)+(b:ℤ):=by omega
-     nlinarith
+     nlinarith only [hab_pos,hw1,hw2]
     have hn0:(0:ℤ)<(n:ℤ):=by omega
-    nlinarith
+    nlinarith only [hmul,hpos]
    have hp2_nn:0≤F.pair ((a:ℤ),(b:ℤ)) j.succ:=by
     have hmul:=F.mul_pair hm_lat j.succ
     dsimp only[dot2,HJFan.rayZ] at hmul
     have hnn:(0:ℤ)≤(a:ℤ)*((F.ray j.succ).1:ℤ) +
       (b:ℤ)*((F.ray j.succ).2:ℤ):=by positivity
     have hn0:(0:ℤ)<(n:ℤ):=by omega
-    nlinarith
+    nlinarith only [hn,hmul,hnn]
    let k₁:ℕ:=(F.pair ((a:ℤ),(b:ℤ)) j.castSucc-1).toNat
    let k₂:ℕ:=(F.pair ((a:ℤ),(b:ℤ)) j.succ).toNat
    refine⟨xj^k₁*yj^k₂, ?_⟩
@@ -2637,8 +2636,8 @@ theorem hjChart_quotient_x_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
      (F.pair ((a:ℤ),(b:ℤ)) j.succ*(F.dualY j).1,
      F.pair ((a:ℤ),(b:ℤ)) j.succ*(F.dualY j).2),
     zmono2_smul,zmono2_smul]
-   have hk1:F.pair ((a:ℤ),(b:ℤ)) j.castSucc=1+(k₁:ℤ):=by omega
-   have hk2:F.pair ((a:ℤ),(b:ℤ)) j.succ=(k₂:ℤ):=by omega
+   have hk1:F.pair ((a:ℤ),(b:ℤ)) j.castSucc=1+(k₁:ℤ):=by clear * - hp1_pos; omega
+   have hk2:F.pair ((a:ℤ),(b:ℤ)) j.succ=(k₂:ℤ):=by clear * - hp2_nn; omega
    rw[hk1,hk2,zpow_natCast,zpow_add₀ (by
     have hu:algebraMap (PowerSeries (PowerSeries C))
       (FractionRing (PowerSeries (PowerSeries C)))
@@ -2733,7 +2732,7 @@ theorem hjChart_quotient_x_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
     have hmp:=F.mul_pair (F.dualY_mem j) j.castSucc
     rw[F.pair_dualY_left hn j,mul_zero] at hmp
     change 0=(F.dualY j).1*(w.1:ℤ)+(F.dualY j).2*(w.2:ℤ) at hmp
-    linarith
+    linarith only [hmp]
  have hxj_pos:HasPosWeightedVal C w xj.1:=by
   apply zmono2_hasPosWeightedVal C w
   have hmp:=F.mul_pair (F.dualX_mem j) j.castSucc
@@ -2804,7 +2803,7 @@ theorem hjChart_quotient_x_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
    · intro d hd hdne
      have hd_lt:d<D:=by have:=Finset.mem_range.mp hd;omega
      rw[PowerSeries.coeff_C_mul,PowerSeries.coeff_C_mul,coeff_mono2_eq]
-     have hne_a:D*w.2≠d*w.2:=by nlinarith
+     have hne_a:D*w.2≠d*w.2:=by nlinarith only [hw2,hd_lt]
      simp[hne_a]
    · intro hnot;exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self D)) hnot
   have hS_ne0:S≠0:=by
@@ -3295,11 +3294,11 @@ theorem blowupChart_isSmoothLocal2D_over_maximalIdeal(C:Type*)[Field C]{n q:ℕ}
    have hdeg0:=Polynomial.natDegree_eq_zero_of_isUnit hunit
    have hdeg_pos:1≤(1+Polynomial.X*ps).natDegree:=by
     have hXps:(Polynomial.X*ps).natDegree=ps.natDegree+1:=by
-     rw[Polynomial.natDegree_mul Polynomial.X_ne_zero hps_ne0,Polynomial.natDegree_X];omega
+     rw[Polynomial.natDegree_mul Polynomial.X_ne_zero hps_ne0,Polynomial.natDegree_X];clear * - hs_mem_R; omega
     have hlt:(1:Polynomial C).natDegree<(Polynomial.X*ps).natDegree:=by
-     rw[Polynomial.natDegree_one,hXps];omega
-    rw[add_comm,Polynomial.natDegree_add_eq_left_of_natDegree_lt hlt,hXps];omega
-   omega
+     rw[Polynomial.natDegree_one,hXps];clear * - hs_mem_R; omega
+    rw[add_comm,Polynomial.natDegree_add_eq_left_of_natDegree_lt hlt,hXps];clear * - hs_mem_R; omega
+   clear * - hs_mem_R hdeg0 hdeg_pos; omega
   have hM_max:M.IsMaximal:=hM_prime.isMaximal hM_ne_bot
   rw[←hM_comap]
   exact Ideal.comap_isMaximal_of_surjective π hπ_surj

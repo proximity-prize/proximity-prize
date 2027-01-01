@@ -1,12 +1,10 @@
-import ProximityPrize.SubmissionLower.PriceKernel7114
+import ProximityPrize.SubmissionLower.AxisBook0
 import ProximityPrize.SubmissionLower.Arc005
+set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 /- IrisResidual -/
 namespace Iris71
 structure Residual3(R:ℚ) where
@@ -172,9 +170,6 @@ structure Layers(m:ℚ) where
  total:m*scale≤ ∑i∈range n,R i
 def strip(N j:ℕ):ℚ:=(j:ℚ)/N
 lemma strip_nonneg(N j:ℕ):0≤ strip N j:=by unfold strip;positivity
-lemma strip_lt_one{N j:ℕ}(hj:j<N):strip N j<1:=by
- have h:0<(N:ℚ):=by exact_mod_cast Nat.zero_lt_of_lt hj
- simpa[strip,div_lt_iff₀ h] using (show(j:ℚ)<N by exact_mod_cast hj)
 lemma strips_lower{N:ℕ}(hN:0<N){R:ℚ}(hR:R≤1):
   (N:ℚ)*R≤ ∑j∈range N,(if strip N j<R then (1:ℚ) else 0):=by
  let S:=(range N).filter (fun j=>strip N j<R)
@@ -213,8 +208,6 @@ lemma strip_upper{n:ℕ}{R:ℕ→ℚ}{ρ x scale:ℚ}
 namespace Layers
 variable{m:ℚ}(L:Layers m)
 def level(i:ℕ):ℚ:=((i:ℚ)+1)/L.scale
-theorem level_pos(i:ℕ):0<L.level i:=
- div_pos (by positivity) L.pos
 def Width(ρ x:ℚ):Prop:=
  0≤x∧ ∀i<L.n,ρ<L.R i→ L.level i≤x
 theorem Width.mono{ρ x y:ℚ}(h:L.Width ρ x)(hxy:x≤y):
@@ -261,39 +254,6 @@ theorem integrate_relaxed{N:ℕ}(hN:0<N){x:ℕ→ℚ}
  have hx:=(h j hj).2.resolve_right hj'
  exact hx.trans (single_le_sum (f:=x)
   (fun i hi=>(h i (mem_range.mp hi)).1) (mem_range.mpr hj))
-theorem integrate_min{N:ℕ}(hN:0<N){x y:ℕ→ℚ}
-  (hx:∀j<N,L.RelaxedWidth N (strip N j) (x j))
-  (hy:∀j<N,L.Width (strip N j) (y j)):
-  (N:ℚ)*m≤ ∑j∈range N,min (x j) (y j):=
- L.integrate_relaxed (x:=fun j=>min (x j) (y j)) hN
-  fun j hj=>RelaxedWidth.min L (hx j hj) (hy j hj)
-theorem mean_lt{N:ℕ}(hN:0<N){x h:ℕ→ℚ}{z₀ z:ℚ}
-  (hx:∀j<N,L.RelaxedWidth N (strip N j) (x j))
-  (hy:∀j<N,L.Width (strip N j) (z+h j))
-  (htest: ∑j∈range N,min (x j) (z₀+h j)<(N:ℚ)*m):
-  z₀<z:=by
- by_contra! hz
- apply htest.not_ge
- exact(L.integrate_min (y:=fun j=>z+h j) hN hx hy).trans
-  (sum_le_sum fun j _=>min_le_min le_rfl (add_le_add_left hz _))
-theorem mean_lower{N:ℕ}(hN:0<N){x h:ℕ→ℚ}{z₀ z:ℚ}{B:ℕ→Bool}
-  (hx:∀j<N,L.RelaxedWidth N (strip N j) (x j))
-  (hy:∀j<N,L.Width (strip N j) (z+h j))
-  (hB:∃j<N,B j=true)
-  (htest: ∑j∈range N,(if B j then z₀+h j else x j)≤(N:ℚ)*m):
-  z₀≤z:=by
- by_contra! hz
- apply(L.integrate_min (y:=fun j=>z+h j) hN hx hy).not_gt
- apply lt_of_lt_of_le _ htest
- apply sum_lt_sum
- · intro j _
-   split
-   · exact(min_le_right _ _).trans (add_le_add_left hz.le _)
-   · exact min_le_left _ _
- · obtain⟨j,hj,hBj⟩:=hB
-   refine⟨j,mem_range.mpr hj,?_⟩
-   simp only[hBj, ↓reduceIte]
-   exact lt_of_le_of_lt (min_le_right _ _) (add_lt_add_left hz _)
 end Layers
 end
 /- IrisPressure -/
@@ -344,7 +304,7 @@ theorem PressureAt.le(h:PressureAt R u s b Q)(hu:0<u)(hs:0<s)
  have hR':=hρ.trans_lt hR
  have hub:0<u+b:=by positivity
  have hy:0≤b/(u+b):=by positivity
- have hy':b/(u+b)≤1:=(div_le_one hub).mpr (by linarith)
+ have hy':b/(u+b)≤1:=(div_le_one hub).mpr (by linarith only [hu])
  have hc:=childCap_pos hs
  have hcs:=childCap_le s
  by_cases h:u≤ s
@@ -370,7 +330,7 @@ theorem PressureAt.le(h:PressureAt R u s b Q)(hu:0<u)(hs:0<s)
    have hxs:=max_lt hxu hsu
    have hx:=hs.trans_le (le_max_right x s)
    have hd:0≤(childCap s+b)/(u+b):=by positivity
-   have hd':(childCap s+b)/(u+b)≤1:=(div_le_one hub).mpr (by linarith)
+   have hd':(childCap s+b)/(u+b)≤1:=(div_le_one hub).mpr (by linarith only [hcs,h])
    have hdd:(childCap s+b)/(u+b)≤(childCap s+b)/(max x s+b):=by gcongr
    have haa:(s+b)/(u+b)≤(s+b)/(max x s+b):=by gcongr
    have hyy:b/(u+b)≤b/(max x s+b):=by gcongr
@@ -453,35 +413,6 @@ def debit(C:Finset ι)(L:Finset κ)(rC qC:ι→ℚ)(rL qL:κ→ℚ)
   (u s b:ℚ):ℚ:=
  (∑i∈C,qC i*u*min u s*min u (rC i)) +
   ∑i∈L,qL i*(u+b)*min (u+b) (s+b)*b*min (u+b) (rL i+b)
-theorem charge_le_debit{C:Finset ι}{L:Finset κ}{rC qC:ι→ℚ}{rL qL:κ→ℚ}
-  (hu:0≤u)(hs:0<s)(hb:0≤b)
-  (hC:∀i∈C,0≤rC i∧rC i≤childCap s∧0≤qC i)
-  (hL:∀i∈L,0≤rL i∧rL i≤childCap s∧0≤qL i):
-  charge C L rC qC rL qL b*u*min u s*min u (childCap s)/childCap s≤debit C L rC qC rL qL u s b:=by
- unfold charge debit
- rw[div_eq_mul_inv,add_mul,add_mul,add_mul,add_mul,sum_mul,sum_mul,sum_mul,sum_mul,sum_mul,sum_mul,sum_mul,sum_mul]
- apply add_le_add
- · refine sum_le_sum fun i hi=> ?_
-   rw[←div_eq_mul_inv]
-   exact
-    charge_surface hu hs (hC i hi).1 (hC i hi).2.1 (hC i hi).2.2
- · refine sum_le_sum fun i hi=> ?_
-   rw[←div_eq_mul_inv]
-   exact
-    charge_curve hu hs (hL i hi).1 (hL i hi).2.1 hb (hL i hi).2.2
-theorem pressure_of_debit{C:Finset ι}{L:Finset κ}{rC qC:ι→ℚ}{rL qL:κ→ℚ}
-  {m T₀:ℚ}{A:Layers m}
-  (hs:0<s)(hb:0≤b)
-  (hC:∀i∈C,0≤rC i∧rC i≤childCap s∧0≤qC i)
-  (hL:∀i∈L,0≤rL i∧rL i≤childCap s∧0≤qL i)
-  (H:∀i<A.n,0<A.R i→T₀<A.level i →
-   ∃P:Residual4 (A.R i),let u:=A.level i-T₀
-    debit C L rC qC rL qL u s b ≤
-     if u≤ s then P.pre (b/(u+b)) else P.post ((s+b)/(u+b)) ((childCap s+b)/(u+b)) (b/(u+b))):
-  Pressure A T₀ s b (charge C L rC qC rL qL b):=by
- intro i hi hr ht
- obtain⟨P,hP⟩:=H i hi hr ht
- exact⟨P,(charge_le_debit (sub_nonneg.mpr ht.le) hs hb hC hL).trans hP⟩
 end
 /- IrisMass -/
 section
@@ -1079,17 +1010,7 @@ theorem Coarse.width(H:Coarse L T₀ s z T)(hs:0<s)
  · have hu:=(H i hi (hρ.trans_lt hR) hT).le hs
     (sub_le_sub_right hz T₀) hzs hρ hR hc
    linarith only[hu]
- · linarith
-theorem Coarse.mean_lt {N : ℕ} {«X» x w c : ℕ → ℚ}
-  (H:Coarse L T₀ s z T)(hs:0<s)
-  (hT₀:0≤T₀)(hz₀:T₀≤z₀)(hzs:z₀-T₀<s)
-  (hN : 0 < N) (hX : ∀ j < N, L.RelaxedWidth N (strip N j) («X» j))
-  (hc:∀j<N,CoarseCheck T s (z₀-T₀) (strip N j) (x j) (w j) (c j))
-  (htest : ∑ j ∈ range N, min («X» j) (T₀+x j) < (N : ℚ)*m) :
-  z₀<z:=by
- by_contra! hz
- exact htest.not_ge (L.integrate_min (y:=fun j=>T₀+x j) hN hX
-  fun j hj=>H.width hs hT₀ hz₀ hz hzs (strip_nonneg N j) (hc j hj))
+ · linarith only [hz₀,h,hT]
 def parentDebit{ι:Type*}(I:Finset ι)(weight t:ι→ℚ)(v T₁:ℚ):ℚ:=
  ∑i∈I,weight i*(max 0 (v-t i)*max 0 (min v T₁-t i))
 theorem coarse_of_debit{ι:Type*}{I:Finset ι}{weight t:ι→ℚ}{S:ℚ}
@@ -1157,20 +1078,6 @@ def Motion.Test(P:Motion)(m:ℚ)(n:ℕ)(x:ℕ→ℚ)(W z₀:ℚ):Prop:=
   (∀j<n,0≤h j∧Tangent P.dim a T (strip n j) (h j) (u j) (k j)) ∧
   (∃j<n,B j=true) ∧
   (∑j∈range n,(if B j then z₀+h j else x j))≤(n:ℚ)*m
-theorem Motion.Source.atMass(H:Motion.Source κ P L I weight t N)
-  (G:WidthGrid L n x)(hc:P.Test m n x W z₀):
-  AtMass I weight t W z₀:=by
- obtain⟨a,T,h,u,k,B,hr,hk,hB,hS⟩:=hc
- intro J hJ hp hm
- have hw:=fun i hi=>H.nonneg i (hJ hi)
- have ht:=fun i hi=>H.time i (hJ hi)
- have hz:=le_mean hw ht hp
- have Hm:Moving L P.dim (mean J weight t) a T:=
-  fun i hi hiR=>(H.layer J hJ hp i hi hiR).moving hr hw hm
-   (fun j hj=>H.price j (hJ hj))
- exact L.mean_lower G.pos G.bound (fun j hj=>
-  Hm.width P.good hr.scale (strip_nonneg n j) (add_nonneg hz (hk j hj).1)
-   (hk j hj).2) hB hS
 structure CoarseSource(L:Layers m) (T₀ s S:ℚ) (I:Finset ι) (weight t:ι→ℚ):
   Prop where
  nonneg:∀i∈I,0≤weight i
@@ -1185,33 +1092,6 @@ def CoarseTest(m T₀ s S:ℚ)(n:ℕ)(x:ℕ→ℚ)(W z₀:ℚ):Prop:=
  ∃(T:ℚ) (y w c:ℕ→ℚ),T₀≤z₀∧z₀-T₀<s∧S≤T^2*W ∧
   (∀j<n,CoarseCheck T s (z₀-T₀) (strip n j) (y j) (w j) (c j)) ∧
   (∑j∈range n,min (x j) (T₀+y j))<(n:ℚ)*m
-theorem CoarseSource.atMass(H:CoarseSource L T₀ s S I weight t)
-  (G:WidthGrid L n x)(hc:CoarseTest m T₀ s S n x W z₀):
-  AtMass I weight t W z₀:=by
- obtain⟨T,y,w,c,hz,hzs,hT,hy,hS⟩:=hc
- intro J hJ hp hm
- have hT':=hT.trans (mul_le_mul_of_nonneg_left hm (sq_nonneg _))
- have Hc:=coarse_of_debit H.gap (fun i hi=>H.nonneg i (hJ hi)) hp hT'
-  (H.layer J hJ hp)
- exact(Hc.mean_lt H.gap H.start hz hzs G.pos G.bound hy hS).le
-theorem grid_of_tests{n:ℕ}{mass lower:ℕ→ℚ}{Test:ℚ→ℚ→ Prop}
-  (H:Mass I weight t T₀ TE)(h0:lower 0≤T₀)(hEnd:TE<lower (n+1))
-  (htest:∀{u z},Test u z→ AtMass I weight t u z)
-  (hrow:∀j≤n,lower (j+1)≤T₀ ∨
-   (∃k<j,mass k≤ mass j∧lower (j+1)≤lower (k+1)) ∨
-   Test (mass j) (lower (j+1))):
-  Grid I weight t T₀ TE n mass lower:=by
- refine⟨h0,hEnd,?_⟩
- intro j
- induction j using Nat.strong_induction_on with
- | ind j ih=>
-  intro hj
-  rcases hrow j hj with h|⟨k,hk,hw,hl⟩|h
-  · intro J hJ hp _
-    have HJ:=H.subset hJ
-    exact h.trans (le_mean HJ.nonneg HJ.lo hp)
-  · exact(ih k hk (hk.le.trans hj)).mono hw hl
-  · exact htest h
 end
 end Iris71
 /- IrisKernel -/
@@ -1259,10 +1139,6 @@ end
 end
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 /- IrisDualScale -/
 namespace Iris71.Dual
 def val(x:ℕ):ℚ:=Certificate.rat unit x
@@ -1440,7 +1316,7 @@ theorem segment_cells{p:ℕ→ℕ}(s:ℕ)(h:monoN n p=true)(hlr:l≤r)
   have hz:diff p l (r+1)=diff p l r+cell p r:=by
    change p (r+1)-p l=p r-p l+(p (r+1)-p r)
    have h₂x27:p r≤p (r+1):=h₂
-   omega
+   clear * - h₁ h₂x27; omega
   rw[hz,rat_add,←hprev]
   unfold segment
   rw[sum_range_succ]
@@ -1472,12 +1348,6 @@ def runCheck(n m p:ℕ)(test:ℕ→ℕ→ℕ→ℕ→Bool)
  let bl:=Nat.land p 15
  runCheckLoop n (Nat.mul n m) test cost bl 0
   (Nat.shiftRight p 4) (Nat.shiftRight p (Nat.add 4 (Nat.mul bl 13))) 0
-theorem segments_telescope(p n:ℕ)(f:ℕ→ℚ):
-  (∑i∈range n,segment (stop p i) (stop p (i+1)) f) =
-   ∑j∈range (stop p n),f j:=by
- induction n with
- | zero=>simp[stop]
- | succ n ih=>rw[sum_range_succ,ih,segment];ring
 private theorem runCheckLoop_sound{n lim s:ℕ}{test:ℕ→ℕ→ℕ→ℕ→Bool}
   {cost:ℕ→ℕ→ℕ→ℕ→ℕ}{f:ℕ→ℚ}(hs:0<s)
   (hblock:∀l r t q,l<r→ r≤n→test l r t q=true →
@@ -1968,7 +1838,7 @@ theorem endCost.sound(hS:0<S)(hlr:l≤r):
   ((r:ℚ)-l)*rat S z+rat S T*rat S y≤rat S (endCost S z T y l r):=by
  have hS':0<(S:ℚ):=by exact_mod_cast hS
  have heq:endCost S z T y l r=ceiling ((r-l)*z*S+T*y) S:=by
-  unfold endCost ceiling;simp only[qr_add,qr_mul,qr_sub,qr_div];congr 1;omega
+  unfold endCost ceiling;simp only[qr_add,qr_mul,qr_sub,qr_div];congr 1;clear * - hS; omega
  rw[heq]
  apply le_trans _ (rat_ceil hS)
  unfold rat
@@ -1980,7 +1850,7 @@ theorem affineCost.sound(hS:0<S)(hlr:l≤r):
    rat S (affineCost S z a D y l r):=by
  have hS':0<(S:ℚ):=by exact_mod_cast hS
  have heq:affineCost S z a D y l r=ceiling ((r-l)*(z+a)*S-D*y) S:=by
-  unfold affineCost ceiling;simp only[qr_add,qr_mul,qr_sub,qr_div];congr 1;omega
+  unfold affineCost ceiling;simp only[qr_add,qr_mul,qr_sub,qr_div];congr 1;clear * - hS; omega
  rw[heq]
  apply le_trans _ (rat_ceil hS)
  have h:((r-l)*(z+a)*S:ℕ)≤((r-l)*(z+a)*S-D*y)+D*y:=by omega
@@ -2237,15 +2107,6 @@ theorem Prefix.single{ι:Type*}{I:Finset ι}{w t:ι→ℚ}{S n:ℕ}
 def Rows.guardCheck(J:Rows)(S n:ℕ)(right cap pick:ℕ→ℕ)
   (U₀ U₁ C₀ C₁:ℕ):Bool:=
  J.prefixCheck n right cap pick && J.momentCheck S U₀ C₀ && J.momentCheck S U₁ C₁
-theorem Rows.Ready.guard{ι:Type*}{I:Finset ι}{w t:ι→ℚ}
-  {J:Rows}{S n T₀ TE U₀ U₁ C₀ C₁:ℕ}{right cap pick:ℕ→ℕ}
-  (H:J.Ready S T₀ TE I w t)(hS:0<S)
-  (hM:Mass I w t (rat S T₀) (rat S TE))
-  (h:J.guardCheck S n right cap pick U₀ U₁ C₀ C₁=true):
-  Guard I w t S n right cap U₀ U₁ C₀ C₁:=by
- simp only[guardCheck,Bool.and_eq_true] at h
- exact⟨fun _ hi=>H.prefix hS hM.nonneg h.1.1 hi,
-  H.moment hS hM h.1.2,H.moment hS hM h.2⟩
 end
 /- IrisBin -/
 section
@@ -2676,15 +2537,10 @@ theorem reciprocalN_bound(z:ℕ):val (reciprocalN z)≤reciprocal (val z):=by
 theorem reciprocalN_le{z:ℕ}{v:ℚ}(h:v≤val z):
   val (reciprocalN z)≤reciprocal v:=
  (reciprocalN_bound _).trans (reciprocal_anti h)
-theorem reciprocalN_pos{z:ℕ}(h:0<val (reciprocalN z)):0<reciprocal (val z):=
- h.trans_le (reciprocalN_bound _)
 end
 end Iris71.Dual
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 namespace Iris71.Certificate
 def shadowBase:ℕ:=5698460
 def shadowHigh:ℕ:=6760000
@@ -2715,142 +2571,138 @@ theorem shadowLimit {S s p «X» : ℕ} {w x : ℚ}
 end Iris71.Certificate
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 15000
 namespace Iris71.Residual4
-variable {R u s b Q q ρ x p p₂ p₃ : ℚ} (P : Residual4 R)
+variable{R u s b Q q ρ x p p₂ p₃:ℚ}(P:Residual4 R)
 /-- Keep the residual explicit so that pressure and motion can be applied
 to the same row of the filtration. -/
-def pressureAt (u s b Q : ℚ) : Prop :=
-  Q * u * min u s * min u (childCap s) / childCap s ≤
-    if u ≤ s then P.pre (b / (u+b))
-    else P.post ((s+b)/(u+b)) ((childCap s+b)/(u+b)) (b/(u+b))
-def postBound (a d y p p₂ p₃ ρ : ℚ) : ℚ :=
-  1 - (1-a)*p - a*(1-d)*p₂ - a*d*(1-y)*p₃ - a*d*y*ρ
-theorem post_bound {a d y : ℚ} (hρ : 0 ≤ ρ) (hR : ρ < R)
-    (hp : 0 ≤ p) (ht : p ≤ P.r₁) (h₂ : p₂^3 ≤ p^2*ρ) (h₃ : p₃^3 ≤ p*ρ^2)
-    (ha : 0 ≤ a) (ha' : a ≤ 1) (hd : 0 ≤ d) (hd' : d ≤ 1)
-    (hy : 0 ≤ y) (hy' : y ≤ 1) :
-    P.post a d y ≤ postBound a d y p p₂ p₃ ρ := by
-  have hr := hρ.trans_lt hR
-  have hr₂ : p₂ ≤ P.r₂ := by
-    apply le_of_pow_le_pow_left₀ (by decide : 3 ≠ (0:ℕ)) (P.toResidual3.pos₂ hr).le
-    exact h₂.trans ((mul_le_mul (pow_le_pow_left₀ hp ht 2) hR.le hρ
-      (sq_nonneg _)).trans (P.rank₂ hr))
-  have hr₃ : p₃ ≤ P.r₃ := by
-    apply le_of_pow_le_pow_left₀ (by decide : 3 ≠ (0:ℕ)) (P.toResidual3.pos₃ hr).le
-    exact h₃.trans ((mul_le_mul ht (pow_le_pow_left₀ hρ hR.le 2) (sq_nonneg _)
-      (hp.trans ht)).trans (P.rank₃ hr))
-  have u₁ := mul_le_mul_of_nonneg_left ht (sub_nonneg.mpr ha')
-  have u₂ := mul_le_mul_of_nonneg_left hr₂ (mul_nonneg ha (sub_nonneg.mpr hd'))
-  have u₃ := mul_le_mul_of_nonneg_left hr₃ (mul_nonneg (mul_nonneg ha hd) (sub_nonneg.mpr hy'))
-  have u₄ := mul_le_mul_of_nonneg_left (hR.le.trans P.rank₄) (mul_nonneg (mul_nonneg ha hd) hy)
-  unfold post postBound
-  linarith only [u₁,u₂,u₃,u₄]
-theorem pressure_cap (hP : P.pressureAt u s b Q) (hs : 0 < s)
-    (hb : 0 < b) (hq : 0 < q) (hQ : q ≤ Q) (hρ : 0 ≤ ρ) (hR : ρ < R)
-    (hx : s ≤ x) (hu : x < u) (hp : 0 ≤ p)
-    (h₂ : p₂^3 ≤ p^2*ρ) (h₃ : p₃^3 ≤ p*ρ^2)
-    (ht : postBound ((s+b)/(x+b)) ((childCap s+b)/(x+b)) (b/(x+b)) p p₂ p₃ ρ ≤
-      q*x*s) : P.r₁ < p := by
-  by_contra! hle
-  have hsu := hx.trans_lt hu
-  have hx' := hs.trans_le hx
-  have hu' := hx'.trans hu
-  have hc := childCap_pos hs
-  have hd := (childCap_le s).trans hx
-  unfold pressureAt at hP
-  rw [min_eq_right hsu.le,min_eq_right (hd.trans hu.le),ite_eq_right hsu.not_ge] at hP
-  have hxb : 0 < x+b := by positivity
-  have ha : (s+b)/(x+b) ≤ 1 := (div_le_one hxb).mpr (by gcongr)
-  have hd' : (childCap s+b)/(x+b) ≤ 1 := (div_le_one hxb).mpr (by gcongr)
-  have hy : b/(x+b) ≤ 1 := (div_le_one hxb).mpr (by linarith)
-  have hra := P.post_bound (a:=(s+b)/(x+b)) (d:=(childCap s+b)/(x+b)) (y:=b/(x+b))
-    hρ hR hp hle h₂ h₃ (by positivity) ha (by positivity) hd'
-    (by positivity) hy
-  have hm : P.post ((s+b)/(u+b)) ((childCap s+b)/(u+b)) (b/(u+b)) ≤
-      P.post ((s+b)/(x+b)) ((childCap s+b)/(x+b)) (b/(x+b)) := by
-    have h₁ := sub_nonneg.mpr P.step₂
-    have h₂' := sub_nonneg.mpr P.step₃
-    have h₃' := sub_nonneg.mpr P.step₄
-    unfold post
-    gcongr
-  apply (hP.trans (hm.trans (hra.trans ht))).not_gt
-  calc
-    q * x * s < q * u * s := by gcongr
-    _ ≤ Q * u * s := by gcongr
-    _ = Q * u * s * childCap s / childCap s := by field_simp
+def pressureAt(u s b Q:ℚ):Prop:=
+ Q*u*min u s*min u (childCap s)/childCap s ≤
+  if u≤ s then P.pre (b/(u+b))
+  else P.post ((s+b)/(u+b)) ((childCap s+b)/(u+b)) (b/(u+b))
+def postBound(a d y p p₂ p₃ ρ:ℚ):ℚ:=
+ 1-(1-a)*p-a*(1-d)*p₂-a*d*(1-y)*p₃-a*d*y*ρ
+theorem post_bound{a d y:ℚ}(hρ:0≤ρ)(hR:ρ<R)
+  (hp:0≤p)(ht:p≤P.r₁)(h₂:p₂^3≤p^2*ρ)(h₃:p₃^3≤p*ρ^2)
+  (ha:0≤a)(ha':a≤1)(hd:0≤d)(hd':d≤1)
+  (hy:0≤y)(hy':y≤1):
+  P.post a d y≤postBound a d y p p₂ p₃ ρ:=by
+ have hr:=hρ.trans_lt hR
+ have hr₂:p₂≤P.r₂:=by
+  apply le_of_pow_le_pow_left₀ (by decide:3≠(0:ℕ)) (P.toResidual3.pos₂ hr).le
+  exact h₂.trans ((mul_le_mul (pow_le_pow_left₀ hp ht 2) hR.le hρ
+   (sq_nonneg _)).trans (P.rank₂ hr))
+ have hr₃:p₃≤P.r₃:=by
+  apply le_of_pow_le_pow_left₀ (by decide:3≠(0:ℕ)) (P.toResidual3.pos₃ hr).le
+  exact h₃.trans ((mul_le_mul ht (pow_le_pow_left₀ hρ hR.le 2) (sq_nonneg _)
+   (hp.trans ht)).trans (P.rank₃ hr))
+ have u₁:=mul_le_mul_of_nonneg_left ht (sub_nonneg.mpr ha')
+ have u₂:=mul_le_mul_of_nonneg_left hr₂ (mul_nonneg ha (sub_nonneg.mpr hd'))
+ have u₃:=mul_le_mul_of_nonneg_left hr₃ (mul_nonneg (mul_nonneg ha hd) (sub_nonneg.mpr hy'))
+ have u₄:=mul_le_mul_of_nonneg_left (hR.le.trans P.rank₄) (mul_nonneg (mul_nonneg ha hd) hy)
+ unfold post postBound
+ linarith only[u₁,u₂,u₃,u₄]
+theorem pressure_cap(hP:P.pressureAt u s b Q)(hs:0<s)
+  (hb:0<b)(hq:0<q)(hQ:q≤Q)(hρ:0≤ρ)(hR:ρ<R)
+  (hx:s≤x)(hu:x<u)(hp:0≤p)
+  (h₂:p₂^3≤p^2*ρ)(h₃:p₃^3≤p*ρ^2)
+  (ht:postBound ((s+b)/(x+b)) ((childCap s+b)/(x+b)) (b/(x+b)) p p₂ p₃ ρ ≤
+   q*x*s):P.r₁<p:=by
+ by_contra! hle
+ have hsu:=hx.trans_lt hu
+ have hx':=hs.trans_le hx
+ have hu':=hx'.trans hu
+ have hc:=childCap_pos hs
+ have hd:=(childCap_le s).trans hx
+ unfold pressureAt at hP
+ rw[min_eq_right hsu.le,min_eq_right (hd.trans hu.le),ite_eq_right hsu.not_ge] at hP
+ have hxb:0<x+b:=by positivity
+ have ha:(s+b)/(x+b)≤1:=(div_le_one hxb).mpr (by gcongr)
+ have hd':(childCap s+b)/(x+b)≤1:=(div_le_one hxb).mpr (by gcongr)
+ have hy:b/(x+b)≤1:=(div_le_one hxb).mpr (by linarith only [hs,hx])
+ have hra:=P.post_bound (a:=(s+b)/(x+b)) (d:=(childCap s+b)/(x+b)) (y:=b/(x+b))
+  hρ hR hp hle h₂ h₃ (by positivity) ha (by positivity) hd'
+  (by positivity) hy
+ have hm:P.post ((s+b)/(u+b)) ((childCap s+b)/(u+b)) (b/(u+b)) ≤
+   P.post ((s+b)/(x+b)) ((childCap s+b)/(x+b)) (b/(x+b)):=by
+  have h₁:=sub_nonneg.mpr P.step₂
+  have h₂':=sub_nonneg.mpr P.step₃
+  have h₃':=sub_nonneg.mpr P.step₄
+  unfold post
+  gcongr
+ apply(hP.trans (hm.trans (hra.trans ht))).not_gt
+ calc
+  q*x*s<q*u*s:=by gcongr
+  _≤Q*u*s:=by gcongr
+  _=Q*u*s*childCap s/childCap s:=by field_simp
 end Iris71.Residual4
 namespace Iris71.Certificate
 open Residual4
-variable {n S s b v r x p p₂ p₃ i : ℕ} {R u Q : ℚ}
+variable{n S s b v r x p p₂ p₃ i:ℕ}{R u Q:ℚ}
 /-- All quantities use denominator S except for the pressure lower bound v/r
 and the rank floor i/n. The target time is the starting time plus x/S. -/
-def capTest (n S s b v r x p p₂ p₃ i : ℕ) : Prop :=
-  let D := x+b
-  let A := s+b
-  let E := childCapN s+b
-  s ≤ x ∧ p₂^3*n ≤ p^2*i*S ∧ p₃^3*n^2 ≤ p*i^2*S^2 ∧
-    r*S^2*n*D^3 ≤ v*x*s*n*D^3 + r*S*n*((x-s)*p*D^2 + A*(x-childCapN s)*p₂*D +
-      A*E*x*p₃) + r*S^2*A*E*b*i
-instance : Decidable (capTest n S s b v r x p p₂ p₃ i) := by
-  unfold capTest
-  infer_instance
-private theorem cap_algebra {n S s b v r x p p₂ p₃ i d : ℚ}
-    (hn : 0 < n) (hS : 0 < S) (hr : 0 < r) (hD : 0 < x+b)
-    (h : r*S^2*n*(x+b)^3 ≤ v*x*s*n*(x+b)^3 +
-      r*S*n*((x-s)*p*(x+b)^2 + (s+b)*(x-d)*p₂*(x+b) + (s+b)*(d+b)*x*p₃) +
-      r*S^2*(s+b)*(d+b)*b*i) :
-    postBound ((s+b)/(x+b)) ((d+b)/(x+b)) (b/(x+b)) (p/S) (p₂/S) (p₃/S) (i/n) ≤
-      v/r*(x/S)*(s/S) := by
-  unfold postBound
-  field_simp
-  linarith only [h]
-theorem capTest.bound (hn : 0 < n) (hS : S = 100000000) (hr : 0 < r) (hb : 0 < b)
-    (h : capTest n S s b v r x p p₂ p₃ i) :
-    rat S s ≤ rat S x ∧
-    rat S p₂ ^ 3 ≤ rat S p ^ 2 * strip n i ∧
-    rat S p₃ ^ 3 ≤ rat S p * strip n i ^ 2 ∧
-    postBound ((rat S s+rat S b)/(rat S x+rat S b))
-      ((childCap (rat S s)+rat S b)/(rat S x+rat S b)) (rat S b/(rat S x+rat S b))
-      (rat S p) (rat S p₂) (rat S p₃) (strip n i) ≤ rat r v*rat S x*rat S s := by
-  obtain ⟨hx,h₂,h₃,ht⟩ := h
-  have hS₀ : 0 < S := by omega
-  have hS' : 0 < (S:ℚ) := by exact_mod_cast hS₀
-  have hn' : 0 < (n:ℚ) := by exact_mod_cast hn
-  have hr' : 0 < (r:ℚ) := by exact_mod_cast hr
-  have hb' : 0 < (b:ℚ) := by exact_mod_cast hb
-  refine ⟨(rat_le hS₀).mpr hx,?_,?_,?_⟩
-  · have ht' : (p₂:ℚ)^3*n ≤ (p:ℚ)^2*i*S := by exact_mod_cast h₂
-    unfold rat strip
-    field_simp
-    linarith only [ht']
-  · have ht' : (p₃:ℚ)^3*n^2 ≤ (p:ℚ)*i^2*S^2 := by exact_mod_cast h₃
-    unfold rat strip
-    field_simp
-    linarith only [ht']
-  · have hd : childCapN s ≤ x := (min_le_left _ _).trans hx
-    rw [←capN_rat hS]
-    unfold rat strip
-    rw [←add_div,←add_div,←add_div,div_div_div_cancel_right₀ hS'.ne',
-      div_div_div_cancel_right₀ hS'.ne',div_div_div_cancel_right₀ hS'.ne']
-    apply cap_algebra hn' hS' hr' (by positivity)
-    rw [←Nat.cast_sub hx,←Nat.cast_sub hd]
-    exact_mod_cast ht
-theorem capTest.sound (hn : 0 < n) (hS : S = 100000000) (hs : 0 < s)
-    (hb : 0 < b) (hr : 0 < r) (hv : 0 < v)
-    (h : capTest n S s b v r x p p₂ p₃ i)
-    {P : Residual4 R} (hP : P.pressureAt u (rat S s) (rat S b) Q)
-    (hQ : rat r v ≤ Q) (hR : strip n i < R) (hu : rat S x < u) :
-    P.r₁ < rat S p := by
-  have hS₀ : 0 < S := by omega
-  obtain ⟨hx,h₂,h₃,ht⟩ := capTest.bound hn hS hr hb h
-  exact P.pressure_cap hP (rat_pos hS₀ hs) (rat_pos hS₀ hb) (rat_pos hr hv)
-    hQ (strip_nonneg n i) hR hx hu (rat_nonneg _ _) h₂ h₃ ht
+def capTest(n S s b v r x p p₂ p₃ i:ℕ):Prop:=
+ let D:=x+b
+ let A:=s+b
+ let E:=childCapN s+b
+ s≤x∧p₂^3*n≤p^2*i*S∧p₃^3*n^2≤p*i^2*S^2 ∧
+  r*S^2*n*D^3≤v*x*s*n*D^3+r*S*n*((x-s)*p*D^2+A*(x-childCapN s)*p₂*D +
+   A*E*x*p₃)+r*S^2*A*E*b*i
+instance:Decidable (capTest n S s b v r x p p₂ p₃ i):=by
+ unfold capTest
+ infer_instance
+private theorem cap_algebra{n S s b v r x p p₂ p₃ i d:ℚ}
+  (hn:0<n)(hS:0<S)(hr:0<r)(hD:0<x+b)
+  (h:r*S^2*n*(x+b)^3≤v*x*s*n*(x+b)^3 +
+   r*S*n*((x-s)*p*(x+b)^2+(s+b)*(x-d)*p₂*(x+b)+(s+b)*(d+b)*x*p₃) +
+   r*S^2*(s+b)*(d+b)*b*i):
+  postBound ((s+b)/(x+b)) ((d+b)/(x+b)) (b/(x+b)) (p/S) (p₂/S) (p₃/S) (i/n) ≤
+   v/r*(x/S)*(s/S):=by
+ unfold postBound
+ field_simp
+ linarith only[h]
+theorem capTest.bound(hn:0<n)(hS:S=100000000)(hr:0<r)(hb:0<b)
+  (h:capTest n S s b v r x p p₂ p₃ i):
+  rat S s≤rat S x ∧
+  rat S p₂^3≤rat S p^2*strip n i ∧
+  rat S p₃^3≤rat S p*strip n i^2 ∧
+  postBound ((rat S s+rat S b)/(rat S x+rat S b))
+   ((childCap (rat S s)+rat S b)/(rat S x+rat S b)) (rat S b/(rat S x+rat S b))
+   (rat S p) (rat S p₂) (rat S p₃) (strip n i)≤rat r v*rat S x*rat S s:=by
+ obtain⟨hx,h₂,h₃,ht⟩:=h
+ have hS₀:0<S:=by omega
+ have hS':0<(S:ℚ):=by exact_mod_cast hS₀
+ have hn':0<(n:ℚ):=by exact_mod_cast hn
+ have hr':0<(r:ℚ):=by exact_mod_cast hr
+ have hb':0<(b:ℚ):=by exact_mod_cast hb
+ refine⟨(rat_le hS₀).mpr hx,?_,?_,?_⟩
+ · have ht':(p₂:ℚ)^3*n≤(p:ℚ)^2*i*S:=by exact_mod_cast h₂
+   unfold rat strip
+   field_simp
+   linarith only[ht']
+ · have ht':(p₃:ℚ)^3*n^2≤(p:ℚ)*i^2*S^2:=by exact_mod_cast h₃
+   unfold rat strip
+   field_simp
+   linarith only[ht']
+ · have hd:childCapN s≤x:=(min_le_left _ _).trans hx
+   rw[←capN_rat hS]
+   unfold rat strip
+   rw[←add_div,←add_div,←add_div,div_div_div_cancel_right₀ hS'.ne',
+    div_div_div_cancel_right₀ hS'.ne',div_div_div_cancel_right₀ hS'.ne']
+   apply cap_algebra hn' hS' hr' (by positivity)
+   rw[←Nat.cast_sub hx,←Nat.cast_sub hd]
+   exact_mod_cast ht
+theorem capTest.sound(hn:0<n)(hS:S=100000000)(hs:0<s)
+  (hb:0<b)(hr:0<r)(hv:0<v)
+  (h:capTest n S s b v r x p p₂ p₃ i)
+  {P:Residual4 R}(hP:P.pressureAt u (rat S s) (rat S b) Q)
+  (hQ:rat r v≤Q)(hR:strip n i<R)(hu:rat S x<u):
+  P.r₁<rat S p:=by
+ have hS₀:0<S:=by omega
+ obtain⟨hx,h₂,h₃,ht⟩:=capTest.bound hn hS hr hb h
+ exact P.pressure_cap hP (rat_pos hS₀ hs) (rat_pos hS₀ hb) (rat_pos hr hv)
+  hQ (strip_nonneg n i) hR hx hu (rat_nonneg _ _) h₂ h₃ ht
 end Iris71.Certificate
 end
 section
@@ -2858,11 +2710,7 @@ section
 end
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- IrisTableRoots -/
 namespace Iris71.Certificate.Data
 set_option maxHeartbeats 16000000
@@ -2881,11 +2729,7 @@ end Iris71.Certificate.Data
 end
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- IrisCoarseFit -/
 namespace Iris71.Certificate
 set_option maxHeartbeats 1250000
@@ -3245,7 +3089,7 @@ private theorem coarseLoopFast_sound {n lim S T₀ s v T k : ℕ} {R P «X» U V
     rw[Nat.ble_eq] at hok;simp only[cc_add,cc_mul,cc_sub] at hok;exact hok
    have hc:Nat.div (Nat.add (Nat.add (Nat.mul (Nat.mul (Nat.sub r l) (Nat.add T₀ v)) S) (Nat.mul T (Nat.sub (P r) (P l)))) (Nat.sub S 1)) S =
      ceiling ((r-l)*(T₀+v)*S+T*diff P l r) S:=by
-    unfold ceiling diff;simp only[cc_add,cc_mul,cc_sub,cc_div];congr 1;omega
+    unfold ceiling diff;simp only[cc_add,cc_mul,cc_sub,cc_div];congr 1;clear * - hS; omega
    have hseg:=h1 l r hlt hrn hp
    rw[←hc] at hseg
    unfold segment at hseg
@@ -3314,7 +3158,7 @@ private theorem coarseLoopFast_sound {n lim S T₀ s v T k : ℕ} {R P «X» U V
     unfold ceiling diff
     dsimp only
     simp only[cc_add,cc_mul,cc_sub,cc_div]
-    congr 1;omega
+    congr 1;clear * - hdenpos; omega
    have hseg:=h3 l r q hlt hrn hqpos hpost
    rw[←hc] at hseg
    unfold segment at hseg
@@ -3440,11 +3284,7 @@ end Iris71.Certificate.Data
 end
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- IrisDualTime -/
 namespace Iris71.Dual
 structure Phase where
@@ -4351,7 +4191,7 @@ theorem add_rank(A B C:Submodule K L)[Module.Finite K A][Module.Finite K C]
   hm,bot_sup_eq] at hv
  unfold g at h
  rw[Submodule.map_comp] at h
- omega
+ clear * - h hv; omega
 end
 end
 /- AtlasMPositive71 -/
@@ -4623,7 +4463,7 @@ theorem Family.gap_step(hs:∀d,S.sub d≤T.sub d)(i:ι)(b:L)(hb:b∈V i)(d:G ι
  simp only[step,Family.gap]
  rw[hr]
  change _=(finrank K (T.sub (d+unitAt i)):ℤ)-_
- omega
+ clear * - hb; omega
 theorem Family.gap_up[Infinite K](hs:∀d,S.sub d≤T.sub d):Up (T.gap S):=by
  intro l
  induction l generalizing B with
@@ -4657,7 +4497,7 @@ theorem col_eq(I:Ideal L)(B:Submodule K L)[Module.Finite K B]:
  rw[show LinearMap.ker (Ideal.Quotient.mkₐ K I).toLinearMap=I.restrictScalars K by
   ext;simp[Ideal.Quotient.eq_zero_iff_mem]] at h
  unfold col
- omega
+ clear * - h; omega
 variable{V B}
 theorem lift_mul{g:L}(h:∀x∈A,g*x∈B)(hx:x∈sheet V A d):
   g*x∈sheet V B d:=by
@@ -4749,11 +4589,7 @@ end
 end
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- AtlasSlow71 -/
 noncomputable section
 namespace Atlas71.Multi
@@ -5412,53 +5248,6 @@ theorem germ_eventual(I:Ideal R):
   ∀ᶠ m:ℕ in atTop,(affineHilbertPolynomial (tangent I)).eval (m:ℚ)=localSize I 0 m:=by
  simp_rw [germ_hilbert]
  exact eventually_eval_affineHilbertPolynomial _
-theorem localCost_add{A B:Ideal R}(ha:dim (tangent A)≤n)(hb:dim (tangent B)≤n)
-  (h:∀m,localSize I 0 m≤localSize A 0 m+localSize B 0 m):
-  dim (tangent I)≤n∧localCost I n≤localCost A n+localCost B n:=by
- let Q:=affineHilbertPolynomial (tangent A)+affineHilbertPolynomial (tangent B)
- have hq:Q.natDegree≤n:=Polynomial.natDegree_add_le_of_degree_le ha hb
- have he:∀ᶠ m:ℕ in atTop,(affineHilbertPolynomial (tangent I)).eval (m:ℚ)≤Q.eval (m:ℚ):=by
-  filter_upwards [germ_eventual I,germ_eventual A,germ_eventual B] with m hi hj hk
-  rw[hi,show Q=_+_ from rfl,Polynomial.eval_add,hj,hk]
-  exact_mod_cast h m
- have hd:=(Polynomial.natDegree_le_of_eventually_eval_natCast_le
-  (eventually_eval_affineHilbertPolynomial_nonneg (tangent I)) he).1.trans hq
- refine⟨hd,?_⟩
- simp only[localCost,cost,←mul_add,←Polynomial.coeff_add]
- exact mul_le_mul_of_nonneg_left
-  (Polynomial.coeff_le_of_natDegree_le_of_eventually_eval_natCast_le hd hq he)
-  (Nat.cast_nonneg _)
-theorem localCost_cut(t:ℕ)(hg:g∈thick 0 t)
-  (hi:dim (tangent I)≤n+1)(hj:dim (tangent (I⊔Ideal.span {g}))≤n):
-  (t:ℚ)*localCost I (n+1)≤localCost (I⊔Ideal.span {g}) n:=by
- rcases hi.lt_or_eq with hl|he
- · rw[localCost,cost_drop hl,mul_zero]
-   exact cost_nonneg _ _ hj
- let J:=I⊔Ideal.span {g}
- let P:=affineHilbertPolynomial (tangent I)
- have hd:P.natDegree=n+1:=he
- have hq:(Polynomial.backwardDifference (t:ℚ) P).natDegree≤n:=
-  (Polynomial.natDegree_backwardDifference_le _ _).trans (by omega)
- have hh:(Polynomial.backwardDifference (t:ℚ) P).coeff n ≤
-   (affineHilbertPolynomial (tangent J)).coeff n:=by
-  apply Polynomial.coeff_le_of_natDegree_le_of_eventually_eval_natCast_le hq hj
-  obtain⟨k,hk⟩:=eventually_atTop.mp (germ_eventual I)
-  filter_upwards [germ_eventual J,eventually_ge_atTop (k+t)] with m hm hmt
-  rw[hm,Polynomial.eval_backwardDifference,←Nat.cast_sub (by omega:t≤ m),
-   show P=_ from rfl,hk m (by omega),hk (m-t) (by omega),sub_le_iff_le_add]
-  have hl:=local_step I I g 0 (m-t) t Ideal.le_colon hg
-  rw[Nat.sub_add_cancel (by omega)] at hl
-  exact_mod_cast hl
- have hc:=Polynomial.coeff_backwardDifference_natDegree_sub_one (t:ℚ) P
- rw[hd,Nat.add_sub_cancel] at hc
- rw[hc,Polynomial.leadingCoeff,hd] at hh
- unfold localCost cost
- rw[Nat.factorial_succ]
- push_cast
- have h:=mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg (α:=ℚ) n.factorial)
- dsimp[P,J] at h
- push_cast at h
- linarith only[h]
 end
 /- AtlasStrata71 -/
 section
@@ -5505,15 +5294,6 @@ theorem split_prime(h:I≤J)(hj:J.IsPrime)(g:R):
  right
  intro f hf
  exact(hj.mem_or_mem (h (Submodule.mem_colon_singleton.mp hf:f*g∈I))).resolve_right hg
-theorem cost_principal(hi:I.IsPrime)(hg:g∉I)(hd:dim I=n+1){b:ℕ}
-  (hb:g.totalDegree≤b):cost (I⊔Ideal.span {g}) n≤b*cost I (n+1):=by
- have he:=(principalCut_natDegree_affineHilbertPolynomial_le_and_coeff_le_of_isPrime hi hg hb).2
- rw[Polynomial.leadingCoeff,show(affineHilbertPolynomial I).natDegree=n+1 from hd,
-  Nat.add_sub_cancel] at he
- rw[cost,cost,Nat.factorial_succ]
- have h:=mul_le_mul_of_nonneg_left he (Nat.cast_nonneg (α:=ℚ) n.factorial)
- push_cast at h ⊢
- linarith only[h]
 end
 /- AtlasTests71 -/
 section
@@ -5672,7 +5452,7 @@ theorem gap_moves(hu:Valid U)(he:∀D∈l, ∃i,U i=D)
  intro d hd
  simp only[steps_sub,moves_steps] at hd
  simp only[sheet,mul_one] at hd
- omega
+ clear * - hd; omega
 theorem symbol_split(hl:ProperList l)(hd:dim I≤l.length)(g:R):
   symbol (I⊔Ideal.span {g}) l+symbol (I.colon {g}) l≤ symbol I l:=by
  let D:=restrictTotalDegree σ K g.totalDegree

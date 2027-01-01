@@ -20,8 +20,8 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.RingTheory.Localization.FractionRing
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 10000
@@ -186,7 +186,6 @@ theorem moving_volume{V:Submodule k R} [Module.Finite k V]{d e S H:ℚ}
  linarith only[hb,hsum,hz]
 end Volume
 section
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 16000
 namespace Second
@@ -200,18 +199,18 @@ private theorem choose_threshold(hk:89/10≤K)(hs:0≤ s)(hs':s≤1)
   ∃v:ℚ,0≤v∧v≤1∧(2-u)*v=2*s-u*s^2 ∧
    K-(K-2)*v-2*s^2≤(1-s)*(K+(1127/1000)*s):=by
  let v:=s+s*(1-s)/(K-1)
- have hp:0<K-1:=by linarith
+ have hp:0<K-1:=by linarith only [hk]
  have hx:v*(K-1)=s*K-s^2:=by unfold v;field_simp;ring
  refine⟨v,?_,?_,?_,?_⟩
  · have:0≤1-s:=sub_nonneg.mpr hs'
    unfold v;positivity
  · apply le_of_mul_le_mul_right _ hp
-   linarith only[hx,mul_nonneg (sub_nonneg.mpr hs') (show 0≤K-1-s by linarith)]
+   linarith only[hx,mul_nonneg (sub_nonneg.mpr hs') (show 0≤K-1-s by linarith only [hk,hs'])]
  · linear_combination u*hx+(s-v)*hr
  · have ht:s*(1-s)/(K-1)≤127/1000*s*(1-s):=by
     rw[div_le_iff₀ hp]
     linarith only[mul_nonneg (mul_nonneg hs (sub_nonneg.mpr hs'))
-     (show 0≤127/1000*(K-1)-1 by linarith)]
+     (show 0≤127/1000*(K-1)-1 by linarith only [hk])]
    have hv:v≤ s+127/1000*s*(1-s):=add_le_add le_rfl ht
    linarith only[hx,hv]
 private theorem square_gap(hu:u*K=2)(hv:(2-u)*v=2*s-u*s^2)
@@ -244,7 +243,7 @@ private theorem cap_product(hd:0≤d)(he:0≤e)(hd₁:0≤d₁)(he₁:0≤e₁)
   apply le_of_mul_le_mul_left _ hp
   linarith only[mul_nonneg (sub_nonneg.mpr hs) (sub_nonneg.mpr ht.le),sq_nonneg (d₁*e-e₁*d)]
  have hc:0≤(1+u)*(s+v)-4*u*v:=by
-  linarith only[show 0≤(1+u)*s by positivity,mul_nonneg (show 0≤1-3*u by linarith) h₁]
+  linarith only[show 0≤(1+u)*s by positivity,mul_nonneg (show 0≤1-3*u by linarith only [hl]) h₁]
  linarith only[mul_le_mul_of_nonneg_left hxy (show 0≤1+u by positivity),
   mul_le_mul_of_nonneg_left ht.le hc]
 private theorem centered(u v b:ℚ)(T:Finset ι)(g:ι→ℚ):
@@ -269,12 +268,12 @@ private theorem near(hd:0≤d)(he:0≤e)(hd₁:0≤d₁)(he₁:0≤e₁)(hb:0≤
   rw[le_antisymm h hv₀] at ht
   linarith only[ht,show 0≤d₁*e+e₁*d by positivity]
  have hs₁:=mul_le_mul_of_nonneg_left hscore (show 0≤2*(u*v) by positivity)
- have hs₂:=mul_le_mul_of_nonneg_left hmove (show 0≤1+u-2*(u*v) by nlinarith)
+ have hs₂:=mul_le_mul_of_nonneg_left hmove (show 0≤1+u-2*(u*v) by nlinarith only [hl,hu,hv₁])
  have hs₃:0≤(1+u)*(∑z∈T,(b-g z-u*v*b)^2):=by positivity
  have hx:=cap_product hd he hd₁ he₁ hprod ht hs hv₀ hu.le hl
  have hy:=mul_le_mul_of_nonneg_right (square_gap hr hv hu.le hl hv₀ hv₁) (mul_nonneg hd he)
  have ha:2*(u*v)*u≤3*(2*(u*v)*u-(1+u)*(u*v)^2):=by
-  have ha₀:0≤4-3*(1+u)*v:=by nlinarith
+  have ha₀:0≤4-3*(1+u)*v:=by nlinarith only [hu,hl,hv₁,hv₀]
   linarith only[mul_nonneg ha₀ (show 0≤u^2*v by positivity)]
  have hp:0<2*(u*v)*u-(1+u)*(u*v)^2:=by
   linarith only[ha,show 0<2*(u*v)*u by positivity]
@@ -298,7 +297,7 @@ private theorem far(hd₁:0≤d₁)(he₁:0≤e₁)(hb:0≤b)
    _= ∑_z∈T,u*b^2:=by rw[sum_const,nsmul_eq_mul];ring
    _=_:=by apply sum_congr rfl;intro z _;ring
  apply le_of_mul_le_mul_left _ hu
- have hmix:=mul_le_mul_of_nonneg_left ht (show 0≤1-u by linarith)
+ have hmix:=mul_le_mul_of_nonneg_left ht (show 0≤1-u by linarith only [hu,hl])
  have hskip:0≤u*b*(d₁+e₁):=by positivity
  have hprod':=congrArg (fun a:ℚ=>a*(d*e*(1-v))) hr
  have hw:=mul_le_mul_of_nonneg_left hcross (show 0≤1+u by positivity)
@@ -388,7 +387,7 @@ private theorem curve_bound(hs:0≤ s)(ht:s≤1)(hx:s≤x)(hy:x≤1):
  have h₂:=mul_le_mul_of_nonneg_left hr (sub_nonneg.mpr hx)
  have hp:=mul_nonneg (mul_nonneg (sub_nonneg.mpr h.le) (sub_nonneg.mpr hx))
   (mul_nonneg (sub_nonneg.mpr (hx.trans h.le))
-   (show 0≤2640*s*(89/10)+(20000-7920*s) by linarith))
+   (show 0≤2640*s*(89/10)+(20000-7920*s) by linarith only [hs]))
  unfold near at *
  linarith only[h₁,h₂,hp]
 variable{d e d₁ e₁ b:ℚ}{ι:Type*}{T:Finset ι}{g:ι→ℚ}
@@ -451,10 +450,10 @@ theorem score(hs:0<s)(ht:s≤1)(hd:0≤d)(he:0≤e)
     nlinarith only[hs,mul_nonneg hs.le (sub_nonneg.mpr ht)]
    apply le_of_mul_le_mul_left _ hp
    have hg:=mul_le_mul_of_nonneg_left hscore (show 0≤3960*s by positivity)
-   have hm:=mul_le_mul_of_nonneg_left hmove (show 0≤10000-3960*s by linarith)
+   have hm:=mul_le_mul_of_nonneg_left hmove (show 0≤10000-3960*s by linarith only [ht])
    have hi:=mul_le_mul_of_nonneg_left h ha
    have hf:=mul_le_mul_of_nonneg_left hx₂
-    (show 0≤2640*s*(89/10)+(20000-7920*s) by linarith)
+    (show 0≤2640*s*(89/10)+(20000-7920*s) by linarith only [hs])
    have hl:2640*s≤3*scale s:=by
     unfold scale
     nlinarith only[hs,mul_nonneg hs.le (sub_nonneg.mpr ht)]
@@ -582,7 +581,7 @@ private theorem cut_rank(U W:Submodule k R)[Module.Finite k U][Module.Finite k W
   simpa using (LinearMap.range φ).finrank_le
  have hu:finrank k U≤finrank k W+a:=by
   have:=φ.finrank_range_add_finrank_ker
-  omega
+  clear * - hk hr this; omega
  have hu':(finrank k U:ℚ)≤finrank k W+(a:ℚ):=by exact_mod_cast hu
  exact hu'.trans (add_le_add_right (Nat.floor_le hc) _)
 private def after(U:Submodule k R)(p:R):=U.comap (LinearMap.mulLeft k p)
@@ -1364,7 +1363,7 @@ private theorem degree_clear(x:σ){u B:ℕ}
  rw[Nat.add_mul] at hm
  rw[ha,Nat.mul_add,Nat.sub_mul]
  have he:=Nat.mul_le_mul_right (degreeOf x D) hi'
- omega
+ clear * - hm he; omega
 /-- The quotient of the cleared j-th coefficient saves j times the degree
 of the reduced denominator in every variable, up to its full contribution. -/
 theorem degree_quotient(hD:D≠0)(hQ:clear D N δ (hasseDeriv j P)=D^j*Q)
@@ -1379,7 +1378,7 @@ theorem degree_quotient(hD:D≠0)(hQ:clear D N δ (hasseDeriv j P)=D^j*Q)
   MvPolynomial.degreeOf_pow_eq _ _ _ hD] at hh
  have hu:=Nat.mul_le_mul_left (δ-j) hw
  rw[Nat.sub_mul] at hu
- omega
+ clear * - hh hu; omega
 end Degrees
 section Projection
 variable{R k V:Type} [Field k][CommRing R][IsDomain R][IsGCDMonoid R][Algebra k R]

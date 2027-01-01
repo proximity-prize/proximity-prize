@@ -2,12 +2,12 @@
 import ProximityPrize.SubmissionLower.LegacyPart038
 import Mathlib.Algebra.Algebra.Subalgebra.Tower
 import Mathlib.RingTheory.Conductor
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 namespace SurfaceCanonical7000
-set_option autoImplicit false
 open LocalSurface2D7000 SurfaceAtlas7000 SurfaceBlowup7000 PointBlowup7000 SurfaceInter7000
 open IsLocalRing
 open scoped Polynomial
@@ -260,20 +260,20 @@ noncomputable def derX0(C:Type*)[Field C]:Derivation C (K0Field C) (K0Field C):=
  (derK0OfPolyDer C (polyCoeffDer (derRatFuncX C))).1
 noncomputable def derZ0(C:Type*)[Field C]:Derivation C (K0Field C) (K0Field C):=
  (derK0OfPolyDer C (polyDerivDer (C:=C) (A:=RatFunc C))).1
-lemma nbh3(C:Type*)[Field C]:derX0 C (K0Field.X0 C)=1:=by
+lemma nbE9(C:Type*)[Field C]:derX0 C (K0Field.X0 C)=1:=by
  have h1:K0Field.X0 C=(K0Field.equivRatFunc C).symm
    (algebraMap (RatFunc C)[X] (RatFunc (RatFunc C)) (Polynomial.C (RatFunc.X:RatFunc C))):=rfl
  rw[h1]
  unfold derX0
  rw[(derK0OfPolyDer C (polyCoeffDer (derRatFuncX C))).2,polyCoeffDer_C,derRatFuncX_X,
   map_one,map_one,map_one]
-lemma nb2W(C:Type*)[Field C]:derX0 C (K0Field.z0 C)=0:=by
+lemma nb96(C:Type*)[Field C]:derX0 C (K0Field.z0 C)=0:=by
  have h1:K0Field.z0 C=(K0Field.equivRatFunc C).symm
    (algebraMap (RatFunc C)[X] (RatFunc (RatFunc C)) Polynomial.X):=rfl
  rw[h1]
  unfold derX0
  rw[(derK0OfPolyDer C (polyCoeffDer (derRatFuncX C))).2,polyCoeffDer_X,map_zero,map_zero]
-lemma nb2X(C:Type*)[Field C]:derZ0 C (K0Field.X0 C)=0:=by
+lemma nb97(C:Type*)[Field C]:derZ0 C (K0Field.X0 C)=0:=by
  have h1:K0Field.X0 C=(K0Field.equivRatFunc C).symm
    (algebraMap (RatFunc C)[X] (RatFunc (RatFunc C)) (Polynomial.C (RatFunc.X:RatFunc C))):=rfl
  rw[h1]
@@ -282,7 +282,7 @@ lemma nb2X(C:Type*)[Field C]:derZ0 C (K0Field.X0 C)=0:=by
  change (K0Field.equivRatFunc C).symm (algebraMap (RatFunc C)[X] (RatFunc (RatFunc C))
   (Polynomial.C (RatFunc.X:RatFunc C)).derivative)=0
  rw[Polynomial.derivative_C,map_zero,map_zero]
-lemma nbh4(C:Type*)[Field C]:derZ0 C (K0Field.z0 C)=1:=by
+lemma nbF0(C:Type*)[Field C]:derZ0 C (K0Field.z0 C)=1:=by
  have h1:K0Field.z0 C=(K0Field.equivRatFunc C).symm
    (algebraMap (RatFunc C)[X] (RatFunc (RatFunc C)) Polynomial.X):=rfl
  rw[h1]
@@ -467,13 +467,13 @@ variable{C K:Type*} [Field C][Field K][Algebra C K]
 variable[Algebra (K0Field C) K][IsScalarTower C (K0Field C) K]
 variable[FiniteDimensional (K0Field C) K][Algebra.IsSeparable (K0Field C) K]
 lemma derX_X0:derX C K (algebraMap (K0Field C) K (K0Field.X0 C))=1:=by
- unfold derX;rw[extDerivation_algebraMap,nbh3,map_one]
+ unfold derX;rw[extDerivation_algebraMap,nbE9,map_one]
 lemma derX_z0:derX C K (algebraMap (K0Field C) K (K0Field.z0 C))=0:=by
- unfold derX;rw[extDerivation_algebraMap,nb2W,map_zero]
+ unfold derX;rw[extDerivation_algebraMap,nb96,map_zero]
 lemma derZ_X0:derZ C K (algebraMap (K0Field C) K (K0Field.X0 C))=0:=by
- unfold derZ;rw[extDerivation_algebraMap,nb2X,map_zero]
+ unfold derZ;rw[extDerivation_algebraMap,nb97,map_zero]
 lemma derZ_z0:derZ C K (algebraMap (K0Field C) K (K0Field.z0 C))=1:=by
- unfold derZ;rw[extDerivation_algebraMap,nbh4,map_one]
+ unfold derZ;rw[extDerivation_algebraMap,nbF0,map_one]
 lemma jac_self(u:K):jac (C:=C) u u=0:=by unfold jac;ring
 lemma jac_add_right(u v₁ v₂:K):jac (C:=C) u (v₁+v₂)=jac (C:=C) u v₁+jac (C:=C) u v₂:=by
  unfold jac;simp only[map_add];ring
@@ -503,25 +503,25 @@ lemma jac_blowup_right(u v:K)(hv:v≠0):
  simp only[Derivation.leibniz_div,smul_eq_mul]
  field_simp [hv]
  ring
-lemma na54:
+lemma nbs2:
   jac (C:=C) (algebraMap (K0Field C) K (K0Field.X0 C))
    (algebraMap (K0Field C) K (K0Field.z0 C))=1:=by
  unfold jac;rw[derX_X0,derZ_z0,derZ_X0,derX_z0];ring
-lemma ner2:
+lemma nc9z:
   jac (C:=C) (algebraMap (K0Field C) K (K0Field.X0 C))⁻¹
    (algebraMap (K0Field C) K (K0Field.z0 C)) =
    - (algebraMap (K0Field C) K (K0Field.X0 C))⁻¹^2:=by
  unfold jac
  rw[Derivation.leibniz_inv,Derivation.leibniz_inv,derX_X0,derZ_X0,derZ_z0,derX_z0]
  simp only[smul_eq_mul];ring
-lemma ner0:
+lemma nc9x:
   jac (C:=C) (algebraMap (K0Field C) K (K0Field.X0 C))
    (algebraMap (K0Field C) K (K0Field.z0 C))⁻¹ =
    - (algebraMap (K0Field C) K (K0Field.z0 C))⁻¹^2:=by
  unfold jac
  rw[Derivation.leibniz_inv,Derivation.leibniz_inv,derX_X0,derZ_X0,derZ_z0,derX_z0]
  simp only[smul_eq_mul];ring
-lemma ner1:
+lemma nc9y:
   jac (C:=C) (algebraMap (K0Field C) K (K0Field.X0 C))⁻¹
    (algebraMap (K0Field C) K (K0Field.z0 C))⁻¹ =
    (algebraMap (K0Field C) K (K0Field.X0 C))⁻¹^2 *
@@ -945,7 +945,7 @@ theorem jac_params_ne_zero_and_div_mem[IsAlgClosed C](S:SmoothProjSurface C K)
   have h1:=jac_div_div (C:=C) a₁.1 b₁.1 a₂.1 b₂.1 hb₁0 hb₂0
   have hX0':a₁.1/b₁.1=algebraMap (K0Field C) K (K0Field.X0 C):=hX0
   have hz0':a₂.1/b₂.1=algebraMap (K0Field C) K (K0Field.z0 C):=hz0
-  rw[hX0',hz0',na54,mul_one,hJ0 a₁ a₂,hJ0 a₁ b₂,hJ0 b₁ a₂,hJ0 b₁ b₂] at h1
+  rw[hX0',hz0',nbs2,mul_one,hJ0 a₁ a₂,hJ0 a₁ b₂,hJ0 b₁ a₂,hJ0 b₁ b₂] at h1
   simp only[mul_zero,sub_zero,add_zero] at h1
   exact mul_ne_zero (pow_ne_zero 2 hb₁0) (pow_ne_zero 2 hb₂0) h1
  have hjac_ne0:jac (C:=C) u.1 v.1≠0:=fun h0=>hJuv_ne0 (Subtype.ext (by
@@ -1123,8 +1123,8 @@ lemma finite_support_canonicalCoeff[IsAlgClosed C](S:SmoothProjSurface C K):
    exact(dvrOrd_nonneg_iff D.1 ha₂_ne).mpr (hAj_le_D a₂.2)
   have hle0:S.ordVal D (jac (C:=C) u.1 v.1)≤0:=by
    have h:=ordVal_jac_params_le S hPD hmax (x:=⟨_,hX0_in⟩) (y:=⟨_,hz0_in⟩)
-    (by rw[na54];exact one_ne_zero)
-   rw[na54,ordVal_one] at h
+    (by rw[nbs2];exact one_ne_zero)
+   rw[nbs2,ordVal_one] at h
    exact h
   have hs2_jac_in:s.1^2*jac (C:=C) u.1 v.1∈D.1:=by
    have h1:s.1*derX C K u.1∈P.1:=mul_der_mem_locSubalgebra (p:=m) (D:=derX C K) hsX u.2
@@ -1208,16 +1208,16 @@ theorem effective_different_nonneg[IsAlgClosed C](S:SmoothProjSurface C K):
    by_cases hz:0≤S.ordVal D zk
    · have hz_in:zk∈D.1:=(dvrOrd_nonneg_iff D.1 hzk0).mp hz
      have hle:=ordVal_jac_params_le S hPD hmax (x:=⟨Xk,hX_in⟩) (y:=⟨zk,hz_in⟩)
-      (by rw[na54];exact one_ne_zero)
-     rw[na54,ordVal_one] at hle
+      (by rw[nbs2];exact one_ne_zero)
+     rw[nbs2,ordVal_one] at hle
      have hmX:max 0 (- S.ordVal D Xk)=0:=max_eq_left (by omega)
      have hmz:max 0 (- S.ordVal D zk)=0:=max_eq_left (by omega)
      rw[hmX,hmz];omega
    · have hz_inv_in:zk⁻¹∈D.1:=
       (dvrOrd_nonneg_iff D.1 (inv_ne_zero hzk0)).mp (by change 0≤S.ordVal D zk⁻¹;rw[ordVal_inv S D hzk0];omega)
-     have hne:jac (C:=C) Xk zk⁻¹≠0:=by rw[ner0];exact neg_ne_zero.mpr (pow_ne_zero 2 (inv_ne_zero hzk0))
+     have hne:jac (C:=C) Xk zk⁻¹≠0:=by rw[nc9x];exact neg_ne_zero.mpr (pow_ne_zero 2 (inv_ne_zero hzk0))
      have hle:=ordVal_jac_params_le S hPD hmax (x:=⟨Xk,hX_in⟩) (y:=⟨zk⁻¹,hz_inv_in⟩) hne
-     rw[ner0,ordVal_neg,ordVal_pow S D (inv_ne_zero hzk0) 2,ordVal_inv S D hzk0] at hle
+     rw[nc9x,ordVal_neg,ordVal_pow S D (inv_ne_zero hzk0) 2,ordVal_inv S D hzk0] at hle
      have hmX:max 0 (- S.ordVal D Xk)=0:=max_eq_left (by omega)
      have hmz:max 0 (- S.ordVal D zk)= - S.ordVal D zk:=max_eq_right (by omega)
      rw[hmX,hmz];omega
@@ -1225,18 +1225,18 @@ theorem effective_different_nonneg[IsAlgClosed C](S:SmoothProjSurface C K):
     (dvrOrd_nonneg_iff D.1 (inv_ne_zero hXk0)).mp (by change 0≤S.ordVal D Xk⁻¹;rw[ordVal_inv S D hXk0];omega)
    by_cases hz:0≤S.ordVal D zk
    · have hz_in:zk∈D.1:=(dvrOrd_nonneg_iff D.1 hzk0).mp hz
-     have hne:jac (C:=C) Xk⁻¹ zk≠0:=by rw[ner2];exact neg_ne_zero.mpr (pow_ne_zero 2 (inv_ne_zero hXk0))
+     have hne:jac (C:=C) Xk⁻¹ zk≠0:=by rw[nc9z];exact neg_ne_zero.mpr (pow_ne_zero 2 (inv_ne_zero hXk0))
      have hle:=ordVal_jac_params_le S hPD hmax (x:=⟨Xk⁻¹,hX_inv_in⟩) (y:=⟨zk,hz_in⟩) hne
-     rw[ner2,ordVal_neg,ordVal_pow S D (inv_ne_zero hXk0) 2,ordVal_inv S D hXk0] at hle
+     rw[nc9z,ordVal_neg,ordVal_pow S D (inv_ne_zero hXk0) 2,ordVal_inv S D hXk0] at hle
      have hmX:max 0 (- S.ordVal D Xk)= - S.ordVal D Xk:=max_eq_right (by omega)
      have hmz:max 0 (- S.ordVal D zk)=0:=max_eq_left (by omega)
      rw[hmX,hmz];omega
    · have hz_inv_in:zk⁻¹∈D.1:=
       (dvrOrd_nonneg_iff D.1 (inv_ne_zero hzk0)).mp (by change 0≤S.ordVal D zk⁻¹;rw[ordVal_inv S D hzk0];omega)
      have hne:jac (C:=C) Xk⁻¹ zk⁻¹≠0:=by
-      rw[ner1];exact mul_ne_zero (pow_ne_zero 2 (inv_ne_zero hXk0)) (pow_ne_zero 2 (inv_ne_zero hzk0))
+      rw[nc9y];exact mul_ne_zero (pow_ne_zero 2 (inv_ne_zero hXk0)) (pow_ne_zero 2 (inv_ne_zero hzk0))
      have hle:=ordVal_jac_params_le S hPD hmax (x:=⟨Xk⁻¹,hX_inv_in⟩) (y:=⟨zk⁻¹,hz_inv_in⟩) hne
-     rw[ner1,ordVal_mul S D (pow_ne_zero 2 (inv_ne_zero hXk0)) (pow_ne_zero 2 (inv_ne_zero hzk0)),
+     rw[nc9y,ordVal_mul S D (pow_ne_zero 2 (inv_ne_zero hXk0)) (pow_ne_zero 2 (inv_ne_zero hzk0)),
       ordVal_pow S D (inv_ne_zero hXk0) 2,ordVal_pow S D (inv_ne_zero hzk0) 2,
       ordVal_inv S D hXk0,ordVal_inv S D hzk0] at hle
      have hmX:max 0 (- S.ordVal D Xk)= - S.ordVal D Xk:=max_eq_right (by omega)

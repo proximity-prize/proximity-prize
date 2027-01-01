@@ -3,12 +3,12 @@ import ProximityPrize.SubmissionLower.LegacyPart179
 import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 import Mathlib.FieldTheory.Minpoly.Field
 import ArkLib.ToMathlib.RingTheory.MvPolynomial.CoefficientEvaluation
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 namespace Koala7000.StaticSurface
-set_option autoImplicit false
 open Polynomial MvPolynomial Finset
 open K1 (I K node)
 open K1_14 (L liftPoly)

@@ -1,10 +1,10 @@
 import ProximityPrize.SubmissionLower.LegacyPart160
 import ProximityPrize.SubmissionLower.LegacyPart182
+set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 section
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
@@ -83,9 +83,9 @@ section
 namespace P1_7_1
 open K1_14 (Shape shapeSum)
 open scoped BigOperators
-def poleRows(s:Shape):ℕ:=
+noncomputable def poleRows(s:Shape):ℕ:=
  shapeSum s (fun q _=>s.B+s.J-q)
-def nodeRows(s:Shape):ℕ:=
+noncomputable def nodeRows(s:Shape):ℕ:=
  262144*shapeSum s (fun q j=>s.m+min q s.J-(q+2*j))
 def columnCount(B J t q:ℕ):ℕ:=
  let low:=J-t
@@ -151,7 +151,7 @@ theorem zero_of_strict_cutoff{h}(hhi:h≤131070){D:PoleData h}
  have hweights:(i+j)*(131071+h)=(i+j)*(2*h)+(i+j)*(131071-h):=by
   rw[←Nat.mul_add]
   congr 1
-  omega
+  clear * - hhi; omega
  have hj:j≤(i+j)*(131071-h):=(Nat.le_add_left j i).trans
   (by simpa using Nat.mul_le_mul_left (i+j) (show 1≤131071-h by omega))
  rw[hweights] at hlt
@@ -179,7 +179,7 @@ theorem telescope{h:ℕ}(hraw:h≤131070){D:PoleData h}
   have hr:=(boundaryMap Crt word s (W+1)).finrank_range_add_finrank_ker
   have ha:=boundary_rank_le Crt word s (W+1)
   have hb:=ker_step_le Crt word s W
-  omega
+  clear * - ih hr ha hb; omega
 end
 section
 open Polynomial
@@ -262,7 +262,7 @@ private theorem simple_rank_le(hlocal:c1)
  have hf:=f.finrank_range_add_finrank_ker
  have hm:=M.mulVecLin.finrank_range_add_finrank_ker
  unfold Matrix.rank
- omega
+ clear * - hn hr hf hm; omega
 theorem pole_bound(hlocal:c1){h:ℕ}(hpos:0<h)(hchar:h<K1.p)
   {D:PoleData h}(Crt:CRTLift D)(word:I→ L)(s:Shape)(hs:s.B<K1.p)(W:ℕ):
   Module.finrank L (contacted h word s W) ≤
@@ -314,7 +314,7 @@ theorem pole_bound(hlocal:c1){h:ℕ}(hpos:0<h)(hchar:h<K1.p)
  rw[Module.finrank_pi,Fintype.card_fin] at hdf
  change Module.finrank L (LinearMap.range f)≤_ at hrank
  change d≤_
- omega
+ clear * - hkd hdf hrank; omega
 end
 end
 end P1_7_1
@@ -389,7 +389,7 @@ theorem jet_bounds(s:Shape)(t:Offset s)(q:Grade s)(i:ℕ)
  have htl:t.val<s.B+2*s.J:=t.isLt
  unfold firstJet
  rw[le_min_iff]
- omega
+ clear * - hi hj ht htl; omega
 private abbrev AllPivots(s:Shape):=Σ t:Offset s,Pivot s t
 private abbrev AllLocalRows(s:Shape):=Σ q:Grade s,LocalRow s q.val
 private def toLocal(s:Shape)(r:AllPivots s):AllLocalRows s:=
@@ -405,7 +405,7 @@ private def toLocal(s:Shape)(r:AllPivots s):AllLocalRows s:=
   have hjJ:=hj.trans (min_le_right _ _)
   have hq:=q.isLt
   dsimp[x,j,firstJet,outputLength] at *
-  omega
+  clear * - h hjJ hq; omega
  ⟨q,⟨x,hrow⟩,⟨j,Nat.lt_succ_of_le hj⟩⟩
 private theorem toLocal_injective(s:Shape):Function.Injective (toLocal s):=by
  rintro ⟨t,q,i⟩ ⟨t',q',i'⟩ h
@@ -418,7 +418,7 @@ private theorem toLocal_injective(s:Shape):Function.Injective (toLocal s):=by
  have ht:t=t':=by
   apply Fin.ext
   unfold firstJet at hx hj
-  omega
+  clear * - hx hj; omega
  subst t'
  subst q'
  have hi:i=i':=Fin.ext (by omega)
@@ -431,25 +431,25 @@ private theorem toLocal_surjective(s:Shape):Function.Surjective (toLocal s):=by
  have hj:j.val≤ min q.val s.J:=Nat.lt_succ_iff.mp j.isLt
  have hjq:=hj.trans (min_le_left _ _)
  have hjJ:=hj.trans (min_le_right _ _)
- let t:Offset s:=⟨x.val+s.J-j.val,by omega⟩
+ let t:Offset s:=⟨x.val+s.J-j.val,by clear * - hx hj hjq hjJ; omega⟩
  have ht:t.val+j.val=x.val+s.J:=by dsimp[t];omega
  have hfirst:firstJet s t≤j.val:=by unfold firstJet;omega
  let i:=j.val-firstJet s t
  have hji:firstJet s t+i=j.val:=by dsimp[i];omega
- have hhigh:j.val≤ s.B+2*s.J-1-t.val:=by omega
+ have hhigh:j.val≤ s.B+2*s.J-1-t.val:=by clear * - hx hj hjq hjJ ht hfirst hji; omega
  have hcol:i<columnCount s.B s.J t.val q.val:=by
   unfold columnCount
   change i< min q.val (min s.J (s.B+2*s.J-1-t.val))+1-firstJet s t
   have hmin:=le_min hjq (le_min hjJ hhigh)
-  omega
+  clear * - hx hj hjq hjJ hji hmin; omega
  have hrow:i<outputLength s t q:=by
   unfold outputLength
   unfold firstJet at hji
-  omega
+  clear * - hq hx hj hjq hjJ ht hfirst hji; omega
  let r:AllPivots s:=⟨t,q,⟨i,lt_min hcol hrow⟩⟩
  refine⟨r,Sigma.ext rfl (heq_of_eq (Prod.ext (Fin.ext ?_) (Fin.ext ?_)))⟩
  · change t.val+(firstJet s t+i)-s.J=x.val
-   omega
+   clear * - hx hj hjq hjJ ht hji; omega
  · exact hji
 private theorem allPivots_card(s:Shape):
   Fintype.card (AllPivots s)=poleRows s:=by
@@ -701,7 +701,7 @@ theorem bounded_pole_minors(F:Type)[Field F](s:Shape)(t:Offset s)(a b c:F)
    have hm:=Polynomial.natDegree_mul_le (p:=C m) (q:=N^d)
    rw[Polynomial.natDegree_C,zero_add] at hm
    change (C m*N^d*D^(δ-d)).natDegree≤δ
-   omega
+   clear * - hd hNd hDd hg hm; omega
  · have hmapped:((poleMatrix s t (1:F)).submatrix id e).map (algebraMap F (OneSeedFrac F)) =
      (poleMatrix s t (1:OneSeedFrac F)).submatrix id e:=by
     ext i j
@@ -911,12 +911,12 @@ private theorem column_index(s:Shape)(t:Offset s)(q:Grade s)(j:ℕ)
   (hx:t.val+j-s.J<s.B+s.J):
   j-firstJet s t<columnCount s.B s.J t.val q.val:=by
  have ht:=t.isLt
- have hhigh:j≤ s.B+2*s.J-1-t.val:=by omega
+ have hhigh:j≤ s.B+2*s.J-1-t.val:=by clear * - hx ht; omega
  have hmin:=le_min (hj.trans (min_le_left _ _))
   (le_min (hj.trans (min_le_right _ _)) hhigh)
  change j-firstJet s t< min q.val (min s.J (s.B+2*s.J-1-t.val))+1 -
   firstJet s t
- omega
+ clear * - hfirst hmin; omega
 private theorem columnCount_le(s:Shape)(t:Offset s){q q':Grade s}
   (h:q.val≤q'.val):
   columnCount s.B s.J t.val q.val≤columnCount s.B s.J t.val q'.val:=by
@@ -975,10 +975,10 @@ private theorem pivot_read{F:Type} [Field F](s:Shape)(t:Offset s)
      have hj:j≤q.val:=(jet_bounds s t q a.val a.isLt).1.trans (min_le_left _ _)
      have hp:q'.val-q.val=p.val:=by
       change q.val+p.val-q.val=p.val
-      omega
+      clear * -; omega
      have hOrd:q'.val-j=q.val-j+p.val:=by
       change q.val+p.val-j=q.val-j+p.val
-      omega
+      clear * - hj hp; omega
      change (if q.val≤q'.val∧j≤q.val then
       ((j.choose i.val:SeedFrac F)*((q'.val-j).choose (q.val-j):SeedFrac F)) *
        z^(q'.val-q.val) else 0) *
@@ -1024,9 +1024,9 @@ private theorem coeff_read{F:Type} [Field F](s:Shape)(t:Offset s)
    have hshift:q.val-j+k.val≤l:=by
     have hfirst:s.J≤t.val+j:=by
      dsimp[j,firstJet]
-     omega
-    omega
-   have hx:l-(q.val-j+k.val)=t.val+j-s.J:=by omega
+     clear * - ht; omega
+    clear * - ht hj hfirst; omega
+   have hx:l-(q.val-j+k.val)=t.val+j-s.J:=by clear * - ht hj hshift; omega
    change (if k.val≤j∧q.val-j+k.val≤l then
     (j.choose k.val:SeedFrac F)*(localSlots s α z P q (slotEmbedding s t q a)).coeff
      (l-(q.val-j+k.val)) else 0)=_
@@ -1043,8 +1043,8 @@ private theorem coeff_read{F:Type} [Field F](s:Shape)(t:Offset s)
      have hjmin:j.val≤ min q.val s.J:=Nat.lt_succ_iff.mp j.isLt
      have hjq:=hjmin.trans (min_le_left _ _)
      have hshift:=h.2
-     have hfirst:firstJet s t≤j.val:=by unfold firstJet;omega
-     have hx:t.val+j.val-s.J<s.B+s.J:=by omega
+     have hfirst:firstJet s t≤j.val:=by unfold firstJet;clear * - ht h hjq; omega
+     have hx:t.val+j.val-s.J<s.B+s.J:=by clear * - hl ht hjq; omega
      let a:JetIndex s t q:=⟨j.val-firstJet s t,column_index s t q j.val hjmin hfirst hx⟩
      apply hj a
      apply Fin.ext
@@ -1064,9 +1064,9 @@ theorem proof:P1_7_1_1.c1:=by
  apply Polynomial.X_pow_dvd_iff.mpr
  intro l hl
  by_cases ht:q.val+k.val≤l+s.J
- · let t:Offset s:=⟨l+s.J-(q.val+k.val),by omega⟩
+ · let t:Offset s:=⟨l+s.J-(q.val+k.val),by clear * - hl ht; omega⟩
    have ht':t.val+q.val+k.val=l+s.J:=by dsimp[t];omega
-   have hk:k.val<outputLength s t q:=by unfold outputLength;omega
+   have hk:k.val<outputLength s t q:=by unfold outputLength;clear * - hl ht ht'; omega
    rw[coeff_read s t α z P q k l hl ht']
    let v (j:JetIndex s t q):=
     translatedCoeff α z P q (firstJet s t+j.val) (t.val+(firstJet s t+j.val)-s.J)
@@ -1218,7 +1218,7 @@ private theorem twice_at_derivative{m B J j:ℕ}(hm:2*J≤ m)
     unfold atNode
     rw[min_eq_left (mem_Ico.mp hq).2.le]
     dsimp[d]
-    omega
+    clear * - hm hj; omega
    _=_:=by simp[Nat.card_Ico]
  have htail:(∑q∈Ico J (B+1),atNode m J q j) =
    ∑i∈range d,(d-i):=by
@@ -1230,16 +1230,16 @@ private theorem twice_at_derivative{m B J j:ℕ}(hm:2*J≤ m)
     unfold atNode
     rw[min_eq_right (by omega:J≤J+i)]
     dsimp[d]
-    omega
+    clear * -; omega
    _=_:=by
     symm
-    apply sum_subset (range_mono (show d≤B+1-J by dsimp[d];omega))
+    apply sum_subset (range_mono (show d≤B+1-J by dsimp[d];clear * - hB; omega))
     intro i _ hi
     have hdi:d≤ i:=by simpa only[mem_range,not_lt] using hi
     exact Nat.sub_eq_zero_of_le hdi
  rw[←sum_Ico_consecutive (atNode m J · j) hj (show J≤B+1 by omega),
   hhead,htail,mul_add,twice_descending]
- have hd:d=(m-2*J)+2*(J-j):=by dsimp[d];omega
+ have hd:d=(m-2*J)+2*(J-j):=by dsimp[d];clear * - hm hj; omega
  rw[hd]
  unfold twiceGrade
  ring
@@ -1372,7 +1372,7 @@ private theorem ramp_excess(N k a:ℕ):
  rw[←product_sum]
  congr 1
  exact sum_congr rfl fun i _=>by
-  rw[show s+i-k=s-k+i by omega,show ramp a (s+i)=s+1-a+i by unfold ramp;omega]
+  rw[show s+i-k=s-k+i by omega,show ramp a (s+i)=s+1-a+i by unfold ramp;clear * - hs₂; omega]
 private theorem column_row(B J t q:ℕ):
   columnCount B J t q+ramp (low J t+width B J t) q=ramp (low J t) q:=by
  unfold columnCount ramp width low high
@@ -1388,7 +1388,7 @@ private theorem pivot_row(B J t q:ℕ):
  let w:=width B J t
  let h:=peak B J t
  change columnCount B J t q+ramp (a+w) q=ramp a q at hc
- have hae:a≤e:=by dsimp[a,e,low,edge];omega
+ have hae:a≤e:=by dsimp[a,e,low,edge];clear * -; omega
  have hh:h=min w ((e-a+1)/2):=rfl
  have hp:pivotCount B J t q=min (columnCount B J t q) (e-q):=by
   unfold pivotCount
@@ -1397,10 +1397,10 @@ private theorem pivot_row(B J t q:ℕ):
   ramp a q+ramp (e+1) q
  simp only[ramp] at hc ⊢
  by_cases hq:q<a+h
- · omega
+ · clear * - hc hae hh hp hq; omega
  · by_cases hq':q<e+1-h
-   · omega
-   · omega
+   · clear * - hc hae hh hp hq hq'; omega
+   · clear * - hc hae hh hp hq hq'; omega
 private theorem pivot_volume(B J t:ℕ)(f stat:ℕ→ℕ)
   (hs:∀a,stat a=6*(∑q∈range (B+1),f q*ramp a q)):
   6*(∑q∈range (B+1),f q*pivotCount B J t q)=pivotVolume6 B J t stat:=by
@@ -1414,7 +1414,7 @@ private theorem pivot_volume(B J t:ℕ)(f stat:ℕ→ℕ)
   intro q _
   simp only[←Nat.mul_add,pivot_row]
  simp only[sum_add_distrib] at heq
- omega
+ clear * - heq; omega
 theorem column_volume(B J t:ℕ)(f stat:ℕ→ℕ)
   (hs:∀a,stat a=6*(∑q∈range (B+1),f q*ramp a q)):
   6*(∑q∈range (B+1),f q*columnCount B J t q)=columnVolume6 B J t stat:=by
@@ -1469,8 +1469,8 @@ private theorem offset_zero(B J t:ℕ)(ht:t<J):offsetMoment B J t=0:=by
   have hq':=mem_range.mp hq
   have hc:columnCount B J t q≤t+1:=by
    dsimp only[columnCount]
-   omega
-  exact min_eq_left (hc.trans (by omega))
+   clear * - ht; omega
+  exact min_eq_left (hc.trans (by clear * - ht hq'; omega))
  unfold offsetMoment
  dsimp only
  apply Nat.sub_eq_zero_of_le
@@ -1761,7 +1761,7 @@ private theorem rectExponents_injective(h:ℕ)(s:Shape)(W:ℕ)(U:Fin 2→ℕ):
    a.val=a'.val∧axisExponent b=axisExponent b':=by simpa[rectExponents] using he
  have hqj:=(Nat.le_of_lt_succ j.isLt).trans (min_le_left _ _)
  have hq'j':=(Nat.le_of_lt_succ j'.isLt).trans (min_le_left _ _)
- have hq:q=q':=Fin.ext (by omega)
+ have hq:q=q':=Fin.ext (by clear * - hj hi hqj hq'j'; omega)
  subst q'
  have hje:j=j':=Fin.ext hj
  subst j'
@@ -1870,7 +1870,7 @@ namespace KoalaRect
 open K1_14 (Shape shapeSum)
 def rectSlots(U d:Fin 2→ℕ)(r:ℕ):ℕ:=
  (U 0+1-r*d 0)*(U 1+1-r*d 1)
-def rectGain(A h:ℕ)(s:Shape)(E:ℕ)(U d:Fin 2→ℕ):ℕ:=
+noncomputable def rectGain(A h:ℕ)(s:Shape)(E:ℕ)(U d:Fin 2→ℕ):ℕ:=
  shapeSum s fun q j=>
   let g:=(q-j)/E
   let x:=s.m*A+j-q*(131071-h)
@@ -1895,7 +1895,7 @@ open scoped BigOperators
 open K1_14_4 (sum_slot_drops sum_interval power_threshold shapeSum_swap)
 def rectPower(A h:ℕ)(s:Shape)(W:ℕ):ℕ:=1+(s.m*A-1-W)/(2*h)
 def rectKept(U d:Fin 2→ℕ)(g r:ℕ):ℕ:=if r≤g then rectSlots U d r else 0
-def rectCapacity(A h:ℕ)(s:Shape)(E:ℕ)(U d:Fin 2→ℕ)(W:ℕ):ℕ:=
+noncomputable def rectCapacity(A h:ℕ)(s:Shape)(E:ℕ)(U d:Fin 2→ℕ)(W:ℕ):ℕ:=
  shapeSum s fun q j=>
   if q*(131071-h)≤W+j then rectKept U d ((q-j)/E) (rectPower A h s W-j) else 0
 def rectGrade(A h:ℕ)(s:Shape)(E:ℕ)(U d:Fin 2→ℕ)(W j:ℕ):ℕ:=
@@ -1911,7 +1911,7 @@ private theorem rectGrade_sum(k B W j r E:ℕ)(U d:Fin 2→ℕ)(hk:0<k)(he:0<E):
    Ico (j+r*E) (min (B+1) ((W+j)/k+1)):=by
   ext q
   simp only[mem_filter,mem_Ico,hq,hr,lt_min_iff]
-  omega
+  clear * -; omega
  simp_rw [rectKept, ←ite_and]
  rw[←sum_filter,hI,sum_const,Nat.nsmul_eq_mul,Nat.card_Ico,gradeWidth,Nat.sub_sub]
 theorem rectCapacity_eq(A h:ℕ)(s:Shape)(E:ℕ)(U d:Fin 2→ℕ)(W:ℕ)
@@ -2088,7 +2088,7 @@ theorem rank_rect_multiples_le(C:Submodule FX Equation){g:Equation}(hg:g≠0)
      rw[axisDegree_mul hg hq] at hu
      have hs:=hspent z
      dsimp[u]
-     omega
+     clear * - hu hs; omega
     refine⟨⟨flatten q,flatten_mem_quotientSupport hqY hqU⟩, ?_⟩
     change g*flatten.symm (flatten q)=g*q
     rw[AlgEquiv.symm_apply_apply]
@@ -2166,7 +2166,7 @@ theorem rectContact_finrank_le(step B J k E W:ℕ)(U d:Fin 2→ℕ)
      · rw[←hj,coeff_natDegree,hj]
        have hle:=(Nat.le_div_iff_mul_le hk).2 hwidth
        unfold gradeWidth
-       omega
+       clear * - hB hle; omega
      · rwa[←hj,coeff_natDegree]
  · intro P hp
    by_cases hn:P=0
@@ -2235,7 +2235,7 @@ private theorem rect_gen_mem(s:Shape)(U:Fin 2→ℕ)(q k a:ℕ)(e:Fin 2 →₀ �
  · obtain⟨i,rfl⟩:=exists_axisIndex e he
    exact Submodule.subset_span
     ⟨(⟨⟨q,Nat.lt_succ_of_le hq⟩,⟨⟨k,Nat.lt_succ_of_le hk⟩,⟨a,ha⟩⟩⟩,i),rfl⟩
- · rw[LinearMap.mem_ker.mp (high_gen s q (min q s.J) k a e (by omega))]
+ · rw[LinearMap.mem_ker.mp (high_gen s q (min q s.J) k a e (by clear * - hd ha; omega))]
    exact(rectSpan s U).zero_mem
 private theorem shifted_rect_mem(s:Shape)(U:Fin 2→ℕ)(a b j:ℕ)(e:Fin 2 →₀ ℕ)
   (hq:b+j≤ s.B)(hj:j≤ s.J)(he:∀z,e z≤U z):
@@ -2246,12 +2246,12 @@ private theorem shifted_rect_mem(s:Shape)(U:Fin 2→ℕ)(a b j:ℕ)(e:Fin 2 →�
  have hjd:j≤d:=le_min (Nat.le_add_left _ _) hj
  let p:=K1_14_1_6.seedC (MvPolynomial.monomial e 1)*K1_14_1_6.sx^a*K1_14_1_6.sv^j*shiftedY^(q-d)
  have hpow:shiftedY^b=shiftedY^(q-d)*shiftedY^(d-j):=by
-  rw[←pow_add,show q-d+(d-j)=b by dsimp only[q] at *;omega]
+  rw[←pow_add,show q-d+(d-j)=b by dsimp only[q] at *;clear * - hd hjd; omega]
  have hexpand:p*(K1_14_1_6.sy+K1_14_1_6.sx*K1_14_1_6.sv)^(d-j)∈rectPreimage s U:=by
   apply mul_add_pow_mem
   intro k hk
-  have hV:d-k=j+(d-j-k):=by omega
-  have hgen:=rect_gen_mem s U q k (a+(d-j-k)) e hq (by omega) he
+  have hV:d-k=j+(d-j-k):=by clear * - hjd hk; omega
+  have hgen:=rect_gen_mem s U q k (a+(d-j-k)) e hq (by clear * - hjd hk hV; omega) he
   change localGen q d k (a+(d-j-k)) e∈_ at hgen
   rw[localGen,hV] at hgen
   dsimp only[p]
@@ -2339,7 +2339,7 @@ theorem rectPhysical_bound(h:ℕ)(word:I→ L)(s:Shape)(W:ℕ)(U:Fin 2→ℕ):
    smul_eq_mul,P1_7_1.nodeRows]
   ac_rfl
  have hr:=(LinearMap.range f).finrank_le.trans htarget
- omega
+ clear * - hk hn hr; omega
 end
 end KoalaRect
 end Merged_KoalaRectPhysical
@@ -2444,7 +2444,7 @@ theorem rectTelescope{h:ℕ}(hraw:h≤131070){D:PoleData h}
   have hr:=F.finrank_range_add_finrank_ker
   have ha:=rectBoundary_rank Crt word s (W+1) U
   change Module.finrank L F.range≤_ at ha
-  omega
+  clear * - ih hker hr ha; omega
 theorem rectAmbient_volume(h:ℕ)(s:Shape)(W:ℕ)(U:Fin 2→ℕ)
   (hraw:h≤131071)(hbox:U 0+U 1≤ s.U)(hw:rawWidthCond h s W):
   Module.finrank L (rectAmbient h s W U) =
@@ -2497,7 +2497,7 @@ theorem checked(t:Bank){m B J N M:ℕ}
   (hchar:B<K1.p)(hbound:momentEstimate B J=M):BankOK t:=by
  have h:=six_nodeRows t.shape (by rw[hm,hJ];exact hmJ) (by rw[hm,hJ,hB];exact hJB)
  rw[hm,hJ,hnode, ←hN] at h
- refine⟨by omega, ?_⟩
+ refine⟨by clear * - hN hnode h; omega, ?_⟩
  rw[hB,hJ,hM]
  exact⟨(grouped_bound _ _).trans hbound.le,hchar⟩
 end P3_7_1
@@ -2530,8 +2530,6 @@ end
 end
 section
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
@@ -2629,7 +2627,7 @@ theorem diagonal(J R:ℕ)(f:ℕ→ℕ→ℤ):
    congr 1
    ext t
    simp only[mem_Ico,mem_filter,mem_range]
-   omega
+   clear * - ha'; omega
   _= ∑t∈range (J+R+1), ∑a∈range (R+1),
     if a≤t∧t-a≤J then f (t-a) a else 0:=sum_comm
   _=_:=by
@@ -2653,7 +2651,7 @@ theorem lt_linearEnd(base step bound cap i:ℕ):
    · simp[hs,hb]
    · rw[ite_eq_right hs,lt_min_iff,Nat.lt_succ_iff,
       Nat.le_div_iff_mul_le (Nat.pos_of_ne_zero hs),Nat.mul_comm i step]
-     omega
+     clear * - hb; omega
  · rw[ite_eq_right hb]
    omega
 end
@@ -2848,11 +2846,11 @@ theorem Core.window_eq(C:Core)(x c:ℕ):
    have hab:=(mem_Ico.mp ha).2
    obtain⟨han,hfix⟩:=(lt_switchEnd C x c a).mp hab
    have hav:=((lt_nonemptyEnd C x c a).mp han).2
-   rw[show min x (C.column-(C.offset+C.step*a))=x by omega] at hav
+   rw[show min x (C.column-(C.offset+C.step*a))=x by clear * - hfix hav; omega] at hav
    have hv:=windowCubic_eq ⟨(c:ℤ),1⟩ ⟨(x:ℤ),0⟩ C.countLine C.widthLine (-1)
     C.widthSlope a (a+c) x (by simp[Line.at,add_comm]) (by simp[Line.at]) hav.le
    rw[hv]
-   simp only[f,Core.slice,min_eq_left (by omega:x≤C.column-(C.offset+C.step*a)),Core.term]
+   simp only[f,Core.slice,min_eq_left (by clear * - hfix hav; omega:x≤C.column-(C.offset+C.step*a)),Core.term]
    simp only[neg_one_mul, ←sub_eq_add_neg]
    ring
  · apply sum_congr rfl
@@ -2862,7 +2860,7 @@ theorem Core.window_eq(C:Core)(x c:ℕ):
    have hfall:C.column-(C.offset+C.step*a)≤x:=by
     by_contra! h
     exact(not_lt_of_ge ha₁) ((lt_switchEnd C x c a).mpr ⟨ha₂,by omega⟩)
-   have hle:C.offset+C.step*a≤C.column:=by omega
+   have hle:C.offset+C.step*a≤C.column:=by clear * - hav hfall; omega
    rw[min_eq_right hfall] at hav
    have hv:=windowCubic_eq ⟨(c:ℤ),1⟩
     ⟨(C.column:ℤ)-C.offset,-(C.step:ℤ)⟩ C.countLine C.widthLine (-1)
@@ -2887,7 +2885,7 @@ theorem Core.prefix_eq(C:Core)(x J:ℕ):
     (fun t=>a+c≤t∧t+(C.offset+C.step*a)<C.column):=by
   ext t
   simp only[Core.slice,mem_Ico,lt_min_iff,mem_filter,mem_range]
-  omega
+  clear * -; omega
  simp_rw [hfilter,mul_sum,sum_filter, ←sum_sub_distrib]
  apply sum_congr rfl
  intro t _

@@ -1,8 +1,56 @@
-import ProximityPrize.SubmissionLower.TicketCost18
-import ProximityPrize.SubmissionLower.CoverPack
+import ProximityPrize.SubmissionLower.EightLinearCheck
+import ProximityPrize.SubmissionLower.QuickOrdinary
+import ProximityPrize.SubmissionLower.RowBounds
 set_option Elab.async false
 set_option linter.all false
 set_option autoImplicit false
+private theorem Dp{p:Prop}(h:p:=by decide):p:=h
+section
+namespace Aster71.Step14.CoverPack
+open Bevel
+-- Each knot stores a 20-bit abscissa followed by a 31-bit ordinate.
+def knots:ℕ→ℕ→ List Swell.Node
+ | 0,_=>[]
+ | n+1,v=>⟨v%1048576,(v/1048576)%2147483648⟩ :: knots n (v/2251799813685248)
+-- The fourteen fields below precede the nodes for the fast and slow grids.
+-- They encode a,w,z,p,R,l,d,c,alt,cut and the two origins and lengths.
+def sh(v:ℕ):Sheet:=
+ let n:=(v/509258994083621521567111422102344540262867098416484062659035112338595324940834176545849344)%256
+ let m:=(v/34996011596528190789960035633881941845650710894291398982812329702559247987190014771576210832368861184)%64
+ let r:=v/2239744742177804210557442280568444278121645497234649534899989100963791871180160945380877493271607115776
+ ⟨(v/1)%4194304,(v/4194304)%1048576,(v/4398046511104)%1048576,(v/4611686018427387904)%1048576,(v/4835703278458516698824704)%524288,(v/2535301200456458802993406410752)%33554432,(v/85070591730234615865843651857942052864)%65536,(v/5575186299632655785383929568162090376495104)%309485009821345068724781056,(v/1725436586697640946858688965569256363112777243042596638790631055949824)%8388608,(v/14474011154664524427946373126085988481658748083205070504932198000989141204992)%262144,
+  ⟨(v/3794275180128377091639574036764685364535950857523710002444946112771297432041422848)%134217728,knots n r⟩,⟨(v/130370302485407109521180524058200202307293977194619920040712988758680403184853549195737432064)%268435456,knots m (r/(2251799813685248^n))⟩⟩
+-- A row begins with the upper endpoint, trim, stride, charge and order.
+-- The previous endpoint supplies the lower bound. The variable tail stores
+-- the excess over the minimum level, the wage and any explicit grant pair.
+def window(T:Stipend)(b h i a v:ℕ):Window:=
+ let j:=v%4194304
+ let y:=(v/4194304)%524288
+ let e:=(v/2199023255552)%65536
+ let c:=(v/144115188075855872)%604462909807314587353088
+ let M:=(v/87112285931760246646623899502532662132736)%32
+ let t:=v/2787593149816327892691964784081045188247552
+ let w:=if t%2=0 then t/2 else t/4194304
+ let d:=if t%2=0 then 0 else (t/2)%2097152
+ let m:=(e*(j+47215-h)+j+131071*(a-b)+178285)/178286-1+d
+ let B:=w%1180591620717411303424
+ let p:=w/1180591620717411303424
+ let C:=if p=0 then (T.floorAt M-Vault.level M j)*B/262144 else (p-1)%4722366482869645213696
+ let decayAmount:=if p=0 then (T.depthAt M*B+262143)/262144 else (p-1)/4722366482869645213696
+ ⟨i,j,y,m,e,c,M,B,C,decayAmount⟩
+def expand(T:Stipend)(b h:ℕ):ℕ→ List (Sheet×ℕ)→ List (Sheet×Window)
+ | _,[]=>[]
+ | i,(s,v)::xs=>(s,window T b h i s.a v)::expand T b h (v%4194304+1) xs
+-- Repeated sheets within a block are written once per run.
+def prependRows(s:Sheet)(rest:List (Sheet×ℕ)):List ℕ→ List (Sheet×ℕ)
+ | []=>rest
+ | v::vs=>(s,v)::prependRows s rest vs
+def readRows:List (Sheet×List ℕ)→ List (Sheet×ℕ)
+ | []=>[]
+ | (s,vs)::rs=>prependRows s (readRows rs) vs
+end Aster71.Step14.CoverPack
+end
+section
 noncomputable section
 namespace Aster71.Biv.Tariff18
 set_option maxHeartbeats 9000000
@@ -30,198 +78,198 @@ def fastCost(a w m:ℕ):ℕ:=
  let y:=if 36≤d∧d<3*r then tailPart d else amplify 960 (evalTail w d)
  asNat (blend x (invert y))/960
 private theorem c2_1(q:ℕ):(((q+1)*(q+2)/2:ℕ):ℚ)=(q+1)*(q+2)/2:=by
- have hv : 2 ∣ (q+1)*(q+2) := by
+ have hv:2∣(q+1)*(q+2):=by
   convert Nat.factorial_dvd_ascFactorial (q+1) 2 using 1 <;> norm_num [Nat.ascFactorial,Nat.factorial] <;> ring
  rw [Nat.cast_div_charZero hv]
  push_cast <;> rfl
 private theorem c3_8(q:ℕ):(((q+8)*(q+9)*(q+10)/6:ℕ):ℚ)=(q+8)*(q+9)*(q+10)/6:=by
- have hv : 6 ∣ (q+8)*(q+9)*(q+10) := by
+ have hv:6∣(q+8)*(q+9)*(q+10):=by
   convert Nat.factorial_dvd_ascFactorial (q+8) 3 using 1 <;> norm_num [Nat.ascFactorial,Nat.factorial] <;> ring
  rw [Nat.cast_div_charZero hv]
  push_cast <;> rfl
 private theorem c3_9(q:ℕ):(((q+9)*(q+10)*(q+11)/6:ℕ):ℚ)=(q+9)*(q+10)*(q+11)/6:=by
- have hv : 6 ∣ (q+9)*(q+10)*(q+11) := by
+ have hv:6∣(q+9)*(q+10)*(q+11):=by
   convert Nat.factorial_dvd_ascFactorial (q+9) 3 using 1 <;> norm_num [Nat.ascFactorial,Nat.factorial] <;> ring
  rw [Nat.cast_div_charZero hv]
  push_cast <;> rfl
 private theorem c3_10(q:ℕ):(((q+10)*(q+11)*(q+12)/6:ℕ):ℚ)=(q+10)*(q+11)*(q+12)/6:=by
- have hv : 6 ∣ (q+10)*(q+11)*(q+12) := by
+ have hv:6∣(q+10)*(q+11)*(q+12):=by
   convert Nat.factorial_dvd_ascFactorial (q+10) 3 using 1 <;> norm_num [Nat.ascFactorial,Nat.factorial] <;> ring
  rw [Nat.cast_div_charZero hv]
  push_cast <;> rfl
 private theorem c4_7(q:ℕ):(((q+7)*(q+8)*(q+9)*(q+10)/24:ℕ):ℚ)=(q+7)*(q+8)*(q+9)*(q+10)/24:=by
- have hv : 24 ∣ (q+7)*(q+8)*(q+9)*(q+10) := by
+ have hv:24∣(q+7)*(q+8)*(q+9)*(q+10):=by
   convert Nat.factorial_dvd_ascFactorial (q+7) 4 using 1 <;> norm_num [Nat.ascFactorial,Nat.factorial] <;> ring
  rw [Nat.cast_div_charZero hv]
  push_cast <;> rfl
 private theorem c4_8(q:ℕ):(((q+8)*(q+9)*(q+10)*(q+11)/24:ℕ):ℚ)=(q+8)*(q+9)*(q+10)*(q+11)/24:=by
- have hv : 24 ∣ (q+8)*(q+9)*(q+10)*(q+11) := by
+ have hv:24∣(q+8)*(q+9)*(q+10)*(q+11):=by
   convert Nat.factorial_dvd_ascFactorial (q+8) 4 using 1 <;> norm_num [Nat.ascFactorial,Nat.factorial] <;> ring
  rw [Nat.cast_div_charZero hv]
  push_cast <;> rfl
 private theorem c4_9(q:ℕ):(((q+9)*(q+10)*(q+11)*(q+12)/24:ℕ):ℚ)=(q+9)*(q+10)*(q+11)*(q+12)/24:=by
- have hv : 24 ∣ (q+9)*(q+10)*(q+11)*(q+12) := by
+ have hv:24∣(q+9)*(q+10)*(q+11)*(q+12):=by
   convert Nat.factorial_dvd_ascFactorial (q+9) 4 using 1 <;> norm_num [Nat.ascFactorial,Nat.factorial] <;> ring
  rw [Nat.cast_div_charZero hv]
  push_cast <;> rfl
 private theorem c4_10(q:ℕ):(((q+10)*(q+11)*(q+12)*(q+13)/24:ℕ):ℚ)=(q+10)*(q+11)*(q+12)*(q+13)/24:=by
- have hv : 24 ∣ (q+10)*(q+11)*(q+12)*(q+13) := by
+ have hv:24∣(q+10)*(q+11)*(q+12)*(q+13):=by
   convert Nat.factorial_dvd_ascFactorial (q+10) 4 using 1 <;> norm_num [Nat.ascFactorial,Nat.factorial] <;> ring
  rw [Nat.cast_div_charZero hv]
  push_cast <;> rfl
 private theorem c5_6(q:ℕ):(((q+6)*(q+7)*(q+8)*(q+9)*(q+10)/120:ℕ):ℚ)=(q+6)*(q+7)*(q+8)*(q+9)*(q+10)/120:=by
- have hv : 120 ∣ (q+6)*(q+7)*(q+8)*(q+9)*(q+10) := by
+ have hv:120∣(q+6)*(q+7)*(q+8)*(q+9)*(q+10):=by
   convert Nat.factorial_dvd_ascFactorial (q+6) 5 using 1 <;> norm_num [Nat.ascFactorial,Nat.factorial] <;> ring
  rw [Nat.cast_div_charZero hv]
  push_cast <;> rfl
 private theorem c5_7(q:ℕ):(((q+7)*(q+8)*(q+9)*(q+10)*(q+11)/120:ℕ):ℚ)=(q+7)*(q+8)*(q+9)*(q+10)*(q+11)/120:=by
- have hv : 120 ∣ (q+7)*(q+8)*(q+9)*(q+10)*(q+11) := by
+ have hv:120∣(q+7)*(q+8)*(q+9)*(q+10)*(q+11):=by
   convert Nat.factorial_dvd_ascFactorial (q+7) 5 using 1 <;> norm_num [Nat.ascFactorial,Nat.factorial] <;> ring
  rw [Nat.cast_div_charZero hv]
  push_cast <;> rfl
 private theorem c5_8(q:ℕ):(((q+8)*(q+9)*(q+10)*(q+11)*(q+12)/120:ℕ):ℚ)=(q+8)*(q+9)*(q+10)*(q+11)*(q+12)/120:=by
- have hv : 120 ∣ (q+8)*(q+9)*(q+10)*(q+11)*(q+12) := by
+ have hv:120∣(q+8)*(q+9)*(q+10)*(q+11)*(q+12):=by
   convert Nat.factorial_dvd_ascFactorial (q+8) 5 using 1 <;> norm_num [Nat.ascFactorial,Nat.factorial] <;> ring
  rw [Nat.cast_div_charZero hv]
  push_cast <;> rfl
 private theorem c5_9(q:ℕ):(((q+9)*(q+10)*(q+11)*(q+12)*(q+13)/120:ℕ):ℚ)=(q+9)*(q+10)*(q+11)*(q+12)*(q+13)/120:=by
- have hv : 120 ∣ (q+9)*(q+10)*(q+11)*(q+12)*(q+13) := by
+ have hv:120∣(q+9)*(q+10)*(q+11)*(q+12)*(q+13):=by
   convert Nat.factorial_dvd_ascFactorial (q+9) 5 using 1 <;> norm_num [Nat.ascFactorial,Nat.factorial] <;> ring
  rw [Nat.cast_div_charZero hv]
  push_cast <;> rfl
 private theorem c5_10(q:ℕ):(((q+10)*(q+11)*(q+12)*(q+13)*(q+14)/120:ℕ):ℚ)=(q+10)*(q+11)*(q+12)*(q+13)*(q+14)/120:=by
- have hv : 120 ∣ (q+10)*(q+11)*(q+12)*(q+13)*(q+14) := by
+ have hv:120∣(q+10)*(q+11)*(q+12)*(q+13)*(q+14):=by
   convert Nat.factorial_dvd_ascFactorial (q+10) 5 using 1 <;> norm_num [Nat.ascFactorial,Nat.factorial] <;> ring
  rw [Nat.cast_div_charZero hv]
  push_cast <;> rfl
 private theorem main0(n q i:ℕ)(hi:i<6):
- tone (linearPart q i (4*n+0)) = 960*tone (
-   blend (amplify (chooseFast 2 n) (tabMain0x0 (q+9) i))
-   (blend (amplify (chooseFast 1 n) (tabMain0x1 (q+9) i))
-   (blend (amplify (chooseFast 0 n) (tabMain0x2 (q+9) i)) quiet))):=by
+ tone (linearPart q i (4*n+0))=960*tone (
+   blend (amplify (chooseFast 2 n) (nbz1 (q+9) i))
+   (blend (amplify (chooseFast 1 n) (nbz2 (q+9) i))
+   (blend (amplify (chooseFast 0 n) (nbz3 (q+9) i)) quiet))):=by
  apply Int.cast_injective (α:=ℚ)
  interval_cases i <;>
-  simp only [linearPart,coefficients,chooseFast,tabMain0x0,tabMain0x1,tabMain0x2,tone,blend,amplify,quiet,
+  simp only [linearPart,coefficients,chooseFast,nbz1,nbz2,nbz3,tone,blend,amplify,quiet,
     Int.cast_mul,Int.cast_sub,Int.cast_natCast,Int.cast_ofNat] <;>
   simp only [Nat.cast_mul,Nat.cast_add,
     c2_1,c3_8,c3_9,c3_10,c4_7,c4_8,c4_9,c4_10,c5_6,c5_7,c5_8,c5_9,c5_10,Nat.cast_ofNat,Nat.cast_zero,Nat.cast_one] <;> ring
 private theorem main1(n q i:ℕ)(hi:i<6):
- tone (linearPart q i (4*n+1)) = 960*tone (
-   blend (amplify (chooseFast 2 n) (nfj9 (q+9) i))
-   (blend (amplify (chooseFast 1 n) (nfk0 (q+9) i))
-   (blend (amplify (chooseFast 0 n) (nfk1 (q+9) i)) quiet))):=by
+ tone (linearPart q i (4*n+1))=960*tone (
+   blend (amplify (chooseFast 2 n) (nbz4 (q+9) i))
+   (blend (amplify (chooseFast 1 n) (nbz5 (q+9) i))
+   (blend (amplify (chooseFast 0 n) (nbz6 (q+9) i)) quiet))):=by
  apply Int.cast_injective (α:=ℚ)
  interval_cases i <;>
-  simp only [linearPart,coefficients,chooseFast,nfj9,nfk0,nfk1,tone,blend,amplify,quiet,
+  simp only [linearPart,coefficients,chooseFast,nbz4,nbz5,nbz6,tone,blend,amplify,quiet,
     Int.cast_mul,Int.cast_sub,Int.cast_natCast,Int.cast_ofNat] <;>
   simp only [Nat.cast_mul,Nat.cast_add,
     c2_1,c3_8,c3_9,c3_10,c4_7,c4_8,c4_9,c4_10,c5_6,c5_7,c5_8,c5_9,c5_10,Nat.cast_ofNat,Nat.cast_zero,Nat.cast_one] <;> ring
 private theorem main2(n q i:ℕ)(hi:i<6):
- tone (linearPart q i (4*n+2)) = 960*tone (
-   blend (amplify (chooseFast 2 n) (nfk5 (q+9) i))
-   (blend (amplify (chooseFast 1 n) (nfk6 (q+9) i))
-   (blend (amplify (chooseFast 0 n) (nfk7 (q+9) i)) quiet))):=by
+ tone (linearPart q i (4*n+2))=960*tone (
+   blend (amplify (chooseFast 2 n) (nbz7 (q+9) i))
+   (blend (amplify (chooseFast 1 n) (nbz8 (q+9) i))
+   (blend (amplify (chooseFast 0 n) (nbz9 (q+9) i)) quiet))):=by
  apply Int.cast_injective (α:=ℚ)
  interval_cases i <;>
-  simp only [linearPart,coefficients,chooseFast,nfk5,nfk6,nfk7,tone,blend,amplify,quiet,
+  simp only [linearPart,coefficients,chooseFast,nbz7,nbz8,nbz9,tone,blend,amplify,quiet,
     Int.cast_mul,Int.cast_sub,Int.cast_natCast,Int.cast_ofNat] <;>
   simp only [Nat.cast_mul,Nat.cast_add,
     c2_1,c3_8,c3_9,c3_10,c4_7,c4_8,c4_9,c4_10,c5_6,c5_7,c5_8,c5_9,c5_10,Nat.cast_ofNat,Nat.cast_zero,Nat.cast_one] <;> ring
 private theorem main3(n q i:ℕ)(hi:i<6):
- tone (linearPart q i (4*n+3)) = 960*tone (
-   blend (amplify (chooseFast 2 n) (nfl1 (q+9) i))
-   (blend (amplify (chooseFast 1 n) (nfl2 (q+9) i))
-   (blend (amplify (chooseFast 0 n) (nfl3 (q+9) i)) quiet))):=by
+ tone (linearPart q i (4*n+3))=960*tone (
+   blend (amplify (chooseFast 2 n) (nbA0 (q+9) i))
+   (blend (amplify (chooseFast 1 n) (nbA1 (q+9) i))
+   (blend (amplify (chooseFast 0 n) (nbA2 (q+9) i)) quiet))):=by
  apply Int.cast_injective (α:=ℚ)
  interval_cases i <;>
-  simp only [linearPart,coefficients,chooseFast,nfl1,nfl2,nfl3,tone,blend,amplify,quiet,
+  simp only [linearPart,coefficients,chooseFast,nbA0,nbA1,nbA2,tone,blend,amplify,quiet,
     Int.cast_mul,Int.cast_sub,Int.cast_natCast,Int.cast_ofNat] <;>
   simp only [Nat.cast_mul,Nat.cast_add,
     c2_1,c3_8,c3_9,c3_10,c4_7,c4_8,c4_9,c4_10,c5_6,c5_7,c5_8,c5_9,c5_10,Nat.cast_ofNat,Nat.cast_zero,Nat.cast_one] <;> ring
 private theorem tailFirst(q i:ℕ)(hi:i<4):
- tone (tailPart (4*(q+9)+i))=960*tone (tabTail0x0 (q+9) i):=by
- have hh : (4*(q+9)+i)%4=i := by omega
+ tone (tailPart (4*(q+9)+i))=960*tone (na1J (q+9) i):=by
+ have hh:(4*(q+9)+i)%4=i:=by omega
  unfold tailPart
  simp only [hh]
  apply Int.cast_injective (α:=ℚ)
  interval_cases i <;>
-  simp only [tabTail0x0,tone,Int.cast_mul,Int.cast_sub,Int.cast_natCast,Int.cast_ofNat] <;>
+  simp only [na1J,tone,Int.cast_mul,Int.cast_sub,Int.cast_natCast,Int.cast_ofNat] <;>
   norm_num only [ite_true,ite_false,Nat.cast_mul,Nat.cast_add,c5_6,c5_7,c5_8,c5_9,c5_10,Nat.cast_ofNat,Nat.cast_zero,Nat.cast_one] <;> ring
 private theorem scaledMain(w m:ℕ)(h:9≤w/6∧w<3*(m/4)):
  tone (linearPart (w/6-9) (w%6) m)=960*tone (evalMain m w):=by
- obtain ⟨q,hq⟩ := Nat.exists_eq_add_of_le' h.1
- have hi : w%6<6 := by omega
- have hg : ¬3*(m/4)≤w := by omega
- have hf : ¬4*(m/4)≤w := by omega
- have hm : m=4*(m/4)+m%4 := by omega
- have hk : m%4<4 := by omega
+ obtain ⟨q,hq⟩:=Nat.exists_eq_add_of_le' h.1
+ have hi:w%6<6:=by omega
+ have hg : ¬3*(m/4)≤w:=by omega
+ have hf : ¬4*(m/4)≤w:=by omega
+ have hm:m=4*(m/4)+m%4:=by omega
+ have hk:m%4<4:=by omega
  unfold evalMain
  generalize m%4=k at hm hk ⊢
  interval_cases k
- · have e := main0 (m/4) q (w%6) hi
+ · have e:=main0 (m/4) q (w%6) hi
    rw [←hm] at e
    simp only [evalMain0,zero_mul,Nat.zero_le,if_true,Nat.sub_zero,if_neg hg,if_neg hf,hq]
    exact e
- · have e := main1 (m/4) q (w%6) hi
+ · have e:=main1 (m/4) q (w%6) hi
    rw [←hm] at e
    simp only [evalMain1,zero_mul,Nat.zero_le,if_true,Nat.sub_zero,if_neg hg,if_neg hf,hq]
    exact e
- · have e := main2 (m/4) q (w%6) hi
+ · have e:=main2 (m/4) q (w%6) hi
    rw [←hm] at e
    simp only [evalMain2,zero_mul,Nat.zero_le,if_true,Nat.sub_zero,if_neg hg,if_neg hf,hq]
    exact e
- · have e := main3 (m/4) q (w%6) hi
+ · have e:=main3 (m/4) q (w%6) hi
    rw [←hm] at e
    simp only [evalMain3,zero_mul,Nat.zero_le,if_true,Nat.sub_zero,if_neg hg,if_neg hf,hq]
    exact e
 private theorem scaledTail(w d:ℕ)(h:36≤d∧d<3*(w/6)):
  tone (tailPart d)=960*tone (evalTail w d):=by
- obtain ⟨q,hq⟩ := Nat.exists_eq_add_of_le' (show 9≤d/4 by omega)
- have he : d=4*(q+9)+d%4 := by omega
- have e := tailFirst q (d%4) (by omega)
+ obtain ⟨q,hq⟩:=Nat.exists_eq_add_of_le' (show 9≤d/4 by omega)
+ have he:d=4*(q+9)+d%4:=by omega
+ have e:=tailFirst q (d%4) (by omega)
  rw [←he] at e
- have h3 : ¬3*(w/6)≤d := by omega
- have h4 : ¬4*(w/6)≤d := by omega
- have h8 : ¬8*(w/6)≤d := by omega
- have h9 : ¬9*(w/6)≤d := by omega
- have h12 : ¬12*(w/6)≤d := by omega
- have hs(n:ℕ)(v:Note) : tone (blend (amplify (chooseFast 0 n) v) quiet)=tone v:=by
+ have h3 : ¬3*(w/6)≤d:=by omega
+ have h4 : ¬4*(w/6)≤d:=by omega
+ have h8 : ¬8*(w/6)≤d:=by omega
+ have h9 : ¬9*(w/6)≤d:=by omega
+ have h12 : ¬12*(w/6)≤d:=by omega
+ have hs(n:ℕ)(v:Note):tone (blend (amplify (chooseFast 0 n) v) quiet)=tone v:=by
   simp [chooseFast]
- have hk : w%6<6 := by omega
+ have hk:w%6<6:=by omega
  unfold evalTail
  generalize w%6=k at hk ⊢
  interval_cases k
  · simp only [evalTail0,zero_mul,Nat.zero_le,if_true,Nat.sub_zero,hq,if_neg h3,if_neg h4,if_neg h8,if_neg h9,if_neg h12]
-   exact e.trans (congrArg (fun u:ℤ=>960*u) (hs (w/6) (tabTail0x0 (q+9) (d%4)))).symm
+   exact e.trans (congrArg (fun u:ℤ=>960*u) (hs (w/6) (na1J (q+9) (d%4)))).symm
  · simp only [evalTail1,zero_mul,Nat.zero_le,if_true,Nat.sub_zero,hq,if_neg h3,if_neg h4,if_neg h8,if_neg h9,if_neg h12]
-   exact e.trans (congrArg (fun u:ℤ=>960*u) (hs (w/6) (tabTail0x0 (q+9) (d%4)))).symm
+   exact e.trans (congrArg (fun u:ℤ=>960*u) (hs (w/6) (na1J (q+9) (d%4)))).symm
  · simp only [evalTail2,zero_mul,Nat.zero_le,if_true,Nat.sub_zero,hq,if_neg h3,if_neg h4,if_neg h8,if_neg h9,if_neg h12]
-   exact e.trans (congrArg (fun u:ℤ=>960*u) (hs (w/6) (tabTail0x0 (q+9) (d%4)))).symm
+   exact e.trans (congrArg (fun u:ℤ=>960*u) (hs (w/6) (na1J (q+9) (d%4)))).symm
  · simp only [evalTail3,zero_mul,Nat.zero_le,if_true,Nat.sub_zero,hq,if_neg h3,if_neg h4,if_neg h8,if_neg h9,if_neg h12]
-   exact e.trans (congrArg (fun u:ℤ=>960*u) (hs (w/6) (tabTail0x0 (q+9) (d%4)))).symm
+   exact e.trans (congrArg (fun u:ℤ=>960*u) (hs (w/6) (na1J (q+9) (d%4)))).symm
  · simp only [evalTail4,zero_mul,Nat.zero_le,if_true,Nat.sub_zero,hq,if_neg h3,if_neg h4,if_neg h8,if_neg h9,if_neg h12]
-   exact e.trans (congrArg (fun u:ℤ=>960*u) (hs (w/6) (tabTail0x0 (q+9) (d%4)))).symm
+   exact e.trans (congrArg (fun u:ℤ=>960*u) (hs (w/6) (na1J (q+9) (d%4)))).symm
  · simp only [evalTail5,zero_mul,Nat.zero_le,if_true,Nat.sub_zero,hq,if_neg h3,if_neg h4,if_neg h8,if_neg h9,if_neg h12]
-   exact e.trans (congrArg (fun u:ℤ=>960*u) (hs (w/6) (tabTail0x0 (q+9) (d%4)))).symm
+   exact e.trans (congrArg (fun u:ℤ=>960*u) (hs (w/6) (na1J (q+9) (d%4)))).symm
 private theorem scaled_eq (x y:Note)(h:tone x=960*tone y):
   asNat x/960=asNat y:=by
  unfold asNat
- have hx : x.1-x.2=960*(y.1-y.2) := by
+ have hx:x.1-x.2=960*(y.1-y.2):=by
    unfold tone at h
    omega
  rw [hx,Nat.mul_div_cancel_left _ (by decide:0<960)]
-theorem fastCost_eq : fastCost=costFast:=by
+theorem fastCost_eq:fastCost=costFast:=by
  funext a w m
  let d:=w+m-a
  unfold fastCost costFast
  apply scaled_eq
  rw [tone_blend,tone_invert,tone_blend,tone_invert]
- have h₁ : tone (if 9≤w/6∧w<3*(m/4) then linearPart (w/6-9) (w%6) m else amplify 960 (evalMain m w)) =
+ have h₁:tone (if 9≤w/6∧w<3*(m/4) then linearPart (w/6-9) (w%6) m else amplify 960 (evalMain m w)) =
     960*tone (evalMain m w):=by
   split
   · exact scaledMain _ _ ‹_›
   · simp [tone_amplify]
- have h₂ : tone (if 36≤d∧d<3*(w/6) then tailPart d else amplify 960 (evalTail w d)) =
+ have h₂:tone (if 36≤d∧d<3*(w/6) then tailPart d else amplify 960 (evalTail w d)) =
     960*tone (evalTail w d):=by
   split
   · exact scaledTail _ _ ‹_›
@@ -230,16 +278,14 @@ theorem fastCost_eq : fastCost=costFast:=by
  ring
 end Aster71.Biv.Tariff18
 end
-set_option linter.all false
-set_option Elab.async false
 namespace Aster71.Biv.Tariff18
 private theorem tail_zero (w:ℕ)(h:0<w/6):evalTail w 0=quiet:=by
- have h3 : ¬3*(w/6)≤0 := by omega
- have h4 : ¬4*(w/6)≤0 := by omega
- have h8 : ¬8*(w/6)≤0 := by omega
- have h9 : ¬9*(w/6)≤0 := by omega
- have h12 : ¬12*(w/6)≤0 := by omega
- have hk : w%6<6 := by omega
+ have h3 : ¬3*(w/6)≤0:=by omega
+ have h4 : ¬4*(w/6)≤0:=by omega
+ have h8 : ¬8*(w/6)≤0:=by omega
+ have h9 : ¬9*(w/6)≤0:=by omega
+ have h12 : ¬12*(w/6)≤0:=by omega
+ have hk:w%6<6:=by omega
  unfold evalTail
  generalize w%6=k at hk ⊢
  interval_cases k <;>
@@ -252,7 +298,7 @@ def swift(a w m:ℕ):ℕ:=
  let x:=if 9≤r∧w<3*(m/4) then linearPart (r-9) (w%6) m else amplify 960 (evalMain m w)
  let y:=if d=0∧0<r then quiet else if 36≤d∧d<3*r then tailPart d else amplify 960 (TicketCost18.queryTail w d)
  asNat (blend x (invert y))/960
-theorem swift_eq : swift=costFast:=by
+theorem swift_eq:swift=costFast:=by
  rw[←fastCost_eq]
  funext a w m
  unfold swift fastCost
@@ -262,10 +308,6 @@ theorem swift_eq : swift=costFast:=by
    rfl
  · rw[if_neg h]
 end Aster71.Biv.Tariff18
-private theorem Dp{p:Prop}(h:p:=by decide):p:=h
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 noncomputable section
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 24000
@@ -388,14 +430,14 @@ theorem backSide{a' w' k' p' m' fee:ℕ}
  have h₂:=evalSide_value (a:=a') (k:=k') hp' m'
  omega
 theorem approvedN_eq (a w k p b r m δ j:ℕ) :
-   approvedN a w k p b r m δ j = approved a w k p b r m δ j:=by
+   approvedN a w k p b r m δ j=approved a w k p b r m δ j:=by
  apply Bool.eq_iff_iff.mpr
  refine ⟨approvedN_sound, ?_⟩
  simp only[approvedN,approved,Bool.and_eq_true,decide_eq_true_eq]
  rintro ⟨⟨h,h'⟩,hb,hj,hk,hp,hw,hr,hfee⟩
  exact ⟨⟨⟨h,h'⟩,hb,hj,hk,hp,hw,hr⟩,backSide (allowed_scope h).cut (allowed_scope h').cut hfee⟩
 theorem pairApprovedN_eq (a w k p b u t r m δ j:ℕ) :
-   pairApprovedN a w k p b u t r m δ j = pairApproved a w k p b u t r m δ j:=by
+   pairApprovedN a w k p b u t r m δ j=pairApproved a w k p b u t r m δ j:=by
  apply Bool.eq_iff_iff.mpr
  refine ⟨pairApprovedN_sound, ?_⟩
  simp only[pairApprovedN,pairApproved,Bool.and_eq_true,decide_eq_true_eq]
@@ -407,463 +449,463 @@ noncomputable section
 namespace Aster71.Bevel.Rapid
 open Finset
 /-- A weighted prefix, extended by zero after the argument reaches zero. -/
-def area (u : ℕ → ℕ) (v x : ℕ) (f : ℕ → ℕ) : ℕ :=
-  ∑ j ∈ range x, f j * u (x - v * j)
-def one (_j : ℕ) : ℕ := 1
-def plus (j : ℕ) : ℕ := j + 1
-def plain (j : ℕ) : ℕ := j
-theorem pad {u : ℕ → ℕ} {v x n : ℕ} (hu : u 0 = 0) (f : ℕ → ℕ)
-    (hv : 0 < v) (hn : x ≤ v * n) :
-    (∑ j ∈ range n, f j * u (x - v * j)) = area u v x f := by
-  have aux (m : ℕ) (h : x ≤ v*m) :
-      (∑ j ∈ range m, f j * u (x - v * j)) =
-      ∑ j ∈ range (max n x), f j * u (x - v * j) := by
-    have hp (j : ℕ) (hj : m ≤ j) : f j * u (x - v * j) = 0 := by
-      rw [Nat.sub_eq_zero_of_le (h.trans (Nat.mul_le_mul_left v hj)), hu, mul_zero]
-    by_cases hm : m ≤ max n x
+def area (u:ℕ→ℕ) (v x:ℕ) (f:ℕ→ℕ):ℕ :=
+  ∑ j∈range x,f j*u (x-v*j)
+def one (_j:ℕ):ℕ:=1
+def plus (j:ℕ):ℕ:=j+1
+def plain (j:ℕ):ℕ:=j
+theorem pad {u:ℕ→ℕ} {v x n:ℕ} (hu:u 0=0) (f:ℕ→ℕ)
+    (hv:0<v) (hn:x≤v*n) :
+    (∑ j∈range n,f j*u (x-v*j))=area u v x f:=by
+  have aux (m:ℕ) (h:x≤v*m) :
+      (∑ j∈range m,f j*u (x-v*j)) =
+      ∑ j∈range (max n x),f j*u (x-v*j):=by
+    have hp (j:ℕ) (hj:m≤j):f j*u (x-v*j)=0:=by
+      rw [Nat.sub_eq_zero_of_le (h.trans (Nat.mul_le_mul_left v hj)),hu,mul_zero]
+    by_cases hm:m≤ max n x
     · refine sum_subset (range_mono hm) ?_
       intro j _ h
       exact hp j (Nat.le_of_not_lt (by simpa using h))
     · symm
       refine sum_subset (range_mono (le_of_not_ge hm)) ?_
       intro j _ h
-      have hj : x ≤ j := by simp at h; omega
-      rw [Nat.sub_eq_zero_of_le (hj.trans (Nat.le_mul_of_pos_left j hv)), hu, mul_zero]
+      have hj:x≤j:=by simp at h; omega
+      rw [Nat.sub_eq_zero_of_le (hj.trans (Nat.le_mul_of_pos_left j hv)),hu,mul_zero]
   exact (aux n hn).trans (aux x (Nat.le_mul_of_pos_left x hv)).symm
-theorem shift {u : ℕ → ℕ} {v : ℕ} (hu : u 0 = 0) (hv : 0 < v)
-    (x l : ℕ) (f : ℕ → ℕ) :
-    area u v (x + v*l) f =
-    (∑ j ∈ range l, f j * u (x + v*l - v*j)) + area u v x (fun j => f (l+j)) := by
-  have h : x + v*l ≤ v * (l + x) := by
+theorem shift {u:ℕ→ℕ} {v:ℕ} (hu:u 0=0) (hv:0<v)
+    (x l:ℕ) (f:ℕ→ℕ) :
+    area u v (x+v*l) f =
+    (∑ j∈range l,f j*u (x+v*l-v*j))+area u v x (fun j => f (l+j)):=by
+  have h:x+v*l≤v*(l+x):=by
     rw [mul_add]
-    have := Nat.le_mul_of_pos_left x hv
+    have:=Nat.le_mul_of_pos_left x hv
     omega
-  rw [← pad hu f hv h, sum_range_add]
+  rw [← pad hu f hv h,sum_range_add]
   congr 1
   refine sum_congr rfl ?_
   intro j _
-  rw [mul_add, show x + v*l - (v*l + v*j) = x - v*j by omega]
-theorem weight2 (j : ℕ) : weightRow (2+j) = weightRow j + (plus j + 2) := by
+  rw [mul_add,show x+v*l-(v*l+v*j)=x-v*j by omega]
+theorem weight2 (j:ℕ):weightRow (2+j)=weightRow j+(plus j+2):=by
   unfold weightRow plus
-  have a : (2+j)/2 = j/2+1 := by omega
-  have b : (2+j+1)/2 = (j+1)/2+1 := by omega
-  rw [a,b,add_mul, mul_add (j/2+1),one_mul,mul_one]
+  have a:(2+j)/2=j/2+1:=by omega
+  have b:(2+j+1)/2=(j+1)/2+1:=by omega
+  rw [a,b,add_mul,mul_add (j/2+1),one_mul,mul_one]
   omega
-theorem weight4 (j : ℕ) : weightRow (4+j) = weightRow j + (2*plus j + 6) := by
+theorem weight4 (j:ℕ):weightRow (4+j)=weightRow j+(2*plus j+6):=by
   rw [show 4+j=2+(2+j) by omega,weight2,weight2]
   unfold plus
   omega
-theorem step2one {u : ℕ → ℕ} {v : ℕ} (hu : u 0 = 0) (hv : 0 < v)
-    (x : ℕ) : area u v (x+v*2) one =
-    u (x+v*2 - v*0) + u (x+v*2 - v*1) + (area u v x one) := by
+theorem step2one {u:ℕ→ℕ} {v:ℕ} (hu:u 0=0) (hv:0<v)
+    (x:ℕ):area u v (x+v*2) one =
+    u (x+v*2-v*0)+u (x+v*2-v*1)+(area u v x one):=by
   rw [shift hu hv x 2]
-  have hp (j : ℕ) : plus (2+j) = plus j + 2 := by unfold plus; omega
-  have h : weightRow 0 = 1 ∧ weightRow 1 = 2 ∧ weightRow 2 = 4 ∧ weightRow 3 = 6 := by decide
-  simp only [sum_range_succ, sum_range_zero, zero_add, area, weight2, hp,
-    h.1, h.2.1, h.2.2.1, h.2.2.2, add_mul, sum_add_distrib, one, one_mul,
-    show plus 0 = 1 from rfl, show plus 1 = 2 from rfl, show plus 2 = 3 from rfl,
-    show plus 3 = 4 from rfl, mul_assoc, ← mul_sum]
+  have hp (j:ℕ):plus (2+j)=plus j+2:=by unfold plus; omega
+  have h:weightRow 0=1∧weightRow 1=2∧weightRow 2=4∧weightRow 3=6:=by decide
+  simp only [sum_range_succ,sum_range_zero,zero_add,area,weight2,hp,
+    h.1,h.2.1,h.2.2.1,h.2.2.2,add_mul,sum_add_distrib,one,one_mul,
+    show plus 0=1 from rfl,show plus 1=2 from rfl,show plus 2=3 from rfl,
+    show plus 3=4 from rfl,mul_assoc, ← mul_sum]
   <;> ring
-theorem step2plus {u : ℕ → ℕ} {v : ℕ} (hu : u 0 = 0) (hv : 0 < v)
-    (x : ℕ) : area u v (x+v*2) plus =
-    u (x+v*2 - v*0) + 2 * u (x+v*2 - v*1) + (area u v x plus + 2*area u v x one) := by
+theorem step2plus {u:ℕ→ℕ} {v:ℕ} (hu:u 0=0) (hv:0<v)
+    (x:ℕ):area u v (x+v*2) plus =
+    u (x+v*2-v*0)+2*u (x+v*2-v*1)+(area u v x plus+2*area u v x one):=by
   rw [shift hu hv x 2]
-  have hp (j : ℕ) : plus (2+j) = plus j + 2 := by unfold plus; omega
-  have h : weightRow 0 = 1 ∧ weightRow 1 = 2 ∧ weightRow 2 = 4 ∧ weightRow 3 = 6 := by decide
-  simp only [sum_range_succ, sum_range_zero, zero_add, area, weight2, hp,
-    h.1, h.2.1, h.2.2.1, h.2.2.2, add_mul, sum_add_distrib, one, one_mul,
-    show plus 0 = 1 from rfl, show plus 1 = 2 from rfl, show plus 2 = 3 from rfl,
-    show plus 3 = 4 from rfl, mul_assoc, ← mul_sum]
+  have hp (j:ℕ):plus (2+j)=plus j+2:=by unfold plus; omega
+  have h:weightRow 0=1∧weightRow 1=2∧weightRow 2=4∧weightRow 3=6:=by decide
+  simp only [sum_range_succ,sum_range_zero,zero_add,area,weight2,hp,
+    h.1,h.2.1,h.2.2.1,h.2.2.2,add_mul,sum_add_distrib,one,one_mul,
+    show plus 0=1 from rfl,show plus 1=2 from rfl,show plus 2=3 from rfl,
+    show plus 3=4 from rfl,mul_assoc, ← mul_sum]
   <;> ring
-theorem step2weightRow {u : ℕ → ℕ} {v : ℕ} (hu : u 0 = 0) (hv : 0 < v)
-    (x : ℕ) : area u v (x+v*2) weightRow =
-    u (x+v*2 - v*0) + 2 * u (x+v*2 - v*1) + (area u v x weightRow + 1*area u v x plus + 2*area u v x one) := by
+theorem step2weightRow {u:ℕ→ℕ} {v:ℕ} (hu:u 0=0) (hv:0<v)
+    (x:ℕ):area u v (x+v*2) weightRow =
+    u (x+v*2-v*0)+2*u (x+v*2-v*1)+(area u v x weightRow+1*area u v x plus+2*area u v x one):=by
   rw [shift hu hv x 2]
-  have hp (j : ℕ) : plus (2+j) = plus j + 2 := by unfold plus; omega
-  have h : weightRow 0 = 1 ∧ weightRow 1 = 2 ∧ weightRow 2 = 4 ∧ weightRow 3 = 6 := by decide
-  simp only [sum_range_succ, sum_range_zero, zero_add, area, weight2, hp,
-    h.1, h.2.1, h.2.2.1, h.2.2.2, add_mul, sum_add_distrib, one, one_mul,
-    show plus 0 = 1 from rfl, show plus 1 = 2 from rfl, show plus 2 = 3 from rfl,
-    show plus 3 = 4 from rfl, mul_assoc, ← mul_sum]
+  have hp (j:ℕ):plus (2+j)=plus j+2:=by unfold plus; omega
+  have h:weightRow 0=1∧weightRow 1=2∧weightRow 2=4∧weightRow 3=6:=by decide
+  simp only [sum_range_succ,sum_range_zero,zero_add,area,weight2,hp,
+    h.1,h.2.1,h.2.2.1,h.2.2.2,add_mul,sum_add_distrib,one,one_mul,
+    show plus 0=1 from rfl,show plus 1=2 from rfl,show plus 2=3 from rfl,
+    show plus 3=4 from rfl,mul_assoc, ← mul_sum]
   <;> ring
-theorem step4one {u : ℕ → ℕ} {v : ℕ} (hu : u 0 = 0) (hv : 0 < v)
-    (x : ℕ) : area u v (x+v*4) one =
-    u (x+v*4 - v*0) + u (x+v*4 - v*1) + u (x+v*4 - v*2) + u (x+v*4 - v*3) + (area u v x one) := by
+theorem step4one {u:ℕ→ℕ} {v:ℕ} (hu:u 0=0) (hv:0<v)
+    (x:ℕ):area u v (x+v*4) one =
+    u (x+v*4-v*0)+u (x+v*4-v*1)+u (x+v*4-v*2)+u (x+v*4-v*3)+(area u v x one):=by
   rw [shift hu hv x 4]
-  have hp (j : ℕ) : plus (4+j) = plus j + 4 := by unfold plus; omega
-  have h : weightRow 0 = 1 ∧ weightRow 1 = 2 ∧ weightRow 2 = 4 ∧ weightRow 3 = 6 := by decide
-  simp only [sum_range_succ, sum_range_zero, zero_add, area, weight4, hp,
-    h.1, h.2.1, h.2.2.1, h.2.2.2, add_mul, sum_add_distrib, one, one_mul,
-    show plus 0 = 1 from rfl, show plus 1 = 2 from rfl, show plus 2 = 3 from rfl,
-    show plus 3 = 4 from rfl, mul_assoc, ← mul_sum]
+  have hp (j:ℕ):plus (4+j)=plus j+4:=by unfold plus; omega
+  have h:weightRow 0=1∧weightRow 1=2∧weightRow 2=4∧weightRow 3=6:=by decide
+  simp only [sum_range_succ,sum_range_zero,zero_add,area,weight4,hp,
+    h.1,h.2.1,h.2.2.1,h.2.2.2,add_mul,sum_add_distrib,one,one_mul,
+    show plus 0=1 from rfl,show plus 1=2 from rfl,show plus 2=3 from rfl,
+    show plus 3=4 from rfl,mul_assoc, ← mul_sum]
   <;> ring
-theorem step4plus {u : ℕ → ℕ} {v : ℕ} (hu : u 0 = 0) (hv : 0 < v)
-    (x : ℕ) : area u v (x+v*4) plus =
-    u (x+v*4 - v*0) + 2 * u (x+v*4 - v*1) + 3 * u (x+v*4 - v*2) + 4 * u (x+v*4 - v*3) + (area u v x plus + 4*area u v x one) := by
+theorem step4plus {u:ℕ→ℕ} {v:ℕ} (hu:u 0=0) (hv:0<v)
+    (x:ℕ):area u v (x+v*4) plus =
+    u (x+v*4-v*0)+2*u (x+v*4-v*1)+3*u (x+v*4-v*2)+4*u (x+v*4-v*3)+(area u v x plus+4*area u v x one):=by
   rw [shift hu hv x 4]
-  have hp (j : ℕ) : plus (4+j) = plus j + 4 := by unfold plus; omega
-  have h : weightRow 0 = 1 ∧ weightRow 1 = 2 ∧ weightRow 2 = 4 ∧ weightRow 3 = 6 := by decide
-  simp only [sum_range_succ, sum_range_zero, zero_add, area, weight4, hp,
-    h.1, h.2.1, h.2.2.1, h.2.2.2, add_mul, sum_add_distrib, one, one_mul,
-    show plus 0 = 1 from rfl, show plus 1 = 2 from rfl, show plus 2 = 3 from rfl,
-    show plus 3 = 4 from rfl, mul_assoc, ← mul_sum]
+  have hp (j:ℕ):plus (4+j)=plus j+4:=by unfold plus; omega
+  have h:weightRow 0=1∧weightRow 1=2∧weightRow 2=4∧weightRow 3=6:=by decide
+  simp only [sum_range_succ,sum_range_zero,zero_add,area,weight4,hp,
+    h.1,h.2.1,h.2.2.1,h.2.2.2,add_mul,sum_add_distrib,one,one_mul,
+    show plus 0=1 from rfl,show plus 1=2 from rfl,show plus 2=3 from rfl,
+    show plus 3=4 from rfl,mul_assoc, ← mul_sum]
   <;> ring
-theorem step4weightRow {u : ℕ → ℕ} {v : ℕ} (hu : u 0 = 0) (hv : 0 < v)
-    (x : ℕ) : area u v (x+v*4) weightRow =
-    u (x+v*4 - v*0) + 2 * u (x+v*4 - v*1) + 4 * u (x+v*4 - v*2) + 6 * u (x+v*4 - v*3) + (area u v x weightRow + 2*area u v x plus + 6*area u v x one) := by
+theorem step4weightRow {u:ℕ→ℕ} {v:ℕ} (hu:u 0=0) (hv:0<v)
+    (x:ℕ):area u v (x+v*4) weightRow =
+    u (x+v*4-v*0)+2*u (x+v*4-v*1)+4*u (x+v*4-v*2)+6*u (x+v*4-v*3)+(area u v x weightRow+2*area u v x plus+6*area u v x one):=by
   rw [shift hu hv x 4]
-  have hp (j : ℕ) : plus (4+j) = plus j + 4 := by unfold plus; omega
-  have h : weightRow 0 = 1 ∧ weightRow 1 = 2 ∧ weightRow 2 = 4 ∧ weightRow 3 = 6 := by decide
-  simp only [sum_range_succ, sum_range_zero, zero_add, area, weight4, hp,
-    h.1, h.2.1, h.2.2.1, h.2.2.2, add_mul, sum_add_distrib, one, one_mul,
-    show plus 0 = 1 from rfl, show plus 1 = 2 from rfl, show plus 2 = 3 from rfl,
-    show plus 3 = 4 from rfl, mul_assoc, ← mul_sum]
+  have hp (j:ℕ):plus (4+j)=plus j+4:=by unfold plus; omega
+  have h:weightRow 0=1∧weightRow 1=2∧weightRow 2=4∧weightRow 3=6:=by decide
+  simp only [sum_range_succ,sum_range_zero,zero_add,area,weight4,hp,
+    h.1,h.2.1,h.2.2.1,h.2.2.2,add_mul,sum_add_distrib,one,one_mul,
+    show plus 0=1 from rfl,show plus 1=2 from rfl,show plus 2=3 from rfl,
+    show plus 3=4 from rfl,mul_assoc, ← mul_sum]
   <;> ring
-theorem shape (q r : ℕ) (hr : r<4) : pen (4*q+r) = (q+1)*(2*q+r) := by
+theorem shape (q r:ℕ) (hr:r<4):pen (4*q+r)=(q+1)*(2*q+r):=by
   unfold pen
-  rw [show (4*q+r)/4=q by omega, show 4*q+r-2*q=2*q+r by omega]
-theorem form1r0 (n : ℕ) :
-    120*area pen 1 (4*n+0) one = (((((320*n)+600)*n)+280)*n) ∧
-    120*area pen 1 (4*n+0) plus = (((((((320*n)+960)*n)+880)*n)+240)*n) ∧
-    120*area pen 1 (4*n+0) weightRow = (((((((((128*n)+640)*n)+1120)*n)+800)*n)+192)*n) := by
+  rw [show (4*q+r)/4=q by omega,show 4*q+r-2*q=2*q+r by omega]
+theorem nl3V (n:ℕ) :
+    120*area pen 1 (4*n+0) one=(((((320*n)+600)*n)+280)*n) ∧
+    120*area pen 1 (4*n+0) plus=(((((((320*n)+960)*n)+880)*n)+240)*n) ∧
+    120*area pen 1 (4*n+0) weightRow=(((((((((128*n)+640)*n)+1120)*n)+800)*n)+192)*n):=by
   induction n with
   | zero => decide
   | succ n ih =>
-    obtain ⟨h₁, h₂, h₃⟩ := ih
+    obtain ⟨h₁,h₂,h₃⟩:=ih
     rw [show 4*(n+1)+0=4*n+0+1*4 by omega,
-      step4one (show pen 0 = 0 from rfl) (by decide : 0<1) (4*n+0),
-      step4plus (show pen 0 = 0 from rfl) (by decide : 0<1) (4*n+0),
-      step4weightRow (show pen 0 = 0 from rfl) (by decide : 0<1) (4*n+0)]
-    rw [show 4*n+0+1*4 - 1*0 = 4*(n+1)+0 by omega, shape (n+1) 0 Dp]
-    rw [show 4*n+0+1*4 - 1*1 = 4*(n+0)+3 by omega, shape (n+0) 3 Dp]
-    rw [show 4*n+0+1*4 - 1*2 = 4*(n+0)+2 by omega, shape (n+0) 2 Dp]
-    rw [show 4*n+0+1*4 - 1*3 = 4*(n+0)+1 by omega, shape (n+0) 1 Dp]
+      step4one (show pen 0=0 from rfl) (by decide:0<1) (4*n+0),
+      step4plus (show pen 0=0 from rfl) (by decide:0<1) (4*n+0),
+      step4weightRow (show pen 0=0 from rfl) (by decide:0<1) (4*n+0)]
+    rw [show 4*n+0+1*4-1*0=4*(n+1)+0 by omega,shape (n+1) 0 Dp]
+    rw [show 4*n+0+1*4-1*1=4*(n+0)+3 by omega,shape (n+0) 3 Dp]
+    rw [show 4*n+0+1*4-1*2=4*(n+0)+2 by omega,shape (n+0) 2 Dp]
+    rw [show 4*n+0+1*4-1*3=4*(n+0)+1 by omega,shape (n+0) 1 Dp]
     refine ⟨?_, ?_, ?_⟩
     · linear_combination h₁
-    · linear_combination h₂ + 4 * h₁
-    · linear_combination h₃ + 2 * h₂ + 6 * h₁
-theorem form1r1 (n : ℕ) :
-    120*area pen 1 (4*n+1) one = ((((((320*n)+840)*n)+640)*n)+120) ∧
-    120*area pen 1 (4*n+1) plus = ((((((((320*n)+1280)*n)+1720)*n)+880)*n)+120) ∧
-    120*area pen 1 (4*n+1) weightRow = ((((((((((128*n)+800)*n)+1840)*n)+1900)*n)+852)*n)+120) := by
+    · linear_combination h₂+4*h₁
+    · linear_combination h₃+2*h₂+6*h₁
+theorem nl3W (n:ℕ) :
+    120*area pen 1 (4*n+1) one=((((((320*n)+840)*n)+640)*n)+120) ∧
+    120*area pen 1 (4*n+1) plus=((((((((320*n)+1280)*n)+1720)*n)+880)*n)+120) ∧
+    120*area pen 1 (4*n+1) weightRow=((((((((((128*n)+800)*n)+1840)*n)+1900)*n)+852)*n)+120):=by
   induction n with
   | zero => decide
   | succ n ih =>
-    obtain ⟨h₁, h₂, h₃⟩ := ih
+    obtain ⟨h₁,h₂,h₃⟩:=ih
     rw [show 4*(n+1)+1=4*n+1+1*4 by omega,
-      step4one (show pen 0 = 0 from rfl) (by decide : 0<1) (4*n+1),
-      step4plus (show pen 0 = 0 from rfl) (by decide : 0<1) (4*n+1),
-      step4weightRow (show pen 0 = 0 from rfl) (by decide : 0<1) (4*n+1)]
-    rw [show 4*n+1+1*4 - 1*0 = 4*(n+1)+1 by omega, shape (n+1) 1 Dp]
-    rw [show 4*n+1+1*4 - 1*1 = 4*(n+1)+0 by omega, shape (n+1) 0 Dp]
-    rw [show 4*n+1+1*4 - 1*2 = 4*(n+0)+3 by omega, shape (n+0) 3 Dp]
-    rw [show 4*n+1+1*4 - 1*3 = 4*(n+0)+2 by omega, shape (n+0) 2 Dp]
+      step4one (show pen 0=0 from rfl) (by decide:0<1) (4*n+1),
+      step4plus (show pen 0=0 from rfl) (by decide:0<1) (4*n+1),
+      step4weightRow (show pen 0=0 from rfl) (by decide:0<1) (4*n+1)]
+    rw [show 4*n+1+1*4-1*0=4*(n+1)+1 by omega,shape (n+1) 1 Dp]
+    rw [show 4*n+1+1*4-1*1=4*(n+1)+0 by omega,shape (n+1) 0 Dp]
+    rw [show 4*n+1+1*4-1*2=4*(n+0)+3 by omega,shape (n+0) 3 Dp]
+    rw [show 4*n+1+1*4-1*3=4*(n+0)+2 by omega,shape (n+0) 2 Dp]
     refine ⟨?_, ?_, ?_⟩
     · linear_combination h₁
-    · linear_combination h₂ + 4 * h₁
-    · linear_combination h₃ + 2 * h₂ + 6 * h₁
-theorem form1r2 (n : ℕ) :
-    120*area pen 1 (4*n+2) one = ((((((320*n)+1080)*n)+1120)*n)+360) ∧
-    120*area pen 1 (4*n+2) plus = ((((((((320*n)+1600)*n)+2800)*n)+2000)*n)+480) ∧
-    120*area pen 1 (4*n+2) weightRow = ((((((((((128*n)+960)*n)+2720)*n)+3600)*n)+2192)*n)+480) := by
+    · linear_combination h₂+4*h₁
+    · linear_combination h₃+2*h₂+6*h₁
+theorem nl3X (n:ℕ) :
+    120*area pen 1 (4*n+2) one=((((((320*n)+1080)*n)+1120)*n)+360) ∧
+    120*area pen 1 (4*n+2) plus=((((((((320*n)+1600)*n)+2800)*n)+2000)*n)+480) ∧
+    120*area pen 1 (4*n+2) weightRow=((((((((((128*n)+960)*n)+2720)*n)+3600)*n)+2192)*n)+480):=by
   induction n with
   | zero => decide
   | succ n ih =>
-    obtain ⟨h₁, h₂, h₃⟩ := ih
+    obtain ⟨h₁,h₂,h₃⟩:=ih
     rw [show 4*(n+1)+2=4*n+2+1*4 by omega,
-      step4one (show pen 0 = 0 from rfl) (by decide : 0<1) (4*n+2),
-      step4plus (show pen 0 = 0 from rfl) (by decide : 0<1) (4*n+2),
-      step4weightRow (show pen 0 = 0 from rfl) (by decide : 0<1) (4*n+2)]
-    rw [show 4*n+2+1*4 - 1*0 = 4*(n+1)+2 by omega, shape (n+1) 2 Dp]
-    rw [show 4*n+2+1*4 - 1*1 = 4*(n+1)+1 by omega, shape (n+1) 1 Dp]
-    rw [show 4*n+2+1*4 - 1*2 = 4*(n+1)+0 by omega, shape (n+1) 0 Dp]
-    rw [show 4*n+2+1*4 - 1*3 = 4*(n+0)+3 by omega, shape (n+0) 3 Dp]
+      step4one (show pen 0=0 from rfl) (by decide:0<1) (4*n+2),
+      step4plus (show pen 0=0 from rfl) (by decide:0<1) (4*n+2),
+      step4weightRow (show pen 0=0 from rfl) (by decide:0<1) (4*n+2)]
+    rw [show 4*n+2+1*4-1*0=4*(n+1)+2 by omega,shape (n+1) 2 Dp]
+    rw [show 4*n+2+1*4-1*1=4*(n+1)+1 by omega,shape (n+1) 1 Dp]
+    rw [show 4*n+2+1*4-1*2=4*(n+1)+0 by omega,shape (n+1) 0 Dp]
+    rw [show 4*n+2+1*4-1*3=4*(n+0)+3 by omega,shape (n+0) 3 Dp]
     refine ⟨?_, ?_, ?_⟩
     · linear_combination h₁
-    · linear_combination h₂ + 4 * h₁
-    · linear_combination h₃ + 2 * h₂ + 6 * h₁
-theorem form1r3 (n : ℕ) :
-    120*area pen 1 (4*n+3) one = ((((((320*n)+1320)*n)+1720)*n)+720) ∧
-    120*area pen 1 (4*n+3) plus = ((((((((320*n)+1920)*n)+4120)*n)+3720)*n)+1200) ∧
-    120*area pen 1 (4*n+3) weightRow = ((((((((((128*n)+1120)*n)+3760)*n)+6020)*n)+4572)*n)+1320) := by
+    · linear_combination h₂+4*h₁
+    · linear_combination h₃+2*h₂+6*h₁
+theorem nl3Y (n:ℕ) :
+    120*area pen 1 (4*n+3) one=((((((320*n)+1320)*n)+1720)*n)+720) ∧
+    120*area pen 1 (4*n+3) plus=((((((((320*n)+1920)*n)+4120)*n)+3720)*n)+1200) ∧
+    120*area pen 1 (4*n+3) weightRow=((((((((((128*n)+1120)*n)+3760)*n)+6020)*n)+4572)*n)+1320):=by
   induction n with
   | zero => decide
   | succ n ih =>
-    obtain ⟨h₁, h₂, h₃⟩ := ih
+    obtain ⟨h₁,h₂,h₃⟩:=ih
     rw [show 4*(n+1)+3=4*n+3+1*4 by omega,
-      step4one (show pen 0 = 0 from rfl) (by decide : 0<1) (4*n+3),
-      step4plus (show pen 0 = 0 from rfl) (by decide : 0<1) (4*n+3),
-      step4weightRow (show pen 0 = 0 from rfl) (by decide : 0<1) (4*n+3)]
-    rw [show 4*n+3+1*4 - 1*0 = 4*(n+1)+3 by omega, shape (n+1) 3 Dp]
-    rw [show 4*n+3+1*4 - 1*1 = 4*(n+1)+2 by omega, shape (n+1) 2 Dp]
-    rw [show 4*n+3+1*4 - 1*2 = 4*(n+1)+1 by omega, shape (n+1) 1 Dp]
-    rw [show 4*n+3+1*4 - 1*3 = 4*(n+1)+0 by omega, shape (n+1) 0 Dp]
+      step4one (show pen 0=0 from rfl) (by decide:0<1) (4*n+3),
+      step4plus (show pen 0=0 from rfl) (by decide:0<1) (4*n+3),
+      step4weightRow (show pen 0=0 from rfl) (by decide:0<1) (4*n+3)]
+    rw [show 4*n+3+1*4-1*0=4*(n+1)+3 by omega,shape (n+1) 3 Dp]
+    rw [show 4*n+3+1*4-1*1=4*(n+1)+2 by omega,shape (n+1) 2 Dp]
+    rw [show 4*n+3+1*4-1*2=4*(n+1)+1 by omega,shape (n+1) 1 Dp]
+    rw [show 4*n+3+1*4-1*3=4*(n+1)+0 by omega,shape (n+1) 0 Dp]
     refine ⟨?_, ?_, ?_⟩
     · linear_combination h₁
-    · linear_combination h₂ + 4 * h₁
-    · linear_combination h₃ + 2 * h₂ + 6 * h₁
-def red (x : ℕ) : ℕ :=
-  let n := Nat.div x 4
+    · linear_combination h₂+4*h₁
+    · linear_combination h₃+2*h₂+6*h₁
+def red (x:ℕ):ℕ :=
+  let n:=Nat.div x 4
   match Nat.mod x 4 with
   | 0 => (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul 128 n) 640) n) 1120) n) 800) n) 192) n)
   | 1 => (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul 128 n) 800) n) 1840) n) 1900) n) 852) n) 120)
   | 2 => (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul 128 n) 960) n) 2720) n) 3600) n) 2192) n) 480)
   | 3 => (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul 128 n) 1120) n) 3760) n) 6020) n) 4572) n) 1320)
   | _ => 0
-theorem red_eq (x : ℕ) :
-    red x = 120 * area pen 1 x weightRow := by
-  let n := Nat.div x 4
-  have decomp : x = 4*n+Nat.mod x 4 := by
-    change x = 4*(x/4)+x%4
+theorem red_eq (x:ℕ) :
+    red x=120*area pen 1 x weightRow:=by
+  let n:=Nat.div x 4
+  have decomp:x=4*n+Nat.mod x 4:=by
+    change x=4*(x/4)+x%4
     omega
   unfold red
   dsimp only
-  have fin : Nat.mod x 4 < 4 := Nat.mod_lt x Dp
-  generalize Nat.mod x 4 = r at *
+  have fin:Nat.mod x 4<4:=Nat.mod_lt x Dp
+  generalize Nat.mod x 4=r at *
   interval_cases r
-  · exact ((form1r0 n).2.2.symm).trans (congrArg (fun t => 120*area pen 1 t weightRow) decomp.symm)
-  · exact ((form1r1 n).2.2.symm).trans (congrArg (fun t => 120*area pen 1 t weightRow) decomp.symm)
-  · exact ((form1r2 n).2.2.symm).trans (congrArg (fun t => 120*area pen 1 t weightRow) decomp.symm)
-  · exact ((form1r3 n).2.2.symm).trans (congrArg (fun t => 120*area pen 1 t weightRow) decomp.symm)
-theorem form2r0 (n : ℕ) :
-    120*area pen 2 (4*n+0) one = (((((160*n)+360)*n)+200)*n) ∧
-    120*area pen 2 (4*n+0) plus = (((((((80*n)+320)*n)+400)*n)+160)*n) ∧
-    120*area pen 2 (4*n+0) weightRow = (((((((((16*n)+120)*n)+320)*n)+360)*n)+144)*n) := by
+  · exact ((nl3V n).2.2.symm).trans (congrArg (fun t => 120*area pen 1 t weightRow) decomp.symm)
+  · exact ((nl3W n).2.2.symm).trans (congrArg (fun t => 120*area pen 1 t weightRow) decomp.symm)
+  · exact ((nl3X n).2.2.symm).trans (congrArg (fun t => 120*area pen 1 t weightRow) decomp.symm)
+  · exact ((nl3Y n).2.2.symm).trans (congrArg (fun t => 120*area pen 1 t weightRow) decomp.symm)
+theorem nl3Z (n:ℕ) :
+    120*area pen 2 (4*n+0) one=(((((160*n)+360)*n)+200)*n) ∧
+    120*area pen 2 (4*n+0) plus=(((((((80*n)+320)*n)+400)*n)+160)*n) ∧
+    120*area pen 2 (4*n+0) weightRow=(((((((((16*n)+120)*n)+320)*n)+360)*n)+144)*n):=by
   induction n with
   | zero => decide
   | succ n ih =>
-    obtain ⟨h₁, h₂, h₃⟩ := ih
+    obtain ⟨h₁,h₂,h₃⟩:=ih
     rw [show 4*(n+1)+0=4*n+0+2*2 by omega,
-      step2one (show pen 0 = 0 from rfl) (by decide : 0<2) (4*n+0),
-      step2plus (show pen 0 = 0 from rfl) (by decide : 0<2) (4*n+0),
-      step2weightRow (show pen 0 = 0 from rfl) (by decide : 0<2) (4*n+0)]
-    rw [show 4*n+0+2*2 - 2*0 = 4*(n+1)+0 by omega, shape (n+1) 0 Dp]
-    rw [show 4*n+0+2*2 - 2*1 = 4*(n+0)+2 by omega, shape (n+0) 2 Dp]
+      step2one (show pen 0=0 from rfl) (by decide:0<2) (4*n+0),
+      step2plus (show pen 0=0 from rfl) (by decide:0<2) (4*n+0),
+      step2weightRow (show pen 0=0 from rfl) (by decide:0<2) (4*n+0)]
+    rw [show 4*n+0+2*2-2*0=4*(n+1)+0 by omega,shape (n+1) 0 Dp]
+    rw [show 4*n+0+2*2-2*1=4*(n+0)+2 by omega,shape (n+0) 2 Dp]
     refine ⟨?_, ?_, ?_⟩
     · linear_combination h₁
-    · linear_combination h₂ + 2 * h₁
-    · linear_combination h₃ + 1 * h₂ + 2 * h₁
-theorem form2r1 (n : ℕ) :
-    120*area pen 2 (4*n+1) one = ((((((160*n)+480)*n)+440)*n)+120) ∧
-    120*area pen 2 (4*n+1) plus = ((((((((80*n)+400)*n)+700)*n)+500)*n)+120) ∧
-    120*area pen 2 (4*n+1) weightRow = ((((((((((16*n)+140)*n)+460)*n)+700)*n)+484)*n)+120) := by
+    · linear_combination h₂+2*h₁
+    · linear_combination h₃+1*h₂+2*h₁
+theorem nl30 (n:ℕ) :
+    120*area pen 2 (4*n+1) one=((((((160*n)+480)*n)+440)*n)+120) ∧
+    120*area pen 2 (4*n+1) plus=((((((((80*n)+400)*n)+700)*n)+500)*n)+120) ∧
+    120*area pen 2 (4*n+1) weightRow=((((((((((16*n)+140)*n)+460)*n)+700)*n)+484)*n)+120):=by
   induction n with
   | zero => decide
   | succ n ih =>
-    obtain ⟨h₁, h₂, h₃⟩ := ih
+    obtain ⟨h₁,h₂,h₃⟩:=ih
     rw [show 4*(n+1)+1=4*n+1+2*2 by omega,
-      step2one (show pen 0 = 0 from rfl) (by decide : 0<2) (4*n+1),
-      step2plus (show pen 0 = 0 from rfl) (by decide : 0<2) (4*n+1),
-      step2weightRow (show pen 0 = 0 from rfl) (by decide : 0<2) (4*n+1)]
-    rw [show 4*n+1+2*2 - 2*0 = 4*(n+1)+1 by omega, shape (n+1) 1 Dp]
-    rw [show 4*n+1+2*2 - 2*1 = 4*(n+0)+3 by omega, shape (n+0) 3 Dp]
+      step2one (show pen 0=0 from rfl) (by decide:0<2) (4*n+1),
+      step2plus (show pen 0=0 from rfl) (by decide:0<2) (4*n+1),
+      step2weightRow (show pen 0=0 from rfl) (by decide:0<2) (4*n+1)]
+    rw [show 4*n+1+2*2-2*0=4*(n+1)+1 by omega,shape (n+1) 1 Dp]
+    rw [show 4*n+1+2*2-2*1=4*(n+0)+3 by omega,shape (n+0) 3 Dp]
     refine ⟨?_, ?_, ?_⟩
     · linear_combination h₁
-    · linear_combination h₂ + 2 * h₁
-    · linear_combination h₃ + 1 * h₂ + 2 * h₁
-theorem form2r2 (n : ℕ) :
-    120*area pen 2 (4*n+2) one = ((((((160*n)+600)*n)+680)*n)+240) ∧
-    120*area pen 2 (4*n+2) plus = ((((((((80*n)+480)*n)+1000)*n)+840)*n)+240) ∧
-    120*area pen 2 (4*n+2) weightRow = ((((((((((16*n)+160)*n)+600)*n)+1040)*n)+824)*n)+240) := by
+    · linear_combination h₂+2*h₁
+    · linear_combination h₃+1*h₂+2*h₁
+theorem nl31 (n:ℕ) :
+    120*area pen 2 (4*n+2) one=((((((160*n)+600)*n)+680)*n)+240) ∧
+    120*area pen 2 (4*n+2) plus=((((((((80*n)+480)*n)+1000)*n)+840)*n)+240) ∧
+    120*area pen 2 (4*n+2) weightRow=((((((((((16*n)+160)*n)+600)*n)+1040)*n)+824)*n)+240):=by
   induction n with
   | zero => decide
   | succ n ih =>
-    obtain ⟨h₁, h₂, h₃⟩ := ih
+    obtain ⟨h₁,h₂,h₃⟩:=ih
     rw [show 4*(n+1)+2=4*n+2+2*2 by omega,
-      step2one (show pen 0 = 0 from rfl) (by decide : 0<2) (4*n+2),
-      step2plus (show pen 0 = 0 from rfl) (by decide : 0<2) (4*n+2),
-      step2weightRow (show pen 0 = 0 from rfl) (by decide : 0<2) (4*n+2)]
-    rw [show 4*n+2+2*2 - 2*0 = 4*(n+1)+2 by omega, shape (n+1) 2 Dp]
-    rw [show 4*n+2+2*2 - 2*1 = 4*(n+1)+0 by omega, shape (n+1) 0 Dp]
+      step2one (show pen 0=0 from rfl) (by decide:0<2) (4*n+2),
+      step2plus (show pen 0=0 from rfl) (by decide:0<2) (4*n+2),
+      step2weightRow (show pen 0=0 from rfl) (by decide:0<2) (4*n+2)]
+    rw [show 4*n+2+2*2-2*0=4*(n+1)+2 by omega,shape (n+1) 2 Dp]
+    rw [show 4*n+2+2*2-2*1=4*(n+1)+0 by omega,shape (n+1) 0 Dp]
     refine ⟨?_, ?_, ?_⟩
     · linear_combination h₁
-    · linear_combination h₂ + 2 * h₁
-    · linear_combination h₃ + 1 * h₂ + 2 * h₁
-theorem form2r3 (n : ℕ) :
-    120*area pen 2 (4*n+3) one = ((((((160*n)+720)*n)+1040)*n)+480) ∧
-    120*area pen 2 (4*n+3) plus = ((((((((80*n)+560)*n)+1420)*n)+1540)*n)+600) ∧
-    120*area pen 2 (4*n+3) weightRow = ((((((((((16*n)+180)*n)+780)*n)+1620)*n)+1604)*n)+600) := by
+    · linear_combination h₂+2*h₁
+    · linear_combination h₃+1*h₂+2*h₁
+theorem nl32 (n:ℕ) :
+    120*area pen 2 (4*n+3) one=((((((160*n)+720)*n)+1040)*n)+480) ∧
+    120*area pen 2 (4*n+3) plus=((((((((80*n)+560)*n)+1420)*n)+1540)*n)+600) ∧
+    120*area pen 2 (4*n+3) weightRow=((((((((((16*n)+180)*n)+780)*n)+1620)*n)+1604)*n)+600):=by
   induction n with
   | zero => decide
   | succ n ih =>
-    obtain ⟨h₁, h₂, h₃⟩ := ih
+    obtain ⟨h₁,h₂,h₃⟩:=ih
     rw [show 4*(n+1)+3=4*n+3+2*2 by omega,
-      step2one (show pen 0 = 0 from rfl) (by decide : 0<2) (4*n+3),
-      step2plus (show pen 0 = 0 from rfl) (by decide : 0<2) (4*n+3),
-      step2weightRow (show pen 0 = 0 from rfl) (by decide : 0<2) (4*n+3)]
-    rw [show 4*n+3+2*2 - 2*0 = 4*(n+1)+3 by omega, shape (n+1) 3 Dp]
-    rw [show 4*n+3+2*2 - 2*1 = 4*(n+1)+1 by omega, shape (n+1) 1 Dp]
+      step2one (show pen 0=0 from rfl) (by decide:0<2) (4*n+3),
+      step2plus (show pen 0=0 from rfl) (by decide:0<2) (4*n+3),
+      step2weightRow (show pen 0=0 from rfl) (by decide:0<2) (4*n+3)]
+    rw [show 4*n+3+2*2-2*0=4*(n+1)+3 by omega,shape (n+1) 3 Dp]
+    rw [show 4*n+3+2*2-2*1=4*(n+1)+1 by omega,shape (n+1) 1 Dp]
     refine ⟨?_, ?_, ?_⟩
     · linear_combination h₁
-    · linear_combination h₂ + 2 * h₁
-    · linear_combination h₃ + 1 * h₂ + 2 * h₁
-def blue (x : ℕ) : ℕ :=
-  let n := Nat.div x 4
+    · linear_combination h₂+2*h₁
+    · linear_combination h₃+1*h₂+2*h₁
+def blue (x:ℕ):ℕ :=
+  let n:=Nat.div x 4
   match Nat.mod x 4 with
   | 0 => (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul 16 n) 120) n) 320) n) 360) n) 144) n)
   | 1 => (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul 16 n) 140) n) 460) n) 700) n) 484) n) 120)
   | 2 => (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul 16 n) 160) n) 600) n) 1040) n) 824) n) 240)
   | 3 => (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul 16 n) 180) n) 780) n) 1620) n) 1604) n) 600)
   | _ => 0
-theorem blue_eq (x : ℕ) :
-    blue x = 120 * area pen 2 x weightRow := by
-  let n := Nat.div x 4
-  have decomp : x = 4*n+Nat.mod x 4 := by
-    change x = 4*(x/4)+x%4
+theorem blue_eq (x:ℕ) :
+    blue x=120*area pen 2 x weightRow:=by
+  let n:=Nat.div x 4
+  have decomp:x=4*n+Nat.mod x 4:=by
+    change x=4*(x/4)+x%4
     omega
   unfold blue
   dsimp only
-  have fin : Nat.mod x 4 < 4 := Nat.mod_lt x Dp
-  generalize Nat.mod x 4 = r at *
+  have fin:Nat.mod x 4<4:=Nat.mod_lt x Dp
+  generalize Nat.mod x 4=r at *
   interval_cases r
-  · exact ((form2r0 n).2.2.symm).trans (congrArg (fun t => 120*area pen 2 t weightRow) decomp.symm)
-  · exact ((form2r1 n).2.2.symm).trans (congrArg (fun t => 120*area pen 2 t weightRow) decomp.symm)
-  · exact ((form2r2 n).2.2.symm).trans (congrArg (fun t => 120*area pen 2 t weightRow) decomp.symm)
-  · exact ((form2r3 n).2.2.symm).trans (congrArg (fun t => 120*area pen 2 t weightRow) decomp.symm)
-theorem form3r0 (n : ℕ) :
-    120*area plain 1 (2*n+0) one = (((240*n)+120)*n) ∧
-    120*area plain 1 (2*n+0) plus = (((((160*n)+240)*n)+80)*n) ∧
-    120*area plain 1 (2*n+0) weightRow = (((((((40*n)+160)*n)+200)*n)+80)*n) := by
+  · exact ((nl3Z n).2.2.symm).trans (congrArg (fun t => 120*area pen 2 t weightRow) decomp.symm)
+  · exact ((nl30 n).2.2.symm).trans (congrArg (fun t => 120*area pen 2 t weightRow) decomp.symm)
+  · exact ((nl31 n).2.2.symm).trans (congrArg (fun t => 120*area pen 2 t weightRow) decomp.symm)
+  · exact ((nl32 n).2.2.symm).trans (congrArg (fun t => 120*area pen 2 t weightRow) decomp.symm)
+theorem nl33 (n:ℕ) :
+    120*area plain 1 (2*n+0) one=(((240*n)+120)*n) ∧
+    120*area plain 1 (2*n+0) plus=(((((160*n)+240)*n)+80)*n) ∧
+    120*area plain 1 (2*n+0) weightRow=(((((((40*n)+160)*n)+200)*n)+80)*n):=by
   induction n with
   | zero => decide
   | succ n ih =>
-    obtain ⟨h₁, h₂, h₃⟩ := ih
+    obtain ⟨h₁,h₂,h₃⟩:=ih
     rw [show 2*(n+1)+0=2*n+0+1*2 by omega,
-      step2one (show plain 0 = 0 from rfl) (by decide : 0<1) (2*n+0),
-      step2plus (show plain 0 = 0 from rfl) (by decide : 0<1) (2*n+0),
-      step2weightRow (show plain 0 = 0 from rfl) (by decide : 0<1) (2*n+0)]
-    rw [show 2*n+0+1*2 - 1*0 = 2*n+2 by omega]
-    rw [show 2*n+0+1*2 - 1*1 = 2*n+1 by omega]
+      step2one (show plain 0=0 from rfl) (by decide:0<1) (2*n+0),
+      step2plus (show plain 0=0 from rfl) (by decide:0<1) (2*n+0),
+      step2weightRow (show plain 0=0 from rfl) (by decide:0<1) (2*n+0)]
+    rw [show 2*n+0+1*2-1*0=2*n+2 by omega]
+    rw [show 2*n+0+1*2-1*1=2*n+1 by omega]
     simp only [plain]
     refine ⟨?_, ?_, ?_⟩
     · linear_combination h₁
-    · linear_combination h₂ + 2 * h₁
-    · linear_combination h₃ + 1 * h₂ + 2 * h₁
-theorem form3r1 (n : ℕ) :
-    120*area plain 1 (2*n+1) one = ((((240*n)+360)*n)+120) ∧
-    120*area plain 1 (2*n+1) plus = ((((((160*n)+480)*n)+440)*n)+120) ∧
-    120*area plain 1 (2*n+1) weightRow = ((((((((40*n)+240)*n)+500)*n)+420)*n)+120) := by
+    · linear_combination h₂+2*h₁
+    · linear_combination h₃+1*h₂+2*h₁
+theorem nl34 (n:ℕ) :
+    120*area plain 1 (2*n+1) one=((((240*n)+360)*n)+120) ∧
+    120*area plain 1 (2*n+1) plus=((((((160*n)+480)*n)+440)*n)+120) ∧
+    120*area plain 1 (2*n+1) weightRow=((((((((40*n)+240)*n)+500)*n)+420)*n)+120):=by
   induction n with
   | zero => decide
   | succ n ih =>
-    obtain ⟨h₁, h₂, h₃⟩ := ih
+    obtain ⟨h₁,h₂,h₃⟩:=ih
     rw [show 2*(n+1)+1=2*n+1+1*2 by omega,
-      step2one (show plain 0 = 0 from rfl) (by decide : 0<1) (2*n+1),
-      step2plus (show plain 0 = 0 from rfl) (by decide : 0<1) (2*n+1),
-      step2weightRow (show plain 0 = 0 from rfl) (by decide : 0<1) (2*n+1)]
-    rw [show 2*n+1+1*2 - 1*0 = 2*n+3 by omega]
-    rw [show 2*n+1+1*2 - 1*1 = 2*n+2 by omega]
+      step2one (show plain 0=0 from rfl) (by decide:0<1) (2*n+1),
+      step2plus (show plain 0=0 from rfl) (by decide:0<1) (2*n+1),
+      step2weightRow (show plain 0=0 from rfl) (by decide:0<1) (2*n+1)]
+    rw [show 2*n+1+1*2-1*0=2*n+3 by omega]
+    rw [show 2*n+1+1*2-1*1=2*n+2 by omega]
     simp only [plain]
     refine ⟨?_, ?_, ?_⟩
     · linear_combination h₁
-    · linear_combination h₂ + 2 * h₁
-    · linear_combination h₃ + 1 * h₂ + 2 * h₁
-def drift (x : ℕ) : ℕ :=
-  let n := Nat.div x 2
+    · linear_combination h₂+2*h₁
+    · linear_combination h₃+1*h₂+2*h₁
+def drift (x:ℕ):ℕ :=
+  let n:=Nat.div x 2
   match Nat.mod x 2 with
   | 0 => (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul 40 n) 160) n) 200) n) 80) n)
   | 1 => (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul (Nat.add (Nat.mul 40 n) 240) n) 500) n) 420) n) 120)
   | _ => 0
-theorem drift_eq (x : ℕ) :
-    drift x = 120 * area plain 1 x weightRow := by
-  let n := Nat.div x 2
-  have decomp : x = 2*n+Nat.mod x 2 := by
-    change x = 2*(x/2)+x%2
+theorem drift_eq (x:ℕ) :
+    drift x=120*area plain 1 x weightRow:=by
+  let n:=Nat.div x 2
+  have decomp:x=2*n+Nat.mod x 2:=by
+    change x=2*(x/2)+x%2
     omega
   unfold drift
   dsimp only
-  have fin : Nat.mod x 2 < 2 := Nat.mod_lt x Dp
-  generalize Nat.mod x 2 = r at *
+  have fin:Nat.mod x 2<2:=Nat.mod_lt x Dp
+  generalize Nat.mod x 2=r at *
   interval_cases r
-  · exact ((form3r0 n).2.2.symm).trans (congrArg (fun t => 120*area plain 1 t weightRow) decomp.symm)
-  · exact ((form3r1 n).2.2.symm).trans (congrArg (fun t => 120*area plain 1 t weightRow) decomp.symm)
-theorem pen4 (x : ℕ) : pen (x+4) = pen x + (x+4) := by
-  let n := x/4
-  have hx : 2*n ≤ x := by unfold n; omega
+  · exact ((nl33 n).2.2.symm).trans (congrArg (fun t => 120*area plain 1 t weightRow) decomp.symm)
+  · exact ((nl34 n).2.2.symm).trans (congrArg (fun t => 120*area plain 1 t weightRow) decomp.symm)
+theorem pen4 (x:ℕ):pen (x+4)=pen x+(x+4):=by
+  let n:=x/4
+  have hx:2*n≤x:=by unfold n; omega
   unfold pen
-  change ((x+4)/4+1)*_ = (n+1)*(x-2*n) + (x+4)
-  rw [show (x+4)/4=n+1 by unfold n; omega, show x+4-2*(n+1)=x-2*n+2 by omega]
-  generalize h : x-2*n = a
+  change ((x+4)/4+1)*_=(n+1)*(x-2*n)+(x+4)
+  rw [show (x+4)/4=n+1 by unfold n; omega,show x+4-2*(n+1)=x-2*n+2 by omega]
+  generalize h:x-2*n=a
   rw [show x+4=a+2*n+4 by omega]
   ring
-def spill (y r : ℕ) : ℕ :=
-  if r < 2 then 0 else weightRow (y+1) + if r = 3 then weightRow (y+2) else 0
-theorem cap (y r : ℕ) (hr : r<4) :
-    spanCharge y 2 (2*y+r) + area pen 1 (y+r) weightRow =
-    spanCharge y 1 (y+r) + area pen 2 (2*y+r) weightRow + spill y r := by
-  rw [← pad (show pen 0 = 0 from rfl) weightRow (by decide : 0 < 1)
-        (show y+r ≤ 1*(y+3) by omega),
-      ← pad (show pen 0 = 0 from rfl) weightRow (by decide : 0 < 2)
-        (show 2*y+r ≤ 2*(y+3) by omega), sum_range_add, sum_range_add (n:=y)]
+def spill (y r:ℕ):ℕ :=
+  if r<2 then 0 else weightRow (y+1)+if r=3 then weightRow (y+2) else 0
+theorem cap (y r:ℕ) (hr:r<4) :
+    spanCharge y 2 (2*y+r)+area pen 1 (y+r) weightRow =
+    spanCharge y 1 (y+r)+area pen 2 (2*y+r) weightRow+spill y r:=by
+  rw [← pad (show pen 0=0 from rfl) weightRow (by decide:0<1)
+        (show y+r≤1*(y+3) by omega),
+      ← pad (show pen 0=0 from rfl) weightRow (by decide:0<2)
+        (show 2*y+r≤2*(y+3) by omega),sum_range_add,sum_range_add (n:=y)]
   unfold spanCharge
-  simp only [sum_range_succ, sum_range_zero, zero_add, add_zero, one_mul,
-    show 2*y+r-2*y=r by omega, show y+r-y=r by omega,
-    show y+r-(y+1)=r-1 by omega, show y+r-(y+2)=r-2 by omega,
-    show 2*y+r-2*(y+1)=r-2 by omega, show 2*y+r-2*(y+2)=0 by omega]
-  interval_cases r <;> norm_num [spill, pen] <;> ring
-theorem advance (y d : ℕ) :
-    spanCharge y 2 (2*y+(d+4)) + spanCharge y 1 (y+d) =
-    spanCharge y 2 (2*y+d) + spanCharge y 1 (y+(d+4)) + area plain 1 y weightRow := by
+  simp only [sum_range_succ,sum_range_zero,zero_add,add_zero,one_mul,
+    show 2*y+r-2*y=r by omega,show y+r-y=r by omega,
+    show y+r-(y+1)=r-1 by omega,show y+r-(y+2)=r-2 by omega,
+    show 2*y+r-2*(y+1)=r-2 by omega,show 2*y+r-2*(y+2)=0 by omega]
+  interval_cases r <;> norm_num [spill,pen] <;> ring
+theorem advance (y d:ℕ) :
+    spanCharge y 2 (2*y+(d+4))+spanCharge y 1 (y+d) =
+    spanCharge y 2 (2*y+d)+spanCharge y 1 (y+(d+4))+area plain 1 y weightRow:=by
   unfold spanCharge area
   rw [← sum_add_distrib, ← sum_add_distrib, ← sum_add_distrib]
   refine sum_congr rfl ?_
   intro j hj
-  have hj' := mem_range.mp hj
-  simp only [plain, one_mul, ← mul_add,
+  have hj':=mem_range.mp hj
+  simp only [plain,one_mul, ← mul_add,
     show 2*y+(d+4)-2*j=2*y+d-2*j+4 by omega,
-    show y+(d+4)-j=y+d-j+4 by omega, pen4]
+    show y+(d+4)-j=y+d-j+4 by omega,pen4]
   congr 1
   omega
-theorem many (y r n : ℕ) (hr : r<4) :
-    spanCharge y 2 (2*y+(4*n+r)) + area pen 1 (y+r) weightRow =
-    spanCharge y 1 (y+(4*n+r)) + area pen 2 (2*y+r) weightRow +
-      spill y r + n * area plain 1 y weightRow := by
+theorem many (y r n:ℕ) (hr:r<4) :
+    spanCharge y 2 (2*y+(4*n+r))+area pen 1 (y+r) weightRow =
+    spanCharge y 1 (y+(4*n+r))+area pen 2 (2*y+r) weightRow +
+      spill y r+n*area plain 1 y weightRow:=by
   induction n with
   | zero => simpa using cap y r hr
   | succ n ih =>
-    rw [show 4*(n+1)+r=4*n+r+4 by omega, Nat.succ_mul n (area plain 1 y weightRow)]
-    have h := advance y (4*n+r)
+    rw [show 4*(n+1)+r=4*n+r+4 by omega,Nat.succ_mul n (area plain 1 y weightRow)]
+    have h:=advance y (4*n+r)
     omega
-def pair (y z : ℕ) :=
-  let r := z%4
-  (blue (2*y+r) + 120 * spill y r + z/4 * drift y - red (y+r)) / 120
-theorem pair_eq (y z : ℕ) :
-    pair y z = spanCharge y 2 (2*y+z) - spanCharge y 1 (y+z) := by
-  have h := many y (z%4) (z/4) (Nat.mod_lt z Dp)
-  rw [show 4*(z/4)+z%4 = z by omega] at h
-  have h' := congrArg (fun d => 120*d) h
+def pair (y z:ℕ) :=
+  let r:=z%4
+  (blue (2*y+r)+120*spill y r+z/4*drift y-red (y+r))/120
+theorem pair_eq (y z:ℕ) :
+    pair y z=spanCharge y 2 (2*y+z)-spanCharge y 1 (y+z):=by
+  have h:=many y (z%4) (z/4) (Nat.mod_lt z Dp)
+  rw [show 4*(z/4)+z%4=z by omega] at h
+  have h':=congrArg (fun d => 120*d) h
   simp only [mul_add] at h'
   rw [mul_left_comm 120 (z/4)] at h'
   dsimp only [pair]
-  rw [blue_eq, red_eq, drift_eq]
+  rw [blue_eq,red_eq,drift_eq]
   refine Eq.trans ?_ (Nat.mul_div_cancel_left (spanCharge y 2 (2*y+z) -
-      spanCharge y 1 (y+z)) (by decide : 0 < 120))
+      spanCharge y 1 (y+z)) (by decide:0<120))
   congr 1
   rw [Nat.mul_sub]
   omega
 /-- An integer polynomial on each residue class, including the saturated window. -/
-def line (a w y m : ℕ) :=
-  let x := Nat.sub (Nat.add m w) (Nat.add a 1)
-  if x ≤ y then
-    (blue (Nat.sub (Nat.add (Nat.add m w) y) (Nat.add a 1)) - red x) / 120
+def line (a w y m:ℕ) :=
+  let x:=Nat.sub (Nat.add m w) (Nat.add a 1)
+  if x≤y then
+    (blue (Nat.sub (Nat.add (Nat.add m w) y) (Nat.add a 1))-red x)/120
   else pair y (Nat.sub x y)
-theorem exact_line (a w y m : ℕ) : line a w y m = fastLine a w y m := by
+theorem exact_line (a w y m:ℕ):line a w y m=fastLine a w y m:=by
   rw [fastLine_eq]
-  have h := line_eq a w y m
-  change (if m+w-(a+1) ≤ y then (blue (m+w+y-(a+1)) - red (m+w-(a+1))) / 120
-    else pair y (m+w-(a+1)-y)) = _
+  have h:=line_eq a w y m
+  change (if m+w-(a+1)≤y then (blue (m+w+y-(a+1))-red (m+w-(a+1)))/120
+    else pair y (m+w-(a+1)-y))=_
   split
   next hx =>
-    rw [blue_eq, red_eq,
-      ← pad (show pen 0 = 0 from rfl) weightRow (by decide : 0 < 2)
-        (show m+w+y-(a+1) ≤ 2*y by omega),
-      ← pad (show pen 0 = 0 from rfl) weightRow (by decide : 0 < 1)
-        (show m+w-(a+1) ≤ 1*y by omega)]
-    change (120*spanCharge y 2 (m+w+y-(a+1)) - 120*spanCharge y 1 (m+w-(a+1)))/120 = _
-    rw [← Nat.mul_sub, Nat.mul_div_cancel_left _ (by decide : 0 < 120)]
+    rw [blue_eq,red_eq,
+      ← pad (show pen 0=0 from rfl) weightRow (by decide:0<2)
+        (show m+w+y-(a+1)≤2*y by omega),
+      ← pad (show pen 0=0 from rfl) weightRow (by decide:0<1)
+        (show m+w-(a+1)≤1*y by omega)]
+    change (120*spanCharge y 2 (m+w+y-(a+1))-120*spanCharge y 1 (m+w-(a+1)))/120=_
+    rw [← Nat.mul_sub,Nat.mul_div_cancel_left _ (by decide:0<120)]
     omega
   next hx =>
-    rw [pair_eq, show 2*y+(m+w-(a+1)-y)=m+w+y-(a+1) by omega,
+    rw [pair_eq,show 2*y+(m+w-(a+1)-y)=m+w+y-(a+1) by omega,
       show y+(m+w-(a+1)-y)=m+w-(a+1) by omega]
     omega
 end Aster71.Bevel.Rapid
@@ -877,111 +919,111 @@ open Aster71.Bevel.Tilt Aster71.Bevel.Tilt.Four
 section
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 30000
-private def P (m S d h : ℤ) : ℤ :=
+private def P (m S d h:ℤ):ℤ :=
   3*h*(h+1)*(S*(S*(60*d+60)+d*(-90*d-60*m-30)-60*m+60)
     +d*(d*(50*d+30*m+10)+m*(30*m+40)-40)
     +h*(S*(-60*d-60)+d*(50*d+20*m+20)+h*(30*d-2*h+27)+20*m-27)
     +m*(30*m+10)+2)
-private def E (m S h : ℤ) : ℤ :=
+private def E (m S h:ℤ):ℤ :=
   6*h*(h+1)*(S*(50*S-50*m+60)
     +h*(S*(40*S-40*m-60)+h*(-90*S+72*h+30*m+33)+m*(20*m+40)-53)
     +m*(25*m+5)+8)
-private def O (m S h : ℤ) : ℤ :=
+private def O (m S h:ℤ):ℤ :=
   6*(h+1)*(h+2)*(S*(30*S-30*m)
     +h*(S*(40*S-40*m-60)+h*(-90*S+72*h+30*m+69)+m*(20*m+40)+19)
     +m*(15*m+15))
-private def correction (m S d : ℤ) : ℤ :=
+private def correction (m S d:ℤ):ℤ :=
   3*d*(d+1)*(d+2)*(20*S^2-30*S*d-20*S*m+30*S+16*d^2+10*d*m-23*d+10*m^2+7)
-private def full (m S x : ℕ) : ℤ :=
+private def full (m S x:ℕ):ℤ :=
   if x%2=0 then E m S (x/2:ℕ) else O m S (x/2:ℕ)
-private def prefixSum (m S d x : ℕ) : ℤ :=
+private def prefixSum (m S d x:ℕ):ℤ :=
   if x≤2*d then P m S d (x-d:ℕ) else full m S x-correction m S d
-private def compact36 (w z p R m : ℕ) : ℤ :=
+private def nbi7 (w z p R m:ℕ):ℤ :=
   let B:=w+z-(2*R+2)
   let d:=B-(p+z-(R+1))
   prefixSum m (R+1-z+B) d (B+1)/10
-def rates (w z p R : ℕ) : Quadratic :=
-  ⟨compact36 w z p R 0,compact36 w z p R 1,compact36 w z p R 2⟩
-private theorem succP (m S d h : ℤ) :
-    P m S d (h+1) = P m S d h + 10*slab36 m (S-(d+h)) (d+h) (h+1) := by
+def rates (w z p R:ℕ):Quadratic :=
+  ⟨nbi7 w z p R 0,nbi7 w z p R 1,nbi7 w z p R 2⟩
+private theorem succP (m S d h:ℤ) :
+    P m S d (h+1)=P m S d h+10*slab36 m (S-(d+h)) (d+h) (h+1):=by
   unfold P slab36
   ring
-private theorem succE (m S h : ℤ) :
-    O m S h = E m S h + 10*slab36 m (S-2*h) (2*h) (h+1) := by
+private theorem succE (m S h:ℤ) :
+    O m S h=E m S h+10*slab36 m (S-2*h) (2*h) (h+1):=by
   unfold O E slab36
   ring
-private theorem succO (m S h : ℤ) :
-    E m S (h+1) = O m S h + 10*slab36 m (S-(2*h+1)) (2*h+1) (h+1) := by
+private theorem succO (m S h:ℤ) :
+    E m S (h+1)= O m S h+10*slab36 m (S-(2*h+1)) (2*h+1) (h+1):=by
   unfold O E slab36
   ring
-private theorem edge (m S d : ℤ) :
-    P m S d d = E m S d - correction m S d := by
+private theorem edge (m S d:ℤ) :
+    P m S d d=E m S d-correction m S d:=by
   unfold P E correction
   ring
-private theorem full_succ (m S x : ℕ) :
-    full m S (x+1) = full m S x + 10*slab36 m (S-(x:ℤ)) x (x/2+1:ℕ) := by
-  have hx : ∃ k:ℕ, x=2*k ∨ x=2*k+1 := ⟨x/2,by omega⟩
+private theorem full_succ (m S x:ℕ) :
+    full m S (x+1)=full m S x+10*slab36 m (S-(x:ℤ)) x (x/2+1:ℕ):=by
+  have hx : ∃ k:ℕ,x=2*k∨x=2*k+1:=⟨x/2,by omega⟩
   obtain ⟨k,hk|hk⟩:=hx
   · subst x
-    simp only [full, show (2*k+1)%2=1 by omega, show (2*k)%2=0 by omega,
-      show (2*k+1)/2=k by omega, show (2*k)/2=k by omega, ite_eq_left,
+    simp only [full,show (2*k+1)%2=1 by omega,show (2*k)%2=0 by omega,
+      show (2*k+1)/2=k by omega,show (2*k)/2=k by omega,ite_eq_left,
       ite_eq_right (show ¬ 1=0 by decide)]
     push_cast
     exact succE _ _ _
   · subst x
-    simp only [full, show (2*k+1+1)%2=0 by omega, show (2*k+1)%2=1 by omega,
-      show (2*k+1+1)/2=k+1 by omega, show (2*k+1)/2=k by omega, ite_eq_left,
+    simp only [full,show (2*k+1+1)%2=0 by omega,show (2*k+1)%2=1 by omega,
+      show (2*k+1+1)/2=k+1 by omega,show (2*k+1)/2=k by omega,ite_eq_left,
       ite_eq_right (show ¬ 1=0 by decide)]
     push_cast
     exact succO _ _ _
-private theorem right (m S d x : ℕ) (h : 2*d≤x) :
-    prefixSum m S d x = full m S x - correction m S d := by
+private theorem right (m S d x:ℕ) (h:2*d≤x) :
+    prefixSum m S d x=full m S x-correction m S d:=by
   rw [prefixSum]
   split
   · have hx:x=2*d:=by omega
     subst x
-    rw [full, ite_eq_left (by omega), show 2*d-d=d by omega, show 2*d/2=d by omega]
+    rw [full,ite_eq_left (by omega),show 2*d-d=d by omega,show 2*d/2=d by omega]
     exact edge _ _ _
   · rfl
 private theorem succSum (m S d x:ℕ) (h:d≤x) :
-    prefixSum m S d (x+1) = prefixSum m S d x +
-      10*slab36 m (S-(x:ℤ)) x (min (x/2) (x-d)+1:ℕ) := by
+    prefixSum m S d (x+1)=prefixSum m S d x +
+      10*slab36 m (S-(x:ℤ)) x (min (x/2) (x-d)+1:ℕ):=by
   by_cases ht:x<2*d
-  · rw [prefixSum, ite_eq_left (by omega), prefixSum, ite_eq_left (by omega),
-      min_eq_right (by omega : x-d≤x/2), show x+1-d=x-d+1 by omega]
+  · rw [prefixSum,ite_eq_left (by omega),prefixSum,ite_eq_left (by omega),
+      min_eq_right (by omega:x-d≤x/2),show x+1-d=x-d+1 by omega]
     have he:(d:ℤ)+(x-d:ℕ)=x:=by omega
     have hp:=succP m S d (x-d:ℕ)
     rw [he] at hp
-    rw [Nat.cast_add, Nat.cast_one]
+    rw [Nat.cast_add,Nat.cast_one]
     exact hp
   rw [right m S d (x+1) (by omega),right m S d x (by omega),
-    min_eq_left (by omega : x/2≤x-d),full_succ]
+    min_eq_left (by omega:x/2≤x-d),full_succ]
   ring
-private theorem cumulative (m G B zCap i : ℕ) (hi:i≤min B zCap+1) :
-    10*na0w m G B zCap i =
-      prefixSum m (G+B) (B-zCap) (B+1) - prefixSum m (G+B) (B-zCap) (B+1-i) := by
+private theorem cumulative (m G B zCap i:ℕ) (hi:i≤min B zCap+1) :
+    10*na02 m G B zCap i =
+      prefixSum m (G+B) (B-zCap) (B+1)-prefixSum m (G+B) (B-zCap) (B+1-i):=by
   induction i with
-  | zero => simp [na0w]
+  | zero => simp [na02]
   | succ i ih =>
-    rw [na0w,mul_add,ih (by omega)]
+    rw [na02,mul_add,ih (by omega)]
     have hs:=succSum m (G+B) (B-zCap) (B-i) (by omega)
-    have e : (↑(G+B):ℤ)-(B-i:ℕ)=↑(G+i) := by omega
-    have hmin : min ((B-i)/2) (B-i-(B-zCap)) = min ((B-i)/2) (zCap-i) := by omega
+    have e:(↑(G+B):ℤ)-(B-i:ℕ)=↑(G+i):=by omega
+    have hmin:min ((B-i)/2) (B-i-(B-zCap))=min ((B-i)/2) (zCap-i):=by omega
     rw [e,hmin] at hs
     rw [show B+1-(i+1)=B-i by omega,show B+1-i=B-i+1 by omega,hs]
     ring
-private theorem closed (m G B zCap : ℕ) : prefixSum m (G+B) (B-zCap) (B+1) =
-    10*na0w m G B zCap (min B zCap+1) := by
-  rw [cumulative _ _ _ _ _ le_rfl, show B+1-(min B zCap+1)=B-zCap by omega]
-  have : prefixSum m (G+B) (B-zCap) (B-zCap)=0 := by
-    rw [prefixSum, ite_eq_left (by omega)]
+private theorem closed (m G B zCap:ℕ):prefixSum m (G+B) (B-zCap) (B+1) =
+    10*na02 m G B zCap (min B zCap+1):=by
+  rw [cumulative _ _ _ _ _ le_rfl,show B+1-(min B zCap+1)=B-zCap by omega]
+  have:prefixSum m (G+B) (B-zCap) (B-zCap)=0:=by
+    rw [prefixSum,ite_eq_left (by omega)]
     simp [P]
   rw [this,sub_zero]
-private theorem compact_eq (w z p R m : ℕ) : compact36 w z p R m = nb07 w z p R m := by
-  rw [nc6H,naJ0,compact36]
+private theorem compact_eq (w z p R m:ℕ):nbi7 w z p R m=nbt7 w z p R m:=by
+  rw [nb5g,naV1,nbi7]
   rw [closed]
   omega
-theorem rates_eq (w z p R : ℕ) : rates w z p R = samples w z p R := by
+theorem rates_eq (w z p R:ℕ):rates w z p R=samples w z p R:=by
   simp only [rates,samples,compact_eq]
 end
 end Aster71.Step14.SlabRate
@@ -1025,9 +1067,6 @@ theorem hotFixed_eq:hotFixed=hotTest:=by
  · rw[hotTest,if_neg h]
 end Aster71.Bevel
 end
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 set_option maxHeartbeats 3800000
 set_option maxRecDepth 28000
 noncomputable section
@@ -1413,20 +1452,20 @@ def hotN(a w z p m:ℕ):=
   Nat.ble m (a+2*w)&&(Nat.ble w (2*p+1)||Nat.ble (2*p) w&&Nat.ble (3*z) w &&
     Nat.ble (z+2) p&&Nat.ble (2*w) (5*p+4)&&Nat.ble w (2*p+z))&&cropTop a w z
 end
-theorem mainNote_eq : mainNote=Tariff18.linearPart:=by
+theorem mainNote_eq:mainNote=Tariff18.linearPart:=by
  funext q r m
  unfold mainNote Tariff18.linearPart
  cases Tariff18.coefficients q r
  rfl
-theorem tailNote_eq : tailNote=Tariff18.tailPart:=by
+theorem tailNote_eq:tailNote=Tariff18.tailPart:=by
  funext d
  simp only [tailNote,Tariff18.tailPart,Bool.cond_eq_ite,Nat.beq_eq] <;> rfl
-theorem swift_eq : swift=Tariff18.swift:=by
+theorem swift_eq:swift=Tariff18.swift:=by
  funext a w m
  simp only [swift,Tariff18.swift,Swift18.query_eq,mainNote_eq,tailNote_eq,
   show ∀(n:ℕ)(f:ℕ→ℕ),TicketCost18.atom n f=f n from fun _ _=>rfl,
   Bool.cond_eq_ite,Bool.and_eq_true,Nat.ble_eq,Nat.beq_eq,Nat.blt_eq] <;> rfl
-theorem side_eq : side=Hinge.evalSide:=by
+theorem side_eq:side=Hinge.evalSide:=by
  funext s m
  rcases s with ⟨a,w,n,aSub,C2,C1,C0,D2,D1,D0⟩
  simp only [side,Hinge.evalSide,swift_eq] <;> rfl
@@ -1434,16 +1473,16 @@ private theorem jO(a w k p m:ℕ):made a w k p m=side (Hinge.makeSide a w k p) m
  unfold made Hinge.makeSide
  dsimp only
  split <;> rfl
-theorem sides_eq : sides=Hinge.paySide:=by
+theorem sides_eq:sides=Hinge.paySide:=by
  funext a w k p m a' w' k' p' m' fee δ
  simp only [sides,Hinge.paySide,jO,side_eq] <;> rfl
 theorem flatFee_eq:flatFee=Flat.bulkTest:=by
  funext b u a w m j δ
  apply Bool.eq_iff_iff.mpr
  simp only [flatFee,Flat.bulkTest,swift_eq,Tariff18.swift_eq,Bool.and_eq_true,Nat.ble_eq,decide_eq_true_eq,and_assoc] <;> rfl
-theorem polyB_eq : polyB=Rapid.blue:=by
+theorem polyB_eq:polyB=Rapid.blue:=by
  funext x
- suffices ∀ u t:ℕ,t<4 → polyB (4*u+t)=Rapid.blue (4*u+t) by
+ suffices ∀ u t:ℕ,t<4→polyB (4*u+t)=Rapid.blue (4*u+t) by
   simpa only[Nat.div_add_mod] using this (x/4) (x%4) (Nat.mod_lt x (by decide))
  intro u t ht
  have q:(4*u+t)/4=u:=by omega
@@ -1457,9 +1496,9 @@ theorem polyB_eq : polyB=Rapid.blue:=by
  simp only [polyB,Rapid.blue,ad,su,mu,dv,mo,q,k,e]
  apply Nat.div_eq_of_eq_mul_left (by decide:0<64)
  interval_cases t <;> norm_num [ad,su,mu,dv,mo] <;> ring
-theorem polyR_eq : polyR=Rapid.red:=by
+theorem polyR_eq:polyR=Rapid.red:=by
  funext x
- suffices ∀ u t:ℕ,t<4 → polyR (4*u+t)=Rapid.red (4*u+t) by
+ suffices ∀ u t:ℕ,t<4→polyR (4*u+t)=Rapid.red (4*u+t) by
   simpa only[Nat.div_add_mod] using this (x/4) (x%4) (Nat.mod_lt x (by decide))
  intro u t ht
  have q:(4*u+t)/4=u:=by omega
@@ -1473,9 +1512,9 @@ theorem polyR_eq : polyR=Rapid.red:=by
  simp only [polyR,Rapid.red,ad,su,mu,dv,mo,q,k,e]
  apply Nat.div_eq_of_eq_mul_left (by decide:0<8)
  interval_cases t <;> norm_num [ad,su,mu,dv,mo] <;> ring
-theorem polyD_eq : polyD=Rapid.drift:=by
+theorem polyD_eq:polyD=Rapid.drift:=by
  funext x
- suffices ∀ u t:ℕ,t<2 → polyD (2*u+t)=Rapid.drift (2*u+t) by
+ suffices ∀ u t:ℕ,t<2→polyD (2*u+t)=Rapid.drift (2*u+t) by
   simpa only[Nat.div_add_mod] using this (x/2) (x%2) (Nat.mod_lt x (by decide))
  intro u t ht
  have q:(2*u+t)/2=u:=by omega
@@ -1493,7 +1532,7 @@ theorem lineCost_eq:lineCost=Rapid.line:=by
  funext a w y m
  simp only [lineCost,Rapid.line,Rapid.pair,
  show ∀(n:ℕ)(f:ℕ→ℕ),TicketCost18.atom n f=f n from fun _ _=>rfl,polyB_eq,polyR_eq,polyD_eq,Bool.cond_eq_ite,Nat.ble_eq] <;> rfl
-theorem hotN_eq : hotN=hotTest:=by
+theorem hotN_eq:hotN=hotTest:=by
  funext a w z p m
  simp only [hotN,hotTest,Bool.cond_eq_ite,Nat.ble_eq,cropTop_eq,up_eq,swift_eq,Tariff18.swift_eq]
  split <;> apply Bool.eq_iff_iff.mpr <;>
@@ -1516,7 +1555,7 @@ def allow(a w k p m:ℕ):Bool:=
 def deltaFee(R r x y:ℕ):=
  bif Nat.beq y 0 then 0 else low (Nat.pow (y+10) 5/1440) ((y+2*(R-r)-x)*Nat.pow (y+10) 4/288)
 def eye(w m a k:ℕ):=w+m-a-2*k-4
-def offset(a w k m b u t j:ℕ):=
+def offset (a w k m b u t j:ℕ):=
  deltaFee (w-3*(k+1)) (w-u-3*(k-t+1)) (eye w m a k) (eye (w-u) (m-j) (a-b) (k-t))
 def twin(n:ℕ):=n*(n+1)/2
 def change(a w p m b r j:ℕ):=
@@ -1555,52 +1594,52 @@ theorem zeroSub(x y:ℕ):Nat.beq (Nat.sub x y) 0=Nat.ble x y:=by
  apply Bool.eq_iff_iff.mpr
  simp only[Nat.beq_eq,Nat.ble_eq]
  exact Nat.sub_eq_zero_iff_le
-theorem fits_eq : fits=checksFit:=by
+theorem fits_eq:fits=checksFit:=by
  funext a w z p y m
  apply Bool.eq_iff_iff.mpr
  simp only [fits,checksFit,zeroSum,zeroSub,Bool.and_eq_true,Nat.ble_eq,decide_eq_true_eq,and_assoc] <;> rfl
-theorem rim_eq : rim=rimCheck:=by
+theorem rim_eq:rim=rimCheck:=by
  funext a w z p R m
  apply Bool.eq_iff_iff.mpr
  simp only [rim,rimCheck,zeroSum,zeroSub,Bool.and_eq_true,Nat.ble_eq,decide_eq_true_eq,and_assoc] <;> rfl
-theorem allow_eq : allow=Hinge.allowed:=by
+theorem allow_eq:allow=Hinge.allowed:=by
  funext a w k p m
  apply Bool.eq_iff_iff.mpr
  simp only [allow,Hinge.allowed,zeroSum,zeroSub,Bool.and_eq_true,Nat.ble_eq,decide_eq_true_eq,and_assoc] <;> rfl
-theorem deltaFee_eq : deltaFee=Trim.changeFee:=by
+theorem deltaFee_eq:deltaFee=Trim.changeFee:=by
  funext R r x y
  simp only[deltaFee,Trim.changeFee,Trim.error,Bool.cond_eq_ite,Nat.beq_eq,low_eq] <;> rfl
-theorem offset_eq : offset=Hinge.pairFee:=by
+theorem offset_eq:offset=Hinge.pairFee:=by
  funext a w k m b u t j
  simp only[offset,Hinge.pairFee,deltaFee_eq] <;> rfl
 theorem offset6_eq(a w k m b j:ℕ):offset a w k m b 6 2 j=Hinge.penalty a w k m b j:=by
  rw[offset_eq];rfl
-theorem change_eq : change=Hinge.budgetTail:=by
+theorem change_eq:change=Hinge.budgetTail:=by
  funext a w p m b r j
  simp only[change,Hinge.budgetTail,Bool.cond_eq_ite,Nat.beq_eq] <;> rfl
-theorem overall_eq : overall=Hinge.budgetPair:=by
+theorem overall_eq:overall=Hinge.budgetPair:=by
  funext a w p m b u r j
  simp only[overall,Hinge.budgetPair,change_eq,Bool.cond_eq_ite,Nat.beq_eq] <;> rfl
-theorem bill_eq : bill=Hinge.approvedN:=by
+theorem bill_eq:bill=Hinge.approvedN:=by
  funext a w k p b r m δ j
  apply Bool.eq_iff_iff.mpr
  simp only [bill,Hinge.approvedN,sides_eq,offset6_eq,change_eq,allow_eq,Bool.and_eq_true,Bool.or_eq_true,Nat.ble_eq,Nat.beq_eq,decide_eq_true_eq,and_assoc] <;> rfl
-theorem pairBill_eq : pairBill=Hinge.pairApprovedN:=by
+theorem pairBill_eq:pairBill=Hinge.pairApprovedN:=by
  funext a w k p b u t r m δ j
  apply Bool.eq_iff_iff.mpr
  simp only [pairBill,Hinge.pairApprovedN,sides_eq,offset_eq,overall_eq,allow_eq,Bool.and_eq_true,Bool.or_eq_true,Nat.ble_eq,Nat.beq_eq,decide_eq_true_eq,and_assoc] <;> rfl
-theorem work_eq : work=Vault.work:=by
+theorem work_eq:work=Vault.work:=by
  funext M j
  simp only [work,Vault.work,Bool.cond_eq_ite,Nat.beq_eq,Nat.ble_eq] <;> rfl
 theorem toll_eq(m e j:ℕ):toll m e j=payAt m e 0 j:=by
  simp only [toll,payAt,Sprig.supplement,Nat.sub_zero,Nat.mul_zero,zero_mul,add_zero] <;> rfl
-theorem localY_eq : localY=Flat.localTrim:=by
+theorem localY_eq:localY=Flat.localTrim:=by
  funext b u a w y t
  simp only[localY,Flat.localTrim,low_eq] <;> rfl
 end Aster71.Step14.Speed
 namespace Aster71.Swell
 open Biv
-def n6RushNW18(n a b c d e f:ℕ):ℤ:=
+def ncH9(n a b c d e f:ℕ):ℤ:=
  let t:=n*(n-1)
  let u:=t*(n-2)
  let v:=u*(n-3)
@@ -1608,40 +1647,40 @@ def n6RushNW18(n a b c d e f:ℕ):ℤ:=
  let x:=w*(n-5)
  Int.ofNat (720*n*a+360*t*b+120*u*(c+a)+30*v*(d+3*b)+6*w*(e+6*c+a)+x*(f+10*d+5*b)) -
  Int.ofNat (360*t*a+120*u*(2*b)+30*v*(3*c+a)+6*w*(4*d+4*b)+x*(5*e+10*c+a))
-theorem n6RushNW18_eq(n a b c d e f:ℕ):
- n6RushNW18 n a b c d e f=newton6 n a b c d e f:=by
- unfold n6RushNW18 newton6 newtonSum
+theorem nqI0(n a b c d e f:ℕ):
+ ncH9 n a b c d e f=newton6 n a b c d e f:=by
+ unfold ncH9 newton6 newtonSum
  simp only[Int.ofNat_eq_coe]
  by_cases hn:5≤n
- · push_cast [Nat.cast_sub (show 1≤n by omega), Nat.cast_sub (show 2≤n by omega),
-    Nat.cast_sub (show 3≤n by omega),Nat.cast_sub (show 4≤n by omega), Nat.cast_sub hn]
+ · push_cast [Nat.cast_sub (show 1≤n by omega),Nat.cast_sub (show 2≤n by omega),
+    Nat.cast_sub (show 3≤n by omega),Nat.cast_sub (show 4≤n by omega),Nat.cast_sub hn]
    ring
  · interval_cases n <;> norm_num <;> ring
-def block6RushNW18(f:ℕ→ℕ)(i j r:ℕ):ℤ:=
+def nb82(f:ℕ→ℕ)(i j r:ℕ):ℤ:=
  let s:=i+r
- n6RushNW18 (many (j-i) 2 r) (f s) (f (s+2)) (f (s+4)) (f (s+6)) (f (s+8)) (f (s+10))
-def panelNW18(f:ℕ→ℕ)(i j:ℕ):ℤ:=block6RushNW18 f i j 0+block6RushNW18 f i j 1
-theorem panelNW18_eq {f:ℕ→ℕ}{g:ℕ→ℤ}(h:∀i,(f i:ℤ)=g i)(i j:ℕ):
- panelNW18 f i j=fifthPanel g i j:=by
- simp only[panelNW18,block6RushNW18,n6RushNW18_eq,h,fifthPanel,iSum,sample6,zero_add]
+ ncH9 (many (j-i) 2 r) (f s) (f (s+2)) (f (s+4)) (f (s+6)) (f (s+8)) (f (s+10))
+def na8M(f:ℕ→ℕ)(i j:ℕ):ℤ:=nb82 f i j 0+nb82 f i j 1
+theorem ntg0 {f:ℕ→ℕ}{g:ℕ→ℤ}(h:∀i,(f i:ℤ)=g i)(i j:ℕ):
+ na8M f i j=fifthPanel g i j:=by
+ simp only[na8M,nb82,nqI0,h,fifthPanel,iSum,sample6,zero_add]
 end Aster71.Swell
 namespace Aster71.Bevel.Tilt.Four
 open Finset Aster71.Swell Aster71.Contact Aster71.Biv
-variable {a w z p R c d h e : ℕ}
-def radixNW18 (a w z p:ℕ):ℕ:=
+variable {a w z p R c d h e:ℕ}
+def ncU6 (a w z p:ℕ):ℕ:=
  (w+1)*((z+1)*(p+1)*((a+1)*(1+w+w)+a*(a+1)/2+a*(a+1)*(a+2)/6))+1
-theorem radixNW18_lt (hr:Regular a w z p R)(hc:c≤1)(hd:d≤1)(hh:h≤1)(he:e≤1):
- rapidFull a w z p R c d h e<radixNW18 a w z p:=by
+theorem ncU7 (hr:Regular a w z p R)(hc:c≤1)(hd:d≤1)(hh:h≤1)(he:e≤1):
+ rapidFull a w z p R c d h e<ncU6 a w z p:=by
  rw[rapidFull_eq hr,full,rectangle_eq]
  apply Nat.lt_succ_of_le
- refine le_trans (sum_le_sum (g:=fun _ : ℕ=>(z+1)*(p+1)*((a+1)*(1+w+w)+a*(a+1)/2+a*(a+1)*(a+2)/6)) ?_) ?_
+ refine le_trans (sum_le_sum (g:=fun _:ℕ=>(z+1)*(p+1)*((a+1)*(1+w+w)+a*(a+1)/2+a*(a+1)*(a+2)/6)) ?_) ?_
  · intro g hg
    have hg':g≤w:=Nat.lt_succ_iff.mp (mem_range.mp hg)
    let x:=min g p
    let y:=min R (w-g)
    have H:multiplicity z x y≤(z+1)*(p+1):=by
     rw[←coefficient]
-    refine le_trans (sum_le_sum (g:=fun _ : ℕ=>p+1) ?_) ?_
+    refine le_trans (sum_le_sum (g:=fun _:ℕ=>p+1) ?_) ?_
     · intro j _
       unfold last2 x
       omega
@@ -1653,7 +1692,7 @@ theorem radixNW18_lt (hr:Regular a w z p R)(hc:c≤1)(hd:d≤1)(hh:h≤1)(he:e�
    · simpa only[one_mul] using Nat.mul_le_mul hd (Nat.div_le_div_right (Nat.mul_le_mul (Nat.sub_le a g) (Nat.add_le_add_right (Nat.sub_le a g) 1)) (c:=2))
    · simpa only[one_mul] using Nat.mul_le_mul he (Nat.div_le_div_right (Nat.mul_le_mul (Nat.mul_le_mul (Nat.sub_le a g) (Nat.add_le_add_right (Nat.sub_le a g) 1)) (Nat.add_le_add_right (Nat.sub_le a g) 2)) (c:=6))
  · rw[sum_const,card_range,smul_eq_mul]
-theorem linearNW18 (hr:Regular a w z p R)(c d h e:ℕ):
+theorem nc9H (hr:Regular a w z p R)(c d h e:ℕ):
  rapidFull a w z p R c d h e =
  c*rapidFull a w z p R 1 0 0 0+d*rapidFull a w z p R 0 1 0 0 +
  h*rapidFull a w z p R 0 0 1 0+e*rapidFull a w z p R 0 0 0 1 :=by
@@ -1662,68 +1701,68 @@ theorem linearNW18 (hr:Regular a w z p R)(c d h e:ℕ):
  intro i _
  unfold valueAt
  ring
-def limbNW18 (c d h e B v:ℕ):ℕ:=
+def nc9G (c d h e B v:ℕ):ℕ:=
  Nat.add (Nat.add (Nat.add (Nat.mul c (Nat.mod v B))
   (Nat.mul d (Nat.mod (Nat.div v B) B))) (Nat.mul h (Nat.mod (Nat.div (Nat.div v B) B) B)))
    (Nat.mul e (Nat.div (Nat.div (Nat.div v B) B) B))
-theorem limbNW18_eq {B x y z t:ℕ} (hx:x<B)(hy:y<B)(hz:z<B) (c d h e:ℕ):
- limbNW18 c d h e B (x+B*(y+B*(z+B*t)))=c*x+d*y+h*z+e*t:=by
+theorem no0h {B x y z t:ℕ} (hx:x<B)(hy:y<B)(hz:z<B) (c d h e:ℕ):
+ nc9G c d h e B (x+B*(y+B*(z+B*t)))=c*x+d*y+h*z+e*t:=by
  have hB:0<B:=(Nat.zero_le _).trans_lt hx
  change c*((x+B*(y+B*(z+B*t)))%B)+d*(((x+B*(y+B*(z+B*t)))/B)%B)+
   h*((((x+B*(y+B*(z+B*t)))/B)/B)%B)+e*((((x+B*(y+B*(z+B*t)))/B)/B)/B)=_
  simp only[Nat.add_mul_mod_self_left,Nat.add_mul_div_left _ _ hB,Nat.mod_eq_of_lt hx,
    Nat.mod_eq_of_lt hy,Nat.mod_eq_of_lt hz,Nat.div_eq_of_lt hx,Nat.div_eq_of_lt hy,
    Nat.div_eq_of_lt hz,zero_add]
-def natTokenNW18(a w z p R c d h e g:ℕ):=12*valueAt a w z p R c d h e g
-theorem natTokenNW18_eq(a w z p R c d h e g:ℕ):
- (natTokenNW18 a w z p R c d h e g:ℤ)=token a w z p R c d h e g:=by
- simp only[natTokenNW18,token,Nat.cast_mul,Nat.cast_ofNat]
-def slotFullNW18(a w z p R c d h e:ℕ):=
- let f:=natTokenNW18 a w z p R c d h e
+def ncI1(a w z p R c d h e g:ℕ):=12*valueAt a w z p R c d h e g
+theorem nqI1(a w z p R c d h e g:ℕ):
+ (ncI1 a w z p R c d h e g:ℤ)=token a w z p R c d h e g:=by
+ simp only[ncI1,token,Nat.cast_mul,Nat.cast_ofNat]
+def ncZ5(a w z p R c d h e:ℕ):=
+ let f:=ncI1 a w z p R c d h e
  let I:=p
  let J:=w-R
- (panelNW18 f 0 z+panelNW18 f z I+panelNW18 f I J +
-  panelNW18 f J (w+1-p)+panelNW18 f (w+1-p) (w+1)).toNat/8640
-theorem slotFullNW18_eq:slotFullNW18=rapidFull:=by
+ (na8M f 0 z+na8M f z I+na8M f I J +
+  na8M f J (w+1-p)+na8M f (w+1-p) (w+1)).toNat/8640
+theorem nB32:ncZ5=rapidFull:=by
  funext a w z p R c d h e
- simp only[slotFullNW18,rapidFull,panelNW18_eq (natTokenNW18_eq _ _ _ _ _ _ _ _ _)]
-def packedNW18 (a w z p R c d h e:ℕ):ℕ:=
+ simp only[ncZ5,rapidFull,ntg0 (nqI1 _ _ _ _ _ _ _ _ _)]
+def ncP5 (a w z p R c d h e:ℕ):ℕ:=
  if w≤a∧R=2*z∧z≤p∧p≤R∧2*R≤w then
-  let B:=radixNW18 a w z p
-  limbNW18 c d h e B (slotFullNW18 a w z p R 1 B (B*B) (B*B*B))
+  let B:=ncU6 a w z p
+  nc9G c d h e B (ncZ5 a w z p R 1 B (B*B) (B*B*B))
  else rapidFull a w z p R c d h e
-theorem packedNW18_eq :packedNW18=rapidFull:=by
+theorem ns2j :ncP5=rapidFull:=by
  funext a w z p R c d h e
- unfold packedNW18
- simp only[slotFullNW18_eq]
+ unfold ncP5
+ simp only[nB32]
  split
  · next hr=>
    have hR:Regular a w z p R:=hr
-   let B:=radixNW18 a w z p
+   let B:=ncU6 a w z p
    have hk:rapidFull a w z p R 1 B (B*B) (B*B*B)=
      rapidFull a w z p R 1 0 0 0+B*(rapidFull a w z p R 0 1 0 0+
      B*(rapidFull a w z p R 0 0 1 0+B*rapidFull a w z p R 0 0 0 1)):=by
-    rw[linearNW18 hR 1 B (B*B) (B*B*B)]
+    rw[nc9H hR 1 B (B*B) (B*B*B)]
     ring
-   rw[hk,limbNW18_eq (radixNW18_lt hR (by decide) (by decide) (by decide) (by decide))
-    (radixNW18_lt hR (by decide) (by decide) (by decide) (by decide))
-    (radixNW18_lt hR (by decide) (by decide) (by decide) (by decide))]
-   exact(linearNW18 hR ..).symm
+   rw[hk,no0h (ncU7 hR (by decide) (by decide) (by decide) (by decide))
+    (ncU7 hR (by decide) (by decide) (by decide) (by decide))
+    (ncU7 hR (by decide) (by decide) (by decide) (by decide))]
+   exact(nc9H hR ..).symm
  · rfl
-def economicSpeedNW18(a w z p R₀ L c d h e:ℕ):=
- packedNW18 a w z p R₀ c d h e-fastRows a w (a+w-L) c d h e
-theorem economicSpeedNW18_eq : economicSpeedNW18=economic:=by
+def na1V(a w z p R₀ L c d h e:ℕ):=
+ ncP5 a w z p R₀ c d h e-fastRows a w (a+w-L) c d h e
+theorem nk1Y:na1V=economic:=by
  funext a w z p R₀ L c d h e
- simp only[economicSpeedNW18,economic,packedNW18_eq]
-def cornerSpeedNW18(b u a w z q₀ J₀ L₀ t₀ r₀ J₁ L₁ l m e δ c L h:ℕ):=
+ simp only[na1V,economic,ns2j]
+def nb94(b u a w z q₀ J₀ L₀ t₀ r₀ J₁ L₁ l m e δ c L h:ℕ):=
  let n:=limitAt (131071+h) L m e
- decide ((l+1)*(n*economicSpeedNW18 (a-b) (w-u) (z-t₀) (q₀-r₀) (J₀-J₁) (L₀-L₁) 1 0 0 0+131071*economicSpeedNW18 a w z q₀ J₀ L₀ 0 1 0 0+h*economicSpeedNW18 a w z q₀ J₀ L₀ 0 0 1 0+262144*δ+c)
-  +h*economicSpeedNW18 a w z q₀ J₀ L₀ 0 0 0 1 <
-  (l+1)*(n*economicSpeedNW18 a w z q₀ J₀ L₀ 1 0 0 0+L*economicSpeedNW18 (a-b) (w-u) (z-t₀) (q₀-r₀) (J₀-J₁) (L₀-L₁) 1 0 0 0+131071*economicSpeedNW18 (a-b) (w-u) (z-t₀) (q₀-r₀) (J₀-J₁) (L₀-L₁) 0 1 0 0+
-   h*economicSpeedNW18 (a-b) (w-u) (z-t₀) (q₀-r₀) (J₀-J₁) (L₀-L₁) 0 0 1 0)+h*economicSpeedNW18 (a-b) (w-u) (z-t₀) (q₀-r₀) (J₀-J₁) (L₀-L₁) 0 0 0 1)
-theorem cornerSpeedNW18_eq : cornerSpeedNW18=cornerB:=by
+ decide ((l+1)*(n*na1V (a-b) (w-u) (z-t₀) (q₀-r₀) (J₀-J₁) (L₀-L₁) 1 0 0 0+131071*na1V a w z q₀ J₀ L₀ 0 1 0 0+h*na1V a w z q₀ J₀ L₀ 0 0 1 0+262144*δ+c)
+  +h*na1V a w z q₀ J₀ L₀ 0 0 0 1 <
+  (l+1)*(n*na1V a w z q₀ J₀ L₀ 1 0 0 0+L*na1V (a-b) (w-u) (z-t₀) (q₀-r₀) (J₀-J₁) (L₀-L₁) 1 0 0 0+131071*na1V (a-b) (w-u) (z-t₀) (q₀-r₀) (J₀-J₁) (L₀-L₁) 0 1 0 0+
+   h*na1V (a-b) (w-u) (z-t₀) (q₀-r₀) (J₀-J₁) (L₀-L₁) 0 0 1 0)+h*na1V (a-b) (w-u) (z-t₀) (q₀-r₀) (J₀-J₁) (L₀-L₁) 0 0 0 1)
+theorem nh0u:nb94=cornerB:=by
  funext b u a w z q₀ J₀ L₀ t₀ r₀ J₁ L₁ l m e δ c L h
- simp only [cornerSpeedNW18,cornerB,economicSpeedNW18_eq]
+ simp only [nb94,cornerB,nk1Y]
 end Aster71.Bevel.Tilt.Four
 end
 noncomputable section
@@ -1766,7 +1805,7 @@ theorem pieces_eq(a w y q t:ℕ):((pieces a w y q t).1:ℤ)-(pieces a w y q t).2
  have ad(m n:ℕ):Nat.add m n=m+n:=rfl
  have su(m n:ℕ):Nat.sub m n=m-n:=rfl
  have mu(m n:ℕ):Nat.mul m n=m*n:=rfl
- simp only[pieces,SlopeTrim.PairOrder.clear,Bool.cond_eq_ite, Bool.and_eq_true,Nat.ble_eq,ad,su,mu,low_eq]
+ simp only[pieces,SlopeTrim.PairOrder.clear,Bool.cond_eq_ite,Bool.and_eq_true,Nat.ble_eq,ad,su,mu,low_eq]
  split
  · simp only[DoubleCut.integrated,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_one,tri_eq]
    ring
@@ -1795,4 +1834,5 @@ theorem paired_eq (s:Sheet)(k:Info)(g:ℕ):paired s k g=s.paired k g:=by
  simp only [paired,Sheet.paired,eval_eq _ _ _ _ _ _ _ (pairRow_eq s.a s.w k.b s.cut g)]
  rw[pairPlan_eq]
 end Aster71.Step14.Speed
+end
 end

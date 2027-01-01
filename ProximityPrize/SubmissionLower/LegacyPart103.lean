@@ -2,14 +2,14 @@ import ProximityPrize.SubmissionLower.LegacyPart096
 import Mathlib.Algebra.Module.Submodule.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.LinearAlgebra.Dimension.Constructions
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 section GroupLegacyPart100
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -36,7 +36,6 @@ section GroupLegacyPart101
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -86,7 +85,7 @@ theorem retain(hu:u⊆c)(hl:0<L)(hg:g∉P)(hc:WeightCap w n g)
    (fun z hz=>hv z (mem_sdiff.mp hz).1 (mem_sdiff.mp hz).2)
  change _≤ ∑z∈u,W.m z
  rw[sum_sdiff_eq_sub hu] at hh
- linarith
+ linarith only [hh]
 end Weights
 end Koala73.Geometry
 end
@@ -97,7 +96,6 @@ section GroupLegacyPart102
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -122,7 +120,6 @@ section GroupLegacyPart103
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 section
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
@@ -394,12 +391,12 @@ theorem exchange(L:ℕ)(hn:i+j+k≤n)(hc:b+j+2*c≥L)
   have tail (i j k h a b c:ℕ) (hn:i+j+k≤n) (hc:L<b+j+2*c)
     (hb:a+b+c+i+2*j+k≤B)(hw:b+2*c+2*i+2*j+k≤W):
     J.block i j k h a b c∈S:=by
-   exact plus_mem S (ih hn hc.le hb hw) (hf _ _ _ _ (by omega) (by omega) (by omega))
+   exact plus_mem S (ih hn hc.le hb hw) (hf _ _ _ _ (by omega) (by omega) (by clear * - hw; omega))
   cases k with
   | succ k=>
    rw[break_one,sub_right_comm,show a+i+j+(k+1)=a+1+i+j+k by omega]
-   exact S.sub_mem (ih (by omega) (by omega) (by omega) (by omega))
-    (tail _ _ _ _ _ _ _ (by omega) (by omega) (by omega) (by omega))
+   exact S.sub_mem (ih (by omega) (by omega) (by omega) (by clear * - hw; omega))
+    (tail _ _ _ _ _ _ _ (by omega) (by omega) (by clear * - hb; omega) (by omega))
   | zero=>
    cases j with
    | succ j=>
@@ -414,7 +411,7 @@ theorem exchange(L:ℕ)(hn:i+j+k≤n)(hc:b+j+2*c≥L)
     | succ i=>
      rw[break_two,add_sub_right_comm,sub_right_comm,
       show a+(i+1)+0+0=a+1+i+0+0 by omega]
-     exact S.add_mem (S.sub_mem (ih (by omega) (by omega) (by omega) (by omega))
+     exact S.add_mem (S.sub_mem (ih (by omega) (by omega) (by omega) (by clear * - hw; omega))
       (tail _ _ _ _ _ _ _ (by omega) (by omega) (by omega) (by omega)))
       (tail _ _ _ _ _ _ _ (by omega) (by omega) (by omega) (by omega))
 end UnitJet
@@ -429,7 +426,7 @@ theorem pack(hw:b+2*c≤W)(hh:count W m a b c≤h):
  let d:=min (2*a) (min (2*(W-(b+2*c))) (W-2*c))
  let u:=d/2
  let j:=min b u
- exact⟨u-j,j,d%2,a-u-d%2,b-j,by omega⟩
+ exact⟨u-j,j,d%2,a-u-d%2,b-j,by clear * - hw hh; omega⟩
 namespace UnitJet
 variable(J:UnitJet R)(S:Submodule F R)
 structure Hit(J:UnitJet R) (m:ℕ):Prop where
@@ -444,7 +441,7 @@ theorem zero_block(hp:J.Hit m)(hh:m≤h+a+3*i+3*j+2*k):
   have:=pow_dvd_pow J.t hh
   rwa[hp.gone,zero_dvd_iff] at this
  have hd:J.t^(h+a+3*i+3*j+2*k)∣J.block i j k h a b c:=by
-  rw[show h+a+3*i+3*j+2*k=3*i+3*j+2*k+(h+a) by omega,block,raw,
+  rw[show h+a+3*i+3*j+2*k=3*i+3*j+2*k+(h+a) by clear * -; omega,block,raw,
    pow_add,pow_add,pow_add,pow_add,pow_mul,pow_mul,pow_mul]
   exact mul_dvd_mul (mul_dvd_mul (mul_dvd_mul (pow_dvd_pow_of_dvd hp.last i)
    (pow_dvd_pow_of_dvd hp.cross_ok j)) (pow_dvd_pow_of_dvd hp.next k))
@@ -455,7 +452,7 @@ theorem reduce(hp:J.Hit m)
   (hs:∀h a b c,a+b+c≤B→ b+2*c≤W→h<count W m a b c→J.raw h a b c∈S)
   (hb:a+b+c≤B)(hw:b+2*c≤W):J.raw h a b c∈S:=by
  suffices ∀n h a b c,a+b+c≤B→ b+2*c≤W→ W-(b+2*c)<n→J.raw h a b c∈S from
-  this (W+1) _ _ _ _ hb hw (by omega)
+  this (W+1) _ _ _ _ hb hw (by clear * - hw; omega)
  intro n
  induction n with
  | zero=>intros;omega
@@ -465,7 +462,7 @@ theorem reduce(hp:J.Hit m)
   · exact hs _ _ _ _ h₁ h₂ hh
   obtain⟨i,j,k,r,s,rfl,rfl,h₄,h₅⟩:=pack h₂ (le_of_not_gt hh)
   have he:=J.exchange S (h:=h) (a:=r) (s+j+2*c) (B:=B) (i:=i) (j:=j) (k:=k)
-   le_rfl le_rfl (by omega) h₄ (fun _ _ _ _ h₁ h₂ h₃=>ih _ _ _ _ h₁ h₃ (by omega))
+   le_rfl le_rfl (by clear * - h₁; omega) h₄ (fun _ _ _ _ h₁ h₂ h₃=>ih _ _ _ _ h₁ h₃ (by omega))
   rwa[J.zero_block hp h₅,zero_sub,Submodule.neg_mem_iff] at he
 end UnitJet
 end

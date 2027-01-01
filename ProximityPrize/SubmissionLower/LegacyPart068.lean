@@ -1,12 +1,12 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart067
 import Mathlib.RingTheory.DedekindDomain.Factorization
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 namespace CurveRRConst7000
-set_option autoImplicit false
 noncomputable section
 open scoped BigOperators Classical Polynomial
 open CurveRR7000 SurfaceInter7000 IsDedekindDomain

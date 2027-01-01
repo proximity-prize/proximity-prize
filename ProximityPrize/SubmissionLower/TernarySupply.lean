@@ -8,23 +8,19 @@ import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 import Mathlib.RingTheory.Localization.FractionRing
-import ProximityPrize.SubmissionLower.QuinticVertical
-import ProximityPrize.SubmissionLower.PricePages7114
-import ProximityPrize.SubmissionLower.QuinticSupply
+import ProximityPrize.SubmissionLower.QuinticContact
+import ProximityPrize.SubmissionLower.QuinticTopGridCPlans
+import ProximityPrize.SubmissionLower.QuinticBooks2
 import Mathlib.Algebra.BigOperators.Intervals
+set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option synthInstance.maxHeartbeats 180000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 namespace Koala29.Vertical.Ternary
-set_option Elab.async false
-set_option autoImplicit false
-set_option linter.all false
 open Polynomial
 open scoped Polynomial Classical
 variable{K:Type*} [Field K]{L T den:(Polynomial K)}{d w j:ℕ}
@@ -59,7 +55,7 @@ private lemma projection_split(hl:L≠0)(ht:T≠0)(hc:IsCoprime L T)
   {P:(Polynomial K)}(hp:P.natDegree≤d+4*(w+1)):
   ∃U V:(Polynomial K),U.natDegree≤d+4*w∧V.natDegree≤d-1+4*w∧P=L*U+T*V:=by
  rcases hu with h|h
- · obtain⟨U,V,h₁,h₂,h₃⟩:=tight_split hl hc h ht5 (by omega) hp
+ · obtain⟨U,V,h₁,h₂,h₃⟩:=tight_split hl hc h ht5 (by clear * - hd; omega) hp
    exact⟨U,V,by omega,by omega,h₃⟩
  obtain⟨V,U,h₁,h₂,h₃⟩:=tight_split ht hc.symm h hl4 (by omega) hp
  exact⟨U,V,by omega,by omega,h₃.trans (add_comm ..)⟩
@@ -89,13 +85,13 @@ theorem projection_mem{V:Type*} [AddCommGroup V][Module K V]
     intro m n hn hmn
     change q (L*(Polynomial.X^m*T^n*L^(w-n)))∈S
     have h:=hgen m n (by omega) hmn
-    rwa[show w+1-n=w-n+1 by omega,pow_succ,←mul_assoc,
+    rwa[show w+1-n=w-n+1 by clear * - hn; omega,pow_succ,←mul_assoc,
      mul_comm _ L] at h
   · apply ih (d:=d-1) (by omega) (q.comp (Algebra.lmul K (Polynomial K) T)) _ V hV
     intro m n hn hmn
     change q (T*(Polynomial.X^m*T^n*L^(w-n)))∈S
     have h:=hgen m (n+1) (by omega) (by omega)
-    rw[show w+1-(n+1)=w-n by omega,pow_succ] at h
+    rw[show w+1-(n+1)=w-n by clear * - hn; omega,pow_succ] at h
     convert h using 2
     ring
 /-- At vertical level w we attain the entire degree bound. -/
@@ -114,7 +110,7 @@ theorem projection_span(hl:L≠0)(ht:T≠0)(hc:IsCoprime L T)
    rw[natDegree_pow]
    have h₂:=Nat.mul_le_mul_left n ht5
    have h₃:=Nat.mul_le_mul_left (w-n) hl4
-   omega
+   clear * - hn hmn h₁ h₂ h₃; omega
  · intro P hp
    apply projection_mem hl ht hc hl4 ht5 hu hd (LinearMap.id:(Polynomial K) →ₗ[K] (Polynomial K)) _ _ P
    · exact natDegree_le_iff_degree_le.mpr (mem_degreeLE.mp hp)
@@ -182,7 +178,7 @@ theorem projection_independent(hl:L≠0)(ht:T≠0)(hc:IsCoprime L T)
   · rw[hp,natDegree_zero];omega
   have hu:=(natDegree_lt_iff_degree_lt hp).mpr (mem_degreeLT.mp p.property)
   unfold n at hu
-  omega
+  clear * - hu; omega
  let φ:degreeLT K n →ₗ[K] S:=(q.comp (degreeLT K n).subtype).codRestrict S hmem
  have hinj:Function.Injective φ:=by
   rw[injective_iff_map_eq_zero]
@@ -199,7 +195,7 @@ theorem projection_independent(hl:L≠0)(ht:T≠0)(hc:IsCoprime L T)
   rw[Nat.mul_comm j 3] at hm
   have hp:=(natDegree_lt_iff_degree_lt hne).mpr (mem_degreeLT.mp P.property)
   unfold n at hp
-  omega
+  clear * - he hm hp; omega
  haveI:FiniteDimensional K S:=Module.Finite.span_of_finite K (Set.finite_range _)
  have hr:=LinearMap.finrank_le_finrank_of_injective hinj
  rw[(degreeLTEquiv K n).finrank_eq,Module.finrank_pi_fintype] at hr
@@ -209,9 +205,6 @@ theorem projection_independent(hl:L≠0)(ht:T≠0)(hc:IsCoprime L T)
 end Koala29.Vertical.Ternary
 noncomputable section
 namespace Koala29.Vertical.Ternary
-set_option Elab.async false
-set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 1200000
 section
 open Polynomial IsLocalization
@@ -399,7 +392,7 @@ private theorem degree_clear_three(x:σ){u B:ℕ}
  rw[Nat.add_mul] at hm
  rw[ha,Nat.mul_add,Nat.sub_mul]
  have he:=Nat.mul_le_mul_right (degreeOf x D) hi'
- omega
+ clear * - hm he; omega
 end Degrees
 section Dimension
 open MvPolynomial (degreeOf)
@@ -529,7 +522,7 @@ private theorem tag_side{d w k j:ℕ}(hj:j≤k)(hd:k≤d)(hw:2*k≤w)
   (A a e:ℕ)(he:e≤a):
   A+a*min w (d+k)-j*(2*a)+(k-j)*e≤A+a*range3 d w k j+j*e:=by
  have h:=Nat.mul_le_mul_left (k-2*j) he
- have h':=Nat.mul_le_mul_left a (show 2*j≤ min w (d+k) by omega)
+ have h':=Nat.mul_le_mul_left a (show 2*j≤ min w (d+k) by clear * - hj hd hw; omega)
  have h'':=Nat.mul_le_mul_right e hj
  rw[show a*(2*j)=j*(2*a) by ring] at h'
  unfold range3
@@ -537,7 +530,7 @@ private theorem tag_side{d w k j:ℕ}(hj:j≤k)(hd:k≤d)(hw:2*k≤w)
   Nat.sub_mul,show a*(k-2*j)=(k-2*j)*a by ring]
  rw[Nat.sub_mul] at h
  rw[show 2*j*e=j*e+j*e by ring] at h
- omega
+ clear * - h h' h''; omega
 open MvPolynomial
 private theorem size3{d w k j:ℕ}(hj:j≤k)(hd:k≤d)(hw:2*k≤w)
   (A B a b:ℕ)(den:Fin 3→ℕ)(he:3=den 0)
@@ -547,7 +540,7 @@ private theorem size3{d w k j:ℕ}(hj:j≤k)(hd:k≤d)(hw:2*k≤w)
  fin_cases x
  · change d+4*min w (d+k)-j*9+(k-j)*den 0≤d+4*min w (d+k)+3*k-15*j+j*den 0
    rw[←he]
-   omega
+   clear * - hj hd hw; omega
  · exact tag_side hj hd hw A a _ (hb 1)
  · exact tag_side hj hd hw B b _ (hb 2)
 end Ternary
@@ -659,7 +652,7 @@ theorem Data.slice_prefix{V:Type} [AddCommGroup V][Module Ω V][Module.Finite Ω
  exact law.scaled_order (reg z hz) (tag z hz) ht hc (hwq z hz) (hm j hj)
   (le_max_left (degreeOf 2 q) K₀) hM ((hj.trans hcap).trans (le_max_right _ _))
   (hfact j hj) g.live g.lead ((hp v).trans (Nat.add_sub_of_le (hj.trans hcap)).symm.le)
-  (le_min (by omega) (by omega):2*j≤ min w (d+K₀)) g.graph hscale
+  (le_min (by clear * - hcap hw hj; omega) (by omega):2*j≤ min w (d+K₀)) g.graph hscale
 end
 section
 structure WideRow(q:Tray) (i τ t c n p M:ℕ) (μ:ℚ) where
@@ -750,7 +743,7 @@ theorem block_mem(I:Fin m→ℕ×ℕ)(k:ℕ)
    change (I z).1+(I z).2+k+q.x*i+0≤q.capD ∧
     (I z).2+2*k+q.y*i+2*0≤q.capW∧a.val+q.a*i<q.A∧b.val+q.b*i<q.B
    have:=hI z
-   omega
+   clear * - this; omega
  apply(mem_restrictSupport_iff Ω).mpr
  intro e he
  rw[mem_singleton.mp (support_monomial_subset he)]
@@ -761,7 +754,7 @@ theorem block_exists(hp:Pivots L T den)(q:Tray)(i j k:ℕ)(hj:0<j)(hk:k≤limit 
  by_cases h:j≤k∧q.room i-2*k+4≤q.depth i-k
  · obtain⟨I,hI,hf⟩:=hp.2 (j:=j) h.2
    let Φ:=block I k (q.A-q.a*i) (q.B-q.b*i)
-   have hsize:sizeCap q i=q.room i:=by unfold sizeCap;omega
+   have hsize:sizeCap q i=q.room i:=by unfold sizeCap;clear * - hk h; omega
    have elim:∀f,den^j∣(project L T (sizeCap q i) (Φ f)).coeff k→f=0:=by
     intro f hdiv
     rw[hsize,show Φ f=block I k _ _ f from rfl,block_coeff] at hdiv
@@ -777,7 +770,7 @@ theorem block_exists(hp:Pivots L T den)(q:Tray)(i j k:ℕ)(hj:0<j)(hk:k≤limit 
      intro z
      have:=hI z
      unfold limit Tray.depth Tray.room at *
-     omega
+     clear * - hj hk h this; omega
    · rw[cutWeight,if_pos h,LinearMap.finrank_range_of_inj hinj]
      rw[Module.finrank_pi_fintype,Module.finrank_pi_fintype,Module.finrank_pi]
      simp only[sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_id]
@@ -820,7 +813,7 @@ lemma full_space(v:R)(hv:v∈bin q i 0):v∈fringe q i (limit q i+1):=by
  change e 2<limit q i+1
  unfold limit Tray.depth Tray.room
  unfold allowed at ha
- omega
+ clear * - ha; omega
 lemma selected_space_partial(hp:Pivots L T den)(hn:den≠0)
   (num:V₃)(q:Tray)(i j:ℕ)(hj:0<j)
   (N:ℕ)(hN:N≤limit q i+1):
@@ -835,7 +828,7 @@ lemma selected_space_partial(hp:Pivots L T den)(hn:den≠0)
   obtain⟨E,hE,hsmall,hsize,hh⟩:=ih (by omega)
   rw[sum_range_succ]
   by_cases h:k<j
-  · refine⟨E,hE.trans (fringe_mono q i (by omega)),hsmall, ?_,hh⟩
+  · refine⟨E,hE.trans (fringe_mono q i (by clear * - h; omega)),hsmall, ?_,hh⟩
     simpa[cutWeight,not_le.mpr h] using hsize
   have hlow:E≤fringe q i k:=by rwa[max_eq_right (by omega:j≤k)] at hE
   obtain⟨V,hV,hgain,helim⟩:=block_exists hp q i j k hj (by omega)
@@ -851,7 +844,7 @@ lemma selected_space_partial(hp:Pivots L T den)(hn:den≠0)
   refine⟨E⊔V,hEV.trans (fringe_mono q i (le_max_right ..)),hsmall.trans le_sup_left,?_,?_⟩
   · have hr:=Submodule.finrank_sup_add_finrank_inf_eq E V
     rw[hd,finrank_bot,add_zero] at hr
-    omega
+    clear * - hsize hgain hr; omega
   intro v hv hdiv
   have hdeg:degreeOf 2 v≤k:=(fringe_size (hEV hv)).2
   have ht:=top_divisible hn ((project_degree ..).trans hdeg) hdiv
@@ -922,7 +915,7 @@ theorem Data.room(g:Data F H G (planeA F) (planeB F) L T den num)
  rw[cut_disjoint,finrank_bot,add_zero,split_jet,rank_times hw] at h₆
  have h₈:finrank Ω V=finrank Ω (bin q (i+1) j):=rank_times hw _
  have hdim:finrank Ω (bin q i 0)+finrank Ω (bin q (i+1) j)+discount q i j ≤
-   finrank Ω ↥(E⊔times F V)+finrank Ω (bin q i j):=by omega
+   finrank Ω ↥(E⊔times F V)+finrank Ω (bin q i j):=by clear * - hsize h₅ h₆ h₈; omega
  have hr:=Nat.cast_le (α:=ℚ) |>.mpr hdim
  simp only[Nat.cast_add] at hr
  change (finrank Ω (bin q i 0):ℚ)≤finrank Ω ↥(E⊔times F V)+netStrip q i j
@@ -972,7 +965,7 @@ theorem Data.wide_bound(g:Data F H G (planeA F) (planeB F) L T den num)
  have hdim:finrank Ω ↥(E⊔times F V)+finrank Ω (successive U F i) ≤
    finrank Ω (bin q i 0)+finrank Ω S:=by
   dsimp only[S]
-  omega
+  clear * - h₂ h₄; omega
  have hc:=Nat.cast_le (α:=ℚ) |>.mpr hdim
  simp only[Nat.cast_add] at hc
  change (finrank Ω (bin q i 0):ℚ)≤finrank Ω ↥(E⊔times F V)+netStrip q i (k+1) at hr
@@ -1002,8 +995,8 @@ theorem Data.wide_step(g:Data F H G (planeA F) (planeB F) L T den num)
  have hd:=fun v=>(fringe_size (hq v)).1
  have hk:=fun v=>(fringe_size (hq v)).2
  let q:=tray F A B d₀ w₀
- have hlim:r.k≤limit q i:=le_min r.hd (by have:=r.hw;change 2*r.k≤q.room i at this;omega)
- have hcap:2*limit q i≤q.room i:=by unfold limit;omega
+ have hlim:r.k≤limit q i:=le_min r.hd (by have:=r.hw;change 2*r.k≤q.room i at this;clear * - this; omega)
+ have hcap:2*limit q i≤q.room i:=by unfold limit;clear * -; omega
  have hproj:=Data.slice_prefix g hp.1 law reg tag ht hc r.ht hlim (min_le_left ..) hcap r.hx Q hd hk
   (fun v=>⟨(v:R),hv v,hon _ (hs v.property)⟩) r.ha he hy hi hprice hμ r.hm r.hu r.hl r.hs hdone r.cut
  have hker:=Nat.cast_le (α:=ℚ) |>.mpr (g.kernel_bound law S hs Q hd hk hv)
@@ -1084,7 +1077,7 @@ lemma net_amount_sum{q:Tray}{i τ t c cut p M R₀:ℕ}{μ:ℚ}{b:ℕ→ℕ→�
   (∑n∈range H₀,netAmount q i τ t c cut R₀ n b) ≤
    (start i τ t cut:ℚ)*strip q i 0 +
    c*(∑j∈range (limit q 0),netStrip q i (j+1))+τ*volume q i R₀ b:=by
- have hlim:limit q i≤limit q 0:=by unfold limit Tray.depth Tray.room;omega
+ have hlim:limit q i≤limit q 0:=by unfold limit Tray.depth Tray.room;clear * -; omega
  unfold netAmount netUpfront residual volume
  rw[sum_add_distrib,sum_add_distrib]
  refine add_le_add (add_le_add (pulse_sum (strip_nn ..) ..) ?_) ?_
@@ -1164,9 +1157,6 @@ end Iris71.Geo.Radial.Quintic.Ternary
 end
 end
 section
-set_option autoImplicit false
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 4500000
 set_option synthInstance.maxHeartbeats 180000
 set_option maxRecDepth 26000
@@ -1191,7 +1181,7 @@ theorem corner_mono(hi₀:i₀≤ i)(hj₀:j₀≤j):
  have hk:limit q i≤limit q i₀:=min_le_min hd (Nat.div_le_div_right hw)
  have hs:=min_le_min hw (Nat.add_le_add hd hk)
  unfold cornerReach range3 cornerJet
- omega
+ clear * - hj₀ hd hk hs; omega
 theorem corner_le(hl:lo≤q.b)(hu:q.b≤hi)
   (ha:0<q.A)(ha':q.A+q.a*(q.capW+q.capW/2)≤p)(hb:q.b*i<q.B)
   (hi₀:i₀≤ i)(hj₀:j₀≤j):
@@ -1204,17 +1194,17 @@ theorem corner_le(hl:lo≤q.b)(hu:q.b≤hi)
  have hg':g≤q.capW+q.capW/2:=by
   have hc:=min_le_left (q.room i) (q.depth i+limit q i)
   unfold g cornerReach range3
-  omega
+  clear * - hj₀ hw hk hc; omega
  have hc:=Nat.mul_le_mul_left q.a hg'
  have ht:=tag_le hl hu hi₀ hb hg
  change q.B-q.b*i-1+q.b*g+1≤_ at ht
- have hr:q.left i+q.a*g<p:=by unfold Tray.left;omega
+ have hr:q.left i+q.a*g<p:=by unfold Tray.left;clear * - ha ha' hc; omega
  change q.left i+q.a*g<p∧cornerJet q i j≤cornerJet q i₀ j₀ ∧
   q.left i+q.a*g+p*(q.right i+q.b*g)≤_
  refine⟨hr,hj,le_trans ?_ (Nat.mul_le_mul_left p ht)⟩
  rw[Nat.mul_succ]
  unfold Tray.right
- omega
+ clear * - hr; omega
 def Covers(q:Tray)(lo hi cut p M h i j m v:ℕ):Prop:=
  ∃i₀ j₀ m₀ l u K:ℕ,i₀≤ i∧j₀≤j∧m₀≤ m ∧
   let d:=cornerJet q i₀ j₀
@@ -1265,15 +1255,16 @@ theorem divUp_mul(x y:ℕ)(hy:0<y):x≤divUp x y*y:=by
  omega
 theorem stamp_ok(hm:0< m)(ht:a.stampTest D T m l=true):
   ∃q K:ℕ,Stamp D T m a.M p7000 a.top l q K:=by
- let q:=divUp ((10002+nai4 a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
+ let q:=divUp ((10002+nam6 a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
  let y:=10000-q
  let K:=max 8900 (divUp (10000*(4000*10000+4001*y)) (y^2))
  simp only[stampTest,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at ht
  obtain⟨⟨⟨hd,hl⟩,hq⟩,ht⟩:=ht
+ rw[or_comm] at ht
  refine⟨q,K,hm,hd,hl,hq,le_max_left _ _,?_,?_,?_⟩
  · have hy:0<y:=Nat.sub_pos_of_lt hq
    exact le_trans (divUp_mul _ (y^2) (by positivity)) (Nat.mul_le_mul_right _ (le_max_right _ _))
- · have hx:=divUp_mul ((10002+nai4 a.top)*1000*D*(1024^2-l^2)*10000)
+ · have hx:=divUp_mul ((10002+nam6 a.top)*1000*D*(1024^2-l^2)*10000)
     (129*2130706433*m*1024^2) (by positivity)
    change _≤q*129*2130706433*m*1024^2
    simpa only[q,mul_assoc] using hx
@@ -1414,7 +1405,7 @@ theorem take_part{n j r w u:ℕ}(f:ℕ→ℕ)(hn:n≤u)
    · calc
       _≤ ∑_∈Ico j b,w:=sum_le_sum fun _ hy=>h _ (mem_Ico.mp hy).1
       _=w*(b-j):=by rw[sum_const,Nat.card_Ico,smul_eq_mul,mul_comm]
-      _≤_:=Nat.mul_le_mul_left w (by unfold b;omega)
+      _≤_:=Nat.mul_le_mul_left w (by unfold b;clear * - hn hj hb hc; omega)
    · by_cases ht:j+r≤n
      · simp[b,min_eq_left ht]
      simp[b,min_eq_right (le_of_not_ge ht)]
@@ -1452,7 +1443,7 @@ theorem line_ok(h:a.Matches q)(ha:0<a.step)(w:List ℕ)(i:ℕ)
   (hr:a.row i 0 w<reject):
   ∑x∈Ico i (min a.stop (i+a.di)),a.line q x≤a.row i 0 w:=by
  let n:=min a.di (a.stop-i)
- have hn: #(Ico i (min a.stop (i+a.di)))=n:=by rw[Nat.card_Ico];unfold n;omega
+ have hn: #(Ico i (min a.stop (i+a.di)))=n:=by rw[Nat.card_Ico];unfold n;clear * -; omega
  by_cases h₀:n=0
  · rw[card_eq_zero.mp (hn.trans h₀),sum_empty];exact Nat.zero_le _
  apply le_of_mul_le_mul_right _ (Nat.pos_of_ne_zero h₀)
@@ -1606,11 +1597,11 @@ theorem one(d w L k:ℕ)(hl:k≤L)(hd:k≤d)(hw:2*k≤w)
   intro j hj
   rw[mem_range] at hj
   unfold unit v
-  rw[if_pos (by omega)]
-  omega
- rw[show 4*k-(d+4*w+1)/3=k-v by unfold v;omega]
+  rw[if_pos (by clear * - hd hw ha hj; omega)]
+  clear * - hd hw; omega
+ rw[show 4*k-(d+4*w+1)/3=k-v by unfold v;clear * - hd hw; omega]
  have h₁:=sum_min k v
- omega
+ clear * - h h₁; omega
 def lower(d w:ℕ):ℕ:=
  let a:=w+4-d
  let T:=(d+4*w+1)/3
@@ -1633,18 +1624,18 @@ theorem lower_le(d w L:ℕ)(hl:min d (w/2)≤L):
    · intro k hk
      simp only[mem_Ico] at *
      unfold b at *
-     omega
+     clear * - hk; omega
    · intro k hk hn
      have h:4*k-T=0:=by
       simp only[mem_Ico] at hk hn
       unfold b at hn
-      omega
+      clear * - hk hn; omega
      rw[h,zero_mul]
   rw[←he,quad_eq,sum_Ico_eq_sum_range]
   congr 1
   apply sum_congr rfl
   intro k _
-  rw[show 4*(b+k)-T=4*b-T+4*k by unfold b;omega]
+  rw[show 4*(b+k)-T=4*b-T+4*k by unfold b;clear * -; omega]
  have hSum:3*(∑k∈Ico a U,k*(k+1))≤2*(∑k∈Ico a U,g k)
    + 3*(∑k∈Ico a U,(4*k-T)*((4*k-T)+1)):=by
   rw[mul_sum,mul_sum,mul_sum,←sum_add_distrib]
@@ -1652,13 +1643,13 @@ theorem lower_le(d w L:ℕ)(hl:min d (w/2)≤L):
   intro k hk
   rw[mem_Ico] at hk
   unfold U at hk
-  exact one d w L k (by omega) (by omega) (by omega) hk.1
+  exact one d w L k (by omega) (by omega) (by clear * - hk; omega) hk.1
  have ht: ∑k∈Ico a U,g k≤ ∑k∈range U,g k:=by
   apply sum_le_sum_of_subset
   exact fun i hi=>mem_range.mpr (mem_Ico.mp hi).2
  change quad a 1 (U-a)-quad (4*b-T) 4 (U-b)≤4*(∑k∈range U,g k)
  rw[hq,hb]
- omega
+ clear * - hSum ht; omega
 theorem lower_discount(q:Tray)(i:ℕ):
   lower (q.depth i) (q.room i)*(q.A-q.a*i)*(q.B-q.b*i) ≤
    4*(∑j∈range (limit q 0),discount q i (j+1)):=by
@@ -1688,7 +1679,7 @@ theorem tally_le{D W A B a b ahi bhi n:ℕ}(ha:a≤ahi)(hb:b≤bhi)(hb₀:0<b):
   have hlt:B-1< i*b:=(Nat.div_lt_iff_lt_mul hb₀).mp (by omega)
   have:=Nat.mul_le_mul_right i hb
   rw[mul_comm i b] at hlt
-  simp only[f,show B-bhi*i=0 by omega,mul_zero]
+  simp only[f,show B-bhi*i=0 by clear * - hlt this; omega,mul_zero]
  rw[tally,blocks_eq,←he,saving,mul_sum]
  apply sum_le_sum
  intro i _
@@ -1721,10 +1712,10 @@ theorem Table.wide{τ₀:ℕ}{b:ℕ→ℕ→ℚ}(tab:Table q i cut p7000 M R₀ 
  unfold PriceAt at hprice
  choose! u s hs using hprice
  have hkd:k≤q.depth i:=hk.trans (min_le_left _ _)
- have hkw:2*k≤q.room i:=by unfold limit at hk;omega
+ have hkw:2*k≤q.room i:=by unfold limit at hk;clear * - hk hkd; omega
  let row:WideRow q i τ t c (n+1) p7000 M μ:=
   ⟨k,fun j=>cut+m j+1,u,s,hkd,hkw,fun j hj=>factorial_ne
-   (by unfold Tray.room at hkw;omega),fun j hj=>(hh j hj).2.2.2,
+   (by unfold Tray.room at hkw;clear * - hw hkw hj; omega),fun j hj=>(hh j hj).2.2.2,
    fun j hj=>(hp j hj).1,fun _ _=>Nat.succ_pos _,fun j hj=>(hs j hj).1,
    fun j hj=>(hs j hj).2.1,fun j hj=>(hs j hj).2.2.1,fun j hj=>(hs j hj).2.2.2.1⟩
  refine⟨row,rfl,?_⟩
@@ -1806,8 +1797,8 @@ theorem count_subset(hor:Orthogonal F H)(l:PlaneLaw P F d)(graph:InGraph P F H)(
   (hx:planeX F=5)(hy:planeY F=1)(ha:0<planeA F)
   (ha':planeA F≤11000)(hb:0<planeB F)(on₀:On g s P Γ)
   (hprice:PointPrice (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
-  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178295≤(marks r (g z)).card)
-  (he:(a+953≤B₀.natDegree∧1075≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s U₀ h τ c)
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178286≤(marks r (g z)).card)
+  (he:(a+924≤B₀.natDegree∧1108≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s U₀ h τ c)
   (fit:Mixed.Fits S d₀ w₀ J h)(ht:2*h≤c)(hA:0<A)(hB:0<B)
   (hi:d₀<5*I₀∨w₀<I₀∨A≤planeA F*I₀∨B≤planeB F*I₀)
   (b:ℕ→ℕ→ℕ→ℚ)
@@ -1817,7 +1808,7 @@ theorem count_subset(hor:Orthogonal F H)(l:PlaneLaw P F d)(graph:InGraph P F H)(
   Γ.card<M+2900*p7000*planeB F:=by
  obtain⟨nh,U,u⟩:=obtain_mixed (A-1) (B-1) ch agree he hlift fit ht
  have hh:=fit.low
- refine bound hor l graph light hx hy ha ha' hb on₀ hprice hμ hr (by omega) ht u.cap
+ refine bound hor l graph light hx hy ha ha' hb on₀ hprice hμ hr (by clear * - he ht; omega) ht u.cap
   (bundle g s U₀ A B d₀ w₀ τ (2*h) c) (fun _=>bundle_box F hA hB)
   (fun _ _ hv _ hz=>bundle_contact _ hv _ (hs hz)) ?_ b hpay (altitude S d₀ w₀ nh) ?_
  · apply bin_empty
@@ -1874,8 +1865,8 @@ theorem subset_of_receipt(hor:Orthogonal F H)(l:PlaneLaw P F d)(graph:InGraph P 
   (hx:planeX F=5)(hy:planeY F=1)(ha:0<planeA F)
   (ha':planeA F≤11000)(hb:0<planeB F)(on₀:On g s P Γ)
   (hprice:PointPrice (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
-  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178295≤(marks r (g z)).card)
-  (he:(a+953≤B₀.natDegree∧1075≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s U₀ h τ c)
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178286≤(marks r (g z)).card)
+  (he:(a+924≤B₀.natDegree∧1108≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s U₀ h τ c)
   (fit:Mixed.Fits S d₀ w₀ J h)(ht:2*h≤c)
   (b:ℕ→ℕ→ℕ→ℕ)(hprice':μ≤rate p7000 top)
   (rc:Receipt (tray F A B d₀ w₀) τ (2*h) c S J h cut I₀ R₀ M τ₀ c₀ lo hi top fee b):
@@ -1918,7 +1909,6 @@ theorem Audit.wideReceipt(ok:a.Audit 0 a.stop v)(hv:v<reject)(fit:a.Within q τ 
 end Iris71.Geo.Radial.Quintic.Ternary.Page
 end
 namespace Iris71.Geo.Radial.Quintic.Ternary.Wide
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open Finset ProximityPrize.Benchmark Atlas71.Physical.Mixed.Numeric
 open Atlas71.Physical
@@ -1960,11 +1950,11 @@ def Ready(r:Book):Prop:=
  r.base=3*(r.lo-r.save)∧r.p.τ=47226+r.lo-2*r.simple ∧
  0<r.base∧r.base≤3*r.p.τ∧2*r.lo≤r.base ∧
  p7000*r.p.M+2900*p7000*r.p.hi≤r.fee*100000000000000 ∧
- 970≤r.lo∧r.lo<r.p.top∧r.p.top≤5547∧r.simple≤r.lo ∧
+ 970≤r.lo∧r.lo<r.p.top∧r.p.top≤5566∧r.simple≤r.lo ∧
  Mixed.altitude r.x.S r.p.D r.p.W r.p.top≤6*K1.p ∧
  2*r.J≤r.p.W∧r.p.W+2*r.J≤r.p.D∧2*r.x.S+8*r.J≤r.p.W+2*r.p.D ∧
- r.p.D*(131071+r.lo-2*r.lo)≤r.x.S*178295+r.p.W ∧
- r.V<Page.reject∧0<r.margin (max r.lo (981:ℕ):ℕ)∧0<r.margin r.p.top∧(981:ℕ)<r.p.top
+ r.p.D*(131071+r.lo-2*r.lo)≤r.x.S*178286+r.p.W ∧
+ r.V<Page.reject∧0<r.margin (max r.lo (1108:ℕ):ℕ)∧0<r.margin r.p.top∧(1108:ℕ)<r.p.top
 instance (r:Book):Decidable r.Ready:=by unfold Ready;infer_instance
 structure Checked(r:Book):Prop where
  stock:r.x.Verified
@@ -1979,13 +1969,13 @@ theorem interpolate(r:Book)(l t h:ℤ):
   (t-l)*r.margin h=(t-h)*r.margin l+(h-l)*r.margin t:=by
  unfold margin Stock.bank
  ring
-theorem profit(ok:r.Checked)(low:r.lo≤h)(cut:(981:ℕ)≤h)(high:h≤r.p.top):0<r.margin h:=by
+theorem profit(ok:r.Checked)(low:r.lo≤h)(cut:(1108:ℕ)≤h)(high:h≤r.p.top):0<r.margin h:=by
  obtain⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlt,_,_,_,_,_,_,_,_,h₀,h₁,htop⟩:=ok.ready
- have hl:((max r.lo (981:ℕ):ℕ):ℤ)≤h:=by exact_mod_cast (max_le low cut)
+ have hl:((max r.lo (1108:ℕ):ℕ):ℤ)≤h:=by exact_mod_cast (max_le low cut)
  have ht:(h:ℤ)≤r.p.top:=by exact_mod_cast high
- have hl':((max r.lo (981:ℕ):ℕ):ℤ)<r.p.top:=by omega
- have hm:=interpolate r (max r.lo (981:ℕ):ℕ) r.p.top h
- have hh:0<((r.p.top:ℤ)-((max r.lo (981:ℕ):ℕ):ℤ))*r.margin h:=by
+ have hl':((max r.lo (1108:ℕ):ℕ):ℤ)<r.p.top:=by omega
+ have hm:=interpolate r (max r.lo (1108:ℕ):ℕ) r.p.top h
+ have hh:0<((r.p.top:ℤ)-((max r.lo (1108:ℕ):ℕ):ℤ))*r.margin h:=by
   rw[hm]
   rcases lt_or_eq_of_le hl with h'|h'
   · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht) h₀.le) (mul_pos (sub_pos.mpr h') h₁)
@@ -2009,7 +1999,6 @@ theorem tail_eq(ok:r.Checked)(a b:ℕ):
 end Book
 end Iris71.Geo.Radial.Quintic.Ternary.Wide
 namespace Iris71.Geo.Radial.Quintic.Ternary.Wide.Book
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open Finset ProximityPrize.Benchmark Atlas71.Physical.Mixed.Numeric
 open Atlas71.Physical
@@ -2020,7 +2009,7 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 18000
 structure Window(r:Book) (a b h m:ℕ):Prop where
  low:r.lo≤h
- cutoff:(981:ℕ)≤h
+ cutoff:(1108:ℕ)≤h
  high:h≤r.p.top
  simple:r.simple≤ m
  cap:m≤h
@@ -2029,7 +2018,7 @@ theorem fits(ok:r.Checked)(w:r.Window a b h m):Mixed.Fits r.x.S r.p.D r.p.W r.J 
  obtain⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlo,_,htop,_,hh,hw,hd,hsize,hbase,_⟩:=ok.ready
  have low:=w.low
  have high:=w.high
- refine⟨by omega,?_,hw,hd,hsize,?_,by omega⟩
+ refine⟨by clear * - hlo low; omega,?_,hw,hd,hsize,?_,by omega⟩
  · apply le_trans _ hh
    unfold Mixed.altitude
    gcongr
@@ -2040,7 +2029,7 @@ theorem height(ok:r.Checked)(w:r.Window a b h m):
  obtain⟨_,_,_,_,_,_,_,_,hc,hτ,hc₀,hs,hc',_,_,_,_,hm,_⟩:=ok.ready
  have low:=w.low
  have hn:=w.simple
- have hy:tangent h m≤r.p.τ+(h-r.lo):=by unfold tangent;omega
+ have hy:tangent h m≤r.p.τ+(h-r.lo):=by unfold tangent;clear * - hc hτ hc₀ hs low hn; omega
  have hz:r.breadth h=r.base+3*(h-r.lo):=by unfold breadth;omega
  refine⟨by omega,hy,hz,?_⟩
  rw[hz]
@@ -2056,10 +2045,10 @@ theorem within(ok:r.Checked)(w:r.Window a b h m):
  · exact le_trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ ha') r.A) hmax
  · intro i hi
    change b*i<r.p.B
-   have hu:i≤(r.p.B-1)/b:=by unfold rail at hi;omega
+   have hu:i≤(r.p.B-1)/b:=by unfold rail at hi;clear * - hi; omega
    rw[mul_comm]
    have:=(Nat.le_div_iff_mul_le hp).mp hu
-   omega
+   clear * - hB this; omega
  · simp only[panel]
    have hh:=Nat.mul_le_mul_right r.p.stop hb
    have he:r.p.B-1<((r.p.B-1)/b+1)*b:=
@@ -2068,7 +2057,7 @@ theorem within(ok:r.Checked)(w:r.Window a b h m):
    unfold rail
    rcases le_total r.p.stop ((r.p.B-1)/b+1) with h|h
    · rw[min_eq_left h];omega
-   · rw[min_eq_right h];omega
+   · rw[min_eq_right h];clear * - hB he; omega
  · exact le_trans (Nat.add_le_add_left (Nat.mul_le_mul_left (2900*p7000) hb') (p7000*r.p.M)) hfee
 end
 section
@@ -2100,7 +2089,7 @@ theorem cash(ok:r.Checked)(w:r.Window a b h m):
  have hb:0<b:=lt_of_lt_of_le ok.ready.2.2.2.2.1 w.tags.2.2.1
  have hsav:4*r.rebate≤4*saving (r.panel a b) (r.rail b):=
   ok.paid.trans (SecantCost.tally_le w.tags.2.1 w.tags.2.2.2 hb)
- have hsav':(r.rebate:ℤ)≤ saving (r.panel a b) (r.rail b):=by omega
+ have hsav':(r.rebate:ℤ)≤ saving (r.panel a b) (r.rail b):=by clear * - hsav; omega
  have hsav'':=mul_le_mul_of_nonneg_left hsav' (show(0:ℤ)≤r.breadth h by omega)
  have h₂:(r.breadth h:ℤ)=r.base+3*((h:ℤ)-r.lo):=by omega
  rw[h₂] at hsav'' ⊢
@@ -2180,8 +2169,8 @@ theorem Book.label_bound(hor:Orthogonal F H)(ok:book.Checked)(win:book.Window (p
   (hx:planeX F=5)(hy:planeY F=1)(ha:0<planeA F)
   (ha':planeA F≤11000)(hb:0<planeB F)(on₀:On g s P Γ)
   (hprice:PointPrice (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
-  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178295≤(marks r (g z)).card)
-  (he:(a+953≤B₀.natDegree∧1075≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s U₀ h (Book.tangent h m) (book.breadth h))
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178286≤(marks r (g z)).card)
+  (he:(a+924≤B₀.natDegree∧1108≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s U₀ h (Book.tangent h m) (book.breadth h))
   (l:PlaneLaw P F d)(graph:InGraph P F H)(light:TwoLight P)
   (hprice':μ≤rate p7000 book.p.top):
   Γ.card<book.fee*100000000000000:=by
@@ -2205,13 +2194,13 @@ variable{d h m l t j k:ℕ}{μ:ℚ}{peak:Bool}
 variable{r:I→K}{B₀ V:Polynomial K}{f:Decoders}{a:ℕ}
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 16000
-theorem Lane.price(hor:Orthogonal F H)(u:Lane l t j k peak)(cutoff:(981:ℕ)≤h)
+theorem Lane.price(hor:Orthogonal F H)(u:Lane l t j k peak)(cutoff:(1108:ℕ)≤h)
   (hl:l≤h)(hu:h≤t)(hm:j≤ m)(hm':m≤h)(hk:3*k+m≤h)
   (hx:planeX F=5)(hy:planeY F=1)(ha:0<planeA F)
   (ha':planeA F≤11000)(hb:0<planeB F)(hb':planeB F≤16)(on₀:On g s P Γ)
   (hp:PointPrice (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
-  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178295≤(marks r (g z)).card)
-  (he:(a+953≤B₀.natDegree∧1075≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178286≤(marks r (g z)).card)
+  (he:(a+924≤B₀.natDegree∧1108≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)
   (lif:∀C τ:ℕ,2*h+m≤C→ C≤τ→47226+h≤τ+2*m→HasMixedLift g s U₀ h τ C)
   (law:PlaneLaw P F d)(graph:InGraph P F H)(light:TwoLight P)
   (hw:μ≤rate p7000 h):
@@ -2226,7 +2215,7 @@ theorem Lane.price(hor:Orthogonal F H)(u:Lane l t j k peak)(cutoff:(981:ℕ)≤h
  rw[←h₄]
  apply Book.label_bound hor hc win hx hy ha ha' hb on₀ hp hμ hr hs ch agree he hh law graph light
  apply hw.trans
- have hprice:=naR0 hi
+ have hprice:=na1l hi
  unfold rate
  gcongr
 end Iris71.Geo.Radial.Quintic.Ternary.Wide.Catalog

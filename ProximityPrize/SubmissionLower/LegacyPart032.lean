@@ -17,11 +17,10 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.RamificationInertia.Basic
 import Mathlib.RingTheory.Valuation.Discrete.Basic
 import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
-set_option linter.all false
 set_option Elab.async false
-section
+set_option linter.all false
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
+section
 namespace CurveRR7000
 open scoped nonZeroDivisors Polynomial WithZero Pointwise
 open Polynomial IsDedekindDomain Module

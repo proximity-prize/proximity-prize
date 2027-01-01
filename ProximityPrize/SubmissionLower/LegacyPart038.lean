@@ -6,12 +6,12 @@ import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.RingTheory.KrullDimension.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.Nakayama
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 namespace SurfaceInter7000
-set_option autoImplicit false
 open IsLocalRing LocalSurface2D7000 SurfaceAtlas7000 SurfaceBlowup7000 PointBlowup7000
 open scoped Classical WithZero Polynomial
 section IntersectionPairing

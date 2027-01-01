@@ -48,12 +48,11 @@ import Mathlib.RingTheory.PowerSeries.Order
 import Mathlib.RingTheory.Regular.Free
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
-private theorem Dp{p:Prop}(h:p:=by decide):p:=h
-set_option linter.all false
 set_option Elab.async false
-namespace LocalSurface2D7000
+set_option linter.all false
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
+private theorem Dp{p:Prop}(h:p:=by decide):p:=h
+namespace LocalSurface2D7000
 open IsLocalRing Module Ideal
 open scoped nonZeroDivisors Pointwise
 section NormalS2

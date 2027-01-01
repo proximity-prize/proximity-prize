@@ -17,14 +17,14 @@ import Mathlib.RingTheory.Spectrum.Maximal.Localization
 import Mathlib.RingTheory.LocalRing.ResidueField.Instances
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.Algebra.Polynomial.Roots
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 section GroupLegacyPart072
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -501,7 +501,6 @@ section GroupLegacyPart073
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -675,7 +674,6 @@ section GroupLegacyPart074
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -742,7 +740,6 @@ section GroupLegacyPart075
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -890,7 +887,6 @@ section GroupLegacyPart076
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -974,7 +970,6 @@ section GroupLegacyPart077
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -1028,7 +1023,6 @@ section GroupLegacyPart078
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -1093,7 +1087,6 @@ section GroupLegacyPart079
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -1176,7 +1169,6 @@ section GroupLegacyPart080
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -1233,7 +1225,6 @@ section GroupLegacyPart081
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -1298,7 +1289,6 @@ section GroupLegacyPart082
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -1461,7 +1451,6 @@ section GroupLegacyPart083
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -1521,7 +1510,6 @@ section GroupLegacyPart084
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -1586,7 +1574,6 @@ section GroupLegacyPart085
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -1650,7 +1637,6 @@ section GroupLegacyPart086
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -1824,7 +1810,6 @@ section GroupLegacyPart087
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -1921,7 +1906,6 @@ section GroupLegacyPart088
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -2008,7 +1992,6 @@ section GroupLegacyPart089
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -2069,7 +2052,6 @@ section GroupLegacyPart090
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -2131,7 +2113,6 @@ section GroupLegacyPart091
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -2174,7 +2155,6 @@ section GroupLegacyPart092
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -2412,7 +2392,6 @@ section GroupLegacyPart093
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -2508,7 +2487,6 @@ section GroupLegacyPart094
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 set_option maxHeartbeats 180000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -2562,7 +2540,6 @@ section GroupLegacyPart095
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 section
 set_option maxHeartbeats 70000
 set_option maxRecDepth 16000
@@ -2675,7 +2652,6 @@ section GroupLegacyPart096
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
-set_option autoImplicit false
 section
 set_option maxHeartbeats 140000
 set_option maxRecDepth 16000

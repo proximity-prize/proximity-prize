@@ -1,14 +1,13 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart047
-import ProximityPrize.SubmissionLower.LegacyPart053
+import ProximityPrize.SubmissionLower.LegacyPart173
 import ProximityPrize.SubmissionLower.LegacyPart056
 import Mathlib.RingTheory.Localization.Away.Basic
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 namespace Castelnuovo7000
-set_option autoImplicit false
 noncomputable section
 open scoped BigOperators Classical Polynomial
 open IsLocalRing LocalSurface2D7000 SurfaceAtlas7000 SurfaceBlowup7000 PointBlowup7000 SurfaceInter7000
@@ -238,7 +237,7 @@ private lemma coords_div_y0_mem_divSpace{S:SmoothProjSurface C K}(π:P2Projectio
  rw[heq,ordVal_mul S D (div_ne_zero (S.coords_ne_zero i) (π.y_ne0 a))
   (div_ne_zero (π.y_ne0 a) (π.y_ne0 0)),h2]
  omega
-private lemma ndk1{S:SmoothProjSurface C K}(π:P2Projection S)
+private lemma nc4W{S:SmoothProjSurface C K}(π:P2Projection S)
   (r:Fin (S.numCoords+1))(D:S.toProjModel.PrimeDiv)(hAr:S.affineChart r≤D.1):
   S.ordVal D (S.coords r/π.y 0)= -π.hyperplaneDiv 0 D:=by
  obtain⟨a,hBa⟩:=π.cover_primeDiv D
@@ -370,7 +369,7 @@ private lemma global_gen_bpf_and_ord_off_E{S:SmoothProjSurface C K}(π:P2Project
       rw[dvrOrd_mul D'.1 (pow_ne_zero n hz0) (inv_ne_zero hϖ0),hpow]
       have hn1: -dvrOrd D'.1 ϖ.1⁻¹≤(n:ℤ):=Int.self_le_toNat _
       have hn2:(0:ℤ)≤(n:ℤ):=Int.natCast_nonneg n
-      nlinarith)
+      nlinarith only [hn1,hord_pos])
      have hϖinv:ϖ.1⁻¹∈E.1:=by
       have heq:ϖ.1⁻¹=(z.1⁻¹)^n*(z.1^n*ϖ.1⁻¹):=by
        rw[inv_pow, ←mul_assoc,inv_mul_cancel₀ (pow_ne_zero n hz0),one_mul]
@@ -518,7 +517,7 @@ private lemma exists_exact_section_deg_zero{L:Type*} [Field L][Algebra C L]
    (f:=fun w=>E_eff w*(CurveRR7000.Place.deg C L w:ℤ))
    (fun w _=>mul_nonneg (hnn w) (Nat.cast_nonneg _)) hv_mem
   have hdeg0: ∑w∈E_eff.support,E_eff w*(CurveRR7000.Place.deg C L w:ℤ)=0:=hdegE
-  linarith
+  linarith only [hpos,hsum_ge,hdeg0]
  have h1:CurveRR7000.Place.ord C L v f+Δ v=0:=by
   simpa[E_eff,Finsupp.add_apply,CurveRR7000.principalDiv_apply C L hf0] using hEv0
  change CurveRR7000.Place.ord C L v f= -Δ v;omega
@@ -789,7 +788,7 @@ private lemma add_divSpace_sub_twoE_preserves_E'(S:SmoothProjSurface C K)(E:S.to
     have h1:=ordVal_add_ge_min S E hs0 hδ0 hsum_ne0
     have h2:=ordVal_add_ge_min S E hsum_ne0 (neg_ne_zero.mpr hδ0) (by simpa using hs0)
     rw[add_neg_cancel_right,ordVal_neg] at h2
-    omega
+    clear * - hs_ordE hordδ h1 h2; omega
  refine⟨hsum_mem,hsum_ne0,hsum_ordE,fun P hPE hm1=> ?_⟩
  have hq_mem:δ/(localDivEq S P H'*(localEq S P E).1^2)∈P.1:=by
   by_cases hδ0:δ=0
@@ -846,7 +845,7 @@ private lemma add_divSpace_sub_twoE_preserves_E'(S:SmoothProjSurface C K)(E:S.to
          (Ideal.mul_mem_left _ qP (Ideal.subset_span (Set.mem_insert_of_mem _ rfl)))
       · exact Ideal.subset_span (Set.mem_insert_of_mem _ rfl)
    rw[hspan]
-private lemma nf9k{S:SmoothProjSurface C K}(E:S.toProjModel.PrimeDiv)
+private lemma nff9{S:SmoothProjSurface C K}(E:S.toProjModel.PrimeDiv)
   (H_big H':S.Div)(hH'_off:∀D':S.toProjModel.PrimeDiv,D'≠E→H' D'=H_big D')
   (hH'E_ge:(2:ℤ)≤H' E)(hHbigE:H_big E=0)
   (s0 s1_0:K)(hs0_ne:s0≠0)(hs0_ordE:S.ordVal E s0= -H' E)
@@ -889,7 +888,7 @@ private lemma nf9k{S:SmoothProjSurface C K}(E:S.toProjModel.PrimeDiv)
            have hmin:=ordVal_add_ge_min S D' ha0 hb0 hab
            have ha':=ha.resolve_left ha0
            have hb':=hb.resolve_left hb0
-           change -H_big D'<S.ordVal D' (a.1+b.1);omega
+           change -H_big D'<S.ordVal D' (a.1+b.1);clear * - hmin ha' hb'; omega
     smul_mem':=fun c {v} hv=>by
      change (c•v).1=0∨ -H_big D'<S.ordVal D' (c•v).1
      rw[Submodule.coe_smul,Algebra.smul_def]
@@ -1369,7 +1368,7 @@ private lemma build_contraction_sections
     by_cases hEq:D'=E
     · subst hEq;rw[Finsupp.sub_apply,Finsupp.single_eq_same] at h1;omega
     · rw[Finsupp.sub_apply,Finsupp.single_eq_of_ne hEq,sub_zero] at h1;exact h1
- obtain⟨δ1,hδ1_mem,hδ1_avoid⟩:=nf9k E H_big H' hH'_off (by rw[hH'E];exact_mod_cast hk_ge2)
+ obtain⟨δ1,hδ1_mem,hδ1_avoid⟩:=nff9 E H_big H' hH'_off (by rw[hH'E];exact_mod_cast hk_ge2)
   hHbigE0 s0 s1_0 hs0_ne hs0_ordE (hH1_le_H' s1_0 hs1_0_mem)
   (fun D' hD'E=>by
    obtain⟨j,hj0,hj_ord⟩:=ht2_bpf_ord.2 D' hD'E
@@ -1485,7 +1484,7 @@ theorem exists_contractionModel
    dsimp only[numC]
    have hi:=i.2;have hj:=j.2
    have h1:(i.1+1)*N_nz≤(S.numCoords+1)*N_nz:=Nat.mul_le_mul_right N_nz hi
-   nlinarith⟩
+   nlinarith only [hj,h1]⟩
  have h1_val:(1:Fin (numC+1)).1=1:=Nat.mod_eq_of_lt (by dsimp only[numC];omega)
  have h2_val:(2:Fin (numC+1)).1=2:=Nat.mod_eq_of_lt (by dsimp only[numC];omega)
  let coords':Fin (numC+1)→K:=fun α=>
@@ -1496,7 +1495,7 @@ theorem exists_contractionModel
    have hq:(α.1-3)/N_nz<S.numCoords+1:=by
     refine Nat.div_lt_of_lt_mul ?_
     have hα:α.1<2+N_nz*(S.numCoords+1)+1:=by
-     have:=α.2;dsimp only[numC] at this;nlinarith
+     have:=α.2;dsimp only[numC] at this;nlinarith only [this]
     omega
    have hr:(α.1-3)%N_nz<N_nz:=Nat.mod_lt _ hN_pos
    (S.coords ⟨(α.1-3)/N_nz,hq⟩/π.y 0)*(cs.t1 (tIdx ⟨(α.1-3)%N_nz,hr⟩)).1
@@ -1602,7 +1601,7 @@ theorem exists_contractionModel
       · rw[show α=2 from Fin.ext (h2.trans h2_val.symm)];change coords' 2∈_;rw[hcoords'_2];exact cs.hs2_mem
       · let q:Fin (S.numCoords+1):=⟨(α.1-3)/N_nz,Nat.div_lt_of_lt_mul (by
          have hα:α.1<2+N_nz*(S.numCoords+1)+1:=by
-          have:=α.2;dsimp only[S',numC] at this;nlinarith
+          have:=α.2;dsimp only[S',numC] at this;nlinarith only [this]
          omega)⟩
         let r:Fin N_nz:=⟨(α.1-3)%N_nz,Nat.mod_lt _ hN_pos⟩
         have hα:α=idxProd q r:=Fin.ext (by
@@ -1639,7 +1638,7 @@ theorem exists_contractionModel
   refine⟨idxProd r j,Finset.mem_biUnion.mpr ⟨r,Finset.mem_univ r,Finset.mem_image.mpr ⟨j,Finset.mem_univ j,rfl⟩⟩, ?_⟩
   obtain⟨hu1_m,hu1⟩:=div_unit_closedPt_of_ordVal_eq S P (div_ne_zero (S.coords_ne_zero r) (π.y_ne0 0))
    (localDivEq_ne_zero S P H₀) fun D' hPD'=>by
-    rw[ordVal_localDivEq S P H₀ D' hPD',ndk1 π r D' (le_trans hArP hPD')]
+    rw[ordVal_localDivEq S P H₀ D' hPD',nc4W π r D' (le_trans hArP hPD')]
   obtain⟨hfac_m,hfac_u⟩:=div_unit_closedPt_of_ordVal_eq S P
    (mul_ne_zero (localDivEq_ne_zero S P H₀) (localDivEq_ne_zero S P ((cs.m₀:ℤ)•H₀-((1:ℕ):ℤ)•Finsupp.single E 1)))
    (localDivEq_ne_zero S P H') fun D' hPD'=>by
@@ -1683,7 +1682,7 @@ theorem exists_contractionModel
   have hden:S.ordVal D' (S'.coords (idxProd r j))= -H' D':=by
    change S.ordVal D' (coords' (idxProd r j))= -H' D'
    rw[hcoords'_prod r j,ordVal_mul S D' (div_ne_zero (S.coords_ne_zero r) (π.y_ne0 0)) (htIdx_ne0 j),
-    ndk1 π r D' hArD,hj0_ord]
+    nc4W π r D' hArD,hj0_ord]
    simp only[Finsupp.sub_apply,Finsupp.smul_apply,Finsupp.single_eq_of_ne hD'E,
     H',cs.hH'_off D' hD'E,smul_eq_mul,mul_zero,sub_zero]
    change -(cs.π.hyperplaneDiv 0 D') + -((cs.m₀:ℤ)*cs.π.hyperplaneDiv 0 D') =
@@ -1707,7 +1706,7 @@ theorem exists_contractionModel
        · have hα_ne0:α.1≠0:=fun h0=>hα0 (Fin.ext h0)
          let q:Fin (S.numCoords+1):=⟨(α.1-3)/N_nz,Nat.div_lt_of_lt_mul (by
           have hα:α.1<2+N_nz*(S.numCoords+1)+1:=by
-           have:=α.2;dsimp only[S',numC] at this;nlinarith
+           have:=α.2;dsimp only[S',numC] at this;nlinarith only [this]
           omega)⟩
          let r:Fin N_nz:=⟨(α.1-3)%N_nz,Nat.mod_lt _ hN_pos⟩
          have hα:α=idxProd q r:=Fin.ext (by

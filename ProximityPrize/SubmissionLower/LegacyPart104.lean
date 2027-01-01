@@ -5,13 +5,13 @@ import Mathlib.LinearAlgebra.FreeModule.Basic
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Tactic.Linarith
 import ArkLib.Data.Polynomial.ResultantSpecialization
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 noncomputable section
 namespace Koala73.Trim
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open Polynomial Finset Module
 open scoped Polynomial Classical
@@ -284,7 +284,6 @@ end Koala73.Trim
 end
 noncomputable section
 namespace Koala73.Tangent
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open Polynomial Finset Module
 open scoped Polynomial Classical

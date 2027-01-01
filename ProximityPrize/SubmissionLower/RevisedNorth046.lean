@@ -1,323 +1,15 @@
-import ProximityPrize.SubmissionLower.RevisedLegacyPart171
-import ProximityPrize.SubmissionLower.LegacyPart180
-import ArkLib.ToMathlib.Polynomial.HasseTaylor.Shift
-import ProximityPrize.SubmissionLower.LegacyPart178
+import ProximityPrize.SubmissionLower.CropPole
+import ProximityPrize.SubmissionLower.RevisedLegacyPart181
 import ProximityPrize.SubmissionLower.LegacyPart182
 import ProximityPrize.SubmissionLower.RevisedSky011
+set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 section
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-set_option Elab.async false
-set_option linter.all false
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 180000
-namespace Koala7000.RevisedFloor
-set_option autoImplicit false
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 24000
-noncomputable section
-open Polynomial MvPolynomial Finset
-open scoped Pointwise WithZero
-open K1 (I K p node)
-open K1_14 (L liftPoly)
-open K1_14_1 (SeedPoly PoleData CRTLift MarkResidues nodeL)
-open K1_13_6 (GeoField)
-open K1_14_2_2_7_4_4 (Place Separating residueDegree zeroOrder poleOrder zeroDegree poleDegree)
-open Koala6971.Order2 (Source2 hasse2 evalAt2 sourceHasse2 coeffAt2)
-open Koala7000.IsolatedJet22J (p7000 BaseField Poly4 RatZ Poly3Z toPoly3Z)
-open Koala7014.RevisedJet22J (lamMode1 Kcost1 IsolatedCurve22J_7014)
-open Koala7014.Bezout4Cap (Cap4 Class4 Chamber4 addCap4 scaleCap4 addClass4 scaleClass4 zeroCap4 unitCap4 zeroClass4 unitClass4 UClass4 nae9 na0A ray2 leCap4 leClass4 J4 M4 I4 chamber4_zero chamber4_unit chamber4_U naI8 na1X chamber4_add chamber4_scale Support4Cap nae7 nae3 naM8 naY3 na1F naT2 family4 zero_mem_family4 CoversCoords4 coversCoords4_of_unit mixedDeg4 HasCap4 hasCap4_mono hasCap4_zero hasCap4_C hasCap4_neg hasCap4_add hasCap4_sub hasCap4_sum hasCap4_C_mul hasCap4_mul hasCap4_pow na29 na0j naQ5 na2c na0V mixedDeg4_nonneg naK4 na1Z naX1 na0W na3p curveDeg4 naX7 curveDeg4_add curveDeg4_zero curveDeg4_scale deg4Cap na10 cap4OfRow)
-open Koala7000.Bezout3Cap (LengthAt4 DimLE4 dimLE4_bot dimLE4_of_le dimLE4_after_section one_le_lengthAt4 pointKer4 pointKer4_injective ext5)
-open Koala7000.StaticDiff (n7000 b7000 IsZFree isZFree_of_hasCap4 isZFree_zero isZFree_C isZFree_add isZFree_neg isZFree_sub isZFree_mul isZFree_pow zCoeff sum_zCoeff_eq mixedDeg4_comp_equiv nb2Y dimLE4_iff_hilbert_le finrank_le_curveDeg4_var)
-open Koala7000.StaticSurface (embedL4 isZFree_embedL4 zvCoeff4)
-open scoped Polynomial BigOperators
-abbrev Poly3:=MvPolynomial (Fin 3) BaseField
-abbrev Poly5:=Polynomial Poly4
-def emb34:Poly3 →ₐ[BaseField] Poly4:=
- MvPolynomial.aeval ![MvPolynomial.X 0,MvPolynomial.X 1,MvPolynomial.X 2]
-def poly4EquivPolyZ:Poly4 ≃ₐ[BaseField] Polynomial Poly3:=
- AlgEquiv.ofAlgHom
-  (MvPolynomial.aeval ![Polynomial.C (MvPolynomial.X 0),Polynomial.C (MvPolynomial.X 1),
-   Polynomial.C (MvPolynomial.X 2),Polynomial.X])
-  (Polynomial.eval₂AlgHom emb34 (MvPolynomial.X 3) (fun _=>Commute.all _ _))
-  (by
-   apply Polynomial.algHom_ext'
-   · apply MvPolynomial.algHom_ext;intro i;fin_cases i<;>simp[emb34]
-   · simp)
-  (by
-   apply MvPolynomial.algHom_ext;intro i;fin_cases i<;>simp[emb34])
-def hasseZ4(r:ℕ):Poly4 →ₗ[BaseField] Poly4:=
- poly4EquivPolyZ.symm.toLinearMap.comp
-  (((Polynomial.hasseDeriv r).restrictScalars BaseField).comp poly4EquivPolyZ.toLinearMap)
-def hasseZ5(r:ℕ)(H:Poly5):Poly5:=
- ∑j∈H.support,Polynomial.monomial j (hasseZ4 r (H.coeff j))
-lemma toPoly3Z_injective:Function.Injective toPoly3Z:=by
- let ι:Polynomial BaseField →+* RatZ:=algebraMap (Polynomial BaseField) RatZ
- have hι:Function.Injective ι:=IsFractionRing.injective (Polynomial BaseField) RatZ
- let e4:Poly4 →+* MvPolynomial (Fin 3) (Polynomial BaseField):=
-  MvPolynomial.eval₂Hom (MvPolynomial.C.comp Polynomial.C)
-   ![MvPolynomial.X 0,MvPolynomial.X 1,MvPolynomial.X 2,MvPolynomial.C Polynomial.X]
- have he4_inj:Function.Injective e4:=by
-  let inv:MvPolynomial (Fin 3) (Polynomial BaseField) →+* Poly4:=
-   MvPolynomial.eval₂Hom (Polynomial.eval₂RingHom MvPolynomial.C (MvPolynomial.X 3))
-    ![MvPolynomial.X 0,MvPolynomial.X 1,MvPolynomial.X 2]
-  have hcomp:∀x:Poly4,inv (e4 x)=x:=fun x=>by
-   have hring:inv.comp e4=RingHom.id Poly4:=by
-    apply MvPolynomial.ringHom_ext'
-    · ext c;simp[inv,e4]
-    · intro i;fin_cases i<;>simp[inv,e4]
-   exact RingHom.congr_fun hring x
-  exact Function.LeftInverse.injective hcomp
- have hfac:toPoly3Z=(MvPolynomial.map ι).comp e4:=by
-  apply MvPolynomial.ringHom_ext'
-  · ext c;simp[toPoly3Z,e4,ι]
-  · intro i;fin_cases i<;>simp[toPoly3Z,e4,ι]
- rw[hfac]
- exact(MvPolynomial.map_injective ι hι).comp he4_inj
-lemma toPoly3Z_aeval_X3(p:Polynomial BaseField):
-  toPoly3Z (Polynomial.aeval (MvPolynomial.X (3:Fin 4)) p) =
-   MvPolynomial.C (algebraMap (Polynomial BaseField) RatZ p):=by
- induction p using Polynomial.induction_on' with
- | add a b ha hb=>simp only[map_add,ha,hb]
- | monomial k a=>
-  rw[←Polynomial.C_mul_X_pow_eq_monomial,map_mul,map_pow,Polynomial.aeval_C,Polynomial.aeval_X,
-   MvPolynomial.algebraMap_eq,map_mul,map_pow,toPoly3Z,MvPolynomial.eval₂Hom_C,
-   MvPolynomial.eval₂Hom_X',RingHom.comp_apply,map_mul,map_pow,
-   MvPolynomial.C_mul,MvPolynomial.C_pow]
-  rfl
-lemma exists_clear_denom_toPoly3Z(g:Poly3Z):
-  ∃(d:Polynomial BaseField) (f:Poly4),
-   d≠0∧toPoly3Z (Polynomial.aeval (MvPolynomial.X 3) d)*g=toPoly3Z f:=by
- classical
- let ι:Polynomial BaseField →+* RatZ:=algebraMap (Polynomial BaseField) RatZ
- have hrat:∀q:RatZ, ∃(n d:Polynomial BaseField),d≠0∧ι d*q=ι n:=fun q=>by
-  obtain⟨⟨n,d⟩,hq⟩:=IsLocalization.surj (nonZeroDivisors (Polynomial BaseField)) q
-  refine⟨n,d.1,mem_nonZeroDivisors_iff_ne_zero.mp d.2, ?_⟩
-  rw[mul_comm];exact hq
- choose numOf denOf hden_ne hden_eq using fun m:Fin 3 →₀ ℕ=>hrat (g.coeff m)
- let d:Polynomial BaseField:= ∏m∈g.support,denOf m
- have hd_ne:d≠0:=Finset.prod_ne_zero_iff.mpr fun m _=>hden_ne m
- let f:Poly4:= ∑m∈g.support,
-  Polynomial.aeval (MvPolynomial.X 3) (numOf m * ∏k∈g.support.erase m,denOf k) *
-   ((MvPolynomial.X 0)^(m 0)*(MvPolynomial.X 1)^(m 1)*(MvPolynomial.X 2)^(m 2))
- refine⟨d,f,hd_ne, ?_⟩
- rw[toPoly3Z_aeval_X3]
- conv_lhs=>rw[g.as_sum,Finset.mul_sum]
- dsimp only[f];rw[map_sum]
- refine Finset.sum_congr rfl fun m hm=> ?_
- rw[map_mul,toPoly3Z_aeval_X3,MvPolynomial.monomial_eq,
-  Finsupp.prod_of_support_subset _ (Finset.subset_univ _) _ (fun _ _=>pow_zero _),Fin.prod_univ_three]
- simp only[map_mul,map_pow,toPoly3Z,MvPolynomial.eval₂Hom_X',Matrix.cons_val_zero,
-  Matrix.cons_val_one,Matrix.cons_val]
- rw[←mul_assoc, ←MvPolynomial.C_mul]
- congr 1;congr 1
- have hd_split:d=(∏k∈g.support.erase m,denOf k)*denOf m:=by
-  dsimp only[d];rw[mul_comm,Finset.mul_prod_erase _ _ hm]
- rw[←MvPolynomial.C_mul]
- congr 1
- rw[hd_split,map_mul,mul_assoc,hden_eq m,mul_comm]
-lemma mem_map_toPoly3Z_iff{C:Ideal Poly4}(hC:C.IsPrime)
-  (hdomZ:∀f:Polynomial BaseField,f≠0→ Polynomial.aeval (MvPolynomial.X 3) f∉C)
-  (f:Poly4):
-  toPoly3Z f∈C.map toPoly3Z↔f∈C:=by
- constructor
- · intro hf
-   have hclear:∀g∈C.map toPoly3Z, ∃(d:Polynomial BaseField) (c:Poly4),
-     d≠0∧c∈C∧toPoly3Z (Polynomial.aeval (MvPolynomial.X 3) d)*g=toPoly3Z c:=by
-    intro g hg
-    rw[Ideal.map] at hg
-    refine Submodule.span_induction (p:=fun g _=> ∃(d:Polynomial BaseField) (c:Poly4),
-      d≠0∧c∈C∧toPoly3Z (Polynomial.aeval (MvPolynomial.X 3) d)*g=toPoly3Z c)
-     ?_ ?_ ?_ ?_ hg
-    · rintro _ ⟨c,hc,rfl⟩
-      exact⟨1,c,one_ne_zero,hc,by simp⟩
-    · exact⟨1,0,one_ne_zero,C.zero_mem,by simp⟩
-    · rintro x y _ _ ⟨d1,c1,hd1,hc1,h1⟩ ⟨d2,c2,hd2,hc2,h2⟩
-      refine⟨d1*d2,Polynomial.aeval (MvPolynomial.X 3) d2*c1 +
-       Polynomial.aeval (MvPolynomial.X 3) d1*c2,mul_ne_zero hd1 hd2,
-       C.add_mem (C.mul_mem_left _ hc1) (C.mul_mem_left _ hc2), ?_⟩
-      rw[map_mul,map_mul,mul_add,map_add,map_mul,map_mul, ←h1, ←h2]
-      ring
-    · rintro r x _ ⟨dx,cx,hdx,hcx,hx⟩
-      obtain⟨dr,fr,hdr,hfr⟩:=exists_clear_denom_toPoly3Z r
-      refine⟨dr*dx,fr*cx,mul_ne_zero hdr hdx,C.mul_mem_left _ hcx, ?_⟩
-      rw[smul_eq_mul,map_mul,map_mul,map_mul, ←hfr, ←hx];ring
-   obtain⟨d,c,hd,hc,heq⟩:=hclear _ hf
-   rw[←map_mul] at heq
-   have hmul:=toPoly3Z_injective heq
-   exact(hC.mem_or_mem (hmul ▸ hc)).resolve_left (hdomZ d hd)
- · intro hf;exact Ideal.mem_map_of_mem toPoly3Z hf
-lemma isPrime_map_toPoly3Z{C:Ideal Poly4}(hC:C.IsPrime)
-  (hdomZ:∀f:Polynomial BaseField,f≠0→ Polynomial.aeval (MvPolynomial.X 3) f∉C):
-  (C.map toPoly3Z).IsPrime:=by
- refine⟨fun htop=> ?_,fun {g1 g2} hmul=> ?_⟩
- · have h1:toPoly3Z 1∈C.map toPoly3Z:=by rw[htop];trivial
-   exact hC.ne_top (Ideal.eq_top_of_isUnit_mem C ((mem_map_toPoly3Z_iff hC hdomZ 1).mp h1) isUnit_one)
- · obtain⟨d1,f1,hd1,hf1⟩:=exists_clear_denom_toPoly3Z g1
-   obtain⟨d2,f2,hd2,hf2⟩:=exists_clear_denom_toPoly3Z g2
-   have h12:toPoly3Z (f1*f2)∈C.map toPoly3Z:=by
-    rw[map_mul, ←hf1, ←hf2]
-    have:toPoly3Z (Polynomial.aeval (MvPolynomial.X 3) d1)*g1 *
-      (toPoly3Z (Polynomial.aeval (MvPolynomial.X 3) d2)*g2) =
-      (toPoly3Z (Polynomial.aeval (MvPolynomial.X 3) d1) *
-       toPoly3Z (Polynomial.aeval (MvPolynomial.X 3) d2))*(g1*g2):=by ring
-    rw[this];exact Ideal.mul_mem_left _ _ hmul
-   have hunit:∀d:Polynomial BaseField,d≠0→IsUnit (toPoly3Z (Polynomial.aeval (MvPolynomial.X 3) d)):=by
-    intro d hd
-    rw[toPoly3Z_aeval_X3]
-    exact(isUnit_iff_ne_zero.mpr ((map_ne_zero_iff _ (IsFractionRing.injective (Polynomial BaseField) RatZ)).mpr hd)).map MvPolynomial.C
-   rcases hC.mem_or_mem ((mem_map_toPoly3Z_iff hC hdomZ (f1*f2)).mp h12) with hf1C | hf2C
-   · left
-     obtain⟨u,hu⟩:=hunit d1 hd1
-     have hm:=Ideal.mem_map_of_mem toPoly3Z hf1C
-     rw[←hf1, ←hu] at hm
-     have:=Ideal.mul_mem_left _ (u⁻¹:Poly3Zˣ).1 hm
-     rwa[←mul_assoc,Units.inv_mul,one_mul] at this
-   · right
-     obtain⟨u,hu⟩:=hunit d2 hd2
-     have hm:=Ideal.mem_map_of_mem toPoly3Z hf2C
-     rw[←hf2, ←hu] at hm
-     have:=Ideal.mul_mem_left _ (u⁻¹:Poly3Zˣ).1 hm
-     rwa[←mul_assoc,Units.inv_mul,one_mul] at this
-lemma toPoly3Z_support_subset{c:Class4}{f:Poly4}(hf:HasCap4 f c):
-  ∀m∈(toPoly3Z f).support,m∈nae7 c.1.1 c.1.2.1 c.1.2.2.1 c.1.2.2.2:=by
- intro m hm
- rw[MvPolynomial.mem_support_iff] at hm
- conv at hm=>rw[f.as_sum,map_sum,MvPolynomial.coeff_sum]
- obtain⟨m4,hm4,hne⟩:=Finset.exists_ne_zero_of_sum_ne_zero hm
- have hm4_cap:=hf m4 hm4
- have hmon:toPoly3Z (MvPolynomial.monomial m4 (f.coeff m4)) =
-   MvPolynomial.monomial (Finsupp.single (0:Fin 3) (m4 0)+Finsupp.single 1 (m4 1)+Finsupp.single 2 (m4 2))
-    (algebraMap (Polynomial BaseField) RatZ (Polynomial.monomial (m4 3) (f.coeff m4))):=by
-  rw[MvPolynomial.monomial_eq,map_mul,Finsupp.prod_of_support_subset _ (Finset.subset_univ _) _
-   (fun _ _=>pow_zero _),Fin.prod_univ_four]
-  simp only[toPoly3Z,MvPolynomial.eval₂Hom_C,MvPolynomial.eval₂Hom_X',RingHom.comp_apply,
-   Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val,map_mul,map_pow]
-  rw[MvPolynomial.monomial_eq,Finsupp.prod_of_support_subset _ (Finset.subset_univ _) _
-   (fun _ _=>pow_zero _),Fin.prod_univ_three, ←Polynomial.C_mul_X_pow_eq_monomial,
-   map_mul,map_pow,MvPolynomial.C_mul,MvPolynomial.C_pow]
-  simp only[Finsupp.add_apply,Finsupp.single_apply,Fin.reduceEq,ite_true,ite_false,
-   add_zero,zero_add]
-  ring
- rw[hmon,MvPolynomial.coeff_monomial] at hne
- split_ifs at hne with hmeq
- · rw[←hmeq]
-   simp only[nae7,Set.mem_ofPred_eq,Finsupp.add_apply,Finsupp.single_apply,
-    Fin.reduceEq,ite_true,ite_false,add_zero,zero_add]
-   exact⟨hm4_cap.2.1,hm4_cap.2.2.1,hm4_cap.2.2.2.1,hm4_cap.2.2.2.2⟩
- · exact(hne rfl).elim
-theorem isolatedCurve22J_of_minimalPrime{k:ℕ}{L0:Cap4}
-  (hChL:Chamber4 L0)(hL_pos:1≤L0.1)(heps:1000*lamMode1 179108 k L0<129*p7000)
-  {C:Ideal Poly4}(hC_prime:C.IsPrime)(hC_dim:DimLE4 C 1)
-  (hdomZ:∀f:Polynomial BaseField,f≠0→ Polynomial.aeval (MvPolynomial.X 3) f∉C)
-  (hdomY:∀f:Polynomial BaseField,f≠0→ Polynomial.aeval (MvPolynomial.X 0) f∉C)
-  (hdegU:curveDeg4 C UClass4<(p7000:ℚ))
-  {s0 s1 s2:Class4}(hs0:Chamber4 s0.1)(hs1:Chamber4 s1.1)(hs2:Chamber4 s2.1)
-  (hsum1:s0.1.1+s1.1.1+s2.1.1≤L0.1+3)
-  (hsum2:s0.1.2.1+s1.1.2.1+s2.1.2.1≤L0.2.1+2)
-  (hsum3:s0.1.2.2.1+s1.1.2.2.1+s2.1.2.2.1≤L0.2.2.1+1)
-  (hsum4:s0.1.2.2.2+s1.1.2.2.2+s2.1.2.2.2≤L0.2.2.2+3)
-  {P0 P1 P2:Poly4}(hP0:HasCap4 P0 s0)(hP1:HasCap4 P1 s1)(hP2:HasCap4 P2 s2)
-  (hmin:(Ideal.span {P0,P1,P2}).IsMinimalPrime C):
-  IsolatedCurve22J_7014 179108 k L0 C:=by
- classical
- have hli_bound:∀{m:ℕ} (v:Fin m→ Poly3Z ⧸ C.map toPoly3Z),
-   LinearIndependent RatZ v→(m:ℚ)≤curveDeg4 C UClass4:=by
-  intro m v hv
-  choose gOf hgOf using fun j:Fin m=>Ideal.Quotient.mk_surjective (v j)
-  choose dOf fOf hd_ne hf_eq using fun j:Fin m=>exists_clear_denom_toPoly3Z (gOf j)
-  apply finrank_le_curveDeg4_var 3 UClass4 chamber4_U na2c hC_prime hC_dim fOf
-  intro c hc
-  have hsum_zero: ∑j:Fin m,(algebraMap (Polynomial BaseField) RatZ (c j*dOf j))•v j=0:=by
-   have h1:toPoly3Z (∑j:Fin m,Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 3) (c j)*fOf j)∈C.map toPoly3Z:=
-    Ideal.mem_map_of_mem toPoly3Z hc
-   rw[map_sum] at h1
-   have h2:(∑j:Fin m,MvPolynomial.C (algebraMap (Polynomial BaseField) RatZ (c j*dOf j))*gOf j)∈C.map toPoly3Z:=by
-    convert h1 using 1
-    refine Finset.sum_congr rfl fun j _=> ?_
-    symm
-    rw[map_mul, ←hf_eq j]
-    have hc_eq:Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X (3:Fin 4)) (c j) =
-      Polynomial.aeval (MvPolynomial.X (3:Fin 4)) (c j):=rfl
-    rw[hc_eq,toPoly3Z_aeval_X3,toPoly3Z_aeval_X3, ←mul_assoc, ←MvPolynomial.C_mul, ←map_mul]
-   rw[←Ideal.Quotient.eq_zero_iff_mem,map_sum] at h2
-   convert h2 using 1
-   refine Finset.sum_congr rfl fun j _=> ?_
-   rw[←hgOf j, ←MvPolynomial.smul_eq_C_mul]
-   rfl
-  have hcoeff0:=Fintype.linearIndependent_iff.mp hv (fun j=>algebraMap (Polynomial BaseField) RatZ (c j*dOf j)) hsum_zero
-  intro j
-  have hj:=(map_eq_zero_iff _ (IsFractionRing.injective (Polynomial BaseField) RatZ)).mp (hcoeff0 j)
-  exact(mul_eq_zero.mp hj).resolve_right (hd_ne j)
- let M3:=Poly3Z ⧸ C.map toPoly3Z
- let b:=Module.Basis.ofVectorSpace RatZ M3
- have hfin_idx:Finite (Module.Basis.ofVectorSpaceIndex RatZ M3):=by
-  by_contra hinf
-  haveI:Infinite (Module.Basis.ofVectorSpaceIndex RatZ M3):=not_finite_iff_infinite.mp hinf
-  let emb:Fin p7000→Module.Basis.ofVectorSpaceIndex RatZ M3:=
-   fun i=>Infinite.natEmbedding _ i.1
-  have hemb_inj:Function.Injective emb:=fun i j hij=>
-   Fin.ext ((Infinite.natEmbedding _).injective hij)
-  have hli:LinearIndependent RatZ (b ∘ emb):=b.linearIndependent.comp emb hemb_inj
-  have hle:=hli_bound (b ∘ emb) hli
-  linarith
- haveI:Fintype (Module.Basis.ofVectorSpaceIndex RatZ M3):=Fintype.ofFinite _
- have hfin:Module.Finite RatZ M3:=Module.Finite.of_basis b
- have hfinrank_le:(Module.finrank RatZ M3:ℚ)≤curveDeg4 C UClass4:=by
-  let eFin:Fin (Fintype.card (Module.Basis.ofVectorSpaceIndex RatZ M3)) ≃
-    Module.Basis.ofVectorSpaceIndex RatZ M3:=(Fintype.equivFin _).symm
-  have hli:LinearIndependent RatZ (b ∘ eFin):=b.linearIndependent.comp eFin eFin.injective
-  have hcard:Module.finrank RatZ M3=Fintype.card (Module.Basis.ofVectorSpaceIndex RatZ M3):=
-   Module.finrank_eq_card_basis b
-  rw[hcard];exact hli_bound (b ∘ eFin) hli
- have hdeg_lt:Module.finrank RatZ M3<p7000:=by
-  have:(Module.finrank RatZ M3:ℚ)<(p7000:ℚ):=hfinrank_le.trans_lt hdegU
-  exact_mod_cast this
- have hprime3:(C.map toPoly3Z).IsPrime:=isPrime_map_toPoly3Z hC_prime hdomZ
- have hdeg_pos:1≤Module.finrank RatZ M3:=by
-  haveI:Nontrivial M3:=Ideal.Quotient.nontrivial_iff.mpr hprime3.ne_top
-  exact Module.finrank_pos
- have hisol:(Ideal.span {toPoly3Z P0,toPoly3Z P1,toPoly3Z P2}).IsMinimalPrime (C.map toPoly3Z):=by
-  refine⟨⟨hprime3, ?_⟩,fun Q' hQ' hle=> ?_⟩
-  · rw[Ideal.span_le]
-    rintro x (rfl | rfl | rfl)
-    · exact Ideal.mem_map_of_mem _ (hmin.le (Ideal.subset_span (by simp)))
-    · exact Ideal.mem_map_of_mem _ (hmin.le (Ideal.subset_span (by simp)))
-    · exact Ideal.mem_map_of_mem _ (hmin.le (Ideal.subset_span (by simp)))
-  · let Q:Ideal Poly4:=Q'.comap toPoly3Z
-    have hQ_prime:Q.IsPrime:=Ideal.IsPrime.comap toPoly3Z (hK:=hQ'.1)
-    have hQ_ge:Ideal.span {P0,P1,P2}≤Q:=by
-     rw[Ideal.span_le]
-     rintro x (rfl | rfl | rfl)
-     · exact hQ'.2 (Ideal.subset_span (by simp))
-     · exact hQ'.2 (Ideal.subset_span (by simp))
-     · exact hQ'.2 (Ideal.subset_span (by simp))
-    have hQ_le:Q≤C:=fun f hf=>
-     (mem_map_toPoly3Z_iff hC_prime hdomZ f).mp (hle hf)
-    have hQ_eq:C≤Q:=hmin.2 ⟨hQ_prime,hQ_ge⟩ hQ_le
-    exact Ideal.map_le_iff_le_comap.mpr hQ_eq
- refine⟨hC_prime,hChL,hL_pos,heps,hdomZ,hdomY,hfin,hdeg_pos,hdeg_lt,
-  ![s0.1,s1.1,s2.1], ![toPoly3Z P0,toPoly3Z P1,toPoly3Z P2], ?_,hsum1,hsum2,hsum3,hsum4, ?_, ?_⟩
- · intro i;fin_cases i
-   · exact hs0
-   · exact hs1
-   · exact hs2
- · intro i;fin_cases i
-   · exact toPoly3Z_support_subset hP0
-   · exact toPoly3Z_support_subset hP1
-   · exact toPoly3Z_support_subset hP2
- · simpa using hisol
-end
-end Koala7000.RevisedFloor
-end
-section
--- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-set_option Elab.async false
-set_option linter.all false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 namespace Koala7014.RevisedPair
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open Polynomial MvPolynomial Finset
 open K1 (I K)
@@ -330,9 +22,9 @@ open K1_13_6_2_4_1 (Grade)
 open Low48BentCycle (Family diagonalExponents mixedDegree gradedIdeal diagonalIdeal gradedIdeal_homogeneous diagonal_hilbert)
 open Koala7000.IsolatedJet22J (p7000 BaseField Poly4)
 open Koala7014.RevisedJet22J (n7014 lamMode1 Kcost1 IsolatedCurve22J_7014)
-open Koala7014.Bezout4Cap (Cap4 Class4 Chamber4 addCap4 scaleCap4 addClass4 scaleClass4 zeroCap4 unitCap4 zeroClass4 unitClass4 UClass4 nae9 na0A ray2 leCap4 leClass4 J4 M4 M4Z cap4Z I4 chamber4_zero chamber4_unit chamber4_U naI8 na1X chamber4_add chamber4_scale M4_diag na3V na3W M4_add_left M4_scale_left naT5 na3T na3U I4_add_left I4_scale_left nae3 family4 family4_castSucc family4_last zero_mem_family4 CoversCoords4 coversCoords4_of_unit mixedDeg4 HasCap4 hasCap4_mono hasCap4_pow sumClass4 nb2b na0V mixedDeg4_nonneg naK4 na1Z naX1 na0W curveDeg4 naX7 curveDeg4_add curveDeg4_zero curveDeg4_scale na10)
+open Koala7014.Bezout4Cap (Cap4 Class4 Chamber4 addCap4 scaleCap4 addClass4 scaleClass4 zeroCap4 unitCap4 zeroClass4 unitClass4 UClass4 nag9 na6z ray2 leCap4 leClass4 J4 M4 M4Z cap4Z I4 chamber4_zero chamber4_unit chamber4_U naW6 na8b chamber4_add chamber4_scale M4_diag nbf6 nbf7 M4_add_left M4_scale_left na1M nbf3 nbf4 I4_add_left I4_scale_left nag2 family4 family4_castSucc family4_last zero_mem_family4 CoversCoords4 coversCoords4_of_unit mixedDeg4 HasCap4 hasCap4_mono hasCap4_pow sumClass4 nb9h na65 mixedDeg4_nonneg naZ1 na8d na2v na66 curveDeg4 na2I curveDeg4_add curveDeg4_zero curveDeg4_scale na8e)
 open Koala7000.Bezout3Cap (ext5 LengthAt4 DimLE4 dimLE4_bot dimLE4_of_le dimLE4_after_section one_le_lengthAt4 pointKer4 pointKer4_injective)
-open Koala7000.StaticDiff (n7000 b7000 mixedDeg4_comp_equiv dimLE4_iff_hilbert_le natDegree_ext5_principalCut na0X one_le_curveDeg4_U_of_domZ zCoeff)
+open Koala7000.StaticDiff (n7000 b7000 mixedDeg4_comp_equiv dimLE4_iff_hilbert_le natDegree_ext5_principalCut na68 one_le_curveDeg4_U_of_domZ zCoeff)
 open Koala7000.RevisedFloor (Poly3 Poly5 emb34 hasseZ4 hasseZ5 isolatedCurve22J_of_minimalPrime)
 open scoped Polynomial BigOperators Pointwise
 set_option maxHeartbeats 4000000
@@ -378,13 +70,13 @@ private lemma finrank_restrictSupport_mono_mod_X4'(I:Ideal Poly4){S T:Set Expone
       have hm4:m 4≠0:=(Finset.mem_filter.mp hm).2
       rw[MvPolynomial.monomial_eq,map_mul,Finsupp.prod,map_prod]
       have h4mem:(4:Fin 5)∈m.support:=Finsupp.mem_support_iff.mpr hm4
-      rw[←Finset.mul_prod_erase _ _ h4mem,map_pow,Koala7000.Bezout3Cap.na2n,
+      rw[←Finset.mul_prod_erase _ _ h4mem,map_pow,Koala7000.Bezout3Cap.na8O,
        zero_pow hm4,zero_mul,mul_zero]
     rw[hzero,add_zero]
    rw[hpq,sub_self];exact Submodule.zero_mem _
 private lemma m4_zero_of_mem_support4Cap5_add_last'{c:Class4}{k:ℕ}{m:Exponent}
-  (hm:m∈nae3 c+k•Koala7000.Bezout3Cap.lastSlotSet)(hm4:m 4=0):
-  m∈nae3 c:=by
+  (hm:m∈nag2 c+k•Koala7000.Bezout3Cap.lastSlotSet)(hm4:m 4=0):
+  m∈nag2 c:=by
  rcases hm with ⟨a,ha,b,hb,rfl⟩
  have hlast:∀(n:ℕ) {b:Exponent},b∈n•Koala7000.Bezout3Cap.lastSlotSet→ ∀i:Fin 4,b i.castSucc=0:=by
   intro n
@@ -413,13 +105,13 @@ private lemma quad_coeff2_le_of_eventually_le{a0 b0 c0 a1 b1 c1:ℚ}{N0:ℕ}
  have h1:=hle N hN0
  have hmul: |b1-b0| + |c1-c0| + 1<(a0-a1)*(N:ℚ):=by
   have:=(div_lt_iff₀ hdiff).mp (hK.trans_le hNK)
-  linarith
+  linarith only [this]
  have hNsq:(a0-a1)*(N:ℚ)^2≥(a0-a1)*(N:ℚ)*(N:ℚ):=by linarith [sq (N:ℚ)]
  have hb:(b1-b0)*(N:ℚ)≤ |b1-b0| * (N:ℚ):=
-  mul_le_mul_of_nonneg_right (le_abs_self _) (by linarith)
+  mul_le_mul_of_nonneg_right (le_abs_self _) (by linarith only [hN1])
  have hc:c1-c0≤ |c1-c0| * (N:ℚ):=
   (le_abs_self _).trans (le_mul_of_one_le_right (abs_nonneg _) hN1)
- nlinarith
+ nlinarith only [hN1,h1,hb,hc,hmul]
 private def grade5'(a0 a1 a2 a3 a4:ℕ):Grade:=
  Finsupp.equivFunOnFinite.symm ![a0,a1,a2,a3,a4]
 @[simp] private lemma grade5'_0 (a0 a1 a2 a3 a4:ℕ):grade5' a0 a1 a2 a3 a4 0=a0:=rfl
@@ -443,12 +135,12 @@ private lemma finset_sum_mem_sum'{ι:Type*} [DecidableEq ι](s:Finset ι)
 private lemma diagonalExponents_family4'(cs:Fin 4→ Class4)(hc:∀i,Chamber4 (cs i).1)
   (t:Grade):
   diagonalExponents (family4 cs) t =
-   nae3 (scaleClass4 2 (sumClass4 cs (fun i=>t i.castSucc))) +
+   nag2 (scaleClass4 2 (sumClass4 cs (fun i=>t i.castSucc))) +
     (t (Fin.last 4))•Koala7000.Bezout3Cap.lastSlotSet:=by
  classical
  have hsum4:∀(s:Finset (Fin 4)),
-   (∑i∈s,(t i.castSucc)•nae3 (scaleClass4 2 (cs i))) =
-    nae3 (scaleClass4 2
+   (∑i∈s,(t i.castSucc)•nag2 (scaleClass4 2 (cs i))) =
+    nag2 (scaleClass4 2
      ((∑i∈s,t i.castSucc*(cs i).1.1,
       ∑i∈s,t i.castSucc*(cs i).1.2.1,
       ∑i∈s,t i.castSucc*(cs i).1.2.2.1,
@@ -458,9 +150,9 @@ private lemma diagonalExponents_family4'(cs:Fin 4→ Class4)(hc:∀i,Chamber4 (c
   induction s using Finset.induction_on with
   | empty=>
    simp only[Finset.sum_empty]
-   simpa[scaleClass4,scaleCap4,zeroClass4,zeroCap4] using Koala7014.Bezout4Cap.nb1r.symm
+   simpa[scaleClass4,scaleCap4,zeroClass4,zeroCap4] using Koala7014.Bezout4Cap.nb5P.symm
   | insert i s hi ih=>
-   rw[Finset.sum_insert hi,ih,Koala7014.Bezout4Cap.naT2 (chamber4_scale (hc i) 2)]
+   rw[Finset.sum_insert hi,ih,Koala7014.Bezout4Cap.na1I (chamber4_scale (hc i) 2)]
    have hch1:Chamber4 (scaleClass4 (t i.castSucc) (scaleClass4 2 (cs i))).1:=
     chamber4_scale (chamber4_scale (hc i) 2) _
    have hch2:Chamber4 (scaleClass4 2
@@ -481,7 +173,7 @@ private lemma diagonalExponents_family4'(cs:Fin 4→ Class4)(hc:∀i,Chamber4 (c
       refine Finset.sum_le_sum fun j _=> ?_
       rw[←Nat.mul_add]
       exact Nat.mul_le_mul_left _ (hc j).2.2.2
-   rw[Koala7014.Bezout4Cap.na1F hch1 hch2]
+   rw[Koala7014.Bezout4Cap.na7U hch1 hch2]
    congr 1
    simp only[addClass4,addCap4,scaleClass4,scaleCap4,Finset.sum_insert hi]
    refine Prod.ext (Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))) ?_<;>ring
@@ -546,7 +238,7 @@ private lemma diagonalExponents_family4'(cs:Fin 4→ Class4)(hc:∀i,Chamber4 (c
     exact⟨u,fun i j=>hu i (Finset.mem_univ i) j,rfl⟩
  rw[hdiag,Fin.sum_univ_castSucc]
  have hcast:(∑i:Fin 4,(t i.castSucc)•family4 cs i.castSucc) =
-   ∑i:Fin 4,(t i.castSucc)•nae3 (scaleClass4 2 (cs i)):=by
+   ∑i:Fin 4,(t i.castSucc)•nag2 (scaleClass4 2 (cs i)):=by
   refine Finset.sum_congr rfl fun i _=> ?_
   rw[family4_castSucc]
  rw[hcast,hsum4 Finset.univ,family4_last]
@@ -589,7 +281,7 @@ private lemma eval_quad_ray(P:MvPolynomial (Fin 5) ℚ)(hdeg:P.totalDegree≤2)
    have h2:α 2=0:=by omega
    have h3:α 3=0:=by omega
    have h4:α 4=0:=by omega
-   have hcases:(α 0=2∧α 1=0)∨(α 0=1∧α 1=1)∨(α 0=0∧α 1=2):=by omega
+   have hcases:(α 0=2∧α 1=0)∨(α 0=1∧α 1=1)∨(α 0=0∧α 1=2):=by clear * - h01; omega
    rcases hcases with ⟨ha0,ha1⟩ | ⟨ha0,ha1⟩ | ⟨ha0,ha1⟩
    · have hEq:α=e20:=by ext j;fin_cases j<;>simp[e20,ha0,ha1,h2,h3,h4]
      rw[hEq];exact Finset.mem_insert_self _ _
@@ -706,7 +398,7 @@ theorem mixedDeg4_surf_indep{S:Ideal Poly4}(hdim:DimLE4 S 2)
   have hchR:Chamber4 R.1:=chamber4_add hp1 hp2
   have h1:=hchR.1;have h2:=hchR.2.1;have h3:=hchR.2.2.1;have h4:=hchR.2.2.2
   simp only[leClass4,leCap4,scaleClass4,scaleCap4,unitClass4,unitCap4,M]
-  omega
+  clear * - h1 h2 h4; omega
  let B0:ℕ:=max (max N0 N1) 1
  have hray_eq:∀k:ℕ,1≤k →
    P0.coeff (Finsupp.single 0 2)+P0.coeff (Finsupp.single 0 1+Finsupp.single 1 1)*(k:ℚ) +
@@ -726,15 +418,15 @@ theorem mixedDeg4_surf_indep{S:Ideal Poly4}(hdim:DimLE4 S 2)
     have ht0:∀i,N0≤t0 i:=fun i=>by
      fin_cases i
      · change N0≤N;omega
-     · change N0≤k*N;nlinarith
+     · change N0≤k*N;nlinarith only [hB0_N0,hN,hk]
      · change N0≤B0;omega
      · change N0≤B0;omega
      · change N0≤B0;omega
     have ht1:∀i,N1≤t1 i:=fun i=>by
      fin_cases i
      · change N1≤N;omega
-     · change N1≤k*N;nlinarith
-     · change N1≤2*B0;omega
+     · change N1≤k*N;nlinarith only [hB0_N1,hN,hk]
+     · change N1≤2*B0;clear * - hB0_N1; omega
      · change N1≤2*B0;omega
      · change N1≤2*B0;omega
     rw[hev0 t0 ht0,hev1 t1 ht1]
@@ -750,8 +442,8 @@ theorem mixedDeg4_surf_indep{S:Ideal Poly4}(hdim:DimLE4 S 2)
       simp only[leClass4,leCap4,scaleClass4,scaleCap4,sumClass4,Fin.sum_univ_four,
        cs0,cs1,t0,t1,unitClass4,unitCap4,Matrix.cons_val_zero,Matrix.cons_val_one,
        Matrix.cons_val,grade5'_cs0,grade5'_cs1,grade5'_cs2,grade5'_cs3]
-      refine⟨⟨by nlinarith,by nlinarith,by nlinarith,by nlinarith⟩,by nlinarith⟩
-     simpa using Set.add_mem_add (Koala7014.Bezout4Cap.naY3 hle_sum hm0)
+      refine⟨⟨by nlinarith only [h1],by nlinarith only [h2],by nlinarith only [h3],by nlinarith only [h4]⟩,by nlinarith only [h5]⟩
+     simpa using Set.add_mem_add (Koala7014.Bezout4Cap.na5H hle_sum hm0)
       (Koala7000.Bezout3Cap.zero_mem_nsmul_lastSlotSet _)
   · obtain⟨b1,d1,hq1⟩:=eval_quad_ray P1 hdeg1 k B0
     obtain⟨b0,d0,hq0⟩:=eval_quad_ray P0 hdeg0 k (M*B0)
@@ -766,17 +458,17 @@ theorem mixedDeg4_surf_indep{S:Ideal Poly4}(hdim:DimLE4 S 2)
     have ht1:∀i,N1≤t1 i:=fun i=>by
      fin_cases i
      · change N1≤N;omega
-     · change N1≤k*N;nlinarith
+     · change N1≤k*N;nlinarith only [hB0_N1,hN,hk]
      · change N1≤B0;omega
      · change N1≤B0;omega
      · change N1≤B0;omega
     have ht0:∀i,N0≤t0 i:=fun i=>by
      fin_cases i
      · change N0≤N;omega
-     · change N0≤k*N;nlinarith
-     · change N0≤M*B0;nlinarith
-     · change N0≤M*B0;nlinarith
-     · change N0≤M*B0;nlinarith
+     · change N0≤k*N;nlinarith only [hB0_N0,hN,hk]
+     · change N0≤M*B0;nlinarith only [hB0_N0,hM1]
+     · change N0≤M*B0;nlinarith only [hB0_N0,hM1]
+     · change N0≤M*B0;nlinarith only [hB0_N0,hM1]
     rw[hev1 t1 ht1,hev0 t0 ht0]
     exact_mod_cast finrank_restrictSupport_mono_mod_X4' S fun m hm hm4=>by
      rw[diagonalExponents_family4' cs1 hch1 t1] at hm
@@ -790,15 +482,15 @@ theorem mixedDeg4_surf_indep{S:Ideal Poly4}(hdim:DimLE4 S 2)
       simp only[leClass4,leCap4,scaleClass4,scaleCap4,sumClass4,Fin.sum_univ_four,
        cs0,cs1,t0,t1,unitClass4,unitCap4,Matrix.cons_val_zero,Matrix.cons_val_one,
        Matrix.cons_val,grade5'_cs0,grade5'_cs1,grade5'_cs2,grade5'_cs3]
-      refine⟨⟨by nlinarith,by nlinarith,by nlinarith,by nlinarith⟩,by nlinarith⟩
-     simpa using Set.add_mem_add (Koala7014.Bezout4Cap.naY3 hle_sum hm0)
+      refine⟨⟨by nlinarith only [h1],by nlinarith only [h2],by nlinarith only [h3],by nlinarith only [h4]⟩,by nlinarith only [h5]⟩
+     simpa using Set.add_mem_add (Koala7014.Bezout4Cap.na5H hle_sum hm0)
       (Koala7000.Bezout3Cap.zero_mem_nsmul_lastSlotSet _)
  have h1:=hray_eq 1 (by decide)
  have h2:=hray_eq 2 (by decide)
  have h3:=hray_eq 3 (by decide)
  rw[hmd0,hmd1]
  push_cast at h1 h2 h3
- linarith
+ linarith only [h2,h3,h1]
 private lemma lengthAt4_pow_ge{P1 P2:Poly4}(hP1_irr:Irreducible P1)(hndvd:¬ (P1∣P2))
   {S:Ideal Poly4}(hmin:(Ideal.span {P1,P2}).IsMinimalPrime S)
   (w:ℕ)(h1:(w:ℕ∞)≤LengthAt4 (Ideal.span {P1,P2}) S hmin.isPrime):
@@ -882,7 +574,7 @@ lemma sum_surfs_weighted{x y E0 E1:Class4}
   have hcov_xyN:leClass4 unitClass4 (addClass4 x yN):=by
    have h1:=hcov_yN.1.1;have h2:=hcov_yN.1.2.1;have h3:=hcov_yN.1.2.2.1
    have h4:=hcov_yN.1.2.2.2;have h5:=hcov_yN.2
-   simp only[leClass4,leCap4,addClass4,addCap4,unitClass4,unitCap4] at h1 h2 h3 h4 h5 ⊢;omega
+   simp only[leClass4,leCap4,addClass4,addCap4,unitClass4,unitCap4] at h1 h2 h3 h4 h5 ⊢;clear * - h1 h2 h3 h4 h5; omega
   let cs:Fin 4→ Class4:= ![x,yN,E0,E1]
   have hcov_cs:CoversCoords4 cs:=coversCoords4_of_unit (i:=1) hcov_yN
   have hch_cs:∀i,Chamber4 (cs i).1:=fun i=>by
@@ -912,7 +604,7 @@ lemma sum_surfs_weighted{x y E0 E1:Class4}
    congr 1
    exact mixedDeg4_surf_indep (dimLE4_of_le (hSurfsN S hS).le hdim_12N) hE0 hE1 hx hyN_ch hcov_xyN
   rw[hsum_eq]
-  have hstep1:=na1Z hcov_cs (Ideal.span {P1,P2^N}) {2,3} (by simpa using hdim_12N)
+  have hstep1:=na8d hcov_cs (Ideal.span {P1,P2^N}) {2,3} (by simpa using hdim_12N)
    Surfs id (fun S=>N*W S) (Set.injOn_id _)
    (fun S hS=>⟨hSurfsN S hS,lengthAt4_pow_ge hP1_irr hndvd (hSurfs S hS) (W S) (hw S hS) N⟩)
   have hP2N_cap:HasCap4 (P2^N) yN:=by
@@ -924,17 +616,17 @@ lemma sum_surfs_weighted{x y E0 E1:Class4}
    have hr:IsLeftRegular (Ideal.Quotient.mk (Ideal.span {P1}) (P2^N)):=
     IsLeftCancelMulZero.mul_left_cancel_of_ne_zero (mt Ideal.Quotient.eq_zero_iff_mem.mp hP2N_not)
    simpa[show insert (1:Fin 4) ({2,3}:Finset (Fin 4))={1,2,3} by decide] using
-    naK4 cs (Ideal.span {P1}) {2,3} 1 (by decide) (by simpa using hdim_P1) (P2^N) (by simpa[cs] using hP2N_cap) hr
+    naZ1 cs (Ideal.span {P1}) {2,3} 1 (by decide) (by simpa using hdim_P1) (P2^N) (by simpa[cs] using hP2N_cap) hr
   have hstep3:mixedDeg4 cs (Ideal.span {P1}) {1,2,3}≤ mixedDeg4 cs ⊥ {0,1,2,3}:=by
    have hr:IsLeftRegular (Ideal.Quotient.mk (⊥ : Ideal Poly4) P1):=
     IsLeftCancelMulZero.mul_left_cancel_of_ne_zero (mt Ideal.Quotient.eq_zero_iff_mem.mp (by simpa using hP1_irr.ne_zero))
    simpa[show insert (0:Fin 4) ({1,2,3}:Finset (Fin 4))={0,1,2,3} by decide] using
-    naK4 cs ⊥ {1,2,3} 0 (by decide) (by simpa using dimLE4_bot) P1 (by simpa[cs] using hP1_cap) hr
+    naZ1 cs ⊥ {1,2,3} 0 (by decide) (by simpa using dimLE4_bot) P1 (by simpa[cs] using hP1_cap) hr
   have hbot:mixedDeg4 cs ⊥ {0,1,2,3}=(I4 x yN E0 E1:ℚ):=by
-   simpa[cs,show({0,1,2,3}:Finset (Fin 4))=Finset.univ by decide] using na0V cs hch_cs
+   simpa[cs,show({0,1,2,3}:Finset (Fin 4))=Finset.univ by decide] using na65 cs hch_cs
   have hI4_lin:(I4 x yN E0 E1:ℚ)=(N:ℚ)*(I4 x y E0 E1:ℚ)+(I4 x unitClass4 E0 E1:ℚ):=by
    have hZ:I4 x yN E0 E1=(N:ℤ)*I4 x y E0 E1+I4 x unitClass4 E0 E1:=by
-    rw[naT5 x yN,I4_add_left,I4_scale_left,naT5 y x,naT5 unitClass4 x]
+    rw[na1M x yN,I4_add_left,I4_scale_left,na1M y x,na1M unitClass4 x]
    exact_mod_cast hZ
   dsimp only[id] at hstep1
   linarith [hstep1,hstep2,hstep3,hbot,hI4_lin]
@@ -948,10 +640,10 @@ lemma sum_surfs_weighted{x y E0 E1:Class4}
  have hN_gt:(I4 x unitClass4 E0 E1:ℚ)/diff<(N:ℚ):=
   hN0.trans_le (by exact_mod_cast le_max_left N0 1)
  have hmul:(I4 x unitClass4 E0 E1:ℚ)<(N:ℚ)*diff:=by
-  have:=(div_lt_iff₀ hdiff_pos).mp hN_gt;linarith
+  have:=(div_lt_iff₀ hdiff_pos).mp hN_gt;linarith only [this]
  have hbd:=hstepN N (le_max_right N0 1)
  dsimp only[S_val,diff] at hmul
- linarith
+ linarith only [hmul,hbd]
 lemma sum_surfs_mixedDeg4_le_I4{x y E0 E1:Class4}
   (hx:Chamber4 x.1)(hy:Chamber4 y.1)(hE0:Chamber4 E0.1)(hE1:Chamber4 E1.1)
   {P1 P2:Poly4}(hP1_irr:Irreducible P1)(hndvd:¬ (P1∣P2))
@@ -998,12 +690,9 @@ end
 end Koala7014.RevisedPair
 end
 section
+section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- QuartzEnvelope -/
 section
 set_option maxHeartbeats 1250000
@@ -1016,7 +705,7 @@ open scoped BigOperators Classical Polynomial
 open K1_14 (L liftPoly)
 open Koala6971.Order2 (hasse2)
 open Koala7000.IsolatedJet22J (p7000 BaseField Poly4 RatZ Poly3Z toPoly3Z)
-open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap nae7 deg4Cap Support4Cap_finite
+open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap nag8 deg4Cap Support4Cap_finite
  zero_mem_Support4Cap)
 open Koala7014.ShiftedBasis (PopovBasis rowWt shiftedIndex mem_shiftedIndex shiftedGen
  shiftedGen_aeval_jet shiftedGen_span_eq_support4Cap_span one_mem_shiftedGen_span
@@ -1149,7 +838,7 @@ lemma moving_pole
       have hpos:0<(W.finite).toFinset.sup (fun m=>
         (max 0 (-Place.ord (RatFunc L) (FiberX L (CurveK4 C hC)) v
          (evalFX hC (MvPolynomial.monomial m 1)))).toNat):=by
-       dsimp only[dR] at hd0 hnn;rw[Window.pole,poleDivOfSet_apply] at hd0 hnn;omega
+       dsimp only[dR] at hd0 hnn;rw[Window.pole,poleDivOfSet_apply] at hd0 hnn;clear * - hC hd0 hnn; omega
       have hneM:(W.finite).toFinset.Nonempty:=
        ⟨0,(W.finite).mem_toFinset.mpr (W.zero)⟩
       obtain⟨m,hm_fin,hmax⟩:=Finset.exists_max_image
@@ -1167,10 +856,10 @@ lemma moving_pole
         (Finset.sup_le hmax)
       have hm_ne:evalFX hC (MvPolynomial.monomial m (1:BaseField))≠0:=fun h0=>by
        have hord0:Place.ord (RatFunc L) (FiberX L (CurveK4 C hC)) v 0=0:=by simp[Place.ord]
-       rw[h0,hord0] at hm_eq;simp at hm_eq;omega
+       rw[h0,hord0] at hm_eq;simp at hm_eq;clear * - hC hpos hm_eq; omega
       have hdR_eq:dR= -Place.ord (RatFunc L) (FiberX L (CurveK4 C hC)) v
         (evalFX hC (MvPolynomial.monomial m 1)):=by
-       dsimp only[dR];rw[Window.pole,poleDivOfSet_apply, ←hm_eq];omega
+       dsimp only[dR];rw[Window.pole,poleDivOfSet_apply, ←hm_eq];clear * - hC hpos hm_eq; omega
       have hm_bz:=(W.finite).mem_toFinset.mp hm_fin
       have hm_sh:m∈W.support:=hm_bz
       have hmem_img:MvPolynomial.monomial m (1:BaseField) ∈
@@ -1258,7 +947,7 @@ lemma moving_spans_FZ(hs:Spans C W.front)
     have hr':(K0Field.equivRatFunc L).symm r'=swapK0 L r0:=AlgEquiv.symm_apply_apply _ _
     change algebraMap (K0Field L) (CurveK4 C hC) r0*zK =
      algebraMap (K0Field L) (CurveK4 C hC) (swapK0 L ((K0Field.equivRatFunc L).symm r'))*zK
-    rw[hr',naW1]
+    rw[hr',na2n]
    rw[hsmul]
    exact Submodule.smul_mem _ r' hz) hy_mem
  rwa[eXZ.apply_symm_apply] at hmem
@@ -1315,17 +1004,17 @@ lemma moving_Z_bound(hs:Spans C W.front)
     have hmax:=le_max_right (0:ℤ)
      (-Place.ord (RatFunc L) (FiberZ L (CurveK4 C hC)) v (y/y₀))
     have hd:=hord_div y hy
-    omega
+    clear * - hC hne_div hmem hle hmax hd; omega
   · refine Finset.sup'_le _ _ fun u hu=> ?_
     obtain⟨y,hy,rfl⟩:=Finset.mem_image.mp hu
     rw[hord_div y hy]
     refine max_le ?_ ?_
     · have hle:=Finset.le_sup' (f:=fun x=>
        -Place.ord (RatFunc L) (FiberZ L (CurveK4 C hC)) v x) hy₀_mem
-      omega
+      clear * - hC hneZ hy₀_mem hle; omega
     · have hle:=Finset.le_sup' (f:=fun x=>
        -Place.ord (RatFunc L) (FiberZ L (CurveK4 C hC)) v x) hy
-      omega
+      clear * - hC hneZ hy hle; omega
  have hdeg_eq:Divisor.deg (RatFunc L) (FiberZ L (CurveK4 C hC)) Δ_Z =
    Divisor.deg (RatFunc L) (FiberZ L (CurveK4 C hC)) Δ_Z':=by
   have h:=congr_arg (Divisor.deg (RatFunc L) (FiberZ L (CurveK4 C hC))) hΔ_shift
@@ -1351,7 +1040,7 @@ lemma moving_Z_bound(hs:Spans C W.front)
     dsimp only[Δ_Z'];rw[poleDivMobileCurve_apply]
     have hle:=Finset.le_sup' (f:=fun z=>
      max 0 (-Place.ord (RatFunc L) (FiberZ L (CurveK4 C hC)) v z)) hu_fin
-    omega
+    clear * - hC hne_div hneZ hu_fin hle; omega
  have hS_div_spans:Submodule.span (RatFunc (RatFunc L))
    (S_div:Set (FiberZ L (CurveK4 C hC)))= ⊤ := by
   rw[eq_top_iff]
@@ -1396,7 +1085,7 @@ open scoped BigOperators Classical Polynomial
 open K1_14 (L liftPoly)
 open Koala6971.Order2 (hasse2)
 open Koala7000.IsolatedJet22J (p7000 BaseField Poly4 RatZ Poly3Z toPoly3Z)
-open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap nae7 deg4Cap Support4Cap_finite
+open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap nag8 deg4Cap Support4Cap_finite
  zero_mem_Support4Cap)
 open Koala7014.ShiftedBasis (PopovBasis rowWt shiftedIndex mem_shiftedIndex shiftedGen
  shiftedGen_aeval_jet shiftedGen_span_eq_support4Cap_span one_mem_shiftedGen_span
@@ -1429,18 +1118,18 @@ theorem Window.weight_pos(hC:Witness C D):
   rw[hX0] at hsup
   have hsupZ:(((max 0 (-Place.ord (RatFunc L) (FiberX L (CurveK4 C hC)) v Yk)).toNat:ℕ):ℤ) ≤
     _:=Int.ofNat_le.mpr hsup
-  omega
+  clear * - hC hsupZ; omega
  have hY_pole_pos:1≤Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC))
    (poleDivElem (RatFunc L) (FiberX L (CurveK4 C hC)) Yk):=by
   by_contra hlt;push Not at hlt
   have hnn:0≤poleDivElem (RatFunc L) (FiberX L (CurveK4 C hC)) Yk:=fun v=>by
-   rw[Finsupp.zero_apply,poleDivElem_apply hYk_ne v];omega
+   rw[Finsupp.zero_apply,poleDivElem_apply hYk_ne v];clear * - hC; omega
   have h0:poleDivElem (RatFunc L) (FiberX L (CurveK4 C hC)) Yk=0:=by
    ext v
    by_contra hne
    have hne':poleDivElem (RatFunc L) (FiberX L (CurveK4 C hC)) Yk v≠0:=by simpa using hne
    have hpos:1≤poleDivElem (RatFunc L) (FiberX L (CurveK4 C hC)) Yk v:=by
-    have:=hnn v;rw[Finsupp.zero_apply] at this;omega
+    have:=hnn v;rw[Finsupp.zero_apply] at this;clear * - hC hne' this; omega
    have hdeg_pos:1≤Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC))
      (poleDivElem (RatFunc L) (FiberX L (CurveK4 C hC)) Yk):=by
     unfold Divisor.deg
@@ -1455,14 +1144,14 @@ theorem Window.weight_pos(hC:Witness C D):
      (f:=fun w=>poleDivElem (RatFunc L) (FiberX L (CurveK4 C hC)) Yk w *
       (Place.deg (RatFunc L) (FiberX L (CurveK4 C hC)) w:ℤ))
      (fun w _=>mul_nonneg (hnn w) (Nat.cast_nonneg _)) hv_mem
-    linarith
-   omega
+    linarith only [hC,hterm,hsum_ge]
+   clear * - hC hlt hdeg_pos; omega
   have hYk_rr0:Yk∈rrSpace (RatFunc L) (FiberX L (CurveK4 C hC)) 0:=fun v=>by
    have hv0:poleDivElem (RatFunc L) (FiberX L (CurveK4 C hC)) Yk v=0:=by rw[h0];rfl
    rw[poleDivElem_apply hYk_ne v] at hv0
    rw[Finsupp.zero_apply,
     Place.val_le_exp_iff (RatFunc L) (FiberX L (CurveK4 C hC)) v hYk_ne 0]
-   omega
+   clear * - hC hv0; omega
   have hYk_alg:IsAlgebraic (RatFunc L) Yk:=by
    let A0:Subalgebra (RatFunc L) (FiberX L (CurveK4 C hC)):=
     { carrier:=
@@ -1506,7 +1195,7 @@ theorem Window.weight_pos(hC:Witness C D):
 theorem still
   (M:Model){Γ:Finset K}
   (F:Family M Γ)
-  (hoh_lo:0≤M.overhead)(hoh_hi:M.overhead≤5547)
+  (hoh_lo:0≤M.overhead)(hoh_hi:M.overhead≤5566)
   (hC:Witness C D)
   (hG0:Divisor.deg (RatFunc L) (FiberZ L (CurveK4 C hC))
    (diffDiv (RatFunc L) (FiberZ L (CurveK4 C hC)))=0)
@@ -1540,13 +1229,13 @@ theorem still
   rw[hX0] at hsup
   have hsupZ:(((max 0 (-Place.ord (RatFunc L) (FiberX L (CurveK4 C hC)) v Yk)).toNat:ℕ):ℤ) ≤
     _:=Int.ofNat_le.mpr hsup
-  omega
+  clear * - hC hsupZ; omega
  have ha_pos_z:1≤Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC):=
   W.weight_pos hC
  let a:ℕ:=(Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC)).toNat
  have ha_cast:(a:ℤ)=Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC):=
-  Int.toNat_of_nonneg (by omega)
- have ha_pos:1≤a:=by omega
+  Int.toNat_of_nonneg (by clear * - hC ha_pos_z; omega)
+ have ha_pos:1≤a:=by clear * - hC ha_pos_z ha_cast; omega
  have hdegY_le_a:Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC))
    (poleDivElem (RatFunc L) (FiberX L (CurveK4 C hC)) Yk)≤(a:ℤ):=by
   rw[ha_cast];exact Divisor.deg_mono _ _ hpoleY_le
@@ -1559,19 +1248,19 @@ theorem still
  have hs_inj:Set.InjOn s_of Γ_C:=fun γ₁ hγ₁ γ₂ hγ₂ h=>
   F.distinct (hΓ_sub hγ₁) (hΓ_sub hγ₂)
    (Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective h)
- have hs_deg:∀γ∈Γ_C,(s_of γ).natDegree≤136618:=fun γ hγ=>by
+ have hs_deg:∀γ∈Γ_C,(s_of γ).natDegree≤136637:=fun γ hγ=>by
   dsimp only[s_of,liftPoly]
   rw[Polynomial.natDegree_map_eq_of_injective (algebraMap K L).injective]
   rcases (F.mark γ (hΓ_sub hγ)).scalar_degree with h0 | hle
-  · rw[h0,Polynomial.natDegree_zero];omega
+  · rw[h0,Polynomial.natDegree_zero];clear * - hC; omega
   · change ((F.scalar γ).natDegree:ℤ)≤(131072:ℤ)-1+M.overhead at hle
-    omega
+    clear * - hoh_lo hoh_hi hC hle; omega
  let nodeL:P1.I→ L:=fun i=>algebraMap K L (P1.node i)
  have hnode_inj:Function.Injective nodeL:=
   (algebraMap K L).injective.comp P1.node.injective
  let wordL:P1.I→ L:=fun i=>algebraMap K L (M.word i)
  have hagree:∀γ∈Γ_C,
-   178295≤(Finset.univ.filter fun i:P1.I=>(s_of γ).eval (nodeL i)=wordL i).card:=by
+   178286≤(Finset.univ.filter fun i:P1.I=>(s_of γ).eval (nodeL i)=wordL i).card:=by
   intro γ hγ
   let B:=(F.mark γ (hΓ_sub hγ)).bad
   have hsub:B.support ⊆
@@ -1595,11 +1284,11 @@ theorem still
   · left
     have:((Γ_C.filter fun γ=>(s_of γ).eval (nodeL i)=wordL i).card:ℤ)≤(a:ℤ):=
      le_trans h1 hdegY_le_a
-    omega
+    clear * - hC this; omega
   · right
     have:((Γ_C.filter fun γ=>(s_of γ).eval (nodeL i)≠wordL i).card:ℤ)≤(a:ℤ):=
      le_trans h2 hdegY_le_a
-    omega
+    clear * - hC this; omega
  have hlt:Γ_C.card<7*a:=
   double_count_lt_seven_mul_7014 Γ_C s_of hs_inj hs_deg nodeL hnode_inj wordL hagree a ha_pos
    hdich
@@ -1609,7 +1298,7 @@ theorem still
   exact_mod_cast hnat
  have ha_nn:(0:ℚ)≤(a:ℚ):=Nat.cast_nonneg a
  push_cast
- linarith
+ linarith only [hq]
 end
 end Quartz72.Census
 end
@@ -1622,7 +1311,7 @@ open scoped BigOperators Classical Polynomial
 open K1_14 (L liftPoly)
 open Koala6971.Order2 (hasse2)
 open Koala7000.IsolatedJet22J (p7000 BaseField Poly4 RatZ Poly3Z toPoly3Z)
-open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap nae7 deg4Cap Support4Cap_finite
+open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap nag8 deg4Cap Support4Cap_finite
  zero_mem_Support4Cap)
 open Koala7014.ShiftedBasis (PopovBasis rowWt shiftedIndex mem_shiftedIndex shiftedGen
  shiftedGen_aeval_jet shiftedGen_span_eq_support4Cap_span one_mem_shiftedGen_span
@@ -1783,11 +1472,11 @@ variable(W:Window){C:Ideal Poly4}{D:ℕ}
 lemma mobile_price(M:Model)(jet:K→Fin 4→BaseField)
   (h₃:∀γ,jet γ 3=algebraMap L[X] BaseField (Polynomial.C (algebraMap K L (M.label γ))))
   (L0:Cap4)(hC:Witness C D)(hs:Spans C W.front)
-  (heps:1000*lamMode1 178295 (131071+M.overhead.toNat) L0<129*p7000)
+  (heps:1000*lamMode1 178286 (131071+M.overhead.toNat) L0<129*p7000)
   (hG_pos:0<Divisor.deg (RatFunc L) (FiberZ L (CurveK4 C hC))
    (diffDiv (RatFunc L) (FiberZ L (CurveK4 C hC))))
   (Γ_C:Finset K)
-  (hprep:Prepared W jet Γ_C (lamMode1 178295 (131071+M.overhead.toNat) L0))
+  (hprep:Prepared W jet Γ_C (Koala7014.RevisedJet22J.naA7 178286 (131071+M.overhead.toNat) L0))
   (hΓ_vanish:∀γ∈Γ_C, ∀f∈C,MvPolynomial.aeval (jet γ) f=0)
   (v_of:K→IsDedekindDomain.HeightOneSpectrum (O_fin (RatFunc L) (FiberX L (CurveK4 C hC))))
   (hv_under:∀γ∈Γ_C,(v_of γ).asIdeal.under (RatFunc L)[X] =
@@ -1798,18 +1487,18 @@ lemma mobile_price(M:Model)(jet:K→Fin 4→BaseField)
    (evalFX hC p-algebraMap (RatFunc L) (FiberX L (CurveK4 C hC))
     (baseFieldEquivRatFunc (MvPolynomial.aeval (jet γ) p)))<1):
   let k_deg:ℕ:=131071+M.overhead.toNat
-  let ε:ℚ:=1-(1000*(lamMode1 178295 k_deg L0:ℚ))/(129*(p7000:ℚ))
+  let ε:ℚ:=1-(1000*(lamMode1 178286 k_deg L0:ℚ))/(129*(p7000:ℚ))
   (Γ_C.card:ℚ)≤ max (89/10:ℚ) (4*(1+ε)/ε^2) *
    (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC):ℚ):=by
  dsimp only
  let k_deg:ℕ:=131071+M.overhead.toNat
- let ε:ℚ:=1-(1000*(lamMode1 178295 k_deg L0:ℚ))/(129*(p7000:ℚ))
+ let ε:ℚ:=1-(1000*(lamMode1 178286 k_deg L0:ℚ))/(129*(p7000:ℚ))
  have ha_pos_z:1≤Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC):=
   W.weight_pos hC
  let a:ℕ:=(Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC)).toNat
  have ha_cast:(a:ℤ)=Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC):=
-  Int.toNat_of_nonneg (by omega)
- have ha_pos:1≤a:=by omega
+  Int.toNat_of_nonneg (by clear * - hC ha_pos_z; omega)
+ have ha_pos:1≤a:=by clear * - hC ha_pos_z ha_cast; omega
  obtain⟨Q,hdet,hfactor⟩:=hprep
  let S_fin:=moving hC Q
  have hne_S:S_fin.Nonempty:=moving_nonempty W hC hdet
@@ -1832,7 +1521,7 @@ lemma mobile_price(M:Model)(jet:K→Fin 4→BaseField)
  obtain⟨S,_,hnef,hAA,hBB,hAB_eq,_,_,hRA_eq,hRB_eq,hnoX,hnoZ⟩:=
   exists_minimal_tame_jung_resolution (C:=L) (K:=CurveK4 C hC) (CurveK4.tame_K0 C hC)
  have hAB_pos:0< inter S (SurfaceCanonical7000.poleDivX S) (SurfaceCanonical7000.poleDivZ S):=by
-  rw[hAB_eq,CurveK4.finrank_K0_eq C hC];have:=hC.deg_pos;omega
+  rw[hAB_eq,CurveK4.finrank_K0_eq C hC];have:=hC.deg_pos;clear * - hC hdet hne_S this; omega
  have hG_S_pos:0< inter S (differentDiv S) (SurfaceCanonical7000.poleDivZ S):=by
   rw[hRB_eq];exact hG_pos
  have hDA_le:inter S (mobileDiv S S_fin hne_S) (SurfaceCanonical7000.poleDivX S)≤(a:ℤ):=by
@@ -1895,13 +1584,13 @@ lemma mobile_price(M:Model)(jet:K→Fin 4→BaseField)
     change Place.val (RatFunc L) (FiberX L (CurveK4 C hC)) (Sum.inl (v_of γ)) _<1 at hlt
     rw[Place.val_eq_exp_neg_ord (RatFunc L) (FiberX L (CurveK4 C hC)) (Sum.inl (v_of γ)) hne,
      ←WithZero.exp_zero,WithZero.exp_lt_exp] at hlt
-    omega
+    clear * - hC hdet hne_S hlt; omega
   · rw[inter_poleDivX_single_horiz_eq_place_deg S hnoX (C_i γ) (C_pair γ).2,
      Equiv.apply_symm_apply,hdeg1];rfl
  have hpoly_lift:∀γ∈Γ_rat, ∃g:L[X],
    (∃m₀∈S_fin, ∃hm₀:m₀∈(C_i γ).1,IsLocalRing.residue (C_i γ).1 ⟨m₀,hm₀⟩≠0) ∧
    (∀m∈S_fin, ∃(q:L[X])(hmC:m∈(C_i γ).1)(hXC:Xk L (CurveK4 C hC)∈(C_i γ).1),
-    q.natDegree≤lamMode1 178295 k_deg L0 ∧
+    q.natDegree≤Koala7014.RevisedJet22J.naA7 178286 k_deg L0 ∧
     IsLocalRing.residue (C_i γ).1 ⟨m,hmC⟩ =
      Polynomial.aeval (IsLocalRing.residue (C_i γ).1 ⟨Xk L (CurveK4 C hC),hXC⟩)
       (g*q)):=by
@@ -1956,11 +1645,11 @@ lemma mobile_price(M:Model)(jet:K→Fin 4→BaseField)
      residue_eq_aeval_of_place_val_lt S hnoX (C_pair γ) _ (g*q) hx_le hx_lt
     exact⟨q,hmC,hXC,hq_deg,hres⟩
  have hp_pos:0<ringChar L:=by rw[ringChar_L];decide
- have heps_char:1000*lamMode1 178295 k_deg L0<129*ringChar L:=by
+ have heps_char:1000*lamMode1 178286 k_deg L0<129*ringChar L:=by
   rw[ringChar_L];exact heps
- have hcore:=core_mode1_surface_bound hnoX hnoZ (CurveK4.tame_K0 C hC) hnef hAA hBB hAB_pos
-  hG_S_pos hp_pos S_fin hne_S h0_S a b_0 hDA_le hDB_eq hG_S_le (lamMode1 178295 k_deg L0)
-  heps_char Γ_rat z_of C_i hz_inj hG_lift hpoly_lift Γ_miss.card hmiss_S
+ have hcore:=nb93 hnoX hnoZ (CurveK4.tame_K0 C hC) hnef hAA hBB hAB_pos
+  hG_S_pos hp_pos S_fin hne_S h0_S a b_0 hDA_le hDB_eq hG_S_le (lamMode1 178286 k_deg L0)
+  (Koala7014.RevisedJet22J.naA7 178286 k_deg L0) (Koala7014.RevisedJet22J.nc4R 178286 k_deg L0) heps_char Γ_rat z_of C_i hz_inj hG_lift hpoly_lift Γ_miss.card hmiss_S
  rw[hcard_split,ringChar_L] at hcore
  rw[←ha_cast]
  dsimp only[k_deg,ε] at hcore ⊢
@@ -1973,11 +1662,7 @@ end
 end
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- QuartzPrice -/
 section
 set_option maxHeartbeats 1250000
@@ -1990,7 +1675,7 @@ open scoped BigOperators Classical Polynomial
 open K1_14 (L liftPoly)
 open Koala6971.Order2 (hasse2)
 open Koala7000.IsolatedJet22J (p7000 BaseField Poly4 RatZ Poly3Z toPoly3Z)
-open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap nae7 deg4Cap Support4Cap_finite
+open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap nag8 deg4Cap Support4Cap_finite
  zero_mem_Support4Cap)
 open Koala7014.ShiftedBasis (PopovBasis rowWt shiftedIndex mem_shiftedIndex shiftedGen
  shiftedGen_aeval_jet shiftedGen_span_eq_support4Cap_span one_mem_shiftedGen_span
@@ -2007,23 +1692,23 @@ open Quartz72.Curve (Model Family exists_finPlace_of_jetPoint)
 open Koala7014.RevisedJet22J (scaled_max_le_Kcost1)
 variable(W:Window){C:Ideal Poly4}{D:ℕ}
 theorem window_price(M:Model){Γ:Finset K}
-  (F:Family M Γ)(hoh_lo:0≤M.overhead)(hoh_hi:M.overhead≤5547)
+  (F:Family M Γ)(hoh_lo:0≤M.overhead)(hoh_hi:M.overhead≤5566)
   (jet:K→Fin 4→BaseField)(h₀:∀γ,jet γ 0 =
    algebraMap L[X] BaseField (liftPoly (F.scalar γ)))
   (h₃:∀γ,jet γ 3=algebraMap L[X] BaseField (Polynomial.C (algebraMap K L (M.label γ))))
   (L0:Cap4)(hC:Witness C D)(hs:Spans C W.front)
-  (heps:1000*lamMode1 178295 (131071+M.overhead.toNat) L0<129*p7000)
+  (heps:1000*lamMode1 178286 (131071+M.overhead.toNat) L0<129*p7000)
   (Γ_C:Finset K)(hΓ_sub:Γ_C⊆Γ)
   (hΓ_vanish:∀γ∈Γ_C, ∀f∈C,MvPolynomial.aeval (jet γ) f=0)
-  (hprep:Γ_C.card≤1∨Prepared W jet Γ_C (lamMode1 178295 (131071+M.overhead.toNat) L0)):
+  (hprep:Γ_C.card≤1∨Prepared W jet Γ_C (Koala7014.RevisedJet22J.naA7 178286 (131071+M.overhead.toNat) L0)):
   ((10000*Γ_C.card:ℕ):ℚ) ≤
-   (Kcost1 178295 (131071+M.overhead.toNat) L0:ℚ)*(W.weight hC:ℚ):=by
+   (Kcost1 178286 (131071+M.overhead.toNat) L0:ℚ)*(W.weight hC:ℚ):=by
  by_cases hsmall:Γ_C.card≤1
  · have hwe:(1:ℚ)≤(W.weight hC:ℚ):=by
     unfold Window.weight
     exact_mod_cast W.weight_pos hC
-   have hK:=scaled_max_le_Kcost1 178295 (131071+M.overhead.toNat) L0 heps
-   have hk':(10000:ℚ)≤(Kcost1 178295 (131071+M.overhead.toNat) L0:ℚ):=
+   have hK:=scaled_max_le_Kcost1 178286 (131071+M.overhead.toNat) L0 heps
+   have hk':(10000:ℚ)≤(Kcost1 178286 (131071+M.overhead.toNat) L0:ℚ):=
     le_trans (le_trans (by norm_num:(10000:ℚ)≤10000*(89/10))
      (mul_le_mul_of_nonneg_left (le_max_left _ _) (by norm_num))) hK
    push_cast
@@ -2059,11 +1744,11 @@ theorem window_price(M:Model){Γ:Finset K}
     (baseFieldEquivRatFunc (MvPolynomial.aeval (jet γ) p)))<1:=
   fun γ hγ=>by dsimp only[v_of];rw[dite_eq_left hγ];exact(hex_place γ hγ).choose_spec.2.2
  let k_deg:ℕ:=131071+M.overhead.toNat
- let ε:ℚ:=1-(1000*(lamMode1 178295 k_deg L0:ℚ))/(129*(p7000:ℚ))
+ let ε:ℚ:=1-(1000*(lamMode1 178286 k_deg L0:ℚ))/(129*(p7000:ℚ))
  have hdeg_nn:(0:ℚ) ≤
    (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC):ℚ):=by
   have:=W.weight_pos hC
-  exact_mod_cast (show(0:ℤ)≤_ by omega)
+  exact_mod_cast (show(0:ℤ)≤_ by clear * - hC this; omega)
  have hG_nn:0≤Divisor.deg (RatFunc L) (FiberZ L (CurveK4 C hC))
    (diffDiv (RatFunc L) (FiberZ L (CurveK4 C hC))):=by
   unfold Divisor.deg;rw[Finsupp.sum]
@@ -2106,7 +1791,7 @@ theorem window_price(M:Model){Γ:Finset K}
   · exact mobile_price W M jet h₃ L0 hC hs heps
      (lt_of_le_of_ne hG_nn (Ne.symm hG0)) Γ_C hprep hΓ_vanish v_of hv_under hv_le hv_lt
  unfold Window.weight
- have hK:=scaled_max_le_Kcost1 178295 k_deg L0 heps
+ have hK:=scaled_max_le_Kcost1 178286 k_deg L0 heps
  calc ((10000*Γ_C.card:ℕ):ℚ)
    = (10000:ℚ)*(Γ_C.card:ℚ):=by push_cast;ring
   _≤(10000:ℚ)*(max (89/10:ℚ) (4*(1+ε)/ε^2) *
@@ -2115,14 +1800,14 @@ theorem window_price(M:Model){Γ:Finset K}
   _=((10000:ℚ)*max (89/10:ℚ) (4*(1+ε)/ε^2)) *
      (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC):ℚ):=
     (mul_assoc _ _ _).symm
-  _≤(Kcost1 178295 k_deg L0:ℚ) *
+  _≤(Kcost1 178286 k_deg L0:ℚ) *
      (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (W.pole hC):ℚ):=
     mul_le_mul_of_nonneg_right hK hdeg_nn
 end
 /- QuartzJet -/
 section
 open scoped Pointwise
-open Koala7014.Bezout4Cap (na0u)
+open Koala7014.Bezout4Cap (na6u)
 namespace Window
 variable{C:Ideal Poly4}{D:ℕ}
 def jet(L0:Cap4)(hp:1≤L0.1):Window where
@@ -2132,7 +1817,7 @@ def jet(L0:Cap4)(hp:1≤L0.1):Window where
  value:=by simp[Support4Cap,hp]
 theorem jet_front{L0:Cap4}(hp:1≤L0.1):(jet L0 hp).front=Slice L0:=by
  ext m
- simp[front,jet,Slice,Support4Cap,nae7,embed3]
+ simp[front,jet,Slice,Support4Cap,nag8,embed3]
 theorem jet_generates{L0:Cap4}(hp:1≤L0.1)(hch:Chamber4 L0)
   {Q:Finset Poly4}(hdet:Quartz72.Curve.ShortFrame L0 Q):
   (jet L0 hp).generates Q:=by
@@ -2155,7 +1840,7 @@ lemma jet_sub_poles(hch:Chamber4 L0):
  let S₁:=Support4Cap 1 1 1 2 1
  have h0₀:(0:Fin 4 →₀ ℕ)∈S₀:=zero_mem_Support4Cap _ _ _ _ _
  have h0₁:(0:Fin 4 →₀ ℕ)∈S₁:=zero_mem_Support4Cap _ _ _ _ _
- obtain⟨hset2,hset1⟩:=na0u hch
+ obtain⟨hset2,hset1⟩:=na6u hch
  have h2S₀:(2:ℕ)•S₀=S₀+S₀:=by
   rw[succ_nsmul,one_nsmul]
  have h0_add:(0:Fin 4 →₀ ℕ)∈S₀+S₀:=by
@@ -2194,7 +1879,7 @@ open scoped BigOperators Classical Polynomial
 open K1_14 (L liftPoly)
 open Koala6971.Order2 (hasse2)
 open Koala7000.IsolatedJet22J (p7000 BaseField Poly4 RatZ Poly3Z toPoly3Z)
-open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap nae7 deg4Cap Support4Cap_finite
+open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap nag8 deg4Cap Support4Cap_finite
  zero_mem_Support4Cap)
 open Koala7014.ShiftedBasis (PopovBasis rowWt shiftedIndex mem_shiftedIndex shiftedGen
  shiftedGen_aeval_jet shiftedGen_span_eq_support4Cap_span one_mem_shiftedGen_span
@@ -2208,11 +1893,11 @@ open Soft.Twist (p σ)
 open Koala7014.RevisedJet22J (IsolatedCurve22J_7014 lamMode1 Kcost1)
 open Quartz72.Curve (Keep Model Family Admissible selectedJet eval_shift_selected)
 theorem prepared_jet(keep:Keep)(M:Model){Γ:Finset K}
-  (F:Family M Γ)(hoh_lo:0≤M.overhead)(hoh_hi:M.overhead≤5547)
+  (F:Family M Γ)(hoh_lo:0≤M.overhead)(hoh_hi:M.overhead≤5566)
   (L0:Cap4)(hch:Chamber4 L0)(hp:1≤L0.1)
   (hkeep:Admissible keep L0)(Γ_C:Finset K)(hΓ_sub:Γ_C⊆Γ):
   Γ_C.card≤1∨Prepared (Window.jet L0 hp) (selectedJet keep M F) Γ_C
-   (lamMode1 178295 (131071+M.overhead.toNat) L0):=by
+   (Koala7014.RevisedJet22J.naA7 178286 (131071+M.overhead.toNat) L0):=by
  let k_deg:ℕ:=131071+M.overhead.toNat
  let nodeL:Fin (2^18)→ L:=fun i=>algebraMap K L (P1.node i)
  have hnode_inj:Function.Injective nodeL:=
@@ -2227,7 +1912,7 @@ theorem prepared_jet(keep:Keep)(M:Model){Γ:Finset K}
     omega
  have hsL_match:∀(γ:K) (hγ:γ∈Γ_C),
    let S_γ:Finset (Fin (2^18)):=(F.mark γ (hΓ_sub hγ)).bad.support
-   178295≤S_γ.card∧ ∀i∈S_γ,(liftPoly (F.scalar γ)).eval (nodeL i)=wordL i:=by
+   178286≤S_γ.card∧ ∀i∈S_γ,(liftPoly (F.scalar γ)).eval (nodeL i)=wordL i:=by
   intro γ hγ
   refine⟨(F.mark γ (hΓ_sub hγ)).bad.agreement,fun i hi=> ?_⟩
   dsimp only[liftPoly,nodeL,wordL]
@@ -2246,14 +1931,14 @@ open Koala7014.Bezout4Cap (Cap4 Chamber4 deg4Cap)
 open Curve Census
 variable{r:I→K}{g F:Decoders}{t Γ:Finset K}{B V:Polynomial K}{a:ℕ}{w:K}
 theorem Input.spanning(h:Input r g t B V F a w)(hΓ:Γ⊆t)
-  {k:ℕ}(hk₀:B.natDegree-a≤k)(hk₁:k≤5547)
+  {k:ℕ}(hk₀:B.natDegree-a≤k)(hk₁:k≤5566)
   (keep:Keep){L0:Cap4}{C:Ideal Poly4}(hk:Admissible keep L0)
   (hch:Chamber4 L0)(hp:1≤L0.1)
-  (heps:1000*lamMode1 178295 (131071+k) L0<129*p7000)
+  (heps:1000*lamMode1 178286 (131071+k) L0<129*p7000)
   (hcore:Core C)(hspan:Spans C (Slice L0))
   (hv:∀z∈Γ, ∀f∈C,MvPolynomial.eval (point4 keep g z) f=0):
   ((10000*Γ.card:ℕ):ℚ) ≤
-   (Kcost1 178295 (131071+k) L0:ℚ)*deg4Cap C L0:=by
+   (Kcost1 178286 (131071+k) L0:ℚ)*deg4Cap C L0:=by
  obtain⟨D,hC⟩:=hcore.witness
  let fam:Family (model r k) t:={
   scalar:=g
@@ -2263,12 +1948,12 @@ theorem Input.spanning(h:Input r g t B V F a w)(hΓ:Γ⊆t)
       right
       have h₀:=h.degree z hz
       simp only[model]
-      omega
+      clear * - hk₀ h₀; omega
      scalar_hits:=fun i hi=>(Finset.mem_filter.mp hi).2 }
   distinct:=h.inj }
  have hm:(model r k).overhead.toNat=k:=by simp[model]
  have hs:0≤(model r k).overhead:=by simp[model]
- have ht:(model r k).overhead≤5547:=by
+ have ht:(model r k).overhead≤5566:=by
   simp only[model]
   omega
  rw[Window.jet_weight hC hch hp,←hm]
@@ -2291,7 +1976,7 @@ open scoped BigOperators Classical Polynomial
 open K1_14 (L liftPoly)
 open Koala6971.Order2 (hasse2)
 open Koala7000.IsolatedJet22J (p7000 BaseField Poly4 RatZ Poly3Z toPoly3Z)
-open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap nae7 deg4Cap Support4Cap_finite
+open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap nag8 deg4Cap Support4Cap_finite
  zero_mem_Support4Cap)
 open Koala7014.ShiftedBasis (PopovBasis rowWt shiftedIndex mem_shiftedIndex shiftedGen
  shiftedGen_aeval_jet shiftedGen_span_eq_support4Cap_span one_mem_shiftedGen_span
@@ -2365,7 +2050,7 @@ lemma segment_cost(i:Fin 4)(n:ℕ){h:ℕ}(hb:PoleBound C i h):
   have hd:=congrArg (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC))) he
   rw[Divisor.deg_add] at hd
   simp only[Nat.zero_add,Nat.zero_mul,Nat.cast_zero] at *
-  omega
+  clear * - hC hd; omega
  | succ n ih=>
   let:Finite (segment i n+segment i 1):=
    ((segment i n).toFinite.add (segment i 1).toFinite).to_subtype
@@ -2526,9 +2211,9 @@ variable{r:I→K}{g F:Decoders}{t Γ:Finset K}{B V:Polynomial K}{a:ℕ}{w:K}
 theorem Input.rect_prepared(h:Input r g t B V F a w)(hΓ:Γ⊆t)
   {d:ℕ}(A:ℕ)(hd:1≤d)
   (hs:0≤(model r (B.natDegree-a)).overhead)
-  (ht':(model r (B.natDegree-a)).overhead≤5547):
+  (ht':(model r (B.natDegree-a)).overhead≤5566):
   Γ.card≤1∨Prepared (Window.rectangle d A hd) (rectPoint g) Γ
-   (lamMode1 178295 (131071+(model r (B.natDegree-a)).overhead.toNat) (d,0,0,0)):=by
+   (Koala7014.RevisedJet22J.naA7 178286 (131071+(model r (B.natDegree-a)).overhead.toNat) (d,0,0,0)):=by
  let x:=selectedJet value _ (fromInput h)
  have he:∀z,x z 0=rectPoint g z 0:=by
   intro z
@@ -2538,7 +2223,7 @@ theorem Input.rect_prepared(h:Input r g t B V F a w)(hΓ:Γ⊆t)
  have hc:Chamber4 (d,0,0,0):=
   ⟨Nat.le_refl _,Nat.zero_le _,le_rfl,le_rfl⟩
  have ha:Admissible value (d,0,0,0):=⟨.inr rfl,.inr rfl⟩
- let m:=lamMode1 178295 (131071+(model r (B.natDegree-a)).overhead.toNat) (d,0,0,0)
+ let m:=Koala7014.RevisedJet22J.naA7 178286 (131071+(model r (B.natDegree-a)).overhead.toNat) (d,0,0,0)
  have hmap:Prepared (Window.line d hd) x Γ m →
    Prepared (Window.rectangle d A hd) (rectPoint g) Γ m:=
   Prepared.rectangle (hd:=hd) (x:=x) (Γ:=Γ) (g:=g) A he
@@ -2562,20 +2247,20 @@ variable{r:I→K}{g F:Decoders}{t Γ:Finset K}{B V:Polynomial K}{a:ℕ}{w:K}
 section
 theorem Input.rectangle_Kcost(h:Input r g t B V F a w)(hΓ:Γ⊆t)
   {d A H T:ℕ}{C:Ideal Poly4}(hd:1≤d)
-  (heps:1000*lamMode1 178295 (131071+(B.natDegree-a)) (d,0,0,0)<129*p7000)
+  (heps:1000*lamMode1 178286 (131071+(B.natDegree-a)) (d,0,0,0)<129*p7000)
   (hcore:Core C)(hspan:Spans C (Rectangle d A))
   (hu:PoleBound C 0 H)(ht:PoleBound C 1 T)
   (hv:∀z∈Γ, ∀f∈C,eval (rectPoint g z) f=0):
-  10000*Γ.card≤Kcost1 178295 (131071+(B.natDegree-a)) (d,0,0,0)*(d*H+A*T):=by
+  10000*Γ.card≤Kcost1 178286 (131071+(B.natDegree-a)) (d,0,0,0)*(d*H+A*T):=by
  obtain⟨D,hC⟩:=hcore.witness
  have hm:(model r (B.natDegree-a)).overhead.toNat=B.natDegree-a:=by simp[model]
  have hs:0≤(model r (B.natDegree-a)).overhead:=by simp[model]
- have ht':(model r (B.natDegree-a)).overhead≤5547:=by
+ have ht':(model r (B.natDegree-a)).overhead≤5566:=by
   have:=h.upper
   simp only[model]
   omega
  rw[←hm]
- refine consume_rectangle_price (c:=Γ.card) (k:=Kcost1 178295 (131071+(model r (B.natDegree-a)).overhead.toNat) (d,0,0,0)) (h:=d*H+A*T) (v:=(Window.rectangle d A hd).weight hC) ?_
+ refine consume_rectangle_price (c:=Γ.card) (k:=Kcost1 178286 (131071+(model r (B.natDegree-a)).overhead.toNat) (d,0,0,0)) (h:=d*H+A*T) (v:=(Window.rectangle d A hd).weight hC) ?_
   (Window.rectangle_cost hC A hd hu ht)
  refine window_price (Window.rectangle d A hd) _ (fromInput h) hs ht'
   (rectPoint g) (fun _=>rfl) ?_ (d,0,0,0) hC
@@ -2593,9 +2278,9 @@ theorem Input.rectangle(h:Input r g t B V F a w)(hΓ:Γ⊆t)
   (hu:PoleBound C 0 H)(ht:PoleBound C 1 T)
   (hv:∀z∈Γ, ∀f∈C,eval (rectPoint g z) f=0):
   10000*Γ.card≤89000*(1158*H+A*T):=by
- have hk:131071+(B.natDegree-a)≤136618:=by have:=h.upper;omega
+ have hk:131071+(B.natDegree-a)≤136637:=by have:=h.upper;omega
  obtain⟨heps,hcost⟩:=Curve.cost_rectangle
-  ((Curve.lam_mono (T:=178295) (L0:=(1158,0,0,0)) hk).trans (by decide))
+  ((Curve.lam_mono (T:=178286) (L0:=(1158,0,0,0)) hk).trans (by decide))
  exact(h.rectangle_Kcost (d:=1158) hΓ (by decide) heps hcore hspan hu ht hv).trans
   (Nat.mul_le_mul_right _ hcost)
 end
@@ -2606,11 +2291,7 @@ end
 end
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- QuartzCut -/
 namespace Quartz72.Curve
 set_option backward.isDefEq.respectTransparency false
@@ -2625,7 +2306,7 @@ open scoped Classical BigOperators
 open Koala7000.Bezout3Cap (pointKer4 DimLE4 dimLE4_after_section one_le_lengthAt4)
 open Koala7014.Bezout4Cap
 open Koala7014.RevisedPair (sum_surfs_mixedDeg4_le_I4 minimalPrime_pair_dim2 minimalPrime_surfCut_dim1)
-open Koala7000.StaticDiff (na0X one_le_curveDeg4_U_of_domZ)
+open Koala7000.StaticDiff (na68 one_le_curveDeg4_U_of_domZ)
 open Koala7014.RevisedJet22J (Kcost1 lamMode1)
 open Koala7000.RevisedFloor (isolatedCurve22J_of_minimalPrime)
 def onPlane:Poly4 →ₐ[BaseField] Poly4:=aeval ![MvPolynomial.X 0,MvPolynomial.X 1,0,MvPolynomial.X 3]
@@ -2698,7 +2379,7 @@ lemma surface_cut_degrees{f g:Poly4}(hf:Irreducible f)
   (T:Finset (Ideal Poly4))
   (hT:∀C∈T,(surface f⊔Ideal.span {g}).IsMinimalPrime C)
   (v:Class4)(hv:Chamber4 v.1):
-  ∑C∈T,curveDeg4 C v≤(I4 x y nae9 v:ℚ):=by
+  ∑C∈T,curveDeg4 C v≤(I4 x y nag9 v:ℚ):=by
  let P:=surface f
  have hP:=surface_prime hf hplane
  have hmin:=surface_min hf hplane
@@ -2709,20 +2390,20 @@ lemma surface_cut_degrees{f g:Poly4}(hf:Irreducible f)
  have hcov:CoversCoords4 cs:=coversCoords4_of_unit (i:=2) (by simp[cs,leClass4,leCap4])
  have hc:∀i,Chamber4 (cs i).1:=fun i=>by
   fin_cases i<;>first | exact hv | exact hy | exact chamber4_unit
- have hdiv:=naX1 hcov P {0} 1 hP (by decide) (by simpa using hd)
+ have hdiv:=na2v hcov P {0} 1 hP (by decide) (by simpa using hd)
   g (by simpa[cs] using hgy) hg T id (fun _=>1) (Set.injOn_id _)
   (fun C hC=>⟨hT C hC,one_le_lengthAt4 (hT C hC)⟩)
  have hsum: ∑C∈T,((1:ℕ):ℚ)*mixedDeg4 cs C {0}= ∑C∈T,curveDeg4 C v:=by
   refine Finset.sum_congr rfl fun C hC=> ?_
   rw[Nat.cast_one,one_mul]
   have hdim:=(minimalPrime_surfCut_dim1 hP hd hnd hg (hT C hC)).1
-  exact naX7 hdim hc
+  exact na2I hdim hc
    (by simp[cs,leClass4,leCap4,addClass4,addCap4,unitClass4,unitCap4])
  dsimp only[id] at hdiv
  rw[hsum,show insert (1:Fin 4) ({0}:Finset (Fin 4))={0,1} by decide] at hdiv
- have hb:=sum_surfs_mixedDeg4_le_I4 naI8 hx hv hy hir hn naQ5 hfx
+ have hb:=sum_surfs_mixedDeg4_le_I4 naW6 hx hv hy hir hn na1i hfx
   {P} (fun S hS=>by rw[Finset.mem_singleton.mp hS];exact hmin)
- rw[Finset.sum_singleton,naT5,na3U,na3T] at hb
+ rw[Finset.sum_singleton,na1M,nbf4,nbf3] at hb
  exact hdiv.trans hb
 lemma coordinate_free{C:Ideal Poly4}(hC:C.IsPrime)
   {a b:Fin 4→BaseField}(ha:C≤pointKer4 a)(hb:C≤pointKer4 b)
@@ -2767,21 +2448,21 @@ lemma selY_inj(keep:Keep)(M:Model){Γ:Finset K}(F:Family M Γ):
   IsFractionRing.injective (Polynomial L) BaseField he
  exact Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective hL
 def charge(x y:Class4)(l:Cap4)(R:ℕ):ℤ:=
- 10000*I4 x y nae9 nae9+10000*I4 x y nae9 UClass4 +
- (R:ℤ)*I4 x y nae9 (l,0)
+ 10000*I4 x y nag9 nag9+10000*I4 x y nag9 UClass4 +
+ (R:ℤ)*I4 x y nag9 (l,0)
 theorem curve_count(keep:Keep)(hk₂:keep.second=false)(M:Model){Γ:Finset K}
-  (F:Family M Γ)(hlo:0≤M.overhead)(hhi:M.overhead≤5547)
+  (F:Family M Γ)(hlo:0≤M.overhead)(hhi:M.overhead≤5566)
   {f g:Poly4}(hf:Irreducible f)(hp:onPlane f=f)(hg:onPlane g=g)(hnd:¬f∣g)
   {x y:Class4}(hx:Chamber4 x.1)(hy:Chamber4 y.1)
   (hfx:HasCap4 f x)(hgy:HasCap4 g y)
   {l:Cap4}(hkeep:Admissible keep l)(hch:Chamber4 l)(hpos:1≤l.1)
-  {R:ℕ}(heps:1000*lamMode1 178295 (131071+M.overhead.toNat) l<129*p7000)
-  (hk:Kcost1 178295 (131071+M.overhead.toNat) l≤R)
+  {R:ℕ}(heps:1000*lamMode1 178286 (131071+M.overhead.toNat) l<129*p7000)
+  (hk:Kcost1 178286 (131071+M.overhead.toNat) l≤R)
   (h1:x.1.1+y.1.1≤l.1+2)
   (h2:x.1.2.1+y.1.2.1≤l.2.1+1)
   (h3:x.1.2.2.1+y.1.2.2.1=0)
   (h4:x.1.2.2.2+y.1.2.2.2≤l.2.2.2+1)
-  (hU:I4 x y nae9 UClass4<(p7000:ℤ))
+  (hU:I4 x y nag9 UClass4<(p7000:ℤ))
   {Δ:Finset K}(hs:Δ⊆Γ)
   (hvf:∀γ∈Δ,eval (selectedJet keep M F γ) f=0)
   (hvg:∀γ∈Δ,eval (selectedJet keep M F γ) g=0):
@@ -2813,14 +2494,14 @@ theorem curve_count(keep:Keep)(hk₂:keep.second=false)(M:Model){Γ:Finset K}
  have hdv:=surface_cut_degrees hf hp hgP hx hy hfx hgy T hmin
  let k:=131071+M.overhead.toNat
  have hone:∀C∈T,
-   10000*((pts C).card:ℚ)≤10000*curveDeg4 C nae9+10000*curveDeg4 C UClass4 +
+   10000*((pts C).card:ℚ)≤10000*curveDeg4 C nag9+10000*curveDeg4 C UClass4 +
     (R:ℚ)*curveDeg4 C (l,0):=by
   intro C hC
   have hc:=hmin C hC
   obtain⟨hc1,hc0⟩:=minimalPrime_surfCut_dim1 hP hdim hndim hgP hc
   have hnonneg (v:Class4):0≤curveDeg4 C v:=
    mixedDeg4_nonneg _ C {0} (by simpa using hc1)
-  have hJ:=hnonneg nae9
+  have hJ:=hnonneg nag9
   have hV:=hnonneg UClass4
   have hL:=hnonneg (l,0)
   have hRL:=mul_nonneg (Nat.cast_nonneg (α:=ℚ) R) hL
@@ -2829,7 +2510,7 @@ theorem curve_count(keep:Keep)(hk₂:keep.second=false)(M:Model){Γ:Finset K}
     obtain⟨γ,hγ⟩:=(Finset.mem_filter.mp hC).2
     have ha:C≤pointKer4 (Q γ):=(Finset.mem_filter.mp hγ).2
     by_cases hx3:MvPolynomial.X 3-MvPolynomial.C (Q γ 3)∈C
-    · linarith [na0X hc.isPrime hc1 hc0 ha hx3]
+    · linarith [na68 hc.isPrime hc1 hc0 ha hx3]
     · linarith [one_le_curveDeg4_U_of_domZ hc.isPrime hc1 ha hx3]
   obtain⟨a,ha,b,hb,hab⟩:=Finset.one_lt_card.mp (lt_of_not_ge hsingle)
   have hxa:C≤pointKer4 (Q a):=(Finset.mem_filter.mp ha).2
@@ -2850,23 +2531,24 @@ theorem curve_count(keep:Keep)(hk₂:keep.second=false)(M:Model){Γ:Finset K}
   rw[he] at hc
   have hi:=isolatedCurve22J_of_minimalPrime (k:=0) (L0:=l)
    hch hpos (by
-    simp[lamMode1,p7000]) hc.isPrime hc1 hz hy0 hdeg
-   naI8 hx hy
+    apply lt_of_le_of_lt (Nat.mul_le_mul_left _ (Koala7014.RevisedJet22J.nbE5 _ _ _))
+    simp[Koala7014.RevisedJet22J.naA7,Koala7014.RevisedJet22J.nao2,p7000]<;>split_ifs<;>omega) hc.isPrime hc1 hz hy0 hdeg
+   naW6 hx hy
    (by change 1+_+_≤l.1+3;omega)
    (by change 1+_+_≤l.2.1+2;omega)
-   (by change 1+_+_≤l.2.2.1+1;omega)
+   (by change 1+_+_≤l.2.2.1+1;clear * - h3; omega)
    (by change 2+_+_≤l.2.2.2+3;omega)
-   naQ5 hfx hgy hc
-  have hi':=selected_jet keep M F hlo hhi l C hkeep (retune (T':=178295) (k':=131071+M.overhead.toNat) hi heps)
+   na1i hfx hgy hc
+  have hi':=selected_jet keep M F hlo hhi l C hkeep (retune (T':=178286) (k':=131071+M.overhead.toNat) hi heps)
    (pts C) hsub (fun γ hγ f hf=>by
     have h0:C≤pointKer4 (Q γ):=(Finset.mem_filter.mp hγ).2
     exact RingHom.mem_ker.mp (h0 hf))
-  rw[na10 hc1 hch] at hi'
+  rw[na8e hc1 hch] at hi'
   push_cast at hi'
-  have hkk:(Kcost1 178295 k l:ℚ)≤(R:ℚ):=by exact_mod_cast hk
+  have hkk:(Kcost1 178286 k l:ℚ)≤(R:ℚ):=by exact_mod_cast hk
   have hll:=mul_le_mul_of_nonneg_right hkk hL
   unfold k at hll
-  linarith
+  linarith only [hJ,hV,hi',hll]
  have hb:(Δ.card:ℚ)≤ ∑C∈T,((pts C).card:ℚ):=by
   exact_mod_cast (Finset.card_le_card hall).trans (Finset.card_biUnion_le)
  have ht:=Finset.sum_le_sum hone
@@ -2874,18 +2556,14 @@ theorem curve_count(keep:Keep)(hk₂:keep.second=false)(M:Model){Γ:Finset K}
  have hc:10000*(Δ.card:ℚ)≤(charge x y l R:ℚ):=by
   unfold charge
   push_cast
-  linarith [hdv nae9 naI8,hdv UClass4 chamber4_U,mul_le_mul_of_nonneg_left (hdv (l,0) hch) (Nat.cast_nonneg (α:=ℚ) R)]
+  linarith [hdv nag9 naW6,hdv UClass4 chamber4_U,mul_le_mul_of_nonneg_left (hdv (l,0) hch) (Nat.cast_nonneg (α:=ℚ) R)]
  exact_mod_cast hc
 end
 end Quartz72.Curve
 end
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option Elab.async false
-set_option linter.all false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- QuartzScalar -/
 noncomputable section
 namespace Quartz72
@@ -2913,7 +2591,7 @@ theorem value_class(h₁:P.degreeOf 1=0)(h₂:P.degreeOf 2=0)
  have h1:=(le_degreeOf_of_mem_support 1 hm).trans h₁.le
  have h2:=(le_degreeOf_of_mem_support 2 hm).trans h₂.le
  have h3:=(le_degreeOf_of_mem_support 3 hm).trans he
- exact⟨h3,h2,by omega,by omega,by change m 0+m 1+m 2≤d;omega⟩
+ exact⟨h3,h2,by omega,by clear * - h1 h2; omega,by change m 0+m 1+m 2≤d;omega⟩
 theorem value_proper(hp:P≠0)(h₁:P.degreeOf 1=0):¬ MvPolynomial.X 1∣P:=by
  rintro ⟨f,hf⟩
  have hn:f≠0:=fun h=>hp (hf.trans (by rw[h,mul_zero]))
@@ -2922,29 +2600,29 @@ theorem value_proper(hp:P≠0)(h₁:P.degreeOf 1=0):¬ MvPolynomial.X 1∣P:=by
 theorem value_charge(d e l R:ℕ):
   charge (ray2,0) ((d,0,0,0),e) (l,0,0,0) R =
    10000*(d:ℤ)+10000*(e:ℤ)+(R:ℤ)*l*e:=by
- simp[charge,I4,M4,M4Z,cap4Z,ray2,nae9,UClass4]
+ simp[charge,I4,M4,M4Z,cap4Z,ray2,nag9,UClass4]
  ring
 theorem value_plane(M:Model)(G:Family M t)(hlo:0≤M.overhead)
-  (hhi:M.overhead≤5547)(hΓ:Γ⊆t)(hp:P≠0)
+  (hhi:M.overhead≤5566)(hΓ:Γ⊆t)(hp:P≠0)
   (h₁:P.degreeOf 1=0)(h₂:P.degreeOf 2=0)(hd:P.degreeOf 0≤d)
   (he:P.degreeOf 3≤e)(hp0:1≤l)(hl:d≤l+1)(hdp:d<p7000)
-  (heps:1000*lamMode1 178295 (131071+M.overhead.toNat) (l,0,0,0)<129*p7000)
-  (hk:Kcost1 178295 (131071+M.overhead.toNat) (l,0,0,0)≤R)
+  (heps:1000*lamMode1 178286 (131071+M.overhead.toNat) (l,0,0,0)<129*p7000)
+  (hk:Kcost1 178286 (131071+M.overhead.toNat) (l,0,0,0)≤R)
   (hv:∀z∈Γ,eval (selectedJet value M G z) P=0):
   10000*Γ.card≤10000*d+10000*e+R*l*e:=by
  have hir:Irreducible (MvPolynomial.X 1:Poly4):=prime_X.irreducible
  have hy:Chamber4 (((d,0,0,0),e):Class4).1:=by simp[Chamber4]
  have hfix:onPlane (MvPolynomial.X 1)=MvPolynomial.X 1:=by simp[onPlane]
  have hkeep:Admissible value (l,0,0,0):=⟨Or.inr rfl,Or.inr rfl⟩
- have hu:I4 (ray2,0) ((d,0,0,0),e) nae9 UClass4<(p7000:ℤ):=by
-  simpa[I4,M4,M4Z,cap4Z,ray2,nae9,UClass4] using hdp
- have hx:Chamber4 ((ray2,0):Class4).1:=na1X
+ have hu:I4 (ray2,0) ((d,0,0,0),e) nag9 UClass4<(p7000:ℤ):=by
+  simpa[I4,M4,M4Z,cap4Z,ray2,nag9,UClass4] using hdp
+ have hx:Chamber4 ((ray2,0):Class4).1:=na8b
  have hv':∀z∈Γ,eval (selectedJet value M G z) (MvPolynomial.X 1)=0:=by
   intro z _
   rw[eval_X]
   rfl
  have h:=curve_count value rfl M G hlo hhi hir hfix (onPlane_fixed h₂)
-  (value_proper hp h₁) hx hy na0j (value_class h₁ h₂ hd he) hkeep
+  (value_proper hp h₁) hx hy na6g (value_class h₁ h₂ hd he) hkeep
   (by simp[Chamber4]) hp0 heps hk (by change 1+d≤l+2;omega)
   (by change 1+0≤0+1;decide) (by change 0+0=0;decide) (by change 1+0≤0+1;decide) hu hΓ hv' hv
  rw[value_charge] at h
@@ -3131,9 +2809,9 @@ theorem tag_inj(h:degreeOf 2 H<p):Set.InjOn tag (sliceSupport H i j):=by
  · exact hu₀.trans hv₀.symm
  · exact hu₁.trans hv₁.symm
  · change u 2=v 2
-   omega
+   clear * - he hu₂ hv₂; omega
  · change u 3=v 3
-   omega
+   clear * - he hu₂ hv₂; omega
 theorem slice_coeff(h:degreeOf 2 H<p)(hd:d∈sliceSupport H i j):
   (slice H i j).coeff (tag d)=H.coeff d:=by
  rw[slice,Polynomial.finsetSum_coeff,sum_eq_single_of_mem d hd,Polynomial.coeff_monomial_same]
@@ -3251,11 +2929,11 @@ theorem Input.scalar_cost(h:Input r g t B V F a w)(hΓ:Γ⊆t)
   (hp:H≠0)(h₁:H.degreeOf 1=0)(h₂:H.degreeOf 2=0)
   (hd:H.degreeOf 0≤d)(he:H.degreeOf 3≤e)(hp0:1≤l)
   (hl:d≤l+1)(hdp:d<p7000)
-  (heps:1000*lamMode1 178295 (131071+(B.natDegree-a)) (l,0,0,0)<129*p7000)
-  (hk:Kcost1 178295 (131071+(B.natDegree-a)) (l,0,0,0)≤R)
+  (heps:1000*lamMode1 178286 (131071+(B.natDegree-a)) (l,0,0,0)<129*p7000)
+  (hk:Kcost1 178286 (131071+(B.natDegree-a)) (l,0,0,0)≤R)
   (hv:∀z∈Γ,eval (scalarPoint g z) H=0):
   10000*Γ.card≤10000*d+10000*e+R*l*e:=by
- have ht:(model r (B.natDegree-a)).overhead≤5547:=by
+ have ht:(model r (B.natDegree-a)).overhead≤5566:=by
   have:=h.upper
   simp only[model]
   omega
@@ -3278,5 +2956,6 @@ theorem Input.scalar_small(h:Input r g t B V F a w)(hΓ:Γ⊆t)
  exact h.scalar_cost hΓ hp h₁ h₂ hd he (by omega) (by omega) (hhi.trans_lt (by decide))
   heps hk hv
 end Quartz72
+end
 end
 end

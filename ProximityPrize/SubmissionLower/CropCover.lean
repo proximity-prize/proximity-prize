@@ -1,10 +1,9 @@
-import ProximityPrize.SubmissionLower.PluckerShear
+import ProximityPrize.SubmissionLower.LegacyPart168
+set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 section
 -- Local contact construction adapted from LegacyPart165, for unions of nested supports.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 3000000
 set_option synthInstance.maxHeartbeats 180000
 set_option maxRecDepth 12000
@@ -554,9 +553,6 @@ end
 end Atlas71.Crop
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option synthInstance.maxHeartbeats 180000
 set_option maxRecDepth 12000
@@ -648,9 +644,6 @@ theorem rank_drop(S d m w t:ℕ)(ht:t≤w)(hq:w≤d)(ht':w<2*t)
 end Atlas71.Crop
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option synthInstance.maxHeartbeats 180000
 set_option maxSynthPendingDepth 16

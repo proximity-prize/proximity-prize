@@ -1,10 +1,10 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart104
-import ProximityPrize.SubmissionLower.LegacyPart135
+import ProximityPrize.SubmissionLower.LegacyPart146
 import ProximityPrize.SubmissionLower.LegacyPart136
 import ProximityPrize.SubmissionLower.LegacyPart144
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
@@ -128,7 +128,6 @@ namespace K1_14_2_4_1_3_2
 noncomputable section
 section
 section OffsetLocalization
-set_option linter.unusedSectionVars false
 open MvPolynomial
 open scoped nonZeroDivisors
 abbrev WeightRing(k:Type*) [CommRing k] (n:ℕ):=

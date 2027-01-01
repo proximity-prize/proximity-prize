@@ -5,8 +5,8 @@ import ArkLib.Data.CodingTheory.ListDecodability.AgreementRadius
 import Mathlib.RingTheory.Etale.Weakly
 import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.RingTheory.TotallySplit
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
@@ -132,7 +132,6 @@ section
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
-set_option linter.constructorNameAsVariable false
 namespace FrobeniusLocator.Native
 noncomputable section
 open Polynomial Finset Matrix CoreDefinitions Code

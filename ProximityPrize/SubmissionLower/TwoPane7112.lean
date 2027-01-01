@@ -1,17 +1,14 @@
 import ProximityPrize.SubmissionLower.FieldPairs18
 import ProximityPrize.SubmissionLower.FlowTileSum
-import ProximityPrize.SubmissionLower.FlowTileSum
 import ProximityPrize.SubmissionLower.EnhanceForce
-import ProximityPrize.SubmissionLower.GateMass7112
-import ProximityPrize.SubmissionLower.Sky057
+import ProximityPrize.SubmissionLower.JointRecipe
+import ProximityPrize.SubmissionLower.Sky105
 import ProximityPrize.SubmissionLower.SkyPackedRows
-import ProximityPrize.SubmissionLower.JointSources
-import ProximityPrize.SubmissionLower.SkyPackedRows
-private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
-set_option linter.all false
+import ProximityPrize.SubmissionLower.Sky096
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
+private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
@@ -165,14 +162,6 @@ theorem degree_H(hp:Parent P axis):
  have:=p.β_pos
  field_simp
  ring
-theorem cross_parent(hp:Parent P axis):
-  mixed (p.image P) [p.D,p.jet]=88024^2*(p.I P+p.β*degreeG P):=by
- have hi:=p.ind hp.prime hp.seeds
- have hf:=jet_good.mul (p.gv.pow p.m)
- have hh:=p.proj hp.prime hi (repeat_pair hf jet_good) hp.size.le
- simp only[List.map_cons,List.map_nil] at hh
- rw[D,p.frame]
- exact hh.symm.trans (by rw[cross_seed p.gu jet_good p.gv hp.size,p.both hp.size,degreeG,I,β];ring)
 theorem degree_surf(hp:Surface P):
   deg (p.image P) p.D=88024*(p.surf P+p.β*surfaceN P):=by
  have hi:=p.ind hp.prime hp.seeds
@@ -183,15 +172,6 @@ theorem degree_surf(hp:Surface P):
  have hh := p.proj hp.prime hi (L:=[«Y» * p.v^p.m]) (by simpa [ProperList] using hf) hp.size.le
  rw[deg,he,D,p.frame,List.replicate_succ,List.replicate_zero]
  exact hh.symm.trans (by rw[single_seed p.gu jet_good p.gv hp.size,p.pair hp.size,surf,surfaceN,β];ring)
-theorem surf_jet(hp:Surface P):deg (p.image P) p.jet=88024*p.surf P:=by
- have hi:=p.ind hp.prime hp.seeds
- have hd:=p.dimension hp.prime hi
- rw[hp.size] at hd
- have he:dim (p.image P)=1:=by omega
- have hh := p.proj hp.prime hi (L:=[«Y»]) (by simpa [ProperList] using jet_good) hp.size.le
- rw[deg,he,List.replicate_succ,List.replicate_zero]
- exact hh.symm.trans (by rw[mixed_perm (I:=P) (repeat_pair p.gu jet_good) hp.size.le
-  (List.Perm.swap «Y» p.u []),surf];ring)
 theorem degree_line(hp:Line P):deg (p.image P) p.D=p.count P:=by
  have hd:=p.dimension hp.prime (p.line hp)
  rw[hp.size] at hd
@@ -528,7 +508,7 @@ theorem tuned_transverse_rank
  have ht':wt (seedF slots 1) f≤276799:=((box_mem slots).mp (hV hf)).2.2 1
  have hl:((wt (seedF slots 1) f:ℚ)+1)/276800≤1:=by
   have:(wt (seedF slots 1) f:ℚ)≤276799:=by exact_mod_cast ht'
-  linarith
+  linarith only [this]
  change r≤ min 1 (4*ratio e 1-3*ratio d 1)*ratio d 3
  rw[hw,min_eq_right hl]
  refine hr.trans (le_trans ?_ (mul_le_mul_of_nonneg_left hm (by positivity)))
@@ -749,7 +729,7 @@ theorem other_rank
  have ht':wt (seedF slots 0) f≤3119999:=((box_mem slots).mp (hV hf)).2.2 0
  have hl:((wt (seedF slots 0) f:ℚ)+1)/3120000≤1:=by
   have:(wt (seedF slots 0) f:ℚ)≤3119999:=by exact_mod_cast ht'
-  linarith
+  linarith only [this]
  change r≤ min 1 (4*ratio e 1-3*ratio d 1)*ratio d 3
  rw[hw,min_eq_right hl]
  refine hr.trans (le_trans ?_ (mul_le_mul_of_nonneg_left hm (by positivity)))
@@ -970,45 +950,6 @@ structure Projection.PaidClock(p:Projection) (N:Net Ω (Fin 5)) (C:ℕ) {μ:ℚ}
 def EitherPane(N:Net Ω (Fin 5))(C:ℕ){μ:ℚ}(rows:Layers μ)(z s c b Q:ℚ):Prop:=
  firstProjection.PaidClock N C rows z s c b Q∨secondProjection.PaidClock N C rows z s c b Q
 variable{z s c b Q:ℚ}{κ:Type}{I:Finset κ}{w t n:κ→ℚ}{F:Motion}
-theorem WindowSurvey.alignBase(ss:WindowSurvey N G C E tab)
-  (hp:EitherPane N C tab z s c b Q)
-  (h:baseProjection.FixedSource N C F tab I w t n):
-  F.Together 3 tab I w t n z s c b Q:=by
- refine⟨h.nonneg,h.time,h.price,?_⟩
- intro J hJ hpos i hi hR
- rcases hp with hp | hp
- · obtain⟨j,d,f,hj,he,q,u,hc⟩:=ss.synchronized hi hR
-   exact⟨u.four,q.three,hp.old i hi hR j f hj he u,.base q.three hc,
-    h.layer J hJ hpos i hi hR j d hj he q⟩
- · obtain⟨j,d,f,hj,he,q,u,hc⟩:=ss.otherSynchronized hi hR
-   exact⟨u.four,q.three,hp.old i hi hR j f hj he u,.base q.three hc,
-    h.layer J hJ hpos i hi hR j d hj he q⟩
-theorem WindowSurvey.alignLeft(ss:WindowSurvey N G C E tab)
-  (hp:EitherPane N C tab z s c b Q)
-  (h:firstProjection.lens.FixedSource N C F tab I w t n):
-  F.Together 5 tab I w t n z s c b Q:=by
- refine⟨h.nonneg,h.time,h.price,?_⟩
- intro J hJ hpos i hi hR
- rcases hp with hp | hp
- · obtain⟨j,d,hj,he,u⟩:=ss.left.layer i hi hR
-   exact⟨u.four,u.four.toResidual3,hp.old i hi hR j d hj he u,.same u.four,
-    h.layer J hJ hpos i hi hR j d hj he u⟩
- · obtain⟨j,d,f,hj,he,q,u,hc⟩:=ss.oppositeSynchronized hi hR
-   exact⟨u.four,q.four.toResidual3,hp.old i hi hR j f hj he u,.right q.four hc,
-    h.layer J hJ hpos i hi hR j d hj he q⟩
-theorem WindowSurvey.alignRight(ss:WindowSurvey N G C E tab)
-  (hp:EitherPane N C tab z s c b Q)
-  (h:secondProjection.lens.FixedSource N C F tab I w t n):
-  F.Together 5 tab I w t n z s c b Q:=by
- refine⟨h.nonneg,h.time,h.price,?_⟩
- intro J hJ hpos i hi hR
- rcases hp with hp | hp
- · obtain⟨j,d,f,hj,he,q,u,hc⟩:=ss.reverseSynchronized hi hR
-   exact⟨u.four,q.four.toResidual3,hp.old i hi hR j f hj he u,.right q.four hc,
-    h.layer J hJ hpos i hi hR j d hj he q⟩
- · obtain⟨j,d,hj,he,u⟩:=ss.right.layer i hi hR
-   exact⟨u.four,u.four.toResidual3,hp.old i hi hR j d hj he u,.same u.four,
-    h.layer J hJ hpos i hi hR j d hj he u⟩
 end Iris71.Geo
 end
 /- The stopping time of a child is a separate input from the divisor age.
@@ -1073,7 +1014,7 @@ theorem end_factorsClock(hu:0<u)(hs:0<s)(hδ:0<δ)(hb:0≤b):
 theorem child_shiftClock(hu:0<u)(hs:0<s)(hδ:0<δ)(hδs:δ≤ s)
   (hx:z-b≤x)(hz:x≤z)(hl:l≤1)(hr:r≤δ):
   Balance 4 (z+u) x (childFloor (z+u) z s r) l (endRunClock u s b δ) (endFeeClock u s b δ):=by
- have hb:0≤b:=by linarith
+ have hb:0≤b:=by linarith only [hx,hz]
  have ha:=band_pos hu hs hb
  have hd:=childBandClock_pos hu hs hδ hb
  have hrc:r≤(if u≤ s then s else δ):=by
@@ -1083,7 +1024,7 @@ theorem child_shiftClock(hu:0<u)(hs:0<s)(hδ:0<δ)(hδs:δ≤ s)
  refine⟨by linarith,?_,fun _ hj _ hh=>run4_post (by omega:l≤2) le_rfl hj hh⟩
  intro j hj _
  interval_cases j
- · simp only[endRunClock,run4,childFloor,min_eq_right (show z≤z+u by linarith)]
+ · simp only[endRunClock,run4,childFloor,min_eq_right (show z≤z+u by linarith only [hu])]
    rw[mul_assoc (band u s b*childBandClock u s b δ) (b/(u+b))]
    exact mul_le_mul_of_nonneg_left (end_bound hu hx hz) (mul_pos ha hd).le
  · simp only[endRunClock,run4,childFloor,mul_assoc]
@@ -1209,7 +1150,7 @@ private theorem cut_stream_step{ρ Q:ℚ}
  refine⟨nn 1,nn 2,nn 3,p.four.step₃,p.four.hodge₁,p.four.hodge₂,hq.trans ?_⟩
  have ha:min 1 ((s+B₀)/(u+B₀))=band u s B₀:=by
   by_cases h:u≤ s
-  · rw[band,clip_eq (by positivity) (by linarith),
+  · rw[band,clip_eq (by positivity) (by linarith only [h]),
      min_eq_left ((one_le_div (by positivity:0<u+B₀)).mpr (by linarith))]
   · rw[band,clip,min_eq_right (by linarith:s+B₀≤u+B₀),
      min_eq_right ((div_le_one (by positivity:0<u+B₀)).mpr (by linarith))]
@@ -1332,7 +1273,7 @@ lemma square(hx:x≤1)(hy:0≤y)(hy':y≤1)(hg:g≤1)
  · have hp:0≤ min (1-g) (1/4):=le_min (by linarith) (by norm_num)
    linarith only[mul_le_mul_of_nonneg_left h₁ ha,mul_le_of_le_one_right hb hy',
     mul_nonneg (le_max_left 0 (A-4*B)) hp]
- · have hp:x-g≤ min (1-g) (1/4):=le_min (by linarith) (by linarith)
+ · have hp:x-g≤ min (1-g) (1/4):=le_min (by linarith) (by linarith only [hy,h])
    have hu:=(mul_le_mul_of_nonneg_right (le_max_right 0 (A-4*B)) (sub_nonneg.mpr h₁)).trans
     (mul_le_mul_of_nonneg_left hp (le_max_left _ _))
    linarith only[hu,mul_le_mul_of_nonneg_right h hb]
@@ -1383,29 +1324,6 @@ structure Choice(n:ℕ) (W:ℕ→ℚ→ Prop) (priced:ℕ→ Prop)
  old:W j (q j)
  good:priced g
  ruled:¬W g (q (j+1))
-theorem choose{n:ℕ}{W:ℕ→ℚ→ Prop}{priced:ℕ→ Prop}{q:ℕ→ℚ}
-  (hn:0<n)(hw:W 0 (q 0))(h₀:priced 0)
-  (advance:∀i,i+1<n→ W i (q i)→priced i→ W i (q (i+1))→priced (i+1))
-  (halt:∀i,i+1=n→ W i (q i)→priced i→ ¬W i (q (i+1))):
-  ∃j g,Choice n W priced q j g:=by
- classical
- by_contra h
- have step (i:ℕ) (hi:i<n) (a:W i (q i)) (b:priced i):
-   W i (q (i+1)):=by
-  by_contra hn
-  exact h ⟨i,i,hi,Or.inl rfl,a,b,hn⟩
- have reach (i:ℕ) (hi:i<n):W i (q i)∧priced i:=by
-  induction i with
-  | zero=>exact⟨hw,h₀⟩
-  | succ i ih=>
-   have lt:i<n:=by omega
-   obtain⟨a,b⟩:=ih lt
-   have c:=advance i hi a b (step i lt a b)
-   refine⟨?_,c⟩
-   by_contra hn
-   exact h ⟨i,i+1,lt,Or.inr rfl,a,c,hn⟩
- obtain⟨a,b⟩:=reach (n-1) (by omega)
- exact halt (n-1) (by omega) a b (step _ (by omega) a b)
 /-- When a cutoff moves, the pressure used for movement is the previous
     witness. Child charges use the actual selected cutoff. -/
 theorem Choice.bound{n j g:ℕ}{W:ℕ→ℚ→ Prop}{priced:ℕ→ Prop}{q:ℕ→ℚ}
@@ -1453,14 +1371,6 @@ theorem EitherPane.row(hw:EitherPane N C rows z s c b x)
 def PaneWindow(N:Net Ω (Fin 5))(C:ℕ){m:ℚ}(rows:Layers m)(z b:ℚ)
   (s c:ℕ→ℚ)(i:ℕ)(x:ℚ):=EitherPane N C rows z (s i) (c i) b x
 variable{qs gap cap:ℕ→ℚ}{n j g:ℕ}{priced:ℕ→ Prop}
-theorem selectWindow(hn:0<n)(h₀:qs 0=0)
-  (hg:0<gap 0)(hc:0<cap 0)(hb:0≤b)(hfirst:priced 0)
-  (advance:∀i,i+1<n→EitherPane N C rows z (gap i) (cap i) b (qs i)→priced i →
-   EitherPane N C rows z (gap i) (cap i) b (qs (i+1))→priced (i+1))
-  (halt:∀i,i+1=n→EitherPane N C rows z (gap i) (cap i) b (qs i)→priced i →
-   ¬EitherPane N C rows z (gap i) (cap i) b (qs (i+1))):
-  ∃i k,Window.Choice n (PaneWindow N C rows z b gap cap) priced qs i k:=
- Window.choose hn (by rw[h₀];exact EitherPane.empty hg hc hb) hfirst advance halt
 /-- The actual payments need not give the movement witness. This inequality
     applies independently to both panes, even when the selected gate changes. -/
 theorem window_payments{ι:Type}{U:Finset ι}{M:ι→Ideal R}
@@ -1502,7 +1412,7 @@ theorem clock_cap(hP:P.atClock u s δ b Q)(hs:0<s)(hδ:0<δ)(hδs:δ≤ s)
  have hxb:0<x+b:=by positivity
  have ha:(s+b)/(x+b)≤1:=(div_le_one hxb).mpr (by gcongr)
  have hd':(δ+b)/(x+b)≤1:=(div_le_one hxb).mpr (by gcongr)
- have hy:b/(x+b)≤1:=(div_le_one hxb).mpr (by linarith)
+ have hy:b/(x+b)≤1:=(div_le_one hxb).mpr (by linarith only [hs,hx])
  have hra:=P.post_bound (a:=(s+b)/(x+b)) (d:=(δ+b)/(x+b)) (y:=b/(x+b))
   hρ hR hp hle h₂ h₃ (by positivity) ha (by positivity) hd'
   (by positivity) hy
@@ -1611,36 +1521,6 @@ def timedGTest (n S t s δ b v r z a T «X» p p₂ p₃ u l f i : ℕ) : Bool :
 def timedHTest (n S t s δ b v r z a T «X» p p₂ p₃ u l i : ℕ) : Bool :=
  decide (z ≤ «X») && timedLimit n S t s δ b v r «X» p p₂ p₃ i &&
   motionHTest n S a T («X»-z) p u l i
-theorem timedGTest.sound(hn:0<n)(hS:S=100000000)(hs:0<s)(hδ:0<δ)(hδs:δ≤ s)
-  (hb:0<b)(hr:0<r)
-  (h : timedGTest n S t s δ b v r z a T «X» p p₂ p₃ u l f i = true)
-  (hP:rat S t<w→ P.atClock (w-rat S t) (rat S s) (rat S δ) (rat S b) Q)
-  (hQ:rat r v≤Q)(hR:strip n i<R)
-  (hlink:R≤ min 1 (4*P.r₁-3*U.r₁)*U.r₃)
-  (hcost:(max 0 (w-rat S z-rat S a*(1-U.r₁)))^2 ≤
-   (rat S T)^2*(U.r₁^2-U.r₂)):
-  w ≤ rat S «X» := by
- by_contra! hw
- simp only[timedGTest,Bool.and_eq_true,decide_eq_true_eq] at h
- obtain⟨⟨hz,hp⟩,hm⟩:=h
- have hS₀:0<S:=by omega
- have hR₀:=(strip_nonneg n i).trans_lt hR
- have hcap:=timedLimit.sound hn hS hs hδ hδs hb hr hp hP hQ hR hw
- let y:=min 1 (4*P.r₁-3*U.r₁)
- have hy:0<y:=pos_of_mul_pos_left (hR₀.trans_le hlink) (U.pos₃ hR₀).le
- have hy₁:y≤1:=min_le_left ..
- have ha:3*U.r₁+y≤4*rat S p:=by
-  have hd:y≤4*P.r₁-3*U.r₁:=min_le_right ..
-  linarith only[hd,hcap]
- have hvol:U.r₁*R≤y*U.r₂^2:=by
-  calc
-   U.r₁*R≤U.r₁*(y*U.r₃):=mul_le_mul_of_nonneg_left hlink (U.pos₁ hR₀).le
-   _=y*(U.r₁*U.r₃):=by ring
-   _≤y*U.r₂^2:=mul_le_mul_of_nonneg_left U.hodge₂ hy.le
- have hlt:=motionGTest.sound hS₀ hn hm hR (U.pos₁ hR₀) hy (U.pos₂ hR₀).le
-  hy₁ ha hvol hcost
- rw[rat_sub hz] at hlt
- linarith only[hlt,hw]
 theorem timedHTest.sound(hn:0<n)(hS:S=100000000)(hs:0<s)(hδ:0<δ)(hδs:δ≤ s)
   (hb:0<b)(hr:0<r)
   (h : timedHTest n S t s δ b v r z a T «X» p p₂ p₃ u l i = true)
@@ -1662,67 +1542,10 @@ theorem timedHTest.sound(hn:0<n)(hS:S=100000000)(hs:0<s)(hδ:0<δ)(hδs:δ≤ s)
 def timedJTest (n S t s δ b v r z a T «X» p p₂ p₃ u l f i : ℕ) : Bool :=
  decide (z ≤ «X») && timedLimit n S t s δ b v r «X» p p₂ p₃ i &&
   motionJTest n S a T («X»-z) p u l f i
-theorem timedJTest.sound{V:Residual4 R}(hn:0<n)(hS:S=100000000)(hs:0<s)(hδ:0<δ)(hδs:δ≤ s)
-  (hb:0<b)(hr:0<r)
-  (h : timedJTest n S t s δ b v r z a T «X» p p₂ p₃ u l f i = true)
-  (hP:rat S t<w→ P.atClock (w-rat S t) (rat S s) (rat S δ) (rat S b) Q)
-  (hQ:rat r v≤Q)(hR:strip n i<R)
-  (hlink:R≤ min 1 (1+4*P.r₁-4*V.r₁)*V.r₄)
-  (hcost:(max 0 (w-rat S z-rat S a*(1-V.r₁)))^2 ≤
-   (rat S T)^2*(V.r₁^2-V.r₂)):
-  w ≤ rat S «X» := by
- by_contra! hw
- simp only[timedJTest,Bool.and_eq_true,decide_eq_true_eq] at h
- obtain⟨⟨hz,hp⟩,hm⟩:=h
- have hS₀:0<S:=by omega
- have hR₀:=(strip_nonneg n i).trans_lt hR
- have hcap:=timedLimit.sound hn hS hs hδ hδs hb hr hp hP hQ hR hw
- let y:=min 1 (1+4*P.r₁-4*V.r₁)
- have hy:0<y:=pos_of_mul_pos_left (hR₀.trans_le hlink) (hR₀.le.trans V.rank₄)
- have hy₁:y≤1:=min_le_left ..
- have ha:4*V.r₁+y≤1+4*rat S p:=by
-  have hd:y≤1+4*P.r₁-4*V.r₁:=min_le_right ..
-  linarith only[hd,hcap]
- have h₁:=V.toResidual3.pos₁ hR₀
- have h₂:=V.toResidual3.pos₂ hR₀
- have h₃:=V.toResidual3.pos₃ hR₀
- have hvol:V.r₁^2*R≤y*V.r₂^3:=by
-  calc
-   _≤V.r₁^2*(y*V.r₄):=mul_le_mul_of_nonneg_left hlink (sq_nonneg _)
-   _=y*(V.r₁^2*V.r₄):=by ring
-   _≤y*V.r₂^3:=by
-    apply mul_le_mul_of_nonneg_left _ hy.le
-    apply le_of_mul_le_mul_left _ h₂
-    calc
-     _=V.r₁^2*(V.r₂*V.r₄):=by ring
-     _≤V.r₁^2*V.r₃^2:=mul_le_mul_of_nonneg_left V.hodge₃ (sq_nonneg _)
-     _=(V.r₁*V.r₃)^2:=by ring
-     _≤(V.r₂^2)^2:=pow_le_pow_left₀ (mul_nonneg h₁.le h₃.le) V.hodge₂ _
-     _=_:=by ring
- have hlt:=motionJTest.sound hS₀ hn hm hR h₁ hy h₂.le hy₁ ha hvol hcost
- rw[rat_sub hz] at hlt
- linarith only[hlt,hw]
 def timedTest (mode n S t s δ b v r z a T «X» p p₂ p₃ u l f i : ℕ) : Bool :=
  if mode = 3 then timedGTest n S t s δ b v r z a T «X» p p₂ p₃ u l f i
  else if mode = 4 then timedHTest n S t s δ b v r z a T «X» p p₂ p₃ u l i
  else timedJTest n S t s δ b v r z a T «X» p p₂ p₃ u l f i
-theorem timedTest.sound{a₀ z₀:ℚ}
-  (hn:0<n)(hS:S=100000000)(hs:0<s)(hδ:0<δ)(hδs:δ≤ s)(hb:0<b)(hr:0<r)
-  (h : timedTest mode n S t s δ b v r z a T «X» p p₂ p₃ u l f i = true)
-  (hP:rat S t<w→ P.atClock (w-rat S t) (rat S s) (rat S δ) (rat S b) Q)
-  (hQ:rat r v≤Q)(hR:strip n i<R)
-  (hlink:Motion.Alignment P mode U)
-  (ha:a₀≤rat S a)(hz:z₀≤rat S z)
-  (hcost:(max 0 (w-z₀-a₀*(1-U.r₁)))^2≤(rat S T)^2*(U.r₁^2-U.r₂)):
-  w ≤ rat S «X» := by
- have hc:(max 0 (w-rat S z-rat S a*(1-U.r₁)))^2≤(rat S T)^2*(U.r₁^2-U.r₂):=by
-  exact le_trans (pow_le_pow_left₀ (le_max_left _ _) (max_le_max le_rfl
-   (sub_le_sub (sub_le_sub_left hz _) (mul_le_mul_of_nonneg_right ha (sub_nonneg.mpr U.bound)))) 2)
-   hcost
- cases hlink with
- | base V hv=>exact timedGTest.sound hn hS hs hδ hδs hb hr h hP hQ hR hv hc
- | left=>exact timedHTest.sound hn hS hs hδ hδs hb hr h hP hQ hR hc
- | right V hv=>exact timedJTest.sound hn hS hs hδ hδs hb hr h hP hQ hR hv hc
 end
 end Iris71.Certificate
 noncomputable section
@@ -2058,227 +1881,200 @@ end
 section
 set_option maxRecDepth 36000
 set_option maxHeartbeats 36000000
-def fees0:List (ℕ×ℕ):=(Aster71.Swell.pairs18 35 358 4125714 955771 4 640836 162 108570456 0x49e916d550574a94011cae4f2a9e6834d68844893cc1e09b79d2609b15d50948ab59f57941c5fbe73a6ba095637f9e4b3100f2a131621f3e7cff417e6f9085c0e3b62960ba539931e275bc2890ed79edf3b9a48b6347c0af63b7bb6d24a69a946e98c3c0d93f6eaa0882b55f4d50518f92862c35f9)
-def fees1:List (ℕ×ℕ):=(Aster71.Swell.pairs18 12 122 1918148 2704235 31 2014526 277 558023979 0x1932355326c8cd25daa0bd4e705b7c9ace1794f6ce8bcfd087a97c017333d3579bfdb836109c0862add41a07)
-def fees2:List (ℕ×ℕ):=(Aster71.Swell.pairs18 10 164 2432840 2437314 45 1821683 247 449955948 0xac464a9dd34d8523afa3fd4ef5f5f6e2ad16107803126448fcabd213d8af9db41f5ae9bf)
-def fees3:List (ℕ×ℕ):=(Aster71.Swell.pairs18 12 302 3707416 1287594 24 874737 180 166584240 0xc60456aa99fdab9d701941248e6b1b9ce87bf88d32da945219d97abedf5923eaa4b422c426f1e682f7)
+def fees0:List (ℕ×ℕ):=(Aster71.Swell.naa6 35 358 4125714 955771 4 640836 162 108570456 0x49e916d550574a94011cae4f2a9e6834d68844893cc1e09b79d2609b15d50948ab59f57941c5fbe73a6ba095637f9e4b3100f2a131621f3e7cff417e6f9085c0e3b62960ba539931e275bc2890ed79edf3b9a48b6347c0af63b7bb6d24a69a946e98c3c0d93f6eaa0882b55f4d50518f92862c35f9)
+def fees1:List (ℕ×ℕ):=(Aster71.Swell.naa6 12 122 1918148 2704235 31 2014526 277 558023979 0x1932355326c8cd25daa0bd4e705b7c9ace1794f6ce8bcfd087a97c017333d3579bfdb836109c0862add41a07)
+def fees2:List (ℕ×ℕ):=(Aster71.Swell.naa6 10 164 2432840 2437314 45 1821683 247 449955948 0xac464a9dd34d8523afa3fd4ef5f5f6e2ad16107803126448fcabd213d8af9db41f5ae9bf)
+def fees3:List (ℕ×ℕ):=(Aster71.Swell.naa6 12 302 3707416 1287594 24 874737 180 166584240 0xc60456aa99fdab9d701941248e6b1b9ce87bf88d32da945219d97abedf5923eaa4b422c426f1e682f7)
 def fees4:List (ℕ×ℕ):=[(425,4559917),(614,5459982),(770,5921720),(916,6149873),(1024,6199157)]
 def shape0:Shape:=⟨154,0,0,0⟩
 def parts0:List Block:=[⟨263,15509088748297107290456064000000⟩,⟨308,4672906010785329306402816000000⟩]
 theorem ready0:shape0.sound parts0=true :=Kq
-theorem niE5:Licensed shape0 48 fees0:=license ready0 Kq
-theorem niH2:Licensed shape0 52 fees1:=license ready0 Kq
-theorem niJ9:Licensed shape0 53 fees2:=license ready0 Kq
-theorem niM6:Licensed shape0 49 fees3:=license ready0 Kq
-theorem niP3:Licensed shape0 34 fees4:=license ready0 Kq
+theorem ng3D:Licensed shape0 52 fees1:=license ready0 Kq
+theorem ng34:Licensed shape0 53 fees2:=license ready0 Kq
+theorem ng4v:Licensed shape0 49 fees3:=license ready0 Kq
+theorem ng4W:Licensed shape0 34 fees4:=license ready0 Kq
 def shape1:Shape:=⟨122,12,0,0⟩
 def parts1:List Block:=[⟨313,17051906347185036346785792000000⟩,⟨171,3636706712056271855419392000000⟩,⟨53,521964739658997291810816000000⟩,⟨12,163223370509599918522368000000⟩,⟨172,527133513649333450309632000000⟩]
 theorem ready1:shape1.sound parts1=true :=Kq
-theorem niE6:Licensed shape1 48 fees0:=license ready1 Kq
-theorem niH3:Licensed shape1 52 fees1:=license ready1 Kq
-theorem niK0:Licensed shape1 53 fees2:=license ready1 Kq
-theorem niM7:Licensed shape1 49 fees3:=license ready1 Kq
-theorem niP4:Licensed shape1 34 fees4:=license ready1 Kq
+theorem ng3E:Licensed shape1 52 fees1:=license ready1 Kq
+theorem ng35:Licensed shape1 53 fees2:=license ready1 Kq
+theorem ng4w:Licensed shape1 49 fees3:=license ready1 Kq
+theorem ng4X:Licensed shape1 34 fees4:=license ready1 Kq
 def shape2:Shape:=⟨108,19,0,0⟩
 def parts2:List Block:=[⟨341,17388426325606709397553152000000⟩,⟨157,2972323594029999818539008000000⟩,⟨317,1394253298696879051112448000000⟩]
 theorem ready2:shape2.sound parts2=true :=Kq
-theorem niF7:Licensed shape2 48 fees0:=license ready2 Kq
-theorem niI4:Licensed shape2 52 fees1:=license ready2 Kq
-theorem niL1:Licensed shape2 53 fees2:=license ready2 Kq
-theorem niN8:Licensed shape2 49 fees3:=license ready2 Kq
-theorem niQ5:Licensed shape2 34 fees4:=license ready2 Kq
+theorem ng3P:Licensed shape2 52 fees1:=license ready2 Kq
+theorem ng4g:Licensed shape2 53 fees2:=license ready2 Kq
+theorem ng4H:Licensed shape2 49 fees3:=license ready2 Kq
+theorem ng48:Licensed shape2 34 fees4:=license ready2 Kq
 def shape3:Shape:=⟨99,22,0,0⟩
 def parts3:List Block:=[⟨170,10943235678977509105336320000000⟩,⟨190,6811654952823528766832640000000⟩,⟨144,2578215680019023794274304000000⟩,⟨385,1567753210834028464177152000000⟩]
 theorem ready3:shape3.sound parts3=true :=Kq
-theorem niG5:Licensed shape3 48 fees0:=license ready3 Kq
-theorem niJ2:Licensed shape3 52 fees1:=license ready3 Kq
-theorem niL9:Licensed shape3 53 fees2:=license ready3 Kq
-theorem niO6:Licensed shape3 49 fees3:=license ready3 Kq
-theorem niR3:Licensed shape3 34 fees4:=license ready3 Kq
+theorem ng3X:Licensed shape3 52 fees1:=license ready3 Kq
+theorem ng4o:Licensed shape3 53 fees2:=license ready3 Kq
+theorem ng4P:Licensed shape3 49 fees3:=license ready3 Kq
+theorem ng5g:Licensed shape3 34 fees4:=license ready3 Kq
 def shape4:Shape:=⟨94,24,0,0⟩
 def parts4:List Block:=[⟨366,17747952260382463568117760000000⟩,⟨570,3997625948878938765262848000000⟩]
 theorem ready4:shape4.sound parts4=true :=Kq
-theorem niG6:Licensed shape4 48 fees0:=license ready4 Kq
-theorem niJ3:Licensed shape4 52 fees1:=license ready4 Kq
-theorem niM0:Licensed shape4 53 fees2:=license ready4 Kq
-theorem niO7:Licensed shape4 49 fees3:=license ready4 Kq
-theorem niR4:Licensed shape4 34 fees4:=license ready4 Kq
+theorem ng3Y:Licensed shape4 52 fees1:=license ready4 Kq
+theorem ng4p:Licensed shape4 53 fees2:=license ready4 Kq
+theorem ng4Q:Licensed shape4 49 fees3:=license ready4 Kq
+theorem ng5h:Licensed shape4 34 fees4:=license ready4 Kq
 def shape5:Shape:=⟨90,25,0,0⟩
 def parts5:List Block:=[⟨178,11271503801152137636347904000000⟩,⟨193,6581312560505209205293056000000⟩,⟨607,3956989531095703022469120000000⟩]
 theorem ready5:shape5.sound parts5=true :=Kq
-theorem niG7:Licensed shape5 48 fees0:=license ready5 Kq
-theorem niJ4:Licensed shape5 52 fees1:=license ready5 Kq
-theorem niM1:Licensed shape5 53 fees2:=license ready5 Kq
-theorem niO8:Licensed shape5 49 fees3:=license ready5 Kq
-theorem niR5:Licensed shape5 34 fees4:=license ready5 Kq
+theorem ng3Z:Licensed shape5 52 fees1:=license ready5 Kq
+theorem ng4q:Licensed shape5 53 fees2:=license ready5 Kq
+theorem ng4R:Licensed shape5 49 fees3:=license ready5 Kq
+theorem ng5i:Licensed shape5 34 fees4:=license ready5 Kq
 def shape6:Shape:=⟨85,26,0,0⟩
 def parts6:List Block:=[⟨178,11278147318736195791355904000000⟩,⟨194,6625851278589817666928640000000⟩,⟨133,2286772333109626741456896000000⟩,⟨459,1744780937180111588818944000000⟩,⟨71,1868828152792092770304000000⟩]
 theorem ready6:shape6.sound parts6=true :=Kq
-theorem niG8:Licensed shape6 48 fees0:=license ready6 Kq
-theorem niJ5:Licensed shape6 52 fees1:=license ready6 Kq
-theorem niM2:Licensed shape6 53 fees2:=license ready6 Kq
-theorem niO9:Licensed shape6 49 fees3:=license ready6 Kq
-theorem niR6:Licensed shape6 34 fees4:=license ready6 Kq
+theorem ng30:Licensed shape6 52 fees1:=license ready6 Kq
+theorem ng4r:Licensed shape6 53 fees2:=license ready6 Kq
+theorem ng4S:Licensed shape6 49 fees3:=license ready6 Kq
+theorem ng5j:Licensed shape6 34 fees4:=license ready6 Kq
 def shape7:Shape:=⟨81,27,0,0⟩
 def parts7:List Block:=[⟨191,11872251244555678034952192000000⟩,⟨222,6863331101722730125590528000000⟩,⟨556,3154474919287661700317184000000⟩,⟨101,2116179307745388527616000000⟩]
 theorem ready7:shape7.sound parts7=true :=Kq
-theorem niG9:Licensed shape7 48 fees0:=license ready7 Kq
-theorem niJ6:Licensed shape7 52 fees1:=license ready7 Kq
-theorem niM3:Licensed shape7 53 fees2:=license ready7 Kq
-theorem niP0:Licensed shape7 49 fees3:=license ready7 Kq
-theorem niR7:Licensed shape7 34 fees4:=license ready7 Kq
+theorem ng31:Licensed shape7 52 fees1:=license ready7 Kq
+theorem ng4s:Licensed shape7 53 fees2:=license ready7 Kq
+theorem ng4T:Licensed shape7 49 fees3:=license ready7 Kq
+theorem ng5k:Licensed shape7 34 fees4:=license ready7 Kq
 def shape8:Shape:=⟨76,28,0,0⟩
 def parts8:List Block:=[⟨178,11275112450549952082870272000000⟩,⟨194,6617020391962154355916800000000⟩,⟨132,2266523102396220856860672000000⟩,⟨454,1733734516009628431024128000000⟩,⟨73,1785592897578487775232000000⟩]
 theorem ready8:shape8.sound parts8=true :=Kq
-theorem niH0:Licensed shape8 48 fees0:=license ready8 Kq
-theorem niJ7:Licensed shape8 52 fees1:=license ready8 Kq
-theorem niM4:Licensed shape8 53 fees2:=license ready8 Kq
-theorem niP1:Licensed shape8 49 fees3:=license ready8 Kq
-theorem niR8:Licensed shape8 34 fees4:=license ready8 Kq
+theorem ng32:Licensed shape8 52 fees1:=license ready8 Kq
+theorem ng4t:Licensed shape8 53 fees2:=license ready8 Kq
+theorem ng4U:Licensed shape8 49 fees3:=license ready8 Kq
+theorem ng5l:Licensed shape8 34 fees4:=license ready8 Kq
 def shape9:Shape:=⟨71,29,0,0⟩
 def parts9:List Block:=[⟨178,11279427085033440538263552000000⟩,⟨194,6618709415662199470817280000000⟩,⟨565,3945860976530081766703104000000⟩,⟨59,1499617285450534748160000000⟩]
 theorem ready9:shape9.sound parts9=true :=Kq
-theorem niH1:Licensed shape9 48 fees0:=license ready9 Kq
-theorem niJ8:Licensed shape9 52 fees1:=license ready9 Kq
-theorem niM5:Licensed shape9 53 fees2:=license ready9 Kq
-theorem niP2:Licensed shape9 49 fees3:=license ready9 Kq
-theorem niR9:Licensed shape9 34 fees4:=license ready9 Kq
-def naR7:Shape:=⟨62,30,0,0⟩
-def nts8:List Block:=[⟨182,11526661477734225234886656000000⟩,⟨195,6655685539170839581163520000000⟩,⟨131,2254859073236376425594880000000⟩,⟨455,1657901197470246811729920000000⟩]
-theorem na6k:naR7.sound nts8=true :=Kq
-theorem niE7:Licensed naR7 48 fees0:=license na6k Kq
-theorem niH4:Licensed naR7 52 fees1:=license na6k Kq
-theorem niK1:Licensed naR7 53 fees2:=license na6k Kq
-theorem niM8:Licensed naR7 49 fees3:=license na6k Kq
-theorem niP5:Licensed naR7 34 fees4:=license na6k Kq
-def naR8:Shape:=⟨53,32,0,0⟩
-def nts9:List Block:=[⟨361,17733249295799401358032896000000⟩,⟨541,3966549257269179706245120000000⟩]
-theorem na6l:naR8.sound nts9=true :=Kq
-theorem niE8:Licensed naR8 48 fees0:=license na6l Kq
-theorem niH5:Licensed naR8 52 fees1:=license na6l Kq
-theorem niK2:Licensed naR8 53 fees2:=license na6l Kq
-theorem niM9:Licensed naR8 49 fees3:=license na6l Kq
-theorem niP6:Licensed naR8 34 fees4:=license na6l Kq
-def naR9:Shape:=⟨35,34,0,0⟩
-def ntt0:List Block:=[⟨353,17780561128419553494171648000000⟩,⟨496,4060871454827028903100416000000⟩]
-theorem na6m:naR9.sound ntt0=true :=Kq
-theorem niE9:Licensed naR9 48 fees0:=license na6m Kq
-theorem niH6:Licensed naR9 52 fees1:=license na6m Kq
-theorem niK3:Licensed naR9 53 fees2:=license na6m Kq
-theorem niN0:Licensed naR9 49 fees3:=license na6m Kq
-theorem niP7:Licensed naR9 34 fees4:=license na6m Kq
-def naS0:Shape:=⟨0,38,0,0⟩
-def ntt1:List Block:=[⟨335,17611343542070307811491840000000⟩,⟨425,4013916048900355601203200000000⟩]
-theorem na6n:naS0.sound ntt1=true :=Kq
-theorem niF0:Licensed naS0 48 fees0:=license na6n Kq
-theorem niH7:Licensed naS0 52 fees1:=license na6n Kq
-theorem niK4:Licensed naS0 53 fees2:=license na6n Kq
-theorem niN1:Licensed naS0 49 fees3:=license na6n Kq
-theorem niP8:Licensed naS0 34 fees4:=license na6n Kq
-def naS1:Shape:=⟨6,1,0,0⟩
-def ntt2:List Block:=[⟨192,15428967287483462854901760000000⟩,⟨116,9115186657335121818943488000000⟩,⟨76,5888648741794220451299328000000⟩,⟨86,6584532441300645093310464000000⟩,⟨7,532282877398555281063936000000⟩,⟨56,4238444751917157502156800000000⟩,⟨22,1655497872969653385953280000000⟩,⟨21,1575206111961800989212672000000⟩,⟨181,13374134742604393268379648000000⟩,⟨11,801159025945164594020352000000⟩,⟨47,3408242921495779520544768000000⟩,⟨7,505545532403155860455424000000⟩,⟨7,505016440140256965033984000000⟩,⟨131,9352960155906071819452416000000⟩,⟨2,141357309046945236910080000000⟩,⟨67,4710668311217845427503104000000⟩,⟨120,8317318705972549213224960000000⟩,⟨3,205974085308276346454016000000⟩,⟨141,9574106820542625780596736000000⟩,⟨51,3411787544618673320755200000000⟩,⟨25,1662583988516847585067008000000⟩,⟨16,1060656501811963811069952000000⟩,⟨22,1454083620381828513792000000000⟩,⟨109,7130892481998401581350912000000⟩,⟨20,1295216829893956369121280000000⟩,⟨43,2770929383973296483598336000000⟩,⟨55,3516874728632778381852672000000⟩,⟨31,1968778065448182947512320000000⟩,⟨8,506500300057363076874240000000⟩,⟨8,505856788377036342165504000000⟩,⟨40,2519648553262890363125760000000⟩,⟨7,439288275929849969246208000000⟩,⟨1,62717811804560014442496000000⟩,⟨32,2001628709566229728198656000000⟩,⟨32,1991419319681568479379456000000⟩,⟨32,1981241407581495566008320000000⟩,⟨48,2952847270877964691046400000000⟩,⟨32,1955934041411076772331520000000⟩,⟨15,913374335284288025001984000000⟩,⟨1,60815191895893420277760000000⟩,⟨25,1517139459508069028855808000000⟩,⟨49,2955858371521281820459008000000⟩,⟨49,2932453372458368906035200000000⟩,⟨49,2909168090617226408755200000000⟩,⟨8,472761978397193618325504000000⟩,⟨11,649037871593006856929280000000⟩,⟨23,1353319301739643379122176000000⟩,⟨50,2924464849296307008307200000000⟩,⟨8,465691898771145479946240000000⟩,⟨25,1451344405668424829632512000000⟩,⟨33,1906656176968842259464192000000⟩,⟨42,2411685998300315185053696000000⟩,⟨11,628868296098974835671040000000⟩,⟨65,3692742048243122050695168000000⟩,⟨51,2869579307353063165526016000000⟩,⟨51,2845273857474476727336960000000⟩,⟨25,1385897967505045148663808000000⟩,⟨9,497505916573784065179648000000⟩,⟨18,992756901806741315911680000000⟩,⟨34,1867034604273612910755840000000⟩,⟨9,492427871635350447194112000000⟩,⟨69,3750560915526715546533888000000⟩,⟨52,2797716504804290238873600000000⟩,⟨1,53558894377392943398912000000⟩,⟨79,4202624575963959172005888000000⟩,⟨8,422433733845402318274560000000⟩,⟨105,5491118414111517676929024000000⟩,⟨2,103634778874790718996480000000⟩,⟨135,6913235355597789578919936000000⟩,⟨36,1816358930433376274350080000000⟩,⟨19,954049972249410681176064000000⟩,⟨146,7226231469792412036497408000000⟩,⟨46,2238577590719624753184768000000⟩,⟨84,4041081446605789905027072000000⟩,⟨28,1333673634198194890997760000000⟩,⟨80,3773952224997588043038720000000⟩,⟨129,5972410353787259312406528000000⟩,⟨63,2866503931047401152315392000000⟩,⟨92,4127359918432166778765312000000⟩,⟨100,4408010590989817951027200000000⟩,⟨192,8238016491374230697410560000000⟩,⟨66,2764250044905402259734528000000⟩,⟨126,5182542697596681170976768000000⟩,⟨59,2384428850919649734819840000000⟩,⟨133,5277210923696578258010112000000⟩,⟨192,7382498099527349446901760000000⟩,⟨192,7109308229046132856061952000000⟩,⟨16,580295995753991019429888000000⟩,⟨176,6261714679229272264015872000000⟩,⟨115,3972506036968142016086016000000⟩,⟨45,1529193779709741620527104000000⟩,⟨32,1078846132471542155575296000000⟩,⟨192,6324854563355305445425152000000⟩,⟨192,6074877029411587306291200000000⟩,⟨192,5830553859128956437921792000000⟩,⟨192,5591825564318097903452160000000⟩,⟨3,85508723035313734680576000000⟩,⟨189,5273123933754383031336960000000⟩,⟨192,5130915648354438088753152000000⟩,⟨192,4908615050823006934794240000000⟩,⟨165,4044815758699796845559808000000⟩,⟨27,646855617306291521716224000000⟩,⟨192,4480025135714367449333760000000⟩,⟨192,4273616841758529244102656000000⟩,⟨192,4072387005949258814717952000000⟩,⟨192,3876276140097241224314880000000⟩,⟨192,3685224756013161536028672000000⟩,⟨192,3499173365507704812994560000000⟩,⟨192,3318062480391556118347776000000⟩,⟨192,3141832612475400515223552000000⟩,⟨192,2970424273569923066757120000000⟩,⟨192,2803777975485808836083712000000⟩,⟨192,2641834230033742886338560000000⟩,⟨69,910746655197622047866880000000⟩,⟨123,1573786893826788232790016000000⟩,⟨192,2331816444268496082173952000000⟩,⟨192,2183623427576685354024960000000⟩,⟨192,2039895010759663159345152000000⟩,⟨147,1467395478779216987160576000000⟩,⟨45,433176226848897574109184000000⟩,⟨192,1765594023992724622934016000000⟩,⟨192,1634902477664178407473152000000⟩,⟨192,1508437578453160978022400000000⟩,⟨192,1386139838170357397716992000000⟩,⟨192,1267949768626452729692160000000⟩,⟨192,1153807881632132037083136000000⟩,⟨192,1043654688998080383025152000000⟩,⟨192,937430702534982830653440000000⟩,⟨192,835076434053524443103232000000⟩,⟨192,736532395364390283509760000000⟩,⟨192,888949462944125458317312000000⟩,⟨192,1048679984157641939091456000000⟩,⟨192,838512670457577439494144000000⟩,⟨192,658499784720824175427584000000⟩,⟨192,506305063512468262748160000000⟩,⟨192,379592243397595817312256000000⟩,⟨192,276025060941292954976256000000⟩,⟨192,193267252708645791596544000000⟩,⟨192,128982555264740443029504000000⟩,⟨192,80834705174663025131520000000⟩,⟨192,46487439003499653758976000000⟩,⟨192,23604493316336444768256000000⟩,⟨192,9849604678259514015744000000⟩,⟨192,2886509654354977357824000000⟩,⟨192,378944809708950650880000000⟩,⟨78,2673969712933109760000000⟩]
-theorem na6o:naS1.sound ntt2=true :=Kq
-theorem niF1:Licensed naS1 3 fees0:=license na6o Kq
-theorem niH8:Licensed naS1 3 fees1:=license na6o Kq
-theorem niK5:Licensed naS1 3 fees2:=license na6o Kq
-theorem niN2:Licensed naS1 3 fees3:=license na6o Kq
-theorem niP9:Licensed naS1 3 fees4:=license na6o Kq
-def naS2:Shape:=⟨4,1,0,8⟩
-def ntt3:List Block:=[⟨192,15426658947804492255020974080000⟩,⟨113,8878305026084417790887854080000⟩,⟨79,6119748763909640411928330240000⟩,⟨82,6277000450568919740779069440000⟩,⟨7,532319484377637362616238080000⟩,⟨57,4314052124442378976816005120000⟩,⟨21,1580202532909964902166691840000⟩,⟨25,1874761684035476337855037440000⟩,⟨177,13075158003200036334930493440000⟩,⟨15,1092226002924671979025858560000⟩,⟨43,3117462414630872199124746240000⟩,⟨8,577774053939821864642150400000⟩,⟨7,504980268143882818470543360000⟩,⟨133,9494195347806715679995330560000⟩,⟨1,70663334417598928807526400000⟩,⟨67,4710324905963630166131343360000⟩,⟨120,8317679961590816677216911360000⟩,⟨5,343284927070901915560181760000⟩,⟨141,9573646572026166477056901120000⟩,⟨51,3412260681280917148296806400000⟩,⟨27,1795713143826801812750991360000⟩,⟨16,1060615495837572364715950080000⟩,⟨23,1520068411140295071207260160000⟩,⟨110,7195880668354980244598292480000⟩,⟨16,1036531036222031705265930240000⟩,⟨48,3094240068548154317891174400000⟩,⟨56,3580973014932494112215531520000⟩,⟨33,2095683489973901594198016000000⟩,⟨8,506426766220050130678579200000⟩,⟨8,505796846328615171037593600000⟩,⟨39,2456755915518092860973383680000⟩,⟨1,62799800919253018544701440000⟩,⟨8,502029491957883829766062080000⟩,⟨33,2064260318990888722067619840000⟩,⟨33,2053655400006047611669708800000⟩,⟨32,1981327896417798831829155840000⟩,⟨50,3076017035660411900225126400000⟩,⟨33,2016995302368420913081221120000⟩,⟨2,121906686352008072438743040000⟩,⟨15,913082081924574243575562240000⟩,⟨25,1517021161686462453952020480000⟩,⟨50,3016195403459715680462438400000⟩,⟨51,3052120887767488625710202880000⟩,⟨50,2968491568033226480969318400000⟩,⟨1,59128627185757761023508480000⟩,⟨8,472707948679249926849822720000⟩,⟨34,2002337239565327469694156800000⟩,⟨51,2983328377206538419398246400000⟩,⟨9,523962933291933698194145280000⟩,⟨26,1509470061202173696532807680000⟩,⟨35,2022139290097672755609600000000⟩,⟨29,1666957965127860768567459840000⟩,⟨14,801982515509324777190850560000⟩,⟨79,4491991507073422718565089280000⟩,⟨52,2925884588484290362579353600000⟩,⟨47,2623610738716762618755809280000⟩,⟨7,389058964017800992724090880000⟩,⟨36,1993953353313196785779343360000⟩,⟨18,992647334035075076637327360000⟩,⟨36,1976666882076731134889164800000⟩,⟨8,437700921153193620209664000000⟩,⟨73,3967962450319005754251018240000⟩,⟨14,755632431026427818315612160000⟩,⟨41,2203076399891743578335477760000⟩,⟨82,4362337925985858504747909120000⟩,⟨10,528017417462580172742983680000⟩,⟨59,3097817872623122906913177600000⟩,⟨52,2705613988954797516033884160000⟩,⟨140,7170624883488862811974533120000⟩,⟨2,101245383768055010269593600000⟩,⟨38,1917328405490789526963486720000⟩,⟨152,7549904838992471652866457600000⟩,⟨23,1125923492144683410330746880000⟩,⟨138,6665620946721918903425433600000⟩,⟨30,1428812018007056773247139840000⟩,⟨1,47501789656014773865676800000⟩,⟨192,8974267930696716052542259200000⟩,⟨29,1330401717973491528216084480000⟩,⟨163,7357197006471515549498081280000⟩,⟨3,133507185609610270510940160000⟩,⟨189,8274235326132082578837995520000⟩,⟨192,8134592016828500880780165120000⟩,⟨7,291499300658841256997683200000⟩,⟨185,7576541503562899028713144320000⟩,⟨15,603656697376831386581729280000⟩,⟨177,7004326581335470391631544320000⟩,⟨192,7354314685365657672729231360000⟩,⟨192,7106931109521861884069806080000⟩,⟨26,943718270545606443561123840000⟩,⟨166,5922011206249943483854356480000⟩,⟨159,5507445547908206417915412480000⟩,⟨33,1123162005167732500400701440000⟩,⟨17,575956990976615328472104960000⟩,⟨175,5825506953550212244218839040000⟩,⟨192,6178198097586596206828584960000⟩,⟨192,5960710298968206737387028480000⟩,⟨192,5748901675659202681393643520000⟩,⟨165,4775491603474378747084800000000⟩,⟨27,767182591447330409160376320000⟩,⟨192,5341930664292432879707750400000⟩,⟨192,5146574731582662169916866560000⟩,⟨192,4956510884878266945377402880000⟩,⟨192,4771644452539698724963614720000⟩,⟨71,1718718430044388412644392960000⟩,⟨121,2873163173157602215274741760000⟩,⟨192,4417129345774757373856972800000⟩,⟨192,4247295529442195282759516160000⟩,⟨192,4082288843663082274978529280000⟩,⟨192,3922018818170777871235153920000⟩,⟨192,3766395822973223192619909120000⟩,⟨192,3615331068352940960592691200000⟩,⟨192,3468736604867035496982773760000⟩,⟨192,3326525323347192723988807680000⟩,⟨192,3188610954899680164178821120000⟩,⟨192,3054908070905346940490219520000⟩,⟨192,2925332083019623776229785600000⟩,⟨192,2799799243172522995073679360000⟩,⟨192,2678226643568638521067438080000⟩,⟨187,2495313010917652544484802560000⟩,⟨5,65219205769493334141173760000⟩,⟨192,2446634735281802192533585920000⟩,⟨192,2336453812380946187943936000000⟩,⟨192,2229909901287498190380072960000⟩,⟨192,2126924295578960125734420480000⟩,⟨192,2027419129107415520268779520000⟩,⟨192,1931317375999529500614328320000⟩,⟨42,409994715314379195953971200000⟩,⟨150,1428548135342169597817651200000⟩,⟨192,1749020207754301727110594560000⟩,⟨192,1662674942243198228370554880000⟩,⟨192,1579433389348229825660190720000⟩,⟨192,1499222724568969647457566720000⟩,⟨192,1421970963679572422610124800000⟩,⟨192,1347606962728774480334684160000⟩,⟨192,1276060418039893750217441280000⟩,⟨192,1207261866210829762213969920000⟩,⟨192,1141142684114063646649221120000⟩,⟨192,1077635088896658134217523200000⟩,⟨192,1016672137980257555982581760000⟩,⟨192,958187729061087843377479680000⟩,⟨192,902116600109956528204677120000⟩,⟨192,848394329372252742636011520000⟩,⟨192,796957335367947219212697600000⟩,⟨192,747742876891592290845327360000⟩,⟨192,700689053012321890813870080000⟩,⟨192,655734803073851552767672320000⟩,⟨192,612819906694478410725457920000⟩,⟨192,571884983767081199075328000000⟩,⟨192,532871494459120252574760960000⟩,⟨192,495721739212637506350612480000⟩,⟨192,460378858744256495899115520000⟩,⟨192,426786834045182357085880320000⟩,⟨192,394890486381201826145894400000⟩,⟨192,364635477292683239683522560000⟩,⟨192,335968308594576534672506880000⟩,⟨192,308836322376413248455966720000⟩,⟨192,283187701002306518746398720000⟩,⟨192,258971467110951083625676800000⟩,⟨192,236137483615623281545052160000⟩,⟨192,214636453704181051325153280000⟩,⟨192,194419920839063932155985920000⟩,⟨192,175440268757293063596933120000⟩,⟨192,157650721470471185576755200000⟩,⟨192,141005343264782638393589760000⟩,⟨192,125459038700993362714951680000⟩,⟨192,110967552614450899577733120000⟩,⟨192,97487470115084390388203520000⟩,⟨192,84976216587404576922009600000⟩,⟨192,73392057690503801324175360000⟩,⟨192,62694099358056006109102080000⟩,⟨192,52842287798316734160568320000⟩,⟨192,57805481844960909758300160000⟩,⟨192,67535096025997917259038720000⟩,⟨192,50252906004547343745024000000⟩,⟨192,36306027480202506047324160000⟩,⟨192,25294809856724142768783360000⟩,⟨192,16834967558793684980858880000⟩,⟨192,10557580032013256223621120000⟩,⟨192,6109091742905672505753600000⟩,⟨192,3151312178914442304552960000⟩,⟨192,1361415848403766565928960000⟩,⟨192,431942280658538704404480000⟩,⟨192,70796025884344603115520000⟩,⟨117,1483489954269285580800000⟩]
-theorem na6p:naS2.sound ntt3=true :=Kq
-theorem niF2:Licensed naS2 3 fees0:=license na6p Kq
-theorem niH9:Licensed naS2 3 fees1:=license na6p Kq
-theorem niK6:Licensed naS2 3 fees2:=license na6p Kq
-theorem niN3:Licensed naS2 3 fees3:=license na6p Kq
-theorem niQ0:Licensed naS2 3 fees4:=license na6p Kq
-def naH5:Shape:=⟨2,2,0,0⟩
-def ntt4:List Block:=[⟨219,17548124487449533943906304000000⟩,⟨312,23996392131381026305867776000000⟩,⟨468,33848345149595768005853184000000⟩,⟨351,23753680233925831594868736000000⟩,⟨131,8517265294843450129121280000000⟩,⟨74,4729123845162809984286720000000⟩,⟨67,4231057630817264633118720000000⟩,⟨75,4679481038368056488755200000000⟩,⟨68,4191240786361362119393280000000⟩,⟨30,1833597023047087502131200000000⟩,⟨38,2309011243854789166497792000000⟩,⟨38,2293925262014390130966528000000⟩,⟨39,2338664205824334291271680000000⟩,⟨38,2263529260150918133317632000000⟩,⟨39,2307587000652988340502528000000⟩,⟨38,2233364417022501456445440000000⟩,⟨39,2276746753921676155551744000000⟩,⟨55,3184416655466587996815360000000⟩,⟨55,3153699736426952141045760000000⟩,⟨63,3574894387581651185565696000000⟩,⟨80,4482185585379828805140480000000⟩,⟨80,4418486148092422080430080000000⟩,⟨65,3543474159499125302231040000000⟩,⟨41,2213787653872295951204352000000⟩,⟨16,859460447149256073019392000000⟩,⟨16,856964725035364301930496000000⟩,⟨8,427547755711319849828352000000⟩,⟨25,1332077629292387264102400000000⟩,⟨25,1326015379081512773222400000000⟩,⟨8,423047139814202013646848000000⟩,⟨25,1318037257465978119782400000000⟩,⟨8,420498516546357883305984000000⟩,⟨8,419881985654734854291456000000⟩,⟨8,419265968515727370485760000000⟩,⟨17,888897158427724103024640000000⟩,⟨41,2132405693545504730775552000000⟩,⟨126,6452973375033528252628992000000⟩,⟨162,8076899662826458013761536000000⟩,⟨191,9210508598341201208279040000000⟩,⟨230,10652039969178871993466880000000⟩,⟨274,12079223609545889611776000000000⟩,⟨330,13693637661310869417492480000000⟩,⟨445,17045529494098639501393920000000⟩,⟨352,12378148692857385608282112000000⟩,⟨368,11945491941764757096235008000000⟩,⟨493,14488120198396509842571264000000⟩,⟨167,4531664573050335601360896000000⟩,⟨184,4780842597516134637895680000000⟩,⟨163,4053778797927052216369152000000⟩,⟨129,3090051439996504748064768000000⟩,⟨117,2714067123733292212813824000000⟩,⟨664,13876885152367854373306368000000⟩,⟨1500,22858742283253413249024000000000⟩,⟨1500,13372247923975648641024000000000⟩,⟨1500,6550795492332828033024000000000⟩,⟨1500,2233213515940951425024000000000⟩,⟨1343,257930460871299126263808000000⟩]
-theorem na6q:naH5.sound ntt4=true :=Kq
-theorem niF3:Licensed naH5 3 fees0:=license na6q Kq
-theorem niI0:Licensed naH5 3 fees1:=license na6q Kq
-theorem niK7:Licensed naH5 3 fees2:=license na6q Kq
-theorem niN4:Licensed naH5 3 fees3:=license na6q Kq
-theorem niQ1:Licensed naH5 3 fees4:=license na6q Kq
-def naV7:Shape:=⟨9,0,0,0⟩
-def ntt5:List Block:=[⟨1500,111002998858880201588736000000000⟩,⟨1500,88576976027981722484736000000000⟩,⟨1500,66150953197083243380736000000000⟩,⟨1500,43724930366184764276736000000000⟩,⟨1500,29885202311289083248508928000000⟩,⟨1500,6442790463251044171776000000000⟩,⟨780,89452485993813017886720000000⟩]
-theorem na3t:naV7.sound ntt5=true :=Kq
-theorem niF4:Licensed naV7 3 fees0:=license na3t Kq
-theorem niI1:Licensed naV7 3 fees1:=license na3t Kq
-theorem niK8:Licensed naV7 3 fees2:=license na3t Kq
-theorem niN5:Licensed naV7 3 fees3:=license na3t Kq
-theorem niQ2:Licensed naV7 3 fees4:=license na3t Kq
-def naV8:Shape:=⟨0,0,0,31⟩
-def ntt6:List Block:=[⟨192,15475527982006704033906032640000⟩,⟨192,15139123733968736248355880960000⟩,⟨7,545591274405803411326894080000⟩,⟨185,14257128211524965051478835200000⟩,⟨15,1142295044607250113547468800000⟩,⟨9,684391467443926334381752320000⟩,⟨70,5297812603073393491397836800000⟩,⟨26,1956370281375379833826836480000⟩,⟨72,5385445841392850904101683200000⟩,⟨172,12673741206477628743674757120000⟩,⟨20,1456169783377204148030668800000⟩,⟨50,3624454747232440610291712000000⟩,⟨9,649979021172464297725132800000⟩,⟨8,577138592581182950804029440000⟩,⟨125,8941934380830777247334400000000⟩,⟨32,2266211821743563982986280960000⟩,⟨79,5554699464184998947696148480000⟩,⟨81,5636191207850334389922693120000⟩,⟨58,3999006146170967179823677440000⟩,⟨134,9121692099569962355231293440000⟩,⟨32,2154077072397574721136230400000⟩,⟨87,5809158634820040923645214720000⟩,⟨18,1193271245909059417366855680000⟩,⟨26,1718394207690100864871301120000⟩,⟨29,1909392836886185822485217280000⟩,⟨93,6071456063527043102244864000000⟩,⟨70,4517851907549166423500390400000⟩,⟨29,1858581778588784438209413120000⟩,⟨32,2041942323051585459286179840000⟩,⟨35,2222674709326589857038336000000⟩,⟨8,506470339087095968075612160000⟩,⟨9,569081026954349486014464000000⟩,⟨44,2771533519113726435805102080000⟩,⟨8,502017071046662800775577600000⟩,⟨35,2189457710008604756685619200000⟩,⟨21,1308308803038411414723624960000⟩,⟨14,869970109122794510112522240000⟩,⟨35,2167100114313807092986675200000⟩,⟨52,3199049605975765511503872000000⟩,⟨35,2139312816807415710960844800000⟩,⟨18,1095865133073847065398476800000⟩,⟨26,1577696489150349689805864960000⟩,⟨12,726086985145078812086108160000⟩,⟨40,2410799379249886011614822400000⟩,⟨53,3171819261346985152252477440000⟩,⟨52,3087060865417987173171855360000⟩,⟨9,531794032664984892596551680000⟩,⟨34,2002328902445223026023464960000⟩,⟨4,234874564426024351645040640000⟩,⟨49,2865363888500555545891307520000⟩,⟨9,523909558101595022622720000000⟩,⟨26,1509364376267637483365990400000⟩,⟨35,2022095136521833674139238400000⟩,⟨43,2468984764469609664137134080000⟩,⟨30,1712555033651891431597670400000⟩,⟨49,2779510721032532517287362560000⟩,⟨52,2925721154444916685744373760000⟩,⟨52,2901045669237270611196641280000⟩,⟨35,1938733244002659528061747200000⟩,⟨4,220857720757775693913784320000⟩,⟨14,771852203445053905993728000000⟩,⟨35,1921805350119455582689689600000⟩,⟨8,437700199839750991081635840000⟩,⟨70,3804963999109332346699776000000⟩,⟨52,2797598442789831298669608960000⟩,⟨13,695544066133763125519319040000⟩,⟨66,3507433413442295440378429440000⟩,⟨9,475206501683988846638530560000⟩,⟨104,5437653403100076121380618240000⟩,⟨13,672766695172859056706027520000⟩,⟨118,6036120170544658349709066240000⟩,⟨35,1765940968704294727188480000000⟩,⟨39,1954594626112298602655907840000⟩,⟨118,5829371726437990648173035520000⟩,⟨74,3590879790885293245830266880000⟩,⟨48,2302499715574888507008614400000⟩,⟨26,1238408567545216164774543360000⟩,⟨118,5542938986165211436669992960000⟩,⟨74,3411252479188804587769036800000⟩,⟨118,5336190542058543735133962240000⟩,⟨22,980829636552393206075228160000⟩,⟨170,7430209136656987331277619200000⟩,⟨143,6045891867570185781525872640000⟩,⟨49,2028742657601226970276823040000⟩,⟨108,4394148022345359610879672320000⟩,⟨84,3344082254788085355372871680000⟩,⟨192,7401826029095477180702392320000⟩,⟨160,5911212890328338925512294400000⟩,⟨32,1154208890729170469639946240000⟩,⟨192,6729017533019541609602088960000⟩,⟨3,102471675793949392085975040000⟩,⟨35,1189434394002726398951424000000⟩,⟨154,5100707215184898033014538240000⟩,⟨192,6056209036943606038501785600000⟩,⟨192,5719804788905638252951633920000⟩,⟨46,1320416640675313622828974080000⟩,⟨146,4062983900192356844572508160000⟩,⟨192,5046996292829702681851330560000⟩,⟨151,3732932506304348616366489600000⟩,⟨41,977659538487386279934689280000⟩,⟨192,4374187796753767110751027200000⟩,⟨192,4037783548715799325200875520000⟩,⟨192,3701379300677831539650723840000⟩,⟨192,3364975052639863754100572160000⟩,⟨192,3028570804601895968550420480000⟩,⟨192,2692166556563928183000268800000⟩,⟨10,131000203398556712455372800000⟩,⟨182,2224762105127403684994744320000⟩,⟨185,1951644424347278692378214400000⟩,⟨7,67713636140713919521751040000⟩,⟨192,1682953812450024826349813760000⟩,⟨192,1346549564412057040799662080000⟩,⟨192,1010145316374089255249510400000⟩,⟨192,673741068336121469699358720000⟩,⟨192,337336820298153684149207040000⟩,⟨97,42517111507395799355228160000⟩]
-theorem ready18:naV8.sound ntt6=true :=Kq
-theorem niF5:Licensed naV8 3 fees0:=license ready18 Kq
-theorem niI2:Licensed naV8 3 fees1:=license ready18 Kq
-theorem niK9:Licensed naV8 3 fees2:=license ready18 Kq
-theorem niN6:Licensed naV8 3 fees3:=license ready18 Kq
-theorem niQ3:Licensed naV8 3 fees4:=license ready18 Kq
-def naV9:Shape:=⟨0,0,35001,0⟩
-def ntt7:List Block:=[⟨3,238962427358725413495845683200⟩,⟨2,154737831679299663631928524800⟩,⟨1,75997779871694648206373683200⟩,⟨3,222508795743263210180758732800⟩,⟨1,72341417290480825247465472000⟩,⟨1,71427326645177369507738419200⟩,⟨1,70513235999873913768011366400⟩,⟨2,138284200063837460316841574400⟩,⟨1,67770964063963546548830208000⟩,⟨1,66856873418660090809103155200⟩,⟨2,130971474901409814399025152000⟩,⟨1,64114601482749723589921996800⟩,⟨1,63200510837446267850194944000⟩,⟨1,62286420192142812110467891200⟩,⟨1,61372329546839356370740838400⟩,⟨1,60458238901535900631013785600⟩,⟨1,59544148256232444891286732800⟩,⟨1,58630057610928989151559680000⟩,⟨1,57715966965625533411832627200⟩,⟨1,56801876320322077672105574400⟩,⟨1,55887785675018621932378521600⟩,⟨1,54973695029715166192651468800⟩,⟨1,54059604384411710452924416000⟩,⟨1,53145513739108254713197363200⟩,⟨1,52231423093804798973470310400⟩,⟨1,51317332448501343233743257600⟩,⟨1,50403241803197887494016204800⟩,⟨1,49489151157894431754289152000⟩,⟨1,48575060512590976014562099200⟩,⟨1,47660969867287520274835046400⟩,⟨2,92579667798664673330488934400⟩,⟨1,44918697931377153055653888000⟩,⟨3,129271549922310724728599347200⟩,⟨2,81610580055023204453764300800⟩,⟨4,152252072366404940030803968000⟩,⟨2,70641492311381735577039667200⟩,⟨1,33949610187735684178929254400⟩,⟨5,156036691259126584798740480000⟩,⟨5,133184425126540191305564160000⟩,⟨12,226405374482743973681194598400⟩,⟨4,46217557511204074222465843200⟩,⟨11,51685804918276105584299212800⟩]
-theorem na3u:naV9.sound ntt7=true :=Kq
-theorem niF6:Licensed naV9 3 fees0:=license na3u Kq
-theorem niI3:Licensed naV9 3 fees1:=license na3u Kq
-theorem niL0:Licensed naV9 3 fees2:=license na3u Kq
-theorem niN7:Licensed naV9 3 fees3:=license na3u Kq
-theorem niQ4:Licensed naV9 3 fees4:=license na3u Kq
-def naS3:Shape:=⟨5,1,0,1⟩
-def ntt8:List Block:=[⟨192,15443941564804287110593904640000⟩,⟨139,10933453385679270253724467200000⟩,⟨53,4114786427900022712637030400000⟩,⟨121,9283289332588321478092554240000⟩,⟨8,608366832329160009683435520000⟩,⟨62,4692245774019372087204741120000⟩,⟨1,75351663258408990938234880000⟩,⟨21,1580043302110085181485875200000⟩,⟨171,12696878190291734434338570240000⟩,⟨47,3437375568907703805939548160000⟩,⟨63,4572391564387444363556290560000⟩,⟨7,505569635066510599374766080000⟩,⟨8,577186179397967507509739520000⟩,⟨67,4808659233233090732029378560000⟩,⟨77,5470866764455077454404648960000⟩,⟨72,5062262026194843127063511040000⟩,⟨43,2998845709155916240312074240000⟩,⟨87,6011870467315350235258552320000⟩,⟨105,7157366948407840084556513280000⟩,⟨51,3437923194886058427558297600000⟩,⟨82,5475230616103890999216537600000⟩,⟨18,1193270936033389487004057600000⟩,⟨24,1586225556900482559179489280000⟩,⟨17,1120259726747096479208570880000⟩,⟨101,6599251896511787022172815360000⟩,⟨68,4388969267222098405832294400000⟩,⟨23,1474710417885403926257172480000⟩,⟨37,2362021734436663028530544640000⟩,⟨34,2159289967875573833308569600000⟩,⟨9,569781355083536081729617920000⟩,⟨9,569036093655815023121694720000⟩,⟨42,2645601458999612830091182080000⟩,⟨9,564797153094203421974200320000⟩,⟨35,2189365622618824797318512640000⟩,⟨17,1059348054818474331226767360000⟩,⟨17,1056706650618100907285053440000⟩,⟨36,2229013803778785840717987840000⟩,⟨52,3198858668150042611607961600000⟩,⟨36,2200232220905348672603258880000⟩,⟨17,1034925528782610843897692160000⟩,⟨27,1638356532184295004453765120000⟩,⟨7,423685710200504057691340800000⟩,⟨45,2713207150007476497792368640000⟩,⟨54,3231935496434822700947374080000⟩,⟨54,3205979608263125486439628800000⟩,⟨9,531813991386278530388459520000⟩,⟨30,1767547999741197104309698560000⟩,⟨6,352556174328991334828605440000⟩,⟨55,3217001569409184590946631680000⟩,⟨8,465714081579861864075755520000⟩,⟨28,1625586108877146419470172160000⟩,⟨36,2079975650850559840363315200000⟩,⟨46,2641329972626407833129615360000⟩,⟨13,743133053696974987869388800000⟩,⟨70,3976394096025875538518999040000⟩,⟨55,3094742338331767251110461440000⟩,⟨56,3124432192833193946162135040000⟩,⟨11,610587496228446419177963520000⟩,⟨27,1494365820428014506163077120000⟩,⟨19,1047884314760039252546519040000⟩,⟨37,2031867143258458695292846080000⟩,⟨10,547171129025707672073502720000⟩,⟨76,4131055268083201896401633280000⟩,⟨23,1240659153662991900326461440000⟩,⟨35,1879508710696602530545827840000⟩,⟨86,4575080626161400892898017280000⟩,⟨10,528024007164676441097502720000⟩,⟨61,3203163567023013245487513600000⟩,⟨55,2862019039239959438567669760000⟩,⟨137,7022399646984464399691939840000⟩,⟨11,557290269190484596728299520000⟩,⟨40,2018343337774267558430638080000⟩,⟨141,7013235000157286259726581760000⟩,⟨41,2009880734166951290441072640000⟩,⟨143,6907437004511997557523578880000⟩,⟨8,381749522471149485104824320000⟩,⟨23,1094785469484856368098181120000⟩,⟨169,7920169901279437903649832960000⟩,⟨61,2805568934816820021402009600000⟩,⟨131,5930904858647626074229309440000⟩,⟨41,1830053413282460347669708800000⟩,⟨151,6633510108512042507533516800000⟩,⟨192,8196165683342542786721218560000⟩,⟨53,2216120684550184160628572160000⟩,⟨139,5718100856190589151587860480000⟩,⟨67,2708057681151129544082227200000⟩,⟨125,4969614810514401495411425280000⟩,⟨192,7426460068837281762131312640000⟩,⟨192,7180525940020620459481497600000⟩,⟨85,3101700546735755572504166400000⟩,⟨107,3838111361288515724165775360000⟩,⟨192,6704259910701087624596029440000⟩,⟨27,924189322616324224269189120000⟩,⟨52,1767129757518995589786992640000⟩,⟨113,3782492940812732165876613120000⟩,⟨192,6248410446706276085126922240000⟩,⟨192,6027997530961000848398745600000⟩,⟨192,5812515751741596363742248960000⟩,⟨192,5601907722121561910925066240000⟩,⟨26,742664963989075328744325120000⟩,⟨166,4653451226229450626744156160000⟩,⟨192,5195084039194246148747427840000⟩,⟨192,4998754287254609327790489600000⟩,⟨192,4807070087649631515479900160000⟩,⟨101,2453334930993958690872360960000⟩,⟨91,2166639797679499229579182080000⟩,⟨192,4437411633664362937114951680000⟩,⟨192,4259324361004750145653309440000⟩,⟨192,4085656604121152312023449600000⟩,⟨192,3916352191484231387955855360000⟩,⟨192,3751355086608778510954659840000⟩,⟨192,3590609388053714004297646080000⟩,⟨192,3434059329422087377036247040000⟩,⟨192,3281649279361077323995545600000⟩,⟨192,3133323741561991725774274560000⟩,⟨192,2989027354760267648744816640000⟩,⟨192,2848704892735471345053204480000⟩,⟨192,2712301264311298252619120640000⟩,⟨192,2579761513355572995135897600000⟩,⟨13,169976311720049913460162560000⟩,⟨179,2281054507060199468610355200000⟩,⟨192,2326054494541410408663613440000⟩,⟨192,2204777989639268255929466880000⟩,⟨192,2087146888118164290656010240000⟩,⟨192,1973106909066569065404825600000⟩,⟨93,915782125253849420904529920000⟩,⟨99,946821781363232897606615040000⟩,⟨192,1755583869946432974083850240000⟩,⟨192,1651992923275479142005473280000⟩,⟨192,1551777325869208117932195840000⟩,⟨192,1454883472036736383293849600000⟩,⟨192,1361257891131309605293916160000⟩,⟨192,1270847247550302636909527040000⟩,⟨192,1183598340735219516891463680000⟩,⟨192,1099458105171693469764157440000⟩,⟨192,1018373610389486905825689600000⟩,⟨192,940292060962491421147791360000⟩,⟨192,865160796508727797575843840000⟩,⟨192,792927291690346002728878080000⟩,⟨192,723539156213625189999575040000⟩,⟨192,656944134828973698554265600000⟩,⟨192,593090107330929053332930560000⟩,⟨192,531925088558157965049200640000⟩,⟨192,473397228393456330190356480000⟩,⟨192,417454811763749231017328640000⟩,⟨192,367570167245310136815452160000⟩,⟨192,609843329137645695003525120000⟩,⟨192,489513257868897232339599360000⟩,⟨192,386207249163718935262003200000⟩,⟨192,298611688705832565882224640000⟩,⟨192,225416713404770602246471680000⟩,⟨192,165316211395876238335672320000⟩,⟨192,117007822040303384065474560000⟩,⟨192,79192935925016665286246400000⟩,⟨192,50576694862791423783075840000⟩,⟨192,29867991892213717275770880000⟩,⟨192,15779471277680319418859520000⟩,⟨192,7027528509398719801589760000⟩,⟨192,2332310303387123947929600000⟩,⟨192,417714601474453316567040000⟩,⟨132,11884562223561721774080000⟩]
-theorem na6r:naS3.sound ntt8=true :=Kq
-theorem niF8:Licensed naS3 3 fees0:=license na6r Kq
-theorem niI5:Licensed naS3 3 fees1:=license na6r Kq
-theorem niL2:Licensed naS3 3 fees2:=license na6r Kq
-theorem niN9:Licensed naS3 3 fees3:=license na6r Kq
-theorem niQ6:Licensed naS3 3 fees4:=license na6r Kq
-def naW0:Shape:=⟨4,1,326,0⟩
-def ntt9:List Block:=[⟨192,15314244568233919158355388006400⟩,⟨9,701870375101888722121850880000⟩,⟨105,8084303549598653964621014630400⟩,⟨5,380212668855450427124809728000⟩,⟨37,2800214569261303968465027072000⟩,⟨14,1053430367253372491445986918400⟩,⟨22,1648637130569534187337403596800⟩,⟨110,8120297866077459502063445606400⟩,⟨38,2758011453498373550600984985600⟩,⟨5,361109037946825676116367769600⟩,⟨5,360689322469551108387884236800⟩,⟨34,2441718895666893853335434035200⟩,⟨53,3768197382100851661238737305600⟩,⟨44,3093366113697618818691327590400⟩,⟨78,5406485337638810666605530316800⟩,⟨17,1165325973397097785386939187200⟩,⟨78,5287654516989143266571766988800⟩,⟨51,3405204806686163829129845145600⟩,⟨10,662890600042762172086576742400⟩,⟨15,991397148565535971770315571200⟩,⟨38,2495825813234251737474387148800⟩,⟨34,2214089072424834936542724096000⟩,⟨41,2646186989220169788757023129600⟩,⟨36,2302199669659151131971040051200⟩,⟨22,1397156088954104036656821043200⟩,⟨5,316506021172609797885159014400⟩,⟨5,316130251810467737235161088000⟩,⟨26,1637755000339880872961468006400⟩,⟨6,376490473414299658642902220800⟩,⟨17,1063769813873914863102905548800⟩,⟨3,187274237141550103306960896000⟩,⟨22,1369193446611217445410661990400⟩,⟨21,1300181456102010307082492313600⟩,⟨32,1968560651850286627767346790400⟩,⟨21,1283587541979016508235133747200⟩,⟨11,669742006134239748927966412800⟩,⟨16,970977786956939502635109580800⟩,⟨33,1990722328543671783917145292800⟩,⟨32,1915127998264158361832757657600⟩,⟨1,59604446273978587152384000000⟩,⟨32,1899708469178290384120263475200⟩,⟨6,354537202700829483856782950400⟩,⟨21,1236771866676751522697104588800⟩,⟨34,1988878607282331302163893452800⟩,⟨5,291075976788520472952097996800⟩,⟨17,986981654286218258520735744000⟩,⟨22,1271122908818497527460803379200⟩,⟨28,1607802790509113380212886732800⟩,⟨27,1539827611016243113023543705600⟩,⟨24,1360077849777378375069165158400⟩,⟨34,1912890827518186280833253376000⟩,⟨34,1896693090760470441423509913600⟩,⟨23,1273920288710401209249261158400⟩,⟨11,606666291847800851731238092800⟩,⟨23,1263076263028573460066716876800⟩,⟨6,328295834841840968503001088000⟩,⟨37,2013540179168058159794946048000⟩,⟨9,486941434190976808925960601600⟩,⟨36,1936692986686927361633746944000⟩,⟨52,2766357574700610383657828352000⟩,⟨6,316843327059323692972179456000⟩,⟨72,3764443116310022232327861043200⟩,⟨17,878728796489116424693219328000⟩,⟨73,3729931068525832052349507993600⟩,⟨24,1210983721325482182716384870400⟩,⟨95,4720009884958515211773699686400⟩,⟨16,783496449990888854289304780800⟩,⟨88,4250880369587206821801767731200⟩,⟨19,904934812849711976525384908800⟩,⟨69,3248282107351759757411863756800⟩,⟨72,3326477439535508324002155724800⟩,⟨105,4737353017570144939295834112000⟩,⟨15,665867807056905072208301260800⟩,⟨192,8286925119583237271261282304000⟩,⟨35,1464091210117051373483930419200⟩,⟨126,5154344393265389402617046630400⟩,⟨31,1240528612091665995438568243200⟩,⟨192,7445508499075736896845801062400⟩,⟨142,5248958704273395550614690201600⟩,⟨50,1797295251163369663328550912000⟩,⟨150,5236061349794433938289524736000⟩,⟨31,1053392537649869028076761907200⟩,⟨11,371445719969593829487240806400⟩,⟨192,6289147515671904221856792576000⟩,⟨192,5930702778683627577491639500800⟩,⟨161,4706337911381452982763572428800⟩,⟨31,878935621348521471791569305600⟩,⟨192,5252570951899919951102843289600⟩,⟨192,4932309248090506671448758681600⟩,⟨102,2494210370072395925902550630400⟩,⟨90,2129995300934448800262822297600⟩,⟨192,4327980508162111732083641548800⟩,⟨192,4043357084877552812292990566400⟩,⟨192,3770061764282480596141316505600⟩,⟨192,3507823947314275219234986393600⟩,⟨192,3256376072718384323438837760000⟩,⟨192,3015453617048323056876178636800⟩,⟨192,2784795094665674073928787558400⟩,⟨148,1995502876719189481228153651200⟩,⟨44,568639181020898054008759910400⟩,⟨192,2353239096249281107699276185600⟩,⟨192,2151833837979039964473065472000⟩,⟨192,1959676948523216784973941964800⟩,⟨3,29143970428266747795131596800⟩,⟨189,1747378160855465007080905113600⟩,⟨192,1602126127470572566111951257600⟩,⟨192,1436248716101794416872757657600⟩,⟨192,1278652714003520011607998464000⟩,⟨192,1129103975809939561025686732800⟩,⟨192,987371393963310782092306022400⟩,⟨192,853226898713958898032810393600⟩,⟨192,726445458120276638330624409600⟩,⟨192,606805078048724238727643136000⟩,⟨192,494086802173829441224232140800⟩,⟨192,388074711978187494079227494400⟩,⟨192,288555926752461151809935769600⟩,⟨192,195320603595380675192134041600⟩,⟨192,108161937413743831260069888000⟩,⟨162,27802832601819339174680985600⟩]
-theorem na3v:naW0.sound ntt9=true :=Kq
-theorem niF9:Licensed naW0 3 fees0:=license na3v Kq
-theorem niI6:Licensed naW0 3 fees1:=license na3v Kq
-theorem niL3:Licensed naW0 3 fees2:=license na3v Kq
-theorem niO0:Licensed naW0 3 fees3:=license na3v Kq
-theorem niQ7:Licensed naW0 3 fees4:=license na3v Kq
-def naS4:Shape:=⟨1,2,43,0⟩
-def ntu0:List Block:=[⟨219,17547757772135817598112366592000⟩,⟨312,23994670652765531349581719142400⟩,⟨467,33773739576576532244384396083200⟩,⟨350,23686460315051806948082319360000⟩,⟨445,28182690433190171317701967872000⟩,⟨442,25934677497344627594623608422400⟩,⟨388,21145987690738403063582529945600⟩,⟨370,18810849823916624320727089152000⟩,⟨421,19861315960250445698385208934400⟩,⟨273,12034905264803117605783496294400⟩,⟨330,13694151184160893423687041024000⟩,⟨445,17045256032173708293972688896000⟩,⟨352,12377280084184282526232713625600⟩,⟨368,11944089498890442279889561190400⟩,⟨659,18989761046233893994957897728000⟩,⟨347,8834718107253889009433129779200⟩,⟨246,5804042663589277375738046054400⟩,⟨664,13876285264708672021462096281600⟩,⟨1500,22856958217832155154212454400000⟩,⟨1500,13372238226651972355876454400000⟩,⟨1500,6553523715366767298340454400000⟩,⟨1500,2237382265117122381604454400000⟩,⟨1348,260019761442567173932371148800⟩]
-theorem na6s:naS4.sound ntu0=true :=Kq
-theorem niG0:Licensed naS4 3 fees0:=license na6s Kq
-theorem niI7:Licensed naS4 3 fees1:=license na6s Kq
-theorem niL4:Licensed naS4 3 fees2:=license na6s Kq
-theorem niO1:Licensed naS4 3 fees3:=license na6s Kq
-theorem niQ8:Licensed naS4 3 fees4:=license na6s Kq
-def naS5:Shape:=⟨1,2,32,1⟩
-def ntu1:List Block:=[⟨219,17547600695296995542733944782848⟩,⟨311,23918970297439301010038093512704⟩,⟨468,33847278452753998673463597858816⟩,⟨350,23685237806778671005666262384640⟩,⟨205,13246444541543675156985840402432⟩,⟨240,14934955120193517705911542480896⟩,⟨114,6881477031957746571430324076544⟩,⟨116,6863800292848633799676839067648⟩,⟨212,12188743910532257588103239172096⟩,⟨224,12388660183515178151947209277440⟩,⟨164,8757490005450748975320561352704⟩,⟨208,10734502293031467986616091410432⟩,⟨162,8077284808242727424815704047616⟩,⟨191,9210917674756859211091267289088⟩,⟨231,10697791663450945309078330540032⟩,⟨273,12034523950248160048110064631808⟩,⟨331,13734583328978460610005276033024⟩,⟨444,17006931189087900423071031361536⟩,⟨353,12413599728286301031626409246720⟩,⟨368,11944974362173435551256600903680⟩,⟨493,14488474768435434473406955782144⟩,⟨168,4558646561557699836982906060800⟩,⟨184,4780253955528637143970222178304⟩,⟨163,4053425172683182402038159900672⟩,⟨64,1545861259773863287476606468096⟩,⟨65,1544020695177324174895843639296⟩,⟨117,2713996532011786928115394019328⟩,⟨665,13896935039026014057695664930816⟩,⟨1387,21503327672880950356183829446656⟩,⟨1500,14001259722196239154620766617600⟩,⟨1500,6985624998489917718997342617600⟩,⟨1500,2480953311320179639789918617600⟩,⟨1456,330270593042532553177065062400⟩]
-theorem na6t:naS5.sound ntu1=true :=Kq
-theorem niG1:Licensed naS5 3 fees0:=license na6t Kq
-theorem niI8:Licensed naS5 3 fees1:=license na6t Kq
-theorem niL5:Licensed naS5 3 fees2:=license na6t Kq
-theorem niO2:Licensed naS5 3 fees3:=license na6t Kq
-theorem niQ9:Licensed naS5 3 fees4:=license na6t Kq
-def naS6:Shape:=⟨1,2,21,2⟩
-def ntu2:List Block:=[⟨219,17547436466995291832109610303488⟩,⟨311,23918228748965936017345477607424⟩,⟨467,33775612870946201582487195746304⟩,⟨350,23687068356991131035965554032640⟩,⟨205,13247292277024127887032582930432⟩,⟨240,14935773581906877804055385604096⟩,⟨230,13745914517742014057015834836992⟩,⟨212,12189227158161246467646278074368⟩,⟨224,12389084326310420319543459053568⟩,⟨164,8757756145732209011967627362304⟩,⟨209,10785415441894867679601868406784⟩,⟨161,8026876725751467976536530878464⟩,⟨191,9211146569865248588330264690688⟩,⟨231,10698057249983961652499763953664⟩,⟨273,12034841162631807554773740158976⟩,⟨331,13735001944442336639377599627264⟩,⟨444,17007603083169638732479072567296⟩,⟨353,12414259661708959909090085044224⟩,⟨369,11976923444372924047839433064448⟩,⟨492,14458725139500895292435931070464⟩,⟨168,4559182005743501338972952985600⟩,⟨184,4780881005721907588612467720192⟩,⟨164,4078370109707852477484507070464⟩,⟨64,1545703526668028122034262245376⟩,⟨64,1520314594408506721318320734208⟩,⟨39,914091198166331609694368956416⟩,⟨79,1823209686580384216331892817920⟩,⟨664,13877012231106105674174647762944⟩,⟨1389,21535142141477586164498720096256⟩,⟨1500,13998544076320283747227867545600⟩,⟨1500,6984955135100364815276251545600⟩,⟨1500,2480644018081791996860635545600⟩,⟨1455,329949381671511623377886380032⟩]
-theorem na6u:naS6.sound ntu2=true :=Kq
-theorem niG2:Licensed naS6 3 fees0:=license na6u Kq
-theorem niI9:Licensed naS6 3 fees1:=license na6u Kq
-theorem niL6:Licensed naS6 3 fees2:=license na6u Kq
-theorem niO3:Licensed naS6 3 fees3:=license na6u Kq
-theorem niR0:Licensed naS6 3 fees4:=license na6u Kq
-def naS7:Shape:=⟨1,2,10,3⟩
-def ntu3:List Block:=[⟨530,41464661745525976874757638062080⟩,⟨467,33773066183249669823190336143360⟩,⟨349,23618417860913613295727434137600⟩,⟨445,28182921280024312162592477675520⟩,⟨441,25877082640112946496070906019840⟩,⟨388,21148066662471425225363372113920⟩,⟨370,18812372257830218600357273272320⟩,⟨421,19862803528039237350263445258240⟩,⟨274,12078758841617941780010023649280⟩,⟨330,13692623866328983985358787706880⟩,⟨444,17007166521166713895835849195520⟩,⟨352,12379256546734300425555510558720⟩,⟨369,11977703235549769332175287091200⟩,⟨660,19017505463958332560869599477760⟩,⟨347,8833914520982545204608443351040⟩,⟨246,5803870961822515999761835622400⟩,⟨664,13877382369127283788474794639360⟩,⟨1500,22866249641826982107807842304000⟩,⟨1500,13386422712234783148376162304000⟩,⟨1500,6566530205420813785104482304000⟩,⟨1500,2244777541862391137992802304000⟩,⟨1349,261485566060894089147275673600⟩]
-theorem na6v:naS7.sound ntu3=true :=Kq
-theorem niG3:Licensed naS7 3 fees0:=license na6v Kq
-theorem niJ0:Licensed naS7 3 fees1:=license na6v Kq
-theorem niL7:Licensed naS7 3 fees2:=license na6v Kq
-theorem niO4:Licensed naS7 3 fees3:=license na6v Kq
-theorem niR1:Licensed naS7 3 fees4:=license na6v Kq
-def naS8:Shape:=⟨1,2,0,4⟩
-def ntu4:List Block:=[⟨528,41310000236106609378585477120000⟩,⟨815,57320513310104478914759884800000⟩,⟨883,53872344483325489338290012160000⟩,⟨756,39852477935401815871900876800000⟩,⟨692,31804274374938711997934469120000⟩,⟨773,30660801927956903631551201280000⟩,⟨719,24287628597701084566467379200000⟩,⟨658,18960074477766439955091947520000⟩,⟨592,14613965185573610440863252480000⟩,⟨663,13856862731245292556512133120000⟩,⟨1500,22861011672278734024212480000000⟩,⟨1500,13379735772476362665492480000000⟩,⟨1500,6568131400648821386772480000000⟩,⟨1500,2254835084944590188052480000000⟩,⟨1367,268244274669158582640967680000⟩]
-theorem na6w:naS8.sound ntu4=true :=Kq
-theorem niG4:Licensed naS8 3 fees0:=license na6w Kq
-theorem niJ1:Licensed naS8 3 fees1:=license na6w Kq
-theorem niL8:Licensed naS8 3 fees2:=license na6w Kq
-theorem niO5:Licensed naS8 3 fees3:=license na6w Kq
-theorem niR2:Licensed naS8 3 fees4:=license na6w Kq
+theorem ng33:Licensed shape9 52 fees1:=license ready9 Kq
+theorem ng4u:Licensed shape9 53 fees2:=license ready9 Kq
+theorem ng4V:Licensed shape9 49 fees3:=license ready9 Kq
+theorem ng5m:Licensed shape9 34 fees4:=license ready9 Kq
+def na1s:Shape:=⟨62,30,0,0⟩
+def nt1Y:List Block:=[⟨182,11526661477734225234886656000000⟩,⟨195,6655685539170839581163520000000⟩,⟨131,2254859073236376425594880000000⟩,⟨455,1657901197470246811729920000000⟩]
+theorem nbt9:na1s.sound nt1Y=true :=Kq
+theorem ng3F:Licensed na1s 52 fees1:=license nbt9 Kq
+theorem ng36:Licensed na1s 53 fees2:=license nbt9 Kq
+theorem ng4x:Licensed na1s 49 fees3:=license nbt9 Kq
+theorem ng4Y:Licensed na1s 34 fees4:=license nbt9 Kq
+def na1t:Shape:=⟨53,32,0,0⟩
+def nt1Z:List Block:=[⟨361,17733249295799401358032896000000⟩,⟨541,3966549257269179706245120000000⟩]
+theorem nbu0:na1t.sound nt1Z=true :=Kq
+theorem ng3G:Licensed na1t 52 fees1:=license nbu0 Kq
+theorem ng37:Licensed na1t 53 fees2:=license nbu0 Kq
+theorem ng4y:Licensed na1t 49 fees3:=license nbu0 Kq
+theorem ng4Z:Licensed na1t 34 fees4:=license nbu0 Kq
+def na1u:Shape:=⟨35,34,0,0⟩
+def nt10:List Block:=[⟨353,17780561128419553494171648000000⟩,⟨496,4060871454827028903100416000000⟩]
+theorem nbu1:na1u.sound nt10=true :=Kq
+theorem ng3H:Licensed na1u 52 fees1:=license nbu1 Kq
+theorem ng38:Licensed na1u 53 fees2:=license nbu1 Kq
+theorem ng4z:Licensed na1u 49 fees3:=license nbu1 Kq
+theorem ng40:Licensed na1u 34 fees4:=license nbu1 Kq
+def na1v:Shape:=⟨0,38,0,0⟩
+def nt11:List Block:=[⟨335,17611343542070307811491840000000⟩,⟨425,4013916048900355601203200000000⟩]
+theorem nbu2:na1v.sound nt11=true :=Kq
+theorem ng3I:Licensed na1v 52 fees1:=license nbu2 Kq
+theorem ng39:Licensed na1v 53 fees2:=license nbu2 Kq
+theorem ng4A:Licensed na1v 49 fees3:=license nbu2 Kq
+theorem ng41:Licensed na1v 34 fees4:=license nbu2 Kq
+def na1w:Shape:=⟨6,1,0,0⟩
+def nt12:List Block:=[⟨192,15428967287483462854901760000000⟩,⟨116,9115186657335121818943488000000⟩,⟨76,5888648741794220451299328000000⟩,⟨86,6584532441300645093310464000000⟩,⟨7,532282877398555281063936000000⟩,⟨56,4238444751917157502156800000000⟩,⟨22,1655497872969653385953280000000⟩,⟨21,1575206111961800989212672000000⟩,⟨181,13374134742604393268379648000000⟩,⟨11,801159025945164594020352000000⟩,⟨47,3408242921495779520544768000000⟩,⟨7,505545532403155860455424000000⟩,⟨7,505016440140256965033984000000⟩,⟨131,9352960155906071819452416000000⟩,⟨2,141357309046945236910080000000⟩,⟨67,4710668311217845427503104000000⟩,⟨120,8317318705972549213224960000000⟩,⟨3,205974085308276346454016000000⟩,⟨141,9574106820542625780596736000000⟩,⟨51,3411787544618673320755200000000⟩,⟨25,1662583988516847585067008000000⟩,⟨16,1060656501811963811069952000000⟩,⟨22,1454083620381828513792000000000⟩,⟨109,7130892481998401581350912000000⟩,⟨20,1295216829893956369121280000000⟩,⟨43,2770929383973296483598336000000⟩,⟨55,3516874728632778381852672000000⟩,⟨31,1968778065448182947512320000000⟩,⟨8,506500300057363076874240000000⟩,⟨8,505856788377036342165504000000⟩,⟨40,2519648553262890363125760000000⟩,⟨7,439288275929849969246208000000⟩,⟨1,62717811804560014442496000000⟩,⟨32,2001628709566229728198656000000⟩,⟨32,1991419319681568479379456000000⟩,⟨32,1981241407581495566008320000000⟩,⟨48,2952847270877964691046400000000⟩,⟨32,1955934041411076772331520000000⟩,⟨15,913374335284288025001984000000⟩,⟨1,60815191895893420277760000000⟩,⟨25,1517139459508069028855808000000⟩,⟨49,2955858371521281820459008000000⟩,⟨49,2932453372458368906035200000000⟩,⟨49,2909168090617226408755200000000⟩,⟨8,472761978397193618325504000000⟩,⟨11,649037871593006856929280000000⟩,⟨23,1353319301739643379122176000000⟩,⟨50,2924464849296307008307200000000⟩,⟨8,465691898771145479946240000000⟩,⟨25,1451344405668424829632512000000⟩,⟨33,1906656176968842259464192000000⟩,⟨42,2411685998300315185053696000000⟩,⟨11,628868296098974835671040000000⟩,⟨65,3692742048243122050695168000000⟩,⟨51,2869579307353063165526016000000⟩,⟨51,2845273857474476727336960000000⟩,⟨25,1385897967505045148663808000000⟩,⟨9,497505916573784065179648000000⟩,⟨18,992756901806741315911680000000⟩,⟨34,1867034604273612910755840000000⟩,⟨9,492427871635350447194112000000⟩,⟨69,3750560915526715546533888000000⟩,⟨52,2797716504804290238873600000000⟩,⟨1,53558894377392943398912000000⟩,⟨79,4202624575963959172005888000000⟩,⟨8,422433733845402318274560000000⟩,⟨105,5491118414111517676929024000000⟩,⟨2,103634778874790718996480000000⟩,⟨135,6913235355597789578919936000000⟩,⟨36,1816358930433376274350080000000⟩,⟨19,954049972249410681176064000000⟩,⟨146,7226231469792412036497408000000⟩,⟨46,2238577590719624753184768000000⟩,⟨84,4041081446605789905027072000000⟩,⟨28,1333673634198194890997760000000⟩,⟨80,3773952224997588043038720000000⟩,⟨129,5972410353787259312406528000000⟩,⟨63,2866503931047401152315392000000⟩,⟨92,4127359918432166778765312000000⟩,⟨100,4408010590989817951027200000000⟩,⟨192,8238016491374230697410560000000⟩,⟨66,2764250044905402259734528000000⟩,⟨126,5182542697596681170976768000000⟩,⟨59,2384428850919649734819840000000⟩,⟨133,5277210923696578258010112000000⟩,⟨192,7382498099527349446901760000000⟩,⟨192,7109308229046132856061952000000⟩,⟨16,580295995753991019429888000000⟩,⟨176,6261714679229272264015872000000⟩,⟨115,3972506036968142016086016000000⟩,⟨45,1529193779709741620527104000000⟩,⟨32,1078846132471542155575296000000⟩,⟨192,6324854563355305445425152000000⟩,⟨192,6074877029411587306291200000000⟩,⟨192,5830553859128956437921792000000⟩,⟨192,5591825564318097903452160000000⟩,⟨3,85508723035313734680576000000⟩,⟨189,5273123933754383031336960000000⟩,⟨192,5130915648354438088753152000000⟩,⟨192,4908615050823006934794240000000⟩,⟨165,4044815758699796845559808000000⟩,⟨27,646855617306291521716224000000⟩,⟨192,4480025135714367449333760000000⟩,⟨192,4273616841758529244102656000000⟩,⟨192,4072387005949258814717952000000⟩,⟨192,3876276140097241224314880000000⟩,⟨192,3685224756013161536028672000000⟩,⟨192,3499173365507704812994560000000⟩,⟨192,3318062480391556118347776000000⟩,⟨192,3141832612475400515223552000000⟩,⟨192,2970424273569923066757120000000⟩,⟨192,2803777975485808836083712000000⟩,⟨192,2641834230033742886338560000000⟩,⟨69,910746655197622047866880000000⟩,⟨123,1573786893826788232790016000000⟩,⟨192,2331816444268496082173952000000⟩,⟨192,2183623427576685354024960000000⟩,⟨192,2039895010759663159345152000000⟩,⟨147,1467395478779216987160576000000⟩,⟨45,433176226848897574109184000000⟩,⟨192,1765594023992724622934016000000⟩,⟨192,1634902477664178407473152000000⟩,⟨192,1508437578453160978022400000000⟩,⟨192,1386139838170357397716992000000⟩,⟨192,1267949768626452729692160000000⟩,⟨192,1153807881632132037083136000000⟩,⟨192,1043654688998080383025152000000⟩,⟨192,937430702534982830653440000000⟩,⟨192,835076434053524443103232000000⟩,⟨192,736532395364390283509760000000⟩,⟨192,888949462944125458317312000000⟩,⟨192,1048679984157641939091456000000⟩,⟨192,838512670457577439494144000000⟩,⟨192,658499784720824175427584000000⟩,⟨192,506305063512468262748160000000⟩,⟨192,379592243397595817312256000000⟩,⟨192,276025060941292954976256000000⟩,⟨192,193267252708645791596544000000⟩,⟨192,128982555264740443029504000000⟩,⟨192,80834705174663025131520000000⟩,⟨192,46487439003499653758976000000⟩,⟨192,23604493316336444768256000000⟩,⟨192,9849604678259514015744000000⟩,⟨192,2886509654354977357824000000⟩,⟨192,378944809708950650880000000⟩,⟨78,2673969712933109760000000⟩]
+theorem nbu3:na1w.sound nt12=true :=Kq
+theorem ng3J:Licensed na1w 3 fees1:=license nbu3 Kq
+theorem ng4a:Licensed na1w 3 fees2:=license nbu3 Kq
+theorem ng4B:Licensed na1w 3 fees3:=license nbu3 Kq
+theorem ng42:Licensed na1w 3 fees4:=license nbu3 Kq
+def na1x:Shape:=⟨4,1,0,8⟩
+def nt13:List Block:=[⟨192,15426658947804492255020974080000⟩,⟨113,8878305026084417790887854080000⟩,⟨79,6119748763909640411928330240000⟩,⟨82,6277000450568919740779069440000⟩,⟨7,532319484377637362616238080000⟩,⟨57,4314052124442378976816005120000⟩,⟨21,1580202532909964902166691840000⟩,⟨25,1874761684035476337855037440000⟩,⟨177,13075158003200036334930493440000⟩,⟨15,1092226002924671979025858560000⟩,⟨43,3117462414630872199124746240000⟩,⟨8,577774053939821864642150400000⟩,⟨7,504980268143882818470543360000⟩,⟨133,9494195347806715679995330560000⟩,⟨1,70663334417598928807526400000⟩,⟨67,4710324905963630166131343360000⟩,⟨120,8317679961590816677216911360000⟩,⟨5,343284927070901915560181760000⟩,⟨141,9573646572026166477056901120000⟩,⟨51,3412260681280917148296806400000⟩,⟨27,1795713143826801812750991360000⟩,⟨16,1060615495837572364715950080000⟩,⟨23,1520068411140295071207260160000⟩,⟨110,7195880668354980244598292480000⟩,⟨16,1036531036222031705265930240000⟩,⟨48,3094240068548154317891174400000⟩,⟨56,3580973014932494112215531520000⟩,⟨33,2095683489973901594198016000000⟩,⟨8,506426766220050130678579200000⟩,⟨8,505796846328615171037593600000⟩,⟨39,2456755915518092860973383680000⟩,⟨1,62799800919253018544701440000⟩,⟨8,502029491957883829766062080000⟩,⟨33,2064260318990888722067619840000⟩,⟨33,2053655400006047611669708800000⟩,⟨32,1981327896417798831829155840000⟩,⟨50,3076017035660411900225126400000⟩,⟨33,2016995302368420913081221120000⟩,⟨2,121906686352008072438743040000⟩,⟨15,913082081924574243575562240000⟩,⟨25,1517021161686462453952020480000⟩,⟨50,3016195403459715680462438400000⟩,⟨51,3052120887767488625710202880000⟩,⟨50,2968491568033226480969318400000⟩,⟨1,59128627185757761023508480000⟩,⟨8,472707948679249926849822720000⟩,⟨34,2002337239565327469694156800000⟩,⟨51,2983328377206538419398246400000⟩,⟨9,523962933291933698194145280000⟩,⟨26,1509470061202173696532807680000⟩,⟨35,2022139290097672755609600000000⟩,⟨29,1666957965127860768567459840000⟩,⟨14,801982515509324777190850560000⟩,⟨79,4491991507073422718565089280000⟩,⟨52,2925884588484290362579353600000⟩,⟨47,2623610738716762618755809280000⟩,⟨7,389058964017800992724090880000⟩,⟨36,1993953353313196785779343360000⟩,⟨18,992647334035075076637327360000⟩,⟨36,1976666882076731134889164800000⟩,⟨8,437700921153193620209664000000⟩,⟨73,3967962450319005754251018240000⟩,⟨14,755632431026427818315612160000⟩,⟨41,2203076399891743578335477760000⟩,⟨82,4362337925985858504747909120000⟩,⟨10,528017417462580172742983680000⟩,⟨59,3097817872623122906913177600000⟩,⟨52,2705613988954797516033884160000⟩,⟨140,7170624883488862811974533120000⟩,⟨2,101245383768055010269593600000⟩,⟨38,1917328405490789526963486720000⟩,⟨152,7549904838992471652866457600000⟩,⟨23,1125923492144683410330746880000⟩,⟨138,6665620946721918903425433600000⟩,⟨30,1428812018007056773247139840000⟩,⟨1,47501789656014773865676800000⟩,⟨192,8974267930696716052542259200000⟩,⟨29,1330401717973491528216084480000⟩,⟨163,7357197006471515549498081280000⟩,⟨3,133507185609610270510940160000⟩,⟨189,8274235326132082578837995520000⟩,⟨192,8134592016828500880780165120000⟩,⟨7,291499300658841256997683200000⟩,⟨185,7576541503562899028713144320000⟩,⟨15,603656697376831386581729280000⟩,⟨177,7004326581335470391631544320000⟩,⟨192,7354314685365657672729231360000⟩,⟨192,7106931109521861884069806080000⟩,⟨26,943718270545606443561123840000⟩,⟨166,5922011206249943483854356480000⟩,⟨159,5507445547908206417915412480000⟩,⟨33,1123162005167732500400701440000⟩,⟨17,575956990976615328472104960000⟩,⟨175,5825506953550212244218839040000⟩,⟨192,6178198097586596206828584960000⟩,⟨192,5960710298968206737387028480000⟩,⟨192,5748901675659202681393643520000⟩,⟨165,4775491603474378747084800000000⟩,⟨27,767182591447330409160376320000⟩,⟨192,5341930664292432879707750400000⟩,⟨192,5146574731582662169916866560000⟩,⟨192,4956510884878266945377402880000⟩,⟨192,4771644452539698724963614720000⟩,⟨71,1718718430044388412644392960000⟩,⟨121,2873163173157602215274741760000⟩,⟨192,4417129345774757373856972800000⟩,⟨192,4247295529442195282759516160000⟩,⟨192,4082288843663082274978529280000⟩,⟨192,3922018818170777871235153920000⟩,⟨192,3766395822973223192619909120000⟩,⟨192,3615331068352940960592691200000⟩,⟨192,3468736604867035496982773760000⟩,⟨192,3326525323347192723988807680000⟩,⟨192,3188610954899680164178821120000⟩,⟨192,3054908070905346940490219520000⟩,⟨192,2925332083019623776229785600000⟩,⟨192,2799799243172522995073679360000⟩,⟨192,2678226643568638521067438080000⟩,⟨187,2495313010917652544484802560000⟩,⟨5,65219205769493334141173760000⟩,⟨192,2446634735281802192533585920000⟩,⟨192,2336453812380946187943936000000⟩,⟨192,2229909901287498190380072960000⟩,⟨192,2126924295578960125734420480000⟩,⟨192,2027419129107415520268779520000⟩,⟨192,1931317375999529500614328320000⟩,⟨42,409994715314379195953971200000⟩,⟨150,1428548135342169597817651200000⟩,⟨192,1749020207754301727110594560000⟩,⟨192,1662674942243198228370554880000⟩,⟨192,1579433389348229825660190720000⟩,⟨192,1499222724568969647457566720000⟩,⟨192,1421970963679572422610124800000⟩,⟨192,1347606962728774480334684160000⟩,⟨192,1276060418039893750217441280000⟩,⟨192,1207261866210829762213969920000⟩,⟨192,1141142684114063646649221120000⟩,⟨192,1077635088896658134217523200000⟩,⟨192,1016672137980257555982581760000⟩,⟨192,958187729061087843377479680000⟩,⟨192,902116600109956528204677120000⟩,⟨192,848394329372252742636011520000⟩,⟨192,796957335367947219212697600000⟩,⟨192,747742876891592290845327360000⟩,⟨192,700689053012321890813870080000⟩,⟨192,655734803073851552767672320000⟩,⟨192,612819906694478410725457920000⟩,⟨192,571884983767081199075328000000⟩,⟨192,532871494459120252574760960000⟩,⟨192,495721739212637506350612480000⟩,⟨192,460378858744256495899115520000⟩,⟨192,426786834045182357085880320000⟩,⟨192,394890486381201826145894400000⟩,⟨192,364635477292683239683522560000⟩,⟨192,335968308594576534672506880000⟩,⟨192,308836322376413248455966720000⟩,⟨192,283187701002306518746398720000⟩,⟨192,258971467110951083625676800000⟩,⟨192,236137483615623281545052160000⟩,⟨192,214636453704181051325153280000⟩,⟨192,194419920839063932155985920000⟩,⟨192,175440268757293063596933120000⟩,⟨192,157650721470471185576755200000⟩,⟨192,141005343264782638393589760000⟩,⟨192,125459038700993362714951680000⟩,⟨192,110967552614450899577733120000⟩,⟨192,97487470115084390388203520000⟩,⟨192,84976216587404576922009600000⟩,⟨192,73392057690503801324175360000⟩,⟨192,62694099358056006109102080000⟩,⟨192,52842287798316734160568320000⟩,⟨192,57805481844960909758300160000⟩,⟨192,67535096025997917259038720000⟩,⟨192,50252906004547343745024000000⟩,⟨192,36306027480202506047324160000⟩,⟨192,25294809856724142768783360000⟩,⟨192,16834967558793684980858880000⟩,⟨192,10557580032013256223621120000⟩,⟨192,6109091742905672505753600000⟩,⟨192,3151312178914442304552960000⟩,⟨192,1361415848403766565928960000⟩,⟨192,431942280658538704404480000⟩,⟨192,70796025884344603115520000⟩,⟨117,1483489954269285580800000⟩]
+theorem nbu4:na1x.sound nt13=true :=Kq
+theorem ng3K:Licensed na1x 3 fees1:=license nbu4 Kq
+theorem ng4b:Licensed na1x 3 fees2:=license nbu4 Kq
+theorem ng4C:Licensed na1x 3 fees3:=license nbu4 Kq
+theorem ng43:Licensed na1x 3 fees4:=license nbu4 Kq
+def naU3:Shape:=⟨2,2,0,0⟩
+def nt14:List Block:=[⟨219,17548124487449533943906304000000⟩,⟨312,23996392131381026305867776000000⟩,⟨468,33848345149595768005853184000000⟩,⟨351,23753680233925831594868736000000⟩,⟨131,8517265294843450129121280000000⟩,⟨74,4729123845162809984286720000000⟩,⟨67,4231057630817264633118720000000⟩,⟨75,4679481038368056488755200000000⟩,⟨68,4191240786361362119393280000000⟩,⟨30,1833597023047087502131200000000⟩,⟨38,2309011243854789166497792000000⟩,⟨38,2293925262014390130966528000000⟩,⟨39,2338664205824334291271680000000⟩,⟨38,2263529260150918133317632000000⟩,⟨39,2307587000652988340502528000000⟩,⟨38,2233364417022501456445440000000⟩,⟨39,2276746753921676155551744000000⟩,⟨55,3184416655466587996815360000000⟩,⟨55,3153699736426952141045760000000⟩,⟨63,3574894387581651185565696000000⟩,⟨80,4482185585379828805140480000000⟩,⟨80,4418486148092422080430080000000⟩,⟨65,3543474159499125302231040000000⟩,⟨41,2213787653872295951204352000000⟩,⟨16,859460447149256073019392000000⟩,⟨16,856964725035364301930496000000⟩,⟨8,427547755711319849828352000000⟩,⟨25,1332077629292387264102400000000⟩,⟨25,1326015379081512773222400000000⟩,⟨8,423047139814202013646848000000⟩,⟨25,1318037257465978119782400000000⟩,⟨8,420498516546357883305984000000⟩,⟨8,419881985654734854291456000000⟩,⟨8,419265968515727370485760000000⟩,⟨17,888897158427724103024640000000⟩,⟨41,2132405693545504730775552000000⟩,⟨126,6452973375033528252628992000000⟩,⟨162,8076899662826458013761536000000⟩,⟨191,9210508598341201208279040000000⟩,⟨230,10652039969178871993466880000000⟩,⟨274,12079223609545889611776000000000⟩,⟨330,13693637661310869417492480000000⟩,⟨445,17045529494098639501393920000000⟩,⟨352,12378148692857385608282112000000⟩,⟨368,11945491941764757096235008000000⟩,⟨493,14488120198396509842571264000000⟩,⟨167,4531664573050335601360896000000⟩,⟨184,4780842597516134637895680000000⟩,⟨163,4053778797927052216369152000000⟩,⟨129,3090051439996504748064768000000⟩,⟨117,2714067123733292212813824000000⟩,⟨664,13876885152367854373306368000000⟩,⟨1500,22858742283253413249024000000000⟩,⟨1500,13372247923975648641024000000000⟩,⟨1500,6550795492332828033024000000000⟩,⟨1500,2233213515940951425024000000000⟩,⟨1343,257930460871299126263808000000⟩]
+theorem nbu5:naU3.sound nt14=true :=Kq
+theorem ng3L:Licensed naU3 3 fees1:=license nbu5 Kq
+theorem ng4c:Licensed naU3 3 fees2:=license nbu5 Kq
+theorem ng4D:Licensed naU3 3 fees3:=license nbu5 Kq
+theorem ng44:Licensed naU3 3 fees4:=license nbu5 Kq
+def na2j:Shape:=⟨9,0,0,0⟩
+def nt15:List Block:=[⟨1500,111002998858880201588736000000000⟩,⟨1500,88576976027981722484736000000000⟩,⟨1500,66150953197083243380736000000000⟩,⟨1500,43724930366184764276736000000000⟩,⟨1500,29885202311289083248508928000000⟩,⟨1500,6442790463251044171776000000000⟩,⟨780,89452485993813017886720000000⟩]
+theorem nbb3:na2j.sound nt15=true :=Kq
+theorem ng3M:Licensed na2j 3 fees1:=license nbb3 Kq
+theorem ng4d:Licensed na2j 3 fees2:=license nbb3 Kq
+theorem ng4E:Licensed na2j 3 fees3:=license nbb3 Kq
+theorem ng45:Licensed na2j 3 fees4:=license nbb3 Kq
+def na2k:Shape:=⟨0,0,0,31⟩
+def nt16:List Block:=[⟨192,15475527982006704033906032640000⟩,⟨192,15139123733968736248355880960000⟩,⟨7,545591274405803411326894080000⟩,⟨185,14257128211524965051478835200000⟩,⟨15,1142295044607250113547468800000⟩,⟨9,684391467443926334381752320000⟩,⟨70,5297812603073393491397836800000⟩,⟨26,1956370281375379833826836480000⟩,⟨72,5385445841392850904101683200000⟩,⟨172,12673741206477628743674757120000⟩,⟨20,1456169783377204148030668800000⟩,⟨50,3624454747232440610291712000000⟩,⟨9,649979021172464297725132800000⟩,⟨8,577138592581182950804029440000⟩,⟨125,8941934380830777247334400000000⟩,⟨32,2266211821743563982986280960000⟩,⟨79,5554699464184998947696148480000⟩,⟨81,5636191207850334389922693120000⟩,⟨58,3999006146170967179823677440000⟩,⟨134,9121692099569962355231293440000⟩,⟨32,2154077072397574721136230400000⟩,⟨87,5809158634820040923645214720000⟩,⟨18,1193271245909059417366855680000⟩,⟨26,1718394207690100864871301120000⟩,⟨29,1909392836886185822485217280000⟩,⟨93,6071456063527043102244864000000⟩,⟨70,4517851907549166423500390400000⟩,⟨29,1858581778588784438209413120000⟩,⟨32,2041942323051585459286179840000⟩,⟨35,2222674709326589857038336000000⟩,⟨8,506470339087095968075612160000⟩,⟨9,569081026954349486014464000000⟩,⟨44,2771533519113726435805102080000⟩,⟨8,502017071046662800775577600000⟩,⟨35,2189457710008604756685619200000⟩,⟨21,1308308803038411414723624960000⟩,⟨14,869970109122794510112522240000⟩,⟨35,2167100114313807092986675200000⟩,⟨52,3199049605975765511503872000000⟩,⟨35,2139312816807415710960844800000⟩,⟨18,1095865133073847065398476800000⟩,⟨26,1577696489150349689805864960000⟩,⟨12,726086985145078812086108160000⟩,⟨40,2410799379249886011614822400000⟩,⟨53,3171819261346985152252477440000⟩,⟨52,3087060865417987173171855360000⟩,⟨9,531794032664984892596551680000⟩,⟨34,2002328902445223026023464960000⟩,⟨4,234874564426024351645040640000⟩,⟨49,2865363888500555545891307520000⟩,⟨9,523909558101595022622720000000⟩,⟨26,1509364376267637483365990400000⟩,⟨35,2022095136521833674139238400000⟩,⟨43,2468984764469609664137134080000⟩,⟨30,1712555033651891431597670400000⟩,⟨49,2779510721032532517287362560000⟩,⟨52,2925721154444916685744373760000⟩,⟨52,2901045669237270611196641280000⟩,⟨35,1938733244002659528061747200000⟩,⟨4,220857720757775693913784320000⟩,⟨14,771852203445053905993728000000⟩,⟨35,1921805350119455582689689600000⟩,⟨8,437700199839750991081635840000⟩,⟨70,3804963999109332346699776000000⟩,⟨52,2797598442789831298669608960000⟩,⟨13,695544066133763125519319040000⟩,⟨66,3507433413442295440378429440000⟩,⟨9,475206501683988846638530560000⟩,⟨104,5437653403100076121380618240000⟩,⟨13,672766695172859056706027520000⟩,⟨118,6036120170544658349709066240000⟩,⟨35,1765940968704294727188480000000⟩,⟨39,1954594626112298602655907840000⟩,⟨118,5829371726437990648173035520000⟩,⟨74,3590879790885293245830266880000⟩,⟨48,2302499715574888507008614400000⟩,⟨26,1238408567545216164774543360000⟩,⟨118,5542938986165211436669992960000⟩,⟨74,3411252479188804587769036800000⟩,⟨118,5336190542058543735133962240000⟩,⟨22,980829636552393206075228160000⟩,⟨170,7430209136656987331277619200000⟩,⟨143,6045891867570185781525872640000⟩,⟨49,2028742657601226970276823040000⟩,⟨108,4394148022345359610879672320000⟩,⟨84,3344082254788085355372871680000⟩,⟨192,7401826029095477180702392320000⟩,⟨160,5911212890328338925512294400000⟩,⟨32,1154208890729170469639946240000⟩,⟨192,6729017533019541609602088960000⟩,⟨3,102471675793949392085975040000⟩,⟨35,1189434394002726398951424000000⟩,⟨154,5100707215184898033014538240000⟩,⟨192,6056209036943606038501785600000⟩,⟨192,5719804788905638252951633920000⟩,⟨46,1320416640675313622828974080000⟩,⟨146,4062983900192356844572508160000⟩,⟨192,5046996292829702681851330560000⟩,⟨151,3732932506304348616366489600000⟩,⟨41,977659538487386279934689280000⟩,⟨192,4374187796753767110751027200000⟩,⟨192,4037783548715799325200875520000⟩,⟨192,3701379300677831539650723840000⟩,⟨192,3364975052639863754100572160000⟩,⟨192,3028570804601895968550420480000⟩,⟨192,2692166556563928183000268800000⟩,⟨10,131000203398556712455372800000⟩,⟨182,2224762105127403684994744320000⟩,⟨185,1951644424347278692378214400000⟩,⟨7,67713636140713919521751040000⟩,⟨192,1682953812450024826349813760000⟩,⟨192,1346549564412057040799662080000⟩,⟨192,1010145316374089255249510400000⟩,⟨192,673741068336121469699358720000⟩,⟨192,337336820298153684149207040000⟩,⟨97,42517111507395799355228160000⟩]
+theorem nbb4:na2k.sound nt16=true :=Kq
+theorem ng3N:Licensed na2k 3 fees1:=license nbb4 Kq
+theorem ng4e:Licensed na2k 3 fees2:=license nbb4 Kq
+theorem ng4F:Licensed na2k 3 fees3:=license nbb4 Kq
+theorem ng46:Licensed na2k 3 fees4:=license nbb4 Kq
+def na2l:Shape:=⟨0,0,35001,0⟩
+def nt17:List Block:=[⟨3,238962427358725413495845683200⟩,⟨2,154737831679299663631928524800⟩,⟨1,75997779871694648206373683200⟩,⟨3,222508795743263210180758732800⟩,⟨1,72341417290480825247465472000⟩,⟨1,71427326645177369507738419200⟩,⟨1,70513235999873913768011366400⟩,⟨2,138284200063837460316841574400⟩,⟨1,67770964063963546548830208000⟩,⟨1,66856873418660090809103155200⟩,⟨2,130971474901409814399025152000⟩,⟨1,64114601482749723589921996800⟩,⟨1,63200510837446267850194944000⟩,⟨1,62286420192142812110467891200⟩,⟨1,61372329546839356370740838400⟩,⟨1,60458238901535900631013785600⟩,⟨1,59544148256232444891286732800⟩,⟨1,58630057610928989151559680000⟩,⟨1,57715966965625533411832627200⟩,⟨1,56801876320322077672105574400⟩,⟨1,55887785675018621932378521600⟩,⟨1,54973695029715166192651468800⟩,⟨1,54059604384411710452924416000⟩,⟨1,53145513739108254713197363200⟩,⟨1,52231423093804798973470310400⟩,⟨1,51317332448501343233743257600⟩,⟨1,50403241803197887494016204800⟩,⟨1,49489151157894431754289152000⟩,⟨1,48575060512590976014562099200⟩,⟨1,47660969867287520274835046400⟩,⟨2,92579667798664673330488934400⟩,⟨1,44918697931377153055653888000⟩,⟨3,129271549922310724728599347200⟩,⟨2,81610580055023204453764300800⟩,⟨4,152252072366404940030803968000⟩,⟨2,70641492311381735577039667200⟩,⟨1,33949610187735684178929254400⟩,⟨5,156036691259126584798740480000⟩,⟨5,133184425126540191305564160000⟩,⟨12,226405374482743973681194598400⟩,⟨4,46217557511204074222465843200⟩,⟨11,51685804918276105584299212800⟩]
+theorem nbb5:na2l.sound nt17=true :=Kq
+theorem ng3O:Licensed na2l 3 fees1:=license nbb5 Kq
+theorem ng4f:Licensed na2l 3 fees2:=license nbb5 Kq
+theorem ng4G:Licensed na2l 3 fees3:=license nbb5 Kq
+theorem ng47:Licensed na2l 3 fees4:=license nbb5 Kq
+def na1y:Shape:=⟨5,1,0,1⟩
+def nt18:List Block:=[⟨192,15443941564804287110593904640000⟩,⟨139,10933453385679270253724467200000⟩,⟨53,4114786427900022712637030400000⟩,⟨121,9283289332588321478092554240000⟩,⟨8,608366832329160009683435520000⟩,⟨62,4692245774019372087204741120000⟩,⟨1,75351663258408990938234880000⟩,⟨21,1580043302110085181485875200000⟩,⟨171,12696878190291734434338570240000⟩,⟨47,3437375568907703805939548160000⟩,⟨63,4572391564387444363556290560000⟩,⟨7,505569635066510599374766080000⟩,⟨8,577186179397967507509739520000⟩,⟨67,4808659233233090732029378560000⟩,⟨77,5470866764455077454404648960000⟩,⟨72,5062262026194843127063511040000⟩,⟨43,2998845709155916240312074240000⟩,⟨87,6011870467315350235258552320000⟩,⟨105,7157366948407840084556513280000⟩,⟨51,3437923194886058427558297600000⟩,⟨82,5475230616103890999216537600000⟩,⟨18,1193270936033389487004057600000⟩,⟨24,1586225556900482559179489280000⟩,⟨17,1120259726747096479208570880000⟩,⟨101,6599251896511787022172815360000⟩,⟨68,4388969267222098405832294400000⟩,⟨23,1474710417885403926257172480000⟩,⟨37,2362021734436663028530544640000⟩,⟨34,2159289967875573833308569600000⟩,⟨9,569781355083536081729617920000⟩,⟨9,569036093655815023121694720000⟩,⟨42,2645601458999612830091182080000⟩,⟨9,564797153094203421974200320000⟩,⟨35,2189365622618824797318512640000⟩,⟨17,1059348054818474331226767360000⟩,⟨17,1056706650618100907285053440000⟩,⟨36,2229013803778785840717987840000⟩,⟨52,3198858668150042611607961600000⟩,⟨36,2200232220905348672603258880000⟩,⟨17,1034925528782610843897692160000⟩,⟨27,1638356532184295004453765120000⟩,⟨7,423685710200504057691340800000⟩,⟨45,2713207150007476497792368640000⟩,⟨54,3231935496434822700947374080000⟩,⟨54,3205979608263125486439628800000⟩,⟨9,531813991386278530388459520000⟩,⟨30,1767547999741197104309698560000⟩,⟨6,352556174328991334828605440000⟩,⟨55,3217001569409184590946631680000⟩,⟨8,465714081579861864075755520000⟩,⟨28,1625586108877146419470172160000⟩,⟨36,2079975650850559840363315200000⟩,⟨46,2641329972626407833129615360000⟩,⟨13,743133053696974987869388800000⟩,⟨70,3976394096025875538518999040000⟩,⟨55,3094742338331767251110461440000⟩,⟨56,3124432192833193946162135040000⟩,⟨11,610587496228446419177963520000⟩,⟨27,1494365820428014506163077120000⟩,⟨19,1047884314760039252546519040000⟩,⟨37,2031867143258458695292846080000⟩,⟨10,547171129025707672073502720000⟩,⟨76,4131055268083201896401633280000⟩,⟨23,1240659153662991900326461440000⟩,⟨35,1879508710696602530545827840000⟩,⟨86,4575080626161400892898017280000⟩,⟨10,528024007164676441097502720000⟩,⟨61,3203163567023013245487513600000⟩,⟨55,2862019039239959438567669760000⟩,⟨137,7022399646984464399691939840000⟩,⟨11,557290269190484596728299520000⟩,⟨40,2018343337774267558430638080000⟩,⟨141,7013235000157286259726581760000⟩,⟨41,2009880734166951290441072640000⟩,⟨143,6907437004511997557523578880000⟩,⟨8,381749522471149485104824320000⟩,⟨23,1094785469484856368098181120000⟩,⟨169,7920169901279437903649832960000⟩,⟨61,2805568934816820021402009600000⟩,⟨131,5930904858647626074229309440000⟩,⟨41,1830053413282460347669708800000⟩,⟨151,6633510108512042507533516800000⟩,⟨192,8196165683342542786721218560000⟩,⟨53,2216120684550184160628572160000⟩,⟨139,5718100856190589151587860480000⟩,⟨67,2708057681151129544082227200000⟩,⟨125,4969614810514401495411425280000⟩,⟨192,7426460068837281762131312640000⟩,⟨192,7180525940020620459481497600000⟩,⟨85,3101700546735755572504166400000⟩,⟨107,3838111361288515724165775360000⟩,⟨192,6704259910701087624596029440000⟩,⟨27,924189322616324224269189120000⟩,⟨52,1767129757518995589786992640000⟩,⟨113,3782492940812732165876613120000⟩,⟨192,6248410446706276085126922240000⟩,⟨192,6027997530961000848398745600000⟩,⟨192,5812515751741596363742248960000⟩,⟨192,5601907722121561910925066240000⟩,⟨26,742664963989075328744325120000⟩,⟨166,4653451226229450626744156160000⟩,⟨192,5195084039194246148747427840000⟩,⟨192,4998754287254609327790489600000⟩,⟨192,4807070087649631515479900160000⟩,⟨101,2453334930993958690872360960000⟩,⟨91,2166639797679499229579182080000⟩,⟨192,4437411633664362937114951680000⟩,⟨192,4259324361004750145653309440000⟩,⟨192,4085656604121152312023449600000⟩,⟨192,3916352191484231387955855360000⟩,⟨192,3751355086608778510954659840000⟩,⟨192,3590609388053714004297646080000⟩,⟨192,3434059329422087377036247040000⟩,⟨192,3281649279361077323995545600000⟩,⟨192,3133323741561991725774274560000⟩,⟨192,2989027354760267648744816640000⟩,⟨192,2848704892735471345053204480000⟩,⟨192,2712301264311298252619120640000⟩,⟨192,2579761513355572995135897600000⟩,⟨13,169976311720049913460162560000⟩,⟨179,2281054507060199468610355200000⟩,⟨192,2326054494541410408663613440000⟩,⟨192,2204777989639268255929466880000⟩,⟨192,2087146888118164290656010240000⟩,⟨192,1973106909066569065404825600000⟩,⟨93,915782125253849420904529920000⟩,⟨99,946821781363232897606615040000⟩,⟨192,1755583869946432974083850240000⟩,⟨192,1651992923275479142005473280000⟩,⟨192,1551777325869208117932195840000⟩,⟨192,1454883472036736383293849600000⟩,⟨192,1361257891131309605293916160000⟩,⟨192,1270847247550302636909527040000⟩,⟨192,1183598340735219516891463680000⟩,⟨192,1099458105171693469764157440000⟩,⟨192,1018373610389486905825689600000⟩,⟨192,940292060962491421147791360000⟩,⟨192,865160796508727797575843840000⟩,⟨192,792927291690346002728878080000⟩,⟨192,723539156213625189999575040000⟩,⟨192,656944134828973698554265600000⟩,⟨192,593090107330929053332930560000⟩,⟨192,531925088558157965049200640000⟩,⟨192,473397228393456330190356480000⟩,⟨192,417454811763749231017328640000⟩,⟨192,367570167245310136815452160000⟩,⟨192,609843329137645695003525120000⟩,⟨192,489513257868897232339599360000⟩,⟨192,386207249163718935262003200000⟩,⟨192,298611688705832565882224640000⟩,⟨192,225416713404770602246471680000⟩,⟨192,165316211395876238335672320000⟩,⟨192,117007822040303384065474560000⟩,⟨192,79192935925016665286246400000⟩,⟨192,50576694862791423783075840000⟩,⟨192,29867991892213717275770880000⟩,⟨192,15779471277680319418859520000⟩,⟨192,7027528509398719801589760000⟩,⟨192,2332310303387123947929600000⟩,⟨192,417714601474453316567040000⟩,⟨132,11884562223561721774080000⟩]
+theorem nbu6:na1y.sound nt18=true :=Kq
+theorem ng3Q:Licensed na1y 3 fees1:=license nbu6 Kq
+theorem ng4h:Licensed na1y 3 fees2:=license nbu6 Kq
+theorem ng4I:Licensed na1y 3 fees3:=license nbu6 Kq
+theorem ng49:Licensed na1y 3 fees4:=license nbu6 Kq
+def na2m:Shape:=⟨4,1,326,0⟩
+def nt19:List Block:=[⟨192,15314244568233919158355388006400⟩,⟨9,701870375101888722121850880000⟩,⟨105,8084303549598653964621014630400⟩,⟨5,380212668855450427124809728000⟩,⟨37,2800214569261303968465027072000⟩,⟨14,1053430367253372491445986918400⟩,⟨22,1648637130569534187337403596800⟩,⟨110,8120297866077459502063445606400⟩,⟨38,2758011453498373550600984985600⟩,⟨5,361109037946825676116367769600⟩,⟨5,360689322469551108387884236800⟩,⟨34,2441718895666893853335434035200⟩,⟨53,3768197382100851661238737305600⟩,⟨44,3093366113697618818691327590400⟩,⟨78,5406485337638810666605530316800⟩,⟨17,1165325973397097785386939187200⟩,⟨78,5287654516989143266571766988800⟩,⟨51,3405204806686163829129845145600⟩,⟨10,662890600042762172086576742400⟩,⟨15,991397148565535971770315571200⟩,⟨38,2495825813234251737474387148800⟩,⟨34,2214089072424834936542724096000⟩,⟨41,2646186989220169788757023129600⟩,⟨36,2302199669659151131971040051200⟩,⟨22,1397156088954104036656821043200⟩,⟨5,316506021172609797885159014400⟩,⟨5,316130251810467737235161088000⟩,⟨26,1637755000339880872961468006400⟩,⟨6,376490473414299658642902220800⟩,⟨17,1063769813873914863102905548800⟩,⟨3,187274237141550103306960896000⟩,⟨22,1369193446611217445410661990400⟩,⟨21,1300181456102010307082492313600⟩,⟨32,1968560651850286627767346790400⟩,⟨21,1283587541979016508235133747200⟩,⟨11,669742006134239748927966412800⟩,⟨16,970977786956939502635109580800⟩,⟨33,1990722328543671783917145292800⟩,⟨32,1915127998264158361832757657600⟩,⟨1,59604446273978587152384000000⟩,⟨32,1899708469178290384120263475200⟩,⟨6,354537202700829483856782950400⟩,⟨21,1236771866676751522697104588800⟩,⟨34,1988878607282331302163893452800⟩,⟨5,291075976788520472952097996800⟩,⟨17,986981654286218258520735744000⟩,⟨22,1271122908818497527460803379200⟩,⟨28,1607802790509113380212886732800⟩,⟨27,1539827611016243113023543705600⟩,⟨24,1360077849777378375069165158400⟩,⟨34,1912890827518186280833253376000⟩,⟨34,1896693090760470441423509913600⟩,⟨23,1273920288710401209249261158400⟩,⟨11,606666291847800851731238092800⟩,⟨23,1263076263028573460066716876800⟩,⟨6,328295834841840968503001088000⟩,⟨37,2013540179168058159794946048000⟩,⟨9,486941434190976808925960601600⟩,⟨36,1936692986686927361633746944000⟩,⟨52,2766357574700610383657828352000⟩,⟨6,316843327059323692972179456000⟩,⟨72,3764443116310022232327861043200⟩,⟨17,878728796489116424693219328000⟩,⟨73,3729931068525832052349507993600⟩,⟨24,1210983721325482182716384870400⟩,⟨95,4720009884958515211773699686400⟩,⟨16,783496449990888854289304780800⟩,⟨88,4250880369587206821801767731200⟩,⟨19,904934812849711976525384908800⟩,⟨69,3248282107351759757411863756800⟩,⟨72,3326477439535508324002155724800⟩,⟨105,4737353017570144939295834112000⟩,⟨15,665867807056905072208301260800⟩,⟨192,8286925119583237271261282304000⟩,⟨35,1464091210117051373483930419200⟩,⟨126,5154344393265389402617046630400⟩,⟨31,1240528612091665995438568243200⟩,⟨192,7445508499075736896845801062400⟩,⟨142,5248958704273395550614690201600⟩,⟨50,1797295251163369663328550912000⟩,⟨150,5236061349794433938289524736000⟩,⟨31,1053392537649869028076761907200⟩,⟨11,371445719969593829487240806400⟩,⟨192,6289147515671904221856792576000⟩,⟨192,5930702778683627577491639500800⟩,⟨161,4706337911381452982763572428800⟩,⟨31,878935621348521471791569305600⟩,⟨192,5252570951899919951102843289600⟩,⟨192,4932309248090506671448758681600⟩,⟨102,2494210370072395925902550630400⟩,⟨90,2129995300934448800262822297600⟩,⟨192,4327980508162111732083641548800⟩,⟨192,4043357084877552812292990566400⟩,⟨192,3770061764282480596141316505600⟩,⟨192,3507823947314275219234986393600⟩,⟨192,3256376072718384323438837760000⟩,⟨192,3015453617048323056876178636800⟩,⟨192,2784795094665674073928787558400⟩,⟨148,1995502876719189481228153651200⟩,⟨44,568639181020898054008759910400⟩,⟨192,2353239096249281107699276185600⟩,⟨192,2151833837979039964473065472000⟩,⟨192,1959676948523216784973941964800⟩,⟨3,29143970428266747795131596800⟩,⟨189,1747378160855465007080905113600⟩,⟨192,1602126127470572566111951257600⟩,⟨192,1436248716101794416872757657600⟩,⟨192,1278652714003520011607998464000⟩,⟨192,1129103975809939561025686732800⟩,⟨192,987371393963310782092306022400⟩,⟨192,853226898713958898032810393600⟩,⟨192,726445458120276638330624409600⟩,⟨192,606805078048724238727643136000⟩,⟨192,494086802173829441224232140800⟩,⟨192,388074711978187494079227494400⟩,⟨192,288555926752461151809935769600⟩,⟨192,195320603595380675192134041600⟩,⟨192,108161937413743831260069888000⟩,⟨162,27802832601819339174680985600⟩]
+theorem nbb6:na2m.sound nt19=true :=Kq
+theorem ng3R:Licensed na2m 3 fees1:=license nbb6 Kq
+theorem ng4i:Licensed na2m 3 fees2:=license nbb6 Kq
+theorem ng4J:Licensed na2m 3 fees3:=license nbb6 Kq
+theorem ng5a:Licensed na2m 3 fees4:=license nbb6 Kq
+def na1z:Shape:=⟨1,2,43,0⟩
+def nt2a:List Block:=[⟨219,17547757772135817598112366592000⟩,⟨312,23994670652765531349581719142400⟩,⟨467,33773739576576532244384396083200⟩,⟨350,23686460315051806948082319360000⟩,⟨445,28182690433190171317701967872000⟩,⟨442,25934677497344627594623608422400⟩,⟨388,21145987690738403063582529945600⟩,⟨370,18810849823916624320727089152000⟩,⟨421,19861315960250445698385208934400⟩,⟨273,12034905264803117605783496294400⟩,⟨330,13694151184160893423687041024000⟩,⟨445,17045256032173708293972688896000⟩,⟨352,12377280084184282526232713625600⟩,⟨368,11944089498890442279889561190400⟩,⟨659,18989761046233893994957897728000⟩,⟨347,8834718107253889009433129779200⟩,⟨246,5804042663589277375738046054400⟩,⟨664,13876285264708672021462096281600⟩,⟨1500,22856958217832155154212454400000⟩,⟨1500,13372238226651972355876454400000⟩,⟨1500,6553523715366767298340454400000⟩,⟨1500,2237382265117122381604454400000⟩,⟨1348,260019761442567173932371148800⟩]
+theorem nbu7:na1z.sound nt2a=true :=Kq
+theorem ng3S:Licensed na1z 3 fees1:=license nbu7 Kq
+theorem ng4j:Licensed na1z 3 fees2:=license nbu7 Kq
+theorem ng4K:Licensed na1z 3 fees3:=license nbu7 Kq
+theorem ng5b:Licensed na1z 3 fees4:=license nbu7 Kq
+def na1A:Shape:=⟨1,2,32,1⟩
+def nt2b:List Block:=[⟨219,17547600695296995542733944782848⟩,⟨311,23918970297439301010038093512704⟩,⟨468,33847278452753998673463597858816⟩,⟨350,23685237806778671005666262384640⟩,⟨205,13246444541543675156985840402432⟩,⟨240,14934955120193517705911542480896⟩,⟨114,6881477031957746571430324076544⟩,⟨116,6863800292848633799676839067648⟩,⟨212,12188743910532257588103239172096⟩,⟨224,12388660183515178151947209277440⟩,⟨164,8757490005450748975320561352704⟩,⟨208,10734502293031467986616091410432⟩,⟨162,8077284808242727424815704047616⟩,⟨191,9210917674756859211091267289088⟩,⟨231,10697791663450945309078330540032⟩,⟨273,12034523950248160048110064631808⟩,⟨331,13734583328978460610005276033024⟩,⟨444,17006931189087900423071031361536⟩,⟨353,12413599728286301031626409246720⟩,⟨368,11944974362173435551256600903680⟩,⟨493,14488474768435434473406955782144⟩,⟨168,4558646561557699836982906060800⟩,⟨184,4780253955528637143970222178304⟩,⟨163,4053425172683182402038159900672⟩,⟨64,1545861259773863287476606468096⟩,⟨65,1544020695177324174895843639296⟩,⟨117,2713996532011786928115394019328⟩,⟨665,13896935039026014057695664930816⟩,⟨1387,21503327672880950356183829446656⟩,⟨1500,14001259722196239154620766617600⟩,⟨1500,6985624998489917718997342617600⟩,⟨1500,2480953311320179639789918617600⟩,⟨1456,330270593042532553177065062400⟩]
+theorem nbu8:na1A.sound nt2b=true :=Kq
+theorem ng3T:Licensed na1A 3 fees1:=license nbu8 Kq
+theorem ng4k:Licensed na1A 3 fees2:=license nbu8 Kq
+theorem ng4L:Licensed na1A 3 fees3:=license nbu8 Kq
+theorem ng5c:Licensed na1A 3 fees4:=license nbu8 Kq
+def na1B:Shape:=⟨1,2,21,2⟩
+def nt2c:List Block:=[⟨219,17547436466995291832109610303488⟩,⟨311,23918228748965936017345477607424⟩,⟨467,33775612870946201582487195746304⟩,⟨350,23687068356991131035965554032640⟩,⟨205,13247292277024127887032582930432⟩,⟨240,14935773581906877804055385604096⟩,⟨230,13745914517742014057015834836992⟩,⟨212,12189227158161246467646278074368⟩,⟨224,12389084326310420319543459053568⟩,⟨164,8757756145732209011967627362304⟩,⟨209,10785415441894867679601868406784⟩,⟨161,8026876725751467976536530878464⟩,⟨191,9211146569865248588330264690688⟩,⟨231,10698057249983961652499763953664⟩,⟨273,12034841162631807554773740158976⟩,⟨331,13735001944442336639377599627264⟩,⟨444,17007603083169638732479072567296⟩,⟨353,12414259661708959909090085044224⟩,⟨369,11976923444372924047839433064448⟩,⟨492,14458725139500895292435931070464⟩,⟨168,4559182005743501338972952985600⟩,⟨184,4780881005721907588612467720192⟩,⟨164,4078370109707852477484507070464⟩,⟨64,1545703526668028122034262245376⟩,⟨64,1520314594408506721318320734208⟩,⟨39,914091198166331609694368956416⟩,⟨79,1823209686580384216331892817920⟩,⟨664,13877012231106105674174647762944⟩,⟨1389,21535142141477586164498720096256⟩,⟨1500,13998544076320283747227867545600⟩,⟨1500,6984955135100364815276251545600⟩,⟨1500,2480644018081791996860635545600⟩,⟨1455,329949381671511623377886380032⟩]
+theorem nbu9:na1B.sound nt2c=true :=Kq
+theorem ng3U:Licensed na1B 3 fees1:=license nbu9 Kq
+theorem ng4l:Licensed na1B 3 fees2:=license nbu9 Kq
+theorem ng4M:Licensed na1B 3 fees3:=license nbu9 Kq
+theorem ng5d:Licensed na1B 3 fees4:=license nbu9 Kq
+def na1C:Shape:=⟨1,2,10,3⟩
+def nt2d:List Block:=[⟨530,41464661745525976874757638062080⟩,⟨467,33773066183249669823190336143360⟩,⟨349,23618417860913613295727434137600⟩,⟨445,28182921280024312162592477675520⟩,⟨441,25877082640112946496070906019840⟩,⟨388,21148066662471425225363372113920⟩,⟨370,18812372257830218600357273272320⟩,⟨421,19862803528039237350263445258240⟩,⟨274,12078758841617941780010023649280⟩,⟨330,13692623866328983985358787706880⟩,⟨444,17007166521166713895835849195520⟩,⟨352,12379256546734300425555510558720⟩,⟨369,11977703235549769332175287091200⟩,⟨660,19017505463958332560869599477760⟩,⟨347,8833914520982545204608443351040⟩,⟨246,5803870961822515999761835622400⟩,⟨664,13877382369127283788474794639360⟩,⟨1500,22866249641826982107807842304000⟩,⟨1500,13386422712234783148376162304000⟩,⟨1500,6566530205420813785104482304000⟩,⟨1500,2244777541862391137992802304000⟩,⟨1349,261485566060894089147275673600⟩]
+theorem nbv0:na1C.sound nt2d=true :=Kq
+theorem ng3V:Licensed na1C 3 fees1:=license nbv0 Kq
+theorem ng4m:Licensed na1C 3 fees2:=license nbv0 Kq
+theorem ng4N:Licensed na1C 3 fees3:=license nbv0 Kq
+theorem ng5e:Licensed na1C 3 fees4:=license nbv0 Kq
+def na1D:Shape:=⟨1,2,0,4⟩
+def nt2e:List Block:=[⟨528,41310000236106609378585477120000⟩,⟨815,57320513310104478914759884800000⟩,⟨883,53872344483325489338290012160000⟩,⟨756,39852477935401815871900876800000⟩,⟨692,31804274374938711997934469120000⟩,⟨773,30660801927956903631551201280000⟩,⟨719,24287628597701084566467379200000⟩,⟨658,18960074477766439955091947520000⟩,⟨592,14613965185573610440863252480000⟩,⟨663,13856862731245292556512133120000⟩,⟨1500,22861011672278734024212480000000⟩,⟨1500,13379735772476362665492480000000⟩,⟨1500,6568131400648821386772480000000⟩,⟨1500,2254835084944590188052480000000⟩,⟨1367,268244274669158582640967680000⟩]
+theorem nbv1:na1D.sound nt2e=true :=Kq
+theorem ng3W:Licensed na1D 3 fees1:=license nbv1 Kq
+theorem ng4n:Licensed na1D 3 fees2:=license nbv1 Kq
+theorem ng4O:Licensed na1D 3 fees3:=license nbv1 Kq
+theorem ng5f:Licensed na1D 3 fees4:=license nbv1 Kq
 end
 section
 theorem from_prices{M f:ℕ}{L:Layers (value M)}{r:Bin}{l:List Bin}
@@ -2291,10 +2087,6 @@ theorem from_prices{M f:ℕ}{L:Layers (value M)}{r:Bin}{l:List Bin}
  rcases h₁ with ⟨rfl,rfl⟩|⟨a,ha,hk,rfl,rfl⟩
  · exact h₀
  exact(of_decide_eq_true (List.all_eq_true.mp h a ha)).resolve_left hk.ne'
-theorem approved0{L:Layers (value 11912438)}{s:ℕ}
-  (h:Ticketed L (Iris71.Geo.Prices 6199157 (b0_0::lane0)) s):
-  Ticketed L (available fees0) s:=
- from_prices Kq Kq h
 theorem approved1{L:Layers (value 12176043)}{s:ℕ}
   (h:Ticketed L (Iris71.Geo.Prices 6292167 (b1_0::lane1)) s):
   Ticketed L (available fees1) s:=
@@ -2434,13 +2226,13 @@ theorem Meter.enhanced_exclude(m:Meter N h b₀ rows)(pr:Presented N (3*h*b₀))
   (hs:value (s+215100)*88024<6499)(ht:Ticketed rows (available fees) s)
   (hf:Force N (value (s+215100)*unitC (3*h*b₀)) (3*h*b₀) H)
   (hp:EnhancedLicensed p 3 fees)
-  (cut:¬ Heavy H naH5.u naH5.v naH5.a naH5.b)
-  (hu:naH5.u≤p.u)(hv:1≤p.v):¬ Heavy H p.u p.v p.a p.b:=by
+  (cut:¬ Heavy H naU3.u naU3.v naU3.a naU3.b)
+  (hu:naU3.u≤p.u)(hv:1≤p.v):¬ Heavy H p.u p.v p.a p.b:=by
  intro hh
  have hy:wt (idxF slots) H=1:=by
-  simp only[naH5] at cut hu
+  simp only[naU3] at cut hu
   unfold Heavy at hh cut
-  omega
+  clear * - cut hu hv hh; omega
  exact hp.excludes m.pos m.scale ht (m.enhanced_forces (p:=p) pr hs hf hy hh)
 end
 section
@@ -2459,23 +2251,23 @@ structure Rates(w:ℕ) (fees:List (ℕ×ℕ)):Prop where
  cut7:Licensed shape7 w fees
  cut8:Licensed shape8 w fees
  cut9:Licensed shape9 w fees
- cut10:Licensed naR7 w fees
- cut11:Licensed naR8 w fees
- cut12:Licensed naR9 w fees
- cut13:Licensed naS0 w fees
- cut14:Licensed naS1 3 fees
- cut15:Licensed naS2 3 fees
- cut16:Licensed naH5 3 fees
- cut17:Licensed naV7 3 fees
- cut18:Licensed naV8 3 fees
- cut19:Licensed naV9 3 fees
- cut20:Licensed naS3 3 fees
- cut21:Licensed naW0 3 fees
- cut22:Licensed naS4 3 fees
- cut23:Licensed naS5 3 fees
- cut24:Licensed naS6 3 fees
- cut25:Licensed naS7 3 fees
- cut26:Licensed naS8 3 fees
+ cut10:Licensed na1s w fees
+ cut11:Licensed na1t w fees
+ cut12:Licensed na1u w fees
+ cut13:Licensed na1v w fees
+ cut14:Licensed na1w 3 fees
+ cut15:Licensed na1x 3 fees
+ cut16:Licensed naU3 3 fees
+ cut17:Licensed na2j 3 fees
+ cut18:Licensed na2k 3 fees
+ cut19:Licensed na2l 3 fees
+ cut20:Licensed na1y 3 fees
+ cut21:Licensed na2m 3 fees
+ cut22:Licensed na1z 3 fees
+ cut23:Licensed na1A 3 fees
+ cut24:Licensed na1B 3 fees
+ cut25:Licensed na1C 3 fees
+ cut26:Licensed na1D 3 fees
 /-- After the window is fixed, all early divisors satisfy the same
     estimates even when the gate differs from the motion cutoff. -/
 structure Bounded(N:Net Ω (Fin 5)) (t:ℚ) (G C:ℕ):Prop where
@@ -2525,7 +2317,7 @@ theorem Meter.bounded(m:Meter N h b₀ rows)(ht:Ticketed rows (available fees) s
    have cut11:=m.exclude ht hd hf rate.cut11
    have cut12:=m.exclude ht hd hf rate.cut12
    have cut13:=m.exclude ht hd hf rate.cut13
-   simp only[shape0,shape1,shape2,shape3,shape4,shape5,shape6,shape7,shape8,shape9,naR7,naR8,naR9,naS0] at cut0 cut1 cut2 cut3 cut4 cut5 cut6 cut7 cut8 cut9 cut10 cut11 cut12 cut13
+   simp only[shape0,shape1,shape2,shape3,shape4,shape5,shape6,shape7,shape8,shape9,na1s,na1t,na1u,na1v] at cut0 cut1 cut2 cut3 cut4 cut5 cut6 cut7 cut8 cut9 cut10 cut11 cut12 cut13
    rw[staticFee,jetArea,div_lt_iff₀ (by norm_num)]
    suffices 10*jetCoef (wt (jetF slots) F) (wt (idxF slots) F)<110*88024^2 by
     rw[div_mul_eq_mul_div,lt_div_iff₀ (by norm_num),mul_comm]
@@ -2533,7 +2325,7 @@ theorem Meter.bounded(m:Meter N h b₀ rows)(ht:Ticketed rows (available fees) s
    unfold jetCoef
    unfold Heavy at *
    norm_num
-   omega
+   clear * - cut0 cut1 cut2 cut3 cut4 cut5 cut6 cut7 cut8 cut9 cut10 cut11 cut12 cut13; omega
  intro F hf
  have he:3*h*b₀≤b₀*(3*h):=by rw[Nat.mul_comm b₀]
  have cut14:=m.exclude ht he hf rate.cut14
@@ -2549,14 +2341,14 @@ theorem Meter.bounded(m:Meter N h b₀ rows)(ht:Ticketed rows (available fees) s
  have cut24:=m.exclude ht he hf rate.cut24
  have cut25:=m.exclude ht he hf rate.cut25
  have cut26:=m.exclude ht he hf rate.cut26
- simp only[naS1,naS2,naH5,naV7,naV8,naV9,naS3,naW0,naS4,naS5,naS6,naS7,naS8] at cut14 cut15 cut16 cut17 cut18 cut19 cut20 cut21 cut22 cut23 cut24 cut25 cut26
+ simp only[na1w,na1x,naU3,na2j,na2k,na2l,na1y,na2m,na1z,na1A,na1B,na1C,na1D] at cut14 cut15 cut16 cut17 cut18 cut19 cut20 cut21 cut22 cut23 cut24 cut25 cut26
  have hindex:wt (idxF slots) F≤2*wt (jetF slots) F:=by
   apply Finset.sup_le
   intro e he
   have hle:jetF slots e≤wt (jetF slots) F:=Finset.le_sup (f:=jetF slots) he
   refine le_trans ?_ (Nat.mul_le_mul_left 2 hle)
   unfold idxF jetF
-  omega
+  clear * -; omega
  unfold Heavy at *
  constructor<;>omega
 variable{P:Ideal R}{A₀:Finset (Ideal R)}{φ:Ideal R→R}
@@ -2576,37 +2368,13 @@ theorem stationary_sum(hs:Iris71.Geo.DivisorBox.Roots A₀ φ)(he:∀P∈A₀,Ea
  have hl:=he P hP
  obtain⟨i,hi⟩:=factor_deriv (early_small hl th hx) hp
  exact force_one th.weights.valid hl.1 hp hx hl.2.2 ⟨i,hi,th.weights.high i⟩
-theorem travelling_sum(hs:Iris71.Geo.DivisorBox.Roots A₀ φ)(he:∀P∈A₀,Early N t P)(th:Bounded N t G C)
-  (hm:∀P∈A₀, ¬ Fixed (φ P)):Slim (∏P∈A₀,φ P):=by
- apply th.moving
- apply hs.force
- intro P hP
- have hx:=hs.span P hP
- have hl:=he P hP
- obtain⟨i,hi,hw⟩:=moving_deriv th.weights (early_small hl th hx) (hm _ hP)
- exact force_one th.weights.valid hl.1 (hs.prime P hP) hx hl.2.2 ⟨i,hi,hw.le⟩
-theorem charges0:Rates 48 fees0:=⟨
- niE5,niE6,niF7,niG5,niG6,
- niG7,niG8,niG9,niH0,niH1,
- niE7,niE8,niE9,niF0,niF1,
- niF2,niF3,niF4,niF5,niF6,
- niF8,niF9,
- niG0,niG1,niG2,niG3,niG4⟩
-theorem bounds0{L:Layers (value 11912438)}
-  (m:Meter N h b₀ L)(hd:G≤b₀*(48*h))(q:Weigh N G (3*h*b₀))
-  (hL:Focus N firstProjection.π fourSlots (rest firstProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L)
-  (hR:Focus N secondProjection.π fourSlots (rest secondProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L):
-  ∃i j,Located N (3*h*b₀) L (Prices 6199157 (b0_0::lane0)) (b0_0::lane0) i j ∧
-   Bounded N (value (j.gap+215100)*unitC (3*h*b₀)) G (3*h*b₀):=by
- obtain⟨i,j,a⟩:=locate first0 route0 hL hR
- exact⟨i,j,a,m.bounded (approved0 a.good) hd charges0 q⟩
 theorem charges1:Rates 52 fees1:=⟨
- niH2,niH3,niI4,niJ2,niJ3,
- niJ4,niJ5,niJ6,niJ7,niJ8,
- niH4,niH5,niH6,niH7,niH8,
- niH9,niI0,niI1,niI2,niI3,
- niI5,niI6,
- niI7,niI8,niI9,niJ0,niJ1⟩
+ ng3D,ng3E,ng3P,ng3X,ng3Y,
+ ng3Z,ng30,ng31,ng32,ng33,
+ ng3F,ng3G,ng3H,ng3I,ng3J,
+ ng3K,ng3L,ng3M,ng3N,ng3O,
+ ng3Q,ng3R,
+ ng3S,ng3T,ng3U,ng3V,ng3W⟩
 theorem bounds1{L:Layers (value 12176043)}
   (m:Meter N h b₀ L)(hd:G≤b₀*(52*h))(q:Weigh N G (3*h*b₀))
   (hL:Focus N firstProjection.π fourSlots (rest firstProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L)
@@ -2616,12 +2384,12 @@ theorem bounds1{L:Layers (value 12176043)}
  obtain⟨i,j,a⟩:=locate first1 route1 hL hR
  exact⟨i,j,a,m.bounded (approved1 a.good) hd charges1 q⟩
 theorem charges2:Rates 53 fees2:=⟨
- niJ9,niK0,niL1,niL9,niM0,
- niM1,niM2,niM3,niM4,niM5,
- niK1,niK2,niK3,niK4,niK5,
- niK6,niK7,niK8,niK9,niL0,
- niL2,niL3,
- niL4,niL5,niL6,niL7,niL8⟩
+ ng34,ng35,ng4g,ng4o,ng4p,
+ ng4q,ng4r,ng4s,ng4t,ng4u,
+ ng36,ng37,ng38,ng39,ng4a,
+ ng4b,ng4c,ng4d,ng4e,ng4f,
+ ng4h,ng4i,
+ ng4j,ng4k,ng4l,ng4m,ng4n⟩
 theorem bounds2{L:Layers (value 12559854)}
   (m:Meter N h b₀ L)(hd:G≤b₀*(53*h))(q:Weigh N G (3*h*b₀))
   (hL:Focus N firstProjection.π fourSlots (rest firstProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L)
@@ -2631,12 +2399,12 @@ theorem bounds2{L:Layers (value 12559854)}
  obtain⟨i,j,a⟩:=locate first2 route2 hL hR
  exact⟨i,j,a,m.bounded (approved2 a.good) hd charges2 q⟩
 theorem charges3:Rates 49 fees3:=⟨
- niM6,niM7,niN8,niO6,niO7,
- niO8,niO9,niP0,niP1,niP2,
- niM8,niM9,niN0,niN1,niN2,
- niN3,niN4,niN5,niN6,niN7,
- niN9,niO0,
- niO1,niO2,niO3,niO4,niO5⟩
+ ng4v,ng4w,ng4H,ng4P,ng4Q,
+ ng4R,ng4S,ng4T,ng4U,ng4V,
+ ng4x,ng4y,ng4z,ng4A,ng4B,
+ ng4C,ng4D,ng4E,ng4F,ng4G,
+ ng4I,ng4J,
+ ng4K,ng4L,ng4M,ng4N,ng4O⟩
 theorem bounds3{L:Layers (value 12113000)}
   (m:Meter N h b₀ L)(hd:G≤b₀*(49*h))(q:Weigh N G (3*h*b₀))
   (hL:Focus N firstProjection.π fourSlots (rest firstProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L)
@@ -2646,12 +2414,12 @@ theorem bounds3{L:Layers (value 12113000)}
  obtain⟨i,j,a⟩:=locate first3 route3 hL hR
  exact⟨i,j,a,m.bounded (approved3 a.good) hd charges3 q⟩
 theorem charges4:Rates 34 fees4:=⟨
- niP3,niP4,niQ5,niR3,niR4,
- niR5,niR6,niR7,niR8,niR9,
- niP5,niP6,niP7,niP8,niP9,
- niQ0,niQ1,niQ2,niQ3,niQ4,
- niQ6,niQ7,
- niQ8,niQ9,niR0,niR1,niR2⟩
+ ng4W,ng4X,ng48,ng5g,ng5h,
+ ng5i,ng5j,ng5k,ng5l,ng5m,
+ ng4Y,ng4Z,ng40,ng41,ng42,
+ ng43,ng44,ng45,ng46,ng47,
+ ng49,ng5a,
+ ng5b,ng5c,ng5d,ng5e,ng5f⟩
 theorem bounds4{L:Layers (value 13706000)}
   (m:Meter N h b₀ L)(hd:G≤b₀*(34*h))(q:Weigh N G (3*h*b₀))
   (hL:Focus N firstProjection.π fourSlots (rest firstProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L)
@@ -2680,54 +2448,6 @@ def clockCheck (n S M T₀ d mode s δ b v denom z a T u c D plan : ℕ) (R P «
 variable{ι:Type}{I:Finset ι}{weight t N:ι→ℚ}
 variable {n S M T₀ mode s δ b v denom z a T u c D plan : ℕ} {R P «X» : ℕ → ℕ}
 variable{F:Motion}{Q W:ℚ}{L:Layers (rat S M)}
-theorem clockCheck.sound
-  (H:F.Together mode L I weight t N (rat S T₀) (rat S s) (rat S δ) (rat S b) Q)
-  (hX : PayTable L n S «X») (hR : Roots n S F.dim R P)
-  (hS:S=100000000)(hs:0<s)(hδ:0<δ)(hδs:δ≤ s)(hb:0<b)(hr:0<denom)
-  (hQ:rat denom v≤Q)(hRate:MotionRate F W (rat S a) (rat S T))
-  (h : clockCheck n S M T₀ F.dim mode s δ b v denom z a T u c D plan R P «X» = true) :
-  AtMass I weight t W (rat S z):=by
- intro J hJ hp hw
- by_contra! hz
- have h₁:=fun i hi=>H.nonneg i (hJ hi)
- have h₂:=fun i hi=>H.price i (hJ hi)
- have hv:Moving L F.dim (mean J weight t) (rat S a) (rat S T):=
-  fun i hi hiR=>(H.source.layer J hJ hp i hi hiR).moving hRate h₁ hw h₂
- have hm:=moving_increase hv hz.le
- apply(L.integrate_density (rat_nonneg _ _) hR.count).not_gt
- apply runCheck.sound hR.scale _ h
- intro l r k q hlr hbound ht
- unfold clockRow at ht
- unfold clockCost
- by_cases hk:k=3
- · rw[ite_eq_left hk] at ht ⊢
-   rw[rat_min_cap hR.scale]
-   refine le_min (hX.segment hlr.le hbound) ?_
-   calc
-    _≤ segment l r (fun _=>rat S (width q)):=by
-     apply segment_le hlr.le
-     intro j hlj _
-     apply L.density_le
-     refine⟨rat_nonneg _ _,?_⟩
-     intro i hi hji
-     have hli:strip n l<L.R i:=
-      lt_of_le_of_lt (div_le_div_of_nonneg_right (Nat.cast_le.mpr hlj) (Nat.cast_nonneg n)) hji
-     have hiR:=(strip_nonneg n l).trans_lt hli
-     obtain⟨U,V,hP,hal,hfixed⟩:=H.layer J hJ hp i hi hiR
-     have hc:=hfixed.moving hRate h₁ hw h₂
-     exact timedTest.sound hR.count hS hs hδ hδs hb hr ht hP hQ hli hal
-      ((rat_le hR.scale).mpr (Nat.le_add_right ..)) hz.le hc
-    _=_:=by rw[segment_const,rat,rat,Nat.cast_mul,Nat.cast_sub hlr.le,mul_div_assoc]
- rw[ite_eq_right hk] at ht ⊢
-  -- [ag1 esp_quinticrows_nat: twoPaneMove]
- unfold moveTest at ht
- unfold moveCost
- rcases k with _ | _ | k
- · exact hX.segment hlr.le hbound
- · exact(end_segment hR hm F.good hRate.scale (rat_nonneg _ _) hlr hbound
-    (endOK.sound F.good hR.scale ht)).trans (endCost.sound hR.scale hlr.le)
- · exact(affine_segment hR hm F.good hRate.scale (rat_nonneg _ _) hlr hbound
-    (affineOK.sound F.good hR.scale ht)).trans (affineCost.sound hR.scale hlr.le)
 end JointPlan
 def MoveRows.clockCheck(J:MoveRows)(n S M T₀ TE d mode s δ b v denom:ℕ)(C:Rates)
   (R P «X» : ℕ → ℕ) : Bool :=
@@ -2735,18 +2455,6 @@ def MoveRows.clockCheck(J:MoveRows)(n S M T₀ TE d mode s δ b v denom:ℕ)(C:R
   C.check S (J.w i) (J.a i) (J.T i) &&
   JointPlan.clockCheck n S M T₀ d mode s δ b v denom (J.z (i+1)) (J.a i) (J.T i)
    (J.u i) (J.c i) (J.D i) (J.plan i) R P «X»
-theorem MoveRows.clockReady{ι:Type}{I:Finset ι}{weight t N:ι→ℚ}
-  {J:MoveRows}{n S M T₀ TE mode s δ b v denom:ℕ}{L:Layers (rat S M)}
-  {F : Motion} {Q : ℚ} {C : Rates} {R P «X» : ℕ → ℕ}
-  (H:F.Together mode L I weight t N (rat S T₀) (rat S s) (rat S δ) (rat S b) Q)
-  (hX : PayTable L n S «X») (hR : Roots n S F.dim R P) (hC : C.Valid F)
-  (hS:S=100000000)(hs:0<s)(hδ:0<δ)(hδs:δ≤ s)(hb:0<b)(hr:0<denom)(hQ:rat denom v≤Q)
-  (h : J.clockCheck n S M T₀ TE F.dim mode s δ b v denom C R P «X» = true) :
-  J.toRows.Ready S T₀ TE I weight t:=by
- apply Rows.ready hR.scale h
- intro j _ hj
- rw[Bool.and_eq_true] at hj
- exact JointPlan.clockCheck.sound H hX hR hS hs hδ hδs hb hr hQ (Rates.check.sound hR.scale hC hj.1) hj.2
 end Iris71.Certificate
 noncomputable section
 namespace Iris71.Certificate.Corridor

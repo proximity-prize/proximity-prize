@@ -1,15 +1,15 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.PluckerShear
+import ProximityPrize.SubmissionLower.LegacyPart156
 import ProximityPrize.SubmissionLower.LegacyPart157
 import Mathlib.Tactic.ClearExcept
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
 section ZMerged_Low48BentCycle
 section Merged_Low48BentCycle
-set_option autoImplicit false
 namespace Low48BentCycle
 noncomputable section
 open K1_13_6 K1_13_6_2 MvPolynomial

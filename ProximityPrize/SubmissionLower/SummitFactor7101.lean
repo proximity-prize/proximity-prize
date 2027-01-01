@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionLower.LegacyPart246
-private theorem Dp{p:Prop}(h:p:=by decide):p:=h
 set_option Elab.async false
 set_option linter.all false
-/- Adapted from eylonyogev’s 71.00 proof for the 178295 agreement threshold. -/
-set_option linter.unusedSectionVars false
+private theorem Dp{p:Prop}(h:p:=by decide):p:=h
+/- Adapted from eylonyogev’s 71.00 proof for the 178286 agreement threshold. -/
 /- RangePure71 -/
 namespace Lower6960.RetainedCompression
 set_option autoImplicit true
@@ -36,7 +35,7 @@ private theorem root_at_node{P:Ordinate}{z:L}{S:(Polynomial K)}
   (p:=specialize P z) (x:=liftPoly S)
  rw[commute,coe_evalRingHom,value] at eq
  exact eq.trans (h.trans eval_zero)
-theorem pure_node_price_summit8{w s T}(W:Word 178295 142416 w s T)
+theorem pure_node_price_summit8{w s T}(W:Word 178286 142428 w s T)
   (z:K→ L)(inj:Set.InjOn z (T:Set K))(P:Ordinate)(irr:Irreducible P)
   (pos:0<P.natDegree)(pure:PureNodes w P)
   (marks:∀γ∈T,MarkedFiber P (z γ) (liftPoly (s γ))):
@@ -108,7 +107,7 @@ theorem actual_coboundary_zero_summit8{E:Type*} [Field E][DecidableEq (RatFunc S
   [Differential (Polynomial Scalar)][Differential (Infinity Scalar)][Differential E]
   [DifferentialAlgebra (Polynomial Scalar) E][DifferentialAlgebra (Infinity Scalar) E]
   (f:Curve (Polynomial L))(ir:Irreducible f)(lo:3≤f.degreeOf ordinate)(hi:f.degreeOf ordinate<74)
-  (bounded:height 142416 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142416)
+  (bounded:height 142428 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142428)
   (b:PowerBasis (RatFunc Scalar) E)(root:aeval b.gen (RetainedLinear.toSeed (view f))=0)
   (x y z:E)(fx:IsIntegral (Polynomial Scalar) x)(iy:IsIntegral (Infinity Scalar) y)
   (overlap:y=(algebraMap (RatFunc Scalar) E RatFunc.X)^K1.p*x+z^K1.p):
@@ -120,7 +119,7 @@ theorem actual_coboundary_zero_summit8{E:Type*} [Field E][DecidableEq (RatFunc S
  letI:CharP E K1.p:=charP_of_injective_ringHom inE.injective K1.p
  let P:=RetainedLinear.toSeed (view f)
  let e:=f.degreeOf ordinate
- let H:=Lower6960.certifiedHeight e 142416
+ let H:=Lower6960.certifiedHeight e 142428
  have deg:P.natDegree=e:=(RetainedLinear.toSeed_degree _).trans (view_y _)
  have e2:2≤P.natDegree:=by omega
  have ep:0<P.natDegree:=by omega
@@ -134,33 +133,33 @@ theorem actual_coboundary_zero_summit8{E:Type*} [Field E][DecidableEq (RatFunc S
   unfold P RetainedLinear.toSeed
   simp only[coe_mapRingHom,coeff_map,natDegree_map_eq_of_injective (RetainedLinear.incl_injective L)]
  have weights (j:ℕ) (jle:j≤P.natDegree):
-   (P.coeff j).natDegree+142416*j≤H:=by
+   (P.coeff j).natDegree+142428*j≤H:=by
   rw[coefficient]
   by_cases zero:(view f).coeff j=0
-  · rw[zero,natDegree_zero,zero_add,mul_comm 142416]
+  · rw[zero,natDegree_zero,zero_add,mul_comm 142428]
     unfold H Lower6960.certifiedHeight
     split
     · unfold Lower6960.FarHighCompression.heightCap
-      exact Nat.mul_le_mul_right _ (by omega)
+      exact Nat.mul_le_mul_right _ (by clear * - deg jle; omega)
     · unfold Lower6960.FarDenseCompression.heightCap
-      exact Nat.mul_le_mul_right _ (by omega)
-  exact(abscissa_coeff_height f 142416 j zero).trans bounded
- have Hfit:142416*P.natDegree≤H:=
+      exact Nat.mul_le_mul_right _ (by clear * - deg jle; omega)
+  exact(abscissa_coeff_height f 142428 j zero).trans bounded
+ have Hfit:142428*P.natDegree≤H:=
   (Nat.le_add_left ..).trans (weights _ le_rfl)
- have resBound:(paddedRes P).natDegree≤resultantWidth P.natDegree H 142416:=by
+ have resBound:(paddedRes P).natDegree≤resultantWidth P.natDegree H 142428:=by
   have h:=Lower6960.RetainedCompression.derivative_weighted_add_le P P.natDegree
-   H 142416 ep weights
-  have eq:=resultantWidth_eq (e:=P.natDegree) (d:=142416) (H:=H) ep Hfit
+   H 142428 ep weights
+  have eq:=resultantWidth_eq (e:=P.natDegree) (d:=142428) (H:=H) ep Hfit
   exact Nat.le_of_add_le_add_right (h.trans_eq eq.symm)
- have room:2*resultantWidth P.natDegree H 142416<K1.p:=by
+ have room:2*resultantWidth P.natDegree H 142428<K1.p:=by
   rw[deg]
   exact(by decide+kernel:∀j:Fin 74,
-   2*resultantWidth j.val (Lower6960.certifiedHeight j.val 142416) 142416<K1.p) ⟨e,hi⟩
+   2*resultantWidth j.val (Lower6960.certifiedHeight j.val 142428) 142428<K1.p) ⟨e,hi⟩
  have tameA:(P.natDegree:(Polynomial Scalar))≠0:=by
   simpa only[map_natCast] using
    (map_ne_zero_iff (Polynomial.C:Scalar→+*(Polynomial Scalar)) Polynomial.C_injective).mpr tame
  have dp:=derivative_degree P ep tameA
- have der:P.derivative≠0:=by intro zero;rw[zero,natDegree_zero] at dp;omega
+ have der:P.derivative≠0:=by intro zero;rw[zero,natDegree_zero] at dp;clear * - lo hi deg dp; omega
  have resNZ:paddedRes P≠0:=Polynomial.resultant_derivative_ne_zero_of_irreducible P pir der
  have prim:=pir.isPrimitive ep.ne'
  let ι:=algebraMap (Polynomial Scalar) (RatFunc Scalar)
@@ -175,7 +174,7 @@ theorem actual_coboundary_zero_summit8{E:Type*} [Field E][DecidableEq (RatFunc S
  have dimension:P.natDegree=b.dim:=
   (natDegree_map_eq_of_injective (IsFractionRing.injective (Polynomial Scalar) (RatFunc Scalar)) P).symm.trans
    (size.trans b.natDegree_minpoly)
- exact common_coboundary_zero_generic b P H 142416 K1.p prim e2 dimension tame weights
+ exact common_coboundary_zero_generic b P H 142428 K1.p prim e2 dimension tame weights
   resBound room resNZ root x y z fx iy overlap
 end
 end Lower6960.MonicChart
@@ -200,7 +199,7 @@ private theorem overlap_zero[FiniteDimensional ChartField E][Algebra.IsSeparable
   (on_scalars:∀a:Scalar,∃b:Scalar,d (RatFunc.C a)=RatFunc.C b)
   (on_X:d RatFunc.X=1∨d RatFunc.X=0)
   (f:Curve (Polynomial L))(ir:Irreducible f)(lo:3≤f.degreeOf ordinate)(hi:f.degreeOf ordinate<74)
-  (bounded:height 142416 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142416)
+  (bounded:height 142428 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142428)
   (b:PowerBasis ChartField E)(root:aeval b.gen (RetainedLinear.toSeed (view f))=0)
   (x y z:E)(fx:IsIntegral (Polynomial Scalar) x)(iy:IsIntegral (Infinity Scalar) y)
   (overlap:y=(algebraMap ChartField E RatFunc.X)^K1.p*x+z^K1.p):D x=0:=by
@@ -220,7 +219,7 @@ private theorem overlap_zero[FiniteDimensional ChartField E][Algebra.IsSeparable
  exact actual_coboundary_zero_summit8 f ir lo hi bounded b root x y z fx iy overlap
 theorem actual_coboundary_pth_root_summit8
   (f:Curve (Polynomial L))(ir:Irreducible f)(lo:3≤f.degreeOf ordinate)(hi:f.degreeOf ordinate<74)
-  (bounded:height 142416 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142416)
+  (bounded:height 142428 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142428)
   (b:PowerBasis ChartField E)(root:aeval b.gen (RetainedLinear.toSeed (view f))=0)
   (x y z:E)(fx:IsIntegral (Polynomial Scalar) x)(iy:IsIntegral (Infinity Scalar) y)
   (overlap:y=(algebraMap ChartField E RatFunc.X)^K1.p*x+z^K1.p):
@@ -265,7 +264,7 @@ open RetainedCompression (Curve ordinate view height)
 open scoped Polynomial
 variable{E:Type*} [Field E][Algebra ChartField E]
 theorem descend_summit8(f:Curve (Polynomial L))(ir:Irreducible f)(lo:3≤f.degreeOf ordinate)(hi:f.degreeOf ordinate<74)
-  (bounded:height 142416 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142416)
+  (bounded:height 142428 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142428)
   (basis:PowerBasis ChartField E)
   (root:aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
   (a b:ℕ)(ha:0<a)(u:Chart→E)(c:E)
@@ -330,7 +329,7 @@ theorem descend_summit8(f:Curve (Polynomial L))(ir:Irreducible f)(lo:3≤f.degre
  rw[mul_pow,subpow,dp,←map_pow,←frame_scale]
  exact h s
 theorem descend_iterate_summit8(f:Curve (Polynomial L))(ir:Irreducible f)(lo:3≤f.degreeOf ordinate)
-  (hi:f.degreeOf ordinate<74)(bounded:height 142416 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142416)
+  (hi:f.degreeOf ordinate<74)(bounded:height 142428 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142428)
   (basis:PowerBasis ChartField E)
   (root:aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
   (a b:ℕ)(ha:0<a)(u:Chart→E)(n:ℕ)(c:E)
@@ -367,7 +366,7 @@ open K1_14 (L)
 open Lower6960.MonicFourChartDescent (finite_inclusion infinity_inclusion)
 variable{E:Type*} [Field E][Algebra ChartField E]
 theorem common_correction_summit8(f:Curve (Polynomial L))(ir:Irreducible f)(lo:3≤f.degreeOf ordinate)
-  (hi:f.degreeOf ordinate<74)(bounded:height 142416 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142416)
+  (hi:f.degreeOf ordinate<74)(bounded:height 142428 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142428)
   (basis:PowerBasis ChartField E)
   (root:aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
   (a b:ℕ)(ha:0<a)(hb:0<b)(u:Chart→E)(compatible:Compatible a b u):
@@ -380,7 +379,7 @@ theorem common_correction_summit8(f:Curve (Polynomial L))(ir:Irreducible f)(lo:3
  obtain⟨d,_,hd⟩:=descend_iterate_summit8 f ir lo hi bounded basis root a b ha u H c hc
  exact⟨d,hd⟩
 theorem split_cocycle_summit8(f:Curve (Polynomial L))(ir:Irreducible f)(lo:3≤f.degreeOf ordinate)
-  (hi:f.degreeOf ordinate<74)(bounded:height 142416 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142416)
+  (hi:f.degreeOf ordinate<74)(bounded:height 142428 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142428)
   (basis:PowerBasis ChartField E)
   (root:aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
   (a b:ℕ)(ha:0<a)(hb:0<b)(g:Chart→Chart→E)
@@ -418,7 +417,7 @@ private theorem lines_ne(x z:L):lines x z≠0:=by
   MonicChartProbes.planeMap_abscissa,chartCoordinate,Bool.false_eq_true,ite_false,lines] using good
 variable{E:Type*} [Field E][Algebra ChartField E]
 theorem split_of_split_on_lines_summit8(f:Curve (Polynomial L))(ir:Irreducible f)(lo:3≤f.degreeOf ordinate)
-  (hi:f.degreeOf ordinate<74)(bounded:height 142416 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142416)
+  (hi:f.degreeOf ordinate<74)(bounded:height 142428 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142428)
   (basis:PowerBasis ChartField E)
   (root:aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
   (x z:L)(g:Chart→Chart→E)(add:∀s t r,g s t+g t r=g s r)
@@ -542,7 +541,7 @@ private theorem lift_axis (j : Bool) (c:L) (nc:c≠0) (u:Chart→E) (v:Bool→E)
   obtain ⟨d,id,eq⟩:=shared.symm
   exact ⟨d,id,by rw [←eq]; abel⟩
 theorem split_of_paired_data_summit8(f:Curve (Polynomial L))(ir:Irreducible f)(lo:3≤f.degreeOf ordinate)
-  (hi:f.degreeOf ordinate<74)(bounded:height 142416 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142416)
+  (hi:f.degreeOf ordinate<74)(bounded:height 142428 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142428)
   (basis:PowerBasis ChartField E)
   (root:aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial MonicChart.Scalar) ChartField))=0)
   (x z:L)(nx:x≠0)(nz:z≠0)(u:Chart→E)
@@ -644,7 +643,7 @@ private theorem matched_of_eq(x z:L)(a b:Tor E)
  exact⟨r,t,r.property,t.property,congrArg Subtype.val l.symm⟩
 open RetainedCompression (Curve ordinate view height)
 theorem restriction_kernel_summit8(f:Curve (Polynomial L))(ir:Irreducible f)(lo:3≤f.degreeOf ordinate)
-  (hi:f.degreeOf ordinate<74)(bounded:height 142416 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142416)
+  (hi:f.degreeOf ordinate<74)(bounded:height 142428 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142428)
   (basis:PowerBasis ChartField E)
   (root:aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial MonicChart.Scalar) ChartField))=0)
   (x z:L)(nx:x≠0)(nz:z≠0):
@@ -695,7 +694,7 @@ variable(E:Type)[Field E][Algebra ChartField E]
 local notation "ι" => algebraMap ChartField E
 open RetainedCompression (Curve ordinate view height)
 theorem initial_summit8(f:Curve (Polynomial L))(ir:Irreducible f)(lo:3≤f.degreeOf ordinate)(hi:f.degreeOf ordinate<74)
-  (bounded:height 142416 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142416)(basis:PowerBasis ChartField E)
+  (bounded:height 142428 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142428)(basis:PowerBasis ChartField E)
   (root:aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial MonicChart.Scalar) ChartField))=0)
   (x z:L)(nx:x≠0)(nz:z≠0)[FiniteDimensional L (Paired E x z)]{b:ℕ}
   (size:finrank L (Paired E x z)≤b):Budget E 0 b:=by
@@ -710,7 +709,7 @@ theorem initial_summit8(f:Curve (Polynomial L))(ir:Irreducible f)(lo:3≤f.degre
  rw[restriction_kernel_summit8 E f ir lo hi bounded basis root x z nx nz]
  simp only[Regular,pow_zero,one_mul];rfl
 theorem actual_all_twists_summit8(f:Curve (Polynomial L))(ir:Irreducible f)(lo:3≤f.degreeOf ordinate)(hi:f.degreeOf ordinate<74)
-  (bounded:height 142416 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142416)(basis:PowerBasis ChartField E)
+  (bounded:height 142428 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142428)(basis:PowerBasis ChartField E)
   (root:aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial MonicChart.Scalar) ChartField))=0):
   ∃(x z:L) (nx:x≠0) (nz:z≠0) (m n s t:ℕ),
    ∃(xf:Basis (Fin m) (Polynomial L) (chartImage E false x false)) (xi:Basis (Fin m) (Polynomial L) (chartImage E false x true))
@@ -733,7 +732,7 @@ theorem actual_all_twists_summit8(f:Curve (Polynomial L))(ir:Irreducible f)(lo:3
  have eRank:=LinearMap.finrank_le_finrank_of_injective inject
  change finrank L (LineGlobals E false x)≤finrank L (Crossing E x z) at eRank
  have mrank:=node_rank_le E false x z nx nz xf
- have line:finrank L (LineObstructions E false x)≤t:=by omega
+ have line:finrank L (LineObstructions E false x)≤t:=by clear * - index de eRank mrank; omega
  refine⟨x,z,nx,nz,m,n,s,t,xf,xi,zf,zi,dt,ds,⟨B⟩,red,fun i=>?_⟩
  induction i with
  | zero=>simpa only[zero_add,one_mul] using initial_summit8 E f ir lo hi bounded basis root x z nx nz base
@@ -758,7 +757,7 @@ open scoped Polynomial BigOperators Lower6960.MarkedEvaluation Lower6960.Horner 
 local instance profileFieldDecidable_summit8:DecidableEq ChartField:=Classical.decEq _
 variable{E:Type} [Field E][Algebra ChartField E][FiniteDimensional ChartField E][Algebra.IsSeparable ChartField E]
 theorem vertical_profile_summit8(f:Curve (Polynomial L))(ir:Irreducible f)(lo:3≤f.degreeOf ordinate)(hi:f.degreeOf ordinate<74)
-  (bounded:height 142416 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142416)(nonlin:¬RetainedLinear.GeometricallyLinear (view f))
+  (bounded:height 142428 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142428)(nonlin:¬RetainedLinear.GeometricallyLinear (view f))
   (b:PowerBasis ChartField E)(dim:b.dim=(view f).natDegree)
   (root:aeval b.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
   (x z:L)(nx:x≠0)(nz:z≠0)[IsReduced (Crossing E x z)][FiniteDimensional L (Crossing E x z)]
@@ -778,36 +777,36 @@ theorem vertical_profile_summit8(f:Curve (Polynomial L))(ir:Irreducible f)(lo:3�
  obtain⟨F,I,det⟩:=gen
  have positive:0<s:=by
   by_contra! h
-  have zd:s=0:=by omega
+  have zd:s=0:=by clear * - h; omega
   rw[zd,Nat.cast_zero,neg_zero,WithBot.coe_zero] at det
   obtain⟨w,ind,integ⟩:=constant_frame F I det
   have pos:0<finrank ChartField E:=Module.finrank_pos
   letI:Nonempty (Fin (finrank ChartField E)):=⟨⟨0,pos⟩⟩
   exact nonlin (actual_geometric_of_constants (view f) ((MulEquiv.irreducible_iff view).mpr ir)
-   (by omega) b root w ind (Fintype.card_fin _) integ)
- have width (j:ℕ):(Q.coeff j).natDegree≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142416:=by
+   (by clear * - lo hi e0 e1 rank; omega) b root w ind (Fintype.card_fin _) integ)
+ have width (j:ℕ):(Q.coeff j).natDegree≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142428:=by
   have d:(Q.coeff j).natDegree=((view f).coeff j).natDegree:=by
    simp only[Q,RetainedLinear.toSeed,Polynomial.coe_mapRingHom,coeff_map,natDegree_map_eq_of_injective (RetainedLinear.incl_injective L)]
   rw[d]
   by_cases z:(view f).coeff j=0
-  · rw[z,natDegree_zero];omega
-  · exact(Nat.le_add_right _ _).trans ((RetainedCompression.abscissa_coeff_height f 142416 j z).trans bounded)
+  · rw[z,natDegree_zero];clear * -; omega
+  · exact(Nat.le_add_right _ _).trans ((RetainedCompression.abscissa_coeff_height f 142428 j z).trans bounded)
  have hr (n':ℕ) (eq:n'=Q.natDegree)
    (F':Basis (Fin n') (Polynomial Scalar) (chartOrder (k:=Scalar) (E:=E) false))
    (I':Basis (Fin n') (Polynomial Scalar) (chartOrder (k:=Scalar) (E:=E) true))
    (dd:(normalizedTransition F' I').det.degree=((-(s:ℤ):ℤ):WithBot ℤ)):
-   s≤(Q.natDegree-1)*Lower6960.certifiedHeight (f.degreeOf ordinate) 142416:=by
+   s≤(Q.natDegree-1)*Lower6960.certifiedHeight (f.degreeOf ordinate) 142428:=by
   subst n'
-  obtain⟨d,dg,db⟩:=actual_horner_budget Q _ (by omega) width b.gen root
+  obtain⟨d,dg,db⟩:=actual_horner_budget Q _ (by clear * - lo hi e0 e1 rank; omega) width b.gen root
    (b.natDegree_minpoly.trans (dim.trans e0.symm)) F' I'
   have eq:d= -(s:ℤ):=WithBot.coe_injective (dg.symm.trans dd)
   rw[eq,neg_neg] at db
   exact_mod_cast db
  have cap:=hr _ (rank.trans e0.symm) F I det
  have tame:2*s<K1.p:=by
-  have h:2*((f.degreeOf ordinate-1)*Lower6960.certifiedHeight (f.degreeOf ordinate) 142416)<K1.p:=by
-   exact(by decide+kernel:∀j:Fin 74,2*((j.val-1)*Lower6960.certifiedHeight j.val 142416)<K1.p) ⟨_,hi⟩
-  rw[e0,e1] at cap;omega
+  have h:2*((f.degreeOf ordinate-1)*Lower6960.certifiedHeight (f.degreeOf ordinate) 142428)<K1.p:=by
+   exact(by decide+kernel:∀j:Fin 74,2*((j.val-1)*Lower6960.certifiedHeight j.val 142428)<K1.p) ⟨_,hi⟩
+  rw[e0,e1] at cap;clear * - cap h; omega
  refine⟨positive,tame,fun U m v regular=>?_⟩
  have bound:=actual_vertical_rank F I s positive det U m v regular
  rwa[Fintype.card_fin,rank] at bound
@@ -831,7 +830,7 @@ open scoped Polynomial Lower6960.MarkedEvaluation Lower6960.RetainedSurfaceClass
 theorem nonlinear_summit8(T:Finset K)(label:K→ L)(inj:Function.Injective label)
   (word:K→ Polynomial L)(f:Curve (Polynomial L))(ir:Irreducible f)
   (lo:3≤f.degreeOf ordinate)(hi:f.degreeOf ordinate<74)(seed:0<f.degreeOf parameter)
-  (bounded:height 142416 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142416)
+  (bounded:height 142428 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 142428)
   (nonlin:¬RetainedLinear.GeometricallyLinear (view f))
   (marks:∀γ∈T,MarkedFiber (view f) (label γ) (word γ)):
   T.card≤rate (f.degreeOf ordinate)*f.degreeOf parameter+(f.degreeOf ordinate-1)*f.degreeOf ordinate:=by
@@ -867,8 +866,8 @@ theorem nonlinear_summit8(T:Finset K)(label:K→ L)(inj:Function.Injective label
   obtain⟨a,ha,rfl⟩:=Finset.mem_image.mp mem
   change MarkedFiber P _ (word (Function.invFun label (label a)))
   rw[Function.leftInverse_invFun inj];exact marks a ha
- have pn:projectedRaw P≠0:=by intro zero;have eq:=projectedRaw_degree P;rw[zero,natDegree_zero] at eq;omega
- have bound:=all_labels (E:=E) K1.p P pn (by omega) (degP ▸ hi.trans (by decide:74<K1.p))
+ have pn:projectedRaw P≠0:=by intro zero;have eq:=projectedRaw_degree P;rw[zero,natDegree_zero] at eq;clear * - lo hi degP degS qi dim eq; omega
+ have bound:=all_labels (E:=E) K1.p P pn (by clear * - lo hi degP degS qi dim; omega) (degP ▸ hi.trans (by decide:74<K1.p))
   (f.degreeOf parameter) seed b dim (projected_root_of_seed P b.gen root) s t positive tame
   (degP.symm ▸ tariff) (by simpa only[Nat.sub_add_cancel positive] using surface (s-1))
   δf δi nf ni df di xc zc tail S wt mark vrank
@@ -893,8 +892,8 @@ open CurvatureSquares (Ordinate zView xView ordEval)
 open scoped Polynomial
 set_option maxRecDepth 15000
 set_option maxHeartbeats 2500000
-abbrev agreement:ℕ:=178295
-abbrev wordDegree:ℕ:=142416
+abbrev agreement:ℕ:=178286
+abbrev wordDegree:ℕ:=142428
 abbrev rate:=MarkedEvaluation.rate
 theorem rate_mono:Monotone rate:=by
  intro e n le
@@ -974,7 +973,7 @@ theorem factor{w:I→K}{s:K→K[X]}{T:Finset K}
      have ceiling:21*e≤rate n:=by
       by_cases two:e=2
       · rw[two];exact(by decide:21*2≤rate 3).trans (rate_mono lo)
-      have three:3≤e:=by omega
+      have three:3≤e:=by clear * - y el high two; omega
       have ratio:21*e≤rate e:=
        (by decide+kernel:∀i:Fin 74,3≤ i.val→21*i.val≤rate i.val)
          ⟨_,degree.trans_lt hi⟩ three

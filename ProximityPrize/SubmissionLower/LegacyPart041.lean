@@ -3,12 +3,12 @@ import ProximityPrize.SubmissionLower.LegacyPart040
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.Dimension.DivisionRing
 import Mathlib.LinearAlgebra.Quotient.Basic
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 namespace EmbeddedSNC7000
-set_option autoImplicit false
 open scoped Polynomial
 open IsLocalRing
 open LocalSurface2D7000

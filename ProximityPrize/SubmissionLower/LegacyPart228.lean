@@ -1,6 +1,6 @@
-import ProximityPrize.SubmissionLower.LegacyPart111
+import ProximityPrize.SubmissionLower.LegacyPart110
 import ProximityPrize.SubmissionLower.LegacyPart182
-import ProximityPrize.SubmissionLower.Paired7101
+import ProximityPrize.SubmissionLower.LegacyPart214
 import ArkLib.Data.Finset.WeightedSimplex
 import ArkLib.ToMathlib.MvPolynomial.SupportWeight
 import Mathlib.FieldTheory.Galois.Infinite
@@ -29,8 +29,8 @@ import Mathlib.Data.Finset.Union
 import Mathlib.Algebra.Field.Subfield.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section GroupLegacyPart221
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 set_option maxHeartbeats 1600000
@@ -86,7 +86,7 @@ theorem divisor_corank{f g d:(Polynomial K)}{m n:ℕ}
   let dom:=((degreeLT.basis K m).prod (degreeLT.basis K n)).reindex finSumFinEquiv
   rw[Matrix.rank_eq_finrank_range_toLin _ (degreeLT.basis K _) dom,
    ←toMatrix_sylvesterMap' f g fm gn,Matrix.toLin_toMatrix]
- rw[eq];omega
+ rw[eq];clear * - fm gn h rank; omega
 def collisionMass(f branch:(Polynomial K))(points:Finset K):ℕ:=
  ∑x∈points,if 2≤branch.rootMultiplicity x then f.rootMultiplicity x else 0
 theorem collision_le_twice_gcd{f branch:(Polynomial K)}(nonzero:branch≠0)
@@ -110,7 +110,7 @@ theorem collision_le_twice_gcd{f branch:(Polynomial K)}(nonzero:branch≠0)
    have hle:f.rootMultiplicity x≤branch.rootMultiplicity x:=
     (le_rootMultiplicity_iff nonzero).mpr ((f.pow_rootMultiplicity_dvd x).trans divisor)
    dsimp[k] at lower
-   omega
+   clear * - hx lower hle; omega
  · omega
 theorem stratum {F B : Polynomial (Polynomial K)} (divisor : F∣B)
     (T : Finset K) (places : K→Finset K)
@@ -196,7 +196,7 @@ theorem weighted{ι:Type*} [Fintype ι](F:ι→Polynomial (Polynomial K))(w:ι�
     _=2*(B.natDegree-1)*(∑i,w i*v i)+2*u*(∑i,w i*(F i).natDegree):=by
        rw[sum_add_distrib,←mul_sum,←mul_sum]
     _≤(2*(2*s))*(2*t)+(2*(2*t))*(2*s):=
-       Nat.add_le_add (Nat.mul_le_mul (Nat.mul_le_mul_left _ (by omega)) zcap)
+       Nat.add_le_add (Nat.mul_le_mul (Nat.mul_le_mul_left _ (by clear * - xcap bcap; omega)) zcap)
         (Nat.mul_le_mul (Nat.mul_le_mul_left _ ucap) xcap)
     _=16*s*t:=by ring
 omit [DecidableEq K] in
@@ -1338,7 +1338,7 @@ theorem negative_twist{K E:Type*} [Field K][DecidableEq (RatFunc K)][Field E]
  have qn:Q≠0:=fun z=>pn (by rw[eq,z,mul_zero])
  have pos:=Module.finrank_pos (R:=RatFunc K) (M:=E)
  rw[eq,natDegree_mul (pow_ne_zero _ X_ne_zero) qn,natDegree_pow,natDegree_X] at deg
- omega
+ clear * - deg pos; omega
 theorem pole_budget{K E:Type*} [Field K][DecidableEq (RatFunc K)][Field E]
   [Algebra (RatFunc K) E][FiniteDimensional (RatFunc K) E]
   [Algebra (Polynomial K) E][IsScalarTower (Polynomial K) (RatFunc K) E]
@@ -1360,7 +1360,7 @@ theorem pole_budget{K E:Type*} [Field K][DecidableEq (RatFunc K)][Field E]
   have dx:(RatFunc.inftyValuation K) D=WithZero.exp ((Δ^2).natDegree:ℤ):=
    RatFunc.inftyValuation.polynomial _ (pow_ne_zero _ nz)
   rw[dx,←zpow_natCast,RatFunc.inftyValuation.X_zpow,WithZero.exp_le_exp,natDegree_pow]
-  dsimp[k];omega
+  dsimp[k];clear * - fit; omega
  let c:SheetNorm.Infinity K:=⟨cval,atMost⟩
  have ci:IsIntegral (SheetNorm.Infinity K) (ι cval):=by
   change IsIntegral _ (algebraMap (RatFunc K) E (algebraMap (SheetNorm.Infinity K) (RatFunc K) c))
@@ -1404,7 +1404,7 @@ theorem reflect_derivative(f:(Polynomial R))(e:ℕ)(he:0<e)(bound:f.natDegree≤
  · have b₁:i≤e:=fit.le
    have b₂:i≤e-1:=by omega
    rw[revAt_le b₁,revAt_le b₂]
-   have eq:e-1-i+1=e-i:=by omega
+   have eq:e-1-i+1=e-i:=by clear * - fit; omega
    rw[eq]
    have scalar:(((e-1-i:ℕ):R)+1)=((e-i:ℕ):R):=by
     simpa only[Nat.cast_add,Nat.cast_one] using congrArg (fun n:ℕ=>(n:R)) eq
@@ -1491,7 +1491,7 @@ theorem equation_derivative(i:A→+*E)(f:(Polynomial A))(c:A)(u:Aˣ)
    apply mul_right_cancel₀ (pow_ne_zero _ wn)
    rw[reverse_d,mul_assoc,←mul_pow,inv_mul_cancel₀ wn,one_pow,mul_one]
   apply mul_left_cancel₀ bne
-  rw[hom,step,show e-1=(e-2)+1 by omega,pow_succ]
+  rw[hom,step,show e-1=(e-2)+1 by clear * - degree rdegree; omega,pow_succ]
   ring
  change f.derivative.eval₂ i α*β^(e-2)=-i (u:A)*(equation f c u).derivative.eval₂ i β
  rw[equation,derivative_C_mul,eval₂_mul,eval₂_C,show(f.taylor c).reverse=p.reverse from rfl,
@@ -1644,7 +1644,7 @@ private theorem chart_scaling{K:Type*} [Field K](e:ℕ)(he:2≤e)
  let k:=e-2
  let s:K:=(-1)^e
  have h₁:e-1=k+1:=by dsimp[k];omega
- have h₂:e+k=2*e-2:=by dsimp[k];omega
+ have h₂:e+k=2*e-2:=by dsimp[k];clear * - he; omega
  have signsquare:s*s=1:=by
   dsimp[s]
   rw[←mul_pow,neg_mul_neg,one_mul,one_pow]
@@ -1943,8 +1943,8 @@ theorem scaled_resultant_eq(b:PowerBasis F E)(f:(Polynomial A))(c:A)
   simpa only[paddedRes,md,e] using eq
  have e_arith:e*(e-1)=(e-1)*(e-2)+(2*e-2):=by
   obtain⟨k,h⟩:=Nat.exists_eq_add_of_le (show 2≤e from e2)
-  rw[h,show 2+k-1=k+1 by omega,show 2+k-2=k by omega,
-   show 2*(2+k)-2=2*k+2 by omega]
+  rw[h,show 2+k-1=k+1 by omega,show 2+k-2=k by clear * - e2 degree an dP md h; omega,
+   show 2*(2+k)-2=2*k+2 by clear * - e2 degree an dP md h; omega]
   ring
  apply ji
  rw[map_mul,map_mul,map_pow,res_g]
@@ -2055,8 +2055,8 @@ theorem infinity_field(f:(Polynomial (Polynomial K)))(H d:ℕ)
  · have hi:=weights i small
    have eq:H-d*i=(H-d*e)+d*(e-i):=by
     have hd:d*(e-i)+d*i=d*e:=by rw[←Nat.mul_add,Nat.sub_add_cancel small]
-    omega
-   rw[reverse_atInfinity _ _ (by omega),eq,pow_add,pow_mul]
+    clear * - de hi hd; omega
+   rw[reverse_atInfinity _ _ (by clear * - de hi eq; omega),eq,pow_add,pow_mul]
    ring
  · have large:f.natDegree< i:=Nat.lt_of_not_ge small
    rw[coeff_eq_zero_of_natDegree_lt large,reflect_zero,map_zero,map_zero,zero_mul,mul_zero]
@@ -2069,7 +2069,7 @@ theorem resultantWidth_eq{e H d:ℕ}(pos:0<e)(fit:d*e≤H):
  obtain⟨k,eq⟩:=Nat.exists_eq_add_of_le (show 1≤e from pos)
  unfold resultantWidth
  change a*(e+(e-1))+d*(e*(e-1))+d*e^2=(2*e-1)*H
- rw[eqH,eq,show 1+k-1=k by omega,show 2*(1+k)-1=2*k+1 by omega]
+ rw[eqH,eq,show 1+k-1=k by omega,show 2*(1+k)-1=2*k+1 by clear * - pos eq; omega]
  ring
 theorem infinity_resultant(f:(Polynomial (Polynomial K)))(H d:ℕ)(pos:0<f.natDegree)
   (tame:(f.natDegree:K)≠0)
@@ -2231,7 +2231,7 @@ theorem weighted_kernel[Finite α](A:Matrix α ι (Polynomial F))(weight:ι→�
   simpa[m,R] using h
  have bound:m≤Fintype.card ι-k:=by
   change k≤Module.finrank E (LinearMap.ker M.mulVecLin) at ker
-  omega
+  clear * - rank ker; omega
  obtain⟨B,mem,span,_⟩:=Submodule.exists_fun_fin_finrank_span_eq E (Set.range M.row)
  change Fin m→(ι→E) at B
  choose row hrow using mem
@@ -2247,7 +2247,7 @@ theorem weighted_kernel[Finite α](A:Matrix α ι (Polynomial F))(weight:ι→�
   apply(natDegree_lt_iff_degree_lt (mul_ne_zero c z)).mp
   have h:= (natDegree_lt_iff_degree_lt z).mpr (mem_degreeLT.mp (v j).property)
   have u:= (natDegree_mul_le (p:=A i j) (q:=(v j:(Polynomial F)))).trans (Nat.add_le_add_right (col i j) _)
-  omega
+  clear * - h u; omega
  let small:Coeffs F weight width →ₗ[F] (Fin m→degreeLT F width):=
   LinearMap.pi fun i=>(((LinearMap.proj (row i)).comp (evaluation A weight width)).codRestrict
    (degreeLT F width) (fun v=>fits v (row i)))
@@ -2726,7 +2726,7 @@ private theorem resultant_weighted_add_le{R:Type*} [CommRing R]
     have perm:(∑i,d*(σ i).val)= ∑i:Fin (m+n),d*i.val:=
      Equiv.sum_comp σ (fun i=>d*i.val)
     rw[Finset.sum_add_distrib,perm,ws,idx] at sum
-    omega
+    clear * - pos bound sum; omega
  have det:=natDegree_sum_le_of_forall_le (Finset.univ:Finset (Equiv.Perm (Fin (m+n)))) _
   (fun σ _=>terms σ)
  rw[←Matrix.det_apply] at det
@@ -2746,7 +2746,7 @@ theorem derivative_weighted_add_le{R:Type*} [CommRing R]
  have bound:=resultant_weighted_add_le P P.derivative e (e-1) H (H-d) d cap der
  have sum:(e-1)*H+e*(H-d)+e*d=(2*e-1)*H:=by
   rw[add_assoc,←Nat.mul_add e (H-d) d,Nat.sub_add_cancel dh,←add_mul]
-  have same:e-1+e=2*e-1:=by omega
+  have same:e-1+e=2*e-1:=by clear * - he; omega
   rw[same]
  have quad:d*(e*(e-1))+e*d=d*e^2:=by
   have delta:e-1+1=e:=Nat.sub_add_cancel he
@@ -2978,7 +2978,7 @@ theorem exists_regular_root{P:Plane F}(ir:Irreducible P)(pos:0<P.natDegree)
  have degY:Qe.natDegree=P.natDegree:=natDegree_map_eq_of_injective constants_injective _
  have size:q.natDegree=0:=by
   rw[hq,natDegree_mul Gn qn,degg] at degY
-  omega
+  clear * - degY; omega
  let c:=q.coeff 0
  have facY:Qe=G*C c:=hq.trans (by rw[eq_C_of_natDegree_eq_zero size])
  let x':=algebraMap F E x
@@ -3558,7 +3558,7 @@ theorem common_coboundary_zero_generic(b:PowerBasis F E)(f:(Polynomial (Polynomi
   rw[overlap,map_add,Differential.deriv.leibniz,derivative_power_zero p,
    derivative_power_zero p,smul_eq_mul,smul_eq_mul,mul_zero,add_zero,add_zero]
  rw[dv] at inv
- have le:2*r≤p:=by dsimp only[r];omega
+ have le:2*r≤p:=by dsimp only[r];clear * - resBound widthRoom; omega
  have cancel:(Xval⁻¹)^(2*r)*Xval^p=Xval^(p-2*r):=by
   have e:p=2*r+(p-2*r):=(Nat.add_sub_of_le le).symm
   calc
@@ -3570,7 +3570,7 @@ theorem common_coboundary_zero_generic(b:PowerBasis F E)(f:(Polynomial (Polynomi
   change IsIntegral S (((algebraMap F E (RatFunc.X:F))⁻¹)^(2*r)*(Xval^p*x′))
   rw[←map_inv₀,←map_pow]
   exact inv
- have fit:2*(paddedRes f).natDegree<p-2*r:=by dsimp only[r];omega
+ have fit:2*(paddedRes f).natDegree<p-2*r:=by dsimp only[r];clear * - resBound widthRoom le; omega
  have tame':(f.natDegree:F)≠0:=by
   simpa only[map_natCast] using
    (map_ne_zero_iff (algebraMap K F) (algebraMap K F).injective).mpr tame

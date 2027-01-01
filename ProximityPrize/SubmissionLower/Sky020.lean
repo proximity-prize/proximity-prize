@@ -1,16 +1,14 @@
 import ProximityPrize.SubmissionLower.Sky022
-import ProximityPrize.SubmissionLower.PluckerShear
-import ProximityPrize.SubmissionLower.LegacyPart170
-import ProximityPrize.SubmissionLower.Sky013
-import ProximityPrize.SubmissionLower.LegacyPart172
+import ProximityPrize.SubmissionLower.LegacyPart156
+import ProximityPrize.SubmissionLower.LegacyPart173
+import ProximityPrize.SubmissionLower.North050
+set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 private theorem Dp{p:Prop}(h:p:=by decide):p:=h
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- IrisDegreeZero -/
 noncomputable section
 namespace Iris71.Height
@@ -88,12 +86,6 @@ theorem generic_kernel(hf:∀x,x∈I↔f x=0)(hc:∀x,g (generic e k x)=f x):
    apply(Ideal.unit_mul_mem_iff_mem _ hb).mp
    rw[mul_comm,←ha]
    exact Ideal.mem_map_of_mem _ hh
-theorem generic_range(hp:I.IsPrime)(hi:independent e I)(hd:dim I≤Fintype.card ι)
-  (hf:∀x,x∈I↔f x=0)(hc:∀x,g (generic e k x)=f x):
-  mixed I (directions k (seedPoly e k))=finrank (Param k ι) g.range:=by
- have h:=generic_dimension e hp hi
- rw[generic_rank e hp hi (by omega),generic_kernel e hf hc,
-  (Ideal.quotientKerEquivRange g).toLinearEquiv.finrank_eq]
 end Iris71.Height
 end
 /- IrisGeoFibre -/
@@ -797,12 +789,12 @@ theorem rank_at(φ:R →ₐ[k] E)(g:ι→R →ₐ[k] k)(hv:V.FG)(ht:N≤t.card)
  rw[Module.finrank_pi,Fintype.card_coe,he] at h4
  rw[←LinearMap.range_domRestrict]
  change finrank k (LinearMap.range f)≤N
- omega
+ clear * - he h1 h2 h3 h4; omega
 theorem all_powers{s:E}{A:Submodule k E}(h1:(1:E)∈A)(hs:s∈A)(m:ℕ):
   seg k s m≤A^(m-1):=by
  apply span_le.mpr
  rintro _ ⟨i,rfl⟩
- have e:m-1=i.val+(m-1-i.val):=by omega
+ have e:m-1=i.val+(m-1-i.val):=by clear * -; omega
  rw[e,pow_add]
  simpa using mul_mem_mul (pow_mem_pow A hs i.val) (pow_mem_pow A h1 (m-1-i.val))
 theorem rank_window(φ:R →ₐ[k] E)(g:ι→R →ₐ[k] k)(hv:V.FG)(ha:A.FG)
@@ -952,7 +944,7 @@ theorem slope_mono{F G:ℕ→ℤ}{a b:ℤ}{u v:ℕ}
    have hf':=hf (t+m) (by unfold t;omega)
    have hg':=hg (t+m) (by unfold t;omega)
    rw[←Nat.add_assoc]
-   omega
+   clear * - hn ih hf' hg'; omega
  let m:=(G t-F t).toNat+1
  have:=gap m
  have:=h (t+m)
@@ -1050,7 +1042,7 @@ theorem col_comap(φ:MvPolynomial τ k →ₐ[k] MvPolynomial σ k)
     exact⟨x,hx,rfl⟩
  rw[he,hm] at h
  rw[col_eq,col]
- omega
+ clear * - h; omega
 theorem support_rank[Finite S](h0:0∈S)(n:ℕ):
   (affineHilbertFunction (I.comap (monomialMap k S)) n:ℤ) =
    col I ((restrictSupport k S)^n):=by
@@ -1075,7 +1067,7 @@ theorem coeff_one{d:ℤ}(I:Ideal (MvPolynomial σ k))
     exact_mod_cast ht
    simp only[Q,Polynomial.eval_add,Polynomial.eval_C,Polynomial.eval_mul,
     Polynomial.eval_X,Nat.cast_succ] at ih ⊢
-   linarith
+   linarith only [ht',ih]
  rw[←hQ]
  unfold Q
  rw[Polynomial.coeff_add,Polynomial.coeff_C,Polynomial.coeff_C_mul,Polynomial.coeff_X]
@@ -1180,7 +1172,7 @@ theorem cap_four_coeff(hd:dim I≤1){d t u w:ℕ}(hd':1≤d)
  fin_cases i<;>simp[Support4Cap]<;>omega
 theorem cap_four(hd:dim I≤1)(hs:Chamber4 s):
   deg4Cap I s=mixed I [restrictSupport BaseField (flat s)]:=by
- obtain⟨h2,h1⟩:=na0u hs
+ obtain⟨h2,h1⟩:=na6u hs
  have ha:Good (restrictSupport BaseField (flat s)):=support_good (zero_mem_Support4Cap ..)
  have hb:=support_good (k:=BaseField) (zero_mem_Support4Cap 1 1 1 2 1)
  unfold flat at ha ⊢
@@ -1239,7 +1231,7 @@ theorem Growth.step(h:Growth A d)(hu:U.FG):
   | succ m ih=>
    rw[Nat.succ_mul,pow_succ',mul_assoc]
    have:=hn m
-   omega
+   clear * - ih this; omega
  have:=h₁ (b+1)
  have:=hb (b+1)
  omega
@@ -1286,11 +1278,7 @@ end
 end
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- IrisPhysical -/
 noncomputable section
 namespace Iris71.Physical
@@ -1654,7 +1642,7 @@ theorem degree_shifted(w:Ω)(hv:v= ![y 0,y 1,y 2,src E w])
  have hm:=fraction_model Ω (Fin 1)
  have hd':=project_dimension hm hz hπ hj (parameter_trdeg Ω (Fin 1))
  rw[Fintype.card_fin] at hd'
- have h0:dim J=0:=by omega
+ have h0:dim J=0:=by clear * - hd hd'; omega
  have h:=project_mixed hm hz hπ hj (l:=[]) (by simp[ProperList])
   (by simpa only[List.length_append,directions_length,Fintype.card_fin,List.length_nil]
     using hd) h0.le
@@ -1835,7 +1823,7 @@ theorem Chart.census(c:Chart J g y){z:ι→Fin 4→BaseField}{t:Finset ι}
  rw[mixed_mul hl hd (hW.pow 3) (hZ.pow d),mixed_pow hl hd hW,mixed_pow hl hd hZ,hs] at hh'
  have hu':(3:ℚ)*H+d*(n:ℚ)+1≤u.card:=by exact_mod_cast hc
  norm_num at hh'
- linarith
+ linarith only [hh,hu',hh']
 end Iris71.Physical
 end
 /- IrisPhysicalChart -/
@@ -2021,8 +2009,8 @@ namespace Iris71.Physical
 set_option backward.isDefEq.respectTransparency false
 open Module Submodule Atlas71.Multi Koala73.Geometry Iris71.Height
 open Koala7000.IsolatedJet22J (BaseField Poly4 RatZ)
-open Bezoutian3Cap7000 (embed3 proj3 naT3)
-open Koala7014.Bezout4Cap (Cap4 Support4Cap nae7)
+open Bezoutian3Cap7000 (embed3 proj3 na1K)
+open Koala7014.Bezout4Cap (Cap4 Support4Cap nag8)
 open Quartz71.Census (Slice Rectangle)
 open MvPolynomial (aeval monomial restrictSupport)
 set_option maxHeartbeats 1250000
@@ -2048,17 +2036,17 @@ theorem slice_flat(s:Cap4):embed3 '' Slice s=flat s:=by
  constructor
  · rintro ⟨a,ha,rfl⟩
    simp[flat,Support4Cap,embed3]
-   simpa[Quartz71.Census.Slice,nae7] using ha
+   simpa[Quartz71.Census.Slice,nag8] using ha
  · intro hm
    obtain⟨h₀,h₁,h₂,h₃,h₄⟩:=hm
    refine⟨proj3 m,?_,?_⟩
-   · simpa[Quartz71.Census.Slice,nae7,proj3] using And.intro h₁ (And.intro h₂ (And.intro h₃ h₄))
+   · simpa[Quartz71.Census.Slice,nag8,proj3] using And.intro h₁ (And.intro h₂ (And.intro h₃ h₄))
    · ext i
      fin_cases i<;>simp[embed3,proj3]<;>omega
 variable[Algebra BaseField E][Algebra RatZ E][IsScalarTower BaseField RatZ E]
 theorem window_eval(y:Fin 3→E)(m:Fin 3 →₀ ℕ):
   aeval (coords y) (monomial (embed3 m) (1:BaseField))=value y m:=by
- rw[←eval,naT3,eval_jet]
+ rw[←eval,na1K,eval_jet]
 theorem record_eq(y:Fin 3→E)(S:Set (Fin 3 →₀ ℕ)):
   Recorded y (window S)=space BaseField y S:=by
  rw[Recorded,window,MvPolynomial.restrictSupport_eq_span,Submodule.map_span,
@@ -2277,7 +2265,7 @@ end
 section
 open Module Submodule Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Parameter
 open Koala7000.IsolatedJet22J (BaseField Poly4 RatZ p7000)
-open Koala7014.Bezout4Cap (Cap4 Chamber4 nae7 na3X nb1w)
+open Koala7014.Bezout4Cap (Cap4 Chamber4 nag8 nbf8 nb6d)
 open Koala7014.IsolatedJet22J (lamMode1 Kcost1)
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open Quartz71.Curve (Keep Admissible point4)
@@ -2326,7 +2314,7 @@ theorem Data.jet{keep:Keep}{s:Cap4}(c:Data J g y (point4 keep G) Γ)
   (hW:Good W)(hw:∀m∈Quartz71.Census.Slice s,value y m∈W.map g.toLinearMap)
   (hspan:∀p,aeval (R:=FieldOf Ω) y p∈space (FieldOf Ω) y (Quartz71.Census.Slice s)):
   (10000:ℚ)*Γ.card≤(Kcost1 178363 (131071+(B.natDegree-a)) s:ℚ)*mixed J [W]:=by
- rcases c.alternative hv hn h0 (nb1w ..) (na3X ..) hy hW hw hspan
+ rcases c.alternative hv hn h0 (nb6d ..) (nbf8 ..) hy hW hw hspan
   with hl|hr
  · have hmin:(89000:ℚ)≤Kcost1 178363 (131071+(B.natDegree-a)) s:=by
     exact_mod_cast (le_max_left _ _:89000≤Kcost1 178363 (131071+(B.natDegree-a)) s)
@@ -2345,7 +2333,7 @@ end
 section
 open Atlas71 (pow_inc)
 theorem rectangle_finite(d a:ℕ):(Rectangle d a).Finite:=by
- apply(na3X (d+a) a 0 a).subset
+ apply(nbf8 (d+a) a 0 a).subset
  rintro m ⟨h₀,h₁,h₂⟩
  exact⟨by omega,by omega,by omega,by omega⟩
 theorem mixed_nat(hW:Good W)(hd:dim J≤1):∃H:ℕ,mixed J [W]=H:=by
@@ -2403,39 +2391,8 @@ end Iris71.Physical
 end
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
-namespace Koala7014.IsolatedJet22J
-open Koala7014.Bezout4Cap (Cap4)
-/-- Absorb rounding at large degrees. At small degrees the fixed charge suffices. -/
-theorem lam_upper{s:Cap4}(hs:s.2.1≤ s.1){h:ℕ}(hl:980≤h)(hh:h≤5433):
-  lamMode1 178363 (131071+h) s≤ max 18720360 ((9920+h)*s.1+122920*s.2.1):=by
- have hx:(131071+h-121358)*(s.1-s.2.1)+235368+(131071+h)*s.2.1 =
-   (9713+h)*s.1+121358*s.2.1+235368:=by
-  rw[show 131071+h-121358=9713+h by omega]
-  nlinarith only[congrArg (fun x=>(9713+h)*x) (Nat.sub_add_cancel hs)]
- unfold lamMode1
- rw[hx]
- rcases le_or_gt ((9713+h)*s.1+121358*s.2.1+235368) 18720360 with he|he
- · exact le_max_of_le_left he
- have hc:235368≤207*s.1+1562*s.2.1:=by
-  have hu:=Nat.mul_le_mul_right s.1 (show 9713+h≤15146 by omega)
-  omega
- apply le_max_of_le_right
- linarith only[hc]
-theorem lam_scale{s:Cap4}(hs:s.2.1≤ s.1){h:ℕ}(hl:980≤h)(hh:h≤5433):
-  (lamMode1 178363 (131071+h) s:ℚ)≤ max 18720360 ((9920+(h:ℚ))*s.1+122920*s.2.1):=by
- exact_mod_cast lam_upper hs hl hh
-end Koala7014.IsolatedJet22J
-end
-section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- IrisCurveCost -/
 noncomputable section
 namespace Iris71.Height
@@ -2457,7 +2414,7 @@ theorem Efficient.sup(h:Efficient A d V)(h':Efficient A d W)(ha:A.FG)
  have hs:=submodular ha hv hw
  have he:=finrank_sup_add_finrank_inf_eq V W
  unfold Efficient at *
- omega
+ clear * - h h' hi hs he; omega
 theorem translate_rank{x:L}(hn:x≠0)(V:Submodule k L):
   finrank k ↥(span k {x}*V)=finrank k V:=by
  let f:=LinearMap.mulLeft k x
@@ -2537,7 +2494,7 @@ theorem Cost.growth(h:Cost A d)(ha:A.FG)(ha':(1:L)∈A):Growth A d:=by
    rw[pow_succ',mul_assoc,Nat.succ_mul]
    have hme:=he m
    unfold Efficient at hme
-   omega
+   clear * - ih hme; omega
  intro m
  let:=Module.Finite.iff_fg.mpr ((ha.pow m).mul hf)
  apply le_trans _ (hh m)
@@ -2552,7 +2509,7 @@ theorem Growth.mul{e:ℕ}(h:Growth A d)(g:Growth B e):Growth (A*B) (d+e):=by
  unfold Efficient at hh
  rw[pow_succ',mul_assoc] at hh
  rw[mul_assoc]
- omega
+ clear * - hm hh; omega
 end Iris71.Height
 end
 section
@@ -2760,7 +2717,7 @@ theorem Growth.origin(g:Growth A d):
  refine⟨e,Nat.find_min' hP h,V,hV,?_,?_⟩
  · intro U hu h₁
    let n:=finrank k ↥(A*U)-finrank k U
-   have hn:P n:=⟨U,hu,h₁,by unfold Efficient n;omega⟩
+   have hn:P n:=⟨U,hu,h₁,by unfold Efficient n;clear * - hP hR; omega⟩
    have he:e≤n:=Nat.find_min' hP hn
    have h₀:=dim_inc g.finite g.unit hu
    unfold n at he
@@ -2790,7 +2747,7 @@ theorem Growth.closed(g:Growth A d):
   let:=Module.Finite.iff_fg.mpr hw
   have hh:=finrank_sup_add_finrank_inf_eq V W
   unfold Efficient
-  omega
+  clear * - hv hu hj ht hh; omega
  have hi:V⊓W=V:=Submodule.eq_of_le_of_finrank_le inf_le_left (h₂ _ hI)
  have hy':y∈V⊓W:=hi.symm ▸ hy
  obtain⟨z,hz,hzy⟩:=mem_span_singleton_mul.mp hy'.2
@@ -2802,9 +2759,6 @@ section
 variable{A U V W:Submodule k E}{d m n:ℕ}{s:E}
 def pencil(k:Type)[Field k][Algebra k E](s:E):Submodule k E:=
  1⊔span k {s}
-theorem pencil_fg(k:Type)[Field k][Algebra k E](s:E):(pencil k s).FG:=by
- rw[pencil,Submodule.one_eq_span]
- exact(fg_span_singleton _).sup (fg_span_singleton _)
 theorem pencil_unit(k:Type)[Field k][Algebra k E](s:E):(1:E)∈pencil k s:=
  mem_sup_left (Submodule.mem_one.mpr ⟨1,map_one _⟩)
 theorem pencil_mem(k:Type)[Field k][Algebra k E](s:E):s∈pencil k s:=
@@ -2886,7 +2840,7 @@ theorem closed_rank(hx:Transcendental k s)(g:Growth (pencil k s) n)
  have h₁:V⊔span k {s}*W≤S*W:=sup_le
   ((le_powers g.unit V m).trans (le_inc g.unit W)) hh
  have h₂:=finrank_mono h₁
- omega
+ clear * - he h h₂; omega
 theorem Growth.rank(g:Growth A d)(hx:Transcendental k s)
   (gs:Growth (pencil k s) n):finrank k A≤n+d:=by
  obtain⟨V,hV,hm⟩:=g.closed
@@ -3070,7 +3024,7 @@ theorem image_gap (hw : W.FG) (hz : «Z».FG) (ha : A.FG)
  have hh := finrank_sup_add_finrank_inf_eq W «Z»
  rw [inf_comm W «Z»] at hh
  rw [inf_comm W «Z»]
- omega
+ clear * - h₄ hi hh; omega
 variable{f:E}{M:Submodule k E}
 theorem pow_inside(hl:A*M≤M)(h:V≤M)(m:ℕ):A^m*V≤M:=by
  induction m with
@@ -3269,7 +3223,7 @@ theorem graph_disjoint(hp:0<p)(a:k)(h:Descent.Free k s U n)
  have he := finrank_sup_add_finrank_inf_eq W «Z»
  apply Submodule.finrank_eq_zero.mp
  change finrank k ↥(W ⊓ «Z») = 0
- omega
+ clear * - hl hw hz he; omega
 end
 /- IrisSpecialLoss -/
 section
@@ -3350,7 +3304,7 @@ theorem Growth.loss(g:Growth A d)(hx:Transcendental k s)
  rw[hd,finrank_bot,hn] at he
  have ht:finrank k T=finrank k ↥(W⊓span k {f}*M):=
   translate_rank (inv_ne_zero hf') _
- exact hi.trans (Nat.add_le_add_left (ht.symm.le.trans (by omega)) _)
+ exact hi.trans (Nat.add_le_add_left (ht.symm.le.trans (by clear * - hb he; omega)) _)
 end
 end
 end Iris71.Height
@@ -3508,7 +3462,7 @@ theorem tail_long(h: ∑i,aeval s (Q i)*y^i.val=0)
   rcases lt_or_ge i.val j.val with h'|h'
   · rw[ite_eq_right h'.not_ge,zero_mul,zero_add,ite_eq_left h',mul_assoc,←pow_add]
   rw[ite_eq_left h',ite_eq_right h'.not_gt,add_zero,mul_assoc,mul_assoc,←pow_add,←pow_add,
-   show i.val-j.val+1+u.val=i.val+(u.val+1-j.val) by omega]
+   show i.val-j.val+1+u.val=i.val+(u.val+1-j.val) by clear * - hu h'; omega]
  rw[eq_neg_of_add_eq_zero_left he]
  exact neg_mem hb
 theorem tail_covered(h: ∑i,aeval s (Q i)*y^i.val=0)(j:Fin m):
@@ -3656,12 +3610,32 @@ end
 end
 end
 section
+namespace Koala7014.IsolatedJet22J
+open Koala7014.Bezout4Cap (Cap4)
+/-- Absorb rounding at large degrees. At small degrees the fixed charge suffices. -/
+theorem lam_upper{s:Cap4}(hs:s.2.1≤ s.1){h:ℕ}(hl:980≤h)(hh:h≤5433):
+  lamMode1 178363 (131071+h) s≤ max 18720360 ((9920+h)*s.1+122920*s.2.1):=by
+ have hx:(131071+h-121358)*(s.1-s.2.1)+235368+(131071+h)*s.2.1 =
+   (9713+h)*s.1+121358*s.2.1+235368:=by
+  rw[show 131071+h-121358=9713+h by omega]
+  nlinarith only[congrArg (fun x=>(9713+h)*x) (Nat.sub_add_cancel hs)]
+ unfold lamMode1
+ rw[hx]
+ rcases le_or_gt ((9713+h)*s.1+121358*s.2.1+235368) 18720360 with he|he
+ · exact le_max_of_le_left he
+ have hc:235368≤207*s.1+1562*s.2.1:=by
+  have hu:=Nat.mul_le_mul_right s.1 (show 9713+h≤15146 by omega)
+  clear * - he hu; omega
+ apply le_max_of_le_right
+ linarith only[hc]
+theorem lam_scale{s:Cap4}(hs:s.2.1≤ s.1){h:ℕ}(hl:980≤h)(hh:h≤5433):
+  (lamMode1 178363 (131071+h) s:ℚ)≤ max 18720360 ((9920+(h:ℚ))*s.1+122920*s.2.1):=by
+ exact_mod_cast lam_upper hs hl hh
+end Koala7014.IsolatedJet22J
+end
+section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- IrisPhysicalSeed -/
 noncomputable section
 namespace Iris71.Physical
@@ -3704,7 +3678,7 @@ open MvPolynomial (aeval)
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open Quartz71.Curve (Keep Admissible point4)
 open Quartz71.Census (Rectangle rectPoint)
-open Koala7014.Bezout4Cap (Cap4 Chamber4 nae7)
+open Koala7014.Bezout4Cap (Cap4 Chamber4 nag8)
 open Koala7014.IsolatedJet22J (lamMode1 Kcost1)
 open Soft.Twist (σ)
 variable{J:Ideal R}{E:Type} [Field E][Algebra Ω E]
@@ -3719,12 +3693,12 @@ theorem pick_coords(f:R →ₐ[Ω] E){s:Cap4}(hch:Chamber4 s)(hp:1≤ s.1):
  intro i
  unfold Chamber4 at hch
  fin_cases i
- · exact .inr (by simp[Quartz71.Census.Slice,nae7,hp])
+ · exact .inr (by simp[Quartz71.Census.Slice,nag8,hp])
  · by_cases hh:1≤ s.2.1
-   · exact .inr (by simp[Quartz71.Census.Slice,nae7];omega)
+   · exact .inr (by simp[Quartz71.Census.Slice,nag8];clear * - hch hp hh; omega)
    · exact .inl (by simp[jet,pick,hh])
  · by_cases hh:1≤ s.2.2.1
-   · exact .inr (by simp[Quartz71.Census.Slice,nae7];omega)
+   · exact .inr (by simp[Quartz71.Census.Slice,nag8];clear * - hch hp hh; omega)
    · exact .inl (by simp[jet,pick,hh])
 theorem value_mem(f:R →ₐ[Ω] E):f (MvPolynomial.X 0)∈U.map f.toLinearMap:=
  ⟨_,Submodule.subset_span (by simp),rfl⟩
@@ -4477,10 +4451,10 @@ theorem frame_degree_mul(h:dim J≤1){n m:ℕ}
  exact hh
 theorem frame_degree(h:dim J≤1)(hd:d≤q)(hw:88024*w≤28896*q):
   mixed J [frame d w]≤q*lineH J:=by
- have hh:=frame_degree_mul (d:=d) (w:=w) (n:=88024) (m:=q) h (by omega) (by omega)
+ have hh:=frame_degree_mul (d:=d) (w:=w) (n:=88024) (m:=q) h (by omega) (by clear * - hw; omega)
  unfold lineH
  norm_num at hh
- linarith
+ linarith only [hh]
 end
 /- IrisSpecialFill -/
 section
@@ -4657,16 +4631,16 @@ theorem cap_monomial(f:R →ₐ[Ω] E)(m:Fin 5 →₀ ℕ)(hm:m∈box slots d w 
  refine⟨u,?_,?_⟩
  · change u 2≤w/2∧u 1+u 2≤w∧u 1+2*u 2≤w∧u 0+u 1+u 2≤d
    simp[u]
-   omega
+   clear * - hd hw; omega
  rw[he,map_mul,map_mul,map_pow,map_pow,map_pow,value]
  have hv:jet f (pick (caps d w)) 1^b=f (MvPolynomial.X 1)^b:=by
   by_cases hh:1≤w
   · simp[jet,pick,caps,hh]
-  · rw[show b=0 from by omega,pow_zero,pow_zero]
+  · rw[show b=0 from by clear * - hw hh; omega,pow_zero,pow_zero]
  have hw':jet f (pick (caps d w)) 2^c=f (MvPolynomial.X 2)^c:=by
   by_cases hh:1≤w/2
   · simp[jet,pick,caps,hh]
-  · rw[show c=0 from by omega,pow_zero,pow_zero]
+  · rw[show c=0 from by clear * - hw hh; omega,pow_zero,pow_zero]
  rw[show u 0=a by simp[u],show u 1=b by simp[u],show u 2=c by simp[u],hv,hw']
  rfl
 theorem lifted_le(f:R →ₐ[Ω] E)(d w:ℕ):
@@ -4691,7 +4665,7 @@ theorem mixed_frame(hl:ProperList l)(hd:dim J≤l.length+1)
   rw[mixed_pow hl hd (frame_good d w),mixed_pow hl hd hy] at ht
   exact ht
  rcases le_total (88024*w) (28896*d) with h|h
- · have he:=hh 88024 d (by omega) (by omega)
+ · have he:=hh 88024 d (by omega) (by clear * - h; omega)
    norm_num at he
    linarith only[he,mul_le_mul_of_nonneg_right hD hn]
  · have he:=hh 28896 w (by omega) (by omega)
@@ -4763,10 +4737,6 @@ structure Tuning(P:Phase) (h:ℕ):Prop where
  jet:88024*(9920+h)+122920*28896≤88024*P.L
  doubled:2*(131071+h)≤P.L₂
 variable{P:Phase}{h:ℕ}{d w:ℕ}{D x:ℚ}
-theorem tuning_first(hl:980≤h)(hh:h≤1514):Tuning Dual.first h:=by
- constructor<;>(try simp only[Dual.first])<;>omega
-theorem tuning_second(hl:1515≤h)(hh:h≤5433):Tuning Dual.second h:=by
- constructor<;>(try simp only[Dual.second])<;>omega
 theorem Tuning.jet_lam(ht:Tuning P h){s:Cap4}(hs:s.2.1≤ s.1)
   (hd:(s.1:ℚ)≤D)(hw:88024*(s.2.1:ℚ)≤28896*D):
   (lamMode1 178363 (131071+h) s:ℚ)≤ max 18720360 (P.L*D):=by
@@ -4943,11 +4913,7 @@ end
 end
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- IrisPlaneDegree -/
 noncomputable section
 section
@@ -5391,7 +5357,7 @@ theorem low_seq_coeff(G:k[X][Y])(h:j≤w)(α β:E)(f:E →ₗ[k] k):
  rw[low_coeff,ite_eq_left h,mul_coeff_range]
  refine sum_congr rfl fun i hi=> ?_
  have:=mem_range.mp hi
- rw[seq_coeff,ite_eq_left (show j-i≤w by omega),show w-(j-i)=w-j+i by omega]
+ rw[seq_coeff,ite_eq_left (show j-i≤w by omega),show w-(j-i)=w-j+i by clear * - h this; omega]
 theorem low_seq_short(hf:Vanish α β f d w)(hF:aevalAeval α β F=0)
   (hy:F.natDegree≤j)(hj:j≤w)(hd:total F+w≤d+F.natDegree+1):
   (low w (F*seq α β f w)).coeff j=0:=by
@@ -5408,7 +5374,7 @@ theorem low_seq_short(hf:Vanish α β f d w)(hF:aevalAeval α β F=0)
    rw[h,natDegree_zero] at hm
    omega
   have ht:=coeff_total_le (le_refl (total F)) hn
-  exact hf m _ (by omega) (by omega)
+  exact hf m _ (by clear * - hy hj hd hm ht; omega) (by omega)
  simp_rw [sum_congr rfl h]
  rw[←map_sum,←sum_mul,←eval_sum (Nat.lt_succ_of_le hy),hF,zero_mul,map_zero]
 theorem low_seq_degree(hf:Vanish α β f d w)(hF:aevalAeval α β F=0)
@@ -5448,7 +5414,7 @@ theorem low_seq_eval(hG:aevalAeval α β G=0)(hg:G.natDegree≤w+1)
    by_cases hi:j< i
    · rw[ite_eq_right (not_not.mpr hi),ite_eq_left hi,zero_add]
      unfold h
-     rw[show w+i-j=w-j+i by omega]
+     rw[show w+i-j=w-j+i by clear * - hj hi; omega]
    · rw[ite_eq_left hi,ite_eq_right hi,add_zero]
  · rw[low_coeff,ite_eq_right hj,map_zero]
    symm
@@ -5486,7 +5452,7 @@ theorem product_eval_tail(hF:aevalAeval α β F=0)(hf:F.natDegree≤w+1)
  congr 1
  refine sum_congr rfl fun l hl=> ?_
  have:=mem_range.mp hi
- have h:j-i<l↔j< i+l:=by omega
+ have h:j-i<l↔j< i+l:=by clear * - hj this; omega
  unfold tailTerm
  rw[if_congr h rfl rfl]
  split
@@ -5531,7 +5497,7 @@ theorem sample_divisible(hlow:∀j≤w,Q.coeff j=0)
  have hi:=natDegree_le_of_dvd (hdiv j) hn
  have hsum:=coeff_total_le ht hn
  have hzero:=sample_zero (i:=(Q.coeff j).natDegree-A.natDegree)
-  (j:=j-(w+1)) hz (by omega) (by omega)
+  (j:=j-(w+1)) hz (by omega) (by clear * - hhigh hj hj'; omega)
  rw[Nat.add_sub_of_le (show w+1≤j by omega),Nat.add_sub_of_le hi,coeff_natDegree] at hzero
  exact leadingCoeff_ne_zero.mpr hn hzero
 theorem sample_multiple(hF:F≠0)(hdiv:F∣G)
@@ -5559,13 +5525,13 @@ theorem shape_difference{n:ℕ}(hy:0<y)(hw:y≤w+1)
    ((shape (large d w x y-x) (w+1-y)).card+(shape (narrow w x y) (y-1)).card)):
   d*y+w*(x-y)+y^2+2*x+y≤n+2*x*y+w*(y-x):=by
  have h₁:=shape_card (d:=large d w x y) (w:=w+1) (by unfold large;omega)
- have h₂:=shape_card (d:=large d w x y-x) (w:=w+1-y) (by unfold large;omega)
- have h₃:=shape_card (d:=narrow w x y) (w:=y-1) (by unfold narrow;omega)
- have h₄:(x-y)+y=(y-x)+x:=by omega
+ have h₂:=shape_card (d:=large d w x y-x) (w:=w+1-y) (by unfold large;clear * - hy hw; omega)
+ have h₃:=shape_card (d:=narrow w x y) (w:=y-1) (by unfold narrow;clear * - hy; omega)
+ have h₄:(x-y)+y=(y-x)+x:=by clear * -; omega
  have h₅:=congrArg (w * ·) h₄
  have h₆:=Nat.sub_add_cancel hw
  have h₇:=Nat.sub_add_cancel (show 1≤y by omega)
- have h₈:=Nat.sub_add_cancel (show x≤large d w x y by unfold large;omega)
+ have h₈:=Nat.sub_add_cancel (show x≤large d w x y by unfold large;clear * - hy h₄ h₆ h₇; omega)
  zify at h h₁ h₂ h₃ h₅ h₆ h₇ h₈ ⊢
  have he:=sub_eq_of_eq_add (show((w:ℤ)+1)= ↑(w+1-y)+(y:ℤ) by linarith only[h₆])
  rw[←he] at h₂
@@ -5622,7 +5588,7 @@ theorem reading_injective(hp:Prime F)(h₀:F.coeff 0≠0)
   have h₂:total G≤large d w x y:=hb.1
   unfold narrow
   unfold large at h₂
-  omega
+  clear * - hq₀ h₁ h₂; omega
  have hz:Q=0:=sample_divisible (fun _ hj=>comm_low hj _ _ _) hv
   (fun j=>comm_dvd hF hw hval hb.2 j f) hq hslice
  have hne:=low_mul_ne h₀ hs (seq_degree α β f w)
@@ -5825,7 +5791,7 @@ theorem interpolation(hp:Prime F)(hF:aevalAeval α β F=0)
  by_cases hc:F.coeff 0=0
  · obtain⟨h₁,h₂,rfl⟩:=scalar_data hp hc hF
    rw[h₁,h₂] at hn
-   apply scalar_span _ (by omega)
+   apply scalar_span _ (by clear * - hn; omega)
    apply top_unique
    rw[←hgen]
    apply Algebra.adjoin_le
@@ -6131,12 +6097,12 @@ theorem reading_injective(hp:Prime F)(h₀:F.coeff 0≠0)
   have hq₀:horizontal Q≤horizontal G+x+horizontal (seq α β f w):=horizontal_comm _ _ _ _
   have h₁:=seq_bound hf hs
   have h₂:horizontal G≤d+x+2:=hb.1
-  omega
+  clear * - hq₀ h₁ h₂; omega
  have hz:Q=0:=sample_divisible (fun _ hj=>comm_low hj _ _ _) hv
   (fun j=>comm_dvd hF hw hval hb.2 j f) hq hslice
  have hne:=low_mul_ne h₀ hs (seq_degree α β f w)
  have hg:=comm_kernel hp hne hl hz
- have he:m-horizontal F=d+2:=by unfold m x;omega
+ have he:m-horizontal F=d+2:=by unfold m x;clear * - hd; omega
  rw[←he] at hlead
  exact build_zero (sample_multiple hp.ne_zero hg hb hlead)
 theorem functional_bound[FiniteDimensional k E](hp:Prime F)(h₀:F.coeff 0≠0)
@@ -6205,7 +6171,7 @@ theorem interpolation(hp:Prime F)(hF:aevalAeval α β F=0)
       rw[hx]
       exact zero_mem _
    apply top_unique
-   rw[←Plane.scalar_span hgen₀ (show finrank k E≤d+1 by omega) (0:E) w]
+   rw[←Plane.scalar_span hgen₀ (show finrank k E≤d+1 by clear * - hn; omega) (0:E) w]
    apply Submodule.span_le.mpr
    rintro v ⟨i,j,hij,hj,rfl⟩
    exact Submodule.subset_span ⟨i,j,by omega,hj,rfl⟩
@@ -6217,11 +6183,7 @@ end
 end
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- IrisRectSection -/
 noncomputable section
 open Polynomial Finset Module
@@ -6701,9 +6663,6 @@ structure Frame(P:Phase) (E:ℚ):Prop where
  forward:(8477/200)*norm E*E≤15/2000*p*gap
  line:P.L₀+122920*θ≤P.L
  high:2*max (122920+(P.L₀:ℚ)) (P.L₀/θ)≤P.L₂
-theorem frame_first:Frame first E₁:=by
- constructor<;>norm_num[first,E₁,A,B,V,θ,norm,reverseNorm,gap,p,scale,val,unit,
-  Certificate.rat,max_def]
 theorem frame_second:Frame second E₂:=by
  constructor<;>norm_num[second,E₂,A,B,V,θ,norm,reverseNorm,gap,p,scale,val,unit,
   Certificate.rat,max_def]
@@ -7190,21 +7149,6 @@ theorem Catalog.sound{k:ℕ}(hp:0<P.C)(hd:D.valid=true)
   individual_bound hc.samples hl h.j h.J,hq⟩ ha
  rw[val_max,max_mul_of_nonneg _ _ hc.samples]
  exact max_le (individual_bound hc.samples hl h.h h.H) (hc.height_paid hq)
-theorem Axis.Matches.of_bounds{g h j b N:ℚ}
-  (hf:z.family=a.family)(hg:val a.G≤g)(hh:val a.H≤h)(hj:val a.J≤j)
-  (hg':g≤z.G)(hh':h≤z.H)(hj':j≤z.J)(hn:z.N≤N)
-  (hc:val a.g*N≤g)(hd:val a.h*N≤h)(he:val a.j*N≤j)
-  (hz:val a.z*N≤b)
-  (hq:a.z=0→ P.Plain z)
-  (ha:a.z≠0→ ∀x≥0,x*z.N≤b→ P.AxisPaid z a.tick x):
-  a.Matches P z:=by
- refine⟨hf,hg.trans hg',hh.trans hh',hj.trans hj',?_,?_,?_,?_⟩
- · exact(mul_le_mul_of_nonneg_left hn (val_nn _)).trans (hc.trans hg')
- · exact(mul_le_mul_of_nonneg_left hn (val_nn _)).trans (hd.trans hh')
- · exact(mul_le_mul_of_nonneg_left hn (val_nn _)).trans (he.trans hj')
- · split
-   · exact hq ‹_›
-   · exact ha ‹_› _ (val_nn _) ((mul_le_mul_of_nonneg_left hn (val_nn _)).trans hz)
 end
 end
 /- IrisDualLinks -/
@@ -7315,7 +7259,7 @@ theorem Sheet.Cartesian.bound(h:C.Cartesian P E z.t)(hf:Frame P E)
  · rename_i ht
    have h₀:=hf.cart
    rw[show val 101000000=101/100 by norm_num[val,unit,Certificate.rat]] at h₀
-   have h₁:100*P.C≤101*P.narrow:=by unfold Phase.narrow;omega
+   have h₁:100*P.C≤101*P.narrow:=by unfold Phase.narrow;clear * -; omega
    have h₂:=val_le.mpr h₁
    rw[val_scale,val_scale] at h₂
    norm_num at h₂
@@ -7377,13 +7321,6 @@ structure Curve where
 def Curve.q(L:Curve)(E t:ℚ):=(t-9/20000)*gap*L.n/(norm E*E)
 def Curve.Main(L:Curve)(t:ℚ):=L.N≤μ (t-9/20000)*p*L.n/scale
 def main(u n n' H N:ℚ):=max 0 ((N-error u n n' H)/scale)
-theorem Curve.after_loss{u n n' H N:ℚ}(h:Caps u n n' H)
-  (hp:Census.Price n n' H N):
-  main u n n' H N≤μ u*p*n/scale:=by
- apply max_le
- · exact div_nonneg (mul_nonneg (mul_nonneg (μ_pos _).le p_pos.le) h.degree.le) scale_pos.le
- · apply div_le_div_of_nonneg_right _ scale_pos.le
-   exact sub_le_iff_le_add.mpr (hp.bound h)
 variable{E r:ℚ}{P:Phase}{z:Entry}{C:Sheet}{L:Curve}
 theorem Phase.eta_nn(P:Phase)(hr:0≤r):0≤P.eta r:=by
  unfold eta
@@ -7447,11 +7384,7 @@ end Iris71.Dual
 end
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- IrisGeoSeed -/
 noncomputable section
 namespace Iris71.Geo
@@ -7974,10 +7907,6 @@ theorem reciprocal_tangent{x:ℚ}(hx:0≤x):
 def Phase.Tangent(P:Phase):Prop:=
  ∀d:ℚ,0≤d→(52152-val P.loss*d)*val 101000000*p ≤
   (1-126/100*(P.L*(val 101000000*d))/274860000)/(891/100)*scale
-theorem tangent_first:first.Tangent:=by
- intro d hd
- norm_num[first,val,Certificate.rat,unit,p,scale]
- linarith only[hd]
 theorem tangent_second:second.Tangent:=by
  intro d hd
  norm_num[second,val,Certificate.rat,unit,p,scale]
@@ -8098,7 +8027,7 @@ theorem direct_fits{x y j d t:ℕ}(hxy:y≤x)(hy:0<y)(hd:0<d)
  · nlinarith only[hw,hl,h₁,Nat.zero_le t,Nat.zero_le b]
  · rw[Nat.add_sub_cancel_left]
    have hz:b≤b*y:=Nat.le_mul_of_pos_right _ hy
-   have hq₀:b≤y^2+2*b*y:=by nlinarith
+   have hq₀:b≤y^2+2*b*y:=by nlinarith only [hz]
    have hq:d*b+(y^2+2*b*y)≤d*(y^2+2*b*y)+b:=by
     have h₃:=Nat.le_mul_of_pos_left (y^2+2*b*y-b) hd
     have h₄:=Nat.sub_add_cancel hq₀
@@ -8157,7 +8086,7 @@ theorem Room.round{x y j:ℕ}(h:Room θ x y j D)(hxy:y≤x)(hy:0<y):
  · unfold w
    omega
  · unfold w
-   omega
+   clear * - hy h₁; omega
  · apply(Nat.cast_lt (α:=ℚ)).mp
    rw[Nat.cast_add,Nat.cast_mul,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_add,Nat.cast_add,
     Nat.cast_add,Nat.cast_add,Nat.cast_mul,Nat.cast_mul,Nat.cast_sub hxy,Nat.cast_pow,
@@ -8440,16 +8369,6 @@ theorem inv_charge{G r v:ℚ}(hg:0≤G):
 def Sheet.Reads(C:Sheet)(P:Phase)(x y j:ℚ):=
  ∀D,Room θ x y j D→ C.Span P (val 101000000*D)
 variable{P:Phase}{C:Sheet}{G x y j d t r v E:ℚ}{z:Entry}
-theorem Sheet.reads_of_projection{k L:Type*} [Field k][Field L][Algebra k L]
-  [FiniteDimensional k L]{α β:L}{F:k[X][Y]}
-  (hp:Prime F)(hF:aevalAeval α β F=0)(hy:0<F.natDegree)
-  (hgen:Algebra.adjoin k ({α,β}:Set L)= ⊤)
-  (he:∀(D:ℚ)(l w:ℕ),(l:ℚ)≤D→(w:ℚ)≤θ*D →
-   support k α β l w= ⊤ → C.Span P (val 101000000*D)):
-  C.Reads P (total F) F.natDegree (finrank k L):=by
- intro D hr
- obtain⟨l,w,hl,hw,hs⟩:=hr.span hp hF hy hgen
- exact he D l w hl hw hs
 theorem Sheet.Reads.proper(h:C.Reads P x y j)
   (hp:Proper x y d t j)(hb:2≤y∨4≤x)
   (hg:curveFee θ x y d t≤G):C.Span P (val 101000000*jetDegree G):=by
@@ -8503,14 +8422,6 @@ theorem Sheet.PlaneCharge.sum{ι:Type*}{I:Finset ι}{s:ι→ Sheet}
  apply le_trans _ (mul_le_mul_of_nonneg_left hm p_pos.le)
  rw[mul_sum,sum_mul,mul_sum]
  exact sum_le_sum fun i hi=>hs i hi x hx hh ht
-theorem accidental(hg:1≤g)(ha:a₁≤397000)
-  (hn:0≤n)(hn':57/10000*n≤g)
-  (hH:H'≤1720000)
-  (hq:p*j≤(g+1)*H'/θ+a₁*n):j≤g/θ:=by
- have h₀:=mul_le_mul_of_nonneg_left hH (show 0≤g+1 by linarith only[hg])
- have h₁:=mul_le_mul_of_nonneg_right ha hn
- norm_num[θ,p] at hq ⊢
- linarith only[hg,hn',hq,h₀,h₁]
 theorem outside{x:ℚ}(hg:1≤g)(hh:g/2≤h)(ha:a₁≤397000)
   (hb:2*a θ*b≤4*B*h)(hH:0≤H)(hn:0≤n)
   (hx:0≤x)(hd:x*(val 101000000*(g/θ))≤10/89)(ht:x*(8*h)≤1):
@@ -8539,12 +8450,6 @@ theorem Sheet.scalar_charge(hg:0<g)
   (hs:C.Span P (val 101000000*(g/θ))):
   C.PlaneCharge P (val 101000000*(g/θ)) h:=
  hs.charge (mul_pos (val_pos Dp) (div_pos hg θ_pos))
-theorem Sheet.accidental_charge(hg:1≤g)(ha:a₁≤397000)
-  (hn:0≤n)(hn':57/10000*n≤g)(hH:H'≤1720000)
-  (hq:p*j≤(g+1)*H'/θ+a₁*n)(hs:C.Span P (val 101000000*j)):
-  C.PlaneCharge P (val 101000000*(g/θ)) h:=
- scalar_charge (by linarith only[hg]) (hs.mono (mul_le_mul_of_nonneg_left
-  (accidental hg ha hn hn' hH hq) (val_nn _)))
 end
 end Iris71.Dual
 section

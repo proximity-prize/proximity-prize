@@ -1,11 +1,10 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky004
 import Mathlib.Algebra.Polynomial.Basis
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- AtlasHorner71 -/
 section
 set_option maxHeartbeats 1250000
@@ -203,7 +202,7 @@ theorem difference{g:L}(r:RegularFrom A B g i j)
  rw[eq,dis.eq_bot,finrank_bot] at hj
  change finrank E (Submodule.span E (T:Set L))+finrank K V=finrank K T
  rw[eqD,dim]
- omega
+ clear * - hj; omega
 end
 /- AtlasPivot71 -/
 section
@@ -479,7 +478,7 @@ theorem layer_bound{e p q:ℕ}(hc:ConstantBound K L e)
  · rw[h,finrank_bot];exact Nat.zero_le _
  obtain ⟨V,«Z»,hv,hz,hv',prod,delta⟩ := ht
  have h' := product_bound hc U V «Z» h hv' prod
- omega
+ clear * - delta h'; omega
 theorem surface_index{r s t e b m₀:ℕ}(hc:ConstantBound K L e)
   (hs:∀m≥m₀, ∃(n:ℕ)(U:ℕ→ Submodule K L),
    (∀i<n,Module.Finite K (U i)) ∧
@@ -498,7 +497,7 @@ theorem surface_index{r s t e b m₀:ℕ}(hc:ConstantBound K L e)
  have hb:=layer_square (m*s+e) t n (fun i=>finrank K (U i)) aux
  rw[Nat.add_assoc (m*s) e t] at hb
  have hm':=Nat.mul_le_mul_right t h
- nlinarith
+ nlinarith only [hb,hm']
 end
 end Atlas71
 noncomputable section
@@ -824,11 +823,11 @@ theorem affine_index(ha:(1:L)∈A)(hb:(1:L)∈B)
  have stop (i:ℕ) (hi:N≤ i):leading D g i= ⊥ := by
   have ft:=(data i).1
   have h1:=layer_bound cc _ (data i).2
-  have h2:i≤ i*t:=by simpa using Nat.mul_le_mul_left i (show 1≤t by omega)
+  have h2:i≤ i*t:=by simpa using Nat.mul_le_mul_left i (show 1≤t by clear * - ht; omega)
   have h0:finrank (IntermediateField.adjoin K {g}) (leading D g i)=0:=by
    unfold D
    unfold N at hi
-   omega
+   clear * - hi h1 h2; omega
   exact Submodule.finrank_eq_zero.mp h0
  have sum:=sum_orders g (W:=D) N (fun i=>(data i).1) stop
  refine⟨N,leading D g,fun i _=>(data i).1,fun i _ _=>(data i).2,?_⟩
@@ -1008,7 +1007,7 @@ theorem Padded.pow{f:MvPolynomial σ K}(pad:Padded φ W c f)
   have eq:e=a+b:=by
    ext i
    change e i=min (e i) 1+(e i-1)
-   omega
+   clear * -; omega
   have hm:(monomial e 1:MvPolynomial σ K)=monomial a 1*monomial b 1:=by
    rw[monomial_mul_monomial,one_mul,eq]
   rw[hm,pow_succ' c,pow_succ' f,pow_succ' W,mul_mul_mul_comm f (f^q),map_mul,
@@ -1091,7 +1090,7 @@ theorem diff_bounds(hg:Monotone g)(t:ℕ)
   have h1:=hg (show m≤ m+n+1 by omega)
   have h2:=Nat.mul_le_mul_left n (hg (show m+n≤ m+n+1 by omega))
   rw[←add_assoc m n 1,Nat.succ_mul,Nat.succ_mul]
-  omega
+  clear * - ih h0 h1 h2; omega
 theorem Growth.drop(h:Growth f (d+1))(hg:Monotone g)(t:ℕ)
   (hd:∀k≥t,g (k+1)+f k=f (k+1)):Growth g d:=by
  obtain⟨⟨k,C,hf⟩,low⟩:=h

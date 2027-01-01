@@ -66,6 +66,13 @@ theorem new_gain(hw:b+2*c+3*d≤w)(hq:q=levelQ w i b c d k)
  generalize w-(b+2*c+3*d)=v at hq ⊢
  generalize z-d=e
  clear hw ho
+ have levels (M:ℕ) :
+    k≤min (i+M) (min (v+M) (v+(b+M)/2)) ↔ q≤M := by
+  rw [hq]
+  simp only [le_min_iff,max_le_iff]
+  omega
+ rw [levels,show min c (min e (q/2)) = min (min e c) (q/2) by ac_rfl]
+ generalize min e c = r
  omega
 end
 section
@@ -631,7 +638,7 @@ theorem reindex(h:Rim a w z p R m):
      change credit2 m (R+1-d:ℕ) (excessIndex R c d) b=credit2 m (R+1-z+(z-d):ℕ) _ _
      rw[show R+1-z+(z-d)=R+1-d by omega]
  simp only[corner,sum_sigma,rebate2,loss2,plane2,B,H]
-theorem rebate(h:Rim a w z p R m)(n:naJ0 w z p R m=36*(C:ℤ)):
+theorem rebate(h:Rim a w z p R m)(n:naV1 w z p R m=36*(C:ℤ)):
   cut a w z p R m C:=by
  have h₁:=balance h
  rw[reindex h] at h₁

@@ -1,14 +1,9 @@
-import ProximityPrize.SubmissionLower.CropWeight
 import ProximityPrize.SubmissionLower.CropPole
 import ProximityPrize.SubmissionLower.Sky022
-import ProximityPrize.SubmissionLower.LiftGate
-import ProximityPrize.SubmissionLower.LiftOrder
-import ProximityPrize.SubmissionLower.LegacyPart183
+set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -39,7 +34,7 @@ lemma lower_mul(hp:lower d P)(hq:lower e Q):lower (d+e) (P*Q):=by
  have hm:=hp _ hu
  have hn:=hq _ hv
  simp only[above,grade2,wt,Finsupp.add_apply] at hm hn ⊢
- omega
+ clear * - hm hn; omega
 lemma lower_monomial(hp:lower d P)(e:Exp)(b:R):
   lower (d+e) (P*monomial e b):=by
  intro x hx
@@ -48,7 +43,7 @@ lemma lower_monomial(hp:lower d P)(e:Exp)(b:R):
  subst v
  have hm:=hp _ hu
  simp only[above,grade2,wt,Finsupp.add_apply] at hm ⊢
- omega
+ clear * - hm; omega
 lemma lead_mul(hp:lead d a P)(hq:lead e b Q):lead (d+e) (a*b) (P*Q):=by
  obtain⟨p,rfl,hp⟩:=hp
  obtain⟨q,rfl,hq⟩:=hq
@@ -131,9 +126,6 @@ end
 end Atlas71.Crop.Diag
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 15000
 set_option backward.isDefEq.respectTransparency false
@@ -207,9 +199,6 @@ theorem both_top{h:ℕ}{Dpole:PoleData h}(Crt:CRTLift Dpole)
  linarith only[hbound,hle]
 end
 end Atlas71.Crop.Diag
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option synthInstance.maxHeartbeats 180000
 set_option maxSynthPendingDepth 16
@@ -260,7 +249,7 @@ private theorem remove_grade(D A B w P t k W q c:ℕ)
     have hcard:(card:ℤ)=(W:ℤ)+w-q*(k:ℤ):=by
      have hqk:=Nat.mul_le_mul_right k hq
      unfold card
-     rw[Nat.cast_sub (by omega)]
+     rw[Nat.cast_sub (by clear * - hW hqk; omega)]
      push_cast
      ring
     simp only[Module.finrank_pi_fintype,Finset.sum_const,Finset.card_univ,smul_eq_mul,
@@ -268,7 +257,7 @@ private theorem remove_grade(D A B w P t k W q c:ℕ)
      Nat.cast_add,Nat.cast_one,Nat.cast_sub ht,hcard,cost,factors]
     ring
    rw[LinearMap.finrank_range_of_inj hinj, ←heq]
-   omega
+   clear * - hnull hrange heq; omega
  · rintro F ⟨x,rfl⟩ e he hm ht' hq'
    let F:=x.1.1
    have hF:F∈U:=x.1.2
@@ -291,8 +280,8 @@ private theorem remove_grade(D A B w P t k W q c:ℕ)
    rw[Nat.mul_add] at hdeg
    have hf:shift+q*c=c*(D+w):=by
     unfold shift
-    rw[mul_comm q c,←Nat.mul_add,Nat.sub_add_cancel (by omega)]
-   let j:J:=(⟨s 0,by omega⟩,⟨s 1,by omega⟩,⟨e 2,by omega⟩,⟨a-shift,by unfold card;omega⟩)
+    rw[mul_comm q c,←Nat.mul_add,Nat.sub_add_cancel (by clear * - hq hq'; omega)]
+   let j:J:=(⟨s 0,by omega⟩,⟨s 1,by omega⟩,⟨e 2,by omega⟩,⟨a-shift,by unfold card;clear * - ha hww hdeg hf; omega⟩)
    have h0':=congrFun (LinearMap.mem_ker.mp x.2) j
    change coeffAt2 F (exp (e 2)) (shift+(a-shift)) (seed (s 0) (s 1))=0 at h0'
    have heq:exp (e 2)=e:=by
@@ -327,7 +316,7 @@ private theorem remove_strip(D A B w P t k W d m c:ℕ)
     linarith only[hstep,hstep']
   · intro F hF e he hm htop hdeg
     have hne:=hkeep' F hF e he hm htop
-    exact hkeep F (hV' hF) e he hm htop (by omega)
+    exact hkeep F (hV' hF) e he hm htop (by clear * - hdeg hne; omega)
 theorem remove_corner(D A B w P k W n c:ℕ)
   (hd:2*P≤D)(hw:P≤w)(hn:n≤P)(hW:D*k≤W+w)
   (U:Submodule L Source2)[Module.Finite L U]
@@ -346,11 +335,11 @@ theorem remove_corner(D A B w P k W n c:ℕ)
   let t:=w-P+n+1
   let d:=D-2*(n+1)
   obtain⟨V',hV',hstep',hkeep'⟩:=remove_strip D A B w P t k W d (2*(n+1)) c
-   (by unfold d;omega) (by unfold t;omega) (by unfold t;omega) hW V (hV.trans hU)
+   (by unfold d;clear * - hd hn; omega) (by unfold t;omega) (by unfold t;omega) hW V (hV.trans hU)
    (fun F hF=>hmin F (hV hF))
   refine⟨V',hV'.trans hV,?_,?_⟩
   · have ht:(t:ℤ)=w-(P:ℤ)+n+1:=by unfold t;omega
-    have hdeg:(d:ℤ)=D-2*(n+(1:ℤ)):=by unfold d;omega
+    have hdeg:(d:ℤ)=D-2*(n+(1:ℤ)):=by unfold d;clear * - hd hn ht; omega
     rw[ht,hdeg] at hstep'
     unfold factors at hstep'
     rw[fee]
@@ -361,7 +350,7 @@ theorem remove_corner(D A B w P k W n c:ℕ)
   · intro F hF e he hm j hj hjn ht
     by_cases h:j≤n
     · exact hkeep F (hV' hF) e he hm j hj h ht
-    have hj':j=n+1:=by omega
+    have hj':j=n+1:=by clear * - hjn ht h; omega
     subst j
     have hdeg:grade2 e≤D:=by
      have hlead:=Polynomial.leadingCoeff_ne_zero.mpr (MvPolynomial.mem_support_iff.mp he)
@@ -370,7 +359,7 @@ theorem remove_corner(D A B w P k W n c:ℕ)
       by_contra hnot
       exact MvPolynomial.mem_support_iff.mp hs (hU (hV (hV' hF)) e _ s hnot)
      exact hel.1.1
-    exact hkeep' F hF e he hm ht (by unfold d;omega)
+    exact hkeep' F hF e he hm ht (by unfold d;clear * - hd hn ht hdeg; omega)
 open Atlas71.Crop.Pole (wt)
 theorem keep_all{D w P:ℕ}(hw:P≤w)(F:Source2)
   (hu:∀e∈F.support,e 1+e 2≤w)
@@ -388,16 +377,13 @@ theorem keep_all{D w P:ℕ}(hw:P≤w)(F:Source2)
  intro j hj hjp hje
  have hv:=hu d hd'
  let u:=d 1+d 2-(w-P)
- have hv':=hk d hd' ht u (by unfold u;omega) (by unfold u;omega) (by unfold u;omega)
+ have hv':=hk d hd' ht u (by unfold u;omega) (by unfold u;omega) (by unfold u;clear * - hb hj hje; omega)
  unfold grade2 at ha
  unfold u at hv'
- omega
+ clear * - ha hb hj hje hv'; omega
 end
 end Atlas71.Crop.Diag
 -- Two-pole accounting adapted from SkyMass with physical contact imposed last.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 180000
 set_option maxSynthPendingDepth 16
@@ -504,7 +490,7 @@ theorem physical_rank_up
   change ((M0-(P0-G0):ℕ):ℤ)≤_
   have hP0:(P0:ℤ)=(A+1:ℤ)*pluckerU D w t u (D+w) g:=by simp[P0]
   have hM0:(M0:ℤ)=(A+1:ℤ)*(D+w)*triCount D w t u:=by simp[M0]
-  rw[←hP0, ←hM0];omega
+  rw[←hP0, ←hM0];clear * - hbd hP0 hM0; omega
  have hc2:(Module.finrank L U1:ℤ) ≤
    ((B+1:ℤ)*(h:ℤ))*(((A+1)*(D+w)*triCount D w t u -
     ((A+1)*pluckerU D w t u (D+w) g-pluckerG D w t u (D+w) g):ℕ):ℤ) +
@@ -555,9 +541,6 @@ end
 end Atlas71.Crop.Diag
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 3000000
 set_option synthInstance.maxHeartbeats 180000
 set_option maxSynthPendingDepth 16
@@ -587,7 +570,7 @@ theorem layer_rank{h:ℕ}(lo:980≤h)(hi:h≤5433)
  have hhi:h<K1.p:=by change h<2130706433;omega
  have hbound:=Diag.physical_rank_up hlo hhi Dpole Crt word
   64489 178363 (131071+h) 88021 28892 0 0 3611999 277199 4700
-  (by decide) (by decide) (by decide) (by omega) (by omega)
+  (by decide) (by decide) (by decide) (by clear * - lo hi; omega) (by omega)
  have hgain:=gain_eq h hi
  rw[hgain] at hbound
  unfold mass layer allowed horizon
@@ -607,11 +590,7 @@ end
 end Atlas71.Crop
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- AtlasTop71 -/
 namespace Atlas71.Physical
 set_option backward.isDefEq.respectTransparency false
@@ -627,8 +606,8 @@ open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair Mar
  residueAt otherBlock seedInField)
 open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X
  hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2
- physical2 evalSeedAt evalAt2 sourceHasse2 nai6
- seedCoeff_coeff_eq nau1 forward2Raw)
+ physical2 evalSeedAt evalAt2 sourceHasse2 nam8
+ seedCoeff_coeff_eq naE7 forward2Raw)
 open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum
  triIndexSum triPhysical_codim_le)
 open Koala7000.Plucker
@@ -670,7 +649,7 @@ lemma empty_amb(hk:2≤k)(h:P∈Amb D w A B k 0):P=0:=by
  have hu:=Nat.mul_le_mul_left (grade2 x) hk
  have hv:=hc.2.2
  unfold grade2 jetOrder2 at *
- omega
+ clear * - hu hv; omega
 lemma tag_right{x:Index}{u:Tag}(h:P∈Amb D w A B k (W+1))
   (ha:coeffAt2 P x a u≠0)(hb:¬triWeightedEligible D w w (w/2) A B k W x a u):
   u 0≤A∧u 1≤B∧a+grade2 x*k=W+jetOrder2 x:=by
@@ -864,7 +843,7 @@ theorem choose_layer(hi:i<horizon h):
   · exact fun _ h=>⟨h.2,h.1.2⟩
   · exact le_inf (layer_le (Nat.le_succ _)) inf_le_left
  rw[eq] at hn
- rw[show drop U h i=n by unfold drop;omega]
+ rw[show drop U h i=n by unfold drop;clear * - hn; omega]
  exact⟨f,hf,li⟩
 end
 /- AtlasCap71 -/
@@ -898,7 +877,7 @@ theorem raw_bound{D w A B k W n:ℕ}{f:Fin n→ Source2}
    ext i;fin_cases i<;>simp
   have hi:=congrFun hc (⟨x,hx⟩,⟨u 0,by omega⟩,⟨u 1,by omega⟩)
   simp only[Finset.sum_apply,Pi.smul_apply,Pi.zero_apply,G,hu,smul_eq_mul,
-   show W+jetOrder2 x-grade2 x*k=j by omega] at hi
+   show W+jetOrder2 x-grade2 x*k=j by clear * - hj; omega] at hi
   exact hi
  simpa only[finrank_pi,Fintype.card_prod,Fintype.card_fin,Fintype.card_coe,E,
   card_triSupportFinset] using li.fintype_card_le_finrank
@@ -920,7 +899,7 @@ theorem drop_cap(hi:i<horizon h):6*drop U h i≤denominator:=by
   exact_mod_cast count
  rw[he] at li
  unfold denominator
- omega
+ clear * - li; omega
 end
 end Atlas71.Physical
 end
@@ -965,7 +944,7 @@ theorem obtain_supply(c:Chord r g t B V F a w)
   rw[liftPoly,Polynomial.natDegree_map]
   have hh:=c.degree z hz
   unfold h
-  omega
+  clear * - lo hi hh; omega
  have hit:∀j∈marks r (g z),(liftPoly (g z)).eval (nodeL j)=word j:=by
   intro j hj
   have he:=(Finset.mem_filter.mp hj).2
@@ -984,7 +963,7 @@ def Supply.layers(s:Supply g w t h U)(M:ℕ)
  scale:=(3*h*88024:ℕ)
  R:=levelRank U h
  pos:=by
-  exact_mod_cast (show 0<3*h*88024 by have:=s.lo;omega)
+  exact_mod_cast (show 0<3*h*88024 by have:=s.lo;clear * - this; omega)
  lower:=fun i _=>by unfold levelRank;positivity
  upper:=by
   intro i hi
@@ -1020,7 +999,7 @@ open MvPolynomial Finset
 open Koala7000.IsolatedJet22J (BaseField Poly4)
 open Koala7000.FloorBeforeFrob (Poly5 hasseZ5 hasseZ4 coeff_hasseZ5 coeff_hasseZ4
  hasseZ4_zero hasseZ5_add)
-open Koala7000.Bezout3Cap (nab7 nat5 naX2)
+open Koala7000.Bezout3Cap (nad8 naD6 na2w)
 open Koala7014.Bezout4Cap (HasCap4)
 open scoped Classical
 abbrev Jets5:=MvPolynomial (Fin 5) BaseField
@@ -1055,12 +1034,12 @@ lemma box5(hf:F.natDegree≤b∧ ∀i,HasCap4 (F.coeff i) ((d,t,u,w),a)){r:Fin 5
  rw[MvPolynomial.support_rename_of_injective (Fin.castSucc_injective 4)] at hs
  obtain⟨k,hk,rfl⟩:=Finset.mem_image.mp hs
  have h:=hf.2 i _ hk
- have hh:∀j:Fin 4,(nab7 k+Finsupp.single (4:Fin 5) i) j.castSucc=k j:=by
+ have hh:∀j:Fin 4,(nad8 k+Finsupp.single (4:Fin 5) i) j.castSucc=k j:=by
   intro j
-  rw[Finsupp.add_apply,nat5,Finsupp.single_eq_of_ne (show j.castSucc≠(4:Fin 5) from Fin.castSucc_ne_last j),add_zero]
- have hj:(nab7 k+Finsupp.single (4:Fin 5) i) 4=i:=by
-  rw[Finsupp.add_apply,naX2,Finsupp.single_eq_same,zero_add]
- let x:=nab7 k+Finsupp.single (4:Fin 5) i
+  rw[Finsupp.add_apply,naD6,Finsupp.single_eq_of_ne (show j.castSucc≠(4:Fin 5) from Fin.castSucc_ne_last j),add_zero]
+ have hj:(nad8 k+Finsupp.single (4:Fin 5) i) 4=i:=by
+  rw[Finsupp.add_apply,na2w,Finsupp.single_eq_same,zero_add]
+ let x:=nad8 k+Finsupp.single (4:Fin 5) i
  change x (0:Fin 4).castSucc+x (1:Fin 4).castSucc+x (2:Fin 4).castSucc≤d ∧
   x (2:Fin 4).castSucc≤u∧x (1:Fin 4).castSucc+2*x (2:Fin 4).castSucc≤w ∧
   x (3:Fin 4).castSucc≤a∧x 4≤b
@@ -1153,8 +1132,8 @@ open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair Mar
  residueAt otherBlock seedInField)
 open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X
  hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2
- physical2 evalSeedAt evalAt2 sourceHasse2 nai6
- seedCoeff_coeff_eq nau1 forward2Raw)
+ physical2 evalSeedAt evalAt2 sourceHasse2 nam8
+ seedCoeff_coeff_eq naE7 forward2Raw)
 open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum
  triIndexSum triPhysical_codim_le)
 open Koala7000.Plucker
@@ -1297,8 +1276,8 @@ open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair Mar
  residueAt otherBlock seedInField)
 open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X
  hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2
- physical2 evalSeedAt evalAt2 sourceHasse2 nai6
- seedCoeff_coeff_eq nau1 forward2Raw)
+ physical2 evalSeedAt evalAt2 sourceHasse2 nam8
+ seedCoeff_coeff_eq naE7 forward2Raw)
 open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum
  triIndexSum triPhysical_codim_le)
 open Koala7000.Plucker
@@ -1428,7 +1407,7 @@ theorem jet_support(hz:tailSize d=0)(he:headSize d=m)(hm:m<p7000)
    unfold headSize at he
    unfold tailSize at hz
    ext j
-   have:j=0∨j=1∨j=2∨j=3∨j=4:=by omega
+   have:j=0∨j=1∨j=2∨j=3∨j=4:=by clear * -; omega
    rcases this with rfl|rfl|rfl|rfl|rfl<;>simp only[Finsupp.zero_apply]<;>omega
   rw[h₀,mem_support_iff,around_eval,eval_entry,zero_at P (z-w) (g z) ho,map_zero] at hd
   exact hd rfl
@@ -1464,30 +1443,30 @@ theorem Supply.tag_support(s:Supply g w t h U)(hi:i<horizon h)(hp:P∈layer U h 
   (hm:(45478+h)*headSize d+3*h*(m+a+b)≤ i)
   (hd:d∈(around (physicalPoint g w z) (entry (mixed a b P))).support):False:=by
  have hx:i<6*p7000:=hi.trans (small_height s.hi)
- have hh:6≤3*h:=by have:=s.lo;omega
+ have hh:6≤3*h:=by have:=s.lo;clear * - this; omega
  induction m generalizing a b d with
  | zero=>
   have hm':headSize d<p7000:=by
-   have h₀:=Nat.mul_le_mul_right (headSize d) (by omega:6≤45478+h)
-   omega
+   have h₀:=Nat.mul_le_mul_right (headSize d) (by clear * - hh; omega:6≤45478+h)
+   clear * - hx hm h₀; omega
   exact jet_support ht rfl hm' (s.contact i hi P hp z hz a b _ (by simpa using hm)) hd
  | succ m ih=>
   have hc:m+1<p7000:=by
    have h₀:=Nat.mul_le_mul_left (3*h) (by omega:m+1≤ m+1+a+b)
    have h₁:=Nat.mul_le_mul_right (m+1) hh
-   omega
+   clear * - hx hm h₀ h₁; omega
   unfold tailSize at ht
   by_cases hz₃:0<d 3
   · have hd':=remove_support hd hz₃ (by omega)
     rw[z_mixed] at hd'
     refine ih ?_ ?_ hd'
-    · simp[tailSize];omega
+    · simp[tailSize];clear * - ht hz₃; omega
     · simp[headSize] at hm ⊢
       rw[show m+(a+1)=m+1+a by omega];exact hm
   · have hd':=remove_support hd (by omega:0<d 4) (by omega)
     rw[v_mixed] at hd'
     refine ih ?_ ?_ hd'
-    · simp[tailSize];omega
+    · simp[tailSize];clear * - ht hz₃; omega
     · simp[headSize] at hm ⊢
       rw[show m+a+(b+1)=m+1+a+b by omega];exact hm
 def loadWeights(G C:ℕ):Fin 5→ℕ:= ![G,G,G,C,C]

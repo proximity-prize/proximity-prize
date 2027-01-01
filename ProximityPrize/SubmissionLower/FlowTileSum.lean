@@ -1,13 +1,11 @@
 import ProximityPrize.SubmissionLower.Sky022
 import ProximityPrize.SubmissionLower.Sky028
+set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
-set_option linter.unusedSectionVars false
 /- AtlasSchedule71 -/
 noncomputable section
 namespace Atlas71.Physical
@@ -58,7 +56,7 @@ theorem Scale.valid(s:Scale h a b):(s.net g w t).Valid p7000:=by
   have:=s.low
   unfold horizon
   change _≤2130706433*(3*h)
-  omega
+  clear * - this; omega
  refine le_trans ?_ (Nat.mul_le_mul_left p7000 (s.le j))
  change b*horizon h≤_
  rw[mul_comm b,mul_assoc p7000 _ b |>.symm]
@@ -370,7 +368,7 @@ theorem scaled_transfer(hΛ:0<Λ)(hW:0≤W)
   (hj:j<n){a z:ℚ}{i:ι}
   (hc:z*v (j+1) i≤a*v j i*(t/Λ)):
   z*scaledCash n Λ W v (j+1) i≤a*scaledCash n Λ W v j i*t:=by
- rw[scaledCash,scaledCash,show n-j=(n-(j+1))+1 by omega,pow_succ]
+ rw[scaledCash,scaledCash,show n-j=(n-(j+1))+1 by clear * - hj; omega,pow_succ]
  have ht:=mul_le_mul_of_nonneg_right hc (div_nonneg hW (pow_pos hΛ (n-(j+1))).le)
  convert ht using 1<;>ring
 theorem Flow.stream_cost(h:Flow D E U T (scaledCash n Λ (d 0) v) c b n)
@@ -916,7 +914,7 @@ theorem run4_post{c:ℚ}{L:ℕ→ℚ}{k:ℕ}
  interval_cases j<;>try exact le_rfl
  rcases h with h|h
  · omega
- rw[fee4,ite_eq_right (by linarith)]
+ rw[fee4,ite_eq_right (by linarith only [hl,h])]
  exact le_rfl
 def clip(u s:ℚ):=min u s/u
 theorem clip_eq(hu:0<u)(hs:u≤ s):clip u s=1:=by
@@ -1000,7 +998,7 @@ theorem child_shift(hu:0<u)(hs:0<s)
  refine⟨by linarith,?_,fun _ hj _ hh=>run4_post (by omega:l≤2) le_rfl hj hh⟩
  intro j hj _
  interval_cases j
- · simp only[endRun,run4,childFloor,min_eq_right (show z≤z+u by linarith)]
+ · simp only[endRun,run4,childFloor,min_eq_right (show z≤z+u by linarith only [hu])]
    rw[mul_assoc (band u s b*childBand u s b) (b/(u+b))]
    exact mul_le_mul_of_nonneg_left (end_bound hu hx hz) (mul_pos ha hd).le
  · simp only[endRun,run4,childFloor,mul_assoc]
@@ -1133,9 +1131,6 @@ end Atlas71.Multi
 end
 end
 section
-set_option autoImplicit false
-set_option Elab.async false
-set_option linter.all false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 21000
 noncomputable section
@@ -1249,9 +1244,6 @@ end Atlas71.Multi
 end
 end
 section
-set_option autoImplicit false
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 2900000
 set_option maxRecDepth 21000
 noncomputable section
@@ -1372,9 +1364,6 @@ end Atlas71.Multi
 end
 end
 section
-set_option autoImplicit false
-set_option linter.all false
-set_option Elab.async false
 namespace Iris71
 def ClockStep(u s δ b Q r x y z:ℚ):Prop:=
  let α:=min 1 ((s+b)/(u+b))
@@ -1391,9 +1380,6 @@ def ClockSlices(R u s δ b Q:ℚ):Prop:=
 end Iris71
 end
 section
-set_option autoImplicit false
-set_option Elab.async false
-set_option linter.all false
 namespace Iris71
 def JointStep(u s δ b Q r v t a T Δ:ℚ):Prop:=
  Δ≤0∨ ∃X₀ Y₀ Z₀ U V D:ℚ,
@@ -1408,9 +1394,6 @@ def JointSlices(R u s δ b Q v t a T:ℚ):Prop:=
 end Iris71
 end
 section
-set_option autoImplicit false
-set_option Elab.async false
-set_option linter.all false
 namespace Iris71.JointStep
 private theorem cancel_positive{c a b:ℚ}(hc:0<c)(h:c*a≤c*b):a≤b:=
  le_of_not_gt fun h'=>(not_lt_of_ge h) (mul_lt_mul_of_pos_left h' hc)
@@ -1446,7 +1429,7 @@ private theorem clock_cut{α β γ r x y Z₀ X₀ Y₀ t K:ℚ}
  have hyy:y≤Y₀:=by
   have h2:=hyb.trans ((mul_le_mul_of_nonneg_left hZ.le hx).trans
    ((mul_le_mul_of_nonneg_right h.le hZ0).trans hyB))
-  nlinarith
+  nlinarith only [h2,hy]
  have h1:0≤1-α*r:=sub_nonneg.mpr (by nlinarith only[mul_le_mul_of_nonneg_left hr' ha.le,ha'])
  have h2:0≤1-β*r:=sub_nonneg.mpr (by nlinarith only[mul_le_mul_of_nonneg_left hr' hb.le,hb'])
  have h3:0<1-γ*r:=sub_pos.mpr (by nlinarith only[mul_le_mul_of_nonneg_left hr' hg,hg'])
@@ -1467,7 +1450,7 @@ theorem gate_le{u s δ b Q r X₀ Y₀ Z₀ x y t:ℚ}
     linarith
  have hγ:b/(u+b)<1:=by
   apply(div_lt_iff₀ (by positivity:0<u+b)).mpr
-  linarith
+  linarith only [hu]
  exact clock_cut (α:=min 1 ((s+b)/(u+b))) (by positivity) (min_le_left _ _)
   (by split<;>positivity) hβ (by positivity) hγ hr hR hc hgate hx hY hZ hZ0 hy hyB
 private theorem tangent{v z a r U T V w:ℚ}
@@ -1588,9 +1571,6 @@ theorem bound{R u s δ b Q v z a T:ℚ}
 end Iris71.JointSlices
 end
 section
-set_option autoImplicit false
-set_option Elab.async false
-set_option linter.all false
 set_option maxHeartbeats 1400000
 namespace Iris71.JointStep
 def mix(p x y:ℚ):=(1-p)*x+p*y
@@ -1725,31 +1705,28 @@ theorem Span.sum{L:ℕ→ℚ}{l m:ℕ}
    (he:(k:ℚ)=(1-p)*(l+1)+p*m):
    L (672-k)-L (672-(k-1))≤4*(103/69200)*((1-p)*D₀+p*D₁):=by
   have sp:=sl (672-k) (by omega)
-  rw[show 672-k+1=672-(k-1) by omega,Nat.cast_sub hk'] at sp
+  rw[show 672-k+1=672-(k-1) by clear * - hk hk'; omega,Nat.cast_sub hk'] at sp
   have hkq:(0:ℚ)<k:=by positivity
   have hkq':(k:ℚ)≤672:=by exact_mod_cast hk'
   apply h.bound sp hu hs hd hds hb _ _ hT hp hp'
   · rw[hr₀,hr₁]
     norm_num
     linarith only[he]
-  · norm_num;linarith
-  · norm_num;linarith
+  · norm_num;linarith only [hkq]
+  · norm_num;linarith only [hkq']
  rw[show 4*(103/69200)*((m:ℚ)-l)*(D₀+D₁)/2 =
   ((m:ℚ)-l)*(4*(103/69200)*(D₀+D₁))/2 by ring]
  apply pair_sum (fun k=>L (672-k)) hl
  intro n hn
  obtain⟨p,hp,hp',hf,hg⟩:=pair_weight hn
  have h1:=aux (l+n+1) (by omega) (by omega) p hp hp' (by push_cast;exact hf)
- have h2:=aux (m-n) (by omega) (by omega) (1-p) (by linarith) (by linarith)
+ have h2:=aux (m-n) (by clear * - hl hn; omega) (by omega) (1-p) (by linarith only [hp']) (by linarith only [hp])
   (by rw[Nat.cast_sub (by omega:n≤ m)];exact hg)
  rw[Nat.add_sub_cancel] at h1
  linarith only[h1,h2]
 end Iris71.JointStep
 end
 section
-set_option autoImplicit false
-set_option Elab.async false
-set_option linter.all false
 namespace Iris71.ClockSlices
 def den:ℕ:=200*100000000^2*5165000
 def mass(u:ℕ):=7507*u*min u 7100000*min u 5165000
@@ -1786,9 +1763,6 @@ def Stamp.test(p:Stamp):ℕ→ℕ→ℕ→Bool
 end Iris71.ClockSlices
 end
 section
-set_option autoImplicit false
-set_option Elab.async false
-set_option linter.all false
 set_option maxRecDepth 5000
 set_option maxHeartbeats 1800000
 namespace Iris71.ClockSlices
@@ -1885,9 +1859,6 @@ theorem Frame.limit(h:Frame n u s δ b Q)
 end Iris71.ClockSlices
 end
 section
-set_option autoImplicit false
-set_option Elab.async false
-set_option linter.all false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 namespace Iris71.ClockSlices
@@ -1973,9 +1944,6 @@ theorem primitive_price{n:ℕ}(hn:0<n)(a b:ℕ):
 end Iris71.ClockSlices
 end
 section
-set_option autoImplicit false
-set_option Elab.async false
-set_option linter.all false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 7000
 namespace Iris71.ClockSlices

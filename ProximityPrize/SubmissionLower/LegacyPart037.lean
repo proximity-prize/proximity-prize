@@ -7,12 +7,12 @@ import ProximityPrize.SubmissionLower.LegacyPart036
 import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.RingTheory.FiniteType
 import Mathlib.RingTheory.LocalRing.Basic
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 namespace PointBlowup7000
-set_option autoImplicit false
 open IsLocalRing LocalSurface2D7000 SurfaceAtlas7000 SurfaceBlowup7000
 section LocalPointBlowup
 open scoped Classical

@@ -1,9 +1,8 @@
-import ProximityPrize.SubmissionLower.BevelSpan
-import ProximityPrize.SubmissionLower.HingeCrest
-private theorem Dp{p:Prop}(h:p:=by decide):p:=h
+import ProximityPrize.SubmissionLower.BevelInterpolation
 set_option Elab.async false
 set_option linter.all false
 set_option autoImplicit false
+private theorem Dp{p:Prop}(h:p:=by decide):p:=h
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
@@ -16,7 +15,6 @@ same line discount applies to the flat four-cap cost.
 -/
 /- Four-cap interpolation on the additional face x₂ + 2 x₃ ≤ T₀. -/
 set_option maxHeartbeats 3500000
-set_option autoImplicit false
 namespace Aster71.Tickets.Fourth
 variable{a b c s e f cap₀ k:ℕ}
 /-- Use M discounts in total, spending two discounts for each triple
@@ -94,7 +92,6 @@ theorem spread{j n l u:ℕ}(h:Reserve a b c s k j n l u)
  omega
 end Aster71.Tickets.Fourth
 section JetPrelude
-set_option autoImplicit false
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 16000
 noncomputable section
@@ -167,7 +164,6 @@ end JetPrelude
 /- SlimSteps71 -/
 noncomputable section
 namespace Koala73.Pivot7101
-set_option autoImplicit false
 open Finset
 variable{m W a b c d i j h k s:ℕ}
 variable{R:Type*} [CommRing R]
@@ -254,8 +250,6 @@ end Jet
 end Koala73.Pivot7101
 end
 section
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 /- AsterPackTicket71 -/
 section
 /-! Multiply the selected identities and the unused factors to obtain a triangular replacement. -/
@@ -549,7 +543,8 @@ theorem volume_box(ha:w≤a)(hl:2*w≤L):
     simp only[indexOf,indexBox,mem_sigma,mem_range,last3,last2,last0]
     omega
   · rintro ⟨g,j,i,k⟩ hx
-    simp only[indexBox,mem_sigma,mem_range,last3,last2,last0] at hx
+    simp only[indexBox,mem_sigma,mem_range,last3,last2,last0,Nat.lt_succ_iff,
+      Nat.le_min,Nat.le_div_iff_mul_le (by decide : 0<2)] at hx
     rw[tile,ord_eq,deg_eq]
     change k+(g-i-j)+i+j≤a∧(g-i-j)+2*i+3*j≤w∧j≤z∧i+j≤p ∧
      i+2*j≤R∧k+(g-i-j)+i+j+((g-i-j)+i+j)≤L
@@ -563,7 +558,8 @@ theorem volume_box(ha:w≤a)(hl:2*w≤L):
     · rfl
     · rfl
   · rintro ⟨g,j,i,k⟩ hx
-    simp only[indexBox,mem_sigma,mem_range,last3,last2,last0] at hx
+    simp only[indexBox,mem_sigma,mem_range,last3,last2,last0,Nat.lt_succ_iff,
+      Nat.le_min,Nat.le_div_iff_mul_le (by decide : 0<2)] at hx
     change (⟨g-i-j+i+j,j,i,k⟩:Indices)=_
     rw[show g-i-j+i+j=g by omega]
   intro x hx
@@ -854,6 +850,10 @@ theorem charge_sum(h:Guards a w z p R Y₀ m):
  rw[←hp,←sum_sdiff hv,←sum_sdiff hv (f:=paid a w z p R Y₀ m),displayed h,add_assoc]
  exact congrArg (fun n=>n+_) (sum_congr rfl fun x hx=>off_board h.toFit
   (mem_sdiff.mp hx).1 (mem_sdiff.mp hx).2)
+theorem discount(h:Guards a w z p R Y₀ m):
+  bill a w z p R (a+w-Y₀) m+baseLine a w Y₀ m≤flat a w z p R m:=by
+ rw[flat,charge_sum h,split_gain]
+ omega
 end Aster71.Bevel.Tilt
 end
 noncomputable section
@@ -870,6 +870,16 @@ theorem no_tail(hc:m+w≤a+p+1):Hinge.correction a w p m=0:=by
  refine sum_eq_zero fun t ht=> ?_
  rw[Hinge.loss,Nat.sub_eq_zero_of_le (by omega),range_zero,sum_empty]
 def cut(a w z p R m C:ℕ):Prop:=flat a w z p R m+C≤Hinge.bill a w z p m
+theorem cost_bound(guard:Guards a w z p R Y₀ m)(hp:Hinge.allowed a w z p m=true)
+  (hc:m+w≤a+p+1)(hd:cut a w z p R m C)
+  (hn:Hinge.value a w z p m≤12*((B+C+fastLine a w Y₀ m:ℕ):ℤ)):
+  bill a w z p R (a+w-Y₀) m≤B:=by
+ have h:=Hinge.bill_value (Hinge.allowed_scope hp)
+ rw[no_tail hc] at h
+ rw[fastLine_eq] at hn
+ have h₁:=discount guard
+ unfold cut at hd
+ omega
 end Aster71.Bevel.Tilt
 end
 noncomputable section
@@ -915,22 +925,22 @@ theorem plane_sum(m D x v:ℕ):
  have e:(↑(x-2*i+1):ℤ)-1= ↑x-2*i:=by omega
  rw[e]
 def loss2(m G B Z₁:ℕ):= ∑j∈range (min B Z₁+1),plane2 m (G+j) (B-j) (Z₁-j)
-def na0w(m G B Z₁:ℕ):ℕ→ℤ
+def na02(m G B Z₁:ℕ):ℕ→ℤ
  | 0=>0
- | j+1=>na0w m G B Z₁ j+slab36 m (G+j:ℕ) (B-j:ℕ) (min ((B-j)/2) (Z₁-j)+1:ℕ)
+ | j+1=>na02 m G B Z₁ j+slab36 m (G+j:ℕ) (B-j:ℕ) (min ((B-j)/2) (Z₁-j)+1:ℕ)
 theorem total_eq(m G B Z₁ n:ℕ):
-  na0w m G B Z₁ n=18*∑j∈range n,plane2 m (G+j) (B-j) (Z₁-j):=by
+  na02 m G B Z₁ n=18*∑j∈range n,plane2 m (G+j) (B-j) (Z₁-j):=by
  induction n with
- | zero=>simp[na0w]
- | succ n ih=>rw[na0w,ih,sum_range_succ,mul_add,plane_sum]
+ | zero=>simp[na02]
+ | succ n ih=>rw[na02,ih,sum_range_succ,mul_add,plane_sum]
 def rebate2(w z p R m:ℕ):=
  loss2 m (R+1-z) (w+z-(2*R+2)) (p+z-(R+1))
-def naJ0(w z p R m:ℕ):=
+def naV1(w z p R m:ℕ):=
  let B:=w+z-(2*R+2)
  let Z₁:=p+z-(R+1)
- na0w m (R+1-z) B Z₁ (min B Z₁+1)
-theorem packed_eq(w z p R m:ℕ):naJ0 w z p R m=18*rebate2 w z p R m:=by
- unfold naJ0 rebate2 loss2
+ na02 m (R+1-z) B Z₁ (min B Z₁+1)
+theorem packed_eq(w z p R m:ℕ):naV1 w z p R m=18*rebate2 w z p R m:=by
+ unfold naV1 rebate2 loss2
  exact total_eq ..
 end Aster71.Bevel.Tilt
 end
