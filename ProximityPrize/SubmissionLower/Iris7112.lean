@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionLower.Sky028
-import ProximityPrize.SubmissionLower.LiftOrder
+import ProximityPrize.SubmissionLower.Sky022
 import ProximityPrize.SubmissionLower.LegacyPart155
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.Tactic
@@ -11,11 +11,9 @@ import Mathlib.RingTheory.Polynomial.DegreeLT
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.Algebra.Polynomial.RingDivision
 import ProximityPrize.SubmissionLower.PricePages7114
-import ProximityPrize.SubmissionLower.LiftGate
+import ProximityPrize.SubmissionLower.QuinticTopGridCPlans
 import ProximityPrize.SubmissionLower.CropPole
-import ProximityPrize.SubmissionLower.CropWeight
-import ProximityPrize.SubmissionLower.PluckerShear
-import ProximityPrize.SubmissionLower.LegacyPart178
+import ProximityPrize.SubmissionLower.LegacyPart168
 import ProximityPrize.SubmissionLower.Sky105
 import ProximityPrize.SubmissionLower.JetVolume7111
 set_option autoImplicit false
@@ -607,6 +605,7 @@ end
 end P0_9_4
 end
 section
+set_option autoImplicit false
 namespace Atlas71.Lift.PoleDirections
 set_option Elab.async false
 set_option autoImplicit false
@@ -1004,7 +1003,7 @@ open K1_14 (L liftPoly)
 open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair MarkResidues residueAt otherBlock seedInField)
 open K1_14_1_7 (Parameter GenericField Seed SeedFrac Exponent specialPoint genericPoint liftAt residue)
 open K1_14_1_7_3 (BlockLift blockLift movingBlock movingBlock_spec movingBlock_degree generic_injective constGeneric genericBlock deriv_eval_ne_zero constant_eval_ne_zero generic_den generic_centre other_invol sum_other specialSeed seedEmbed seedEmbed_ne_zero)
-open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nai6 seedCoeff_coeff_eq nau1 forward2Raw)
+open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nam8 seedCoeff_coeff_eq naE7 forward2Raw)
 open scoped Polynomial BigOperators
 def thinBlockPoleSpace{h:ℕ}{D:PoleData h}(Crt:CRTLift D)
   (i:Fin 2)(Lpole g:ℕ):Submodule L Source2 where
@@ -1062,7 +1061,7 @@ lemma mem_thinBlockPoleSpace_of_sliceSpace{h:ℕ}{D:PoleData h}(Crt:CRTLift D)
   change coeffAt2 (sourceHasse2 i r _) e a s =
    (((sourceHasse2 i r (otherSlice i m P) *
     MvPolynomial.C (Polynomial.C (MvPolynomial.X (otherBlock i)^m))).coeff e).coeff a).coeff s
-  rw[nai6,seedCoeff_coeff_eq,mul_comm (otherSlice i m P),
+  rw[nam8,seedCoeff_coeff_eq,mul_comm (otherSlice i m P),
    MvPolynomial.coeff_C_mul,Polynomial.coeff_C_mul,MvPolynomial.X_pow_eq_monomial,
    MvPolynomial.coeff_monomial_mul',mul_comm (sourceHasse2 i r (otherSlice i m P)),
    MvPolynomial.coeff_C_mul,Polynomial.coeff_C_mul,MvPolynomial.coeff_monomial_mul']
@@ -1078,7 +1077,7 @@ lemma mem_thinBlockPoleSpace_of_sliceSpace{h:ℕ}{D:PoleData h}(Crt:CRTLift D)
   · rw[if_pos (hiff.mpr hle),if_pos hle,one_mul,one_mul]
     change ((s i+r).choose r:L)*_=coeffAt2 (sourceHasse2 i r (otherSlice i m P)) e a
      (s-Finsupp.single (otherBlock i) m)
-    rw[nai6,seedCoeff_coeff_eq]
+    rw[nam8,seedCoeff_coeff_eq]
     have hsi:(s-Finsupp.single (otherBlock i) m) i=s i:=by
      simp[Finsupp.single_eq_of_ne hoth_ne.symm]
     have hsub:s+Finsupp.single i r-Finsupp.single (otherBlock i) m =
@@ -1106,7 +1105,7 @@ open MvPolynomial Polynomial Finset
 open K1 (I K p node)
 open K1_14 (L liftPoly)
 open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair MarkResidues residueAt otherBlock seedInField)
-open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nai6 seedCoeff_coeff_eq nau1 forward2Raw)
+open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nam8 seedCoeff_coeff_eq naE7 forward2Raw)
 open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum triIndexSum triPhysical_codim_le)
 open Koala7000.Plucker
 open scoped Classical Polynomial BigOperators
@@ -4614,7 +4613,7 @@ open K1_14 (L liftPoly)
 open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair MarkResidues residueAt otherBlock seedInField)
 open K1_14_1_7 (Parameter GenericField Seed SeedFrac Exponent specialPoint genericPoint liftAt residue)
 open K1_14_1_7_3 (BlockLift blockLift movingBlock movingBlock_spec movingBlock_degree generic_injective constGeneric genericBlock deriv_eval_ne_zero constant_eval_ne_zero generic_den generic_centre other_invol sum_other specialSeed seedEmbed seedEmbed_ne_zero)
-open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nai6 seedCoeff_coeff_eq nau1 forward2Raw)
+open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nam8 seedCoeff_coeff_eq naE7 forward2Raw)
 open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum triIndexSum triPhysical_codim_le)
 open scoped Polynomial BigOperators
 set_option maxSynthPendingDepth 16 in
@@ -5345,7 +5344,7 @@ open K1_14 (L liftPoly)
 open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair MarkResidues residueAt otherBlock seedInField)
 open K1_14_1_7 (Parameter GenericField Seed SeedFrac Exponent specialPoint genericPoint liftAt residue)
 open K1_14_1_7_3 (BlockLift blockLift movingBlock movingBlock_spec movingBlock_degree generic_injective constGeneric genericBlock deriv_eval_ne_zero constant_eval_ne_zero generic_den generic_centre other_invol sum_other specialSeed seedEmbed seedEmbed_ne_zero)
-open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nai6 seedCoeff_coeff_eq nau1 forward2Raw)
+open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nam8 seedCoeff_coeff_eq naE7 forward2Raw)
 open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum triIndexSum triPhysical_codim_le)
 open scoped Polynomial BigOperators
 set_option maxSynthPendingDepth 16 in
@@ -5978,7 +5977,7 @@ def HasMixedLift(g:Decoders)(w:K)(t:Finset K)(h τ C:ℕ):Prop:=
   ∃nh≤h,h≤2*nh∧6≤2*nh∧(∀z∈t,(g z).natDegree≤131071+(2*nh-h)) ∧
   ∃D:PoleData nh,Nonempty (CRTLift D)∧(∀j i,(D.block j).eval (nodeL i)≠0) ∧
    (∀z∈t,MarkResidues D (z-w) (g z)) ∧
-   ∃b,178295+2*b+2≤131071+(2*nh-h)+τ ∧
+   ∃b,178286+2*b+2≤131071+(2*nh-h)+τ ∧
     b≤nh∧(∀i,SplitAt (D.block i) C nh) ∧
     ∀i,(D.block i).natDegree≤b+(D.block i).roots.toFinset.card
 end Atlas71.Lift
@@ -6013,19 +6012,19 @@ structure Donor(D₀ W₀ H₀ A₀ B₀:ℕ) (g:Decoders) (w:K) (t:Finset K) (h
   ∀a b m:ℕ,τ*m+C₀*a+C₁*b≤ i →
    OrderAt (specialize (mixed a b P) (z-w)) (liftPoly (g z)) (m+1)
 open Atlas71.Crop Atlas71.Crop.Diag Koala7000.Plucker
-def altitude(S D w h:ℕ):=S*178295+2*h*(D+w)
+def altitude(S D w h:ℕ):=S*178286+2*h*(D+w)
 /-- The bound is scaled by 36 to avoid taking a floor on the diagonal refund. -/
 def income(S D w P A B h:ℕ):ℤ:=
- 36*(balance h S 178295 (131071+h) D w w (w/2) 0 0 A B -
+ 36*(balance h S 178286 (131071+h) D w w (w/2) 0 0 A B -
     ((B:ℤ)+1)*h*((A:ℤ)+1+D)*(thinLoss D w:ℤ)) +
-   ((A:ℤ)+1)*(B+1)*rebate S D w P (131071+h-2*h) (S*178295) 0
+   ((A:ℤ)+1)*(B+1)*rebate S D w P (131071+h-2*h) (S*178286) 0
 structure Fits(S D w P h:ℕ):Prop where
  low:6≤2*h
  high:altitude S D w h≤6*K1.p
  width:2*P≤w
  diameter:w+2*P≤D
  size:2*S+8*P≤w+2*D
- start:D*(131071+h-2*h)≤S*178295+w
+ start:D*(131071+h-2*h)≤S*178286+w
  stop:2*h≤131071+h
 /-- Lowering the pole degree by one and the degree bound by two preserves
     the main rank term. Only the nonnegative Plücker loss decreases. -/
@@ -6044,8 +6043,8 @@ theorem altitude_le{h nh:ℕ}(S D w:ℕ)(hd:nh≤h):
  unfold altitude
  gcongr
 theorem obtain_mixed(A₀ B₀:ℕ)(c:Chord r g t B V F a w)
-  (agree:∀z∈t,178295≤(marks r (g z)).card)
-  (he:(a+953≤B.natDegree∧1075≤B.natDegree+a)∧h≤B.natDegree+a∧B.natDegree≤a+h)(hlift:HasMixedLift g w t h τ C)
+  (agree:∀z∈t,178286≤(marks r (g z)).card)
+  (he:(a+924≤B.natDegree∧1108≤B.natDegree+a)∧h≤B.natDegree+a∧B.natDegree≤a+h)(hlift:HasMixedLift g w t h τ C)
   {S D W P:ℕ}(fit:Fits S D W P h)(hsplitC:2*h≤C):
   ∃nh U,Donor D W (altitude S D W nh) A₀ B₀ g w t (2*nh-h) τ (2*h) C (income S D W P A₀ B₀ h) U:=by
  obtain⟨_,hcap,nh,hd,hh,hlower,hdegAll,Dpole,⟨Crt⟩,hnode,hres,q,hsize,hqsmall,hsplit,hroots⟩:=hlift
@@ -6058,12 +6057,12 @@ theorem obtain_mixed(A₀ B₀:ℕ)(c:Chord r g t B V F a w)
  refine⟨nh,thinImpose Crt word S D W (altitude S D W nh) 0,low,hsplitC,hcap,hi,?_,?_⟩
  · have hk:=fit.stop
    have hp:nh<K1.p:=by change nh<2130706433;omega
-   have hr:=mixed_rank_up (by omega:0<nh) hp Dpole Crt word S 178295 (131071+(2*nh-h))
+   have hr:=mixed_rank_up (by omega:0<nh) hp Dpole Crt word S 178286 (131071+(2*nh-h))
     D W (altitude S D W nh) 0 A₀ B₀ P fit.width fit.diameter fit.size
      (by rw[hshift];exact fit.start) (by omega)
-   have hearn:=thinBalance_bound nh S 178295 (131071+(2*nh-h)) D W W (W/2)
+   have hearn:=thinBalance_bound nh S 178286 (131071+(2*nh-h)) D W W (W/2)
     (altitude S D W nh) A₀ B₀
-   have hbalance:=balance_trim hd hh S 178295 D W A₀ B₀
+   have hbalance:=balance_trim hd hh S 178286 D W A₀ B₀
    have hcost:((B₀:ℤ)+1)*nh*((A₀:ℤ)+1+D)*(thinLoss D W:ℤ) ≤
      ((B₀:ℤ)+1)*h*((A₀:ℤ)+1+D)*(thinLoss D W:ℤ):=by
     gcongr
@@ -6085,7 +6084,7 @@ theorem obtain_mixed(A₀ B₀:ℕ)(c:Chord r g t B V F a w)
  have hhfit:=fit.stop
  exact order_mixed_motion_distinct m₀ m₁ ha (by omega) (by omega) hp hdeg (marks r (g z)) (agree z hz)
   hit (hres z hz) hnode h₀ h₁ hsize (by change nh<2130706433;omega)
-  (by change 178295+2*q+2<2130706433;omega) hroots ih.le hlower (by omega) hcap (ih.trans_le hi)
+  (by change 178286+2*q+2<2130706433;omega) hroots ih.le hlower (by omega) hcap (ih.trans_le hi)
   (Nat.sub_add_cancel ih.le).le
   ((Nat.add_le_add_right (Nat.add_le_add_left
    (Nat.mul_le_mul_right u (Nat.mul_le_mul_left 2 hd)) _) _).trans hm)
@@ -6292,8 +6291,8 @@ theorem count(l:PlaneLaw P F d)(graph:InGraph P F H)(light:TwoLight P)
   (hx:planeX F=5)(hy:planeY F=1)(ha:0<planeA F)
   (ha':planeA F≤11000)(hb:0<planeB F)(on₀:On g s P Γ)
   (hprice:PointPrice (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
-  (ch:Chord r g Γ B₀ V f a s)(agree:∀z∈Γ,178295≤(marks r (g z)).card)
-  (he:(a+953≤B₀.natDegree∧1075≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s Γ h τ c)
+  (ch:Chord r g Γ B₀ V f a s)(agree:∀z∈Γ,178286≤(marks r (g z)).card)
+  (he:(a+924≤B₀.natDegree∧1108≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s Γ h τ c)
   (fit:Mixed.Fits S d₀ w₀ J h)(ht:2*h≤c)(hA:0<A)(hB:0<B)
   (hi:d₀<5*I₀∨w₀<I₀∨A≤planeA F*I₀∨B≤planeB F*I₀)
   (b:ℕ→ℕ→ℕ→ℚ)
@@ -6449,7 +6448,7 @@ section
 variable{D T m M p h l q K:ℕ}
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 16000
-def rate(p h:ℕ):ℚ:=((10002+nai4 h:ℚ)*1000)/(129*p)
+def rate(p h:ℕ):ℚ:=((10002+nam6 h:ℚ)*1000)/(129*p)
 def units(D T l:ℕ):ℕ:=
  if l=0 then 0 else D*T*l*l+(T+1)*1024^2
 /-- The angular parameters are on lattices of denominators 1024 and 10000.
@@ -6461,7 +6460,7 @@ structure Stamp(D T m M p h l q K:ℕ):Prop where
  distance:q<10000
  floor:8900≤K
  ceil:10000*(4000*10000+4001*(10000-q))≤K*(10000-q)^2
- small:(10002+nai4 h)*1000*D*(1024^2-l^2)*10000≤q*129*p*m*1024^2
+ small:(10002+nam6 h)*1000*D*(1024^2-l^2)*10000≤q*129*p*m*1024^2
  test:(D*T*(1024-l)*(K*1024+2000*l)+(T+1)*m*1000*1024^2<M*m*m*1000*1024^2 ∨
   D*T*(1024-l)*(K*1024+1127*l)+(T+1)*m*3000*1024^2<M*m*m*1000*1024^2) ∨
   (q≤680∧0<l ∧
@@ -6730,8 +6729,8 @@ theorem count_of_receipt(l:PlaneLaw P F d)(graph:InGraph P F H)(light:TwoLight P
   (hx:planeX F=5)(hy:planeY F=1)(ha:0<planeA F)
   (ha':planeA F≤11000)(hb:0<planeB F)(on₀:On g s P Γ)
   (hprice:PointPrice (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
-  (ch:Chord r g Γ B₀ V f a s)(agree:∀z∈Γ,178295≤(marks r (g z)).card)
-  (he:(a+953≤B₀.natDegree∧1075≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s Γ h τ c)
+  (ch:Chord r g Γ B₀ V f a s)(agree:∀z∈Γ,178286≤(marks r (g z)).card)
+  (he:(a+924≤B₀.natDegree∧1108≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s Γ h τ c)
   (fit:Mixed.Fits S d₀ w₀ J h)(ht:2*h≤c)
   (b:ℕ→ℕ→ℕ→ℕ)(hprice':μ≤rate p7000 top)
   (rc:Receipt (tray F A B d₀ w₀) τ (2*h) c S J h cut I₀ R₀ M τ₀ c₀ lo hi top fee b):
@@ -6765,15 +6764,16 @@ theorem divUp_mul(x y:ℕ)(hy:0<y):x≤divUp x y*y:=by
  omega
 theorem stamp_ok(hm:0< m)(ht:a.stampTest D T m l=true):
   ∃q K:ℕ,Stamp D T m a.M p7000 a.top l q K:=by
- let q:=divUp ((10002+nai4 a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
+ let q:=divUp ((10002+nam6 a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
  let y:=10000-q
  let K:=max 8900 (divUp (10000*(4000*10000+4001*y)) (y^2))
  simp only[stampTest,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at ht
  obtain⟨⟨⟨hd,hl⟩,hq⟩,ht⟩:=ht
+ rw[or_comm] at ht
  refine⟨q,K,hm,hd,hl,hq,le_max_left _ _,?_,?_,?_⟩
  · have hy:0<y:=Nat.sub_pos_of_lt hq
    exact le_trans (divUp_mul _ (y^2) (by positivity)) (Nat.mul_le_mul_right _ (le_max_right _ _))
- · have hx:=divUp_mul ((10002+nai4 a.top)*1000*D*(1024^2-l^2)*10000)
+ · have hx:=divUp_mul ((10002+nam6 a.top)*1000*D*(1024^2-l^2)*10000)
     (129*2130706433*m*1024^2) (by positivity)
    change _≤q*129*2130706433*m*1024^2
    simpa only[q,mul_assoc] using hx

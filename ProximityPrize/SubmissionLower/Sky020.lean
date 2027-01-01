@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.Sky022
-import ProximityPrize.SubmissionLower.PluckerShear
-import ProximityPrize.SubmissionLower.LegacyPart170
-import ProximityPrize.SubmissionLower.Sky013
-import ProximityPrize.SubmissionLower.LegacyPart172
+import ProximityPrize.SubmissionLower.LegacyPart156
+import ProximityPrize.SubmissionLower.LegacyPart173
+import ProximityPrize.SubmissionLower.North050
 private theorem Dp{p:Prop}(h:p:=by decide):p:=h
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
@@ -1180,7 +1179,7 @@ theorem cap_four_coeff(hd:dim I≤1){d t u w:ℕ}(hd':1≤d)
  fin_cases i<;>simp[Support4Cap]<;>omega
 theorem cap_four(hd:dim I≤1)(hs:Chamber4 s):
   deg4Cap I s=mixed I [restrictSupport BaseField (flat s)]:=by
- obtain⟨h2,h1⟩:=na0u hs
+ obtain⟨h2,h1⟩:=na6u hs
  have ha:Good (restrictSupport BaseField (flat s)):=support_good (zero_mem_Support4Cap ..)
  have hb:=support_good (k:=BaseField) (zero_mem_Support4Cap 1 1 1 2 1)
  unfold flat at ha ⊢
@@ -2021,8 +2020,8 @@ namespace Iris71.Physical
 set_option backward.isDefEq.respectTransparency false
 open Module Submodule Atlas71.Multi Koala73.Geometry Iris71.Height
 open Koala7000.IsolatedJet22J (BaseField Poly4 RatZ)
-open Bezoutian3Cap7000 (embed3 proj3 naT3)
-open Koala7014.Bezout4Cap (Cap4 Support4Cap nae7)
+open Bezoutian3Cap7000 (embed3 proj3 na1K)
+open Koala7014.Bezout4Cap (Cap4 Support4Cap nag8)
 open Quartz71.Census (Slice Rectangle)
 open MvPolynomial (aeval monomial restrictSupport)
 set_option maxHeartbeats 1250000
@@ -2048,17 +2047,17 @@ theorem slice_flat(s:Cap4):embed3 '' Slice s=flat s:=by
  constructor
  · rintro ⟨a,ha,rfl⟩
    simp[flat,Support4Cap,embed3]
-   simpa[Quartz71.Census.Slice,nae7] using ha
+   simpa[Quartz71.Census.Slice,nag8] using ha
  · intro hm
    obtain⟨h₀,h₁,h₂,h₃,h₄⟩:=hm
    refine⟨proj3 m,?_,?_⟩
-   · simpa[Quartz71.Census.Slice,nae7,proj3] using And.intro h₁ (And.intro h₂ (And.intro h₃ h₄))
+   · simpa[Quartz71.Census.Slice,nag8,proj3] using And.intro h₁ (And.intro h₂ (And.intro h₃ h₄))
    · ext i
      fin_cases i<;>simp[embed3,proj3]<;>omega
 variable[Algebra BaseField E][Algebra RatZ E][IsScalarTower BaseField RatZ E]
 theorem window_eval(y:Fin 3→E)(m:Fin 3 →₀ ℕ):
   aeval (coords y) (monomial (embed3 m) (1:BaseField))=value y m:=by
- rw[←eval,naT3,eval_jet]
+ rw[←eval,na1K,eval_jet]
 theorem record_eq(y:Fin 3→E)(S:Set (Fin 3 →₀ ℕ)):
   Recorded y (window S)=space BaseField y S:=by
  rw[Recorded,window,MvPolynomial.restrictSupport_eq_span,Submodule.map_span,
@@ -2277,7 +2276,7 @@ end
 section
 open Module Submodule Atlas71.Multi Koala73.Geometry Iris71.Height Iris71.Parameter
 open Koala7000.IsolatedJet22J (BaseField Poly4 RatZ p7000)
-open Koala7014.Bezout4Cap (Cap4 Chamber4 nae7 na3X nb1w)
+open Koala7014.Bezout4Cap (Cap4 Chamber4 nag8 nbf8 nb6d)
 open Koala7014.IsolatedJet22J (lamMode1 Kcost1)
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open Quartz71.Curve (Keep Admissible point4)
@@ -2326,7 +2325,7 @@ theorem Data.jet{keep:Keep}{s:Cap4}(c:Data J g y (point4 keep G) Γ)
   (hW:Good W)(hw:∀m∈Quartz71.Census.Slice s,value y m∈W.map g.toLinearMap)
   (hspan:∀p,aeval (R:=FieldOf Ω) y p∈space (FieldOf Ω) y (Quartz71.Census.Slice s)):
   (10000:ℚ)*Γ.card≤(Kcost1 178363 (131071+(B.natDegree-a)) s:ℚ)*mixed J [W]:=by
- rcases c.alternative hv hn h0 (nb1w ..) (na3X ..) hy hW hw hspan
+ rcases c.alternative hv hn h0 (nb6d ..) (nbf8 ..) hy hW hw hspan
   with hl|hr
  · have hmin:(89000:ℚ)≤Kcost1 178363 (131071+(B.natDegree-a)) s:=by
     exact_mod_cast (le_max_left _ _:89000≤Kcost1 178363 (131071+(B.natDegree-a)) s)
@@ -2345,7 +2344,7 @@ end
 section
 open Atlas71 (pow_inc)
 theorem rectangle_finite(d a:ℕ):(Rectangle d a).Finite:=by
- apply(na3X (d+a) a 0 a).subset
+ apply(nbf8 (d+a) a 0 a).subset
  rintro m ⟨h₀,h₁,h₂⟩
  exact⟨by omega,by omega,by omega,by omega⟩
 theorem mixed_nat(hW:Good W)(hd:dim J≤1):∃H:ℕ,mixed J [W]=H:=by
@@ -2401,33 +2400,6 @@ end
 end
 end Iris71.Physical
 end
-end
-section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
-namespace Koala7014.IsolatedJet22J
-open Koala7014.Bezout4Cap (Cap4)
-/-- Absorb rounding at large degrees. At small degrees the fixed charge suffices. -/
-theorem lam_upper{s:Cap4}(hs:s.2.1≤ s.1){h:ℕ}(hl:980≤h)(hh:h≤5433):
-  lamMode1 178363 (131071+h) s≤ max 18720360 ((9920+h)*s.1+122920*s.2.1):=by
- have hx:(131071+h-121358)*(s.1-s.2.1)+235368+(131071+h)*s.2.1 =
-   (9713+h)*s.1+121358*s.2.1+235368:=by
-  rw[show 131071+h-121358=9713+h by omega]
-  nlinarith only[congrArg (fun x=>(9713+h)*x) (Nat.sub_add_cancel hs)]
- unfold lamMode1
- rw[hx]
- rcases le_or_gt ((9713+h)*s.1+121358*s.2.1+235368) 18720360 with he|he
- · exact le_max_of_le_left he
- have hc:235368≤207*s.1+1562*s.2.1:=by
-  have hu:=Nat.mul_le_mul_right s.1 (show 9713+h≤15146 by omega)
-  omega
- apply le_max_of_le_right
- linarith only[hc]
-theorem lam_scale{s:Cap4}(hs:s.2.1≤ s.1){h:ℕ}(hl:980≤h)(hh:h≤5433):
-  (lamMode1 178363 (131071+h) s:ℚ)≤ max 18720360 ((9920+(h:ℚ))*s.1+122920*s.2.1):=by
- exact_mod_cast lam_upper hs hl hh
-end Koala7014.IsolatedJet22J
 end
 section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
@@ -3656,6 +3628,33 @@ end
 end
 end
 section
+set_option linter.all false
+set_option Elab.async false
+set_option autoImplicit false
+namespace Koala7014.IsolatedJet22J
+open Koala7014.Bezout4Cap (Cap4)
+/-- Absorb rounding at large degrees. At small degrees the fixed charge suffices. -/
+theorem lam_upper{s:Cap4}(hs:s.2.1≤ s.1){h:ℕ}(hl:980≤h)(hh:h≤5433):
+  lamMode1 178363 (131071+h) s≤ max 18720360 ((9920+h)*s.1+122920*s.2.1):=by
+ have hx:(131071+h-121358)*(s.1-s.2.1)+235368+(131071+h)*s.2.1 =
+   (9713+h)*s.1+121358*s.2.1+235368:=by
+  rw[show 131071+h-121358=9713+h by omega]
+  nlinarith only[congrArg (fun x=>(9713+h)*x) (Nat.sub_add_cancel hs)]
+ unfold lamMode1
+ rw[hx]
+ rcases le_or_gt ((9713+h)*s.1+121358*s.2.1+235368) 18720360 with he|he
+ · exact le_max_of_le_left he
+ have hc:235368≤207*s.1+1562*s.2.1:=by
+  have hu:=Nat.mul_le_mul_right s.1 (show 9713+h≤15146 by omega)
+  omega
+ apply le_max_of_le_right
+ linarith only[hc]
+theorem lam_scale{s:Cap4}(hs:s.2.1≤ s.1){h:ℕ}(hl:980≤h)(hh:h≤5433):
+  (lamMode1 178363 (131071+h) s:ℚ)≤ max 18720360 ((9920+(h:ℚ))*s.1+122920*s.2.1):=by
+ exact_mod_cast lam_upper hs hl hh
+end Koala7014.IsolatedJet22J
+end
+section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 set_option linter.all false
 set_option Elab.async false
@@ -3704,7 +3703,7 @@ open MvPolynomial (aeval)
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open Quartz71.Curve (Keep Admissible point4)
 open Quartz71.Census (Rectangle rectPoint)
-open Koala7014.Bezout4Cap (Cap4 Chamber4 nae7)
+open Koala7014.Bezout4Cap (Cap4 Chamber4 nag8)
 open Koala7014.IsolatedJet22J (lamMode1 Kcost1)
 open Soft.Twist (σ)
 variable{J:Ideal R}{E:Type} [Field E][Algebra Ω E]
@@ -3719,12 +3718,12 @@ theorem pick_coords(f:R →ₐ[Ω] E){s:Cap4}(hch:Chamber4 s)(hp:1≤ s.1):
  intro i
  unfold Chamber4 at hch
  fin_cases i
- · exact .inr (by simp[Quartz71.Census.Slice,nae7,hp])
+ · exact .inr (by simp[Quartz71.Census.Slice,nag8,hp])
  · by_cases hh:1≤ s.2.1
-   · exact .inr (by simp[Quartz71.Census.Slice,nae7];omega)
+   · exact .inr (by simp[Quartz71.Census.Slice,nag8];omega)
    · exact .inl (by simp[jet,pick,hh])
  · by_cases hh:1≤ s.2.2.1
-   · exact .inr (by simp[Quartz71.Census.Slice,nae7];omega)
+   · exact .inr (by simp[Quartz71.Census.Slice,nag8];omega)
    · exact .inl (by simp[jet,pick,hh])
 theorem value_mem(f:R →ₐ[Ω] E):f (MvPolynomial.X 0)∈U.map f.toLinearMap:=
  ⟨_,Submodule.subset_span (by simp),rfl⟩

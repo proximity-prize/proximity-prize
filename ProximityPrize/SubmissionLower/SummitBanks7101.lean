@@ -1,11 +1,460 @@
-import ProximityPrize.SubmissionLower.LegacyPart242
+import ProximityPrize.SubmissionLower.LegacyPart217
 import ProximityPrize.SubmissionLower.LegacyPart242
 import ProximityPrize.SubmissionLower.LegacyPart243
-private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
-private theorem Dp{p:Prop}(h:p:=by decide):p:=h
 set_option Elab.async false
 set_option linter.all false
-/- Adapted from eylonyogev’s 71.00 proof for the 178295 agreement threshold. -/
+private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
+private theorem Dp{p:Prop}(h:p:=by decide):p:=h
+section
+-- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
+noncomputable section
+set_option linter.all false
+set_option Elab.async false
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 180000
+section
+section Merged_R6960HelperSource6960
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 18000
+namespace Lower6960.HelperSource
+open Finset Polynomial
+open K1_14 (FX L Jet)
+open K1_14_1 (PoleData CRTLift evaluated evaluated_mono evaluated_shape)
+open K1_14_2 (UsesSeed)
+open K1_14_2_2_2_1 (seedDegree jetDegree jetDegree_le)
+open P1_7 (Bank debit)
+def helperBank:Bank:=⟨⟨294,408,89,7376⟩,777085255680,779461982⟩
+theorem helper_bank_checked:P3_7_1.BankOK helperBank:=by
+ have moment:P1_7_1_3.momentEstimate 408 89=779461982:=by
+  refine P1_7_1_3_2.moment_from_blocks
+   [(128,109021770),(128,353396160),(128,272672821),(113,44371231)] ?_ rfl rfl
+  exact⟨rfl,rfl,rfl,rfl,True.intro⟩
+ exact P3_7_1.checked helperBank rfl rfl rfl rfl rfl
+  (by decide) (by decide) (by decide+kernel) (by decide) moment
+inductive HelperTest where
+ | twoSlopes | seedBoundary | mixedBoundary | jetBoundary
+def HelperTest.slope:HelperTest→ℕ
+ | .twoSlopes=>2
+ | _=>1
+def HelperTest.excess:HelperTest→ℕ
+ | .mixedBoundary=>1
+ | .jetBoundary=>7
+ | _=>0
+def HelperTest.seed:HelperTest→ℕ
+ | .seedBoundary=>86
+ | .mixedBoundary=>79
+ | _=>1
+end Lower6960.HelperSource
+end Merged_R6960HelperSource6960
+section Merged_R6960PrefixReceipt
+section Merged_R6960DifferentialContact
+noncomputable section
+namespace Lower6960.DifferentialContact
+open MvPolynomial K1_14_2_2_3
+open K1_14_2_2_3_1 (partial_append)
+variable{K:Type*} [CommRing K]
+abbrev A(K:Type*) [CommRing K]:=MvPolynomial (Fin 2) K
+def Contact(I:Ideal (A K))(n:ℕ)(f:A K):Prop:=
+ ∀w:List (Fin 2),w.length<n→partialWord f w∈I
+theorem zero_order(I:Ideal (A K))(f:A K):Contact I 0 f:=by
+ intro w h;omega
+theorem succ_iff(I:Ideal (A K))(n:ℕ)(f:A K):
+  Contact I (n+1) f↔f∈I∧ ∀i,Contact I n (pderiv i f):=by
+ constructor
+ · intro h;refine⟨h [] (by simp),?_⟩
+   intro i w hw
+   rw[←partial_append]
+   exact h _ (by simp;omega)
+ · rintro ⟨hf,hd⟩ w hw
+   induction w using List.reverseRecOn with
+   | nil=>exact hf
+   | append_singleton ws i _=>
+    rw[partial_append]
+    apply hd i ws
+    simpa using hw
+theorem weaken{I:Ideal (A K)}{n m:ℕ}{f:A K}(h:Contact I n f)(le:m≤n):
+  Contact I m f:=fun w hw=>h w (hw.trans_le le)
+def testIdeal(I:Ideal (A K))(n:ℕ):Ideal (A K) where
+ carrier:={f | Contact I n f}
+ zero_mem':=by
+  change Contact I n 0
+  induction n with
+  | zero=>exact zero_order I _
+  | succ n ih=>exact(succ_iff I n 0).2 ⟨I.zero_mem,fun i=>by simpa using ih⟩
+ add_mem':=by
+  intro f g hf hg
+  change Contact I n f at hf
+  change Contact I n g at hg
+  change Contact I n (f+g)
+  induction n generalizing f g with
+  | zero=>exact zero_order I _
+  | succ n ih=>
+   obtain⟨f0,df⟩:=(succ_iff ..).1 hf
+   obtain⟨g0,dg⟩:=(succ_iff ..).1 hg
+   exact(succ_iff ..).2 ⟨I.add_mem f0 g0,fun i=>by rw[map_add];exact ih (df i) (dg i)⟩
+ smul_mem':=by
+  intro a f hf
+  change Contact I n f at hf
+  change Contact I n (a*f)
+  induction n generalizing a f with
+  | zero=>exact zero_order I _
+  | succ n ih=>
+   obtain⟨f0,df⟩:=(succ_iff ..).1 hf
+   refine(succ_iff ..).2 ⟨I.mul_mem_left _ f0,?_⟩
+   intro i;rw[pderiv_mul]
+   have h1:=ih (pderiv i a) (weaken (m:=n) hf (by omega))
+   have h2:=ih a (df i)
+   intro w hw
+   have distrib (g h:A K):partialWord (g+h) w=partialWord g w+partialWord h w:=by
+    clear hw
+    induction w with
+    | nil=>rfl
+    | cons j w ih=>simp only[partialWord,ih,map_add]
+   rw[distrib]
+   exact I.add_mem (h1 _ hw) (h2 _ hw)
+theorem product{I:Ideal (A K)}(n m:ℕ)(f g:A K)
+  (hf:Contact I n f)(hg:Contact I m g):Contact I (n+m) (f*g):=by
+ induction n generalizing m f g with
+ | zero=>
+  rw[Nat.zero_add]
+  exact(testIdeal I m).mul_mem_left f hg
+ | succ n ih=>
+  induction m generalizing g with
+  | zero=>
+   rw[Nat.add_zero,mul_comm];exact(testIdeal I (n+1)).mul_mem_left g hf
+  | succ m jh=>
+   have df:=((succ_iff ..).1 hf).2
+   have dg:=((succ_iff ..).1 hg).2
+   refine(succ_iff ..).2 ⟨I.mul_mem_left f ((succ_iff ..).1 hg).1,?_⟩
+   intro i;rw[pderiv_mul]
+   apply(testIdeal I (n+1+m)).add_mem
+   · change Contact I (n+1+m) ((pderiv i f)*g)
+     simpa only[Nat.succ_add,Nat.add_succ] using ih (m+1) (pderiv i f) g (df i) hg
+   · change Contact I (n+1+m) (f*(pderiv i g))
+     exact jh (pderiv i g) (dg i)
+theorem row_power{I:Ideal (A K)}{f:A K}{n:ℕ}(hf:Contact I n f)(k:ℕ):
+  Contact I (k*n) (f^k):=by
+ induction k with
+ | zero=>rw[Nat.zero_mul];exact zero_order I _
+ | succ k ih=>
+  rw[pow_succ,Nat.succ_mul]
+  exact product _ _ _ _ ih hf
+theorem row_strip{I:Ideal (A K)}(prime:I.IsPrime)(n:ℕ)(g f:A K)
+  (unit:g∉I)(h:Contact I n (g*f)):Contact I n f:=by
+ induction n generalizing f with
+ | zero=>exact zero_order I _
+ | succ n ih=>
+  obtain⟨prod0,dprod⟩:=(succ_iff ..).1 h
+  refine(succ_iff ..).2 ⟨(prime.mem_or_mem prod0).resolve_left unit,?_⟩
+  have low:=ih f (weaken h (by omega))
+  intro i
+  apply ih
+  have data:=dprod i
+  rw[pderiv_mul] at data
+  have first:=(testIdeal I n).mul_mem_left (pderiv i g) low
+  have diff:=(testIdeal I n).sub_mem data first
+  change g*(pderiv i f)∈testIdeal I n
+  simpa only[add_sub_cancel_left] using diff
+open K1_14 (Jet Seeds)
+open K1_14_2 (Ambient toJet)
+open K1_14_2_2_3 (shiftedWord specialize_shiftedWord)
+def Native(J:Ideal Ambient)(n:ℕ)(P:Jet):Prop:=
+ ∀w:List (Fin 2),w.length<n→toJet (shiftedWord P w)∈J
+private def coords:Jet →+* A Seeds:=seedPresentation.toRingHom.comp toJet
+private theorem native_iff(J:Ideal Ambient)(n:ℕ)(P:Jet):
+  Native J n P↔Contact (J.comap seedPresentation.symm.toRingHom) n (coords P):=by
+ have commute (w:List (Fin 2)):partialWord (coords P) w=coords (shiftedWord P w):=by
+  have hh:=specialize_shiftedWord (RingHom.id Seeds) P w
+  simpa[coords,specializeJets,MvPolynomial.map_id] using hh.symm
+ constructor
+ · intro h w hw
+   rw[commute]
+   change seedPresentation.symm (seedPresentation (toJet (shiftedWord P w)))∈J
+   simpa using h w hw
+ · intro h w hw
+   have mem:=h w hw
+   rw[commute] at mem
+   change seedPresentation.symm (seedPresentation (toJet (shiftedWord P w)))∈J at mem
+   simpa using mem
+theorem native_power{J:Ideal Ambient}{n k r:ℕ}{P:Jet}(h:Native J n P)
+  (fit:r≤k*n):Native J r (P^k):=by
+ apply(native_iff ..).2
+ rw[map_pow]
+ exact weaken (row_power ((native_iff ..).1 h) k) fit
+theorem native_strip{J:Ideal Ambient}(hJ:J.IsPrime){G P:Jet}(n:ℕ)
+  (outside:toJet G∉J)(h:Native J n (G*P)):Native J n P:=by
+ let I:=J.comap seedPresentation.symm.toRingHom
+ let _:J.IsPrime:=hJ
+ have mem:=(native_iff ..).1 h
+ rw[map_mul] at mem
+ apply(native_iff ..).2
+ apply row_strip (I:=I) (Ideal.IsPrime.comap seedPresentation.symm.toRingHom) n (coords G) (coords P) _ mem
+ change seedPresentation.symm (seedPresentation (toJet G))∉J
+ simpa using outside
+end Lower6960.DifferentialContact
+end
+end Merged_R6960DifferentialContact
+section Merged_R6960PrefixRows
+noncomputable section
+namespace Lower6960.PrefixRows
+open Polynomial Finset
+open K1 (I K)
+open K1_14 (Shape Jet FX Seeds Equation L liftPoly)
+open K1_14_1 (PoleData CRTLift MarkResidues evaluated nodeL)
+open K1_14_2 (Ambient toJet UsesSeed jetMarkHom)
+open Lower6960.DifferentialContact (Native native_strip native_power weaken)
+open Lower6960.HelperPrefix (one_helper timesShape)
+open K1_14_2_2_3 (shiftedWord shift_word)
+open K1_14_2_2_2_1 (divisor_caps)
+open scoped Classical
+theorem contact_of_crt{h agreement W reserve:ℕ}{D:PoleData h}
+  (Crt:CRTLift D)(word:I→ L)(s:Shape)(P:Jet)
+  (inside:P∈evaluated Crt word s W)(width:W+2*h*reserve<s.m*agreement)
+  (noPole:∀j i,(D.block j).eval (nodeL i)≠0)
+  (z:K)(S:(Polynomial K))(residues:MarkResidues D z S)
+  (degree:(liftPoly S).natDegree≤131071+h)
+  (hits:Finset I)(many:agreement≤hits.card)
+  (agree:∀i∈hits,(liftPoly S).eval (nodeL i)=word i):
+  Native (RingHom.ker (jetMarkHom z S)) (reserve+1) P:=by
+ intro w hw
+ have shift:K1_14_3.SeedShift h (evaluated Crt word) s:=
+  fun _ _ hin i r=>P0_10_1.evaluated_shift Crt word hin i r
+ have mem:=shift_word shift inside w
+ have fit:W+2*h*w.length<s.m*agreement:=
+  lt_of_le_of_lt (Nat.add_le_add_left (Nat.mul_le_mul_left _ (by omega:w.length≤reserve)) _) width
+ apply RingHom.mem_ker.mpr
+ rw[K1_14_2.eval_toJet]
+ exact P0_10_1.contact_vanish Crt word noPole z S residues degree hits many agree _ _ fit _ mem
+def Common(V:Submodule FX Jet)(G:Jet):Prop:=
+ Irreducible G∧0<G.natDegree∧UsesSeed G∧ ∀H∈V,G∣H
+structure Prepared{ι:Type*} (P:ι→Jet) (s:ι→Shape) (ks:ι→ℕ)
+  (V:Submodule FX Jet)(hs:Shape) where
+ exception:Jet
+ kind:exception=1∨Common V exception
+ free:ι→Jet
+ helper:Jet
+ helper_mem:helper∈V
+ helper_ne:helper≠0
+ free_ne:∀i,free i≠0
+ stripped:∀i,∃k:ℕ,P i=exception^k*free i
+ free_caps:∀i,K1_14_2_2.RowCaps (free i) (s i)
+ moving_caps:∀i,K1_14_2_2.RowCaps (helper^(ks i)) (timesShape (ks i) hs)
+ no_moving:∀i,K1_14_3.NoMovingCommon (free i) (helper^(ks i))
+ contacts:∀i (J:Ideal Ambient),J.IsPrime→toJet exception∉J →
+  ∀r a:ℕ,r≤ks i*a→Native J r (P i)→(∀H∈V,Native J a H) →
+   Native J r (free i)∧Native J r (helper^(ks i))
+theorem power_caps{H:Jet}{hs:Shape}(hn:H≠0)
+  (cap:K1_14_2_2.RowCaps H hs)(k:ℕ):
+  K1_14_2_2.RowCaps (H^k) (timesShape k hs):=by
+  open K1_14_2_2_2_1 in
+  obtain⟨hb,hj,hu⟩:=(rowCaps_iff H hs).mp cap
+  apply(rowCaps_iff ..).mpr
+  have b:jetDegree (H^k)=k*jetDegree H:=P1_7_4_1.factorDegree_pow hn k 0
+  have u:seedDegree (H^k)=k*seedDegree H:=P1_7_4_1.factorDegree_pow hn k 2
+  rw[b,u,natDegree_pow]
+  exact⟨Nat.mul_le_mul_left k hb,Nat.mul_le_mul_left k hj,Nat.mul_le_mul_left k hu⟩
+theorem prepare{ι:Type*} [Fintype ι](P:ι→Jet)(s:ι→Shape)(ks:ι→ℕ)
+  (V:Submodule FX Jet)(hs:Shape)
+  (proper:∀i,P i≠0)(caps:∀i,K1_14_2_2.RowCaps (P i) (s i))
+  (nonzero:∃H∈V,H≠0)(vcaps:∀H∈V,K1_14_2_2.RowCaps H hs)
+  (unique:∀G H,Common V G→ Common V H→IsRelPrime G H→False):
+  Nonempty (Prepared P s ks V hs):=by
+ classical
+ let:UniqueFactorizationMonoid Seeds:=MvPolynomial.uniqueFactorizationMonoid (Fin 2)
+ let:UniqueFactorizationMonoid Equation:=Polynomial.uniqueFactorizationMonoid (D:=Seeds)
+ let:UniqueFactorizationMonoid Jet:=Polynomial.uniqueFactorizationMonoid (D:=Equation)
+ have select (G:Jet) (kind:G=1∨Common V G) (F:ι→Jet)
+   (fac:∀i,∃n:ℕ,P i=G^n*F i)(none:∀i Q,Common V Q→ ¬ Q∣F i):
+   Nonempty (Prepared P s ks V hs):=by
+  have nf (i):F i≠0:=by
+   obtain⟨n,e⟩:=fac i
+   exact right_ne_zero_of_mul (e ▸ proper i)
+  obtain⟨H,mem,nh,avoid⟩:=one_helper F ks V nonzero nf (by
+   intro i Q irr div pos useed
+   by_contra! all
+   exact none i Q ⟨irr,pos,useed,all⟩ div)
+  refine⟨⟨G,kind,F,H,mem,nh,nf,fac,?_,fun i=>power_caps nh (vcaps H mem) _,avoid,?_⟩⟩
+  · intro i
+    obtain⟨n,e⟩:=fac i
+    exact divisor_caps (proper i) (caps i) (dvd_trans (dvd_mul_left (F i) (G^n)) (dvd_of_eq e.symm))
+  · intro i J prime regular r a fit hp hc
+    obtain⟨n,e⟩:=fac i
+    rw[e] at hp
+    have unit:toJet (G^n)∉J:=by
+     rw[map_pow]
+     exact fun bad=>regular (prime.mem_of_pow_mem _ bad)
+    exact⟨native_strip prime r unit hp,native_power (hc H mem) fit⟩
+ by_cases ex:∃G,Common V G
+ · obtain⟨G,g⟩:=ex
+   choose F eq avoid using fun i=>(FiniteMultiplicity.of_prime_left g.1.prime (proper i)).exists_eq_pow_mul_and_not_dvd
+   apply select G (Or.inr g) F (fun i=>⟨_,eq i⟩)
+   intro i Q q div
+   by_cases same:G∣Q
+   · exact avoid i (same.trans div)
+   · exact unique G Q g q (g.1.isRelPrime_iff_not_dvd.mpr same)
+ · apply select 1 (Or.inl rfl) P (fun i=>⟨0,by simp⟩)
+   exact fun _ Q q _=>ex ⟨Q,q⟩
+end Lower6960.PrefixRows
+end
+end Merged_R6960PrefixRows
+end Merged_R6960PrefixReceipt
+end
+section
+section Merged_R6960MainPrefixSource
+noncomputable section
+namespace Lower6960.MainPrefixSource
+open Polynomial
+open K1_14 (Jet L liftPoly)
+open K1_14_1 (PoleData CRTLift evaluated evaluated_shape MarkResidues nodeL)
+open K1_14_2 (jetMarkHom toJet)
+open HelperSource (helperBank)
+open DifferentialContact (Native)
+open PrefixRows (Prepared)
+open K1_14_2_6_2 (seedIndex)
+open K1_14_2_4_2 (factorial_ne_zero)
+open K1_14_2_2_3 (shiftedWord)
+open K1_14_2_6_2 (seed_iter coordDeriv)
+theorem hasse_at_mark{z:K1.K}{S:(Polynomial K1.K)}{P:Jet}{r:ℕ}
+  (contact:Native (RingHom.ker (jetMarkHom z S)) (r+1) P)
+  (j:Fin 2)(a:ℕ)(within:a≤r)(small:a<K1.p):
+  K1_14.jetAt (K1_14.seedHasse j a P) z S=0:=by
+ have rep (n:ℕ):toJet (shiftedWord P (List.replicate n j)) =
+   (coordDeriv (seedIndex j))^[n] (toJet P):=by
+  induction n with
+  | zero=>rfl
+  | succ n ih=>
+   rw[List.replicate_succ,shiftedWord,Function.iterate_succ_apply',←ih]
+   simpa using (seed_iter j 1 (shiftedWord P (List.replicate n j))).symm
+ have van:=RingHom.mem_ker.mp (contact (List.replicate a j) (by simpa using Nat.lt_succ_of_le within))
+ rw[rep,seed_iter,map_nsmul,nsmul_eq_mul,K1_14_2.eval_toJet] at van
+ exact(mul_eq_zero.mp van).resolve_left (factorial_ne_zero small)
+end Lower6960.MainPrefixSource
+end
+end Merged_R6960MainPrefixSource
+section Merged_R6960PrefixStage
+noncomputable section
+namespace Lower6960.PrefixStage
+open Polynomial
+open K1_14 (Jet Shape jetAt)
+open K1_14_2 (Ambient toJet jetMarkHom OnJet)
+open K1_14_2_2 (RowCaps Active dual orderOn)
+open K1_14_2_2R (chainCompatible)
+open DifferentialContact (Native)
+open K1_14_2_2_3 (shiftedWord)
+private theorem shifted_caps{P:Jet}{s:Shape}(hp:RowCaps P s)(w:List (Fin 2)):
+  RowCaps (shiftedWord P w) s:=by
+ induction w with
+ | nil=>exact hp
+ | cons j w ih=>exact P1_7_4_1_2.proof _ _ ih j 1
+theorem failed_contact{J:Ideal Ambient}{P:Jet}{s:Shape}{r:ℕ}
+  (cap:RowCaps P s)(fails:¬Native J (r+1) P):
+  ∃C:Jet,RowCaps C s∧toJet C∉J ∧
+   ∀z S,Native (RingHom.ker (jetMarkHom z S)) (r+1) P→jetAt C z S=0:=by
+ classical
+ unfold Native at fails
+ push Not at fails
+ obtain⟨w,hw,fail⟩:=fails
+ refine⟨shiftedWord P w,shifted_caps cap w,fail,?_⟩
+ intro z S marked
+ exact K1_14_2.eval_toJet _ _ _ ▸ RingHom.mem_ker.mp (marked w hw)
+theorem order_or_cut{J:Ideal Ambient}(active:Active J)(dualJ:dual J)
+  {r:ℕ}(small:r<K1.p){P Q:Jet}{s t:Shape}
+  (cp:RowCaps P s)(cq:RowCaps Q t)(nq:Q≠0)(slope:0<t.J):
+  (orderOn J P (r+1)∧orderOn J Q (r+1)∧chainCompatible P Q J) ∨
+   ∃C:Jet,(RowCaps C s∨RowCaps C t)∧toJet C∉J ∧
+    ∀z S,OnJet J z S →
+     Native (RingHom.ker (jetMarkHom z S)) (r+1) P →
+     Native (RingHom.ker (jetMarkHom z S)) (r+1) Q→jetAt C z S=0:=by
+ classical
+ by_cases p:Native J (r+1) P
+ · by_cases q:Native J (r+1) Q
+   · by_cases compat:chainCompatible P Q J
+     · exact Or.inl ⟨HelperPrefix.dual_order_of_tests active dualJ P r small
+        (fun w hw=>p w (Nat.lt_succ_of_le hw)),
+        HelperPrefix.dual_order_of_tests active dualJ Q r small
+        (fun w hw=>q w (Nat.lt_succ_of_le hw)),compat⟩
+     · unfold chainCompatible at compat
+       push Not at compat
+       obtain⟨f,_,_,_,div,mem,g,a,clear,proper⟩:=compat
+       refine Or.inr ⟨K1_14_3R.chainCutter g,Or.inr
+        (K1_14_3R.chainCutter_caps_of_dvd nq cq slope div clear),proper,?_⟩
+       intro z S on _ _
+       apply K1_14_3R.chainCutter_zero clear
+       have hz:=RingHom.mem_ker.mp (on mem)
+       simpa only[K1_14_2.eval_toJet,jetAt,eval₂_C,coe_eval₂RingHom,K1_14.atMark] using hz
+   · obtain⟨C,cap,out,zero⟩:=failed_contact cq q
+     exact Or.inr ⟨C,Or.inr cap,out,fun z S _ _ hq=>zero z S hq⟩
+ · obtain⟨C,cap,out,zero⟩:=failed_contact cp p
+   exact Or.inr ⟨C,Or.inl cap,out,fun z S _ hp _=>zero z S hp⟩
+open HelperSource (helperBank)
+open K1_14 (L liftPoly)
+open K1_14_1 (PoleData CRTLift evaluated nodeL MarkResidues)
+open PrefixRows (Prepared)
+end Lower6960.PrefixStage
+end
+end Merged_R6960PrefixStage
+section Merged_R6960ExceptionalStage
+noncomputable section
+namespace Lower6960.ExceptionalStage
+open Polynomial Finset
+open K1_14 (Jet Shape jetAt)
+open K1_14_2 (Ambient toJet jetMarkHom)
+open K1_14_2_2 (RowCaps Active dual orderOn mass)
+open K1_14_2_2_4 (pairCap)
+open DifferentialContact (Native)
+open K1_14_2_2_2_3 (jetEquiv jetEquiv_apply)
+open Lower6960.PrefixRows (power_caps)
+open Lower6960.PrefixStage (failed_contact)
+theorem filter{G Q:Jet}(irr:Irreducible G)(avoid:¬G∣Q){s t:Shape}
+  (gs:RowCaps G s)(qt:RowCaps Q t)(js:s.J≤s.B)(jt:t.J≤t.B)
+  (parents:Finset (Ideal Ambient))
+  (on:∀I∈parents,Active I∧dual I∧toJet G∈I)(r:ℕ)(small:r<K1.p):
+  ∃survivors⊆parents,
+   (∀I∈survivors,Native I (r+1) Q) ∧
+   (∀c:Fin 4,(r+1)*mass survivors c≤pairCap s t c) ∧
+   ∀I∈parents,I∉survivors →
+    ∃C:Jet,RowCaps C t∧toJet C∉I ∧
+     ∀z S,Native (RingHom.ker (jetMarkHom z S)) (r+1) Q→jetAt C z S=0:=by
+ classical
+ let kept:=parents.filter (fun I=>Native I (r+1) Q)
+ have spec {I}:I∈kept↔I∈parents∧Native I (r+1) Q:=mem_filter
+ have ambientPrime:Irreducible (toJet G):=by
+  rw[←jetEquiv_apply]
+  exact(MulEquiv.irreducible_iff K1_14_2_2_2_3.jetEquiv).mpr irr
+ have proper:IsRelPrime (toJet G) (toJet Q):=by
+  apply ambientPrime.isRelPrime_iff_not_dvd.mpr
+  rwa[←jetEquiv_apply,←jetEquiv_apply,map_dvd_iff]
+ refine⟨kept,fun _ hin=>(spec.mp hin).1,fun _ hin=>(spec.mp hin).2,?_,?_⟩
+ · intro c
+   apply HelperPrefix.exceptional_history G Q s t kept (r+1) (Nat.succ_pos _) c irr.ne_zero
+    (fun hz=>avoid (hz ▸ dvd_zero G)) proper js jt (power_caps irr.ne_zero gs _) qt
+   intro I hi
+   obtain⟨p,d,g⟩:=on I (spec.mp hi).1
+   exact⟨p,d,g,HelperPrefix.dual_order_of_tests p d Q r small
+    (fun w hw=>(spec.mp hi).2 w (Nat.lt_succ_of_le hw))⟩
+ · intro I inside fails
+   exact failed_contact qt (fun pass=>fails (spec.mpr ⟨inside,pass⟩))
+end Lower6960.ExceptionalStage
+end
+end Merged_R6960ExceptionalStage
+end
+section
+section Merged_R6966ProofFarSourceData
+namespace Research6966.FarSourceData
+open FarSourceArithmetic (Request)
+open Lower6960
+def helper(test:HelperSource.HelperTest):Request:=
+ ⟨HelperSource.helperBank,10,test.slope,test.excess,test.seed⟩
+end Research6966.FarSourceData
+end Merged_R6966ProofFarSourceData
+end
+end
+end
+section
+noncomputable section
+set_option Elab.async false
+set_option linter.all false
+/- Adapted from eylonyogev’s 71.00 proof for the 178286 agreement threshold. -/
 set_option linter.unusedSectionVars false
 /- RangeBanks71 -/
 section
@@ -343,9 +792,9 @@ set_option autoImplicit true
 namespace Research6969.FarSummitProfileArithmetic
 open Research6966.FarSourceArithmetic (Request fastPhase fastPhase_eq)
 open Lower6960.HelperSource (WidthGuard gain surplus gain_eq_compressed)
-abbrev agreement:ℕ:=178295
-abbrev firstHeight:ℕ:=5548
-abbrev heightCap:ℕ:=11345
+abbrev agreement:ℕ:=178286
+abbrev firstHeight:ℕ:=5567
+abbrev heightCap:ℕ:=11357
 def value(q:Request)(h:ℕ):ℤ:=
  (fastPhase q.bank.shape agreement h q.reserve q.slope q.excess q.seed 0-
   fastPhase q.bank.shape agreement h q.reserve q.slope q.excess q.seed 1:ℕ) -
@@ -494,342 +943,342 @@ theorem helper_jetBoundary:Checked (helper .jetBoundary):=by
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxb8:Checked (rescue 0 0):=by
+theorem nw6s:Checked (rescue 0 0):=by
  refine⟨KSummit.rank 0 0,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxb9:Checked (rescue 0 1):=by
+theorem nw6t:Checked (rescue 0 1):=by
  refine⟨KSummit.rank 0 1,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxc7:Checked (rescue 0 2):=by
+theorem nw6B:Checked (rescue 0 2):=by
  refine⟨KSummit.rank 0 2,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxc8:Checked (rescue 0 3):=by
+theorem nw6C:Checked (rescue 0 3):=by
  refine⟨KSummit.rank 0 3,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxc9:Checked (rescue 0 4):=by
+theorem nw6D:Checked (rescue 0 4):=by
  refine⟨KSummit.rank 0 4,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxd0:Checked (rescue 0 5):=by
+theorem nw6E:Checked (rescue 0 5):=by
  refine⟨KSummit.rank 0 5,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxd1:Checked (rescue 0 6):=by
+theorem nw6F:Checked (rescue 0 6):=by
  refine⟨KSummit.rank 0 6,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxd2:Checked (rescue 0 7):=by
+theorem nw6G:Checked (rescue 0 7):=by
  refine⟨KSummit.rank 0 7,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxd3:Checked (rescue 0 8):=by
+theorem nw6H:Checked (rescue 0 8):=by
  refine⟨KSummit.rank 0 8,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxd4:Checked (rescue 0 9):=by
+theorem nw6I:Checked (rescue 0 9):=by
  refine⟨KSummit.rank 0 9,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxc0:Checked (rescue 0 10):=by
+theorem nw6u:Checked (rescue 0 10):=by
  refine⟨KSummit.rank 0 10,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxc1:Checked (rescue 0 11):=by
+theorem nw6v:Checked (rescue 0 11):=by
  refine⟨KSummit.rank 0 11,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxc2:Checked (rescue 0 12):=by
+theorem nw6w:Checked (rescue 0 12):=by
  refine⟨KSummit.rank 0 12,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxc3:Checked (rescue 0 13):=by
+theorem nw6x:Checked (rescue 0 13):=by
  refine⟨KSummit.rank 0 13,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxc4:Checked (rescue 0 14):=by
+theorem nw6y:Checked (rescue 0 14):=by
  refine⟨KSummit.rank 0 14,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxc5:Checked (rescue 0 15):=by
+theorem nw6z:Checked (rescue 0 15):=by
  refine⟨KSummit.rank 0 15,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxc6:Checked (rescue 0 16):=by
+theorem nw6A:Checked (rescue 0 16):=by
  refine⟨KSummit.rank 0 16,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxd5:Checked (rescue 1 0):=by
+theorem nw6J:Checked (rescue 1 0):=by
  refine⟨KSummit.rank 1 0,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxd6:Checked (rescue 1 1):=by
+theorem nw6K:Checked (rescue 1 1):=by
  refine⟨KSummit.rank 1 1,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxe4:Checked (rescue 1 2):=by
+theorem nw6S:Checked (rescue 1 2):=by
  refine⟨KSummit.rank 1 2,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxe5:Checked (rescue 1 3):=by
+theorem nw6T:Checked (rescue 1 3):=by
  refine⟨KSummit.rank 1 3,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxe6:Checked (rescue 1 4):=by
+theorem nw6U:Checked (rescue 1 4):=by
  refine⟨KSummit.rank 1 4,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxe7:Checked (rescue 1 5):=by
+theorem nw6V:Checked (rescue 1 5):=by
  refine⟨KSummit.rank 1 5,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxe8:Checked (rescue 1 6):=by
+theorem nw6W:Checked (rescue 1 6):=by
  refine⟨KSummit.rank 1 6,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxe9:Checked (rescue 1 7):=by
+theorem nw6X:Checked (rescue 1 7):=by
  refine⟨KSummit.rank 1 7,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxf0:Checked (rescue 1 8):=by
+theorem nw6Y:Checked (rescue 1 8):=by
  refine⟨KSummit.rank 1 8,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxf1:Checked (rescue 1 9):=by
+theorem nw6Z:Checked (rescue 1 9):=by
  refine⟨KSummit.rank 1 9,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxd7:Checked (rescue 1 10):=by
+theorem nw6L:Checked (rescue 1 10):=by
  refine⟨KSummit.rank 1 10,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxd8:Checked (rescue 1 11):=by
+theorem nw6M:Checked (rescue 1 11):=by
  refine⟨KSummit.rank 1 11,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxd9:Checked (rescue 1 12):=by
+theorem nw6N:Checked (rescue 1 12):=by
  refine⟨KSummit.rank 1 12,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxe0:Checked (rescue 1 13):=by
+theorem nw6O:Checked (rescue 1 13):=by
  refine⟨KSummit.rank 1 13,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxe1:Checked (rescue 1 14):=by
+theorem nw6P:Checked (rescue 1 14):=by
  refine⟨KSummit.rank 1 14,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxe2:Checked (rescue 1 15):=by
+theorem nw6Q:Checked (rescue 1 15):=by
  refine⟨KSummit.rank 1 15,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxe3:Checked (rescue 1 16):=by
+theorem nw6R:Checked (rescue 1 16):=by
  refine⟨KSummit.rank 1 16,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxf2:Checked (rescue 2 0):=by
+theorem nw60:Checked (rescue 2 0):=by
  refine⟨KSummit.rank 2 0,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxf3:Checked (rescue 2 1):=by
+theorem nw61:Checked (rescue 2 1):=by
  refine⟨KSummit.rank 2 1,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxg1:Checked (rescue 2 2):=by
+theorem nw69:Checked (rescue 2 2):=by
  refine⟨KSummit.rank 2 2,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxg2:Checked (rescue 2 3):=by
+theorem nw7a:Checked (rescue 2 3):=by
  refine⟨KSummit.rank 2 3,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxg3:Checked (rescue 2 4):=by
+theorem nw7b:Checked (rescue 2 4):=by
  refine⟨KSummit.rank 2 4,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxg4:Checked (rescue 2 5):=by
+theorem nw7c:Checked (rescue 2 5):=by
  refine⟨KSummit.rank 2 5,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxg5:Checked (rescue 2 6):=by
+theorem nw7d:Checked (rescue 2 6):=by
  refine⟨KSummit.rank 2 6,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxg6:Checked (rescue 2 7):=by
+theorem nw7e:Checked (rescue 2 7):=by
  refine⟨KSummit.rank 2 7,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxg7:Checked (rescue 2 8):=by
+theorem nw7f:Checked (rescue 2 8):=by
  refine⟨KSummit.rank 2 8,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxg8:Checked (rescue 2 9):=by
+theorem nw7g:Checked (rescue 2 9):=by
  refine⟨KSummit.rank 2 9,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxf4:Checked (rescue 2 10):=by
+theorem nw62:Checked (rescue 2 10):=by
  refine⟨KSummit.rank 2 10,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxf5:Checked (rescue 2 11):=by
+theorem nw63:Checked (rescue 2 11):=by
  refine⟨KSummit.rank 2 11,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxf6:Checked (rescue 2 12):=by
+theorem nw64:Checked (rescue 2 12):=by
  refine⟨KSummit.rank 2 12,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxf7:Checked (rescue 2 13):=by
+theorem nw65:Checked (rescue 2 13):=by
  refine⟨KSummit.rank 2 13,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxf8:Checked (rescue 2 14):=by
+theorem nw66:Checked (rescue 2 14):=by
  refine⟨KSummit.rank 2 14,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxf9:Checked (rescue 2 15):=by
+theorem nw67:Checked (rescue 2 15):=by
  refine⟨KSummit.rank 2 15,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxg0:Checked (rescue 2 16):=by
+theorem nw68:Checked (rescue 2 16):=by
  refine⟨KSummit.rank 2 16,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxg9:Checked (rescue 3 0):=by
+theorem nw7h:Checked (rescue 3 0):=by
  refine⟨KSummit.rank 3 0,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxh0:Checked (rescue 3 1):=by
+theorem nw7i:Checked (rescue 3 1):=by
  refine⟨KSummit.rank 3 1,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxh8:Checked (rescue 3 2):=by
+theorem nw7q:Checked (rescue 3 2):=by
  refine⟨KSummit.rank 3 2,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxh9:Checked (rescue 3 3):=by
+theorem nw7r:Checked (rescue 3 3):=by
  refine⟨KSummit.rank 3 3,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxi0:Checked (rescue 3 4):=by
+theorem nw7s:Checked (rescue 3 4):=by
  refine⟨KSummit.rank 3 4,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxi1:Checked (rescue 3 5):=by
+theorem nw7t:Checked (rescue 3 5):=by
  refine⟨KSummit.rank 3 5,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxi2:Checked (rescue 3 6):=by
+theorem nw7u:Checked (rescue 3 6):=by
  refine⟨KSummit.rank 3 6,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxi3:Checked (rescue 3 7):=by
+theorem nw7v:Checked (rescue 3 7):=by
  refine⟨KSummit.rank 3 7,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxi4:Checked (rescue 3 8):=by
+theorem nw7w:Checked (rescue 3 8):=by
  refine⟨KSummit.rank 3 8,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxi5:Checked (rescue 3 9):=by
+theorem nw7x:Checked (rescue 3 9):=by
  refine⟨KSummit.rank 3 9,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxh1:Checked (rescue 3 10):=by
+theorem nw7j:Checked (rescue 3 10):=by
  refine⟨KSummit.rank 3 10,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxh2:Checked (rescue 3 11):=by
+theorem nw7k:Checked (rescue 3 11):=by
  refine⟨KSummit.rank 3 11,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxh3:Checked (rescue 3 12):=by
+theorem nw7l:Checked (rescue 3 12):=by
  refine⟨KSummit.rank 3 12,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxh4:Checked (rescue 3 13):=by
+theorem nw7m:Checked (rescue 3 13):=by
  refine⟨KSummit.rank 3 13,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxh5:Checked (rescue 3 14):=by
+theorem nw7n:Checked (rescue 3 14):=by
  refine⟨KSummit.rank 3 14,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxh6:Checked (rescue 3 15):=by
+theorem nw7o:Checked (rescue 3 15):=by
  refine⟨KSummit.rank 3 15,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
  · decide+kernel
-theorem nxh7:Checked (rescue 3 16):=by
+theorem nw7p:Checked (rescue 3 16):=by
  refine⟨KSummit.rank 3 16,(by unfold Lower6960.HelperSource.WidthGuard;decide),
   Dp,Dp,Dp, ?_, ?_⟩
  · decide+kernel
@@ -861,74 +1310,74 @@ theorem helper_checked(test:HelperSource.HelperTest):Checked (helper test):=by
  · exact helper_jetBoundary
 theorem rescue_checked(rect:Fin 4)(i:Fin 17):Checked (rescue rect i):=by
  fin_cases rect<;>fin_cases i
- · exact nxb8
- · exact nxb9
- · exact nxc7
- · exact nxc8
- · exact nxc9
- · exact nxd0
- · exact nxd1
- · exact nxd2
- · exact nxd3
- · exact nxd4
- · exact nxc0
- · exact nxc1
- · exact nxc2
- · exact nxc3
- · exact nxc4
- · exact nxc5
- · exact nxc6
- · exact nxd5
- · exact nxd6
- · exact nxe4
- · exact nxe5
- · exact nxe6
- · exact nxe7
- · exact nxe8
- · exact nxe9
- · exact nxf0
- · exact nxf1
- · exact nxd7
- · exact nxd8
- · exact nxd9
- · exact nxe0
- · exact nxe1
- · exact nxe2
- · exact nxe3
- · exact nxf2
- · exact nxf3
- · exact nxg1
- · exact nxg2
- · exact nxg3
- · exact nxg4
- · exact nxg5
- · exact nxg6
- · exact nxg7
- · exact nxg8
- · exact nxf4
- · exact nxf5
- · exact nxf6
- · exact nxf7
- · exact nxf8
- · exact nxf9
- · exact nxg0
- · exact nxg9
- · exact nxh0
- · exact nxh8
- · exact nxh9
- · exact nxi0
- · exact nxi1
- · exact nxi2
- · exact nxi3
- · exact nxi4
- · exact nxi5
- · exact nxh1
- · exact nxh2
- · exact nxh3
- · exact nxh4
- · exact nxh5
- · exact nxh6
- · exact nxh7
+ · exact nw6s
+ · exact nw6t
+ · exact nw6B
+ · exact nw6C
+ · exact nw6D
+ · exact nw6E
+ · exact nw6F
+ · exact nw6G
+ · exact nw6H
+ · exact nw6I
+ · exact nw6u
+ · exact nw6v
+ · exact nw6w
+ · exact nw6x
+ · exact nw6y
+ · exact nw6z
+ · exact nw6A
+ · exact nw6J
+ · exact nw6K
+ · exact nw6S
+ · exact nw6T
+ · exact nw6U
+ · exact nw6V
+ · exact nw6W
+ · exact nw6X
+ · exact nw6Y
+ · exact nw6Z
+ · exact nw6L
+ · exact nw6M
+ · exact nw6N
+ · exact nw6O
+ · exact nw6P
+ · exact nw6Q
+ · exact nw6R
+ · exact nw60
+ · exact nw61
+ · exact nw69
+ · exact nw7a
+ · exact nw7b
+ · exact nw7c
+ · exact nw7d
+ · exact nw7e
+ · exact nw7f
+ · exact nw7g
+ · exact nw62
+ · exact nw63
+ · exact nw64
+ · exact nw65
+ · exact nw66
+ · exact nw67
+ · exact nw68
+ · exact nw7h
+ · exact nw7i
+ · exact nw7q
+ · exact nw7r
+ · exact nw7s
+ · exact nw7t
+ · exact nw7u
+ · exact nw7v
+ · exact nw7w
+ · exact nw7x
+ · exact nw7j
+ · exact nw7k
+ · exact nw7l
+ · exact nw7m
+ · exact nw7n
+ · exact nw7o
+ · exact nw7p
 end Research6969.FarSummitSources
 end Z7000FarBanks1
 section Z6969Source0577
@@ -948,11 +1397,11 @@ theorem shape_guards(i:Fin 17):
   0<(bank i).shape.J∧(bank i).shape.J≤(bank i).shape.B ∧
    (bank i).shape.B<K1.p∧(bank i).shape.U<K1.p∧(bank i).shape.m*agreement<K1.p:=by
  fin_cases i<;>decide+kernel
-theorem cutoff_fit{h:ℕ}(lo:5548≤h)(hi:h≤11345)(i:Fin 17):
+theorem cutoff_fit{h:ℕ}(lo:5567≤h)(hi:h≤11357)(i:Fin 17):
   cutoff h i+2*h*(reserve i)<(bank i).shape.m*agreement:=
  FreeSource.buffered_fit _ _ _ _ ((free_checked i).window lo hi)
 theorem free_rows{h:ℕ}{D:PoleData h}(Crt:CRTLift D)(word:K1.I→ L)
-  (lo:5548≤h)(hi:h≤11345)(i:Fin 17):
+  (lo:5567≤h)(hi:h≤11357)(i:Fin 17):
   ∃P∈evaluated Crt word (bank i).shape (cutoff h i),P≠0:=by
  have cert:=free_checked i
  have positive:=cert.gain lo hi
@@ -975,10 +1424,10 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 abbrev helperBank:=HelperSource.helperBank
 def helperCutoff(h:ℕ):ℕ:=cutoffCount helperBank.shape agreement h 10-1
-theorem helper_width{h:ℕ}(lo:5548≤h)(hi:h≤11345):WidthGuard helperBank agreement h 10:=
+theorem helper_width{h:ℕ}(lo:5567≤h)(hi:h≤11357):WidthGuard helperBank agreement h 10:=
  (helper_checked .twoSlopes).window lo hi
 theorem helper_avoids{h:ℕ}{D:PoleData h}(Crt:CRTLift D)(word:K1.I→ L)
-  (lo:5548≤h)(hi:h≤11345)(test:HelperTest){G:Jet}(irr:Irreducible G)
+  (lo:5567≤h)(hi:h≤11357)(test:HelperTest){G:Jet}(irr:Irreducible G)
   (seeded:UsesSeed G)(slope:test.slope≤G.natDegree)(seed:test.seed≤seedDegree G)
   (excess:G.natDegree+test.excess≤jetDegree G):
   ∃Q∈evaluated Crt word helperBank.shape (helperCutoff h), ¬G∣Q:=by
@@ -987,7 +1436,7 @@ theorem helper_avoids{h:ℕ}{D:PoleData h}(Crt:CRTLift D)(word:K1.I→ L)
   (by omega) (by omega) cert.positive_slope cert.rank.nodes cert.rank.moment.1 cert.rank.moment.2
   Dp (cert.window lo hi) (cert.gain lo hi) irr seeded slope seed excess
 theorem helper_nonzero{h:ℕ}{D:PoleData h}(Crt:CRTLift D)(word:K1.I→ L)
-  (lo:5548≤h)(hi:h≤11345):
+  (lo:5567≤h)(hi:h≤11357):
   ∃P∈evaluated Crt word helperBank.shape (helperCutoff h),P≠0:=by
  have cert:=helper_checked .twoSlopes
  have sup:=HelperSource.crt_supply Crt word helperBank agreement 10 2 0 1 (by omega) (by omega)
@@ -1000,7 +1449,7 @@ private theorem shape_lower_bound{G:Jet}(nz:G≠0):G.natDegree≤jetDegree G:=by
  have cap:=(jetDegree_le G _).1 le_rfl _ _ coeff
  omega
 theorem helper_common_caps{h:ℕ}{D:PoleData h}(Crt:CRTLift D)(word:K1.I→ L)
-  (lo:5548≤h)(hi:h≤11345){G:Jet}(irr:Irreducible G)
+  (lo:5567≤h)(hi:h≤11357){G:Jet}(irr:Irreducible G)
   (seeded:UsesSeed G)(slope:0<G.natDegree)
   (common:∀Q∈evaluated Crt word helperBank.shape (helperCutoff h),G∣Q):
   G.natDegree=1∧1≤jetDegree G∧jetDegree G≤7 ∧
@@ -1029,7 +1478,7 @@ theorem helper_common_caps{h:ℕ}{D:PoleData h}(Crt:CRTLift D)(word:K1.I→ L)
    exact not_test .mixedBoundary (by change 1≤G.natDegree;omega) (by change 79≤seedDegree G;omega)
     (by change G.natDegree+1≤jetDegree G;omega)
 theorem helper_not_two{h:ℕ}{D:PoleData h}(Crt:CRTLift D)(word:K1.I→ L)
-  (lo:5548≤h)(hi:h≤11345){G H:Jet}(g:Irreducible G)(i:Irreducible H)
+  (lo:5567≤h)(hi:h≤11357){G H:Jet}(g:Irreducible G)(i:Irreducible H)
   (cop:IsRelPrime G H)(gs:0<G.natDegree)(hs:0<H.natDegree)
   (gu:UsesSeed G)(hu:UsesSeed H)
   (allG:∀Q∈evaluated Crt word helperBank.shape (helperCutoff h),G∣Q)
@@ -1069,11 +1518,11 @@ theorem shape_guards(rect:Fin 4)(i:Fin 17):
   0<(bank rect i).shape.J∧(bank rect i).shape.J≤(bank rect i).shape.B ∧
    (bank rect i).shape.B<K1.p∧(bank rect i).shape.U<K1.p∧(bank rect i).shape.m*agreement<K1.p:=by
  fin_cases rect<;>fin_cases i<;>decide+kernel
-theorem cutoff_fit{h:ℕ}(lo:5548≤h)(hi:h≤11345)(rect:Fin 4)(i:Fin 17):
+theorem cutoff_fit{h:ℕ}(lo:5567≤h)(hi:h≤11357)(rect:Fin 4)(i:Fin 17):
   cutoff h rect i+2*h*(reserve i)<(bank rect i).shape.m*agreement:=
  FreeSource.buffered_fit _ _ _ _ ((rescue_checked rect i).window lo hi)
 theorem rescue_row{h:ℕ}{D:PoleData h}(Crt:CRTLift D)(word:K1.I→ L)
-  (lo:5548≤h)(hi:h≤11345)(rect:Fin 4)(i:Fin 17){G:Jet}
+  (lo:5567≤h)(hi:h≤11357)(rect:Fin 4)(i:Fin 17){G:Jet}
   (irr:Irreducible G)(seeded:UsesSeed G)(slope:1≤G.natDegree)
   (hs:seed rect≤seedDegree G)(hj:G.natDegree+excess rect≤jetDegree G):
   ∃Q∈evaluated Crt word (bank rect i).shape (cutoff h rect i), ¬G∣Q:=by
@@ -1101,7 +1550,7 @@ private theorem fits_rectangle{j u:ℕ}(loJ:1≤j)(hiJ:j≤7)
    change 1≤j∧j≤1∧20≤u∧u≤85
    omega
 theorem exceptional_rows{h:ℕ}{D:PoleData h}(Crt:CRTLift D)(word:K1.I→ L)
-  (lo:5548≤h)(hi:h≤11345){G:Jet}(irr:Irreducible G)(seeded:UsesSeed G)
+  (lo:5567≤h)(hi:h≤11357){G:Jet}(irr:Irreducible G)(seeded:UsesSeed G)
   (slope:0<G.natDegree)
   (common:∀P∈evaluated Crt word FarSummitHelperSource.helperBank.shape (FarSummitHelperSource.helperCutoff h),G∣P)
   (notSmall:¬ (K1_14_2_2_2_1.jetDegree G≤1∧K1_14_2_2_2_1.seedDegree G≤19)):
@@ -1136,8 +1585,8 @@ open scoped Classical
 open K1_14_2_2_3 (shiftedWord)
 open P0_10R_1 (seed_projection section_bound component_height)
 open P1_7_4_1 (irreducible_cut)
-abbrev Model(u:P1.Words) (deleted:Finset I):=P1.ModelAt 11345 u deleted
-abbrev Family{u deleted} (M:Model u deleted) (Γ:Finset K):=P1.FamilyAt 178295 M Γ
+abbrev Model(u:P1.Words) (deleted:Finset I):=P1.ModelAt 11357 u deleted
+abbrev Family{u deleted} (M:Model u deleted) (Γ:Finset K):=P1.FamilyAt 178286 M Γ
 def word{u deleted}(M:Model u deleted):I→L:=fun i=>algebraMap K L (M.word i)
 def OnMark{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)
   (A:Ideal Ambient)(γ:K):Prop:=OnJet A (M.label γ) (F.scalar γ)
@@ -1158,7 +1607,7 @@ theorem contact_at_mark{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)
   (noPole:∀j i,(D.block j).eval (nodeL i)≠0)
   (residues:∀γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
   {s:Shape}{W r:ℕ}{P:Jet}(inside:P∈evaluated Crt (word M) s W)
-  (width:W+2*M.E.natDegree*r<s.m*178295)
+  (width:W+2*M.E.natDegree*r<s.m*178286)
   (γ:K)(hγ:γ∈Γ):
   Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (r+1) P:=by
  let B:=F.mark γ hγ
@@ -1409,7 +1858,7 @@ structure Run{u deleted} {M:Model u deleted} {Γ} (F:Family M Γ)
    ∀γ∈Γ,jetAt C (M.label γ) (F.scalar γ)=0
 theorem prepare{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)
   {D:PoleData M.E.natDegree}(Crt:CRTLift D)
-  (lo:5548≤M.E.natDegree)(hi:M.E.natDegree≤11345)
+  (lo:5567≤M.E.natDegree)(hi:M.E.natDegree≤11357)
   (noPole:∀j i,(D.block j).eval (nodeL i)≠0)
   (residues:∀γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
   {G:Jet}(common:PrefixRows.Common
@@ -1460,14 +1909,14 @@ open scoped Classical
 open HighCore82258_3 (envelope_caps)
 open K1_14_2_2_7 (seed_value_eq)
 def terminalShape:Shape:=⟨2407,3400,663,550000⟩
-def terminalCutoff:ℕ:=terminalShape.m*178295-1
+def terminalCutoff:ℕ:=terminalShape.m*178286-1
 def TerminalFits(s:Shape):Prop:=
  0<s.m∧s.B≤terminalShape.B∧s.J≤terminalShape.J∧s.U≤terminalShape.U
 def TerminalPass{h:ℕ}{D:PoleData h}(Crt:CRTLift D)(w:I→L)(J:Ideal Ambient):Prop:=
- ∀s,TerminalFits s→ ∀P∈evaluated Crt w s (s.m*178295-1),toJet P∈J
+ ∀s,TerminalFits s→ ∀P∈evaluated Crt w s (s.m*178286-1),toJet P∈J
 theorem terminal_failure{h:ℕ}{D:PoleData h}(Crt:CRTLift D)(w:I→L)
   {J:Ideal Ambient}(failed:¬ TerminalPass Crt w J):
-  ∃(s:Shape) (P:Jet),0<s.m∧P∈evaluated Crt w s (s.m*178295-1) ∧
+  ∃(s:Shape) (P:Jet),0<s.m∧P∈evaluated Crt w s (s.m*178286-1) ∧
    RowCaps P terminalShape∧toJet P∉J:=by
  classical
  unfold TerminalPass at failed
@@ -1546,7 +1995,7 @@ theorem Run.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family M �
     intro γ hγ
     apply zero_of_contact (r:=0)
     exact contact_at_mark F Crt noPole residues inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178295)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178286)) (by decide : 0<1)) γ hγ
 private theorem mark_on_cut{J:Ideal Ambient}{P:Jet}{z:K}{S:(Polynomial K)}
   (on:OnJet J z S)(zero:jetAt P z S=0):
   ∃Q∈cutComponents J P,OnJet Q z S:=by
@@ -1637,7 +2086,7 @@ def OnSurface{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)
   (q:Surface)(γ:K):Prop:=
  ∀P∈q.asIdeal,jetAt P (M.label γ) (F.scalar γ)=0
 def SurfacePass{h:ℕ}{D:PoleData h}(Crt:CRTLift D)(w:I→L)(q:Surface):Prop:=
- ∀s,TerminalFits s→ ∀P∈evaluated Crt w s (s.m*178295-1),P∈q.asIdeal
+ ∀s,TerminalFits s→ ∀P∈evaluated Crt w s (s.m*178286-1),P∈q.asIdeal
 theorem SurfacePass.original{h:ℕ}{D:PoleData h}{Crt:CRTLift D}{w:I→L}
   {q:Surface}(pass:SurfacePass Crt w q):
   ∀P∈evaluated Crt w terminalShape terminalCutoff,P∈q.asIdeal:=
@@ -1851,7 +2300,7 @@ theorem Run.joint_bill{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
   (R.joint_bill_with_final rank cut)
 theorem inventory{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)
   {D:PoleData M.E.natDegree}(Crt:CRTLift D)
-  (lo:5548≤M.E.natDegree)(hi:M.E.natDegree≤11345)
+  (lo:5567≤M.E.natDegree)(hi:M.E.natDegree≤11357)
   (noPole:∀j i,(D.block j).eval (nodeL i)≠0)
   (residues:∀γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
   {G:Jet}(common:PrefixRows.Common
@@ -1882,4 +2331,6 @@ end
 end Merged_R6960RescueGeometryBills
 end Z6969Source0578
 end Merged_Z7000FarBanksPack
+end
+end
 end

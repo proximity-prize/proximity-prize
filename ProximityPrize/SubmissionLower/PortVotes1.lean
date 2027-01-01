@@ -1,11 +1,12 @@
-import ProximityPrize.SubmissionLower.FarePoint7112
-import ProximityPrize.SubmissionLower.LinesPhysical7112
+import ProximityPrize.SubmissionLower.PeakLedger7114
+import ProximityPrize.SubmissionLower.Sky096
 import ProximityPrize.SubmissionLower.Sky105
 import ProximityPrize.SubmissionLower.AxisBook0
-import ProximityPrize.SubmissionLower.AxisBook1
-import ProximityPrize.SubmissionLower.AxisBook2
-import ProximityPrize.SubmissionLower.AxisBook3
+import ProximityPrize.SubmissionLower.FareBook2
+import ProximityPrize.SubmissionLower.FareBook3
 import ProximityPrize.SubmissionLower.AxisBook4
+set_option Elab.async false
+set_option linter.all false
 private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
 section
 set_option Elab.async false
@@ -320,7 +321,7 @@ structure Marked72(J:Ideal R) (G:Decoders) (w:K) (Γ:Finset K):Prop where
  reverse:Nonconstant J 4
  small:lineN J<p7000
  samples:On G w J Γ
- input:∃t h,nae0 G w t h∧1075≤h∧h≤5547∧Γ⊆t
+ input:∃t h,naf3 G w t h∧1108≤h∧h≤5566∧Γ⊆t
 theorem Marked72.nonnegative(h:Marked72 J G w Γ):
   0≤lineH J∧0≤lineR J:=by
  constructor
@@ -332,7 +333,7 @@ theorem Marked72.scalar_price(h:Marked72 J G w Γ)(hf:Fibre J f)
   (hs:(minpoly (Generic 1) (f (MvPolynomial.X 0))).natDegree≤1159):
   (Γ.card:ℚ)≤(51531/5)*lineH J:=by
  obtain⟨_,_,p,hl,hh,hΓ⟩:=h.input
- exact hf.nA9V h.size.le h.value h.samples p hl hh hΓ h.small hs
+ exact hf.nz8g h.size.le h.value h.samples p hl hh hΓ h.small hs
 variable{F:Type} [Field F][Algebra (Generic 1) F][Module.Finite (Generic 1) F]
 variable{x y:F}{e:F →ₐ[Generic 1] E}
 theorem Marked72.small_price(h:Marked72 J G w Γ)(hf:Fibre J f)
@@ -356,9 +357,9 @@ theorem Marked72.rect_price(h:Marked72 J G w Γ)(hf:Fibre J f)
    have hh:(finrank (Generic 1) F:ℚ)≤1158:=by norm_num at hn;linarith only[hn]
    linarith only[h.small_price hf hy (by exact_mod_cast hh),hb]
  obtain⟨_,_,p,hl,hh,hΓ⟩:=h.input
- have hh':=nw8f e hs
+ have hh':=nw4D e hs
  rw[hx,hy] at hh'
- have hh'':=hf.nw8e h.size.le h.value h.reverse h.samples p hl hh hΓ h.small
+ have hh'':=hf.nw4C h.size.le h.value h.reverse h.samples p hl hh hΓ h.small
   (Nat.pos_of_ne_zero he) hh'
  linarith only[hh'',value_le h.size.le,hb,h₀]
 end
@@ -523,8 +524,8 @@ def charge(J:Ideal R)(τ:ℚ):=tax (τ+gap) (lineN J) (lineR J) (lineH J)
 def adjusted(J:Ideal R)(τ:ℚ)(Γ:Finset K):=
  max 0 (((Γ.card:ℚ)-charge J τ)/scale)
 theorem value_eq:value 170000=gap:=by norm_num[value,rat,gap]
-theorem regular(hr:Ready p.sheet.law E)(hp:nae0 g w t h)
-  (lo:1075≤h)(hi:h≤5547)(hg:Γ⊆t)
+theorem regular(hr:Ready p.sheet.law E)(hp:naf3 g w t h)
+  (lo:1108≤h)(hi:h≤5566)(hg:Γ⊆t)
   (hl:Line J)(hon:On g w J Γ)(ht:value 900000≤τ+value 215000)
   (hf:due firstProjection E τ J≤rat 200 p.sheet.law.hi)
   (hb:due secondProjection E τ J≤rat 200 p.sheet.law.hi)
@@ -562,7 +563,7 @@ def LinePaid(g:Decoders)(w:K)(t:Finset K)(N:Net Ω (Fin 5))(C:ℕ)
   ∀Γ⊆t,On g w J Γ→value 900000≤c.hours J+value 215000 →
   ∀r,0<r→ r≤c.hours J →
   p.sheet.law.limit r*adjusted J (c.hours J) Γ≤due firstProjection E (c.hours J) J
-theorem pricedList{ls:List Bin}(hp:nae0 g w t h)(lo:1075≤h)(hi:h≤5547)
+theorem pricedList{ls:List Bin}(hp:naf3 g w t h)(lo:1108≤h)(hi:h≤5566)
   (s:Selection N G C E L f ls i j)(hh:p.sheet.law.hi=i.hi)(hr:Ready p.sheet.law E):
   LinePaid g w t N C i j E p:=by
  intro c J hj hd Γ hg hon ht r hr₀ hr₁
@@ -582,7 +583,7 @@ theorem pricedList{ls:List Bin}(hp:nae0 g w t h)(lo:1075≤h)(hi:h≤5547)
   exact hy
  obtain⟨hf,hb⟩:=max_lt_iff.mp (c.bothList s)
  exact regular hr hp lo hi hg hl hon ht (bound _ hf) (bound _ hb) hr₀ hr₁
-theorem priced(hp:nae0 g w t h)(lo:1075≤h)(hi:h≤5547)
+theorem priced(hp:naf3 g w t h)(lo:1108≤h)(hi:h≤5566)
   (s:Selection N G C E L f (Settlement.lane laneNo) i j)(fit:Fitted p i base E):
   LinePaid g w t N C i j E p:=by
  obtain⟨hh,_,_,_,_,_,hr,_⟩:=fit
@@ -599,30 +600,31 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
 /-- A uniform jet bound on each of the two finite height bands. -/
-def naq4(h:ℕ):ℕ:=if h≤1256 then 11146 else if h≤1747 then 11641 else 15470
-theorem na55{a b:ℕ}(h:a≤b):naq4 a≤naq4 b:=by
- unfold naq4
+def nav3(h:ℕ):ℕ:=if h≤1293 then 11146 else if h≤1801 then 11641 else 15470
+theorem nbs3{a b:ℕ}(h:a≤b):nav3 a≤nav3 b:=by
+ unfold nav3
  split_ifs<;>omega
-def naV0(h:ℕ):ℕ:=
- if h≤1256 then 30996 else if h≤1747 then 31571 else 35534
-theorem na56{a b:ℕ}(h:a≤b):naV0 a≤naV0 b:=by
- unfold naV0
+def na19(h:ℕ):ℕ:=
+ if h≤1293 then 30996 else if h≤1801 then 31571 else 35534
+theorem nbs5{a b:ℕ}(h:a≤b):na19 a≤na19 b:=by
+ unfold na19
  split_ifs<;>omega
-theorem npg2(h:ℕ):naq4 h≤naV0 h:=by
- unfold naq4 naV0
+theorem nob9(h:ℕ):nav3 h≤na19 h:=by
+ unfold nav3 na19
  split_ifs<;>omega
-theorem npg1{h d w:ℕ}(hh:h≤5547)
-  (he:18720360<(9806+h)*d+121265*w+140879):
-  (9806+h)*d+121265*w+140879≤naq4 h*d+122185*w:=by
- unfold naq4
- split
- · have hu:=Nat.mul_le_mul_right d (show 9806+h≤11062 by omega)
-   omega
- split
- · have hu:=Nat.mul_le_mul_right d (show 9806+h≤11553 by omega)
-   omega
- have hu:=Nat.mul_le_mul_right d (show 9806+h≤15353 by omega)
- omega
+theorem nob8{h d w v:ℕ}(hh:h≤5566)
+  (hv:647*v≤645*((9818+h)*d+121253*w+Koala7014.RevisedJet22J.nao2 (d-w))+646)
+  (he:18720360<v)(hx:nav3 h*d+122185*w<v):
+  v≤26000000∧v≤nav3 h*d+122185*w+38000:=by
+ unfold nav3 at hx ⊢
+ unfold Koala7014.RevisedJet22J.nao2 at hv
+ split_ifs at hx ⊢
+ · have hu:=Nat.mul_le_mul_right d (show 9818+h≤11111 by omega)
+   split at hv<;>omega
+ · have hu:=Nat.mul_le_mul_right d (show 9818+h≤11619 by omega)
+   split at hv<;>omega
+ have hu:=Nat.mul_le_mul_right d (show 9818+h≤15384 by omega)
+ split at hv<;>omega
 noncomputable section
 namespace Iris71.Certificate.Corridor.Auction.Sheets
 open Iris71.Dual
@@ -666,6 +668,11 @@ theorem charge(h:C.Span P d)(hd:0<d):Card.PlaneCharge C P d cap:=by
  apply le_of_mul_le_mul_right _ hd
  linarith only[h,mul_le_mul_of_nonneg_right hx (mul_nonneg C.samples scale_pos.le),
   mul_le_mul_of_nonneg_left (height_mass C) (mul_nonneg hd.le p_pos.le)]
+theorem Card.cut_charge(h:C.N*scale≤8*cap*p*(Card.mass C)):
+  Card.PlaneCharge C P d cap:=by
+ intro x hx _ hk
+ linarith only[mul_le_mul_of_nonneg_left h hx,
+  mul_le_mul_of_nonneg_right hk (mul_nonneg p_pos.le (mass_nn C))]
 theorem rate{y:ℚ}(hf:Frame P E)(ha:OpenAt z r)
   (hy:y*C.N*scale≤P.base*r*p*(Card.mass C)):y*C.N≤Card.q C E z.t:=by
  apply(le_div_iff₀ (norm_pos hf.positive)).mpr
@@ -738,59 +745,76 @@ theorem Card.PlaneCharge.bound(h:Card.PlaneCharge C P d cap)(hf:Frame P E)
  linarith only[(div_le_iff₀ he).mp hb]
 end Iris71.Certificate.Corridor.Auction.Sheets
 end
+namespace Iris71.Dual
+/-- A short range beside the transition can use the ceiling before rounding up. -/
+def nbf5(v x:ℚ):Prop:=
+ v≤ max 18720360 x∨v≤26000000∧v≤x+38000
+end Iris71.Dual
 namespace Koala7014.RevisedJet22J
 open Koala7014.Bezout4Cap (Cap4)
-/-- Absorb rounding at large degrees. At small degrees the fixed charge suffices. -/
-theorem lam_upper{s:Cap4}(hs:s.2.1≤ s.1){h:ℕ}(hl:1075≤h)(hh:h≤5547):
-  lamMode1 178295 (131071+h) s≤ max 18720360 (((naq4 h))*s.1+122185*s.2.1):=by
- have hx:(131071+h-121265)*(s.1-s.2.1)+140879+(131071+h)*s.2.1 =
-   (9806+h)*s.1+121265*s.2.1+140879:=by
-  rw[show 131071+h-121265=9806+h by omega]
-  nlinarith only[congrArg (fun x=>(9806+h)*x) (Nat.sub_add_cancel hs)]
- apply le_trans (lamMode1_intersection (T:=178295) (k:=131071+h) (s:=s))
- rw[hx]
- rcases le_or_gt ((9806+h)*s.1+121265*s.2.1+140879) 18720360 with he|he
- · exact le_max_of_le_left he
- exact le_max_of_le_right (npg1 hh he)
-theorem lam_scale{s:Cap4}(hs:s.2.1≤ s.1){h:ℕ}(hl:1075≤h)(hh:h≤5547):
-  (lamMode1 178295 (131071+h) s:ℚ)≤ max 18720360 (((((naq4 h):ℕ):ℚ))*s.1+122185*s.2.1):=by
- exact_mod_cast lam_upper hs hl hh
-theorem npx9{d w h:ℕ}(hw:w≤d)(hh:h≤5547):
-  (lamMode1 178295 (131071+h) (d,w,0,w):ℚ) ≤
-   max 18720360 (((naq4 h:ℚ)+513)*d+59370*w):=by
- let v:=lamMode1 178295 (131071+h) (d,w,0,w)
+open Iris71.Dual (nbf5)
+theorem lam_scale{s:Cap4}(hs:s.2.1≤ s.1){h:ℕ}(hl:1108≤h)(hh:h≤5566)
+  {x:ℚ}(hx:(nav3 h:ℚ)*s.1+122185*s.2.1≤x):
+  nbf5 (lamMode1 178286 (131071+h) s:ℚ) x:=by
+ let v:=lamMode1 178286 (131071+h) s
+ have heq:(131071+h-121253)*(s.1-s.2.1)+nao2 (s.1-s.2.1)+(131071+h)*s.2.1 =
+   (9818+h)*s.1+121253*s.2.1+nao2 (s.1-s.2.1):=by
+  rw[show 131071+h-121253=9818+h by omega]
+  nlinarith only[congrArg (fun x=>(9818+h)*x) (Nat.sub_add_cancel hs)]
+ have hz:=(ncU9 (T:=178286) (k:=131071+h) (s:=s)).trans_eq heq
+ have hv:647*v≤645*((9818+h)*s.1+121253*s.2.1+nao2 (s.1-s.2.1))+646:=by
+  have:=nbE6 178286 (131071+h) s
+  unfold v
+  omega
+ rcases le_or_gt v 18720360 with he|he
+ · exact Or.inl (le_max_of_le_left (by exact_mod_cast he:(v:ℚ)≤18720360))
+ rcases le_or_gt v (nav3 h*s.1+122185*s.2.1) with hl'|hl'
+ · have hq:(v:ℚ)≤(nav3 h:ℚ)*s.1+122185*s.2.1:=by exact_mod_cast hl'
+   exact Or.inl (le_max_of_le_right (hq.trans hx))
+ obtain⟨hu,hk⟩:=nob8 (d:=s.1) (w:=s.2.1) hh hv he hl'
+ have hq:(v:ℚ)≤(nav3 h:ℚ)*s.1+122185*s.2.1+38000:=by exact_mod_cast hk
+ right
+ change (v:ℚ)≤26000000∧(v:ℚ)≤x+38000
+ exact⟨by exact_mod_cast hu,by linarith only[hq,hx]⟩
+theorem not4{d w h:ℕ}(hw:w≤d)(hh:h≤5566)
+  {x:ℚ}(hx:((nav3 h:ℚ)+513)*d+59370*w≤x):
+  nbf5 (lamMode1 178286 (131071+h) (d,w,0,w):ℚ) x:=by
+ let v:=lamMode1 178286 (131071+h) (d,w,0,w)
  by_cases he:v≤18720360
- · exact le_max_of_le_left (by exact_mod_cast he:(v:ℚ)≤18720360)
+ · exact Or.inl (le_max_of_le_left (by exact_mod_cast he:(v:ℚ)≤18720360))
+ left
  apply le_max_of_le_right
  have hv:(18720360:ℚ)<v:=by exact_mod_cast Nat.lt_of_not_le he
- have hc:v≤(9806+h)*d+57030*w+(732003+h):=by
-  refine(lamMode1_binary (T:=178295) (k:=131071+h) (s:=(d,w,0,w))).trans ?_
+ have hc:naA7 178286 (131071+h) (d,w,0,w)≤(9818+h)*d+57033*w+(732030+h):=by
+  refine(nd8v (T:=178286) (k:=131071+h) (s:=(d,w,0,w))).trans ?_
   dsimp only
   rw[Nat.sub_zero,min_eq_right (Nat.zero_le _),mul_zero,
-   show 131071+h-121265=9806+h by omega,
-   show 131071+h+178295-2*121265=66836+h by omega]
-  nlinarith only[congrArg (fun n=>(9806+h)*n) (Nat.sub_add_cancel hw)]
- change (v:ℚ)≤((naq4 h:ℚ)+513)*d+59370*w
+   show 131071+h-121253=9818+h by omega,
+   show 131071+h+178286-2*121253=66851+h by omega]
+  nlinarith only[nbs4 (d-w),congrArg (fun n=>(9818+h)*n) (Nat.sub_add_cancel hw)]
+ have hv':647*v≤645*naA7 178286 (131071+h) (d,w,0,w)+646:=
+  nbE6 178286 (131071+h) (d,w,0,w)
+ change (v:ℚ)≤x
  have hd:=Nat.cast_nonneg (α:=ℚ) d
  have hw':=Nat.cast_nonneg (α:=ℚ) w
- unfold naq4
- split
- · have hm:=Nat.mul_le_mul_right d (show 9806+h≤11062 by omega)
-   have hq:(v:ℚ)≤11062*d+57030*w+733259:=by
-    exact_mod_cast (show v≤11062*d+57030*w+733259 by omega)
-   push_cast
-   linarith only[hv,hq,hd,hw']
- split
- · have hm:=Nat.mul_le_mul_right d (show 9806+h≤11553 by omega)
-   have hq:(v:ℚ)≤11553*d+57030*w+733750:=by
-    exact_mod_cast (show v≤11553*d+57030*w+733750 by omega)
-   push_cast
-   linarith only[hv,hq,hd,hw']
- have hm:=Nat.mul_le_mul_right d (show 9806+h≤15353 by omega)
- have hq:(v:ℚ)≤15353*d+57030*w+737550:=by
-  exact_mod_cast (show v≤15353*d+57030*w+737550 by omega)
- push_cast
- linarith only[hv,hq,hd,hw']
+ unfold nav3 at hx
+ split at hx
+ · have hm:=Nat.mul_le_mul_right d (show 9818+h≤11111 by omega)
+   have hq:647*(v:ℚ)≤645*(11111*d+57033*w+733323)+646:=by
+    exact_mod_cast (show 647*v≤645*(11111*d+57033*w+733323)+646 by omega)
+   push_cast at hx
+   linarith only[hv,hq,hd,hw',hx]
+ split at hx
+ · have hm:=Nat.mul_le_mul_right d (show 9818+h≤11619 by omega)
+   have hq:647*(v:ℚ)≤645*(11619*d+57033*w+733831)+646:=by
+    exact_mod_cast (show 647*v≤645*(11619*d+57033*w+733831)+646 by omega)
+   push_cast at hx
+   linarith only[hv,hq,hd,hw',hx]
+ have hm:=Nat.mul_le_mul_right d (show 9818+h≤15384 by omega)
+ have hq:647*(v:ℚ)≤645*(15384*d+57033*w+737596)+646:=by
+  exact_mod_cast (show 647*v≤645*(15384*d+57033*w+737596)+646 by omega)
+ push_cast at hx
+ linarith only[hv,hq,hd,hw',hx]
 end Koala7014.RevisedJet22J
 noncomputable section
 namespace Iris71.Dual
@@ -801,19 +825,16 @@ open Iris71.Geo (p7000)
 variable{N D n h:ℕ}{x:ℚ}
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 24000
-/-- A short range beside the transition can use the ceiling before rounding up. -/
-def nc7g(v x:ℚ):Prop:=
- v≤ max 18720360 x∨v≤20000000∧v≤x+38000
-private theorem nB0t{e:ℚ}(h:37/40≤e):
+private theorem nBw8{e:ℚ}(h:9/10≤e):
   (40000*(1+e)+1)*(e+139/1000000)^2 ≤
    40010*(1+(e+139/1000000))*e^2:=by
- let t:=e-37/40
+ let t:=e-9/10
  have ht:0≤t:=sub_nonneg.mpr h
- have he:e=t+37/40:=by unfold t;ring
+ have he:e=t+9/10:=by unfold t;ring
  rw[he]
  linarith only[ht,sq_nonneg t,show(0:ℚ)≤t^3 by positivity]
-private theorem nB0v(hn:0<N)(hd:N≤D)
-  (he:(37:ℚ)/40≤(N:ℚ)/D)
+private theorem nBx0(hn:0<N)(hd:N≤D)
+  (he:(9:ℚ)/10≤(N:ℚ)/D)
   (hx:(274860000:ℚ)*(1-((N:ℚ)/D+139/1000000))≤x):
   reciprocal x*((40000*D*(D+N)+N*N-1)/(N*N):ℕ)≤10000:=by
  let e:=(N:ℚ)/D
@@ -838,27 +859,27 @@ private theorem nB0v(hn:0<N)(hd:N≤D)
   field_simp
   linarith only[hm']
  have h₃:(40000*(1+e)+1)*z^2≤40010*(1+z)*e^2:=
-  nB0t he
+  nBw8 he
  apply(mul_le_mul_of_nonneg_right h₁ (Nat.cast_nonneg m)).trans
  rw[div_mul_eq_mul_div,div_le_iff₀ (by positivity)]
  apply le_of_mul_le_mul_right _ (sq_pos_of_pos pe)
  linarith only[h₃,mul_le_mul_of_nonneg_right h₂ (sq_nonneg z)]
-theorem nB0u{T k:ℕ}{s:Cap4}
-  (hn:(lamMode1 T k s:ℚ)≤20000000)
+theorem nBw9{T k:ℕ}{s:Cap4}
+  (hn:(lamMode1 T k s:ℚ)≤26000000)
   (hz:(lamMode1 T k s:ℚ)≤x+38000)(hx:0<reciprocal x):
   1000*lamMode1 T k s<129*p7000∧reciprocal x*Kcost1 T k s≤10000:=by
  let l:=lamMode1 T k s
  let D:=129*p7000
  let N:=D-1000*l
- have hl:l≤20000000:=by exact_mod_cast hn
+ have hl:l≤26000000:=by exact_mod_cast hn
  have hm:1000*l<D:=by unfold D p7000;omega
  have hd:N≤D:=Nat.sub_le _ _
  have hN:0<N:=Nat.sub_pos_of_lt hm
- have he:(37:ℚ)/40≤(N:ℚ)/D:=by
+ have he:(9:ℚ)/10≤(N:ℚ)/D:=by
   unfold N
   rw[Nat.cast_sub hm.le]
   norm_num[D,p7000]
-  change (l:ℚ)≤20000000 at hn
+  change (l:ℚ)≤26000000 at hn
   linarith only[hn]
  have hq:(274860000:ℚ)*(1-((N:ℚ)/D+139/1000000))≤x:=by
   unfold N
@@ -874,8 +895,8 @@ theorem nB0u{T k:ℕ}{s:Cap4}
  · norm_num
    have h:reciprocal x≤10/89:=min_le_left _ _
    linarith only[h]
- exact nB0v hN hd he hq
-theorem nw8c{T k:ℕ}{s:Cap4}
+ exact nBx0 hN hd he hq
+theorem nw4z{T k:ℕ}{s:Cap4}
   (hn:(lamMode1 T k s:ℚ)≤x)(hx:0<reciprocal x):
   reciprocal x*Kcost1 T k s≤10000:=by
  let l:=lamMode1 T k s
@@ -912,75 +933,77 @@ open Koala7014.RevisedJet22J (lamMode1 Kcost1)
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 24000
 structure Tuning72(P:Phase) (h:ℕ):Prop where
- low:1075≤h
- high:h≤5547
- value:(naq4 h)≤P.L₀
- jet:naV0 h≤P.L
- doubled:2*(59883+naq4 h)≤P.L₂
+ low:1108≤h
+ high:h≤5566
+ value:(nav3 h)≤P.L₀
+ jet:na19 h≤P.L
+ doubled:2*(59883+nav3 h)≤P.L₂
 variable{P:Phase}{h:ℕ}{d w:ℕ}{D x:ℚ}
 theorem Tuning72.jet_lam(ht:Tuning72 P h){s:Cap4}(hs:Chamber4 s)
   (hshape:s.2.2.2=s.2.1∧(s.2.2.1=0∨s.2.1≤2*s.2.2.1+1))
   (hd:(s.1:ℚ)≤D)(hw:88024*(s.2.2.2:ℚ)≤28896*D):
-  nc7g (lamMode1 178295 (131071+h) s:ℚ) (P.L*D):=by
- let v:=lamMode1 178295 (131071+h) s
+  nbf5 (lamMode1 178286 (131071+h) s:ℚ) (P.L*D):=by
+ let v:=lamMode1 178286 (131071+h) s
  by_cases he:v≤18720360
  · exact Or.inl (le_max_of_le_left (by exact_mod_cast he:(v:ℚ)≤18720360))
  have hD:0≤D:=(Nat.cast_nonneg _).trans hd
  by_cases done:(v:ℚ)≤P.L*D
  · exact Or.inl (le_max_of_le_right done)
- have hbase:(naV0 h:ℚ)*D≤P.L*D:=
+ have hbase:(na19 h:ℚ)*D≤P.L*D:=
   mul_le_mul_of_nonneg_right (Nat.cast_le.mpr ht.jet) hD
  right
  have hv:(18720360:ℚ)<v:=by exact_mod_cast Nat.lt_of_not_le he
  obtain⟨hu,htd,hw',_⟩:=hs
  have hw₀:=(max_le_iff.mp hw').2
- have hc:v≤(9806+h)*s.1+57030*s.2.2.2+768630:=by
+ have hc:Koala7014.RevisedJet22J.naA7 178286 (131071+h) s≤(9818+h)*s.1+57033*s.2.2.2+768675:=by
   obtain⟨heq,hcase⟩:=hshape
-  have hh₀:=congrArg (fun n=>(9806+h)*n) (Nat.sub_add_cancel htd)
+  have hh₀:=congrArg (fun n=>(9818+h)*n) (Nat.sub_add_cancel htd)
   rcases hcase with hf|hf
-  · refine(Koala7014.RevisedJet22J.lamMode1_binary
-     (T:=178295) (k:=131071+h) (s:=s)).trans ?_
+  · refine(Koala7014.RevisedJet22J.nd8v
+     (T:=178286) (k:=131071+h) (s:=s)).trans ?_
     rw[hf,Nat.sub_zero,min_eq_right (Nat.zero_le _),mul_zero,heq,
-     show 131071+h-121265=9806+h by omega,
-     show 131071+h+178295-2*121265=66836+h by omega]
-    nlinarith only[hh₀,ht.high]
+     show 131071+h-121253=9818+h by omega,
+     show 131071+h+178286-2*121253=66851+h by omega]
+    nlinarith only[Koala7014.RevisedJet22J.nbs4 (s.1-s.2.1),hh₀,ht.high]
   have ht:2*s.2.2.1≤ s.2.1:=hw₀.trans_eq heq
-  have hs':v≤(9806+h)*s.1+57030*s.2.1+704395+64235*(s.2.1-2*s.2.2.1):=by
-   refine(Koala7014.RevisedJet22J.lamMode1_pair
-    (T:=178295) (k:=131071+h) (s:=s) ⟨heq,ht,hf⟩).trans ?_
-   rw[show 131071+h-121265=9806+h by omega,
-    show 131071+h+178295-2*121265=66836+h by omega]
-   nlinarith only[hh₀,congrArg (fun n=>(66836+h)*n) (Nat.sub_add_cancel ht)]
+  have hs':Koala7014.RevisedJet22J.naA7 178286 (131071+h) s≤(9818+h)*s.1+57033*s.2.1+704455+64220*(s.2.1-2*s.2.2.1):=by
+   refine(Koala7014.RevisedJet22J.nv97
+    (T:=178286) (k:=131071+h) (s:=s) ⟨heq,ht,hf⟩).trans ?_
+   rw[show 131071+h-121253=9818+h by omega,
+    show 131071+h+178286-2*121253=66851+h by omega]
+   nlinarith only[Koala7014.RevisedJet22J.nbs4 (s.1-s.2.1),hh₀,congrArg (fun n=>(66851+h)*n) (Nat.sub_add_cancel ht)]
   omega
+ have hv':647*v≤645*Koala7014.RevisedJet22J.naA7 178286 (131071+h) s+646:=
+  Koala7014.RevisedJet22J.nbE6 178286 (131071+h) s
  have hh:=ht.high
- change (v:ℚ)≤20000000∧(v:ℚ)≤P.L*D+38000
- unfold naV0 at hbase
+ change (v:ℚ)≤26000000∧(v:ℚ)≤P.L*D+38000
+ unfold na19 at hbase
  split at hbase
- · have hm:=Nat.mul_le_mul_right s.1 (show 9806+h≤11062 by omega)
-   have hq:(v:ℚ)≤11062*s.1+57030*s.2.2.2+768630:=by
-    exact_mod_cast (show v≤11062*s.1+57030*s.2.2.2+768630 by omega)
+ · have hm:=Nat.mul_le_mul_right s.1 (show 9818+h≤11111 by omega)
+   have hq:647*(v:ℚ)≤645*(11111*s.1+57033*s.2.2.2+768675)+646:=by
+    exact_mod_cast (show 647*v≤645*(11111*s.1+57033*s.2.2.2+768675)+646 by omega)
    push_cast at hbase
    constructor<;>linarith only[hv,hq,hd,hw,hD,hbase,done]
  split at hbase
- · have hm:=Nat.mul_le_mul_right s.1 (show 9806+h≤11553 by omega)
-   have hq:(v:ℚ)≤11553*s.1+57030*s.2.2.2+768630:=by
-    exact_mod_cast (show v≤11553*s.1+57030*s.2.2.2+768630 by omega)
+ · have hm:=Nat.mul_le_mul_right s.1 (show 9818+h≤11619 by omega)
+   have hq:647*(v:ℚ)≤645*(11619*s.1+57033*s.2.2.2+768675)+646:=by
+    exact_mod_cast (show 647*v≤645*(11619*s.1+57033*s.2.2.2+768675)+646 by omega)
    push_cast at hbase
    exfalso
    linarith only[hv,hq,hd,hw,hD,hbase,done]
- have hm:=Nat.mul_le_mul_right s.1 (show 9806+h≤15353 by omega)
- have hq:(v:ℚ)≤15353*s.1+57030*s.2.2.2+768630:=by
-  exact_mod_cast (show v≤15353*s.1+57030*s.2.2.2+768630 by omega)
+ have hm:=Nat.mul_le_mul_right s.1 (show 9818+h≤15384 by omega)
+ have hq:647*(v:ℚ)≤645*(15384*s.1+57033*s.2.2.2+768675)+646:=by
+  exact_mod_cast (show 647*v≤645*(15384*s.1+57033*s.2.2.2+768675)+646 by omega)
  push_cast at hbase
  exfalso
  linarith only[hv,hq,hd,hw,hD,hbase,done]
 variable{J:Ideal R}{E:Type} [Field E][Algebra Ω E][Algebra (Generic 1) E]
 variable[IsScalarTower Ω (Generic 1) E][Module.Finite (Generic 1) E]
 variable{f:R →ₐ[Ω] E}{b:K}{G:Decoders}{Γ t:Finset K}
-theorem Fibre.nb1v(hf:Fibre J f)(hd:dim J≤1)(hu:Nonconstant J 0)
-  (hz:On G b J Γ)(p:nae0 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
+theorem Fibre.nb6c(hf:Fibre J f)(hd:dim J≤1)(hu:Nonconstant J 0)
+  (hz:On G b J Γ)(p:naf3 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
   (hn:lineN J<p7000){s:Cap4}(hch:Chamber4 s)(hp:1≤ s.1)
-  (hx:nc7g (lamMode1 178295 (131071+h) s:ℚ) x){W:System}(hW:Good W)
+  (hx:nbf5 (lamMode1 178286 (131071+h) s:ℚ) x){W:System}(hW:Good W)
   (hw:∀m∈Quartz71.Census.Slice s,Physical.value (jet f (pick s)) m∈W.map f.toLinearMap)
   (hspan:∀q,MvPolynomial.aeval (R:=Generic 1) (jet f (pick s)) q ∈
    space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)):
@@ -990,22 +1013,22 @@ theorem Fibre.nb1v(hf:Fibre J f)(hd:dim J≤1)(hu:Nonconstant J 0)
  · rw[←he,zero_mul];exact h₀
  rcases hx with hx | ⟨hs,hs'⟩
  case inr=>
-  obtain⟨act,cost⟩:=nB0u hs hs' he
-  have hh:=hf.nbn2 hd hu hz p ht.low ht.high hΓ hn hch hp act hW hw hspan
+  obtain⟨act,cost⟩:=nBw9 hs hs' he
+  have hh:=hf.nbM5 hd hu hz p ht.low ht.high hΓ hn hch hp act hW hw hspan
   linarith only[mul_le_mul_of_nonneg_left hh he.le,mul_le_mul_of_nonneg_right cost h₀]
  rcases le_max_iff.mp hx with hx|hx
- · have hl:lamMode1 178295 (131071+h) s≤18720360:=by exact_mod_cast hx
+ · have hl:lamMode1 178286 (131071+h) s≤18720360:=by exact_mod_cast hx
    obtain⟨hl,hk⟩:=Quartz72.Curve.cost_low hl
-   have hh:=hf.nbn2 hd hu hz p ht.low ht.high hΓ hn hch hp hl hW hw hspan
-   have hg:(Kcost1 178295 (131071+h) s:ℚ)≤89000:=by exact_mod_cast hk
+   have hh:=hf.nbM5 hd hu hz p ht.low ht.high hΓ hn hch hp hl hW hw hspan
+   have hg:(Kcost1 178286 (131071+h) s:ℚ)≤89000:=by exact_mod_cast hk
    have hc:reciprocal x≤10/89:=min_le_left _ _
    linarith only[mul_le_mul_of_nonneg_left (hh.trans (mul_le_mul_of_nonneg_right hg h₀)) he.le,
     mul_le_mul_of_nonneg_right hc h₀]
- have hh:=hf.nbn2 hd hu hz p ht.low ht.high hΓ hn hch hp (active_lam hx he) hW hw hspan
- have hc:=nw8c hx he
+ have hh:=hf.nbM5 hd hu hz p ht.low ht.high hΓ hn hch hp (active_lam hx he) hW hw hspan
+ have hc:=nw4z hx he
  linarith only[mul_le_mul_of_nonneg_left hh he.le,mul_le_mul_of_nonneg_right hc h₀]
-theorem Fibre.nns9(hf:Fibre J f)(hd:dim J≤1)(hu:Nonconstant J 0)
-  (hz:On G b J Γ)(p:nae0 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
+theorem Fibre.nl92(hf:Fibre J f)(hd:dim J≤1)(hu:Nonconstant J 0)
+  (hz:On G b J Γ)(p:naf3 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
   (hn:lineN J<p7000)(hp:1≤d)(hD:(d:ℚ)≤D)(hw:88024*(w:ℚ)≤28896*D)
   (hspan:lifted f d w= ⊤):
   reciprocal (P.L*D)*Γ.card≤D*lineH J:=by
@@ -1018,7 +1041,7 @@ theorem Fibre.nns9(hf:Fibre J f)(hd:dim J≤1)(hu:Nonconstant J 0)
   top_unique (hspan.ge.trans (lifted_order (le_max_left _ _) le_rfl))
  apply le_trans _ (mixed_frame_line hd hx hw)
  have hh:Chamber4 (caps n w):=caps_chamber (le_max_right _ _)
- apply hf.nb1v hd hu hz p ht hΓ hn hh (hp.trans (le_max_left _ _))
+ apply hf.nb6c hd hu hz p ht hΓ hn hh (hp.trans (le_max_left _ _))
   (ht.jet_lam hh ⟨rfl,Or.inr (by change w≤2*(w/2)+1;omega)⟩ hx hw) (frame_good n w) (frame_value f (caps n w))
  intro q
  exact lifted_le f n w (hs.ge mem_top)
@@ -1031,8 +1054,8 @@ open MvPolynomial (aeval)
 variable{C J:Ideal R}{P:Dual.Phase}{b:K}{G:Decoders}{Γ t:Finset K}{h:ℕ}
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 24000
-theorem na7K(hz:On G b J Γ)(hu:¬ Nonconstant J 0)
-  (p:nae0 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t):
+theorem nbE7(hz:On G b J Γ)(hu:¬ Nonconstant J 0)
+  (p:naf3 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t):
   (Γ.card:ℚ)≤1:=by
  obtain⟨r,B,V,F,a,hp,_⟩:=p.input ht.low ht.high
  obtain⟨c,hc⟩:=not_forall_not.mp hu
@@ -1051,8 +1074,8 @@ variable{C J:Ideal R}{L:List (Ideal R)}{P:Dual.Phase}
 variable{b:K}{G:Decoders}{Γ t:Finset K}{h:ℕ}
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 24000
-theorem nc2Q(hp:C.IsPrime)(hd:dim C=2)(hi:seedIdeal C= ⊥)
-  (hn:surfaceN C<p7000)(hg:On G b C Γ)(p:nae0 G b t h)
+theorem ncp3(hp:C.IsPrime)(hd:dim C=2)(hi:seedIdeal C= ⊥)
+  (hn:surfaceN C<p7000)(hg:On G b C Γ)(p:naf3 G b t h)
   (ht:Tuning72 P h)(hΓ:Γ⊆t)
   {x y z:ℚ}(hx:0≤x)(hy:7*x≤y)(hz:x≤z)
   (hm:∀J:Ideal R,J.IsPrime→dim J=1→ C≤J→pEquation∈J →
@@ -1072,7 +1095,7 @@ theorem nc2Q(hp:C.IsPrime)(hd:dim C=2)(hi:seedIdeal C= ⊥)
  · by_cases h₀:Nonconstant J 0
    · have hh:=list_bound (f:=lineN) hj (fun i hi=>lineN_nn (hL.has i hi).2.2.2.le)
      exact hm J hJ hj' hl hf h₃ h₀ (hh.trans_lt ((graph_count hL hp hd hi).trans_lt hn)) Γ' hsub h'
-   have hh:=na7K h' h₀ p ht (hsub.trans hΓ)
+   have hh:=nbE7 h' h₀ p ht (hsub.trans hΓ)
    linarith only[mul_le_mul_of_nonneg_left hh hx,mul_nonneg h₁ hu,hz,
     mul_le_mul_of_nonneg_left (lineN_pos hJ hj' h₃) h₂]
  have hh:=vertical hJ hj' hf h₃ h'
@@ -1094,16 +1117,16 @@ theorem Fibre2.samples72(hf₀:Fibre2 C f₀){δ:ℚ}(hδ:δ=101/100∨(δ=1∧D
   (hi:seedIdeal C= ⊥)(hz:span (Generic 2) (f₀ '' (frame d w:Set R))= ⊤)
   (h₁:1≤d)(hD:(d:ℚ)≤D)(hw:88024*(w:ℚ)≤28896*D)
   (hH:surfaceJ C≤3490000)(hn:surfaceN C<p7000)
-  (hg:On G b C Γ)(pk:nae0 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t):
+  (hg:On G b C Γ)(pk:naf3 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t):
   reciprocal (P.L*(δ*D))*Γ.card≤(δ*D)*(p7000*surfaceH C+surfaceJ C)+
    reciprocal (P.L*(δ*D))*surfaceN C:=by
- apply nc2Q hC hd hi hn hg pk ht hΓ (reciprocal_nn _) _ le_rfl
+ apply ncp3 hC hd hi hn hg pk ht hΓ (reciprocal_nn _) _ le_rfl
  · intro J hj hdJ hl hm hs hu hn' Γ' hsub hg'
    apply via_line hj hdJ hs
    intro E _ _ _ _ _ f hf
    rw[hf.vanish,pEquation,map_sub,map_pow,sub_eq_zero] at hm
    obtain⟨d',w',he,hd',hw',hz'⟩:=hf₀.padded hδ hC hd hi hz hD hw hH hf hj hdJ hs hl hm
-   exact(hf.nns9 hdJ.le hu hg' pk ht (hsub.trans hΓ) hn' (h₁.trans he) hd' hw' hz').trans
+   exact(hf.nl92 hdJ.le hu hg' pk ht (hsub.trans hΓ) hn' (h₁.trans he) hd' hw' hz').trans
     (le_add_of_nonneg_right (mul_nonneg (reciprocal_nn _) (lineN_nn hdJ.le)))
  have he:(1:ℚ)≤d:=by exact_mod_cast h₁
  have hv:reciprocal (P.L*(δ*D))≤10/89:=min_le_left _ _
@@ -1117,9 +1140,9 @@ variable{C:Ideal R}{P:Phase}{b:K}{G:Decoders}{Γ t:Finset K}
 variable{h d w:ℕ}{η τ D:ℚ}
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 24000
-theorem Reading.ne6a(q:Reading C D){δ:ℚ}(hδ:δ=101/100∨(δ=1∧D≤600))(hp:C.IsPrime)(hd:dim C=2)(hi:seedIdeal C= ⊥)
+theorem Reading.nd52(q:Reading C D){δ:ℚ}(hδ:δ=101/100∨(δ=1∧D≤600))(hp:C.IsPrime)(hd:dim C=2)(hi:seedIdeal C= ⊥)
   (hH:surfaceJ C≤3490000)(hn:surfaceN C<p7000)
-  (hg:On G b C Γ)(pk:nae0 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
+  (hg:On G b C Γ)(pk:naf3 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
   (hL:P.L≤72936)(hu:δ*D≤3252):
   (surfaceSheet C hd.le Γ.card).Span P (δ*D):=by
  apply via_surface hp hd hi
@@ -1129,34 +1152,34 @@ theorem Reading.ne6a(q:Reading C D){δ:ℚ}(hδ:δ=101/100∨(δ=1∧D≤600))(h
  have h₀:=(Nat.cast_nonneg d).trans hD
  apply sheet_span hd.le hL (by positivity) hu
  exact hf.samples72 hδ hp hd hi hz h₁ hD hw hH hn hg pk ht hΓ
-theorem Reading.nuk9(q:Reading C D)(hp:C.IsPrime)(hd:dim C=2)(hi:seedIdeal C= ⊥)
+theorem Reading.nuB2(q:Reading C D)(hp:C.IsPrime)(hd:dim C=2)(hi:seedIdeal C= ⊥)
   (hH:surfaceJ C≤3490000)(hn:surfaceN C<p7000)
-  (hg:On G b C Γ)(pk:nae0 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
+  (hg:On G b C Γ)(pk:naf3 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
   (hL:P.L≤72936)(hu:101/100*D≤3252):
   (surfaceSheet C hd.le Γ.card).Span P (val 101000000*D):=by
  rw[show val 101000000=101/100 by norm_num[val,Certificate.rat,unit]]
- exact q.ne6a (Or.inl rfl) hp hd hi hH hn hg pk ht hΓ hL hu
-def naZ6(η τ:ℚ):=(η+2)/(τ-val 215000)
-theorem nb2a(hη:η≤18)(hτ:val 900000<τ):
-  101/100*naZ6 η τ≤3252:=by
+ exact q.nd52 (Or.inl rfl) hp hd hi hH hn hg pk ht hΓ hL hu
+def na5S(η τ:ℚ):=(η+2)/(τ-val 215000)
+theorem nb9g(hη:η≤18)(hτ:val 900000<τ):
+  101/100*na5S η τ≤3252:=by
  have hp:0<τ-val 215000:=by
   norm_num[val,Certificate.rat,unit] at hτ ⊢
   linarith only[hτ]
- rw[naZ6,←mul_div_assoc]
+ rw[na5S,←mul_div_assoc]
  apply(div_le_iff₀ hp).mpr
  norm_num[val,Certificate.rat,unit] at hτ hη ⊢
  linarith only[hτ,hη]
-theorem Surface.niE0(s:Surface C)(q:Reading C (naZ6 η τ))
+theorem Surface.ngS7(s:Surface C)(q:Reading C (na5S η τ))
   (hH:surfaceJ C≤3490000)(hn:surfaceN C<p7000)
-  (hg:On G b C Γ)(pk:nae0 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
+  (hg:On G b C Γ)(pk:naf3 G b t h)(ht:Tuning72 P h)(hΓ:Γ⊆t)
   (hL:P.L≤72936)(hη:η≤18)(hτ:val 900000<τ):
   Iris71.Certificate.Corridor.Auction.Sheets.Card.Cartesian (surfaceSheet C s.size.le Γ.card) P η τ:=
  by
-  refine⟨q.nuk9 s.prime s.size s.seeds hH hn hg pk ht hΓ hL (nb2a hη hτ),?_⟩
+  refine⟨q.nuB2 s.prime s.size s.seeds hH hn hg pk ht hΓ hL (nb9g hη hτ),?_⟩
   intro he
-  have h₀:=q.ne6a (δ:=1) (Or.inr ⟨rfl,he⟩) s.prime s.size s.seeds hH hn hg pk ht hΓ hL
-   (by change 1*naZ6 η τ≤3252;linarith only[show naZ6 η τ≤600 from he])
-  simpa[naZ6] using h₀
+  have h₀:=q.nd52 (δ:=1) (Or.inr ⟨rfl,he⟩) s.prime s.size s.seeds hH hn hg pk ht hΓ hL
+   (by change 1*na5S η τ≤3252;linarith only[show na5S η τ≤600 from he])
+  simpa[na5S] using h₀
 end
 section
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
@@ -1171,7 +1194,7 @@ variable{f:R →ₐ[Ω] E}
 variable{D:ℚ}
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 24000
-theorem Surface.nxb7(hJ:Surface J)(q:Weigh N G C)(ht:j≤N.T)
+theorem Surface.nw6p(hJ:Surface J)(q:Weigh N G C)(ht:j≤N.T)
   (hs:N.V j≤boxSpace slots Ω 88021 28892 Atlas71.Physical.Revised.limits)
   (hi:∀M:Ideal R,M.IsPrime→M<J→j≤N.top M)
   (hα:(G+2*C)*88021<(j-N.top J)*(d+1))
@@ -1203,7 +1226,7 @@ theorem Surface.reading72(hJ:Surface J)(q:Weigh N G C)(ht:j≤N.T)
  have hB:0<G+2*C:=by have:=q.pos;omega
  obtain⟨d,w,h₁,hd,hw,hα,hβ⟩:=cart_floors hB hD hc
  exact⟨fun _ _ _ _ _ _ _ hf=>
-  ⟨d,w,h₁,hd,hw,hf.frame_span (hJ.nxb7 q ht hs hi hα hβ)⟩⟩
+  ⟨d,w,h₁,hd,hw,hf.frame_span (hJ.nw6p q ht hs hi hα hβ)⟩⟩
 end
 section
 open scoped Classical
@@ -1214,7 +1237,7 @@ variable{tab:Layers (value M)}
 local notation "unitC" => Atlas71.Physical.factor
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 24000
-theorem WindowSurvey.nna5 (ss : WindowSurvey N G C E tab) : value M ≤ age N C ⊥ := by
+theorem WindowSurvey.nl3g (ss : WindowSurvey N G C E tab) : value M ≤ age N C ⊥ := by
   have hh : tab.Width (strip 1 0) (age N C ⊥) := by
     constructor
     · exact div_nonneg (Nat.cast_nonneg _) ss.scale.fac.le
@@ -1239,7 +1262,7 @@ theorem WindowSurvey.deep72(ss:WindowSurvey N G C E tab)
   τ≤age N C P:=by
  by_cases hb:P= ⊥
  · rw[hb]
-   exact hm.trans ss.nna5
+   exact hm.trans ss.nl3g
  have h₀:=low_dim hu hb
  have h₁:=dim_strict hu hj hp.prime.ne_top
  rw[hp.size] at h₁
@@ -1249,14 +1272,14 @@ theorem WindowSurvey.deep72(ss:WindowSurvey N G C E tab)
 theorem WindowSurvey.reading72(ss:WindowSurvey N G C E tab)
   (hp:Surface J)(hl:Later N C J 1 (value 215000) s (value 170000) (τ-value 215000))
   (hm:τ≤value M)(hc:τ≤value 215000+s)(hu:τ≤value 5411000)
-  (hn:value 900000<τ):Reading J (naZ6 E τ):=by
+  (hn:value 900000<τ):Reading J (na5S E τ):=by
  obtain⟨j,hj,hi,M,hM,hlt,he⟩:=under_top (N:=N) hp.prime (by rw[hp.size];decide)
  have ha:τ≤(j:ℚ)/unitC C:=he.symm ▸ ss.deep72 hp hl hm hc hM hlt
  have hb:τ-value 215000≤((j-N.top J:ℕ):ℚ)/unitC C:=
   division_gap ss.scale.fac ha (show age N C J≤value 215000 from hl.1)
  have hu₀:=hu
  have hu:0<τ-value 215000:=sub_pos.mpr (lt_trans (show value 215000<value 900000 by norm_num[value,Dual.val,Dual.unit,Certificate.rat]) hn)
- have hd:1≤naZ6 E τ:=by
+ have hd:1≤na5S E τ:=by
   apply(le_div_iff₀ hu).mpr
   have hh:value 5411000<1:=by norm_num[value,Dual.val,Dual.unit,Certificate.rat]
   have hz:0≤value 215000:=Dual.val_nn _
@@ -1266,7 +1289,7 @@ theorem WindowSurvey.reading72(ss:WindowSurvey N G C E tab)
   push_cast
   rw[ss.scale.ratio,Atlas71.Physical.factor]
   ring
- rw[heq,naZ6,←mul_div_assoc]
+ rw[heq,na5S,←mul_div_assoc]
  apply(le_div_iff₀ hu).mpr
  have hx:=(le_div_iff₀ ss.scale.fac).mp hb
  have he:=ss.scale.large
@@ -1316,7 +1339,7 @@ theorem sizes(s:Selection N G C E L f ls i j)(c:Children N C i j)
 theorem cartesian(s:Selection N G C E L f ls i j)(c:Children N C i j)
   (hj:J∈c.nodes)(hd:c.dim J=1)(hp:Surface J)(hm:i.hi≤8420)
   (hM:5411000≤M)(ht:value 900000<τ)(hh:c.hours J=τ-value 215000)
-  (pk:nae0 g w t h)(tune:Tuning72 p.sheet.law.phase h)
+  (pk:naf3 g w t h)(tune:Tuning72 p.sheet.law.phase h)
   (hf:Frame p.sheet.law.phase E)(hg:Γ⊆t)(hon:On g w J Γ):
   Card.Cartesian (surfaceSheet J hp.size.le Γ.card) p.sheet.law.phase E τ:=by
  obtain⟨hH,hn⟩:=sizes s c hj hd hp hm hf.slope ht hh
@@ -1330,11 +1353,11 @@ theorem cartesian(s:Selection N G C E L f ls i j)(c:Children N C i j)
   have hs:=hc.trans (clock_range s.located.valid').2.2.2
   linarith only[hs]
  have hread:=s.survey.reading72 hp hlate (hu.trans (Dual.val_le.mpr hM)) hgap hu ht
- exact hp.niE0 hread hH hn hon pk tune hg hf.bound hf.slope ht
+ exact hp.ngS7 hread hH hn hon pk tune hg hf.bound hf.slope ht
 theorem surfacePay(s:Selection N G C E L f ls i j)(c:Children N C i j)
   (hj:J∈c.nodes)(hd:c.dim J=1)(hm:i.hi≤8420)
   (hM:5411000≤M){e:Dual.Entry}(hr:OpenAt e r)(hh:c.hours J=e.t-value 215000)
-  (pk:nae0 g w t h)(tune:Tuning72 p.sheet.law.phase h)
+  (pk:naf3 g w t h)(tune:Tuning72 p.sheet.law.phase h)
   (hf:Frame p.sheet.law.phase E)(hg:Γ⊆t)(hon:On g w J Γ):
   p.sheet.law.phase.cart r*max 0 (((Γ.card:ℚ)-surfaceLoss J)/Lines.scale)
    ≤ firstProjection.payment E (value 170000) (c.hours J) J (c.dim J):=by
@@ -1395,7 +1418,7 @@ structure Service(g:Decoders) (w:K) (t:Finset K) (N:Net Ω (Fin 5))
  face:∀(c:Children N C i j) (J:Ideal R),J∈c.nodes→c.dim J=1 →
   ∀Γ⊆t,On g w J Γ→ ∀(e:Dual.Entry) r,OpenAt e r→c.hours J=e.t-value 215000 →
   p.sheet.law.phase.cart r*c.samples J Γ≤c.pay E J
-theorem service(pk:nae0 g w t h)(tune:Tuning72 p.sheet.law.phase h)
+theorem service(pk:naf3 g w t h)(tune:Tuning72 p.sheet.law.phase h)
   (frame:Sheets.Frame p.sheet.law.phase E)(hM:5411000≤M)(hm:i.hi≤8100)
   (s:Selection N G C E L f (Settlement.lane laneNo) i j)(fit:Fitted p i base E):
   Service g w t N C i j E p:=by
@@ -1454,17 +1477,17 @@ variable{e:Entry}{c:Children N C i j}
 def Qualified(p:QuotePanel)(E:ℚ)(height:ℕ):Prop:=
  let P:=p.sheet.law.phase
  Sheets.GoodFrame P E∧p.sheet.law.hi≤8100 ∧
- (naq4 height)≤P.L₀∧naV0 height≤P.L ∧
- 2*(59883+naq4 height)≤P.L₂
+ (nav3 height)≤P.L₀∧na19 height≤P.L ∧
+ 2*(59883+nav3 height)≤P.L₂
 instance (p:QuotePanel) (E:ℚ) (height:ℕ):Decidable (Qualified p E height):=by
  unfold Qualified;dsimp only;infer_instance
-theorem Qualified.service(u:Qualified p E height)(lo:1075≤h)
-  (hi:h≤5547)(hh:h≤height)(pk:nae0 g w t h)
+theorem Qualified.service(u:Qualified p E height)(lo:1108≤h)
+  (hi:h≤5566)(hh:h≤height)(pk:naf3 g w t h)
   (s:Selection N G C E L f (Settlement.lane laneNo) i j)(fit:Fitted p i base E)
   (hM:5411000≤M):Service g w t N C i j E p:=by
  obtain⟨hf,hm,ha,hb,hc⟩:=u
- have hjc:=na55 hh
- have hjFrame:=na56 hh
+ have hjc:=nbs3 hh
+ have hjFrame:=nbs5 hh
  have ht:Tuning72 p.sheet.law.phase h:=⟨lo,hi,by omega,by omega,by omega⟩
  exact Auction.service pk ht (Sheets.frame hf) hM (fit.1.symm.trans_le hm) s fit
 end
@@ -1475,118 +1498,118 @@ section
 set_option linter.all false
 set_option Elab.async false
 namespace SparseRibbonPort
-def read (bits packet i : Nat) : Nat :=
-  (packet >>> (i*bits)) % (1 <<< bits)
-private def pop64 (x : Nat) : Nat :=
-  let a := x-((x >>> 1) &&& 0x5555555555555555)
-  let b := (a &&& 0x3333333333333333)+((a >>> 2) &&& 0x3333333333333333)
-  let c := (b+(b >>> 4)) &&& 0x0f0f0f0f0f0f0f0f
-  ((c*0x0101010101010101) >>> 56) % 256
-def atIndex (n default slope offset down width reg flags ranks data i : Nat) : Nat :=
-  if i<n then
-    let block := i/64
-    let j := i%64
-    let mask := read 64 flags block
-    if mask.testBit j then
-      let rank := read reg ranks block+pop64 (mask % (1 <<< j))
-      slope*i+offset+read width data rank-down
-    else default
-  else 0
-def flagIndex (n default slope offset down flags i : Nat) : Nat :=
-  if i<n then
-    if flags.testBit i then slope*i+offset-down else default
-  else 0
-def runIndex (n width reg flags ranks data i : Nat) : Nat :=
-  if i<n then
-    let block := i/64
-    let j := i%64
-    let mask := read 64 flags block
-    let rank := read reg ranks block+pop64 (mask % (1 <<< (j+1)))
-    read width data (rank-1)
-  else 0
-def tagIndex (n width reg tags ranks data : Nat) (a b c : Nat → Nat) (i : Nat) : Nat :=
-  if i<n then
-    let group := i/32
-    let j := i%32
-    let bits := read 64 tags group
-    let tag := read 2 bits j
-    if tag=0 then a i else if tag=1 then b i else if tag=2 then c i else
-      let extras := (bits &&& (bits >>> 1)) &&& 0x5555555555555555
-      let rank := read reg ranks group+pop64 (extras % (1 <<< (2*j)))
-      read width data rank
-  else 0
+def read(bits packet i:Nat):Nat:=
+ (packet >>> (i*bits))%(1 <<< bits)
+private def pop64(x:Nat):Nat:=
+ let a:=x-((x >>> 1) &&& 0x5555555555555555)
+ let b:=(a &&& 0x3333333333333333)+((a >>> 2) &&& 0x3333333333333333)
+ let c:=(b+(b >>> 4)) &&& 0x0f0f0f0f0f0f0f0f
+ ((c*0x0101010101010101) >>> 56)%256
+def atIndex(n default slope offset down width reg flags ranks data i:Nat):Nat:=
+ if i<n then
+  let block:=i/64
+  let j:=i%64
+  let mask:=read 64 flags block
+  if mask.testBit j then
+   let rank:=read reg ranks block+pop64 (mask%(1 <<< j))
+   slope*i+offset+read width data rank-down
+  else default
+ else 0
+def flagIndex(n default slope offset down flags i:Nat):Nat:=
+ if i<n then
+  if flags.testBit i then slope*i+offset-down else default
+ else 0
+def runIndex(n width reg flags ranks data i:Nat):Nat:=
+ if i<n then
+  let block:=i/64
+  let j:=i%64
+  let mask:=read 64 flags block
+  let rank:=read reg ranks block+pop64 (mask%(1 <<< (j+1)))
+  read width data (rank-1)
+ else 0
+def tagIndex(n width reg tags ranks data:Nat)(a b c:Nat→Nat)(i:Nat):Nat:=
+ if i<n then
+  let group:=i/32
+  let j:=i%32
+  let bits:=read 64 tags group
+  let tag:=read 2 bits j
+  if tag=0 then a i else if tag=1 then b i else if tag=2 then c i else
+   let extras:=(bits &&& (bits >>> 1)) &&& 0x5555555555555555
+   let rank:=read reg ranks group+pop64 (extras%(1 <<< (2*j)))
+   read width data rank
+ else 0
 end SparseRibbonPort
 namespace PackedRepeatRibbonPort
-def p0 : Nat := 0xec0d80c80c80c80c80c80b40a40a40a40900800800800800
-def p1 : Nat := 0xffffffffffffffe0c000000000000000fffffffffffffff0
-def p2 : Nat := 0x14429000510a400005e74000109d00004274000109d000042740001e8f0898423c226108f0898423c226108f00147a04005108100144204005108100144204001567b000541ec001507b000541ec001507b000055d80001076000041d80001076000041d80001076000075a40bb9c5d00e171440051a47000f5508003d042000c10f8002543a000710d80015333000540cc001033000030cb4000c02d000200b4000432a000088a000020280000449c0001e19089840642261019089840640051e0b0014402c005100b0014402c00156050005401400150050005401400015000000400000010000000400000010000
-def p3 : Nat := 0xa142850a142850000000000000000000000000000000000000000000000000000022608982260898226088422108842210884221088422108842210884221088400000000000f3cf3cf3cf3cf3cf3cf3c000a5294a5294a5294a52800000002ee1770bb85dc2ee1770bb85dc2ee1770bb85dc2ee1770bb8bb8bb8bb8bb8000000000000000000000000000000000834834834834834834834834000000000000000000000000cd334cd334cd334cd334cd334cd0000000000000a5294a5294a5294a5000dd00000000000000bbbbbb00000000009999999999000000ffffffffffc0b40000000000924924800000924920000000aaaaaaa0f8000000000000000000000000000000000000000000008982260898226088422108842210884221088422108842210884221088400000000000f3cf3cf3cf3cf3cf3cf3c000a5294a5294a5294a5280
-def p4 : Nat := 0x898031822600c600143ae000500b8001402e000500b8001402e00050eaa0abe02a82af80aa0abe02a82af80aa08983278226009e08980278226009e089802780050e9000140240005009000140240005009000051a28001408a00050228001408a00050228001408a000539f01770d6f02ee318c0384c5700142934005004d000f1520002f44400091100001b43c0006c0f000143390003ccd8000f0360002c0d800073330000ccc00003030000048b80001e200abe00802af80200abe00802260c14089800502260014089800500050e060014001800500060014001800146000005000000140000005000000140000
-def p5 : Nat := 0x88422108842210884221088422100000000000000000000000000000000000000000000000000000000000000000002aa8aaa2aa8aaa2aa889889889889889889889889889889889889889800000000088422108842210884221088422108842210884221088422100000000f3cf3cf3cf3cf3cf3cf3cf000000000ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae49c44e227113889c4000000000000000000000000000000000000bb8bb8bb8bb8bb8bb8bb8bb8000000000000000000000000834834834834834834834834834834834000000000000000cd334cd334cd334cd334cd334cd334cd33400000a5000000000000000000dddddd0000000000bbbbbbbbbb0000009999999999999900fc0000000000b6db6da00000924920000000924924924900aa800000000000000000000000000000000000000000000000abdeaf7abdeaf789889889889889889889889889889889889889800000000088422108842210884221088422108842210884221088422100000000f3cf3cf3cf3cf3cf3cf3cf00
-def p6 : Nat := 0x2380a280010c051400000a67800090413c00025e19d80011f04ec000878276000005332000e346960002291ca40008f02520004381290000029900103a93468001158e2e00047c11700021e08b8000014c380c3d61a100008b45060002400830001100418011d225fa0a26d4cf700046627a80012303d40008981ea00040c0f50000029760000014b8c00000a5b40000052d100000296402098fb30800000a5720000052b00000029538000014a78104c7d93000000548e000002a4201889eb1f81438ad8f000000546e000002a3202031eb17800000a8a800000544a051d4a72180022719000008c8c7a00000543305132e71600022918a40008e845000000541e06154060c00022b18540008f802a00000540b08237a60280022d100c0009000060008166000
-def p7 : Nat := 0x502410070300c0200cdd4226e15c258f45f800006830160a048200e060180401ddc6d2a24e4ee250900524d45565d865aaf0012492494e50602c14090401c0c050200c0401006b6bf1f78c0000423d9867aedb6b9e200024924929c06830160a048200e06028100602008035b5f89118014a39da30d77db2ae10015555bfc753618cb451240fc6c2d1206c2409001ea8d014000219061daf3db4b6190005555008035b5f8fbad809d3b19072180802c12060200c0401006b6bf1f75b013a76320e43010058240c04018080200d6d7e3eeb60274ec641c860200b0481808030100401adafc7dd6c04e9d8c8390c0401609030100602008035b5f48d35135a2802d5762922712008035b5f8fbad809d3b19072180802c1006028100602008035b5f8fbad809d3b19072180802c1006028100602008035b5f8fbad809d3b19072180802c1006028100602008035b5f48d35135a2802d5762922712004009de3d7758d52912390bd27476190390601002c08018050100300801002778f5dd6354a448e465b4dd2c02d6828bb1c6ea1f5ea4850011cf65795529369e018050100300801002778f5dd6354a448e42f49d1d8640e4180400b020060140400c02004009de3dad628518a44d68a00b55d8a40100300801002778f5dd6354a448e42f49d1d8640e4180400b020060140400c0200400b7e9c8b1cf4464b17003ce265aea14586f592200924924a72e924924924918050110380c02808018050100300801002dfa722c6688c962e0079c4cb5d428b0deb20012492494e5fffe060140440e0300a020060140400c0200400b7e9cb5a40d3d40117e9bfaffedeb00024924929c07018050110380c02808018050100300801002df5c60011d06896e8bf0d309100015555bda220000a72e
-def p8 : Nat := 0x47016900043016900000575e00090435d0004bc55b00047c15b00043c15b0000057500212d0d4a0008a874700047814700043814700000573c031eacd360008b053400047c13400043c134000005729042abcd230008b852100048012100044012100000571606375cb110008d050f00048c30e00044c10e00040c10e0000057030000056f80000056ed0000056e20000056d7053200ad20000056c70000056bc0000056b10000056a6053200aa100000569600000568b031a7ac8500002d67a00000566f000005664050c92c5e000005653000005648052658e410008a063e00047023d000005632062a7cc2c0008a862900047802900000561e0846f0c180008b041600047c01600000560b083324c050008b84030004800030008126000
-def p9 : Nat := 0x140240400700c01401000f9e668a79121c02dc4a8797fff9000000001a0300580a0120200380600a008007cf3b8630a491168b04000031572192592171600024924929c01802c0500901001c0300500800c01001001f3cd615e89118014a39da30d77db2ae10015555b01a0300580a0120200380600a01001802002003e79ac8901810094579f2e7cef6b600005555601c0340600b0140240400700c01402003004004007cf1e9630046674e9dfee21e40015558000002003e79ac2bc478750bf1381d43183802e03c0500800a00c01001001f3cd615e23c3a85f89c0ea18c1c01701e0280400500600800800f9e6b0af11e1d42fc4e0750c60e00b80f01402002803004004007cf3585788f0ea17e2703a86307005c0780a01001401802002003e79ac300267378d1b6bade203002003e79ac2bc478750bf1381d43183802e03c0500700a01001802002003e79ac2bc478750bf1381d43183802e03c0500700a01001802002003e79ac2bc478750bf1381d43183802e03c0500700a01001802002003e79ac300267378d1b6bade203002003e7a76478770c614922238c5e09c0ea18c1c01701e0280380500800c01001001f3d3b23c3b8630a491185e7d67cc00a51d929aea99ff8a9b1191d23044fc838d91642483585905c0340280000e01402003004004007cf4ec8f0ee18c292444718bc1381d43183802e03c0500700a01001802002003e7a769d010008949d72b712724a6a00800c01001001f3d3b23c3b8630a49111c62f04e0750c60e00b80f01401c0280400600800800f9eb794da2b6688c962e0079c4cb5d428b0deb20012492494e5fffe02e04c0800d0160240380500800c01001001f3d6f29bb5a40d3d40117e9bfaffedeb00024924929c03605c0981001a02c0480700a01001802002003e7ade5c60011d06896e8bf0d309100015555b03a06c0b8130200340580900e01402003004004007cf0a33c610735400f65d6dc54600055556bb44400014e5
-def p10 : Nat := 0x83e073c071c063a061a061a061a061a061a061a061a05380518051805180518051805180436041604160416048e0c4a0a4609240904082207200700070007000
-def p11 : Nat := 0xff000000fffffffefffffff0fffe0000ffffffe000000000000000ccccccccbbbbbbbbaaaaa9555555500000aa95555555400000fffffff080000000c0000000
-def p12 : Nat := 0x818081808180818081807360716071607160716071606340614061406140614061406140614061406140532038a0c460b240a220920090009000900090009000
-def p13 : Nat := 0xff000000fffffe00ffffffe0221111111110000000000000bbbbbbbbaaaa955555555550fffffc00fffff000ffffff00
-def p14 : Nat := 0x5100288015b41258082b039501c280e14070a038501c280e14070a0385018a40c1206090304818240c1206090304818240c12060902940121016460a2204908208010000
-def p15 : Nat := 0x5b6db6db6db6db6db6db6dffe00000ff800000ffffffe0ffffffc0fffffffc10000888888888888888888888888888f8000000c0000000e0000000ff800000
-def p16 : Nat := 0x5ff400156f7000057c800017eb001443ac00156e50000578000017d90014436400510d90014436400510d900055b4c00150d30005434c00150d30005434c00015ce0000433800010ce0000433800010ce00005f1c00510c70014431c00510c70014431c00156c10005430400150c10005430400150c1000056f000010bc000042f000010bc000042f00001eae089842b80051ea000144280001569a00054268000109a00005e4c000178c000079f8000177700005dc00001e62000079500001e46001478e000017310000788c000171c00007838226100e08984038226100e089840380051e000014400000510000
-def p17 : Nat := 0xa142850a142850f3cf3cf3cf3cf3cf00000000a5294a5294a5294a00000000000000000000000000000050f3c000000000000000000000a5294a52800000000000000000000000000000000a142850f3cf3cf3cf3cf3cf3cf00000a5294a5294a5294a50000000000000000000000000000050f3cf3cf3cf3cf3cf3cf00000a5294a5294a5294000000000000000000000000000000000000000000022608982260898226088422108842210884221000000000000000000000000000000000000f3cf000000000000000000000000000000000000000000002850a1400000002850a140000000285001400500000000000000000022608982260898226001400500140050a0000000002850a142850a00000000000000142850a142850a00000000000000000000000226089822608982260898226089822608982260898226001400500140050014005001400500140050014005001400000000000000000000000000000000000000000000008982260898226088422108842210884221088422100000000000000000000000000000a14285000000000000000000000000022608982260898226089822608982260898226001400500140050a142850a142800000000000000000000000898226089822608982260898226089822608982260898226088422108842210884000000000000000000000000000000000000000
-def p18 : Nat := 0x1442b00156a600542980150a600542980015a100042840010a100042840010a10005e6805109a014426805109a0055a500150940054250015094005425000158f000423c00108f000423c001a850c842143210850c8421432108501469ec05107b01441ec05107b01441ec01567500541d401507500541d401507500055c000107000041c000107000041c000107000041c0001e620007950001e4600078e0001e2a0005c8c001e150005c38001707014401c051007014401c051007014401c001700000400000100000040000010000
-def p19 : Nat := 0xf3c000000000000000000000a5294a5294a5294a000000000000000000a142850a142850f3cf3cf3cf3cf3cf3cf00000a500000000000000000000000000000000000320c8320c8320c8320c8320b42d0b42d0b42d0b42d0b4000000000000000000f3cf3cf3cf3cf3cf00000000a5294a5294a5294a00000000000000000000000000000000898226089822608982260898005001400500140050000000000000000002260898226089822608980050014005001400500140050000000000000000000000000000089822608982260898226089800500140050014005001400500140000000000000000000000000000000089822608982260898226089822608982260a142850a142850a140000000000000000000000000898226089822608982260898226089822600140050a142850a142850a142800000000000000000000000a142850a142850a000000000000000000000000000
-def p20 : Nat := 0x438000010e00000438000010e000005f6400017d200005f2c00017c400005ef400156b7000056c80001ea40898429022610a40898429022610a400147a58005109600144258005109600055a40001509000054240001509000054240000158b0000422c000108b0000422c0001e7d089841f4226107d089841f40321d7000c841c0032107000c841c0032107000146998005106600144198005106600144198001566000054180001506000054180000155b0000416c000105b0000416c000105b000079340001746000078e000017310000788c000171c00007838000170700005c0000510000014400000510000
-def p21 : Nat := 0x50a142850a142850a142850a1428142850a142850a142850a00000000000000000000050a142850a142850a142850a1400000000000000000000000000142850a142850f3cf3cf3cf3cf00000000000a5294a5294a5000000000000000000000000000000000000000000000022608982260898226088400000000000000000000000000000000000000000000000000000f3cf3cf3cf3c000000000000a000000000000000000000000000000000000000000000000000000898226089822608982260fa07d03e81f40fa07d03e81f40fa07d03e81f40fa07d00000000b42d0b42d0b42d0b42d000000000000000000000f3c000000000000000000000a5294a5294000000000000000000000000000226089822608982260898226089822608980050a142850a142850a140000000000000000000000000000226089822608982260898226089822600140050a142850a1428500000000000000000000008982260898226089822608982260898226001400500140050a142850a1400000000000000000000000000002260898226089822608982260898226089822608980050a142850a142850a1428500000000000000000000000142850a142850
-def p22 : Nat := 0x44c21f80051ee0000ab6a000057280003d5c00510ae000085700007a4800a3cec001566a0000ab0000041800003c8822610441130822089841100643a54032102a019081500c840a806420540051a16002880b0014405800a202c001560a000a80500054028002a014001500a0000a800
-def p23 : Nat := 0x88422108842210884221088400000000000000000000000000000000f3cf3cf3c000000000000000a5294000000000000000000000089822608982260898226089822608982260898226001400500002260898226089822608982260898226089822608982260898226088422100000000000000000000000000000000000000000000000000f3cf3cf3cf00000000000000a5294a5294a52940000000022608982260898226089822608982260898226089822608982260fa07d03e81f40fa07d03e81f40fa07d000000000000000000000b42d0b4000000000000000000000000000000000f3cf3cf3cf3cf3cf3c000000a5294a52940000000000
-def p24 : Nat := 0x143ac40028755000146a700029d400abe0280002874c8001469600029d1e0abe023c157c04782af808f055f011e00143a20002804400050088000a011000140220000a342800140850002810a00050214000a04280014e7e055f00fc0abe01f8157c03f02af807e000a1cee001401dc002803b80050077000a00ee000519d0000a03a00014074000280e8000501d0000a73682af806d044c18ce0898019c002873000050060000280c000053964002872900050e4b000a1c88001438f4002871b00050e2f000a1c5008983088002870d80050e14000a1c1a00143818157c00302af8006055f000c0abe0018113060002260000044c00000
-def p25 : Nat := 0xaaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa000000000000000000f3cf3cf3cf3cf3cf3cf0000000000000000000000000000000000000000000000000000000002ae4aaa2aa80000000000000000000000000000000000000000000000000f3cf3cf3cf00000000000000000000000000000000000000000000000000000000ab92ae4ab92ae4aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa00000000000f3cf3cf3cf3cf3cf3cf3c00000000000000000000000000000000000000000000000000000002ae4aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa00000000000f3cf3cf3cf3cf3cf3c000000000000000000000000000000000000000000002ae4ab92ae4ab92ae4898898898898898898000000000000000000000000000000884221088400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ab92ae4aaa2aa800000000000000aaa2aa8aaa2aa800000000000000aaa2aa8aaa2aa8000000000000000002aa8aaa2aa8aaa2aa888422108842210884000000000000000000aaa2aa8aaa2aa8aaa2aa8aaa00000000000000000000000000002aa8aaa2aa8aaa2aa8aaa2aa8aaa00000000000000000000000000002aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa88842210884221088422108842210884221088422108840000000000000000000000000000000000000000000000aaa2aa8aaa2aa8898898898898898898898898000000000000000000000000884221088422100000000000000000000000000000000000000000000002aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa888422108842210884221088422108842210884000000000000000000000000000000000000000aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8898898898898898000000000000000000000000000000000
-def p26 : Nat := 0xabe03e80050eec001403b000500ec001403b000146e60005039800140e60005039800140e600053b602af80d80abe03602af80d800143b2800500ca0014032800500ca0014032800146c40005031000140c4000503100014eb60abe02d82af80b60abe02d82af80b600c83aa003200a800c802a003200a800c802a00050a9e00140278005009e00140278005009e00051a600014098000502600014098000502600014e8a0abe02282260c7e001439c00050e62001439500050e46001438e00050e2a001438700050e0e0abe00382af800e0abe00382af800e0abe00380050e000014000000500000014000000500000
-def p27 : Nat := 0xaaa2aa80000000000000000000000000000000000000000000000000f3cf3cf3cf3cf3cf3cf000000000000000000000000000000000ab92ae4ab92ae4ab92ae4ab92ae4aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa00000000000f3c0000000000000000000000000000000000000000000002ae4ab92ae4ab92ae4ab92ae4ab92ae49f627d89f627d89f627d89f627d89f60000000000000000000000000b42d0b42d0b42d0b42d0b42d0b40000000000000f3cf3cf3cf3cf3cf3cf00000000000000000000000000000000000000000002ae4ab92ae4ab92ae489889889889889889889889889889889889889889889800088422108842210000000000000000002aa8aaa2aa8aaa2aa8aaa22108842210884221088422100000000000000000000000000000aaa2aa8aaa2aa8aaa2aa8aaa221088422108842210884221088400000000000000000000000000000000aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa88842210884221088422108842210884221000000000000000000000000000000000000aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa88842210884221088422108842210884221088422108840000000000000000000000000000000000000000000000aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa00000000000000000000000000000000000000000000000000000
-def p28 : Nat := 0x50292000a052400140a48002814900053a76000a74b40014e8f800a1d1100143a06002873d4001467780029ce10abe01c2157c03842af8070855f00e1089831aa11300354226006a844c00d50014398e0028031c0050063800a00c70014018e000a33040014060800280c100050182000a72cc2af8059855f00b30abe01661130629c2260053844c00a70898014e1130029c0320d4d0064009a00c8013401900268032004d000a14900014012000280240005004800028c8a00050114000a0228001404500029c7c089830e0002871880050e2a000a1c4600143870002870a80050e0e000a1c0e00143800157c00002af8000055f00000
-def p29 : Nat := 0x2ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab9003c00f003c00f003c00f003c00f003c00f003c00f0000000000000000000000000000000000000000002ae4ab92ae4ab92ae4aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa800000000000000000000000000000000000000000000000000002aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa0000000000000000000000000f3cf3cf3cf3cf3c000000000000000000000000000000000000000000000002ae4ab92ae4ab92ae489800000000000000000000000000000000000000000000088422108842210884221088422100000000000000000000000000000f0000000000000000000000000000000000000000000000000000000000ab92ae4ab92ae4ab92ae4898898898898898898898898898898898898898898000000fa07d03e81f40fa07d03e81f4000000000000000000000000000b42d000000000000000000000000000000000000f3cf3cf3cf3c0000000000000000000000000000000000000000000000000000000000000ab92ae489889889889889889889889889889889889889889889800088422108842210884221088422108842210000000000000000000000000000000000000002aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa88842210884221088422108842210884221000000000000000000000000000000000000aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8884221088422108842210884221088422100000000000000000000000000000000000000000000002aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa22108842210884221088422108842210884221088422100000000000000000000000000000000000000000000002aa8aaa2aa8aaa2aa8aaa2aa8
-def p30 : Nat := 0x2af80930898321c0050e79000519cc0014e650898019400500650014395c2260c4b001438f40014637000500dc0014e290abe00a42af80290abe00a42260c1d08980074226001d08980074226001d00c83440032001000c8004003200100014281800500060014001800500060014001800146000
-def p31 : Nat := 0x89889889889889889889800000000000000000000000000088422108842210884221000000000000000000000000000000000000f3cf3c0000000000000000000000000ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4893224c0002aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa889889800000000000000000000000000000000000000000088422108842210884221088400000000000000000000000000000000f3cf3cf3cf3cf3cf3c0000000002ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4898898898898898898898898898898000000000000000000fa07d03e80000000000000000000000000000000000000000000b42d0b42d0b42d0b42d0b42d0b42d00000000000f3cf3cf3cf3c000000000000
-def p32 : Nat := 0x144d40000512d00001449401e2111d04008ac60170351100039c442001e75100003500400008bc4fe0012103f8004440fe00ca543d8014dcaf1002310bc0004880f00011203c003a750e80062f3388008cc4e00012303800044c0e0000014b5c22ab0cd10022d133c004800cf00110033c000052c6044a53300008a46bd0011e02f4004380bd000014ad008094cae002271aac004740ab0010d02ac000052a2023012278000052950238422440000528800206aa0c20e2cc7d0018339d80000506e0000141980000525d0000141540000524c00001490c0000523a0000148c40000522800001487c00005216000014834008d460a0012900280046400a001090028000052010023b0800004b00000
-def p33 : Nat := 0xa09080706050200f7e0ba9a806a584739312a241f1b170d060200f7e0ba9a806a584739312a241f170d060200f7e0bafcdbbea58d78695b4e423322140900fb694200846a8573cbd20c1302f6be906a4b321c0c05010002070f29231910090400ffd0a9886c543d2a1e7e7063574c4137291c110800ffcca07a000555569f9285786b5e5144372a1b0d00fac291a80443214c74254b635c81ffc6b7a8998a7b6c5d4e3f301f0f00f8beb5400318930f49561b7a192790005555088401e0e06830160a048200e0601804017974d100002159a33ebdf37ba10015555b07034180b050241007030100401005e6ad18ad934500e662a6ec72c6eaa40012492494e50602c14090401c0c05018080200bacda04d695524025059b7e292596592200924924a72e058281208038180a0301004019eac479dcc6e310013579b9888803010060200802ed327d3314e883b198b04c3579bdbaabbb9740010040176993e998a7441d8cc582610872319bd861000000443214c774c0c0044254764a6cb298da588ce17284470c14203040403fa60700802807006a210600581b06005e160500a64e1605008c3e1504008c3e110400230641102001627a2088818030042d627a41220c0300db975a2f170a0300db975a1785c140300501e2c853228c44f1e0982e0a018029af1642991462278f04c170500c014078b214c8a3113c78260b8280600a2b81749a2d91c5c1a0701c0400a2b81749a2d91c5c1a0701c0400a2b81749a4016c8e2e0d0380e020046d86862f8f04c170601804008db0d0c5f1e0982e0c03008011b61a18be3c1305c1806010037b729a401aa933d17cbc5c2d160ac5400000000029c0381806010066ea11370ae12c7a2f978b85a0001
-def p34 : Nat := 0x2082e700028df02624db02420db02220db00028d3085c5ce02583cb02380cb02180cb00028c304622c102420c102220c100028b9084e6b3024c3b0022c0b002082ae00028a602564a202360a202160a2000289a047c298025829602380960218096000288e048438b025c388023c088021c0880002880048c37d026037a024007a022007a00028720a4a66c025c369023c069021c06900028610002958000285000027490002742000283a0002832000282a0002822000281a0002812028a40e026a00e024a00e022a00e020620c0002804047c2020258200023800002180000
-def p35 : Nat := 0x1362718092078804501c402080e2000136e00009b580004f9e00027c800013e080009ee80004f6600027ac0233155009202a8045015402042a800013d080950e78046813c021409e00013cb8099924c048c126022609301020c900009e2c04b07100238088010c0440000a20008c44fc024207e011103f04489ddc0d008e6025446f011a037808501bc00050ce046e3640124131008a0188040c2c20002859012a22a808d015404280aa000284d022f1258090012c04400960002843000141d800098d40004e5c0002628000139080009c680005024000270b0001401811b88040498200022c0000
-def p36 : Nat := 0xedcba9877654321080000810329df6564cf30a20718408102e8d63cc2881850c102e465878c142030506040496694d96243c60a1018202020242d426cb121e305080e10101012dba8426cb121e30406080c1010149eb25284d96243c60a0e14182020304b64a509b2c3c60a1018283040406fb96ec5591555555aaaaaa9001aee5bb15694f992e4c78b0e0bfb1a200000000101c3040608080edc735cb762ad2eccba98765432100fff801db8e6b96ec55a53e64b931e2c3fac6880000000a09080706050302010086796d5a5754e4000155efbb2dca72a0b85e98e121203f70800000000000012387655432100000000807060403020100868074696663605dd63440000009e4000000fff801008c86796d5a5754514e4b48464442876554321000000008070605030201008c86796d5a575451900005550e0d0c0b0a090807060503020100cd6200fdbe55003726160f0c0a080602003789648f30a204040be25923cc1420201011141b243038302022286d648c1c3040de885b48c1c30202e3e526c90a0c0c08096cd0961e28303020304b7ccd4a1363c50603010079604d3e281a110b0603010080d5359202a3c5890c0c080f3826b2281a110b0906030100938d7561605d5ae45555558000
-def p37 : Nat := 0x2c49f40002db8000b680002d88000b5c020f9600c46d30002f30000bc50002ef8000bb7020bac8000bab015889c04e027011809c000ba0016887005201c012807004201c0002e54056992013a0480468120002e2c09e109015241c04c807011201c000b800
-def p38 : Nat := 0x8042471440810319df65440d2881840c2040ba67d940d2881840c2040ba67d940d2881840c2040c686d230a206102040dedfa63100012345678c414618400004432190a0129f2d426cb121e305070a10182020274378c5421365890f18284070c14203040405892f18a8426cb121e305080e182840608080b125e3182ce41040000443214c7018b0deb762ad4a54274c9522345987765432100000014244070c101820202fdbb156950b998766543210000040405fb762ad2a1365498f161c2b1a20000000016284880e182840608080cd8b0de91555555e90000000e182840608080cd8b0deb762ad4
-def p39 : Nat := 0x4bc2800025de800012ede00009764043296af000015d4c0000ae900000573d0056c59c001300cdc0050826e0024413700002b960032e349800990a480028812400124092000015c6408911a26004d0511001461880009304400000ae0a111d4cff0025c27e800a003f4004801fa000056f2067ca6760012a1ba4004f01d2002380e900002b6f022ef336000940daa002740d50011a06a800015b280944558a000056ba0228245b000015aac0920914e000a969c00002b48800065a1800022cf60000d67000006b328000359680001ac9e0000d64400004b1c8000258b800012c460000961800004b0680136102c005480160026400b00112005800015800009e0000002b00000
-def p40 : Nat := 0x120200380600a01001800f9c3d46f0b81301f83405608a0dc178280440740c815016010007ce1ea3785c0980fc1a02b04506e0bc1402203a05405804001f387a8de1702603f0680ac1141b82f0500880e815016010007ce5ca0c00020c63956e092079b004003e79011aa2c44987a0ca144208380600a41181e0340580980c00c008007cf202354588930f4194288410700c01482303c0680b01301801801000f9e4146c8b4a80443214c74254b635c81ff01e0380680c0160280480800e01802802001f3c828d9b5400318930f49561b7a19279000555502003c0700d01802c0500901001c03005004003e7905c5c3002936e2a2dc74db7df6e400155580000220400780e01a0300580a0120200380600a008007cf6254c80800014e0a6ebec95a0005555601c0340600b0140240400700c01401801001f3cbc1558511c20004a0af3e3ae75ba500024924929c01802c0500901001c0300500800800800f9e5d09a90181328400d5df969aeba658190012492494e50160280480800e01802804004004007cf33a55c8e8edd2c20004664b1f28c65300e01401802002003e79752623e4658a610e1d43285702468aca99aaa863004004007cf2ea4c47c8cb14c21c3a8650ae12c20838369cbbcefffec950f4c5d0970f41882703d05e0980f01702203003c038000460780b0100180280400600a01001802002003e787f044007e507a044007e5064036003e505202a003e5058024007e60a209404800fcc1100e808800f982201d00d003f344482f01c007e68ae0ee0f80f809001f34840ae0ee0f80f809001f346c0940ae0b00a007001f346c0940ae0b00a007001f349e8ee18a28c4385f0980e41181400e003e694a1dc314518870be1301c82302801c007cd27a3b8628a310e17c2603904605003800f9a5086e8b71301642282c03003002800f9c50c6f0b81301642282c03003002800f9c50c6f0b81301f82c84505806006005001f388c8c11081741d02402a02802000f9c464608840ba0e812015014010007ce2323044205d0740900a80a008003e71bb2e04c87f0d31221e02e85c0b41602b0540000001b00e01802802001f3ccd14f2243805b8950f21782e85b
-def p41 : Nat := 0x10604840005716022f145004841140111045000057090ab72c100894701011c0404043010100015bd808c86f301210bc804440f200015b9c2060ce101261b7804580de0106037800056d302261b40046c0d0010b034000056c5023f130c04b04c1011c030404300c100015ad8090c6b3012e1ac004780b0010e02c000056a5033f2a8004c069d01200274044009d00015a48208cc8c02271a240478089010e0224000567e004959cc000d6680002597400096520001591c000563c000158c400056260002586c00096100244083c04d400f0125003c045400f0105003c0009604023f100804b0400011c000004300000
-def p42 : Nat := 0x4d8349029054702501470210147000573c00057310005726000571b0005710000570500056fa00056ef04d04ed02900ed02500ed02084eb00056e002a86dd02680dd02280dd00056d204c84d0028c0d0024c0d002082cf00056c404946c102700c102300c100056b604c86b302842b202440b200056a708d48a304906a002680a002280a0000569504e0692029068f025008f020c28e0005683049068002680800228080000567504c0473028007302400730005668000965d00056520005647000563c00056310005626000561b0005610000560504e0602029840002580000
-def p43 : Nat := 0x7f90000000004004007cf0620980f01802a0480700b01201c03005006004007cf05a0880a80e01602403805008008007cf05a0880a80e01602403805008008007cf0900c81201a02a0440700b01201c02803002003e78470580800d0150220380580900e01801801001f3c2503604e0800d0150220380580700a00c01001001f3c2883c0620a01001a02a0440700b01201802002002003e785f0940c4140200340540700b01201c02804004004007cf0dc16c2d057e4555555aaaaaaa4001f3c3505b0b415c2a05109c12c2504808c11021040d6344000000001001c0300500600800800f9e1d4380650b61682b85491555555fffc001f3c3a8700ca16c2d0570a81442704b094120230440000000539770140240400700c01402002002003e78850f01b02c8568d1000000249800001e0380680c0160280480800e01802803002003e7885f70123456789abdf00004924a72e01001c0300500600800800f9e2143f8730d01943105ffac6880000018d1000000000fffc002003e788b10a1e0360590ac14c2804d09411c2284300004924a72e01001c0300500800800800f9e22c428780d81642b053e400015501c0340600b0140240400700c01402002002003e78cc0c1f387d8bc0a7f381a8240280340500800c010007ce06c0840a81101c02c04807006003e782e0420540880e01602403803001f3c2182703404405806004003e784304e0680a81101601801000f9e0d81382003404405806004003e785b07a0a00d01101201401000f9e1281902002a03804805004003e785f0940f4190280400680700900a008007cf0f017c2603d04e0640800a00a008007cf0fe1a42603103e0500700a01001401000f9e1e02f84c06209c0c81001402002802001f3c4908c0e81802f85c8d104924924990000000
-def p44 : Nat := 0x26bb2000ae9c002b9c000ae44002b860835604004b76000adac002b60000ad54002b4a0c65514002b3a0938cdc13803704600dc002b2c0980ca414802904a00a4108029000ac7815a31b04e806c11a01b000ac4027a20e0548c2c13200b044802c002b000
-def p45 : Nat := 0xf7a0680580001602003004006004007cf0600980f01802603c0600900e01401802002003e782d04a0780c00f0180240380500600800800f9e0b41281e03003c0600900e01401802002003e783004e0680880b01201c02803002003e7836abd461840000443214c7f9c0e81782603e0640a01001a0280400600800800800001f3c2483d0580800d0150220380580900c01001802002003e784d0840ec180270400680a81101c02c0480700c01402003004004007cf0ae1201d83004e0800d0150220380580900e0180280400600800800f9e15c2403b828c308000088864298e001f3c308600ba1682b8540a61442784d096124238450002492494e50140240400700c01401802002003e785e0b415c2a05144124a49249c004004007cf0bc1682b8540a213c2604909011822042d634400000000160280480800e0180280400600800800f9e19430860e45555558d220000000000e0180280400600800800f9e194308600ba1682b854
+def p0:Nat:=0xec0d80c80c80c80c80c80b40a40a40a40900800800800800
+def p1:Nat:=0xffffffffffffffe0c000000000000000fffffffffffffff0
+def p2:Nat:=0x14429000510a400005e74000109d00004274000109d000042740001e8f0898423c226108f0898423c226108f00147a04005108100144204005108100144204001567b000541ec001507b000541ec001507b000055d80001076000041d80001076000041d80001076000075a40bb9c5d00e171440051a47000f5508003d042000c10f8002543a000710d80015333000540cc001033000030cb4000c02d000200b4000432a000088a000020280000449c0001e19089840642261019089840640051e0b0014402c005100b0014402c00156050005401400150050005401400015000000400000010000000400000010000
+def p3:Nat:=0xa142850a142850000000000000000000000000000000000000000000000000000022608982260898226088422108842210884221088422108842210884221088400000000000f3cf3cf3cf3cf3cf3cf3c000a5294a5294a5294a52800000002ee1770bb85dc2ee1770bb85dc2ee1770bb85dc2ee1770bb8bb8bb8bb8bb8000000000000000000000000000000000834834834834834834834834000000000000000000000000cd334cd334cd334cd334cd334cd0000000000000a5294a5294a5294a5000dd00000000000000bbbbbb00000000009999999999000000ffffffffffc0b40000000000924924800000924920000000aaaaaaa0f8000000000000000000000000000000000000000000008982260898226088422108842210884221088422108842210884221088400000000000f3cf3cf3cf3cf3cf3cf3c000a5294a5294a5294a5280
+def p4:Nat:=0x898031822600c600143ae000500b8001402e000500b8001402e00050eaa0abe02a82af80aa0abe02a82af80aa08983278226009e08980278226009e089802780050e9000140240005009000140240005009000051a28001408a00050228001408a00050228001408a000539f01770d6f02ee318c0384c5700142934005004d000f1520002f44400091100001b43c0006c0f000143390003ccd8000f0360002c0d800073330000ccc00003030000048b80001e200abe00802af80200abe00802260c14089800502260014089800500050e060014001800500060014001800146000005000000140000005000000140000
+def p5:Nat:=0x88422108842210884221088422100000000000000000000000000000000000000000000000000000000000000000002aa8aaa2aa8aaa2aa889889889889889889889889889889889889889800000000088422108842210884221088422108842210884221088422100000000f3cf3cf3cf3cf3cf3cf3cf000000000ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae49c44e227113889c4000000000000000000000000000000000000bb8bb8bb8bb8bb8bb8bb8bb8000000000000000000000000834834834834834834834834834834834000000000000000cd334cd334cd334cd334cd334cd334cd33400000a5000000000000000000dddddd0000000000bbbbbbbbbb0000009999999999999900fc0000000000b6db6da00000924920000000924924924900aa800000000000000000000000000000000000000000000000abdeaf7abdeaf789889889889889889889889889889889889889800000000088422108842210884221088422108842210884221088422100000000f3cf3cf3cf3cf3cf3cf3cf00
+def p6:Nat:=0x2380a280010c051400000a67800090413c00025e19d80011f04ec000878276000005332000e346960002291ca40008f02520004381290000029900103a93468001158e2e00047c11700021e08b8000014c380c3d61a100008b45060002400830001100418011d225fa0a26d4cf700046627a80012303d40008981ea00040c0f50000029760000014b8c00000a5b40000052d100000296402098fb30800000a5720000052b00000029538000014a78104c7d93000000548e000002a4201889eb1f81438ad8f000000546e000002a3202031eb17800000a8a800000544a051d4a72180022719000008c8c7a00000543305132e71600022918a40008e845000000541e06154060c00022b18540008f802a00000540b08237a60280022d100c0009000060008166000
+def p7:Nat:=0x502410070300c0200cdd4226e15c258f45f800006830160a048200e060180401ddc6d2a24e4ee250900524d45565d865aaf0012492494e50602c14090401c0c050200c0401006b6bf1f78c0000423d9867aedb6b9e200024924929c06830160a048200e06028100602008035b5f89118014a39da30d77db2ae10015555bfc753618cb451240fc6c2d1206c2409001ea8d014000219061daf3db4b6190005555008035b5f8fbad809d3b19072180802c12060200c0401006b6bf1f75b013a76320e43010058240c04018080200d6d7e3eeb60274ec641c860200b0481808030100401adafc7dd6c04e9d8c8390c0401609030100602008035b5f48d35135a2802d5762922712008035b5f8fbad809d3b19072180802c1006028100602008035b5f8fbad809d3b19072180802c1006028100602008035b5f8fbad809d3b19072180802c1006028100602008035b5f48d35135a2802d5762922712004009de3d7758d52912390bd27476190390601002c08018050100300801002778f5dd6354a448e465b4dd2c02d6828bb1c6ea1f5ea4850011cf65795529369e018050100300801002778f5dd6354a448e42f49d1d8640e4180400b020060140400c02004009de3dad628518a44d68a00b55d8a40100300801002778f5dd6354a448e42f49d1d8640e4180400b020060140400c0200400b7e9c8b1cf4464b17003ce265aea14586f592200924924a72e924924924918050110380c02808018050100300801002dfa722c6688c962e0079c4cb5d428b0deb20012492494e5fffe060140440e0300a020060140400c0200400b7e9cb5a40d3d40117e9bfaffedeb00024924929c07018050110380c02808018050100300801002df5c60011d06896e8bf0d309100015555bda220000a72e
+def p8:Nat:=0x47016900043016900000575e00090435d0004bc55b00047c15b00043c15b0000057500212d0d4a0008a874700047814700043814700000573c031eacd360008b053400047c13400043c134000005729042abcd230008b852100048012100044012100000571606375cb110008d050f00048c30e00044c10e00040c10e0000057030000056f80000056ed0000056e20000056d7053200ad20000056c70000056bc0000056b10000056a6053200aa100000569600000568b031a7ac8500002d67a00000566f000005664050c92c5e000005653000005648052658e410008a063e00047023d000005632062a7cc2c0008a862900047802900000561e0846f0c180008b041600047c01600000560b083324c050008b84030004800030008126000
+def p9:Nat:=0x140240400700c01401000f9e668a79121c02dc4a8797fff9000000001a0300580a0120200380600a008007cf3b8630a491168b04000031572192592171600024924929c01802c0500901001c0300500800c01001001f3cd615e89118014a39da30d77db2ae10015555b01a0300580a0120200380600a01001802002003e79ac8901810094579f2e7cef6b600005555601c0340600b0140240400700c01402003004004007cf1e9630046674e9dfee21e40015558000002003e79ac2bc478750bf1381d43183802e03c0500800a00c01001001f3cd615e23c3a85f89c0ea18c1c01701e0280400500600800800f9e6b0af11e1d42fc4e0750c60e00b80f01402002803004004007cf3585788f0ea17e2703a86307005c0780a01001401802002003e79ac300267378d1b6bade203002003e79ac2bc478750bf1381d43183802e03c0500700a01001802002003e79ac2bc478750bf1381d43183802e03c0500700a01001802002003e79ac2bc478750bf1381d43183802e03c0500700a01001802002003e79ac300267378d1b6bade203002003e7a76478770c614922238c5e09c0ea18c1c01701e0280380500800c01001001f3d3b23c3b8630a491185e7d67cc00a51d929aea99ff8a9b1191d23044fc838d91642483585905c0340280000e01402003004004007cf4ec8f0ee18c292444718bc1381d43183802e03c0500700a01001802002003e7a769d010008949d72b712724a6a00800c01001001f3d3b23c3b8630a49111c62f04e0750c60e00b80f01401c0280400600800800f9eb794da2b6688c962e0079c4cb5d428b0deb20012492494e5fffe02e04c0800d0160240380500800c01001001f3d6f29bb5a40d3d40117e9bfaffedeb00024924929c03605c0981001a02c0480700a01001802002003e7ade5c60011d06896e8bf0d309100015555b03a06c0b8130200340580900e01402003004004007cf0a33c610735400f65d6dc54600055556bb44400014e5
+def p10:Nat:=0x83e073c071c063a061a061a061a061a061a061a061a05380518051805180518051805180436041604160416048e0c4a0a4609240904082207200700070007000
+def p11:Nat:=0xff000000fffffffefffffff0fffe0000ffffffe000000000000000ccccccccbbbbbbbbaaaaa9555555500000aa95555555400000fffffff080000000c0000000
+def p12:Nat:=0x818081808180818081807360716071607160716071606340614061406140614061406140614061406140532038a0c460b240a220920090009000900090009000
+def p13:Nat:=0xff000000fffffe00ffffffe0221111111110000000000000bbbbbbbbaaaa955555555550fffffc00fffff000ffffff00
+def p14:Nat:=0x5100288015b41258082b039501c280e14070a038501c280e14070a0385018a40c1206090304818240c1206090304818240c12060902940121016460a2204908208010000
+def p15:Nat:=0x5b6db6db6db6db6db6db6dffe00000ff800000ffffffe0ffffffc0fffffffc10000888888888888888888888888888f8000000c0000000e0000000ff800000
+def p16:Nat:=0x5ff400156f7000057c800017eb001443ac00156e50000578000017d90014436400510d90014436400510d900055b4c00150d30005434c00150d30005434c00015ce0000433800010ce0000433800010ce00005f1c00510c70014431c00510c70014431c00156c10005430400150c10005430400150c1000056f000010bc000042f000010bc000042f00001eae089842b80051ea000144280001569a00054268000109a00005e4c000178c000079f8000177700005dc00001e62000079500001e46001478e000017310000788c000171c00007838226100e08984038226100e089840380051e000014400000510000
+def p17:Nat:=0xa142850a142850f3cf3cf3cf3cf3cf00000000a5294a5294a5294a00000000000000000000000000000050f3c000000000000000000000a5294a52800000000000000000000000000000000a142850f3cf3cf3cf3cf3cf3cf00000a5294a5294a5294a50000000000000000000000000000050f3cf3cf3cf3cf3cf3cf00000a5294a5294a5294000000000000000000000000000000000000000000022608982260898226088422108842210884221000000000000000000000000000000000000f3cf000000000000000000000000000000000000000000002850a1400000002850a140000000285001400500000000000000000022608982260898226001400500140050a0000000002850a142850a00000000000000142850a142850a00000000000000000000000226089822608982260898226089822608982260898226001400500140050014005001400500140050014005001400000000000000000000000000000000000000000000008982260898226088422108842210884221088422100000000000000000000000000000a14285000000000000000000000000022608982260898226089822608982260898226001400500140050a142850a142800000000000000000000000898226089822608982260898226089822608982260898226088422108842210884000000000000000000000000000000000000000
+def p18:Nat:=0x1442b00156a600542980150a600542980015a100042840010a100042840010a10005e6805109a014426805109a0055a500150940054250015094005425000158f000423c00108f000423c001a850c842143210850c8421432108501469ec05107b01441ec05107b01441ec01567500541d401507500541d401507500055c000107000041c000107000041c000107000041c0001e620007950001e4600078e0001e2a0005c8c001e150005c38001707014401c051007014401c051007014401c001700000400000100000040000010000
+def p19:Nat:=0xf3c000000000000000000000a5294a5294a5294a000000000000000000a142850a142850f3cf3cf3cf3cf3cf3cf00000a500000000000000000000000000000000000320c8320c8320c8320c8320b42d0b42d0b42d0b42d0b4000000000000000000f3cf3cf3cf3cf3cf00000000a5294a5294a5294a00000000000000000000000000000000898226089822608982260898005001400500140050000000000000000002260898226089822608980050014005001400500140050000000000000000000000000000089822608982260898226089800500140050014005001400500140000000000000000000000000000000089822608982260898226089822608982260a142850a142850a140000000000000000000000000898226089822608982260898226089822600140050a142850a142850a142800000000000000000000000a142850a142850a000000000000000000000000000
+def p20:Nat:=0x438000010e00000438000010e000005f6400017d200005f2c00017c400005ef400156b7000056c80001ea40898429022610a40898429022610a400147a58005109600144258005109600055a40001509000054240001509000054240000158b0000422c000108b0000422c0001e7d089841f4226107d089841f40321d7000c841c0032107000c841c0032107000146998005106600144198005106600144198001566000054180001506000054180000155b0000416c000105b0000416c000105b000079340001746000078e000017310000788c000171c00007838000170700005c0000510000014400000510000
+def p21:Nat:=0x50a142850a142850a142850a1428142850a142850a142850a00000000000000000000050a142850a142850a142850a1400000000000000000000000000142850a142850f3cf3cf3cf3cf00000000000a5294a5294a5000000000000000000000000000000000000000000000022608982260898226088400000000000000000000000000000000000000000000000000000f3cf3cf3cf3c000000000000a000000000000000000000000000000000000000000000000000000898226089822608982260fa07d03e81f40fa07d03e81f40fa07d03e81f40fa07d00000000b42d0b42d0b42d0b42d000000000000000000000f3c000000000000000000000a5294a5294000000000000000000000000000226089822608982260898226089822608980050a142850a142850a140000000000000000000000000000226089822608982260898226089822600140050a142850a1428500000000000000000000008982260898226089822608982260898226001400500140050a142850a1400000000000000000000000000002260898226089822608982260898226089822608980050a142850a142850a1428500000000000000000000000142850a142850
+def p22:Nat:=0x44c21f80051ee0000ab6a000057280003d5c00510ae000085700007a4800a3cec001566a0000ab0000041800003c8822610441130822089841100643a54032102a019081500c840a806420540051a16002880b0014405800a202c001560a000a80500054028002a014001500a0000a800
+def p23:Nat:=0x88422108842210884221088400000000000000000000000000000000f3cf3cf3c000000000000000a5294000000000000000000000089822608982260898226089822608982260898226001400500002260898226089822608982260898226089822608982260898226088422100000000000000000000000000000000000000000000000000f3cf3cf3cf00000000000000a5294a5294a52940000000022608982260898226089822608982260898226089822608982260fa07d03e81f40fa07d03e81f40fa07d000000000000000000000b42d0b4000000000000000000000000000000000f3cf3cf3cf3cf3cf3c000000a5294a52940000000000
+def p24:Nat:=0x143ac40028755000146a700029d400abe0280002874c8001469600029d1e0abe023c157c04782af808f055f011e00143a20002804400050088000a011000140220000a342800140850002810a00050214000a04280014e7e055f00fc0abe01f8157c03f02af807e000a1cee001401dc002803b80050077000a00ee000519d0000a03a00014074000280e8000501d0000a73682af806d044c18ce0898019c002873000050060000280c000053964002872900050e4b000a1c88001438f4002871b00050e2f000a1c5008983088002870d80050e14000a1c1a00143818157c00302af8006055f000c0abe0018113060002260000044c00000
+def p25:Nat:=0xaaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa000000000000000000f3cf3cf3cf3cf3cf3cf0000000000000000000000000000000000000000000000000000000002ae4aaa2aa80000000000000000000000000000000000000000000000000f3cf3cf3cf00000000000000000000000000000000000000000000000000000000ab92ae4ab92ae4aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa00000000000f3cf3cf3cf3cf3cf3cf3c00000000000000000000000000000000000000000000000000000002ae4aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa00000000000f3cf3cf3cf3cf3cf3c000000000000000000000000000000000000000000002ae4ab92ae4ab92ae4898898898898898898000000000000000000000000000000884221088400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ab92ae4aaa2aa800000000000000aaa2aa8aaa2aa800000000000000aaa2aa8aaa2aa8000000000000000002aa8aaa2aa8aaa2aa888422108842210884000000000000000000aaa2aa8aaa2aa8aaa2aa8aaa00000000000000000000000000002aa8aaa2aa8aaa2aa8aaa2aa8aaa00000000000000000000000000002aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa88842210884221088422108842210884221088422108840000000000000000000000000000000000000000000000aaa2aa8aaa2aa8898898898898898898898898000000000000000000000000884221088422100000000000000000000000000000000000000000000002aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa888422108842210884221088422108842210884000000000000000000000000000000000000000aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8898898898898898000000000000000000000000000000000
+def p26:Nat:=0xabe03e80050eec001403b000500ec001403b000146e60005039800140e60005039800140e600053b602af80d80abe03602af80d800143b2800500ca0014032800500ca0014032800146c40005031000140c4000503100014eb60abe02d82af80b60abe02d82af80b600c83aa003200a800c802a003200a800c802a00050a9e00140278005009e00140278005009e00051a600014098000502600014098000502600014e8a0abe02282260c7e001439c00050e62001439500050e46001438e00050e2a001438700050e0e0abe00382af800e0abe00382af800e0abe00380050e000014000000500000014000000500000
+def p27:Nat:=0xaaa2aa80000000000000000000000000000000000000000000000000f3cf3cf3cf3cf3cf3cf000000000000000000000000000000000ab92ae4ab92ae4ab92ae4ab92ae4aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa00000000000f3c0000000000000000000000000000000000000000000002ae4ab92ae4ab92ae4ab92ae4ab92ae49f627d89f627d89f627d89f627d89f60000000000000000000000000b42d0b42d0b42d0b42d0b42d0b40000000000000f3cf3cf3cf3cf3cf3cf00000000000000000000000000000000000000000002ae4ab92ae4ab92ae489889889889889889889889889889889889889889889800088422108842210000000000000000002aa8aaa2aa8aaa2aa8aaa22108842210884221088422100000000000000000000000000000aaa2aa8aaa2aa8aaa2aa8aaa221088422108842210884221088400000000000000000000000000000000aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa88842210884221088422108842210884221000000000000000000000000000000000000aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa88842210884221088422108842210884221088422108840000000000000000000000000000000000000000000000aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa00000000000000000000000000000000000000000000000000000
+def p28:Nat:=0x50292000a052400140a48002814900053a76000a74b40014e8f800a1d1100143a06002873d4001467780029ce10abe01c2157c03842af8070855f00e1089831aa11300354226006a844c00d50014398e0028031c0050063800a00c70014018e000a33040014060800280c100050182000a72cc2af8059855f00b30abe01661130629c2260053844c00a70898014e1130029c0320d4d0064009a00c8013401900268032004d000a14900014012000280240005004800028c8a00050114000a0228001404500029c7c089830e0002871880050e2a000a1c4600143870002870a80050e0e000a1c0e00143800157c00002af8000055f00000
+def p29:Nat:=0x2ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab9003c00f003c00f003c00f003c00f003c00f003c00f0000000000000000000000000000000000000000002ae4ab92ae4ab92ae4aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa800000000000000000000000000000000000000000000000000002aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa0000000000000000000000000f3cf3cf3cf3cf3c000000000000000000000000000000000000000000000002ae4ab92ae4ab92ae489800000000000000000000000000000000000000000000088422108842210884221088422100000000000000000000000000000f0000000000000000000000000000000000000000000000000000000000ab92ae4ab92ae4ab92ae4898898898898898898898898898898898898898898000000fa07d03e81f40fa07d03e81f4000000000000000000000000000b42d000000000000000000000000000000000000f3cf3cf3cf3c0000000000000000000000000000000000000000000000000000000000000ab92ae489889889889889889889889889889889889889889889800088422108842210884221088422108842210000000000000000000000000000000000000002aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa88842210884221088422108842210884221000000000000000000000000000000000000aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8884221088422108842210884221088422100000000000000000000000000000000000000000000002aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa22108842210884221088422108842210884221088422100000000000000000000000000000000000000000000002aa8aaa2aa8aaa2aa8aaa2aa8
+def p30:Nat:=0x2af80930898321c0050e79000519cc0014e650898019400500650014395c2260c4b001438f40014637000500dc0014e290abe00a42af80290abe00a42260c1d08980074226001d08980074226001d00c83440032001000c8004003200100014281800500060014001800500060014001800146000
+def p31:Nat:=0x89889889889889889889800000000000000000000000000088422108842210884221000000000000000000000000000000000000f3cf3c0000000000000000000000000ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4893224c0002aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa8aaa2aa889889800000000000000000000000000000000000000000088422108842210884221088400000000000000000000000000000000f3cf3cf3cf3cf3cf3c0000000002ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4ab92ae4898898898898898898898898898898000000000000000000fa07d03e80000000000000000000000000000000000000000000b42d0b42d0b42d0b42d0b42d0b42d00000000000f3cf3cf3cf3c000000000000
+def p32:Nat:=0x144d40000512d00001449401e2111d04008ac60170351100039c442001e75100003500400008bc4fe0012103f8004440fe00ca543d8014dcaf1002310bc0004880f00011203c003a750e80062f3388008cc4e00012303800044c0e0000014b5c22ab0cd10022d133c004800cf00110033c000052c6044a53300008a46bd0011e02f4004380bd000014ad008094cae002271aac004740ab0010d02ac000052a2023012278000052950238422440000528800206aa0c20e2cc7d0018339d80000506e0000141980000525d0000141540000524c00001490c0000523a0000148c40000522800001487c00005216000014834008d460a0012900280046400a001090028000052010023b0800004b00000
+def p33:Nat:=0xa09080706050200f7e0ba9a806a584739312a241f1b170d060200f7e0ba9a806a584739312a241f170d060200f7e0bafcdbbea58d78695b4e423322140900fb694200846a8573cbd20c1302f6be906a4b321c0c05010002070f29231910090400ffd0a9886c543d2a1e7e7063574c4137291c110800ffcca07a000555569f9285786b5e5144372a1b0d00fac291a80443214c74254b635c81ffc6b7a8998a7b6c5d4e3f301f0f00f8beb5400318930f49561b7a192790005555088401e0e06830160a048200e0601804017974d100002159a33ebdf37ba10015555b07034180b050241007030100401005e6ad18ad934500e662a6ec72c6eaa40012492494e50602c14090401c0c05018080200bacda04d695524025059b7e292596592200924924a72e058281208038180a0301004019eac479dcc6e310013579b9888803010060200802ed327d3314e883b198b04c3579bdbaabbb9740010040176993e998a7441d8cc582610872319bd861000000443214c774c0c0044254764a6cb298da588ce17284470c14203040403fa60700802807006a210600581b06005e160500a64e1605008c3e1504008c3e110400230641102001627a2088818030042d627a41220c0300db975a2f170a0300db975a1785c140300501e2c853228c44f1e0982e0a018029af1642991462278f04c170500c014078b214c8a3113c78260b8280600a2b81749a2d91c5c1a0701c0400a2b81749a2d91c5c1a0701c0400a2b81749a4016c8e2e0d0380e020046d86862f8f04c170601804008db0d0c5f1e0982e0c03008011b61a18be3c1305c1806010037b729a401aa933d17cbc5c2d160ac5400000000029c0381806010066ea11370ae12c7a2f978b85a0001
+def p34:Nat:=0x2082e700028df02624db02420db02220db00028d3085c5ce02583cb02380cb02180cb00028c304622c102420c102220c100028b9084e6b3024c3b0022c0b002082ae00028a602564a202360a202160a2000289a047c298025829602380960218096000288e048438b025c388023c088021c0880002880048c37d026037a024007a022007a00028720a4a66c025c369023c069021c06900028610002958000285000027490002742000283a0002832000282a0002822000281a0002812028a40e026a00e024a00e022a00e020620c0002804047c2020258200023800002180000
+def p35:Nat:=0x1362718092078804501c402080e2000136e00009b580004f9e00027c800013e080009ee80004f6600027ac0233155009202a8045015402042a800013d080950e78046813c021409e00013cb8099924c048c126022609301020c900009e2c04b07100238088010c0440000a20008c44fc024207e011103f04489ddc0d008e6025446f011a037808501bc00050ce046e3640124131008a0188040c2c20002859012a22a808d015404280aa000284d022f1258090012c04400960002843000141d800098d40004e5c0002628000139080009c680005024000270b0001401811b88040498200022c0000
+def p36:Nat:=0xedcba9877654321080000810329df6564cf30a20718408102e8d63cc2881850c102e465878c142030506040496694d96243c60a1018202020242d426cb121e305080e10101012dba8426cb121e30406080c1010149eb25284d96243c60a0e14182020304b64a509b2c3c60a1018283040406fb96ec5591555555aaaaaa9001aee5bb15694f992e4c78b0e0bfb1a200000000101c3040608080edc735cb762ad2eccba98765432100fff801db8e6b96ec55a53e64b931e2c3fac6880000000a09080706050302010086796d5a5754e4000155efbb2dca72a0b85e98e121203f70800000000000012387655432100000000807060403020100868074696663605dd63440000009e4000000fff801008c86796d5a5754514e4b48464442876554321000000008070605030201008c86796d5a575451900005550e0d0c0b0a090807060503020100cd6200fdbe55003726160f0c0a080602003789648f30a204040be25923cc1420201011141b243038302022286d648c1c3040de885b48c1c30202e3e526c90a0c0c08096cd0961e28303020304b7ccd4a1363c50603010079604d3e281a110b0603010080d5359202a3c5890c0c080f3826b2281a110b0906030100938d7561605d5ae45555558000
+def p37:Nat:=0x2c49f40002db8000b680002d88000b5c020f9600c46d30002f30000bc50002ef8000bb7020bac8000bab015889c04e027011809c000ba0016887005201c012807004201c0002e54056992013a0480468120002e2c09e109015241c04c807011201c000b800
+def p38:Nat:=0x8042471440810319df65440d2881840c2040ba67d940d2881840c2040ba67d940d2881840c2040c686d230a206102040dedfa63100012345678c414618400004432190a0129f2d426cb121e305070a10182020274378c5421365890f18284070c14203040405892f18a8426cb121e305080e182840608080b125e3182ce41040000443214c7018b0deb762ad4a54274c9522345987765432100000014244070c101820202fdbb156950b998766543210000040405fb762ad2a1365498f161c2b1a20000000016284880e182840608080cd8b0de91555555e90000000e182840608080cd8b0deb762ad4
+def p39:Nat:=0x4bc2800025de800012ede00009764043296af000015d4c0000ae900000573d0056c59c001300cdc0050826e0024413700002b960032e349800990a480028812400124092000015c6408911a26004d0511001461880009304400000ae0a111d4cff0025c27e800a003f4004801fa000056f2067ca6760012a1ba4004f01d2002380e900002b6f022ef336000940daa002740d50011a06a800015b280944558a000056ba0228245b000015aac0920914e000a969c00002b48800065a1800022cf60000d67000006b328000359680001ac9e0000d64400004b1c8000258b800012c460000961800004b0680136102c005480160026400b00112005800015800009e0000002b00000
+def p40:Nat:=0x120200380600a01001800f9c3d46f0b81301f83405608a0dc178280440740c815016010007ce1ea3785c0980fc1a02b04506e0bc1402203a05405804001f387a8de1702603f0680ac1141b82f0500880e815016010007ce5ca0c00020c63956e092079b004003e79011aa2c44987a0ca144208380600a41181e0340580980c00c008007cf202354588930f4194288410700c01482303c0680b01301801801000f9e4146c8b4a80443214c74254b635c81ff01e0380680c0160280480800e01802802001f3c828d9b5400318930f49561b7a19279000555502003c0700d01802c0500901001c03005004003e7905c5c3002936e2a2dc74db7df6e400155580000220400780e01a0300580a0120200380600a008007cf6254c80800014e0a6ebec95a0005555601c0340600b0140240400700c01401801001f3cbc1558511c20004a0af3e3ae75ba500024924929c01802c0500901001c0300500800800800f9e5d09a90181328400d5df969aeba658190012492494e50160280480800e01802804004004007cf33a55c8e8edd2c20004664b1f28c65300e01401802002003e79752623e4658a610e1d43285702468aca99aaa863004004007cf2ea4c47c8cb14c21c3a8650ae12c20838369cbbcefffec950f4c5d0970f41882703d05e0980f01702203003c038000460780b0100180280400600a01001802002003e787f044007e507a044007e5064036003e505202a003e5058024007e60a209404800fcc1100e808800f982201d00d003f344482f01c007e68ae0ee0f80f809001f34840ae0ee0f80f809001f346c0940ae0b00a007001f346c0940ae0b00a007001f349e8ee18a28c4385f0980e41181400e003e694a1dc314518870be1301c82302801c007cd27a3b8628a310e17c2603904605003800f9a5086e8b71301642282c03003002800f9c50c6f0b81301642282c03003002800f9c50c6f0b81301f82c84505806006005001f388c8c11081741d02402a02802000f9c464608840ba0e812015014010007ce2323044205d0740900a80a008003e71bb2e04c87f0d31221e02e85c0b41602b0540000001b00e01802802001f3ccd14f2243805b8950f21782e85b
+def p41:Nat:=0x10604840005716022f145004841140111045000057090ab72c100894701011c0404043010100015bd808c86f301210bc804440f200015b9c2060ce101261b7804580de0106037800056d302261b40046c0d0010b034000056c5023f130c04b04c1011c030404300c100015ad8090c6b3012e1ac004780b0010e02c000056a5033f2a8004c069d01200274044009d00015a48208cc8c02271a240478089010e0224000567e004959cc000d6680002597400096520001591c000563c000158c400056260002586c00096100244083c04d400f0125003c045400f0105003c0009604023f100804b0400011c000004300000
+def p42:Nat:=0x4d8349029054702501470210147000573c00057310005726000571b0005710000570500056fa00056ef04d04ed02900ed02500ed02084eb00056e002a86dd02680dd02280dd00056d204c84d0028c0d0024c0d002082cf00056c404946c102700c102300c100056b604c86b302842b202440b200056a708d48a304906a002680a002280a0000569504e0692029068f025008f020c28e0005683049068002680800228080000567504c0473028007302400730005668000965d00056520005647000563c00056310005626000561b0005610000560504e0602029840002580000
+def p43:Nat:=0x7f90000000004004007cf0620980f01802a0480700b01201c03005006004007cf05a0880a80e01602403805008008007cf05a0880a80e01602403805008008007cf0900c81201a02a0440700b01201c02803002003e78470580800d0150220380580900e01801801001f3c2503604e0800d0150220380580700a00c01001001f3c2883c0620a01001a02a0440700b01201802002002003e785f0940c4140200340540700b01201c02804004004007cf0dc16c2d057e4555555aaaaaaa4001f3c3505b0b415c2a05109c12c2504808c11021040d6344000000001001c0300500600800800f9e1d4380650b61682b85491555555fffc001f3c3a8700ca16c2d0570a81442704b094120230440000000539770140240400700c01402002002003e78850f01b02c8568d1000000249800001e0380680c0160280480800e01802803002003e7885f70123456789abdf00004924a72e01001c0300500600800800f9e2143f8730d01943105ffac6880000018d1000000000fffc002003e788b10a1e0360590ac14c2804d09411c2284300004924a72e01001c0300500800800800f9e22c428780d81642b053e400015501c0340600b0140240400700c01402002002003e78cc0c1f387d8bc0a7f381a8240280340500800c010007ce06c0840a81101c02c04807006003e782e0420540880e01602403803001f3c2182703404405806004003e784304e0680a81101601801000f9e0d81382003404405806004003e785b07a0a00d01101201401000f9e1281902002a03804805004003e785f0940f4190280400680700900a008007cf0f017c2603d04e0640800a00a008007cf0fe1a42603103e0500700a01001401000f9e1e02f84c06209c0c81001402002802001f3c4908c0e81802f85c8d104924924990000000
+def p44:Nat:=0x26bb2000ae9c002b9c000ae44002b860835604004b76000adac002b60000ad54002b4a0c65514002b3a0938cdc13803704600dc002b2c0980ca414802904a00a4108029000ac7815a31b04e806c11a01b000ac4027a20e0548c2c13200b044802c002b000
+def p45:Nat:=0xf7a0680580001602003004006004007cf0600980f01802603c0600900e01401802002003e782d04a0780c00f0180240380500600800800f9e0b41281e03003c0600900e01401802002003e783004e0680880b01201c02803002003e7836abd461840000443214c7f9c0e81782603e0640a01001a0280400600800800800001f3c2483d0580800d0150220380580900c01001802002003e784d0840ec180270400680a81101c02c0480700c01402003004004007cf0ae1201d83004e0800d0150220380580900e0180280400600800800f9e15c2403b828c308000088864298e001f3c308600ba1682b8540a61442784d096124238450002492494e50140240400700c01401802002003e785e0b415c2a05144124a49249c004004007cf0bc1682b8540a213c2604909011822042d634400000000160280480800e0180280400600800800f9e19430860e45555558d220000000000e0180280400600800800f9e194308600ba1682b854
 end PackedRepeatRibbonPort
 namespace PackedSmallRibbonPort
-def read (b p i : Nat) : Nat :=
-  (p >>> (i*b)) % (1 <<< b)
-def atIndex (n block ob rb pb sb tb header data i : Nat) : Nat :=
-  if i<n then
-    let h := read (ob+rb+pb+sb+tb) header (i/block)
-    let r := read rb (h >>> ob) 0
-    let j := i%block
-    let y := (data >>> ((h % (1 <<< ob))+j*r)) % (1 <<< r)
-    let v := read pb (h >>> (ob+rb)) 0
-    if sb=0 then v+y else
-      let s := read sb (h >>> (ob+rb+pb)) 0
-      let t := read tb (h >>> (ob+rb+pb+sb)) 0
-      let gain := y + (if v%2=0 then v/2 else 0) +
-        (if s%2=0 then s/2*j else 0) +
-        (if t%2=0 then t/2*(j*(j-1)/2) else 0)
-      let loss := (if v%2=1 then v/2 else 0) +
-        (if s%2=1 then s/2*j else 0) +
-        (if t%2=1 then t/2*(j*(j-1)/2) else 0)
-      gain-loss
-  else 0
-def rows (n block ob rb pb sb tb header data : Nat) : List Nat :=
-  (List.range n).map (atIndex n block ob rb pb sb tb header data)
+def read(b p i:Nat):Nat:=
+ (p >>> (i*b))%(1 <<< b)
+def atIndex(n block ob rb pb sb tb header data i:Nat):Nat:=
+ if i<n then
+  let h:=read (ob+rb+pb+sb+tb) header (i/block)
+  let r:=read rb (h >>> ob) 0
+  let j:=i%block
+  let y:=(data >>> ((h%(1 <<< ob))+j*r))%(1 <<< r)
+  let v:=read pb (h >>> (ob+rb)) 0
+  if sb=0 then v+y else
+   let s:=read sb (h >>> (ob+rb+pb)) 0
+   let t:=read tb (h >>> (ob+rb+pb+sb)) 0
+   let gain:=y+(if v%2=0 then v/2 else 0) +
+    (if s%2=0 then s/2*j else 0) +
+    (if t%2=0 then t/2*(j*(j-1)/2) else 0)
+   let loss:=(if v%2=1 then v/2 else 0) +
+    (if s%2=1 then s/2*j else 0) +
+    (if t%2=1 then t/2*(j*(j-1)/2) else 0)
+   gain-loss
+ else 0
+def rows(n block ob rb pb sb tb header data:Nat):List Nat:=
+ (List.range n).map (atIndex n block ob rb pb sb tb header data)
 end PackedSmallRibbonPort
 set_option Elab.async false
 set_option linter.all false
@@ -1597,202 +1620,201 @@ set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace Iris71.Certificate.Corridor.Auction.Port
 open Iris71.Geo Iris71.Geo.Radial Iris71.Dual
-variable {b : Bounds} {u : Ticket} {n x y a k : ℕ} {N E : ℚ} {w : ℕ → Bounds}
-def height (E : ℚ) (x y i : ℕ) (s : ℚ) :=
-  floorG E x y/2 + E*Plane.a θ*i/(2*s)
-structure Bid (r : Bounds) (E : ℚ) (x y a k : ℕ) (N : ℚ) : Prop where
-  cls : r.family = family x y k
-  limit : N ≤ val r.fee
-  G : val r.G ≤ floorG E x y
-  H : val r.H ≤ height E x y k Lines.B
-  J : val r.J ≤ height E x y a Lines.A
-  g : val r.g*N ≤ floorG E x y
-  h : val r.h*N ≤ height E x y k Lines.B
-  j : val r.j*N ≤ height E x y a Lines.A
-  paid : r.z = 0 ∨ (Plane.fee θ x y / θ + 1 ≤ r.tick ∧ val r.z*N ≤ Lines.B*Plane.fee θ x y)
-def test (r : Bounds) (u : Ticket) (n : ℕ) :=
-  decide (r.family = family u.x u.y u.bl ∧ family u.x u.y u.bl = family u.x u.y u.bh ∧
-    u.rate ≤ r.fee) &&
-  entryOK r.G r.g u.rate (n*numeratorF u.x u.y) (1000*88024) &&
-  entryOK r.H r.h u.rate (n*numeratorSide u.x u.y 276800 u.bl) (1000*denominatorSide 276800) &&
-  entryOK r.J r.j u.rate (n*numeratorSide u.x u.y 3120000 u.al) (1000*denominatorSide 3120000) &&
-  (decide (r.z = 0) ||
-    (decide (numeratorF u.x u.y + 28896 ≤ r.tick*28896) &&
-      entryOK 0 r.z u.rate (276800*numeratorF u.x u.y) (88024*88024)))
-theorem front_num (n d x y k : ℕ) :
-    height ((n:ℚ)/d) x y k Lines.B =
-      (↑(n*numeratorSide x y 276800 k):ℚ)/↑(d*denominatorSide 276800) := by
-  unfold height floorG Plane.fee Plane.a θ Lines.B numeratorSide numeratorF denominatorSide
-  push_cast
-  ring
-theorem back_num (n d x y a : ℕ) :
-    height ((n:ℚ)/d) x y a Lines.A =
-      (↑(n*numeratorSide x y 3120000 a):ℚ)/↑(d*denominatorSide 3120000) := by
-  unfold height floorG Plane.fee Plane.a θ Lines.A numeratorSide numeratorF denominatorSide
-  push_cast
-  ring
-theorem test.sound (h : test b u n = true) :
-    Bid b (↑n/1000) u.x u.y u.al u.bl (val u.rate) ∧
-    family u.x u.y u.bl = family u.x u.y u.bh := by
-  simp only [test,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at h
-  obtain ⟨⟨⟨⟨⟨hc,hf,hn⟩,hg⟩,hh⟩,hj⟩,hz⟩ := h
-  have hg' := entryOK_spec hg (by decide)
-  have hh' := entryOK_spec hh (by decide)
-  have hj' := entryOK_spec hj (by decide)
-  rw [← g_num] at hg'
-  rw [← front_num] at hh'
-  rw [← back_num] at hj'
-  norm_num only [Nat.cast_ofNat] at hg' hh' hj'
-  refine ⟨⟨hc,val_le.mpr hn,hg'.1,hh'.1,hj'.1,hg'.2,hh'.2,hj'.2,?_⟩,hf⟩
-  rcases hz with hz|⟨hz,hk⟩
-  · exact .inl hz
-  refine .inr ⟨?_,?_⟩
-  · rw [fee_num]
-    have h₀ := Nat.cast_le (α := ℚ) |>.mpr hz
-    norm_num [θ] at h₀ ⊢
-    linarith only [h₀]
-  have he := (entryOK_spec hk (by decide)).2
-  rw [fee_num,Lines.B,div_mul_div_comm]
-  push_cast at he
-  norm_num
-  exact he
-variable {x' y' a' k' : ℕ} {N' : ℚ}
-theorem Bid.relax (h : Bid b E x' y' a' k' N') (he : 0 ≤ E)
-    (hp : b.family = family x y k)
-    (hf : Plane.fee θ x' y' ≤ Plane.fee θ x y) (ha : a' ≤ a) (hk : k' ≤ k) (hn : N ≤ N')
-    (hz : b.z = 0 ∨ Plane.fee θ x y ≤ Plane.fee θ x' y' ∨ Plane.fee θ x y / θ + 1 ≤ b.tick) :
-    Bid b E x y a k N := by
-  have hg : floorG E x' y' ≤ floorG E x y := mul_le_mul_of_nonneg_left hf he
-  have hq := div_le_div_of_nonneg_right hg (by norm_num : (0:ℚ) ≤ 2)
-  have hu := mul_nonneg he Dual.slope.ap.le
-  have hh : height E x' y' k' Lines.B ≤ height E x y k Lines.B :=
-    add_le_add hq (div_le_div_of_nonneg_right
-      (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr hk) hu) (by norm_num [Lines.B]))
-  have hj : height E x' y' a' Lines.A ≤ height E x y a Lines.A :=
-    add_le_add hq (div_le_div_of_nonneg_right
-      (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr ha) hu) (by norm_num [Lines.A]))
-  refine ⟨hp,hn.trans h.limit,h.G.trans hg,h.H.trans hh,h.J.trans hj,
-    (mul_le_mul_of_nonneg_left hn (val_nn _)).trans (h.g.trans hg),
-    (mul_le_mul_of_nonneg_left hn (val_nn _)).trans (h.h.trans hh),
-    (mul_le_mul_of_nonneg_left hn (val_nn _)).trans (h.j.trans hj),?_⟩
-  rcases h.paid with hz'|⟨h₁,h₂⟩
-  · exact .inl hz'
-  rcases hz with hz'|hz'
-  · exact .inl hz'
-  have hb : Plane.fee θ x y / θ + 1 ≤ b.tick := by
-    rcases hz' with hz'|hz'
-    · exact (add_le_add_left (div_le_div_of_nonneg_right hz' Dual.slope.pos.le) _).trans h₁
-    exact hz'
-  exact .inr ⟨hb,(mul_le_mul_of_nonneg_left hn (val_nn _)).trans
-    (h₂.trans (mul_le_mul_of_nonneg_left hf (by norm_num [Lines.B])))⟩
-def trace (w : ℕ → Bounds) (accept : Bounds → Bool) : ℕ → ℕ → ℕ → Bool
-  | 0,_,_ => false
-  | d+1,j,m =>
-    let u := w j
-    if u.l = 0 then accept u else
-    trace w accept d (if m%2=0 then u.l else u.r) (m/2)
-theorem trace.sound {accept : Bounds → Bool} {d j m : ℕ}
-    (q : trace w accept d j m = true) :
-    ∃ i, Path w i j ∧ accept (w i) = true := by
-  induction d generalizing j m with
-  | zero => contradiction
-  | succ d ih =>
-    simp only [trace] at q
-    split at q
-    · exact ⟨j,Path.leaf (by assumption),q⟩
-    rename_i h
-    split at q
-    · obtain ⟨i,p,he⟩ := ih q
-      exact ⟨i,.left h p,he⟩
-    obtain ⟨i,p,he⟩ := ih q
-    exact ⟨i,.right h p,he⟩
-def accepts (w : ℕ → Bounds) (n : ℕ) (u : Ticket) (z : ℕ) :=
-  trace w (fun r => test r u n) 16 (firstTag (4+z%4)) (z/4)
-def Covered (w : ℕ → Bounds) (E : ℚ) (x y a k : ℕ) (N : ℚ) :=
-  ∃ j i, 4 ≤ j ∧ j ≤ 7 ∧ Path w i (firstTag j) ∧ Bid (w i) E x y a k N
-theorem accepts.sound {z : ℕ}
-    (h : accepts w n u z = true) (hu : u.covers x y a k) (hn : N ≤ val u.rate) :
-    Covered w (↑n/1000) x y a k N := by
-  obtain ⟨i,hp,ht⟩ := trace.sound h
-  obtain ⟨b,he⟩ := test.sound ht
-  have hc := hu.cls he
-  obtain ⟨rfl,rfl,ha,_,hk,_⟩ := hu
-  exact ⟨4+z%4,i,by omega,by omega,hp,
-    b.relax (by positivity) (b.cls.trans hc.symm) le_rfl ha hk hn (.inr (.inl le_rfl))⟩
-end Iris71.Certificate.Corridor.Auction.Port
+section
+variable{b:Bounds}{u:Ticket}{n x y a k:ℕ}{N E:ℚ}{w:ℕ→Bounds}
+def height(E:ℚ)(x y i:ℕ)(s:ℚ):=
+ floorG E x y/2+E*Plane.a θ*i/(2*s)
+structure Bid(r:Bounds) (E:ℚ) (x y a k:ℕ) (N:ℚ):Prop where
+ cls:r.family=family x y k
+ limit:N≤val r.fee
+ G:val r.G≤floorG E x y
+ H:val r.H≤height E x y k Lines.B
+ J:val r.J≤height E x y a Lines.A
+ g:val r.g*N≤floorG E x y
+ h:val r.h*N≤height E x y k Lines.B
+ j:val r.j*N≤height E x y a Lines.A
+ paid:r.z=0∨(Plane.fee θ x y/θ+1≤r.tick∧val r.z*N≤Lines.B*Plane.fee θ x y)
+def test(r:Bounds)(u:Ticket)(n:ℕ):=
+ decide (r.family=family u.x u.y u.bl∧family u.x u.y u.bl=family u.x u.y u.bh ∧
+  u.rate≤r.fee) &&
+ entryOK r.G r.g u.rate (n*numeratorF u.x u.y) (1000*88024) &&
+ entryOK r.H r.h u.rate (n*numeratorSide u.x u.y 276800 u.bl) (1000*denominatorSide 276800) &&
+ entryOK r.J r.j u.rate (n*numeratorSide u.x u.y 3120000 u.al) (1000*denominatorSide 3120000) &&
+ (decide (r.z=0) ||
+  (decide (numeratorF u.x u.y+28896≤r.tick*28896) &&
+   entryOK 0 r.z u.rate (276800*numeratorF u.x u.y) (88024*88024)))
+theorem front_num(n d x y k:ℕ):
+  height ((n:ℚ)/d) x y k Lines.B =
+   (↑(n*numeratorSide x y 276800 k):ℚ)/↑(d*denominatorSide 276800):=by
+ unfold height floorG Plane.fee Plane.a θ Lines.B numeratorSide numeratorF denominatorSide
+ push_cast
+ ring
+theorem back_num(n d x y a:ℕ):
+  height ((n:ℚ)/d) x y a Lines.A =
+   (↑(n*numeratorSide x y 3120000 a):ℚ)/↑(d*denominatorSide 3120000):=by
+ unfold height floorG Plane.fee Plane.a θ Lines.A numeratorSide numeratorF denominatorSide
+ push_cast
+ ring
+theorem test.sound(h:test b u n=true):
+  Bid b (↑n/1000) u.x u.y u.al u.bl (val u.rate) ∧
+  family u.x u.y u.bl=family u.x u.y u.bh:=by
+ simp only[test,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at h
+ obtain⟨⟨⟨⟨⟨hc,hf,hn⟩,hg⟩,hh⟩,hj⟩,hz⟩:=h
+ have hg':=entryOK_spec hg (by decide)
+ have hh':=entryOK_spec hh (by decide)
+ have hj':=entryOK_spec hj (by decide)
+ rw[←g_num] at hg'
+ rw[←front_num] at hh'
+ rw[←back_num] at hj'
+ norm_num only[Nat.cast_ofNat] at hg' hh' hj'
+ refine⟨⟨hc,val_le.mpr hn,hg'.1,hh'.1,hj'.1,hg'.2,hh'.2,hj'.2,?_⟩,hf⟩
+ rcases hz with hz|⟨hz,hk⟩
+ · exact .inl hz
+ refine .inr ⟨?_,?_⟩
+ · rw[fee_num]
+   have h₀:=Nat.cast_le (α:=ℚ) |>.mpr hz
+   norm_num[θ] at h₀ ⊢
+   linarith only[h₀]
+ have he:=(entryOK_spec hk (by decide)).2
+ rw[fee_num,Lines.B,div_mul_div_comm]
+ push_cast at he
+ norm_num
+ exact he
+variable{x' y' a' k':ℕ}{N':ℚ}
+theorem Bid.relax(h:Bid b E x' y' a' k' N')(he:0≤E)
+  (hp:b.family=family x y k)
+  (hf:Plane.fee θ x' y'≤Plane.fee θ x y)(ha:a'≤a)(hk:k'≤k)(hn:N≤N')
+  (hz:b.z=0∨Plane.fee θ x y≤Plane.fee θ x' y'∨Plane.fee θ x y/θ+1≤b.tick):
+  Bid b E x y a k N:=by
+ have hg:floorG E x' y'≤floorG E x y:=mul_le_mul_of_nonneg_left hf he
+ have hq:=div_le_div_of_nonneg_right hg (by norm_num:(0:ℚ)≤2)
+ have hu:=mul_nonneg he Dual.slope.ap.le
+ have hh:height E x' y' k' Lines.B≤height E x y k Lines.B:=
+  add_le_add hq (div_le_div_of_nonneg_right
+   (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr hk) hu) (by norm_num[Lines.B]))
+ have hj:height E x' y' a' Lines.A≤height E x y a Lines.A:=
+  add_le_add hq (div_le_div_of_nonneg_right
+   (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr ha) hu) (by norm_num[Lines.A]))
+ refine⟨hp,hn.trans h.limit,h.G.trans hg,h.H.trans hh,h.J.trans hj,
+  (mul_le_mul_of_nonneg_left hn (val_nn _)).trans (h.g.trans hg),
+  (mul_le_mul_of_nonneg_left hn (val_nn _)).trans (h.h.trans hh),
+  (mul_le_mul_of_nonneg_left hn (val_nn _)).trans (h.j.trans hj),?_⟩
+ rcases h.paid with hz'|⟨h₁,h₂⟩
+ · exact .inl hz'
+ rcases hz with hz'|hz'
+ · exact .inl hz'
+ have hb:Plane.fee θ x y/θ+1≤b.tick:=by
+  rcases hz' with hz'|hz'
+  · exact(add_le_add_left (div_le_div_of_nonneg_right hz' Dual.slope.pos.le) _).trans h₁
+  exact hz'
+ exact .inr ⟨hb,(mul_le_mul_of_nonneg_left hn (val_nn _)).trans
+  (h₂.trans (mul_le_mul_of_nonneg_left hf (by norm_num[Lines.B])))⟩
+def trace(w:ℕ→Bounds)(accept:Bounds→Bool):ℕ→ℕ→ℕ→Bool
+ | 0,_,_=>false
+ | d+1,j,m=>
+  let u:=w j
+  if u.l=0 then accept u else
+  trace w accept d (if m%2=0 then u.l else u.r) (m/2)
+theorem trace.sound{accept:Bounds→Bool}{d j m:ℕ}
+  (q:trace w accept d j m=true):
+  ∃i,Path w i j∧accept (w i)=true:=by
+ induction d generalizing j m with
+ | zero=>contradiction
+ | succ d ih=>
+  simp only[trace] at q
+  split at q
+  · exact⟨j,Path.leaf (by assumption),q⟩
+  rename_i h
+  split at q
+  · obtain⟨i,p,he⟩:=ih q
+    exact⟨i,.left h p,he⟩
+  obtain⟨i,p,he⟩:=ih q
+  exact⟨i,.right h p,he⟩
+def accepts(w:ℕ→Bounds)(n:ℕ)(u:Ticket)(z:ℕ):=
+ trace w (fun r=>test r u n) 16 (firstTag (4+z%4)) (z/4)
+def Covered(w:ℕ→Bounds)(E:ℚ)(x y a k:ℕ)(N:ℚ):=
+ ∃j i,4≤j∧j≤7∧Path w i (firstTag j)∧Bid (w i) E x y a k N
+theorem accepts.sound{z:ℕ}
+  (h:accepts w n u z=true)(hu:u.covers x y a k)(hn:N≤val u.rate):
+  Covered w (↑n/1000) x y a k N:=by
+ obtain⟨i,hp,ht⟩:=trace.sound h
+ obtain⟨b,he⟩:=test.sound ht
+ have hc:=hu.cls he
+ obtain⟨rfl,rfl,ha,_,hk,_⟩:=hu
+ exact⟨4+z%4,i,by omega,by omega,hp,
+  b.relax (by positivity) (b.cls.trans hc.symm) le_rfl ha hk hn (.inr (.inl le_rfl))⟩
 end
-noncomputable section
-namespace Iris71.Certificate.Corridor.Auction.Port
-open Iris71.Geo Iris71.Geo.Radial Iris71.Dual
-variable {w : ℕ → Bounds} {n x y a k : ℕ} {N : ℚ}
+section
+variable{w:ℕ→Bounds}{n x y a k:ℕ}{N:ℚ}
 structure Panel where
-  book : Book
-  select : ℕ → ℕ
-  edge : ℕ
-  guard : ℕ
-def ndl3 : Ticket := ⟨6,6,1,1,1,1,26500000000⟩
-def nen2 (wide : Bool) : Ticket := ⟨if wide then 21 else 17,1,1,1,1,1,26500000000⟩
-def Panel.border (s : Panel) (w : ℕ → Bounds) (n : ℕ) :=
-  trace w (fun b => test b ndl3 n && decide (25 ≤ b.tick)) 16
-    (firstTag (4+s.edge%4)) (s.edge/4) &&
-  trace w (fun b => test b (nen2 true) n && decide (b.z = 0)) 16
-    (firstTag (4+s.guard%4)) (s.guard/4)
-def Panel.ok (s : Panel) (w : ℕ → Bounds) (n : ℕ) :=
-  s.book.linked && s.border w n &&
-  allN s.book.size fun j => accepts w n (s.book.row j) (s.select j)
-variable {s : Panel}
-theorem Panel.border.outside (h : s.border w n = true) (hy : 1 ≤ y) (hx : y ≤ x)
-    (ha : 1 ≤ a) (hb : 1 ≤ k) (hn : N ≤ 265)
-    (hout : ¬(x+2*y ≤ 18 ∧ y ≤ 5)) : Covered w (↑n/1000) x y a k N := by
-  obtain ⟨he,hg⟩ := Bool.and_eq_true_iff.mp h
-  have hf : family x y k = Family.full := by
-    unfold family
-    rw [ite_eq_left (by omega : y ≥ 2 ∨ x ≥ 6)]
-  by_cases ht : x+2*y ≤ 22
-  · obtain ⟨i,hp,hc⟩ := trace.sound he
-    obtain ⟨hc,hh⟩ := Bool.and_eq_true_iff.mp hc
-    have b := (test.sound hc).1
-    refine ⟨4+s.edge%4,i,by omega,by omega,hp,
-      b.relax (by positivity) ?_ ?_ ha hb ?_ (.inr (.inr ?_))⟩
-    · rw [hf]
-      exact b.cls
-    · change Plane.fee θ (↑(6 : ℕ)) (↑(6 : ℕ)) ≤ Plane.fee θ x y
-      rw [fee_num,fee_num]
-      apply div_le_div_of_nonneg_right _ (by norm_num)
-      exact_mod_cast (show numeratorF 6 6 ≤ numeratorF x y by unfold numeratorF; omega)
-    · exact hn.trans (by norm_num [ndl3,val,rat,unit])
-    apply le_trans _ (Nat.cast_le.mpr (of_decide_eq_true hh))
-    rw [fee_num]
-    have hv : numeratorF x y ≤ 24*28896 := by unfold numeratorF; omega
-    have hq := Nat.cast_le (α:=ℚ) |>.mpr hv
-    norm_num [θ]
-    change (numeratorF x y:ℚ) ≤ ↑(24*28896:ℕ) at hq
-    norm_num only [Nat.cast_mul,Nat.cast_ofNat] at hq
-    linarith only [hq]
-  obtain ⟨i,hp,hc⟩ := trace.sound hg
-  obtain ⟨hc,hh⟩ := Bool.and_eq_true_iff.mp hc
-  have b := (test.sound hc).1
-  refine ⟨4+s.guard%4,i,by omega,by omega,hp,
-    b.relax (by positivity) ?_ ?_ ha hb ?_ (.inl (of_decide_eq_true hh))⟩
-  · rw [hf]
-    exact b.cls
-  · change Plane.fee θ (↑(21 : ℕ)) (↑(1 : ℕ)) ≤ Plane.fee θ x y
-    rw [fee_num,fee_num]
-    apply div_le_div_of_nonneg_right _ (by norm_num)
-    exact_mod_cast (show numeratorF 21 1 ≤ numeratorF x y by unfold numeratorF; omega)
-  exact hn.trans (by norm_num [nen2,val,rat,unit])
-theorem Panel.locate (h : s.ok w n = true) (hy : 1 ≤ y) (hx : y ≤ x)
-    (h₄ : y ≤ 2 → 4 ≤ x) (ha : 1 ≤ a) (ha' : a ≤ 11000)
-    (hb : 1 ≤ k) (hb' : k ≤ 2000) (hn : N ≤ 265)
-    (bound : ∀ j < s.book.size, (s.book.row j).covers x y a k → N ≤ val (s.book.row j).rate) :
-    Covered w (↑n/1000) x y a k N := by
-  simp only [ok,Bool.and_eq_true,allN_eq] at h
-  by_cases ht : x+2*y ≤ 18 ∧ y ≤ 5
-  · have site : Site x y a k :=
-      ⟨by unfold firstColumn;split <;> omega,ht.1,hy,ht.2,ha,ha',hb,hb'⟩
-    obtain ⟨j,hj,hc⟩ := Book.cover h.1.1 site
-    exact accepts.sound (h.2 j hj) hc (bound j hj hc)
-  exact Panel.border.outside h.1.2 hy hx ha hb hn ht
+ book:Book
+ select:ℕ→ℕ
+ edge:ℕ
+ guard:ℕ
+def nc5H:Ticket:=⟨6,6,1,1,1,1,26500000000⟩
+def nc9n(wide:Bool):Ticket:=⟨if wide then 21 else 17,1,1,1,1,1,26500000000⟩
+def Panel.border(s:Panel)(w:ℕ→Bounds)(n:ℕ):=
+ trace w (fun b=>test b nc5H n && decide (25≤b.tick)) 16
+  (firstTag (4+s.edge%4)) (s.edge/4) &&
+ trace w (fun b=>test b (nc9n true) n && decide (b.z=0)) 16
+  (firstTag (4+s.guard%4)) (s.guard/4)
+def Panel.ok(s:Panel)(w:ℕ→Bounds)(n:ℕ):=
+ s.book.linked && s.border w n &&
+ allN s.book.size fun j=>accepts w n (s.book.row j) (s.select j)
+variable{s:Panel}
+theorem Panel.border.outside(h:s.border w n=true)(hy:1≤y)(hx:y≤x)
+  (ha:1≤a)(hb:1≤k)(hn:N≤265)
+  (hout:¬(x+2*y≤18∧y≤5)):Covered w (↑n/1000) x y a k N:=by
+ obtain⟨he,hg⟩:=Bool.and_eq_true_iff.mp h
+ have hf:family x y k=Family.full:=by
+  unfold family
+  rw[ite_eq_left (by omega:y≥2∨x≥6)]
+ by_cases ht:x+2*y≤22
+ · obtain⟨i,hp,hc⟩:=trace.sound he
+   obtain⟨hc,hh⟩:=Bool.and_eq_true_iff.mp hc
+   have b:=(test.sound hc).1
+   refine⟨4+s.edge%4,i,by omega,by omega,hp,
+    b.relax (by positivity) ?_ ?_ ha hb ?_ (.inr (.inr ?_))⟩
+   · rw[hf]
+     exact b.cls
+   · change Plane.fee θ (↑(6:ℕ)) (↑(6:ℕ))≤Plane.fee θ x y
+     rw[fee_num,fee_num]
+     apply div_le_div_of_nonneg_right _ (by norm_num)
+     exact_mod_cast (show numeratorF 6 6≤numeratorF x y by unfold numeratorF;omega)
+   · exact hn.trans (by norm_num[nc5H,val,rat,unit])
+   apply le_trans _ (Nat.cast_le.mpr (of_decide_eq_true hh))
+   rw[fee_num]
+   have hv:numeratorF x y≤24*28896:=by unfold numeratorF;omega
+   have hq:=Nat.cast_le (α:=ℚ) |>.mpr hv
+   norm_num[θ]
+   change (numeratorF x y:ℚ)≤ ↑(24*28896:ℕ) at hq
+   norm_num only[Nat.cast_mul,Nat.cast_ofNat] at hq
+   linarith only[hq]
+ obtain⟨i,hp,hc⟩:=trace.sound hg
+ obtain⟨hc,hh⟩:=Bool.and_eq_true_iff.mp hc
+ have b:=(test.sound hc).1
+ refine⟨4+s.guard%4,i,by omega,by omega,hp,
+  b.relax (by positivity) ?_ ?_ ha hb ?_ (.inl (of_decide_eq_true hh))⟩
+ · rw[hf]
+   exact b.cls
+ · change Plane.fee θ (↑(21:ℕ)) (↑(1:ℕ))≤Plane.fee θ x y
+   rw[fee_num,fee_num]
+   apply div_le_div_of_nonneg_right _ (by norm_num)
+   exact_mod_cast (show numeratorF 21 1≤numeratorF x y by unfold numeratorF;omega)
+ exact hn.trans (by norm_num[nc9n,val,rat,unit])
+theorem Panel.locate(h:s.ok w n=true)(hy:1≤y)(hx:y≤x)
+  (h₄:y≤2→4≤x)(ha:1≤a)(ha':a≤11000)
+  (hb:1≤k)(hb':k≤2000)(hn:N≤265)
+  (bound:∀j<s.book.size,(s.book.row j).covers x y a k→N≤val (s.book.row j).rate):
+  Covered w (↑n/1000) x y a k N:=by
+ simp only[ok,Bool.and_eq_true,allN_eq] at h
+ by_cases ht:x+2*y≤18∧y≤5
+ · have site:Site x y a k:=
+    ⟨by unfold firstColumn;split<;>omega,ht.1,hy,ht.2,ha,ha',hb,hb'⟩
+   obtain⟨j,hj,hc⟩:=Book.cover h.1.1 site
+   exact accepts.sound (h.2 j hj) hc (bound j hj hc)
+ exact Panel.border.outside h.1.2 hy hx ha hb hn ht
+end
 end Iris71.Certificate.Corridor.Auction.Port
 end
 end
@@ -1895,57 +1917,57 @@ def select1(i:ℕ):ℕ:=
 def desk1:Panel:=
  ⟨⟨4582,offer1⟩,select1,8227,8195⟩
 private def link1:ℕ→Bool:=fun i=>(desk1.book.row i).nextTo (desk1.book.row (i+1))
-private theorem npJ7:CheckedSpan link1 0 192:=spanCheck Kq
-private theorem npK2:CheckedSpan link1 192 384:=spanCheck Kq
-private theorem npL3:CheckedSpan link1 384 576:=spanCheck Kq
-private theorem npL8:CheckedSpan link1 576 768:=spanCheck Kq
-private theorem npL9:CheckedSpan link1 768 960:=spanCheck Kq
-private theorem npM0:CheckedSpan link1 960 1152:=spanCheck Kq
-private theorem npJ8:CheckedSpan link1 1152 1344:=spanCheck Kq
-private theorem npJ9:CheckedSpan link1 1344 1536:=spanCheck Kq
-private theorem npK0:CheckedSpan link1 1536 1728:=spanCheck Kq
-private theorem npK1:CheckedSpan link1 1728 1920:=spanCheck Kq
-private theorem npK3:CheckedSpan link1 1920 2112:=spanCheck Kq
-private theorem npK4:CheckedSpan link1 2112 2304:=spanCheck Kq
-private theorem npK5:CheckedSpan link1 2304 2496:=spanCheck Kq
-private theorem npK6:CheckedSpan link1 2496 2688:=spanCheck Kq
-private theorem npK7:CheckedSpan link1 2688 2880:=spanCheck Kq
-private theorem npK8:CheckedSpan link1 2880 3072:=spanCheck Kq
-private theorem npK9:CheckedSpan link1 3072 3264:=spanCheck Kq
-private theorem npL0:CheckedSpan link1 3264 3456:=spanCheck Kq
-private theorem npL1:CheckedSpan link1 3456 3648:=spanCheck Kq
-private theorem npL2:CheckedSpan link1 3648 3840:=spanCheck Kq
-private theorem npL4:CheckedSpan link1 3840 4032:=spanCheck Kq
-private theorem npL5:CheckedSpan link1 4032 4224:=spanCheck Kq
-private theorem npL6:CheckedSpan link1 4224 4416:=spanCheck Kq
-private theorem npL7:CheckedSpan link1 4416 4581:=spanCheck Kq
-private theorem link1_full:CheckedSpan link1 0 4581:=(((((((((((((((((((((((npJ7.join npK2).join npL3).join npL8).join npL9).join npM0).join npJ8).join npJ9).join npK0).join npK1).join npK3).join npK4).join npK5).join npK6).join npK7).join npK8).join npK9).join npL0).join npL1).join npL2).join npL4).join npL5).join npL6).join npL7)
+private theorem no0X:CheckedSpan link1 0 192:=spanCheck Kq
+private theorem no02:CheckedSpan link1 192 384:=spanCheck Kq
+private theorem no1d:CheckedSpan link1 384 576:=spanCheck Kq
+private theorem no1i:CheckedSpan link1 576 768:=spanCheck Kq
+private theorem no1j:CheckedSpan link1 768 960:=spanCheck Kq
+private theorem no1k:CheckedSpan link1 960 1152:=spanCheck Kq
+private theorem no0Y:CheckedSpan link1 1152 1344:=spanCheck Kq
+private theorem no0Z:CheckedSpan link1 1344 1536:=spanCheck Kq
+private theorem no00:CheckedSpan link1 1536 1728:=spanCheck Kq
+private theorem no01:CheckedSpan link1 1728 1920:=spanCheck Kq
+private theorem no03:CheckedSpan link1 1920 2112:=spanCheck Kq
+private theorem no04:CheckedSpan link1 2112 2304:=spanCheck Kq
+private theorem no05:CheckedSpan link1 2304 2496:=spanCheck Kq
+private theorem no06:CheckedSpan link1 2496 2688:=spanCheck Kq
+private theorem no07:CheckedSpan link1 2688 2880:=spanCheck Kq
+private theorem no08:CheckedSpan link1 2880 3072:=spanCheck Kq
+private theorem no09:CheckedSpan link1 3072 3264:=spanCheck Kq
+private theorem no1a:CheckedSpan link1 3264 3456:=spanCheck Kq
+private theorem no1b:CheckedSpan link1 3456 3648:=spanCheck Kq
+private theorem no1c:CheckedSpan link1 3648 3840:=spanCheck Kq
+private theorem no1e:CheckedSpan link1 3840 4032:=spanCheck Kq
+private theorem no1f:CheckedSpan link1 4032 4224:=spanCheck Kq
+private theorem no1g:CheckedSpan link1 4224 4416:=spanCheck Kq
+private theorem no1h:CheckedSpan link1 4416 4581:=spanCheck Kq
+private theorem link1_full:CheckedSpan link1 0 4581:=(((((((((((((((((((((((no0X.join no02).join no1d).join no1i).join no1j).join no1k).join no0Y).join no0Z).join no00).join no01).join no03).join no04).join no05).join no06).join no07).join no08).join no09).join no1a).join no1b).join no1c).join no1e).join no1f).join no1g).join no1h)
 private def ballot1:ℕ→Bool:=fun i=>accepts forest1 16374 (desk1.book.row i) (desk1.select i)
-private theorem ng4r:CheckedSpan ballot1 0 192:=spanCheck Kq
-private theorem ng4w:CheckedSpan ballot1 192 384:=spanCheck Kq
-private theorem ng4H:CheckedSpan ballot1 384 576:=spanCheck Kq
-private theorem ng4M:CheckedSpan ballot1 576 768:=spanCheck Kq
-private theorem ng4N:CheckedSpan ballot1 768 960:=spanCheck Kq
-private theorem ng4O:CheckedSpan ballot1 960 1152:=spanCheck Kq
-private theorem ng4s:CheckedSpan ballot1 1152 1344:=spanCheck Kq
-private theorem ng4t:CheckedSpan ballot1 1344 1536:=spanCheck Kq
-private theorem ng4u:CheckedSpan ballot1 1536 1728:=spanCheck Kq
-private theorem ng4v:CheckedSpan ballot1 1728 1920:=spanCheck Kq
-private theorem ng4x:CheckedSpan ballot1 1920 2112:=spanCheck Kq
-private theorem ng4y:CheckedSpan ballot1 2112 2304:=spanCheck Kq
-private theorem ng4z:CheckedSpan ballot1 2304 2496:=spanCheck Kq
-private theorem ng4A:CheckedSpan ballot1 2496 2688:=spanCheck Kq
-private theorem ng4B:CheckedSpan ballot1 2688 2880:=spanCheck Kq
-private theorem ng4C:CheckedSpan ballot1 2880 3072:=spanCheck Kq
-private theorem ng4D:CheckedSpan ballot1 3072 3264:=spanCheck Kq
-private theorem ng4E:CheckedSpan ballot1 3264 3456:=spanCheck Kq
-private theorem ng4F:CheckedSpan ballot1 3456 3648:=spanCheck Kq
-private theorem ng4G:CheckedSpan ballot1 3648 3840:=spanCheck Kq
-private theorem ng4I:CheckedSpan ballot1 3840 4032:=spanCheck Kq
-private theorem ng4J:CheckedSpan ballot1 4032 4224:=spanCheck Kq
-private theorem ng4K:CheckedSpan ballot1 4224 4416:=spanCheck Kq
-private theorem ng4L:CheckedSpan ballot1 4416 4582:=spanCheck Kq
-private theorem ballot1_full:CheckedSpan ballot1 0 4582:=(((((((((((((((((((((((ng4r.join ng4w).join ng4H).join ng4M).join ng4N).join ng4O).join ng4s).join ng4t).join ng4u).join ng4v).join ng4x).join ng4y).join ng4z).join ng4A).join ng4B).join ng4C).join ng4D).join ng4E).join ng4F).join ng4G).join ng4I).join ng4J).join ng4K).join ng4L)
+private theorem nf2G:CheckedSpan ballot1 0 192:=spanCheck Kq
+private theorem nf2L:CheckedSpan ballot1 192 384:=spanCheck Kq
+private theorem nf2W:CheckedSpan ballot1 384 576:=spanCheck Kq
+private theorem nf21:CheckedSpan ballot1 576 768:=spanCheck Kq
+private theorem nf22:CheckedSpan ballot1 768 960:=spanCheck Kq
+private theorem nf23:CheckedSpan ballot1 960 1152:=spanCheck Kq
+private theorem nf2H:CheckedSpan ballot1 1152 1344:=spanCheck Kq
+private theorem nf2I:CheckedSpan ballot1 1344 1536:=spanCheck Kq
+private theorem nf2J:CheckedSpan ballot1 1536 1728:=spanCheck Kq
+private theorem nf2K:CheckedSpan ballot1 1728 1920:=spanCheck Kq
+private theorem nf2M:CheckedSpan ballot1 1920 2112:=spanCheck Kq
+private theorem nf2N:CheckedSpan ballot1 2112 2304:=spanCheck Kq
+private theorem nf2O:CheckedSpan ballot1 2304 2496:=spanCheck Kq
+private theorem nf2P:CheckedSpan ballot1 2496 2688:=spanCheck Kq
+private theorem nf2Q:CheckedSpan ballot1 2688 2880:=spanCheck Kq
+private theorem nf2R:CheckedSpan ballot1 2880 3072:=spanCheck Kq
+private theorem nf2S:CheckedSpan ballot1 3072 3264:=spanCheck Kq
+private theorem nf2T:CheckedSpan ballot1 3264 3456:=spanCheck Kq
+private theorem nf2U:CheckedSpan ballot1 3456 3648:=spanCheck Kq
+private theorem nf2V:CheckedSpan ballot1 3648 3840:=spanCheck Kq
+private theorem nf2X:CheckedSpan ballot1 3840 4032:=spanCheck Kq
+private theorem nf2Y:CheckedSpan ballot1 4032 4224:=spanCheck Kq
+private theorem nf2Z:CheckedSpan ballot1 4224 4416:=spanCheck Kq
+private theorem nf20:CheckedSpan ballot1 4416 4582:=spanCheck Kq
+private theorem ballot1_full:CheckedSpan ballot1 0 4582:=(((((((((((((((((((((((nf2G.join nf2L).join nf2W).join nf21).join nf22).join nf23).join nf2H).join nf2I).join nf2J).join nf2K).join nf2M).join nf2N).join nf2O).join nf2P).join nf2Q).join nf2R).join nf2S).join nf2T).join nf2U).join nf2V).join nf2X).join nf2Y).join nf2Z).join nf20)
 theorem voted1:desk1.ok forest1 16374=true:=by
  simp only[Panel.ok,Bool.and_eq_true]
  refine⟨⟨?_,by decide+kernel⟩, ?_⟩

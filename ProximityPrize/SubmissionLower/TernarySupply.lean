@@ -8,9 +8,9 @@ import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 import Mathlib.RingTheory.Localization.FractionRing
-import ProximityPrize.SubmissionLower.QuinticVertical
-import ProximityPrize.SubmissionLower.PricePages7114
-import ProximityPrize.SubmissionLower.QuinticSupply
+import ProximityPrize.SubmissionLower.QuinticContact
+import ProximityPrize.SubmissionLower.QuinticTopGridCPlans
+import ProximityPrize.SubmissionLower.QuinticBooks2
 import Mathlib.Algebra.BigOperators.Intervals
 set_option autoImplicit false
 section
@@ -1265,15 +1265,16 @@ theorem divUp_mul(x y:ℕ)(hy:0<y):x≤divUp x y*y:=by
  omega
 theorem stamp_ok(hm:0< m)(ht:a.stampTest D T m l=true):
   ∃q K:ℕ,Stamp D T m a.M p7000 a.top l q K:=by
- let q:=divUp ((10002+nai4 a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
+ let q:=divUp ((10002+nam6 a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
  let y:=10000-q
  let K:=max 8900 (divUp (10000*(4000*10000+4001*y)) (y^2))
  simp only[stampTest,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at ht
  obtain⟨⟨⟨hd,hl⟩,hq⟩,ht⟩:=ht
+ rw[or_comm] at ht
  refine⟨q,K,hm,hd,hl,hq,le_max_left _ _,?_,?_,?_⟩
  · have hy:0<y:=Nat.sub_pos_of_lt hq
    exact le_trans (divUp_mul _ (y^2) (by positivity)) (Nat.mul_le_mul_right _ (le_max_right _ _))
- · have hx:=divUp_mul ((10002+nai4 a.top)*1000*D*(1024^2-l^2)*10000)
+ · have hx:=divUp_mul ((10002+nam6 a.top)*1000*D*(1024^2-l^2)*10000)
     (129*2130706433*m*1024^2) (by positivity)
    change _≤q*129*2130706433*m*1024^2
    simpa only[q,mul_assoc] using hx
@@ -1806,8 +1807,8 @@ theorem count_subset(hor:Orthogonal F H)(l:PlaneLaw P F d)(graph:InGraph P F H)(
   (hx:planeX F=5)(hy:planeY F=1)(ha:0<planeA F)
   (ha':planeA F≤11000)(hb:0<planeB F)(on₀:On g s P Γ)
   (hprice:PointPrice (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
-  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178295≤(marks r (g z)).card)
-  (he:(a+953≤B₀.natDegree∧1075≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s U₀ h τ c)
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178286≤(marks r (g z)).card)
+  (he:(a+924≤B₀.natDegree∧1108≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s U₀ h τ c)
   (fit:Mixed.Fits S d₀ w₀ J h)(ht:2*h≤c)(hA:0<A)(hB:0<B)
   (hi:d₀<5*I₀∨w₀<I₀∨A≤planeA F*I₀∨B≤planeB F*I₀)
   (b:ℕ→ℕ→ℕ→ℚ)
@@ -1874,8 +1875,8 @@ theorem subset_of_receipt(hor:Orthogonal F H)(l:PlaneLaw P F d)(graph:InGraph P 
   (hx:planeX F=5)(hy:planeY F=1)(ha:0<planeA F)
   (ha':planeA F≤11000)(hb:0<planeB F)(on₀:On g s P Γ)
   (hprice:PointPrice (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
-  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178295≤(marks r (g z)).card)
-  (he:(a+953≤B₀.natDegree∧1075≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s U₀ h τ c)
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178286≤(marks r (g z)).card)
+  (he:(a+924≤B₀.natDegree∧1108≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s U₀ h τ c)
   (fit:Mixed.Fits S d₀ w₀ J h)(ht:2*h≤c)
   (b:ℕ→ℕ→ℕ→ℕ)(hprice':μ≤rate p7000 top)
   (rc:Receipt (tray F A B d₀ w₀) τ (2*h) c S J h cut I₀ R₀ M τ₀ c₀ lo hi top fee b):
@@ -1960,11 +1961,11 @@ def Ready(r:Book):Prop:=
  r.base=3*(r.lo-r.save)∧r.p.τ=47226+r.lo-2*r.simple ∧
  0<r.base∧r.base≤3*r.p.τ∧2*r.lo≤r.base ∧
  p7000*r.p.M+2900*p7000*r.p.hi≤r.fee*100000000000000 ∧
- 970≤r.lo∧r.lo<r.p.top∧r.p.top≤5547∧r.simple≤r.lo ∧
+ 970≤r.lo∧r.lo<r.p.top∧r.p.top≤5566∧r.simple≤r.lo ∧
  Mixed.altitude r.x.S r.p.D r.p.W r.p.top≤6*K1.p ∧
  2*r.J≤r.p.W∧r.p.W+2*r.J≤r.p.D∧2*r.x.S+8*r.J≤r.p.W+2*r.p.D ∧
- r.p.D*(131071+r.lo-2*r.lo)≤r.x.S*178295+r.p.W ∧
- r.V<Page.reject∧0<r.margin (max r.lo (981:ℕ):ℕ)∧0<r.margin r.p.top∧(981:ℕ)<r.p.top
+ r.p.D*(131071+r.lo-2*r.lo)≤r.x.S*178286+r.p.W ∧
+ r.V<Page.reject∧0<r.margin (max r.lo (1108:ℕ):ℕ)∧0<r.margin r.p.top∧(1108:ℕ)<r.p.top
 instance (r:Book):Decidable r.Ready:=by unfold Ready;infer_instance
 structure Checked(r:Book):Prop where
  stock:r.x.Verified
@@ -1979,13 +1980,13 @@ theorem interpolate(r:Book)(l t h:ℤ):
   (t-l)*r.margin h=(t-h)*r.margin l+(h-l)*r.margin t:=by
  unfold margin Stock.bank
  ring
-theorem profit(ok:r.Checked)(low:r.lo≤h)(cut:(981:ℕ)≤h)(high:h≤r.p.top):0<r.margin h:=by
+theorem profit(ok:r.Checked)(low:r.lo≤h)(cut:(1108:ℕ)≤h)(high:h≤r.p.top):0<r.margin h:=by
  obtain⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlt,_,_,_,_,_,_,_,_,h₀,h₁,htop⟩:=ok.ready
- have hl:((max r.lo (981:ℕ):ℕ):ℤ)≤h:=by exact_mod_cast (max_le low cut)
+ have hl:((max r.lo (1108:ℕ):ℕ):ℤ)≤h:=by exact_mod_cast (max_le low cut)
  have ht:(h:ℤ)≤r.p.top:=by exact_mod_cast high
- have hl':((max r.lo (981:ℕ):ℕ):ℤ)<r.p.top:=by omega
- have hm:=interpolate r (max r.lo (981:ℕ):ℕ) r.p.top h
- have hh:0<((r.p.top:ℤ)-((max r.lo (981:ℕ):ℕ):ℤ))*r.margin h:=by
+ have hl':((max r.lo (1108:ℕ):ℕ):ℤ)<r.p.top:=by omega
+ have hm:=interpolate r (max r.lo (1108:ℕ):ℕ) r.p.top h
+ have hh:0<((r.p.top:ℤ)-((max r.lo (1108:ℕ):ℕ):ℤ))*r.margin h:=by
   rw[hm]
   rcases lt_or_eq_of_le hl with h'|h'
   · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht) h₀.le) (mul_pos (sub_pos.mpr h') h₁)
@@ -2020,7 +2021,7 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 18000
 structure Window(r:Book) (a b h m:ℕ):Prop where
  low:r.lo≤h
- cutoff:(981:ℕ)≤h
+ cutoff:(1108:ℕ)≤h
  high:h≤r.p.top
  simple:r.simple≤ m
  cap:m≤h
@@ -2180,8 +2181,8 @@ theorem Book.label_bound(hor:Orthogonal F H)(ok:book.Checked)(win:book.Window (p
   (hx:planeX F=5)(hy:planeY F=1)(ha:0<planeA F)
   (ha':planeA F≤11000)(hb:0<planeB F)(on₀:On g s P Γ)
   (hprice:PointPrice (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
-  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178295≤(marks r (g z)).card)
-  (he:(a+953≤B₀.natDegree∧1075≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s U₀ h (Book.tangent h m) (book.breadth h))
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178286≤(marks r (g z)).card)
+  (he:(a+924≤B₀.natDegree∧1108≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:HasMixedLift g s U₀ h (Book.tangent h m) (book.breadth h))
   (l:PlaneLaw P F d)(graph:InGraph P F H)(light:TwoLight P)
   (hprice':μ≤rate p7000 book.p.top):
   Γ.card<book.fee*100000000000000:=by
@@ -2205,13 +2206,13 @@ variable{d h m l t j k:ℕ}{μ:ℚ}{peak:Bool}
 variable{r:I→K}{B₀ V:Polynomial K}{f:Decoders}{a:ℕ}
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 16000
-theorem Lane.price(hor:Orthogonal F H)(u:Lane l t j k peak)(cutoff:(981:ℕ)≤h)
+theorem Lane.price(hor:Orthogonal F H)(u:Lane l t j k peak)(cutoff:(1108:ℕ)≤h)
   (hl:l≤h)(hu:h≤t)(hm:j≤ m)(hm':m≤h)(hk:3*k+m≤h)
   (hx:planeX F=5)(hy:planeY F=1)(ha:0<planeA F)
   (ha':planeA F≤11000)(hb:0<planeB F)(hb':planeB F≤16)(on₀:On g s P Γ)
   (hp:PointPrice (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
-  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178295≤(marks r (g z)).card)
-  (he:(a+953≤B₀.natDegree∧1075≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178286≤(marks r (g z)).card)
+  (he:(a+924≤B₀.natDegree∧1108≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)
   (lif:∀C τ:ℕ,2*h+m≤C→ C≤τ→47226+h≤τ+2*m→HasMixedLift g s U₀ h τ C)
   (law:PlaneLaw P F d)(graph:InGraph P F H)(light:TwoLight P)
   (hw:μ≤rate p7000 h):
@@ -2226,7 +2227,7 @@ theorem Lane.price(hor:Orthogonal F H)(u:Lane l t j k peak)(cutoff:(981:ℕ)≤h
  rw[←h₄]
  apply Book.label_bound hor hc win hx hy ha ha' hb on₀ hp hμ hr hs ch agree he hh law graph light
  apply hw.trans
- have hprice:=naR0 hi
+ have hprice:=na1l hi
  unfold rate
  gcongr
 end Iris71.Geo.Radial.Quintic.Ternary.Wide.Catalog

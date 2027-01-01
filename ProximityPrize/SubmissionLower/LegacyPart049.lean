@@ -194,15 +194,15 @@ lemma mon_mem_A2{i j:ℤ}(hij:i+j≤0)(hi:0≤ i):mon C i j∈A2 C:=by
  intro p hp
  have:p=(i,j):=Finset.mem_singleton.mp (Finsupp.support_single_subset hp)
  rw[this];exact⟨hij,hi⟩
-lemma nc5K{i j:ℤ}(hj:0≤j):mon C i j∈A01 C:=by
+lemma ncH6{i j:ℤ}(hj:0≤j):mon C i j∈A01 C:=by
  intro p hp
  have:p=(i,j):=Finset.mem_singleton.mp (Finsupp.support_single_subset hp)
  rw[this];exact hj
-lemma nc5L{i j:ℤ}(hi:0≤ i):mon C i j∈A02 C:=by
+lemma ncH7{i j:ℤ}(hi:0≤ i):mon C i j∈A02 C:=by
  intro p hp
  have:p=(i,j):=Finset.mem_singleton.mp (Finsupp.support_single_subset hp)
  rw[this];exact hi
-lemma nc5M{i j:ℤ}(hij:i+j≤0):mon C i j∈A12 C:=by
+lemma ncH8{i j:ℤ}(hij:i+j≤0):mon C i j∈A12 C:=by
  intro p hp
  have:p=(i,j):=Finset.mem_singleton.mp (Finsupp.support_single_subset hp)
  rw[this];exact hij
@@ -212,37 +212,37 @@ def uInvA1:A1 C:=⟨mon C (-1) 0,mon_mem_A1 (by omega) le_rfl⟩
 def vuA1:A1 C:=⟨mon C (-1) 1,mon_mem_A1 (by omega) (by omega)⟩
 def vInvA2:A2 C:=⟨mon C 0 (-1),mon_mem_A2 (by omega) le_rfl⟩
 def uvA2:A2 C:=⟨mon C 1 (-1),mon_mem_A2 (by omega) (by omega)⟩
-def vA01:A01 C:=⟨mon C 0 1,nc5K (by omega)⟩
-def uA02:A02 C:=⟨mon C 1 0,nc5L (by omega)⟩
-def na3P:A12 C:=⟨mon C (-1) 0,nc5M (by omega)⟩
-lemma nb1y:A0 C≤A01 C:=fun _ hf p hp=>(hf p hp).2
-lemma nb1A:A1 C≤A01 C:=fun _ hf p hp=>(hf p hp).2
-lemma nb1z:A0 C≤A02 C:=fun _ hf p hp=>(hf p hp).1
-lemma nb1C:A2 C≤A02 C:=fun _ hf p hp=>(hf p hp).2
-lemma nb1B:A1 C≤A12 C:=fun _ hf p hp=>(hf p hp).1
-lemma nb1D:A2 C≤A12 C:=fun _ hf p hp=>(hf p hp).1
-def na0S:A0 C →ₐ[C] A01 C:=Subalgebra.inclusion nb1y
-def nen7:A1 C →ₐ[C] A01 C:=Subalgebra.inclusion nb1A
-def nc2X:A0 C →ₐ[C] A02 C:=Subalgebra.inclusion nb1z
-def nen9:A2 C →ₐ[C] A02 C:=Subalgebra.inclusion nb1C
-def nen8:A1 C →ₐ[C] A12 C:=Subalgebra.inclusion nb1B
-def nc2Y:A2 C →ₐ[C] A12 C:=Subalgebra.inclusion nb1D
-def nbm8:A01 C →ₐ[C] Laur2 C:=(A01 C).val
-def nbm9:A02 C →ₐ[C] Laur2 C:=(A02 C).val
-def nbn0:A12 C →ₐ[C] Laur2 C:=(A12 C).val
-def nai1:(A01 C)ˣ:=
- ⟨⟨mon C 1 0,nc5K le_rfl⟩,⟨mon C (-1) 0,nc5K le_rfl⟩,
+def vA01:A01 C:=⟨mon C 0 1,ncH6 (by omega)⟩
+def uA02:A02 C:=⟨mon C 1 0,ncH7 (by omega)⟩
+def nbe8:A12 C:=⟨mon C (-1) 0,ncH8 (by omega)⟩
+lemma nb6f:A0 C≤A01 C:=fun _ hf p hp=>(hf p hp).2
+lemma nb6h:A1 C≤A01 C:=fun _ hf p hp=>(hf p hp).2
+lemma nb6g:A0 C≤A02 C:=fun _ hf p hp=>(hf p hp).1
+lemma nb6j:A2 C≤A02 C:=fun _ hf p hp=>(hf p hp).2
+lemma nb6i:A1 C≤A12 C:=fun _ hf p hp=>(hf p hp).1
+lemma nb6k:A2 C≤A12 C:=fun _ hf p hp=>(hf p hp).1
+def na62:A0 C →ₐ[C] A01 C:=Subalgebra.inclusion nb6f
+def nc9t:A1 C →ₐ[C] A01 C:=Subalgebra.inclusion nb6h
+def ncq0:A0 C →ₐ[C] A02 C:=Subalgebra.inclusion nb6g
+def nc9v:A2 C →ₐ[C] A02 C:=Subalgebra.inclusion nb6j
+def nc9u:A1 C →ₐ[C] A12 C:=Subalgebra.inclusion nb6i
+def ncq1:A2 C →ₐ[C] A12 C:=Subalgebra.inclusion nb6k
+def nbM1:A01 C →ₐ[C] Laur2 C:=(A01 C).val
+def nbM2:A02 C →ₐ[C] Laur2 C:=(A02 C).val
+def nbM3:A12 C →ₐ[C] Laur2 C:=(A12 C).val
+def nam4:(A01 C)ˣ:=
+ ⟨⟨mon C 1 0,ncH6 le_rfl⟩,⟨mon C (-1) 0,ncH6 le_rfl⟩,
   Subtype.ext (mon_mul_neg 1 0),Subtype.ext (by change mon C (-1) 0*mon C 1 0=1;rw[mon_mul];simp[mon_zero_zero])⟩
-def nai2:(A02 C)ˣ:=
- ⟨⟨mon C 0 1,nc5L le_rfl⟩,⟨mon C 0 (-1),nc5L le_rfl⟩,
+def nam5:(A02 C)ˣ:=
+ ⟨⟨mon C 0 1,ncH7 le_rfl⟩,⟨mon C 0 (-1),ncH7 le_rfl⟩,
   Subtype.ext (mon_mul_neg 0 1),Subtype.ext (by change mon C 0 (-1)*mon C 0 1=1;rw[mon_mul];simp[mon_zero_zero])⟩
-def nai5:(A12 C)ˣ:=
- ⟨⟨mon C (-1) 1,nc5M (by omega)⟩,⟨mon C 1 (-1),nc5M (by omega)⟩,
+def nam7:(A12 C)ˣ:=
+ ⟨⟨mon C (-1) 1,ncH8 (by omega)⟩,⟨mon C 1 (-1),ncH8 (by omega)⟩,
   Subtype.ext (by change mon C (-1) 1*mon C 1 (-1)=1;rw[mon_mul];simp[mon_zero_zero]),
   Subtype.ext (by change mon C 1 (-1)*mon C (-1) 1=1;rw[mon_mul];simp[mon_zero_zero])⟩
-def nas5:(Laur2 C)ˣ:=
+def naC6:(Laur2 C)ˣ:=
  ⟨mon C 1 0,mon C (-1) 0,mon_mul_neg 1 0,by rw[mon_mul];simp[mon_zero_zero]⟩
-def nfL6:(Laur2 C)ˣ:=
+def neY9:(Laur2 C)ˣ:=
  ⟨mon C 0 1,mon C 0 (-1),mon_mul_neg 0 1,by rw[mon_mul];simp[mon_zero_zero]⟩
 lemma A0_eq_adjoin:A0 C=Algebra.adjoin C ({mon C 1 0,mon C 0 1}:Set (Laur2 C)):=by
  apply le_antisymm
@@ -392,15 +392,15 @@ structure P2Coh.{u,v} (C:Type u) [Field C] where
  r01_012:M01 →ₗ[C] M012
  r02_012:M02 →ₗ[C] M012
  r12_012:M12 →ₗ[C] M012
- loc0_01:IsAwayLoc (na0S (C:=C)).toRingHom uA0 r0_01
- loc1_01:IsAwayLoc (nen7 (C:=C)).toRingHom uInvA1 r1_01
- loc0_02:IsAwayLoc (nc2X (C:=C)).toRingHom vA0 r0_02
- loc2_02:IsAwayLoc (nen9 (C:=C)).toRingHom vInvA2 r2_02
- loc1_12:IsAwayLoc (nen8 (C:=C)).toRingHom vuA1 r1_12
- loc2_12:IsAwayLoc (nc2Y (C:=C)).toRingHom uvA2 r2_12
- loc01_012:IsAwayLoc (nbm8 (C:=C)).toRingHom vA01 r01_012
- loc02_012:IsAwayLoc (nbm9 (C:=C)).toRingHom uA02 r02_012
- loc12_012:IsAwayLoc (nbn0 (C:=C)).toRingHom na3P r12_012
+ loc0_01:IsAwayLoc (na62 (C:=C)).toRingHom uA0 r0_01
+ loc1_01:IsAwayLoc (nc9t (C:=C)).toRingHom uInvA1 r1_01
+ loc0_02:IsAwayLoc (ncq0 (C:=C)).toRingHom vA0 r0_02
+ loc2_02:IsAwayLoc (nc9v (C:=C)).toRingHom vInvA2 r2_02
+ loc1_12:IsAwayLoc (nc9u (C:=C)).toRingHom vuA1 r1_12
+ loc2_12:IsAwayLoc (ncq1 (C:=C)).toRingHom uvA2 r2_12
+ loc01_012:IsAwayLoc (nbM1 (C:=C)).toRingHom vA01 r01_012
+ loc02_012:IsAwayLoc (nbM2 (C:=C)).toRingHom uA02 r02_012
+ loc12_012:IsAwayLoc (nbM3 (C:=C)).toRingHom nbe8 r12_012
  comm0:∀x:M0,r01_012 (r0_01 x)=r02_012 (r0_02 x)
  comm1:∀x:M1,r01_012 (r1_01 x)=r12_012 (r1_12 x)
  comm2:∀x:M2,r02_012 (r2_02 x)=r12_012 (r2_12 x)
@@ -456,13 +456,13 @@ lemma Hom.surjective_of_charts{F G:P2Coh C}(φ:Hom F G)
   (h0:Function.Surjective φ.f0)(h1:Function.Surjective φ.f1)(h2:Function.Surjective φ.f2):
   φ.Surjective:=by
  have h01:Function.Surjective φ.f01:=
-  surj_of_awayLoc (nai1 (C:=C)).isUnit F.loc0_01 G.loc0_01 φ.comm0_01 h0
+  surj_of_awayLoc (nam4 (C:=C)).isUnit F.loc0_01 G.loc0_01 φ.comm0_01 h0
  have h02:Function.Surjective φ.f02:=
-  surj_of_awayLoc (nai2 (C:=C)).isUnit F.loc0_02 G.loc0_02 φ.comm0_02 h0
+  surj_of_awayLoc (nam5 (C:=C)).isUnit F.loc0_02 G.loc0_02 φ.comm0_02 h0
  have h12:Function.Surjective φ.f12:=
-  surj_of_awayLoc (nai5 (C:=C)).isUnit F.loc1_12 G.loc1_12 φ.comm1_12 h1
+  surj_of_awayLoc (nam7 (C:=C)).isUnit F.loc1_12 G.loc1_12 φ.comm1_12 h1
  have h012:Function.Surjective φ.f012:=
-  surj_of_awayLoc (nfL6 (C:=C)).isUnit F.loc01_012 G.loc01_012 φ.comm01_012 h01
+  surj_of_awayLoc (neY9 (C:=C)).isUnit F.loc01_012 G.loc01_012 φ.comm01_012 h01
  exact⟨h0,h1,h2,h01,h02,h12,h012⟩
 private def kerRes{C R S:Type*} [Field C][CommRing R][CommRing S]
   {M₁ M₂ N₁ N₂:Type*} [AddCommGroup M₁][AddCommGroup M₂][AddCommGroup N₁][AddCommGroup N₂]
@@ -642,22 +642,22 @@ def C1_map{F G:P2Coh C}(φ:Hom F G):C1 F →ₗ[C] C1 G where
   · exact(φ.f12.restrictScalars C).map_smul c y.2.2
 def C2_map{F G:P2Coh C}(φ:Hom F G):C2 F →ₗ[C] C2 G:=
  φ.f012.restrictScalars C
-lemma naY6{F G:P2Coh C}(φ:Hom F G)(x:C0 F):
+lemma na5K{F G:P2Coh C}(φ:Hom F G)(x:C0 F):
   C1_map φ (d0 F x)=d0 G (C0_map φ x):=by
  ext<;>dsimp[C0_map,C1_map,d0]
  · rw[map_sub,φ.comm1_01,φ.comm0_01]
  · rw[map_sub,φ.comm2_02,φ.comm0_02]
  · rw[map_sub,φ.comm2_12,φ.comm1_12]
-lemma naY7{F G:P2Coh C}(φ:Hom F G)(y:C1 F):
+lemma na5L{F G:P2Coh C}(φ:Hom F G)(y:C1 F):
   C2_map φ (d1 F y)=d1 G (C1_map φ y):=by
  dsimp[C1_map,C2_map,d1]
  rw[map_add,map_sub,φ.comm12_012,φ.comm02_012,φ.comm01_012]
 def H0_map{F G:P2Coh C}(φ:Hom F G):H0 F →ₗ[C] H0 G where
- toFun x:=⟨C0_map φ x.1,by rw[LinearMap.mem_ker, ←naY6,LinearMap.mem_ker.mp x.2,map_zero]⟩
+ toFun x:=⟨C0_map φ x.1,by rw[LinearMap.mem_ker, ←na5K,LinearMap.mem_ker.mp x.2,map_zero]⟩
  map_add' x y:=Subtype.ext (map_add (C0_map φ) x.1 y.1)
  map_smul' c x:=Subtype.ext (map_smul (C0_map φ) c x.1)
 def Z1_map{F G:P2Coh C}(φ:Hom F G):LinearMap.ker (d1 F) →ₗ[C] LinearMap.ker (d1 G) where
- toFun y:=⟨C1_map φ y.1,by rw[LinearMap.mem_ker, ←naY7,LinearMap.mem_ker.mp y.2,map_zero]⟩
+ toFun y:=⟨C1_map φ y.1,by rw[LinearMap.mem_ker, ←na5L,LinearMap.mem_ker.mp y.2,map_zero]⟩
  map_add' x y:=Subtype.ext (map_add (C1_map φ) x.1 y.1)
  map_smul' c x:=Subtype.ext (map_smul (C1_map φ) c x.1)
 def H1_map{F G:P2Coh C}(φ:Hom F G):H1 F →ₗ[C] H1 G:=
@@ -665,11 +665,11 @@ def H1_map{F G:P2Coh C}(φ:Hom F G):H1 F →ₗ[C] H1 G:=
   rintro y ⟨x,hx⟩
   refine⟨C0_map φ x, ?_⟩
   change d0 G (C0_map φ x)=C1_map φ y.1
-  rw[←naY6,hx];rfl)
+  rw[←na5K,hx];rfl)
 def H2_map{F G:P2Coh C}(φ:Hom F G):H2 F →ₗ[C] H2 G:=
  Submodule.mapQ (LinearMap.range (d1 F)) (LinearMap.range (d1 G)) (C2_map φ) (by
   rintro _ ⟨y,rfl⟩
-  exact⟨C1_map φ y,(naY7 φ y).symm⟩)
+  exact⟨C1_map φ y,(na5L φ y).symm⟩)
 section LongExact
 variable{A B D:P2Coh C}(E:SES A B D)
 lemma C0_inj:Function.Injective (C0_map E.ι):=fun x y h=>by
@@ -722,9 +722,9 @@ lemma C2_exact(z:C2 B):C2_map E.π z=0↔z∈Set.range (C2_map E.ι):=E.exact012
 private lemma delta0_spec(z:H0 D):
   ∃a:LinearMap.ker (d1 A), ∃b:C0 B,C0_map E.π b=z.1∧C1_map E.ι a.1=d0 B b:=by
  obtain⟨b,hb⟩:=C0_surj E z.1
- have hπd:C1_map E.π (d0 B b)=0:=by rw[naY6,hb,LinearMap.mem_ker.mp z.2]
+ have hπd:C1_map E.π (d0 B b)=0:=by rw[na5K,hb,LinearMap.mem_ker.mp z.2]
  obtain⟨a,ha⟩:=(C1_exact E _).mp hπd
- have hda:d1 A a=0:=C2_inj E (by rw[map_zero,naY7,ha,d1_d0])
+ have hda:d1 A a=0:=C2_inj E (by rw[map_zero,na5L,ha,d1_d0])
  exact⟨⟨a,hda⟩,b,hb,ha⟩
 private lemma delta0_wellDef{z:H0 D}{a₁ a₂:LinearMap.ker (d1 A)}{b₁ b₂:C0 B}
   (hb₁:C0_map E.π b₁=z.1)(ha₁:C1_map E.ι a₁.1=d0 B b₁)
@@ -735,7 +735,7 @@ private lemma delta0_wellDef{z:H0 D}{a₁ a₂:LinearMap.ker (d1 A)}{b₁ b₂:C
  obtain⟨c,hc⟩:=(C0_exact E _).mp hdiff
  refine⟨c,C1_inj E ?_⟩
  change C1_map E.ι (d0 A c)=C1_map E.ι (a₁.1-a₂.1)
- rw[naY6,hc,map_sub,map_sub,ha₁,ha₂]
+ rw[na5K,hc,map_sub,map_sub,ha₁,ha₂]
 def delta0:H0 D →ₗ[C] H1 A where
  toFun z:=Submodule.Quotient.mk (p:=B1 A) (delta0_spec E z).choose
  map_add' z₁ z₂:=by
@@ -762,7 +762,7 @@ lemma delta0_eq{z:H0 D}{a:LinearMap.ker (d1 A)}{b:C0 B}
 private lemma delta1_spec(z:LinearMap.ker (d1 D)):
   ∃a:C2 A, ∃b:C1 B,C1_map E.π b=z.1∧C2_map E.ι a=d1 B b:=by
  obtain⟨b,hb⟩:=C1_surj E z.1
- have hπd:C2_map E.π (d1 B b)=0:=by rw[naY7,hb,LinearMap.mem_ker.mp z.2]
+ have hπd:C2_map E.π (d1 B b)=0:=by rw[na5L,hb,LinearMap.mem_ker.mp z.2]
  obtain⟨a,ha⟩:=(C2_exact E _).mp hπd
  exact⟨a,b,hb,ha⟩
 private lemma delta1_wellDef{z₁ z₂:LinearMap.ker (d1 D)}(hz:z₁-z₂∈B1 D)
@@ -775,12 +775,12 @@ private lemma delta1_wellDef{z₁ z₂:LinearMap.ker (d1 D)}(hz:z₁-z₂∈B1 D
  obtain⟨wD,hwD⟩:=hz
  obtain⟨wB,hwB⟩:=C0_surj E wD
  have hdiff:C1_map E.π (b₁-b₂-d0 B wB)=0:=by
-  rw[map_sub,map_sub,hb₁,hb₂,naY6,hwB]
+  rw[map_sub,map_sub,hb₁,hb₂,na5K,hwB]
   change z₁.1-z₂.1-d0 D wD=0
   rw[hwD];exact sub_self _
  obtain⟨c,hc⟩:=(C1_exact E _).mp hdiff
  refine⟨c,C2_inj E ?_⟩
- rw[naY7,hc,map_sub,map_sub,d1_d0,sub_zero,map_sub,ha₁,ha₂]
+ rw[na5L,hc,map_sub,map_sub,d1_d0,sub_zero,map_sub,ha₁,ha₂]
 private def delta1_pre:LinearMap.ker (d1 D) →ₗ[C] H2 A where
  toFun z:=Submodule.Quotient.mk (p:=LinearMap.range (d1 A)) (delta1_spec E z).choose
  map_add' z₁ z₂:=by
@@ -817,7 +817,7 @@ lemma exact_H0B:LinearMap.ker (H0_map E.π)=LinearMap.range (H0_map E.ι):=by
  constructor
  · intro h
    obtain⟨a,ha⟩:=(C0_exact E x.1).mp (congr_arg Subtype.val h)
-   have ha0:d0 A a=0:=C1_inj E (by rw[map_zero,naY6,ha,LinearMap.mem_ker.mp x.2])
+   have ha0:d0 A a=0:=C1_inj E (by rw[map_zero,na5K,ha,LinearMap.mem_ker.mp x.2])
    exact⟨⟨a,ha0⟩,Subtype.ext ha⟩
  · rintro ⟨a,rfl⟩
    exact Subtype.ext ((C0_exact E _).mpr ⟨a.1,rfl⟩)
@@ -829,7 +829,7 @@ lemma exact_H0D:LinearMap.ker (delta0 E)=LinearMap.range (H0_map E.π):=by
    have hmem:(delta0_spec E z).choose∈B1 A:=(Submodule.Quotient.mk_eq_zero (B1 A)).mp h
    obtain⟨a0,ha0⟩:=hmem
    refine⟨⟨b-C0_map E.ι a0, ?_⟩,Subtype.ext ?_⟩
-   · rw[LinearMap.mem_ker,map_sub, ←naY6, ←ha]
+   · rw[LinearMap.mem_ker,map_sub, ←na5K, ←ha]
      have ha0':d0 A a0=(delta0_spec E z).choose.1:=ha0
      rw[ha0',sub_self]
    · change C0_map E.π (b-C0_map E.ι a0)=z.1
@@ -845,7 +845,7 @@ lemma exact_H1A:LinearMap.ker (H1_map E.ι)=LinearMap.range (delta0 E):=by
    have hmem:Z1_map E.ι a∈B1 B:=(Submodule.Quotient.mk_eq_zero (B1 B)).mp h
    obtain⟨b,hb⟩:=hmem
    have hdz:d0 D (C0_map E.π b)=0:=by
-    rw[←naY6,hb]
+    rw[←na5K,hb]
     exact(C1_exact E _).mpr ⟨a.1,rfl⟩
    exact⟨⟨C0_map E.π b,hdz⟩,delta0_eq E rfl hb.symm⟩
  · rintro ⟨z,hz⟩
@@ -863,9 +863,9 @@ lemma exact_H1B:LinearMap.ker (H1_map E.π)=LinearMap.range (H1_map E.ι):=by
    obtain⟨wD,hwD⟩:=hmem
    obtain⟨wB,hwB⟩:=C0_surj E wD
    have hπ0:C1_map E.π (b.1-d0 B wB)=0:=by
-    rw[map_sub,naY6,hwB,hwD];exact sub_self _
+    rw[map_sub,na5K,hwB,hwD];exact sub_self _
    obtain⟨a,ha⟩:=(C1_exact E _).mp hπ0
-   have hda:d1 A a=0:=C2_inj E (by rw[map_zero,naY7,ha,map_sub,LinearMap.mem_ker.mp b.2,d1_d0,sub_self])
+   have hda:d1 A a=0:=C2_inj E (by rw[map_zero,na5L,ha,map_sub,LinearMap.mem_ker.mp b.2,d1_d0,sub_self])
    refine⟨Submodule.Quotient.mk ⟨a,hda⟩, ?_⟩
    change Submodule.Quotient.mk (Z1_map E.ι ⟨a,hda⟩)=Submodule.Quotient.mk b
    rw[Submodule.Quotient.eq]
@@ -888,7 +888,7 @@ lemma exact_H1D:LinearMap.ker (delta1 E)=LinearMap.range (H1_map E.π):=by
     (Submodule.Quotient.mk_eq_zero _).mp h
    obtain⟨a1,ha1⟩:=hmem
    have hdb:d1 B (b-C1_map E.ι a1)=0:=by
-    rw[map_sub, ←naY7,ha1,ha,sub_self]
+    rw[map_sub, ←na5L,ha1,ha,sub_self]
    refine⟨Submodule.Quotient.mk ⟨b-C1_map E.ι a1,hdb⟩, ?_⟩
    change Submodule.Quotient.mk (Z1_map E.π ⟨b-C1_map E.ι a1,hdb⟩)=Submodule.Quotient.mk z
    congr 1;apply Subtype.ext
@@ -907,7 +907,7 @@ lemma exact_H2A:LinearMap.ker (H2_map E.ι)=LinearMap.range (delta1 E):=by
  · intro h
    have hmem:C2_map E.ι a∈LinearMap.range (d1 B):=(Submodule.Quotient.mk_eq_zero _).mp h
    obtain⟨b,hb⟩:=hmem
-   have hdz:d1 D (C1_map E.π b)=0:=by rw[←naY7,hb];exact(C2_exact E _).mpr ⟨a,rfl⟩
+   have hdz:d1 D (C1_map E.π b)=0:=by rw[←na5L,hb];exact(C2_exact E _).mpr ⟨a,rfl⟩
    exact⟨Submodule.Quotient.mk ⟨C1_map E.π b,hdz⟩,delta1_eq E rfl hb.symm⟩
  · rintro ⟨qD,hqD⟩
    obtain⟨z,rfl⟩:=Submodule.Quotient.mk_surjective _ qD
@@ -924,7 +924,7 @@ lemma exact_H2B:LinearMap.ker (H2_map E.π)=LinearMap.range (H2_map E.ι):=by
    have hmem:C2_map E.π b∈LinearMap.range (d1 D):=(Submodule.Quotient.mk_eq_zero _).mp h
    obtain⟨wD,hwD⟩:=hmem
    obtain⟨wB,hwB⟩:=C1_surj E wD
-   have hπ0:C2_map E.π (b-d1 B wB)=0:=by rw[map_sub,naY7,hwB,hwD,sub_self]
+   have hπ0:C2_map E.π (b-d1 B wB)=0:=by rw[map_sub,na5L,hwB,hwD,sub_self]
    obtain⟨a,ha⟩:=(C2_exact E _).mp hπ0
    refine⟨Submodule.Quotient.mk a, ?_⟩
    change Submodule.Quotient.mk (C2_map E.ι a)=Submodule.Quotient.mk b
@@ -1095,14 +1095,14 @@ def O_P2(C:Type*)[Field C](m:ℤ):P2Coh C where
  r01_012:={ toFun:=fun x=>x.1,map_add':=fun _ _=>rfl,map_smul':=fun _ _=>rfl }
  r02_012:={ toFun:=fun x=>x.1,map_add':=fun _ _=>rfl,map_smul':=fun _ _=>rfl }
  r12_012:={ toFun:=fun x=>x.1,map_add':=fun _ _=>rfl,map_smul':=fun _ _=>rfl }
- loc0_01:=cone_awayLoc nb1y (fun x p hp=>(x.2 p hp).2) 1 0 (uA0 (C:=C)).2 (fun y=>by
+ loc0_01:=cone_awayLoc nb6f (fun x p hp=>(x.2 p hp).2) 1 0 (uA0 (C:=C)).2 (fun y=>by
   let n:ℕ:=y.1.coeff.support.sup fun p=>(-p.1).toNat
   refine⟨n,fun p hp=> ?_⟩
   have h1:=Finsupp.mem_support_iff.mp hp;rw[mul_mon_coeff] at h1
   have hmem:=Finsupp.mem_support_iff.mpr h1
   have hle:(-(p.1-(n:ℤ)*1)).toNat≤n:=Finset.le_sup (f:=fun q:ℤ×ℤ=>(-q.1).toNat) hmem
   have hy2:=y.2 _ hmem;dsimp at hy2 ⊢;exact⟨by omega,by omega⟩)
- loc1_01:=cone_awayLoc nb1A (fun x p hp=>(x.2 p hp).2) (-1) 0 (uInvA1 (C:=C)).2 (fun y=>by
+ loc1_01:=cone_awayLoc nb6h (fun x p hp=>(x.2 p hp).2) (-1) 0 (uInvA1 (C:=C)).2 (fun y=>by
   let n:ℕ:=y.1.coeff.support.sup fun p=>(p.1+p.2-m).toNat
   refine⟨n,fun p hp=> ?_⟩
   have h1:=Finsupp.mem_support_iff.mp hp;rw[mul_mon_coeff] at h1
@@ -1110,14 +1110,14 @@ def O_P2(C:Type*)[Field C](m:ℤ):P2Coh C where
   have hle:((p.1-(n:ℤ)*(-1))+(p.2-(n:ℤ)*0)-m).toNat≤n:=
    Finset.le_sup (f:=fun q:ℤ×ℤ=>(q.1+q.2-m).toNat) hmem
   have hy2:=y.2 _ hmem;dsimp at hy2 ⊢;exact⟨by omega,by omega⟩)
- loc0_02:=cone_awayLoc nb1z (fun x p hp=>(x.2 p hp).1) 0 1 (vA0 (C:=C)).2 (fun y=>by
+ loc0_02:=cone_awayLoc nb6g (fun x p hp=>(x.2 p hp).1) 0 1 (vA0 (C:=C)).2 (fun y=>by
   let n:ℕ:=y.1.coeff.support.sup fun p=>(-p.2).toNat
   refine⟨n,fun p hp=> ?_⟩
   have h1:=Finsupp.mem_support_iff.mp hp;rw[mul_mon_coeff] at h1
   have hmem:=Finsupp.mem_support_iff.mpr h1
   have hle:(-(p.2-(n:ℤ)*1)).toNat≤n:=Finset.le_sup (f:=fun q:ℤ×ℤ=>(-q.2).toNat) hmem
   have hy2:=y.2 _ hmem;dsimp at hy2 ⊢;exact⟨by omega,by omega⟩)
- loc2_02:=cone_awayLoc nb1C (fun x p hp=>(x.2 p hp).2) 0 (-1) (vInvA2 (C:=C)).2 (fun y=>by
+ loc2_02:=cone_awayLoc nb6j (fun x p hp=>(x.2 p hp).2) 0 (-1) (vInvA2 (C:=C)).2 (fun y=>by
   let n:ℕ:=y.1.coeff.support.sup fun p=>(p.1+p.2-m).toNat
   refine⟨n,fun p hp=> ?_⟩
   have h1:=Finsupp.mem_support_iff.mp hp;rw[mul_mon_coeff] at h1
@@ -1125,14 +1125,14 @@ def O_P2(C:Type*)[Field C](m:ℤ):P2Coh C where
   have hle:((p.1-(n:ℤ)*0)+(p.2-(n:ℤ)*(-1))-m).toNat≤n:=
    Finset.le_sup (f:=fun q:ℤ×ℤ=>(q.1+q.2-m).toNat) hmem
   have hy2:=y.2 _ hmem;dsimp at hy2 ⊢;exact⟨by omega,by omega⟩)
- loc1_12:=cone_awayLoc nb1B (fun x p hp=>(x.2 p hp).1) (-1) 1 (vuA1 (C:=C)).2 (fun y=>by
+ loc1_12:=cone_awayLoc nb6i (fun x p hp=>(x.2 p hp).1) (-1) 1 (vuA1 (C:=C)).2 (fun y=>by
   let n:ℕ:=y.1.coeff.support.sup fun p=>(-p.2).toNat
   refine⟨n,fun p hp=> ?_⟩
   have h1:=Finsupp.mem_support_iff.mp hp;rw[mul_mon_coeff] at h1
   have hmem:=Finsupp.mem_support_iff.mpr h1
   have hle:(-(p.2-(n:ℤ)*1)).toNat≤n:=Finset.le_sup (f:=fun q:ℤ×ℤ=>(-q.2).toNat) hmem
   have hy2:=y.2 _ hmem;dsimp at hy2 ⊢;exact⟨by omega,by omega⟩)
- loc2_12:=cone_awayLoc nb1D (fun x p hp=>(x.2 p hp).1) 1 (-1) (uvA2 (C:=C)).2 (fun y=>by
+ loc2_12:=cone_awayLoc nb6k (fun x p hp=>(x.2 p hp).1) 1 (-1) (uvA2 (C:=C)).2 (fun y=>by
   let n:ℕ:=y.1.coeff.support.sup fun p=>(-p.1).toNat
   refine⟨n,fun p hp=> ?_⟩
   have h1:=Finsupp.mem_support_iff.mp hp;rw[mul_mon_coeff] at h1
@@ -1153,7 +1153,7 @@ def O_P2(C:Type*)[Field C](m:ℤ):P2Coh C where
   have hmem:=Finsupp.mem_support_iff.mpr h1
   have hle:(-(p.1-(n:ℤ)*1)).toNat≤n:=Finset.le_sup (f:=fun q:ℤ×ℤ=>(-q.1).toNat) hmem
   dsimp at hle ⊢;omega)
- loc12_012:=cone_awayLoc_top (-1) 0 (na3P (C:=C)).2 (fun y=>by
+ loc12_012:=cone_awayLoc_top (-1) 0 (nbe8 (C:=C)).2 (fun y=>by
   let n:ℕ:=y.coeff.support.sup fun p=>(p.1+p.2-m).toNat
   refine⟨n,fun p hp=> ?_⟩
   have h1:=Finsupp.mem_support_iff.mp hp;rw[mul_mon_coeff] at h1
@@ -1164,7 +1164,7 @@ def O_P2(C:Type*)[Field C](m:ℤ):P2Coh C where
  comm0:=fun _=>rfl
  comm1:=fun _=>rfl
  comm2:=fun _=>rfl
-theorem nm9y(m:ℤ):FiniteDimensional C (P2Coh.H0 (O_P2 C m)):=by
+theorem nl2N(m:ℤ):FiniteDimensional C (P2Coh.H0 (O_P2 C m)):=by
  let S:Finset (ℤ×ℤ):=
   (Finset.Icc 0 m) ×ˢ (Finset.Icc 0 m)
  let ev:P2Coh.H0 (O_P2 C m) →ₗ[C] (S→ C):=
@@ -1205,7 +1205,7 @@ theorem nm9y(m:ℤ):FiniteDimensional C (P2Coh.H0 (O_P2 C m)):=by
  · ext:1
    · exact Subtype.ext (by rw[hx01,hy01,heq0])
    · exact Subtype.ext (by rw[hx02,hy02,heq0])
-theorem nfj3(m:ℤ):Subsingleton (P2Coh.H1 (O_P2 C m)):=by
+theorem neq1(m:ℤ):Subsingleton (P2Coh.H1 (O_P2 C m)):=by
  refine⟨fun q₁ q₂=> ?_⟩
  suffices h0:∀q:P2Coh.H1 (O_P2 C m),q=0 by rw[h0 q₁,h0 q₂]
  intro q
@@ -1313,7 +1313,7 @@ theorem nfj3(m:ℤ):Subsingleton (P2Coh.H1 (O_P2 C m)):=by
        simp only[ha,hb,and_false, ↓reduceIte,sub_zero,h12]
      · have h12:=h12_supp p hcm
        simp only[hcm,false_and, ↓reduceIte,sub_zero,h12]
-theorem nm9z(m:ℤ):FiniteDimensional C (P2Coh.H2 (O_P2 C m)):=by
+theorem nl2O(m:ℤ):FiniteDimensional C (P2Coh.H2 (O_P2 C m)):=by
  let S:Finset (ℤ×ℤ):=(Finset.Icc (m+2) (-1)) ×ˢ (Finset.Icc (m+2) (-1))
  let ψ:(S→ C) →ₗ[C] (O_P2 C m).C2:=
   { toFun:=fun c=>(∑p:S,AddMonoidAlgebra.single p.1 (c p):Laur2 C)
@@ -1435,7 +1435,7 @@ def finSumO (C : Type*) [Field C] (n : ℕ) (m : ℤ) : P2Coh C where
   comm1 := fun x => funext fun i => (O_P2 C m).comm1 (x i)
   comm2 := fun x => funext fun i => (O_P2 C m).comm2 (x i)
 lemma finiteDimensional_H0_finSumO(n:ℕ)(m:ℤ):FiniteDimensional C (P2Coh.H0 (finSumO C n m)):=by
- have:=nm9y (C:=C) m
+ have:=nl2N (C:=C) m
  let get0:(finSumO C n m).M0→(Fin n→(O_P2 C m).M0):=id
  let get1:(finSumO C n m).M1→(Fin n→(O_P2 C m).M1):=id
  let get2:(finSumO C n m).M2→(Fin n→(O_P2 C m).M2):=id
@@ -1466,7 +1466,7 @@ lemma finiteDimensional_H1_finSumO(n:ℕ)(m:ℤ):FiniteDimensional C (P2Coh.H1 (
   have hcoord:∀i:Fin n, ∃x:P2Coh.C0 (O_P2 C m),P2Coh.d0 (O_P2 C m) x=(y01 i,y02 i,y12 i):=fun i=>by
    have hyi:P2Coh.d1 (O_P2 C m) (y01 i,y02 i,y12 i)=0:=
     congr_fun (LinearMap.mem_ker.mp y.2:(fun j=>P2Coh.d1 (O_P2 C m) (y01 j,y02 j,y12 j))=0) i
-   have h0:=(nfj3 (C:=C) m).elim
+   have h0:=(neq1 (C:=C) m).elim
     (Submodule.Quotient.mk (p:=P2Coh.B1 (O_P2 C m)) ⟨(y01 i,y02 i,y12 i),hyi⟩) 0
    exact(Submodule.Quotient.mk_eq_zero _).mp h0
   choose xi hxi using hcoord
@@ -1478,7 +1478,7 @@ lemma finiteDimensional_H1_finSumO(n:ℕ)(m:ℤ):FiniteDimensional C (P2Coh.H1 (
  exact Module.Finite.of_surjective (0:(Fin 0→ C) →ₗ[C] P2Coh.H1 (finSumO C n m))
   fun x=>⟨0,hsub.elim _ x⟩
 lemma finiteDimensional_H2_finSumO(n:ℕ)(m:ℤ):FiniteDimensional C (P2Coh.H2 (finSumO C n m)):=by
- have:=nm9z (C:=C) m
+ have:=nl2O (C:=C) m
  let get2:(finSumO C n m).C2→(Fin n→(O_P2 C m).C2):=id
  let φ:P2Coh.H2 (finSumO C n m) →ₗ[C] (Fin n→ P2Coh.H2 (O_P2 C m)):=
   Submodule.liftQ _
@@ -1501,9 +1501,9 @@ lemma finiteDimensional_H2_finSumO(n:ℕ)(m:ℤ):FiniteDimensional C (P2Coh.H2 (
  exact⟨((fun i=>(yi i).1:(finSumO C n m).M01),(fun i=>(yi i).2.1:(finSumO C n m).M02),
   (fun i=>(yi i).2.2:(finSumO C n m).M12)),funext hyi⟩
 def homFromO {F : P2Coh C} (k : ℕ) (s0 : F.M0) (s1 : F.M1) (s2 : F.M2)
-    (h01 : F.r1_01 s1 = ((nai1 (C := C))⁻¹ : (A01 C)ˣ).1 ^ k • F.r0_01 s0)
-    (h02 : F.r2_02 s2 = ((nai2 (C := C))⁻¹ : (A02 C)ˣ).1 ^ k • F.r0_02 s0)
-    (h12 : F.r1_12 s1 = (nai5 (C := C)).1 ^ k • F.r2_12 s2) :
+    (h01 : F.r1_01 s1 = ((nam4 (C := C))⁻¹ : (A01 C)ˣ).1 ^ k • F.r0_01 s0)
+    (h02 : F.r2_02 s2 = ((nam5 (C := C))⁻¹ : (A02 C)ˣ).1 ^ k • F.r0_02 s0)
+    (h12 : F.r1_12 s1 = (nam7 (C := C)).1 ^ k • F.r2_12 s2) :
     P2Coh.Hom (O_P2 C (-(k : ℤ))) F where
   f0 := { toFun := fun a => (⟨a.1, a.2⟩ : A0 C) • s0
           map_add' := fun a b => add_smul (⟨a.1, a.2⟩ : A0 C) ⟨b.1, b.2⟩ s0
@@ -1611,23 +1611,23 @@ def homFromO {F : P2Coh C} (k : ℕ) (s0 : F.M0) (s1 : F.M1) (s2 : F.M2)
     rw [h1, mul_one]
 private lemma lift_section_M0(F:P2Coh C)(g:F.M0):
   ∃(k:ℕ) (s1:F.M1) (s2:F.M2),
-   F.r1_01 s1=((nai1 (C:=C))⁻¹:(A01 C)ˣ).1^k•F.r0_01 g ∧
-   F.r2_02 s2=((nai2 (C:=C))⁻¹:(A02 C)ˣ).1^k•F.r0_02 g ∧
-   F.r1_12 s1=(nai5 (C:=C)).1^k•F.r2_12 s2:=by
+   F.r1_01 s1=((nam4 (C:=C))⁻¹:(A01 C)ˣ).1^k•F.r0_01 g ∧
+   F.r2_02 s2=((nam5 (C:=C))⁻¹:(A02 C)ˣ).1^k•F.r0_02 g ∧
+   F.r1_12 s1=(nam7 (C:=C)).1^k•F.r2_12 s2:=by
  obtain⟨n1,x1,hx1⟩:=F.loc1_01.surj (F.r0_01 g)
  obtain⟨n2,x2,hx2⟩:=F.loc2_02.surj (F.r0_02 g)
  let k0:=max n1 n2
  let y1:F.M1:=(uInvA1 (C:=C))^(k0-n1)•x1
  let y2:F.M2:=(vInvA2 (C:=C))^(k0-n2)•x2
- have hy1:F.r1_01 y1=((nai1 (C:=C))⁻¹:(A01 C)ˣ).1^k0•F.r0_01 g:=by
+ have hy1:F.r1_01 y1=((nam4 (C:=C))⁻¹:(A01 C)ˣ).1^k0•F.r0_01 g:=by
   rw[F.loc1_01.map_smul,map_pow,hx1,smul_smul, ←pow_add,Nat.sub_add_cancel (le_max_left n1 n2)];rfl
- have hy2:F.r2_02 y2=((nai2 (C:=C))⁻¹:(A02 C)ˣ).1^k0•F.r0_02 g:=by
+ have hy2:F.r2_02 y2=((nam5 (C:=C))⁻¹:(A02 C)ˣ).1^k0•F.r0_02 g:=by
   rw[F.loc2_02.map_smul,map_pow,hx2,smul_smul, ←pow_add,Nat.sub_add_cancel (le_max_right n1 n2)];rfl
- have hdiff0:F.r12_012 (F.r1_12 y1-(nai5 (C:=C)).1^k0•F.r2_12 y2)=0:=by
+ have hdiff0:F.r12_012 (F.r1_12 y1-(nam7 (C:=C)).1^k0•F.r2_12 y2)=0:=by
   rw[map_sub, ←F.comm1,F.loc12_012.map_smul, ←F.comm2,hy1,hy2,
    F.loc01_012.map_smul,F.loc02_012.map_smul, ←F.comm0,smul_smul]
-  suffices heq:nbm8.toRingHom (((nai1 (C:=C))⁻¹:(A01 C)ˣ).1^k0) =
-    nbn0.toRingHom ((nai5 (C:=C)).1^k0)*nbm9.toRingHom (((nai2 (C:=C))⁻¹:(A02 C)ˣ).1^k0) by
+  suffices heq:nbM1.toRingHom (((nam4 (C:=C))⁻¹:(A01 C)ˣ).1^k0) =
+    nbM3.toRingHom ((nam7 (C:=C)).1^k0)*nbM2.toRingHom (((nam5 (C:=C))⁻¹:(A02 C)ˣ).1^k0) by
    rw[heq,sub_self]
   change (mon C (-1) 0)^k0=(mon C (-1) 1)^k0*(mon C 0 (-1))^k0
   rw[←mul_pow,mon_mul];simp
@@ -1640,104 +1640,104 @@ private lemma lift_section_M0(F:P2Coh C)(g:F.M0):
    congr 1;apply Subtype.ext;change (mon C 0 (-1))^m*(mon C 0 (-1))^k0=(mon C 0 (-1))^(k0+m)
    rw[←pow_add,add_comm]
  · rw[F.loc1_12.map_smul,F.loc2_12.map_smul,smul_smul]
-   have hsm:(nen8.toRingHom ((uInvA1 (C:=C))^m))•F.r1_12 y1=(na3P (C:=C))^m•F.r1_12 y1:=by
+   have hsm:(nc9u.toRingHom ((uInvA1 (C:=C))^m))•F.r1_12 y1=(nbe8 (C:=C))^m•F.r1_12 y1:=by
     congr 1
    rw[hsm]
-   have hm':(na3P (C:=C))^m•F.r1_12 y1=((na3P (C:=C))^m*(nai5 (C:=C)).1^k0)•F.r2_12 y2:=by
+   have hm':(nbe8 (C:=C))^m•F.r1_12 y1=((nbe8 (C:=C))^m*(nam7 (C:=C)).1^k0)•F.r2_12 y2:=by
     rw[smul_sub,sub_eq_zero,smul_smul] at hm;exact hm
    rw[hm'];congr 1;apply Subtype.ext
    change (mon C (-1) 0)^m*(mon C (-1) 1)^k0=(mon C (-1) 1)^(k0+m)*(mon C 0 (-1))^m
    rw[mon_pow,mon_pow,mon_pow,mon_pow,mon_mul,mon_mul];congr 1<;>push_cast<;>ring
 private lemma lift_section_M1(F:P2Coh C)(g:F.M1):
   ∃(k:ℕ) (s0:F.M0) (s2:F.M2),
-   F.r1_01 g=((nai1 (C:=C))⁻¹:(A01 C)ˣ).1^k•F.r0_01 s0 ∧
-   F.r2_02 s2=((nai2 (C:=C))⁻¹:(A02 C)ˣ).1^k•F.r0_02 s0 ∧
-   F.r1_12 g=(nai5 (C:=C)).1^k•F.r2_12 s2:=by
+   F.r1_01 g=((nam4 (C:=C))⁻¹:(A01 C)ˣ).1^k•F.r0_01 s0 ∧
+   F.r2_02 s2=((nam5 (C:=C))⁻¹:(A02 C)ˣ).1^k•F.r0_02 s0 ∧
+   F.r1_12 g=(nam7 (C:=C)).1^k•F.r2_12 s2:=by
  obtain⟨n0,x0,hx0⟩:=F.loc0_01.surj (F.r1_01 g)
  obtain⟨n2,x2,hx2⟩:=F.loc2_12.surj (F.r1_12 g)
  let k0:=max n0 n2
  let y0:F.M0:=(uA0 (C:=C))^(k0-n0)•x0
  let y2:F.M2:=(uvA2 (C:=C))^(k0-n2)•x2
- have hy0:F.r0_01 y0=(nai1 (C:=C)).1^k0•F.r1_01 g:=by
+ have hy0:F.r0_01 y0=(nam4 (C:=C)).1^k0•F.r1_01 g:=by
   rw[F.loc0_01.map_smul,map_pow,hx0,smul_smul]
   congr 1;apply Subtype.ext;change (mon C 1 0)^(k0-n0)*(mon C 1 0)^n0=(mon C 1 0)^k0
   rw[←pow_add,Nat.sub_add_cancel (le_max_left n0 n2)]
- have hy2:F.r2_12 y2=((nai5 (C:=C))⁻¹:(A12 C)ˣ).1^k0•F.r1_12 g:=by
+ have hy2:F.r2_12 y2=((nam7 (C:=C))⁻¹:(A12 C)ˣ).1^k0•F.r1_12 g:=by
   rw[F.loc2_12.map_smul,map_pow,hx2,smul_smul]
   congr 1;apply Subtype.ext;change (mon C 1 (-1))^(k0-n2)*(mon C 1 (-1))^n2=(mon C 1 (-1))^k0
   rw[←pow_add,Nat.sub_add_cancel (le_max_right n0 n2)]
- have hdiff0:F.r02_012 (F.r2_02 y2-((nai2 (C:=C))⁻¹:(A02 C)ˣ).1^k0•F.r0_02 y0)=0:=by
+ have hdiff0:F.r02_012 (F.r2_02 y2-((nam5 (C:=C))⁻¹:(A02 C)ˣ).1^k0•F.r0_02 y0)=0:=by
   rw[map_sub,F.comm2,hy2,F.loc12_012.map_smul, ←F.comm1,F.loc02_012.map_smul, ←F.comm0,hy0,
    F.loc01_012.map_smul,smul_smul]
-  suffices heq:nbn0.toRingHom (((nai5 (C:=C))⁻¹:(A12 C)ˣ).1^k0) =
-    nbm9.toRingHom (((nai2 (C:=C))⁻¹:(A02 C)ˣ).1^k0)*nbm8.toRingHom ((nai1 (C:=C)).1^k0) by
+  suffices heq:nbM3.toRingHom (((nam7 (C:=C))⁻¹:(A12 C)ˣ).1^k0) =
+    nbM2.toRingHom (((nam5 (C:=C))⁻¹:(A02 C)ˣ).1^k0)*nbM1.toRingHom ((nam4 (C:=C)).1^k0) by
    rw[heq,sub_self]
   change (mon C 1 (-1))^k0=(mon C 0 (-1))^k0*(mon C 1 0)^k0
   rw[←mul_pow,mon_mul];simp
  obtain⟨m,hm⟩:=F.loc02_012.ker _ hdiff0
  refine⟨k0+m,(uA0 (C:=C))^m•y0,(uvA2 (C:=C))^m•y2, ?_, ?_, ?_⟩
  · rw[F.loc0_01.map_smul,map_pow,hy0,smul_smul,smul_smul]
-   have h1:(((nai1 (C:=C))⁻¹:(A01 C)ˣ).1^(k0+m)*(na0S.toRingHom (uA0 (C:=C)))^m)*(nai1 (C:=C)).1^k0=1:=by
+   have h1:(((nam4 (C:=C))⁻¹:(A01 C)ˣ).1^(k0+m)*(na62.toRingHom (uA0 (C:=C)))^m)*(nam4 (C:=C)).1^k0=1:=by
     apply Subtype.ext;change ((mon C (-1) 0)^(k0+m)*(mon C 1 0)^m)*(mon C 1 0)^k0=1
     rw[mul_assoc, ←pow_add,add_comm m k0, ←mul_pow,mon_mul];simp[mon_zero_zero]
    rw[h1,one_smul]
  · rw[F.loc2_02.map_smul,F.loc0_02.map_smul,smul_smul]
-   have hsm:nen9.toRingHom ((uvA2 (C:=C))^m)=(uA02 (C:=C))^m*((nai2 (C:=C))⁻¹:(A02 C)ˣ).1^m:=by
+   have hsm:nc9v.toRingHom ((uvA2 (C:=C))^m)=(uA02 (C:=C))^m*((nam5 (C:=C))⁻¹:(A02 C)ˣ).1^m:=by
     apply Subtype.ext;change (mon C 1 (-1))^m=(mon C 1 0)^m*(mon C 0 (-1))^m
     rw[←mul_pow,mon_mul];simp
    rw[hsm,mul_comm ((uA02 (C:=C))^m),mul_smul]
-   have hm':(uA02 (C:=C))^m•F.r2_02 y2=((uA02 (C:=C))^m*((nai2 (C:=C))⁻¹:(A02 C)ˣ).1^k0)•F.r0_02 y0:=by
+   have hm':(uA02 (C:=C))^m•F.r2_02 y2=((uA02 (C:=C))^m*((nam5 (C:=C))⁻¹:(A02 C)ˣ).1^k0)•F.r0_02 y0:=by
     rw[smul_sub,sub_eq_zero,smul_smul] at hm;exact hm
    rw[hm',smul_smul];congr 1;apply Subtype.ext
    change (mon C 0 (-1))^m*((mon C 1 0)^m*(mon C 0 (-1))^k0) =
     (mon C 0 (-1))^(k0+m)*(mon C 1 0)^m
    rw[pow_add];ring
  · rw[F.loc2_12.map_smul,map_pow,hy2,smul_smul,smul_smul]
-   have h1:((nai5 (C:=C)).1^(k0+m)*nc2Y.toRingHom (uvA2 (C:=C))^m)*((nai5 (C:=C))⁻¹:(A12 C)ˣ).1^k0=1:=by
+   have h1:((nam7 (C:=C)).1^(k0+m)*ncq1.toRingHom (uvA2 (C:=C))^m)*((nam7 (C:=C))⁻¹:(A12 C)ˣ).1^k0=1:=by
     apply Subtype.ext;change ((mon C (-1) 1)^(k0+m)*(mon C 1 (-1))^m)*(mon C 1 (-1))^k0=1
     rw[mul_assoc, ←pow_add,add_comm m k0, ←mul_pow,mon_mul];simp[mon_zero_zero]
    rw[h1,one_smul]
 private lemma lift_section_M2(F:P2Coh C)(g:F.M2):
   ∃(k:ℕ) (s0:F.M0) (s1:F.M1),
-   F.r1_01 s1=((nai1 (C:=C))⁻¹:(A01 C)ˣ).1^k•F.r0_01 s0 ∧
-   F.r2_02 g=((nai2 (C:=C))⁻¹:(A02 C)ˣ).1^k•F.r0_02 s0 ∧
-   F.r1_12 s1=(nai5 (C:=C)).1^k•F.r2_12 g:=by
+   F.r1_01 s1=((nam4 (C:=C))⁻¹:(A01 C)ˣ).1^k•F.r0_01 s0 ∧
+   F.r2_02 g=((nam5 (C:=C))⁻¹:(A02 C)ˣ).1^k•F.r0_02 s0 ∧
+   F.r1_12 s1=(nam7 (C:=C)).1^k•F.r2_12 g:=by
  obtain⟨n0,x0,hx0⟩:=F.loc0_02.surj (F.r2_02 g)
  obtain⟨n1,x1,hx1⟩:=F.loc1_12.surj (F.r2_12 g)
  let k0:=max n0 n1
  let y0:F.M0:=(vA0 (C:=C))^(k0-n0)•x0
  let y1:F.M1:=(vuA1 (C:=C))^(k0-n1)•x1
- have hy0:F.r0_02 y0=(nai2 (C:=C)).1^k0•F.r2_02 g:=by
+ have hy0:F.r0_02 y0=(nam5 (C:=C)).1^k0•F.r2_02 g:=by
   rw[F.loc0_02.map_smul,map_pow,hx0,smul_smul]
   congr 1;apply Subtype.ext;change (mon C 0 1)^(k0-n0)*(mon C 0 1)^n0=(mon C 0 1)^k0
   rw[←pow_add,Nat.sub_add_cancel (le_max_left n0 n1)]
- have hy1:F.r1_12 y1=(nai5 (C:=C)).1^k0•F.r2_12 g:=by
+ have hy1:F.r1_12 y1=(nam7 (C:=C)).1^k0•F.r2_12 g:=by
   rw[F.loc1_12.map_smul,map_pow,hx1,smul_smul]
   congr 1;apply Subtype.ext;change (mon C (-1) 1)^(k0-n1)*(mon C (-1) 1)^n1=(mon C (-1) 1)^k0
   rw[←pow_add,Nat.sub_add_cancel (le_max_right n0 n1)]
- have hdiff0:F.r01_012 (F.r1_01 y1-((nai1 (C:=C))⁻¹:(A01 C)ˣ).1^k0•F.r0_01 y0)=0:=by
+ have hdiff0:F.r01_012 (F.r1_01 y1-((nam4 (C:=C))⁻¹:(A01 C)ˣ).1^k0•F.r0_01 y0)=0:=by
   rw[map_sub,F.comm1,hy1,F.loc12_012.map_smul, ←F.comm2,F.loc01_012.map_smul,F.comm0,hy0,
    F.loc02_012.map_smul,smul_smul]
-  suffices heq:nbn0.toRingHom ((nai5 (C:=C)).1^k0) =
-    nbm8.toRingHom (((nai1 (C:=C))⁻¹:(A01 C)ˣ).1^k0)*nbm9.toRingHom ((nai2 (C:=C)).1^k0) by
+  suffices heq:nbM3.toRingHom ((nam7 (C:=C)).1^k0) =
+    nbM1.toRingHom (((nam4 (C:=C))⁻¹:(A01 C)ˣ).1^k0)*nbM2.toRingHom ((nam5 (C:=C)).1^k0) by
    rw[heq,sub_self]
   change (mon C (-1) 1)^k0=(mon C (-1) 0)^k0*(mon C 0 1)^k0
   rw[←mul_pow,mon_mul];simp
  obtain⟨m,hm⟩:=F.loc01_012.ker _ hdiff0
  refine⟨k0+m,(vA0 (C:=C))^m•y0,(vuA1 (C:=C))^m•y1, ?_, ?_, ?_⟩
  · rw[F.loc1_01.map_smul,F.loc0_01.map_smul,smul_smul]
-   have hsm:nen7.toRingHom ((vuA1 (C:=C))^m)=(vA01 (C:=C))^m*((nai1 (C:=C))⁻¹:(A01 C)ˣ).1^m:=by
+   have hsm:nc9t.toRingHom ((vuA1 (C:=C))^m)=(vA01 (C:=C))^m*((nam4 (C:=C))⁻¹:(A01 C)ˣ).1^m:=by
     apply Subtype.ext;change (mon C (-1) 1)^m=(mon C 0 1)^m*(mon C (-1) 0)^m
     rw[←mul_pow,mon_mul];simp
    rw[hsm,mul_comm ((vA01 (C:=C))^m),mul_smul]
-   have hm':(vA01 (C:=C))^m•F.r1_01 y1=((vA01 (C:=C))^m*((nai1 (C:=C))⁻¹:(A01 C)ˣ).1^k0)•F.r0_01 y0:=by
+   have hm':(vA01 (C:=C))^m•F.r1_01 y1=((vA01 (C:=C))^m*((nam4 (C:=C))⁻¹:(A01 C)ˣ).1^k0)•F.r0_01 y0:=by
     rw[smul_sub,sub_eq_zero,smul_smul] at hm;exact hm
    rw[hm',smul_smul];congr 1;apply Subtype.ext
    change (mon C (-1) 0)^m*((mon C 0 1)^m*(mon C (-1) 0)^k0) =
     (mon C (-1) 0)^(k0+m)*(mon C 0 1)^m
    rw[pow_add];ring
  · rw[F.loc0_02.map_smul,map_pow,hy0,smul_smul,smul_smul]
-   have h1:(((nai2 (C:=C))⁻¹:(A02 C)ˣ).1^(k0+m)*(nc2X.toRingHom (vA0 (C:=C)))^m)*(nai2 (C:=C)).1^k0=1:=by
+   have h1:(((nam5 (C:=C))⁻¹:(A02 C)ˣ).1^(k0+m)*(ncq0.toRingHom (vA0 (C:=C)))^m)*(nam5 (C:=C)).1^k0=1:=by
     apply Subtype.ext;change ((mon C 0 (-1))^(k0+m)*(mon C 0 1)^m)*(mon C 0 1)^k0=1
     rw[mul_assoc, ←pow_add,add_comm m k0, ←mul_pow,mon_mul];simp[mon_zero_zero]
    rw[h1,one_smul]
@@ -1864,9 +1864,9 @@ theorem exists_surj_from_finSumO (F : P2Coh C) :
       (le_trans (le_max_left _ _) (le_max_right _ _)))
     homFromO K ((uA0 (C := C)) ^ d • s10 i) (g1 i) ((uvA2 (C := C)) ^ d • s12 i)
       (by rw [F.loc0_01.map_smul, map_pow, smul_smul, ← hK, pow_add]
-          have h1 : (((nai1 (C := C))⁻¹ : (A01 C)ˣ).1 ^ (k1 i) *
-              ((nai1 (C := C))⁻¹ : (A01 C)ˣ).1 ^ d) * (na0S.toRingHom (uA0 (C := C))) ^ d =
-              ((nai1 (C := C))⁻¹ : (A01 C)ˣ).1 ^ (k1 i) := by
+          have h1 : (((nam4 (C := C))⁻¹ : (A01 C)ˣ).1 ^ (k1 i) *
+              ((nam4 (C := C))⁻¹ : (A01 C)ˣ).1 ^ d) * (na62.toRingHom (uA0 (C := C))) ^ d =
+              ((nam4 (C := C))⁻¹ : (A01 C)ˣ).1 ^ (k1 i) := by
             apply Subtype.ext; change ((mon C (-1) 0) ^ k1 i * (mon C (-1) 0) ^ d) * (mon C 1 0) ^ d = (mon C (-1) 0) ^ k1 i
             rw [mul_assoc, ← mul_pow, mon_mul]; simp [mon_zero_zero]
           rw [h1]; exact h1_01 i)
@@ -1875,8 +1875,8 @@ theorem exists_surj_from_finSumO (F : P2Coh C) :
           change (mon C 1 (-1)) ^ d * (mon C 0 (-1)) ^ k1 i = (mon C 0 (-1)) ^ K * (mon C 1 0) ^ d
           rw [← hK, mon_pow, mon_pow, mon_pow, mon_pow, mon_mul, mon_mul]; congr 1 <;> push_cast <;> ring)
       (by rw [F.loc2_12.map_smul, map_pow, smul_smul, ← hK, pow_add]
-          have h1 : ((nai5 (C := C)).1 ^ k1 i * (nai5 (C := C)).1 ^ d) * (nc2Y.toRingHom (uvA2 (C := C))) ^ d =
-              (nai5 (C := C)).1 ^ k1 i := by
+          have h1 : ((nam7 (C := C)).1 ^ k1 i * (nam7 (C := C)).1 ^ d) * (ncq1.toRingHom (uvA2 (C := C))) ^ d =
+              (nam7 (C := C)).1 ^ k1 i := by
             apply Subtype.ext; change ((mon C (-1) 1) ^ k1 i * (mon C (-1) 1) ^ d) * (mon C 1 (-1)) ^ d = (mon C (-1) 1) ^ k1 i
             rw [mul_assoc, ← mul_pow, mon_mul]; simp [mon_zero_zero]
           rw [h1]; exact h1_12 i)
@@ -1890,9 +1890,9 @@ theorem exists_surj_from_finSumO (F : P2Coh C) :
           change (mon C (-1) 1) ^ d * (mon C (-1) 0) ^ k2 i = (mon C (-1) 0) ^ K * (mon C 0 1) ^ d
           rw [← hK, mon_pow, mon_pow, mon_pow, mon_pow, mon_mul, mon_mul]; congr 1 <;> push_cast <;> ring)
       (by rw [F.loc0_02.map_smul, map_pow, smul_smul, ← hK, pow_add]
-          have h1 : (((nai2 (C := C))⁻¹ : (A02 C)ˣ).1 ^ k2 i *
-              ((nai2 (C := C))⁻¹ : (A02 C)ˣ).1 ^ d) * (nc2X.toRingHom (vA0 (C := C))) ^ d =
-              ((nai2 (C := C))⁻¹ : (A02 C)ˣ).1 ^ k2 i := by
+          have h1 : (((nam5 (C := C))⁻¹ : (A02 C)ˣ).1 ^ k2 i *
+              ((nam5 (C := C))⁻¹ : (A02 C)ˣ).1 ^ d) * (ncq0.toRingHom (vA0 (C := C))) ^ d =
+              ((nam5 (C := C))⁻¹ : (A02 C)ˣ).1 ^ k2 i := by
             apply Subtype.ext; change ((mon C 0 (-1)) ^ k2 i * (mon C 0 (-1)) ^ d) * (mon C 0 1) ^ d = (mon C 0 (-1)) ^ k2 i
             rw [mul_assoc, ← mul_pow, mon_mul]; simp [mon_zero_zero]
           rw [h1]; exact h2_02 i)

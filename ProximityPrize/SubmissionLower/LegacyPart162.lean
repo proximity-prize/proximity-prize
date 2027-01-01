@@ -83,9 +83,9 @@ section
 namespace P1_7_1
 open K1_14 (Shape shapeSum)
 open scoped BigOperators
-def poleRows(s:Shape):ℕ:=
+noncomputable def poleRows(s:Shape):ℕ:=
  shapeSum s (fun q _=>s.B+s.J-q)
-def nodeRows(s:Shape):ℕ:=
+noncomputable def nodeRows(s:Shape):ℕ:=
  262144*shapeSum s (fun q j=>s.m+min q s.J-(q+2*j))
 def columnCount(B J t q:ℕ):ℕ:=
  let low:=J-t
@@ -1870,7 +1870,7 @@ namespace KoalaRect
 open K1_14 (Shape shapeSum)
 def rectSlots(U d:Fin 2→ℕ)(r:ℕ):ℕ:=
  (U 0+1-r*d 0)*(U 1+1-r*d 1)
-def rectGain(A h:ℕ)(s:Shape)(E:ℕ)(U d:Fin 2→ℕ):ℕ:=
+noncomputable def rectGain(A h:ℕ)(s:Shape)(E:ℕ)(U d:Fin 2→ℕ):ℕ:=
  shapeSum s fun q j=>
   let g:=(q-j)/E
   let x:=s.m*A+j-q*(131071-h)
@@ -1895,7 +1895,7 @@ open scoped BigOperators
 open K1_14_4 (sum_slot_drops sum_interval power_threshold shapeSum_swap)
 def rectPower(A h:ℕ)(s:Shape)(W:ℕ):ℕ:=1+(s.m*A-1-W)/(2*h)
 def rectKept(U d:Fin 2→ℕ)(g r:ℕ):ℕ:=if r≤g then rectSlots U d r else 0
-def rectCapacity(A h:ℕ)(s:Shape)(E:ℕ)(U d:Fin 2→ℕ)(W:ℕ):ℕ:=
+noncomputable def rectCapacity(A h:ℕ)(s:Shape)(E:ℕ)(U d:Fin 2→ℕ)(W:ℕ):ℕ:=
  shapeSum s fun q j=>
   if q*(131071-h)≤W+j then rectKept U d ((q-j)/E) (rectPower A h s W-j) else 0
 def rectGrade(A h:ℕ)(s:Shape)(E:ℕ)(U d:Fin 2→ℕ)(W j:ℕ):ℕ:=

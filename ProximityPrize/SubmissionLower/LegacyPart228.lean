@@ -1,6 +1,6 @@
-import ProximityPrize.SubmissionLower.LegacyPart111
+import ProximityPrize.SubmissionLower.LegacyPart110
 import ProximityPrize.SubmissionLower.LegacyPart182
-import ProximityPrize.SubmissionLower.Paired7101
+import ProximityPrize.SubmissionLower.LegacyPart214
 import ArkLib.Data.Finset.WeightedSimplex
 import ArkLib.ToMathlib.MvPolynomial.SupportWeight
 import Mathlib.FieldTheory.Galois.Infinite

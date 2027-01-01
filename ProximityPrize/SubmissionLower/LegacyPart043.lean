@@ -870,7 +870,7 @@ private noncomputable def slice1(C:Type*)[Field C](e:ℕ)(f:PowerSeries (PowerSe
 private lemma mono2_mul(C:Type*)[Field C](a₁ b₁ a₂ b₂:ℕ):
   mono2 C a₁ b₁*mono2 C a₂ b₂=mono2 C (a₁+a₂) (b₁+b₂):=by
  simp only[mono2,pow_add];ring
-private lemma naV1(C:Type*)[Field C](e:ℕ)(he:0<e)(a b:ℕ):
+private lemma na2d(C:Type*)[Field C](e:ℕ)(he:0<e)(a b:ℕ):
   powNXY C e 1 he Nat.one_pos (mono2 C a b)=mono2 C (e*a) b:=by
  ext j i
  rw[coeff_powNXY,coeff_mono2_eq]
@@ -1324,7 +1324,7 @@ theorem invariant_subring_of_intermediateField_powN1 (C : Type*) [Field C] [IsAl
     · simp only [hk, ↓reduceIte, ite_self]
       by_contra hne; exact hk ((hR_L_iff f).mp hf a b (Ne.symm hne))
   exact ⟨(RingEquiv.ofBijective φ ⟨hφ_inj, hφ_surj⟩).symm⟩
-private lemma nu7s
+private lemma nu8B
   {C B L:Type*} [Field C][IsAlgClosed C]
   {d:ℕ}(htame_d:ringChar C=0∨d<ringChar C)
   (he:0<d.factorial)
@@ -1332,7 +1332,7 @@ private lemma nu7s
   [Algebra (powN1Subring C d.factorial he) B]
   (b_B:Module.Basis (Fin d) (powN1Subring C d.factorial he) B)
   (hbranch₁:∀(P₀:Ideal (powN1Subring C d.factorial he))[P₀.IsPrime],P₀.height=1 →
-   P₀≠Ideal.span ({⟨mono2 C d.factorial 0,⟨mono2 C 1 0,by rw[naV1];simp⟩⟩}:Set _) →
+   P₀≠Ideal.span ({⟨mono2 C d.factorial 0,⟨mono2 C 1 0,by rw[na2d];simp⟩⟩}:Set _) →
    Algebra.discr (powN1Subring C d.factorial he) b_B∉P₀)
   [Field L][Algebra (PowerSeries (PowerSeries C)) L]
   [Algebra (FractionRing (PowerSeries (PowerSeries C))) L]
@@ -1429,7 +1429,7 @@ private lemma nu7s
  have hdiv_or_unram:e_V=d.factorial∨Algebra.discr A₁ b_B∉P₀:=by
   by_cases hPx:P=Ideal.span ({mono2 C 1 0}:Set A)
   · left
-    have hP₀x:P₀=Ideal.span ({⟨mono2 C e 0,⟨mono2 C 1 0,by rw[naV1];simp⟩⟩}:Set A₁):=by
+    have hP₀x:P₀=Ideal.span ({⟨mono2 C e 0,⟨mono2 C 1 0,by rw[na2d];simp⟩⟩}:Set A₁):=by
      ext a
      change a.1∈P↔_
      rw[hPx,Ideal.mem_span_singleton,Ideal.mem_span_singleton]
@@ -1444,7 +1444,7 @@ private lemma nu7s
        let q:A:=PowerSeries.mk fun b=>PowerSeries.mk fun k=>PowerSeries.coeff (k+1) (PowerSeries.coeff b f)
        refine⟨eA q,Subtype.ext ?_⟩
        change a.1=mono2 C e 0*powNXY C e 1 he Nat.one_pos q
-       rw[←hf,show mono2 C e 0=powNXY C e 1 he Nat.one_pos (mono2 C 1 0) from by rw[naV1];simp,
+       rw[←hf,show mono2 C e 0=powNXY C e 1 he Nat.one_pos (mono2 C 1 0) from by rw[na2d];simp,
         ←map_mul]
        congr 1;ext b k
        rw[coeff_mono2_mul]
@@ -1458,17 +1458,17 @@ private lemma nu7s
     have hmaxV_x:maximalIdeal V=Ideal.span ({algebraMap A V (mono2 C 1 0)}:Set V):=by
      have h1:=congr_arg (Ideal.map (algebraMap A V)) hPx
      rw[IsLocalization.AtPrime.map_eq_maximalIdeal P V,Ideal.map_span,Set.image_singleton] at h1;exact h1
-    have hmaxV₀_xe:maximalIdeal V₀=Ideal.span ({algebraMap A₁ V₀ ⟨mono2 C e 0,⟨mono2 C 1 0,by rw[naV1];simp⟩⟩}:Set V₀):=by
+    have hmaxV₀_xe:maximalIdeal V₀=Ideal.span ({algebraMap A₁ V₀ ⟨mono2 C e 0,⟨mono2 C 1 0,by rw[na2d];simp⟩⟩}:Set V₀):=by
      have h1:=congr_arg (Ideal.map (algebraMap A₁ V₀)) hP₀x
      rw[IsLocalization.AtPrime.map_eq_maximalIdeal P₀ V₀,Ideal.map_span,Set.image_singleton] at h1;exact h1
     have hass_x:Associated (algebraMap A V (mono2 C 1 0)) π_V:=
      Ideal.span_singleton_eq_span_singleton.mp (hmaxV_x.symm.trans ((IsDiscreteValuationRing.irreducible_iff_uniformizer π_V).mp hπ_irr))
-    have hass_xe:Associated (algebraMap A₁ V₀ ⟨mono2 C e 0,⟨mono2 C 1 0,by rw[naV1];simp⟩⟩) π₀:=
+    have hass_xe:Associated (algebraMap A₁ V₀ ⟨mono2 C e 0,⟨mono2 C 1 0,by rw[na2d];simp⟩⟩) π₀:=
      Ideal.span_singleton_eq_span_singleton.mp (hmaxV₀_xe.symm.trans ((IsDiscreteValuationRing.irreducible_iff_uniformizer π₀).mp hπ₀_irr))
     have hass_pow:Associated (π_V^e) (π_V^e_V):=by
-     have h1:Associated (algebraMap V₀ V (algebraMap A₁ V₀ ⟨mono2 C e 0,⟨mono2 C 1 0,by rw[naV1];simp⟩⟩)) (algebraMap V₀ V π₀):=
+     have h1:Associated (algebraMap V₀ V (algebraMap A₁ V₀ ⟨mono2 C e 0,⟨mono2 C 1 0,by rw[na2d];simp⟩⟩)) (algebraMap V₀ V π₀):=
       hass_xe.map (algebraMap V₀ V)
-     have h2:algebraMap V₀ V (algebraMap A₁ V₀ ⟨mono2 C e 0,⟨mono2 C 1 0,by rw[naV1];simp⟩⟩) =
+     have h2:algebraMap V₀ V (algebraMap A₁ V₀ ⟨mono2 C e 0,⟨mono2 C 1 0,by rw[na2d];simp⟩⟩) =
        (algebraMap A V (mono2 C 1 0))^e:=by
       change φ_V (algebraMap A₁ V₀ _)=_
       rw[hφ_V_eq, ←map_pow];congr 1
@@ -1496,7 +1496,7 @@ private lemma nu7s
     intro hP₀x
     apply hPx
     have hxe_P:mono2 C e 0∈P:=by
-     have hmem:(⟨mono2 C e 0,⟨mono2 C 1 0,by rw[naV1];simp⟩⟩:A₁)∈P₀:=
+     have hmem:(⟨mono2 C e 0,⟨mono2 C 1 0,by rw[na2d];simp⟩⟩:A₁)∈P₀:=
       hP₀x.symm ▸ Ideal.subset_span rfl
      exact hmem
     have hx_P:mono2 C 1 0∈P:= ‹P.IsPrime›.mem_of_pow_mem e (by
@@ -1672,7 +1672,7 @@ theorem tame_abhyankar_smooth_of_one_branch
   rw[Algebra.smul_def]
   exact Subalgebra.mul_mem _ (Subalgebra.algebraMap_mem _ (c i)) (Algebra.subset_adjoin ⟨b_KB i,rfl⟩)
  have hbranch₁:∀(P₀:Ideal A₁) [P₀.IsPrime],P₀.height=1 →
-   P₀≠Ideal.span ({⟨mono2 C e 0,⟨mono2 C 1 0,by rw[naV1];simp⟩⟩}:Set A₁) →
+   P₀≠Ideal.span ({⟨mono2 C e 0,⟨mono2 C 1 0,by rw[na2d];simp⟩⟩}:Set A₁) →
    Algebra.discr A₁ b_B∉P₀:=by
   intro P₀ hP₀_pr hP₀_ht hnx hmem
   have:IsSmoothLocal2D A₁:=IsSmoothLocal2D.of_ringEquiv eA
@@ -1703,19 +1703,19 @@ theorem tame_abhyankar_smooth_of_one_branch
      have h2:=congr_arg eA ha
      rw[RingEquiv.apply_symm_apply,map_mul] at h2
      rw[h2];congr 1
-     apply Subtype.ext;change powNXY C e 1 he Nat.one_pos (mono2 C 1 0)=mono2 C e 0;rw[naV1];simp
+     apply Subtype.ext;change powNXY C e 1 he Nat.one_pos (mono2 C 1 0)=mono2 C e 0;rw[na2d];simp
    · rintro ⟨a,ha⟩
      refine⟨eA.symm a, ?_⟩
      have h2:=congr_arg eA.symm ha
      rw[map_mul] at h2;rw[h2];congr 1
      apply eA.injective;rw[RingEquiv.apply_symm_apply]
-     apply Subtype.ext;change mono2 C e 0=powNXY C e 1 he Nat.one_pos (mono2 C 1 0);rw[naV1];simp)
+     apply Subtype.ext;change mono2 C e 0=powNXY C e 1 he Nat.one_pos (mono2 C 1 0);rw[na2d];simp)
   apply hbranch P_raw hP_raw_ht hraw_nx b_raw
   change eA (Algebra.discr A b_raw)∈P₀
   rwa[←hdiscr_B]
  have hunram:∀(P:Ideal A) [P.IsPrime],P.height=1 →
    ∀{r:ℕ} (b:Module.Basis (Fin r) A B'),Algebra.discr A b∉P:=fun P _ hP_ht _ b=>
-  nu7s htame_d he b_B hbranch₁ ι_KB_L hι_KB_compat hgen_L P hP_ht b
+  nu8B htame_d he b_B hbranch₁ ι_KB_L hι_KB_compat hgen_L P hP_ht b
  let:Algebra C A:=(PowerSeries.C.comp PowerSeries.C).toAlgebra
  let:Algebra C B':=((algebraMap A B').comp (algebraMap C A)).toAlgebra
  have:IsScalarTower C A B':=IsScalarTower.of_algebraMap_eq fun _=>rfl

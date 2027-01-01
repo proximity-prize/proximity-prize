@@ -2237,7 +2237,7 @@ lemma hasPosWeightedVal_mul_of_mem(C:Type*)[Field C](w:ℕ×ℕ)
      · rcases h2 with rfl | h2
        · exact absurd rfl hf₂
        · omega
-lemma nf43(C:Type*)[Field C](m:ℤ×ℤ):
+lemma ne7d(C:Type*)[Field C](m:ℤ×ℤ):
   ∃a₁ b₁ a₂ b₂:ℕ,
    (a₁:ℤ)-(a₂:ℤ)=m.1∧(b₁:ℤ)-(b₂:ℤ)=m.2 ∧
    zmono2 C m =
@@ -2251,7 +2251,7 @@ lemma zmono2_mem_weightedValSubalgebra(C:Type*)[Field C](w:ℕ×ℕ)
   (hw1:0<w.1)(hw2:0<w.2)(m:ℤ×ℤ)
   (hge:0≤ m.1*(w.1:ℤ)+m.2*(w.2:ℤ)):
   zmono2 C m∈weightedValSubalgebra C w hw1 hw2:=by
- obtain⟨a₁,b₁,a₂,b₂,ha,hb,heq⟩:=nf43 C m
+ obtain⟨a₁,b₁,a₂,b₂,ha,hb,heq⟩:=ne7d C m
  change ∃f g:PowerSeries (PowerSeries C),g≠0 ∧
   zmono2 C m=algebraMap (PowerSeries (PowerSeries C)) _ f/algebraMap (PowerSeries (PowerSeries C)) _ g ∧
   (f=0∨weightedOrd w g≤weightedOrd w f)
@@ -2264,7 +2264,7 @@ lemma zmono2_mem_weightedValSubalgebra(C:Type*)[Field C](w:ℕ×ℕ)
 lemma zmono2_hasPosWeightedVal(C:Type*)[Field C](w:ℕ×ℕ)(m:ℤ×ℤ)
   (hpos:0< m.1*(w.1:ℤ)+m.2*(w.2:ℤ)):
   HasPosWeightedVal C w (zmono2 C m):=by
- obtain⟨a₁,b₁,a₂,b₂,ha,hb,heq⟩:=nf43 C m
+ obtain⟨a₁,b₁,a₂,b₂,ha,hb,heq⟩:=ne7d C m
  refine⟨mono2 C a₁ b₁,mono2 C a₂ b₂,mono2_ne_zero C a₂ b₂,heq,Or.inr ?_⟩
  rw[weightedOrd_mono2,weightedOrd_mono2]
  have h:((a₂*w.1+b₂*w.2:ℕ):ℤ)<((a₁*w.1+b₁*w.2:ℕ):ℤ):=by

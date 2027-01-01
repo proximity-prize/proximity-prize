@@ -3419,7 +3419,7 @@ theorem dvr_discr_not_mem_of_tame_div_ramIdx
 end DVRUnramified
 section TameAbhyankarMain
 open IsLocalRing LocalSurface2D7000
-lemma nav7 (C:Type*) [Field C] (e:ℕ) (he:0<e) (a b:ℕ) :
+lemma naG8 (C:Type*) [Field C] (e:ℕ) (he:0<e) (a b:ℕ) :
     powN2 C e he (mono2 C a b)=mono2 C (e*a) (e*b):=by
   ext j i
   rw [coeff_powN2,coeff_mono2_eq]
@@ -3812,9 +3812,9 @@ lemma powN2_height_one_comap
     rw [hbot,Ideal.mem_bot] at ha₀_P₀
     exact hc0_ne0 (Subtype.ext (by rw [← ha₀,ha₀_P₀,map_zero]; rfl))
   have hpow_x:powN2 C e he (mono2 C 1 0)=(mono2 C 1 0)^e:=by
-    rw [nav7,mono2_pow]
+    rw [naG8,mono2_pow]
   have hpow_y:powN2 C e he (mono2 C 0 1)=(mono2 C 0 1)^e:=by
-    rw [nav7,mono2_pow]
+    rw [naG8,mono2_pow]
   have hmaxA:maximalIdeal A=Ideal.span ({mono2 C 1 0,mono2 C 0 1}:Set A):=by
     ext f
     rw [IsLocalRing.mem_maximalIdeal,mem_nonunits_iff,PowerSeries.isUnit_iff_constantCoeff,
@@ -4414,8 +4414,8 @@ lemma tame_abhyankar_codim1_discr_not_mem
     (b_B:Module.Basis (Fin d) (powN2Subring C d.factorial (Nat.factorial_pos d)) B)
     (hbranch₀ : ∀ (P₀:Ideal (powN2Subring C d.factorial (Nat.factorial_pos d))) [P₀.IsPrime],
       P₀.height=1 →
-      P₀≠Ideal.span ({⟨mono2 C d.factorial 0,⟨mono2 C 1 0,by rw [nav7]; simp⟩⟩}:Set _) →
-      P₀≠Ideal.span ({⟨mono2 C 0 d.factorial,⟨mono2 C 0 1,by rw [nav7]; simp⟩⟩}:Set _) →
+      P₀≠Ideal.span ({⟨mono2 C d.factorial 0,⟨mono2 C 1 0,by rw [naG8]; simp⟩⟩}:Set _) →
+      P₀≠Ideal.span ({⟨mono2 C 0 d.factorial,⟨mono2 C 0 1,by rw [naG8]; simp⟩⟩}:Set _) →
       Algebra.discr (powN2Subring C d.factorial (Nat.factorial_pos d)) b_B∉P₀)
     [Field L]
     [Algebra (PowerSeries (PowerSeries C)) L]
@@ -4533,23 +4533,23 @@ lemma tame_abhyankar_codim1_discr_not_mem
           P₀_sub=Ideal.span ({(⟨m^e,hm_mem⟩:A₀)}:Set A₀):=by
         rcases hcoord with hPx | hPy
         · have hP₀x:P₀=Ideal.span ({mono2 C 1 0}:Set A):=hP₀x_iff.mpr hPx
-          have hmem_x:(mono2 C 1 0)^e∈A₀:=⟨mono2 C 1 0,by rw [nav7,mono2_pow]⟩
+          have hmem_x:(mono2 C 1 0)^e∈A₀:=⟨mono2 C 1 0,by rw [naG8,mono2_pow]⟩
           refine ⟨mono2 C 1 0,hmem_x,fun h0 => by
             have:=congr_arg (fun f => PowerSeries.coeff 1 (PowerSeries.coeff 0 f)) h0
             rw [coeff_mono2_eq] at this; simp at this,hPx, ?_⟩
           rw [hP₀_sub_eq,hP₀x,Ideal.map_span,Set.image_singleton]
           congr 1; apply Set.singleton_eq_singleton_iff.mpr; apply Subtype.ext
           change powN2 C e he (mono2 C 1 0)=(mono2 C 1 0)^e
-          rw [nav7,mono2_pow]
+          rw [naG8,mono2_pow]
         · have hP₀y:P₀=Ideal.span ({mono2 C 0 1}:Set A):=hP₀y_iff.mpr hPy
-          have hmem_y:(mono2 C 0 1)^e∈A₀:=⟨mono2 C 0 1,by rw [nav7,mono2_pow]⟩
+          have hmem_y:(mono2 C 0 1)^e∈A₀:=⟨mono2 C 0 1,by rw [naG8,mono2_pow]⟩
           refine ⟨mono2 C 0 1,hmem_y,fun h0 => by
             have:=congr_arg (fun f => PowerSeries.coeff 0 (PowerSeries.coeff 1 f)) h0
             rw [coeff_mono2_eq] at this; simp at this,hPy, ?_⟩
           rw [hP₀_sub_eq,hP₀y,Ideal.map_span,Set.image_singleton]
           congr 1; apply Set.singleton_eq_singleton_iff.mpr; apply Subtype.ext
           change powN2 C e he (mono2 C 0 1)=(mono2 C 0 1)^e
-          rw [nav7,mono2_pow]
+          rw [naG8,mono2_pow]
       obtain ⟨m,hm_mem,hm0,hPm,hP₀m⟩:=hcoord_gen
       have hmaxV_m:maximalIdeal V=Ideal.span ({algebraMap A V m}:Set V):=by
         have h1:=congr_arg (Ideal.map (algebraMap A V)) hPm
@@ -4604,7 +4604,7 @@ lemma tame_abhyankar_codim1_discr_not_mem
       · exact hcontra e_V e hgt hpow_m.symm
     · right
       push Not at hcoord
-      have hP₀_ne_x:P₀_sub≠Ideal.span ({⟨mono2 C e 0,⟨mono2 C 1 0,by rw [nav7]; simp⟩⟩}:Set A₀):=by
+      have hP₀_ne_x:P₀_sub≠Ideal.span ({⟨mono2 C e 0,⟨mono2 C 1 0,by rw [naG8]; simp⟩⟩}:Set A₀):=by
         intro hEq
         apply hcoord.1
         apply hP₀x_iff.mp
@@ -4621,12 +4621,12 @@ lemma tame_abhyankar_codim1_discr_not_mem
           have hv:=congr_arg Subtype.val hy
           change powN2 C e he a=mono2 C e 0*powN2 C e he x at hv
           rw [map_mul,hv]; congr 1
-          rw [nav7]; simp
+          rw [naG8]; simp
         · rintro ⟨x,rfl⟩
           refine ⟨eA x,Subtype.ext ?_⟩
           change powN2 C e he (mono2 C 1 0*x)=mono2 C e 0*powN2 C e he x
-          rw [map_mul,nav7]; simp
-      have hP₀_ne_y:P₀_sub≠Ideal.span ({⟨mono2 C 0 e,⟨mono2 C 0 1,by rw [nav7]; simp⟩⟩}:Set A₀):=by
+          rw [map_mul,naG8]; simp
+      have hP₀_ne_y:P₀_sub≠Ideal.span ({⟨mono2 C 0 e,⟨mono2 C 0 1,by rw [naG8]; simp⟩⟩}:Set A₀):=by
         intro hEq
         apply hcoord.2
         apply hP₀y_iff.mp
@@ -4643,11 +4643,11 @@ lemma tame_abhyankar_codim1_discr_not_mem
           have hv:=congr_arg Subtype.val hy
           change powN2 C e he a=mono2 C 0 e*powN2 C e he x at hv
           rw [map_mul,hv]; congr 1
-          rw [nav7]; simp
+          rw [naG8]; simp
         · rintro ⟨x,rfl⟩
           refine ⟨eA x,Subtype.ext ?_⟩
           change powN2 C e he (mono2 C 0 1*x)=mono2 C 0 e*powN2 C e he x
-          rw [map_mul,nav7]; simp
+          rw [map_mul,naG8]; simp
       exact hbranch₀ P₀_sub hP₀_sub_ht hP₀_ne_x hP₀_ne_y
   have hchar_FV₀:ringChar (FractionRing V₀)=ringChar C :=
     ringChar_eq_of_ringHom (((algebraMap V₀ (FractionRing V₀)).comp (algebraMap A₀ V₀)).comp
@@ -4941,8 +4941,8 @@ theorem tame_abhyankar_cyclic_quotient
     exact Subalgebra.mul_mem _ (Subalgebra.algebraMap_mem _ (c i)) (Algebra.subset_adjoin ⟨b_KB i,rfl⟩)
   have hbranch₀ : ∀ (P₀:Ideal A₀) [P₀.IsPrime],
       P₀.height=1 →
-      P₀≠Ideal.span ({⟨mono2 C e 0,⟨mono2 C 1 0,by rw [nav7]; simp⟩⟩}:Set A₀) →
-      P₀≠Ideal.span ({⟨mono2 C 0 e,⟨mono2 C 0 1,by rw [nav7]; simp⟩⟩}:Set A₀) →
+      P₀≠Ideal.span ({⟨mono2 C e 0,⟨mono2 C 1 0,by rw [naG8]; simp⟩⟩}:Set A₀) →
+      P₀≠Ideal.span ({⟨mono2 C 0 e,⟨mono2 C 0 1,by rw [naG8]; simp⟩⟩}:Set A₀) →
       Algebra.discr A₀ b_B∉P₀:=by
     intro P₀ hP₀_pr hP₀_ht hnx hny hmem
     have:IsSmoothLocal2D A₀:=IsSmoothLocal2D.of_ringEquiv eA
@@ -4975,13 +4975,13 @@ theorem tame_abhyankar_cyclic_quotient
         have h2:=congr_arg eA ha
         rw [RingEquiv.apply_symm_apply,map_mul] at h2
         rw [h2]; congr 1
-        apply Subtype.ext; change powN2 C e he (mono2 C 1 0)=mono2 C e 0; rw [nav7]; simp
+        apply Subtype.ext; change powN2 C e he (mono2 C 1 0)=mono2 C e 0; rw [naG8]; simp
       · rintro ⟨a,ha⟩
         refine ⟨eA.symm a, ?_⟩
         have h2:=congr_arg eA.symm ha
         rw [map_mul] at h2; rw [h2]; congr 1
         apply eA.injective; rw [RingEquiv.apply_symm_apply]
-        apply Subtype.ext; change mono2 C e 0=powN2 C e he (mono2 C 1 0); rw [nav7]; simp)
+        apply Subtype.ext; change mono2 C e 0=powN2 C e he (mono2 C 1 0); rw [naG8]; simp)
     have hraw_ny:P_raw≠Ideal.span ({mono2 C 0 1}:Set A):=fun hEq => hny (by
       ext x
       have h1:x∈P₀↔eA.symm x∈P_raw:=by
@@ -4993,13 +4993,13 @@ theorem tame_abhyankar_cyclic_quotient
         have h2:=congr_arg eA ha
         rw [RingEquiv.apply_symm_apply,map_mul] at h2
         rw [h2]; congr 1
-        apply Subtype.ext; change powN2 C e he (mono2 C 0 1)=mono2 C 0 e; rw [nav7]; simp
+        apply Subtype.ext; change powN2 C e he (mono2 C 0 1)=mono2 C 0 e; rw [naG8]; simp
       · rintro ⟨a,ha⟩
         refine ⟨eA.symm a, ?_⟩
         have h2:=congr_arg eA.symm ha
         rw [map_mul] at h2; rw [h2]; congr 1
         apply eA.injective; rw [RingEquiv.apply_symm_apply]
-        apply Subtype.ext; change mono2 C 0 e=powN2 C e he (mono2 C 0 1); rw [nav7]; simp)
+        apply Subtype.ext; change mono2 C 0 e=powN2 C e he (mono2 C 0 1); rw [naG8]; simp)
     apply hbranch P_raw hP_raw_ht hraw_nx hraw_ny b_raw
     change eA (Algebra.discr A b_raw)∈P₀
     rwa [← hdiscr_B]

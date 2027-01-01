@@ -1,6 +1,6 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.PluckerShear
-import ProximityPrize.SubmissionLower.LegacyPart172
+import ProximityPrize.SubmissionLower.LegacyPart168
+import ProximityPrize.SubmissionLower.LegacyPart173
 import ArkLib.Data.MvPolynomial.WeightAtMost
 import Mathlib.Algebra.EuclideanDomain.Basic
 import Mathlib.Algebra.MvPolynomial.Degrees
@@ -20,7 +20,7 @@ open K1_14 (L liftPoly)
 open K1_14_1 (PoleData MarkResidues nodeL)
 open Koala6971.Order2 (hasse2)
 open Koala7000.IsolatedJet22J (p7000 BaseField Poly4)
-open Koala7000.Bezout3Cap (nab7 naX3 naZ8 toGeo5 proj54 na1y ext5 mem_ext5_iff affineHilbertFunction_ext5_eq LengthAt4 DimLE4 dimLE4_bot dimLE4_of_le dimLE4_after_section one_le_lengthAt4 pointKer4 pointKer4_injective)
+open Koala7000.Bezout3Cap (nad8 na2x na5W toGeo5 proj54 na7J ext5 mem_ext5_iff affineHilbertFunction_ext5_eq LengthAt4 DimLE4 dimLE4_bot dimLE4_of_le dimLE4_after_section one_le_lengthAt4 pointKer4 pointKer4_injective)
 open Koala7014.Bezout4Cap
 open K1_13_6 (GeoField)
 open scoped Polynomial BigOperators TensorProduct Pointwise
@@ -500,7 +500,7 @@ theorem eval_numH_eq(h:ℕ)(hh:h=1∨h=2){R:Poly4}(hRZ:IsZFree R)
     conv_lhs=>rw[hexp2,pow_succ]
    rw[hpow_eq]
    ring
-lemma nen5{d t u w a:ℕ}{f:Poly4}(hf:HasCap4 f ((d,t,u,w),a)):
+lemma nc9q{d t u w a:ℕ}{f:Poly4}(hf:HasCap4 f ((d,t,u,w),a)):
   HasCap4 (MvPolynomial.pderiv 0 f) ((d-1,t,u,w),a):=by
  intro m hm
  rw[MvPolynomial.mem_support_iff,MvPolynomial.coeff_pderiv] at hm
@@ -511,7 +511,7 @@ lemma nen5{d t u w a:ℕ}{f:Poly4}(hf:HasCap4 f ((d,t,u,w),a)):
   Finsupp.single_eq_of_ne (by decide:(2:Fin 4)≠0),
   Finsupp.single_eq_of_ne (by decide:(3:Fin 4)≠0)] at h ⊢
  omega
-lemma nen6{d t u w a:ℕ}{f:Poly4}(hf:HasCap4 f ((d,t,u,w),a)):
+lemma nc9r{d t u w a:ℕ}{f:Poly4}(hf:HasCap4 f ((d,t,u,w),a)):
   HasCap4 (MvPolynomial.pderiv 1 f) ((d-1,t-1,u,w-1),a):=by
  intro m hm
  rw[MvPolynomial.mem_support_iff,MvPolynomial.coeff_pderiv] at hm
@@ -522,7 +522,7 @@ lemma nen6{d t u w a:ℕ}{f:Poly4}(hf:HasCap4 f ((d,t,u,w),a)):
   Finsupp.single_eq_of_ne (by decide:(2:Fin 4)≠1),
   Finsupp.single_eq_of_ne (by decide:(3:Fin 4)≠1)] at h ⊢
  omega
-lemma no6Z{d t u w a:ℕ}{f:Poly4}(hf:HasCap4 f ((d,t,u,w),a)):
+lemma nn1a{d t u w a:ℕ}{f:Poly4}(hf:HasCap4 f ((d,t,u,w),a)):
   HasCap4 (MvPolynomial.pderiv 2 f) ((d-1,t-1,u-1,w-2),a):=by
  intro m hm
  rw[MvPolynomial.mem_support_iff,MvPolynomial.coeff_pderiv] at hm
@@ -533,50 +533,50 @@ lemma no6Z{d t u w a:ℕ}{f:Poly4}(hf:HasCap4 f ((d,t,u,w),a)):
   Finsupp.single_eq_of_ne (by decide:(1:Fin 4)≠2),
   Finsupp.single_eq_of_ne (by decide:(3:Fin 4)≠2)] at h ⊢
  omega
-lemma na2d{d t u w:ℕ}{R:Poly4}(hR:HasCap4 R ((d,t,u,w),0)):
+lemma na8G{d t u w:ℕ}{R:Poly4}(hR:HasCap4 R ((d,t,u,w),0)):
   HasCap4 (sepH 1 R) ((d-1,t-1,u,w-1),0):=by
- simp only[sepH, ↓reduceIte];exact nen6 hR
-lemma na0R{d t u w:ℕ}{R:Poly4}(hR:HasCap4 R ((d,t,u,w),0)):
+ simp only[sepH, ↓reduceIte];exact nc9r hR
+lemma na61{d t u w:ℕ}{R:Poly4}(hR:HasCap4 R ((d,t,u,w),0)):
   HasCap4 (sepH 2 R) ((d-1,t-1,u-1,w-2),0):=by
  simp only[sepH,show(2:ℕ)≠1 by decide, ↓reduceIte]
- exact hasCap4_C_mul _ (no6Z hR)
+ exact hasCap4_C_mul _ (nn1a hR)
 lemma leClass4_mk{d1 t1 u1 w1 a1 d2 t2 u2 w2 a2:ℕ}
   (h1:d1≤d2)(h2:t1≤t2)(h3:u1≤u2)(h4:w1≤w2)(h5:a1≤a2):
   leClass4 ((d1,t1,u1,w1),a1) ((d2,t2,u2,w2),a2):=
  ⟨⟨h1,h2,h3,h4⟩,h5⟩
-lemma nc2U{d t u w:ℕ}{f:Poly4}(hd:1≤d)(hf:HasCap4 f ((d,t,u,w),0)):
+lemma ncp8{d t u w:ℕ}{f:Poly4}(hd:1≤d)(hf:HasCap4 f ((d,t,u,w),0)):
   HasCap4 (D1 f) ((d,t+1,u,w+1),0):=by
  unfold D1
  refine hasCap4_add (hasCap4_mono (leClass4_mk le_rfl (by omega) le_rfl (by omega) le_rfl) (hasCap4_pderivX hf)) ?_
- have hm:=hasCap4_mul na0j (nen5 hf)
+ have hm:=hasCap4_mul na6g (nc9q hf)
  exact hasCap4_mono ⟨⟨by simp[addClass4,addCap4,ray2];omega,by simp[addClass4,addCap4,ray2];omega,
   by simp[addClass4,addCap4,ray2],by simp[addClass4,addCap4,ray2];omega⟩,by simp[addClass4]⟩ hm
-lemma nc2V{d t u w:ℕ}{f:Poly4}(hd:1≤d)(ht:1≤t)(hw:1≤w)
+lemma ncp9{d t u w:ℕ}{f:Poly4}(hd:1≤d)(ht:1≤t)(hw:1≤w)
   (hf:HasCap4 f ((d,t,u,w),0)):
   HasCap4 (D2 f) ((d,t+1,u+1,w+1),0):=by
  unfold D2
  refine hasCap4_add (hasCap4_add
   (hasCap4_mono (leClass4_mk le_rfl (by omega) (by omega) (by omega) le_rfl) (hasCap4_pderivX hf)) ?_) ?_
- · have hm:=hasCap4_mul na0j (nen5 hf)
+ · have hm:=hasCap4_mul na6g (nc9q hf)
    exact hasCap4_mono ⟨⟨by simp[addClass4,addCap4,ray2];omega,by simp[addClass4,addCap4,ray2];omega,
     by simp[addClass4,addCap4,ray2],by simp[addClass4,addCap4,ray2];omega⟩,by simp[addClass4]⟩ hm
- · have hm:=hasCap4_mul (hasCap4_C_mul 2 naQ5) (nen6 hf)
-   exact hasCap4_mono ⟨⟨by simp[addClass4,addCap4,nae9];omega,by simp[addClass4,addCap4,nae9];omega,
-    by simp[addClass4,addCap4,nae9];omega,by simp[addClass4,addCap4,nae9];omega⟩,by simp[addClass4,nae9]⟩ hm
-lemma nen3{d t u w df tf uf wf:ℕ}{R f:Poly4}
+ · have hm:=hasCap4_mul (hasCap4_C_mul 2 na1i) (nc9r hf)
+   exact hasCap4_mono ⟨⟨by simp[addClass4,addCap4,nag9];omega,by simp[addClass4,addCap4,nag9];omega,
+    by simp[addClass4,addCap4,nag9];omega,by simp[addClass4,addCap4,nag9];omega⟩,by simp[addClass4,nag9]⟩ hm
+lemma nc9o{d t u w df tf uf wf:ℕ}{R f:Poly4}
   (hd:1≤d)(ht:1≤t)(hw:1≤w)(hdf:1≤df)(htf:1≤tf)(hwf:1≤wf)
   (hR:HasCap4 R ((d,t,u,w),0))(hf:HasCap4 f ((df,tf,uf,wf),0)):
   HasCap4 (flowH 1 R f) ((df+d-1,tf+t,uf+u,wf+w),0):=by
  unfold flowH B1H Dh
  simp only[↓reduceIte]
  refine hasCap4_add ?_ ?_
- · have hm:=hasCap4_mul (na2d hR) (nc2U hdf hf)
+ · have hm:=hasCap4_mul (na8G hR) (ncp8 hdf hf)
    exact hasCap4_mono ⟨⟨by simp[addClass4,addCap4];omega,by simp[addClass4,addCap4];omega,
     by simp[addClass4,addCap4];omega,by simp[addClass4,addCap4];omega⟩,by simp[addClass4]⟩ hm
- · have hm:=hasCap4_mul (hasCap4_neg (nc2U hd hR)) (na2d hf)
+ · have hm:=hasCap4_mul (hasCap4_neg (ncp8 hd hR)) (na8G hf)
    exact hasCap4_mono ⟨⟨by simp[addClass4,addCap4];omega,by simp[addClass4,addCap4];omega,
     by simp[addClass4,addCap4];omega,by simp[addClass4,addCap4];omega⟩,by simp[addClass4]⟩ hm
-lemma nen4{d t u w df tf uf wf:ℕ}{R f:Poly4}
+lemma nc9p{d t u w df tf uf wf:ℕ}{R f:Poly4}
   (hd:1≤d)(ht:1≤t)(hu:1≤u)(hw:1≤w)
   (hdf:1≤df)(htf:1≤tf)(huf:1≤uf)(hwf:1≤wf)
   (hR:HasCap4 R ((d,t,u,w),0))(hf:HasCap4 f ((df,tf,uf,wf),0)):
@@ -584,13 +584,13 @@ lemma nen4{d t u w df tf uf wf:ℕ}{R f:Poly4}
  unfold flowH B1H Dh
  simp only[show(2:ℕ)≠1 by decide, ↓reduceIte]
  refine hasCap4_add ?_ ?_
- · have hm:=hasCap4_mul (na0R hR) (nc2V hdf htf hwf hf)
+ · have hm:=hasCap4_mul (na61 hR) (ncp9 hdf htf hwf hf)
    exact hasCap4_mono ⟨⟨by simp[addClass4,addCap4];omega,by simp[addClass4,addCap4];omega,
     by simp[addClass4,addCap4];omega,by simp[addClass4,addCap4];omega⟩,by simp[addClass4]⟩ hm
- · have hm:=hasCap4_mul (hasCap4_neg (nc2V hd ht hw hR)) (na0R hf)
+ · have hm:=hasCap4_mul (hasCap4_neg (ncp9 hd ht hw hR)) (na61 hf)
    exact hasCap4_mono ⟨⟨by simp[addClass4,addCap4];omega,by simp[addClass4,addCap4];omega,
     by simp[addClass4,addCap4];omega,by simp[addClass4,addCap4];omega⟩,by simp[addClass4]⟩ hm
-lemma no6X{d t u w:ℕ}{R:Poly4}(hd:1≤d)(ht:1≤t)(hw:1≤w)
+lemma nn08{d t u w:ℕ}{R:Poly4}(hd:1≤d)(ht:1≤t)(hw:1≤w)
   (hR:HasCap4 R ((d,t,u,w),0)):
   ∀j:ℕ,1≤j →
    HasCap4 (numH 1 R j) (((2*j-1)*d,(2*j-1)*t+1,(2*j-1)*u,(2*j-1)*w+1),0):=by
@@ -602,18 +602,18 @@ lemma no6X{d t u w:ℕ}{R:Poly4}(hd:1≤d)(ht:1≤t)(hw:1≤w)
   | zero=>
    simp only[Nat.zero_add,Nat.mul_one,show 2-1=1 by decide,one_mul,numH,B1H,Dh,
     ↓reduceIte]
-   exact hasCap4_neg (nc2U hd hR)
+   exact hasCap4_neg (ncp8 hd hR)
   | succ j=>
    have hprev:=ih (Nat.succ_pos j)
    have h1d:1≤(2*(j+1)-1)*d:=Nat.mul_pos (by omega) hd
    have h1t:1≤(2*(j+1)-1)*t+1:=by omega
    have h1w:1≤(2*(j+1)-1)*w+1:=by omega
-   have hfl:=nen3 hd ht hw h1d h1t h1w hR hprev
-   have hsep:=na2d hR
+   have hfl:=nc9o hd ht hw h1d h1t h1w hR hprev
+   have hsep:=na8G hR
    have hflS:HasCap4 (flowH 1 R (sepH 1 R)) ((2*d-1,2*t,2*u,2*w),0):=by
     have hsep':HasCap4 (sepH 1 R) ((d,t,u,w),0):=
      hasCap4_mono (leClass4_mk (by omega) (by omega) le_rfl (by omega) le_rfl) hsep
-    have h1:=nen3 hd ht hw hd ht hw hR hsep'
+    have h1:=nc9o hd ht hw hd ht hw hR hsep'
     exact hasCap4_mono (leClass4_mk (by omega) (by omega) (by omega) (by omega) le_rfl) h1
    have hmul_eq:∀x:ℕ,(2*(j+1)-1)*x+2*x=(2*(j+1+1)-1)*x:=fun x=>by
     have:2*(j+1+1)-1=(2*(j+1)-1)+2:=by omega
@@ -634,7 +634,7 @@ lemma no6X{d t u w:ℕ}{R:Poly4}(hd:1≤d)(ht:1≤t)(hw:1≤w)
      · have:=hmul_eq t;omega
      · have:=hmul_eq u;omega
      · have:=hmul_eq w;omega
-lemma no6Y{d t u w:ℕ}{R:Poly4}(hd:1≤d)(ht:1≤t)(hu:1≤u)(hw:1≤w)
+lemma nn09{d t u w:ℕ}{R:Poly4}(hd:1≤d)(ht:1≤t)(hu:1≤u)(hw:1≤w)
   (hR:HasCap4 R ((d,t,u,w),0)):
   ∀j:ℕ,1≤j →
    HasCap4 (numH 2 R j) (((2*j-1)*d,(2*j-1)*t+1,(2*j-1)*u+1,(2*j-1)*w+1),0):=by
@@ -646,19 +646,19 @@ lemma no6Y{d t u w:ℕ}{R:Poly4}(hd:1≤d)(ht:1≤t)(hu:1≤u)(hw:1≤w)
   | zero=>
    simp only[Nat.zero_add,Nat.mul_one,show 2-1=1 by decide,one_mul,numH,B1H,Dh,
     show(2:ℕ)≠1 by decide, ↓reduceIte]
-   exact hasCap4_neg (nc2V hd ht hw hR)
+   exact hasCap4_neg (ncp9 hd ht hw hR)
   | succ j=>
    have hprev:=ih (Nat.succ_pos j)
    have h1d:1≤(2*(j+1)-1)*d:=Nat.mul_pos (by omega) hd
    have h1t:1≤(2*(j+1)-1)*t+1:=by omega
    have h1u:1≤(2*(j+1)-1)*u+1:=by omega
    have h1w:1≤(2*(j+1)-1)*w+1:=by omega
-   have hfl:=nen4 hd ht hu hw h1d h1t h1u h1w hR hprev
-   have hsep:=na0R hR
+   have hfl:=nc9p hd ht hu hw h1d h1t h1u h1w hR hprev
+   have hsep:=na61 hR
    have hflS:HasCap4 (flowH 2 R (sepH 2 R)) ((2*d-1,2*t,2*u,2*w),0):=by
     have hsep':HasCap4 (sepH 2 R) ((d,t,u,w),0):=
      hasCap4_mono (leClass4_mk (by omega) (by omega) (by omega) (by omega) le_rfl) hsep
-    have h1:=nen4 hd ht hu hw hd ht hu hw hR hsep'
+    have h1:=nc9p hd ht hu hw hd ht hu hw hR hsep'
     exact hasCap4_mono (leClass4_mk (by omega) (by omega) (by omega) (by omega) le_rfl) h1
    have hmul_eq:∀x:ℕ,(2*(j+1)-1)*x+2*x=(2*(j+1+1)-1)*x:=fun x=>by
     have:2*(j+1+1)-1=(2*(j+1)-1)+2:=by omega
@@ -739,10 +739,10 @@ lemma hasCap4_clearedDeriv {P : Cap4} (hCh : Chamber4 P) (h : ℕ) (hh : h = 1 �
   have hw1 : 1 ≤ w := le_trans ht1 htw
   have hsep : HasCap4 (sepH h R) ((d - 1, t - 1, u, w - 1), 0) := by
     rcases hh with rfl | rfl
-    · exact na2d hR
-    · exact hasCap4_mono (leClass4_mk le_rfl le_rfl (by omega) (by omega) le_rfl) (na0R hR)
+    · exact na8G hR
+    · exact hasCap4_mono (leClass4_mk le_rfl le_rfl (by omega) (by omega) le_rfl) (na61 hR)
   have hsep2 : h = 2 → HasCap4 (sepH h R) ((d - 1, t - 1, u - 1, w - 2), 0) := by
-    intro h2; subst h2; exact na0R hR
+    intro h2; subst h2; exact na61 hR
   have hbound_sub : ∀ (A x : ℕ), A ≤ 2 * k - 1 → 1 ≤ x → A * (x - 1) + 1 ≤ 2 * k * x := fun A x hA hx => by
     have h1 : A * (x - 1) ≤ (2 * k - 1) * x := Nat.mul_le_mul hA (by omega)
     have h2 : (2 * k - 1) * x + x = 2 * k * x := by
@@ -759,15 +759,15 @@ lemma hasCap4_clearedDeriv {P : Cap4} (hCh : Chamber4 P) (h : ℕ) (hh : h = 1 �
   unfold clearedDeriv
   split_ifs with hr0 hr1 hr2
   · have hp := hasCap4_pow hsep (2 * (k - h) - 1)
-    have hm := hasCap4_mul hp na29
-    refine hasCap4_mono ⟨⟨?_, ?_, ?_, ?_⟩, by simp [addClass4, scaleClass4, na0A]⟩ hm
-    all_goals simp only [addClass4, addCap4, scaleClass4, scaleCap4, na0A]
+    have hm := hasCap4_mul hp na91
+    refine hasCap4_mono ⟨⟨?_, ?_, ?_, ?_⟩, by simp [addClass4, scaleClass4, na6z]⟩ hm
+    all_goals simp only [addClass4, addCap4, scaleClass4, scaleCap4, na6z]
     · exact hbound_sub _ d (by omega) hd1
     · rw [Nat.add_zero]; exact le_trans (Nat.mul_le_mul (by omega) (by omega)) le_rfl
     · rw [Nat.add_zero]; exact hbound_0 _ u (by omega)
     · rw [Nat.add_zero]; exact le_trans (Nat.mul_le_mul (by omega) (by omega)) le_rfl
   · have hp := hasCap4_pow hsep (2 * (k - h) - 1)
-    have hm := hasCap4_mul hp na0j
+    have hm := hasCap4_mul hp na6g
     refine hasCap4_mono ⟨⟨?_, ?_, ?_, ?_⟩, by simp [addClass4, scaleClass4, ray2]⟩ hm
     all_goals simp only [addClass4, addCap4, scaleClass4, scaleCap4, ray2]
     · exact hbound_sub _ d (by omega) hd1
@@ -778,9 +778,9 @@ lemma hasCap4_clearedDeriv {P : Cap4} (hCh : Chamber4 P) (h : ℕ) (hh : h = 1 �
     have hu1 : 1 ≤ u := hact.2 rfl
     have hw2 : 2 ≤ w := by omega
     have hp := hasCap4_pow (hsep2 rfl) (2 * (k - 2) - 1)
-    have hm := hasCap4_mul hp (hasCap4_C_mul 2 naQ5)
-    refine hasCap4_mono ⟨⟨?_, ?_, ?_, ?_⟩, by simp [addClass4, scaleClass4, nae9]⟩ hm
-    all_goals simp only [addClass4, addCap4, scaleClass4, scaleCap4, nae9]
+    have hm := hasCap4_mul hp (hasCap4_C_mul 2 na1i)
+    refine hasCap4_mono ⟨⟨?_, ?_, ?_, ?_⟩, by simp [addClass4, scaleClass4, nag9]⟩ hm
+    all_goals simp only [addClass4, addCap4, scaleClass4, scaleCap4, nag9]
     · exact hbound_sub _ d (by omega) hd1
     · exact hbound_sub _ t (by omega) ht1
     · exact hbound_sub _ u (by omega) hu1
@@ -788,7 +788,7 @@ lemma hasCap4_clearedDeriv {P : Cap4} (hCh : Chamber4 P) (h : ℕ) (hh : h = 1 �
   · have hrgt : h < r := by omega
     rcases hh with rfl | rfl
     · have hp := hasCap4_pow hsep (2 * (k - 1) - 1 - (2 * (r - 1) - 1))
-      have hn := no6X hd1 ht1 hw1 hR (r - 1) (by omega)
+      have hn := nn08 hd1 ht1 hw1 hR (r - 1) (by omega)
       have hm := hasCap4_mul hp hn
       have haddN : 2 * (k - 1) - 1 - (2 * (r - 1) - 1) + (2 * (r - 1) - 1) = 2 * (k - 1) - 1 := by omega
       refine hasCap4_mono ⟨⟨?_, ?_, ?_, ?_⟩, by simp [addClass4, scaleClass4]⟩ hm
@@ -821,7 +821,7 @@ lemma hasCap4_clearedDeriv {P : Cap4} (hCh : Chamber4 P) (h : ℕ) (hh : h = 1 �
               conv_rhs => rw [this, Nat.add_mul, one_mul]
     · have hu1 : 1 ≤ u := hact.2 rfl
       have hp := hasCap4_pow (hsep2 rfl) (2 * (k - 2) - 1 - (2 * (r - 2) - 1))
-      have hn := no6Y hd1 ht1 hu1 hw1 hR (r - 2) (by omega)
+      have hn := nn09 hd1 ht1 hu1 hw1 hR (r - 2) (by omega)
       have hm := hasCap4_mul hp hn
       have haddN : 2 * (k - 2) - 1 - (2 * (r - 2) - 1) + (2 * (r - 2) - 1) = 2 * (k - 2) - 1 := by omega
       refine hasCap4_mono ⟨⟨?_, ?_, ?_, ?_⟩, by simp [addClass4, scaleClass4]⟩ hm
@@ -889,8 +889,8 @@ lemma hasCap4_taylorCut{P:Cap4}(hCh:Chamber4 P)(h:ℕ)(hh:h=1∨h=2)
  · have hsep:HasCap4 (sepH h R) (P,0):=by
     rcases P with ⟨d,t,u,w0⟩
     rcases hh with rfl | rfl
-    · exact hasCap4_mono (leClass4_mk (by omega) (by omega) le_rfl (by omega) le_rfl) (na2d hR)
-    · exact hasCap4_mono (leClass4_mk (by omega) (by omega) (by omega) (by omega) le_rfl) (na0R hR)
+    · exact hasCap4_mono (leClass4_mk (by omega) (by omega) le_rfl (by omega) le_rfl) (na8G hR)
+    · exact hasCap4_mono (leClass4_mk (by omega) (by omega) (by omega) (by omega) le_rfl) (na61 hR)
    have hp:=hasCap4_pow hsep (2*(k-h)-1)
    have hle:leClass4 (scaleClass4 (2*(k-h)-1) (P,0)) (scaleClass4 (2*k) (P,0)):=by
     refine⟨⟨?_, ?_, ?_, ?_⟩, ?_⟩
@@ -1148,7 +1148,7 @@ theorem incidence_bound {k T : ℕ} (hkT : k < T) (w : I → K) {Γ : Finset K}
     _ ≤ ∑ _i ∈ misses, d := Finset.sum_le_sum hcol
     _ = misses.card * d := by rw [Finset.sum_const, smul_eq_mul]
     _ ≤ (n7000 - T) * d := Nat.mul_le_mul_right d hmiss_card
-lemma nb2Y(pt:Fin 4→BaseField):DimLE4 (pointKer4 pt) 0:=by
+lemma nb98(pt:Fin 4→BaseField):DimLE4 (pointKer4 pt) 0:=by
  let x5:Fin 5→GeoField:=Fin.lastCases 0 (fun i=>algebraMap BaseField GeoField (pt i))
  have hle_pt:ext5 (pointKer4 pt)≤RingHom.ker (MvPolynomial.eval x5):=by
   rw[ext5];refine sup_le ?_ ?_
@@ -1322,18 +1322,18 @@ theorem affineHilbertPolynomial_ext5_direct_eq(I:Ideal Poly4):
        dsimp only
        rw[MvPolynomial.monomial_eq,map_one,one_mul,Finsupp.prod_single_index (by simp),pow_one]
   have h5:MvPolynomial.affineHilbertFunction
-    ((ext5 I).comap (MvPolynomial.monomialMap GeoField (nab7 '' S1))) N =
+    ((ext5 I).comap (MvPolynomial.monomialMap GeoField (nad8 '' S1))) N =
     MvPolynomial.affineHilbertFunction (ext5 I) N:=by
-   rw[affineHilbertFunction_comap_eq_finrank (MvPolynomial.monomialMap GeoField (nab7 '' S1)) (ext5 I) N]
-   change Module.finrank GeoField ((MvPolynomial.restrictTotalDegree (nab7 '' S1) GeoField N).map
-     ((Ideal.Quotient.mkₐ GeoField (ext5 I)).comp (MvPolynomial.monomialMap GeoField (nab7 '' S1))).toLinearMap) =
+   rw[affineHilbertFunction_comap_eq_finrank (MvPolynomial.monomialMap GeoField (nad8 '' S1)) (ext5 I) N]
+   change Module.finrank GeoField ((MvPolynomial.restrictTotalDegree (nad8 '' S1) GeoField N).map
+     ((Ideal.Quotient.mkₐ GeoField (ext5 I)).comp (MvPolynomial.monomialMap GeoField (nad8 '' S1))).toLinearMap) =
     Module.finrank GeoField ((MvPolynomial.restrictTotalDegree (Fin 5) GeoField N).map
      (Ideal.Quotient.mkₐ GeoField (ext5 I)).toLinearMap)
    apply congrArg (fun M:Submodule GeoField (K1_13_6_2.GeoJets5 ⧸ ext5 I)=>Module.finrank GeoField M)
    apply le_antisymm
    · rintro _ ⟨q,hq,rfl⟩
      rw[SetLike.mem_coe,MvPolynomial.mem_restrictTotalDegree] at hq
-     refine⟨MvPolynomial.monomialMap GeoField (nab7 '' S1) q, ?_,rfl⟩
+     refine⟨MvPolynomial.monomialMap GeoField (nad8 '' S1) q, ?_,rfl⟩
      rw[SetLike.mem_coe,MvPolynomial.mem_restrictTotalDegree]
      refine le_trans ?_ hq
      rw[MvPolynomial.monomialMap,MvPolynomial.aeval_def,MvPolynomial.eval₂_eq']
@@ -1341,21 +1341,21 @@ theorem affineHilbertPolynomial_ext5_direct_eq(I:Ideal Poly4):
      refine(MvPolynomial.totalDegree_mul _ _).trans ?_
      rw[MvPolynomial.algebraMap_eq,MvPolynomial.totalDegree_C,zero_add]
      refine(totalDegree_prod_le _ _).trans ?_
-     calc ∑s: ↑(nab7 '' S1),((MvPolynomial.monomial (s:Fin 5 →₀ ℕ) (1:GeoField))^m s).totalDegree
-       ≤ ∑s: ↑(nab7 '' S1),m s*(MvPolynomial.monomial (s:Fin 5 →₀ ℕ) (1:GeoField)).totalDegree:=
+     calc ∑s: ↑(nad8 '' S1),((MvPolynomial.monomial (s:Fin 5 →₀ ℕ) (1:GeoField))^m s).totalDegree
+       ≤ ∑s: ↑(nad8 '' S1),m s*(MvPolynomial.monomial (s:Fin 5 →₀ ℕ) (1:GeoField)).totalDegree:=
         Finset.sum_le_sum fun s _=>MvPolynomial.totalDegree_pow _ _
-      _≤ ∑s: ↑(nab7 '' S1),m s*1:=by
+      _≤ ∑s: ↑(nad8 '' S1),m s*1:=by
         apply Finset.sum_le_sum;intro s _
         apply Nat.mul_le_mul_left
         obtain⟨s4,hs4,heq⟩:=s.2
         rw[←heq]
         simp only[S1,Set.mem_insert_iff,Set.mem_singleton_iff] at hs4
         rcases hs4 with h | h | h | h | h<;>rw[h]
-        · simp[naX3]
-        · simp[naZ8,MvPolynomial.totalDegree_monomial]
-        · simp[naZ8,MvPolynomial.totalDegree_monomial]
-        · simp[naZ8,MvPolynomial.totalDegree_monomial]
-        · simp[naZ8,MvPolynomial.totalDegree_monomial]
+        · simp[na2x]
+        · simp[na5W,MvPolynomial.totalDegree_monomial]
+        · simp[na5W,MvPolynomial.totalDegree_monomial]
+        · simp[na5W,MvPolynomial.totalDegree_monomial]
+        · simp[na5W,MvPolynomial.totalDegree_monomial]
       _=m.sum (fun _ k=>k):=by rw[Finsupp.sum_fintype _ _ (fun _=>rfl)];simp
       _≤q.totalDegree:=MvPolynomial.le_totalDegree hm
    · rintro _ ⟨p,hp,rfl⟩
@@ -1366,29 +1366,29 @@ theorem affineHilbertPolynomial_ext5_direct_eq(I:Ideal Poly4):
      refine Submodule.sum_mem _ fun m hm=> ?_
      by_cases hm4:m (Fin.last 4)=0
      · have hm_le:m.sum (fun _ k=>k)≤N:=(MvPolynomial.le_totalDegree hm).trans hp
-       have hej (j:Fin 4):nab7 (Finsupp.single j 1)∈nab7 '' S1:=
+       have hej (j:Fin 4):nad8 (Finsupp.single j 1)∈nad8 '' S1:=
         ⟨Finsupp.single j 1,by fin_cases j<;>simp[S1],rfl⟩
-       let qm:MvPolynomial (nab7 '' S1) GeoField:=
-        MvPolynomial.C (p.coeff m) * ∏j:Fin 4,MvPolynomial.X ⟨nab7 (Finsupp.single j 1),hej j⟩^m j.castSucc
+       let qm:MvPolynomial (nad8 '' S1) GeoField:=
+        MvPolynomial.C (p.coeff m) * ∏j:Fin 4,MvPolynomial.X ⟨nad8 (Finsupp.single j 1),hej j⟩^m j.castSucc
        refine⟨qm, ?_, ?_⟩
        · rw[SetLike.mem_coe,MvPolynomial.mem_restrictTotalDegree]
          refine(MvPolynomial.totalDegree_mul _ _).trans ?_
          rw[MvPolynomial.totalDegree_C,zero_add]
          refine(totalDegree_prod_le _ _).trans ?_
-         calc ∑j:Fin 4,(MvPolynomial.X ⟨nab7 (Finsupp.single j 1),hej j⟩^m j.castSucc:
-             MvPolynomial (nab7 '' S1) GeoField).totalDegree
-           ≤ ∑j:Fin 4,m j.castSucc*(MvPolynomial.X ⟨nab7 (Finsupp.single j 1),hej j⟩:
-             MvPolynomial (nab7 '' S1) GeoField).totalDegree:=
+         calc ∑j:Fin 4,(MvPolynomial.X ⟨nad8 (Finsupp.single j 1),hej j⟩^m j.castSucc:
+             MvPolynomial (nad8 '' S1) GeoField).totalDegree
+           ≤ ∑j:Fin 4,m j.castSucc*(MvPolynomial.X ⟨nad8 (Finsupp.single j 1),hej j⟩:
+             MvPolynomial (nad8 '' S1) GeoField).totalDegree:=
             Finset.sum_le_sum fun j _=>MvPolynomial.totalDegree_pow _ _
           _= ∑j:Fin 4,m j.castSucc:=by simp
           _≤ m.sum (fun _ k=>k):=by
             conv_rhs=>rw[Finsupp.sum_fintype _ _ (fun _=>rfl),Fin.sum_univ_castSucc,hm4,add_zero]
           _≤N:=hm_le
-       · change Ideal.Quotient.mk (ext5 I) (MvPolynomial.monomialMap GeoField (nab7 '' S1) qm) =
+       · change Ideal.Quotient.mk (ext5 I) (MvPolynomial.monomialMap GeoField (nad8 '' S1) qm) =
           Ideal.Quotient.mk (ext5 I) (MvPolynomial.monomial m (p.coeff m))
          congr 1
          dsimp only[qm]
-         rw[map_mul,show MvPolynomial.monomialMap GeoField (nab7 '' S1) (MvPolynomial.C (p.coeff m)) =
+         rw[map_mul,show MvPolynomial.monomialMap GeoField (nad8 '' S1) (MvPolynomial.C (p.coeff m)) =
            MvPolynomial.C (p.coeff m) from AlgHom.commutes _ _,map_prod,MvPolynomial.monomial_eq]
          congr 1
          rw[Finsupp.prod_of_support_subset _ (Finset.subset_univ _) _ (fun _ _=>pow_zero _)]
@@ -1396,7 +1396,7 @@ theorem affineHilbertPolynomial_ext5_direct_eq(I:Ideal Poly4):
          refine Finset.prod_congr rfl fun j _=> ?_
          rw[map_pow,MvPolynomial.monomialMap_X]
          dsimp only
-         rw[naZ8,MvPolynomial.monomial_eq,map_one,one_mul,
+         rw[na5W,MvPolynomial.monomial_eq,map_one,one_mul,
           Finsupp.prod_single_index (by simp),pow_one]
      · have hmem:MvPolynomial.monomial m (p.coeff m)∈ext5 I:=by
         rw[MvPolynomial.monomial_eq]
@@ -1431,11 +1431,11 @@ lemma dimLE4_iff_hilbert_le{P:Ideal Poly4}(hP:P≠ ⊤)(d:ℕ):
     have hhf:=affineHilbertFunction_ext5_eq P S0 h0S0 0
     rw[htop] at hhf
     have hLHS:MvPolynomial.affineHilbertFunction
-      ((⊤ : Ideal K1_13_6_2.GeoJets5).comap (MvPolynomial.monomialMap GeoField (nab7 '' S0))) 0=0:=by
-     have htop':(⊤ : Ideal K1_13_6_2.GeoJets5).comap (MvPolynomial.monomialMap GeoField (nab7 '' S0))= ⊤ :=
+      ((⊤ : Ideal K1_13_6_2.GeoJets5).comap (MvPolynomial.monomialMap GeoField (nad8 '' S0))) 0=0:=by
+     have htop':(⊤ : Ideal K1_13_6_2.GeoJets5).comap (MvPolynomial.monomialMap GeoField (nad8 '' S0))= ⊤ :=
       Ideal.comap_top
      rw[htop']
-     have:Subsingleton (MvPolynomial (nab7 '' S0) GeoField ⧸ (⊤ : Ideal _)):=
+     have:Subsingleton (MvPolynomial (nad8 '' S0) GeoField ⧸ (⊤ : Ideal _)):=
       Ideal.Quotient.subsingleton_iff.mpr rfl
      exact Submodule.finrank_eq_zero.mpr (Subsingleton.eq_zero _)
     have hRHS_pos:0<MvPolynomial.affineHilbertFunction
@@ -1487,11 +1487,11 @@ lemma natDegree_ext5_principalCut{S C:Ideal Poly4}(hP:S.IsPrime){D:Poly4}
  have:=hP
  rw[natDegree_affineHilbertPolynomial_ext5_eq C,natDegree_affineHilbertPolynomial_ext5_eq S]
  exact MvPolynomial.principalCut_natDegree_affineHilbertPolynomial_add_one hprop hmin
-lemma na0X{C:Ideal Poly4}(hP:C.IsPrime)(hdim:DimLE4 C 1)
+lemma na68{C:Ideal Poly4}(hP:C.IsPrime)(hdim:DimLE4 C 1)
   (hnd0:¬ DimLE4 C 0){pt:Fin 4→BaseField}(hon:C≤pointKer4 pt)
   (hvert:MvPolynomial.X 3-MvPolynomial.C (pt 3)∈C):
-  1≤curveDeg4 C nae9:=by
- have hne:C≠pointKer4 pt:=fun heq=>hnd0 (heq ▸ nb2Y pt)
+  1≤curveDeg4 C nag9:=by
+ have hne:C≠pointKer4 pt:=fun heq=>hnd0 (heq ▸ nb98 pt)
  have hex_i:∃i:Fin 4,MvPolynomial.X i-MvPolynomial.C (pt i)∉C:=by
   by_contra! hall
   apply hne
@@ -1517,24 +1517,24 @@ lemma na0X{C:Ideal Poly4}(hP:C.IsPrime)(hdim:DimLE4 C 1)
   rwa[RingHom.mem_ker.mp hf,map_zero,sub_zero] at this
  obtain⟨i,hi⟩:=hex_i
  have hi3:i≠3:=fun h=>hi (h ▸ hvert)
- have hcap:HasCap4 (MvPolynomial.X i-MvPolynomial.C (pt i)) nae9:=by
+ have hcap:HasCap4 (MvPolynomial.X i-MvPolynomial.C (pt i)) nag9:=by
   refine hasCap4_sub ?_ (hasCap4_C _ _)
   match i with
-  | ⟨0,_⟩=>exact hasCap4_mono (leClass4_mk le_rfl (Nat.zero_le _) (Nat.zero_le _) (Nat.zero_le _) le_rfl) na29
-  | ⟨1,_⟩=>exact hasCap4_mono (leClass4_mk le_rfl le_rfl (Nat.zero_le _) Dp le_rfl) na0j
-  | ⟨2,_⟩=>exact naQ5
+  | ⟨0,_⟩=>exact hasCap4_mono (leClass4_mk le_rfl (Nat.zero_le _) (Nat.zero_le _) (Nat.zero_le _) le_rfl) na91
+  | ⟨1,_⟩=>exact hasCap4_mono (leClass4_mk le_rfl le_rfl (Nat.zero_le _) Dp le_rfl) na6g
+  | ⟨2,_⟩=>exact na1i
   | ⟨3,_⟩=>exact(hi3 rfl).elim
- let cs:Fin 4→ Class4:= ![nae9,unitClass4,unitClass4,unitClass4]
+ let cs:Fin 4→ Class4:= ![nag9,unitClass4,unitClass4,unitClass4]
  have hcov:CoversCoords4 cs:=coversCoords4_of_unit (i:=1) (by simp[cs,leClass4,leCap4,unitClass4,unitCap4])
- have hdiv:=naX1 hcov C ∅ 0 hP (by simp) (by simpa using hdim)
+ have hdiv:=na2v hcov C ∅ 0 hP (by simp) (by simpa using hdim)
   (MvPolynomial.X i-MvPolynomial.C (pt i)) (by simpa[cs] using hcap) hi
   ({pt}:Finset (Fin 4→BaseField)) pointKer4 (fun _=>1)
   (fun _ _ _ _ heq=>pointKer4_injective heq)
   (fun x hx=>by
    rw[Finset.mem_singleton.mp hx]
-   exact na3p hP hdim hon hi (by simp))
+   exact nba9 hP hdim hon hi (by simp))
  have hsum: ∑x∈({pt}:Finset (Fin 4→BaseField)),((1:ℕ):ℚ)*mixedDeg4 cs (pointKer4 x) ∅ = 1:=by
-  simp[na0W]
+  simp[na66]
  rw[hsum] at hdiv
  simpa[cs,curveDeg4] using hdiv
 lemma one_le_curveDeg4_U_of_domZ{C:Ideal Poly4}(hP:C.IsPrime)(hdim:DimLE4 C 1)
@@ -1542,18 +1542,18 @@ lemma one_le_curveDeg4_U_of_domZ{C:Ideal Poly4}(hP:C.IsPrime)(hdim:DimLE4 C 1)
   (hdom:MvPolynomial.X 3-MvPolynomial.C (pt 3)∉C):
   1≤curveDeg4 C UClass4:=by
  have hcap:HasCap4 (MvPolynomial.X 3-MvPolynomial.C (pt 3)) UClass4:=
-  hasCap4_sub na2c (hasCap4_C _ _)
+  hasCap4_sub na8F (hasCap4_C _ _)
  let cs:Fin 4→ Class4:= ![UClass4,unitClass4,unitClass4,unitClass4]
  have hcov:CoversCoords4 cs:=coversCoords4_of_unit (i:=1) (by simp[cs,leClass4,leCap4,unitClass4,unitCap4])
- have hdiv:=naX1 hcov C ∅ 0 hP (by simp) (by simpa using hdim)
+ have hdiv:=na2v hcov C ∅ 0 hP (by simp) (by simpa using hdim)
   (MvPolynomial.X 3-MvPolynomial.C (pt 3)) (by simpa[cs] using hcap) hdom
   ({pt}:Finset (Fin 4→BaseField)) pointKer4 (fun _=>1)
   (fun _ _ _ _ heq=>pointKer4_injective heq)
   (fun x hx=>by
    rw[Finset.mem_singleton.mp hx]
-   exact na3p hP hdim hon hdom (by simp))
+   exact nba9 hP hdim hon hdom (by simp))
  have hsum: ∑x∈({pt}:Finset (Fin 4→BaseField)),((1:ℕ):ℚ)*mixedDeg4 cs (pointKer4 x) ∅ = 1:=by
-  simp[na0W]
+  simp[na66]
  rw[hsum] at hdiv
  simpa[cs,curveDeg4] using hdiv
 def zCoeff(r:ℕ)(f:Poly4):Poly4:=
@@ -1886,26 +1886,26 @@ theorem finrank_le_curveDeg4_var(v:Fin 4)(Dv:Class4)
    rw[hto,MvPolynomial.support_rename_of_injective (Fin.castSucc_injective 4)] at hs
    obtain⟨u,hu,rfl⟩:=Finset.mem_image.mp hs
    have hu4:u∈(f4 (j,k)).support:=MvPolynomial.support_map_subset _ _ hu
-   have hu_mem:nab7 u∈nae3 (addClass4 (scaleClass4 (2*N) Dv) (scaleClass4 r unitClass4)):=by
-    rw[naM8]
+   have hu_mem:nad8 u∈nag2 (addClass4 (scaleClass4 (2*N) Dv) (scaleClass4 r unitClass4)):=by
+    rw[na0A]
     exact⟨u,hmul_cap u hu4,rfl⟩
-   rw[←na1F (chamber4_scale hDv_ch (2*N)) (chamber4_scale chamber4_unit r)] at hu_mem
+   rw[←na7U (chamber4_scale hDv_ch (2*N)) (chamber4_scale chamber4_unit r)] at hu_mem
    obtain⟨s0,hs0,s1,hs1,hseq⟩:=Set.mem_add.mp hu_mem
    have hs0':s0∈N•B 0:=by
-    have hB0:B 0=nae3 (scaleClass4 2 Dv):=family4_castSucc cs 0
-    rw[hB0,naT2 (c:=scaleClass4 2 Dv) (chamber4_scale hDv_ch 2)]
+    have hB0:B 0=nag2 (scaleClass4 2 Dv):=family4_castSucc cs 0
+    rw[hB0,na1I (c:=scaleClass4 2 Dv) (chamber4_scale hDv_ch 2)]
     have hsc:scaleClass4 N (scaleClass4 2 Dv)=scaleClass4 (2*N) Dv:=by
      simp only[scaleClass4,scaleCap4];ext<;>ring
     simpa[hsc] using hs0
    have hs1':s1∈N1•B 1:=by
-    have hB1:B 1=nae3 (scaleClass4 2 unitClass4):=family4_castSucc cs 1
-    rw[hB1,naT2 (c:=scaleClass4 2 unitClass4) (chamber4_scale chamber4_unit 2)]
+    have hB1:B 1=nag2 (scaleClass4 2 unitClass4):=family4_castSucc cs 1
+    rw[hB1,na1I (c:=scaleClass4 2 unitClass4) (chamber4_scale chamber4_unit 2)]
     have hle:leClass4 (scaleClass4 r unitClass4) (scaleClass4 N1 (scaleClass4 2 unitClass4)):=by
      simp only[leClass4,leCap4,scaleClass4,scaleCap4,unitClass4,unitCap4]
      refine⟨⟨by omega,by omega,by omega,by omega⟩,by omega⟩
-    exact naY3 hle hs1
-   have ht_sum:nab7 u=s0+s1:=hseq.symm
-   change nab7 u∈Low48BentCycle.diagonalExponents B t
+    exact na5H hle hs1
+   have ht_sum:nad8 u=s0+s1:=hseq.symm
+   change nad8 u∈Low48BentCycle.diagonalExponents B t
    rw[ht_sum]
    have h0_smul:∀i:Fin 5,(0:(Fin 5 →₀ ℕ))∈t i•B i:=fun i=>by
     induction (t i) with
@@ -2058,7 +2058,7 @@ theorem finrank_le_curveDeg4_var(v:Fin 4)(Dv:Class4)
     rw[map_sum] at hp
     convert hp using 1
     refine Finset.sum_congr rfl fun x _=> ?_
-    rw[map_mul proj54,na1y]
+    rw[map_mul proj54,na7J]
     congr 1
     symm
     change proj54 (algebraMap GeoField K1_13_6_2.GeoJets5 (g x)) =

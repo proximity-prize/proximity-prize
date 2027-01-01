@@ -102,7 +102,7 @@ lemma exists_notMem_finset_proper_subspace{C V:Type*} [Field C][Infinite C]
       exact hw this
     · intro hmem
       exact ht.2 (Or.inr (Set.mem_biUnion hi' hmem))
-lemma nf9F{C K:Type*} [Field C][Field K]
+lemma nfi0{C K:Type*} [Field C][Field K]
   [Algebra C K][Algebra (K0Field C) K][IsScalarTower C (K0Field C) K]:
   AlgebraicIndependent C
    (![Polynomial.C (algebraMap (K0Field C) K (K0Field.X0 C)),
@@ -114,7 +114,7 @@ lemma nf9F{C K:Type*} [Field C][Field K]
    (algebraMap (K0Field C) K (K0Field.X0 C))
    (algebraMap (K0Field C) K (K0Field.z0 C))):=by
   have h2:Function.Injective (evalPoly2 (C:=C) (K0Field.X0 C) (K0Field.z0 C)):=
-   ndm6 C false false
+   nc5X C false false
   intro p₁ p₂ hp
   apply h2
   apply(algebraMap (K0Field C) K).injective
@@ -239,7 +239,7 @@ lemma trdeg_ratFunc_K_le_three{C K:Type*} [Field C][Field K]
      Polynomial.C (algebraMap (K0Field C) K (K0Field.z0 C)),
      Polynomial.X] i)
  have hind:AlgebraicIndependent C x:=
-  (nf9F (C:=C) (K:=K)).map'
+  (nfi0 (C:=C) (K:=K)).map'
    (IsFractionRing.injective (Polynomial K) L)
  have halg:Algebra.IsAlgebraic (Algebra.adjoin C (Set.range x)) L:=by
   let B:=Algebra.adjoin C (Set.range x)
@@ -2901,7 +2901,7 @@ theorem P2Projection.inter_hyperplaneDiv_self_pos{S:SmoothProjSurface C K}(π:P2
   one_le_mul_of_one_le_of_one_le hD₀_pos (Int.add_one_le_iff.mpr (π.inter_hyperplaneDiv_primeDiv_pos D₀))
  have hsum:=Finset.single_le_sum hnonneg hD₀
  linarith
-def P2Projection.nf5W{S:SmoothProjSurface C K}(π:P2Projection S)
+def P2Projection.ne7e{S:SmoothProjSurface C K}(π:P2Projection S)
   (C₀:S.toProjModel.PrimeDiv):Prop:=
  (∀a:Fin 3,π.B a≤C₀.1) ∧
  ∀h2:π.B 2≤C₀.1,
@@ -2911,7 +2911,7 @@ def P2Projection.nf5W{S:SmoothProjSurface C K}(π:P2Projection S)
 theorem exists_p2Projection
     [Algebra (K0Field C) K] [IsScalarTower C (K0Field C) K] [FiniteDimensional (K0Field C) K]
     (S : SmoothProjSurface C K) (curves : Finset S.toProjModel.PrimeDiv) :
-    ∃ π : P2Projection S, ∀ C₀ ∈ curves, π.nf5W C₀ := by
+    ∃ π : P2Projection S, ∀ C₀ ∈ curves, π.ne7e C₀ := by
   obtain ⟨c, M, hc_ne0, hM, hc_curve, hc_no001⟩ := exists_hom_linear_noether S curves
   obtain ⟨hhom_int, hint_hom⟩ := hom_monic_integral_of_pow_irrel_le S.toProjModel c M hM
   have halg_indep : AlgebraicIndependent C

@@ -1,5 +1,7 @@
-import ProximityPrize.SubmissionLower.FarePoint7112
+import ProximityPrize.SubmissionLower.PeakLedger7114
 import ProximityPrize.SubmissionLower.AxisBook0
+set_option Elab.async false
+set_option linter.all false
 private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
 set_option linter.all false
 set_option Elab.async false

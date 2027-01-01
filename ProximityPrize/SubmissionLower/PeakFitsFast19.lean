@@ -1,0 +1,692 @@
+import ProximityPrize.SubmissionLower.PeakLedger7114
+set_option autoImplicit false
+set_option Elab.async false
+set_option linter.all false
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 16000
+
+namespace Iris71.Certificate.Corridor.Auction.Peak
+open Iris71.Dual
+namespace FastFits19
+
+private def total (f : Lot → Nat) : List Lot → Nat
+  | [] => 0
+  | a::xs => Nat.add (f a) (total f xs)
+
+private theorem total_eq (f : Lot → Nat) (xs : List Lot) :
+    total f xs = (xs.map f).sum := by
+  induction xs with
+  | nil => rfl
+  | cons a xs ih => rw [total,ih,List.map_cons,List.sum_cons] <;> rfl
+
+private def full (q : Quote) (i b w : Nat) : Nat :=
+  w * (b-q.time) / 100000000 * q.rate i
+
+private def step (q : Quote) (i b t w d : Nat) : Nat :=
+  q.size * w * min t ((q.one i * ((t+1)*(b-q.time))-1)/d) / t
+
+private def paid (q : Quote) (i b t w d : Nat) : Nat :=
+  q.size * w * pct t d (q.one i*(b-q.time)) / d
+
+private def amount (q : Quote) (a : Lot) : Nat :=
+  if a.steps < 100 then
+    if a.steps = 0 then full q a.slot a.stop a.weight
+    else step q a.slot a.stop a.steps a.weight a.denom
+  else paid q a.slot a.stop (a.steps-100) a.weight a.denom
+
+private def scheduled (q : Quote) (s : Scheme) : Nat :=
+  Nat.add (Nat.mul s.main q.q) (total (amount q) s.lots)
+
+private theorem scheduled_eq (q : Quote) (s : Scheme) : scheduled q s = score q s := by
+  rw [scheduled,total_eq] <;> rfl
+
+
+
+private def leaf (test : Quote → Bool) (m : Program) (p : Part) (k v y : Nat) : Bool :=
+  m.vacant p k || (m.sheet.legal p k v y && test (m.bid p k v y))
+
+private def run (test : Quote → Bool) (m : Program) (s : Script) : Nat → Part → Nat → Bool
+  | 0, _, _ => false
+  | n+1,p,i =>
+    let c := s.op i
+    let t := c%4
+    if t=0 then leaf test m p s.kind (c/4) (s.root i)
+    else
+      (decide (t=1 ∨ 9 ≤ s.kind ∨ 3 < s.kind ∧ (m.sheet.book p.tag).l ≠ 0) &&
+        run test m s n (m.sheet.child p s.kind t false) (i+1)) &&
+        run test m s n (m.sheet.child p s.kind t true) (i+c/4)
+
+private theorem run_eq (m : Program) (s : Script) (test : Quote → Bool)
+    (h : ∀ q, test q = decide (10000000000000000 ≤ score q m.sheet.rate))
+    (n : Nat) (p : Part) (i : Nat) : run test m s n p i = m.run s n p i := by
+  induction n generalizing p i with
+  | zero => rfl
+  | succ n ih => simp only [run,Program.run,leaf,Program.leaf,ih,h]
+
+theorem fits_ofCheck {m : Program} {s : Script} {test : Quote → Bool}
+    (hcheck : ∀ q, test q = decide (10000000000000000 ≤ score q m.sheet.rate))
+    (h : run test m s 30 (m.sheet.beginAt s) 0 = true) : m.fits s = true := by
+  rw [run_eq m s test hcheck] at h
+  exact h
+
+theorem fits_ofScore {m : Program} {s : Script} {f : Quote → Nat}
+    (hf : ∀ q, f q = score q m.sheet.rate)
+    (h : run (fun q => decide (10000000000000000 ≤ f q)) m s 30 (m.sheet.beginAt s) 0 = true) :
+    m.fits s = true := fits_ofCheck (fun q => by rw [hf]) h
+
+private def spanAt19 (m : Sheet) (i j : Nat) : Span :=
+  {m.row j with start := m.tick i, time := m.tick j}
+
+private def clear19 (w : Span) (a : Bounds) (c : Nat) (s : Bool) : Bool :=
+  !a.possible w || (decide (w.time < c / 16) ||
+      (c.testBit 3 && s && decide (w.time ≤ 900001)) ||
+      (c.testBit 1 && decide (w.J < a.J)) ||
+      (c.testBit 2 && decide (w.J < a.H)))
+
+private def legal19 (p : Tariff) (w : Span) (a : Bounds) (v : Nat) : Bool :=
+  decide ((v%16=0 ∧ v/16=0) ∨
+    (0<v%16 ∧ v%16≤10 ∧
+     a.first^2≤4*p.tax.A 0*a.z ∧ (v/16)^2≤4*p.tax.A (v%16)*a.z ∧
+     w.r*a.tick≤p.tax.C))
+
+private def bid19 (p : Tariff) (w : Span) (a : Bounds) (v : Nat) : Quote :=
+  let x := p.axisPrice w a (v%16) (v/16)
+  Program.extend (x.quote p.hi) (max a.g («over» (times a.G x.q) (p.hi*500000))) a.G
+
+private def axisLeaf19 (test : Quote → Bool) (m : Program) (i j tag v : Nat) : Bool :=
+  let w := spanAt19 m.sheet i j
+  let a := m.sheet.book tag
+  clear19 w a (m.flags tag) m.screened ||
+    (legal19 m.sheet.law w a v && test (bid19 m.sheet.law w a v))
+
+private def axisRun19 (test : Quote → Bool) (m : Program) (op : Nat → Nat) :
+    Nat → Nat → Nat → Nat → Nat → Bool
+  | 0, _, _, _, _ => false
+  | n+1,i,j,tag,b =>
+    let c := op b
+    let t := c%4
+    if t=0 then axisLeaf19 test m i j tag (c/4)
+    else if t=1 then
+      let mid := (i+j)/2
+      axisRun19 test m op n i mid tag (b+1) &&
+        axisRun19 test m op n mid j tag (b+c/4)
+    else
+      let a := m.sheet.book tag
+      (decide (a.l ≠ 0) && axisRun19 test m op n i j a.l (b+1)) &&
+        axisRun19 test m op n i j a.r (b+c/4)
+
+private theorem axisLeaf19_eq (test : Quote → Bool) (m : Program) (p : Part)
+    (k v y : Nat) (ha : 3 < k) (hb : k < 9) :
+    axisLeaf19 test m p.i p.j p.tag v = leaf test m p k v y := by
+  have hn : ¬ k ≤ 3 := Nat.not_le.mpr ha
+  have h9 : ¬ (9 ≤ k ∧ k ≤ 11) := fun h => (Nat.not_le.mpr hb) h.1
+  simp only [axisLeaf19, clear19, legal19, bid19, spanAt19, leaf, Program.vacant, Program.bid,
+    Program.price, Sheet.legal, Sheet.vacant, Sheet.ticket, Sheet.window,
+    if_neg hn, if_pos hb, if_neg h9, if_pos (And.intro ha hb),
+    decide_eq_true (And.intro ha hb), Bool.true_and]
+  rfl
+
+private theorem axisRun19_eq (test : Quote → Bool) (m : Program) (s : Script)
+    (ha : 3 < s.kind) (hb : s.kind < 9) (n b : Nat) (p : Part) :
+    axisRun19 test m s.op n p.i p.j p.tag b = run test m s n p b := by
+  induction n generalizing p b with
+  | zero => rfl
+  | succ n ih =>
+    rw [axisRun19,run]
+    dsimp only
+    split
+    · exact axisLeaf19_eq test m p _ _ _ ha hb
+    · rw [← ih, ← ih]
+      by_cases ht : s.op b % 4 = 1
+      · simp [Sheet.child, ht]
+      · simp only [if_neg ht, Sheet.child, if_pos hb, ht, Nat.not_le.mpr hb, ha,
+          false_or, true_and, Bool.false_eq_true, if_false, if_true]
+
+theorem fits_ofAxis19 {m : Program} {s : Script} {f : Quote → Nat}
+    (hf : ∀ q, f q = score q m.sheet.rate)
+    (ha : 3 < s.kind) (hb : s.kind < 9)
+    (h : axisRun19 (fun q => decide (10000000000000000 ≤ f q))
+      m s.op 30 0 m.sheet.n s.first 0 = true) : m.fits s = true := by
+  apply fits_ofScore hf
+  rw [← axisRun19_eq _ _ _ ha hb]
+  exact h
+
+
+local infixr:62 " +ᵣ " => Nat.add
+
+
+
+private theorem emptyFormula (q : Quote) : 0 = total (amount q) [] := rfl
+
+private theorem zeroLot (i b w d : Nat) {q : Quote} {x : Nat} {xs : List Lot}
+    (h : x = total (amount q) xs) :
+    Nat.add (full q i b w) x = total (amount q) (⟨i,b,0,w,d⟩ :: xs) := by
+  rw [h,total]
+  rfl
+
+private theorem posLot (i b t w d : Nat) (hp : t ≠ 0) (hl : t < 100) {q : Quote} {x : Nat} {xs : List Lot}
+    (h : x = total (amount q) xs) :
+    Nat.add (step q i b t w d) x = total (amount q) (⟨i,b,t,w,d⟩ :: xs) := by
+  rw [h,total]
+  simp only [amount,hp,hl,ite_false,ite_true]
+
+
+private theorem highLot (i b t w d : Nat) (hp : ¬t < 100) {q : Quote} {x : Nat} {xs : List Lot}
+    (h : x = total (amount q) xs) :
+    Nat.add (paid q i b (t-100) w d) x = total (amount q) (⟨i,b,t,w,d⟩ :: xs) := by
+  rw [h,total]
+  simp only [amount,hp,ite_false]
+
+private theorem combineLots (n : Nat) {q : Quote} {x : Nat} {xs : List Lot}
+    (h : x = total (amount q) xs) :
+    Nat.add (Nat.mul n q.q) x = score q ⟨n,xs⟩ := by
+  rw [h,← scheduled_eq]
+  rfl
+
+
+def fastlots0 (q : Quote) : Nat :=
+  Nat.mul 761987251 q.q +ᵣ full q 0 5050000 2360994811 +ᵣ full q 1 4800000 1985284044 +ᵣ full q 2 5100000 252303381 +ᵣ full q 3 4950000 77254767 +ᵣ step q 4 3950000 5 5325755065 18512894770020000 +ᵣ step q 4 4100000 2 746124307 19256384519820000 +ᵣ 0
+
+theorem fastlots0_eq (q : Quote) : fastlots0 q = score q lots0 :=
+  combineLots 761987251 (zeroLot 0 5050000 2360994811 29169213091625781
+    (zeroLot 1 4800000 1985284044 30847894753358726
+    (zeroLot 2 5100000 252303381 48062856887915000
+    (zeroLot 3 4950000 77254767 46587027096065000
+    (posLot 4 3950000 5 5325755065 18512894770020000 (by decide) (by decide)
+    (posLot 4 4100000 2 746124307 19256384519820000 (by decide) (by decide)
+    (emptyFormula q)))))))
+
+def fastlots1 (q : Quote) : Nat :=
+  Nat.mul 552060542 q.q +ᵣ paid q 0 4800000 21 4506927094 22249769117835000 +ᵣ step q 0 5000000 7 3660567651 23220315208035000 +ᵣ full q 1 4800000 2382751032 +ᵣ full q 2 5200000 247000805 +ᵣ full q 3 5150000 78087995 +ᵣ step q 4 3550000 4 1171530563 16530255437220000 +ᵣ 0
+
+theorem fastlots1_eq (q : Quote) : fastlots1 q = score q lots1 :=
+  combineLots 552060542 (highLot 0 4800000 121 4506927094 22249769117835000 (by decide)
+    (posLot 0 5000000 7 3660567651 23220315208035000 (by decide) (by decide)
+    (zeroLot 1 4800000 2382751032 30008359828691330
+    (zeroLot 2 5200000 247000805 50583466873315000
+    (zeroLot 3 5150000 78087995 50076110134365000
+    (posLot 4 3550000 4 1171530563 16530255437220000 (by decide) (by decide)
+    (emptyFormula q)))))))
+
+def fastlots2 (q : Quote) : Nat :=
+  Nat.mul 506685097 q.q +ᵣ step q 0 4950000 5 4973869404 22977678685485000 +ᵣ full q 2 5250000 240850110 +ᵣ full q 3 5150000 80102066 +ᵣ paid q 4 4300000 24 668115668 20247704186220000 +ᵣ full q 0 5065000 1344217404 +ᵣ full q 1 4465000 2761462191 +ᵣ 0
+
+theorem fastlots2_eq (q : Quote) : fastlots2 q = score q lots2 :=
+  combineLots 506685097 (posLot 0 4950000 5 4973869404 22977678685485000 (by decide) (by decide)
+    (zeroLot 2 5250000 240850110 50485111637010000
+    (zeroLot 3 5150000 80102066 49482428188410000
+    (highLot 4 4300000 124 668115668 20247704186220000 (by decide)
+    (zeroLot 0 5065000 1344217404 23576538758467211
+    (zeroLot 1 4465000 2761462191 16465533322294639
+    (emptyFormula q)))))))
+
+def fastlots3 (q : Quote) : Nat :=
+  Nat.mul 462293581 q.q +ᵣ full q 0 5115000 1605170520 +ᵣ full q 1 4465000 3857771056 +ᵣ step q 0 5050000 2 517942097 23489690440051945 +ᵣ full q 2 5665000 220114266 +ᵣ paid q 0 5115000 44 429302895 23866176897917211 +ᵣ full q 3 5465000 73973283 +ᵣ step q 0 5115000 6 305039317 23866176897917211 +ᵣ step q 4 4665000 2 114614861 22056862577400000 +ᵣ paid q 4 4365000 50 78486358 20569883077800000 +ᵣ step q 4 4665000 3 308668657 22056862577400000 +ᵣ paid q 0 5115000 46 1109199284 23866176897917211 +ᵣ 0
+
+theorem fastlots3_eq (q : Quote) : fastlots3 q = score q lots3 :=
+  combineLots 462293581 (zeroLot 0 5115000 1605170520 23866176897917211
+    (zeroLot 1 4465000 3857771056 15187077157014653
+    (posLot 0 5050000 2 517942097 23489690440051945 (by decide) (by decide)
+    (zeroLot 2 5665000 220114266 56865181901075556
+    (highLot 0 5115000 144 429302895 23866176897917211 (by decide)
+    (zeroLot 3 5465000 73973283 51592639439250000
+    (posLot 0 5115000 6 305039317 23866176897917211 (by decide) (by decide)
+    (posLot 4 4665000 2 114614861 22056862577400000 (by decide) (by decide)
+    (highLot 4 4365000 150 78486358 20569883077800000 (by decide)
+    (posLot 4 4665000 3 308668657 22056862577400000 (by decide) (by decide)
+    (highLot 0 5115000 146 1109199284 23866176897917211 (by decide)
+    (emptyFormula q))))))))))))
+
+def fastlots7 (q : Quote) : Nat :=
+  Nat.mul 431999741 q.q +ᵣ full q 1 4565000 396747874 +ᵣ full q 2 5865000 211122730 +ᵣ paid q 0 5215000 40 198503910 24439316485105323 +ᵣ paid q 0 5215000 44 444323666 24439316485105323 +ᵣ full q 3 5615000 71809827 +ᵣ paid q 0 5215000 18 714250376 24439316485105323 +ᵣ paid q 0 5215000 16 2163033513 24439316485105323 +ᵣ paid q 0 5215000 24 494691203 24439316485105323 +ᵣ paid q 0 5215000 28 2413452445 24439316485105323 +ᵣ paid q 0 5215000 30 202087317 24439316485105323 +ᵣ paid q 4 4715000 46 56682824 22304692494000000 +ᵣ paid q 4 4715000 49 23149728 22304692494000000 +ᵣ paid q 4 4715000 45 39682224 22304692494000000 +ᵣ paid q 4 4665000 49 733178938 22056862577400000 +ᵣ step q 4 4715000 6 211556257 22304692494000000 +ᵣ full q 1 4515000 2328681805 +ᵣ full q 0 5215000 12147342 +ᵣ 0
+
+theorem fastlots7_eq (q : Quote) : fastlots7 q = score q lots7 :=
+  combineLots 431999741 (zeroLot 1 4565000 396747874 17124850983250692
+    (zeroLot 2 5865000 211122730 58263102193092993
+    (highLot 0 5215000 140 198503910 24439316485105323 (by decide)
+    (highLot 0 5215000 144 444323666 24439316485105323 (by decide)
+    (zeroLot 3 5615000 71809827 51581382174000000
+    (highLot 0 5215000 118 714250376 24439316485105323 (by decide)
+    (highLot 0 5215000 116 2163033513 24439316485105323 (by decide)
+    (highLot 0 5215000 124 494691203 24439316485105323 (by decide)
+    (highLot 0 5215000 128 2413452445 24439316485105323 (by decide)
+    (highLot 0 5215000 130 202087317 24439316485105323 (by decide)
+    (highLot 4 4715000 146 56682824 22304692494000000 (by decide)
+    (highLot 4 4715000 149 23149728 22304692494000000 (by decide)
+    (highLot 4 4715000 145 39682224 22304692494000000 (by decide)
+    (highLot 4 4665000 149 733178938 22056862577400000 (by decide)
+    (posLot 4 4715000 6 211556257 22304692494000000 (by decide) (by decide)
+    (zeroLot 1 4515000 2328681805 15568043517850692
+    (zeroLot 0 5215000 12147342 24439316485105323
+    (emptyFormula q))))))))))))))))))
+
+def fastlots8 (q : Quote) : Nat :=
+  Nat.mul 428845222 q.q +ᵣ paid q 0 5215000 26 779967398 24419398786176369 +ᵣ full q 3 5665000 70764164 +ᵣ paid q 0 5215000 14 856011570 24419398786176369 +ᵣ paid q 0 5215000 32 1308679893 24419398786176369 +ᵣ paid q 4 4715000 42 672767518 22304692494000000 +ᵣ step q 0 5215000 60 586048345 24419398786176369 +ᵣ paid q 0 5215000 42 109459763 24419398786176369 +ᵣ paid q 0 5215000 45 595572713 24419398786176369 +ᵣ paid q 0 5215000 40 84493682 24419398786176369 +ᵣ step q 4 4715000 16 204058203 22304692494000000 +ᵣ full q 2 5715000 160648199 +ᵣ full q 2 5765000 56584248 +ᵣ full q 1 4515000 2879974225 +ᵣ paid q 0 5215000 18 1496003695 24419398786176369 +ᵣ paid q 0 5215000 16 229715601 24419398786176369 +ᵣ paid q 0 5215000 20 152118356 24419398786176369 +ᵣ paid q 0 5215000 24 514250851 24419398786176369 +ᵣ 0
+
+theorem fastlots8_eq (q : Quote) : fastlots8 q = score q lots8 :=
+  combineLots 428845222 (highLot 0 5215000 126 779967398 24419398786176369 (by decide)
+    (zeroLot 3 5665000 70764164 52078069722661185
+    (highLot 0 5215000 114 856011570 24419398786176369 (by decide)
+    (highLot 0 5215000 132 1308679893 24419398786176369 (by decide)
+    (highLot 4 4715000 142 672767518 22304692494000000 (by decide)
+    (posLot 0 5215000 60 586048345 24419398786176369 (by decide) (by decide)
+    (highLot 0 5215000 142 109459763 24419398786176369 (by decide)
+    (highLot 0 5215000 145 595572713 24419398786176369 (by decide)
+    (highLot 0 5215000 140 84493682 24419398786176369 (by decide)
+    (posLot 4 4715000 16 204058203 22304692494000000 (by decide) (by decide)
+    (zeroLot 2 5715000 160648199 53306326663411185
+    (zeroLot 2 5765000 56584248 54629532591694542
+    (zeroLot 1 4515000 2879974225 15436042723852808
+    (highLot 0 5215000 118 1496003695 24419398786176369 (by decide)
+    (highLot 0 5215000 116 229715601 24419398786176369 (by decide)
+    (highLot 0 5215000 120 152118356 24419398786176369 (by decide)
+    (highLot 0 5215000 124 514250851 24419398786176369 (by decide)
+    (emptyFormula q))))))))))))))))))
+
+def fastlots9 (q : Quote) : Nat :=
+  Nat.mul 426338142 q.q +ᵣ full q 0 5215000 566840241 +ᵣ full q 1 4515000 2915720316 +ᵣ paid q 0 5215000 42 530249417 24391267231848450 +ᵣ full q 3 5665000 70891077 +ᵣ paid q 0 5215000 22 2661217115 24391267231848450 +ᵣ paid q 0 5215000 18 380576747 24391267231848450 +ᵣ paid q 0 5215000 26 606145532 24391267231848450 +ᵣ paid q 4 4715000 42 862641022 22304692494000000 +ᵣ step q 4 4715000 5 231250195 22304692494000000 +ᵣ step q 4 4765000 5 31217758 23468981262801690 +ᵣ step q 0 5215000 4 165888598 24391267231848450 +ᵣ full q 2 5665000 222305003 +ᵣ paid q 0 5215000 30 236556347 24391267231848450 +ᵣ paid q 0 5215000 34 476515841 24391267231848450 +ᵣ 0
+
+theorem fastlots9_eq (q : Quote) : fastlots9 q = score q lots9 :=
+  combineLots 426338142 (zeroLot 0 5215000 566840241 24391267231848450
+    (zeroLot 1 4515000 2915720316 15323112885212937
+    (highLot 0 5215000 142 530249417 24391267231848450 (by decide)
+    (zeroLot 3 5665000 70891077 51695124429400000
+    (highLot 0 5215000 122 2661217115 24391267231848450 (by decide)
+    (highLot 0 5215000 118 380576747 24391267231848450 (by decide)
+    (highLot 0 5215000 126 606145532 24391267231848450 (by decide)
+    (highLot 4 4715000 142 862641022 22304692494000000 (by decide)
+    (posLot 4 4715000 5 231250195 22304692494000000 (by decide) (by decide)
+    (posLot 4 4765000 5 31217758 23468981262801690 (by decide) (by decide)
+    (posLot 0 5215000 4 165888598 24391267231848450 (by decide) (by decide)
+    (zeroLot 2 5665000 222305003 51695124429400000
+    (highLot 0 5215000 130 236556347 24391267231848450 (by decide)
+    (highLot 0 5215000 134 476515841 24391267231848450 (by decide)
+    (emptyFormula q)))))))))))))))
+
+def fastlots10 (q : Quote) : Nat :=
+  Nat.mul 439072439 q.q +ᵣ full q 1 4515000 2906522535 +ᵣ step q 0 5065000 6 810764226 21583467267078485 +ᵣ paid q 0 5215000 40 1207979737 22428772994328485 +ᵣ paid q 0 5215000 34 1904950404 22428772994328485 +ᵣ paid q 0 5215000 20 1346842513 22428772994328485 +ᵣ paid q 0 5215000 26 949305036 22428772994328485 +ᵣ full q 2 5715000 218154947 +ᵣ full q 3 5715000 69240796 +ᵣ paid q 4 4715000 18 860067933 21457671417000000 +ᵣ 0
+
+theorem fastlots10_eq (q : Quote) : fastlots10 q = score q lots10 :=
+  combineLots 439072439 (zeroLot 1 4515000 2906522535 15272190060558790
+    (posLot 0 5065000 6 810764226 21583467267078485 (by decide) (by decide)
+    (highLot 0 5215000 140 1207979737 22428772994328485 (by decide)
+    (highLot 0 5215000 134 1904950404 22428772994328485 (by decide)
+    (highLot 0 5215000 120 1346842513 22428772994328485 (by decide)
+    (highLot 0 5215000 126 949305036 22428772994328485 (by decide)
+    (zeroLot 2 5715000 218154947 52721831111554098
+    (zeroLot 3 5715000 69240796 52721831111554098
+    (highLot 4 4715000 118 860067933 21457671417000000 (by decide)
+    (emptyFormula q))))))))))
+
+def fastlots11 (q : Quote) : Nat :=
+  Nat.mul 434684289 q.q +ᵣ full q 1 4515000 3107807094 +ᵣ step q 0 5065000 6 872629519 21583467267078485 +ᵣ paid q 0 5215000 40 1196496257 22428772994328485 +ᵣ paid q 0 5215000 34 1596778195 22428772994328485 +ᵣ paid q 0 5215000 20 2099915916 22428772994328485 +ᵣ paid q 0 5215000 26 102742599 22428772994328485 +ᵣ full q 2 5715000 218069435 +ᵣ full q 3 5715000 69436702 +ᵣ paid q 4 4715000 18 914195927 21457671417000000 +ᵣ 0
+
+theorem fastlots11_eq (q : Quote) : fastlots11 q = score q lots11 :=
+  combineLots 434684289 (zeroLot 1 4515000 3107807094 15198710033519138
+    (posLot 0 5065000 6 872629519 21583467267078485 (by decide) (by decide)
+    (highLot 0 5215000 140 1196496257 22428772994328485 (by decide)
+    (highLot 0 5215000 134 1596778195 22428772994328485 (by decide)
+    (highLot 0 5215000 120 2099915916 22428772994328485 (by decide)
+    (highLot 0 5215000 126 102742599 22428772994328485 (by decide)
+    (zeroLot 2 5715000 218069435 52517733543868320
+    (zeroLot 3 5715000 69436702 52517733543868320
+    (highLot 4 4715000 118 914195927 21457671417000000 (by decide)
+    (emptyFormula q))))))))))
+
+def fastlots12 (q : Quote) : Nat :=
+  Nat.mul 433617616 q.q +ᵣ full q 1 4515000 3174860114 +ᵣ paid q 0 5215000 40 1559300296 22428772994328485 +ᵣ paid q 0 5215000 34 1181839813 22428772994328485 +ᵣ paid q 0 5215000 20 647791172 22428772994328485 +ᵣ paid q 0 5215000 26 507648489 22428772994328485 +ᵣ paid q 0 5215000 24 1746233042 22428772994328485 +ᵣ paid q 4 4715000 26 49226259 21457671417000000 +ᵣ full q 2 5715000 218046555 +ᵣ full q 3 5715000 69484997 +ᵣ paid q 4 4715000 18 985174599 21457671417000000 +ᵣ 0
+
+theorem fastlots12_eq (q : Quote) : fastlots12 q = score q lots12 :=
+  combineLots 433617616 (zeroLot 1 4515000 3174860114 15120081810912631
+    (highLot 0 5215000 140 1559300296 22428772994328485 (by decide)
+    (highLot 0 5215000 134 1181839813 22428772994328485 (by decide)
+    (highLot 0 5215000 120 647791172 22428772994328485 (by decide)
+    (highLot 0 5215000 126 507648489 22428772994328485 (by decide)
+    (highLot 0 5215000 124 1746233042 22428772994328485 (by decide)
+    (highLot 4 4715000 126 49226259 21457671417000000 (by decide)
+    (zeroLot 2 5715000 218046555 52295356327756347
+    (zeroLot 3 5715000 69484997 52295356327756347
+    (highLot 4 4715000 118 985174599 21457671417000000 (by decide)
+    (emptyFormula q)))))))))))
+
+def fastlots13 (q : Quote) : Nat :=
+  Nat.mul 431673571 q.q +ᵣ full q 1 4515000 3260634860 +ᵣ paid q 0 5215000 40 1523181403 22428772994328485 +ᵣ paid q 0 5215000 34 1217056587 22428772994328485 +ᵣ paid q 0 5215000 20 480846470 22428772994328485 +ᵣ paid q 0 5215000 24 2724059033 22428772994328485 +ᵣ full q 2 5715000 218006367 +ᵣ full q 3 5715000 69574935 +ᵣ paid q 4 4715000 18 596771255 21457671417000000 +ᵣ 0
+
+theorem fastlots13_eq (q : Quote) : fastlots13 q = score q lots13 :=
+  combineLots 431673571 (zeroLot 1 4515000 3260634860 15114689238700000
+    (highLot 0 5215000 140 1523181403 22428772994328485 (by decide)
+    (highLot 0 5215000 134 1217056587 22428772994328485 (by decide)
+    (highLot 0 5215000 120 480846470 22428772994328485 (by decide)
+    (highLot 0 5215000 124 2724059033 22428772994328485 (by decide)
+    (zeroLot 2 5715000 218006367 52041103030683819
+    (zeroLot 3 5715000 69574935 52041103030683819
+    (highLot 4 4715000 118 596771255 21457671417000000 (by decide)
+    (emptyFormula q)))))))))
+
+def fastlots14 (q : Quote) : Nat :=
+  Nat.mul 427054203 q.q +ᵣ full q 1 4515000 3353553577 +ᵣ paid q 0 5215000 40 1376788674 22428772994328485 +ᵣ paid q 0 5215000 34 1194891108 22428772994328485 +ᵣ paid q 0 5215000 20 1553070896 22428772994328485 +ᵣ paid q 0 5215000 26 1826198943 22428772994328485 +ᵣ paid q 4 4715000 26 191264999 21457671417000000 +ᵣ full q 2 5715000 217911535 +ᵣ full q 3 5715000 69793292 +ᵣ paid q 4 4715000 18 254281289 21457671417000000 +ᵣ 0
+
+theorem fastlots14_eq (q : Quote) : fastlots14 q = score q lots14 :=
+  combineLots 427054203 (zeroLot 1 4515000 3353553577 15114689238700000
+    (highLot 0 5215000 140 1376788674 22428772994328485 (by decide)
+    (highLot 0 5215000 134 1194891108 22428772994328485 (by decide)
+    (highLot 0 5215000 120 1553070896 22428772994328485 (by decide)
+    (highLot 0 5215000 126 1826198943 22428772994328485 (by decide)
+    (highLot 4 4715000 126 191264999 21457671417000000 (by decide)
+    (zeroLot 2 5715000 217911535 51826279385790936
+    (zeroLot 3 5715000 69793292 51826279385790936
+    (highLot 4 4715000 118 254281289 21457671417000000 (by decide)
+    (emptyFormula q))))))))))
+
+def fastlots15 (q : Quote) : Nat :=
+  Nat.mul 424121555 q.q +ᵣ full q 1 4515000 3336461081 +ᵣ paid q 0 5215000 40 1098409561 22428772994328485 +ᵣ paid q 0 5215000 34 1389648165 22428772994328485 +ᵣ paid q 0 5215000 20 2346870380 22428772994328485 +ᵣ paid q 0 5215000 26 723570922 22428772994328485 +ᵣ paid q 0 5215000 24 506673162 22428772994328485 +ᵣ full q 2 5715000 217848280 +ᵣ full q 3 5715000 69936242 +ᵣ paid q 4 4715000 18 340689008 21457671417000000 +ᵣ 0
+
+theorem fastlots15_eq (q : Quote) : fastlots15 q = score q lots15 :=
+  combineLots 424121555 (zeroLot 1 4515000 3336461081 15114689238700000
+    (highLot 0 5215000 140 1098409561 22428772994328485 (by decide)
+    (highLot 0 5215000 134 1389648165 22428772994328485 (by decide)
+    (highLot 0 5215000 120 2346870380 22428772994328485 (by decide)
+    (highLot 0 5215000 126 723570922 22428772994328485 (by decide)
+    (highLot 0 5215000 124 506673162 22428772994328485 (by decide)
+    (zeroLot 2 5715000 217848280 51583356445547043
+    (zeroLot 3 5715000 69936242 51583356445547043
+    (highLot 4 4715000 118 340689008 21457671417000000 (by decide)
+    (emptyFormula q))))))))))
+
+def fastlots19 (q : Quote) : Nat :=
+  Nat.mul 418817275 q.q +ᵣ full q 1 4565000 1397468970 +ᵣ paid q 0 5265000 30 875890658 22226158625870286 +ᵣ paid q 0 5265000 38 509450570 22226158625870286 +ᵣ paid q 0 5265000 42 660867643 22226158625870286 +ᵣ step q 4 4765000 4 83493432 21407033183900000 +ᵣ full q 1 4515000 1756052155 +ᵣ full q 3 5765000 69109922 +ᵣ step q 0 5265000 4 961463422 22226158625870286 +ᵣ paid q 0 5265000 34 857331722 22226158625870286 +ᵣ full q 2 5765000 215651753 +ᵣ paid q 0 5265000 26 1175230680 22226158625870286 +ᵣ step q 4 4765000 3 517536941 21407033183900000 +ᵣ step q 0 5215000 8 619494120 21937507140170286 +ᵣ 0
+
+theorem fastlots19_eq (q : Quote) : fastlots19 q = score q lots19 :=
+  combineLots 418817275 (zeroLot 1 4565000 1397468970 16090523130551672
+    (highLot 0 5265000 130 875890658 22226158625870286 (by decide)
+    (highLot 0 5265000 138 509450570 22226158625870286 (by decide)
+    (highLot 0 5265000 142 660867643 22226158625870286 (by decide)
+    (posLot 4 4765000 4 83493432 21407033183900000 (by decide) (by decide)
+    (zeroLot 1 4515000 1756052155 15104321814000000
+    (zeroLot 3 5765000 69109922 51560746184703667
+    (posLot 0 5265000 4 961463422 22226158625870286 (by decide) (by decide)
+    (highLot 0 5265000 134 857331722 22226158625870286 (by decide)
+    (zeroLot 2 5765000 215651753 51560746184703667
+    (highLot 0 5265000 126 1175230680 22226158625870286 (by decide)
+    (posLot 4 4765000 3 517536941 21407033183900000 (by decide) (by decide)
+    (posLot 0 5215000 8 619494120 21937507140170286 (by decide) (by decide)
+    (emptyFormula q))))))))))))))
+
+def fastlots20 (q : Quote) : Nat :=
+  Nat.mul 412755844 q.q +ᵣ full q 1 4565000 2953291365 +ᵣ full q 3 5765000 69411896 +ᵣ step q 4 4765000 4 232050986 21303028565000000 +ᵣ paid q 0 5265000 22 3554545821 22057287282793746 +ᵣ step q 4 4765000 1 327744785 21303028565000000 +ᵣ paid q 0 5265000 38 365452742 22057287282793746 +ᵣ step q 0 5265000 2 1426250432 22057287282793746 +ᵣ paid q 4 4765000 38 289657835 21303028565000000 +ᵣ full q 1 4515000 184039853 +ᵣ full q 2 5915000 209072343 +ᵣ 0
+
+theorem fastlots20_eq (q : Quote) : fastlots20 q = score q lots20 :=
+  combineLots 412755844 (zeroLot 1 4565000 2953291365 15926929439549506
+    (zeroLot 3 5765000 69411896 51159344377862974
+    (posLot 4 4765000 4 232050986 21303028565000000 (by decide) (by decide)
+    (highLot 0 5265000 122 3554545821 22057287282793746 (by decide)
+    (posLot 4 4765000 1 327744785 21303028565000000 (by decide) (by decide)
+    (highLot 0 5265000 138 365452742 22057287282793746 (by decide)
+    (posLot 0 5265000 2 1426250432 22057287282793746 (by decide) (by decide)
+    (highLot 4 4765000 138 289657835 21303028565000000 (by decide)
+    (zeroLot 1 4515000 184039853 15089062094400000
+    (zeroLot 2 5915000 209072343 54683633603141039
+    (emptyFormula q)))))))))))
+
+def fastlots21 (q : Quote) : Nat :=
+  Nat.mul 414812912 q.q +ᵣ full q 1 4565000 3288157261 +ᵣ paid q 0 5265000 30 961611304 21373420817088027 +ᵣ full q 0 5265000 1226033856 +ᵣ full q 2 5765000 215567524 +ᵣ paid q 4 4765000 46 462879456 21000139365061150 +ᵣ paid q 4 4715000 38 311639567 20763117422561150 +ᵣ step q 0 4965000 2 272617156 19639333473742206 +ᵣ step q 0 4765000 2 505439102 18524117352411080 +ᵣ paid q 0 5265000 45 23401342 21373420817088027 +ᵣ paid q 0 5215000 40 620954093 21082229718438027 +ᵣ full q 3 5765000 69287128 +ᵣ 0
+
+theorem fastlots21_eq (q : Quote) : fastlots21 q = score q lots21 :=
+  combineLots 414812912 (zeroLot 1 4565000 3288157261 15815771956662976
+    (highLot 0 5265000 130 961611304 21373420817088027 (by decide)
+    (zeroLot 0 5265000 1226033856 21373420817088027
+    (zeroLot 2 5765000 215567524 50671978477666494
+    (highLot 4 4765000 146 462879456 21000139365061150 (by decide)
+    (highLot 4 4715000 138 311639567 20763117422561150 (by decide)
+    (posLot 0 4965000 2 272617156 19639333473742206 (by decide) (by decide)
+    (posLot 0 4765000 2 505439102 18524117352411080 (by decide) (by decide)
+    (highLot 0 5265000 145 23401342 21373420817088027 (by decide)
+    (highLot 0 5215000 140 620954093 21082229718438027 (by decide)
+    (zeroLot 3 5765000 69287128 50671978477666494
+    (emptyFormula q))))))))))))
+
+def fastlots22 (q : Quote) : Nat :=
+  Nat.mul 414326177 q.q +ᵣ full q 1 4565000 3196845454 +ᵣ paid q 0 5265000 30 1017828002 21373420817088027 +ᵣ full q 0 5265000 1248587093 +ᵣ full q 2 5765000 215552592 +ᵣ paid q 4 4765000 46 362073728 21000139365061150 +ᵣ paid q 4 4715000 38 371322181 20763117422561150 +ᵣ step q 0 4965000 2 346665043 19639333473742206 +ᵣ step q 0 4665000 2 371915492 17976068663611905 +ᵣ paid q 0 5215000 40 713590395 21082229718438027 +ᵣ full q 3 5765000 69311563 +ᵣ 0
+
+theorem fastlots22_eq (q : Quote) : fastlots22 q = score q lots22 :=
+  combineLots 414326177 (zeroLot 1 4565000 3196845454 15687800180435258
+    (highLot 0 5265000 130 1017828002 21373420817088027 (by decide)
+    (zeroLot 0 5265000 1248587093 21373420817088027
+    (zeroLot 2 5765000 215552592 50166216805760651
+    (highLot 4 4765000 146 362073728 21000139365061150 (by decide)
+    (highLot 4 4715000 138 371322181 20763117422561150 (by decide)
+    (posLot 0 4965000 2 346665043 19639333473742206 (by decide) (by decide)
+    (posLot 0 4665000 2 371915492 17976068663611905 (by decide) (by decide)
+    (highLot 0 5215000 140 713590395 21082229718438027 (by decide)
+    (zeroLot 3 5765000 69311563 50166216805760651
+    (emptyFormula q)))))))))))
+
+def fastlots23 (q : Quote) : Nat :=
+  Nat.mul 420919937 q.q +ᵣ full q 1 4565000 2878279249 +ᵣ step q 4 4765000 2 142364616 21000139365061150 +ᵣ paid q 4 4765000 46 473008282 21000139365061150 +ᵣ paid q 4 4765000 40 332414617 21000139365061150 +ᵣ full q 3 5815000 67992927 +ᵣ full q 2 5815000 213620765 +ᵣ paid q 0 5315000 40 540868021 21664611915738027 +ᵣ paid q 0 5315000 44 65898502 21664611915738027 +ᵣ paid q 0 5315000 32 1640823496 21664611915738027 +ᵣ full q 0 5315000 804413896 +ᵣ paid q 0 5315000 18 1195387298 21664611915738027 +ᵣ paid q 0 5315000 49 20767682 21664611915738027 +ᵣ 0
+
+theorem fastlots23_eq (q : Quote) : fastlots23 q = score q lots23 :=
+  combineLots 420919937 (zeroLot 1 4565000 2878279249 15551489905260141
+    (posLot 4 4765000 2 142364616 21000139365061150 (by decide) (by decide)
+    (highLot 4 4765000 146 473008282 21000139365061150 (by decide)
+    (highLot 4 4765000 140 332414617 21000139365061150 (by decide)
+    (zeroLot 3 5815000 67992927 50808997269871929
+    (zeroLot 2 5815000 213620765 50808997269871929
+    (highLot 0 5315000 140 540868021 21664611915738027 (by decide)
+    (highLot 0 5315000 144 65898502 21664611915738027 (by decide)
+    (highLot 0 5315000 132 1640823496 21664611915738027 (by decide)
+    (zeroLot 0 5315000 804413896 21664611915738027
+    (highLot 0 5315000 118 1195387298 21664611915738027 (by decide)
+    (highLot 0 5315000 149 20767682 21664611915738027 (by decide)
+    (emptyFormula q)))))))))))))
+
+def fastlots24 (q : Quote) : Nat :=
+  Nat.mul 419026886 q.q +ᵣ full q 1 4565000 2939941685 +ᵣ step q 4 4765000 2 158301623 21000139365061150 +ᵣ paid q 4 4765000 46 295241178 21000139365061150 +ᵣ paid q 4 4765000 40 345136859 21000139365061150 +ᵣ full q 3 5815000 68079343 +ᵣ full q 2 5815000 213582229 +ᵣ paid q 0 5315000 40 645639740 21664611915738027 +ᵣ paid q 0 5315000 32 1858350926 21664611915738027 +ᵣ paid q 4 4765000 22 77241171 21000139365061150 +ᵣ full q 0 5315000 779096833 +ᵣ paid q 0 5315000 18 461490394 21664611915738027 +ᵣ paid q 0 5315000 28 501600903 21664611915738027 +ᵣ 0
+
+theorem fastlots24_eq (q : Quote) : fastlots24 q = score q lots24 :=
+  combineLots 419026886 (zeroLot 1 4565000 2939941685 15506667971139471
+    (posLot 4 4765000 2 158301623 21000139365061150 (by decide) (by decide)
+    (highLot 4 4765000 146 295241178 21000139365061150 (by decide)
+    (highLot 4 4765000 140 345136859 21000139365061150 (by decide)
+    (zeroLot 3 5815000 68079343 50571691114288590
+    (zeroLot 2 5815000 213582229 50571691114288590
+    (highLot 0 5315000 140 645639740 21664611915738027 (by decide)
+    (highLot 0 5315000 132 1858350926 21664611915738027 (by decide)
+    (highLot 4 4765000 122 77241171 21000139365061150 (by decide)
+    (zeroLot 0 5315000 779096833 21664611915738027
+    (highLot 0 5315000 118 461490394 21664611915738027 (by decide)
+    (highLot 0 5315000 128 501600903 21664611915738027 (by decide)
+    (emptyFormula q)))))))))))))
+
+def fastlots25 (q : Quote) : Nat :=
+  Nat.mul 412698288 q.q +ᵣ full q 3 5865000 67399268 +ᵣ full q 0 5315000 1022268139 +ᵣ paid q 0 5315000 44 221617712 20900119001663412 +ᵣ paid q 0 5265000 49 195860351 20614598172263412 +ᵣ paid q 0 5315000 30 1942226102 20900119001663412 +ᵣ paid q 0 5315000 32 63924936 20900119001663412 +ᵣ paid q 4 4815000 38 184770772 21602200015153993 +ᵣ paid q 4 4815000 36 332410003 21602200015153993 +ᵣ full q 2 5915000 209318780 +ᵣ paid q 4 4815000 44 136530355 21602200015153993 +ᵣ full q 1 4565000 3155928693 +ᵣ paid q 0 5315000 40 588370474 20900119001663412 +ᵣ 0
+
+theorem fastlots25_eq (q : Quote) : fastlots25 q = score q lots25 :=
+  combineLots 412698288 (zeroLot 3 5865000 67399268 51308837257100000
+    (zeroLot 0 5315000 1022268139 20900119001663412
+    (highLot 0 5315000 144 221617712 20900119001663412 (by decide)
+    (highLot 0 5265000 149 195860351 20614598172263412 (by decide)
+    (highLot 0 5315000 130 1942226102 20900119001663412 (by decide)
+    (highLot 0 5315000 132 63924936 20900119001663412 (by decide)
+    (highLot 4 4815000 138 184770772 21602200015153993 (by decide)
+    (highLot 4 4815000 136 332410003 21602200015153993 (by decide)
+    (zeroLot 2 5915000 209318780 52369201961090091
+    (highLot 4 4815000 144 136530355 21602200015153993 (by decide)
+    (zeroLot 1 4565000 3155928693 15448113284116002
+    (highLot 0 5315000 140 588370474 20900119001663412 (by decide)
+    (emptyFormula q)))))))))))))
+
+def fastlots26 (q : Quote) : Nat :=
+  Nat.mul 401863580 q.q +ᵣ full q 3 5865000 67856778 +ᵣ full q 0 5315000 1409572213 +ᵣ paid q 4 4765000 38 346211043 20579078857908690 +ᵣ paid q 4 4765000 45 89423551 20579078857908690 +ᵣ step q 0 5015000 2 800131927 19199374084606287 +ᵣ step q 0 5315000 2 889903713 20900119001663412 +ᵣ paid q 0 5315000 44 403992378 20900119001663412 +ᵣ full q 4 4765000 4457667 +ᵣ step q 0 5265000 6 71025486 20614598172263412 +ᵣ full q 2 6165000 199191383 +ᵣ full q 1 4615000 3058686400 +ᵣ paid q 4 4765000 46 289998834 20579078857908690 +ᵣ 0
+
+theorem fastlots26_eq (q : Quote) : fastlots26 q = score q lots26 :=
+  combineLots 401863580 (zeroLot 3 5865000 67856778 51097218744500000
+    (zeroLot 0 5315000 1409572213 20900119001663412
+    (highLot 4 4765000 138 346211043 20579078857908690 (by decide)
+    (highLot 4 4765000 145 89423551 20579078857908690 (by decide)
+    (posLot 0 5015000 2 800131927 19199374084606287 (by decide) (by decide)
+    (posLot 0 5315000 2 889903713 20900119001663412 (by decide) (by decide)
+    (highLot 0 5315000 144 403992378 20900119001663412 (by decide)
+    (zeroLot 4 4765000 4457667 20579078857908690
+    (posLot 0 5265000 6 71025486 20614598172263412 (by decide) (by decide)
+    (zeroLot 2 6165000 199191383 57835122247357650
+    (zeroLot 1 4615000 3058686400 16646114395644257
+    (highLot 4 4765000 146 289998834 20579078857908690 (by decide)
+    (emptyFormula q)))))))))))))
+
+def fastlots27 (q : Quote) : Nat :=
+  Nat.mul 403309821 q.q +ᵣ full q 3 5865000 67784710 +ᵣ full q 0 5315000 1235926136 +ᵣ paid q 4 4765000 38 297460871 20579078857908690 +ᵣ paid q 4 4765000 45 272300046 20579078857908690 +ᵣ step q 0 5015000 2 710979460 19199374084606287 +ᵣ step q 0 5315000 2 955938003 20900119001663412 +ᵣ paid q 0 5315000 44 496987561 20900119001663412 +ᵣ full q 4 4765000 74230144 +ᵣ step q 0 5265000 6 321574192 20614598172263412 +ᵣ full q 2 6165000 199219106 +ᵣ full q 1 4615000 3008529299 +ᵣ paid q 4 4765000 46 81502394 20579078857908690 +ᵣ 0
+
+theorem fastlots27_eq (q : Quote) : fastlots27 q = score q lots27 :=
+  combineLots 403309821 (zeroLot 3 5865000 67784710 50995342910850000
+    (zeroLot 0 5315000 1235926136 20900119001663412
+    (highLot 4 4765000 138 297460871 20579078857908690 (by decide)
+    (highLot 4 4765000 145 272300046 20579078857908690 (by decide)
+    (posLot 0 5015000 2 710979460 19199374084606287 (by decide) (by decide)
+    (posLot 0 5315000 2 955938003 20900119001663412 (by decide) (by decide)
+    (highLot 0 5315000 144 496987561 20900119001663412 (by decide)
+    (zeroLot 4 4765000 74230144 20579078857908690
+    (posLot 0 5265000 6 321574192 20614598172263412 (by decide) (by decide)
+    (zeroLot 2 6165000 199219106 57521417674302036
+    (zeroLot 1 4615000 3008529299 16576344002142027
+    (highLot 4 4765000 146 81502394 20579078857908690 (by decide)
+    (emptyFormula q)))))))))))))
+
+def fastlots31 (q : Quote) : Nat :=
+  Nat.mul 423007730 q.q +ᵣ paid q 0 5215000 40 202001247 19623377977125153 +ᵣ paid q 0 5215000 34 639503748 19623377977125153 +ᵣ paid q 0 5215000 26 3138355274 19623377977125153 +ᵣ paid q 4 4715000 18 50026820 19801049769863218 +ᵣ paid q 4 4815000 36 665452424 20272503448063218 +ᵣ paid q 0 5365000 44 102894761 20494238204175153 +ᵣ paid q 0 5365000 42 173443255 20494238204175153 +ᵣ full q 2 5815000 213634293 +ᵣ paid q 4 4815000 34 187738207 20272503448063218 +ᵣ full q 3 5815000 67898800 +ᵣ full q 1 4565000 2955167692 +ᵣ 0
+
+theorem fastlots31_eq (q : Quote) : fastlots31 q = score q lots31 :=
+  combineLots 423007730 (highLot 0 5215000 140 202001247 19623377977125153 (by decide)
+    (highLot 0 5215000 134 639503748 19623377977125153 (by decide)
+    (highLot 0 5215000 126 3138355274 19623377977125153 (by decide)
+    (highLot 4 4715000 118 50026820 19801049769863218 (by decide)
+    (highLot 4 4815000 136 665452424 20272503448063218 (by decide)
+    (highLot 0 5365000 144 102894761 20494238204175153 (by decide)
+    (highLot 0 5365000 142 173443255 20494238204175153 (by decide)
+    (zeroLot 2 5815000 213634293 47491046892800000
+    (highLot 4 4815000 134 187738207 20272503448063218 (by decide)
+    (zeroLot 3 5815000 67898800 47491046892800000
+    (zeroLot 1 4565000 2955167692 14856886474350000
+    (emptyFormula q))))))))))))
+
+def fastlots32 (q : Quote) : Nat :=
+  Nat.mul 404263484 q.q +ᵣ full q 2 6215000 197536730 +ᵣ full q 3 5965000 65908501 +ᵣ step q 4 4865000 2 208863755 20508230287163218 +ᵣ paid q 0 5465000 42 57204381 21074811688875153 +ᵣ full q 1 4615000 3097387845 +ᵣ paid q 0 5465000 26 341657356 21074811688875153 +ᵣ paid q 4 4865000 38 297453348 20508230287163218 +ᵣ paid q 0 5465000 28 3022482251 21074811688875153 +ᵣ paid q 0 5465000 40 67935837 21074811688875153 +ᵣ paid q 0 5465000 38 672155171 21074811688875153 +ᵣ step q 0 5215000 1 38484128 19623377977125153 +ᵣ paid q 0 5465000 45 29707592 21074811688875153 +ᵣ paid q 0 5465000 44 60139336 21074811688875153 +ᵣ paid q 0 5465000 46 21312002 21074811688875153 +ᵣ paid q 4 4865000 36 138244445 20508230287163218 +ᵣ paid q 4 4865000 34 149482189 20508230287163218 +ᵣ 0
+
+theorem fastlots32_eq (q : Quote) : fastlots32 q = score q lots32 :=
+  combineLots 404263484 (zeroLot 2 6215000 197536730 52968951245762643
+    (zeroLot 3 5965000 65908501 48426153166500021
+    (posLot 4 4865000 2 208863755 20508230287163218 (by decide) (by decide)
+    (highLot 0 5465000 142 57204381 21074811688875153 (by decide)
+    (zeroLot 1 4615000 3097387845 15546775646181016
+    (highLot 0 5465000 126 341657356 21074811688875153 (by decide)
+    (highLot 4 4865000 138 297453348 20508230287163218 (by decide)
+    (highLot 0 5465000 128 3022482251 21074811688875153 (by decide)
+    (highLot 0 5465000 140 67935837 21074811688875153 (by decide)
+    (highLot 0 5465000 138 672155171 21074811688875153 (by decide)
+    (posLot 0 5215000 1 38484128 19623377977125153 (by decide) (by decide)
+    (highLot 0 5465000 145 29707592 21074811688875153 (by decide)
+    (highLot 0 5465000 144 60139336 21074811688875153 (by decide)
+    (highLot 0 5465000 146 21312002 21074811688875153 (by decide)
+    (highLot 4 4865000 136 138244445 20508230287163218 (by decide)
+    (highLot 4 4865000 134 149482189 20508230287163218 (by decide)
+    (emptyFormula q)))))))))))))))))
+
+def fastlots33 (q : Quote) : Nat :=
+  Nat.mul 415127626 q.q +ᵣ full q 2 6215000 197714350 +ᵣ full q 3 5965000 65445111 +ᵣ step q 4 4865000 2 1030665904 17550372569891791 +ᵣ full q 1 4615000 2547164382 +ᵣ paid q 0 5465000 26 1571733562 17767474252591267 +ᵣ paid q 4 4865000 38 408451038 17550372569891791 +ᵣ paid q 0 5465000 38 2446676512 17767474252591267 +ᵣ 0
+
+theorem fastlots33_eq (q : Quote) : fastlots33 q = score q lots33 :=
+  combineLots 415127626 (zeroLot 2 6215000 197714350 50795739061533568
+    (zeroLot 3 5965000 65445111 47291608084750000
+    (posLot 4 4865000 2 1030665904 17550372569891791 (by decide) (by decide)
+    (zeroLot 1 4615000 2547164382 15104122049951961
+    (highLot 0 5465000 126 1571733562 17767474252591267 (by decide)
+    (highLot 4 4865000 138 408451038 17550372569891791 (by decide)
+    (highLot 0 5465000 138 2446676512 17767474252591267 (by decide)
+    (emptyFormula q))))))))
+
+def fastlots34 (q : Quote) : Nat :=
+  Nat.mul 399504294 q.q +ᵣ full q 2 6215000 299655018 +ᵣ full q 3 5965000 66124392 +ᵣ step q 4 4865000 2 624444641 17550372569891791 +ᵣ full q 1 4615000 2649593173 +ᵣ paid q 0 5465000 26 2964851819 16720222718786600 +ᵣ paid q 4 4865000 38 723303059 17550372569891791 +ᵣ paid q 0 5465000 38 920481782 16720222718786600 +ᵣ 0
+
+theorem fastlots34_eq (q : Quote) : fastlots34 q = score q lots34 :=
+  combineLots 399504294 (zeroLot 2 6215000 299655018 50536142248817313
+    (zeroLot 3 5965000 66124392 48344009396000000
+    (posLot 4 4865000 2 624444641 17550372569891791 (by decide) (by decide)
+    (zeroLot 1 4615000 2649593173 14667550701680777
+    (highLot 0 5465000 126 2964851819 16720222718786600 (by decide)
+    (highLot 4 4865000 138 723303059 17550372569891791 (by decide)
+    (highLot 0 5465000 138 920481782 16720222718786600 (by decide)
+    (emptyFormula q))))))))
+
+def fastlots35 (q : Quote) : Nat :=
+  Nat.mul 384143065 q.q +ᵣ full q 2 6215000 436219487 +ᵣ full q 3 5965000 66892218 +ᵣ step q 4 4865000 2 659526311 17550372569891791 +ᵣ paid q 0 5465000 42 1590215674 16609762232061207 +ᵣ full q 1 4615000 2497706216 +ᵣ paid q 0 5465000 26 1911660604 16609762232061207 +ᵣ paid q 4 4865000 38 543275047 17550372569891791 +ᵣ paid q 0 5465000 38 466397942 16609762232061207 +ᵣ 0
+
+theorem fastlots35_eq (q : Quote) : fastlots35 q = score q lots35 :=
+  combineLots 384143065 (zeroLot 2 6215000 436219487 50928377142000000
+    (zeroLot 3 5965000 66892218 48806361427750000
+    (posLot 4 4865000 2 659526311 17550372569891791 (by decide) (by decide)
+    (highLot 0 5465000 142 1590215674 16609762232061207 (by decide)
+    (zeroLot 1 4615000 2497706216 14104725360000000
+    (highLot 0 5465000 126 1911660604 16609762232061207 (by decide)
+    (highLot 4 4865000 138 543275047 17550372569891791 (by decide)
+    (highLot 0 5465000 138 466397942 16609762232061207 (by decide)
+    (emptyFormula q)))))))))
+
+def fastlots36 (q : Quote) : Nat :=
+  Nat.mul 387336656 q.q +ᵣ full q 1 4615000 830740657 +ᵣ full q 2 6315000 194234405 +ᵣ paid q 4 5065000 38 324813492 21167012987858211 +ᵣ paid q 4 5065000 36 258617268 21167012987858211 +ᵣ step q 4 5065000 13 18359606 21167012987858211 +ᵣ step q 4 5015000 16 6281691 20934408398408211 +ᵣ step q 4 5065000 16 48248692 21167012987858211 +ᵣ full q 3 6315000 60801707 +ᵣ paid q 0 5865000 42 356088907 21100530092400000 +ᵣ paid q 0 5865000 44 681468910 21100530092400000 +ᵣ paid q 0 5865000 34 1915983663 21100530092400000 +ᵣ paid q 0 5865000 26 1342020626 21100530092400000 +ᵣ full q 1 4715000 2312880704 +ᵣ 0
+
+theorem fastlots36_eq (q : Quote) : fastlots36 q = score q lots36 :=
+  combineLots 387336656 (zeroLot 1 4615000 830740657 13689843560800000
+    (zeroLot 2 6315000 194234405 51360539486283350
+    (highLot 4 5065000 138 324813492 21167012987858211 (by decide)
+    (highLot 4 5065000 136 258617268 21167012987858211 (by decide)
+    (posLot 4 5065000 13 18359606 21167012987858211 (by decide) (by decide)
+    (posLot 4 5015000 16 6281691 20934408398408211 (by decide) (by decide)
+    (posLot 4 5065000 16 48248692 21167012987858211 (by decide) (by decide)
+    (zeroLot 3 6315000 60801707 51360539486283350
+    (highLot 0 5865000 142 356088907 21100530092400000 (by decide)
+    (highLot 0 5865000 144 681468910 21100530092400000 (by decide)
+    (highLot 0 5865000 134 1915983663 21100530092400000 (by decide)
+    (highLot 0 5865000 126 1342020626 21100530092400000 (by decide)
+    (zeroLot 1 4715000 2312880704 15501943605972866
+    (emptyFormula q))))))))))))))
+
+def fastlots37 (q : Quote) : Nat :=
+  Nat.mul 385543530 q.q +ᵣ full q 1 4615000 128363765 +ᵣ full q 2 6315000 206179073 +ᵣ paid q 4 5065000 38 641429627 20658327180822560 +ᵣ paid q 4 5065000 36 313220366 20658327180822560 +ᵣ full q 3 6315000 60898723 +ᵣ paid q 0 5865000 42 1493519213 20376007709900000 +ᵣ paid q 0 5865000 34 257583540 20376007709900000 +ᵣ paid q 0 5865000 26 2185312391 20376007709900000 +ᵣ full q 1 4715000 3035740929 +ᵣ 0
+
+theorem fastlots37_eq (q : Quote) : fastlots37 q = score q lots37 :=
+  combineLots 385543530 (zeroLot 1 4615000 128363765 13456863252800000
+    (zeroLot 2 6315000 206179073 50965239184074648
+    (highLot 4 5065000 138 641429627 20658327180822560 (by decide)
+    (highLot 4 5065000 136 313220366 20658327180822560 (by decide)
+    (zeroLot 3 6315000 60898723 50965239184074648
+    (highLot 0 5865000 142 1493519213 20376007709900000 (by decide)
+    (highLot 0 5865000 134 257583540 20376007709900000 (by decide)
+    (highLot 0 5865000 126 2185312391 20376007709900000 (by decide)
+    (zeroLot 1 4715000 3035740929 15114784295420160
+    (emptyFormula q))))))))))
+
+def fastlots38 (q : Quote) : Nat :=
+  Nat.mul 381785462 q.q +ᵣ full q 2 6315000 310605659 +ᵣ paid q 4 5065000 36 882996045 19897934187348870 +ᵣ full q 3 6315000 61041786 +ᵣ paid q 0 5865000 42 1199553243 19399190521200000 +ᵣ paid q 0 5865000 26 3033454240 19399190521200000 +ᵣ full q 1 4715000 2682052630 +ᵣ 0
+
+theorem fastlots38_eq (q : Quote) : fastlots38 q = score q lots38 :=
+  combineLots 381785462 (zeroLot 2 6315000 310605659 50571108458923668
+    (highLot 4 5065000 136 882996045 19897934187348870 (by decide)
+    (zeroLot 3 6315000 61041786 50571108458923668
+    (highLot 0 5865000 142 1199553243 19399190521200000 (by decide)
+    (highLot 0 5865000 126 3033454240 19399190521200000 (by decide)
+    (zeroLot 1 4715000 2682052630 14599577053722171
+    (emptyFormula q)))))))
+
+def fastlots39 (q : Quote) : Nat :=
+  Nat.mul 372401532 q.q +ᵣ full q 2 6315000 434042127 +ᵣ paid q 4 5065000 36 1590165796 17626193810338005 +ᵣ full q 3 6315000 61418836 +ᵣ paid q 0 5865000 42 352004194 17220230205750000 +ᵣ paid q 0 5865000 26 3001842044 17220230205750000 +ᵣ full q 1 4715000 2758858149 +ᵣ 0
+
+theorem fastlots39_eq (q : Quote) : fastlots39 q = score q lots39 :=
+  combineLots 372401532 (zeroLot 2 6315000 434042127 49667736159166300
+    (highLot 4 5065000 136 1590165796 17626193810338005 (by decide)
+    (zeroLot 3 6315000 61418836 49667736159166300
+    (highLot 0 5865000 142 352004194 17220230205750000 (by decide)
+    (highLot 0 5865000 126 3001842044 17220230205750000 (by decide)
+    (zeroLot 1 4715000 2758858149 13473354345610941
+    (emptyFormula q)))))))
+end FastFits19
+
+end Iris71.Certificate.Corridor.Auction.Peak

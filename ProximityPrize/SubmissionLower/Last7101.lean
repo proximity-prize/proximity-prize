@@ -49,29 +49,45 @@ theorem restrict{n:ℕ}(h:Chord r g t B V F a w)
 theorem exclude_large{n l u:ℕ}(proof:ExcludeAt n l u)
   (hn:132973481616967378≤n)
   (h:Chord r g t B V F a w)(ht:n≤t.card)
-  (mass:∀z∈t,178295≤(marks r (g z)).card)
+  (mass:∀z∈t,178286≤(marks r (g z)).card)
   (lo:a+l≤B.natDegree)(hi:B.natDegree≤a+u):False:=by
  obtain⟨s,hs,eq,small⟩:=restrict h hn ht
  exact proof small eq (fun z hz=>mass z (hs hz)) lo hi
 end GoalPacket7101
 namespace Koala7101
+section
 open ProximityPrize.Benchmark Koala73.Slices.Orbit.Hemlock7101
 /-- Restrict each part of the argument independently, keeping the anchor. -/
 theorem join_at(h₀:ℕ)
-  (hl:CJ0.ScalarList 178295 9999999999999999)
-  (lower:GoalPacket7101.ExcludeAt 250220000000000000 1 h₀)
-  (upper:GoalPacket7101.ExcludeAt 264940000000000000 (h₀+1) 5547):
-  ProtocolClaim 7118 182 569:=by
+  (hl:CJ0.ScalarList 178286 9999999999999999)
+  (lower:GoalPacket7101.ExcludeAt 264940000000000000 1 h₀)
+  (upper:GoalPacket7101.ExcludeAt 264940000000000000 (h₀+1) 5566):
+  ProtocolClaim 7119 246 769:=by
  apply reduction hl
  intro r g t B V F a w h ht hm lo hi
  have hb:=pole_bound h (by omega) hm hi
  by_cases cut:B.natDegree≤a+h₀
  · exact GoalPacket7101.exclude_large lower (by decide) h (by omega) hm (by omega) cut
  exact GoalPacket7101.exclude_large upper (by decide) h (by omega) hm (by omega) (by omega)
-theorem nDz1
-  (hl:CJ0.ScalarList 178295 9999999999999999)
-  (lower:GoalPacket7101.ExcludeAt 250220000000000000 1 1054)
-  (upper:GoalPacket7101.ExcludeAt 264940000000000000 1055 5547):
-  ProtocolClaim 7118 182 569:=
- join_at 1054 hl lower upper
+end
+section
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+def nc0x(l u:ℕ)(above:Bool):Prop:=
+ ∀{r:I→K} {g:Decoders} {t:Finset K} {B V:Polynomial K}
+  {F:Decoders}{a:ℕ}{w:K},Chord r g t B V F a w →
+  264940000000000000=t.card →
+  (∀z∈t,178286≤(marks r (g z)).card) →
+  a+l≤B.natDegree→B.natDegree≤a+5566 →
+  (if above then u<B.natDegree+a else B.natDegree+a≤u)→False
+theorem join19(hl:CJ0.ScalarList 178286 9999999999999999)
+  (lower:GoalPacket7101.ExcludeAt 264940000000000000 1 923)
+  (middle:nc0x 924 1107 false)
+  (upper:nc0x 924 1107 true):
+  ProtocolClaim 7119 246 769:=by
+ refine join_at 923 hl lower ?_
+ intro r g t B V F a w c n h lo hi
+ by_cases k:B.natDegree+a≤1107
+ · exact middle c n h lo hi (by simpa using k)
+ exact upper c n h lo hi (by simpa using lt_of_not_ge k)
+end
 end Koala7101
