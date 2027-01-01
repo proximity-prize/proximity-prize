@@ -233,7 +233,6 @@ theorem exists_popov_reduced_basis {n : ℕ} (k : ℕ) {nodeL : Fin n → L}
     induction M using Nat.strong_induction_on with
     | ind M ih =>
       intro a b c hM hdvd_a hdvd_b hc hdet
-
       suffices hordered : ∀ (a' b' : (Polynomial L) × (Polynomial L)) (c' : L),
           rowWt k a' + rowWt k b' ≤ M →
           rowWt k a' ≤ rowWt k b' →
@@ -309,7 +308,6 @@ theorem exists_popov_reduced_basis {n : ℕ} (k : ℕ) {nodeL : Fin n → L}
           rw [h0] at hdet'
           have hzero : (0 : (Polynomial L)) = Polynomial.C c * J := by simpa using hdet'
           exact mul_ne_zero (Polynomial.C_ne_zero.mpr hc) hJ_ne0 hzero.symm
-
         have hshift_coeff : ∀ (p : (Polynomial L)) (j : ℕ),
             (fac * p).coeff j = if s ≤ j then α * p.coeff (j - s) else 0 := fun p j => by
           dsimp only [fac]
