@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionLower.PortVotes2
 import ProximityPrize.SubmissionLower.PortVotes1
+set_option Elab.async false
+set_option linter.all false
 private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
 set_option Elab.async false
 set_option linter.all false
@@ -87,57 +89,57 @@ def select4(i:ℕ):ℕ:=
 def desk4:Panel:=
  ⟨⟨4593,offer4⟩,select4,8259,8195⟩
 private def link4:ℕ→Bool:=fun i=>(desk4.book.row i).nextTo (desk4.book.row (i+1))
-private theorem npQ9:CheckedSpan link4 0 192:=spanCheck Kq
-private theorem npR4:CheckedSpan link4 192 384:=spanCheck Kq
-private theorem npS5:CheckedSpan link4 384 576:=spanCheck Kq
-private theorem npT0:CheckedSpan link4 576 768:=spanCheck Kq
-private theorem npT1:CheckedSpan link4 768 960:=spanCheck Kq
-private theorem npT2:CheckedSpan link4 960 1152:=spanCheck Kq
-private theorem npR0:CheckedSpan link4 1152 1344:=spanCheck Kq
-private theorem npR1:CheckedSpan link4 1344 1536:=spanCheck Kq
-private theorem npR2:CheckedSpan link4 1536 1728:=spanCheck Kq
-private theorem npR3:CheckedSpan link4 1728 1920:=spanCheck Kq
-private theorem npR5:CheckedSpan link4 1920 2112:=spanCheck Kq
-private theorem npR6:CheckedSpan link4 2112 2304:=spanCheck Kq
-private theorem npR7:CheckedSpan link4 2304 2496:=spanCheck Kq
-private theorem npR8:CheckedSpan link4 2496 2688:=spanCheck Kq
-private theorem npR9:CheckedSpan link4 2688 2880:=spanCheck Kq
-private theorem npS0:CheckedSpan link4 2880 3072:=spanCheck Kq
-private theorem npS1:CheckedSpan link4 3072 3264:=spanCheck Kq
-private theorem npS2:CheckedSpan link4 3264 3456:=spanCheck Kq
-private theorem npS3:CheckedSpan link4 3456 3648:=spanCheck Kq
-private theorem npS4:CheckedSpan link4 3648 3840:=spanCheck Kq
-private theorem npS6:CheckedSpan link4 3840 4032:=spanCheck Kq
-private theorem npS7:CheckedSpan link4 4032 4224:=spanCheck Kq
-private theorem npS8:CheckedSpan link4 4224 4416:=spanCheck Kq
-private theorem npS9:CheckedSpan link4 4416 4592:=spanCheck Kq
-private theorem link4_full:CheckedSpan link4 0 4592:=(((((((((((((((((((((((npQ9.join npR4).join npS5).join npT0).join npT1).join npT2).join npR0).join npR1).join npR2).join npR3).join npR5).join npR6).join npR7).join npR8).join npR9).join npS0).join npS1).join npS2).join npS3).join npS4).join npS6).join npS7).join npS8).join npS9)
+private theorem no17:CheckedSpan link4 0 192:=spanCheck Kq
+private theorem no2c:CheckedSpan link4 192 384:=spanCheck Kq
+private theorem no2n:CheckedSpan link4 384 576:=spanCheck Kq
+private theorem no2s:CheckedSpan link4 576 768:=spanCheck Kq
+private theorem no2t:CheckedSpan link4 768 960:=spanCheck Kq
+private theorem no2u:CheckedSpan link4 960 1152:=spanCheck Kq
+private theorem no18:CheckedSpan link4 1152 1344:=spanCheck Kq
+private theorem no19:CheckedSpan link4 1344 1536:=spanCheck Kq
+private theorem no2a:CheckedSpan link4 1536 1728:=spanCheck Kq
+private theorem no2b:CheckedSpan link4 1728 1920:=spanCheck Kq
+private theorem no2d:CheckedSpan link4 1920 2112:=spanCheck Kq
+private theorem no2e:CheckedSpan link4 2112 2304:=spanCheck Kq
+private theorem no2f:CheckedSpan link4 2304 2496:=spanCheck Kq
+private theorem no2g:CheckedSpan link4 2496 2688:=spanCheck Kq
+private theorem no2h:CheckedSpan link4 2688 2880:=spanCheck Kq
+private theorem no2i:CheckedSpan link4 2880 3072:=spanCheck Kq
+private theorem no2j:CheckedSpan link4 3072 3264:=spanCheck Kq
+private theorem no2k:CheckedSpan link4 3264 3456:=spanCheck Kq
+private theorem no2l:CheckedSpan link4 3456 3648:=spanCheck Kq
+private theorem no2m:CheckedSpan link4 3648 3840:=spanCheck Kq
+private theorem no2o:CheckedSpan link4 3840 4032:=spanCheck Kq
+private theorem no2p:CheckedSpan link4 4032 4224:=spanCheck Kq
+private theorem no2q:CheckedSpan link4 4224 4416:=spanCheck Kq
+private theorem no2r:CheckedSpan link4 4416 4592:=spanCheck Kq
+private theorem link4_full:CheckedSpan link4 0 4592:=(((((((((((((((((((((((no17.join no2c).join no2n).join no2s).join no2t).join no2u).join no18).join no19).join no2a).join no2b).join no2d).join no2e).join no2f).join no2g).join no2h).join no2i).join no2j).join no2k).join no2l).join no2m).join no2o).join no2p).join no2q).join no2r)
 private def ballot4:ℕ→Bool:=fun i=>accepts forest4 10751 (desk4.book.row i) (desk4.select i)
-private theorem ng5B:CheckedSpan ballot4 0 192:=spanCheck Kq
-private theorem ng5G:CheckedSpan ballot4 192 384:=spanCheck Kq
-private theorem ng5R:CheckedSpan ballot4 384 576:=spanCheck Kq
-private theorem ng5W:CheckedSpan ballot4 576 768:=spanCheck Kq
-private theorem ng5X:CheckedSpan ballot4 768 960:=spanCheck Kq
-private theorem ng5Y:CheckedSpan ballot4 960 1152:=spanCheck Kq
-private theorem ng5C:CheckedSpan ballot4 1152 1344:=spanCheck Kq
-private theorem ng5D:CheckedSpan ballot4 1344 1536:=spanCheck Kq
-private theorem ng5E:CheckedSpan ballot4 1536 1728:=spanCheck Kq
-private theorem ng5F:CheckedSpan ballot4 1728 1920:=spanCheck Kq
-private theorem ng5H:CheckedSpan ballot4 1920 2112:=spanCheck Kq
-private theorem ng5I:CheckedSpan ballot4 2112 2304:=spanCheck Kq
-private theorem ng5J:CheckedSpan ballot4 2304 2496:=spanCheck Kq
-private theorem ng5K:CheckedSpan ballot4 2496 2688:=spanCheck Kq
-private theorem ng5L:CheckedSpan ballot4 2688 2880:=spanCheck Kq
-private theorem ng5M:CheckedSpan ballot4 2880 3072:=spanCheck Kq
-private theorem ng5N:CheckedSpan ballot4 3072 3264:=spanCheck Kq
-private theorem ng5O:CheckedSpan ballot4 3264 3456:=spanCheck Kq
-private theorem ng5P:CheckedSpan ballot4 3456 3648:=spanCheck Kq
-private theorem ng5Q:CheckedSpan ballot4 3648 3840:=spanCheck Kq
-private theorem ng5S:CheckedSpan ballot4 3840 4032:=spanCheck Kq
-private theorem ng5T:CheckedSpan ballot4 4032 4224:=spanCheck Kq
-private theorem ng5U:CheckedSpan ballot4 4224 4416:=spanCheck Kq
-private theorem ng5V:CheckedSpan ballot4 4416 4593:=spanCheck Kq
-private theorem ballot4_full:CheckedSpan ballot4 0 4593:=(((((((((((((((((((((((ng5B.join ng5G).join ng5R).join ng5W).join ng5X).join ng5Y).join ng5C).join ng5D).join ng5E).join ng5F).join ng5H).join ng5I).join ng5J).join ng5K).join ng5L).join ng5M).join ng5N).join ng5O).join ng5P).join ng5Q).join ng5S).join ng5T).join ng5U).join ng5V)
+private theorem nf3Q:CheckedSpan ballot4 0 192:=spanCheck Kq
+private theorem nf3V:CheckedSpan ballot4 192 384:=spanCheck Kq
+private theorem nf36:CheckedSpan ballot4 384 576:=spanCheck Kq
+private theorem nf4b:CheckedSpan ballot4 576 768:=spanCheck Kq
+private theorem nf4c:CheckedSpan ballot4 768 960:=spanCheck Kq
+private theorem nf4d:CheckedSpan ballot4 960 1152:=spanCheck Kq
+private theorem nf3R:CheckedSpan ballot4 1152 1344:=spanCheck Kq
+private theorem nf3S:CheckedSpan ballot4 1344 1536:=spanCheck Kq
+private theorem nf3T:CheckedSpan ballot4 1536 1728:=spanCheck Kq
+private theorem nf3U:CheckedSpan ballot4 1728 1920:=spanCheck Kq
+private theorem nf3W:CheckedSpan ballot4 1920 2112:=spanCheck Kq
+private theorem nf3X:CheckedSpan ballot4 2112 2304:=spanCheck Kq
+private theorem nf3Y:CheckedSpan ballot4 2304 2496:=spanCheck Kq
+private theorem nf3Z:CheckedSpan ballot4 2496 2688:=spanCheck Kq
+private theorem nf30:CheckedSpan ballot4 2688 2880:=spanCheck Kq
+private theorem nf31:CheckedSpan ballot4 2880 3072:=spanCheck Kq
+private theorem nf32:CheckedSpan ballot4 3072 3264:=spanCheck Kq
+private theorem nf33:CheckedSpan ballot4 3264 3456:=spanCheck Kq
+private theorem nf34:CheckedSpan ballot4 3456 3648:=spanCheck Kq
+private theorem nf35:CheckedSpan ballot4 3648 3840:=spanCheck Kq
+private theorem nf37:CheckedSpan ballot4 3840 4032:=spanCheck Kq
+private theorem nf38:CheckedSpan ballot4 4032 4224:=spanCheck Kq
+private theorem nf39:CheckedSpan ballot4 4224 4416:=spanCheck Kq
+private theorem nf4a:CheckedSpan ballot4 4416 4593:=spanCheck Kq
+private theorem ballot4_full:CheckedSpan ballot4 0 4593:=(((((((((((((((((((((((nf3Q.join nf3V).join nf36).join nf4b).join nf4c).join nf4d).join nf3R).join nf3S).join nf3T).join nf3U).join nf3W).join nf3X).join nf3Y).join nf3Z).join nf30).join nf31).join nf32).join nf33).join nf34).join nf35).join nf37).join nf38).join nf39).join nf4a)
 theorem voted4:desk4.ok forest4 10751=true:=by
  simp only[Panel.ok,Bool.and_eq_true]
  refine⟨⟨?_,by decide+kernel⟩, ?_⟩

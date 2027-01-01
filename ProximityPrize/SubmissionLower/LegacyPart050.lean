@@ -89,7 +89,7 @@ lemma laurEmbed_injective{S:SmoothProjSurface C K}(π:P2Projection S):
  have hf_eq:f=mon C (-(N:ℤ)) (-(N:ℤ))*g:=by
   dsimp only[g];rw[←mul_assoc,mon_mul];simp[mon_zero_zero]
  rw[hf_eq,hg0,mul_zero]
-lemma naX6{S:SmoothProjSurface C K}(π:P2Projection S){a:Laur2 C}(ha:a∈A0 C):
+lemma na2H{S:SmoothProjSurface C K}(π:P2Projection S){a:Laur2 C}(ha:a∈A0 C):
   laurEmbed π a∈π.P 0:=by
  rw[A0_eq_adjoin] at ha
  refine Algebra.adjoin_induction ?_ (fun c=>by rw[AlgHom.commutes];exact(π.P 0).algebraMap_mem c)
@@ -98,7 +98,7 @@ lemma naX6{S:SmoothProjSurface C K}(π:P2Projection S){a:Laur2 C}(ha:a∈A0 C):
  rintro _ (rfl | rfl)
  · rw[laurEmbed_mon,zpow_one,zpow_zero,mul_one];exact π.ratio_y_mem_P 0 1
  · rw[laurEmbed_mon,zpow_zero,zpow_one,one_mul];exact π.ratio_y_mem_P 0 2
-lemma na2f{S:SmoothProjSurface C K}(π:P2Projection S){a:Laur2 C}(ha:a∈A1 C):
+lemma na8I{S:SmoothProjSurface C K}(π:P2Projection S){a:Laur2 C}(ha:a∈A1 C):
   laurEmbed π a∈π.P 1:=by
  rw[A1_eq_adjoin] at ha
  refine Algebra.adjoin_induction ?_ (fun c=>by rw[AlgHom.commutes];exact(π.P 1).algebraMap_mem c)
@@ -112,7 +112,7 @@ lemma na2f{S:SmoothProjSurface C K}(π:P2Projection S){a:Laur2 C}(ha:a∈A1 C):
     change (π.y 1/π.y 0)⁻¹*(π.y 2/π.y 0)=π.y 2/π.y 1
     field_simp [π.y_ne0 0,π.y_ne0 1]
    rw[hvu];exact π.ratio_y_mem_P 1 2
-lemma na58{S:SmoothProjSurface C K}(π:P2Projection S){a:Laur2 C}(ha:a∈A2 C):
+lemma nbs7{S:SmoothProjSurface C K}(π:P2Projection S){a:Laur2 C}(ha:a∈A2 C):
   laurEmbed π a∈π.P 2:=by
  rw[A2_eq_adjoin] at ha
  refine Algebra.adjoin_induction ?_ (fun c=>by rw[AlgHom.commutes];exact(π.P 2).algebraMap_mem c)
@@ -126,7 +126,7 @@ lemma na58{S:SmoothProjSurface C K}(π:P2Projection S){a:Laur2 C}(ha:a∈A2 C):
     change (π.y 1/π.y 0)*(π.y 2/π.y 0)⁻¹=π.y 1/π.y 2
     field_simp [π.y_ne0 0,π.y_ne0 2]
    rw[huv];exact π.ratio_y_mem_P 2 1
-lemma nc5J{S:SmoothProjSurface C K}(π:P2Projection S){x:K}(hx:x∈π.P 0):
+lemma ncH4{S:SmoothProjSurface C K}(π:P2Projection S){x:K}(hx:x∈π.P 0):
   ∃a:A0 C,laurEmbed π a.1=x:=by
  refine Algebra.adjoin_induction ?_
   (fun c=>⟨algebraMap C (A0 C) c,by rw[Subalgebra.coe_algebraMap,AlgHom.commutes]⟩)
@@ -137,7 +137,7 @@ lemma nc5J{S:SmoothProjSurface C K}(π:P2Projection S){x:K}(hx:x∈π.P 0):
  · exact⟨1,by rw[OneMemClass.coe_one,map_one];exact(div_self (π.y_ne0 0)).symm⟩
  · exact⟨uA0,by change laurEmbed π (mon C 1 0)=π.y 1/π.y 0;rw[laurEmbed_mon,zpow_one,zpow_zero,mul_one];rfl⟩
  · exact⟨vA0,by change laurEmbed π (mon C 0 1)=π.y 2/π.y 0;rw[laurEmbed_mon,zpow_zero,zpow_one,one_mul];rfl⟩
-lemma nes4{S:SmoothProjSurface C K}(π:P2Projection S){x:K}(hx:x∈π.P 1):
+lemma ndb5{S:SmoothProjSurface C K}(π:P2Projection S){x:K}(hx:x∈π.P 1):
   ∃a:A1 C,laurEmbed π a.1=x:=by
  refine Algebra.adjoin_induction ?_
   (fun c=>⟨algebraMap C (A1 C) c,by rw[Subalgebra.coe_algebraMap,AlgHom.commutes]⟩)
@@ -154,7 +154,7 @@ lemma nes4{S:SmoothProjSurface C K}(π:P2Projection S){x:K}(hx:x∈π.P 1):
    rw[laurEmbed_mon,zpow_neg_one,zpow_one]
    change (π.y 1/π.y 0)⁻¹*(π.y 2/π.y 0)=π.y 2/π.y 1
    field_simp [π.y_ne0 0,π.y_ne0 1]
-lemma nes5{S:SmoothProjSurface C K}(π:P2Projection S){x:K}(hx:x∈π.P 2):
+lemma ndb6{S:SmoothProjSurface C K}(π:P2Projection S){x:K}(hx:x∈π.P 2):
   ∃a:A2 C,laurEmbed π a.1=x:=by
  refine Algebra.adjoin_induction ?_
   (fun c=>⟨algebraMap C (A2 C) c,by rw[Subalgebra.coe_algebraMap,AlgHom.commutes]⟩)
@@ -173,20 +173,20 @@ lemma nes5{S:SmoothProjSurface C K}(π:P2Projection S){x:K}(hx:x∈π.P 2):
  · exact⟨1,by rw[OneMemClass.coe_one,map_one];exact(div_self (π.y_ne0 2)).symm⟩
 def equivP0{S:SmoothProjSurface C K}(π:P2Projection S):A0 C ≃ₐ[C] π.P 0:=
  AlgEquiv.ofBijective
-  ((laurEmbed π).comp (A0 C).val |>.codRestrict (π.P 0) fun a=>naX6 π a.2)
+  ((laurEmbed π).comp (A0 C).val |>.codRestrict (π.P 0) fun a=>na2H π a.2)
   ⟨fun _ _ h=>Subtype.ext (laurEmbed_injective π (congr_arg Subtype.val h)),
-   fun y=>let⟨a,ha⟩:=nc5J π y.2;⟨a,Subtype.ext ha⟩⟩
+   fun y=>let⟨a,ha⟩:=ncH4 π y.2;⟨a,Subtype.ext ha⟩⟩
 def equivP1{S:SmoothProjSurface C K}(π:P2Projection S):A1 C ≃ₐ[C] π.P 1:=
  AlgEquiv.ofBijective
-  ((laurEmbed π).comp (A1 C).val |>.codRestrict (π.P 1) fun a=>na2f π a.2)
+  ((laurEmbed π).comp (A1 C).val |>.codRestrict (π.P 1) fun a=>na8I π a.2)
   ⟨fun _ _ h=>Subtype.ext (laurEmbed_injective π (congr_arg Subtype.val h)),
-   fun y=>let⟨a,ha⟩:=nes4 π y.2;⟨a,Subtype.ext ha⟩⟩
+   fun y=>let⟨a,ha⟩:=ndb5 π y.2;⟨a,Subtype.ext ha⟩⟩
 def equivP2{S:SmoothProjSurface C K}(π:P2Projection S):A2 C ≃ₐ[C] π.P 2:=
  AlgEquiv.ofBijective
-  ((laurEmbed π).comp (A2 C).val |>.codRestrict (π.P 2) fun a=>na58 π a.2)
+  ((laurEmbed π).comp (A2 C).val |>.codRestrict (π.P 2) fun a=>nbs7 π a.2)
   ⟨fun _ _ h=>Subtype.ext (laurEmbed_injective π (congr_arg Subtype.val h)),
-   fun y=>let⟨a,ha⟩:=nes5 π y.2;⟨a,Subtype.ext ha⟩⟩
-lemma npy6{S:SmoothProjSurface C K}(π:P2Projection S){D:S.toProjModel.PrimeDiv}
+   fun y=>let⟨a,ha⟩:=ndb6 π y.2;⟨a,Subtype.ext ha⟩⟩
+lemma noX0{S:SmoothProjSurface C K}(π:P2Projection S){D:S.toProjModel.PrimeDiv}
   (h0:π.B 0≤D.1)(h1:π.B 1≤D.1){a:Laur2 C}(ha:a∈A01 C):
   laurEmbed π a∈D.1:=by
  rw[laurEmbed_apply]
@@ -204,7 +204,7 @@ lemma npy6{S:SmoothProjSurface C K}(π:P2Projection S){D:S.toProjModel.PrimeDiv}
  have hvpow:π.v^p.2∈D.1:=by
   rw[←Int.toNat_of_nonneg hp2,zpow_natCast];exact D.1.toSubring.pow_mem hv p.2.toNat
  exact D.1.mul_mem hupow hvpow
-lemma npy7{S:SmoothProjSurface C K}(π:P2Projection S){D:S.toProjModel.PrimeDiv}
+lemma noX1{S:SmoothProjSurface C K}(π:P2Projection S){D:S.toProjModel.PrimeDiv}
   (h0:π.B 0≤D.1)(h2:π.B 2≤D.1){a:Laur2 C}(ha:a∈A02 C):
   laurEmbed π a∈D.1:=by
  rw[laurEmbed_apply]
@@ -222,7 +222,7 @@ lemma npy7{S:SmoothProjSurface C K}(π:P2Projection S){D:S.toProjModel.PrimeDiv}
   | ofNat n=>change π.v^(n:ℤ)∈D.1;rw[zpow_natCast];exact D.1.toSubring.pow_mem hv n
   | negSucc n=>rw[zpow_negSucc, ←inv_pow];exact D.1.toSubring.pow_mem hvinv (n+1)
  exact D.1.mul_mem hupow hvpow
-lemma npy8{S:SmoothProjSurface C K}(π:P2Projection S){D:S.toProjModel.PrimeDiv}
+lemma noX2{S:SmoothProjSurface C K}(π:P2Projection S){D:S.toProjModel.PrimeDiv}
   (h1:π.B 1≤D.1)(h2:π.B 2≤D.1){a:Laur2 C}(ha:a∈A12 C):
   laurEmbed π a∈D.1:=by
  rw[laurEmbed_apply]
@@ -710,27 +710,27 @@ private lemma sect_finite {S : SmoothProjSurface C K} (π : P2Projection S) (a :
   exact Module.Finite.of_injective (LinearMap.rangeRestrict φ) fun x y h =>
     hφ_inj (congr_arg Subtype.val h)
 private abbrev OSh_M0{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div):=
- sectSubmod π (A0 C) (fun D=>π.B 0≤D.1) (fun _ h0 _ ha=>h0 (π.P_le_B 0 (naX6 π ha))) E
+ sectSubmod π (A0 C) (fun D=>π.B 0≤D.1) (fun _ h0 _ ha=>h0 (π.P_le_B 0 (na2H π ha))) E
 private abbrev OSh_M1{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div):=
- sectSubmod π (A1 C) (fun D=>π.B 1≤D.1) (fun _ h1 _ ha=>h1 (π.P_le_B 1 (na2f π ha))) E
+ sectSubmod π (A1 C) (fun D=>π.B 1≤D.1) (fun _ h1 _ ha=>h1 (π.P_le_B 1 (na8I π ha))) E
 private abbrev OSh_M2{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div):=
- sectSubmod π (A2 C) (fun D=>π.B 2≤D.1) (fun _ h2 _ ha=>h2 (π.P_le_B 2 (na58 π ha))) E
-private abbrev naJ8{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div):=
+ sectSubmod π (A2 C) (fun D=>π.B 2≤D.1) (fun _ h2 _ ha=>h2 (π.P_le_B 2 (nbs7 π ha))) E
+private abbrev naY4{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div):=
  sectSubmod π (A01 C) (fun D=>π.B 0≤D.1∧π.B 1≤D.1)
-  (fun _ h _ ha=>npy6 π h.1 h.2 ha) E
-private abbrev naT6{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div):=
+  (fun _ h _ ha=>noX0 π h.1 h.2 ha) E
+private abbrev na1N{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div):=
  sectSubmod π (A02 C) (fun D=>π.B 0≤D.1∧π.B 2≤D.1)
-  (fun _ h _ ha=>npy7 π h.1 h.2 ha) E
-private abbrev na0y{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div):=
+  (fun _ h _ ha=>noX1 π h.1 h.2 ha) E
+private abbrev na6w{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div):=
  sectSubmod π (A12 C) (fun D=>π.B 1≤D.1∧π.B 2≤D.1)
-  (fun _ h _ ha=>npy8 π h.1 h.2 ha) E
+  (fun _ h _ ha=>noX2 π h.1 h.2 ha) E
 def OSheaf{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div):P2Coh C where
  M0:=OSh_M0 π E
  M1:=OSh_M1 π E
  M2:=OSh_M2 π E
- M01:=naJ8 π E
- M02:=naT6 π E
- M12:=na0y π E
+ M01:=naY4 π E
+ M02:=na1N π E
+ M12:=na6w π E
  M012:=sectSubmodTop π E
  fin0:=sect_finite π 0 (A0 C) _ (equivP0 π) (fun _=>rfl) E
  fin1:=sect_finite π 1 (A1 C) _ (equivP1 π) (fun _=>rfl) E
@@ -744,21 +744,21 @@ def OSheaf{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div):P2Coh C where
  r01_012:={ toFun:=fun x=>⟨x.1,x.2.imp id fun h D h0 h1 _=>h D ⟨h0,h1⟩⟩,map_add':=fun _ _=>rfl,map_smul':=fun _ _=>rfl }
  r02_012:={ toFun:=fun x=>⟨x.1,x.2.imp id fun h D h0 _ h2=>h D ⟨h0,h2⟩⟩,map_add':=fun _ _=>rfl,map_smul':=fun _ _=>rfl }
  r12_012:={ toFun:=fun x=>⟨x.1,x.2.imp id fun h D _ h1 h2=>h D ⟨h1,h2⟩⟩,map_add':=fun _ _=>rfl,map_smul':=fun _ _=>rfl }
- loc0_01:=sect_awayLoc π nb1y (fun _ h=>h.1) E 0 1 (fun _ h=>h) (fun _ h0 h1=>⟨h0,h1⟩) uA0 (by
+ loc0_01:=sect_awayLoc π nb6f (fun _ h=>h.1) E 0 1 (fun _ h=>h) (fun _ h0 h1=>⟨h0,h1⟩) uA0 (by
   change laurEmbed π (mon C 1 0)=π.y 1/π.y 0;rw[laurEmbed_mon,zpow_one,zpow_zero,mul_one];rfl)
- loc1_01:=sect_awayLoc π nb1A (fun _ h=>h.2) E 1 0 (fun _ h=>h) (fun _ h1 h0=>⟨h0,h1⟩) uInvA1 (by
+ loc1_01:=sect_awayLoc π nb6h (fun _ h=>h.2) E 1 0 (fun _ h=>h) (fun _ h1 h0=>⟨h0,h1⟩) uInvA1 (by
   change laurEmbed π (mon C (-1) 0)=π.y 0/π.y 1
   rw[laurEmbed_mon,zpow_neg_one,zpow_zero,mul_one];change (π.y 1/π.y 0)⁻¹=_;rw[inv_div])
- loc0_02:=sect_awayLoc π nb1z (fun _ h=>h.1) E 0 2 (fun _ h=>h) (fun _ h0 h2=>⟨h0,h2⟩) vA0 (by
+ loc0_02:=sect_awayLoc π nb6g (fun _ h=>h.1) E 0 2 (fun _ h=>h) (fun _ h0 h2=>⟨h0,h2⟩) vA0 (by
   change laurEmbed π (mon C 0 1)=π.y 2/π.y 0;rw[laurEmbed_mon,zpow_zero,zpow_one,one_mul];rfl)
- loc2_02:=sect_awayLoc π nb1C (fun _ h=>h.2) E 2 0 (fun _ h=>h) (fun _ h2 h0=>⟨h0,h2⟩) vInvA2 (by
+ loc2_02:=sect_awayLoc π nb6j (fun _ h=>h.2) E 2 0 (fun _ h=>h) (fun _ h2 h0=>⟨h0,h2⟩) vInvA2 (by
   change laurEmbed π (mon C 0 (-1))=π.y 0/π.y 2
   rw[laurEmbed_mon,zpow_zero,zpow_neg_one,one_mul];change (π.y 2/π.y 0)⁻¹=_;rw[inv_div])
- loc1_12:=sect_awayLoc π nb1B (fun _ h=>h.1) E 1 2 (fun _ h=>h) (fun _ h1 h2=>⟨h1,h2⟩) vuA1 (by
+ loc1_12:=sect_awayLoc π nb6i (fun _ h=>h.1) E 1 2 (fun _ h=>h) (fun _ h1 h2=>⟨h1,h2⟩) vuA1 (by
   change laurEmbed π (mon C (-1) 1)=π.y 2/π.y 1
   rw[laurEmbed_mon,zpow_neg_one,zpow_one]
   change (π.y 1/π.y 0)⁻¹*(π.y 2/π.y 0)=π.y 2/π.y 1;field_simp [π.y_ne0 0,π.y_ne0 1])
- loc2_12:=sect_awayLoc π nb1D (fun _ h=>h.2) E 2 1 (fun _ h=>h) (fun _ h2 h1=>⟨h1,h2⟩) uvA2 (by
+ loc2_12:=sect_awayLoc π nb6k (fun _ h=>h.2) E 2 1 (fun _ h=>h) (fun _ h2 h1=>⟨h1,h2⟩) uvA2 (by
   change laurEmbed π (mon C 1 (-1))=π.y 1/π.y 2
   rw[laurEmbed_mon,zpow_one,zpow_neg_one]
   change (π.y 1/π.y 0)*(π.y 2/π.y 0)⁻¹=π.y 1/π.y 2;field_simp [π.y_ne0 0,π.y_ne0 2])
@@ -766,7 +766,7 @@ def OSheaf{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div):P2Coh C where
   change laurEmbed π (mon C 0 1)=π.y 2/π.y 0;rw[laurEmbed_mon,zpow_zero,zpow_one,one_mul];rfl)
  loc02_012:=sect_awayLoc_top π (fun _ h0 _ h2=>⟨h0,h2⟩) E 0 1 (fun _ h=>h.1) (fun _ h h1=>⟨h.1,h1,h.2⟩) uA02 (by
   change laurEmbed π (mon C 1 0)=π.y 1/π.y 0;rw[laurEmbed_mon,zpow_one,zpow_zero,mul_one];rfl)
- loc12_012:=sect_awayLoc_top π (fun _ _ h1 h2=>⟨h1,h2⟩) E 1 0 (fun _ h=>h.1) (fun _ h h0=>⟨h0,h.1,h.2⟩) na3P (by
+ loc12_012:=sect_awayLoc_top π (fun _ _ h1 h2=>⟨h1,h2⟩) E 1 0 (fun _ h=>h.1) (fun _ h h0=>⟨h0,h.1,h.2⟩) nbe8 (by
   change laurEmbed π (mon C (-1) 0)=π.y 0/π.y 1
   rw[laurEmbed_mon,zpow_neg_one,zpow_zero,mul_one];change (π.y 1/π.y 0)⁻¹=_;rw[inv_div])
  comm0:=fun _=>rfl
@@ -777,9 +777,9 @@ def H0_OSheaf_equiv_divSpace{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div
  toFun s:=⟨(s.1.1:OSh_M0 π E).1.val,by
   have hker:=LinearMap.mem_ker.mp s.2
   have h01:(s.1.2.1:OSh_M1 π E).1.val=(s.1.1:OSh_M0 π E).1.val:=
-   sub_eq_zero.mp (congr_arg (fun z:naJ8 π E=>z.1.val) (congr_arg Prod.fst hker))
+   sub_eq_zero.mp (congr_arg (fun z:naY4 π E=>z.1.val) (congr_arg Prod.fst hker))
   have h02:(s.1.2.2:OSh_M2 π E).1.val=(s.1.1:OSh_M0 π E).1.val:=
-   sub_eq_zero.mp (congr_arg (fun z:naT6 π E=>z.1.val) (congr_arg (fun p=>p.2.1) hker))
+   sub_eq_zero.mp (congr_arg (fun z:na1N π E=>z.1.val) (congr_arg (fun p=>p.2.1) hker))
   by_cases hx0:(s.1.1:OSh_M0 π E).1.val=0
   · exact Or.inl hx0
   · right;intro D
@@ -799,9 +799,9 @@ def H0_OSheaf_equiv_divSpace{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div
  left_inv s:=by
   have hker:=LinearMap.mem_ker.mp s.2
   have h01:(s.1.2.1:OSh_M1 π E).1.val=(s.1.1:OSh_M0 π E).1.val:=
-   sub_eq_zero.mp (congr_arg (fun z:naJ8 π E=>z.1.val) (congr_arg Prod.fst hker))
+   sub_eq_zero.mp (congr_arg (fun z:naY4 π E=>z.1.val) (congr_arg Prod.fst hker))
   have h02:(s.1.2.2:OSh_M2 π E).1.val=(s.1.1:OSh_M0 π E).1.val:=
-   sub_eq_zero.mp (congr_arg (fun z:naT6 π E=>z.1.val) (congr_arg (fun p=>p.2.1) hker))
+   sub_eq_zero.mp (congr_arg (fun z:na1N π E=>z.1.val) (congr_arg (fun p=>p.2.1) hker))
   apply Subtype.ext
   refine Prod.ext (Subtype.ext (KOver.ext rfl))
    (Prod.ext (Subtype.ext (KOver.ext h01.symm)) (Subtype.ext (KOver.ext h02.symm)))
@@ -840,18 +840,18 @@ private def mulHom {S : SmoothProjSurface C K} (π : P2Projection S) (E : S.Div)
               map_add' := fun x y => Subtype.ext (KOver.ext (mul_add _ _ _))
               map_smul' := fun r x => Subtype.ext (KOver.ext (by
                 change g * (laurEmbed π r.1 * (x : OSh_M2 π _).1.val) = laurEmbed π r.1 * (g * (x : OSh_M2 π _).1.val); ring)) }
-      f01 := { toFun := fun x => (⟨⟨g * (x : naJ8 π _).1.val⟩, hord_shift (x : naJ8 π _).2⟩ : naJ8 π E)
+      f01 := { toFun := fun x => (⟨⟨g * (x : naY4 π _).1.val⟩, hord_shift (x : naY4 π _).2⟩ : naY4 π E)
                map_add' := fun x y => Subtype.ext (KOver.ext (mul_add _ _ _))
                map_smul' := fun r x => Subtype.ext (KOver.ext (by
-                 change g * (laurEmbed π r.1 * (x : naJ8 π _).1.val) = laurEmbed π r.1 * (g * (x : naJ8 π _).1.val); ring)) }
-      f02 := { toFun := fun x => (⟨⟨g * (x : naT6 π _).1.val⟩, hord_shift (x : naT6 π _).2⟩ : naT6 π E)
+                 change g * (laurEmbed π r.1 * (x : naY4 π _).1.val) = laurEmbed π r.1 * (g * (x : naY4 π _).1.val); ring)) }
+      f02 := { toFun := fun x => (⟨⟨g * (x : na1N π _).1.val⟩, hord_shift (x : na1N π _).2⟩ : na1N π E)
                map_add' := fun x y => Subtype.ext (KOver.ext (mul_add _ _ _))
                map_smul' := fun r x => Subtype.ext (KOver.ext (by
-                 change g * (laurEmbed π r.1 * (x : naT6 π _).1.val) = laurEmbed π r.1 * (g * (x : naT6 π _).1.val); ring)) }
-      f12 := { toFun := fun x => (⟨⟨g * (x : na0y π _).1.val⟩, hord_shift (x : na0y π _).2⟩ : na0y π E)
+                 change g * (laurEmbed π r.1 * (x : na1N π _).1.val) = laurEmbed π r.1 * (g * (x : na1N π _).1.val); ring)) }
+      f12 := { toFun := fun x => (⟨⟨g * (x : na6w π _).1.val⟩, hord_shift (x : na6w π _).2⟩ : na6w π E)
                map_add' := fun x y => Subtype.ext (KOver.ext (mul_add _ _ _))
                map_smul' := fun r x => Subtype.ext (KOver.ext (by
-                 change g * (laurEmbed π r.1 * (x : na0y π _).1.val) = laurEmbed π r.1 * (g * (x : na0y π _).1.val); ring)) }
+                 change g * (laurEmbed π r.1 * (x : na6w π _).1.val) = laurEmbed π r.1 * (g * (x : na6w π _).1.val); ring)) }
       f012 := { toFun := fun x => (⟨⟨g * (x : sectSubmodTop π _).1.val⟩, by
                   have hx := (x : sectSubmodTop π _).2
                   by_cases hx0 : (x : sectSubmodTop π _).1.val = 0
@@ -920,15 +920,15 @@ theorem chi_OSheaf_add_principalDiv{S:SmoothProjSurface C K}(π:P2Projection S)(
    exact Subtype.ext (Subtype.ext (KOver.ext ((mul_eq_zero.mp hv).resolve_left hg)))
   have hker_m01:∀z:(P2Coh.kerCoh φ).M01,z=0:=fun z=>by
    have h0:φ.f01 z.1=0:=z.2
-   have hv:g*(z.1:naJ8 π _).1.val=0:=congr_arg (fun w:naJ8 π E=>w.1.val) h0
+   have hv:g*(z.1:naY4 π _).1.val=0:=congr_arg (fun w:naY4 π E=>w.1.val) h0
    exact Subtype.ext (Subtype.ext (KOver.ext ((mul_eq_zero.mp hv).resolve_left hg)))
   have hker_m02:∀z:(P2Coh.kerCoh φ).M02,z=0:=fun z=>by
    have h0:φ.f02 z.1=0:=z.2
-   have hv:g*(z.1:naT6 π _).1.val=0:=congr_arg (fun w:naT6 π E=>w.1.val) h0
+   have hv:g*(z.1:na1N π _).1.val=0:=congr_arg (fun w:na1N π E=>w.1.val) h0
    exact Subtype.ext (Subtype.ext (KOver.ext ((mul_eq_zero.mp hv).resolve_left hg)))
   have hker_m12:∀z:(P2Coh.kerCoh φ).M12,z=0:=fun z=>by
    have h0:φ.f12 z.1=0:=z.2
-   have hv:g*(z.1:na0y π _).1.val=0:=congr_arg (fun w:na0y π E=>w.1.val) h0
+   have hv:g*(z.1:na6w π _).1.val=0:=congr_arg (fun w:na6w π E=>w.1.val) h0
    exact Subtype.ext (Subtype.ext (KOver.ext ((mul_eq_zero.mp hv).resolve_left hg)))
   have hker_m012:∀z:(P2Coh.kerCoh φ).M012,z=0:=fun z=>by
    have h0:φ.f012 z.1=0:=z.2
@@ -1318,9 +1318,9 @@ lemma P_le_F0{S:SmoothProjSurface C K}(π:P2Projection S)(a:Fin 3):
   π.P a≤(F0 π).toSubalgebra:=by
  intro x hx
  fin_cases a
- · obtain⟨f,rfl⟩:=nc5J π hx;exact laurEmbed_mem_F0 π f.1
- · obtain⟨f,rfl⟩:=nes4 π hx;exact laurEmbed_mem_F0 π f.1
- · obtain⟨f,rfl⟩:=nes5 π hx;exact laurEmbed_mem_F0 π f.1
+ · obtain⟨f,rfl⟩:=ncH4 π hx;exact laurEmbed_mem_F0 π f.1
+ · obtain⟨f,rfl⟩:=ndb5 π hx;exact laurEmbed_mem_F0 π f.1
+ · obtain⟨f,rfl⟩:=ndb6 π hx;exact laurEmbed_mem_F0 π f.1
 private lemma exists_nonzero_multiple_in_P{S:SmoothProjSurface C K}(π:P2Projection S)(a:Fin 3)
   (q:π.B a)(hq:q≠0):
   ∃(c:π.P a) (d:π.B a),c≠0∧q.1*d.1=c.1:=by
@@ -1526,69 +1526,69 @@ private def mkDualBasisData{S:SmoothProjSurface C K}(π:P2Projection S):DualBasi
 private def dualLamTilde{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
   (lam:Module.Dual C (P2Coh.H2 (OSheaf π E))):(OSheaf π E).M012 →ₗ[C] C:=
  lam.comp (Submodule.mkQ (LinearMap.range (P2Coh.d1 (OSheaf π E))))
-private lemma nmR9{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
+private lemma nk1S{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
   (lam:Module.Dual C (P2Coh.H2 (OSheaf π E)))(y:(OSheaf π E).M01):
   dualLamTilde π E lam ((OSheaf π E).r01_012 y)=0:=by
  change lam (Submodule.Quotient.mk ((OSheaf π E).r01_012 y))=0
  have hmem:(OSheaf π E).r01_012 y∈LinearMap.range (P2Coh.d1 (OSheaf π E)):=
   ⟨(y,0,0),by change (OSheaf π E).r12_012 0-(OSheaf π E).r02_012 0+(OSheaf π E).r01_012 y=_;simp⟩
  rw[(Submodule.Quotient.mk_eq_zero _).mpr hmem,map_zero]
-private lemma nmS0{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
+private lemma nk1T{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
   (lam:Module.Dual C (P2Coh.H2 (OSheaf π E)))(y:(OSheaf π E).M02):
   dualLamTilde π E lam ((OSheaf π E).r02_012 y)=0:=by
  change lam (Submodule.Quotient.mk ((OSheaf π E).r02_012 y))=0
  have hmem:(OSheaf π E).r02_012 y∈LinearMap.range (P2Coh.d1 (OSheaf π E)):=
   ⟨(0, -y,0),by change (OSheaf π E).r12_012 0-(OSheaf π E).r02_012 (-y)+(OSheaf π E).r01_012 0=_;simp⟩
  rw[(Submodule.Quotient.mk_eq_zero _).mpr hmem,map_zero]
-private lemma nb20{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
+private lemma nb99{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
   (lam:Module.Dual C (P2Coh.H2 (OSheaf π E)))(y:(OSheaf π E).M12):
   dualLamTilde π E lam ((OSheaf π E).r12_012 y)=0:=by
  change lam (Submodule.Quotient.mk ((OSheaf π E).r12_012 y))=0
  have hmem:(OSheaf π E).r12_012 y∈LinearMap.range (P2Coh.d1 (OSheaf π E)):=
   ⟨(0,0,y),by change (OSheaf π E).r12_012 y-(OSheaf π E).r02_012 0+(OSheaf π E).r01_012 0=_;simp⟩
  rw[(Submodule.Quotient.mk_eq_zero _).mpr hmem,map_zero]
-private def nau4{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div):
+private def naE9{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div):
   (OSheaf π E).M0 →ₗ[C] (OSheaf π E).M012:=
  (OSheaf π E).r01_012.comp (OSheaf π E).r0_01
 private lemma dual_vanish_M0{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
   (x:(OSheaf π E).M0):
   ∃N:ℕ, ∀lam (i j:ℕ),N≤ i+j+2 →
-   dualLamTilde π E lam (mon C (-1-(i:ℤ)) (-1-(j:ℤ))•nau4 π E x)=0:=by
- obtain⟨N,y12,hy12⟩:=(OSheaf π E).loc12_012.surj (nau4 π E x)
+   dualLamTilde π E lam (mon C (-1-(i:ℤ)) (-1-(j:ℤ))•naE9 π E x)=0:=by
+ obtain⟨N,y12,hy12⟩:=(OSheaf π E).loc12_012.surj (naE9 π E x)
  refine⟨N,fun lam i j hij=> ?_⟩
  have hcoeff_mem:mon C ((N:ℤ)-1-(i:ℤ)) (-1-(j:ℤ))∈A12 C:=fun p hp=>by
   have:=Finset.mem_singleton.mp (Finsupp.support_single_subset hp);rw[this];dsimp;omega
- have hEq:mon C (-1-(i:ℤ)) (-1-(j:ℤ))•nau4 π E x =
+ have hEq:mon C (-1-(i:ℤ)) (-1-(j:ℤ))•naE9 π E x =
    (OSheaf π E).r12_012 ((⟨mon C ((N:ℤ)-1-(i:ℤ)) (-1-(j:ℤ)),hcoeff_mem⟩:A12 C)•y12):=by
   rw[(OSheaf π E).loc12_012.map_smul,hy12,smul_smul]
   congr 1
   change mon C (-1-(i:ℤ)) (-1-(j:ℤ)) =
    mon C ((N:ℤ)-1-(i:ℤ)) (-1-(j:ℤ))*(mon C (-1) 0)^N
   rw[mon_pow,mon_mul];congr 1<;>ring
- rw[hEq];exact nb20 π E lam _
+ rw[hEq];exact nb99 π E lam _
 private def dualPhiA0{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
   (lam:Module.Dual C (P2Coh.H2 (OSheaf π E)))(x:(OSheaf π E).M0):A0 C:=
  let N:=(dual_vanish_M0 π E x).choose
  ∑i∈Finset.range N, ∑j∈Finset.range N,
   ⟨AddMonoidAlgebra.single ((i:ℤ),(j:ℤ))
-   (dualLamTilde π E lam (mon C (-1-(i:ℤ)) (-1-(j:ℤ))•nau4 π E x)),fun p hp=>by
+   (dualLamTilde π E lam (mon C (-1-(i:ℤ)) (-1-(j:ℤ))•naE9 π E x)),fun p hp=>by
    have:=Finset.mem_singleton.mp (Finsupp.support_single_subset hp);rw[this]
    exact⟨Nat.cast_nonneg _,Nat.cast_nonneg _⟩⟩
 private lemma dualPhiA0_coeff{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
   (lam:Module.Dual C (P2Coh.H2 (OSheaf π E)))(x:(OSheaf π E).M0)(p:ℤ×ℤ):
   (dualPhiA0 π E lam x).1.coeff p =
-   if 0≤p.1∧0≤p.2 then dualLamTilde π E lam (mon C (-1-p.1) (-1-p.2)•nau4 π E x) else 0:=by
+   if 0≤p.1∧0≤p.2 then dualLamTilde π E lam (mon C (-1-p.1) (-1-p.2)•naE9 π E x) else 0:=by
  let N:=(dual_vanish_M0 π E x).choose
  have hval:(dualPhiA0 π E lam x).1= ∑i∈Finset.range N, ∑j∈Finset.range N,
-   AddMonoidAlgebra.single ((i:ℤ),(j:ℤ)) (dualLamTilde π E lam (mon C (-1-(i:ℤ)) (-1-(j:ℤ))•nau4 π E x)):=by
+   AddMonoidAlgebra.single ((i:ℤ),(j:ℤ)) (dualLamTilde π E lam (mon C (-1-(i:ℤ)) (-1-(j:ℤ))•naE9 π E x)):=by
   dsimp only[dualPhiA0]
   change (A0 C).val _=_
   rw[map_sum (A0 C).val];refine Finset.sum_congr rfl fun i _=>map_sum (A0 C).val _ _
  rw[hval,AddMonoidAlgebra.coeff_sum]
  have hsum1:(∑i∈Finset.range N,(∑j∈Finset.range N,
-   AddMonoidAlgebra.single ((i:ℤ),(j:ℤ)) (dualLamTilde π E lam (mon C (-1-(i:ℤ)) (-1-(j:ℤ))•nau4 π E x))).coeff) p =
+   AddMonoidAlgebra.single ((i:ℤ),(j:ℤ)) (dualLamTilde π E lam (mon C (-1-(i:ℤ)) (-1-(j:ℤ))•naE9 π E x))).coeff) p =
    ∑i∈Finset.range N, ∑j∈Finset.range N,
-    (AddMonoidAlgebra.single ((i:ℤ),(j:ℤ)) (dualLamTilde π E lam (mon C (-1-(i:ℤ)) (-1-(j:ℤ))•nau4 π E x))).coeff p:=by
+    (AddMonoidAlgebra.single ((i:ℤ),(j:ℤ)) (dualLamTilde π E lam (mon C (-1-(i:ℤ)) (-1-(j:ℤ))•naE9 π E x))).coeff p:=by
   let ev:(ℤ×ℤ →₀ C) →+ C:=Finsupp.applyAddHom p
   change ev _=_
   rw[map_sum ev]
@@ -1649,7 +1649,7 @@ private lemma dualPhiA0_smul_C{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.D
  change (dualPhiA0 π E lam (c•x)).1.coeff p=c*(dualPhiA0 π E lam x).1.coeff p
  rw[dualPhiA0_coeff,dualPhiA0_coeff]
  split_ifs
- · rw[LinearMap.map_smul (nau4 π E),smul_comm,LinearMap.map_smul (dualLamTilde π E lam),smul_eq_mul]
+ · rw[LinearMap.map_smul (naE9 π E),smul_comm,LinearMap.map_smul (dualLamTilde π E lam),smul_eq_mul]
  · rw[mul_zero]
 private lemma dualPhiA0_smul_u{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
   (lam:Module.Dual C (P2Coh.H2 (OSheaf π E)))(x:(OSheaf π E).M0):
@@ -1657,8 +1657,8 @@ private lemma dualPhiA0_smul_u{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.D
  apply Subtype.ext;apply AddMonoidAlgebra.ext;apply Finsupp.ext;intro p
  change (dualPhiA0 π E lam ((uA0 (C:=C))•x)).1.coeff p=(mon C 1 0*(dualPhiA0 π E lam x).1).coeff p
  rw[dualPhiA0_coeff,mul_mon_coeff,dualPhiA0_coeff]
- have hto012:nau4 π E ((uA0 (C:=C))•x)=mon C 1 0•nau4 π E x:=by
-  dsimp only[nau4];rw[LinearMap.comp_apply,(OSheaf π E).loc0_01.map_smul,(OSheaf π E).loc01_012.map_smul];rfl
+ have hto012:naE9 π E ((uA0 (C:=C))•x)=mon C 1 0•naE9 π E x:=by
+  dsimp only[naE9];rw[LinearMap.comp_apply,(OSheaf π E).loc0_01.map_smul,(OSheaf π E).loc01_012.map_smul];rfl
  by_cases hp:0≤p.1∧0≤p.2
  · by_cases hp1:p.1=0
    · have hnot:¬ (0≤p.1-1∧0≤p.2-0):=by omega
@@ -1666,10 +1666,10 @@ private lemma dualPhiA0_smul_u{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.D
      rw[hto012,smul_smul,mon_mul,show -1-p.1+1=0 by omega,show -1-p.2+0= -1-p.2 by omega]
      have hm02:mon C 0 (-1-p.2)∈A02 C:=fun q hq=>by
       have:=Finset.mem_singleton.mp (Finsupp.support_single_subset hq);rw[this]
-     have hEq:mon C 0 (-1-p.2)•nau4 π E x =
+     have hEq:mon C 0 (-1-p.2)•naE9 π E x =
        (OSheaf π E).r02_012 ((⟨mon C 0 (-1-p.2),hm02⟩:A02 C)•(OSheaf π E).r0_02 x):=by
       rw[(OSheaf π E).loc02_012.map_smul, ←(OSheaf π E).comm0];rfl
-     rw[hEq];exact nmS0 π E lam _
+     rw[hEq];exact nk1T π E lam _
    · have hpos:0≤p.1-1∧0≤p.2-0:=⟨by omega,by omega⟩
      simp only[hp,hpos,and_self, ↓reduceIte]
      rw[hto012,smul_smul,mon_mul,show -1-p.1+1= -1-(p.1-1) by omega,
@@ -1682,8 +1682,8 @@ private lemma dualPhiA0_smul_v{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.D
  apply Subtype.ext;apply AddMonoidAlgebra.ext;apply Finsupp.ext;intro p
  change (dualPhiA0 π E lam ((vA0 (C:=C))•x)).1.coeff p=(mon C 0 1*(dualPhiA0 π E lam x).1).coeff p
  rw[dualPhiA0_coeff,mul_mon_coeff,dualPhiA0_coeff]
- have hto012:nau4 π E ((vA0 (C:=C))•x)=mon C 0 1•nau4 π E x:=by
-  dsimp only[nau4];rw[LinearMap.comp_apply,(OSheaf π E).loc0_01.map_smul,(OSheaf π E).loc01_012.map_smul];rfl
+ have hto012:naE9 π E ((vA0 (C:=C))•x)=mon C 0 1•naE9 π E x:=by
+  dsimp only[naE9];rw[LinearMap.comp_apply,(OSheaf π E).loc0_01.map_smul,(OSheaf π E).loc01_012.map_smul];rfl
  by_cases hp:0≤p.1∧0≤p.2
  · by_cases hp2:p.2=0
    · have hnot:¬ (0≤p.1-0∧0≤p.2-1):=by omega
@@ -1691,17 +1691,17 @@ private lemma dualPhiA0_smul_v{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.D
      rw[hto012,smul_smul,mon_mul,show -1-p.1+0= -1-p.1 by omega,show -1-p.2+1=0 by omega]
      have hm01:mon C (-1-p.1) 0∈A01 C:=fun q hq=>by
       have:=Finset.mem_singleton.mp (Finsupp.support_single_subset hq);rw[this]
-     have hEq:mon C (-1-p.1) 0•nau4 π E x =
+     have hEq:mon C (-1-p.1) 0•naE9 π E x =
        (OSheaf π E).r01_012 ((⟨mon C (-1-p.1) 0,hm01⟩:A01 C)•(OSheaf π E).r0_01 x):=by
       rw[(OSheaf π E).loc01_012.map_smul];rfl
-     rw[hEq];exact nmR9 π E lam _
+     rw[hEq];exact nk1S π E lam _
    · have hpos:0≤p.1-0∧0≤p.2-1:=⟨by omega,by omega⟩
      simp only[hp,hpos,and_self, ↓reduceIte]
      rw[hto012,smul_smul,mon_mul,show -1-p.1+0= -1-(p.1-0) by omega,
       show -1-p.2+1= -1-(p.2-1) by omega]
  · have hnot:¬ (0≤p.1-0∧0≤p.2-1):=by omega
    simp only[hp,hnot, ↓reduceIte]
-private lemma na5G{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
+private lemma nbp2{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
   (lam:Module.Dual C (P2Coh.H2 (OSheaf π E)))(a:A0 C)(x:(OSheaf π E).M0):
   dualPhiA0 π E lam (a•x)=a*dualPhiA0 π E lam x:=by
  have ha_mem:a.1∈Algebra.adjoin C ({mon C 1 0,mon C 0 1}:Set (Laur2 C)):=A0_eq_adjoin (C:=C) ▸ a.2
@@ -1738,7 +1738,7 @@ private lemma dual_clear_M0{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
  obtain⟨c1,d1,hc1,hqd⟩:=exists_nonzero_multiple_in_P π 0 q (nonZeroDivisors.ne_zero hq)
  obtain⟨c2,d2,hc2,htd⟩:=exists_nonzero_multiple_in_P π 0 tE (fun h0=>htE0 (congr_arg Subtype.val h0))
  have hc12_mem:c1.1*c2.1∈π.P 0:=(π.P 0).mul_mem c1.2 c2.2
- obtain⟨a,ha_eq⟩:=nc5J π hc12_mem
+ obtain⟨a,ha_eq⟩:=ncH4 π hc12_mem
  have ha0:a≠0:=fun h0=>by
   rw[h0,ZeroMemClass.coe_zero,map_zero] at ha_eq
   have h1:c1.1≠0:=fun h=>hc1 (Subtype.ext h)
@@ -1777,7 +1777,7 @@ private lemma dualPhiExtFun_eq{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.D
   change laurEmbed π a.1*(x₀:OSh_M0 π E).1.val=laurEmbed π a₀.1*(x:OSh_M0 π E).1.val
   rw[hx₀z,hxz];ring))
  have hPhi_eq:a*dualPhiA0 π E lam x₀=a₀*dualPhiA0 π E lam x:=by
-  rw[←na5G, ←na5G,hax]
+  rw[←nbp2, ←nbp2,hax]
  have hK_eq:laurEmbed π a.1*laurEmbed π (dualPhiA0 π E lam x₀).1 =
    laurEmbed π a₀.1*laurEmbed π (dualPhiA0 π E lam x).1:=by
   rw[←map_mul, ←map_mul];exact congr_arg (fun u:A0 C=>laurEmbed π u.1) hPhi_eq
@@ -1786,7 +1786,7 @@ private lemma dualPhiExtFun_eq{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.D
  change laurEmbed π (dualPhiA0 π E lam x₀).1/laurEmbed π a₀.1=laurEmbed π (dualPhiA0 π E lam x).1/laurEmbed π a.1
  rw[div_eq_div_iff ha₀K haK];linear_combination hK_eq
 omit [IsAlgClosed C] in
-private lemma nf5Y{S:SmoothProjSurface C K}(π:P2Projection S)(c:F0 π):
+private lemma ne7h{S:SmoothProjSurface C K}(π:P2Projection S)(c:F0 π):
   ∃p q:A0 C,q≠0∧c.1=laurEmbed π p.1/laurEmbed π q.1:=by
  let R:Subfield K:=
   { carrier:={y:K | ∃p q:A0 C,q≠0∧y=laurEmbed π p.1/laurEmbed π q.1}
@@ -1835,13 +1835,13 @@ private def dualPhiExt{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
   change (dualPhiExtFun π E lam (z₁+z₂)).1=(dualPhiExtFun π E lam z₁).1+(dualPhiExtFun π E lam z₂).1
   rw[dualPhiExtFun_eq π E lam (z₁+z₂) (a₁*a₂) (a₂•x₁+a₁•x₂) ha₁₂ hx₁₂,
    dualPhiExtFun_eq π E lam z₁ a₁ x₁ ha₁ hx₁,dualPhiExtFun_eq π E lam z₂ a₂ x₂ ha₂ hx₂,
-   dualPhiA0_add,na5G,na5G]
+   dualPhiA0_add,nbp2,nbp2]
   have h1:laurEmbed π a₁.1≠0:=fun h=>ha₁ (Subtype.ext (laurEmbed_injective π (by simpa using h)))
   have h2:laurEmbed π a₂.1≠0:=fun h=>ha₂ (Subtype.ext (laurEmbed_injective π (by simpa using h)))
   change (laurEmbed π (a₂.1*(dualPhiA0 π E lam x₁).1+a₁.1*(dualPhiA0 π E lam x₂).1))/laurEmbed π (a₁.1*a₂.1)=_
   rw[map_add,map_mul,map_mul,map_mul];field_simp [h1,h2])
  map_smul' c z:=Subtype.ext (by
-  obtain⟨p,q,hq0,hc_eq⟩:=nf5Y π c
+  obtain⟨p,q,hq0,hc_eq⟩:=ne7h π c
   obtain⟨a,x,ha0,hx⟩:=dual_clear_M0 π E z
   have hqa0:q*a≠0:=mul_ne_zero hq0 ha0
   have hqK:laurEmbed π q.1≠0:=fun h=>hq0 (Subtype.ext (laurEmbed_injective π (by simpa using h)))
@@ -1851,7 +1851,7 @@ private def dualPhiExt{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
    rw[hx,hc_eq,map_mul];field_simp [hqK]
   change (dualPhiExtFun π E lam (c.1*z)).1=c.1*(dualPhiExtFun π E lam z).1
   rw[dualPhiExtFun_eq π E lam (c.1*z) (q*a) (p•x) hqa0 hpx,
-   dualPhiExtFun_eq π E lam z a x ha0 hx,na5G]
+   dualPhiExtFun_eq π E lam z a x ha0 hx,nbp2]
   change laurEmbed π (p.1*(dualPhiA0 π E lam x).1)/laurEmbed π (q.1*a.1) =
    c.1*(laurEmbed π (dualPhiA0 π E lam x).1/laurEmbed π a.1)
   rw[hc_eq,map_mul,map_mul];field_simp [haK,hqK])
@@ -1861,7 +1861,7 @@ private lemma dualPhiExt_P0{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
  have h1:=dualPhiExtFun_eq π E lam (x:OSh_M0 π E).1.val 1 x one_ne_zero (by simp)
  change (dualPhiExtFun π E lam (x:OSh_M0 π E).1.val).1∈π.P 0
  rw[h1,OneMemClass.coe_one,map_one,div_one]
- exact naX6 π (dualPhiA0 π E lam x).2
+ exact na2H π (dualPhiA0 π E lam x).2
 private lemma dualPhiExt_P1{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
   (lam:Module.Dual C (P2Coh.H2 (OSheaf π E)))(x:(OSheaf π E).M1):
   (dualPhiExt π E lam (x:OSh_M1 π E).1.val).1∈π.P 1:=by
@@ -1870,7 +1870,7 @@ private lemma dualPhiExt_P1{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
   have:=congr_arg (fun f:A0 C=>f.1.coeff (1,0)) h0
   simp[uA0,mon] at this)
  have hy0_val:(y0:OSh_M0 π E).1.val=laurEmbed π ((uA0 (C:=C))^k).1*(x:OSh_M1 π E).1.val:=by
-  have h:=congr_arg (fun z:naJ8 π E=>z.1.val) hy0
+  have h:=congr_arg (fun z:naY4 π E=>z.1.val) hy0
   change (y0:OSh_M0 π E).1.val=laurEmbed π ((mon C 1 0)^k)*(x:OSh_M1 π E).1.val at h
   rw[Subalgebra.coe_pow];exact h
  have hPhi_eq:(dualPhiExt π E lam (x:OSh_M1 π E).1.val).1 =
@@ -1883,14 +1883,14 @@ private lemma dualPhiExt_P1{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
    rw[laurEmbed_mon,zpow_one,zpow_zero,mul_one]
   rw[huK,div_eq_inv_mul]
  rw[hPhi_eq]
- refine na2f π fun p hp=> ?_
+ refine na8I π fun p hp=> ?_
  have h1:=Finsupp.mem_support_iff.mp hp
  rw[mul_mon_coeff,dualPhiA0_coeff] at h1
  split_ifs at h1 with hpos
  · have hp2:0≤p.2:=by omega
    have hsum:p.1+p.2≤0:=by
     by_contra hgt;push Not at hgt
-    have hto:nau4 π E y0=mon C (k:ℤ) 0•(OSheaf π E).r12_012 ((OSheaf π E).r1_12 x):=
+    have hto:naE9 π E y0=mon C (k:ℤ) 0•(OSheaf π E).r12_012 ((OSheaf π E).r1_12 x):=
      Subtype.ext (KOver.ext (by
       change (y0:OSh_M0 π E).1.val=laurEmbed π (mon C (k:ℤ) 0)*(x:OSh_M1 π E).1.val
       rw[hy0_val,Subalgebra.coe_pow,map_pow,laurEmbed_mon,zpow_natCast,zpow_zero,mul_one]
@@ -1898,12 +1898,12 @@ private lemma dualPhiExt_P1{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
       rw[laurEmbed_mon,zpow_one,zpow_zero,mul_one]))
     have hm12:mon C (-1-p.1) (-1-p.2)∈A12 C:=fun q hq=>by
      have:=Finset.mem_singleton.mp (Finsupp.support_single_subset hq);rw[this];dsimp;omega
-    have hEq:mon C (-1-(p.1-(-(k:ℤ)))) (-1-(p.2-0))•nau4 π E y0 =
+    have hEq:mon C (-1-(p.1-(-(k:ℤ)))) (-1-(p.2-0))•naE9 π E y0 =
       (OSheaf π E).r12_012 ((⟨mon C (-1-p.1) (-1-p.2),hm12⟩:A12 C)•(OSheaf π E).r1_12 x):=by
      rw[hto,smul_smul,mon_mul,(OSheaf π E).loc12_012.map_smul]
      congr 1;change mon C _ _=mon C (-1-p.1) (-1-p.2);congr 1<;>omega
     rw[hEq] at h1
-    exact h1 (nb20 π E lam _)
+    exact h1 (nb99 π E lam _)
    exact⟨hsum,hp2⟩
  · exact absurd rfl h1
 private lemma dualPhiExt_P2{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
@@ -1914,7 +1914,7 @@ private lemma dualPhiExt_P2{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
   have:=congr_arg (fun f:A0 C=>f.1.coeff (0,1)) h0
   simp[vA0,mon] at this)
  have hy0_val:(y0:OSh_M0 π E).1.val=laurEmbed π ((vA0 (C:=C))^k).1*(x:OSh_M2 π E).1.val:=by
-  have h:=congr_arg (fun z:naT6 π E=>z.1.val) hy0
+  have h:=congr_arg (fun z:na1N π E=>z.1.val) hy0
   change (y0:OSh_M0 π E).1.val=laurEmbed π ((mon C 0 1)^k)*(x:OSh_M2 π E).1.val at h
   rw[Subalgebra.coe_pow];exact h
  have hPhi_eq:(dualPhiExt π E lam (x:OSh_M2 π E).1.val).1 =
@@ -1927,14 +1927,14 @@ private lemma dualPhiExt_P2{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
    rw[laurEmbed_mon,zpow_zero,zpow_one,one_mul]
   rw[hvK,div_eq_inv_mul]
  rw[hPhi_eq]
- refine na58 π fun p hp=> ?_
+ refine nbs7 π fun p hp=> ?_
  have h1:=Finsupp.mem_support_iff.mp hp
  rw[mul_mon_coeff,dualPhiA0_coeff] at h1
  split_ifs at h1 with hpos
  · have hp1:0≤p.1:=by omega
    have hsum:p.1+p.2≤0:=by
     by_contra hgt;push Not at hgt
-    have hto:nau4 π E y0=mon C 0 (k:ℤ)•(OSheaf π E).r12_012 ((OSheaf π E).r2_12 x):=
+    have hto:naE9 π E y0=mon C 0 (k:ℤ)•(OSheaf π E).r12_012 ((OSheaf π E).r2_12 x):=
      Subtype.ext (KOver.ext (by
       change (y0:OSh_M0 π E).1.val=laurEmbed π (mon C 0 (k:ℤ))*(x:OSh_M2 π E).1.val
       rw[hy0_val,Subalgebra.coe_pow,map_pow,laurEmbed_mon,zpow_natCast,zpow_zero,one_mul]
@@ -1942,12 +1942,12 @@ private lemma dualPhiExt_P2{S:SmoothProjSurface C K}(π:P2Projection S)(E:S.Div)
       rw[laurEmbed_mon,zpow_zero,zpow_one,one_mul]))
     have hm12:mon C (-1-p.1) (-1-p.2)∈A12 C:=fun q hq=>by
      have:=Finset.mem_singleton.mp (Finsupp.support_single_subset hq);rw[this];dsimp;omega
-    have hEq:mon C (-1-(p.1-0)) (-1-(p.2-(-(k:ℤ))))•nau4 π E y0 =
+    have hEq:mon C (-1-(p.1-0)) (-1-(p.2-(-(k:ℤ))))•naE9 π E y0 =
       (OSheaf π E).r12_012 ((⟨mon C (-1-p.1) (-1-p.2),hm12⟩:A12 C)•(OSheaf π E).r2_12 x):=by
      rw[hto,smul_smul,mon_mul,(OSheaf π E).loc12_012.map_smul]
      congr 1;change mon C _ _=mon C (-1-p.1) (-1-p.2);congr 1<;>omega
     rw[hEq] at h1
-    exact h1 (nb20 π E lam _)
+    exact h1 (nb99 π E lam _)
    exact⟨hsum,hp1⟩
  · exact absurd rfl h1
 theorem exists_dual_bound_H2 {S : SmoothProjSurface C K} (π : P2Projection S) :
@@ -2088,14 +2088,14 @@ theorem exists_dual_bound_H2 {S : SmoothProjSurface C K} (π : P2Projection S) :
     obtain ⟨n2, x0, hx0⟩ := (OSheaf π E).loc0_01.surj y01
     let N := max (n1 + 1) (n2 + 1)
     let x : (OSheaf π E).M0 := ((uA0 (C := C)) ^ (N - n2) * (vA0 (C := C)) ^ (N - n1)) • x0
-    have hy_eq : y = mon C (-(N : ℤ)) (-(N : ℤ)) • nau4 π E x := by
+    have hy_eq : y = mon C (-(N : ℤ)) (-(N : ℤ)) • naE9 π E x := by
       apply Subtype.ext; apply KOver.ext
-      have h1 : (y01 : naJ8 π E).1.val = π.v ^ n1 * (y : sectSubmodTop π E).1.val := by
+      have h1 : (y01 : naY4 π E).1.val = π.v ^ n1 * (y : sectSubmodTop π E).1.val := by
         have h := congr_arg (fun z : sectSubmodTop π E => z.1.val) hy01
-        change (y01 : naJ8 π E).1.val = laurEmbed π ((mon C 0 1) ^ n1) * _ at h
+        change (y01 : naY4 π E).1.val = laurEmbed π ((mon C 0 1) ^ n1) * _ at h
         rw [map_pow, laurEmbed_mon, zpow_zero, zpow_one, one_mul] at h; exact h
-      have h2 : (x0 : OSh_M0 π E).1.val = π.u ^ n2 * (y01 : naJ8 π E).1.val := by
-        have h := congr_arg (fun z : naJ8 π E => z.1.val) hx0
+      have h2 : (x0 : OSh_M0 π E).1.val = π.u ^ n2 * (y01 : naY4 π E).1.val := by
+        have h := congr_arg (fun z : naY4 π E => z.1.val) hx0
         change (x0 : OSh_M0 π E).1.val = laurEmbed π ((mon C 1 0) ^ n2) * _ at h
         rw [map_pow, laurEmbed_mon, zpow_one, zpow_zero, mul_one] at h; exact h
       change (y : sectSubmodTop π E).1.val =

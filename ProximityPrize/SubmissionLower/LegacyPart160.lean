@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.LegacyPart148
 import ProximityPrize.SubmissionLower.LegacyPart154
-import ProximityPrize.SubmissionLower.PluckerShear
+import ProximityPrize.SubmissionLower.LegacyPart156
 import ProximityPrize.SubmissionLower.LegacyPart157
 import ProximityPrize.SubmissionLower.LegacyPart158
 set_option autoImplicit false
@@ -185,135 +185,135 @@ end P0_10R.Bridge
 end
 namespace P0_10R.Bridge
 section
-private theorem nmK3:K1_14_2_2_7_2.c1:=
+private theorem nk0H:K1_14_2_2_7_2.c1:=
  K1_14_2_2_7_2_1.proof
-private theorem nmK5:K1_14_2_2_7_2_2.c1:=
+private theorem nk0J:K1_14_2_2_7_2_2.c1:=
  K1_14_2_2_7_2_2_1.proof
-private theorem nmK6:K1_14_2_2_7_2_2.c2:=
+private theorem nk0K:K1_14_2_2_7_2_2.c2:=
  K1_14_2_2_7_2_2_2.proof
-private theorem nmK7:K1_14_2_2_7_2_2.c3:=
+private theorem nk0L:K1_14_2_2_7_2_2.c3:=
  K1_14_2_2_7_2_2_3.proof
-private theorem nmK4:K1_14_2_2_7_2.c2:=
- K1_14_2_2_7_2_2.of_children nmK5 nmK6 nmK7
-private theorem nmK8:K1_14_2_2_7_2.c3:=
+private theorem nk0I:K1_14_2_2_7_2.c2:=
+ K1_14_2_2_7_2_2.of_children nk0J nk0K nk0L
+private theorem nk0M:K1_14_2_2_7_2.c3:=
  K1_14_2_2_7_2_3.proof
-private theorem nmK9:K1_14_2_2_7_2.c4:=
+private theorem nk0N:K1_14_2_2_7_2.c4:=
  K1_14_2_2_7_2_4.proof
-private theorem nmL0:K1_14_2_2_7_2.c5:=
+private theorem nk0O:K1_14_2_2_7_2.c5:=
  K1_14_2_2_7_2_5.proof
 theorem cut_seed_mass:K1_14_2_2_7.c2:=
- K1_14_2_2_7_2.of_children nmK3 nmK4 nmK8 nmK9 nmL0
-private theorem nmL1:K1_14_2_2_7_3.c1:=
+ K1_14_2_2_7_2.of_children nk0H nk0I nk0M nk0N nk0O
+private theorem nk0P:K1_14_2_2_7_3.c1:=
  K1_14_2_2_7_3_1.proof
-private theorem nmL5:K1_14_2_2_7_3.c2:=
+private theorem nk0T:K1_14_2_2_7_3.c2:=
  K1_14_2_2_7_3_2.proof
-private theorem nmM1:K1_14_2_2_7_3_3_1.c1:=
+private theorem nk0Z:K1_14_2_2_7_3_3_1.c1:=
  K1_14_2_2_7_3_3_1_1.proof
-private theorem nmM2:K1_14_2_2_7_3_3_1.c2:=
+private theorem nk00:K1_14_2_2_7_3_3_1.c2:=
  K1_14_2_2_7_3_3_1_2.proof
-private theorem nmM3:K1_14_2_2_7_3_3_1.c3:=
+private theorem nk01:K1_14_2_2_7_3_3_1.c3:=
  K1_14_2_2_7_3_3_1_3.proof
-private theorem nmM4:K1_14_2_2_7_3_3_1.c4:=
+private theorem nk02:K1_14_2_2_7_3_3_1.c4:=
  K1_14_2_2_7_3_3_1_4.proof
-private theorem nmM0:K1_14_2_2_7_3_3.c1:=
- K1_14_2_2_7_3_3_1.of_children nmM1 nmM2 nmM3 nmM4
-private theorem nmM5:K1_14_2_2_7_3_3.c2:=
+private theorem nk0Y:K1_14_2_2_7_3_3.c1:=
+ K1_14_2_2_7_3_3_1.of_children nk0Z nk00 nk01 nk02
+private theorem nk03:K1_14_2_2_7_3_3.c2:=
  K1_14_2_2_7_3_3_2.proof
-private theorem nmL9:K1_14_2_2_7_3.c3:=
- K1_14_2_2_7_3_3.of_children nmM0 nmM5
+private theorem nk0X:K1_14_2_2_7_3.c3:=
+ K1_14_2_2_7_3_3.of_children nk0Y nk03
 theorem cut_ordinate_mass:K1_14_2_2_7.c3:=
- K1_14_2_2_7_3.of_children nmL1 nmL5 nmL9
-private theorem nmM6:K1_14_2_2_7_4.c1:=
+ K1_14_2_2_7_3.of_children nk0P nk0T nk0X
+private theorem nk04:K1_14_2_2_7_4.c1:=
  K1_14_2_2_7_4_1.proof
-private theorem nmM7:K1_14_2_2_7_4.c2:=
+private theorem nk05:K1_14_2_2_7_4.c2:=
  K1_14_2_2_7_4_2.proof
-private theorem nmM8:K1_14_2_2_7_4.c3:=
+private theorem nk06:K1_14_2_2_7_4.c3:=
  K1_14_2_2_7_4_3.proof
-private theorem nmN0:K1_14_2_2_7_4_4.c1:=
+private theorem nk08:K1_14_2_2_7_4_4.c1:=
  K1_14_2_2_7_4_4_1.proof
-private theorem nmN1:K1_14_2_2_7_4_4.c2:=
+private theorem nk09:K1_14_2_2_7_4_4.c2:=
  K1_14_2_2_7_4_4_2.proof
-private theorem nmN2:K1_14_2_2_7_4_4.c3:=
+private theorem nk1a:K1_14_2_2_7_4_4.c3:=
  K1_14_2_2_7_4_4_3.proof
-private theorem nmN3:K1_14_2_2_7_4_4.c4:=
+private theorem nk1b:K1_14_2_2_7_4_4.c4:=
  K1_14_2_2_7_4_4_4.proof
-private theorem nmN4:K1_14_2_2_7_4_4.c5:=
+private theorem nk1c:K1_14_2_2_7_4_4.c5:=
  K1_14_2_2_7_4_4_5.proof
-private theorem nmN5:K1_14_2_2_7_4_4.c6:=
+private theorem nk1d:K1_14_2_2_7_4_4.c6:=
  K1_14_2_2_7_4_4_6.proof
-private theorem nmN7:K1_14_2_2_7_4_4_7.c1:=
+private theorem nk1f:K1_14_2_2_7_4_4_7.c1:=
  K1_14_2_2_7_4_4_7_1.proof
-private theorem nmN8:K1_14_2_2_7_4_4_7.c2:=
+private theorem nk1g:K1_14_2_2_7_4_4_7.c2:=
  K1_14_2_2_7_4_4_7_2.proof
-private theorem nmN6:K1_14_2_2_7_4_4.c7:=
- K1_14_2_2_7_4_4_7.of_children nmN7 nmN8
-private theorem nmN9:K1_14_2_2_7_4_4.c8:=
+private theorem nk1e:K1_14_2_2_7_4_4.c7:=
+ K1_14_2_2_7_4_4_7.of_children nk1f nk1g
+private theorem nk1h:K1_14_2_2_7_4_4.c8:=
  K1_14_2_2_7_4_4_8.proof
-private theorem nmM9:K1_14_2_2_7_4.c4:=
+private theorem nk07:K1_14_2_2_7_4.c4:=
  K1_14_2_2_7_4_4.of_children
-  nmN0 nmN1 nmN2 nmN3 nmN4 nmN5 nmN6 nmN9
+  nk08 nk09 nk1a nk1b nk1c nk1d nk1e nk1h
 theorem cut_constant_count:K1_14_2_2_7.c4:=
- K1_14_2_2_7_4.of_children nmM6 nmM7 nmM8 nmM9
+ K1_14_2_2_7_4.of_children nk04 nk05 nk06 nk07
 end
 section
-private theorem nmI6:K1_14_2_4_1_1.c1:=
+private theorem nk0q:K1_14_2_4_1_1.c1:=
  K1_14_2_4_1_1_1.proof
-private theorem nmI7:K1_14_2_4_1_1.c2:=
+private theorem nk0r:K1_14_2_4_1_1.c2:=
  K1_14_2_4_1_1_2.proof
-theorem ndk6:K1_14_2_4_1.c1:=
- K1_14_2_4_1_1.of_children nmI6 nmI7
-private theorem nmI8:K1_14_2_4_1_2.c1:=
+theorem nc5A:K1_14_2_4_1.c1:=
+ K1_14_2_4_1_1.of_children nk0q nk0r
+private theorem nk0s:K1_14_2_4_1_2.c1:=
  K1_14_2_4_1_2_1.proof
-private theorem nmI9:K1_14_2_4_1_2.c2:=
+private theorem nk0t:K1_14_2_4_1_2.c2:=
  K1_14_2_4_1_2_2.proof
-theorem ndk7:K1_14_2_4_1.c2:=
- K1_14_2_4_1_2.of_children nmI8 nmI9
-private theorem nmJ0:K1_14_2_4_1_3.c1:=
+theorem nc5B:K1_14_2_4_1.c2:=
+ K1_14_2_4_1_2.of_children nk0s nk0t
+private theorem nk0u:K1_14_2_4_1_3.c1:=
  K1_14_2_4_1_3_1.proof
-private theorem nmJ2:K1_14_2_4_1_3_2.c1:=
+private theorem nk0w:K1_14_2_4_1_3_2.c1:=
  K1_14_2_4_1_3_2_1.proof
-private theorem nmJ3:K1_14_2_4_1_3_2.c2:=
+private theorem nk0x:K1_14_2_4_1_3_2.c2:=
  K1_14_2_4_1_3_2_2.proof
-private theorem nmJ1:K1_14_2_4_1_3.c2:=
- K1_14_2_4_1_3_2.of_children nmJ2 nmJ3
-private theorem nmJ5:K1_14_2_4_1_3_3.c1:=
+private theorem nk0v:K1_14_2_4_1_3.c2:=
+ K1_14_2_4_1_3_2.of_children nk0w nk0x
+private theorem nk0z:K1_14_2_4_1_3_3.c1:=
  K1_14_2_4_1_3_3_1.proof
-private theorem nmJ6:K1_14_2_4_1_3_3.c2:=
+private theorem nk0A:K1_14_2_4_1_3_3.c2:=
  K1_14_2_4_1_3_3_2.proof
-private theorem nmJ7:K1_14_2_4_1_3_3.c3:=
+private theorem nk0B:K1_14_2_4_1_3_3.c3:=
  K1_14_2_4_1_3_3_3.proof
-private theorem nmJ4:K1_14_2_4_1_3.c3:=
- K1_14_2_4_1_3_3.of_children nmJ5 nmJ6 nmJ7
-theorem ndk8:K1_14_2_4_1.c3:=
- K1_14_2_4_1_3.of_children nmJ0 nmJ1 nmJ4
-private theorem nmJ8:K1_14_2_4_1_4.c1:=
+private theorem nk0y:K1_14_2_4_1_3.c3:=
+ K1_14_2_4_1_3_3.of_children nk0z nk0A nk0B
+theorem nc5C:K1_14_2_4_1.c3:=
+ K1_14_2_4_1_3.of_children nk0u nk0v nk0y
+private theorem nk0C:K1_14_2_4_1_4.c1:=
  K1_14_2_4_1_4_1.proof
-private theorem nmJ9:K1_14_2_4_1_4.c2:=
+private theorem nk0D:K1_14_2_4_1_4.c2:=
  K1_14_2_4_1_4_2.proof
-private theorem nmK0:K1_14_2_4_1_4.c3:=
+private theorem nk0E:K1_14_2_4_1_4.c3:=
  K1_14_2_4_1_4_3.proof
-theorem ndk9:K1_14_2_4_1.c4:=
- K1_14_2_4_1_4.of_children nmJ8 nmJ9 nmK0
-private theorem nmK1:K1_14_2_4_1_5.c1:=
+theorem nc5D:K1_14_2_4_1.c4:=
+ K1_14_2_4_1_4.of_children nk0C nk0D nk0E
+private theorem nk0F:K1_14_2_4_1_5.c1:=
  K1_14_2_4_1_5_1.proof
-private theorem nmK2:K1_14_2_4_1_5.c2:=
+private theorem nk0G:K1_14_2_4_1_5.c2:=
  K1_14_2_4_1_5_2.proof
-theorem ndl0:K1_14_2_4_1.c5:=
- K1_14_2_4_1_5.of_children nmK1 nmK2
-private theorem nmL2:K1_14_2_4_3_1.c1:=
+theorem nc5E:K1_14_2_4_1.c5:=
+ K1_14_2_4_1_5.of_children nk0F nk0G
+private theorem nk0Q:K1_14_2_4_3_1.c1:=
  K1_14_2_4_3_1_1.proof
-private theorem nmL3:K1_14_2_4_3_1.c2:=
+private theorem nk0R:K1_14_2_4_3_1.c2:=
  K1_14_2_4_3_1_2.proof
-private theorem nmL4:K1_14_2_4_3.c1:=
- K1_14_2_4_3_1.of_children nmL2 nmL3
-private theorem nmL6:K1_14_2_4_3_2.c1:=
+private theorem nk0S:K1_14_2_4_3.c1:=
+ K1_14_2_4_3_1.of_children nk0Q nk0R
+private theorem nk0U:K1_14_2_4_3_2.c1:=
  K1_14_2_4_3_2_1.proof
-private theorem nmL7:K1_14_2_4_3_2.c2:=
+private theorem nk0V:K1_14_2_4_3_2.c2:=
  K1_14_2_4_3_2_2.proof
-private theorem nmL8:K1_14_2_4_3.c2:=
- K1_14_2_4_3_2.of_children nmL6 nmL7
+private theorem nk0W:K1_14_2_4_3.c2:=
+ K1_14_2_4_3_2.of_children nk0U nk0V
 theorem root_embedding:K1_14_2_4.c3:=
- K1_14_2_4_3.of_children nmL4 nmL8
+ K1_14_2_4_3.of_children nk0S nk0W
 end
 end P0_10R.Bridge
 section
@@ -498,7 +498,7 @@ open K1 K1_14 K1_14_2 K1_14_2_4
 open K1_14_2_4_1
 open scoped Polynomial
 open K1_14_2_4_1 (chartEvaluation)
-open P0_10R.Bridge (ndk6 ndk7 ndk8 ndk9 ndl0)
+open P0_10R.Bridge (nc5A nc5B nc5C nc5D nc5E)
 private theorem generic_separability{C₀:ConstantSeeds} [Fact (Irreducible C₀)] {J g}
   (R:PrimitiveRoot C₀ J g)(hg:0<g)(hgp:g<p):
   (R.equation.map (insertX C₀)).Separable:=by
@@ -554,10 +554,10 @@ theorem regular_chart(T:Finset K)(z:K→K)(s:K→(Polynomial K))
  classical
  obtain⟨hJ,C₀,hC₀,hseed,hsf,hs,hyf,hy⟩:=hcurve
  let:Fact (Irreducible C₀):=⟨hC₀⟩
- obtain⟨R⟩:=ndk6 C₀ J g hJ hseed hsf hs hg
- obtain⟨n,A,t,hbase,hpoints,hroots⟩:=ndk7 C₀ J g R T z s hmark
- have hheight:=ndk8 C₀ J g H n R A hg hyf hy
- obtain⟨hdim,hslices⟩:=ndk9 C₀ J g H n R A hheight hyf hy
+ obtain⟨R⟩:=nc5A C₀ J g hJ hseed hsf hs hg
+ obtain⟨n,A,t,hbase,hpoints,hroots⟩:=nc5B C₀ J g R T z s hmark
+ have hheight:=nc5C C₀ J g H n R A hg hyf hy
+ obtain⟨hdim,hslices⟩:=nc5D C₀ J g H n R A hheight hyf hy
  let q:=chartResultant A.equation g
  let point (γ:K):=baseMark (z γ) (t γ)
  let U:=T.filter fun γ=>MvPolynomial.aeval (point γ) (parameterInclusion n q)≠0
@@ -571,7 +571,7 @@ theorem regular_chart(T:Finset K)(z:K→K)(s:K→(Polynomial K))
   hpt.mono (by
    intro γ hγ
    exact(Finset.mem_sdiff.mp hγ).1)
- have hbudget:=ndl0 n H (chartBase A) (RingHom.ker_isPrime (chartBaseMap A)) hheight q
+ have hbudget:=nc5E n H (chartBase A) (RingHom.ker_isPrime (chartBaseMap A)) hheight q
   (chartResultant_proper A hg hgp) (T \ U) point hbad_inj (by
    intro γ hγ
    obtain⟨hγT,hγU⟩:=Finset.mem_sdiff.mp hγ

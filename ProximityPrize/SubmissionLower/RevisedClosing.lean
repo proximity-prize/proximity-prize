@@ -2,9 +2,8 @@ import ProximityPrize.SubmissionLower.PeakBridge18
 import ProximityPrize.SubmissionLower.SparseRootLane
 import ProximityPrize.SubmissionLower.PeakLedger7114
 import ProximityPrize.SubmissionLower.PeakLots7114
-import ProximityPrize.SubmissionLower.RevisedEnrol
-import ProximityPrize.SubmissionLower.RevisedCredit
 import ProximityPrize.SubmissionLower.RevisedToll
+import ProximityPrize.SubmissionLower.RevisedCredit
 set_option Elab.async false
 set_option linter.all false
 set_option autoImplicit false
@@ -112,14 +111,14 @@ variable{g f:Decoders}{w:K}{t:Finset K}{r:I→K}
 variable{B V:Polynomial K}{a h m:ℕ}
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 18000
-def na60:Prop:=
+def nbB5:Prop:=
  ∀{g w t h m N rows i j},Scene g w t h m N rows i j →
   ∀cut,Assignment N ((panel h m).cost h*1000) (gateTime j) g w t cut →
   Nonempty (Report N ((panel h m).cost h*1000) (panel h m).slope (band h m) i j t cut)
-theorem exclude_reported_at(hcol:na60)(c:Chord r g t B V f a w)
+theorem exclude_reported_at(hcol:nbB5)(c:Chord r g t B V f a w)
   (hn:264940000000000000=t.card)
-  (agree:∀z∈t,178295≤(marks r (g z)).card)
-  (hl:1075≤h)(hu:h≤5547)(he:(a+953≤B.natDegree∧1075≤B.natDegree+a)∧h≤B.natDegree+a∧B.natDegree≤a+h)
+  (agree:∀z∈t,178286≤(marks r (g z)).card)
+  (hl:1108≤h)(hu:h≤5566)(he:(a+924≤B.natDegree∧1108≤B.natDegree+a)∧h≤B.natDegree+a∧B.natDegree≤a+h)
   (hm:m≤h)(pr:Catalog.Price5 g w t h m∧CommonLift g w t h m):False:=by
  have hd:=passage_at (by omega) hu c agree he hm pr.2
  obtain⟨hk,N,L,i,j,hw,hf,hz⟩:=open_five hd
@@ -130,16 +129,16 @@ theorem exclude_reported_at(hcol:na60)(c:Chord r g t B V f a w)
  exact ledger.bound sel hw hf (certified h m) hk (adjusted h m (by omega)) scene.data ⟨by omega,hu⟩ hn
 open Atlas71.Lift.Mixed7112
 open Koala73.Slices.Orbit.Paired7101 (extAt extdeg)
-theorem nmS2(hcol:na60)(c:Chord r g t B V f a w)
+theorem nk1Z(hcol:nbB5)(c:Chord r g t B V f a w)
   (hn:264940000000000000=t.card)
-  (agree:∀z∈t,178295≤(marks r (g z)).card)
-  (lo:a+953≤B.natDegree)(htop:1075≤B.natDegree+a)
-  (hi:B.natDegree≤a+5547):B.natDegree+a≤1256∧801≤distinctRoots B:=by
- by_cases far:1257≤B.natDegree+a
- · let h:=max 1257 (B.natDegree-a)
-   have hl:1257≤h:=by unfold h;omega
-   have hu:h≤5547:=by unfold h;omega
-   have he:(a+953≤B.natDegree∧1075≤B.natDegree+a) ∧
+  (agree:∀z∈t,178286≤(marks r (g z)).card)
+  (lo:a+924≤B.natDegree)(htop:1108≤B.natDegree+a)
+  (hi:B.natDegree≤a+5566):B.natDegree+a≤1293∧801≤distinctRoots B:=by
+ by_cases far:1294≤B.natDegree+a
+ · let h:=max 1294 (B.natDegree-a)
+   have hl:1294≤h:=by unfold h;omega
+   have hu:h≤5566:=by unfold h;omega
+   have he:(a+924≤B.natDegree∧1108≤B.natDegree+a) ∧
      h≤B.natDegree+a∧B.natDegree≤a+h:=by unfold h;omega
    obtain⟨m,hm,h5,lift⟩:=quintic_prices (h:=h) (by omega) hu c agree he
    exact(exclude_reported_at hcol c hn agree (by omega) hu he hm ⟨h5,.inl hl,lift⟩).elim
@@ -147,9 +146,9 @@ theorem nmS2(hcol:na60)(c:Chord r g t B V f a w)
  by_contra! small
  let k:=B.natDegree+a
  let n:=B.natDegree
- have hk:1075≤k:=htop
- have ht:k≤1256:=by unfold k;omega
- have ek:(a+953≤B.natDegree∧1075≤B.natDegree+a) ∧
+ have hk:1108≤k:=htop
+ have ht:k≤1293:=by unfold k;omega
+ have ek:(a+924≤B.natDegree∧1108≤B.natDegree+a) ∧
    k≤B.natDegree+a∧B.natDegree≤a+k:=by unfold k;omega
  have hnk:n≤k:=by unfold n k;omega
  have hab:B.natDegree+k≤a+2*n:=by unfold n k;omega

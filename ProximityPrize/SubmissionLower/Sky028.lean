@@ -1,14 +1,10 @@
-import ProximityPrize.SubmissionLower.CropWeight
 import ProximityPrize.SubmissionLower.CropPole
 import ProximityPrize.SubmissionLower.Sky022
-import ProximityPrize.SubmissionLower.LiftGate
-import ProximityPrize.SubmissionLower.LiftOrder
-import ProximityPrize.SubmissionLower.LegacyPart183
 set_option autoImplicit false
-section
 set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false
+section
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -131,9 +127,6 @@ end
 end Atlas71.Crop.Diag
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 15000
 set_option backward.isDefEq.respectTransparency false
@@ -555,9 +548,6 @@ end
 end Atlas71.Crop.Diag
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 3000000
 set_option synthInstance.maxHeartbeats 180000
 set_option maxSynthPendingDepth 16
@@ -607,9 +597,6 @@ end
 end Atlas71.Crop
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- AtlasTop71 -/
@@ -627,8 +614,8 @@ open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair Mar
  residueAt otherBlock seedInField)
 open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X
  hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2
- physical2 evalSeedAt evalAt2 sourceHasse2 nai6
- seedCoeff_coeff_eq nau1 forward2Raw)
+ physical2 evalSeedAt evalAt2 sourceHasse2 nam8
+ seedCoeff_coeff_eq naE7 forward2Raw)
 open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum
  triIndexSum triPhysical_codim_le)
 open Koala7000.Plucker
@@ -1020,7 +1007,7 @@ open MvPolynomial Finset
 open Koala7000.IsolatedJet22J (BaseField Poly4)
 open Koala7000.FloorBeforeFrob (Poly5 hasseZ5 hasseZ4 coeff_hasseZ5 coeff_hasseZ4
  hasseZ4_zero hasseZ5_add)
-open Koala7000.Bezout3Cap (nab7 nat5 naX2)
+open Koala7000.Bezout3Cap (nad8 naD6 na2w)
 open Koala7014.Bezout4Cap (HasCap4)
 open scoped Classical
 abbrev Jets5:=MvPolynomial (Fin 5) BaseField
@@ -1055,12 +1042,12 @@ lemma box5(hf:F.natDegree≤b∧ ∀i,HasCap4 (F.coeff i) ((d,t,u,w),a)){r:Fin 5
  rw[MvPolynomial.support_rename_of_injective (Fin.castSucc_injective 4)] at hs
  obtain⟨k,hk,rfl⟩:=Finset.mem_image.mp hs
  have h:=hf.2 i _ hk
- have hh:∀j:Fin 4,(nab7 k+Finsupp.single (4:Fin 5) i) j.castSucc=k j:=by
+ have hh:∀j:Fin 4,(nad8 k+Finsupp.single (4:Fin 5) i) j.castSucc=k j:=by
   intro j
-  rw[Finsupp.add_apply,nat5,Finsupp.single_eq_of_ne (show j.castSucc≠(4:Fin 5) from Fin.castSucc_ne_last j),add_zero]
- have hj:(nab7 k+Finsupp.single (4:Fin 5) i) 4=i:=by
-  rw[Finsupp.add_apply,naX2,Finsupp.single_eq_same,zero_add]
- let x:=nab7 k+Finsupp.single (4:Fin 5) i
+  rw[Finsupp.add_apply,naD6,Finsupp.single_eq_of_ne (show j.castSucc≠(4:Fin 5) from Fin.castSucc_ne_last j),add_zero]
+ have hj:(nad8 k+Finsupp.single (4:Fin 5) i) 4=i:=by
+  rw[Finsupp.add_apply,na2w,Finsupp.single_eq_same,zero_add]
+ let x:=nad8 k+Finsupp.single (4:Fin 5) i
  change x (0:Fin 4).castSucc+x (1:Fin 4).castSucc+x (2:Fin 4).castSucc≤d ∧
   x (2:Fin 4).castSucc≤u∧x (1:Fin 4).castSucc+2*x (2:Fin 4).castSucc≤w ∧
   x (3:Fin 4).castSucc≤a∧x 4≤b
@@ -1153,8 +1140,8 @@ open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair Mar
  residueAt otherBlock seedInField)
 open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X
  hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2
- physical2 evalSeedAt evalAt2 sourceHasse2 nai6
- seedCoeff_coeff_eq nau1 forward2Raw)
+ physical2 evalSeedAt evalAt2 sourceHasse2 nam8
+ seedCoeff_coeff_eq naE7 forward2Raw)
 open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum
  triIndexSum triPhysical_codim_le)
 open Koala7000.Plucker
@@ -1297,8 +1284,8 @@ open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair Mar
  residueAt otherBlock seedInField)
 open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X
  hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2
- physical2 evalSeedAt evalAt2 sourceHasse2 nai6
- seedCoeff_coeff_eq nau1 forward2Raw)
+ physical2 evalSeedAt evalAt2 sourceHasse2 nam8
+ seedCoeff_coeff_eq naE7 forward2Raw)
 open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum
  triIndexSum triPhysical_codim_le)
 open Koala7000.Plucker

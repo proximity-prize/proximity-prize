@@ -706,6 +706,8 @@ end
 end Merged_R6960RetainedSurfaceDimension
 end
 section
+set_option autoImplicit false
+section
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 set_option linter.all false
 set_option Elab.async false
@@ -1792,6 +1794,7 @@ end Lower6960.MarkedEvaluation
 end
 end Merged_R6960MarkedWordResidues
 end Merged_R6960MarkedWordResidues
+end
 end
 section
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.

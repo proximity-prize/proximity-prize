@@ -1,13 +1,17 @@
+-- Adapted from Mahmoud514, PR 1028, for the existing 71.19 volume checks at height 131994.
+import ProximityPrize.SubmissionLower.TiltMassMoments
 import ProximityPrize.SubmissionLower.TiltRim7113
+set_option Elab.async false
+set_option linter.all false
 private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
 private theorem Dp{p:Prop}(h:p:=by decide):p:=h
-section
 set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 4500000
 set_option maxRecDepth 30000
 set_option backward.isDefEq.respectTransparency false
+section
 noncomputable section
 namespace Aster71.Bevel.Tilt
 open Aster71.Contact MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
@@ -59,7 +63,7 @@ theorem facetNoSurplus(h:m+w+y≤a+4*z):
  refine sum_eq_zero ?_
  rintro ⟨i,j,b,r⟩ ht
  rw[mem_pocket] at ht
- change naU4 (height a w i j m-r-4*(z-b))=0
+ change na1U (height a w i j m-r-4*(z-b))=0
  have h₁:height a w i j m-r-4*(z-b)=0:=by
   unfold height
   omega
@@ -69,7 +73,7 @@ theorem facetNoSurplus(h:m+w+y≤a+4*z):
 theorem facetFee(hg:Guards a w z p R y m)(hr:Rim a w z p R m)
   (ha:Hinge.allowed a w z p m=true)
   (hc:m+w≤a+p+1)(ht:m+w≤a+2*z+4)(hs:m+w+y≤a+4*z)
-  (hp:naJ0 w z p R m=36*(C:ℤ))
+  (hp:naV1 w z p R m=36*(C:ℤ))
   (hv:Hinge.value a w z p m=12*((c+C+fastLine a w y m:ℕ):ℤ)):
   bill a w z p R (a+w-y) m=c:=by
  have h:=Hinge.bill_value (Hinge.allowed_scope ha)
@@ -91,12 +95,6 @@ end Aster71.Bevel.Tilt
 end
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 4500000
-set_option maxRecDepth 30000
-set_option backward.isDefEq.respectTransparency false
 namespace Aster71.Tickets.Fourth
 variable{a b c s e f v E G V:ℕ}
 def coinCount(e f c v:ℕ):=
@@ -467,32 +465,89 @@ end Aster71.Bevel.Tilt.Mix
 end
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 4500000
-set_option maxRecDepth 30000
-set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Bevel.Tilt.Mix
+open Aster71.Contact Finset Module
+open scoped Classical
+variable{k ι:Type} [Field k]
+def cutRidge:Cuts:=⟨35,40,59,64,71,81,by decide,by decide,by decide,by decide⟩
+theorem RidgeVolumeA:Tilt.volume 335 145 35 64 71 421 132178 (249*178286-0)=405371547893188:=
+ facetVolume Dp Dp Dp Kq
+theorem RidgeVolumeB:Tilt.volume 335 145 40 59 81 421 132178 (249*178286-0)=424355850779236:=
+ facetVolume Dp Dp Dp Kq
+theorem RidgeVolumeI:Tilt.volume 335 145 35 59 71 421 132178 (249*178286-0)=401209276883098:=
+ facetVolume Dp Dp Dp Kq
+theorem RidgeVolume:volume 335 145 cutRidge 421 132178 (249*178286-0)=428518121789326:=by
+ have h:=volumeSplit 335 145 cutRidge 421 132178 (249*178286-0)
+ rw[show cutRidge.z=35 from rfl,show cutRidge.zBound=40 from rfl,
+  show cutRidge.p=59 from rfl,show cutRidge.P=64 from rfl,
+  show cutRidge.r=71 from rfl,show cutRidge.R=81 from rfl,
+  RidgeVolumeA,RidgeVolumeB,RidgeVolumeI] at h
+ exact splitSolve h Kq
+theorem ne7I:Tilt.bill 335 145 35 64 71 421 249=1547058741:=by
+ have hg:Guards 335 145 35 64 71 59 249:=
+  ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
+   by decide,by decide,by decide,by decide⟩
+ have hr:Rim 335 145 35 64 71 249:=
+  ⟨by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+ have hbill:=facetFee (c:=1547058741) (C:=88489549) hg hr Dp Dp Dp Dp
+  Kq Kq
+ rw[show 335+145-59=421 from rfl] at hbill
+ exact hbill
+theorem ne7J:Tilt.bill 335 145 40 59 81 421 249=1618964205:=by
+ have hg:Guards 335 145 40 59 81 59 249:=
+  ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
+   by decide,by decide,by decide,by decide⟩
+ have hr:Rim 335 145 40 59 81 249:=
+  ⟨by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+ have hbill:=facetFee (c:=1618964205) (C:=21254545) hg hr Dp Dp Dp Dp
+  Kq Kq
+ rw[show 335+145-59=421 from rfl] at hbill
+ exact hbill
+theorem ne7K:Tilt.bill 335 145 35 59 71 421 249=1531381520:=by
+ have hg:Guards 335 145 35 59 71 59 249:=
+  ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
+   by decide,by decide,by decide,by decide⟩
+ have hr:Rim 335 145 35 59 71 249:=
+  ⟨by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+ have hbill:=facetFee (c:=1531381520) (C:=81110788) hg hr Dp Dp Dp Dp
+  Kq Kq
+ rw[show 335+145-59=421 from rfl] at hbill
+ exact hbill
+theorem nc0y:bill 335 145 cutRidge 421 249=1634641426:=by
+ have h:=billSplit 335 145 cutRidge 421 249
+ rw[show cutRidge.z=35 from rfl,show cutRidge.zBound=40 from rfl,
+  show cutRidge.p=59 from rfl,show cutRidge.P=64 from rfl,
+  show cutRidge.r=71 from rfl,show cutRidge.R=81 from rfl,
+  ne7I,ne7J,ne7K] at h
+ exact splitSolve h Kq
+theorem rankRidge[Fintype ι](pin msg:ι→k)(hi:Fintype.card ι=262144):
+  6679811982≤finrank k (vault pin msg 249 335 145 145 132178 (249*178286)):=
+ facetBound (cutFrame:=cutRidge) pin msg hi Dp nc0y RidgeVolume Kq
+end Aster71.Bevel.Tilt.Mix
+end
+end
+section
 noncomputable section
 namespace Aster71.Bevel.Tilt.Mix
 open Aster71.Contact Finset Module
 open scoped Classical
 variable{k ι:Type} [Field k]
 def cutSeed:Cuts:=⟨26,30,46,49,52,61,by decide,by decide,by decide,by decide⟩
-theorem SeedVolumeA:Tilt.volume 251 109 26 49 52 314 132023 (186*178295-0)=96840626862546:=
+theorem SeedVolumeA:Tilt.volume 251 109 26 49 52 314 131994 (186*178286-0)=96859440996468:=
  facetVolume Dp Dp Dp Kq
-theorem SeedVolumeB:Tilt.volume 251 109 30 46 61 314 132023 (186*178295-0)=103765017942876:=
+theorem SeedVolumeB:Tilt.volume 251 109 30 46 61 314 131994 (186*178286-0)=103785138071208:=
  facetVolume Dp Dp Dp Kq
-theorem SeedVolumeI:Tilt.volume 251 109 26 46 52 314 132023 (186*178295-0)=96366132888820:=
+theorem SeedVolumeI:Tilt.volume 251 109 26 46 52 314 131994 (186*178286-0)=96384847481256:=
  facetVolume Dp Dp Dp Kq
-theorem SeedVolume:volume 251 109 cutSeed 314 132023 (186*178295-0)=104239511916602:=by
- have h:=volumeSplit 251 109 cutSeed 314 132023 (186*178295-0)
+theorem SeedVolume:volume 251 109 cutSeed 314 131994 (186*178286-0)=104259731586420:=by
+ have h:=volumeSplit 251 109 cutSeed 314 131994 (186*178286-0)
  rw[show cutSeed.z=26 from rfl,show cutSeed.zBound=30 from rfl,
   show cutSeed.p=46 from rfl,show cutSeed.P=49 from rfl,
   show cutSeed.r=52 from rfl,show cutSeed.R=61 from rfl,
   SeedVolumeA,SeedVolumeB,SeedVolumeI] at h
  exact splitSolve h Kq
-theorem nf6t:Tilt.bill 251 109 26 49 52 314 186=369612185:=by
+theorem ne7Y:Tilt.bill 251 109 26 49 52 314 186=369612185:=by
  have hg:Guards 251 109 26 49 52 46 186:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -502,7 +557,7 @@ theorem nf6t:Tilt.bill 251 109 26 49 52 314 186=369612185:=by
   Kq Kq
  rw[show 251+109-46=314 from rfl] at hbill
  exact hbill
-theorem nf6u:Tilt.bill 251 109 30 46 61 314 186=395770736:=by
+theorem ne7Z:Tilt.bill 251 109 30 46 61 314 186=395770736:=by
  have hg:Guards 251 109 30 46 61 46 186:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -512,7 +567,7 @@ theorem nf6u:Tilt.bill 251 109 30 46 61 314 186=395770736:=by
   Kq Kq
  rw[show 251+109-46=314 from rfl] at hbill
  exact hbill
-theorem nf6v:Tilt.bill 251 109 26 46 52 314 186=367816583:=by
+theorem ne70:Tilt.bill 251 109 26 46 52 314 186=367816583:=by
  have hg:Guards 251 109 26 46 52 46 186:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -522,28 +577,28 @@ theorem nf6v:Tilt.bill 251 109 26 46 52 314 186=367816583:=by
   Kq Kq
  rw[show 251+109-46=314 from rfl] at hbill
  exact hbill
-theorem nf6s:bill 251 109 cutSeed 314 186=397566338:=by
+theorem ne7X:bill 251 109 cutSeed 314 186=397566338:=by
  have h:=billSplit 251 109 cutSeed 314 186
  rw[show cutSeed.z=26 from rfl,show cutSeed.zBound=30 from rfl,
   show cutSeed.p=46 from rfl,show cutSeed.P=49 from rfl,
   show cutSeed.r=52 from rfl,show cutSeed.R=61 from rfl,
-  nf6t,nf6u,nf6v] at h
+  ne7Y,ne7Z,ne70] at h
  exact splitSolve h Kq
 def cutLeft:Cuts:=⟨21,24,36,39,42,49,by decide,by decide,by decide,by decide⟩
-theorem LeftVolumeA:Tilt.volume 198 87 21 39 42 249 132023 (147*178295-0)=31652544338199:=
+theorem LeftVolumeA:Tilt.volume 198 87 21 39 42 249 131994 (147*178286-0)=31658701437030:=
  facetVolume Dp Dp Dp Kq
-theorem LeftVolumeB:Tilt.volume 198 87 24 36 49 249 132023 (147*178295-0)=33548032836456:=
+theorem LeftVolumeB:Tilt.volume 198 87 24 36 49 249 131994 (147*178286-0)=33554543563248:=
  facetVolume Dp Dp Dp Kq
-theorem LeftVolumeI:Tilt.volume 198 87 21 36 42 249 132023 (147*178295-0)=31405164515691:=
+theorem LeftVolumeI:Tilt.volume 198 87 21 36 42 249 131994 (147*178286-0)=31411269814242:=
  facetVolume Dp Dp Dp Kq
-theorem LeftVolume:volume 198 87 cutLeft 249 132023 (147*178295-0)=33795412658964:=by
- have h:=volumeSplit 198 87 cutLeft 249 132023 (147*178295-0)
+theorem LeftVolume:volume 198 87 cutLeft 249 131994 (147*178286-0)=33801975186036:=by
+ have h:=volumeSplit 198 87 cutLeft 249 131994 (147*178286-0)
  rw[show cutLeft.z=21 from rfl,show cutLeft.zBound=24 from rfl,
   show cutLeft.p=36 from rfl,show cutLeft.P=39 from rfl,
   show cutLeft.r=42 from rfl,show cutLeft.R=49 from rfl,
   LeftVolumeA,LeftVolumeB,LeftVolumeI] at h
  exact splitSolve h Kq
-theorem nf53:Tilt.bill 198 87 21 39 42 249 147=121007357:=by
+theorem ne7z:Tilt.bill 198 87 21 39 42 249 147=121007357:=by
  have hg:Guards 198 87 21 39 42 36 147:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -553,7 +608,7 @@ theorem nf53:Tilt.bill 198 87 21 39 42 249 147=121007357:=by
   Kq Kq
  rw[show 198+87-36=249 from rfl] at hbill
  exact hbill
-theorem nf54:Tilt.bill 198 87 24 36 49 249 147=128181475:=by
+theorem ne7A:Tilt.bill 198 87 24 36 49 249 147=128181475:=by
  have hg:Guards 198 87 24 36 49 36 147:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -563,7 +618,7 @@ theorem nf54:Tilt.bill 198 87 24 36 49 249 147=128181475:=by
   Kq Kq
  rw[show 198+87-36=249 from rfl] at hbill
  exact hbill
-theorem nf55:Tilt.bill 198 87 21 36 42 249 147=120071440:=by
+theorem ne7B:Tilt.bill 198 87 21 36 42 249 147=120071440:=by
  have hg:Guards 198 87 21 36 42 36 147:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -573,28 +628,28 @@ theorem nf55:Tilt.bill 198 87 21 36 42 249 147=120071440:=by
   Kq Kq
  rw[show 198+87-36=249 from rfl] at hbill
  exact hbill
-theorem nf52:bill 198 87 cutLeft 249 147=129117392:=by
+theorem ne7y:bill 198 87 cutLeft 249 147=129117392:=by
  have h:=billSplit 198 87 cutLeft 249 147
  rw[show cutLeft.z=21 from rfl,show cutLeft.zBound=24 from rfl,
   show cutLeft.p=36 from rfl,show cutLeft.P=39 from rfl,
   show cutLeft.r=42 from rfl,show cutLeft.R=49 from rfl,
-  nf53,nf54,nf55] at h
+  ne7z,ne7A,ne7B] at h
  exact splitSolve h Kq
 def cutRight:Cuts:=⟨20,23,35,38,40,47,by decide,by decide,by decide,by decide⟩
-theorem RightVolumeA:Tilt.volume 197 84 20 38 40 247 132023 (147*178295-132023)=28490397979640:=
+theorem RightVolumeA:Tilt.volume 197 84 20 38 40 247 131994 (147*178286-131994)=28495935648060:=
  facetVolume Dp Dp Dp Kq
-theorem RightVolumeB:Tilt.volume 197 84 23 35 47 247 132023 (147*178295-132023)=30443394337331:=
+theorem RightVolumeB:Tilt.volume 197 84 23 35 47 247 131994 (147*178286-131994)=30449297823786:=
  facetVolume Dp Dp Dp Kq
-theorem RightVolumeI:Tilt.volume 197 84 20 35 40 247 132023 (147*178295-132023)=28300526016566:=
+theorem RightVolumeI:Tilt.volume 197 84 20 35 40 247 131994 (147*178286-131994)=28306024074780:=
  facetVolume Dp Dp Dp Kq
-theorem RightVolume:volume 197 84 cutRight 247 132023 (147*178295-132023)=30633266300405:=by
- have h:=volumeSplit 197 84 cutRight 247 132023 (147*178295-132023)
+theorem RightVolume:volume 197 84 cutRight 247 131994 (147*178286-131994)=30639209397066:=by
+ have h:=volumeSplit 197 84 cutRight 247 131994 (147*178286-131994)
  rw[show cutRight.z=20 from rfl,show cutRight.zBound=23 from rfl,
   show cutRight.p=35 from rfl,show cutRight.P=38 from rfl,
   show cutRight.r=40 from rfl,show cutRight.R=47 from rfl,
   RightVolumeA,RightVolumeB,RightVolumeI] at h
  exact splitSolve h Kq
-theorem nf6p:Tilt.bill 197 84 20 38 40 247 147=110275454:=by
+theorem ne7U:Tilt.bill 197 84 20 38 40 247 147=110275454:=by
  have hg:Guards 197 84 20 38 40 34 147:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -604,7 +659,7 @@ theorem nf6p:Tilt.bill 197 84 20 38 40 247 147=110275454:=by
   Kq Kq
  rw[show 197+84-34=247 from rfl] at hbill
  exact hbill
-theorem nf6q:Tilt.bill 197 84 23 35 47 247 147=117763182:=by
+theorem ne7V:Tilt.bill 197 84 23 35 47 247 147=117763182:=by
  have hg:Guards 197 84 23 35 47 34 147:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -614,7 +669,7 @@ theorem nf6q:Tilt.bill 197 84 23 35 47 247 147=117763182:=by
   Kq Kq
  rw[show 197+84-34=247 from rfl] at hbill
  exact hbill
-theorem nf6r:Tilt.bill 197 84 20 35 40 247 147=109547381:=by
+theorem ne7W:Tilt.bill 197 84 20 35 40 247 147=109547381:=by
  have hg:Guards 197 84 20 35 40 34 147:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -624,14 +679,14 @@ theorem nf6r:Tilt.bill 197 84 20 35 40 247 147=109547381:=by
   Kq Kq
  rw[show 197+84-34=247 from rfl] at hbill
  exact hbill
-theorem nf6o:bill 197 84 cutRight 247 147=118491255:=by
+theorem ne7T:bill 197 84 cutRight 247 147=118491255:=by
  have h:=billSplit 197 84 cutRight 247 147
  rw[show cutRight.z=20 from rfl,show cutRight.zBound=23 from rfl,
   show cutRight.p=35 from rfl,show cutRight.P=38 from rfl,
   show cutRight.r=40 from rfl,show cutRight.R=47 from rfl,
-  nf6p,nf6q,nf6r] at h
+  ne7U,ne7V,ne7W] at h
  exact splitSolve h Kq
-theorem nf6l:Tilt.bill 197 84 20 38 40 247 143=103121953:=by
+theorem ne7Q:Tilt.bill 197 84 20 38 40 247 143=103121953:=by
  have hg:Guards 197 84 20 38 40 34 143:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -641,7 +696,7 @@ theorem nf6l:Tilt.bill 197 84 20 38 40 247 143=103121953:=by
   Kq Kq
  rw[show 197+84-34=247 from rfl] at hbill
  exact hbill
-theorem nf6m:Tilt.bill 197 84 23 35 47 247 143=110120955:=by
+theorem ne7R:Tilt.bill 197 84 23 35 47 247 143=110120955:=by
  have hg:Guards 197 84 23 35 47 34 143:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -651,7 +706,7 @@ theorem nf6m:Tilt.bill 197 84 23 35 47 247 143=110120955:=by
   Kq Kq
  rw[show 197+84-34=247 from rfl] at hbill
  exact hbill
-theorem nf6n:Tilt.bill 197 84 20 35 40 247 143=102442666:=by
+theorem ne7S:Tilt.bill 197 84 20 35 40 247 143=102442666:=by
  have hg:Guards 197 84 20 35 40 34 143:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -661,14 +716,14 @@ theorem nf6n:Tilt.bill 197 84 20 35 40 247 143=102442666:=by
   Kq Kq
  rw[show 197+84-34=247 from rfl] at hbill
  exact hbill
-theorem nf6k:bill 197 84 cutRight 247 143=110800242:=by
+theorem ne7P:bill 197 84 cutRight 247 143=110800242:=by
  have h:=billSplit 197 84 cutRight 247 143
  rw[show cutRight.z=20 from rfl,show cutRight.zBound=23 from rfl,
   show cutRight.p=35 from rfl,show cutRight.P=38 from rfl,
   show cutRight.r=40 from rfl,show cutRight.R=47 from rfl,
-  nf6l,nf6m,nf6n] at h
+  ne7Q,ne7R,ne7S] at h
  exact splitSolve h Kq
-theorem nf6h:Tilt.bill 197 84 20 38 40 247 142=101374147:=by
+theorem ne7M:Tilt.bill 197 84 20 38 40 247 142=101374147:=by
  have hg:Guards 197 84 20 38 40 34 142:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -678,7 +733,7 @@ theorem nf6h:Tilt.bill 197 84 20 38 40 247 142=101374147:=by
   Kq Kq
  rw[show 197+84-34=247 from rfl] at hbill
  exact hbill
-theorem nf6i:Tilt.bill 197 84 23 35 47 247 142=108253685:=by
+theorem ne7N:Tilt.bill 197 84 23 35 47 247 142=108253685:=by
  have hg:Guards 197 84 23 35 47 34 142:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -688,7 +743,7 @@ theorem nf6i:Tilt.bill 197 84 23 35 47 247 142=108253685:=by
   Kq Kq
  rw[show 197+84-34=247 from rfl] at hbill
  exact hbill
-theorem nf6j:Tilt.bill 197 84 20 35 40 247 142=100706764:=by
+theorem ne7O:Tilt.bill 197 84 20 35 40 247 142=100706764:=by
  have hg:Guards 197 84 20 35 40 34 142:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -698,43 +753,37 @@ theorem nf6j:Tilt.bill 197 84 20 35 40 247 142=100706764:=by
   Kq Kq
  rw[show 197+84-34=247 from rfl] at hbill
  exact hbill
-theorem nf6g:bill 197 84 cutRight 247 142=108921068:=by
+theorem ne7L:bill 197 84 cutRight 247 142=108921068:=by
  have h:=billSplit 197 84 cutRight 247 142
  rw[show cutRight.z=20 from rfl,show cutRight.zBound=23 from rfl,
   show cutRight.p=35 from rfl,show cutRight.P=38 from rfl,
   show cutRight.r=40 from rfl,show cutRight.R=47 from rfl,
-  nf6h,nf6i,nf6j] at h
+  ne7M,ne7N,ne7O] at h
  exact splitSolve h Kq
 end Aster71.Bevel.Tilt.Mix
 end
 end
 section
-set_option linter.all false
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 4500000
-set_option maxRecDepth 30000
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace Aster71.Bevel.Tilt.Mix
 open Aster71.Contact Finset Module
 open scoped Classical
 variable{k ι:Type} [Field k]
 def cuttowerLarge:Cuts:=⟨15903,18369,25880,28475,31807,36738,by decide,by decide,by decide,by decide⟩
-theorem towerLargeVolumeA:Tilt.volume 144500 63000 15903 28475 31807 182707 132023 (107381*178295-0)=5835307021980973247718318577:=
- facetVolume Dp Dp Dp Kq
-theorem towerLargeVolumeB:Tilt.volume 144500 63000 18369 25880 36738 182707 132023 (107381*178295-0)=6070334981832854224488055520:=
- facetVolume Dp Dp Dp Kq
-theorem towerLargeVolumeI:Tilt.volume 144500 63000 15903 25880 31807 182707 132023 (107381*178295-0)=5767464454569084895231835497:=
- facetVolume Dp Dp Dp Kq
-theorem towerLargeVolume:volume 144500 63000 cuttowerLarge 182707 132023 (107381*178295-0)=6138177549244742576974538600:=by
- have h:=volumeSplit 144500 63000 cuttowerLarge 182707 132023 (107381*178295-0)
+theorem towerLargeVolumeA:Tilt.volume 144500 63000 15903 28475 31807 182707 131994 (107381*178286-0)=5836441958866051346472517922:=
+ Tilt.SharedMoments.volume_eq Dp Dp Dp Tilt.SharedMoments.largeA
+theorem towerLargeVolumeB:Tilt.volume 144500 63000 18369 25880 36738 182707 131994 (107381*178286-0)=6071512448785760187642759288:=
+ Tilt.SharedMoments.volume_eq Dp Dp Dp Tilt.SharedMoments.largeB
+theorem towerLargeVolumeI:Tilt.volume 144500 63000 15903 25880 31807 182707 131994 (107381*178286-0)=5768585383571382717472069082:=
+ Tilt.SharedMoments.volume_eq Dp Dp Dp Tilt.SharedMoments.largeI
+theorem towerLargeVolume:volume 144500 63000 cuttowerLarge 182707 131994 (107381*178286-0)=6139369024080428816643208128:=by
+ have h:=volumeSplit 144500 63000 cuttowerLarge 182707 131994 (107381*178286-0)
  rw[show cuttowerLarge.z=15903 from rfl,show cuttowerLarge.zBound=18369 from rfl,
   show cuttowerLarge.p=25880 from rfl,show cuttowerLarge.P=28475 from rfl,
   show cuttowerLarge.r=31807 from rfl,show cuttowerLarge.R=36738 from rfl,
   towerLargeVolumeA,towerLargeVolumeB,towerLargeVolumeI] at h
  exact splitSolve h Kq
-theorem nB5B:Tilt.bill 144500 63000 15903 28475 31807 182707 107381=22114896379218127456188:=by
+theorem nC5u:Tilt.bill 144500 63000 15903 28475 31807 182707 107381=22114896379218127456188:=by
  have hg:Guards 144500 63000 15903 28475 31807 24793 107381:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -744,7 +793,7 @@ theorem nB5B:Tilt.bill 144500 63000 15903 28475 31807 182707 107381=221148963792
   Kq Kq
  rw[show 144500+63000-24793=182707 from rfl] at hbill
  exact hbill
-theorem nB5C:Tilt.bill 144500 63000 18369 25880 36738 182707 107381=23002916918616683579814:=by
+theorem nC5v:Tilt.bill 144500 63000 18369 25880 36738 182707 107381=23002916918616683579814:=by
  have hg:Guards 144500 63000 18369 25880 36738 24793 107381:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -754,7 +803,7 @@ theorem nB5C:Tilt.bill 144500 63000 18369 25880 36738 182707 107381=230029169186
   Kq Kq
  rw[show 144500+63000-24793=182707 from rfl] at hbill
  exact hbill
-theorem nB5D:Tilt.bill 144500 63000 15903 25880 31807 182707 107381=21859941655079761102779:=by
+theorem nC5w:Tilt.bill 144500 63000 15903 25880 31807 182707 107381=21859941655079761102779:=by
  have hg:Guards 144500 63000 15903 25880 31807 24793 107381:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -764,31 +813,31 @@ theorem nB5D:Tilt.bill 144500 63000 15903 25880 31807 182707 107381=218599416550
   Kq Kq
  rw[show 144500+63000-24793=182707 from rfl] at hbill
  exact hbill
-theorem nfp3:bill 144500 63000 cuttowerLarge 182707 107381=23257871642755049933223:=by
+theorem nez1:bill 144500 63000 cuttowerLarge 182707 107381=23257871642755049933223:=by
  have h:=billSplit 144500 63000 cuttowerLarge 182707 107381
  rw[show cuttowerLarge.z=15903 from rfl,show cuttowerLarge.zBound=18369 from rfl,
   show cuttowerLarge.p=25880 from rfl,show cuttowerLarge.P=28475 from rfl,
   show cuttowerLarge.r=31807 from rfl,show cuttowerLarge.R=36738 from rfl,
-  nB5B,nB5C,nB5D] at h
+  nC5u,nC5v,nC5w] at h
  exact splitSolve h Kq
 theorem towerLarge[Fintype ι](pin msg:ι→k)(hi:Fintype.card ι=262144):
-  41266045326362767279728488≤finrank k (vault pin msg 107381 144500 63000 63000 132023 (107381*178295)):=
- facetBound (cutFrame:=cuttowerLarge) pin msg hi Dp nfp3 towerLargeVolume Kq
+  42457520162049006948398016≤finrank k (vault pin msg 107381 144500 63000 63000 131994 (107381*178286)):=
+ facetBound (cutFrame:=cuttowerLarge) pin msg hi Dp nez1 towerLargeVolume Kq
 def cuttowerSmall:Cuts:=⟨840,955,1320,1481,1680,1910,by decide,by decide,by decide,by decide⟩
-theorem towerSmallVolumeA:Tilt.volume 7619 3284 840 1481 1680 9622 132023 (5656*178295-0)=2328924049955702097367:=
- facetVolume Dp Dp Dp Kq
-theorem towerSmallVolumeB:Tilt.volume 7619 3284 955 1320 1910 9622 132023 (5656*178295-0)=2390448548149096389861:=
- facetVolume Dp Dp Dp Kq
-theorem towerSmallVolumeI:Tilt.volume 7619 3284 840 1320 1680 9622 132023 (5656*178295-0)=2290095267856232975957:=
- facetVolume Dp Dp Dp Kq
-theorem towerSmallVolume:volume 7619 3284 cuttowerSmall 9622 132023 (5656*178295-0)=2429277330248565511271:=by
- have h:=volumeSplit 7619 3284 cuttowerSmall 9622 132023 (5656*178295-0)
+theorem towerSmallVolumeA:Tilt.volume 7619 3284 840 1481 1680 9622 131994 (5656*178286-0)=2329376253944866380730:=
+ Tilt.SharedMoments.volume_eq Dp Dp Dp Tilt.SharedMoments.smallA
+theorem towerSmallVolumeB:Tilt.volume 7619 3284 955 1320 1910 9622 131994 (5656*178286-0)=2390911424005465012622:=
+ Tilt.SharedMoments.volume_eq Dp Dp Dp Tilt.SharedMoments.smallB
+theorem towerSmallVolumeI:Tilt.volume 7619 3284 840 1320 1680 9622 131994 (5656*178286-0)=2290539501271948047310:=
+ Tilt.SharedMoments.volume_eq Dp Dp Dp Tilt.SharedMoments.smallI
+theorem towerSmallVolume:volume 7619 3284 cuttowerSmall 9622 131994 (5656*178286-0)=2429748176678383346042:=by
+ have h:=volumeSplit 7619 3284 cuttowerSmall 9622 131994 (5656*178286-0)
  rw[show cuttowerSmall.z=840 from rfl,show cuttowerSmall.zBound=955 from rfl,
   show cuttowerSmall.p=1320 from rfl,show cuttowerSmall.P=1481 from rfl,
   show cuttowerSmall.r=1680 from rfl,show cuttowerSmall.R=1910 from rfl,
   towerSmallVolumeA,towerSmallVolumeB,towerSmallVolumeI] at h
  exact splitSolve h Kq
-theorem nB5E:Tilt.bill 7619 3284 840 1481 1680 9622 5656=8828102351078527:=by
+theorem nC5x:Tilt.bill 7619 3284 840 1481 1680 9622 5656=8828102351078527:=by
  have hg:Guards 7619 3284 840 1481 1680 1281 5656:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -798,7 +847,7 @@ theorem nB5E:Tilt.bill 7619 3284 840 1481 1680 9622 5656=8828102351078527:=by
   Kq Kq
  rw[show 7619+3284-1281=9622 from rfl] at hbill
  exact hbill
-theorem nB5F:Tilt.bill 7619 3284 955 1320 1910 9622 5656=9061630766044181:=by
+theorem nC5y:Tilt.bill 7619 3284 955 1320 1910 9622 5656=9061630766044181:=by
  have hg:Guards 7619 3284 955 1320 1910 1281 5656:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -808,7 +857,7 @@ theorem nB5F:Tilt.bill 7619 3284 955 1320 1910 9622 5656=9061630766044181:=by
   Kq Kq
  rw[show 7619+3284-1281=9622 from rfl] at hbill
  exact hbill
-theorem nB5G:Tilt.bill 7619 3284 840 1320 1680 9622 5656=8682458343698355:=by
+theorem nC5z:Tilt.bill 7619 3284 840 1320 1680 9622 5656=8682458343698355:=by
  have hg:Guards 7619 3284 840 1320 1680 1281 5656:=
   ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
    by decide,by decide,by decide,by decide⟩
@@ -818,16 +867,16 @@ theorem nB5G:Tilt.bill 7619 3284 840 1320 1680 9622 5656=8682458343698355:=by
   Kq Kq
  rw[show 7619+3284-1281=9622 from rfl] at hbill
  exact hbill
-theorem nfp4:bill 7619 3284 cuttowerSmall 9622 5656=9207274773424353:=by
+theorem nez2:bill 7619 3284 cuttowerSmall 9622 5656=9207274773424353:=by
  have h:=billSplit 7619 3284 cuttowerSmall 9622 5656
  rw[show cuttowerSmall.z=840 from rfl,show cuttowerSmall.zBound=955 from rfl,
   show cuttowerSmall.p=1320 from rfl,show cuttowerSmall.P=1481 from rfl,
   show cuttowerSmall.r=1680 from rfl,show cuttowerSmall.R=1910 from rfl,
-  nB5E,nB5F,nB5G] at h
+  nC5x,nC5y,nC5z] at h
  exact splitSolve h Kq
 theorem towerSmall[Fintype ι](pin msg:ι→k)(hi:Fintype.card ι=262144):
-  15645492044011918439≤finrank k (vault pin msg 5656 7619 3284 3284 132023 (5656*178295)):=
- facetBound (cutFrame:=cuttowerSmall) pin msg hi Dp nfp4 towerSmallVolume Kq
+  16116338473829753210≤finrank k (vault pin msg 5656 7619 3284 3284 131994 (5656*178286)):=
+ facetBound (cutFrame:=cuttowerSmall) pin msg hi Dp nez2 towerSmallVolume Kq
 end Aster71.Bevel.Tilt.Mix
 end
 end

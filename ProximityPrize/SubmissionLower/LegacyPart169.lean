@@ -15,7 +15,7 @@ open K1_13_6_2 (GeoJets5)
 open K1_13_6_2_4 (Exponent DimLE sectionIdeal pointIdeal dim_le_after_section)
 open K1_13_6_2_4_1 (Grade positiveDiagonal positiveDiagonal_apply unitGrade squarefree forms_of_counts line line_eval squarefree_degree)
 open Low48BentCycle (Family diagonalExponents mixedDegree gradedIdeal diagonalIdeal gradedIdeal_homogeneous mixedDegree_eq properCut mixedDegree_nonneg diagonal_hilbert gradedIdeal_degree_le line_of_diagonal_agreement)
-open Koala7000.IsolatedJet22J (p7000 BaseField Poly4 RatZ Poly3Z toPoly3Z Support3Cap na62)
+open Koala7000.IsolatedJet22J (p7000 BaseField Poly4 RatZ Poly3Z toPoly3Z Support3Cap nbB7)
 open scoped BigOperators Pointwise
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 24000
@@ -35,28 +35,28 @@ private lemma mapDomain_castSucc_apply(m:Fin 4 →₀ ℕ)(i:Fin 4):
    refine Finset.sum_eq_zero fun j hj=> ?_
    have hji:j≠i:=fun h=>hi (h ▸ hj)
    exact Finsupp.single_eq_of_ne (fun h=>hji (Fin.castSucc_injective 4 h).symm)
-def nab7:(Fin 4 →₀ ℕ) ↪ Exponent where
+def nad8:(Fin 4 →₀ ℕ) ↪ Exponent where
  toFun m:=Finsupp.mapDomain Fin.castSucc m
  inj':=by
   intro a b h
   ext i
   have hi:=congrArg (fun f:Exponent=>f i.castSucc) h
   simpa only[mapDomain_castSucc_apply] using hi
-lemma nat5(m:Fin 4 →₀ ℕ)(i:Fin 4):
-  nab7 m i.castSucc=m i:=
+lemma naD6(m:Fin 4 →₀ ℕ)(i:Fin 4):
+  nad8 m i.castSucc=m i:=
  mapDomain_castSucc_apply m i
-lemma naX2(m:Fin 4 →₀ ℕ):nab7 m 4=0:=by
+lemma na2w(m:Fin 4 →₀ ℕ):nad8 m 4=0:=by
  change Finsupp.mapDomain Fin.castSucc m (Fin.last 4)=0
  exact Finsupp.mapDomain_of_notMem_range m (Fin.last 4) (by
   rintro ⟨i,hi⟩
   have:=congrArg Fin.val hi
   simp only[Fin.val_castSucc,Fin.val_last] at this
   omega)
-lemma naX3:nab7 0=0:=Finsupp.mapDomain_zero (f:=Fin.castSucc)
-lemma na5H(m n:Fin 4 →₀ ℕ):nab7 (m+n)=nab7 m+nab7 n:=
+lemma na2x:nad8 0=0:=Finsupp.mapDomain_zero (f:=Fin.castSucc)
+lemma nbp4(m n:Fin 4 →₀ ℕ):nad8 (m+n)=nad8 m+nad8 n:=
  Finsupp.mapDomain_add
-lemma naZ8(i:Fin 4)(k:ℕ):
-  nab7 (Finsupp.single i k)=Finsupp.single i.castSucc k:=
+lemma na5W(i:Fin 4)(k:ℕ):
+  nad8 (Finsupp.single i k)=Finsupp.single i.castSucc k:=
  Finsupp.mapDomain_single
 def toGeo5:Poly4 →+* GeoJets5:=
  (MvPolynomial.rename Fin.castSucc).toRingHom.comp
@@ -65,7 +65,7 @@ def proj54:GeoJets5 →ₐ[GeoField] MvPolynomial (Fin 4) GeoField:=
  MvPolynomial.aeval (Fin.lastCases 0 MvPolynomial.X)
 def ext5(I:Ideal Poly4):Ideal GeoJets5:=
  I.map toGeo5⊔Ideal.span {MvPolynomial.X (4:Fin 5)}
-lemma na1y(f:Poly4):
+lemma na7J(f:Poly4):
   proj54 (toGeo5 f)=MvPolynomial.map (algebraMap BaseField GeoField) f:=by
  induction f using MvPolynomial.induction_on with
  | C c=>simp[proj54,toGeo5]
@@ -74,10 +74,10 @@ lemma na1y(f:Poly4):
   rw[map_mul,map_mul,map_mul,hp]
   congr 1
   simp[toGeo5,proj54,Fin.lastCases_castSucc]
-lemma na2n:proj54 (MvPolynomial.X (4:Fin 5))=0:=by
+lemma na8O:proj54 (MvPolynomial.X (4:Fin 5))=0:=by
  change proj54 (MvPolynomial.X (Fin.last 4))=0
  rw[proj54,MvPolynomial.aeval_X,Fin.lastCases_last]
-lemma na1x(g:MvPolynomial (Fin 4) GeoField):
+lemma na7I(g:MvPolynomial (Fin 4) GeoField):
   proj54 (MvPolynomial.rename Fin.castSucc g)=g:=by
  induction g using MvPolynomial.induction_on with
  | C c=>simp[proj54]
@@ -87,11 +87,11 @@ lemma na1x(g:MvPolynomial (Fin 4) GeoField):
   congr 1
   simp[proj54,Fin.lastCases_castSucc]
 private lemma proj54_monomial_emb45(m4:Fin 4 →₀ ℕ)(c:GeoField):
-  proj54 (MvPolynomial.monomial (nab7 m4) c)=MvPolynomial.monomial m4 c:=by
- have hren:MvPolynomial.monomial (nab7 m4) c =
+  proj54 (MvPolynomial.monomial (nad8 m4) c)=MvPolynomial.monomial m4 c:=by
+ have hren:MvPolynomial.monomial (nad8 m4) c =
    MvPolynomial.rename Fin.castSucc (MvPolynomial.monomial m4 c):=by
   rw[MvPolynomial.rename_monomial];rfl
- rw[hren,na1x]
+ rw[hren,na7I]
 private lemma proj54_monomial_of_last_ne_zero{m:Exponent}(hm4:m 4≠0)(c:GeoField):
   proj54 (MvPolynomial.monomial m c)=0:=by
  have hsplit:m=(m-Finsupp.single (4:Fin 5) 1)+Finsupp.single (4:Fin 5) 1:=by
@@ -104,8 +104,8 @@ private lemma proj54_monomial_of_last_ne_zero{m:Exponent}(hm4:m 4≠0)(c:GeoFiel
    MvPolynomial.monomial (m-Finsupp.single (4:Fin 5) 1) c*MvPolynomial.X 4:=by
   have hX4:(MvPolynomial.X (4:Fin 5):GeoJets5)=MvPolynomial.monomial (Finsupp.single 4 1) 1:=rfl
   rw[hX4,MvPolynomial.monomial_mul_monomial,mul_one, ←hsplit]
- rw[hmul,map_mul,na2n,mul_zero]
-lemma na57:RingHom.ker proj54.toRingHom=Ideal.span {MvPolynomial.X (4:Fin 5)}:=by
+ rw[hmul,map_mul,na8O,mul_zero]
+lemma nbs6:RingHom.ker proj54.toRingHom=Ideal.span {MvPolynomial.X (4:Fin 5)}:=by
  apply le_antisymm
  · intro g hg
    rw[RingHom.mem_ker,AlgHom.toRingHom_eq_coe,RingHom.coe_coe] at hg
@@ -114,13 +114,13 @@ lemma na57:RingHom.ker proj54.toRingHom=Ideal.span {MvPolynomial.X (4:Fin 5)}:=b
    have hzero4:∀m∈g.support,m 4=0→False:=by
     intro m hm hm4
     let m4:Fin 4 →₀ ℕ:=Finsupp.equivFunOnFinite.symm ![m 0,m 1,m 2,m 3]
-    have hm_eq:nab7 m4=m:=by
+    have hm_eq:nad8 m4=m:=by
      ext i;fin_cases i
-     · exact nat5 m4 0
-     · exact nat5 m4 1
-     · exact nat5 m4 2
-     · exact nat5 m4 3
-     · change nab7 m4 4=m 4;rw[naX2];exact hm4.symm
+     · exact naD6 m4 0
+     · exact naD6 m4 1
+     · exact naD6 m4 2
+     · exact naD6 m4 3
+     · change nad8 m4 4=m 4;rw[na2w];exact hm4.symm
     have hc:(proj54 g).coeff m4=g.coeff m:=by
      conv_lhs=>rw[hsum]
      rw[map_sum,MvPolynomial.coeff_sum]
@@ -129,13 +129,13 @@ lemma na57:RingHom.ker proj54.toRingHom=Ideal.span {MvPolynomial.X (4:Fin 5)}:=b
      · intro k _ hkm
        by_cases hk4:k 4=0
        · let k4:Fin 4 →₀ ℕ:=Finsupp.equivFunOnFinite.symm ![k 0,k 1,k 2,k 3]
-         have hk_eq:nab7 k4=k:=by
+         have hk_eq:nad8 k4=k:=by
           ext i;fin_cases i
-          · exact nat5 k4 0
-          · exact nat5 k4 1
-          · exact nat5 k4 2
-          · exact nat5 k4 3
-          · change nab7 k4 4=k 4;rw[naX2];exact hk4.symm
+          · exact naD6 k4 0
+          · exact naD6 k4 1
+          · exact naD6 k4 2
+          · exact naD6 k4 3
+          · change nad8 k4 4=k 4;rw[na2w];exact hk4.symm
          have hne4:k4≠m4:=fun heq=>hkm (by rw[←hk_eq, ←hm_eq,heq])
          rw[←hk_eq,proj54_monomial_emb45,MvPolynomial.coeff_monomial,ite_eq_right hne4]
        · rw[proj54_monomial_of_last_ne_zero hk4];simp
@@ -159,7 +159,7 @@ lemma na57:RingHom.ker proj54.toRingHom=Ideal.span {MvPolynomial.X (4:Fin 5)}:=b
    rw[hmul_m]
    exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
  · rw[Ideal.span_singleton_le_iff_mem,RingHom.mem_ker,AlgHom.toRingHom_eq_coe,RingHom.coe_coe]
-   exact na2n
+   exact na8O
 theorem mem_ext5_iff(I:Ideal Poly4)(g:GeoJets5):
   g∈ext5 I↔proj54 g∈I.map (MvPolynomial.map (algebraMap BaseField GeoField)):=by
  let ι:=algebraMap BaseField GeoField
@@ -167,20 +167,20 @@ theorem mem_ext5_iff(I:Ideal Poly4)(g:GeoJets5):
  · intro hg
    refine Submodule.mem_sup.mp hg |>.elim fun a ha=> ?_
    rcases ha with ⟨ha,b,hb,rfl⟩
-   rw[map_add,show proj54 b=0 from (RingHom.mem_ker.mp (na57 ▸ hb)),add_zero]
+   rw[map_add,show proj54 b=0 from (RingHom.mem_ker.mp (nbs6 ▸ hb)),add_zero]
    have hle:(I.map toGeo5).map proj54.toRingHom≤I.map (MvPolynomial.map ι):=by
     rw[Ideal.map_map]
     have hcomp:proj54.toRingHom.comp toGeo5=MvPolynomial.map ι:=by
      apply MvPolynomial.ringHom_ext
-     · intro c;exact na1y (MvPolynomial.C c)
-     · intro i;exact na1y (MvPolynomial.X i)
+     · intro c;exact na7J (MvPolynomial.C c)
+     · intro i;exact na7J (MvPolynomial.X i)
     rw[hcomp]
    exact hle (Ideal.mem_map_of_mem proj54.toRingHom ha)
  · intro hproj
    have hker:g-MvPolynomial.rename Fin.castSucc (proj54 g) ∈
      Ideal.span {MvPolynomial.X (4:Fin 5)}:=by
-    rw[←na57,RingHom.mem_ker,AlgHom.toRingHom_eq_coe,RingHom.coe_coe,
-     map_sub,na1x,sub_self]
+    rw[←nbs6,RingHom.mem_ker,AlgHom.toRingHom_eq_coe,RingHom.coe_coe,
+     map_sub,na7I,sub_self]
    have hren:MvPolynomial.rename Fin.castSucc (proj54 g)∈I.map toGeo5:=by
     have hle:(I.map (MvPolynomial.map ι)).map (MvPolynomial.rename Fin.castSucc).toRingHom ≤
       I.map toGeo5:=by
@@ -317,7 +317,7 @@ theorem ext5_colon{J Q:Ideal Poly4}{a:Poly4}(ha:∀x:Poly4,x*a∈J↔x∈Q):
   ∀x:GeoJets5,x*toGeo5 a∈ext5 J↔x∈ext5 Q:=by
  let b:=Module.Basis.ofVectorSpace BaseField GeoField
  intro x
- rw[mem_ext5_iff,mem_ext5_iff,map_mul,na1y,mem_map_iff_basisCoord b,
+ rw[mem_ext5_iff,mem_ext5_iff,map_mul,na7J,mem_map_iff_basisCoord b,
   mem_map_iff_basisCoord b]
  refine forall_congr' fun α=> ?_
  rw[basisCoord_mul_map,ha]
@@ -537,36 +537,36 @@ private lemma quotient_image_finrank_gen{F R S:Type*} [Field F][CommRing R][Comm
 theorem affineHilbertFunction_ext5_eq(I:Ideal Poly4)(S:Set (Fin 4 →₀ ℕ))[Finite S]
   (h0:(0:Fin 4 →₀ ℕ)∈S)(N:ℕ):
   MvPolynomial.affineHilbertFunction
-   ((ext5 I).comap (MvPolynomial.monomialMap GeoField (nab7 '' S))) N =
+   ((ext5 I).comap (MvPolynomial.monomialMap GeoField (nad8 '' S))) N =
   MvPolynomial.affineHilbertFunction
    (I.comap (MvPolynomial.monomialMap BaseField S)) N:=by
  classical
  let ι:=algebraMap BaseField GeoField
- have hS5_0:(0:Exponent)∈nab7 '' S:=⟨0,h0,naX3⟩
- have himg_nsmul:N•(nab7 '' S)=nab7 '' (N•S):=by
+ have hS5_0:(0:Exponent)∈nad8 '' S:=⟨0,h0,na2x⟩
+ have himg_nsmul:N•(nad8 '' S)=nad8 '' (N•S):=by
   induction N with
   | zero=>
    ext m
    simp only[zero_smul,Set.mem_zero,Set.mem_image]
    constructor
-   · rintro rfl;exact⟨0,rfl,naX3⟩
-   · rintro ⟨a,rfl,rfl⟩;exact naX3
+   · rintro rfl;exact⟨0,rfl,na2x⟩
+   · rintro ⟨a,rfl,rfl⟩;exact na2x
   | succ n ih=>
    rw[succ_nsmul,succ_nsmul,ih]
    ext m
    constructor
    · rintro ⟨a,⟨a4,ha4,rfl⟩,b,⟨b4,hb4,rfl⟩,rfl⟩
-     exact⟨a4+b4,Set.add_mem_add ha4 hb4,na5H a4 b4⟩
+     exact⟨a4+b4,Set.add_mem_add ha4 hb4,nbp4 a4 b4⟩
    · rintro ⟨c4,⟨a4,ha4,b4,hb4,rfl⟩,rfl⟩
-     exact⟨nab7 a4,⟨a4,ha4,rfl⟩,nab7 b4,⟨b4,hb4,rfl⟩,(na5H a4 b4).symm⟩
+     exact⟨nad8 a4,⟨a4,ha4,rfl⟩,nad8 b4,⟨b4,hb4,rfl⟩,(nbp4 a4 b4).symm⟩
  have hRHS:=quotient_image_finrank_gen
   (MvPolynomial.restrictTotalDegree S BaseField N)
   (I.comap (MvPolynomial.monomialMap BaseField S)) I
   (MvPolynomial.monomialMap BaseField S) le_rfl (fun _ _ h=>h)
  have hLHS:=quotient_image_finrank_gen
-  (MvPolynomial.restrictTotalDegree (nab7 '' S) GeoField N)
-  ((ext5 I).comap (MvPolynomial.monomialMap GeoField (nab7 '' S))) (ext5 I)
-  (MvPolynomial.monomialMap GeoField (nab7 '' S)) le_rfl (fun _ _ h=>h)
+  (MvPolynomial.restrictTotalDegree (nad8 '' S) GeoField N)
+  ((ext5 I).comap (MvPolynomial.monomialMap GeoField (nad8 '' S))) (ext5 I)
+  (MvPolynomial.monomialMap GeoField (nad8 '' S)) le_rfl (fun _ _ h=>h)
  have haffK:(MvPolynomial.restrictTotalDegree S BaseField N).map
    (MvPolynomial.monomialMap BaseField S).toLinearMap =
    MvPolynomial.restrictSupport BaseField (N•S):=by
@@ -594,13 +594,13 @@ theorem affineHilbertFunction_ext5_eq(I:Ideal Poly4)(S:Set (Fin 4 →₀ ℕ))[F
       · rw[map_mul,hmp,MvPolynomial.monomialMap_X,MvPolynomial.monomial_mul_monomial,mul_one]
     obtain⟨p,hp,hmp⟩:=hex N hm
     exact⟨p,(MvPolynomial.mem_restrictTotalDegree _ _ _).mpr hp,hmp⟩
- have haffG:(MvPolynomial.restrictTotalDegree (nab7 '' S) GeoField N).map
-   (MvPolynomial.monomialMap GeoField (nab7 '' S)).toLinearMap =
-   MvPolynomial.restrictSupport GeoField (N•(nab7 '' S)):=
-  K1_13_6_2_4_1_2.affine_image (nab7 '' S) hS5_0 N
+ have haffG:(MvPolynomial.restrictTotalDegree (nad8 '' S) GeoField N).map
+   (MvPolynomial.monomialMap GeoField (nad8 '' S)).toLinearMap =
+   MvPolynomial.restrictSupport GeoField (N•(nad8 '' S)):=
+  K1_13_6_2_4_1_2.affine_image (nad8 '' S) hS5_0 N
  change Module.finrank GeoField
-   ((MvPolynomial.restrictTotalDegree (nab7 '' S) GeoField N).map
-    (Ideal.Quotient.mkₐ GeoField ((ext5 I).comap (MvPolynomial.monomialMap GeoField (nab7 '' S)))).toLinearMap) =
+   ((MvPolynomial.restrictTotalDegree (nad8 '' S) GeoField N).map
+    (Ideal.Quotient.mkₐ GeoField ((ext5 I).comap (MvPolynomial.monomialMap GeoField (nad8 '' S)))).toLinearMap) =
   Module.finrank BaseField
    ((MvPolynomial.restrictTotalDegree S BaseField N).map
     (Ideal.Quotient.mkₐ BaseField (I.comap (MvPolynomial.monomialMap BaseField S))).toLinearMap)
@@ -626,8 +626,8 @@ theorem affineHilbertFunction_ext5_eq(I:Ideal Poly4)(S:Set (Fin 4 →₀ ℕ))[F
     obtain⟨q,rfl⟩:=Ideal.Quotient.mk_surjective y
     refine⟨Ideal.Quotient.mk (ext5 I) (MvPolynomial.rename Fin.castSucc q), ?_⟩
     change Ideal.Quotient.mk Ig (proj54 (MvPolynomial.rename Fin.castSucc q))=Ideal.Quotient.mk Ig q
-    rw[na1x]⟩
- have hmap_eq:((MvPolynomial.restrictSupport GeoField (nab7 '' (N•S))).map
+    rw[na7I]⟩
+ have hmap_eq:((MvPolynomial.restrictSupport GeoField (nad8 '' (N•S))).map
    (Ideal.Quotient.mkₐ GeoField (ext5 I)).toLinearMap).map eqv.toLinearMap =
    (MvPolynomial.restrictSupport GeoField (N•S)).map
     (Ideal.Quotient.mkₐ GeoField Ig).toLinearMap:=by
@@ -637,28 +637,28 @@ theorem affineHilbertFunction_ext5_eq(I:Ideal Poly4)(S:Set (Fin 4 →₀ ℕ))[F
     refine⟨proj54 p, ?_,rfl⟩
     rw[SetLike.mem_coe,MvPolynomial.mem_restrictSupport_iff] at hp ⊢
     intro m4 hm4
-    have hc:(proj54 p).coeff m4=p.coeff (nab7 m4):=by
+    have hc:(proj54 p).coeff m4=p.coeff (nad8 m4):=by
      have hsum:=p.support_sum_monomial_coeff
      conv_lhs=>rw[←hsum,map_sum,MvPolynomial.coeff_sum]
-     by_cases hmem:nab7 m4∈p.support
-     · rw[Finset.sum_eq_single (nab7 m4)]
+     by_cases hmem:nad8 m4∈p.support
+     · rw[Finset.sum_eq_single (nad8 m4)]
        · rw[proj54_monomial_emb45,MvPolynomial.coeff_monomial,ite_eq_left rfl]
        · intro k hk hkne
          obtain⟨k4,_,rfl⟩:=hp hk
-         have hne4:k4≠m4:=fun h=>hkne (congrArg nab7 h)
+         have hne4:k4≠m4:=fun h=>hkne (congrArg nad8 h)
          rw[proj54_monomial_emb45,MvPolynomial.coeff_monomial,ite_eq_right hne4]
        · intro hnot;exact(hnot hmem).elim
-     · have h0:p.coeff (nab7 m4)=0:=MvPolynomial.notMem_support_iff.mp hmem
+     · have h0:p.coeff (nad8 m4)=0:=MvPolynomial.notMem_support_iff.mp hmem
        rw[h0]
        apply Finset.sum_eq_zero
        intro k hk
        obtain⟨k4,_,rfl⟩:=hp hk
        have hne4:k4≠m4:=fun h=>hmem (h ▸ hk)
        rw[proj54_monomial_emb45,MvPolynomial.coeff_monomial,ite_eq_right hne4]
-    have hne:p.coeff (nab7 m4)≠0:=by
+    have hne:p.coeff (nad8 m4)≠0:=by
      rw[←hc];exact MvPolynomial.mem_support_iff.mp hm4
     obtain⟨k4,hk4,hEq⟩:=hp (MvPolynomial.mem_support_iff.mpr hne)
-    exact(nab7.injective hEq) ▸ hk4
+    exact(nad8.injective hEq) ▸ hk4
   · rintro ⟨q,hq,rfl⟩
     refine⟨Ideal.Quotient.mk (ext5 I) (MvPolynomial.rename Fin.castSucc q),
      ⟨MvPolynomial.rename Fin.castSucc q, ?_,rfl⟩, ?_⟩
@@ -668,9 +668,9 @@ theorem affineHilbertFunction_ext5_eq(I:Ideal Poly4)(S:Set (Fin 4 →₀ ℕ))[F
       obtain⟨m4,hm4,rfl⟩:=Finset.mem_image.mp hm
       exact⟨m4,hq hm4,rfl⟩
     · change Ideal.Quotient.mk Ig (proj54 (MvPolynomial.rename Fin.castSucc q))=Ideal.Quotient.mk Ig q
-      rw[na1x]
+      rw[na7I]
  have hfin_eq:Module.finrank GeoField
-   ((MvPolynomial.restrictSupport GeoField (nab7 '' (N•S))).map
+   ((MvPolynomial.restrictSupport GeoField (nad8 '' (N•S))).map
     (Ideal.Quotient.mkₐ GeoField (ext5 I)).toLinearMap) =
    Module.finrank GeoField
     ((MvPolynomial.restrictSupport GeoField (N•S)).map
@@ -689,7 +689,7 @@ theorem affineHilbertFunction_ext5_eq(I:Ideal Poly4)(S:Set (Fin 4 →₀ ℕ))[F
 theorem affineHilbertPolynomial_ext5_eq(I:Ideal Poly4)(S:Set (Fin 4 →₀ ℕ))[Finite S]
   (h0:(0:Fin 4 →₀ ℕ)∈S):
   MvPolynomial.affineHilbertPolynomial
-   ((ext5 I).comap (MvPolynomial.monomialMap GeoField (nab7 '' S))) =
+   ((ext5 I).comap (MvPolynomial.monomialMap GeoField (nad8 '' S))) =
   MvPolynomial.affineHilbertPolynomial
    (I.comap (MvPolynomial.monomialMap BaseField S)):=by
  obtain⟨N0,hN0⟩:=MvPolynomial.exists_eval_affineHilbertPolynomial
@@ -786,7 +786,7 @@ theorem point_component_poly4{C:Ideal Poly4}(hprime:C.IsPrime)(hdim:DimLE4 C 1)
   have hP_hilb:(MvPolynomial.affineHilbertPolynomial
     (P.comap (MvPolynomial.monomialMap BaseField S1))).natDegree=0:=by
    rw[←affineHilbertPolynomial_ext5_eq P S1 h0S1]
-   let φ:=Ideal.quotientMapₐ (ext5 P) (MvPolynomial.monomialMap GeoField (nab7 '' S1)) le_rfl
+   let φ:=Ideal.quotientMapₐ (ext5 P) (MvPolynomial.monomialMap GeoField (nad8 '' S1)) le_rfl
    have hdeg:=(MvPolynomial.natDegree_affineHilbertPolynomial_le_of_injective φ
     Ideal.quotientMap_injective).trans (K1_13_6_2_4_2.hilbert_degree_le hP0)
    omega

@@ -631,7 +631,7 @@ theorem reindex(h:Rim a w z p R m):
      change credit2 m (R+1-d:ℕ) (excessIndex R c d) b=credit2 m (R+1-z+(z-d):ℕ) _ _
      rw[show R+1-z+(z-d)=R+1-d by omega]
  simp only[corner,sum_sigma,rebate2,loss2,plane2,B,H]
-theorem rebate(h:Rim a w z p R m)(n:naJ0 w z p R m=36*(C:ℤ)):
+theorem rebate(h:Rim a w z p R m)(n:naV1 w z p R m=36*(C:ℤ)):
   cut a w z p R m C:=by
  have h₁:=balance h
  rw[reindex h] at h₁

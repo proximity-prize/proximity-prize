@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.PluckerShear
+import ProximityPrize.SubmissionLower.LegacyPart168
 set_option autoImplicit false
 section
 -- Local contact construction adapted from LegacyPart165, for unions of nested supports.

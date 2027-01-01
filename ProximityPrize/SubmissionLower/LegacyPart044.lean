@@ -58,23 +58,23 @@ lemma swapPoly2_C_X(C:Type*)[Field C]:
 lemma swapPoly2_X(C:Type*)[Field C]:
   swapPoly2 C Polynomial.X=Polynomial.C Polynomial.X:=by
  unfold swapPoly2;exact Polynomial.eval₂_X _ _
-lemma nc65(C:Type*)[Field C](p:Polynomial (Polynomial C)):
+lemma nc0a(C:Type*)[Field C](p:Polynomial (Polynomial C)):
   swapPoly2 C (swapPoly2 C p)=p:=
  (swapPoly2 C).symm_apply_apply p
-lemma na6Y(C:Type*)[Field C]:
-  (naJ9 C 0 (Polynomial.C Polynomial.X)).1=K0Field.X0 C:=by
- unfold naJ9;simpa using evalPoly2_C_X (C:=C) (K0Field.X0 C) (K0Field.z0 C)
-lemma na6Z(C:Type*)[Field C]:
-  (naJ9 C 0 Polynomial.X).1=K0Field.z0 C:=by
- unfold naJ9;simpa using evalPoly2_X (C:=C) (K0Field.X0 C) (K0Field.z0 C)
+lemma nbB2(C:Type*)[Field C]:
+  (naY5 C 0 (Polynomial.C Polynomial.X)).1=K0Field.X0 C:=by
+ unfold naY5;simpa using evalPoly2_C_X (C:=C) (K0Field.X0 C) (K0Field.z0 C)
+lemma nbB3(C:Type*)[Field C]:
+  (naY5 C 0 Polynomial.X).1=K0Field.z0 C:=by
+ unfold naY5;simpa using evalPoly2_X (C:=C) (K0Field.X0 C) (K0Field.z0 C)
 noncomputable def swapK0(C:Type*)[Field C]:K0Field C ≃ₐ[C] K0Field C:=by
- let A0:=(naf9 C).affineChart 0
- have:IsFractionRing A0 (K0Field C):=(naf9 C).affineChart_isFractionRing 0
- let e0:Polynomial (Polynomial C) ≃ₐ[C] A0:=naJ9 C 0
+ let A0:=(nai2 C).affineChart 0
+ have:IsFractionRing A0 (K0Field C):=(nai2 C).affineChart_isFractionRing 0
+ let e0:Polynomial (Polynomial C) ≃ₐ[C] A0:=naY5 C 0
  let eA:A0 ≃ₐ[C] A0:=e0.symm.trans ((swapPoly2 C).trans e0)
  have heA_invol:∀a:A0,eA (eA a)=a:=fun a=>by
   change e0 (swapPoly2 C (e0.symm (e0 (swapPoly2 C (e0.symm a)))))=a
-  rw[e0.symm_apply_apply,nc65,e0.apply_symm_apply]
+  rw[e0.symm_apply_apply,nc0a,e0.apply_symm_apply]
  have hu:∀s:nonZeroDivisors A0,IsUnit ((A0.val.toRingHom.comp eA.toRingHom) s.1):=fun s=>
   isUnit_iff_ne_zero.mpr fun h0=>
    nonZeroDivisors.ne_zero s.2 (eA.injective ((Subtype.ext h0).trans (map_zero eA).symm))
@@ -94,38 +94,38 @@ noncomputable def swapK0(C:Type*)[Field C]:K0Field C ≃ₐ[C] K0Field C:=by
   rw[hx_eq,map_div₀,map_div₀,hf_A0 a,hf_A0 s.1,hf_A0 (eA a),hf_A0 (eA s.1),
    heA_invol a,heA_invol s.1]
  exact AlgEquiv.ofAlgHom f f hf_invol hf_invol
-lemma naW1(C:Type*)[Field C](x:K0Field C):
+lemma na2n(C:Type*)[Field C](x:K0Field C):
   swapK0 C (swapK0 C x)=x:=
  (swapK0 C).symm_apply_apply x
-lemma nb1s(C:Type*)[Field C]:
+lemma nb5Q(C:Type*)[Field C]:
   swapK0 C (K0Field.X0 C)=K0Field.z0 C:=by
- let A0:=(naf9 C).affineChart 0
- have:IsFractionRing A0 (K0Field C):=(naf9 C).affineChart_isFractionRing 0
- let e0:Polynomial (Polynomial C) ≃ₐ[C] A0:=naJ9 C 0
+ let A0:=(nai2 C).affineChart 0
+ have:IsFractionRing A0 (K0Field C):=(nai2 C).affineChart_isFractionRing 0
+ let e0:Polynomial (Polynomial C) ≃ₐ[C] A0:=naY5 C 0
  let xA:A0:=e0 (Polynomial.C Polynomial.X)
- have hxA:xA.1=K0Field.X0 C:=na6Y C
+ have hxA:xA.1=K0Field.X0 C:=nbB2 C
  rw[←hxA]
  unfold swapK0
  change IsLocalization.lift (M:=nonZeroDivisors A0) _ (algebraMap A0 (K0Field C) xA)=K0Field.z0 C
  rw[IsLocalization.lift_eq]
  change (e0 (swapPoly2 C (e0.symm (e0 (Polynomial.C Polynomial.X))))).1=K0Field.z0 C
  rw[e0.symm_apply_apply,swapPoly2_C_X]
- exact na6Z C
-lemma nb1t(C:Type*)[Field C]:
+ exact nbB3 C
+lemma nb5R(C:Type*)[Field C]:
   swapK0 C (K0Field.z0 C)=K0Field.X0 C:=by
- rw[←nb1s C,naW1]
-lemma nfj7 (C : Type*) [Field C] :
+ rw[←nb5Q C,na2n]
+lemma neq5 (C : Type*) [Field C] :
     (∀ r : K0Field C, derX0 C (swapK0 C r) = swapK0 C (derZ0 C r)) ∧
     (∀ r : K0Field C, derZ0 C (swapK0 C r) = swapK0 C (derX0 C r)) := by
-  let A0 := (naf9 C).affineChart 0
-  have : IsFractionRing A0 (K0Field C) := (naf9 C).affineChart_isFractionRing 0
-  let e0 : Polynomial (Polynomial C) ≃ₐ[C] A0 := naJ9 C 0
+  let A0 := (nai2 C).affineChart 0
+  have : IsFractionRing A0 (K0Field C) := (nai2 C).affineChart_isFractionRing 0
+  let e0 : Polynomial (Polynomial C) ≃ₐ[C] A0 := naY5 C 0
   have hcheck : ∀ (D₁ D₂ : Derivation C (K0Field C) (K0Field C)),
       D₁ (K0Field.X0 C) = D₂ (K0Field.X0 C) → D₁ (K0Field.z0 C) = D₂ (K0Field.z0 C) →
       ∀ r : K0Field C, D₁ r = D₂ r := by
     intro D₁ D₂ hX hz
-    have he0X : (e0 Polynomial.X).1 = K0Field.z0 C := na6Z C
-    have he0CX : (e0 (Polynomial.C Polynomial.X)).1 = K0Field.X0 C := na6Y C
+    have he0X : (e0 Polynomial.X).1 = K0Field.z0 C := nbB3 C
+    have he0CX : (e0 (Polynomial.C Polynomial.X)).1 = K0Field.X0 C := nbB2 C
     have hA0 : ∀ a : A0, D₁ a.1 = D₂ a.1 := by
       intro a
       obtain ⟨p, rfl⟩ := e0.surjective a
@@ -164,26 +164,26 @@ lemma nfj7 (C : Type*) [Field C] :
         change swapK0 C (D (swapK0 C (a * b))) =
           a • swapK0 C (D (swapK0 C b)) + b • swapK0 C (D (swapK0 C a))
         rw [map_mul, D.leibniz, map_add, smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
-          map_mul, map_mul, naW1, naW1] }
+          map_mul, map_mul, na2n, na2n] }
   have h1 : ∀ r, derX0 C r = conjDer (derZ0 C) r :=
     hcheck (derX0 C) (conjDer (derZ0 C))
       (by change derX0 C (K0Field.X0 C) = swapK0 C (derZ0 C (swapK0 C (K0Field.X0 C)))
-          rw [nbh3, nb1s, nbh4, map_one])
+          rw [nbE9, nb5Q, nbF0, map_one])
       (by change derX0 C (K0Field.z0 C) = swapK0 C (derZ0 C (swapK0 C (K0Field.z0 C)))
-          rw [nb2W, nb1t, nb2X, map_zero])
+          rw [nb96, nb5R, nb97, map_zero])
   have h2 : ∀ r, derZ0 C r = conjDer (derX0 C) r :=
     hcheck (derZ0 C) (conjDer (derX0 C))
       (by change derZ0 C (K0Field.X0 C) = swapK0 C (derX0 C (swapK0 C (K0Field.X0 C)))
-          rw [nb2X, nb1s, nb2W, map_zero])
+          rw [nb97, nb5Q, nb96, map_zero])
       (by change derZ0 C (K0Field.z0 C) = swapK0 C (derX0 C (swapK0 C (K0Field.z0 C)))
-          rw [nbh4, nb1t, nbh3, map_one])
+          rw [nbF0, nb5R, nbE9, map_one])
   refine ⟨fun r => ?_, fun r => ?_⟩
   · have h := h1 (swapK0 C r)
     change derX0 C (swapK0 C r) = swapK0 C (derZ0 C (swapK0 C (swapK0 C r))) at h
-    rw [naW1] at h; exact h
+    rw [na2n] at h; exact h
   · have h := h2 (swapK0 C r)
     change derZ0 C (swapK0 C r) = swapK0 C (derX0 C (swapK0 C (swapK0 C r))) at h
-    rw [naW1] at h; exact h
+    rw [na2n] at h; exact h
 def SwapK(C K:Type*)[Field C][Field K][Algebra C K][Algebra (K0Field C) K]:Type _:=K
 namespace SwapK
 variable(C K:Type*)[Field C][Field K][Algebra C K][Algebra (K0Field C) K]
@@ -202,12 +202,12 @@ lemma algebraMap_X0:
   algebraMap (K0Field C) (SwapK C K) (K0Field.X0 C) =
    algebraMap (K0Field C) K (K0Field.z0 C):=by
  change algebraMap (K0Field C) K (swapK0 C (K0Field.X0 C))=_
- rw[nb1s]
+ rw[nb5Q]
 lemma algebraMap_z0:
   algebraMap (K0Field C) (SwapK C K) (K0Field.z0 C) =
    algebraMap (K0Field C) K (K0Field.X0 C):=by
  change algebraMap (K0Field C) K (swapK0 C (K0Field.z0 C))=_
- rw[nb1t]
+ rw[nb5R]
 lemma finrank_eq[FiniteDimensional (K0Field C) K]:
   FiniteDimensional (K0Field C) (SwapK C K) ∧
    Module.finrank (K0Field C) (SwapK C K)=Module.finrank (K0Field C) K:=by
@@ -228,7 +228,7 @@ lemma finrank_eq[FiniteDimensional (K0Field C) K]:
   have hxS: ∑i,swapK0 C (b.repr xK i)•bS i=x:=by
    simp only[Algebra.smul_def]
    change ∑i,algebraMap (K0Field C) K (swapK0 C (swapK0 C (b.repr xK i)))*b i=xK
-   simp_rw [naW1]
+   simp_rw [na2n]
    simpa[Algebra.smul_def] using hx
   rw[←hxS]
   exact Submodule.sum_mem _ fun i _=>Submodule.smul_mem _ _ (Submodule.subset_span ⟨i,rfl⟩)
@@ -254,7 +254,7 @@ instance instIsSeparable [FiniteDimensional (K0Field C) K] [hsep:Algebra.IsSepar
    have hcomp:(algebraMap (K0Field C) (SwapK C K)).comp (swapK0 C).toRingHom =
      algebraMap (K0Field C) K:=RingHom.ext fun r=>by
     change algebraMap (K0Field C) K (swapK0 C (swapK0 C r))=algebraMap (K0Field C) K r
-    rw[naW1]
+    rw[na2n]
    rw[hcomp];rfl
   change (Polynomial.aeval (R:=K0Field C) (A:=SwapK C K) x P':K)=0
   rw[heq];exact minpoly.aeval (K0Field C) xK
@@ -269,7 +269,7 @@ lemma derX_eq_derZ[IsScalarTower C (K0Field C) K]
   rw[derX,extDerivation_algebraMap]
   change algebraMap (K0Field C) K (swapK0 C (derX0 C r)) =
    derZ C K (algebraMap (K0Field C) K (swapK0 C r))
-  rw[derZ,extDerivation_algebraMap,(nfj7 C).2 r]
+  rw[derZ,extDerivation_algebraMap,(neq5 C).2 r]
  exact congr_arg (fun D:Derivation C (SwapK C K) (SwapK C K)=>D x) heq
 lemma derZ_eq_derX[IsScalarTower C (K0Field C) K]
   [FiniteDimensional (K0Field C) K][Algebra.IsSeparable (K0Field C) K](x:K):
@@ -281,7 +281,7 @@ lemma derZ_eq_derX[IsScalarTower C (K0Field C) K]
   rw[derZ,extDerivation_algebraMap]
   change algebraMap (K0Field C) K (swapK0 C (derZ0 C r)) =
    derX C K (algebraMap (K0Field C) K (swapK0 C r))
-  rw[derX,extDerivation_algebraMap,(nfj7 C).1 r]
+  rw[derX,extDerivation_algebraMap,(neq5 C).1 r]
  exact congr_arg (fun D:Derivation C (SwapK C K) (SwapK C K)=>D x) heq
 lemma jac_eq_neg[IsScalarTower C (K0Field C) K]
   [FiniteDimensional (K0Field C) K][Algebra.IsSeparable (K0Field C) K](u v:K):
@@ -2160,7 +2160,7 @@ section BasepointFreePencils
 variable{C K:Type*} [Field C][IsAlgClosed C][Field K][Algebra C K]
 def NoBasePt(S:SmoothProjSurface C K)(f:K):Prop:=
  ∀P:S.toProjModel.ClosedPt,f∈P.1∨f⁻¹∈P.1
-lemma nq6o
+lemma nr2V
   [Algebra (K0Field C) K][IsScalarTower C (K0Field C) K]
   [FiniteDimensional (K0Field C) K][Algebra.IsSeparable (K0Field C) K]
   {Y:SmoothProjSurface C (K0Field C)}

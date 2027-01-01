@@ -1,15 +1,478 @@
-import ProximityPrize.SubmissionLower.SectionBalanced
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.Algebra.MvPolynomial.Rename
+import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+import Mathlib.Data.Fintype.Card
+import Mathlib.Tactic.Ring
+import Mathlib.Algebra.MvPolynomial.CommRing
+import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+import ProximityPrize.SubmissionLower.Sky022
+import Mathlib.Data.Fintype.EquivFin
+import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Tactic.Choose
-import ProximityPrize.SubmissionLower.Sky022
-import Mathlib.Tactic
 import ProximityPrize.SubmissionLower.Sky034
-import Mathlib.Tactic.Linarith
 import ProximityPrize.SubmissionLower.FlowTileSum
-import ProximityPrize.SubmissionLower.SectionDiscount
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic
 set_option autoImplicit false
+section
+set_option autoImplicit false
+set_option linter.all false
+set_option Elab.async false
+set_option maxHeartbeats 1400000
+noncomputable section
+namespace Koala29.Sections
+open Module Finset
+open scoped Classical
+section
+variable{K R T ι:Type*} [Field K][CommRing R][IsDomain R][Algebra K R]
+variable[CommRing T][IsDomain T][Algebra K T]
+/-- Polynomials that lie in V after multiplication by the chosen product. -/
+def slice(V:Submodule K R)(M:R):Submodule K R:=
+ V.comap (LinearMap.mulLeft K M)
+theorem mem_slice{V:Submodule K R}{M p:R}:p∈slice V M↔M*p∈V:=Iff.rfl
+theorem slice_finite(V:Submodule K R)[Module.Finite K V]{M:R}(hM:M≠0):
+  Module.Finite K (slice V M):=by
+ let f:slice V M →ₗ[K] V:=
+  ((LinearMap.mulLeft K M).domRestrict (slice V M)).codRestrict V (fun p=>p.property)
+ exact Module.Finite.of_injective f (fun x y e=>
+  Subtype.ext (mul_left_cancel₀ hM (congrArg Subtype.val e)))
+private theorem split_image(A:Submodule K R)[Module.Finite K A](f:R →ₗ[K] T):
+  finrank K (A.map f)+finrank K (A⊓LinearMap.ker f:Submodule K R)=finrank K A:=by
+ have h:=(f.domRestrict A).finrank_range_add_finrank_ker
+ rw[LinearMap.range_domRestrict,(A.equivSubtypeMap _).finrank_eq] at h
+ have he:(LinearMap.ker (f.domRestrict A)).map A.subtype=A⊓LinearMap.ker f:=by
+  ext x
+  constructor
+  · rintro ⟨y,hy,rfl⟩
+    exact⟨y.property,hy⟩
+  · rintro ⟨h₁,h₂⟩
+    exact⟨⟨x,h₁⟩,h₂,rfl⟩
+ rwa[he] at h
+private theorem slice_sum(s:Finset ι)(φ:ι→R →ₐ[K] T)
+  (V W:Submodule K R)[Module.Finite K V][Module.Finite K W]
+  (h:∀p∈V,(∀i∈s,φ i p=0)→p∈W):
+  finrank K V≤finrank K W + ∑i∈s,finrank K (V.map (φ i).toLinearMap):=by
+ induction s using Finset.induction_on generalizing V with
+ | empty=>
+  rw[sum_empty,add_zero]
+  exact Submodule.finrank_mono (show V≤W from fun p hp=>h p hp (by simp))
+ | @insert i s hi ih=>
+  let U:=V⊓LinearMap.ker (φ i).toLinearMap
+  have hu:U≤V:=inf_le_left
+  letI:Module.Finite K U:=Submodule.finiteDimensional_of_le hu
+  have h':∀p∈U,(∀j∈s,φ j p=0)→p∈W:=by
+   intro p hp hφ
+   apply h p hp.1
+   intro j hj
+   rcases mem_insert.mp hj with rfl|hj
+   · exact hp.2
+   exact hφ j hj
+  have hl:(∑j∈s,finrank K (U.map (φ j).toLinearMap)) ≤
+    ∑j∈s,finrank K (V.map (φ j).toLinearMap):=
+   Finset.sum_le_sum fun j _=>Submodule.finrank_mono
+    (Submodule.map_mono (f:=(φ j).toLinearMap) hu)
+  have he:finrank K (V.map (φ i).toLinearMap)+finrank K U=finrank K V:=
+   split_image V (φ i).toLinearMap
+  rw[sum_insert hi,add_left_comm, ←he]
+  exact Nat.add_le_add_left ((ih U h').trans (Nat.add_le_add_left hl _)) _
+private theorem product_dvd(s:Finset ι)(φ:ι→R →ₐ[K] T)(g:ι→R)
+  (hd:∀i∈s, ∀p,φ i p=0→ g i∣p)
+  (hf:∀i∈s, ∀j∈s,i≠j→φ i (g j)≠0)
+  (p:R)(hp:∀i∈s,φ i p=0):
+  (∏i∈s,g i)∣p:=by
+ induction s using Finset.induction_on generalizing p with
+ | empty=>simp
+ | @insert i s hi ih=>
+  obtain⟨q,rfl⟩:=hd i (mem_insert_self ..) p (hp _ (mem_insert_self ..))
+  have hm:∀j∈s,φ j q=0:=by
+   intro j hj
+   have hv:=hp j (mem_insert_of_mem hj)
+   rw[map_mul] at hv
+   exact(mul_eq_zero.mp hv).resolve_left
+    (hf j (mem_insert_of_mem hj) i (mem_insert_self ..) (by rintro rfl;contradiction))
+  rw[prod_insert hi]
+  exact mul_dvd_mul_left _
+   (ih (fun j hj=>hd j (mem_insert_of_mem hj))
+    (fun j hj k hk=>hf j (mem_insert_of_mem hj) k (mem_insert_of_mem hk)) q hm)
+theorem product_rank(V:Submodule K R)[Module.Finite K V](s:Finset ι)
+  (φ:ι→R →ₐ[K] T)(g:ι→R)
+  (hn:∀i∈s,g i≠0)
+  (hd:∀i∈s, ∀p,φ i p=0→ g i∣p)
+  (hf:∀i∈s, ∀j∈s,i≠j→φ i (g j)≠0):
+  finrank K V≤finrank K (slice V (∏i∈s,g i)) +
+   ∑i∈s,finrank K (V.map (φ i).toLinearMap):=by
+ let M:= ∏i∈s,g i
+ have hm:M≠0:=prod_ne_zero_iff.mpr hn
+ let f:=LinearMap.mulLeft K M
+ have hi:Function.Injective f:=fun _ _ h=>mul_left_cancel₀ hm h
+ letI:=slice_finite V hm
+ rw[((slice V M).equivMapOfInjective f hi).finrank_eq]
+ apply slice_sum
+ intro p hp h
+ obtain⟨q,rfl⟩:=product_dvd s φ g hd hf p h
+ exact⟨q,hp,rfl⟩
+end
+end Koala29.Sections
+end
+end
+section
+set_option autoImplicit false
+set_option linter.all false
+set_option Elab.async false
+set_option maxHeartbeats 1400000
+noncomputable section
+namespace Koala29.Sections
+open Module Finset MvPolynomial
+open scoped Classical
+variable{σ ι K:Type*} [Field K]
+def factor (j : σ) (c : K) : MvPolynomial σ K := «X» j - C c
+def axis(j:σ)(c:K):MvPolynomial σ K →ₐ[K] MvPolynomial σ K:=
+ aeval fun x => if x = j then C c else «X» x
+theorem factor_ne(j:σ)(c:K):factor j c≠0:=by
+ intro h
+ have hh:=congrArg (eval (fun _:σ=>c+1)) h
+ simp[factor] at hh
+theorem factors_ne(s:Finset ι)(j:ι→σ)(c:ι→K):
+  (∏i∈s,factor (j i) (c i))≠0:=
+ prod_ne_zero_iff.mpr (fun _ _=>factor_ne _ _)
+@[simp] theorem axis_X (j:σ) (c:K) (x:σ):
+  axis j c («X» x) = if x = j then C c else «X» x := aeval_X _ _
+@[simp] theorem axis_C (j:σ) (c d:K):axis j c (C d)=C d:=aeval_C _ _
+@[simp] theorem axis_factor (j:σ) (c:K):axis j c (factor j c)=0:=by
+ simp[factor]
+theorem axis_other{j k:σ}{c d:K}(hn:(j,c)≠(k,d)):
+  axis j c (factor k d)≠0:=by
+ rw[factor,map_sub,axis_X,axis_C]
+ split
+ · rename_i h
+   exact sub_ne_zero.mpr fun he=>hn (Prod.ext h.symm ((C_injective σ K) he))
+ exact factor_ne k d
+theorem factor_dvd_diff(j:σ)(c:K)(p:MvPolynomial σ K):
+  factor j c∣p-axis j c p:=by
+ induction p using MvPolynomial.induction_on with
+ | C r=>simp
+ | add p q hp hq=>
+  rw[map_add,add_sub_add_comm]
+  exact dvd_add hp hq
+ | mul_X p i hp=>
+  have hx : factor j c ∣ «X» i - axis j c («X» i) := by
+   rw[axis_X]
+   split
+   · rename_i hi
+     subst i
+     exact dvd_refl _
+   simp
+  rw [map_mul,show p * «X» i - axis j c p * axis j c («X» i) =
+   (p - axis j c p) * «X» i + axis j c p * («X» i - axis j c («X» i)) by ring]
+  exact dvd_add (dvd_mul_of_dvd_left hp _) (dvd_mul_of_dvd_right hx _)
+theorem factor_dvd_axis{j:σ}{c:K}{p:MvPolynomial σ K}
+  (hp:axis j c p=0):factor j c∣p:=by
+ simpa only[hp,sub_zero] using factor_dvd_diff j c p
+theorem slice_rank_sum(V:Submodule K (MvPolynomial σ K))[Module.Finite K V]
+  (s:Finset ι)(j:ι→σ)(c:ι→K)(hpair:Set.InjOn (fun i=>(j i,c i)) ↑s):
+  finrank K V≤finrank K (slice V (∏i∈s,factor (j i) (c i))) +
+   ∑i∈s,finrank K (V.map (axis (j i) (c i)).toLinearMap):=by
+ exact product_rank V s (fun i=>axis (j i) (c i)) (fun i=>factor (j i) (c i))
+  (fun i _=>factor_ne _ _) (fun _ _ _ h=>factor_dvd_axis h)
+  (fun _ hi _ hk h=>axis_other fun he=>h (hpair hi hk he))
+end Koala29.Sections
+end
+end
+section
+set_option autoImplicit false
+set_option linter.all false
+set_option Elab.async false
+set_option maxHeartbeats 1600000
+noncomputable section
+namespace Koala29.Sections
+open Module Finset MvPolynomial Atlas71 Atlas71.Multi
+open scoped Classical Pointwise
+universe u
+variable{σ ν K:Type u}{ι:Type*} [Field K]
+variable(E:(Fin 3 ⊕ ν) ≃ σ)
+def multiplicity(s:Finset ι)(j:ι→σ)(x:σ):ℕ:=
+ (s.filter fun i=>j i=x).card
+def exponents(s:Finset ι)(j:ι→σ):σ →₀ ℕ:=
+ ∑i∈s,Finsupp.single (j i) 1
+theorem exponents_apply(s:Finset ι)(j:ι→σ)(x:σ):
+  exponents s j x=multiplicity s j x:=by
+ simp[exponents,Finsupp.finsetSum_apply,Finsupp.single_apply,multiplicity]
+private theorem factor_box(j:σ)(c:K):
+  two K (factor j c)≤boxSpace E K (jetF E (Finsupp.single j 1))
+   (idxF E (Finsupp.single j 1)) (fun x=>seedF E x (Finsupp.single j 1)):=by
+ let B:=boxSpace E K (jetF E (Finsupp.single j 1))
+  (idxF E (Finsupp.single j 1)) (fun x=>seedF E x (Finsupp.single j 1))
+ have h:(1:Submodule K (MvPolynomial σ K))≤B:=Submodule.one_le.mpr (box_one E)
+ have hx : «X» j ∈ B := (monomial_mem_restrictSupport K).mpr
+  (.inl ⟨le_rfl,le_rfl,fun _=>le_rfl⟩)
+ have hc:C c∈B:=h (Submodule.mem_one.mpr ⟨c,rfl⟩)
+ exact sup_le h ((Submodule.span_singleton_le_iff_mem _ _).mpr (B.sub_mem hx hc))
+theorem product_box[Fintype σ](s:Finset ι)(j:ι→σ)(c:ι→K):
+  (∏i∈s,two K (factor (j i) (c i))) ≤
+   boxSpace E K (jetF E (exponents s j)) (idxF E (exponents s j))
+    (fun x=>seedF E x (exponents s j)):=by
+ induction s using Finset.induction_on with
+ | empty=>
+  rw[prod_empty]
+  exact Submodule.one_le.mpr (box_one E)
+ | @insert i s hi ih=>
+  have he:exponents (insert i s) j=Finsupp.single (j i) 1+exponents s j:=by
+   rw[exponents,sum_insert hi,exponents]
+  rw[prod_insert hi,he,jetF_add,idxF_add]
+  simp only[seedF_add]
+  exact Submodule.mul_le.mpr fun _ hx _ hy=>box_mul E (factor_box E (j i) (c i) hx) (ih hy)
+/-- A capacity inequality for each of the two jet weights and each seed
+coordinate guarantees the required power inclusion. -/
+theorem balanced[Fintype σ](A:ν→ℕ)(s:Finset ι)(j:ι→σ)(c:ι→K)
+  {a b:ℕ}
+  (hj:a*(multiplicity s j (xSlot E 0)+multiplicity s j (xSlot E 1) +
+   multiplicity s j (xSlot E 2))≤b*88024)
+  (hw:a*(multiplicity s j (xSlot E 1)+2*multiplicity s j (xSlot E 2))≤b*28896)
+  (hs:∀x,a*multiplicity s j (seedSlot E x)≤b*(A x+1)):
+  (∏i∈s,two K (factor (j i) (c i)))^a≤(paddedBox E K A)^b:=by
+ rw[paddedBox,box_power_eq E (m:=14448) (D:=88024) (by decide)]
+ have hl:=pow_le_pow_left' (product_box E s j c) a
+ intro p hp
+ have h:=box_pow E (hl hp)
+ simp only[jetF,idxF,seedF,exponents_apply] at h
+ exact box_incl E hj hw hs h
+theorem nb6S[Fintype σ](A:ν→ℕ)(s:Finset ι)(j:ι→σ)(c:ι→K)
+  (hx:multiplicity s j (xSlot E 0)=88)
+  (hy:multiplicity s j (xSlot E 1)=43)
+  (hz:multiplicity s j (xSlot E 2)=0)
+  (hs:∀x,69200*multiplicity s j (seedSlot E x)≤103*(A x+1)):
+  (∏i∈s,two K (factor (j i) (c i)))^(69200:ℕ)≤(paddedBox E K A)^(103:ℕ):=by
+ have hj:69200*(multiplicity s j (xSlot E 0)+multiplicity s j (xSlot E 1) +
+   multiplicity s j (xSlot E 2))≤103*88024:=by rw[hx,hy,hz];decide
+ have hw:69200*(multiplicity s j (xSlot E 1) +
+   2*multiplicity s j (xSlot E 2))≤103*28896:=by rw[hy,hz];decide
+ have hh:=balanced E A s j c (a:=69200) (b:=103) hj hw hs
+ exact hh
+end Koala29.Sections
+end
+end
+section
+set_option autoImplicit false
+set_option Elab.async false
+set_option linter.all false
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 14000
+noncomputable section
+namespace Atlas71.Multi
+open Finset MvPolynomial Module Koala29.Sections
+open scoped Classical
+variable{σ τ ι κ ν K:Type} [Field K]
+variable{E:(Fin 3 ⊕ ι) ≃ σ}{F:(Fin 3 ⊕ κ) ≃ τ}{e:(τ ⊕ ν) ≃ σ}
+variable{j:(κ ⊕ ν) ≃ ι}{A:ι→ℕ}{D w:ℕ}
+variable{V:Submodule K (MvPolynomial σ K)}
+theorem axis_monomial(j:σ)(c r:K)(d:σ →₀ ℕ):
+  axis j c (monomial d r)=c^(d j)•monomial (d.erase j) r:=by
+ have he:d=d.erase j+Finsupp.single j (d j):=by
+  ext k
+  by_cases hk:k=j
+  · subst k;simp
+  simp[Finsupp.erase_ne hk,hk]
+ have hf:axis j c (monomial (d.erase j) r)=monomial (d.erase j) r:=by
+  rw[axis,aeval_monomial,monomial_eq,algebraMap_eq]
+  congr 1
+  refine Finsupp.prod_congr (fun k hk=> ?_)
+  have hn:k≠j:=by
+   rintro rfl
+   exact Finsupp.mem_support_iff.mp hk Finsupp.erase_same
+  rw[if_neg hn]
+ conv_lhs=>rw[he,monomial_add_single,map_mul,hf,map_pow,axis,aeval_X,if_pos rfl]
+ rw[mul_comm,←map_pow,C_mul']
+theorem axis_box_le(hv:V≤boxSpace E K D w A)(x:σ)(c:K):
+  V.map (axis x c).toLinearMap≤boxSpace E K D w A:=by
+ rintro _ ⟨p,hp,rfl⟩
+ have h:=(mem_restrictSupport_iff K).mp (hv hp)
+ change axis x c p∈_
+ rw[as_sum p,map_sum]
+ apply Submodule.sum_mem
+ intro d hd
+ rw[axis_monomial]
+ apply Submodule.smul_mem
+ apply(monomial_mem_restrictSupport _).mpr
+ left
+ obtain⟨h₁,h₂,h₃⟩:=h hd
+ have ht (i:σ):(d.erase x) i≤d i:=by
+  by_cases he:i=x
+  · subst i;simp
+  exact le_of_eq (Finsupp.erase_ne he)
+ exact⟨(Nat.add_le_add (Nat.add_le_add (ht _) (ht _)) (ht _)).trans h₁,
+  (Nat.add_le_add (ht _) (Nat.mul_le_mul_left _ (ht _))).trans h₂,
+  fun i=>(ht _).trans (h₃ i)⟩
+theorem generic_axis(e:(τ ⊕ ν) ≃ σ)(x:τ)(c:K)(p:MvPolynomial σ K):
+  generic e K (axis (e (.inl x)) c p) =
+   axis x (algebraMap K (Param K ν) c) (generic e K p):=by
+ induction p using MvPolynomial.induction_on with
+ | C r=>
+  have he:generic e K (C r)=C (algebraMap K (Param K ν) r):=
+   (generic e K).commutes r
+  rw[axis,aeval_C,algebraMap_eq,he,axis,aeval_C,algebraMap_eq]
+ | add p q hp hq=>rw[map_add,map_add,hp,hq,map_add,map_add]
+ | mul_X p i hp=>
+  rw[map_mul,map_mul,hp,map_mul,map_mul]
+  congr 1
+  obtain⟨v,rfl⟩:=e.surjective i
+  cases v with
+  | inl k=>
+   by_cases hk:k=x
+   · subst k
+     rw[axis,aeval_X,if_pos rfl,generic_left,axis,aeval_X,if_pos rfl]
+     exact(generic e K).commutes c
+   · simp[axis,generic_left,hk]
+  | inr k=>
+   change generic e K (axis _ _ (seedPoly e K k)) =
+    axis _ _ (generic e K (seedPoly e K k))
+   rw[generic_right,AlgHom.commutes]
+   have he:axis (e (.inl x)) c (seedPoly e K k)=seedPoly e K k:=by
+    simp[axis,seedPoly]
+   rw[he,generic_right]
+theorem lift_axis_le(e:(τ ⊕ ν) ≃ σ)(V:Submodule K (MvPolynomial σ K))
+  (x:τ)(c:K):
+  liftSystem (Param K ν) (generic e K) (V.map (axis (e (.inl x)) c).toLinearMap) ≤
+   (liftSystem (Param K ν) (generic e K) V).map
+    (axis x (algebraMap K (Param K ν) c)).toLinearMap:=by
+ apply Submodule.span_le.mpr
+ rintro _ ⟨_,⟨p,hp,rfl⟩,rfl⟩
+ exact⟨_,change_mem (Param K ν) (generic e K) hp,(generic_axis e x c p).symm⟩
+variable[Fintype τ][Fintype κ][Fintype ν][Fintype ι]
+theorem Aligned.axis_rank(h:Aligned E F e j)(ord:MonomialOrder τ)
+  [Module.Finite K V](hv:V≤boxSpace E K D w A)(x:τ)(c:K):
+  finrank K (V.map (axis (e (.inl x)) c).toLinearMap) ≤
+   (∏i,(gone j A i+1))*finrank (Param K ν)
+    ((liftSystem (Param K ν) (generic e K) V).map
+     (axis x (algebraMap K (Param K ν) c)).toLinearMap):=by
+ exact(h.rank ord (axis_box_le hv _ _)).trans
+  (Nat.mul_le_mul_left _ (Submodule.finrank_mono (lift_axis_le e V x c)))
+end Atlas71.Multi
+end
+end
+section
+set_option autoImplicit false
+set_option linter.all false
+set_option Elab.async false
+set_option maxHeartbeats 1600000
+noncomputable section
+namespace Koala29.Sections
+open Module Finset MvPolynomial Atlas71 Atlas71.Multi
+open scoped Classical
+universe u
+section
+variable{σ τ K:Type u} [Field K]
+variable{j:σ}(e:{x:σ // x≠j} ≃ τ)(c:K)
+def keep:τ ↪ σ:=e.symm.toEmbedding.trans (Function.Embedding.subtype _)
+def cut:MvPolynomial σ K →ₐ[K] MvPolynomial τ K:=
+ aeval fun x => if h : x ≠ j then «X» (e ⟨x,h⟩) else C c
+theorem cut_keep (x : τ) : cut e c («X» (keep e x)) = «X» x := by
+ change cut e c («X» (e.symm x).val) = _
+ rw[cut,aeval_X,dif_pos (e.symm x).property]
+ simp
+theorem cut_factor:cut e c (factor j c)=0:=by
+ simp[factor,cut]
+theorem cut_axis:(rename (keep e)).comp (cut e c)=axis j c:=by
+ apply MvPolynomial.algHom_ext
+ intro x
+ by_cases h:x=j
+ · subst x
+   simp[cut]
+ simp only[AlgHom.comp_apply,axis_X,if_neg h,cut,aeval_X,dif_pos h,rename_X]
+ change («X» (e.symm (e ⟨x,h⟩)).val : MvPolynomial σ K) = «X» x
+ simp
+theorem cut_rank(V:Submodule K (MvPolynomial σ K)):
+  finrank K (V.map (axis j c).toLinearMap)=finrank K (V.map (cut e c).toLinearMap):=by
+ let r:=(rename (keep e):MvPolynomial τ K →ₐ[K] MvPolynomial σ K).toLinearMap
+ have hr:Function.Injective r:=rename_injective _ (keep e).injective
+ rw[←cut_axis e c]
+ change finrank K (V.map (r.comp (cut e c).toLinearMap))=_
+ rw[Submodule.map_comp]
+ exact((V.map (cut e c).toLinearMap).equivMapOfInjective r hr).symm.finrank_eq
+end
+variable{σ K:Type u}{ι:Type*} [Field K][Fintype σ]
+variable{n a b:ℕ}{d:ℕ→ℕ}
+variable{D V:Submodule K (MvPolynomial σ K)}
+theorem axis_rank_bound[Module.Finite K V](s:Finset ι)(j:ι→σ)(c:ι→K)
+  (hn:Fintype.card σ=n)(hp:0<n)
+  (hstage:Stage D (enlarge V) ⊥ n d)
+  (hab:(∏i∈s,two K (factor (j i) (c i)))^a≤D^b):
+  (n-1).factorial*(a * ∑i∈s,finrank K (V.map (axis (j i) (c i)).toLinearMap)) ≤
+   b*d (n-1):=by
+ let τ:=ULift.{u} (Fin (n-1))
+ have ht:Fintype.card τ=n-1:=by simp[τ]
+ have hsize (i:ι):Fintype.card {x:σ // x≠j i}=n-1:=by
+  rw[Fintype.card_subtype_compl (fun x=>x=j i),Fintype.card_subtype_eq,hn]
+ let e (i:ι):{x:σ // x≠j i} ≃ τ:=
+  (Fintype.equivFinOfCardEq (hsize i)).trans Equiv.ulift.symm
+ letI:=hstage.good.2
+ letI:=hstage.finite
+ have hm:Motion D (enlarge V) ⊥ (Fintype.card τ+1) d:=by
+  rw[ht,Nat.sub_add_cancel hp]
+  exact hstage.motion
+ have h:=motion_sections (s:=s) (V:=V) MonomialOrder.lex _ (fraction_model K τ).injective
+  (fun i=>keep (e i)) (fun i=>cut (e i) (c i)) (fun i _=>cut_keep _ _)
+  (le_refl (enlarge V)) (fun i=>factor (j i) (c i)) (fun i _=>factor_ne _ _)
+  (fun i _=>cut_factor _ _) hstage.good.1 hab hm
+ rw[ht] at h
+ have he (i:ι):finrank K (V.map (axis (j i) (c i)).toLinearMap) =
+   finrank K (V.map (cut (e i) (c i)).toLinearMap):=cut_rank (e i) (c i) V
+ simpa only[he] using h
+end Koala29.Sections
+end
+end
+section
+set_option autoImplicit false
+set_option Elab.async false
+set_option linter.all false
+set_option maxHeartbeats 1400000
+set_option maxRecDepth 14000
+noncomputable section
+namespace Atlas71.Multi
+open Finset MvPolynomial Module Koala29.Sections
+open scoped Classical
+variable{σ τ ι κ ν K:Type} [Field K]
+variable{E:(Fin 3 ⊕ ι) ≃ σ}{F:(Fin 3 ⊕ κ) ≃ τ}{e:(τ ⊕ ν) ≃ σ}
+variable{j:(κ ⊕ ν) ≃ ι}{A:ι→ℕ}{D w:ℕ}
+variable{V:Submodule K (MvPolynomial σ K)}{ρ:Type*}
+private theorem sum_bound{s:Finset ρ}{u v:ρ→ℕ}{r r' a b m n z:ℕ}
+  (hr:r≤r' + ∑i∈s,u i)(hv:∀i∈s,u i≤ m*v i)
+  (h:n.factorial*(a * ∑i∈s,v i)≤b*z):
+  a*n.factorial*r≤a*n.factorial*r'+b*m*z:=by
+ apply(Nat.mul_le_mul_left (a*n.factorial) hr).trans
+ rw[mul_add]
+ apply Nat.add_le_add_left
+ have hx:=Finset.sum_le_sum hv
+ rw[←Finset.mul_sum] at hx
+ apply(Nat.mul_le_mul_left (a*n.factorial) hx).trans
+ simpa only[mul_assoc,mul_left_comm,mul_comm] using Nat.mul_le_mul_left m h
+variable[Fintype τ][Fintype κ][Fintype ν][Fintype ι]
+variable{H:Submodule (Param K ν) (MvPolynomial τ (Param K ν))}
+variable{n a b:ℕ}{d:ℕ→ℕ}
+theorem Aligned.discount_rank(h:Aligned E F e j)(ord:MonomialOrder τ)
+  [Module.Finite K V](hv:V≤boxSpace E K D w A)
+  (s:Finset ρ)(j₀:ρ→τ)(c:ρ→K)(hd:Fintype.card τ=n+1)
+  (hstage:Stage H (enlarge (liftSystem (Param K ν) (generic e K) V)) ⊥ (n+1) d)
+  (hpair:Set.InjOn (fun i=>(j₀ i,c i)) ↑s)
+  (hab:(∏i∈s,two (Param K ν) (factor (j₀ i)
+   (algebraMap K (Param K ν) (c i))))^a≤H^b):
+  a*n.factorial*finrank K V ≤
+   a*n.factorial*finrank K (discount V
+    (∏i∈s,factor (e (.inl (j₀ i))) (c i))) +
+   b*(∏i,(gone j A i+1))*d n:=by
+ have hp:Set.InjOn (fun i=>(e (.inl (j₀ i)),c i)) ↑s:=by
+  intro i hi l hl he
+  apply hpair hi hl
+  simpa only[Prod.mk.injEq,Equiv.apply_eq_iff_eq,Sum.inl.injEq] using he
+ have hs:=slice_rank_sum V s (fun i=>e (.inl (j₀ i))) c hp
+ have hb:=axis_rank_bound s j₀ (fun i=>algebraMap K (Param K ν) (c i))
+  hd (Nat.zero_lt_succ _) hstage hab
+ exact sum_bound (m:= ∏i,(gone j A i+1)) hs
+  (fun i _=>h.axis_rank ord hv (j₀ i) (c i)) hb
+end Atlas71.Multi
+end
+end
 section
 set_option autoImplicit false
 set_option linter.all false
@@ -135,51 +598,11 @@ theorem weight_seed(h:Aligned E F e j)(r:τ→ℕ)(i:κ):
   ∑x,r x*seedF E (j (.inl i)) (Finsupp.single (e (.inl x)) 1) =
    r (seedSlot F i):=by
  simp only[seedF, ←h.seed,weight_at]
+theorem weight_param(h:Aligned E F e j)(r:τ→ℕ)(i:ν):
+  ∑x,r x*seedF E (j (.inr i)) (Finsupp.single (e (.inl x)) 1)=0:=by
+ simp[seedF, ←h.param,Finsupp.single_apply]
 end Koala29.Sections
 end
-end
-section
-set_option linter.all false
-set_option autoImplicit false
-set_option Elab.async false
-set_option maxHeartbeats 2000000
-namespace Koala29.Sections
-theorem rank_jump_nat{n l v w m a b:ℕ}(ha:0<a)
-  (hv:69200*n.factorial*v≤69200*n.factorial*w+103*m*b)
-  (hs:6*a*m=(n+1)*n.factorial*(92151602049024*l))(hm:0< m):
-  6*(v:ℚ)/(92151602049024*l) ≤
-   6*(w:ℚ)/(92151602049024*l)+ (n+1:ℚ)*(103/69200)*(b/a):=by
- have haa:0<(a:ℚ):=Nat.cast_pos.mpr ha
- have hmm:0<(m:ℚ):=Nat.cast_pos.mpr hm
- have he:6*(a:ℚ)*m=(n+1:ℚ)*n.factorial*(92151602049024*l):=by exact_mod_cast hs
- have vs:69200*(n.factorial:ℚ)*v≤69200*n.factorial*w+103*m*b:=by exact_mod_cast hv
- have hx:(6:ℚ)/(92151602049024*l)=(n+1:ℚ)*n.factorial/(a*m):=by
-  have hl:(92151602049024:ℚ)*l≠0:=by
-   intro hz
-   rw[hz,mul_zero] at he
-   exact(mul_pos (mul_pos (by norm_num) haa) hmm).ne' he
-  apply(div_eq_div_iff hl (mul_pos haa hmm).ne').mpr
-  rw[←mul_assoc]
-  exact he
- rw[mul_comm (6:ℚ),mul_div_assoc,hx,mul_comm (6:ℚ),mul_div_assoc (w:ℚ) 6,hx]
- have hi:=mul_le_mul_of_nonneg_left vs (show 0≤(n+1:ℚ) by positivity)
- field_simp
- linarith only[hi,vs]
-theorem prev_le{n:ℕ}{q:ℕ→ℚ}
-  (hd:n=3∨n=4)(hx:0<q 1)
-  (hh:q 1*q 3≤(q 2)^2):
-  q (n-1)≤q 1*(q 2/q 1)^(n-2):=by
- rcases hd with rfl|rfl
- · norm_num
-   field_simp
-   exact le_rfl
- norm_num
- field_simp
- linarith only[hh]
-theorem price_height{w x y T:ℚ}(hx:0<x)(h:w^2≤T^2*(x^2-y)):
-  w^2≤T^2*x*(x-y/x):=by
- exact h.trans_eq (by field_simp)
-end Koala29.Sections
 end
 section
 set_option autoImplicit false
@@ -337,113 +760,6 @@ end
 end
 section
 set_option autoImplicit false
-set_option Elab.async false
-set_option linter.all false
-set_option maxHeartbeats 1800000
-set_option maxRecDepth 14000
-noncomputable section
-namespace Atlas71.Multi
-open Finset MvPolynomial Module
-open scoped Classical
-private theorem scale_number{z m k x t N:ℕ}
-  (hz:z≤x-k*m+t)(ht:k*m≤x)
-  (hn:x+t≤N)(hm:N≤672*m):
-  (z:ℚ)≤(1-(k:ℚ)/672)*N:=by
- have hi:(z:ℚ)≤ ↑(x-k*m+t):=by exact_mod_cast hz
- rw[Nat.cast_add,Nat.cast_sub ht,Nat.cast_mul] at hi
- have hj:(x:ℚ)+t≤N:=by exact_mod_cast hn
- have hk:(k:ℚ)*N≤k*(672*(m:ℚ)):=by exact_mod_cast Nat.mul_le_mul_left k hm
- linarith only[hi,hj,hk]
-variable{σ τ ι κ ν K:Type} [Field K]
-variable{E:(Fin 3 ⊕ ι) ≃ σ}{F:(Fin 3 ⊕ κ) ≃ τ}{e:(τ ⊕ ν) ≃ σ}
-variable{j:(κ ⊕ ν) ≃ ι}{A:ι→ℕ}{k:ℕ}
-variable{V:Submodule K (MvPolynomial σ K)}{g:MvPolynomial σ K}
-private theorem weight_step{p:MvPolynomial σ K}(hp:p≠0)
-  (hg:g≠0){u:(σ →₀ ℕ)→ℕ}(hu:∀a b,u (a+b)=u a+u b):
-  wt u (g^k*p)=k*wt u g+wt u p:=by
- rw[←wt_pow hu hg]
- exact sup_weight_mul_field _ hu (pow_ne_zero _ hg) hp
-private theorem sharpen[Fintype σ](hg:g≠0)
-  (hj:wt (jetF E) g=131)(hi:wt (idxF E) g=43)
-  (hv:V≤boxSpace E K 88021 28892 A)(k:ℕ):
-  discount V (g^k)≤boxSpace E K (88021-k*131) (28892-k*43)
-    (fun i=>A i-k*wt (seedF E i) g) ∧
-   (k=672→discount V (g^k)= ⊥):=by
- have step (p:MvPolynomial σ K) (hp:p∈discount V (g^k)) (hn:p≠0):
-   k*131+wt (jetF E) p≤88021∧k*43+wt (idxF E) p≤28892 ∧
-    ∀i,k*wt (seedF E i) g+wt (seedF E i) p≤A i:=by
-  have hu:g^k*p∈boxSpace E K 88021 28892 A:=hv hp
-  rw[box_mem] at hu
-  simp only[weight_step hn hg (jetF_add E),weight_step hn hg (idxF_add E),
-   weight_step hn hg (seedF_add E _),hj,hi] at hu
-  exact hu
- constructor
- · intro p hp
-   by_cases hn:p=0
-   · rw[hn];exact Submodule.zero_mem _
-   obtain⟨hu,hv',hs⟩:=step p hp hn
-   refine(box_mem E).mpr ⟨by omega,by omega,fun i=> ?_⟩
-   have:=hs i
-   omega
- · intro hk
-   apply bot_unique
-   intro p hp
-   rw[Submodule.mem_bot]
-   by_contra hn
-   have hu:=(step p hp hn).1
-   omega
-variable[Fintype τ][Fintype κ][Fintype ν][Fintype ι]
-theorem Aligned.box_scaled(h:Aligned E F e j)
-  (hlim:∀i,A i+1=3120000∨A i+1=276800)
-  (hg:g≠0)(hj:wt (jetF E) g=131)(hi:wt (idxF E) g=43)
-  (hs:∀i,wt (seedF E (j (.inl i))) g =
-   if A (j (.inl i))+1=3120000 then 4643 else 412)
-  (hv:V≤boxSpace E K 88021 28892 A)(hk:k≤672):
-  discount V (g^k)≤boxSpace E K 88021 28892 A ∧
-  (k=672→discount V (g^k)= ⊥) ∧
-  ∀f∈enlarge (liftSystem (Param K ν) (generic e K) (discount V (g^k))),
-   (wt (jetF F) f:ℚ)≤(1-(k:ℚ)/672)*88024 ∧
-   (wt (idxF F) f:ℚ)≤(1-(k:ℚ)/672)*28896 ∧
-   ∀i,(wt (seedF F i) f:ℚ)≤(1-(k:ℚ)/672)*((rest j A i:ℚ)+1):=by
- letI:=Fintype.ofEquiv (τ ⊕ ν) e
- obtain⟨hv',hz⟩:=sharpen hg hj hi hv k
- refine⟨hv'.trans (box_incl E (Nat.sub_le _ _) (Nat.sub_le _ _)
-  (fun _=>Nat.sub_le _ _)),hz, ?_⟩
- intro f hf
- by_cases he:k=672
- · rw[hz he] at hf
-   have hb:enlarge (⊥ : Submodule (Param K ν) (MvPolynomial τ (Param K ν)))≤ ⊥ := by
-    apply enlarge_le
-    intro p hp u hu
-    rw[Submodule.mem_bot] at hp
-    simp[hp]
-   simp[liftSystem] at hf
-   have hf0:=hb hf
-   rw[Submodule.mem_bot] at hf0
-   norm_num[hf0,he,wt]
- let B:=fun i=>A i-k*wt (seedF E i) g
- have hb:enlarge (liftSystem (Param K ν) (generic e K) (discount V (g^k))) ≤
-   boxSpace F (Param K ν) (88021-k*131+3) (28892-k*43+3)
-    (fun i=>rest j B i+1):=
-  box_enlarge F (h.box_le hv') le_rfl le_rfl (fun _=>le_rfl)
- obtain⟨hj',hi',hs'⟩:=(box_mem F).mp (hb hf)
- refine⟨?_,?_,fun i=> ?_⟩
- · simpa only[Nat.cast_ofNat] using
-    scale_number (N:=88024) hj' (by omega) (by decide) (by decide)
- · simpa only[Nat.cast_ofNat] using
-    scale_number (N:=28896) hi' (by omega) (by decide) (by decide)
- · have h₀:=hs' i
-   unfold rest B at h₀
-   rw[hs] at h₀
-   have h₁:=hlim (j (.inl i))
-   have h₂:=scale_number (N:=A (j (.inl i))+1) h₀
-    (by split<;>omega) le_rfl (by split<;>omega)
-   simpa only[Nat.cast_add,Nat.cast_one,rest] using h₂
-end Atlas71.Multi
-end
-end
-section
-set_option autoImplicit false
 set_option linter.all false
 set_option Elab.async false
 noncomputable section
@@ -550,6 +866,156 @@ theorem section_paid_squares
 end
 end Atlas71.Multi
 end
+end
+section
+set_option autoImplicit false
+set_option Elab.async false
+set_option linter.all false
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 14000
+noncomputable section
+namespace Atlas71.Multi
+open Finset MvPolynomial Module
+open scoped Classical
+private theorem scale_number{z m k x t N:ℕ}
+  (hz:z≤x-k*m+t)(ht:k*m≤x)
+  (hn:x+t≤N)(hm:N≤672*m):
+  (z:ℚ)≤(1-(k:ℚ)/672)*N:=by
+ have hi:(z:ℚ)≤ ↑(x-k*m+t):=by exact_mod_cast hz
+ rw[Nat.cast_add,Nat.cast_sub ht,Nat.cast_mul] at hi
+ have hj:(x:ℚ)+t≤N:=by exact_mod_cast hn
+ have hk:(k:ℚ)*N≤k*(672*(m:ℚ)):=by exact_mod_cast Nat.mul_le_mul_left k hm
+ linarith only[hi,hj,hk]
+variable{σ τ ι κ ν K:Type} [Field K]
+variable{E:(Fin 3 ⊕ ι) ≃ σ}{F:(Fin 3 ⊕ κ) ≃ τ}{e:(τ ⊕ ν) ≃ σ}
+variable{j:(κ ⊕ ν) ≃ ι}{A:ι→ℕ}{k:ℕ}
+variable{V:Submodule K (MvPolynomial σ K)}{g:MvPolynomial σ K}
+private theorem weight_step{p:MvPolynomial σ K}(hp:p≠0)
+  (hg:g≠0){u:(σ →₀ ℕ)→ℕ}(hu:∀a b,u (a+b)=u a+u b):
+  wt u (g^k*p)=k*wt u g+wt u p:=by
+ rw[←wt_pow hu hg]
+ exact sup_weight_mul_field _ hu (pow_ne_zero _ hg) hp
+private theorem sharpen[Fintype σ](hg:g≠0)
+  (hj:wt (jetF E) g=131)(hi:wt (idxF E) g=43)
+  (hv:V≤boxSpace E K 88021 28892 A)(k:ℕ):
+  discount V (g^k)≤boxSpace E K (88021-k*131) (28892-k*43)
+    (fun i=>A i-k*wt (seedF E i) g) ∧
+   (k=672→discount V (g^k)= ⊥):=by
+ have step (p:MvPolynomial σ K) (hp:p∈discount V (g^k)) (hn:p≠0):
+   k*131+wt (jetF E) p≤88021∧k*43+wt (idxF E) p≤28892 ∧
+    ∀i,k*wt (seedF E i) g+wt (seedF E i) p≤A i:=by
+  have hu:g^k*p∈boxSpace E K 88021 28892 A:=hv hp
+  rw[box_mem] at hu
+  simp only[weight_step hn hg (jetF_add E),weight_step hn hg (idxF_add E),
+   weight_step hn hg (seedF_add E _),hj,hi] at hu
+  exact hu
+ constructor
+ · intro p hp
+   by_cases hn:p=0
+   · rw[hn];exact Submodule.zero_mem _
+   obtain⟨hu,hv',hs⟩:=step p hp hn
+   refine(box_mem E).mpr ⟨by omega,by omega,fun i=> ?_⟩
+   have:=hs i
+   omega
+ · intro hk
+   apply bot_unique
+   intro p hp
+   rw[Submodule.mem_bot]
+   by_contra hn
+   have hu:=(step p hp hn).1
+   omega
+variable[Fintype τ][Fintype κ][Fintype ν][Fintype ι]
+theorem Aligned.box_scaled(h:Aligned E F e j)
+  (hlim:∀i,A i+1=3120000∨A i+1=276800)
+  (hg:g≠0)(hj:wt (jetF E) g=131)(hi:wt (idxF E) g=43)
+  (hs:∀i,wt (seedF E (j (.inl i))) g =
+   if A (j (.inl i))+1=3120000 then 4643 else 412)
+  (hv:V≤boxSpace E K 88021 28892 A)(hk:k≤672):
+  discount V (g^k)≤boxSpace E K 88021 28892 A ∧
+  (k=672→discount V (g^k)= ⊥) ∧
+  ∀f∈enlarge (liftSystem (Param K ν) (generic e K) (discount V (g^k))),
+   (wt (jetF F) f:ℚ)≤(1-(k:ℚ)/672)*88024 ∧
+   (wt (idxF F) f:ℚ)≤(1-(k:ℚ)/672)*28896 ∧
+   ∀i,(wt (seedF F i) f:ℚ)≤(1-(k:ℚ)/672)*((rest j A i:ℚ)+1):=by
+ letI:=Fintype.ofEquiv (τ ⊕ ν) e
+ obtain⟨hv',hz⟩:=sharpen hg hj hi hv k
+ refine⟨hv'.trans (box_incl E (Nat.sub_le _ _) (Nat.sub_le _ _)
+  (fun _=>Nat.sub_le _ _)),hz, ?_⟩
+ intro f hf
+ by_cases he:k=672
+ · rw[hz he] at hf
+   have hb:enlarge (⊥ : Submodule (Param K ν) (MvPolynomial τ (Param K ν)))≤ ⊥ := by
+    apply enlarge_le
+    intro p hp u hu
+    rw[Submodule.mem_bot] at hp
+    simp[hp]
+   simp[liftSystem] at hf
+   have hf0:=hb hf
+   rw[Submodule.mem_bot] at hf0
+   norm_num[hf0,he,wt]
+ let B:=fun i=>A i-k*wt (seedF E i) g
+ have hb:enlarge (liftSystem (Param K ν) (generic e K) (discount V (g^k))) ≤
+   boxSpace F (Param K ν) (88021-k*131+3) (28892-k*43+3)
+    (fun i=>rest j B i+1):=
+  box_enlarge F (h.box_le hv') le_rfl le_rfl (fun _=>le_rfl)
+ obtain⟨hj',hi',hs'⟩:=(box_mem F).mp (hb hf)
+ refine⟨?_,?_,fun i=> ?_⟩
+ · simpa only[Nat.cast_ofNat] using
+    scale_number (N:=88024) hj' (by omega) (by decide) (by decide)
+ · simpa only[Nat.cast_ofNat] using
+    scale_number (N:=28896) hi' (by omega) (by decide) (by decide)
+ · have h₀:=hs' i
+   unfold rest B at h₀
+   rw[hs] at h₀
+   have h₁:=hlim (j (.inl i))
+   have h₂:=scale_number (N:=A (j (.inl i))+1) h₀
+    (by split<;>omega) le_rfl (by split<;>omega)
+   simpa only[Nat.cast_add,Nat.cast_one,rest] using h₂
+end Atlas71.Multi
+end
+end
+section
+set_option linter.all false
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2000000
+namespace Koala29.Sections
+theorem rank_jump_nat{n l v w m a b:ℕ}(ha:0<a)
+  (hv:69200*n.factorial*v≤69200*n.factorial*w+103*m*b)
+  (hs:6*a*m=(n+1)*n.factorial*(92151602049024*l))(hm:0< m):
+  6*(v:ℚ)/(92151602049024*l) ≤
+   6*(w:ℚ)/(92151602049024*l)+ (n+1:ℚ)*(103/69200)*(b/a):=by
+ have haa:0<(a:ℚ):=Nat.cast_pos.mpr ha
+ have hmm:0<(m:ℚ):=Nat.cast_pos.mpr hm
+ have he:6*(a:ℚ)*m=(n+1:ℚ)*n.factorial*(92151602049024*l):=by exact_mod_cast hs
+ have vs:69200*(n.factorial:ℚ)*v≤69200*n.factorial*w+103*m*b:=by exact_mod_cast hv
+ have hx:(6:ℚ)/(92151602049024*l)=(n+1:ℚ)*n.factorial/(a*m):=by
+  have hl:(92151602049024:ℚ)*l≠0:=by
+   intro hz
+   rw[hz,mul_zero] at he
+   exact(mul_pos (mul_pos (by norm_num) haa) hmm).ne' he
+  apply(div_eq_div_iff hl (mul_pos haa hmm).ne').mpr
+  rw[←mul_assoc]
+  exact he
+ rw[mul_comm (6:ℚ),mul_div_assoc,hx,mul_comm (6:ℚ),mul_div_assoc (w:ℚ) 6,hx]
+ have hi:=mul_le_mul_of_nonneg_left vs (show 0≤(n+1:ℚ) by positivity)
+ field_simp
+ linarith only[hi,vs]
+theorem prev_le{n:ℕ}{q:ℕ→ℚ}
+  (hd:n=3∨n=4)(hx:0<q 1)
+  (hh:q 1*q 3≤(q 2)^2):
+  q (n-1)≤q 1*(q 2/q 1)^(n-2):=by
+ rcases hd with rfl|rfl
+ · norm_num
+   field_simp
+   exact le_rfl
+ norm_num
+ field_simp
+ linarith only[hh]
+theorem price_height{w x y T:ℚ}(hx:0<x)(h:w^2≤T^2*(x^2-y)):
+  w^2≤T^2*x*(x-y/x):=by
+ exact h.trans_eq (by field_simp)
+end Koala29.Sections
 end
 section
 set_option linter.all false
@@ -1895,7 +2361,7 @@ local notation "Fν" => Param Ω ν
 local instance:Infinite (Param Ω ν):=Infinite.of_injective _ (algebraMap Ω (Param Ω ν)).injective
 variable{κ:Type}{U₀:Finset κ}{M:κ→Ideal R}{ax:κ→Bool}
 variable{w t count:κ→ℚ}{j₀:ℕ}{d₀:ℕ→ℕ}
-open Koala29.Sections (choose_sections rank_jump_nat prev_le price_height nb14 weight_jet weight_idx weight_seed)
+open Koala29.Sections (choose_sections rank_jump_nat prev_le price_height nb6S weight_jet weight_idx weight_seed)
 set_option maxHeartbeats 4700000
 set_option maxRecDepth 30000
 local notation "CapA" => (![3119999,276799] : Fin 2 → ℕ)
@@ -2500,27 +2966,27 @@ def dh2:DualRate:=⟨1000000000000000000000,2948533260194212332748,2362329034636
 theorem okh2:dh2.Valid mh2 100000000 (346855658/308010091):=by
  constructor<;>norm_num[dh2,mh2,rat]
 def mg3:Motion:=
- ⟨3,(3219/200),(179983597752/1332089297027),(95307986/24914673),(72420900145461/33302232425675),11,(1291476154973521/1000000000000000000),(3/100),Or.inl rfl,
+ ⟨3,(3219/200),(179983597752/1332089297027),(95307986/24914673),(72420900145461/33302232425675),11,(1296325184012949/1000000000000000000),(3/100),Or.inl rfl,
   by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
-def dg3:DualRate:=⟨1000000000000000000000,3825375753476676173915,2174656017643631204346,2318720675983719392775,24612050,9732525770162146,22587668,5981749139843208,1066247101689301093078,197696001603966473123,442727858037014076262,1000⟩
+def dg3:DualRate:=⟨1000000000000000000000,3825375753476676173915,2174656017643631204346,2318720675983719392775,24612050,9732525770162146,22587668,5981749139843208,1066247101689301093078,197696001603966473123,444390142107779017281,1000⟩
 theorem okg3:dg3.Valid mg3 100000000 (1002473/866200):=by
  constructor<;>norm_num[dg3,mg3,rat]
 def mh3:Motion:=
- ⟨4,(3219/200),(179983597752/1332089297027),(3389035031273/1149396914400),(96561200193948/33302232425675),11,(1291476154973521/1000000000000000000),(303/10000),Or.inr rfl,
+ ⟨4,(3219/200),(179983597752/1332089297027),(3389035031273/1149396914400),(96561200193948/33302232425675),11,(1296325184012949/1000000000000000000),(303/10000),Or.inr rfl,
   by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
-def dh3:DualRate:=⟨1000000000000000000000,2948533260194212332748,2174656017643631204346,2318720675983719392775,31931245,7501662003514172,30116891,4486311854882406,1066247101689301093078,263594668805288630830,1039038610721265158809,1000⟩
+def dh3:DualRate:=⟨1000000000000000000000,2948533260194212332748,2174656017643631204346,2318720675983719392775,31931245,7501662003514172,30116891,4486311854882406,1066247101689301093078,263594668805288630830,1042939827462334327317,1000⟩
 theorem okh3:dh3.Valid mh3 100000000 (346855658/308010091):=by
  constructor<;>norm_num[dh3,mh3,rat]
 def mg4:Motion:=
- ⟨3,(10751/1000),(179983597752/1332089297027),(95307986/24914673),(241875457428969/166511162128375),11,(1559813092005704/1000000000000000000),(3/100),Or.inl rfl,
+ ⟨3,(10751/1000),(179983597752/1332089297027),(95307986/24914673),(241875457428969/166511162128375),11,(1562513268373993/1000000000000000000),(3/100),Or.inl rfl,
   by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
-def dg4:DualRate:=⟨1000000000000000000000,3825375753476676173915,1452608067454903950166,1601578231279630024432,23916628,9457529879238536,22587668,5981749139843208,1102553584247769459543,132055278859536722743,159366363162126512051,1000⟩
+def dg4:DualRate:=⟨1000000000000000000000,3825375753476676173915,1452608067454903950166,1601578231279630024432,23916628,9457529879238536,22587668,5981749139843208,1102553584247769459543,132055278859536722743,159642240630982224819,1000⟩
 theorem okg4:dg4.Valid mg4 100000000 (1002473/866200):=by
  constructor<;>norm_num[dg4,mg4,rat]
 def mh4:Motion:=
- ⟨4,(10751/1000),(179983597752/1332089297027),(3389035031273/1149396914400),(322500609905292/166511162128375),11,(1559813092005704/1000000000000000000),(303/10000),Or.inr rfl,
+ ⟨4,(10751/1000),(179983597752/1332089297027),(3389035031273/1149396914400),(322500609905292/166511162128375),11,(1562513268373993/1000000000000000000),(303/10000),Or.inr rfl,
   by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
-def dh4:DualRate:=⟨1000000000000000000000,2948533260194212332748,1452608067454903950166,1601578231279630024432,31029017,7289699941991699,30116891,4486311854882406,1102553584247769459543,176073705146048963657,374017133933850266639,1000⟩
+def dh4:DualRate:=⟨1000000000000000000000,2948533260194212332748,1452608067454903950166,1601578231279630024432,31029017,7289699941991699,30116891,4486311854882406,1102553584247769459543,176073705146048963657,374664591139818936135,1000⟩
 theorem okh4:dh4.Valid mh4 100000000 (346855658/308010091):=by
  constructor<;>norm_num[dh4,mh4,rat]
 end Iris71.Certificate.Interval

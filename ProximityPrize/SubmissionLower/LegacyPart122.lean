@@ -2,6 +2,8 @@ import ProximityPrize.SubmissionLower.LegacyPart115
 import ProximityPrize.SubmissionLower.LegacyPart071
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
 import ArkLib.Data.Polynomial.ClassicalWronskian
+set_option Elab.async false
+set_option linter.all false
 private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
 private theorem Dp{p:Prop}(h:p:=by decide):p:=h
 set_option linter.all false
@@ -970,195 +972,195 @@ noncomputable section
 theorem cap5:DimCap 5 811458:=by
  intro u f s W h hw hd
  exact(refined_bound h 2 hw hd).trans Kq
-theorem nBX1:SharedCap 122750 2072000:=by
+theorem nBr6:SharedCap 122750 2072000:=by
  apply shortened (m:=1) (j:=3) (H:=7) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBX0:SharedCap 118250 5197064:=by
+theorem nBr5:SharedCap 118250 5197064:=by
  apply shortened (m:=1) (j:=3) (H:=13) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBW9:SharedCap 115000 11995830:=by
+theorem nBr4:SharedCap 115000 11995830:=by
  apply shortened (m:=2) (j:=6) (H:=11) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBW8:SharedCap 110250 27191036:=by
+theorem nBr3:SharedCap 110250 27191036:=by
  apply shortened (m:=2) (j:=6) (H:=20) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBW7:SharedCap 106000 61746943:=by
+theorem nBr2:SharedCap 106000 61746943:=by
  apply shortened (m:=3) (j:=8) (H:=28) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBW6:SharedCap 102250 131098563:=by
+theorem nBr1:SharedCap 102250 131098563:=by
  apply shortened (m:=4) (j:=9) (H:=46) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBY6:SharedCap 98750 283146132:=by
+theorem nBt1:SharedCap 98750 283146132:=by
  apply shortened (m:=5) (j:=11) (H:=72) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBY5:SharedCap 95750 574709265:=by
+theorem nBt0:SharedCap 95750 574709265:=by
  apply shortened (m:=7) (j:=15) (H:=97) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBY4:SharedCap 93250 1115685305:=by
+theorem nBs9:SharedCap 93250 1115685305:=by
  apply shortened (m:=9) (j:=19) (H:=138) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBY3:SharedCap 91000 2206631723:=by
+theorem nBs8:SharedCap 91000 2206631723:=by
  apply shortened (m:=11) (j:=23) (H:=212) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBY2:SharedCap 89000 4445352060:=by
+theorem nBs7:SharedCap 89000 4445352060:=by
  apply shortened (m:=14) (j:=28) (H:=333) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBY1:SharedCap 87250 9008027807:=by
+theorem nBs6:SharedCap 87250 9008027807:=by
  apply shortened (m:=18) (j:=36) (H:=502) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBY0:SharedCap 86000 16568493932:=by
+theorem nBs5:SharedCap 86000 16568493932:=by
  apply shortened (m:=22) (j:=43) (H:=750) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBX9:SharedCap 84750 33564870771:=by
+theorem nBs4:SharedCap 84750 33564870771:=by
  apply shortened (m:=28) (j:=55) (H:=1153) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBX8:SharedCap 84000 55601568822:=by
+theorem nBs3:SharedCap 84000 55601568822:=by
  apply shortened (m:=34) (j:=66) (H:=1564) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBX7:SharedCap 83000 125282475284:=by
+theorem nBs2:SharedCap 83000 125282475284:=by
  apply shortened (m:=44) (j:=85) (H:=2675) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBX6:SharedCap 82500 204996175802:=by
+theorem nBs1:SharedCap 82500 204996175802:=by
  apply shortened (m:=52) (j:=100) (H:=3679) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBX5:SharedCap 82250 289523192460:=by
+theorem nBs0:SharedCap 82250 289523192460:=by
  apply shortened (m:=50) (j:=96) (H:=5386) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nfh7:SharedCap 81500 739883535285:=by
+theorem nen8:SharedCap 81500 739883535285:=by
  apply shortened (m:=79) (j:=151) (H:=8602) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBX4:SharedCap 81000 1822194764742:=by
+theorem nBr9:SharedCap 81000 1822194764742:=by
  apply shortened (m:=109) (j:=207) (H:=15286) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBX3:SharedCap 80750 3222816268770:=by
+theorem nBr8:SharedCap 80750 3222816268770:=by
  apply shortened (m:=130) (j:=247) (H:=22536) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBX2:SharedCap 80500 6476219475472:=by
+theorem nBr7:SharedCap 80500 6476219475472:=by
  apply shortened (m:=164) (j:=311) (H:=35774) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem naL0:SharedCap 80250 15967182661905:=by
+theorem na0g:SharedCap 80250 15967182661905:=by
  apply shortened (m:=220) (j:=416) (H:=65588) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
 theorem cap6:DimCap 6 2102577:=
- step cap5 nBX1 Dp Dp Dp Kq
+ step cap5 nBr6 Dp Dp Dp Kq
 theorem cap7:DimCap 7 5197064:=
- step cap6 nBX0 Dp Dp Dp Kq
+ step cap6 nBr5 Dp Dp Dp Kq
 theorem cap8:DimCap 8 12424923:=
- step cap7 nBW9 Dp Dp Dp Kq
+ step cap7 nBr4 Dp Dp Dp Kq
 theorem cap9:DimCap 9 28466917:=
- step cap8 nBW8 Dp Dp Dp Kq
+ step cap8 nBr3 Dp Dp Dp Kq
 theorem cap10:DimCap 10 63006765:=
- step cap9 nBW7 Dp Dp Dp Kq
+ step cap9 nBr2 Dp Dp Dp Kq
 theorem cap11:DimCap 11 135596372:=
- step cap10 nBW6 Dp Dp Dp Kq
+ step cap10 nBr1 Dp Dp Dp Kq
 theorem cap12:DimCap 12 284787763:=
- step cap11 nBY6 Dp Dp Dp Kq
+ step cap11 nBt1 Dp Dp Dp Kq
 theorem cap13:DimCap 13 586494239:=
- step cap12 nBY5 Dp Dp Dp Kq
+ step cap12 nBt0 Dp Dp Dp Kq
 theorem cap14:DimCap 14 1189182779:=
- step cap13 nBY4 Dp Dp Dp Kq
+ step cap13 nBs9 Dp Dp Dp Kq
 theorem cap15:DimCap 15 2379060604:=
- step cap14 nBY3 Dp Dp Dp Kq
+ step cap14 nBs8 Dp Dp Dp Kq
 theorem cap16:DimCap 16 4705130606:=
- step cap15 nBY2 Dp Dp Dp Kq
+ step cap15 nBs7 Dp Dp Dp Kq
 theorem cap17:DimCap 17 9215305242:=
- step cap16 nBY1 Dp Dp Dp Kq
+ step cap16 nBs6 Dp Dp Dp Kq
 theorem cap18:DimCap 18 17926830558:=
- step cap17 nBY0 Dp Dp Dp Kq
+ step cap17 nBs5 Dp Dp Dp Kq
 theorem cap19:DimCap 19 34642877000:=
- step cap18 nBX9 Dp Dp Dp Kq
+ step cap18 nBs4 Dp Dp Dp Kq
 theorem cap20:DimCap 20 66684178636:=
- step cap19 nBX8 Dp Dp Dp Kq
+ step cap19 nBs3 Dp Dp Dp Kq
 theorem cap21:DimCap 21 127701267785:=
- step cap20 nBX7 Dp Dp Dp Kq
+ step cap20 nBs2 Dp Dp Dp Kq
 theorem cap22:DimCap 22 243928743606:=
- step cap21 nBX6 Dp Dp Dp Kq
+ step cap21 nBs1 Dp Dp Dp Kq
 theorem cap23:DimCap 23 465352210592:=
- step cap22 nBX5 Dp Dp Dp Kq
+ step cap22 nBs0 Dp Dp Dp Kq
 theorem cap24:DimCap 24 884437012532:=
- step cap23 nfh7 Dp Dp Dp Kq
+ step cap23 nen8 Dp Dp Dp Kq
 theorem cap25:DimCap 25 1680939321512:=
- step cap24 nfh7 Dp Dp Dp Kq
+ step cap24 nen8 Dp Dp Dp Kq
 theorem cap26:DimCap 26 3186830276784:=
- step cap25 nBX4 Dp Dp Dp Kq
+ step cap25 nBr9 Dp Dp Dp Kq
 theorem cap27:DimCap 27 6034342319978:=
- step cap26 nBX3 Dp Dp Dp Kq
+ step cap26 nBr8 Dp Dp Dp Kq
 theorem cap28:DimCap 28 11412142767291:=
- step cap27 nBX2 Dp Dp Dp Kq
+ step cap27 nBr7 Dp Dp Dp Kq
 theorem cap29:DimCap 29 21556230168267:=
- step cap28 naL0 Dp Dp Dp Kq
+ step cap28 na0g Dp Dp Dp Kq
 theorem cap30:DimCap 30 40717249033996:=
- step cap29 naL0 Dp Dp Dp Kq
+ step cap29 na0g Dp Dp Dp Kq
 theorem cap31:DimCap 31 76910218343143:=
- step cap30 naL0 Dp Dp Dp Kq
+ step cap30 na0g Dp Dp Dp Kq
 theorem cap32:DimCap 32 145274590644647:=
- step cap31 naL0 Dp Dp Dp Kq
+ step cap31 na0g Dp Dp Dp Kq
 theorem cap33:DimCap 33 274407057236647:=
- step cap32 naL0 Dp Dp Dp Kq
+ step cap32 na0g Dp Dp Dp Kq
 theorem cap34:DimCap 34 518323491583358:=
- step cap33 naL0 Dp Dp Dp Kq
+ step cap33 na0g Dp Dp Dp Kq
 theorem cap35:DimCap 35 979053689918308:=
- step cap34 naL0 Dp Dp Dp Kq
+ step cap34 na0g Dp Dp Dp Kq
 theorem cap36:DimCap 36 1849320247505121:=
- step cap35 naL0 Dp Dp Dp Kq
+ step cap35 na0g Dp Dp Dp Kq
 theorem cap37:DimCap 37 3493154066063288:=
- step cap36 naL0 Dp Dp Dp Kq
+ step cap36 na0g Dp Dp Dp Kq
 theorem cap38:DimCap 38 6598167810965198:=
- step cap37 naL0 Dp Dp Dp Kq
+ step cap37 na0g Dp Dp Dp Kq
 theorem cap39:DimCap 39 12463183025511736:=
- step cap38 naL0 Dp Dp Dp Kq
+ step cap38 na0g Dp Dp Dp Kq
 theorem cap40:DimCap 40 23541524795605592:=
- step cap39 naL0 Dp Dp Dp Kq
+ step cap39 na0g Dp Dp Dp Kq
 theorem cap41:DimCap 41 44467243124623649:=
- step cap40 naL0 Dp Dp Dp Kq
+ step cap40 na0g Dp Dp Dp Kq
 theorem cap42:DimCap 42 83993527533674922:=
- step cap41 naL0 Dp Dp Dp Kq
+ step cap41 na0g Dp Dp Dp Kq
 end
 end Koala73.Slices
 end
@@ -1205,7 +1207,7 @@ structure Spread(u:Words) (f:Decoders) (s:Finset K):Prop where
 theorem spread_of_family{u:Words}{f:Decoders}{s:Finset K}(h:Family u f s):
   Spread u f s where
  rankBound _ ht _ hw hd:=cap42 (h.sub ht) hw hd
- coreBound _ ht hc:=naL0 (h.sub ht) hc
+ coreBound _ ht hc:=na0g (h.sub ht) hc
  at237780 t ht hc ha:=by
   refine shortened_active (N:=237780) (m:=4325) (j:=5825) (H:=16852439)
    Dp Dp Dp Dp ?_ ?_ (h.sub ht) hc _ ha

@@ -1,0 +1,288 @@
+import ProximityPrize.SubmissionLower.QuickOrdinary
+set_option Elab.async false
+section TicketRapid18
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 22000
+set_option linter.all false
+noncomputable section
+namespace Aster71.Swell
+namespace Prefix71
+open Finset
+variable{a b c d e g h i j k l m n p q r s t u v w x y z:ℕ}
+local infixl:65 " +ₚ " => Nat.add
+local infixl:65 " -ₚ " => Nat.sub
+local infixl:70 " *ₚ " => Nat.mul
+local infixl:70 " /ₚ " => Nat.div
+local infixl:70 " %ₚ " => Nat.mod
+private theorem addEq(a b:ℕ): Nat.add a b=a+b:=rfl
+private theorem mulEq(a b:ℕ): Nat.mul a b=a*b:=rfl
+private theorem subEq(a b:ℕ): Nat.sub a b=a-b:=rfl
+private theorem divEq(a b:ℕ): Nat.div a b=a/b:=rfl
+private theorem modEq(a b:ℕ): Nat.mod a b=a%b:=rfl
+private def atom{α:Sort _}(n:ℕ)(f:ℕ→α):α:=Nat.casesOn (Nat.add n 1) (f 0) f
+private theorem atomEq{α:Sort _}(n:ℕ)(f:ℕ→α):atom n f=f n:=rfl
+private def tally(h m:ℕ): ℕ→ℕ×ℕ×ℕ
+ | 0=>(h*ₚ(30+ₚm*ₚ(90+ₚm*ₚ(90)))+ₚ(30+ₚm*ₚ(105+ₚm*ₚ(135+ₚm*ₚ(60)))),
+  h*ₚ(m*ₚ(105+ₚm*ₚ(315+ₚm*ₚ(360))))+ₚ(m*ₚ(120+ₚm*ₚ(420+ₚm*ₚ(570+ₚm*ₚ(270))))),
+  h*ₚ(m*ₚ(75+ₚm*ₚ(645+ₚm*ₚ(1440+ₚm*ₚ(1620)))))+ₚ(m*ₚ(74+ₚm*ₚ(780+ₚm*ₚ(2110+ₚm*ₚ(2700+ₚm*ₚ(1296)))))))
+ | 1=>(h*ₚ(30+ₚm*ₚ(120+ₚm*ₚ(90)))+ₚ(30+ₚm*ₚ(135+ₚm*ₚ(165+ₚm*ₚ(60)))),
+  h*ₚ(m*ₚ(135+ₚm*ₚ(495+ₚm*ₚ(360))))+ₚ(m*ₚ(150+ₚm*ₚ(630+ₚm*ₚ(750+ₚm*ₚ(270))))),
+  h*ₚ(m*ₚ(105+ₚm*ₚ(1005+ₚm*ₚ(2520+ₚm*ₚ(1620)))))+ₚ(m*ₚ(104+ₚm*ₚ(1170+ₚm*ₚ(3550+ₚm*ₚ(3780+ₚm*ₚ(1296)))))))
+ | 2=>(h*ₚ(60+ₚm*ₚ(150+ₚm*ₚ(90)))+ₚ(60+ₚm*ₚ(195+ₚm*ₚ(195+ₚm*ₚ(60)))),
+  h*ₚ(60+ₚm*ₚ(375+ₚm*ₚ(675+ₚm*ₚ(360))))+ₚ(60+ₚm*ₚ(450+ₚm*ₚ(1050+ₚm*ₚ(930+ₚm*ₚ(270))))),
+  h*ₚ(120+ₚm*ₚ(945+ₚm*ₚ(2805+ₚm*ₚ(3600+ₚm*ₚ(1620)))))+ₚ(120+ₚm*ₚ(1064+ₚm*ₚ(3810+ₚm*ₚ(6430+ₚm*ₚ(4860+ₚm*ₚ(1296)))))))
+ | 3=>(h*ₚ(90+ₚm*ₚ(180+ₚm*ₚ(90)))+ₚ(120+ₚm*ₚ(285+ₚm*ₚ(225+ₚm*ₚ(60)))),
+  h*ₚ(150+ₚm*ₚ(645+ₚm*ₚ(855+ₚm*ₚ(360))))+ₚ(240+ₚm*ₚ(1080+ₚm*ₚ(1680+ₚm*ₚ(1110+ₚm*ₚ(270))))),
+  h*ₚ(390+ₚm*ₚ(2295+ₚm*ₚ(4965+ₚm*ₚ(4680+ₚm*ₚ(1620)))))+ₚ(660+ₚm*ₚ(4034+ₚm*ₚ(9480+ₚm*ₚ(10750+ₚm*ₚ(5940+ₚm*ₚ(1296)))))))
+ | 4=>(h*ₚ(120+ₚm*ₚ(210+ₚm*ₚ(90)))+ₚ(150+ₚm*ₚ(345+ₚm*ₚ(255+ₚm*ₚ(60)))),
+  h*ₚ(270+ₚm*ₚ(945+ₚm*ₚ(1035+ₚm*ₚ(360))))+ₚ(360+ₚm*ₚ(1500+ₚm*ₚ(2160+ₚm*ₚ(1290+ₚm*ₚ(270))))),
+  h*ₚ(870+ₚm*ₚ(4215+ₚm*ₚ(7485+ₚm*ₚ(5760+ₚm*ₚ(1620)))))+ₚ(1140+ₚm*ₚ(6434+ₚm*ₚ(13920+ₚm*ₚ(14350+ₚm*ₚ(7020+ₚm*ₚ(1296)))))))
+ | 5=>(h*ₚ(150+ₚm*ₚ(240+ₚm*ₚ(90)))+ₚ(210+ₚm*ₚ(435+ₚm*ₚ(285+ₚm*ₚ(60)))),
+  h*ₚ(420+ₚm*ₚ(1275+ₚm*ₚ(1215+ₚm*ₚ(360))))+ₚ(660+ₚm*ₚ(2310+ₚm*ₚ(2850+ₚm*ₚ(1470+ₚm*ₚ(270))))),
+  h*ₚ(1620+ₚm*ₚ(6765+ₚm*ₚ(10365+ₚm*ₚ(6840+ₚm*ₚ(1620)))))+ₚ(2640+ₚm*ₚ(12284+ₚm*ₚ(22230+ₚm*ₚ(19390+ₚm*ₚ(8100+ₚm*ₚ(1296)))))))
+ | _=>(0,0,0)
+private def S(h:ℕ):ℕ→ℕ×ℕ×ℕ
+ | 0=>(0,0,0)
+ | n+1=>tally h (n/6) (n%6)
+private def gain(h n:ℕ):=30*num n*(h+n%2+num n)
+private theorem sweep(h n:ℕ):
+ S h (n+1)=((S h n).1+gain h n,(S h n).2.1+n*gain h n,(S h n).2.2+n*(n*gain h n)):=by
+ cases n with
+ | zero=>simp only[S,tally,gain,num];norm_num[addEq,mulEq];ring
+ | succ n=>
+ have h0:(n+1)%2=(n%6+1)%2:=by omega
+ have h1:num (n+1)=n/6+(if n%6=0 then 0 else if n%6=5 then 2 else 1):=by unfold num;split_ifs<;>omega
+ have h2:(n+1)/6=n/6+(if n%6=5 then 1 else 0):=by split <;>omega
+ have h3:(n+1)%6=(n%6+1)%6:=by omega
+ rw[S,S,gain,h1,h0,h2,h3]
+ have hd:n=6*(n/6)+n%6:=by omega
+ have hi:n%6<6:=by omega
+ generalize n/6=m at *
+ generalize n%6=k at *
+ rw[hd]
+ interval_cases k<;>norm_num[tally,addEq,mulEq]<;>constructor<;>first | ring1 | constructor<;>ring1
+private def pair(a w n:ℕ):ℕ×ℕ:=
+ atom n fun n=>
+ let t:=S (2*ₚa+ₚ1-ₚw) (min n (w+ₚ1))
+ (((w+ₚ1)*ₚt.1-ₚt.2.1)/ₚ60,((w+ₚ1)*ₚt.2.1-ₚt.2.2)/ₚ60)
+private def shape(a w b u q n:ℕ):ℕ×ℕ:=
+ atom n fun n=>
+ let p:=pair a w n
+ let r:=pair (a-ₚb) (w-ₚu) (n-ₚq)
+ (p.1-ₚr.1,p.2-ₚ(r.2+ₚq*ₚr.1))
+private def sail(F:ℕ→ℕ×ℕ)(q d i x j y s t:ℕ):ℕ:=
+ let p:=F t
+ let r:=F s
+ let c:=p.1-ₚr.1
+ c*ₚx+ₚ(q*ₚ(p.2-ₚr.2)-ₚi*ₚd*ₚc)*ₚ(y-ₚx)/ₚ((j-ₚi)*ₚd)
+private def cut(G:ℕ→ℕ→ℕ)(k s t:ℕ):=
+ bif Nat.ble (s+ₚ1) k && Nat.ble (k+ₚ1) t then G s k +ₚ G k t else G s t
+private def road(F:ℕ→ℕ×ℕ)(w u q s i x:ℕ):List Node→ℕ
+ | []=>((F (w+ₚ1)).1-ₚ(F s).1)*ₚx
+ | ⟨j,y⟩::xs=>
+ let t:=max s (stop w u q j)
+ let G:=sail F q (6*ₚradius u) i x j y
+ (bif Nat.beq s t then 0 else cut (cut G (w-ₚu+ₚq+ₚ1)) q s t) +ₚ road F w u q t j y xs
+def rapid(a w b u q i x c:ℕ)(xs:List Node):=
+ Nat.ble (road (shape a w b u q) w u q 0 i x xs) c
+private theorem gain_vol (ha:w≤a) (ht:t≤w+1):
+ (w+1)*gain (2*a+1-w) t=t*gain (2*a+1-w) t+60*vol a w t:=by
+ let f:=w+1-t
+ let h:=2*a+1+t%2+num t-w
+ have hv:f%2=0 ∨ num t%2=0 ∨ h%2=0:=by unfold f h;omega
+ have he:(f*num t*h)%2=0:=by
+  rw[Nat.mul_mod,Nat.mul_mod f]
+  rcases hv with h|h|h <;>simp[h]
+ have hd:f*num t*h=2*vol a w t:=by
+  change _=2*(f*num t*h/2)
+  omega
+ rw[show 60*vol a w t=30*(2*vol a w t) by ring,←hd]
+ rw[gain,show 2*a+1-w+t%2+num t=h by unfold h;omega]
+ nth_rw 1 [show w+1=t+f by unfold f;omega]
+ ring
+private theorem balance(ha:w≤a)(hn:n≤w+1):
+ let p:=S (2*a+1-w) n
+ (w+1)*p.1=p.2.1+60*(∑k∈range n,vol a w k) ∧
+ (w+1)*p.2.1=p.2.2+60*(∑k∈range n,k*vol a w k):=by
+ induction n with
+ | zero=>simp[S]
+ | succ n ih=>
+ specialize ih (by omega)
+ let H:=2*a+1-w
+ have hv:=gain_vol ha (t:=n) (by omega)
+ dsimp only at ih ⊢
+ rw[sweep,sum_range_succ,sum_range_succ]
+ dsimp only
+ constructor
+ · rw[mul_add,ih.1,hv]
+   ring
+ · rw[mul_add,ih.2,show(w+1)*(n*gain H n)=n*((w+1)*gain H n) by ring]
+   unfold H
+   rw[hv]
+   ring
+private theorem pair_spec (ha:w≤a) (n:ℕ):
+ pair a w n=(∑k∈range n,vol a w k,∑k∈range n,k*vol a w k):=by
+ by_cases hn:n≤w+1
+ · have hp:=balance ha hn
+   dsimp only at hp
+   simp only[pair,atomEq,addEq,mulEq,subEq,divEq,min_eq_left hn,hp.1,hp.2]
+   congr 1 <;>omega
+ · have ht:n=w+1+(n-(w+1)):=by omega
+   have hp:=balance ha (le_refl (w+1))
+   dsimp only at hp
+   simp only[pair,atomEq,addEq,mulEq,subEq,divEq,min_eq_right (le_of_not_ge hn),hp.1,hp.2]
+   have hz(k:ℕ):vol a w (w+1+k)=0:=by
+    simp[vol,show w+1-(w+1+k)=0 by omega]
+   rw[ht,sum_range_add _ (w+1) (n-(w+1)),sum_range_add _ (w+1) (n-(w+1))]
+   simp only[hz,mul_zero,sum_const_zero,add_zero]
+   congr 1 <;>omega
+private def shifted(a w q t:ℕ):=if q≤t then vol a w (t-q) else 0
+private theorem shift_spec(a w q n:ℕ):
+ (∑k∈range n,shifted a w q k)=(∑k∈range (n-q),vol a w k) ∧
+ (∑k∈range n,k*shifted a w q k)=(∑k∈range (n-q),k*vol a w k)+q*(∑k∈range (n-q),vol a w k):=by
+ have hz(m:ℕ)(hm:m≤q):
+   (∑k∈range m,shifted a w q k)=0 ∧ (∑k∈range m,k*shifted a w q k)=0:=by
+  have he(k:ℕ)(hk:k∈range m):shifted a w q k=0:=by
+   rw[mem_range] at hk
+   simp[shifted,show ¬ q≤k by omega]
+  exact ⟨sum_eq_zero he,sum_eq_zero fun k hk=>by rw[he k hk,mul_zero]⟩
+ rcases le_total n q with h|h
+ · simp [Nat.sub_eq_zero_of_le h,(hz n h).1,(hz n h).2]
+ obtain ⟨m,rfl⟩:=Nat.exists_eq_add_of_le h
+ rw[sum_range_add,sum_range_add]
+ have hs(k:ℕ):shifted a w q (q+k)=vol a w k:=by simp[shifted]
+ simp only[(hz q le_rfl).1,(hz q le_rfl).2,hs,Nat.add_sub_cancel_left,add_mul,
+   sum_add_distrib,←mul_sum,zero_add,add_comm,true_and]
+private theorem shape_spec(ha:w≤a)(ht:w-u≤a-b)
+ (hl:∀k,shifted (a-b) (w-u) q k≤vol a w k)(n:ℕ):
+ shape a w b u q n=(∑k∈range n,count a w b u q k,∑k∈range n,k*count a w b u q k):=by
+ have he(k:ℕ):count a w b u q k=vol a w k-shifted (a-b) (w-u) q k:=rfl
+ simp only[shape,atomEq,addEq,mulEq,subEq,pair_spec ha,pair_spec ht,he,mul_tsub]
+ rw[sum_tsub_distrib _ (fun k _=>hl k),sum_tsub_distrib _ (fun k _=>Nat.mul_le_mul_left k (hl k))]
+ rw[(shift_spec _ _ _ _).1,(shift_spec _ _ _ _).2]
+variable{F:ℕ→ℕ×ℕ}{f:ℕ→ℕ}
+private theorem span(f:ℕ→ℕ)(h:s≤t):
+ (∑k∈range t,f k)-(∑k∈range s,f k)=∑k∈Ico s t,f k:=by
+ have hs:=sum_Ico_consecutive f (Nat.zero_le s) h
+ rw[←range_eq_Ico,←range_eq_Ico] at hs
+ omega
+private theorem slope (hd:0<d) (hi:∀k∈Ico s t,i≤q*k/d) (f:ℕ→ℕ) (e v:ℕ):
+ (∑k∈Ico s t,f k*((q*k/d-i)*e/v)) ≤
+ (q*(∑k∈Ico s t,k*f k)-i*d*(∑k∈Ico s t,f k))*e/(v*d):=by
+ by_cases h:v=0
+ · simp[h]
+ apply (Nat.le_div_iff_mul_le (Nat.mul_pos (Nat.pos_of_ne_zero h) hd)).mpr
+ rw[Nat.sub_mul]
+ apply Nat.le_sub_of_add_le'
+ simp only[mul_sum,sum_mul,←sum_add_distrib]
+ refine sum_le_sum fun k hk=> ?_
+ have he:=Nat.div_mul_le_self ((q*k/d-i)*e) v
+ have hm: (q*k/d-i)*d+i*d≤q*k:=by
+  rw[←add_mul,Nat.sub_add_cancel (hi k hk)]
+  exact Nat.div_mul_le_self _ _
+ calc
+  _=f k*d*((q*k/d-i)*e/v*v)+i*d*f k*e:=by ring
+  _≤f k*d*((q*k/d-i)*e)+i*d*f k*e:=Nat.add_le_add_right (Nat.mul_le_mul_left _ he) _
+  _= ((q*k/d-i)*d+i*d)*(f k*e):=by ring
+  _≤q*k*(f k*e):=Nat.mul_le_mul_right _ hm
+  _= _:=by ring
+private theorem sail_le(hF:∀n,F n=(∑k∈range n,f k,∑k∈range n,k*f k))
+ (h:s≤t)(hd:0<d)(hi:∀k∈Ico s t,i≤q*k/d):
+ (∑k∈Ico s t,f k*(x+(q*k/d-i)*(y-x)/(j-i)))≤sail F q d i x j y s t:=by
+ simp only[sail,hF,addEq,mulEq,subEq,divEq,span _ h,mul_add,sum_add_distrib]
+ rw[←sum_mul]
+ exact Nat.add_le_add_left (slope hd hi f (y-x) (j-i)) _
+private theorem cut_le{G:ℕ→ℕ→ℕ}(hG:∀r l,s≤r→ r≤l→l≤t→(∑i∈Ico r l,f i)≤G r l)
+ (k:ℕ)(hr:s≤r)(hrl:r≤l)(hl:l≤t):(∑i∈Ico r l,f i)≤cut G k r l:=by
+ unfold cut
+ cases h:(Nat.ble (r+ₚ1) k && Nat.ble (k+ₚ1) l)
+ · exact hG r l hr hrl hl
+ · simp only[Bool.and_eq_true,Nat.ble_eq,addEq] at h
+   have h₁:r≤k:=by omega
+   have h₂:k≤l:=by omega
+   rw[←sum_Ico_consecutive f h₁ h₂]
+   exact Nat.add_le_add (hG r k hr h₁ (by omega)) (hG k l (by omega) h₂ hl)
+private theorem road_bound(hF:∀ n,F n=(∑k∈range n,f k,∑k∈range n,k*f k))
+ (hq:0<q)(hs:s≤w+1)(hi:∀k∈Ico s (w+1),i≤q*k/(6*radius u)) (x:ℕ)(xs:List Node):
+ (∑k∈Ico s (w+1),f k*bdr u q i x xs k)≤road F w u q s i x xs:=by
+ induction xs generalizing s i x with
+ | nil=>
+  simp only[road,bdr,march,hF,addEq,subEq,mulEq,span f hs,←sum_mul]
+  exact le_rfl
+ | cons a xs ih=>
+  rcases a with ⟨j,y⟩
+  let t:=max s (stop w u q j)
+  have ht:s≤t:=le_max_left ..
+  have ht':t≤w+1:=max_le hs (min_le_left ..)
+  have hpart(k:ℕ)(hk:k<w+1): k<stop w u q j ↔ q*k/(6*radius u)≤j:=
+   stop_iff hq hk
+  rw[road,←sum_Ico_consecutive _ ht ht']
+  apply Nat.add_le_add
+  · let g:=fun k=>f k*(x+(q*k/(6*radius u)-i)*(y-x)/(j-i))
+    have hb(r l:ℕ)(hr:s≤r)(hrl:r≤l)(hl:l≤t):
+      (∑k∈Ico r l,g k)≤sail F q (6*radius u) i x j y r l:=by
+     have hd:0<6*radius u:=by unfold radius;split<;>decide
+     exact sail_le hF hrl hd fun k hk=>hi k (Ico_subset_Ico hr (hl.trans ht') hk)
+    by_cases h:s=t
+    · rw[h,Ico_self,sum_empty];exact Nat.zero_le _
+    have hz:Nat.beq s t=false:=Bool.eq_false_iff.mpr fun hh=>h (Nat.beq_eq.mp hh)
+    refine le_trans (le_of_eq ?_) (show (∑k∈Ico s t,g k)≤_ from ?_)
+    · exact sum_congr rfl fun k hk=>by
+       rw[mem_Ico] at hk
+       have he: q*k/(6*radius u)≤j:=(hpart k (hk.2.trans_le ht')).mp (by unfold t at hk;omega)
+       rw[bdr,march,if_pos he]
+    change _≤(bif Nat.beq s t then 0 else cut (cut _ _) _ s t)
+    rw[hz]
+    exact cut_le (s:=s) (t:=t) (fun r l=>cut_le hb (w-u+q+1)) q le_rfl ht le_rfl
+  · have hy(k:ℕ)(hk:k∈Ico t (w+1)):¬q*k/(6*radius u)≤j:=by
+     rw[mem_Ico] at hk
+     rw[←hpart k hk.2]
+     exact not_lt_of_ge ((le_max_right _ _).trans hk.1)
+    refine le_trans (le_of_eq ?_) (ih ht' (fun k hk=>le_of_not_ge (hy k hk)) y)
+    exact sum_congr rfl fun k hk=>by rw[bdr,march,if_neg (hy k hk),bdr]
+theorem driven{xs:List Node}(ha:w≤a)(ht:w-u≤a-b)(hq:0<q)
+ (hl:∀k,(if q≤k then vol (a-b) (w-u) (k-q) else 0)≤vol a w k)
+ (hok:rapid a w b u q 0 x c xs=true):
+ (∑k∈Ico 0 (w+1),count a w b u q k*bdr u q 0 x xs k)≤c:=by
+ exact(road_bound (shape_spec ha ht (q:=q) hl) hq (Nat.zero_le _)
+  (fun _ _=>Nat.zero_le _) x xs).trans (Nat.ble_eq.mp hok)
+end Prefix71
+end Aster71.Swell
+end
+end TicketRapid18
+section TicketPrice18
+set_option autoImplicit false
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Swell
+open Finset Banner
+open scoped Classical
+variable{a b c d e h i j k l m n p q r s t u v w x y z:ℕ}{xs:List Node}
+theorem nv95(ha:w≤a)(ht:w-u≤a-b)(hb:b≤a)(hu:u≤w)
+ (hq:0<q)(hq':q≤u)(he:∃c d:ℕ,2*c+3*d=q∧c+d≤b)
+ (hok:Prefix71.rapid a w b u q 0 x c xs=true):
+ rowSeries (count a w b u q) w u q 0 0 x xs≤c:=by
+ rw[rowSeries_eq _ hq (Nat.zero_le _)]
+ refine Prefix71.driven ha ht hq (fun k=>?_) hok
+ have h:=shift_order hb hu hq' he k
+ rw[slices,slices,ite_eq_left (Nat.zero_le _),Nat.sub_zero,volume ha,volume ht] at h
+ exact h
+theorem nac2(hp:pageMix b u a w l e 0 x xs=true)(hb:b≤a)(hu:u≤w)
+ (hs:2≤ start u)(hd:u≤3*b)
+ (hc:∀q,start u≤q→ q≤u→Prefix71.rapid a w b u q 0 x c xs=true):
+ Card b u a w l e c:=by
+ have hp':=hp
+ simp only[pageMix,Bool.and_eq_true,decide_eq_true_eq] at hp'
+ obtain⟨⟨_,_,_,_,_,ha,ht⟩,_⟩:=hp'
+ refine card hp ?_
+ intro q hq hk
+ refine nv95 ha ht hb hu (by omega) hk ?_ (hc q hq hk)
+ rcases (show q%3=0∨q%3=1∨q%3=2 by omega) with h|h|h
+ · exact⟨0,q/3,by omega⟩
+ · exact⟨2,q/3-1,by omega⟩
+ exact⟨1,q/3,by omega⟩
+end Aster71.Swell
+end
+end TicketPrice18
