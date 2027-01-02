@@ -28,13 +28,13 @@ set_option maxRecDepth 10000
 noncomputable section
 open Finset Module
 open scoped Classical
-namespace JetVolume7111
-section Leading
+namespace aiS
+section avU
 open MvPolynomial
 variable{k:Type} [Field k]
 local notation "R" => MvPolynomial (Fin 2) k
 local notation "E" => Fin 2 →₀ ℕ
-private theorem independent_leads{ι:Type}(m:MonomialOrder (Fin 2))(f:ι→R)
+private theorem kuG{ι:Type}(m:MonomialOrder (Fin 2))(f:ι→R)
   (hn:∀i,f i≠0)(hd:Function.Injective (fun i=>m.degree (f i))):
   LinearIndependent k f:=by
  classical
@@ -60,7 +60,7 @@ private theorem independent_leads{ι:Type}(m:MonomialOrder (Fin 2))(f:ι→R)
   lt_of_le_of_ne (hmax _ (mem_filter.mpr ⟨hl,ha⟩))
    (fun heq=>hlj (hd (m.toSyn.injective heq)))
  rw[m.coeff_eq_zero_of_lt hlt,mul_zero]
-private theorem leading_family(m:MonomialOrder (Fin 2))(V:Submodule k R)
+private theorem kuK(m:MonomialOrder (Fin 2))(V:Submodule k R)
   [Module.Finite k V]:
   ∃f:Fin (finrank k V)→R,(∀i,f i∈V)∧(∀i,f i≠0) ∧
    Function.Injective (fun i=>m.degree (f i)):=by
@@ -74,11 +74,11 @@ private theorem leading_family(m:MonomialOrder (Fin 2))(V:Submodule k R)
  let g:A→V:=fun i=>⟨f i,hf i⟩
  have ind:LinearIndependent k g:=
   LinearIndependent.of_comp V.subtype (show LinearIndependent k (V.subtype ∘ g) from
-   independent_leads m f hn hi)
+   kuG m f hn hi)
  letI:Finite A:=ind.finite
  letI:Fintype A:=Fintype.ofFinite A
- let evals:V →ₗ[k] (A→k):=LinearMap.pi (fun a=>(lcoeff k a.val).comp V.subtype)
- have he:Function.Injective evals:=by
+ let at2:V →ₗ[k] (A→k):=LinearMap.pi (fun a=>(lcoeff k a.val).comp V.subtype)
+ have he:Function.Injective at2:=by
   apply(LinearMap.ker_eq_bot.mp)
   rw[LinearMap.ker_eq_bot']
   intro x hx
@@ -95,7 +95,7 @@ private theorem leading_family(m:MonomialOrder (Fin 2))(V:Submodule k R)
  exact⟨fun i=>f (j i),fun i=>hf _,fun i=>hn _,hi.comp j.injective⟩
 private def offset{t:ℕ}(i:Fin 2→Fin t):E:=
  Finsupp.equivFunOnFinite.symm (fun j=>(i j).val)
-private theorem translated_inj{ι:Type}{q:ι→E}(hi:Function.Injective q)
+private theorem ku5{ι:Type}{q:ι→E}(hi:Function.Injective q)
   {t:ℕ}(ht:0<t):
   Function.Injective (fun x:ι×(Fin 2→Fin t)=>t•q x.1+offset x.2):=by
  rintro ⟨a,i⟩ ⟨b,j⟩ h
@@ -117,13 +117,13 @@ private theorem translated_inj{ι:Type}{q:ι→E}(hi:Function.Injective q)
  exact Prod.ext (hi (Finsupp.ext (fun l=>(hu l).1))) (funext fun l=>(hu l).2)
 /-- Keep the whole original space and allow t-1 extra degrees in each variable.
 The translates of the t-th powers have pairwise distinct leading terms. -/
-theorem power_rank(V U:Submodule k R)[Module.Finite k V][Module.Finite k U]
+theorem kuX(V U:Submodule k R)[Module.Finite k V][Module.Finite k U]
   {t:ℕ}(ht:0<t)
   (h:∀f∈V, ∀a:E,(∀l,a l<t)→f^t*monomial a (1:k)∈U):
   finrank k V*t^2≤finrank k U:=by
  classical
  let m:MonomialOrder (Fin 2):=MonomialOrder.lex
- obtain⟨f,hf,hn,hq⟩:=leading_family m V
+ obtain⟨f,hf,hn,hq⟩:=kuK m V
  let ι:=Fin (finrank k V)×(Fin 2→Fin t)
  let g:ι→R:=fun x=>f x.1^t*monomial (offset x.2) (1:k)
  have hg (x:ι):g x∈U:=h _ (hf x.1) _ (fun l=>by simpa[offset] using (x.2 l).isLt)
@@ -134,14 +134,14 @@ theorem power_rank(V U:Submodule k R)[Module.Finite k V][Module.Finite k U]
   rw[m.degree_mul (pow_ne_zero _ (hn _)) (hm _),m.degree_pow,m.degree_monomial,if_neg one_ne_zero]
  have hin:Function.Injective (fun x=>m.degree (g x)):=by
   simp_rw [hd]
-  exact translated_inj hq ht
+  exact ku5 hq ht
  have H:LinearIndependent k (fun x:ι=>(⟨g x,hg x⟩:U)):=
-  LinearIndependent.of_comp U.subtype (independent_leads m g hne hin)
+  LinearIndependent.of_comp U.subtype (kuG m g hne hin)
  simpa[ι,Fintype.card_fun] using H.fintype_card_le_finrank
-end Leading
+end avU
 /-- Each restriction to the next member has a linear rank bound.
 Summing the finite differences gives the quadratic coefficient exactly. -/
-private theorem accumulateRanks{f:ℕ→ℚ}{B C:ℚ}
+private theorem kuf{f:ℕ→ℚ}{B C:ℚ}
   (h:∀i,f (i+1)≤f i+((i:ℚ)+1)*B+C)(n:ℕ):
   2*f n≤2*f 0+(n:ℚ)*(n+1)*B+2*n*C:=by
  induction n with
@@ -149,7 +149,7 @@ private theorem accumulateRanks{f:ℕ→ℚ}{B C:ℚ}
  | succ n ih=>
   push_cast
   linarith only[ih,h n]
-private theorem linear_remainder{x y:ℚ}
+private theorem kuL{x y:ℚ}
   (h:∀t:ℕ,0<t→x*(t:ℚ)^2≤y*t):x≤0:=by
  by_contra! hx
  obtain⟨t,ht⟩:=exists_nat_gt (max (y/x) 0)
@@ -164,24 +164,24 @@ local notation "R" => MvPolynomial (Fin 2) k
 local notation "E" => Fin 2 →₀ ℕ
 /-- Finite power and restriction certificates for a moving system of bidegree
 (d,e). The coefficient S is the sum of the squared orders of its base points. -/
-def RestrictionBounds(V:Submodule k R)(d e S H:ℚ):Prop:=
+def kue(V:Submodule k R)(d e S H:ℚ):Prop:=
  ∀t:ℕ,0<t→ ∃U:ℕ→ Submodule k R,
   (∀i,Module.Finite k (U i)) ∧
   (∀f∈V, ∀a:E,(∀l,a l<t)→f^t*monomial a (1:k)∈U t) ∧
   (finrank k (U 0):ℚ)≤(t:ℚ)^2 ∧
   (∀i,(finrank k (U (i+1)):ℚ)≤finrank k (U i)+((i:ℚ)+1)*(2*d*e-S) +
    ((t:ℚ)*(d+e)+H))
-theorem moving_volume{V:Submodule k R} [Module.Finite k V]{d e S H:ℚ}
-  (h:RestrictionBounds V d e S H):
+theorem kuQ{V:Submodule k R} [Module.Finite k V]{d e S H:ℚ}
+  (h:kue V d e S H):
   2*(finrank k V:ℚ)+S≤2*d*e+2*(d+e+1):=by
  suffices 2*(finrank k V:ℚ)+S-2*d*e-2*(d+e+1)≤0 by linarith only[this]
- apply linear_remainder (y:=2*d*e-S+2*H)
+ apply kuL (y:=2*d*e-S+2*H)
  intro t ht
  obtain⟨U,hu,hpow,hz,hs⟩:=h t ht
  letI:=hu t
  have hb:(finrank k V:ℚ)*(t:ℚ)^2≤finrank k (U t):=by
-  exact_mod_cast power_rank V (U t) ht hpow
- have hsum:=accumulateRanks (f:=fun i=>(finrank k (U i):ℚ))
+  exact_mod_cast kuX V (U t) ht hpow
+ have hsum:=kuf (f:=fun i=>(finrank k (U i):ℚ))
   (B:=2*d*e-S) (C:=(t:ℚ)*(d+e)+H) hs t
  linarith only[hb,hsum,hz]
 end Volume
@@ -195,7 +195,7 @@ variable{ι:Type}{T:Finset ι}{d e d₁ e₁ c K s b u v:ℚ}
 variable{g:ι→ℚ}
 /-- The transition point v is chosen to make the second-moment slack
 a square. The two bounds agree at the transition up to that square. -/
-private theorem choose_threshold(hk:89/10≤K)(hs:0≤ s)(hs':s≤1)
+private theorem kup(hk:89/10≤K)(hs:0≤ s)(hs':s≤1)
   (hu:0<u)(hr:u*K=2):
   ∃v:ℚ,0≤v∧v≤1∧(2-u)*v=2*s-u*s^2 ∧
    K-(K-2)*v-2*s^2≤(1-s)*(K+(1127/1000)*s):=by
@@ -214,7 +214,7 @@ private theorem choose_threshold(hk:89/10≤K)(hs:0≤ s)(hs':s≤1)
      (show 0≤127/1000*(K-1)-1 by linarith)]
    have hv:v≤ s+127/1000*s*(1-s):=add_le_add le_rfl ht
    linarith only[hx,hv]
-private theorem square_gap(hu:u*K=2)(hv:(2-u)*v=2*s-u*s^2)
+private theorem ku4(hu:u*K=2)(hv:(2-u)*v=2*s-u*s^2)
   (hp:0≤u)(hl:u≤1/4)(h₀:0≤v)(h₁:v≤1):
   4*(u*v)*(1-v)^2+2*(1+u-2*(u*v))*(v^2-s^2) ≤
    (2*(u*v)*u-(1+u)*(u*v)^2)*(K-(K-2)*v-2*s^2):=by
@@ -227,7 +227,7 @@ private theorem square_gap(hu:u*K=2)(hv:(2-u)*v=2*s-u*s^2)
  rw[hsq] at hid
  have hv':0≤1-u*v:=by nlinarith
  exact sub_nonneg.mp (hid.symm ▸ (show 0≤2*(1+u)*(1-u*v)*(v-s)^2 by positivity))
-private theorem cap_product(hd:0≤d)(he:0≤e)(hd₁:0≤d₁)(he₁:0≤e₁)
+private theorem kun(hd:0≤d)(he:0≤e)(hd₁:0≤d₁)(he₁:0≤e₁)
   (hprod:s^2*d*e≤d₁*e₁)(ht:d₁*e+e₁*d<2*v*d*e)
   (h₀:0≤ s)(h₁:0≤v)(hu:0≤u)(hl:u≤1/4):
   4*(u*v)*(d-d₁)*(e-e₁)+2*(1+u-2*(u*v))*(d₁*e₁-s^2*d*e) ≤
@@ -247,7 +247,7 @@ private theorem cap_product(hd:0≤d)(he:0≤e)(hd₁:0≤d₁)(he₁:0≤e₁)
   linarith only[show 0≤(1+u)*s by positivity,mul_nonneg (show 0≤1-3*u by linarith) h₁]
  linarith only[mul_le_mul_of_nonneg_left hxy (show 0≤1+u by positivity),
   mul_le_mul_of_nonneg_left ht.le hc]
-private theorem centered(u v b:ℚ)(T:Finset ι)(g:ι→ℚ):
+private theorem abZ(u v b:ℚ)(T:Finset ι)(g:ι→ℚ):
   (2*(u*v)*u-(1+u)*(u*v)^2)*((T.card:ℚ)*b^2) =
    2*(u*v)*(∑z∈T,g z*(g z-(1-u)*b)) +
    (1+u-2*(u*v))*(∑z∈T,(b-g z)^2) -
@@ -256,7 +256,7 @@ private theorem centered(u v b:ℚ)(T:Finset ι)(g:ι→ℚ):
  calc
   _= ∑_z∈T,(2*(u*v)*u-(1+u)*(u*v)^2)*b^2:=by rw[sum_const,nsmul_eq_mul];ring
   _=_:=by apply sum_congr rfl;intro z _;ring
-private theorem near(hd:0≤d)(he:0≤e)(hd₁:0≤d₁)(he₁:0≤e₁)(hb:0≤b)
+private theorem aN9(hd:0≤d)(he:0≤e)(hd₁:0≤d₁)(he₁:0≤e₁)(hb:0≤b)
   (hu:0<u)(hl:u≤1/4)(hr:u*K=2)
   (hs:0≤ s)(hv:(2-u)*v=2*s-u*s^2)(hv₀:0≤v)(hv₁:v≤1)
   (hprod:s^2*d*e≤d₁*e₁)(ht:d₁*e+e₁*d<2*v*d*e)
@@ -271,8 +271,8 @@ private theorem near(hd:0≤d)(he:0≤e)(hd₁:0≤d₁)(he₁:0≤e₁)(hb:0≤
  have hs₁:=mul_le_mul_of_nonneg_left hscore (show 0≤2*(u*v) by positivity)
  have hs₂:=mul_le_mul_of_nonneg_left hmove (show 0≤1+u-2*(u*v) by nlinarith)
  have hs₃:0≤(1+u)*(∑z∈T,(b-g z-u*v*b)^2):=by positivity
- have hx:=cap_product hd he hd₁ he₁ hprod ht hs hv₀ hu.le hl
- have hy:=mul_le_mul_of_nonneg_right (square_gap hr hv hu.le hl hv₀ hv₁) (mul_nonneg hd he)
+ have hx:=kun hd he hd₁ he₁ hprod ht hs hv₀ hu.le hl
+ have hy:=mul_le_mul_of_nonneg_right (ku4 hr hv hu.le hl hv₀ hv₁) (mul_nonneg hd he)
  have ha:2*(u*v)*u≤3*(2*(u*v)*u-(1+u)*(u*v)^2):=by
   have ha₀:0≤4-3*(1+u)*v:=by nlinarith
   linarith only[mul_nonneg ha₀ (show 0≤u^2*v by positivity)]
@@ -281,7 +281,7 @@ private theorem near(hd:0≤d)(he:0≤e)(hd₁:0≤d₁)(he₁:0≤e₁)(hb:0≤
  have hz:=mul_le_mul_of_nonneg_right ha (show 0≤b*(d+e) by positivity)
  have hh:0≤2*(u*v)*u*b*(d₁+e₁):=by positivity
  apply le_of_mul_le_mul_left _ hp
- linarith only[hs₁,hs₂,hs₃,hx,hy,hz,hh,centered u v b T g]
+ linarith only[hs₁,hs₂,hs₃,hx,hy,hz,hh,abZ u v b T g]
 private theorem far(hd₁:0≤d₁)(he₁:0≤e₁)(hb:0≤b)
   (hu:0<u)(hl:u≤1/4)(hr:u*K=2)(ht:2*v*d*e≤d₁*e+e₁*d)
   (hscore: ∑z∈T,g z*(g z-(1-u)*b) ≤
@@ -316,32 +316,32 @@ theorem score(hk:89/10≤K)(hs:0≤ s)(hs':s≤1)
  have hu:0<1-c:=sub_pos.mpr hpeak
  have hl:1-c≤1/4:=by
   linarith only[hratio,mul_le_mul_of_nonneg_left hk hu.le]
- obtain⟨v,hv₀,hv₁,hv,hsur⟩:=choose_threshold hk hs hs' hu hratio
+ obtain⟨v,hv₀,hv₁,hv,hsur⟩:=kup hk hs hs' hu hratio
  have htotal:=mul_le_mul_of_nonneg_left hsur (mul_nonneg hd he)
  have hscore': ∑z∈T,g z*(g z-(1-(1-c))*b) ≤
    2*(d-d₁)*(e-e₁)+(1-c)*b*((d-d₁)+(e-e₁)):=by simpa only[sub_sub_cancel] using hscore
  rcases le_or_gt (2*v*d*e) (d₁*e+e₁*d) with ht|ht
  · exact(far hd₁ he₁ hb hu hl hratio ht hscore' hcross hmove).trans
     (by linarith only[htotal,show 0≤b*(d+e) by positivity])
- exact(near hd he hd₁ he₁ hb hu hl hratio hs hv hv₀ hv₁ hprod ht hscore' hmove).trans
+ exact(aN9 hd he hd₁ he₁ hb hu hl hratio hs hv hv₀ hv₁ hprod ht hscore' hmove).trans
   (by linarith only[htotal])
 end Second
 end
-namespace Third
+namespace aiU
 variable{s x y:ℚ}
 /-- The coefficient obtained with a one-third truncation penalty. -/
 def factor(s:ℚ):ℚ:=(1-s)*(89/10-26/5*s+s^2)
 private def pivot(s:ℚ):=s+3/10*s*(1-s)
 private def far(x s:ℚ):=89/10*(1-x)^2+5*x*(1-x)+2*(x^2-s^2)
-private def near(x s:ℚ):=2640*s*(89/10)*(1-x)^2+(20000-7920*s)*(x^2-s^2)
+private def aN9(x s:ℚ):=2640*s*(89/10)*(1-x)^2+(20000-7920*s)*(x^2-s^2)
 private def scale(s:ℚ):=2640*s-1089*s^2
-private theorem pivot_bounds(hs:0≤ s)(ht:s≤1):
+private theorem kuU(hs:0≤ s)(ht:s≤1):
   s≤pivot s∧pivot s≤1:=by
  unfold pivot
  constructor
  · exact le_add_of_nonneg_right (by have:=sub_nonneg.mpr ht;positivity)
  · nlinarith only[ht,sq_nonneg (1-s)]
-private theorem far_pivot(hs:0≤ s)(ht:s≤1):
+private theorem kuB(hs:0≤ s)(ht:s≤1):
   far (pivot s) s≤factor s:=by
  have h:factor s-far (pivot s) s =
    127/50*s*(1-s)^3+2009/1000*s^2*(1-s)^2:=by
@@ -351,48 +351,48 @@ private theorem far_pivot(hs:0≤ s)(ht:s≤1):
  rw[h]
  have:=sub_nonneg.mpr ht
  positivity
-private theorem near_pivot(hs:0≤ s)(ht:s≤1):
-  near (pivot s) s≤ scale s*factor s:=by
- have h:scale s*factor s-near (pivot s) s =
+private theorem kuS(hs:0≤ s)(ht:s≤1):
+  aN9 (pivot s) s≤ scale s*factor s:=by
+ have h:scale s*factor s-aN9 (pivot s) s =
    747/2*s^2*(1-s)^3+2559/25*s^3*(1-s)^2+417/10*s^4*(1-s):=by
-  unfold scale factor near pivot
+  unfold scale factor aN9 pivot
   ring
  apply sub_nonneg.mp
  rw[h]
  have:=sub_nonneg.mpr ht
  positivity
-private theorem near_left(hs:0≤ s)(ht:s≤1):
-  near s s≤ scale s*factor s:=by
- have h:scale s*factor s-near s s =
+private theorem kuR(hs:0≤ s)(ht:s≤1):
+  aN9 s s≤ scale s*factor s:=by
+ have h:scale s*factor s-aN9 s s =
    759/10*s^2*(1-s)^3+42273/5*s^3*(1-s)^2+72897/10*s^4*(1-s):=by
-  unfold scale factor near
+  unfold scale factor aN9
   ring
  apply sub_nonneg.mp
  rw[h]
  have:=sub_nonneg.mpr ht
  positivity
-private theorem curve_bound(hs:0≤ s)(ht:s≤1)(hx:s≤x)(hy:x≤1):
-  far x s≤factor s∨near x s≤ scale s*factor s:=by
+private theorem kuv(hs:0≤ s)(ht:s≤1)(hx:s≤x)(hy:x≤1):
+  far x s≤factor s∨aN9 x s≤ scale s*factor s:=by
  rcases le_or_gt (pivot s) x with h|h
  · left
-   refine le_trans ?_ (far_pivot hs ht)
-   have hv:=(pivot_bounds hs ht).2
+   refine le_trans ?_ (kuB hs ht)
+   have hv:=(kuU hs ht).2
    unfold far
    linarith only[h,mul_nonneg (sub_nonneg.mpr h)
     (show 0≤2-x-pivot s by linarith)]
  right
- have hl:=near_left hs ht
- have hr:=near_pivot hs ht
+ have hl:=kuR hs ht
+ have hr:=kuS hs ht
  apply le_of_mul_le_mul_left _ (sub_pos.mpr (hx.trans_lt h))
  have h₁:=mul_le_mul_of_nonneg_left hl (sub_nonneg.mpr h.le)
  have h₂:=mul_le_mul_of_nonneg_left hr (sub_nonneg.mpr hx)
  have hp:=mul_nonneg (mul_nonneg (sub_nonneg.mpr h.le) (sub_nonneg.mpr hx))
   (mul_nonneg (sub_nonneg.mpr (hx.trans h.le))
    (show 0≤2640*s*(89/10)+(20000-7920*s) by linarith))
- unfold near at *
+ unfold aN9 at *
  linarith only[h₁,h₂,hp]
 variable{d e d₁ e₁ b:ℚ}{ι:Type*}{T:Finset ι}{g:ι→ℚ}
-private theorem fractions(hd:0≤d)(he:0≤e)(hd₁:0≤d₁)(he₁:0≤e₁)
+private theorem kuE(hd:0≤d)(he:0≤e)(hd₁:0≤d₁)(he₁:0≤e₁)
   (hle:d₁≤d)(hle':e₁≤e)(hs:0≤ s)(hprod:s^2*d*e<d₁*e₁):
   ∃x:ℚ,s≤x∧x≤1∧2*x*(d*e)=d₁*e+e₁*d∧d₁*e₁≤x^2*(d*e):=by
  have hp:0<d₁*e₁:=lt_of_le_of_lt (by positivity) hprod
@@ -423,11 +423,11 @@ theorem score(hs:0<s)(ht:s≤1)(hd:0≤d)(he:0≤e)
   (hcross: ∑z∈T,g z*(b-g z)≤(d-d₁)*e₁+(e-e₁)*d₁)
   (hmove: ∑z∈T,(b-g z)^2≤2*(d₁*e₁-s^2*d*e)):
   (T.card:ℚ)*b^2≤d*e*factor s+3*b*(d+e):=by
- obtain⟨x,hx,hy,hx₁,hx₂⟩:=fractions hd he hd₁ he₁ hle hle' hs.le hprod
+ obtain⟨x,hx,hy,hx₁,hx₂⟩:=kuE hd he hd₁ he₁ hle hle' hs.le hprod
  have ha:0≤d*e:=mul_nonneg hd he
  have hz:0≤b*(d+e):=by positivity
  have hz':0≤b*(d₁+e₁):=by positivity
- rcases curve_bound hs.le ht hx hy with h|h
+ rcases kuv hs.le ht hx hy with h|h
  · have hmix:(T.card:ℚ)*b^2 =
      3/2*(∑z∈T,g z*(g z-1/3*b)) +
      5/2*(∑z∈T,g z*(b-g z)) + ∑z∈T,(b-g z)^2:=by
@@ -459,29 +459,114 @@ theorem score(hs:0<s)(ht:s≤1)(hd:0≤d)(he:0≤e)
     unfold scale
     nlinarith only[hs,mul_nonneg hs.le (sub_nonneg.mpr ht)]
    have hu:=mul_le_mul_of_nonneg_right hl hz
-   unfold near at hi
+   unfold aN9 at hi
    linarith only[hmix,hg,hm,congrArg (s * ·) hx₁,hf,hi,hu,mul_nonneg hs.le hz']
-end Third
+/-- An independently chosen splitting point for the two scalar inequalities.
+The auxiliary variable t is the multiplier in the completed square. -/
+def kuM(t x s:ℚ):=
+ 4*t*(89/10)*(1-x)^2+(10-12*t)*(x^2-s^2)
+def kuT(t:ℚ):=4*t-5*t^2
+def kud(s z:ℚ):Prop:=
+ ∃p t:ℚ,s≤p∧p≤1∧0<t∧12*t≤10∧0<kuT t ∧
+  4*t*(1-s^2)≤3*kuT t ∧
+  89/10*(1-p)^2+5*p*(1-p)+2*(p^2-s^2)≤z ∧
+  kuM t s s≤kuT t*z∧kuM t p s≤kuT t*z
+private theorem kuV{p t z:ℚ}(ha:s≤p)(hb:p≤1)
+  (ht:0<t)(hp:12*t≤10)
+  (hf:far p s≤z)
+  (hl:kuM t s s≤kuT t*z)(hr:kuM t p s≤kuT t*z)
+  (hx:s≤x)(hy:x≤1):
+  far x s≤z∨kuM t x s≤kuT t*z:=by
+ rcases le_or_gt p x with h|h
+ · left
+   refine le_trans ?_ hf
+   unfold far
+   linarith only[h,mul_nonneg (sub_nonneg.mpr h)
+    (show 0≤2-x-p by linarith)]
+ right
+ apply le_of_mul_le_mul_left _ (sub_pos.mpr (hx.trans_lt h))
+ have h₁:=mul_le_mul_of_nonneg_left hl (sub_nonneg.mpr h.le)
+ have h₂:=mul_le_mul_of_nonneg_left hr (sub_nonneg.mpr hx)
+ have hn:=mul_nonneg (mul_nonneg (sub_nonneg.mpr h.le) (sub_nonneg.mpr hx))
+  (mul_nonneg (sub_nonneg.mpr ha)
+   (show 0≤4*t*(89/10)+(10-12*t) by linarith))
+ unfold kuM at *
+ linarith only[h₁,h₂,hn]
+theorem ku2{z:ℚ}(key:kud s z)(hs:0<s)(ht:s≤1)(hd:0≤d)(he:0≤e)
+  (hd₁:0≤d₁)(he₁:0≤e₁)(hle:d₁≤d)(hle':e₁≤e)
+  (hb:0≤b)(hprod:s^2*d*e<d₁*e₁)
+  (hscore: ∑z∈T,g z*(g z-1/3*b) ≤
+    89/15*(d-d₁)*(e-e₁)+2/3*b*((d-d₁)+(e-e₁)))
+  (hcross: ∑z∈T,g z*(b-g z)≤(d-d₁)*e₁+(e-e₁)*d₁)
+  (hmove: ∑z∈T,(b-g z)^2≤2*(d₁*e₁-s^2*d*e)):
+  (T.card:ℚ)*b^2≤d*e*z+3*b*(d+e):=by
+ obtain⟨x,hx,hy,hx₁,hx₂⟩:=kuE hd he hd₁ he₁ hle hle' hs.le hprod
+ have ha:0≤d*e:=mul_nonneg hd he
+ have hz:0≤b*(d+e):=by positivity
+ have hz':0≤b*(d₁+e₁):=by positivity
+ obtain⟨p,t,hl,hr,htp,hut,htn,hsc,hf₀,hp₀,hp₁⟩:=key
+ rcases kuV hl hr htp hut hf₀ hp₀ hp₁ hx hy with h|h
+ · have hmix:(T.card:ℚ)*b^2 =
+     3/2*(∑z∈T,g z*(g z-1/3*b)) +
+     5/2*(∑z∈T,g z*(b-g z)) + ∑z∈T,(b-g z)^2:=by
+    rw[←nsmul_eq_mul,←sum_const,Finset.mul_sum,Finset.mul_sum,
+     ←sum_add_distrib,←sum_add_distrib]
+    exact sum_congr rfl (fun i _=>by ring)
+   have ht':=mul_le_mul_of_nonneg_left h ha
+   unfold far at ht'
+   linarith only[hmix,hscore,hcross,hmove,hx₁,hx₂,ht',hz,hz']
+ · have hmix:kuT t*((T.card:ℚ)*b^2) ≤
+     6*t*(∑z∈T,g z*(g z-1/3*b)) +
+     (5-6*t)*(∑z∈T,(b-g z)^2):=by
+    rw[←nsmul_eq_mul,←sum_const,Finset.mul_sum,Finset.mul_sum,Finset.mul_sum,
+     ←sum_add_distrib]
+    apply sum_le_sum
+    intro i hi
+    unfold kuT
+    linarith only[sq_nonneg ((b-g i)-t*b)]
+   apply le_of_mul_le_mul_left _ htn
+   have hg:=mul_le_mul_of_nonneg_left hscore (show 0≤6*t by positivity)
+   have hm:=mul_le_mul_of_nonneg_left hmove (show 0≤5-6*t by linarith)
+   have hi:=mul_le_mul_of_nonneg_left h ha
+   have hf:=mul_le_mul_of_nonneg_left hx₂
+    (show 0≤4*t*(89/10)+(10-12*t) by linarith)
+   have hpos:0<d*e:=lt_of_lt_of_le (lt_of_le_of_lt (by positivity) hprod)
+    (mul_le_mul hle hle' he₁ hd)
+   have hdp:0<d:=pos_of_mul_pos_left hpos he
+   have hep:0<e:=pos_of_mul_pos_right hpos hd
+   have hd':s^2*d≤d₁:=le_of_mul_le_mul_right
+    (hprod.le.trans (mul_le_mul_of_nonneg_left hle' hd₁)) hep
+   have he':s^2*e≤e₁:=by
+    apply le_of_mul_le_mul_right _ hdp
+    rw[mul_right_comm,mul_comm e₁ d]
+    exact hprod.le.trans (mul_le_mul_of_nonneg_right hle he₁)
+   have hres:(d-d₁)+(e-e₁)≤(1-s^2)*(d+e):=by linarith only[hd',he']
+   have hu:=mul_le_mul_of_nonneg_right hsc hz
+   have hv:=mul_le_mul_of_nonneg_left hres (show 0≤4*t*b by positivity)
+   unfold kuM at hi
+   linarith only[hmix,hg,hm,congrArg (t * ·) hx₁,hf,hi,hu,hv]
+end aiU
 /-- Competing scalar estimates for a fixed and a moving factor. -/
 def Test(d e b s K N:ℚ):Prop:=
  d*e*(1-s)*(K+2*s)+b*(d+e)<N*b^2 ∨
  (89/10≤K∧0≤ s∧s≤1 ∧
   d*e*(1-s)*(K+(1127/1000)*s)+3*b*(d+e)<N*b^2)
 /-- For small relative depth a different multiplicity price is available. -/
-def Enhanced(d e b s K N u:ℚ):Prop:=
+def aiR(d e b s K N u:ℚ):Prop:=
  Test d e b s K N ∨
- (u≤17/250∧0<s∧s≤1∧d*e*Third.factor s+3*b*(d+e)<N*b^2)
-section Joint
+ (u≤17/250∧0<s∧s≤1∧(d*e*aiU.factor s+3*b*(d+e)<N*b^2 ∨
+  ∃z:ℚ,aiU.kud s z∧d*e*z+3*b*(d+e)<N*b^2))
+section bg6
 variable{ι:Type}{T:Finset ι}{d e d₁ e₁ c K s b:ℚ}
 variable{g r:ι→ℚ}
-private theorem mixed_degree
+private theorem kuO
   (hd:0≤d)(he:0≤e)(hd₁:0≤d₁)(he₁:0≤e₁)
   (h:s^2*d*e≤d₁*e₁):2*s*d*e≤d₁*e+e₁*d:=by
  have h₁:=mul_le_mul_of_nonneg_right h (mul_nonneg hd he)
  have h₂:(2*s*d*e)^2≤(d₁*e+e₁*d)^2:=by
   linarith only[h₁,sq_nonneg (d₁*e-e₁*d)]
  exact le_of_sq_le_sq h₂ (by positivity)
-private theorem score_moving
+private theorem ku3
   (hbase:0≤c)(hpeak:c<1)(hratio:(1-c)*K=2)
   (hd:0≤d)(he:0≤e)(hd₁:0≤d₁)(he₁:0≤e₁)
   (hb:0≤b)(hprod:s^2*d*e≤d₁*e₁)
@@ -501,7 +586,7 @@ private theorem score_moving
    _= ∑_z∈T,(1-c)*b^2:=by rw[sum_const,nsmul_eq_mul];ring
    _=_:=by apply sum_congr rfl;intro z _;ring
  apply le_of_mul_le_mul_left _ hpos
- have hmix:=mul_le_mul_of_nonneg_left (mixed_degree hd he hd₁ he₁ hprod) hbase
+ have hmix:=mul_le_mul_of_nonneg_left (kuO hd he hd₁ he₁ hprod) hbase
  have hskip:=mul_nonneg (mul_nonneg hpos.le hb) (add_nonneg hd₁ he₁)
  have hprod':=congrArg (fun a:ℚ=>a*(d*e*(1-s))) hratio
  have hw:=mul_le_mul_of_nonneg_left hcross (show 0≤2-c by linarith only[hpeak])
@@ -509,7 +594,7 @@ private theorem score_moving
  linarith only[hid,hscore,hv,hw,hmix,hskip,hprod']
 /-- The degree discount on the fixed factor is itself forced by the rank.
 This avoids using the worst value of the scalar price at every rank. -/
-theorem joint_bound{rank u:ℚ}
+theorem kuJ{rank u:ℚ}
   (hd:0≤d)(he:0≤e)(hd₁:0≤d₁)(he₁:0≤e₁)
   (hle:d₁≤d)(hle':e₁≤e)(hb:0≤b)
   (hbase:0≤c)(hpeak:c<1)(hratio:(1-c)*K=2)
@@ -521,20 +606,20 @@ theorem joint_bound{rank u:ℚ}
   (hthird:u≤17/250→d-d₁≤(1-s^2)*d →
    ∑z∈T,g z*(g z-1/3*b) ≤
     89/15*(d-d₁)*(e-e₁)+2/3*b*((d-d₁)+(e-e₁)))
-  (hcut:Enhanced d e b s K T.card u):
+  (hcut:aiR d e b s K T.card u):
   rank≤d+e+1+s^2*d*e:=by
  by_contra! h
  have hn:0≤ ∑z∈T,(r z)^2:=sum_nonneg fun _ _=>sq_nonneg _
- have hlarge:s^2*d*e<d₁*e₁:=by linarith only[h,hvolume,hle,hle',hn]
+ have abw:s^2*d*e<d₁*e₁:=by linarith only[h,hvolume,hle,hle',hn]
  have hepos:0<e:=by
   by_contra! hz
   have:e=0:=le_antisymm hz he
   have hu:e₁=0:=le_antisymm (hle'.trans hz) he₁
-  rw[this,hu,mul_zero,mul_zero] at hlarge
-  exact lt_irrefl _ hlarge
+  rw[this,hu,mul_zero,mul_zero] at abw
+  exact lt_irrefl _ abw
  have hsmall:d-d₁≤(1-s^2)*d:=by
   have haux:=mul_le_mul_of_nonneg_left hle' hd₁
-  have hd':s^2*d≤d₁:=le_of_mul_le_mul_right (hlarge.le.trans haux) hepos
+  have hd':s^2*d≤d₁:=le_of_mul_le_mul_right (abw.le.trans haux) hepos
   linarith only[hd']
  have hcross': ∑z∈T,g z*(b-g z)≤(d-d₁)*e₁+(e-e₁)*d₁:=by
   refine le_trans (sum_le_sum ?_) hcross
@@ -549,20 +634,23 @@ theorem joint_bound{rank u:ℚ}
    exact pow_le_pow_left₀ (sub_nonneg.mpr hg) (by linarith only[hr]) _
   linarith only[hm,hvolume,hle,hle',h]
  rcases hcut with (hcut|⟨hk,hs,hs',hcut⟩)|⟨hu,hs,ht,hcut⟩
- · exact hcut.not_ge (score_moving hbase hpeak hratio hd he hd₁ he₁ hb hlarge.le
+ · exact hcut.not_ge (ku3 hbase hpeak hratio hd he hd₁ he₁ hb abw.le
     (hscore hsmall) hcross' hmove)
- · exact hcut.not_ge (Second.score hk hs hs' hpeak hratio hd he hd₁ he₁ hb hlarge.le
+ · exact hcut.not_ge (Second.score hk hs hs' hpeak hratio hd he hd₁ he₁ hb abw.le
     (hscore hsmall) hcross' hmove)
- exact hcut.not_ge (Third.score hs ht hd he hd₁ he₁ hle hle' hb hlarge
+ rcases hcut with old|⟨z,key,cut⟩
+ · exact old.not_ge (aiU.score hs ht hd he hd₁ he₁ hle hle' hb abw
+    (hthird hu hsmall) hcross' hmove)
+ exact cut.not_ge (aiU.ku2 key hs ht hd he hd₁ he₁ hle hle' hb abw
   (hthird hu hsmall) hcross' hmove)
-end Joint
+end bg6
 section Restrictions
 open MvPolynomial
 variable{k:Type} [Field k]
 local notation "R" => MvPolynomial (Fin 2) k
 local notation "E" => Fin 2 →₀ ℕ
 /-- Test restriction to a prime component by requiring extra zeros. -/
-private theorem cut_rank(U W:Submodule k R)[Module.Finite k U][Module.Finite k W]
+private theorem kuw(U W:Submodule k R)[Module.Finite k U][Module.Finite k W]
   (p:R)(C:ℚ)(hc:0≤C)
   (hh:∀q∈U,p∣q→ q∈W.map (LinearMap.mulLeft k p))
   (he:∀a:ℕ, ∃ψ:R →ₗ[k] (Fin a→k),
@@ -586,14 +674,14 @@ private theorem cut_rank(U W:Submodule k R)[Module.Finite k U][Module.Finite k W
  have hu':(finrank k U:ℚ)≤finrank k W+(a:ℚ):=by exact_mod_cast hu
  exact hu'.trans (add_le_add_right (Nat.floor_le hc) _)
 private def after(U:Submodule k R)(p:R):=U.comap (LinearMap.mulLeft k p)
-private theorem after_finite(U:Submodule k R)[Module.Finite k U]{p:R}(hp:p≠0):
+private theorem kuh(U:Submodule k R)[Module.Finite k U]{p:R}(hp:p≠0):
   Module.Finite k (after U p):=by
  let f:after U p →ₗ[k] U:=((LinearMap.mulLeft k p).comp (after U p).subtype).codRestrict U
   (fun x=>x.property)
  apply Module.Finite.of_injective f
  intro x y h
  exact Subtype.ext (mul_left_cancel₀ hp (congrArg Subtype.val h:p*x.val=p*y.val))
-private theorem after_cut(U:Submodule k R)(f p q:R)
+private theorem kug(U:Submodule k R)(f p q:R)
   (hq:q∈after U f)(hd:p∣q):
   q∈(after U (f*p)).map (LinearMap.mulLeft k p):=by
  obtain⟨g,rfl⟩:=hd
@@ -602,15 +690,15 @@ private theorem after_cut(U:Submodule k R)(f p q:R)
  rw[mul_assoc]
  exact hq
 /-- Add the individual restriction bounds, including repeated prime factors. -/
-private theorem charge_factors(U:Submodule k R)[Module.Finite k U]
-  {H:R}(hn:H≠0)(price:R→ℚ)
-  (hunit:∀p,IsUnit p→price p=0)
-  (hprod:∀f g,f≠0→ g≠0→price (f*g)=price f+price g)
+private theorem kuo(U:Submodule k R)[Module.Finite k U]
+  {H:R}(hn:H≠0)(agx:R→ℚ)
+  (hunit:∀p,IsUnit p→agx p=0)
+  (hprod:∀f g,f≠0→ g≠0→agx (f*g)=agx f+agx g)
   (hcut:∀f p:R,Prime p→f*p∣H →
-   (finrank k (after U f):ℚ)≤finrank k (after U (f*p))+price p):
-  (finrank k U:ℚ)≤finrank k (after U H)+price H:=by
+   (finrank k (after U f):ℚ)≤finrank k (after U (f*p))+agx p):
+  (finrank k U:ℚ)≤finrank k (after U H)+agx H:=by
  have step (q:R):∀f:R,f*q∣H →
-   (finrank k (after U f):ℚ)≤finrank k (after U (f*q))+price q:=by
+   (finrank k (after U f):ℚ)≤finrank k (after U (f*q))+agx q:=by
   induction q using UniqueFactorizationMonoid.induction_on_prime with
   | h₁=>
    intro f hd
@@ -619,12 +707,12 @@ private theorem charge_factors(U:Submodule k R)[Module.Finite k U]
   | h₂ q hq=>
    intro f hd
    have nz:f*q≠0:=ne_zero_of_dvd_ne_zero hn hd
-   letI:=after_finite U (left_ne_zero_of_mul nz)
-   letI:=after_finite U nz
+   letI:=kuh U (left_ne_zero_of_mul nz)
+   letI:=kuh U nz
    rw[hunit q hq,add_zero]
    apply Nat.cast_le.mpr
    have hle:after U f≤(after U (f*q)).map (LinearMap.mulLeft k q):=
-    fun x hx=>after_cut _ _ _ _ hx hq.dvd
+    fun x hx=>kug _ _ _ _ hx hq.dvd
    exact(Submodule.finrank_mono hle).trans (Submodule.finrank_map_le _ _)
   | h₃ q p hq hp ih=>
    intro f hd
@@ -646,18 +734,18 @@ private def pairing(p q:R):ℚ:=dx p*dy q+dy p*dx q
 private def base(p q:R):ℚ:= ∑i∈T,(ν i p:ℚ)*ν i q
 /-- The off-grid intersection inequality is the only curve estimate used for
 the moving part. The map tests at N further points on the prime curve. -/
-def OffGrid(H:R):Prop:=
+def kuc(H:R):Prop:=
  ∀p:R,Prime p→p∣H→ ∀N:ℕ, ∃ψ:R →ₗ[k] (Fin N→k),
   ∀q:R,ψ q=0→ ¬ p∣q→(N:ℚ)+base T ν p q≤pairing p q
-private theorem dx_mul{p q:R}(hp:p≠0)(hq:q≠0):
+private theorem kuz{p q:R}(hp:p≠0)(hq:q≠0):
   dx (p*q)=dx p+dx q:=by
  simp[dx,degreeOf_mul_eq hp hq]
-private theorem dy_mul{p q:R}(hp:p≠0)(hq:q≠0):
+private theorem kuA{p q:R}(hp:p≠0)(hq:q≠0):
   dy (p*q)=dy p+dy q:=by
  simp[dy,degreeOf_mul_eq hp hq]
 private def cost(H:R)(n t:ℕ)(p:R):=
  (n:ℚ)*(pairing p H-base T ν p H)+t*(dx p+dy p)+base T ν p H
-private theorem positive_length{p:R}(hp:Prime p):1≤dx p+dy p:=by
+private theorem kuW{p:R}(hp:Prime p):1≤dx p+dy p:=by
  have hx:1≤degreeOf 0 p+degreeOf 1 p:=by
   by_contra! h
   let m:MonomialOrder (Fin 2):=MonomialOrder.lex
@@ -677,29 +765,29 @@ private theorem positive_length{p:R}(hp:Prime p):1≤dx p+dy p:=by
  exact_mod_cast hx
 /-- Orders of vanishing are additive on products of nonzero polynomials.
 An order condition is a linear subspace, with zero included at all orders. -/
-structure Orders:Prop where
+structure kbH:Prop where
  prod:∀i∈T, ∀f g:R,f≠0→ g≠0→ν i (f*g)=ν i f+ν i g
  sub:∀i∈T, ∀n:ℕ, ∃U:Submodule k R, ∀f:R,f∈U↔f=0∨n≤ν i f
 variable{T ν}
-private theorem inner_add(a:Orders (k:=k) T ν) {f g:R}(hf:f≠0)(hg:g≠0)(H:R):
+private theorem kuI(a:kbH (k:=k) T ν) {f g:R}(hf:f≠0)(hg:g≠0)(H:R):
   base T ν (f*g) H=base T ν f H+base T ν g H:=by
  unfold base
  rw[←sum_add_distrib]
  apply sum_congr rfl
  intro i hi
  rw[a.prod i hi _ _ hf hg,Nat.cast_add,add_mul]
-private theorem cost_add(a:Orders (k:=k) T ν) {f g:R}(hf:f≠0)(hg:g≠0)
+private theorem kus(a:kbH (k:=k) T ν) {f g:R}(hf:f≠0)(hg:g≠0)
   (H:R)(n t:ℕ):
   cost T ν H n t (f*g)=cost T ν H n t f+cost T ν H n t g:=by
  unfold cost pairing
- rw[inner_add a hf hg,dx_mul hf hg,dy_mul hf hg]
+ rw[kuI a hf hg,kuz hf hg,kuA hf hg]
  ring
-private theorem cost_unit(a:Orders (k:=k) T ν) {p:R}(hp:IsUnit p)(H:R)(n t:ℕ):
+private theorem kuu(a:kbH (k:=k) T ν) {p:R}(hp:IsUnit p)(H:R)(n t:ℕ):
   cost T ν H n t p=0:=by
  obtain⟨q,hq⟩:=(hp.dvd:p∣(1:R))
  have hq0:q≠0:=right_ne_zero_of_mul (hq ▸ (one_ne_zero:(1:R)≠0):p*q≠0)
- have h₀:=dx_mul hp.ne_zero hq0
- have h₁:=dy_mul hp.ne_zero hq0
+ have h₀:=kuz hp.ne_zero hq0
+ have h₁:=kuA hp.ne_zero hq0
  rw[←hq] at h₀ h₁
  have hx:dx p=0:=by
   have ho:dx (1:R)=0:=by simp[dx]
@@ -716,18 +804,18 @@ private theorem cost_unit(a:Orders (k:=k) T ν) {p:R}(hp:IsUnit p)(H:R)(n t:ℕ)
   rw[←hq] at hm
   rw[show ν i p=0 by omega,Nat.cast_zero,zero_mul]
  simp[cost,pairing,hx,hy,hz]
-private def meets(T:Finset ι)(ν:ι→MvPolynomial (Fin 2) k→ℕ)(H:R)(n t:ℕ)(q:R):=
+private def kuN(T:Finset ι)(ν:ι→MvPolynomial (Fin 2) k→ℕ)(H:R)(n t:ℕ)(q:R):=
  dx q≤(n:ℚ)*dx H+((t:ℚ)-1)∧dy q≤(n:ℚ)*dy H+((t:ℚ)-1) ∧
   ∀i∈T,n*ν i H≤ν i q
-private theorem restricted_pairing(a:Orders (k:=k) T ν) {f p q H:R}{n t:ℕ}
+private theorem ku0(a:kbH (k:=k) T ν) {f p q H:R}{n t:ℕ}
   (hf:f≠0)(hq:q≠0)(hdiv:f∣H)(hn:H≠0)
-  (hb:meets T ν H n t (f*q)):
+  (hb:kuN T ν H n t (f*q)):
   pairing p q-base T ν p q+(dx p+dy p)≤cost T ν H n t p:=by
  obtain⟨c,hc⟩:=hdiv
  have hc0:c≠0:=right_ne_zero_of_mul (hc ▸ hn:f*c≠0)
  obtain⟨hd,he,ho⟩:=hb
- rw[dx_mul hf hq] at hd
- rw[dy_mul hf hq] at he
+ rw[kuz hf hq] at hd
+ rw[kuA hf hq] at he
  have hsum:(n:ℚ)*base T ν p H≤base T ν p q+base T ν p H:=by
   unfold base
   rw[mul_sum,←sum_add_distrib]
@@ -746,7 +834,7 @@ private theorem restricted_pairing(a:Orders (k:=k) T ν) {f p q H:R}{n t:ℕ}
  unfold cost pairing
  linarith only[hsum,mul_le_mul_of_nonneg_left hd' (show 0≤dy p by unfold dy;positivity),
   mul_le_mul_of_nonneg_left he' (show 0≤dx p by unfold dx;positivity)]
-private theorem cost_nonneg{p H:R}(n t:ℕ)(h:base T ν p H≤pairing p H):
+private theorem kut{p H:R}(n t:ℕ)(h:base T ν p H≤pairing p H):
   0≤cost T ν H n t p:=by
  have hn:0≤base T ν p H:=sum_nonneg fun _ _=>by positivity
  have hx:0≤dx p:=Nat.cast_nonneg _
@@ -754,50 +842,50 @@ private theorem cost_nonneg{p H:R}(n t:ℕ)(h:base T ν p H≤pairing p H):
  unfold cost
  exact add_nonneg (add_nonneg (mul_nonneg (Nat.cast_nonneg _) (sub_nonneg.mpr h))
   (mul_nonneg (Nat.cast_nonneg _) (add_nonneg hx hy))) hn
-private theorem bill_step(a:Orders (k:=k) T ν) {H:R}(hn:H≠0)(he:OffGrid T ν H)
+private theorem kuj(a:kbH (k:=k) T ν) {H:R}(hn:H≠0)(he:kuc T ν H)
   (hm:∀p,Prime p→p∣H→ base T ν p H≤pairing p H)
   {n t:ℕ}(U:Submodule k R)[Module.Finite k U]
-  (h:∀q∈U,q≠0→meets T ν H n t q):
+  (h:∀q∈U,q≠0→kuN T ν H n t q):
   (finrank k U:ℚ)≤finrank k (after U H)+cost T ν H n t H:=by
- refine charge_factors U hn _ (fun p hp=>cost_unit a hp H n t)
-  (fun f g hf hg=>cost_add a hf hg H n t) ?_
+ refine kuo U hn _ (fun p hp=>kuu a hp H n t)
+  (fun f g hf hg=>kus a hf hg H n t) ?_
  intro f p hp hd
  have hd':=dvd_trans (dvd_mul_left p f) hd
  have hf':=dvd_trans (dvd_mul_right f p) hd
  have hn':=ne_zero_of_dvd_ne_zero hn hd
  have hf:=left_ne_zero_of_mul hn'
- letI:=after_finite U hn'
- letI:=after_finite U hf
- refine cut_rank _ _ p _ (cost_nonneg _ _ (hm p hp hd')) (after_cut U f p) ?_
+ letI:=kuh U hn'
+ letI:=kuh U hf
+ refine kuw _ _ p _ (kut _ _ (hm p hp hd')) (kug U f p) ?_
  intro N
  obtain⟨ψ,hψ⟩:=he p hp hd' N
  refine⟨ψ,?_⟩
  intro q hq hz hz'
  have hq0:q≠0:=fun e=>hz' (e.symm ▸ dvd_zero p)
- have hc:=restricted_pairing (p:=p) a hf hq0 hf' hn (h _ hq (mul_ne_zero hf hq0))
- linarith only[hψ q hz hz',hc,positive_length hp]
-private def boxSet(w:Fin 2→ℕ):={a:E | ∀l,a l≤w l}
+ have hc:=ku0 (p:=p) a hf hq0 hf' hn (h _ hq (mul_ne_zero hf hq0))
+ linarith only[hψ q hz hz',hc,kuW hp]
+private def kul(w:Fin 2→ℕ):={a:E | ∀l,a l≤w l}
 private def box(k:Type)[Field k](w:Fin 2→ℕ):=
- restrictSupport k (boxSet w)
-private def boxEquiv(w:Fin 2→ℕ):boxSet w ≃ (∀l,Fin (w l+1)) where
+ restrictSupport k (kul w)
+private def kuk(w:Fin 2→ℕ):kul w ≃ (∀l,Fin (w l+1)) where
  toFun:=fun x i=>⟨x.val i,Nat.lt_succ_iff.mpr (x.property i)⟩
  invFun:=fun f=>⟨Finsupp.equivFunOnFinite.symm (fun i=>(f i).val),
   fun i=>Nat.le_of_lt_succ (f i).isLt⟩
  left_inv:=fun x=>Subtype.ext (by ext;rfl)
  right_inv:=fun f=>by ext;rfl
-private theorem box_size(w:Fin 2→ℕ):
+private theorem hNf(w:Fin 2→ℕ):
   Module.Finite k (box k w)∧finrank k (box k w)=(w 0+1)*(w 1+1):=by
- letI:=Fintype.ofEquiv _ (boxEquiv w).symm
+ letI:=Fintype.ofEquiv _ (kuk w).symm
  refine⟨Module.Finite.of_basis (basisRestrictSupport k _),?_⟩
- rw[box,finrank_eq_card_basis (basisRestrictSupport k _),Fintype.card_congr (boxEquiv w)]
+ rw[box,finrank_eq_card_basis (basisRestrictSupport k _),Fintype.card_congr (kuk w)]
  simp[Fintype.card_pi,Fin.prod_univ_two]
-private theorem box_mem{w:Fin 2→ℕ}{q:R}:
+private theorem ba9{w:Fin 2→ℕ}{q:R}:
   q∈box k w↔ ∀i,degreeOf i q≤w i:=by
  rw[box,mem_restrictSupport_iff]
  constructor
  · exact fun h i=>degreeOf_le_iff.mpr (fun z hz=>h hz i)
  · exact fun h z hz i=>degreeOf_le_iff.mp (h i) z hz
-private theorem ord_pow(a:Orders (k:=k) T ν) {i:ι}(hi:i∈T){q:R}(hq:q≠0)(n:ℕ):
+private theorem ord_pow(a:kbH (k:=k) T ν) {i:ι}(hi:i∈T){q:R}(hq:q≠0)(n:ℕ):
   ν i (q^n)=n*ν i q:=by
  induction n with
  | zero=>
@@ -807,8 +895,8 @@ private theorem ord_pow(a:Orders (k:=k) T ν) {i:ι}(hi:i∈T){q:R}(hq:q≠0)(n:
   omega
  | succ n ih=>
   rw[pow_succ,a.prod i hi _ _ (pow_ne_zero _ hq) hq,ih,Nat.succ_mul]
-private theorem mobile_base(a:Orders (k:=k) T ν) {H:R}
-  (hm:OffGrid T ν H){V:Submodule k R}
+private theorem kuP(a:kbH (k:=k) T ν) {H:R}
+  (hm:kuc T ν H){V:Submodule k R}
   (hfree:∀p:R,Prime p→p∣H→ ∃f∈V, ¬ p∣f)
   (hdeg:∀f∈V, ∀i,degreeOf i f≤degreeOf i H)
   (hord:∀f∈V,f≠0→ ∀i∈T,ν i H≤ν i f)
@@ -825,7 +913,7 @@ private theorem mobile_base(a:Orders (k:=k) T ν) {H:R}
  · exact add_le_add
     (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (hdeg f hf 1)) (Nat.cast_nonneg _))
     (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (hdeg f hf 0)) (Nat.cast_nonneg _))
-private theorem after_le(a:Orders (k:=k) T ν) {H:R}(hn:H≠0)
+private theorem kui(a:kbH (k:=k) T ν) {H:R}(hn:H≠0)
   (W:T→ℕ→ Submodule k R)
   (hw:∀i j q,q∈W i j↔q=0∨j≤ν i.val q)
   (t n:ℕ)(U:ℕ→ Submodule k R)
@@ -849,7 +937,7 @@ private theorem after_le(a:Orders (k:=k) T ν) {H:R}(hn:H≠0)
 /-- The moving linear system has no fixed curve. H attains the maximum
 degrees and the minimum orders, simultaneously at the marked points. -/
 theorem volume(V:Submodule k R)[Module.Finite k V]
-  (a:Orders (k:=k) T ν) {H:R}(hn:H≠0)(hm:OffGrid T ν H)
+  (a:kbH (k:=k) T ν) {H:R}(hn:H≠0)(hm:kuc T ν H)
   (hfree:∀p:R,Prime p→p∣H→ ∃f∈V, ¬ p∣f)
   (hdeg:∀f∈V, ∀i,degreeOf i f≤degreeOf i H)
   (hord:∀f∈V,f≠0→ ∀i∈T,ν i H≤ν i f):
@@ -858,7 +946,7 @@ theorem volume(V:Submodule k R)[Module.Finite k V]
  classical
  have hs:(∑i∈T,(ν i H:ℚ)^2)=base T ν H H:=by simp[base,sq]
  rw[hs]
- refine moving_volume (d:=dx H) (e:=dy H) (H:=base T ν H H) ?_
+ refine kuQ (d:=dx H) (e:=dy H) (H:=base T ν H H) ?_
  intro t ht
  choose W hw using (fun i:T=>fun n=>a.sub i.val i.property n)
  let w:=fun (n:ℕ) (i:Fin 2)=>n*degreeOf i H+(t-1)
@@ -867,10 +955,10 @@ theorem volume(V:Submodule k R)[Module.Finite k V]
    (∀i,degreeOf i q≤n*degreeOf i H+(t-1)) ∧
    (∀i:T,q∈W i (n*ν i.val H)):=by
   unfold U
-  rw[Submodule.mem_inf,box_mem,Submodule.mem_iInf]
+  rw[Submodule.mem_inf,ba9,Submodule.mem_iInf]
  have sub (n:ℕ):U n≤box k (w n):=inf_le_left
  have finite (n:ℕ):Module.Finite k (U n):=by
-  letI:=(box_size (k:=k) (w n)).1
+  letI:=(hNf (k:=k) (w n)).1
   exact Submodule.finiteDimensional_of_le (sub n)
  refine⟨U,finite,?_,?_,?_⟩
  · intro f hf l hl
@@ -889,7 +977,7 @@ theorem volume(V:Submodule k R)[Module.Finite k V]
      right
      rw[a.prod i.val i.property _ _ (pow_ne_zero _ hz) hm',ord_pow a i.property hz]
      exact(Nat.mul_le_mul_left _ (hord f hf hz i.val i.property)).trans (Nat.le_add_right ..)
- · obtain⟨hfin,hsize⟩:=box_size (k:=k) (w 0)
+ · obtain⟨hfin,hsize⟩:=hNf (k:=k) (w 0)
    letI:=hfin
    have hu0:=(Submodule.finrank_mono (sub 0)).trans_eq hsize
    simp only[w,zero_mul,zero_add,Nat.sub_add_cancel ht] at hu0
@@ -898,8 +986,8 @@ theorem volume(V:Submodule k R)[Module.Finite k V]
  · intro n
    letI:=finite n
    letI:=finite (n+1)
-   have hstep:=bill_step (n:=n+1) (t:=t) a hn hm
-    (mobile_base a hm hfree hdeg hord) (U (n+1)) (by
+   have hstep:=kuj (n:=n+1) (t:=t) a hn hm
+    (kuP a hm hfree hdeg hord) (U (n+1)) (by
      intro q hq hq0
      obtain⟨hd,ho⟩:=(hu _ _).mp hq
      refine⟨?_,?_,?_⟩
@@ -915,7 +1003,7 @@ theorem volume(V:Submodule k R)[Module.Finite k V]
        linarith only[h1]
      · exact fun i hi=>((hw _ _ _).mp (ho ⟨i,hi⟩)).resolve_left hq0)
    have hu':(finrank k (after (U (n+1)) H):ℚ)≤finrank k (U n):=
-    Nat.cast_le.mpr (Submodule.finrank_mono (after_le a hn W hw t n U hu))
+    Nat.cast_le.mpr (Submodule.finrank_mono (kui a hn W hw t n U hu))
    unfold cost pairing at hstep
    push_cast at hstep
    linarith only[hstep,hu']
@@ -925,11 +1013,11 @@ open MvPolynomial
 variable{k:Type} [Field k][IsAlgClosed k]
 local notation "R" => MvPolynomial (Fin 2) k
 local notation "Point" => Fin 2 → k
-private theorem infinite_curve{p:R}(hp:Prime p):
+private theorem kuH{p:R}(hp:Prime p):
   (zeroLocus k (Ideal.span {p})).Infinite:=by
  classical
  have hj:∃j:Fin 2,0<degreeOf j p:=by
-  have hl:=positive_length hp
+  have hl:=kuW hp
   by_contra! h
   have h₀:=Nat.eq_zero_of_le_zero (h 0)
   have h₁:=Nat.eq_zero_of_le_zero (h 1)
@@ -968,15 +1056,15 @@ private theorem infinite_curve{p:R}(hp:Prime p):
  omega
 /-- Allow all finite sets of points in the bidegree intersection inequality.
 Only the original set T has to satisfy a point price. -/
-theorem off_grid{ν:Point→R→ℕ}(T:Finset Point)(H:R)
+theorem bf1{ν:Point→R→ℕ}(T:Finset Point)(H:R)
   (hv:∀x f,f≠0→aeval x f=0→1≤ν x f)
   (hc:∀(p q:R),Prime p→ ¬ p∣q→ ∀S:Finset Point,
    ∑x∈S,(ν x p:ℚ)*ν x q ≤
     (degreeOf 0 p:ℚ)*degreeOf 1 q+(degreeOf 1 p:ℚ)*degreeOf 0 q):
-  OffGrid T ν H:=by
+  kuc T ν H:=by
  classical
  intro p hp _ N
- obtain⟨A,ha,hN⟩:=((infinite_curve hp).sdiff T.finite_toSet).exists_subset_card_eq N
+ obtain⟨A,ha,hN⟩:=((kuH hp).sdiff T.finite_toSet).exists_subset_card_eq N
  let j:A ≃ Fin N:=Fintype.equivFinOfCardEq (by simpa using hN)
  let ψ:R →ₗ[k] (Fin N→k):=
   LinearMap.pi fun i=>(aeval (j.symm i).val:R →ₐ[k] k).toLinearMap
@@ -1007,7 +1095,7 @@ variable{k:Type} [Field k]
 local notation "R" => MvPolynomial (Fin 2) k
 local notation "E" => Fin 2 →₀ ℕ
 variable{ι:Type}{T:Finset ι}{ν:ι→MvPolynomial (Fin 2) k→ℕ}
-private theorem greatest{A:Type}(P:A→ Prop)(f:A→ℕ)
+private theorem kuF{A:Type}(P:A→ Prop)(f:A→ℕ)
   (hne:∃x,P x)(b:ℕ)(hb:∀x,P x→f x≤b):
   ∃x,P x∧ ∀y,P y→f y≤f x:=by
  classical
@@ -1018,7 +1106,7 @@ private theorem greatest{A:Type}(P:A→ Prop)(f:A→ℕ)
  have hs:s.Nonempty:=⟨_,mem x hx⟩
  obtain⟨z,hz,h⟩:=(mem_filter.mp (max'_mem s hs)).2
  exact⟨z,hz,fun y hy=>h.symm ▸ (le_max' s _ (mem y hy))⟩
-private theorem prime_cover(g:R)(hg:g≠0):
+private theorem kuY(g:R)(hg:g≠0):
   ∃D:Finset R,(∀p∈D,Prime p) ∧
    ∀f:R,(∀p∈D, ¬ p∣f)→IsRelPrime g f:=by
  classical
@@ -1037,7 +1125,7 @@ private theorem prime_cover(g:R)(hg:g≠0):
   · intro f h
     exact(hp.irreducible.isRelPrime_iff_not_dvd.mpr (h p (mem_insert_self ..))).mul_left
      (hc _ (fun q hq=>h q (mem_insert_of_mem hq)))
-private theorem fixed_factor(V:Submodule k R)(hne:∃f∈V,f≠0):
+private theorem kuD(V:Submodule k R)(hne:∃f∈V,f≠0):
   ∃G:R,G≠0∧(∀f∈V,G∣f) ∧
    ∀p:R,Prime p→ ∃q∈after V G, ¬ p∣q:=by
  obtain⟨f,hf,hf₀⟩:=hne
@@ -1049,7 +1137,7 @@ private theorem fixed_factor(V:Submodule k R)(hne:∃f∈V,f≠0):
   unfold w
   rw[hx,degreeOf_mul_eq hg.1 hx₀,degreeOf_mul_eq hg.1 hx₀]
   omega
- obtain⟨G,hG,hmax⟩:=greatest P w ⟨1,one_ne_zero,fun x _=>one_dvd _⟩ (w f) hb
+ obtain⟨G,hG,hmax⟩:=kuF P w ⟨1,one_ne_zero,fun x _=>one_dvd _⟩ (w f) hb
  refine⟨G,hG.1,hG.2,?_⟩
  intro p hp
  by_contra! hall
@@ -1062,11 +1150,11 @@ private theorem fixed_factor(V:Submodule k R)(hne:∃f∈V,f≠0):
  unfold w at hm
  rw[degreeOf_mul_eq hG.1 hp.ne_zero,degreeOf_mul_eq hG.1 hp.ne_zero] at hm
  have hpos:1≤degreeOf 0 p+degreeOf 1 p:=by
-  have h:=positive_length hp
+  have h:=kuW hp
   unfold dx dy at h
   exact_mod_cast h
  omega
-private theorem regular_member[Infinite k](a:Orders (k:=k) T ν)
+private theorem kuZ[Infinite k](a:kbH (k:=k) T ν)
   (V:Submodule k R)(hne:∃f∈V,f≠0)
   (hfree:∀p:R,Prime p→ ∃q∈V, ¬ p∣q)
   (bound:Fin 2→ℕ)(hb:∀f∈V, ∀i,degreeOf i f≤bound i)
@@ -1075,11 +1163,11 @@ private theorem regular_member[Infinite k](a:Orders (k:=k) T ν)
    (∀f∈V, ∀i,degreeOf i f≤degreeOf i H) ∧
    (∀f∈V,f≠0→ ∀i∈T,ν i H≤ν i f):=by
  classical
- obtain⟨D,hD,hcop⟩:=prime_cover G hg
+ obtain⟨D,hD,hcop⟩:=kuY G hg
  obtain⟨f,hf,hf₀⟩:=hne
  have slope (i:Fin 2):∃U:Submodule k R, ¬ V≤U ∧
    ∀g:R,g∉U→ ∀x∈V,degreeOf i x≤degreeOf i g:=by
-  obtain⟨q,hq,hmax⟩:=greatest (fun q=>q∈V∧q≠0)
+  obtain⟨q,hq,hmax⟩:=kuF (fun q=>q∈V∧q≠0)
    (degreeOf i) ⟨f,hf,hf₀⟩ (bound i) (fun g hg=>hb g hg.1 i)
   let U:=restrictSupport k {m:E | m i<degreeOf i q}
   refine⟨U,?_,?_⟩
@@ -1147,7 +1235,7 @@ local notation "Point" => Fin 2 → k
 point price at the specified marked set imply a simultaneous dimension bound.
 The supplied score is needed only for the reduced depth (1-s²)d. -/
 theorem interpolate{ν:Point→R→ℕ}{T:Finset Point}
-  (a:Orders (k:=k) T ν)
+  (a:kbH (k:=k) T ν)
   (hv:∀x f,f≠0→aeval x f=0→1≤ν x f)
   (hc:∀(p q:R),p≠0→ q≠0→IsRelPrime p q→ ∀S:Finset Point,
    ∑x∈S,(ν x p:ℚ)*ν x q ≤
@@ -1160,7 +1248,7 @@ theorem interpolate{ν:Point→R→ℕ}{T:Finset Point}
   (hthird:u≤17/250→ ∀G:R,G≠0→(degreeOf 1 G:ℚ)≤(1-s^2)*d →
    ∑x∈T,min (b:ℚ) (ν x G)*(min (b:ℚ) (ν x G)-1/3*b) ≤
     89/15*(degreeOf 0 G:ℚ)*degreeOf 1 G+2/3*b*((degreeOf 0 G:ℚ)+degreeOf 1 G))
-  (hcut:Enhanced d e b s K T.card u)
+  (hcut:aiR d e b s K T.card u)
   (V:Submodule k R)[Module.Finite k V]
   (hdeg:∀f∈V,degreeOf 0 f≤e∧degreeOf 1 f≤d)
   (hord:∀f∈V,f≠0→ ∀i∈T,b≤ν i f):
@@ -1176,9 +1264,9 @@ theorem interpolate{ν:Point→R→ℕ}{T:Finset Point}
    exact Submodule.zero_mem _
   rw[hz,finrank_bot,Nat.cast_zero]
   positivity
- obtain⟨G,hg,hdiv,hfree⟩:=fixed_factor V hne
+ obtain⟨G,hg,hdiv,hfree⟩:=kuD V hne
  let W:=after V G
- letI:Module.Finite k W:=after_finite V hg
+ letI:Module.Finite k W:=kuh V hg
  have hne':∃f∈W,f≠0:=by
   obtain⟨f,hf,hf₀⟩:=hne
   obtain⟨g,rfl⟩:=hdiv _ hf
@@ -1193,7 +1281,7 @@ theorem interpolate{ν:Point→R→ℕ}{T:Finset Point}
    · exact hr
   rw[degreeOf_mul_eq hg h] at hu
   exact(Nat.le_add_left ..).trans hu
- obtain⟨H,hH,hn,hcop,hd,ho⟩:=regular_member a W hne' hfree _ hw hg
+ obtain⟨H,hH,hn,hcop,hd,ho⟩:=kuZ a W hne' hfree _ hw hg
  have ht:=hdeg (G*H) hH
  rw[degreeOf_mul_eq hg hn,degreeOf_mul_eq hg hn] at ht
  have h₀:dx G+dx H≤(e:ℚ):=by unfold dx;exact_mod_cast ht.1
@@ -1206,8 +1294,8 @@ theorem interpolate{ν:Point→R→ℕ}{T:Finset Point}
  have hy₁:0≤dy H:=Nat.cast_nonneg _
  have hx':=hx₀.trans hx
  have hy':=hy₀.trans hy
- have hor:OffGrid T ν H:=
-  off_grid T H hv (fun p q hp hq S=>hc p q hp.ne_zero
+ have hor:kuc T ν H:=
+  bf1 T H hv (fun p q hp hq S=>hc p q hp.ne_zero
    (by rintro rfl;exact hq (dvd_zero _)) (hp.irreducible.isRelPrime_iff_not_dvd.mpr hq) S)
  have hvol:=volume W a hn hor (fun p hp _=>hfree p hp) hd ho
  have hsub:V≤W.map (LinearMap.mulLeft k G):=by
@@ -1218,7 +1306,7 @@ theorem interpolate{ν:Point→R→ℕ}{T:Finset Point}
   ((Submodule.finrank_mono hsub).trans (Submodule.finrank_map_le _ _))
  let g:Point→ℚ:=fun i=>min (b:ℚ) (ν i G)
  let r:Point→ℚ:=fun i=>ν i H
- refine joint_bound (T:=T) (d₁:=dy H) (e₁:=dx H) (g:=g) (r:=r)
+ refine kuJ (T:=T) (d₁:=dy H) (e₁:=dx H) (g:=g) (r:=r)
   (Nat.cast_nonneg _) (Nat.cast_nonneg _) hy₁ hx₁ (sub_nonneg.mp hy') (sub_nonneg.mp hx')
   (Nat.cast_nonneg _) hbase hpeak hratio ?_ ?_ ?_ ?_ ?_ hcut
  · intro i hi
@@ -1253,14 +1341,14 @@ theorem interpolate{ν:Point→R→ℕ}{T:Finset Point}
 end Interpolation
 namespace Graph
 open Polynomial
-section Coefficients
+section kub
 variable{R:Type} [CommRing R][IsDomain R]
 local notation "F" => FractionRing R
 local notation "ι" => algebraMap R F
 variable{D N:R}{P:R[X]}{j δ:ℕ}
 def clear(D N:R)(δ:ℕ)(Q:R[X]):R:=
  ∑i∈range (δ+1),Q.coeff i*N^i*D^(δ-i)
-theorem clear_map(hD:D≠0)(hP:P.natDegree≤δ):
+theorem kur(hD:D≠0)(hP:P.natDegree≤δ):
   ι (clear D N δ P)=ι D^δ*(P.map ι).eval (ι N/ι D):=by
  have hd:ι D≠0:=(map_ne_zero_iff _ (IsFractionRing.injective R F)).mpr hD
  have ht:=natDegree_map_le (f:=ι) (p:=P)
@@ -1305,7 +1393,7 @@ theorem factor[IsGCDMonoid R](hD:D≠0)(hc:IsRelPrime D N)
  exact he
 /-- After clearing the common denominator to order δ, the leading Taylor
 coefficient is still divisible by the j-th power of that denominator. -/
-theorem cancellation[IsGCDMonoid R](hD:D≠0)(hc:IsRelPrime D N)
+theorem kum[IsGCDMonoid R](hD:D≠0)(hc:IsRelPrime D N)
   (hP:P.natDegree≤j+δ)
   (h:∀i<j,(taylor (ι N/ι D) (P.map ι)).coeff i=0):
   D^j∣clear D N δ (hasseDeriv j P):=by
@@ -1332,19 +1420,19 @@ theorem cancellation[IsGCDMonoid R](hD:D≠0)(hc:IsRelPrime D N)
  have hm:(hasseDeriv j P).map ι=hasseDeriv j (P.map ι):=by
   ext i
   simp[hasseDeriv_coeff]
- rw[clear_map hD hder,hm,←taylor_coeff,map_mul,map_pow,clear_map hD ha]
+ rw[kur hD hder,hm,←taylor_coeff,map_mul,map_pow,kur hD ha]
  change ι D^δ*(taylor v (P.map ι)).coeff j=_
  rw[hA,Polynomial.map_mul,Polynomial.map_pow,taylor_mul,taylor_pow,hlin,mul_pow,mul_assoc,
   coeff_X_pow_mul',if_pos le_rfl,Nat.sub_self,←map_pow (C:F →+* F[X]) (ι D) j,coeff_C_mul,taylor_coeff_zero]
  unfold v
  ring
-end Coefficients
+end kub
 section Degrees
 open MvPolynomial (degreeOf degreeOf_pow_le degreeOf_mul_le degreeOf_sum_le)
 variable{σ k:Type} [Field k]
 local notation "A" => MvPolynomial σ k
 variable{D N Q:MvPolynomial σ k}{P:Polynomial (MvPolynomial σ k)}{j δ:ℕ}
-private theorem degree_clear(x:σ){u B:ℕ}
+private theorem kux(x:σ){u B:ℕ}
   (hN:degreeOf x N≤degreeOf x D+u)
   (hp:∀i≤δ,P.coeff (i+j)≠0→degreeOf x (P.coeff (i+j))+(i+j)*u≤B):
   degreeOf x (clear D N δ (hasseDeriv j P))≤B-j*u+δ*degreeOf x D:=by
@@ -1367,14 +1455,14 @@ private theorem degree_clear(x:σ){u B:ℕ}
  omega
 /-- The quotient of the cleared j-th coefficient saves j times the degree
 of the reduced denominator in every variable, up to its full contribution. -/
-theorem degree_quotient(hD:D≠0)(hQ:clear D N δ (hasseDeriv j P)=D^j*Q)
+theorem kuy(hD:D≠0)(hQ:clear D N δ (hasseDeriv j P)=D^j*Q)
   (x:σ){u B w:ℕ}(hw:degreeOf x D≤w)
   (hN:degreeOf x N≤degreeOf x D+u)
   (hp:∀i≤δ,P.coeff (i+j)≠0→degreeOf x (P.coeff (i+j))+(i+j)*u≤B):
   degreeOf x Q≤B-j*u+(δ-j)*w:=by
  by_cases h:Q=0
  · simp[h]
- have hh:=degree_clear x hN hp
+ have hh:=kux x hN hp
  rw[hQ,MvPolynomial.degreeOf_mul_eq (pow_ne_zero _ hD) h,
   MvPolynomial.degreeOf_pow_eq _ _ _ hD] at hh
  have hu:=Nat.mul_le_mul_left (δ-j) hw
@@ -1389,12 +1477,12 @@ local notation "ι" => algebraMap R F
 variable{D N:R}{j δ:ℕ}
 def jet(D N:R)(i:ℕ)(P:R[X]):F:=
  (taylor (ι N/ι D) (P.map ι)).coeff i
-theorem clear_eq(hD:D≠0){P:R[X]}(hP:P.natDegree≤j+δ):
+theorem kuq(hD:D≠0){P:R[X]}(hP:P.natDegree≤j+δ):
   ι (clear D N δ (hasseDeriv j P))=ι D^δ*jet D N j P:=by
  have hm:(hasseDeriv j P).map ι=hasseDeriv j (P.map ι):=by
   ext i
   simp[hasseDeriv_coeff]
- rw[clear_map hD ((natDegree_hasseDeriv_le _ _).trans (by omega)),hm,jet,taylor_coeff]
+ rw[kur hD ((natDegree_hasseDeriv_le _ _).trans (by omega)),hm,jet,taylor_coeff]
 /-- The first surviving Taylor coefficient has a linear representative over
 the original ring. Its kernel is precisely the next step of the filtration. -/
 theorem project(hD:D≠0)(hc:IsRelPrime D N)(P:V →ₗ[k] R[X])
@@ -1403,7 +1491,7 @@ theorem project(hD:D≠0)(hc:IsRelPrime D N)(P:V →ₗ[k] R[X])
   ∃Q:V →ₗ[k] R,(∀z,clear D N δ (hasseDeriv j (P z))=D^j*Q z) ∧
    (∀z,Q z=0↔ ∀i<j+1,jet D N i (P z)=0):=by
  choose q hq using fun z=>(show ∃a:R,clear D N δ (hasseDeriv j (P z))=D^j*a from
-  cancellation hD hc (hp z) (hj z))
+  kum hD hc (hp z) (hj z))
  have hadd (z w:V):q (z+w)=q z+q w:=by
   apply mul_left_cancel₀ (pow_ne_zero j hD)
   rw[mul_add,←hq,←hq,←hq]
@@ -1416,7 +1504,7 @@ theorem project(hD:D≠0)(hc:IsRelPrime D N)(P:V →ₗ[k] R[X])
  intro z
  change q z=0↔_
  have hd:ι D≠0:=(map_ne_zero_iff _ (IsFractionRing.injective R F)).mpr hD
- have he:=clear_eq (N:=N) hD (hp z)
+ have he:=kuq (N:=N) hD (hp z)
  rw[hq,map_mul,map_pow] at he
  constructor
  · intro h i hi
@@ -1437,7 +1525,7 @@ local notation "B" => MvPolynomial (Fin 2) k
 /-- After restricting to a rational graph, project the j-th jet to its
 cleared coefficient and then substitute the second tag. The lost dimension
 is bounded by the price for a single *simultaneous* bivariate system. -/
-theorem layer{D N:MvPolynomial (Fin 3) k}{j δ p:ℕ}
+theorem axa{D N:MvPolynomial (Fin 3) k}{j δ p:ℕ}
   (hD:D≠0)(hc:IsRelPrime D N)
   (P:V →ₗ[k] Polynomial A)(W:Submodule k V)
   (hp:∀z,(P z).natDegree≤j+δ)(hj:∀z, ∀i<j,jet D N i (P z)=0)
@@ -1458,7 +1546,7 @@ theorem layer{D N:MvPolynomial (Fin 3) k}{j δ p:ℕ}
  obtain⟨Q,hQ,hker⟩:=project hD hc P hp hj
  let ψ:=φ.toLinearMap.comp Q
  have hdeg (z:V) (x:Fin 3):degreeOf x (Q z)≤r x:=
-  (degree_quotient hD (hQ z) x (hd x) (hn x) (hb z x)).trans (hr x)
+  (kuy hD (hQ z) x (hd x) (hn x) (hb z x)).trans (hr x)
  have hnull:LinearMap.ker ψ=W:=by
   ext z
   rw[hW,←hker]
@@ -1484,7 +1572,7 @@ theorem layer{D N:MvPolynomial (Fin 3) k}{j δ p:ℕ}
 end Dimension
 section Scaled
 variable{L:Type} [Field L]
-private theorem scaled_taylor{m v G:L}(hv:v*m=G)
+private theorem ku1{m v G:L}(hv:v*m=G)
   (Q:L[X])(j:ℕ):
   (taylor m (((X-C G)^j*Q).comp (C v*X))).coeff j=v^j*Q.eval G:=by
  have ht:taylor m (C v*X-C G)=X*C v:=by
@@ -1499,7 +1587,7 @@ local notation "ι" => algebraMap R F
 /-- Scaling the vertical variable by the square of the leading coefficient
 and then clearing the reduced root gives a polynomial multiple of the
 geometric Taylor coefficient. -/
-theorem scaled_clear[IsGCDMonoid R]{D N l:R}{P:R[X]}{j δ w:ℕ}
+theorem kfQ[IsGCDMonoid R]{D N l:R}{P:R[X]}{j δ w:ℕ}
   (hD:D≠0)(hl:l≠0)(hP:P.natDegree≤j+δ)(hw:2*j≤w)
   (φ:F →+* L){G:L}{Q:L[X]}
   (hg:(φ (ι l)^2)⁻¹*φ (ι N/ι D)=G)
@@ -1512,8 +1600,8 @@ theorem scaled_clear[IsGCDMonoid R]{D N l:R}{P:R[X]}{j δ w:ℕ}
  have he:φ (ι l)^w*((φ (ι l)^2)⁻¹)^j=φ (ι l)^(w-2*j):=by
   rw[inv_pow,←pow_mul,←div_eq_mul_inv,div_eq_iff (pow_ne_zero _ hn),←pow_add,
    Nat.sub_add_cancel hw]
- rw[clear_eq hD hP,jet,map_mul,←coeff_map,map_taylor,hc,taylor_mul,taylor_C,coeff_C_mul,
-  scaled_taylor hg,←mul_assoc (φ (ι l)^w),he]
+ rw[kuq hD hP,jet,map_mul,←coeff_map,map_taylor,hc,taylor_mul,taylor_C,coeff_C_mul,
+  ku1 hg,←mul_assoc (φ (ι l)^w),he]
  simp only[map_mul,map_pow]
  ring
 end Scaled
@@ -1522,7 +1610,7 @@ variable{k R V:Type} [Field k][CommRing R][IsDomain R][IsGCDMonoid R][Algebra k 
 variable[AddCommGroup V][Module k V][Module.Finite k V]
 local notation "F" => FractionRing R
 local notation "ι" => algebraMap R F
-private theorem finish_jet{h:ℕ}{P:R[X]}{D N:R}
+private theorem kuC{h:ℕ}{P:R[X]}{D N:R}
   (hd:P.natDegree≤h)(hz:∀i<h+1,jet D N i P=0):P=0:=by
  have hzero:taylor (ι N/ι D) (P.map ι)=0:=by
   ext i
@@ -1554,7 +1642,7 @@ theorem filtered{D N:R}(hD:D≠0)(hc:IsRelPrime D N)
    intro j hj U _ _ _ G hi hp hz
    have he (z:U):G z=0:=by
     obtain⟨y,hy⟩:=hp z
-    apply finish_jet (h:=h) (D:=D) (N:=N) (by rw[←hy];exact hd y)
+    apply kuC (h:=h) (D:=D) (N:=N) (by rw[←hy];exact hd y)
     exact fun i hi=>hz z i (by omega)
    letI:Subsingleton U:=⟨fun z w=>hi ((he z).trans (he w).symm)⟩
    simp[Module.finrank_zero_of_subsingleton]
@@ -1578,5 +1666,5 @@ theorem filtered{D N:R}(hD:D≠0)(hc:IsRelPrime D N)
   (LinearMap.range P).subtype_injective (fun z=>z.property) (fun _ _ h=>by omega)
 end Filtration
 end Graph
-end JetVolume7111
+end aiS
 end

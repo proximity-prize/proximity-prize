@@ -10,301 +10,301 @@ section Merged_R6960CollisionTameCoefficientLine
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1500000
 set_option backward.isDefEq.respectTransparency.types false
-namespace Lower6960.CollisionTame
+namespace fAU.lBX
 noncomputable section
-open Polynomial LaurentPolynomial LineEuler Module
+open Polynomial LaurentPolynomial fAR Module
 open scoped Polynomial BigOperators
 variable(k:Type)[Field k]
-abbrev PlaneRing:=(Polynomial (Polynomial k))
-abbrev PlaneField:=FractionRing (PlaneRing k)
-abbrev GenericCoefficients:=FractionRing (Polynomial k)
-abbrev GenericLine:=(Polynomial (GenericCoefficients k))
-abbrev coeffDenominators:Submonoid (PlaneRing k):=(nonZeroDivisors (Polynomial k)).map Polynomial.C
+abbrev mQ6:=(Polynomial (Polynomial k))
+abbrev lQP:=FractionRing (mQ6 k)
+abbrev mQ4:=FractionRing (Polynomial k)
+abbrev mQ5:=(Polynomial (mQ4 k))
+abbrev mQ7:Submonoid (mQ6 k):=(nonZeroDivisors (Polynomial k)).map Polynomial.C
 attribute [local instance] Polynomial.algebra Polynomial.isLocalization
-private theorem coeffDenominators_regular:coeffDenominators k≤nonZeroDivisors (PlaneRing k):=by
+private theorem mQ8:mQ7 k≤nonZeroDivisors (mQ6 k):=by
  rintro _ ⟨a,ha,rfl⟩
  exact mem_nonZeroDivisors_iff_ne_zero.mpr (C_ne_zero.mpr (mem_nonZeroDivisors_iff_ne_zero.mp ha))
-def genericFinite:GenericLine k→+*PlaneField k:=
- IsLocalization.lift (M:=coeffDenominators k) (g:=algebraMap _ _) fun s=>
-  IsUnit.mk0 _ ((map_ne_zero_iff _ (IsFractionRing.injective (PlaneRing k) _)).mpr
-   (mem_nonZeroDivisors_iff_ne_zero.mp (coeffDenominators_regular k s.property)))
-theorem genericFinite_on_plane(a:PlaneRing k):
-  genericFinite k (algebraMap (PlaneRing k) (GenericLine k) a)=algebraMap (PlaneRing k) (PlaneField k) a:=
+def mQ9:mQ5 k→+*lQP k:=
+ IsLocalization.lift (M:=mQ7 k) (g:=algebraMap _ _) fun s=>
+  IsUnit.mk0 _ ((map_ne_zero_iff _ (IsFractionRing.injective (mQ6 k) _)).mpr
+   (mem_nonZeroDivisors_iff_ne_zero.mp (mQ8 k s.property)))
+theorem mRc(a:mQ6 k):
+  mQ9 k (algebraMap (mQ6 k) (mQ5 k) a)=algebraMap (mQ6 k) (lQP k) a:=
  IsLocalization.lift_eq _ _
-theorem genericFinite_fraction:
-  let:Algebra (GenericLine k) (PlaneField k):=(genericFinite k).toAlgebra
-  IsFractionRing (GenericLine k) (PlaneField k):=by
- let:Algebra (GenericLine k) (PlaneField k):=(genericFinite k).toAlgebra
- let:IsScalarTower (PlaneRing k) (GenericLine k) (PlaneField k):=
-  IsScalarTower.of_algebraMap_eq (fun p=>(genericFinite_on_plane k p).symm)
- exact IsFractionRing.isFractionRing_of_isDomain_of_isLocalization (coeffDenominators k) _ _
-private theorem genericFinite_injective:Function.Injective (genericFinite k):=by
- let:Algebra (GenericLine k) (PlaneField k):=(genericFinite k).toAlgebra
- let:IsFractionRing (GenericLine k) (PlaneField k):=genericFinite_fraction k
+theorem mRa:
+  let:Algebra (mQ5 k) (lQP k):=(mQ9 k).toAlgebra
+  IsFractionRing (mQ5 k) (lQP k):=by
+ let:Algebra (mQ5 k) (lQP k):=(mQ9 k).toAlgebra
+ let:IsScalarTower (mQ6 k) (mQ5 k) (lQP k):=
+  IsScalarTower.of_algebraMap_eq (fun p=>(mRc k p).symm)
+ exact IsFractionRing.isFractionRing_of_isDomain_of_isLocalization (mQ7 k) _ _
+private theorem mRb:Function.Injective (mQ9 k):=by
+ let:Algebra (mQ5 k) (lQP k):=(mQ9 k).toAlgebra
+ let:IsFractionRing (mQ5 k) (lQP k):=mRa k
  exact IsFractionRing.injective _ _
-private abbrev t:PlaneField k:=genericFinite k (Polynomial.X (R:=GenericCoefficients k))
-private theorem t_ne:t k≠0:=(map_ne_zero_iff _ (genericFinite_injective k)).mpr Polynomial.X_ne_zero
-def genericLaurent:Laurent (GenericCoefficients k)→+*PlaneField k:=
- LaurentPolynomial.eval₂ ((genericFinite k).comp Polynomial.C) (Units.mk0 (t k) (t_ne k))
-theorem genericLaurent_finite:
-  (genericLaurent k).comp (chartEmbedding false).toRingHom=genericFinite k:=by
+private abbrev t:lQP k:=mQ9 k (Polynomial.X (R:=mQ4 k))
+private theorem mRq:t k≠0:=(map_ne_zero_iff _ (mRb k)).mpr Polynomial.X_ne_zero
+def mRf:Laurent (mQ4 k)→+*lQP k:=
+ LaurentPolynomial.eval₂ ((mQ9 k).comp Polynomial.C) (Units.mk0 (t k) (mRq k))
+theorem mRg:
+  (mRf k).comp (fBi false).toRingHom=mQ9 k:=by
  apply Polynomial.ringHom_ext
  · intro a
-   change genericLaurent k (Polynomial.toLaurent (Polynomial.C a))=_
-   rw[genericLaurent,LaurentPolynomial.eval₂_toLaurent,Polynomial.eval₂_C]
+   change mRf k (Polynomial.toLaurent (Polynomial.C a))=_
+   rw[mRf,LaurentPolynomial.eval₂_toLaurent,Polynomial.eval₂_C]
    rfl
- · change genericLaurent k (Polynomial.toLaurent (Polynomial.X (R:=GenericCoefficients k)))=_
-   rw[genericLaurent,LaurentPolynomial.eval₂_toLaurent,Polynomial.eval₂_X]
+ · change mRf k (Polynomial.toLaurent (Polynomial.X (R:=mQ4 k)))=_
+   rw[mRf,LaurentPolynomial.eval₂_toLaurent,Polynomial.eval₂_X]
    rfl
-abbrev genericInverse:GenericLine k→+*PlaneField k:=
- Polynomial.eval₂RingHom ((genericFinite k).comp Polynomial.C) ((t k)⁻¹)
-theorem genericLaurent_inverse:
-  (genericLaurent k).comp (chartEmbedding true).toRingHom=genericInverse k:=by
+abbrev mRd:mQ5 k→+*lQP k:=
+ Polynomial.eval₂RingHom ((mQ9 k).comp Polynomial.C) ((t k)⁻¹)
+theorem mRh:
+  (mRf k).comp (fBi true).toRingHom=mRd k:=by
  apply Polynomial.ringHom_ext
  · intro a
-   change genericLaurent k (invert (Polynomial.toLaurent (Polynomial.C a)))=_
-   rw[Polynomial.toLaurent_C,invert_C,genericLaurent,LaurentPolynomial.eval₂_C]
+   change mRf k (invert (Polynomial.toLaurent (Polynomial.C a)))=_
+   rw[Polynomial.toLaurent_C,invert_C,mRf,LaurentPolynomial.eval₂_C]
    exact(Polynomial.eval₂_C _ _).symm
- · change genericLaurent k (invert (Polynomial.toLaurent (Polynomial.X (R:=GenericCoefficients k))))=_
+ · change mRf k (invert (Polynomial.toLaurent (Polynomial.X (R:=mQ4 k))))=_
    rw[Polynomial.toLaurent_X,invert_T]
-   have val:=LaurentPolynomial.eval₂_T_neg_n ((genericFinite k).comp Polynomial.C) (Units.mk0 (t k) (t_ne k)) 1
-   simpa only[genericLaurent,genericInverse,Int.natCast_one,pow_one,Units.val_inv_eq_inv_val,
+   have val:=LaurentPolynomial.eval₂_T_neg_n ((mQ9 k).comp Polynomial.C) (Units.mk0 (t k) (mRq k)) 1
+   simpa only[mRf,mRd,Int.natCast_one,pow_one,Units.val_inv_eq_inv_val,
     Units.val_mk0,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_X] using val
-theorem genericInverse_fractions:
-  let:Algebra (GenericLine k) (PlaneField k):=(genericInverse k).toAlgebra
-  IsFractionRing (GenericLine k) (PlaneField k):=by
- let J:=(genericFinite k).comp Polynomial.C
- let:Algebra (GenericCoefficients k) (PlaneField k):=J.toAlgebra
- have finite_eval:Polynomial.eval₂RingHom J (t k)=genericFinite k:=
+theorem mRe:
+  let:Algebra (mQ5 k) (lQP k):=(mRd k).toAlgebra
+  IsFractionRing (mQ5 k) (lQP k):=by
+ let J:=(mQ9 k).comp Polynomial.C
+ let:Algebra (mQ4 k) (lQP k):=J.toAlgebra
+ have finite_eval:Polynomial.eval₂RingHom J (t k)=mQ9 k:=
   Polynomial.ringHom_ext (fun _=>Polynomial.eval₂_C _ _) (Polynomial.eval₂_X _ _)
- have transcend:Transcendental (GenericCoefficients k) (t k):=by
+ have transcend:Transcendental (mQ4 k) (t k):=by
   apply transcendental_iff_injective.mpr
   change Function.Injective (Polynomial.eval₂RingHom J (t k))
   rw[finite_eval]
-  exact genericFinite_injective k
- have inv_transcend:Transcendental (GenericCoefficients k) ((t k)⁻¹):=by
+  exact mRb k
+ have inv_transcend:Transcendental (mQ4 k) ((t k)⁻¹):=by
   simpa only[Transcendental,IsAlgebraic.inv_iff] using transcend
- have inj:Function.Injective (genericInverse k):=transcendental_iff_injective.mp inv_transcend
- have repr (a:PlaneField k):∃x y:GenericLine k,genericFinite k x/genericFinite k y=a:=by
-  let:Algebra (GenericLine k) (PlaneField k):=(genericFinite k).toAlgebra
-  let:IsFractionRing (GenericLine k) (PlaneField k):=genericFinite_fraction k
-  obtain⟨x,y,_,eq⟩:=IsFractionRing.div_surjective (GenericLine k) a
+ have inj:Function.Injective (mRd k):=transcendental_iff_injective.mp inv_transcend
+ have repr (a:lQP k):∃x y:mQ5 k,mQ9 k x/mQ9 k y=a:=by
+  let:Algebra (mQ5 k) (lQP k):=(mQ9 k).toAlgebra
+  let:IsFractionRing (mQ5 k) (lQP k):=mRa k
+  obtain⟨x,y,_,eq⟩:=IsFractionRing.div_surjective (mQ5 k) a
   exact⟨x,y,eq⟩
- let:Algebra (GenericLine k) (PlaneField k):=(genericInverse k).toAlgebra
- let:FaithfulSMul (GenericLine k) (PlaneField k):=
+ let:Algebra (mQ5 k) (lQP k):=(mRd k).toAlgebra
+ let:FaithfulSMul (mQ5 k) (lQP k):=
   (faithfulSMul_iff_algebraMap_injective _ _).mpr inj
  apply IsFractionRing.of_field
  intro a
  obtain⟨x,y,eq⟩:=repr a
  let N:=max x.natDegree y.natDegree
- let:Invertible (t k):=invertibleOfNonzero (t_ne k)
- have reflect (p:GenericLine k) (hp:p.natDegree≤N):
-   genericInverse k (p.reflect N)=genericFinite k p*((t k)⁻¹)^N:=by
+ let:Invertible (t k):=invertibleOfNonzero (mRq k)
+ have reflect (p:mQ5 k) (hp:p.natDegree≤N):
+   mRd k (p.reflect N)=mQ9 k p*((t k)⁻¹)^N:=by
   have h:=Polynomial.eval₂_reflect_mul_pow J (t k) N p hp
   rw[invOf_eq_inv] at h
-  change genericInverse k (p.reflect N)*(t k)^N=(Polynomial.eval₂RingHom J (t k)) p at h
+  change mRd k (p.reflect N)*(t k)^N=(Polynomial.eval₂RingHom J (t k)) p at h
   rw[finite_eval] at h
-  apply mul_right_cancel₀ (pow_ne_zero N (t_ne k))
-  rw[h,mul_assoc,←mul_pow,inv_mul_cancel₀ (t_ne k),one_pow,mul_one]
+  apply mul_right_cancel₀ (pow_ne_zero N (mRq k))
+  rw[h,mul_assoc,←mul_pow,inv_mul_cancel₀ (mRq k),one_pow,mul_one]
  refine⟨x.reflect N,y.reflect N,?_⟩
- change a=genericInverse k (x.reflect N)/genericInverse k (y.reflect N)
+ change a=mRd k (x.reflect N)/mRd k (y.reflect N)
  rw[reflect x (le_max_left _ _),reflect y (le_max_right _ _),
-  mul_div_mul_right _ _ (pow_ne_zero _ (inv_ne_zero (t_ne k)))]
+  mul_div_mul_right _ _ (pow_ne_zero _ (inv_ne_zero (mRq k)))]
  exact eq.symm
-variable{E:Type} [Field E][Algebra (PlaneRing k) E][Algebra (PlaneField k) E]
- [IsScalarTower (PlaneRing k) (PlaneField k) E]
- [FiniteDimensional (PlaneField k) E][Algebra.IsSeparable (PlaneField k) E]
+variable{E:Type} [Field E][Algebra (mQ6 k) E][Algebra (lQP k) E]
+ [IsScalarTower (mQ6 k) (lQP k) E]
+ [FiniteDimensional (lQP k) E][Algebra.IsSeparable (lQP k) E]
 end
-end Lower6960.CollisionTame
+end fAU.lBX
 end Merged_R6960CollisionTameCoefficientLine
 section Merged_R6960CollisionMarkedGenericFrames
 set_option maxRecDepth 18000
 set_option maxHeartbeats 4500000
 set_option synthInstance.maxHeartbeats 95000
 set_option backward.isDefEq.respectTransparency.types false
-namespace Lower6960.CollisionMarked
+namespace fAU.fDk
 noncomputable section
-open K1_14 (L)
-open MonicChart (ChartField)
-open NormalizedFiber RetainedRestrictionTorus RetainedSurfaceClass MonicFourChartDescent
-open Polynomial Module CollisionTame LineEuler
-open scoped Polynomial Lower6960.MonicChartProbes
-open Lower6960.CollisionMarked (outerPlane outerField outer_X outer_CC outer_CX outerField_fraction)
-open Lower6960.CollisionTame (genericFinite_on_plane genericFinite_fraction genericLaurent_finite genericLaurent_inverse genericInverse_fractions genericInverse coeffDenominators)
+open a6C (L)
+open fAW (fAK)
+open fA0 fA6 fA7 fAZ
+open Polynomial Module lBX fAR
+open scoped Polynomial fAU.fAY
+open fAU.fDk (mP4 mP1 mP7 mP5 mP6 mP2)
+open fAU.lBX (mRc mRa mRg mRh mRe mRd mQ7)
 attribute [local instance] Polynomial.algebra Polynomial.isLocalization
-def genericPlaneField(j:Bool):FractionRing (Plane L)≃+*ChartField:=
- IsFractionRing.ringEquivOfRingEquiv (K:=FractionRing (Plane L)) (L:=ChartField)
-  (Lower6960.CollisionMarked.outerPlane j false)
-private theorem genericPlaneField_apply(j:Bool)(p:Plane L):
-  genericPlaneField j (algebraMap (Plane L) (FractionRing (Plane L)) p)=
-   Lower6960.CollisionMarked.outerField j false p:=
+def mRj(j:Bool):FractionRing (Plane L)≃+*fAK:=
+ IsFractionRing.ringEquivOfRingEquiv (K:=FractionRing (Plane L)) (L:=fAK)
+  (fAU.fDk.mP4 j false)
+private theorem mRk(j:Bool)(p:Plane L):
+  mRj j (algebraMap (Plane L) (FractionRing (Plane L)) p)=
+   fAU.fDk.mP1 j false p:=
  IsFractionRing.ringEquivOfRingEquiv_algebraMap _ _
-def lineEmbedding(j b:Bool):GenericLine L→+*ChartField:=
- (genericPlaneField j).toRingHom.comp ((genericLaurent L).comp (chartEmbedding b).toRingHom)
-private theorem lineEmbedding_fraction(j b:Bool):
-  let:Algebra (GenericLine L) ChartField:=(lineEmbedding j b).toAlgebra
-  IsFractionRing (GenericLine L) ChartField:=by
- let R:=GenericLine L
+def mRn(j b:Bool):mQ5 L→+*fAK:=
+ (mRj j).toRingHom.comp ((mRf L).comp (fBi b).toRingHom)
+private theorem mRo(j b:Bool):
+  let:Algebra (mQ5 L) fAK:=(mRn j b).toAlgebra
+  IsFractionRing (mQ5 L) fAK:=by
+ let R:=mQ5 L
  let F:=FractionRing (Plane L)
- let g:=(genericLaurent L).comp (chartEmbedding b).toRingHom
+ let g:=(mRf L).comp (fBi b).toRingHom
  let:Algebra R F:=g.toAlgebra
- let:Algebra R ChartField:=(lineEmbedding j b).toAlgebra
+ let:Algebra R fAK:=(mRn j b).toAlgebra
  let:IsFractionRing R F:=by
   cases b
   · exact((congrArg (fun h:R→+*F=>@IsFractionRing R _ F _ h.toAlgebra)
-     (Lower6960.CollisionTame.genericLaurent_finite L)).symm ▸
-      Lower6960.CollisionTame.genericFinite_fraction L)
+     (fAU.lBX.mRg L)).symm ▸
+      fAU.lBX.mRa L)
   · exact((congrArg (fun h:R→+*F=>@IsFractionRing R _ F _ h.toAlgebra)
-     (Lower6960.CollisionTame.genericLaurent_inverse L)).symm ▸
-      Lower6960.CollisionTame.genericInverse_fractions L)
- let e:F≃ₐ[R]ChartField:={ genericPlaneField j with commutes':=fun _=>rfl }
+     (fAU.lBX.mRh L)).symm ▸
+      fAU.lBX.mRe L)
+ let e:F≃ₐ[R]fAK:={ mRj j with commutes':=fun _=>rfl }
  exact IsFractionRing.of_algEquiv e
-theorem lineEmbedding_on_plane(j b:Bool)(p:Plane L):
-  lineEmbedding j b (algebraMap (Plane L) (GenericLine L) p)=
-   Lower6960.CollisionMarked.outerField j b p:=by
+theorem mRp(j b:Bool)(p:Plane L):
+  mRn j b (algebraMap (Plane L) (mQ5 L) p)=
+   fAU.fDk.mP1 j b p:=by
  let A:=Plane L
- let R:=GenericLine L
+ let R:=mQ5 L
  let F:=FractionRing A
- change ((genericPlaneField j).toRingHom.comp
-  ((genericLaurent L).comp (chartEmbedding b).toRingHom)) (algebraMap A R p)=_
+ change ((mRj j).toRingHom.comp
+  ((mRf L).comp (fBi b).toRingHom)) (algebraMap A R p)=_
  cases b with
  | false=>
-  rw[Lower6960.CollisionTame.genericLaurent_finite]
-  change genericPlaneField j (genericFinite L (algebraMap A R p))=_
-  rw[Lower6960.CollisionTame.genericFinite_on_plane,genericPlaneField_apply]
+  rw[fAU.lBX.mRg]
+  change mRj j (mQ9 L (algebraMap A R p))=_
+  rw[fAU.lBX.mRc,mRk]
  | true=>
   have map_eq:
-    ((genericPlaneField j).toRingHom.comp (Lower6960.CollisionTame.genericInverse L)).comp (algebraMap A R)=
-     Lower6960.CollisionMarked.outerField j true:=by
+    ((mRj j).toRingHom.comp (fAU.lBX.mRd L)).comp (algebraMap A R)=
+     fAU.fDk.mP1 j true:=by
    apply Polynomial.ringHom_ext
    · intro a
-     have scalar:Lower6960.CollisionMarked.outerField j false (C a)=
-       Lower6960.CollisionMarked.outerField j true (C a):=by
+     have scalar:fAU.fDk.mP1 j false (C a)=
+       fAU.fDk.mP1 j true (C a):=by
       apply DFunLike.congr_fun
-       (f:=(Lower6960.CollisionMarked.outerField j false).comp C)
-       (g:=(Lower6960.CollisionMarked.outerField j true).comp C)
+       (f:=(fAU.fDk.mP1 j false).comp C)
+       (g:=(fAU.fDk.mP1 j true).comp C)
       apply Polynomial.ringHom_ext
-      · exact fun c=>(Lower6960.CollisionMarked.outer_CC j false c).trans
-         (Lower6960.CollisionMarked.outer_CC j true c).symm
-      · exact(Lower6960.CollisionMarked.outer_CX j false).trans
-         (Lower6960.CollisionMarked.outer_CX j true).symm
-     change genericPlaneField j (Lower6960.CollisionTame.genericInverse L
-      ((C a:A).map (algebraMap (Polynomial L) (GenericCoefficients L))))=_
+      · exact fun c=>(fAU.fDk.mP5 j false c).trans
+         (fAU.fDk.mP5 j true c).symm
+      · exact(fAU.fDk.mP6 j false).trans
+         (fAU.fDk.mP6 j true).symm
+     change mRj j (fAU.lBX.mRd L
+      ((C a:A).map (algebraMap (Polynomial L) (mQ4 L))))=_
      rw[map_C]
-     change genericPlaneField j ((C (algebraMap (Polynomial L) (GenericCoefficients L) a)).eval₂
-      ((genericFinite L).comp C) ((genericFinite L Polynomial.X)⁻¹))=_
+     change mRj j ((C (algebraMap (Polynomial L) (mQ4 L) a)).eval₂
+      ((mQ9 L).comp C) ((mQ9 L Polynomial.X)⁻¹))=_
      rw[eval₂_C]
-     change genericPlaneField j (genericFinite L (C (algebraMap (Polynomial L) (GenericCoefficients L) a)))=_
-     rw[show C (algebraMap (Polynomial L) (GenericCoefficients L) a)=algebraMap A R (C a) from
-      (map_C (algebraMap (Polynomial L) (GenericCoefficients L))).symm]
-     rw[Lower6960.CollisionTame.genericFinite_on_plane,genericPlaneField_apply,scalar]
-   · change genericPlaneField j (Lower6960.CollisionTame.genericInverse L
-      ((Polynomial.X:A).map (algebraMap (Polynomial L) (GenericCoefficients L))))=_
+     change mRj j (mQ9 L (C (algebraMap (Polynomial L) (mQ4 L) a)))=_
+     rw[show C (algebraMap (Polynomial L) (mQ4 L) a)=algebraMap A R (C a) from
+      (map_C (algebraMap (Polynomial L) (mQ4 L))).symm]
+     rw[fAU.lBX.mRc,mRk,scalar]
+   · change mRj j (fAU.lBX.mRd L
+      ((Polynomial.X:A).map (algebraMap (Polynomial L) (mQ4 L))))=_
      rw[map_X]
-     change genericPlaneField j (Polynomial.X.eval₂ ((genericFinite L).comp C)
-      ((genericFinite L Polynomial.X)⁻¹))=_
+     change mRj j (Polynomial.X.eval₂ ((mQ9 L).comp C)
+      ((mQ9 L Polynomial.X)⁻¹))=_
      rw[eval₂_X,map_inv₀]
-     have rel:genericPlaneField j (genericFinite L Polynomial.X)=coordinate (!j):=by
+     have rel:mRj j (mQ9 L Polynomial.X)=coordinate (!j):=by
       have idX:(Polynomial.X:R)=algebraMap A R (Polynomial.X:A):=(map_X _).symm
-      rw[idX,Lower6960.CollisionTame.genericFinite_on_plane,genericPlaneField_apply,
-       Lower6960.CollisionMarked.outer_X]
+      rw[idX,fAU.lBX.mRc,mRk,
+       fAU.fDk.mP7]
       rfl
-     rw[rel,Lower6960.CollisionMarked.outer_X]
+     rw[rel,fAU.fDk.mP7]
      rfl
-  rw[Lower6960.CollisionTame.genericLaurent_inverse]
+  rw[fAU.lBX.mRh]
   exact DFunLike.congr_fun map_eq p
-variable{E:Type} [Field E][Algebra ChartField E][FiniteDimensional ChartField E]
- [Algebra.IsSeparable ChartField E]
-@[instance_reducible] def genericLineAlgebra (j:Bool):Algebra (Laurent (GenericCoefficients L)) E:=
- (((algebraMap ChartField E).comp (genericPlaneField j).toRingHom).comp (genericLaurent L)).toAlgebra
-theorem generic_line_basis(j b:Bool):
-  let:Algebra (Laurent (GenericCoefficients L)) E:=genericLineAlgebra j
-  Nonempty (Basis (Fin (finrank ChartField E)) (GenericLine L)
-   (chartOrder (k:=GenericCoefficients L) (E:=E) b)):=by
- let R:=GenericLine L
- let:Algebra (Laurent (GenericCoefficients L)) E:=genericLineAlgebra j
- let:Algebra R ChartField:=(lineEmbedding j b).toAlgebra
- let:SMul R ChartField:=(inferInstance:Algebra R ChartField).toSMul
- let:IsFractionRing R ChartField:=lineEmbedding_fraction j b
- let:Algebra R E:=((algebraMap ChartField E).comp (lineEmbedding j b)).toAlgebra
- let:IsScalarTower R ChartField E:=IsScalarTower.of_algebraMap_eq fun _=>rfl
+variable{E:Type} [Field E][Algebra fAK E][FiniteDimensional fAK E]
+ [Algebra.IsSeparable fAK E]
+@[instance_reducible] def mRi (j:Bool):Algebra (Laurent (mQ4 L)) E:=
+ (((algebraMap fAK E).comp (mRj j).toRingHom).comp (mRf L)).toAlgebra
+theorem mRl(j b:Bool):
+  let:Algebra (Laurent (mQ4 L)) E:=mRi j
+  Nonempty (Basis (Fin (finrank fAK E)) (mQ5 L)
+   (lCn (k:=mQ4 L) (E:=E) b)):=by
+ let R:=mQ5 L
+ let:Algebra (Laurent (mQ4 L)) E:=mRi j
+ let:Algebra R fAK:=(mRn j b).toAlgebra
+ let:SMul R fAK:=(inferInstance:Algebra R fAK).toSMul
+ let:IsFractionRing R fAK:=mRo j b
+ let:Algebra R E:=((algebraMap fAK E).comp (mRn j b)).toAlgebra
+ let:IsScalarTower R fAK E:=IsScalarTower.of_algebraMap_eq fun _=>rfl
  let C:=integralClosure R E
- have inj:Function.Injective (algebraMap R E):=(algebraMap ChartField E).injective.comp
-  (IsFractionRing.injective R ChartField)
+ have inj:Function.Injective (algebraMap R E):=(algebraMap fAK E).injective.comp
+  (IsFractionRing.injective R fAK)
  let:Module.IsTorsionFree R E:=Module.IsTorsionFree.of_smul_eq_zero fun a x eq=>by
   rw[Algebra.smul_def,mul_eq_zero] at eq
   exact eq.imp (fun h=>inj (h.trans (map_zero _).symm)) id
- let:Module.Finite R C:=IsIntegralClosure.finite R ChartField E C
- let:Module.Free R C:=IsIntegralClosure.module_free R ChartField E C
- have rank:finrank R C=finrank ChartField E:=IsIntegralClosure.rank R ChartField E C
+ let:Module.Finite R C:=IsIntegralClosure.finite R fAK E C
+ let:Module.Free R C:=IsIntegralClosure.module_free R fAK E C
+ have rank:finrank R C=finrank fAK E:=IsIntegralClosure.rank R fAK E C
  exact⟨Module.finBasisOfFinrankEq R C rank⟩
-theorem generic_line_trace_associated(j b:Bool)(δ:Plane L)
-  (principal:lineDiscriminant (E:=E) j b=Ideal.span {δ}):
-  let:Algebra (Laurent (GenericCoefficients L)) E:=genericLineAlgebra j
-  ∀a:Basis (Fin (finrank ChartField E)) (GenericLine L)
-    (chartOrder (k:=GenericCoefficients L) (E:=E) b),
-   Associated (Algebra.traceMatrix (GenericLine L) a).det
-    ((Bivariate.swap δ).map (algebraMap (Polynomial L) (GenericCoefficients L))):=by
+theorem mRm(j b:Bool)(δ:Plane L)
+  (principal:mPX (E:=E) j b=Ideal.span {δ}):
+  let:Algebra (Laurent (mQ4 L)) E:=mRi j
+  ∀a:Basis (Fin (finrank fAK E)) (mQ5 L)
+    (lCn (k:=mQ4 L) (E:=E) b),
+   Associated (Algebra.traceMatrix (mQ5 L) a).det
+    ((Bivariate.swap δ).map (algebraMap (Polynomial L) (mQ4 L))):=by
  let A:=Plane L
  let B:=A
  let F:=FractionRing A
- let R:=GenericLine L
- let:Algebra (Laurent (GenericCoefficients L)) E:=genericLineAlgebra j
- let aA:Algebra A E:=linePlaneAlgebra j b
+ let R:=mQ5 L
+ let:Algebra (Laurent (mQ4 L)) E:=mRi j
+ let aA:Algebra A E:=mPh j b
  let:Algebra A E:=aA
- let:Algebra F E:=lineFractionAlgebra j b
+ let:Algebra F E:=mPa j b
  let:SMul A F:=(inferInstance:Algebra A F).toSMul
- let tA:IsScalarTower A F E:=linePlaneTower j b
+ let tA:IsScalarTower A F E:=mPm j b
  let:FiniteDimensional F E:=Module.Finite.of_basis
-  (lineFractionBasis (E:=E) j b (Module.finBasis ChartField E)).val
- let:Algebra.IsSeparable F E:=lineFraction_separable j b
- let:Algebra B ChartField:=(Lower6960.CollisionMarked.outerField j b).toAlgebra
- let:SMul B ChartField:=(inferInstance:Algebra B ChartField).toSMul
- let:IsFractionRing B ChartField:=Lower6960.CollisionMarked.outerField_fraction j b
- let aB:Algebra B E:=((algebraMap ChartField E).comp (Lower6960.CollisionMarked.outerField j b)).toAlgebra
+  (mPb (E:=E) j b (Module.finBasis fAK E)).val
+ let:Algebra.IsSeparable F E:=mPc j b
+ let:Algebra B fAK:=(fAU.fDk.mP1 j b).toAlgebra
+ let:SMul B fAK:=(inferInstance:Algebra B fAK).toSMul
+ let:IsFractionRing B fAK:=fAU.fDk.mP2 j b
+ let aB:Algebra B E:=((algebraMap fAK E).comp (fAU.fDk.mP1 j b)).toAlgebra
  let:Algebra B E:=aB
- let tB:IsScalarTower B ChartField E:=IsScalarTower.of_algebraMap_eq fun _=>rfl
- let:IsScalarTower B ChartField E:=tB
- let:Algebra R ChartField:=(lineEmbedding j b).toAlgebra
- let:SMul R ChartField:=(inferInstance:Algebra R ChartField).toSMul
- let:IsFractionRing R ChartField:=lineEmbedding_fraction j b
- let:Algebra R E:=((algebraMap ChartField E).comp (lineEmbedding j b)).toAlgebra
- let:IsScalarTower R ChartField E:=IsScalarTower.of_algebraMap_eq fun _=>rfl
- let:IsScalarTower B R ChartField:=IsScalarTower.of_algebraMap_eq
-  (R:=B) (S:=R) (A:=ChartField) fun p=>(lineEmbedding_on_plane j b p).symm
+ let tB:IsScalarTower B fAK E:=IsScalarTower.of_algebraMap_eq fun _=>rfl
+ let:IsScalarTower B fAK E:=tB
+ let:Algebra R fAK:=(mRn j b).toAlgebra
+ let:SMul R fAK:=(inferInstance:Algebra R fAK).toSMul
+ let:IsFractionRing R fAK:=mRo j b
+ let:Algebra R E:=((algebraMap fAK E).comp (mRn j b)).toAlgebra
+ let:IsScalarTower R fAK E:=IsScalarTower.of_algebraMap_eq fun _=>rfl
+ let:IsScalarTower B R fAK:=IsScalarTower.of_algebraMap_eq
+  (R:=B) (S:=R) (A:=fAK) fun p=>(mRp j b p).symm
  let:IsScalarTower B R E:=IsScalarTower.of_algebraMap_eq (R:=B) (S:=R) (A:=E) fun p=>by
-  change algebraMap ChartField E (Lower6960.CollisionMarked.outerField j b p)=
-   algebraMap ChartField E (lineEmbedding j b (algebraMap B R p))
-  rw[lineEmbedding_on_plane]
+  change algebraMap fAK E (fAU.fDk.mP1 j b p)=
+   algebraMap fAK E (mRn j b (algebraMap B R p))
+  rw[mRp]
  let e:=Bivariate.swap.toRingEquiv (R:=L)
- have coord (p:A):algebraMap B ChartField (e p)=linePlaneFractionEquiv j b (algebraMap A F p):=by
-  rw[linePlaneFractionEquiv_apply]
-  change (oriented j b (Bivariate.swap (Bivariate.swap p)):ChartField)=_
+ have coord (p:A):algebraMap B fAK (e p)=mPj j b (algebraMap A F p):=by
+  rw[mPk]
+  change (oriented j b (Bivariate.swap (Bivariate.swap p)):fAK)=_
   rw[Bivariate.swap_swap_apply]
  have transport:=
-  @discriminant_transport A B F ChartField E
+  @lCv A B F fAK E
    inferInstance inferInstance inferInstance inferInstance
    inferInstance inferInstance inferInstance inferInstance
    inferInstance inferInstance inferInstance
    inferInstance inferInstance inferInstance inferInstance
    aA aB inferInstance inferInstance tA tB
    inferInstance inferInstance inferInstance inferInstance
-   e (linePlaneFractionEquiv j b) coord (fun _=>rfl)
- change (lineDiscriminant (E:=E) j b).map e.toRingHom=
-  normalizationDiscriminant (A:=B) (E:=E) ChartField at transport
+   e (mPj j b) coord (fun _=>rfl)
+ change (mPX (E:=E) j b).map e.toRingHom=
+  lDh (A:=B) (E:=E) fAK at transport
  rw[principal,Ideal.map_span,Set.image_singleton] at transport
- have loc:=normalizationDiscriminant_map (A:=B) (R:=R) (F:=ChartField) (E:=E)
-  (Lower6960.CollisionTame.coeffDenominators L)
+ have loc:=lDj (A:=B) (R:=R) (F:=fAK) (E:=E)
+  (fAU.lBX.mQ7 L)
  rw[←transport,Ideal.map_span,Set.image_singleton] at loc
  dsimp only
  intro a
- let aa:Basis (Fin (finrank ChartField E)) R (integralClosure R E):=a
- have basisDisc:normalizationDiscriminant (A:=R) (E:=E) ChartField=
+ let aa:Basis (Fin (finrank fAK E)) R (integralClosure R E):=a
+ have basisDisc:lDh (A:=R) (E:=E) fAK=
    Ideal.span {(Algebra.traceMatrix R aa).det}:=
-  normalizationDiscriminant_basis (A:=R) (E:=E) ChartField aa
+  lDi (A:=R) (E:=E) fAK aa
  rw[basisDisc] at loc
  exact Ideal.span_singleton_eq_span_singleton.mp loc.symm
 end
-end Lower6960.CollisionMarked
+end fAU.fDk
 end Merged_R6960CollisionMarkedGenericFrames
 end

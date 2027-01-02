@@ -51,14 +51,14 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
 private theorem Dp{p:Prop}(h:p:=by decide):p:=h
 set_option linter.all false
 set_option Elab.async false
-namespace LocalSurface2D7000
+namespace k4t
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 open IsLocalRing Module Ideal
 open scoped nonZeroDivisors Pointwise
 section NormalS2
 attribute [-instance] instAlgebraAtPrimeFractionRing in
-theorem mem_span_of_mem_localization_height_one
+theorem k4M
   {B:Type*} [CommRing B][IsNoetherianRing B][IsDomain B][IsIntegrallyClosed B]
   {x y:B}(hy:y≠0)
   (hloc:∀(P:Ideal B)[P.IsPrime],P.height=1→ ∃s∉P,s*x∈Ideal.span ({y}:Set B)):
@@ -207,15 +207,15 @@ theorem mem_span_of_mem_localization_height_one
    have hsP:s.1∈P:=(hP_iff s.1).mpr (by rw[hsw];exact Ideal.mul_mem_left _ r (Ideal.subset_span (Set.mem_singleton y)))
    exact s.2 hsP
 end NormalS2
-class IsSmoothLocal2D (R:Type*) [CommRing R]:Prop extends
+class k4s (R:Type*) [CommRing R]:Prop extends
   IsLocalRing R,IsNoetherianRing R,IsDomain R where
- exists_regular_params:∃u v:R,u≠0 ∧
+ k4w:∃u v:R,u≠0 ∧
   IsLocalRing.maximalIdeal R=Ideal.span ({u,v}:Set R) ∧
   ∃(_:IsDomain (R ⧸ Ideal.span ({u}:Set R))),
    IsDiscreteValuationRing (R ⧸ Ideal.span ({u}:Set R))
-namespace IsSmoothLocal2D
+namespace k4s
 variable{R:Type*} [CommRing R]
-lemma dvr_of_ringEquiv{A B:Type*} [CommRing A][IsDomain A][IsDiscreteValuationRing A]
+lemma k4u{A B:Type*} [CommRing A][IsDomain A][IsDiscreteValuationRing A]
   [CommRing B][IsDomain B](e:A ≃+* B):IsDiscreteValuationRing B:=by
  have:IsLocalRing B:=e.isLocalRing
  have:IsNoetherianRing B:=isNoetherianRing_of_ringEquiv A e
@@ -229,24 +229,24 @@ lemma dvr_of_ringEquiv{A B:Type*} [CommRing A][IsDomain A][IsDiscreteValuationRi
   rw[hπ',Ideal.map_span,Set.image_singleton]
  have hprB:(maximalIdeal B).IsPrincipal:=⟨⟨e π,hmaxB⟩⟩
  exact((IsDiscreteValuationRing.TFAE B hnot_field).out 5 1).mp hprB
-lemma of_ringEquiv[IsSmoothLocal2D R]{R':Type*} [CommRing R'](e:R ≃+* R'):
-  IsSmoothLocal2D R':=by
+lemma of_ringEquiv[k4s R]{R':Type*} [CommRing R'](e:R ≃+* R'):
+  k4s R':=by
  have:IsLocalRing R':=e.isLocalRing
  have:IsNoetherianRing R':=isNoetherianRing_of_ringEquiv R e
  have:IsDomain R':=e.symm.toMulEquiv.isDomain R
- obtain⟨u,v,hu0,hmax,hdom,hdvr⟩:=IsSmoothLocal2D.exists_regular_params (R:=R)
+ obtain⟨u,v,hu0,hmax,hdom,hdvr⟩:=k4s.k4w (R:=R)
  have hmap:(Ideal.span ({u}:Set R)).map e.toRingHom=Ideal.span ({e u}:Set R'):=by
   rw[Ideal.map_span,Set.image_singleton];rfl
  let eQ:(R ⧸ Ideal.span ({u}:Set R)) ≃+* (R' ⧸ Ideal.span ({e u}:Set R')):=
   Ideal.quotientEquiv (Ideal.span ({u}:Set R)) (Ideal.span ({e u}:Set R')) e hmap.symm
  have hdom':IsDomain (R' ⧸ Ideal.span ({e u}:Set R')):=eQ.symm.toMulEquiv.isDomain _
- refine⟨⟨e u,e v,(map_ne_zero_iff e e.injective).mpr hu0, ?_,hdom',dvr_of_ringEquiv eQ⟩⟩
+ refine⟨⟨e u,e v,(map_ne_zero_iff e e.injective).mpr hu0, ?_,hdom',k4u eQ⟩⟩
  rw[←IsLocalRing.map_ringEquiv_maximalIdeal e,hmax,Ideal.map_span]
  simp
-lemma prime_span_u{u:R} [IsDomain (R ⧸ Ideal.span ({u}:Set R))]:
+lemma k4N{u:R} [IsDomain (R ⧸ Ideal.span ({u}:Set R))]:
   (Ideal.span ({u}:Set R)).IsPrime:=
  (Ideal.Quotient.isDomain_iff_prime _).mp inferInstance
-lemma span_u_lt_maximalIdeal[IsLocalRing R][IsNoetherianRing R][IsDomain R]
+lemma k4R[IsLocalRing R][IsNoetherianRing R][IsDomain R]
   {u v:R}(hmax:maximalIdeal R=Ideal.span ({u,v}:Set R))
   [IsDomain (R ⧸ Ideal.span ({u}:Set R))]
   [IsDiscreteValuationRing (R ⧸ Ideal.span ({u}:Set R))]:
@@ -258,14 +258,14 @@ lemma span_u_lt_maximalIdeal[IsLocalRing R][IsNoetherianRing R][IsDomain R]
  have hf:IsField (R ⧸ Ideal.span ({u}:Set R)):=
   (Ideal.Quotient.field (Ideal.span ({u}:Set R))).toIsField
  exact IsDiscreteValuationRing.not_isField (R ⧸ Ideal.span ({u}:Set R)) hf
-theorem ringKrullDim_eq_two[IsSmoothLocal2D R]:ringKrullDim R=2:=by
- obtain⟨u,v,hu0,hmax,hdom,hdvr⟩:=IsSmoothLocal2D.exists_regular_params (R:=R)
- have hprime_u:(Ideal.span ({u}:Set R)).IsPrime:=prime_span_u
+theorem k4Q[k4s R]:ringKrullDim R=2:=by
+ obtain⟨u,v,hu0,hmax,hdom,hdvr⟩:=k4s.k4w (R:=R)
+ have hprime_u:(Ideal.span ({u}:Set R)).IsPrime:=k4N
  have hlt1:(⊥ : Ideal R)<Ideal.span ({u}:Set R):=by
   rw[bot_lt_iff_ne_bot]
   intro hbot
   exact hu0 (by simpa[Ideal.span_singleton_eq_bot] using hbot)
- have hlt2:Ideal.span ({u}:Set R)< maximalIdeal R:=span_u_lt_maximalIdeal hmax
+ have hlt2:Ideal.span ({u}:Set R)< maximalIdeal R:=k4R hmax
  have hge2:(2:WithBot ℕ∞)≤ringKrullDim R:=by
   let p0:PrimeSpectrum R:=⟨⊥,Ideal.isPrime_bot⟩
   let p1:PrimeSpectrum R:=⟨Ideal.span ({u}:Set R),hprime_u⟩
@@ -288,10 +288,10 @@ theorem ringKrullDim_eq_two[IsSmoothLocal2D R]:ringKrullDim R=2:=by
       exact this
   exact h1.trans (by exact_mod_cast h2)
  exact le_antisymm hle2 hge2
-instance toIsRegularLocalRing [IsSmoothLocal2D R]:IsRegularLocalRing R:=by
- obtain⟨u,v,_,hmax,_,_⟩:=IsSmoothLocal2D.exists_regular_params (R:=R)
+instance toIsRegularLocalRing [k4s R]:IsRegularLocalRing R:=by
+ obtain⟨u,v,_,hmax,_,_⟩:=k4s.k4w (R:=R)
  apply IsRegularLocalRing.of_spanFinrank_maximalIdeal_le
- rw[ringKrullDim_eq_two (R:=R),hmax]
+ rw[k4Q (R:=R),hmax]
  have h2:(Ideal.span ({u,v}:Set R)).spanFinrank≤2:=by
   calc (Ideal.span ({u,v}:Set R)).spanFinrank
     ≤ ({u,v}:Set R).ncard:=Submodule.spanFinrank_span_le_ncard_of_finite (Set.toFinite _)
@@ -300,7 +300,7 @@ instance toIsRegularLocalRing [IsSmoothLocal2D R]:IsRegularLocalRing R:=by
      rw[Set.ncard_singleton] at this
      exact this
  exact_mod_cast h2
-lemma eq_of_prime_lt_prime[IsSmoothLocal2D R]{p q:Ideal R} [p.IsPrime] [q.IsPrime]
+lemma k4v[k4s R]{p q:Ideal R} [p.IsPrime] [q.IsPrime]
   (hp0:p≠ ⊥)(hq_lt:q< maximalIdeal R)(hpq:p≤q):p=q:=by
  by_contra hne
  have hlt1:(⊥ : Ideal R)<p:=bot_lt_iff_ne_bot.mpr hp0
@@ -312,9 +312,9 @@ lemma eq_of_prime_lt_prime[IsSmoothLocal2D R]{p q:Ideal R} [p.IsPrime] [q.IsPrim
     step:=fun i=>by fin_cases i<;>assumption }
  have h3:(3:WithBot ℕ∞)≤ringKrullDim R:=by
   simpa[s,ringKrullDim] using Order.LTSeries.length_le_krullDim s
- rw[ringKrullDim_eq_two (R:=R)] at h3
+ rw[k4Q (R:=R)] at h3
  exact absurd h3 Dp
-lemma height_eq_one_iff[IsSmoothLocal2D R](p:Ideal R) [p.IsPrime]:
+lemma k4A[k4s R](p:Ideal R) [p.IsPrime]:
   p.height=1↔p≠ ⊥ ∧ p≠maximalIdeal R:=by
  constructor
  · intro hht
@@ -329,7 +329,7 @@ lemma height_eq_one_iff[IsSmoothLocal2D R](p:Ideal R) [p.IsPrime]:
      subst hmax
      have h2:((maximalIdeal R).height:WithBot ℕ∞)=ringKrullDim R:=
       IsLocalRing.maximalIdeal_height_eq_ringKrullDim
-     rw[hht,ringKrullDim_eq_two (R:=R)] at h2
+     rw[hht,k4Q (R:=R)] at h2
      exact absurd h2 Dp
  · rintro ⟨hp0,hpmax⟩
    have hlt_max:p< maximalIdeal R:=
@@ -355,12 +355,12 @@ lemma height_eq_one_iff[IsSmoothLocal2D R](p:Ideal R) [p.IsPrime]:
      exact this.trans hstep
     have hdim:((maximalIdeal R).height:WithBot ℕ∞)=ringKrullDim R:=
      IsLocalRing.maximalIdeal_height_eq_ringKrullDim
-    rw[ringKrullDim_eq_two (R:=R)] at hdim
+    rw[k4Q (R:=R)] at hdim
     have hmax2:(maximalIdeal R).height=2:=WithBot.coe_injective hdim
     rw[hmax2] at h3
     exact absurd h3 Dp
    exact le_antisymm hle1 hge1
-theorem free_of_regular_seq[IsSmoothLocal2D R]
+theorem k4z[k4s R]
   {u v:R}(_hu0:u≠0)(hmax:maximalIdeal R=Ideal.span ({u,v}:Set R))
   [IsDomain (R ⧸ Ideal.span ({u}:Set R))]
   [IsDiscreteValuationRing (R ⧸ Ideal.span ({u}:Set R))]
@@ -377,18 +377,18 @@ theorem free_of_regular_seq[IsSmoothLocal2D R]
   rw[IsLocalRing.ringJacobson_eq_maximalIdeal,hmax]
   exact Ideal.subset_span (by simp)
  exact(Module.free_quotSMulTop_iff_free R M hu_jac hreg).mp inferInstance
-theorem height_one_prime_principal[IsSmoothLocal2D R]
+theorem k4B[k4s R]
   (p:Ideal R) [p.IsPrime](hp0:p≠ ⊥)(hpmax:p≠maximalIdeal R):
   p.IsPrincipal:=by
- obtain⟨u,v,hu0,hmax,hdom,hdvr⟩:=IsSmoothLocal2D.exists_regular_params (R:=R)
- have:(Ideal.span ({u}:Set R)).IsPrime:=prime_span_u
+ obtain⟨u,v,hu0,hmax,hdom,hdvr⟩:=k4s.k4w (R:=R)
+ have:(Ideal.span ({u}:Set R)).IsPrime:=k4N
  have hlt_max:p< maximalIdeal R:=
   lt_of_le_of_ne (IsLocalRing.le_maximalIdeal (Ideal.IsPrime.ne_top inferInstance)) hpmax
  by_cases hup:u∈p
  · have hle:Ideal.span ({u}:Set R)≤p:=(Ideal.span_singleton_le_iff_mem _).mpr hup
    have hu_ne_bot:Ideal.span ({u}:Set R)≠ ⊥ := by
     intro h;exact hu0 (by simpa[Ideal.span_singleton_eq_bot] using h)
-   have heq:=eq_of_prime_lt_prime hu_ne_bot hlt_max hle
+   have heq:=k4v hu_ne_bot hlt_max hle
    exact⟨u,heq.symm⟩
  · have:Module.Finite R p:=Module.Finite.iff_fg.mpr (IsNoetherian.noetherian p)
    have hreg:IsSMulRegular p u:=by
@@ -414,7 +414,7 @@ theorem height_one_prime_principal[IsSmoothLocal2D R]
         have hux:x.1∈Ideal.span ({u}:Set R):=by
          have hprod:a*x.1∈Ideal.span ({u}:Set R):=by
           rw[hax];exact Ideal.mul_mem_right y.1 _ (Ideal.subset_span (Set.mem_singleton u))
-         exact((prime_span_u (u:=u)).mem_or_mem hprod).resolve_left ha
+         exact((k4N (u:=u)).mem_or_mem hprod).resolve_left ha
         obtain⟨z,hz⟩:=Ideal.mem_span_singleton.mp hux
         have hzp:z∈p:=by
          have hmem_uz:u*z∈p:=hz ▸ x.2
@@ -423,7 +423,7 @@ theorem height_one_prime_principal[IsSmoothLocal2D R]
         change Submodule.Quotient.mk (p:=u•(⊤ : Submodule R p)) x=0
         rw[Submodule.Quotient.mk_eq_zero,hx_eq]
         exact Submodule.smul_mem_pointwise_smul (⟨z,hzp⟩:p) u _ Submodule.mem_top
-   have hfree:Module.Free R p:=free_of_regular_seq hu0 hmax p hreg htf
+   have hfree:Module.Free R p:=k4z hu0 hmax p hreg htf
    let b:=Module.Free.chooseBasis R p
    let:Fintype (Module.Free.ChooseBasisIndex R p):=Fintype.ofFinite _
    have hcard_pos:0<Fintype.card (Module.Free.ChooseBasisIndex R p):=by
@@ -461,7 +461,7 @@ theorem height_one_prime_principal[IsSmoothLocal2D R]
    rw[huniq,Finset.sum_singleton] at hrepr
    rw[Ideal.mem_span_singleton]
    exact⟨b.repr ⟨a,ha⟩ i₀,by rw[mul_comm];exact(congr_arg Subtype.val hrepr).symm⟩
-theorem ufd_of_smoothLocal2D[IsSmoothLocal2D R]:UniqueFactorizationMonoid R:=by
+theorem k4T[k4s R]:UniqueFactorizationMonoid R:=by
  have:WfDvdMonoid R:=IsNoetherianRing.wfDvdMonoid
  rw[UniqueFactorizationMonoid.iff_exists_prime_factors]
  intro a ha0
@@ -491,11 +491,11 @@ theorem ufd_of_smoothLocal2D[IsSmoothLocal2D R]:UniqueFactorizationMonoid R:=by
    subst heq
    have hdim:((maximalIdeal R).height:WithBot ℕ∞)=ringKrullDim R:=
     IsLocalRing.maximalIdeal_height_eq_ringKrullDim
-   rw[ringKrullDim_eq_two (R:=R)] at hdim
+   rw[k4Q (R:=R)] at hdim
    have h2:(maximalIdeal R).height=2:=WithBot.coe_injective hdim
    rw[h2] at hht_le
    exact absurd hht_le Dp
-  obtain⟨π,hπ⟩:=height_one_prime_principal p hp0 hp_ne_max
+  obtain⟨π,hπ⟩:=k4B p hp0 hp_ne_max
   change p=Ideal.span ({π}:Set R) at hπ
   have hπx:π∣x:=Ideal.mem_span_singleton.mp (hπ ▸ hxp)
   have hπ_not_unit:¬ IsUnit π:=fun hu=>
@@ -508,12 +508,12 @@ theorem ufd_of_smoothLocal2D[IsSmoothLocal2D R]:UniqueFactorizationMonoid R:=by
   exact Associated.prime (⟨hc_unit.unit,rfl⟩:Associated π (π*c)) hπ_prime
  obtain⟨f,hf_irr,hf_ass⟩:=WfDvdMonoid.exists_factors a ha0
  exact⟨f,fun x hx=>hirr_prime x (hf_irr x hx),hf_ass⟩
-theorem free_of_finite_normal_over_smoothLocal2D[IsSmoothLocal2D R]
+theorem k4y[k4s R]
   {B:Type*} [CommRing B][IsDomain B][IsIntegrallyClosed B]
   [Algebra R B][Module.Finite R B][Module.IsTorsionFree R B]:
   Module.Free R B:=by
  have:IsNoetherianRing B:=isNoetherian_of_tower R (inferInstance:IsNoetherian R B)
- obtain⟨u,v,hu0,hmax,hdom,hdvr⟩:=IsSmoothLocal2D.exists_regular_params (R:=R)
+ obtain⟨u,v,hu0,hmax,hdom,hdvr⟩:=k4s.k4w (R:=R)
  have hreg:IsSMulRegular B u:=by
   intro a b hab
   change u•a=u•b at hab
@@ -539,7 +539,7 @@ theorem free_of_finite_normal_over_smoothLocal2D[IsSmoothLocal2D R]
       have huB0:algebraMap R B u≠0:=
        (map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective R B)).mpr hu0
       have hx_in:x∈Ideal.span ({algebraMap R B u}:Set B):=by
-       apply mem_span_of_mem_localization_height_one huB0
+       apply k4M huB0
        intro P hP hhtP
        by_cases huP:algebraMap R B u∈P
        · have haP_not:algebraMap R B a∉P:=by
@@ -552,19 +552,19 @@ theorem free_of_finite_normal_over_smoothLocal2D[IsSmoothLocal2D R]
            have hlt:Ideal.span ({u}:Set R)<pR:=
             lt_of_le_of_ne ((Ideal.span_singleton_le_iff_mem _).mpr hu_pR)
              (fun heq=>ha (heq ▸ ha_pR))
-           have:(Ideal.span ({u}:Set R)).IsPrime:=prime_span_u
+           have:(Ideal.span ({u}:Set R)).IsPrime:=k4N
            have hu_ne_bot:Ideal.span ({u}:Set R)≠ ⊥ := by
             intro h;exact hu0 (by simpa[Ideal.span_singleton_eq_bot] using h)
            by_contra hne_max
            have hpR_lt:pR< maximalIdeal R:=
             lt_of_le_of_ne (IsLocalRing.le_maximalIdeal (Ideal.IsPrime.ne_top inferInstance)) hne_max
-           exact hlt.ne (eq_of_prime_lt_prime hu_ne_bot hpR_lt hlt.le)
+           exact hlt.ne (k4v hu_ne_bot hpR_lt hlt.le)
           have:Algebra.IsIntegral R B:=Algebra.IsIntegral.of_finite R B
-          have:UniqueFactorizationMonoid R:=ufd_of_smoothLocal2D
+          have:UniqueFactorizationMonoid R:=k4T
           have:IsIntegrallyClosed R:=inferInstance
-          have:(Ideal.span ({u}:Set R)).IsPrime:=prime_span_u
+          have:(Ideal.span ({u}:Set R)).IsPrime:=k4N
           have:P.LiesOver (maximalIdeal R):=⟨hpR_max.symm⟩
-          have hlt_u:Ideal.span ({u}:Set R)< maximalIdeal R:=span_u_lt_maximalIdeal hmax
+          have hlt_u:Ideal.span ({u}:Set R)< maximalIdeal R:=k4R hmax
           obtain⟨Q,hQ_lt,hQ_prime,hQ_over⟩:=
            Ideal.exists_ideal_lt_liesOver_of_lt (S:=B) P hlt_u
           have hQ_ne_bot:Q≠ ⊥ := by
@@ -593,10 +593,10 @@ theorem free_of_finite_normal_over_smoothLocal2D[IsSmoothLocal2D R]
       change Submodule.Quotient.mk (p:=u•(⊤ : Submodule R B)) x=0
       rw[Submodule.Quotient.mk_eq_zero,hz, ←Algebra.smul_def]
       exact Submodule.smul_mem_pointwise_smul z u _ Submodule.mem_top
- exact free_of_regular_seq hu0 hmax B hreg htf
-instance isSmoothLocal2D_powerSeries (C:Type*) [Field C]:
-  IsSmoothLocal2D (PowerSeries (PowerSeries C)) where
- exists_regular_params:=by
+ exact k4z hu0 hmax B hreg htf
+instance k4D (C:Type*) [Field C]:
+  k4s (PowerSeries (PowerSeries C)) where
+ k4w:=by
   let u:PowerSeries (PowerSeries C):=PowerSeries.C (PowerSeries.X:PowerSeries C)
   let v:PowerSeries (PowerSeries C):=PowerSeries.X
   have hu0:u≠0:=by
@@ -663,12 +663,12 @@ instance isSmoothLocal2D_powerSeries (C:Type*) [Field C]:
    (Ideal.quotEquivOfEq hφ_ker.symm).trans (RingHom.quotientKerEquivOfSurjective hφ_surj)
   have hdom:IsDomain (PowerSeries (PowerSeries C) ⧸ Ideal.span ({u}:Set _)):=
    eQ.toMulEquiv.isDomain (PowerSeries C)
-  exact⟨u,v,hu0,hmax,hdom,dvr_of_ringEquiv eQ.symm⟩
-end IsSmoothLocal2D
+  exact⟨u,v,hu0,hmax,hdom,k4u eQ.symm⟩
+end k4s
 section ZariskiNagataPurity
-theorem finite_normal_unramified_codim1_eq_self
+theorem k4x
   {C R B:Type*} [Field C][IsAlgClosed C]
-  [CommRing R][IsSmoothLocal2D R][Algebra C R]
+  [CommRing R] [k4s R][Algebra C R]
   (hres:Function.Surjective (algebraMap C (ResidueField R)))
   [CommRing B][IsDomain B][IsLocalRing B][IsIntegrallyClosed B]
   [Algebra R B][Algebra C B][IsScalarTower C R B]
@@ -676,7 +676,7 @@ theorem finite_normal_unramified_codim1_eq_self
   (hunram:∀(p:Ideal R) [p.IsPrime],p.height=1 →
    ∀{n:ℕ} (b:Basis (Fin n) R B),Algebra.discr R b∉p):
   Function.Bijective (algebraMap R B):=by
- have:Module.Free R B:=IsSmoothLocal2D.free_of_finite_normal_over_smoothLocal2D
+ have:Module.Free R B:=k4s.k4y
  let ι:=Module.Free.ChooseBasisIndex R B
  let:Fintype ι:=Fintype.ofFinite ι
  let n:ℕ:=Fintype.card ι
@@ -687,14 +687,14 @@ theorem finite_normal_unramified_codim1_eq_self
   have hdm:d∈maximalIdeal R:=(IsLocalRing.mem_maximalIdeal d).mpr (mem_nonunits_iff.mpr hnu)
   have hd0:d≠0:=by
    intro h0
-   obtain⟨u,v,hu0,hmax,hdom,hdvr⟩:=IsSmoothLocal2D.exists_regular_params (R:=R)
-   have:(Ideal.span ({u}:Set R)).IsPrime:=IsSmoothLocal2D.prime_span_u
+   obtain⟨u,v,hu0,hmax,hdom,hdvr⟩:=k4s.k4w (R:=R)
+   have:(Ideal.span ({u}:Set R)).IsPrime:=k4s.k4N
    have hht:(Ideal.span ({u}:Set R)).height=1:=
-    (IsSmoothLocal2D.height_eq_one_iff _).mpr ⟨fun h=>hu0 (by simpa[Ideal.span_singleton_eq_bot] using h),
-     (IsSmoothLocal2D.span_u_lt_maximalIdeal hmax).ne⟩
+    (k4s.k4A _).mpr ⟨fun h=>hu0 (by simpa[Ideal.span_singleton_eq_bot] using h),
+     (k4s.k4R hmax).ne⟩
    have h0':Algebra.discr R b=0:=h0
    exact hunram (Ideal.span ({u}:Set R)) hht b (h0' ▸ zero_mem _)
-  have:UniqueFactorizationMonoid R:=IsSmoothLocal2D.ufd_of_smoothLocal2D
+  have:UniqueFactorizationMonoid R:=k4s.k4T
   obtain⟨f,hf_prime,hf_ass⟩:=UniqueFactorizationMonoid.exists_prime_factors d hd0
   have hf_ne:f≠0:=by
    intro h0
@@ -713,16 +713,16 @@ theorem finite_normal_unramified_codim1_eq_self
    have hnot_field:¬ IsField R:=by
     intro hf
     have hdim:ringKrullDim R=0:=ringKrullDim_eq_zero_of_isField hf
-    rw[IsSmoothLocal2D.ringKrullDim_eq_two (R:=R)] at hdim
+    rw[k4s.k4Q (R:=R)] at hdim
     exact absurd hdim Dp
    have hprR:(maximalIdeal R).IsPrincipal:=⟨⟨π,hmax.symm⟩⟩
    have:IsDiscreteValuationRing R:=
     ((IsDiscreteValuationRing.TFAE R hnot_field).out 5 1).mp hprR
    have h1:=IsDiscreteValuationRing.ringKrullDim_eq_one R
-   rw[IsSmoothLocal2D.ringKrullDim_eq_two (R:=R)] at h1
+   rw[k4s.k4Q (R:=R)] at h1
    exact absurd h1 Dp
   have hht:(Ideal.span ({π}:Set R)).height=1:=
-   (IsSmoothLocal2D.height_eq_one_iff _).mpr ⟨hspan_ne_bot,hspan_ne_max⟩
+   (k4s.k4A _).mpr ⟨hspan_ne_bot,hspan_ne_max⟩
   exact hunram (Ideal.span ({π}:Set R)) hht b (Ideal.mem_span_singleton.mpr hπ_dvd)
  let mB:Ideal B:=(maximalIdeal R).map (algebraMap R B)
  have hmB_le:mB≤ maximalIdeal B:=by
@@ -1022,15 +1022,15 @@ theorem finite_normal_unramified_codim1_eq_self
  exact hx_eq.symm
 end ZariskiNagataPurity
 section LocalIntersectionLength
-theorem IsSmoothLocal2D.regular_params_of_maximalIdeal_eq_span_pair
-  {R:Type*} [CommRing R][IsSmoothLocal2D R]{u v:R}
+theorem k4s.k4P
+  {R:Type*} [CommRing R] [k4s R]{u v:R}
   (hmax:maximalIdeal R=Ideal.span ({u,v}:Set R)):
   u≠0∧Prime u∧v∉Ideal.span ({u}:Set R) ∧
    ∃(_:IsDomain (R ⧸ Ideal.span ({u}:Set R))),
     IsDiscreteValuationRing (R ⧸ Ideal.span ({u}:Set R)):=by
  have hsf2:(maximalIdeal R).spanFinrank=2:=by
   have h:=IsRegularLocalRing.spanFinrank_maximalIdeal (R:=R)
-  rw[IsSmoothLocal2D.ringKrullDim_eq_two (R:=R)] at h
+  rw[k4s.k4Q (R:=R)] at h
   exact_mod_cast h
  have hu_not_sq:u∉maximalIdeal R^2:=by
   intro hu_sq
@@ -1063,7 +1063,7 @@ theorem IsSmoothLocal2D.regular_params_of_maximalIdeal_eq_span_pair
   have:u∈maximalIdeal R^2:=by
    rw[hab,pow_two];exact Ideal.mul_mem_mul ha hb
   exact hu_not_sq this
- have:UniqueFactorizationMonoid R:=IsSmoothLocal2D.ufd_of_smoothLocal2D
+ have:UniqueFactorizationMonoid R:=k4s.k4T
  have hu_prime:Prime u:=UniqueFactorizationMonoid.irreducible_iff_prime.mp hu_irr
  have hspan_prime:(Ideal.span ({u}:Set R)).IsPrime:=
   (Ideal.span_singleton_prime hu0).mpr hu_prime
@@ -1132,16 +1132,16 @@ theorem IsSmoothLocal2D.regular_params_of_maximalIdeal_eq_span_pair
  have hdvr:IsDiscreteValuationRing (R ⧸ Ideal.span ({u}:Set R)):=
   ((IsDiscreteValuationRing.TFAE _ hnot_field).out 5 1).mp hprQ
  exact⟨hu0,hu_prime,hv_not,hdom,hdvr⟩
-theorem isSmoothLocal2D_of_adicCompletion
+theorem k4C
   {R:Type*} [CommRing R][IsLocalRing R][IsNoetherianRing R][IsDomain R]
-  (hhat:IsSmoothLocal2D (AdicCompletion (maximalIdeal R) R)):
-  IsSmoothLocal2D R:=by
+  (hhat:k4s (AdicCompletion (maximalIdeal R) R)):
+  k4s R:=by
  classical
  let Rhat:=AdicCompletion (maximalIdeal R) R
  have hsfR:(maximalIdeal R).spanFinrank=2:=by
   rw[←AdicCompletion.spanFinrank_maximalIdeal_eq (R:=R)]
   have h:=IsRegularLocalRing.spanFinrank_maximalIdeal (R:=Rhat)
-  rw[IsSmoothLocal2D.ringKrullDim_eq_two (R:=Rhat)] at h
+  rw[k4s.k4Q (R:=Rhat)] at h
   exact_mod_cast h
  obtain⟨s,hs_card,hs_span⟩:=
   Submodule.FG.exists_span_finset_card_eq_spanFinrank ((maximalIdeal R).fg_of_isNoetherianRing)
@@ -1156,7 +1156,7 @@ theorem isSmoothLocal2D_of_adicCompletion
   rw[h1,Ideal.map_span]
   simp
  obtain⟨huhat0,huhat_prime,hvhat_not,_,_⟩:=
-  IsSmoothLocal2D.regular_params_of_maximalIdeal_eq_span_pair hmaxHat
+  k4s.k4P hmaxHat
  have hu0:u≠0:=fun h0=>huhat0 (by rw[h0,map_zero])
  have:Module.Flat R Rhat:=AdicCompletion.flat_of_isNoetherian (maximalIdeal R)
  have:Module.FaithfullyFlat R Rhat:=Module.FaithfullyFlat.of_flat_of_isLocalHom
@@ -1221,22 +1221,22 @@ theorem isSmoothLocal2D_of_adicCompletion
  have hdvr:IsDiscreteValuationRing (R ⧸ Ideal.span ({u}:Set R)):=
   ((IsDiscreteValuationRing.TFAE _ hnot_field).out 5 1).mp hprQ
  exact⟨⟨u,v,hu0,hmaxR,hdom,hdvr⟩⟩
-noncomputable def localInterLength(R:Type*)[CommRing R](f g:R):ℕ:=
+noncomputable def k4H(R:Type*)[CommRing R](f g:R):ℕ:=
  (Module.length R (R ⧸ Ideal.span ({f,g}:Set R))).toNat
-lemma localInterLength_comm(R:Type*)[CommRing R](f g:R):
-  localInterLength R f g=localInterLength R g f:=by
- unfold localInterLength
+lemma k4I(R:Type*)[CommRing R](f g:R):
+  k4H R f g=k4H R g f:=by
+ unfold k4H
  rw[Set.pair_comm f g]
-lemma localInterLength_unit_left(R:Type*)[CommRing R]{f:R}(hf:IsUnit f)(g:R):
-  localInterLength R f g=0:=by
+lemma k4L(R:Type*)[CommRing R]{f:R}(hf:IsUnit f)(g:R):
+  k4H R f g=0:=by
  have htop:Ideal.span ({f,g}:Set R)= ⊤ :=
   Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (by simp)) hf
  have:Subsingleton (R ⧸ Ideal.span ({f,g}:Set R)):=by
   rw[htop];exact Submodule.Quotient.subsingleton_iff.mpr rfl
- simp[localInterLength,Module.length_eq_zero]
-lemma localInterLength_params{R:Type*} [CommRing R][IsLocalRing R]{u v:R}
+ simp[k4H,Module.length_eq_zero]
+lemma k4K{R:Type*} [CommRing R][IsLocalRing R]{u v:R}
   (hmax:maximalIdeal R=Ideal.span ({u,v}:Set R)):
-  localInterLength R u v=1:=by
+  k4H R u v=1:=by
  have h1:Module.length R (R ⧸ Ideal.span ({u,v}:Set R))=1:=by
   rw[←hmax]
   change Module.length R (ResidueField R)=1
@@ -1244,9 +1244,9 @@ lemma localInterLength_params{R:Type*} [CommRing R][IsLocalRing R]{u v:R}
   rw[isSimpleModule_iff_isSimpleModule_of_algebraMap_surjective
    (S:=ResidueField R) Ideal.Quotient.mk_surjective]
   exact instIsSimpleModule _
- simp[localInterLength,h1]
-theorem length_quotient_span_pair_ne_top
-  {R:Type*} [CommRing R][IsSmoothLocal2D R]{f g:R}(hf:f≠0)
+ simp[k4H,h1]
+theorem k4G
+  {R:Type*} [CommRing R] [k4s R]{f g:R}(hf:f≠0)
   (hcop:∀(p:Ideal R) [p.IsPrime],p.height=1→ ¬ (f∈p∧g∈p)):
   Module.length R (R ⧸ Ideal.span ({f,g}:Set R))≠ ⊤ := by
  let I:Ideal R:=Ideal.span ({f,g}:Set R)
@@ -1276,7 +1276,7 @@ theorem length_quotient_span_pair_ne_top
    have hP0_ne_bot:P0≠ ⊥ := fun hbot=>hf (by simpa[hbot] using hfP0)
    by_contra hne_max
    have hht1:P0.height=1:=
-    (IsSmoothLocal2D.height_eq_one_iff P0).mpr ⟨hP0_ne_bot,hne_max⟩
+    (k4s.k4A P0).mpr ⟨hP0_ne_bot,hne_max⟩
    exact hcop P0 hht1 ⟨hfP0,hgP0⟩
   have hP1_eq:p1.comap (Ideal.Quotient.mk I)=maximalIdeal R:=by
    let P1:=p1.comap (Ideal.Quotient.mk I)
@@ -1290,7 +1290,7 @@ theorem length_quotient_span_pair_ne_top
    have hP1_ne_bot:P1≠ ⊥ := fun hbot=>hf (by simpa[hbot] using hfP1)
    by_contra hne_max
    have hht1:P1.height=1:=
-    (IsSmoothLocal2D.height_eq_one_iff P1).mpr ⟨hP1_ne_bot,hne_max⟩
+    (k4s.k4A P1).mpr ⟨hP1_ne_bot,hne_max⟩
    exact hcop P1 hht1 ⟨hfP1,hgP1⟩
   have hpeq:p0=p1:=by
    ext q
@@ -1303,12 +1303,12 @@ theorem length_quotient_span_pair_ne_top
   isArtinian_of_surjective_algebraMap (Ideal.Quotient.mk_surjective (I:=I))
  have:IsNoetherian R (R ⧸ I):=isNoetherian_quotient I
  exact Module.length_ne_top
-lemma quotient_mk_mem_nonZeroDivisors_of_coprime
-  {R:Type*} [CommRing R][IsSmoothLocal2D R]{f g:R}(hg:g≠0)
+lemma k4O
+  {R:Type*} [CommRing R] [k4s R]{f g:R}(hg:g≠0)
   (hcop:∀(p:Ideal R) [p.IsPrime],p.height=1→ ¬ (f∈p∧g∈p)):
   Ideal.Quotient.mk (Ideal.span ({g}:Set R)) f ∈
    nonZeroDivisors (R ⧸ Ideal.span ({g}:Set R)):=by
- have:UniqueFactorizationMonoid R:=IsSmoothLocal2D.ufd_of_smoothLocal2D
+ have:UniqueFactorizationMonoid R:=k4s.k4T
  rw[mem_nonZeroDivisors_iff_right]
  intro q hq
  obtain⟨x,rfl⟩:=Ideal.Quotient.mk_surjective q
@@ -1350,26 +1350,26 @@ lemma quotient_mk_mem_nonZeroDivisors_of_coprime
    intro hmax
    have hnot_field:¬ IsField R:=fun hf=>by
     have h0:=ringKrullDim_eq_zero_of_isField hf
-    rw[IsSmoothLocal2D.ringKrullDim_eq_two (R:=R)] at h0
+    rw[k4s.k4Q (R:=R)] at h0
     exact absurd h0 Dp
    have hprR:(maximalIdeal R).IsPrincipal:=⟨⟨π,hmax.symm⟩⟩
    have:IsDiscreteValuationRing R:=
     ((IsDiscreteValuationRing.TFAE R hnot_field).out 5 1).mp hprR
    have h1:=IsDiscreteValuationRing.ringKrullDim_eq_one R
-   rw[IsSmoothLocal2D.ringKrullDim_eq_two (R:=R)] at h1
+   rw[k4s.k4Q (R:=R)] at h1
    exact absurd h1 Dp
   have hht1:(Ideal.span ({π}:Set R)).height=1:=
-   (IsSmoothLocal2D.height_eq_one_iff _).mpr ⟨hspan_ne_bot,hspan_ne_max⟩
+   (k4s.k4A _).mpr ⟨hspan_ne_bot,hspan_ne_max⟩
   exact hcop (Ideal.span ({π}:Set R)) hht1
    ⟨Ideal.mem_span_singleton.mpr hπf,Ideal.mem_span_singleton.mpr hπg⟩
  have hm_dvd_x:m.prod∣x:=hrel m x hm_pr hm_not (hm_ass.dvd.trans hq)
  exact hm_ass.symm.dvd.trans hm_dvd_x
-theorem localInterLength_mul_left
-  {R:Type*} [CommRing R][IsSmoothLocal2D R]{f₁ f₂ g:R}
+theorem k4J
+  {R:Type*} [CommRing R] [k4s R]{f₁ f₂ g:R}
   (hf₁:f₁≠0)(hf₂:f₂≠0)(hg:g≠0)
   (hcop₁:∀(p:Ideal R) [p.IsPrime],p.height=1→ ¬ (f₁∈p∧g∈p))
   (hcop₂:∀(p:Ideal R) [p.IsPrime],p.height=1→ ¬ (f₂∈p∧g∈p)):
-  localInterLength R (f₁*f₂) g=localInterLength R f₁ g+localInterLength R f₂ g:=by
+  k4H R (f₁*f₂) g=k4H R f₁ g+k4H R f₂ g:=by
  let Q:=R ⧸ Ideal.span ({g}:Set R)
  have hlen_eq:∀f:R,
    Module.length R (R ⧸ Ideal.span ({f,g}:Set R)) =
@@ -1418,15 +1418,15 @@ theorem localInterLength_mul_left
       congr 1 }
   rw[e.length_eq,Module.length_eq_of_surjective (S:=R) (R:=Q) Ideal.Quotient.mk_surjective]
   rfl
- have hfin₁:=length_quotient_span_pair_ne_top hf₁ hcop₁
- have hfin₂:=length_quotient_span_pair_ne_top hf₂ hcop₂
- have hnz₁:=quotient_mk_mem_nonZeroDivisors_of_coprime hg hcop₁
+ have hfin₁:=k4G hf₁ hcop₁
+ have hfin₂:=k4G hf₂ hcop₂
+ have hnz₁:=k4O hg hcop₁
  have hmul:Module.length R (R ⧸ Ideal.span ({f₁*f₂,g}:Set R)) =
    Module.length R (R ⧸ Ideal.span ({f₁,g}:Set R)) +
     Module.length R (R ⧸ Ideal.span ({f₂,g}:Set R)):=by
   rw[hlen_eq (f₁*f₂),hlen_eq f₁,hlen_eq f₂,map_mul,Ring.ord_mul' Q hnz₁]
- simp only[localInterLength,hmul,ENat.toNat_add hfin₁ hfin₂]
-theorem length_quotient_eq_length_overring
+ simp only[k4H,hmul,ENat.toNat_add hfin₁ hfin₂]
+theorem k4F
   {A Ã:Type*} [CommRing A][IsDomain A][IsNoetherianRing A][Ring.KrullDimLE 1 A]
   [CommRing Ã][IsDomain Ã][Algebra A Ã][Module.Finite A Ã][Module.IsTorsionFree A Ã]
   (hcond:∃c:A,c≠0∧ ∀b:Ã, ∃r:A,c•b=algebraMap A Ã r)
@@ -1636,7 +1636,7 @@ theorem length_quotient_eq_length_overring
    Module.length A (Ã ⧸ M_A)+Module.length A (Ã ⧸ aAt):=heq1.symm.trans heq2
  rw[add_comm (Module.length A (Ã ⧸ M_A))] at hsum
  exact WithTop.add_right_cancel hQ_fin hsum
-theorem length_dedekind_quotient_eq_sum_count
+theorem k4E
   {C A Ã:Type*} [Field C][IsAlgClosed C]
   [CommRing A][IsLocalRing A][Algebra C A]
   (hres:Function.Surjective (algebraMap C (ResidueField A)))
@@ -1891,4 +1891,4 @@ theorem length_dedekind_quotient_eq_sum_count
    rw[hstep,ih,(em.restrictScalars A).length_eq,hlen_p,add_comm,Nat.cast_succ]
  exact hpow_len (Multiset.count p.1 F)
 end LocalIntersectionLength
-end LocalSurface2D7000
+end k4t

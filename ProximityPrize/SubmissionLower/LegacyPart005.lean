@@ -41,31 +41,31 @@ set_option autoImplicit false
 section
 set_option maxHeartbeats 650000
 noncomputable section
-namespace Koala73.Geometry
+namespace abk.Geometry
 open MvPolynomial Finset
 open scoped Classical
 variable{σ E:Type*} [Field E][Finite σ]
-abbrev RingN(σ E:Type*) [Field E]:=MvPolynomial σ E
-abbrev dim(P:Ideal (RingN σ E)):=(affineHilbertPolynomial P).natDegree
-def sites(T:Finset (σ→E))(P:Ideal (RingN σ E)):=
+abbrev kXb(σ E:Type*) [Field E]:=MvPolynomial σ E
+abbrev dim(P:Ideal (kXb σ E)):=(affineHilbertPolynomial P).natDegree
+def agI(T:Finset (σ→E))(P:Ideal (kXb σ E)):=
  T.filter fun x=>x∈zeroLocus E P
-def vanish(T:Finset (σ→E))(g:RingN σ E):=
+def acv(T:Finset (σ→E))(g:kXb σ E):=
  T.filter fun x=>aeval x g=0
-structure Cluster(b:ℕ) (T:Finset (σ→E)) (P:Ideal (RingN σ E)):Prop where
+structure boP(b:ℕ) (T:Finset (σ→E)) (P:Ideal (kXb σ E)):Prop where
  prime:P.IsPrime
  positive:0<dim P
- dim_upper:dim P≤Nat.card σ
+ kXl:dim P≤Nat.card σ
  on:∀x∈T,x∈zeroLocus E P
  many:affineDegree P*(b:ℚ)^dim P<(T.card:ℚ)
- cuts:∀g,g∉P→(vanish T g).card*b≤T.card*g.totalDegree
-variable{b:ℕ}{T:Finset (σ→E)}{P:Ideal (RingN σ E)}
-end Koala73.Geometry
+ cuts:∀g,g∉P→(acv T g).card*b≤T.card*g.totalDegree
+variable{b:ℕ}{T:Finset (σ→E)}{P:Ideal (kXb σ E)}
+end abk.Geometry
 end
 end
 section
 set_option maxHeartbeats 600000
 noncomputable section
-namespace Koala73.Geometry
+namespace abk.Geometry
 open Polynomial Filter
 open scoped Classical
 def Cap(V:ℕ→ℕ)(d:ℕ)(c:ℚ):Prop:=
@@ -82,10 +82,10 @@ theorem Cap.plus(hv:∀n,V n≤F n+G n)
  filter_upwards [ep,eq] with n hn hm
  rw[eval_add]
  exact(show(V n:ℚ)≤F n+G n by exact_mod_cast hv n).trans (add_le_add hn hm)
-theorem cap_raise(h:Cap V d c)(hd:d<t)(hb:0≤b):Cap V t b:=by
+theorem amm(h:Cap V d c)(hd:d<t)(hb:0≤b):Cap V t b:=by
  obtain⟨P,hp,_,he⟩:=h
  exact⟨P,hp.trans hd.le,(coeff_eq_zero_of_natDegree_lt (hp.trans_lt hd)).trans_le hb,he⟩
-theorem cap_lower{P Q:ℚ[X]}(hp:P.natDegree≤d)(hq:Q.natDegree≤d)
+theorem aoY{P Q:ℚ[X]}(hp:P.natDegree≤d)(hq:Q.natDegree≤d)
   (hc:P.coeff d<Q.coeff d):
   ∀ᶠ n:ℕ in atTop,P.eval (n:ℚ)<Q.eval (n:ℚ):=by
  have he:0<(Q-P).coeff d:=by rw[coeff_sub];exact sub_pos.mpr hc
@@ -106,7 +106,7 @@ theorem Cap.strict(hv:Cap V d c)(he:c<e):
  obtain⟨P,hp,hc,hv⟩:=hv
  have hd:(monomial d e).natDegree≤d:=by rw[natDegree_monomial];split<;>omega
  have hf:P.coeff d<(monomial d e).coeff d:=by simpa[coeff_monomial] using hc.trans_lt he
- filter_upwards [hv,cap_lower hp hd hf] with n h₁ h₂
+ filter_upwards [hv,aoY hp hd hf] with n h₁ h₂
  rw[eval_monomial] at h₂
  exact h₁.trans_lt h₂
 theorem Cap.accumulate(hv:∀n,V (n+t)≤F (n+t)+V n)
@@ -121,7 +121,7 @@ theorem Cap.accumulate(hv:∀n,V (n+t)≤F (n+t)+V n)
   have ha:=coeff_backwardDifference_natDegree_sub_one (t:ℚ) P
   rw[hp,show P.leadingCoeff=b from leadingCoeff_monomial _ _] at ha
   exact(hc.trans_lt he).trans_eq ha.symm
- obtain⟨N,hN⟩:=eventually_atTop.mp (hf.and (cap_lower hq hs hc'))
+ obtain⟨N,hN⟩:=eventually_atTop.mp (hf.and (aoY hq hs hc'))
  let diff:=fun n:ℕ=>(V n:ℚ)-P.eval (n:ℚ)
  obtain⟨M,hM⟩:=((Set.finite_Iic (N+t)).image diff).bddAbove
  have hbd (n:ℕ):diff n≤M:=by
@@ -145,7 +145,7 @@ theorem Cap.accumulate(hv:∀n,V (n+t)≤F (n+t)+V n)
  filter_upwards with n
  rw[eval_add,eval_C,add_comm]
  exact sub_le_iff_le_add.mp (hbd n)
-end Koala73.Geometry
+end abk.Geometry
 end
 end
 section
@@ -153,38 +153,38 @@ set_option maxHeartbeats 700000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Geometry
+namespace abk.Geometry
 open MvPolynomial Finset Filter
 open scoped Classical
 variable{σ k:Type*} [Field k]
 local notation "R" => MvPolynomial σ k
 def around(x:σ→k):R →ₐ[k] R:=aeval fun i=>C (x i)+X i
-@[simp] theorem around_around (x:σ→k) (f:R):around x (around (-x) f)=f:=by
+@[simp] theorem amj (x:σ→k) (f:R):around x (around (-x) f)=f:=by
  have he:(around x).comp (around (-x))=AlgHom.id k R:=by
   ext i
   simp[around]
  exact DFunLike.congr_fun he f
-def thick(x:σ→k)(s:ℕ):Ideal R:=
+def afE(x:σ→k)(s:ℕ):Ideal R:=
  (idealOfVars σ k^s).comap (around x)
-theorem in_thick{x:σ→k}{s:ℕ}{f:R}:
-  f∈thick x s↔ ∀a,Finsupp.degree a<s→(around x f).coeff a=0:=
+theorem aku{x:σ→k}{s:ℕ}{f:R}:
+  f∈afE x s↔ ∀a,Finsupp.degree a<s→(around x f).coeff a=0:=
  (mem_pow_idealOfVars_iff' s _)
-theorem thick_mul{x:σ→k}{s t:ℕ}{f g:R}(hf:f∈thick x s)
-  (hg:g∈thick x t):f*g∈thick x (s+t):=by
+theorem al1{x:σ→k}{s t:ℕ}{f g:R}(hf:f∈afE x s)
+  (hg:g∈afE x t):f*g∈afE x (s+t):=by
  change around x (f*g)∈idealOfVars σ k^(s+t)
  rw[map_mul,pow_add]
  exact Ideal.mul_mem_mul hf hg
-theorem thick_one{x:σ→k}{f:R}:f∈thick x 1↔aeval x f=0:=by
+theorem afF{x:σ→k}{f:R}:f∈afE x 1↔aeval x f=0:=by
  have he:(aeval (0:σ→k)).comp (around x)=aeval x:=by ext i;simp[around]
  have hc:(around x f).coeff 0=aeval x f:=by
   rw[←constantCoeff_eq,←eval_zero,←aeval_eq_eval]
   exact DFunLike.congr_fun he f
- rw[in_thick, ←hc]
+ rw[aku, ←hc]
  refine⟨fun h=>h 0 (by simp),fun h a ha=> ?_⟩
  rwa[(Finsupp.degree_eq_zero_iff a).mp (Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ ha))]
-theorem thick_anti(x:σ→k){a b:ℕ}(h:a≤b):thick x b≤thick x a:=
- fun _ hf=>in_thick.mpr fun i hi=>in_thick.mp hf i (hi.trans_le h)
-theorem low_part(f:R)(N:ℕ):
+theorem al0(x:σ→k){a b:ℕ}(h:a≤b):afE x b≤afE x a:=
+ fun _ hf=>aku.mpr fun i hi=>aku.mp hf i (hi.trans_le h)
+theorem am0(f:R)(N:ℕ):
   ∃g:R,g.totalDegree≤N∧f-g∈idealOfVars σ k^(N+1):=by
  let S:=f.support.filter fun i=>Finsupp.degree i≤N
  let g:= ∑i∈S,monomial i (f.coeff i)
@@ -200,9 +200,9 @@ theorem low_part(f:R)(N:ℕ):
  obtain⟨hm,hn⟩:=mem_sdiff.mp hi
  exact(monomial_mem_pow_idealOfVars_iff _ i (mem_support_iff.mp hm)).mpr
   (Nat.lt_of_not_ge fun h=>hn (mem_filter.mpr ⟨hm,h⟩))
-theorem thick_equiv(x:σ→k)(N:ℕ):
-  Nonempty (quotientDegreeLE (⊥ : Ideal R) N ≃ₗ[k] (R ⧸ thick x (N+1))):=by
- let q:=(Ideal.Quotient.mkₐ k (thick x (N+1))).comp (around (-x))
+theorem kX5(x:σ→k)(N:ℕ):
+  Nonempty (quotientDegreeLE (⊥ : Ideal R) N ≃ₗ[k] (R ⧸ afE x (N+1))):=by
+ let q:=(Ideal.Quotient.mkₐ k (afE x (N+1))).comp (around (-x))
  let p:=Ideal.Quotient.liftₐ (⊥ : Ideal R) q (by simp)
  let F:=p.toLinearMap.domRestrict (quotientDegreeLE ⊥ N)
  have apply(g:R) (hg:g.totalDegree≤N):
@@ -212,44 +212,44 @@ theorem thick_equiv(x:σ→k)(N:ℕ):
  · refine(injective_iff_map_eq_zero F).mpr ?_
    rintro ⟨a,ha⟩ he
    obtain⟨g,hg,rfl⟩:=mem_quotientDegreeLE.mp ha
-   rw[apply g hg,Ideal.Quotient.eq_zero_iff_mem,in_thick] at he
+   rw[apply g hg,Ideal.Quotient.eq_zero_iff_mem,aku] at he
    have hz:g=0:=by
     by_contra hn
     obtain⟨i,hi⟩:=support_nonempty.mpr hn
     have ht:=he i (Nat.lt_succ_of_le ((le_totalDegree hi).trans hg))
-    rw[around_around] at ht
+    rw[amj] at ht
     exact mem_support_iff.mp hi ht
    apply Subtype.ext
    change Ideal.Quotient.mk ⊥ g=0
    rw[hz,map_zero]
  · intro a
    obtain⟨f,rfl⟩:=Ideal.Quotient.mk_surjective a
-   obtain⟨g,hg,he⟩:=low_part (around x f) N
+   obtain⟨g,hg,he⟩:=am0 (around x f) N
    refine⟨⟨Ideal.Quotient.mk ⊥ g,mk_mem_quotientDegreeLE hg⟩,?_⟩
    rw[apply g hg]
    symm
    rw[Ideal.Quotient.eq]
    change around x (f-around (-x) g)∈idealOfVars σ k^(N+1)
-   rwa[map_sub,around_around]
+   rwa[map_sub,amj]
 variable[Finite σ]
-instance thick_finite (I:Ideal R) (x:σ→k) (N:ℕ):
-  Module.Finite k (R ⧸ (I⊔thick x (N+1))):=by
- let F:=(thick_equiv x N).some
+instance apK (I:Ideal R) (x:σ→k) (N:ℕ):
+  Module.Finite k (R ⧸ (I⊔afE x (N+1))):=by
+ let F:=(kX5 x N).some
  let _:=Module.Finite.of_surjective F.toLinearMap F.surjective
- have h:thick x (N+1)≤I⊔thick x (N+1):=le_sup_right
+ have h:afE x (N+1)≤I⊔afE x (N+1):=le_sup_right
  exact Module.Finite.of_surjective (Ideal.Quotient.factorₐ k h).toLinearMap
   (Ideal.Quotient.factor_surjective h)
-def localSize(I:Ideal R)(x:σ→k)(N:ℕ):=
- Module.finrank k (R ⧸ (I⊔thick x (N+1)))
+def amX(I:Ideal R)(x:σ→k)(N:ℕ):=
+ Module.finrank k (R ⧸ (I⊔afE x (N+1)))
 def volume(I:Ideal R)(T:Finset (σ→k))(N:ℕ):=
- ∑x∈T,localSize I x N
+ ∑x∈T,amX I x N
 omit [Finite σ] in
-theorem volume_bot(T:Finset (σ→k))(N:ℕ):volume ⊥ T N =
+theorem apU(T:Finset (σ→k))(N:ℕ):volume ⊥ T N =
   T.card*affineHilbertFunction (⊥ : Ideal R) N:=by
  refine sum_const_nat fun x _=> ?_
- rw[localSize,bot_sup_eq]
- exact(thick_equiv x N).some.finrank_eq.symm
-end Koala73.Geometry
+ rw[amX,bot_sup_eq]
+ exact(kX5 x N).some.finrank_eq.symm
+end abk.Geometry
 end
 end
 end
@@ -262,12 +262,12 @@ set_option maxHeartbeats 700000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Geometry
+namespace abk.Geometry
 open MvPolynomial Finset Filter
 open scoped Classical
 variable{σ k:Type*} [Field k]
 local notation "R" => MvPolynomial σ k
-private def quotientMul(I:Ideal R)(g:R):
+private def kXU(I:Ideal R)(g:R):
   (R ⧸ I.colon {g}) →ₗ[R] (R ⧸ I):=
  Submodule.liftQ (I.colon {g})
   ((Ideal.Quotient.mkₐ R I).toLinearMap.comp (LinearMap.mulLeft R g))
@@ -277,19 +277,19 @@ private def quotientMul(I:Ideal R)(g:R):
     AlgHom.toLinearMap_apply,Ideal.Quotient.mkₐ_eq_mk,Ideal.Quotient.eq_zero_iff_mem]
    have hx':=Submodule.mem_colon_singleton.mp hx
    simpa[smul_eq_mul,mul_comm] using hx')
-private theorem quotientMul_mk(I:Ideal R)(g x:R):
-  quotientMul I g (Ideal.Quotient.mk (I.colon {g}) x)=Ideal.Quotient.mk I (g*x):=
+private theorem kXX(I:Ideal R)(g x:R):
+  kXU I g (Ideal.Quotient.mk (I.colon {g}) x)=Ideal.Quotient.mk I (g*x):=
  rfl
-private theorem quotientMul_injective(I:Ideal R)(g:R):
-  Function.Injective (quotientMul I g):=by
+private theorem kXW(I:Ideal R)(g:R):
+  Function.Injective (kXU I g):=by
  rw[←LinearMap.ker_eq_bot,Submodule.eq_bot_iff]
  intro y hy
  obtain⟨x,rfl⟩:=Ideal.Quotient.mk_surjective y
- rw[LinearMap.mem_ker,quotientMul_mk,Ideal.Quotient.eq_zero_iff_mem] at hy
+ rw[LinearMap.mem_ker,kXX,Ideal.Quotient.eq_zero_iff_mem] at hy
  rw[Ideal.Quotient.eq_zero_iff_mem,Submodule.mem_colon_singleton,smul_eq_mul,mul_comm]
  exact hy
-private theorem quotientMul_exact(I:Ideal R)(g:R):
-  Function.Exact (quotientMul I g)
+private theorem kXV(I:Ideal R)(g:R):
+  Function.Exact (kXU I g)
    (Submodule.factor (le_sup_left:I≤I⊔Ideal.span {g})):=by
  rw[LinearMap.exact_iff]
  apply le_antisymm
@@ -301,15 +301,15 @@ private theorem quotientMul_exact(I:Ideal R)(g:R):
    obtain⟨a,ha,b,hb,rfl⟩:=Submodule.mem_sup.mp hy
    obtain⟨c,rfl⟩:=Ideal.mem_span_singleton.mp hb
    refine⟨Ideal.Quotient.mk (I.colon {g}) c, ?_⟩
-   rw[quotientMul_mk,map_add,Ideal.Quotient.eq_zero_iff_mem.mpr ha,zero_add,mul_comm]
+   rw[kXX,map_add,Ideal.Quotient.eq_zero_iff_mem.mpr ha,zero_add,mul_comm]
  · rintro _ ⟨y,rfl⟩
    obtain⟨x,rfl⟩:=Ideal.Quotient.mk_surjective y
-   rw[LinearMap.mem_ker,quotientMul_mk]
+   rw[LinearMap.mem_ker,kXX]
    change Ideal.Quotient.mk (I⊔Ideal.span {g}) (g*x)=0
    rw[Ideal.Quotient.eq_zero_iff_mem]
    exact Ideal.mem_sup_right (Ideal.mul_mem_right x _ (Ideal.mem_span_singleton_self g))
 variable[Finite σ]
-private theorem hilbert_step_any(I:Ideal (MvPolynomial σ k))
+private theorem kXF(I:Ideal (MvPolynomial σ k))
   (g:MvPolynomial σ k)(N:ℕ)(hN:g.totalDegree≤N):
   affineHilbertFunction (I⊔Ideal.span {g}) N +
    affineHilbertFunction (I.colon {g}) (N-g.totalDegree) ≤
@@ -327,32 +327,32 @@ private theorem hilbert_step_any(I:Ideal (MvPolynomial σ k))
   intro y
   obtain⟨p,hp,hpy⟩:=mem_quotientDegreeLE.mp y.property
   exact⟨⟨Ideal.Quotient.mk I p,mk_mem_quotientDegreeLE hp⟩,Subtype.ext hpy⟩
- let mul:=(quotientMul I g).restrictScalars k
+ let mul:=(kXU I g).restrictScalars k
  let emb:quotientDegreeLE A (N-g.totalDegree) →ₗ[k] quotientDegreeLE I N:=
   (mul.domRestrict _).codRestrict _ fun y=>by
    obtain⟨p,hp,hpy⟩:=mem_quotientDegreeLE.mp y.property
-   change quotientMul I g y.val∈_
-   rw[←hpy,quotientMul_mk,mul_comm]
+   change kXU I g y.val∈_
+   rw[←hpy,kXX,mul_comm]
    exact mk_mem_quotientDegreeLE ((MvPolynomial.totalDegree_mul p g).trans (by omega))
  have hemb (y:quotientDegreeLE A (N-g.totalDegree)):emb y∈LinearMap.ker cut:=by
   rw[LinearMap.mem_ker]
   apply Subtype.ext
-  change q (quotientMul I g y.val)=0
-  have hex:=LinearMap.exact_iff.mp (quotientMul_exact I g)
-  have hm:quotientMul I g y.val∈LinearMap.range (quotientMul I g):=
+  change q (kXU I g y.val)=0
+  have hex:=LinearMap.exact_iff.mp (kXV I g)
+  have hm:kXU I g y.val∈LinearMap.range (kXU I g):=
    LinearMap.mem_range_self _ _
   rw[←hex] at hm
   exact hm
  have hinj:Function.Injective (emb.codRestrict (LinearMap.ker cut) hemb):=by
   intro x y he
-  exact Subtype.ext (quotientMul_injective I g (congrArg (fun z=>z.val.val) he))
+  exact Subtype.ext (kXW I g (congrArg (fun z=>z.val.val) he))
  have hker:=LinearMap.finrank_le_finrank_of_injective hinj
  have hrank:=cut.finrank_range_add_finrank_ker
  rw[LinearMap.range_eq_top.mpr hcut,finrank_top] at hrank
  change affineHilbertFunction J N+affineHilbertFunction A (N-g.totalDegree)≤_
  unfold affineHilbertFunction
  omega
-theorem hp_step(d:ℕ)(I:Ideal (MvPolynomial σ k))
+theorem amO(d:ℕ)(I:Ideal (MvPolynomial σ k))
   (g:MvPolynomial σ k)(hI:(affineHilbertPolynomial I).natDegree≤d):
   (affineHilbertPolynomial (I⊔Ideal.span {g})).coeff d +
    (affineHilbertPolynomial (I.colon {g})).coeff d ≤
@@ -376,18 +376,18 @@ theorem hp_step(d:ℕ)(I:Ideal (MvPolynomial σ k))
   have hb:b≤N:=by omega
   simp only[S,Polynomial.eval_add,Polynomial.taylor_eval,h₁,h₂, ←sub_eq_add_neg,
    ←Nat.cast_sub hb,h₀ (N-b) (by omega:N₀≤N-b)]
-  exact_mod_cast hilbert_step_any I g N hb
+  exact_mod_cast kXF I g N hb
  simpa only[S,Polynomial.coeff_add,Polynomial.coeff_taylor_of_natDegree_le _ hA] using hc
-theorem hp_nonneg(d:ℕ)(P:Ideal (MvPolynomial σ k))
+theorem amN(d:ℕ)(P:Ideal (MvPolynomial σ k))
   (hP:(affineHilbertPolynomial P).natDegree≤d):
   0≤(affineHilbertPolynomial P).coeff d:=
  Polynomial.coeff_nonneg_of_natDegree_le_of_eventually_eval_natCast_nonneg
   hP (eventually_eval_affineHilbertPolynomial_nonneg P)
-theorem local_step(I A:Ideal R)(g:R)(x:σ→k)(N t:ℕ)
-  (ha:A≤I.colon {g})(hg:g∈thick x t):
-  localSize I x (N+t)≤localSize (I⊔Ideal.span {g}) x (N+t)+localSize A x N:=by
- let L:=I⊔thick x (N+t+1)
- let B:=A⊔thick x (N+1)
+theorem a4q(I A:Ideal R)(g:R)(x:σ→k)(N t:ℕ)
+  (ha:A≤I.colon {g})(hg:g∈afE x t):
+  amX I x (N+t)≤amX (I⊔Ideal.span {g}) x (N+t)+amX A x N:=by
+ let L:=I⊔afE x (N+t+1)
+ let B:=A⊔afE x (N+1)
  have hB:B≤L.colon {g}:=by
   apply sup_le
   · intro y hy
@@ -397,35 +397,35 @@ theorem local_step(I A:Ideal R)(g:R)(x:σ→k)(N t:ℕ)
     rw[Submodule.mem_colon_singleton,smul_eq_mul]
     apply Ideal.mem_sup_right
     rw[show N+t+1=N+1+t by omega]
-    exact thick_mul hy hg
+    exact al1 hy hg
  let q:=(Ideal.Quotient.factorₐ k (show L≤L⊔Ideal.span {g} from le_sup_left)).toLinearMap
- let v:=(quotientMul L g).restrictScalars k
+ let v:=(kXU L g).restrictScalars k
  have he:LinearMap.ker q≤LinearMap.range v:=by
   intro y hy
-  have hex:=LinearMap.exact_iff.mp (quotientMul_exact L g)
-  exact(show y∈LinearMap.range (quotientMul L g) by rw[←hex];exact hy)
+  have hex:=LinearMap.exact_iff.mp (kXV L g)
+  exact(show y∈LinearMap.range (kXU L g) by rw[←hex];exact hy)
  have hb:Function.Surjective (Ideal.Quotient.factorₐ k hB).toLinearMap:=
   Ideal.Quotient.factor_surjective hB
- let _:Module.Finite k (R ⧸ B):=thick_finite A x N
- let _:Module.Finite k (R ⧸ L):=thick_finite I x (N+t)
+ let _:Module.Finite k (R ⧸ B):=apK A x N
+ let _:Module.Finite k (R ⧸ L):=apK I x (N+t)
  let _:Module.Finite k (R ⧸ L.colon {g}):=Module.Finite.of_surjective _ hb
  have hker:=(Submodule.finrank_mono he).trans
   (v.finrank_range_le.trans (LinearMap.finrank_le_finrank_of_surjective hb))
  have hr:=q.finrank_range_add_finrank_ker
  rw[LinearMap.range_eq_top.mpr (Ideal.Quotient.factor_surjective (show L≤L⊔Ideal.span {g} from le_sup_left)),finrank_top] at hr
- have hl:L⊔Ideal.span {g}=I⊔Ideal.span {g}⊔thick x (N+t+1):=sup_right_comm _ _ _
- unfold localSize
+ have hl:L⊔Ideal.span {g}=I⊔Ideal.span {g}⊔afE x (N+t+1):=sup_right_comm _ _ _
+ unfold amX
  rw[←hl]
  exact hr.ge.trans (Nat.add_le_add_left hker _)
-theorem volume_step(I A:Ideal R)(g:R)(T:Finset (σ→k))(N t:ℕ)
-  (ha:A≤I.colon {g})(hg:∀x∈T,g∈thick x t):
+theorem kYa(I A:Ideal R)(g:R)(T:Finset (σ→k))(N t:ℕ)
+  (ha:A≤I.colon {g})(hg:∀x∈T,g∈afE x t):
   volume I T (N+t)≤volume (I⊔Ideal.span {g}) T (N+t)+volume A T N:=by
  rw[volume,volume,volume,←sum_add_distrib]
- exact sum_le_sum fun x hx=>local_step I A g x N t ha (hg x hx)
-theorem volume_subadd(I:Ideal R)(g:R)(T:Finset (σ→k))(N:ℕ):
+ exact sum_le_sum fun x hx=>a4q I A g x N t ha (hg x hx)
+theorem a4u(I:Ideal R)(g:R)(T:Finset (σ→k))(N:ℕ):
   volume I T N≤volume (I⊔Ideal.span {g}) T N+volume (I.colon {g}) T N:=
- volume_step I _ g T N 0 le_rfl (fun _ _=>in_thick.mpr fun _ h=>by omega)
-end Koala73.Geometry
+ kYa I _ g T N 0 le_rfl (fun _ _=>aku.mpr fun _ h=>by omega)
+end abk.Geometry
 end
 end
 end GroupLegacyPart002
@@ -438,62 +438,62 @@ set_option maxHeartbeats 700000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Geometry
+namespace abk.Geometry
 open MvPolynomial Finset Filter
 open scoped Classical
 variable{σ k:Type*} [Field k]
 local notation "R" => MvPolynomial σ k
-theorem thick_pow(x:σ→k)(n:ℕ):thick x 1^n≤thick x n:=by
+theorem aoJ(x:σ→k)(n:ℕ):afE x 1^n≤afE x n:=by
  induction n with
- | zero=>intro f _;exact in_thick.mpr fun _ h=>by omega
+ | zero=>intro f _;exact aku.mpr fun _ h=>by omega
  | succ n ih=>
   rw[pow_succ,Ideal.mul_le]
-  exact fun _ ha _ hb=>thick_mul (ih ha) hb
-theorem thick_apart(I:Ideal R){x y:σ→k}(hne:x≠y)(n:ℕ):
-  IsCoprime (I⊔thick x n) (I⊔thick y n):=by
+  exact fun _ ha _ hb=>al1 (ih ha) hb
+theorem kX4(I:Ideal R){x y:σ→k}(hne:x≠y)(n:ℕ):
+  IsCoprime (I⊔afE x n) (I⊔afE y n):=by
  obtain⟨j,hj⟩:=Function.ne_iff.mp hne
  let g:R:=(X j-C (x j))*C (y j-x j)⁻¹
- have hx:g∈thick x 1:=thick_one.mpr (by simp[g])
- have hy:1-g∈thick y 1:=
-  thick_one.mpr (by simp[g,mul_inv_cancel₀ (sub_ne_zero.mpr hj.symm)])
- have hh:IsCoprime (thick x 1) (thick y 1):=by
+ have hx:g∈afE x 1:=afF.mpr (by simp[g])
+ have hy:1-g∈afE y 1:=
+  afF.mpr (by simp[g,mul_inv_cancel₀ (sub_ne_zero.mpr hj.symm)])
+ have hh:IsCoprime (afE x 1) (afE y 1):=by
   apply Ideal.isCoprime_iff_sup_eq.mpr
   apply(Ideal.eq_top_iff_one _).mpr
   simpa using Submodule.add_mem_sup hx hy
- have hp:IsCoprime (thick x 1^n) (thick y 1^n):=hh.pow
+ have hp:IsCoprime (afE x 1^n) (afE y 1^n):=hh.pow
  rw[Ideal.isCoprime_iff_sup_eq,eq_top_iff,←Ideal.isCoprime_iff_sup_eq.mp hp]
- exact sup_le_sup ((thick_pow x n).trans le_sup_right) ((thick_pow y n).trans le_sup_right)
-theorem localSize_off(I:Ideal R)(x:σ→k)(N:ℕ)(h:x∉zeroLocus k I):
-  localSize I x N=0:=by
- have ho:I⊔thick x (N+1)= ⊤ := by
+ exact sup_le_sup ((aoJ x n).trans le_sup_right) ((aoJ y n).trans le_sup_right)
+theorem aon(I:Ideal R)(x:σ→k)(N:ℕ)(h:x∉zeroLocus k I):
+  amX I x N=0:=by
+ have ho:I⊔afE x (N+1)= ⊤ := by
   by_contra hne
   obtain⟨P,hP,hIP⟩:=Ideal.exists_le_maximal _ hne
-  have ht:thick x 1≤P:=fun g hg=>hP.isPrime.mem_of_pow_mem (N+1)
-   (hIP (Ideal.mem_sup_right (thick_pow x (N+1) (Ideal.pow_mem_pow hg (N+1)))))
+  have ht:afE x 1≤P:=fun g hg=>hP.isPrime.mem_of_pow_mem (N+1)
+   (hIP (Ideal.mem_sup_right (aoJ x (N+1) (Ideal.pow_mem_pow hg (N+1)))))
   apply h
   intro g hg
   by_contra hh
   let r:=aeval x g
   have hv:1-g*C r⁻¹∈P:=
-   ht (thick_one.mpr (by
+   ht (afF.mpr (by
     rw[map_sub,map_one,map_mul,aeval_C]
     change 1-(aeval x g)*(aeval x g)⁻¹=0
     rw[mul_inv_cancel₀ hh,sub_self]))
   have hu:g*C r⁻¹∈P:=Ideal.mul_mem_right _ _ (hIP (Ideal.mem_sup_left hg))
   have:(1:R)∈P:=by simpa using P.add_mem hv hu
   exact hP.ne_top ((Ideal.eq_top_iff_one _).mpr this)
- rw[localSize,ho]
+ rw[amX,ho]
  exact Module.finrank_zero_of_subsingleton
-theorem volume_sites(I:Ideal R)(T:Finset (σ→k))(N:ℕ):
-  volume I (sites T I) N=volume I T N:=by
- refine sum_subset (filter_subset _ _) fun x hx hn=>localSize_off I x N ?_
+theorem kX9(I:Ideal R)(T:Finset (σ→k))(N:ℕ):
+  volume I (agI T I) N=volume I T N:=by
+ refine sum_subset (filter_subset _ _) fun x hx hn=>aon I x N ?_
  exact fun he=>hn (mem_filter.mpr ⟨hx,he⟩)
 variable[Finite σ]
-theorem volume_finite(I:Ideal R)[Module.Finite k (R ⧸ I)](T:Finset (σ→k))(N:ℕ):
+theorem kX8(I:Ideal R)[Module.Finite k (R ⧸ I)](T:Finset (σ→k))(N:ℕ):
   volume I T N≤Module.finrank k (R ⧸ I):=by
- let J:T→Ideal R:=fun x=>I⊔thick x.1 (N+1)
+ let J:T→Ideal R:=fun x=>I⊔afE x.1 (N+1)
  have hp:Pairwise (Function.onFun IsCoprime J):=fun _ _ he=>
-  thick_apart I (fun hx=>he (Subtype.ext hx)) (N+1)
+  kX4 I (fun hx=>he (Subtype.ext hx)) (N+1)
  have hi (x:T):I≤J x:=le_sup_left
  let F:(R ⧸ I) →ₗ[k] ((x:T)→R ⧸ J x):=
   LinearMap.pi fun x=>(Ideal.Quotient.factorₐ k (hi x)).toLinearMap
@@ -502,17 +502,17 @@ theorem volume_finite(I:Ideal R)[Module.Finite k (R ⧸ I)](T:Finset (σ→k))(N
   obtain⟨a,rfl⟩:=Ideal.quotientInfToPiQuotient_surj hp y
   obtain⟨g,rfl⟩:=Ideal.Quotient.mk_surjective a
   exact⟨Ideal.Quotient.mk I g,rfl⟩
- let _:∀x:T,Module.Finite k (R ⧸ J x):=fun x=>thick_finite I x.1 N
+ let _:∀x:T,Module.Finite k (R ⧸ J x):=fun x=>apK I x.1 N
  have h:=LinearMap.finrank_le_finrank_of_surjective hs
  rw[Module.finrank_pi_fintype] at h
  rw[volume,←sum_coe_sort]
  exact h
-theorem volume_dim_zero(I:Ideal R)(hi:dim I=0)(T:Finset (σ→k))(N:ℕ):
+theorem apQ(I:Ideal R)(hi:dim I=0)(T:Finset (σ→k))(N:ℕ):
   (volume I T N:ℚ)≤(affineHilbertPolynomial I).coeff 0:=by
  let _:=natDegree_affineHilbertPolynomial_eq_zero_iff.mp hi
  rw[affineHilbertPolynomial_eq_C_finrank,Polynomial.coeff_C_zero]
- exact_mod_cast volume_finite I T N
-end Koala73.Geometry
+ exact_mod_cast kX8 I T N
+end abk.Geometry
 end
 end
 section
@@ -520,12 +520,12 @@ set_option maxHeartbeats 850000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Geometry
+namespace abk.Geometry
 open MvPolynomial Finset
 open scoped Classical
 variable{ι E:Type*} [Field E][Finite ι]
 section
-theorem diff_int(h:ℚ→ℚ)(n:ℕ)(hi:∀i:ℕ,n≤ i→ ∃a:ℤ,h i= ↑a)
+theorem kXk(h:ℚ→ℚ)(n:ℕ)(hi:∀i:ℕ,n≤ i→ ∃a:ℤ,h i= ↑a)
   (d i:ℕ)(hn:n≤ i):∃a:ℤ,((fwdDiff 1)^[d] h) i= ↑a:=by
  induction d generalizing i with
  | zero=>exact hi i hn
@@ -534,12 +534,12 @@ theorem diff_int(h:ℚ→ℚ)(n:ℕ)(hi:∀i:ℕ,n≤ i→ ∃a:ℤ,h i= ↑a)
   obtain⟨b,hb⟩:=ih i hn
   refine⟨a-b,?_⟩
   rw[Function.iterate_succ_apply',fwdDiff,←Nat.cast_add_one,ha,hb,Int.cast_sub]
-theorem degree_one{P:Ideal (RingN ι E)}(hp:P≠ ⊤):1≤affineDegree P:=by
+theorem degree_one{P:Ideal (kXb ι E)}(hp:P≠ ⊤):1≤affineDegree P:=by
  let H:=affineHilbertPolynomial P
  obtain⟨n,hn⟩:=exists_eval_affineHilbertPolynomial P
  have hi (i:ℕ) (h:n≤ i):∃a:ℤ,Polynomial.eval (i:ℚ) H= ↑a:=
   ⟨(affineHilbertFunction P i:ℤ),by rw[show H=affineHilbertPolynomial P from rfl,hn _ h,Int.cast_natCast]⟩
- obtain⟨a,ha⟩:=diff_int (fun x=>Polynomial.eval x H) n hi H.natDegree n le_rfl
+ obtain⟨a,ha⟩:=kXk (fun x=>Polynomial.eval x H) n hi H.natDegree n le_rfl
  rw[H.fwdDiff_iter_degree_eq_factorial,Pi.smul_apply,Pi.natCast_apply,smul_eq_mul,mul_comm] at ha
  change affineDegree P=(a:ℚ) at ha
  have hq:=affineDegree_pos hp
@@ -549,17 +549,17 @@ theorem degree_one{P:Ideal (RingN ι E)}(hp:P≠ ⊤):1≤affineDegree P:=by
 end
 section
 variable{b:ℕ}{T:Finset (ι→E)}
-theorem scaled_cluster{c:ℕ}(hc:0<c)(hb:0<b)(ht:c*b^Nat.card ι<T.card):
-  ∃(U:Finset (ι→E)) (P:Ideal (RingN ι E)),U⊆T∧c<U.card∧Cluster b U P:=by
+theorem kX2{c:ℕ}(hc:0<c)(hb:0<b)(ht:c*b^Nat.card ι<T.card):
+  ∃(U:Finset (ι→E)) (P:Ideal (kXb ι E)),U⊆T∧c<U.card∧boP b U P:=by
  classical
- let dense (P:Ideal (RingN ι E)):=P.IsPrime ∧
-  affineDegree P*(c:ℚ)*(b:ℚ)^dim P<((sites T P).card:ℚ)
+ let dense (P:Ideal (kXb ι E)):=P.IsPrime ∧
+  affineDegree P*(c:ℚ)*(b:ℚ)^dim P<((agI T P).card:ℚ)
  have zero:dense ⊥ := by
   refine⟨inferInstance,?_⟩
-  have hsites:sites T ⊥ = T:=filter_true_of_mem (fun x _=>by simp)
+  have hsites:agI T ⊥ = T:=filter_true_of_mem (fun x _=>by simp)
   rw[affineDegree_bot,one_mul,dim,natDegree_affineHilbertPolynomial_bot,hsites]
   exact_mod_cast ht
- let D:=fun d=> ∃(P:Ideal (RingN ι E)),dense P∧dim P=d
+ let D:=fun d=> ∃(P:Ideal (kXb ι E)),dense P∧dim P=d
  have hd:∃d,D d:=⟨_,_,zero,rfl⟩
  obtain⟨P,⟨hp,hm⟩,hmin⟩:=Nat.find_spec hd
  let _:P.IsPrime:=hp
@@ -567,18 +567,18 @@ theorem scaled_cluster{c:ℕ}(hc:0<c)(hb:0<b)(ht:c*b^Nat.card ι<T.card):
   by_contra! hz
   have hh:=Nat.eq_zero_of_le_zero hz
   obtain⟨hf,hc'⟩:=finite_zeroLocus_and_ncard_le_affineDegree (K:=E) P hh
-  have he:(sites T P:Set (ι→E))⊆zeroLocus E P:=
+  have he:(agI T P:Set (ι→E))⊆zeroLocus E P:=
    fun x hx=>(mem_filter.mp hx).2
   have hle:=Set.ncard_le_ncard he hf
   rw[Set.ncard_coe_finset] at hle
   rw[hh,pow_zero,mul_one] at hm
   have hz':1≤(c:ℚ):=by exact_mod_cast hc
-  exact not_lt_of_ge (((show((sites T P).card:ℚ)≤_ by exact_mod_cast hle).trans hc').trans
+  exact not_lt_of_ge (((show((agI T P).card:ℚ)≤_ by exact_mod_cast hle).trans hc').trans
    (le_mul_of_one_le_right (affineDegree_nonneg _) hz')) hm
  have hu:dim P≤Nat.card ι:=by
   rw[hmin,←natDegree_affineHilbertPolynomial_bot (k:=E) (σ:=ι)]
   exact Nat.find_min' hd ⟨_,zero,rfl⟩
- let U:=sites T P
+ let U:=agI T P
  have sub:U⊆T:=filter_subset _ _
  have hon:∀x∈U,x∈zeroLocus E P:=fun x hx=>(mem_filter.mp hx).2
  have hdg:=degree_one hp.ne_top
@@ -591,8 +591,8 @@ theorem scaled_cluster{c:ℕ}(hc:0<c)(hb:0<b)(ht:c*b^Nat.card ι<T.card):
   (mul_le_mul_of_nonneg_right (le_mul_of_one_le_right (affineDegree_nonneg _) hcc)
    (by positivity)) hm,?_⟩
  intro g hg
- have hcut:((vanish U g).card:ℚ)≤g.totalDegree*affineDegree P*((c:ℚ)*(b:ℚ)^(dim P-1)):=by
-  have he:(↑(vanish U g):Set (ι→E))=(U:Set _) ∩ {x | aeval x g=0}:=by
+ have hcut:((acv U g).card:ℚ)≤g.totalDegree*affineDegree P*((c:ℚ)*(b:ℚ)^(dim P-1)):=by
+  have he:(↑(acv U g):Set (ι→E))=(U:Set _) ∩ {x | aeval x g=0}:=by
    ext x
    exact Finset.mem_filter
   rw[←Set.ncard_coe_finset,he]
@@ -602,16 +602,16 @@ theorem scaled_cluster{c:ℕ}(hc:0<c)(hb:0<b)(ht:c*b^Nat.card ι<T.card):
   have hQp:=(Ideal.mem_retainedMinimalPrimes.mp hQ).1
   have hdim:dim Q+1=dim P:=principalCut_natDegree_affineHilbertPolynomial_add_one hg hQp
   have hsmall:¬ D (dim Q):=Nat.find_min hd (by omega)
-  have hQ0:((sites T Q).card:ℚ)≤affineDegree Q*(c:ℚ)*(b:ℚ)^(dim Q):=
+  have hQ0:((agI T Q).card:ℚ)≤affineDegree Q*(c:ℚ)*(b:ℚ)^(dim Q):=
    le_of_not_gt fun hx=>hsmall ⟨Q,⟨hQp.isPrime,hx⟩,rfl⟩
-  have hsub:(U:Set (ι→E)) ∩ zeroLocus E Q⊆(sites T Q:Set (ι→E)):=
+  have hsub:(U:Set (ι→E)) ∩ zeroLocus E Q⊆(agI T Q:Set (ι→E)):=
    fun x hx=>mem_filter.mpr ⟨sub hx.1,hx.2⟩
-  have hn:=Set.ncard_le_ncard hsub (sites T Q).finite_toSet
+  have hn:=Set.ncard_le_ncard hsub (agI T Q).finite_toSet
   rw[Set.ncard_coe_finset] at hn
   rw[show dim P-1=dim Q by omega]
   rw[←mul_assoc]
   exact le_trans (by exact_mod_cast hn) hQ0
- have hr:(↑(vanish U g).card:ℚ)*b≤(U.card:ℚ)*g.totalDegree:=by
+ have hr:(↑(acv U g).card:ℚ)*b≤(U.card:ℚ)*g.totalDegree:=by
   calc
    _≤(g.totalDegree*affineDegree P*((c:ℚ)*(b:ℚ)^(dim P-1)))*b:=
     mul_le_mul_of_nonneg_right hcut (by positivity)
@@ -622,9 +622,9 @@ theorem scaled_cluster{c:ℕ}(hc:0<c)(hb:0<b)(ht:c*b^Nat.card ι<T.card):
  exact_mod_cast hr
 end
 section
-theorem in_vanish{g:RingN ι E}{x:ι→E}{T:Finset (ι→E)}(hx:x∈T)
-  (hg:aeval x g=0):x∈vanish T g:=mem_filter.mpr ⟨hx,hg⟩
-theorem focus_aux{L:Type} [Field L][DecidableEq L]
+theorem kXG{g:kXb ι E}{x:ι→E}{T:Finset (ι→E)}(hx:x∈T)
+  (hg:aeval x g=0):x∈acv T g:=mem_filter.mpr ⟨hx,hg⟩
+theorem kXu{L:Type} [Field L][DecidableEq L]
   (v:L→Fin 6→ L)(hinj:Function.Injective v){s:Finset L}(hs:(128400*70^6:ℕ)<s.card):
   ∃t⊆s,128400<t.card∧ ∀P:MvPolynomial (Fin 6) L,P.totalDegree≤7 →
    t.card<10*(t.filter fun z=>eval (v z) P=0).card →
@@ -632,7 +632,7 @@ theorem focus_aux{L:Type} [Field L][DecidableEq L]
  have ht:128400*70^Nat.card (Fin 6)<(s.image v).card:=by
   rw[card_image_of_injective _ hinj,Nat.card_eq_fintype_card,Fintype.card_fin]
   exact hs
- obtain⟨T,P,ht',hc,h⟩:=scaled_cluster (c:=128400) (b:=70) (T:=s.image v) (by decide) (by decide) ht
+ obtain⟨T,P,ht',hc,h⟩:=kX2 (c:=128400) (b:=70) (T:=s.image v) (by decide) (by decide) ht
  let t:=s.filter fun z=>v z∈T
  have he:t.image v=T:=by
   apply Subset.antisymm
@@ -649,10 +649,10 @@ theorem focus_aux{L:Type} [Field L][DecidableEq L]
  rw[←aeval_eq_eval]
  apply(mem_zeroLocus_iff.mp (h.on _ hx)) G
  by_contra hn
- have hsub:(t.filter fun z=>eval (v z) G=0).image v⊆vanish T G:=by
+ have hsub:(t.filter fun z=>eval (v z) G=0).image v⊆acv T G:=by
   intro x hx
   obtain⟨z,hz,rfl⟩:=mem_image.mp hx
-  apply in_vanish (mem_filter.mp (mem_filter.mp hz).1).2
+  apply kXG (mem_filter.mp (mem_filter.mp hz).1).2
   rw[aeval_eq_eval]
   exact(mem_filter.mp hz).2
  have hle:=card_le_card hsub
@@ -660,7 +660,7 @@ theorem focus_aux{L:Type} [Field L][DecidableEq L]
  have hf:=(h.cuts G hn).trans (Nat.mul_le_mul_left _ hg)
  omega
 end
-end Koala73.Geometry
+end abk.Geometry
 end
 end
 end
@@ -672,7 +672,7 @@ set_option autoImplicit true
 section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-namespace K1_14_2_2_7_4_4_6
+namespace kW9
 noncomputable section
 open scoped nonZeroDivisors
 theorem finite_quotient{F B:Type} [Field F][CommRing B][IsDedekindDomain B]
@@ -682,7 +682,7 @@ theorem finite_quotient{F B:Type} [Field F][CommRing B][IsDedekindDomain B]
  apply Ideal.krullDimLE_zero_quotient_iff_forall_minimalPrimes_isMaximal.2
  intro P hP
  exact hP.1.1.isMaximal (ne_bot_of_le_ne_bot hJ hP.1.2)
-private theorem rank_quot_map{F M N:Type} [Field F][AddCommGroup M][Module F M]
+private theorem kX0{F M N:Type} [Field F][AddCommGroup M][Module F M]
   [AddCommGroup N][Module F N](g:M →ₗ[F] N)(hg:Function.Injective g)
   (U:Submodule F M):
   Module.rank F (N ⧸ U.map g)=Module.rank F (N ⧸ g.range)+Module.rank F (M ⧸ U):=by
@@ -693,7 +693,7 @@ private theorem rank_quot_map{F M N:Type} [Field F][AddCommGroup M][Module F M]
 variable{F A:Type} [Field F][CommRing A][IsDomain A][Algebra F A]
 local notation "K" => FractionRing A
 local notation "B" => integralClosure A (FractionRing A)
-private theorem range_mul_span{R S:Type} [CommRing R][CommRing S][Algebra R S]
+private theorem kXZ{R S:Type} [CommRing R][CommRing S][Algebra R S]
   (b:S):(Algebra.lmul R S b).range=(Ideal.span {b}:Ideal S).restrictScalars R:=by
  ext x
  change (∃y,b*y=x)↔x∈Ideal.span {b}
@@ -716,7 +716,7 @@ private theorem conductor[Module.Finite A B]:
  rw[hs] at hle
  exact fun b=>hle (Submodule.mem_top (x:=b))
 set_option maxHeartbeats 1000000 in
-theorem compare_normalization[Algebra.FiniteType F A][Module.Finite A B]
+theorem kXi[Algebra.FiniteType F A][Module.Finite A B]
   [IsDedekindDomain B](a:A)(ha:a≠0):
   Module.Finite F (A ⧸ Ideal.span {a}) ∧
    Module.finrank F (A ⧸ Ideal.span {a}) =
@@ -751,17 +751,17 @@ theorem compare_normalization[Algebra.FiniteType F A][Module.Finite A B]
   finite_quotient _ (by simpa only[ne_eq,Ideal.span_singleton_eq_bot] using hdB)
  have:Module.Finite F (B ⧸ u.range):=by
   rw[show u.range=(Ideal.span {algebraMap A B d}:Ideal B).restrictScalars F
-   from range_mul_span _]
+   from kXZ _]
   exact hfd
  have:Module.Finite F (B ⧸ U):=
   Module.Finite.of_surjective (Submodule.factor hu) (Submodule.factor_surjective hu)
  have hfb:Module.Finite F (B ⧸ Ideal.span {b}):=
   finite_quotient _ (by simpa only[ne_eq,Ideal.span_singleton_eq_bot] using hb)
  have:Module.Finite F (B ⧸ g.range):=by
-  rw[show g.range=(Ideal.span {b}:Ideal B).restrictScalars F from range_mul_span _]
+  rw[show g.range=(Ideal.span {b}:Ideal B).restrictScalars F from kXZ _]
   exact hfb
- have h₁:=rank_quot_map i hi P
- have h₂:=rank_quot_map g hg U
+ have h₁:=kX0 i hi P
+ have h₂:=kX0 g hg U
  rw[hmap,h₂] at h₁
  have:Module.Finite F (A ⧸ P):=by
   apply(Module.rank_lt_aleph0_iff).mp
@@ -776,42 +776,42 @@ theorem compare_normalization[Algebra.FiniteType F A][Module.Finite A B]
  have he':Module.finrank F (B ⧸ g.range)+Module.finrank F (B ⧸ U) =
    Module.finrank F (B ⧸ U)+Module.finrank F (A ⧸ P):=he
  have hr:Module.finrank F (A ⧸ P)=Module.finrank F (B ⧸ g.range):=by omega
- rw[show g.range=(Ideal.span {b}:Ideal B).restrictScalars F from range_mul_span _] at hr
+ rw[show g.range=(Ideal.span {b}:Ideal B).restrictScalars F from kXZ _] at hr
  exact hr
 end
-end K1_14_2_2_7_4_4_6
+end kW9
 end
 section
-namespace FrobeniusLocator
+namespace ieG
 noncomputable section
 open Polynomial Finset Matrix
 open scoped BigOperators
 variable{F ι:Type*} [Field F][Fintype ι][DecidableEq ι]
-def locator(x:ι→F)(S:Finset ι):(Polynomial F):=
+def akH(x:ι→F)(S:Finset ι):(Polynomial F):=
  ∏i∈S,(X-C (x i))
-theorem locator_monic(x:ι→F)(S:Finset ι):(locator x S).Monic:=
+theorem beZ(x:ι→F)(S:Finset ι):(akH x S).Monic:=
  Polynomial.monic_prod_of_monic S _ (fun _ _=>monic_X_sub_C _)
-theorem locator_natDegree(x:ι→F)(S:Finset ι):
-  (locator x S).natDegree=S.card:=by
- rw[locator,Polynomial.natDegree_prod_of_monic S _ (fun _ _=>monic_X_sub_C _)]
+theorem kei(x:ι→F)(S:Finset ι):
+  (akH x S).natDegree=S.card:=by
+ rw[akH,Polynomial.natDegree_prod_of_monic S _ (fun _ _=>monic_X_sub_C _)]
  simp
-theorem locator_eval_zero(x:ι→F)(S:Finset ι)(i:ι)(hi:i∈S):
-  (locator x S).eval (x i)=0:=by
- simp only[locator,eval_prod,eval_sub,eval_X,eval_C]
+theorem keh(x:ι→F)(S:Finset ι)(i:ι)(hi:i∈S):
+  (akH x S).eval (x i)=0:=by
+ simp only[akH,eval_prod,eval_sub,eval_X,eval_C]
  exact Finset.prod_eq_zero hi (sub_self _)
 variable(p:ℕ)[ExpChar F p]
 end
-end FrobeniusLocator
+end ieG
 end
 section
 set_option backward.isDefEq.respectTransparency false
-namespace FrobeniusLocator
+namespace ieG
 noncomputable section
 open Polynomial Finset Matrix
 open scoped BigOperators
 variable{F:Type*} [Field F]
-local instance decidableMinorDegree (P:Prop):Decidable P:=Classical.propDecidable P
-theorem natDegree_det_le_row_sum{c:Type*} [Fintype c][DecidableEq c]
+local instance kXj (P:Prop):Decidable P:=Classical.propDecidable P
+theorem kXO{c:Type*} [Fintype c][DecidableEq c]
   (M:Matrix c c (Polynomial F))(d:c→ℕ)(hM:∀i j,(M i j).natDegree≤d i):
   M.det.natDegree≤ ∑i,d i:=by
  rw[Matrix.det_apply]
@@ -829,17 +829,17 @@ theorem natDegree_det_le_row_sum{c:Type*} [Fintype c][DecidableEq c]
   _= ∑i,d i:=Equiv.sum_comp σ d
 variable{ι:Type*} [Fintype ι][DecidableEq ι]
 end
-end FrobeniusLocator
+end ieG
 end
 section
-namespace FrobeniusLocator
+namespace ieG
 noncomputable section
 open Polynomial Finset
 variable{F ι:Type*} [Field F][Fintype ι][DecidableEq ι]
-def ExtendsOn(x:ι→F)(w:ι→F)(k:ℕ)(S:Finset ι):Prop:=
+def kW0(x:ι→F)(w:ι→F)(k:ℕ)(S:Finset ι):Prop:=
  ∃P:(Polynomial F),P.degree<k∧ ∀i∈S,P.eval (x i)=w i
 end
-end FrobeniusLocator
+end ieG
 end
 end
 end GroupLegacyPart004
@@ -851,10 +851,10 @@ set_option autoImplicit true
 section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-namespace K1_14_2_2_7_4_1
+namespace kW8
 open scoped Polynomial
 open MvPolynomial
-private theorem infinite_good_slopes{k A:Type} [Field k][Infinite k]
+private theorem kXH{k A:Type} [Field k][Infinite k]
   [CommRing A][Algebra k A](y v:A)
   (hvar:¬ IsAlgebraic k y∨ ¬ IsAlgebraic k v):
   {t:k | ¬ IsAlgebraic k (y+algebraMap k A t*v)}.Infinite:=by
@@ -878,7 +878,7 @@ private theorem infinite_good_slopes{k A:Type} [Field k][Infinite k]
   have h:=ht'.sub ((isIntegral_algebraMap (R:=k) (A:=A) (x:=t)).mul hv)
   rwa[add_sub_cancel_right] at h
  exact hvar.elim (fun h=>h hy.isAlgebraic) (fun h=>h hv.isAlgebraic)
-theorem parameter_injective_of_varying{k A:Type} [Field k][Infinite k]
+theorem kXQ{k A:Type} [Field k][Infinite k]
   [CommRing A][Algebra k A](y v:A)
   (hvar:¬ IsAlgebraic k y∨ ¬ IsAlgebraic k v):
   Function.Injective (MvPolynomial.eval₂Hom (σ:=Fin 2)
@@ -893,27 +893,27 @@ theorem parameter_injective_of_varying{k A:Type} [Field k][Infinite k]
  let box:Fin 2→ Set k:= ![good,Set.univ]
  have hbox (i:Fin 2):(box i).Infinite:=by
   fin_cases i
-  · exact infinite_good_slopes y v hvar
+  · exact kXH y v hvar
   · exact Set.infinite_univ
  apply MvPolynomial.funext_set box hbox
  intro a ha
  have ht:a 0∈good:=ha 0 (Set.mem_univ _)
- let intercept:=y+algebraMap k A (a 0)*v
+ let kXI:=y+algebraMap k A (a 0)*v
  let fixSlope:MvPolynomial (Fin 2) k →+* (Polynomial k):=
   MvPolynomial.eval₂Hom Polynomial.C ![Polynomial.C (a 0),Polynomial.X]
- have hfix:(Polynomial.aeval intercept).toRingHom.comp fixSlope =
+ have hfix:(Polynomial.aeval kXI).toRingHom.comp fixSlope =
    (Polynomial.evalRingHom (algebraMap k A (a 0))).comp f:=by
   apply MvPolynomial.ringHom_ext
   · intro c
     simp[fixSlope,f]
   · intro i
     fin_cases i
-    · simp[fixSlope,f,intercept]
-    · simp[fixSlope,f,intercept]
+    · simp[fixSlope,f,kXI]
+    · simp[fixSlope,f,kXI]
       exact mul_comm _ _
  have hfixP:fixSlope P=0:=by
   apply(transcendental_iff_injective.mp ht)
-  change ((Polynomial.aeval intercept).toRingHom.comp fixSlope) P=_
+  change ((Polynomial.aeval kXI).toRingHom.comp fixSlope) P=_
   rw[hfix]
   simp[hP]
  have heval:(Polynomial.evalRingHom (a 1)).comp fixSlope=MvPolynomial.eval a:=by
@@ -924,7 +924,7 @@ theorem parameter_injective_of_varying{k A:Type} [Field k][Infinite k]
     fin_cases i<;>simp[fixSlope]
  rw[←heval]
  simp[hfixP]
-theorem affine_dimension{k A:Type} [Field k][CommRing A][IsDomain A]
+theorem kXc{k A:Type} [Field k][CommRing A][IsDomain A]
   [Algebra k A][Algebra.FiniteType k A]:
   ∃n:ℕ,ringKrullDim A=(n:WithBot ℕ∞)∧Algebra.trdeg k A=(n:Cardinal):=by
  obtain⟨n,g,hg_inj,hg_fin⟩:=exists_finite_inj_algHom_of_fg k A
@@ -959,7 +959,7 @@ theorem affine_dimension{k A:Type} [Field k][CommRing A][IsDomain A]
  · have h:=trdeg_add_eq k B (A:=A)
    rw[trdeg_eq_zero (R:=B) (A:=A),add_zero] at h
    simpa[B,MvPolynomial.trdeg_of_isDomain] using h.symm
-theorem parameter_field_trdeg(k:Type)[Field k]:
+theorem kXP(k:Type)[Field k]:
   Algebra.trdeg k (FractionRing (MvPolynomial (Fin 2) k))=2:=by
  let P:=MvPolynomial (Fin 2) k
  let F:=FractionRing P
@@ -968,7 +968,7 @@ theorem parameter_field_trdeg(k:Type)[Field k]:
   (IsFractionRing.injective P F)
  rw[←trdeg_add_eq k P (A:=F),trdeg_eq_zero (R:=P) (A:=F),add_zero]
  simp[P]
-theorem affine_slice_dimension{k E A B:Type}
+theorem kXd{k E A B:Type}
   [Field k][Field E][CommRing A][CommRing B][IsDomain A][IsDomain B]
   [Algebra k E][Algebra k A][Algebra k B][Algebra E B][IsScalarTower k E B]
   [Algebra.FiniteType k A][Algebra.FiniteType E B]
@@ -981,8 +981,8 @@ theorem affine_slice_dimension{k E A B:Type}
  let:IsScalarTower k (Polynomial A) B:=IsScalarTower.of_algHom f
  have:FaithfulSMul (Polynomial A) B:=(faithfulSMul_iff_algebraMap_injective _ _).mpr hf
  have:Algebra.IsAlgebraic (Polynomial A) B:=hAlg
- obtain⟨n,hdimA,htrdegA⟩:=affine_dimension (k:=k) (A:=A)
- obtain⟨m,hdimB,htrdegB⟩:=affine_dimension (k:=E) (A:=B)
+ obtain⟨n,hdimA,htrdegA⟩:=kXc (k:=k) (A:=A)
+ obtain⟨m,hdimB,htrdegB⟩:=kXc (k:=E) (A:=B)
  have hn:n=d+1:=by exact_mod_cast hdimA.symm.trans hdim
  have hSlope:=trdeg_add_eq k A (A:=(Polynomial A))
  rw[htrdegA,Polynomial.trdeg_of_isDomain] at hSlope
@@ -992,19 +992,19 @@ theorem affine_slice_dimension{k E A B:Type}
  rw[hE,htrdegB, ←hSlice] at h
  have hm:(2+m:ℕ)=n+1:=by exact_mod_cast h
  rw[hdimB,show m=d by omega]
-end K1_14_2_2_7_4_1
+end kW8
 end
 section
-namespace K1_14_2_2_5_1
+namespace kW7
 noncomputable section
 open Polynomial
 variable{M E:Type*} [Field M][Field E][Algebra M E]
-def genericLine(x y:E):MvPolynomial (Fin 3) M →+* MvPolynomial (Fin 2) E:=
+def kXB(x y:E):MvPolynomial (Fin 3) M →+* MvPolynomial (Fin 2) E:=
  MvPolynomial.eval₂Hom (MvPolynomial.C.comp (algebraMap M E))
   ![MvPolynomial.X 0,MvPolynomial.X 1,
    MvPolynomial.C x+MvPolynomial.X 0*MvPolynomial.C y]
-private theorem algebraic_of_specialization(x y:E)(P:MvPolynomial (Fin 3) M)
-  (hP:genericLine x y P=0)(b:Fin 3→M)(hb:MvPolynomial.eval b P≠0):
+private theorem kXg(x y:E)(P:MvPolynomial (Fin 3) M)
+  (hP:kXB x y P=0)(b:Fin 3→M)(hb:MvPolynomial.eval b P≠0):
   IsAlgebraic M (x+algebraMap M E (b 0)*y):=by
  let f:MvPolynomial (Fin 3) M →+* (Polynomial M):=
   MvPolynomial.eval₂Hom C ![C (b 0),C (b 1),X]
@@ -1021,20 +1021,20 @@ private theorem algebraic_of_specialization(x y:E)(P:MvPolynomial (Fin 3) M)
   rw[←he,RingHom.comp_apply,hz,map_zero]
  let s:MvPolynomial (Fin 2) E →+* E:=
   MvPolynomial.eval ![algebraMap M E (b 0),algebraMap M E (b 1)]
- have hs:(aeval v).toRingHom.comp f=s.comp (genericLine x y):=by
+ have hs:(aeval v).toRingHom.comp f=s.comp (kXB x y):=by
   apply MvPolynomial.ringHom_ext
   · intro c
-    simp[f,s,genericLine]
+    simp[f,s,kXB]
   · intro i
-    fin_cases i<;>simp[f,s,genericLine,v]
+    fin_cases i<;>simp[f,s,kXB,v]
  refine⟨f P,hf, ?_⟩
  change ((aeval v).toRingHom.comp f) P=0
  rw[hs,RingHom.comp_apply,hP,map_zero]
-theorem genericLine_injective[Infinite M](x y:E)
+theorem kXC[Infinite M](x y:E)
   (ht:¬ (IsAlgebraic M x∧IsAlgebraic M y)):
-  Function.Injective (genericLine (M:=M) x y):=by
+  Function.Injective (kXB (M:=M) x y):=by
  classical
- apply(injective_iff_map_eq_zero (genericLine (M:=M) x y)).mpr
+ apply(injective_iff_map_eq_zero (kXB (M:=M) x y)).mpr
  intro P hP
  by_contra hp
  have hex (Q:MvPolynomial (Fin 3) M) (hQ:Q≠0):
@@ -1050,8 +1050,8 @@ theorem genericLine_injective[Infinite M](x y:E)
  obtain⟨d,hd⟩:=hex (P*(MvPolynomial.X 0-MvPolynomial.C (b 0))) (mul_ne_zero hp hlin)
  have hd':MvPolynomial.eval d P*(d 0-b 0)≠0:=by simpa using hd
  have hdb:=right_ne_zero_of_mul hd'
- have hb_alg:=algebraic_of_specialization x y P hP b hb
- have hd_alg:=algebraic_of_specialization x y P hP d (left_ne_zero_of_mul hd')
+ have hb_alg:=kXg x y P hP b hb
+ have hd_alg:=kXg x y P hP d (left_ne_zero_of_mul hd')
  have hdiff:IsAlgebraic M (algebraMap M E (d 0-b 0)*y):=by
   have h:=hd_alg.sub hb_alg
   convert h using 1
@@ -1067,25 +1067,25 @@ theorem genericLine_injective[Infinite M](x y:E)
   simpa using hb_alg.sub ((isAlgebraic_algebraMap (A:=E) (b 0)).mul hy)
  exact ht ⟨hx,hy⟩
 end
-end K1_14_2_2_5_1
+end kW7
 end
 section
 set_option autoImplicit false
 set_option maxHeartbeats 750000
-namespace K1_14_3R_3_1_3_1
+namespace kXa
 section
 open scoped BigOperators nonZeroDivisors
 open Module
-abbrev FrobeniusRing(A:Type) [CommRing A] (p n:ℕ) [ExpChar A p]:=
+abbrev kW2(A:Type) [CommRing A] (p n:ℕ) [ExpChar A p]:=
  (iterateFrobenius A p n).range
-def FrobeniusLattices(A:Type)[CommRing A]:Prop:=
+def kW1(A:Type)[CommRing A]:Prop:=
  ∀(p n:ℕ) [ExpChar A p] (w:Finset A),
-  ∃T:Submodule (FrobeniusRing A p n) A,T.FG∧(w:Set A)⊆T ∧
-   ∀(s:FrobeniusRing A p n) (a:A),s≠0→s•a∈T→a∈T
-theorem finite_normalization(A K L:Type)[CommRing A][IsDomain A]
+  ∃T:Submodule (kW2 A p n) A,T.FG∧(w:Set A)⊆T ∧
+   ∀(s:kW2 A p n) (a:A),s≠0→s•a∈T→a∈T
+theorem kXs(A K L:Type)[CommRing A][IsDomain A]
   [IsPrincipalIdealRing A][Field K][Field L][Algebra A K][IsFractionRing A K]
   [Algebra K L][Algebra A L][IsScalarTower A K L][FiniteDimensional K L]
-  (hA:FrobeniusLattices A):Module.Finite A (integralClosure A L):=by
+  (hA:kW1 A):Module.Finite A (integralClosure A L):=by
  classical
  let E:=separableClosure K L
  let B:=integralClosure A L
@@ -1102,7 +1102,7 @@ theorem finite_normalization(A K L:Type)[CommRing A][IsDomain A]
  have:ExpChar A p:=(algebraMap A L).expChar hAL p
  have:ExpChar E p:=(algebraMap E L).expChar (algebraMap E L).injective p
  let n:=IsPurelyInseparable.exponent E L
- let S:=FrobeniusRing A p n
+ let S:=kW2 A p n
  let σ:A →+* S:=(iterateFrobenius A p n).rangeRestrict
  let e:A ≃+* S:=RingEquiv.ofBijective σ
   ⟨fun _ _ h=>iterateFrobenius_inj A p n (congrArg Subtype.val h),
@@ -1189,12 +1189,12 @@ end
 section
 open Polynomial
 open scoped Polynomial
-theorem polynomial_frobenius_lattices(k:Type)[Field k]:FrobeniusLattices (Polynomial k):=by
+theorem kXR(k:Type)[Field k]:kW1 (Polynomial k):=by
  classical
  intro p n _ w
  have:ExpChar k p:=Polynomial.C.expChar Polynomial.C_injective p
  let R:=(iterateFrobenius k p n).fieldRange
- let S:=FrobeniusRing (Polynomial k) p n
+ let S:=kW2 (Polynomial k) p n
  let D:=w.biUnion fun a=>a.coeffs
  let K:=IntermediateField.adjoin R (D:Set k)
  let f:K →+* k:=K.subtype
@@ -1264,23 +1264,23 @@ theorem polynomial_frobenius_lattices(k:Type)[Field k]:FrobeniusLattices (Polyno
    apply mul_left_cancel₀ (show(s:(Polynomial k))≠0 from fun h=>hs0 (Subtype.ext h))
    rw[←hs', ←Polynomial.map_mul, ←ha',hb,hs']
 end
-end K1_14_3R_3_1_3_1
+end kXa
 end
 end ZMerged_Fast006
 section ZMerged_Fast012
 section Merged_Fast012
 set_option autoImplicit true
 section
-namespace K1_13_5_3
+namespace kW5
 noncomputable section
 open MvPolynomial
 open scoped BigOperators
-theorem mem_capped{F:Type*} [Field F](g:MvPolynomial (Fin 2) F){j r:ℕ}
+theorem kXL{F:Type*} [Field F](g:MvPolynomial (Fin 2) F){j r:ℕ}
   (hj:g.totalDegree≤j)(hr:g.degreeOf 1≤r):
   g∈restrictCappedDegree (Fin 2) F 1 j r:=by
  intro m hm
  exact⟨(le_totalDegree hm).trans hj,(monomial_le_degreeOf 1 hm).trans hr⟩
-theorem capped_cut_card{F:Type*} [Field F]{b c j r:ℕ}
+theorem kXh{F:Type*} [Field F]{b c j r:ℕ}
   (hb:0<b)(hc:0<c){g:MvPolynomial (Fin 2) F}
   (hg0:g≠0)(hprime:(Ideal.span {g}).IsPrime)
   (hg:g∈restrictCappedDegree (Fin 2) F 1 j r)
@@ -1338,18 +1338,18 @@ theorem capped_cut_card{F:Type*} [Field F]{b c j r:ℕ}
  rw[Finset.card_image_of_injective _ (monomialPoint_injective hE)] at h
  exact_mod_cast h.trans (affineDegree_comap_cappedDegree_span_singleton_le hb hc hg0 hg)
 end
-end K1_13_5_3
+end kW5
 end
 section
 set_option autoImplicit false
 section
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
-namespace K1_11
+namespace kW4
 noncomputable section
 open MvPolynomial Finset
 variable{F:Type*} [Field F]
-theorem eq_zero_of_many_contacts{ι:Type*}(S:Finset ι)(x:ι→F)
+theorem kXm{ι:Type*}(S:Finset ι)(x:ι→F)
   (hx:Function.Injective x)(m:ℕ)(Q:Polynomial F)
   (hcontact:∀i∈S,(Polynomial.X-Polynomial.C (x i))^m∣Q)
   (hdeg:Q.natDegree<m*S.card):Q=0:=by
@@ -1369,60 +1369,60 @@ theorem eq_zero_of_many_contacts{ι:Type*}(S:Finset ι)(x:ι→F)
   Finset.sum_const,smul_eq_mul] at hd
  nlinarith
 end
-end K1_11
+end kW4
 end
 section
 set_option maxHeartbeats 1000000
 section
-namespace K1_14
+namespace a6C
 noncomputable section
 open MvPolynomial Finset
 variable{F:Type*} [Field F]
-def graphExponent(p:ℕ)(e:Fin 2 →₀ ℕ):ℕ:=e 0+p*e 1
-def frobeniusGraph(p:ℕ):MvPolynomial (Fin 2) F →ₐ[F] Polynomial F:=
+def kXD(p:ℕ)(e:Fin 2 →₀ ℕ):ℕ:=e 0+p*e 1
+def kXv(p:ℕ):MvPolynomial (Fin 2) F →ₐ[F] Polynomial F:=
  aeval ![Polynomial.X,Polynomial.X^p]
-theorem graphExponent_injOn(p:ℕ)(hp:0<p):
-  Set.InjOn (graphExponent p) {e:Fin 2 →₀ ℕ | e 0<p}:=by
+theorem kXE(p:ℕ)(hp:0<p):
+  Set.InjOn (kXD p) {e:Fin 2 →₀ ℕ | e 0<p}:=by
  intro e he f hf h
  have hm:=congrArg (fun n:ℕ=>n%p) h
- simp only[graphExponent,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt he,Nat.mod_eq_of_lt hf] at hm
- have hmul:p*e 1=p*f 1:=by unfold graphExponent at h;omega
+ simp only[kXD,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt he,Nat.mod_eq_of_lt hf] at hm
+ have hmul:p*e 1=p*f 1:=by unfold kXD at h;omega
  have h1:e 1=f 1:=Nat.eq_of_mul_eq_mul_left hp hmul
  ext i
  fin_cases i<;>assumption
-theorem frobeniusGraph_monomial(p:ℕ)(e:Fin 2 →₀ ℕ)(a:F):
-  frobeniusGraph p (monomial e a)=Polynomial.monomial (graphExponent p e) a:=by
- rw[frobeniusGraph,aeval_monomial]
- simp[Finsupp.prod_fintype,Fin.prod_univ_succ,graphExponent,←pow_mul,←pow_add,Polynomial.C_mul_X_pow_eq_monomial]
-theorem frobeniusGraph_coeff(p:ℕ)(hp:0<p)(Q:MvPolynomial (Fin 2) F)
+theorem kXy(p:ℕ)(e:Fin 2 →₀ ℕ)(a:F):
+  kXv p (monomial e a)=Polynomial.monomial (kXD p e) a:=by
+ rw[kXv,aeval_monomial]
+ simp[Finsupp.prod_fintype,Fin.prod_univ_succ,kXD,←pow_mul,←pow_add,Polynomial.C_mul_X_pow_eq_monomial]
+theorem kXw(p:ℕ)(hp:0<p)(Q:MvPolynomial (Fin 2) F)
   (hdegree:Q.degreeOf 0<p)(e:Fin 2 →₀ ℕ)(he:e∈Q.support):
-  (frobeniusGraph p Q).coeff (graphExponent p e)=Q.coeff e:=by
+  (kXv p Q).coeff (kXD p e)=Q.coeff e:=by
  classical
- have hex:frobeniusGraph p Q=∑f∈Q.support,Polynomial.monomial (graphExponent p f) (Q.coeff f):=by
+ have hex:kXv p Q=∑f∈Q.support,Polynomial.monomial (kXD p f) (Q.coeff f):=by
   conv_lhs=>rw[Q.as_sum]
-  simp only[map_sum,frobeniusGraph_monomial]
+  simp only[map_sum,kXy]
  rw[hex,Polynomial.finsetSum_coeff]
- trans ((Polynomial.monomial (graphExponent p e) (Q.coeff e)).coeff (graphExponent p e))
+ trans ((Polynomial.monomial (kXD p e) (Q.coeff e)).coeff (kXD p e))
  · apply Finset.sum_eq_single_of_mem e he
    intro f hf hfe
    rw[Polynomial.coeff_monomial,Finsupp.single_apply,ite_eq_right]
    intro h
    apply hfe
-   apply graphExponent_injOn p hp
+   apply kXE p hp
    · exact(le_degreeOf_of_mem_support 0 hf).trans_lt hdegree
    · exact(le_degreeOf_of_mem_support 0 he).trans_lt hdegree
    · exact h
  · simp
-theorem frobeniusGraph_ne_zero(p:ℕ)(hp:0<p)(Q:MvPolynomial (Fin 2) F)
-  (hQ:Q≠0)(hdegree:Q.degreeOf 0<p):frobeniusGraph p Q≠0:=by
+theorem kXz(p:ℕ)(hp:0<p)(Q:MvPolynomial (Fin 2) F)
+  (hQ:Q≠0)(hdegree:Q.degreeOf 0<p):kXv p Q≠0:=by
  obtain⟨e,he⟩:=support_nonempty.mpr hQ
  intro hz
- have hh:=frobeniusGraph_coeff p hp Q hdegree e he
+ have hh:=kXw p hp Q hdegree e he
  rw[hz,Polynomial.coeff_zero] at hh
  exact(mem_support_iff.mp he) hh.symm
-theorem frobeniusGraph_degree(p a b:ℕ)(Q:MvPolynomial (Fin 2) F)
+theorem kXx(p a b:ℕ)(Q:MvPolynomial (Fin 2) F)
   (hA:Q.degreeOf 0≤a)(hB:Q.degreeOf 1≤b):
-  (frobeniusGraph p Q).natDegree≤a+p*b:=by
+  (kXv p Q).natDegree≤a+p*b:=by
  apply(natDegree_aeval_le_weightedTotalDegree ![Polynomial.X,Polynomial.X^p] Q).trans
  apply Finset.sup_le
  intro e he
@@ -1430,82 +1430,82 @@ theorem frobeniusGraph_degree(p a b:ℕ)(Q:MvPolynomial (Fin 2) F)
  have h1:=(le_degreeOf_of_mem_support 1 he).trans hB
  simp[Finsupp.weight_apply,Finsupp.sum_fintype,Fin.sum_univ_succ,smul_eq_mul]
  nlinarith
-theorem frobenius_coefficient_exception_count(p a b:ℕ)(hp:0<p)
+theorem kXA(p a b:ℕ)(hp:0<p)
   (Q:MvPolynomial (Fin 2) F)(hQ:Q≠0)(hA:Q.degreeOf 0≤a)(ha:a<p)
   (hB:Q.degreeOf 1≤b)(Γ:Finset F)
   (hΓ:∀γ∈Γ,MvPolynomial.eval ![γ,γ^p] Q=0):Γ.card≤a+p*b:=by
- have hn:=frobeniusGraph_ne_zero p hp Q hQ (hA.trans_lt ha)
- have hcard:Γ.card≤(frobeniusGraph p Q).natDegree:=by
+ have hn:=kXz p hp Q hQ (hA.trans_lt ha)
+ have hcard:Γ.card≤(kXv p Q).natDegree:=by
   apply Polynomial.card_le_degree_of_subset_roots
   intro γ hγ
   apply(Polynomial.mem_roots hn).mpr
-  have he:(frobeniusGraph p Q).eval γ=MvPolynomial.eval ![γ,γ^p] Q:=by
-   have hmap:(Polynomial.evalRingHom γ).comp (frobeniusGraph (F:=F) p).toRingHom=
+  have he:(kXv p Q).eval γ=MvPolynomial.eval ![γ,γ^p] Q:=by
+   have hmap:(Polynomial.evalRingHom γ).comp (kXv (F:=F) p).toRingHom=
      MvPolynomial.eval ![γ,γ^p]:=by
     apply MvPolynomial.ringHom_ext
     · intro c
-      simp[frobeniusGraph]
+      simp[kXv]
     · intro i
-      fin_cases i<;>simp[frobeniusGraph]
+      fin_cases i<;>simp[kXv]
    exact RingHom.congr_fun hmap Q
-  change (frobeniusGraph p Q).eval γ=0
+  change (kXv p Q).eval γ=0
   rw[he]
   exact hΓ γ hγ
- exact hcard.trans (frobeniusGraph_degree p a b Q hA hB)
+ exact hcard.trans (kXx p a b Q hA hB)
 end
-end K1_14
+end a6C
 end
 section
-namespace K1_10
+namespace kW3
 noncomputable section
 open MvPolynomial Finset
 variable{F:Type*} [Field F]
-def graphExponent(p:ℕ)(e:Fin 2 →₀ ℕ):ℕ:=e 0+p*e 1
-def frobeniusGraph(p:ℕ):MvPolynomial (Fin 2) F →ₐ[F] Polynomial F:=
+def kXD(p:ℕ)(e:Fin 2 →₀ ℕ):ℕ:=e 0+p*e 1
+def kXv(p:ℕ):MvPolynomial (Fin 2) F →ₐ[F] Polynomial F:=
  aeval ![Polynomial.X,Polynomial.X^p]
-theorem graphExponent_injOn(p:ℕ)(hp:0<p):
-  Set.InjOn (graphExponent p) {e:Fin 2 →₀ ℕ | e 0<p}:=by
+theorem kXE(p:ℕ)(hp:0<p):
+  Set.InjOn (kXD p) {e:Fin 2 →₀ ℕ | e 0<p}:=by
  intro e he f hf h
  have hm:=congrArg (fun n:ℕ=>n%p) h
- simp only[graphExponent,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt he,Nat.mod_eq_of_lt hf] at hm
- have hmul:p*e 1=p*f 1:=by unfold graphExponent at h;omega
+ simp only[kXD,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt he,Nat.mod_eq_of_lt hf] at hm
+ have hmul:p*e 1=p*f 1:=by unfold kXD at h;omega
  have h1:e 1=f 1:=Nat.eq_of_mul_eq_mul_left hp hmul
  ext i
  fin_cases i<;>assumption
-theorem frobeniusGraph_monomial(p:ℕ)(e:Fin 2 →₀ ℕ)(a:F):
-  frobeniusGraph p (monomial e a)=Polynomial.monomial (graphExponent p e) a:=by
- rw[frobeniusGraph,aeval_monomial]
- simp[Finsupp.prod_fintype,Fin.prod_univ_succ,graphExponent,←pow_mul,←pow_add,Polynomial.C_mul_X_pow_eq_monomial]
-theorem frobeniusGraph_coeff(p:ℕ)(hp:0<p)(Q:MvPolynomial (Fin 2) F)
+theorem kXy(p:ℕ)(e:Fin 2 →₀ ℕ)(a:F):
+  kXv p (monomial e a)=Polynomial.monomial (kXD p e) a:=by
+ rw[kXv,aeval_monomial]
+ simp[Finsupp.prod_fintype,Fin.prod_univ_succ,kXD,←pow_mul,←pow_add,Polynomial.C_mul_X_pow_eq_monomial]
+theorem kXw(p:ℕ)(hp:0<p)(Q:MvPolynomial (Fin 2) F)
   (hdegree:Q.degreeOf 0<p)(e:Fin 2 →₀ ℕ)(he:e∈Q.support):
-  (frobeniusGraph p Q).coeff (graphExponent p e)=Q.coeff e:=by
+  (kXv p Q).coeff (kXD p e)=Q.coeff e:=by
  classical
- have hex:frobeniusGraph p Q=∑f∈Q.support,Polynomial.monomial (graphExponent p f) (Q.coeff f):=by
+ have hex:kXv p Q=∑f∈Q.support,Polynomial.monomial (kXD p f) (Q.coeff f):=by
   conv_lhs=>rw[Q.as_sum]
-  simp only[map_sum,frobeniusGraph_monomial]
+  simp only[map_sum,kXy]
  rw[hex,Polynomial.finsetSum_coeff]
- trans ((Polynomial.monomial (graphExponent p e) (Q.coeff e)).coeff (graphExponent p e))
+ trans ((Polynomial.monomial (kXD p e) (Q.coeff e)).coeff (kXD p e))
  · apply Finset.sum_eq_single_of_mem e he
    intro f hf hfe
-   have hdistinct:graphExponent p f≠graphExponent p e:=by
+   have hdistinct:kXD p f≠kXD p e:=by
     intro h
     apply hfe
-    apply graphExponent_injOn p hp
+    apply kXE p hp
     · exact(le_degreeOf_of_mem_support 0 hf).trans_lt hdegree
     · exact(le_degreeOf_of_mem_support 0 he).trans_lt hdegree
     · exact h
    simp[Polynomial.coeff_monomial,hdistinct]
  · simp
-theorem frobeniusGraph_ne_zero(p:ℕ)(hp:0<p)(Q:MvPolynomial (Fin 2) F)
-  (hQ:Q≠0)(hdegree:Q.degreeOf 0<p):frobeniusGraph p Q≠0:=by
+theorem kXz(p:ℕ)(hp:0<p)(Q:MvPolynomial (Fin 2) F)
+  (hQ:Q≠0)(hdegree:Q.degreeOf 0<p):kXv p Q≠0:=by
  obtain⟨e,he⟩:=support_nonempty.mpr hQ
  intro hz
- have hh:=frobeniusGraph_coeff p hp Q hdegree e he
+ have hh:=kXw p hp Q hdegree e he
  rw[hz,Polynomial.coeff_zero] at hh
  exact(mem_support_iff.mp he) hh.symm
-theorem frobeniusGraph_degree(p a b:ℕ)(Q:MvPolynomial (Fin 2) F)
+theorem kXx(p a b:ℕ)(Q:MvPolynomial (Fin 2) F)
   (hA:Q.degreeOf 0≤a)(hB:Q.degreeOf 1≤b):
-  (frobeniusGraph p Q).natDegree≤a+p*b:=by
+  (kXv p Q).natDegree≤a+p*b:=by
  apply(natDegree_aeval_le_weightedTotalDegree ![Polynomial.X,Polynomial.X^p] Q).trans
  apply Finset.sup_le
  intro e he
@@ -1513,38 +1513,38 @@ theorem frobeniusGraph_degree(p a b:ℕ)(Q:MvPolynomial (Fin 2) F)
  have h1:=(le_degreeOf_of_mem_support 1 he).trans hB
  simp[Finsupp.weight_apply,Finsupp.sum_fintype,Fin.sum_univ_succ,smul_eq_mul]
  nlinarith
-theorem frobenius_coefficient_exception_count(p a b:ℕ)(hp:0<p)
+theorem kXA(p a b:ℕ)(hp:0<p)
   (Q:MvPolynomial (Fin 2) F)(hQ:Q≠0)(hA:Q.degreeOf 0≤a)(ha:a<p)
   (hB:Q.degreeOf 1≤b)(Γ:Finset F)
   (hΓ:∀γ∈Γ,MvPolynomial.eval ![γ,γ^p] Q=0):Γ.card≤a+p*b:=by
- have hn:=frobeniusGraph_ne_zero p hp Q hQ (hA.trans_lt ha)
- have hcard:Γ.card≤(frobeniusGraph p Q).natDegree:=by
+ have hn:=kXz p hp Q hQ (hA.trans_lt ha)
+ have hcard:Γ.card≤(kXv p Q).natDegree:=by
   apply Polynomial.card_le_degree_of_subset_roots
   intro γ hγ
   apply(Polynomial.mem_roots hn).mpr
-  have he:(frobeniusGraph p Q).eval γ=MvPolynomial.eval ![γ,γ^p] Q:=by
-   have hmap:(Polynomial.evalRingHom γ).comp (frobeniusGraph (F:=F) p).toRingHom=
+  have he:(kXv p Q).eval γ=MvPolynomial.eval ![γ,γ^p] Q:=by
+   have hmap:(Polynomial.evalRingHom γ).comp (kXv (F:=F) p).toRingHom=
      MvPolynomial.eval ![γ,γ^p]:=by
     apply MvPolynomial.ringHom_ext
     · intro c
-      simp[frobeniusGraph]
+      simp[kXv]
     · intro i
-      fin_cases i<;>simp[frobeniusGraph]
+      fin_cases i<;>simp[kXv]
    exact RingHom.congr_fun hmap Q
-  change (frobeniusGraph p Q).eval γ=0
+  change (kXv p Q).eval γ=0
   rw[he]
   exact hΓ γ hγ
- exact hcard.trans (frobeniusGraph_degree p a b Q hA hB)
+ exact hcard.trans (kXx p a b Q hA hB)
 end
-end K1_10
+end kW3
 end
 end
 end
-namespace K1_14_2_2_4_4
+namespace kW6
 noncomputable section
 open IsLocalRing
 section
-theorem linear_length{R:Type*} [CommRing R][IsLocalRing R][IsNoetherianRing R]
+theorem kXK{R:Type*} [CommRing R][IsLocalRing R][IsNoetherianRing R]
   {x f g:R}{n:ℕ}(hx:x∈maximalIdeal R)
   (hd:1<(maximalIdeal R).height)
   (hf:f∈(maximalIdeal R)^n⊔Ideal.span {x})
@@ -1588,28 +1588,28 @@ theorem linear_length{R:Type*} [CommRing R][IsLocalRing R][IsNoetherianRing R]
 def triangle:ℕ→ℕ
  | 0=>0
  | k+1=>triangle k+(k+1)
-private theorem two_mul_triangle(k:ℕ):2*triangle k=k*(k+1):=by
+private theorem kX7(k:ℕ):2*triangle k=k*(k+1):=by
  induction k with
  | zero=>rfl
  | succ k ih=>
    change 2*(triangle k+(k+1))=(k+1)*(k+1+1)
    nlinarith
-private theorem triangle_truncation(k:ℕ):
+private theorem kX6(k:ℕ):
   triangle (k+k+1)=(k+1)^2+(triangle k+triangle k):=by
- have h:=two_mul_triangle k
- have H:=two_mul_triangle (k+k+1)
+ have h:=kX7 k
+ have H:=kX7 (k+k+1)
  nlinarith
-def multiplyToQuotient{R:Type*} [CommRing R](A B:Ideal R)(x:R)
+def kXM{R:Type*} [CommRing R](A B:Ideal R)(x:R)
   (hx:∀r∈A,r*x∈B):(R ⧸ A) →ₗ[R] (R ⧸ B):=
  A.liftQ ((LinearMap.id:R →ₗ[R] R).smulRight (Ideal.Quotient.mk B x)) (by
   intro r hr
   simpa[Algebra.smul_def, ←map_mul,Ideal.Quotient.eq_zero_iff_mem] using hx r hr)
-theorem multiplyToQuotient_mk{R:Type*} [CommRing R](A B:Ideal R)(x:R)
+theorem kXN{R:Type*} [CommRing R](A B:Ideal R)(x:R)
   (hx:∀r∈A,r*x∈B)(r:R):
-  multiplyToQuotient A B x hx (Ideal.Quotient.mk A r)=Ideal.Quotient.mk B (r*x):=by
+  kXM A B x hx (Ideal.Quotient.mk A r)=Ideal.Quotient.mk B (r*x):=by
  change r•Ideal.Quotient.mk B x=_
  simp[Algebra.smul_def]
-theorem square_length_of_hilbert{R:Type*} [CommRing R](m:Ideal R)
+theorem kX3{R:Type*} [CommRing R](m:Ideal R)
   (hh:∀i,Module.length R (R ⧸ m^i)=(triangle i:ℕ∞))
   {f g:R}{n:ℕ}(hn:0<n)(hf:f∈m^n)(hg:g∈m^n):
   (↑(n^2:ℕ):ℕ∞)≤Module.length R (R ⧸ Ideal.span {f,g}):=by
@@ -1620,8 +1620,8 @@ theorem square_length_of_hilbert{R:Type*} [CommRing R](m:Ideal R)
    r*x∈T:=by
   have h:=Ideal.mul_mem_mul hr hx
   rwa[←pow_add, ←Nat.add_assoc] at h
- let F:=multiplyToQuotient (m^k) T f (hmul f hf)
- let G:=multiplyToQuotient (m^k) T g (hmul g hg)
+ let F:=kXM (m^k) T f (hmul f hf)
+ let G:=kXM (m^k) T g (hmul g hg)
  let H:=LinearMap.coprod F G
  let q:=Submodule.factor (show(T:Submodule R R)≤T⊔J from le_sup_left)
  have hker:LinearMap.ker q=LinearMap.range H:=by
@@ -1634,13 +1634,13 @@ theorem square_length_of_hilbert{R:Type*} [CommRing R](m:Ideal R)
     obtain⟨a,ha,b,hb,rfl⟩:=Submodule.mem_sup.mp hz
     obtain⟨c,d,rfl⟩:=Ideal.mem_span_pair.mp hb
     refine⟨(Ideal.Quotient.mk _ c,Ideal.Quotient.mk _ d), ?_⟩
-    simp[H,F,G,multiplyToQuotient_mk,map_add,
+    simp[H,F,G,kXN,map_add,
      Ideal.Quotient.eq_zero_iff_mem.mpr ha]
   · rintro ⟨⟨c,d⟩,he⟩
     obtain⟨c,rfl⟩:=Ideal.Quotient.mk_surjective c
     obtain⟨d,rfl⟩:=Ideal.Quotient.mk_surjective d
     have he':Ideal.Quotient.mk T (c*f+d*g)=Ideal.Quotient.mk T z:=by
-     simpa[H,F,G,multiplyToQuotient_mk,map_add] using he
+     simpa[H,F,G,kXN,map_add] using he
     rw[Ideal.Quotient.eq] at he'
     have hz:z=(-(c*f+d*g-z))+(c*f+d*g):=by ring
     rw[hz]
@@ -1653,7 +1653,7 @@ theorem square_length_of_hilbert{R:Type*} [CommRing R](m:Ideal R)
  rw[←hker,Module.length_prod,hh] at hsmall
  have hsum:(↑((k+1)^2:ℕ):ℕ∞)+((triangle k:ℕ∞)+triangle k) ≤
    Module.length R (R ⧸ (T⊔J:Ideal R))+((triangle k:ℕ∞)+triangle k):=by
-  rw[←Nat.cast_add, ←Nat.cast_add, ←triangle_truncation, ←hh]
+  rw[←Nat.cast_add, ←Nat.cast_add, ←kX6, ←hh]
   change Module.length R (R ⧸ T)≤_
   rw[hq,Nat.cast_add,add_comm (Module.length R ↥(LinearMap.ker q))]
   exact add_le_add_right hsmall _
@@ -1662,11 +1662,11 @@ theorem square_length_of_hilbert{R:Type*} [CommRing R](m:Ideal R)
    (Submodule.factor_surjective _))
 end
 section
-private theorem length_of_colon{R:Type*} [CommRing R](A B:Ideal R)(x:R)
+private theorem kXJ{R:Type*} [CommRing R](A B:Ideal R)(x:R)
   (h:∀r,r*x∈B↔r∈A):
   Module.length R (R ⧸ B) =
    Module.length R (R ⧸ A)+Module.length R (R ⧸ (B⊔Ideal.span {x}:Ideal R)):=by
- let f:=multiplyToQuotient A B x (fun r hr=>(h r).mpr hr)
+ let f:=kXM A B x (fun r hr=>(h r).mpr hr)
  let q:=Submodule.factor (show(B:Submodule R R)≤B⊔Ideal.span {x} from le_sup_left)
  have hfi:Function.Injective f:=by
   apply(LinearMap.ker_eq_bot).mp
@@ -1675,7 +1675,7 @@ private theorem length_of_colon{R:Type*} [CommRing R](A B:Ideal R)(x:R)
   obtain⟨u,rfl⟩:=Ideal.Quotient.mk_surjective u
   change f (Ideal.Quotient.mk A u)=0 at hu
   rw[show f (Ideal.Quotient.mk A u)=Ideal.Quotient.mk B (u*x) from
-   multiplyToQuotient_mk _ _ _ _ _,Ideal.Quotient.eq_zero_iff_mem] at hu
+   kXN _ _ _ _ _,Ideal.Quotient.eq_zero_iff_mem] at hu
   change Ideal.Quotient.mk A u=0
   exact Ideal.Quotient.eq_zero_iff_mem.mpr ((h u).mp hu)
  have hqf:Function.Exact f q:=by
@@ -1690,16 +1690,16 @@ private theorem length_of_colon{R:Type*} [CommRing R](A B:Ideal R)(x:R)
     obtain⟨a,ha,b,hb,rfl⟩:=Submodule.mem_sup.mp hu
     obtain⟨c,rfl⟩:=Ideal.mem_span_singleton.mp hb
     refine⟨Ideal.Quotient.mk A c, ?_⟩
-    simp[f,multiplyToQuotient_mk,map_add,Ideal.Quotient.eq_zero_iff_mem.mpr ha,mul_comm]
+    simp[f,kXN,map_add,Ideal.Quotient.eq_zero_iff_mem.mpr ha,mul_comm]
   · rintro ⟨z,hz⟩
     obtain⟨z,rfl⟩:=Ideal.Quotient.mk_surjective z
     have hz':=Ideal.Quotient.eq.mp
-     (hz.symm.trans (multiplyToQuotient_mk A B x (fun r hr=>(h r).mpr hr) z))
+     (hz.symm.trans (kXN A B x (fun r hr=>(h r).mpr hr) z))
     have hs:=(B⊔Ideal.span {x}).add_mem (Ideal.mem_sup_left hz')
      (Ideal.mem_sup_right (Ideal.mem_span_singleton.mpr ⟨z,mul_comm _ _⟩))
     rwa[sub_add_cancel] at hs
  exact Module.length_eq_add_of_exact f q hfi (Submodule.factor_surjective _) hqf
-private theorem power_decompose{R:Type*} [CommRing R]
+private theorem kXS{R:Type*} [CommRing R]
   {m X Y:Ideal R}(h:m=X⊔Y)(k:ℕ):
   m^(k+1)=X*m^k⊔Y^(k+1):=by
  have hX:X≤ m:=h ▸ le_sup_left
@@ -1727,7 +1727,7 @@ private theorem power_decompose{R:Type*} [CommRing R]
         X*m^(k+1)≤ m*m^(k+1):=Ideal.mul_mono hX le_rfl
         _=m^(k+1+1):=(pow_succ' _ _).symm
      · exact pow_le_pow_left' hY _
-private theorem quotient_length_two_generators{R:Type*} [CommRing R][IsLocalRing R]
+private theorem kXY{R:Type*} [CommRing R][IsLocalRing R]
   [IsDomain R]{x y:R}(hx:x≠0)(hprime:(Ideal.span {x}:Ideal R).IsPrime)
   (hy:y∉(Ideal.span {x}:Ideal R))
   (hmax:maximalIdeal R=(Ideal.span {x}:Ideal R)⊔Ideal.span {y})(k:ℕ):
@@ -1748,12 +1748,12 @@ private theorem quotient_length_two_generators{R:Type*} [CommRing R][IsLocalRing
   cases i with
   | zero=>simp
   | succ i=>
-    rw[power_decompose hmax, ←sup_assoc,
+    rw[kXS hmax, ←sup_assoc,
      sup_eq_left.mpr (Ideal.mul_le_left:X*m^i≤X)]
  have hcolonX (i:ℕ) (r:R):r*x∈m^(i+1)↔r∈m^i:=by
   constructor
   · intro h
-    rw[power_decompose hmax] at h
+    rw[kXS hmax] at h
     obtain⟨a,ha,b,hb,hab⟩:=Submodule.mem_sup.mp h
     obtain⟨c,hc,rfl⟩:=Ideal.mem_span_singleton_mul.mp ha
     rw[Ideal.span_singleton_pow] at hb
@@ -1816,14 +1816,14 @@ private theorem quotient_length_two_generators{R:Type*} [CommRing R][IsLocalRing
     have he:(X⊔Y^(i+1))⊔Y=m:=by
      rw[sup_assoc,sup_eq_right.mpr (Ideal.pow_le_pow_right (show 1≤ i+1 by omega)
       |>.trans_eq (pow_one Y)), ←hmax]
-    rw[length_of_colon _ _ y (hcolonY i),ih,he,hm_one,Nat.cast_succ]
+    rw[kXJ _ _ y (hcolonY i),ih,he,hm_one,Nat.cast_succ]
  induction k with
  | zero=>simp[triangle]
  | succ k ih=>
    change Module.length R (R ⧸ m^(k+1))=_
-   rw[length_of_colon _ _ x (hcolonX k),ih,sup_comm,hpow,hYLength,triangle]
+   rw[kXJ _ _ x (hcolonX k),ih,sup_comm,hpow,hYLength,triangle]
    simp only[Nat.cast_add,Nat.cast_succ]
-theorem regular_surface_hilbert{R:Type*} [CommRing R][IsDomain R]
+theorem kX1{R:Type*} [CommRing R][IsDomain R]
   [UniqueFactorizationMonoid R][IsRegularLocalRing R](hd:ringKrullDim R=2)(i:ℕ):
   Module.length R (R ⧸ (maximalIdeal R)^i)=(triangle i:ℕ∞):=by
  classical
@@ -1864,14 +1864,14 @@ theorem regular_surface_hilbert{R:Type*} [CommRing R][IsDomain R]
    apply hx'
    simpa[←hab,pow_two] using Ideal.mul_mem_mul
     ((mem_maximalIdeal _).mpr hn.1) ((mem_maximalIdeal _).mpr hn.2)⟩
- exact quotient_length_two_generators hp.ne_zero ((Ideal.span_singleton_prime hp.ne_zero).mpr hp) hy' hmax i
+ exact kXY hp.ne_zero ((Ideal.span_singleton_prime hp.ne_zero).mpr hp) hy' hmax i
 end
 end
-end K1_14_2_2_4_4
+end kW6
 section
-namespace Sol1
+namespace ieN
 open Finset Module
-theorem exists_avoiding_subspaces_card_le
+theorem kXn
   {K V I:Type*} [Field K][Fintype K][AddCommGroup V][Module K V]
   [Fintype V][FiniteDimensional K V]
   (s:Finset I)(p:I→ Submodule K V)
@@ -1926,7 +1926,7 @@ theorem exists_avoiding_subspaces_card_le
  apply hvU
  exact Finset.mem_biUnion.mpr ⟨i,hi,Finset.mem_erase.mpr
   ⟨(Finset.mem_erase.mp hv).1,by simpa[A] using hvp⟩⟩
-theorem exists_row_projection
+theorem kXr
   {K I R:Type*} [Field K][Fintype K][Fintype R]
   (s:Finset I)(v:I→R→K)
   (hv:∀i∈s,v i≠0)(hs:s.card≤Fintype.card K):
@@ -1946,43 +1946,43 @@ theorem exists_row_projection
   have hz:(Pi.single j 1:R→K)∈LinearMap.ker (f i):=by rw[htop];trivial
   change f i (Pi.single j 1)=0 at hz
   exact hj (heval.symm.trans hz)
- obtain⟨lambda,hlambda⟩:=exists_avoiding_subspaces_card_le s
+ obtain⟨lambda,hlambda⟩:=kXn s
   (fun i=>LinearMap.ker (f i)) hp hs
  exact⟨lambda,by simpa[f] using hlambda⟩
-end Sol1
+end ieN
 end
 section
-namespace Sol1.FiniteRowProjection
+namespace ieN.ieF
 noncomputable section
 open scoped BigOperators
 variable{K I R:Type*} [Field K][Fintype K][Fintype R]
 def project(lambda:R→K)(f:I→R→K):I→K:=
  fun i↦ ∑r,lambda r*f i r
 omit [Field K] [Fintype K] [Fintype R] in
-private theorem exists_coordinate_ne{f g:I→R→K}(hne:f≠g):
+private theorem kXo{f g:I→R→K}(hne:f≠g):
   ∃i,f i≠g i:=by
  by_contra h
  push Not at h
  exact hne (funext h)
-theorem exists_project_injective(P:Finset (I→R→K))
+theorem kXp(P:Finset (I→R→K))
   (hroom:P.card^2≤Fintype.card K):
   ∃lambda:R→K,Set.InjOn (project (I:=I) lambda) (P:Set (I→R→K)):=by
  classical
  let pairs:=(P.product P).filter fun fg↦fg.1≠fg.2
  let coordinate:pairs→I:=fun fg↦
-  Classical.choose (exists_coordinate_ne (Finset.mem_filter.mp fg.property).2)
+  Classical.choose (kXo (Finset.mem_filter.mp fg.property).2)
  let residual:pairs→R→K:=fun fg↦fg.val.1 (coordinate fg)-fg.val.2 (coordinate fg)
  have hresidual:∀fg:pairs,residual fg≠0:=by
   intro fg
   exact sub_ne_zero.mpr (Classical.choose_spec
-   (exists_coordinate_ne (Finset.mem_filter.mp fg.property).2))
+   (kXo (Finset.mem_filter.mp fg.property).2))
  have hpairs:(Finset.univ:Finset pairs).card≤Fintype.card K:=by
   rw[Finset.card_univ,Fintype.card_coe]
   calc
    pairs.card≤(P.product P).card:=Finset.card_filter_le _ _
    _=P.card^2:=by simp[pow_two]
    _≤Fintype.card K:=hroom
- obtain⟨lambda,hlambda⟩:=Sol1.exists_row_projection
+ obtain⟨lambda,hlambda⟩:=ieN.kXr
   (Finset.univ:Finset pairs) residual (fun fg _↦hresidual fg) hpairs
  refine⟨lambda, ?_⟩
  intro f hf g hg heq
@@ -1995,7 +1995,7 @@ theorem exists_project_injective(P:Finset (I→R→K))
  change (∑r,lambda r*(f (coordinate fg) r-g (coordinate fg) r))=0
  simpa only[mul_sub,Finset.sum_sub_distrib] using sub_eq_zero.mpr he
 omit [Fintype K] in
-theorem project_mem(C:Submodule K (I→K))(lambda:R→K)
+theorem kXT(C:Submodule K (I→K))(lambda:R→K)
   (f:I→R→K)(hf:∀r,(fun i↦f i r)∈C):project lambda f∈C:=by
  classical
  have hm:(∑r,lambda r•(fun i↦f i r))∈C:=
@@ -2006,58 +2006,58 @@ theorem project_mem(C:Submodule K (I→K))(lambda:R→K)
  rw[heq]
  exact hm
 open Classical in
-def agreementCard[Fintype I]{A:Type*}(f w:I→ A):ℕ:=
+def ieO[Fintype I]{A:Type*}(f w:I→ A):ℕ:=
  (Finset.univ.filter fun i↦f i=w i).card
 omit [Field K] [Fintype K] [Fintype R] in
-theorem agreementCard_mono[Fintype I]{A B:Type*}
+theorem kXf[Fintype I]{A B:Type*}
   (f w:I→ A)(g z:I→B)(h:∀i,f i=w i→ g i=z i):
-  agreementCard f w≤agreementCard g z:=by
+  ieO f w≤ ieO g z:=by
  classical
  apply Finset.card_le_card
  intro i hi
  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,h i (Finset.mem_filter.mp hi).2⟩
 omit [Fintype K] in
-theorem agreementCard_le_project[Fintype I](lambda:R→K)(f w:I→R→K):
-  agreementCard f w≤agreementCard (project lambda f) (project lambda w):=by
+theorem kXe[Fintype I](lambda:R→K)(f w:I→R→K):
+  ieO f w≤ ieO (project lambda f) (project lambda w):=by
  classical
- apply agreementCard_mono
+ apply kXf
  intro i he
  simp only[project,he]
-theorem finset_vector_list_card_le[Fintype I]
+theorem kXt[Fintype I]
   (C:Submodule K (I→K))(A B:ℕ)
   (hroom:(B+1)^2≤Fintype.card K)
   (hscalar:∀w:I→K, ∀P:Finset (I→K),
-   (∀f∈P,f∈C∧A≤agreementCard f w)→ P.card≤B)
+   (∀f∈P,f∈C∧A≤ ieO f w)→ P.card≤B)
   (w:I→R→K)(P:Finset (I→R→K))
-  (hP:∀f∈P,(∀r,(fun i↦f i r)∈C)∧A≤agreementCard f w):
+  (hP:∀f∈P,(∀r,(fun i↦f i r)∈C)∧A≤ ieO f w):
   P.card≤B:=by
  classical
- by_contra hlarge
+ by_contra abw
  have hsize:B+1≤P.card:=by omega
  obtain⟨Q,hQP,hQcard⟩:=Finset.exists_subset_card_eq hsize
- obtain⟨lambda,hinj⟩:=exists_project_injective Q (by simpa only[hQcard] using hroom)
+ obtain⟨lambda,hinj⟩:=kXp Q (by simpa only[hQcard] using hroom)
  have hprojected:∀f∈Q.image (project lambda),
-   f∈C∧A≤agreementCard f (project lambda w):=by
+   f∈C∧A≤ ieO f (project lambda w):=by
   intro f hf
   obtain⟨g,hg,rfl⟩:=Finset.mem_image.mp hf
   obtain⟨hcode,hagree⟩:=hP g (hQP hg)
-  exact⟨project_mem C lambda g hcode,
-   hagree.trans (agreementCard_le_project lambda g w)⟩
+  exact⟨kXT C lambda g hcode,
+   hagree.trans (kXe lambda g w)⟩
  have hbound:=hscalar (project lambda w) (Q.image (project lambda)) hprojected
  rw[Finset.card_image_of_injOn hinj,hQcard] at hbound
  omega
 end
-end Sol1.FiniteRowProjection
+end ieN.ieF
 end
 section
-namespace Sol1.C64
+namespace ieN.C64
 open Code LinearCode CoreDefinitions
 noncomputable section
 open scoped BigOperators
 set_option maxRecDepth 10000
 set_option maxHeartbeats 0
 variable{K I R:Type} [Field K][Fintype K][Fintype I][Fintype R]
-theorem exists_projected_bad_family(C D:ModuleCode I K K)(delta:ℝ)
+theorem kXq(C D:ModuleCode I K K)(delta:ℝ)
   (U:Fin 2→I→R→K)(hU:∀j r,(fun i↦U j i r)∈D)
   (S:Finset K)(hs:(S.card:ℕ∞)≤ENat.card K)
   (hbad:∀gamma∈S,IsMCA (AffineLineGenerator K) (C^⋈R) gamma U delta):
@@ -2085,7 +2085,7 @@ theorem exists_projected_bad_family(C D:ModuleCode I K K)(delta:ℝ)
     rw[Finset.sum_comm]
     exact Finset.sum_congr rfl fun j _↦Finset.sum_congr rfl fun r _↦smul_comm _ _ _
    rwa[hfun] at hcomb
-theorem restricted_interleaved_card_le(C D:ModuleCode I K K)(delta:ℝ)(B:ℕ)
+theorem ie1(C D:ModuleCode I K K)(delta:ℝ)(B:ℕ)
   (hroom:B+1≤Fintype.card K)
   (hscalar:∀V:Fin 2→I→K,(∀j,V j∈D)→ ∀S:Finset K,
    (∀gamma∈S,IsMCA (AffineLineGenerator K) C gamma V delta)→ S.card≤B)
@@ -2093,19 +2093,19 @@ theorem restricted_interleaved_card_le(C D:ModuleCode I K K)(delta:ℝ)(B:ℕ)
   (S:Finset K)(hbad:∀gamma∈S,IsMCA (AffineLineGenerator K) (C^⋈R) gamma U delta):
   S.card≤B:=by
  classical
- by_contra hlarge
+ by_contra abw
  have hsize:B+1≤S.card:=by omega
  obtain⟨Q,hQS,hQcard⟩:=Finset.exists_subset_card_eq hsize
  have hroom':(Q.card:ℕ∞)≤ENat.card K:=by
   rw[hQcard,ENat.card_eq_coe_fintype_card]
   exact_mod_cast hroom
- obtain⟨V,hV,hbadV⟩:=exists_projected_bad_family C D delta U hU Q hroom'
+ obtain⟨V,hV,hbadV⟩:=kXq C D delta U hU Q hroom'
   (fun gamma hg↦hbad gamma (hQS hg))
  have hcount:=hscalar V hV Q hbadV
  rw[hQcard] at hcount
  omega
 end
-end Sol1.C64
+end ieN.C64
 end
 end Merged_Fast012
 end ZMerged_Fast012

@@ -1,2179 +1,9464 @@
-import ProximityPrize.SubmissionLower.PageRush18
-import ProximityPrize.SubmissionLower.PricePages7114
-import ProximityPrize.SubmissionLower.RevisedCredit
-import ProximityPrize.SubmissionLower.QuinticBooks2
+import ProximityPrize.SubmissionLower.Iris7112
+import ProximityPrize.SubmissionLower.QuinticGrid11
 set_option Elab.async false
 set_option linter.all false
-private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
-set_option linter.all false
-set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 44000
+private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
+private theorem Dp{p:Prop}(h:p:=by decide):p:=h
+section
+set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxHeartbeats 180000
+section
+/-!
+Interpolation using a set of decoders of minimum total overlap.
+For m+1 selected decoders, Cauchy–Schwarz bounds the sum of pairwise
+overlaps from below. Exchanging a selected decoder with any outside
+decoder cannot decrease that sum. This forces a large common divisor
+in the evaluations of the Lagrange basis at every outside decoder.
+On the selected decoders the evaluations have only one nonzero entry.
+In either case dividing by the common factor leaves a short family.
+-/
+noncomputable section
+namespace bd8.gfi.Compression
+open Polynomial Finset
+open scoped Polynomial Classical
+variable{L α:Type*} [Field L]
+local notation "F" => dVZ L
+local notation "U" => bdH L
+local notation "ι" => algebraMap L[X] (dVZ L)
+local notation "Y" => (MvPolynomial.X (0:Fin 4) : bdH L)
+abbrev rbZ:=Finset (Fin 262144)
+def rcC(A:α→ rbZ)(x y:α):=(A x ∩ A y).card
+def rcp(A:α→ rbZ)(s:Finset α)(x:α):= ∑y∈s,rcC A x y
+def rce(A:α→ rbZ)(s:Finset α):= ∑x∈s,rcp A s x
+variable{A:α→ rbZ}{s Γ:Finset α}{x:α}{m:ℕ}
+theorem rcD(A:α→ rbZ)(x y:α):rcC A x y=rcC A y x:=by
+ rw[rcC,rcC,inter_comm]
+theorem rcf(hx:x∉s)(h:(A x).card=178276):
+  rce A (insert x s)=178276+2*rcp A s x+rce A s:=by
+ unfold rce rcp
+ rw[sum_insert hx,sum_insert hx]
+ have hs:rcC A x x=178276:=by simp[rcC,h]
+ simp_rw [sum_insert hx]
+ rw[sum_add_distrib,hs]
+ have hsym: ∑y∈s,rcC A y x= ∑y∈s,rcC A x y:=
+  sum_congr rfl fun y _=>rcD A y x
+ rw[hsym]
+ ring
+theorem rcg(h:∀i∈s,(A i).card=178276):
+  s.card*(s.card*121239)≤rce A s:=by
+ let f (i:α) (j:Fin 262144):=if j∈A i then (1:ℕ) else 0
+ let g (j:Fin 262144):= ∑i∈s,f i j
+ have ha: ∑j,g j=s.card*178276:=by
+  unfold g
+  rw[sum_comm]
+  have he (i) (hi:i∈s): ∑j,f i j=178276:=by simp[f,h i hi]
+  rw[sum_congr rfl he,sum_const,smul_eq_mul]
+ have hb: ∑j,g j^2=rce A s:=by
+  simp only[sq,g,sum_mul,mul_sum]
+  rw[sum_comm]
+  refine sum_congr rfl fun i hi=> ?_
+  rw[sum_comm]
+  refine sum_congr rfl fun l hl=> ?_
+  have he (j):f l j*f i j=if j∈A i ∩ A l then 1 else 0:=by
+   by_cases hj:j∈A i<;>simp[f,hj]
+  rw[sum_congr rfl (fun j _=>he j),sum_boole,Nat.cast_id,filter_mem_eq_inter,univ_inter]
+  rfl
+ have hc:=sum_mul_sq_le_sq_mul_sq univ (fun _:Fin 262144=>(1:ℕ)) g
+ simp only[one_mul,one_pow,sum_const,smul_eq_mul,mul_one,card_univ,Fintype.card_fin,ha,hb] at hc
+ apply le_of_mul_le_mul_left _ (show(0:ℕ)<262144 by decide)
+ nlinarith only[hc,sq_nonneg s.card]
+/-- At minimum energy72 no exchange reduces the overlap. -/
+theorem rb3(A:α→ rbZ)(h:∀i∈Γ,(A i).card=178276)
+  (hs:m+1≤Γ.card):
+  ∃s⊆Γ,s.card=m+1∧ ∀z∈Γ,z∉s →
+   s.card*121239≤(if 10≤ m then 63963 else 83868)+rcp A s z:=by
+ obtain⟨s,hs,hmin⟩:=exists_min_image _ (rce A) (powersetCard_nonempty.mpr hs)
+ obtain⟨hsub,hc⟩:=mem_powersetCard.mp hs
+ refine⟨s,hsub,hc,fun z hz hzs=> ?_⟩
+ have hle (i) (hi:i∈s):rcp A s i+rcC A z i≤178276+rcp A s z:=by
+  have hn:z∉s.erase i:=fun e=>hzs (mem_of_mem_erase e)
+  have h₀:=hmin (insert z (s.erase i)) (mem_powersetCard.mpr
+   ⟨insert_subset hz ((erase_subset i s).trans hsub),by
+    rw[card_insert_of_notMem hn,card_erase_of_mem hi,hc];omega⟩)
+  have h₁:=rcf (s:=s.erase i) (notMem_erase i s) (h i (hsub hi))
+  rw[insert_erase hi] at h₁
+  rw[h₁,rcf hn (h z hz)] at h₀
+  have e (x):rcp A (s.erase i) x+rcC A x i=rcp A s x:=
+   sum_erase_add _ _ hi
+  have e':rcC A i i=178276:=by simp[rcC,h i (hsub hi)]
+  have:=e i
+  have:=e z
+  omega
+ have hu:=sum_le_sum hle
+ rw[sum_add_distrib,sum_const,smul_eq_mul] at hu
+ change rce A s+rcp A s z≤ s.card*(178276+rcp A s z) at hu
+ have he:=rcg (A:=A) (s:=s) fun i hi=>h i (hsub hi)
+ have hl:s.card*(s.card*121239)+rcp A s z≤ s.card*(178276+rcp A s z):=
+  (Nat.add_le_add_right he _).trans hu
+ split
+ · apply le_of_mul_le_mul_left _ (show 0< m by omega)
+   rw[hc] at hl ⊢
+   nlinarith only[hl,show 10≤ m by assumption]
+ have hb (i) (hi:i∈s):rcp A s i≤83868+rcp A s z:=by
+  have hj:(A z ∪ A i).card≤262144:=by
+   simpa only[Fintype.card_fin] using card_le_univ (A z ∪ A i)
+  have hk:=card_union_add_card_inter (A z) (A i)
+  rw[h z hz,h i (hsub hi)] at hk
+  change (A z ∪ A i).card+rcC A z i=_ at hk
+  have:=hle i hi
+  omega
+ have ht:=(rcg (A:=A) fun i hi=>h i (hsub hi)).trans
+  (sum_le_card_nsmul s _ _ hb)
+ rw[smul_eq_mul] at ht
+ exact le_of_mul_le_mul_left ht (by omega)
+def rb6(v:α→F)(s:Finset α)(i:α):U:=
+ ∏j∈s.erase i,(Y-MvPolynomial.C (v j))
+theorem rb7(v:α→F)(s:Finset α):
+  (∏j∈s,(Y-MvPolynomial.C (v j)))∈Submodule.span F (powers L s.card):=by
+ induction s using Finset.induction_on with
+ | empty=>exact Submodule.subset_span ⟨0,by simp,by simp⟩
+ | @insert i t hi ih=>
+  rw[prod_insert hi,card_insert_of_notMem hi]
+  let V:=Submodule.span F (powers L (t.card+1))
+  have step {p:U} (hp:p∈Submodule.span F (powers L t.card)):
+    (Y-MvPolynomial.C (v i))*p∈V:=by
+   induction hp using Submodule.span_induction with
+   | mem p hp=>
+    obtain⟨j,hj,rfl⟩:=hp
+    rw[sub_mul,←pow_succ',←MvPolynomial.smul_eq_C_mul]
+    exact V.sub_mem (Submodule.subset_span ⟨j+1,by omega,rfl⟩)
+     (V.smul_mem _ (Submodule.subset_span ⟨j,by omega,rfl⟩))
+   | zero=>simp
+   | add x y _ _ hx hy=>rw[mul_add];exact V.add_mem hx hy
+   | smul a x _ hx=>rw[mul_smul_comm];exact V.smul_mem a hx
+  exact step ih
+theorem rb9{v:α→F}(hv:Set.InjOn v s)(hc:s.card=m+1):
+  Submodule.span F (s.image (rb6 v s):Set U)=Submodule.span F (powers L m):=by
+ refine le_antisymm (Submodule.span_le.mpr ?_) (Submodule.span_le.mpr ?_)
+ · intro p hp
+   obtain⟨i,hi,rfl⟩:=mem_image.mp hp
+   simpa[rb6,card_erase_of_mem hi,hc] using rb7 v (s.erase i)
+ rintro p ⟨i,hi,rfl⟩
+ have hd:(Polynomial.X^i:Polynomial F).degree<(s.card:WithBot ℕ):=by
+  rw[degree_X_pow,hc]
+  exact_mod_cast (show i<m+1 by omega)
+ let φ:Polynomial F →ₐ[F] U:=Polynomial.aeval Y
+ have hv':(Y:U)^i=φ (Polynomial.X^i):=by simp[φ]
+ rw[hv',Lagrange.eq_interpolate hv hd,Lagrange.interpolate_apply,map_sum]
+ apply Submodule.sum_mem
+ intro j hj
+ rw[map_mul,Lagrange.basis,map_prod]
+ simp only[Lagrange.basisDivisor,map_mul,map_sub,prod_mul_distrib]
+ rw[←mul_assoc]
+ simp only[φ,Polynomial.aeval_C,Polynomial.aeval_X,MvPolynomial.algebraMap_eq]
+ rw[←map_prod,←map_mul,←MvPolynomial.smul_eq_C_mul]
+ exact Submodule.smul_mem _ _ (Submodule.subset_span (mem_image_of_mem (rb6 v s) hj))
+variable{k:ℕ}
+theorem rca{D W:L[X]}(hd:D≠0)(hw:W≠0)(h:D.natDegree=178276)
+  (hh:(m+1)*121239≤(if 10≤ m then 63963 else 83868)+W.natDegree):
+  ∃g:L[X], ∀p:L[X],W∣D*p→p.natDegree≤ m*k →
+   ∃q,p=g*q∧q.natDegree≤(k-121239)*m+bd8.bd9.bec m:=by
+ let c:=GCDMonoid.gcd W D
+ obtain⟨g,hg⟩:c∣W:=gcd_dvd_left W D
+ have hn:c≠0:=left_ne_zero_of_mul (hg ▸ hw)
+ have hn':g≠0:=right_ne_zero_of_mul (hg ▸ hw)
+ have hcg:W.natDegree=c.natDegree+g.natDegree:=by rw[hg,natDegree_mul hn hn']
+ have hc:c.natDegree≤178276:=(natDegree_le_of_dvd (gcd_dvd_right W D) hd).trans h.le
+ refine⟨g,fun p hp he=> ?_⟩
+ have hq:W∣c*p:=dvd_gcd_mul_iff_dvd_mul.mpr hp
+ rw[hg] at hq
+ obtain⟨q,hq⟩:=(mul_dvd_mul_iff_left hn).mp hq
+ refine⟨q,hq,?_⟩
+ by_cases hq':q=0
+ · simp[hq']
+ rw[hq,natDegree_mul hn' hq'] at he
+ have hr:m*k≤(k-121239)*m+121239*m:=by
+  rw[←add_mul,mul_comm m]
+  exact Nat.mul_le_mul_right m (by omega)
+ unfold bd8.bd9.bec
+ split_ifs at hh ⊢<;>omega
+theorem rcm(v:α→ L[X])(i:α)(s:Finset α)(f:L[X])(z:F):
+  jet f z (rb6 (fun i=>ι (v i)) s i)=ι (∏j∈s.erase i,(f-v j)):=by
+ simp[jet,rb6]
+theorem rcv(v:α→ L[X]){i:α}(hi:i∈s)(z:F):
+  ∃g:L[X], ∀j∈s, ∃q:L[X],
+   jet (v i) z (rb6 (fun i=>ι (v i)) s j)=ι (g*q)∧q.natDegree≤0:=by
+ refine⟨∏l∈s.erase i,(v i-v l),fun j hj=> ?_⟩
+ rw[rcm]
+ by_cases h:i=j
+ · subst j
+   exact⟨1,by simp⟩
+ refine⟨0,?_,by simp⟩
+ rw[prod_eq_zero (mem_erase.mpr ⟨h,hi⟩) (sub_self _),mul_zero]
+variable{v:α→ L[X]}{node word:Fin 262144→ L}
+theorem rcE(hn:Function.Injective node)(hA:∀i∈Γ,(A i).card=178276)
+  (he:∀i∈Γ, ∀j∈A i,(v i).eval (node j)=word j)
+  (hk:∀i∈Γ,(v i).natDegree≤k)
+  (hs:s⊆Γ)(hc:s.card=m+1){i:α}(hi:i∈Γ)
+  (hu:s.card*121239≤(if 10≤ m then 63963 else 83868)+rcp A s i)(z:F):
+  ∃g:L[X], ∀j∈s, ∃q:L[X],
+   jet (v i) z (rb6 (fun i=>ι (v i)) s j)=ι (g*q) ∧
+    q.natDegree≤(k-121239)*m+bd8.bd9.bec m:=by
+ let D:=ggf node (A i)
+ let f (j:α):=ggf node (A i ∩ A j)
+ let W:= ∏j∈s,f j
+ have hf (j:α) (_:j∈s):f j≠0:=k1n _ _
+ have dw:W.natDegree=rcp A s i:=by
+  unfold W
+  rw[natDegree_prod s f hf]
+  simp only[f,k1m,rcp,rcC]
+ have dd:D.natDegree=178276:=by simp only[D,k1m,hA i hi]
+ obtain⟨g,hg⟩:=rca (k:=k) (m:=m) (show D≠0 from k1n _ _)
+  (show W≠0 from prod_ne_zero_iff.mpr hf) dd (by rw[dw,←hc];exact hu)
+ have hd (j) (hj:j∈s):f j∣v i-v j:=by
+  refine k1k hn fun l hl=> ?_
+  rw[Polynomial.eval_sub,he i hi l (mem_inter.mp hl).1,he j (hs hj) l (mem_inter.mp hl).2,sub_self]
+ refine⟨g,fun j hj=> ?_⟩
+ have hvg:f j∣D:=by
+  unfold f D ggf
+  exact Finset.prod_dvd_prod_of_subset _ _ _ inter_subset_left
+ have hw:W∣D * ∏l∈s.erase j,(v i-v l):=by
+  unfold W
+  rw[←mul_prod_erase s f hj]
+  exact mul_dvd_mul hvg (prod_dvd_prod_of_dvd _ _ fun l hl=>hd l (mem_of_mem_erase hl))
+ have hl:(∏l∈s.erase j,(v i-v l)).natDegree≤ m*k:=by
+  apply(natDegree_prod_le _ _).trans
+  have hu:=sum_le_card_nsmul (s.erase j) (fun l=>(v i-v l).natDegree) k
+   (fun l hl=>natDegree_sub_le _ _ |>.trans
+    (max_le (hk i hi) (hk l (hs (mem_of_mem_erase hl)))))
+  rwa[card_erase_of_mem hj,hc,smul_eq_mul,Nat.add_sub_cancel] at hu
+ obtain⟨q,hq,hq'⟩:=hg _ hw hl
+ exact⟨q,by rw[rcm,hq],hq'⟩
+/-- Each basis element omits one of the selected polynomials. On an outside
+label all products share the overlap factors, up to one copy of its locator.
+At a selected label only one of the products can be nonzero. -/
+theorem rb4(m:ℕ)(hn:Function.Injective node)(hA:∀i∈Γ,(A i).card=178276)
+  (he:∀i∈Γ, ∀j∈A i,(v i).eval (node j)=word j)
+  (hv:Set.InjOn v Γ)(hk:∀i∈Γ,(v i).natDegree≤k):
+  ∃B:Finset U,(Submodule.span F (B:Set U)=Submodule.span F (powers L m)) ∧
+   ∀i∈Γ, ∀z:F, ∃g:L[X], ∀p∈B, ∃q:L[X],jet (v i) z p=ι (g*q) ∧
+    q.natDegree≤(k-121239)*m+bd8.bd9.bec m:=by
+ have ht:=IsFractionRing.injective L[X] F
+ by_cases h:m+1≤Γ.card
+ · obtain⟨s,hs,hc,hgood⟩:=rb3 A hA h
+   have hin:Set.InjOn (fun i=>ι (v i)) s:=
+    fun i hi j hj hij=>hv (hs hi) (hs hj) (ht hij)
+   refine⟨_,rb9 hin hc,fun i hi z=> ?_⟩
+   by_cases hi':i∈s
+   · obtain⟨g,hg⟩:=rcv v hi' z
+     refine⟨g,fun p hp=> ?_⟩
+     obtain⟨j,hj,rfl⟩:=mem_image.mp hp
+     obtain⟨q,hq,hl⟩:=hg j hj
+     exact⟨q,hq,le_trans hl (Nat.zero_le _)⟩
+   obtain⟨g,hg⟩:=rcE hn hA he hk hs hc hi (hgood i hi hi') z
+   refine⟨g,fun p hp=> ?_⟩
+   obtain⟨j,hj,rfl⟩:=mem_image.mp hp
+   exact hg j hj
+ obtain⟨s,hs,hc⟩:=Infinite.exists_superset_card_eq (Γ.image v) (m+1)
+  (card_image_le.trans (by omega))
+ have hin:Set.InjOn (fun x:L[X]=>ι x) s:=ht.injOn
+ refine⟨_,rb9 hin hc,fun i hi z=> ?_⟩
+ obtain⟨g,hg⟩:=rcv (fun x:L[X]=>x) (hs (mem_image_of_mem v hi)) z
+ refine⟨g,fun p hp=> ?_⟩
+ obtain⟨j,hj,rfl⟩:=mem_image.mp hp
+ obtain⟨q,hq,hl⟩:=hg j hj
+ exact⟨q,hq,le_trans hl (Nat.zero_le _)⟩
+theorem rb2{d t u w:ℕ}(htd:t≤d)
+  (hn:Function.Injective node)(hA:∀i∈Γ,178276≤(A i).card)
+  (he:∀i∈Γ, ∀j∈A i,(v i).eval (node j)=word j)
+  (hv:Set.InjOn v Γ)(hk:∀i∈Γ,(v i).natDegree≤k):
+  ∃B:Finset U,(Submodule.span F (B:Set U) =
+   Submodule.span F ((fun m=>MvPolynomial.monomial m (1:F)) '' gfj d t u w 0)) ∧
+   ∀i∈Γ, ∀z:F, ∃g:L[X], ∀p∈B, ∃q:L[X],jet (v i) z p=ι (g*q) ∧
+    q.natDegree≤(k-121239)*(d-t)+bd8.bd9.bec (d-t)+k*t:=by
+ choose! A' hs hc using fun i hi=>exists_subset_card_eq (hA i hi)
+ obtain⟨B,hB,huse⟩:=rb4 (d-t) hn hc
+  (fun i hi j hj=>he i hi j (hs i hi hj)) hv hk
+ refine⟨_,nPa (u:=u) (w:=w) htd hB,fun i hi z=> ?_⟩
+ obtain⟨g,hg⟩:=huse i hi z
+ refine⟨g,fun p hp=> ?_⟩
+ obtain⟨a,ha,b,hb,rfl⟩:=Finset.mem_image₂.mp hp
+ obtain⟨q,hq,h₀⟩:=hg a ha
+ obtain⟨r,hr,h₁⟩:=nPi _ hb _ (hk i hi) z
+ refine⟨q*r,?_,natDegree_mul_le.trans (Nat.add_le_add h₀ h₁)⟩
+ rw[map_mul,hq,hr,←map_mul,mul_assoc]
+end bd8.gfi.Compression
+section
+namespace bd8.dTh
+open Polynomial MvPolynomial
+open K1 (K)
+open dRo.dTh (bb9 dVZ bdH gdz Poly3Z toPoly3Z)
+open bd8.dTf (dTg geX gfj gfk gfy)
+def nfX(_T k:ℕ)(L0:dTg):ℕ:=
+ (k-121239)*(L0.1-L0.2.1)+bd8.bd9.bec (L0.1-L0.2.1)+k*L0.2.1
+def nfR(T k:ℕ)(L0:dTg):ℕ:=
+ let lam:ℕ:=nfX T k L0
+ let D:ℕ:=129*bb9
+ let num:ℕ:=D-1000*lam
+ max 89000 ((40000*D*(D+num)+num*num-1)/(num*num))
+lemma rcx(T k:ℕ)(L0:dTg)
+  (heps:1000*nfX T k L0<129*bb9):
+  let ε:ℚ:=1-(1000*(nfX T k L0:ℚ))/(129*(bb9:ℚ))
+  (10000:ℚ)*max (89/10:ℚ) (4*(1+ε)/ε^2)≤(nfR T k L0:ℚ):=by
+ intro ε
+ unfold nfR
+ dsimp only
+ set lam:=nfX T k L0
+ set D:ℕ:=129*bb9
+ set num:ℕ:=D-1000*lam
+ have hnum_pos:0<num:=Nat.sub_pos_of_lt heps
+ have hD_pos:(0:ℚ)<(D:ℚ):=by
+  change (0:ℚ)<((129*2130706433:ℕ):ℚ)
+  norm_num
+ have hnum_q:(num:ℚ)=(D:ℚ)-1000*(lam:ℚ):=by
+  have hle:1000*lam≤D:=le_of_lt heps
+  have h1:((D-1000*lam:ℕ):ℚ)=(D:ℚ)-((1000*lam:ℕ):ℚ):=Nat.cast_sub hle
+  simpa[num] using h1
+ have hnum_pos_q:(0:ℚ)<(num:ℚ):=Nat.cast_pos.mpr hnum_pos
+ have hε_eq:ε=(num:ℚ)/(D:ℚ):=by
+  dsimp only[ε]
+  rw[show(129*(bb9:ℚ))=(D:ℚ) by push_cast [D];ring]
+  rw[hnum_q]
+  field_simp [ne_of_gt hD_pos]
+  rfl
+ rw[Nat.cast_max,mul_max_of_nonneg _ _ (by norm_num:(0:ℚ)≤10000)]
+ refine max_le_max (by norm_num) ?_
+ have hrhs_eq:(10000:ℚ)*(4*(1+ε)/ε^2) =
+   ((40000*D*(D+num):ℕ):ℚ)/((num*num:ℕ):ℚ):=by
+  rw[hε_eq]
+  push_cast
+  field_simp [ne_of_gt hD_pos,ne_of_gt hnum_pos_q]
+  ring
+ rw[hrhs_eq]
+ have hnn_pos:0<num*num:=Nat.mul_pos hnum_pos hnum_pos
+ have hceil:40000*D*(D+num) ≤
+   ((40000*D*(D+num)+num*num-1)/(num*num))*(num*num):=by
+  have hdiv:=Nat.div_add_mod (40000*D*(D+num)+num*num-1) (num*num)
+  have hmod:=Nat.mod_lt (40000*D*(D+num)+num*num-1) hnn_pos
+  rw[mul_comm] at hdiv
+  omega
+ rw[div_le_iff₀ (Nat.cast_pos.mpr hnn_pos)]
+ exact_mod_cast hceil
+end bd8.dTh
+end
+section
+noncomputable section
+namespace ghP
+open ProximityPrize.Benchmark abk.Protocol abk.a5m.Orbit abk.a5m
+open Polynomial
+open a6C (L a7X)
+open a6J.a6M (p σ)
+open scoped Classical Polynomial
+variable{r:I→K}{g F:a5j}{t Γ:Finset K}{B V:Polynomial K}{a:ℕ}{w:K}
+namespace Curve
+open dRo.dTh (bb9 dVZ bdH)
+open dZX.dZY (hasse2)
+open bd8.dTf (dTg)
+open bd8.gfi (gf9)
+structure rbY where
+ support:Finset I
+ lGs:178276≤ support.card
+structure rb0(M:Model) (S:Polynomial K) where
+ bad:rbY
+ ggZ:S=0∨(S.natDegree:ℤ)≤(131072:ℤ)-1+M.gfZ
+ gg0:∀i∈bad.support,S.eval (P1.node i)=M.word i
+structure nfQ(M:Model) (Γ:Finset K) where
+ scalar:a5j
+ aqL:∀z∈Γ,rb0 M (scalar z)
+ distinct:Set.InjOn scalar Γ
+def nf5(keep:ggT)(M:Model){Γ:Finset K}
+  (F:nfQ M Γ)(γ:K):Fin 4→dVZ:=
+ let ι:=algebraMap (Polynomial L) dVZ
+ let sL:=a7X (F.scalar γ)
+ ![ι sL,if keep.first then ι sL.derivative else 0,if keep.second then ι (hasse2 sL) else 0,
+  ι (Polynomial.C (algebraMap K L (M.label γ)))]
+def rcl(M:Model){Γ:Finset K}(F:nfQ M Γ)(γ:K):=
+ let ι:=algebraMap (Polynomial L) dVZ
+ let sL:=a7X (F.scalar γ)
+ ![ι sL,ι sL.derivative,ι (hasse2 sL),ι (Polynomial.C (algebraMap K L (M.label γ)))]
+theorem rci(keep:ggT)(M:Model)
+  {Γ:Finset K}(F:nfQ M Γ)(γ:K)(a b:L[X]×L[X])(d t:ℕ)
+  (idx:ℕ×ℕ×ℕ×ℕ)(hc:(keep.first=true∨idx.2.2.1=0) ∧
+   (keep.second=true∨idx.2.2.2=0)):
+  MvPolynomial.aeval (nf5 keep M F γ) (gf9 a b d t idx) =
+   MvPolynomial.aeval (rcl M F γ) (gf9 a b d t idx):=by
+ rcases hc with ⟨h₁|h₁,h₂|h₂⟩ <;>
+  simp[nf5,rcl,gf9,bd8.gfi.k1f,h₁,h₂]
+end Curve
+end ghP
+end
+end
+section
+/- Adapted from ZeroVertDiff7014. The 71-bit scalar family and the derivative switches
+are specified in QuartzPacket. -/
+namespace ghP.Curve
+noncomputable section
+open scoped BigOperators Classical Polynomial
+open K1 (K)
+open a6C (L a7X)
+open ge2 ge3 ge0 gfs
+open mAa (mAZ)
+open mzm
+open dRo.dTh (bdH dVZ)
+open bd8.dTf (dTg gfj gfl)
+open bd8.dTh (ge8)
+lemma rcd {ι : Type*} (Γ_C : Finset ι) (s_of : ι → L[X])
+    (hs_inj : Set.InjOn s_of Γ_C)
+    (hs_deg : ∀ γ ∈ Γ_C, (s_of γ).natDegree ≤ 136659)
+    (d0b : P1.I → L) (hnode_inj : Function.Injective d0b)
+    (wordL : P1.I → L)
+    (hagree : ∀ γ ∈ Γ_C,
+      178276 ≤ (Finset.univ.filter fun i : P1.I => (s_of γ).eval (d0b i) = wordL i).card)
+    (a : ℕ) (ha_pos : 1 ≤ a)
+    (hdich : ∀ i : P1.I,
+      (Γ_C.filter fun γ => (s_of γ).eval (d0b i) = wordL i).card ≤ a ∨
+      (Γ_C.filter fun γ => (s_of γ).eval (d0b i) ≠ wordL i).card ≤ a) :
+    Γ_C.card < 7 * a := by
+  by_contra hge; push Not at hge
+  let N : ℕ := Γ_C.card
+  let A : ι → Finset P1.I := fun γ =>
+    Finset.univ.filter fun i : P1.I => (s_of γ).eval (d0b i) = wordL i
+  let S : P1.I → Finset ι := fun i =>
+    Γ_C.filter fun γ => (s_of γ).eval (d0b i) = wordL i
+  have hdiff_ge : ∀ γ₁ ∈ Γ_C, ∀ γ₂ ∈ Γ_C, γ₁ ≠ γ₂ → 41617 ≤ (A γ₁ \ A γ₂).card := by
+    intro γ₁ hγ₁ γ₂ hγ₂ hne
+    let dPoly : L[X] := s_of γ₁ - s_of γ₂
+    have hd_ne : dPoly ≠ 0 := sub_ne_zero.mpr fun h => hne (hs_inj hγ₁ hγ₂ h)
+    have hd_deg : dPoly.natDegree ≤ 136659 :=
+      (Polynomial.natDegree_sub_le _ _).trans (max_le (hs_deg γ₁ hγ₁) (hs_deg γ₂ hγ₂))
+    have hinter_le : (A γ₁ ∩ A γ₂).card ≤ 136659 := by
+      have hroots_sub : (A γ₁ ∩ A γ₂).image d0b ⊆ dPoly.roots.toFinset := by
+        intro x hx
+        obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx
+        obtain ⟨hi₁, hi₂⟩ := Finset.mem_inter.mp hi
+        have h1 : (s_of γ₁).eval (d0b i) = wordL i := (Finset.mem_filter.mp hi₁).2
+        have h2 : (s_of γ₂).eval (d0b i) = wordL i := (Finset.mem_filter.mp hi₂).2
+        rw [Multiset.mem_toFinset, Polynomial.mem_roots hd_ne, Polynomial.IsRoot.def,
+          Polynomial.eval_sub, h1, h2, sub_self]
+      calc (A γ₁ ∩ A γ₂).card
+          = ((A γ₁ ∩ A γ₂).image d0b).card := (Finset.card_image_of_injective _ hnode_inj).symm
+        _ ≤ dPoly.roots.toFinset.card := Finset.card_le_card hroots_sub
+        _ ≤ dPoly.roots.card := Multiset.toFinset_card_le _
+        _ ≤ dPoly.natDegree := Polynomial.card_roots' dPoly
+        _ ≤ 136659 := hd_deg
+    have hsplit : (A γ₁ \ A γ₂).card + (A γ₁ ∩ A γ₂).card = (A γ₁).card :=
+      Finset.card_sdiff_add_card_inter (A γ₁) (A γ₂)
+    have hA1 : 178276 ≤ (A γ₁).card := hagree γ₁ hγ₁
+    omega
+  have hdouble : ∑ γ₁ ∈ Γ_C, ∑ γ₂ ∈ Γ_C.erase γ₁, (A γ₁ \ A γ₂).card =
+      ∑ i : P1.I, (S i).card * (Γ_C.filter fun γ => (s_of γ).eval (d0b i) ≠ wordL i).card := by
+    have hLHS : ∀ γ₁ ∈ Γ_C, ∀ γ₂ ∈ Γ_C.erase γ₁,
+        (A γ₁ \ A γ₂).card = ∑ i : P1.I,
+          if (s_of γ₁).eval (d0b i) = wordL i ∧ (s_of γ₂).eval (d0b i) ≠ wordL i then 1 else 0 := by
+      intro γ₁ _ γ₂ _
+      rw [← Finset.card_filter]
+      exact congr_arg Finset.card (by
+        ext i; simp only [A, Finset.mem_sdiff, Finset.mem_filter, Finset.mem_univ, true_and])
+    calc ∑ γ₁ ∈ Γ_C, ∑ γ₂ ∈ Γ_C.erase γ₁, (A γ₁ \ A γ₂).card
+        = ∑ γ₁ ∈ Γ_C, ∑ γ₂ ∈ Γ_C.erase γ₁, ∑ i : P1.I,
+            if (s_of γ₁).eval (d0b i) = wordL i ∧ (s_of γ₂).eval (d0b i) ≠ wordL i then 1 else 0 :=
+          Finset.sum_congr rfl fun γ₁ hγ₁ => Finset.sum_congr rfl fun γ₂ hγ₂ => hLHS γ₁ hγ₁ γ₂ hγ₂
+      _ = ∑ γ₁ ∈ Γ_C, ∑ i : P1.I, ∑ γ₂ ∈ Γ_C.erase γ₁,
+            if (s_of γ₁).eval (d0b i) = wordL i ∧ (s_of γ₂).eval (d0b i) ≠ wordL i then 1 else 0 :=
+          Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+      _ = ∑ i : P1.I, ∑ γ₁ ∈ Γ_C, ∑ γ₂ ∈ Γ_C.erase γ₁,
+            if (s_of γ₁).eval (d0b i) = wordL i ∧ (s_of γ₂).eval (d0b i) ≠ wordL i then 1 else 0 :=
+          Finset.sum_comm
+      _ = ∑ i : P1.I, (S i).card *
+            (Γ_C.filter fun γ => (s_of γ).eval (d0b i) ≠ wordL i).card := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          have hinner : ∀ γ₁ ∈ Γ_C,
+              (∑ γ₂ ∈ Γ_C.erase γ₁,
+                if (s_of γ₁).eval (d0b i) = wordL i ∧ (s_of γ₂).eval (d0b i) ≠ wordL i
+                then 1 else 0) =
+              if (s_of γ₁).eval (d0b i) = wordL i then
+                (Γ_C.filter fun γ => (s_of γ).eval (d0b i) ≠ wordL i).card else 0 := by
+            intro γ₁ _
+            split_ifs with h1
+            · simp only [h1, true_and, ← Finset.card_filter]
+              congr 1; ext γ₂
+              simp only [Finset.mem_filter, Finset.mem_erase]
+              constructor
+              · rintro ⟨⟨_, hmem⟩, hne⟩; exact ⟨hmem, hne⟩
+              · rintro ⟨hmem, hne⟩
+                refine ⟨⟨fun hEq => hne (hEq ▸ h1), hmem⟩, hne⟩
+            · simp only [h1, false_and, ↓reduceIte, Finset.sum_const_zero]
+          rw [Finset.sum_congr rfl hinner, Finset.sum_ite, Finset.sum_const_zero, add_zero,
+            Finset.sum_const, smul_eq_mul]
+  have hlo : 41617 * (N * (N - 1)) ≤
+      ∑ γ₁ ∈ Γ_C, ∑ γ₂ ∈ Γ_C.erase γ₁, (A γ₁ \ A γ₂).card := by
+    calc 41617 * (N * (N - 1))
+        = ∑ γ₁ ∈ Γ_C, ∑ _γ₂ ∈ Γ_C.erase γ₁, 41617 := by
+          have h1 : ∀ γ₁ ∈ Γ_C, ∑ _γ₂ ∈ Γ_C.erase γ₁, 41617 = (N - 1) * 41617 := fun γ₁ hγ₁ => by
+            rw [Finset.sum_const, Finset.card_erase_of_mem hγ₁, smul_eq_mul]
+          rw [Finset.sum_congr rfl h1, Finset.sum_const, smul_eq_mul]; ring
+      _ ≤ ∑ γ₁ ∈ Γ_C, ∑ γ₂ ∈ Γ_C.erase γ₁, (A γ₁ \ A γ₂).card :=
+          Finset.sum_le_sum fun γ₁ hγ₁ => Finset.sum_le_sum fun γ₂ hγ₂ =>
+            hdiff_ge γ₁ hγ₁ γ₂ (Finset.mem_erase.mp hγ₂).2 (Finset.mem_erase.mp hγ₂).1.symm
+  have hhi : ∑ i : P1.I, (S i).card *
+        (Γ_C.filter fun γ => (s_of γ).eval (d0b i) ≠ wordL i).card ≤
+      262144 * (a * (N - a)) := by
+    have hcard_I : Fintype.card P1.I = 262144 := by
+      rw [show Fintype.card P1.I = Fintype.card (Fin (2 ^ 18)) from rfl, Fintype.card_fin]
+      norm_num
+    have hterm : ∀ i : P1.I,
+        (S i).card * (Γ_C.filter fun γ => (s_of γ).eval (d0b i) ≠ wordL i).card ≤ a * (N - a) := by
+      intro i
+      let c := (S i).card
+      let c' := (Γ_C.filter fun γ => (s_of γ).eval (d0b i) ≠ wordL i).card
+      have hsum : c + c' = N := Finset.card_filter_add_card_filter_not _
+      have hquad : ∀ x y : ℕ, x + y = N → x ≤ a → x * y ≤ a * (N - a) := fun x y hxy hxa => by
+        have hy : y = N - x := by omega
+        rw [hy]
+        zify [show x ≤ N by omega, show a ≤ N by omega]
+        nlinarith
+      rcases hdich i with h1 | h2
+      · exact hquad c c' hsum h1
+      · rw [mul_comm]; exact hquad c' c (by omega) h2
+    calc ∑ i : P1.I, (S i).card * (Γ_C.filter fun γ => (s_of γ).eval (d0b i) ≠ wordL i).card
+        ≤ ∑ _i : P1.I, a * (N - a) := Finset.sum_le_sum fun i _ => hterm i
+      _ = Fintype.card P1.I * (a * (N - a)) := by simp
+      _ = 262144 * (a * (N - a)) := by rw [hcard_I]
+  have hcmp : 7 * a * (N - a) ≤ N * (N - 1) :=
+    Nat.mul_le_mul hge (by omega)
+  have hpos_prod : 1 ≤ a * (N - a) := by
+    have : 1 ≤ N - a := by omega
+    nlinarith
+  have hfinal : 41617 * (7 * a * (N - a)) ≤ 262144 * (a * (N - a)) :=
+    (Nat.mul_le_mul_left 41617 hcmp).trans (hlo.trans (hdouble.le.trans hhi))
+  have hrew : 41617 * (7 * a * (N - a)) = 291319 * (a * (N - a)) := by ring
+  rw [hrew] at hfinal
+  nlinarith
+theorem rb8
+  (M:Model){Γ:Finset K}
+  (F:nfQ M Γ)
+  (hoh_lo:0≤M.gfZ)(hoh_hi:M.gfZ≤5588)
+  {L0:dTg}{C:Ideal bdH}
+  (hC:ge8 178276 0 L0 C)
+  (hG0:Divisor.deg (RatFunc L) (ge5 L (ge1 C hC))
+   (gfz (RatFunc L) (ge5 L (ge1 C hC)))=0)
+  (Γ_C:Finset K)(hΓ_sub:Γ_C⊆Γ)
+  (v_of:K→ Place (RatFunc L) (ge4 L (ge1 C hC)))
+  (hv_z:∀γ∈Γ_C,
+   Place.val (RatFunc L) (ge4 L (ge1 C hC)) (v_of γ)
+    (gfC hC (MvPolynomial.X (3:Fin 4)) -
+     algebraMap (RatFunc L) (ge4 L (ge1 C hC))
+      (RatFunc.C (algebraMap K L (M.label γ))))<1)
+  (hv_Y:∀γ∈Γ_C,
+   Place.val (RatFunc L) (ge4 L (ge1 C hC)) (v_of γ)
+    (gfC hC (MvPolynomial.X (0:Fin 4)) -
+     algebraMap (RatFunc L) (ge4 L (ge1 C hC))
+      (algebraMap (Polynomial L) (RatFunc L) (a7X (F.scalar γ))))<1):
+  (Γ_C.card:ℚ) ≤
+   (89/10:ℚ)*(Divisor.deg (RatFunc L) (ge4 L (ge1 C hC)) (mzX hC):ℚ):=by
+ let Yk:ge4 L (ge1 C hC):=gfC hC (MvPolynomial.X (0:Fin 4))
+ have hYk_ne:Yk≠0:=fun h0=>
+  hC.myI Polynomial.X Polynomial.X_ne_zero (by
+   rw[←mzS hC,RingHom.mem_ker,Polynomial.aeval_X];exact h0)
+ have hY_in_S:Finsupp.single (0:Fin 4) 1∈gfj L0.1 L0.2.1 L0.2.2.1 L0.2.2.2 0:=by
+  have:=hC.myF;simp[gfj];omega
+ have hpoleY_le:lyz (RatFunc L) (ge4 L (ge1 C hC)) Yk≤ mzX hC:=fun v=>by
+  rw[lyB hYk_ne v,mzX,mz0]
+  have hm:=(gfl L0.1 L0.2.1 L0.2.2.1 L0.2.2.2 0).mem_toFinset.mpr hY_in_S
+  have hsup:=Finset.le_sup (f:=fun m'=>
+   (max 0 (-Place.ord (RatFunc L) (ge4 L (ge1 C hC)) v
+    (gfC hC (MvPolynomial.monomial m' 1)))).toNat) hm
+  have hX0:MvPolynomial.monomial (Finsupp.single (0:Fin 4) 1) (1:dVZ) =
+    MvPolynomial.X 0:=rfl
+  rw[hX0] at hsup
+  have hsupZ:(((max 0 (-Place.ord (RatFunc L) (ge4 L (ge1 C hC)) v Yk)).toNat:ℕ):ℤ) ≤
+    _:=Int.ofNat_le.mpr hsup
+  omega
+ have ha_pos_z:1≤Divisor.deg (RatFunc L) (ge4 L (ge1 C hC)) (mzX hC):=
+  mzV hC
+ let a:ℕ:=(Divisor.deg (RatFunc L) (ge4 L (ge1 C hC)) (mzX hC)).toNat
+ have ha_cast:(a:ℤ)=Divisor.deg (RatFunc L) (ge4 L (ge1 C hC)) (mzX hC):=
+  Int.toNat_of_nonneg (by omega)
+ have ha_pos:1≤a:=by omega
+ have hdegY_le_a:Divisor.deg (RatFunc L) (ge4 L (ge1 C hC))
+   (lyz (RatFunc L) (ge4 L (ge1 C hC)) Yk)≤(a:ℤ):=by
+  rw[ha_cast];exact Divisor.k1V _ _ hpoleY_le
+ let z_of:K→ L:=fun γ=>algebraMap K L (M.label γ)
+ have hz_inj:Set.InjOn z_of Γ_C:=fun γ₁ _ γ₂ _ h=>by
+  have hlbl:M.label γ₁=M.label γ₂:=(algebraMap K L).injective h
+  unfold Model.label at hlbl
+  exact sub_left_inj.mp hlbl
+ let s_of:K→ L[X]:=fun γ=>a7X (F.scalar γ)
+ have hs_inj:Set.InjOn s_of Γ_C:=fun γ₁ hγ₁ γ₂ hγ₂ h=>
+  F.distinct (hΓ_sub hγ₁) (hΓ_sub hγ₂)
+   (Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective h)
+ have hs_deg:∀γ∈Γ_C,(s_of γ).natDegree≤136659:=fun γ hγ=>by
+  dsimp only[s_of,a7X]
+  rw[Polynomial.natDegree_map_eq_of_injective (algebraMap K L).injective]
+  rcases (F.aqL γ (hΓ_sub hγ)).ggZ with h0 | hle
+  · rw[h0,Polynomial.natDegree_zero];omega
+  · change ((F.scalar γ).natDegree:ℤ)≤(131072:ℤ)-1+M.gfZ at hle
+    omega
+ let d0b:P1.I→ L:=fun i=>algebraMap K L (P1.node i)
+ have hnode_inj:Function.Injective d0b:=
+  (algebraMap K L).injective.comp P1.node.injective
+ let wordL:P1.I→ L:=fun i=>algebraMap K L (M.word i)
+ have hagree:∀γ∈Γ_C,
+   178276≤(Finset.univ.filter fun i:P1.I=>(s_of γ).eval (d0b i)=wordL i).card:=by
+  intro γ hγ
+  let B:=(F.aqL γ (hΓ_sub hγ)).bad
+  have hsub:B.support ⊆
+    Finset.univ.filter fun i:P1.I=>(s_of γ).eval (d0b i)=wordL i:=by
+   intro i hi
+   refine Finset.mem_filter.mpr ⟨Finset.mem_univ i, ?_⟩
+   dsimp only[s_of,a7X,d0b,wordL]
+   rw[Polynomial.eval_map_apply,(F.aqL γ (hΓ_sub hγ)).gg0 i hi]
+  exact le_trans B.lGs (Finset.card_le_card hsub)
+ have hdich:∀i:P1.I,
+   (Γ_C.filter fun γ=>(s_of γ).eval (d0b i)=wordL i).card≤a ∨
+   (Γ_C.filter fun γ=>(s_of γ).eval (d0b i)≠wordL i).card≤a:=by
+  intro i
+  have hv_z':∀γ∈Γ_C,
+    Place.val (RatFunc L) (ge4 L (ge1 C hC)) (v_of γ)
+     (algebraMap (RatFunc (RatFunc L)) (ge4 L (ge1 C hC)) RatFunc.X -
+      algebraMap (RatFunc L) (ge4 L (ge1 C hC)) (RatFunc.C (z_of γ)))<1:=
+   fun γ hγ=>by rw[←gfD hC];exact hv_z γ hγ
+  rcases mAZ (ge1.ggg C hC) hG0 Yk hYk_ne
+    Γ_C z_of hz_inj s_of v_of hv_z' hv_Y (d0b i) (wordL i) with h1 | h2
+  · left
+    have:((Γ_C.filter fun γ=>(s_of γ).eval (d0b i)=wordL i).card:ℤ)≤(a:ℤ):=
+     le_trans h1 hdegY_le_a
+    omega
+  · right
+    have:((Γ_C.filter fun γ=>(s_of γ).eval (d0b i)≠wordL i).card:ℤ)≤(a:ℤ):=
+     le_trans h2 hdegY_le_a
+    omega
+ have hlt:Γ_C.card<7*a:=
+  rcd Γ_C s_of hs_inj hs_deg d0b hnode_inj wordL hagree a ha_pos
+   hdich
+ rw[←ha_cast]
+ have hq:(Γ_C.card:ℚ)≤7*(a:ℚ):=by
+  have hnat:Γ_C.card≤7*a:=le_of_lt hlt
+  exact_mod_cast hnat
+ have ha_nn:(0:ℚ)≤(a:ℚ):=Nat.cast_nonneg a
+ push_cast
+ linarith
+end
+end ghP.Curve
+end
+/- QuartzLifts -/
+section
+namespace ghP.Curve
+noncomputable section
+open scoped BigOperators Classical Polynomial
+open K1 (K)
+open a6C (L a7X)
+open dZX.dZY (hasse2)
+open dRo.dTh (bb9 dVZ bdH gdz Poly3Z toPoly3Z)
+open bd8.dTf (dTg geX gfj gfk gfy gfl
+ ggl)
+open bd8.gfi (gfe gf8 ggd gfN gf9
+ gga ggb gfY
+ ggc gge ggf)
+open ge2 ge3 gfm gfn gfo
+ gfq ge0 gfs geW mzm
+open geU (gf7 gft gfu bcS)
+open geV gfa geY geZ
+open bd8.dTh (ge8 nfX nfR rcx)
+/- Adapted from IsolatedJet22J7014. The 71-bit scalar family and the derivative switches
+are specified in QuartzPacket. -/
+section
+lemma rcr(keep:ggT)
+  (M:Model){Γ:Finset K}(F:nfQ M Γ)
+  {T k:ℕ}{L0:dTg}{C:Ideal bdH}(hC:ge8 T k L0 C)
+  (Γ_C:Finset K)
+  (v_of:K→IsDedekindDomain.HeightOneSpectrum (gfb (RatFunc L) (ge4 L (ge1 C hC))))
+  (hv_under:∀γ∈Γ_C,(v_of γ).asIdeal.under (RatFunc L)[X] =
+   Ideal.span ({Polynomial.X-Polynomial.C (RatFunc.C (algebraMap K L (M.label γ)))}:
+    Set (RatFunc L)[X]))
+  (hv_le:∀γ∈Γ_C, ∀p:bdH,(v_of γ).valuation (ge4 L (ge1 C hC)) (gfC hC p)≤1)
+  (hv_lt:∀γ∈Γ_C, ∀p:bdH,(v_of γ).valuation (ge4 L (ge1 C hC))
+   (gfC hC p-algebraMap (RatFunc L) (ge4 L (ge1 C hC))
+    (gft (MvPolynomial.aeval (nf5 keep M F γ) p)))<1):
+  let Γ_miss:=Γ_C.filter fun γ=>
+   Place.deg (RatFunc L) (ge4 L (ge1 C hC)) (Sum.inl (v_of γ))≠1
+  2*(Γ_miss.card:ℤ) +
+   Divisor.deg (RatFunc L) (ge4 L (ge1 C hC))
+    (gfz (RatFunc L) (ge4 L (ge1 C hC))) ≤
+   2*Divisor.deg (RatFunc L) (ge4 L (ge1 C hC)) (mzX hC):=by
+ dsimp only
+ let S_fin:=rcq hC
+ have hS_rr_FX:((S_fin.image (toFX L (ge1 C hC)):Finset (ge4 L (ge1 C hC))):
+   Set (ge4 L (ge1 C hC))) ⊆
+   (k3Y (RatFunc L) (ge4 L (ge1 C hC)) (mzX hC):
+    Set (ge4 L (ge1 C hC))):=by
+  rintro _ hy
+  obtain⟨x,hx,rfl⟩:=Finset.mem_image.mp (Finset.mem_coe.mp hy)
+  obtain⟨e,he,rfl⟩:=rcj hC hx
+  exact mzU hC he
+ have htame_FX:ringChar (RatFunc L)=0 ∨
+   Module.finrank (RatFunc (RatFunc L)) (ge4 L (ge1 C hC))<ringChar (RatFunc L):=by
+  rw[ge4.lg8 L,ge4.finrank_eq]
+  exact ge1.ggg C hC
+ let Γ_miss:=Γ_C.filter fun γ=>
+  Place.deg (RatFunc L) (ge4 L (ge1 C hC)) (Sum.inl (v_of γ))≠1
+ obtain⟨b,hb_sub,lar,hb_li⟩:=
+  exists_linearIndependent (RatFunc (RatFunc L))
+   ((S_fin.image (toFX L (ge1 C hC)):Finset (ge4 L (ge1 C hC))):
+    Set (ge4 L (ge1 C hC)))
+ let b_basis:Module.Basis b (RatFunc (RatFunc L)) (ge4 L (ge1 C hC)):=
+  Module.Basis.mk hb_li
+   (by rw[Subtype.range_coe_subtype,Set.ofPred_mem_eq,lar,rcs hC])
+ have:Finite b:=Module.Finite.finite_basis b_basis
+ let:Fintype b:=Fintype.ofFinite b
+ have hcard:Fintype.card b=Module.finrank (RatFunc (RatFunc L)) (ge4 L (ge1 C hC)):=
+  (Module.finrank_eq_card_basis b_basis).symm
+ let e_b:Fin (Module.finrank (RatFunc (RatFunc L)) (ge4 L (ge1 C hC))) ≃ b:=
+  (Fintype.equivFinOfCardEq hcard).symm
+ let s:Fin (Module.finrank (RatFunc (RatFunc L)) (ge4 L (ge1 C hC))) →
+   ge4 L (ge1 C hC):=
+  fun i=>(e_b i:ge4 L (ge1 C hC))
+ have hs_exp:∀i, ∃e∈gfj L0.1 L0.2.1 L0.2.2.1 L0.2.2.2 0,
+   s i=gfC hC (MvPolynomial.monomial e (1:dVZ)):=fun i=>by
+  have hmem:s i∈S_fin.image (toFX L (ge1 C hC)):=Finset.mem_coe.mp (hb_sub (e_b i).2)
+  obtain⟨x,hx,hEq⟩:=Finset.mem_image.mp hmem
+  obtain⟨e,he,rfl⟩:=rcj hC hx
+  exact⟨e,he,hEq.symm⟩
+ let mkZ:K→RatFunc L:=fun γ=>RatFunc.C (algebraMap K L (M.label γ))
+ have hmkZ_inj:Function.Injective mkZ:=fun γ₁ γ₂ h=>by
+  have h1:Polynomial.C (algebraMap K L (M.label γ₁)) =
+    Polynomial.C (algebraMap K L (M.label γ₂)):=
+   IsFractionRing.injective L[X] (RatFunc L) h
+  have h2:M.label γ₁=M.label γ₂:=(algebraMap K L).injective (Polynomial.C_injective h1)
+  unfold Model.label at h2
+  exact sub_left_inj.mp h2
+ let T_miss:Finset (RatFunc L):=Γ_miss.image mkZ
+ have hT_card:T_miss.card=Γ_miss.card:=Finset.card_image_of_injective _ hmkZ_inj
+ have hs_indep:LinearIndependent (RatFunc (RatFunc L)) s:=hb_li.comp e_b e_b.injective
+ have hbound:=lx4.lyu (RatFunc L) (ge4 L (ge1 C hC))
+  htame_FX hs_indep (fun i=>hS_rr_FX (hb_sub (e_b i).2)) T_miss (by
+   intro t₀ ht₀
+   obtain⟨γ,hγm,rfl⟩:=Finset.mem_image.mp ht₀
+   have hγC:γ∈Γ_C:=(Finset.mem_filter.mp hγm).1
+   have hdeg_ne1:Place.deg (RatFunc L) (ge4 L (ge1 C hC)) (Sum.inl (v_of γ))≠1:=
+    (Finset.mem_filter.mp hγm).2
+   refine⟨v_of γ,hv_under γ hγC, ?_⟩
+   have hΔ_nn:0≤ mzX hC (Sum.inl (v_of γ)):=mz2 hC _ _
+   by_cases hΔ0:mzX hC (Sum.inl (v_of γ))=0
+   · right
+     refine⟨hΔ0, ?_,fun i=> ?_⟩
+     · have:=Place.deg_pos (RatFunc L) (ge4 L (ge1 C hC)) (Sum.inl (v_of γ));omega
+     · obtain⟨e,_,hs_eq⟩:=hs_exp i
+       refine⟨gft
+        (MvPolynomial.aeval (nf5 keep M F γ) (MvPolynomial.monomial e (1:dVZ))), ?_⟩
+       rw[hs_eq];exact hv_lt γ hγC (MvPolynomial.monomial e 1)
+   · left
+     intro i
+     obtain⟨e,_,hs_eq⟩:=hs_exp i
+     rw[hs_eq]
+     exact(hv_le γ hγC (MvPolynomial.monomial e 1)).trans_lt
+      (by rw[←WithZero.exp_zero,WithZero.exp_lt_exp];omega))
+ rwa[hT_card] at hbound
+end
+/- Adapted from IsolatedJet22J7014. The 71-bit scalar family and the derivative switches
+are specified in QuartzPacket. -/
+section
+lemma rb1.rcA{L0:dTg}{Q:Finset bdH}(h:rb1 L0 Q)
+  (htd:L0.2.1≤L0.1){keep:ggT}(hk:Admissible keep L0)
+  (M:Model){Γ:Finset K}(F:nfQ M Γ)(γ:K)
+  (P:bdH)(hP:P∈Q):
+  MvPolynomial.aeval (nf5 keep M F γ) P=MvPolynomial.aeval (rcl M F γ) P:=by
+ have hm:P∈Submodule.span dVZ (Q:Set bdH):=Submodule.subset_span hP
+ rw[h,←ggb (a:=((1,0):L[X]×L[X]))
+  (b:=(0,1)) (by simp) htd] at hm
+ refine Submodule.span_induction (p:=fun p _=>MvPolynomial.aeval (nf5 keep M F γ) p =
+  MvPolynomial.aeval (rcl M F γ) p) ?_ (by simp)
+  (fun _ _ _ _ hx hy=>by rw[map_add,map_add,hx,hy])
+  (fun c p _ hp=>by rw[map_smul,map_smul,hp]) hm
+ intro p hp
+ obtain⟨idx,hidx,rfl⟩:=Finset.mem_image.mp hp
+ obtain⟨_,hjl,_,hl⟩:=gfN.mp hidx
+ exact rci keep M F γ _ _ _ _ _
+  ⟨hk.1.imp_right (fun h=>by omega),hk.2.imp_right (fun h=>by omega)⟩
+theorem rcK{h:ℕ}
+  {d0b wordL:Fin (2^18)→ L}(hnode:Function.Injective d0b)
+  {L0:dTg}(htd:L0.2.1≤L0.1){keep:ggT}(hk:Admissible keep L0)
+  (M:Model){Γ:Finset K}(F:nfQ M Γ){Γ_C:Finset K}(hs:Γ_C⊆Γ)
+  (hd:∀γ∈Γ_C,(a7X (F.scalar γ)).natDegree≤131071+h)
+  (he:∀(γ:K)(hγ:γ∈Γ_C),
+   let S:Finset (Fin (2^18)):=(F.aqL γ (hs hγ)).bad.support
+   178276≤S.card∧ ∀i∈S,(a7X (F.scalar γ)).eval (d0b i)=wordL i):
+  ∃Q:Finset bdH,rb1 L0 Q ∧
+   ∀γ∈Γ_C, ∃g:L[X], ∀p∈Q, ∃q:L[X],
+    q.natDegree≤nfX 178276 (131071+h) L0 ∧
+    MvPolynomial.aeval (nf5 keep M F γ) p=algebraMap L[X] dVZ (g*q):=by
+ let A (γ:K):Finset (Fin 262144):=
+  if hγ:γ∈Γ_C then (F.aqL γ (hs hγ)).bad.support else ∅
+ have ha (γ:K) (hγ:γ∈Γ_C):178276≤(A γ).card:=by
+  rw[show A γ=_ from dif_pos hγ]
+  exact(he γ hγ).1
+ have hv:Set.InjOn (fun γ=>a7X (F.scalar γ)) Γ_C:=by
+  intro x hx y hy e
+  exact F.distinct (hs hx) (hs hy) (Polynomial.map_injective (algebraMap K L)
+   (algebraMap K L).injective e)
+ have he' (γ:K) (hγ:γ∈Γ_C):
+   ∀i∈A γ,(a7X (F.scalar γ)).eval (d0b i)=wordL i:=by
+  rw[show A γ=_ from dif_pos hγ]
+  exact(he γ hγ).2
+ obtain⟨Q,hQ,huse⟩:=bd8.gfi.Compression.rb2
+  (u:=L0.2.2.1) (w:=L0.2.2.2) htd hnode ha he' hv hd
+ refine⟨Q,hQ,fun γ hγ=> ?_⟩
+ obtain⟨g,hg⟩:=huse γ hγ
+  (algebraMap L[X] dVZ (Polynomial.C (algebraMap K L (M.label γ))))
+ refine⟨g,fun p hp=> ?_⟩
+ obtain⟨q,hq,hq'⟩:=hg p hp
+ refine⟨q,hq',?_⟩
+ rw[rb1.rcA (L0:=L0) hQ htd hk M F γ p hp]
+ exact hq
+end
+/- Adapted from IsolatedJet22J7014. The 71-bit scalar family and the derivative switches
+are specified in QuartzPacket. -/
+section
+lemma rcw(keep:ggT)
+  (M:Model){Γ:Finset K}(F:nfQ M Γ)
+  (hoh_lo:0≤M.gfZ)(hoh_hi:M.gfZ≤5588)
+  {L0:dTg}{C:Ideal bdH}
+  (hC:ge8 178276 0 L0 C)
+  (hepsilon:1000*nfX 178276 (131071+M.gfZ.toNat) L0<129*bb9)
+  (hkeep:Admissible keep L0)
+  (hG_pos:0<Divisor.deg (RatFunc L) (ge5 L (ge1 C hC))
+   (gfz (RatFunc L) (ge5 L (ge1 C hC))))
+  (Γ_C:Finset K)(hΓ_sub:Γ_C⊆Γ)
+  (hΓ_vanish:∀γ∈Γ_C, ∀f∈C,MvPolynomial.aeval (nf5 keep M F γ) f=0)
+  (v_of:K→IsDedekindDomain.HeightOneSpectrum (gfb (RatFunc L) (ge4 L (ge1 C hC))))
+  (hv_under:∀γ∈Γ_C,(v_of γ).asIdeal.under (RatFunc L)[X] =
+   Ideal.span ({Polynomial.X-Polynomial.C (RatFunc.C (algebraMap K L (M.label γ)))}:
+    Set (RatFunc L)[X]))
+  (hv_le:∀γ∈Γ_C, ∀p:bdH,(v_of γ).valuation (ge4 L (ge1 C hC)) (gfC hC p)≤1)
+  (hv_lt:∀γ∈Γ_C, ∀p:bdH,(v_of γ).valuation (ge4 L (ge1 C hC))
+   (gfC hC p-algebraMap (RatFunc L) (ge4 L (ge1 C hC))
+    (gft (MvPolynomial.aeval (nf5 keep M F γ) p)))<1):
+  let k_deg:ℕ:=131071+M.gfZ.toNat
+  let ε:ℚ:=1-(1000*(nfX 178276 k_deg L0:ℚ))/(129*(bb9:ℚ))
+  (Γ_C.card:ℚ)≤ max (89/10:ℚ) (4*(1+ε)/ε^2) *
+   (Divisor.deg (RatFunc L) (ge4 L (ge1 C hC)) (mzX hC):ℚ):=by
+ dsimp only
+ let k_deg:ℕ:=131071+M.gfZ.toNat
+ let ε:ℚ:=1-(1000*(nfX 178276 k_deg L0:ℚ))/(129*(bb9:ℚ))
+ have ha_pos_z:1≤Divisor.deg (RatFunc L) (ge4 L (ge1 C hC)) (mzX hC):=
+  mzV hC
+ let a:ℕ:=(Divisor.deg (RatFunc L) (ge4 L (ge1 C hC)) (mzX hC)).toNat
+ have ha_cast:(a:ℤ)=Divisor.deg (RatFunc L) (ge4 L (ge1 C hC)) (mzX hC):=
+  Int.toNat_of_nonneg (by omega)
+ have ha_pos:1≤a:=by omega
+ let d0b:Fin (2^18)→ L:=fun i=>algebraMap K L (P1.node i)
+ have hnode_inj:Function.Injective d0b:=
+  (algebraMap K L).injective.comp P1.node.injective
+ let wordL:Fin (2^18)→ L:=fun i=>algebraMap K L (M.word i)
+ have hsL_deg:∀γ∈Γ_C,(a7X (F.scalar γ)).natDegree≤k_deg:=fun γ hγ=>by
+  dsimp only[a7X,k_deg]
+  rw[Polynomial.natDegree_map_eq_of_injective (algebraMap K L).injective]
+  rcases (F.aqL γ (hΓ_sub hγ)).ggZ with h0 | hle
+  · rw[h0,Polynomial.natDegree_zero];omega
+  · change ((F.scalar γ).natDegree:ℤ)≤(131072:ℤ)-1+M.gfZ at hle
+    omega
+ have hsL_match:∀(γ:K) (hγ:γ∈Γ_C),
+   let S_γ:Finset (Fin (2^18)):=(F.aqL γ (hΓ_sub hγ)).bad.support
+   178276≤S_γ.card∧ ∀i∈S_γ,(a7X (F.scalar γ)).eval (d0b i)=wordL i:=by
+  intro γ hγ
+  refine⟨(F.aqL γ (hΓ_sub hγ)).bad.lGs,fun i hi=> ?_⟩
+  dsimp only[a7X,d0b,wordL]
+  rw[Polynomial.eval_map_apply,(F.aqL γ (hΓ_sub hγ)).gg0 i hi]
+ · obtain⟨Q,amJ,hB_factor⟩:=rcK (h:=M.gfZ.toNat)
+    hnode_inj hC.myG.2.1 hkeep M F hΓ_sub hsL_deg hsL_match
+   let S_fin:=rcG hC Q
+   have hne_S:S_fin.Nonempty:=rcI hC amJ
+   have h0_S:∀m∈S_fin,m≠0:=fun _ hm=>rcH hC Q hm
+   have hmiss_bound:=rcr keep M F hC Γ_C v_of hv_under hv_le hv_lt
+   obtain⟨hb0_nn,hG_le⟩:=rcJ hC amJ
+   let S_fin_sw:Finset (gfr L (ge1 C hC)):=S_fin
+   let hneZ:(S_fin_sw.image (toFX L (gfr L (ge1 C hC)))).Nonempty:=hne_S.image _
+   let Δ_Z:=gfQ (RatFunc L) (ge5 L (ge1 C hC))
+    (S_fin_sw.image (toFX L (gfr L (ge1 C hC)))) hneZ
+   let b_0:ℕ:=(Divisor.deg (RatFunc L) (ge5 L (ge1 C hC)) Δ_Z).toNat
+   have hb0_cast:(b_0:ℤ)=Divisor.deg (RatFunc L) (ge5 L (ge1 C hC)) Δ_Z:=
+    Int.toNat_of_nonneg hb0_nn
+   let Γ_rat:Finset K:=Γ_C.filter fun γ=>
+    Place.deg (RatFunc L) (ge4 L (ge1 C hC)) (Sum.inl (v_of γ))=1
+   let Γ_miss:Finset K:=Γ_C.filter fun γ=>
+    Place.deg (RatFunc L) (ge4 L (ge1 C hC)) (Sum.inl (v_of γ))≠1
+   have hcard_split:Γ_rat.card+Γ_miss.card=Γ_C.card:=
+    Finset.card_filter_add_card_filter_not _
+   obtain⟨S,_,hnef,hAA,hBB,hAB_eq,_,_,hRA_eq,hRB_eq,hnoX,hnoZ⟩:=
+    gfE (C:=L) (K:=ge1 C hC) (ge1.ggg C hC)
+   have hAB_pos:0< inter S (gfo.gf0 S) (gfo.gf1 S):=by
+    rw[hAB_eq,ge1.gfH C hC];have:=hC.deg_pos;omega
+   have hG_S_pos:0< inter S (gfB S) (gfo.gf1 S):=by
+    rw[hRB_eq];exact hG_pos
+   have hDA_le:inter S (gfP S S_fin hne_S) (gfo.gf0 S)≤(a:ℤ):=by
+    rw[gfR S hnoX S_fin hne_S,
+     rct hC amJ,ha_cast]
+   have hDB_eq:inter S (gfP S S_fin hne_S) (gfo.gf1 S)=(b_0:ℤ):=by
+    rw[gfS S hnoZ S_fin hne_S];exact hb0_cast.symm
+   have hG_S_le:inter S (gfB S) (gfo.gf1 S)≤2*(b_0:ℤ):=by
+    rw[hRB_eq,hb0_cast];exact hG_le
+   have hmiss_S:2*(Γ_miss.card:ℤ) +
+     inter S (gfB S) (gfo.gf0 S)≤2*(a:ℤ):=by
+    rw[hRA_eq,ha_cast];exact hmiss_bound
+   let z_of:K→ L:=fun γ=>algebraMap K L (M.label γ)
+   have hz_inj:Set.InjOn z_of Γ_rat:=fun γ₁ _ γ₂ _ h=>by
+    have hlbl:M.label γ₁=M.label γ₂:=(algebraMap K L).injective h
+    unfold Model.label at hlbl
+    exact sub_left_inj.mp hlbl
+   let C_pair:K→{ D:S.toProjModel.gfg // ge6 S D }:=fun γ=>
+    (gfJ S hnoX).symm (Sum.inl (v_of γ))
+   let C_i:K→ S.toProjModel.gfg:=fun γ=>(C_pair γ).1
+   have hG_lift:∀γ∈Γ_rat,ge7 S (z_of γ) (C_i γ):=fun γ hγ=>by
+    have hγC:γ∈Γ_C:=(Finset.mem_filter.mp hγ).1
+    have hdeg1:Place.deg (RatFunc L) (ge4 L (ge1 C hC)) (Sum.inl (v_of γ))=1:=
+     (Finset.mem_filter.mp hγ).2
+    constructor
+    · rw[gfK S hnoX (C_pair γ),Equiv.apply_symm_apply]
+      have hfx_eq:
+        toFX L (ge1 C hC) (zk L (ge1 C hC)-algebraMap L (ge1 C hC) (z_of γ)) =
+        gfC hC (MvPolynomial.X (3:Fin 4)) -
+         algebraMap (RatFunc L) (ge4 L (ge1 C hC)) (RatFunc.C (z_of γ)):=by
+       rw[map_sub,gfD hC];rfl
+      rw[hfx_eq]
+      have hlt:=hv_lt γ hγC (MvPolynomial.X (3:Fin 4))
+      have h3:gft
+        (MvPolynomial.aeval (nf5 keep M F γ) (MvPolynomial.X (R:=dVZ) (3:Fin 4))) =
+        RatFunc.C (z_of γ):=by
+       rw[MvPolynomial.aeval_X]
+       change gft
+        (algebraMap (Polynomial L) dVZ (Polynomial.C (z_of γ)))=RatFunc.C (z_of γ)
+       rw[gfu];rfl
+      rw[h3] at hlt
+      have hne:gfC hC (MvPolynomial.X (3:Fin 4)) -
+        algebraMap (RatFunc L) (ge4 L (ge1 C hC)) (RatFunc.C (z_of γ))≠0:=by
+       rw[gfD hC]
+       have hrew:
+         algebraMap (RatFunc (RatFunc L)) (ge4 L (ge1 C hC))
+          (RatFunc.X:RatFunc (RatFunc L)) -
+         algebraMap (RatFunc L) (ge4 L (ge1 C hC)) (RatFunc.C (z_of γ)) =
+         algebraMap (RatFunc (RatFunc L)) (ge4 L (ge1 C hC))
+          (RatFunc.X-RatFunc.C (RatFunc.C (z_of γ))):=by
+        rw[map_sub];congr 1
+       rw[hrew]
+       refine(map_ne_zero_iff _
+        (gfG (algebraMap (RatFunc (RatFunc L))
+         (ge4 L (ge1 C hC))))).mpr ?_
+       rw[←RatFunc.algebraMap_X, ←RatFunc.algebraMap_C, ←map_sub]
+       exact(map_ne_zero_iff _
+        (IsFractionRing.injective (RatFunc L)[X] (RatFunc (RatFunc L)))).mpr
+        (Polynomial.X_sub_C_ne_zero (RatFunc.C (z_of γ)))
+      change Place.val (RatFunc L) (ge4 L (ge1 C hC)) (Sum.inl (v_of γ)) _<1 at hlt
+      rw[Place.ggk (RatFunc L) (ge4 L (ge1 C hC)) (Sum.inl (v_of γ)) hne,
+       ←WithZero.exp_zero,WithZero.exp_lt_exp] at hlt
+      omega
+    · rw[gfL S hnoX (C_i γ) (C_pair γ).2,
+       Equiv.apply_symm_apply,hdeg1];rfl
+   have hpoly_lift:∀γ∈Γ_rat, ∃g:L[X],
+     (∃m₀∈S_fin, ∃hm₀:m₀∈(C_i γ).1,IsLocalRing.residue (C_i γ).1 ⟨m₀,hm₀⟩≠0) ∧
+     (∀m∈S_fin, ∃(q:L[X])(hmC:m∈(C_i γ).1)(hXC:Xk L (ge1 C hC)∈(C_i γ).1),
+      q.natDegree≤nfX 178276 k_deg L0 ∧
+      IsLocalRing.residue (C_i γ).1 ⟨m,hmC⟩ =
+       Polynomial.aeval (IsLocalRing.residue (C_i γ).1 ⟨Xk L (ge1 C hC),hXC⟩)
+        (g*q)):=by
+    intro γ hγ
+    have hγC:γ∈Γ_C:=(Finset.mem_filter.mp hγ).1
+    obtain⟨g,factors⟩:=hB_factor γ hγC
+    refine⟨g, ?_, ?_⟩
+    · obtain⟨P_idx,hidx,hp'⟩:=rb1.rck amJ (nf5 keep M F γ)
+      obtain⟨q,_,hev_eq⟩:=factors P_idx hidx
+      let p:=g*q
+      have hp_ne:p≠0:=by
+       intro h0
+       apply hp'
+       exact hev_eq.trans ((congrArg (algebraMap L[X] dVZ) h0).trans (map_zero _))
+      let m₀:ge1 C hC:=ge1.gfI C hC P_idx
+      have hm₀_ne:m₀≠0:=by
+       intro h0
+       have hmemC:P_idx∈C:=by
+        rw[←ge1.gfM C hC,RingHom.mem_ker];exact h0
+       have hev0:MvPolynomial.aeval (nf5 keep M F γ) P_idx=0:=hΓ_vanish γ hγC P_idx hmemC
+       rw[hev_eq] at hev0
+       exact hp_ne ((map_eq_zero_iff _ (IsFractionRing.injective L[X] dVZ)).mp hev0)
+      have hm₀_S:m₀∈S_fin:=
+       Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ hidx,hm₀_ne⟩
+      have hx_le:Place.val (RatFunc L) (ge4 L (ge1 C hC))
+        (gfJ S hnoX (C_pair γ)) (toFX L (ge1 C hC) m₀)≤1:=by
+       rw[Equiv.apply_symm_apply];exact hv_le γ hγC P_idx
+      have hx_lt:Place.val (RatFunc L) (ge4 L (ge1 C hC))
+        (gfJ S hnoX (C_pair γ))
+        (toFX L (ge1 C hC) m₀ -
+         algebraMap (RatFunc L) (ge4 L (ge1 C hC)) (algebraMap L[X] (RatFunc L) p))<1:=by
+       rw[Equiv.apply_symm_apply]
+       have h:=hv_lt γ hγC P_idx
+       rw[hev_eq,gfu] at h
+       exact h
+      obtain⟨hm₀C,hXC,hres⟩:=gf6 S hnoX (C_pair γ) m₀ p hx_le hx_lt
+      refine⟨m₀,hm₀_S,hm₀C, ?_⟩
+      rw[hres]
+      exact gf5 S (C_pair γ) p hp_ne hXC
+    ·
+     intro m hm
+     obtain⟨P_idx,hP_poly,rfl⟩:=Finset.mem_image.mp (Finset.mem_filter.mp hm).1
+     obtain⟨q,hq_deg,hev_eq⟩:=factors P_idx hP_poly
+     have hx_le:Place.val (RatFunc L) (ge4 L (ge1 C hC))
+       (gfJ S hnoX (C_pair γ))
+       (toFX L (ge1 C hC) (ge1.gfI C hC P_idx))≤1:=by
+      rw[Equiv.apply_symm_apply]
+      exact hv_le γ hγC P_idx
+     have hx_lt:Place.val (RatFunc L) (ge4 L (ge1 C hC))
+       (gfJ S hnoX (C_pair γ))
+       (toFX L (ge1 C hC) (ge1.gfI C hC P_idx) -
+        algebraMap (RatFunc L) (ge4 L (ge1 C hC))
+         (algebraMap L[X] (RatFunc L) (g*q)))<1:=by
+      rw[Equiv.apply_symm_apply]
+      have h:=hv_lt γ hγC P_idx
+      rw[hev_eq,gfu] at h
+      exact h
+     obtain⟨hmC,hXC,hres⟩:=
+      gf6 S hnoX (C_pair γ) _ (g*q) hx_le hx_lt
+     exact⟨q,hmC,hXC,hq_deg,hres⟩
+   have hp_pos:0<ringChar L:=by rw[gf7];decide
+   have heps_char:1000*nfX 178276 k_deg L0<129*ringChar L:=by
+    rw[gf7];exact hepsilon
+   have hcore:=lxf hnoX hnoZ (ge1.ggg C hC) hnef hAA hBB hAB_pos
+    hG_S_pos hp_pos S_fin hne_S h0_S a b_0 hDA_le hDB_eq hG_S_le (nfX 178276 k_deg L0)
+    heps_char Γ_rat z_of C_i hz_inj hG_lift hpoly_lift Γ_miss.card hmiss_S
+   rw[hcard_split,gf7] at hcore
+   rw[←ha_cast]
+   dsimp only[k_deg,ε] at hcore ⊢
+   simpa using hcore
+theorem rcB(keep:ggT):
+ ∀(M:Model) {Γ:Finset K}
+  (F:nfQ M Γ),
+  0≤M.gfZ→M.gfZ≤5588 →
+  ∀(L0:dTg) (C:Ideal bdH),
+   (Admissible keep L0) →
+   ge8 178276 0 L0 C →
+   1000*nfX 178276 (131071+M.gfZ.toNat) L0<129*bb9 →
+   ∀(Γ_C:Finset K),
+    Γ_C⊆Γ →
+    (∀γ∈Γ_C, ∀f∈C,MvPolynomial.aeval (nf5 keep M F γ) f=0) →
+    ((10000*Γ_C.card:ℕ):ℚ) ≤
+     (nfR 178276 (131071+M.gfZ.toNat) L0:ℚ)*gfy C L0:=by
+ intro M Γ F hoh_lo hoh_hi L0 C hkeep hC hepsilon Γ_C hΓ_sub hΓ_vanish
+ by_cases hΓ_empty:Γ_C= ∅
+ · rw[hΓ_empty,Finset.card_empty,mul_zero,Nat.cast_zero]
+   have hdeg_nn:(0:ℚ)≤gfy C L0:=by
+    rw[mzs hC]
+    have:=mzV hC
+    exact_mod_cast (show(0:ℤ)≤_ by omega)
+   exact mul_nonneg (Nat.cast_nonneg _) hdeg_nn
+ obtain⟨γ_def,hγ_def⟩:=Finset.nonempty_iff_ne_empty.mpr hΓ_empty
+ have hex_place:∀γ∈Γ_C,
+   ∃v:IsDedekindDomain.HeightOneSpectrum (gfb (RatFunc L) (ge4 L (ge1 C hC))),
+    v.asIdeal.under (RatFunc L)[X] =
+     Ideal.span ({Polynomial.X-Polynomial.C (RatFunc.C (algebraMap K L (M.label γ)))}:
+      Set (RatFunc L)[X]) ∧
+    (∀p:bdH,v.valuation (ge4 L (ge1 C hC)) (gfC hC p)≤1) ∧
+    (∀p:bdH,v.valuation (ge4 L (ge1 C hC))
+     (gfC hC p-algebraMap (RatFunc L) (ge4 L (ge1 C hC))
+      (gft (MvPolynomial.aeval (nf5 keep M F γ) p)))<1):=
+  fun γ hγ=>ggU hC (nf5 keep M F γ) (hΓ_vanish γ hγ)
+   (algebraMap K L (M.label γ)) rfl
+ let v_of:K→IsDedekindDomain.HeightOneSpectrum (gfb (RatFunc L) (ge4 L (ge1 C hC))):=
+  fun γ=>if hγ:γ∈Γ_C then (hex_place γ hγ).choose else (hex_place γ_def hγ_def).choose
+ have hv_under:∀γ∈Γ_C,(v_of γ).asIdeal.under (RatFunc L)[X] =
+   Ideal.span ({Polynomial.X-Polynomial.C (RatFunc.C (algebraMap K L (M.label γ)))}:
+    Set (RatFunc L)[X]):=
+  fun γ hγ=>by dsimp only[v_of];rw[dite_eq_left hγ];exact(hex_place γ hγ).choose_spec.1
+ have hv_le:∀γ∈Γ_C, ∀p:bdH,
+   (v_of γ).valuation (ge4 L (ge1 C hC)) (gfC hC p)≤1:=
+  fun γ hγ=>by dsimp only[v_of];rw[dite_eq_left hγ];exact(hex_place γ hγ).choose_spec.2.1
+ have hv_lt:∀γ∈Γ_C, ∀p:bdH,(v_of γ).valuation (ge4 L (ge1 C hC))
+   (gfC hC p-algebraMap (RatFunc L) (ge4 L (ge1 C hC))
+    (gft (MvPolynomial.aeval (nf5 keep M F γ) p)))<1:=
+  fun γ hγ=>by dsimp only[v_of];rw[dite_eq_left hγ];exact(hex_place γ hγ).choose_spec.2.2
+ let k_deg:ℕ:=131071+M.gfZ.toNat
+ let ε:ℚ:=1-(1000*(nfX 178276 k_deg L0:ℚ))/(129*(bb9:ℚ))
+ have hdeg_nn:(0:ℚ) ≤
+   (Divisor.deg (RatFunc L) (ge4 L (ge1 C hC)) (mzX hC):ℚ):=by
+  have:=mzV hC
+  exact_mod_cast (show(0:ℤ)≤_ by omega)
+ have hG_nn:0≤Divisor.deg (RatFunc L) (ge5 L (ge1 C hC))
+   (gfz (RatFunc L) (ge5 L (ge1 C hC))):=by
+  unfold Divisor.deg;rw[Finsupp.sum]
+  exact Finset.sum_nonneg fun P _=>
+   mul_nonneg (gfA (RatFunc L) (ge5 L (ge1 C hC)) P) (Nat.cast_nonneg _)
+ have hmain_bound:(Γ_C.card:ℚ)≤ max (89/10:ℚ) (4*(1+ε)/ε^2) *
+   (Divisor.deg (RatFunc L) (ge4 L (ge1 C hC)) (mzX hC):ℚ):=by
+  by_cases hG0:Divisor.deg (RatFunc L) (ge5 L (ge1 C hC))
+    (gfz (RatFunc L) (ge5 L (ge1 C hC)))=0
+  · have hv_z:∀γ∈Γ_C,Place.val (RatFunc L) (ge4 L (ge1 C hC)) (Sum.inl (v_of γ))
+      (gfC hC (MvPolynomial.X (3:Fin 4)) -
+       algebraMap (RatFunc L) (ge4 L (ge1 C hC))
+        (RatFunc.C (algebraMap K L (M.label γ))))<1:=fun γ hγ=>by
+     have h:=hv_lt γ hγ (MvPolynomial.X (3:Fin 4))
+     have h3:gft
+       (MvPolynomial.aeval (nf5 keep M F γ) (MvPolynomial.X (R:=dVZ) (3:Fin 4))) =
+       RatFunc.C (algebraMap K L (M.label γ)):=by
+      rw[MvPolynomial.aeval_X]
+      change gft
+       (algebraMap (Polynomial L) dVZ (Polynomial.C (algebraMap K L (M.label γ)))) =
+       RatFunc.C (algebraMap K L (M.label γ))
+      rw[gfu];rfl
+     rw[h3] at h;exact h
+    have hv_Y:∀γ∈Γ_C,Place.val (RatFunc L) (ge4 L (ge1 C hC)) (Sum.inl (v_of γ))
+      (gfC hC (MvPolynomial.X (0:Fin 4)) -
+       algebraMap (RatFunc L) (ge4 L (ge1 C hC))
+        (algebraMap L[X] (RatFunc L) (a7X (F.scalar γ))))<1:=fun γ hγ=>by
+     have h:=hv_lt γ hγ (MvPolynomial.X (0:Fin 4))
+     have h0:gft
+       (MvPolynomial.aeval (nf5 keep M F γ) (MvPolynomial.X (R:=dVZ) (0:Fin 4))) =
+       algebraMap L[X] (RatFunc L) (a7X (F.scalar γ)):=by
+      rw[MvPolynomial.aeval_X]
+      change gft
+       (algebraMap (Polynomial L) dVZ (a7X (F.scalar γ)))=_
+      exact gfu _
+     rw[h0] at h;exact h
+    have h89:=rb8 M F hoh_lo hoh_hi hC hG0
+     Γ_C hΓ_sub (fun γ=>Sum.inl (v_of γ)) hv_z hv_Y
+    exact le_trans h89 (mul_le_mul_of_nonneg_right (le_max_left _ _) hdeg_nn)
+  · exact rcw keep M F hoh_lo hoh_hi hC hepsilon hkeep
+     (lt_of_le_of_ne hG_nn (Ne.symm hG0)) Γ_C hΓ_sub hΓ_vanish v_of hv_under hv_le hv_lt
+ rw[mzs hC]
+ have hK:=rcx 178276 k_deg L0 hepsilon
+ calc ((10000*Γ_C.card:ℕ):ℚ)
+   = (10000:ℚ)*(Γ_C.card:ℚ):=by push_cast;ring
+  _≤(10000:ℚ)*(max (89/10:ℚ) (4*(1+ε)/ε^2) *
+     (Divisor.deg (RatFunc L) (ge4 L (ge1 C hC)) (mzX hC):ℚ)):=
+    mul_le_mul_of_nonneg_left hmain_bound (by norm_num)
+  _=((10000:ℚ)*max (89/10:ℚ) (4*(1+ε)/ε^2)) *
+     (Divisor.deg (RatFunc L) (ge4 L (ge1 C hC)) (mzX hC):ℚ):=
+    (mul_assoc _ _ _).symm
+  _≤(nfR 178276 k_deg L0:ℚ) *
+     (Divisor.deg (RatFunc L) (ge4 L (ge1 C hC)) (mzX hC):ℚ):=
+    mul_le_mul_of_nonneg_right hK hdeg_nn
+end
+end
+end ghP.Curve
+end
+section
+namespace ghP.Curve
+noncomputable section
+open MvPolynomial Finset
+open dRo.dTh (dVZ bdH bb9)
+open K1 (K I)
+open a6C (L a7X)
+open scoped Classical BigOperators
+open dRo.mvx (mv4 mvy mvG mv3)
+open bd8.dTf
+open bd8.mES (mEZ mEV mEW)
+open dRo.mCk (mDp mDq)
+open bd8.dTh (nfR nfX)
+open dRo.kbB (mDY)
+theorem rcz(keep:ggT)(M:Model){Γ:Finset K}(F:nfQ M Γ):
+  Function.Injective fun γ=>nf5 keep M F γ 3:=by
+ intro a b he
+ have hm:M.label a=M.label b:=by
+  apply(algebraMap K L).injective
+  apply Polynomial.C_injective
+  exact IsFractionRing.injective (Polynomial L) dVZ he
+ exact sub_left_inj.mp hm
+lemma rcy(keep:ggT)(M:Model){Γ:Finset K}(F:nfQ M Γ):
+  Set.InjOn (fun γ=>nf5 keep M F γ 0) (Γ:Set K):=by
+ intro a ha b hb he
+ apply F.distinct ha hb
+ have hL:a7X (F.scalar a)=a7X (F.scalar b):=
+  IsFractionRing.injective (Polynomial L) dVZ he
+ exact Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective hL
+theorem rcb(keep:ggT)(hk₂:keep.second=false)(M:Model){Γ:Finset K}
+  (F:nfQ M Γ)(hlo:0≤M.gfZ)(hhi:M.gfZ≤5588)
+  {f g:bdH}(hf:Irreducible f)(hp:npv f=f)(hg:npv g=g)(hnd:¬f∣g)
+  {x y:mwh}(hx:geX x.1)(hy:geX y.1)
+  (hfx:mwv f x)(hgy:mwv g y)
+  {l:dTg}(hkeep:Admissible keep l)(hch:geX l)(hpos:1≤l.1)
+  {R:ℕ}(heps:1000*nfX 178276 (131071+M.gfZ.toNat) l<129*bb9)
+  (hk:nfR 178276 (131071+M.gfZ.toNat) l≤R)
+  (h1:x.1.1+y.1.1≤l.1+2)
+  (h2:x.1.2.1+y.1.2.1≤l.2.1+1)
+  (h3:x.1.2.2.1+y.1.2.2.1=0)
+  (h4:x.1.2.2.2+y.1.2.2.2≤l.2.2.2+1)
+  (hU:I4 x y mwC mwU<(bb9:ℤ))
+  {Δ:Finset K}(hs:Δ⊆Γ)
+  (hvf:∀γ∈Δ,eval (nf5 keep M F γ) f=0)
+  (hvg:∀γ∈Δ,eval (nf5 keep M F γ) g=0):
+  10000*(Δ.card:ℤ)≤charge x y l R:=by
+ have hP:=npE hf hp
+ have hir:Irreducible (MvPolynomial.X 2:bdH):=prime_X.irreducible
+ have hgP:g∉agK f:=by rw[npC hp,hg];exact hnd
+ obtain⟨hdim,hndim⟩:=mEV hir (npF hf.ne_zero hp) (npD hf hp)
+ let J:=agK f⊔Ideal.span {g}
+ let Q (γ:K):=nf5 keep M F γ
+ let pts (C:Ideal bdH):=Δ.filter fun γ=>C≤ mv4 (Q γ)
+ let T:=J.minimalPrimesFinset.filter fun C=>(pts C).Nonempty
+ have hmin:∀C∈T,J.IsMinimalPrime C:=fun C hC=>
+  Ideal.mem_minimalPrimesFinset.mp (Finset.mem_filter.mp hC).1
+ have hall:Δ⊆T.biUnion pts:=by
+  intro γ hγ
+  have he:J≤ mv4 (Q γ):=by
+   refine sup_le ?_ (by rw[Ideal.span_singleton_le_iff_mem];exact RingHom.mem_ker.mpr (hvg γ hγ))
+   rw[agK,Ideal.span_le]
+   rintro P (rfl|rfl)
+   · apply RingHom.mem_ker.mpr
+     rw[MvPolynomial.eval_X]
+     simp[Q,nf5,hk₂]
+   · exact RingHom.mem_ker.mpr (hvf γ hγ)
+  have:(mv4 (Q γ)).IsPrime:=RingHom.ker_isPrime _
+  obtain⟨C,hm,hle⟩:=Ideal.exists_minimalPrimes_le he
+  have hγC:γ∈pts C:=Finset.mem_filter.mpr ⟨hγ,hle⟩
+  exact Finset.mem_biUnion.mpr ⟨C,Finset.mem_filter.mpr ⟨Ideal.mem_minimalPrimesFinset.mpr hm,γ,hγC⟩,hγC⟩
+ have hdv:=npB hf hp hgP hx hy hfx hgy T hmin
+ let k:=131071+M.gfZ.toNat
+ have hone:∀C∈T,
+   10000*((pts C).card:ℚ)≤10000*mxj C mwC+10000*mxj C mwU +
+    (R:ℚ)*mxj C (l,0):=by
+  intro C hC
+  have hc:=hmin C hC
+  obtain⟨hc1,hc0⟩:=mEW hP hdim hndim hgP hc
+  have hnonneg (v:mwh):0≤ mxj C v:=
+   myd _ C {0} (by simpa using hc1)
+  have hJ:=hnonneg mwC
+  have hV:=hnonneg mwU
+  have hL:=hnonneg (l,0)
+  have hRL:=mul_nonneg (Nat.cast_nonneg (α:=ℚ) R) hL
+  by_cases hsingle:(pts C).card≤1
+  · have hb:((pts C).card:ℚ)≤1:=by exact_mod_cast hsingle
+    obtain⟨γ,hγ⟩:=(Finset.mem_filter.mp hC).2
+    have ha:C≤ mv4 (Q γ):=(Finset.mem_filter.mp hγ).2
+    by_cases hx3:MvPolynomial.X 3-MvPolynomial.C (Q γ 3)∈C
+    · linarith [mDp hc.isPrime hc1 hc0 ha hx3]
+    · linarith [mDq hc.isPrime hc1 ha hx3]
+  obtain⟨a,ha,b,hb,hab⟩:=Finset.one_lt_card.mp (lt_of_not_ge hsingle)
+  have hxa:C≤ mv4 (Q a):=(Finset.mem_filter.mp ha).2
+  have hxb:C≤ mv4 (Q b):=(Finset.mem_filter.mp hb).2
+  have hsub:pts C⊆Γ:=(Finset.filter_subset _ _).trans hs
+  have hz:=npt hc.isPrime hxa hxb
+   (show Q a 3≠Q b 3 from fun h=>hab (rcz keep M F h))
+  have hy0:=npt hc.isPrime hxa hxb
+   (show Q a 0≠Q b 0 from fun h=>hab (rcy keep M F (hsub ha) (hsub hb) h))
+  have hdeg:mxj C mwU<(bb9:ℚ):=by
+   have h:=npB hf hp hgP hx hy hfx hgy {C}
+    (fun t ht=>(Finset.mem_singleton.mp ht).symm ▸ hc) mwU mw7
+   rw[Finset.sum_singleton] at h
+   exact h.trans_lt (by exact_mod_cast hU)
+  have he:J=Ideal.span {MvPolynomial.X 2,f,g}:=by
+   unfold J agK;rw[Ideal.span_insert,Ideal.span_insert,Ideal.span_insert]
+   ac_rfl
+  rw[he] at hc
+  have hi:=mDY (k:=0) (L0:=l)
+   hch hpos (by
+    change 1000*(0*(l.1-l.2.1)+235368+0*l.2.1)<274861129857
+    simp) hc.isPrime hc1 hz hy0 hdeg
+   mw6 hx hy
+   (by change 1+_+_≤l.1+3;omega)
+   (by change 1+_+_≤l.2.1+2;omega)
+   (by change 1+_+_≤l.2.2.1+1;omega)
+   (by change 2+_+_≤l.2.2.2+3;omega)
+   mxO hfx hgy hc
+  have hi':=rcB keep M F hlo hhi l C hkeep (npx (T':=178276) (k':=0) hi (by change 1000*(0*(l.1-l.2.1)+235368+0*l.2.1)<274861129857;simp)) heps
+   (pts C) hsub (fun γ hγ f hf=>by
+    have h0:C≤ mv4 (Q γ):=(Finset.mem_filter.mp hγ).2
+    exact RingHom.mem_ker.mp (h0 hf))
+  rw[mxp hc1 hch] at hi'
+  push_cast at hi'
+  have hkk:(nfR 178276 k l:ℚ)≤(R:ℚ):=by exact_mod_cast hk
+  have hll:=mul_le_mul_of_nonneg_right hkk hL
+  unfold k at hll
+  linarith
+ have hb:(Δ.card:ℚ)≤ ∑C∈T,((pts C).card:ℚ):=by
+  exact_mod_cast (Finset.card_le_card hall).trans (Finset.card_biUnion_le)
+ have ht:=Finset.sum_le_sum hone
+ simp only[Finset.sum_add_distrib,←Finset.mul_sum] at ht
+ have hc:10000*(Δ.card:ℚ)≤(charge x y l R:ℚ):=by
+  unfold charge
+  push_cast
+  linarith [hdv mwC mw6,hdv mwU mw7,mul_le_mul_of_nonneg_left (hdv (l,0) hch) (Nat.cast_nonneg (α:=ℚ) R)]
+ exact_mod_cast hc
+end
+end ghP.Curve
+end
+section
+noncomputable section
+namespace ghP
+open ProximityPrize.Benchmark abk.Protocol abk.a5m.Orbit abk.a5m
+open MvPolynomial
+open a6C (L a7X)
+open a6J.a6M (p σ)
+open scoped Classical
+variable{r:I→K}{g F:a5j}{t Γ:Finset K}{B V:Polynomial K}{a:ℕ}{w:K}
+open dRo.dTh (bb9 dVZ bdH)
+open bd8.dTh (ge8 nfX nfR)
+open bd8.dTf
+open geU (gft gfu)
+namespace Curve
+variable{d e l R:ℕ}{P:bdH}
+theorem nf6(M:Model)(G:nfQ M t)(hlo:0≤M.gfZ)
+  (hhi:M.gfZ≤5588)(hΓ:Γ⊆t)(hp:P≠0)
+  (h₁:P.degreeOf 1=0)(h₂:P.degreeOf 2=0)(hd:P.degreeOf 0≤d)
+  (he:P.degreeOf 3≤e)(hp0:1≤l)(hl:d≤l+1)(hdp:d<bb9)
+  (heps:1000*nfX 178276 (131071+M.gfZ.toNat) (l,0,0,0)<129*bb9)
+  (hk:nfR 178276 (131071+M.gfZ.toNat) (l,0,0,0)≤R)
+  (hv:∀z∈Γ,eval (nf5 value M G z) P=0):
+  10000*Γ.card≤10000*d+10000*e+R*l*e:=by
+ have hir:Irreducible (MvPolynomial.X 1:bdH):=prime_X.irreducible
+ have hy:geX (((d,0,0,0),e):mwh).1:=by simp[geX]
+ have hfix:npv (MvPolynomial.X 1)=MvPolynomial.X 1:=by simp[npv]
+ have hkeep:Admissible value (l,0,0,0):=⟨Or.inr rfl,Or.inr rfl⟩
+ have hu:I4 (myj,0) ((d,0,0,0),e) mwC mwU<(bb9:ℤ):=by
+  simpa[I4,M4,M4Z,mw0,myj,mwC,mwU] using hdp
+ have hx:geX ((myj,0):mwh).1:=mw9
+ have hv':∀z∈Γ,eval (nf5 value M G z) (MvPolynomial.X 1)=0:=by
+  intro z _
+  rw[eval_X]
+  rfl
+ have h:=rcb value rfl M G hlo hhi hir hfix (npw h₂)
+  (nqb hp h₁) hx hy mxN (np8 h₁ h₂ hd he) hkeep
+  (by simp[geX]) hp0 heps hk (by change 1+d≤l+2;omega)
+  (by change 1+0≤0+1;decide) (by change 0+0=0;decide) (by change 1+0≤0+1;decide) hu hΓ hv' hv
+ rw[np7] at h
+ exact_mod_cast h
+end Curve
+end ghP
+end
+end
+section
+namespace ghP.Curve
+open dRo.dTh (bb9)
+open bd8.dTf (dTg)
+open bd8.dTh (nfR nfX)
+theorem nfT{T k:ℕ}{L0:dTg}(hlam:nfX T k L0≤18720360):
+  1000*nfX T k L0<129*bb9∧nfR T k L0≤89000:=by
+ constructor
+ · change _<274861129857
+   omega
+ unfold nfR
+ dsimp only
+ apply max_le le_rfl
+ set a:=129*bb9-1000*nfX T k L0
+ have ha:256140769857≤a:=by
+  change 256140769857≤274861129857-_
+  omega
+ have ha0:0<a:=by omega
+ rw[Nat.div_le_iff_le_mul_add_pred (Nat.mul_pos ha0 ha0)]
+ change 40000*274861129857*(274861129857+a)+a*a-1≤_
+ have h2:40000*274861129857*(274861129857+a)≤89000*(a*a):=by
+  nlinarith only[ha,sq_nonneg (a-256140769857),Nat.sub_add_cancel ha]
+ omega
+end ghP.Curve
+end
+namespace bd8.dTh
+open bd8.dTf (dTg)
+/-- Absorb rounding at large degrees. At small degrees the fixed charge suffices. -/
+theorem rco{s:dTg}(hs:s.2.1≤ s.1){h:ℕ}(hl:970≤h)(hh:h≤5588):
+  nfX 178276 (131071+h) s≤ max 18720360 ((10002+bee h)*s.1+123200*s.2.1):=by
+ have hx:(131071+h-121239)*(s.1-s.2.1)+bd8.bd9.bec (s.1-s.2.1)+(131071+h)*s.2.1 =
+   (9832+h)*s.1+121239*s.2.1+bd8.bd9.bec (s.1-s.2.1):=by
+  rw[show 131071+h-121239=9832+h by omega]
+  nlinarith only[congrArg (fun x=>(9832+h)*x) (Nat.sub_add_cancel hs)]
+ unfold nfX
+ rw[hx]
+ rcases le_or_gt ((9832+h)*s.1+121239*s.2.1+bd8.bd9.bec (s.1-s.2.1)) 18720360 with he|he
+ · exact le_max_of_le_left he
+ exact le_max_of_le_right (beh hh he)
+end bd8.dTh
+section
+noncomputable section
+namespace ahk.Geo.ahm
+open baw baw.baA abk.Geometry Finset Module
+open scoped Classical Pointwise
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open MvPolynomial (aeval pderiv degreeOf eval)
+local notation "W₂" => MvPolynomial (Fin 2) Ω
+local notation "S₂" => Submodule Ω W₂
+variable{f q:MvPolynomial (Fin 2) Ω}
+variable{m i j k n h d e:ℕ}{Δ Γ:Finset K}
+variable{X₀:K→Fin 2→Ω}{z:K}{x:Fin 2→Ω}
+variable{g:a5j}{w:K}
+variable{a b u v r c:ℚ}
+variable{μ:ℚ}
+section
+open bd8.dTh (nfR nfX myM)
+def dV9(h:ℕ):ℚ:=(10002+bee h)/((129/1000)*bb9:ℚ)
+theorem dRl(h:ℕ):0≤dV9 h:=by unfold dV9;positivity
+theorem rcn(lo:970≤h)(hi:h≤5588)(d:ℕ):
+  nfX 178276 (131071+h) (d,0,0,0)≤ max 18720360 ((10002+bee h)*d):=by
+ simpa using bd8.dTh.rco (s:=(d,0,0,0)) (Nat.zero_le d) lo hi
+theorem rcM(hl:dV9 h*d<1):
+  1000*((10002+bee h)*d)<129*bb9:=by
+ rw[dV9,div_mul_eq_mul_div] at hl
+ have hp:(0:ℚ)<bb9:=by norm_num[bb9]
+ have hr:(1000:ℚ)*((10002+bee h)*d)<129*bb9:=by
+  have hv:=(div_lt_iff₀ (by positivity)).mp hl
+  norm_num[bb9] at hv ⊢
+  linarith
+ exact_mod_cast hr
+theorem rch(lo:970≤h)(hi:h≤5588)(hl:dV9 h*d<1):
+  1000*nfX 178276 (131071+h) (d,0,0,0)<129*bb9:=by
+ have ha:=rcn lo hi d
+ have hb:=rcM hl
+ unfold bb9 at *
+ omega
+theorem rb5(hl:dV9 h*d<1):d<bb9:=by
+ have hx:=rcM hl
+ nlinarith
+theorem rcL(lo:970≤h)(hi:h≤5588)(hl:dV9 h*d<1):
+  (nfR 178276 (131071+h) (d,0,0,0):ℚ)≤10000*cost (dV9 h*d):=by
+ have hx:=rch lo hi hl
+ have hm:=mWJ (mul_nonneg (dRl h) (Nat.cast_nonneg d)) hl
+ have hr:=rcn lo hi d
+ rcases le_max_iff.mp hr with hd|hd
+ · have hc:=(ghP.Curve.nfT hd).2
+   exact(Nat.cast_le.mpr hc).trans (by push_cast;linarith only[hm])
+ unfold nfR
+ dsimp only
+ rw[Nat.cast_max]
+ refine max_le ?_ (nfS hx hl ?_)
+ · push_cast
+   linarith only[hm]
+ · have hd':=Nat.cast_le (α:=ℚ) |>.mpr hd
+   rw[dV9]
+   push_cast at hd' ⊢
+   norm_num[bb9]
+   linarith only[hd']
+end
+section
+open ghP.Curve (Model nfQ nf5 value)
+open bd8.dTh (nfR nfX)
+theorem rcu(lo:970≤h)(hi:h≤5588)(hl:dV9 h*d<1)
+  (h₀:10000*Δ.card≤10000*d+10000*e+nfR 178276 (131071+h) (d,0,0,0)*d*e):
+  (Δ.card:ℚ)≤cost (dV9 h*d)*(e*(d:ℚ))+(e+(d:ℚ)):=by
+ have hn:10000*(Δ.card:ℚ)≤10000*d+10000*e +
+   (nfR 178276 (131071+h) (d,0,0,0):ℚ)*d*e:=by exact_mod_cast h₀
+ have hd:=mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (rcL lo hi hl)
+  (Nat.cast_nonneg d)) (Nat.cast_nonneg e)
+ linarith only[hd,hn]
+theorem dV7{r:I→K}{B V:Polynomial K}{G₀:a5j}{a:ℕ}
+  (q:Chord r g Γ B V G₀ a w)(akt:∀z∈Γ,178276≤(marks r (g z)).card)
+  (heq:(a+891≤B.natDegree∧1145≤B.natDegree+a)∧h≤B.natDegree+a∧B.natDegree≤a+h)(lo:970≤h)(hi:h≤5588)
+  (hs:Δ⊆Γ)(hf:f≠0)(hl:dV9 h*depth f<1)
+  (hv:∀z∈Δ,aeval (pair g w z) f=0):
+  (Δ.card:ℚ)≤cost (dV9 h*depth f)*area f+(length f+depth f):=by
+ rcases Nat.eq_zero_or_pos (degreeOf 1 f) with he|he
+ · simpa[area,depth,he] using horizontal hf he hv
+ let M:Model:=⟨r,h,w⟩
+ let G:nfQ M Γ:=⟨g,fun z hz=>
+  { bad:=⟨marks r (g z),akt z hz⟩
+    ggZ:=by
+     right
+     have h₀:=q.degree z hz
+     have h₁:=heq
+     simp only[M]
+     omega
+    gg0:=fun i hi=>(Finset.mem_filter.mp hi).2 },q.inj⟩
+ obtain⟨F,hn,h₁,h₂,hd,ha,hf⟩:=descend hf
+ have hy (z:K):((algebraMap dVZ Ω) ∘ nf5 value M G z ∘ nf7)=pair g w z:=by
+  funext i
+  fin_cases i<;>rfl
+ refine rcu (d:=degreeOf 1 f) (e:=degreeOf 0 f) lo hi hl ?_
+ have hp:1000*nfX 178276 (131071+M.gfZ.toNat) (degreeOf 1 f,0,0,0)<129*bb9:=by
+  simpa only[M,Int.toNat_natCast] using rch (d:=degreeOf 1 f) lo hi hl
+ have ht:=ghP.Curve.nf6 M G (by simp[M]) (by simp[M];omega) hs hn h₁ h₂ hd ha
+  he (Nat.le_succ _) (rb5 hl) hp le_rfl (fun z hz=>hf _ (by rw[hy];exact hv z hz))
+ simpa only[M,Int.toNat_natCast] using ht
+theorem dRj{r:I→K}{B V:Polynomial K}{G₀:a5j}{a:ℕ}
+  (q:Chord r g Γ B V G₀ a w)(akt:∀z∈Γ,178276≤(marks r (g z)).card)
+  (heq:(a+891≤B.natDegree∧1145≤B.natDegree+a)∧h≤B.natDegree+a∧B.natDegree≤a+h)(lo:970≤h)(hi:h≤5588)
+  (hs:Δ⊆Γ):dQF (pair g w) Δ (dV9 h):=by
+ intro f hf hl
+ rw[←sum_filter,sum_const,nsmul_eq_mul,mul_one]
+ exact dV7 q akt heq lo hi ((filter_subset _ _).trans hs) hf.ne_zero hl
+  (fun z hz=>(ord_pos hf.ne_zero).mp (mem_filter.mp hz).2)
+end
+end ahk.Geo.ahm
+end
+end
+end
+end
+section
+noncomputable section
+namespace baw.Lift.d3g
+open Polynomial Finset a6C dZW
+open abk.Protocol abk.a5m abk.a5m.Orbit
+open dZX.dZY (hasse2 kdL)
+open scoped Classical
+/-- A single copy of a factor clears the first two logarithmic derivatives
+    of every positive power, with one copy per order. -/
+private theorem mVY(P:Polynomial L)(hp:P≠0)(n:ℕ):aNC (P^n) P:=by
+ induction n with
+ | zero=>rw[pow_zero];exact⟨one_ne_zero,one_dvd _,one_dvd _⟩
+ | succ n ih=>
+  obtain⟨a,ha⟩:=ih.first
+  obtain⟨b,hb⟩:=ih.second
+  rw[pow_succ]
+  refine⟨mul_ne_zero ih.regular hp,⟨a+P.derivative,?_⟩,⟨b+a*P.derivative+P*hasse2 P,?_⟩⟩
+  · rw[derivative_mul]
+    linear_combination P*ha
+  · rw[kdL]
+    linear_combination P*hb+P*P.derivative*ha
+private theorem mVX{P Q R T:Polynomial L}(p:aNC P R)(q:aNC Q T):
+  aNC (P*Q) (R*T):=by
+ obtain⟨a,ha⟩:=p.first
+ obtain⟨b,hb⟩:=p.second
+ obtain⟨c,hc⟩:=q.first
+ obtain⟨d,hd⟩:=q.second
+ refine⟨mul_ne_zero p.regular q.regular,⟨T*a+R*c,?_⟩,⟨T^2*b+R*T*a*c+R^2*d,?_⟩⟩
+ · rw[derivative_mul]
+   linear_combination T*Q*ha+R*P*hc
+ · rw[kdL]
+   linear_combination T^2*Q*hb+R^2*P*hd+R*T^2*Q.derivative*ha+R*T*P*a*hc
+private theorem mQT(S:Finset L)(f:L→ L)(e:L→ℕ):
+  aNC (∏x∈S,(Polynomial.X-Polynomial.C (f x))^e x) (∏x∈S,(Polynomial.X-Polynomial.C (f x))):=by
+ induction S using Finset.induction_on with
+ | empty=>simp only[prod_empty];exact⟨one_ne_zero,one_dvd _,one_dvd _⟩
+ | @insert a s ha ih=>
+  rw[prod_insert ha,prod_insert ha]
+  exact mVX (mVY _ (X_sub_C_ne_zero _) _) ih
+private theorem mV5(s:Finset L)(e:L→ℕ)(f:L→ L)
+  (hf:Function.Injective f){b C₀:ℕ}{H:Polynomial L}
+  (hprod:H= ∏x∈s,(Polynomial.X-Polynomial.C (f x))^e x)
+  (hc:H.natDegree+2*s.card≤C₀)
+  (hb:H.natDegree≤b+(s.filter fun x=>e x=1).card):kbQ H C₀ b:=by
+ let s₁:=s.filter fun x=>e x=1
+ let s₂:=s.filter fun x=> ¬e x=1
+ let K₀:= ∏x∈s₂,(Polynomial.X-Polynomial.C (f x))^e x
+ have hK:H=K₀ * ∏y∈s₁.image f,(Polynomial.X-Polynomial.C y):=by
+  rw[prod_image hf.injOn,mul_comm,hprod]
+  symm
+  refine Eq.trans ?_ (prod_filter_mul_prod_filter_not s (fun x=>e x=1)
+   (fun x=>(Polynomial.X-Polynomial.C (f x))^e x))
+  apply congrArg (· * K₀)
+  refine prod_congr rfl fun x hx=> ?_
+  rw[(mem_filter.mp hx).2,pow_one]
+ have hclr:aNC H (∏x∈s,(Polynomial.X-Polynomial.C (f x))):=hprod.symm ▸ mQT s f e
+ refine⟨_,K₀,s₁.image f,hclr,(monic_prod_X_sub_C f s).ne_zero,?_,?_,hK,?_⟩
+ · rw[natDegree_prod_of_monic _ _ (fun x _=>monic_X_sub_C (f x))]
+   simpa only[natDegree_X_sub_C,sum_const,smul_eq_mul,mul_one] using hc
+ · have hne:K₀≠0:=by
+    intro h
+    exact hclr.regular (by rw[hK,h,zero_mul])
+   have ht:=congrArg natDegree hK
+   rw[natDegree_mul hne (monic_prod_X_sub_C (fun y:L=>y) (s₁.image f)).ne_zero,
+     natDegree_prod_of_monic (s₁.image f) (fun y=>Polynomial.X-Polynomial.C y) (fun y _=>monic_X_sub_C y)] at ht
+   simp only[natDegree_X_sub_C,sum_const,smul_eq_mul,mul_one,card_image_of_injective _ hf] at ht
+   change H.natDegree≤b+s₁.card at hb
+   omega
+ · intro y hy
+   obtain⟨x,hx,rfl⟩:=mem_image.mp hy
+   unfold K₀
+   rw[eval_prod]
+   refine prod_ne_zero_iff.mpr fun z hz=> ?_
+   have hne:x≠z:=fun he=>(mem_filter.mp hz).2 (he ▸ (mem_filter.mp hx).2)
+   rw[eval_pow,eval_sub,eval_X,eval_C]
+   exact pow_ne_zero _ (sub_ne_zero.mpr (hf.ne hne))
+private theorem mVW(H:Polynomial L)(hm:H.Monic):
+  ∃m≤H.natDegree, ∀φ:L →+* L,kbQ (H.map φ)
+   (2*H.natDegree+m) (H.natDegree-m):=by
+ let s:=H.roots.toFinset
+ let e:=fun x=>H.roots.count x
+ let t:=s.filter fun x=>e x=1
+ have hd: ∑x∈s,e x=H.natDegree:=
+  (Multiset.toFinset_sum_count_eq H.roots).trans (IsAlgClosed.splits H).natDegree_eq_card_roots.symm
+ have hP:∀(φ:L →+* L),H.map φ= ∏x∈s,(Polynomial.X-Polynomial.C (φ x))^e x:=by
+  intro φ
+  have h:=(IsAlgClosed.splits H).eq_prod_roots
+  rw[hm.leadingCoeff,map_one,one_mul,Finset.prod_multiset_map_count] at h
+  conv_lhs=>rw[h]
+  rw[Polynomial.map_prod]
+  simp only[Polynomial.map_pow,Polynomial.map_sub,Polynomial.map_X,Polynomial.map_C]
+  rfl
+ have he (x:L) (hx:x∈s):0<e x:=Multiset.count_pos.mpr (Multiset.mem_toFinset.mp hx)
+ have hsmall:s.card≤H.natDegree:=by
+  rw[←hd]
+  simpa only[sum_const,smul_eq_mul,mul_one] using (sum_le_sum (s:=s) (f:=fun _=>(1:ℕ)) he)
+ have hlow:2*s.card≤H.natDegree+t.card:=by
+  have he': ∑_x∈s,(2:ℕ)≤ ∑x∈s,(e x+if e x=1 then 1 else 0):=by
+   exact sum_le_sum fun x hx=>by have:=he x hx;split<;>omega
+  rw[sum_add_distrib,←sum_filter,hd] at he'
+  simpa[t,mul_comm] using he'
+ have ht:t.card≤H.natDegree:=(Finset.card_filter_le ..).trans hsmall
+ refine⟨t.card,ht,fun φ=>mV5 s e φ φ.injective (hP φ) ?_ ?_⟩
+ · rw[natDegree_map_eq_of_injective φ.injective];omega
+ rw[natDegree_map_eq_of_injective φ.injective]
+ change H.natDegree≤H.natDegree-t.card+t.card
+ omega
+private theorem rsa(H:Polynomial L)(hm:H.Monic):
+  ∃m≤H.natDegree,m=(H.roots.toFinset.filter fun x=>H.roots.count x=1).card ∧
+   2*H.roots.toFinset.card≤H.natDegree+m ∧
+   ∀φ:L →+* L,kbQ (H.map φ)
+   (2*H.natDegree+m) (H.natDegree-m):=by
+ let s:=H.roots.toFinset
+ let e:=fun x=>H.roots.count x
+ let t:=s.filter fun x=>e x=1
+ have hd: ∑x∈s,e x=H.natDegree:=
+  (Multiset.toFinset_sum_count_eq H.roots).trans (IsAlgClosed.splits H).natDegree_eq_card_roots.symm
+ have hP:∀(φ:L →+* L),H.map φ= ∏x∈s,(Polynomial.X-Polynomial.C (φ x))^e x:=by
+  intro φ
+  have h:=(IsAlgClosed.splits H).eq_prod_roots
+  rw[hm.leadingCoeff,map_one,one_mul,Finset.prod_multiset_map_count] at h
+  conv_lhs=>rw[h]
+  rw[Polynomial.map_prod]
+  simp only[Polynomial.map_pow,Polynomial.map_sub,Polynomial.map_X,Polynomial.map_C]
+  rfl
+ have he (x:L) (hx:x∈s):0<e x:=Multiset.count_pos.mpr (Multiset.mem_toFinset.mp hx)
+ have hsmall:s.card≤H.natDegree:=by
+  rw[←hd]
+  simpa only[sum_const,smul_eq_mul,mul_one] using (sum_le_sum (s:=s) (f:=fun _=>(1:ℕ)) he)
+ have hlow:2*s.card≤H.natDegree+t.card:=by
+  have he': ∑_x∈s,(2:ℕ)≤ ∑x∈s,(e x+if e x=1 then 1 else 0):=by
+   exact sum_le_sum fun x hx=>by have:=he x hx;split<;>omega
+  rw[sum_add_distrib,←sum_filter,hd] at he'
+  simpa[t,mul_comm] using he'
+ have ht:t.card≤H.natDegree:=(Finset.card_filter_le ..).trans hsmall
+ refine⟨t.card,ht,rfl,hlow,fun φ=>mV5 s e φ φ.injective (hP φ) ?_ ?_⟩
+ · rw[natDegree_map_eq_of_injective φ.injective];omega
+ rw[natDegree_map_eq_of_injective φ.injective]
+ change H.natDegree≤H.natDegree-t.card+t.card
+ omega
+open mVV
+open abk.a5m.a6J.a6M (σ)
+variable{r:I→K}{g F:a5j}{t:Finset K}{B V:Polynomial K}{a h:ℕ}{w:K}
+def mV4(i:Fin 2):L →+* L:=if i=0 then RingHom.id L else frobenius L K1.p
+theorem mV6:(frobenius L K1.p).comp (algebraMap K L) =
+  (algebraMap K L).comp σ:=by
+ apply RingHom.ext
+ intro z
+ change (algebraMap K L z)^K1.p=algebraMap K L (z^K1.p)
+ exact(_root_.map_pow _ _ _).symm
+theorem mV1(i:Fin 2):(mVZ 0 B).map (mV4 i)=mVZ i B:=by
+ fin_cases i
+ · exact Polynomial.map_id
+ · change (B.map (algebraMap K L)).map (frobenius L K1.p) =
+    (B.map σ).map (algebraMap K L)
+   rw[Polynomial.map_map,Polynomial.map_map,mV6]
+/-- Both trims use the same roots transported by the action on coefficients. -/
+theorem mV3(c:Chord r g t B V F a w)(hc:h≤B.natDegree):
+  ∃D:dZ0 h,Nonempty (dZR D)∧(∀j i,(D.block j).eval (d0b i)≠0) ∧
+   (∀z∈t,kbG D (z-w) (g z)) ∧
+   (∃m≤h, ∀i,kbQ (D.block i) (2*h+m) (h-m)):=by
+ let D:=bjx c
+ obtain⟨H,hm,hd,hv⟩:=a6C.trim (mVZ 0 B) h (hc.trans_eq (mV2 0 B).symm)
+ let φ:=mV4
+ let T:Fin 2→ Polynomial L:=fun i=>H.map (φ i)
+ have hv' (i):T i∣D.block i:=by
+  change H.map (φ i)∣normalize (mVZ i B)
+  rw[dvd_normalize_iff,←mV1 i]
+  exact Polynomial.map_dvd (φ i) hv
+ let Q:dZ0 h:={
+  block:=T,offset:=D.offset,constant:=D.constant,slope:=D.slope
+  monic:=fun i=>hm.map (φ i)
+  degree:=fun i=>(natDegree_map_eq_of_injective (φ i).injective H).trans hd
+  coprime:=(D.coprime.of_isCoprime_of_dvd_left (hv' 0)).of_isCoprime_of_dvd_right (hv' 1)
+  determinant:=fun i=>(D.determinant i).of_isCoprime_of_dvd_right (hv' i) }
+ refine⟨Q,mi0.mi6 Q,?_,?_,?_⟩
+ · exact fun j i ht=>nodes c j i (eval_eq_zero_of_dvd_of_eval_eq_zero (hv' j) ht)
+ · intro z hz j
+   obtain⟨ha,hb⟩:=pair c hz j
+   exact⟨ha.of_isCoprime_of_dvd_right (hv' j),(hv' j).trans hb⟩
+ · have hs:=mVW H hm
+   rw[hd] at hs
+   obtain⟨m,hl,ht⟩:=hs
+   exact⟨m,hl,fun i=>ht (φ i)⟩
+set_option maxHeartbeats 2200000 in
+theorem aHb(c:Chord r g t B V F a w)
+  (lo:951≤h)(hi:h≤B.natDegree+a∧B.natDegree≤a+h∧a≤B.natDegree)(cap:h≤5588):
+  ∃m≤h, ∀C τ:ℕ,2*h+m≤C→ C≤τ→47284+h≤τ+2*m →
+   dQC g w t h τ C:=by
+ let nh:=min h B.natDegree
+ have hd:nh≤h:=min_le_left _ _
+ have hh:h≤2*nh:=by unfold nh;omega
+ obtain⟨D,hc,hn,hr,m,hm,b⟩:=mV3 c (show nh≤B.natDegree from min_le_right _ _)
+ have hdeg:∀z∈t,(g z).natDegree≤131071+(2*nh-h):=by
+  intro z hz
+  have hg:=c.degree z hz
+  unfold nh
+  omega
+ refine⟨m,hm.trans hd,fun C τ hl hu ht=>
+  ⟨by omega,hu,nh,hd,hh,by omega,hdeg,D,hc,hn,hr,nh-m,by omega,by omega,?_,?_⟩⟩
+ · intro i
+   obtain⟨R,M,S,h₀,h₁,h₂,h₃,h₄,h₅⟩:=b i
+   exact⟨R,M,S,h₀,h₁,h₂.trans (by omega),h₃.trans (Nat.sub_le _ _),h₄,h₅⟩
+ intro i
+ obtain⟨R,M,S,h₀,h₁,h₂,h₃,h₄,h₅⟩:=b i
+ exact baw.Lift.kbJ.mUZ (D.monic i) h₄ h₃
+set_option maxHeartbeats 2200000 in
+theorem rts(c:Chord r g t B V F a w)
+  (lo:951≤h)(hi:h≤B.natDegree+a∧B.natDegree≤a+h∧a≤B.natDegree)(cap:h≤5588):
+  ∃m≤h, ∀C τ:ℕ,2*h+m≤C→ C≤τ→47226+h≤τ+2*m →
+   dQC g w t h τ C:=by
+ let nh:=min h B.natDegree
+ have hd:nh≤h:=min_le_left _ _
+ have hh:h≤2*nh:=by unfold nh;omega
+ obtain⟨D,hc,hn,hr,m,hm,b⟩:=mV3 c (show nh≤B.natDegree from min_le_right _ _)
+ have hdeg:∀z∈t,(g z).natDegree≤131071+(2*nh-h):=by
+  intro z hz
+  have hg:=c.degree z hz
+  unfold nh
+  omega
+ refine⟨m,hm.trans hd,fun C τ hl hu ht=>
+  ⟨by omega,hu,nh,hd,hh,by omega,hdeg,D,hc,hn,hr,nh-m,by omega,by omega,?_,?_⟩⟩
+ · intro i
+   obtain⟨R,M,S,h₀,h₁,h₂,h₃,h₄,h₅⟩:=b i
+   exact⟨R,M,S,h₀,h₁,h₂.trans (by omega),h₃.trans (Nat.sub_le _ _),h₄,h₅⟩
+ intro i
+ obtain⟨R,M,S,h₀,h₁,h₂,h₃,h₄,h₅⟩:=b i
+ exact baw.Lift.kbJ.mUZ (D.monic i) h₄ h₃
+/-- The trimmed pole blocks and their exact common simple-root count. -/
+def rr8(g:a5j)(w:K)(t:Finset K)(B:Polynomial K)(h m:ℕ):Prop:=
+ ∃(H:Polynomial L) (D:dZ0 h),H.Monic∧H.natDegree=h∧H∣mVZ 0 B ∧
+  m=(H.roots.toFinset.filter fun x=>H.roots.count x=1).card ∧
+  (∀j,D.block j=H.map (mV4 j)) ∧
+  Nonempty (dZR D)∧(∀j i,(D.block j).eval (d0b i)≠0) ∧
+  (∀z∈t,kbG D (z-w) (g z)) ∧
+  (∀i,kbQ (D.block i) (2*h+m) (h-m))
+/-- The truncation can retain as many distinct roots as its degree permits. -/
+theorem nhX(P:Polynomial L)(n:ℕ)(hn:n≤P.natDegree):
+  ∃H:Polynomial L,H.Monic∧H.natDegree=n∧H∣P ∧
+   H.roots.toFinset.card=min n P.roots.toFinset.card:=by
+ classical
+ obtain⟨s,hs,hc⟩:=Finset.exists_subset_card_eq (min_le_right n P.roots.toFinset.card)
+ have hl:s.val≤P.roots:=(Finset.val_le_iff.mpr hs).trans (Multiset.dedup_le P.roots)
+ have total:=Multiset.sub_add_cancel hl
+ have hv:=congrArg Multiset.card total
+ rw[Multiset.card_add,Finset.card_val,IsAlgClosed.card_roots_eq_natDegree] at hv
+ have ht:n-s.card≤(P.roots-s.val).card:=by omega
+ have pos:0<((P.roots-s.val).powersetCard (n-s.card)).card:=by
+  rw[Multiset.card_powersetCard]
+  exact Nat.choose_pos ht
+ obtain⟨q,hq⟩:=Multiset.card_pos_iff_exists_mem.mp pos
+ obtain⟨hq,hsize⟩:=Multiset.mem_powersetCard.mp hq
+ let t:=q+s.val
+ have htP:t≤P.roots:=(add_le_add_left hq s.val).trans_eq total
+ have htn:t.card=n:=by
+  rw[show t=q+s.val from rfl,Multiset.card_add,Finset.card_val]
+  omega
+ refine⟨_,monic_multisetProd_X_sub_C t,(natDegree_multiset_prod_X_sub_C_eq_card t).trans htn,
+  (Multiset.prod_dvd_prod_of_le (Multiset.map_le_map htP)).trans P.prod_multiset_X_sub_C_dvd,?_⟩
+ rw[Polynomial.roots_multiset_prod_X_sub_C]
+ have hsub:t.toFinset⊆P.roots.toFinset:=Multiset.toFinset_subset.mpr (Multiset.subset_of_le htP)
+ refine le_antisymm (le_min ((Multiset.toFinset_card_le t).trans_eq htn) (Finset.card_le_card hsub)) ?_
+ rw[←hc]
+ exact Finset.card_le_card (show s⊆t.toFinset by intro x hx;simp[t,hx])
+def d3i(B:Polynomial K):ℕ:=(mVZ 0 B).roots.toFinset.card
+def rtq(H:Polynomial L):ℕ:=
+ (H.roots.toFinset.filter fun x=>H.roots.count x=1).card
+/-- Every possible trim that supports the height max h 1060 has fewer
+than one thousand simple roots. -/
+def rr9(B:Polynomial K)(h:ℕ):Prop:=
+ ∀H:Polynomial L,H.Monic→H∣mVZ 0 B →
+  H.natDegree≤ max h 1060→h+max h 1060≤2*H.natDegree →
+  rtq H<1000
+theorem rr9.bound{B:Polynomial K}{a h:ℕ}
+  (floor:a+h=B.natDegree)(lo:981≤h)(top:1060≤B.natDegree+a)
+  (small:rr9 B h):4*d3i B<h+max h 1060+2000:=by
+ let n:=(h+max h 1060+1)/2
+ have hn:n≤(mVZ 0 B).natDegree:=by rw[mV2];unfold n;omega
+ obtain⟨H,hm,hd,hv,hr⟩:=nhX (mVZ 0 B) n hn
+ have hc:=small H hm hv (by unfold n at *;omega) (by unfold n at *;omega)
+ obtain⟨j,_,hj,low,_⟩:=rsa H hm
+ change j=rtq H at hj
+ unfold d3i
+ unfold n at *
+ omega
+set_option maxHeartbeats 2200000 in
+theorem nhW(c:Chord r g t B V F a w)
+  {n:ℕ}(H:Polynomial L)(hm:H.Monic)(hd:H.natDegree=n)(hv:H∣mVZ 0 B)
+  (lo:951≤h)(hc:n≤h)(hn:h≤2*n)(hi:B.natDegree+h≤a+2*n)(cap:h≤5588):
+  ∃m≤n,rr8 g w t B n m∧m=rtq H ∧
+   2*H.roots.toFinset.card≤n+m ∧
+   ∀C τ:ℕ,2*h+m≤C→ C≤τ→47226+h≤τ+2*m→dQC g w t h τ C:=by
+ let D:=bjx c
+ let φ:=mV4
+ let T:Fin 2→ Polynomial L:=fun i=>H.map (φ i)
+ have hv' (i):T i∣D.block i:=by
+  change H.map (φ i)∣normalize (mVZ i B)
+  rw[dvd_normalize_iff,←mV1 i]
+  exact Polynomial.map_dvd (φ i) hv
+ let Q:dZ0 n:={
+  block:=T,offset:=D.offset,constant:=D.constant,slope:=D.slope
+  monic:=fun i=>hm.map (φ i)
+  degree:=fun i=>(natDegree_map_eq_of_injective (φ i).injective H).trans hd
+  coprime:=(D.coprime.of_isCoprime_of_dvd_left (hv' 0)).of_isCoprime_of_dvd_right (hv' 1)
+  determinant:=fun i=>(D.determinant i).of_isCoprime_of_dvd_right (hv' i) }
+ have hs:=rsa H hm
+ rw[hd] at hs
+ obtain⟨m,hl,ht,low,hr⟩:=hs
+ have cf:=mi0.mi6 Q
+ have nodes' (j i):(Q.block j).eval (d0b i)≠0:=
+  fun ht'=>nodes c j i (eval_eq_zero_of_dvd_of_eval_eq_zero (hv' j) ht')
+ have labs (z) (hz:z∈t):kbG Q (z-w) (g z):=by
+  intro j
+  obtain⟨ha,hb⟩:=pair c hz j
+  exact⟨ha.of_isCoprime_of_dvd_right (hv' j),(hv' j).trans hb⟩
+ have block (i):kbQ (Q.block i) (2*n+m) (n-m):=hr (φ i)
+ have hdeg:∀z∈t,(g z).natDegree≤131071+(2*n-h):=by
+  intro z hz
+  have hg:=c.degree z hz
+  omega
+ refine⟨m,hl,⟨H,Q,hm,hd,hv,ht,fun _=>rfl,cf,nodes',labs,block⟩,ht,low,
+  fun C τ hC hτ ht'=>
+   ⟨by omega,hτ,n,hc,hn,by omega,hdeg,Q,cf,nodes',labs,n-m,by omega,by omega,?_,?_⟩⟩
+ · intro i
+   obtain⟨R,M,S,h₀,h₁,h₂,h₃,h₄,h₅⟩:=block i
+   exact⟨R,M,S,h₀,h₁,h₂.trans (by omega),h₃.trans (Nat.sub_le _ _),h₄,h₅⟩
+ intro i
+ obtain⟨R,M,S,h₀,h₁,h₂,h₃,h₄,h₅⟩:=block i
+ exact baw.Lift.kbJ.mUZ (Q.monic i) h₄ h₃
+private theorem rsb(H:Polynomial L)(hm:H.Monic):
+  let p:=H.roots.toFinset.card
+  let m:=(H.roots.toFinset.filter fun x=>H.roots.count x=1).card
+  m≤p∧2*p≤H.natDegree+m∧p≤H.natDegree ∧
+  ∀φ:L →+* L,p≤(H.map φ).roots.toFinset.card ∧
+   kbQ (H.map φ) (H.natDegree+2*p) H.natDegree:=by
+ intro p m
+ let s:=H.roots.toFinset
+ let e:=fun x=>H.roots.count x
+ let t:=s.filter fun x=>e x=1
+ have hd: ∑x∈s,e x=H.natDegree:=
+  (Multiset.toFinset_sum_count_eq H.roots).trans (IsAlgClosed.splits H).natDegree_eq_card_roots.symm
+ have hP:∀(φ:L →+* L),H.map φ= ∏x∈s,(Polynomial.X-Polynomial.C (φ x))^e x:=by
+  intro φ
+  have h:=(IsAlgClosed.splits H).eq_prod_roots
+  rw[hm.leadingCoeff,map_one,one_mul,Finset.prod_multiset_map_count] at h
+  conv_lhs=>rw[h]
+  rw[Polynomial.map_prod]
+  simp only[Polynomial.map_pow,Polynomial.map_sub,Polynomial.map_X,Polynomial.map_C]
+  rfl
+ have he (x:L) (hx:x∈s):0<e x:=Multiset.count_pos.mpr (Multiset.mem_toFinset.mp hx)
+ have hsmall:s.card≤H.natDegree:=by
+  rw[←hd]
+  simpa only[sum_const,smul_eq_mul,mul_one] using (sum_le_sum (s:=s) (f:=fun _=>(1:ℕ)) he)
+ have hlow:2*s.card≤H.natDegree+t.card:=by
+  have he': ∑_x∈s,(2:ℕ)≤ ∑x∈s,(e x+if e x=1 then 1 else 0):=by
+   exact sum_le_sum fun x hx=>by have:=he x hx;split<;>omega
+  rw[sum_add_distrib,←sum_filter,hd] at he'
+  simpa[t,mul_comm] using he'
+ refine⟨Finset.card_filter_le ..,hlow,hsmall,?_⟩
+ intro φ
+ constructor
+ · have hs:s.image φ⊆(H.map φ).roots.toFinset:=by
+    intro y hy
+    obtain⟨x,hx,rfl⟩:=mem_image.mp hy
+    rw[Multiset.mem_toFinset,mem_roots (hm.map φ).ne_zero,Polynomial.IsRoot.def,
+     Polynomial.eval_map_apply]
+    have hh:H.eval x=0:=
+     (mem_roots hm.ne_zero).mp (Multiset.mem_toFinset.mp hx)
+    rw[hh,map_zero]
+   have hh:=Finset.card_le_card hs
+   rwa[Finset.card_image_of_injective _ φ.injective] at hh
+ have hclr:aNC (H.map φ) (∏x∈s,(Polynomial.X-Polynomial.C (φ x))):=
+  (hP φ).symm ▸ mQT s φ e
+ refine⟨_,H.map φ,∅,hclr,(monic_prod_X_sub_C φ s).ne_zero,?_,?_,by simp,by simp⟩
+ · rw[natDegree_map_eq_of_injective φ.injective,
+    natDegree_prod_of_monic _ _ (fun x _=>monic_X_sub_C (φ x))]
+   simp only[natDegree_X_sub_C,sum_const,smul_eq_mul,mul_one]
+   exact le_rfl
+ exact(natDegree_map_eq_of_injective φ.injective H).le
+set_option maxHeartbeats 2200000 in
+theorem nXv(c:Chord r g t B V F a w)
+  {n:ℕ}(H:Polynomial L)(hm:H.Monic)(hd:H.natDegree=n)(hv:H∣mVZ 0 B)
+  (lo:951≤h)(hc:n≤h)(hn:h≤2*n)(hi:B.natDegree+h≤a+2*n)(cap:h≤5588):
+  ∃m≤n,rr8 g w t B n m∧m=rtq H ∧
+   m≤H.roots.toFinset.card∧2*H.roots.toFinset.card≤n+m∧H.roots.toFinset.card≤n ∧
+   ∀C τ:ℕ,6≤C→n+2*H.roots.toFinset.card≤C→ C≤τ →
+    47226+h≤τ+2*H.roots.toFinset.card→dQC g w t h τ C:=by
+ let D:=bjx c
+ let φ:=mV4
+ let T:Fin 2→ Polynomial L:=fun i=>H.map (φ i)
+ have hv' (i):T i∣D.block i:=by
+  change H.map (φ i)∣normalize (mVZ i B)
+  rw[dvd_normalize_iff,←mV1 i]
+  exact Polynomial.map_dvd (φ i) hv
+ let Q:dZ0 n:={
+  block:=T,offset:=D.offset,constant:=D.constant,slope:=D.slope
+  monic:=fun i=>hm.map (φ i)
+  degree:=fun i=>(natDegree_map_eq_of_injective (φ i).injective H).trans hd
+  coprime:=(D.coprime.of_isCoprime_of_dvd_left (hv' 0)).of_isCoprime_of_dvd_right (hv' 1)
+  determinant:=fun i=>(D.determinant i).of_isCoprime_of_dvd_right (hv' i) }
+ have hs:=rsa H hm
+ rw[hd] at hs
+ obtain⟨m,hl,ht,low,hr⟩:=hs
+ have cf:=mi0.mi6 Q
+ have nodes' (j i):(Q.block j).eval (d0b i)≠0:=
+  fun ht'=>nodes c j i (eval_eq_zero_of_dvd_of_eval_eq_zero (hv' j) ht')
+ have labs (z) (hz:z∈t):kbG Q (z-w) (g z):=by
+  intro j
+  obtain⟨ha,hb⟩:=pair c hz j
+  exact⟨ha.of_isCoprime_of_dvd_right (hv' j),(hv' j).trans hb⟩
+ have block (i):kbQ (Q.block i) (2*n+m) (n-m):=hr (φ i)
+ have hdeg:∀z∈t,(g z).natDegree≤131071+(2*n-h):=by
+  intro z hz
+  have hg:=c.degree z hz
+  omega
+ let p:=H.roots.toFinset.card
+ have hds:=rsb H hm
+ dsimp only at hds
+ rw[hd,←ht] at hds
+ obtain⟨hmp,_,hp,hrd⟩:=hds
+ refine⟨m,hl,⟨H,Q,hm,hd,hv,ht,fun _=>rfl,cf,nodes',labs,block⟩,
+  ht,hmp,low,hp,?_⟩
+ intro C τ h6 hC hτ ht'
+ have hp':p≤n:=hp
+ refine⟨h6,hτ,n,hc,hn,by omega,hdeg,Q,cf,nodes',labs,n-p,by omega,by omega,?_,?_⟩
+ · intro i
+   obtain⟨R,M,S,h₀,h₁,h₂,h₃,h₄,h₅⟩:=(hrd (φ i)).2
+   exact⟨R,M,S,h₀,h₁,h₂.trans hC,h₃,h₄,h₅⟩
+ · intro i
+   rw[Q.degree]
+   have hroot:p≤(Q.block i).roots.toFinset.card:=(hrd (φ i)).1
+   omega
+set_option maxHeartbeats 2200000 in
+theorem rtr(c:Chord r g t B V F a w)
+  (lo:951≤h)(hc:h≤B.natDegree)(hi:B.natDegree≤a+h)(cap:h≤5588):
+  ∃m p:ℕ,m≤p∧2*p≤h+m∧p≤h∧rr8 g w t B h m ∧
+   ∀C τ:ℕ,6≤C→h+2*p≤C→ C≤τ→47226+h≤τ+2*p →
+    dQC g w t h τ C:=by
+ obtain⟨H,hm,hd,hv,_⟩:=nhX (mVZ 0 B) h (by rw[mV2];exact hc)
+ obtain⟨m,_,ch,_,mp,low,hp,lift⟩:=nXv c H hm hd hv
+  lo le_rfl (by omega) (by omega) cap
+ exact⟨m,_,mp,low,hp,ch,lift⟩
+end baw.Lift.d3g
+end
+namespace baw.avW.Mixed.dQE
+section
+open dRp.dRn dRo.dRr dRo.dRq
+private theorem dRt(f:ℕ→ℤ)(m n:ℕ)(p:ℕ→ℤ)
+  (a b:ℤ)(ha:aid f m=a)
+  (hd:∀k:ℕ,k<n→60*f (m+k)=p (k+1)-p k)
+  (hb:60*b=60*a+(p n-p 0)):aid f (m+n)=b:=by
+ suffices he:60*aid f (m+n)=60*aid f m+(p n-p 0) by
+  rw[ha, ←hb] at he
+  omega
+ clear hb
+ induction n with
+ | zero=>simp
+ | succ n ih=>
+  have h₀:=ih (fun k hk=>hd k (Nat.lt_succ_of_lt hk))
+  rw[Nat.add_succ,aid,mul_add,h₀,hd n (Nat.lt_succ_self _)]
+  ring
+/-- Pair consecutive columns in the middle range where the two clipped
+lengths agree. This removes a division by two from the summand. -/
+private theorem dRu(f:ℕ→ℤ)(m n:ℕ)(p:ℕ→ℤ)
+  (a b:ℤ)(ha:aid f m=a)
+  (hd:∀k:ℕ,k<n →
+   60*(f (m+2*k)+f (m+2*k+1))=p (k+1)-p k)
+  (hb:60*b=60*a+(p n-p 0)):aid f (m+2*n)=b:=by
+ suffices he:60*aid f (m+2*n)=60*aid f m+(p n-p 0) by
+  rw[ha, ←hb] at he
+  omega
+ clear hb
+ induction n with
+ | zero=>simp
+ | succ n ih=>
+  have h₀:=ih (fun k hk=>hd k (Nat.lt_succ_of_lt hk))
+  rw[show m+2*n.succ=m+2*n+1+1 by omega,aid,aid,add_assoc,
+   mul_add,h₀,hd n (Nat.lt_succ_self _)]
+  ring
+private theorem rt2{a b c d x y z v:ℤ}
+  (ha:a=x)(hb:b=y)(hc:c=z)(hd:d=v):
+  Table.mk a b c d=Table.mk x y z v:=by rw[ha,hb,hc,hd]
+private theorem rtt:aid (fun a=>(atoms 37000 12145 a:ℤ)) 6073=607775279053:=by
+ refine dRt (fun a=>(atoms 37000 12145 a:ℤ)) 0 6073
+  (fun i=>let x:=(i:ℤ); -20*x^3+1110030*x^2+1110050*x)
+  0 607775279053 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤37000+1:=by omega
+ have hr:radius 12145 (0+k)=(0+k):=by unfold radius;omega
+ simp only[atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rtu:aid (fun a=>(atoms 37000 12145 a:ℤ)) 12146=1140872012757:=by
+ refine dRt (fun a=>(atoms 37000 12145 a:ℤ)) 6073 6073
+  (fun i=>let x:=(i:ℤ);20*x^3-1110060*x^2+11270654680*x)
+  607775279053 1140872012757 rtt ?_ Dp
+ intro k hk
+ have ht:(6073+k)≤37000+1:=by omega
+ have hr:radius 12145 (6073+k)=(12145-(6073+k)):=by unfold radius;omega
+ simp only[atoms,hr]
+ have hw:(6073+k)≤12145:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+private theorem rtv:aid (fun a=>(atoms 37000 12145 a:ℤ)*(37000+a)) 6073=24910162978108244:=by
+ refine dRt (fun a=>(atoms 37000 12145 a:ℤ)*(37000+a)) 0 6073
+  (fun i=>let x:=(i:ℤ); -15*x^4+30*x^3+41071110015*x^2+41071109970*x)
+  0 24910162978108244 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤37000+1:=by omega
+ have hr:radius 12145 (0+k)=(0+k):=by unfold radius;omega
+ simp only[atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rtw:aid (fun a=>(atoms 37000 12145 a:ℤ)*(37000+a)) 12146=48913429701498232:=by
+ refine dRt (fun a=>(atoms 37000 12145 a:ℤ)*(37000+a)) 6073 6073
+  (fun i=>let x:=(i:ℤ);15*x^4+121410*x^3-42177732015*x^2+485455273889310*x)
+  24910162978108244 48913429701498232 rtv ?_ Dp
+ intro k hk
+ have ht:(6073+k)≤37000+1:=by omega
+ have hr:radius 12145 (6073+k)=(12145-(6073+k)):=by unfold radius;omega
+ simp only[atoms,hr]
+ have hw:(6073+k)≤12145:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+private theorem rtx:aid (fun a=>(atoms 37000 12145 a:ℤ)*(2*a+radius 12145 a)) 6073=7267432959441732:=by
+ refine dRt (fun a=>(atoms 37000 12145 a:ℤ)*(2*a+radius 12145 a)) 0 6073
+  (fun i=>let x:=(i:ℤ); -45*x^4+2220090*x^3+45*x^2-2220090*x)
+  0 7267432959441732 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤37000+1:=by omega
+ have hr:radius 12145 (0+k)=(0+k):=by unfold radius;omega
+ simp only[atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rty:aid (fun a=>(atoms 37000 12145 a:ℤ)*(2*a+radius 12145 a)) 12146=18020580366618800:=by
+ refine dRt (fun a=>(atoms 37000 12145 a:ℤ)*(2*a+radius 12145 a)) 6073 6073
+  (fun i=>let x:=(i:ℤ);15*x^4-375690*x^3-14587190715*x^2+205323151817910*x)
+  7267432959441732 18020580366618800 rtx ?_ Dp
+ intro k hk
+ have ht:(6073+k)≤37000+1:=by omega
+ have hr:radius 12145 (6073+k)=(12145-(6073+k)):=by unfold radius;omega
+ simp only[atoms,hr]
+ have hw:(6073+k)≤12145:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+private theorem rtz:aid (aNp 37000 12145) 6073=2796128577978523570896:=by
+ refine dRt (aNp 37000 12145) 0 6073
+  (fun i=>let x:=(i:ℤ); -960*x^5+59772540*x^4-903243831480*x^3+8043457766704260*x^2+8044361070309240*x)
+  0 2796128577978523570896 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤37000+1:=by omega
+ have hr:radius 12145 (0+k)=(0+k):=by unfold radius;omega
+ simp only[aNp,atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rtA:aid (aNp 37000 12145) 12146=4857088495859617909152:=by
+ refine dRt (aNp 37000 12145) 6073 6073
+  (fun i=>let x:=(i:ℤ);384*x^5-20014740*x^4+310889567400*x^3-5257917859640940*x^2+44787756357941372376*x)
+  2796128577978523570896 4857088495859617909152 rtz ?_ Dp
+ intro k hk
+ have ht:(6073+k)≤37000+1:=by omega
+ have hr:radius 12145 (6073+k)=(12145-(6073+k)):=by unfold radius;omega
+ simp only[aNp,atoms,hr]
+ have hw:(6073+k)≤12145:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+theorem rtZ:table 37000 12145=⟨1140872012757,48913429701498232,18020580366618800,4857088495859617909152⟩:=
+ rt2 rtu rtw rty rtA
+private theorem rse:aid (dRs 27107 37000 12145) 751=2192181461721504:=by
+ refine dRt (dRs 27107 37000 12145) 0 751
+  (fun i=>let x:=(i:ℤ);240*x^4-22808880*x^3+249871739880*x^2+249894549000*x)
+  0 2192181461721504 (by rfl) ?_ Dp
+ intro k hk
+ have hc0:min (radius 12145 (0+k)+1)
+   (((((27107:ℕ):ℤ)+(12145:ℕ)-(37000:ℕ)-2*((0+k):ℕ)+radius 12145 (0+k)-1)+1).toNat/2)=(0+k)+1:=by
+  unfold radius;omega
+ have hr0:radius 12145 (0+k)=(0+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsf:aid (dRs 27107 37000 12145) 2251=16912048674419004:=by
+ refine dRu (dRs 27107 37000 12145) 751 750
+  (fun i=>let x:=(i:ℤ);10320*x^4-176699040*x^3+797181978360*x^2+674742353245800*x)
+  2192181461721504 16912048674419004 rse ?_ Dp
+ intro k hk
+ have hc0:min (radius 12145 (751+2*k)+1)
+   (((((27107:ℕ):ℤ)+(12145:ℕ)-(37000:ℕ)-2*((751+2*k):ℕ)+radius 12145 (751+2*k)-1)+1).toNat/2)=750-k:=by
+  unfold radius;omega
+ have hr0:radius 12145 (751+2*k)=(751+2*k):=by unfold radius;omega
+ have hc1:min (radius 12145 (751+2*k+1)+1)
+   (((((27107:ℕ):ℤ)+(12145:ℕ)-(37000:ℕ)-2*((751+2*k+1):ℕ)+radius 12145 (751+2*k+1)-1)+1).toNat/2)=750-k:=by
+  unfold radius;omega
+ have hr1:radius 12145 (751+2*k+1)=(751+2*k+1):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hc1,hr0,hr1]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show k≤750 by omega)]
+ ring
+private theorem rsg:aid (dRs 27107 37000 12145) 6073=79277101885237908:=by
+ refine dRt (dRs 27107 37000 12145) 2251 3822
+  (fun i=>let x:=(i:ℤ);630*x^4-18217260*x^3+108609784290*x^2+794875345393140*x)
+  16912048674419004 79277101885237908 rsf ?_ Dp
+ intro k hk
+ have hc0:min (radius 12145 (2251+k)+1)
+   (((((27107:ℕ):ℤ)+(12145:ℕ)-(37000:ℕ)-2*((2251+k):ℕ)+radius 12145 (2251+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 12145 (2251+k)=(2251+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsh:aid (dRs 27107 37000 12145) 12146=106089467917499400:=by
+ refine dRt (dRs 27107 37000 12145) 6073 6073
+  (fun i=>let x:=(i:ℤ); -810*x^4+21704580*x^3-217621378350*x^2+967445628640740*x)
+  79277101885237908 106089467917499400 rsg ?_ Dp
+ intro k hk
+ have hc0:min (radius 12145 (6073+k)+1)
+   (((((27107:ℕ):ℤ)+(12145:ℕ)-(37000:ℕ)-2*((6073+k):ℕ)+radius 12145 (6073+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 12145 (6073+k)=(12145-(6073+k)):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show(6073+k)≤12145 by omega)]
+ ring
+theorem rsd:dRv 37000 12145 27107=106089467917499400:=rsh
+private theorem rsj:aid (dRs 27115 37000 12145) 753=2204435160970068:=by
+ refine dRt (dRs 27115 37000 12145) 0 753
+  (fun i=>let x:=(i:ℤ);240*x^4-22810800*x^3+249978302760*x^2+250001113800*x)
+  0 2204435160970068 (by rfl) ?_ Dp
+ intro k hk
+ have hc0:min (radius 12145 (0+k)+1)
+   (((((27115:ℕ):ℤ)+(12145:ℕ)-(37000:ℕ)-2*((0+k):ℕ)+radius 12145 (0+k)-1)+1).toNat/2)=(0+k)+1:=by
+  unfold radius;omega
+ have hr0:radius 12145 (0+k)=(0+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsk:aid (dRs 27115 37000 12145) 2259=17026599768234588:=by
+ refine dRu (dRs 27115 37000 12145) 753 753
+  (fun i=>let x:=(i:ℤ);10320*x^4-176707680*x^3+797060793720*x^2+676650835689720*x)
+  2204435160970068 17026599768234588 rsj ?_ Dp
+ intro k hk
+ have hc0:min (radius 12145 (753+2*k)+1)
+   (((((27115:ℕ):ℤ)+(12145:ℕ)-(37000:ℕ)-2*((753+2*k):ℕ)+radius 12145 (753+2*k)-1)+1).toNat/2)=753-k:=by
+  unfold radius;omega
+ have hr0:radius 12145 (753+2*k)=(753+2*k):=by unfold radius;omega
+ have hc1:min (radius 12145 (753+2*k+1)+1)
+   (((((27115:ℕ):ℤ)+(12145:ℕ)-(37000:ℕ)-2*((753+2*k+1):ℕ)+radius 12145 (753+2*k+1)-1)+1).toNat/2)=753-k:=by
+  unfold radius;omega
+ have hr1:radius 12145 (753+2*k+1)=(753+2*k+1):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hc1,hr0,hr1]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show k≤753 by omega)]
+ ring
+private theorem rsl:aid (dRs 27115 37000 12145) 6073=79325045790519948:=by
+ refine dRt (dRs 27115 37000 12145) 2259 3814
+  (fun i=>let x:=(i:ℤ);630*x^4-18202860*x^3+108246835170*x^2+797032336639860*x)
+  17026599768234588 79325045790519948 rsk ?_ Dp
+ intro k hk
+ have hc0:min (radius 12145 (2259+k)+1)
+   (((((27115:ℕ):ℤ)+(12145:ℕ)-(37000:ℕ)-2*((2259+k):ℕ)+radius 12145 (2259+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 12145 (2259+k)=(2259+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsm:aid (dRs 27115 37000 12145) 12146=106163909666683728:=by
+ refine dRt (dRs 27115 37000 12145) 6073 6073
+  (fun i=>let x:=(i:ℤ); -810*x^4+21710340*x^3-217734445710*x^2+968181643550340*x)
+  79325045790519948 106163909666683728 rsl ?_ Dp
+ intro k hk
+ have hc0:min (radius 12145 (6073+k)+1)
+   (((((27115:ℕ):ℤ)+(12145:ℕ)-(37000:ℕ)-2*((6073+k):ℕ)+radius 12145 (6073+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 12145 (6073+k)=(12145-(6073+k)):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show(6073+k)≤12145 by omega)]
+ ring
+theorem rsi:dRv 37000 12145 27115=106163909666683728:=rsm
+private theorem rtB:aid (fun a=>(atoms 52000 17068 a:ℤ)) 8535=1687012680100:=by
+ refine dRt (fun a=>(atoms 52000 17068 a:ℤ)) 0 8535
+  (fun i=>let x:=(i:ℤ); -20*x^3+1560030*x^2+1560050*x)
+  0 1687012680100 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤52000+1:=by omega
+ have hr:radius 17068 (0+k)=(0+k):=by unfold radius;omega
+ simp only[atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rtC:aid (fun a=>(atoms 52000 17068 a:ℤ)) 17069=3166406862075:=by
+ refine dRt (fun a=>(atoms 52000 17068 a:ℤ)) 8535 8534
+  (fun i=>let x:=(i:ℤ);20*x^3-1560030*x^2+22257890650*x)
+  1687012680100 3166406862075 rtB ?_ Dp
+ intro k hk
+ have ht:(8535+k)≤52000+1:=by omega
+ have hr:radius 17068 (8535+k)=(17068-(8535+k)):=by unfold radius;omega
+ simp only[atoms,hr]
+ have hw:(8535+k)≤17068:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+private theorem rtD:aid (fun a=>(atoms 52000 17068 a:ℤ)*(52000+a)) 8535=97175197509044820:=by
+ refine dRt (fun a=>(atoms 52000 17068 a:ℤ)*(52000+a)) 0 8535
+  (fun i=>let x:=(i:ℤ); -15*x^4+30*x^3+81121560015*x^2+81121559970*x)
+  0 97175197509044820 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤52000+1:=by omega
+ have hr:radius 17068 (0+k)=(0+k):=by unfold radius;omega
+ simp only[atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rtE:aid (fun a=>(atoms 52000 17068 a:ℤ)*(52000+a)) 17069=190790844251530650:=by
+ refine dRt (fun a=>(atoms 52000 17068 a:ℤ)*(52000+a)) 8535 8534
+  (fun i=>let x:=(i:ℤ);15*x^4+170670*x^3-83306690715*x^2+1347370281812430*x)
+  97175197509044820 190790844251530650 rtD ?_ Dp
+ intro k hk
+ have ht:(8535+k)≤52000+1:=by omega
+ have hr:radius 17068 (8535+k)=(17068-(8535+k)):=by unfold radius;omega
+ simp only[atoms,hr]
+ have hw:(8535+k)≤17068:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+private theorem rtF:aid (fun a=>(atoms 52000 17068 a:ℤ)*(2*a+radius 17068 a)) 8535=28351614431534460:=by
+ refine dRt (fun a=>(atoms 52000 17068 a:ℤ)*(2*a+radius 17068 a)) 0 8535
+  (fun i=>let x:=(i:ℤ); -45*x^4+3120090*x^3+45*x^2-3120090*x)
+  0 28351614431534460 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤52000+1:=by omega
+ have hr:radius 17068 (0+k)=(0+k):=by unfold radius;omega
+ simp only[atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rtG:aid (fun a=>(atoms 52000 17068 a:ℤ)*(2*a+radius 17068 a)) 17069=70289063609269590:=by
+ refine dRt (fun a=>(atoms 52000 17068 a:ℤ)*(2*a+radius 17068 a)) 8535 8534
+  (fun i=>let x:=(i:ℤ);15*x^4-527970*x^3-28811722755*x^2+569857645626630*x)
+  28351614431534460 70289063609269590 rtF ?_ Dp
+ intro k hk
+ have ht:(8535+k)≤52000+1:=by omega
+ have hr:radius 17068 (8535+k)=(17068-(8535+k)):=by unfold radius;omega
+ simp only[atoms,hr]
+ have hw:(8535+k)≤17068:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+private theorem rtH:aid (aNp 52000 17068) 8535=15329190292904050479840:=by
+ refine dRt (aNp 52000 17068) 0 8535
+  (fun i=>let x:=(i:ℤ); -960*x^5+84003240*x^4-1783983255120*x^3+22327165924636920*x^2+22328949991896240*x)
+  0 15329190292904050479840 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤52000+1:=by omega
+ have hr:radius 17068 (0+k)=(0+k):=by unfold radius;omega
+ simp only[aNp,atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rtI:aid (aNp 52000 17068) 17069=26625647151426873586656:=by
+ refine dRt (aNp 52000 17068) 8535 8534
+  (fun i=>let x:=(i:ℤ);384*x^5-28127640*x^4+613987476240*x^3-14594172964235880*x^2+174697724629847433456*x)
+  15329190292904050479840 26625647151426873586656 rtH ?_ Dp
+ intro k hk
+ have ht:(8535+k)≤52000+1:=by omega
+ have hr:radius 17068 (8535+k)=(17068-(8535+k)):=by unfold radius;omega
+ simp only[aNp,atoms,hr]
+ have hw:(8535+k)≤17068:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+theorem rt0:table 52000 17068=⟨3166406862075,190790844251530650,70289063609269590,26625647151426873586656⟩:=
+ rt2 rtC rtE rtG rtI
+private theorem rso:aid (dRs 38096 52000 17068) 1055=8541296922132480:=by
+ refine dRt (dRs 38096 52000 17068) 0 1055
+  (fun i=>let x:=(i:ℤ);240*x^4-32055480*x^3+493520514240*x^2+493552569960*x)
+  0 8541296922132480 (by rfl) ?_ Dp
+ intro k hk
+ have hc0:min (radius 17068 (0+k)+1)
+   (((((38096:ℕ):ℤ)+(17068:ℕ)-(52000:ℕ)-2*((0+k):ℕ)+radius 17068 (0+k)-1)+1).toNat/2)=(0+k)+1:=by
+  unfold radius;omega
+ have hr0:radius 17068 (0+k)=(0+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsp:aid (dRs 38096 52000 17068) 3163=65944453984826388:=by
+ refine dRu (dRs 38096 52000 17068) 1055 1054
+  (fun i=>let x:=(i:ℤ);10320*x^4-248337120*x^3+1574670703800*x^2+1871826914910360*x)
+  8541296922132480 65944453984826388 rso ?_ Dp
+ intro k hk
+ have hc0:min (radius 17068 (1055+2*k)+1)
+   (((((38096:ℕ):ℤ)+(17068:ℕ)-(52000:ℕ)-2*((1055+2*k):ℕ)+radius 17068 (1055+2*k)-1)+1).toNat/2)=1054-k:=by
+  unfold radius;omega
+ have hr0:radius 17068 (1055+2*k)=(1055+2*k):=by unfold radius;omega
+ have hc1:min (radius 17068 (1055+2*k+1)+1)
+   (((((38096:ℕ):ℤ)+(17068:ℕ)-(52000:ℕ)-2*((1055+2*k+1):ℕ)+radius 17068 (1055+2*k+1)-1)+1).toNat/2)=1054-k:=by
+  unfold radius;omega
+ have hr1:radius 17068 (1055+2*k+1)=(1055+2*k+1):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hc1,hr0,hr1]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show k≤1054 by omega)]
+ ring
+private theorem rsq:aid (dRs 38096 52000 17068) 8535=309237077919199320:=by
+ refine dRt (dRs 38096 52000 17068) 3163 5372
+  (fun i=>let x:=(i:ℤ);630*x^4-25603380*x^3+214554161970*x^2+2205961348034700*x)
+  65944453984826388 309237077919199320 rsp ?_ Dp
+ intro k hk
+ have hc0:min (radius 17068 (3163+k)+1)
+   (((((38096:ℕ):ℤ)+(17068:ℕ)-(52000:ℕ)-2*((3163+k):ℕ)+radius 17068 (3163+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 17068 (3163+k)=(3163+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsr:aid (dRs 38096 52000 17068) 17069=413802693640575540:=by
+ refine dRt (dRs 38096 52000 17068) 8535 8534
+  (fun i=>let x:=(i:ℤ); -810*x^4+30501180*x^3-429764912190*x^2+2684842568661420*x)
+  309237077919199320 413802693640575540 rsq ?_ Dp
+ intro k hk
+ have hc0:min (radius 17068 (8535+k)+1)
+   (((((38096:ℕ):ℤ)+(17068:ℕ)-(52000:ℕ)-2*((8535+k):ℕ)+radius 17068 (8535+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 17068 (8535+k)=(17068-(8535+k)):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show(8535+k)≤17068 by omega)]
+ ring
+theorem rsn:dRv 52000 17068 38096=413802693640575540:=rsr
+private theorem rst:aid (dRs 38097 52000 17068) 1055=8541639824815680:=by
+ refine dRt (dRs 38097 52000 17068) 0 1055
+  (fun i=>let x:=(i:ℤ);240*x^4-32055720*x^3+493539234600*x^2+493571290560*x)
+  0 8541639824815680 (by rfl) ?_ Dp
+ intro k hk
+ have hc0:min (radius 17068 (0+k)+1)
+   (((((38097:ℕ):ℤ)+(17068:ℕ)-(52000:ℕ)-2*((0+k):ℕ)+radius 17068 (0+k)-1)+1).toNat/2)=(0+k)+1:=by
+  unfold radius;omega
+ have hr0:radius 17068 (0+k)=(0+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsu:aid (dRs 38097 52000 17068) 3165=66020915368297440:=by
+ refine dRu (dRs 38097 52000 17068) 1055 1055
+  (fun i=>let x:=(i:ℤ);10320*x^4-248343360*x^3+1574742545760*x^2+1871904349515120*x)
+  8541639824815680 66020915368297440 rst ?_ Dp
+ intro k hk
+ have hc0:min (radius 17068 (1055+2*k)+1)
+   (((((38097:ℕ):ℤ)+(17068:ℕ)-(52000:ℕ)-2*((1055+2*k):ℕ)+radius 17068 (1055+2*k)-1)+1).toNat/2)=1055-k:=by
+  unfold radius;omega
+ have hr0:radius 17068 (1055+2*k)=(1055+2*k):=by unfold radius;omega
+ have hc1:min (radius 17068 (1055+2*k+1)+1)
+   (((((38097:ℕ):ℤ)+(17068:ℕ)-(52000:ℕ)-2*((1055+2*k+1):ℕ)+radius 17068 (1055+2*k+1)-1)+1).toNat/2)=1054-k:=by
+  unfold radius;omega
+ have hr1:radius 17068 (1055+2*k+1)=(1055+2*k+1):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hc1,hr0,hr1]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show k≤1055 by omega),Nat.cast_sub (show k≤1054 by omega)]
+ ring
+private theorem rsv:aid (dRs 38097 52000 17068) 8535=309253710049570440:=by
+ refine dRt (dRs 38097 52000 17068) 3165 5370
+  (fun i=>let x:=(i:ℤ);630*x^4-25599060*x^3+214413579810*x^2+2206923350118300*x)
+  66020915368297440 309253710049570440 rsu ?_ Dp
+ intro k hk
+ have hc0:min (radius 17068 (3165+k)+1)
+   (((((38097:ℕ):ℤ)+(17068:ℕ)-(52000:ℕ)-2*((3165+k):ℕ)+radius 17068 (3165+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 17068 (3165+k)=(3165+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsw:aid (dRs 38097 52000 17068) 17069=413828515119592440:=by
+ refine dRt (dRs 38097 52000 17068) 8535 8534
+  (fun i=>let x:=(i:ℤ); -810*x^4+30501900*x^3-429784771590*x^2+2685024219348900*x)
+  309253710049570440 413828515119592440 rsv ?_ Dp
+ intro k hk
+ have hc0:min (radius 17068 (8535+k)+1)
+   (((((38097:ℕ):ℤ)+(17068:ℕ)-(52000:ℕ)-2*((8535+k):ℕ)+radius 17068 (8535+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 17068 (8535+k)=(17068-(8535+k)):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show(8535+k)≤17068 by omega)]
+ ring
+theorem rss:dRv 52000 17068 38097=413828515119592440:=rsw
+private theorem rsy:aid (dRs 38107 52000 17068) 1058=8591944884853248:=by
+ refine dRt (dRs 38107 52000 17068) 0 1058
+  (fun i=>let x:=(i:ℤ);240*x^4-32058120*x^3+493726438200*x^2+493758496560*x)
+  0 8591944884853248 (by rfl) ?_ Dp
+ intro k hk
+ have hc0:min (radius 17068 (0+k)+1)
+   (((((38107:ℕ):ℤ)+(17068:ℕ)-(52000:ℕ)-2*((0+k):ℕ)+radius 17068 (0+k)-1)+1).toNat/2)=(0+k)+1:=by
+  unfold radius;omega
+ have hr0:radius 17068 (0+k)=(0+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsz:aid (dRs 38107 52000 17068) 3174=66381551936816868:=by
+ refine dRu (dRs 38107 52000 17068) 1058 1058
+  (fun i=>let x:=(i:ℤ);10320*x^4-248343840*x^3+1574343397560*x^2+1877403402096840*x)
+  8591944884853248 66381551936816868 rsy ?_ Dp
+ intro k hk
+ have hc0:min (radius 17068 (1058+2*k)+1)
+   (((((38107:ℕ):ℤ)+(17068:ℕ)-(52000:ℕ)-2*((1058+2*k):ℕ)+radius 17068 (1058+2*k)-1)+1).toNat/2)=1058-k:=by
+  unfold radius;omega
+ have hr0:radius 17068 (1058+2*k)=(1058+2*k):=by unfold radius;omega
+ have hc1:min (radius 17068 (1058+2*k+1)+1)
+   (((((38107:ℕ):ℤ)+(17068:ℕ)-(52000:ℕ)-2*((1058+2*k+1):ℕ)+radius 17068 (1058+2*k+1)-1)+1).toNat/2)=1058-k:=by
+  unfold radius;omega
+ have hr1:radius 17068 (1058+2*k+1)=(1058+2*k+1):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hc1,hr0,hr1]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show k≤1058 by omega)]
+ ring
+private theorem rsA:aid (dRs 38107 52000 17068) 8535=309420054290321568:=by
+ refine dRt (dRs 38107 52000 17068) 3174 5361
+  (fun i=>let x:=(i:ℤ);630*x^4-25583580*x^3+213852766770*x^2+2211819970482180*x)
+  66381551936816868 309420054290321568 rsz ?_ Dp
+ intro k hk
+ have hc0:min (radius 17068 (3174+k)+1)
+   (((((38107:ℕ):ℤ)+(17068:ℕ)-(52000:ℕ)-2*((3174+k):ℕ)+radius 17068 (3174+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 17068 (3174+k)=(3174+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsB:aid (dRs 38107 52000 17068) 17069=414086776883239068:=by
+ refine dRt (dRs 38107 52000 17068) 8535 8534
+  (fun i=>let x:=(i:ℤ); -810*x^4+30509100*x^3-429983385390*x^2+2686841064189900*x)
+  309420054290321568 414086776883239068 rsA ?_ Dp
+ intro k hk
+ have hc0:min (radius 17068 (8535+k)+1)
+   (((((38107:ℕ):ℤ)+(17068:ℕ)-(52000:ℕ)-2*((8535+k):ℕ)+radius 17068 (8535+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 17068 (8535+k)=(17068-(8535+k)):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show(8535+k)≤17068 by omega)]
+ ring
+theorem rsx:dRv 52000 17068 38107=414086776883239068:=rsB
+private theorem rtJ:aid (fun a=>(atoms 75000 24618 a:ℤ)) 12310=5061338022975:=by
+ refine dRt (fun a=>(atoms 75000 24618 a:ℤ)) 0 12310
+  (fun i=>let x:=(i:ℤ); -20*x^3+2250030*x^2+2250050*x)
+  0 5061338022975 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤75000+1:=by omega
+ have hr:radius 24618 (0+k)=(0+k):=by unfold radius;omega
+ simp only[atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rtK:aid (fun a=>(atoms 75000 24618 a:ℤ)) 24619=9500101181200:=by
+ refine dRt (fun a=>(atoms 75000 24618 a:ℤ)) 12310 12309
+  (fun i=>let x:=(i:ℤ);20*x^3-2250030*x^2+46302061150*x)
+  5061338022975 9500101181200 rtJ ?_ Dp
+ intro k hk
+ have ht:(12310+k)≤75000+1:=by omega
+ have hr:radius 24618 (12310+k)=(24618-(12310+k)):=by unfold radius;omega
+ simp only[atoms,hr]
+ have hw:(12310+k)≤24618:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+private theorem rtL:aid (fun a=>(atoms 75000 24618 a:ℤ)*(75000+a)) 12310=420495721532145870:=by
+ refine dRt (fun a=>(atoms 75000 24618 a:ℤ)*(75000+a)) 0 12310
+  (fun i=>let x:=(i:ℤ); -15*x^4+30*x^3+168752250015*x^2+168752249970*x)
+  0 420495721532145870 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤75000+1:=by omega
+ have hr:radius 24618 (0+k)=(0+k):=by unfold radius;omega
+ simp only[atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rtM:aid (fun a=>(atoms 75000 24618 a:ℤ)*(75000+a)) 24619=825617135787445150:=by
+ refine dRt (fun a=>(atoms 75000 24618 a:ℤ)*(75000+a)) 12310 12309
+  (fun i=>let x:=(i:ℤ);15*x^4+246170*x^3-173297963715*x^2+4042609808350930*x)
+  420495721532145870 825617135787445150 rtL ?_ Dp
+ intro k hk
+ have ht:(12310+k)≤75000+1:=by omega
+ have hr:radius 24618 (12310+k)=(24618-(12310+k)):=by unfold radius;omega
+ simp only[atoms,hr]
+ have hw:(12310+k)≤24618:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+private theorem rtN:aid (fun a=>(atoms 75000 24618 a:ℤ)*(2*a+radius 24618 a)) 12310=122686109427062610:=by
+ refine dRt (fun a=>(atoms 75000 24618 a:ℤ)*(2*a+radius 24618 a)) 0 12310
+  (fun i=>let x:=(i:ℤ); -45*x^4+4500090*x^3+45*x^2-4500090*x)
+  0 122686109427062610 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤75000+1:=by omega
+ have hr:radius 24618 (0+k)=(0+k):=by unfold radius;omega
+ simp only[atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rtO:aid (fun a=>(atoms 75000 24618 a:ℤ)*(2*a+radius 24618 a)) 24619=304173758244669940:=by
+ refine dRt (fun a=>(atoms 75000 24618 a:ℤ)*(2*a+radius 24618 a)) 12310 12309
+  (fun i=>let x:=(i:ℤ);15*x^4-761470*x^3-59936952255*x^2+1709819363491630*x)
+  122686109427062610 304173758244669940 rtN ?_ Dp
+ intro k hk
+ have ht:(12310+k)≤75000+1:=by omega
+ have hr:radius 24618 (12310+k)=(24618-(12310+k)):=by unfold radius;omega
+ simp only[atoms,hr]
+ have hw:(12310+k)≤24618:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+private theorem rtP:aid (aNp 75000 24618) 12310=95669520702656828458440:=by
+ refine dRt (aNp 75000 24618) 0 12310
+  (fun i=>let x:=(i:ℤ); -960*x^5+121158240*x^4-3711163425120*x^3+66989818326511920*x^2+66993529611096240*x)
+  0 95669520702656828458440 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤75000+1:=by omega
+ have hr:radius 24618 (0+k)=(0+k):=by unfold radius;omega
+ simp only[aNp,atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rtQ:aid (aNp 75000 24618) 24619=166175507773391827827696:=by
+ refine dRt (aNp 75000 24618) 12310 12309
+  (fun i=>let x:=(i:ℤ);384*x^5-40568640*x^4+1277253534240*x^3-43787061278096880*x^2+755980214444442897456*x)
+  95669520702656828458440 166175507773391827827696 rtP ?_ Dp
+ intro k hk
+ have ht:(12310+k)≤75000+1:=by omega
+ have hr:radius 24618 (12310+k)=(24618-(12310+k)):=by unfold radius;omega
+ simp only[aNp,atoms,hr]
+ have hw:(12310+k)≤24618:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+theorem rt1:table 75000 24618=⟨9500101181200,825617135787445150,304173758244669940,166175507773391827827696⟩:=
+ rt2 rtK rtM rtO rtQ
+private theorem rsD:aid (dRs 54946 75000 24618) 1521=36920959187639436:=by
+ refine dRt (dRs 54946 75000 24618) 0 1521
+  (fun i=>let x:=(i:ℤ);240*x^4-46233480*x^3+1026650445240*x^2+1026696678960*x)
+  0 36920959187639436 (by rfl) ?_ Dp
+ intro k hk
+ have hc0:min (radius 24618 (0+k)+1)
+   (((((54946:ℕ):ℤ)+(24618:ℕ)-(75000:ℕ)-2*((0+k):ℕ)+radius 24618 (0+k)-1)+1).toNat/2)=(0+k)+1:=by
+  unfold radius;omega
+ have hr0:radius 24618 (0+k)=(0+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsE:aid (dRs 54946 75000 24618) 4563=285446483637817788:=by
+ refine dRu (dRs 54946 75000 24618) 1521 1521
+  (fun i=>let x:=(i:ℤ);10320*x^4-358190880*x^3+3276073723800*x^2+5613200120991480*x)
+  36920959187639436 285446483637817788 rsD ?_ Dp
+ intro k hk
+ have hc0:min (radius 24618 (1521+2*k)+1)
+   (((((54946:ℕ):ℤ)+(24618:ℕ)-(75000:ℕ)-2*((1521+2*k):ℕ)+radius 24618 (1521+2*k)-1)+1).toNat/2)=1521-k:=by
+  unfold radius;omega
+ have hr0:radius 24618 (1521+2*k)=(1521+2*k):=by unfold radius;omega
+ have hc1:min (radius 24618 (1521+2*k+1)+1)
+   (((((54946:ℕ):ℤ)+(24618:ℕ)-(75000:ℕ)-2*((1521+2*k+1):ℕ)+radius 24618 (1521+2*k+1)-1)+1).toNat/2)=1521-k:=by
+  unfold radius;omega
+ have hr1:radius 24618 (1521+2*k+1)=(1521+2*k+1):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hc1,hr0,hr1]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show k≤1521 by omega)]
+ ring
+private theorem rsF:aid (dRs 54946 75000 24618) 12310=1338115936240639920:=by
+ refine dRt (dRs 54946 75000 24618) 4563 7747
+  (fun i=>let x:=(i:ℤ);630*x^4-36925380*x^3+446224250970*x^2+6619154864195700*x)
+  285446483637817788 1338115936240639920 rsE ?_ Dp
+ intro k hk
+ have hc0:min (radius 24618 (4563+k)+1)
+   (((((54946:ℕ):ℤ)+(24618:ℕ)-(75000:ℕ)-2*((4563+k):ℕ)+radius 24618 (4563+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 24618 (4563+k)=(4563+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsG:aid (dRs 54946 75000 24618) 24619=1790622868545499440:=by
+ refine dRt (dRs 54946 75000 24618) 12310 12309
+  (fun i=>let x:=(i:ℤ); -810*x^4+43992180*x^3-894023198190*x^2+8055561541638420*x)
+  1338115936240639920 1790622868545499440 rsF ?_ Dp
+ intro k hk
+ have hc0:min (radius 24618 (12310+k)+1)
+   (((((54946:ℕ):ℤ)+(24618:ℕ)-(75000:ℕ)-2*((12310+k):ℕ)+radius 24618 (12310+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 24618 (12310+k)=(24618-(12310+k)):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show(12310+k)≤24618 by omega)]
+ ring
+theorem rsC:dRv 75000 24618 54946=1790622868545499440:=rsG
+private theorem rsI:aid (dRs 54947 75000 24618) 1522=36968778518734860:=by
+ refine dRt (dRs 54947 75000 24618) 0 1522
+  (fun i=>let x:=(i:ℤ);240*x^4-46233720*x^3+1026677445600*x^2+1026723679560*x)
+  0 36968778518734860 (by rfl) ?_ Dp
+ intro k hk
+ have hc0:min (radius 24618 (0+k)+1)
+   (((((54947:ℕ):ℤ)+(24618:ℕ)-(75000:ℕ)-2*((0+k):ℕ)+radius 24618 (0+k)-1)+1).toNat/2)=(0+k)+1:=by
+  unfold radius;omega
+ have hr0:radius 24618 (0+k)=(0+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsJ:aid (dRs 54947 75000 24618) 4564=285565552295317728:=by
+ refine dRu (dRs 54947 75000 24618) 1522 1521
+  (fun i=>let x:=(i:ℤ);10320*x^4-358176480*x^3+3275640067800*x^2+5616637022532840*x)
+  36968778518734860 285565552295317728 rsI ?_ Dp
+ intro k hk
+ have hc0:min (radius 24618 (1522+2*k)+1)
+   (((((54947:ℕ):ℤ)+(24618:ℕ)-(75000:ℕ)-2*((1522+2*k):ℕ)+radius 24618 (1522+2*k)-1)+1).toNat/2)=1521-k:=by
+  unfold radius;omega
+ have hr0:radius 24618 (1522+2*k)=(1522+2*k):=by unfold radius;omega
+ have hc1:min (radius 24618 (1522+2*k+1)+1)
+   (((((54947:ℕ):ℤ)+(24618:ℕ)-(75000:ℕ)-2*((1522+2*k+1):ℕ)+radius 24618 (1522+2*k+1)-1)+1).toNat/2)=1521-k:=by
+  unfold radius;omega
+ have hr1:radius 24618 (1522+2*k+1)=(1522+2*k+1):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hc1,hr0,hr1]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show k≤1521 by omega)]
+ ring
+private theorem rsK:aid (dRs 54947 75000 24618) 12310=1338165835561159008:=by
+ refine dRt (dRs 54947 75000 24618) 4564 7746
+  (fun i=>let x:=(i:ℤ);630*x^4-36923580*x^3+446132263770*x^2+6620263694515980*x)
+  285565552295317728 1338165835561159008 rsJ ?_ Dp
+ intro k hk
+ have hc0:min (radius 24618 (4564+k)+1)
+   (((((54947:ℕ):ℤ)+(24618:ℕ)-(75000:ℕ)-2*((4564+k):ℕ)+radius 24618 (4564+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 24618 (4564+k)=(4564+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsL:aid (dRs 54947 75000 24618) 24619=1790700339437894508:=by
+ refine dRt (dRs 54947 75000 24618) 12310 12309
+  (fun i=>let x:=(i:ℤ); -810*x^4+43992900*x^3-894051841590*x^2+8055939422115900*x)
+  1338165835561159008 1790700339437894508 rsK ?_ Dp
+ intro k hk
+ have hc0:min (radius 24618 (12310+k)+1)
+   (((((54947:ℕ):ℤ)+(24618:ℕ)-(75000:ℕ)-2*((12310+k):ℕ)+radius 24618 (12310+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 24618 (12310+k)=(24618-(12310+k)):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show(12310+k)≤24618 by omega)]
+ ring
+theorem rsH:dRv 75000 24618 54947=1790700339437894508:=rsL
+private theorem rsN:aid (dRs 54962 75000 24618) 1527=37218682235647440:=by
+ refine dRt (dRs 54962 75000 24618) 0 1527
+  (fun i=>let x:=(i:ℤ);240*x^4-46237320*x^3+1027082451000*x^2+1027128688560*x)
+  0 37218682235647440 (by rfl) ?_ Dp
+ intro k hk
+ have hc0:min (radius 24618 (0+k)+1)
+   (((((54962:ℕ):ℤ)+(24618:ℕ)-(75000:ℕ)-2*((0+k):ℕ)+radius 24618 (0+k)-1)+1).toNat/2)=(0+k)+1:=by
+  unfold radius;omega
+ have hr0:radius 24618 (0+k)=(0+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsO:aid (dRs 54962 75000 24618) 4579=287354241726184188:=by
+ refine dRu (dRs 54962 75000 24618) 1527 1526
+  (fun i=>let x:=(i:ℤ);10320*x^4-358166880*x^3+3274507911000*x^2+5635432724878440*x)
+  37218682235647440 287354241726184188 rsN ?_ Dp
+ intro k hk
+ have hc0:min (radius 24618 (1527+2*k)+1)
+   (((((54962:ℕ):ℤ)+(24618:ℕ)-(75000:ℕ)-2*((1527+2*k):ℕ)+radius 24618 (1527+2*k)-1)+1).toNat/2)=1526-k:=by
+  unfold radius;omega
+ have hr0:radius 24618 (1527+2*k)=(1527+2*k):=by unfold radius;omega
+ have hc1:min (radius 24618 (1527+2*k+1)+1)
+   (((((54962:ℕ):ℤ)+(24618:ℕ)-(75000:ℕ)-2*((1527+2*k+1):ℕ)+radius 24618 (1527+2*k+1)-1)+1).toNat/2)=1526-k:=by
+  unfold radius;omega
+ have hr1:radius 24618 (1527+2*k+1)=(1527+2*k+1):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hc1,hr0,hr1]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show k≤1526 by omega)]
+ ring
+private theorem rsP:aid (dRs 54962 75000 24618) 12310=1338914429468862048:=by
+ refine dRt (dRs 54962 75000 24618) 4579 7731
+  (fun i=>let x:=(i:ℤ);630*x^4-36896580*x^3+444752887770*x^2+6636878978097780*x)
+  287354241726184188 1338914429468862048 rsO ?_ Dp
+ intro k hk
+ have hc0:min (radius 24618 (4579+k)+1)
+   (((((54962:ℕ):ℤ)+(24618:ℕ)-(75000:ℕ)-2*((4579+k):ℕ)+radius 24618 (4579+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 24618 (4579+k)=(4579+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsQ:aid (dRs 54962 75000 24618) 24619=1791862616020866048:=by
+ refine dRt (dRs 54962 75000 24618) 12310 12309
+  (fun i=>let x:=(i:ℤ); -810*x^4+44003700*x^3-894481535790*x^2+8061608692818900*x)
+  1338914429468862048 1791862616020866048 rsP ?_ Dp
+ intro k hk
+ have hc0:min (radius 24618 (12310+k)+1)
+   (((((54962:ℕ):ℤ)+(24618:ℕ)-(75000:ℕ)-2*((12310+k):ℕ)+radius 24618 (12310+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 24618 (12310+k)=(24618-(12310+k)):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show(12310+k)≤24618 by omega)]
+ ring
+theorem rsM:dRv 75000 24618 54962=1791862616020866048:=rsQ
+private theorem rtR:aid (fun a=>(atoms 88021 28892 a:ℤ)) 14447=8181321537424:=by
+ refine dRt (fun a=>(atoms 88021 28892 a:ℤ)) 0 14447
+  (fun i=>let x:=(i:ℤ); -20*x^3+2640660*x^2+2640680*x)
+  0 8181321537424 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤88021+1:=by omega
+ have hr:radius 28892 (0+k)=(0+k):=by unfold radius;omega
+ simp only[atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rtS:aid (fun a=>(atoms 88021 28892 a:ℤ)) 28893=15356474362984:=by
+ refine dRt (fun a=>(atoms 88021 28892 a:ℤ)) 14447 14446
+  (fun i=>let x:=(i:ℤ);20*x^3-2640660*x^2+63774507640*x)
+  8181321537424 15356474362984 rtR ?_ Dp
+ intro k hk
+ have ht:(14447+k)≤88021+1:=by omega
+ have hr:radius 28892 (14447+k)=(28892-(14447+k)):=by unfold radius;omega
+ simp only[atoms,hr]
+ have hw:(14447+k)≤28892:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+private theorem rtT:aid (fun a=>(atoms 88021 28892 a:ℤ)*(88021+a)) 14447=797709452572228056:=by
+ refine dRt (fun a=>(atoms 88021 28892 a:ℤ)*(88021+a)) 0 14447
+  (fun i=>let x:=(i:ℤ); -15*x^4+30*x^3+232433533875*x^2+232433533830*x)
+  0 797709452572228056 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤88021+1:=by omega
+ have hr:radius 28892 (0+k)=(0+k):=by unfold radius;omega
+ simp only[atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rtU:aid (fun a=>(atoms 88021 28892 a:ℤ)*(88021+a)) 28893=1566271477098913416:=by
+ refine dRt (fun a=>(atoms 88021 28892 a:ℤ)*(88021+a)) 14447 14446
+  (fun i=>let x:=(i:ℤ);15*x^4+288910*x^3-238694574735*x^2+6534814362041810*x)
+  797709452572228056 1566271477098913416 rtT ?_ Dp
+ intro k hk
+ have ht:(14447+k)≤88021+1:=by omega
+ have hr:radius 28892 (14447+k)=(28892-(14447+k)):=by unfold radius;omega
+ simp only[atoms,hr]
+ have hw:(14447+k)≤28892:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+private theorem rtV:aid (fun a=>(atoms 88021 28892 a:ℤ)*(2*a+radius 28892 a)) 14447=232744048579890456:=by
+ refine dRt (fun a=>(atoms 88021 28892 a:ℤ)*(2*a+radius 28892 a)) 0 14447
+  (fun i=>let x:=(i:ℤ); -45*x^4+5281350*x^3+45*x^2-5281350*x)
+  0 232744048579890456 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤88021+1:=by omega
+ have hr:radius 28892 (0+k)=(0+k):=by unfold radius;omega
+ simp only[atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rtW:aid (fun a=>(atoms 88021 28892 a:ℤ)*(2*a+radius 28892 a)) 28893=577046461684038576:=by
+ refine dRt (fun a=>(atoms 88021 28892 a:ℤ)*(2*a+radius 28892 a)) 14447 14446
+  (fun i=>let x:=(i:ℤ);15*x^4-893670*x^3-82554989595*x^2+2763891499796250*x)
+  232744048579890456 577046461684038576 rtV ?_ Dp
+ intro k hk
+ have ht:(14447+k)≤88021+1:=by omega
+ have hr:radius 28892 (14447+k)=(28892-(14447+k)):=by unfold radius;omega
+ simp only[atoms,hr]
+ have hw:(14447+k)≤28892:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+private theorem rtX:aid (aNp 88021 28892) 14447=212999931019363424629056:=by
+ refine dRt (aNp 88021 28892) 0 14447
+  (fun i=>let x:=(i:ℤ); -960*x^5+142192560*x^4-5111618309520*x^3+108288489331276800*x^2+108293601091779840*x)
+  0 212999931019363424629056 (by rfl) ?_ Dp
+ intro k hk
+ have ht:(0+k)≤88021+1:=by omega
+ have hr:radius 28892 (0+k)=(0+k):=by unfold radius;omega
+ simp only[aNp,atoms,hr]
+ push_cast [Nat.cast_sub ht]
+ ring
+private theorem rtY:aid (aNp 88021 28892) 28893=369979375806035561475168:=by
+ refine dRt (aNp 88021 28892) 14447 14446
+  (fun i=>let x:=(i:ℤ);384*x^5-47611920*x^4+1759252833360*x^3-70781476543231200*x^2+1434186357441465245376*x)
+  212999931019363424629056 369979375806035561475168 rtX ?_ Dp
+ intro k hk
+ have ht:(14447+k)≤88021+1:=by omega
+ have hr:radius 28892 (14447+k)=(28892-(14447+k)):=by unfold radius;omega
+ simp only[aNp,atoms,hr]
+ have hw:(14447+k)≤28892:=by omega
+ push_cast [Nat.cast_sub ht,Nat.cast_sub hw]
+ ring
+theorem dRB:table 88021 28892=⟨15356474362984,1566271477098913416,577046461684038576,369979375806035561475168⟩:=
+ rt2 rtS rtU rtW rtY
+private theorem rtc:aid (dRs 64486 88021 28892) 1786=70108637786523264:=by
+ refine dRt (dRs 64486 88021 28892) 0 1786
+  (fun i=>let x:=(i:ℤ);240*x^4-54260280*x^3+1414093610280*x^2+1414147870800*x)
+  0 70108637786523264 (by rfl) ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (0+k)+1)
+   (((((64486:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((0+k):ℕ)+radius 28892 (0+k)-1)+1).toNat/2)=(0+k)+1:=by
+  unfold radius;omega
+ have hr0:radius 28892 (0+k)=(0+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rtd:aid (dRs 64486 88021 28892) 5356=541662222285458664:=by
+ refine dRu (dRs 64486 88021 28892) 1786 1785
+  (fun i=>let x:=(i:ℤ);10320*x^4-420361440*x^3+4511841344760*x^2+9077575896223800*x)
+  70108637786523264 541662222285458664 rtc ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (1786+2*k)+1)
+   (((((64486:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1786+2*k):ℕ)+radius 28892 (1786+2*k)-1)+1).toNat/2)=1785-k:=by
+  unfold radius;omega
+ have hr0:radius 28892 (1786+2*k)=(1786+2*k):=by unfold radius;omega
+ have hc1:min (radius 28892 (1786+2*k+1)+1)
+   (((((64486:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1786+2*k+1):ℕ)+radius 28892 (1786+2*k+1)-1)+1).toNat/2)=1785-k:=by
+  unfold radius;omega
+ have hr1:radius 28892 (1786+2*k+1)=(1786+2*k+1):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hc1,hr0,hr1]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show k≤1785 by omega)]
+ ring
+private theorem rte:aid (dRs 64486 88021 28892) 14447=2538547947162475404:=by
+ refine dRt (dRs 64486 88021 28892) 5356 9091
+  (fun i=>let x:=(i:ℤ);630*x^4-43334460*x^3+614524221090*x^2+10700763730702740*x)
+  541662222285458664 2538547947162475404 rtd ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (5356+k)+1)
+   (((((64486:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((5356+k):ℕ)+radius 28892 (5356+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 28892 (5356+k)=(5356+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rtf:aid (dRs 64486 88021 28892) 28893=3397047304200218700:=by
+ refine dRt (dRs 64486 88021 28892) 14447 14446
+  (fun i=>let x:=(i:ℤ); -810*x^4+51630300*x^3-1231421759910*x^2+13022140782117780*x)
+  2538547947162475404 3397047304200218700 rte ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (14447+k)+1)
+   (((((64486:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((14447+k):ℕ)+radius 28892 (14447+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 28892 (14447+k)=(28892-(14447+k)):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show(14447+k)≤28892 by omega)]
+ ring
+theorem rtb:dRv 88021 28892 64486=3397047304200218700:=rtf
+private theorem rs7:aid (dRs 64474 88021 28892) 1782=69786487946655216:=by
+ refine dRt (dRs 64474 88021 28892) 0 1782
+  (fun i=>let x:=(i:ℤ);240*x^4-54257400*x^3+1413713355240*x^2+1413767612880*x)
+  0 69786487946655216 (by rfl) ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (0+k)+1)
+   (((((64474:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((0+k):ℕ)+radius 28892 (0+k)-1)+1).toNat/2)=(0+k)+1:=by
+  unfold radius;omega
+ have hr0:radius 28892 (0+k)=(0+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rs8:aid (dRs 64474 88021 28892) 5344=539354720595958848:=by
+ refine dRu (dRs 64474 88021 28892) 1782 1781
+  (fun i=>let x:=(i:ℤ);10320*x^4-420369120*x^3+4512904197240*x^2+9056867140945080*x)
+  69786487946655216 539354720595958848 rs7 ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (1782+2*k)+1)
+   (((((64474:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1782+2*k):ℕ)+radius 28892 (1782+2*k)-1)+1).toNat/2)=1781-k:=by
+  unfold radius;omega
+ have hr0:radius 28892 (1782+2*k)=(1782+2*k):=by unfold radius;omega
+ have hc1:min (radius 28892 (1782+2*k+1)+1)
+   (((((64474:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1782+2*k+1):ℕ)+radius 28892 (1782+2*k+1)-1)+1).toNat/2)=1781-k:=by
+  unfold radius;omega
+ have hr1:radius 28892 (1782+2*k+1)=(1782+2*k+1):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hc1,hr0,hr1]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show k≤1781 by omega)]
+ ring
+private theorem rs9:aid (dRs 64474 88021 28892) 14447=2537580123673445808:=by
+ refine dRt (dRs 64474 88021 28892) 5344 9103
+  (fun i=>let x:=(i:ℤ);630*x^4-43356060*x^3+615819953250*x^2+10682425043236980*x)
+  539354720595958848 2537580123673445808 rs8 ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (5344+k)+1)
+   (((((64474:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((5344+k):ℕ)+radius 28892 (5344+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 28892 (5344+k)=(5344+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rta:aid (dRs 64474 88021 28892) 28893=3395544740237834568:=by
+ refine dRt (dRs 64474 88021 28892) 14447 14446
+  (fun i=>let x:=(i:ℤ); -810*x^4+51621660*x^3-1231018390710*x^2+13015895775133860*x)
+  2537580123673445808 3395544740237834568 rs9 ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (14447+k)+1)
+   (((((64474:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((14447+k):ℕ)+radius 28892 (14447+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 28892 (14447+k)=(28892-(14447+k)):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show(14447+k)≤28892 by omega)]
+ ring
+theorem rs6:dRv 88021 28892 64474=3395544740237834568:=rta
+private theorem rsS:aid (dRs 64378 88021 28892) 1750=67237305600486000:=by
+ refine dRt (dRs 64378 88021 28892) 0 1750
+  (fun i=>let x:=(i:ℤ);240*x^4-54234360*x^3+1410671314920*x^2+1410725549520*x)
+  0 67237305600486000 (by rfl) ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (0+k)+1)
+   (((((64378:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((0+k):ℕ)+radius 28892 (0+k)-1)+1).toNat/2)=(0+k)+1:=by
+  unfold radius;omega
+ have hr0:radius 28892 (0+k)=(0+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsT:aid (dRs 64378 88021 28892) 5248=521053421021544192:=by
+ refine dRu (dRs 64378 88021 28892) 1750 1749
+  (fun i=>let x:=(i:ℤ);10320*x^4-420430560*x^3+4521403699320*x^2+8891254290538680*x)
+  67237305600486000 521053421021544192 rsS ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (1750+2*k)+1)
+   (((((64378:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1750+2*k):ℕ)+radius 28892 (1750+2*k)-1)+1).toNat/2)=1749-k:=by
+  unfold radius;omega
+ have hr0:radius 28892 (1750+2*k)=(1750+2*k):=by unfold radius;omega
+ have hc1:min (radius 28892 (1750+2*k+1)+1)
+   (((((64378:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1750+2*k+1):ℕ)+radius 28892 (1750+2*k+1)-1)+1).toNat/2)=1749-k:=by
+  unfold radius;omega
+ have hr1:radius 28892 (1750+2*k+1)=(1750+2*k+1):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hc1,hr0,hr1]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show k≤1749 by omega)]
+ ring
+private theorem rsU:aid (dRs 64378 88021 28892) 14447=2529843734827214736:=by
+ refine dRt (dRs 64378 88021 28892) 5248 9199
+  (fun i=>let x:=(i:ℤ);630*x^4-43528860*x^3+626204472930*x^2+10534843938513780*x)
+  521053421021544192 2529843734827214736 rsT ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (5248+k)+1)
+   (((((64378:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((5248+k):ℕ)+radius 28892 (5248+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 28892 (5248+k)=(5248+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rsV:aid (dRs 64378 88021 28892) 28893=3383536919051930856:=by
+ refine dRt (dRs 64378 88021 28892) 14447 14446
+  (fun i=>let x:=(i:ℤ); -810*x^4+51552540*x^3-1227793303350*x^2+12965989640534820*x)
+  2529843734827214736 3383536919051930856 rsU ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (14447+k)+1)
+   (((((64378:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((14447+k):ℕ)+radius 28892 (14447+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 28892 (14447+k)=(28892-(14447+k)):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show(14447+k)≤28892 by omega)]
+ ring
+theorem rsR:dRv 88021 28892 64378=3383536919051930856:=rsV
+private theorem rth:aid (dRs 64487 88021 28892) 1786=70110300575212608:=by
+ refine dRt (dRs 64487 88021 28892) 0 1786
+  (fun i=>let x:=(i:ℤ);240*x^4-54260520*x^3+1414125298200*x^2+1414179558960*x)
+  0 70110300575212608 (by rfl) ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (0+k)+1)
+   (((((64487:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((0+k):ℕ)+radius 28892 (0+k)-1)+1).toNat/2)=(0+k)+1:=by
+  unfold radius;omega
+ have hr0:radius 28892 (0+k)=(0+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rti:aid (dRs 64487 88021 28892) 5358=542033094389117712:=by
+ refine dRu (dRs 64487 88021 28892) 1786 1786
+  (fun i=>let x:=(i:ℤ);10320*x^4-420367680*x^3+4511962951680*x^2+9077797744794720*x)
+  70110300575212608 542033094389117712 rth ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (1786+2*k)+1)
+   (((((64487:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1786+2*k):ℕ)+radius 28892 (1786+2*k)-1)+1).toNat/2)=1786-k:=by
+  unfold radius;omega
+ have hr0:radius 28892 (1786+2*k)=(1786+2*k):=by unfold radius;omega
+ have hc1:min (radius 28892 (1786+2*k+1)+1)
+   (((((64487:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1786+2*k+1):ℕ)+radius 28892 (1786+2*k+1)-1)+1).toNat/2)=1785-k:=by
+  unfold radius;omega
+ have hr1:radius 28892 (1786+2*k+1)=(1786+2*k+1):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hc1,hr0,hr1]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show k≤1786 by omega),Nat.cast_sub (show k≤1785 by omega)]
+ ring
+private theorem rtj:aid (dRs 64487 88021 28892) 14447=2538628606887609300:=by
+ refine dRt (dRs 64487 88021 28892) 5358 9089
+  (fun i=>let x:=(i:ℤ);630*x^4-43330140*x^3+614286272610*x^2+10703519565347700*x)
+  542033094389117712 2538628606887609300 rti ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (5358+k)+1)
+   (((((64487:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((5358+k):ℕ)+radius 28892 (5358+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 28892 (5358+k)=(5358+k):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast
+ ring
+private theorem rtk:aid (dRs 64487 88021 28892) 28893=3397172533770818592:=by
+ refine dRt (dRs 64487 88021 28892) 14447 14446
+  (fun i=>let x:=(i:ℤ); -810*x^4+51631020*x^3-1231455376350*x^2+13022661266976060*x)
+  2538628606887609300 3397172533770818592 rtj ?_ Dp
+ intro k hk
+ have hc0:min (radius 28892 (14447+k)+1)
+   (((((64487:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((14447+k):ℕ)+radius 28892 (14447+k)-1)+1).toNat/2)=0:=by
+  unfold radius;omega
+ have hr0:radius 28892 (14447+k)=(28892-(14447+k)):=by unfold radius;omega
+ simp only[dRs]
+ rw[hc0,hr0]
+ simp only[aAY]
+ push_cast [Nat.cast_sub (show(14447+k)≤28892 by omega)]
+ ring
+theorem rtg:dRv 88021 28892 64487=3397172533770818592:=rtk
+end
+section
+open dRp.dRn dRo.dRr dRo.dRq
+open baw.dZS
+open K1 (I)
+structure cfs where
+ D:ℕ
+ W:ℕ
+ S:ℕ
+ C:ℕ
+ deg:ℕ
+ idx:ℕ
+ g:ℕ
+ nodes:ℕ
+ z:ℕ
+structure cfs.dQJ(x:cfs):Prop where
+ count:(fup x.D x.W x.W (x.W/2):ℤ)=x.C
+ degree:(fuq x.D x.W x.W (x.W/2):ℤ)=x.deg
+ index:(fur x.D x.W x.W (x.W/2):ℤ)=x.idx
+ ajE:(fug x.D x.W x.W (x.W/2) (x.D+x.W) 0:ℤ)≤x.g
+ rank:(ftx x.S x.D x.W x.W (x.W/2):ℤ)=x.nodes
+ thin:(d0k x.D x.W:ℤ)=x.z
+theorem cfs.verify(x:cfs)(G:ℤ)(j:ℕ)
+  (ht:table x.D x.W=⟨x.C,2*(x.deg:ℤ),2*(x.idx:ℤ),G⟩)
+  (hs:dRv x.D x.W x.S=12*(x.nodes:ℤ))
+  (h:x.W≤x.D∧2*j≤x.W∧x.W+j≤x.D∧2*x.W≤x.S ∧
+   (x.z:ℤ)=x.idx-2*(x.deg:ℤ)+x.D*(x.C:ℤ) ∧
+   30*G≤720*(x.g:ℤ)+360*j*(4*(x.deg:ℤ)+2*x.idx+
+    (1-(j:ℤ)-2*x.D-2*x.W)*x.C)+((x.W+j-1:ℕ):ℤ)^5):x.dQJ:=by
+ obtain⟨hw,hj,hd,hw',hz,hl⟩:=h
+ have hc:=mCa x.D x.W
+ have hdeg:=mCb hw
+ have hidx:=mCc x.D x.W
+ have hg:=Offset.trimmed hw hj hd
+ have hr:=mCe hw hw'
+ rw[hs] at hr
+ rw[ht] at hc hdeg hidx hg
+ dsimp only at hc hdeg hidx hg
+ have hd':(fuq x.D x.W x.W (x.W/2):ℤ)=x.deg:=by omega
+ have hi':(fur x.D x.W x.W (x.W/2):ℤ)=x.idx:=by omega
+ refine⟨hc.symm,hd',hi',?_,by omega,?_⟩
+ · linarith only[hl,hg]
+ rw[kgU hw,hd',hi',←hc,hz]
+/-- The gain is affine in h. Keep the intercept and derivative explicit. -/
+def cfs.dQK(x:cfs)(J A B:ℕ)(h:ℤ):ℤ:=
+ 36*((A:ℤ)*B*(x.S*178276*(x.C:ℤ)-(131071-h)*x.deg+x.idx-262144*x.nodes) -
+    ((A:ℤ)+B)*h*x.g-B*h*((A:ℤ)+x.D)*x.z) +
+  (A:ℤ)*B*J*(J+1)*(J+2)*
+   (4*262144*((x.S:ℤ)+x.W-x.D)+2*262144-12*(x.S*178276+(x.W:ℤ))+
+    12*(131071-h)*x.D-6*(131071-h)*J)
+theorem cfs.hHX{x:cfs}(hx:x.dQJ)(J A B h:ℕ)(ha:0<A)(hb:0<B)
+  (hh:2*h≤131071+h):
+  x.dQK J A B h≤Mixed.aaP x.S x.D x.W J (A-1) (B-1) h:=by
+ have hc:Fintype.card I=262144:=Fintype.card_fin _
+ unfold dQK Mixed.aaP balance fui ftv fuc
+ rw[units,hx.count,hx.degree,hx.index,hx.rank,hx.thin,hc]
+ push_cast [Nat.cast_sub hh,Nat.cast_sub ha,Nat.cast_sub hb]
+ have hl:=mul_le_mul_of_nonneg_left hx.ajE (show 0≤36*((A:ℤ)+B)*h by positivity)
+ linarith only[hl]
+end
+section
+def rbU:cfs:=⟨37000,12145,27107,1140872012757,24456714850749116,9010290183309400,200151710000291701681,8840788993124950,2309124953820168⟩
+theorem rbS:rbU.dQJ:=by
+ apply cfs.verify rbU 4857088495859617909152 1861
+ · exact(rtZ).trans Dp
+ · exact(rsd).trans Dp
+ · decide
+def rbV:cfs:=⟨37000,12145,27115,1140872012757,24456714850749116,9010290183309400,200151710000291701681,8846992472223644,2309124953820168⟩
+theorem rbT:rbV.dQJ:=by
+ apply cfs.verify rbV 4857088495859617909152 1861
+ · exact(rtZ).trans Dp
+ · exact(rsi).trans Dp
+ · decide
+def q44:cfs:=⟨52000,17068,38096,3166406862075,95395422125765325,35144531804634795,1097194620162471050954,34483557803381295,9006844381004145⟩
+theorem q41:q44.dQJ:=by
+ apply cfs.verify q44 26625647151426873586656 2616
+ · exact(rt0).trans Dp
+ · exact(rsn).trans Dp
+ · decide
+def q45:cfs:=⟨52000,17068,38097,3166406862075,95395422125765325,35144531804634795,1097194620162471050954,34485709593299370,9006844381004145⟩
+theorem q42:q45.dQJ:=by
+ apply cfs.verify q45 26625647151426873586656 2616
+ · exact(rt0).trans Dp
+ · exact(rss).trans Dp
+ · decide
+def q46:cfs:=⟨52000,17068,38107,3166406862075,95395422125765325,35144531804634795,1097194620162471050954,34507231406936589,9006844381004145⟩
+theorem q43:q46.dQJ:=by
+ apply cfs.verify q46 26625647151426873586656 2616
+ · exact(rt0).trans Dp
+ · exact(rsx).trans Dp
+ · decide
+def qUy:cfs:=⟨75000,24618,54946,9500101181200,412808567893722575,152086879122334970,6847784609389734619719,149218572378791620,38977331924889820⟩
+theorem qUv:qUy.dQJ:=by
+ apply cfs.verify qUy 166175507773391827827696 3772
+ · exact(rt1).trans Dp
+ · exact(rsC).trans Dp
+ · decide
+def qUz:cfs:=⟨75000,24618,54947,9500101181200,412808567893722575,152086879122334970,6847784609389734619719,149225028286491209,38977331924889820⟩
+theorem qUw:qUz.dQJ:=by
+ apply cfs.verify qUz 166175507773391827827696 3772
+ · exact(rt1).trans Dp
+ · exact(rsH).trans Dp
+ · decide
+def qUA:cfs:=⟨75000,24618,54962,9500101181200,412808567893722575,152086879122334970,6847784609389734619719,149321884668405504,38977331924889820⟩
+theorem qUx:qUA.dQJ:=by
+ apply cfs.verify qUA 166175507773391827827696 3772
+ · exact(rt1).trans Dp
+ · exact(rsM).trans Dp
+ · decide
+def qI2:cfs:=⟨88021,28892,64486,15356474362984,783135738549456708,288523230842019288,15246162770275635472368,283087275350018225,73943983647320536⟩
+theorem qIZ:qI2.dQJ:=by
+ apply cfs.verify qI2 369979375806035561475168 4427
+ · exact(dRB).trans Dp
+ · exact(rtb).trans Dp
+ · decide
+def rrW:cfs:=⟨88021,28892,64474,15356474362984,783135738549456708,288523230842019288,15246162770275635472368,282962061686486214,73943983647320536⟩
+theorem rrV:rrW.dQJ:=by
+ apply cfs.verify rrW 369979375806035561475168 4427
+ · exact(dRB).trans Dp
+ · exact(rs6).trans Dp
+ · decide
+def qI1:cfs:=⟨88021,28892,64378,15356474362984,783135738549456708,288523230842019288,15246162770275635472368,281961409920994238,73943983647320536⟩
+theorem qIY:qI1.dQJ:=by
+ apply cfs.verify qI1 369979375806035561475168 4427
+ · exact(dRB).trans Dp
+ · exact(rsR).trans Dp
+ · decide
+def qI3:cfs:=⟨88021,28892,64487,15356474362984,783135738549456708,288523230842019288,15246162770275635472368,283097711147568216,73943983647320536⟩
+theorem qI0:qI3.dQJ:=by
+ apply cfs.verify qI3 369979375806035561475168 4427
+ · exact(dRB).trans Dp
+ · exact(rtg).trans Dp
+ · decide
+end
+end baw.avW.Mixed.dQE
+namespace ahk.Geo.ahm.ahl
+section
+open Finset
+def loop(f:ℕ→ℕ):ℕ→ℕ
+ | 0=>0
+ | n+1=>loop f n+f n
+def blocks(f:ℕ→ℕ)(n:ℕ):=
+ loop (fun j=>loop (fun i=>f (256*j+i)) 256) (n/256) +
+  loop (fun i=>f (256*(n/256)+i)) (n%256)
+theorem loop_eq(f:ℕ→ℕ)(n:ℕ):loop f n= ∑i∈range n,f i:=by
+ induction n with
+ | zero=>simp[loop]
+ | succ n h=>rw[loop,h,sum_range_succ]
+theorem dQM(f:ℕ→ℕ)(n:ℕ):blocks f n= ∑i∈range n,f i:=by
+ have ht (j:ℕ):
+   loop (fun j=>loop (fun i=>f (256*j+i)) 256) j= ∑i∈range (256*j),f i:=by
+  induction j with
+  | zero=>simp[loop]
+  | succ j h=>rw[loop,h,loop_eq,Nat.mul_succ,sum_range_add]
+ rw[blocks,ht,loop_eq,←sum_range_add,Nat.div_add_mod]
+def aaE(D W A B x a b n:ℕ):=
+ blocks (fun i=>baq (D+1-x*(i+1)) (W+1-(i+1))*(A-a*(i+1))*(B-b*(i+1))) n
+def dQV(D W:ℕ):=
+ blocks (fun j=>baq (D+1-(j+1)) (W+1-2*(j+1))) (min D (W/2))
+/-- All tables with the same jet parameters share two partial sums.
+The last factor in the fee is affine until it vanishes. -/
+def rsc(D W A x a i:ℕ):=
+ baq (D+1-x*(i+1)) (W+1-(i+1))*(A-a*(i+1))
+def hIS(D W A x a n u v:ℕ):Prop:=
+ blocks (rsc D W A x a) n=u ∧
+ blocks (fun i=>rsc D W A x a i*(i+1)) n=v
+namespace hIS
+variable{D W A x a n u v:ℕ}
+theorem zero(D W A x a:ℕ):hIS D W A x a 0 0 0:=by
+ simp only[hIS,dQM,Finset.range_zero,Finset.sum_empty,and_self]
+theorem extend(h:hIS D W A x a n u v)(m s t:ℕ)
+  (hs:blocks (fun i=>rsc D W A x a (n+i)) m=s)
+  (ht:blocks (fun i=>rsc D W A x a (n+i)*(n+i+1)) m=t):
+  hIS D W A x a (n+m) (u+s) (v+t):=by
+ simp only[hIS,dQM] at h hs ht ⊢
+ rw[Finset.sum_range_add,Finset.sum_range_add,h.1,h.2,hs,ht]
+ trivial
+theorem close(h:hIS D W A x a n u v){B b m F:ℕ}
+  (hc:n≤ m∧b*n≤B∧(m=n∨B≤b*(n+1))∧F+b*v=B*u):
+  aaE D W A B x a b m=F:=by
+ obtain⟨hn,hb,he,hval⟩:=hc
+ simp only[hIS,dQM] at h
+ rw[aaE,dQM]
+ let g:=rsc D W A x a
+ change (∑i∈range m,g i*(B-b*(i+1)))=F
+ have aux:(∑i∈range n,g i*(B-b*(i+1)))= ∑i∈range m,g i*(B-b*(i+1)):=by
+  apply Finset.sum_subset (Finset.range_mono hn)
+  intro i hi hnot
+  simp only[Finset.mem_range] at hi hnot
+  have hle:B≤b*(i+1):=by
+   rcases he with he | he
+   · omega
+   exact he.trans (Nat.mul_le_mul_left _ (by omega))
+  rw[Nat.sub_eq_zero_of_le hle,Nat.mul_zero]
+ rw[←aux]
+ apply Nat.add_right_cancel (m:=b*v)
+ rw[hval,←h.1,←h.2,Finset.mul_sum,Finset.mul_sum,←Finset.sum_add_distrib]
+ apply Finset.sum_congr rfl
+ intro i hi
+ have hle:b*(i+1)≤B:=(Nat.mul_le_mul_left _ (Finset.mem_range.mp hi)).trans hb
+ change g i*(B-b*(i+1))+b*(g i*(i+1))=B*g i
+ rw[show b*(g i*(i+1))=g i*(b*(i+1)) by ac_rfl,←Nat.mul_add,
+  Nat.sub_add_cancel hle,Nat.mul_comm]
+end hIS
+end
+section
+open Finset ProximityPrize.Benchmark baw.avW.Mixed.dQE
+open baw.avW
+open scoped Classical
+structure a9d where
+ p:Page
+ x:cfs
+ J:ℕ
+ A:ℕ
+ al:ℕ
+ ah:ℕ
+ lo:ℕ
+ simple:ℕ
+ save:ℕ
+ fee:ℕ
+ F:ℕ
+ dRc:ℕ
+ V:ℕ
+namespace a9d
+def aSZ(r:a9d)(b:ℕ):=min r.p.stop ((r.p.B-1)/b+1)
+def ak5(r:a9d)(a b:ℕ):baG:=⟨5,1,a,b,r.A,r.p.B,r.p.D,r.p.W⟩
+def tangent(h m:ℕ):=47284+h-2*m
+def dQP(r:a9d)(h:ℕ):=3*(h-r.save)
+def full(r:a9d):=baq (r.p.D+1) (r.p.W+1)*r.A*r.p.B
+def tail(r:a9d):=r.dRc*r.A*r.p.B
+def aEZ(r:a9d)(h:ℤ):ℤ:=
+ let y:ℤ:=r.p.τ+h-r.lo
+ let z:ℤ:=r.p.c+3*(h-r.lo)
+ 6*1024^2*r.x.dQK r.J r.A r.p.B h -
+  36*(1024^2*(2*h*r.F+y*r.p.cut*r.full+z*r.tail)+6*y*bb9*r.V)
+def dcu(r:a9d):Prop:=
+ r.x.D=r.p.D∧r.x.W=r.p.W∧0<r.A∧0<r.p.B∧0<r.p.lo ∧
+ r.p.W<bb9∧r.A+r.ah*(r.p.W+r.p.W/2)≤bb9 ∧
+ (r.p.D<5*r.p.stop∨r.p.W<r.p.stop∨r.p.B≤r.p.lo*r.p.stop) ∧
+ r.p.c=3*(r.lo-r.save)∧r.p.τ=47284+r.lo-2*r.simple ∧
+ 0<r.p.c∧r.p.c≤3*r.p.τ∧2*r.lo≤r.p.c ∧
+ bb9*r.p.M+2900*bb9*r.p.hi≤r.fee*100000000000000 ∧
+ 970≤r.lo∧r.lo<r.p.top∧r.p.top≤5588∧r.simple≤r.lo ∧
+ Mixed.altitude r.x.S r.p.D r.p.W r.p.top≤6*K1.p ∧
+ 2*r.J≤r.p.W∧r.p.W+2*r.J≤r.p.D∧2*r.x.S+8*r.J≤r.p.W+2*r.p.D ∧
+ r.p.D*(131071+r.lo-2*r.lo)≤r.x.S*178276+r.p.W ∧
+ r.V<Page.aPM∧0<r.aEZ (max r.lo (if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else if r.lo=1075 then 1145 else 1248):ℕ)∧0<r.aEZ r.p.top∧(if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else if r.lo=1075 then 1145 else 1248)<r.p.top
+instance (r:a9d):Decidable r.dcu:=by unfold dcu;infer_instance
+structure aEg(r:a9d):Prop where
+ atj:r.x.dQJ
+ dLS:r.p.dQz 0 r.p.stop r.V
+ aaE:ahl.aaE r.p.D r.p.W r.A r.p.B 5 r.al r.p.lo r.p.stop=r.F
+ tails:dQV r.p.D r.p.W=r.dRc
+ ready:r.dcu
+variable{r:a9d}{a b h m:ℕ}
+theorem interpolate(r:a9d)(l t h:ℤ):
+  (t-l)*r.aEZ h=(t-h)*r.aEZ l+(h-l)*r.aEZ t:=by
+ unfold aEZ cfs.dQK
+ ring
+theorem dQ7(ok:r.aEg)(low:r.lo≤h)(cut:(if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else if r.lo=1075 then 1145 else 1248)≤h)(high:h≤r.p.top):0<r.aEZ h:=by
+ obtain⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlt,_,_,_,_,_,_,_,_,h₀,h₁,htop⟩:=ok.ready
+ have hl:((max r.lo (if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else if r.lo=1075 then 1145 else 1248):ℕ):ℤ)≤h:=by exact_mod_cast (max_le low cut)
+ have ht:(h:ℤ)≤r.p.top:=by exact_mod_cast high
+ have hl':((max r.lo (if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else if r.lo=1075 then 1145 else 1248):ℕ):ℤ)<r.p.top:=by omega
+ have hm:=interpolate r (max r.lo (if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else if r.lo=1075 then 1145 else 1248):ℕ) r.p.top h
+ have hh:0<((r.p.top:ℤ)-((max r.lo (if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else if r.lo=1075 then 1145 else 1248):ℕ):ℤ))*r.aEZ h:=by
+  rw[hm]
+  rcases lt_or_eq_of_le hl with h'|h'
+  · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht) h₀.le) (mul_pos (sub_pos.mpr h') h₁)
+  · exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr (h' ▸ hl')) h₀)
+     (mul_nonneg (sub_nonneg.mpr hl) h₁.le)
+ exact pos_of_mul_pos_right hh (sub_nonneg.mpr hl'.le)
+theorem dQX(ok:r.aEg)(ha:r.al≤a)(hb:r.p.lo≤b):
+  dQW (r.ak5 a b) (r.aSZ b)≤r.F:=by
+ rw[←ok.aaE,aaE,dQM]
+ refine le_trans ?_ (sum_le_sum_of_subset (range_mono (min_le_left r.p.stop ((r.p.B-1)/b+1))))
+ unfold dQW
+ apply sum_le_sum
+ intro i _
+ simp only[dQO,ak5,one_mul,Nat.sub_zero,mul_zero]
+ exact Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left (Nat.mul_le_mul_right _ ha) _))
+  (Nat.sub_le_sub_left (Nat.mul_le_mul_right _ hb) _)
+theorem aen(ok:r.aEg)(a b:ℕ):
+  dRd (r.ak5 a b)=r.tail:=by
+ rw[tail,←ok.tails,dQV,dQM]
+ simp only[dRd,limit,baG.depth,baG.agE,ak5,dQO,mul_zero,Nat.sub_zero,sum_mul]
+end a9d
+end
+end ahk.Geo.ahm.ahl
+namespace ahk.Geo.ahm.ahl.a9d
+open Finset ProximityPrize.Benchmark baw.avW.Mixed.dQE
+open baw.avW
+open scoped Classical
+variable{r:a9d}{a b h m:ℕ}
+section
+structure aj0(r:a9d) (a b h m:ℕ):Prop where
+ low:r.lo≤h
+ ahw:(if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else if r.lo=1075 then 1145 else 1248)≤h
+ high:h≤r.p.top
+ simple:r.simple≤ m
+ cap:m≤h
+ tags:r.al≤a∧a≤r.ah∧r.p.lo≤b∧b≤r.p.hi
+theorem fits(ok:r.aEg)(w:r.aj0 a b h m):Mixed.ajh r.x.S r.p.D r.p.W r.J h:=by
+ obtain⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlo,_,htop,_,hh,hw,hd,hsize,hbase,_⟩:=ok.ready
+ have low:=w.low
+ have high:=w.high
+ refine⟨by omega,?_,hw,hd,hsize,?_,by omega⟩
+ · apply le_trans _ hh
+   unfold Mixed.altitude
+   gcongr
+ · exact le_trans (Nat.mul_le_mul_left _ (by omega)) hbase
+theorem height(ok:r.aEg)(w:r.aj0 a b h m):
+  2*h≤r.dQP h∧tangent h m≤r.p.τ+(h-r.lo)∧r.dQP h=r.p.c+3*(h-r.lo) ∧
+  tangent h m*r.p.c≤r.p.τ*r.dQP h:=by
+ obtain⟨_,_,_,_,_,_,_,_,hc,hτ,hc₀,hs,hc',_,_,_,_,hm,_⟩:=ok.ready
+ have low:=w.low
+ have hn:=w.simple
+ have hy:tangent h m≤r.p.τ+(h-r.lo):=by unfold tangent;omega
+ have hz:r.dQP h=r.p.c+3*(h-r.lo):=by unfold dQP;omega
+ refine⟨by omega,hy,hz,?_⟩
+ rw[hz]
+ linarith only[Nat.mul_le_mul_right r.p.c hy,Nat.mul_le_mul_right (h-r.lo) hs]
+theorem adG(ok:r.aEg)(w:r.aj0 a b h m):
+  r.p.Within (r.ak5 a b) (tangent h m) (r.dQP h) (r.aSZ b) r.fee:=by
+ obtain⟨_,_,ha,hB,hlo,hw,hmax,hcap,_,_,hc,_,_,hfee,_⟩:=ok.ready
+ obtain⟨_,ha',hb,hb'⟩:=w.tags
+ have hp:0<b:=hlo.trans_le hb
+ have hz:=height ok w
+ refine⟨⟨rfl,rfl,rfl,rfl,rfl⟩,ha,hB,hw,?_,hb,hb',min_le_left _ _,?_,?_,hc,
+  (by omega),hz.2.2.2,?_⟩
+ · exact le_trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ ha') r.A) hmax
+ · intro i hi
+   change b*i<r.p.B
+   have hu:i≤(r.p.B-1)/b:=by unfold aSZ at hi;omega
+   rw[mul_comm]
+   have:=(Nat.le_div_iff_mul_le hp).mp hu
+   omega
+ · simp only[ak5]
+   have hh:=Nat.mul_le_mul_right r.p.stop hb
+   have he:r.p.B-1<((r.p.B-1)/b+1)*b:=
+    (Nat.div_lt_iff_lt_mul hp).mp (Nat.lt_succ_self _)
+   rw[mul_comm _ b] at he
+   unfold aSZ
+   rcases le_total r.p.stop ((r.p.B-1)/b+1) with h|h
+   · rw[min_eq_left h];omega
+   · rw[min_eq_right h];omega
+ · exact le_trans (Nat.add_le_add_left (Nat.mul_le_mul_left (2900*bb9) hb') (bb9*r.p.M)) hfee
+end
+section
+theorem a4T(ok:r.aEg)(w:r.aj0 a b h m):
+  36*(r.p.dRe (r.ak5 a b) (tangent h m) (2*h) (r.dQP h) (r.aSZ b) r.V:ℤ) <
+   6*1024^2*Mixed.aaP r.x.S r.p.D r.p.W r.J (r.A-1) (r.p.B-1) h:=by
+ obtain⟨hd,hw,ha,hB,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_⟩:=ok.ready
+ have hx:=dQ7 ok w.low w.ahw w.high
+ have hs:=cfs.hHX ok.atj r.J r.A r.p.B h ha hB (fits ok w).stop
+ rw[hd,hw] at hs
+ have hy:=height ok w
+ have low:=w.low
+ have hh:(r.p.dRe (r.ak5 a b) (tangent h m) (2*h) (r.dQP h) (r.aSZ b) r.V:ℤ) ≤
+   1024^2*(2*(h:ℤ)*r.F+(r.p.τ+h-(r.lo:ℤ))*r.p.cut*r.full+
+    (r.p.c+3*((h:ℤ)-r.lo))*r.tail)+6*(r.p.τ+h-(r.lo:ℤ))*bb9*r.V:=by
+  have h₁:(tangent h m:ℤ)≤r.p.τ+h-(r.lo:ℤ):=by omega
+  have h₂:(r.dQP h:ℤ)=r.p.c+3*((h:ℤ)-r.lo):=by omega
+  have h₃:=dQX ok w.tags.1 w.tags.2.2.1
+  have h₄:dQO (r.ak5 a b) 0 0=r.full:=by simp[ak5,dQO,full]
+  rw[Page.dRe,h₄,aen ok]
+  push_cast
+  rw[h₂]
+  gcongr
+ unfold aEZ at hx
+ dsimp only at hx
+ linarith only[hh,hx,hs]
+theorem dQ6(ok:r.aEg)(w:r.aj0 a b h m):
+  ∃f,dQH (r.ak5 a b) (tangent h m) (2*h) (r.dQP h) r.x.S r.J h r.p.cut (r.aSZ b)
+   r.p.length r.p.M r.p.τ r.p.c r.p.lo r.p.hi r.p.top r.fee f:=by
+ obtain⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hv,_⟩:=ok.ready
+ exact ok.dLS.dHd hv (adG ok w) (a4T ok w)
+end
+end ahk.Geo.ahm.ahl.a9d
+namespace ahk.Geo.ahm.ahl.dQA
+/-- A row of the price table, on an inclusive range of tags. -/
+def Row(l t s k f A B x y:ℕ):Prop:=
+ ∀a b,A≤a→a≤B→x≤b→ b≤y →
+  ∃r:a9d,r.aEg∧r.lo=l∧r.p.top=t∧r.simple=s∧r.save=k ∧
+   r.fee=f∧r.al≤a∧a≤r.ah∧r.p.lo≤b∧b≤r.p.hi
+theorem Row.single{r:a9d}(ok:r.aEg):
+  Row r.lo r.p.top r.simple r.save r.fee r.al r.ah r.p.lo r.p.hi:=
+ fun _ _ ha ha' hb hb'=>⟨r,ok,rfl,rfl,rfl,rfl,rfl,ha,ha',hb,hb'⟩
+variable{l t s k f A B x y:ℕ}
+theorem Row.extend(m:ℕ)(u:Row l t s k f A B x m)(v:Row l t s k f A B (m+1) y):
+  Row l t s k f A B x y:=by
+ intro a b ha ha' hb hb'
+ rcases le_or_gt b m with h|h
+ · exact u a b ha ha' hb h
+ · exact v a b ha ha' h hb'
+def dQB(l t s k f g A B:ℕ):Prop:=
+ Row l t s k f A B 1 80∧Row l t s k g A B 81 100
+def charge(bm1:Bool)(a b:ℕ):ℕ:=
+ if 80<b then (if bm1 then 980 else 1050) else
+ if a≤900 then (if bm1 then 730 else 785) else
+ if a≤3000 then (if bm1 then 770 else 830) else
+ if a≤6000 then (if bm1 then 830 else 870) else
+ (if bm1 then 919 else 960)
+def dQD(l t s k:ℕ)(bm1:Bool):Prop:=
+ dQB l t s k (if bm1 then 730 else 785) (if bm1 then 980 else 1050) 1 900 ∧
+ dQB l t s k (if bm1 then 770 else 830) (if bm1 then 980 else 1050) 901 3000 ∧
+ dQB l t s k (if bm1 then 830 else 870) (if bm1 then 980 else 1050) 3001 6000 ∧
+ dQB l t s k (if bm1 then 919 else 960) (if bm1 then 980 else 1050) 6001 11000
+theorem dQB.find{g:ℕ}(c:dQB l t s k f g A B){a b:ℕ}(ha:A≤a)(ha':a≤B)
+  (hb:0<b)(hb':b≤100):
+  ∃r:a9d,r.aEg∧r.lo=l∧r.p.top=t∧r.simple=s∧r.save=k ∧
+   r.fee=(if 80<b then g else f)∧r.al≤a∧a≤r.ah∧r.p.lo≤b∧b≤r.p.hi:=by
+ split
+ · exact c.2 a b ha ha' (by omega) hb'
+ · exact c.1 a b ha ha' hb (by omega)
+theorem dQD.find{bm1:Bool}(u:dQD l t s k bm1){a b:ℕ}
+  (ha:0<a)(ha':a≤11000)(hb:0<b)(hb':b≤100):
+  ∃r:a9d,r.aEg∧r.lo=l∧r.p.top=t∧r.simple=s∧r.save=k ∧
+   r.fee=charge bm1 a b∧r.al≤a∧a≤r.ah∧r.p.lo≤b∧b≤r.p.hi:=by
+ unfold charge
+ by_cases h:a≤900
+ · simp only[if_pos h]
+   exact dQB.find u.1 ha h hb hb'
+ simp only[if_neg h]
+ by_cases j:a≤3000
+ · simp only[if_pos j]
+   exact dQB.find u.2.1 (by omega) j hb hb'
+ simp only[if_neg j]
+ by_cases k':a≤6000
+ · simp only[if_pos k']
+   exact dQB.find u.2.2.1 (by omega) k' hb hb'
+ simp only[if_neg k']
+ exact dQB.find u.2.2.2 (by omega) ha' hb hb'
+end ahk.Geo.ahm.ahl.dQA
+noncomputable section
+namespace ahk.Geo.ahm.ahl
+open Gauss MvPolynomial abk.Geometry baw.baA baw.avW Module Finset Flow baE
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open baw.Lift baw.avW.Mixed
+open scoped Classical
+variable{P:Ideal R}{F:R}{H:Raw}{g:a5j}{s:K}{Γ U₀:Finset K}
+variable{d A B τ h c d₀ w₀ cut R₀ I₀ M S J:ℕ}{μ:ℚ}
+variable{r:I→K}{B₀ V:Polynomial K}{f:a5j}{a:ℕ}
+section
+/-- A single mixed lift and the diagonal rank inequality supply all weighted
+sections needed by the two-variable estimate. -/
+theorem dQU(l:baC P F d)(graph:bay P F H)(asH:dQI P)
+  (hx:bbh F=5)(hy:bbi F=1)(ha:0<bbf F)
+  (ha':bbf F≤11000)(hb:0<bbg F)(on₀:On g s P Γ)
+  (hprice:dQF (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:dQC g s U₀ h τ c)
+  (fit:Mixed.ajh S d₀ w₀ J h)(ht:2*h≤c)(hA:0<A)(hB:0<B)
+  (hi:d₀<5*I₀∨w₀<I₀∨A≤bbf F*I₀∨B≤bbg F*I₀)
+  (b:ℕ→ℕ→ℕ→ℚ)
+  (hpay:∀i<I₀,dQG (dRf F A B d₀ w₀) i τ (2*h) c cut bb9 M R₀ μ (b i))
+  (hsurplus:36*aav (dRf F A B d₀ w₀) τ (2*h) c cut I₀ R₀ b <
+   (aaP S d₀ w₀ J (A-1) (B-1) h:ℚ)):
+  Γ.card<M+2900*bb9*bbg F:=by
+ obtain⟨nh,U,u⟩:=ke0 (A-1) (B-1) ch agree he hlift fit ht
+ have hh:=fit.low
+ refine bound l graph asH hx hy ha ha' hb on₀ hprice hμ hr (by omega) ht u.cap
+  (aLv g s U₀ A B d₀ w₀ τ (2*h) c) (fun _=>dQQ F hA hB)
+  (fun _ _ hv _ hz=>dQR _ hv _ (hs hz)) ?_ b hpay (altitude S d₀ w₀ nh) ?_
+ · apply dQL
+   simpa only[dRf,hx,hy,one_mul,mul_zero,add_zero] using hi
+ · exact lt_of_mul_lt_mul_left (hsurplus.trans_le u.dRb) (by norm_num)
+end
+section
+variable{τ₀ c₀ lo hi top fee:ℕ}
+theorem dRa(l:baC P F d)(graph:bay P F H)(asH:dQI P)
+  (hx:bbh F=5)(hy:bbi F=1)(ha:0<bbf F)
+  (ha':bbf F≤11000)(hb:0<bbg F)(on₀:On g s P Γ)
+  (hprice:dQF (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:dQC g s U₀ h τ c)
+  (fit:Mixed.ajh S d₀ w₀ J h)(ht:2*h≤c)
+  (b:ℕ→ℕ→ℕ→ℕ)(hprice':μ≤rate bb9 top)
+  (rc:dQH (dRf F A B d₀ w₀) τ (2*h) c S J h cut I₀ R₀ M τ₀ c₀ lo hi top fee b):
+  Γ.card<fee*100000000000000:=by
+ have hc:=rc.agt
+ have hτ:=hc.trans_le hlift.2.1
+ refine lt_of_lt_of_le ?_ rc.cost
+ refine dQU l graph asH hx hy ha ha' hb on₀ hprice hμ hr hs ch agree he hlift fit ht
+  rc.tag rc.span rc.dQY (fun i j m=>dQ8 bb9 (b i j m)) ?_ (bhu rc.bhu)
+ intro i hi'
+ exact(dQ4 rc.low rc.high rc.tag rc.budget (rc.active i hi') rc.steps rc.agt rc.af6
+  hμ hprice' (b i) (rc.cover i hi')).dQ5 hc hτ rc.char (2*h)
+end
+section
+variable{dQN:a9d}{m:ℕ}
+/-- A verified chart applies to any polynomial in its whole tag and height interval. -/
+theorem a9d.dQ1(ok:dQN.aEg)(win:dQN.aj0 (bbf F) (bbg F) h m)
+  (hx:bbh F=5)(hy:bbi F=1)(ha:0<bbf F)
+  (ha':bbf F≤11000)(hb:0<bbg F)(on₀:On g s P Γ)
+  (hprice:dQF (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:dQC g s U₀ h (a9d.tangent h m) (dQN.dQP h))
+  (l:baC P F d)(graph:bay P F H)(asH:dQI P)
+  (hprice':μ≤rate bb9 dQN.p.top):
+  Γ.card<dQN.fee*100000000000000:=by
+ obtain⟨b,hb'⟩:=a9d.dQ6 ok win
+ have hf:dRf F dQN.A dQN.p.B dQN.p.D dQN.p.W=dQN.ak5 (bbf F) (bbg F):=by
+  simp only[dRf,hx,hy,a9d.ak5]
+ rw[←hf] at hb'
+ exact dRa l graph asH hx hy ha ha' hb on₀ hprice hμ hr hs ch agree he hlift
+  (a9d.fits ok win) (a9d.height ok win).1 b hprice' hb'
+end
+end ahk.Geo.ahm.ahl
+end
+noncomputable section
+namespace ahk.Geo.ahm.ahl.dQA
+open Gauss MvPolynomial abk.Geometry baw.baA baw.avW Module Finset Flow baE
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open baw.Lift baw.avW.Mixed
+open scoped Classical
+variable{P:Ideal R}{F:R}{H:Raw}{g:a5j}{s:K}{Γ U₀:Finset K}
+section
+variable{d h m l t j k:ℕ}{μ:ℚ}{bm1:Bool}
+variable{r:I→K}{B₀ V:Polynomial K}{f:a5j}{a:ℕ}
+theorem dQD.agx(u:dQD l t j k bm1)(ahw:(if l=1000 then 1337 else if l=1468 then 1862 else if l=1075 then 1145 else 1248)≤h)
+  (hl:l≤h)(hu:h≤t)(hm:j≤ m)(hm':m≤h)(hk:3*k+m≤h)
+  (hx:bbh F=5)(hy:bbi F=1)(ha:0<bbf F)
+  (ha':bbf F≤11000)(hb:0<bbg F)(hb':bbg F≤100)(on₀:On g s P Γ)
+  (hp:dQF (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)
+  (lif:∀C τ:ℕ,2*h+m≤C→ C≤τ→47284+h≤τ+2*m→dQC g s U₀ h τ C)
+  (law:baC P F d)(graph:bay P F H)(asH:dQI P)
+  (hw:μ≤rate bb9 h):
+  Γ.card<charge bm1 (bbf F) (bbg F)*100000000000000:=by
+ obtain⟨b,hc,h₀,h₁,h₂,h₃,h₄,ht⟩:=u.find ha ha' hb hb'
+ have win:b.aj0 (bbf F) (bbg F) h m:=⟨by omega,by rw[h₀];exact ahw,by omega,by omega,hm',ht⟩
+ have hi:h≤b.p.top:=win.high
+ obtain⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,cap,_⟩:=hc.ready
+ have hh:dQC g s U₀ h (a9d.tangent h m) (b.dQP h):=by
+  unfold a9d.tangent a9d.dQP
+  apply lif<;>omega
+ rw[←h₄]
+ apply a9d.dQ1 hc win hx hy ha ha' hb on₀ hp hμ hr hs ch agree he hh law graph asH
+ apply hw.trans
+ have hprice:=beg hi
+ unfold rate
+ gcongr
+/-- Both bands use the same lift for all exceptional components. -/
+structure kDB:Prop where
+ high:dQD 1165 1336 883 0 true
+ mid:dQD 970 1336 820 21 false
+ low:dQD 970 1336 0 50 false
+ up:dQD 1000 1861 0 0 false
+ top:dQD 1468 5588 0 0 false
+def rt3(h m:ℕ):Bool:=decide (h≤1336∧883≤ m)
+theorem kDB.agx(u:kDB)
+  (hl:1248≤h)(hu:h≤5588)(hm:m≤h)
+  (hx:bbh F=5)(hy:bbi F=1)(ha:0<bbf F)
+  (ha':bbf F≤11000)(hb:0<bbg F)(hb':bbg F≤100)(on₀:On g s P Γ)
+  (hp:dQF (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*35≤1/100)
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)
+  (lif:∀C τ:ℕ,2*h+m≤C→ C≤τ→47284+h≤τ+2*m→dQC g s U₀ h τ C)
+  (law:baC P F d)(graph:bay P F H)(asH:dQI P)
+  (hw:μ≤rate bb9 h):
+  Γ.card<charge (rt3 h m) (bbf F) (bbg F)*100000000000000:=by
+ have aux {l t j k:ℕ} {p:Bool} (v:dQD l t j k p) (e:rt3 h m=p)
+   (hlcut:(if l=1000 then 1337 else if l=1468 then 1862 else if l=1075 then 1145 else 1248)≤h)(hl':l≤h)(hu':h≤t)(hm':j≤ m)(hk:3*k+m≤h):
+   Γ.card<charge (rt3 h m) (bbf F) (bbg F)*100000000000000:=by
+  rw[e]
+  exact v.agx hlcut hl' hu' hm' hm hk hx hy ha ha' hb hb' on₀ hp hμ hr hs ch agree he lif law graph asH hw
+ unfold rt3 at aux ⊢
+ by_cases h₀:h≤1336
+ · by_cases h₁:883≤ m
+   · apply aux u.high<;>(try simp only[decide_eq_true_eq])<;>(try norm_num)<;>omega
+   by_cases h₂:820≤ m
+   · apply aux u.mid<;>(try simp only[decide_eq_false_iff_not])<;>(try norm_num)<;>omega
+   apply aux u.low<;>(try simp only[decide_eq_false_iff_not])<;>(try norm_num)<;>omega
+ by_cases h₃:h≤1861
+ · apply aux u.up<;>(try simp only[decide_eq_false_iff_not])<;>(try norm_num)<;>omega
+ apply aux u.top<;>(try simp only[decide_eq_false_iff_not])<;>(try norm_num)<;>omega
+end
+section
+variable{d h m:ℕ}
+variable{r:I→K}{B₀ V:Polynomial K}{f:a5j}{a:ℕ}
+theorem dRm(h:ℕ):dV9 h=rate bb9 h:=by
+ unfold dV9 rate
+ norm_num[bb9]
+<;>ring
+theorem dRk(hu:h≤5588):dV9 h*35≤1/100:=by
+ have hx:(bee h:ℚ)≤5588:=by exact_mod_cast (bef h).trans hu
+ unfold dV9
+ norm_num[bb9]
+ linarith
+def kDC(g:a5j)(s:K)(U₀:Finset K)(h m:ℕ):Prop:=
+ ∀{P:Ideal R} {F:R} {H:Raw} {Γ:Finset K} {d:ℕ},
+  Γ⊆U₀→ bbh F=5→ bbi F=1→0<bbf F→ bbf F≤11000 →
+  0<bbg F→ bbg F≤100→On g s P Γ →
+  baC P F d→ bay P F H→dQI P →
+  Γ.card<charge (rt3 h m) (bbf F) (bbg F)*100000000000000
+theorem kDB.components(u:kDB)
+  (hl:1248≤h)(hu:h≤5588)(hm:m≤h)
+  (ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)
+  (lif:∀C τ:ℕ,2*h+m≤C→ C≤τ→47284+h≤τ+2*m→dQC g s U₀ h τ C):
+  kDC g s U₀ h m:=by
+ intro P F H Γ d hs hx hy ha ha' hb hb' on₀ law graph asH
+ exact u.agx hl hu hm hx hy ha ha' hb hb' on₀ (dRj ch agree he (by omega) hu hs)
+  (dRl h) (dRk hu) hs ch agree he lif law graph asH (dRm h).le
+/-- A common motion index governs the prices of all components of the chord. -/
+theorem kDB.refined(u:kDB)
+  (hl:1248≤h)(hu:h≤5588)
+  (ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h):
+  ∃m≤h,kDC g s U₀ h m ∧
+   ∀C τ:ℕ,2*h+m≤C→ C≤τ→47284+h≤τ+2*m→dQC g s U₀ h τ C:=by
+ obtain⟨m,hm,lif⟩:=d3g.aHb ch (show 951≤h by omega) (by omega) hu
+ exact⟨m,hm,u.components hl hu hm ch agree he lif,lif⟩
+def n9Z(h m:ℕ):Bool:=decide (h≤1336∧908≤ m)
+def kDA(g:a5j)(s:K)(U₀:Finset K)(h m:ℕ):Prop:=
+ ∀{P:Ideal R} {F:R} {H:Raw} {Γ:Finset K} {d:ℕ},
+  Γ⊆U₀→ bbh F=5→ bbi F=1→0<bbf F→ bbf F≤11000 →
+  0<bbg F→ bbg F≤100→On g s P Γ →
+  baC P F d→ bay P F H→dQI P →
+  Γ.card<charge (n9Z h m) (bbf F) (bbg F)*100000000000000
+theorem kDC.bld(u:kDC g s U₀ h m):kDA g s U₀ h m:=by
+ intro P F H Γ d hs hx hy ha ha' hb hb' on₀ law graph asH
+ refine lt_of_lt_of_le (u hs hx hy ha ha' hb hb' on₀ law graph asH) (Nat.mul_le_mul_right _ ?_)
+ unfold n9Z rt3 charge
+ by_cases bm1:h≤1336∧883≤ m
+ · rw[decide_eq_true bm1]
+   cases decide (h≤1336∧908≤ m)<;>simp only[Bool.false_eq_true,if_false,if_true]<;>split_ifs<;>omega
+ have off:¬(h≤1336∧908≤ m):=by omega
+ rw[decide_eq_false bm1,decide_eq_false off]
+theorem kDB.bGl(u:kDB)
+  (hl:1248≤h)(hu:h≤5588)
+  (ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h):
+  ∃m≤h,kDA g s U₀ h m ∧
+   ∀C τ:ℕ,2*h+m≤C→ C≤τ→47284+h≤τ+2*m→dQC g s U₀ h τ C:=by
+ obtain⟨m,hm,dSc,lift⟩:=u.refined hl hu ch agree he
+ exact⟨m,hm,dSc.bld,lift⟩
+end
+end ahk.Geo.ahm.ahl.dQA
+end
+end
+section
+namespace ahk.Geo.ahm.ahl.dQA
+open baw.avW.Mixed.dQE
+theorem qUu:dQV 75000 24618=233863991549338920 :=Kq
+private theorem qT7:hIS 75000 24618 2019925433 5 901 4616 370107040297004869107441132 740263615632926696599396508796:=
+ hIS.extend (hIS.zero 75000 24618 2019925433 5 901) 4616 370107040297004869107441132 740263615632926696599396508796 Kq Kq
+private theorem qT8:hIS 75000 24618 2019925433 5 901 4688 373731331314478292448268536 757125303397991755865002292136:=
+ hIS.extend qT7 72 3624291017473423340827404 16861687765065059265605783340 Kq Kq
+private theorem qT9:hIS 75000 24618 2019925433 5 901 4883 383276752533920733387599670 802803318911932463528164627668:=
+ hIS.extend qT8 195 9545421219442440939331134 45678015513940707663162335532 Kq Kq
+private theorem qUa:hIS 75000 24618 2019925433 5 901 4915 384805944044811174650288742 810295565006732708440030122756:=
+ hIS.extend qT9 32 1529191510890441262689072 7492246094800244911865495088 Kq Kq
+private theorem qUb:hIS 75000 24618 2019925433 5 901 4948 386372050880181636990928470 818019573653090022974885266740:=
+ hIS.extend qUa 33 1566106835370462340639728 7724008646357314534855143984 Kq Kq
+private theorem qUc:hIS 75000 24618 2019925433 5 901 5017 389611174057509910766884668 834159849430175703495013329948:=
+ hIS.extend qUb 69 3239123177328273775956198 16140275777085680520128063208 Kq Kq
+private theorem qUd:hIS 75000 24618 2019925433 5 901 5082 392618953172160443825053650 849348906080250885982607829048:=
+ hIS.extend qUc 65 3007779114650533058168982 15189056650075182487594499100 Kq Kq
+private theorem qUe:hIS 75000 24618 2019925433 5 901 5090 392986238308599902889157686 851217101510455843066264501956:=
+ hIS.extend qUd 8 367285136439459064104036 1868195430204957083656672908 Kq Kq
+private theorem qUf:hIS 75000 24618 2019925433 5 901 5167 396489037270506065049596328 869182582480242951976499861208:=
+ hIS.extend qUe 77 3502798961906162160438642 17965480969787108910235359252 Kq Kq
+private theorem qUg:hIS 75000 24618 2019925433 5 901 5206 398240964123961527123049608 878269778754412175721130500672:=
+ hIS.extend qUf 39 1751926853455462073453280 9087196274169223744630639464 Kq Kq
+private theorem qUh:hIS 75000 24618 2019925433 5 901 5294 402139638168979810942296468 898739216174087043633230696748:=
+ hIS.extend qUg 88 3898674045018283819246860 20469437419674867912100196076 Kq Kq
+private theorem qUi:hIS 75000 24618 2019925433 5 901 5347 404451624504547819606169070 911041176328095815044996989420:=
+ hIS.extend qUh 53 2311986335568008663872602 12301960154008771411766292672 Kq Kq
+private theorem qUj:hIS 75000 24618 2019925433 5 901 5423 407720051676734084537966376 928642942556216890316885217624:=
+ hIS.extend qUi 76 3268427172186264931797306 17601766228121075271888228204 Kq Kq
+private theorem qUk:hIS 75000 24618 2019925433 5 901 5569 413845816733174143364911128 962310777457007103286644137688:=
+ hIS.extend qUj 146 6125765056440058826944752 33667834900790212969758920064 Kq Kq
+private theorem qUl:hIS 75000 24618 2019925433 5 901 5625 416142678019731409171973196 975167323151297456597851213260:=
+ hIS.extend qUk 56 2296861286557265807062068 12856545694290353311207075572 Kq Kq
+private theorem qUm:hIS 75000 24618 2019925433 5 901 5859 425430102157543856254355694 1028490673203257649314588198124:=
+ hIS.extend qUl 234 9287424137812447082382498 53323350051960192716736984864 Kq Kq
+private theorem qUn:hIS 75000 24618 2019925433 5 901 6312 442035270512721873232282332 1129482781023665640786837588300:=
+ hIS.extend qUm 453 16605168355178016977926638 100992107820407991472249390176 Kq Kq
+private theorem qUo:hIS 75000 24618 2019925433 5 901 6567 450620099218643573777600988 1184757731026775810312335275468:=
+ hIS.extend qUn 255 8584828705921700545318656 55274950003110169525497687168 Kq Kq
+private theorem qUp:hIS 75000 24618 2019925433 5 901 6575 450880845161654485686143976 1186471222652973719441907110040:=
+ hIS.extend qUo 8 260745943010911908542988 1713491626197909129571834572 Kq Kq
+private theorem qUq:hIS 75000 24618 2019925433 5 901 6840 459230532824627562191259636 1242468686611793062129783479156:=
+ hIS.extend qUp 265 8349687662973076505115660 55997463958819342687876369116 Kq Kq
+private theorem qUr:hIS 75000 24618 2019925433 5 901 7993 489509996774726804186126124 1466146846786844339592655486572:=
+ hIS.extend qUq 1153 30279463950099241994866488 223678160175051277462872007416 Kq Kq
+private theorem qUs:hIS 75000 24618 2019925433 5 901 8327 496605624206369623688457132 1524031243617511206544482437052:=
+ hIS.extend qUr 334 7095627431642819502331008 57884396830666866951826950480 Kq Kq
+private theorem qUt:hIS 75000 24618 2019925433 5 901 9402 515017465295236959520937538 1686677744682021779989982466216:=
+ hIS.extend qUs 1075 18411841088867335832480406 162646501064510573445500029164 Kq Kq
+private theorem qT4:hIS 75000 24618 2019925433 5 901 10906 531277635215865872847340338 1850563285129191102569605504152:=
+ hIS.extend qUt 1504 16260169920628913326402800 163885540447169322579623037936 Kq Kq
+private theorem qT5:hIS 75000 24618 2019925433 5 901 12983 540545983027673641195432920 1959129536309469094828776205164:=
+ hIS.extend qT4 2077 9268347811807768348092582 108566251180277992259170701012 Kq Kq
+private theorem qT6:hIS 75000 24618 2019925433 5 901 15001 541510367656390030737475650 1972055388182251940691647444016:=
+ hIS.extend qT5 2018 964384628716389542042730 12925851872782845862871238852 Kq Kq
+theorem qQc:aaE 75000 24618 2019925433 494200 5 901 1 15001=265642368307605701249768818785984:=hIS.close qT6 Kq
+theorem qQd:aaE 75000 24618 2019925433 472899 5 901 2 15001=252135600577974685264338202521318:=hIS.close qT6 Kq
+theorem qQe:aaE 75000 24618 2019925433 451597 5 901 3 15001=238628291337976012888876848781002:=hIS.close qT6 Kq
+theorem qQf:aaE 75000 24618 2019925433 447336 5 901 4 15001=234348860273209883027212817592336:=hIS.close qT6 Kq
+theorem qQg:aaE 75000 24618 2019925433 443076 5 901 5 15001=230069970718811409555579523879320:=hIS.close qT6 Kq
+theorem qQh:aaE 75000 24618 2019925433 438816 5 901 6 15001=225791081164412936083946230166304:=hIS.close qT6 Kq
+theorem qQi:aaE 75000 24618 2019925433 434555 5 901 7 15001=221511650099646806222282198977638:=hIS.close qT6 Kq
+theorem qQj:aaE 75000 24618 2019925433 432425 5 901 8 15001=218386177628356443516119728399122:=hIS.close qT6 Kq
+theorem qQk:aaE 75000 24618 2019925433 430295 5 901 9 15001=215260705157066080809957257820606:=hIS.close qT6 Kq
+theorem qQl:aaE 75000 24618 2019925433 428165 5 901 10 15001=212135232685775718103794787242090:=hIS.close qT6 Kq
+theorem qQm:aaE 75000 24618 2019925433 426035 5 901 11 15001=209009760214485355397632316663574:=hIS.close qT6 Kq
+theorem qQn:aaE 75000 24618 2019925433 400473 5 901 12 15001=193195616808270461491229316654258:=hIS.close qT6 Kq
+theorem qQo:aaE 75000 24618 2019925433 374911 5 901 13 15001=177381473402055567584826316644942:=hIS.close qT6 Kq
+theorem qQp:aaE 75000 24618 2019925433 349348 5 901 14 15001=161566788485473017288392579159976:=hIS.close qT6 Kq
+theorem qQq:aaE 75000 24618 2019925433 323786 5 901 15 15001=145752645079258123381989579150660:=hIS.close qT6 Kq
+theorem qQr:aaE 75000 24618 2019925433 306745 5 901 17 15001=132580656127661076986808961710978:=hIS.close qT6 Kq
+theorem qQs:aaE 75000 24618 2019925433 289704 5 901 19 15001=119408667176064030591628344271296:=hIS.close qT6 Kq
+theorem qQt:aaE 75000 24618 2019925433 272662 5 901 21 12984=106244628561792699364224830524596:=hIS.close qT5 Kq
+theorem qQu:aaE 75000 24618 2019925433 272662 5 901 25 10907=98595140444998643058061373635956:=hIS.close qT4 Kq
+theorem qQv:aaE 75000 24618 2019925433 272662 5 901 29 9403=91512037526551268237188379465892:=hIS.close qUt Kq
+theorem qQw:aaE 75000 24618 2019925433 274792 5 901 33 8328=86170221647538851816630591793828:=hIS.close qUs Kq
+theorem qQx:aaE 75000 24618 2019925433 280473 5 901 41 6841=77860549081838250703148041242432:=hIS.close qUq Kq
+theorem qQy:aaE 75000 24618 2019925433 322189 5 901 49 6576=87131758711792584836079593091504:=hIS.close qUp Kq
+theorem qQz:aaE 75000 24618 2019925433 334011 5 901 57 5860=83474365479157694960442072415566:=hIS.close qUm Kq
+theorem qQA:aaE 75000 24618 2019925433 339763 5 901 61 5570=81908538805836013171607007183696:=hIS.close qUk Kq
+theorem qQB:aaE 75000 24618 2019925433 352544 5 901 65 5424=83377466632168443228755278914984:=hIS.close qUj Kq
+theorem qQC:aaE 75000 24618 2019925433 365325 5 901 69 5295=84898657398070543421801539096488:=hIS.close qUh Kq
+theorem qQD:aaE 75000 24618 2019925433 377204 5 901 73 5168=86106922293526234266683443438728:=hIS.close qUf Kq
+theorem qQE:aaE 75000 24618 2019925433 381793 5 901 75 5091=86198112269271094493790342764298:=hIS.close qUe Kq
+theorem qQF:aaE 75000 24618 2019925433 386381 5 901 77 5018=86308046637391207662903638500512:=hIS.close qUc Kq
+theorem qQG:aaE 75000 24618 2019925433 390969 5 901 79 4949=86435948041979622617690376914970:=hIS.close qUb Kq
+theorem qQH:aaE 75000 24618 2019925433 393262 5 901 80 4916=86505909966411915490119441435924:=hIS.close qUa Kq
+theorem qQI:aaE 75000 24618 2019925433 395557 5 901 81 4884=86580733570193553990817427825082:=hIS.close qT9 Kq
+theorem qQJ:aaE 75000 24618 2019925433 420070 5 901 91 4617=88106875394966505975417714018804:=hIS.close qT7 Kq
+theorem qQK:aaE 75000 24618 2019925433 553504 5 901 1 15001=297756099151100255632624074733584:=hIS.close qT6 Kq
+def b46:a9d:=⟨aAv.qSU,qUy,4105,2019925433,901,3000,1165,883,0,770,297756099151100255632624074733584,233863991549338920,249893726340033909094324860⟩
+theorem c46:b46.aEg:=⟨qUv,aAv.qKD.dLS,qQK,qUu,by decide+kernel⟩
+theorem qQL:aaE 75000 24618 2019925433 529647 5 901 2 15001=282865230921739506728628470707518:=hIS.close qT6 Kq
+def b47:a9d:=⟨aAv.qSZ,qUy,4105,2019925433,901,3000,1165,883,0,770,282865230921739506728628470707518,233863991549338920,228339126726131072222595744⟩
+theorem c47:b47.aEg:=⟨qUv,aAv.qKI.dLS,qQL,qUu,by decide+kernel⟩
+theorem qQM:aaE 75000 24618 2019925433 505789 5 901 3 15001=267973821182011101434602129205802:=hIS.close qT6 Kq
+def b48:a9d:=⟨aAv.qS0,qUy,4105,2019925433,901,3000,1165,883,0,770,267973821182011101434602129205802,233863991549338920,206571607664639598147827648⟩
+theorem c48:b48.aEg:=⟨qUv,aAv.qKJ.dLS,qQM,qUu,by decide+kernel⟩
+theorem qQN:aaE 75000 24618 2019925433 501016 5 901 4 15001=263417136809004899877200510484336:=hIS.close qT6 Kq
+def b49:a9d:=⟨aAv.qS1,qUy,4105,2019925433,901,3000,1165,883,0,770,263417136809004899877200510484336,233863991549338920,214631585622798230889974784⟩
+theorem c49:b49.aEg:=⟨qUv,aAv.qKK.dLS,qQN,qUu,by decide+kernel⟩
+theorem qQO:aaE 75000 24618 2019925433 496245 5 901 5 15001=258861535456734011099860366714170:=hIS.close qT6 Kq
+def b50:a9d:=⟨aAv.qS2,qUy,4105,2019925433,901,3000,1165,883,0,770,258861535456734011099860366714170,233863991549338920,202692970681283027992816404⟩
+theorem c50:b50.aEg:=⟨qUv,aAv.qKL.dLS,qQO,qUu,by decide+kernel⟩
+theorem qQP:aaE 75000 24618 2019925433 491474 5 901 6 15001=254305934104463122322520222944004:=hIS.close qT6 Kq
+def b51:a9d:=⟨aAv.qS3,qUy,4105,2019925433,901,3000,1165,883,0,770,254305934104463122322520222944004,233863991549338920,205590457441884770096045400⟩
+theorem c51:b51.aEg:=⟨qUv,aAv.qKM.dLS,qQP,qUu,by decide+kernel⟩
+theorem qQR:aaE 75000 24618 2019925433 486702 5 901 7 15001=249749791241824577155149341698188:=hIS.close qT6 Kq
+def b52:a9d:=⟨aAv.qS4,qUy,4105,2019925433,901,3000,1165,883,0,770,249749791241824577155149341698188,233863991549338920,206939451381993094451859216⟩
+theorem c52:b52.aEg:=⟨qUv,aAv.qKN.dLS,qQR,qUu,by decide+kernel⟩
+theorem qQS:aaE 75000 24618 2019925433 484316 5 901 8 15001=246485692116414178601118077353272:=hIS.close qT6 Kq
+def b53:a9d:=⟨aAv.qS5,qUy,4105,2019925433,901,3000,1165,883,0,770,246485692116414178601118077353272,233863991549338920,210391960766662985869255536⟩
+theorem c53:b53.aEg:=⟨qUv,aAv.qKO.dLS,qQS,qUu,by decide+kernel⟩
+theorem qQT:aaE 75000 24618 2019925433 481930 5 901 9 15001=243221592991003780047086813008356:=hIS.close qT6 Kq
+def b54:a9d:=⟨aAv.qS6,qUy,4105,2019925433,901,3000,1165,883,0,770,243221592991003780047086813008356,233863991549338920,219773742442376816698195968⟩
+theorem c54:b54.aEg:=⟨qUv,aAv.qKP.dLS,qQT,qUu,by decide+kernel⟩
+theorem qQU:aaE 75000 24618 2019925433 428165 5 901 10 15001=212135232685775718103794787242090:=hIS.close qT6 Kq
+def b55:a9d:=⟨aAv.qS7,qUy,4105,2019925433,901,3000,1165,883,0,770,212135232685775718103794787242090,233863991549338920,162482430017249985833680896⟩
+theorem c55:b55.aEg:=⟨qUv,aAv.qKQ.dLS,qQU,qUu,by decide+kernel⟩
+theorem qQV:aaE 75000 24618 2019925433 426035 5 901 11 15001=209009760214485355397632316663574:=hIS.close qT6 Kq
+def b56:a9d:=⟨aAv.qTa,qUy,4105,2019925433,901,3000,1165,883,0,770,209009760214485355397632316663574,233863991549338920,165821600641881330012378240⟩
+theorem c56:b56.aEg:=⟨qUv,aAv.qKT.dLS,qQV,qUu,by decide+kernel⟩
+theorem qQW:aaE 75000 24618 2019925433 400473 5 901 12 15001=193195616808270461491229316654258:=hIS.close qT6 Kq
+def b57:a9d:=⟨aAv.qTl,qUy,4105,2019925433,901,3000,1165,883,0,770,193195616808270461491229316654258,233863991549338920,146650153745237753529205248⟩
+theorem c57:b57.aEg:=⟨qUv,aAv.qK4.dLS,qQW,qUu,by decide+kernel⟩
+theorem qQX:aaE 75000 24618 2019925433 374911 5 901 13 15001=177381473402055567584826316644942:=hIS.close qT6 Kq
+def b58:a9d:=⟨aAv.qTw,qUy,4105,2019925433,901,3000,1165,883,0,770,177381473402055567584826316644942,233863991549338920,134646974410497742002551280⟩
+theorem c58:b58.aEg:=⟨qUv,aAv.qLf.dLS,qQX,qUu,by decide+kernel⟩
+theorem qQY:aaE 75000 24618 2019925433 391270 5 901 14 15001=184267986118364200156969033359276:=hIS.close qT6 Kq
+def b59:a9d:=⟨aAv.qTH,qUy,4105,2019925433,901,3000,1165,883,0,770,184267986118364200156969033359276,233863991549338920,166806965979256346930697984⟩
+theorem c59:b59.aEg:=⟨qUv,aAv.qLq.dLS,qQY,qUu,by decide+kernel⟩
+theorem qQZ:aaE 75000 24618 2019925433 362640 5 901 15 15001=166792488904179501636263458055760:=hIS.close qT6 Kq
+def b60:a9d:=⟨aAv.qTK,qUy,4105,2019925433,901,3000,1165,883,0,770,166792488904179501636263458055760,233863991549338920,153630110438390160444479488⟩
+theorem c60:b60.aEg:=⟨qUv,aAv.qLt.dLS,qQZ,qUu,by decide+kernel⟩
+theorem qQ0:aaE 75000 24618 2019925433 343554 5 901 17 15001=152513111250725137628224702911828:=hIS.close qT6 Kq
+def b61:a9d:=⟨aAv.qTL,qUy,4105,2019925433,901,3000,1165,883,0,770,152513111250725137628224702911828,233863991549338920,149472559775658588494440960⟩
+theorem c61:b61.aEg:=⟨qUv,aAv.qLu.dLS,qQ0,qUu,by decide+kernel⟩
+theorem qQ1:aaE 75000 24618 2019925433 324468 5 901 19 15001=138233733597270773620185947767896:=hIS.close qT6 Kq
+def b62:a9d:=⟨aAv.qTM,qUy,4105,2019925433,901,3000,1165,883,0,770,138233733597270773620185947767896,233863991549338920,149276017734222795804719200⟩
+theorem c62:b62.aEg:=⟨qUv,aAv.qLv.dLS,qQ1,qUu,by decide+kernel⟩
+theorem qQ2:aaE 75000 24618 2019925433 272662 5 901 21 12984=106244628561792699364224830524596:=hIS.close qT5 Kq
+def b63:a9d:=⟨aAv.qTN,qUy,4105,2019925433,901,3000,1165,883,0,770,106244628561792699364224830524596,233863991549338920,105470004161546153139509376⟩
+theorem c63:b63.aEg:=⟨qUv,aAv.qLw.dLS,qQ2,qUu,by decide+kernel⟩
+theorem qQ3:aaE 75000 24618 2019925433 272662 5 901 25 10907=98595140444998643058061373635956:=hIS.close qT4 Kq
+def b64:a9d:=⟨aAv.qTO,qUy,4105,2019925433,901,3000,1165,883,0,770,98595140444998643058061373635956,233863991549338920,123545565644718257124884608⟩
+theorem c64:b64.aEg:=⟨qUv,aAv.qLx.dLS,qQ3,qUu,by decide+kernel⟩
+theorem qQ4:aaE 75000 24618 2019925433 272662 5 901 29 9403=91512037526551268237188379465892:=hIS.close qUt Kq
+def b65:a9d:=⟨aAv.qTP,qUy,4105,2019925433,901,3000,1165,883,0,770,91512037526551268237188379465892,233863991549338920,125392691172375159094490112⟩
+theorem c65:b65.aEg:=⟨qUv,aAv.qLy.dLS,qQ4,qUu,by decide+kernel⟩
+theorem qQ5:aaE 75000 24618 2019925433 263800 5 901 33 7994=80749891205207067737742440454324:=hIS.close qUr Kq
+def b66:a9d:=⟨aAv.qTQ,qUy,4105,2019925433,901,3000,1165,883,0,770,80749891205207067737742440454324,233863991549338920,125631451723608130957880832⟩
+theorem c66:b66.aEg:=⟨qUv,aAv.qLz.dLS,qQ5,qUu,by decide+kernel⟩
+theorem qQ6:aaE 75000 24618 2019925433 269254 5 901 41 6568=72756197222918848591108430128764:=hIS.close qUo Kq
+def b67:a9d:=⟨aAv.qTR,qUy,4105,2019925433,901,3000,1165,883,0,770,72756197222918848591108430128764,233863991549338920,150979434218248961428088832⟩
+theorem c67:b67.aEg:=⟨qUv,aAv.qLA.dLS,qQ6,qUu,by decide+kernel⟩
+theorem qQ7:aaE 75000 24618 2019925433 309301 5 901 49 6313=81377294934695771714063115743232:=hIS.close qUn Kq
+def b68:a9d:=⟨aAv.qTS,qUy,4105,2019925433,901,3000,1165,883,0,770,81377294934695771714063115743232,233863991549338920,167855005389833858839026240⟩
+theorem c68:b68.aEg:=⟨qUv,aAv.qLB.dLS,qQ7,qUu,by decide+kernel⟩
+theorem qQ8:aaE 75000 24618 2019925433 320651 5 901 57 5626=77852028430080941056324858114776:=hIS.close qUl Kq
+def b69:a9d:=⟨aAv.qTT,qUy,4105,2019925433,901,3000,1165,883,0,770,77852028430080941056324858114776,233863991549338920,200512192087328566742546688⟩
+theorem c69:b69.aEg:=⟨qUv,aAv.qLC.dLS,qQ8,qUu,by decide+kernel⟩
+theorem qQ9:aaE 75000 24618 2019925433 326172 5 901 61 5348=76347283511883526698838561545420:=hIS.close qUi Kq
+def b70:a9d:=⟨aAv.qTU,qUy,4105,2019925433,901,3000,1165,883,0,770,76347283511883526698838561545420,233863991549338920,206972281795835816342537728⟩
+theorem c70:b70.aEg:=⟨qUv,aAv.qLD.dLS,qQ9,qUu,by decide+kernel⟩
+theorem qRa:aaE 75000 24618 2019925433 338442 5 901 65 5207=77693932761004995740705672887056:=hIS.close qUg Kq
+def b71:a9d:=⟨aAv.qTV,qUy,4105,2019925433,901,3000,1165,883,0,770,77693932761004995740705672887056,233863991549338920,212785521047131661963755520⟩
+theorem c71:b71.aEg:=⟨qUv,aAv.qLE.dLS,qRa,qUu,by decide+kernel⟩
+theorem qRb:aaE 75000 24618 2019925433 350712 5 901 69 5083=79091103785377422441972275494488:=hIS.close qUd Kq
+def b72:a9d:=⟨aAv.qTW,qUy,4105,2019925433,901,3000,1165,883,0,770,79091103785377422441972275494488,233863991549338920,210745867970499005659706880⟩
+theorem c72:b72.aEg:=⟨qUv,aAv.qLF.dLS,qRb,qUu,by decide+kernel⟩
+theorem qRc:aaE 75000 24618 2019925433 377204 5 901 73 5168=86106922293526234266683443438728:=hIS.close qUf Kq
+def b73:a9d:=⟨aAv.qTX,qUy,4105,2019925433,901,3000,1165,883,0,770,86106922293526234266683443438728,233863991549338920,278197233382340807536230400⟩
+theorem c73:b73.aEg:=⟨qUv,aAv.qLG.dLS,qRc,qUu,by decide+kernel⟩
+theorem qRd:aaE 75000 24618 2019925433 381793 5 901 75 5091=86198112269271094493790342764298:=hIS.close qUe Kq
+def b74:a9d:=⟨aAv.qTY,qUy,4105,2019925433,901,3000,1165,883,0,770,86198112269271094493790342764298,233863991549338920,278234245256696370247504128⟩
+theorem c74:b74.aEg:=⟨qUv,aAv.qLH.dLS,qRd,qUu,by decide+kernel⟩
+theorem qRe:aaE 75000 24618 2019925433 386381 5 901 77 5018=86308046637391207662903638500512:=hIS.close qUc Kq
+def b75:a9d:=⟨aAv.qTZ,qUy,4105,2019925433,901,3000,1165,883,0,770,86308046637391207662903638500512,233863991549338920,271836659318818333106188800⟩
+theorem c75:b75.aEg:=⟨qUv,aAv.qLI.dLS,qRe,qUu,by decide+kernel⟩
+theorem qRf:aaE 75000 24618 2019925433 390969 5 901 79 4949=86435948041979622617690376914970:=hIS.close qUb Kq
+def b76:a9d:=⟨aAv.qT0,qUy,4105,2019925433,901,3000,1165,883,0,770,86435948041979622617690376914970,233863991549338920,274078159391633931603059264⟩
+theorem c76:b76.aEg:=⟨qUv,aAv.qLJ.dLS,qRf,qUu,by decide+kernel⟩
+theorem qRg:aaE 75000 24618 2019925433 393262 5 901 80 4916=86505909966411915490119441435924:=hIS.close qUa Kq
+def b77:a9d:=⟨aAv.qT1,qUy,4105,2019925433,901,3000,1165,883,0,770,86505909966411915490119441435924,233863991549338920,270155901673323785404454400⟩
+theorem c77:b77.aEg:=⟨qUv,aAv.qLK.dLS,qRg,qUu,by decide+kernel⟩
+theorem qRh:aaE 75000 24618 2019925433 379735 5 901 81 4689=80591717521466082157778066854944:=hIS.close qT8 Kq
+def b78:a9d:=⟨aAv.qT2,qUy,4105,2019925433,901,3000,1165,883,0,980,80591717521466082157778066854944,233863991549338920,250780094525614085247766528⟩
+theorem c78:b78.aEg:=⟨qUv,aAv.qLL.dLS,qRh,qUu,by decide+kernel⟩
+theorem qRi:aaE 75000 24618 2019925433 420070 5 901 91 4617=88106875394966505975417714018804:=hIS.close qT7 Kq
+def b79:a9d:=⟨aAv.qT3,qUy,4105,2019925433,901,3000,1165,883,0,980,88106875394966505975417714018804,233863991549338920,323158106770356162721898496⟩
+theorem c79:b79.aEg:=⟨qUv,aAv.qLM.dLS,qRi,qUu,by decide+kernel⟩
+theorem kDI:dQB 1165 1336 883 0 770 980 901 3000:=
+ ⟨(Row.extend 18 (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.extend 1 (Row.single c46) (Row.single c47)) (Row.extend 3 (Row.single c48) (Row.single c49))) (Row.extend 6 (Row.extend 5 (Row.single c50) (Row.single c51)) (Row.extend 7 (Row.single c52) (Row.single c53)))) (Row.extend 12 (Row.extend 10 (Row.extend 9 (Row.single c54) (Row.single c55)) (Row.extend 11 (Row.single c56) (Row.single c57))) (Row.extend 14 (Row.extend 13 (Row.single c58) (Row.single c59)) (Row.extend 16 (Row.single c60) (Row.single c61))))) (Row.extend 60 (Row.extend 32 (Row.extend 24 (Row.extend 20 (Row.single c62) (Row.single c63)) (Row.extend 28 (Row.single c64) (Row.single c65))) (Row.extend 48 (Row.extend 40 (Row.single c66) (Row.single c67)) (Row.extend 56 (Row.single c68) (Row.single c69)))) (Row.extend 74 (Row.extend 68 (Row.extend 64 (Row.single c70) (Row.single c71)) (Row.extend 72 (Row.single c72) (Row.single c73))) (Row.extend 78 (Row.extend 76 (Row.single c74) (Row.single c75)) (Row.extend 79 (Row.single c76) (Row.single c77)))))),
+  (Row.extend 90 (Row.single c78) (Row.single c79))⟩
+def qLN:a9d:=⟨aAv.qRj,qUy,4105,2019925433,901,3000,970,820,21,830,265642368307605701249768818785984,233863991549338920,201649852165598840460307600⟩
+theorem qN0:qLN.aEg:=⟨qUv,aAv.qI4.dLS,qQc,qUu,by decide+kernel⟩
+def qLO:a9d:=⟨aAv.qRk,qUy,4105,2019925433,901,3000,970,820,21,830,252135600577974685264338202521318,233863991549338920,180452005246825976839708176⟩
+theorem qN1:qLO.aEg:=⟨qUv,aAv.qI5.dLS,qQd,qUu,by decide+kernel⟩
+def qLP:a9d:=⟨aAv.qRl,qUy,4105,2019925433,901,3000,970,820,21,830,238628291337976012888876848781002,233863991549338920,164721911643610662037622440⟩
+theorem qN2:qLP.aEg:=⟨qUv,aAv.qI6.dLS,qQe,qUu,by decide+kernel⟩
+def qLQ:a9d:=⟨aAv.qRm,qUy,4105,2019925433,901,3000,970,820,21,830,234348860273209883027212817592336,233863991549338920,166852831964187800220474880⟩
+theorem qN3:qLQ.aEg:=⟨qUv,aAv.qI7.dLS,qQf,qUu,by decide+kernel⟩
+def qLR:a9d:=⟨aAv.qRn,qUy,4105,2019925433,901,3000,970,820,21,830,230069970718811409555579523879320,233863991549338920,159376482747287960993426304⟩
+theorem qN4:qLR.aEg:=⟨qUv,aAv.qI8.dLS,qQg,qUu,by decide+kernel⟩
+def qLS:a9d:=⟨aAv.qRo,qUy,4105,2019925433,901,3000,970,820,21,830,225791081164412936083946230166304,233863991549338920,156721991839773871833581568⟩
+theorem qN5:qLS.aEg:=⟨qUv,aAv.qI9.dLS,qQh,qUu,by decide+kernel⟩
+def qLT:a9d:=⟨aAv.qRp,qUy,4105,2019925433,901,3000,970,820,21,830,221511650099646806222282198977638,233863991549338920,154096843920640226907725424⟩
+theorem qN6:qLT.aEg:=⟨qUv,aAv.qJa.dLS,qQi,qUu,by decide+kernel⟩
+def qLU:a9d:=⟨aAv.qRq,qUy,4105,2019925433,901,3000,970,820,21,830,218386177628356443516119728399122,233863991549338920,147877177874054782626700032⟩
+theorem qN7:qLU.aEg:=⟨qUv,aAv.qJb.dLS,qQj,qUu,by decide+kernel⟩
+def qLV:a9d:=⟨aAv.qRr,qUy,4105,2019925433,901,3000,970,820,21,830,215260705157066080809957257820606,233863991549338920,156263787353882981089817568⟩
+theorem qN8:qLV.aEg:=⟨qUv,aAv.qJc.dLS,qQk,qUu,by decide+kernel⟩
+def qLW:a9d:=⟨aAv.qRs,qUy,4105,2019925433,901,3000,970,820,21,830,212135232685775718103794787242090,233863991549338920,161059181560324013077526016⟩
+theorem qN9:qLW.aEg:=⟨qUv,aAv.qJd.dLS,qQl,qUu,by decide+kernel⟩
+def qLX:a9d:=⟨aAv.qRt,qUy,4105,2019925433,901,3000,970,820,21,830,209009760214485355397632316663574,233863991549338920,169957562983977796293468928⟩
+theorem qOa:qLX.aEg:=⟨qUv,aAv.qJe.dLS,qQm,qUu,by decide+kernel⟩
+def qLY:a9d:=⟨aAv.qRu,qUy,4105,2019925433,901,3000,970,820,21,830,193195616808270461491229316654258,233863991549338920,152018522767644589107084032⟩
+theorem qOb:qLY.aEg:=⟨qUv,aAv.qJf.dLS,qQn,qUu,by decide+kernel⟩
+def qLZ:a9d:=⟨aAv.qRv,qUy,4105,2019925433,901,3000,970,820,21,830,177381473402055567584826316644942,233863991549338920,139025386231380592315490016⟩
+theorem qOc:qLZ.aEg:=⟨qUv,aAv.qJg.dLS,qQo,qUu,by decide+kernel⟩
+def qL0:a9d:=⟨aAv.qRw,qUy,4105,2019925433,901,3000,970,820,21,830,161566788485473017288392579159976,233863991549338920,119999939584786472172156928⟩
+theorem qOd:qL0.aEg:=⟨qUv,aAv.qJh.dLS,qQp,qUu,by decide+kernel⟩
+def qL1:a9d:=⟨aAv.qRx,qUy,4105,2019925433,901,3000,970,820,21,830,145752645079258123381989579150660,233863991549338920,105006011064670430053032960⟩
+theorem qOe:qL1.aEg:=⟨qUv,aAv.qJi.dLS,qQq,qUu,by decide+kernel⟩
+def qL2:a9d:=⟨aAv.qRy,qUy,4105,2019925433,901,3000,970,820,21,830,132580656127661076986808961710978,233863991549338920,103101996557226219118408128⟩
+theorem qOf:qL2.aEg:=⟨qUv,aAv.qJj.dLS,qQr,qUu,by decide+kernel⟩
+def qL3:a9d:=⟨aAv.qRz,qUy,4105,2019925433,901,3000,970,820,21,830,119408667176064030591628344271296,233863991549338920,109268169364801222340445440⟩
+theorem qOg:qL3.aEg:=⟨qUv,aAv.qJk.dLS,qQs,qUu,by decide+kernel⟩
+def qL4:a9d:=⟨aAv.qRA,qUy,4105,2019925433,901,3000,970,820,21,830,106244628561792699364224830524596,233863991549338920,103570924145839497729567360⟩
+theorem qOh:qL4.aEg:=⟨qUv,aAv.qJl.dLS,qQt,qUu,by decide+kernel⟩
+def qL5:a9d:=⟨aAv.qRB,qUy,4105,2019925433,901,3000,970,820,21,830,98595140444998643058061373635956,233863991549338920,103385794317221670001109400⟩
+theorem qOi:qL5.aEg:=⟨qUv,aAv.qJm.dLS,qQu,qUu,by decide+kernel⟩
+def qL6:a9d:=⟨aAv.qRC,qUy,4105,2019925433,901,3000,970,820,21,830,91512037526551268237188379465892,233863991549338920,118938999355098632696079840⟩
+theorem qOj:qL6.aEg:=⟨qUv,aAv.qJn.dLS,qQv,qUu,by decide+kernel⟩
+def qL7:a9d:=⟨aAv.qRD,qUy,4105,2019925433,901,3000,970,820,21,830,86170221647538851816630591793828,233863991549338920,150105458258798063009172480⟩
+theorem qOk:qL7.aEg:=⟨qUv,aAv.qJo.dLS,qQw,qUu,by decide+kernel⟩
+def qL8:a9d:=⟨aAv.qRE,qUy,4105,2019925433,901,3000,970,820,21,830,77860549081838250703148041242432,233863991549338920,175156455106743650409365184⟩
+theorem qOl:qL8.aEg:=⟨qUv,aAv.qJp.dLS,qQx,qUu,by decide+kernel⟩
+def qL9:a9d:=⟨aAv.qRF,qUy,4105,2019925433,901,3000,970,820,21,830,87131758711792584836079593091504,233863991549338920,194650330888758044850456192⟩
+theorem qOm:qL9.aEg:=⟨qUv,aAv.qJq.dLS,qQy,qUu,by decide+kernel⟩
+def qMa:a9d:=⟨aAv.qRG,qUy,4105,2019925433,901,3000,970,820,21,830,83474365479157694960442072415566,233863991549338920,173147450258762852917144576⟩
+theorem qOn:qMa.aEg:=⟨qUv,aAv.qJr.dLS,qQz,qUu,by decide+kernel⟩
+def qMb:a9d:=⟨aAv.qRH,qUy,4105,2019925433,901,3000,970,820,21,830,81908538805836013171607007183696,233863991549338920,245095261026017292327890432⟩
+theorem qOo:qMb.aEg:=⟨qUv,aAv.qJs.dLS,qQA,qUu,by decide+kernel⟩
+def qMc:a9d:=⟨aAv.qRI,qUy,4105,2019925433,901,3000,970,820,21,830,83377466632168443228755278914984,233863991549338920,251148176701613660805529600⟩
+theorem qOp:qMc.aEg:=⟨qUv,aAv.qJt.dLS,qQB,qUu,by decide+kernel⟩
+def qMd:a9d:=⟨aAv.qRJ,qUy,4105,2019925433,901,3000,970,820,21,830,84898657398070543421801539096488,233863991549338920,248724957431867185100602368⟩
+theorem qOq:qMd.aEg:=⟨qUv,aAv.qJu.dLS,qQC,qUu,by decide+kernel⟩
+def qMe:a9d:=⟨aAv.qRK,qUy,4105,2019925433,901,3000,970,820,21,830,86106922293526234266683443438728,233863991549338920,257052713247691445507635200⟩
+theorem qOr:qMe.aEg:=⟨qUv,aAv.qJv.dLS,qQD,qUu,by decide+kernel⟩
+def qMf:a9d:=⟨aAv.qRL,qUy,4105,2019925433,901,3000,970,820,21,830,86198112269271094493790342764298,233863991549338920,252723441203348640733443072⟩
+theorem qOs:qMf.aEg:=⟨qUv,aAv.qJw.dLS,qQE,qUu,by decide+kernel⟩
+def qMg:a9d:=⟨aAv.qRM,qUy,4105,2019925433,901,3000,970,820,21,830,86308046637391207662903638500512,233863991549338920,249019746373850783349879296⟩
+theorem qOt:qMg.aEg:=⟨qUv,aAv.qJx.dLS,qQF,qUu,by decide+kernel⟩
+def qMh:a9d:=⟨aAv.qRN,qUy,4105,2019925433,901,3000,970,820,21,830,86435948041979622617690376914970,233863991549338920,248136780857269082905369600⟩
+theorem qOu:qMh.aEg:=⟨qUv,aAv.qJy.dLS,qQG,qUu,by decide+kernel⟩
+def qMi:a9d:=⟨aAv.qRO,qUy,4105,2019925433,901,3000,970,820,21,830,86505909966411915490119441435924,233863991549338920,242411911359564741598189568⟩
+theorem qOv:qMi.aEg:=⟨qUv,aAv.qJz.dLS,qQH,qUu,by decide+kernel⟩
+def qMj:a9d:=⟨aAv.qRP,qUy,4105,2019925433,901,3000,970,820,21,1050,86580733570193553990817427825082,233863991549338920,268891974062541267870250368⟩
+theorem qOw:qMj.aEg:=⟨qUv,aAv.qJA.dLS,qQI,qUu,by decide+kernel⟩
+def qMk:a9d:=⟨aAv.qRQ,qUy,4105,2019925433,901,3000,970,820,21,1050,88106875394966505975417714018804,233863991549338920,269246459110367362310517760⟩
+theorem qOx:qMk.aEg:=⟨qUv,aAv.qJB.dLS,qQJ,qUu,by decide+kernel⟩
+theorem kDJ:dQB 970 1336 820 21 830 1050 901 3000:=
+ ⟨(Row.extend 18 (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.extend 1 (Row.single qN0) (Row.single qN1)) (Row.extend 3 (Row.single qN2) (Row.single qN3))) (Row.extend 6 (Row.extend 5 (Row.single qN4) (Row.single qN5)) (Row.extend 7 (Row.single qN6) (Row.single qN7)))) (Row.extend 12 (Row.extend 10 (Row.extend 9 (Row.single qN8) (Row.single qN9)) (Row.extend 11 (Row.single qOa) (Row.single qOb))) (Row.extend 14 (Row.extend 13 (Row.single qOc) (Row.single qOd)) (Row.extend 16 (Row.single qOe) (Row.single qOf))))) (Row.extend 60 (Row.extend 32 (Row.extend 24 (Row.extend 20 (Row.single qOg) (Row.single qOh)) (Row.extend 28 (Row.single qOi) (Row.single qOj))) (Row.extend 48 (Row.extend 40 (Row.single qOk) (Row.single qOl)) (Row.extend 56 (Row.single qOm) (Row.single qOn)))) (Row.extend 74 (Row.extend 68 (Row.extend 64 (Row.single qOo) (Row.single qOp)) (Row.extend 72 (Row.single qOq) (Row.single qOr))) (Row.extend 78 (Row.extend 76 (Row.single qOs) (Row.single qOt)) (Row.extend 79 (Row.single qOu) (Row.single qOv)))))),
+  (Row.extend 90 (Row.single qOw) (Row.single qOx))⟩
+def qMl:a9d:=⟨aAv.qRR,qUy,4105,2019925433,901,3000,970,0,50,830,265642368307605701249768818785984,233863991549338920,214002196019566332537003712⟩
+theorem qOy:qMl.aEg:=⟨qUv,aAv.qJC.dLS,qQc,qUu,by decide+kernel⟩
+def qMm:a9d:=⟨aAv.qRS,qUy,4105,2019925433,901,3000,970,0,50,830,252135600577974685264338202521318,233863991549338920,191689871795145901194435392⟩
+theorem qOz:qMm.aEg:=⟨qUv,aAv.qJD.dLS,qQd,qUu,by decide+kernel⟩
+def qMn:a9d:=⟨aAv.qRT,qUy,4105,2019925433,901,3000,970,0,50,830,238628291337976012888876848781002,233863991549338920,174676480807271565830952792⟩
+theorem qOA:qMn.aEg:=⟨qUv,aAv.qJE.dLS,qQe,qUu,by decide+kernel⟩
+def qMo:a9d:=⟨aAv.qRU,qUy,4105,2019925433,901,3000,970,0,50,830,234348860273209883027212817592336,233863991549338920,174897757334122505263387840⟩
+theorem qOB:qMo.aEg:=⟨qUv,aAv.qJF.dLS,qQf,qUu,by decide+kernel⟩
+def qMp:a9d:=⟨aAv.qRV,qUy,4105,2019925433,901,3000,970,0,50,830,230069970718811409555579523879320,233863991549338920,168412543136392863927941336⟩
+theorem qOC:qMp.aEg:=⟨qUv,aAv.qJG.dLS,qQg,qUu,by decide+kernel⟩
+def qMq:a9d:=⟨aAv.qRW,qUy,4105,2019925433,901,3000,970,0,50,830,225791081164412936083946230166304,233863991549338920,162386342147609686790746182⟩
+theorem qOD:qMq.aEg:=⟨qUv,aAv.qJH.dLS,qQh,qUu,by decide+kernel⟩
+def qMr:a9d:=⟨aAv.qRX,qUy,4105,2019925433,901,3000,970,0,50,830,221511650099646806222282198977638,233863991549338920,159604486499506305783596148⟩
+theorem qOE:qMr.aEg:=⟨qUv,aAv.qJI.dLS,qQi,qUu,by decide+kernel⟩
+def qMs:a9d:=⟨aAv.qRY,qUy,4105,2019925433,901,3000,970,0,50,830,218386177628356443516119728399122,233863991549338920,166534650241920982033656318⟩
+theorem qOF:qMs.aEg:=⟨qUv,aAv.qJJ.dLS,qQj,qUu,by decide+kernel⟩
+def qMt:a9d:=⟨aAv.qRZ,qUy,4105,2019925433,901,3000,970,0,50,830,215260705157066080809957257820606,233863991549338920,171915249501132891705018450⟩
+theorem qOG:qMt.aEg:=⟨qUv,aAv.qJK.dLS,qQk,qUu,by decide+kernel⟩
+def qMu:a9d:=⟨aAv.qR0,qUy,4105,2019925433,901,3000,970,0,50,830,212135232685775718103794787242090,233863991549338920,178936905511347229864899000⟩
+theorem qOH:qMu.aEg:=⟨qUv,aAv.qJL.dLS,qQl,qUu,by decide+kernel⟩
+def qMv:a9d:=⟨aAv.qR1,qUy,4105,2019925433,901,3000,970,0,50,830,209009760214485355397632316663574,233863991549338920,185760507807261251766006831⟩
+theorem qOI:qMv.aEg:=⟨qUv,aAv.qJM.dLS,qQm,qUu,by decide+kernel⟩
+def qMw:a9d:=⟨aAv.qR2,qUy,4105,2019925433,901,3000,970,0,50,830,193195616808270461491229316654258,233863991549338920,165506207456404799699219460⟩
+theorem qOJ:qMw.aEg:=⟨qUv,aAv.qJN.dLS,qQn,qUu,by decide+kernel⟩
+def qMx:a9d:=⟨aAv.qR3,qUy,4105,2019925433,901,3000,970,0,50,830,177381473402055567584826316644942,233863991549338920,151539206826050524527382480⟩
+theorem qOK:qMx.aEg:=⟨qUv,aAv.qJO.dLS,qQo,qUu,by decide+kernel⟩
+def qMy:a9d:=⟨aAv.qR4,qUy,4105,2019925433,901,3000,970,0,50,830,161566788485473017288392579159976,233863991549338920,133464227092855024688125184⟩
+theorem qOL:qMy.aEg:=⟨qUv,aAv.qJP.dLS,qQp,qUu,by decide+kernel⟩
+def qMz:a9d:=⟨aAv.qR5,qUy,4105,2019925433,901,3000,970,0,50,830,145752645079258123381989579150660,233863991549338920,116551321711586298187476180⟩
+theorem qOM:qMz.aEg:=⟨qUv,aAv.qJQ.dLS,qQq,qUu,by decide+kernel⟩
+def qMA:a9d:=⟨aAv.qR6,qUy,4105,2019925433,901,3000,970,0,50,830,132580656127661076986808961710978,233863991549338920,111435810430889736260176200⟩
+theorem qON:qMA.aEg:=⟨qUv,aAv.qJR.dLS,qQr,qUu,by decide+kernel⟩
+def qMB:a9d:=⟨aAv.qR7,qUy,4105,2019925433,901,3000,970,0,50,830,119408667176064030591628344271296,233863991549338920,112685407758476335094101560⟩
+theorem qOO:qMB.aEg:=⟨qUv,aAv.qJS.dLS,qQs,qUu,by decide+kernel⟩
+def qMC:a9d:=⟨aAv.qR8,qUy,4105,2019925433,901,3000,970,0,50,830,106244628561792699364224830524596,233863991549338920,106931080862348161632076240⟩
+theorem qOP:qMC.aEg:=⟨qUv,aAv.qJT.dLS,qQt,qUu,by decide+kernel⟩
+def qMD:a9d:=⟨aAv.qR9,qUy,4105,2019925433,901,3000,970,0,50,830,98595140444998643058061373635956,233863991549338920,117115114339588806301657792⟩
+theorem qOQ:qMD.aEg:=⟨qUv,aAv.qJU.dLS,qQu,qUu,by decide+kernel⟩
+def qME:a9d:=⟨aAv.qSa,qUy,4105,2019925433,901,3000,970,0,50,830,91512037526551268237188379465892,233863991549338920,130823933860326447184063776⟩
+theorem qOR:qME.aEg:=⟨qUv,aAv.qJV.dLS,qQv,qUu,by decide+kernel⟩
+def qMF:a9d:=⟨aAv.qSb,qUy,4105,2019925433,901,3000,970,0,50,830,86170221647538851816630591793828,233863991549338920,130963218742733669584253440⟩
+theorem qOS:qMF.aEg:=⟨qUv,aAv.qJW.dLS,qQw,qUu,by decide+kernel⟩
+def qMG:a9d:=⟨aAv.qSc,qUy,4105,2019925433,901,3000,970,0,50,830,77860549081838250703148041242432,233863991549338920,148276103995101749480902656⟩
+theorem qOT:qMG.aEg:=⟨qUv,aAv.qJX.dLS,qQx,qUu,by decide+kernel⟩
+def qMH:a9d:=⟨aAv.qSd,qUy,4105,2019925433,901,3000,970,0,50,830,87131758711792584836079593091504,233863991549338920,162666171685702458881547648⟩
+theorem qOU:qMH.aEg:=⟨qUv,aAv.qJY.dLS,qQy,qUu,by decide+kernel⟩
+def qMI:a9d:=⟨aAv.qSe,qUy,4105,2019925433,901,3000,970,0,50,830,83474365479157694960442072415566,233863991549338920,183601198124788657550893056⟩
+theorem qOV:qMI.aEg:=⟨qUv,aAv.qJZ.dLS,qQz,qUu,by decide+kernel⟩
+def qMJ:a9d:=⟨aAv.qSf,qUy,4105,2019925433,901,3000,970,0,50,830,81908538805836013171607007183696,233863991549338920,191441062344769068800542720⟩
+theorem qOW:qMJ.aEg:=⟨qUv,aAv.qJ0.dLS,qQA,qUu,by decide+kernel⟩
+def qMK:a9d:=⟨aAv.qSg,qUy,4105,2019925433,901,3000,970,0,50,830,83377466632168443228755278914984,233863991549338920,253816256624084673428830464⟩
+theorem qOX:qMK.aEg:=⟨qUv,aAv.qJ1.dLS,qQB,qUu,by decide+kernel⟩
+def qML:a9d:=⟨aAv.qSh,qUy,4105,2019925433,901,3000,970,0,50,830,84898657398070543421801539096488,233863991549338920,265623338281483427682453312⟩
+theorem qOY:qML.aEg:=⟨qUv,aAv.qJ2.dLS,qQC,qUu,by decide+kernel⟩
+def qMM:a9d:=⟨aAv.qSi,qUy,4105,2019925433,901,3000,970,0,50,830,86106922293526234266683443438728,233863991549338920,259305198536535612000878592⟩
+theorem qOZ:qMM.aEg:=⟨qUv,aAv.qJ3.dLS,qQD,qUu,by decide+kernel⟩
+def qMN:a9d:=⟨aAv.qSj,qUy,4105,2019925433,901,3000,970,0,50,830,86198112269271094493790342764298,233863991549338920,269939641021038936176627136⟩
+theorem qO0:qMN.aEg:=⟨qUv,aAv.qJ4.dLS,qQE,qUu,by decide+kernel⟩
+def qMO:a9d:=⟨aAv.qSk,qUy,4105,2019925433,901,3000,970,0,50,830,86308046637391207662903638500512,233863991549338920,267091324206243243316515840⟩
+theorem qO1:qMO.aEg:=⟨qUv,aAv.qJ5.dLS,qQF,qUu,by decide+kernel⟩
+def qMP:a9d:=⟨aAv.qSl,qUy,4105,2019925433,901,3000,970,0,50,830,86435948041979622617690376914970,233863991549338920,265195483880555701692421760⟩
+theorem qO2:qMP.aEg:=⟨qUv,aAv.qJ6.dLS,qQG,qUu,by decide+kernel⟩
+def qMQ:a9d:=⟨aAv.qSm,qUy,4105,2019925433,901,3000,970,0,50,830,86505909966411915490119441435924,233863991549338920,260446469798635555701437440⟩
+theorem qO3:qMQ.aEg:=⟨qUv,aAv.qJ7.dLS,qQH,qUu,by decide+kernel⟩
+def qMR:a9d:=⟨aAv.qSn,qUy,4105,2019925433,901,3000,970,0,50,1050,86580733570193553990817427825082,233863991549338920,199602253886698825262876352⟩
+theorem qO4:qMR.aEg:=⟨qUv,aAv.na1.dLS,qQI,qUu,by decide+kernel⟩
+def qMS:a9d:=⟨aAv.qSo,qUy,4105,2019925433,901,3000,970,0,50,1050,88106875394966505975417714018804,233863991549338920,292503617859042920535990400⟩
+theorem qO5:qMS.aEg:=⟨qUv,aAv.qJ8.dLS,qQJ,qUu,by decide+kernel⟩
+theorem kDK:dQB 970 1336 0 50 830 1050 901 3000:=
+ ⟨(Row.extend 18 (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.extend 1 (Row.single qOy) (Row.single qOz)) (Row.extend 3 (Row.single qOA) (Row.single qOB))) (Row.extend 6 (Row.extend 5 (Row.single qOC) (Row.single qOD)) (Row.extend 7 (Row.single qOE) (Row.single qOF)))) (Row.extend 12 (Row.extend 10 (Row.extend 9 (Row.single qOG) (Row.single qOH)) (Row.extend 11 (Row.single qOI) (Row.single qOJ))) (Row.extend 14 (Row.extend 13 (Row.single qOK) (Row.single qOL)) (Row.extend 16 (Row.single qOM) (Row.single qON))))) (Row.extend 60 (Row.extend 32 (Row.extend 24 (Row.extend 20 (Row.single qOO) (Row.single qOP)) (Row.extend 28 (Row.single qOQ) (Row.single qOR))) (Row.extend 48 (Row.extend 40 (Row.single qOS) (Row.single qOT)) (Row.extend 56 (Row.single qOU) (Row.single qOV)))) (Row.extend 74 (Row.extend 68 (Row.extend 64 (Row.single qOW) (Row.single qOX)) (Row.extend 72 (Row.single qOY) (Row.single qOZ))) (Row.extend 78 (Row.extend 76 (Row.single qO0) (Row.single qO1)) (Row.extend 79 (Row.single qO2) (Row.single qO3)))))),
+  (Row.extend 90 (Row.single qO4) (Row.single qO5))⟩
+def qMT:a9d:=⟨aAv.qSp,qUz,4079,2019925433,901,3000,1000,0,0,830,265642368307605701249768818785984,233863991549338920,293143942133725798417367040⟩
+theorem qO6:qMT.aEg:=⟨qUw,aAv.qJ9.dLS,qQc,qUu,by decide+kernel⟩
+def qMU:a9d:=⟨aAv.qSq,qUz,4079,2019925433,901,3000,1000,0,0,830,252135600577974685264338202521318,233863991549338920,265928651857824650499809280⟩
+theorem qO7:qMU.aEg:=⟨qUw,aAv.qKa.dLS,qQd,qUu,by decide+kernel⟩
+def qMV:a9d:=⟨aAv.qSr,qUz,4079,2019925433,901,3000,1000,0,0,830,238628291337976012888876848781002,233863991549338920,245806470608866409513344000⟩
+theorem qO8:qMV.aEg:=⟨qUw,aAv.qKb.dLS,qQe,qUu,by decide+kernel⟩
+def qMW:a9d:=⟨aAv.qSs,qUz,4079,2019925433,901,3000,1000,0,0,830,234348860273209883027212817592336,233863991549338920,246753286219809396354170880⟩
+theorem qO9:qMW.aEg:=⟨qUw,aAv.qKc.dLS,qQf,qUu,by decide+kernel⟩
+def qMX:a9d:=⟨aAv.qSt,qUz,4079,2019925433,901,3000,1000,0,0,830,230069970718811409555579523879320,233863991549338920,253354572366319401060777984⟩
+theorem qPa:qMX.aEg:=⟨qUw,aAv.qKd.dLS,qQg,qUu,by decide+kernel⟩
+def qMY:a9d:=⟨aAv.qSu,qUz,4079,2019925433,901,3000,1000,0,0,830,225791081164412936083946230166304,233863991549338920,248907143366437173775269888⟩
+theorem qPb:qMY.aEg:=⟨qUw,aAv.qKe.dLS,qQh,qUu,by decide+kernel⟩
+def qMZ:a9d:=⟨aAv.qSv,qUz,4079,2019925433,901,3000,1000,0,0,830,221511650099646806222282198977638,233863991549338920,229325649878588612646683328⟩
+theorem qPc:qMZ.aEg:=⟨qUw,aAv.qKf.dLS,qQi,qUu,by decide+kernel⟩
+def qM0:a9d:=⟨aAv.qSw,qUz,4079,2019925433,901,3000,1000,0,0,830,218386177628356443516119728399122,233863991549338920,237775653484179669724269312⟩
+theorem qPd:qM0.aEg:=⟨qUw,aAv.qKg.dLS,qQj,qUu,by decide+kernel⟩
+def qM1:a9d:=⟨aAv.qSx,qUz,4079,2019925433,901,3000,1000,0,0,830,215260705157066080809957257820606,233863991549338920,246497939759539200239531712⟩
+theorem qPe:qM1.aEg:=⟨qUw,aAv.qKh.dLS,qQk,qUu,by decide+kernel⟩
+def qM2:a9d:=⟨aAv.qSy,qUz,4079,2019925433,901,3000,1000,0,0,830,212135232685775718103794787242090,233863991549338920,255342994129709840134783104⟩
+theorem qPf:qM2.aEg:=⟨qUw,aAv.qKi.dLS,qQl,qUu,by decide+kernel⟩
+def qM3:a9d:=⟨aAv.qSz,qUz,4079,2019925433,901,3000,1000,0,0,830,209009760214485355397632316663574,233863991549338920,264365319980394413037593280⟩
+theorem qPg:qM3.aEg:=⟨qUw,aAv.qKj.dLS,qQm,qUu,by decide+kernel⟩
+def qM4:a9d:=⟨aAv.qSA,qUz,4079,2019925433,901,3000,1000,0,0,830,193195616808270461491229316654258,233863991549338920,246172032268813103022314544⟩
+theorem qPh:qM4.aEg:=⟨qUw,aAv.qKk.dLS,qQn,qUu,by decide+kernel⟩
+def qM5:a9d:=⟨aAv.qSB,qUz,4079,2019925433,901,3000,1000,0,0,830,177381473402055567584826316644942,233863991549338920,225160822199122368783362880⟩
+theorem qPi:qM5.aEg:=⟨qUw,aAv.qKl.dLS,qQo,qUu,by decide+kernel⟩
+def qM6:a9d:=⟨aAv.qSC,qUz,4079,2019925433,901,3000,1000,0,0,830,161566788485473017288392579159976,233863991549338920,191047346805583981381263360⟩
+theorem qPj:qM6.aEg:=⟨qUw,aAv.qKm.dLS,qQp,qUu,by decide+kernel⟩
+def qM7:a9d:=⟨aAv.qSD,qUz,4079,2019925433,901,3000,1000,0,0,830,145752645079258123381989579150660,233863991549338920,178715839600813328912165760⟩
+theorem qPk:qM7.aEg:=⟨qUw,aAv.qKn.dLS,qQq,qUu,by decide+kernel⟩
+def qM8:a9d:=⟨aAv.qSE,qUz,4079,2019925433,901,3000,1000,0,0,830,132580656127661076986808961710978,233863991549338920,176407889354126796029472000⟩
+theorem qPl:qM8.aEg:=⟨qUw,aAv.qKo.dLS,qQr,qUu,by decide+kernel⟩
+def qM9:a9d:=⟨aAv.qSF,qUz,4079,2019925433,901,3000,1000,0,0,830,119408667176064030591628344271296,233863991549338920,166063398732788381403664384⟩
+theorem qPm:qM9.aEg:=⟨qUw,aAv.qKp.dLS,qQs,qUu,by decide+kernel⟩
+def qNa:a9d:=⟨aAv.qSG,qUz,4079,2019925433,901,3000,1000,0,0,830,106244628561792699364224830524596,233863991549338920,167772340704505602428396160⟩
+theorem qPn:qNa.aEg:=⟨qUw,aAv.qKq.dLS,qQt,qUu,by decide+kernel⟩
+def qNb:a9d:=⟨aAv.qSH,qUz,4079,2019925433,901,3000,1000,0,0,830,98595140444998643058061373635956,233863991549338920,178498634477850731731667200⟩
+theorem qPo:qNb.aEg:=⟨qUw,aAv.qKr.dLS,qQu,qUu,by decide+kernel⟩
+def qNc:a9d:=⟨aAv.qSI,qUz,4079,2019925433,901,3000,1000,0,0,830,91512037526551268237188379465892,233863991549338920,193143842572648340190953984⟩
+theorem qPp:qNc.aEg:=⟨qUw,aAv.qKs.dLS,qQv,qUu,by decide+kernel⟩
+def qNd:a9d:=⟨aAv.qSJ,qUz,4079,2019925433,901,3000,1000,0,0,830,86170221647538851816630591793828,233863991549338920,217104693640285476548754432⟩
+theorem qPq:qNd.aEg:=⟨qUw,aAv.qKt.dLS,qQw,qUu,by decide+kernel⟩
+def qNe:a9d:=⟨aAv.qSK,qUz,4079,2019925433,901,3000,1000,0,0,830,77860549081838250703148041242432,233863991549338920,235905073410310960773527424⟩
+theorem qPr:qNe.aEg:=⟨qUw,aAv.qKu.dLS,qQx,qUu,by decide+kernel⟩
+def qNf:a9d:=⟨aAv.qSL,qUz,4079,2019925433,901,3000,1000,0,0,830,87131758711792584836079593091504,233863991549338920,279891610739233982499935232⟩
+theorem qPs:qNf.aEg:=⟨qUw,aAv.qKv.dLS,qQy,qUu,by decide+kernel⟩
+def qNg:a9d:=⟨aAv.qSM,qUz,4079,2019925433,901,3000,1000,0,0,830,83474365479157694960442072415566,233863991549338920,317854841536434812500875600⟩
+theorem qPt:qNg.aEg:=⟨qUw,aAv.qKw.dLS,qQz,qUu,by decide+kernel⟩
+def qNh:a9d:=⟨aAv.qSN,qUz,4079,2019925433,901,3000,1000,0,0,830,81908538805836013171607007183696,233863991549338920,317426638619701082249131200⟩
+theorem qPu:qNh.aEg:=⟨qUw,aAv.qKx.dLS,qQA,qUu,by decide+kernel⟩
+def qNi:a9d:=⟨aAv.qSO,qUz,4079,2019925433,901,3000,1000,0,0,830,83377466632168443228755278914984,233863991549338920,339411179476612026916070400⟩
+theorem qPv:qNi.aEg:=⟨qUw,aAv.qKy.dLS,qQB,qUu,by decide+kernel⟩
+def qNj:a9d:=⟨aAv.qSP,qUz,4079,2019925433,901,3000,1000,0,0,830,84898657398070543421801539096488,233863991549338920,331098560034384629066025600⟩
+theorem qPw:qNj.aEg:=⟨qUw,aAv.qKz.dLS,qQC,qUu,by decide+kernel⟩
+def qNk:a9d:=⟨aAv.qSR,qUz,4079,2019925433,901,3000,1000,0,0,830,86106922293526234266683443438728,233863991549338920,351345435777486120106160640⟩
+theorem qPx:qNk.aEg:=⟨qUw,aAv.qKA.dLS,qQD,qUu,by decide+kernel⟩
+def qNl:a9d:=⟨aAv.qSS,qUz,4079,2019925433,901,3000,1000,0,0,830,86198112269271094493790342764298,233863991549338920,372851791063533027850579968⟩
+theorem qPy:qNl.aEg:=⟨qUw,aAv.qKB.dLS,qQE,qUu,by decide+kernel⟩
+def qNm:a9d:=⟨aAv.qST,qUz,4079,2019925433,901,3000,1000,0,0,830,86308046637391207662903638500512,233863991549338920,343680544155081315804386688⟩
+theorem qPz:qNm.aEg:=⟨qUw,aAv.qKC.dLS,qQF,qUu,by decide+kernel⟩
+def qNn:a9d:=⟨aAv.qSV,qUz,4079,2019925433,901,3000,1000,0,0,830,86435948041979622617690376914970,233863991549338920,369177061794089365738823680⟩
+theorem qPA:qNn.aEg:=⟨qUw,aAv.qKE.dLS,qQG,qUu,by decide+kernel⟩
+def qNo:a9d:=⟨aAv.qSW,qUz,4079,2019925433,901,3000,1000,0,0,830,86505909966411915490119441435924,233863991549338920,371979379153663590019989504⟩
+theorem qPB:qNo.aEg:=⟨qUw,aAv.qKF.dLS,qQH,qUu,by decide+kernel⟩
+def qNp:a9d:=⟨aAv.qSX,qUz,4079,2019925433,901,3000,1000,0,0,1050,86580733570193553990817427825082,233863991549338920,315900743908489639564572864⟩
+theorem qPC:qNp.aEg:=⟨qUw,aAv.qKG.dLS,qQI,qUu,by decide+kernel⟩
+def qNq:a9d:=⟨aAv.qSY,qUz,4079,2019925433,901,3000,1000,0,0,1050,88106875394966505975417714018804,233863991549338920,341602470132606650408208768⟩
+theorem qPD:qNq.aEg:=⟨qUw,aAv.qKH.dLS,qQJ,qUu,by decide+kernel⟩
+theorem kDL:dQB 1000 1861 0 0 830 1050 901 3000:=
+ ⟨(Row.extend 18 (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.extend 1 (Row.single qO6) (Row.single qO7)) (Row.extend 3 (Row.single qO8) (Row.single qO9))) (Row.extend 6 (Row.extend 5 (Row.single qPa) (Row.single qPb)) (Row.extend 7 (Row.single qPc) (Row.single qPd)))) (Row.extend 12 (Row.extend 10 (Row.extend 9 (Row.single qPe) (Row.single qPf)) (Row.extend 11 (Row.single qPg) (Row.single qPh))) (Row.extend 14 (Row.extend 13 (Row.single qPi) (Row.single qPj)) (Row.extend 16 (Row.single qPk) (Row.single qPl))))) (Row.extend 60 (Row.extend 32 (Row.extend 24 (Row.extend 20 (Row.single qPm) (Row.single qPn)) (Row.extend 28 (Row.single qPo) (Row.single qPp))) (Row.extend 48 (Row.extend 40 (Row.single qPq) (Row.single qPr)) (Row.extend 56 (Row.single qPs) (Row.single qPt)))) (Row.extend 74 (Row.extend 68 (Row.extend 64 (Row.single qPu) (Row.single qPv)) (Row.extend 72 (Row.single qPw) (Row.single qPx))) (Row.extend 78 (Row.extend 76 (Row.single qPy) (Row.single qPz)) (Row.extend 79 (Row.single qPA) (Row.single qPB)))))),
+  (Row.extend 90 (Row.single qPC) (Row.single qPD))⟩
+def qNr:a9d:=⟨aAv.qS8,qUA,3671,2019925433,901,3000,1468,0,0,830,265642368307605701249768818785984,233863991549338920,879308734369262669629405440⟩
+theorem qPE:qNr.aEg:=⟨qUx,aAv.qKR.dLS,qQc,qUu,by decide+kernel⟩
+def qNs:a9d:=⟨aAv.qS9,qUA,3671,2019925433,901,3000,1468,0,0,830,252135600577974685264338202521318,233863991549338920,844212157632268694676420864⟩
+theorem qPF:qNs.aEg:=⟨qUx,aAv.qKS.dLS,qQd,qUu,by decide+kernel⟩
+def qNt:a9d:=⟨aAv.qTb,qUA,3671,2019925433,901,3000,1468,0,0,830,238628291337976012888876848781002,233863991549338920,823809941100303733876667904⟩
+theorem qPG:qNt.aEg:=⟨qUx,aAv.qKU.dLS,qQe,qUu,by decide+kernel⟩
+def qNu:a9d:=⟨aAv.qTc,qUA,3671,2019925433,901,3000,1468,0,0,830,234348860273209883027212817592336,233863991549338920,858401575896506950423452672⟩
+theorem qPH:qNu.aEg:=⟨qUx,aAv.qKV.dLS,qQf,qUu,by decide+kernel⟩
+def qNv:a9d:=⟨aAv.qTd,qUA,3671,2019925433,901,3000,1468,0,0,830,230069970718811409555579523879320,233863991549338920,866118385046492333370418176⟩
+theorem qPI:qNv.aEg:=⟨qUx,aAv.qKW.dLS,qQg,qUu,by decide+kernel⟩
+def qNw:a9d:=⟨aAv.qTe,qUA,3671,2019925433,901,3000,1468,0,0,830,225791081164412936083946230166304,233863991549338920,886155501716744093143110144⟩
+theorem qPJ:qNw.aEg:=⟨qUx,aAv.qKX.dLS,qQh,qUu,by decide+kernel⟩
+def qNx:a9d:=⟨aAv.qTf,qUA,3671,2019925433,901,3000,1468,0,0,830,221511650099646806222282198977638,233863991549338920,906352147122891811119656448⟩
+theorem qPK:qNx.aEg:=⟨qUx,aAv.qKY.dLS,qQi,qUu,by decide+kernel⟩
+def qNy:a9d:=⟨aAv.qTg,qUA,3671,2019925433,901,3000,1468,0,0,830,218386177628356443516119728399122,233863991549338920,901912036613186858660502272⟩
+theorem qPL:qNy.aEg:=⟨qUx,aAv.qKZ.dLS,qQj,qUu,by decide+kernel⟩
+def qNz:a9d:=⟨aAv.qTh,qUA,3671,2019925433,901,3000,1468,0,0,830,215260705157066080809957257820606,233863991549338920,721128525573913468340218848⟩
+theorem qPM:qNz.aEg:=⟨qUx,aAv.qK0.dLS,qQk,qUu,by decide+kernel⟩
+def qNA:a9d:=⟨aAv.qTi,qUA,3671,2019925433,901,3000,1468,0,0,830,212135232685775718103794787242090,233863991549338920,758389705838143494441868224⟩
+theorem qPN:qNA.aEg:=⟨qUx,aAv.qK1.dLS,qQl,qUu,by decide+kernel⟩
+def qNB:a9d:=⟨aAv.qTj,qUA,3671,2019925433,901,3000,1468,0,0,830,209009760214485355397632316663574,233863991549338920,796337247092422209492207744⟩
+theorem qPO:qNB.aEg:=⟨qUx,aAv.qK2.dLS,qQm,qUu,by decide+kernel⟩
+def qNC:a9d:=⟨aAv.qTk,qUA,3671,2019925433,901,3000,1468,0,0,830,193195616808270461491229316654258,233863991549338920,746496114908360684803030272⟩
+theorem qPP:qNC.aEg:=⟨qUx,aAv.qK3.dLS,qQn,qUu,by decide+kernel⟩
+def qND:a9d:=⟨aAv.qTm,qUA,3671,2019925433,901,3000,1468,0,0,830,177381473402055567584826316644942,233863991549338920,711416887894541106782751168⟩
+theorem qPQ:qND.aEg:=⟨qUx,aAv.qK5.dLS,qQo,qUu,by decide+kernel⟩
+def qNE:a9d:=⟨aAv.qTn,qUA,3671,2019925433,901,3000,1468,0,0,830,161566788485473017288392579159976,233863991549338920,651804922340518326163421184⟩
+theorem qPR:qNE.aEg:=⟨qUx,aAv.qK6.dLS,qQp,qUu,by decide+kernel⟩
+def qNG:a9d:=⟨aAv.qTo,qUA,3671,2019925433,901,3000,1468,0,0,830,145752645079258123381989579150660,233863991549338920,657395105542614935128916352⟩
+theorem qPS:qNG.aEg:=⟨qUx,aAv.qK7.dLS,qQq,qUu,by decide+kernel⟩
+def qNH:a9d:=⟨aAv.qTp,qUA,3671,2019925433,901,3000,1468,0,0,830,132580656127661076986808961710978,233863991549338920,653859583725923837162370720⟩
+theorem qPT:qNH.aEg:=⟨qUx,aAv.qK8.dLS,qQr,qUu,by decide+kernel⟩
+def qNI:a9d:=⟨aAv.qTq,qUA,3671,2019925433,901,3000,1468,0,0,830,119408667176064030591628344271296,233863991549338920,615091904461648794983731968⟩
+theorem qPU:qNI.aEg:=⟨qUx,aAv.qK9.dLS,qQs,qUu,by decide+kernel⟩
+def qNJ:a9d:=⟨aAv.qTr,qUA,3671,2019925433,901,3000,1468,0,0,830,106244628561792699364224830524596,233863991549338920,491003829286541055377173440⟩
+theorem qPV:qNJ.aEg:=⟨qUx,aAv.qLa.dLS,qQt,qUu,by decide+kernel⟩
+def qNK:a9d:=⟨aAv.qTs,qUA,3671,2019925433,901,3000,1468,0,0,830,98595140444998643058061373635956,233863991549338920,640393876981665241519169088⟩
+theorem qPW:qNK.aEg:=⟨qUx,aAv.qLb.dLS,qQu,qUu,by decide+kernel⟩
+def qNL:a9d:=⟨aAv.qTt,qUA,3671,2019925433,901,3000,1468,0,0,830,91512037526551268237188379465892,233863991549338920,631385370867906044771910912⟩
+theorem qPX:qNL.aEg:=⟨qUx,aAv.qLc.dLS,qQv,qUu,by decide+kernel⟩
+def qNM:a9d:=⟨aAv.qTu,qUA,3671,2019925433,901,3000,1468,0,0,830,86170221647538851816630591793828,233863991549338920,686758817837649145035798528⟩
+theorem qPY:qNM.aEg:=⟨qUx,aAv.qLd.dLS,qQw,qUu,by decide+kernel⟩
+def qNN:a9d:=⟨aAv.qTv,qUA,3671,2019925433,901,3000,1468,0,0,830,77860549081838250703148041242432,233863991549338920,751414756711341747610675872⟩
+theorem qPZ:qNN.aEg:=⟨qUx,aAv.qLe.dLS,qQx,qUu,by decide+kernel⟩
+def qNO:a9d:=⟨aAv.qTx,qUA,3671,2019925433,901,3000,1468,0,0,830,87131758711792584836079593091504,233863991549338920,839400039139933265795970048⟩
+theorem qP0:qNO.aEg:=⟨qUx,aAv.qLg.dLS,qQy,qUu,by decide+kernel⟩
+def qNP:a9d:=⟨aAv.qTy,qUA,3671,2019925433,901,3000,1468,0,0,830,83474365479157694960442072415566,233863991549338920,818242530586990802748389376⟩
+theorem qP1:qNP.aEg:=⟨qUx,aAv.qLh.dLS,qQz,qUu,by decide+kernel⟩
+def qNQ:a9d:=⟨aAv.qTz,qUA,3671,2019925433,901,3000,1468,0,0,830,81908538805836013171607007183696,233863991549338920,862241734393710712277293440⟩
+theorem qP2:qNQ.aEg:=⟨qUx,aAv.qLi.dLS,qQA,qUu,by decide+kernel⟩
+def qNR:a9d:=⟨aAv.qTA,qUA,3671,2019925433,901,3000,1468,0,0,830,83377466632168443228755278914984,233863991549338920,916143263448946779243737088⟩
+theorem qP3:qNR.aEg:=⟨qUx,aAv.qLj.dLS,qQB,qUu,by decide+kernel⟩
+def qNS:a9d:=⟨aAv.qTB,qUA,3671,2019925433,901,3000,1468,0,0,830,84898657398070543421801539096488,233863991549338920,944825272797953088152786880⟩
+theorem qP4:qNS.aEg:=⟨qUx,aAv.qLk.dLS,qQC,qUu,by decide+kernel⟩
+def qNT:a9d:=⟨aAv.qTC,qUA,3671,2019925433,901,3000,1468,0,0,830,86106922293526234266683443438728,233863991549338920,948297724620283179070981632⟩
+theorem qP5:qNT.aEg:=⟨qUx,aAv.qLl.dLS,qQD,qUu,by decide+kernel⟩
+def qNU:a9d:=⟨aAv.qTD,qUA,3671,2019925433,901,3000,1468,0,0,830,86198112269271094493790342764298,233863991549338920,962874877514109010118085312⟩
+theorem qP6:qNU.aEg:=⟨qUx,aAv.qLm.dLS,qQE,qUu,by decide+kernel⟩
+def qNV:a9d:=⟨aAv.qTE,qUA,3671,2019925433,901,3000,1468,0,0,830,86308046637391207662903638500512,233863991549338920,978032352312443683968820992⟩
+theorem qP7:qNV.aEg:=⟨qUx,aAv.qLn.dLS,qQF,qUu,by decide+kernel⟩
+def qNW:a9d:=⟨aAv.qTF,qUA,3671,2019925433,901,3000,1468,0,0,830,86435948041979622617690376914970,233863991549338920,956331706679776704013934400⟩
+theorem qP8:qNW.aEg:=⟨qUx,aAv.qLo.dLS,qQG,qUu,by decide+kernel⟩
+def qNX:a9d:=⟨aAv.qTG,qUA,3671,2019925433,901,3000,1468,0,0,830,86505909966411915490119441435924,233863991549338920,964120747377303880764019200⟩
+theorem qP9:qNX.aEg:=⟨qUx,aAv.qLp.dLS,qQH,qUu,by decide+kernel⟩
+def qNY:a9d:=⟨aAv.qTI,qUA,3671,2019925433,901,3000,1468,0,0,1050,86580733570193553990817427825082,233863991549338920,885991166219204044182759744⟩
+theorem qQa:qNY.aEg:=⟨qUx,aAv.qLr.dLS,qQI,qUu,by decide+kernel⟩
+def qNZ:a9d:=⟨aAv.qTJ,qUA,3671,2019925433,901,3000,1468,0,0,1050,88106875394966505975417714018804,233863991549338920,953447696257347764788058496⟩
+theorem qQb:qNZ.aEg:=⟨qUx,aAv.qLs.dLS,qQJ,qUu,by decide+kernel⟩
+theorem kDM:dQB 1468 5588 0 0 830 1050 901 3000:=
+ ⟨(Row.extend 18 (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.extend 1 (Row.single qPE) (Row.single qPF)) (Row.extend 3 (Row.single qPG) (Row.single qPH))) (Row.extend 6 (Row.extend 5 (Row.single qPI) (Row.single qPJ)) (Row.extend 7 (Row.single qPK) (Row.single qPL)))) (Row.extend 12 (Row.extend 10 (Row.extend 9 (Row.single qPM) (Row.single qPN)) (Row.extend 11 (Row.single qPO) (Row.single qPP))) (Row.extend 14 (Row.extend 13 (Row.single qPQ) (Row.single qPR)) (Row.extend 16 (Row.single qPS) (Row.single qPT))))) (Row.extend 60 (Row.extend 32 (Row.extend 24 (Row.extend 20 (Row.single qPU) (Row.single qPV)) (Row.extend 28 (Row.single qPW) (Row.single qPX))) (Row.extend 48 (Row.extend 40 (Row.single qPY) (Row.single qPZ)) (Row.extend 56 (Row.single qP0) (Row.single qP1)))) (Row.extend 74 (Row.extend 68 (Row.extend 64 (Row.single qP2) (Row.single qP3)) (Row.extend 72 (Row.single qP4) (Row.single qP5))) (Row.extend 78 (Row.extend 76 (Row.single qP6) (Row.single qP7)) (Row.extend 79 (Row.single qP8) (Row.single qP9)))))),
+  (Row.extend 90 (Row.single qQa) (Row.single qQb))⟩
+end ahk.Geo.ahm.ahl.dQA
+end
+section
+namespace ahk.Geo.ahm.ahl.dQA
+open baw.avW.Mixed.dQE
+theorem q40:dQV 52000 17068=54041066286024870 :=Kq
+private theorem q4C:hIS 52000 17068 1977094433 5 3001 3072 81449764499195002927996416 109124830235164974296941684224:=
+ hIS.extend (hIS.zero 52000 17068 1977094433 5 3001) 3072 81449764499195002927996416 109124830235164974296941684224 Kq Kq
+private theorem q4D:hIS 52000 17068 1977094433 5 3001 3200 83602752972773336739305280 115876801585489352718457442880:=
+ hIS.extend q4C 128 2152988473578333811308864 6751971350324378421515758656 Kq Kq
+private theorem q4E:hIS 52000 17068 1977094433 5 3001 3250 84421588337845581691603800 118517903657682876506069749800:=
+ hIS.extend q4D 50 818835365072244952298520 2641102072193523787612306920 Kq Kq
+private theorem q4F:hIS 52000 17068 1977094433 5 3001 3339 85848798613029237653564736 123220275312449481961148737056:=
+ hIS.extend q4E 89 1427210275183655961960936 4702371654766605455078987256 Kq Kq
+private theorem q4G:hIS 52000 17068 1977094433 5 3001 3385 86571414783279146653531020 125650033181863309826383714884:=
+ hIS.extend q4F 46 722616170249908999966284 2429757869413827865234977828 Kq Kq
+private theorem q4H:hIS 52000 17068 1977094433 5 3001 3431 87283895643767929960760922 128078485530377991548210368812:=
+ hIS.extend q4G 46 712480860488783307229902 2428452348514681721826653928 Kq Kq
+private theorem q4I:hIS 52000 17068 1977094433 5 3001 3439 87406777280958275321555526 128500645195674583454967979896:=
+ hIS.extend q4H 8 122881637190345360794604 422159665296591906757611084 Kq Kq
+private theorem q4J:hIS 52000 17068 1977094433 5 3001 3479 88016643419722894720572642 130610451929787534562168879332:=
+ hIS.extend q4I 40 609866138764619399017116 2109806734112951107200899436 Kq Kq
+private theorem q4K:hIS 52000 17068 1977094433 5 3001 3524 88693747629049578066378210 132981635314482571477324985220:=
+ hIS.extend q4J 45 677104209326683345805568 2371183384695036915156105888 Kq Kq
+private theorem q4L:hIS 52000 17068 1977094433 5 3001 3582 89552538574425076912663950 136033273542483222606786170448:=
+ hIS.extend q4K 58 858790945375498846285740 3051638228000651129461185228 Kq Kq
+private theorem q4M:hIS 52000 17068 1977094433 5 3001 3610 89961562981662281417828844 137504321418672666098079195924:=
+ hIS.extend q4L 28 409024407237204505164894 1471047876189443491293025476 Kq Kq
+private theorem q4N:hIS 52000 17068 1977094433 5 3001 3670 90825957379110302097899418 140651067146519150475858011628:=
+ hIS.extend q4M 60 864394397448020680070574 3146745727846484377778815704 Kq Kq
+private theorem q4O:hIS 52000 17068 1977094433 5 3001 3760 92092000596701557298702904 145354777695956541775460648184:=
+ hIS.extend q4N 90 1266043217591255200803486 4703710549437391299602636556 Kq Kq
+private theorem q4P:hIS 52000 17068 1977094433 5 3001 3900 93989905012012727775263310 152623695814975542923870279760:=
+ hIS.extend q4O 140 1897904415311170476560406 7268918119019001148409631576 Kq Kq
+private theorem q4Q:hIS 52000 17068 1977094433 5 3001 4062 96080199968940572794006782 160944694660192947242599116000:=
+ hIS.extend q4P 162 2090294956927845018743472 8320998845217404318728836240 Kq Kq
+private theorem q4R:hIS 52000 17068 1977094433 5 3001 4376 99821491341724003287445596 176720594197994785970911651860:=
+ hIS.extend q4Q 314 3741291372783430493438814 15775899537801838728312535860 Kq Kq
+private theorem q4S:hIS 52000 17068 1977094433 5 3001 4558 101810911497409413150359094 185606391375555689165052376584:=
+ hIS.extend q4R 182 1989420155685409862913498 8885797177560903194140724724 Kq Kq
+private theorem q4T:hIS 52000 17068 1977094433 5 3001 4742 103694843833095024407210994 194365693700644761221283930132:=
+ hIS.extend q4S 184 1883932335685611256851900 8759302325089072056231553548 Kq Kq
+private theorem q4U:hIS 52000 17068 1977094433 5 3001 5773 112111049529670016572559766 238322361115380903492852189864:=
+ hIS.extend q4T 1031 8416205696574992165348772 43956667414736142271568259732 Kq Kq
+private theorem q4V:hIS 52000 17068 1977094433 5 3001 6258 114969461487027084703725624 255492989804596506597832272264:=
+ hIS.extend q4U 485 2858411957357068131165858 17170628689215603104980082400 Kq Kq
+private theorem q4W:hIS 52000 17068 1977094433 5 3001 6518 116252261161868249341631658 263684583211264399381556781468:=
+ hIS.extend q4V 260 1282799674841164637906034 8191593406667892783724509204 Kq Kq
+private theorem q4X:hIS 52000 17068 1977094433 5 3001 7259 119072669043903840338126904 283042469321243227750263418584:=
+ hIS.extend q4W 741 2820407882035590996495246 19357886109978828368706637116 Kq Kq
+private theorem q4Y:hIS 52000 17068 1977094433 5 3001 7561 119909493541594115000723124 289239605323825175232705609804:=
+ hIS.extend q4X 302 836824497690274662596220 6197136002581947482442191220 Kq Kq
+private theorem q4Z:hIS 52000 17068 1977094433 5 3001 9002 121992304634648566572709584 306154659537902496665036917404:=
+ hIS.extend q4Y 1441 2082811093054451571986460 16915054214077321432331307600 Kq Kq
+private theorem q4B:hIS 52000 17068 1977094433 5 3001 10401 122208375285018022527125232 308162676905873044787884538424:=
+ hIS.extend q4Z 1399 216070650369455954415648 2008017367970548122847621020 Kq Kq
+theorem q1n:aaE 52000 17068 1977094433 342646 5 3001 1 10401=41566048281004412302041467705448:=hIS.close q4B Kq
+theorem q1o:aaE 52000 17068 1977094433 327876 5 3001 2 10401=39452867901138823064527943490384:=hIS.close q4B Kq
+theorem q1p:aaE 52000 17068 1977094433 313107 5 3001 3 10401=37339809729648518845036946400552:=hIS.close q4B Kq
+theorem q1q:aaE 52000 17068 1977094433 310153 5 3001 4 10401=36670643512150702561703933926800:=hIS.close q4B Kq
+theorem q1r:aaE 52000 17068 1977094433 307199 5 3001 5 10401=36001477294652886278370921453048:=hIS.close q4B Kq
+theorem q1s:aaE 52000 17068 1977094433 304246 5 3001 6 10401=35332433285530355013060436104528:=hIS.close q4B Kq
+theorem q1t:aaE 52000 17068 1977094433 301292 5 3001 7 10401=34663267068032538729727423630776:=hIS.close q4B Kq
+theorem q1u:aaE 52000 17068 1977094433 299815 5 3001 8 10401=34174602620830694065666975124688:=hIS.close q4B Kq
+theorem q1v:aaE 52000 17068 1977094433 298338 5 3001 9 10401=33685938173628849401606526618600:=hIS.close q4B Kq
+theorem q1w:aaE 52000 17068 1977094433 296861 5 3001 10 10401=33197273726427004737546078112512:=hIS.close q4B Kq
+theorem q1x:aaE 52000 17068 1977094433 295384 5 3001 11 10401=32708609279225160073485629606424:=hIS.close q4B Kq
+theorem q1y:aaE 52000 17068 1977094433 277661 5 3001 12 10401=30234547567142912615449504581264:=hIS.close q4B Kq
+theorem q1z:aaE 52000 17068 1977094433 259938 5 3001 13 10401=27760485855060665157413379556104:=hIS.close q4B Kq
+theorem q1A:aaE 52000 17068 1977094433 224492 5 3001 15 10401=22812362430896170241341129505784:=hIS.close q4B Kq
+theorem q1B:aaE 52000 17068 1977094433 212677 5 3001 17 10401=20752145123091936215607375812856:=hIS.close q4B Kq
+theorem q1C:aaE 52000 17068 1977094433 200861 5 3001 19 10401=18691805606912417171851094994696:=hIS.close q4B Kq
+theorem q1D:aaE 52000 17068 1977094433 189046 5 3001 21 9003=16632909371665820486338680751380:=hIS.close q4Z Kq
+theorem q1E:aaE 52000 17068 1977094433 189046 5 3001 25 7562=15437419982968571683609063454604:=hIS.close q4Y Kq
+theorem q1F:aaE 52000 17068 1977094433 189046 5 3001 29 6519=14330172050479877482972951755696:=hIS.close q4W Kq
+theorem q1G:aaE 52000 17068 1977094433 190523 5 3001 33 5774=13495095572733750752189682032106:=hIS.close q4U Kq
+theorem q1d:aaE 52000 17068 1977094433 194461 5 3001 41 4743=12195609584901056331178015968822:=hIS.close q4T Kq
+theorem q1e:aaE 52000 17068 1977094433 223384 5 3001 49 4559=13648215476535075578092249401480:=hIS.close q4S Kq
+theorem q1f:aaE 52000 17068 1977094433 231581 5 3001 57 4063=13076501193376228795380734970342:=hIS.close q4Q Kq
+theorem q1g:aaE 52000 17068 1977094433 244430 5 3001 65 3761=13061987155614586435117008692760:=hIS.close q4O Kq
+theorem q1h:aaE 52000 17068 1977094433 253292 5 3001 69 3671=13300564763359785256146936581724:=hIS.close q4N Kq
+theorem q1i:aaE 52000 17068 1977094433 261528 5 3001 73 3583=13490067339690966264519787072896:=hIS.close q4L Kq
+theorem q1j:aaE 52000 17068 1977094433 267891 5 3001 77 3480=13521861823759345828301921929458:=hIS.close q4J Kq
+theorem q1k:aaE 52000 17068 1977094433 271072 5 3001 79 3432=13542019803047598978014765512236:=hIS.close q4H Kq
+theorem q1l:aaE 52000 17068 1977094433 274253 5 3001 81 3386=13564817530827727711233761922456:=hIS.close q4G Kq
+theorem q1m:aaE 52000 17068 1977094433 291249 5 3001 91 3201=13804429256287730454606296192640:=hIS.close q4D Kq
+theorem q1R:aaE 52000 17068 1977094433 383764 5 3001 1 10401=46591012255973783352311802994824:=hIS.close q4B Kq
+def b80:a9d:=⟨aAv.q4h,q44,2845,1977094433,3001,6000,1165,883,0,830,46591012255973783352311802994824,54041066286024870,38308159500745580782824204⟩
+theorem c80:b80.aEg:=⟨q41,aAv.qWH.dLS,q1R,q40,by decide+kernel⟩
+theorem q1S:aaE 52000 17068 1977094433 367221 5 3001 2 10401=44261156426727857160857685743424:=hIS.close q4B Kq
+def b81:a9d:=⟨aAv.q4i,q44,2845,1977094433,3001,6000,1165,883,0,830,44261156426727857160857685743424,54041066286024870,34815299770129523133471396⟩
+theorem c81:b81.aEg:=⟨q41,aAv.qWI.dLS,q1S,q40,by decide+kernel⟩
+theorem q1T:aaE 52000 17068 1977094433 350680 5 3001 3 10401=41931545014232501005448622742488:=hIS.close q4B Kq
+def b82:a9d:=⟨aAv.q4j,q44,2845,1977094433,3001,6000,1165,883,0,830,41931545014232501005448622742488,54041066286024870,32366582589054140871719040⟩
+theorem c82:b82.aEg:=⟨q41,aAv.qWJ.dLS,q1T,q40,by decide+kernel⟩
+theorem q1U:aaE 52000 17068 1977094433 347371 5 3001 4 10401=41218994823508503324118480811376:=hIS.close q4B Kq
+def b83:a9d:=⟨aAv.q4k,q44,2845,1977094433,3001,6000,1165,883,0,830,41218994823508503324118480811376,54041066286024870,32196664494348433436887104⟩
+theorem c83:b83.aEg:=⟨q41,aAv.qWK.dLS,q1U,q40,by decide+kernel⟩
+theorem q1V:aaE 52000 17068 1977094433 344063 5 3001 5 10401=40506566841159790660810866005496:=hIS.close q4B Kq
+def b84:a9d:=⟨aAv.q4l,q44,2845,1977094433,3001,6000,1165,883,0,830,40506566841159790660810866005496,54041066286024870,32364244243533119432068008⟩
+theorem c84:b84.aEg:=⟨q41,aAv.qWL.dLS,q1V,q40,by decide+kernel⟩
+theorem q1W:aaE 52000 17068 1977094433 340756 5 3001 6 10401=39794261067186363015525778324848:=hIS.close q4B Kq
+def b85:a9d:=⟨aAv.q4m,q44,2845,1977094433,3001,6000,1165,883,0,830,39794261067186363015525778324848,54041066286024870,31586919749257425396514752⟩
+theorem c85:b85.aEg:=⟨q41,aAv.qWM.dLS,q1W,q40,by decide+kernel⟩
+theorem q1X:aaE 52000 17068 1977094433 337447 5 3001 7 10401=39081710876462365334195636393736:=hIS.close q4B Kq
+def b86:a9d:=⟨aAv.q4n,q44,2845,1977094433,3001,6000,1165,883,0,830,39081710876462365334195636393736,54041066286024870,30265124408915352319940832⟩
+theorem c86:b86.aEg:=⟨q41,aAv.qWN.dLS,q1X,q40,by decide+kernel⟩
+theorem q1Y:aaE 52000 17068 1977094433 335793 5 3001 8 10401=38571415546835072480147886721584:=hIS.close q4B Kq
+def b87:a9d:=⟨aAv.q4o,q44,2845,1977094433,3001,6000,1165,883,0,830,38571415546835072480147886721584,54041066286024870,31294592388914395279039800⟩
+theorem c87:b87.aEg:=⟨q41,aAv.qWO.dLS,q1Y,q40,by decide+kernel⟩
+theorem q1Z:aaE 52000 17068 1977094433 334139 5 3001 9 10401=38061120217207779626100137049432:=hIS.close q4B Kq
+def b88:a9d:=⟨aAv.q4p,q44,2845,1977094433,3001,6000,1165,883,0,830,38061120217207779626100137049432,54041066286024870,32269047147131963925388800⟩
+theorem c88:b88.aEg:=⟨q41,aAv.qWP.dLS,q1Z,q40,by decide+kernel⟩
+theorem q10:aaE 52000 17068 1977094433 296861 5 3001 10 10401=33197273726427004737546078112512:=hIS.close q4B Kq
+def b89:a9d:=⟨aAv.q4q,q44,2845,1977094433,3001,6000,1165,883,0,830,33197273726427004737546078112512,54041066286024870,25302051373169419086320802⟩
+theorem c89:b89.aEg:=⟨q41,aAv.qWQ.dLS,q10,q40,by decide+kernel⟩
+theorem q11:aaE 52000 17068 1977094433 295384 5 3001 11 10401=32708609279225160073485629606424:=hIS.close q4B Kq
+def b90:a9d:=⟨aAv.q4r,q44,2845,1977094433,3001,6000,1165,883,0,830,32708609279225160073485629606424,54041066286024870,25019620870599438082551168⟩
+theorem c90:b90.aEg:=⟨q41,aAv.qWR.dLS,q11,q40,by decide+kernel⟩
+theorem q12:aaE 52000 17068 1977094433 277661 5 3001 12 10401=30234547567142912615449504581264:=hIS.close q4B Kq
+def b91:a9d:=⟨aAv.q4s,q44,2845,1977094433,3001,6000,1165,883,0,830,30234547567142912615449504581264,54041066286024870,24396513794835877747918080⟩
+theorem c91:b91.aEg:=⟨q41,aAv.qWS.dLS,q12,q40,by decide+kernel⟩
+theorem q13:aaE 52000 17068 1977094433 291131 5 3001 13 10401=31572531705326232334101996917880:=hIS.close q4B Kq
+def b92:a9d:=⟨aAv.q4t,q44,2845,1977094433,3001,6000,1165,883,0,830,31572531705326232334101996917880,54041066286024870,30001366693937898620412480⟩
+theorem c92:b92.aEg:=⟨q41,aAv.qWT.dLS,q13,q40,by decide+kernel⟩
+theorem q14:aaE 52000 17068 1977094433 251431 5 3001 15 10401=26104533852699270750199356130632:=hIS.close q4B Kq
+def b93:a9d:=⟨aAv.q4u,q44,2845,1977094433,3001,6000,1165,883,0,830,26104533852699270750199356130632,54041066286024870,25001795648783853158785920⟩
+theorem c93:b93.aEg:=⟨q41,aAv.qWU.dLS,q14,q40,by decide+kernel⟩
+theorem q15:aaE 52000 17068 1977094433 238198 5 3001 17 10401=23871025068740881168522138858728:=hIS.close q4B Kq
+def b94:a9d:=⟨aAv.q4v,q44,2845,1977094433,3001,6000,1165,883,0,830,23871025068740881168522138858728,54041066286024870,23290988441742901587050816⟩
+theorem c94:b94.aEg:=⟨q41,aAv.qWV.dLS,q15,q40,by decide+kernel⟩
+theorem q16:aaE 52000 17068 1977094433 200861 5 3001 19 10401=18691805606912417171851094994696:=hIS.close q4B Kq
+def b95:a9d:=⟨aAv.q4w,q44,2845,1977094433,3001,6000,1165,883,0,830,18691805606912417171851094994696,54041066286024870,16182063691877918377155072⟩
+theorem c95:b95.aEg:=⟨q41,aAv.qWW.dLS,q16,q40,by decide+kernel⟩
+theorem q17:aaE 52000 17068 1977094433 189046 5 3001 21 9003=16632909371665820486338680751380:=hIS.close q4Z Kq
+def b96:a9d:=⟨aAv.q4x,q44,2845,1977094433,3001,6000,1165,883,0,830,16632909371665820486338680751380,54041066286024870,16483462030669348215170720⟩
+theorem c96:b96.aEg:=⟨q41,aAv.qWX.dLS,q17,q40,by decide+kernel⟩
+theorem q18:aaE 52000 17068 1977094433 181484 5 3001 25 7260=14533722535732763866168037580936:=hIS.close q4X Kq
+def b97:a9d:=⟨aAv.q4y,q44,2845,1977094433,3001,6000,1165,883,0,830,14533722535732763866168037580936,54041066286024870,16499450365414381910860704⟩
+theorem c97:b97.aEg:=⟨q41,aAv.qWY.dLS,q18,q40,by decide+kernel⟩
+theorem q19:aaE 52000 17068 1977094433 181484 5 3001 29 6259=13455821044178324749033805250360:=hIS.close q4V Kq
+def b98:a9d:=⟨aAv.q4z,q44,2845,1977094433,3001,6000,1165,883,0,830,13455821044178324749033805250360,54041066286024870,15896721241251276101621712⟩
+theorem c98:b98.aEg:=⟨q41,aAv.qWZ.dLS,q19,q40,by decide+kernel⟩
+theorem q2a:aaE 52000 17068 1977094433 190523 5 3001 33 5774=13495095572733750752189682032106:=hIS.close q4U Kq
+def b99:a9d:=⟨aAv.q4A,q44,2845,1977094433,3001,6000,1165,883,0,830,13495095572733750752189682032106,54041066286024870,23973285647482801072379648⟩
+theorem c99:b99.aEg:=⟨q41,aAv.qW0.dLS,q2a,q40,by decide+kernel⟩
+theorem q1H:aaE 52000 17068 1977094433 194461 5 3001 41 4743=12195609584901056331178015968822:=hIS.close q4T Kq
+def qW1:a9d:=⟨aAv.q2b,q44,2845,1977094433,3001,6000,1165,883,0,830,12195609584901056331178015968822,54041066286024870,24414621482389428961953048⟩
+theorem qY7:qW1.aEg:=⟨q41,aAv.qUB.dLS,q1H,q40,by decide+kernel⟩
+theorem q1I:aaE 52000 17068 1977094433 214449 5 3001 49 4377=12747309881039626268414749675464:=hIS.close q4R Kq
+def qW2:a9d:=⟨aAv.q2c,q44,2845,1977094433,3001,6000,1165,883,0,830,12747309881039626268414749675464,54041066286024870,27647988515286264799073712⟩
+theorem qY8:qW2.aEg:=⟨q41,aAv.qUC.dLS,q1I,q40,by decide+kernel⟩
+theorem q1J:aaE 52000 17068 1977094433 222318 5 3001 57 3901=12196097041007039666880382606260:=hIS.close q4P Kq
+def qW3:a9d:=⟨aAv.q2d,q44,2845,1977094433,3001,6000,1165,883,0,830,12196097041007039666880382606260,54041066286024870,25549170393894574688614912⟩
+theorem qY9:qW3.aEg:=⟨q41,aAv.qUD.dLS,q1J,q40,by decide+kernel⟩
+theorem q1K:aaE 52000 17068 1977094433 234653 5 3001 65 3611=12171969746122276025162643996072:=hIS.close q4M Kq
+def qW4:a9d:=⟨aAv.q2e,q44,2845,1977094433,3001,6000,1165,883,0,830,12171969746122276025162643996072,54041066286024870,27816920351218116346511220⟩
+theorem qZa:qW4.aEg:=⟨q41,aAv.qUE.dLS,q1K,q40,by decide+kernel⟩
+theorem q1L:aaE 52000 17068 1977094433 243160 5 3001 69 3525=12391038836780397970685101563420:=hIS.close q4K Kq
+def qW5:a9d:=⟨aAv.q2f,q44,2845,1977094433,3001,6000,1165,883,0,830,12391038836780397970685101563420,54041066286024870,37256001065210430800528000⟩
+theorem qZb:qW5.aEg:=⟨q41,aAv.qUF.dLS,q1L,q40,by decide+kernel⟩
+theorem q1M:aaE 52000 17068 1977094433 251067 5 3001 73 3440=12564410252314106717944318713834:=hIS.close q4I Kq
+def qW6:a9d:=⟨aAv.q2g,q44,2845,1977094433,3001,6000,1165,883,0,830,12564410252314106717944318713834,54041066286024870,36191992679495553626475840⟩
+theorem qZc:qW6.aEg:=⟨q41,aAv.qUG.dLS,q1M,q40,by decide+kernel⟩
+theorem q1N:aaE 52000 17068 1977094433 257175 5 3001 77 3340=12590203584247184082547058227488:=hIS.close q4F Kq
+def qW7:a9d:=⟨aAv.q2h,q44,2845,1977094433,3001,6000,1165,883,0,830,12590203584247184082547058227488,54041066286024870,37107243679565670234642816⟩
+theorem qZd:qW7.aEg:=⟨q41,aAv.qUH.dLS,q1N,q40,by decide+kernel⟩
+theorem q1O:aaE 52000 17068 1977094433 271072 5 3001 79 3432=13542019803047598978014765512236:=hIS.close q4H Kq
+def qW8:a9d:=⟨aAv.q2i,q44,2845,1977094433,3001,6000,1165,883,0,830,13542019803047598978014765512236,54041066286024870,45119330378308107983596032⟩
+theorem qZe:qW8.aEg:=⟨q41,aAv.qUI.dLS,q1O,q40,by decide+kernel⟩
+theorem q1P:aaE 52000 17068 1977094433 263283 5 3001 81 3251=12626818846080685287518873541600:=hIS.close q4E Kq
+def qW9:a9d:=⟨aAv.q2j,q44,2845,1977094433,3001,6000,1165,883,0,980,12626818846080685287518873541600,54041066286024870,39280853556692426052708760⟩
+theorem qZf:qW9.aEg:=⟨q41,aAv.qUJ.dLS,q1P,q40,by decide+kernel⟩
+theorem q1Q:aaE 52000 17068 1977094433 279599 5 3001 91 3073=12842913152810410962643176652800:=hIS.close q4C Kq
+def qXa:a9d:=⟨aAv.q2k,q44,2845,1977094433,3001,6000,1165,883,0,980,12842913152810410962643176652800,54041066286024870,37335480388570869243432768⟩
+theorem qZg:qXa.aEg:=⟨q41,aAv.qUK.dLS,q1Q,q40,by decide+kernel⟩
+theorem kDN:dQB 1165 1336 883 0 830 980 3001 6000:=
+ ⟨(Row.extend 16 (Row.extend 7 (Row.extend 3 (Row.extend 1 (Row.single c80) (Row.extend 2 (Row.single c81) (Row.single c82))) (Row.extend 5 (Row.extend 4 (Row.single c83) (Row.single c84)) (Row.extend 6 (Row.single c85) (Row.single c86)))) (Row.extend 10 (Row.extend 8 (Row.single c87) (Row.extend 9 (Row.single c88) (Row.single c89))) (Row.extend 12 (Row.extend 11 (Row.single c90) (Row.single c91)) (Row.extend 14 (Row.single c92) (Row.single c93))))) (Row.extend 48 (Row.extend 24 (Row.extend 18 (Row.single c94) (Row.extend 20 (Row.single c95) (Row.single c96))) (Row.extend 32 (Row.extend 28 (Row.single c97) (Row.single c98)) (Row.extend 40 (Row.single c99) (Row.single qY7)))) (Row.extend 68 (Row.extend 56 (Row.single qY8) (Row.extend 64 (Row.single qY9) (Row.single qZa))) (Row.extend 76 (Row.extend 72 (Row.single qZb) (Row.single qZc)) (Row.extend 78 (Row.single qZd) (Row.single qZe)))))),
+  (Row.extend 90 (Row.single qZf) (Row.single qZg))⟩
+def qXb:a9d:=⟨aAv.q2l,q44,2845,1977094433,3001,6000,970,820,21,870,41566048281004412302041467705448,54041066286024870,29062393988788322711032192⟩
+theorem qZh:qXb.aEg:=⟨q41,aAv.qUL.dLS,q1n,q40,by decide+kernel⟩
+def qXc:a9d:=⟨aAv.q2m,q44,2845,1977094433,3001,6000,970,820,21,870,39452867901138823064527943490384,54041066286024870,26077151477644783145093120⟩
+theorem qZi:qXc.aEg:=⟨q41,aAv.qUM.dLS,q1o,q40,by decide+kernel⟩
+def qXd:a9d:=⟨aAv.q2n,q44,2845,1977094433,3001,6000,970,820,21,870,37339809729648518845036946400552,54041066286024870,23669107819345977879200940⟩
+theorem qZj:qXd.aEg:=⟨q41,aAv.qUN.dLS,q1p,q40,by decide+kernel⟩
+def qXe:a9d:=⟨aAv.q2o,q44,2845,1977094433,3001,6000,970,820,21,870,36670643512150702561703933926800,54041066286024870,24159995302754237033659680⟩
+theorem qZk:qXe.aEg:=⟨q41,aAv.qUO.dLS,q1q,q40,by decide+kernel⟩
+def qXf:a9d:=⟨aAv.q2p,q44,2845,1977094433,3001,6000,970,820,21,870,36001477294652886278370921453048,54041066286024870,23023499131315011164873328⟩
+theorem qZl:qXf.aEg:=⟨q41,aAv.qUP.dLS,q1r,q40,by decide+kernel⟩
+def qXg:a9d:=⟨aAv.q2q,q44,2845,1977094433,3001,6000,970,820,21,870,35332433285530355013060436104528,54041066286024870,23052071584231957749471936⟩
+theorem qZm:qXg.aEg:=⟨q41,aAv.qUQ.dLS,q1s,q40,by decide+kernel⟩
+def qXh:a9d:=⟨aAv.q2r,q44,2845,1977094433,3001,6000,970,820,21,870,34663267068032538729727423630776,54041066286024870,22003834222262036157993856⟩
+theorem qZn:qXh.aEg:=⟨q41,aAv.qUR.dLS,q1t,q40,by decide+kernel⟩
+def qXi:a9d:=⟨aAv.q2s,q44,2845,1977094433,3001,6000,970,820,21,870,34174602620830694065666975124688,54041066286024870,22865674353242025719594040⟩
+theorem qZo:qXi.aEg:=⟨q41,aAv.qUS.dLS,q1u,q40,by decide+kernel⟩
+def qXj:a9d:=⟨aAv.q2t,q44,2845,1977094433,3001,6000,970,820,21,870,33685938173628849401606526618600,54041066286024870,24228555411621243739915920⟩
+theorem qZp:qXj.aEg:=⟨q41,aAv.qUT.dLS,q1v,q40,by decide+kernel⟩
+def qXk:a9d:=⟨aAv.q2u,q44,2845,1977094433,3001,6000,970,820,21,870,33197273726427004737546078112512,54041066286024870,25649651430976785091559640⟩
+theorem qZq:qXk.aEg:=⟨q41,aAv.qUU.dLS,q1w,q40,by decide+kernel⟩
+def qXl:a9d:=⟨aAv.q2v,q44,2845,1977094433,3001,6000,970,820,21,870,32708609279225160073485629606424,54041066286024870,27085154204236528300162640⟩
+theorem qZr:qXl.aEg:=⟨q41,aAv.qUV.dLS,q1x,q40,by decide+kernel⟩
+def qXm:a9d:=⟨aAv.q2w,q44,2845,1977094433,3001,6000,970,820,21,870,30234547567142912615449504581264,54041066286024870,25205480072377961630471440⟩
+theorem qZs:qXm.aEg:=⟨q41,aAv.qUW.dLS,q1y,q40,by decide+kernel⟩
+def qXn:a9d:=⟨aAv.q2x,q44,2845,1977094433,3001,6000,970,820,21,870,27760485855060665157413379556104,54041066286024870,21924118239644920527752480⟩
+theorem qZt:qXn.aEg:=⟨q41,aAv.qUX.dLS,q1z,q40,by decide+kernel⟩
+def qXo:a9d:=⟨aAv.q2y,q44,2845,1977094433,3001,6000,970,820,21,870,22812362430896170241341129505784,54041066286024870,17279271186691809216323680⟩
+theorem qZu:qXo.aEg:=⟨q41,aAv.qUY.dLS,q1A,q40,by decide+kernel⟩
+def qXp:a9d:=⟨aAv.q2z,q44,2845,1977094433,3001,6000,970,820,21,870,20752145123091936215607375812856,54041066286024870,16551647916391841364784368⟩
+theorem qZv:qXp.aEg:=⟨q41,aAv.qUZ.dLS,q1B,q40,by decide+kernel⟩
+def qXq:a9d:=⟨aAv.q2A,q44,2845,1977094433,3001,6000,970,820,21,870,18691805606912417171851094994696,54041066286024870,16611663214608141501770240⟩
+theorem qZw:qXq.aEg:=⟨q41,aAv.qU0.dLS,q1C,q40,by decide+kernel⟩
+def qXr:a9d:=⟨aAv.q2B,q44,2845,1977094433,3001,6000,970,820,21,870,16632909371665820486338680751380,54041066286024870,17013415277006316246206592⟩
+theorem qZx:qXr.aEg:=⟨q41,aAv.qU1.dLS,q1D,q40,by decide+kernel⟩
+def qXs:a9d:=⟨aAv.q2C,q44,2845,1977094433,3001,6000,970,820,21,870,15437419982968571683609063454604,54041066286024870,15655263241629249027811744⟩
+theorem qZy:qXs.aEg:=⟨q41,aAv.qU2.dLS,q1E,q40,by decide+kernel⟩
+def qXt:a9d:=⟨aAv.q2D,q44,2845,1977094433,3001,6000,970,820,21,870,14330172050479877482972951755696,54041066286024870,18056278942912364860068480⟩
+theorem qZz:qXt.aEg:=⟨q41,aAv.qU3.dLS,q1F,q40,by decide+kernel⟩
+def qXu:a9d:=⟨aAv.q2E,q44,2845,1977094433,3001,6000,970,820,21,870,13495095572733750752189682032106,54041066286024870,23525570094638620832291840⟩
+theorem qZA:qXu.aEg:=⟨q41,aAv.qU4.dLS,q1G,q40,by decide+kernel⟩
+def qXv:a9d:=⟨aAv.q2F,q44,2845,1977094433,3001,6000,970,820,21,870,12195609584901056331178015968822,54041066286024870,21562753914986289177435516⟩
+theorem qZB:qXv.aEg:=⟨q41,aAv.qU5.dLS,q1d,q40,by decide+kernel⟩
+def qXw:a9d:=⟨aAv.q2G,q44,2845,1977094433,3001,6000,970,820,21,870,13648215476535075578092249401480,54041066286024870,31725817156184836774291840⟩
+theorem qZC:qXw.aEg:=⟨q41,aAv.qU6.dLS,q1e,q40,by decide+kernel⟩
+def qXx:a9d:=⟨aAv.q2H,q44,2845,1977094433,3001,6000,970,820,21,870,13076501193376228795380734970342,54041066286024870,36325425811397714605515600⟩
+theorem qZD:qXx.aEg:=⟨q41,aAv.qU7.dLS,q1f,q40,by decide+kernel⟩
+def qXy:a9d:=⟨aAv.q2I,q44,2845,1977094433,3001,6000,970,820,21,870,13061987155614586435117008692760,54041066286024870,28979846230596377522793960⟩
+theorem qZE:qXy.aEg:=⟨q41,aAv.qU8.dLS,q1g,q40,by decide+kernel⟩
+def qXz:a9d:=⟨aAv.q2J,q44,2845,1977094433,3001,6000,970,820,21,870,13300564763359785256146936581724,54041066286024870,40870461407825963437911648⟩
+theorem qZF:qXz.aEg:=⟨q41,aAv.qU9.dLS,q1h,q40,by decide+kernel⟩
+def qXA:a9d:=⟨aAv.q2K,q44,2845,1977094433,3001,6000,970,820,21,870,13490067339690966264519787072896,54041066286024870,39821830001461959718571520⟩
+theorem qZG:qXA.aEg:=⟨q41,aAv.qVa.dLS,q1i,q40,by decide+kernel⟩
+def qXB:a9d:=⟨aAv.q2L,q44,2845,1977094433,3001,6000,970,820,21,870,13521861823759345828301921929458,54041066286024870,41833545191157917535380640⟩
+theorem qZH:qXB.aEg:=⟨q41,aAv.qVb.dLS,q1j,q40,by decide+kernel⟩
+def qXC:a9d:=⟨aAv.q2M,q44,2845,1977094433,3001,6000,970,820,21,870,13542019803047598978014765512236,54041066286024870,37000157753253178076626944⟩
+theorem qZI:qXC.aEg:=⟨q41,aAv.qVc.dLS,q1k,q40,by decide+kernel⟩
+def qXD:a9d:=⟨aAv.q2N,q44,2845,1977094433,3001,6000,970,820,21,1050,13564817530827727711233761922456,54041066286024870,30003659209573078501187730⟩
+theorem qZJ:qXD.aEg:=⟨q41,aAv.qVd.dLS,q1l,q40,by decide+kernel⟩
+def qXE:a9d:=⟨aAv.q2O,q44,2845,1977094433,3001,6000,970,820,21,1050,13804429256287730454606296192640,54041066286024870,42258537731150613825357240⟩
+theorem qZK:qXE.aEg:=⟨q41,aAv.qVe.dLS,q1m,q40,by decide+kernel⟩
+theorem kDO:dQB 970 1336 820 21 870 1050 3001 6000:=
+ ⟨(Row.extend 16 (Row.extend 7 (Row.extend 3 (Row.extend 1 (Row.single qZh) (Row.extend 2 (Row.single qZi) (Row.single qZj))) (Row.extend 5 (Row.extend 4 (Row.single qZk) (Row.single qZl)) (Row.extend 6 (Row.single qZm) (Row.single qZn)))) (Row.extend 10 (Row.extend 8 (Row.single qZo) (Row.extend 9 (Row.single qZp) (Row.single qZq))) (Row.extend 12 (Row.extend 11 (Row.single qZr) (Row.single qZs)) (Row.extend 14 (Row.single qZt) (Row.single qZu))))) (Row.extend 48 (Row.extend 24 (Row.extend 18 (Row.single qZv) (Row.extend 20 (Row.single qZw) (Row.single qZx))) (Row.extend 32 (Row.extend 28 (Row.single qZy) (Row.single qZz)) (Row.extend 40 (Row.single qZA) (Row.single qZB)))) (Row.extend 68 (Row.extend 56 (Row.single qZC) (Row.extend 64 (Row.single qZD) (Row.single qZE))) (Row.extend 76 (Row.extend 72 (Row.single qZF) (Row.single qZG)) (Row.extend 78 (Row.single qZH) (Row.single qZI)))))),
+  (Row.extend 90 (Row.single qZJ) (Row.single qZK))⟩
+def qXF:a9d:=⟨aAv.q2P,q44,2845,1977094433,3001,6000,970,0,50,870,41566048281004412302041467705448,54041066286024870,32353613623319697446910720⟩
+theorem qZL:qXF.aEg:=⟨q41,aAv.qVf.dLS,q1n,q40,by decide+kernel⟩
+def qXG:a9d:=⟨aAv.q2Q,q44,2845,1977094433,3001,6000,970,0,50,870,39452867901138823064527943490384,54041066286024870,29103243620199747070315392⟩
+theorem qZM:qXG.aEg:=⟨q41,aAv.qVg.dLS,q1o,q40,by decide+kernel⟩
+def qXH:a9d:=⟨aAv.q2R,q44,2845,1977094433,3001,6000,970,0,50,870,37339809729648518845036946400552,54041066286024870,27226602107738289371790984⟩
+theorem qZN:qXH.aEg:=⟨q41,aAv.qVh.dLS,q1p,q40,by decide+kernel⟩
+def qXI:a9d:=⟨aAv.q2S,q44,2845,1977094433,3001,6000,970,0,50,870,36670643512150702561703933926800,54041066286024870,26830526478052899286598304⟩
+theorem qZO:qXI.aEg:=⟨q41,aAv.qVi.dLS,q1q,q40,by decide+kernel⟩
+def qXJ:a9d:=⟨aAv.q2T,q44,2845,1977094433,3001,6000,970,0,50,870,36001477294652886278370921453048,54041066286024870,25515485601142560844993152⟩
+theorem qZP:qXJ.aEg:=⟨q41,aAv.qVj.dLS,q1r,q40,by decide+kernel⟩
+def qXK:a9d:=⟨aAv.q2U,q44,2845,1977094433,3001,6000,970,0,50,870,35332433285530355013060436104528,54041066286024870,25453940213882786959761872⟩
+theorem qZQ:qXK.aEg:=⟨q41,aAv.qVk.dLS,q1s,q40,by decide+kernel⟩
+def qXL:a9d:=⟨aAv.q2V,q44,2845,1977094433,3001,6000,970,0,50,870,34663267068032538729727423630776,54041066286024870,24259742724054360638493312⟩
+theorem qZR:qXL.aEg:=⟨q41,aAv.qVl.dLS,q1t,q40,by decide+kernel⟩
+def qXM:a9d:=⟨aAv.q2W,q44,2845,1977094433,3001,6000,970,0,50,870,34174602620830694065666975124688,54041066286024870,25312731802380556961255264⟩
+theorem qZS:qXM.aEg:=⟨q41,aAv.qVm.dLS,q1u,q40,by decide+kernel⟩
+def qXN:a9d:=⟨aAv.q2X,q44,2845,1977094433,3001,6000,970,0,50,870,33685938173628849401606526618600,54041066286024870,26388268168189988777720768⟩
+theorem qZT:qXN.aEg:=⟨q41,aAv.qVn.dLS,q1v,q40,by decide+kernel⟩
+def qXO:a9d:=⟨aAv.q2Y,q44,2845,1977094433,3001,6000,970,0,50,870,33197273726427004737546078112512,54041066286024870,27480653460754778862237120⟩
+theorem qZU:qXO.aEg:=⟨q41,aAv.qVo.dLS,q1w,q40,by decide+kernel⟩
+def qXP:a9d:=⟨aAv.q2Z,q44,2845,1977094433,3001,6000,970,0,50,870,32708609279225160073485629606424,54041066286024870,28131513281716834763771310⟩
+theorem qZV:qXP.aEg:=⟨q41,aAv.qVp.dLS,q1x,q40,by decide+kernel⟩
+def qXQ:a9d:=⟨aAv.q20,q44,2845,1977094433,3001,6000,970,0,50,870,30234547567142912615449504581264,54041066286024870,26281735341208182699922816⟩
+theorem qZW:qXQ.aEg:=⟨q41,aAv.qVq.dLS,q1y,q40,by decide+kernel⟩
+def qXR:a9d:=⟨aAv.q21,q44,2845,1977094433,3001,6000,970,0,50,870,27760485855060665157413379556104,54041066286024870,23820454500777624300926592⟩
+theorem qZX:qXR.aEg:=⟨q41,aAv.qVr.dLS,q1z,q40,by decide+kernel⟩
+def qXS:a9d:=⟨aAv.q22,q44,2845,1977094433,3001,6000,970,0,50,870,22812362430896170241341129505784,54041066286024870,18295702251807138098807424⟩
+theorem qZY:qXS.aEg:=⟨q41,aAv.qVs.dLS,q1A,q40,by decide+kernel⟩
+def qXT:a9d:=⟨aAv.q23,q44,2845,1977094433,3001,6000,970,0,50,870,20752145123091936215607375812856,54041066286024870,17265203601874386192847120⟩
+theorem qZZ:qXT.aEg:=⟨q41,aAv.qVt.dLS,q1B,q40,by decide+kernel⟩
+def qXU:a9d:=⟨aAv.q24,q44,2845,1977094433,3001,6000,970,0,50,870,18691805606912417171851094994696,54041066286024870,17484665106042840885307648⟩
+theorem qZ0:qXU.aEg:=⟨q41,aAv.qVu.dLS,q1C,q40,by decide+kernel⟩
+def qXV:a9d:=⟨aAv.q25,q44,2845,1977094433,3001,6000,970,0,50,870,16632909371665820486338680751380,54041066286024870,16914915226700499761792160⟩
+theorem qZ1:qXV.aEg:=⟨q41,aAv.qVv.dLS,q1D,q40,by decide+kernel⟩
+def qXW:a9d:=⟨aAv.q26,q44,2845,1977094433,3001,6000,970,0,50,870,15437419982968571683609063454604,54041066286024870,17792401005823754130018560⟩
+theorem qZ2:qXW.aEg:=⟨q41,aAv.qVw.dLS,q1E,q40,by decide+kernel⟩
+def qXX:a9d:=⟨aAv.q27,q44,2845,1977094433,3001,6000,970,0,50,870,14330172050479877482972951755696,54041066286024870,20292925206477178088478560⟩
+theorem qZ3:qXX.aEg:=⟨q41,aAv.qVx.dLS,q1F,q40,by decide+kernel⟩
+def qXY:a9d:=⟨aAv.q28,q44,2845,1977094433,3001,6000,970,0,50,870,13495095572733750752189682032106,54041066286024870,20887595895755531360682828⟩
+theorem qZ4:qXY.aEg:=⟨q41,aAv.qVy.dLS,q1G,q40,by decide+kernel⟩
+def qXZ:a9d:=⟨aAv.q29,q44,2845,1977094433,3001,6000,970,0,50,870,12195609584901056331178015968822,54041066286024870,23578462608281886424918176⟩
+theorem qZ5:qXZ.aEg:=⟨q41,aAv.qVz.dLS,q1d,q40,by decide+kernel⟩
+def qX0:a9d:=⟨aAv.q3a,q44,2845,1977094433,3001,6000,970,0,50,870,13648215476535075578092249401480,54041066286024870,25540029444009133991993760⟩
+theorem qZ6:qX0.aEg:=⟨q41,aAv.qVA.dLS,q1e,q40,by decide+kernel⟩
+def qX1:a9d:=⟨aAv.q3b,q44,2845,1977094433,3001,6000,970,0,50,870,13076501193376228795380734970342,54041066286024870,28401335571202282032891440⟩
+theorem qZ7:qX1.aEg:=⟨q41,aAv.qVB.dLS,q1f,q40,by decide+kernel⟩
+def qX2:a9d:=⟨aAv.q3c,q44,2845,1977094433,3001,6000,970,0,50,870,13061987155614586435117008692760,54041066286024870,40460658760553406088122368⟩
+theorem qZ8:qX2.aEg:=⟨q41,aAv.qVC.dLS,q1g,q40,by decide+kernel⟩
+def qX3:a9d:=⟨aAv.q3d,q44,2845,1977094433,3001,6000,970,0,50,870,13300564763359785256146936581724,54041066286024870,30724355071989214921383840⟩
+theorem qZ9:qX3.aEg:=⟨q41,aAv.qVD.dLS,q1h,q40,by decide+kernel⟩
+def qX4:a9d:=⟨aAv.q3e,q44,2845,1977094433,3001,6000,970,0,50,870,13490067339690966264519787072896,54041066286024870,31376182756499770846143744⟩
+theorem q0a:qX4.aEg:=⟨q41,aAv.qVE.dLS,q1i,q40,by decide+kernel⟩
+def qX5:a9d:=⟨aAv.q3f,q44,2845,1977094433,3001,6000,970,0,50,870,13521861823759345828301921929458,54041066286024870,31278470728687798728873600⟩
+theorem q0b:qX5.aEg:=⟨q41,aAv.qVF.dLS,q1j,q40,by decide+kernel⟩
+def qX6:a9d:=⟨aAv.q3g,q44,2845,1977094433,3001,6000,970,0,50,870,13542019803047598978014765512236,54041066286024870,42771038081581984832286720⟩
+theorem q0c:qX6.aEg:=⟨q41,aAv.qVG.dLS,q1k,q40,by decide+kernel⟩
+def qX7:a9d:=⟨aAv.q3h,q44,2845,1977094433,3001,6000,970,0,50,1050,13564817530827727711233761922456,54041066286024870,43140351271505467143049216⟩
+theorem q0d:qX7.aEg:=⟨q41,aAv.qVH.dLS,q1l,q40,by decide+kernel⟩
+def qX8:a9d:=⟨aAv.q3i,q44,2845,1977094433,3001,6000,970,0,50,1050,13804429256287730454606296192640,54041066286024870,42620732161353964709693952⟩
+theorem q0e:qX8.aEg:=⟨q41,aAv.qVI.dLS,q1m,q40,by decide+kernel⟩
+theorem kDP:dQB 970 1336 0 50 870 1050 3001 6000:=
+ ⟨(Row.extend 16 (Row.extend 7 (Row.extend 3 (Row.extend 1 (Row.single qZL) (Row.extend 2 (Row.single qZM) (Row.single qZN))) (Row.extend 5 (Row.extend 4 (Row.single qZO) (Row.single qZP)) (Row.extend 6 (Row.single qZQ) (Row.single qZR)))) (Row.extend 10 (Row.extend 8 (Row.single qZS) (Row.extend 9 (Row.single qZT) (Row.single qZU))) (Row.extend 12 (Row.extend 11 (Row.single qZV) (Row.single qZW)) (Row.extend 14 (Row.single qZX) (Row.single qZY))))) (Row.extend 48 (Row.extend 24 (Row.extend 18 (Row.single qZZ) (Row.extend 20 (Row.single qZ0) (Row.single qZ1))) (Row.extend 32 (Row.extend 28 (Row.single qZ2) (Row.single qZ3)) (Row.extend 40 (Row.single qZ4) (Row.single qZ5)))) (Row.extend 68 (Row.extend 56 (Row.single qZ6) (Row.extend 64 (Row.single qZ7) (Row.single qZ8))) (Row.extend 76 (Row.extend 72 (Row.single qZ9) (Row.single q0a)) (Row.extend 78 (Row.single q0b) (Row.single q0c)))))),
+  (Row.extend 90 (Row.single q0d) (Row.single q0e))⟩
+def qX9:a9d:=⟨aAv.q3j,q45,2827,1977094433,3001,6000,1000,0,0,870,41566048281004412302041467705448,54041066286024870,46792901783093942309337468⟩
+theorem q0f:qX9.aEg:=⟨q42,aAv.qVJ.dLS,q1n,q40,by decide+kernel⟩
+def qYa:a9d:=⟨aAv.q3k,q45,2827,1977094433,3001,6000,1000,0,0,870,39452867901138823064527943490384,54041066286024870,41812474716739107001754256⟩
+theorem q0g:qYa.aEg:=⟨q42,aAv.qVK.dLS,q1o,q40,by decide+kernel⟩
+def qYb:a9d:=⟨aAv.q3l,q45,2827,1977094433,3001,6000,1000,0,0,870,37339809729648518845036946400552,54041066286024870,39142898154942935344930680⟩
+theorem q0h:qYb.aEg:=⟨q42,aAv.qVL.dLS,q1p,q40,by decide+kernel⟩
+def qYc:a9d:=⟨aAv.q3m,q45,2827,1977094433,3001,6000,1000,0,0,870,36670643512150702561703933926800,54041066286024870,38948281375868218873881840⟩
+theorem q0i:qYc.aEg:=⟨q42,aAv.qVM.dLS,q1q,q40,by decide+kernel⟩
+def qYd:a9d:=⟨aAv.q3n,q45,2827,1977094433,3001,6000,1000,0,0,870,36001477294652886278370921453048,54041066286024870,38997765232859927141160704⟩
+theorem q0j:qYd.aEg:=⟨q42,aAv.qVN.dLS,q1r,q40,by decide+kernel⟩
+def qYe:a9d:=⟨aAv.q3o,q45,2827,1977094433,3001,6000,1000,0,0,870,35332433285530355013060436104528,54041066286024870,38725643250619459705240064⟩
+theorem q0k:qYe.aEg:=⟨q42,aAv.qVO.dLS,q1s,q40,by decide+kernel⟩
+def qYf:a9d:=⟨aAv.q3p,q45,2827,1977094433,3001,6000,1000,0,0,870,34663267068032538729727423630776,54041066286024870,37119679267422072928165888⟩
+theorem q0l:qYf.aEg:=⟨q42,aAv.qVP.dLS,q1t,q40,by decide+kernel⟩
+def qYg:a9d:=⟨aAv.q3q,q45,2827,1977094433,3001,6000,1000,0,0,870,34174602620830694065666975124688,54041066286024870,37108107033778705004877312⟩
+theorem q0m:qYg.aEg:=⟨q42,aAv.qVQ.dLS,q1u,q40,by decide+kernel⟩
+def qYh:a9d:=⟨aAv.q3r,q45,2827,1977094433,3001,6000,1000,0,0,870,33685938173628849401606526618600,54041066286024870,38395205584587153643166208⟩
+theorem q0n:qYh.aEg:=⟨q42,aAv.qVR.dLS,q1v,q40,by decide+kernel⟩
+def qYi:a9d:=⟨aAv.q3s,q45,2827,1977094433,3001,6000,1000,0,0,870,33197273726427004737546078112512,54041066286024870,39716317945653000131510784⟩
+theorem q0o:qYi.aEg:=⟨q42,aAv.qVS.dLS,q1w,q40,by decide+kernel⟩
+def qYj:a9d:=⟨aAv.q3t,q45,2827,1977094433,3001,6000,1000,0,0,870,32708609279225160073485629606424,54041066286024870,41059310243557133108805120⟩
+theorem q0p:qYj.aEg:=⟨q42,aAv.qVT.dLS,q1x,q40,by decide+kernel⟩
+def qYk:a9d:=⟨aAv.q3u,q45,2827,1977094433,3001,6000,1000,0,0,870,30234547567142912615449504581264,54041066286024870,38042014168483286834515968⟩
+theorem q0q:qYk.aEg:=⟨q42,aAv.qVU.dLS,q1y,q40,by decide+kernel⟩
+def qYl:a9d:=⟨aAv.q3v,q45,2827,1977094433,3001,6000,1000,0,0,870,27760485855060665157413379556104,54041066286024870,33243180620181333081673920⟩
+theorem q0r:qYl.aEg:=⟨q42,aAv.qVV.dLS,q1z,q40,by decide+kernel⟩
+def qYm:a9d:=⟨aAv.q3w,q45,2827,1977094433,3001,6000,1000,0,0,870,22812362430896170241341129505784,54041066286024870,28083172793056126300938240⟩
+theorem q0s:qYm.aEg:=⟨q42,aAv.qVW.dLS,q1A,q40,by decide+kernel⟩
+def qYn:a9d:=⟨aAv.q3x,q45,2827,1977094433,3001,6000,1000,0,0,870,20752145123091936215607375812856,54041066286024870,26600179319552198946666384⟩
+theorem q0t:qYn.aEg:=⟨q42,aAv.qVX.dLS,q1B,q40,by decide+kernel⟩
+def qYo:a9d:=⟨aAv.q3y,q45,2827,1977094433,3001,6000,1000,0,0,870,18691805606912417171851094994696,54041066286024870,27403398222951156480626880⟩
+theorem q0u:qYo.aEg:=⟨q42,aAv.qVY.dLS,q1C,q40,by decide+kernel⟩
+def qYp:a9d:=⟨aAv.q3z,q45,2827,1977094433,3001,6000,1000,0,0,870,16632909371665820486338680751380,54041066286024870,25248154463966925405063168⟩
+theorem q0v:qYp.aEg:=⟨q42,aAv.qVZ.dLS,q1D,q40,by decide+kernel⟩
+def qYq:a9d:=⟨aAv.q3A,q45,2827,1977094433,3001,6000,1000,0,0,870,15437419982968571683609063454604,54041066286024870,28401504428249980008741504⟩
+theorem q0w:qYq.aEg:=⟨q42,aAv.qV0.dLS,q1E,q40,by decide+kernel⟩
+def qYr:a9d:=⟨aAv.q3B,q45,2827,1977094433,3001,6000,1000,0,0,870,14330172050479877482972951755696,54041066286024870,31187277411125013224972288⟩
+theorem q0x:qYr.aEg:=⟨q42,aAv.qV1.dLS,q1F,q40,by decide+kernel⟩
+def qYs:a9d:=⟨aAv.q3C,q45,2827,1977094433,3001,6000,1000,0,0,870,13495095572733750752189682032106,54041066286024870,31273582504740031915184640⟩
+theorem q0y:qYs.aEg:=⟨q42,aAv.qV2.dLS,q1G,q40,by decide+kernel⟩
+def qYt:a9d:=⟨aAv.q3D,q45,2827,1977094433,3001,6000,1000,0,0,870,12195609584901056331178015968822,54041066286024870,37292338585340133783857712⟩
+theorem q0z:qYt.aEg:=⟨q42,aAv.qV3.dLS,q1d,q40,by decide+kernel⟩
+def qYu:a9d:=⟨aAv.q3E,q45,2827,1977094433,3001,6000,1000,0,0,870,13648215476535075578092249401480,54041066286024870,40396487356053084587042304⟩
+theorem q0A:qYu.aEg:=⟨q42,aAv.qV4.dLS,q1e,q40,by decide+kernel⟩
+def qYv:a9d:=⟨aAv.q3F,q45,2827,1977094433,3001,6000,1000,0,0,870,13076501193376228795380734970342,54041066286024870,47227267609458066286932048⟩
+theorem q0B:qYv.aEg:=⟨q42,aAv.qV5.dLS,q1f,q40,by decide+kernel⟩
+def qYw:a9d:=⟨aAv.q3G,q45,2827,1977094433,3001,6000,1000,0,0,870,13061987155614586435117008692760,54041066286024870,53482793903325754587665280⟩
+theorem q0C:qYw.aEg:=⟨q42,aAv.qV6.dLS,q1g,q40,by decide+kernel⟩
+def qYx:a9d:=⟨aAv.q3H,q45,2827,1977094433,3001,6000,1000,0,0,870,13300564763359785256146936581724,54041066286024870,55538349256126701697402368⟩
+theorem q0D:qYx.aEg:=⟨q42,aAv.qV7.dLS,q1h,q40,by decide+kernel⟩
+def qYy:a9d:=⟨aAv.q3I,q45,2827,1977094433,3001,6000,1000,0,0,870,13490067339690966264519787072896,54041066286024870,57407268740379380726593536⟩
+theorem q0E:qYy.aEg:=⟨q42,aAv.qV8.dLS,q1i,q40,by decide+kernel⟩
+def qYz:a9d:=⟨aAv.q3J,q45,2827,1977094433,3001,6000,1000,0,0,870,13521861823759345828301921929458,54041066286024870,55867148933398520509690416⟩
+theorem q0F:qYz.aEg:=⟨q42,aAv.qV9.dLS,q1j,q40,by decide+kernel⟩
+def qYA:a9d:=⟨aAv.q3K,q45,2827,1977094433,3001,6000,1000,0,0,870,13542019803047598978014765512236,54041066286024870,55808740446129901329619968⟩
+theorem q0G:qYA.aEg:=⟨q42,aAv.qWa.dLS,q1k,q40,by decide+kernel⟩
+def qYB:a9d:=⟨aAv.q3L,q45,2827,1977094433,3001,6000,1000,0,0,1050,13564817530827727711233761922456,54041066286024870,53442057498279281583694592⟩
+theorem q0H:qYB.aEg:=⟨q42,aAv.qWb.dLS,q1l,q40,by decide+kernel⟩
+def qYC:a9d:=⟨aAv.q3M,q45,2827,1977094433,3001,6000,1000,0,0,1050,13804429256287730454606296192640,54041066286024870,58369623978479602381056288⟩
+theorem q0I:qYC.aEg:=⟨q42,aAv.qWc.dLS,q1m,q40,by decide+kernel⟩
+theorem kDQ:dQB 1000 1861 0 0 870 1050 3001 6000:=
+ ⟨(Row.extend 16 (Row.extend 7 (Row.extend 3 (Row.extend 1 (Row.single q0f) (Row.extend 2 (Row.single q0g) (Row.single q0h))) (Row.extend 5 (Row.extend 4 (Row.single q0i) (Row.single q0j)) (Row.extend 6 (Row.single q0k) (Row.single q0l)))) (Row.extend 10 (Row.extend 8 (Row.single q0m) (Row.extend 9 (Row.single q0n) (Row.single q0o))) (Row.extend 12 (Row.extend 11 (Row.single q0p) (Row.single q0q)) (Row.extend 14 (Row.single q0r) (Row.single q0s))))) (Row.extend 48 (Row.extend 24 (Row.extend 18 (Row.single q0t) (Row.extend 20 (Row.single q0u) (Row.single q0v))) (Row.extend 32 (Row.extend 28 (Row.single q0w) (Row.single q0x)) (Row.extend 40 (Row.single q0y) (Row.single q0z)))) (Row.extend 68 (Row.extend 56 (Row.single q0A) (Row.extend 64 (Row.single q0B) (Row.single q0C))) (Row.extend 76 (Row.extend 72 (Row.single q0D) (Row.single q0E)) (Row.extend 78 (Row.single q0F) (Row.single q0G)))))),
+  (Row.extend 90 (Row.single q0H) (Row.single q0I))⟩
+def qYD:a9d:=⟨aAv.q3N,q46,2545,1977094433,3001,6000,1468,0,0,870,41566048281004412302041467705448,54041066286024870,146784757932225656971802688⟩
+theorem q0J:qYD.aEg:=⟨q43,aAv.qWd.dLS,q1n,q40,by decide+kernel⟩
+def qYE:a9d:=⟨aAv.q3O,q46,2545,1977094433,3001,6000,1468,0,0,870,39452867901138823064527943490384,54041066286024870,141250872302444800235349120⟩
+theorem q0K:qYE.aEg:=⟨q43,aAv.qWe.dLS,q1o,q40,by decide+kernel⟩
+def qYF:a9d:=⟨aAv.q3P,q46,2545,1977094433,3001,6000,1468,0,0,870,37339809729648518845036946400552,54041066286024870,138934278781184032939876992⟩
+theorem q0L:qYF.aEg:=⟨q43,aAv.qWf.dLS,q1p,q40,by decide+kernel⟩
+def qYG:a9d:=⟨aAv.q3Q,q46,2545,1977094433,3001,6000,1468,0,0,870,36670643512150702561703933926800,54041066286024870,143845232517046928793433728⟩
+theorem q0M:qYG.aEg:=⟨q43,aAv.qWg.dLS,q1q,q40,by decide+kernel⟩
+def qYH:a9d:=⟨aAv.q3R,q46,2545,1977094433,3001,6000,1468,0,0,870,36001477294652886278370921453048,54041066286024870,145109748986883853593506304⟩
+theorem q0N:qYH.aEg:=⟨q43,aAv.qWh.dLS,q1r,q40,by decide+kernel⟩
+def qYI:a9d:=⟨aAv.q3S,q46,2545,1977094433,3001,6000,1468,0,0,870,35332433285530355013060436104528,54041066286024870,136126730391504030707244544⟩
+theorem q0O:qYI.aEg:=⟨q43,aAv.qWi.dLS,q1s,q40,by decide+kernel⟩
+def qYJ:a9d:=⟨aAv.q3T,q46,2545,1977094433,3001,6000,1468,0,0,870,34663267068032538729727423630776,54041066286024870,137058936412968524005319168⟩
+theorem q0P:qYJ.aEg:=⟨q43,aAv.qWj.dLS,q1t,q40,by decide+kernel⟩
+def qYK:a9d:=⟨aAv.q3U,q46,2545,1977094433,3001,6000,1468,0,0,870,34174602620830694065666975124688,54041066286024870,114581448027482666409371088⟩
+theorem q0Q:qYK.aEg:=⟨q43,aAv.qWk.dLS,q1u,q40,by decide+kernel⟩
+def qYL:a9d:=⟨aAv.q3V,q46,2545,1977094433,3001,6000,1468,0,0,870,33685938173628849401606526618600,54041066286024870,120358657049308322281216848⟩
+theorem q0R:qYL.aEg:=⟨q43,aAv.qWl.dLS,q1v,q40,by decide+kernel⟩
+def qYM:a9d:=⟨aAv.q3W,q46,2545,1977094433,3001,6000,1468,0,0,870,33197273726427004737546078112512,54041066286024870,126388588832229751689790224⟩
+theorem q0S:qYM.aEg:=⟨q43,aAv.qWm.dLS,q1w,q40,by decide+kernel⟩
+def qYN:a9d:=⟨aAv.q3X,q46,2545,1977094433,3001,6000,1468,0,0,870,32708609279225160073485629606424,54041066286024870,132594905582255982269133792⟩
+theorem q0T:qYN.aEg:=⟨q43,aAv.qWn.dLS,q1x,q40,by decide+kernel⟩
+def qYO:a9d:=⟨aAv.q3Y,q46,2545,1977094433,3001,6000,1468,0,0,870,30234547567142912615449504581264,54041066286024870,127702386400795716300074496⟩
+theorem q0U:qYO.aEg:=⟨q43,aAv.qWo.dLS,q1y,q40,by decide+kernel⟩
+def qYP:a9d:=⟨aAv.q3Z,q46,2545,1977094433,3001,6000,1468,0,0,870,27760485855060665157413379556104,54041066286024870,126724175199253616073573312⟩
+theorem q0V:qYP.aEg:=⟨q43,aAv.qWp.dLS,q1z,q40,by decide+kernel⟩
+def qYQ:a9d:=⟨aAv.q30,q46,2545,1977094433,3001,6000,1468,0,0,870,22812362430896170241341129505784,54041066286024870,100192871680651835413403904⟩
+theorem q0W:qYQ.aEg:=⟨q43,aAv.qWq.dLS,q1A,q40,by decide+kernel⟩
+def qYR:a9d:=⟨aAv.q31,q46,2545,1977094433,3001,6000,1468,0,0,870,20752145123091936215607375812856,54041066286024870,98873692530913229661366624⟩
+theorem q0X:qYR.aEg:=⟨q43,aAv.qWr.dLS,q1B,q40,by decide+kernel⟩
+def qYS:a9d:=⟨aAv.q32,q46,2545,1977094433,3001,6000,1468,0,0,870,18691805606912417171851094994696,54041066286024870,100248340897398652572562272⟩
+theorem q0Y:qYS.aEg:=⟨q43,aAv.qWs.dLS,q1C,q40,by decide+kernel⟩
+def qYT:a9d:=⟨aAv.q33,q46,2545,1977094433,3001,6000,1468,0,0,870,16632909371665820486338680751380,54041066286024870,80057689626038858367988608⟩
+theorem q0Z:qYT.aEg:=⟨q43,aAv.qWt.dLS,q1D,q40,by decide+kernel⟩
+def qYU:a9d:=⟨aAv.q34,q46,2545,1977094433,3001,6000,1468,0,0,870,15437419982968571683609063454604,54041066286024870,94658877537343545896668224⟩
+theorem q00:qYU.aEg:=⟨q43,aAv.qWu.dLS,q1E,q40,by decide+kernel⟩
+def qYV:a9d:=⟨aAv.q35,q46,2545,1977094433,3001,6000,1468,0,0,870,14330172050479877482972951755696,54041066286024870,104166888491068787308943808⟩
+theorem q01:qYV.aEg:=⟨q43,aAv.qWv.dLS,q1F,q40,by decide+kernel⟩
+def qYW:a9d:=⟨aAv.q36,q46,2545,1977094433,3001,6000,1468,0,0,870,13495095572733750752189682032106,54041066286024870,84824502887483925182738432⟩
+theorem q02:qYW.aEg:=⟨q43,aAv.qWw.dLS,q1G,q40,by decide+kernel⟩
+def qYX:a9d:=⟨aAv.q37,q46,2545,1977094433,3001,6000,1468,0,0,870,12195609584901056331178015968822,54041066286024870,111710206264426049855147904⟩
+theorem q03:qYX.aEg:=⟨q43,aAv.qWx.dLS,q1d,q40,by decide+kernel⟩
+def qYY:a9d:=⟨aAv.q38,q46,2545,1977094433,3001,6000,1468,0,0,870,13648215476535075578092249401480,54041066286024870,136156825537681499300574720⟩
+theorem q04:qYY.aEg:=⟨q43,aAv.qWy.dLS,q1e,q40,by decide+kernel⟩
+def qYZ:a9d:=⟨aAv.q39,q46,2545,1977094433,3001,6000,1468,0,0,870,13076501193376228795380734970342,54041066286024870,138194451348221016768725568⟩
+theorem q05:qYZ.aEg:=⟨q43,aAv.qWz.dLS,q1f,q40,by decide+kernel⟩
+def qY0:a9d:=⟨aAv.q4a,q46,2545,1977094433,3001,6000,1468,0,0,870,13061987155614586435117008692760,54041066286024870,147687883898347640629533312⟩
+theorem q06:qY0.aEg:=⟨q43,aAv.qWA.dLS,q1g,q40,by decide+kernel⟩
+def qY1:a9d:=⟨aAv.q4b,q46,2545,1977094433,3001,6000,1468,0,0,870,13300564763359785256146936581724,54041066286024870,153471182155876213138797120⟩
+theorem q07:qY1.aEg:=⟨q43,aAv.qWB.dLS,q1h,q40,by decide+kernel⟩
+def qY2:a9d:=⟨aAv.q4c,q46,2545,1977094433,3001,6000,1468,0,0,870,13490067339690966264519787072896,54041066286024870,161603989290564411897838080⟩
+theorem q08:qY2.aEg:=⟨q43,aAv.qWC.dLS,q1i,q40,by decide+kernel⟩
+def qY3:a9d:=⟨aAv.q4d,q46,2545,1977094433,3001,6000,1468,0,0,870,13521861823759345828301921929458,54041066286024870,157722350762251434678431616⟩
+theorem q09:qY3.aEg:=⟨q43,aAv.qWD.dLS,q1j,q40,by decide+kernel⟩
+def qY4:a9d:=⟨aAv.q4e,q46,2545,1977094433,3001,6000,1468,0,0,870,13542019803047598978014765512236,54041066286024870,158178804113523818451154176⟩
+theorem q1a:qY4.aEg:=⟨q43,aAv.qWE.dLS,q1k,q40,by decide+kernel⟩
+def qY5:a9d:=⟨aAv.q4f,q46,2545,1977094433,3001,6000,1468,0,0,1050,13564817530827727711233761922456,54041066286024870,151695050574042331887217536⟩
+theorem q1b:qY5.aEg:=⟨q43,aAv.qWF.dLS,q1l,q40,by decide+kernel⟩
+def qY6:a9d:=⟨aAv.q4g,q46,2545,1977094433,3001,6000,1468,0,0,1050,13804429256287730454606296192640,54041066286024870,164713723603201601773115184⟩
+theorem q1c:qY6.aEg:=⟨q43,aAv.qWG.dLS,q1m,q40,by decide+kernel⟩
+theorem kDR:dQB 1468 5588 0 0 870 1050 3001 6000:=
+ ⟨(Row.extend 16 (Row.extend 7 (Row.extend 3 (Row.extend 1 (Row.single q0J) (Row.extend 2 (Row.single q0K) (Row.single q0L))) (Row.extend 5 (Row.extend 4 (Row.single q0M) (Row.single q0N)) (Row.extend 6 (Row.single q0O) (Row.single q0P)))) (Row.extend 10 (Row.extend 8 (Row.single q0Q) (Row.extend 9 (Row.single q0R) (Row.single q0S))) (Row.extend 12 (Row.extend 11 (Row.single q0T) (Row.single q0U)) (Row.extend 14 (Row.single q0V) (Row.single q0W))))) (Row.extend 48 (Row.extend 24 (Row.extend 18 (Row.single q0X) (Row.extend 20 (Row.single q0Y) (Row.single q0Z))) (Row.extend 32 (Row.extend 28 (Row.single q00) (Row.single q01)) (Row.extend 40 (Row.single q02) (Row.single q03)))) (Row.extend 68 (Row.extend 56 (Row.single q04) (Row.extend 64 (Row.single q05) (Row.single q06))) (Row.extend 76 (Row.extend 72 (Row.single q07) (Row.single q08)) (Row.extend 78 (Row.single q09) (Row.single q1a)))))),
+  (Row.extend 90 (Row.single q1b) (Row.single q1c))⟩
+end ahk.Geo.ahm.ahl.dQA
+end
+section
+noncomputable section
+namespace ahk.Geo.ahm
+section
+open Gauss MvPolynomial abk.Geometry Module aiS.Graph
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open scoped Classical
+namespace dRh
+/-- Clear once at the smaller of the two available vertical degrees. -/
+def d4p(d w j δ:ℕ):=min w (d+j+δ)
+def width(d w j δ:ℕ):=min (w-2*j+(δ-j)) (d-j+2*δ)
+theorem kcl{d w j δ:ℕ}(hj:j≤d)(hw:2*j≤w):
+  2*j≤d4p d w j δ∧d4p d w j δ-2*j+(δ-j)≤width d w j δ:=by
+ unfold d4p width
+ omega
+def increment(a b:ℕ):Fin 3→ℕ:= ![11,2*a,2*b]
+def divisor(a b:ℕ):Fin 3→ℕ:= ![5,a,b]
+def af6(d w A B a b:ℕ):Fin 3→ℕ:= ![d+5*w,A+a*w,B+b*w]
+theorem size{d w j δ:ℕ}(hj:j≤d)(hw:2*j≤w)(A B a b:ℕ)(x:Fin 3):
+  af6 d (d4p d w j δ) A B a b x-j*increment a b x+(δ-j)*divisor a b x ≤
+   af6 (d-j) (width d w j δ) A B a b x:=by
+ obtain⟨hle,hwid⟩:=kcl (δ:=δ) hj hw
+ have one (n:ℕ):
+   n*d4p d w j δ+(δ-j)*n≤j*(2*n)+n*width d w j δ:=by
+  have hm:=Nat.mul_le_mul_left n hwid
+  rw[Nat.mul_add,Nat.mul_sub] at hm
+  have hs:=Nat.mul_le_mul_left n hle
+  rw[mul_comm (δ-j),show j*(2*n)=n*(2*j) by ring]
+  omega
+ fin_cases x
+ · simp[af6,increment,divisor]
+   omega
+ · simp[af6,increment,divisor]
+   have hone:=one a
+   have:=Nat.mul_le_mul_left a hle
+   rw[show a*(2*j)=j*(2*a) by ring] at this
+   omega
+ · simp[af6,increment,divisor]
+   have hone:=one b
+   have:=Nat.mul_le_mul_left b hle
+   rw[show b*(2*j)=j*(2*b) by ring] at this
+   omega
+/-- The two tag coordinates use a single base-p expansion. -/
+theorem kcA{A B p:ℕ}(ha:A<p)(x:ℕ)(hb:B<x):
+  A+p*B<p*x:=by
+ have h:p*(B+1)≤p*x:=Nat.mul_le_mul_left p hb
+ rw[Nat.mul_add,mul_one] at h
+ omega
+theorem agd{n τ C j k m cut:ℕ}(hc:0<C)
+  (ht:n<τ*m+C*j)(hk:τ*cut+C*k≤n)(hj:j≤k):
+  C*(k-j)<τ*(m-cut):=by
+ rw[Nat.mul_sub,Nat.mul_sub]
+ have hh:=Nat.mul_le_mul_left C hj
+ omega
+end dRh
+end
+section
+open Gauss MvPolynomial abk.Geometry baw.baA Finset
+open scoped Classical
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+local notation "η" => algebraMap V₃ Scalar
+section
+namespace dRh
+variable{L T:V₃}{Q F:R}{d w A B a b j δ U k:ℕ}
+def atom(L T:V₃)(U:ℕ)(e:Fin 5 →₀ ℕ):=
+ MvPolynomial.X 0^e 0*T^e 1*MvPolynomial.X 1^e 3*MvPolynomial.X 2^e 4*L^(U-(e 1+2*e 2))
+def project(L T:V₃)(U:ℕ):R →ₗ[Ω] Polynomial V₃:=
+ (MvPolynomial.basisMonomials (Fin 5) Ω).constr Ω fun e=>
+  Polynomial.C (atom L T U e)*Polynomial.X^(e 2)
+theorem keP(L T:V₃)(U:ℕ)(e:Fin 5 →₀ ℕ)(c:Ω):
+  project L T U (monomial e c) =
+   Polynomial.C (C c*atom L T U e)*Polynomial.X^(e 2):=by
+ have he:monomial e c=c•(monomial e 1:R):=by
+  rw[smul_monomial,smul_eq_mul,mul_one]
+ have h:project L T U (monomial e 1)=Polynomial.C (atom L T U e)*Polynomial.X^(e 2):=by
+  simpa only[project,coe_basisMonomials] using
+   (MvPolynomial.basisMonomials (Fin 5) Ω).constr_basis Ω
+    (fun e=>Polynomial.C (atom L T U e)*Polynomial.X^(e 2)) e
+ rw[he,map_smul,h,Algebra.smul_def,map_mul,mul_assoc]
+ rfl
+theorem d4y(L T:V₃)(U:ℕ)(Q:R):
+  (project L T U Q).natDegree≤degreeOf 2 Q:=by
+ rw[Polynomial.natDegree_le_iff_coeff_eq_zero]
+ intro n hn
+ conv_lhs=>rw[as_sum Q,map_sum,Polynomial.finsetSum_coeff]
+ refine sum_eq_zero fun e he=> ?_
+ rw[keP,Polynomial.coeff_C_mul_X_pow]
+ have h:e 2<n:=lt_of_le_of_lt (monomial_le_degreeOf 2 he) hn
+ split<;>first | rfl | omega
+def kg8(a b:ℕ):Fin 3→ℕ:= ![6,a,b]
+theorem kb2{e:Fin 5 →₀ ℕ}(c:Ω)(x:Fin 3)
+  (hl:∀x,degreeOf x L≤divisor a b x)(ht:∀x,degreeOf x T≤kg8 a b x)
+  (he:e 0+e 1+e 2≤d)(hw:e 1+2*e 2≤U)(ha:e 3≤A)(hb:e 4≤B):
+  degreeOf x (C c*atom L T U e)+e 2*increment a b x≤af6 d U A B a b x:=by
+ unfold atom
+ refine(Nat.add_le_add ((degreeOf_mul_le x _ _).trans (Nat.add_le_add (degreeOf_C _ _).le
+   ((degreeOf_mul_le x _ _).trans (Nat.add_le_add
+   ((degreeOf_mul_le x _ _).trans (Nat.add_le_add
+   ((degreeOf_mul_le x _ _).trans (Nat.add_le_add
+   ((degreeOf_mul_le x _ _).trans (Nat.add_le_add
+    (degreeOf_pow_le _ _ _) ((degreeOf_pow_le _ _ _).trans (Nat.mul_le_mul_left _ (ht x)))))
+    (degreeOf_pow_le _ _ _))) (degreeOf_pow_le _ _ _)))
+    ((degreeOf_pow_le _ _ _).trans (Nat.mul_le_mul_left _ (hl x))))))) (le_refl _)).trans ?_
+ · have hmul (n:ℕ):e 1*n+(U-(e 1+2*e 2))*n+e 2*(2*n)=n*U:=by
+    rw[show e 2*(2*n)=(2*e 2)*n by ring,←Nat.add_mul,←Nat.add_mul,
+     show e 1+(U-(e 1+2*e 2))+2*e 2=U by omega,mul_comm]
+   have h₁:=hmul a
+   have h₂:=hmul b
+   fin_cases x<;>simp[degreeOf_X,divisor,kg8,increment,af6]<;>omega
+theorem d4x(hq:d4n Q d w A B)(hk:degreeOf 2 Q≤j+δ)
+  (hl:∀x,degreeOf x L≤divisor a b x)(ht:∀x,degreeOf x T≤kg8 a b x)
+  (x:Fin 3)(n:ℕ)
+  (hn:(project L T (d4p d w j δ) Q).coeff n≠0):
+  degreeOf x ((project L T (d4p d w j δ) Q).coeff n)+n*increment a b x ≤
+   af6 d (d4p d w j δ) A B a b x:=by
+ let U:=d4p d w j δ
+ have formula:(project L T U Q).coeff n =
+   ∑e∈Q.support,(project L T U (monomial e (Q.coeff e))).coeff n:=by
+  conv_lhs=>rw[as_sum Q,map_sum,Polynomial.finsetSum_coeff]
+ rw[formula] at hn ⊢
+ have hterm (e:Fin 5 →₀ ℕ) (he:e∈Q.support):
+   degreeOf x (C (Q.coeff e)*atom L T U e)+e 2*increment a b x≤af6 d U A B a b x:=by
+  obtain⟨h₁,h₂,h₃,h₄⟩:=hq e he
+  have hz:=(monomial_le_degreeOf 2 he).trans hk
+  exact kb2 _ _ hl ht h₁ (le_min h₂ (by omega)) h₃ h₄
+ obtain⟨e,he,he'⟩:=Finset.exists_ne_zero_of_sum_ne_zero hn
+ rw[keP,Polynomial.coeff_C_mul_X_pow] at he'
+ have hz:n=e 2:=by split at he'<;>first | contradiction | omega
+ have hm:n*increment a b x≤af6 d U A B a b x:=by
+  rw[hz]
+  exact le_trans (Nat.le_add_left _ _) (hterm _ he)
+ refine(Nat.le_sub_iff_add_le hm).mp ((degreeOf_sum_le _ _ _).trans (Finset.sup_le ?_))
+ intro f hf
+ rw[keP,Polynomial.coeff_C_mul_X_pow]
+ split
+ · have h:f 2=n:=by omega
+   have h':=hterm f hf
+   rw[h] at h'
+   exact Nat.le_sub_of_add_le h'
+ simp
+end dRh
+end
+section
+namespace dRh
+variable{F Q:R}{L T:V₃}{d w A B j δ U:ℕ}
+def kdP(F:R):V₃ →+* Root F:=(AdjoinRoot.of (plane F)).comp η
+theorem kdQ[Fact (Irreducible (plane F))](hl:L≠0):kdP F L≠0:=by
+ exact(map_ne_zero_iff (AdjoinRoot.of (plane F)) (AdjoinRoot.of (plane F)).injective).mpr
+  ((map_ne_zero_iff η (IsFractionRing.injective V₃ Scalar)).mpr hl)
+theorem kho(F:R)(i:Fin 5):
+  vertical F (MvPolynomial.X i)= ![Polynomial.C (kdP F (MvPolynomial.X 0)),Polynomial.C (AdjoinRoot.root (plane F)),
+   Polynomial.X,Polynomial.C (kdP F (MvPolynomial.X 1)),Polynomial.C (kdP F (MvPolynomial.X 2))] i:=by
+ by_cases hi:i=2
+ · subst i
+   change (unpack 2 (MvPolynomial.X 2)).map (residue F)=Polynomial.X
+   rw[unpack,aeval_X,if_pos rfl,Polynomial.map_X]
+ rw[bcm _ (degreeOf_X_of_ne (Ne.symm hi))]
+ change Polynomial.C (AdjoinRoot.mk (plane F) (plane (MvPolynomial.X i)))=_
+ rw[kfh]
+ fin_cases i<;>first | rfl | exact False.elim (hi rfl)
+theorem khm(F:R)(c:Ω):
+  vertical F (C c)=Polynomial.C (kdP F (C c)):=by
+ rw[bcm _ (degreeOf_C ..)]
+ change Polynomial.C (AdjoinRoot.mk (plane F) (plane (algebraMap Ω R c)))=_
+ rw[plane.commutes]
+ change Polynomial.C (AdjoinRoot.of (plane F) (algebraMap Ω Scalar c))=_
+ rw[IsScalarTower.algebraMap_apply Ω V₃ Scalar]
+ rfl
+theorem khn(F:R)(e:Fin 5 →₀ ℕ)(c:Ω):
+  vertical F (monomial e c) =
+   Polynomial.C (kdP F (C c)*kdP F (MvPolynomial.X 0)^e 0*AdjoinRoot.root (plane F)^e 1 *
+    kdP F (MvPolynomial.X 1)^e 3*kdP F (MvPolynomial.X 2)^e 4)*Polynomial.X^e 2:=by
+ rw[monomial_eq,Finsupp.prod_fintype _ _ (fun _=>pow_zero _),Fin.prod_univ_five]
+ simp only[map_mul,map_pow,kho,khm,Matrix.cons_val_zero,
+  Matrix.cons_val_one,Matrix.cons_val,Matrix.cons_val_succ]
+ ring
+private theorem kfP{E:Type} [Field E](l t y:E)(hl:l≠0)(h:l*y=t)
+  (r s:ℕ)(hs:r+2*s≤U):
+  t^r*l^(U-(r+2*s))=l^U*y^r*((l^2)⁻¹)^s:=by
+ have hh:l^U=l^(U-(r+2*s))*l^r*(l^2)^s:=by
+  rw[←pow_mul,←pow_add,←pow_add,show U-(r+2*s)+r+2*s=U by omega]
+ have hn:=pow_ne_zero s (pow_ne_zero 2 hl)
+ rw[←h,hh,mul_pow,inv_pow]
+ field_simp
+theorem kfB[Fact (Irreducible (plane F))]
+  (e:Fin 5 →₀ ℕ)(c:Ω)(hl:L≠0)
+  (hr:kdP F L*AdjoinRoot.root (plane F)=kdP F T)
+  (hu:e 1+2*e 2≤U):
+  ((project L T U (monomial e c)).map η).map (AdjoinRoot.of (plane F)) =
+   Polynomial.C (kdP F L^U) *
+   (vertical F (monomial e c)).comp (Polynomial.C ((kdP F L^2)⁻¹)*Polynomial.X):=by
+ rw[keP,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_X,Polynomial.map_C,
+  Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_X,Polynomial.map_C,khn,
+  Polynomial.mul_comp,Polynomial.C_comp,Polynomial.pow_comp,Polynomial.X_comp]
+ change Polynomial.C (kdP F (C c*atom L T U e))*Polynomial.X^(e 2)=_
+ have key:=kfP _ _ _ (kdQ hl) hr (e 1) (e 2) hu
+ rw[atom]
+ simp only[map_mul,map_pow,mul_pow]
+ have h:=congrArg (Polynomial.C:Root F →+* Polynomial (Root F)) key
+ simp only[map_mul,map_pow] at h
+ linear_combination Polynomial.C (kdP F (C c))*Polynomial.C (kdP F (MvPolynomial.X 0))^e 0 *
+  Polynomial.C (kdP F (MvPolynomial.X 1))^e 3*Polynomial.C (kdP F (MvPolynomial.X 2))^e 4*Polynomial.X^e 2*h
+theorem d4z[Fact (Irreducible (plane F))]
+  (hq:d4n Q d w A B)(hk:degreeOf 2 Q≤j+δ)(hl:L≠0)
+  (hr:kdP F L*AdjoinRoot.root (plane F)=kdP F T):
+  ((project L T (d4p d w j δ) Q).map η).map (AdjoinRoot.of (plane F)) =
+   Polynomial.C (kdP F L^d4p d w j δ) *
+   (vertical F Q).comp (Polynomial.C ((kdP F L^2)⁻¹)*Polynomial.X):=by
+ rw[as_sum Q,map_sum,Polynomial.map_sum,Polynomial.map_sum,map_sum,Polynomial.sum_comp,Finset.mul_sum]
+ refine Finset.sum_congr rfl fun e he=>kfB e _ hl hr ?_
+ have h:=(hq e he).1
+ have hz:=(monomial_le_degreeOf 2 he).trans hk
+ exact le_min (hq e he).2.1 (by omega)
+end dRh
+end
+end
+section
+open Gauss MvPolynomial abk.Geometry baw.baA
+open scoped Classical
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+local notation "η" => algebraMap V₃ Scalar
+namespace dRh
+variable{F Q:R}{L T U W:V₃}{a b:ℕ}
+def pull:R →ₐ[Ω] V₃:=
+ aeval ![MvPolynomial.X 0,0,0,MvPolynomial.X 1,MvPolynomial.X 2]
+lemma kfD(h₁:degreeOf 1 Q=0)(h₂:degreeOf 2 Q=0):
+  rename kb3 (pull Q)=Q:=by
+ apply MvPolynomial.hom_congr_vars (f₁:=((rename kb3).comp pull).toRingHom)
+  (f₂:=RingHom.id R) (p₁:=Q) _ _ rfl
+ · ext c:1
+   exact((rename kb3).comp pull).commutes c
+ intro i hi _
+ have hi':=mem_vars_iff_degreeOf_ne_zero.mp hi
+ change rename kb3 (pull (MvPolynomial.X i))=MvPolynomial.X i
+ rw[pull,aeval_X]
+ fin_cases i
+ · exact rename_X _ 0
+ · exact(hi' h₁).elim
+ · exact(hi' h₂).elim
+ · exact rename_X _ 1
+ exact rename_X _ 2
+theorem kgs(h:d4n Q 6 1 a b):
+  ∃L T:V₃,Q=rename kb3 L*MvPolynomial.X 1+rename kb3 T ∧
+   (∀x,degreeOf x L≤divisor a b x)∧(∀x,degreeOf x T≤kg8 a b x):=by
+ let f:=unpack 1 Q
+ let v:=fun i=>pull (f.coeff i)
+ have hv (i):rename kb3 (v i)=f.coeff i:=
+  kfD (bcf ..) (Nat.eq_zero_of_le_zero ((h.khg (i:=i)).bound.trans (by omega)))
+ have hx:f.natDegree≤1:=(bcg ..).trans
+  (degreeOf_le_iff.mpr fun e he=>by have:=(h e he).2.1;omega)
+ have dim (i:ℕ) (x:Fin 3):degreeOf x (v i)≤(![6-i,a,b]:Fin 3→ℕ) x:=by
+  rw[←degreeOf_rename_of_injective aEo,hv,degreeOf_le_iff]
+  intro e he
+  obtain⟨hd,_,ha,hb⟩:=h.khg (i:=i) e he
+  fin_cases x
+  · change e 0≤6-i
+    omega
+  · exact ha
+  exact hb
+ refine⟨v 1,v 0,?_,dim 1,dim 0⟩
+ have hp:=congrArg (Polynomial.eval (MvPolynomial.X (1:Fin 5):R))
+  (Polynomial.eq_X_add_C_of_natDegree_le_one hx)
+ rw[hv,hv]
+ simpa only[f,khh,Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_C,
+  Polynomial.eval_X] using hp
+lemma kfM(F:R)(v:V₃):
+  residue F (rename kb3 v)=kdP F v:=by
+ induction v using MvPolynomial.induction_on with
+ | C c=>
+  rw[rename_C]
+  exact Polynomial.C_injective (by rw[←bcm _ (degreeOf_C ..),khm])
+ | add f g hf hg=>rw[map_add,map_add,map_add,hf,hg]
+ | mul_X f i hf=>
+  rw[map_mul,map_mul,hf,map_mul,rename_X]
+  congr 1
+  change AdjoinRoot.mk (plane F) (plane (MvPolynomial.X _))=_
+  rw[kfh]
+  fin_cases i<;>rfl
+lemma aCd(z:Fin 5→Ω)(v:V₃):
+  aeval z (rename kb3 v)=aeval (d4o z) v:=by
+ have h:(aeval z).comp (rename (R:=Ω) kb3)=aeval (d4o z):=by
+  ext i:1
+  rw[AlgHom.comp_apply,rename_X,aeval_X,aeval_X]
+  fin_cases i<;>rfl
+ exact DFunLike.congr_fun h v
+lemma kfe(v:V₃):pderiv 1 (rename kb3 v)=0:=by
+ induction v using MvPolynomial.induction_on with
+ | C c=>rw[rename_C,pderiv_C]
+ | add f g hf hg=>rw[map_add,map_add,hf,hg,add_zero]
+ | mul_X f i hf=>
+  have h:kb3 i≠1:=by fin_cases i<;>decide
+  rw[map_mul,rename_X,pderiv_mul,hf,pderiv_X_of_ne h,zero_mul,mul_zero,add_zero]
+lemma kb4(h:Q=rename kb3 L*MvPolynomial.X 1+rename kb3 T):
+  pderiv 1 Q=rename kb3 L:=by
+ rw[h,map_add,pderiv_mul,pderiv_X_self,kfe,kfe]
+ ring
+lemma kc5(hp:F∣Q)(h:Q=rename kb3 L*MvPolynomial.X 1+rename kb3 T):
+  kdP F L*AdjoinRoot.root (plane F)=kdP F (-T):=by
+ have he:residue F F=0:=AdjoinRoot.mk_eq_zero.mpr (dvd_refl _)
+ have hh:=map_dvd (residue F) hp
+ rw[he,zero_dvd_iff,h,map_add,map_mul,kfM,kfM] at hh
+ rw[map_neg]
+ have hx:residue F (MvPolynomial.X 1)=AdjoinRoot.root (plane F):=by
+  change AdjoinRoot.mk (plane F) (plane (MvPolynomial.X 1))=_
+  rw[kfh]
+  rfl
+ exact eq_neg_of_add_eq_zero_left (by rw[←hx];exact hh)
+end dRh
+end
+section
+open Gauss MvPolynomial abk.Geometry baw.baA Flow baE
+open scoped Classical
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+local notation "η" => algebraMap V₃ Scalar
+namespace dRh
+variable{F:R}{H:Raw}{G:Root F}{L T U W:V₃}{a b:ℕ}
+/-- If the lifted plane is L Y₁ + T, its coefficient derivative is U Y₁ + W. -/
+def abE(L T U W:V₃):=
+ T*L*U+T*L*pderiv 0 T-W*L^2-T^2*pderiv 0 L
+lemma kcR(ht:∀x,degreeOf x T≤kg8 a b x)(x:Fin 3):
+  degreeOf x (pderiv 0 T)≤divisor a b x:=by
+ fin_cases x
+ · have h:degreeOf 0 T≤6:=ht 0
+   exact(degreeOf_pderiv_le_sub_one _ _).trans (Nat.sub_le_sub_right h 1)
+ · exact(bb0 1 0 T).trans (ht 1)
+ exact(bb0 2 0 T).trans (ht 2)
+theorem keY(hl:∀x,degreeOf x L≤divisor a b x)
+  (ht:∀x,degreeOf x T≤kg8 a b x)
+  (hu:∀x,degreeOf x U≤divisor a b x)(hw:∀x,degreeOf x W≤kg8 a b x)(x:Fin 3):
+  degreeOf x (abE L T U W)≤degreeOf x L+increment a b x:=by
+ have key:kg8 a b x+divisor a b x=increment a b x:=by
+  fin_cases x<;>simp[divisor,kg8,increment,two_mul]
+ have hmid (v:V₃) (hv:degreeOf x v≤divisor a b x):
+   degreeOf x (T*L*v)≤degreeOf x L+increment a b x:=by
+  have hh:=degreeOf_mul_le x T L
+  have:=ht x
+  exact(degreeOf_mul_le x _ _).trans (by omega)
+ refine(degreeOf_sub_le _ _ _).trans (max_le ((degreeOf_sub_le _ _ _).trans (max_le
+  ((degreeOf_add_le _ _ _).trans (max_le (hmid _ (hu x)) (hmid _ (kcR ht x)))) ?_)) ?_)
+ · have h₀:=hl x
+   have h₁:=hw x
+   have h₂:=degreeOf_pow_le x L 2
+   exact(degreeOf_mul_le x _ _).trans (by omega)
+ · by_cases h:degreeOf 0 L=0
+   · have hz:pderiv 0 L=0:=
+      pderiv_eq_zero_of_notMem_vars (fun hm=>mem_vars_iff_degreeOf_ne_zero.mp hm h)
+     simp[hz]
+   have h₀:=ht x
+   have h₁:=degreeOf_pow_le x T 2
+   have h₂:=bb0 x 0 L
+   have h₃:=degreeOf_pderiv_le_sub_one 0 L
+   refine(degreeOf_mul_le x _ _).trans ?_
+   fin_cases x<;>simp[kg8,increment] at h₀ h₁ h₂ ⊢<;>omega
+lemma kb7(h:bb4 H=rename kb3 L*MvPolynomial.X 1+rename kb3 T):
+  dZ5 H=rename kb3 (2*L):=by
+ have he:dZ5 H=2*pderiv 1 (bb4 H):=by
+  rw[dZ5,Flow.slope,map_mul,map_ofNat,bb4,pderiv_map]
+ rw[he,kb4 h,map_mul,map_ofNat]
+theorem keZ[Fact (Irreducible (plane F))]
+  (h:bb4 H=rename kb3 L*MvPolynomial.X 1+rename kb3 T)
+  (h':bb4 (kff H)=rename kb3 U*MvPolynomial.X 1+rename kb3 W)
+  (hr:kdP F L*AdjoinRoot.root (plane F)=kdP F (-T)):
+  kdP F (abE L T U W)= -(kdP F L^2*residue F (d0l H)):=by
+ have hd:d0l H=bb4 (kff H)+MvPolynomial.X 1*pderiv 0 (bb4 H):=by
+  rw[d0l,aaE,map_add,map_mul,show bb4 (MvPolynomial.X 1)=MvPolynomial.X 1 from map_X ..,
+   bb4,pderiv_map]
+ have hx:residue F (MvPolynomial.X 1)=AdjoinRoot.root (plane F):=by
+  change AdjoinRoot.mk (plane F) (plane (MvPolynomial.X 1))=_
+  rw[kfh]
+  rfl
+ have d₀ (v:V₃):pderiv 0 (rename kb3 v)=rename kb3 (pderiv 0 v):=
+  pderiv_rename aEo 0 v
+ rw[hd,h',h,map_add (pderiv 0),pderiv_mul,d₀,d₀,pderiv_X_of_ne (by decide:(1:Fin 5)≠0)]
+ rw[map_neg] at hr
+ have he:kdP F T= -(kdP F L*AdjoinRoot.root (plane F)):=by rw[hr,neg_neg]
+ simp only[abE,map_mul,map_pow,map_sub,map_add,map_zero,kfM,hx,he]
+ ring
+structure Data(F:R) [Fact (Irreducible (plane F))] (H:Raw) (G:Root F) (a b:ℕ) (L T den num:V₃):Prop where
+ aGe:L≠0
+ akE:den≠0
+ cop:IsRelPrime den num
+ root:kdP F L*AdjoinRoot.root (plane F)=kdP F T
+ graph:(kdP F L^2)⁻¹*AdjoinRoot.of (plane F) (η num/η den)=G
+ regular:∀z,Regular F (dZ8 H) (dZ5 H) z→aeval (d4o z) den≠0
+ d4v:∀x,degreeOf x L≤divisor a b x
+ d4F:∀x,degreeOf x T≤kg8 a b x
+ d4q:∀x,degreeOf x den≤divisor a b x
+ d4w:∀x,degreeOf x num≤degreeOf x den+increment a b x
+theorem kfF[Fact (Irreducible (plane F))]
+  (law:Law F (dZ8 H) (d0l H) (dZ5 H) G)(hf:F∣bb4 H)(hh:Flow.ajh H 6 1 a b):
+  ∃L T den num:V₃,Data F H G a b L T den num:=by
+ obtain⟨L,T,h,hl,ht⟩:=kgs (kcT hh)
+ have h':Flow.ajh (kff H) 6 1 a b:=fun e he=>hh e (kgD _ he)
+ obtain⟨U,W,hs,hu,hw⟩:=kgs (kcT h')
+ have hr:=kc5 hf h
+ have hn:=keZ h hs hr
+ have hb:=kb7 h
+ have hd:=law.kb8
+ rw[hb,kfM] at hd
+ have hm:(2:V₃)*L≠0:=by intro hz;rw[hz,map_zero] at hd;contradiction
+ have hL:=right_ne_zero_of_mul hm
+ have ad4:=keY hl ht hu hw
+ obtain⟨den,num,g,hcop,hden,hN⟩:=
+  UniqueFactorizationMonoid.exists_reduced_factors _ hm (abE L T U W)
+ have hgd:g*den≠0:=by rwa[hden]
+ have hg:=left_ne_zero_of_mul hgd
+ have hde:=right_ne_zero_of_mul hgd
+ have hhg (x:Fin 3):degreeOf x g+degreeOf x den=degreeOf x L:=by
+  rw[←degreeOf_mul_eq hg hde,hden,degreeOf_mul_eq (left_ne_zero_of_mul hm) hL,
+   show(2:V₃)=C (2:Ω) by rw[map_ofNat],degreeOf_C,zero_add]
+ refine⟨L,-T,den,num,hL,hde,hcop,hr,?_,?_,hl,fun x=>by rw[degreeOf_neg];exact ht x,?_,?_⟩
+ · have hbal:=law.balance.equation
+   rw[hb,kfM] at hbal
+   have h₀:kdP F L≠0:=kdQ hL
+   have h₁:kdP F den≠0:=kdQ hde
+   have h₂:kdP F g≠0:=kdQ hg
+   rw[map_div₀]
+   change (kdP F L^2)⁻¹*(kdP F num/kdP F den)=G
+   apply mul_left_cancel₀ (pow_ne_zero 2 h₀)
+   rw[mul_inv_cancel_left₀ (pow_ne_zero _ h₀),div_eq_iff h₁]
+   apply mul_left_cancel₀ h₂
+   rw[←map_mul,hN,hn,neg_mul_eq_mul_neg,←hbal,←hden,map_mul]
+   ring
+ · intro z hz
+   have hactive:=hz.active
+   rw[hb,aCd,←hden,map_mul] at hactive
+   exact right_ne_zero_of_mul hactive
+ · intro x
+   have:=hhg x
+   have:=hl x
+   omega
+ intro x
+ by_cases he:num=0
+ · simp[he]
+ have hh':=ad4 x
+ rw[←hN,degreeOf_mul_eq hg he] at hh'
+ have:=hhg x
+ omega
+end dRh
+end
+end ahk.Geo.ahm
+end
+noncomputable section
+namespace ahk.Geo.ahm.dRh
+open Gauss Polynomial abk.Geometry baw.baA
+open MvPolynomial (degreeOf)
+open scoped Classical
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+local notation "η" => algebraMap V₃ Scalar
+private lemma khi{E:Type} [Field E]{j:ℕ}{v t a b g:E}{Q H:Polynomial E}
+  (hv:v≠0)(ht:t≠0)(he:a*t*g=b)
+  (hp:C v*Q.comp (C t⁻¹*Polynomial.X)=(C a*Polynomial.X-C b)^j*H):
+  (Polynomial.X-C g)^j∣Q:=by
+ have h:=congrArg (fun p:Polynomial E=>p.comp (C t*Polynomial.X)) hp
+ have hl:C a*(C t*Polynomial.X)-C b=C (a*t)*(Polynomial.X-C g):=by
+  rw[←he,map_mul,map_mul]
+  ring
+ have hm:C t⁻¹*(C t*Polynomial.X)=Polynomial.X:=by
+  rw[←mul_assoc,←map_mul,inv_mul_cancel₀ ht,map_one,one_mul]
+ rw[mul_comp,C_comp,comp_assoc,mul_comp,C_comp,X_comp,hm,comp_X,
+  mul_comp,pow_comp,sub_comp,mul_comp,C_comp,X_comp,C_comp,hl,mul_pow] at h
+ refine⟨C v⁻¹*C (a*t)^j*H.comp (C t*Polynomial.X),?_⟩
+ have hn:C v≠0:=(map_ne_zero_iff _ C_injective).mpr hv
+ apply mul_left_cancel₀ hn
+ rw[h]
+ have hc:C v*C v⁻¹=(1:Polynomial E):=by rw[←map_mul,mul_inv_cancel₀ hv,map_one]
+ linear_combination -(Polynomial.X-C g)^j*C (a*t)^j*H.comp (C t*Polynomial.X)*hc
+variable{F Q:R}{H:Flow.Raw}{G:Root F} [Fact (Irreducible (plane F))]
+variable{L T den num:V₃}{a b d w A B j δ k:ℕ}
+theorem Data.divides(g:Data F H G a b L T den num)
+  (hq:d4n Q d w A B)(hk:degreeOf 2 Q≤j+δ)
+  (hz:∀i<k,aiS.Graph.jet den num i (project L T (d4p d w j δ) Q)=0):
+  (Polynomial.X-C G)^k∣vertical F Q:=by
+ obtain⟨M,hM⟩:=aiS.Graph.factor (P:=project L T (d4p d w j δ) Q)
+  (j:=k) g.akE g.cop hz
+ have hp:=d4z hq hk g.aGe g.root
+ simp only[hM,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_sub,map_C,map_X] at hp
+ have hl:kdP F L≠0:=kdQ g.aGe
+ have hc:kdP F den*kdP F L^2*G=kdP F num:=by
+  have hh:=g.graph
+  rw[map_div₀] at hh
+  change (kdP F L^2)⁻¹*(kdP F num/kdP F den)=G at hh
+  rw[←hh,mul_assoc,mul_inv_cancel_left₀ (pow_ne_zero _ hl),mul_div_cancel₀ _ (kdQ g.akE)]
+ exact khi (pow_ne_zero _ hl) (pow_ne_zero _ hl) hc hp.symm
+end ahk.Geo.ahm.dRh
+end
+noncomputable section
+namespace ahk.Geo.ahm
+open Gauss MvPolynomial abk.Geometry baw.baA baw.avW Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open scoped Classical
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+namespace dRh
+def d4r(d w A B a b k j:ℕ):=af6 (d-j) (width d w j (k-j)) A B a b
+def charge(d w A B a b k p:ℕ)(s:ℕ→ℚ):=
+ ∑j∈Finset.range (k+1),let r:=d4r d w A B a b k j;
+               ticket (r 0) (r 1+p*r 2) (s j)
+theorem Data.slice{V:Type} [AddCommGroup V][Module Ω V][Module.Finite Ω V]
+  {F:R}{H:Flow.Raw}{G:Root F} [Fact (Irreducible (plane F))]
+  {den num L T:V₃}{p i τ t c n k d w A B a b:ℕ}{μ:ℚ}
+  {m:ℕ→ℕ}{u s:ℕ→ℚ}{Δ:Finset K}{Z₅:K→Fin 5→Ω}{Y₂:K→Fin 2→Ω}
+  (g:Data F H G a b L T den num)
+  (law:Law F (dZ8 H) (d0l H) (dZ5 H) G)
+  (reg:∀z∈Δ,Regular F (dZ8 H) (dZ5 H) (Z₅ z))
+  (tag:∀z∈Δ,aeval (Z₅ z) (pderiv 3 F)≠0)
+  (ht:t≤c)(hc:c≤τ)(hm:∀j≤k,t*i+c*j+τ*(m j-1)<n)
+  (hd:k≤d)(hw:2*k≤w)
+  (hfact:∀j≤k,(j.factorial:Ω)≠0)
+  (Q:V →ₗ[Ω] R)(hq:∀v,d4n (Q v) d w A B)(hk:∀v,degreeOf 2 (Q v)≤k)
+  (hon:∀v, ∃q,vertical F q=vertical F (Q v) ∧
+   ∀z∈Δ,dZ2 (dZ9 τ t c) (Z₅ z) (F^i*q) n)
+  (ha:∀j≤k,A+a*width d w j (k-j)<p)
+  (he:∀z∈Δ,Z₅ z 4=Z₅ z 3^p)
+  (hy:∀z∈Δ,Y₂ z= ![Z₅ z 3,Z₅ z 0])
+  (hi:Set.InjOn Y₂ (Δ:Set K))(hprice:dQF Y₂ Δ μ)
+  (hμ:0≤μ)(hm':∀j≤k,0< m j)
+  (hu:∀j≤k,0≤u j)(hl:∀j≤k,u j<1)
+  (hs:∀j≤k,μ*((1-(s j)^2)*(d4r d w A B a b k j 0))≤u j*m j)
+  (hcut:∀j≤k,let r:=d4r d w A B a b k j;
+           aiS.aiR (r 0) ↑(r 1+p*r 2) (m j) (s j) (cost (u j)) Δ.card (u j)):
+  let P:=(project L T (min w (d+k))).comp Q
+  (finrank Ω (LinearMap.range P):ℚ)≤charge d w A B a b k p s:=by
+ let P:=(project L T (min w (d+k))).comp Q
+ have hp (v):(P v).natDegree≤k:=(d4y _ _ _ (Q v)).trans (hk v)
+ refine kd2 (p:=p) (s:=s) (u:=u) (m:=m) g.akE g.cop P hp (increment a b)
+  (af6 d (min w (d+k)) A B a b) (divisor a b) (d4r d w A B a b k)
+  g.d4q g.d4w ?_ ?_ ha he hy (fun z hz=>g.regular _ (reg z hz)) ?_
+  hi hprice hμ hm' hu hl hs hcut
+ · intro v x l
+   simpa only[P,LinearMap.comp_apply,d4p,Nat.add_zero,Nat.zero_add] using
+    d4x (j:=0) (δ:=k) (hq v) (by simpa using hk v) g.d4v g.d4F x l
+ · intro j hj x
+   have h:=size (δ:=k-j) (hj.trans hd) (by omega:2*j≤w) A B a b x
+   rw[d4p,add_assoc d j _,Nat.add_sub_of_le hj] at h
+   exact h
+ intro j hj v hjets z hz
+ have hk':degreeOf 2 (Q v)≤0+k:=by simpa using hk v
+ obtain⟨M,hM⟩:=g.divides (j:=0) (δ:=k) (k:=j) (hq v) hk'
+  (by simpa only[P,LinearMap.comp_apply,d4p,Nat.add_zero] using hjets)
+ have hscale:=d4z (j:=0) (δ:=k) (hq v) hk' g.aGe g.root
+ simp only[d4p,Nat.add_zero] at hscale
+ obtain⟨q,heq,hwq⟩:=hon v
+ rw[←heq] at hscale hM
+ exact law.d4A (reg z hz) (tag z hz) ht hc (hwq z hz) (hm j hj)
+  (le_max_left (degreeOf 2 q) k) hM (hj.trans (le_max_right _ _))
+  (hfact j hj) g.akE g.aGe ((hp v).trans (Nat.add_sub_of_le hj).symm.le)
+  (le_min (by omega) (by omega):2*j≤ min w (d+k)) g.graph hscale
+end dRh
+end ahk.Geo.ahm
+end
+end
+section
+noncomputable section
+namespace ahk.Geo.ahm.dRh
+section
+open baw baw.baA Gauss MvPolynomial Module Finset
+open abk.Geometry
+open scoped Classical Pointwise
+section
+variable{P:Ideal R}{d w A B d₀ w₀ i j n:ℕ}{F Q J D N:R}{G:Root F}
+section
+structure baG where
+ x:ℕ
+ y:ℕ
+ a:ℕ
+ b:ℕ
+ A:ℕ
+ B:ℕ
+ dQS:ℕ
+ dQT:ℕ
+def dRf(F:R)(A B d₀ w₀:ℕ):baG:=
+ ⟨bbh F,bbi F,bbf F,bbg F,A,B,d₀,w₀⟩
+def allowed(q:baG)(i j:ℕ)(e:kbU):Prop:=
+ e 0+e 1+e 2+q.x*i+j≤q.dQS ∧
+ e 1+2*e 2+q.y*i+2*j≤q.dQT ∧
+ e 3+q.a*i<q.A∧e 4+q.b*i<q.B
+def bin(q:baG)(i j:ℕ):System:=
+ restrictSupport Ω {e | allowed q i j e}
+variable{q:baG}{e:kbU}
+theorem bbc:Q∈bin q i j↔ ∀e∈Q.support,allowed q i j e:=by
+ rw[bin,mem_restrictSupport_iff]
+ exact⟨fun h e he=>h he,fun h _ he=>h _ he⟩
+instance kb5 (q:baG) (i j:ℕ):Module.Finite Ω (bin q i j):=by
+ have:=(fyC slots Ω q.dQS q.dQT ![q.A,q.B]).2
+ apply Submodule.finiteDimensional_of_le (S₂:=ba8 slots Ω q.dQS q.dQT ![q.A,q.B])
+ intro Q hQ
+ rw[ba8,mem_restrictSupport_iff]
+ intro e he
+ obtain⟨h₁,h₂,h₃,h₄⟩:=bbc.mp hQ _ he
+ refine⟨show e 0+e 1+e 2≤q.dQS by omega,show e 1+2*e 2≤q.dQT by omega,?_⟩
+ intro k;fin_cases k
+ · exact(Nat.le_add_right (e 3) _).trans h₃.le
+ exact(Nat.le_add_right (e 4) _).trans h₄.le
+theorem bcv(hn:Q≠0):
+  Q∈bin q i j↔wt (fsQ slots) Q+q.x*i+j≤q.dQS ∧
+   wt (fsP slots) Q+q.y*i+2*j≤q.dQT ∧
+   degreeOf 3 Q+q.a*i<q.A∧degreeOf 4 Q+q.b*i<q.B:=by
+ rw[bbc]
+ constructor
+ · intro h
+   have he:=support_nonempty.mpr hn
+   obtain⟨u,hu,eu⟩:=exists_mem_eq_sup _ he (fsQ slots)
+   obtain⟨v,hv,ev⟩:=exists_mem_eq_sup _ he (fsP slots)
+   obtain⟨s,hs,es⟩:=exists_mem_eq_sup _ he (fun e:kbU=>e 3)
+   obtain⟨t,ht,et⟩:=exists_mem_eq_sup _ he (fun e:kbU=>e 4)
+   rw[wt,eu,wt,ev,degreeOf_eq_sup,es,degreeOf_eq_sup,et]
+   exact⟨(h u hu).1,(h v hv).2.1,(h s hs).2.2.1,(h t ht).2.2.2⟩
+ rintro ⟨hx,hy,ha,hb⟩ e he
+ exact⟨le_trans (Nat.add_le_add_right (Nat.add_le_add_right (le_sup (f:=fsQ slots) he) _) _) hx,
+  le_trans (Nat.add_le_add_right (Nat.add_le_add_right (le_sup (f:=fsP slots) he) _) _) hy,
+  lt_of_le_of_lt (Nat.add_le_add_right (monomial_le_degreeOf 3 he) _) ha,
+  lt_of_le_of_lt (Nat.add_le_add_right (monomial_le_degreeOf 4 he) _) hb⟩
+theorem d8c(p:baC P F d):
+  F*Q∈bin (dRf F A B d₀ w₀) i j↔Q∈bin (dRf F A B d₀ w₀) (i+1) j:=by
+ by_cases h:Q=0
+ · simp[h]
+ rw[bcv (mul_ne_zero p.prime.ne_zero h),bcv h,wt,wt,
+  bcA _ (bcs slots) p.prime.ne_zero h,
+  bcA _ (bcr slots) p.prime.ne_zero h,
+  degreeOf_mul_eq p.prime.ne_zero h,degreeOf_mul_eq p.prime.ne_zero h]
+ simp only[dRf,bbh,bbf,bbg,wt,Nat.mul_succ]
+ have hi:=p.index
+ unfold wt at hi
+ omega
+end
+section
+variable{q:baG}{e:kbU}{U:System}
+/- SexticSplit -/
+section
+def bcq(q:baG)(i j:ℕ):System:=
+ bin q i 0⊓restrictSupport Ω {e | e 2<j}
+instance kdr (q:baG) (i j:ℕ):Module.Finite Ω (bcq q i j):=
+ Submodule.finiteDimensional_of_le (show bcq q i j≤bin q i 0 from inf_le_left)
+theorem bct(hn:Q≠0)(h:Q∈bcq q i j):degreeOf 2 Q<j:=by
+ rw[degreeOf_eq_sup]
+ obtain⟨u,hu,eu⟩:=exists_mem_eq_sup _ (support_nonempty.mpr hn) (fun e:kbU=>e 2)
+ rw[eu]
+ exact(mem_restrictSupport_iff Ω).mp h.2 hu
+theorem bcp(q:baG)(i j:ℕ)(U:System):
+  bcq q i j⊓times (MvPolynomial.X 2^j) U= ⊥ := by
+ apply eq_bot_iff.mpr
+ rintro _ ⟨h,Q,hQ,rfl⟩
+ by_cases hn:MvPolynomial.X 2^j*Q=0
+ · exact hn
+ have he:=bct hn h
+ rw[degreeOf_mul_eq (left_ne_zero_of_mul hn) (right_ne_zero_of_mul hn),
+  degreeOf_pow_eq _ _ _ (X_ne_zero _),degreeOf_X,ite_eq_left rfl,mul_one] at he
+ omega
+theorem kbW:
+  allowed q i 0 (e+Finsupp.single 2 j)↔allowed q i j e:=by
+ simp[allowed]
+ omega
+theorem keO(h:allowed q i j e)(c:Ω):monomial e c∈bin q i j:=by
+ intro d hd
+ have:=support_monomial_subset hd
+ rwa[mem_singleton.mp this]
+theorem anw(q:baG)(i j:ℕ):
+  bcq q i j⊔times (MvPolynomial.X 2^j) (bin q i j)=bin q i 0:=by
+ apply le_antisymm
+ · refine sup_le inf_le_left ?_
+   rintro _ ⟨Q,hQ,rfl⟩
+   rw[LinearMap.mulLeft_apply,as_sum Q,Finset.mul_sum]
+   apply Submodule.sum_mem
+   intro e he
+   rw[mul_comm,←monomial_add_single]
+   exact keO (kbW.mpr (bbc.mp hQ e he)) _
+ intro Q hQ
+ rw[as_sum Q]
+ apply Submodule.sum_mem
+ intro e he
+ have ha:=bbc.mp hQ e he
+ by_cases hl:e 2<j
+ · refine Submodule.mem_sup_left ⟨keO ha _,(mem_restrictSupport_iff Ω).mpr ?_⟩
+   intro d hd
+   rwa[mem_singleton.mp (support_monomial_subset hd)]
+ apply Submodule.mem_sup_right
+ let e':=e-Finsupp.single 2 j
+ have hd:e'+Finsupp.single 2 j=e:=tsub_add_cancel_of_le
+  (Finsupp.single_le_iff.mpr (le_of_not_gt hl))
+ have h':allowed q i j e':=kbW.mp (by rwa[hd])
+ refine⟨_,keO h' (Q.coeff e),?_⟩
+ rw[LinearMap.mulLeft_apply,mul_comm,←monomial_add_single,hd]
+end
+/- SexticRank -/
+section
+theorem d4V(p:baC P F d)(hu:U≤bin (dRf F A B d₀ w₀) 0 0)(i:ℕ):
+  bbj U F i≤bin (dRf F A B d₀ w₀) i 0:=by
+ induction i with
+ | zero=>rwa[d4W]
+ | succ i ih=>exact fun _ h=>(d8c p).mp (ih (kgx.mp h))
+end
+end
+end
+/- IrisRadialMass -/
+section
+variable{P:Ideal R}{d w A B i j n:ℕ}{F Q J D N:R}{G:Root F}
+variable{q:baG}{e:kbU}{U:System}
+def kbO(q:baG)(i j:ℕ):=
+ Shelf (q.dQS+1-q.x*i-j) (q.dQT+1-q.y*i-2*j)×Fin (q.A-q.a*i)×Fin (q.B-q.b*i)
+instance (q:baG) (i j:ℕ):Fintype (kbO q i j):=by
+ unfold kbO;infer_instance
+def toShelf(q:baG)(i j:ℕ)(e: ↥({e | allowed q i j e}:Set kbU)):kbO q i j:=by
+ have h:allowed q i j e.val:=e.property
+ unfold allowed at h
+ refine⟨⟨⟨e.val 2,by omega⟩,⟨e.val 1,by dsimp only;omega⟩,⟨e.val 0,by dsimp only;omega⟩⟩,
+  ⟨e.val 3,?_⟩,⟨e.val 4,?_⟩⟩
+ · omega
+ omega
+def ke1(q:baG)(i j:ℕ)(z:kbO q i j): ↥({e | allowed q i j e}:Set kbU):=by
+ rcases z with ⟨⟨⟨w,hw⟩,⟨v,hv⟩,⟨u,hu⟩⟩,⟨a,ha⟩,⟨b,hb⟩⟩
+ refine⟨Finsupp.equivFunOnFinite.symm ![u,v,w,a,b],?_⟩
+ change u+v+w+q.x*i+j≤q.dQS∧v+2*w+q.y*i+2*j≤q.dQT ∧
+  a+q.a*i<q.A∧b+q.b*i<q.B
+ dsimp only at hv hu
+ omega
+def kf2(q:baG)(i j:ℕ):
+  ↥({e | allowed q i j e}:Set kbU) ≃ kbO q i j where
+ toFun:=toShelf q i j
+ invFun:=ke1 q i j
+ left_inv:=by
+  intro e
+  apply Subtype.ext
+  ext k
+  fin_cases k<;>rfl
+ right_inv:=by
+  rintro ⟨⟨⟨w,hw⟩,⟨v,hv⟩,⟨u,hu⟩⟩,⟨a,ha⟩,⟨b,hb⟩⟩
+  rfl
+theorem d48(q:baG)(i j:ℕ):
+  6*finrank Ω (bin q i j)=baq (q.dQS+1-q.x*i-j) (q.dQT+1-q.y*i-2*j)*(q.A-q.a*i)*(q.B-q.b*i):=by
+ let:=Fintype.ofEquiv _ (kf2 q i j).symm
+ rw[bin,finrank_eq_card_basis (basisRestrictSupport Ω _),
+  Fintype.card_congr (kf2 q i j)]
+ unfold kbO
+ rw[Fintype.card_prod,kf3,
+  Fintype.card_prod,Fintype.card_fin,Fintype.card_fin,bbD]
+ ring
+end
+end
+section
+open Gauss MvPolynomial abk.Geometry baw.baA Module
+open scoped Classical
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+section
+lemma take_left(S T U:System)(hd:S⊓T= ⊥)(hu:U≤S⊔T):
+  ∃Q:U →ₗ[Ω] R, ∀v,Q v∈S∧(v:R)-Q v∈T:=by
+ have pick (v:U):∃q:R,q∈S∧(v:R)-q∈T:=by
+  obtain⟨q,hq,r,hr,he⟩:=Submodule.mem_sup.mp (hu v.property)
+  exact⟨q,hq,by rw[←he,add_sub_cancel_left];exact hr⟩
+ choose q hq hr using pick
+ have unique (v:U) (r:R) (h:r∈S) (h':(v:R)-r∈T):q v=r:=by
+  have hm:q v-r∈S⊓T:=
+   ⟨S.sub_mem (hq v) h,by have ha:=T.sub_mem h' (hr v);rw[sub_sub_sub_cancel_left] at ha;exact ha⟩
+  rw[hd,Submodule.mem_bot] at hm
+  exact sub_eq_zero.mp hm
+ have add (x y:U):q (x+y)=q x+q y:=by
+  apply unique _ _ (S.add_mem (hq x) (hq y))
+  rw[Submodule.coe_add,add_sub_add_comm]
+  exact T.add_mem (hr x) (hr y)
+ have smul (c:Ω) (x:U):q (c•x)=c•q x:=by
+  apply unique _ _ (S.smul_mem c (hq x))
+  rw[Submodule.coe_smul_of_tower,←smul_sub]
+  exact T.smul_mem c (hr x)
+ exact⟨⟨⟨q,add⟩,smul⟩,fun v=>⟨hq v,hr v⟩⟩
+variable{F:R}{H:Flow.Raw}{G:Root F} [Fact (Irreducible (plane F))]
+variable{L T den num:V₃}{a b d w A B k i:ℕ}
+theorem Data.kfA(g:Data F H G a b L T den num)
+  (law:Law F (dZ8 H) (d0l H) (dZ5 H) G)
+  {Q:R}(hq:d4n Q d w A B)(hk:degreeOf 2 Q≤k)
+  (hz:project L T (min w (d+k)) Q=0):F∣Q:=by
+ have hp:=d4z (j:=0) (δ:=k) hq (by simpa using hk) g.aGe g.root
+ simp only[d4p,Nat.add_zero,hz,Polynomial.map_zero] at hp
+ have hl:kdP F L≠0:=kdQ g.aGe
+ have hc:=(map_ne_zero_iff Polynomial.C Polynomial.C_injective).mpr
+  (pow_ne_zero (min w (d+k)) hl)
+ have he:=(mul_eq_zero.mp hp.symm).resolve_left hc
+ have eq:=congrArg (fun f:Polynomial (Root F)=>
+  f.comp (Polynomial.C (kdP F L^2)*Polynomial.X)) he
+ have hm:Polynomial.C ((kdP F L^2)⁻¹) *
+   (Polynomial.C (kdP F L^2)*Polynomial.X)=Polynomial.X:=by
+  rw[←mul_assoc,←map_mul,inv_mul_cancel₀ (pow_ne_zero _ hl),map_one,one_mul]
+ simp only[Polynomial.comp_assoc,Polynomial.mul_comp,Polynomial.C_comp,Polynomial.X_comp,
+  hm,Polynomial.comp_X,Polynomial.zero_comp] at eq
+ exact bcl law.prime law.free law.balance.positive eq
+lemma d8j{v q:R}{V:System}(law:Law F (dZ8 H) (d0l H) (dZ5 H) G)
+  (h:v-q∈times F V):vertical F v=vertical F q:=by
+ obtain⟨r,_,hr⟩:=h
+ change F*r=v-q at hr
+ have hzero:residue F F=0:=AdjoinRoot.mk_eq_zero.mpr (dvd_refl _)
+ rw[←sub_eq_zero,←map_sub,←hr,map_mul,bcm _ law.free,hzero,map_zero,zero_mul]
+end
+section
+variable{F:R}{H:Flow.Raw}{G:Root F} [Fact (Irreducible (plane F))]
+variable{L T den num:V₃}{a b d w A B k i j n d₀ w₀:ℕ}
+variable{U:System}{P:Ideal R}
+theorem Data.d8v(g:Data F H G a b L T den num)
+  (law:Law F (dZ8 H) (d0l H) (dZ5 H) G)
+  (S:System)[Module.Finite Ω S][Module.Finite Ω (bbj U F (i+1))]
+  (hs:S≤bbj U F i)
+  (Q:S →ₗ[Ω] R)(hq:∀v,d4n (Q v) d w A B)(hk:∀v,degreeOf 2 (Q v)≤k)
+  (he:∀v:S,vertical F (v:R)=vertical F (Q v)):
+  let φ:=(project L T (min w (d+k))).comp Q
+  finrank Ω S≤finrank Ω (bbj U F (i+1))+finrank Ω (LinearMap.range φ):=by
+ let φ:=(project L T (min w (d+k))).comp Q
+ have hc:(LinearMap.ker φ).map S.subtype≤times F (bbj U F (i+1)):=by
+  rintro _ ⟨v,hv,rfl⟩
+  have hz:=g.kfA law (hq v) (hk v) (show φ v=0 from hv)
+  have hv₀:vertical F (v:R)=0:=by
+   obtain⟨r,hr⟩:=hz
+   have hf:residue F F=0:=AdjoinRoot.mk_eq_zero.mpr (dvd_refl _)
+   rw[he,hr,map_mul,bcm _ law.free,hf,map_zero,zero_mul]
+  obtain⟨q,hq'⟩:=bcl law.prime law.free law.balance.positive hv₀
+  exact⟨q,kgx.mpr (by rw[←hq'];exact hs v.property),hq'.symm⟩
+ have hu:=Submodule.finrank_mono hc
+ rw[bcx law.prime.ne_zero,←(Submodule.equivMapOfInjective S.subtype
+  S.subtype_injective (LinearMap.ker φ)).finrank_eq] at hu
+ change _≤_+finrank Ω (LinearMap.range φ)
+ rw[←φ.finrank_range_add_finrank_ker,add_comm]
+ exact Nat.add_le_add_right hu _
+theorem kgv(law:Law F (dZ8 H) (d0l H) (dZ5 H) G)(l:baC P F d)
+  (hu:U≤bin (dRf F A B d₀ w₀) 0 0)(i j:ℕ)(M:ℚ)
+  (ad3:∀(S:System)[Module.Finite Ω S],S≤bbj U F i →
+   ∀Q:S →ₗ[Ω] R,(∀v,Q v∈bcq (dRf F A B d₀ w₀) i j) →
+   (∀v:S,vertical F (v:R)=vertical F (Q v)) →
+   (finrank Ω S:ℚ)≤finrank Ω (bbj U F (i+1))+M):
+  let q:=dRf F A B d₀ w₀
+  (finrank Ω (bbj U F i):ℚ)-finrank Ω (bbj U F (i+1)) ≤
+   (finrank Ω (bin q i j):ℚ)-finrank Ω (bin q (i+1) j)+M:=by
+ let q:=dRf F A B d₀ w₀
+ let V:=times (MvPolynomial.X 2^j) (bin q (i+1) j)
+ let T:=bcq q i j⊔times F V
+ let B₀:=bin q i 0
+ have hi:=d4V l hu i
+ have hu₀:=Submodule.finiteDimensional_of_le hi
+ have hu₁:=Submodule.finiteDimensional_of_le (d4V l hu (i+1))
+ have h₀:times F V≤times (MvPolynomial.X 2^j) (bin q i j):=by
+  rintro _ ⟨_,⟨Q,hQ,rfl⟩,rfl⟩
+  exact⟨F*Q,(d8c l).mpr hQ,mul_left_comm ..⟩
+ have h₁:T⊔bbj U F i≤B₀:=sup_le
+  ((sup_le_sup_left h₀ _).trans_eq (anw q i j)) hi
+ have h₂:=Submodule.finrank_mono h₁
+ have h₄:=Submodule.finrank_sup_add_finrank_inf_eq T (bbj U F i)
+ have h₅:=Submodule.finrank_sup_add_finrank_inf_eq (bcq q i j) (times F V)
+ have h₆:=Submodule.finrank_sup_add_finrank_inf_eq (bcq q i j)
+  (times (MvPolynomial.X 2^j) (bin q i j))
+ have h₇:=le_antisymm ((inf_le_inf_left (bcq q i j) h₀).trans_eq
+  (bcp _ _ _ _)) bot_le
+ let S:=T⊓bbj U F i
+ obtain⟨Q,hQ⟩:=take_left _ _ S h₇ inf_le_left
+ have h₃:=ad3 S inf_le_right Q (fun v=>(hQ v).1) (fun v=>d8j law (hQ v).2)
+ rw[h₇,finrank_bot,add_zero,bcx law.prime.ne_zero] at h₅
+ have hw:(MvPolynomial.X 2:R)^j≠0:=pow_ne_zero _ (X_ne_zero _)
+ rw[bcp,finrank_bot,add_zero,anw,bcx hw] at h₆
+ dsimp only[V] at h₅
+ rw[bcx hw] at h₅
+ have hdim:finrank Ω (bbj U F i)+finrank Ω (bin q (i+1) j) ≤
+   finrank Ω S+finrank Ω (bin q i j):=by
+  dsimp only[S,T,B₀,V,q] at *
+  omega
+ have hr:=Nat.cast_le (α:=ℚ) |>.mpr hdim
+ simp only[Nat.cast_add] at hr
+ change (finrank Ω (bbj U F i):ℚ)-finrank Ω (bbj U F (i+1)) ≤
+   (finrank Ω (bin q i j):ℚ)-finrank Ω (bin q (i+1) j)+M
+ linarith only[hr,h₃]
+end
+end
+section
+open Gauss MvPolynomial abk.Geometry baw.baA baw.avW Module Finset
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open scoped Classical
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+def baG.depth(q:baG)(i:ℕ):=q.dQS-q.x*i
+def baG.agE(q:baG)(i:ℕ):=q.dQT-q.y*i
+def baG.left(q:baG)(i:ℕ):=q.A-q.a*i-1
+def baG.right(q:baG)(i:ℕ):=q.B-q.b*i-1
+def baG.sizes(q:baG)(i k j:ℕ):=
+ d4r (q.depth i) (q.agE i) (q.left i) (q.right i) q.a q.b k j
+def aha(q:baG)(i j:ℕ):ℚ:=(finrank Ω (bin q i j):ℚ)-finrank Ω (bin q (i+1) j)
+/-- The numerical tests use only the tag and jet dimensions, the two lower
+bounds on the tag orders, the common tangent weight and the point price. -/
+structure Row(q:baG) (i τ t c n p M:ℕ) (μ:ℚ) where
+ k:ℕ
+ m:ℕ→ℕ
+ u:ℕ→ℚ
+ s:ℕ→ℚ
+ hd:k≤q.depth i
+ hw:2*k≤q.agE i
+ hx:∀j≤k,(j.factorial:Ω)≠0
+ ht:∀j≤k,t*i+c*j+τ*(m j-1)<n
+ ha:∀j≤k,q.sizes i k j 1<p
+ hm:∀j≤k,0< m j
+ hu:∀j≤k,0≤u j
+ hl:∀j≤k,u j<1
+ hs:∀j≤k,μ*((1-(s j)^2)*(q.sizes i k j 0))≤u j*m j
+ cut:∀j≤k,let r:=q.sizes i k j;
+  aiS.aiR (r 0) ↑(r 1+p*r 2) (m j) (s j) (cost (u j)) M (u j)
+variable{F:R}{H:Flow.Raw}{G:Root F} [Fact (Irreducible (plane F))]
+variable{L T den num:V₃}{d A B i τ t c n p M d₀ w₀ k:ℕ}
+variable{μ:ℚ}{q:baG}{U:System}{P:Ideal R}
+variable{Δ:Finset K}{Z₅:K→Fin 5→Ω}{Y₂:K→Fin 2→Ω}
+def Row.pay(r:Row q i τ t c n p M μ):=
+ charge (q.depth i) (q.agE i) (q.left i) (q.right i) q.a q.b r.k p r.s
+lemma d8a{v:R}(hv:v∈bcq q i (k+1)):
+  d4n v (q.depth i) (q.agE i) (q.left i) (q.right i)∧degreeOf 2 v≤k:=by
+ constructor
+ · intro e he
+   obtain⟨h₁,h₂,h₃,h₄⟩:=bbc.mp hv.1 e he
+   unfold baG.depth baG.agE baG.left baG.right
+   omega
+ rw[degreeOf_le_iff]
+ intro e he
+ exact Nat.le_of_lt_succ ((mem_restrictSupport_iff Ω).mp hv.2 he)
+theorem Data.step(g:Data F H G (bbf F) (bbg F) L T den num)
+  (law:Law F (dZ8 H) (d0l H) (dZ5 H) G)(l:baC P F d)
+  (reg:∀z∈Δ,Regular F (dZ8 H) (dZ5 H) (Z₅ z))
+  (tag:∀z∈Δ,aeval (Z₅ z) (pderiv 3 F)≠0)
+  (ht:t≤c)(hc:c≤τ)(he:∀z∈Δ,Z₅ z 4=Z₅ z 3^p)
+  (hy:∀z∈Δ,Y₂ z= ![Z₅ z 3,Z₅ z 0])(hi:Set.InjOn Y₂ (Δ:Set K))
+  (hprice:dQF Y₂ Δ μ)(hμ:0≤μ)
+  (hU:U≤bin (dRf F A B d₀ w₀) 0 0)
+  (hon:∀v∈U, ∀z∈Δ,dZ2 (dZ9 τ t c) (Z₅ z) v n)
+  (r:Row (dRf F A B d₀ w₀) i τ t c n p Δ.card μ):
+  (finrank Ω (bbj U F i):ℚ)-finrank Ω (bbj U F (i+1)) ≤
+   aha (dRf F A B d₀ w₀) i (r.k+1)+r.pay:=by
+ have hfin:=Submodule.finiteDimensional_of_le (d4V l hU (i+1))
+ refine kgv law l hU i (r.k+1) r.pay ?_
+ intro S inst hs Q hq hv
+ have hd:=fun v=>(d8a (hq v)).1
+ have hk:=fun v=>(d8a (hq v)).2
+ have hproj:=g.slice law reg tag ht hc r.ht r.hd r.hw r.hx Q hd hk
+  (fun v=>⟨(v:R),hv v,hon _ (hs v.property)⟩) r.ha he hy hi hprice hμ r.hm r.hu r.hl r.hs r.cut
+ have hker:=Nat.cast_le (α:=ℚ) |>.mpr (g.d8v law S hs Q hd hk hv)
+ rw[Nat.cast_add] at hker
+ exact hker.trans (add_le_add (le_refl _) hproj)
+lemma d4S(law:Law F (dZ8 H) (d0l H) (dZ5 H) G)(l:baC P F d)
+  (hU:U≤bin (dRf F A B d₀ w₀) 0 0)(i:ℕ):
+  (finrank Ω (bbj U F i):ℚ)-finrank Ω (bbj U F (i+1)) ≤
+   aha (dRf F A B d₀ w₀) i 0:=by
+ have hfin:=Submodule.finiteDimensional_of_le (d4V l hU (i+1))
+ rw[←add_zero (aha _ _ _)]
+ refine kgv law l hU i 0 0 ?_
+ intro S inst hs Q hq hv
+ have hsub:S≤times F (bbj U F (i+1)):=by
+  intro f hf
+  let v:S:=⟨f,hf⟩
+  have h₀:Q v=0:=by
+   by_contra hn
+   exact Nat.not_lt_zero _ (bct hn (hq v))
+  have hh:vertical F f=0:=(hv v).trans (by rw[h₀,map_zero])
+  obtain⟨u,hu⟩:=bcl law.prime law.free law.balance.positive hh
+  exact⟨u,kgx.mpr (by rw[←hu];exact hs hf),hu.symm⟩
+ have h:=Submodule.finrank_mono hsub
+ rw[bcx law.prime.ne_zero] at h
+ rw[add_zero]
+ exact_mod_cast h
+end
+section
+open Gauss MvPolynomial abk.Geometry baw.baA Module Finset
+open scoped Classical
+theorem bco{i j k l:ℕ}(q:baG)(hi:i≤k)(hj:j≤l):bin q k l≤bin q i j:=by
+ intro Q hQ
+ refine bbc.mpr ?_
+ intro e he
+ obtain⟨hx,hy,ha,hb⟩:=bbc.mp hQ _ he
+ have hx':=Nat.mul_le_mul_left q.x hi
+ have hy':=Nat.mul_le_mul_left q.y hi
+ have ha':=Nat.mul_le_mul_left q.a hi
+ have hb':=Nat.mul_le_mul_left q.b hi
+ unfold allowed
+ omega
+lemma dZM(q:baG)(i j:ℕ):0≤aha q i j:=
+ sub_nonneg.mpr (Nat.cast_le.mpr (Submodule.finrank_mono (bco q (Nat.le_succ i) le_rfl)))
+lemma dQL{q:baG}{i j:ℕ}
+  (h:q.dQS<q.x*i+j∨q.dQT<q.y*i+2*j∨q.A≤q.a*i∨q.B≤q.b*i):
+  bin q i j= ⊥ := by
+ refine le_bot_iff.mp ?_
+ intro f hf
+ rw[Submodule.mem_bot]
+ by_contra hn
+ obtain⟨e,he⟩:=support_nonempty.mpr hn
+ obtain⟨h₀,h₁,h₂,h₃⟩:=bbc.mp hf e he
+ omega
+def limit(q:baG)(i:ℕ):=min (q.depth i) (q.agE i/2)
+lemma dZL(q:baG)(i k:ℕ)(h:limit q i≤k):aha q i (k+1)=0:=by
+ have he:bin q i (k+1)= ⊥ := by
+  apply dQL
+  unfold limit baG.depth baG.agE at h
+  omega
+ have he':=le_bot_iff.mp ((bco q (Nat.le_succ i) (le_refl (k+1))).trans_eq he)
+ rw[aha,he,he',sub_self]
+def aNd(a b n j:ℕ)(x:ℚ):ℚ:=
+ if a+b*j≤n∧n<a+b*(j+1) then x else 0
+lemma dZH{x:ℚ}(hx:0≤x)(a b n j:ℕ):0≤aNd a b n j x:=by
+ unfold aNd
+ split<;>first | assumption | exact le_rfl
+lemma dZI{x:ℚ}(hx:0≤x)(a b N j:ℕ):
+  (∑n∈range N,aNd a b n j x)≤b*x:=by
+ unfold aNd
+ rw[←sum_filter,sum_const,nsmul_eq_mul]
+ refine mul_le_mul_of_nonneg_right (Nat.cast_le.mpr ?_) hx
+ have h:=card_le_card (show(range N).filter (fun n=>a+b*j≤n∧n<a+b*(j+1)) ⊆
+   Ico (a+b*j) (a+b*(j+1)) from fun n hn=>mem_Ico.mpr (mem_filter.mp hn).2)
+ rw[Nat.card_Ico] at h
+ rw[Nat.mul_succ] at h ⊢
+ omega
+def dZz(a b N n:ℕ)(x:ℕ→ℚ):ℚ:= ∑j∈range N,aNd a b n j (x j)
+lemma dZB{N:ℕ}{x:ℕ→ℚ}(hx:∀j<N,0≤x j)(a b n:ℕ):
+  0≤dZz a b N n x:=
+ sum_nonneg fun j hj=>dZH (hx j (mem_range.mp hj)) _ _ _ _
+lemma dZC{N:ℕ}{x:ℕ→ℚ}(hx:∀j<N,0≤x j)(a b H:ℕ):
+  (∑n∈range H,dZz a b N n x)≤b * ∑j∈range N,x j:=by
+ unfold dZz
+ rw[sum_comm,mul_sum]
+ exact sum_le_sum fun j hj=>dZI (hx j (mem_range.mp hj)) a b H j
+lemma dZA{a b n j N:ℕ}{x:ℕ→ℚ}(hx:∀j<N,0≤x j)
+  (hj:j<N)(hl:a+b*j≤n)(hu:n<a+b*(j+1)):x j≤dZz a b N n x:=by
+ have hh:=single_le_sum (f:=fun t=>aNd a b n t (x t))
+  (fun t ht=>dZH (hx t (mem_range.mp ht)) _ _ _ _) (mem_range.mpr hj)
+ exact le_trans (by simp[aNd,hl,hu]) hh
+def khj(q:baG)(i a c n:ℕ):=
+ aNd 0 a n 0 (aha q i 0)+dZz a c (limit q i) n (fun j=>aha q i (j+1))
+lemma a4b{q:baG}{i a c n:ℕ}(h:n<a):
+  aha q i 0≤khj q i a c n:=by
+ unfold khj
+ have h₁:=dZB (N:=limit q i) (x:=fun j=>aha q i (j+1))
+  (fun _ _=>dZM _ _ _) a c n
+ exact le_add_of_le_of_nonneg (by simp[aNd,h]) h₁
+lemma hLi{q:baG}{i a c n:ℕ}(hc:0<c)(h:a≤n):
+  aha q i (min (limit q i) ((n-a)/c)+1)≤khj q i a c n:=by
+ unfold khj
+ refine le_add_of_nonneg_of_le (dZH (dZM ..) ..) ?_
+ by_cases h₀:limit q i≤(n-a)/c
+ · rw[min_eq_left h₀,dZL q i _ le_rfl]
+   exact dZB (fun _ _=>dZM _ _ _) _ _ _
+ rw[min_eq_right (le_of_not_ge h₀)]
+ refine dZA (fun _ _=>dZM _ _ _) (lt_of_not_ge h₀) ?_ ?_
+ · have:=Nat.mul_div_le (n-a) c
+   omega
+ have ha:=Nat.mod_add_div (n-a) c
+ have hb:=Nat.mod_lt (n-a) hc
+ rw[Nat.mul_succ]
+ omega
+end
+section
+open Gauss MvPolynomial abk.Geometry baw.baA baw.avW Module Finset
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open scoped Classical
+local notation "V₃" => MvPolynomial (Fin 3) Ω
+section
+def start(i τ t cut:ℕ):=t*i+τ*cut
+def residual(q:baG)(i τ t c cut R₀ n:ℕ)(B:ℕ→ℕ→ℚ):=
+ ∑j∈range (limit q i+1),dZz (start i τ t cut+c*j) τ R₀ n (B j)
+structure dQG(q:baG) (i τ t c cut p M R₀:ℕ) (μ:ℚ) (B:ℕ→ℕ→ℚ):Prop where
+ nonneg:∀j≤limit q i, ∀m<R₀,0≤B j m
+ rows:∀n,start i τ t cut≤n→ ∃r:Row q i τ t c (n+1) p M μ,
+  r.k=min (limit q i) ((n-start i τ t cut)/c)∧r.pay≤residual q i τ t c cut R₀ n B
+variable{F:R}{H:Flow.Raw}{G:Root F} [Fact (Irreducible (plane F))]
+variable{L T den num:V₃}{d A B i τ t c n p M d₀ w₀ k cut R₀ I₀:ℕ}
+variable{μ:ℚ}{q:baG}{U:System}{P:Ideal R}
+variable{Δ:Finset K}{Z₅:K→Fin 5→Ω}{Y₂:K→Fin 2→Ω}
+def aas(q:baG)(i τ t c cut R₀ n:ℕ)(B:ℕ→ℕ→ℚ):=
+ khj q i (start i τ t cut) c n+residual q i τ t c cut R₀ n B
+theorem Data.level(g:Data F H G (bbf F) (bbg F) L T den num)
+  (law:Law F (dZ8 H) (d0l H) (dZ5 H) G)(l:baC P F d)
+  (reg:∀z∈Δ,Regular F (dZ8 H) (dZ5 H) (Z₅ z))
+  (tag:∀z∈Δ,aeval (Z₅ z) (pderiv 3 F)≠0)
+  (hc₀:0<c)(ht:t≤c)(hc:c≤τ)(he:∀z∈Δ,Z₅ z 4=Z₅ z 3^p)
+  (hy:∀z∈Δ,Y₂ z= ![Z₅ z 3,Z₅ z 0])(hi:Set.InjOn Y₂ (Δ:Set K))
+  (hprice:dQF Y₂ Δ μ)(hμ:0≤μ)
+  (hU:U≤bin (dRf F A B d₀ w₀) 0 0)
+  (hon:∀v∈U, ∀z∈Δ,dZ2 (dZ9 τ t c) (Z₅ z) v (n+1))
+  (hend:bin (dRf F A B d₀ w₀) I₀ 0= ⊥)
+  (b:ℕ→ℕ→ℕ→ℚ)
+  (hpay:∀i<I₀,dQG (dRf F A B d₀ w₀) i τ t c cut p Δ.card R₀ μ (b i)):
+  (finrank Ω U:ℚ)≤ ∑i∈range I₀,aas (dRf F A B d₀ w₀) i τ t c cut R₀ n (b i):=by
+ have hs:=le_bot_iff.mp ((d4V l hU I₀).trans_eq hend)
+ let rank:=fun i=>(finrank Ω (bbj U F i):ℚ)
+ have ht₀:(finrank Ω U:ℚ)= ∑i∈range I₀,(rank i-rank (i+1)):=by
+  rw[sum_range_sub']
+  unfold rank
+  rw[d4W,hs,finrank_bot,Nat.cast_zero,sub_zero]
+ rw[ht₀]
+ apply sum_le_sum
+ intro i hi'
+ have pr:=hpay i (mem_range.mp hi')
+ unfold aas
+ by_cases h:n<start i τ t cut
+ · refine(d4S law l hU i).trans (le_add_of_le_of_nonneg (a4b h) ?_)
+   exact sum_nonneg fun j hj=>
+    dZB (pr.nonneg j (Nat.le_of_lt_succ (mem_range.mp hj))) _ _ _
+ obtain⟨r,hk',hr⟩:=pr.rows n (le_of_not_gt h)
+ refine(g.step law l reg tag ht hc he hy hi hprice hμ hU hon r).trans (add_le_add ?_ hr)
+ rw[hk']
+ exact hLi hc₀ (le_of_not_gt h)
+end
+section
+def dZJ(q:baG)(i j:ℕ):=(finrank Ω (bin q i j):ℚ)
+def volume(q:baG)(i R₀:ℕ)(b:ℕ→ℕ→ℚ):=
+ ∑j∈range (limit q i+1), ∑m∈range R₀,b j m
+lemma kbX{q:baG}{i τ t c cut p M R₀:ℕ}{μ:ℚ}{b:ℕ→ℕ→ℚ}
+  (pr:dQG q i τ t c cut p M R₀ μ b)(H₀:ℕ):
+  (∑n∈range H₀,aas q i τ t c cut R₀ n b) ≤
+   (start i τ t cut:ℚ)*aha q i 0 +
+   c*(∑j∈range (limit q 0),aha q i (j+1))+τ*volume q i R₀ b:=by
+ have hlim:limit q i≤limit q 0:=by unfold limit baG.depth baG.agE;omega
+ unfold aas khj residual volume
+ rw[sum_add_distrib,sum_add_distrib]
+ refine add_le_add (add_le_add (dZI (dZM ..) ..) ?_) ?_
+ · refine(dZC (x:=fun j=>aha q i (j+1)) (N:=limit q i)
+    (fun _ _=>dZM ..) _ _ _).trans ?_
+   exact mul_le_mul_of_nonneg_left (sum_le_sum_of_subset_of_nonneg
+    (range_mono hlim) (fun _ _ _=>dZM ..)) (Nat.cast_nonneg _)
+ rw[sum_comm,mul_sum]
+ exact sum_le_sum fun j hj=>
+  dZC (pr.nonneg j (Nat.le_of_lt_succ (mem_range.mp hj))) _ _ _
+lemma tail_sum(q:baG)(I₀ j:ℕ):
+  ∑i∈range I₀,aha q i j≤dZJ q 0 j:=by
+ change (∑i∈range I₀,(dZJ q i j-dZJ q (i+1) j))≤_
+ rw[sum_range_sub']
+ exact sub_le_self _ (Nat.cast_nonneg _)
+lemma dZO(q:baG)(I₀:ℕ):
+  ∑i∈range I₀,(i:ℚ)*aha q i 0≤ ∑i∈range I₀,dZJ q (i+1) 0:=by
+ let f:=fun i=>dZJ q i 0
+ have h: ∑i∈range I₀,(i:ℚ)*aha q i 0 =
+   ∑i∈range I₀,((i:ℚ)*f i-((i+1:ℕ):ℚ)*f (i+1)+f (i+1)):=by
+  apply sum_congr rfl
+  intro i _
+  change (i:ℚ)*(f i-f (i+1))=_
+  push_cast
+  ring
+ rw[h,sum_add_distrib,sum_range_sub' (fun i=>(i:ℚ)*f i),Nat.cast_zero,zero_mul]
+ exact add_le_of_nonpos_left (sub_nonpos.mpr (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)))
+def aav(q:baG)(τ t c cut I₀ R₀:ℕ)(b:ℕ→ℕ→ℕ→ℚ):=
+ t*(∑i∈range I₀,dZJ q (i+1) 0)+(τ:ℚ)*cut*dZJ q 0 0 +
+ c*(∑j∈range (limit q 0),dZJ q 0 (j+1))+τ * ∑i∈range I₀,volume q i R₀ (b i)
+lemma kcg{q:baG}{τ t c cut p M I₀ R₀:ℕ}{μ:ℚ}{b:ℕ→ℕ→ℕ→ℚ}
+  (pr:∀i<I₀,dQG q i τ t c cut p M R₀ μ (b i))(H₀:ℕ):
+  (∑n∈range H₀, ∑i∈range I₀,aas q i τ t c cut R₀ n (b i)) ≤
+   aav q τ t c cut I₀ R₀ b:=by
+ rw[sum_comm]
+ refine(sum_le_sum (fun i hi=>kbX (pr i (mem_range.mp hi)) H₀)).trans ?_
+ unfold aav start
+ simp only[Nat.cast_add,Nat.cast_mul,add_mul,sum_add_distrib,mul_assoc,←mul_sum]
+ refine add_le_add (add_le_add (add_le_add ?_ ?_) ?_) le_rfl
+ · exact mul_le_mul_of_nonneg_left (dZO ..) (Nat.cast_nonneg _)
+ · exact mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_left (tail_sum ..) (Nat.cast_nonneg _)) (Nat.cast_nonneg _)
+ rw[sum_comm]
+ exact mul_le_mul_of_nonneg_left (sum_le_sum fun _ _=>tail_sum ..) (Nat.cast_nonneg _)
+theorem total{F:R}{H:Flow.Raw}{G:Root F} [Fact (Irreducible (plane F))]
+  {d A B τ t c p d₀ w₀ cut R₀ I₀:ℕ}{μ:ℚ}{P:Ideal R}
+  {Δ:Finset K}{Z₅:K→Fin 5→Ω}{Y₂:K→Fin 2→Ω}
+  (law:Law F (dZ8 H) (d0l H) (dZ5 H) G)(l:baC P F d)(graph:bay P F H)
+  (hx:bbh F=6)(hy:bbi F=1)
+  (reg:∀z∈Δ,Regular F (dZ8 H) (dZ5 H) (Z₅ z))
+  (tag:∀z∈Δ,aeval (Z₅ z) (pderiv 3 F)≠0)
+  (hc₀:0<c)(ht:t≤c)(hc:c≤τ)(he:∀z∈Δ,Z₅ z 4=Z₅ z 3^p)
+  (hY:∀z∈Δ,Y₂ z= ![Z₅ z 3,Z₅ z 0])(hi:Set.InjOn Y₂ (Δ:Set K))
+  (hprice:dQF Y₂ Δ μ)(hμ:0≤μ)
+  (U:ℕ→ System)(hU:∀n,U n≤bin (dRf F A B d₀ w₀) 0 0)
+  (hon:∀n, ∀v∈U n, ∀z∈Δ,dZ2 (dZ9 τ t c) (Z₅ z) v (n+1))
+  (hend:bin (dRf F A B d₀ w₀) I₀ 0= ⊥)
+  (b:ℕ→ℕ→ℕ→ℚ)
+  (hpay:∀i<I₀,dQG (dRf F A B d₀ w₀) i τ t c cut p Δ.card R₀ μ (b i))(H₀:ℕ):
+  (∑n∈range H₀,(finrank Ω (U n):ℚ))≤aav (dRf F A B d₀ w₀) τ t c cut I₀ R₀ b:=by
+ have h:=graph.lift.fits law.free
+ rw[hx,hy] at h
+ obtain⟨L,T,den,num,g⟩:=kfF law graph.dS9 h
+ refine le_trans (sum_le_sum ?_) (kcg hpay H₀)
+ intro n _
+ exact g.level law l reg tag hc₀ ht hc he hY hi hprice hμ (hU n) (hon n) hend b hpay
+end
+end
+end ahk.Geo.ahm.dRh
+end
+noncomputable section
+namespace ahk.Geo.ahm
+open baw baw.baA Gauss MvPolynomial Module Finset
+open abk.Geometry
+open scoped Classical Pointwise
+open Flow baE
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+variable{P:Ideal R}{d:ℕ}{F Q J D N:R}{G:Root F}
+variable{g:a5j}{s:K}{t Γ:Finset K}{h:ℕ}
+variable{H:Raw}
+/-- Add the first label derivative to the exceptional equation, so that
+removing the plane costs only two pole powers at every other point. -/
+theorem t4k(q:baC P F d)(p:bay P F H)(h:dQI P)
+  (l:Law F (dZ8 H) (d0l H) (dZ5 H) G)
+  (hx:bbh F=6)(hy:bbi F=1)
+  (ha:0<bbf F)(ha':bbf F≤11000):
+  ∃f:MvPolynomial (Fin 2) Ω,f≠0 ∧
+   degreeOf 0 f≤8*(bbf F+bb9*bbg F)∧degreeOf 1 f≤43 ∧
+   ∀z:Fin 5→Ω,z 4=z 3^bb9→aeval z F=0→aeval z (dZ8 H)=0 →
+    ¬Smooth F (dZ8 H) (dZ5 H) z→f∈afE ![z 3,z 0] 1:=by
+ have hn:pderiv 3 F≠0:=by
+  apply pderiv_ne_zero_of_natCast_ne_zero
+  change (bbf F:Ω)≠0
+  rw[Ne,CharP.cast_eq_zero_iff Ω bb9]
+  exact fun hz=>(show bbf F<bb9 by unfold bb9;omega).not_ge (Nat.le_of_dvd ha hz)
+ have hp:¬ F∣kc8 F (d0l H) (dZ5 H)*pderiv 3 F:=by
+  intro hh
+  have:=(l.prime.dvd_or_dvd hh).resolve_left (kdb q p h l)
+  exact(kfc hn).not_ge (totalDegree_le_of_dvd_of_isDomain this hn)
+ have he:=kdp l.kda (kcQ l.free 3)
+ have hd:=l.kc9.mul ((kcS l.free).partial 3)
+ rw[hx,hy] at hd
+ obtain⟨f,hf,hb,ho⟩:=kep l.prime l.free l.balance.positive l.balance.ordered
+  he hp hd (by decide)
+ have h₁:degreeOf 1 f≤8*bbf F:=(hb 1).trans_eq (by
+  simp[gxn,hy];ring)
+ have h₂:degreeOf 2 f≤8*bbg F:=(hb 2).trans_eq (by
+  simp[gxn,hy];ring)
+ obtain⟨h₀,hh,hy'⟩:=kcx hf (h₁.trans_lt (show 8*bbf F<bb9 by unfold bb9;omega))
+ refine⟨_,h₀,hh.trans ?_,hy'.trans ((hb 0).trans_eq ?_),?_⟩
+ · exact(Nat.add_le_add h₁ (Nat.mul_le_mul_left _ h₂)).trans_eq (by ring)
+ · simp[gxn,hx,hy]
+ intro z hz hx' hj he'
+ apply kcz hz (ho z hx' ?_)
+ rw[map_mul]
+ by_cases hreg:Regular F (dZ8 H) (dZ5 H) z
+ · exact mul_eq_zero_of_right _ (by by_contra hs;exact he' ⟨hreg,hs⟩)
+ exact mul_eq_zero_of_left (kdc p l hx' hj hreg) _
+theorem nnb{μ:ℚ}(agx:dQF (pair g s) t μ)
+  (hμ:0≤μ)(hr:μ*43≤1/100)
+  (hs:Γ⊆t)(q:baC P F d)(p:bay P F H)
+  (l:Law F (dZ8 H) (d0l H) (dZ5 H) G)(asH:dQI P)
+  (on₀:On g s P Γ)(nz:∀z∈Γ, ¬Smooth F (dZ8 H) (dZ5 H) (point g s z))
+  (hx:bbh F=6)(hy:bbi F=1)
+  (ha:0<bbf F)(ha':bbf F≤11000)(hb:0<bbg F):
+  (Γ.card:ℚ)≤5000*bb9*bbg F:=by
+ obtain⟨f,hf,he,hd,hz⟩:=t4k q p asH l hx hy ha ha'
+ have hc:=kfK (d:=43) (m:=1) (e:=8*(bbf F+bb9*bbg F))
+  (u:=1/100) (pair_injective g s).injOn (d0f agx hs) hμ (by decide) (by norm_num)
+  (by simpa using hr) hf he hd
+  (fun z he=>hz _ (d0g g s z) (on₀ z he F q.mem) (on₀ z he (dZ8 H) p.graph.law) (nz z he))
+ have hu:cost (1/100)≤9:=by norm_num[cost]
+ have hk:=mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hu (show(0:ℚ)≤43 by norm_num))
+  (show(0:ℚ)≤8*((bbf F:ℚ)+bb9*bbg F) by positivity)
+ have ha₁:(bbf F:ℚ)≤11000:=by exact_mod_cast ha'
+ have hb₁:1≤(bbg F:ℚ):=by exact_mod_cast hb
+ push_cast at hc
+ norm_num[bb9] at hk hc ⊢
+ linarith only[hk,hc,ha₁,hb₁]
+end ahk.Geo.ahm
+end
+noncomputable section
+namespace ahk.Geo.ahm.dRh
+open Gauss MvPolynomial abk.Geometry baw.baA baw.avW Module Finset Flow baE
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open scoped Classical
+variable{P:Ideal R}{F:R}{H:Raw}{g:a5j}{s:K}{Γ:Finset K}
+variable{d A B τ t c d₀ w₀ cut R₀ I₀ M:ℕ}{μ:ℚ}
+/-- A rank surplus excludes any system with at least M regular labels. The
+exceptional labels pay a separate term linear in the second tag degree. -/
+theorem bound(l:baC P F d)(graph:bay P F H)(asH:dQI P)
+  (hx:bbh F=6)(hy:bbi F=1)(ha:0<bbf F)
+  (ha':bbf F≤11000)(hb:0<bbg F)(on₀:On g s P Γ)
+  (hprice:dQF (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*43≤1/100)
+  (hc₀:0<c)(ht:t≤c)(hc:c≤τ)
+  (U:ℕ→ System)(hU:∀n,U n≤bin (dRf F A B d₀ w₀) 0 0)
+  (hon:∀n, ∀v∈U n, ∀z∈Γ,dZ2 (dZ9 τ t c) (point g s z) v (n+1))
+  (hend:bin (dRf F A B d₀ w₀) I₀ 0= ⊥)(b:ℕ→ℕ→ℕ→ℚ)
+  (hpay:∀i<I₀,dQG (dRf F A B d₀ w₀) i τ t c cut bb9 M R₀ μ (b i))(H₀:ℕ)
+  (hsurplus:aav (dRf F A B d₀ w₀) τ t c cut I₀ R₀ b < ∑n∈range H₀,(finrank Ω (U n):ℚ)):
+  Γ.card<M+5000*bb9*bbg F:=by
+ obtain⟨G,law⟩:=bbb l graph (by omega)
+ letI:Fact (Irreducible (plane F)):=⟨law.dZ7⟩
+ let ok (z:K):=Smooth F (dZ8 H) (dZ5 H) (point g s z)
+ let good:=Γ.filter ok
+ let bad:=Γ.filter fun z=> ¬ok z
+ have hbad':=nnb hprice hμ hr (show bad⊆Γ from filter_subset _ _) l graph
+  law asH (fun z hz=>on₀ z (mem_filter.mp hz).1) (fun z hz=>(mem_filter.mp hz).2) hx hy ha ha' hb
+ have hbad:bad.card≤5000*bb9*bbg F:=by exact_mod_cast hbad'
+ have hcount:good.card+bad.card=Γ.card:=card_filter_add_card_filter_not ok
+ by_contra! hh
+ obtain⟨Δ,hsub,hcard⟩:=exists_subset_card_eq (show M≤good.card by omega)
+ have hΓ:Δ⊆Γ:=hsub.trans (filter_subset _ _)
+ have hok (z:K) (hz:z∈Δ):Smooth F (dZ8 H) (dZ5 H) (point g s z):=
+  (mem_filter.mp (hsub hz)).2
+ apply hsurplus.not_ge
+ exact total (Z₅:=point g s) (Y₂:=pair g s) (p:=bb9) law l graph hx hy
+  (fun z hz=>(hok z hz).1) (fun z hz=>(hok z hz).2) hc₀ ht hc (fun z _=>d0g g s z)
+  (fun z _=>rfl) (pair_injective g s).injOn (d0f hprice hΓ) hμ U hU
+  (fun n v hv z hz=>hon n v hv z (hΓ hz)) hend b (by rw[hcard];exact hpay) H₀
+end ahk.Geo.ahm.dRh
+end
+end
+section
+noncomputable section
+namespace baw.avW.Mixed
+open baw.baA ahk.Geo ahk.Geo.ahm ahk.Geo.ahm.dRh
+open dRp.dRn dRo.dRq
+open dZX.dZY (dZ1)
+open K1 (I K p)
+open a6C (L)
+open abk.a5m abk.a5m.Orbit
+open abk.Geometry MvPolynomial Module Finset
+open scoped Classical
+variable{A B h i D₀ W₀ H₀ τ C₀ C₁:ℕ}{U:Submodule L dZ1}{R₀:ℤ}
+variable{g:a5j}{w:K}{t:Finset K}
+set_option maxHeartbeats 250000 in
+private lemma t4l{F:R}{e:kbU}(ha:0<A)(hb:0<B)
+  (hc:e∈box slots D₀ W₀ ![A-1,B-1]):
+  dRh.allowed (dRh.dRf F A B D₀ W₀) 0 0 e:=by
+ have ha':e 3≤A-1:=hc.2.2 0
+ have hb':e 4≤B-1:=hc.2.2 1
+ exact⟨hc.1,hc.2.1,lt_of_le_of_lt ha' (Nat.sub_lt ha Nat.one_pos),
+  lt_of_le_of_lt hb' (Nat.sub_lt hb Nat.one_pos)⟩
+set_option maxHeartbeats 250000 in
+theorem dRi(F:R)(ha:0<A)(hb:0<B):
+  aLv g w t A B D₀ W₀ τ C₀ C₁ i≤dRh.bin (dRh.dRf F A B D₀ W₀) 0 0:=by
+ apply le_trans (kev D₀ W₀ slots ![A-1,B-1] (f2w g w t) (dZ9 τ C₀ C₁) (i+1))
+ apply restrictSupport_mono
+ intro e he
+ exact t4l (F:=F) ha hb he
+end baw.avW.Mixed
+end
+noncomputable section
+namespace ahk.Geo.ahm.dRh
+section
+open Gauss MvPolynomial abk.Geometry baw.baA baw.avW Module Finset
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open scoped Classical
+section
+variable{i j k τ t c cut p M m n R₀ d e:ℕ}{μ:ℚ}{q:baG}
+/-- One rank test for a fixed slice, independent of the remaining normal orders. -/
+def aiT(μ:ℚ)(d e m M:ℕ)(pay:ℚ):Prop:=
+ ∃u s:ℚ,0≤u∧u<1∧μ*((1-s^2)*d)≤u*m ∧
+  aiS.aiR d e m s (cost u) M u∧ticket d e s≤pay
+structure Table(q:baG) (i τ c cut p M R₀:ℕ) (μ:ℚ) (b:ℕ→ℕ→ℚ):Prop where
+ nonneg:∀j≤limit q i, ∀m<R₀,0≤b j m
+ agx:∀j k m:ℕ,j≤k→k≤limit q i→c*(k-j)<τ*(m+1) →
+  let r:=q.sizes i k j
+  r 1<p∧aiT μ (r 0) (r 1+p*r 2) (cut+m+1) M (if m<R₀ then b j m else 0)
+lemma kfs(hc:0<c)(hu:0<τ)(hx:start i τ t cut≤n)
+  (hj:j≤ min (limit q i) ((n-start i τ t cut)/c)):
+  let k:=min (limit q i) ((n-start i τ t cut)/c)
+  let m:=(n-(start i τ t cut+c*j))/τ
+  start i τ t cut+c*j+τ*m≤n∧n<start i τ t cut+c*j+τ*(m+1) ∧
+   c*(k-j)<τ*(m+1)∧t*i+c*j+τ*(cut+m+1-1)<n+1:=by
+ intro k m
+ have hk:c*k≤n-start i τ t cut:=by
+  rw[mul_comm];exact(Nat.le_div_iff_mul_le hc).mp (min_le_right _ _)
+ have hj':c*j≤c*k:=Nat.mul_le_mul_left _ hj
+ have hm:τ*m≤n-(start i τ t cut+c*j):=Nat.mul_div_le _ _
+ have hm':n-(start i τ t cut+c*j)<τ*(m+1):=by
+  rw[mul_comm τ (m+1)];exact(Nat.div_lt_iff_lt_mul hu).mp (Nat.lt_succ_self _)
+ rw[Nat.mul_sub,Nat.add_sub_cancel,Nat.mul_add τ cut m]
+ unfold start at *
+ omega
+theorem Table.dQ5{b:ℕ→ℕ→ℚ}(tab:Table q i τ c cut bb9 M R₀ μ b)
+  (hc:0<c)(hu:0<τ)(hw:q.dQT<bb9)(t:ℕ):
+  dQG q i τ t c cut bb9 M R₀ μ b:=by
+ refine⟨tab.nonneg,?_⟩
+ intro n hn
+ let k:=min (limit q i) ((n-start i τ t cut)/c)
+ let m:=fun j=>(n-(start i τ t cut+c*j))/τ
+ have hk:k≤limit q i:=min_le_left _ _
+ have hh (j:ℕ) (hj:j≤k):=kfs (q:=q) hc hu hn hj
+ have hp (j:ℕ) (hj:j≤k):=tab.agx j k (m j) hj hk (hh j hj).2.2.1
+ have hprice (j:ℕ) (hj:j≤k):=(hp j hj).2
+ unfold aiT at hprice
+ choose! u s hs using hprice
+ have hkd:k≤q.depth i:=hk.trans (min_le_left _ _)
+ have hkw:2*k≤q.agE i:=by unfold limit at hk;omega
+ let row:Row q i τ t c (n+1) bb9 M μ:=
+  ⟨k,fun j=>cut+m j+1,u,s,hkd,hkw,fun j hj=>d4K
+   (by unfold baG.agE at hkw;omega),fun j hj=>(hh j hj).2.2.2,
+   fun j hj=>(hp j hj).1,fun _ _=>Nat.succ_pos _,fun j hj=>(hs j hj).1,
+   fun j hj=>(hs j hj).2.1,fun j hj=>(hs j hj).2.2.1,fun j hj=>(hs j hj).2.2.2.1⟩
+ refine⟨row,rfl,?_⟩
+ unfold Row.pay charge residual
+ refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg (range_mono (Nat.succ_le_succ hk))
+  (fun j hj _=>dZB (tab.nonneg j (Nat.le_of_lt_succ (mem_range.mp hj))) _ _ _))
+ apply sum_le_sum
+ intro j hj
+ have hj':j≤k:=Nat.le_of_lt_succ (mem_range.mp hj)
+ refine(hs j hj').2.2.2.2.trans ?_
+ have hn':=tab.nonneg j (hj'.trans hk)
+ split
+ next h=>exact dZA hn' h (hh j hj').1 (hh j hj').2.1
+ exact dZB hn' _ _ _
+end
+section
+variable{μ μ' u s v z x y:ℚ}{D E M d e m n p:ℕ}
+/-- After the largest shift is reached a single zero-price test suffices
+for the entire infinite tail. -/
+private lemma kcE{a b L m n:ℚ}(ha:0≤a)(hL:0≤L)(hm:0< m)
+  (hmn:m≤n)(hc:a+m*b<L*m^2):a+n*b<L*n^2:=by
+ have hb:b<L*m:=by
+  apply lt_of_mul_lt_mul_left _ hm.le
+  linarith only[ha,hc]
+ have ht:=mul_nonneg (sub_nonneg.mpr hmn) (sub_nonneg.mpr hb.le)
+ have hn:=mul_nonneg (mul_nonneg hL (hm.le.trans hmn)) (sub_nonneg.mpr hmn)
+ linarith only[ht,hn,hc]
+structure a4y(μ:ℚ) (D E m M:ℕ) (v u s z:ℚ):Prop where
+ positive:0< m
+ lo:0≤ s
+ hi:s≤1
+ start:0≤u
+ stop:u<1
+ kcI:cost u≤z
+ small:μ*((1-s^2)*D)≤u*m
+ test:((D:ℚ)*E*(1-s)*(z+2*s)+m*((D:ℚ)+E)<(M:ℚ)*(m:ℚ)^2 ∨
+  (D:ℚ)*E*(1-s)*(z+1127/1000*s)+3*m*((D:ℚ)+E)<(M:ℚ)*(m:ℚ)^2) ∨
+  (u≤17/250∧0<s ∧
+   (D:ℚ)*E*aiS.aiU.factor s+3*m*((D:ℚ)+E)<(M:ℚ)*(m:ℚ)^2)
+ pay:ticket D E s≤v
+lemma a4y.apply(a:a4y μ D E m M v u s z)(hn:m≤n)(hd:d≤D)(he:e≤E)
+  (h0:0≤μ')(hμ:μ'≤μ):aiT μ' d e n M v:=by
+ have hμ₀:=h0.trans hμ
+ have hx:=a.lo
+ have hy:=a.hi
+ have hu:=a.start
+ have hw:0≤1-s:=sub_nonneg.mpr hy
+ have hw':0≤1-s^2:=by nlinarith
+ have hz:0≤cost u:=le_trans (by norm_num:(0:ℚ)≤89/10) (le_max_left _ _)
+ have hz':=hz.trans a.kcI
+ have hn':(m:ℚ)≤n:=Nat.cast_le.mpr hn
+ have hd':(d:ℚ)≤D:=Nat.cast_le.mpr hd
+ have he':(e:ℚ)≤E:=Nat.cast_le.mpr he
+ refine⟨u,s,hu,a.stop,?_,?_,?_⟩
+ · refine le_trans ?_ (a.small.trans (mul_le_mul_of_nonneg_left hn' hu))
+   gcongr
+ · have:=a.kcI
+   rcases a.test with (old|dXF)|⟨hsmall,hpos,cut⟩
+   · left
+     left
+     refine lt_of_le_of_lt ?_ (kcE (by positivity) (by positivity)
+      (Nat.cast_pos.mpr a.positive) hn' old)
+     gcongr
+   · refine Or.inl (Or.inr ⟨le_max_left _ _,hx,hy,?_⟩)
+     rw[mul_assoc (3:ℚ) (m:ℚ) _,mul_left_comm (3:ℚ) (m:ℚ) _] at dXF
+     rw[mul_assoc (3:ℚ) (n:ℚ) _,mul_left_comm (3:ℚ) (n:ℚ) _]
+     refine lt_of_le_of_lt ?_ (kcE (by positivity) (by positivity)
+      (Nat.cast_pos.mpr a.positive) hn' dXF)
+     gcongr
+   · refine Or.inr ⟨hsmall,hpos,hy,Or.inl ?_⟩
+     have hf:0≤aiS.aiU.factor s:=mul_nonneg hw (by nlinarith [sq_nonneg s])
+     rw[mul_assoc (3:ℚ) (m:ℚ) _,mul_left_comm (3:ℚ) (m:ℚ) _] at cut
+     rw[mul_assoc (3:ℚ) (n:ℚ) _,mul_left_comm (3:ℚ) (n:ℚ) _]
+     refine lt_of_le_of_lt ?_ (kcE (by positivity) (by positivity)
+      (Nat.cast_pos.mpr a.positive) hn' cut)
+     gcongr
+ · apply le_trans _ a.pay
+   unfold ticket
+   split
+   · exact le_rfl
+   gcongr
+end
+section
+variable{D T m M p h l q K:ℕ}
+def rate(p h:ℕ):ℚ:=((10002+bee h:ℚ)*1000)/(129*p)
+def units(D T l:ℕ):ℕ:=
+ if l=0 then 0 else D*T*l*l+(T+1)*1024^2
+/-- The angular parameters are on lattices of denominators 1024 and 10000.
+The price checks are natural-number inequalities throughout. -/
+structure apZ(D T m M p h l q K:ℕ):Prop where
+ positive:0< m
+ power:D<p
+ angle:l≤1024
+ distance:q<10000
+ floor:8900≤K
+ ceil:10000*(4000*10000+4001*(10000-q))≤K*(10000-q)^2
+ small:(10002+bee h)*1000*D*(1024^2-l^2)*10000≤q*129*p*m*1024^2
+ test:(D*T*(1024-l)*(K*1024+2000*l)+(T+1)*m*1000*1024^2<M*m*m*1000*1024^2 ∨
+  D*T*(1024-l)*(K*1024+1127*l)+(T+1)*m*3000*1024^2<M*m*m*1000*1024^2) ∨
+  (q≤680∧0<l ∧
+   D*T*(1024-l)*(8900*1024^2+1000*l^2)+3*((T+1)*m*1000*1024^2)*1024 <
+    M*m*m*1000*1024^2*1024+D*T*(1024-l)*(5200*l*1024))
+lemma apZ.kcI(a:apZ D T m M p h l q K):
+  cost (q/10000)≤(K:ℚ)/1000:=by
+ have hd:(q:ℚ)<10000:=by exact_mod_cast a.distance
+ have hf:(8900:ℚ)≤K:=by exact_mod_cast a.floor
+ have hc:=Nat.cast_le (α:=ℚ) |>.mpr a.ceil
+ push_cast [Nat.cast_sub a.distance.le] at hc
+ have hh:0<1-(q:ℚ)/10000:=by linarith
+ unfold cost
+ refine max_le (by linarith) ?_
+ field_simp
+ linarith only[hc]
+lemma apZ.kga(a:apZ D T m M p h l q K):
+  rate p h*((1-((l:ℚ)/1024)^2)*D)≤(q:ℚ)/10000*m:=by
+ have hp:=Nat.cast_pos (α:=ℚ) |>.mpr (Nat.zero_lt_of_lt a.power)
+ have hh:=Nat.cast_le (α:=ℚ) |>.mpr a.small
+ have hs:l^2≤1048576:=Nat.pow_le_pow_left a.angle 2
+ push_cast [Nat.cast_sub hs] at hh
+ unfold rate
+ field_simp
+ linarith only[hh]
+lemma apZ.khv(a:apZ D T m M p h l q K):
+  a4y (rate p h) D (p*T) m (p*M) ((p:ℚ)*units D T l/1024^2) (q/10000) (l/1024) (K/1000):=by
+ have hd:(q:ℚ)<10000:=by exact_mod_cast a.distance
+ have hD:(D:ℚ)+1≤p:=by exact_mod_cast a.power
+ have hl:(l:ℚ)≤1024:=by exact_mod_cast a.angle
+ refine⟨a.positive,by positivity,by linarith,by positivity,by linarith,a.kcI,a.kga,?_,?_⟩
+ · have hp:=Nat.cast_pos (α:=ℚ) |>.mpr (Nat.zero_lt_of_lt a.power)
+   have h₂:=mul_le_mul_of_nonneg_left hD (Nat.cast_nonneg (α:=ℚ) m)
+   rcases a.test with (ht|ht)|⟨hu,hs,ht⟩
+   · left
+     left
+     have hh:=Nat.cast_lt (α:=ℚ) |>.mpr ht
+     push_cast [Nat.cast_sub a.angle] at hh
+     have h₁:=mul_lt_mul_of_pos_left hh hp
+     push_cast
+     linarith only[h₁,h₂]
+   · left
+     right
+     have hh:=Nat.cast_lt (α:=ℚ) |>.mpr ht
+     push_cast [Nat.cast_sub a.angle] at hh
+     have h₁:=mul_lt_mul_of_pos_left hh hp
+     push_cast
+     linarith only[h₁,h₂]
+   · have hq:(q:ℚ)≤680:=by exact_mod_cast hu
+     have hs':(0:ℚ)<l:=by exact_mod_cast hs
+     refine Or.inr ⟨by linarith,by positivity,?_⟩
+     have hh:=Nat.cast_lt (α:=ℚ) |>.mpr ht
+     push_cast [Nat.cast_sub a.angle] at hh
+     have h₁:=mul_lt_mul_of_pos_left hh hp
+     unfold aiS.aiU.factor
+     push_cast
+     linarith only[h₁,h₂]
+ · unfold ticket units
+   by_cases h:l=0
+   · simp[h]
+   simp only[div_eq_zero_iff,Nat.cast_eq_zero,h,false_or,OfNat.ofNat_ne_zero,ite_false]
+   push_cast
+   linarith only[hD]
+end
+section
+section
+variable{i j i₀ j₀ k m τ c c₀ τ₀ p lo hi δ b g:ℕ}{q:baG}
+/-- Maximal shift in a rectangle whose normal level is at most m.
+The right endpoint is open, which saves one at exact quotients. -/
+def shift(τ₀ c₀ m:ℕ):=(τ₀*(m+1)-1)/c₀
+def aL8(q:baG)(i j δ:ℕ):=
+ width (q.depth i) (q.agE i) j (min (limit q i-j) δ)
+def kgE(B lo hi i g:ℕ):=
+ B+hi*(g-i)-lo*(i-g)
+def kdS(q:baG)(i j δ:ℕ):=q.depth i-j+5*aL8 q i j δ
+theorem shift_le(hratio:τ*c₀≤τ₀*c)(hc:0<c)(h₀:0<c₀)
+  (ht:c*(k-j)<τ*(m+1)):k-j≤ shift τ₀ c₀ m:=by
+ unfold shift
+ apply(Nat.le_div_iff_mul_le h₀).mpr
+ have hx:=Nat.mul_lt_mul_of_pos_right ht h₀
+ have hy:=Nat.mul_le_mul_right (m+1) hratio
+ have hz:(k-j)*c₀<τ₀*(m+1):=by
+  apply lt_of_mul_lt_mul_left _ hc.le
+  linarith only[hx,hy]
+ omega
+theorem kgF{B:ℕ}(hl:lo≤b)(hu:b≤hi)(hi₀:i₀≤ i)
+  (hB:b*i<B)(hg:g≤δ):
+  B-b*i-1+b*g+1≤kgE B lo hi i₀ δ:=by
+ have h₁:=Nat.mul_le_mul_left b hi₀
+ have h₂:=Nat.mul_le_mul_left b hg
+ have hB':B-b*i-1+(b*i+1)=B:=by
+  rw[Nat.sub_sub,Nat.sub_add_cancel hB]
+ unfold kgE
+ by_cases h:i₀≤δ
+ · have hh:=Nat.mul_le_mul_right (δ-i₀) hu
+   rw[Nat.mul_sub] at hh
+   rw[Nat.sub_eq_zero_of_le h,mul_zero]
+   omega
+ · have hh:=Nat.mul_le_mul_right (i₀-δ) hl
+   have hx:=Nat.mul_le_mul_left b (by omega:δ≤ i₀)
+   rw[Nat.mul_sub b] at hh
+   rw[Nat.sub_eq_zero_of_le (by omega:δ≤ i₀),mul_zero,add_zero]
+   apply Nat.le_sub_of_add_le
+   omega
+private lemma kgw{a b c d:ℕ}(h:a≤b)(k:c≤d):a-d≤b-c:=by omega
+theorem kf8(hl:lo≤q.b)(hu:q.b≤hi)
+  (ha:0<q.A)(ha':q.A+q.a*(q.dQT+q.dQT/2)≤p)(hb:q.b*i<q.B)
+  (hi₀:i₀≤ i)(hj₀:j₀≤j)(hk:k≤limit q i)(hδ:k-j≤δ):
+  let r:=q.sizes i k j
+  r 1<p∧r 0≤kdS q i₀ j₀ δ∧r 1+p*r 2≤p*kgE q.B lo hi i₀ (aL8 q i₀ j₀ δ):=by
+ have hw:q.agE i≤q.agE i₀:=
+  Nat.sub_le_sub_left (Nat.mul_le_mul_left q.y hi₀) q.dQT
+ have hd:q.depth i≤q.depth i₀:=
+  Nat.sub_le_sub_left (Nat.mul_le_mul_left q.x hi₀) q.dQS
+ let g:=width (q.depth i) (q.agE i) j (k-j)
+ have hlim:limit q i≤limit q i₀:=min_le_min hd (Nat.div_le_div_right hw)
+ have hk':k≤limit q i₀:=hk.trans hlim
+ have hle:k-j≤ min (limit q i₀-j₀) δ:=le_min (kgw hk' hj₀) hδ
+ have hg:g≤aL8 q i₀ j₀ δ:=by
+  unfold g aL8 width
+  exact min_le_min
+   (Nat.add_le_add (kgw hw (Nat.mul_le_mul_left _ hj₀)) (kgw hle hj₀))
+   (Nat.add_le_add (kgw hd hj₀) (Nat.mul_le_mul_left _ hle))
+ have hg':g≤q.dQT+q.dQT/2:=by
+  have hw':q.agE i≤q.dQT:=Nat.sub_le _ _
+  have hk'':k≤q.dQT/2:=(le_trans hk (min_le_right _ _)).trans (Nat.div_le_div_right hw')
+  exact le_trans (min_le_left _ _) (Nat.add_le_add ((Nat.sub_le _ _).trans hw')
+   ((Nat.sub_le _ _).trans ((Nat.sub_le _ _).trans hk'')))
+ have hc:=Nat.mul_le_mul_left q.a hg'
+ have ht:=kgF hl hu hi₀ hb hg
+ have hr:q.left i+q.a*g<p:=by unfold baG.left;omega
+ change q.left i+q.a*g<p∧q.depth i-j+5*g≤kdS q i₀ j₀ δ ∧
+  q.left i+q.a*g+p*(q.right i+q.b*g)≤_
+ refine⟨hr,?_,?_⟩
+ · exact Nat.add_le_add (kgw hd hj₀) (Nat.mul_le_mul_left _ hg)
+ refine le_trans ?_ (Nat.mul_le_mul_left p ht)
+ rw[Nat.mul_succ]
+ unfold baG.right
+ omega
+end
+section
+variable{i j m n τ c c₀ τ₀ p lo hi δ cut M R₀ h:ℕ}{q:baG}{μ:ℚ}
+def dQ8(p x:ℕ):ℚ:=(p:ℚ)*x/1024^2
+/-- A test at the bottom left corner of one cell, with any safe upper
+bound on the vertical displacement. The zero-angle continuation can cover
+all remaining normal orders. -/
+def Covers(q:baG)(lo hi τ₀ c₀ cut p M h i j m v:ℕ):Prop:=
+ ∃i₀ j₀ m₀ δ l u K:ℕ,i₀≤ i∧j₀≤j∧m₀≤ m ∧
+  (shift τ₀ c₀ m≤δ∨limit q i₀-j₀≤δ) ∧
+  let d:=kdS q i₀ j₀ δ
+  let e:=kgE q.B lo hi i₀ (aL8 q i₀ j₀ δ)
+  apZ d e (cut+m₀+1) M p h l u K∧units d e l≤v
+theorem dQ4(hl:lo≤q.b)(hu:q.b≤hi)
+  (ha:0<q.A)(ha':q.A+q.a*(q.dQT+q.dQT/2)≤p)(hb:q.b*i<q.B)
+  (hc₀:0<c₀)(hc:0<c)(ht:τ*c₀≤τ₀*c)
+  (hm:0≤μ)(hr:μ≤rate p h)(b:ℕ→ℕ→ℕ)
+  (hcell:∀j≤limit q i, ∀m,Covers q lo hi τ₀ c₀ cut p M h i j m
+   (if m<R₀ then b j m else 0)):
+  Table q i τ c cut p (p*M) R₀ μ (fun j m=>dQ8 p (b j m)):=by
+ refine⟨fun _ _ _ _=>by unfold dQ8;positivity,?_⟩
+ intro j k m hj hk ad3
+ obtain⟨i₀,j₀,m₀,δ,l,u,K,hi₀,hj₀,hm₀,hδ,a,hv⟩:=hcell j (hj.trans hk) m
+ have hs:k-j≤δ:=by
+  rcases hδ with hδ|hδ
+  · exact(shift_le ht hc hc₀ ad3).trans hδ
+  · have hd:q.depth i≤q.depth i₀:=
+     Nat.sub_le_sub_left (Nat.mul_le_mul_left q.x hi₀) q.dQS
+    have hw:q.agE i≤q.agE i₀:=
+     Nat.sub_le_sub_left (Nat.mul_le_mul_left q.y hi₀) q.dQT
+    have hx:limit q i≤limit q i₀:=min_le_min hd (Nat.div_le_div_right hw)
+    omega
+ obtain⟨hA,hD,hE⟩:=kf8 hl hu ha ha' hb hi₀ hj₀ hk hs
+ refine⟨hA,?_⟩
+ obtain⟨u',s',hu',hl',ha'',hc',hpay⟩:=
+  a.khv.apply (Nat.succ_le_succ (Nat.add_le_add_left hm₀ cut)) hD hE hm hr
+ refine⟨u',s',hu',hl',ha'',hc',hpay.trans ?_⟩
+ have h₁:=Nat.cast_le (α:=ℚ) |>.mpr hv
+ have h₂:=div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left h₁ (Nat.cast_nonneg p))
+  (by norm_num:(0:ℚ)≤1024^2)
+ by_cases hh:m<R₀
+ · simpa[hh,dQ8] using h₂
+ simpa[hh] using h₂
+end
+end
+end
+section
+open baw baw.baA Gauss MvPolynomial Module Finset
+open abk.Geometry
+open scoped Classical
+variable{q:baG}{i j p I₀ R₀ τ t c cut:ℕ}
+def dQO(q:baG)(i j:ℕ):=
+ baq (q.dQS+1-q.x*i-j) (q.dQT+1-q.y*i-2*j)*(q.A-q.a*i)*(q.B-q.b*i)
+def dQW(q:baG)(I₀:ℕ):= ∑i∈range I₀,dQO q (i+1) 0
+def dRd(q:baG):= ∑j∈range (limit q 0),dQO q 0 (j+1)
+def kgy(q:baG)(I₀ R₀:ℕ)(b:ℕ→ℕ→ℕ→ℕ):=
+ ∑i∈range I₀, ∑j∈range (limit q i+1), ∑m∈range R₀,b i j m
+def dQ9(q:baG)(τ t c cut p I₀ R₀:ℕ)(b:ℕ→ℕ→ℕ→ℕ):=
+ 1024^2*(t*dQW q I₀+τ*cut*dQO q 0 0+c*dRd q)+6*τ*p*kgy q I₀ R₀ b
+lemma hHY(q:baG)(i j:ℕ):(dQO q i j:ℚ)=6*dZJ q i j:=by
+ unfold dQO dZJ
+ rw[←d48];push_cast;rfl
+lemma aqa(b:ℕ→ℕ→ℕ→ℕ)(q:baG)(I₀ R₀ p:ℕ):
+  (p:ℚ)*kgy q I₀ R₀ b =
+   1024^2 * ∑i∈range I₀,volume q i R₀ (fun j m=>dQ8 p (b i j m)):=by
+ unfold kgy volume dQ8
+ push_cast
+ simp only[Finset.mul_sum]
+ refine sum_congr rfl fun i _=>sum_congr rfl fun j _=>sum_congr rfl fun m _=> ?_
+ ring
+lemma kgq(b:ℕ→ℕ→ℕ→ℕ)(q:baG)(τ t c cut p I₀ R₀:ℕ):
+  (dQ9 q τ t c cut p I₀ R₀ b:ℚ) =
+  6*1024^2*aav q τ t c cut I₀ R₀ (fun i j m=>dQ8 p (b i j m)):=by
+ have h₁:(dQW q I₀:ℚ)=6*∑i∈range I₀,dZJ q (i+1) 0:=by
+  unfold dQW
+  simp only[Nat.cast_sum,hHY,mul_sum]
+ have h₂:(dRd q:ℚ)=6*∑j∈range (limit q 0),dZJ q 0 (j+1):=by
+  unfold dRd
+  simp only[Nat.cast_sum,hHY,mul_sum]
+ unfold dQ9 aav
+ push_cast
+ rw[h₁,h₂,hHY]
+ linear_combination 6*(τ:ℚ)*aqa b q I₀ R₀ p
+lemma bhu{R:ℤ}{b:ℕ→ℕ→ℕ→ℕ}
+  (h:36*(dQ9 q τ t c cut p I₀ R₀ b:ℤ)<6*1024^2*R):
+  36*aav q τ t c cut I₀ R₀ (fun i j m=>dQ8 p (b i j m))<(R:ℚ):=by
+ have hh:36*(dQ9 q τ t c cut p I₀ R₀ b:ℚ)<6*1024^2*(R:ℚ):=by exact_mod_cast h
+ rw[kgq] at hh
+ linarith only[hh]
+end
+section
+open Gauss MvPolynomial abk.Geometry baw.baA baw.avW Module Finset Flow baE
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open baw.Lift baw.avW.Mixed
+open scoped Classical
+variable{P:Ideal R}{F:R}{H:Raw}{g:a5j}{s:K}{Γ:Finset K}
+variable{d A B τ h c d₀ w₀ cut R₀ I₀ M S J:ℕ}{μ:ℚ}
+variable{r:I→K}{B₀ V:Polynomial K}{f:a5j}{a:ℕ}
+variable{τ₀ c₀ lo hi top fee:ℕ}
+structure dQH(q:baG) (τ t c S J h cut I₀ R₀ M τ₀ c₀ lo hi top fee:ℕ)
+  (b:ℕ→ℕ→ℕ→ℕ):Prop where
+ tag:0<q.A
+ span:0<q.B
+ char:q.dQT<bb9
+ budget:q.A+q.a*(q.dQT+q.dQT/2)≤bb9
+ low:lo≤q.b
+ high:q.b≤hi
+ active:∀i<I₀,q.b*i<q.B
+ dQY:q.dQS<6*I₀∨q.dQT<I₀∨q.A≤q.a*I₀∨q.B≤q.b*I₀
+ steps:0<c₀
+ agt:0<c
+ af6:τ*c₀≤τ₀*c
+ cost:bb9*M+5000*bb9*q.b≤fee*100000000000000
+ cover:∀i<I₀, ∀j≤limit q i, ∀m,Covers q lo hi τ₀ c₀ cut bb9 M top i j m
+  (if m<R₀ then b i j m else 0)
+ bhu:36*(dQ9 q τ t c cut bb9 I₀ R₀ b:ℤ) <
+  6*1024^2*aaP S q.dQS q.dQT J (q.A-1) (q.B-1) h
+end
+end ahk.Geo.ahm.dRh
+end
+noncomputable section
+namespace ahk.Geo.ahm.dRh.Page
+section
+section
+open baw.baA Gauss MvPolynomial Module Finset
+open abk.Geometry ProximityPrize.Benchmark
+open scoped Classical
+variable{a:Page}{q:baG}{D T m l i j i₀ j₀ n δ:ℕ}
+theorem kcW(x y:ℕ)(hy:0<y):x≤kcV x y*y:=by
+ unfold kcV
+ have h:=(Nat.div_lt_iff_lt_mul hy).mp (Nat.lt_succ_self ((x+y-1)/y))
+ rw[Nat.succ_mul] at h
+ omega
+theorem kgu(hm:0< m)(ht:a.kgt D T m l=true):
+  ∃q K:ℕ,apZ D T m a.M bb9 a.top l q K:=by
+ let q:=kcV ((10002+bee a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
+ let y:=10000-q
+ let K:=max 8900 (kcV (10000*(4000*10000+4001*y)) (y^2))
+ simp only[kgt,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at ht
+ obtain⟨⟨⟨hd,hl⟩,hq⟩,ht⟩:=ht
+ rw[or_comm] at ht
+ refine⟨q,K,hm,hd,hl,hq,le_max_left _ _,?_,?_,?_⟩
+ · have hy:0<y:=Nat.sub_pos_of_lt hq
+   exact le_trans (kcW _ (y^2) (by positivity)) (Nat.mul_le_mul_right _ (le_max_right _ _))
+ · have hx:=kcW ((10002+bee a.top)*1000*D*(1024^2-l^2)*10000)
+    (129*2130706433*m*1024^2) (by positivity)
+   change _≤q*129*2130706433*m*1024^2
+   simpa only[q,mul_assoc] using hx
+ · rcases ht with (h|h)|h
+   · exact Or.inl (Or.inl h)
+   · left
+     right
+     change D*T*(1024-l)*(K*1024+1127*l)+3*((T+1)*m*1000*1024^2)<a.M*m*m*1000*1024^2 at h
+     linarith only[h]
+   · exact Or.inr h
+structure Matches(a:Page) (q:baG):Prop where
+ six:q.x=6
+ linear:q.y=1
+ total:q.dQS=a.D
+ agE:q.dQT=a.W
+ tags:q.B=a.B
+def cap(a:Page)(i:ℕ):=min (a.D-6*i) ((a.W-i)/2)
+theorem Matches.max(h:a.Matches q)(i:ℕ):limit q i=a.cap i:=by
+ simp only[limit,cap,baG.depth,baG.agE,h.six,h.linear,h.total,h.agE,one_mul]
+def kfd(a:Page)(q:baG)(i j n v:ℕ):=
+ Covers q a.lo a.hi a.τ a.c a.cut bb9 a.M a.top i j n v
+theorem kf9(h:a.Matches q)(hi:i₀≤ i)(hj:j₀≤j)(hm:m≤n)
+  (hd:δ≤a.cap i₀-j₀)(hd':shift a.τ a.c n≤δ∨a.cap i₀-j₀≤δ)
+  (ht:a.anp i₀ j₀ m δ l<aPM):
+  a.kfd q i j n (a.anp i₀ j₀ m δ l):=by
+ let x:=a.D-6*i₀-j₀
+ let y:=a.W-i₀-2*j₀
+ let g:=min (y+(δ-j₀)) (x+2*δ)
+ let D:=x+5*g
+ let T:=a.B+a.hi*(g-i₀)-a.lo*(i₀-g)
+ have hx:aL8 q i₀ j₀ δ=g:=by
+  simp only[aL8,h.max,min_eq_right hd,width,baG.agE,baG.depth,h.total,h.agE,h.six,h.linear,one_mul]
+  rfl
+ have hy:kdS q i₀ j₀ δ=D:=by rw[kdS,hx,baG.depth,h.total,h.six]
+ have hz:kgE q.B a.lo a.hi i₀ (aL8 q i₀ j₀ δ)=T:=by rw[hx,h.tags];rfl
+ have ht':a.kgt D T (a.cut+m+1) l=true:=by
+  change (if a.kgt D T (a.cut+m+1) l then units D T l else aPM)<aPM at ht
+  split at ht
+  · assumption
+  exact False.elim ((lt_irrefl aPM) ht)
+ obtain⟨u,K,hs⟩:=kgu (Nat.succ_pos _) ht'
+ refine⟨i₀,j₀,m,δ,l,u,K,hi,hj,hm,by rw[h.max];exact hd',?_⟩
+ dsimp only
+ rw[hy,hz]
+ refine⟨hs,?_⟩
+ change units D T l≤ if a.kgt D T (a.cut+m+1) l then units D T l else aPM
+ rw[ite_eq_left ht']
+end
+section
+open Finset
+open scoped Classical
+variable{a:Page}{q:baG}{i j i₀ j₀ m n u v:ℕ}
+def length(a:Page):=144*a.step
+def gaW(a:Page)(q:baG)(i j m v:ℕ):Prop:=
+ ∃b:ℕ→ℕ,(∑k∈range a.length,b k)≤v ∧
+  ∀k,m≤k→a.kfd q i j k (if k<a.length then b k else 0)
+theorem kfd.mono(h:a.kfd q i j n u)(hu:u≤v):a.kfd q i j n v:=by
+ obtain⟨x,y,r,δ,l,z,K,hx,hy,hr,hδ,hz,hv⟩:=h
+ exact⟨x,y,r,δ,l,z,K,hx,hy,hr,hδ,hz,hv.trans hu⟩
+theorem gaW.extend(h:a.gaW q i j (m+a.step) v)(hm:m+a.step≤a.length)
+  (hs:∀k,m≤k→k< m+a.step→a.kfd q i j k u):
+  a.gaW q i j m (a.step*u+v):=by
+ obtain⟨b,hb,hd⟩:=h
+ let r:=fun k=>if k∈Ico m (m+a.step) then u else 0
+ refine⟨fun k=>r k+b k,?_,?_⟩
+ · rw[sum_add_distrib]
+   refine Nat.add_le_add ?_ hb
+   unfold r
+   rw[←sum_filter]
+   have hx:(range a.length).filter (fun k=>k∈Ico m (m+a.step))=Ico m (m+a.step):=by
+    ext k
+    simp only[mem_filter,mem_range,mem_Ico]
+    omega
+   rw[hx,sum_const,Nat.card_Ico,smul_eq_mul,Nat.add_sub_cancel_left]
+ intro k hk
+ by_cases h:k< m+a.step
+ · rw[ite_eq_left (h.trans_le hm)]
+   apply(hs k hk h).mono
+   dsimp only[r]
+   rw[ite_eq_left (mem_Ico.mpr ⟨hk,h⟩)]
+   omega
+ refine(hd k (by omega)).mono ?_
+ split
+ · exact Nat.le_add_left _ _
+ · exact le_rfl
+theorem aSh(h:a.Matches q)(hi:i₀≤ i)(hj:j₀≤j)(ha:0<a.step)
+  (f m z aE7:ℕ)(hm:m+f*a.step≤a.length)
+  (ht:a.scan i₀ j₀ f m z aE7<aPM):
+  a.gaW q i j m (a.scan i₀ j₀ f m z aE7):=by
+ induction f generalizing m z aE7 with
+ | zero=>rw[scan] at ht;exact False.elim ((lt_irrefl _) ht)
+ | succ f ih=>
+  let t:=a.cap i₀-j₀
+  let δ:=min t ((a.τ*(m+a.step)-1)/a.c)
+  rw[scan] at ht ⊢
+  by_cases hz:z=1
+  · simp only[hz,ite_true] at ht ⊢
+    refine⟨fun _=>0,by simp,?_⟩
+    intro k hk
+    simp only[ite_self]
+    have hy:=kf9 h hi hj hk (le_rfl:t≤a.cap i₀-j₀) (Or.inr le_rfl) ht
+    have he:a.anp i₀ j₀ m t 0=0:=by
+     change a.anp i₀ j₀ m t 0<aPM at ht
+     simp only[anp,ite_true] at ht ⊢
+     split at ht
+     next hx=>simp only[hx,ite_true]
+     exact False.elim ((lt_irrefl _) ht)
+    rwa[he] at hy
+  · simp only[hz,ite_false] at ht ⊢
+    rw[Nat.succ_mul] at hm
+    have hs:a.anp i₀ j₀ m δ (z%2048)<aPM:=
+     lt_of_le_of_lt (Nat.le_mul_of_pos_left _ ha) ((Nat.le_add_right _ _).trans_lt ht)
+    refine gaW.extend (ih (m+a.step) (advance z aE7) (z%2048) (by omega) ((Nat.le_add_left _ _).trans_lt ht))
+     (by omega) ?_
+    intro k hk hk'
+    refine kf9 h hi hj hk (min_le_left _ _) ?_ hs
+    have hh:shift a.τ a.c k≤(a.τ*(m+a.step)-1)/a.c:=
+     Nat.div_le_div_right (Nat.sub_le_sub_right (Nat.mul_le_mul_left a.τ hk') _)
+    unfold cap
+    omega
+end
+end
+section
+open Finset
+open scoped Classical
+section
+variable{a:Page}{q:baG}{i j x m v:ℕ}
+def least(a:Page)(q:baG)(i j:ℕ):=
+ sInf {v | a.gaW q i j 0 v∨aPM≤v}
+theorem kd8(h:a.least q i j<aPM):a.gaW q i j 0 (a.least q i j):=by
+ have hne:{v | a.gaW q i j 0 v∨aPM≤v}.Nonempty:=⟨aPM,Or.inr le_rfl⟩
+ exact(show a.gaW q i j 0 (a.least q i j)∨aPM≤a.least q i j from
+  Nat.sInf_mem hne).resolve_right h.not_ge
+theorem least_le(h:a.Matches q)(ha:0<a.step)(hi:i≤x){y:ℕ}(hj:j≤y)(z:ℕ):
+  a.least q x y≤a.scan i j 144 0 z 0:=by
+ apply Nat.sInf_le
+ by_cases hn:a.scan i j 144 0 z 0<aPM
+ · exact Or.inl (aSh h hi hj ha 144 0 z 0 (by unfold length;omega) hn)
+ exact Or.inr (le_of_not_gt hn)
+theorem kgH{n j r w u:ℕ}(f:ℕ→ℕ)(hn:n≤u)
+  (h:∀y,j≤y→f y≤w):
+  ∑y∈Ico j n,f y≤w*min r (u-j) + ∑y∈Ico (j+r) n,f y:=by
+ by_cases hj:j≤n
+ · let b:=min (j+r) n
+   have hb:j≤b:=le_min (Nat.le_add_right _ _) hj
+   have hc:b≤n:=min_le_right _ _
+   rw[←sum_Ico_consecutive _ hb hc]
+   apply Nat.add_le_add
+   · calc
+      _≤ ∑_∈Ico j b,w:=sum_le_sum fun _ hy=>h _ (mem_Ico.mp hy).1
+      _=w*(b-j):=by rw[sum_const,Nat.card_Ico,smul_eq_mul,mul_comm]
+      _≤_:=Nat.mul_le_mul_left w (by unfold b;omega)
+   · by_cases ht:j+r≤n
+     · simp[b,min_eq_left ht]
+     simp[b,min_eq_right (le_of_not_ge ht)]
+ · rw[Ico_eq_empty_of_le (by omega:n≤j),sum_empty]
+   exact Nat.zero_le _
+theorem kcd(a:Page)(hi:i≤x):a.cap x≤a.cap i:=by
+ unfold cap;omega
+theorem kfN(h:a.Matches q)(ha:0<a.step)(hi:i≤x)(w:List ℕ)(j:ℕ)
+  (hr:a.row i j w<aPM):
+  (∑y∈Ico j (a.cap x+1),a.least q x y)*min a.di (a.stop-i)≤a.row i j w:=by
+ induction w generalizing j with
+ | nil=>
+  rw[row] at hr ⊢
+  split at hr
+  next hh=>
+   have hx:a.cap i<j:=hh
+   rw[Ico_eq_empty_of_le (Nat.succ_le_of_lt ((kcd a hi).trans_lt hx)),sum_empty,zero_mul]
+   exact Nat.zero_le _
+  exact False.elim ((lt_irrefl _) hr)
+ | cons z zs ih=>
+  rw[row] at hr ⊢
+  have hh:=kgH (r:=a.dj) (a.least q x) (Nat.succ_le_succ (kcd a hi))
+   (fun y hy=>least_le h ha hi (j:=j) hy z)
+  refine le_trans (Nat.mul_le_mul_right _ hh) ?_
+  rw[Nat.add_mul]
+  exact Nat.add_le_add (by unfold cap;apply le_of_eq;ring)
+   (ih _ ((Nat.le_add_left _ _).trans_lt hr))
+end
+section
+variable{a:Page}{q:baG}{i j k u v:ℕ}
+def line(a:Page)(q:baG)(i:ℕ):= ∑y∈range (a.cap i+1),a.least q i y
+theorem ked(h:a.Matches q)(ha:0<a.step)(w:List ℕ)(i:ℕ)
+  (hr:a.row i 0 w<aPM):
+  ∑x∈Ico i (min a.stop (i+a.di)),a.line q x≤a.row i 0 w:=by
+ let n:=min a.di (a.stop-i)
+ have hn: #(Ico i (min a.stop (i+a.di)))=n:=by rw[Nat.card_Ico];unfold n;omega
+ by_cases h₀:n=0
+ · rw[card_eq_zero.mp (hn.trans h₀),sum_empty];exact Nat.zero_le _
+ apply le_of_mul_le_mul_right _ (Nat.pos_of_ne_zero h₀)
+ rw[Finset.sum_mul]
+ calc
+  _≤ ∑_∈Ico i (min a.stop (i+a.di)),a.row i 0 w:=by
+   apply sum_le_sum
+   intro x hx
+   have hh:=kfN h ha (mem_Ico.mp hx).1 w 0 hr
+   have he:Ico 0 (a.cap x+1)=range (a.cap x+1):=by ext;simp
+   rw[he] at hh
+   exact hh
+  _=_:=by rw[sum_const,hn,smul_eq_mul,mul_comm]
+theorem kfO(h:a.Matches q)(ha:0<a.step)(w:List (List ℕ))(i:ℕ)
+  (hr:a.rows i w<aPM):
+  ∑x∈Ico i (min a.stop (i+a.di*w.length)),a.line q x≤a.rows i w:=by
+ induction w generalizing i with
+ | nil=>
+  rw[List.length_nil,mul_zero,add_zero,Ico_eq_empty_of_le (min_le_right _ _),sum_empty]
+  exact Nat.zero_le _
+ | cons w ws ih=>
+  rw[rows] at hr ⊢
+  have h₁:=ked h ha w i ((Nat.le_add_right _ _).trans_lt hr)
+  have h₂:=ih (i+a.di) ((Nat.le_add_left _ _).trans_lt hr)
+  rw[List.length_cons,Nat.mul_succ,show i+(a.di*ws.length+a.di)=i+a.di+a.di*ws.length by omega]
+  by_cases ht:i+a.di≤a.stop
+  · rw[min_eq_right ht] at h₁
+    rw[←sum_Ico_consecutive _ (Nat.le_add_right i a.di) (le_min ht (Nat.le_add_right _ _))]
+    exact Nat.add_le_add h₁ h₂
+  · rw[min_eq_left (by omega:a.stop≤ i+a.di+a.di*ws.length)]
+    rw[min_eq_left (by omega:a.stop≤ i+a.di)] at h₁
+    exact h₁.trans (Nat.le_add_right _ _)
+def dQz(a:Page)(i j v:ℕ):Prop:=
+ i≤j∧ ∀q,a.Matches q→ ∑x∈Ico i j,a.line q x≤v
+theorem gather(w:List (List ℕ))
+  (ht:a.rows i w≤v∧v<aPM∧0<a.step∧i≤j∧j≤a.stop∧j≤ i+a.di*w.length):
+  a.dQz i j v:=by
+ obtain⟨h,hv,ha,hij,hj,hk⟩:=ht
+ refine⟨hij,fun q hq=>le_trans ?_ ((kfO hq ha w i (h.trans_lt hv)).trans h)⟩
+ apply sum_le_sum_of_subset
+ intro x hx
+ simp only[mem_Ico,lt_min_iff] at hx ⊢
+ omega
+theorem dQz.append(h:a.dQz i j u)(h':a.dQz j k v):a.dQz i k (u+v):=by
+ refine⟨h.1.trans h'.1,fun q hq=> ?_⟩
+ rw[←sum_Ico_consecutive _ h.1 h'.1]
+ exact Nat.add_le_add (h.2 q hq) (h'.2 q hq)
+theorem d06.dLS(h:a.d06 i j v):a.dQz i j v:=by
+ induction h with
+ | gather w ht=>exact Page.gather w ht
+ | append _ _ hl hr=>exact hl.append hr
+end
+section
+variable{a:Page}{q:baG}{i j k u v I₀:ℕ}
+theorem dQz.aEm(h:a.dQz 0 a.stop v)(hv:v<aPM)
+  (hq:a.Matches q)(hi:I₀≤a.stop):
+  ∃b:ℕ→ℕ→ℕ→ℕ,kgy q I₀ a.length b≤v ∧
+   ∀i<I₀, ∀j≤limit q i, ∀m,a.kfd q i j m (if m<a.length then b i j m else 0):=by
+ have hh: ∑x∈range I₀,a.line q x≤v:=by
+  refine le_trans ?_ (h.2 q hq)
+  apply sum_le_sum_of_subset
+  intro x hx
+  exact mem_Ico.mpr ⟨Nat.zero_le _,(mem_range.mp hx).trans_le hi⟩
+ have aKV (i:ℕ) (hi:i<I₀) (j:ℕ) (hj:j≤limit q i):
+   a.gaW q i j 0 (a.least q i j):=by
+  rw[hq.max] at hj
+  have hx:a.line q i≤ ∑x∈range I₀,a.line q x:=
+   single_le_sum (fun _ _=>Nat.zero_le _) (mem_range.mpr hi)
+  have hy:a.least q i j≤a.line q i:=
+   single_le_sum (f:=a.least q i) (fun _ _=>Nat.zero_le _) (mem_range.mpr (Nat.lt_succ_of_le hj))
+  exact kd8 (hy.trans_lt (hx.trans_lt (hh.trans_lt hv)))
+ unfold gaW at aKV
+ choose! b hb hc using aKV
+ refine⟨b,?_,fun i hi j hj m=>hc i hi j hj m (Nat.zero_le _)⟩
+ apply le_trans _ hh
+ apply sum_le_sum
+ intro i hi
+ unfold line
+ rw[←hq.max]
+ exact sum_le_sum fun j hj=>hb i (mem_range.mp hi) j (Nat.le_of_lt_succ (mem_range.mp hj))
+open baw.avW.Mixed baw.avW ProximityPrize.Benchmark
+variable{h J S τ c fee:ℕ}
+structure Within(a:Page) (q:baG) (τ c I₀ fee:ℕ):Prop where
+ dQ2:a.Matches q
+ positive:0<q.A
+ span:0<q.B
+ char:q.dQT<bb9
+ budget:q.A+q.a*(q.dQT+q.dQT/2)≤bb9
+ low:a.lo≤q.b
+ high:q.b≤a.hi
+ bound:I₀≤a.stop
+ active:∀i<I₀,q.b*i<q.B
+ dQY:q.dQS<6*I₀∨q.dQT<I₀∨q.A≤q.a*I₀∨q.B≤q.b*I₀
+ steps:0<a.c
+ agt:0<c
+ af6:τ*a.c≤a.τ*c
+ cost:bb9*a.M+5000*bb9*q.b≤fee*100000000000000
+def dRe(a:Page)(q:baG)(τ t c I₀ v:ℕ):=
+ 1024^2*(t*dQW q I₀+τ*a.cut*dQO q 0 0+c*dRd q)+6*τ*bb9*v
+theorem dQz.dHd(ok:a.dQz 0 a.stop v)(hv:v<aPM)(fit:a.Within q τ c I₀ fee)
+  (hs:36*(a.dRe q τ (2*h) c I₀ v:ℤ) <
+   6*1024^2*baw.avW.Mixed.aaP S q.dQS q.dQT J (q.A-1) (q.B-1) h):
+  ∃b,dQH q τ (2*h) c S J h a.cut I₀ a.length a.M a.τ a.c a.lo a.hi a.top fee b:=by
+ obtain⟨b,hb,hc⟩:=ok.aEm hv fit.dQ2 fit.bound
+ refine⟨b,fit.positive,fit.span,fit.char,fit.budget,fit.low,fit.high,fit.active,fit.dQY,
+  fit.steps,fit.agt,fit.af6,fit.cost,hc,?_⟩
+ have hh:dQ9 q τ (2*h) c a.cut bb9 I₀ a.length b≤a.dRe q τ (2*h) c I₀ v:=
+  Nat.add_le_add_left (Nat.mul_le_mul_left _ hb) _
+ exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left (Int.ofNat_le.mpr hh) (by decide)) hs
+end
+end
+end ahk.Geo.ahm.dRh.Page
+end
+end
+section
+namespace ahk.Geo.ahm.ahl.dQA
+open baw.avW.Mixed.dQE
+theorem qIX:dQV 88021 28892=443663901883923216 :=Kq
+private theorem qIl:hIS 88021 28892 2091702233 5 1 5417 727698742552170226844884824 1708669217819840791308750423180:=
+ hIS.extend (hIS.zero 88021 28892 2091702233 5 1) 5417 727698742552170226844884824 1708669217819840791308750423180 Kq Kq
+private theorem qIm:hIS 88021 28892 2091702233 5 1 5502 734875917667328362462058928 1747855828452197308475220767520:=
+ hIS.extend qIl 85 7177175115158135617174104 39186610632356517166470344340 Kq Kq
+private theorem qIn:hIS 88021 28892 2091702233 5 1 5731 753679507889676106742130468 1853460879054162410681648528388:=
+ hIS.extend qIm 229 18803590222347744280071540 105605050601965102206427760868 Kq Kq
+private theorem qIo:hIS 88021 28892 2091702233 5 1 5769 756725572555177772832176376 1870977207702771830243968653948:=
+ hIS.extend qIn 38 3046064665501666090045908 17516328648609419562320125560 Kq Kq
+private theorem qIp:hIS 88021 28892 2091702233 5 1 5777 757364185894560749711788128 1874664241210685700689669106264:=
+ hIS.extend qIo 8 638613339382976879611752 3687033507913870445700452316 Kq Kq
+private theorem qIq:hIS 88021 28892 2091702233 5 1 5808 759830087236911896552484720 1888949171921772502851060771096:=
+ hIS.extend qIp 31 2465901342351146840696592 14284930711086802161391664832 Kq Kq
+private theorem qIr:hIS 88021 28892 2091702233 5 1 5821 760860054719912514466493424 1894938430217134409070389551104:=
+ hIS.extend qIq 13 1029967483000617914008704 5989258295361906219328780008 Kq Kq
+private theorem qIs:hIS 88021 28892 2091702233 5 1 5848 762991459060396227344227176 1907375151031692848618900838372:=
+ hIS.extend qIr 27 2131404340483712877733752 12436720814558439548511287268 Kq Kq
+private theorem qIt:hIS 88021 28892 2091702233 5 1 5889 766208066750372815703568624 1926253339482922597802378311536:=
+ hIS.extend qIs 41 3216607689976588359341448 18878188451229749183477473164 Kq Kq
+private theorem qIu:hIS 88021 28892 2091702233 5 1 5898 766910937425660839752536496 1930396058387471245837180378092:=
+ hIS.extend qIt 9 702870675288024048967872 4142718904548648034802066556 Kq Kq
+private theorem qIv:hIS 88021 28892 2091702233 5 1 5931 769478261536379827592762148 1945581737936611324043733001368:=
+ hIS.extend qIu 33 2567324110718987840225652 15185679549140078206552623276 Kq Kq
+private theorem qIw:hIS 88021 28892 2091702233 5 1 5965 772107209847591966960890112 1961219990583973650161143735224:=
+ hIS.extend qIv 34 2628948311212139368127964 15638252647362326117410733856 Kq Kq
+private theorem qIx:hIS 88021 28892 2091702233 5 1 5974 772800368075746048744412856 1965358144357709510954551645548:=
+ hIS.extend qIw 9 693158228154081783522744 4138153773735860793407910324 Kq Kq
+private theorem qIy:hIS 88021 28892 2091702233 5 1 6018 776172685394235567257457864 1985580145139646233964909133920:=
+ hIS.extend qIx 44 3372317318489518513045008 20222000781936723010357488372 Kq Kq
+private theorem qIz:hIS 88021 28892 2091702233 5 1 6035 777468327551303754029353860 1993388974688426038497420562092:=
+ hIS.extend qIy 17 1295642157068186771895996 7808829548779804532511428172 Kq Kq
+private theorem qIA:hIS 88021 28892 2091702233 5 1 6064 779669183350462718449602672 2006704123828334147172599610264:=
+ hIS.extend qIz 29 2200855799158964420248812 13315149139908108675179048172 Kq Kq
+private theorem qIB:hIS 88021 28892 2091702233 5 1 6110 783136079705448547123887504 2027808742264621045639233131184:=
+ hIS.extend qIA 46 3466896354985828674284832 21104618436286898466633520920 Kq Kq
+private theorem qIC:hIS 88021 28892 2091702233 5 1 6111 783211119416339405284578960 2028267309937875079859218618800:=
+ hIS.extend qIB 1 75039710890858160691456 458567673254034219985487616 Kq Kq
+private theorem qID:hIS 88021 28892 2091702233 5 1 6144 785679632851787343853246464 2043394318713642971984373881856:=
+ hIS.extend qIC 33 2468513435447938568667504 15127008775767892125155263056 Kq Kq
+private theorem qIE:hIS 88021 28892 2091702233 5 1 6213 790792351457443239708773832 2074985429023448345080534818324:=
+ hIS.extend qID 69 5112718605655895855527368 31591110309805373096160936468 Kq Kq
+private theorem qIF:hIS 88021 28892 2091702233 5 1 6275 795330514625102876411040996 2103323716776060128521051721268:=
+ hIS.extend qIE 62 4538163167659636702267164 28338287752611783440516902944 Kq Kq
+private theorem qIG:hIS 88021 28892 2091702233 5 1 6287 796202793087234554871723792 2108802931984192412053899803208:=
+ hIS.extend qIF 12 872278462131678460682796 5479215208132283532848081940 Kq Kq
+private theorem qIH:hIS 88021 28892 2091702233 5 1 6365 801824849842182347468118672 2144370337160462611069191131184:=
+ hIS.extend qIG 78 5622056754947792596394880 35567405176270199015291327976 Kq Kq
+private theorem qII:hIS 88021 28892 2091702233 5 1 6536 813863364981413759505602328 2222025221109796806413348774940:=
+ hIS.extend qIH 171 12038515139231412037483656 77654883949334195344157643756 Kq Kq
+private theorem qIJ:hIS 88021 28892 2091702233 5 1 6602 818405733553758510297827568 2251865995214734255873488531660:=
+ hIS.extend qII 66 4542368572344750792225240 29840774104937449460139756720 Kq Kq
+private theorem qIK:hIS 88021 28892 2091702233 5 1 6877 836720607995283452412417168 2375285820250938305361141517104:=
+ hIS.extend qIJ 275 18314874441524942114589600 123419825036204049487652985444 Kq Kq
+private theorem qIL:hIS 88021 28892 2091702233 5 1 7027 846302654393504983706258628 2441901448614950082090943936764:=
+ hIS.extend qIK 150 9582046398221531293841460 66615628364011776729802419660 Kq Kq
+private theorem qIM:hIS 88021 28892 2091702233 5 1 7320 864212468963670059828369448 2570360699174371457403756154308:=
+ hIS.extend qIL 293 17909814570165076122110820 128459250559421375312812217544 Kq Kq
+private theorem qIN:hIS 88021 28892 2091702233 5 1 7408 869387454662314606219542960 2608471199553886174297614782136:=
+ hIS.extend qIM 88 5174985698644546391173512 38110500379514716893858627828 Kq Kq
+private theorem qIO:hIS 88021 28892 2091702233 5 1 7480 873552698645791763573798472 2639478988634039649215334049812:=
+ hIS.extend qIN 72 4165243983477157354255512 31007789080153474917719267676 Kq Kq
+private theorem qIP:hIS 88021 28892 2091702233 5 1 7707 886285618406228763447517380 2736161403827115707993512923456:=
+ hIS.extend qIO 227 12732919760436999873718908 96682415193076058778178873644 Kq Kq
+private theorem qIQ:hIS 88021 28892 2091702233 5 1 7716 886778114600010826978292280 2739959533783461510007664241012:=
+ hIS.extend qIP 9 492496193782063530774900 3798129956345802014151317556 Kq Kq
+private theorem qIR:hIS 88021 28892 2091702233 5 1 7791 890846139301041303658883472 2771502595153942448895382643832:=
+ hIS.extend qIQ 75 4068024701030476680591192 31543061370480938887718402820 Kq Kq
+private theorem qIS:hIS 88021 28892 2091702233 5 1 8028 903282930513783374382336528 2869865168973622342726207655664:=
+ hIS.extend qIR 237 12436791212742070723453056 98362573819679893830825011832 Kq Kq
+private theorem qIT:hIS 88021 28892 2091702233 5 1 8454 924089622196888169036960808 3041274254305514427152591421300:=
+ hIS.extend qIS 426 20806691683104794654624280 171409085331892084426383765636 Kq Kq
+private theorem qIU:hIS 88021 28892 2091702233 5 1 8806 939845526958468948478021256 3177218464565693063152451706948:=
+ hIS.extend qIT 352 15755904761580779441060448 135944210260178635999860285648 Kq Kq
+private theorem qIV:hIS 88021 28892 2091702233 5 1 9381 962950613002826049109081128 3387184142057665432375973282148:=
+ hIS.extend qIU 575 23105086044357100631059872 209965677491972369223521575200 Kq Kq
+private theorem qIW:hIS 88021 28892 2091702233 5 1 9772 976906340436837000506035776 3520793494141333388533674235368:=
+ hIS.extend qIV 391 13955727434010951396954648 133609352083667956157700953220 Kq Kq
+private theorem qIf:hIS 88021 28892 2091702233 5 1 10593 1001962844049610736352720144 3775565584371340717375830517536:=
+ hIS.extend qIW 821 25056503612773735846684368 254772090230007328842156282168 Kq Kq
+private theorem qIg:hIS 88021 28892 2091702233 5 1 11034 1013235142564614405778063200 3897411030287485968816843933492:=
+ hIS.extend qIf 441 11272298515003669425343056 121845445916145251441013415956 Kq Kq
+private theorem qIh:hIS 88021 28892 2091702233 5 1 12800 1045337505341309424389521920 4277144979336021215242833880320:=
+ hIS.extend qIg 1766 32102362776695018611458720 379733949048535246425989946828 Kq Kq
+private theorem qIi:hIS 88021 28892 2091702233 5 1 13913 1056747303500608579635918312 4429002871400950802749246512804:=
+ hIS.extend qIh 1113 11409798159299155246396392 151857892064929587506412632484 Kq Kq
+private theorem qIj:hIS 88021 28892 2091702233 5 1 15238 1063636375529776040455825896 4528717948692662114617894983444:=
+ hIS.extend qIi 1325 6889072029167460819907584 99715077291711311868648470640 Kq Kq
+private theorem qIk:hIS 88021 28892 2091702233 5 1 17605 1065539502522892753471140024 4558655868583201072703698690584:=
+ hIS.extend qIj 2367 1903126993116713015314128 29937919890538958085803707140 Kq Kq
+theorem qDo:aaE 88021 28892 2091702233 580000 5 1 1 17605=613454255594694595940557515229416:=hIS.close qIk Kq
+theorem nmN:aaE 88021 28892 2091702233 555000 5 1 2 17605=582257112163039076031075315938832:=hIS.close qIk Kq
+theorem qDx:aaE 88021 28892 2091702233 530000 5 1 3 17605=551059968731383556121593116648248:=hIS.close qIk Kq
+theorem qDH:aaE 88021 28892 2091702233 525000 5 1 4 17605=541173615350185891281533717837664:=hIS.close qIk Kq
+theorem qDS:aaE 88021 28892 2091702233 520000 5 1 5 17605=531287261968988226441474319027080:=hIS.close qIk Kq
+theorem nmR:aaE 88021 28892 2091702233 515000 5 1 6 17605=521400908587790561601414920216496:=hIS.close qIk Kq
+theorem qDZ:aaE 88021 28892 2091702233 510000 5 1 7 17605=511514555206592896761355521405912:=hIS.close qIk Kq
+theorem kUv:aaE 88021 28892 2091702233 507500 5 1 8 17605=504292050581702463804973972655328:=hIS.close qIk Kq
+theorem kWt:aaE 88021 28892 2091702233 505000 5 1 9 17605=497069545956812030848592423904744:=hIS.close qIk Kq
+theorem nmS:aaE 88021 28892 2091702233 502500 5 1 10 17605=489847041331921597892210875154160:=hIS.close qIk Kq
+theorem qDp:aaE 88021 28892 2091702233 500000 5 1 11 17605=482624536707031164935829326403576:=hIS.close qIk Kq
+theorem qDq:aaE 88021 28892 2091702233 470000 5 1 12 17605=446099695762761181258991426992992:=hIS.close qIk Kq
+theorem qDr:aaE 88021 28892 2091702233 440000 5 1 13 17605=409574854818491197582153527582408:=hIS.close qIk Kq
+theorem nmO:aaE 88021 28892 2091702233 410000 5 1 14 17605=373050013874221213905315628171824:=hIS.close qIk Kq
+theorem qDs:aaE 88021 28892 2091702233 380000 5 1 15 17605=336525172929951230228477728761240:=hIS.close qIk Kq
+theorem qDt:aaE 88021 28892 2091702233 370000 5 1 16 17605=321311122036139101621062629830656:=hIS.close qIk Kq
+theorem qDu:aaE 88021 28892 2091702233 360000 5 1 17 17605=306097071142326973013647530900072:=hIS.close qIk Kq
+theorem nmP:aaE 88021 28892 2091702233 350000 5 1 18 17605=290883020248514844406232431969488:=hIS.close qIk Kq
+theorem qDv:aaE 88021 28892 2091702233 340000 5 1 19 17605=275668969354702715798817333038904:=hIS.close qIk Kq
+theorem qDw:aaE 88021 28892 2091702233 320000 5 1 21 15239=245260563246982428538888492067676:=hIS.close qIj Kq
+theorem qDy:aaE 88021 28892 2091702233 320000 5 1 23 13914=236292071077972877020261190045508:=hIS.close qIi Kq
+theorem nmQ:aaE 88021 28892 2091702233 320000 5 1 25 12800=227579377225818485423576167392000:=hIS.close qIh Kq
+theorem qDz:aaE 88021 28892 2091702233 320000 5 1 29 11035=211210325742339516753291749928732:=hIS.close qIg Kq
+theorem qDA:aaE 88021 28892 2091702233 322500 5 1 33 9773=198866109484215930841585287992856:=hIS.close qIW Kq
+theorem qDB:aaE 88021 28892 2091702233 325833 5 1 37 8807=188675604396528169552798386749172:=hIS.close qIU Kq
+theorem qDC:aaE 88021 28892 2091702233 329167 5 1 41 8029=179666460460512015943536054029952:=hIS.close qIS Kq
+theorem qDD:aaE 88021 28892 2091702233 350625 5 1 45 7792=187635310810500196895103798397560:=hIS.close qIR Kq
+theorem qDE:aaE 88021 28892 2091702233 378125 5 1 49 7717=201054957427739479960791220565412:=hIS.close qIQ Kq
+theorem qDF:aaE 88021 28892 2091702233 388000 5 1 53 7321=199085320901662295971008269645676:=hIS.close qIM Kq
+theorem qDG:aaE 88021 28892 2091702233 392000 5 1 57 6878=192603186579847629940082463381072:=hIS.close qIK Kq
+theorem qDI:aaE 88021 28892 2091702233 398750 5 1 61 6537=188984478298641131411644653018660:=hIS.close qII Kq
+theorem qDJ:aaE 88021 28892 2091702233 413750 5 1 65 6366=192370959706772876545436677013040:=hIS.close qIH Kq
+theorem qDK:aaE 88021 28892 2091702233 421250 5 1 67 6288=194110630145056664632102360565064:=hIS.close qIG Kq
+theorem qDL:aaE 88021 28892 2091702233 428750 5 1 69 6214=195878226084760853214579878005644:=hIS.close qIE Kq
+theorem qDM:aaE 88021 28892 2091702233 436250 5 1 71 6145=197671743202923577745088224308224:=hIS.close qID Kq
+theorem qDN:aaE 88021 28892 2091702233 440000 5 1 72 6112=198577646227662332575351001846400:=hIS.close qIC Kq
+theorem qDO:aaE 88021 28892 2091702233 442692 5 1 73 6065=198663909076314649012291734523752:=hIS.close qIA Kq
+theorem qDP:aaE 88021 28892 2091702233 445385 5 1 74 6019=198762740743977786809559594847560:=hIS.close qIy Kq
+theorem qDQ:aaE 88021 28892 2091702233 448077 5 1 75 5975=198872209699447848961658905861812:=hIS.close qIx Kq
+theorem qDR:aaE 88021 28892 2091702233 450769 5 1 76 5932=198992734391309937876838092587844:=hIS.close qIv Kq
+theorem qDT:aaE 88021 28892 2091702233 453462 5 1 77 5890=199124735224572517723788505388016:=hIS.close qIt Kq
+theorem qDU:aaE 88021 28892 2091702233 456154 5 1 78 5849=199266344235763938495704337848088:=hIS.close qIs Kq
+theorem qDV:aaE 88021 28892 2091702233 458846 5 1 79 5809=199418011626488048360287602916536:=hIS.close qIq Kq
+theorem qDW:aaE 88021 28892 2091702233 461538 5 1 80 5770=199579430689749892497899527910448:=hIS.close qIo Kq
+theorem qDX:aaE 88021 28892 2091702233 464231 5 1 81 5732=199751060423745073443792438490680:=hIS.close qIn Kq
+theorem qDY:aaE 88021 28892 2091702233 493000 5 1 91 5418=203266581256614409825431929722620:=hIS.close qIl Kq
+theorem qD0:aaE 88021 28892 2091702233 649600 5 1 1 17605=687615804970287931582148860899816:=hIS.close qIk Kq
+def b0:a9d:=⟨aAv.kWB,qI2,4817,2091702233,1,900,1165,883,0,730,687615804970287931582148860899816,443663901883923216,558996131537598611117428560⟩
+theorem c0:b0.aEg:=⟨qIZ,aAv.qtR.dLS,qD0,qIX,by decide+kernel⟩
+theorem qD1:aaE 88021 28892 2091702233 621600 5 1 2 17605=653222043031063733412253241537232:=hIS.close qIk Kq
+def b1:a9d:=⟨aAv.kUC,qI2,4817,2091702233,1,900,1165,883,0,730,653222043031063733412253241537232,443663901883923216,520940013186242555863589280⟩
+theorem c1:b1.aEg:=⟨qIZ,aAv.nmH.dLS,qD1,qIX,by decide+kernel⟩
+theorem qEc:aaE 88021 28892 2091702233 620100 5 1 3 17605=647065077908696193209342832810648:=hIS.close qIk Kq
+def b2:a9d:=⟨aAv.kUP,qI2,4817,2091702233,1,900,1165,883,0,730,647065077908696193209342832810648,443663901883923216,526206432970070980660986336⟩
+theorem c2:b2.aEg:=⟨qIZ,aAv.quK.dLS,qEc,qIX,by decide+kernel⟩
+theorem qEn:aaE 88021 28892 2091702233 588000 5 1 4 17605=608302604009128134750215539349664:=hIS.close qIk Kq
+def b3:a9d:=⟨aAv.kU4,qI2,4817,2091702233,1,900,1165,883,0,730,608302604009128134750215539349664,443663901883923216,482219152614655418386592640⟩
+theorem c3:b3.aEg:=⟨qIZ,aAv.qvB.dLS,qEn,qIX,by decide+kernel⟩
+theorem qEy:aaE 88021 28892 2091702233 582400 5 1 5 17605=597776926926416734258073456524680:=hIS.close qIk Kq
+def b4:a9d:=⟨aAv.kVi,qI2,4817,2091702233,1,900,1165,883,0,730,597776926926416734258073456524680,443663901883923216,479646754132033925230175712⟩
+theorem c4:b4.aEg:=⟨qIZ,aAv.qv4.dLS,qEy,qIX,by decide+kernel⟩
+theorem qEF:aaE 88021 28892 2091702233 576800 5 1 6 17605=587251249843705333765931373699696:=hIS.close qIk Kq
+def b5:a9d:=⟨aAv.kVy,qI2,4817,2091702233,1,900,1165,883,0,730,587251249843705333765931373699696,443663901883923216,472697896580072386346076672⟩
+theorem c5:b5.aEg:=⟨qIZ,aAv.nmL.dLS,qEF,qIX,by decide+kernel⟩
+theorem qEG:aaE 88021 28892 2091702233 571200 5 1 7 17605=576725572760993933273789290874712:=hIS.close qIk Kq
+def b6:a9d:=⟨aAv.kVO,qI2,4817,2091702233,1,900,1165,883,0,730,576725572760993933273789290874712,443663901883923216,463216292294599521657138240⟩
+theorem c6:b6.aEg:=⟨qIZ,aAv.qxp.dLS,qEG,qIX,by decide+kernel⟩
+theorem qEH:aaE 88021 28892 2091702233 568400 5 1 8 17605=569183406285346632491366400116928:=hIS.close qIk Kq
+def b7:a9d:=⟨aAv.kV3,qI2,4817,2091702233,1,900,1165,883,0,730,569183406285346632491366400116928,443663901883923216,480531069349154018223158016⟩
+theorem c7:b7.aEg:=⟨qIZ,aAv.qxq.dLS,qEH,qIX,by decide+kernel⟩
+theorem qEI:aaE 88021 28892 2091702233 565600 5 1 9 17605=561641239809699331708943509359144:=hIS.close qIk Kq
+def b8:a9d:=⟨aAv.kWj,qI2,4817,2091702233,1,900,1165,883,0,730,561641239809699331708943509359144,443663901883923216,482591815902383069600591208⟩
+theorem c8:b8.aEg:=⟨qIZ,aAv.qxr.dLS,qEI,qIX,by decide+kernel⟩
+theorem qEJ:aaE 88021 28892 2091702233 562800 5 1 10 17605=554099073334052030926520618601360:=hIS.close qIk Kq
+def b9:a9d:=⟨aAv.nmY,qI2,4817,2091702233,1,900,1165,883,0,730,554099073334052030926520618601360,443663901883923216,501305105944714432075570944⟩
+theorem c9:b9.aEg:=⟨qIZ,aAv.nmM.dLS,qEJ,qIX,by decide+kernel⟩
+theorem qD2:aaE 88021 28892 2091702233 500000 5 1 11 17605=482624536707031164935829326403576:=hIS.close qIk Kq
+def b10:a9d:=⟨aAv.qEK,qI2,4817,2091702233,1,900,1165,883,0,730,482624536707031164935829326403576,443663901883923216,381247123617526906986508960⟩
+theorem c10:b10.aEg:=⟨qIZ,aAv.qtS.dLS,qD2,qIX,by decide+kernel⟩
+theorem qD3:aaE 88021 28892 2091702233 470000 5 1 12 17605=446099695762761181258991426992992:=hIS.close qIk Kq
+def b11:a9d:=⟨aAv.qEL,qI2,4817,2091702233,1,900,1165,883,0,730,446099695762761181258991426992992,443663901883923216,343752142946906003016891200⟩
+theorem c11:b11.aEg:=⟨qIZ,aAv.qtT.dLS,qD3,qIX,by decide+kernel⟩
+theorem qD4:aaE 88021 28892 2091702233 492800 5 1 13 17605=465835340551699934965429720849608:=hIS.close qIk Kq
+def b12:a9d:=⟨aAv.qEM,qI2,4817,2091702233,1,900,1165,883,0,730,465835340551699934965429720849608,443663901883923216,442600769231975835893482540⟩
+theorem c12:b12.aEg:=⟨qIZ,aAv.qtU.dLS,qD4,qIX,by decide+kernel⟩
+theorem qD5:aaE 88021 28892 2091702233 459200 5 1 14 17605=425474557398347537376095717352624:=hIS.close qIk Kq
+def b13:a9d:=⟨aAv.nmV,qI2,4817,2091702233,1,900,1165,883,0,730,425474557398347537376095717352624,443663901883923216,404981523626781673867744800⟩
+theorem c13:b13.aEg:=⟨qIZ,aAv.nmI.dLS,qD5,qIX,by decide+kernel⟩
+theorem qD6:aaE 88021 28892 2091702233 425600 5 1 15 17605=385113774244995139786761713855640:=hIS.close qIk Kq
+def b14:a9d:=⟨aAv.qEZ,qI2,4817,2091702233,1,900,1165,883,0,730,385113774244995139786761713855640,443663901883923216,359514680876125660602573060⟩
+theorem c14:b14.aEg:=⟨qIZ,aAv.qt7.dLS,qD6,qIX,by decide+kernel⟩
+theorem qD7:aaE 88021 28892 2091702233 414400 5 1 16 17605=368621075948155539875181246896256:=hIS.close qIk Kq
+def b15:a9d:=⟨aAv.qFa,qI2,4817,2091702233,1,900,1165,883,0,730,368621075948155539875181246896256,443663901883923216,344367211906891214810930688⟩
+theorem c15:b15.aEg:=⟨qIZ,aAv.qui.dLS,qD7,qIX,by decide+kernel⟩
+theorem qD8:aaE 88021 28892 2091702233 403200 5 1 17 17605=352128377651315939963600779936872:=hIS.close qIk Kq
+def b16:a9d:=⟨aAv.qFl,qI2,4817,2091702233,1,900,1165,883,0,730,352128377651315939963600779936872,443663901883923216,354320945741026285431108096⟩
+theorem c16:b16.aEg:=⟨qIZ,aAv.qut.dLS,qD8,qIX,by decide+kernel⟩
+theorem qD9:aaE 88021 28892 2091702233 392000 5 1 18 17605=335635679354476340052020312977488:=hIS.close qIk Kq
+def b17:a9d:=⟨aAv.nmW,qI2,4817,2091702233,1,900,1165,883,0,730,335635679354476340052020312977488,443663901883923216,334053058999691103618185408⟩
+theorem c17:b17.aEg:=⟨qIZ,aAv.nmJ.dLS,qD9,qIX,by decide+kernel⟩
+theorem qEa:aaE 88021 28892 2091702233 380800 5 1 19 17605=319142981057636740140439846018104:=hIS.close qIk Kq
+def b18:a9d:=⟨aAv.qFA,qI2,4817,2091702233,1,900,1165,883,0,730,319142981057636740140439846018104,443663901883923216,353346756834680346072177024⟩
+theorem c18:b18.aEg:=⟨qIZ,aAv.quI.dLS,qEa,qIX,by decide+kernel⟩
+theorem qEb:aaE 88021 28892 2091702233 320000 5 1 21 15239=245260563246982428538888492067676:=hIS.close qIj Kq
+def b19:a9d:=⟨aAv.qFB,qI2,4817,2091702233,1,900,1165,883,0,730,245260563246982428538888492067676,443663901883923216,259872449734385156429583488⟩
+theorem c19:b19.aEg:=⟨qIZ,aAv.quJ.dLS,qEb,qIX,by decide+kernel⟩
+theorem qEd:aaE 88021 28892 2091702233 320000 5 1 23 13914=236292071077972877020261190045508:=hIS.close qIi Kq
+def b20:a9d:=⟨aAv.qFC,qI2,4817,2091702233,1,900,1165,883,0,730,236292071077972877020261190045508,443663901883923216,270043554677235849481536640⟩
+theorem c20:b20.aEg:=⟨qIZ,aAv.dFK.dLS,qEd,qIX,by decide+kernel⟩
+theorem qEe:aaE 88021 28892 2091702233 320000 5 1 25 12800=227579377225818485423576167392000:=hIS.close qIh Kq
+def b21:a9d:=⟨aAv.nmX,qI2,4817,2091702233,1,900,1165,883,0,730,227579377225818485423576167392000,443663901883923216,274632403952521387996975680⟩
+theorem c21:b21.aEg:=⟨qIZ,aAv.nmK.dLS,qEe,qIX,by decide+kernel⟩
+theorem qEf:aaE 88021 28892 2091702233 307200 5 1 29 10594=198311583745271537403656543228256:=hIS.close qIf Kq
+def b22:a9d:=⟨aAv.qFD,qI2,4817,2091702233,1,900,1165,883,0,730,198311583745271537403656543228256,443663901883923216,282759861057996925260506880⟩
+theorem c22:b22.aEg:=⟨qIZ,aAv.quL.dLS,qEf,qIX,by decide+kernel⟩
+theorem qEg:aaE 88021 28892 2091702233 309600 5 1 33 9382=186352433097771985535764398917916:=hIS.close qIV Kq
+def b23:a9d:=⟨aAv.qFE,qI2,4817,2091702233,1,900,1165,883,0,730,186352433097771985535764398917916,443663901883923216,304964375125652829127207680⟩
+theorem c23:b23.aEg:=⟨qIZ,aAv.quM.dLS,qEg,qIX,by decide+kernel⟩
+theorem qEh:aaE 88021 28892 2091702233 312800 5 1 37 8455=176528086413882585470115458154300:=hIS.close qIT Kq
+def b24:a9d:=⟨aAv.qFF,qI2,4817,2091702233,1,900,1165,883,0,730,176528086413882585470115458154300,443663901883923216,349601395411336865278651392⟩
+theorem c24:b24.aEg:=⟨qIZ,aAv.quN.dLS,qEh,qIX,by decide+kernel⟩
+theorem qEi:aaE 88021 28892 2091702233 316000 5 1 41 7708=167883637859456545221681462218304:=hIS.close qIP Kq
+def b25:a9d:=⟨aAv.qFG,qI2,4817,2091702233,1,900,1165,883,0,730,167883637859456545221681462218304,443663901883923216,300037542406257306405500928⟩
+theorem c25:b25.aEg:=⟨qIZ,aAv.quO.dLS,qEi,qIX,by decide+kernel⟩
+theorem qEj:aaE 88021 28892 2091702233 336600 5 1 45 7480=175261283875641723404250533433660:=hIS.close qIO Kq
+def b26:a9d:=⟨aAv.qFL,qI2,4817,2091702233,1,900,1165,883,0,730,175261283875641723404250533433660,443663901883923216,399312811989878184166067200⟩
+theorem c26:b26.aEg:=⟨qIZ,aAv.quT.dLS,qEj,qIX,by decide+kernel⟩
+theorem qEk:aaE 88021 28892 2091702233 363000 5 1 49 7409=187772557264279779517110970155336:=hIS.close qIN Kq
+def b27:a9d:=⟨aAv.qFW,qI2,4817,2091702233,1,900,1165,883,0,730,187772557264279779517110970155336,443663901883923216,410452776494773988914197760⟩
+theorem c27:b27.aEg:=⟨qIZ,aAv.qu4.dLS,qEk,qIX,by decide+kernel⟩
+theorem qEl:aaE 88021 28892 2091702233 372480 5 1 53 7028=185810035931900381980087185108948:=hIS.close qIL Kq
+def b28:a9d:=⟨aAv.qF7,qI2,4817,2091702233,1,900,1165,883,0,730,185810035931900381980087185108948,443663901883923216,437121717817570343589513728⟩
+theorem c28:b28.aEg:=⟨qIZ,aAv.qvf.dLS,qEl,qIX,by decide+kernel⟩
+theorem qEm:aaE 88021 28892 2091702233 376320 5 1 57 6603=179626083923710550010489624085140:=hIS.close qIJ Kq
+def b29:a9d:=⟨aAv.qGi,qI2,4817,2091702233,1,900,1165,883,0,730,179626083923710550010489624085140,443663901883923216,444431203446238909487175360⟩
+theorem c29:b29.aEg:=⟨qIZ,aAv.qvq.dLS,qEm,qIX,by decide+kernel⟩
+theorem qEo:aaE 88021 28892 2091702233 382800 5 1 61 6276=176149774275149713250362338271452:=hIS.close qIF Kq
+def b30:a9d:=⟨aAv.qGt,qI2,4817,2091702233,1,900,1165,883,0,730,176149774275149713250362338271452,443663901883923216,489454483475987428423014400⟩
+theorem c30:b30.aEg:=⟨qIZ,aAv.qvC.dLS,qEo,qIX,by decide+kernel⟩
+theorem qEp:aaE 88021 28892 2091702233 397200 5 1 65 6111=179254082611803794951057963061840:=hIS.close qIB Kq
+def b31:a9d:=⟨aAv.qGw,qI2,4817,2091702233,1,900,1165,883,0,730,179254082611803794951057963061840,443663901883923216,509852867178234259727684864⟩
+theorem c31:b31.aEg:=⟨qIZ,aAv.qvF.dLS,qEp,qIX,by decide+kernel⟩
+theorem qEq:aaE 88021 28892 2091702233 404400 5 1 67 6036=180851130357622693550143523323836:=hIS.close qIz Kq
+def b32:a9d:=⟨aAv.qGx,qI2,4817,2091702233,1,900,1165,883,0,730,180851130357622693550143523323836,443663901883923216,507026793713280555899271168⟩
+theorem c32:b32.aEg:=⟨qIZ,aAv.qvG.dLS,qEq,qIX,by decide+kernel⟩
+theorem qEr:aaE 88021 28892 2091702233 411600 5 1 69 5966=182475148222974671739983452368744:=hIS.close qIw Kq
+def b33:a9d:=⟨aAv.qGy,qI2,4817,2091702233,1,900,1165,883,0,730,182475148222974671739983452368744,443663901883923216,510453604862588323821589504⟩
+theorem c33:b33.aEg:=⟨qIZ,aAv.qvH.dLS,qEr,qIX,by decide+kernel⟩
+theorem qEs:aaE 88021 28892 2091702233 418800 5 1 71 5899=184124180448356301233922477680268:=hIS.close qIu Kq
+def b34:a9d:=⟨aAv.qGz,qI2,4817,2091702233,1,900,1165,883,0,730,184124180448356301233922477680268,443663901883923216,521826602540175409948339968⟩
+theorem c34:b34.aEg:=⟨qIZ,aAv.qvI.dLS,qEs,qIX,by decide+kernel⟩
+theorem qEt:aaE 88021 28892 2091702233 440000 5 1 72 6112=198577646227662332575351001846400:=hIS.close qIC Kq
+def b35:a9d:=⟨aAv.qGA,qI2,4817,2091702233,1,900,1165,883,0,730,198577646227662332575351001846400,443663901883923216,655962341118334560731528192⟩
+theorem c35:b35.aEg:=⟨qIZ,aAv.qvJ.dLS,qEt,qIX,by decide+kernel⟩
+theorem qEu:aaE 88021 28892 2091702233 424984 5 1 73 5822=185022844089236488185889804074624:=hIS.close qIr Kq
+def b36:a9d:=⟨aAv.qGB,qI2,4817,2091702233,1,900,1165,883,0,730,185022844089236488185889804074624,443663901883923216,518165593696372086758210560⟩
+theorem c36:b36.aEg:=⟨qIZ,aAv.qvK.dLS,qEu,qIX,by decide+kernel⟩
+theorem qEv:aaE 88021 28892 2091702233 427570 5 1 74 5778=185101051113346597903233736025424:=hIS.close qIp Kq
+def b37:a9d:=⟨aAv.qGC,qI2,4817,2091702233,1,900,1165,883,0,730,185101051113346597903233736025424,443663901883923216,520459195267245789997327872⟩
+theorem c37:b37.aEg:=⟨qIZ,aAv.qvL.dLS,qEv,qIX,by decide+kernel⟩
+theorem qEw:aaE 88021 28892 2091702233 448077 5 1 75 5975=198872209699447848961658905861812:=hIS.close qIx Kq
+def b38:a9d:=⟨aAv.qGD,qI2,4817,2091702233,1,900,1165,883,0,730,198872209699447848961658905861812,443663901883923216,644597093192075825752275744⟩
+theorem c38:b38.aEg:=⟨qIZ,aAv.qvM.dLS,qEw,qIX,by decide+kernel⟩
+theorem qEx:aaE 88021 28892 2091702233 450769 5 1 76 5932=198992734391309937876838092587844:=hIS.close qIv Kq
+def b39:a9d:=⟨aAv.qGK,qI2,4817,2091702233,1,900,1165,883,0,730,198992734391309937876838092587844,443663901883923216,640040551793576007116297024⟩
+theorem c39:b39.aEg:=⟨qIZ,aAv.qvT.dLS,qEx,qIX,by decide+kernel⟩
+theorem qEz:aaE 88021 28892 2091702233 453462 5 1 77 5890=199124735224572517723788505388016:=hIS.close qIt Kq
+def b40:a9d:=⟨aAv.qGV,qI2,4817,2091702233,1,900,1165,883,0,730,199124735224572517723788505388016,443663901883923216,643990484669473777480880576⟩
+theorem c40:b40.aEg:=⟨qIZ,aAv.qv5.dLS,qEz,qIX,by decide+kernel⟩
+theorem qEA:aaE 88021 28892 2091702233 456154 5 1 78 5849=199266344235763938495704337848088:=hIS.close qIs Kq
+def b41:a9d:=⟨aAv.qG6,qI2,4817,2091702233,1,900,1165,883,0,730,199266344235763938495704337848088,443663901883923216,641771582205515265426756288⟩
+theorem c41:b41.aEg:=⟨qIZ,aAv.qwg.dLS,qEA,qIX,by decide+kernel⟩
+theorem qEB:aaE 88021 28892 2091702233 458846 5 1 79 5809=199418011626488048360287602916536:=hIS.close qIq Kq
+def b42:a9d:=⟨aAv.qHh,qI2,4817,2091702233,1,900,1165,883,0,730,199418011626488048360287602916536,443663901883923216,636773172546924368611268224⟩
+theorem c42:b42.aEg:=⟨qIZ,aAv.qwr.dLS,qEB,qIX,by decide+kernel⟩
+theorem qEC:aaE 88021 28892 2091702233 461538 5 1 80 5770=199579430689749892497899527910448:=hIS.close qIo Kq
+def b43:a9d:=⟨aAv.qHs,qI2,4817,2091702233,1,900,1165,883,0,730,199579430689749892497899527910448,443663901883923216,630973868798764156000755200⟩
+theorem c43:b43.aEg:=⟨qIZ,aAv.qwC.dLS,qEC,qIX,by decide+kernel⟩
+theorem qED:aaE 88021 28892 2091702233 445662 5 1 81 5502=185929949114828910685073223801216:=hIS.close qIm Kq
+def b44:a9d:=⟨aAv.qHt,qI2,4817,2091702233,1,900,1165,883,0,980,185929949114828910685073223801216,443663901883923216,572816295836452091631763776⟩
+theorem c44:b44.aEg:=⟨qIZ,aAv.qwD.dLS,qED,qIX,by decide+kernel⟩
+theorem qEE:aaE 88021 28892 2091702233 493000 5 1 91 5418=203266581256614409825431929722620:=hIS.close qIl Kq
+def b45:a9d:=⟨aAv.qHu,qI2,4817,2091702233,1,900,1165,883,0,980,203266581256614409825431929722620,443663901883923216,733408640246430594747528192⟩
+theorem c45:b45.aEg:=⟨qIZ,aAv.qwE.dLS,qEE,qIX,by decide+kernel⟩
+theorem kDD:dQB 1165 1336 883 0 730 980 1 900:=
+ ⟨(Row.extend 28 (Row.extend 11 (Row.extend 5 (Row.extend 2 (Row.extend 1 (Row.single c0) (Row.single c1)) (Row.extend 3 (Row.single c2) (Row.extend 4 (Row.single c3) (Row.single c4)))) (Row.extend 8 (Row.extend 6 (Row.single c5) (Row.extend 7 (Row.single c6) (Row.single c7))) (Row.extend 9 (Row.single c8) (Row.extend 10 (Row.single c9) (Row.single c10))))) (Row.extend 16 (Row.extend 13 (Row.extend 12 (Row.single c11) (Row.single c12)) (Row.extend 14 (Row.single c13) (Row.extend 15 (Row.single c14) (Row.single c15)))) (Row.extend 20 (Row.extend 17 (Row.single c16) (Row.extend 18 (Row.single c17) (Row.single c18))) (Row.extend 22 (Row.single c19) (Row.extend 24 (Row.single c20) (Row.single c21)))))) (Row.extend 68 (Row.extend 48 (Row.extend 36 (Row.extend 32 (Row.single c22) (Row.single c23)) (Row.extend 40 (Row.single c24) (Row.extend 44 (Row.single c25) (Row.single c26)))) (Row.extend 60 (Row.extend 52 (Row.single c27) (Row.extend 56 (Row.single c28) (Row.single c29))) (Row.extend 64 (Row.single c30) (Row.extend 66 (Row.single c31) (Row.single c32))))) (Row.extend 74 (Row.extend 71 (Row.extend 70 (Row.single c33) (Row.single c34)) (Row.extend 72 (Row.single c35) (Row.extend 73 (Row.single c36) (Row.single c37)))) (Row.extend 77 (Row.extend 75 (Row.single c38) (Row.extend 76 (Row.single c39) (Row.single c40))) (Row.extend 78 (Row.single c41) (Row.extend 79 (Row.single c42) (Row.single c43))))))),
+  (Row.extend 90 (Row.single c44) (Row.single c45))⟩
+def qxs:a9d:=⟨aAv.qEN,qI2,4817,2091702233,1,900,970,820,21,785,613454255594694595940557515229416,443663901883923216,454132356629160449561952324⟩
+theorem qAq:qxs.aEg:=⟨qIZ,aAv.qtV.dLS,qDo,qIX,by decide+kernel⟩
+def qxt:a9d:=⟨aAv.qEO,qI2,4817,2091702233,1,900,970,820,21,785,582257112163039076031075315938832,443663901883923216,408468545998234562000222464⟩
+theorem qAr:qxt.aEg:=⟨qIZ,aAv.qtW.dLS,nmN,qIX,by decide+kernel⟩
+def qxu:a9d:=⟨aAv.qEP,qI2,4817,2091702233,1,900,970,820,21,785,551059968731383556121593116648248,443663901883923216,374369051949397594371043536⟩
+theorem qAs:qxu.aEg:=⟨qIZ,aAv.qtX.dLS,qDx,qIX,by decide+kernel⟩
+def qxv:a9d:=⟨aAv.qEQ,qI2,4817,2091702233,1,900,970,820,21,785,541173615350185891281533717837664,443663901883923216,370913458401733125893548800⟩
+theorem qAt:qxv.aEg:=⟨qIZ,aAv.qtY.dLS,qDH,qIX,by decide+kernel⟩
+def qxw:a9d:=⟨aAv.qER,qI2,4817,2091702233,1,900,970,820,21,785,531287261968988226441474319027080,443663901883923216,358406280484196055204796896⟩
+theorem qAu:qxw.aEg:=⟨qIZ,aAv.qtZ.dLS,qDS,qIX,by decide+kernel⟩
+def qxx:a9d:=⟨aAv.qES,qI2,4817,2091702233,1,900,970,820,21,785,521400908587790561601414920216496,443663901883923216,345632013232630761051857856⟩
+theorem qAv:qxx.aEg:=⟨qIZ,aAv.qt0.dLS,nmR,qIX,by decide+kernel⟩
+def qxy:a9d:=⟨aAv.qET,qI2,4817,2091702233,1,900,970,820,21,785,511514555206592896761355521405912,443663901883923216,341905428893777586542048256⟩
+theorem qAw:qxy.aEg:=⟨qIZ,aAv.qt1.dLS,qDZ,qIX,by decide+kernel⟩
+def qxz:a9d:=⟨aAv.qEU,qI2,4817,2091702233,1,900,970,820,21,785,504292050581702463804973972655328,443663901883923216,362409232949525256082805952⟩
+theorem qAx:qxz.aEg:=⟨qIZ,aAv.qt2.dLS,kUv,qIX,by decide+kernel⟩
+def qxA:a9d:=⟨aAv.qEV,qI2,4817,2091702233,1,900,970,820,21,785,497069545956812030848592423904744,443663901883923216,384546089242617683166063680⟩
+theorem qAy:qxA.aEg:=⟨qIZ,aAv.qt3.dLS,kWt,qIX,by decide+kernel⟩
+def qxB:a9d:=⟨aAv.qEW,qI2,4817,2091702233,1,900,970,820,21,785,489847041331921597892210875154160,443663901883923216,367165092048031853797835520⟩
+theorem qAz:qxB.aEg:=⟨qIZ,aAv.qt4.dLS,nmS,qIX,by decide+kernel⟩
+def qxC:a9d:=⟨aAv.qEX,qI2,4817,2091702233,1,900,970,820,21,785,482624536707031164935829326403576,443663901883923216,387563473118323301972859008⟩
+theorem qAA:qxC.aEg:=⟨qIZ,aAv.qt5.dLS,qDp,qIX,by decide+kernel⟩
+def qxD:a9d:=⟨aAv.qEY,qI2,4817,2091702233,1,900,970,820,21,785,446099695762761181258991426992992,443663901883923216,349316454221429284290930480⟩
+theorem qAB:qxD.aEg:=⟨qIZ,aAv.qt6.dLS,qDq,qIX,by decide+kernel⟩
+def qxE:a9d:=⟨aAv.qE0,qI2,4817,2091702233,1,900,970,820,21,785,409574854818491197582153527582408,443663901883923216,317287487273947147290942848⟩
+theorem qAC:qxE.aEg:=⟨qIZ,aAv.qt8.dLS,qDr,qIX,by decide+kernel⟩
+def qxF:a9d:=⟨aAv.qE1,qI2,4817,2091702233,1,900,970,820,21,785,373050013874221213905315628171824,443663901883923216,277866226680429197070700416⟩
+theorem qAD:qxF.aEg:=⟨qIZ,aAv.qt9.dLS,nmO,qIX,by decide+kernel⟩
+def qxG:a9d:=⟨aAv.qE2,qI2,4817,2091702233,1,900,970,820,21,785,336525172929951230228477728761240,443663901883923216,241430940589797420211534720⟩
+theorem qAE:qxG.aEg:=⟨qIZ,aAv.qua.dLS,qDs,qIX,by decide+kernel⟩
+def qxH:a9d:=⟨aAv.qE3,qI2,4817,2091702233,1,900,970,820,21,785,321311122036139101621062629830656,443663901883923216,242566153165580355690139200⟩
+theorem qAF:qxH.aEg:=⟨qIZ,aAv.qub.dLS,qDt,qIX,by decide+kernel⟩
+def qxI:a9d:=⟨aAv.qE4,qI2,4817,2091702233,1,900,970,820,21,785,306097071142326973013647530900072,443663901883923216,244413353717293380726314520⟩
+theorem qAG:qxI.aEg:=⟨qIZ,aAv.quc.dLS,qDu,qIX,by decide+kernel⟩
+def qxJ:a9d:=⟨aAv.qE5,qI2,4817,2091702233,1,900,970,820,21,785,290883020248514844406232431969488,443663901883923216,246649065686272659828919200⟩
+theorem qAH:qxJ.aEg:=⟨qIZ,aAv.qud.dLS,nmP,qIX,by decide+kernel⟩
+def qxK:a9d:=⟨aAv.qE6,qI2,4817,2091702233,1,900,970,820,21,785,275668969354702715798817333038904,443663901883923216,243113494005739607049817992⟩
+theorem qAI:qxK.aEg:=⟨qIZ,aAv.que.dLS,qDv,qIX,by decide+kernel⟩
+def qxL:a9d:=⟨aAv.qE7,qI2,4817,2091702233,1,900,970,820,21,785,245260563246982428538888492067676,443663901883923216,236216330674043738441658368⟩
+theorem qAJ:qxL.aEg:=⟨qIZ,aAv.quf.dLS,qDw,qIX,by decide+kernel⟩
+def qxM:a9d:=⟨aAv.qE8,qI2,4817,2091702233,1,900,970,820,21,785,236292071077972877020261190045508,443663901883923216,266446362488569753374102528⟩
+theorem qAK:qxM.aEg:=⟨qIZ,aAv.qug.dLS,qDy,qIX,by decide+kernel⟩
+def qxN:a9d:=⟨aAv.qE9,qI2,4817,2091702233,1,900,970,820,21,785,227579377225818485423576167392000,443663901883923216,291763753495528385631232000⟩
+theorem qAL:qxN.aEg:=⟨qIZ,aAv.quh.dLS,nmQ,qIX,by decide+kernel⟩
+def qxO:a9d:=⟨aAv.qFb,qI2,4817,2091702233,1,900,970,820,21,785,211210325742339516753291749928732,443663901883923216,328179555022005868956001280⟩
+theorem qAM:qxO.aEg:=⟨qIZ,aAv.quj.dLS,qDz,qIX,by decide+kernel⟩
+def qxP:a9d:=⟨aAv.qFc,qI2,4817,2091702233,1,900,970,820,21,785,198866109484215930841585287992856,443663901883923216,284675611775795373575458368⟩
+theorem qAN:qxP.aEg:=⟨qIZ,aAv.quk.dLS,qDA,qIX,by decide+kernel⟩
+def qxQ:a9d:=⟨aAv.qFd,qI2,4817,2091702233,1,900,970,820,21,785,188675604396528169552798386749172,443663901883923216,310198259325148438491679456⟩
+theorem qAO:qxQ.aEg:=⟨qIZ,aAv.qul.dLS,qDB,qIX,by decide+kernel⟩
+def qxR:a9d:=⟨aAv.qFe,qI2,4817,2091702233,1,900,970,820,21,785,179666460460512015943536054029952,443663901883923216,414392653424086025127069696⟩
+theorem qAP:qxR.aEg:=⟨qIZ,aAv.qum.dLS,qDC,qIX,by decide+kernel⟩
+def qxS:a9d:=⟨aAv.qFf,qI2,4817,2091702233,1,900,970,820,21,785,187635310810500196895103798397560,443663901883923216,441617808546884476381342464⟩
+theorem qAQ:qxS.aEg:=⟨qIZ,aAv.qun.dLS,qDD,qIX,by decide+kernel⟩
+def qxT:a9d:=⟨aAv.qFg,qI2,4817,2091702233,1,900,970,820,21,785,201054957427739479960791220565412,443663901883923216,458070885206914459501891584⟩
+theorem qAR:qxT.aEg:=⟨qIZ,aAv.quo.dLS,qDE,qIX,by decide+kernel⟩
+def qxU:a9d:=⟨aAv.qFh,qI2,4817,2091702233,1,900,970,820,21,785,199085320901662295971008269645676,443663901883923216,475950988205677252415312640⟩
+theorem qAS:qxU.aEg:=⟨qIZ,aAv.qup.dLS,qDF,qIX,by decide+kernel⟩
+def qxV:a9d:=⟨aAv.qFi,qI2,4817,2091702233,1,900,970,820,21,785,192603186579847629940082463381072,443663901883923216,539316782805096195182055424⟩
+theorem qAT:qxV.aEg:=⟨qIZ,aAv.quq.dLS,qDG,qIX,by decide+kernel⟩
+def qxW:a9d:=⟨aAv.qFj,qI2,4817,2091702233,1,900,970,820,21,785,188984478298641131411644653018660,443663901883923216,518061227080237333645075200⟩
+theorem qAU:qxW.aEg:=⟨qIZ,aAv.qur.dLS,qDI,qIX,by decide+kernel⟩
+def qxX:a9d:=⟨aAv.qFk,qI2,4817,2091702233,1,900,970,820,21,785,192370959706772876545436677013040,443663901883923216,561844449089504844013830144⟩
+theorem qAV:qxX.aEg:=⟨qIZ,aAv.qus.dLS,qDJ,qIX,by decide+kernel⟩
+def qxY:a9d:=⟨aAv.qFm,qI2,4817,2091702233,1,900,970,820,21,785,194110630145056664632102360565064,443663901883923216,579424827723906929648121152⟩
+theorem qAW:qxY.aEg:=⟨qIZ,aAv.quu.dLS,qDK,qIX,by decide+kernel⟩
+def qxZ:a9d:=⟨aAv.qFn,qI2,4817,2091702233,1,900,970,820,21,785,195878226084760853214579878005644,443663901883923216,581512022678953897577076928⟩
+theorem qAX:qxZ.aEg:=⟨qIZ,aAv.quv.dLS,qDL,qIX,by decide+kernel⟩
+def qx0:a9d:=⟨aAv.qFo,qI2,4817,2091702233,1,900,970,820,21,785,197671743202923577745088224308224,443663901883923216,595500027669163632524326080⟩
+theorem qAY:qx0.aEg:=⟨qIZ,aAv.quw.dLS,qDM,qIX,by decide+kernel⟩
+def qx1:a9d:=⟨aAv.qFp,qI2,4817,2091702233,1,900,970,820,21,785,198577646227662332575351001846400,443663901883923216,589169548110584161840156672⟩
+theorem qAZ:qx1.aEg:=⟨qIZ,aAv.qux.dLS,qDN,qIX,by decide+kernel⟩
+def qx2:a9d:=⟨aAv.qFq,qI2,4817,2091702233,1,900,970,820,21,785,198663909076314649012291734523752,443663901883923216,595809702292887902511936640⟩
+theorem qA0:qx2.aEg:=⟨qIZ,aAv.quy.dLS,qDO,qIX,by decide+kernel⟩
+def qx3:a9d:=⟨aAv.qFr,qI2,4817,2091702233,1,900,970,820,21,785,198762740743977786809559594847560,443663901883923216,556837347245742296066069568⟩
+theorem qA1:qx3.aEg:=⟨qIZ,aAv.quz.dLS,qDP,qIX,by decide+kernel⟩
+def qx4:a9d:=⟨aAv.qFs,qI2,4817,2091702233,1,900,970,820,21,785,198872209699447848961658905861812,443663901883923216,549185602306696210028169072⟩
+theorem qA2:qx4.aEg:=⟨qIZ,aAv.quA.dLS,qDQ,qIX,by decide+kernel⟩
+def qx5:a9d:=⟨aAv.qFt,qI2,4817,2091702233,1,900,970,820,21,785,198992734391309937876838092587844,443663901883923216,584785167005954950972257920⟩
+theorem qA3:qx5.aEg:=⟨qIZ,aAv.quB.dLS,qDR,qIX,by decide+kernel⟩
+def qx6:a9d:=⟨aAv.qFu,qI2,4817,2091702233,1,900,970,820,21,785,199124735224572517723788505388016,443663901883923216,575980122492347340818947968⟩
+theorem qA4:qx6.aEg:=⟨qIZ,aAv.quC.dLS,qDT,qIX,by decide+kernel⟩
+def qx7:a9d:=⟨aAv.qFv,qI2,4817,2091702233,1,900,970,820,21,785,199266344235763938495704337848088,443663901883923216,563845874639047249644813824⟩
+theorem qA5:qx7.aEg:=⟨qIZ,aAv.quD.dLS,qDU,qIX,by decide+kernel⟩
+def qx8:a9d:=⟨aAv.qFw,qI2,4817,2091702233,1,900,970,820,21,785,199418011626488048360287602916536,443663901883923216,562163479008286407822203904⟩
+theorem qA6:qx8.aEg:=⟨qIZ,aAv.quE.dLS,qDV,qIX,by decide+kernel⟩
+def qx9:a9d:=⟨aAv.qFx,qI2,4817,2091702233,1,900,970,820,21,785,199579430689749892497899527910448,443663901883923216,637340244552214616066098176⟩
+theorem qA7:qx9.aEg:=⟨qIZ,aAv.quF.dLS,qDW,qIX,by decide+kernel⟩
+def qya:a9d:=⟨aAv.qFy,qI2,4817,2091702233,1,900,970,820,21,1050,199751060423745073443792438490680,443663901883923216,444980716171078238028658176⟩
+theorem qA8:qya.aEg:=⟨qIZ,aAv.quG.dLS,qDX,qIX,by decide+kernel⟩
+def qyb:a9d:=⟨aAv.qFz,qI2,4817,2091702233,1,900,970,820,21,1050,203266581256614409825431929722620,443663901883923216,619235669468319888020544000⟩
+theorem qA9:qyb.aEg:=⟨qIZ,aAv.quH.dLS,qDY,qIX,by decide+kernel⟩
+theorem kDE:dQB 970 1336 820 21 785 1050 1 900:=
+ ⟨(Row.extend 28 (Row.extend 11 (Row.extend 5 (Row.extend 2 (Row.extend 1 (Row.single qAq) (Row.single qAr)) (Row.extend 3 (Row.single qAs) (Row.extend 4 (Row.single qAt) (Row.single qAu)))) (Row.extend 8 (Row.extend 6 (Row.single qAv) (Row.extend 7 (Row.single qAw) (Row.single qAx))) (Row.extend 9 (Row.single qAy) (Row.extend 10 (Row.single qAz) (Row.single qAA))))) (Row.extend 16 (Row.extend 13 (Row.extend 12 (Row.single qAB) (Row.single qAC)) (Row.extend 14 (Row.single qAD) (Row.extend 15 (Row.single qAE) (Row.single qAF)))) (Row.extend 20 (Row.extend 17 (Row.single qAG) (Row.extend 18 (Row.single qAH) (Row.single qAI))) (Row.extend 22 (Row.single qAJ) (Row.extend 24 (Row.single qAK) (Row.single qAL)))))) (Row.extend 68 (Row.extend 48 (Row.extend 36 (Row.extend 32 (Row.single qAM) (Row.single qAN)) (Row.extend 40 (Row.single qAO) (Row.extend 44 (Row.single qAP) (Row.single qAQ)))) (Row.extend 60 (Row.extend 52 (Row.single qAR) (Row.extend 56 (Row.single qAS) (Row.single qAT))) (Row.extend 64 (Row.single qAU) (Row.extend 66 (Row.single qAV) (Row.single qAW))))) (Row.extend 74 (Row.extend 71 (Row.extend 70 (Row.single qAX) (Row.single qAY)) (Row.extend 72 (Row.single qAZ) (Row.extend 73 (Row.single qA0) (Row.single qA1)))) (Row.extend 77 (Row.extend 75 (Row.single qA2) (Row.extend 76 (Row.single qA3) (Row.single qA4))) (Row.extend 78 (Row.single qA5) (Row.extend 79 (Row.single qA6) (Row.single qA7))))))),
+  (Row.extend 90 (Row.single qA8) (Row.single qA9))⟩
+def qyc:a9d:=⟨aAv.qFH,qI2,4817,2091702233,1,900,970,0,50,785,613454255594694595940557515229416,443663901883923216,488271228495173104487769108⟩
+theorem qBa:qyc.aEg:=⟨qIZ,aAv.quP.dLS,qDo,qIX,by decide+kernel⟩
+def qyd:a9d:=⟨aAv.qFI,qI2,4817,2091702233,1,900,970,0,50,785,582257112163039076031075315938832,443663901883923216,442715087363310609846113728⟩
+theorem qBb:qyd.aEg:=⟨qIZ,aAv.quQ.dLS,nmN,qIX,by decide+kernel⟩
+def qye:a9d:=⟨aAv.qFJ,qI2,4817,2091702233,1,900,970,0,50,785,551059968731383556121593116648248,443663901883923216,406294056631519918613055360⟩
+theorem qBc:qye.aEg:=⟨qIZ,aAv.quR.dLS,qDx,qIX,by decide+kernel⟩
+def qyf:a9d:=⟨aAv.qFK,qI2,4817,2091702233,1,900,970,0,50,785,541173615350185891281533717837664,443663901883923216,398241171304595097328166240⟩
+theorem qBd:qyf.aEg:=⟨qIZ,aAv.quS.dLS,qDH,qIX,by decide+kernel⟩
+def qyg:a9d:=⟨aAv.qFM,qI2,4817,2091702233,1,900,970,0,50,785,531287261968988226441474319027080,443663901883923216,383764447316326586390432505⟩
+theorem qBe:qyg.aEg:=⟨qIZ,aAv.quU.dLS,qDS,qIX,by decide+kernel⟩
+def qyh:a9d:=⟨aAv.qFN,qI2,4817,2091702233,1,900,970,0,50,785,521400908587790561601414920216496,443663901883923216,367440551769569514355772420⟩
+theorem qBf:qyh.aEg:=⟨qIZ,aAv.quV.dLS,nmR,qIX,by decide+kernel⟩
+def qyi:a9d:=⟨aAv.qFO,qI2,4817,2091702233,1,900,970,0,50,785,511514555206592896761355521405912,443663901883923216,364338936462876315118488144⟩
+theorem qBg:qyi.aEg:=⟨qIZ,aAv.quW.dLS,qDZ,qIX,by decide+kernel⟩
+def qyj:a9d:=⟨aAv.qFP,qI2,4817,2091702233,1,900,970,0,50,785,504292050581702463804973972655328,443663901883923216,379882706229044807767496640⟩
+theorem qBh:qyj.aEg:=⟨qIZ,aAv.quX.dLS,kUv,qIX,by decide+kernel⟩
+def qyk:a9d:=⟨aAv.qFQ,qI2,4817,2091702233,1,900,970,0,50,785,497069545956812030848592423904744,443663901883923216,395844476724244207511471700⟩
+theorem qBi:qyk.aEg:=⟨qIZ,aAv.quY.dLS,kWt,qIX,by decide+kernel⟩
+def qyl:a9d:=⟨aAv.qFR,qI2,4817,2091702233,1,900,970,0,50,785,489847041331921597892210875154160,443663901883923216,412215262939443048197622624⟩
+theorem qBj:qyl.aEg:=⟨qIZ,aAv.quZ.dLS,nmS,qIX,by decide+kernel⟩
+def qym:a9d:=⟨aAv.qFS,qI2,4817,2091702233,1,900,970,0,50,785,482624536707031164935829326403576,443663901883923216,423095254818961085438039590⟩
+theorem qBk:qym.aEg:=⟨qIZ,aAv.qu0.dLS,qDp,qIX,by decide+kernel⟩
+def qyn:a9d:=⟨aAv.qFT,qI2,4817,2091702233,1,900,970,0,50,785,446099695762761181258991426992992,443663901883923216,387654227935003506123914328⟩
+theorem qBl:qyn.aEg:=⟨qIZ,aAv.qu1.dLS,qDq,qIX,by decide+kernel⟩
+def qyo:a9d:=⟨aAv.qFU,qI2,4817,2091702233,1,900,970,0,50,785,409574854818491197582153527582408,443663901883923216,344425697988961325938536600⟩
+theorem qBm:qyo.aEg:=⟨qIZ,aAv.qu2.dLS,qDr,qIX,by decide+kernel⟩
+def qyp:a9d:=⟨aAv.qFV,qI2,4817,2091702233,1,900,970,0,50,785,373050013874221213905315628171824,443663901883923216,302204430436691874251218600⟩
+theorem qBn:qyp.aEg:=⟨qIZ,aAv.qu3.dLS,nmO,qIX,by decide+kernel⟩
+def qyq:a9d:=⟨aAv.qFX,qI2,4817,2091702233,1,900,970,0,50,785,336525172929951230228477728761240,443663901883923216,271685814947633874660804080⟩
+theorem qBo:qyq.aEg:=⟨qIZ,aAv.qu5.dLS,qDs,qIX,by decide+kernel⟩
+def qyr:a9d:=⟨aAv.qFY,qI2,4817,2091702233,1,900,970,0,50,785,321311122036139101621062629830656,443663901883923216,256311179641629421372864512⟩
+theorem qBp:qyr.aEg:=⟨qIZ,aAv.qu6.dLS,qDt,qIX,by decide+kernel⟩
+def qys:a9d:=⟨aAv.qFZ,qI2,4817,2091702233,1,900,970,0,50,785,306097071142326973013647530900072,443663901883923216,254611020165915529964959776⟩
+theorem qBq:qys.aEg:=⟨qIZ,aAv.qu7.dLS,qDu,qIX,by decide+kernel⟩
+def qyt:a9d:=⟨aAv.qF0,qI2,4817,2091702233,1,900,970,0,50,785,290883020248514844406232431969488,443663901883923216,253102310362339274539663680⟩
+theorem qBr:qyt.aEg:=⟨qIZ,aAv.qu8.dLS,nmP,qIX,by decide+kernel⟩
+def qyu:a9d:=⟨aAv.qF1,qI2,4817,2091702233,1,900,970,0,50,785,275668969354702715798817333038904,443663901883923216,244760033692014430233025536⟩
+theorem qBs:qyu.aEg:=⟨qIZ,aAv.qu9.dLS,qDv,qIX,by decide+kernel⟩
+def qyv:a9d:=⟨aAv.qF2,qI2,4817,2091702233,1,900,970,0,50,785,245260563246982428538888492067676,443663901883923216,245122194674615980081790016⟩
+theorem qBt:qyv.aEg:=⟨qIZ,aAv.qva.dLS,qDw,qIX,by decide+kernel⟩
+def qyw:a9d:=⟨aAv.qF3,qI2,4817,2091702233,1,900,970,0,50,785,236292071077972877020261190045508,443663901883923216,261934506233819785191494656⟩
+theorem qBu:qyw.aEg:=⟨qIZ,aAv.qvb.dLS,qDy,qIX,by decide+kernel⟩
+def qyx:a9d:=⟨aAv.qF4,qI2,4817,2091702233,1,900,970,0,50,785,227579377225818485423576167392000,443663901883923216,265577060606525046135193600⟩
+theorem qBv:qyx.aEg:=⟨qIZ,aAv.qvc.dLS,nmQ,qIX,by decide+kernel⟩
+def qyy:a9d:=⟨aAv.qF5,qI2,4817,2091702233,1,900,970,0,50,785,211210325742339516753291749928732,443663901883923216,296025636963564163427260416⟩
+theorem qBw:qyy.aEg:=⟨qIZ,aAv.qvd.dLS,qDz,qIX,by decide+kernel⟩
+def qyz:a9d:=⟨aAv.qF6,qI2,4817,2091702233,1,900,970,0,50,785,198866109484215930841585287992856,443663901883923216,321134128397715754672920512⟩
+theorem qBx:qyz.aEg:=⟨qIZ,aAv.qve.dLS,qDA,qIX,by decide+kernel⟩
+def qyA:a9d:=⟨aAv.qF8,qI2,4817,2091702233,1,900,970,0,50,785,188675604396528169552798386749172,443663901883923216,343125325483925768222228864⟩
+theorem qBy:qyA.aEg:=⟨qIZ,aAv.qvg.dLS,qDB,qIX,by decide+kernel⟩
+def qyB:a9d:=⟨aAv.qF9,qI2,4817,2091702233,1,900,970,0,50,785,179666460460512015943536054029952,443663901883923216,350696946443285572101347376⟩
+theorem qBz:qyB.aEg:=⟨qIZ,aAv.qvh.dLS,qDC,qIX,by decide+kernel⟩
+def qyC:a9d:=⟨aAv.qGa,qI2,4817,2091702233,1,900,970,0,50,785,187635310810500196895103798397560,443663901883923216,365161306091764239943288416⟩
+theorem qBA:qyC.aEg:=⟨qIZ,aAv.qvi.dLS,qDD,qIX,by decide+kernel⟩
+def qyD:a9d:=⟨aAv.qGb,qI2,4817,2091702233,1,900,970,0,50,785,201054957427739479960791220565412,443663901883923216,378697209223360495927924080⟩
+theorem qBB:qyD.aEg:=⟨qIZ,aAv.qvj.dLS,qDE,qIX,by decide+kernel⟩
+def qyE:a9d:=⟨aAv.qGc,qI2,4817,2091702233,1,900,970,0,50,785,199085320901662295971008269645676,443663901883923216,394780307231855125753699968⟩
+theorem qBC:qyE.aEg:=⟨qIZ,aAv.qvk.dLS,qDF,qIX,by decide+kernel⟩
+def qyF:a9d:=⟨aAv.qGd,qI2,4817,2091702233,1,900,970,0,50,785,192603186579847629940082463381072,443663901883923216,422556307035350747578629120⟩
+theorem qBD:qyF.aEg:=⟨qIZ,aAv.qvl.dLS,qDG,qIX,by decide+kernel⟩
+def qyG:a9d:=⟨aAv.qGe,qI2,4817,2091702233,1,900,970,0,50,785,188984478298641131411644653018660,443663901883923216,567500243645515583248834560⟩
+theorem qBE:qyG.aEg:=⟨qIZ,aAv.qvm.dLS,qDI,qIX,by decide+kernel⟩
+def qyH:a9d:=⟨aAv.qGf,qI2,4817,2091702233,1,900,970,0,50,785,192370959706772876545436677013040,443663901883923216,453924668342493138496449024⟩
+theorem qBF:qyH.aEg:=⟨qIZ,aAv.qvn.dLS,qDJ,qIX,by decide+kernel⟩
+def qyI:a9d:=⟨aAv.qGg,qI2,4817,2091702233,1,900,970,0,50,785,194110630145056664632102360565064,443663901883923216,595954934944287957598563072⟩
+theorem qBG:qyI.aEg:=⟨qIZ,aAv.qvo.dLS,qDK,qIX,by decide+kernel⟩
+def qyJ:a9d:=⟨aAv.qGh,qI2,4817,2091702233,1,900,970,0,50,785,195878226084760853214579878005644,443663901883923216,591862757538153229395046272⟩
+theorem qBH:qyJ.aEg:=⟨qIZ,aAv.qvp.dLS,qDL,qIX,by decide+kernel⟩
+def qyK:a9d:=⟨aAv.qGj,qI2,4817,2091702233,1,900,970,0,50,785,197671743202923577745088224308224,443663901883923216,601269650376077414101916448⟩
+theorem qBI:qyK.aEg:=⟨qIZ,aAv.qvr.dLS,qDM,qIX,by decide+kernel⟩
+def qyL:a9d:=⟨aAv.qGk,qI2,4817,2091702233,1,900,970,0,50,785,198577646227662332575351001846400,443663901883923216,599333742953947490621921280⟩
+theorem qBJ:qyL.aEg:=⟨qIZ,aAv.qvs.dLS,qDN,qIX,by decide+kernel⟩
+def qyM:a9d:=⟨aAv.qGl,qI2,4817,2091702233,1,900,970,0,50,785,198663909076314649012291734523752,443663901883923216,606232561154272737704654256⟩
+theorem qBK:qyM.aEg:=⟨qIZ,aAv.qvt.dLS,qDO,qIX,by decide+kernel⟩
+def qyN:a9d:=⟨aAv.qGm,qI2,4817,2091702233,1,900,970,0,50,785,198762740743977786809559594847560,443663901883923216,623040335730632835266571840⟩
+theorem qBL:qyN.aEg:=⟨qIZ,aAv.qvu.dLS,qDP,qIX,by decide+kernel⟩
+def qyO:a9d:=⟨aAv.qGn,qI2,4817,2091702233,1,900,970,0,50,785,198872209699447848961658905861812,443663901883923216,619842182623518067799592800⟩
+theorem qBM:qyO.aEg:=⟨qIZ,aAv.qvv.dLS,qDQ,qIX,by decide+kernel⟩
+def qyP:a9d:=⟨aAv.qGo,qI2,4817,2091702233,1,900,970,0,50,785,198992734391309937876838092587844,443663901883923216,611103007895010846288571648⟩
+theorem qBN:qyP.aEg:=⟨qIZ,aAv.qvw.dLS,qDR,qIX,by decide+kernel⟩
+def qyQ:a9d:=⟨aAv.qGp,qI2,4817,2091702233,1,900,970,0,50,785,199124735224572517723788505388016,443663901883923216,579084322683287065529647680⟩
+theorem qBO:qyQ.aEg:=⟨qIZ,aAv.qvx.dLS,qDT,qIX,by decide+kernel⟩
+def qyR:a9d:=⟨aAv.qGq,qI2,4817,2091702233,1,900,970,0,50,785,199266344235763938495704337848088,443663901883923216,571942025554618756994600544⟩
+theorem qBP:qyR.aEg:=⟨qIZ,aAv.qvy.dLS,qDU,qIX,by decide+kernel⟩
+def qyS:a9d:=⟨aAv.qGr,qI2,4817,2091702233,1,900,970,0,50,785,199418011626488048360287602916536,443663901883923216,568134811010418230971729152⟩
+theorem qBQ:qyS.aEg:=⟨qIZ,aAv.qvz.dLS,qDV,qIX,by decide+kernel⟩
+def qyT:a9d:=⟨aAv.qGs,qI2,4817,2091702233,1,900,970,0,50,785,199579430689749892497899527910448,443663901883923216,589921849607776532758298880⟩
+theorem qBR:qyT.aEg:=⟨qIZ,aAv.qvA.dLS,qDW,qIX,by decide+kernel⟩
+def qyU:a9d:=⟨aAv.qGu,qI2,4817,2091702233,1,900,970,0,50,1050,199751060423745073443792438490680,443663901883923216,464316391101086528820752160⟩
+theorem qBS:qyU.aEg:=⟨qIZ,aAv.qvD.dLS,qDX,qIX,by decide+kernel⟩
+def qyV:a9d:=⟨aAv.qGv,qI2,4817,2091702233,1,900,970,0,50,1050,203266581256614409825431929722620,443663901883923216,656583937774230636968990976⟩
+theorem qBT:qyV.aEg:=⟨qIZ,aAv.qvE.dLS,qDY,qIX,by decide+kernel⟩
+theorem kDF:dQB 970 1336 0 50 785 1050 1 900:=
+ ⟨(Row.extend 28 (Row.extend 11 (Row.extend 5 (Row.extend 2 (Row.extend 1 (Row.single qBa) (Row.single qBb)) (Row.extend 3 (Row.single qBc) (Row.extend 4 (Row.single qBd) (Row.single qBe)))) (Row.extend 8 (Row.extend 6 (Row.single qBf) (Row.extend 7 (Row.single qBg) (Row.single qBh))) (Row.extend 9 (Row.single qBi) (Row.extend 10 (Row.single qBj) (Row.single qBk))))) (Row.extend 16 (Row.extend 13 (Row.extend 12 (Row.single qBl) (Row.single qBm)) (Row.extend 14 (Row.single qBn) (Row.extend 15 (Row.single qBo) (Row.single qBp)))) (Row.extend 20 (Row.extend 17 (Row.single qBq) (Row.extend 18 (Row.single qBr) (Row.single qBs))) (Row.extend 22 (Row.single qBt) (Row.extend 24 (Row.single qBu) (Row.single qBv)))))) (Row.extend 68 (Row.extend 48 (Row.extend 36 (Row.extend 32 (Row.single qBw) (Row.single qBx)) (Row.extend 40 (Row.single qBy) (Row.extend 44 (Row.single qBz) (Row.single qBA)))) (Row.extend 60 (Row.extend 52 (Row.single qBB) (Row.extend 56 (Row.single qBC) (Row.single qBD))) (Row.extend 64 (Row.single qBE) (Row.extend 66 (Row.single qBF) (Row.single qBG))))) (Row.extend 74 (Row.extend 71 (Row.extend 70 (Row.single qBH) (Row.single qBI)) (Row.extend 72 (Row.single qBJ) (Row.extend 73 (Row.single qBK) (Row.single qBL)))) (Row.extend 77 (Row.extend 75 (Row.single qBM) (Row.extend 76 (Row.single qBN) (Row.single qBO))) (Row.extend 78 (Row.single qBP) (Row.extend 79 (Row.single qBQ) (Row.single qBR))))))),
+  (Row.extend 90 (Row.single qBS) (Row.single qBT))⟩
+def qyW:a9d:=⟨aAv.qGE,qI3,4786,2091702233,1,900,1000,0,0,785,613454255594694595940557515229416,443663901883923216,705284105326030188277271808⟩
+theorem qBU:qyW.aEg:=⟨qI0,aAv.qvN.dLS,qDo,qIX,by decide+kernel⟩
+def qyX:a9d:=⟨aAv.qGF,qI3,4786,2091702233,1,900,1000,0,0,785,582257112163039076031075315938832,443663901883923216,648704386812617129791034880⟩
+theorem qBV:qyX.aEg:=⟨qI0,aAv.qvO.dLS,nmN,qIX,by decide+kernel⟩
+def qyY:a9d:=⟨aAv.qGG,qI3,4786,2091702233,1,900,1000,0,0,785,551059968731383556121593116648248,443663901883923216,605687649586113659204606400⟩
+theorem qBW:qyY.aEg:=⟨qI0,aAv.qvP.dLS,qDx,qIX,by decide+kernel⟩
+def qyZ:a9d:=⟨aAv.qGH,qI3,4786,2091702233,1,900,1000,0,0,785,541173615350185891281533717837664,443663901883923216,599366143866568368034534656⟩
+theorem qBX:qyZ.aEg:=⟨qI0,aAv.qvQ.dLS,qDH,qIX,by decide+kernel⟩
+def qy0:a9d:=⟨aAv.qGI,qI3,4786,2091702233,1,900,1000,0,0,785,531287261968988226441474319027080,443663901883923216,577885988112176229885504384⟩
+theorem qBY:qy0.aEg:=⟨qI0,aAv.qvR.dLS,qDS,qIX,by decide+kernel⟩
+def qy1:a9d:=⟨aAv.qGJ,qI3,4786,2091702233,1,900,1000,0,0,785,521400908587790561601414920216496,443663901883923216,561145568448442790698167552⟩
+theorem qBZ:qy1.aEg:=⟨qI0,aAv.qvS.dLS,nmR,qIX,by decide+kernel⟩
+def qy2:a9d:=⟨aAv.qGL,qI3,4786,2091702233,1,900,1000,0,0,785,511514555206592896761355521405912,443663901883923216,555812194430992603736909440⟩
+theorem qB0:qy2.aEg:=⟨qI0,aAv.qvU.dLS,qDZ,qIX,by decide+kernel⟩
+def qy3:a9d:=⟨aAv.qGM,qI3,4786,2091702233,1,900,1000,0,0,785,504292050581702463804973972655328,443663901883923216,577244640138142186890436608⟩
+theorem qB1:qy3.aEg:=⟨qI0,aAv.qvV.dLS,kUv,qIX,by decide+kernel⟩
+def qy4:a9d:=⟨aAv.qGN,qI3,4786,2091702233,1,900,1000,0,0,785,497069545956812030848592423904744,443663901883923216,599124344813769158867181952⟩
+theorem qB2:qy4.aEg:=⟨qI0,aAv.qvW.dLS,kWt,qIX,by decide+kernel⟩
+def qy5:a9d:=⟨aAv.qGO,qI3,4786,2091702233,1,900,1000,0,0,785,489847041331921597892210875154160,443663901883923216,596493656726619375153188352⟩
+theorem qB3:qy5.aEg:=⟨qI0,aAv.qvX.dLS,nmS,qIX,by decide+kernel⟩
+def qy6:a9d:=⟨aAv.qGP,qI3,4786,2091702233,1,900,1000,0,0,785,482624536707031164935829326403576,443663901883923216,616402258013653905974888304⟩
+theorem qB4:qy6.aEg:=⟨qI0,aAv.qvY.dLS,qDp,qIX,by decide+kernel⟩
+def qy7:a9d:=⟨aAv.qGQ,qI3,4786,2091702233,1,900,1000,0,0,785,446099695762761181258991426992992,443663901883923216,544120359035723120475648000⟩
+theorem qB5:qy7.aEg:=⟨qI0,aAv.qvZ.dLS,qDq,qIX,by decide+kernel⟩
+def qy8:a9d:=⟨aAv.qGR,qI3,4786,2091702233,1,900,1000,0,0,785,409574854818491197582153527582408,443663901883923216,512279231749442656711247040⟩
+theorem qB6:qy8.aEg:=⟨qI0,aAv.qv0.dLS,qDr,qIX,by decide+kernel⟩
+def qy9:a9d:=⟨aAv.qGS,qI3,4786,2091702233,1,900,1000,0,0,785,373050013874221213905315628171824,443663901883923216,451901628836311616556011520⟩
+theorem qB7:qy9.aEg:=⟨qI0,aAv.qv1.dLS,nmO,qIX,by decide+kernel⟩
+def qza:a9d:=⟨aAv.qGT,qI3,4786,2091702233,1,900,1000,0,0,785,336525172929951230228477728761240,443663901883923216,396564418849859455503657600⟩
+theorem qB8:qza.aEg:=⟨qI0,aAv.qv2.dLS,qDs,qIX,by decide+kernel⟩
+def qzb:a9d:=⟨aAv.qGU,qI3,4786,2091702233,1,900,1000,0,0,785,321311122036139101621062629830656,443663901883923216,387614246196596050228172800⟩
+theorem qB9:qzb.aEg:=⟨qI0,aAv.qv3.dLS,qDt,qIX,by decide+kernel⟩
+def qzc:a9d:=⟨aAv.qGW,qI3,4786,2091702233,1,900,1000,0,0,785,306097071142326973013647530900072,443663901883923216,399566597327365285363970016⟩
+theorem qCa:qzc.aEg:=⟨qI0,aAv.qv6.dLS,qDu,qIX,by decide+kernel⟩
+def qzd:a9d:=⟨aAv.qGX,qI3,4786,2091702233,1,900,1000,0,0,785,290883020248514844406232431969488,443663901883923216,391403633406820904791531008⟩
+theorem qCb:qzd.aEg:=⟨qI0,aAv.qv7.dLS,nmP,qIX,by decide+kernel⟩
+def qze:a9d:=⟨aAv.qGY,qI3,4786,2091702233,1,900,1000,0,0,785,275668969354702715798817333038904,443663901883923216,383480608076005705727283200⟩
+theorem qCc:qze.aEg:=⟨qI0,aAv.qv8.dLS,qDv,qIX,by decide+kernel⟩
+def qzf:a9d:=⟨aAv.qGZ,qI3,4786,2091702233,1,900,1000,0,0,785,245260563246982428538888492067676,443663901883923216,370675903401117857411255616⟩
+theorem qCd:qzf.aEg:=⟨qI0,aAv.qv9.dLS,qDw,qIX,by decide+kernel⟩
+def qzg:a9d:=⟨aAv.qG0,qI3,4786,2091702233,1,900,1000,0,0,785,236292071077972877020261190045508,443663901883923216,421212714405653493976250880⟩
+theorem qCe:qzg.aEg:=⟨qI0,aAv.qwa.dLS,qDy,qIX,by decide+kernel⟩
+def qzh:a9d:=⟨aAv.qG1,qI3,4786,2091702233,1,900,1000,0,0,785,227579377225818485423576167392000,443663901883923216,410901339252813942373478400⟩
+theorem qCf:qzh.aEg:=⟨qI0,aAv.qwb.dLS,nmQ,qIX,by decide+kernel⟩
+def qzi:a9d:=⟨aAv.qG2,qI3,4786,2091702233,1,900,1000,0,0,785,211210325742339516753291749928732,443663901883923216,477563667269909405329175040⟩
+theorem qCg:qzi.aEg:=⟨qI0,aAv.qwc.dLS,qDz,qIX,by decide+kernel⟩
+def qzj:a9d:=⟨aAv.qG3,qI3,4786,2091702233,1,900,1000,0,0,785,198866109484215930841585287992856,443663901883923216,510509349121932872913334656⟩
+theorem qCh:qzj.aEg:=⟨qI0,aAv.qwd.dLS,qDA,qIX,by decide+kernel⟩
+def qzk:a9d:=⟨aAv.qG4,qI3,4786,2091702233,1,900,1000,0,0,785,188675604396528169552798386749172,443663901883923216,531520228565658459468534592⟩
+theorem qCi:qzk.aEg:=⟨qI0,aAv.qwe.dLS,qDB,qIX,by decide+kernel⟩
+def qzl:a9d:=⟨aAv.qG5,qI3,4786,2091702233,1,900,1000,0,0,785,179666460460512015943536054029952,443663901883923216,551273448871432611089970048⟩
+theorem qCj:qzl.aEg:=⟨qI0,aAv.qwf.dLS,qDC,qIX,by decide+kernel⟩
+def qzm:a9d:=⟨aAv.qG7,qI3,4786,2091702233,1,900,1000,0,0,785,187635310810500196895103798397560,443663901883923216,581821212137925871312054016⟩
+theorem qCk:qzm.aEg:=⟨qI0,aAv.qwh.dLS,qDD,qIX,by decide+kernel⟩
+def qzn:a9d:=⟨aAv.qG8,qI3,4786,2091702233,1,900,1000,0,0,785,201054957427739479960791220565412,443663901883923216,620869057965472163713876864⟩
+theorem qCl:qzn.aEg:=⟨qI0,aAv.qwi.dLS,qDE,qIX,by decide+kernel⟩
+def qzo:a9d:=⟨aAv.qG9,qI3,4786,2091702233,1,900,1000,0,0,785,199085320901662295971008269645676,443663901883923216,687460250654934332980428864⟩
+theorem qCm:qzo.aEg:=⟨qI0,aAv.qwj.dLS,qDF,qIX,by decide+kernel⟩
+def qzp:a9d:=⟨aAv.qHa,qI3,4786,2091702233,1,900,1000,0,0,785,192603186579847629940082463381072,443663901883923216,696249069638077419189578496⟩
+theorem qCn:qzp.aEg:=⟨qI0,aAv.qwk.dLS,qDG,qIX,by decide+kernel⟩
+def qzq:a9d:=⟨aAv.qHb,qI3,4786,2091702233,1,900,1000,0,0,785,188984478298641131411644653018660,443663901883923216,751018389579376047860564736⟩
+theorem qCo:qzq.aEg:=⟨qI0,aAv.qwl.dLS,qDI,qIX,by decide+kernel⟩
+def qzr:a9d:=⟨aAv.qHc,qI3,4786,2091702233,1,900,1000,0,0,785,192370959706772876545436677013040,443663901883923216,799113220394092868823842304⟩
+theorem qCp:qzr.aEg:=⟨qI0,aAv.qwm.dLS,qDJ,qIX,by decide+kernel⟩
+def qzs:a9d:=⟨aAv.qHd,qI3,4786,2091702233,1,900,1000,0,0,785,194110630145056664632102360565064,443663901883923216,811388912652295109740497456⟩
+theorem qCq:qzs.aEg:=⟨qI0,aAv.qwn.dLS,qDK,qIX,by decide+kernel⟩
+def qzt:a9d:=⟨aAv.qHe,qI3,4786,2091702233,1,900,1000,0,0,785,195878226084760853214579878005644,443663901883923216,790234850903782980265174080⟩
+theorem qCr:qzt.aEg:=⟨qI0,aAv.qwo.dLS,qDL,qIX,by decide+kernel⟩
+def qzu:a9d:=⟨aAv.qHf,qI3,4786,2091702233,1,900,1000,0,0,785,197671743202923577745088224308224,443663901883923216,837178691083796941605568080⟩
+theorem qCs:qzu.aEg:=⟨qI0,aAv.qwp.dLS,qDM,qIX,by decide+kernel⟩
+def qzv:a9d:=⟨aAv.qHg,qI3,4786,2091702233,1,900,1000,0,0,785,198577646227662332575351001846400,443663901883923216,848473191300865839346778112⟩
+theorem qCt:qzv.aEg:=⟨qI0,aAv.qwq.dLS,qDN,qIX,by decide+kernel⟩
+def qzw:a9d:=⟨aAv.qHi,qI3,4786,2091702233,1,900,1000,0,0,785,198663909076314649012291734523752,443663901883923216,847976362719695568784543680⟩
+theorem qCu:qzw.aEg:=⟨qI0,aAv.qws.dLS,qDO,qIX,by decide+kernel⟩
+def qzx:a9d:=⟨aAv.qHj,qI3,4786,2091702233,1,900,1000,0,0,785,198762740743977786809559594847560,443663901883923216,857562358490707582221387776⟩
+theorem qCv:qzx.aEg:=⟨qI0,aAv.qwt.dLS,qDP,qIX,by decide+kernel⟩
+def qzy:a9d:=⟨aAv.qHk,qI3,4786,2091702233,1,900,1000,0,0,785,198872209699447848961658905861812,443663901883923216,855248810790306152226292288⟩
+theorem qCw:qzy.aEg:=⟨qI0,aAv.qwu.dLS,qDQ,qIX,by decide+kernel⟩
+def qzz:a9d:=⟨aAv.qHl,qI3,4786,2091702233,1,900,1000,0,0,785,198992734391309937876838092587844,443663901883923216,864962186078773465085587968⟩
+theorem qCx:qzz.aEg:=⟨qI0,aAv.qwv.dLS,qDR,qIX,by decide+kernel⟩
+def qzA:a9d:=⟨aAv.qHm,qI3,4786,2091702233,1,900,1000,0,0,785,199124735224572517723788505388016,443663901883923216,785214961295710682695570920⟩
+theorem qCy:qzA.aEg:=⟨qI0,aAv.qww.dLS,qDT,qIX,by decide+kernel⟩
+def qzB:a9d:=⟨aAv.qHn,qI3,4786,2091702233,1,900,1000,0,0,785,199266344235763938495704337848088,443663901883923216,793716957433825912162475856⟩
+theorem qCz:qzB.aEg:=⟨qI0,aAv.qwx.dLS,qDU,qIX,by decide+kernel⟩
+def qzC:a9d:=⟨aAv.qHo,qI3,4786,2091702233,1,900,1000,0,0,785,199418011626488048360287602916536,443663901883923216,836244327942839225661815808⟩
+theorem qCA:qzC.aEg:=⟨qI0,aAv.qwy.dLS,qDV,qIX,by decide+kernel⟩
+def qzD:a9d:=⟨aAv.qHp,qI3,4786,2091702233,1,900,1000,0,0,785,199579430689749892497899527910448,443663901883923216,844978089457009239209813760⟩
+theorem qCB:qzD.aEg:=⟨qI0,aAv.qwz.dLS,qDW,qIX,by decide+kernel⟩
+def qzE:a9d:=⟨aAv.qHq,qI3,4786,2091702233,1,900,1000,0,0,1050,199751060423745073443792438490680,443663901883923216,852838999004940054628034328⟩
+theorem qCC:qzE.aEg:=⟨qI0,aAv.qwA.dLS,qDX,qIX,by decide+kernel⟩
+def qzF:a9d:=⟨aAv.qHr,qI3,4786,2091702233,1,900,1000,0,0,1050,203266581256614409825431929722620,443663901883923216,907931274187175567233798656⟩
+theorem qCD:qzF.aEg:=⟨qI0,aAv.qwB.dLS,qDY,qIX,by decide+kernel⟩
+theorem kDG:dQB 1000 1861 0 0 785 1050 1 900:=
+ ⟨(Row.extend 28 (Row.extend 11 (Row.extend 5 (Row.extend 2 (Row.extend 1 (Row.single qBU) (Row.single qBV)) (Row.extend 3 (Row.single qBW) (Row.extend 4 (Row.single qBX) (Row.single qBY)))) (Row.extend 8 (Row.extend 6 (Row.single qBZ) (Row.extend 7 (Row.single qB0) (Row.single qB1))) (Row.extend 9 (Row.single qB2) (Row.extend 10 (Row.single qB3) (Row.single qB4))))) (Row.extend 16 (Row.extend 13 (Row.extend 12 (Row.single qB5) (Row.single qB6)) (Row.extend 14 (Row.single qB7) (Row.extend 15 (Row.single qB8) (Row.single qB9)))) (Row.extend 20 (Row.extend 17 (Row.single qCa) (Row.extend 18 (Row.single qCb) (Row.single qCc))) (Row.extend 22 (Row.single qCd) (Row.extend 24 (Row.single qCe) (Row.single qCf)))))) (Row.extend 68 (Row.extend 48 (Row.extend 36 (Row.extend 32 (Row.single qCg) (Row.single qCh)) (Row.extend 40 (Row.single qCi) (Row.extend 44 (Row.single qCj) (Row.single qCk)))) (Row.extend 60 (Row.extend 52 (Row.single qCl) (Row.extend 56 (Row.single qCm) (Row.single qCn))) (Row.extend 64 (Row.single qCo) (Row.extend 66 (Row.single qCp) (Row.single qCq))))) (Row.extend 74 (Row.extend 71 (Row.extend 70 (Row.single qCr) (Row.single qCs)) (Row.extend 72 (Row.single qCt) (Row.extend 73 (Row.single qCu) (Row.single qCv)))) (Row.extend 77 (Row.extend 75 (Row.single qCw) (Row.extend 76 (Row.single qCx) (Row.single qCy))) (Row.extend 78 (Row.single qCz) (Row.extend 79 (Row.single qCA) (Row.single qCB))))))),
+  (Row.extend 90 (Row.single qCC) (Row.single qCD))⟩
+def qzG:a9d:=⟨aAv.qHv,qI1,4166,2091702233,1,900,1468,0,0,785,613454255594694595940557515229416,443663901883923216,1965051036632250857897114760⟩
+theorem qCE:qzG.aEg:=⟨qIY,aAv.qwF.dLS,qDo,qIX,by decide+kernel⟩
+def qzH:a9d:=⟨aAv.qHw,qI1,4166,2091702233,1,900,1468,0,0,785,582257112163039076031075315938832,443663901883923216,1899972481096665447311989968⟩
+theorem qCF:qzH.aEg:=⟨qIY,aAv.qwG.dLS,nmN,qIX,by decide+kernel⟩
+def qzI:a9d:=⟨aAv.qHx,qI1,4166,2091702233,1,900,1468,0,0,785,551059968731383556121593116648248,443663901883923216,1862044496308798237286166456⟩
+theorem qCG:qzI.aEg:=⟨qIY,aAv.qwH.dLS,qDx,qIX,by decide+kernel⟩
+def qzJ:a9d:=⟨aAv.qHy,qI1,4166,2091702233,1,900,1468,0,0,785,541173615350185891281533717837664,443663901883923216,1919591495458369281644624928⟩
+theorem qCH:qzJ.aEg:=⟨qIY,aAv.qwI.dLS,qDH,qIX,by decide+kernel⟩
+def qzK:a9d:=⟨aAv.qHz,qI1,4166,2091702233,1,900,1468,0,0,785,531287261968988226441474319027080,443663901883923216,1951906205384926136747300928⟩
+theorem qCI:qzK.aEg:=⟨qIY,aAv.qwJ.dLS,qDS,qIX,by decide+kernel⟩
+def qzL:a9d:=⟨aAv.qHA,qI1,4166,2091702233,1,900,1468,0,0,785,521400908587790561601414920216496,443663901883923216,1983518716802139039221193600⟩
+theorem qCJ:qzL.aEg:=⟨qIY,aAv.qwK.dLS,nmR,qIX,by decide+kernel⟩
+def qzM:a9d:=⟨aAv.qHB,qI1,4166,2091702233,1,900,1468,0,0,785,511514555206592896761355521405912,443663901883923216,2041074708777980122347009168⟩
+theorem qCK:qzM.aEg:=⟨qIY,aAv.qwL.dLS,qDZ,qIX,by decide+kernel⟩
+def qzN:a9d:=⟨aAv.qHC,qI1,4166,2091702233,1,900,1468,0,0,785,504292050581702463804973972655328,443663901883923216,2053724702933480232002327232⟩
+theorem qCL:qzN.aEg:=⟨qIY,aAv.qwM.dLS,kUv,qIX,by decide+kernel⟩
+def qzO:a9d:=⟨aAv.qHD,qI1,4166,2091702233,1,900,1468,0,0,785,497069545956812030848592423904744,443663901883923216,1624672710160784308978962624⟩
+theorem qCM:qzO.aEg:=⟨qIY,aAv.qwN.dLS,kWt,qIX,by decide+kernel⟩
+def qzP:a9d:=⟨aAv.qHE,qI1,4166,2091702233,1,900,1468,0,0,785,489847041331921597892210875154160,443663901883923216,1708476983655908590572731136⟩
+theorem qCN:qzP.aEg:=⟨qIY,aAv.qwO.dLS,nmS,qIX,by decide+kernel⟩
+def qzQ:a9d:=⟨aAv.qHF,qI1,4166,2091702233,1,900,1468,0,0,785,482624536707031164935829326403576,443663901883923216,1794642587161580320925988528⟩
+theorem qCO:qzQ.aEg:=⟨qIY,aAv.qwP.dLS,qDp,qIX,by decide+kernel⟩
+def qzR:a9d:=⟨aAv.qHG,qI1,4166,2091702233,1,900,1468,0,0,785,446099695762761181258991426992992,443663901883923216,1696003755780253385375683200⟩
+theorem qCP:qzR.aEg:=⟨qIY,aAv.qwQ.dLS,qDq,qIX,by decide+kernel⟩
+def qzS:a9d:=⟨aAv.qHH,qI1,4166,2091702233,1,900,1468,0,0,785,409574854818491197582153527582408,443663901883923216,1600129885289810412182558256⟩
+theorem qCQ:qzS.aEg:=⟨qIY,aAv.qwR.dLS,qDr,qIX,by decide+kernel⟩
+def qzT:a9d:=⟨aAv.qHI,qI1,4166,2091702233,1,900,1468,0,0,785,373050013874221213905315628171824,443663901883923216,1486289774798383515251935392⟩
+theorem qCR:qzT.aEg:=⟨qIY,aAv.qwS.dLS,nmO,qIX,by decide+kernel⟩
+def qzU:a9d:=⟨aAv.qHJ,qI1,4166,2091702233,1,900,1468,0,0,785,336525172929951230228477728761240,443663901883923216,1398654843019585711031714256⟩
+theorem qCS:qzU.aEg:=⟨qIY,aAv.qwT.dLS,qDs,qIX,by decide+kernel⟩
+def qzV:a9d:=⟨aAv.qHK,qI1,4166,2091702233,1,900,1468,0,0,785,321311122036139101621062629830656,443663901883923216,1404942846123154821753699072⟩
+theorem qCT:qzV.aEg:=⟨qIY,aAv.qwU.dLS,qDt,qIX,by decide+kernel⟩
+def qzW:a9d:=⟨aAv.qHL,qI1,4166,2091702233,1,900,1468,0,0,785,306097071142326973013647530900072,443663901883923216,1410628868295525485092022544⟩
+theorem qCU:qzW.aEg:=⟨qIY,aAv.qwV.dLS,qDu,qIX,by decide+kernel⟩
+def qzX:a9d:=⟨aAv.qHM,qI1,4166,2091702233,1,900,1468,0,0,785,290883020248514844406232431969488,443663901883923216,1417604710807501557730613280⟩
+theorem qCV:qzX.aEg:=⟨qIY,aAv.qwW.dLS,nmP,qIX,by decide+kernel⟩
+def qzY:a9d:=⟨aAv.qHN,qI1,4166,2091702233,1,900,1468,0,0,785,275668969354702715798817333038904,443663901883923216,1417528218406292073534378240⟩
+theorem qCW:qzY.aEg:=⟨qIY,aAv.qwX.dLS,qDv,qIX,by decide+kernel⟩
+def qzZ:a9d:=⟨aAv.qHO,qI1,4166,2091702233,1,900,1468,0,0,785,245260563246982428538888492067676,443663901883923216,1352229150622391684437147488⟩
+theorem qCX:qzZ.aEg:=⟨qIY,aAv.qwY.dLS,qDw,qIX,by decide+kernel⟩
+def qz0:a9d:=⟨aAv.qHP,qI1,4166,2091702233,1,900,1468,0,0,785,236292071077972877020261190045508,443663901883923216,1341540739693363501867486464⟩
+theorem qCY:qz0.aEg:=⟨qIY,aAv.qwZ.dLS,qDy,qIX,by decide+kernel⟩
+def qz1:a9d:=⟨aAv.qHQ,qI1,4166,2091702233,1,900,1468,0,0,785,227579377225818485423576167392000,443663901883923216,1453990855805153939903938560⟩
+theorem qCZ:qz1.aEg:=⟨qIY,aAv.qw0.dLS,nmQ,qIX,by decide+kernel⟩
+def qz2:a9d:=⟨aAv.qHR,qI1,4166,2091702233,1,900,1468,0,0,785,211210325742339516753291749928732,443663901883923216,1436702030766180108429516288⟩
+theorem qC0:qz2.aEg:=⟨qIY,aAv.qw1.dLS,qDz,qIX,by decide+kernel⟩
+def qz3:a9d:=⟨aAv.qHS,qI1,4166,2091702233,1,900,1468,0,0,785,198866109484215930841585287992856,443663901883923216,1440581584732754436580305600⟩
+theorem qC1:qz3.aEg:=⟨qIY,aAv.qw2.dLS,qDA,qIX,by decide+kernel⟩
+def qz4:a9d:=⟨aAv.qHT,qI1,4166,2091702233,1,900,1468,0,0,785,188675604396528169552798386749172,443663901883923216,1471282689315724367836898160⟩
+theorem qC2:qz4.aEg:=⟨qIY,aAv.qw3.dLS,qDB,qIX,by decide+kernel⟩
+def qz5:a9d:=⟨aAv.qHU,qI1,4166,2091702233,1,900,1468,0,0,785,179666460460512015943536054029952,443663901883923216,1502527193446203587296084752⟩
+theorem qC3:qz5.aEg:=⟨qIY,aAv.qw4.dLS,qDC,qIX,by decide+kernel⟩
+def qz6:a9d:=⟨aAv.qHV,qI1,4166,2091702233,1,900,1468,0,0,785,187635310810500196895103798397560,443663901883923216,1593940624599273897970012248⟩
+theorem qC4:qz6.aEg:=⟨qIY,aAv.qw5.dLS,qDD,qIX,by decide+kernel⟩
+def qz7:a9d:=⟨aAv.qHW,qI1,4166,2091702233,1,900,1468,0,0,785,201054957427739479960791220565412,443663901883923216,1714874237517021594030777024⟩
+theorem qC5:qz7.aEg:=⟨qIY,aAv.qw6.dLS,qDE,qIX,by decide+kernel⟩
+def qz8:a9d:=⟨aAv.qHX,qI1,4166,2091702233,1,900,1468,0,0,785,199085320901662295971008269645676,443663901883923216,1800690143205746881193754240⟩
+theorem qC6:qz8.aEg:=⟨qIY,aAv.qw7.dLS,qDF,qIX,by decide+kernel⟩
+def qz9:a9d:=⟨aAv.qHY,qI1,4166,2091702233,1,900,1468,0,0,785,192603186579847629940082463381072,443663901883923216,1896921810952650309672162432⟩
+theorem qC7:qz9.aEg:=⟨qIY,aAv.qw8.dLS,qDG,qIX,by decide+kernel⟩
+def qAa:a9d:=⟨aAv.qHZ,qI1,4166,2091702233,1,900,1468,0,0,785,188984478298641131411644653018660,443663901883923216,2008810551607801363181724048⟩
+theorem qC8:qAa.aEg:=⟨qIY,aAv.qw9.dLS,qDI,qIX,by decide+kernel⟩
+def qAb:a9d:=⟨aAv.qH0,qI1,4166,2091702233,1,900,1468,0,0,785,192370959706772876545436677013040,443663901883923216,2015715654999554060830289472⟩
+theorem qC9:qAb.aEg:=⟨qIY,aAv.qxa.dLS,qDJ,qIX,by decide+kernel⟩
+def qAc:a9d:=⟨aAv.qH1,qI1,4166,2091702233,1,900,1468,0,0,785,194110630145056664632102360565064,443663901883923216,2049991155224900618679015264⟩
+theorem qDa:qAc.aEg:=⟨qIY,aAv.qxb.dLS,qDK,qIX,by decide+kernel⟩
+def qAd:a9d:=⟨aAv.qH2,qI1,4166,2091702233,1,900,1468,0,0,785,195878226084760853214579878005644,443663901883923216,2106665634881331819645703056⟩
+theorem qDb:qAd.aEg:=⟨qIY,aAv.qxc.dLS,qDL,qIX,by decide+kernel⟩
+def qAe:a9d:=⟨aAv.qH3,qI1,4166,2091702233,1,900,1468,0,0,785,197671743202923577745088224308224,443663901883923216,2109999910734581579769911904⟩
+theorem qDc:qAe.aEg:=⟨qIY,aAv.qxd.dLS,qDM,qIX,by decide+kernel⟩
+def qAf:a9d:=⟨aAv.qH4,qI1,4166,2091702233,1,900,1468,0,0,785,198577646227662332575351001846400,443663901883923216,2138095383840060231456099072⟩
+theorem qDd:qAf.aEg:=⟨qIY,aAv.qxe.dLS,qDN,qIX,by decide+kernel⟩
+def qAg:a9d:=⟨aAv.qH5,qI1,4166,2091702233,1,900,1468,0,0,785,198663909076314649012291734523752,443663901883923216,2161473678902765873051141616⟩
+theorem qDe:qAg.aEg:=⟨qIY,aAv.qxf.dLS,qDO,qIX,by decide+kernel⟩
+def qAh:a9d:=⟨aAv.qH6,qI1,4166,2091702233,1,900,1468,0,0,785,198762740743977786809559594847560,443663901883923216,2183471353382631047974290072⟩
+theorem qDf:qAh.aEg:=⟨qIY,aAv.qxg.dLS,qDP,qIX,by decide+kernel⟩
+def qAi:a9d:=⟨aAv.qH7,qI1,4166,2091702233,1,900,1468,0,0,785,198872209699447848961658905861812,443663901883923216,2180736596791558592291393280⟩
+theorem qDg:qAi.aEg:=⟨qIY,aAv.qxh.dLS,qDQ,qIX,by decide+kernel⟩
+def qAj:a9d:=⟨aAv.qH8,qI1,4166,2091702233,1,900,1468,0,0,785,198992734391309937876838092587844,443663901883923216,2203080269417198419401720000⟩
+theorem qDh:qAj.aEg:=⟨qIY,aAv.qxi.dLS,qDR,qIX,by decide+kernel⟩
+def qAk:a9d:=⟨aAv.qH9,qI1,4166,2091702233,1,900,1468,0,0,785,199124735224572517723788505388016,443663901883923216,2225020104767002794065579808⟩
+theorem qDi:qAk.aEg:=⟨qIY,aAv.qxj.dLS,qDT,qIX,by decide+kernel⟩
+def qAl:a9d:=⟨aAv.qIa,qI1,4166,2091702233,1,900,1468,0,0,785,199266344235763938495704337848088,443663901883923216,2246844531483892872398021760⟩
+theorem qDj:qAl.aEg:=⟨qIY,aAv.qxk.dLS,qDU,qIX,by decide+kernel⟩
+def qAm:a9d:=⟨aAv.qIb,qI1,4166,2091702233,1,900,1468,0,0,785,199418011626488048360287602916536,443663901883923216,2244263242646564461728751104⟩
+theorem qDk:qAm.aEg:=⟨qIY,aAv.qxl.dLS,qDV,qIX,by decide+kernel⟩
+def qAn:a9d:=⟨aAv.qIc,qI1,4166,2091702233,1,900,1468,0,0,785,199579430689749892497899527910448,443663901883923216,2265575557024125365586048864⟩
+theorem qDl:qAn.aEg:=⟨qIY,aAv.qxm.dLS,qDW,qIX,by decide+kernel⟩
+def qAo:a9d:=⟨aAv.qId,qI1,4166,2091702233,1,900,1468,0,0,1050,199751060423745073443792438490680,443663901883923216,1912105004174241277804407000⟩
+theorem qDm:qAo.aEg:=⟨qIY,aAv.qxn.dLS,qDX,qIX,by decide+kernel⟩
+def qAp:a9d:=⟨aAv.qIe,qI1,4166,2091702233,1,900,1468,0,0,1050,203266581256614409825431929722620,443663901883923216,2070926716082195180415428352⟩
+theorem qDn:qAp.aEg:=⟨qIY,aAv.qxo.dLS,qDY,qIX,by decide+kernel⟩
+theorem kDH:dQB 1468 5588 0 0 785 1050 1 900:=
+ ⟨(Row.extend 28 (Row.extend 11 (Row.extend 5 (Row.extend 2 (Row.extend 1 (Row.single qCE) (Row.single qCF)) (Row.extend 3 (Row.single qCG) (Row.extend 4 (Row.single qCH) (Row.single qCI)))) (Row.extend 8 (Row.extend 6 (Row.single qCJ) (Row.extend 7 (Row.single qCK) (Row.single qCL))) (Row.extend 9 (Row.single qCM) (Row.extend 10 (Row.single qCN) (Row.single qCO))))) (Row.extend 16 (Row.extend 13 (Row.extend 12 (Row.single qCP) (Row.single qCQ)) (Row.extend 14 (Row.single qCR) (Row.extend 15 (Row.single qCS) (Row.single qCT)))) (Row.extend 20 (Row.extend 17 (Row.single qCU) (Row.extend 18 (Row.single qCV) (Row.single qCW))) (Row.extend 22 (Row.single qCX) (Row.extend 24 (Row.single qCY) (Row.single qCZ)))))) (Row.extend 68 (Row.extend 48 (Row.extend 36 (Row.extend 32 (Row.single qC0) (Row.single qC1)) (Row.extend 40 (Row.single qC2) (Row.extend 44 (Row.single qC3) (Row.single qC4)))) (Row.extend 60 (Row.extend 52 (Row.single qC5) (Row.extend 56 (Row.single qC6) (Row.single qC7))) (Row.extend 64 (Row.single qC8) (Row.extend 66 (Row.single qC9) (Row.single qDa))))) (Row.extend 74 (Row.extend 71 (Row.extend 70 (Row.single qDb) (Row.single qDc)) (Row.extend 72 (Row.single qDd) (Row.extend 73 (Row.single qDe) (Row.single qDf)))) (Row.extend 77 (Row.extend 75 (Row.single qDg) (Row.extend 76 (Row.single qDh) (Row.single qDi))) (Row.extend 78 (Row.single qDj) (Row.extend 79 (Row.single qDk) (Row.single qDl))))))),
+  (Row.extend 90 (Row.single qDm) (Row.single qDn))⟩
+end ahk.Geo.ahm.ahl.dQA
+end
+section
+namespace ahk.Geo.ahm.ahl.dQA
+open baw.avW.Mixed.dQE
+theorem rbR:dQV 37000 12145=13854749722921008 :=Kq
+private theorem rbA:hIS 37000 12145 1930319433 5 6001 2277 20905744363604779277540304 20612864808528239577416442192:=
+ hIS.extend (hIS.zero 37000 12145 1930319433 5 6001) 2277 20905744363604779277540304 20612864808528239577416442192 Kq Kq
+private theorem rbB:hIS 37000 12145 1930319433 5 6001 2312 21106939924341129053242728 21074599907422478647802714196:=
+ hIS.extend rbA 35 201195560736349775702424 461735098894239070386272004 Kq Kq
+private theorem rbC:hIS 37000 12145 1930319433 5 6001 2409 21649070868451658742448008 22354388676923029057163286180:=
+ hIS.extend rbB 97 542130944110529689205280 1279788769500550409360571984 Kq Kq
+private theorem rbD:hIS 37000 12145 1930319433 5 6001 2549 22392400238919565243233984 24196942602832900788623633400:=
+ hIS.extend rbC 140 743329370467906500785976 1842553925909871731460347220 Kq Kq
+private theorem rbE:hIS 37000 12145 1930319433 5 6001 2568 22489799286705565771780200 24446185470133564998684962772:=
+ hIS.extend rbD 19 97399047786000528546216 249242867300664210061329372 Kq Kq
+private theorem rbF:hIS 37000 12145 1930319433 5 6001 2675 23023145038104623508474384 25844389917117245659683123912:=
+ hIS.extend rbE 107 533345751399057736694184 1398204446983680660998161140 Kq Kq
+private theorem rbG:hIS 37000 12145 1930319433 5 6001 2775 23498794577866180731768774 27140591808848755540014450012:=
+ hIS.extend rbF 100 475649539761557223294390 1296201891731509880331326100 Kq Kq
+private theorem rbH:hIS 37000 12145 1930319433 5 6001 2890 24019358881009511619801396 28615083518160422023180767660:=
+ hIS.extend rbG 115 520564303143330888032622 1474491709311666483166317648 Kq Kq
+private theorem rbI:hIS 37000 12145 1930319433 5 6001 3114 24955458708764713632061572 31423844115906418748893474332:=
+ hIS.extend rbH 224 936099827755202012260176 2808760597745996725712706672 Kq Kq
+private theorem rbJ:hIS 37000 12145 1930319433 5 6001 3239 25435071890377218501590430 32947265071122169045280149620:=
+ hIS.extend rbI 125 479613181612504869528858 1523420955215750296386675288 Kq Kq
+private theorem rbK:hIS 37000 12145 1930319433 5 6001 3243 25449931143165278533784580 32995431329690303439566645916:=
+ hIS.extend rbJ 4 14859252788060032194150 48166258568134394286496296 Kq Kq
+private theorem rbL:hIS 37000 12145 1930319433 5 6001 3374 25920266424022068446024586 34551427776454273303825997112:=
+ hIS.extend rbK 131 470335280856789912240006 1555996446763969864259351196 Kq Kq
+private theorem rbM:hIS 37000 12145 1930319433 5 6001 3943 27621539090051581469525310 40751193593617978800873325716:=
+ hIS.extend rbL 569 1701272666029513023500724 6199765817163705497047328604 Kq Kq
+private theorem rbN:hIS 37000 12145 1930319433 5 6001 4108 28020247529712783371545896 42355850550272510318286869052:=
+ hIS.extend rbM 165 398708439661201902020586 1604656956654531517413543336 Kq Kq
+private theorem rbO:hIS 37000 12145 1930319433 5 6001 5380 29962702114241618933586432 51380425113103484373192199920:=
+ hIS.extend rbN 1272 1942454584528835562040536 9024574562830974054905330868 Kq Kq
+private theorem rbP:hIS 37000 12145 1930319433 5 6001 6405 30480950335663771366901808 54375186834724442928976725216:=
+ hIS.extend rbO 1025 518248221422152433315376 2994761721620958555784525296 Kq Kq
+private theorem rbQ:hIS 37000 12145 1930319433 5 6001 7401 30534721903329930017087472 54730749494919993471872433468:=
+ hIS.extend rbP 996 53771567666158650185664 355562660195550542895708252 Kq Kq
+theorem q9t:aaE 37000 12145 1930319433 243805 5 6001 1 7401=7389787124146433594344138677492:=hIS.close rbQ Kq
+theorem q9u:aaE 37000 12145 1930319433 222788 5 6001 3 7401=6638577374914308468231266411532:=hIS.close rbQ Kq
+theorem q9v:aaE 37000 12145 1930319433 218584 5 6001 5 7401=6400747905042869455495685812308:=hIS.close rbQ Kq
+theorem q9w:aaE 37000 12145 1930319433 214381 5 6001 7 7401=6162948969893333772690122300556:=hIS.close rbQ Kq
+theorem q9x:aaE 37000 12145 1930319433 212279 5 6001 9 7401=5989303485462694272850459567476:=hIS.close rbQ Kq
+theorem q9y:aaE 37000 12145 1930319433 210177 5 6001 11 7401=5815658001032054773010796834396:=hIS.close rbQ Kq
+theorem q9z:aaE 37000 12145 1930319433 184956 5 6001 13 7401=4936080280918330621106088836148:=hIS.close rbQ Kq
+theorem q9A:aaE 37000 12145 1930319433 151328 5 6001 17 7401=3690335654773471760603981593860:=hIS.close rbQ Kq
+theorem q9B:aaE 37000 12145 1930319433 134513 5 6001 21 6406=2958205148971927576367551669968:=hIS.close rbP Kq
+theorem q9C:aaE 37000 12145 1930319433 134513 5 6001 25 5381=2745862321665395778283706729616:=hIS.close rbO Kq
+theorem q9D:aaE 37000 12145 1930319433 135564 5 6001 33 4108=2400793767958990924476781166628:=hIS.close rbN Kq
+theorem q9E:aaE 37000 12145 1930319433 138367 5 6001 41 3375=2169900965458036339214218009470:=hIS.close rbL Kq
+theorem q9F:aaE 37000 12145 1930319433 158946 5 6001 49 3244=2428388620326723493292158202796:=hIS.close rbK Kq
+theorem q9G:aaE 37000 12145 1930319433 164779 5 6001 57 2891=2326826176518722259877950474864:=hIS.close rbH Kq
+theorem q9H:aaE 37000 12145 1930319433 173922 5 6001 65 2676=2324346086704611361961478759768:=hIS.close rbF Kq
+theorem q9I:aaE 37000 12145 1930319433 186087 5 6001 73 2550=2400557773253023379848157142408:=hIS.close rbD Kq
+theorem q9J:aaE 37000 12145 1930319433 195141 5 6001 81 2410=2413915855509759785029820548548:=hIS.close rbC Kq
+theorem q9K:aaE 37000 12145 1930319433 207235 5 6001 91 2278=2456631235615566632036168659968:=hIS.close rbA Kq
+theorem q9L:aaE 37000 12145 1930319433 273062 5 6001 1 7401=8283141482872157356854066845796:=hIS.close rbQ Kq
+def q6z:a9d:=⟨aAv.q93,rbU,2025,1930319433,6001,11000,1165,883,0,919,8283141482872157356854066845796,13854749722921008,6545034987295672705222602⟩
+theorem q71:q6z.aEg:=⟨rbS,aAv.q47.dLS,q9L,rbR,by decide+kernel⟩
+theorem q9M:aaE 37000 12145 1930319433 249523 5 6001 3 7401=7454923164999834147238099975452:=hIS.close rbQ Kq
+def q6A:a9d:=⟨aAv.q94,rbU,2025,1930319433,6001,11000,1165,883,0,919,7454923164999834147238099975452,13854749722921008,5927926428263977987760628⟩
+theorem q72:q6A.aEg:=⟨rbS,aAv.q48.dLS,q9M,rbR,by decide+kernel⟩
+theorem q9N:aaE 37000 12145 1930319433 244814 5 6001 5 7401=7201673660567213519843890202868:=hIS.close rbQ Kq
+def q6B:a9d:=⟨aAv.q95,rbU,2025,1930319433,6001,11000,1165,883,0,919,7201673660567213519843890202868,13854749722921008,5611961767908386335906728⟩
+theorem q73:q6B.aEg:=⟨rbS,aAv.q49.dLS,q9N,rbR,by decide+kernel⟩
+theorem q9O:aaE 37000 12145 1930319433 240107 5 6001 7 7401=6948485225578399552309714605228:=hIS.close rbQ Kq
+def q6C:a9d:=⟨aAv.q96,rbU,2025,1930319433,6001,11000,1165,883,0,919,6948485225578399552309714605228,13854749722921008,5438849777404444773537120⟩
+theorem q74:q6C.aEg:=⟨rbS,aAv.q5a.dLS,q9O,rbR,by decide+kernel⟩
+theorem q9P:aaE 37000 12145 1930319433 212279 5 6001 9 7401=5989303485462694272850459567476:=hIS.close rbQ Kq
+def q6D:a9d:=⟨aAv.q97,rbU,2025,1930319433,6001,11000,1165,883,0,919,5989303485462694272850459567476,13854749722921008,4233068121435340216573248⟩
+theorem q75:q6D.aEg:=⟨rbS,aAv.q5b.dLS,q9P,rbR,by decide+kernel⟩
+theorem q9Q:aaE 37000 12145 1930319433 201770 5 6001 11 7401=5558952593990760051357142457292:=hIS.close rbQ Kq
+def q6E:a9d:=⟨aAv.q98,rbU,2025,1930319433,6001,11000,1165,883,0,919,5558952593990760051357142457292,13854749722921008,4026399320460943635150352⟩
+theorem q76:q6E.aEg:=⟨rbS,aAv.q5c.dLS,q9Q,rbR,by decide+kernel⟩
+theorem q9R:aaE 37000 12145 1930319433 184956 5 6001 13 7401=4936080280918330621106088836148:=hIS.close rbQ Kq
+def q6F:a9d:=⟨aAv.q99,rbU,2025,1930319433,6001,11000,1165,883,0,919,4936080280918330621106088836148,13854749722921008,3756386003008542041743728⟩
+theorem q77:q6F.aEg:=⟨rbS,aAv.q5d.dLS,q9R,rbR,by decide+kernel⟩
+theorem q9S:aaE 37000 12145 1930319433 169487 5 6001 17 7401=4244815669816039959784272997908:=hIS.close rbQ Kq
+def q6G:a9d:=⟨aAv.raa,rbU,2025,1930319433,6001,11000,1165,883,0,919,4244815669816039959784272997908,13854749722921008,4133385731726212609464656⟩
+theorem q78:q6G.aEg:=⟨rbS,aAv.q5e.dLS,q9S,rbR,by decide+kernel⟩
+theorem q9T:aaE 37000 12145 1930319433 134513 5 6001 21 6406=2958205148971927576367551669968:=hIS.close rbP Kq
+def q6H:a9d:=⟨aAv.rab,rbU,2025,1930319433,6001,11000,1165,883,0,919,2958205148971927576367551669968,13854749722921008,3089608964753387839707104⟩
+theorem q79:q6H.aEg:=⟨rbS,aAv.q5f.dLS,q9T,rbR,by decide+kernel⟩
+theorem q9U:aaE 37000 12145 1930319433 134513 5 6001 25 5381=2745862321665395778283706729616:=hIS.close rbO Kq
+def q6I:a9d:=⟨aAv.rac,rbU,2025,1930319433,6001,11000,1165,883,0,919,2745862321665395778283706729616,13854749722921008,3418582101878949989418976⟩
+theorem q8a:q6I.aEg:=⟨rbS,aAv.q5g.dLS,q9U,rbR,by decide+kernel⟩
+theorem q9V:aaE 37000 12145 1930319433 130141 5 6001 33 3944=2249905330129009563596673620082:=hIS.close rbM Kq
+def q6J:a9d:=⟨aAv.rae,rbU,2025,1930319433,6001,11000,1165,883,0,919,2249905330129009563596673620082,13854749722921008,3135023587411327761986800⟩
+theorem q8b:q6J.aEg:=⟨rbS,aAv.q5h.dLS,q9V,rbR,by decide+kernel⟩
+theorem q9W:aaE 37000 12145 1930319433 132832 5 6001 41 3240=2027753601426577757146773863340:=hIS.close rbJ Kq
+def q6K:a9d:=⟨aAv.raf,rbU,2025,1930319433,6001,11000,1165,883,0,919,2027753601426577757146773863340,13854749722921008,3559868133139855522660608⟩
+theorem q8c:q6K.aEg:=⟨rbS,aAv.q5i.dLS,q9W,rbR,by decide+kernel⟩
+theorem q9X:aaE 37000 12145 1930319433 152588 5 6001 49 3115=2268135171773575604993230906068:=hIS.close rbI Kq
+def q6L:a9d:=⟨aAv.rag,rbU,2025,1930319433,6001,11000,1165,883,0,919,2268135171773575604993230906068,13854749722921008,3934110723475715337116160⟩
+theorem q8d:q6L.aEg:=⟨rbS,aAv.q5j.dLS,q9X,rbR,by decide+kernel⟩
+theorem q9Y:aaE 37000 12145 1930319433 158188 5 6001 57 2776=2170213583579116331816215170828:=hIS.close rbG Kq
+def q6M:a9d:=⟨aAv.rah,rbU,2025,1930319433,6001,11000,1165,883,0,919,2170213583579116331816215170828,13854749722921008,4338476475199390855292160⟩
+theorem q8e:q6M.aEg:=⟨rbS,aAv.q5k.dLS,q9Y,rbR,by decide+kernel⟩
+theorem q9Z:aaE 37000 12145 1930319433 166965 5 6001 65 2569=2166007282346113064170758512820:=hIS.close rbE Kq
+def q6N:a9d:=⟨aAv.rai,rbU,2025,1930319433,6001,11000,1165,883,0,919,2166007282346113064170758512820,13854749722921008,6499646462487495512813184⟩
+theorem q8f:q6N.aEg:=⟨rbS,aAv.q5l.dLS,q9Z,rbR,by decide+kernel⟩
+theorem q90:aaE 37000 12145 1930319433 186087 5 6001 73 2550=2400557773253023379848157142408:=hIS.close rbD Kq
+def q6O:a9d:=⟨aAv.raj,rbU,2025,1930319433,6001,11000,1165,883,0,919,2400557773253023379848157142408,13854749722921008,6263837047602483264476288⟩
+theorem q8g:q6O.aEg:=⟨rbS,aAv.q5m.dLS,q90,rbR,by decide+kernel⟩
+theorem q91:aaE 37000 12145 1930319433 187335 5 6001 81 2313=2247025998225224640717206600004:=hIS.close rbB Kq
+def q6P:a9d:=⟨aAv.rak,rbU,2025,1930319433,6001,11000,1165,883,0,980,2247025998225224640717206600004,13854749722921008,6761357158118152527835200⟩
+theorem q8h:q6P.aEg:=⟨rbS,aAv.q5n.dLS,q91,rbR,by decide+kernel⟩
+theorem q92:aaE 37000 12145 1930319433 207235 5 6001 91 2278=2456631235615566632036168659968:=hIS.close rbA Kq
+def q6Q:a9d:=⟨aAv.ral,rbU,2025,1930319433,6001,11000,1165,883,0,980,2456631235615566632036168659968,13854749722921008,8198001593770758120877312⟩
+theorem q8i:q6Q.aEg:=⟨rbS,aAv.q5o.dLS,q92,rbR,by decide+kernel⟩
+theorem kDS:dQB 1165 1336 883 0 919 980 6001 11000:=
+ ⟨(Row.extend 20 (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.single q71) (Row.single q72)) (Row.extend 6 (Row.single q73) (Row.single q74))) (Row.extend 12 (Row.extend 10 (Row.single q75) (Row.single q76)) (Row.extend 16 (Row.single q77) (Row.single q78)))) (Row.extend 48 (Row.extend 32 (Row.extend 24 (Row.single q79) (Row.single q8a)) (Row.extend 40 (Row.single q8b) (Row.single q8c))) (Row.extend 64 (Row.extend 56 (Row.single q8d) (Row.single q8e)) (Row.extend 72 (Row.single q8f) (Row.single q8g))))),
+  (Row.extend 90 (Row.single q8h) (Row.single q8i))⟩
+def q6R:a9d:=⟨aAv.ram,rbU,2025,1930319433,6001,11000,970,820,21,960,7389787124146433594344138677492,13854749722921008,5128426077923070403700640⟩
+theorem q8j:q6R.aEg:=⟨rbS,aAv.q5p.dLS,q9t,rbR,by decide+kernel⟩
+def q6S:a9d:=⟨aAv.rao,rbU,2025,1930319433,6001,11000,970,820,21,960,6638577374914308468231266411532,13854749722921008,4115077576088562767393280⟩
+theorem q8k:q6S.aEg:=⟨rbS,aAv.q5q.dLS,q9u,rbR,by decide+kernel⟩
+def q6T:a9d:=⟨aAv.rap,rbU,2025,1930319433,6001,11000,970,820,21,960,6400747905042869455495685812308,13854749722921008,3965228404881207978875584⟩
+theorem q8l:q6T.aEg:=⟨rbS,aAv.q5r.dLS,q9v,rbR,by decide+kernel⟩
+def q6U:a9d:=⟨aAv.raq,rbU,2025,1930319433,6001,11000,970,820,21,960,6162948969893333772690122300556,13854749722921008,3848977145652351551100192⟩
+theorem q8m:q6U.aEg:=⟨rbS,aAv.q5s.dLS,q9w,rbR,by decide+kernel⟩
+def q6V:a9d:=⟨aAv.rar,rbU,2025,1930319433,6001,11000,970,820,21,960,5989303485462694272850459567476,13854749722921008,4370695810763356005554720⟩
+theorem q8n:q6V.aEg:=⟨rbS,aAv.q5t.dLS,q9x,rbR,by decide+kernel⟩
+def q6W:a9d:=⟨aAv.ras,rbU,2025,1930319433,6001,11000,970,820,21,960,5815658001032054773010796834396,13854749722921008,4893474849750843467697792⟩
+theorem q8o:q6W.aEg:=⟨rbS,aAv.q5u.dLS,q9y,rbR,by decide+kernel⟩
+def q6X:a9d:=⟨aAv.rau,rbU,2025,1930319433,6001,11000,970,820,21,960,4936080280918330621106088836148,13854749722921008,3820731323587618641197568⟩
+theorem q8p:q6X.aEg:=⟨rbS,aAv.q5v.dLS,q9z,rbR,by decide+kernel⟩
+def q6Y:a9d:=⟨aAv.rav,rbU,2025,1930319433,6001,11000,970,820,21,960,3690335654773471760603981593860,13854749722921008,2929366152816113244165184⟩
+theorem q8q:q6Y.aEg:=⟨rbS,aAv.q5w.dLS,q9A,rbR,by decide+kernel⟩
+def q6Z:a9d:=⟨aAv.rax,rbU,2025,1930319433,6001,11000,970,820,21,960,2958205148971927576367551669968,13854749722921008,3068131233755993241087792⟩
+theorem q8r:q6Z.aEg:=⟨rbS,aAv.q5x.dLS,q9B,rbR,by decide+kernel⟩
+def q60:a9d:=⟨aAv.raz,rbU,2025,1930319433,6001,11000,970,820,21,960,2745862321665395778283706729616,13854749722921008,3334863108878786984892096⟩
+theorem q8s:q60.aEg:=⟨rbS,aAv.q5y.dLS,q9C,rbR,by decide+kernel⟩
+def q61:a9d:=⟨aAv.raA,rbU,2025,1930319433,6001,11000,970,820,21,960,2400793767958990924476781166628,13854749722921008,3423945782568762870487488⟩
+theorem q8t:q61.aEg:=⟨rbS,aAv.q5z.dLS,q9D,rbR,by decide+kernel⟩
+def q62:a9d:=⟨aAv.raB,rbU,2025,1930319433,6001,11000,970,820,21,960,2169900965458036339214218009470,13854749722921008,3856984995027356171925504⟩
+theorem q8u:q62.aEg:=⟨rbS,aAv.q5A.dLS,q9E,rbR,by decide+kernel⟩
+def q63:a9d:=⟨aAv.raC,rbU,2025,1930319433,6001,11000,970,820,21,960,2428388620326723493292158202796,13854749722921008,4274357896875410541597456⟩
+theorem q8v:q63.aEg:=⟨rbS,aAv.q5B.dLS,q9F,rbR,by decide+kernel⟩
+def q64:a9d:=⟨aAv.raD,rbU,2025,1930319433,6001,11000,970,820,21,960,2326826176518722259877950474864,13854749722921008,4660843418688475564186572⟩
+theorem q8w:q64.aEg:=⟨rbS,aAv.q5C.dLS,q9G,rbR,by decide+kernel⟩
+def q65:a9d:=⟨aAv.raE,rbU,2025,1930319433,6001,11000,970,820,21,960,2324346086704611361961478759768,13854749722921008,5224179507420420891397504⟩
+theorem q8x:q65.aEg:=⟨rbS,aAv.q5D.dLS,q9H,rbR,by decide+kernel⟩
+def q66:a9d:=⟨aAv.raF,rbU,2025,1930319433,6001,11000,970,820,21,960,2400557773253023379848157142408,13854749722921008,7240892523738149689669120⟩
+theorem q8y:q66.aEg:=⟨rbS,aAv.q5E.dLS,q9I,rbR,by decide+kernel⟩
+def q67:a9d:=⟨aAv.raG,rbU,2025,1930319433,6001,11000,970,820,21,1050,2413915855509759785029820548548,13854749722921008,7368030888034455647822736⟩
+theorem q8z:q67.aEg:=⟨rbS,aAv.q5F.dLS,q9J,rbR,by decide+kernel⟩
+def q68:a9d:=⟨aAv.raH,rbU,2025,1930319433,6001,11000,970,820,21,1050,2456631235615566632036168659968,13854749722921008,7254227797656236974449792⟩
+theorem q8A:q68.aEg:=⟨rbS,aAv.q5G.dLS,q9K,rbR,by decide+kernel⟩
+theorem kDT:dQB 970 1336 820 21 960 1050 6001 11000:=
+ ⟨(Row.extend 20 (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.single q8j) (Row.single q8k)) (Row.extend 6 (Row.single q8l) (Row.single q8m))) (Row.extend 12 (Row.extend 10 (Row.single q8n) (Row.single q8o)) (Row.extend 16 (Row.single q8p) (Row.single q8q)))) (Row.extend 48 (Row.extend 32 (Row.extend 24 (Row.single q8r) (Row.single q8s)) (Row.extend 40 (Row.single q8t) (Row.single q8u))) (Row.extend 64 (Row.extend 56 (Row.single q8v) (Row.single q8w)) (Row.extend 72 (Row.single q8x) (Row.single q8y))))),
+  (Row.extend 90 (Row.single q8z) (Row.single q8A))⟩
+def q69:a9d:=⟨aAv.raI,rbU,2025,1930319433,6001,11000,970,0,50,960,7389787124146433594344138677492,13854749722921008,5685696032294429723914590⟩
+theorem q8B:q69.aEg:=⟨rbS,aAv.q5H.dLS,q9t,rbR,by decide+kernel⟩
+def q7a:a9d:=⟨aAv.raJ,rbU,2025,1930319433,6001,11000,970,0,50,960,6638577374914308468231266411532,13854749722921008,4894491954191612348612336⟩
+theorem q8C:q7a.aEg:=⟨rbS,aAv.q5I.dLS,q9u,rbR,by decide+kernel⟩
+def q7b:a9d:=⟨aAv.raK,rbU,2025,1930319433,6001,11000,970,0,50,960,6400747905042869455495685812308,13854749722921008,4601899033356441628086960⟩
+theorem q8D:q7b.aEg:=⟨rbS,aAv.q5J.dLS,q9v,rbR,by decide+kernel⟩
+def q7c:a9d:=⟨aAv.raL,rbU,2025,1930319433,6001,11000,970,0,50,960,6162948969893333772690122300556,13854749722921008,4376017973236655833450160⟩
+theorem q8E:q7c.aEg:=⟨rbS,aAv.q5K.dLS,q9w,rbR,by decide+kernel⟩
+def q7d:a9d:=⟨aAv.raM,rbU,2025,1930319433,6001,11000,970,0,50,960,5989303485462694272850459567476,13854749722921008,4775226808507100061349880⟩
+theorem q8F:q7d.aEg:=⟨rbS,aAv.q5L.dLS,q9x,rbR,by decide+kernel⟩
+def q7e:a9d:=⟨aAv.raN,rbU,2025,1930319433,6001,11000,970,0,50,960,5815658001032054773010796834396,13854749722921008,5190616151162270186196640⟩
+theorem q8G:q7e.aEg:=⟨rbS,aAv.q5M.dLS,q9y,rbR,by decide+kernel⟩
+def q7f:a9d:=⟨aAv.raO,rbU,2025,1930319433,6001,11000,970,0,50,960,4936080280918330621106088836148,13854749722921008,4165412646315049600864230⟩
+theorem q8H:q7f.aEg:=⟨rbS,aAv.q5N.dLS,q9z,rbR,by decide+kernel⟩
+def q7g:a9d:=⟨aAv.raP,rbU,2025,1930319433,6001,11000,970,0,50,960,3690335654773471760603981593860,13854749722921008,3038032629061693461517968⟩
+theorem q8I:q7g.aEg:=⟨rbS,aAv.q5O.dLS,q9A,rbR,by decide+kernel⟩
+def q7h:a9d:=⟨aAv.raQ,rbU,2025,1930319433,6001,11000,970,0,50,960,2958205148971927576367551669968,13854749722921008,3034113249095672561610636⟩
+theorem q8J:q7h.aEg:=⟨rbS,aAv.q5P.dLS,q9B,rbR,by decide+kernel⟩
+def q7i:a9d:=⟨aAv.raR,rbU,2025,1930319433,6001,11000,970,0,50,960,2745862321665395778283706729616,13854749722921008,3220895500172929880523024⟩
+theorem q8K:q7i.aEg:=⟨rbS,aAv.q5Q.dLS,q9C,rbR,by decide+kernel⟩
+def q7j:a9d:=⟨aAv.raS,rbU,2025,1930319433,6001,11000,970,0,50,960,2400793767958990924476781166628,13854749722921008,3846451493055151823066112⟩
+theorem q8L:q7j.aEg:=⟨rbS,aAv.q5R.dLS,q9D,rbR,by decide+kernel⟩
+def q7k:a9d:=⟨aAv.raT,rbU,2025,1930319433,6001,11000,970,0,50,960,2169900965458036339214218009470,13854749722921008,4223695004902840987444464⟩
+theorem q8M:q7k.aEg:=⟨rbS,aAv.q5S.dLS,q9E,rbR,by decide+kernel⟩
+def q7l:a9d:=⟨aAv.raU,rbU,2025,1930319433,6001,11000,970,0,50,960,2428388620326723493292158202796,13854749722921008,4697098541686807949947584⟩
+theorem q8N:q7l.aEg:=⟨rbS,aAv.q5T.dLS,q9F,rbR,by decide+kernel⟩
+def q7m:a9d:=⟨aAv.raV,rbU,2025,1930319433,6001,11000,970,0,50,960,2326826176518722259877950474864,13854749722921008,5115700376912427079945128⟩
+theorem q8O:q7m.aEg:=⟨rbS,aAv.q5U.dLS,q9G,rbR,by decide+kernel⟩
+def q7n:a9d:=⟨aAv.raW,rbU,2025,1930319433,6001,11000,970,0,50,960,2324346086704611361961478759768,13854749722921008,5499089098824366801469296⟩
+theorem q8P:q7n.aEg:=⟨rbS,aAv.q5V.dLS,q9H,rbR,by decide+kernel⟩
+def q7o:a9d:=⟨aAv.raX,rbU,2025,1930319433,6001,11000,970,0,50,960,2400557773253023379848157142408,13854749722921008,5580988001184937677496640⟩
+theorem q8Q:q7o.aEg:=⟨rbS,aAv.q5W.dLS,q9I,rbR,by decide+kernel⟩
+def q7p:a9d:=⟨aAv.raY,rbU,2025,1930319433,6001,11000,970,0,50,1050,2413915855509759785029820548548,13854749722921008,7523927224396373112519360⟩
+theorem q8R:q7p.aEg:=⟨rbS,aAv.q5X.dLS,q9J,rbR,by decide+kernel⟩
+def q7q:a9d:=⟨aAv.raZ,rbU,2025,1930319433,6001,11000,970,0,50,1050,2456631235615566632036168659968,13854749722921008,7175982569555504353420800⟩
+theorem q8S:q7q.aEg:=⟨rbS,aAv.q5Y.dLS,q9K,rbR,by decide+kernel⟩
+theorem kDU:dQB 970 1336 0 50 960 1050 6001 11000:=
+ ⟨(Row.extend 20 (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.single q8B) (Row.single q8C)) (Row.extend 6 (Row.single q8D) (Row.single q8E))) (Row.extend 12 (Row.extend 10 (Row.single q8F) (Row.single q8G)) (Row.extend 16 (Row.single q8H) (Row.single q8I)))) (Row.extend 48 (Row.extend 32 (Row.extend 24 (Row.single q8J) (Row.single q8K)) (Row.extend 40 (Row.single q8L) (Row.single q8M))) (Row.extend 64 (Row.extend 56 (Row.single q8N) (Row.single q8O)) (Row.extend 72 (Row.single q8P) (Row.single q8Q))))),
+  (Row.extend 90 (Row.single q8R) (Row.single q8S))⟩
+def q7r:a9d:=⟨aAv.ra0,rbU,2013,1930319433,6001,11000,1000,0,0,960,7389787124146433594344138677492,13854749722921008,7981553228262840244899648⟩
+theorem q8T:q7r.aEg:=⟨rbS,aAv.q5Z.dLS,q9t,rbR,by decide+kernel⟩
+def q7s:a9d:=⟨aAv.ra1,rbU,2013,1930319433,6001,11000,1000,0,0,960,6638577374914308468231266411532,13854749722921008,6795300529248090465268800⟩
+theorem q8U:q7s.aEg:=⟨rbS,aAv.q50.dLS,q9u,rbR,by decide+kernel⟩
+def q7t:a9d:=⟨aAv.ra2,rbU,2013,1930319433,6001,11000,1000,0,0,960,6400747905042869455495685812308,13854749722921008,6858344976061859379876840⟩
+theorem q8V:q7t.aEg:=⟨rbS,aAv.q51.dLS,q9v,rbR,by decide+kernel⟩
+def q7u:a9d:=⟨aAv.ra3,rbU,2013,1930319433,6001,11000,1000,0,0,960,6162948969893333772690122300556,13854749722921008,6340830857163907328941152⟩
+theorem q8W:q7u.aEg:=⟨rbS,aAv.q52.dLS,q9w,rbR,by decide+kernel⟩
+def q7v:a9d:=⟨aAv.ra4,rbU,2013,1930319433,6001,11000,1000,0,0,960,5989303485462694272850459567476,13854749722921008,6838486658969052590567040⟩
+theorem q8X:q7v.aEg:=⟨rbS,aAv.q53.dLS,q9x,rbR,by decide+kernel⟩
+def q7w:a9d:=⟨aAv.ra5,rbU,2013,1930319433,6001,11000,1000,0,0,960,5815658001032054773010796834396,13854749722921008,7353501055258873559154144⟩
+theorem q8Y:q7w.aEg:=⟨rbS,aAv.q54.dLS,q9y,rbR,by decide+kernel⟩
+def q7x:a9d:=⟨aAv.ra6,rbU,2013,1930319433,6001,11000,1000,0,0,960,4936080280918330621106088836148,13854749722921008,6257996497922504877969312⟩
+theorem q8Z:q7x.aEg:=⟨rbS,aAv.q55.dLS,q9z,rbR,by decide+kernel⟩
+def q7y:a9d:=⟨aAv.ra7,rbU,2013,1930319433,6001,11000,1000,0,0,960,3690335654773471760603981593860,13854749722921008,4678407642250977613479360⟩
+theorem q80:q7y.aEg:=⟨rbS,aAv.q56.dLS,q9A,rbR,by decide+kernel⟩
+def q7z:a9d:=⟨aAv.ra8,rbU,2013,1930319433,6001,11000,1000,0,0,960,2958205148971927576367551669968,13854749722921008,4296382813903471891918080⟩
+theorem q81:q7z.aEg:=⟨rbS,aAv.q57.dLS,q9B,rbR,by decide+kernel⟩
+def q7A:a9d:=⟨aAv.ra9,rbU,2013,1930319433,6001,11000,1000,0,0,960,2745862321665395778283706729616,13854749722921008,4914584152293198358975008⟩
+theorem q82:q7A.aEg:=⟨rbS,aAv.q58.dLS,q9C,rbR,by decide+kernel⟩
+def q7B:a9d:=⟨aAv.rba,rbU,2013,1930319433,6001,11000,1000,0,0,960,2400793767958990924476781166628,13854749722921008,5827479850919671245130240⟩
+theorem q83:q7B.aEg:=⟨rbS,aAv.q59.dLS,q9D,rbR,by decide+kernel⟩
+def q7C:a9d:=⟨aAv.rbb,rbU,2013,1930319433,6001,11000,1000,0,0,960,2169900965458036339214218009470,13854749722921008,6374796835700903695557120⟩
+theorem q84:q7C.aEg:=⟨rbS,aAv.q6a.dLS,q9E,rbR,by decide+kernel⟩
+def q7D:a9d:=⟨aAv.rbc,rbU,2013,1930319433,6001,11000,1000,0,0,960,2428388620326723493292158202796,13854749722921008,7148443794182406042991360⟩
+theorem q85:q7D.aEg:=⟨rbS,aAv.q6b.dLS,q9F,rbR,by decide+kernel⟩
+def q7E:a9d:=⟨aAv.rbd,rbU,2013,1930319433,6001,11000,1000,0,0,960,2326826176518722259877950474864,13854749722921008,7835676609023609688784640⟩
+theorem q86:q7E.aEg:=⟨rbS,aAv.q6c.dLS,q9G,rbR,by decide+kernel⟩
+def q7F:a9d:=⟨aAv.rbe,rbU,2013,1930319433,6001,11000,1000,0,0,960,2324346086704611361961478759768,13854749722921008,9037894721669705395045152⟩
+theorem q87:q7F.aEg:=⟨rbS,aAv.q6d.dLS,q9H,rbR,by decide+kernel⟩
+def q7G:a9d:=⟨aAv.rbf,rbU,2013,1930319433,6001,11000,1000,0,0,960,2400557773253023379848157142408,13854749722921008,9830277940938868040601600⟩
+theorem q88:q7G.aEg:=⟨rbS,aAv.q6e.dLS,q9I,rbR,by decide+kernel⟩
+def q7H:a9d:=⟨aAv.rbg,rbU,2013,1930319433,6001,11000,1000,0,0,1050,2413915855509759785029820548548,13854749722921008,10596460322174883857548800⟩
+theorem q89:q7H.aEg:=⟨rbS,aAv.q6f.dLS,q9J,rbR,by decide+kernel⟩
+def q7I:a9d:=⟨aAv.rbh,rbU,2013,1930319433,6001,11000,1000,0,0,1050,2456631235615566632036168659968,13854749722921008,10576415533386756713397840⟩
+theorem q9a:q7I.aEg:=⟨rbS,aAv.q6g.dLS,q9K,rbR,by decide+kernel⟩
+theorem kDV:dQB 1000 1861 0 0 960 1050 6001 11000:=
+ ⟨(Row.extend 20 (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.single q8T) (Row.single q8U)) (Row.extend 6 (Row.single q8V) (Row.single q8W))) (Row.extend 12 (Row.extend 10 (Row.single q8X) (Row.single q8Y)) (Row.extend 16 (Row.single q8Z) (Row.single q80)))) (Row.extend 48 (Row.extend 32 (Row.extend 24 (Row.single q81) (Row.single q82)) (Row.extend 40 (Row.single q83) (Row.single q84))) (Row.extend 64 (Row.extend 56 (Row.single q85) (Row.single q86)) (Row.extend 72 (Row.single q87) (Row.single q88))))),
+  (Row.extend 90 (Row.single q89) (Row.single q9a))⟩
+def q7J:a9d:=⟨aAv.rbi,rbV,1811,1930319433,6001,11000,1468,0,0,960,7389787124146433594344138677492,13854749722921008,26231373827945289132516672⟩
+theorem q9b:q7J.aEg:=⟨rbT,aAv.q6h.dLS,q9t,rbR,by decide+kernel⟩
+def q7K:a9d:=⟨aAv.rbj,rbV,1811,1930319433,6001,11000,1468,0,0,960,6638577374914308468231266411532,13854749722921008,24844865090783364608929792⟩
+theorem q9c:q7K.aEg:=⟨rbT,aAv.q6i.dLS,q9u,rbR,by decide+kernel⟩
+def q7L:a9d:=⟨aAv.rbk,rbV,1811,1930319433,6001,11000,1468,0,0,960,6400747905042869455495685812308,13854749722921008,21657831672362395710536640⟩
+theorem q9d:q7L.aEg:=⟨rbT,aAv.q6j.dLS,q9v,rbR,by decide+kernel⟩
+def q7M:a9d:=⟨aAv.rbl,rbV,1811,1930319433,6001,11000,1468,0,0,960,6162948969893333772690122300556,13854749722921008,22031732551650157173951072⟩
+theorem q9e:q7M.aEg:=⟨rbT,aAv.q6k.dLS,q9w,rbR,by decide+kernel⟩
+def q7N:a9d:=⟨aAv.rbm,rbV,1811,1930319433,6001,11000,1468,0,0,960,5989303485462694272850459567476,13854749722921008,24271397445124276094227104⟩
+theorem q9f:q7N.aEg:=⟨rbT,aAv.q6l.dLS,q9x,rbR,by decide+kernel⟩
+def q7O:a9d:=⟨aAv.rbn,rbV,1811,1930319433,6001,11000,1468,0,0,960,5815658001032054773010796834396,13854749722921008,23235241987741209917771520⟩
+theorem q9g:q7O.aEg:=⟨rbT,aAv.q6m.dLS,q9y,rbR,by decide+kernel⟩
+def q7P:a9d:=⟨aAv.rbo,rbV,1811,1930319433,6001,11000,1468,0,0,960,4936080280918330621106088836148,13854749722921008,19365105322084407721001280⟩
+theorem q9h:q7P.aEg:=⟨rbT,aAv.q6n.dLS,q9z,rbR,by decide+kernel⟩
+def q7Q:a9d:=⟨aAv.rbp,rbV,1811,1930319433,6001,11000,1468,0,0,960,3690335654773471760603981593860,13854749722921008,16299470212701211144836096⟩
+theorem q9i:q7Q.aEg:=⟨rbT,aAv.q6o.dLS,q9A,rbR,by decide+kernel⟩
+def q7R:a9d:=⟨aAv.rbq,rbV,1811,1930319433,6001,11000,1468,0,0,960,2958205148971927576367551669968,13854749722921008,14454963692643985630764672⟩
+theorem q9j:q7R.aEg:=⟨rbT,aAv.q6p.dLS,q9B,rbR,by decide+kernel⟩
+def q7S:a9d:=⟨aAv.rbr,rbV,1811,1930319433,6001,11000,1468,0,0,960,2745862321665395778283706729616,13854749722921008,16283197117766377030506432⟩
+theorem q9k:q7S.aEg:=⟨rbT,aAv.q6q.dLS,q9C,rbR,by decide+kernel⟩
+def q7T:a9d:=⟨aAv.rbs,rbV,1811,1930319433,6001,11000,1468,0,0,960,2400793767958990924476781166628,13854749722921008,15279143724241730241152000⟩
+theorem q9l:q7T.aEg:=⟨rbT,aAv.q6r.dLS,q9D,rbR,by decide+kernel⟩
+def q7U:a9d:=⟨aAv.rbt,rbV,1811,1930319433,6001,11000,1468,0,0,960,2169900965458036339214218009470,13854749722921008,19466440212594880341331200⟩
+theorem q9m:q7U.aEg:=⟨rbT,aAv.q6s.dLS,q9E,rbR,by decide+kernel⟩
+def q7V:a9d:=⟨aAv.rbu,rbV,1811,1930319433,6001,11000,1468,0,0,960,2428388620326723493292158202796,13854749722921008,22094431051881805349807424⟩
+theorem q9n:q7V.aEg:=⟨rbT,aAv.q6t.dLS,q9F,rbR,by decide+kernel⟩
+def q7W:a9d:=⟨aAv.rbv,rbV,1811,1930319433,6001,11000,1468,0,0,960,2326826176518722259877950474864,13854749722921008,23629330754508815650028160⟩
+theorem q9o:q7W.aEg:=⟨rbT,aAv.q6u.dLS,q9G,rbR,by decide+kernel⟩
+def q7X:a9d:=⟨aAv.rbw,rbV,1811,1930319433,6001,11000,1468,0,0,960,2324346086704611361961478759768,13854749722921008,26469035414020372718037504⟩
+theorem q9p:q7X.aEg:=⟨rbT,aAv.q6v.dLS,q9H,rbR,by decide+kernel⟩
+def q7Y:a9d:=⟨aAv.rbx,rbV,1811,1930319433,6001,11000,1468,0,0,960,2400557773253023379848157142408,13854749722921008,28275170190929732301431040⟩
+theorem q9q:q7Y.aEg:=⟨rbT,aAv.q6w.dLS,q9I,rbR,by decide+kernel⟩
+def q7Z:a9d:=⟨aAv.rby,rbV,1811,1930319433,6001,11000,1468,0,0,1050,2413915855509759785029820548548,13854749722921008,30604016684114186346964224⟩
+theorem q9r:q7Z.aEg:=⟨rbT,aAv.q6x.dLS,q9J,rbR,by decide+kernel⟩
+def q70:a9d:=⟨aAv.rbz,rbV,1811,1930319433,6001,11000,1468,0,0,1050,2456631235615566632036168659968,13854749722921008,32701508156668919403401856⟩
+theorem q9s:q70.aEg:=⟨rbT,aAv.q6y.dLS,q9K,rbR,by decide+kernel⟩
+theorem kDW:dQB 1468 5588 0 0 960 1050 6001 11000:=
+ ⟨(Row.extend 20 (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.single q9b) (Row.single q9c)) (Row.extend 6 (Row.single q9d) (Row.single q9e))) (Row.extend 12 (Row.extend 10 (Row.single q9f) (Row.single q9g)) (Row.extend 16 (Row.single q9h) (Row.single q9i)))) (Row.extend 48 (Row.extend 32 (Row.extend 24 (Row.single q9j) (Row.single q9k)) (Row.extend 40 (Row.single q9l) (Row.single q9m))) (Row.extend 64 (Row.extend 56 (Row.single q9n) (Row.single q9o)) (Row.extend 72 (Row.single q9p) (Row.single q9q))))),
+  (Row.extend 90 (Row.single q9r) (Row.single q9s))⟩
+end ahk.Geo.ahm.ahl.dQA
+end
+section
+open ahk.Geo.ahm.ahl (aaE dQV dQM)
+namespace ahk.Geo.ahm.dRh
+open Finset ProximityPrize.Benchmark baw.avW.Mixed.dQE
+open baw.avW
+open scoped Classical
+structure a9d where
+ p:Page
+ x:cfs
+ J:ℕ
+ A:ℕ
+ al:ℕ
+ ah:ℕ
+ lo:ℕ
+ simple:ℕ
+ save:ℕ
+ fee:ℕ
+ F:ℕ
+ dRc:ℕ
+ V:ℕ
+namespace a9d
+def aSZ(r:a9d)(b:ℕ):=min r.p.stop ((r.p.B-1)/b+1)
+def ak5(r:a9d)(a b:ℕ):baG:=⟨6,1,a,b,r.A,r.p.B,r.p.D,r.p.W⟩
+def tangent(h m:ℕ):=47284+h-2*m
+def dQP(r:a9d)(h:ℕ):=3*(h-r.save)
+def full(r:a9d):=baq (r.p.D+1) (r.p.W+1)*r.A*r.p.B
+def tail(r:a9d):=r.dRc*r.A*r.p.B
+def aEZ(r:a9d)(h:ℤ):ℤ:=
+ let y:ℤ:=r.p.τ+h-r.lo
+ let z:ℤ:=r.p.c+3*(h-r.lo)
+ 6*1024^2*r.x.dQK r.J r.A r.p.B h -
+  36*(1024^2*(2*h*r.F+y*r.p.cut*r.full+z*r.tail)+6*y*bb9*r.V)
+def dcu(r:a9d):Prop:=
+ r.x.D=r.p.D∧r.x.W=r.p.W∧0<r.A∧0<r.p.B∧0<r.p.lo ∧
+ r.p.W<bb9∧r.A+r.ah*(r.p.W+r.p.W/2)≤bb9 ∧
+ (r.p.D<6*r.p.stop∨r.p.W<r.p.stop∨r.p.B≤r.p.lo*r.p.stop) ∧
+ r.p.c=3*(r.lo-r.save)∧r.p.τ=47284+r.lo-2*r.simple ∧
+ 0<r.p.c∧r.p.c≤3*r.p.τ∧2*r.lo≤r.p.c ∧
+ bb9*r.p.M+5000*bb9*r.p.hi≤r.fee*100000000000000 ∧
+ 970≤r.lo∧r.lo<r.p.top∧r.p.top≤5588∧r.simple≤r.lo ∧
+ Mixed.altitude r.x.S r.p.D r.p.W r.p.top≤6*K1.p ∧
+ 2*r.J≤r.p.W∧r.p.W+2*r.J≤r.p.D∧2*r.x.S+8*r.J≤r.p.W+2*r.p.D ∧
+ r.p.D*(131071+r.lo-2*r.lo)≤r.x.S*178276+r.p.W ∧
+ r.V<Page.aPM∧0<r.aEZ (max r.lo (if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else 1248):ℕ)∧0<r.aEZ r.p.top∧(if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else 1248)<r.p.top
+instance (r:a9d):Decidable r.dcu:=by unfold dcu;infer_instance
+structure aEg(r:a9d):Prop where
+ atj:r.x.dQJ
+ dLS:r.p.dQz 0 r.p.stop r.V
+ aaE:ahl.aaE r.p.D r.p.W r.A r.p.B 6 r.al r.p.lo r.p.stop=r.F
+ tails:dQV r.p.D r.p.W=r.dRc
+ ready:r.dcu
+variable{r:a9d}{a b h m:ℕ}
+theorem interpolate(r:a9d)(l t h:ℤ):
+  (t-l)*r.aEZ h=(t-h)*r.aEZ l+(h-l)*r.aEZ t:=by
+ unfold aEZ cfs.dQK
+ ring
+theorem dQ7(ok:r.aEg)(low:r.lo≤h)(cut:(if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else 1248)≤h)(high:h≤r.p.top):0<r.aEZ h:=by
+ obtain⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlt,_,_,_,_,_,_,_,_,h₀,h₁,htop⟩:=ok.ready
+ have hl:((max r.lo (if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else 1248):ℕ):ℤ)≤h:=by exact_mod_cast (max_le low cut)
+ have ht:(h:ℤ)≤r.p.top:=by exact_mod_cast high
+ have hl':((max r.lo (if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else 1248):ℕ):ℤ)<r.p.top:=by omega
+ have hm:=interpolate r (max r.lo (if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else 1248):ℕ) r.p.top h
+ have hh:0<((r.p.top:ℤ)-((max r.lo (if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else 1248):ℕ):ℤ))*r.aEZ h:=by
+  rw[hm]
+  rcases lt_or_eq_of_le hl with h'|h'
+  · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht) h₀.le) (mul_pos (sub_pos.mpr h') h₁)
+  · exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr (h' ▸ hl')) h₀)
+     (mul_nonneg (sub_nonneg.mpr hl) h₁.le)
+ exact pos_of_mul_pos_right hh (sub_nonneg.mpr hl'.le)
+theorem dQX(ok:r.aEg)(ha:r.al≤a)(hb:r.p.lo≤b):
+  dQW (r.ak5 a b) (r.aSZ b)≤r.F:=by
+ rw[←ok.aaE,aaE,dQM]
+ refine le_trans ?_ (sum_le_sum_of_subset (range_mono (min_le_left r.p.stop ((r.p.B-1)/b+1))))
+ unfold dQW
+ apply sum_le_sum
+ intro i _
+ simp only[dQO,ak5,one_mul,Nat.sub_zero,mul_zero]
+ exact Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left (Nat.mul_le_mul_right _ ha) _))
+  (Nat.sub_le_sub_left (Nat.mul_le_mul_right _ hb) _)
+theorem aen(ok:r.aEg)(a b:ℕ):
+  dRd (r.ak5 a b)=r.tail:=by
+ rw[tail,←ok.tails,dQV,dQM]
+ simp only[dRd,limit,baG.depth,baG.agE,ak5,dQO,mul_zero,Nat.sub_zero,sum_mul]
+end a9d
+end ahk.Geo.ahm.dRh
+namespace ahk.Geo.ahm.dRh.a9d
+open Finset ProximityPrize.Benchmark baw.avW.Mixed.dQE
+open baw.avW
+open scoped Classical
+variable{r:a9d}{a b h m:ℕ}
+section
+structure aj0(r:a9d) (a b h m:ℕ):Prop where
+ low:r.lo≤h
+ ahw:(if r.lo=1000 then 1337 else if r.lo=1468 then 1862 else 1248)≤h
+ high:h≤r.p.top
+ simple:r.simple≤ m
+ cap:m≤h
+ tags:r.al≤a∧a≤r.ah∧r.p.lo≤b∧b≤r.p.hi
+theorem fits(ok:r.aEg)(w:r.aj0 a b h m):Mixed.ajh r.x.S r.p.D r.p.W r.J h:=by
+ obtain⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlo,_,htop,_,hh,hw,hd,hsize,hbase,_⟩:=ok.ready
+ have low:=w.low
+ have high:=w.high
+ refine⟨by omega,?_,hw,hd,hsize,?_,by omega⟩
+ · apply le_trans _ hh
+   unfold Mixed.altitude
+   gcongr
+ · exact le_trans (Nat.mul_le_mul_left _ (by omega)) hbase
+theorem height(ok:r.aEg)(w:r.aj0 a b h m):
+  2*h≤r.dQP h∧tangent h m≤r.p.τ+(h-r.lo)∧r.dQP h=r.p.c+3*(h-r.lo) ∧
+  tangent h m*r.p.c≤r.p.τ*r.dQP h:=by
+ obtain⟨_,_,_,_,_,_,_,_,hc,hτ,hc₀,hs,hc',_,_,_,_,hm,_⟩:=ok.ready
+ have low:=w.low
+ have hn:=w.simple
+ have hy:tangent h m≤r.p.τ+(h-r.lo):=by unfold tangent;omega
+ have hz:r.dQP h=r.p.c+3*(h-r.lo):=by unfold dQP;omega
+ refine⟨by omega,hy,hz,?_⟩
+ rw[hz]
+ linarith only[Nat.mul_le_mul_right r.p.c hy,Nat.mul_le_mul_right (h-r.lo) hs]
+theorem adG(ok:r.aEg)(w:r.aj0 a b h m):
+  r.p.Within (r.ak5 a b) (tangent h m) (r.dQP h) (r.aSZ b) r.fee:=by
+ obtain⟨_,_,ha,hB,hlo,hw,hmax,hcap,_,_,hc,_,_,hfee,_⟩:=ok.ready
+ obtain⟨_,ha',hb,hb'⟩:=w.tags
+ have hp:0<b:=hlo.trans_le hb
+ have hz:=height ok w
+ refine⟨⟨rfl,rfl,rfl,rfl,rfl⟩,ha,hB,hw,?_,hb,hb',min_le_left _ _,?_,?_,hc,
+  (by omega),hz.2.2.2,?_⟩
+ · exact le_trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ ha') r.A) hmax
+ · intro i hi
+   change b*i<r.p.B
+   have hu:i≤(r.p.B-1)/b:=by unfold aSZ at hi;omega
+   rw[mul_comm]
+   have:=(Nat.le_div_iff_mul_le hp).mp hu
+   omega
+ · simp only[ak5]
+   have hh:=Nat.mul_le_mul_right r.p.stop hb
+   have he:r.p.B-1<((r.p.B-1)/b+1)*b:=
+    (Nat.div_lt_iff_lt_mul hp).mp (Nat.lt_succ_self _)
+   rw[mul_comm _ b] at he
+   unfold aSZ
+   rcases le_total r.p.stop ((r.p.B-1)/b+1) with h|h
+   · rw[min_eq_left h];omega
+   · rw[min_eq_right h];omega
+ · exact le_trans (Nat.add_le_add_left (Nat.mul_le_mul_left (5000*bb9) hb') (bb9*r.p.M)) hfee
+end
+section
+theorem a4T(ok:r.aEg)(w:r.aj0 a b h m):
+  36*(r.p.dRe (r.ak5 a b) (tangent h m) (2*h) (r.dQP h) (r.aSZ b) r.V:ℤ) <
+   6*1024^2*Mixed.aaP r.x.S r.p.D r.p.W r.J (r.A-1) (r.p.B-1) h:=by
+ obtain⟨hd,hw,ha,hB,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_⟩:=ok.ready
+ have hx:=dQ7 ok w.low w.ahw w.high
+ have hs:=cfs.hHX ok.atj r.J r.A r.p.B h ha hB (fits ok w).stop
+ rw[hd,hw] at hs
+ have hy:=height ok w
+ have low:=w.low
+ have hh:(r.p.dRe (r.ak5 a b) (tangent h m) (2*h) (r.dQP h) (r.aSZ b) r.V:ℤ) ≤
+   1024^2*(2*(h:ℤ)*r.F+(r.p.τ+h-(r.lo:ℤ))*r.p.cut*r.full+
+    (r.p.c+3*((h:ℤ)-r.lo))*r.tail)+6*(r.p.τ+h-(r.lo:ℤ))*bb9*r.V:=by
+  have h₁:(tangent h m:ℤ)≤r.p.τ+h-(r.lo:ℤ):=by omega
+  have h₂:(r.dQP h:ℤ)=r.p.c+3*((h:ℤ)-r.lo):=by omega
+  have h₃:=dQX ok w.tags.1 w.tags.2.2.1
+  have h₄:dQO (r.ak5 a b) 0 0=r.full:=by simp[ak5,dQO,full]
+  rw[Page.dRe,h₄,aen ok]
+  push_cast
+  rw[h₂]
+  gcongr
+ unfold aEZ at hx
+ dsimp only at hx
+ linarith only[hh,hx,hs]
+theorem dQ6(ok:r.aEg)(w:r.aj0 a b h m):
+  ∃f,dQH (r.ak5 a b) (tangent h m) (2*h) (r.dQP h) r.x.S r.J h r.p.cut (r.aSZ b)
+   r.p.length r.p.M r.p.τ r.p.c r.p.lo r.p.hi r.p.top r.fee f:=by
+ obtain⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hv,_⟩:=ok.ready
+ exact ok.dLS.dHd hv (adG ok w) (a4T ok w)
+end
+end ahk.Geo.ahm.dRh.a9d
+namespace ahk.Geo.ahm.dRh.dQA
+/-- A row of the price table, on an inclusive range of tags. -/
+def Row(l t s k f A B x y:ℕ):Prop:=
+ ∀a b,A≤a→a≤B→x≤b→ b≤y →
+  ∃r:a9d,r.aEg∧r.lo=l∧r.p.top=t∧r.simple=s∧r.save=k ∧
+   r.fee=f∧r.al≤a∧a≤r.ah∧r.p.lo≤b∧b≤r.p.hi
+theorem Row.single{r:a9d}(ok:r.aEg):
+  Row r.lo r.p.top r.simple r.save r.fee r.al r.ah r.p.lo r.p.hi:=
+ fun _ _ ha ha' hb hb'=>⟨r,ok,rfl,rfl,rfl,rfl,rfl,ha,ha',hb,hb'⟩
+variable{l t s k f A B x y:ℕ}
+theorem Row.extend(m:ℕ)(u:Row l t s k f A B x m)(v:Row l t s k f A B (m+1) y):
+  Row l t s k f A B x y:=by
+ intro a b ha ha' hb hb'
+ rcases le_or_gt b m with h|h
+ · exact u a b ha ha' hb h
+ · exact v a b ha ha' h hb'
+def charge(a:ℕ):ℕ:=
+ if a≤900 then 760 else if a≤3000 then 810 else if a≤6000 then 860 else 930
+def dQD(l t s k:ℕ):Prop:=
+ Row l t s k 760 1 900 1 24∧Row l t s k 810 901 3000 1 24 ∧
+ Row l t s k 860 3001 6000 1 24∧Row l t s k 930 6001 11000 1 24
+theorem dQD.find(u:dQD l t s k){a b:ℕ}
+  (ha:0<a)(ha':a≤11000)(hb:0<b)(hb':b≤24):
+  ∃r:a9d,r.aEg∧r.lo=l∧r.p.top=t∧r.simple=s∧r.save=k ∧
+   r.fee=charge a∧r.al≤a∧a≤r.ah∧r.p.lo≤b∧b≤r.p.hi:=by
+ unfold charge
+ split_ifs with r n q
+ · exact u.1 a b ha r hb hb'
+ · exact u.2.1 a b (by omega) n hb hb'
+ · exact u.2.2.1 a b (by omega) q hb hb'
+ · exact u.2.2.2 a b (by omega) ha' hb hb'
+end ahk.Geo.ahm.dRh.dQA
+noncomputable section
+namespace ahk.Geo.ahm.dRh
+open Gauss MvPolynomial abk.Geometry baw.baA baw.avW Module Finset Flow baE
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open baw.Lift baw.avW.Mixed
+open scoped Classical
+variable{P:Ideal R}{F:R}{H:Raw}{g:a5j}{s:K}{Γ U₀:Finset K}
+variable{d A B τ h c d₀ w₀ cut R₀ I₀ M S J:ℕ}{μ:ℚ}
+variable{r:I→K}{B₀ V:Polynomial K}{f:a5j}{a:ℕ}
+section
+/-- A single mixed lift and the diagonal rank inequality supply all weighted
+sections needed by the two-variable estimate. -/
+theorem dQU(l:baC P F d)(graph:bay P F H)(asH:dQI P)
+  (hx:bbh F=6)(hy:bbi F=1)(ha:0<bbf F)
+  (ha':bbf F≤11000)(hb:0<bbg F)(on₀:On g s P Γ)
+  (hprice:dQF (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*43≤1/100)
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:dQC g s U₀ h τ c)
+  (fit:Mixed.ajh S d₀ w₀ J h)(ht:2*h≤c)(hA:0<A)(hB:0<B)
+  (hi:d₀<6*I₀∨w₀<I₀∨A≤bbf F*I₀∨B≤bbg F*I₀)
+  (b:ℕ→ℕ→ℕ→ℚ)
+  (hpay:∀i<I₀,dQG (dRf F A B d₀ w₀) i τ (2*h) c cut bb9 M R₀ μ (b i))
+  (hsurplus:36*aav (dRf F A B d₀ w₀) τ (2*h) c cut I₀ R₀ b <
+   (aaP S d₀ w₀ J (A-1) (B-1) h:ℚ)):
+  Γ.card<M+5000*bb9*bbg F:=by
+ obtain⟨nh,U,u⟩:=ke0 (A-1) (B-1) ch agree he hlift fit ht
+ have hh:=fit.low
+ refine bound l graph asH hx hy ha ha' hb on₀ hprice hμ hr (by omega) ht u.cap
+  (aLv g s U₀ A B d₀ w₀ τ (2*h) c) (fun _=>dRi F hA hB)
+  (fun _ _ hv _ hz=>dQR _ hv _ (hs hz)) ?_ b hpay (altitude S d₀ w₀ nh) ?_
+ · apply dQL
+   simpa only[dRf,hx,hy,one_mul,mul_zero,add_zero] using hi
+ · exact lt_of_mul_lt_mul_left (hsurplus.trans_le u.dRb) (by norm_num)
+end
+section
+variable{τ₀ c₀ lo hi top fee:ℕ}
+theorem dRa(l:baC P F d)(graph:bay P F H)(asH:dQI P)
+  (hx:bbh F=6)(hy:bbi F=1)(ha:0<bbf F)
+  (ha':bbf F≤11000)(hb:0<bbg F)(on₀:On g s P Γ)
+  (hprice:dQF (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*43≤1/100)
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:dQC g s U₀ h τ c)
+  (fit:Mixed.ajh S d₀ w₀ J h)(ht:2*h≤c)
+  (b:ℕ→ℕ→ℕ→ℕ)(hprice':μ≤rate bb9 top)
+  (rc:dQH (dRf F A B d₀ w₀) τ (2*h) c S J h cut I₀ R₀ M τ₀ c₀ lo hi top fee b):
+  Γ.card<fee*100000000000000:=by
+ have hc:=rc.agt
+ have hτ:=hc.trans_le hlift.2.1
+ refine lt_of_lt_of_le ?_ rc.cost
+ refine dQU l graph asH hx hy ha ha' hb on₀ hprice hμ hr hs ch agree he hlift fit ht
+  rc.tag rc.span rc.dQY (fun i j m=>dQ8 bb9 (b i j m)) ?_ (bhu rc.bhu)
+ intro i hi'
+ exact(dQ4 rc.low rc.high rc.tag rc.budget (rc.active i hi') rc.steps rc.agt rc.af6
+  hμ hprice' (b i) (rc.cover i hi')).dQ5 hc hτ rc.char (2*h)
+end
+section
+variable{dQN:a9d}{m:ℕ}
+/-- A verified chart applies to any polynomial in its whole tag and height interval. -/
+theorem a9d.dQ1(ok:dQN.aEg)(win:dQN.aj0 (bbf F) (bbg F) h m)
+  (hx:bbh F=6)(hy:bbi F=1)(ha:0<bbf F)
+  (ha':bbf F≤11000)(hb:0<bbg F)(on₀:On g s P Γ)
+  (hprice:dQF (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*43≤1/100)
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)(hlift:dQC g s U₀ h (a9d.tangent h m) (dQN.dQP h))
+  (l:baC P F d)(graph:bay P F H)(asH:dQI P)
+  (hprice':μ≤rate bb9 dQN.p.top):
+  Γ.card<dQN.fee*100000000000000:=by
+ obtain⟨b,hb'⟩:=a9d.dQ6 ok win
+ have hf:dRf F dQN.A dQN.p.B dQN.p.D dQN.p.W=dQN.ak5 (bbf F) (bbg F):=by
+  simp only[dRf,hx,hy,a9d.ak5]
+ rw[←hf] at hb'
+ exact dRa l graph asH hx hy ha ha' hb on₀ hprice hμ hr hs ch agree he hlift
+  (a9d.fits ok win) (a9d.height ok win).1 b hprice' hb'
+end
+end ahk.Geo.ahm.dRh
+end
+noncomputable section
+namespace ahk.Geo.ahm.dRh.dQA
+open Gauss MvPolynomial abk.Geometry baw.baA baw.avW Module Finset Flow baE
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open baw.Lift baw.avW.Mixed
+open scoped Classical
+variable{P:Ideal R}{F:R}{H:Raw}{g:a5j}{s:K}{Γ U₀:Finset K}
+section
+variable{d h m l t j k:ℕ}{μ:ℚ}
+variable{r:I→K}{B₀ V:Polynomial K}{f:a5j}{a:ℕ}
+theorem dQD.agx(u:dQD l t j k)(ahw:(if l=1000 then 1337 else if l=1468 then 1862 else 1248)≤h)
+  (hl:l≤h)(hu:h≤t)(hm:j≤ m)(hm':m≤h)(hk:3*k+m≤h)
+  (hx:bbh F=6)(hy:bbi F=1)(ha:0<bbf F)
+  (ha':bbf F≤11000)(hb:0<bbg F)(hb':bbg F≤24)(on₀:On g s P Γ)
+  (hp:dQF (pair g s) Γ μ)(hμ:0≤μ)(hr:μ*43≤1/100)
+  (hs:Γ⊆U₀)(ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)
+  (lif:∀C τ:ℕ,2*h+m≤C→ C≤τ→47284+h≤τ+2*m→dQC g s U₀ h τ C)
+  (law:baC P F d)(graph:bay P F H)(asH:dQI P)
+  (hw:μ≤rate bb9 h):
+  Γ.card<charge (bbf F)*100000000000000:=by
+ obtain⟨b,hc,h₀,h₁,h₂,h₃,h₄,ht⟩:=u.find ha ha' hb hb'
+ have win:b.aj0 (bbf F) (bbg F) h m:=⟨by omega,by rw[h₀];exact ahw,by omega,by omega,hm',ht⟩
+ have hi:h≤b.p.top:=win.high
+ obtain⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,cap,_⟩:=hc.ready
+ have hh:dQC g s U₀ h (a9d.tangent h m) (b.dQP h):=by
+  unfold a9d.tangent a9d.dQP
+  apply lif<;>omega
+ rw[←h₄]
+ apply a9d.dQ1 hc win hx hy ha ha' hb on₀ hp hμ hr hs ch agree he hh law graph asH
+ apply hw.trans
+ have hprice:=beg hi
+ unfold rate
+ gcongr
+end
+section
+variable{d h m:ℕ}
+variable{r:I→K}{B₀ V:Polynomial K}{f:a5j}{a:ℕ}
+theorem dRm(h:ℕ):dV9 h=rate bb9 h:=by
+ unfold dV9 rate
+ norm_num[bb9]
+<;>ring
+theorem dRk(hu:h≤5588):dV9 h*43≤1/100:=by
+ have hx:(bee h:ℚ)≤5588:=by exact_mod_cast (bef h).trans hu
+ unfold dV9
+ norm_num[bb9]
+ linarith
+def dRg(g:a5j)(s:K)(U₀:Finset K)(h m:ℕ):Prop:=
+ ∀{P:Ideal R} {F:R} {H:Raw} {Γ:Finset K} {d:ℕ},
+  Γ⊆U₀→ bbh F=6→ bbi F=1→0<bbf F→ bbf F≤11000 →
+  0<bbg F→ bbg F≤24→On g s P Γ →
+  baC P F d→ bay P F H→dQI P →
+  Γ.card<charge (bbf F)*100000000000000
+theorem dQD.components(u:dQD 1165 1336 883 0)
+  (hl:1248≤h)(hu:h≤1336)(hm:m≤h)(hs:883≤ m)
+  (ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h)
+  (lif:∀C τ:ℕ,2*h+m≤C→ C≤τ→47284+h≤τ+2*m→dQC g s U₀ h τ C):
+  dRg g s U₀ h m:=by
+ intro P F H Γ d hsub hx hy ha ha' hb hb' on₀ law graph asH
+ exact u.agx (by norm_num<;>omega) (by omega) hu hs hm (by omega) hx hy ha ha' hb hb' on₀
+  (dRj ch agree he (by omega) (by omega) hsub) (dRl h) (dRk (by omega))
+  hsub ch agree he lif law graph asH (dRm h).le
+end
+end ahk.Geo.ahm.dRh.dQA
+end
+end
+section
+namespace ahk.Geo.ahm.dRh.aAv
+def kWB:Page:=⟨88021,28892,493000,1,1,35663921,1336,46683,3495,20,8,3888,3186,14671⟩
+private theorem re7:kWB.d06 0 14671 542722880476508436098692800:=
+ Page.d06.fit20 0x20a04000000000000000006 4 Kq
+theorem qtR:kWB.d06 0 kWB.stop 542722880476508436098692800:=
+ re7
+def kU4:Page:=⟨88021,28892,446250,4,4,35648921,1336,46683,3495,26,6,3540,2905,14671⟩
+private theorem rkK:kU4.d06 0 14671 450583819023665893320985800:=
+ Page.d06.fit20 4 5 Kq
+theorem qvB:kU4.d06 0 kU4.stop 450583819023665893320985800:=
+ rkK
+def kWj:Page:=⟨88021,28892,429250,9,9,35623921,1336,46683,3495,32,8,3207,2631,14671⟩
+private theorem roG:kWj.d06 0 14671 475218686664671497159828752:=
+ Page.d06.fit20 4 5 Kq
+theorem qxr:kWj.d06 0 kWj.stop 475218686664671497159828752:=
+ roG
+def nmY:Page:=⟨88021,28892,427125,10,10,35618921,1336,46683,3495,32,8,2554,2092,14671⟩
+private theorem nnE:nmY.d06 0 14671 446393191745073082594480544:=
+ Page.d06.fit20 4 6 Kq
+theorem nmM:nmY.d06 0 nmY.stop 446393191745073082594480544:=
+ nnE
+def qEL:Page:=⟨88021,28892,399500,12,12,35608921,1336,46683,3495,34,10,2770,2274,14671⟩
+private theorem rgL:qEL.d06 0 14671 462772073771289293734647600:=
+ Page.d06.fit20 5 6 Kq
+theorem qtT:qEL.d06 0 qEL.stop 462772073771289293734647600:=
+ rgL
+def nmV:Page:=⟨88021,28892,348500,14,14,35598921,1336,46683,3495,40,6,2588,2124,14671⟩
+private theorem nnk:nmV.d06 0 14671 352969542227136883197972096:=
+ Page.d06.fit20 0 6 Kq
+theorem nmI:nmV.d06 0 nmV.stop 352969542227136883197972096:=
+ nnk
+def qFl:Page:=⟨88021,28892,345600,17,17,35583921,1336,46683,3495,46,8,2954,1212,14671⟩
+private theorem rgS:qFl.d06 0 14671 344260816679184346791704064:=
+ Page.d06.fit20 0 5 Kq
+theorem qut:qFl.d06 0 qFl.stop 344260816679184346791704064:=
+ rgS
+def qFB:Page:=⟨88021,28892,454400,21,22,35558921,1336,46683,3495,68,8,2788,2646,14671⟩
+private theorem rkl:qFB.d06 0 14671 434196190338497703891659904:=
+ Page.d06.fit20 0 6 Kq
+theorem quJ:qFB.d06 0 qFB.stop 434196190338497703891659904:=
+ rkl
+def qSZ:Page:=⟨75000,24618,401964,2,2,38005560,1336,46683,3495,19,8,3498,2886,12501⟩
+private theorem rlJ:qSZ.d06 0 12501 226393669602701032374737088:=
+ Page.d06.fit20 0x1258b900c0000000000006 4 Kq
+theorem qKI:qSZ.d06 0 qSZ.stop 226393669602701032374737088:=
+ rlJ
+def qS2:Page:=⟨75000,24618,376615,5,5,37990560,1336,46683,3495,24,6,2940,2408,12501⟩
+private theorem rh8:qS2.d06 0 12501 189282245172814710612981216:=
+ Page.d06.fit20 4 5 Kq
+theorem qKL:qS2.d06 0 qS2.stop 189282245172814710612981216:=
+ rh8
+def qS6:Page:=⟨75000,24618,365751,9,9,37970560,1336,46683,3495,27,6,3414,1870,12501⟩
+private theorem rny:qS6.d06 0 12501 207315431233330925701079388:=
+ Page.d06.fit20 3 4 Kq
+theorem qKP:qS6.d06 0 qS6.stop 207315431233330925701079388:=
+ rny
+def qS7:Page:=⟨75000,24618,363940,10,10,37965560,1336,46683,3495,27,8,2276,1870,12501⟩
+private theorem rmE:qS7.d06 0 12501 197704373270378617025338496:=
+ Page.d06.fit20 4 6 Kq
+theorem qKQ:qS7.d06 0 qS7.stop 197704373270378617025338496:=
+ rmE
+def qTl:Page:=⟨75000,24618,340402,12,12,37955560,1336,46683,3495,30,4,2646,2174,12501⟩
+private theorem rhp:qTl.d06 0 12501 190481993254636130409035328:=
+ Page.d06.fit20 0 5 Kq
+theorem qK4:qTl.d06 0 qTl.stop 190481993254636130409035328:=
+ rhp
+def qTL:Page:=⟨75000,24618,294475,17,18,37925560,1336,46683,3495,39,5,2504,1027,12501⟩
+private theorem rk1:qTL.d06 0 12501 148883351686532070031337135:=
+ Page.d06.fit20 0 5 Kq
+theorem qLu:qTL.d06 0 qTL.stop 148883351686532070031337135:=
+ rk1
+def q4h:Page:=⟨52000,17068,291249,1,1,40357200,1336,46683,3495,12,3,2948,2432,8667⟩
+private theorem rip:q4h.d06 0 8667 39127456048444393311665964:=
+ Page.d06.fit20 0x5d4b36ee5bb25894e131200000000000000000002 3 Kq
+theorem qWH:q4h.d06 0 q4h.stop 39127456048444393311665964:=
+ rip
+def q4k:Page:=⟨52000,17068,263630,4,4,40342200,1336,46683,3495,15,3,2469,2025,8667⟩
+private theorem rkb:q4k.d06 0 8667 31503399264878467124031840:=
+ Page.d06.fit20 0x1648a9424384820000000000000000000002 4 Kq
+theorem qWK:q4k.d06 0 q4k.stop 31503399264878467124031840:=
+ rkb
+def q4o:Page:=⟨52000,17068,254843,8,8,40322200,1336,46683,3495,19,6,2280,1250,8667⟩
+private theorem ris:q4o.d06 0 8667 29971320329196665576309700:=
+ Page.d06.fit20 3 4 Kq
+theorem qWO:q4o.d06 0 q4o.stop 29971320329196665576309700:=
+ ris
+def q4q:Page:=⟨52000,17068,252332,10,10,40312200,1336,46683,3495,19,3,2020,1658,8667⟩
+private theorem rnJ:q4q.d06 0 8667 31828947391047608256828672:=
+ Page.d06.fit20 0 5 Kq
+theorem qWQ:q4q.d06 0 q4q.stop 31828947391047608256828672:=
+ rnJ
+def q4u:Page:=⟨52000,17068,190818,15,16,40282200,1336,46683,3495,25,4,1684,692,8667⟩
+private theorem rit:q4u.d06 0 8667 19941204110678703852064512:=
+ Page.d06.fit20 0 6 Kq
+theorem qWU:q4u.d06 0 q4u.stop 19941204110678703852064512:=
+ rit
+def q93:Page:=⟨37000,12145,207234,1,2,43637495,1336,46683,3495,9,3,1632,1338,6167⟩
+private theorem rkc:q93.d06 0 6167 6112851544686724192566834:=
+ Page.d06.fit20 0x95cfa1c174c11960e0000000000002 4 Kq
+theorem q47:q93.d06 0 q93.stop 6112851544686724192566834:=
+ rkc
+def q96:Page:=⟨37000,12145,182224,7,8,43607495,1336,46683,3495,14,4,1689,1389,6167⟩
+private theorem rgK:q96.d06 0 6167 5473249867863199266862248:=
+ Page.d06.fit20 2 4 Kq
+theorem q5a:q96.d06 0 q96.stop 5473249867863199266862248:=
+ rgK
+def rab:Page:=⟨37000,12145,191008,21,24,43527495,1336,46683,3495,28,4,1412,670,6167⟩
+private theorem rhA:rab.d06 0 6167 4589443622427668934938912:=
+ Page.d06.fit20 0 5 Kq
+theorem q5f:rab.d06 0 rab.stop 4589443622427668934938912:=
+ rhA
+end ahk.Geo.ahm.dRh.aAv
+end
+section
+namespace ahk.Geo.ahm.dRh.aAv
+def kUC:Page:=⟨88021,28892,471750,2,2,35658921,1336,46683,3495,22,8,3678,3024,14671⟩
+private theorem nnd:kUC.d06 0 14671 501796879860875059200810208:=
+ Page.d06.fit20 6 4 Kq
+theorem nmH:kUC.d06 0 kUC.stop 501796879860875059200810208:=
+ nnd
+def kVi:Page:=⟨88021,28892,442000,5,5,35643921,1336,46683,3495,28,6,3730,3060,14671⟩
+private theorem rns:kVi.d06 0 14671 463119579254406839218520784:=
+ Page.d06.fit20 4 4 Kq
+theorem qv4:kVi.d06 0 kVi.stop 463119579254406839218520784:=
+ rns
+def kV3:Page:=⟨88021,28892,431375,8,8,35628921,1336,46683,3495,32,9,2961,2430,14671⟩
+private theorem rhy:kV3.d06 0 14671 444775354712670829445699454:=
+ Page.d06.fit20 6 5 Kq
+theorem qxq:kV3.d06 0 kV3.stop 444775354712670829445699454:=
+ rhy
+def qEK:Page:=⟨88021,28892,425000,11,11,35613921,1336,46683,3495,32,8,2854,2342,14671⟩
+private theorem rmR:qEK.d06 0 14671 494049300667392076010197184:=
+ Page.d06.fit20 4 6 Kq
+theorem qtS:qEK.d06 0 qEK.stop 494049300667392076010197184:=
+ rmR
+def qEM:Page:=⟨88021,28892,374000,13,13,35603921,1336,46683,3495,37,5,2854,2342,14671⟩
+private theorem rjm:qEM.d06 0 14671 406276945766675847833329720:=
+ Page.d06.fit20 0 6 Kq
+theorem qtU:qEM.d06 0 qEM.stop 406276945766675847833329720:=
+ rjm
+def qFa:Page:=⟨88021,28892,314500,16,16,35588921,1336,46683,3495,44,6,2996,1231,14671⟩
+private theorem rjp:qFa.d06 0 14671 302500087437095132143237800:=
+ Page.d06.fit20 0 5 Kq
+theorem qui:qFa.d06 0 qFa.stop 302500087437095132143237800:=
+ rjp
+def nmW:Page:=⟨88021,28892,458500,18,18,35578921,1336,46683,3495,45,8,3420,1404,14671⟩
+private theorem nnq:nmW.d06 0 14671 545252570979362316874727424:=
+ Page.d06.fit20 0 5 Kq
+theorem nmJ:nmW.d06 0 nmW.stop 545252570979362316874727424:=
+ nnq
+def qFC:Page:=⟨88021,28892,454400,23,24,35548921,1336,46683,3495,71,10,2490,2586,14671⟩
+private theorem rg0:qFC.d06 0 14671 438020492549306769366974880:=
+ Page.d06.fit20 0 6 Kq
+theorem dFK:qFC.d06 0 qFC.stop 438020492549306769366974880:=
+ rg0
+def qS0:Page:=⟨75000,24618,383857,3,3,38000560,1336,46683,3495,21,8,3378,2778,12501⟩
+private theorem rmx:qS0.d06 0 12501 208428789092529623525803104:=
+ Page.d06.fit20 0x3088d060000000000006 4 Kq
+theorem qKJ:qS0.d06 0 qS0.stop 208428789092529623525803104:=
+ rmx
+def qS3:Page:=⟨75000,24618,372994,6,6,37985560,1336,46683,3495,26,6,3232,2652,12501⟩
+private theorem rpj:qS3.d06 0 12501 197722475474324790311110896:=
+ Page.d06.fit20 4 4 Kq
+theorem qKM:qS3.d06 0 qS3.stop 197722475474324790311110896:=
+ rpj
+def qS5:Page:=⟨75000,24618,367561,8,8,37975560,1336,46683,3495,27,9,2793,2295,12501⟩
+private theorem ros:qS5.d06 0 12501 201520613547047516231793798:=
+ Page.d06.fit20 6 5 Kq
+theorem qKO:qS5.d06 0 qS5.stop 201520613547047516231793798:=
+ ros
+def qTa:Page:=⟨75000,24618,362130,11,11,37960560,1336,46683,3495,27,10,2292,1884,12501⟩
+private theorem rlQ:qTa.d06 0 12501 212732695344659369405488800:=
+ Page.d06.fit20 5 6 Kq
+theorem qKT:qTa.d06 0 qTa.stop 212732695344659369405488800:=
+ rlQ
+def qTH:Page:=⟨75000,24618,296946,14,14,37945560,1336,46683,3495,34,6,2284,1876,12501⟩
+private theorem rj6:qTH.d06 0 12501 153663958242637036711599936:=
+ Page.d06.fit20 0 6 Kq
+theorem qLq:qTH.d06 0 qTH.stop 153663958242637036711599936:=
+ rj6
+def qTM:Page:=⟨75000,24618,411380,19,20,37915560,1336,46683,3495,55,5,3370,1383,12501⟩
+private theorem rik:qTM.d06 0 12501 184140693746565196425670140:=
+ Page.d06.fit20 0 4 Kq
+theorem qLv:qTM.d06 0 qTM.stop 184140693746565196425670140:=
+ rik
+def qTN:Page:=⟨75000,24618,387180,21,24,37895560,1336,46683,3495,58,6,2492,1181,12501⟩
+private theorem ril:qTN.d06 0 12501 167417411354794590055819200:=
+ Page.d06.fit20 0 6 Kq
+theorem qLw:qTN.d06 0 qTN.stop 167417411354794590055819200:=
+ ril
+def q4j:Page:=⟨52000,17068,266141,3,3,40347200,1336,46683,3495,14,6,2248,1840,8667⟩
+private theorem rhz:q4j.d06 0 8667 32055696288007821397559400:=
+ Page.d06.fit20 0x754a83c3c00000000004 4 Kq
+theorem qWJ:q4j.d06 0 q4j.stop 32055696288007821397559400:=
+ rhz
+def q4m:Page:=⟨52000,17068,258609,6,6,40332200,1336,46683,3495,18,6,2289,1887,8667⟩
+private theorem rir:q4m.d06 0 8667 31257514622120601655551672:=
+ Page.d06.fit20 4 4 Kq
+theorem qWM:q4m.d06 0 q4m.stop 31257514622120601655551672:=
+ rir
+def q4n:Page:=⟨52000,17068,256098,7,7,40327200,1336,46683,3495,19,6,2280,1875,8667⟩
+private theorem roF:q4n.d06 0 8667 31295102828526520915449600:=
+ Page.d06.fit20 4 4 Kq
+theorem qWN:q4n.d06 0 q4n.stop 31295102828526520915449600:=
+ roF
+def q4s:Page:=⟨52000,17068,236012,12,12,40302200,1336,46683,3495,20,4,2058,844,8667⟩
+private theorem rnK:q4s.d06 0 8667 27908078744001876227991936:=
+ Page.d06.fit20 0 5 Kq
+theorem qWS:q4s.d06 0 q4s.stop 27908078744001876227991936:=
+ rnK
+def q4v:Page:=⟨52000,17068,204170,17,18,40272200,1336,46683,3495,27,4,2084,856,8667⟩
+private theorem rmP:q4v.d06 0 8667 24636237943151647853933056:=
+ Page.d06.fit20 0 5 Kq
+theorem qWV:q4v.d06 0 q4v.stop 24636237943151647853933056:=
+ rmP
+def q4w:Page:=⟨52000,17068,285223,19,20,40262200,1336,46683,3495,38,6,2292,940,8667⟩
+private theorem rgE:q4w.d06 0 8667 28252525746249790937229600:=
+ Page.d06.fit20 0 4 Kq
+theorem qWW:q4w.d06 0 q4w.stop 28252525746249790937229600:=
+ rgE
+def q94:Page:=⟨37000,12145,189370,3,4,43627495,1336,46683,3495,10,3,1620,1332,6167⟩
+private theorem rgI:q94.d06 0 6167 5573702343215479254191250:=
+ Page.d06.fit20 0x26a99335ea0e91080000000000002 4 Kq
+theorem q48:q94.d06 0 q94.stop 5573702343215479254191250:=
+ rgI
+def q97:Page:=⟨37000,12145,180437,9,10,43597495,1336,46683,3495,14,2,1526,1254,6167⟩
+private theorem rl1:q97.d06 0 6167 5402781497146840858193884:=
+ Page.d06.fit20 0 5 Kq
+theorem q5b:q97.d06 0 q97.stop 5402781497146840858193884:=
+ rl1
+def raa:Page:=⟨37000,12145,198240,17,20,43547495,1336,46683,3495,18,2,1574,646,6167⟩
+private theorem rkd:raa.d06 0 6167 6845645857958061892694788:=
+ Page.d06.fit20 0 4 Kq
+theorem q5e:raa.d06 0 raa.stop 6845645857958061892694788:=
+ rkd
+end ahk.Geo.ahm.dRh.aAv
+end
+section
+namespace ahk.Geo.ahm.dRh.aAv
+def kUP:Page:=⟨88021,28892,450500,3,3,35653921,1336,46683,3495,24,8,3540,2910,14671⟩
+private theorem rjz:kUP.d06 0 14671 461773356798182004275346720:=
+ Page.d06.fit20 6 5 Kq
+theorem quK:kUP.d06 0 kUP.stop 461773356798182004275346720:=
+ rjz
+def kVy:Page:=⟨88021,28892,437750,6,6,35638921,1336,46683,3495,30,6,3875,3175,14671⟩
+private theorem nnw:kVy.d06 0 14671 470929731693332654064261048:=
+ Page.d06.fit20 4 4 Kq
+theorem nmL:kVy.d06 0 kVy.stop 470929731693332654064261048:=
+ nnw
+def kVO:Page:=⟨88021,28892,433500,7,7,35633921,1336,46683,3495,32,9,3575,2935,14671⟩
+private theorem rhw:kVO.d06 0 14671 466263767976031259337186963:=
+ Page.d06.fit20 6 5 Kq
+theorem qxp:kVO.d06 0 kVO.stop 466263767976031259337186963:=
+ rhw
+def qEZ:Page:=⟨88021,28892,323000,15,15,35593921,1336,46683,3495,42,5,2892,1187,14671⟩
+private theorem rk8:qEZ.d06 0 14671 299678837772006400470597120:=
+ Page.d06.fit20 0 6 Kq
+theorem qt7:qEZ.d06 0 qEZ.stop 299678837772006400470597120:=
+ rk8
+def qFA:Page:=⟨88021,28892,482800,19,20,35568921,1336,46683,3495,64,6,3420,1404,14671⟩
+private theorem rkk:qFA.d06 0 14671 414244930682227238262859680:=
+ Page.d06.fit20 0 5 Kq
+theorem quI:qFA.d06 0 qFA.stop 414244930682227238262859680:=
+ rkk
+def qSU:Page:=⟨75000,24618,420070,1,1,38010560,1336,46683,3495,17,8,3660,3000,12501⟩
+private theorem ri4:qSU.d06 0 12501 246239459650156172427655680:=
+ Page.d06.fit20 0x2e7ce940e0000000000006 4 Kq
+theorem qKD:qSU.d06 0 qSU.stop 246239459650156172427655680:=
+ ri4
+def qS1:Page:=⟨75000,24618,380236,4,4,37995560,1336,46683,3495,22,6,3550,2905,12501⟩
+private theorem rol:qS1.d06 0 12501 210530481561655859230354680:=
+ Page.d06.fit20 4 4 Kq
+theorem qKK:qS1.d06 0 qS1.stop 210530481561655859230354680:=
+ rol
+def qS4:Page:=⟨75000,24618,369372,7,7,37980560,1336,46683,3495,27,9,2860,2352,12501⟩
+private theorem rnv:qS4.d06 0 12501 194673502833152933754626112:=
+ Page.d06.fit20 6 5 Kq
+theorem qKN:qS4.d06 0 qS4.stop 194673502833152933754626112:=
+ rnv
+def qTw:Page:=⟨75000,24618,318674,13,13,37950560,1336,46683,3495,31,5,2580,2116,12501⟩
+private theorem rpq:qTw.d06 0 12501 181056282566827899478945680:=
+ Page.d06.fit20 0 5 Kq
+theorem qLf:qTw.d06 0 qTw.stop 181056282566827899478945680:=
+ rpq
+def qTK:Page:=⟨75000,24618,275218,15,16,37935560,1336,46683,3495,36,4,2108,1730,12501⟩
+private theorem rjh:qTK.d06 0 12501 139531716090027913630946944:=
+ Page.d06.fit20 0 6 Kq
+theorem qLt:qTK.d06 0 qTK.stop 139531716090027913630946944:=
+ rjh
+def q4i:Page:=⟨52000,17068,278695,2,2,40352200,1336,46683,3495,14,6,2160,1768,8667⟩
+private theorem riq:q4i.d06 0 8667 32076818268733494707742720:=
+ Page.d06.fit20 0x998af485010000000004 5 Kq
+theorem qWI:q4i.d06 0 q4i.stop 32076818268733494707742720:=
+ riq
+def q4l:Page:=⟨52000,17068,261119,5,5,40337200,1336,46683,3495,17,6,1980,1626,8667⟩
+private theorem roE:q4l.d06 0 8667 28666572102409530554940816:=
+ Page.d06.fit20 0x4020000000000004 5 Kq
+theorem qWL:q4l.d06 0 q4l.stop 28666572102409530554940816:=
+ roE
+def q4p:Page:=⟨52000,17068,253587,9,9,40317200,1336,46683,3495,19,6,1770,1454,8667⟩
+private theorem rlX:q4p.d06 0 8667 30144659474734578524614320:=
+ Page.d06.fit20 3 5 Kq
+theorem qWP:q4p.d06 0 q4p.stop 30144659474734578524614320:=
+ rlX
+def q4r:Page:=⟨52000,17068,251076,11,11,40307200,1336,46683,3495,19,3,2208,908,8667⟩
+private theorem rjk:q4r.d06 0 8667 30379256717594862705450192:=
+ Page.d06.fit20 0 4 Kq
+theorem qWR:q4r.d06 0 q4r.stop 30379256717594862705450192:=
+ rjk
+def q4t:Page:=⟨52000,17068,220947,13,14,40292200,1336,46683,3495,22,3,1896,779,8667⟩
+private theorem rmO:q4t.d06 0 8667 24738858590642214890027940:=
+ Page.d06.fit20 0 5 Kq
+theorem qWT:q4t.d06 0 q4t.stop 24738858590642214890027940:=
+ rmO
+def q4x:Page:=⟨52000,17068,268445,21,24,40242200,1336,46683,3495,40,5,1502,1422,8667⟩
+private theorem rpy:q4x.d06 0 8667 27586363219301002947339960:=
+ Page.d06.fit20 0 6 Kq
+theorem qWX:q4x.d06 0 q4x.stop 27586363219301002947339960:=
+ rpy
+def q95:Page:=⟨37000,12145,185796,5,6,43617495,1336,46683,3495,12,6,1407,1155,6167⟩
+private theorem rgJ:q95.d06 0 6167 5402226948981536164160544:=
+ Page.d06.fit20 0x3868000000004 5 Kq
+theorem q49:q95.d06 0 q95.stop 5402226948981536164160544:=
+ rgJ
+def q98:Page:=⟨37000,12145,178650,11,12,43587495,1336,46683,3495,14,2,1826,748,6167⟩
+private theorem rk6:q98.d06 0 6167 5583576626422380244996612:=
+ Page.d06.fit20 0 4 Kq
+theorem q5c:q98.d06 0 q98.stop 5583576626422380244996612:=
+ rk6
+def q99:Page:=⟨37000,12145,157213,13,16,43567495,1336,46683,3495,15,2,1258,517,6167⟩
+private theorem riw:q99.d06 0 6167 4601910179638614663291866:=
+ Page.d06.fit20 0 5 Kq
+theorem q5d:q99.d06 0 q99.stop 4601910179638614663291866:=
+ riw
+end ahk.Geo.ahm.dRh.aAv
+end
+section
+namespace ahk.Geo.ahm.dRh.dQA
+open baw.avW.Mixed.dQE
+open ahk.Geo.ahm.ahl (aaE dQV)
+theorem qIX:dQV 88021 28892=443663901883923216 :=Kq
+open ahk.Geo.ahm.ahl (hIS)
+private theorem t4e:hIS 37000 12145 1930319433 6 6001 6167 26895848189142174214356942 41665636123205151541440243972:=
+ hIS.extend (hIS.zero 37000 12145 1930319433 6 6001) 6167 26895848189142174214356942 41665636123205151541440243972 Kq Kq
+private theorem t4f:hIS 52000 17068 1977094433 6 3001 8667 107620201538471097557366412 234502671319911861717800741952:=
+ hIS.extend (hIS.zero 52000 17068 1977094433 6 3001) 8667 107620201538471097557366412 234502671319911861717800741952 Kq Kq
+private theorem t4g:hIS 75000 24618 2019925433 6 901 12501 476728141368039170614984878 1499878373679096069055438483812:=
+ hIS.extend (hIS.zero 75000 24618 2019925433 6 901) 12501 476728141368039170614984878 1499878373679096069055438483812 Kq Kq
+private theorem nm0:hIS 88021 28892 2091702233 6 1 14671 937861245554259506382045984 3465819887780366809391798131248:=
+ hIS.extend (hIS.zero 88021 28892 2091702233 6 1) 14671 937861245554259506382045984 3465819887780366809391798131248 Kq Kq
+theorem qDo:aaE 88021 28892 2091702233 493000 6 1 1 14671=458899774170469569836956871980752:=hIS.close nm0 Kq
+def b0:a9d:=⟨aAv.kWB,qI2,4817,2091702233,1,900,1165,883,0,760,458899774170469569836956871980752,443663901883923216,542722880476508436098692800⟩
+theorem c0:b0.aEg:=⟨qIZ,aAv.qtR.dLS,qDo,qIX,by decide+kernel⟩
+theorem nmN:aaE 88021 28892 2091702233 471750 6 1 2 14671=435504402814661188516946596689504:=hIS.close nm0 Kq
+def b1:a9d:=⟨aAv.kUC,qI2,4817,2091702233,1,900,1165,883,0,760,435504402814661188516946596689504,443663901883923216,501796879860875059200810208⟩
+theorem c1:b1.aEg:=⟨qIZ,aAv.nmH.dLS,nmN,qIX,by decide+kernel⟩
+theorem qDx:aaE 88021 28892 2091702233 450500 6 1 3 14671=412109031458852807196936321398256:=hIS.close nm0 Kq
+def b2:a9d:=⟨aAv.kUP,qI2,4817,2091702233,1,900,1165,883,0,760,412109031458852807196936321398256,443663901883923216,461773356798182004275346720⟩
+theorem c2:b2.aEg:=⟨qIZ,aAv.quK.dLS,qDx,qIX,by decide+kernel⟩
+theorem qDH:aaE 88021 28892 2091702233 446250 6 1 4 14671=404657301277466837485420827835008:=hIS.close nm0 Kq
+def b3:a9d:=⟨aAv.kU4,qI2,4817,2091702233,1,900,1165,883,0,760,404657301277466837485420827835008,443663901883923216,450583819023665893320985800⟩
+theorem c3:b3.aEg:=⟨qIZ,aAv.qvB.dLS,qDH,qIX,by decide+kernel⟩
+theorem qDS:aaE 88021 28892 2091702233 442000 6 1 5 14671=397205571096080867773905334271760:=hIS.close nm0 Kq
+def b4:a9d:=⟨aAv.kVi,qI2,4817,2091702233,1,900,1165,883,0,760,397205571096080867773905334271760,443663901883923216,463119579254406839218520784⟩
+theorem c4:b4.aEg:=⟨qIZ,aAv.qv4.dLS,qDS,qIX,by decide+kernel⟩
+theorem nmR:aaE 88021 28892 2091702233 437750 6 1 6 14671=389753840914694898062389840708512:=hIS.close nm0 Kq
+def b5:a9d:=⟨aAv.kVy,qI2,4817,2091702233,1,900,1165,883,0,760,389753840914694898062389840708512,443663901883923216,470929731693332654064261048⟩
+theorem c5:b5.aEg:=⟨qIZ,aAv.nmL.dLS,nmR,qIX,by decide+kernel⟩
+theorem qDZ:aaE 88021 28892 2091702233 433500 6 1 7 14671=382302110733308928350874347145264:=hIS.close nm0 Kq
+def b6:a9d:=⟨aAv.kVO,qI2,4817,2091702233,1,900,1165,883,0,760,382302110733308928350874347145264,443663901883923216,466263767976031259337186963⟩
+theorem c6:b6.aEg:=⟨qIZ,aAv.qxp.dLS,qDZ,qIX,by decide+kernel⟩
+theorem kUv:aaE 88021 28892 2091702233 431375 6 1 8 14671=376843335698725760090420701298016:=hIS.close nm0 Kq
+def b7:a9d:=⟨aAv.kV3,qI2,4817,2091702233,1,900,1165,883,0,760,376843335698725760090420701298016,443663901883923216,444775354712670829445699454⟩
+theorem c7:b7.aEg:=⟨qIZ,aAv.qxq.dLS,kUv,qIX,by decide+kernel⟩
+theorem kWt:aaE 88021 28892 2091702233 429250 6 1 9 14671=371384560664142591829967055450768:=hIS.close nm0 Kq
+def b8:a9d:=⟨aAv.kWj,qI2,4817,2091702233,1,900,1165,883,0,760,371384560664142591829967055450768,443663901883923216,475218686664671497159828752⟩
+theorem c8:b8.aEg:=⟨qIZ,aAv.qxr.dLS,kWt,qIX,by decide+kernel⟩
+theorem nmS:aaE 88021 28892 2091702233 427125 6 1 10 14671=365925785629559423569513409603520:=hIS.close nm0 Kq
+def b9:a9d:=⟨aAv.nmY,qI2,4817,2091702233,1,900,1165,883,0,760,365925785629559423569513409603520,443663901883923216,446393191745073082594480544⟩
+theorem c9:b9.aEg:=⟨qIZ,aAv.nmM.dLS,nmS,qIX,by decide+kernel⟩
+theorem qDp:aaE 88021 28892 2091702233 425000 6 1 11 14671=360467010594976255309059763756272:=hIS.close nm0 Kq
+def b10:a9d:=⟨aAv.qEK,qI2,4817,2091702233,1,900,1165,883,0,760,360467010594976255309059763756272,443663901883923216,494049300667392076010197184⟩
+theorem c10:b10.aEg:=⟨qIZ,aAv.qtS.dLS,qDp,qIX,by decide+kernel⟩
+theorem qDq:aaE 88021 28892 2091702233 399500 6 1 12 14671=333085728945562271086925793033024:=hIS.close nm0 Kq
+def b11:a9d:=⟨aAv.qEL,qI2,4817,2091702233,1,900,1165,883,0,760,333085728945562271086925793033024,443663901883923216,462772073771289293734647600⟩
+theorem c11:b11.aEg:=⟨qIZ,aAv.qtT.dLS,qDq,qIX,by decide+kernel⟩
+theorem qDr:aaE 88021 28892 2091702233 374000 6 1 13 14671=305704447296148286864791822309776:=hIS.close nm0 Kq
+def b12:a9d:=⟨aAv.qEM,qI2,4817,2091702233,1,900,1165,883,0,760,305704447296148286864791822309776,443663901883923216,406276945766675847833329720⟩
+theorem c12:b12.aEg:=⟨qIZ,aAv.qtU.dLS,qDr,qIX,by decide+kernel⟩
+theorem nmO:aaE 88021 28892 2091702233 348500 6 1 14 14671=278323165646734302642657851586528:=hIS.close nm0 Kq
+def b13:a9d:=⟨aAv.nmV,qI2,4817,2091702233,1,900,1165,883,0,760,278323165646734302642657851586528,443663901883923216,352969542227136883197972096⟩
+theorem c13:b13.aEg:=⟨qIZ,aAv.nmI.dLS,nmO,qIX,by decide+kernel⟩
+theorem qDs:aaE 88021 28892 2091702233 323000 6 1 15 14671=250941883997320318420523880863280:=hIS.close nm0 Kq
+def b14:a9d:=⟨aAv.qEZ,qI2,4817,2091702233,1,900,1165,883,0,760,250941883997320318420523880863280,443663901883923216,299678837772006400470597120⟩
+theorem c14:b14.aEg:=⟨qIZ,aAv.qt7.dLS,qDs,qIX,by decide+kernel⟩
+theorem qDt:aaE 88021 28892 2091702233 314500 6 1 16 14671=239504243522328745806884691868032:=hIS.close nm0 Kq
+def b15:a9d:=⟨aAv.qFa,qI2,4817,2091702233,1,900,1165,883,0,760,239504243522328745806884691868032,443663901883923216,302500087437095132143237800⟩
+theorem c15:b15.aEg:=⟨qIZ,aAv.qui.dLS,qDt,qIX,by decide+kernel⟩
+theorem qDu:aaE 88021 28892 2091702233 345600 6 1 17 14671=265205908371285849645974523839184:=hIS.close nm0 Kq
+def b16:a9d:=⟨aAv.qFl,qI2,4817,2091702233,1,900,1165,883,0,760,265205908371285849645974523839184,443663901883923216,344260816679184346791704064⟩
+theorem c16:b16.aEg:=⟨qIZ,aAv.qut.dLS,qDu,qIX,by decide+kernel⟩
+theorem nmP:aaE 88021 28892 2091702233 458500 6 1 18 14671=367624623106581381107115717301536:=hIS.close nm0 Kq
+def b17:a9d:=⟨aAv.nmW,qI2,4817,2091702233,1,900,1165,883,0,760,367624623106581381107115717301536,443663901883923216,545252570979362316874727424⟩
+theorem c17:b17.aEg:=⟨qIZ,aAv.nmJ.dLS,nmP,qIX,by decide+kernel⟩
+theorem qDv:aaE 88021 28892 2091702233 482800 6 1 19 14671=386948831485769520302807636581488:=hIS.close nm0 Kq
+def b18:a9d:=⟨aAv.qFA,qI2,4817,2091702233,1,900,1165,883,0,760,386948831485769520302807636581488,443663901883923216,414244930682227238262859680⟩
+theorem c18:b18.aEg:=⟨qIZ,aAv.quI.dLS,qDv,qIX,by decide+kernel⟩
+theorem qDw:aaE 88021 28892 2091702233 454400 6 1 21 14671=353381932336467816702773934373392:=hIS.close nm0 Kq
+def b19:a9d:=⟨aAv.qFB,qI2,4817,2091702233,1,900,1165,883,0,760,353381932336467816702773934373392,443663901883923216,434196190338497703891659904⟩
+theorem c19:b19.aEg:=⟨qIZ,aAv.quJ.dLS,qDw,qIX,by decide+kernel⟩
+theorem qDy:aaE 88021 28892 2091702233 454400 6 1 23 14671=346450292560907083083990338110896:=hIS.close nm0 Kq
+def b20:a9d:=⟨aAv.qFC,qI2,4817,2091702233,1,900,1165,883,0,760,346450292560907083083990338110896,443663901883923216,438020492549306769366974880⟩
+theorem c20:b20.aEg:=⟨qIZ,aAv.dFK.dLS,qDy,qIX,by decide+kernel⟩
+theorem dGp:Row 1165 1336 883 0 760 1 900 1 24:=
+ (Row.extend 10 (Row.extend 5 (Row.extend 2 (Row.extend 1 (Row.single c0) (Row.single c1)) (Row.extend 3 (Row.single c2) (Row.extend 4 (Row.single c3) (Row.single c4)))) (Row.extend 7 (Row.extend 6 (Row.single c5) (Row.single c6)) (Row.extend 8 (Row.single c7) (Row.extend 9 (Row.single c8) (Row.single c9))))) (Row.extend 15 (Row.extend 12 (Row.extend 11 (Row.single c10) (Row.single c11)) (Row.extend 13 (Row.single c12) (Row.extend 14 (Row.single c13) (Row.single c14)))) (Row.extend 18 (Row.extend 16 (Row.single c15) (Row.extend 17 (Row.single c16) (Row.single c17))) (Row.extend 20 (Row.single c18) (Row.extend 22 (Row.single c19) (Row.single c20))))))
+theorem qUu:dQV 75000 24618=233863991549338920 :=Kq
+theorem qQc:aaE 75000 24618 2019925433 420070 6 901 1 12501=198759311970793118331181259217648:=hIS.close t4g Kq
+def b46:a9d:=⟨aAv.qSU,qUy,4105,2019925433,901,3000,1165,883,0,810,198759311970793118331181259217648,233863991549338920,246239459650156172427655680⟩
+theorem c46:b46.aEg:=⟨qUv,aAv.qKD.dLS,qQc,qUu,by decide+kernel⟩
+theorem qQd:aaE 75000 24618 2019925433 401964 6 901 2 12501=188627793869504305038970904532768:=hIS.close t4g Kq
+def b47:a9d:=⟨aAv.qSZ,qUy,4105,2019925433,901,3000,1165,883,0,810,188627793869504305038970904532768,233863991549338920,226393669602701032374737088⟩
+theorem c47:b47.aEg:=⟨qUv,aAv.qKI.dLS,qQd,qUu,by decide+kernel⟩
+theorem qQe:aaE 75000 24618 2019925433 383857 6 901 3 12501=178495799040074123707589934863010:=hIS.close t4g Kq
+def b48:a9d:=⟨aAv.qS0,qUy,4105,2019925433,901,3000,1165,883,0,810,178495799040074123707589934863010,233863991549338920,208428789092529623525803104⟩
+theorem c48:b48.aEg:=⟨qUv,aAv.qKJ.dLS,qQe,qUu,by decide+kernel⟩
+theorem qQf:aaE 75000 24618 2019925433 380236 6 901 4 12501=175269688066501357801737636135960:=hIS.close t4g Kq
+def b49:a9d:=⟨aAv.qS1,qUy,4105,2019925433,901,3000,1165,883,0,810,175269688066501357801737636135960,233863991549338920,210530481561655859230354680⟩
+theorem c49:b49.aEg:=⟨qUv,aAv.qKK.dLS,qQf,qUu,by decide+kernel⟩
+theorem qQg:aaE 75000 24618 2019925433 376615 6 901 5 12501=172043577092928591895885337408910:=hIS.close t4g Kq
+def b50:a9d:=⟨aAv.qS2,qUy,4105,2019925433,901,3000,1165,883,0,810,172043577092928591895885337408910,233863991549338920,189282245172814710612981216⟩
+theorem c50:b50.aEg:=⟨qUv,aAv.qKL.dLS,qQg,qUu,by decide+kernel⟩
+theorem qQh:aaE 75000 24618 2019925433 372994 6 901 6 12501=168817466119355825990033038681860:=hIS.close t4g Kq
+def b51:a9d:=⟨aAv.qS3,qUy,4105,2019925433,901,3000,1165,883,0,810,168817466119355825990033038681860,233863991549338920,197722475474324790311110896⟩
+theorem c51:b51.aEg:=⟨qUv,aAv.qKM.dLS,qQh,qUu,by decide+kernel⟩
+theorem qQi:aaE 75000 24618 2019925433 369372 6 901 7 12501=165590878417641692045010124969932:=hIS.close t4g Kq
+def b52:a9d:=⟨aAv.qS4,qUy,4105,2019925433,901,3000,1165,883,0,810,165590878417641692045010124969932,233863991549338920,194673502833152933754626112⟩
+theorem c52:b52.aEg:=⟨qUv,aAv.qKN.dLS,qQi,qUu,by decide+kernel⟩
+theorem qQj:aaE 75000 24618 2019925433 367561 6 901 8 12501=163227645379945077037970948872062:=hIS.close t4g Kq
+def b53:a9d:=⟨aAv.qS5,qUy,4105,2019925433,901,3000,1165,883,0,810,163227645379945077037970948872062,233863991549338920,201520613547047516231793798⟩
+theorem c53:b53.aEg:=⟨qUv,aAv.qKO.dLS,qQj,qUu,by decide+kernel⟩
+theorem qQk:aaE 75000 24618 2019925433 365751 6 901 9 12501=160864889070389830070102387759070:=hIS.close t4g Kq
+def b54:a9d:=⟨aAv.qS6,qUy,4105,2019925433,901,3000,1165,883,0,810,160864889070389830070102387759070,233863991549338920,207315431233330925701079388⟩
+theorem c54:b54.aEg:=⟨qUv,aAv.qKP.dLS,qQk,qUu,by decide+kernel⟩
+theorem qQl:aaE 75000 24618 2019925433 363940 6 901 10 12501=158501656032693215063063211661200:=hIS.close t4g Kq
+def b55:a9d:=⟨aAv.qS7,qUy,4105,2019925433,901,3000,1165,883,0,810,158501656032693215063063211661200,233863991549338920,197704373270378617025338496⟩
+theorem c55:b55.aEg:=⟨qUv,aAv.qKQ.dLS,qQl,qUu,by decide+kernel⟩
+theorem qQm:aaE 75000 24618 2019925433 362130 6 901 11 12501=156138899723137968095194650548208:=hIS.close t4g Kq
+def b56:a9d:=⟨aAv.qTa,qUy,4105,2019925433,901,3000,1165,883,0,810,156138899723137968095194650548208,233863991549338920,212732695344659369405488800⟩
+theorem c56:b56.aEg:=⟨qUv,aAv.qKT.dLS,qQm,qUu,by decide+kernel⟩
+theorem qQn:aaE 75000 24618 2019925433 340402 6 901 12 12501=144280672293814116927016820635212:=hIS.close t4g Kq
+def b57:a9d:=⟨aAv.qTl,qUy,4105,2019925433,901,3000,1165,883,0,810,144280672293814116927016820635212,233863991549338920,190481993254636130409035328⟩
+theorem c57:b57.aEg:=⟨qUv,aAv.qK4.dLS,qQn,qUu,by decide+kernel⟩
+theorem qQo:aaE 75000 24618 2019925433 318674 6 901 13 12501=132422444864490265758838990722216:=hIS.close t4g Kq
+def b58:a9d:=⟨aAv.qTw,qUy,4105,2019925433,901,3000,1165,883,0,810,132422444864490265758838990722216,233863991549338920,181056282566827899478945680⟩
+theorem c58:b58.aEg:=⟨qUv,aAv.qLf.dLS,qQo,qUu,by decide+kernel⟩
+theorem qQp:aaE 75000 24618 2019925433 296946 6 901 14 12501=120564217435166414590661160809220:=hIS.close t4g Kq
+def b59:a9d:=⟨aAv.qTH,qUy,4105,2019925433,901,3000,1165,883,0,810,120564217435166414590661160809220,233863991549338920,153663958242637036711599936⟩
+theorem c59:b59.aEg:=⟨qUv,aAv.qLq.dLS,qQp,qUu,by decide+kernel⟩
+theorem qQq:aaE 75000 24618 2019925433 275218 6 901 15 12501=108705990005842563422483330896224:=hIS.close t4g Kq
+def b60:a9d:=⟨aAv.qTK,qUy,4105,2019925433,901,3000,1165,883,0,810,108705990005842563422483330896224,233863991549338920,139531716090027913630946944⟩
+theorem c60:b60.aEg:=⟨qUv,aAv.qLt.dLS,qQq,qUu,by decide+kernel⟩
+theorem qQr:aaE 75000 24618 2019925433 294475 6 901 17 12501=114886587076808701592905217724246:=hIS.close t4g Kq
+def b61:a9d:=⟨aAv.qTL,qUy,4105,2019925433,901,3000,1165,883,0,810,114886587076808701592905217724246,233863991549338920,148883351686532070031337135⟩
+theorem c61:b61.aEg:=⟨qUv,aAv.qLu.dLS,qQr,qUu,by decide+kernel⟩
+theorem qQs:aaE 75000 24618 2019925433 411380 6 901 19 12501=167618733696081128695539147919212:=hIS.close t4g Kq
+def b62:a9d:=⟨aAv.qTM,qUy,4105,2019925433,901,3000,1165,883,0,810,167618733696081128695539147919212,233863991549338920,184140693746565196425670140⟩
+theorem c62:b62.aEg:=⟨qUv,aAv.qLv.dLS,qQs,qUu,by decide+kernel⟩
+theorem qQt:aaE 75000 24618 2019925433 387180 6 901 21 12501=153082155927616388628545636903988:=hIS.close t4g Kq
+def b63:a9d:=⟨aAv.qTN,qUy,4105,2019925433,901,3000,1165,883,0,810,153082155927616388628545636903988,233863991549338920,167417411354794590055819200⟩
+theorem c63:b63.aEg:=⟨qUv,aAv.qLw.dLS,qQt,qUu,by decide+kernel⟩
+theorem t4j:Row 1165 1336 883 0 810 901 3000 1 24:=
+ (Row.extend 9 (Row.extend 4 (Row.extend 2 (Row.extend 1 (Row.single c46) (Row.single c47)) (Row.extend 3 (Row.single c48) (Row.single c49))) (Row.extend 6 (Row.extend 5 (Row.single c50) (Row.single c51)) (Row.extend 7 (Row.single c52) (Row.extend 8 (Row.single c53) (Row.single c54))))) (Row.extend 13 (Row.extend 11 (Row.extend 10 (Row.single c55) (Row.single c56)) (Row.extend 12 (Row.single c57) (Row.single c58))) (Row.extend 16 (Row.extend 14 (Row.single c59) (Row.single c60)) (Row.extend 18 (Row.single c61) (Row.extend 20 (Row.single c62) (Row.single c63))))))
+theorem q40:dQV 52000 17068=54041066286024870 :=Kq
+theorem q1n:aaE 52000 17068 1977094433 291249 6 3001 1 8667=31109773406558256830767609386636:=hIS.close t4f Kq
+def b80:a9d:=⟨aAv.q4h,q44,2845,1977094433,3001,6000,1165,883,0,860,31109773406558256830767609386636,54041066286024870,39127456048444393311665964⟩
+theorem c80:b80.aEg:=⟨q41,aAv.qWH.dLS,q1n,q40,by decide+kernel⟩
+theorem q1o:aaE 52000 17068 1977094433 278695 6 3001 2 8667=29524206725124378810314630708436:=hIS.close t4f Kq
+def b81:a9d:=⟨aAv.q4i,q44,2845,1977094433,3001,6000,1165,883,0,860,29524206725124378810314630708436,54041066286024870,32076818268733494707742720⟩
+theorem c81:b81.aEg:=⟨q41,aAv.qWI.dLS,q1o,q40,by decide+kernel⟩
+theorem q1p:aaE 52000 17068 1977094433 266141 6 3001 3 8667=27938640043690500789861652030236:=hIS.close t4f Kq
+def b82:a9d:=⟨aAv.q4j,q44,2845,1977094433,3001,6000,1165,883,0,860,27938640043690500789861652030236,54041066286024870,32055696288007821397559400⟩
+theorem c82:b82.aEg:=⟨q41,aAv.qWJ.dLS,q1p,q40,by decide+kernel⟩
+theorem q1q:aaE 52000 17068 1977094433 263630 6 3001 4 8667=27433903046307488002177304227752:=hIS.close t4f Kq
+def b83:a9d:=⟨aAv.q4k,q44,2845,1977094433,3001,6000,1165,883,0,860,27433903046307488002177304227752,54041066286024870,31503399264878467124031840⟩
+theorem c83:b83.aEg:=⟨q41,aAv.qWK.dLS,q1q,q40,by decide+kernel⟩
+theorem q1r:aaE 52000 17068 1977094433 261119 6 3001 5 8667=26929166048924475214492956425268:=hIS.close t4f Kq
+def b84:a9d:=⟨aAv.q4l,q44,2845,1977094433,3001,6000,1165,883,0,860,26929166048924475214492956425268,54041066286024870,28666572102409530554940816⟩
+theorem c84:b84.aEg:=⟨q41,aAv.qWL.dLS,q1r,q40,by decide+kernel⟩
+theorem q1s:aaE 52000 17068 1977094433 258609 6 3001 6 8667=26424536671743000897906165989196:=hIS.close t4f Kq
+def b85:a9d:=⟨aAv.q4m,q44,2845,1977094433,3001,6000,1165,883,0,860,26424536671743000897906165989196,54041066286024870,31257514622120601655551672⟩
+theorem c85:b85.aEg:=⟨q41,aAv.qWM.dLS,q1s,q40,by decide+kernel⟩
+theorem q1t:aaE 52000 17068 1977094433 256098 6 3001 7 8667=25919799674359988110221818186712:=hIS.close t4f Kq
+def b86:a9d:=⟨aAv.q4n,q44,2845,1977094433,3001,6000,1165,883,0,860,25919799674359988110221818186712,54041066286024870,31295102828526520915449600⟩
+theorem c86:b86.aEg:=⟨q41,aAv.qWN.dLS,q1t,q40,by decide+kernel⟩
+theorem q1u:aaE 52000 17068 1977094433 254843 6 3001 8 8667=25550233650109295021069522597700:=hIS.close t4f Kq
+def b87:a9d:=⟨aAv.q4o,q44,2845,1977094433,3001,6000,1165,883,0,860,25550233650109295021069522597700,54041066286024870,29971320329196665576309700⟩
+theorem c87:b87.aEg:=⟨q41,aAv.qWO.dLS,q1u,q40,by decide+kernel⟩
+theorem q1v:aaE 52000 17068 1977094433 253587 6 3001 9 8667=25180560005657063460819669642276:=hIS.close t4f Kq
+def b88:a9d:=⟨aAv.q4p,q44,2845,1977094433,3001,6000,1165,883,0,860,25180560005657063460819669642276,54041066286024870,30144659474734578524614320⟩
+theorem c88:b88.aEg:=⟨q41,aAv.qWP.dLS,q1v,q40,by decide+kernel⟩
+theorem q1w:aaE 52000 17068 1977094433 252332 6 3001 10 8667=24810993981406370371667374053264:=hIS.close t4f Kq
+def b89:a9d:=⟨aAv.q4q,q44,2845,1977094433,3001,6000,1165,883,0,860,24810993981406370371667374053264,54041066286024870,31828947391047608256828672⟩
+theorem c89:b89.aEg:=⟨q41,aAv.qWQ.dLS,q1w,q40,by decide+kernel⟩
+theorem q1x:aaE 52000 17068 1977094433 251076 6 3001 11 8667=24441320336954138811417521097840:=hIS.close t4f Kq
+def b90:a9d:=⟨aAv.q4r,q44,2845,1977094433,3001,6000,1165,883,0,860,24441320336954138811417521097840,54041066286024870,30379256717594862705450192⟩
+theorem c90:b90.aEg:=⟨q41,aAv.qWR.dLS,q1x,q40,by decide+kernel⟩
+theorem q1y:aaE 52000 17068 1977094433 236012 6 3001 12 8667=22585626949658698336095552725520:=hIS.close t4f Kq
+def b91:a9d:=⟨aAv.q4s,q44,2845,1977094433,3001,6000,1165,883,0,860,22585626949658698336095552725520,54041066286024870,27908078744001876227991936⟩
+theorem c91:b91.aEg:=⟨q41,aAv.qWS.dLS,q1y,q40,by decide+kernel⟩
+theorem q1z:aaE 52000 17068 1977094433 220947 6 3001 13 8667=20729825942161719389676026986788:=hIS.close t4f Kq
+def b92:a9d:=⟨aAv.q4t,q44,2845,1977094433,3001,6000,1165,883,0,860,20729825942161719389676026986788,54041066286024870,24738858590642214890027940⟩
+theorem c92:b92.aEg:=⟨q41,aAv.qWT.dLS,q1z,q40,by decide+kernel⟩
+theorem q1A:aaE 52000 17068 1977094433 190818 6 3001 15 8667=17018331547369299967934532875736:=hIS.close t4f Kq
+def b93:a9d:=⟨aAv.q4u,q44,2845,1977094433,3001,6000,1165,883,0,860,17018331547369299967934532875736,54041066286024870,19941204110678703852064512⟩
+theorem c93:b93.aEg:=⟨q41,aAv.qWU.dLS,q1A,q40,by decide+kernel⟩
+theorem q1B:aaE 52000 17068 1977094433 204170 6 3001 17 8667=17986271135671142339084887724856:=hIS.close t4f Kq
+def b94:a9d:=⟨aAv.q4v,q44,2845,1977094433,3001,6000,1165,883,0,860,17986271135671142339084887724856,54041066286024870,24636237943151647853933056⟩
+theorem c94:b94.aEg:=⟨q41,aAv.qWV.dLS,q1B,q40,by decide+kernel⟩
+theorem q1C:aaE 52000 17068 1977094433 285223 6 3001 19 8667=26240205988329016485966506032788:=hIS.close t4f Kq
+def b95:a9d:=⟨aAv.q4w,q44,2845,1977094433,3001,6000,1165,883,0,860,26240205988329016485966506032788,54041066286024870,28252525746249790937229600⟩
+theorem c95:b95.aEg:=⟨q41,aAv.qWW.dLS,q1C,q40,by decide+kernel⟩
+theorem q1D:aaE 52000 17068 1977094433 268445 6 3001 21 8667=23965548904276724687713410888348:=hIS.close t4f Kq
+def b96:a9d:=⟨aAv.q4x,q44,2845,1977094433,3001,6000,1165,883,0,860,23965548904276724687713410888348,54041066286024870,27586363219301002947339960⟩
+theorem c96:b96.aEg:=⟨q41,aAv.qWX.dLS,q1D,q40,by decide+kernel⟩
+theorem t4h:Row 1165 1336 883 0 860 3001 6000 1 24:=
+ (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.extend 1 (Row.single c80) (Row.single c81)) (Row.extend 3 (Row.single c82) (Row.single c83))) (Row.extend 6 (Row.extend 5 (Row.single c84) (Row.single c85)) (Row.extend 7 (Row.single c86) (Row.single c87)))) (Row.extend 12 (Row.extend 10 (Row.extend 9 (Row.single c88) (Row.single c89)) (Row.extend 11 (Row.single c90) (Row.single c91))) (Row.extend 16 (Row.extend 14 (Row.single c92) (Row.single c93)) (Row.extend 18 (Row.single c94) (Row.extend 20 (Row.single c95) (Row.single c96))))))
+theorem rbR:dQV 37000 12145=13854749722921008 :=Kq
+theorem q9t:aaE 37000 12145 1930319433 207234 6 6001 1 6167=5532068567505484179596606274456:=hIS.close t4e Kq
+def q6z:a9d:=⟨aAv.q93,rbU,2025,1930319433,6001,11000,1165,883,0,930,5532068567505484179596606274456,13854749722921008,6112851544686724192566834⟩
+theorem q71:q6z.aEg:=⟨rbS,aAv.q47.dLS,q9t,rbR,by decide+kernel⟩
+theorem q9u:aaE 37000 12145 1930319433 189370 6 6001 3 6167=4968269863208238076348453374624:=hIS.close t4e Kq
+def q6A:a9d:=⟨aAv.q94,rbU,2025,1930319433,6001,11000,1165,883,0,930,4968269863208238076348453374624,13854749722921008,5573702343215479254191250⟩
+theorem q72:q6A.aEg:=⟨rbS,aAv.q48.dLS,q9u,rbR,by decide+kernel⟩
+theorem q9v:aaE 37000 12145 1930319433 185796 6 6001 5 6167=4788812829533833642623461175972:=hIS.close t4e Kq
+def q6B:a9d:=⟨aAv.q95,rbU,2025,1930319433,6001,11000,1165,883,0,930,4788812829533833642623461175972,13854749722921008,5402226948981536164160544⟩
+theorem q73:q6B.aEg:=⟨rbS,aAv.q49.dLS,q9v,rbR,by decide+kernel⟩
+theorem q9w:aaE 37000 12145 1930319433 182224 6 6001 7 6167=4609409587555807493246897691204:=hIS.close t4e Kq
+def q6C:a9d:=⟨aAv.q96,rbU,2025,1930319433,6001,11000,1165,883,0,930,4609409587555807493246897691204,13854749722921008,5473249867863199266862248⟩
+theorem q74:q6C.aEg:=⟨rbS,aAv.q5a.dLS,q9w,rbR,by decide+kernel⟩
+theorem q9x:aaE 37000 12145 1930319433 180437 6 6001 9 6167=4478015434595400124842961347906:=hIS.close t4e Kq
+def q6D:a9d:=⟨aAv.q97,rbU,2025,1930319433,6001,11000,1165,883,0,930,4478015434595400124842961347906,13854749722921008,5402781497146840858193884⟩
+theorem q75:q6D.aEg:=⟨rbS,aAv.q5b.dLS,q9x,rbR,by decide+kernel⟩
+theorem q9y:aaE 37000 12145 1930319433 178650 6 6001 11 6167=4346621281634992756439025004608:=hIS.close t4e Kq
+def q6E:a9d:=⟨aAv.q98,rbU,2025,1930319433,6001,11000,1165,883,0,930,4346621281634992756439025004608,13854749722921008,5583576626422380244996612⟩
+theorem q76:q6E.aEg:=⟨rbS,aAv.q5c.dLS,q9y,rbR,by decide+kernel⟩
+theorem q9z:aaE 37000 12145 1930319433 157213 6 6001 13 6167=3686723711757941664722974751010:=hIS.close t4e Kq
+def q6F:a9d:=⟨aAv.q99,rbU,2025,1930319433,6001,11000,1165,883,0,930,3686723711757941664722974751010,13854749722921008,4601910179638614663291866⟩
+theorem q77:q6F.aEg:=⟨rbS,aAv.q5d.dLS,q9z,rbR,by decide+kernel⟩
+theorem q9A:aaE 37000 12145 1930319433 198240 6 6001 17 6167=4623517130921057040049636034556:=hIS.close t4e Kq
+def q6G:a9d:=⟨aAv.raa,rbU,2025,1930319433,6001,11000,1165,883,0,930,4623517130921057040049636034556,13854749722921008,6845645857958061892694788⟩
+theorem q78:q6G.aEg:=⟨rbS,aAv.q5e.dLS,q9A,rbR,by decide+kernel⟩
+theorem q9B:aaE 37000 12145 1930319433 191008 6 6001 21 6167=4262343812324360229965645654124:=hIS.close t4e Kq
+def q6H:a9d:=⟨aAv.rab,rbU,2025,1930319433,6001,11000,1165,883,0,930,4262343812324360229965645654124,13854749722921008,4589443622427668934938912⟩
+theorem q79:q6H.aEg:=⟨rbS,aAv.q5f.dLS,q9B,rbR,by decide+kernel⟩
+theorem t4i:Row 1165 1336 883 0 930 6001 11000 1 24:=
+ (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.single q71) (Row.single q72)) (Row.extend 6 (Row.single q73) (Row.single q74))) (Row.extend 12 (Row.extend 10 (Row.single q75) (Row.single q76)) (Row.extend 16 (Row.single q77) (Row.extend 20 (Row.single q78) (Row.single q79)))))
+theorem aTI:dQD 1165 1336 883 0:=⟨dGp,t4j,t4h,t4i⟩
+end ahk.Geo.ahm.dRh.dQA
+end
+section
+namespace ahk.Geo.ahm.ahl.dQA
+theorem aTI:kDB:=
+ ⟨⟨kDD,kDI,kDN,kDS⟩,
+  ⟨kDE,kDJ,kDO,kDT⟩,
+  ⟨kDF,kDK,kDP,kDU⟩,
+  ⟨kDG,kDL,kDQ,kDV⟩,
+  ⟨kDH,kDM,kDR,kDW⟩⟩
+end ahk.Geo.ahm.ahl.dQA
+noncomputable section
+namespace ahk.Geo.ahm.ahl
+open Gauss MvPolynomial abk.Geometry baw.baA baw.avW Module Finset Flow baE
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open baw.Lift dQA
+open scoped Classical
+variable{g:a5j}{s:K}{U₀:Finset K}{h:ℕ}
+variable{r:I→K}{B₀ V:Polynomial K}{f:a5j}{a:ℕ}
+/-- One motion index supplies both degree bounds. The sextic estimate is
+only needed in the first height interval at the larger motion indices. -/
+theorem kDX(hl:1248≤h)(hu:h≤5588)
+  (ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h):
+  ∃m≤h,kDC g s U₀ h m ∧
+   (h≤1336→883≤ m→dRh.dQA.dRg g s U₀ h m) ∧
+   ∀C τ:ℕ,2*h+m≤C→ C≤τ→47284+h≤τ+2*m→dQC g s U₀ h τ C:=by
+ obtain⟨m,hm,h5,lift⟩:=aTI.refined hl hu ch agree he
+ exact⟨m,hm,h5,fun ht hs=>dRh.dQA.aTI.components hl ht hm hs ch agree he lift,lift⟩
+/-- Price every light quintic in one chord, with the same motion index and price schedule. -/
+theorem kDY(hl:1248≤h)(hu:h≤5588)
+  (ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a)∧h≤B₀.natDegree+a∧B₀.natDegree≤a+h):
+  ∃m≤h,kDA g s U₀ h m ∧
+   ∀C τ:ℕ,2*h+m≤C→ C≤τ→47284+h≤τ+2*m→dQC g s U₀ h τ C:=by
+ obtain⟨m,hm,h5,_,lift⟩:=kDX hl hu ch agree he
+ exact⟨m,hm,h5.bld,lift⟩
+end ahk.Geo.ahm.ahl
+end
+end
+end
+section
 set_option backward.isDefEq.respectTransparency false
 section
-namespace Iris71.Geo.Radial.Quintic.Grid.Low
-def plan256:Page:=⟨88021,28892,580000,1,1,36839341,1293,48359,2841,29,6,1367,1121,17605⟩
-private theorem pq256_0:plan256.Stamped 0 17605 350356770763895032719674730:=
- Page.Stamped.run18 (angleRows [
-  0x1897a40fbd63fd83ff56ee8c6b4af4d1f551f5cbf63ffc5c32b812f544fd62fd7f7d99fec722a658557aa6fadefb13fb44fd2e6d603495511f57ff7b24fb53fcce8d658b24f7bdec17ecd3ed7ff1baa5776591e7aadbef62bf683f6d5f85d8333b58b7b7aab27ebe3ef69bf6e9f7ddb36bbb01293efd7bd987dac7dbe7dd774ceeed35a47abdec53ef6c3f709f6ddf33800776c1693cf7bded1bedabee2fed3c274000ee6b0117ab04fbdedc7ee47ec3c56deec1a6ade4b1bebdef6f3f7974e8c3c9ff0d,
-  0xda5ef7a99fae1ffad84f0b2bde9f3eb03ec07fbb74476b4af4c1f543f5bff635fc9c1ab309e489f7abffaf9fb2ffdae3d59ac95ef7ad8fb0efb41fd4e654562de7af7aeefb21fb50fcce8555a692bd4e7d603f663f6bbf91d4ae3b6847af7bd897d9ffdb47e175eb6ee00f2f5ebd3ec87ed2fedcbefbb466770d6ade5ef581fd977dedebeebb965000ee043eb1692f2bafbdece7ed7fee0bedbbd89000ee1acb56bcb2beb1dfb44fb68fb89fb4f061fb9acb1257af7b4ffb71fb90f98cf4cbc5ff0d,
-  0x1a3de913ea43eb67ffb5c4458aa2bfa73fab8fafaff0dc13cd15ef533f5b3f62bfcdc0241ad3d53dfdebcfecaff738c4c1a4bdef5a7f615f67bfa9cba71a6a921fd569f5d5f63bf69bf9dd032bac23d54b7debf7ecb7ed6bf23a76076b2d4bd7adffb0ffb3cfb66fc4eb99dddad6b7b7abd5e1f7b48fb70fbeecda4003bacb22abdec03ef6a7f6f3f79dc360007761ad16f7af61df7b5dfbdd77ace001dd635a2797bd8f7ded9fee23edbc1720c,
-  0x53f1f49ff545fbcb9d9c893d1f7a85fad0fe2dd5cf811d6fa9a7eac3ebcffcb6c4b3457bd48fd697d887f46fa90349ef7ab2faeefb27fdee293016f3dea53ef60bf675fadcaa8012a9dbef5cbf633f695fa1cf2ab8d0abdef5f3f655f6aff95d32abb80555547dec2fece7ed8ff13ac60775812f3d5efd635f68df6ddf81d9330007759a687aacffbd947da8fdbbfde76eee001dcc02579727decdfed77ee03ee3bc720c,
-  0x2f7a40fa96fdd1cd0c41ea2bfa7bfac7fe1fd48f4d3c857e983eaa3ebb3fdb684f1a57bd44fd65fd857f56f29003d5367deba3ec8bf8387465ad6f57bd647d80fd9b7ec726a8e6b297bdeb83ec57ed1bf439c567760b79ebd60fd7afd937daa7e5748d0eed6b457af7b07fb36fb61fc6ead80003bb196b4f7bdec5fed0fedaff0bb16f000ee6582a545f57efded43eddbef3b6710b,
-  0x18a75be8c7ea27f6ef2c3b62bd0f7d37fd5eff08e9880695e957ea7feb97fe3634234aa3bfa81fac4fb04fecdd93db56f54c9f7ae2fb1dfe2e113468904fd7ac2fafcfb32fdae4155d9a27af7adbfb11fb43fd2e69540038d693deabcfaf1fb23fb52fcce89b5dc634deaf5a5f7b32fb5efc8ea974003bb59a2555d7dec5fed0bedabf0bb0730a,
-  0x65389f45bfa4b791508e1fd10fd3dfed2e466e697a10fa63fab3fdffd1900c9ef495f52bf5bbff9afa21a3d7a78fabdfafefeedc919d627bdea77eb73ec63f93814f776d15ea7ffabcfaf6fb2dfdce397c003b8b29137d53bf5adf619f67ffa9cc3a3bb30caf7bd767d8ffda7fe7742b6001dd09ff4c8aaa0fac0feccbed77f1ba87a0a,
-  0x1e6afe85ff406e42909affa0ffa6cfd8dc68dc2f403f4adf551fbdf9f9e029f0fbd45fd6aff1aeb47e68bde9bfead7ebdffc36e46765a7a94fea5beb5bec4ff9b7e597758797a78fab6faf1fb29fdce2d7c003b9b4937d6f7aa5feb47ec23ecf3f5b967f000eed105f4d27bdebb3ec7bed37f3b9f7509,
-  0x37969fbdf9c4699e63fe7fff366d42b59ef3f9f4b9fae788192cbde923ea77f76f383434f5197d40fd667f13eaa80e6b57bd32fd567d787fa6d49aeed64f5257d477d67fd86ff46f6ba001dc11fc1c9f15187d55ff5d9f649fc1c4bfbbb1acaaa63eb47ec1fecebf5b946009,
-  0x189d7dc8ca42c6f79e4fcadb0c81a305f3d1f497faaf829c2ca783e8ebea43f71f303c762a897e9dbeb0ff8674f417765bd7a5bfaa4fae9ff8d993dddb636be79e907ea1beb23ec1ffb3786f000eec64bdeabfebabec8bf7b865d08,
-  0xc827d9ac5a2ac537e71ff1eeb02605df54e8fd1c7e9bdf270e29cefa2afa83fdb3ca0f1c0d7d6af431f4d5f573fc13a4aa3b831f87cfa9ef7a9afae2ffad8579dcc6abdeb1bec17fb3754307,
-  0x64014b1e01056a697f1169a190f373f447fa2b7615387bd0cfd3afecde3e66ee00fed3d7a5dfaaffdf9d0d30003b905ea3beb53ff3554307,
-  0x1c009300cee1f3e84d9c1a000ee0d3e2abe497ed1e2545ee133e2dbe493e1c16a08cf7ffdc297d918fb78c8bf27eb6ff06]) Kq
-theorem audit256:plan256.Stamped 0 plan256.stop 350356770763895032719674730:=
- pq256_0
-def plan257:Page:=⟨88021,28892,555000,2,2,36836441,1293,48359,2841,32,5,1290,1058,17605⟩
-private theorem pq257_0:plan257.Stamped 0 17605 303406265364452421743156000:=
- Page.Stamped.run18 (angleRows [
-  0x302af7ab3faebfe4d48e86857aa77ef60dfb5b21e0d0abd7aedfbea6e666990f2f56afd827d987e66fe9a013cbd5d7f62ff681f8dc4a5b02d27aad4fac9fed3bf039250004557bdef6b5f79cd1d38d682795ef7bdb2fdc7428eeb585a4abd5967da7fdedba752771a69bda555eb38fbded3ad51000ee005a8f3cc03ebdedffec3b261ee05af82c8a557ad37ef7954d8bbb6ffeec0d684de5eaf7bde472f2ceebffb8d6582d24f3d7adebe93cccabbeff0e,
-  0xd6a7a42fbd60ff966c74c157bdeb93f934d2e6356f2977eaccfb01fdcd812d85a57aad7eba3efadb82000b79ebdebffecb3f337c4435912f5eb9fef679f91c3a31a68957bdec93ef89c89ebb5ad0a795cfd7b33fb58fbee6569dacb2d49eabd7eb40fb63fbae8175dc06ad29ebd7b4cfb6dfb6e9954003bb5acb5bda9e7af66df5bafda758dc001dcc69a5a95e7bdef7b2ec553b8d6b2d6ad3cf7ad2feb84f97cecbbb5ffdcd60024f6f79ef7b8cf944d0abb9ff0e,
-  0xcb79ea78fab9ff4cc0e58b554cdf7addfe8d24e42d2f7ab17ebeff7b5c3b35ad4f279fbdec4ff536c4535913debd7d7df437a390093deae2fbd9cfe470a80b05bdbcf565fd641f691f89c7abb9608abcb7fef7b55fbee5d29dc011e5593f318fad83eeb9e53000ee35ad22bcf7bda57dee3a559ee58092af5eb54fbc845969d57ff735868b2aab1dfad7bef299a99761ffdd869ad12797bd6d1f7938e0bbb4ff0d,
-  0x162a8abef55fff1951a32ca43bf54d7d6b7f568886d645ef55f7d7aff06b07a3453def5b9f61dfb1b49f8d0795497def647fa1bba0b5968bcf7bdecd7f2b8340734d12af5797d8efdf1b8d497734d11e7af60bf7b52fc0e554c003b8d6b493d7ac57ef6bdf79ceb07765842aaafefbdeda3e4e32b8e8ffc003bb359626a7ab0dfad4bedcbed3a96fee063e99616ade9eacfbef7974e8cbafff0c,
-  0x64bde9c7f5d6ff2603d5317d537fd6466016f212faa47eb3bfbb3f424c8f242faadfebbff8b5445608f5ef5adf613fb5b31f1614bdef5e1f63ffa5ba208029ebdec1beccbf2b8040762c497af7b19fb42fc6e2d2dddac5a2abdeb29fbe17288c001dd6164979ef7b38fb5cfbce6d83b835933cbd7b21fad9be513438e8bffb96d35a23cf5eb51fb71f95cdcd3a8ff0c,
-  0x1bcf7a63fd5dbd49c08fd697a95bea6fffb1c43612f7a88fac6ff0ce4dc6879e9d7ef5d1fc9a81e18b557bd687d827ed6c47e6b253def5d7f637fa5b8a1bbb588aaf5a7f7b2efccdf928003bb4d0f6f5eae9fbd9f7e4712bdc1a23cf5ef64df69bf249821725ffdd86b2c9ebd61df7b59f948d2fb9aff000eed60d11e5eb20fbdeeba1550b,
-  0xdfd1e40bf4abfa8b759e32de403f7a90fda9c50d982bd4fdf57dfe5999a0d1e7a6cfbd70ff3696766b5bcaf7ac9fafefdcd7911c1a9247faf5cbf62dfa9b7263b8d692f559bf5fbf655f9dbdaa80077585a95ef7b11fb3bfc8e1968003bb35868f5ef5917df139053eeb453fd024f5ef669f7944d0fb98ff0a,
-  0x3279ecfc91a84782f7a45fd29b808415479f50bfb2b861600f5e9d3ead7fd32d34342f5ea7feb6bfab473971a2bd7ac2faf8fe0d6cfdd8b255eab3ef623fadb5a23bac11e7bdebe3ec9bf43794ceeb69b29ebd707decdfe4f334ae13fc003b98d6855ebded23f0b8e4f0a,
-  0x19e3a7f8cf478e057a34fd0db507964bde9e3f60704271a79127deaaffe327351a2f258fa97fad3fead050ddc07b417f5eaefebcbf8b574f000ee99179ea97ef619fb1b429000773348afd2abdebcfefa5bb2cf6605aabd617f78e09f2b82ff09,
-  0x1bd89c0016caf86f3e079a7bd117e76d8e46d6f3de9aff5aefb2a592bd2efd50ffe64068ee68af546fd65ff76787aeec12bdead3ebb3f8b5242000ee619ff49e4cdf569fd83fed6c8d0001dc60b5e7bdec7ff43734a09,
-  0xaddd9046bd80733072d5e83bf32eb9206d4f7a5dfd53bc49dd617a947efb678c963b9a1ea43fbd617f966e7e001dcc3dfc4af7aacfae5fe6d3973b66b5bdbdead1fb04f92cc56b61ff08,
-  0x126b56080bcfde5c9c2a0a7e979f9fca7aa8b162f7a4efd39b9895ddad57bd45fed0e2264001dc09fd68bde9ebeaebfd3315a000eeccb27bd557df9b4a4507,
-  0x13a2ba82004fa7b898c8685982f9e2fc7fa64a5dc465fef7d0bb3ca4003b820f8597d281f5bd30fea8dd8c5dc193e6c5e8a88362705ff07,
-  0xbb81c3c09c98ffee037e1f3e271f1e15a3ffb845f8a9f910f8dcc8bcde5ff04]) Kq
-theorem audit257:plan257.Stamped 0 plan257.stop 303406265364452421743156000:=
- pq257_0
-def plan258:Page:=⟨88021,28892,530000,3,3,36833541,1293,48359,2841,34,6,1186,973,17605⟩
-private theorem pq258_0:plan258.Stamped 0 17605 274929537211617654304258872:=
- Page.Stamped.run18 (angleRows [
-  0x592f7a70fab7ffece8dcd6abdea4feb57fd34d3b6b1e5e9c7eac7ebbbfab5d4935a3d4a3f7acafb03fe2da92cc5bcbd551f5c3f62dfb9bb2636895ef7af4fb27fd4e010985aaaa7feb53ec1becd7f4389576b115eab4fbd8afda17e6722a0ecb11e7bdebdbef69bf8dcc27bbb00a9ef7b05fb30fb58fc4e7d69dda6429ebdec4becefed87f03a45f000eeb024bd7bded17edabef3a95deed103f6b5bdbcaf7aca7ef6e3f3620dd75dffd835ad455ec3beb57fb79f968e2dbb2ffee1ac2d29ebd67ff7b80f954d8cbb6ff0f,
-  0x317a8f3ea2ff6b71d306b550efd347d587ef5e6a80007e9bdbdef519f59ffeda4a7993cf4d5f557f5d3fddad229a2a92bef58bf5fffc9b4229a17af547f5b9f625fbdba24ac479ea0fef5e1f647fadbf269a6a5ebd67fd817d997e870e9ee014f7bd717d897d9ffe7720a2e1a25548fd5e5f641f697f91cbadbbb4d692bd5a9f7b2dfb56fc4e7578003bac594bcadbef7b38fb5ffc0e8da7bb3684abd5e5f7b43fb68f96ce4f3a8ff000dc602d5bdebd93fda6fdb87dd75ad9ddac0d5bdbd5ef7b57fb78f978eadbb1ff0f,
-  0x7bd197d417ecee2e60c5509fdeaa3f77f303234aa3efbd647fc68a6835287fef549f5c7fddab21825ea82fbd7d7f36ca6eb09ea62fbd6bfd877ef6e29234554fbf7aecfb20fd8df121dac47aa95fbd7f7d97fea70ca4e6b22bd7adefbd9e7e771c92eeb596f6f3def7b1dfb49fc8e5570003b8b12937fd7afefb2afb53fc6e71b7bb6d093debd867d9b7daefcb87385d17f80077635968abdec67ed07ed9befba76ceec6b16a55ef7b4cfb6ff954d8ebacff0e,
-  0x29ecfa46fd39bbca4d274fe89fe9e3f637103b627bd2b7d50fee8e56680aa35fa7dfac2ffad04f06a7a96fea7beb7bfcb534365a791dfdeaebebdbfa3624935a552dfdeb4bec2bf836f49309793bfd58fd747d8e7ed6f4a8e037e9a2bd7bd7d7d967ea708aae014f7bdec2fecebf3b8c46000ee0255447d5d7f635f68df95ca33000776684bca73ef7b27fb51fc4e6998003758d6b49ef584fded6ff0ba15f000eeb0d352af58cfded97efba65d0e,
-  0xc5ef473fa4b7311b15e86fe9bbf5f70a30617bd267d4c7ee1e4c68da55167d3afd5dffe67882c27a94fea5feb63fcb4f421a4f7bd5a7d78ff56be781a97bdeb37ec1bf8b6c3e70d1e46df555fd71fd8c7ee6f0b0eb0b79ebd617deca3f5b824a000ee65a95ef5adf611f66ff9dc531000774c89eaadbeba3ef687f95c930f61ad695ef5f1f64bf69ff2b9ba3733fe001dc61a47aadefbded6bf0ba05a0d,
-  0x349cefa2cfd0fb74a826e3ef4c7fad7819630af485f521fb6b9018827a23fa6dfab4fdf1ce0f8c4f525fd487d697fa69684c6f6f5ef55df5d9fd5ada1ac5bcf7bd647d817f16d286eeb6f6a45ff5537d6ffd8afee6eac2001dcd378f7aaf7ebcfec97f5b7f62000ee029ea9dfbd827d9a7e9712b9dc197d6b16af7ae4fb14fb41f998fb2b90ff000ee31a25ebdec93ed3bf1b98590c,
-  0xd79d1fc75a7c74d4df7d0f7e7bda854c8d4fde963f566fb2e34f7a38fa87fda7c68ccd4f7a64faadfde5cccd589ea43fa89faccff6d1d05d855e99fef5cdfd9ac1e3b991ebd437d61fd7eff26cc9eeed64bc997ef5b5f623fbdb9a9800776097af7aeefb22fd6df548003bb06b57bdec03ecc7f4b8757000ee61adede503f5ec4fed03f338f690c,
-  0x29bcfc51a4460d4d6fd07fe6ed94540bbe94fa7d26fea2de872c97a2dfa7efd97c50c01b7d17bd2dfd52feece5c84d69ebd40fd637fc68672e647bd307d517d70ff86aa92ee047fbea7ffabdfaf8fe6d8d50003b80f3def5abf61bfc1b828000776b68c6fde481f559fd757d8f7ec6f6f6001dc3169ebdec03ecc3f4b85560b,
-  0x3cd3fe16d043268cd7cfffe61d7e52b2f7a40fd31bac9188e6fd117d3a7ec3e1c74695027d297d4efee5e527aed69ebd3cfd5fffe67e7aeed695e963ea6feb6ffcb514e7704af4f3f571f5e9fd1b02500077633486bea95fad0fb08fe2db99bba1cbeb5a5eab4faeafb1df97ced6379ff0a,
-  0x58dc220a463ff016711664c3fcf77e52d6650d3de8cff46ee322349c0fbd34febae0e606b7af491f52bfb7b919bb9ade7bd38fd5c7ff6747eee68af7a94fad6ff2d3500003b9848feaf5397d597d77ff56bacc001dc6b27aa5beb43ec1ff836b5a0a,
-  0x15b2fa828bdeccc01629dbfc87a9861a4e3fd137e82db254ec7a827e97ff58f00327759e3dbf47df519fb5f8f233b9ad5ef4d3f563fbdb9b20bb9b1c1f2bdea37eb43fd34950000eec68bdeac7ebb7fab5b4d09,
-  0x53a0c0428f75811a56feeae4c1735e723f196991d35ef42ff9d7679139abde94ff546f82877595e8cfea0ff67f1839000ee11be243e871fef4c1f553fbbf98b7000773627bdeb37fd3464009,
-  0x298004a3d6cc11af6ef1b8609b3fc43a2859cd4d2fd047e68d8a5ceeb2f7a47fd3dbc0b0003b82ff87bde9e7f647114777057fac7a97fea9ff7672d4908,
-  0x35808efb16066473ecfe1f1671ef8373d893bb5325f3eff9575818bb80df86af8c4fb2f9df66228007700bf628fe67b4a6e54407,
-  0x4001f306623dc0e1e1c2827fee007e1fbe261ea03623ffb808f879f8eff8dcb2b45e4ff06]) Kq
-theorem audit258:plan258.Stamped 0 plan258.stop 274929537211617654304258872:=
- pq258_0
-def plan259:Page:=⟨88021,28892,525000,4,4,36830641,1293,48359,2841,36,7,1328,1089,17605⟩
-private theorem pq259_0:plan259.Stamped 0 17605 277218321150149210153288512:=
- Page.Stamped.run18 (angleRows [
-  0x46f3e863e9c7f637163764f7a49fa9bfdd1cc4ccd2f449f4e5f57bfc17a3a002f5267d4afd6d7fc6b07e09e8a7ef565f5e7fe1b421ad69ea4bfbd667d84ff46ea96d6b5e7bd53fd71fd8dff0700a2cb25ef55f7d7bfd967ec7129aeda6a5ef7ad3fb08fb3afd4e4961dd8157aac7eb9bec63ed1ff3b9a5f000ee0b4f3deb17ef64df6a7f91d033000776c127bd5adf60df667f6bbf89d338f730117ab9bec53ecffed9fe5e3ac2eb3ffb8d62d52a0faf7b4bfb71f96ce4f3b1ff0e,
-  0x2f417f4cdfafb8816314f4fd1ffd497ee1e5876b4a86be9abeadbf7ff423e097a44fa8efad4ffcd54fd627a21fbd567d777f86c88c687bd50df58ff609fd1b92380f3d31fd517d6f7d8bff06faa6e35aaa9fbef5e5f651fb5c3a7bbb16a7bdeb3fec17ecdff539058000ee6b497bdeb8bec57ed13f439865000ee342aa8cfbd79fd91fda87e573ed9ddacd16bdeb4fef661f6b7f2e9d2374bffdc6b2d4bdeb14fb3ffb66f968e30babff0d,
-  0xf379f445fa17721531341f7a5bfd6bc24b8d57a34fa89fdb5c98c4caa10fa61faaffdf3cf8f585ea3bfa86faceffed4505acabd307d537d74ff96c28ccd43eff7bd60fd807f56de92e16f54b9f539f5b3f627fc5bdabbbb055e9e7ef5ddf64bfb9c2a8bb8d154aff5657d80fd9a7ea71cb6001dc16aaf551f7b11fb42fd0e5980003bb1ad37aabcfbd907da77e573acddc6b12af7b03fb30fb5af958db1ba4ff0d,
-  0x26afe853f3ceda276b7a7c7e943f55f0131329d1fa2afa80fda7c80ed89e81be963ea9ff79f393f62ccafd7a7efac8fe1bd350cc8f421f7a9ffae3ff6d7915c5abd4f3f579f5f7fd9b6243bb5a3def52df5a9f61ffcdbcaabbb5ade51a7d55ff5d5f643fb9c1b080077616f3d519f58df5fbf663fb1c6b680077053f59a1eaa3fadafb0efb3ffd2e55ebb980bcf7af0fb20fb4df94cd52b9cff0c,
-  0x17a04fcdbb406daa78fe913f50efa2b0f7a1efa76fd97c68bc2f7a4efa9ffdd9cd0c58aa29fa77fac1fe11d24f5cd1ef4a3f533f5bdfedad243b59e516fd39fd5b7d7b7f76d2aeee68af7a90facffb0bfe6dd940003b86f6f22dfbd557d72fd8efef702dc001dcd6d6af7ac1faf9fb2efdae2d93bb196af2a5fadbfb0efb3ef97ced4393ff0b,
-  0x119bfc2ba28599ef3e9f97f629002e1f7a37fd2fbc4a9a5e84be9b3f617132f1bd3e1f48bf52ffb97979f311cffbd377d5d7f02e8a7ee68f7a49fa92fad8ffad5d21dcd6f2897e9b3eac3ebc7fc3665b77612f7a8afacafb07fe6dcd3c003b99a58feaa66faa5fae1fb1afe0dfdd4003bb1ad55eb0bebe7ecb7f63895f0b,
-  0x984fc039e858107d5e78ff28eba2b6de9c5fa2afd19ba4bc26a3ef4c3faeb86961a7bd1d7d477edee5266e13d0b7d337d59fefce8082e083eb55ef515f5a5ff9a9a5bb86f3def553f5d9fe5b1a28007718967cbd20fdeb13ec0bfab7168000eeccb5534fdeb83ec63f837d5d0a,
-  0xf7bd79a435a79d0fc83ab8743cdafd0e7e80dc054c8ccfde95bf58f062e629d8fa30fa85fdafc8cedc17a0cfa5dfaabfdedced05dc6aa8dfea0feb2fffb4f477730edf9e429f4bbf547f5cdfe9b033000773347bdeb13ec07fab6f5009,
-  0xa5de6040a7fdd4cac28d79bdfc63a8071bc68fe837f3a6d62b354f5fd25fea7dfc58e378e5fd12fd3e7ecfe3a82e69500fd2a7d527ef0e6e82ee628fe3d45df4f7f58bfc2fa5ab80077632a97bea8feb97fd35d5409,
-  0x524b8a08d265f6ef208b83dfaf351f87f4914a5e7f7f33ecb1c737bde8fbf4eef62977657a19fa72fd8fc5cdc003b84bf9bd3edf495f537fba798b03b9b27a9ebeb0ff847483c08,
-  0x9d0167bda005567f15830991fc19a0c59d92fdf3dbf96760163bb0b47de8c7f496ee347709b0fbd33febfe2268eedb2a927ea67f72f2d3a08,
-  0x420118b5d40dbd81c2414ede5e7efbe721e705a7e76ff256b4297759e6fbe893f43ee535000ee137eb3de993f5d70b4507,
-  0x11750c0807fc4afd22b6444e00fe1f7e3f3ebf60336000ee187e357e71b201b77087f15ff23bf0e09effe71ff06,
-  0x202]) Kq
-theorem audit259:plan259.Stamped 0 plan259.stop 277218321150149210153288512:=
- pq259_0
-def plan260:Page:=⟨88021,28892,520000,5,5,36827741,1293,48359,2841,39,6,1406,1152,17605⟩
-private theorem pq260_0:plan260.Stamped 0 17605 261829204724793744741931248:=
- Page.Stamped.run18 (angleRows [
-  0x1ea25fa70fd71bf4b988f7bd4e7fd6365405520fdeb03fc33432027af54bf5bffcda49b3596f3deac3faf9fded6909ac8aa74fab77ec3ff5b69470117948fdebd3efa5bb1f3996b52f2abfbd847df33814c7769ad255585f58cfda17e2714b0001dcd35a8af5ef653f7c2e4d53b9acb453cb03ebd9bfdadfcb87379cd7fee3586ac9eaf641f5b2fca26871d0fff719604555ef7b70f910ccd3a7ff0d,
-  0xd6af7a65fd5fbd4a0c4f526fd49fff62a64c157a79fab9ff2cbcd1827a987ef5b1fd5a29c1ad29257def5e7fc1ab9e8d0f3d547f7b0afd8d98f9dac89ebdebbfec7bf4b73477700a7af5adf7b2ffccdf91dddac11e5ef7b16fb3ffc6e2144003bb2c229ef57efded33f0b915bee65b40abdef7b58f914b8fb99ffee0cb2d29ebdeb64f914b8e3a0ff0c,
-  0x19bc71be877f38ec22f61ebd2cfea5dda48c2bd21fd457ecee1e620abd387d58ffb65462b16f57a96fad2fead00f1b42aa7dfab7faeefe2d4d15d814f7bdec17f6b63377700aaa17eaeafb1afd2dc12c003bb5aca55507d5fff7cedf157bb4d0a944fd7b12fbc905f91c37ff7306995ebdef693f2196a171fffdc35885e5737d7b57f928d8f397ff0c,
-  0xf506fe64d6e38695e937f4dee5226d2a8dfea03f637083104f7bd54ffb64850b2de41ff5477d65ff76788ab055ef561f5d1fc9a79dbad64aaa5beb00fdad7cf9dcc22f27efab97ec5bf536d4f000ee0d5bcbdef5f7f651f9dbcad736b1315f2bcacfef7b38f960df2384ffeedacb11e7abe7ef7914b9138eff0b,
-  0x67d2693f04e6b2762f3fbf95b560f05ea40fd21b7078697a2cfa76fd7bc04c46a7a977eff98f942c8f5ea1beb13fc3373875895ef553f5c5fcda59f000735a2bca3fef5f7fbdae26800771a0f3def7b11fd4da92bbadacca4c3f5ebdbec93e553650ddfffb98344f57b0dfb37f91cbd2382ff0b,
-  0x297d4c6fdf5cb44cdbc9ebfc8fa7c81ade3bff467fa1369182caa1ffa6bfd69be4b86a5e94fea63ffb193376b5bcf7a7efabdff2cc90ddd6b4af7aa2fadcfe8d1d14003ba1afe897af581f5edfbdac2e000776311dfa3d7bd6dfd86feb6cec7dc603cbd5ebf78d89b4375ff0a,
-  0x32f77b2386879d9fc6fa48686f1cffa25fcf1b20b41e425f7d55bc885cd1ef493f51ffb4b891c3b5a2f7bd5affa65a66ee69bcbdef5abfd5a19d800775b6d2f5eaebebc7f835554ee60d4f55b3f78d4996365ff09,
-  0x93bb780a02fe8ac7dc7c664ad2717f136831a08df7d0b7e6bd7a50b5bd40bf4a9fa837499bad6f1f4fbd42fecae1876001dcc9e451f7aadff6c9d20003bb08cfa3ca54fa93facffeccf99400376358af5ebbbf83524309,
-  0x3513b320eb275f6b70e8bb1ef84f3a0888d67df2eeb21c705ea47fd2db848ddd897bd3dfec2e0a5c001dc17fdad5ea62faa5ffac8960003bb68dbfa2bdeb33fab3a4f08,
-  0x6a01673573051643028334667f006641875979f5fc9fa988ddd93de8ebf456d72b7760f5137d38feb9dfc71d9b45eaa1f8a883e31dff08,
-  0x6808b3a8c0600feab8dea166abd59482dd8bdf1fe9917000ee0f5167e7fd9c60001dcdad5e9b3f59ef73a07,
-  0x79a280454fb9a0ae6f2cff74f1b0f8007708df13bf6413994ebb838f86f7d68bc8d1b68cff06,
-  0x2000b00003ffb81c3c0dca8ff04]) Kq
-theorem audit260:plan260.Stamped 0 plan260.stop 261829204724793744741931248:=
- pq260_0
-def plan261:Page:=⟨88021,28892,515000,6,6,36824841,1293,48359,2841,42,7,1367,1121,17605⟩
-private theorem pq261_0:plan261.Stamped 0 17605 249557243449587706008866476:=
- Page.Stamped.run18 (angleRows [
-  0x354f57d20fe95dcc580c3e8f5107d387ebde0a7acde5017d277d4bfedde4082d679ef4e9f571ff59b1dacb7aa54fa96fad5ff0d251835553afdebb7fa3593701e52bfdeb33ec0ff83674571a251dfd7ae2fb16fdadcd2ddd823cf51ff57b7d93fe96faa4001ddac857af7b08fb36fcee1d63bb35a29ef7bd8c7da1fca06791c7fff730696af7afcfbda7fc9a6489cbfff76358457972fd66df7930c7039eff0d,
-  0x87d2f3f3f9635a162cbde8d7f45ede2434bde99bf5aeff2566f66a7ea44fa8ffdafc690dad2f7a6cfab1ffccc4e4d6aa933ea3feb3ffcb454358554ddf7ae8fe8d54ddd8b4f5519f7afefe2d9105dc88dfab557aa7fadefb12fdadc185dcd68aaa27ef5e5f647fa9bdaa00077011eaa87eb04fb33fcee156bbb0d65af5eb9fef681f27196471bffbb1ac24f5ef7b4ef908b31396ff0d,
-  0xa7abf266aa1807bd14fe81daa40646d7ef4b9fab37c1781ef477f50ffb438a989ad5ef7aaaffecb4b8077d355489f511f593fe9a0a83592bdea9beb8ffb3523c71ad55ef583f5f5fc9b0a13b9ad6f2f550fd6cfd877ee6dcae001dcb095ef7aeefb20fd6de553b817fac0d5eacffbd97fca86ba1c1fff7359a47af5d1f7b3ff930c72b8cff0c,
-  0x6f7bed98c40175f9dbfc7da789591c0fbe76d9a3c17bd297ea4de2429bc787ef4fdfb278799b5abd4b7f547fb9f941ab81ef7bd617fb67a5eee68af7aa0fadefecd3900003b8157a80fabcfaf5fe6d7954003b838fa12f7bd6a7d857ef6d6bc001ddb58c9ef56bf5d5f639fadbb31f76196aaf7b00fb2ef920bf4381ff0c,
-  0xb8fde4ca62a1e72bf186931a357a0ffcd7b0c7d953e3f48ffa6b751619e7a26fa75fd83c24c9ad5411f7a9bfdc3c8cd5db4aa33fa79fabcff8ce115dcd17af533f5b1fe1a5a000077165e7a79fab6faf0fe6d6968003719a59fe7af52df7b05fdeda187b98d6a7af5d3f78eca56375ff0b,
-  0x2b5f743218a1bc6e3f10e861c0bd00fe5fd7438b29e4fa3cfd23b88b16550dfd367eb9e065ced6abdea4ff6df1d2e77055157dead7feb3439000ee86bfa4bd28fdeb4bfc34759000ee0c7eb12ef97a9cbeac3ebaffa35775000ee6d6b525dfab3bec13f7b665d0a,
-  0x3544b9a0e142fb778c450a69bf08e79170bcf9fe53d5e3869ef461fa1f6d1183d421f4c5fac77e16b993def517fb538c16bbac3d443f7aaeffccbcf8003b9876fd2f493f7accff2d0d64003bb68bcfa1eaabfebabfa3555b0a,
-  0x648ed8830f6930f048992fc019ac5817ff9e4fc8da9495c3ce4fd127e7cda25ce007e8a813e963f546f53e776b2f51b7d41fecde2478001ddb143f2af4c1f54ffbaf95ab800773347bdeb2bfcb404009,
-  0x144d90220164c0dab17824259ef7bb2e080a74ff1c69918765375f42ff9c764173bacf5e937f506ee2c000ee11fe2bd167d3d7ec5e18a0001ddb34bdea97ffb273e09,
-  0x14002cd9ae40aab8df306059feede4c1576de9c2fc53a348ddc2f413f99b5f92000770327f7a42fd2db98f8003b82d7d1e9f55e9dff60f085308,
-  0x2f00b2baa682b7aab76c29da543ee3e3b1b7009f49b0fc35a04addd8bcfdfe5ad6a4c001ddb07abe8fff48ee03e07,
-  0x11011fa92013536b820eed7b638a441dc8cefe0ace63cee093edb32069b2607,
-  0x2000e0045311ee07148ab3abffb848f85c8866d57ff06]) Kq
-theorem audit261:plan261.Stamped 0 plan261.stop 249557243449587706008866476:=
- pq261_0
-def plan262:Page:=⟨88021,28892,510000,7,7,36821941,1293,48359,2841,44,6,1444,1185,17605⟩
-private theorem pq262_0:plan262.Stamped 0 17605 242852053698980081782991640:=
- Page.Stamped.run18 (angleRows [
-  0x4f431f99b588e996f5efa636e0e9a1ea40fbfd5fc4ec5aaf7aa9feec68b016f3deacafe4cc8b4cb497bdeb9ff734633359157bd5fffa9ab993b0b295ef7b15fced98e8003b9ad692bd7bd93fe46e49c001dc1a6f6aabd623f7c4df943b9a6b48bcad5faf68df27195f70fffdcc6b2d64f3d61df5a9fca67575c87ff6d634d0a3d7ab60f910e2d398ff0d,
-  0x35aa827f2cea62058bd48dfa3b69911ad4f7a78ffcbdca9ac8f7bdfcb15236594f545fd627f365a70684f5ef5c3fbda117b834a5ef7afafd6d4cd9dcd69bc79427d7b10fd0d8d34003bac07b79ebd7d7df2b704feed610f2abafaf669f241aa26f7ffdd6d658d53def5a1fc8e697dc2fff7181a24f3deb52f900c4eb8fff0c,
-  0x3694fd7e4cd363e355efa0f650b992f7beb0de036cb2aa5afbfa61e52d6b53d507f57bfd1941dbb02abdeb6ff833e307762ca7af7af5fd8d40eddd637b3dbd7ab7bec33f435f53ee6b5a2abd5ebf641f2417e56dbffddb58d1a0faa7bd613f7948d31b79ffee60d37b555ef78e4b70384ff0b,
-  0xbdf2c9c1817b1ee8f0e6b3cf7cf1b046d65bdea63fd4fba0a5647af521fe984140d6a91f7d56bfd5919abb58957a9ffbf167266001dcd6b7b7abd5f7df6b4c4eeed65a95ef7b07f8f4a94b5cffeedac16dfa97af7b1bf934c9336affeec32cb792b5faf7904c71b77ff0b,
-  0xb7aef63d0e594ecfe2fd043810be93d107e6dd6e5a16f211fa59fd3db80c1629ef50fff1811438d27a9cbeabbfb31d38776b5a57af59dfc99a9d0007700abd7aeafdad20fbb8cdade7af7b02f8fcad5359ffeed66b44f55dff78f4bf3368ff0a,
-  0x2aadc605657271585195f0fe751064383f7cc1ab07cd4bd26fe94db044cb3ca3bfa7effabecd1dc353d4d3f7f0c60c4003b9a6f2bd487df9b3043eec63bfeb5793dfd5c9f2819ee689ffdcc35a55ef78b88b5356ff0a,
-  0x69adab06356cf0c0532be0eccc1e697be53d422a68f520fe8ad9e42ee2d5461f7febd0b1dc097a60fbf96245ddcc50fc4af511f78f8aba32bffeecc16f57ae2f8d4997341ff09,
-  0x89d8c044b3780c1d67afe6570f127cff2369619758af46bf9ff63130007704f44bf6acdda66001dc02fc227c1e7bd4affa618b2001dd8cd47a86fba3273e08,
-  0x693c049dd5ac10dec15ed0b6d5ef56471172d7be37d1230001c378ed7df39ebc32000eeda3c863efa8f729d00077360f3dfd3073008,
-  0xc002cc4a8e0acacd75421cd7bad8d845dcd2747f1467c23000eecb7bdf33eb22deecc4f7874694eedeff07,
-  0x5c0407fc96a3e24d522dd83b8ae06230c000ee6af86337917733578605f306aaff07,
-  0x1ccb80277091f2ea978d77097f165f138f91db15ffdc23fc537d8a8aeb65d1ff06,
-  0x2]) Kq
-theorem audit262:plan262.Stamped 0 plan262.stop 242852053698980081782991640:=
- pq262_0
-def plan263:Page:=⟨88021,28892,507500,8,8,36819041,1293,48359,2841,44,6,1444,1185,17605⟩
-private theorem pq263_0:plan263.Stamped 0 17605 252980230497212561780451072:=
- Page.Stamped.run18 (angleRows [
-  0xcbe8f5f326b0226b2af7d31b706c6adef541ffc5fe54d652f4e1f7eec70b0cb4abd4bfdf93342f602af55c7df73492d011eaf5abf7d4d68bdc34155ef7be76d25ceeb05a557bdef91bb1bf76b2c8a9ef58bfde422cc2e07ffbad65a2555bbf328fb4cf95cf2f38bffee0c58b2f3d7b38fa4332bae53ffbb035a6ade3d5ef790ce0d39cff0d,
-  0xcb7af95f528bb0bd48dfa3b699086aaf4f3ff97c129ad2f5ea8ffc3162c6b455ef58ffc997972c22bd563f5cbfb9a21cbad65bcabd67fd7ffea6ac8eeeb04797bdec57f3b663ee34d13cf5ef651f1e14e46e7ffdc0d5a55ebdef1a93226ffffdd9ac06a7abd92fde44333ee27ffbb5835a14f3deb57f91cd2e392ff0c,
-  0x1a349f649d3236691eefbe83d944268bdefac7788d9ad2bdea6ffcb102c1a2af50ff7e8ca8addad6a5eaaafadffded0105c69bdaaf7bdf635333000ee6b4de3ca13ebd887e86c6b1dd82d27aacffac93e442dc8dc3ffb986b1bcf57b0ffbc886689be7ff76b35ad6a3d5ef7900c4fb87ff0b,
-  0x64f7b725071aaf8ef468898bc8b3f3c6c0206b4af4c9faa3749335a55297dfdb0a280157bd5c7f564a50e1a4bdef7e2cf0a0003b8117947fdebd3f634f4b000ee012abd6f7d867e86be99dc66b3557bdec83e40314adb7ffbb6b05a3d5ef78dcb3137aff0b,
-  0x177fbb38e05423abf8b3400c040fa2743ecd7ad8a9627bdf4f6e11b323d491f7f8c0c9dd82af7ab0fecc7cb5dd099f429ea9bfad2fe2cdd34003b98b53d7bd777ed6968ddcc3279f52bd5b1f60ff289a296b9ffdda19fe98b53cb27eb1ef958db2b6bff0a,
-  0x2a5dbd055ab878982d87b0de720f58f5087e5fd5640697a937f4a6d82232de7bd3fffd5f858ee08f7bdfc31a26ee589eaa4feb2fe3b2964ccbffbb68c1fb6f6f57bd747ca067b9a3fff7631653deb04f8e09f4b59ff0a,
-  0x2d2ab420e043e96b3090b9bcf82b31889a1aefb28ea01c6b4f7be89d9e38ee597918fdffaf52e000eec2dea98befe58a1f7706df8a7fad3d545fd627cb270cd96fff731a6f2f7ae6f8e0b56b43ff09,
-  0xc83d820637b297f42cd5efc6530f0339f643d2830eb15ef9fb630d80077588effd4d5fab776a0800776127ec4f5ea5ffcb0d4cee037eb6b29513f7904b19b29ff08,
-  0x4600b382b002b4bcde60832f79721873b6f6f3c1f8d7439480077689d9fb396bc30000eeda4f52ffea4dca71dccd69ea93f8b88bcb08ff08,
-  0x26008b6a7406d6ae5cd0a70f74318873a1afef6f7c4b9e8a8003b8550c7e66d625ddcd96f25af8a8834f6dfff07,
-  0x20243d110234f6d9033acf6eb0f088007763d8533610f733578605f2f6a8ff07,
-  0x13ca70277071f2ae910d7707bf14bf138f911affffdc1dfd8fef8a8aeb15c8ff06,
-  0x2]) Kq
-theorem audit263:plan263.Stamped 0 plan263.stop 252980230497212561780451072:=
- pq263_0
-def plan264:Page:=⟨88021,28892,505000,9,9,36816141,1293,48359,2841,44,6,1444,1185,17605⟩
-private theorem pq264_0:plan264.Stamped 0 17605 263346396602395461164266944:=
- Page.Stamped.run18 (angleRows [
-  0x697be63d5e2a64aa52fd33b708183ca43fa85ff8c00c46948d7ef7eec78a4356bd54d7d68ff166c7465a3c94fe579f7dad2cf1d6b43cbdef611fa5ae9e3acb2dede94c7d5e7f7ccdb138003b9a356a9ef584fdf1b794feec024f3d7b1dfbc7c5581c27ff7019f00b52abdeb50f930dceb8effee1ac00af3def6bdf22199b72fffddacd6596ad53de69bf7948fecb9fff0d,
-  0xc3c817f2b6a31e617a91bf476d32166adea38fbfe5f2581a9ea69fbf863052876fa5bcf5497d657f2662926b453deadbefb9a399b8691e7bd6a7df535938000e1a0f6f5ef7be76d280001ddac2155ef7b2dfc6dd933b9ad6893d7bdef1d1721705ffdc60d19e5eb06fad37e4c373ce33ffbb4337d35ac8a57bd792cf0e396ff0c,
-  0x31ebe47d2e2668f51cfe83d9242353de9c3ffaf126668f3dea77fcb122d584f3d457d61ff3658700155ef5c5fbda195bbb5849ef5ebf7f53553c000ee58297aae8fb436641ee0d09e7af7b29f8f4a91b73ffeec6b0d2f3dec57e904c71380ffeeb6b2c44f3def78f4d4f38aff0b,
-  0xdef7a322889a7be38d1426c5bde8b3f3bebf266b4a87fefaa374931a2bdea53fd30b286592f540fdfab272d7705aabd53fdf833e35771ad6f24c1f563fdf635249ee9ad6f6f3d7ae3fbc8c5da1b17ff730c653deafbfbc7a5495b8fff71ada37b4f3def7900c50b7dff0b,
-  0xcae9e340a349d2fc539f46d35ebe6ad6a2cc2aa59fd3fb8481a6f6f7aa2bfdb042f76b13cf7ab3feac84cddd65a55ef5abfc19c9c770d257ab03ef1992ad69dffdd6d628df2a4f9f56efde5435d2d7fffb8605bcaf7b23f8ecbb236eff0a,
-  0x2cfdea0db41769edee200d357c319bc3d87af977550a044fa2f526fe94db05ee6b51fbfaa03feafd36776b257a6ffbf763668001dc6455ef59dfc59a1ff763201f27950bf7aecf940cf6b49ffee300f2f7b09f8d4af435cff0a,
-  0x11fb2e0816970603b2be06cbe1eb279fffca1a7880ca3edf7d13b3c85cd697bdffaf623000ee6257bd517f862a78001bb315df455ea3fefcd97a7f7335855eae9f8d0976b46ff09,
-  0x7f4fbaee28d58cbec1227be793c31adebe41d242ceb6f2a33fcfdb14a0003bb10f07d4d7fabb77200007701ff09bf6490d7defe987acf76604f7ac4f8c08f932bff08,
-  0x7a011a75500da5c2ef04355dfc7c16e69ef8cb428b800775a5e89bf396bb34000ee09ef7d49b98afbb61aaf788c75cb09ff08,
-  0x370114f4b40caa771015c572b1606380dfa272bf116772c000ee0f50bfe65d6061dc1a7c68f78a8834f6dfff07,
-  0x3b50202299da8057356cf0c07000775af610cd047dcda210f888732eea7ff07,
-  0x1392a04ee09fe4dd131aee0bfe263e271f2095cfffb830f890f8f3f8dcc8ac5bfff06,
-  0x2]) Kq
-theorem audit264:plan264.Stamped 0 plan264.stop 263346396602395461164266944:=
- pq264_0
-def plan265:Page:=⟨88021,28892,502500,10,10,36813241,1293,48359,2841,44,9,1926,790,17605⟩
-private theorem pq265_0:plan265.Stamped 0 17605 287016720982334805564687168:=
- Page.Stamped.run18 (angleRows [
-  0x6f4e1fe3bd5c38260fe7d7f326ce263148fbd0ffe87dd2580bd7cf0fd22fea6e026a07fe934ff411f4cdfb078b23b29cffa2bfa84fdb3ca4e993cf9fd257d4f7eeee727cc3d427f4cdf56dfc07a39facf3d18fd407d65ff12ea8866b7af499f52ff5bdff9b0239ad5437f4cbf559f5e1fe9b528bb0af7a7bfabffb00feedcd29ddad240ff7a90fad1fb0ffe8df174003b83ffa1e441f7aa3fae1fb1cfe2e11d4003bb055e9dfead7ebc3eca3f7b8b67000ee033e88afab5e499f7ac5fafefb34fd8e462c003bb1b4b67cf5ef5a9f617f67dfa9cbba000771b592af5c7f62ff691fa1ceb0f41b7d6687aac3faf6fb26fb53f9b11d2ba2ff13,
-  0x1bcb77df3cea34d4d5fe27d3c32027eaf3c1f94f60159930fbd06fe78dbc566bce77d1afe99dee5a6af3eff4b1fadb8697b29befa1cfa77fd9fc84e8d3cf27d1efd49fee5e647cb46bfef4b5f559fbe7a09f855127d3afd617f0be9e76ecb5ea40fa8dfad6fe37d6d21dd63d7a5afaa3fae9ff8d9935dc11e0fa9c7eadfebe7fc36f53776b5bd5217d43fd64fd847f56f0c0001dc0bd4b3f537f5b5f62dfc9c03180077063fac91fd57bd56fd757d91ff0710f7dc16feb0aaafbebe3ecbfe5837dce3fffbb6b68aa9dfad5fb0afb3cf97ced5395ff12,
-  0x2543eed660153221f325f84746930547e72bf206b2241313f3f5f9a368930a6ebe893f45eed2868c07de927f557042d657a0cfa6afd89c64bdb4f3a9f45ff50ffb7395a0383bfa5ef49bf543fbc79da2bad2f7a69fab9fe09d24e9dda551a7d41fd677f14eac8cee0abe8bdef533f5c3ff5b0a7bb8d3d7a67faaefaf2ff4dad3bb319df4bd1c7deb07ec0be59386edd7ffbb60a525f5a7f621f2317746fbffdd984f7aaefae9fb21f938cb7b85ff10,
-  0x37aed8402825ff6fb250a12edf7eb3d0ab5365f8b7510cb6f2e5f3cdf95f6216b3cd37d09fe7ddc256ca74fe8ebf4eefa2a64667e7f3e973f5cf103970f7a20fa7bfda5c8ccdd8bde903ea5bf7473437707af4bbf55ffbf3a19b0007764bd147d3c7d62ff0dea0a6001dd869fa3de913ea43eb67ffb5c66000eecda4f54bf5d7fedb3a5000776139f5a7a9fbeb03ebfffb371680f,
-  0xefb42062a37c810f683190437959fbc3998687999fc2fa4865bde743f22eb61f37990fa00fcdbb54ac0a7d3ce07d14fe8fde074e2f3d7f49dfab78397bbb1363f423f4ddfb1f8da0bbb5a9d8fa33fa8bfdbfcb518003bacf4fdfd28fd527ef3e78a4001dc1dfcc9cbfa1bfa6dfabbfe0dd29b0003bb315ea3beb5bffb58470e,
-  0x16cff0265e577052537440cf6030c0417b8d9442897efc03a0055af373f8cb538e02f1f3d9f9736412bb8f359f431fa077218bb82e3f3b3f47dfa837e9ebb84cffd00fd307ebce247eee02fe62ddf7a24fa7efdabc9551dc04fcc5e93fea83f77737470d,
-  0x17c0241547024fdb5808d572fd8388b7da9c72264b0fde8cd82ae2683f0f6961a776f4eb7e4bd7448ee532df40bf9c76c17bb82efb1edf79c6fa2efd27bcd48003b82bfb6a7fbe96ff5af0b4f0b,
-  0xe20220d1002665d8305535bb608e7b1387c31da50bee76571b773cc37e07d0a40ee15febce07e38d5662001dc29fcde7fbf346cf3e0a,
-  0x5404d10124eaa813a855b7087057f191f562f513000770eff1f9f617081a80077059f151f6d66313809,
-  0x2]) Kq
-theorem audit265:plan265.Stamped 0 plan265.stop 287016720982334805564687168:=
- pq265_0
-def plan266:Page:=⟨88021,28892,500000,11,11,36810341,1293,48359,2841,44,10,1823,747,17605⟩
-private theorem pq266_0:plan266.Stamped 0 17605 297538723103296874410908770:=
- Page.Stamped.run18 (angleRows [
-  0x6243f353f8bb571312b7f3b5f95b6692823fa98efa06fcf5ba0d879bbfa2cfd33bfca59e9e3fa4efd69c50b4af40ff4d9fb37931634f7a28fa88fdc5cd8c8d53d1f48df541fbdba29e1abd03fd307d5b7f07ea47e0f7a24fa79facafe2fd7501c49eafa3efa8ffaddfe4dda135d89ef4adf549f5ddff9b8a43b83d43ff4d9f56df5fbfedbd2abb9ade7a37fa81fac8fb0bfeee0578003b82bd26fd4a7d6c7d8c7f5712c4001dc157bd52fd73fd927f271eb2001dd849f995ea74fab6faf4fb2ffe0e55e3b98cdef50df58bf603f675f2f1d6e737ffdc17fc65bc977ead4fb0dfb43f9a90363a0ffeeccd1e7ab0fae8fb1dfb4ff984f143a5ff14,
-  0x7954fbcf9dc60990fc35a7854285f38bf91760120978f9f3fcd7b70999e6a3e873f466f52b179d2fa3ffd53c2cac277de31df3f1f4bffb0b8f241af7a1afa7cfdb3cbcc853b3f473f52dfbbb9f9c05e7ebe957eab7f8074c3c765ea17fa6efac2fe21d610dc15fd1ef467f50df5abfc7fb1aa3829fafa4cfa9bfae6fe5bdb539dc6bc853e98feabbebdbfe3765777625e8b7e9e3eb03ec17fcb7e59000eec0d77c90fea33eb47ec4ffbb866d000ee36c423f4b3f53df5c1f63ffcdc6390007766697bd5ddf657fc5c9a880077666b79ea2beb1fec07ece3f6b997013,
-  0x1bc9b7dcecc634de5dff02e8e1a6251f35ff8cf59130587e783f2ded0243237f7a0afcfdbacadaf381f461fa738116035fabcf47d297eb7e2c76da9a5fa0cfa70fd9fca0f194e57d167d45fee5e707465e7b3e927ea8ff7c7463e709b0fbd31fd5cff09ea680ec97a27fa7cfacdfe33d7910003b9a7bd20fd497d6fff27ed2ac001dccaa09fa59faa6faf0ffcdc980003bb31d7f6a88be9bfeae7ebfffdb7b73ecd92f7acafb0df8f4a9bb82ffeed8d54bbf7ae0fb1ef934c99b8aff11,
-  0x3d6ec2e10916fb6993851a56fef767c175e65ff0fea3194527e72ff256c32501bf52fdf3f1f9bf701b0f35bf441fa3f7c14b45a3e75fe90ff5670e3874bcfe7d31fec5e4260eca6ebe87be9fff6e7313e775bd3bbf479f531fbc3a0233bb2a7f7e963eabff8174e446eda8e17d0dfd38fd627f12eb4a8001dd88df8dffa9e1fa36fa88fad7fe43d91f0003b83d7c4bd4efd747ff6dca4001dd989e9c7eae7ebf7fdb785610,
-  0x1df6c40d52efd82079fd97c6e2649f7dd5cd22ade5fbf05e921a2f36bf8e35b0d37968f9e5fcbfb50a8a667e83ff416ee2772f38bf469fa83829739bde7b3e957f5d719347346a7e843e9cff6972a3d7737af45ff51dfb9f9d1d3b81df876f8647ef499f54dfbeba430bbb0b8fade4cdf577fc2faa24bbb6d6a8e3ea23eb57f8f7614c0f,
-  0x7d48008bfb1404a4b77410f5df0f0408f7dbbca826de58fefa6811a3229f33df897539334a87ce8fe4fd8e4eed4c27cfefe73dc65aee3cd97d127e93df662eec96ef9dcfa47fd5fc4100003badef401f4cdfb2391a20007708df36a22fa82fdbdccd38003b846fc5e933ea8ff7b7434f0e,
-  0x10c04e70122eaf810fbb7606f5570183a3f7ecfe3e146946fbb99b85dd7985fc21a5c75cbcddfe3dd723ceedef3d5f9936b93bb8f33ff429fa177898bb820fb1e5f672be8e3f51f07507761cbe2803e98ff61f1d410d,
-  0x530089f4bc0866d95037a617941c363ec0625137493fdc2cb430e4b57dfad0c32e033ebcd27e2ad565aee18be36fe55be75bf29eca4a000eed9e83ff3f6e9310b,
-  0x2d0081b3e00899ad604a0f71011daaf60b0b77106fb4f9106ddc157d29df78f39963b81cf89afa67bf1069f3c0a,
-  0x100000000d000f382711e030d001237ffb81c3c09ce0ff09]) Kq
-theorem audit266:plan266.Stamped 0 plan266.stop 297538723103296874410908770:=
- pq266_0
-def plan267:Page:=⟨88021,28892,470000,12,12,36807441,1293,48359,2841,47,9,1978,811,17605⟩
-private theorem pq267_0:plan267.Stamped 0 17605 263806400598183464940347472:=
- Page.Stamped.run18 (angleRows [
-  0x3533df85b450c82c7f3abf9135792adef409f9b367908a72be8bbf476ea286b4cafcfafd297eace04782a86be9cff63f172a2d7bd1e7d47fedfe5268c4f415f4b7f553fbd39c9fb45e8abe9dfeb07f83f484071aaf48ff521f5adff5aaa339a2f7bd537d74ffa6c27eeeb5bcf7a79fabbfafafecdad50003b81e7bd47fd677d857f36eab4001ddac95ef547f5bff631fc1beaff76b4791efdeadbebbfec97e5e3adae17fc003bb3092fc217faf58ff5fdf663fadc63c7719969eaf617f67bf2397a9727ffdd8c07943fd7b1cfb4af948d33399ff12,
-  0x34a07dc6c922e6f309f8033c0db5e6fbf18ea01c37bcf87e5bd82406bde873f406de2224f17d21fea0df0501ea0afa65fd79c38b0cf1d6fa2efa83fdabc84f5dade9fbfa4efa9efdd7cc915c2a873e9afeadff7ff423f7327a8ebea17eb37ff34f45000eeb2af4adf53bf5c3fedae2b00077625453f7ab2faf3ff0d9d58003bb1bca90fea1beb1bec0ffa37067000eed9910faaa5bfa9bfad8fb12fe4de9dfba143e1a55eba3ec83e4d325ee0bffbb68c1fad1e521f591f7b2ff98cf55b8aff11,
-  0x1eb05f50808ffdaac6428167fbd199451a9a5fc39a3c640bfd16af9dbfc93accd59ef413f9c3691003cfaa73fe8cbf496ed386de79f9fa56fd61c10cdda4e2fd0ffd3b7ecae327ced2bd207d49fee2e566aeed6af7a5efaacfdedced01bb0aa2dfa7afac3fe13d2514003bac5ef7a92fad8ff8d5934003b835fc587d6f5e993eaa7ebaffcb6277eecc25eaf7ebf3e3b296adb3ffb828fadad3dead6fb10f94cd58b76ff10,
-  0x1b16100c4eaeb021ec5e19086949fb9d9405c4c5fe06cfa2c9e713f1b6a41a68c4fcfb7e60d8a506a6efe887f426e22a7061be7a3e91ff51efb397357a0ffa69fd7fc40cddc2bd197d43fed8e466ceecde4fffdea87f777343e000ee0f7ed2f7a6efabafe03d0d5fbb3588fbea23eb3fe452e7cd47ffb99957aa7fae8f8eca5cb5eff0f,
-  0xa5ab40444ada8195a6fe82b128fb658e45896ffbdd9a854a6b3f116941768b8fcf0fe4ed6e50e269be83ff3aed62a7735e757e8dff4b6f035773579fefa5afd67c1cdddd8af447f4f5fb378d9c00077011f336f489f52dfb9396aa800776d89e9b3eadbf7e73e480d,
-  0x53808db4ac0872d8f036a8b77c1c417eca620136f7bab9583daf327f833410e3b979cbfc79aa089dc7bcfdfe64d924cee29c1fa26fd11b94c0003bb0eff12ff98cfbd25fea7dfabc001dc10fcdbc883e9d7f63f15520c,
-  0x180042f9ea04cb4acc0af47adf03b7ae781429da4cbedd63f1b7725dfefae701d7729b3fc51a607c003b836f89efa5e3e79ff29ebb57000ee133f1e87ff3fedc3d0b,
-  0x1a025c808fd4e0087959a0376f542f4073b9ece62710000ee4ad7ddccb650001dc2bfcb0de8b2a0a,
-  0x380170024b033b86b39028003b90349c57b82bf85c5c61d61ff09]) Kq
-theorem audit267:plan267.Stamped 0 plan267.stop 263806400598183464940347472:=
- pq267_0
-def plan268:Page:=⟨88021,28892,440000,13,13,36804541,1293,48359,2841,50,10,1926,790,17605⟩
-private theorem pq268_0:plan268.Stamped 0 17605 232385855679398260634268960:=
- Page.Stamped.run18 (angleRows [
-  0x45fed4636130ad7de1cc828063ebccafe12d1652c543e723f1eead2637985f9f5fcc5b2cad94d9fd0efe83dca546f4ee7d207ea1df85ac8d0fd017d307ebbe20726bd447f4fbfb4b9117ad3de90bea5ff73f323442ffd4f417f4bdf55dfbeba0273b25e8a3e9dfeb0ff85f4d4477327bd21fd477d6b7fe6b298001dd89e84bef547f5d1fedb22b800771aabd397d5bfd7c7f76daae001dc067d64f5ea1feb27ec1ffab766a000ee66299f5e4b3f7ad9fb15fe4df9ac003b98c3d2adfae9fb21fe0e19677330494beac5fafcfb30f95cdd638dff13,
-  0x3289794197b1987c2427df727288a297cfbfb9ec58a6cbf15e9f17616ef9e2fca5af89c4cffd067e75db44ccbce5fd18fe94de45ac9e7cbe94ff587072e379e857e9c7f6471a31707bd1afd467edee5668eeca9fdfa52faa4fde5ce911dd9bc727ef4d9f575fc13a4263bb0bd46ff509f59dfc53aa248007705ef7a9afae1ff8d7d28003b9b1f3f3c883ef55df5e3fe5b4b477063f81e7ac1fb01f920bfb372ffee661e7a9cfad9fb13f934c9937cff12,
-  0x521b8e0856ec0e0a3dafc78124b17de7cd22ac99bfc31a40602aff39df90b589233de7ebf33ece2014dc7d10fe87dd050ecbcf0fd227ea4dfc62e17a06fa64fd7dc48c1dc57a27fa80fdabc90d5dc29effa46fa9afdd5cd105dcd0dd7de987eac7f7e74247eec4bfdbc76fef4f5f58df2c1bf0de9fffddb6b7b7a91fad9f908b3f35affee6d6aa6afaaefaeff924c1cb66ff10,
-  0x25eaa010fbb5006dea75ec0a3d94c4c10146fba1958514c1fe03d002c5371f8c3518b9bde79ff2bec22076a697e847f3cedd2d76def7a35fd31bd4adc2f3edf4adfacf851800077657a19fa74fd97c7508003b821f92783e8e7ea3ff70f2d5b000eec35fc0957ea9ff7a73c4d000eeccd7a9e7eb0ff84f4b490f,
-  0x170023252a02668d85052577400cf5df070400dfa4a7edbe42246f2d5f7bb370d0f345f8774a0cb94e9fe47d6a36ee3de7fff35ed2267735e6fbe89bf45eeb35000eed5e79be923f53f0141000ee10fe152f9057d33fec1e2ab0001dc1dfc6bdea2ff6e728460e,
-  0x3e0085b3ec08a4ac00441ad881b557be80ec84fd9cc582ae14efbaf97061da98afc13a1075dc28df37ff8d753963bb45efe7b7f2e6c63077021f636be7a15fcfbb810c003b80cfb65e913f50efa430d,
-  0xe404c8011ce9b8126f58f04726b7601dcaff85425d898fdbec9034ee4b8fdf4ce63aee0ffe2cfe9a8fc47a60f0003b837fb279ff29ebc3b0b,
-  0x238043da1204e58d6b067511b7410e2c17f020003ba44fed263227000ee1bfedef46652d0a,
-  0x268080335c09dc72a4214ee03be57d561a000ee12be72d852509,
-  0x2]) Kq
-theorem audit268:plan268.Stamped 0 plan268.stop 232385855679398260634268960:=
- pq268_0
-def plan269:Page:=⟨88021,28892,410000,14,14,36801641,1293,48359,2841,54,10,1978,811,17605⟩
-private theorem pq269_0:plan269.Stamped 0 17605 198691913345371804709480820:=
- Page.Stamped.run18 (angleRows [
-  0x573c040a083e92cfb658d49096bfbd198854c967cd1fe17d104ccbce9fe40d543a265be7fff32ec7265a9c2fa25fd0bb80ad0d9f793d5f491fa8b7b9e2d541df4cffaef8596b24ecfd17fd417ed2e3a76ec29fbfa4dfa9cfdcfcb901dd8af7a67fab2fdf5cf0f5dd96bd46df501f58fff9a4a600076c4f5287d4bfd6d7fb6aaa7dc6a7bdeaafebb3e402bf0d83ffbb364afe5ef4fdf57df5f7f2f1d756d5ffdcd82949fd687d857c8e5ec9b9fff76305eaaefae6fb1bf930c77b7cff12,
-  0x506b4c08d552f403965f10028543ee8e4f146a62ff01e78192f37ff8bf4d8d1bde7b3f2aeba200f361f42bf9df6b1538a767e8e7f4b6ee2c7657bd2cfeb1e0650e379e887e9dff64f16367764f7a40fa91fdbdc9ceddc17bd2e7d54fef2e6c74001dd855157d3b7d5f7f03e88a3dc217d8d0fa5e917ea37eb4be643df8d43ffb9b12aa2fae4f8dc9dcb5bffeed81e4fff7af9f8f4a9a366ff11,
-  0x1ea98010dfb0c064cee681b7af782028269f6e71d8a12e5f7bb338a979a9fc39a3069b7bcecfe45d5a44ed4ce7d027e69d945ae1e723e8abf44ee32e7029f5bd3dff499fa977d210007709b9fa13fa6afd7dc3928003b82bfa3de8cfea1bf6af2053000ee057e18beb7a7ffe943ea7bf74f2f71000ee0bbf359e9afead7f7e73e55ee0b1f4727d1ef7acff934c9e34cff10,
-  0x2480447a0a042d6b101910b5e0655dbde0a3d9fc4c12d2b1f7632a0bb3cc97e09cfa36e153f9c5fc69a7ca1d9e9f1fcb5af885dcd7bd0cfe7bdb254001dd6f4ef7d1efe99de082001dc3d407f4bbfad3829f80077362f7f512fd3d7ecbe309fddb64f7a9bf8b88b72f2aff0f,
-  0x2b808213580887a76043aac78180dfbd3dba82eac1e0f0609e7dc0c8228c979fbe99b061dca6bff116911f7737a77bf256b125000ee57a08fcdbb34bc003bb6437e9cdfa2efd19b9937b84ff997a59f8cc95576feff0d,
-  0xa80944022ad11021835b00d46adb82042f8d3facd7d889d9ed362c0f770affddecb438ee5331f83b408fbbb103f69cafc73a8cc8003bb0f1f6a80ff32ec43f0c,
-  0x680107e718112951c09d3d6cc043b546bb816ee58bc2c1a001dc20fc513ee3e4636000eec56fc647f02674390b,
-  0x2801002588138c947419d9995d824003b924b802c001dc387cbe603260a,
-  0x8000008003a20444780c3400461ff09]) Kq
-theorem audit269:plan269.Stamped 0 plan269.stop 198691913345371804709480820:=
- pq269_0
-def plan270:Page:=⟨88021,28892,380000,15,15,36798741,1293,48359,2841,57,10,2029,832,17605⟩
-private theorem pq270_0:plan270.Stamped 0 17605 174454720756508095928044520:=
- Page.Stamped.run18 (angleRows [
-  0x102b3806d546ef83adeca6170c6f7b9d91c3da31bf807388c0a707f16e9518179effca9ad46d6af42ff9db68102ca783e8f3f4a6e92c76b7bde973f586ff2d75a4ea7de9e7f64712357624fbfd23fd4a7edee4680001ddad542ff4c7f559fbcb99a980077327a8d3e9f3eb07ff34154000eed64f7bd49fd6affa69ca1dd98cef9bd533fd54fd73fcb672ddacfff73607b7abcfaf8f900af9b63ffee6612a9cfad5fb0bf924c1836eff12,
-  0x3bd260266dd7b056a6170c1cf5e2ff843136fb6d8cc599ef7af2f8814d5fe1ad0c2eb7a76ff21ea71e63de81bf33ec52176539df459fa1f6f1738def7a4efd49bd4a9ddb4f50cfd36febee1474001ddadea8e7ea27f6af1c46000ee0f209fa57faa2fdd3cb13fb832fc567d6f7bd38fd5c7cb873fd9dfff7660544fd66fc6a4ceda47ff74317c68f7aa8fae5f930c7b355ff11,
-  0x1167d8100cf96356049a1969415bd5abcc14c463ece61d160ad7dd5c9a28b7be06cec221e71ff196991a76af3e9f9635c113b87bd0e7e7ada84eee37a797e903f4c6ec36000ee1ea0afa60fd67c04ffb833f87bd167d3efc885bb2f8a7ff76dada92bea5fe3a28dc1c97ffb83e7d6de7a70fab5f92cc5fb36ff0f,
-  0x9e02074cc022129881339ac28289cdcb043d80c0c10c4fbedee39161ef7c732073b94d8fe1fd143eeecbcf0fe48d564aee17a0bfcd9b2090003bb4f3a9f463fa2f70a0770a2f8a67c7ebe94be4a30d4fbe3fc00376cdbc8abe9e7f62f0e470e,
-  0xf012640453a0e0406be5ed6212517b5c08562bda0aed7b4788c41ddbdeede5217771e66ff0667a217769e737f1be9d25000ee043ec677cf3f3f9735e27000776db5e8b3f426d9380d,
-  0xc0020f4d9022469e0133c6c702bad42ba616eedec460d1277628df7131f0f00077057f6f7bef9a4c8003b82efb1f16e922f0c,
-  0x8804a701718689833b326b604bbb482db06800773d6bbe836001dc27fdadb62e2a0b,
-  0x2004700270b673830007727aa38a80077686d9e1809,
-  0x8000000068002c0000ff08]) Kq
-theorem audit270:plan270.Stamped 0 plan270.stop 174454720756508095928044520:=
- pq270_0
-def plan271:Page:=⟨88021,28892,370000,16,16,36795841,1293,48359,2841,59,16,1674,686,17605⟩
-private theorem pq271_0:plan271.Stamped 0 17605 172457753407278766146754560:=
- Page.Stamped.run18 (angleRows [
-  0x162ac8115366408785d00352ec000827beb362b120dafb2f9444c443ee267213141fbd9a404cf2ddf843558c2f32df8c3618c892fcddfe4edb046de53be777f34eec2a73cb9fcfe7e81dfc586f32bf433fa638715bb134f9b5fa33fd59c74e9dd156f9d2fa4bfd7fca8f5c077d5e7b7e98bf68f363f776a653e81fe9dff70f4241000ee18be79b0fa1ffa8afde1d316c003bb12ff163f9cafa35fa9cfdfdd59a5dc03fc31fe4f77d287d57ff0bebebc001ddb6a83be9afeb17f8df685216,
-  0xc69c8110f5f808d2b7004a297b011ea761907181f60b208907cfdb1cc826259f76f418980df8b3f95bfc01a7cc98e5f985fc45ae095c44be6aff20ecf27693cf9cefcbbb909dc24fde58fe7bff3bef63b776f30df419fa3b83993b3cd3fd147ea3e2c5eeede9c5fa41fd6fc90d0003b85a3e78be963f64f31477762abe463ef3f9f4ddfb6b9ea93bb0ebf1437f509fba7a4208007708bf35e8f3ea7ff7ef535014,
-  0x30c0407a300431561022cad00127c5d604535c0c08297eb6630120e1fb3b9544c45bee4e761377947fbe1a4c6cf2e7f853570c387ffccdfe34d8a4ee12af9bffca3b6ca1da54be787f366ee2b7725dfe803f427002d771e667e873f4d7103177093f181f4dc7d1b7eafe3c98ee05beda77be947f60f2c42000ee179f2813e9c7f6cf3a4913,
-  0x2d0126404f4010f2a10112161408dab7e0446ef901889faab87848047c63fd88c8a44c7ffdb6cd02ae932fbbfa1c61cf2c1f813510e3875fcc57e26d764eee918f9b0fc89b48b1dc941f9d2fcc1b98b5dc2c7d2cff3e5f9e77c1e3b81ffb6a13fd23c24c8003b85efb5e8e7f5771b3f12,
-  0x1b004ce0104e90810d95a408bbb4c04a01770114f3058238adfae58d0598e7fb4596455c473ee767a1777794cfbe9a5c7ddcf2f1f86358903bb209f33ff8df6416bb82af8b1fb38ff9536e9e800770dff27dbf3c6f43811,
-  0x760252809fc022354b0226ac601338ae282a915f70477ab788c2dc087c677d8ec924ce906fb779b061dde4e3ef268a1f7706ff19ff7c13a98bc003bb6693f1b6c22b0f,
-  0xa023c009b2020f52b021dab88139876b419c83de20777a878402ddc5a7d78c7234ee11feda8cba3aee273e4fbef16832a0e,
-  0x12004b001002840138a354c19ca3b280ceceab9812ee177e955fd1a7011f6bae2f190d,
-  0x50048501002718138534cc19dc80af014e053e73dbe160c,
-  0x80115809c009780ce004f2060b,
-  0x107]) Kq
-theorem audit271:plan271.Stamped 0 plan271.stop 172457753407278766146754560:=
- pq271_0
-def plan272:Page:=⟨88021,28892,360000,17,17,36792941,1293,48359,2841,61,16,1743,714,17605⟩
-private theorem pq272_0:plan272.Stamped 0 17605 168413428295345480866034976:=
- Page.Stamped.run18 (angleRows [
-  0xe29c811215fc08ddb7604a417c011eade1e070d6fb219184d21ff6ff350a250bef4e8a146f2e1f83b530d2f335f8c35f8cb12ff9c1fc9fb58998ac7cf27e6bdd44cec7c7cbffd01fe84dfa72e6483e68be887f4df0e3a776bce17d1e7eb1e3a68e0b47cf07d2a7ec4e5672ee0b7ea627e7f3e9aff6b7384e000ee167ebde857ea07f7374351000ee0bbed95cf9c3fa2dfa94fdebd39addc047c317e9e927eaa3f81f5853000eec3d3ea82fe99feb03f8af625d15,
-  0x2f8040da2c0435d61022f2d101340eed02bd42c140ef5e71a83b1edf6af2d8aa4b3eebe7c142573eff69a155311f88b5a0b3af361f90b660ebb4a3fceafe5fdc456e4b77cfb7e79dea52ed4c97d0a7e91e0c5aee5e6d3e8c3f5471632000ee159f9d3fa4afd79c951ddc18fc4efc85fcbdfcf87d317ecee64d4eec36fd9ef4f3fb7f9f1d80077628fe5e8d3ea5bf7a74b5014,
-  0x24804f10110ea081135618099cb7081493df60313df58b118906efd96c962622bf7133709bbca47dedd1a36ede5d7f096a91e7641fe67ff1a6c229709a7ce2fe52db050ee4aefcf3fe6edda5a001dcf307f40ffa1f7f9dbb834f8abfa697e893f4f7104c7761dbed520feb3e3e68001dc237cde7e3e993f66f2f4e12,
-  0x18c04c9010668f810eb5a408c5b520442ef001bd49c200e7aff8e8203f7ed865f1374997ddcd0030e07bef2c5f80f4e95bbb798dfc4dadc89dc487e6d7f22ecf2b77073f14bf9d9fcc5b90eddc037c407d67f3f3e6f73f000ee12fec6bfe89ff4e70b4911,
-  0x300127804fb0113aa501147638099db72014307d2fbf624ef5a31405ba393ecde4f18711bfb939c85dda537ef96911b7707ff1b9f2f7f85f561d3b805f88df919f9a7fc71b1529dd8d4fa773f306df2f10,
-  0x1c004d40109294810ff5c409cceb600cea2779821c447d50c2a2cec64fd85c7c32ee207f6d7318dbb803f89efaf06832c770b5f65fff0a6a52d0f,
-  0xf804aa0100282810b354c09cacb2a0cecf5b9e12eef4db0087b801f8b3fadd8b499dc327cd965a1b0d,
-  0x3808fa02004df0270c2990339135e419dcd6b6c14ee1c7e98df51a0c,
-  0x100225810012d409c04a1e0cee41d680a0b,
-  0x200000200000000d0a,
-  0x2]) Kq
-theorem audit272:plan272.Stamped 0 plan272.stop 168413428295345480866034976:=
- pq272_0
-def plan273:Page:=⟨88021,28892,350000,18,18,36790041,1293,48359,2841,63,16,1812,891,17605⟩
-private theorem pq273_0:plan273.Stamped 0 17605 168313478180748670597438080:=
- Page.Stamped.run18 (angleRows [
-  0x5d0d021fab5010dfb6e06a637e010027c5efd78c5e44907fb6997850947fbd3a1855bcc07e18d5434cf365f907640db4ab7ceffe65dc64ee7986fa07fd0bbe8b1d64d3e6c7e8aff50f0f3b770b0fcec7d267ebbe4478ee262be7efe9a7f697323e77021f0e9f1b5f7bd0dfd427ee7e82c8001ddb6a8f3ea73f7cf4f42000ee103e65e98beaeff87f5c5111,
-  0x980101a85010f559c086e5b50352ebec082ebebae2d126413ed9e5d154a2fde8d0a28797efc2daa061d241f363f8ff6394392abf3bdf9937114bbb203f30bf40dfa137d1ebb84cfe6c3e8abf50f0f3c77013f0edf4b07cebfd25febae42b8001dd8c0fa5347ed1e647a001ddb203f7a8b3ea3bf767435210,
-  0x1404940100a83010ef59008d9b6604f4b2fa03bd73c580e205f6c72d89ba50fef368418725f3f0aea719775e6bff1f6c62177254fe773f316e12d000eea60fe817f41ef939000ee163edb453fa83871f00077077f65e95ff60f23400f,
-  0x11e0281808e758808d6b6004a537c811c5afd71c542ce201f6bf2d0bbba507ef26831c770e0f97bfc27a98ac003ba473e6bbf1eec537000ee15fecac7cedfe61dc090ee0dfe2b3ea853f45efb3e0e,
-  0x22c04ff011c2af811a76b809e93df0077165f5bf140b3b1fbf6b72c0cbba4ffef1e811c770adf1cbf2f3f84b529d3b833f8b5fa707f23ec83c0d,
-  0x43809f8023655c027342d5833a925ee08777ad98983ddc2afc7dfdabcae54ee0bbedef8686220c,
-  0x41008013e009c68ab20cee665a90a772437b02ddc137cbf62c1b0b,
-  0x10023f0138013d419dc65aac14ee073e725b11a0a,
-  0x4008f404e075010609,
-  0x200000208]) Kq
-theorem audit273:plan273.Stamped 0 plan273.stop 168313478180748670597438080:=
- pq273_0
-def plan274:Page:=⟨88021,28892,340000,19,20,36784241,1293,48359,2841,65,16,1617,795,17605⟩
-private theorem pq274_0:plan274.Stamped 0 17605 166329647704932435231387264:=
- Page.Stamped.run18 (angleRows [
-  0x6c008894d808a6b08043e6e381881fa8580049bd80c641490ffb7197050293f7a3410a1e5fbf09ea2186c8efcd6fe39d7e50d29ff3aff96f6c93ba97cf9fdfcf5bbca9cc947cd2fd0ffe95e0874ee153f9cafa3efd5dc58f1dc17af9ecfa5afd89c98f4003b919efa0bfa74fdb3cd524003bb129f1ebf5e89fea33f75f425f000eedb2bd517efce9c70001dc017d8837d5e9a7eafff8875b6213,
-  0x65013500440a660451d82024f7b8a08a7f7fc10f5fb18042437edb65b14011f14ff291f79b4019297cfc25a8459d79abfc71af875d14df9d5fcb5b60a5dc97af9fbfcf3bbcb5dda9a3fa1efd29c0cc4003bb7a723e8f7f56f153f000ee0dbe27bede7abe967f61f265d000ee067eda53a7ed8e6880001d85cfb1e8e3ea5bf787444e12,
-  0x30809a2021ed300227ebf810f4b8606a7b7f4117af98b82590afb6996854037de51bef2e7f27752f5f843500d3b88d7cd57e37d7a56ee4a67cea7e59dae5a001ddbcbcfcfd7e78ddc7a001dc1c7c55fde68be877f49f025a77033f6c47bfab38a99000770c5f6de7ffe99bf657285011,
-  0x2e8099a021cd2d02272be8133c6e082bd3bbf60edebd62d0a7108fb659605ddbca27de3cfc3cee7979fc1fa7c81dc463e6a3f1aebc2b77079f14af9d3fcb1b58eddc0cfc477c603e7ebf3beed4b000ee1a3ec6ebe8b3f4df054910,
-  0x2c80994021ad2a02266bd010efb7e06ea717e420f5e3158438837db0cae2eed285f78b3e8dbb9e5dff06e9e2077033f6487e6a3f1a6bb3d000eec75fde797f30ed93d0f,
-  0x2a8098c02195270225abc010ecb7a06ef4dafb85bb7aed8a839dc413ed7e551b77033f157f7bc19f0bc003b87af9f0cea22b0e,
-  0x2800986021752402724eba8338e9b740eeef4d2fa87bb818f974c5036001dc437cdf65b260d,
-  0x9802004bf0270aa90833b9215cc29dc0c7ce7b7034ee25bea45fd1a0c,
-  0x1002240138012f019c27a3c0cee55d7d0a0b,
-  0x40088604e004ca060a,
-  0x200000209]) Kq
-theorem audit274:plan274.Stamped 0 plan274.stop 166329647704932435231387264:=
- pq274_0
-def plan275:Page:=⟨88021,28892,320000,21,22,36778441,1293,48359,2841,69,16,1686,1119,15239⟩
-private theorem pq275_0:plan275.Stamped 0 15239 165556153668631348541949888:=
- Page.Stamped.run18 (angleRows [
-  0x3b0048dacc04d04b8e0a565c280a229f6db298983bf8cff965fbf1a1cc879a9fc63acc65c964f9e4fcc3b60a5dca683e85ff456f72f7734b27ceafd21feaee2280001dc4ccfd01fd357ecde5093d85af8897d39df459f519f2c9c2e8e79fe001dd85bf882fd5e983ead3f82f4f620d,
-  0x2880446a580465d99027a6f7bc1c39bec7e3513011f793efbb19b89dd8f8f988fc2ba78a5c79c7fc95b1875dd9e60fe7fbf3b6e833000ee3cddfd177e9ce0878001dc2b7ccc2fcf67d2bfebee3ab3ddb3399f7a87f8d89b70f35ff0d,
-  0x4d013ac048baca04a0771411bd64c2614e227f6d7290bbb7964fbf1a1c79c79a8fc61ac874003b92c7f3c7f9836b9c0007762ffe4bbef42dfa2b7b26800770a7f11dfbde947f5af14500c,
-  0x140022252b0232acb81135bdc06e0f3e393ec763426709e7dd7cda30eede61ff0ae9d22000ee12fe317e50be71ff24ec555000ee13be2f3ea83ff3feeb490b,
-  0x9602748091558c0880dc40373d63c2418ee225f6d3290dbb844fbcb1fdf7d0c5e001dd8c3fa6fbf1e6b73a0a,
-  0x4f008854a409cc8b2c0ceea697b431dd8e3fb1b8cc75dc20fc657def36732f0a,
-  0x9002004e70277222b1053b900b8616ee0dfe357ebb61a2a09,
-  0x80127009dc40a4e14ee0a7e715a01a08,
-  0x40088c04ee0bcf50a07,
-  0x200000207]) Kq
-theorem audit275:plan275.Stamped 0 plan275.stop 165556153668631348541949888:=
- pq275_0
-def plan276:Page:=⟨88021,28892,320000,23,24,36772641,1293,48359,2841,72,16,1703,1591,13914⟩
-private theorem pq276_0:plan276.Stamped 0 13914 184901064305613158048172992:=
- Page.Stamped.run18 (angleRows [
-  0x208087546c087a5b3033d7ec44104aafde7cea2a134f9b8fc73ad491c8c8fd047e7adce54ee6971f9defa48fd5fc3d00003b842fb1f5f2b1f375f43df4fdfb6b97bc0007706ffb37a98fead7f81f4b540a,
-  0x5c0215d0e021d36a80d575c360c097e94dfbc39c091c25bf365f8d358943bb5317f405f9db72188007706df135f201f2d7f3b3f489fab3863a80077021f6d9e8b7ea1ff6f72f5409,
-  0x1b0106e80813376d002b187f5b70a0abb4a2fddacd636ee06bef4d5fe2fd5a62001dc13fc4b7d30bf3fbf9cb70abf70bff61ebfa4ff8f0a75870dff09,
-  0x4008173cc0869597036f59306853b49efdd3cca36ee053e23df34bf8a7549d800770abf181f482bf3c6e14808,
-  0x1ca02cc6b1a0aedeade060e7700bf7935fb99980bc003b848fb66d7f18eaa3b07,
-  0x26b813b97360c28003bbd52bfe34001dc1c7daeb6612a07,
-  0x132009dcadaf214ee08fe2ffeaf6002a06,
-  0x5c009720cee01fe5f57b1a06,
-  0x2000e004bc1105]) Kq
-theorem audit276:plan276.Stamped 0 plan276.stop 184901064305613158048172992:=
- pq276_0
-def plan277:Page:=⟨88021,28892,320000,25,28,36761041,1293,48359,2841,76,16,1400,1422,12800⟩
-private theorem pq277_0:plan277.Stamped 0 12800 194236789164147022304358400:=
- Page.Stamped.run18 (angleRows [
-  0x90081d3b00864586032a9df8056257f6ff278b32643f0a69218765e78bf2c6c82176cf373f44dfa3f7919000770657e7efe977f5e71548000ee097e19ff17df9d5fa32fa8cfdc5cc9dc003b804f84ef98a9c7eafbf83f4c5f0b,
-  0xb008233b80999562014aab7e81403fd25bf703281233cc97e15d2636ecf4f1fe59d9042001d97bd137e90de662001dd87df8d9f937fa7efe97bf5ef166aee13fed9245fa99f904b174f35ff0a,
-  0xd008293c40866d8a036aaf7f01c04fd25ff70b29123b5327f85b4a0ebb9a5b7e797f2d6c930000ee07fe207e39bef377f44ffa437a3577629fed212fa6df900af62f19ff0a,
-  0xf008313d00999f63015bd59bfa14e02fef7b8794c81dcc887ccafe17d2a5c001dc0dfc43fc5bbe79bf2d6ca56eec57fc7a39f8c4914d6f8ff09,
-  0x11008373dc0934ac7023811fbd5bbfe36eec4cbee2e541e7702bf3ccb7e18d2c60001dc287c5c7dbdf336cf4209,
-  0x4c020f4f9021a96400dcf57700063bb49a7dc6caa3e001dc287d9f13e9c2e08,
-  0xa804219f804ecd6b2412ee2bd80830003b851f8d1faece5d3708,
-  0x1700b84b3fc19dc6cd940b000ee147e38bebb60c3507,
-  0x3106204ee145020a000ee147e7bda22507,
-  0x7506a04ee28d140a06]) Kq
-theorem audit277:plan277.Stamped 0 plan277.stop 194236789164147022304358400:=
- pq277_0
-def plan278:Page:=⟨88021,28892,320000,29,32,36749441,1293,48359,2841,82,16,1437,1881,11035⟩
-private theorem pq278_0:plan278.Stamped 0 11035 221824007199927564371240448:=
- Page.Stamped.run18 (angleRows [
-  0xe60254560026f592fe0505ff8e2fbde9cd24ee6968f9dbfc97adcb1dd85a7ef469fa5b791a0007702bf0bbfb5e887e9ebf67f1e60eedb62a73fabcf8e4a180f43ff08,
-  0xb5011b762c0c3d3ec46191337985fc079f86dddabcf97e5fd8e4c001dc03fc307c5dfc607e797e91bf526fd76ee06fec413e57a94f914b970f2aff08,
-  0x239e004426d881baf6a31a06bbb126f9a2fc37a44bbb858f9339f411f1d14671dabfe001dc07fdb215f483fe99bf5d70b5e07,
-  0x2c0231525027534baa10ed27df71f268d8007729bcfc65a8cabb859f8b4f8a2ef8eca5466e6ff07,
-  0x310093755409cab77d424003b92bff78f3214770a1f169f69ebf8f0a729eb8ff07,
-  0xa6017667d8109000ee57fc2630001dc22fc5a7db0667f3a06,
-  0x704e71833b8ffb5216001dc1b7c59fcda6363606,
-  0x402ee2a5190a000ee093e2c7ea1dd73506]) Kq
-theorem audit278:plan278.Stamped 0 plan278.stop 221824007199927564371240448:=
- pq278_0
-def plan279:Page:=⟨88021,28892,322500,33,36,36737841,1293,48359,2841,84,16,1426,2107,9773⟩
-private theorem pq279_0:plan279.Stamped 0 9773 266094031059164039689214976:=
- Page.Stamped.run18 (angleRows [
-  0x17602a0b6a811899fdbcc822ce9e71ff1cea61e775bd7a32fd27bb8afbb0f9f19bf65f3ea2dfa83f97ced6af21ffeed86ffc2a86facbf914b9f34aff07,
-  0x2a516022a45e20576f2d3f7a7330f3b8bcf6fe59d8046001dc0d7c38fd190f9f1fa4ffd55c01a0003b803fb6dade96bea97f76f325b07,
-  0x10c04afac604dec1e130a772998fc23a1c7c003b805f89a7fa10fcedb5d27bb6d97a77f8ac8563f14ff07,
-  0x59008feb4a06ed25df6df1e8d8007729c3fc6da90abb82df86d7daa41f8fcad4d6f0ff06,
-  0x4ba1c04ed50aee85800772593ef2e6328000ee06be1dfe273f5f316c34d06,
-  0x7002e53d5c06000eedebf60f1d000ee00be1abe353edf0ee8a4d06,
-  0x254013b8f7b3e16001dc2c7c67fce2e413605]) Kq
-theorem audit279:plan279.Stamped 0 plan279.stop 266094031059164039689214976:=
- pq279_0
-def plan280:Page:=⟨88021,28892,325833,37,40,36726241,1293,48359,2841,89,16,1353,2219,8807⟩
-private theorem pq280_0:plan280.Stamped 0 8807 285972563538886345711011200:=
- Page.Stamped.run18 (angleRows [
-  0xe00b2b6ac02b7b1985029c79aefc3fa3075dc538bf44dfa136f1877621bed4ebfde9fbe462ed9dc63ffbb0b4f98f289facbf91cbddb45ff07,
-  0x5700910b58065ee66490a7714f0fe4bd6040001dc147d979f1fa4cfd49bdd43b825f857fccaaa6f90cb57672dff07,
-  0xd948409ab1df20777131bf80f3b0f00077029f6f1aafa0ffce3b3d3bb815fb6d9ea7bf8eca563f10ff06,
-  0x180046dd7f03767b538b03c003bb29c5fc67a70b4003b802f851fb62923f4e6ed4f06,
-  0x249c804e26d73020003b92d5f7972e9477085f135f6d78d097346c3ff06,
-  0xe02e4fd4d06000eedec1e0c1dee0bfec7a7c8b48913e8dff05,
-  0x93a04001dc82da316000ee05fe20fecebe4a3905]) Kq
-theorem audit280:plan280.Stamped 0 plan280.stop 285972563538886345711011200:=
- pq280_0
-def plan281:Page:=⟨88021,28892,329167,41,44,36714641,1293,48359,2841,94,24,1078,1937,8029⟩
-private theorem pq281_0:plan281.Stamped 0 8029 302575232654398526646198648:=
- Page.Stamped.run18 (angleRows [
-  0xfc014edb8808c707d96c902ae7974fc1fa9071dc2b3f3c7f9a373963b803f86df8daf949f9bffa38fd59c61a8003b852fb219f28b7ea37f757415b08,
-  0xb80237d600253fc0a08e927fba19d461dc457e6a7f1d6c42b77049f12df217f315f417fa277f2d3b813f873f8d5fb5e9b3f6872e5408,
-  0x1be026adb2020cdfb0d8f04dc965fc07a6c65dc257c637ca67cec7e60dc094001dc197d902f9e91ff597184e07,
-  0x3601146a481060fa597d449dd22df70b350e000770edf20df339f8bf5e22800770abf187f2873f47efe4807,
-  0x30405cbdb3c0cee2e3ebae2e1a77035f4ab7df7d2458ee027e1f7ec7aff33edf3e07,
-  0x1a0219d30027517bca10eec827db4cbe3aee0b7e2afedf1c6bc3207,
-  0x14002e51d8a06777ac78843c003b858f8e2fb00e913706,
-  0x12a2c04ee406ea0580077115f6e065e2806]) Kq
-theorem audit281:plan281.Stamped 0 plan281.stop 302575232654398526646198648:=
- pq281_0
-def plan282:Page:=⟨88021,28892,350625,45,48,36703041,1293,48359,2841,101,24,1046,1937,7792⟩
-private theorem pq282_0:plan282.Stamped 0 7792 315648731028786954218151888:=
- Page.Stamped.run18 (angleRows [
-  0x6c00b362d402b1aff61b190ab9e5b7f016921c776959f9ddfcbdb60bddd87cf8e3f94ef9bffa33fd47c3174003b811f867fb233f28bbea2bf71f376b08,
-  0x360116ea1812985ee0474917dc4cc430ee22df349f8bf5a958007706bf145f225f317f40ffa0378b280077621fed9e9a7f64f234408,
-  0xc301322cd0137af58a429c962fbf3a2c64003b859f8cff950f9d5fcafb4d54003b848f8aafb4913f55f0d4b07,
-  0x1a0111a99012915e304776457edd65a1d7700df107f799bfc51abcfddc01fc357c69fda86ff44ef34f07,
-  0xac0172dac60339eb761f0c77057f7958fbe3a14bddc10fc487c80fc7aff30ed44b07,
-  0x31a4004e44eeb83bba427ed7e521c000ee113e2f3edf1a6b13d07,
-  0x4b00b9495f818003b8acfac585494003b86dfb6ff6872b06,
-  0x383543819dc825cb0b77025f139f6e06552d06]) Kq
-theorem audit282:plan282.Stamped 0 plan282.stop 315648731028786954218151888:=
- pq282_0
-def plan283:Page:=⟨88021,28892,378125,49,52,36691441,1293,48359,2841,108,24,1006,1881,7717⟩
-private theorem pq283_0:plan283.Stamped 0 7717 327668933324331577179817704:=
- Page.Stamped.run18 (angleRows [
-  0x1cc0239ad401b7b138b029c972fc01a2465dc960f9defcb3b38b4003b82ef88ef8f1f957f9c2fa31fd3bc05d4003b828fb6497e5ea1bf6e72d5308,
-  0x2a808e752809e9cdeb07712bfb8b96c5ddc243f351f8b3559600077099f169f23ff321f40ff9eb743280077085f63cfec827e99ff6171a5c08,
-  0xd50166c59d056367ec0624157745a7efce831d77007f0dff1bff2b1f3aff94f64ad3b803f85efb239f290ff52f035008,
-  0x3f0118a9e01392dbc40eeec90fdbdca83aee08be263ef341f89b539f8007703df0fff6c86ff426e94c07,
-  0x1860232ac881bb19bf5db0e0c8007708df7961fbe39f8e8003b83bf8a4f910f9f2f6cc4b07,
-  0x280114697013921bb00e001dc45feda64d26000ee17be33fedf19ea93d07,
-  0x5880bb97961829dcad785035dc077c42fc80fd006813b07,
-  0x2002e1fd200677515b9c18ee0c7e2d3e4efee2e513a06]) Kq
-theorem audit283:plan283.Stamped 0 plan283.stop 327668933324331577179817704:=
- pq283_0
-def plan284:Page:=⟨88021,28892,388000,53,56,36679841,1293,48359,2841,112,24,930,1834,7321⟩
-private theorem pq284_0:plan284.Stamped 0 7321 344443367170596248015244672:=
- Page.Stamped.run18 (angleRows [
-  0x767e810fbb6806bd96c6212ede603f0468b1e000e25bbe79ff2eece35000ee123ec82fcb37ce6fd1c7e9fe02d0001dc217d8e3f9a8dbea2ff6ef2c5e08,
-  0x7d01256b0013d4ebee0ee140fba798461ddaf36df8d757923b809f86af8cdf934f99ffa11fd01ba5a8003bb0bdf6d9e9bbf6371a4708,
-  0xccfa024f9b6408ec7b7d95c6032ee4bf7e07d143a001dc147c487c7dfcb6fcf37e5cd9aca001dc137c3efd933f9e93bf55f055e08,
-  0x1e40492abc04ef532fa85b84fbee8e6018000ee12fe2efe4cfe6d7f1a6ae55000ee10fe283e403e5f46eee4d08,
-  0xb4f6021ed6c00ddd8f4fb278b874003b873f8f2f97dfc0ba2515dc01fc327d92ff9f35ed34307,
-  0xea02e47d5b06777a957d03ddc117d279f73f2f9600077043f115f6df22eb44007,
-  0x129e604e3ced683800770f2fb238b498003b844f8b5f929fb0ce914707,
-  0x3880b91956018003b947be42c001dc367c73fcf36673607]) Kq
-theorem audit284:plan284.Stamped 0 plan284.stop 344443367170596248015244672:=
- pq284_0
-def plan285:Page:=⟨88021,28892,392000,57,60,36668241,1293,48359,2841,114,16,994,2088,6878⟩
-private theorem pq285_0:plan285.Stamped 0 6878 367407294631083173957944320:=
- Page.Stamped.run18 (angleRows [
-  0x600417fcb7a8224cb117dc21cd7b0a66f13000eec57a2afcf1b0ccfb828fb0e1f920faa8e7e9fbe613c7ebffffbb6cd8d2f78ac9b932fff07,
-  0x174c7026a616a81dc5eec63b0f000ee37bdf2669e29ee07fec50fc727ca83fef2a1aea0dcbffdd8397cd9a578c893b31bff07,
-  0x5602312a601bb2c85fe0c000eecaf86b3a1177616be283e3d45df2196a7cd8dffddb66c5788889d305ff07,
-  0xf66a8109cdb2047705ebeefe411dee027e14fecf4fefc8459947517ff706bf9926fad26cf910cdf2ebff07,
-  0xf005342ab023bb3d98c0827dc57848530fe78ffee09bec3afed678e4b7456ceff06,
-  0x264e202774a1dbb0dee6f785458f2e46ffeed8a8f89c7c78d499316abff06,
-  0x2700bbb36eb006f71e0e12b4182fffbb0b9f63d3e68cc9519e83ff06]) Kq
-theorem audit285:plan285.Stamped 0 plan285.stop 367407294631083173957944320:=
- pq285_0
-def plan286:Page:=⟨88021,28892,398750,61,64,36656641,1293,48359,2841,116,24,754,1664,6537⟩
-private theorem pq286_0:plan286.Stamped 0 6537 387919829762074424574849024:=
- Page.Stamped.run18 (angleRows [
-  0x2b004b5aea0405fe2e7eaedfe22252beebe6115709dfcdcfe34d5650001ddaf7a0ffcf9b88d0003b837f88bf8e2f8cb7cf8fd2a7eb4e1cec001dc187c317e65ea7bf75f345209,
-  0x600229d240268bdc605710dfb498e05ddcf315f83746103bb3de7abf2eecb2877009f0b7f16bf223f2dff39ff46ffa737e3d00077009f6c767db5ea23f6cf265809,
-  0x6100b31ec2029eb56090876f2adf787348f3baca2fce17e3bd605e001dc137c41fc71fca2fde85bf40ee76a000ee08bec61fc8b7ca9bff627165d09,
-  0x1300469a6c04f49ee903bbbded7e411477017f5e653f0ae9331000ee137e2c3e45be9f2fcc9b415c003b843f897f8edfb4953f577055b09,
-  0x6c008d9b2406e1b1f5df098bbb92c3f7af388ebb813f879f8e3fa72bf21eb64c000ee047e1a3e307e473e5f4aef15d08,
-  0xcc023f547027535bbc10ec49fedd64a1a000ee0f7e2afe99efc3da651c003b834f890f8effb5f3d6db4f08,
-  0x253b409c755a00777639bec1e1d1d000ee1b3e96cfbe99e0dc003b85cf8bef923f9f2e6c34b08,
-  0x10002e4955806777a897a83ddc13fc4d3ee2e522b000ee08be223e3c7edf1d6a74d08,
-  0x2aa0204eecfab5c1a001dc2dfc7a7d8fc4e6a001dc26fc5d7c95fd09e884607]) Kq
-theorem audit286:plan286.Stamped 0 plan286.stop 387919829762074424574849024:=
- pq286_0
-def plan287:Page:=⟨88021,28892,413750,65,66,36650841,1293,48359,2841,120,16,920,2088,6366⟩
-private theorem pq287_0:plan287.Stamped 0 6366 398726672116462408797060096:=
- Page.Stamped.run18 (angleRows [
-  0x4011634d40c3097bc15da5f0966913000ee351dffb3b6bf31eed85d7c7afc997d5ea80f964e1e2fcffeedb336b5bd78c491832dff07,
-  0x61308084cad3823b55dac721e001dc6af64ed3a4bdd840f85e7c7dfd3de97be5837d45b8fffb9b661bd789c939b1aff07,
-  0xc80599f54015c598c0014eec57c419d463b83af87bf8bef95ef231a280d8fffddb6205f4ba7d178f8c1bb06ff07,
-  0xab39009daa55bc0b77355eac8e29dc19fc3cfc9e82fe402bcb5a9bffbb6db19e88c8bdaeeff07,
-  0x170053b2b4823bb2b578404bb82cf87bc483b8b7407ff7057f868fcda78e0b5fad3ff07,
-  0x79a0604eed2c173c43b9a33bf0f0d5faca9ffdc09fc24fed9a8d89b386b4ff06,
-  0x21005c41ec084775a8404edee20ffee09df0d9f8b4fd0f4a923e91ff06]) Kq
-theorem audit287:plan287.Stamped 0 plan287.stop 398726672116462408797060096:=
- pq287_0
-def plan288:Page:=⟨88021,28892,421250,67,68,36645041,1293,48359,2841,123,24,761,1749,6288⟩
-private theorem pq288_0:plan288.Stamped 0 6288 400014883132112234338650144:=
- Page.Stamped.run18 (angleRows [
-  0xa0045ea4404a4972011af6c71e063b5e67ff0ce9020000ee113ef190f9fefcd3b3d2c003b838fb1bff26bf31bf3d1f493fa9f803c7707bf6337ecdea97f920bf7172aff09,
-  0x30c04137cd6b10247af383821dd16dfbe19b875dcd2c9f3b1f9275b183b804f859fb215f2cbf389f457fa3b763680077023f6297e3c7e6aa03f67f1b6009,
-  0x9e023e53c027a737641ddbdee064813773265f35bf8974c9700077047f0fdf1b7f275f33bf413f9cb6b3a8007705bf6327e467e299ff5d70a5c08,
-  0x119c2043bece01b9ec561c0c000eede5f7efee792d000ee11fe29fe42be5cbe793f29ebe65ee12fec787d978d49951ef8ff08,
-  0x3a0093155008a9b7a815dc947fb9f95075dc057c377c6afde6ebf186a24f000ee067e1b7e30fe2edf7b44ee35d08,
-  0xce7f013a835af08773d9bc5420001dc187c4dfc867cc67e09d06aa001dc1cfc497d94cf9f36ecc4e08,
-  0x12e02e59d6a06776ac17e83c003b85afbdeeee602fee177ec8f7c8b48926eb2ff07,
-  0x1a0114e8c813b91cb8416ee04bebdabc6e42001dc11fc42fc75fdb156954a07,
-  0x25c013b336c004800773d73c1236001dc24fc59fc907d016744607]) Kq
-theorem audit288:plan288.Stamped 0 plan288.stop 400014883132112234338650144:=
- pq288_0
-def plan289:Page:=⟨88021,28892,428750,69,70,36639241,1293,48359,2841,125,24,719,1671,6214⟩
-private theorem pq289_0:plan289.Stamped 0 6214 403597553669885496538754784:=
- Page.Stamped.run18 (angleRows [
-  0x3f009335480806fdea3de3171ee2e4b097709b7cd7fe25d3058001dda99cfa07fcdfb4cf0003b848f899fb665fe7bbe93bf557016b000ee00fe11fec6afc5a7e926fdf717297109,
-  0x1008734040940ed5023ab2788829d9303f7ff3c8e3b9bd3c7f94b5d9280077031f0d7f6467e5cbe737e8c7f496ee78000eec337db63df6871b3d09,
-  0xa10116b5a40cf56ef984397ba995c38003b858fbd379f8c7509e00077075f125f1dbf295f353f425f9e36d3a80077077f6357e2ebf49aff5ef0b5c09,
-  0x5a022d51c0251ab7a08eead26300e77035f5e647f06684317700bf0c1f17df23df4f7fe5cd86b8001dc077d8acfb65f53efa4608,
-  0x3080599f5fc15dbd6ec061cee4b07de3cc43a001dc14fc457c777d393f8f3552b8007705bf6353e4abe5f47ee65008,
-  0x2a808f34dc09d4c2e8043b814fa4abedae3d2c000ee147e2e7e99ffc31a391fb850f8a7fb678cc953aed1ff08,
-  0x139c204e9d365021dd580c241cee04fe1ffe2e1f7c7371d80077039f0edf1a7f6df2c6b95008,
-  0xf402e4b54f067017f7a8b7846c003b83ff9ee264a2b000ee107e287edb1c69f3d08,
-  0x1b4fe02772036a42c003bb7b2588474003b807f86af8d1f93afb0a6815707]) Kq
-theorem audit289:plan289.Stamped 0 plan289.stop 403597553669885496538754784:=
- pq289_0
-def plan290:Page:=⟨88021,28892,436250,71,71,36636341,1293,48359,2841,127,24,727,1707,6145⟩
-private theorem pq290_0:plan290.Stamped 0 6145 406597047325654182893071704:=
- Page.Stamped.run18 (angleRows [
-  0x1300477a6604f4c6e703b12efb6f8f459c79a5fc39a3c74003bb532df403f9a7661e0007708df63a7ecc9fcf57d24fea5df8d6001dd84af88ffb66aa5bf707265609,
-  0x466e0133a6c982af60f0904bba976fbe99bc79dcdef3b9f92b5a140007702bf0d1f17bf229f2dbf391f459fa3774c280077041f0cff63efe6aa03f66f176009,
-  0xea024bd4e02147bc208ed285f723258d80077627bf369f8a34c9c8007706df11df1d1f289f7a0cfce7b51abb83cf887fb6ca68f90cb55cf07ff09,
-  0x1b4fc02681da90575ecb6220d7767987fc059e88c003b85af8b8f918fbcf4fe55d7ab4001dd85cf8abfb29ff493bf51ef55e08,
-  0x26c0596b59c15cabb7cc25dc955fbb196074003b822f883f8e7fbce17e34d46b4001dc16fc3f7d928fb5f45ee25208,
-  0x94045aa3404e472de83bbb5ed463114000ee127e2c7ef32ff84342a57709df149f1fbf37900af386ccff08,
-  0x5f808d2afe06ee12be377eb96042a77013f0ebf7967fbcf990fc003b819f873f8cffb3296b34b08,
-  0x510171ee9b033ba9a5d10c000ee0cfebdb9c7e58001dc1efc4e7d963fb18e984a07,
-  0xb4e002771db6582c003b9ec2e141b000ee00be197e32fed066794907]) Kq
-theorem audit290:plan290.Stamped 0 plan290.stop 406597047325654182893071704:=
- pq290_0
-def plan291:Page:=⟨88021,28892,440000,72,72,36633441,1293,48359,2841,128,24,707,1671,6112⟩
-private theorem pq291_0:plan291.Stamped 0 6112 408471910563047030134151040:=
- Page.Stamped.run18 (angleRows [
-  0x720124aa4013541bb60ed7b8191031ddaf359f8874912000771337f40bf9b3671cf613bec77fd997f9edfa4bf970e7536fcff000ee02fe129f1b5f31ea5ff707256109,
-  0x19cf8024feb4608ec807d8fc3632e25ffefde741a771e9e1fc9dadc8c003b81ff871f8c5f91bf973fbd17fe8fdd4f4001dd86df8b5fb64a07f677175209,
-  0x26404b1ac4040a7ef55ef68bb929df747288c800771e6eff1769c2c000ee103ec78fca67de843f3aed65deec477d928f8a6af904b15d707ff09,
-  0x4e022bd160222f6e00dcc8b7da2c5634ee3cc87e09cfe42001dc067c337c617c90fcc17cf7fe59d7eea001dd864f8b2f902f9a947f52ef65e09,
-  0x5e80b33abd82b95b2ff84bba2c1f7872f0e80077061f121f1e5f4e4fe3ad4cae001dc1b7c43fd92ffb7b46ee35208,
-  0xa6023cd3302725f7301dddaf6cf1c8a000770b1f17ff4d07e17d148e001dc02fc2c7c577db685ff3a6ce5e08,
-  0x2d38009d3aac9043bb7b0183c48003b81cf886f8b97df0cd68c001dd87ff8d9f9b2beb73e08,
-  0x3e00b93353c19ddaa35df0f000ee11fec9ffdc5c8e70001dc25fc54fc857db1c69d4a08,
-  0x6021e50002772096a02ddc017d906fb2987cb4003b813f874fb281f70a6804b07]) Kq
-theorem audit291:plan291.Stamped 0 plan291.stop 408471910563047030134151040:=
- pq291_0
-def plan292:Page:=⟨88021,28892,442692,73,73,36630541,1293,48359,2841,129,24,703,1671,6065⟩
-private theorem pq292_0:plan292.Stamped 0 6065 413237844448476441983309952:=
- Page.Stamped.run18 (angleRows [
-  0xdc0248546026a817641d89d7dc0c862ceed79acfc41a4490003bb5339f40bf9af669e0007700bf0a5f143f6cccfcf77d267ea6df8f6001dc087db1bdf66bdf6ff254e09,
-  0xca7b010fdb4206e203f63f0d0bb9bcc07dfbce63eee09feaf3c5f93b5b1980077047f0e9f647be5d7e73be8c3f47ee978000ee0afe1c7edb6aa0bf677175509,
-  0x12e02007e58561126f55ef6053b7bdd1ca226001ddaf379f8bb4e1780077626fe3cfe53bea11fcedb556bb848fb1bdf66f78eca55d707ff09,
-  0x12808af454088bdb7037322ff68b150d3b8991fc159fc78003b811f86af8c5f923f984f9f0fcb3afdd4003b81cf868fb20df65f52ef65309,
-  0xbd0166757a0573d6dbfc18001ddbdef0e5e22000ee0d3e24fe3d7e567e72ff1d6a665000ee0efec6f7db5f476e34508,
-  0x14c047aa6604e4c2e603bbb5eda63914000ee173e30bef345f863452500077017f0bbf165f213f6b3a6ce5c08,
-  0x3138009c75d9207775607078700077041f115f174fbe39ad18003b82cf883fb275f32c6b74b08,
-  0xfa02e4e54f06776a917803c003b84cfaf71b2416000770a1f15bf21bf31ce9d4808,
-  0x28087f40409dc835a90b7700ff2cae201d000ee067e1e7e377ed0b6804907]) Kq
-theorem audit292:plan292.Stamped 0 plan292.stop 413237844448476441983309952:=
- pq292_0
-def plan293:Page:=⟨88021,28892,445385,74,74,36627641,1293,48359,2841,130,16,780,1875,6019⟩
-private theorem pq293_0:plan293.Stamped 0 6019 407942100683170803260550000:=
- Page.Stamped.run18 (angleRows [
-  0x124ae026a2760c1d936984825dc2b13e7613ee691f1fa231d4f9affffbb6d994ff988fbc913ef291a795edffdc13fccd86b7a8d8b17323ff08,
-  0x1a008bca6c06d2f177421dc4f7f3280a0006e09ef9735192f760edf6247f2bdf57bc9a64f570fff704ff33665af0d0ad8b13ff08,
-  0xa9364084cacf823b9bce562514000ee08f4fe38d0859dd83d7d8f2fb3c917e482fd13b27ffbb36cc2788c8b9b01ff08,
-  0x68011c355c0dccf64af9880007765bd83b3012f76c3f7c5efc7f7de5117caa6c9ab57fff76d87c7d2cdf5a7900c5b2edff08,
-  0x80a0004ecaa16e430003b8577f1b8e77081f105f18df1ef2199647d23ffdc137d8657cc6f0e8b9d2d7ff07,
-  0x192600840eba820007713538206bb841f887f91cef8ecbb1066fffee0bdf621df1a8d4afeabeff07,
-  0x1901654d2505000eecad97486fb841f93c40427cf247ff76db6c0707d30ea3ff07,
-  0x7d31409dda925920feed20f18b81873ffbb0c7f6397e30ccab1ee83ff07]) Kq
-theorem audit293:plan293.Stamped 0 plan293.stop 407942100683170803260550000:=
- pq293_0
-def plan294:Page:=⟨88021,28892,448077,75,75,36624741,1293,48359,2841,132,16,775,1875,5975⟩
-private theorem pq294_0:plan294.Stamped 0 5975 405242526164594989677000000:=
- Page.Stamped.run18 (angleRows [
-  0x6651012d0aaf40e6bdaec141aeeb4be22ce033dc25467f108e278d75ffdc057c1cbe6ca6fcc37cf7bcbe76e5797ff7051f4417c21bf59a57940e56b1fff08,
-  0xa00459d2c035ab8dd50977355f6c9429cc95e1415cafa7bffbb61d7e6487ecf5e412c7ab77ffbb6ccc6a789c93830fff08,
-  0x9733c084aecb823b965a7ee2e1e20000ee649e5fc679f8bfb9879f878fc977d1fdfa5134509b17ffbb6d98ca88c8b9afdff08,
-  0x5e0166cd4f05763d8cbd820001dc17c1396883b803fb62f3e3f3eabc905f997557ff76630be92ef828e0b5b2e9ff08,
-  0x3ccf8027152ad9050007703bf5bd76b1898f6103e207e313ed7a4232485a33ffbb624be13bfac78ecbbcad3ff07,
-  0x5920041fb5b810003b85a4c0435dc207c437d3d1894e1bcd5ffdd85ef9b36f0b8a1eabaff07,
-  0x1101651d1e05000ee2b3dcc19ee103edeccc7c64547bf21fff76187e1b7f159fa100c52ee9eff07,
-  0x1c4be02776a3f6303fbb283c62de617ffee097e18fe1cbf36904c71d67fff07]) Kq
-theorem audit294:plan294.Stamped 0 plan294.stop 405242526164594989677000000:=
- pq294_0
-def plan295:Page:=⟨88021,28892,450769,76,76,36621841,1293,48359,2841,133,16,742,1807,5932⟩
-private theorem pq295_0:plan295.Stamped 0 5932 403419768826728495617933248:=
- Page.Stamped.run18 (angleRows [
-  0x559ae04b4aecb83b2b8186829d857c599e057bac4a8e7e251e4fbafbffb81f3eccaa7cc67cf5407cb07ae179ffee007e859f9998b57910cd6b1fff08,
-  0x36808ddaa206013eb7b137a471c067d1603caa3c001dc697be5ed4653dc12fe173f12bf965fbcf7968f9e2dfffddb36c622aef8c4a77b0fff08,
-  0x1053fc0cd52ad9043819fa3dd6c5a3e001dc15f1e68622ee09df0c2f8fdf93afaa91fe5f3b7eb23ff9848fc6c178acb192feff08,
-  0x2b27808406b8823b1ed15ff10000ee697c2d9948fb816fb6333e42feaa26f94cd5366afffe6d9b34788487aaebff08,
-  0x50020cfe55d251270b35cb09000ee15eac7e39dd855f895f8d7f95e442dc97a4fffbb09ef99878ac9bc2d6ff08,
-  0x8f32c09da9158e0b000eed2dce141deec2cfc4efc5e332544f9d3ffb61b7e6dac8ac9be2bfff07,
-  0x5e0171a551c1c003bb4c0de31bee05fe17be2f1811dfeca1ffdd872f8757cc0c8a932ea5ff07,
-  0xe3acf4067700df4a0daa1dee05fe287468e7e27ffee0f1f16df330c4a722688ff07]) Kq
-theorem audit295:plan295.Stamped 0 plan295.stop 403419768826728495617933248:=
- pq295_0
-def plan296:Page:=⟨88021,28892,453462,77,77,36618941,1293,48359,2841,134,24,615,1505,5890⟩
-private theorem pq296_0:plan296.Stamped 0 5890 406616685311144247240281400:=
- Page.Stamped.run18 (angleRows [
-  0x78043f9f6043d6ca8195ef0302bb7bde2cb626eeca717f19e9c22000ee093e57a11fce7b40fc003bb0d9f171f6cd3fc943f53efa5f000ee07fe183e1d1f66aa57f6e720610a,
-  0x2ac045955c036a937701dc7b778ec35dca687f0a6841f000eecf79f4fcb5af4cc003b844fb64d7e623e471fa4f752e7707df6323ed8f78f0a766713ff0a,
-  0x4d011968d81110b5806e7b2185c31c7bdf2cd024001dd979d4fc7fa9cc0003b81afb17bf65a3ed0f7e7ddb2bc001dd85ff8787db3df5df054a0a,
-  0xd9a004346bb819582f782bbb5ee6e4a14000eeb27ff365f88b479d00077081f129f6517e683e807f336c668eed8cef8b4fd259f904b154ef6ff09,
-  0x1e40489a7204e4aae103bb3da4c501eee6f319f80b3a9180077025f0d3f647fe5f7e78ff266b168000ee04be177ec7cfdb5f4aee65509,
-  0x4804369e604ceeb200aeed5db0107800772f77b2c0e80077075f12df1ebf2aff385f8c34d3280077069f107f1a9f6c8a7f406d45c09,
-  0xa20172aaab0338a1dd708776269f6df1b8f0007700ff0cff193f25df33bf84740b280077013f0b5f640fe3346c14c09,
-  0x84022e51402721569c1c003bab1784c64003b833f898f901f975fbdf99554003b82ef884f8dcf8c9fdf27eac5b09,
-  0x1cc80271955c41ddcab77ac34003b863f8d0f949fb9391917b857f8b2fb2dff78fcad19e94ff08,
-  0xde02e4053206000ee492de8b00077053f135f59fc486e001dc13fc427c72fca47d0a67b5608]) Kq
-theorem audit296:plan296.Stamped 0 plan296.stop 406616685311144247240281400:=
- pq296_0
-def plan297:Page:=⟨88021,28892,456154,78,78,36616041,1293,48359,2841,135,24,587,1448,5849⟩
-private theorem pq297_0:plan297.Stamped 0 5849 405231210659083161750797568:=
- Page.Stamped.run18 (angleRows [
-  0x33808e949c0945ad8021ec861608767bdefcca28eec2c3f39ff8eb511780077069f111f5369f42ff9df69ac80077057f6303ed9acf9fdfa52fd53bedb8003b823fb6c987c4a57f6e71f530a,
-  0x40211ce1021b55f40dab15f00772f72f23873ba4d6fe1ed163eee01fe17be5e7eff306c042000ee013e13fed93df98ff9e3fa3bfd2dbadec0037003f087f6db6aa13f66f13570a,
-  0x2440496a8804d4c2e303bb3da4c4e1eeed4c4fdffce242001dc187c2e5f3bdf91f562380077051f0eff6cb8fce3fd11fe81db6d6001ddb15bf1ebf329c7f5ef06520a,
-  0x198089540c087bd960374bc60309776f7bb99545c003b8f37bf8af4b167709ff145f6543e6a7e823e5a38cd7b27ffbb117f1abf16ff9e90cb555ef8ff0a,
-  0x2e00596f58015aa45da077709afdb7c6c38001dd9335f83b3f1580077049f0f5f1a5f259f313f3d9f94f5b3a8007703bf0cff167f6da91ff4cee8600a,
-  0x61011be91013912b5a0eeeac6e140e7764ba7dedcc640001dc277c54fc837cb37ce6fe39d42cbdc20fc47fc6ffd88f8ab426d8ff09,
-  0xecdc021ad5e80dc57ef70400077694afb93914a8003b81ff87df8ddf940f9abfc39a2594003b819f869f8bbf90ffb5376c65b09,
-  0x22c05c92a800cee4b2e185bb812faf68712108007709bf161f22ff7bf99c128003b840fb1d7f6df2beb24309,
-  0xb404449fc04e9e764820003b95d7000c00077033f101f1d5f2bdf76b29aa80077029f6313ecbefdf1ee9c5009,
-  0x16402e02be5955c16776f516eb8900077097f173f7b698d0e8003b83ef899f8f8fb7106854b09]) Kq
-theorem audit297:plan297.Stamped 0 plan297.stop 405231210659083161750797568:=
- pq297_0
-def plan298:Page:=⟨88021,28892,458846,79,79,36613141,1293,48359,2841,137,24,584,1448,5809⟩
-private theorem pq298_0:plan298.Stamped 0 5809 402301771704703494007170624:=
- Page.Stamped.run18 (angleRows [
-  0x16c046ba3a04d0eb500abd8ac1e12e25cbef565f1a7735e72ff1b69d25000ee0cfe21fe7bd09fe73d9ca0001dc15fc3a7d90cf8d57da4ffd4bbddb0003b825f865f875fdb5a4bfb6c71c630a,
-  0x6a6b81334aba829572f482bb4a47dc6c8236eecf353f8674311bb806f85cfaa7dff2e6bc40000ee013ec4e7db31bf3c1f471fa4b73b700077005f6c66fc56fe3df64f0f580a,
-  0x218048fa7604a536f8107b3d88025dda309f7eb36100007705ff45bfe76bf216a748000ee0a3e1dbec8d7cb77ce2fd0ffe7ddaef0001dc117db1ebf6d5f5cf024a0a,
-  0xa004429f4043c2c701b9eb9dfc0c774f75f2809000776a6e7f13e912cee13be287eca77cd3fd02fcb47199f62fff7087f6357e483eb259f940cf546f4ff0a,
-  0x2b80596156015aa15d307776931fb658c07c003b8996fc139e0a4003b824f879f8d0f92af986f9e8fc9fac5d4003bb0d1f6ca87cb4aee5430a,
-  0x15c0468a3404e432d303bbab1183839dc5ef465e13000eec547c827cb1fce4fe34d38b1dc217d8dffb678d89b40ed4ff09,
-  0x2d35008685730376f56af387000776bdc4c803e001dc0ffc3e7c6dfc9efcd47e18d0aca001dc0d7c34fc5d7db335ec24e09,
-  0x830172329c833ba93dbc0c773231f6770f8f00077099f15ff229f7bf19ad2bb840f894f8eafb68fcad29eaeff09,
-  0x120087f3dc09d3bac604000773d71bf436001dc0cfc3f7c747cadfdd6c9caa001dc0afc357c61fd97bfb1ce985a09,
-  0x2ac05d95b55425dc502e90600077095f16ff7b618bce8003b83ef899f8f7f957fb0ee805709]) Kq
-theorem audit298:plan298.Stamped 0 plan298.stop 402301771704703494007170624:=
- pq298_0
-def plan299:Page:=⟨88021,28892,461538,80,80,36610241,1293,48359,2841,138,16,670,1674,5770⟩
-private theorem pq299_0:plan299.Stamped 0 5770 399452071322588519792396160:=
- Page.Stamped.run18 (angleRows [
-  0x10805961494159576df843acaed62e10000ee12c71a047fb815481f110e7e57fffdd85efa313ec331f291be958f1baf0ffeed9b1b5948a4976b1aff09,
-  0x15e6a81351fb100ee5bdadc0c22001dd657c2d98893b827bc302f99b547ff60cbecdb2ebf48afe920d5d2deffeec1b3e8c8f8cd17904c7730bff09,
-  0xee02cd7a900ae2bcdd80a000eec79efc8241dc15e1415c91a3bffbb61b7e62a1f3d78fcadeacaffee61cfe8d3f8cd28f4bf8afcff09,
-  0x1c0590b3f81427f69415dc17130d8800077596f7c519c8abbb6db24ff3c8c7e3d2a4e9ad3ffb81bf9b66350bca3a2ebff09,
-  0x4b2a0098fcad20cee6aca5f012000eecb7b01e5225ee089f0fff0fbf952015e57d39ffdc147e16ff1b5a8e8b9b2d8ff08,
-  0x42011614940ddc55db7e1c001dd8aed62e1eeed88af8cafa5e3727471a03ffbb6db3087c83cac4ff08,
-  0x2bcd502776a3f6203c003bacf6b7031077023f6257eb7bc725085b317ff705ffb109f8c8d0ade2adff08,
-  0x3b80bbb35ea406f710588979bb1ffdd85bfb488872f7e41ffee0cff6235f358d4af2a694ff08,
-  0x380b8859fc0e001ddb7a7f69083b81af8438337130dfff7067f6db60a0951ae78ff08]) Kq
-theorem audit299:plan299.Stamped 0 plan299.stop 399452071322588519792396160:=
- pq299_0
-def plan300:Page:=⟨88021,28892,464231,81,90,49018430,1293,48359,2841,139,24,970,2445,5732⟩
-private theorem pq300_0:plan300.Stamped 0 5732 399285895574611003722487920:=
- Page.Stamped.run18 (angleRows [
-  0x19324088c5ae0377594afb8f9007c003b83ffb3cebfe3fd467ddc1b7c3ffc45feca53f938cb516eeff06,
-  0x470165e560057756270687000770abf3cd2fe14d0077dd895f89b7c78c893426d6ff06,
-  0x27502027142ba410ee01be7bde3cb04a001dc057c2d7d902fb3316ba4e06,
-  0x11c02eceeb1612001dcad56291a000eec387c647d91e69a3d06,
-  0xe4553506000eedeb4df21d000ee0afe223eca4fd08e764906,
-  0x4667010007751cb622e001dc207c527c85fcf064c4605]) Kq
-theorem audit300:plan300.Stamped 0 plan300.stop 399285895574611003722487920:=
- pq300_0
-def plan301:Page:=⟨88021,28892,493000,91,100,48989430,1293,48359,2841,148,24,812,2163,5418⟩
-private theorem pq301_0:plan301.Stamped 0 5418 403130301701968536073435008:=
- Page.Stamped.run18 (angleRows [
-  0x4c0247d310272abddc097737bde2ca230001dc0ffc397c63fd79e7fc91a9570003bb0abf135f12af9a957f506e85f07,
-  0x2c9b604ea2b68c21dcad9e2a0f000ee0e3e243ea6fbf12e8949000eec36fd901f99f43ed44507,
-  0xea02cc8ac40aeeabf5fd0eee153e5e1f1b3fd9a7ffbb10ff1a9f6d0cc9535ebdff07,
-  0xe145409dca8572834003b812fa7ba7914b4003b805f853f8a3f8f5fb326ea35b07,
-  0x3cbb027767e58f0d000ee2d161c19000ee073ec627c8dfdb15e864d06,
-  0x4e01765654a09000ee56bbda30001dc1a7c46fc747ca2fd02e665606,
-  0x389d3e419dd92bb6e1ddc287c57fc887d8e8a2ed641ff06]) Kq
-theorem audit301:plan301.Stamped 0 plan301.stop 403130301701968536073435008:=
- pq301_0
-def plan302:Page:=⟨75000,24618,494200,1,1,38951316,1293,48359,2841,25,6,1197,983,15001⟩
-private theorem pq302_0:plan302.Stamped 0 15001 150818358697518717220933848:=
- Page.Stamped.run18 (angleRows [
-  0x629d4fa2cfa81fad3fe41d952c6af7a58faa7faf2ffcdd914c97a31fa7dfac6fb0bff2e1145ad3de957ea73eb83ec83fa38f571aabd39fd5b7d7b7d997f0732a8057bd477d66fd84fda0fed742aa345451f552fd70fd8d7da77ea750c2c0af5eaebebcfeca3ed6bf3bae5a772c5554a7dec0becd7ed93f2bb361776b12bd54ff7b10fb41fb6dfc6ee19ddd812f283fbd767d8efda5fdbafe1778e4eeb35a27ab23ef651f6a9f6fbf7de0358007758d37b7abdec27ecd7ed7bee13ef3c4800d,
-  0x6f1c7fa21fa78faccfe35d8530d53f9f49ff53ff5d9fccfb9a62cf3de9d7eb03ec1bfd381486b55e937ea57eb6bec73fab8d556157a6dfab1faf1fb2efe2e5d4dac97a47fbd647d82fd9f7ed73eb4c13d4c5f543f5bbf62df699fadd3b1bb9ad4f53d7d5b7d77fd92fdabfe875adeee34797a90fac9fafffb32fb62fcaec9c1ddb427aaa3fbd86fd9f7db5fe376ecceeb6b42bd5afdec6bed27edd3f0bbb6a000eec8b7fa14f7abebeca7ed53edf3efbbf810c,
-  0x5d7ef475f533fbcba21d2d5e857e9bbeb13f8a75d4064f3e5f48df52ff5cbfcbbb7a72d2a1ffa6efab9fb01ff8dfd39ad57a46fa8ffad5fb17feee2d5596aa20fbd55fd76fd957f272aac347a903ef587f603f677fbdcf2bb9ad2a973ea73eb67ec4fed27f5ba5687760abdeac7ebafec8bed57f4bac6177311eaa2feb17ebf3ecc3ed83f33b16d000eedacb4f54ffdec2becf3eda7f23b675000ee602f3debabec6fed27edcff13bb710c,
-  0xca727e8b7ea3bf7573e3a06bf4f504fd327d5dff0deb098c5ef479f51ff5bffca7b621b5abde997eacbebeffeb7c481aaf47df511f59ff627fddc4291ade50c7dea97eba3ec9bf9b9358760aa39fbd5f7d7efd9bfef738b0ee05ebd4b7d6a7d87fda37ec748baeeb5a79e9c3ef5cff63ff6a5fa5d533800776b685ea1fef5f1f65bf6bdf99d8388007760dede4d5f56bfdecefeda7f1bb5740b,
-  0x1a587e74fe90bf577123865373f43ff505fb879b9d3233df3fbf4b3f565fc1ba9a4b6a9dbfbd437d6c7f23ed086655067d2efd55fd7affe6f09acd57a36fa81fac9fb0eff2e19519a79087dea7feb8fec8bfa39157772caf7bd5cfd7cfd9a7f0734a8eec5bd5ea47eb43ec2fed0ff6ba262000ee60def7bd71fd8e7da87ea752c8001dc6b2abd617decb3ed77f33af620b,
-  0x1bd37df463fa83841631ef421f4edfb5f9818b6a9effa4efaa9fdffd38f8d3de89fe9f7eb43f8f7644365bd7a54faa4faefffedd51c1545bf4f5f587f613fe9c1a63b83c823ef533f5bdf63dfd5c7acbbb5a5ef4e3f569f5e9f661fc5cc30800773195257d467d65fd83fda07ed740e6001dd9a6f3deaabeb93ec6fed3ff53a8720a,
-  0x6bcd4fd0ffe91dfa58265be807e9a7f667293614f0fd217d4ffef7e90702bd0e7d3a7d647f18ebe7ae27bd25fd4e7d74ff31ee48ae11d5fbd397d5efd827fa700a2eec4f5257d49fd6c7d8d7f6718b2eed8537ef5e9abeabbebbfecb7f8b966e000ee1a3dea3beb33ec1fecfff6b9f6909,
-  0x5e657f10ea8196a647e82ff40ef12968c17cf87d2dfec1e4070596ef9d3fa35fa94fddfd0921a7a843e9abeb03f88f5b3f70a7b7e90bea53eb8ff9676e4d7708e5fde9abeadbebfbfe37d557736447ef1f7fbd467d69fd8aff7714d8001dd82a9b3eabfebbfecaff93956209,
-  0x1bcb9fe05d26344bc7cfb7e70dc84a2f3bdf499fad78c15b29c3fa28fa89fdcdcece9d67a813e983eae3f8575643768f7a38fa8cfadcfe4fda91ddc167d8caf9ea12fa62faaffaf9ffade9d4003bb34a917ea37eb4bec53fbb886308,
-  0x109b9806d29bf79b3d0bb4ae7cef7e5ddaa4e5e72fe8f3f5470e2a5a9b2fa19fa7dfdbbcd4edda53eff4abf55dfc0fa8a03b81ef873fa4eb7d177d41fd6aff21eccdeee115f45e98feabfebdffeb785608,
-  0x17963809245f70b2f0a179c4fc91b1469af36df455fa6b81963bb3de82be9c7f69f2d38700bf179eafa49faa5fdf9d2d3ddc217eb5e8bfea0beb4bf8f7635707,
-  0x172a00123c7ecce3e143239f351f8c35a133b126f9a0fa17fd17bd4e9dde2d3e67a7e93ff5971143000eec4bfd884fe9cff687284d06,
-  0xe0044b06000ee057e5e56e25000ee0fbe33feb36033504]) Kq
-theorem audit302:plan302.Stamped 0 plan302.stop 150818358697518717220933848:=
- pq302_0
-def plan303:Page:=⟨75000,24618,472899,2,2,38948416,1293,48359,2841,28,6,1230,1010,15001⟩
-private theorem pq303_0:plan303.Stamped 0 15001 132331868560465317162460800:=
- Page.Stamped.run18 (angleRows [
-  0x2c2fff7a38fa91fdcdcd0f8caf429f4d1f573fc1ba6200d57a41fa8ffad9fe3fd7d08b550e7d33fd57fd7a7fa6de9c597af50ff597f617fd9be23b5a5ea61faa3fae2fb1efe2e1d58d0f5ef577f5eff65ffb9c8a63b2caaf52df5a3f613f67dfadccaeb8d13d7aacfae4fb19fb4afd0e8179ddb44af7ac0faf5fb27fb56fcae9994003bb34b79ef568fd827d9a7db07e4758ec001dd6d6857ab87ec4becffeda7f13b172000ee605bcf5ebd3ec87ed2fedcbf03b6750d,
-  0x35ef459f50ffb7b971908d8fde97beac7f7ff473c68f7a38fa87fad3fe35d710dad1c6fa97feaa7ebbffe36c4f6b4bd1d7d40fd62fd837f76f4a8da3c85bea9dfadefb1afe6e15510bdf4b7a8dfeab6faf3fb2bfdee3d95c34af7bd667d82fd9d7eb72ea4e612bd54ff7b15fb48fd2e7d40003bb5ad4f5427debc7ec93ed4ff33a573000ee867fad6b57bd677d80fd98fdaf7e475708001ddac0f2f5717d897deda3f0bb0660c,
-  0x1efd3de883e9f7f6af283f0bde953eaa7f7cf423134f5177d3ffd667f15eb080655e95fea8beba7feb694235bcf465f4f5f57ff603fe1bbab309ea54fa98fad9fb16fe8e0d49dac95187deac7ebbbeca3f838d5b73097bd467d647d80fd9bfed72cb8001dc692f7aa3fadcfb12fb45fd2e75b0003b980bd56ff5ddf643f6a3f9dd2343b8c6ade7bdec07ecc7ed77f23aa600b,
-  0xefd5399f46dfa737e1c32363f427f4e5fb33909cad3cf8fd257d507ef2e7a7eb2f5127d3b7d62ff0fea682c8f7a4ffa9bfae3ffcd95100bfd6a7a2afa73fab9fafcff2dd185cc8f7bd48fd69fd897f47009ce00be9a9453f7aacfaeafb24fe2e2da0003b9ad55ea1beb0febf7ecd3f6b946b000ee65b55ea7beb63ec3fed0bf5b9c6d776878fad6a7bdebbbec87ed43f3ba36d0b,
-  0xbe9e6ebe89bf47ef23a33de817e99bf61f1a310a793e8ffea5ff757383965bde86be9b7eaf7f84f4f456b4f7a46fa93faddfe45d891c0f5e9afeacfebdffd371437668f7bd45fd677d877f66fca0ee07af7aa6fae5fb20fe4e2540003b83afacca907ef57df5f3f663fb9c93c3b807facd27aa7feb63ec3bed07f539a700a,
-  0x6275f373f8d756130f34ff42dfa0b7414adef3edf4b3fae7891893de8cfea37f71f323007a83fe993eadbf81f4a3d6c9ea3dfa8cfad7fe3bd790ddcd4f7a64faadfaf2ff6db935dc1547df7ac8fb09fecded24003bb333de97fef5c1f63bfc9c3303b807fada2aa0beaffebe7ecc3f6b906c0a,
-  0x1a99ffc41a6c65a992fa04fce7b74a5697ff9e7fa4cfd5dc28e4debd13fd41fedae5864e6af7a5afaaefdfbd14e1c4bd1a7d427d687f18eb484eeda9ef4b9f54df5d9ff1b5a7800776db57bd3f7d61fd827f76f0beeeb6221efaa87eb83ec6ff9b855a09,
-  0x1e613f04e891837bcf8fe64da2404f3adf47dfa8f8095b2375f437f4f1fb4b929cbb1e9f8fa50faa5fdedd0109dd8af455f4f7f593fc4fab243bb0f9f65ef4a9f53ff5cfff5b3ae8007732d7a9fbeb0bec0ffbb765808,
-  0x6a9d7d01c965fbdf9d455164f9ddfca7b0c958f38bf461fa5f7c1632bd06fd36fec9e3c5ee6af7a45fa9cfddfcece1dc127d8f5107d39fd617f0dea4ac001ddb5aa953ea7beb97ff3655608,
-  0x3d1db960e4a27dd3cbe2ac52be71ff206b526749b2fa20fd15bb8adcd5e7ffe987f5ff17337701df5af7a3afa93fdcfcd52ddc1b7cd3de9c7eafff84f4e4b07,
-  0x100471d9c0348ffdb4c8c28de9aefc59a9471c8cf7d07fe7cdc654ee6f79f0fa54fd6bc3ce1dc1efeb4f07dea3ff71f314707,
-  0x9eac60416be3bbebd6092270b3f1a7f3a594c9c003b844fb251f429a2ce7bb129f1fdf1daf8eca524eb5ff06,
-  0x202]) Kq
-theorem audit303:plan303.Stamped 0 plan303.stop 132331868560465317162460800:=
- pq303_0
-def plan304:Page:=⟨75000,24618,451597,3,3,38945516,1293,48359,2841,30,6,1230,1010,15001⟩
-private theorem pq304_0:plan304.Stamped 0 15001 118793465038379622710890800:=
- Page.Stamped.run18 (angleRows [
-  0x26abe827e997f5f712371bd7a3efa93fdc7cb8cd6550cfd357d5bff01e8a7cc29f7fbd477d6b7fe6b082c2a883ef55bf5e1fe5b3a1815487f50ff591f60dfd5baa6b03d5317d517d6ffd8cff1700a6e68abd3f7debcfecabf738a4e775ad243ff54b7dec17ece7f539261773427af559f7b15fb46fd0e695c003bb1a4af7bd79fd927da8fe6742cc001dcc344f53ff5817d98fdae7e474edbddb5ac8f3def7b3efb67f958db0bacff0d,
-  0x32337f3f9f4b5fad7859c997bd19fd44fedce5266b1ea0ffa61fab0fdf7d01016de5e8efea1feb43ffb5447590e6fd4c1f54ff5d7fe9b22736f6af7a80fac2fb01fecdc939cb2af7a9cfadafb15fe4df935dd84bd4f1f56bf5dff64dfb9c42e3bb3497aa47eb2fec0becdbf639160000eecb25537fdeb7bec4bed0ff43986d000eec6b59ea86fabbfec87ed3ff339f71000eedac5aabd69fdecc3ed6ff23a6690c,
-  0xd18bf9eefa4efd57c0ce19bd7a28fa80fda9c8cd585e817e963eaa3f7af3c3f0af465f4fff593fc3fa81f2caa0ffbd507d72ffb6c286ecb57bd3d7d5efd7eff66de9ae6b7b39df255fbd6afd88ff26f6baeed693d4e5f561f5d7f647fbdc32fbbacb53def58df5fdf665fb1c7ac800776b35a7bdeb6bec3fed03f4b9768000ee603cbd5efdec83ed3bf339e610b,
-  0x3de7fbf34ecf1e37a77fe90bf50efb2d65383f43bf4edfb338e1d01a3fbd277d507eeee6e76c3def4eff587fc2ba61bb5aaf4a3f535f5bfff1aea2bb5a5ef4e7f56ff5f1fddb626bbb057a4ffbd687d86ff46f29eeec155367deb9bec7ff7b834e000ee36b2a4afab07ebebecbff6b8d69000ee196af5eb6bec3becfff4395610b,
-  0xdef3dbf96f6210079d0fa35fd2dbcca81bfd3d421f4d9fb0f8b1e19ebd227d4c7ee7e62660f50ffd37fd5e7f04e907ae68f7a49fa93fadaffcd6921cd17bd367d58fd79ff86d294eed64bd247deb2fec27fa37652000ee666af7aa5fae2fb1bfe0e057c003bb1ad55447debe7ecbbf638b5f0a,
-  0xf2e7f7d3390c30b3fcedfe4cd704e6f1bffa27fd17ba8b195407f4c3faef8796314f17d1d7d47fee0e5876da7a857e99bead3f7ff43427033f5aaf481f517f5a7ff9ab2b3b817bd32fd55fd777f96cc96ee6649fef57a84fac6fb04feadcd80003b8cb55347deb87ec6bf837f5b0a,
-  0xdef7732f87979c7fc77aac68017d26bbe863f3f6e037019f5bde7dbe957f58f08416d3de8bfea1bf6cf2635734bde977eab7f7c73f397013f5aaa37fa84facdffed494ddd84f7da7bd2efd527d747fb6c6bc001dc19beb47bdeb17ec0ffab715e09,
-  0xd7b859283189c7cd97e29d3a4cd4ce7d047e71dac526f79e8fa49fd4fc00c1c5393f449f4f9fb47901e3bb2a803e953ea97f7973a446e09df0f5177d3e7d63ff0de9ca8eeccb7bdea8feb9bfd3604608,
-  0x67959f055ed3633091e66ff0b68d191e9f7fcc9b2c6dc217d5ef479fa777c1a3b84ddfd0c7d397ec9e347eee107e4f7a4afa9dfdd7cd521dd98a8bfe9efeb13f8574b4708,
-  0x65dd7105561b0c8335305f8073e8cb45d3e79bf2aebf28714e4fd17fe92dde58eeb3de82fe99ff607133a77054f85e927ea6bf73f304507,
-  0x7ba7604563bf80ade5a3ef5e6a1a7615ef9d3fc8baccaddc3cdcfd10fe86dcc64eed95e98ff5df0d2a07,
-  0xbe7d81093fa476dc49c01fc3ffc807d85c186c001dc32fc6dfdb9f92ce3b849f8b6f98ac850567dff06,
-  0x202]) Kq
-theorem audit304:plan304.Stamped 0 plan304.stop 118793465038379622710890800:=
- pq304_0
-def plan305:Page:=⟨75000,24618,447336,4,4,38942616,1293,48359,2841,31,7,1131,929,15001⟩
-private theorem pq305_0:plan305.Stamped 0 15001 117989032177149403252932768:=
- Page.Stamped.run18 (angleRows [
-  0x79c9fa37fd43c10a88ccfd00fd337ec6e406cd3de8bfea37f72f383262f3fbf4aff55bfc03a59f016fa3d449f4f3f595fc5bada6853ebf48ff52df5c5fca7b4a4b45ef4cbf561f5efff1baa2b0af7a80fac7fb0aff0e0119d617bdea63eb6fec6bfa3894f77349ef4d9f55df5dbf653fc5c8af3bb117bd41fd617d7f7d9b7ee730beee033ed3797aa5feb53ec37ed0bf639f72000eec623d555f5c9f635f69bfa5d2b50007718279457d617deca7ed67f33aa6c0e,
-  0xa57cde7d15fe97dfa682f3ebf4b9faff8d95b29c4fa26fa85fdbfccce829f3fa4ffaa7fdf5d1ce5b4f50e7d397d627f11eb084c53dbf481f521f5bbfc97b3258de7bd2ffd55fd79ffd6e68eec4bd18fd3dfd617d837f86faaaeecb7af7a93fad7fb17feae1d51dd62af4cff555f5d5f64dfc5c7ae3b8d2af4fdf7afafb34fdee5d48003b986f6bd49fd687d857da07ec73adc001ddada27bdeb97ec6fed37f4ba4660d,
-  0x963f9e0fcb5b3894a6b7e87ff476f52764bffcf57d297eb7e2a701e6e7e873e9f3f6cf2e3a0317f7a46faa0fdebd0cec26efef4d5f57dfc33aa1e317a8e3ea2beb63f90f6340758f5e963ea97ebbbff370497013f5a9e8abe9d7eaf7ec0bfcb7b657768af7a8efad3fb13fece153ddcd17a987ea97eb9bec8ff9b8e5b000ee087eb68bdeae7ebdfecc7f7b956d000eecc47bdeb47ec2becfff5b9c610d,
-  0x543e743f26ec424233df427fa0f7713345c7e77be923f57f0f383535bf425f4e9fb4b949d34f3c1f47df533fbbf9f9e85e82fe98feae3f847513c649dcfa31fa83fad2fe3bd812dcc9e80bef53ff5d5ff9b6a43b83d447f4dff571f5fdfe9bcaabbb0f3d20fd44fd677d887f7706b6001dccd6bdea83eb8bec83f9b8c5e000eeb647a9f3eaefebdfecc3f7b94690c,
-  0x189e7cdffe3fd724c3cc7fd02fe78dca52c2c5f3a3f47bfa9b841bb1ef40ff4d7fb2f921892757e8d7ea47f74f3a38697a02fa5bfab1fe07d34fdd92f453f4fbf59bfc63aea239adebd25fd4d7d72ff2bed696ee15439f4d3f567f5f5ff1bba98007718de8efea13eb2bec33fbb8164000eedad10dfdea8beb8bec7ff938a690b,
-  0x297f77f378a35e6b7f186ae1c6c827de7dff36edd2d6153f9c4fa32fd3bc04dd2f3f9f4c5fb0f8f1630b47de8afea27f71f363c7357bd29fd55fefde9270ed6af443f4edf58ffc53ad23bbb5bd7a44fa94fae0fe4fda138003b842fad942bf4c7f55df5ebff1ba380007730a8ffea1beb2bec2ffbb7f600b,
-  0xbe932fb9597890017d799afc41a88a42dbf3d3f9876a12179b6fa26fd27be8a9930ff3e3f4b1faf38c1c39af381f445f503fb7798a0bb2325f7a4bfaa4fdf1d1509ccaf433f4dff583fc3fab220007709ef8a17de7abef51bf5b7fc8fb2b8bb827fc2bdeabbebd7fe3724c0a,
-  0x645bed9e4c156f30df8434a8d35e767f2aeca1c6a69fe86bf44ef22968bcfcf2fd277eb4e2470eb5369f431f4f3fb5b961fb9979e6fa43fa9dfde5d0509b801f856fdaf421f4cff577fc2fa9b23bb668f7fdea3beb6bf90f634c09,
-  0x20d7040c3e7ecd638133cb8fdfed0e30148f9c9fc8fb0091a998fa0dfcffba8a5c16bf9d9fa44fd57c30e5d89a8fa0efa70fd9fc9cf5dc17fe65efef475f52dfbb79eaa3bb6cbde9a3eaebf847504009,
-  0x19b967c14367ebfe22136f2b5f7af3c0d3134f9b8fc73ad499a311f401f9d37114396573e733e8e7f517053c7005f0cbf5339f407f4cffb2390ad3b9b477fe8efea53f7573a4408,
-  0x6a012b6bc8115870582b141fbaf9a05988ffcd37e2ad524ce25e3e7cbf346d92a776a6fbe8bbf4cefe3177077fade813e99bf6271d4508,
-  0x300477a9a04a837c411c49fee0e571775325f86b4e8d3b859be78ff2e6d02c7761efe7a8aff4aef93507,
-  0x3aa34040ffe72d9312702bf157f51af313000770e5f201f647129a8007707bf17ff6e76583806,
-  0x202]) Kq
-theorem audit305:plan305.Stamped 0 plan305.stop 117989032177149403252932768:=
- pq305_0
-def plan306:Page:=⟨75000,24618,443076,5,5,38939716,1293,48359,2841,34,6,1296,1064,15001⟩
-private theorem pq306_0:plan306.Stamped 0 15001 111246813923108661795121152:=
- Page.Stamped.run18 (angleRows [
-  0x65ef473fa4b7391acaa1afa6efd7dc28b985ef499f531fb87931a02a8b7e9dbeaf3ffb3d3c6b29087dea67eb6bfcb504560af53c7d5bfd79ff46c088e65aabd4bfdec27f836e4276b2de5ef565f5d3f63bfb1bd2b3bb02792e7d593f5fbf65dfa9c2ae8007732d1793bfd5bdf61ff67bf9dc736f731a33debd78fd8ffda57cb27091cb7f8006eb0d68f2f7bd987df139e540c,
-  0x69ef459fa1f6f111bcf41df4c7fad7819882bd217d487edae405e0aa23fbd5a7ff67062d6b7aa4dfa92fad4ff4d31218b57a9c7eac7ebbbfab5d4771a2a94fef599f60bfc5b5a53b8d13d7aacfae4fb19fdcde148003b8cb7b7af5627d7cfd957eb706cc001dc60d3def7b0bfb3afcee3163b8d614f55e3f7b49f91cbd2395ff0b,
-  0x32f3adf8fb518e84dffd0ffe7cdaa4ec8d4fde963f566fb2e351e6fa38fa87fda7c68ec1ebd327d56fef2e6664ed6a3fbf7a8afacdff6d2121dd6b797a6afaabfae9fecd6545db692f7bd637d807f26d08c001dc11ef5537d6ffd8afee6eab2001dd982cbf797bdebd3ec9ff538066eeb34d4bd5b5f7b38f924c1438bff0b,
-  0xdbd387f8bb4b0f823fa7a843f386cb2c0a7d3e937f516f4296b53b5f7a7dfd97c50cc17bd2dfd52feece5c64ed6a3e7f5417d63ffd6888aee34bd4c5f549f5c7fddab2580077589eaa0fef5f7fc9b2a6f1b497fcaa65faa1fbd887cb270bdb9ff8007731a27bd607dec97f5b7f540a,
-  0x5edfe3a0a6281f7c3ba206d8bd00fe63d803cc78f37d20fe98dd85a15443f4e9fb0f86959a5409f4a5f53bfb97949eb9ade3d3f53d7d607fd67e8eee05ea5afa9dfaddff0d4920003bb4587d8f23cfa7dfabbfaf6fe8d89d4003bb196abdeb67ec3ff7370530a,
-  0xd7b4d89431266bf05e79174bcf8fe55d6a3869ef469fa3b71918d7a857e9a7f5d70730735bd7a48fa95fdbdc8cedddad4f7a72fab9ffeced04003b8327c547c5ea52fa96fad7ff2d39c7badad4f4fbf7af4f90cb5a360ff09,
-  0x6417ec5e0e156a613efc6691937a783f23eaa1d69ef44ffa0f6d113b1ea09fa5ffd63c00c9dd678f6fd1f7d467ed7e3c8ceec2a7d6f287fef563fbdb9b27800776cb3c94bea57eb57fcb4b5808,
-  0x65bd5c053d6dbea106f7bc7960416a73bf1c69d1b70f7a19fcefb448ddda5ef4a7faa37c160007762bd19fd41fecfe3086001dd0cdf07a9a3eabff797325208,
-  0x81a5a04d532ed03b5ee6e460c0f377f89f480d387bd057e6ad8e46eec5e7bfe923f4f6f036776c6f5e9fff65f133107,
-  0x10e7c81128b78063db5c6412ecf34ff85b410f80077132df3f7f9775e1c800776c5e90ff4c6ea3407,
-  0x2ec048059a0371ecde1c0d7768c8fe04cda40001dc267d90af9f18e923e06,
-  0x80039803047b81c3c19cd2ff04]) Kq
-theorem audit306:plan306.Stamped 0 plan306.stop 111246813923108661795121152:=
- pq306_0
-def plan307:Page:=⟨75000,24618,438816,6,6,38936816,1293,48359,2841,36,6,1230,1010,15001⟩
-private theorem pq307_0:plan307.Stamped 0 15001 105573292072903000481788800:=
- Page.Stamped.run18 (angleRows [
-  0xd5e7fff2eeb71f594f17d1d7e8fdc058b2bde9abf5c701263479fdfbd497ed9e3868c43c3f5387d5affd6667ac27af525f5a5fe1a31b8d1ea9cbeac3ebaffa357447043f415ea90facafb01fe0d955ddcd692f7aabfbd8a7ec6e294001dcb0a7af7af5fb26fd2df150003b8c9bcbd7bd83fd9afe770cb5dcc346f5eaeafbda17c966295c7fff731ad0abd5fff7b50f930c71397ff0d,
-  0xbcf87e50d5a3869ef45dfa176c11846efef4c1fabf7d96b5a7bdea2bf69f172c6b2af4d1f55dff9971b311ebd45fd667f96846eecd2aa6bfaaafae6fe8d4d21dac4bd515f7afcfe2d8905dd8155ea97ef621fb5b7a2000771a6f1ef55efd78fd917ea6f4c7dd9ac37aaa0fac0feccbe5435cee13ff763588bcaf3ef7b41f92cc5238dff0c,
-  0x3579e1fc87a88783ce3fdf3d6d01f697bd2b7ea7de8486b5ea35fa82fd99c44d188f42ff7aa6fdd5ca8d4d69ebd427d637fa67c74eb0aa993ef5c1fd9a81dbb996a7bdeaffebe3f935f48000eed6b4aa66fbd6bfd867ee6d8c0001dd8d6d2f55c7dec7bf5b7856ee61a4bd5a7f7b30f914b93b82ff0b,
-  0x64bd7debcb2300b57df1ae971a65371f7cdfb1c7d93cfbfd267e9edd85cb2bd15fd3cfec4e1662e5a7bd2bfd4ffee4e4a72ed6a7a38fbd5fffb6747aeed655ef53bf5b7fd9a621800771a55ef573f5e7fcdae26800775b24c7e97bdeb4bec23f7b6a64ee302af7aecfb1df904b15b76ff0b,
-  0xd2c9f763248c01cfa79c0fc4fa2ca82f40ff9935e8e053d5f483fa577294855107d387ebce0a56ec4f7a4efa97fdbbc80e1dc6a7bd3afd5cffd66c7c001dc695ef52df5abfe1a4a5f760f5fb57af567f5ddf2799b46b3fe001dc6d0bca6beb4bec1ff73675a0a,
-  0x2542eb82a7b878e028650bef85f3f0e05e7e7f2c6b31c34f7a35fd17b748db4f50afd337eb4dfe64ec49f8fbd47fed7e346aee353de9b7eacbfeb313e000eec2c3e3cfef2f7a8ffacfff2d15ac003bb18953bfdebb3f9b564b0a,
-  0x32636f419af6b712860f337f81f380c8bcf57e4bd5236860faaf453fa076a97bb5abde973f566f82c7758af477f50ffb438a9d000776183ec790e7d32fd55fff65ac7ddb0949df7acdf8e8a3cb42ff09,
-  0x510b4008cf65b09058bdf5cc416ca76bf1f69e1a76b2c7f50e7e76d9860ee279fefa52fd47bc4d1dc01fc27fd2bde9fbf64f0f4b000eecd690efdeaa3ffb294908,
-  0x1e5e010ebb0206c7dfd7dbf82acbde3ca61aec2c5f7c5fa4881dcde7a0ffcd7b0ca4003b819afbd23fe9add27c001dccd3de9eff6270a3a08,
-  0x20004147cc2abc24561bca0ae9ee7e420e76debe20d0c30ee1ea01fcbfae490003b84df9aa90ff4aee33f07,
-  0x74024b537022a25cc0576bdbac6020001dda9a6fc239e0b0003bb0e6fbc7f3f2c6b13f07,
-  0x10e6d813839f98152c58003b827f8a1fa41684d7b812f882f8f6f8dc9cb65e4ff06,
-  0x2]) Kq
-theorem audit307:plan307.Stamped 0 plan307.stop 105573292072903000481788800:=
- pq307_0
-def plan308:Page:=⟨75000,24618,434555,7,7,38933916,1293,48359,2841,38,6,1263,1037,15001⟩
-private theorem pq308_0:plan308.Stamped 0 15001 102336709966965703939606290:=
- Page.Stamped.run18 (angleRows [
-  0x2f415f98f5c0e1aa7c3e90ff49ee02c34bd137d397ebbe02606b55e94fea67f6e71c3666957a7afbfb666586b4f3def5affd5a319bb02af4fff7af0fe2d58f9dc053def5a5f60dfb9b2a20007734d5bd5eadbef633fa9b8ac8007762c8f57bd7efd95fe76f8afdcc6b59e7bdec3fecebe5033c8e1bffbb06b44f5ef7b49f90cb50b8fff0c,
-  0xca6cbf0be791a13cfe7e57d5c38d6bde8dff44ed826595ef4d1facf7d132d1ef7a91fdadc58a9b4abd397d5a7fb65c6ce05e4abf52bf5a5fd9a121b99695e9e3ef5d7fc9a9a0bbb596f6f5ef59bf605fb9b12880077658954f7f7bd8afeb6dea7ddb5b4caf5647d7cfd93fcae6ea1bd7ff741afd304abd61df7920bf2b85ff0c,
-  0x1ef81f360719e9edfc95a9079b55e8aff3fed0230abd2f7eabde640d69ea40fa89fd9fc44d184f7a6afaadff8ca4d5dd82f5ea37eb2ffc33e3f000ee6b528cfeaacfae6fe6d415c003b9a154adf563fd7efef6beac001dd982b3f4bdef7b11fd6db163b99ac94a5feaf8fb26f93ccd3b78ff0b,
-  0xd59ac20122f7db2f05b4f3bdf8f74c8e995e87ff3aec7206d2f7a54fd45bb09d96bd46df501fb1f859a385bd7bd52ffd6485eeecb3cf7a86fac5ff2ce910003bb689ea69fbd707f46989ddd6d241f4bd513f7af8f948d3835cffeec35a5e557f7b10f914b95b6aff0b,
-  0x2d60afe04b3d79327869af39df8bf468e84dc7df34ebe1c5aaf493fa6772913595ef4effb038294bac3d52c7d4f7ff63e6eeed64f23cfa7ffabfff2cd530003b9b6d3dea9ffadbfead2144003bb18b57ab07ebdff7b594f0a,
-  0x1bd69bcc1404beaba38fc60d7be20d0224c7a813f2f6b41e762f7a3efd1fb749ddc2a887e9bbf5c6fe33000ee13d49ff52dfb6b8d21000776127f69e467f4eff571fed98b2f766b2aa9efad9f8f0a7a345ff09,
-  0x17f95b51448a9b73814adee2e0765357f8473a0d1a79f6fca5aa879cd57a32fd0bb5495ddb4f5e993f586f72f000ee0efe25e91bea3bf69f1451000ee335234faad7fd32d4509,
-  0x40d1e0264beda833132fb5186c599ef8033308007fade9e7fc8ba7cb9dd92f44df9ef66140007703ff5abde96bf53ef148000eed8d3dea2ff67f103d08,
-  0x142798110fb32063d91c1012e2f7bf2c07bb9bd3aff8df4a128007769383f435f9c3619e8007766b7a95bf516eb3807,
-  0x19986043b2bd81804faaf17cc59d92dff777240e3b879c7fc53a2088003bb66a857f356bc3307,
-  0x46808c6ab406e95dbb812ee1ee4e3812000eedb7b1067e2506,
-  0x100000000dee070f015283ffb807f85c7246d18ff06]) Kq
-theorem audit308:plan308.Stamped 0 plan308.stop 102336709966965703939606290:=
- pq308_0
-def plan309:Page:=⟨75000,24618,432425,8,8,38931016,1293,48359,2841,38,6,1263,1037,15001⟩
-private theorem pq309_0:plan309.Stamped 0 15001 106707077774005328013528084:=
- Page.Stamped.run18 (angleRows [
-  0x6935ff7cc5ae07c29f1fa44fd29b84a5b48edfde9d3f5ef033366a7a95fea77ffb1e35322f7a7ffabfff2cd4dd623def543f5b9fd5a49e39a13def57ff5edfc1ad20bb8693d551fd6cfd867ec6d09e001dd3227af57df7b1ffd2dd553bb01edeaf5abf7b30f92cc53380ffee335a65ebdec5bef2216e4715ffdd832155ef7b4ff8f8c10393ff0c,
-  0x11affc2b9dc5c4f3f7f95b570e2d3de8e3f456d92434f5e9abf5aefc250540bf7a94fdb1c64bcd69e467f4eff571fed98a2196f6f7bd4d7d6b7f668a86ec0af27efbd787f16ac7aeeb08f5ef5a7f60ffb5b2a38007761bdaaf55c7dec6ff537358ee31acaf5687d807d96fca4749dbf7ff70c16f6f7af7b3ef910cd1b88ff0c,
-  0x17c099a82d93cf67e49d463cdaaf459fa036811b2def7a60fd59bd4a8d2bd227d467ed1e2664eb45ea6efab1ff8cb0e1dcd154a7f527f5a1fdda0a4373097af565f5d7fc9a9a08007732d2af52ff7b02fdcd894bbb619af27dfbd737d8bfca86badb87ff7319694a83ef7b2bf920bf3b7cff0b,
-  0x6f6530585b4623ef9e5b1869ef8ef4c091a5e87ff3aec72058bd037df51eee25348f77dea0ff6570d317345441f7aa9ffac9cdddcd15ea8bfacaff0cf4f4003bad6a5e9c3ef5cbfcda7a8000773336af5eb23ebfbf7b5f54eec32de5ef7b15f8f4a95b6eff0b,
-  0xcaf77d8205ef064b0b65ef8b7460904dc7df34ebe1c1aa7e7e92ff4d6e62d6b4f517fd3d7ec2e0c68eed6950b7dea87ff3213e000ee055217d427d61ff9670a1dd98e9f93d7aa5fae0f938cba34bffeedac15eac7fafcf904b17b5dff0a,
-  0x1bd61bbe14d6573ee6e3b1a65375f87b3f8d08d47df2eeb41c764f7a3ffd21b789ddd92f7a70fd75c00b5dc02fd695e94fea67f6e71c4b000ee6273ecaa39fbd5e7f9666b0001dd8c27aa93eb7bf9b484a09,
-  0xff27e9c890a25c7042f6e3148531ef83b3908acf4fafe51d523ee0b3e95e8cff436d5327762393f7a66fd63be4dc003b841f9a7bd257d48fed5e2caddccd6bd7ab9f8c893d330ff09,
-  0x1ca8881092dac046257f68b0b0b0bdfdcc81669e79bf2269e1e776b53a1f7cf7b34ac003bb0bde973f54ef237000ee03fe625247df68f124508,
-  0x7f39408825900367b158082dd9ebd795445dcd79d6fc6da4c94003b09c1fa1afce1b0ce4003b9b4a963f526ec3307,
-  0x34b3021c15c00dcae17b025c0efd5763228e3bb2f7c4fa1c68003bb36a857f356bc3307,
-  0x7b0165c54e0572aadd509000ee57131a0d00077627be9f0f67c3006,
-  0x100000000de031280123bffb81c683ed09ff06]) Kq
-theorem audit309:plan309.Stamped 0 plan309.stop 106707077774005328013528084:=
- pq309_0
-def plan310:Page:=⟨75000,24618,430295,9,9,38928116,1293,48359,2841,38,7,1197,983,15001⟩
-private theorem pq310_0:plan310.Stamped 0 15001 111433171096850244465961368:=
- Page.Stamped.run18 (angleRows [
-  0xde9d0fc7ba947594d67d08fe73da254062fef48dfa837a95b0f7a1efa73fd8bc48c9ad3cfd7dea67f72f2b37615ef4e3f575fbffa01b3b14813ef527f5affeda922b85bd457f7ab0faeffecd8529ddad1ea4dfbd657d82ff36dea4001dcc8bc9afef5c3f631fb9bd2df7588bd50ff581f5edf653f2d9cac70bfe001ddb0684d1f7bd847d9cfe871cc3dd980aaaf7eb1cfb49f938cb2b97ff0d,
-  0x79c0fc5fa6c65a99dfa04fcd1b20a49ef477fa5f77101af509fd357ebee185ec78f7fd217d497edee4c7a2def7a69fab3fdf5cf0e1cca3f7f7a8cfad1ff8d3915ddacaf533fd557d757f76bc9c001dc695ea86fac5fb01fe6db160003b8d27af545f5bbf629fc1bc2e776b6b5aa81fabbfaf2fb26f980ef6b83ffeec6b14f7ad7fb09fb38f954d94b8dff0c,
-  0x1bdeeb6520f593cf9b0fc43a3c9c5e7dbf2eebf1b37a743e8c3f46ee62d655047d30feb6e0c5824f27dea27f6c7212e762a84fe987eab3f7a73741735bd51e7d42fd65ffd69490ee6b57a983ea93eb97fcb5b4e000eec15ef7abffafcfe8da53fbb35990ffd539f5b1f621f2d1c716edfe001dcdacb57aaf3ebcbec97f6381620c,
-  0x7df7bdc3c8438cf33df84b418d8bcf47e51d6c36c2bff5127e84dbc52c5e7f7e95ff577002e0af45df503fb478d973b13d057d2cfd52feeee6686ee34f7bd3efd627fe68c82001dcd15e967ea7beb83fcb5756000eec696cfaf53cfd5d7d7bff56ccd1ddb03cf53df7b0ff908b38374ff0b,
-  0x6a8575c1c7b5f8c825a98cfc079d8645e767f226ac1b6b29ff7a18fcf3b58bc6f4f8fd26fea5df25ce05be8f7a24fa78fd93c5911d62f7a50fa9efdd1cb8e5ddb47a8afe9dbeafbffb424b000eecc4c3ebd4a3f52ff5b5fedaa3377662def7abafaf6f910b7ab64ff0b,
-  0x1e935bf07005f5ecd6201967bdf2cd220c2b5f395f8df5093b6a69be833f37ece2c62f3cbf485fa7379173b5abd0d7d387ec2e206e001c14fe9e3ebf48ff52dfb8b94ad80077663afe7a88be9bbeadff7ef3e64000eeda3dfe97aa5feb67fd351590a,
-  0x83da6033d84c1c108b27de1cb62ad79bafc55a5871c7a7fbf326c51f77479d8fa37fd27baccddd8f7a0ffa66fd75c28e4003bb137f54f5fd1f7d477edbe48bc001dc19be8fafa912fdeadbf7df3b6209,
-  0x134e7021cd6280dbd6cbf414d29ff73f260bac9a7cd4fe1bd144ee261fe7c7f2c6bb2a776168fa8aff456e331000ee0fbe2f409f4bbfacb81a7000776d928fbea37f6c7204409,
-  0x1720206be6156c126aa57941c7b778f025d9e65ff0667e1f7765e78bf266b225775a9bdfa20fd01b6ccc003bb34813e96ff57eff3f08,
-  0x428093952c09a9bdce076bda7c5618e067ea613efe6712a7765e74ff1fea725000ee10beca877f3ded53d08,
-  0x4b011ca93813919b6a0eee7b2386440003b92e1f7af31943b82cfb2743f1ce9f3007,
-  0x48088740009c2cfcfab2c2cee12be32bea7dd62a000ee07be257e43fec660b4506,
-  0x10002c0000ff04]) Kq
-theorem audit310:plan310.Stamped 0 plan310.stop 111433171096850244465961368:=
- pq310_0
-def plan311:Page:=⟨75000,24618,428165,10,10,38925216,1293,48359,2841,38,10,1597,655,15001⟩
-private theorem pq311_0:plan311.Stamped 0 15001 122513497453148756851466250:=
- Page.Stamped.run18 (angleRows [
-  0x3cb8fe0ed4a3079a4fc71b1061a513e74bf2e6df273cba7cfd7e7cdec50267be87bf4c70b262f38bf47dfacb8e95345cbe7a3e96ff6472d3864cbfd047d3afedde78706a6e7e897ea37f77f493a69e763e8ffea8bf807553d71321f3ebf4aff56dfc3fafa539abd07fd377d647f1ded286ee6f1cafa28fa82fad9fe55dc951dcd189fa8fbea5beba7f9b77a53776b7bde94fea9febdffa07815177023f11befbd33fd5c7d827fe710c8001dc253e934fb7a29fa7afac7fb10ff8e3e00003bb66abd46fd6b7d8e7f8728b4001dd9b4bdea93eba7ecabfa39a5e13,
-  0x119fb8f9bc4c958fbf5a58543d7e63ff136b7236bcdf7e4dda8388affcf4fe6edd84acf319f41dfa33811583bfbd369f461fa9f8a9c92c3f3b3f49dfaff939a9187f9fafa6afda9cd8d9cc9dfde863ea0ff73f443f703ff4f397f469f533fbe7a82739bd3d1f49bf55dfc27ada0ba1dbef1a1fa04fa64fac1fe2fd9579dd6af43bf4f5f5a5fc93b7243b9a4ecfd1afd46fd717f31eeea6001dd8757cbd257d507d78ff3cefcc2001dc11fcc5087deac7ebfbffb8562776cd28bfe9f7eb23ec3ffdb8d5912,
-  0xacfadb8ac483efed765c13793efbc9a185c36be5e3f09ea923115f9aafc79b208da52be75ff306e2273cbcfcff7e80df250d4d1fd117e9ce1a525e727e907f5af1f2a12eff3d9f4bdfb2f979b3992afbd05fd3c7edfe7c7eec79bdfa28fa90fde3d2d01dc173f9dcfa42faa5fe05d5934003b37bcfc7d2d7d5cff11ec2a4eec49fc787def425f4e1f597fc7fb533bb819f8d5177d437d6dff2bee6a6001dc297eb7a93bea87ebc3f9d77c6211,
-  0x4f9ba008f5370903b1b5f64f238abc917dcdce82e4affe00d342a1f9f32bf8af5d919269f389f9476b92b4b2fcf77e72dde4e2647e84ff487052674f373f469faab8c173babceefd297ec2e5266ed4c67cff7d36fed7e707aee3cd7fd0e7d42feeae8a82ee0b7e24becb27ce7fd1bfd4e7efbea2daee03beda7a51fab0fe17d7120003b8537ca85fe9cbeb27f8e7675b10,
-  0x675af0252abee082dfebb631124827db5cc42828bf7af4509b797efc33ab468473e6c3f20ecb236950f9dcfcc9b949dc39fc7c7cbffd01fe83df88ce0a7ef4d47d137e9fe207aee8aa7ce77d22feb8e427aee07fede5f3e7c3e987f6773152000ee6210fa7bfdc5cfcec003bb65e8e3ea6bf7c74e430e,
-  0x41490089fb1404412ec81bd56c320ec71fd9ac9a2af255f7533c8bb7966fc0ba7c69c40fe66ff186be277693af9c9fcabb68addcf2d7f3e5f9db79183810fa996fa17fd27c1ce9ddb291f37ff471fab78d203bb6de7cbe983f6572c380d,
-  0x29809dc02365610236edc8129a5ff046307ebf6381510cfb7999c4c01fde537ef8e8f27763a7e617f0f6b12977491fcdb7e46d9c58ee143e34fef3c3f9a3741fbb828f8667e857f477013c0c,
-  0x2c40432a640456d950221f7880ddeafe200b70edfb4594c5ddd265f76f3f0e3b839f8b6fe0bd4656e047ede6cff1f6c62e0b,
-  0x69013f8047bada0439ee101bbd3ec0c16e053e32fec363e2677117f6e16611d0a,
-  0x200000200000000d05]) Kq
-theorem audit311:plan311.Stamped 0 plan311.stop 122513497453148756851466250:=
- pq311_0
-def plan312:Page:=⟨75000,24618,426035,11,11,38922316,1293,48359,2841,38,9,1641,808,15001⟩
-private theorem pq312_0:plan312.Stamped 0 15001 128397233335225163704370766:=
- Page.Stamped.run18 (angleRows [
-  0x1bcb9fe05d24343cdafe3cd78324b77cf6fe69dbe4ad4d3fd0f7e90df8526bcecfd247eb2e2a5acf337f40bf4d9fb3f959d9bd38ff457f519fba39e9eb6a9effa4efaa9fdffd34f9d8f7a13fa6cfac2fe27d7115d8a777e8d3ea23eb67f927684f7053fdf4a3f543f5dbfcd3ba273b8b7bde9afeadfebfffe37e5077592f473f509f599f621fe1c3ad000776d8def9e413f4a7f535f5bdf63ffd5c7c2800773613d55df5dff659fc5cb2c800776c6b79ea2feb27ec13ecf3f6b9d7010,
-  0x1921fb8597854f2e3f80f488c35e6cff1d6bb1c45b3e7b3f346de25625bf34df439fa3f7d9b1659be763e91bf58f14385bde80fe9aff6772a3105df4f38df455f517fba39ea5009fade9eefa4dfaa8fdfdd3539c3de84be9afeb07f8975b437743cfd53b9f467f50ff5b1fc93b43100076d29fdfa50faa0faecfe67dcd78003bb111f1ea1cfa6bfab7faffff6df5c4003bb6d1541fd65fd87ff870cac001dc18fd177f5aa97fea8feb93ec8bf9b8f820f,
-  0x3d6ec3810f23ff6ff2e0bb796ffc05a4069af363f8e35d0e22d5f3d5f99f6e92b3cd27d0dfe8edf4562f3adf48bfac38a15b8f7a02fa6afd9bca4c9cd79c5fa29fa8afdcfcf105cd3cf6fd267d53fefee9a84ee6f3d08fd35fd60ff11eb692001dc117c3cedfd197d437d6bff23ed0da001dd86dfac927fd4ffd767f33ee6c2001dd987a9d7eafbec0ffd37e560e,
-  0xa0b72011bd6bc341491cfb7b96851a5b3f0068e17025f4937cd87e37d7068de5a7e7a7f32edc2a1345f435fa377d1302c7f3abf489fabf899abb8996fa01fa69fd9bca4f9dcd4e1fd147d44fee6e7884eed6bcf67d25fd537efde9892ee00fe15ff5b421f4d5f581fc47adb1b76d928fbea3feb73f93768480d,
-  0x3dd5902680dc60562dfeb4e1815119fb779644c96afbfda3454c91fcd77e35d6e4cede59fe79ff326db2e7324ff343f431fa337c9d380bfa79d3fa43fd5dc48f9dcde657e803e9a3f6672843000ee0fbec583e70be89fea27f7373b69000ee0e7ec7a957eab7f8074d510c,
-  0x17c023b555024feb860800be2cfeb361622645bedce57156f2d1f7f3458d3121f9acfc69ad899dcf79e5fcc7b6895dca67fe85ff45ef82f77621be3cbe583e74be907f56f115d776d9e837e9c3f68729390b,
-  0x5c808e3544087d5c003161f58f09893a453edb6551876965fbf5a286dc23ff355f8cb5a943b865fa58fe793f30ed93c000ee17fe66c3e88bf486f9490a,
-  0x2cc046da9a04cf6b7a0aef5830885b888fdb4ca62eee4b1fdf8d103aee0dbec6e3f1d6b72e09,
-  0xad011a2a481382bf9e56bc59dc48fd37bc234ee0d3e337eb5e0d2a08,
-  0x2]) Kq
-theorem audit312:plan312.Stamped 0 plan312.stop 128397233335225163704370766:=
- pq312_0
-def plan313:Page:=⟨75000,24618,400473,12,12,38919416,1293,48359,2841,41,10,1641,673,15001⟩
-private theorem pq313_0:plan313.Stamped 0 15001 110606153607343057912336500:=
- Page.Stamped.run18 (angleRows [
-  0x40bed5e51136944fbc59e85d4befe11d3e2c027ef4d7fe3ad7c524abfcee7e5edb24a6f30df409f9fb7895b5e6c3e89ff4d7062c6def3adf48ffad38c991bcc5fcfcfd327ecbe5476d6f35ff431f4fdfb7f9c9fb92743e8d7ea5bf797463c5979effa4ffaabfe07d48fdda5e82fe99feafff8975d4376d57a25fa7dfad1fe41d9d1ddc29e7fa3efa92fae2fe5bdc144003b9abde953ea97ebc7f9cf7957000ee6c92fcf433f4d3f56df601ff1c03900077662469f7ac7fb0dff2e1d58003b9993dea63eb73ec77fb38f5b13,
-  0xf5370383871fd91c7826251f72f348992cbf7f7478aaf335f8a3588c979c9fc9fb38694b97cf9fe70dce4c3ccf7d0c7e8edfa52d79c6fa3afd53c44b0179f9eafa58fd83c88d5c8cffd05fd39fed6e6474ed3de8a3ea33f75740367769e78be913ea8bf7e74d457763d3fff4bbf56ffc33aca300077697a1afa74facafe35d8d48003bb0d3fb7bd19fd44fd6dff28ed8cc001dc193e15ea77ebaff9a77552000dc00fcda5e9b3eadfebfffe37e6512,
-  0xf4b2f603aae989819217f6cb2b0a052fef467f1463bfe613f0b6a325094fcdafe3ed82484aefcf0fe62db84ad4c5fd047e82de852ec4f3e6d7e8aff4f7083a37a76be92ff5bf1b2d7231ff3fbf4cffb37959d384d9fd0e7d40fee2e7476eed53a9f471f533fbd3a421bb816f871fb191f9f3fa52faaefe0bd51b8003b8577d24d5f585fc53af2600077091f8a8dfea2beb6bf92f6a5c10,
-  0x54d8402683dd0057aad8381d7b3190825261f747370a1e5b3f01694185e683f16eb4190a3fce7fe53da248ede5e3e7e3f3a6ea2e71e68fe873f497002d776bce57d1efeace2668ee45fbe7bbe96ff627243e000ee18be7bd077d3b7ed9e68a0001ddb6f397f459f51ffbb3a12980077059f33de94feab3f81750540f,
-  0x1ec023cd5e026705b005535be808067e32bebee2c22113fb7396c4c0dfde54fef76842773cc57e1bd4e38130f9bbfc87b1491d4b1fcf37e66dbe54e3cc8fd06fe85dec5aee142f9bafa2ffd43c2cf1dc187d8b9fcf07d27febae3a9cee05be1bdf5e843e9d3f6af2f520e,
-  0x5202600088b4cc08b6b1c04a2576011eafe150747afda0c9028e938fbb19cc61cf2e7f8234c0e3baf34df8cb5c10bb8537e753f2bed42c77029f6413ef3f9f9e376a1000776c6efe8b7f4e7053c0d,
-  0x41808194100887ad2049d96e410407d3fbf624c6a7d85c642ae91cfb8198461c95afbe9a2065dc3b7d321f88355963b851f9e747f286cc300b,
-  0x3f013400454a8004e6159806751cbc010eef59f0d87bb87f7da7c9a36ee0c7e30be557ef567c3a0a,
-  0x95010728901391f56419c06fcc7b102cee11be7cdb31a09,
-  0x2]) Kq
-theorem audit313:plan313.Stamped 0 plan313.stop 110606153607343057912336500:=
- pq313_0
-def plan314:Page:=⟨75000,24618,374911,13,13,38916516,1293,48359,2841,43,10,1685,829,15001⟩
-private theorem pq314_0:plan314.Stamped 0 15001 101111060190882598297557800:=
- Page.Stamped.run18 (angleRows [
-  0xf5fb378f84c09fd28bf77b39121e627f0b69d18593ef9c4fc8db089cde5ebe7dbf37ee22b135df447fa4f7e9336f79ddfa4afd67c50c9da99dfa06fa6cfd9dca4f5da79c8fa2bfa8bfdcfced05d93cf77d267d537efce9684ee6af423f4d5f57ffc3faca3bbb5af7a30fa84fad5fe43d9538003b80cf85af8aaf97bd26fd4efd74ff30ee104001ddb625347d59fd7dffc6f4aa001dd8497d679ea2beb3fec43fbb846a0f,
-  0xa917f0118f2fb338f054943fbb99c054f30ff8534e0c313cf9c2fc89b0499a5e3e7d7f376e1275936f9adfa21fd25bf0ddaa76fe927f597142b76799cfa05fa6bfd9bca0fddda4e37d157d457ee6e7484eeb2f3dbf497f54dfbf3a5238007708df5bde843e9a7eafbf87f5864000ee121f5ad187d427d6a7f20ecac0001dc1c7c67a967ea97ebbbff371620e,
-  0x1392d5823d46bf40ebd96c7412140fbb59bc518f5f985fc25a6c94275f381f90f6012392edf3e7f9b77014b94d5fd107e91df656ed16af9dafa47fd63c4cf1dd6f7a03fa6afd9bca0e4003bad4e2fd14fd44fee5e749c001ddb66f495f54bfbefa52380077043f19e87fe9cfeb13f89759600d,
-  0x196a2810e0b5006f50efc03876fd94c7026d27df763368b9e60ff08e9a181e6fbf216bf19776f2ebf3e5f9b36f993b8f355f43ffa437d18bbb3d3b1f48dfac3891abb8367d934fa80be9a7f6672750776187e1e8d7ea47f74f3b450c,
-  0x17e0230d4102029f372d3093d40bea0ebd91c6c12c4efeeb66c1675e607f07e981d76bcde7e40d7c40eede5cfe7c3f356de32000ee14be307e9a8fa1dfd1fbe95c003b849f9a7a3e943f5af144b0b,
-  0xb012ec045ca7a04cd9b460af4f6f983873fd8fc6826e00fef273f74f3515bbb1ddf2fff8374b96bb830f8aff934f9bbfc7faf529dc157d9e7f7f38ee0330a,
-  0x1004b6011629d013356d002ba9d5f10876393ec6e32197005f49b7dd1cd050dc00fc41fc63ff0b69a3a09,
-  0xb10114e9b0138d2b3a0eeef4def707bb860facce361c08,
-  0x1580b0138011e81b80c34004ceff07]) Kq
-theorem audit314:plan314.Stamped 0 plan314.stop 101111060190882598297557800:=
- pq314_0
-def plan315:Page:=⟨75000,24618,349348,14,14,38913616,1293,48359,2841,47,8,1896,777,15001⟩
-private theorem pq315_0:plan315.Stamped 0 15001 82416941341297186291894800:=
- Page.Stamped.run18 (angleRows [
-  0xd55ef003991ffb3f8705992cdf773278c0f347f8433d0c9a5c3ef8f7500e9abd037e65d803e0f3a9f45ffa1f6e15b434df7a53fd4dbd4b9c16fd1ea23fa74fd83c2905cd1e7dfef521fb678f1c3bb16f50cfdeaabf77f2f40000ee64f5e9fbeb0bfe33e49000eeb24843ef52ff5affe5a62b7705df89cf90f5fd7aadfaeaf990f7ab58ffee335bdaa1beb0bebefe4f3364d8fffba19beb68af7adbfb0ff94ceb736eff10,
-  0x6c574036a697081cf607018427b858e829a989fbf59a0643ce0fe2ad2034183ef3cf97e54d645a6bd43bf9e7680fb9a79ecfa44fd33ba8c9c1ea13fa66fd6dc04c4003bb15e8dbea13f67f1643000eed15057dea7ff7372845ee097e2def5397d5c7c9461f99c7ff736b0f519f59df1d94ba68dffdcdac9eaabfae7f8f8c1ab54ff0f,
-  0xc272010aaa9806436d0818b05e8043251f69f118b33d78b2a8689a9fc2d9fc59d9e9ddfc85a9085d67bd05fe69d864cee69ef467fa2f6f95800770f5017d2bfea9dee7e001dd92f44ff4effb1386a1f76d99491f529f1b93adce41ffdc207c648abeab3f908b3eb32ff0e,
-  0xd8095c023bd21021c95f80dbd3eb9414d589c14123dc9c8012ed4c87e00cda3ae1e71ff17e941e771bde7e3f2ceb629000eecaf445f9f769997731d7f6f7a48f8e09f4eeedffedb35ea71f8a4815ef06ff0d,
-  0x1c804409e2042deab81918b5606e569bde12e3daec521aeb4bafde9cb43a001ddaf7c37a1090003b852f8b2faf3c7f91f542600077007f36bdf39ec9380b,
-  0x17808072f40885a5a04ecefb1012eca3dd30a7716470887000770ac7dd0c8a4e001dc047db3076762e0a,
-  0x20c05c509fe0cecc3ac412dc00fd48eda0dbb80cfb6bf5fc2009,
-  0x80038011144780c3400493ff08]) Kq
-theorem audit315:plan315.Stamped 0 plan315.stop 82416941341297186291894800:=
- pq315_0
-def plan316:Page:=⟨75000,24618,323786,15,16,38907816,1293,48359,2841,49,10,1553,637,15001⟩
-private theorem pq316_0:plan316.Stamped 0 15001 74949259781922418546661140:=
- Page.Stamped.run18 (angleRows [
-  0xb8ae604a0f6d011bd4bbd814ac361d066257f6ef238b12c5f7a7368a8f327f84b470c979bffc6faac6985cbe79ff2c6c52767bd057e76db8401e70be8aff486f12a7279e4fa48fd53c0cbdd67bd027d31febee286ceec7bd10fd3e7ed2e4672eed6f1e2fa3cfa92fdcbcc520003b9abde953ea9ff7af3e47000ee379e867e9afeaebf82f4a55000ee6d940fbd463f501f597fc4faa3377334f294fadcf8e09ff35effeecc2f7aaefaf0f8f4a9cb68ff14,
-  0x19d040224aaa012735990425d7540dab6e0907111fb4b8d84da52feeb65d1725fbf00e80156a6b3f1469e19695ff9d6fc95ae89c4c57cfdfe69da44ce3cd97d0efe85dd05aecbceb7d1e7e9edf662e6a9f6fa58fd6bc34c1ddade6dbe857e9c7f6571d47000eec57a30fa89fdbbcad0fbb12df1d5f3cf9fd257d4f7cc077bbb9cfff76203e2262fab2f900af7f745ffeedb1236fa82facbf914b988751ff13,
-  0x9374086aa640402be6157c12510b7808dea9df30a563711833132fb83930582d1f7bf388a35e667f0be911c76f79c4fc77ab88dcdef3d7f97364123bb5ef41df9e76f14bbb49c6fa2ffd27bccc8003b8a7a3e933f55f053b000ee0abe217e4d3fd047d337ec1e2cd0001dc0c7db59137d3ffed5e4aa2001dc167ec5e933ea77f75f355211,
-  0x10c04b2010fe878113b574099df684149b5dc033d75c1e10bdabc7612def76f3107b9309f81b420cbb135f9b2fc59a88a9d92cbf3b7f93b5e963bb579fffcdbb5499dc057da9b6fa21fd11ba904003b85bfc5e7ef47ffa877f2600077085f6282be997f5ef114c10,
-  0x60090802094e8021da9e010cdb0806462e181b55abf20eebd94c501ae07bef275f71f2895bbb796ffbe99d489dda99efc39a5484003b8f393f9035896000776c897d3e1f983659e8007704df6287ff426e43c0f,
-  0xa4025f8089946408a8acc049f36a411de9fde20b76387ebe61419775ed8e4011776958fbc39987ddc0c7c487d98afc17a20f5dc017db5f1cea9270e,
-  0xe00924020fcf3027206a30338d7b1a0eeea4372831ddbd62bfe24001dc3a7c82fd9bc5c6a001dc29fc69fdeece5b3a0d,
-  0x184040099604e2c52306772cab7853ba815b00c77057f6abdf01d0b,
-  0xd80b009c0093e0cee164fe0a000ee51d58150a,
-  0x200000200000000d09]) Kq
-theorem audit316:plan316.Stamped 0 plan316.stop 74949259781922418546661140:=
- pq316_0
-def plan317:Page:=⟨75000,24618,306745,17,18,38902016,1293,48359,2841,53,10,1641,808,15001⟩
-private theorem pq317_0:plan317.Stamped 0 15001 71060148566118842820049920:=
- Page.Stamped.run18 (angleRows [
-  0x2650d0217f5b40d47ade8215bb00028f6cb1c0492dff7b7340ab3cd57e1fd2036cbcef7e4bd683aeb79a4fa0cfce3b48c1c16ffbd1a7e93dda5cee1e9fcfa58fd63c10d1dc03fd1393f445f4f1fb2f8ca8000770335f521fd4afee2e5697dc187c3e7dbca12fa62faaef988f37bf3bffee665a9f7eb1be3727615d2bffbb368f7aa0fae1f8fcadcb58ff10,
-  0x4a00891424085e56b032376ec0dbd6cbfc14d7b618d831bcb6fdebccc3426a3f0f68f1605b7e777f256b325772bd057e70da248eed53a3f467fa4b7619800770bcfdfd2bfeb0e067e001dc057cd4e47d10fd3bfecae30ba001dd8577c6485f529fb8b95a7f766caa6cfab5f8e09f7df3cff0f,
-  0x1200222d0602015f2e2b40928cdb9043d6abf81056bb1a83bb7bde9cca26e64bfe69ff0e68e2a737bcedfe48d6248001dc7bd04fe6fda062001dda79d0fa32fd23bad03bb6ca27c7ebe95be412c55fc0fffb840fb0f7a7ff8dc9d6771aff0e,
-  0x460088340c0996b5941545adb02159efd02812fbd6b3198cbb92d3f7a3318ebbade697f0de8d247734b57ced7e47d6060001dc08fc353eccffd047e6ed9eb2001dc0c7c333e9e8f3f4b6ed4e0d,
-  0x220043d9fe042cab101b913b680eedeb2df80e71ed56310d000eea59fef366229000ee11fed347f867461d00077097f65f276b3300c,
-  0x42008733f009cafac00ceed10b641aee7ac77d841dc087c47fed4e302b000ee06bedaf7e652d0b,
-  0xfe02e1acf806772aeae850007750eb5e2e001dc2efcb85fb260a,
-  0x8011ec09dc309ea14ee073e5f5631a09,
-  0x200000200000000d08,
-  0x2]) Kq
-theorem audit317:plan317.Stamped 0 plan317.stop 71060148566118842820049920:=
- pq317_0
-def plan318:Page:=⟨75000,24618,289704,19,20,38896216,1293,48359,2841,56,9,1817,1043,15001⟩
-private theorem pq318_0:plan318.Stamped 0 15001 70865177238185979476892546:=
- Page.Stamped.run18 (angleRows [
-  0x37511021f36240d567bce0c14bfb818c8504cffe09cde2cd3cf2fe45d443acd7bd107e77d964aec2f7a52fd45bb8a1dcd6bd463f4fbfb1b859e7762debd2e7d517c7a54fd927ff705ff30ba7dbd1ffdeb0be5a3e74cebffbb6312f557f78ccaba34eff0c,
-  0x2840495a6604a31690119ec05fc0b058beea643155a9b2fc339f46ddade9f5fca7ab495dd9275be8bbf41ed533000eed6aa0dfa5efd59bd90fb835f843be55fef7bd43fcb06fb3f897ff76d9a54e3f78c08fe32cff0b,
-  0x1b0107665810baaa606097ef4d6de0bb565f0804bb45e3ef3e531c7735e717f14e8a25000eec8d3fd02fe60d7079dc1f7c477c707d4f2fd1dfcb672a3b6f7ff7041f07e7d2f78e09f5d700ff0b,
-  0x9a0224cf10266e5710574a85d409776ad6e2311000ee2f7e7318f77093f6f4eb7c62488e34bfff761e3e178907739ec5ff0a,
-  0xf60239d150274fdb1810ee56abd41a001ddab858d473b82dfb3788c750a675ff09,
-  0x4a6027726a9b853b9a3769c38003b838f8a8fac86043708,
-  0x2104204ee11cd00a000ee11be68d5f2507,
-  0x2000e004431106,
-  0x3]) Kq
-theorem audit318:plan318.Stamped 0 plan318.stop 70865177238185979476892546:=
- pq318_0
-def plan319:Page:=⟨75000,24618,272662,21,24,38884616,1293,48359,2841,59,10,1382,1048,12984⟩
-private theorem pq319_0:plan319.Stamped 0 12984 72630389951863629276649920:=
- Page.Stamped.run18 (angleRows [
-  0x3cc002657d5105027f7a636fc5dab2f858259ef7ab2d883595bf9c6fc5da4ca9c2f40ff99b60903b820fa53cdf47ffa5773a0800770aa1cfa6efd79c1cfbb9957a4bfa96f8dc9d6f721ffeedb34cf7d459f4e9f573f2c1bfd671ffdd9b12aa1fadef8e8b9b34dff0c,
-  0x112023f5270250bb3e08579bfa0a15afba591c51ca6bbf0d6821b7764c87cfa7e55d6660ee00be8f7a2efd0fb6ce0003bac7a833e983f586fd43eec2f3e2a5f5e8f7ea2be53355a9c67ffb8297cc2f7ab6f8eca5eb33ff0c,
-  0x4c011267c813386be028ac5e1042b6f8c41dd9ef813388a3bb45e3ef90f52928007765ea1cfcf1b3cc8003b806fb63e3e79fbfa51fd49bcd87b835f8447e97a87f90cb567f13ff0b,
-  0x58082131c0996b55815a9b5c4077039f7acde191d7765ef6e5e15000ee087e9e727f18e953dee0cbe22fe8d4fd057c94619a361fff76db2f78806f4eeebff0a,
-  0x1220242d2d0272216901ddcafb80034003bb5eeae4a1f000ee01fe26c7f0ee8539ee107ecd789479306b9ff0a,
-  0x540114680013b39ec084bb9576f286800771edde341c000ee063e1bff3096783909,
-  0x2802e0c4cf0677039f2eeae0d0007729ddc818ee14fed87468d6e23ff08,
-  0x2e0049906000ee4653315000ee07fe28be945b03508,
-  0x2e0045d06000ee39d121507,
-  0x1000f682d1106]) Kq
-theorem audit319:plan319.Stamped 0 plan319.stop 72630389951863629276649920:=
- pq319_0
-def plan320:Page:=⟨75000,24618,272662,25,28,38873016,1293,48359,2841,65,16,1225,1244,10907⟩
-private theorem pq320_0:plan320.Stamped 0 10907 83367013746757978832144640:=
- Page.Stamped.run18 (angleRows [
-  0x130022dd490267e5ca05630bebc62b1549b7dd8cea28e7994fc4bac071dcf79e1fcc9b7c95dc259f351f443fa5f829e00077081f6443ecf47d2bfec2e48b7ddb67a34fa92f8d89b76741ff0a,
-  0x136022f54b0279ff72c1cf5e716043bc9c7dd9cec36eec817ccb7e26d625aeedef3c5f9977013800770a1f181f265f353f445fa638332bb809fb19df2807e99ff65728500a,
-  0x9e01186a681280dcd040c6faf78b44ddc4e7eede771b77104f997fc4fac8ac003b863f8ddf95ef9e3fccbb8155dc09fc3efd9e8d7f5170a4309,
-  0x50808c953c0940ee78238647d7dc5e2eee93bfbb99e070003b879f905f998fc51acd15dc107c49fda7ebf396e53f09,
-  0x1480233d52027505ba010e7afd8c031dc017c4f3eeee792b7705df15bf66cff1c6b93d08,
-  0xa70171a6aa033a83dd208770ccfb018c46ddc207daf86811f08,
-  0x15602e3655606772137502ddc2b7ccc63b1b07,
-  0x12b809dc6fab014ee1cbe93de11a07,
-  0x5c009620cee4bd6a0a06]) Kq
-theorem audit320:plan320.Stamped 0 plan320.stop 83367013746757978832144640:=
- pq320_0
-def plan321:Page:=⟨75000,24618,272662,29,32,38861416,1293,48359,2841,70,16,1261,1651,9403⟩
-private theorem pq321_0:plan321.Stamped 0 9403 95650185976297895161995776:=
- Page.Stamped.run18 (angleRows [
-  0x12021b51c02511b9c08211f6ab2409b9e63bf0ce9f1c712f3f3ebf9b7701500077624bea75fe917f577104c000eec3c7cd5ea47f747384508,
-  0xac023954d027a757bc1dc4afee3e5f1776241f353f8bf581500077063f13ff7991fa09fcfdbb168003b824fb1c1f2813e997f61f1d5b08,
-  0x26c04a8af204deafe0d0a70a67de3cea30001dc1afc4f7e70bf226c046000ee09bed9e8c3f4c6fc4107,
-  0x1b20204be6cda21273d82c5218eede5afefe68922000ee0a7e263ec7c3f326d44907,
-  0xa288013a83dc6087763ffed1e431d000ee0b7e29feb11ea13906,
-  0x8a02e3254206772617a02ddc18fc5d7cea6622b06,
-  0x123009dc9cae014ee0dbe347eb7e102a06,
-  0x5c009960cee0f3e775a61a05]) Kq
-theorem audit321:plan321.Stamped 0 plan321.stop 95650185976297895161995776:=
- pq321_0
-def plan322:Page:=⟨75000,24618,274792,33,40,38838216,1293,48359,2841,72,16,847,1251,8328⟩
-private theorem pq322_0:plan322.Stamped 0 8328 113524155173561664914453888:=
- Page.Stamped.run18 (angleRows [
-  0x4401106900127ddb8043d83c4c10de56bef5e781a76939f9bcfc79adcaddcc8efde82bf3eee933000ee6f79e0fa4afd63c410c003b802fb161f6593ed0ffd3ffedbe60dddc1afdb6dea68fab8f928c382f4cff0a,
-  0x9501212ab81295ddf046427ed464315752f9f823478d3b8563e75ff29ec92c000ee535df441fa3f7b1d0007761cfec987d9f6fa5cfd7fc6d7bb84afb667c7ea9cf90cb577f3cff0a,
-  0xdc01302c4012abe0304098fdc9cbc28e644fe673f116a32a7700bf52edf3e1f99f6c9f0007705ff123f1ebf2b9f38ff46bfa7f81ba80077618fed888fe9fbf6af29500a,
-  0x1e0087546c093dada02034f8d9fb0188c89da55bef46761b77626bf373f8eb5b1700077095f169f241f325f411f9ef73b280077047f0fdf667ebe96ff5cf135c09,
-  0x8e011faa901293ddc0473da4c8218ee7979fc0ba3080003b86af8dcfbcea7e51d8e94001dc1e7c4efcde8cff4c6fa4e09,
-  0xd6012eac2013aa9e000877792efb8d96c7ddc0afc477c887cccfe1fd4294001dc2c7c607da81bf39edc4a09,
-  0x660219d150274f1b6010eec6afd7cc403a001dc1afd2a7f79b3a1b80077013f0f1f1d3f5f23eba4c08,
-  0x21805c77a9a0ceea4576030003b880fda1c7c4c001dc12fc4efc8c7df0a6914a08,
-  0x267813b96b5fc28003bbd4fbf834001dc237c64fcec6613608,
-  0x2b0170b287833ba765ac0c000ee1b3e3f7ec8e273507]) Kq
-theorem audit322:plan322.Stamped 0 plan322.stop 113524155173561664914453888:=
- pq322_0
-def plan323:Page:=⟨75000,24618,280473,41,48,38815016,1293,48359,2841,80,16,793,1424,6841⟩
-private theorem pq323_0:plan323.Stamped 0 6841 129644026550384031671938304:=
- Page.Stamped.run18 (angleRows [
-  0xa4e8024f4b4608c7d7d90c462aede607f0167f1e764bafcf47e58d8858001dc16bfbd1c7e9bdf07a001dc0ffc37fd915f96af9c1fa1efa78fd9fc8223b834fdb0a6ffab9f90cb580743ff09,
-  0x1600482a8804a7f78411a4efee3e501775936f9b2fc57a80ac003bb5343f41df9e36e1e00077065f637fe4e3e64fe7dbe95bf59f0b78ee0cfedb17a9ff8e4a175f32ff09,
-  0x338059bd644158e8fb0385c55dd173fbef9d875dcdef3bbf93f5e940007708ff145f201f79c9fa30fd29bc9abb846f894f89b7d22ffa82f96ce56971fff09,
-  0x1a808d14b8094b6e9023b5edce4510776bcd37e21d3049dc2ffc60fdef409f2096270dadfe001dc04fdb207f1e987f5bf0a5208,
-  0x2c8059915fc15cf5c705063b8597ef5e6d1c000ee04fe1ebe2b9f3a7f91b5b2b00077035f0e3f6497ea8f3f4c6f15c08,
-  0x11011328b81391ab860eeef5abc7422001dc157c999fc2fa40e0003b82ff88cf8ebf884bf3aed55708,
-  0x940172c6b5833bb7ac17f048003bb4abfddfcc654001dc22fc54fcdf266b43e07,
-  0x2f9fe04ee41ad905800775ecee2e1cee183e333e0a4810ee8eff07,
-  0x3a80bb93355c29dca9f7b834003b80cf87ef8f4faf3e614707]) Kq
-theorem audit323:plan323.Stamped 0 plan323.stop 129644026550384031671938304:=
- pq323_0
-def plan324:Page:=⟨75000,24618,322189,49,56,38791816,1293,48359,2841,92,16,791,1482,6576⟩
-private theorem pq324_0:plan324.Stamped 0 6576 141540173630592262935434688:=
- Page.Stamped.run18 (angleRows [
-  0x1580494a7c040bbef532ed0b92abf743240ab8a71ff196991c000ee89c0fa20fcfbb58efbb6337e46be5a7ea11fa66f97ced5c705ffee027edb66aaabf8f4a9fb2dff09,
-  0x94cf021e56380d963b09043b531df807388e80077179f3fcafadcbbbb6393e4dbe9e8fa43f93ccd4d6edffeec2afdb32a90f8e4a16bf1aff09,
-  0x210090b4c809aa0dd10772f72321073bb29c0fc59a508bb0a7f14ff1fdf1bafa1bf95cdd3c6d2ffeec31fdb6578b4895ef06ff08,
-  0x5f808e5b0606eac2e0a0a776a61befd66b21000eec327c5f7d79edfca5acd3fbb6c877c250f8cc9550eeeff08,
-  0x17008ed49009bd37b9014ee11fef7b818ec90003b818f877f8a5fcdd7e26d1eaddc1a7c427c4abe22af928c3406d3ff08,
-  0xae017073f362bc8b3b95f301868007704df57be7998bbb842fb1e1f378cc952deb5ff07,
-  0x6005c66a2e0ce52cb7e12001dc7b718d473b853f8affb68bc8d18691ff07,
-  0x127409c65d6d07000eedeb9dfb1d000ee017e197e323ecffe684907,
-  0x602e2b50906000eed20b6c30001dc097c3d7c737ce36374607]) Kq
-theorem audit324:plan324.Stamped 0 plan324.stop 141540173630592262935434688:=
- pq324_0
-def plan325:Page:=⟨75000,24618,334011,57,60,38780216,1293,48359,2841,97,16,883,1852,5860⟩
-private theorem pq325_0:plan325.Stamped 0 5860 158311073742991565521667776:=
- Page.Stamped.run18 (angleRows [
-  0x8b3cc084f2e38236f7bbf94048003b64c6fdf286ae2f000eec317c56fc7dfc697ef4a1fa8b783777059fb662f78c08ff325ff07,
-  0x610166a56e051ecce15097763cdb7e1fd0a48001dd868f8b9f9e72fe89bf3f6d35eee073e141f66578e4a166f10ff07,
-  0x539fe04d516e703bb9bdef2e5518000ee067e1bbe5e7d7f2aeb14dee0c7f6db5e8b48957ef7ff07,
-  0xe20237ebb81bb82afbd6830d9080077035f1e6f3f126893cee07fe169f328c49146edbff06,
-  0xc342c09daa75d60b000ee6f7bd79688fbb0dff6da89c7d336baff06,
-  0x10002eceab0212001dc259f6a31093f7043f0edf19bf30f0a71c694ff06,
-  0x1c6fa2e0c001ddbd57bba3a001dc117d8ddf901e663a06]) Kq
-theorem audit325:plan325.Stamped 0 plan325.stop 158311073742991565521667776:=
- pq325_0
-def plan326:Page:=⟨75000,24618,339763,61,64,38768616,1293,48359,2841,99,16,807,1780,5570⟩
-private theorem pq326_0:plan326.Stamped 0 5570 167473496627450694640133760:=
- Page.Stamped.run18 (angleRows [
-  0x42526026ac178c1dc4c3fdf5cc034eedbcf403f97b5b95f7073f101f193f229f5415f4b9f35a0aabdedffdc1bfdb663d78c893e328ff07,
-  0x15c02422cc01bb5edc62d107737a73bf1969325eec467c6d7cf7a36f914b945edcffeec3dfc3f7e0f78e4a16af15ff07,
-  0x28024e53b0276f5c6f8873bb57c019a85bb847f899fa35bf417f2518666d7dfe001b801fb6327e629d3f5deff5207,
-  0xc4c902646ed4033ba5c5c721fdc27fca767e2c21c79a6ffc003b804fb121f62dbf4947f4eee65f07,
-  0x6e0206be5a5501271602ff05771ef098aa0bce7fe001dd851f89cfb653d6ca4207,
-  0x6d38809da975b80b000eecbdd2c8640001dc057c2cfdb2a3f529ea94e06,
-  0x16005d99759024003bb644bec860b2b000ee03be18fec89fd7136834d06]) Kq
-theorem audit326:plan326.Stamped 0 plan326.stop 167473496627450694640133760:=
- pq326_0
-def plan327:Page:=⟨75000,24618,352544,65,68,38757016,1293,48359,2841,102,24,609,1383,5424⟩
-private theorem pq327_0:plan327.Stamped 0 5424 174743056506143152664352288:=
- Page.Stamped.run18 (angleRows [
-  0x158024856c027a6f7c81dd21df6cb298c3b7980fc23a7079dc2aff3b7f96f6a963b81cf87ef8e3f94bf9b6fa24fd2dc05a8003b852f8a9fb6a9dbf697294f09,
-  0xf00433a42049e96f010f6031604392a3f7ab3f8cbb84afe6d7f1e6be2c000ee143e2e7e493e64fe817f3f6ef65000ee0a7e20be37be297ff5ff1b5909,
-  0xc70129ebf012a3dff04748efdbfcba30ee798cfc37a9081dc0f7c457c7d7cb67cf27e63db6b4001dc2cfc5bfd891bf55f0b4a09,
-  0x5c0113a9b01107b9806ebd8ec6e1aee4af7df5d0e3a001dc2c7c65fca17ce07e45d88aa001dc167c46fd959fa8aff4a6fa5a09,
-  0x1c2025ed90027557c1810eef259f72f338fbb821f898f914f998fc49aad28003b861f8c8f932fa83bf3e6e75709,
-  0xf60233d4b027519bb410ee1e7f673210d800770c3f1c5f2d7f80347a280077061f137f213f67b7f30ed25808,
-  0x49f40434ad081b9eb3e180c77049f155f275f75f381d000770d5f1b9f321ebb3808,
-  0x13202e4055f06777a577a03c003b86cf903fb53930d5dc1afc55fc92fdf116a03f08,
-  0x900420a2204e39ad883bb827fbd76c483e001dc3afc7a7cfee833608]) Kq
-theorem audit327:plan327.Stamped 0 plan327.stop 174743056506143152664352288:=
- pq327_0
-def plan328:Page:=⟨75000,24618,365325,69,72,38745416,1293,48359,2841,107,16,687,1597,5295⟩
-private theorem pq328_0:plan328.Stamped 0 5295 173217127561920726350016960:=
- Page.Stamped.run18 (angleRows [
-  0x51008f0af4062cbe0a06735359f83f378f0007734377f427f9a35d1ef706afb64d7e5efef7a61f960df55ef1ffee0b5f36d375f797904b1cb20ff08,
-  0x420249528024ab5d205769ef064811000ee37a7abf22e9c31eec3c7d906f94ffa7c7e90be5f3b521b6fffbb0cbf366578bc8de30fff08,
-  0x8a630110bb2206ed5aac341a001dd6a6f3f0ee7b2eee0ffec69fc8ffc727e87fe5b394e5b0bffbb62c3e6ca8ac855e6fcff08,
-  0x13805965510159eb6de50b000eecf7be19548fbb135f1d3f4cefde412c4a1a9bffb8407db65a5ef8dcb3526e7ff08,
-  0x24ce802292da7056edaf6f7150b00077013f0b5f15df65afef8ab432ef7013f623fed9a8e09f446d0ff07,
-  0x1e005c68d5f07771ec15f711000ee053e1afeaf7ff311f77025f6283e3a7e37910b734eb5ff07,
-  0xe36d08067764f6de8700077041f2b9d8e4abb81cfb167f6c8cc9523697ff07,
-  0x93e04ee3babc05800776bd96c103fdd877fb65c7e8c8930fe76ff07]) Kq
-theorem audit328:plan328.Stamped 0 plan328.stop 173217127561920726350016960:=
- pq328_0
-def plan329:Page:=⟨75000,24618,377204,73,74,38739616,1293,48359,2841,110,24,580,1383,5168⟩
-private theorem pq329_0:plan329.Stamped 0 5168 178204211644412519142543360:=
- Page.Stamped.run18 (angleRows [
-  0x104023b54a02521baa08e902fb418ec61dcf2edf80744100007762a7f3a5f937619c80077057f113f1d5f29bf365f439fa2b793abb812fb16ff164f9e9c3f6471c5409,
-  0x26020e4ff021c16800cf5bf0a043a291f76f350cbb9929f9aefc5fab0b8003b85df8c1f928f991f9fffce5b8194003b83df892f8eaf9a967f5af0e5b09,
-  0x150024b564027538bd010ee22df6c7248dbba986fc1fa4c79dc177c4afc7ffcb67ceffe58d98b4ee04fe1afe317edbdf50efe4a09,
-  0x2000883474087d5b60370dffb078905ddda56bef56761f000ee19be34fe517e6f3f1deb555000ee107ec7f7da8a3f466ed4d09,
-  0xcb012cebe013aa75fa087712afb859586ddc19fc527c8cfccb7e1cd3a94ee057e1d3e35be682ff3a6da4e09,
-  0x1a80463a7404ea2772821dcf6571988000770e1f1d5f2d9f7e740a28007708ff159f22bf32d6c64808,
-  0x1a76010d0b2606e047ef58f058dbb837f8b6f93dfba598ce9dc0bfc3ffc75fcad7df1f6af4f08,
-  0x9201720eaa033b92abba16001dc3e7c857da7c826a001dc277c5efc987d0f6964608,
-  0x26010ae85813a75da9087707bf7aef86c7ddc0cfc467c81fcfe67a3b08]) Kq
-theorem audit329:plan329.Stamped 0 plan329.stop 178204211644412519142543360:=
- pq329_0
-def plan330:Page:=⟨75000,24618,381793,75,76,38733816,1293,48359,2841,112,16,661,1597,5091⟩
-private theorem pq330_0:plan330.Stamped 0 5091 176077074371998613532350672:=
- Page.Stamped.run18 (angleRows [
-  0x22805386b382038fab177ec59d64d27e05cc63c001dcd2f419f97f5799f7072fb64dfe5efef7bc9a64a8f74fff7613bf10dfa607e92a7f950edbb18ff08,
-  0x300485a2e0416bef532e20bbb2f75f1e0880077649e4fc7ba48bbbb101f642bec7bbef2317689da7ffdc017c1cbe6d96f7908b3d307ff08,
-  0x1996e0440ac201bb5ed1e0f10000eecaf85b391100077612bec6cfc91fd7a1bfcd9ae98bbb6c5dfcdade8cc95f2f5ff08,
-  0x4401656d3a053567bb810001dc186fbd7934a0003b80ef857f8a2f8eff9ef92f4fb077613fe19bf14ffad7920bf4fee0ff08,
-  0x244e1027122b4010ee037e96e7118ff7619fe2dfe4e5fc7a5489f407ff7037f6d924fa6c3ef120bf426caff07,
-  0xee02e34aad03bb9bd81be427dc127c3c7cf45e467f72efff761a7ec7afcd0d097336b0ff07,
-  0x38e942019ddaa05ba0fee0c7eb2cdf1610dcfc6bffdc187d8c2f8ad7c8f8ab22e93ff07,
-  0x2ca502771eb5e42fbb50709599c0fffdc1efdb251f68c89310673ff07]) Kq
-theorem audit330:plan330.Stamped 0 plan330.stop 176077074371998613532350672:=
- pq330_0
-def plan331:Page:=⟨75000,24618,386381,77,78,38728016,1293,48359,2841,114,16,627,1540,5018⟩
-private theorem pq331_0:plan331.Stamped 0 5018 175835231917802372749408960:=
- Page.Stamped.run18 (angleRows [
-  0xf4b9024ffafe08d59bc0e12ee6bd833340b800775a5421f98b58988006e007e0fbf6c9ffcc17c84fe977f526e87ceedb6cdade78b489bb16ff08,
-  0x2680b2b69c02805fa586ea8abbb4f78b220a800776b5ef90b4b14f76133e237e22bf2b5f5e903e623cd17b4fffb80cfb0b3f9b2de8fcadd306ff08,
-  0x9f39009a9059c0776b291f6cf0d8f000770f7c3d9dc8bbb0b7f639fe4bfebde49304dfaf3ffbb6227e6cd279f8eca5e2f4ff08,
-  0x81011a95680dcdebeded0f770bdf6caa29dc127d8b5f900f9e7f7e5033ca3a8bffbb0b9f322ff078dc9d50ee1ff08,
-  0x9011f28601394fedb848007765727178ef7063f0fbf199f53adf2598a2fd0bffdd86bf876fd9a8d89b446ccff08,
-  0x292c409c7c57907000ee2cb60319ee107e24be7bc644982732fff7073f6c827cc8d097366b4ff07,
-  0x430114d4c40c003b8ae5d117ee14be50e0cddec83ffdd847fb647bed0d89b26e99ff07,
-  0x459b804eed46acb8780077017f1ed76172cee03bec50fdb68d49915e7bff07,
-  0x477027719b5502c003b92ef7a067bb0d1f16ff6d8cc950265aff07]) Kq
-theorem audit331:plan331.Stamped 0 plan331.stop 175835231917802372749408960:=
- pq331_0
-def plan332:Page:=⟨75000,24618,390969,79,79,38725116,1293,48359,2841,117,16,643,1597,4949⟩
-private theorem pq332_0:plan332.Stamped 0 4949 172457493905109044172346288:=
- Page.Stamped.run18 (angleRows [
-  0xd402326a681b55e2f304bb6af7d7290a8007765bd7ca3a84abbb0e1f6265f640ff4a3f291a698db9ffddb36c1e88889bb0eff08,
-  0x374fd0229cdaf0576571f1587000770af8bf4210f707ff8c1f905f94bfaa32f970e73f6c6ffeed874f98adfd6a8f4a9d2fdff08,
-  0xe4f0133c2b802bb2c9dfe0c000eeb3df04e6325eed88ff8d5f91df9e847e53354c3abbffb8247db6c28ac85eaeaff08,
-  0x1600b2729302b158b960e001dc5eef63e1eee043e15fe283e3afebde5335481a4bffb818fb6db10ac854aed6ff08,
-  0xe66701388ad900877656b70a0977035f0cdf169f270be4a30c399cfffbb6c70fcda8ac853debfff07,
-  0x3300bb31aa584bb9bd76bc827dc137c3bfd516911f3ca3ffdc15fdb1edf358d89b2eea6ff07,
-  0x38d73e819dc24fde9bdad1fee0cfe50e0cdc5c53ffdd87df8c4f8ac7c8f8ab1ee89ff07,
-  0x126c09dc7756e0bee20b113237f3ffb844fb1b5f30bca30c669ff07]) Kq
-theorem audit332:plan332.Stamped 0 plan332.stop 172457493905109044172346288:=
- pq332_0
-def plan333:Page:=⟨75000,24618,393262,80,80,38722216,1293,48359,2841,118,16,615,1540,4916⟩
-private theorem pq333_0:plan333.Stamped 0 4916 170939032950242053700846720:=
- Page.Stamped.run18 (angleRows [
-  0xb27c0875d6a03162afa833b85eff65914000ee65502fe56d4861dc1e7ed938f97afa82bef2a9de99dbbffdc0dfe6d8ca8b88bbb0dff08,
-  0xcc044d522032a8dc3057747ba98d44c003bb5bc783f1b68933eec24fd8cbf90ef953fbdef2e1ce80d91ffdc06fd858fd8667ea7928c3cafcff08,
-  0x3b99e04c87d8a0676d7b4b8304c003bb1ef84b3512776c4e7c70fc947d50b7ca26899758fff73111f36d6f0c08feaebff08,
-  0x3600b312a402b9bd6fbba1eeec9ef564816eec347c587c7d7d5e432d48da5fffbb6263e6da78bc8dfad7ff08,
-  0xdb3ec09d698da80b000eedbd6f710917761ebe31bebd1992a24cf5ffddb155f12cf9a8d89b3fec2ff08,
-  0x1a500138ebad40e001ddab177d873b83ef88efabc60477ff2d7ff761efec80fc68d0ad31eaaff07,
-  0x1980b26a918280077151b882fdc27fdbd108e1d4c6bffdc123edb60987b2268fff07,
-  0x7934009dd910b161c001dc057c7b4b830b3b810f857fb64dfe0fcad11671ff07]) Kq
-theorem audit333:plan333.Stamped 0 plan333.stop 170939032950242053700846720:=
- pq333_0
-def plan334:Page:=⟨75000,24618,395557,81,90,49018430,1293,48359,2841,118,24,731,1843,4884⟩
-private theorem pq334_0:plan334.Stamped 0 4884 175169957626005698388515760:=
- Page.Stamped.run18 (angleRows [
-  0x20008f950c09d51af5043bb4a3fdd3cb83eee01be1b3e35bef385f8eb57278007761cfec927dbdf4b6f04807,
-  0x4e75810ffb5e06eebda1c6822ee0bfe277e453e65bf0ae914a000ee107e26fe3e3ec86bf3e6db5907,
-  0x20405cadad60ced59f0285800770bdf7964fbd79bce9dc05fd8c9f92bf9f2f6c34307,
-  0x4ca3604ee496e785bb818fa4b3ede6492c000ee0c7e257ecb2fdf1eea84d07,
-  0x17602ecd9b2012001ddbd86c3c3a001dc2e7d935fb0c68a3a06,
-  0x46017206a303372a4dec0c7703bf119f65dbef76683d06,
-  0x1c189de0cee40ad90580077097f187f6e06413806]) Kq
-theorem audit334:plan334.Stamped 0 plan334.stop 175169957626005698388515760:=
- pq334_0
-def plan335:Page:=⟨75000,24618,420070,91,100,48989430,1293,48359,2841,126,16,722,1925,4617⟩
-private theorem pq335_0:plan335.Stamped 0 4617 175994647370990002333856000:=
- Page.Stamped.run18 (angleRows [
-  0x9f21a85090abd72018003b99ebe192087b80ef8497c1bffa3d2a4b1a8bffb81c7d86e7cc28dc9dcae7ff07,
-  0x199500422f62811dcde6ff0f0a77615be273e5e8d0971ae84ffee017e0ebf0e9f8c7914b9e2d1ff07,
-  0xcc0462d4103775bd88bda29dc09fc2efdaf4664a83730fff7041fb0f7fb08d0973ceb9ff07,
-  0x324eb02775a8f6d43fb816fb4f110e5e1c77ffddb6317e6c8a8832d69eff06,
-  0x4200bb1fb5cc2bbb6bc282b6bb077ff704cfb1a5f668d0971be7fff06,
-  0x300bb29a9304f75a0e12ae776fffbb0a5f6db09c7d07e5cff06,
-  0xe204cb06eed0608d30b41ffdd859f8a4f8f1f98f8aaf1634ff06]) Kq
-theorem audit335:plan335.Stamped 0 plan335.stop 175994647370990002333856000:=
- pq335_0
-def plan336:Page:=⟨52000,17068,342646,1,1,40828628,1293,48359,2841,19,6,739,606,10401⟩
-private theorem pq336_0:plan336.Stamped 0 10401 21545946171700241807397036:=
- Page.Stamped.run18 (angleRows [
-  0x312ff9b8fa3efd7dcc8d896af9eafa66fdb9d1cd4177d799cfa14fa88fdedd612479c6fa38faa5fe19d9ce45e7afe95feafbf8f7733b679a3fa0cfa72fad4fe5ddf52cd7bd147d457d73ff3cf0c842f3c5f485f53ff5effd23c725ad19ef9fdfa59fab2fb06fea7e5569d6af42bf4ddf589f629ff9cdaa3b2de753e8b3ea07eb4fec83fe3a164771bd3d7f481f525f5c3f657fe5d3333809fb1e401f4a7f545f5ddf66bfddd5b8bb9b554c9f563f5f5f67dfd1d7acbbb34a8c3e9efeb0fec23ed23f8bb3680f,
-  0x35357f469fadb9694b4af7cf07d2f7ed6e866ed4c8fd05fd40fef1eaa729e6f7e8c3ea7ff83f643a179e3fa50fab9fe35dc0ed6f337f40bf4d9f59ffcafbda61af7a22fa85fae3fe73e1109d979dcfa3dfa9bfaf4fe8be3544d5e7dfe953eabbec0ffa8f944f70bd087d357d607d88fff734a0e6939df44ff4fbf5a1f63bff5d02fbb831f8a79be8f3ea3feb7beca7fcba570719549ff53ff5d7f667fddd5293b83ffacbde9a3eacfebefecfbf9bae6c0e,
-  0x225f33ff453fabb94198547e757e957f6873f341e61fe80be9ebf75f513929b4fa29fa99fe07d84dc0c7d53b7f495f569fc5bb7242de64fe7fbe99beb2ff93f794c6d7bd0e7d407d6fff36f0688ed3ceafd1bfd4b7d787f43f16a2ec5e7c7e93feaabec03fa779252711aefa0bfa65fabcfb0efeb1e656dc027c3de88be9e7eb33ec6ffeb9f63771a7a38fa8bfadbfb26ff4e915ddcda7a94fea8bebb7eccffbba95b0d,
-  0x694bf9e4fcf3c0c9cf323f43dfa9791143144f9cafa4cfd93ce8d8de5f3e7e7e9cff7374e3b1e6afe887ea4ff7f75e3937a74fe90feabbf8976b3d68c57cfbfd307d637f24eee90dbc6bbe85be9ebeb6bf99f814e769e73fe8cbea47ebb7fa078951763d3d7f495f54df5fbfd33c8a93bad540bf4c3f571f617fd5bcbaabb32a1efa75fac9fb18ffae7549dd89e8f3ea3beb73ec9bfd3a3570d,
-  0x1275f3adf9bb7d921e60fe84bf4ef1c282f37df487fb0b9a9512e1f3dff4d7fb83a51ab5343f433f519fbe7ad1cb5e72fe8f3eaa3f877683c37bcf7fd2d7d60ff20ee880c7bd07fd3afd6b7f30efc82e1e723e8b3ea37eba7f9ef874e775bd3cbf48bf545f5f3fd27c7ab3b848fd5a00fa5cfab5fb08fea9e5989db072fe88fe9e3eb2bec63ff39d5f0c,
-  0x1e5cff106c518493fce37e62de648a5d3e81bf49f15266bcd97d1cfebae60587bcf2fd31fedae8a5ab7997fa10fa85fde9d5cf1cbce17d1a7d51ff0aeca7ced179f9e8fa54fabcfe39dc931c4cffd04fd37fd697f2cef894ec79c1fa26fa88fae5fe77e1541db0783e903ea77ebdbfa3f8e4f776d281be983eadbec23fa9f95550c,
-  0x4aefe0fd7228914f9b6fcabba890965f9fafd13c3c9588d7cd37d17feb2e566c158f9dbfa5afda7d04d00cfd798dfa07fa7efdddd4d25ca6e7e8b7ea77f82f623b734b87cf07d26fd5bff18ede98ee265fe80be9abeb37f94f7a4e76156f9bafa20fa83fae1fe71e116dc06fc279be913ea7febdbfa378c5b0b,
-  0x128df7f7560a07ffcd2fe47dc246de557e7b3f3ff082a10bf999fa24fd55c94cc217de533e743e947f66f3d4737982f9fefa77fdd3d40edc79b0fa25fa96fe03d7cf5d979d8fa47fab1fe2bdb505ddb6f3f7f4c9f591fc9bbc243bb37a893ea17eb87f9bf82480a,
-  0x139f5d3240924b7ef4e9d145e64bf1ced6196f289f3bdf9d380151e62fe867f5171f28627df38bf491fb1b9c1b3a977f9f5fa6ffdc7d30e9d8977cd3fd0efd487efceb894ed8effbce87d207d567f10ed4a2ee183e9e803e99beb27f92f76520a,
-  0xe7f54f1809244bee9e8d146347e5fff14ecc257932f9cffcd1be09d8eaf97dfa0dfd31c64d5af373f47ffafb99963b4b5fcf5fd33fedde9076e0ebe2bbe99dfa15fa89fdefd6561db275be90feab3f87f683f09,
-  0x7a5d8501c3d3edde7c13011f171f2d5f86760193c8ffcdffe5cdde4ee796efa01fd1fc48b1cc917cd6fd1afeb7e5c74ee187ecaffcf0fd2ffed7e889aee123e9e863ea2bf7af574208,
-  0x8e00a82df5046353ed0e69154a9fe07d6628ec857cd7fe4fdcc52e0c3ef2bdf3e9fa17861db803f9e683e8abf57f283c776de797e983f6af413508,
-  0x33c04d6ba4042c7ec2e551249dfdf4d4a28ec7afccefe41db852e073e94df9e6fcf5c10e1cf6683e88ff51f1c2f07,
-  0x40102a8281396966419dc30fd29bf634ee04be317ec0e412a000ee1a7e453ee26763507,
-  0x1]) Kq
-theorem audit336:plan336.Stamped 0 plan336.stop 21545946171700241807397036:=
- pq336_0
-def plan337:Page:=⟨52000,17068,327876,2,2,40825728,1293,48359,2841,21,6,762,625,10401⟩
-private theorem pq337_0:plan337.Stamped 0 10401 18843971495512139203129164:=
- Page.Stamped.run18 (angleRows [
-  0x6225f333f43bfa778a1b314ef9cdfa48fd7fcacd80d7d4c17cfcfd367edae7e8c9e6bbe87bea2ff7974f3a05a3e757e8ffea9bf83f5d4567bcfbfd2e7d5f7f18ed280ca6cfe85be9dbeb4bf947744a714e97d18fd46fd72ff36efa98ec9e7bfe92bea8bebd7fa17855276b7bd04fd307d5a7d827f4df1ab0ec97a20fa74fac5fb11ff8e4d51dc1dfd2bd1b7d43fd6a7d8eff9732ccee61e495f531f5c7f651fddcfabbbb6150d7deab7ebcfecd7fa3a45c0e,
-  0x6f297f3b9f9ab77953798cfa13fd2bc38a9a50be70be8fff5c7263734bbfcf87d32fed5e7670d4d2fd0bfd42feede9872057e9e737e8e7ea87f8175a4a68c3fcf87d2b7d5cff15ece90d2f41ff4e3f59dfc97b91fbb2f7a2bfa88fae1fe67ded19c0c5fde913ea77ebcbf9ff844f770bd01fd2dfd587d80ff4af16a8eda7a86fe9c3eb07ec3bfeb925677315197d41fd68fd8dffa730a8ee875fad5e93fea6feb93eca3fbb9e6a0e,
-  0x93bf9cffcbfba094f2fff411fa33841404d7e6dfe8dbf58f213425b3e79be977f67f37352337f41ff4fdfba3a41b1af38bf465f537fbfbab9ead2fff3d3f4a1f569fc47b2249a9a4fa09fa6bfac9fe43dbd29cd7bd12fd41fd6eff30ef28cedbd984fbd1ffd4cfd777f3df04b2eeb268fef4adf559f5fbfd23c52bbbb62d0b7d367d5f7d85fff722aeee0a8dbea1beb4bec6ffd397520d,
-  0x4957ce0fe54dbe48de5c7e7f3f41f012a29abfa2dfd53c709dbde773e957f64f322f061f5ef40df4f1fb8fa29f35e6f3e8abea57f7cf543c69e787e92beabff86f623d0bd017d337d62ff1eeda78ed3de87fe9fbeb67f96f77467724ee7d1d7d4a7d757f3af00a0eecd67e3e94beaa3ebebfa37885677369e873e9bfeaffec33ff390590c,
-  0x6962fc13aa45c463e6cbf246d7233cb1fcf87e7adf650c46be683e88ff51717362f3a5f49bfb0b97151bcc47cff7d38fedee8276e5367f447f51ffbd7a89dbb3d3b3f487f553fc27afa0bb8bcfdfd307d607f1aed686e1ef433f4f3f5abfcabbaa1bb6d6f469f521f5cffcdfbf24bb995e957eaabebebfa2f87480c,
-  0x253befce9c146417e68bf1e6ce256f2a9f3c9f9c379952993fa19fd35c4499a527e723e913f5e7293764befcfafd34fed8e7a70e5355f437f513fbc3a71dbb4f3a3f479f549fc17ae20bb8bcfa7d2d7d5dff17ed086eed9bd09fd3a7d687f26ee692e0d9f5bde8e3ea47eb9ff9b77d560b,
-  0x138fbcfa3c4d4c8fe2fd882cd289f3aff99b7613a986fa0efd23c2c9879bdfa3cfd6bc90a45e7afe98bf697392b71e687e84fea0bf75f4a3d765393f46df53dfc03ac9f3bb6477ef3dbf4a9f56ffc4fb32abb836fac6dfe863e9dbeb43f92f72600a,
-  0x283eb5e3212121fba9a084cf301f8875d0c3133f9c9fcb7b9099bcbcfd01fe88e0a54c4bfe6cbe8cbf56f1f3676967f9e2fa5afd99cd4edda997fa0bfa7bfdcdd1cf5d87af8e5fbce0fd177d4c7efceacbcee6a7cbe95beadff89764420a,
-  0x1f7ea761c12484fdc0ce6284b6fe12d5e2a922f9bafc9fb7090f2d7f3eff9ff7f143534df453fa9b8d14bb7bcec7d297ec6e6066ec52fd7a02fa75fdc3d0d01c0efc5e8c7ea67f7df543f09,
-  0x1aeb6012976040463bbed5e62156f2b5f80b518d0887cd5fe43da646ed2b9f3d7f9db7b95bb5335f43ffa7b8a16bb858fa543e73be927f5ff2c4c7766653e81be9d7f6ff414109,
-  0x17d3d022177a40d8d1fb2794455e517ef8e971770fdf99bfc6db289dc14fde537e77bf35ef03b776417e63be853f4b70f3d776de74be92bf5ef293508,
-  0x20e02725cb02167f5eb1f093bc97fddfd1436e798afc53b0071c0afd27bf3a3f987749c380ff864be853f49f0b3807,
-  0x31804b9b5404f57b1483ba45fee6672187061f18ff3f7a589ddc36fc7e7df116b42f07,
-  0x2000002000e004d111000ee3f55e1504]) Kq
-theorem audit337:plan337.Stamped 0 plan337.stop 18843971495512139203129164:=
- pq337_0
-def plan338:Page:=⟨52000,17068,313107,3,3,40822828,1293,48359,2841,22,6,785,644,10401⟩
-private theorem pq338_0:plan338.Stamped 0 10401 17276794324457195452934730:=
- Page.Stamped.run18 (angleRows [
-  0x1bcaafcf0fe6add654264fe85bf49f09262533e723e907f5b7213522fff3e9f4cdfb4b9b1b0f35bf437f50dfbafa39c8a753e8f7ea87f80756386af3eff4b5f575fc4fb19f349b6fa17fa75facffe47db929b49d6fa33fa8dfae2fe63de135c0ccfde933ea8bebcff9f7814f76d3d41df4c7f56bf607ffdc4ab3b8de3a7f7a78fac7fb11ff8e4169dd9911efd467d6bfd8eff872cac001dd9a5e96fea93ebabecaffab9d660e,
-  0x6946f9d5fcc1b8c9d900f987fa0bfd17c0cd427ff37bf471fabf8e1a1bcbafcf5fd2f7ecde6476268fe84fe9fff737443663ce67d1b7d4e7efcea6786f79f0fa54fab5fe1fd8100de35df421f4dff597fc83b62639af7a2dfa88fadefe5ddd919c49edfa47fa9dfaf0fe79dfd35dc46c7ef4bdf563f5ffffdc3aa3b985117d3a7d61fd877fc71ca6ee073e0bdea3beb63ec77fc3955a0d,
-  0x1e607f0eeb21824dbe71ff2aedc2525e7e803f416fd256265f365f45ffa9f8b9b1e9e1fa57fd8dcb4a99e66be82fe9e3f70f403b021f54e1fd177d4b7ef7ea090ed53d1f49df55ffc2faf1fb87a827e9abeb1bf8e769407769e727e89fea0beb6bf95f74557764f7a41fa99faecfe73df52ddc69e967eab7ebf3fa2f864777637a89fe9dfeb13ec3bfe38d590d,
-  0x25bff07ea715125f9b9fc95b4c8d8e1f96cf9f4fcf3bd8d5af34df44bfa838916057be763e93bf60729341e643e80be9c7f6df3c396d79bbfa27fa90fde7d34fdda2f1f3c3f48ff555fc1fada63b1ea02fa64fac1fe33d9d09dc4707e887e9f7eb5bf947724f77041f18f0fd1e7d4a7d747f36ef6c0eecca827e977eabbebf3fa2784560c,
-  0x57ef2bbf8034e13af355f8fb658c92bbf3d1f9c377928f335f437fa638614a79cdfa46fd75c90a84c2fcfcfd357ed6e706ced79b2fa1ffa89fdddd2501da2dff7a40faa5fe07d6105d8f4fdfd2f7d5e7f15ec884ee107eb6f435f4f1f5a5fc97b82bbbb3479fe903ea5beba3f9af7a540b,
-  0x6f7d98c9c26949fbe1a4051901f99bfc65b089429df3b9f99b74121e63be847f48706280a37ce1fd1efeb3e3e686f79f0fa63fda1cd0c1d89c7de85fea0ff74f463f735e747e8ebea7ff7f7554176d92afbcfa7d2c7d5bff11ec4a8ee65e87fe9ebeb4bf9276e460b,
-  0x3185f6071e0aa4d3eef6831463bbe62ff12eb825693ff9cffcb7b809cf303f40dfa1f8014179b8fa34fd59c68a992e1f3cff4b7fb2b981c3bb3ccffd07fd3e7ee4e8486eed8f3fbce47d197d4cfefaea4aaee043e6a7e7e96beadff88760520a,
-  0x293eb46291248f7dcccec284bcfe17d5c2a027ef25ff383f9436c1bb4b9fcfdfe7fdf44eed79adfa2bfd49c54c1ddbde777e94ff6272b377762cfe995fa07fa75fdbdcf93dddb273be8d7ea67f7c7504309,
-  0x57d99027a9b8541c41bedce6713259ff046a315748f7cd9fe45da050ed2cbf3dff9d77995b8f343f443fa778796bb868faf3a7f497faf793a0bbb1e82be9dbf6ef3c3409,
-  0x82aea04f4c2ff03876fda4cb026d2a9f7e74b8bb8867cd27e39d8e4ee4abfcf1fe6cdd852e03fe7995fa17fd2bc28f1c027cde75fe92ff5df243f08,
-  0x660227d4d02510bca08c697d8ec8e2ae940fbd1a2c61c3e7e653f166bd2776f291f3adf98772973821f8667e85ff497063808,
-  0x568f810edb9406e2d7ebb634167495fdd7cfc30ea60ff0feb31a707bf275bf2f6df2907,
-  0x75009215a009c1c7cf7b7c2cee24fea3e011a000ee0e3e37bec46363506,
-  0x102]) Kq
-theorem audit338:plan338.Stamped 0 plan338.stop 17276794324457195452934730:=
- pq338_0
-def plan339:Page:=⟨52000,17068,310153,4,4,40819928,1293,48359,2841,23,6,785,644,10401⟩
-private theorem pq339_0:plan339.Stamped 0 10401 16895705060253511191187140:=
- Page.Stamped.run18 (angleRows [
-  0x6273f38ff9476a13297bf9fefcfdbd499af367f45bfa8f881633d3c5f4abfb0b9396b4677e833e9dff6ef3a38378e3fd187d4a7ef4e9478b4c47cf6fd27fd577f08eb2926a6bbe83be9afeb17f8cf654a75a9d0fa2cfa85fadafe53dc13dc2f7a46fa9bfaecfe6fde915d87a82fe97feac3ebf7ffb82537761ef44bf4ebf585f619fedc52d3b81df82479f513f5a7f633fe1c8b0bbb35aa96fea8feb9feca3fa3985c0e,
-  0x129f9b9fc8db3091bcb77cf9fe75dde54d79a8fa24fd37c2cb02c5f3b3f49bfaf3911a0f7a03fa70fdafcd8b8d79bffa28fa8efddfd1cf56bcf2fd24fd54ff04eac7c6a69be81fe997eb03f8b7634a769ef44bf4fff5abfc9bb7233b24f47d20fd4bfd747f34ef09eeecaa05fa5afaabfaf9fe83e0551dd9a21ffa70fabefb08ffae2555dd991f5faa33eb57ec67fc390570d,
-  0x117de583eff69627118f9abfc75b0c8dbcb07cf3fe6bdd054cf339f435fa4f829592aff39ff489fad78e9a8989f9fafa68fda3cc8d9aca4fde883ea23f757443f765e777e90bea8ff7ff534173533df7a5ffabcfe25d810ddcde383f43ff4f5f5a3fc8bb5aa3bb5af7a3bfa92fae4fe63dd939ddb07a54faa7faf6fe7ddfd24003b843faca897e9d3eb03ec23fdb876f0d,
-  0x9fbca6fdeed144ec837cce7e2ed744a8a8fcedfe61dc04ad4c7fd07fe8bdfe52def389f477fabb8c179bde7c7e987f6672e30729acfa18fa81fdcbd00edd979d5fa3bfa9efdf7d4105c2f3f1f4b3f56dfc3baea03b87bd0c7d3a7d66ff1fed28eee083e8d0fade8d7ea37eb83f97774667701ff05e963eaa7ebdbf9ef7e550c,
-  0x24e7eef67e140f4f98cfc43ac48da50be73bf2bed9276f307f40bfa0f7c9535e6e7e8cbf53f132c64ba7cf47d2cfec5e5270e3de843e9eff7073c32765399f469f531fbdba61f3b8bcf8fd29fd58ff0aeb486eeccaa7cd97d097d37fd647f1becec2ee6d5e8e7ea3beb83f96f724a0b,
-  0xb3fadf8a048493ee6e711352f7f853538b3132f9c1fc99b4499bcbb7cfd7e7ade4543cd77d14fe9fe1c52dbde77be947f5ff253271333f411f4e9fb6b9c1d3b0acfde8b3ea4bf7974940773243f79e9fa4cfaacfe0dd5d4ddc6a85be9c7eb23f8d765430b,
-  0xf55b0a83a43bedd663146f2d5f81b4e0d248be6cff20ec8246f2d1f3ddf9c7761514d17d0ffe98e104eed79d4fa49fd73c80c1dabcfffd36fed5e6864ee067e1cff79bbfa25fa8bfddbd1981dcd9e7bfe93feab3f82f55470a,
-  0xa77800118f6fb4f95055bcac7df7d2234bcd27e35d7e32de56be78bf33ee42a6a65be857f4870229770a8fce57d207eb2e3678ee0dbe28fef79f6fa65fd9fcc151dd88cfaa89fea33f75f434309,
-  0x1dab20128fdea046377ec9644157945fbcfa145d7995fc53ad865da52fe75bf2eedd2b76a62be82ff446fc2d770a9f5e6ffe8dff55f1641776c633e7ebe997f66f2d4109,
-  0x11a9e810ffba2067af98cc204c3eebe781373cc2fe1cd5838e89dfce47e52daa52eea5f7e803f3fef62e770c9f470fe8e3f54f133d08,
-  0x42890126f5b6047ac98801dd237f717358c39e5d3f076a21c76257f377f91f66953b10df5e803f3e6f23008,
-  0x1c2025c5990210ff52f06093a413ed965c1876962fc01a5c6dc10fda6eff226c72b07,
-  0xa80115a97813803f98763059dc31fd18ba834ee033e2cbeaf60e2a06,
-  0x102]) Kq
-theorem audit339:plan339.Stamped 0 plan339.stop 16895705060253511191187140:=
- pq339_0
-def plan340:Page:=⟨52000,17068,307199,5,5,40817028,1293,48359,2841,25,6,808,663,10401⟩
-private theorem pq340_0:plan340.Stamped 0 10401 15785401782735403259072712:=
- Page.Stamped.run18 (angleRows [
-  0x26bf37bf90b609212eff3ebf9bf7192b5e6bfe893f4b7002c65e77fe937f5b7182d133ff413f4dffb4b961b329c9fa2dfa8efdd5cf8e8d53dff49df553fbffa69e384dafd08fd357d607f11eb696e69ef45ff509f5adfc8bb3a3bbb6f27dfef537f5d3fcc7b8a6bbb11c2fa98feac7ebebfeb7b54776c5af4f5f589f613fe5c1a73bb60bdea5beb6bec6bfab8b500d,
-  0x25a3efe68c151e6bff1beb81925abe7abf336dc25073f7a68fe86bf476fa39058fe757e913f57f1335132bf401f4d1fb33941b31e707e89bea23f72f3a3c76a9e7fa47faa3fdf5d28fdd89adfa0afa64fabbfe1bd6135db4f7a29fa7ffad1fe3dd9125dcb5ef48bf52ff5cbfcb7b7a63b9b5af4bdf559f5edff9bca6800773695e9f7eb17ec27fcb82580d,
-  0x27fbcabfdeed004ebcd0fe2bd5e324ae7cef7e5ddaa4ac477ef421fa1b7a15979cbfa3cfd51c38a8def3eff4c3fb1b9218079b8fa1efa81fdc1cdce9daa77fe903ea77f7b7473f762697e80fe97beadbf857554d770af445f4f3f59bfc6fb12300077633d1ffd497d70ff2aedaa6001dd995e98beabbebdbfeb77560c,
-  0x5ec6e35096289f77f3a8b1e64bf0fea618694df9d1fca5b349c4c5fd037e7dddc4cde9c0fa33fd43c24b16980f9eefa59fd81c7ce426bbe85be9ebf6d73337770f3aff473f52ffbc7a2213bb1e9fbfa58fab1fe0bd4919dc057c221f3d0e7d3a7d647f17ebec4001db6b7bdea4feb87f94f6b4e0c,
-  0x2bc62505131fb9f9a04c982fc25a7055af389f923628e36403ef3f7f9d77396b536bf455fa6b8194b8bcf27d28febae365eeed7bd06fd39fed5e5e72ee6f4e77d18fd48feece808aeec3e7c4dbe653ef4a3f559fc07a7b1bb8367d6bde9d7eb23f8b75d4c0b,
-  0x1eb16130748efdbecb6287972fc09a48618977cdbfe3dd7a4cd2e3f3e1f9b37013b8f355f441fa4b7e96bb45abe76fe927f59f163c775bccdfd02fd367ecfe5688eec4d7c7e7de71be8abea2ff7473d627705df199cfa94feab3f8074d510a,
-  0x18d6580849fd4bc002420ff6b32689b7961fbeda1c6879a9fc65ad065cf79e4fcc5b6485da99efa16fd15be0b5d979d1fa41fd59c44c5dc297c5d7def3f9f4cbfb27932a3bb69e8b3ea2ff7373a380a,
-  0xa2af204a637b0118f0fb338f855a53fef467b1776437e66ff136ab2973de763f2c6d22171325f419fa0b78953b86efbd38df471fa978620bb99e7ffe997f63f233409,
-  0x7bab204a2d758118d8fb0b8b854279f763378a3b798bfc33a8879da51fe733f276ca2b7027f261be80bf3d6eb3977023f6de72be8e3f51f084508,
-  0x1640450a6c043e6df819eb7e1d087128fb8f9885dc97bfc19a6065d64dfe6fff21ec22b7704df6a807f3bee73108,
-  0x280210d0f0201df366d3093aac60b08748a7db6caa30e4b5fdffd1a32eec5dfde6fff206bc3207,
-  0x39004b7b1404ea817e021d1fdf693238c3b848f8cffaf3e732c07,
-  0x2ea81506000e004b111000ee2ad221506]) Kq
-theorem audit340:plan340.Stamped 0 plan340.stop 15785401782735403259072712:=
- pq340_0
-def plan341:Page:=⟨52000,17068,304246,6,6,40814128,1293,48359,2841,26,6,831,681,10401⟩
-private theorem pq341_0:plan341.Stamped 0 10401 15562881131513275857157164:=
- Page.Stamped.run18 (angleRows [
-  0x798efc31a746094ef9cffc9bb18944c6fd02fe79dd04c5387f467fa7f8213b3de7cbe96bf5f71b3003ff4f7a1bfa7dfdb5cc0fddaa783e8ffea6bf78f413f759ea05fa5ffab5fe0dd450ddad5e89be9efeb33f8cf5e47770a7c7e913ea53eb87f94f6a517765bd421f4bff557f5e9ff1ba2d000776327a77fac0fb05ff2df958003b82f7d655ea57eb63ec5ffab87670d,
-  0x1bcbf7e0bd2434c4fbe70bf216bd261301f3f5f9c3709335e6e3e8a7f4befe2c179e8fa52fd71c5cacd7bd097d3afed4e5864ed53aff46ff529fbb39f1fbb5bd3fbf4b1f55ffc0ba6a2b9a5e87fe9d7eb1ff8af5b4477629eafa3efa8ffaddfe4bd9d4c003b9997a59faa6faf0ffcdc954003bb615197deb07ec17fcb7d570c,
-  0x48b7db4c9c284b6fdfdd0e2a12ef9b4fc6fad490f79eefccfb6474277de359f441fa3f7c1c1bd3bdf495fac78896b5bcd1fd057d377ecee4e7ee6f1cefa30fa8efdcfce901dade9f5fa51faaafdfbd2914003bb4bd0c7d37fd617f11eb0a4001dd84efebd1bfd44fd6c7f22ecac2001dd995e977eaa3ebc3ff371560c,
-  0xbda1c80128adfdeecf82a3cd2fe2bd58328b27cf17e5dda44ad4d07d0afe87de452cbcea7d20feaae185ae4663e807e99bf647233a76938bf451f50ffb8b9b1f3b99e9edfa4afaa4fdf3d1d19dc017d9b7a11fa69fabdfe1bd5564003bb6b7a8efea2feb63f90f63570b,
-  0x2497700d8e8fb1d8c055a527eefe7017532df87f510b12adf3adf94f6512b5329f417f9fb7594b6f4e4fd1c7ea3e0e5ee137ef3cfbfd2ffec2e3c82eeb5ef43ff501fb77991dbbb6327ede797e90fea7bf7a74358776175f55e9abeaf7f85f53490b,
-  0x1426e3021ebce20086f26df73b318d1e61ff0969818251fe727f246c225130ff401f9d77213394df7d17fe9be0256ee0c17cf77d2bfebbe327aeec42fda6cbe85fe9e7f6bf2e52776c5e917ea7bf79741390a,
-  0x75dae033d63c1c10243f6f72b09a976fc09a3458bcddfe3dd7234c97af9f5fcd9b74a1ddaf367f44bfa4f7d9a3b836f89efa5dfe793e93bf5af145c776ca867e9e7f6af2b3509,
-  0x94fc02665d94057a997f01c433ed6648132597efb68215679adfc65ac46ddda5b3e7a7f316d62f77093f3cd3fd0dfe8bdea80eed9e79fe93bf597113609,
-  0x1a0025457702533bd008c7afd99c722ad2a7f79f3b8bb9915f99ffc4ba9ca9dc95ef9ddfcb1b38b5dc2d7d66abe86ff446f13f08,
-  0x4f8090556009462e90237b098a429da503eebe6a1b77531ff8674e8f3bb2773f2aec92008,
-  0x68011669b810fbb7606edeb7e180e7712cfb8f9746dc017da63ff0a6962b07,
-  0x2a010b28881017f9b967449dc477d31bb234ee0efe34beb6e0b2a06,
-  0x200000000d04]) Kq
-theorem audit341:plan341.Stamped 0 plan341.stop 15562881131513275857157164:=
- pq341_0
-def plan342:Page:=⟨52000,17068,301292,7,7,40811228,1293,48359,2841,28,6,854,700,10401⟩
-private theorem pq342_0:plan342.Stamped 0 10401 14554893480235389280841856:=
- Page.Stamped.run18 (angleRows [
-  0x507ee8e5d14463bf09690156f4e77e47d7438d4c97d027e73dba526bce47d197e99df45ad191f9f7fa5afd73c48e03de87fe9f3f6af282f354f4fd21fd4d7eede7478eda7a83be98fead7f81f4a46771bd517fd407d66ff16eb090eec4f7a4dfa99fae2ffed9530003b818fa2abeb2f4d1f561f5ebfedb83a00077303dea27eb2fec2bfab7a580d,
-  0x2f703280531eff2fff81343128f383f8f3590c8985f9f9fcd5b58998f37bf453fa477a1632f3dbf4a5facb869684db7d0bfd3afecfe466ee69e787e8f3ea53f7473642770bd03fd2efd587efee8e88eedaaa28fa7afac8fe25d5520003b824f82b5f5e91fea53eb7bffb626f000ee093e64a9afeacbebd7fd36e610c,
-  0xf7b5f9083116efbef9ec55af369f8c7548e325e3e7bbf30ece2849b1fa1ffd13bb89c207d5e78fe927f567083b7357a0efa6efd93c7ccdcd3de8d3ea3bf71f3237770bcfffd2b7d557efae8688001dd9b2887e9d3eb0ff86f5252000eec68ff7dea57eb77ffb60550b,
-  0x9f5e7033d9dc68104aefde8ce02ac493e69bf12ea02634b57cf17e57d8e5014fef1a5fa15fd03b9ce1cd2dff3b3f481fa93819e3b5bde817e99bf61f1a38775af7a2cfa87fdbdcb8ec003bb0ecf9e7dfe93fea93f7af405f000eed92897e9d7eb0bf86750510b,
-  0xa4d74c118eefb1789455a52feece641767997fc33a586dbd3abf9375f8e3b5333f415f9e37016bb2f39df46ffa777e98bac997f9fcfa5efd7bc54f8003b84ef8a9fb4e2fd127d407ed8e54d4001dd9aa943ea93f79f3d420a,
-  0x1f2a38110cb7c061aff5df0a0984e3ee4e5714261ff0668c157694df9c9fc85ad8adc4c67cfffe6fdb454e1e70fe8bbf4aef72e000ee177ed79f2fa56fd6dc413ddc01fd8a89bea03f6b727430a,
-  0x2b527021e169c0d8befac580c5524bf6e7250a12eff7fb408ab8f377f8df570ebb25ffe7d3f336d22c7700bf6ca4fde893f476f145776cde7d7e95bf5a70d3909,
-  0x15d040266958e0554bbe2087b4f8f021cf2cff7c33b0e38f35bf8af528ebb80df9ef3d1f973659abbb0fff26efe893f456ed4008,
-  0xdd012caba01133bbc06ec7d7d95c5a32e8aafde2cd432ed799ffc3fa6c81dc10fcde7a3f2cec63308,
-  0xb301242ac0111ab9206e1c9f60b0e8bb9287f74b2f0cbb82af867bf0de942c07,
-  0x84011ae9c8138ffb660eeab6e0d0a77061f2e66551d07,
-  0x17010024e813b88d4102bb81c3c52556ff06,
-  0x2]) Kq
-theorem audit342:plan342.Stamped 0 plan342.stop 14554893480235389280841856:=
- pq342_0
-def plan343:Page:=⟨52000,17068,299815,8,8,40808328,1293,48359,2841,28,6,854,700,10401⟩
-private theorem pq343_0:plan343.Stamped 0 10401 15203591008694800601205456:=
- Page.Stamped.run18 (angleRows [
-  0x1a4ffee7e5c176798ffc25a446c2adf3a3f9275e123265be823f3b6df286539bf46ffa777e9519ef3fbf4bffafb8b189bc723e89fea0bf6d72b3c768663ef497f543fbcf9f213b0f50c7d367d5e7f08e9c86ee6abd1d7d44fd6a7f1beb892001ddad5417f7aa2faeaffada560003bb607a73fabafafdff2dd154003bb313dea53eb53ec47fa37f5b0d,
-  0x12bfb7d938518f7f97ffc09a189428df387f8f759922def3f9f9b76c1080efa79c2fa2dfd2bbdce85e7cfe95ff5bf112b744df7d0f7d3dfed4e4e78e69e7abe913ea6ff76f3a42761ea10fa65fab6fe09d2d0c003b853c3f7a82facffe2fd6544003bb63204fa52fa9dfae5ffad9984003b98dea9dbeaefebf7fc372570c,
-  0x917fb5b90050f2ddf7db3d8c0f36bf8cb550cb45efe7c7f31ed02829b6fa23fd19bc09dcdef3d3f49dfac3859a39a9b4fa15fa73fd9dc88f9cd3cf0fd1e7d4a7ee8e6c84001dc3d411f4bdf563fbffa3a780077087f09a7dea2bfa7cfacafe27d59b8003bb66f3dea7beb97feb644f0b,
-  0x4e2f101af66b1884a95cfbcf9bc584d37e26d402c017eaf3c9f9676415b5355f433fa137514bb4f3bdf48bfaa38318bb1ef419f4d9fb238e9a800733c75fe8d3ea37f71f324c000eec3e7ede803e95feaaff7d74461776cd3de9fbeb2bf89754410b,
-  0xa3f73410f61f110402cfbca57dd8cc64ed4cbfe19d2c3215ef9d8fc9db0091c4cefd077e7bdc654e29d3fa3cfd43c00b1dc3d405f4c9fb078c9a37003f0b5f9ef457f50dfb77972abbb66a817e967eaabf7c741480a,
-  0x3853d022096dc0dbd72c2214c4dbee46561678c3fe0cd1830e5395f9135c0db9190fa03fce5b70a9da79c8fa32fd33be8c5dd867fb193f9f9fa5bfd75c4d45dc08fcca8b7ea1bf6df2b430a,
-  0x1228e012745a0042ae5ff055edb6480952eff7fb408b384ffe6f7f1c6af28737983f9f7fcd1b50bddc06fc3afcf37bf453fa477a283b819fb6a7efe96ff5c7104409,
-  0x3b3e00999361c14a2ded035ed2639097259bef8675197692ff9affc59a94addc097d5e7aff2fecd3377041f65e8a3f476ef3508,
-  0xd0012a2b581296dd904763dbec962a1976f2a9f783348f3b991df9a0fc41a70b9dd9a7abf2dec72308,
-  0x520090b5380889dc40370dffafd8685dc10fd283f7472e943b82cfb5f0de952407,
-  0x740117a97013b3ded684b95a30484bb82ef8e56541c07,
-  0x30100247013b8713e02bb81c3c4c54cff06,
-  0x2]) Kq
-theorem audit343:plan343.Stamped 0 plan343.stop 15203591008694800601205456:=
- pq343_0
-def plan344:Page:=⟨52000,17068,298338,9,9,40805428,1293,48359,2841,28,6,968,793,10401⟩
-private theorem pq344_0:plan344.Stamped 0 10401 16467691777439989243689456:=
- Page.Stamped.run18 (angleRows [
-  0x1bcbb7dfdd0034d79c6fc81ad4708cb7d047e76dbe4cb5e75be8fbf51f012e657a0cfa6cfd91c78bccf1dffa3bfa93fdcfcd8f5d85e83be98fead7f8174a437734f51b7d437d697f19eb690001dcd2f7a5afaa4faebff8da960003b9855fea8cbef57ff605fe1bbb2000776c357aa7beb77ec67f9b835c0b,
-  0x3d92c5610de58bef66731a1e6dbf19eaa19130ff3f7f9af6b1334f393f467fa6b7d1685e807e98ff607182c7653a9f463f517fb87989f3bb4bde96beabbf7ef463c000eed6f1dbfbd3f7d667f15eaeb0001dd9b6a05fa53fa9efae6ffcd9d90003bb36b791bfdeb03ec07fc3755f0b,
-  0xf5ef0c042299f76b320ab5e697f1269f1c6de5dfe7b7f306ce2d6de377f451fa4379973ad321f3edf4b3fae3891ebb87bd13fd41fedae586eeeca9fafa52faa7fdefd0510003b98d7f8f44bf4eff58bfc43aa30000776d65e95bea7feb97feb64580a,
-  0x317ff58f020ab49b7dc7caa2e01febcc9fe15d2652def3bdf953620fbb7a6b7e86ff436eb307060be7abe93ff5870c39773537bf43bf4f5fb4f932100077065f111f679f0fa49fa9ffde3cf5b8003bb61e8a7e9e3eb13f86f515309,
-  0x16f5e009522f78208f7db3c8a264c07e06d0e2ad2a9f39ff91f5d13b8f33ff41ff9f37196bbb2f3bbf489faa3829abb82df88af9ef425f4e3fb3390aa800776c5e92bea7bf777394409,
-  0x47d570252cbb00820bf67b1a099e5b7efae7a1876283f37ff8eb58153b263fe80bf38edb2c7704df4f3a1f473fa7f7f21000776dbc84fe9c3f64f1d4408,
-  0x5d0119699812875bf040ebfb118884c958fbc99b055c79aefc59a9475dd92fff3e9f99b69183b83bf9bde8dff4d6f93808,
-  0x700436a18043bad2819eb860f0870a17dd2cbc30ec46be677f0ee9a2a770a1f9e7cbf30ecc3107,
-  0xa70810cbb1006556bf40ae017e92bfb7d938a1dd8a0fa66bf0be912f06,
-  0x2c405ca5ad20ceea7779031dc087dadae421f06,
-  0x400000003780c3400472ff05]) Kq
-theorem audit344:plan344.Stamped 0 plan344.stop 16467691777439989243689456:=
- pq344_0
-def plan345:Page:=⟨52000,17068,296861,10,10,40802528,1293,48359,2841,28,8,1139,467,10401⟩
-private theorem pq345_0:plan345.Stamped 0 10401 17488059822579193412655896:=
- Page.Stamped.run18 (angleRows [
-  0xc6cfd9bcb02a233f73f3f89a547efe6a114637fe60ff126be2548a7cd7fe47dae48d287f3aff99f7713852f8dff96ef9fafd07c0908994fa1bfd39c509589afcdc7d1c7eb3e486c5e763e94ff63f322a3797ef9f6fa6bfdb5cfcedc799efa11fa81fdd7d2cf5ddbd377f455f52dfbefab223b4f3aff485f553fc27b020bbb5311f3e3f4aff575fc5bb4a8bbac9a3fa09fa6cfacafe47dc549dc1ffd8fbf8defd0ffd3f7d6cff2eef2dceedb277bef523f5cffce3c025800776c7a953eaa7ebebfa27875413,
-  0xf5070a038bafb05914483fbedce6f13793afbd3a4c5cf2ddf84f590c2f339f8e3668ca4bfe71bf2cee424695bf9ebfcefbe89cf309f41bfa47861401afa493e6a7e8aff54f1d4472f395f48ffaff96173b796ff9e9fa60fda5ce8f9d9ef40bf4f1fb93a31a3b8f35ff441f51bfbd3a8a0bbb6f4e5fd1c7d50ff03eb88eee117e2abecbdfcf37d277d59ff11ecadaeec3dfd6f409f4cbf587fc77b6ab800770a1f37a893ea03eb67f967766012,
-  0x290dfc04133f59f18890717da2cba26f243f757420b802fbcac7e02d484ec737cc4fe29d824a91af9b4fc97b6891148f9dbfcd5bc495bcb9fcfffe86e08546447e667e87bf4ff1636709d7cde7d1dfeb5e4c70ee15ff9dcfa56fd95cd0f1d9ef3f3f4ddfb73a09a3b84cf8baf92dfbd0a7d427eede9abeee07becbd187d4c7efdeae8a001ddb47b3e947eacbf87f624e10,
-  0x5359d021ff7880c3b7d4ac362430fec4e4b124837dbfce828281f7bf4b899e5d3f0c6b518104f9a2fc7bb408da4d7e72ff2eee7277083f7961f9f0fcf5bf0eddd7989fa11fd29c38c5daf35bf45ffab38f983b853f8a7fce77d257ec1e5c96eec49fd1effa63fda9ced00003bb1e85fea0ff75f493f0f,
-  0xd1b021e6bc811b5714094ab01823d6ec6e0e8eafb5198851251f76f440a12bdf81f540abaf31df8b7620eba483e6e7f27edd287253be783f376f3297745dfe80ff44f072d77049f143f288bf517183d770d3f274be92bf5f72a3d0e,
-  0xc002750089154c08b2b4c04a137a410407d52c4224c667d90ca02a90efb8d9e051d28ff7d34d8c39e5ebf0eeb81c7710af9a7fc83b4cadc127c587d9cffcc3ba8e5dc397c5f3e80bf42f013b0d,
-  0x14012c80411a50044358402396e681299e0a047159f5db1e0b38797dafcce2eeef25ff783460fb822f8c1f964fc19ab0d9dda69bf1decb1f0b,
-  0x1cc04f80115aaf01397b6bc1944ef882388afab589c59c0d7c6a7d97caa4cee213e4b7eece822a0a,
-  0xa804c2010869a0139215d419dcc5b4214ee0abe7adc81a09,
-  0x2]) Kq
-theorem audit345:plan345.Stamped 0 plan345.stop 17488059822579193412655896:=
- pq345_0
-def plan346:Page:=⟨52000,17068,295384,11,11,40799628,1293,48359,2841,28,9,1047,515,10401⟩
-private theorem pq346_0:plan346.Stamped 0 10401 18509195797947727058565585:=
- Page.Stamped.run18 (angleRows [
-  0xc0fb2d99849211f73f478a3ca37e00d662ec65fcbefe2bda24a20bf35bf9477591a4e7e763f3970224259fe7fbf48716255323f443faab94130f36ff481fb0b9c14bb4aafced7d2e7ed7e8c76e797bf9fafa76fdd5d4cf1d9e677e85fea37f7e75e3f776bcdefd197d517f0bed288ee6f79dafa4afab6fe35dc921dd8b0fb79f5fa61fac8fe4fded55ddb6a853e9e3eb63f99f8347000eed8757e8dbea53ebbbfa0f8b5d11,
-  0x1abea86331217df6533209241bee6e8e144a27dffd6228c64fcbdfe2ada04a207f357f9437511a4dfe75bf38f01246f2cdf3fbfa3f8b153b7990fa20fd53ca0b9af36df47ffb079c16392a9f3b3f4b7fb5ba31cbba2f3f3f3f4ebfbaba99ebbb3cce7d0b7d467efbebc86ee17fe343ef379f463f545fc2fb4afbb830fb2783e933ead7f8cf7250776cccffde9b3eb3ff9577c4910,
-  0x4fdbea0819fea763112177f64b3189081fdcbd1a26f285f7f7580bb7979fc53b3c69901f9aafc9fba895de4dbe757f387012b6964f9fcfd1dc549dc3f7e63fe87bf54f273776bcdafd1f7ec0e6e60ee11fef2a7f3b1f4b5fb5ba2a7b801f87afa5e3e7e3e9d3f74f52587708df1e863ea2ff7df5e4177031f65e8fbeaabf87f6a450f,
-  0x4bda9023eaf981064fa978bc485c7d8fcc224203f72b4609a503efe6af146317e5e3f13ece255e6a3f276e919749a7cea7e6fe0050e4b1fcfdfe8de2852ee798dfa1dfd51c9cc1c0a7c4a3e6d3e8f7f6073747770bff0ed7d2cfed5e8a78ee0b3ec643e823e9f7f777544e0e,
-  0x19a90044a5a6023def881061fa938b8485b7d8dcc0241fff7234509a4fbefd6ae14630fe5dbf136cd2570fef9a7fc99ba09ddd265f3a5f9bb7f96392c3f3f3fa338a14bb87cfb50e7ea7e4c5eeec61fde71fe923f62f38420d,
-  0x3280415a8a04485a4023d2f7813d46c580e2cfec5e5e1247efdc6d1228e93cfbf3ab461dbcba7e25d983ce8fcf9a5fc97b9ca1c047c4efd9d1fcdbbfce5dc2efc5e7e823f49f163b0c,
-  0xe8098a020854102236d0811e37b0082dfd44c5424e2c7ec4e5d1670fafb89a205dd275f7df560c381ef8c5f972fc47b2cd9dda6dff2a6ea1f0b,
-  0x5804c10102e9f0111367809ceebd40cef5071405b8aefb0f96c59c1b7c7c7dc2d0c4cee287e547f01eb02a0a,
-  0xf012f00407a740442d9b0273aef4033855fa7f89859c037decbe601b09,
-  0x2190080124409c009c20cee095240a08]) Kq
-theorem audit346:plan346.Stamped 0 plan346.stop 18509195797947727058565585:=
- pq346_0
-def plan347:Page:=⟨52000,17068,277661,12,12,40796728,1293,48359,2841,29,8,1139,560,10401⟩
-private theorem pq347_0:plan347.Stamped 0 10401 16794700337044698109823504:=
- Page.Stamped.run18 (angleRows [
-  0x9efacd8ac483cfed66601313bfbcfa344d4bd7e1ad642c233f363f9176911b4a97cf0fe6cddc4e7985fa0bfd1bc18a079b2fa31fd57c6ca5c2c1f3b7f4a5fb17971c3b3cc5fcfffd387edce7c7eeec507e6cbe883ea2ff78f4d4e776def3abf47df549fc13ad253b8f4fafd2d7d5d7f14eca86ee0b7e22be8d87d09fd39fd677f24ee0daeedb2bd457d70ff32ef27add854f85e957eaa3ebdffa0f835610,
-  0xa1f7a011eb1e290763c3ed565e1549cfde5d1628de5e3f0c6b11a117f9affc89b448da543e77ff356ed27260fe82bf4670525325ff363f461faab8d9b3b7bcecfd28fec4e5a66e4627e7fbe9bff6df3e3a7729b0fa1ffa8bfde1d30fddc157c2d1f3a9f47bf547fc0facae3b812f8697d54b3f573fc53b2a8800776ca88be9f7eb53f93f71500f,
-  0x14b65409432f302097fac389c498edfb4f97455e4dfef1e8a173cbb7e16d6030bcd6fe43da032c53be77bf34eec2670f9f982fa08fd17c14ddcbcd7fd177ea9e345ceed2bbf3b1f4a1fb0f969fbb8988f9fdfa6efdb5cf4f9dc067ccd0f7d457eefe9884001dd9bde927eaabf8375a460e,
-  0x20a580450d9202509bc608253eaf625120ebfb4b96c4de4d7ef0e88176f2e9f857578d3889fcd67e41d9e4eede537e773f346eb2e773cc07d03fe8ae0860ee12cf9aefa2dfd51c64f1dc037db2c3f3aff49ffb0b9628000776c67be833e9dff6ff3e4c0d,
-  0x142020dd2802276c7812835e1047ab788c1c3a3ed1e591374997ddfd0e30ede5cbf09ead1e7111f9aafc81b389dda52fe76ff33eeb2b7763f3e5fbe81bf44f033d770aff2703e8e3f56f1b3d0c,
-  0x9c0105a920113363008815de0311df567108931cbf6872c0aba4c3eef68618725c3f096ac19770fbf21ff351f8fb669d3b857f9e7a7f376ed300b,
-  0x4b808234800895b12043feee01bbd56c3e16e8e3fb3d95861dd25df773420e3b854fa60ff0deaf2c0a,
-  0x244040ca3804e48d860674fcbb210eef54f0e87bb84efad5e5a1c09,
-  0x460080d43009c65a960cee535810a08,
-  0x2]) Kq
-theorem audit347:plan347.Stamped 0 plan347.stop 16794700337044698109823504:=
- pq347_0
-def plan348:Page:=⟨52000,17068,259938,13,14,40790928,1293,48359,2841,31,6,1192,587,10401⟩
-private theorem pq348_0:plan348.Stamped 0 10401 14731958522752650011757792:=
- Page.Stamped.run18 (angleRows [
-  0x37ac57dc287b5d8d82496ffbdd9a8553cd7fe24d2c34cf4f37e53d763ac7bd0b7e7bdb6420befde903f4f6f62a11aefa0bfa65fd79c38ddcd57a31fa86fdafc8cd5d87af4a7f547fbbf9a9c000770aa24fa72fabdfe09d1538003b9adebdea37eb53ff3544f000eec317d17bdea9beba7fd3615dee0cdf5b56a7bfabdfafcf964e1b36cffee334aa9cfad8fb11f924c18b77ff0f,
-  0x104b5206d57efa83b5ed66340c6f7bd99a43da9adfc47a54645e797f296ba1b09adfa15fcf5b689ddaa77be8fff4eef52f709adfa0afa64fd77c34eddda3de8c3ea17f6b7223b7766f3de94bea8bf7773541ee37aa23fa71fabcf914b981f45ffee117e8d5fa6487f51bf5a7f301dfd6a7fe001dc6c55eab7ebb7fc3614a0e,
-  0x1255240880da70305ff7abb7cc5d88ffdaac642c4b5fdebcce2a134f9acfc43a4c90127d5e78ff286b92b35359f429f9e76c953bb4f3bbf47dfa737a9abb9af5047d31febae1a6e001dc0d7d6bde8bfea13f6af2256000eedb4ae7d7a51faa1fddbcd15fb8387c1461f7ac1f90cb583746ff0d,
-  0xccf0223aa3010feb4806d56af883b5ed46310c25a7ef4e661571e6abf106921d768b97cf17e4fd7058eca6abe84bf3bed82e000eecbcee7d1efe9bde880001dc273e3d3ede81fe98bf5d70c5eeed87a3afa8bf8d4996cf23ff0c,
-  0x5a02658091550c087dda203051f7ab17bc5d88d7da6c5e2cede59fef3e641e776bcd47e1ed2248eed3cf07e4ed6e4aeec3a7c6bfde6a7e847f3b6d752000ee07be69e917f4fef5410b,
-  0x5002630090d4fc087c59f036aab7b41dddeb478b445dd164fbcb98c74003b83ffa9a6fc3ba40e4003bb65f29eb9230a,
-  0x8804c20120a9e013a7ad9c0876aa57a82c003baf687158e3b80dfb2f6e652009,
-  0x74040097c04e3f5390677678d9a0d77085f6af5ee1d08,
-  0x8000000068002c0000ff07]) Kq
-theorem audit348:plan348.Stamped 0 plan348.stop 14731958522752650011757792:=
- pq348_0
-def plan349:Page:=⟨52000,17068,224492,15,16,40785128,1293,48359,2841,35,8,1108,454,10401⟩
-private theorem pq349_0:plan349.Stamped 0 10401 10881098392572960370316800:=
- Page.Stamped.run18 (angleRows [
-  0x21eae010d8b3c06f47eeb838aefabb82448f64f1a8424a7ee265b144573ef7e7d155e62ff0ae9b19625ff36bf8e35a9312b9f3b7f95f6692816fa309f3fdf9cf719abac9a7cd57d0efe8ddec76ec2b7f399f475fa93841dbbb45ffe7afe953f5d71840000ed9ef411f4dbfb3793210007711bffa23fa83fdbfcd128003b80cfb181f239f7bd1dfd4c7eefe80e4001ddb69e957eaaff7f74b46000eecdbc883e9cfeb0ff887565513,
-  0x75008bf4ec08b6b0404a036fc1150afa0231a7f5f3110a8887dafc9626d28df773370bb7977fc0ba3868c8d7cd1fe29d544ced293f397f92b6195bb92e7f3dff99f6d16bbb3ccd7d087e82ddc66ee537bf45dfa6b8017bb9bd3bbf493fac3889a800770bbf183f5e7efe98bf62f205c000eed8a9e7f6bf2e31000ee0f3f34f27dea5ff76f3c5112,
-  0xb402610086b4640891ac804386d281926bbc06d58f078387b7d99c7226e92ffb9397c61bcb17df3d0034ea643f0d69e1a709afcdd7e3cd7050eeaf3bff96f6811bbb3de807f3bee528000ee14fe79aefa21fd21be52c003b831f988f7f53f0a3b000eedb47ffe98bf6171c4111,
-  0x9c0497010267a010d551008bfb1404426e301949bf4067b0589c21d22ff6d7278c3b4a67de1ce436eea5f3f04e911e776241f351f8b756973bb4a77ce7fe4dd8c5eee08bec83fd9f3fcd7b7101b801fb1aff7a883f466f34310,
-  0x68013340440a44044dd6d021d56b40dd4baf20437ad585029c3f7ecfe3e17709afdcecc630ee7968fbf1a1081dc07fc477c887ccafe1ed4294001dc317da73ff24ebf3a0e,
-  0xd404a3010567f010eb53409cc8b240cea2373021ddea8e000f77638bec4e2c1d000ee21fe477edd65335770adf2f967b1d0d,
-  0x3a8080136009c4ca580ce52d750676795b409777a6d7a83ddc237cc0e201b0c,
-  0x43010025701384342019dc7faac14ee0c3e73da21a0b,
-  0x9a034080090204e004cc060a,
-  0x5]) Kq
-theorem audit349:plan349.Stamped 0 plan349.stop 10881098392572960370316800:=
- pq349_0
-def plan350:Page:=⟨52000,17068,212677,17,18,40779328,1293,48359,2841,38,8,1169,575,10401⟩
-private theorem pq350_0:plan350.Stamped 0 10401 10167718326324004397157584:=
- Page.Stamped.run18 (angleRows [
-  0x1b50b0229ab481282db6046f556fc050807d99c5e26d28df7532f0b9e60ff03e871809d7cdc7e33d54482f3cff96f648dbb8f345f423f9f77218bbb458fef46dfa737d9a800776af3ebf4b1fadf882080077071f5957fa863e9dbf67f235c000ee0c7edac8e7ea47f72f3351000ee6c5e98beac7f7ef44450f,
-  0x4a8086541c08a3acc04a056d011aa95f60747f7d97c5a2809bef289f74b2e93bb1f5f303f8174314b8f36df8cb548eb82dff3cdf9676414bb89a0fa10fcf9b8cb8003bb4f399f46bfa6f7da00007761d7e664fe7d3e95ff5b7105c000ee04fe183f1e89fe9fff6a7245d0e,
-  0x100491010ba820114158c087fdb20300df7aa17d05d8fbfb2b8b055c283f7432d8c3bb797ffc09a1089dd64dbe6d7f18ea82f77011f3de793f2c6c735000eec64fc99fde83bf3dee24d000ee157edbde903f506fc450d,
-  0x2300429a02044e560021f96bc0daa6df20770f9fb278a85dda4ffee765a1b000ee797dfc05a0cac003b847f8bcf934f9b3fc5fa9d54003bb6de7cbf2fec9330c,
-  0x22004259fa044cd5d0271f36b41dddea5df00f773d90c5020ee09be93dfb99960b1dc0efcdf05e86230b,
-  0x21004219f404e4ad5a067767b5ab0d000eea917b85c003b880facee2c270a,
-  0x10024001383b3d819dc92aae14ee187e83db01a09,
-  0x5c008f60cee1b4ff0a08,
-  0x200000207]) Kq
-theorem audit350:plan350.Stamped 0 plan350.stop 10167718326324004397157584:=
- pq350_0
-def plan351:Page:=⟨52000,17068,200861,19,20,40773528,1293,48359,2841,40,8,1261,723,10401⟩
-private theorem pq351_0:plan351.Stamped 0 10401 10251181555352417735989648:=
- Page.Stamped.run18 (angleRows [
-  0x3440493aa204a196d411bd6ec0c14132fb7d91c51900fbe01cfc34e5e717f1d6ab1e775bde7fbf356d0297735e72be8c3f49ef135000ee04fe979fcfa5bfd6dc313c003b820f873fa47fe5d7e737e8a3ea03f6af2487eec3ffc2f7aa9f8e4a17a73aff0c,
-  0x16804269ea045a56d027a4f72c1cf6130c0434a47dd1cac2eecf329f847450fbba79d4fc8fad488003bb3cd07d067e75db27c001dc28fc57fc87fde75fe8eff4e6f86a000eec30fcd5e9bff62715450b,
-  0x10c02275160266a5870572817841dd906fb338a465ddbcaefde2cc844ee2697f106961e000ee09be243ef79e3fca7afd3c003bb139f1e89bf43ee43f0b,
-  0x2b80473a6c043cad001b81ffbd59bea36ee91efb5b8e470003ba2e1f7cf39140007701bf0f3f1f1bea53c0a,
-  0xc404009a804e4b553067721d6dc2ddd8d6fae181c74003b84df8cbfae6e4e3709,
-  0xbc02e154f8066e007e5bd6f1977021f69e5d51d08,
-  0x5c009140cee365250a07,
-  0x100000000d06,
-  0x3]) Kq
-theorem audit351:plan351.Stamped 0 plan351.stop 10251181555352417735989648:=
- pq351_0
-def plan352:Page:=⟨52000,17068,189046,21,24,40761928,1293,48359,2841,42,8,1011,671,9003⟩
-private theorem pq352_0:plan352.Stamped 0 9003 10348301462160237065669664:=
- Page.Stamped.run18 (angleRows [
-  0xe202205020266357405533b9e08dec66190a2f75b2b05032faf33bf8534414bad79dbfc93ac889db5353f423f9db6b1800077179dffa3ffd39bd0fbb84d97d077d33fc7853af7877ff6db190fa8dfea2fe422cdb5c97ffb9b33d7ab2f8bc8d7cf3bff0d,
-  0x5c04bd0121a9f010ffb4806961bec0ad7b658e03192f3f7db380c3bb148f9bdfc5fa78b9dc7a7dbf306c523000ee29c4fa28fd13b94efb838fb64ffe9f7fa54f93ccd56f02ffee137f0a33fa84f8f4a96971cff0c,
-  0x1bc043ea0204316b981a995ce0473d8bc3018edef7572a89bbb5e673f09e8724775af3b5f92359130007703df637be351f421f9d76aacf706df6c7a4bf8d09751ef7ff0c,
-  0x5004bb012129e8133f6d182bb560bea16e56c71c058007725e3efae6f28ee1a3e353ef379f1e14e2fd3bfe001ddb1b9f4817f346c83e0b,
-  0xd8021e4ff02661d7205777a637343ddcf62b0b880007709bf7bdd4ca85fdc32fc68fd78b88b0f68bff0a,
-  0x9008012e409c82a760cee3f2d085800772afdf418000ee12becdfe3d2909,
-  0x11a809c3a9fa0cee30ab8058007704df6a1dd42809,
-  0xf01e04e004b706000ee4dd451508,
-  0x2000e004781107]) Kq
-theorem audit352:plan352.Stamped 0 plan352.stop 10348301462160237065669664:=
- pq352_0
-def plan353:Page:=⟨52000,17068,189046,25,28,40750328,1293,48359,2841,47,10,960,1084,7562⟩
-private theorem pq353_0:plan353.Stamped 0 7562 11897043629965310737588480:=
- Page.Stamped.run18 (angleRows [
-  0x37008f151409e96dd90748dfdb1c8828e00febcc97e15d285aee6f2f3f3dff98b681980077063f127f164f9d0fa39fd3fbfd98003bb0e5f328abea0bf6bf274f08,
-  0x458092156409e9f5e707005f4957dbec9e48ee2677f0fe9b1e000ee0abe7bcfc7e6adac80001dc0b7db1e93ff56f074208,
-  0x14e0253d6c026f53efa853b7939fb9596079dd649fe6a7f146a32f000ee03be1cbe363ea84ff3dee05907,
-  0x6100b97b5f819c0afc5cfd5fc044cee4a3fdd6cc43aee00fe1cbec72bf1f6af3e07,
-  0x136c09d9a563c25dcf5bb0708000770e3f2f8e712807,
-  0x1c169e60cee39ed005800770e3f6c86222806,
-  0x2c02e1950b06000ee1c3e8a5bb2506,
-  0x3807004ee37d2f0a05]) Kq
-theorem audit353:plan353.Stamped 0 plan353.stop 11897043629965310737588480:=
- pq353_0
-def plan354:Page:=⟨52000,17068,189046,29,32,40738728,1293,48359,2841,46,10,977,1279,6519⟩
-private theorem pq354_0:plan354.Stamped 0 6519 16346329077767002779282100:=
- Page.Stamped.run18 (angleRows [
-  0x4180981610098e6fb0f89455d900f989fc1fa44a5dd9e62be7fff38edd33000ee15be9e7cbe963f5cf154d000ee057edb1017dea9ff7b7405507,
-  0xcc014f7b6008912fb5990c51d8927cd47e29d4c54001dc79a5fa16fd09bb0f0003b804f85af8867d5e9dff67f225f07,
-  0xc286012945d9047025f793afb9b974ac003bb4a37ce2fe41d7075dc27fc57fc7a3df8f8ab4fefdff06,
-  0x36023ad460276f556fe873b9e57fef667620000ee107eda7d7f31ece3d06,
-  0x710172cabc833bb1b7f5fb0f0e8007705ff6483e66ff0c6924806,
-  0x4bc02771d56982ddc0cfc4ffcdbe442b05,
-  0xe0f4fe06000ee25be9bdda2505]) Kq
-theorem audit354:plan354.Stamped 0 plan354.stop 16346329077767002779282100:=
- pq354_0
-def plan355:Page:=⟨52000,17068,190523,33,40,40715528,1293,48359,2841,50,9,722,1067,5774⟩
-private theorem pq355_0:plan355.Stamped 0 5774 17549629517751912458796024:=
- Page.Stamped.run18 (angleRows [
-  0x800118159c0caeb800159e5ffefb66a1b7765e7bbf2aeb725000ee69e7a3e913f4eef141000eec2afd8edf93bfbde8dbea1ff6a71d75ee09fe153f1a7a84fac6f954d9e341ff08,
-  0xb4d70220567c0c0afdeb4789865da9a6fc31a1875dd8f7a0cfcddb30a400376147e28be3d7ebd01fd2dfeb0e00dddc10fdb31eaa4f8e8a37572cff08,
-  0x200236d210213cba008e5ee6e490e7735e72bf1b69f25ee133e293e79c8fa28f934c942edeffee0c7f6cdef78c49164f12ff08,
-  0x3b80812f97358849cf5c6fe063b810fa97bfbe79a0bbb846fabcf5fc604794b5afff76183ed8f78b08751ef3ff07,
-  0x3a678138fcb340eeed59fc4622001dc79a3fc2ba0cb0003b807f85cfb65f3b6ce4307,
-  0xc023351b027137b9810001ddbd727230ff70b1f6c8806f206a2ff07,
-  0x3780b8b3ab80e001ddbd6cbf03bdc29fc5dfc8a882ffe6bff06,
-  0x1c0598e0c001dc7b59516ee133ed87468d7627ff06]) Kq
-theorem audit355:plan355.Stamped 0 plan355.stop 17549629517751912458796024:=
- pq355_0
-def plan356:Page:=⟨52000,17068,194461,41,48,40692328,1293,48359,2841,56,9,686,1234,4743⟩
-private theorem pq356_0:plan356.Stamped 0 4743 20046399921215631877898016:=
- Page.Stamped.run18 (angleRows [
-  0x7402cbeaae0a2c5e06060f7c2d9ec3ddd87bd10fe78d9855dc0bfc2e7c51fd93b7f7a76f988f360707ffee077e127f18aac1f914cfc335ff07,
-  0x7665810925ae046573f2005000775bd3cdf91b5118f76157ecbde92be3a28d37ba3ffbb0a3f3317aa1f8eca5eb1eff07,
-  0x1e0201be50d3e1273d79bec18001dc7be09ce043dc267d2f42df189226fd89ffdc12be1a5f32f78e8a360f04ff07,
-  0x2a805a1966815ddbd6ff190a77095f57bc4a3c8eb4cfff7083f6cca50f8d0ad4e6e5ff07,
-  0x10748c09dcf596f288771ef098a9fbcc9ffdc1bfc357ec78c893386c1ff06,
-  0x8601771e76102c003b9937fb5f890a7bb101f6c88c751de94ff06,
-  0x718a8383000776aa17506bb81dfb1b1f68bc8cfee5fff06]) Kq
-theorem audit356:plan356.Stamped 0 plan356.stop 20046399921215631877898016:=
- pq356_0
-def plan357:Page:=⟨52000,17068,223384,49,56,40669128,1293,48359,2841,64,9,659,1234,4559⟩
-private theorem pq357_0:plan357.Stamped 0 4559 21745987519060993174095888:=
- Page.Stamped.run18 (angleRows [
-  0x192147814deb3dd90b76b7bdf8cac30001ddad5ef97f5715f7074f8b5fb2a1efbc8a67aaf777ff730b1f8c2f78c0a5ab20ff07,
-  0x90011ff5fc0db5ed8e190f7762be2cd0631dd86bf8b1fa7a8ebe442dd0db3bff736d9ade789c7dd309ff07,
-  0x1fa86813956ee784bb805f918efbe193cbbb816f860fa5ef1b13659d53ffddb6cd6f789891f2edff07,
-  0xf602cf0ae40a001dcad3e111aee00fe2bc44398973efff7618be6da78b09d456ceff07,
-  0x1ae7e813b8a75c40ceed3c242979f247ff76c4ffd9a8a07f2f6a8ff06,
-  0x19405dc70d650bee40b11339823ffbb131f6c88c8b15e7cff06,
-  0x715e7603000772a15b918ee0f7e243e397e0e4a0f7647ff06]) Kq
-theorem audit357:plan357.Stamped 0 plan357.stop 21745987519060993174095888:=
- pq357_0
-def plan358:Page:=⟨52000,17068,231581,57,64,40645928,1293,48359,2841,67,10,548,1147,4063⟩
-private theorem pq358_0:plan358.Stamped 0 4063 24778286391798130650757330:=
- Page.Stamped.run18 (angleRows [
-  0x1f8059c15ac159eca6060b735361f84b388f000771bc713ef9b75f1af7061f6c7c7c9efd7bd357cb270acb7bfff7061f366d2f78d0adbb25ff08,
-  0xdd41c096a35c407765eede4311000eec9e7aff22e9c31ee0cbe1dfe2fbe41fe4fbfd23fcd481a536f7ff706cf9b1bd78c0a5db12ff08,
-  0x22c0475574037085f799ac1838001dd95f0b67522ee0d3e1fbe32beaf43df2819e71d83ffddb0f0f9927cf8d8b1fafdff07,
-  0x3d5120276a9d7282ddd97bc191c57b836f885fbd994fbc885b927507ff7077fb142fade8e0b5506e4ff07,
-  0x98017679d7c09771ed0e1111ee0e3ed7bc4c3d86f3cfff7071f6db28a0953fec8ff07,
-  0x1c85a380cee556ba21bdc17df86862f364cffee0ebedb678a4812d6a8ff07,
-  0xa401774fdb0819dd20c11b4f85fffb83df88cfb60bc8d17683ff07,
-  0xc017724292857740a10abb75fffb840f895f8ecfb0eca4fe658ff06]) Kq
-theorem audit358:plan358.Stamped 0 plan358.stop 24778286391798130650757330:=
- pq358_0
-def plan359:Page:=⟨52000,17068,244430,65,68,40634328,1293,48359,2841,71,16,479,1084,3761⟩
-private theorem pq359_0:plan359.Stamped 0 3761 26589512079181906431855232:=
- Page.Stamped.run18 (angleRows [
-  0x2e404b6b0604560c180ae4a37ddccdc32eed79b6fc73ad890003b861f8c7f92ffa83bf40eed57000ee133ec7dfd9e9aff6371c5108,
-  0x80022b5340251cbaa08e215f6ab238bbba988fc27a6479dc157c49fc807de7abf31ed74f000ee073ec68fd9e943f57f0b5108,
-  0x1aa0201be66d9612631beb8e1915773caafde8cf040001dc2dfc667de70bf216be4a000eec527d88cbf4bef83d08,
-  0xc40238d4a02752fbca10eec8d7db8ca43aee077e24fe32bf87b509dbb811f872f8d7f93efa84bf3e6e35c08,
-  0x49e00438ed381b86cfd81c4c2e001dc2a7d963fbe9a04e0003b83df8a5f910f9f2f6cc4b07,
-  0x4180b91757c19dd506f9863b80df892f92afb8b970e9dc01fc37fc6f7db1e6b13f07,
-  0x22a1204e3e2dc03bb849f8ebfb218c8a8003b833f8a7f91ffb0be934707,
-  0x14402ee51d730a000eef54f008d000770d5f1cff6f66713807]) Kq
-theorem audit359:plan359.Stamped 0 plan359.stop 26589512079181906431855232:=
- pq359_0
-def plan360:Page:=⟨52000,17068,253292,69,72,40622728,1293,48359,2841,74,10,546,1267,3671⟩
-private theorem pq360_0:plan360.Stamped 0 3671 26822083497985136953895520:=
- Page.Stamped.run18 (angleRows [
-  0x7333008a6569c15cd7bad8d844003bad3df2469827ee0bfec56fc777ca83bef2a1ae9bdbdffdd84bfa2d7e6d69e908c9ab15ff07,
-  0x46011a95540dc7b2f7fc35dd9bd61bce435dc1bfe2cbea3c7f47e569eb61fff76c2ebe66578c08fc301ff07,
-  0x31cf10275a996fc2ddc6f7bd191467b829f870fa9ef1b13655d47ffddb6d9ad78987be2eaff07,
-  0x1d405c7a5710777356b309097704df37a890771567fffeed887f882fc6f0e4a147ed0ff07,
-  0x4551303776566baa21dc2f088a1f9ca9ffddb115f110f9a8d89b36eb2ff06,
-  0x3ca0027644ac6057705bf543a3470311fff76123ed91cf88d09723690ff06,
-  0x700b8aea660fdd9068917dbd3ffddb1bbf6088890ce69ff06]) Kq
-theorem audit360:plan360.Stamped 0 plan360.stop 26822083497985136953895520:=
- pq360_0
-def plan361:Page:=⟨52000,17068,261528,73,76,40611128,1293,48359,2841,76,9,517,1227,3583⟩
-private theorem pq361_0:plan361.Stamped 0 3583 27593277723574030057877028:=
- Page.Stamped.run18 (angleRows [
-  0x3acf20204ff555add0b3857b31f86800773157cafa709bb8267cc797c95fd3def271c3a5bfffdcd99991e898917314ff07,
-  0x7d016a075c01dcd7b6983444003ba177e958bb3c987701df6177f655e3a28feb1bffb8207c1a3f49afcb1e92cdb8b01ff07,
-  0x2828c01b85c6e984800776d2f8032812f76c3efc5dfd4f78f0a732ea8ffeedb313cfad6f0d4afaaecff07,
-  0x4f2b009cd23b1c14eecb7b9588463b838f87afa3de352bc7da1bff7035f9b6348ac9bc2d3ff07,
-  0x4a0231e9d81bb9a62ef508f7061f0bc424384b307ff705df09ef9988d0ade2b8ff07,
-  0x579ae04ee142b521bddad78585aefe33ffeedb6cd0747f2c698ff06,
-  0x16c05ddb3aeae087763c2228692fffff703df6db60a09518675ff06]) Kq
-theorem audit361:plan361.Stamped 0 plan361.stop 27593277723574030057877028:=
- pq361_0
-def plan362:Page:=⟨52000,17068,267891,77,78,40605328,1293,48359,2841,79,10,516,1267,3480⟩
-private theorem pq362_0:plan362.Stamped 0 3480 27462141663472368896442840:=
- Page.Stamped.run18 (angleRows [
-  0xecab0228ed8e05715c5c4418ee6b7ac75a2073b6c5a7c797c903fde4533d21b47ffb98617c66a78bca39b0aff07,
-  0xa4059854f815d9622f6863b9a5f07e6218ee0ebe1e7e2ebe3d7914cf386b6ffee0bdf366278b49fb2f6ff07,
-  0xad37809daa0dae0b776d577b1c0b77073f0f9f4af199564cd2fffdcd8cefa50beb28e8b9d2e0ff07,
-  0x1a0058edac80cee6ad2e0612ee0dfed4747e2f234499d3ffb8307cdb089c93f2c7ff07,
-  0xc8aa180aee2b1dcc0eee6a84450fae4cffeedb6cc8747f34eabff06,
-  0x4a50013bad15b101fdcd784852e061dffee08bedb6c8a4972268aff06,
-  0x1c017765cd360deed41c2560af3fff703ff0c7f0f1fb6900af0d665ff06]) Kq
-theorem audit362:plan362.Stamped 0 plan362.stop 27462141663472368896442840:=
- pq362_0
-def plan363:Page:=⟨52000,17068,271072,79,80,40599528,1293,48359,2841,81,10,494,1227,3432⟩
-private theorem pq363_0:plan363.Stamped 0 3432 26881102786234650385361280:=
- Page.Stamped.run18 (angleRows [
-  0xfe6301325566019cd7b9388c44003bb12f8e7429277043fb63dbe5524fc8a5ca33667ff60bfe6ccd6a8c0a59b05ff07,
-  0x2900b35ea70299ec85f10c000ee697c219848fbb620be307e877be90cb536eb2ffeec25be66d48b49fb2f1ff07,
-  0x1d67b8132a75b708000eeb2f78b1c91776c43fc9e8a07f25e95ffee626fe144f8b78e4b7cadcff07,
-  0x11a022035cc11dcd5acc1425bb08df6a3a9f1892225ce7ffdcc50fccc78a899e2c3ff07,
-  0x6008a7a4606eed56fba823dc2f088cdf9c9bffdc1afec493e378d8b1346a8ff07,
-  0x7730c09dca5165437bad4203271f117ff761bbe1e1f176fa900c522e89ff06,
-  0x13805dc6a54b0b000eec7b1d7bc7fbb0e5f6d989c930ee67ff06]) Kq
-theorem audit363:plan363.Stamped 0 plan363.stop 26881102786234650385361280:=
- pq363_0
-def plan364:Page:=⟨52000,17068,274253,81,90,49018430,1293,48359,2841,82,16,490,1234,3386⟩
-private theorem pq364_0:plan364.Stamped 0 3386 26845427842146178270692224:=
- Page.Stamped.run18 (angleRows [
-  0x378093f56008562f9823b855feeee5f1c000ee087e20fe3a7e9cbfc7fab55c003b834f886fb6c8f7f4beed4f07,
-  0x7f42009de8bdbc0b72f6b71c0700077093f167f4d0fe1bd228eee00be15fe2bbed9f3eed94607,
-  0x2a00465d7d03776f5df06093b80af878fa5cbef9e713c000ee093e1fbe36fe4ebeb306c15907,
-  0x1a008e54cc09dd4eaed060007706df5ee364d2c000ee127e2a7edb20ea83d07,
-  0x1737009d9e767c24003b9eca6241b000ee043e1cfe36bed0ee8a4907,
-  0x73017728aad853bb7ab77d448003b838f8a3fb6fb66a3b06,
-  0x1c43a160c001dd466df0b800770cdf1b3f6e56453806]) Kq
-theorem audit364:plan364.Stamped 0 plan364.stop 26845427842146178270692224:=
- pq364_0
-def plan365:Page:=⟨52000,17068,291249,91,100,48989430,1293,48359,2841,87,16,408,1084,3201⟩
-private theorem pq365_0:plan365.Stamped 0 3201 27531207866776293174296064:=
- Page.Stamped.run18 (angleRows [
-  0x3808793ec087fda10372c6617097768be7df7cdc40001dc2afc58fc887c777f24eb056000eec2afc51fc79fcc90bf4bee95d08,
-  0x15602cbdad20aed572f785bb8547ee96501c000ee097e213e39be377f8b34cab00077059f633fe2f5f5f416d85008,
-  0x9c0239d2a027526b8210eed5a9c5e22001dc29fc5c7c90fccb7e0dd00aa001b801f853f8a8f8fffb5356c55a08,
-  0x1d9c204ece9b1e12eeabe6090e000ee07be21fe3cfe5bbef5e6455000ee09fe1fbe363edb28eb04d08,
-  0x8d017296aa833b8a55e00c000ee147e307e50bee2e4545000ee14be2bbe437ed1ae994908,
-  0xa805c57a240cee44ad885bb815f889f911fb37888e8003b822f881f8e3f947fb0be7f5707,
-  0x4c6027669d7c09000ee137ead97f09c003b850f8b5f91dfafb6634707,
-  0x1b405dc8ba7e14ee027ef4e2e80f80077035f107f1dff6e8e444807]) Kq
-theorem audit365:plan365.Stamped 0 plan365.stop 27531207866776293174296064:=
- pq365_0
-def plan366:Page:=⟨37000,12145,243805,1,2,45049679,1293,48359,2841,15,3,614,504,7401⟩
-private theorem pq366_0:plan366.Stamped 0 7401 3236465655849004712390688:=
- Page.Stamped.run18 (angleRows [
-  0x3ce7fd197e92dda541359f7a63fd77c34b0d3de8e3ea33f6e726331abde97feab7f7bf3b356d2bdea03eb27ffb4d396b7b387f52b7d4efd70ffb6b8a86957a73fab6faf6feeda511c6adef7a8dfaccfb08fe8dd145ccb7b3c9f265fbd6ffd8c7f06fabcecd13def571f5e3f64ffb5c3298007701e7aa47eb2bec03eccff538d68000eec35a467f2a4fbd877d9ffe8728d8001dc62d3d55d7dec77ed2ff339b620d,
-  0xa707e89bf446e5286b7bde967f59f06296b5ef45df507fb57909b1a1b2fbd2bfd537ef1e6e7e1545bf4f5f587fc27a49d9a540df7a97fadcff8d6509d88783ea6dfab1faf2ff0d9945d84f245fbd63fd827f46e294e03cf4c1f7adbfb15fe0ded30003bb2d2bd3c7debb7ec93f73845f000ee3257feabdeb1bebf7ecc7f5b8c6d000ee62cabdeb6fec3becfbf4393610c,
-  0x329b2fa19fcfbb74a82f3e3f49ffaab801635abd127d3dfecee3866d6f4fe7d27fd4ffeece66821544bf4e7f57bfc13a31d82f5247d48fd6bffd6ac7eeb5abd4cff559f5dbfe1b1a5bb5a3d7a82fac3fb00feadbd38003b96554b5f535f5aff623fc5bcb20007743c7d135fa7bdeabfeba7ec83f73827c000eeb685ebdebf3ecc3f638b550b,
-  0x179c4fc6da9068a68fe833f396d42767a793e913f50ef92d0f7a1afa72fd8fc58bdadebd237d4c7ee6e5c6cc4733ef4d7f56ffbffa11fbac5ea41fa8bfad2ffad4919c69e433f7aa6fae9ff2d8125dd9a551cfd3efd5f7d7e7f66dab4001cccd5ef52bf5a7f61dfc9bbadbbb6b0f29d3eac3eba7ec7ff7b81600b,
-  0x3cd8fe26d2e32cf327f3fdf99b65159bd3aff473fa637896b4bd07fd34febfe205ed6bde8f7ea43f6ff2936758f50a7d327d58fefae7c88e649edfbd427d667ff69e8aee09ea5afaa1fae4ff6d7921dd9b6f28cbe9dfeae7ebe3fb36a5f771acabdeb4bec37f9375450a,
-  0x34967db5c762ecf33bf857448db4607e7bff2d6c12814e4fd16fe8edd450c8d37d027d2ffeb7e1472b29ddfa34fa88fdb3c90f1d64f417f4b9f555fbd79d2239ade7a32fa7efac7fe19d3129dd84afda9057d2a7d4dfd6fffc6b6cceed82bdeae3ebdffb368420a,
-  0x5ecd6250967988fc079ec6d979dffc9bad87594ddfd10fe84dc454179f8fa55fd5fc10b1d0d7f55e8abea03f6971f43765af405f4a9f547fbbf9aa33b802fb6de7a2afa77fac1fe0fd2179dd987a953ea6beb77fdb584b09,
-  0xafb83814970fbdf9ac55b7bce77e3ed56446a6b3e853f3ced92a6b5e7b3e92ff536fd31766bde883e9dff65f1a39000ee137e2f7a4bfa9cfdd3cc54ddccd3de9dbeafff827453f08,
-  0x23aa30137abb7cc29bdeed65a0f6bcde7e2fd3c38ed4ce7d037e6dda05aee1e77fe903f4eef632776b2bdf50afd377ec4e2888eec67bdea67f7372d3208,
-  0x9b43c094e6ea82313cfb8791c59af353f87f488e3a18bf9f8fcc3b18a9dc53a3f469fa4f77183bb31e853e9aff5ff0f3807,
-  0x3340488db40308ffdaac6428e2653f076831a775bde7a3f2a6bc297709bf073fe8c3f476e83d06,
-  0x3780b90549419dc3bfd07b3634001dc2ffc70fd67be06bdc20fc5cfd8a882d8e2fff06,
-  0x1]) Kq
-theorem audit366:plan366.Stamped 0 plan366.stop 3236465655849004712390688:=
- pq366_0
-def plan367:Page:=⟨37000,12145,222788,3,4,45043879,1293,48359,2841,17,3,723,594,7401⟩
-private theorem pq367_0:plan367.Stamped 0 7401 2665616241411676317239343:=
- Page.Stamped.run18 (angleRows [
-  0x5e76bf1fea11b69ef43df9e76891053fff4abfa9f7b14ad478be8cfea07f667133c68a84fe97bea9bf75f2c3d057bd417d62ffb68068e34f3d30fd517d707f76a492eecded5ea80fabdfaf7fe6d8550003b813d7a9cfad5fb0bfe0db967bb3327a9f7ef5d5f63bf291a6c6f3fe001dcd163f42794dfdec03ecbff43836e0b,
-  0x3ce4fe31d2a34dbc6c7e847f376c72e64f3e7f495fa7b771735af5147d3c7ec5e1c66695e957ea7ff72f2732743e7d4a8d3e9efeafffe33c517704a16faa6feb6ffbb4e45776b25ef7ab7faf2fe8d791c003bb61c7f490efd52df5a1f60ffc1b5ba000776d60af5eba7ec73f6377540a,
-  0x12adf73b218ab49b7fc45a246964d0fd01fe62d7c54062fea3efd2bb9ca16472be87be9bff5ef073b32af499f52ffb7b91193b16f7bd39fd5c7fe6707eeec27a94bea57eb57fcb4b4a000eedb6a7a9cfeacbebbbfa35a5deed165f43cf52df7b05f944d18369ff0a,
-  0x9e7db8c622857c239f0316990f9f4fcabacca5ad4ec7d19fe8bdbe5c0f5097d32feb5e025ae6b78fa7d21fd47fed8e3a8aeecb4763ef7ab1ffecd101dc0b7db27a92bea3beb3ffd3475b000eed8b57bdebaffa3584509,
-  0xd7b41874304c87e00cda2ccbcf27e48d503ad3de89bf406d62276b7bde96ff56efa2d7324f4fdea1bf68f17357700bf62a867ef555fbbf97a500077307924fdeb33fd3444808,
-  0x3b2c2819ec36070812f7f7bb2f0b329d3fc75a7469c3de867f3aecd237763d7a50fd49bccac003bb15e8bfe9fbf64f1143771890c7dea9ff75f2b3908,
-  0x43f2feaf8915aaf80297bb5938298f385f8af480e3b2bd05fe69d8846ee0653ef48bfa6b7599bb802f98a8b3e9ebf62f0c4407,
-  0x47534026a977581cbdc5c7814ed7be1bd082aee68cd7cfefe5dd7462001dcc5e903f4a6e53206,
-  0x2ad0402129b7208e3daec521aee3ccefe0bcec42eec3b7d27dbf2aeb13206,
-  0x5266013b412cd04b80df882f8f9fae77bcd8003b863fb6da6272b05,
-  0x202]) Kq
-theorem audit367:plan367.Stamped 0 plan367.stop 2665616241411676317239343:=
- pq367_0
-def plan368:Page:=⟨37000,12145,218584,5,6,45038079,1293,48359,2841,19,3,679,558,7401⟩
-private theorem pq368_0:plan368.Stamped 0 7401 2385381058326885750469872:=
- Page.Stamped.run18 (angleRows [
-  0xf383f88b400d05405f96f580c85ea38fd13b5878d2f7a65fd5fbd89589ea45fa8cfda1c40c5cc9513fdeab3fe327377760bc933ea33eb27fbb3a49000eeb12bd551f5c5fcda5a500077045ea8afbd7bfef6b296001dcc119fade7aa93eb67ec2ff63666eee30279ef7b1ef8e4a14372ff0b,
-  0x32f7271a86b2361f8533a0cb279f5fc9fa9878d5516fe80d9c3c6b7bd4b9faa37793b2de7a3cfa84fd93c2cd9cd6f2f4c7f54dff1911e3bb2d2f7a85fac3ff0cd908003bb5a2f266faa3faddfe6d1d67bb0707c3d5427d5efd79fcb06fc1ab7ff75b5895549f7b09f910b76364ff0b,
-  0xd7b6f89831919ffc0b9a064d18afbe43d383c679e88bf3b6c6226b4f409f7d3fba49dd64bd19fd3e7ec2e0a6ceed3797a5bfa9fffac7501dd6b53de9fbeaf7fcb3243000ee0a0f89ebd4e7d6bff5688b0001dd6cb1e5427debc7f8354520a,
-  0x136b7008cf68f0a858f5f5cb616d53b3f8df490db1542df9b35f0eac5ef493fa5f7112bac97bd39febbdfe56ee057a53fa98ffec64e0003b82bfc4cfd27bd3bfd5bffa65ccddccd6f2f7ad5f8d89ba341ff0a,
-  0xd46acf83b563b018483afabde5c9a3629cafc55a1c61da5e82bf30eb523770a7b7efa3b6d93000772d543ff4d7fad37ca0bbb093f697af521ffd89a08007736b4f5ead3fcb2a4009,
-  0xfbb0a066f5e2f805820fa7ba98fc696af8733e083b1e9fdfcadab089dda3de8d3f42ed32b000ee2dea15fa62fd59bcd0c003bb6357aa37ffb0f3b08,
-  0x8cb902099f366b4092582ee02b2f70b1786b2be0ece01eed6f4f87e4bd444aeec97a29fcf9b2ca0003bb62a97bf546ee3308,
-  0x2180596b52014a8f71815c7b5f87c35dd9ef7ff318c3bb6a9e2fc7fa6098003b842fd6bdf3b6c53707,
-  0x4d0123692811a576bc19d9ecde0e0f7727bdf9584ddc1bfeb5f1be902707,
-  0x1602314ff0210eb2a08eecf61afe098007709df6af2e4a2c06,
-  0x2e030d001237ffb81c523b502ff05]) Kq
-theorem audit368:plan368.Stamped 0 plan368.stop 2385381058326885750469872:=
- pq368_0
-def plan369:Page:=⟨37000,12145,214381,7,8,45032279,1293,48359,2841,21,3,701,576,7401⟩
-private theorem pq369_0:plan369.Stamped 0 7401 2201424844895231400549705:=
- Page.Stamped.run18 (angleRows [
-  0xd2e26290a357c1d9a03c29f6fc95a6c6562bdf3d6c417321ccfa977f51ee62d6379521fd437fd60668ecd2915fdeaa3fc31b3a775ad1ebdeb1bf9b3039000ee6b497bdeb83f834345eec3627bd58bf78e4a16b53ffeedac12503f2e0fb0ef934df4361ff0b,
-  0x35bdb2c321e17bff96c30cf1e8fc7da4074d4f447f9c75e102c9ef4a9fa6f6f92bb057a9f7ff2fd287760a445f7aa1ff2c58ec003b86957a86fbf56587ddc6343e29ef54bf7908b38b3fffee847fac13cf7af5f914b96350ff0a,
-  0x6a716bc1dbccf6080b019f4bdf0c9c38daaf8c743099a5ef99b598abac5ef7d25b6079dc15461f7d6fbdca4003bb16f54b5f535fe988a4000776111f0aa42faae7fb32854ee63479ef78a4818b3cff0a,
-  0xc8ed9806698abee10d5ef06400e32be24cf620c4f417f973550fb829f4fb44ed120000ee0abd367eb0de269dc1a7dad483fea92f918bbdb0cffee603d7ab7f8b489ab24ff09,
-  0x619e604c80d7f0615d6f20307b9f8c828d4de7e17cde34eda53fdf9475091bb81ef7d01b2478003bb07af4c7faa3751c0007736b27aa3ffd3073c09,
-  0xda66010e3aca06cabf74421a5bdc4614e6bd8233189bbb27be45d2e36001ddade7a2afcefb04e0003bb30f5f51ee52b08,
-  0xf2880930ea402151ede029ab5584829c266fefd6561b000ee37a78ff1ce8c31000eed82897f38eba3107,
-  0xe8022829481ad2db4c0eee14febd97c0242eec5ef564916000eed8b18e842107,
-  0x20808f542009d912b1c14eed582bde22eedb2f063e1606,
-  0x1002e28ce4067767ad750d000ee0a7e23be3d7eaf5c94506,
-  0x10002c0000ff04]) Kq
-theorem audit369:plan369.Stamped 0 plan369.stop 2201424844895231400549705:=
- pq369_0
-def plan370:Page:=⟨37000,12145,212279,9,10,45026479,1293,48359,2841,21,5,935,384,7401⟩
-private theorem pq370_0:plan370.Stamped 0 7401 2629372569168570518889450:=
- Page.Stamped.run18 (angleRows [
-  0x53f1a7f5ff139108cfdb9cac26d2adf7b33e8bb1fbf319f8634f9284d3e6eff1febd24579e4fcc3b5c6da991fa0afcffbb8a4289f373f457fa6b811a02dbf3bbf495facb8a1abadef3fbf4cbfb23929abb49b5fa1bfa7efdb9cccf9dd97bd1b7d4afeeee8074ee179f2fa4ffaa9fdfdd3110003b844fb3de837e99beaf3f86f5763000ee0afe357a7cfacefe37d854c003bb668fc7dea5feb8ff9576b5710,
-  0xa3375810017deb16111763f3ed0e4215693dfbaf9b45da5d7f036911708efcd3fe2ed6048150f9d3fca5b309192fdf3f5f9cb72143b5e6a3e877f47efa3076de9cdfa3dfd51c34cddcdef3dff4b3faff8f1c3b6bde83be9cff6a72d38776d79c8fa2bfa8bfdcdced1ddd868fd2917ea87f7c7474377007f66bde99beaebf857544d0f,
-  0x25eb70127b5ba0411bf512fc0931bbf61f170aa48bee065b146f2bdf7cb410d2f325f877518c82ffbde703f21ec02c7696bf9eafccbb68adda996fa0efd07bc4b5ddbd37bf45ffa77829a3bb45cbe787e937f5af164077619df100fd347ecbe4c80001dc2abe7a8abea23f717364e0e,
-  0x6e808d151c0999f66c1491ddf036f5af0c05082fda8c9026de517eeee721a73cbe7e0bd2a38e124f9adfc67ad0a1ddbde763f2becf2771309f3fff9db73953b858fb66b7e887f496fc40770a2f9e787e92bf58711410d,
-  0x530086947008a5af004d00b860af5370003873fd8fc6826e92afb8f98061dbcb2fdf8d0c3cee4cc7e23d4e3aee10be303e507e71bf246c44a77045f12df7a7ebf37ee0410b,
-  0x1a004ed011dea9810dbb4806ea5b79821cf5cf0f063b8877db0c9c36e087e299f7933b93b802f885fbdf0ce9d300a,
-  0x100096e02225290272cac183390bb960eeef55b0387bb86bfad1e3f1c09,
-  0x3d8080131809c33a0c0cee3a53d0a08]) Kq
-theorem audit370:plan370.Stamped 0 plan370.stop 2629372569168570518889450:=
- pq370_0
-def plan371:Page:=⟨37000,12145,210177,11,12,45020679,1293,48359,2841,21,5,935,537,7401⟩
-private theorem pq371_0:plan371.Stamped 0 7401 2995492594705022550008610:=
- Page.Stamped.run18 (angleRows [
-  0x18b2fac784454473ede6571352e7f813478b3134f9bbfc7faf49817bf9f8fce1b8c942d7de9b8fa2bfd35c08e59301f3dbf4affafb8e1c39a9b5fa1bfa7efdb9cccf9dc5e793e90fea7ff7bf4643000ee5bd41bf4cff57bfc3baba9000776cdbd197d437d6bff22eccae001dccd5e97feaabebcbff374560c,
-  0x289dd1040d0faf98944c4d3ee8667133cc3fe14d3830d291f399f9376393898cfa06fcf9bac99c2a9f38ff46ffa93849c3bb531ff3f5f4c5fb1b91a0bbb1e70be89bea1ff71f3844776d933fa7bfe937ea9ff7ef4b55000eed9bc897e9e7eb2bf8b75c550b,
-  0x5a58502530bd2081d9f64f1b8981bfa52fef1e76245e66bf126a8197256fe773f2d6d12976799cfa13fd0fbd0bddc08fd164f9d5fa43fd5bc4135dc027d8ccfbccefd037d367ecee52c4ee043e69e8f3ea5ff7773f460a,
-  0x1f5250266bda1057a997fc1c41bed4e49132587efae84157023f5e6b3f19eb42d776f2dbf3d7f99b6d993b84df89afcd67d107e91df696001ddb27c7e963f5df193e09,
-  0x55008d5524087c5bc036f59b0a053bdedf65a1073cbb7e06d2238eed79bdfc83af891dc1b7d9e81bf3cee63308,
-  0xc026c809275a8088bdd50370d4faff89c5dc26ff74b348c3b80ef890fa66bf0fea13c07,
-  0x1140415a0604e5cd890677534bd818eecd1e3f0e07,
-  0x1c005c009b00cee3152d0a06]) Kq
-theorem audit371:plan371.Stamped 0 plan371.stop 2995492594705022550008610:=
- pq371_0
-def plan372:Page:=⟨37000,12145,184956,13,16,45009079,1293,48359,2841,23,5,766,314,7401⟩
-private theorem pq372_0:plan372.Stamped 0 7401 2340722671732592968788520:=
- Page.Stamped.run18 (angleRows [
-  0x667d8d052317240c067c58fd58bf844bd8fc5212c4b7ee0e51160b0fdedce828007ea643f0a693266f4dd7e37d5c38def3c1f95b638f8990fa03fce7b7499daf7a22fd1bbc495c16cf9d7fa3ffd49c0ce5dc4c87cfb7d2cfeb9e267cee6bd425f4e5fb37911bbb8a73fe8b7ea23f6ff2f407734f3d7f48bf539fbbf9e230007765502fd2e7d57fefee8e9e001ddb647fe391f43df4e3f583fc33a8b7800776ccaa85fad1fe33d6d18003b8267d1c1f4a95bea7feb97feb656f14,
-  0xb34ac08acae0043e6d781bd3dbcc0ec6bfd78c2c2ac8a7dacc802ad297f76b328b92f9f80f430ab5351f8a3510c979d0fc93af068def3e9f99f69903b534bf42bfa0b7416b8a723e8cff4d6fb2c771e9e8fa4efd61c30cddd8f7a06fa67fd8bc70e4003bb4f7a21fa7efdafca914003bb0e5f195f53bff477f527fba39b3600077615fe37929fd53fef8e84a7ddb35ea72fac0f8e8a38574eff13,
-  0x1850902226a9813362ca02a905cf043d5fc0410c7d7d96c5c2a49a7dc6caa2a4b3fdf1cf02ad4cafe18d2c32e9e6fff1deb11e764b6fcf2fe5ad9458eecf32bf40ff9db6f99bb94dcfd137e8fde65eeecbcedfd21fea7e0a6aee01be197ede9f9fa5dfd79c5550003bb61e9d3f67f2433000ee10df69e8f7ea4ff72f335111,
-  0x10c02024e4021929a0116d5e00940adb02144bda0657ec380ac8dfdb2c8a2a8a8fddfcd22aede60bf046891e7057f7a6b7f166a62d770ad7ceafe4dd7e58eecf79f8fcd5b58a0003b8f355f433fa17759e000776db51b7e9ddfa66001dc0f7db3de96ff5c7104610,
-  0x56012f4043ca240449d5b021c56700c945d6036f59b04053a40bece6331876275f7332d0d3ba96dfbed9f079dd88bfccdfe1cd345cee5e713f1feb42277624be40be9e9fcbbb30fddc03fc377ca85ff406e53f0f,
-  0x8c04920104677810dd4f408bfb000442ade81bbd4cbe616ebd85c421aee245f6df248dbb9e563ef266d20776217ecc3fe0cd1a60001dd8d4fa70bf1ceac3a0e,
-  0x64013200447a3804e4ed630674ebb4610eea6177031dd8cafadb83475dc39fc84fda2c7054ee12bedeeee63220d,
-  0x3201278041d9f204e3cd45067664d880977513b8818ee0bbe31feb15ff2a0b,
-  0x10023881380134c19dc52a4a14ee01fe5dd731a0a,
-  0x200000200000000d09]) Kq
-theorem audit372:plan372.Stamped 0 plan372.stop 2340722671732592968788520:=
- pq372_0
-def plan373:Page:=⟨37000,12145,151328,17,20,44997479,1293,48359,2841,28,6,790,324,7401⟩
-private theorem pq373_0:plan373.Stamped 0 7401 1593483987094785583941120:=
- Page.Stamped.run18 (angleRows [
-  0x11602044e6021969a0116d5dc093f6d8823d3cbca0edeb9e120a5ed263909043f4a0fdd1cba48a5c3efc67c161e66ff0e6991976945f9c2fc79ac8adc5e797f2d6c91f776a653e81bf3a6de31000ee536df447fa37781d0007769e75be8fbf51f0140000eec337c62fd31df3e9f4affadf88b5000773654dffb2b8f9880077059f31e8dfea37f7072e5013,
-  0x2f00980021f51302252ad81337ecc82a90dcf046f572ff852b1f8a419a4afedf64e17752b9f79f378d3b9e627f06e8d207729b1fc5fa9c7ddc2b9f3adf9375f963b9bcc27cfc7e69daa66001dc2e7cf351f42ffa0b7425800776d88cff4cefa30000eec3dfc5e963f5af0d4112,
-  0x5e024b808293c00870a7a04007e5fd7f1220b6e00dea1dea072bce17057113fb558f85dda51feeb6611b773cbb7dfdd0040eed79a0fc41a7090003bb5e71bf206b52f000ee0b3ed978f9e9fcbbb312c003b80dfb6a85ff3fee33f11,
-  0x1ac04cb011268e0113d58c08745a00377a537542dcac581025dd7b2b8b445dda4c7ee1e521f776f2c5f7b339913b81af894f910f98efc23a4128003b86af871ff1e6ae3710,
-  0x3c0128c04209f404e3d5450666458605721b6fc1dddea55f00f776387ec061c1d77007f11bf235f6c3219d000770bdf2f3e6a280e,
-  0x1a023c0080135809c54a4c0cee53d6b0a771e169c2c003ba985db177709ff6bce101d0d,
-  0x20044a020025701385941019dc84a9c14ee0efe73d971a0c,
-  0xb606c09c009080cee0fced0a0b,
-  0x8000200000209,
-  0x5]) Kq
-theorem audit373:plan373.Stamped 0 plan373.stop 1593483987094785583941120:=
- pq373_0
-def plan374:Page:=⟨37000,12145,134513,21,24,44985879,1293,48359,2841,31,6,859,652,6406⟩
-private theorem pq374_0:plan374.Stamped 0 6406 1645893901431518656196136:=
- Page.Stamped.run18 (angleRows [
-  0x528091f51c09482e0021ec861d08725a7ef4e6619774f37df8c75011000772bd027e6cd9e5e001dc027c2f7c5d7cf3bdf47ffa737ab5f76217e17a7af8d09765f17ff0a,
-  0x66011668c8127b59d0455bf01033852bee7e511877679a5fc39a3c8c003b83dfb7bcf7fe5ad8284001dc09fdb1e8ebf4aeed4209,
-  0x80041d9cc04cc8aee0ae54cbca12ee64a7ed9e3a1e000eed4c57e05cf858001dc26fd87a7f28eb63a08,
-  0x15c02e4bd4e0677526b8a18001dd906fb2b884a0003b826f886fdefce6e3b08,
-  0x7001718690033bb3f2d186800770edf6c260d2807,
-  0x2b05604ee134ee0a000ee123e735872507,
-  0x4ee02cc50a06,
-  0x205]) Kq
-theorem audit374:plan374.Stamped 0 plan374.stop 1645893901431518656196136:=
- pq374_0
-def plan375:Page:=⟨37000,12145,134513,25,32,44962679,1293,48359,2841,34,6,621,630,5381⟩
-private theorem pq375_0:plan375.Stamped 0 5381 1948051624185350712118440:=
- Page.Stamped.run18 (angleRows [
-  0xa201286a48100ffa99dc51467b4788c2dd9ef7ef360a3b82e3f3b7f90b53168007735ef43ff9f36a9a80077013f0b1f0fcf9e807e963f55efb6ceec34fe1ea91f8d4996cf1dff0a,
-  0xa501292a581011fbd35b8c2ed5a4c4812ee57bf99b450003b8bcee7e43d4e5ddc26fc52fcf7a20f908b33eed5ffee109f32a64f8c49159efeff0a,
-  0x540094d53409936b900ce6493ed36251a7768c57dfecdc41dc207cbceefc5e4691353fff76c697d6f78b08742ed9ff09,
-  0x2ac0401fca8a9e24e05bea7172461dc7b4f89844003b9bcc67dffcde5c001dc0cfc3a7cc7bff27eac4a09,
-  0x15a022aea881bb89d5cb0c000ee09be928fb5389cdc003b806f86af9b066753b08,
-  0x258013b2b6a984bb94f2e606f70bbf19ff0a07edce2fff08,
-  0x5c009660cee02fe57d551a000ee137e33bea8dd63507,
-  0x1000e004b511000ee0e3e65d622507,
-  0x2000ee0d4c71506]) Kq
-theorem audit375:plan375.Stamped 0 plan375.stop 1948051624185350712118440:=
- pq375_0
-def plan376:Page:=⟨37000,12145,135564,33,40,44939479,1293,48359,2841,35,8,594,878,4108⟩
-private theorem pq376_0:plan376.Stamped 0 4108 3172433774814522739750400:=
- Page.Stamped.run18 (angleRows [
-  0xc2024ad6702011f169f58b06913795dfbdf9f469dc2b3f3b3f95766160007702bf0f5f5e71fe8dbf50f055c000eec3afc497ea8cfea33f717345d07,
-  0x18a02ce0b4a0a1e3f6571b09bbb7989fc29a6489dc0c7d4c07cfd7e70dc07c001dc11fc3ffd87ffe983f5f7185a07,
-  0xd68c812915da04774947dc3cb438eed79b1fc6bacc90003b827f88bfb670be8b3f49ef75b07,
-  0x15c048dac204e007e2bbeaee0926772567ef667a1d000ee0afe263ec7b7f306cf4906,
-  0x5e00b8dab400eee1d9f647198d80077061f153f668bf10e9d4806,
-  0x2da2404eea3b75830003b836f8bcfae9e5f3706,
-  0x9802ee4355b0a000ee0f7e357eb8e0f3505]) Kq
-theorem audit376:plan376.Stamped 0 plan376.stop 3172433774814522739750400:=
- pq376_0
-def plan377:Page:=⟨37000,12145,138367,41,48,44916279,1293,48359,2841,40,8,567,1021,3375⟩
-private theorem pq377_0:plan377.Stamped 0 3375 3484702951079310388410912:=
- Page.Stamped.run18 (angleRows [
-  0xc804acacc047b1387021d9e683f0de921f000ee02fe5361f435fa0771a5776257e26ff57a82f910b76971fff06,
-  0x1a202a3770811c291f7472b8c0007769e76ff26eb930ee11fed8a56f8c49157702ff06,
-  0x18091b52c09d575c1814ee04fea643f076872eee127ec817ca23f8f4a941edfff06,
-  0xad0172036b01ddc0efdef703249200077095f15df229f5f27eb64c06,
-  0xe3653006776ac17ec3c003b84cf8b9f9086833705,
-  0x90e04ee9cf65830003b84df8c7fae26433705]) Kq
-theorem audit377:plan377.Stamped 0 plan377.stop 3484702951079310388410912:=
- pq377_0
-def plan378:Page:=⟨37000,12145,158946,49,56,44893079,1293,48359,2841,45,8,545,1021,3244⟩
-private theorem pq378_0:plan378.Stamped 0 3244 3885209368729303442798176:=
- Page.Stamped.run18 (angleRows [
-  0x92a7c04debadfe0a7707bf78cc7e0bcf460001dc15fc79b2fa14fce7b3d33bb6d9af788c7563f0fff06,
-  0x15202422d101bbb143fb858f878003bb2f3aff903529877045f0ddf62bbf5e910b751ef2ff06,
-  0x1fa9681395a2f98480077131df80b399480077039f6db5f3cecf3806,
-  0x4980ba7cd9508000ee3db7c6a38001dd86ff8cafa61fe79bf23ea55a06,
-  0x71aa8e033b8adde90c000ee037e1bfe34fed056734905,
-  0x23e013bb3a2c40680077007f0ddf1bbf6e0e354805]) Kq
-theorem audit378:plan378.Stamped 0 plan378.stop 3885209368729303442798176:=
- pq378_0
-def plan379:Page:=⟨37000,12145,164779,57,64,44869879,1293,48359,2841,48,8,486,1021,2891⟩
-private theorem pq379_0:plan379.Stamped 0 2891 4306779802277281855453416:=
- Page.Stamped.run18 (angleRows [
-  0x1154b809bd73bea14eeb7be0bcea33dc277c4df7d0dfc76529d7667ff7021f096f9b2a84f910b76570dff06,
-  0xa6012236880ddc2a7f72b1f0e77179e5f8806f23ea6ffee037ed8e4f825ef904b1556f2ff06,
-  0x1314e809dcaf77f037b8f784c5508e7aff000eec2afc3c3ed68cff42ed45106,
-  0x5a80bba8e5ab0c000eedef747221100077615bedb52ceb03406,
-  0x60100df296a3093bb2c260410eec58fc867c8b48913e85ff05,
-  0x7cc40277649ada07770b3f647be8b086f5e52ff05]) Kq
-theorem audit379:plan379.Stamped 0 plan379.stop 4306779802277281855453416:=
- pq379_0
-def plan380:Page:=⟨37000,12145,173922,65,72,44846679,1293,48359,2841,50,9,397,902,2676⟩
-private theorem pq380_0:plan380.Stamped 0 2676 4787662544991026251012836:=
- Page.Stamped.run18 (angleRows [
-  0x5f00a80d9e046bdaec5e18001dc33fde9b9fc51a4cf3b852f8a7f8fefbce0fd117cb873a036d7ff761ebedb2a82f8e09f66713ff07,
-  0xc8049ba90047ad57d821dda980fbef9ac84003b80ef867f8c2fbd3eff9775f2e77623be6cf78b087596feff07,
-  0x209be04e466d983bb97b7f8f448003b81ff87ffa9c7fc69a7524003b808fb149f6dbdf4aee64b07,
-  0xb6022e6b081bb9ebf60710000ee0cbe4c87e05cee70001dd869fb225f1f3a6cb4207,
-  0x224fe027130b8c10001dd151fb9f928a0003b827f87ef8d8f9b27ead4b06,
-  0x4100b8d5af20e001dde6430b8d80077073f12ff6d126893c06,
-  0xe3351b06772a3dd90dee13fe2d3ed8b488f9e60ff06]) Kq
-theorem audit380:plan380.Stamped 0 plan380.stop 4787662544991026251012836:=
- pq380_0
-def plan381:Page:=⟨37000,12145,186087,73,80,44823479,1293,48359,2841,54,8,370,878,2550⟩
-private theorem pq381_0:plan381.Stamped 0 2550 4895163590311948729573760:=
- Page.Stamped.run18 (angleRows [
-  0x4130408a2b65c158f6e71286000776172fbe2dd0e5fdd860f8a7f8f0f9ea33f948d341ecfffeec2efcd9928df8e4a1e308ff07,
-  0x10c059755241595eef8043bad19dfc039888bb821f86bf8b7f9ea0df93ccd316b3ffee0cff0e5f98f0d49959ef4ff07,
-  0x9d3a8081afde99db117770f73b1b8977053f0f1f2f78d0971e694ffee0c7ec59fccd78e4a14ceddff07,
-  0x75011bd5a00ddc993c0a1ddc197d2f108e212ce3ffdc1cfdb215f08c8933d6c3ff07,
-  0x78a1e04eed53ee507f765e1214bc5923ffb842f88afb6d0cc952c6a6ff07,
-  0x14802ee3fec285f7283046d5618ffec267c4cfdb68c49119685ff06,
-  0x7c05d9414c824003b802faad5784a4003bb0aff153f6d0365f3f06]) Kq
-theorem audit381:plan381.Stamped 0 plan381.stop 4895163590311948729573760:=
- pq381_0
-def plan382:Page:=⟨37000,12145,195141,81,90,49018430,1293,48359,2841,58,12,323,815,2410⟩
-private theorem pq382_0:plan382.Stamped 0 2410 4788448121865439042349520:=
- Page.Stamped.run18 (angleRows [
-  0x3400469d8c03755c707053bb795dfbcd9b089dc097c3c7c717d38ff8ff592600077025f6307eda8d7f49eee5008,
-  0xdc0241d4a0272717801dd8957dbcc9434001dc227c58fc683f0fe9946000ee0f3e25be3d3e6863f3dedb5908,
-  0xa27e810f8b5606eedec66241277015f0f7f65d7efde7c3d77019f0d3f195f25bf3306c64d08,
-  0xa30172bab7033b557bf216001dc207c5d7ca2fdd3cb88a001dc1c7c4e7c81fdb21eae4a07,
-  0x70022cd2702777a3771c3c003bb7b4d8e475dc01fc357c6afca17df126944f07,
-  0x26a013b35ac784bb83bfbd74c203e001dc1a7c517c8a7d006774607,
-  0x1cc05c87a9a0c001dd4eef10b800770d7f1c5f6ece573807,
-  0x5c2ca020cee3eed6858007705ff155f6d6e323807]) Kq
-theorem audit382:plan382.Stamped 0 plan382.stop 4788448121865439042349520:=
- pq382_0
-def plan383:Page:=⟨37000,12145,207235,91,100,48989430,1293,48359,2841,62,12,263,700,2278⟩
-private theorem pq383_0:plan383.Stamped 0 2278 4787404445350551230253600:=
- Page.Stamped.run18 (angleRows [
-  0x940123ea481392bb980eeebda1c5a22dcde5ffefee7822000ee11be297e41fe5b3e75bf236b265000eec41fc6b7db5f486e74509,
-  0x3d0111e868127b59f0476af18302ddda567eeee5e1f77037f0fbf1c5f293f36ff8b34f2d00077019f0bff16bf21bf6b3e6d75c09,
-  0x18e02023e5d56e1272a5de609770987dbac8238001dc297c5cfc927ccb7e11d0eaa001dc1d7d8ecfb333ec63e09,
-  0x78011e29b013bd1ab7a16eec81fd94c443aee08fe23be3f3e5cfef9e6f4a000ee04be1b3ec947db286b34d09,
-  0x3802164f602767158f0977634beb55ff1d000ee17fe347e533ee965445000ee10fec82fdb1c69f3d08,
-  0x5700b94956c19dd4eeec863b82cf8a2f921fb5d8dce8003b818f87af8dff947fb0ee885708,
-  0x2d80b8bf48419dda0f6b834003b86ffbd86c2e54001dc277c5b7c917d006704608,
-  0x8cdf02719d5f81ddc1bfd56af98e00077041f117f1f3f6f06564808,
-  0x124c09dc8ea9014001dc955cb16000ee16fe33be513edee384508]) Kq
-theorem audit383:plan383.Stamped 0 plan383.stop 4787404445350551230253600:=
- pq383_0
-end Iris71.Geo.Radial.Quintic.Grid.Low
+namespace ahk.Geo.ahm.ahl.aAv.Low
+def qFH:Page:=⟨88021,28892,580000,1,1,36839341,1336,48359,2841,29,6,1367,1121,17605⟩
+private theorem rn0:qFH.d06 0 17605 350356770763895032719674730:=
+ Page.d06.fit20 0 13 Kq
+theorem quP:qFH.d06 0 qFH.stop 350356770763895032719674730:=
+ rn0
+def qFI:Page:=⟨88021,28892,555000,2,2,36836441,1336,48359,2841,32,5,1290,1058,17605⟩
+private theorem roV:qFI.d06 0 17605 303406265364452421743156000:=
+ Page.d06.fit20 0 14 Kq
+theorem quQ:qFI.d06 0 qFI.stop 303406265364452421743156000:=
+ roV
+def qFJ:Page:=⟨88021,28892,530000,3,3,36833541,1336,48359,2841,34,6,1186,973,17605⟩
+private theorem rkt:qFJ.d06 0 17605 274929537211617654304258872:=
+ Page.d06.fit20 0 15 Kq
+theorem quR:qFJ.d06 0 qFJ.stop 274929537211617654304258872:=
+ rkt
+def qFK:Page:=⟨88021,28892,525000,4,4,36830641,1336,48359,2841,36,7,1328,1089,17605⟩
+private theorem rlq:qFK.d06 0 17605 277218321150149210153288512:=
+ Page.d06.fit20 0 14 Kq
+theorem quS:qFK.d06 0 qFK.stop 277218321150149210153288512:=
+ rlq
+def qFM:Page:=⟨88021,28892,520000,5,5,36827741,1336,48359,2841,39,6,1406,1152,17605⟩
+private theorem riJ:qFM.d06 0 17605 261829204724793744741931248:=
+ Page.d06.fit20 0 13 Kq
+theorem quU:qFM.d06 0 qFM.stop 261829204724793744741931248:=
+ riJ
+def qFN:Page:=⟨88021,28892,515000,6,6,36824841,1336,48359,2841,42,7,1367,1121,17605⟩
+private theorem rfh:qFN.d06 0 17605 249557243449587706008866476:=
+ Page.d06.fit20 0 13 Kq
+theorem quV:qFN.d06 0 qFN.stop 249557243449587706008866476:=
+ rfh
+def qFO:Page:=⟨88021,28892,510000,7,7,36821941,1336,48359,2841,44,6,1444,1185,17605⟩
+private theorem rf2:qFO.d06 0 17605 242852053698980081782991640:=
+ Page.d06.fit20 0 13 Kq
+theorem quW:qFO.d06 0 qFO.stop 242852053698980081782991640:=
+ rf2
+def qFP:Page:=⟨88021,28892,507500,8,8,36819041,1336,48359,2841,44,6,1444,1185,17605⟩
+private theorem rn1:qFP.d06 0 17605 252980230497212561780451072:=
+ Page.d06.fit20 0 13 Kq
+theorem quX:qFP.d06 0 qFP.stop 252980230497212561780451072:=
+ rn1
+def qFQ:Page:=⟨88021,28892,505000,9,9,36816141,1336,48359,2841,44,6,1444,1185,17605⟩
+private theorem roW:qFQ.d06 0 17605 263346396602395461164266944:=
+ Page.d06.fit20 0 13 Kq
+theorem quY:qFQ.d06 0 qFQ.stop 263346396602395461164266944:=
+ roW
+def qFR:Page:=⟨88021,28892,502500,10,10,36813241,1336,48359,2841,44,9,1926,790,17605⟩
+private theorem riK:qFR.d06 0 17605 287016720982334805564687168:=
+ Page.d06.fit20 0 10 Kq
+theorem quZ:qFR.d06 0 qFR.stop 287016720982334805564687168:=
+ riK
+def qFS:Page:=⟨88021,28892,500000,11,11,36810341,1336,48359,2841,44,10,1823,747,17605⟩
+private theorem roX:qFS.d06 0 17605 297538723103296874410908770:=
+ Page.d06.fit20 0 10 Kq
+theorem qu0:qFS.d06 0 qFS.stop 297538723103296874410908770:=
+ roX
+def qFT:Page:=⟨88021,28892,470000,12,12,36807441,1336,48359,2841,47,9,1978,811,17605⟩
+private theorem rfi:qFT.d06 0 17605 263806400598183464940347472:=
+ Page.d06.fit20 0 9 Kq
+theorem qu1:qFT.d06 0 qFT.stop 263806400598183464940347472:=
+ rfi
+def qFU:Page:=⟨88021,28892,440000,13,13,36804541,1336,48359,2841,50,10,1926,790,17605⟩
+private theorem rg4:qFU.d06 0 17605 232385855679398260634268960:=
+ Page.d06.fit20 0 10 Kq
+theorem qu2:qFU.d06 0 qFU.stop 232385855679398260634268960:=
+ rg4
+def qFV:Page:=⟨88021,28892,410000,14,14,36801641,1336,48359,2841,54,10,1978,811,17605⟩
+private theorem rg5:qFV.d06 0 17605 198691913345371804709480820:=
+ Page.d06.fit20 0 9 Kq
+theorem qu3:qFV.d06 0 qFV.stop 198691913345371804709480820:=
+ rg5
+def qFX:Page:=⟨88021,28892,380000,15,15,36798741,1336,48359,2841,57,10,2029,832,17605⟩
+private theorem rlr:qFX.d06 0 17605 174454720756508095928044520:=
+ Page.d06.fit20 0 9 Kq
+theorem qu5:qFX.d06 0 qFX.stop 174454720756508095928044520:=
+ rlr
+def qFY:Page:=⟨88021,28892,370000,16,16,36795841,1336,48359,2841,59,16,1674,686,17605⟩
+private theorem rm4:qFY.d06 0 17605 172457753407278766146754560:=
+ Page.d06.fit20 0 11 Kq
+theorem qu6:qFY.d06 0 qFY.stop 172457753407278766146754560:=
+ rm4
+def qFZ:Page:=⟨88021,28892,360000,17,17,36792941,1336,48359,2841,61,16,1743,714,17605⟩
+private theorem rf3:qFZ.d06 0 17605 168413428295345480866034976:=
+ Page.d06.fit20 0 11 Kq
+theorem qu7:qFZ.d06 0 qFZ.stop 168413428295345480866034976:=
+ rf3
+def qF0:Page:=⟨88021,28892,350000,18,18,36790041,1336,48359,2841,63,16,1812,891,17605⟩
+private theorem rn2:qF0.d06 0 17605 168313478180748670597438080:=
+ Page.d06.fit20 0 10 Kq
+theorem qu8:qF0.d06 0 qF0.stop 168313478180748670597438080:=
+ rn2
+def qF1:Page:=⟨88021,28892,340000,19,20,36784241,1336,48359,2841,65,16,1617,795,17605⟩
+private theorem rf4:qF1.d06 0 17605 166329647704932435231387264:=
+ Page.d06.fit20 0 11 Kq
+theorem qu9:qF1.d06 0 qF1.stop 166329647704932435231387264:=
+ rf4
+def qF2:Page:=⟨88021,28892,320000,21,22,36778441,1336,48359,2841,69,16,1686,1119,15239⟩
+private theorem rjx:qF2.d06 0 15239 165556153668631348541949888:=
+ Page.d06.fit20 0 10 Kq
+theorem qva:qF2.d06 0 qF2.stop 165556153668631348541949888:=
+ rjx
+def qF3:Page:=⟨88021,28892,320000,23,24,36772641,1336,48359,2841,72,16,1703,1591,13914⟩
+private theorem rl9:qF3.d06 0 13914 184901064305613158048172992:=
+ Page.d06.fit20 0 9 Kq
+theorem qvb:qF3.d06 0 qF3.stop 184901064305613158048172992:=
+ rl9
+def qF4:Page:=⟨88021,28892,320000,25,28,36761041,1336,48359,2841,76,16,1400,1422,12800⟩
+private theorem rls:qF4.d06 0 12800 194236789164147022304358400:=
+ Page.d06.fit20 0 10 Kq
+theorem qvc:qF4.d06 0 qF4.stop 194236789164147022304358400:=
+ rls
+def qF5:Page:=⟨88021,28892,320000,29,32,36749441,1336,48359,2841,82,16,1437,1881,11035⟩
+private theorem rn3:qF5.d06 0 11035 221824007199927564371240448:=
+ Page.d06.fit20 0 8 Kq
+theorem qvd:qF5.d06 0 qF5.stop 221824007199927564371240448:=
+ rn3
+def qF6:Page:=⟨88021,28892,322500,33,36,36737841,1336,48359,2841,84,16,1426,2107,9773⟩
+private theorem rm5:qF6.d06 0 9773 266094031059164039689214976:=
+ Page.d06.fit20 0 7 Kq
+theorem qve:qF6.d06 0 qF6.stop 266094031059164039689214976:=
+ rm5
+def qF8:Page:=⟨88021,28892,325833,37,40,36726241,1336,48359,2841,89,16,1353,2219,8807⟩
+private theorem rlt:qF8.d06 0 8807 285972563538886345711011200:=
+ Page.d06.fit20 0 7 Kq
+theorem qvg:qF8.d06 0 qF8.stop 285972563538886345711011200:=
+ rlt
+def qF9:Page:=⟨88021,28892,329167,41,44,36714641,1336,48359,2841,94,24,1078,1937,8029⟩
+private theorem rm6:qF9.d06 0 8029 302575232654398526646198648:=
+ Page.d06.fit20 0 8 Kq
+theorem qvh:qF9.d06 0 qF9.stop 302575232654398526646198648:=
+ rm6
+def qGa:Page:=⟨88021,28892,350625,45,48,36703041,1336,48359,2841,101,24,1046,1937,7792⟩
+private theorem riL:qGa.d06 0 7792 315648731028786954218151888:=
+ Page.d06.fit20 0 8 Kq
+theorem qvi:qGa.d06 0 qGa.stop 315648731028786954218151888:=
+ riL
+def qGb:Page:=⟨88021,28892,378125,49,52,36691441,1336,48359,2841,108,24,1006,1881,7717⟩
+private theorem rf5:qGb.d06 0 7717 327668933324331577179817704:=
+ Page.d06.fit20 0 8 Kq
+theorem qvj:qGb.d06 0 qGb.stop 327668933324331577179817704:=
+ rf5
+def qGc:Page:=⟨88021,28892,388000,53,56,36679841,1336,48359,2841,112,24,930,1834,7321⟩
+private theorem rm7:qGc.d06 0 7321 344443367170596248015244672:=
+ Page.d06.fit20 0 8 Kq
+theorem qvk:qGc.d06 0 qGc.stop 344443367170596248015244672:=
+ rm7
+def qGd:Page:=⟨88021,28892,392000,57,60,36668241,1336,48359,2841,114,16,994,2088,6878⟩
+private theorem rjy:qGd.d06 0 6878 367407294631083173957944320:=
+ Page.d06.fit20 0 7 Kq
+theorem qvl:qGd.d06 0 qGd.stop 367407294631083173957944320:=
+ rjy
+def qGe:Page:=⟨88021,28892,398750,61,64,36656641,1336,48359,2841,116,24,754,1664,6537⟩
+private theorem rfj:qGe.d06 0 6537 387919829762074424574849024:=
+ Page.d06.fit20 0 9 Kq
+theorem qvm:qGe.d06 0 qGe.stop 387919829762074424574849024:=
+ rfj
+def qGf:Page:=⟨88021,28892,413750,65,66,36650841,1336,48359,2841,120,16,920,2088,6366⟩
+private theorem rg6:qGf.d06 0 6366 398726672116462408797060096:=
+ Page.d06.fit20 0 7 Kq
+theorem qvn:qGf.d06 0 qGf.stop 398726672116462408797060096:=
+ rg6
+def qGg:Page:=⟨88021,28892,421250,67,68,36645041,1336,48359,2841,123,24,761,1749,6288⟩
+private theorem rma:qGg.d06 0 6288 400014883132112234338650144:=
+ Page.d06.fit20 0 9 Kq
+theorem qvo:qGg.d06 0 qGg.stop 400014883132112234338650144:=
+ rma
+def qGh:Page:=⟨88021,28892,428750,69,70,36639241,1336,48359,2841,125,24,719,1671,6214⟩
+private theorem roY:qGh.d06 0 6214 403597553669885496538754784:=
+ Page.d06.fit20 0 9 Kq
+theorem qvp:qGh.d06 0 qGh.stop 403597553669885496538754784:=
+ roY
+def qGj:Page:=⟨88021,28892,436250,71,71,36636341,1336,48359,2841,127,24,727,1707,6145⟩
+private theorem rkv:qGj.d06 0 6145 406597047325654182893071704:=
+ Page.d06.fit20 0 9 Kq
+theorem qvr:qGj.d06 0 qGj.stop 406597047325654182893071704:=
+ rkv
+def qGk:Page:=⟨88021,28892,440000,72,72,36633441,1336,48359,2841,128,24,707,1671,6112⟩
+private theorem rmb:qGk.d06 0 6112 408471910563047030134151040:=
+ Page.d06.fit20 0 9 Kq
+theorem qvs:qGk.d06 0 qGk.stop 408471910563047030134151040:=
+ rmb
+def qGl:Page:=⟨88021,28892,442692,73,73,36630541,1336,48359,2841,129,24,703,1671,6065⟩
+private theorem riN:qGl.d06 0 6065 413237844448476441983309952:=
+ Page.d06.fit20 0 9 Kq
+theorem qvt:qGl.d06 0 qGl.stop 413237844448476441983309952:=
+ riN
+def qGm:Page:=⟨88021,28892,445385,74,74,36627641,1336,48359,2841,130,16,780,1875,6019⟩
+private theorem rfk:qGm.d06 0 6019 407942100683170803260550000:=
+ Page.d06.fit20 0 8 Kq
+theorem qvu:qGm.d06 0 qGm.stop 407942100683170803260550000:=
+ rfk
+def qGn:Page:=⟨88021,28892,448077,75,75,36624741,1336,48359,2841,132,16,775,1875,5975⟩
+private theorem rkw:qGn.d06 0 5975 405242526164594989677000000:=
+ Page.d06.fit20 0 8 Kq
+theorem qvv:qGn.d06 0 qGn.stop 405242526164594989677000000:=
+ rkw
+def qGo:Page:=⟨88021,28892,450769,76,76,36621841,1336,48359,2841,133,16,742,1807,5932⟩
+private theorem rhM:qGo.d06 0 5932 403419768826728495617933248:=
+ Page.d06.fit20 0 8 Kq
+theorem qvw:qGo.d06 0 qGo.stop 403419768826728495617933248:=
+ rhM
+def qGp:Page:=⟨88021,28892,453462,77,77,36618941,1336,48359,2841,134,24,615,1505,5890⟩
+private theorem riO:qGp.d06 0 5890 406616685311144247240281400:=
+ Page.d06.fit20 0 10 Kq
+theorem qvx:qGp.d06 0 qGp.stop 406616685311144247240281400:=
+ riO
+def qGq:Page:=⟨88021,28892,456154,78,78,36616041,1336,48359,2841,135,24,587,1448,5849⟩
+private theorem rg7:qGq.d06 0 5849 405231210659083161750797568:=
+ Page.d06.fit20 0 10 Kq
+theorem qvy:qGq.d06 0 qGq.stop 405231210659083161750797568:=
+ rg7
+def qGr:Page:=⟨88021,28892,458846,79,79,36613141,1336,48359,2841,137,24,584,1448,5809⟩
+private theorem rn4:qGr.d06 0 5809 402301771704703494007170624:=
+ Page.d06.fit20 0 10 Kq
+theorem qvz:qGr.d06 0 qGr.stop 402301771704703494007170624:=
+ rn4
+def qGs:Page:=⟨88021,28892,461538,80,80,36610241,1336,48359,2841,138,16,670,1674,5770⟩
+private theorem rf6:qGs.d06 0 5770 399452071322588519792396160:=
+ Page.d06.fit20 0 9 Kq
+theorem qvA:qGs.d06 0 qGs.stop 399452071322588519792396160:=
+ rf6
+def qGu:Page:=⟨88021,28892,464231,81,90,49018430,1336,48359,2841,139,24,970,2445,5732⟩
+private theorem rlu:qGu.d06 0 5732 399285895574611003722487920:=
+ Page.d06.fit20 0 6 Kq
+theorem qvD:qGu.d06 0 qGu.stop 399285895574611003722487920:=
+ rlu
+def qGv:Page:=⟨88021,28892,493000,91,100,48989430,1336,48359,2841,148,24,812,2163,5418⟩
+private theorem rhN:qGv.d06 0 5418 403130301701968536073435008:=
+ Page.d06.fit20 0 7 Kq
+theorem qvE:qGv.d06 0 qGv.stop 403130301701968536073435008:=
+ rhN
+def qRR:Page:=⟨75000,24618,494200,1,1,38951316,1336,48359,2841,25,6,1197,983,15001⟩
+private theorem rjA:qRR.d06 0 15001 150818358697518717220933848:=
+ Page.d06.fit20 0 13 Kq
+theorem qJC:qRR.d06 0 qRR.stop 150818358697518717220933848:=
+ rjA
+def qRS:Page:=⟨75000,24618,472899,2,2,38948416,1336,48359,2841,28,6,1230,1010,15001⟩
+private theorem rm8:qRS.d06 0 15001 132331868560465317162460800:=
+ Page.d06.fit20 0 13 Kq
+theorem qJD:qRS.d06 0 qRS.stop 132331868560465317162460800:=
+ rm8
+def qRT:Page:=⟨75000,24618,451597,3,3,38945516,1336,48359,2841,30,6,1230,1010,15001⟩
+private theorem rjB:qRT.d06 0 15001 118793465038379622710890800:=
+ Page.d06.fit20 0 13 Kq
+theorem qJE:qRT.d06 0 qRT.stop 118793465038379622710890800:=
+ rjB
+def qRU:Page:=⟨75000,24618,447336,4,4,38942616,1336,48359,2841,31,7,1131,929,15001⟩
+private theorem rhO:qRU.d06 0 15001 117989032177149403252932768:=
+ Page.d06.fit20 0 14 Kq
+theorem qJF:qRU.d06 0 qRU.stop 117989032177149403252932768:=
+ rhO
+def qRV:Page:=⟨75000,24618,443076,5,5,38939716,1336,48359,2841,34,6,1296,1064,15001⟩
+private theorem rfm:qRV.d06 0 15001 111246813923108661795121152:=
+ Page.d06.fit20 0 12 Kq
+theorem qJG:qRV.d06 0 qRV.stop 111246813923108661795121152:=
+ rfm
+def qRW:Page:=⟨75000,24618,438816,6,6,38936816,1336,48359,2841,36,6,1230,1010,15001⟩
+private theorem rfn:qRW.d06 0 15001 105573292072903000481788800:=
+ Page.d06.fit20 0 13 Kq
+theorem qJH:qRW.d06 0 qRW.stop 105573292072903000481788800:=
+ rfn
+def qRX:Page:=⟨75000,24618,434555,7,7,38933916,1336,48359,2841,38,6,1263,1037,15001⟩
+private theorem rmc:qRX.d06 0 15001 102336709966965703939606290:=
+ Page.d06.fit20 0 12 Kq
+theorem qJI:qRX.d06 0 qRX.stop 102336709966965703939606290:=
+ rmc
+def qRY:Page:=⟨75000,24618,432425,8,8,38931016,1336,48359,2841,38,6,1263,1037,15001⟩
+private theorem rm9:qRY.d06 0 15001 106707077774005328013528084:=
+ Page.d06.fit20 0 12 Kq
+theorem qJJ:qRY.d06 0 qRY.stop 106707077774005328013528084:=
+ rm9
+def qRZ:Page:=⟨75000,24618,430295,9,9,38928116,1336,48359,2841,38,7,1197,983,15001⟩
+private theorem rhP:qRZ.d06 0 15001 111433171096850244465961368:=
+ Page.d06.fit20 0 13 Kq
+theorem qJK:qRZ.d06 0 qRZ.stop 111433171096850244465961368:=
+ rhP
+def qR0:Page:=⟨75000,24618,428165,10,10,38925216,1336,48359,2841,38,10,1597,655,15001⟩
+private theorem rlv:qR0.d06 0 15001 122513497453148756851466250:=
+ Page.d06.fit20 0 10 Kq
+theorem qJL:qR0.d06 0 qR0.stop 122513497453148756851466250:=
+ rlv
+def qR1:Page:=⟨75000,24618,426035,11,11,38922316,1336,48359,2841,38,9,1641,808,15001⟩
+private theorem rkx:qR1.d06 0 15001 128397233335225163704370766:=
+ Page.d06.fit20 0 10 Kq
+theorem qJM:qR1.d06 0 qR1.stop 128397233335225163704370766:=
+ rkx
+def qR2:Page:=⟨75000,24618,400473,12,12,38919416,1336,48359,2841,41,10,1641,673,15001⟩
+private theorem rhQ:qR2.d06 0 15001 110606153607343057912336500:=
+ Page.d06.fit20 0 10 Kq
+theorem qJN:qR2.d06 0 qR2.stop 110606153607343057912336500:=
+ rhQ
+def qR3:Page:=⟨75000,24618,374911,13,13,38916516,1336,48359,2841,43,10,1685,829,15001⟩
+private theorem rky:qR3.d06 0 15001 101111060190882598297557800:=
+ Page.d06.fit20 0 9 Kq
+theorem qJO:qR3.d06 0 qR3.stop 101111060190882598297557800:=
+ rky
+def qR4:Page:=⟨75000,24618,349348,14,14,38913616,1336,48359,2841,47,8,1896,777,15001⟩
+private theorem rlw:qR4.d06 0 15001 82416941341297186291894800:=
+ Page.d06.fit20 0 8 Kq
+theorem qJP:qR4.d06 0 qR4.stop 82416941341297186291894800:=
+ rlw
+def qR5:Page:=⟨75000,24618,323786,15,16,38907816,1336,48359,2841,49,10,1553,637,15001⟩
+private theorem rlx:qR5.d06 0 15001 74949259781922418546661140:=
+ Page.d06.fit20 0 10 Kq
+theorem qJQ:qR5.d06 0 qR5.stop 74949259781922418546661140:=
+ rlx
+def qR6:Page:=⟨75000,24618,306745,17,18,38902016,1336,48359,2841,53,10,1641,808,15001⟩
+private theorem rn5:qR6.d06 0 15001 71060148566118842820049920:=
+ Page.d06.fit20 0 10 Kq
+theorem qJR:qR6.d06 0 qR6.stop 71060148566118842820049920:=
+ rn5
+def qR7:Page:=⟨75000,24618,289704,19,20,38896216,1336,48359,2841,56,9,1817,1043,15001⟩
+private theorem rhR:qR7.d06 0 15001 70865177238185979476892546:=
+ Page.d06.fit20 0 9 Kq
+theorem qJS:qR7.d06 0 qR7.stop 70865177238185979476892546:=
+ rhR
+def qR8:Page:=⟨75000,24618,272662,21,24,38884616,1336,48359,2841,59,10,1382,1048,12984⟩
+private theorem rfo:qR8.d06 0 12984 72630389951863629276649920:=
+ Page.d06.fit20 0 10 Kq
+theorem qJT:qR8.d06 0 qR8.stop 72630389951863629276649920:=
+ rfo
+def qR9:Page:=⟨75000,24618,272662,25,28,38873016,1336,48359,2841,65,16,1225,1244,10907⟩
+private theorem rkz:qR9.d06 0 10907 83367013746757978832144640:=
+ Page.d06.fit20 0 9 Kq
+theorem qJU:qR9.d06 0 qR9.stop 83367013746757978832144640:=
+ rkz
+def qSa:Page:=⟨75000,24618,272662,29,32,38861416,1336,48359,2841,70,16,1261,1651,9403⟩
+private theorem rf7:qSa.d06 0 9403 95650185976297895161995776:=
+ Page.d06.fit20 0 8 Kq
+theorem qJV:qSa.d06 0 qSa.stop 95650185976297895161995776:=
+ rf7
+def qSb:Page:=⟨75000,24618,274792,33,40,38838216,1336,48359,2841,72,16,847,1251,8328⟩
+private theorem riQ:qSb.d06 0 8328 113524155173561664914453888:=
+ Page.d06.fit20 0 10 Kq
+theorem qJW:qSb.d06 0 qSb.stop 113524155173561664914453888:=
+ riQ
+def qSc:Page:=⟨75000,24618,280473,41,48,38815016,1336,48359,2841,80,16,793,1424,6841⟩
+private theorem rmf:qSc.d06 0 6841 129644026550384031671938304:=
+ Page.d06.fit20 0 9 Kq
+theorem qJX:qSc.d06 0 qSc.stop 129644026550384031671938304:=
+ rmf
+def qSd:Page:=⟨75000,24618,322189,49,56,38791816,1336,48359,2841,92,16,791,1482,6576⟩
+private theorem rjC:qSd.d06 0 6576 141540173630592262935434688:=
+ Page.d06.fit20 0 9 Kq
+theorem qJY:qSd.d06 0 qSd.stop 141540173630592262935434688:=
+ rjC
+def qSe:Page:=⟨75000,24618,334011,57,60,38780216,1336,48359,2841,97,16,883,1852,5860⟩
+private theorem rf8:qSe.d06 0 5860 158311073742991565521667776:=
+ Page.d06.fit20 0 7 Kq
+theorem qJZ:qSe.d06 0 qSe.stop 158311073742991565521667776:=
+ rf8
+def qSf:Page:=⟨75000,24618,339763,61,64,38768616,1336,48359,2841,99,16,807,1780,5570⟩
+private theorem rn6:qSf.d06 0 5570 167473496627450694640133760:=
+ Page.d06.fit20 0 7 Kq
+theorem qJ0:qSf.d06 0 qSf.stop 167473496627450694640133760:=
+ rn6
+def qSg:Page:=⟨75000,24618,352544,65,68,38757016,1336,48359,2841,102,24,609,1383,5424⟩
+private theorem rn7:qSg.d06 0 5424 174743056506143152664352288:=
+ Page.d06.fit20 0 9 Kq
+theorem qJ1:qSg.d06 0 qSg.stop 174743056506143152664352288:=
+ rn7
+def qSh:Page:=⟨75000,24618,365325,69,72,38745416,1336,48359,2841,107,16,687,1597,5295⟩
+private theorem rmg:qSh.d06 0 5295 173217127561920726350016960:=
+ Page.d06.fit20 0 8 Kq
+theorem qJ2:qSh.d06 0 qSh.stop 173217127561920726350016960:=
+ rmg
+def qSi:Page:=⟨75000,24618,377204,73,74,38739616,1336,48359,2841,110,24,580,1383,5168⟩
+private theorem rjD:qSi.d06 0 5168 178204211644412519142543360:=
+ Page.d06.fit20 0 9 Kq
+theorem qJ3:qSi.d06 0 qSi.stop 178204211644412519142543360:=
+ rjD
+def qSj:Page:=⟨75000,24618,381793,75,76,38733816,1336,48359,2841,112,16,661,1597,5091⟩
+private theorem rmh:qSj.d06 0 5091 176077074371998613532350672:=
+ Page.d06.fit20 0 8 Kq
+theorem qJ4:qSj.d06 0 qSj.stop 176077074371998613532350672:=
+ rmh
+def qSk:Page:=⟨75000,24618,386381,77,78,38728016,1336,48359,2841,114,16,627,1540,5018⟩
+private theorem riR:qSk.d06 0 5018 175835231917802372749408960:=
+ Page.d06.fit20 0 9 Kq
+theorem qJ5:qSk.d06 0 qSk.stop 175835231917802372749408960:=
+ riR
+def qSl:Page:=⟨75000,24618,390969,79,79,38725116,1336,48359,2841,117,16,643,1597,4949⟩
+private theorem rjE:qSl.d06 0 4949 172457493905109044172346288:=
+ Page.d06.fit20 0 8 Kq
+theorem qJ6:qSl.d06 0 qSl.stop 172457493905109044172346288:=
+ rjE
+def qSm:Page:=⟨75000,24618,393262,80,80,38722216,1336,48359,2841,118,16,615,1540,4916⟩
+private theorem rga:qSm.d06 0 4916 170939032950242053700846720:=
+ Page.d06.fit20 0 8 Kq
+theorem qJ7:qSm.d06 0 qSm.stop 170939032950242053700846720:=
+ rga
+def qSn:Page:=⟨75000,24618,395557,81,90,49018430,1336,48359,2841,118,24,731,1843,4884⟩
+private theorem rfp:qSn.d06 0 4884 175169957626005698388515760:=
+ Page.d06.fit20 0 7 Kq
+theorem na1:qSn.d06 0 qSn.stop 175169957626005698388515760:=
+ rfp
+def qSo:Page:=⟨75000,24618,420070,91,100,48989430,1336,48359,2841,126,16,722,1925,4617⟩
+private theorem rgb:qSo.d06 0 4617 175994647370990002333856000:=
+ Page.d06.fit20 0 7 Kq
+theorem qJ8:qSo.d06 0 qSo.stop 175994647370990002333856000:=
+ rgb
+def q2P:Page:=⟨52000,17068,342646,1,1,40828628,1336,48359,2841,19,6,739,606,10401⟩
+private theorem rhS:q2P.d06 0 10401 21545946171700241807397036:=
+ Page.d06.fit20 0 15 Kq
+theorem qVf:q2P.d06 0 q2P.stop 21545946171700241807397036:=
+ rhS
+def q2Q:Page:=⟨52000,17068,327876,2,2,40825728,1336,48359,2841,21,6,762,625,10401⟩
+private theorem rkA:q2Q.d06 0 10401 18843971495512139203129164:=
+ Page.d06.fit20 0 14 Kq
+theorem qVg:q2Q.d06 0 q2Q.stop 18843971495512139203129164:=
+ rkA
+def q2R:Page:=⟨52000,17068,313107,3,3,40822828,1336,48359,2841,22,6,785,644,10401⟩
+private theorem rhT:q2R.d06 0 10401 17276794324457195452934730:=
+ Page.d06.fit20 0 14 Kq
+theorem qVh:q2R.d06 0 q2R.stop 17276794324457195452934730:=
+ rhT
+def q2S:Page:=⟨52000,17068,310153,4,4,40819928,1336,48359,2841,23,6,785,644,10401⟩
+private theorem rgc:q2S.d06 0 10401 16895705060253511191187140:=
+ Page.d06.fit20 0 14 Kq
+theorem qVi:q2S.d06 0 q2S.stop 16895705060253511191187140:=
+ rgc
+def q2T:Page:=⟨52000,17068,307199,5,5,40817028,1336,48359,2841,25,6,808,663,10401⟩
+private theorem rjF:q2T.d06 0 10401 15785401782735403259072712:=
+ Page.d06.fit20 0 13 Kq
+theorem qVj:q2T.d06 0 q2T.stop 15785401782735403259072712:=
+ rjF
+def q2U:Page:=⟨52000,17068,304246,6,6,40814128,1336,48359,2841,26,6,831,681,10401⟩
+private theorem rna:q2U.d06 0 10401 15562881131513275857157164:=
+ Page.d06.fit20 0 13 Kq
+theorem qVk:q2U.d06 0 q2U.stop 15562881131513275857157164:=
+ rna
+def q2V:Page:=⟨52000,17068,301292,7,7,40811228,1336,48359,2841,28,6,854,700,10401⟩
+private theorem riS:q2V.d06 0 10401 14554893480235389280841856:=
+ Page.d06.fit20 0 13 Kq
+theorem qVl:q2V.d06 0 q2V.stop 14554893480235389280841856:=
+ riS
+def q2W:Page:=⟨52000,17068,299815,8,8,40808328,1336,48359,2841,28,6,854,700,10401⟩
+private theorem rn8:q2W.d06 0 10401 15203591008694800601205456:=
+ Page.d06.fit20 0 13 Kq
+theorem qVm:q2W.d06 0 q2W.stop 15203591008694800601205456:=
+ rn8
+def q2X:Page:=⟨52000,17068,298338,9,9,40805428,1336,48359,2841,28,6,968,793,10401⟩
+private theorem rkC:q2X.d06 0 10401 16467691777439989243689456:=
+ Page.d06.fit20 0 11 Kq
+theorem qVn:q2X.d06 0 q2X.stop 16467691777439989243689456:=
+ rkC
+def q2Y:Page:=⟨52000,17068,296861,10,10,40802528,1336,48359,2841,28,8,1139,467,10401⟩
+private theorem rfq:q2Y.d06 0 10401 17488059822579193412655896:=
+ Page.d06.fit20 0 10 Kq
+theorem qVo:q2Y.d06 0 q2Y.stop 17488059822579193412655896:=
+ rfq
+def q2Z:Page:=⟨52000,17068,295384,11,11,40799628,1336,48359,2841,28,9,1047,515,10401⟩
+private theorem rjG:q2Z.d06 0 10401 18509195797947727058565585:=
+ Page.d06.fit20 0 10 Kq
+theorem qVp:q2Z.d06 0 q2Z.stop 18509195797947727058565585:=
+ rjG
+def q20:Page:=⟨52000,17068,277661,12,12,40796728,1336,48359,2841,29,8,1139,560,10401⟩
+private theorem roZ:q20.d06 0 10401 16794700337044698109823504:=
+ Page.d06.fit20 0 10 Kq
+theorem qVq:q20.d06 0 q20.stop 16794700337044698109823504:=
+ roZ
+def q21:Page:=⟨52000,17068,259938,13,14,40790928,1336,48359,2841,31,6,1192,587,10401⟩
+private theorem rkD:q21.d06 0 10401 14731958522752650011757792:=
+ Page.d06.fit20 0 9 Kq
+theorem qVr:q21.d06 0 q21.stop 14731958522752650011757792:=
+ rkD
+def q22:Page:=⟨52000,17068,224492,15,16,40785128,1336,48359,2841,35,8,1108,454,10401⟩
+private theorem rnb:q22.d06 0 10401 10881098392572960370316800:=
+ Page.d06.fit20 0 10 Kq
+theorem qVs:q22.d06 0 q22.stop 10881098392572960370316800:=
+ rnb
+def q23:Page:=⟨52000,17068,212677,17,18,40779328,1336,48359,2841,38,8,1169,575,10401⟩
+private theorem riT:q23.d06 0 10401 10167718326324004397157584:=
+ Page.d06.fit20 0 9 Kq
+theorem qVt:q23.d06 0 q23.stop 10167718326324004397157584:=
+ riT
+def q24:Page:=⟨52000,17068,200861,19,20,40773528,1336,48359,2841,40,8,1261,723,10401⟩
+private theorem rkF:q24.d06 0 10401 10251181555352417735989648:=
+ Page.d06.fit20 0 9 Kq
+theorem qVu:q24.d06 0 q24.stop 10251181555352417735989648:=
+ rkF
+def q25:Page:=⟨52000,17068,189046,21,24,40761928,1336,48359,2841,42,8,1011,671,9003⟩
+private theorem rn9:q25.d06 0 9003 10348301462160237065669664:=
+ Page.d06.fit20 0 9 Kq
+theorem qVv:q25.d06 0 q25.stop 10348301462160237065669664:=
+ rn9
+def q26:Page:=⟨52000,17068,189046,25,28,40750328,1336,48359,2841,47,10,960,1084,7562⟩
+private theorem rg8:q26.d06 0 7562 11897043629965310737588480:=
+ Page.d06.fit20 0 8 Kq
+theorem qVw:q26.d06 0 q26.stop 11897043629965310737588480:=
+ rg8
+def q27:Page:=⟨52000,17068,189046,29,32,40738728,1336,48359,2841,46,10,977,1279,6519⟩
+private theorem rjH:q27.d06 0 6519 16346329077767002779282100:=
+ Page.d06.fit20 0 7 Kq
+theorem qVx:q27.d06 0 q27.stop 16346329077767002779282100:=
+ rjH
+def q28:Page:=⟨52000,17068,190523,33,40,40715528,1336,48359,2841,50,9,722,1067,5774⟩
+private theorem rnc:q28.d06 0 5774 17549629517751912458796024:=
+ Page.d06.fit20 0 8 Kq
+theorem qVy:q28.d06 0 q28.stop 17549629517751912458796024:=
+ rnc
+def q29:Page:=⟨52000,17068,194461,41,48,40692328,1336,48359,2841,56,9,686,1234,4743⟩
+private theorem rjI:q29.d06 0 4743 20046399921215631877898016:=
+ Page.d06.fit20 0 7 Kq
+theorem qVz:q29.d06 0 q29.stop 20046399921215631877898016:=
+ rjI
+def q3a:Page:=⟨52000,17068,223384,49,56,40669128,1336,48359,2841,64,9,659,1234,4559⟩
+private theorem rhU:q3a.d06 0 4559 21745987519060993174095888:=
+ Page.d06.fit20 0 7 Kq
+theorem qVA:q3a.d06 0 q3a.stop 21745987519060993174095888:=
+ rhU
+def q3b:Page:=⟨52000,17068,231581,57,64,40645928,1336,48359,2841,67,10,548,1147,4063⟩
+private theorem rgd:q3b.d06 0 4063 24778286391798130650757330:=
+ Page.d06.fit20 0 8 Kq
+theorem qVB:q3b.d06 0 q3b.stop 24778286391798130650757330:=
+ rgd
+def q3c:Page:=⟨52000,17068,244430,65,68,40634328,1336,48359,2841,71,16,479,1084,3761⟩
+private theorem rjJ:q3c.d06 0 3761 26589512079181906431855232:=
+ Page.d06.fit20 0 8 Kq
+theorem qVC:q3c.d06 0 q3c.stop 26589512079181906431855232:=
+ rjJ
+def q3d:Page:=⟨52000,17068,253292,69,72,40622728,1336,48359,2841,74,10,546,1267,3671⟩
+private theorem riU:q3d.d06 0 3671 26822083497985136953895520:=
+ Page.d06.fit20 0 7 Kq
+theorem qVD:q3d.d06 0 q3d.stop 26822083497985136953895520:=
+ riU
+def q3e:Page:=⟨52000,17068,261528,73,76,40611128,1336,48359,2841,76,9,517,1227,3583⟩
+private theorem rhV:q3e.d06 0 3583 27593277723574030057877028:=
+ Page.d06.fit20 0 7 Kq
+theorem qVE:q3e.d06 0 q3e.stop 27593277723574030057877028:=
+ rhV
+def q3f:Page:=⟨52000,17068,267891,77,78,40605328,1336,48359,2841,79,10,516,1267,3480⟩
+private theorem rfs:q3f.d06 0 3480 27462141663472368896442840:=
+ Page.d06.fit20 0 7 Kq
+theorem qVF:q3f.d06 0 q3f.stop 27462141663472368896442840:=
+ rfs
+def q3g:Page:=⟨52000,17068,271072,79,80,40599528,1336,48359,2841,81,10,494,1227,3432⟩
+private theorem rmi:q3g.d06 0 3432 26881102786234650385361280:=
+ Page.d06.fit20 0 7 Kq
+theorem qVG:q3g.d06 0 q3g.stop 26881102786234650385361280:=
+ rmi
+def q3h:Page:=⟨52000,17068,274253,81,90,49018430,1336,48359,2841,82,16,490,1234,3386⟩
+private theorem rmj:q3h.d06 0 3386 26845427842146178270692224:=
+ Page.d06.fit20 0 7 Kq
+theorem qVH:q3h.d06 0 q3h.stop 26845427842146178270692224:=
+ rmj
+def q3i:Page:=⟨52000,17068,291249,91,100,48989430,1336,48359,2841,87,16,408,1084,3201⟩
+private theorem rft:q3i.d06 0 3201 27531207866776293174296064:=
+ Page.d06.fit20 0 8 Kq
+theorem qVI:q3i.d06 0 q3i.stop 27531207866776293174296064:=
+ rft
+def raI:Page:=⟨37000,12145,243805,1,2,45049679,1336,48359,2841,15,3,614,504,7401⟩
+private theorem rfu:raI.d06 0 7401 3236465655849004712390688:=
+ Page.d06.fit20 0 13 Kq
+theorem q5H:raI.d06 0 raI.stop 3236465655849004712390688:=
+ rfu
+def raJ:Page:=⟨37000,12145,222788,3,4,45043879,1336,48359,2841,17,3,723,594,7401⟩
+private theorem roa:raJ.d06 0 7401 2665616241411676317239343:=
+ Page.d06.fit20 0 11 Kq
+theorem q5I:raJ.d06 0 raJ.stop 2665616241411676317239343:=
+ roa
+def raK:Page:=⟨37000,12145,218584,5,6,45038079,1336,48359,2841,19,3,679,558,7401⟩
+private theorem rhW:raK.d06 0 7401 2385381058326885750469872:=
+ Page.d06.fit20 0 11 Kq
+theorem q5J:raK.d06 0 raK.stop 2385381058326885750469872:=
+ rhW
+def raL:Page:=⟨37000,12145,214381,7,8,45032279,1336,48359,2841,21,3,701,576,7401⟩
+private theorem riV:raL.d06 0 7401 2201424844895231400549705:=
+ Page.d06.fit20 0 11 Kq
+theorem q5K:raL.d06 0 raL.stop 2201424844895231400549705:=
+ riV
+def raM:Page:=⟨37000,12145,212279,9,10,45026479,1336,48359,2841,21,5,935,384,7401⟩
+private theorem rmk:raM.d06 0 7401 2629372569168570518889450:=
+ Page.d06.fit20 0 8 Kq
+theorem q5L:raM.d06 0 raM.stop 2629372569168570518889450:=
+ rmk
+def raN:Page:=⟨37000,12145,210177,11,12,45020679,1336,48359,2841,21,5,935,537,7401⟩
+private theorem ro0:raN.d06 0 7401 2995492594705022550008610:=
+ Page.d06.fit20 0 8 Kq
+theorem q5M:raN.d06 0 raN.stop 2995492594705022550008610:=
+ ro0
+def raO:Page:=⟨37000,12145,184956,13,16,45009079,1336,48359,2841,23,5,766,314,7401⟩
+private theorem rly:raO.d06 0 7401 2340722671732592968788520:=
+ Page.d06.fit20 0 10 Kq
+theorem q5N:raO.d06 0 raO.stop 2340722671732592968788520:=
+ rly
+def raP:Page:=⟨37000,12145,151328,17,20,44997479,1336,48359,2841,28,6,790,324,7401⟩
+private theorem riW:raP.d06 0 7401 1593483987094785583941120:=
+ Page.d06.fit20 0 10 Kq
+theorem q5O:raP.d06 0 raP.stop 1593483987094785583941120:=
+ riW
+def raQ:Page:=⟨37000,12145,134513,21,24,44985879,1336,48359,2841,31,6,859,652,6406⟩
+private theorem rml:raQ.d06 0 6406 1645893901431518656196136:=
+ Page.d06.fit20 0 8 Kq
+theorem q5P:raQ.d06 0 raQ.stop 1645893901431518656196136:=
+ rml
+def raR:Page:=⟨37000,12145,134513,25,32,44962679,1336,48359,2841,34,6,621,630,5381⟩
+private theorem rfw:raR.d06 0 5381 1948051624185350712118440:=
+ Page.d06.fit20 0 9 Kq
+theorem q5Q:raR.d06 0 raR.stop 1948051624185350712118440:=
+ rfw
+def raS:Page:=⟨37000,12145,135564,33,40,44939479,1336,48359,2841,35,8,594,878,4108⟩
+private theorem ro1:raS.d06 0 4108 3172433774814522739750400:=
+ Page.d06.fit20 0 7 Kq
+theorem q5R:raS.d06 0 raS.stop 3172433774814522739750400:=
+ ro1
+def raT:Page:=⟨37000,12145,138367,41,48,44916279,1336,48359,2841,40,8,567,1021,3375⟩
+private theorem rkG:raT.d06 0 3375 3484702951079310388410912:=
+ Page.d06.fit20 0 6 Kq
+theorem q5S:raT.d06 0 raT.stop 3484702951079310388410912:=
+ rkG
+def raU:Page:=⟨37000,12145,158946,49,56,44893079,1336,48359,2841,45,8,545,1021,3244⟩
+private theorem rob:raU.d06 0 3244 3885209368729303442798176:=
+ Page.d06.fit20 0 6 Kq
+theorem q5T:raU.d06 0 raU.stop 3885209368729303442798176:=
+ rob
+def raV:Page:=⟨37000,12145,164779,57,64,44869879,1336,48359,2841,48,8,486,1021,2891⟩
+private theorem rmm:raV.d06 0 2891 4306779802277281855453416:=
+ Page.d06.fit20 0 6 Kq
+theorem q5U:raV.d06 0 raV.stop 4306779802277281855453416:=
+ rmm
+def raW:Page:=⟨37000,12145,173922,65,72,44846679,1336,48359,2841,50,9,397,902,2676⟩
+private theorem rjK:raW.d06 0 2676 4787662544991026251012836:=
+ Page.d06.fit20 0 7 Kq
+theorem q5V:raW.d06 0 raW.stop 4787662544991026251012836:=
+ rjK
+def raX:Page:=⟨37000,12145,186087,73,80,44823479,1336,48359,2841,54,8,370,878,2550⟩
+private theorem rnf:raX.d06 0 2550 4895163590311948729573760:=
+ Page.d06.fit20 0 7 Kq
+theorem q5W:raX.d06 0 raX.stop 4895163590311948729573760:=
+ rnf
+def raY:Page:=⟨37000,12145,195141,81,90,49018430,1336,48359,2841,58,12,323,815,2410⟩
+private theorem rjL:raY.d06 0 2410 4788448121865439042349520:=
+ Page.d06.fit20 0 8 Kq
+theorem q5X:raY.d06 0 raY.stop 4788448121865439042349520:=
+ rjL
+def raZ:Page:=⟨37000,12145,207235,91,100,48989430,1336,48359,2841,62,12,263,700,2278⟩
+private theorem rnh:raZ.d06 0 2278 4787404445350551230253600:=
+ Page.d06.fit20 0 9 Kq
+theorem q5Y:raZ.d06 0 raZ.stop 4787404445350551230253600:=
+ rnh
+end ahk.Geo.ahm.ahl.aAv.Low
 end
 section
-namespace Iris71.Geo.Radial.Quintic.Catalog.Low
-open Atlas71.Physical.Mixed.Numeric
-def b256:Book:=⟨Grid.Low.plan256,nab9,4817,2091702233,1,900,1075,0,128,785,613454255594694595940557515229416,443663901883923216,350356770763895032719674730⟩
-theorem c256:b256.Checked:=⟨nac0,Grid.Low.audit256.audit,drift0,tail88021,by decide+kernel⟩
-def b257:Book:=⟨Grid.Low.plan257,nab9,4817,2091702233,1,900,1075,0,128,785,582257112163039076031075315938832,443663901883923216,303406265364452421743156000⟩
-theorem c257:b257.Checked:=⟨nac0,Grid.Low.audit257.audit,drift1,tail88021,by decide+kernel⟩
-def b258:Book:=⟨Grid.Low.plan258,nab9,4817,2091702233,1,900,1075,0,128,785,551059968731383556121593116648248,443663901883923216,274929537211617654304258872⟩
-theorem c258:b258.Checked:=⟨nac0,Grid.Low.audit258.audit,drift2,tail88021,by decide+kernel⟩
-def b259:Book:=⟨Grid.Low.plan259,nab9,4817,2091702233,1,900,1075,0,128,785,541173615350185891281533717837664,443663901883923216,277218321150149210153288512⟩
-theorem c259:b259.Checked:=⟨nac0,Grid.Low.audit259.audit,drift3,tail88021,by decide+kernel⟩
-def b260:Book:=⟨Grid.Low.plan260,nab9,4817,2091702233,1,900,1075,0,128,785,531287261968988226441474319027080,443663901883923216,261829204724793744741931248⟩
-theorem c260:b260.Checked:=⟨nac0,Grid.Low.audit260.audit,drift4,tail88021,by decide+kernel⟩
-def b261:Book:=⟨Grid.Low.plan261,nab9,4817,2091702233,1,900,1075,0,128,785,521400908587790561601414920216496,443663901883923216,249557243449587706008866476⟩
-theorem c261:b261.Checked:=⟨nac0,Grid.Low.audit261.audit,drift5,tail88021,by decide+kernel⟩
-def b262:Book:=⟨Grid.Low.plan262,nab9,4817,2091702233,1,900,1075,0,128,785,511514555206592896761355521405912,443663901883923216,242852053698980081782991640⟩
-theorem c262:b262.Checked:=⟨nac0,Grid.Low.audit262.audit,drift6,tail88021,by decide+kernel⟩
-def b263:Book:=⟨Grid.Low.plan263,nab9,4817,2091702233,1,900,1075,0,128,785,504292050581702463804973972655328,443663901883923216,252980230497212561780451072⟩
-theorem c263:b263.Checked:=⟨nac0,Grid.Low.audit263.audit,drift7,tail88021,by decide+kernel⟩
-def b264:Book:=⟨Grid.Low.plan264,nab9,4817,2091702233,1,900,1075,0,128,785,497069545956812030848592423904744,443663901883923216,263346396602395461164266944⟩
-theorem c264:b264.Checked:=⟨nac0,Grid.Low.audit264.audit,drift8,tail88021,by decide+kernel⟩
-def b265:Book:=⟨Grid.Low.plan265,nab9,4817,2091702233,1,900,1075,0,128,785,489847041331921597892210875154160,443663901883923216,287016720982334805564687168⟩
-theorem c265:b265.Checked:=⟨nac0,Grid.Low.audit265.audit,drift9,tail88021,by decide+kernel⟩
-def b266:Book:=⟨Grid.Low.plan266,nab9,4817,2091702233,1,900,1075,0,128,785,482624536707031164935829326403576,443663901883923216,297538723103296874410908770⟩
-theorem c266:b266.Checked:=⟨nac0,Grid.Low.audit266.audit,drift10,tail88021,by decide+kernel⟩
-def b267:Book:=⟨Grid.Low.plan267,nab9,4817,2091702233,1,900,1075,0,128,785,446099695762761181258991426992992,443663901883923216,263806400598183464940347472⟩
-theorem c267:b267.Checked:=⟨nac0,Grid.Low.audit267.audit,drift11,tail88021,by decide+kernel⟩
-def b268:Book:=⟨Grid.Low.plan268,nab9,4817,2091702233,1,900,1075,0,128,785,409574854818491197582153527582408,443663901883923216,232385855679398260634268960⟩
-theorem c268:b268.Checked:=⟨nac0,Grid.Low.audit268.audit,drift12,tail88021,by decide+kernel⟩
-def b269:Book:=⟨Grid.Low.plan269,nab9,4817,2091702233,1,900,1075,0,128,785,373050013874221213905315628171824,443663901883923216,198691913345371804709480820⟩
-theorem c269:b269.Checked:=⟨nac0,Grid.Low.audit269.audit,drift13,tail88021,by decide+kernel⟩
-def b270:Book:=⟨Grid.Low.plan270,nab9,4817,2091702233,1,900,1075,0,128,785,336525172929951230228477728761240,443663901883923216,174454720756508095928044520⟩
-theorem c270:b270.Checked:=⟨nac0,Grid.Low.audit270.audit,drift14,tail88021,by decide+kernel⟩
-def b271:Book:=⟨Grid.Low.plan271,nab9,4817,2091702233,1,900,1075,0,128,785,321311122036139101621062629830656,443663901883923216,172457753407278766146754560⟩
-theorem c271:b271.Checked:=⟨nac0,Grid.Low.audit271.audit,drift15,tail88021,by decide+kernel⟩
-def b272:Book:=⟨Grid.Low.plan272,nab9,4817,2091702233,1,900,1075,0,128,785,306097071142326973013647530900072,443663901883923216,168413428295345480866034976⟩
-theorem c272:b272.Checked:=⟨nac0,Grid.Low.audit272.audit,drift16,tail88021,by decide+kernel⟩
-def b273:Book:=⟨Grid.Low.plan273,nab9,4817,2091702233,1,900,1075,0,128,785,290883020248514844406232431969488,443663901883923216,168313478180748670597438080⟩
-theorem c273:b273.Checked:=⟨nac0,Grid.Low.audit273.audit,drift17,tail88021,by decide+kernel⟩
-def b274:Book:=⟨Grid.Low.plan274,nab9,4817,2091702233,1,900,1075,0,128,785,275668969354702715798817333038904,443663901883923216,166329647704932435231387264⟩
-theorem c274:b274.Checked:=⟨nac0,Grid.Low.audit274.audit,drift18,tail88021,by decide+kernel⟩
-def b275:Book:=⟨Grid.Low.plan275,nab9,4817,2091702233,1,900,1075,0,128,785,245260563246982428538888492067676,443663901883923216,165556153668631348541949888⟩
-theorem c275:b275.Checked:=⟨nac0,Grid.Low.audit275.audit,drift19,tail88021,by decide+kernel⟩
-def b276:Book:=⟨Grid.Low.plan276,nab9,4817,2091702233,1,900,1075,0,128,785,236292071077972877020261190045508,443663901883923216,184901064305613158048172992⟩
-theorem c276:b276.Checked:=⟨nac0,Grid.Low.audit276.audit,drift20,tail88021,by decide+kernel⟩
-def b277:Book:=⟨Grid.Low.plan277,nab9,4817,2091702233,1,900,1075,0,128,785,227579377225818485423576167392000,443663901883923216,194236789164147022304358400⟩
-theorem c277:b277.Checked:=⟨nac0,Grid.Low.audit277.audit,nbk8,tail88021,by decide+kernel⟩
-def b278:Book:=⟨Grid.Low.plan278,nab9,4817,2091702233,1,900,1075,0,128,785,211210325742339516753291749928732,443663901883923216,221824007199927564371240448⟩
-theorem c278:b278.Checked:=⟨nac0,Grid.Low.audit278.audit,nbk9,tail88021,by decide+kernel⟩
-def b279:Book:=⟨Grid.Low.plan279,nab9,4817,2091702233,1,900,1075,0,128,785,198866109484215930841585287992856,443663901883923216,266094031059164039689214976⟩
-theorem c279:b279.Checked:=⟨nac0,Grid.Low.audit279.audit,nbl0,tail88021,by decide+kernel⟩
-def b280:Book:=⟨Grid.Low.plan280,nab9,4817,2091702233,1,900,1075,0,128,785,188675604396528169552798386749172,443663901883923216,285972563538886345711011200⟩
-theorem c280:b280.Checked:=⟨nac0,Grid.Low.audit280.audit,nbl1,tail88021,by decide+kernel⟩
-def b281:Book:=⟨Grid.Low.plan281,nab9,4817,2091702233,1,900,1075,0,128,785,179666460460512015943536054029952,443663901883923216,302575232654398526646198648⟩
-theorem c281:b281.Checked:=⟨nac0,Grid.Low.audit281.audit,nbl2,tail88021,by decide+kernel⟩
-def b282:Book:=⟨Grid.Low.plan282,nab9,4817,2091702233,1,900,1075,0,128,785,187635310810500196895103798397560,443663901883923216,315648731028786954218151888⟩
-theorem c282:b282.Checked:=⟨nac0,Grid.Low.audit282.audit,nbl3,tail88021,by decide+kernel⟩
-def b283:Book:=⟨Grid.Low.plan283,nab9,4817,2091702233,1,900,1075,0,128,785,201054957427739479960791220565412,443663901883923216,327668933324331577179817704⟩
-theorem c283:b283.Checked:=⟨nac0,Grid.Low.audit283.audit,nbl4,tail88021,by decide+kernel⟩
-def b284:Book:=⟨Grid.Low.plan284,nab9,4817,2091702233,1,900,1075,0,128,785,199085320901662295971008269645676,443663901883923216,344443367170596248015244672⟩
-theorem c284:b284.Checked:=⟨nac0,Grid.Low.audit284.audit,nbl5,tail88021,by decide+kernel⟩
-def b285:Book:=⟨Grid.Low.plan285,nab9,4817,2091702233,1,900,1075,0,128,785,192603186579847629940082463381072,443663901883923216,367407294631083173957944320⟩
-theorem c285:b285.Checked:=⟨nac0,Grid.Low.audit285.audit,nbl6,tail88021,by decide+kernel⟩
-def b286:Book:=⟨Grid.Low.plan286,nab9,4817,2091702233,1,900,1075,0,128,785,188984478298641131411644653018660,443663901883923216,387919829762074424574849024⟩
-theorem c286:b286.Checked:=⟨nac0,Grid.Low.audit286.audit,nbl7,tail88021,by decide+kernel⟩
-def b287:Book:=⟨Grid.Low.plan287,nab9,4817,2091702233,1,900,1075,0,128,785,192370959706772876545436677013040,443663901883923216,398726672116462408797060096⟩
-theorem c287:b287.Checked:=⟨nac0,Grid.Low.audit287.audit,nbl8,tail88021,by decide+kernel⟩
-def b288:Book:=⟨Grid.Low.plan288,nab9,4817,2091702233,1,900,1075,0,128,785,194110630145056664632102360565064,443663901883923216,400014883132112234338650144⟩
-theorem c288:b288.Checked:=⟨nac0,Grid.Low.audit288.audit,nbl9,tail88021,by decide+kernel⟩
-def b289:Book:=⟨Grid.Low.plan289,nab9,4817,2091702233,1,900,1075,0,128,785,195878226084760853214579878005644,443663901883923216,403597553669885496538754784⟩
-theorem c289:b289.Checked:=⟨nac0,Grid.Low.audit289.audit,nbm0,tail88021,by decide+kernel⟩
-def b290:Book:=⟨Grid.Low.plan290,nab9,4817,2091702233,1,900,1075,0,128,785,197671743202923577745088224308224,443663901883923216,406597047325654182893071704⟩
-theorem c290:b290.Checked:=⟨nac0,Grid.Low.audit290.audit,nbm1,tail88021,by decide+kernel⟩
-def b291:Book:=⟨Grid.Low.plan291,nab9,4817,2091702233,1,900,1075,0,128,785,198577646227662332575351001846400,443663901883923216,408471910563047030134151040⟩
-theorem c291:b291.Checked:=⟨nac0,Grid.Low.audit291.audit,nbm2,tail88021,by decide+kernel⟩
-def b292:Book:=⟨Grid.Low.plan292,nab9,4817,2091702233,1,900,1075,0,128,785,198663909076314649012291734523752,443663901883923216,413237844448476441983309952⟩
-theorem c292:b292.Checked:=⟨nac0,Grid.Low.audit292.audit,nbm3,tail88021,by decide+kernel⟩
-def b293:Book:=⟨Grid.Low.plan293,nab9,4817,2091702233,1,900,1075,0,128,785,198762740743977786809559594847560,443663901883923216,407942100683170803260550000⟩
-theorem c293:b293.Checked:=⟨nac0,Grid.Low.audit293.audit,nbm4,tail88021,by decide+kernel⟩
-def b294:Book:=⟨Grid.Low.plan294,nab9,4817,2091702233,1,900,1075,0,128,785,198872209699447848961658905861812,443663901883923216,405242526164594989677000000⟩
-theorem c294:b294.Checked:=⟨nac0,Grid.Low.audit294.audit,nbm5,tail88021,by decide+kernel⟩
-def b295:Book:=⟨Grid.Low.plan295,nab9,4817,2091702233,1,900,1075,0,128,785,198992734391309937876838092587844,443663901883923216,403419768826728495617933248⟩
-theorem c295:b295.Checked:=⟨nac0,Grid.Low.audit295.audit,nbm6,tail88021,by decide+kernel⟩
-def b296:Book:=⟨Grid.Low.plan296,nab9,4817,2091702233,1,900,1075,0,128,785,199124735224572517723788505388016,443663901883923216,406616685311144247240281400⟩
-theorem c296:b296.Checked:=⟨nac0,Grid.Low.audit296.audit,nbm7,tail88021,by decide+kernel⟩
-def b297:Book:=⟨Grid.Low.plan297,nab9,4817,2091702233,1,900,1075,0,128,785,199266344235763938495704337848088,443663901883923216,405231210659083161750797568⟩
-theorem c297:b297.Checked:=⟨nac0,Grid.Low.audit297.audit,nbm8,tail88021,by decide+kernel⟩
-def b298:Book:=⟨Grid.Low.plan298,nab9,4817,2091702233,1,900,1075,0,128,785,199418011626488048360287602916536,443663901883923216,402301771704703494007170624⟩
-theorem c298:b298.Checked:=⟨nac0,Grid.Low.audit298.audit,nbm9,tail88021,by decide+kernel⟩
-def b299:Book:=⟨Grid.Low.plan299,nab9,4817,2091702233,1,900,1075,0,128,785,199579430689749892497899527910448,443663901883923216,399452071322588519792396160⟩
-theorem c299:b299.Checked:=⟨nac0,Grid.Low.audit299.audit,nbn0,tail88021,by decide+kernel⟩
-def b300:Book:=⟨Grid.Low.plan300,nab9,4817,2091702233,1,900,1075,0,128,1050,199751060423745073443792438490680,443663901883923216,399285895574611003722487920⟩
-theorem c300:b300.Checked:=⟨nac0,Grid.Low.audit300.audit,nbn1,tail88021,by decide+kernel⟩
-def b301:Book:=⟨Grid.Low.plan301,nab9,4817,2091702233,1,900,1075,0,128,1050,203266581256614409825431929722620,443663901883923216,403130301701968536073435008⟩
-theorem c301:b301.Checked:=⟨nac0,Grid.Low.audit301.audit,nbn2,tail88021,by decide+kernel⟩
-theorem col0_2:Column 1075 1293 0 128 785 1050 1 900:=
- ⟨(Row.extend 28 (Row.extend 11 (Row.extend 5 (Row.extend 2 (Row.extend 1 (Row.single c256) (Row.single c257)) (Row.extend 3 (Row.single c258) (Row.extend 4 (Row.single c259) (Row.single c260)))) (Row.extend 8 (Row.extend 6 (Row.single c261) (Row.extend 7 (Row.single c262) (Row.single c263))) (Row.extend 9 (Row.single c264) (Row.extend 10 (Row.single c265) (Row.single c266))))) (Row.extend 16 (Row.extend 13 (Row.extend 12 (Row.single c267) (Row.single c268)) (Row.extend 14 (Row.single c269) (Row.extend 15 (Row.single c270) (Row.single c271)))) (Row.extend 20 (Row.extend 17 (Row.single c272) (Row.extend 18 (Row.single c273) (Row.single c274))) (Row.extend 22 (Row.single c275) (Row.extend 24 (Row.single c276) (Row.single c277)))))) (Row.extend 68 (Row.extend 48 (Row.extend 36 (Row.extend 32 (Row.single c278) (Row.single c279)) (Row.extend 40 (Row.single c280) (Row.extend 44 (Row.single c281) (Row.single c282)))) (Row.extend 60 (Row.extend 52 (Row.single c283) (Row.extend 56 (Row.single c284) (Row.single c285))) (Row.extend 64 (Row.single c286) (Row.extend 66 (Row.single c287) (Row.single c288))))) (Row.extend 74 (Row.extend 71 (Row.extend 70 (Row.single c289) (Row.single c290)) (Row.extend 72 (Row.single c291) (Row.extend 73 (Row.single c292) (Row.single c293)))) (Row.extend 77 (Row.extend 75 (Row.single c294) (Row.extend 76 (Row.single c295) (Row.single c296))) (Row.extend 78 (Row.single c297) (Row.extend 79 (Row.single c298) (Row.single c299))))))),
-  (Row.extend 90 (Row.single c300) (Row.single c301))⟩
-def b302:Book:=⟨Grid.Low.plan302,nac8,4105,2019925433,901,3000,1075,0,128,830,265642368307605701249768818785984,233863991549338920,150818358697518717220933848⟩
-theorem c302:b302.Checked:=⟨nad0,Grid.Low.audit302.audit,drift46,tail75000,by decide+kernel⟩
-def b303:Book:=⟨Grid.Low.plan303,nac8,4105,2019925433,901,3000,1075,0,128,830,252135600577974685264338202521318,233863991549338920,132331868560465317162460800⟩
-theorem c303:b303.Checked:=⟨nad0,Grid.Low.audit303.audit,drift47,tail75000,by decide+kernel⟩
-def b304:Book:=⟨Grid.Low.plan304,nac8,4105,2019925433,901,3000,1075,0,128,830,238628291337976012888876848781002,233863991549338920,118793465038379622710890800⟩
-theorem c304:b304.Checked:=⟨nad0,Grid.Low.audit304.audit,drift48,tail75000,by decide+kernel⟩
-def b305:Book:=⟨Grid.Low.plan305,nac8,4105,2019925433,901,3000,1075,0,128,830,234348860273209883027212817592336,233863991549338920,117989032177149403252932768⟩
-theorem c305:b305.Checked:=⟨nad0,Grid.Low.audit305.audit,drift49,tail75000,by decide+kernel⟩
-def b306:Book:=⟨Grid.Low.plan306,nac8,4105,2019925433,901,3000,1075,0,128,830,230069970718811409555579523879320,233863991549338920,111246813923108661795121152⟩
-theorem c306:b306.Checked:=⟨nad0,Grid.Low.audit306.audit,drift50,tail75000,by decide+kernel⟩
-def b307:Book:=⟨Grid.Low.plan307,nac8,4105,2019925433,901,3000,1075,0,128,830,225791081164412936083946230166304,233863991549338920,105573292072903000481788800⟩
-theorem c307:b307.Checked:=⟨nad0,Grid.Low.audit307.audit,drift51,tail75000,by decide+kernel⟩
-def b308:Book:=⟨Grid.Low.plan308,nac8,4105,2019925433,901,3000,1075,0,128,830,221511650099646806222282198977638,233863991549338920,102336709966965703939606290⟩
-theorem c308:b308.Checked:=⟨nad0,Grid.Low.audit308.audit,drift52,tail75000,by decide+kernel⟩
-def b309:Book:=⟨Grid.Low.plan309,nac8,4105,2019925433,901,3000,1075,0,128,830,218386177628356443516119728399122,233863991549338920,106707077774005328013528084⟩
-theorem c309:b309.Checked:=⟨nad0,Grid.Low.audit309.audit,drift53,tail75000,by decide+kernel⟩
-def b310:Book:=⟨Grid.Low.plan310,nac8,4105,2019925433,901,3000,1075,0,128,830,215260705157066080809957257820606,233863991549338920,111433171096850244465961368⟩
-theorem c310:b310.Checked:=⟨nad0,Grid.Low.audit310.audit,drift54,tail75000,by decide+kernel⟩
-def b311:Book:=⟨Grid.Low.plan311,nac8,4105,2019925433,901,3000,1075,0,128,830,212135232685775718103794787242090,233863991549338920,122513497453148756851466250⟩
-theorem c311:b311.Checked:=⟨nad0,Grid.Low.audit311.audit,drift55,tail75000,by decide+kernel⟩
-def b312:Book:=⟨Grid.Low.plan312,nac8,4105,2019925433,901,3000,1075,0,128,830,209009760214485355397632316663574,233863991549338920,128397233335225163704370766⟩
-theorem c312:b312.Checked:=⟨nad0,Grid.Low.audit312.audit,drift56,tail75000,by decide+kernel⟩
-def b313:Book:=⟨Grid.Low.plan313,nac8,4105,2019925433,901,3000,1075,0,128,830,193195616808270461491229316654258,233863991549338920,110606153607343057912336500⟩
-theorem c313:b313.Checked:=⟨nad0,Grid.Low.audit313.audit,drift57,tail75000,by decide+kernel⟩
-def b314:Book:=⟨Grid.Low.plan314,nac8,4105,2019925433,901,3000,1075,0,128,830,177381473402055567584826316644942,233863991549338920,101111060190882598297557800⟩
-theorem c314:b314.Checked:=⟨nad0,Grid.Low.audit314.audit,drift58,tail75000,by decide+kernel⟩
-def b315:Book:=⟨Grid.Low.plan315,nac8,4105,2019925433,901,3000,1075,0,128,830,161566788485473017288392579159976,233863991549338920,82416941341297186291894800⟩
-theorem c315:b315.Checked:=⟨nad0,Grid.Low.audit315.audit,drift59,tail75000,by decide+kernel⟩
-def b316:Book:=⟨Grid.Low.plan316,nac8,4105,2019925433,901,3000,1075,0,128,830,145752645079258123381989579150660,233863991549338920,74949259781922418546661140⟩
-theorem c316:b316.Checked:=⟨nad0,Grid.Low.audit316.audit,drift60,tail75000,by decide+kernel⟩
-def b317:Book:=⟨Grid.Low.plan317,nac8,4105,2019925433,901,3000,1075,0,128,830,132580656127661076986808961710978,233863991549338920,71060148566118842820049920⟩
-theorem c317:b317.Checked:=⟨nad0,Grid.Low.audit317.audit,drift61,tail75000,by decide+kernel⟩
-def b318:Book:=⟨Grid.Low.plan318,nac8,4105,2019925433,901,3000,1075,0,128,830,119408667176064030591628344271296,233863991549338920,70865177238185979476892546⟩
-theorem c318:b318.Checked:=⟨nad0,Grid.Low.audit318.audit,drift62,tail75000,by decide+kernel⟩
-def b319:Book:=⟨Grid.Low.plan319,nac8,4105,2019925433,901,3000,1075,0,128,830,106244628561792699364224830524596,233863991549338920,72630389951863629276649920⟩
-theorem c319:b319.Checked:=⟨nad0,Grid.Low.audit319.audit,drift63,tail75000,by decide+kernel⟩
-def b320:Book:=⟨Grid.Low.plan320,nac8,4105,2019925433,901,3000,1075,0,128,830,98595140444998643058061373635956,233863991549338920,83367013746757978832144640⟩
-theorem c320:b320.Checked:=⟨nad0,Grid.Low.audit320.audit,nbn3,tail75000,by decide+kernel⟩
-def b321:Book:=⟨Grid.Low.plan321,nac8,4105,2019925433,901,3000,1075,0,128,830,91512037526551268237188379465892,233863991549338920,95650185976297895161995776⟩
-theorem c321:b321.Checked:=⟨nad0,Grid.Low.audit321.audit,nbn4,tail75000,by decide+kernel⟩
-def b322:Book:=⟨Grid.Low.plan322,nac8,4105,2019925433,901,3000,1075,0,128,830,86170221647538851816630591793828,233863991549338920,113524155173561664914453888⟩
-theorem c322:b322.Checked:=⟨nad0,Grid.Low.audit322.audit,nbn5,tail75000,by decide+kernel⟩
-def b323:Book:=⟨Grid.Low.plan323,nac8,4105,2019925433,901,3000,1075,0,128,830,77860549081838250703148041242432,233863991549338920,129644026550384031671938304⟩
-theorem c323:b323.Checked:=⟨nad0,Grid.Low.audit323.audit,nbn6,tail75000,by decide+kernel⟩
-def b324:Book:=⟨Grid.Low.plan324,nac8,4105,2019925433,901,3000,1075,0,128,830,87131758711792584836079593091504,233863991549338920,141540173630592262935434688⟩
-theorem c324:b324.Checked:=⟨nad0,Grid.Low.audit324.audit,nbn7,tail75000,by decide+kernel⟩
-def b325:Book:=⟨Grid.Low.plan325,nac8,4105,2019925433,901,3000,1075,0,128,830,83474365479157694960442072415566,233863991549338920,158311073742991565521667776⟩
-theorem c325:b325.Checked:=⟨nad0,Grid.Low.audit325.audit,nbn8,tail75000,by decide+kernel⟩
-def b326:Book:=⟨Grid.Low.plan326,nac8,4105,2019925433,901,3000,1075,0,128,830,81908538805836013171607007183696,233863991549338920,167473496627450694640133760⟩
-theorem c326:b326.Checked:=⟨nad0,Grid.Low.audit326.audit,nbn9,tail75000,by decide+kernel⟩
-def b327:Book:=⟨Grid.Low.plan327,nac8,4105,2019925433,901,3000,1075,0,128,830,83377466632168443228755278914984,233863991549338920,174743056506143152664352288⟩
-theorem c327:b327.Checked:=⟨nad0,Grid.Low.audit327.audit,nbo0,tail75000,by decide+kernel⟩
-def b328:Book:=⟨Grid.Low.plan328,nac8,4105,2019925433,901,3000,1075,0,128,830,84898657398070543421801539096488,233863991549338920,173217127561920726350016960⟩
-theorem c328:b328.Checked:=⟨nad0,Grid.Low.audit328.audit,nbo1,tail75000,by decide+kernel⟩
-def b329:Book:=⟨Grid.Low.plan329,nac8,4105,2019925433,901,3000,1075,0,128,830,86106922293526234266683443438728,233863991549338920,178204211644412519142543360⟩
-theorem c329:b329.Checked:=⟨nad0,Grid.Low.audit329.audit,nbo2,tail75000,by decide+kernel⟩
-def b330:Book:=⟨Grid.Low.plan330,nac8,4105,2019925433,901,3000,1075,0,128,830,86198112269271094493790342764298,233863991549338920,176077074371998613532350672⟩
-theorem c330:b330.Checked:=⟨nad0,Grid.Low.audit330.audit,nbo3,tail75000,by decide+kernel⟩
-def b331:Book:=⟨Grid.Low.plan331,nac8,4105,2019925433,901,3000,1075,0,128,830,86308046637391207662903638500512,233863991549338920,175835231917802372749408960⟩
-theorem c331:b331.Checked:=⟨nad0,Grid.Low.audit331.audit,nbo4,tail75000,by decide+kernel⟩
-def b332:Book:=⟨Grid.Low.plan332,nac8,4105,2019925433,901,3000,1075,0,128,830,86435948041979622617690376914970,233863991549338920,172457493905109044172346288⟩
-theorem c332:b332.Checked:=⟨nad0,Grid.Low.audit332.audit,nbo5,tail75000,by decide+kernel⟩
-def b333:Book:=⟨Grid.Low.plan333,nac8,4105,2019925433,901,3000,1075,0,128,830,86505909966411915490119441435924,233863991549338920,170939032950242053700846720⟩
-theorem c333:b333.Checked:=⟨nad0,Grid.Low.audit333.audit,nbo6,tail75000,by decide+kernel⟩
-def b334:Book:=⟨Grid.Low.plan334,nac8,4105,2019925433,901,3000,1075,0,128,1050,86580733570193553990817427825082,233863991549338920,175169957626005698388515760⟩
-theorem c334:b334.Checked:=⟨nad0,Grid.Low.audit334.audit,nbo7,tail75000,by decide+kernel⟩
-def b335:Book:=⟨Grid.Low.plan335,nac8,4105,2019925433,901,3000,1075,0,128,1050,88106875394966505975417714018804,233863991549338920,175994647370990002333856000⟩
-theorem c335:b335.Checked:=⟨nad0,Grid.Low.audit335.audit,nbo8,tail75000,by decide+kernel⟩
-theorem col1_2:Column 1075 1293 0 128 830 1050 901 3000:=
- ⟨(Row.extend 18 (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.extend 1 (Row.single c302) (Row.single c303)) (Row.extend 3 (Row.single c304) (Row.single c305))) (Row.extend 6 (Row.extend 5 (Row.single c306) (Row.single c307)) (Row.extend 7 (Row.single c308) (Row.single c309)))) (Row.extend 12 (Row.extend 10 (Row.extend 9 (Row.single c310) (Row.single c311)) (Row.extend 11 (Row.single c312) (Row.single c313))) (Row.extend 14 (Row.extend 13 (Row.single c314) (Row.single c315)) (Row.extend 16 (Row.single c316) (Row.single c317))))) (Row.extend 60 (Row.extend 32 (Row.extend 24 (Row.extend 20 (Row.single c318) (Row.single c319)) (Row.extend 28 (Row.single c320) (Row.single c321))) (Row.extend 48 (Row.extend 40 (Row.single c322) (Row.single c323)) (Row.extend 56 (Row.single c324) (Row.single c325)))) (Row.extend 74 (Row.extend 68 (Row.extend 64 (Row.single c326) (Row.single c327)) (Row.extend 72 (Row.single c328) (Row.single c329))) (Row.extend 78 (Row.extend 76 (Row.single c330) (Row.single c331)) (Row.extend 79 (Row.single c332) (Row.single c333)))))),
-  (Row.extend 90 (Row.single c334) (Row.single c335))⟩
-def b336:Book:=⟨Grid.Low.plan336,nac7,2845,1977094433,3001,6000,1075,0,128,870,41566048281004412302041467705448,54041066286024870,21545946171700241807397036⟩
-theorem c336:b336.Checked:=⟨nac9,Grid.Low.audit336.audit,drift80,tail52000,by decide+kernel⟩
-def b337:Book:=⟨Grid.Low.plan337,nac7,2845,1977094433,3001,6000,1075,0,128,870,39452867901138823064527943490384,54041066286024870,18843971495512139203129164⟩
-theorem c337:b337.Checked:=⟨nac9,Grid.Low.audit337.audit,drift81,tail52000,by decide+kernel⟩
-def b338:Book:=⟨Grid.Low.plan338,nac7,2845,1977094433,3001,6000,1075,0,128,870,37339809729648518845036946400552,54041066286024870,17276794324457195452934730⟩
-theorem c338:b338.Checked:=⟨nac9,Grid.Low.audit338.audit,drift82,tail52000,by decide+kernel⟩
-def b339:Book:=⟨Grid.Low.plan339,nac7,2845,1977094433,3001,6000,1075,0,128,870,36670643512150702561703933926800,54041066286024870,16895705060253511191187140⟩
-theorem c339:b339.Checked:=⟨nac9,Grid.Low.audit339.audit,drift83,tail52000,by decide+kernel⟩
-def b340:Book:=⟨Grid.Low.plan340,nac7,2845,1977094433,3001,6000,1075,0,128,870,36001477294652886278370921453048,54041066286024870,15785401782735403259072712⟩
-theorem c340:b340.Checked:=⟨nac9,Grid.Low.audit340.audit,drift84,tail52000,by decide+kernel⟩
-def b341:Book:=⟨Grid.Low.plan341,nac7,2845,1977094433,3001,6000,1075,0,128,870,35332433285530355013060436104528,54041066286024870,15562881131513275857157164⟩
-theorem c341:b341.Checked:=⟨nac9,Grid.Low.audit341.audit,drift85,tail52000,by decide+kernel⟩
-def b342:Book:=⟨Grid.Low.plan342,nac7,2845,1977094433,3001,6000,1075,0,128,870,34663267068032538729727423630776,54041066286024870,14554893480235389280841856⟩
-theorem c342:b342.Checked:=⟨nac9,Grid.Low.audit342.audit,drift86,tail52000,by decide+kernel⟩
-def b343:Book:=⟨Grid.Low.plan343,nac7,2845,1977094433,3001,6000,1075,0,128,870,34174602620830694065666975124688,54041066286024870,15203591008694800601205456⟩
-theorem c343:b343.Checked:=⟨nac9,Grid.Low.audit343.audit,drift87,tail52000,by decide+kernel⟩
-def b344:Book:=⟨Grid.Low.plan344,nac7,2845,1977094433,3001,6000,1075,0,128,870,33685938173628849401606526618600,54041066286024870,16467691777439989243689456⟩
-theorem c344:b344.Checked:=⟨nac9,Grid.Low.audit344.audit,drift88,tail52000,by decide+kernel⟩
-def b345:Book:=⟨Grid.Low.plan345,nac7,2845,1977094433,3001,6000,1075,0,128,870,33197273726427004737546078112512,54041066286024870,17488059822579193412655896⟩
-theorem c345:b345.Checked:=⟨nac9,Grid.Low.audit345.audit,drift89,tail52000,by decide+kernel⟩
-def b346:Book:=⟨Grid.Low.plan346,nac7,2845,1977094433,3001,6000,1075,0,128,870,32708609279225160073485629606424,54041066286024870,18509195797947727058565585⟩
-theorem c346:b346.Checked:=⟨nac9,Grid.Low.audit346.audit,drift90,tail52000,by decide+kernel⟩
-def b347:Book:=⟨Grid.Low.plan347,nac7,2845,1977094433,3001,6000,1075,0,128,870,30234547567142912615449504581264,54041066286024870,16794700337044698109823504⟩
-theorem c347:b347.Checked:=⟨nac9,Grid.Low.audit347.audit,drift91,tail52000,by decide+kernel⟩
-def b348:Book:=⟨Grid.Low.plan348,nac7,2845,1977094433,3001,6000,1075,0,128,870,27760485855060665157413379556104,54041066286024870,14731958522752650011757792⟩
-theorem c348:b348.Checked:=⟨nac9,Grid.Low.audit348.audit,drift92,tail52000,by decide+kernel⟩
-def b349:Book:=⟨Grid.Low.plan349,nac7,2845,1977094433,3001,6000,1075,0,128,870,22812362430896170241341129505784,54041066286024870,10881098392572960370316800⟩
-theorem c349:b349.Checked:=⟨nac9,Grid.Low.audit349.audit,drift93,tail52000,by decide+kernel⟩
-def b350:Book:=⟨Grid.Low.plan350,nac7,2845,1977094433,3001,6000,1075,0,128,870,20752145123091936215607375812856,54041066286024870,10167718326324004397157584⟩
-theorem c350:b350.Checked:=⟨nac9,Grid.Low.audit350.audit,drift94,tail52000,by decide+kernel⟩
-def b351:Book:=⟨Grid.Low.plan351,nac7,2845,1977094433,3001,6000,1075,0,128,870,18691805606912417171851094994696,54041066286024870,10251181555352417735989648⟩
-theorem c351:b351.Checked:=⟨nac9,Grid.Low.audit351.audit,drift95,tail52000,by decide+kernel⟩
-def b352:Book:=⟨Grid.Low.plan352,nac7,2845,1977094433,3001,6000,1075,0,128,870,16632909371665820486338680751380,54041066286024870,10348301462160237065669664⟩
-theorem c352:b352.Checked:=⟨nac9,Grid.Low.audit352.audit,drift96,tail52000,by decide+kernel⟩
-def b353:Book:=⟨Grid.Low.plan353,nac7,2845,1977094433,3001,6000,1075,0,128,870,15437419982968571683609063454604,54041066286024870,11897043629965310737588480⟩
-theorem c353:b353.Checked:=⟨nac9,Grid.Low.audit353.audit,nbo9,tail52000,by decide+kernel⟩
-def b354:Book:=⟨Grid.Low.plan354,nac7,2845,1977094433,3001,6000,1075,0,128,870,14330172050479877482972951755696,54041066286024870,16346329077767002779282100⟩
-theorem c354:b354.Checked:=⟨nac9,Grid.Low.audit354.audit,nbp0,tail52000,by decide+kernel⟩
-def b355:Book:=⟨Grid.Low.plan355,nac7,2845,1977094433,3001,6000,1075,0,128,870,13495095572733750752189682032106,54041066286024870,17549629517751912458796024⟩
-theorem c355:b355.Checked:=⟨nac9,Grid.Low.audit355.audit,nbp1,tail52000,by decide+kernel⟩
-def b356:Book:=⟨Grid.Low.plan356,nac7,2845,1977094433,3001,6000,1075,0,128,870,12195609584901056331178015968822,54041066286024870,20046399921215631877898016⟩
-theorem c356:b356.Checked:=⟨nac9,Grid.Low.audit356.audit,nbi9,tail52000,by decide+kernel⟩
-def b357:Book:=⟨Grid.Low.plan357,nac7,2845,1977094433,3001,6000,1075,0,128,870,13648215476535075578092249401480,54041066286024870,21745987519060993174095888⟩
-theorem c357:b357.Checked:=⟨nac9,Grid.Low.audit357.audit,nbj0,tail52000,by decide+kernel⟩
-def b358:Book:=⟨Grid.Low.plan358,nac7,2845,1977094433,3001,6000,1075,0,128,870,13076501193376228795380734970342,54041066286024870,24778286391798130650757330⟩
-theorem c358:b358.Checked:=⟨nac9,Grid.Low.audit358.audit,nbj1,tail52000,by decide+kernel⟩
-def b359:Book:=⟨Grid.Low.plan359,nac7,2845,1977094433,3001,6000,1075,0,128,870,13061987155614586435117008692760,54041066286024870,26589512079181906431855232⟩
-theorem c359:b359.Checked:=⟨nac9,Grid.Low.audit359.audit,nbj2,tail52000,by decide+kernel⟩
-def b360:Book:=⟨Grid.Low.plan360,nac7,2845,1977094433,3001,6000,1075,0,128,870,13300564763359785256146936581724,54041066286024870,26822083497985136953895520⟩
-theorem c360:b360.Checked:=⟨nac9,Grid.Low.audit360.audit,nbj3,tail52000,by decide+kernel⟩
-def b361:Book:=⟨Grid.Low.plan361,nac7,2845,1977094433,3001,6000,1075,0,128,870,13490067339690966264519787072896,54041066286024870,27593277723574030057877028⟩
-theorem c361:b361.Checked:=⟨nac9,Grid.Low.audit361.audit,nbj4,tail52000,by decide+kernel⟩
-def b362:Book:=⟨Grid.Low.plan362,nac7,2845,1977094433,3001,6000,1075,0,128,870,13521861823759345828301921929458,54041066286024870,27462141663472368896442840⟩
-theorem c362:b362.Checked:=⟨nac9,Grid.Low.audit362.audit,nbj5,tail52000,by decide+kernel⟩
-def b363:Book:=⟨Grid.Low.plan363,nac7,2845,1977094433,3001,6000,1075,0,128,870,13542019803047598978014765512236,54041066286024870,26881102786234650385361280⟩
-theorem c363:b363.Checked:=⟨nac9,Grid.Low.audit363.audit,nbj6,tail52000,by decide+kernel⟩
-def b364:Book:=⟨Grid.Low.plan364,nac7,2845,1977094433,3001,6000,1075,0,128,1050,13564817530827727711233761922456,54041066286024870,26845427842146178270692224⟩
-theorem c364:b364.Checked:=⟨nac9,Grid.Low.audit364.audit,nbj7,tail52000,by decide+kernel⟩
-def b365:Book:=⟨Grid.Low.plan365,nac7,2845,1977094433,3001,6000,1075,0,128,1050,13804429256287730454606296192640,54041066286024870,27531207866776293174296064⟩
-theorem c365:b365.Checked:=⟨nac9,Grid.Low.audit365.audit,nbj8,tail52000,by decide+kernel⟩
-theorem col2_2:Column 1075 1293 0 128 870 1050 3001 6000:=
- ⟨(Row.extend 16 (Row.extend 7 (Row.extend 3 (Row.extend 1 (Row.single c336) (Row.extend 2 (Row.single c337) (Row.single c338))) (Row.extend 5 (Row.extend 4 (Row.single c339) (Row.single c340)) (Row.extend 6 (Row.single c341) (Row.single c342)))) (Row.extend 10 (Row.extend 8 (Row.single c343) (Row.extend 9 (Row.single c344) (Row.single c345))) (Row.extend 12 (Row.extend 11 (Row.single c346) (Row.single c347)) (Row.extend 14 (Row.single c348) (Row.single c349))))) (Row.extend 48 (Row.extend 24 (Row.extend 18 (Row.single c350) (Row.extend 20 (Row.single c351) (Row.single c352))) (Row.extend 32 (Row.extend 28 (Row.single c353) (Row.single c354)) (Row.extend 40 (Row.single c355) (Row.single c356)))) (Row.extend 68 (Row.extend 56 (Row.single c357) (Row.extend 64 (Row.single c358) (Row.single c359))) (Row.extend 76 (Row.extend 72 (Row.single c360) (Row.single c361)) (Row.extend 78 (Row.single c362) (Row.single c363)))))),
-  (Row.extend 90 (Row.single c364) (Row.single c365))⟩
-def b366:Book:=⟨Grid.Low.plan366,nac5,2025,1930319433,6001,11000,1075,0,128,960,7389787124146433594344138677492,13854749722921008,3236465655849004712390688⟩
-theorem c366:b366.Checked:=⟨nac6,Grid.Low.audit366.audit,drift110,tail37000,by decide+kernel⟩
-def b367:Book:=⟨Grid.Low.plan367,nac5,2025,1930319433,6001,11000,1075,0,128,960,6638577374914308468231266411532,13854749722921008,2665616241411676317239343⟩
-theorem c367:b367.Checked:=⟨nac6,Grid.Low.audit367.audit,drift111,tail37000,by decide+kernel⟩
-def b368:Book:=⟨Grid.Low.plan368,nac5,2025,1930319433,6001,11000,1075,0,128,960,6400747905042869455495685812308,13854749722921008,2385381058326885750469872⟩
-theorem c368:b368.Checked:=⟨nac6,Grid.Low.audit368.audit,drift112,tail37000,by decide+kernel⟩
-def b369:Book:=⟨Grid.Low.plan369,nac5,2025,1930319433,6001,11000,1075,0,128,960,6162948969893333772690122300556,13854749722921008,2201424844895231400549705⟩
-theorem c369:b369.Checked:=⟨nac6,Grid.Low.audit369.audit,drift113,tail37000,by decide+kernel⟩
-def b370:Book:=⟨Grid.Low.plan370,nac5,2025,1930319433,6001,11000,1075,0,128,960,5989303485462694272850459567476,13854749722921008,2629372569168570518889450⟩
-theorem c370:b370.Checked:=⟨nac6,Grid.Low.audit370.audit,drift114,tail37000,by decide+kernel⟩
-def b371:Book:=⟨Grid.Low.plan371,nac5,2025,1930319433,6001,11000,1075,0,128,960,5815658001032054773010796834396,13854749722921008,2995492594705022550008610⟩
-theorem c371:b371.Checked:=⟨nac6,Grid.Low.audit371.audit,drift115,tail37000,by decide+kernel⟩
-def b372:Book:=⟨Grid.Low.plan372,nac5,2025,1930319433,6001,11000,1075,0,128,960,4936080280918330621106088836148,13854749722921008,2340722671732592968788520⟩
-theorem c372:b372.Checked:=⟨nac6,Grid.Low.audit372.audit,drift116,tail37000,by decide+kernel⟩
-def b373:Book:=⟨Grid.Low.plan373,nac5,2025,1930319433,6001,11000,1075,0,128,960,3690335654773471760603981593860,13854749722921008,1593483987094785583941120⟩
-theorem c373:b373.Checked:=⟨nac6,Grid.Low.audit373.audit,drift117,tail37000,by decide+kernel⟩
-def b374:Book:=⟨Grid.Low.plan374,nac5,2025,1930319433,6001,11000,1075,0,128,960,2958205148971927576367551669968,13854749722921008,1645893901431518656196136⟩
-theorem c374:b374.Checked:=⟨nac6,Grid.Low.audit374.audit,drift118,tail37000,by decide+kernel⟩
-def b375:Book:=⟨Grid.Low.plan375,nac5,2025,1930319433,6001,11000,1075,0,128,960,2745862321665395778283706729616,13854749722921008,1948051624185350712118440⟩
-theorem c375:b375.Checked:=⟨nac6,Grid.Low.audit375.audit,nbj9,tail37000,by decide+kernel⟩
-def b376:Book:=⟨Grid.Low.plan376,nac5,2025,1930319433,6001,11000,1075,0,128,960,2400793767958990924476781166628,13854749722921008,3172433774814522739750400⟩
-theorem c376:b376.Checked:=⟨nac6,Grid.Low.audit376.audit,nbk0,tail37000,by decide+kernel⟩
-def b377:Book:=⟨Grid.Low.plan377,nac5,2025,1930319433,6001,11000,1075,0,128,960,2169900965458036339214218009470,13854749722921008,3484702951079310388410912⟩
-theorem c377:b377.Checked:=⟨nac6,Grid.Low.audit377.audit,nbk1,tail37000,by decide+kernel⟩
-def b378:Book:=⟨Grid.Low.plan378,nac5,2025,1930319433,6001,11000,1075,0,128,960,2428388620326723493292158202796,13854749722921008,3885209368729303442798176⟩
-theorem c378:b378.Checked:=⟨nac6,Grid.Low.audit378.audit,nbk2,tail37000,by decide+kernel⟩
-def b379:Book:=⟨Grid.Low.plan379,nac5,2025,1930319433,6001,11000,1075,0,128,960,2326826176518722259877950474864,13854749722921008,4306779802277281855453416⟩
-theorem c379:b379.Checked:=⟨nac6,Grid.Low.audit379.audit,nbk3,tail37000,by decide+kernel⟩
-def b380:Book:=⟨Grid.Low.plan380,nac5,2025,1930319433,6001,11000,1075,0,128,960,2324346086704611361961478759768,13854749722921008,4787662544991026251012836⟩
-theorem c380:b380.Checked:=⟨nac6,Grid.Low.audit380.audit,nbk4,tail37000,by decide+kernel⟩
-def b381:Book:=⟨Grid.Low.plan381,nac5,2025,1930319433,6001,11000,1075,0,128,960,2400557773253023379848157142408,13854749722921008,4895163590311948729573760⟩
-theorem c381:b381.Checked:=⟨nac6,Grid.Low.audit381.audit,nbk5,tail37000,by decide+kernel⟩
-def b382:Book:=⟨Grid.Low.plan382,nac5,2025,1930319433,6001,11000,1075,0,128,1050,2413915855509759785029820548548,13854749722921008,4788448121865439042349520⟩
-theorem c382:b382.Checked:=⟨nac6,Grid.Low.audit382.audit,nbk6,tail37000,by decide+kernel⟩
-def b383:Book:=⟨Grid.Low.plan383,nac5,2025,1930319433,6001,11000,1075,0,128,1050,2456631235615566632036168659968,13854749722921008,4787404445350551230253600⟩
-theorem c383:b383.Checked:=⟨nac6,Grid.Low.audit383.audit,nbk7,tail37000,by decide+kernel⟩
-theorem col3_2:Column 1075 1293 0 128 960 1050 6001 11000:=
- ⟨(Row.extend 20 (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.single c366) (Row.single c367)) (Row.extend 6 (Row.single c368) (Row.single c369))) (Row.extend 12 (Row.extend 10 (Row.single c370) (Row.single c371)) (Row.extend 16 (Row.single c372) (Row.single c373)))) (Row.extend 48 (Row.extend 32 (Row.extend 24 (Row.single c374) (Row.single c375)) (Row.extend 40 (Row.single c376) (Row.single c377))) (Row.extend 64 (Row.extend 56 (Row.single c378) (Row.single c379)) (Row.extend 72 (Row.single c380) (Row.single c381))))),
-  (Row.extend 90 (Row.single c382) (Row.single c383))⟩
-theorem rootLane:Lane 1075 1293 0 128 false:=⟨col0_2,col1_2,col2_2,col3_2⟩
+namespace ahk.Geo.ahm.ahl.dQA.Low
+open baw.avW.Mixed.dQE
+def qyc:a9d:=⟨aAv.Low.qFH,qI2,4817,2091702233,1,900,1075,0,128,785,613454255594694595940557515229416,443663901883923216,350356770763895032719674730⟩
+theorem qBa:qyc.aEg:=⟨qIZ,aAv.Low.quP.dLS,qDo,qIX,by decide+kernel⟩
+def qyd:a9d:=⟨aAv.Low.qFI,qI2,4817,2091702233,1,900,1075,0,128,785,582257112163039076031075315938832,443663901883923216,303406265364452421743156000⟩
+theorem qBb:qyd.aEg:=⟨qIZ,aAv.Low.quQ.dLS,nmN,qIX,by decide+kernel⟩
+def qye:a9d:=⟨aAv.Low.qFJ,qI2,4817,2091702233,1,900,1075,0,128,785,551059968731383556121593116648248,443663901883923216,274929537211617654304258872⟩
+theorem qBc:qye.aEg:=⟨qIZ,aAv.Low.quR.dLS,qDx,qIX,by decide+kernel⟩
+def qyf:a9d:=⟨aAv.Low.qFK,qI2,4817,2091702233,1,900,1075,0,128,785,541173615350185891281533717837664,443663901883923216,277218321150149210153288512⟩
+theorem qBd:qyf.aEg:=⟨qIZ,aAv.Low.quS.dLS,qDH,qIX,by decide+kernel⟩
+def qyg:a9d:=⟨aAv.Low.qFM,qI2,4817,2091702233,1,900,1075,0,128,785,531287261968988226441474319027080,443663901883923216,261829204724793744741931248⟩
+theorem qBe:qyg.aEg:=⟨qIZ,aAv.Low.quU.dLS,qDS,qIX,by decide+kernel⟩
+def qyh:a9d:=⟨aAv.Low.qFN,qI2,4817,2091702233,1,900,1075,0,128,785,521400908587790561601414920216496,443663901883923216,249557243449587706008866476⟩
+theorem qBf:qyh.aEg:=⟨qIZ,aAv.Low.quV.dLS,nmR,qIX,by decide+kernel⟩
+def qyi:a9d:=⟨aAv.Low.qFO,qI2,4817,2091702233,1,900,1075,0,128,785,511514555206592896761355521405912,443663901883923216,242852053698980081782991640⟩
+theorem qBg:qyi.aEg:=⟨qIZ,aAv.Low.quW.dLS,qDZ,qIX,by decide+kernel⟩
+def qyj:a9d:=⟨aAv.Low.qFP,qI2,4817,2091702233,1,900,1075,0,128,785,504292050581702463804973972655328,443663901883923216,252980230497212561780451072⟩
+theorem qBh:qyj.aEg:=⟨qIZ,aAv.Low.quX.dLS,kUv,qIX,by decide+kernel⟩
+def qyk:a9d:=⟨aAv.Low.qFQ,qI2,4817,2091702233,1,900,1075,0,128,785,497069545956812030848592423904744,443663901883923216,263346396602395461164266944⟩
+theorem qBi:qyk.aEg:=⟨qIZ,aAv.Low.quY.dLS,kWt,qIX,by decide+kernel⟩
+def qyl:a9d:=⟨aAv.Low.qFR,qI2,4817,2091702233,1,900,1075,0,128,785,489847041331921597892210875154160,443663901883923216,287016720982334805564687168⟩
+theorem qBj:qyl.aEg:=⟨qIZ,aAv.Low.quZ.dLS,nmS,qIX,by decide+kernel⟩
+def qym:a9d:=⟨aAv.Low.qFS,qI2,4817,2091702233,1,900,1075,0,128,785,482624536707031164935829326403576,443663901883923216,297538723103296874410908770⟩
+theorem qBk:qym.aEg:=⟨qIZ,aAv.Low.qu0.dLS,qDp,qIX,by decide+kernel⟩
+def qyn:a9d:=⟨aAv.Low.qFT,qI2,4817,2091702233,1,900,1075,0,128,785,446099695762761181258991426992992,443663901883923216,263806400598183464940347472⟩
+theorem qBl:qyn.aEg:=⟨qIZ,aAv.Low.qu1.dLS,qDq,qIX,by decide+kernel⟩
+def qyo:a9d:=⟨aAv.Low.qFU,qI2,4817,2091702233,1,900,1075,0,128,785,409574854818491197582153527582408,443663901883923216,232385855679398260634268960⟩
+theorem qBm:qyo.aEg:=⟨qIZ,aAv.Low.qu2.dLS,qDr,qIX,by decide+kernel⟩
+def qyp:a9d:=⟨aAv.Low.qFV,qI2,4817,2091702233,1,900,1075,0,128,785,373050013874221213905315628171824,443663901883923216,198691913345371804709480820⟩
+theorem qBn:qyp.aEg:=⟨qIZ,aAv.Low.qu3.dLS,nmO,qIX,by decide+kernel⟩
+def qyq:a9d:=⟨aAv.Low.qFX,qI2,4817,2091702233,1,900,1075,0,128,785,336525172929951230228477728761240,443663901883923216,174454720756508095928044520⟩
+theorem qBo:qyq.aEg:=⟨qIZ,aAv.Low.qu5.dLS,qDs,qIX,by decide+kernel⟩
+def qyr:a9d:=⟨aAv.Low.qFY,qI2,4817,2091702233,1,900,1075,0,128,785,321311122036139101621062629830656,443663901883923216,172457753407278766146754560⟩
+theorem qBp:qyr.aEg:=⟨qIZ,aAv.Low.qu6.dLS,qDt,qIX,by decide+kernel⟩
+def qys:a9d:=⟨aAv.Low.qFZ,qI2,4817,2091702233,1,900,1075,0,128,785,306097071142326973013647530900072,443663901883923216,168413428295345480866034976⟩
+theorem qBq:qys.aEg:=⟨qIZ,aAv.Low.qu7.dLS,qDu,qIX,by decide+kernel⟩
+def qyt:a9d:=⟨aAv.Low.qF0,qI2,4817,2091702233,1,900,1075,0,128,785,290883020248514844406232431969488,443663901883923216,168313478180748670597438080⟩
+theorem qBr:qyt.aEg:=⟨qIZ,aAv.Low.qu8.dLS,nmP,qIX,by decide+kernel⟩
+def qyu:a9d:=⟨aAv.Low.qF1,qI2,4817,2091702233,1,900,1075,0,128,785,275668969354702715798817333038904,443663901883923216,166329647704932435231387264⟩
+theorem qBs:qyu.aEg:=⟨qIZ,aAv.Low.qu9.dLS,qDv,qIX,by decide+kernel⟩
+def qyv:a9d:=⟨aAv.Low.qF2,qI2,4817,2091702233,1,900,1075,0,128,785,245260563246982428538888492067676,443663901883923216,165556153668631348541949888⟩
+theorem qBt:qyv.aEg:=⟨qIZ,aAv.Low.qva.dLS,qDw,qIX,by decide+kernel⟩
+def qyw:a9d:=⟨aAv.Low.qF3,qI2,4817,2091702233,1,900,1075,0,128,785,236292071077972877020261190045508,443663901883923216,184901064305613158048172992⟩
+theorem qBu:qyw.aEg:=⟨qIZ,aAv.Low.qvb.dLS,qDy,qIX,by decide+kernel⟩
+def qyx:a9d:=⟨aAv.Low.qF4,qI2,4817,2091702233,1,900,1075,0,128,785,227579377225818485423576167392000,443663901883923216,194236789164147022304358400⟩
+theorem qBv:qyx.aEg:=⟨qIZ,aAv.Low.qvc.dLS,nmQ,qIX,by decide+kernel⟩
+def qyy:a9d:=⟨aAv.Low.qF5,qI2,4817,2091702233,1,900,1075,0,128,785,211210325742339516753291749928732,443663901883923216,221824007199927564371240448⟩
+theorem qBw:qyy.aEg:=⟨qIZ,aAv.Low.qvd.dLS,qDz,qIX,by decide+kernel⟩
+def qyz:a9d:=⟨aAv.Low.qF6,qI2,4817,2091702233,1,900,1075,0,128,785,198866109484215930841585287992856,443663901883923216,266094031059164039689214976⟩
+theorem qBx:qyz.aEg:=⟨qIZ,aAv.Low.qve.dLS,qDA,qIX,by decide+kernel⟩
+def qyA:a9d:=⟨aAv.Low.qF8,qI2,4817,2091702233,1,900,1075,0,128,785,188675604396528169552798386749172,443663901883923216,285972563538886345711011200⟩
+theorem qBy:qyA.aEg:=⟨qIZ,aAv.Low.qvg.dLS,qDB,qIX,by decide+kernel⟩
+def qyB:a9d:=⟨aAv.Low.qF9,qI2,4817,2091702233,1,900,1075,0,128,785,179666460460512015943536054029952,443663901883923216,302575232654398526646198648⟩
+theorem qBz:qyB.aEg:=⟨qIZ,aAv.Low.qvh.dLS,qDC,qIX,by decide+kernel⟩
+def qyC:a9d:=⟨aAv.Low.qGa,qI2,4817,2091702233,1,900,1075,0,128,785,187635310810500196895103798397560,443663901883923216,315648731028786954218151888⟩
+theorem qBA:qyC.aEg:=⟨qIZ,aAv.Low.qvi.dLS,qDD,qIX,by decide+kernel⟩
+def qyD:a9d:=⟨aAv.Low.qGb,qI2,4817,2091702233,1,900,1075,0,128,785,201054957427739479960791220565412,443663901883923216,327668933324331577179817704⟩
+theorem qBB:qyD.aEg:=⟨qIZ,aAv.Low.qvj.dLS,qDE,qIX,by decide+kernel⟩
+def qyE:a9d:=⟨aAv.Low.qGc,qI2,4817,2091702233,1,900,1075,0,128,785,199085320901662295971008269645676,443663901883923216,344443367170596248015244672⟩
+theorem qBC:qyE.aEg:=⟨qIZ,aAv.Low.qvk.dLS,qDF,qIX,by decide+kernel⟩
+def qyF:a9d:=⟨aAv.Low.qGd,qI2,4817,2091702233,1,900,1075,0,128,785,192603186579847629940082463381072,443663901883923216,367407294631083173957944320⟩
+theorem qBD:qyF.aEg:=⟨qIZ,aAv.Low.qvl.dLS,qDG,qIX,by decide+kernel⟩
+def qyG:a9d:=⟨aAv.Low.qGe,qI2,4817,2091702233,1,900,1075,0,128,785,188984478298641131411644653018660,443663901883923216,387919829762074424574849024⟩
+theorem qBE:qyG.aEg:=⟨qIZ,aAv.Low.qvm.dLS,qDI,qIX,by decide+kernel⟩
+def qyH:a9d:=⟨aAv.Low.qGf,qI2,4817,2091702233,1,900,1075,0,128,785,192370959706772876545436677013040,443663901883923216,398726672116462408797060096⟩
+theorem qBF:qyH.aEg:=⟨qIZ,aAv.Low.qvn.dLS,qDJ,qIX,by decide+kernel⟩
+def qyI:a9d:=⟨aAv.Low.qGg,qI2,4817,2091702233,1,900,1075,0,128,785,194110630145056664632102360565064,443663901883923216,400014883132112234338650144⟩
+theorem qBG:qyI.aEg:=⟨qIZ,aAv.Low.qvo.dLS,qDK,qIX,by decide+kernel⟩
+def qyJ:a9d:=⟨aAv.Low.qGh,qI2,4817,2091702233,1,900,1075,0,128,785,195878226084760853214579878005644,443663901883923216,403597553669885496538754784⟩
+theorem qBH:qyJ.aEg:=⟨qIZ,aAv.Low.qvp.dLS,qDL,qIX,by decide+kernel⟩
+def qyK:a9d:=⟨aAv.Low.qGj,qI2,4817,2091702233,1,900,1075,0,128,785,197671743202923577745088224308224,443663901883923216,406597047325654182893071704⟩
+theorem qBI:qyK.aEg:=⟨qIZ,aAv.Low.qvr.dLS,qDM,qIX,by decide+kernel⟩
+def qyL:a9d:=⟨aAv.Low.qGk,qI2,4817,2091702233,1,900,1075,0,128,785,198577646227662332575351001846400,443663901883923216,408471910563047030134151040⟩
+theorem qBJ:qyL.aEg:=⟨qIZ,aAv.Low.qvs.dLS,qDN,qIX,by decide+kernel⟩
+def qyM:a9d:=⟨aAv.Low.qGl,qI2,4817,2091702233,1,900,1075,0,128,785,198663909076314649012291734523752,443663901883923216,413237844448476441983309952⟩
+theorem qBK:qyM.aEg:=⟨qIZ,aAv.Low.qvt.dLS,qDO,qIX,by decide+kernel⟩
+def qyN:a9d:=⟨aAv.Low.qGm,qI2,4817,2091702233,1,900,1075,0,128,785,198762740743977786809559594847560,443663901883923216,407942100683170803260550000⟩
+theorem qBL:qyN.aEg:=⟨qIZ,aAv.Low.qvu.dLS,qDP,qIX,by decide+kernel⟩
+def qyO:a9d:=⟨aAv.Low.qGn,qI2,4817,2091702233,1,900,1075,0,128,785,198872209699447848961658905861812,443663901883923216,405242526164594989677000000⟩
+theorem qBM:qyO.aEg:=⟨qIZ,aAv.Low.qvv.dLS,qDQ,qIX,by decide+kernel⟩
+def qyP:a9d:=⟨aAv.Low.qGo,qI2,4817,2091702233,1,900,1075,0,128,785,198992734391309937876838092587844,443663901883923216,403419768826728495617933248⟩
+theorem qBN:qyP.aEg:=⟨qIZ,aAv.Low.qvw.dLS,qDR,qIX,by decide+kernel⟩
+def qyQ:a9d:=⟨aAv.Low.qGp,qI2,4817,2091702233,1,900,1075,0,128,785,199124735224572517723788505388016,443663901883923216,406616685311144247240281400⟩
+theorem qBO:qyQ.aEg:=⟨qIZ,aAv.Low.qvx.dLS,qDT,qIX,by decide+kernel⟩
+def qyR:a9d:=⟨aAv.Low.qGq,qI2,4817,2091702233,1,900,1075,0,128,785,199266344235763938495704337848088,443663901883923216,405231210659083161750797568⟩
+theorem qBP:qyR.aEg:=⟨qIZ,aAv.Low.qvy.dLS,qDU,qIX,by decide+kernel⟩
+def qyS:a9d:=⟨aAv.Low.qGr,qI2,4817,2091702233,1,900,1075,0,128,785,199418011626488048360287602916536,443663901883923216,402301771704703494007170624⟩
+theorem qBQ:qyS.aEg:=⟨qIZ,aAv.Low.qvz.dLS,qDV,qIX,by decide+kernel⟩
+def qyT:a9d:=⟨aAv.Low.qGs,qI2,4817,2091702233,1,900,1075,0,128,785,199579430689749892497899527910448,443663901883923216,399452071322588519792396160⟩
+theorem qBR:qyT.aEg:=⟨qIZ,aAv.Low.qvA.dLS,qDW,qIX,by decide+kernel⟩
+def qyU:a9d:=⟨aAv.Low.qGu,qI2,4817,2091702233,1,900,1075,0,128,1050,199751060423745073443792438490680,443663901883923216,399285895574611003722487920⟩
+theorem qBS:qyU.aEg:=⟨qIZ,aAv.Low.qvD.dLS,qDX,qIX,by decide+kernel⟩
+def qyV:a9d:=⟨aAv.Low.qGv,qI2,4817,2091702233,1,900,1075,0,128,1050,203266581256614409825431929722620,443663901883923216,403130301701968536073435008⟩
+theorem qBT:qyV.aEg:=⟨qIZ,aAv.Low.qvE.dLS,qDY,qIX,by decide+kernel⟩
+theorem kDF:dQB 1075 1336 0 128 785 1050 1 900:=
+ ⟨(Row.extend 28 (Row.extend 11 (Row.extend 5 (Row.extend 2 (Row.extend 1 (Row.single qBa) (Row.single qBb)) (Row.extend 3 (Row.single qBc) (Row.extend 4 (Row.single qBd) (Row.single qBe)))) (Row.extend 8 (Row.extend 6 (Row.single qBf) (Row.extend 7 (Row.single qBg) (Row.single qBh))) (Row.extend 9 (Row.single qBi) (Row.extend 10 (Row.single qBj) (Row.single qBk))))) (Row.extend 16 (Row.extend 13 (Row.extend 12 (Row.single qBl) (Row.single qBm)) (Row.extend 14 (Row.single qBn) (Row.extend 15 (Row.single qBo) (Row.single qBp)))) (Row.extend 20 (Row.extend 17 (Row.single qBq) (Row.extend 18 (Row.single qBr) (Row.single qBs))) (Row.extend 22 (Row.single qBt) (Row.extend 24 (Row.single qBu) (Row.single qBv)))))) (Row.extend 68 (Row.extend 48 (Row.extend 36 (Row.extend 32 (Row.single qBw) (Row.single qBx)) (Row.extend 40 (Row.single qBy) (Row.extend 44 (Row.single qBz) (Row.single qBA)))) (Row.extend 60 (Row.extend 52 (Row.single qBB) (Row.extend 56 (Row.single qBC) (Row.single qBD))) (Row.extend 64 (Row.single qBE) (Row.extend 66 (Row.single qBF) (Row.single qBG))))) (Row.extend 74 (Row.extend 71 (Row.extend 70 (Row.single qBH) (Row.single qBI)) (Row.extend 72 (Row.single qBJ) (Row.extend 73 (Row.single qBK) (Row.single qBL)))) (Row.extend 77 (Row.extend 75 (Row.single qBM) (Row.extend 76 (Row.single qBN) (Row.single qBO))) (Row.extend 78 (Row.single qBP) (Row.extend 79 (Row.single qBQ) (Row.single qBR))))))),
+  (Row.extend 90 (Row.single qBS) (Row.single qBT))⟩
+def qMl:a9d:=⟨aAv.Low.qRR,qUy,4105,2019925433,901,3000,1075,0,128,830,265642368307605701249768818785984,233863991549338920,150818358697518717220933848⟩
+theorem qOy:qMl.aEg:=⟨qUv,aAv.Low.qJC.dLS,qQc,qUu,by decide+kernel⟩
+def qMm:a9d:=⟨aAv.Low.qRS,qUy,4105,2019925433,901,3000,1075,0,128,830,252135600577974685264338202521318,233863991549338920,132331868560465317162460800⟩
+theorem qOz:qMm.aEg:=⟨qUv,aAv.Low.qJD.dLS,qQd,qUu,by decide+kernel⟩
+def qMn:a9d:=⟨aAv.Low.qRT,qUy,4105,2019925433,901,3000,1075,0,128,830,238628291337976012888876848781002,233863991549338920,118793465038379622710890800⟩
+theorem qOA:qMn.aEg:=⟨qUv,aAv.Low.qJE.dLS,qQe,qUu,by decide+kernel⟩
+def qMo:a9d:=⟨aAv.Low.qRU,qUy,4105,2019925433,901,3000,1075,0,128,830,234348860273209883027212817592336,233863991549338920,117989032177149403252932768⟩
+theorem qOB:qMo.aEg:=⟨qUv,aAv.Low.qJF.dLS,qQf,qUu,by decide+kernel⟩
+def qMp:a9d:=⟨aAv.Low.qRV,qUy,4105,2019925433,901,3000,1075,0,128,830,230069970718811409555579523879320,233863991549338920,111246813923108661795121152⟩
+theorem qOC:qMp.aEg:=⟨qUv,aAv.Low.qJG.dLS,qQg,qUu,by decide+kernel⟩
+def qMq:a9d:=⟨aAv.Low.qRW,qUy,4105,2019925433,901,3000,1075,0,128,830,225791081164412936083946230166304,233863991549338920,105573292072903000481788800⟩
+theorem qOD:qMq.aEg:=⟨qUv,aAv.Low.qJH.dLS,qQh,qUu,by decide+kernel⟩
+def qMr:a9d:=⟨aAv.Low.qRX,qUy,4105,2019925433,901,3000,1075,0,128,830,221511650099646806222282198977638,233863991549338920,102336709966965703939606290⟩
+theorem qOE:qMr.aEg:=⟨qUv,aAv.Low.qJI.dLS,qQi,qUu,by decide+kernel⟩
+def qMs:a9d:=⟨aAv.Low.qRY,qUy,4105,2019925433,901,3000,1075,0,128,830,218386177628356443516119728399122,233863991549338920,106707077774005328013528084⟩
+theorem qOF:qMs.aEg:=⟨qUv,aAv.Low.qJJ.dLS,qQj,qUu,by decide+kernel⟩
+def qMt:a9d:=⟨aAv.Low.qRZ,qUy,4105,2019925433,901,3000,1075,0,128,830,215260705157066080809957257820606,233863991549338920,111433171096850244465961368⟩
+theorem qOG:qMt.aEg:=⟨qUv,aAv.Low.qJK.dLS,qQk,qUu,by decide+kernel⟩
+def qMu:a9d:=⟨aAv.Low.qR0,qUy,4105,2019925433,901,3000,1075,0,128,830,212135232685775718103794787242090,233863991549338920,122513497453148756851466250⟩
+theorem qOH:qMu.aEg:=⟨qUv,aAv.Low.qJL.dLS,qQl,qUu,by decide+kernel⟩
+def qMv:a9d:=⟨aAv.Low.qR1,qUy,4105,2019925433,901,3000,1075,0,128,830,209009760214485355397632316663574,233863991549338920,128397233335225163704370766⟩
+theorem qOI:qMv.aEg:=⟨qUv,aAv.Low.qJM.dLS,qQm,qUu,by decide+kernel⟩
+def qMw:a9d:=⟨aAv.Low.qR2,qUy,4105,2019925433,901,3000,1075,0,128,830,193195616808270461491229316654258,233863991549338920,110606153607343057912336500⟩
+theorem qOJ:qMw.aEg:=⟨qUv,aAv.Low.qJN.dLS,qQn,qUu,by decide+kernel⟩
+def qMx:a9d:=⟨aAv.Low.qR3,qUy,4105,2019925433,901,3000,1075,0,128,830,177381473402055567584826316644942,233863991549338920,101111060190882598297557800⟩
+theorem qOK:qMx.aEg:=⟨qUv,aAv.Low.qJO.dLS,qQo,qUu,by decide+kernel⟩
+def qMy:a9d:=⟨aAv.Low.qR4,qUy,4105,2019925433,901,3000,1075,0,128,830,161566788485473017288392579159976,233863991549338920,82416941341297186291894800⟩
+theorem qOL:qMy.aEg:=⟨qUv,aAv.Low.qJP.dLS,qQp,qUu,by decide+kernel⟩
+def qMz:a9d:=⟨aAv.Low.qR5,qUy,4105,2019925433,901,3000,1075,0,128,830,145752645079258123381989579150660,233863991549338920,74949259781922418546661140⟩
+theorem qOM:qMz.aEg:=⟨qUv,aAv.Low.qJQ.dLS,qQq,qUu,by decide+kernel⟩
+def qMA:a9d:=⟨aAv.Low.qR6,qUy,4105,2019925433,901,3000,1075,0,128,830,132580656127661076986808961710978,233863991549338920,71060148566118842820049920⟩
+theorem qON:qMA.aEg:=⟨qUv,aAv.Low.qJR.dLS,qQr,qUu,by decide+kernel⟩
+def qMB:a9d:=⟨aAv.Low.qR7,qUy,4105,2019925433,901,3000,1075,0,128,830,119408667176064030591628344271296,233863991549338920,70865177238185979476892546⟩
+theorem qOO:qMB.aEg:=⟨qUv,aAv.Low.qJS.dLS,qQs,qUu,by decide+kernel⟩
+def qMC:a9d:=⟨aAv.Low.qR8,qUy,4105,2019925433,901,3000,1075,0,128,830,106244628561792699364224830524596,233863991549338920,72630389951863629276649920⟩
+theorem qOP:qMC.aEg:=⟨qUv,aAv.Low.qJT.dLS,qQt,qUu,by decide+kernel⟩
+def qMD:a9d:=⟨aAv.Low.qR9,qUy,4105,2019925433,901,3000,1075,0,128,830,98595140444998643058061373635956,233863991549338920,83367013746757978832144640⟩
+theorem qOQ:qMD.aEg:=⟨qUv,aAv.Low.qJU.dLS,qQu,qUu,by decide+kernel⟩
+def qME:a9d:=⟨aAv.Low.qSa,qUy,4105,2019925433,901,3000,1075,0,128,830,91512037526551268237188379465892,233863991549338920,95650185976297895161995776⟩
+theorem qOR:qME.aEg:=⟨qUv,aAv.Low.qJV.dLS,qQv,qUu,by decide+kernel⟩
+def qMF:a9d:=⟨aAv.Low.qSb,qUy,4105,2019925433,901,3000,1075,0,128,830,86170221647538851816630591793828,233863991549338920,113524155173561664914453888⟩
+theorem qOS:qMF.aEg:=⟨qUv,aAv.Low.qJW.dLS,qQw,qUu,by decide+kernel⟩
+def qMG:a9d:=⟨aAv.Low.qSc,qUy,4105,2019925433,901,3000,1075,0,128,830,77860549081838250703148041242432,233863991549338920,129644026550384031671938304⟩
+theorem qOT:qMG.aEg:=⟨qUv,aAv.Low.qJX.dLS,qQx,qUu,by decide+kernel⟩
+def qMH:a9d:=⟨aAv.Low.qSd,qUy,4105,2019925433,901,3000,1075,0,128,830,87131758711792584836079593091504,233863991549338920,141540173630592262935434688⟩
+theorem qOU:qMH.aEg:=⟨qUv,aAv.Low.qJY.dLS,qQy,qUu,by decide+kernel⟩
+def qMI:a9d:=⟨aAv.Low.qSe,qUy,4105,2019925433,901,3000,1075,0,128,830,83474365479157694960442072415566,233863991549338920,158311073742991565521667776⟩
+theorem qOV:qMI.aEg:=⟨qUv,aAv.Low.qJZ.dLS,qQz,qUu,by decide+kernel⟩
+def qMJ:a9d:=⟨aAv.Low.qSf,qUy,4105,2019925433,901,3000,1075,0,128,830,81908538805836013171607007183696,233863991549338920,167473496627450694640133760⟩
+theorem qOW:qMJ.aEg:=⟨qUv,aAv.Low.qJ0.dLS,qQA,qUu,by decide+kernel⟩
+def qMK:a9d:=⟨aAv.Low.qSg,qUy,4105,2019925433,901,3000,1075,0,128,830,83377466632168443228755278914984,233863991549338920,174743056506143152664352288⟩
+theorem qOX:qMK.aEg:=⟨qUv,aAv.Low.qJ1.dLS,qQB,qUu,by decide+kernel⟩
+def qML:a9d:=⟨aAv.Low.qSh,qUy,4105,2019925433,901,3000,1075,0,128,830,84898657398070543421801539096488,233863991549338920,173217127561920726350016960⟩
+theorem qOY:qML.aEg:=⟨qUv,aAv.Low.qJ2.dLS,qQC,qUu,by decide+kernel⟩
+def qMM:a9d:=⟨aAv.Low.qSi,qUy,4105,2019925433,901,3000,1075,0,128,830,86106922293526234266683443438728,233863991549338920,178204211644412519142543360⟩
+theorem qOZ:qMM.aEg:=⟨qUv,aAv.Low.qJ3.dLS,qQD,qUu,by decide+kernel⟩
+def qMN:a9d:=⟨aAv.Low.qSj,qUy,4105,2019925433,901,3000,1075,0,128,830,86198112269271094493790342764298,233863991549338920,176077074371998613532350672⟩
+theorem qO0:qMN.aEg:=⟨qUv,aAv.Low.qJ4.dLS,qQE,qUu,by decide+kernel⟩
+def qMO:a9d:=⟨aAv.Low.qSk,qUy,4105,2019925433,901,3000,1075,0,128,830,86308046637391207662903638500512,233863991549338920,175835231917802372749408960⟩
+theorem qO1:qMO.aEg:=⟨qUv,aAv.Low.qJ5.dLS,qQF,qUu,by decide+kernel⟩
+def qMP:a9d:=⟨aAv.Low.qSl,qUy,4105,2019925433,901,3000,1075,0,128,830,86435948041979622617690376914970,233863991549338920,172457493905109044172346288⟩
+theorem qO2:qMP.aEg:=⟨qUv,aAv.Low.qJ6.dLS,qQG,qUu,by decide+kernel⟩
+def qMQ:a9d:=⟨aAv.Low.qSm,qUy,4105,2019925433,901,3000,1075,0,128,830,86505909966411915490119441435924,233863991549338920,170939032950242053700846720⟩
+theorem qO3:qMQ.aEg:=⟨qUv,aAv.Low.qJ7.dLS,qQH,qUu,by decide+kernel⟩
+def qMR:a9d:=⟨aAv.Low.qSn,qUy,4105,2019925433,901,3000,1075,0,128,1050,86580733570193553990817427825082,233863991549338920,175169957626005698388515760⟩
+theorem qO4:qMR.aEg:=⟨qUv,aAv.Low.na1.dLS,qQI,qUu,by decide+kernel⟩
+def qMS:a9d:=⟨aAv.Low.qSo,qUy,4105,2019925433,901,3000,1075,0,128,1050,88106875394966505975417714018804,233863991549338920,175994647370990002333856000⟩
+theorem qO5:qMS.aEg:=⟨qUv,aAv.Low.qJ8.dLS,qQJ,qUu,by decide+kernel⟩
+theorem kDK:dQB 1075 1336 0 128 830 1050 901 3000:=
+ ⟨(Row.extend 18 (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.extend 1 (Row.single qOy) (Row.single qOz)) (Row.extend 3 (Row.single qOA) (Row.single qOB))) (Row.extend 6 (Row.extend 5 (Row.single qOC) (Row.single qOD)) (Row.extend 7 (Row.single qOE) (Row.single qOF)))) (Row.extend 12 (Row.extend 10 (Row.extend 9 (Row.single qOG) (Row.single qOH)) (Row.extend 11 (Row.single qOI) (Row.single qOJ))) (Row.extend 14 (Row.extend 13 (Row.single qOK) (Row.single qOL)) (Row.extend 16 (Row.single qOM) (Row.single qON))))) (Row.extend 60 (Row.extend 32 (Row.extend 24 (Row.extend 20 (Row.single qOO) (Row.single qOP)) (Row.extend 28 (Row.single qOQ) (Row.single qOR))) (Row.extend 48 (Row.extend 40 (Row.single qOS) (Row.single qOT)) (Row.extend 56 (Row.single qOU) (Row.single qOV)))) (Row.extend 74 (Row.extend 68 (Row.extend 64 (Row.single qOW) (Row.single qOX)) (Row.extend 72 (Row.single qOY) (Row.single qOZ))) (Row.extend 78 (Row.extend 76 (Row.single qO0) (Row.single qO1)) (Row.extend 79 (Row.single qO2) (Row.single qO3)))))),
+  (Row.extend 90 (Row.single qO4) (Row.single qO5))⟩
+def qXF:a9d:=⟨aAv.Low.q2P,q44,2845,1977094433,3001,6000,1075,0,128,870,41566048281004412302041467705448,54041066286024870,21545946171700241807397036⟩
+theorem qZL:qXF.aEg:=⟨q41,aAv.Low.qVf.dLS,q1n,q40,by decide+kernel⟩
+def qXG:a9d:=⟨aAv.Low.q2Q,q44,2845,1977094433,3001,6000,1075,0,128,870,39452867901138823064527943490384,54041066286024870,18843971495512139203129164⟩
+theorem qZM:qXG.aEg:=⟨q41,aAv.Low.qVg.dLS,q1o,q40,by decide+kernel⟩
+def qXH:a9d:=⟨aAv.Low.q2R,q44,2845,1977094433,3001,6000,1075,0,128,870,37339809729648518845036946400552,54041066286024870,17276794324457195452934730⟩
+theorem qZN:qXH.aEg:=⟨q41,aAv.Low.qVh.dLS,q1p,q40,by decide+kernel⟩
+def qXI:a9d:=⟨aAv.Low.q2S,q44,2845,1977094433,3001,6000,1075,0,128,870,36670643512150702561703933926800,54041066286024870,16895705060253511191187140⟩
+theorem qZO:qXI.aEg:=⟨q41,aAv.Low.qVi.dLS,q1q,q40,by decide+kernel⟩
+def qXJ:a9d:=⟨aAv.Low.q2T,q44,2845,1977094433,3001,6000,1075,0,128,870,36001477294652886278370921453048,54041066286024870,15785401782735403259072712⟩
+theorem qZP:qXJ.aEg:=⟨q41,aAv.Low.qVj.dLS,q1r,q40,by decide+kernel⟩
+def qXK:a9d:=⟨aAv.Low.q2U,q44,2845,1977094433,3001,6000,1075,0,128,870,35332433285530355013060436104528,54041066286024870,15562881131513275857157164⟩
+theorem qZQ:qXK.aEg:=⟨q41,aAv.Low.qVk.dLS,q1s,q40,by decide+kernel⟩
+def qXL:a9d:=⟨aAv.Low.q2V,q44,2845,1977094433,3001,6000,1075,0,128,870,34663267068032538729727423630776,54041066286024870,14554893480235389280841856⟩
+theorem qZR:qXL.aEg:=⟨q41,aAv.Low.qVl.dLS,q1t,q40,by decide+kernel⟩
+def qXM:a9d:=⟨aAv.Low.q2W,q44,2845,1977094433,3001,6000,1075,0,128,870,34174602620830694065666975124688,54041066286024870,15203591008694800601205456⟩
+theorem qZS:qXM.aEg:=⟨q41,aAv.Low.qVm.dLS,q1u,q40,by decide+kernel⟩
+def qXN:a9d:=⟨aAv.Low.q2X,q44,2845,1977094433,3001,6000,1075,0,128,870,33685938173628849401606526618600,54041066286024870,16467691777439989243689456⟩
+theorem qZT:qXN.aEg:=⟨q41,aAv.Low.qVn.dLS,q1v,q40,by decide+kernel⟩
+def qXO:a9d:=⟨aAv.Low.q2Y,q44,2845,1977094433,3001,6000,1075,0,128,870,33197273726427004737546078112512,54041066286024870,17488059822579193412655896⟩
+theorem qZU:qXO.aEg:=⟨q41,aAv.Low.qVo.dLS,q1w,q40,by decide+kernel⟩
+def qXP:a9d:=⟨aAv.Low.q2Z,q44,2845,1977094433,3001,6000,1075,0,128,870,32708609279225160073485629606424,54041066286024870,18509195797947727058565585⟩
+theorem qZV:qXP.aEg:=⟨q41,aAv.Low.qVp.dLS,q1x,q40,by decide+kernel⟩
+def qXQ:a9d:=⟨aAv.Low.q20,q44,2845,1977094433,3001,6000,1075,0,128,870,30234547567142912615449504581264,54041066286024870,16794700337044698109823504⟩
+theorem qZW:qXQ.aEg:=⟨q41,aAv.Low.qVq.dLS,q1y,q40,by decide+kernel⟩
+def qXR:a9d:=⟨aAv.Low.q21,q44,2845,1977094433,3001,6000,1075,0,128,870,27760485855060665157413379556104,54041066286024870,14731958522752650011757792⟩
+theorem qZX:qXR.aEg:=⟨q41,aAv.Low.qVr.dLS,q1z,q40,by decide+kernel⟩
+def qXS:a9d:=⟨aAv.Low.q22,q44,2845,1977094433,3001,6000,1075,0,128,870,22812362430896170241341129505784,54041066286024870,10881098392572960370316800⟩
+theorem qZY:qXS.aEg:=⟨q41,aAv.Low.qVs.dLS,q1A,q40,by decide+kernel⟩
+def qXT:a9d:=⟨aAv.Low.q23,q44,2845,1977094433,3001,6000,1075,0,128,870,20752145123091936215607375812856,54041066286024870,10167718326324004397157584⟩
+theorem qZZ:qXT.aEg:=⟨q41,aAv.Low.qVt.dLS,q1B,q40,by decide+kernel⟩
+def qXU:a9d:=⟨aAv.Low.q24,q44,2845,1977094433,3001,6000,1075,0,128,870,18691805606912417171851094994696,54041066286024870,10251181555352417735989648⟩
+theorem qZ0:qXU.aEg:=⟨q41,aAv.Low.qVu.dLS,q1C,q40,by decide+kernel⟩
+def qXV:a9d:=⟨aAv.Low.q25,q44,2845,1977094433,3001,6000,1075,0,128,870,16632909371665820486338680751380,54041066286024870,10348301462160237065669664⟩
+theorem qZ1:qXV.aEg:=⟨q41,aAv.Low.qVv.dLS,q1D,q40,by decide+kernel⟩
+def qXW:a9d:=⟨aAv.Low.q26,q44,2845,1977094433,3001,6000,1075,0,128,870,15437419982968571683609063454604,54041066286024870,11897043629965310737588480⟩
+theorem qZ2:qXW.aEg:=⟨q41,aAv.Low.qVw.dLS,q1E,q40,by decide+kernel⟩
+def qXX:a9d:=⟨aAv.Low.q27,q44,2845,1977094433,3001,6000,1075,0,128,870,14330172050479877482972951755696,54041066286024870,16346329077767002779282100⟩
+theorem qZ3:qXX.aEg:=⟨q41,aAv.Low.qVx.dLS,q1F,q40,by decide+kernel⟩
+def qXY:a9d:=⟨aAv.Low.q28,q44,2845,1977094433,3001,6000,1075,0,128,870,13495095572733750752189682032106,54041066286024870,17549629517751912458796024⟩
+theorem qZ4:qXY.aEg:=⟨q41,aAv.Low.qVy.dLS,q1G,q40,by decide+kernel⟩
+def qXZ:a9d:=⟨aAv.Low.q29,q44,2845,1977094433,3001,6000,1075,0,128,870,12195609584901056331178015968822,54041066286024870,20046399921215631877898016⟩
+theorem qZ5:qXZ.aEg:=⟨q41,aAv.Low.qVz.dLS,q1d,q40,by decide+kernel⟩
+def qX0:a9d:=⟨aAv.Low.q3a,q44,2845,1977094433,3001,6000,1075,0,128,870,13648215476535075578092249401480,54041066286024870,21745987519060993174095888⟩
+theorem qZ6:qX0.aEg:=⟨q41,aAv.Low.qVA.dLS,q1e,q40,by decide+kernel⟩
+def qX1:a9d:=⟨aAv.Low.q3b,q44,2845,1977094433,3001,6000,1075,0,128,870,13076501193376228795380734970342,54041066286024870,24778286391798130650757330⟩
+theorem qZ7:qX1.aEg:=⟨q41,aAv.Low.qVB.dLS,q1f,q40,by decide+kernel⟩
+def qX2:a9d:=⟨aAv.Low.q3c,q44,2845,1977094433,3001,6000,1075,0,128,870,13061987155614586435117008692760,54041066286024870,26589512079181906431855232⟩
+theorem qZ8:qX2.aEg:=⟨q41,aAv.Low.qVC.dLS,q1g,q40,by decide+kernel⟩
+def qX3:a9d:=⟨aAv.Low.q3d,q44,2845,1977094433,3001,6000,1075,0,128,870,13300564763359785256146936581724,54041066286024870,26822083497985136953895520⟩
+theorem qZ9:qX3.aEg:=⟨q41,aAv.Low.qVD.dLS,q1h,q40,by decide+kernel⟩
+def qX4:a9d:=⟨aAv.Low.q3e,q44,2845,1977094433,3001,6000,1075,0,128,870,13490067339690966264519787072896,54041066286024870,27593277723574030057877028⟩
+theorem q0a:qX4.aEg:=⟨q41,aAv.Low.qVE.dLS,q1i,q40,by decide+kernel⟩
+def qX5:a9d:=⟨aAv.Low.q3f,q44,2845,1977094433,3001,6000,1075,0,128,870,13521861823759345828301921929458,54041066286024870,27462141663472368896442840⟩
+theorem q0b:qX5.aEg:=⟨q41,aAv.Low.qVF.dLS,q1j,q40,by decide+kernel⟩
+def qX6:a9d:=⟨aAv.Low.q3g,q44,2845,1977094433,3001,6000,1075,0,128,870,13542019803047598978014765512236,54041066286024870,26881102786234650385361280⟩
+theorem q0c:qX6.aEg:=⟨q41,aAv.Low.qVG.dLS,q1k,q40,by decide+kernel⟩
+def qX7:a9d:=⟨aAv.Low.q3h,q44,2845,1977094433,3001,6000,1075,0,128,1050,13564817530827727711233761922456,54041066286024870,26845427842146178270692224⟩
+theorem q0d:qX7.aEg:=⟨q41,aAv.Low.qVH.dLS,q1l,q40,by decide+kernel⟩
+def qX8:a9d:=⟨aAv.Low.q3i,q44,2845,1977094433,3001,6000,1075,0,128,1050,13804429256287730454606296192640,54041066286024870,27531207866776293174296064⟩
+theorem q0e:qX8.aEg:=⟨q41,aAv.Low.qVI.dLS,q1m,q40,by decide+kernel⟩
+theorem kDP:dQB 1075 1336 0 128 870 1050 3001 6000:=
+ ⟨(Row.extend 16 (Row.extend 7 (Row.extend 3 (Row.extend 1 (Row.single qZL) (Row.extend 2 (Row.single qZM) (Row.single qZN))) (Row.extend 5 (Row.extend 4 (Row.single qZO) (Row.single qZP)) (Row.extend 6 (Row.single qZQ) (Row.single qZR)))) (Row.extend 10 (Row.extend 8 (Row.single qZS) (Row.extend 9 (Row.single qZT) (Row.single qZU))) (Row.extend 12 (Row.extend 11 (Row.single qZV) (Row.single qZW)) (Row.extend 14 (Row.single qZX) (Row.single qZY))))) (Row.extend 48 (Row.extend 24 (Row.extend 18 (Row.single qZZ) (Row.extend 20 (Row.single qZ0) (Row.single qZ1))) (Row.extend 32 (Row.extend 28 (Row.single qZ2) (Row.single qZ3)) (Row.extend 40 (Row.single qZ4) (Row.single qZ5)))) (Row.extend 68 (Row.extend 56 (Row.single qZ6) (Row.extend 64 (Row.single qZ7) (Row.single qZ8))) (Row.extend 76 (Row.extend 72 (Row.single qZ9) (Row.single q0a)) (Row.extend 78 (Row.single q0b) (Row.single q0c)))))),
+  (Row.extend 90 (Row.single q0d) (Row.single q0e))⟩
+def q69:a9d:=⟨aAv.Low.raI,rbU,2025,1930319433,6001,11000,1075,0,128,960,7389787124146433594344138677492,13854749722921008,3236465655849004712390688⟩
+theorem q8B:q69.aEg:=⟨rbS,aAv.Low.q5H.dLS,q9t,rbR,by decide+kernel⟩
+def q7a:a9d:=⟨aAv.Low.raJ,rbU,2025,1930319433,6001,11000,1075,0,128,960,6638577374914308468231266411532,13854749722921008,2665616241411676317239343⟩
+theorem q8C:q7a.aEg:=⟨rbS,aAv.Low.q5I.dLS,q9u,rbR,by decide+kernel⟩
+def q7b:a9d:=⟨aAv.Low.raK,rbU,2025,1930319433,6001,11000,1075,0,128,960,6400747905042869455495685812308,13854749722921008,2385381058326885750469872⟩
+theorem q8D:q7b.aEg:=⟨rbS,aAv.Low.q5J.dLS,q9v,rbR,by decide+kernel⟩
+def q7c:a9d:=⟨aAv.Low.raL,rbU,2025,1930319433,6001,11000,1075,0,128,960,6162948969893333772690122300556,13854749722921008,2201424844895231400549705⟩
+theorem q8E:q7c.aEg:=⟨rbS,aAv.Low.q5K.dLS,q9w,rbR,by decide+kernel⟩
+def q7d:a9d:=⟨aAv.Low.raM,rbU,2025,1930319433,6001,11000,1075,0,128,960,5989303485462694272850459567476,13854749722921008,2629372569168570518889450⟩
+theorem q8F:q7d.aEg:=⟨rbS,aAv.Low.q5L.dLS,q9x,rbR,by decide+kernel⟩
+def q7e:a9d:=⟨aAv.Low.raN,rbU,2025,1930319433,6001,11000,1075,0,128,960,5815658001032054773010796834396,13854749722921008,2995492594705022550008610⟩
+theorem q8G:q7e.aEg:=⟨rbS,aAv.Low.q5M.dLS,q9y,rbR,by decide+kernel⟩
+def q7f:a9d:=⟨aAv.Low.raO,rbU,2025,1930319433,6001,11000,1075,0,128,960,4936080280918330621106088836148,13854749722921008,2340722671732592968788520⟩
+theorem q8H:q7f.aEg:=⟨rbS,aAv.Low.q5N.dLS,q9z,rbR,by decide+kernel⟩
+def q7g:a9d:=⟨aAv.Low.raP,rbU,2025,1930319433,6001,11000,1075,0,128,960,3690335654773471760603981593860,13854749722921008,1593483987094785583941120⟩
+theorem q8I:q7g.aEg:=⟨rbS,aAv.Low.q5O.dLS,q9A,rbR,by decide+kernel⟩
+def q7h:a9d:=⟨aAv.Low.raQ,rbU,2025,1930319433,6001,11000,1075,0,128,960,2958205148971927576367551669968,13854749722921008,1645893901431518656196136⟩
+theorem q8J:q7h.aEg:=⟨rbS,aAv.Low.q5P.dLS,q9B,rbR,by decide+kernel⟩
+def q7i:a9d:=⟨aAv.Low.raR,rbU,2025,1930319433,6001,11000,1075,0,128,960,2745862321665395778283706729616,13854749722921008,1948051624185350712118440⟩
+theorem q8K:q7i.aEg:=⟨rbS,aAv.Low.q5Q.dLS,q9C,rbR,by decide+kernel⟩
+def q7j:a9d:=⟨aAv.Low.raS,rbU,2025,1930319433,6001,11000,1075,0,128,960,2400793767958990924476781166628,13854749722921008,3172433774814522739750400⟩
+theorem q8L:q7j.aEg:=⟨rbS,aAv.Low.q5R.dLS,q9D,rbR,by decide+kernel⟩
+def q7k:a9d:=⟨aAv.Low.raT,rbU,2025,1930319433,6001,11000,1075,0,128,960,2169900965458036339214218009470,13854749722921008,3484702951079310388410912⟩
+theorem q8M:q7k.aEg:=⟨rbS,aAv.Low.q5S.dLS,q9E,rbR,by decide+kernel⟩
+def q7l:a9d:=⟨aAv.Low.raU,rbU,2025,1930319433,6001,11000,1075,0,128,960,2428388620326723493292158202796,13854749722921008,3885209368729303442798176⟩
+theorem q8N:q7l.aEg:=⟨rbS,aAv.Low.q5T.dLS,q9F,rbR,by decide+kernel⟩
+def q7m:a9d:=⟨aAv.Low.raV,rbU,2025,1930319433,6001,11000,1075,0,128,960,2326826176518722259877950474864,13854749722921008,4306779802277281855453416⟩
+theorem q8O:q7m.aEg:=⟨rbS,aAv.Low.q5U.dLS,q9G,rbR,by decide+kernel⟩
+def q7n:a9d:=⟨aAv.Low.raW,rbU,2025,1930319433,6001,11000,1075,0,128,960,2324346086704611361961478759768,13854749722921008,4787662544991026251012836⟩
+theorem q8P:q7n.aEg:=⟨rbS,aAv.Low.q5V.dLS,q9H,rbR,by decide+kernel⟩
+def q7o:a9d:=⟨aAv.Low.raX,rbU,2025,1930319433,6001,11000,1075,0,128,960,2400557773253023379848157142408,13854749722921008,4895163590311948729573760⟩
+theorem q8Q:q7o.aEg:=⟨rbS,aAv.Low.q5W.dLS,q9I,rbR,by decide+kernel⟩
+def q7p:a9d:=⟨aAv.Low.raY,rbU,2025,1930319433,6001,11000,1075,0,128,1050,2413915855509759785029820548548,13854749722921008,4788448121865439042349520⟩
+theorem q8R:q7p.aEg:=⟨rbS,aAv.Low.q5X.dLS,q9J,rbR,by decide+kernel⟩
+def q7q:a9d:=⟨aAv.Low.raZ,rbU,2025,1930319433,6001,11000,1075,0,128,1050,2456631235615566632036168659968,13854749722921008,4787404445350551230253600⟩
+theorem q8S:q7q.aEg:=⟨rbS,aAv.Low.q5Y.dLS,q9K,rbR,by decide+kernel⟩
+theorem kDU:dQB 1075 1336 0 128 960 1050 6001 11000:=
+ ⟨(Row.extend 20 (Row.extend 8 (Row.extend 4 (Row.extend 2 (Row.single q8B) (Row.single q8C)) (Row.extend 6 (Row.single q8D) (Row.single q8E))) (Row.extend 12 (Row.extend 10 (Row.single q8F) (Row.single q8G)) (Row.extend 16 (Row.single q8H) (Row.single q8I)))) (Row.extend 48 (Row.extend 32 (Row.extend 24 (Row.single q8J) (Row.single q8K)) (Row.extend 40 (Row.single q8L) (Row.single q8M))) (Row.extend 64 (Row.extend 56 (Row.single q8N) (Row.single q8O)) (Row.extend 72 (Row.single q8P) (Row.single q8Q))))),
+  (Row.extend 90 (Row.single q8R) (Row.single q8S))⟩
+theorem uIJ:dQD 1075 1336 0 128 false:=⟨kDF,kDK,kDP,kDU⟩
 noncomputable section
-open Gauss MvPolynomial Koala73.Geometry Atlas71.Multi Atlas71.Physical Module Finset Flow Ruling
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-open Atlas71.Lift Atlas71.Physical.Mixed
+open Gauss MvPolynomial abk.Geometry baw.baA baw.avW Module Finset Flow baE
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open baw.Lift baw.avW.Mixed
 open scoped Classical
-variable{g:Decoders}{s:K}{U₀:Finset K}{h m:ℕ}
-variable{r:I→K}{B₀ V:Polynomial K}{f:Decoders}{a:ℕ}
-theorem root_price(hl:1108≤h)(hu:h≤1293)(hm:m<793)(shift:m+384≤h)
-  (ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178286≤(marks r (g z)).card)
-  (he:(a+924≤B₀.natDegree∧1108≤B₀.natDegree+a) ∧
+variable{g:a5j}{s:K}{U₀:Finset K}{h m:ℕ}
+variable{r:I→K}{B₀ V:Polynomial K}{f:a5j}{a:ℕ}
+theorem rRL(hl:1145≤h)(hu:h≤1336)(hm:m<793)(shift:m+384≤h)
+  (ch:Chord r g U₀ B₀ V f a s)(agree:∀z∈U₀,178276≤(marks r (g z)).card)
+  (he:(a+891≤B₀.natDegree∧1145≤B₀.natDegree+a) ∧
    h≤B₀.natDegree+a∧B₀.natDegree≤a+h)
-  (lif:∀C τ:ℕ,2*h+m≤C→ C≤τ→47284+h≤τ+2*m→HasMixedLift g s U₀ h τ C):
-  Price5 g s U₀ h m:=by
- intro P F H Γ d hs hx hy ha ha' hb hb' on₀ law graph light
- rw[show mainBand h m=false by unfold mainBand;exact decide_eq_false (by omega)]
- have top:h≤5566:=by omega
- exact rootLane.price hl (by omega) hu (Nat.zero_le m) (by omega) (by omega)
-  hx hy ha ha' hb hb' on₀ (samples72 ch agree he (by omega) top hs)
-  (na5J h) (weight_ceiling top) hs ch agree he lif law graph light (weight_rate h).le
+  (lif:∀C τ:ℕ,2*h+m≤C→ C≤τ→47284+h≤τ+2*m→dQC g s U₀ h τ C):
+  kDA g s U₀ h m:=by
+ intro P F H Γ d hs hx hy ha ha' hb hb' on₀ law graph asH
+ rw[show n9Z h m=false by unfold n9Z;exact decide_eq_false (by omega)]
+ have top:h≤5588:=by omega
+ exact uIJ.agx hl (by omega) hu (Nat.zero_le m) (by omega) (by omega)
+  hx hy ha ha' hb hb' on₀ (dRj ch agree he (by omega) top hs)
+  (dRl h) (dRk top) hs ch agree he lif law graph asH (dRm h).le
 end
-end Iris71.Geo.Radial.Quintic.Catalog.Low
+end ahk.Geo.ahm.ahl.dQA.Low
+end
 end

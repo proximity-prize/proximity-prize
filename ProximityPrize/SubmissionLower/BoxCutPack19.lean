@@ -1,11 +1,10 @@
-import ProximityPrize.SubmissionLower.ClaimBasis19
-
+import ProximityPrize.SubmissionLower.BranchArea20
 set_option autoImplicit false
 set_option Elab.async false
 set_option linter.all false
 set_option maxHeartbeats 1800000
 noncomputable section
-namespace Aster71.Disc18.Hexa18
+namespace aaa.bF1.bGQ
 
 variable {D n a b p o f g w c x d : ℕ}
 
@@ -43,7 +42,7 @@ private def pitch19 (D d a b p o f g w c u t v z : ℕ) : Bool :=
     Nat.ble (z *ₚ (a *ₚ x +ₚ b *ₚ y +ₚ p *ₚ q +ₚ o *ₚ r +ₚ f *ₚ s +ₚ g *ₚ l)) (u *ₚ (x *ₚ (x -ₚ 1) +ₚ (y -ₚ x) ^ₚ 2 +ₚ (q -ₚ (x +ₚ y)) ^ₚ 2 +ₚ (s -ₚ (x +ₚ q)) ^ₚ 2 +ₚ (r -ₚ y) ^ₚ 2 +ₚ (l -ₚ r) ^ₚ 2) +ₚ t *ₚ (if l=d then x else 0) +ₚ v)
 
 private theorem pitch19.sound {u t v z : ℕ}
-    (h : pitch19 D d a b p o f g w c u t v z) : Pitch D d a b p o f g w c u t v z := by
+    (h : pitch19 D d a b p o f g w c u t v z) : c2O D d a b p o f g w c u t v z := by
   rw [pitch19,Bool.and_eq_true,decide_eq_true_eq] at h
   refine ⟨h.1.1,h.1.2.1,h.1.2.2,?_⟩
   intro x hx y hy hxy hyx q hq r hr s hs l hl
@@ -57,32 +56,32 @@ private theorem pitch19.sound {u t v z : ℕ}
 
 
 /-- One certificate for each degree beginning at two, stored in fields of 72 bits. -/
-def nba6 (D a b p o f g w c x : ℕ) : ℕ → Bool
+def c2P (D a b p o f g w c x : ℕ) : ℕ → Bool
   | 0 => true
   | j+1 =>
     let y := x >>> (72*j)
     pitch19 D (j+2) a b p o f g w c (y%262144) ((y >>> 18)%65536)
       ((y >>> 34)%268435456) ((y >>> 62)%1024) &&
-    nba6 D a b p o f g w c x j
+    c2P D a b p o f g w c x j
 
-theorem nba6.get {j : ℕ}
-    (h : nba6 D a b p o f g w c x j) (hl : 2 ≤ d) (hu : d ≤ j+1) :
-    ∃ u t v z, Pitch D d a b p o f g w c u t v z := by
+theorem c2P.get {j : ℕ}
+    (h : c2P D a b p o f g w c x j) (hl : 2 ≤ d) (hu : d ≤ j+1) :
+    ∃ u t v z, c2O D d a b p o f g w c u t v z := by
   induction j with
   | zero => omega
   | succ j ih =>
-    rw [nba6] at h
+    rw [c2P] at h
     rw [Bool.and_eq_true] at h
     by_cases he : d = j+2
     · subst d
       exact ⟨_,_,_,_,pitch19.sound h.1⟩
     exact ih h.2 (by omega)
 
-theorem naa4 (x : ℕ)
+theorem bGW (x : ℕ)
     (h : decide (n < 2130706433 ∧ a+2*b+3*p+3*o+4*f+4*g ≤ w) &&
-       nba6 D a b p o f g w c x (n-1)) : Net D n a b p o f g w c := by
+       c2P D a b p o f g w c x (n-1)) : Net D n a b p o f g w c := by
   rw [Bool.and_eq_true,decide_eq_true_eq] at h
-  exact ⟨h.1.1,h.1.2,fun _ hi hj => nba6.get h.2 hi (by omega)⟩
+  exact ⟨h.1.1,h.1.2,fun _ hi hj => c2P.get h.2 hi (by omega)⟩
 
-end Aster71.Disc18.Hexa18
+end aaa.bF1.bGQ
 end
