@@ -5,31 +5,31 @@ set_option linter.all false
 set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 100000
-namespace HirzebruchJung7000
+namespace k4Y
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
-open IsLocalRing LocalSurface2D7000
-def dot2(m w:ℤ×ℤ):ℤ:=m.1*w.1+m.2*w.2
-structure HJFan(n q:ℕ) where
+open IsLocalRing k4t
+def k5d(m w:ℤ×ℤ):ℤ:=m.1*w.1+m.2*w.2
+structure k4W(n q:ℕ) where
  r:ℕ
- hr_pos:1≤r
+ k5D:1≤r
  ray:Fin (r+2)→ℕ×ℕ
  b:Fin r→ℕ
- hb_ge:∀k:Fin r,2≤b k
- hray0:ray ⟨0,by omega⟩=(0,n)
- hray1:ray ⟨1,by omega⟩=(1,q)
- hray_last:ray ⟨r+1,by omega⟩=(n,0)
- hx_strict:∀j:Fin (r+1),(ray j.castSucc).1<(ray j.succ).1
- hy_strict:∀j:Fin (r+1),(ray j.succ).2<(ray j.castSucc).2
- hdet:∀j:Fin (r+1),
+ k5p:∀k:Fin r,2≤b k
+ k5E:ray ⟨0,by omega⟩=(0,n)
+ k5F:ray ⟨1,by omega⟩=(1,q)
+ k5G:ray ⟨r+1,by omega⟩=(n,0)
+ k5J:∀j:Fin (r+1),(ray j.castSucc).1<(ray j.succ).1
+ k5K:∀j:Fin (r+1),(ray j.succ).2<(ray j.castSucc).2
+ amJ:∀j:Fin (r+1),
   ((ray j.castSucc).1:ℤ)*(ray j.succ).2-((ray j.castSucc).2:ℤ)*(ray j.succ).1= -(n:ℤ)
- hcong:∀k:Fin (r+2),(n:ℤ)∣((ray k).2:ℤ)-(q:ℤ)*(ray k).1
- hrec1:∀k:Fin r,
+ k5q:∀k:Fin (r+2),(n:ℤ)∣((ray k).2:ℤ)-(q:ℤ)*(ray k).1
+ k5H:∀k:Fin r,
   (ray ⟨k.1,by omega⟩).1+(ray ⟨k.1+2,by omega⟩).1=b k*(ray ⟨k.1+1,by omega⟩).1
- hrec2:∀k:Fin r,
+ k5I:∀k:Fin r,
   (ray ⟨k.1,by omega⟩).2+(ray ⟨k.1+2,by omega⟩).2=b k*(ray ⟨k.1+1,by omega⟩).2
-namespace HJFan
-def buildTail(x₀ y₀ x₁ y₁:ℕ)(hy₁:0<y₁)(hy:y₁<y₀):
+namespace k4W
+def k46(x₀ y₀ x₁ y₁:ℕ)(hy₁:0<y₁)(hy:y₁<y₀):
   List (ℕ×ℕ)×List ℕ:=
  let b:ℕ:=(y₀+y₁-1)/y₁
  let x₂:ℕ:=b*x₁-x₀
@@ -44,38 +44,38 @@ def buildTail(x₀ y₀ x₁ y₁:ℕ)(hy₁:0<y₁)(hy:y₁<y₀):
    have hcomm:y₁*b=b*y₁:=mul_comm y₁ b
    dsimp only[y₂,b] at *
    omega
-  let recRes:=buildTail x₁ y₁ x₂ y₂ hy₂_pos hy₂_lt
+  let recRes:=k46 x₁ y₁ x₂ y₂ hy₂_pos hy₂_lt
   ((x₁,y₁) :: recRes.1,b :: recRes.2)
 termination_by y₁
-private def BuildTailSpec(n q x₀ y₀ x₁ y₁:ℕ)(res:List (ℕ×ℕ)×List ℕ):Prop:=
- let rays:=(x₀,y₀) :: res.1
+private def k4U(n q x₀ y₀ x₁ y₁:ℕ)(res:List (ℕ×ℕ)×List ℕ):Prop:=
+ let ate:=(x₀,y₀) :: res.1
  let bs:=res.2
  1≤bs.length ∧
- rays.length=bs.length+2 ∧
- rays[0]? = some (x₀,y₀) ∧
- rays[1]? = some (x₁,y₁) ∧
- rays.getLast? = some (n,0) ∧
+ ate.length=bs.length+2 ∧
+ ate[0]? = some (x₀,y₀) ∧
+ ate[1]? = some (x₁,y₁) ∧
+ ate.getLast? = some (n,0) ∧
  (∀k (hk:k<bs.length),2≤bs[k]) ∧
- (∀j (hj:j+1<rays.length),rays[j].1<rays[j+1].1) ∧
- (∀j (hj:j+1<rays.length),rays[j+1].2<rays[j].2) ∧
- (∀j (hj:j+1<rays.length),
-  (rays[j].1:ℤ)*rays[j+1].2-(rays[j].2:ℤ)*rays[j+1].1= -(n:ℤ)) ∧
- (∀k (hk:k<rays.length),(n:ℤ)∣(rays[k].2:ℤ)-(q:ℤ)*rays[k].1) ∧
- (∀k (hk:k+2<rays.length)(hkb:k<bs.length),
-  rays[k].1+rays[k+2].1=bs[k]*rays[k+1].1 ∧
-  rays[k].2+rays[k+2].2=bs[k]*rays[k+1].2)
-private lemma buildTail_spec(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
+ (∀j (hj:j+1<ate.length),ate[j].1<ate[j+1].1) ∧
+ (∀j (hj:j+1<ate.length),ate[j+1].2<ate[j].2) ∧
+ (∀j (hj:j+1<ate.length),
+  (ate[j].1:ℤ)*ate[j+1].2-(ate[j].2:ℤ)*ate[j+1].1= -(n:ℤ)) ∧
+ (∀k (hk:k<ate.length),(n:ℤ)∣(ate[k].2:ℤ)-(q:ℤ)*ate[k].1) ∧
+ (∀k (hk:k+2<ate.length)(hkb:k<bs.length),
+  ate[k].1+ate[k+2].1=bs[k]*ate[k+1].1 ∧
+  ate[k].2+ate[k+2].2=bs[k]*ate[k+1].2)
+private lemma k47(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
   (hcop:Nat.Coprime n q):
   ∀(y₁ x₀ y₀ x₁:ℕ) (hy₁:0<y₁) (hy:y₁<y₀)
    (_hx:x₀<x₁)
    (_hdet:(x₀:ℤ)*y₁-(y₀:ℤ)*x₁= -(n:ℤ))
    (_hcong0:(n:ℤ)∣(y₀:ℤ)-(q:ℤ)*x₀)
    (_hcong1:(n:ℤ)∣(y₁:ℤ)-(q:ℤ)*x₁),
-  BuildTailSpec n q x₀ y₀ x₁ y₁ (buildTail x₀ y₀ x₁ y₁ hy₁ hy):=by
+  k4U n q x₀ y₀ x₁ y₁ (k46 x₀ y₀ x₁ y₁ hy₁ hy):=by
  intro y₁
  induction y₁ using Nat.strong_induction_on with
  | ind y₁ ih=>
-  intro x₀ y₀ x₁ hy₁ hy hx hdet hcong0 hcong1
+  intro x₀ y₀ x₁ hy₁ hy hx amJ hcong0 hcong1
   let b:ℕ:=(y₀+y₁-1)/y₁
   have hb_ge2:2≤b:=by
    have:2*y₁≤y₀+y₁-1:=by omega
@@ -101,7 +101,7 @@ private lemma buildTail_spec(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
    have hx_z:(x₂:ℤ)=(b:ℤ)*x₁-x₀:=by omega
    have hy_z:(y₂:ℤ)=(b:ℤ)*y₁-y₀:=by omega
    rw[hx_z,hy_z]
-   linear_combination hdet
+   linear_combination amJ
   have hcong2:(n:ℤ)∣(y₂:ℤ)-(q:ℤ)*x₂:=by
    have hx_z:(x₂:ℤ)=(b:ℤ)*x₁-x₀:=by omega
    have hy_z:(y₂:ℤ)=(b:ℤ)*y₁-y₀:=by omega
@@ -127,8 +127,8 @@ private lemma buildTail_spec(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
        mul_le_mul_of_nonneg_right (by omega) (by omega)
       linarith
      omega
-    have hres:buildTail x₀ y₀ x₁ y₁ hy₁ hy=([(x₁,y₁),(x₂,0)],[b]):=by
-     rw[buildTail]
+    have hres:k46 x₀ y₀ x₁ y₁ hy₁ hy=([(x₁,y₁),(x₂,0)],[b]):=by
+     rw[k46]
      simp only[b,x₂,y₂,h0, ↓reduceDIte]
     rw[hres]
     refine⟨by simp,by simp,rfl,rfl,by simp[hx2_eq], ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -148,7 +148,7 @@ private lemma buildTail_spec(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
     · intro j hj
       have hj':j=0∨j=1:=by simp at hj;omega
       rcases hj' with rfl | rfl
-      · exact hdet
+      · exact amJ
       · simpa[h0] using hdet2
     · intro k hk
       have hk':k=0∨k=1∨k=2:=by simp at hk;omega
@@ -161,17 +161,17 @@ private lemma buildTail_spec(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
       subst hk0
       exact⟨hx_rec,by simpa[h0] using hy_rec⟩
   · have hy₂_pos:0<y₂:=Nat.pos_of_ne_zero h0
-    have hres:buildTail x₀ y₀ x₁ y₁ hy₁ hy =
-      ((x₁,y₁) :: (buildTail x₁ y₁ x₂ y₂ hy₂_pos hby1_lt).1,
-       b :: (buildTail x₁ y₁ x₂ y₂ hy₂_pos hby1_lt).2):=by
-     rw[buildTail]
+    have hres:k46 x₀ y₀ x₁ y₁ hy₁ hy =
+      ((x₁,y₁) :: (k46 x₁ y₁ x₂ y₂ hy₂_pos hby1_lt).1,
+       b :: (k46 x₁ y₁ x₂ y₂ hy₂_pos hby1_lt).2):=by
+     rw[k46]
      simp only[b,x₂,y₂,h0, ↓reduceDIte]
     have hih:=ih y₂ hby1_lt x₁ y₁ x₂ hy₂_pos hby1_lt hx1_lt hdet2 hcong1 hcong2
     rw[hres]
-    unfold BuildTailSpec at hih ⊢
+    unfold k4U at hih ⊢
     dsimp only at hih ⊢
-    rcases hih with ⟨hbs_pos,hlen,hr0,hr1,hlast,hb_ge,hx_st,hy_st,hdet_i,hcong_i,hrec_i⟩
-    set tail:=buildTail x₁ y₁ x₂ y₂ hy₂_pos hby1_lt
+    rcases hih with ⟨hbs_pos,hlen,hr0,hr1,hlast,k5p,hx_st,hy_st,hdet_i,hcong_i,hrec_i⟩
+    set tail:=k46 x₁ y₁ x₂ y₂ hy₂_pos hby1_lt
     have hlen':tail.1.length=tail.2.length+1:=by
      simp only[List.length_cons] at hlen;omega
     have htail1_ne:tail.1≠[]:=by
@@ -185,7 +185,7 @@ private lemma buildTail_spec(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
     · intro k hk
       cases k with
       | zero=>exact hb_ge2
-      | succ k=>exact hb_ge k (by simp at hk;omega)
+      | succ k=>exact k5p k (by simp at hk;omega)
     · intro j hj
       cases j with
       | zero=>exact hx
@@ -196,7 +196,7 @@ private lemma buildTail_spec(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
       | succ j=>exact hy_st j (by simp only[List.length_cons] at hj ⊢;omega)
     · intro j hj
       cases j with
-      | zero=>exact hdet
+      | zero=>exact amJ
       | succ j=>exact hdet_i j (by simp only[List.length_cons] at hj ⊢;omega)
     · intro k hk
       cases k with
@@ -215,45 +215,45 @@ private lemma buildTail_spec(n q:ℕ)(_hn:2≤n)(_hq1:1≤q)(_hqn:q<n)
        exact⟨hx_rec,hy_rec⟩
       | succ k=>
        exact hrec_i k (by simp only[List.length_cons] at hk ⊢;omega) (by simp only[List.length_cons] at hkb ⊢;omega)
-def ofCoprime(n q:ℕ)(hn:2≤n)(hq1:1≤q)(hqn:q<n)(hcop:Nat.Coprime n q):
-  HJFan n q:=by
- have hspec:=buildTail_spec n q hn hq1 hqn hcop q 0 n 1 (by omega) hqn (by omega)
+def k5Q(n q:ℕ)(hn:2≤n)(hq1:1≤q)(hqn:q<n)(hcop:Nat.Coprime n q):
+  k4W n q:=by
+ have hspec:=k47 n q hn hq1 hqn hcop q 0 n 1 (by omega) hqn (by omega)
   (by simp) (by simp) (by simp)
- unfold BuildTailSpec at hspec
+ unfold k4U at hspec
  dsimp only at hspec
- set res:=buildTail 0 n 1 q (by omega) hqn
- set rays:=(0,n) :: res.1
+ set res:=k46 0 n 1 q (by omega) hqn
+ set ate:=(0,n) :: res.1
  set bs:=res.2
- rcases hspec with ⟨hbs_pos,hlen,hr0,hr1,hlast,hb_ge,hx_st,hy_st,hdet_i,hcong_i,hrec_i⟩
+ rcases hspec with ⟨hbs_pos,hlen,hr0,hr1,hlast,k5p,hx_st,hy_st,hdet_i,hcong_i,hrec_i⟩
  have hbs_pos':1≤bs.length:=hbs_pos
- have hlen':rays.length=bs.length+2:=hlen
+ have hlen':ate.length=bs.length+2:=hlen
  refine
   { r:=bs.length
-    hr_pos:=hbs_pos'
-    ray:=fun k=>rays[k.1]'(by omega)
+    k5D:=hbs_pos'
+    ray:=fun k=>ate[k.1]'(by omega)
     b:=fun k=>bs[k.1]'k.2
-    hb_ge:=fun k=>hb_ge k.1 k.2
-    hray0:=by rfl
-    hray1:=by
-     have hlt:1<rays.length:=by omega
-     have h1:rays[1]? = some (1,q):=hr1
+    k5p:=fun k=>k5p k.1 k.2
+    k5E:=by rfl
+    k5F:=by
+     have hlt:1<ate.length:=by omega
+     have h1:ate[1]? = some (1,q):=hr1
      rw[List.getElem?_eq_getElem hlt] at h1
      exact Option.some.inj h1
-    hray_last:=by
-     have hlt:rays.length-1<rays.length:=by omega
-     have h1:rays.getLast? = some (rays[rays.length-1]'hlt):=
-      (List.getLast?_eq_getElem? (l:=rays)).trans (List.getElem?_eq_getElem hlt)
+    k5G:=by
+     have hlt:ate.length-1<ate.length:=by omega
+     have h1:ate.getLast? = some (ate[ate.length-1]'hlt):=
+      (List.getLast?_eq_getElem? (l:=ate)).trans (List.getElem?_eq_getElem hlt)
      rw[hlast] at h1
-     have hidx:bs.length+1=rays.length-1:=by omega
+     have hidx:bs.length+1=ate.length-1:=by omega
      simpa[hidx] using (Option.some.inj h1).symm
-    hx_strict:=fun j=>hx_st j.1 (by omega)
-    hy_strict:=fun j=>hy_st j.1 (by omega)
-    hdet:=fun j=>hdet_i j.1 (by omega)
-    hcong:=fun k=>hcong_i k.1 (by omega)
-    hrec1:=fun k=>(hrec_i k.1 (by omega) k.2).1
-    hrec2:=fun k=>(hrec_i k.1 (by omega) k.2).2 }
-variable{n q:ℕ}(F:HJFan n q)
-lemma ray_x_le(k:Fin (F.r+2)):(F.ray k).1≤n:=by
+    k5J:=fun j=>hx_st j.1 (by omega)
+    k5K:=fun j=>hy_st j.1 (by omega)
+    amJ:=fun j=>hdet_i j.1 (by omega)
+    k5q:=fun k=>hcong_i k.1 (by omega)
+    k5H:=fun k=>(hrec_i k.1 (by omega) k.2).1
+    k5I:=fun k=>(hrec_i k.1 (by omega) k.2).2 }
+variable{n q:ℕ}(F:k4W n q)
+lemma k6g(k:Fin (F.r+2)):(F.ray k).1≤n:=by
  have hmono:∀a b:Fin (F.r+2),a≤b→(F.ray a).1≤(F.ray b).1:=by
   intro a b hab
   have hstep:∀d:ℕ, ∀i (hi:i+d<F.r+2),
@@ -264,14 +264,14 @@ lemma ray_x_le(k:Fin (F.r+2)):(F.ray k).1≤n:=by
    | succ d ih=>
     intro i hi
     have h1:=ih i (by omega)
-    have h2:=F.hx_strict ⟨i+d,by omega⟩
+    have h2:=F.k5J ⟨i+d,by omega⟩
     exact le_trans h1 (le_of_lt h2)
   have hd:a.1+(b.1-a.1)=b.1:=Nat.add_sub_of_le hab
   have h:=hstep (b.1-a.1) a.1 (by omega)
   simpa[hd] using h
  have hle:=hmono k ⟨F.r+1,by omega⟩ (Fin.le_iff_val_le_val.mpr (by dsimp only;omega))
- simpa[F.hray_last] using hle
-lemma ray_y_le(k:Fin (F.r+2)):(F.ray k).2≤n:=by
+ simpa[F.k5G] using hle
+lemma k6h(k:Fin (F.r+2)):(F.ray k).2≤n:=by
  have hanti:∀a b:Fin (F.r+2),a≤b→(F.ray b).2≤(F.ray a).2:=by
   intro a b hab
   have hstep:∀d:ℕ, ∀i (hi:i+d<F.r+2),
@@ -282,158 +282,158 @@ lemma ray_y_le(k:Fin (F.r+2)):(F.ray k).2≤n:=by
    | succ d ih=>
     intro i hi
     have h1:=ih i (by omega)
-    have h2:=F.hy_strict ⟨i+d,by omega⟩
+    have h2:=F.k5K ⟨i+d,by omega⟩
     exact le_trans (le_of_lt h2) h1
   have hd:a.1+(b.1-a.1)=b.1:=Nat.add_sub_of_le hab
   have h:=hstep (b.1-a.1) a.1 (by omega)
   simpa[hd] using h
  have hle:=hanti ⟨0,by omega⟩ k (Fin.le_iff_val_le_val.mpr (by dsimp only;omega))
- rw[F.hray0] at hle
+ rw[F.k5E] at hle
  exact hle
-lemma ray_y_pos_of_lt{k:Fin (F.r+2)}(hk:k.1<F.r+1):1≤(F.ray k).2:=by
+lemma k6i{k:Fin (F.r+2)}(hk:k.1<F.r+1):1≤(F.ray k).2:=by
  have hanti:∀d:ℕ, ∀i (hi:i+d<F.r+2),
    (F.ray ⟨i+d,hi⟩).2≤(F.ray ⟨i,by omega⟩).2:=by
   intro d;induction d with
   | zero=>intro i _;exact le_rfl
   | succ d ih=>
    intro i hi
-   exact le_trans (le_of_lt (F.hy_strict ⟨i+d,by omega⟩)) (ih i (by omega))
+   exact le_trans (le_of_lt (F.k5K ⟨i+d,by omega⟩)) (ih i (by omega))
  have hlt:(F.ray ⟨F.r+1,by omega⟩).2<(F.ray k).2:=by
-  have hstep:=F.hy_strict ⟨k.1,hk⟩
+  have hstep:=F.k5K ⟨k.1,hk⟩
   have hle:(F.ray ⟨F.r+1,by omega⟩).2≤(F.ray ⟨k.1+1,by omega⟩).2:=by
    have hd:(k.1+1)+(F.r-k.1)=F.r+1:=by omega
    simpa[hd] using hanti (F.r-k.1) (k.1+1) (by omega)
   exact lt_of_le_of_lt hle hstep
- simp[F.hray_last] at hlt
+ simp[F.k5G] at hlt
  omega
-def rayZ(k:Fin (F.r+2)):ℤ×ℤ:=
+def k6d(k:Fin (F.r+2)):ℤ×ℤ:=
  ((F.ray k).1,(F.ray k).2)
-def dualX(j:Fin (F.r+1)):ℤ×ℤ:=
+def k5e(j:Fin (F.r+1)):ℤ×ℤ:=
  (-((F.ray j.succ).2:ℤ),((F.ray j.succ).1:ℤ))
-def dualY(j:Fin (F.r+1)):ℤ×ℤ:=
+def k5g(j:Fin (F.r+1)):ℤ×ℤ:=
  (((F.ray j.castSucc).2:ℤ), -((F.ray j.castSucc).1:ℤ))
-def InDualLattice(n q:ℕ)(m:ℤ×ℤ):Prop:=
+def k4Z(n q:ℕ)(m:ℤ×ℤ):Prop:=
  (n:ℤ)∣m.1+(q:ℤ)*m.2
-lemma dualX_mem(j:Fin (F.r+1)):InDualLattice n q (F.dualX j):=by
- have h:=F.hcong j.succ
+lemma k5f(j:Fin (F.r+1)):k4Z n q (F.k5e j):=by
+ have h:=F.k5q j.succ
  obtain⟨t,ht⟩:=h
  refine⟨-t, ?_⟩
- dsimp only[dualX]
+ dsimp only[k5e]
  linarith
-lemma dualY_mem(j:Fin (F.r+1)):InDualLattice n q (F.dualY j):=by
- have h:=F.hcong j.castSucc
+lemma k5h(j:Fin (F.r+1)):k4Z n q (F.k5g j):=by
+ have h:=F.k5q j.castSucc
  obtain⟨t,ht⟩:=h
  refine⟨t, ?_⟩
- dsimp only[dualY]
+ dsimp only[k5g]
  linarith
-lemma dvd_dot_rayZ{m:ℤ×ℤ}(hm:InDualLattice n q m)(k:Fin (F.r+2)):
-  (n:ℤ)∣dot2 m (F.rayZ k):=by
+lemma k5i{m:ℤ×ℤ}(hm:k4Z n q m)(k:Fin (F.r+2)):
+  (n:ℤ)∣k5d m (F.k6d k):=by
  obtain⟨t₁,ht₁⟩:=hm
- obtain⟨t₂,ht₂⟩:=F.hcong k
+ obtain⟨t₂,ht₂⟩:=F.k5q k
  refine⟨t₁*(F.ray k).1+m.2*t₂, ?_⟩
- dsimp only[dot2,rayZ]
+ dsimp only[k5d,k6d]
  linear_combination (F.ray k).1*ht₁+m.2*ht₂
 def pair(m:ℤ×ℤ)(k:Fin (F.r+2)):ℤ:=
- dot2 m (F.rayZ k)/(n:ℤ)
-lemma mul_pair{m:ℤ×ℤ}(hm:InDualLattice n q m)(k:Fin (F.r+2)):
-  (n:ℤ)*F.pair m k=dot2 m (F.rayZ k):=by
+ k5d m (F.k6d k)/(n:ℤ)
+lemma mul_pair{m:ℤ×ℤ}(hm:k4Z n q m)(k:Fin (F.r+2)):
+  (n:ℤ)*F.pair m k=k5d m (F.k6d k):=by
  unfold pair
- exact Int.mul_ediv_cancel' (F.dvd_dot_rayZ hm k)
+ exact Int.mul_ediv_cancel' (F.k5i hm k)
 lemma pair_add(hn:0<n){m₁ m₂:ℤ×ℤ}
-  (h₁:InDualLattice n q m₁)(h₂:InDualLattice n q m₂)(k:Fin (F.r+2)):
+  (h₁:k4Z n q m₁)(h₂:k4Z n q m₂)(k:Fin (F.r+2)):
   F.pair (m₁.1+m₂.1,m₁.2+m₂.2) k=F.pair m₁ k+F.pair m₂ k:=by
- have hsum:InDualLattice n q (m₁.1+m₂.1,m₁.2+m₂.2):=by
+ have hsum:k4Z n q (m₁.1+m₂.1,m₁.2+m₂.2):=by
   obtain⟨t₁,ht₁⟩:=h₁;obtain⟨t₂,ht₂⟩:=h₂
   exact⟨t₁+t₂,by dsimp only;linear_combination ht₁+ht₂⟩
  have hn0:(n:ℤ)≠0:=by omega
  apply mul_left_cancel₀ hn0
  rw[mul_add,F.mul_pair hsum,F.mul_pair h₁,F.mul_pair h₂]
- dsimp only[dot2,rayZ]
+ dsimp only[k5d,k6d]
  ring
-lemma pair_smul(hn:0<n)(c:ℤ){m:ℤ×ℤ}(hm:InDualLattice n q m)(k:Fin (F.r+2)):
+lemma k5Y(hn:0<n)(c:ℤ){m:ℤ×ℤ}(hm:k4Z n q m)(k:Fin (F.r+2)):
   F.pair (c*m.1,c*m.2) k=c*F.pair m k:=by
- have hsc:InDualLattice n q (c*m.1,c*m.2):=by
+ have hsc:k4Z n q (c*m.1,c*m.2):=by
   obtain⟨t,ht⟩:=hm;exact⟨c*t,by dsimp only;linear_combination c*ht⟩
  have hn0:(n:ℤ)≠0:=by omega
  apply mul_left_cancel₀ hn0
  rw[F.mul_pair hsc,mul_left_comm,F.mul_pair hm]
- dsimp only[dot2,rayZ]
+ dsimp only[k5d,k6d]
  ring
-lemma pair_dualX_left(hn:0<n)(j:Fin (F.r+1)):F.pair (F.dualX j) j.castSucc=1:=by
+lemma k5R(hn:0<n)(j:Fin (F.r+1)):F.pair (F.k5e j) j.castSucc=1:=by
  have hn0:(n:ℤ)≠0:=by omega
  apply mul_left_cancel₀ hn0
- rw[F.mul_pair (F.dualX_mem j),mul_one]
- dsimp only[dot2,dualX,rayZ]
- linear_combination -(F.hdet j)
-lemma pair_dualX_right(hn:0<n)(j:Fin (F.r+1)):F.pair (F.dualX j) j.succ=0:=by
+ rw[F.mul_pair (F.k5f j),mul_one]
+ dsimp only[k5d,k5e,k6d]
+ linear_combination -(F.amJ j)
+lemma k5S(hn:0<n)(j:Fin (F.r+1)):F.pair (F.k5e j) j.succ=0:=by
  have hn0:(n:ℤ)≠0:=by omega
  apply mul_left_cancel₀ hn0
- rw[F.mul_pair (F.dualX_mem j),mul_zero]
- dsimp only[dot2,dualX,rayZ]
+ rw[F.mul_pair (F.k5f j),mul_zero]
+ dsimp only[k5d,k5e,k6d]
  ring
-lemma pair_dualY_left(hn:0<n)(j:Fin (F.r+1)):F.pair (F.dualY j) j.castSucc=0:=by
+lemma k5T(hn:0<n)(j:Fin (F.r+1)):F.pair (F.k5g j) j.castSucc=0:=by
  have hn0:(n:ℤ)≠0:=by omega
  apply mul_left_cancel₀ hn0
- rw[F.mul_pair (F.dualY_mem j),mul_zero]
- dsimp only[dot2,dualY,rayZ]
+ rw[F.mul_pair (F.k5h j),mul_zero]
+ dsimp only[k5d,k5g,k6d]
  ring
-lemma pair_dualY_right(hn:0<n)(j:Fin (F.r+1)):F.pair (F.dualY j) j.succ=1:=by
+lemma k5U(hn:0<n)(j:Fin (F.r+1)):F.pair (F.k5g j) j.succ=1:=by
  have hn0:(n:ℤ)≠0:=by omega
  apply mul_left_cancel₀ hn0
- rw[F.mul_pair (F.dualY_mem j),mul_one]
- dsimp only[dot2,dualY,rayZ]
- linear_combination -(F.hdet j)
-lemma pair_zero_eq_snd(hn:0<n){m:ℤ×ℤ}(hm:InDualLattice n q m):
+ rw[F.mul_pair (F.k5h j),mul_one]
+ dsimp only[k5d,k5g,k6d]
+ linear_combination -(F.amJ j)
+lemma k55(hn:0<n){m:ℤ×ℤ}(hm:k4Z n q m):
   F.pair m ⟨0,by omega⟩=m.2:=by
  have hn0:(n:ℤ)≠0:=by omega
  apply mul_left_cancel₀ hn0
  rw[F.mul_pair hm]
- dsimp only[dot2,rayZ]
- rw[F.hray0]
+ dsimp only[k5d,k6d]
+ rw[F.k5E]
  simp[mul_comm]
-lemma pair_last_eq_fst(hn:0<n){m:ℤ×ℤ}(hm:InDualLattice n q m):
+lemma k5W(hn:0<n){m:ℤ×ℤ}(hm:k4Z n q m):
   F.pair m ⟨F.r+1,by omega⟩=m.1:=by
  have hn0:(n:ℤ)≠0:=by omega
  apply mul_left_cancel₀ hn0
  rw[F.mul_pair hm]
- simp[dot2,rayZ,F.hray_last,mul_comm]
-lemma expand_in_chart(hn:0<n){m:ℤ×ℤ}(hm:InDualLattice n q m)(j:Fin (F.r+1)):
-  m=(F.pair m j.castSucc*(F.dualX j).1+F.pair m j.succ*(F.dualY j).1,
-     F.pair m j.castSucc*(F.dualX j).2+F.pair m j.succ*(F.dualY j).2):=by
+ simp[k5d,k6d,F.k5G,mul_comm]
+lemma k5n(hn:0<n){m:ℤ×ℤ}(hm:k4Z n q m)(j:Fin (F.r+1)):
+  m=(F.pair m j.castSucc*(F.k5e j).1+F.pair m j.succ*(F.k5g j).1,
+     F.pair m j.castSucc*(F.k5e j).2+F.pair m j.succ*(F.k5g j).2):=by
  have hn0:(n:ℤ)≠0:=by omega
  have hp1:=F.mul_pair hm j.castSucc
  have hp2:=F.mul_pair hm j.succ
- have hd:=F.hdet j
- dsimp only[dot2,rayZ] at hp1 hp2
+ have hd:=F.amJ j
+ dsimp only[k5d,k6d] at hp1 hp2
  ext
  · apply mul_left_cancel₀ hn0
-   dsimp only[dualX,dualY]
+   dsimp only[k5e,k5g]
    linear_combination ((F.ray j.succ).2:ℤ)*hp1-((F.ray j.castSucc).2:ℤ)*hp2+m.1*hd
  · apply mul_left_cancel₀ hn0
-   dsimp only[dualX,dualY]
+   dsimp only[k5e,k5g]
    linear_combination -((F.ray j.succ).1:ℤ)*hp1+((F.ray j.castSucc).1:ℤ)*hp2+m.2*hd
-lemma pair_rec(hn:0<n){m:ℤ×ℤ}(hm:InDualLattice n q m)(k:Fin F.r):
+lemma k5X(hn:0<n){m:ℤ×ℤ}(hm:k4Z n q m)(k:Fin F.r):
   F.pair m ⟨k.1,by omega⟩+F.pair m ⟨k.1+2,by omega⟩ =
    (F.b k:ℤ)*F.pair m ⟨k.1+1,by omega⟩:=by
  have hn0:(n:ℤ)≠0:=by omega
  apply mul_left_cancel₀ hn0
  rw[mul_add,F.mul_pair hm,F.mul_pair hm,mul_left_comm,F.mul_pair hm]
- dsimp only[dot2,rayZ]
+ dsimp only[k5d,k6d]
  have h1z:((F.ray ⟨k.1,by omega⟩).1:ℤ)+((F.ray ⟨k.1+2,by omega⟩).1:ℤ) =
-   (F.b k:ℤ)*((F.ray ⟨k.1+1,by omega⟩).1:ℤ):=by exact_mod_cast F.hrec1 k
+   (F.b k:ℤ)*((F.ray ⟨k.1+1,by omega⟩).1:ℤ):=by exact_mod_cast F.k5H k
  have h2z:((F.ray ⟨k.1,by omega⟩).2:ℤ)+((F.ray ⟨k.1+2,by omega⟩).2:ℤ) =
-   (F.b k:ℤ)*((F.ray ⟨k.1+1,by omega⟩).2:ℤ):=by exact_mod_cast F.hrec2 k
+   (F.b k:ℤ)*((F.ray ⟨k.1+1,by omega⟩).2:ℤ):=by exact_mod_cast F.k5I k
  linear_combination m.1*h1z+m.2*h2z
-lemma abs_pair_dualX_le(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
-  |F.pair (F.dualX j) k| ≤ (n:ℤ):=by
+lemma k41(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
+  |F.pair (F.k5e j) k| ≤ (n:ℤ):=by
  have hn0:(0:ℤ)<n:=by omega
- have hmul:(n:ℤ)*F.pair (F.dualX j) k =
+ have hmul:(n:ℤ)*F.pair (F.k5e j) k =
    -((F.ray j.succ).2:ℤ)*(F.ray k).1+((F.ray j.succ).1:ℤ)*(F.ray k).2:=
-  F.mul_pair (F.dualX_mem j) k
- have h1:((F.ray j.succ).2:ℤ)≤n:=by exact_mod_cast F.ray_y_le j.succ
- have h2:((F.ray j.succ).1:ℤ)≤n:=by exact_mod_cast F.ray_x_le j.succ
- have h3:((F.ray k).1:ℤ)≤n:=by exact_mod_cast F.ray_x_le k
- have h4:((F.ray k).2:ℤ)≤n:=by exact_mod_cast F.ray_y_le k
+  F.mul_pair (F.k5f j) k
+ have h1:((F.ray j.succ).2:ℤ)≤n:=by exact_mod_cast F.k6h j.succ
+ have h2:((F.ray j.succ).1:ℤ)≤n:=by exact_mod_cast F.k6g j.succ
+ have h3:((F.ray k).1:ℤ)≤n:=by exact_mod_cast F.k6g k
+ have h4:((F.ray k).2:ℤ)≤n:=by exact_mod_cast F.k6h k
  have hprod1:((F.ray j.succ).2:ℤ)*(F.ray k).1≤(n:ℤ)*n:=
   mul_le_mul h1 h3 (by omega) (by omega)
  have hprod2:((F.ray j.succ).1:ℤ)*(F.ray k).2≤(n:ℤ)*n:=
@@ -444,18 +444,18 @@ lemma abs_pair_dualX_le(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
  constructor
  · nlinarith
  · nlinarith
-lemma abs_pair_dualY_le(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
-  |F.pair (F.dualY j) k| ≤ (n:ℤ):=by
+lemma k42(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
+  |F.pair (F.k5g j) k| ≤ (n:ℤ):=by
  have hn0:(0:ℤ)<n:=by omega
- have hmul:(n:ℤ)*F.pair (F.dualY j) k =
+ have hmul:(n:ℤ)*F.pair (F.k5g j) k =
    ((F.ray j.castSucc).2:ℤ)*(F.ray k).1-((F.ray j.castSucc).1:ℤ)*(F.ray k).2:=by
-  rw[F.mul_pair (F.dualY_mem j)]
-  dsimp only[dot2,dualY,rayZ]
+  rw[F.mul_pair (F.k5h j)]
+  dsimp only[k5d,k5g,k6d]
   ring
- have h1:((F.ray j.castSucc).2:ℤ)≤n:=by exact_mod_cast F.ray_y_le j.castSucc
- have h2:((F.ray j.castSucc).1:ℤ)≤n:=by exact_mod_cast F.ray_x_le j.castSucc
- have h3:((F.ray k).1:ℤ)≤n:=by exact_mod_cast F.ray_x_le k
- have h4:((F.ray k).2:ℤ)≤n:=by exact_mod_cast F.ray_y_le k
+ have h1:((F.ray j.castSucc).2:ℤ)≤n:=by exact_mod_cast F.k6h j.castSucc
+ have h2:((F.ray j.castSucc).1:ℤ)≤n:=by exact_mod_cast F.k6g j.castSucc
+ have h3:((F.ray k).1:ℤ)≤n:=by exact_mod_cast F.k6g k
+ have h4:((F.ray k).2:ℤ)≤n:=by exact_mod_cast F.k6h k
  have hprod1:((F.ray j.castSucc).2:ℤ)*(F.ray k).1≤(n:ℤ)*n:=
   mul_le_mul h1 h3 (by omega) (by omega)
  have hprod2:((F.ray j.castSucc).1:ℤ)*(F.ray k).2≤(n:ℤ)*n:=
@@ -468,15 +468,15 @@ lemma abs_pair_dualY_le(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
  · nlinarith
 def weight(k:Fin (F.r+2)):ℤ:=
  (n:ℤ)*(k.1:ℤ)*((F.r+1-k.1:ℕ):ℤ)
-lemma weight_zero:F.weight ⟨0,by omega⟩=0:=by simp[weight]
-lemma weight_last:F.weight ⟨F.r+1,by omega⟩=0:=by simp[weight]
+lemma k6q:F.weight ⟨0,by omega⟩=0:=by simp[weight]
+lemma k6o:F.weight ⟨F.r+1,by omega⟩=0:=by simp[weight]
 lemma weight_nonneg(k:Fin (F.r+2)):0≤F.weight k:=by
  unfold weight;positivity
-lemma weight_strict_concave(k:Fin F.r):
+lemma k6p(k:Fin F.r):
   2*(n:ℤ) ≤
    (F.b k:ℤ)*F.weight ⟨k.1+1,by omega⟩ -
     F.weight ⟨k.1,by omega⟩-F.weight ⟨k.1+2,by omega⟩:=by
- have hb:(2:ℤ)≤F.b k:=by exact_mod_cast F.hb_ge k
+ have hb:(2:ℤ)≤F.b k:=by exact_mod_cast F.k5p k
  have hw_nn:0≤F.weight ⟨k.1+1,by omega⟩:=F.weight_nonneg _
  have h1:2*F.weight ⟨k.1+1,by omega⟩≤(F.b k:ℤ)*F.weight ⟨k.1+1,by omega⟩:=
   mul_le_mul_of_nonneg_right hb hw_nn
@@ -491,43 +491,43 @@ lemma weight_strict_concave(k:Fin F.r):
   ring
  linarith
 def vertex(j:Fin (F.r+1)):ℤ×ℤ:=
- (F.weight j.castSucc*(F.dualX j).1+F.weight j.succ*(F.dualY j).1,
-  F.weight j.castSucc*(F.dualX j).2+F.weight j.succ*(F.dualY j).2)
-lemma vertex_mem(j:Fin (F.r+1)):InDualLattice n q (F.vertex j):=by
- obtain⟨tx,htx⟩:=F.dualX_mem j
- obtain⟨ty,hty⟩:=F.dualY_mem j
+ (F.weight j.castSucc*(F.k5e j).1+F.weight j.succ*(F.k5g j).1,
+  F.weight j.castSucc*(F.k5e j).2+F.weight j.succ*(F.k5g j).2)
+lemma vertex_mem(j:Fin (F.r+1)):k4Z n q (F.vertex j):=by
+ obtain⟨tx,htx⟩:=F.k5f j
+ obtain⟨ty,hty⟩:=F.k5h j
  refine⟨F.weight j.castSucc*tx+F.weight j.succ*ty, ?_⟩
  dsimp only[vertex]
  linear_combination F.weight j.castSucc*htx+F.weight j.succ*hty
-lemma pair_vertex_left(hn:0<n)(j:Fin (F.r+1)):
+lemma k53(hn:0<n)(j:Fin (F.r+1)):
   F.pair (F.vertex j) j.castSucc=F.weight j.castSucc:=by
- have hx_sc:InDualLattice n q (F.weight j.castSucc*(F.dualX j).1,F.weight j.castSucc*(F.dualX j).2):=by
-  obtain⟨t,ht⟩:=F.dualX_mem j
+ have hx_sc:k4Z n q (F.weight j.castSucc*(F.k5e j).1,F.weight j.castSucc*(F.k5e j).2):=by
+  obtain⟨t,ht⟩:=F.k5f j
   exact⟨F.weight j.castSucc*t,by linear_combination F.weight j.castSucc*ht⟩
- have hy_sc:InDualLattice n q (F.weight j.succ*(F.dualY j).1,F.weight j.succ*(F.dualY j).2):=by
-  obtain⟨t,ht⟩:=F.dualY_mem j
+ have hy_sc:k4Z n q (F.weight j.succ*(F.k5g j).1,F.weight j.succ*(F.k5g j).2):=by
+  obtain⟨t,ht⟩:=F.k5h j
   exact⟨F.weight j.succ*t,by linear_combination F.weight j.succ*ht⟩
  have h1:=F.pair_add hn hx_sc hy_sc j.castSucc
- change F.pair (F.weight j.castSucc*(F.dualX j).1+F.weight j.succ*(F.dualY j).1,
-  F.weight j.castSucc*(F.dualX j).2+F.weight j.succ*(F.dualY j).2) j.castSucc=_
- rw[h1,F.pair_smul hn _ (F.dualX_mem j),F.pair_smul hn _ (F.dualY_mem j),
-  F.pair_dualX_left hn,F.pair_dualY_left hn]
+ change F.pair (F.weight j.castSucc*(F.k5e j).1+F.weight j.succ*(F.k5g j).1,
+  F.weight j.castSucc*(F.k5e j).2+F.weight j.succ*(F.k5g j).2) j.castSucc=_
+ rw[h1,F.k5Y hn _ (F.k5f j),F.k5Y hn _ (F.k5h j),
+  F.k5R hn,F.k5T hn]
  ring
-lemma pair_vertex_right(hn:0<n)(j:Fin (F.r+1)):
+lemma k54(hn:0<n)(j:Fin (F.r+1)):
   F.pair (F.vertex j) j.succ=F.weight j.succ:=by
- have hx_sc:InDualLattice n q (F.weight j.castSucc*(F.dualX j).1,F.weight j.castSucc*(F.dualX j).2):=by
-  obtain⟨t,ht⟩:=F.dualX_mem j
+ have hx_sc:k4Z n q (F.weight j.castSucc*(F.k5e j).1,F.weight j.castSucc*(F.k5e j).2):=by
+  obtain⟨t,ht⟩:=F.k5f j
   exact⟨F.weight j.castSucc*t,by linear_combination F.weight j.castSucc*ht⟩
- have hy_sc:InDualLattice n q (F.weight j.succ*(F.dualY j).1,F.weight j.succ*(F.dualY j).2):=by
-  obtain⟨t,ht⟩:=F.dualY_mem j
+ have hy_sc:k4Z n q (F.weight j.succ*(F.k5g j).1,F.weight j.succ*(F.k5g j).2):=by
+  obtain⟨t,ht⟩:=F.k5h j
   exact⟨F.weight j.succ*t,by linear_combination F.weight j.succ*ht⟩
  have h1:=F.pair_add hn hx_sc hy_sc j.succ
- change F.pair (F.weight j.castSucc*(F.dualX j).1+F.weight j.succ*(F.dualY j).1,
-  F.weight j.castSucc*(F.dualX j).2+F.weight j.succ*(F.dualY j).2) j.succ=_
- rw[h1,F.pair_smul hn _ (F.dualX_mem j),F.pair_smul hn _ (F.dualY_mem j),
-  F.pair_dualX_right hn,F.pair_dualY_right hn]
+ change F.pair (F.weight j.castSucc*(F.k5e j).1+F.weight j.succ*(F.k5g j).1,
+  F.weight j.castSucc*(F.k5e j).2+F.weight j.succ*(F.k5g j).2) j.succ=_
+ rw[h1,F.k5Y hn _ (F.k5f j),F.k5Y hn _ (F.k5h j),
+  F.k5S hn,F.k5U hn]
  ring
-lemma pair_vertex_ge_add_two_n(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2))
+lemma k52(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2))
   (hk1:k≠j.castSucc)(hk2:k≠j.succ):
   F.weight k+2*(n:ℤ)≤F.pair (F.vertex j) k:=by
  let g:ℕ→ℤ:=fun t=>if ht:t<F.r+2 then F.pair (F.vertex j) ⟨t,ht⟩-F.weight ⟨t,ht⟩ else 0
@@ -535,11 +535,11 @@ lemma pair_vertex_ge_add_two_n(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2))
   simp only[g,dite_eq_left t.2]
  have hg_j:g j.1=0:=by
   have:=hg_val j.castSucc
-  simp[F.pair_vertex_left hn] at this
+  simp[F.k53 hn] at this
   exact this
  have hg_j1:g (j.1+1)=0:=by
   have:=hg_val j.succ
-  simp[F.pair_vertex_right hn] at this
+  simp[F.k54 hn] at this
   exact this
  have hstep:∀(t:ℕ) (ht:t<F.r),
    g t+g (t+2)≥(F.b ⟨t,ht⟩:ℤ)*g (t+1)+2*(n:ℤ):=by
@@ -547,8 +547,8 @@ lemma pair_vertex_ge_add_two_n(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2))
   have h0:=hg_val ⟨t,by omega⟩
   have h1:=hg_val ⟨t+1,by omega⟩
   have h2:=hg_val ⟨t+2,by omega⟩
-  have hpr:=F.pair_rec hn (F.vertex_mem j) ⟨t,ht⟩
-  have hcv:=F.weight_strict_concave ⟨t,ht⟩
+  have hpr:=F.k5X hn (F.vertex_mem j) ⟨t,ht⟩
+  have hcv:=F.k6p ⟨t,ht⟩
   dsimp only at h0 h1 h2 hpr hcv
   rw[h0,h1,h2,mul_sub]
   linarith
@@ -573,7 +573,7 @@ lemma pair_vertex_ge_add_two_n(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2))
     have⟨h2n_prev,hmono_prev⟩:=ih_prev.2 (by omega)
     have hst:=hstep (j.1+d+1) (by omega)
     have hb:(2:ℤ)≤F.b ⟨j.1+d+1,by omega⟩:=by
-     exact_mod_cast F.hb_ge ⟨j.1+d+1,by omega⟩
+     exact_mod_cast F.k5p ⟨j.1+d+1,by omega⟩
     have heq1:j.1+1+(d+1)=j.1+d+2:=by omega
     have heq2:j.1+(d+1)=j.1+d+1:=by omega
     have heq3:j.1+1+(d+1+1)=j.1+d+3:=by omega
@@ -608,7 +608,7 @@ lemma pair_vertex_ge_add_two_n(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2))
     have⟨h2n_prev,hmono_prev⟩:=ih_prev.2 (by omega)
     have hst:=hstep (j.1-(d+2)) (by omega)
     have hb:(2:ℤ)≤F.b ⟨j.1-(d+2),by omega⟩:=by
-     exact_mod_cast F.hb_ge ⟨j.1-(d+2),by omega⟩
+     exact_mod_cast F.k5p ⟨j.1-(d+2),by omega⟩
     have heq1:j.1-(d+2)+1=j.1-(d+1):=by omega
     have heq2:j.1-(d+2)+2=j.1-(d+1)+1:=by omega
     rw[heq1,heq2] at hst
@@ -628,69 +628,69 @@ lemma pair_vertex_ge_add_two_n(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2))
    have heq:j.1+1+(k.1-(j.1+1))=k.1:=by omega
    rw[heq,hg_val k] at h
    linarith
-lemma pair_vertex_ge(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
+lemma k51(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
   F.weight k≤F.pair (F.vertex j) k:=by
  by_cases h1:k=j.castSucc
- · subst h1;exact le_of_eq (F.pair_vertex_left hn j).symm
+ · subst h1;exact le_of_eq (F.k53 hn j).symm
  · by_cases h2:k=j.succ
-   · subst h2;exact le_of_eq (F.pair_vertex_right hn j).symm
-   · have:=F.pair_vertex_ge_add_two_n hn j k h1 h2
+   · subst h2;exact le_of_eq (F.k54 hn j).symm
+   · have:=F.k52 hn j k h1 h2
      linarith
-lemma pair_vertex_add_dualX_ge(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
-  F.weight k≤F.pair ((F.vertex j).1+(F.dualX j).1,(F.vertex j).2+(F.dualX j).2) k:=by
- rw[F.pair_add hn (F.vertex_mem j) (F.dualX_mem j)]
+lemma k5Z(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
+  F.weight k≤F.pair ((F.vertex j).1+(F.k5e j).1,(F.vertex j).2+(F.k5e j).2) k:=by
+ rw[F.pair_add hn (F.vertex_mem j) (F.k5f j)]
  by_cases h1:k=j.castSucc
- · subst h1;rw[F.pair_vertex_left hn,F.pair_dualX_left hn];omega
+ · subst h1;rw[F.k53 hn,F.k5R hn];omega
  · by_cases h2:k=j.succ
-   · subst h2;rw[F.pair_vertex_right hn,F.pair_dualX_right hn];omega
-   · have hv:=F.pair_vertex_ge_add_two_n hn j k h1 h2
-     have hx:=(abs_le.mp (F.abs_pair_dualX_le hn j k)).1
+   · subst h2;rw[F.k54 hn,F.k5S hn];omega
+   · have hv:=F.k52 hn j k h1 h2
+     have hx:=(abs_le.mp (F.k41 hn j k)).1
      linarith
-lemma pair_vertex_add_dualY_ge(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
-  F.weight k≤F.pair ((F.vertex j).1+(F.dualY j).1,(F.vertex j).2+(F.dualY j).2) k:=by
- rw[F.pair_add hn (F.vertex_mem j) (F.dualY_mem j)]
+lemma k50(hn:0<n)(j:Fin (F.r+1))(k:Fin (F.r+2)):
+  F.weight k≤F.pair ((F.vertex j).1+(F.k5g j).1,(F.vertex j).2+(F.k5g j).2) k:=by
+ rw[F.pair_add hn (F.vertex_mem j) (F.k5h j)]
  by_cases h1:k=j.castSucc
- · subst h1;rw[F.pair_vertex_left hn,F.pair_dualY_left hn];omega
+ · subst h1;rw[F.k53 hn,F.k5T hn];omega
  · by_cases h2:k=j.succ
-   · subst h2;rw[F.pair_vertex_right hn,F.pair_dualY_right hn];omega
-   · have hv:=F.pair_vertex_ge_add_two_n hn j k h1 h2
-     have hy:=(abs_le.mp (F.abs_pair_dualY_le hn j k)).1
+   · subst h2;rw[F.k54 hn,F.k5U hn];omega
+   · have hv:=F.k52 hn j k h1 h2
+     have hy:=(abs_le.mp (F.k42 hn j k)).1
      linarith
-lemma vertex_snd_zero:(F.vertex ⟨0,by omega⟩).2=0:=by
- dsimp only[vertex,dualX,dualY]
+lemma k6n:(F.vertex ⟨0,by omega⟩).2=0:=by
+ dsimp only[vertex,k5e,k5g]
  have h0:(⟨0,by omega⟩:Fin (F.r+1)).castSucc=⟨0,by omega⟩:=rfl
  have h1:(⟨0,by omega⟩:Fin (F.r+1)).succ=⟨1,by omega⟩:=rfl
- rw[h0,h1,F.hray0,F.weight_zero]
+ rw[h0,h1,F.k5E,F.k6q]
  simp
-lemma vertex_fst_last:(F.vertex ⟨F.r,by omega⟩).1=0:=by
- simp[vertex,dualX,dualY,F.hray_last,F.weight_last]
-theorem exists_vertex_convex_dominance(hn:0<n){m:ℤ×ℤ}(hm:InDualLattice n q m)
+lemma k6m:(F.vertex ⟨F.r,by omega⟩).1=0:=by
+ simp[vertex,k5e,k5g,F.k5G,F.k6o]
+theorem k5m(hn:0<n){m:ℤ×ℤ}(hm:k4Z n q m)
   (hI:∀k:Fin (F.r+2),F.weight k≤F.pair m k):
   ∃(j₁ j₂:Fin (F.r+1)) (l₁ l₂:ℕ),0<l₂ ∧
    0≤((l₁+l₂:ℕ):ℤ)*m.1-(l₁:ℤ)*(F.vertex j₁).1-(l₂:ℤ)*(F.vertex j₂).1 ∧
    0≤((l₁+l₂:ℕ):ℤ)*m.2-(l₁:ℤ)*(F.vertex j₁).2-(l₂:ℤ)*(F.vertex j₂).2:=by
  have hm1_nn:0≤ m.1:=by
-  rw[←F.pair_last_eq_fst hn hm];exact le_trans (F.weight_nonneg _) (hI _)
+  rw[←F.k5W hn hm];exact le_trans (F.weight_nonneg _) (hI _)
  have hm2_nn:0≤ m.2:=by
-  rw[←F.pair_zero_eq_snd hn hm];exact le_trans (F.weight_nonneg _) (hI _)
+  rw[←F.k55 hn hm];exact le_trans (F.weight_nonneg _) (hI _)
  by_cases hbig:(F.vertex ⟨0,by omega⟩).1≤ m.1
  · refine⟨⟨0,by omega⟩,⟨0,by omega⟩,0,1,by omega, ?_, ?_⟩
    · have h0:(⟨0,by omega⟩:Fin (F.r+1))=0:=rfl
      simp only[zero_add,Nat.cast_one,one_mul,Nat.cast_zero,zero_mul,sub_zero]
      linarith
    · simp only[zero_add,Nat.cast_one,one_mul,Nat.cast_zero,zero_mul,sub_zero]
-     rw[F.vertex_snd_zero]
+     rw[F.k6n]
      linarith
  · push Not at hbig
    have hex_j:∃j:Fin F.r,(F.vertex j.succ).1≤ m.1∧m.1<(F.vertex j.castSucc).1:=by
-    have hind:∀s:ℕ,(hs:s≤F.r) →
+    have k5r:∀s:ℕ,(hs:s≤F.r) →
       m.1<(F.vertex ⟨F.r-s,by omega⟩).1 →
       ∃j:Fin F.r,(F.vertex j.succ).1≤ m.1∧m.1<(F.vertex j.castSucc).1:=by
      intro s
      induction s with
      | zero=>
       intro _ hlt
-      have h0:(F.vertex ⟨F.r-0,by omega⟩).1=0:=by simpa using F.vertex_fst_last
+      have h0:(F.vertex ⟨F.r-0,by omega⟩).1=0:=by simpa using F.k6m
       omega
      | succ s ih=>
       intro hs hlt
@@ -704,7 +704,7 @@ theorem exists_vertex_convex_dominance(hn:0<n){m:ℤ×ℤ}(hm:InDualLattice n q 
         exact ih (by omega) hnext
     have h0:(⟨F.r-F.r,by omega⟩:Fin (F.r+1))=⟨0,by omega⟩:=
      Fin.ext (by dsimp only;omega)
-    exact hind F.r (le_refl F.r) (by rw[h0];exact hbig)
+    exact k5r F.r (le_refl F.r) (by rw[h0];exact hbig)
    obtain⟨j,hj_lo,hj_hi⟩:=hex_j
    let l₁:ℕ:=Int.toNat (m.1-(F.vertex j.succ).1)
    let l₂:ℕ:=Int.toNat ((F.vertex j.castSucc).1-m.1)
@@ -723,44 +723,44 @@ theorem exists_vertex_convex_dominance(hn:0<n){m:ℤ×ℤ}(hm:InDualLattice n q 
       (l₂:ℤ)*(F.vertex j.succ).1=0:=by
      rw[hsum_z,hl₁,hl₂];ring
     have hdot_m:(n:ℤ)*F.weight ⟨j.1+1,by omega⟩ ≤
-      dot2 m (F.rayZ ⟨j.1+1,by omega⟩):=by
+      k5d m (F.k6d ⟨j.1+1,by omega⟩):=by
      rw[←F.mul_pair hm]
      exact mul_le_mul_of_nonneg_left (hI _) (by omega)
-    have hdot_j:dot2 (F.vertex j.castSucc) (F.rayZ ⟨j.1+1,by omega⟩) =
+    have hdot_j:k5d (F.vertex j.castSucc) (F.k6d ⟨j.1+1,by omega⟩) =
       (n:ℤ)*F.weight ⟨j.1+1,by omega⟩:=by
      rw[←F.mul_pair (F.vertex_mem j.castSucc)]
-     exact congr_arg ((n:ℤ) * ·) (F.pair_vertex_right hn j.castSucc)
-    have hdot_j1:dot2 (F.vertex j.succ) (F.rayZ ⟨j.1+1,by omega⟩) =
+     exact congr_arg ((n:ℤ) * ·) (F.k54 hn j.castSucc)
+    have hdot_j1:k5d (F.vertex j.succ) (F.k6d ⟨j.1+1,by omega⟩) =
       (n:ℤ)*F.weight ⟨j.1+1,by omega⟩:=by
      rw[←F.mul_pair (F.vertex_mem j.succ)]
-     exact congr_arg ((n:ℤ) * ·) (F.pair_vertex_left hn j.succ)
+     exact congr_arg ((n:ℤ) * ·) (F.k53 hn j.succ)
     have hcomb:(((l₁+l₂:ℕ):ℤ)*m.2-(l₁:ℤ)*(F.vertex j.castSucc).2 -
       (l₂:ℤ)*(F.vertex j.succ).2)*((F.ray ⟨j.1+1,by omega⟩).2:ℤ) =
-      ((l₁+l₂:ℕ):ℤ)*dot2 m (F.rayZ ⟨j.1+1,by omega⟩) -
-      (l₁:ℤ)*dot2 (F.vertex j.castSucc) (F.rayZ ⟨j.1+1,by omega⟩) -
-      (l₂:ℤ)*dot2 (F.vertex j.succ) (F.rayZ ⟨j.1+1,by omega⟩):=by
-     dsimp only[dot2,rayZ]
+      ((l₁+l₂:ℕ):ℤ)*k5d m (F.k6d ⟨j.1+1,by omega⟩) -
+      (l₁:ℤ)*k5d (F.vertex j.castSucc) (F.k6d ⟨j.1+1,by omega⟩) -
+      (l₂:ℤ)*k5d (F.vertex j.succ) (F.k6d ⟨j.1+1,by omega⟩):=by
+     dsimp only[k5d,k6d]
      linear_combination -((F.ray ⟨j.1+1,by omega⟩).1:ℤ)*hfst0
     have hcomb_nn:0≤(((l₁+l₂:ℕ):ℤ)*m.2-(l₁:ℤ)*(F.vertex j.castSucc).2 -
       (l₂:ℤ)*(F.vertex j.succ).2)*((F.ray ⟨j.1+1,by omega⟩).2:ℤ):=by
      rw[hcomb,hdot_j,hdot_j1]
      have h1:((l₁+l₂:ℕ):ℤ)*((n:ℤ)*F.weight ⟨j.1+1,by omega⟩) ≤
-       ((l₁+l₂:ℕ):ℤ)*dot2 m (F.rayZ ⟨j.1+1,by omega⟩):=
+       ((l₁+l₂:ℕ):ℤ)*k5d m (F.k6d ⟨j.1+1,by omega⟩):=
       mul_le_mul_of_nonneg_left hdot_m (by positivity)
      rw[Nat.cast_add] at h1 ⊢
      linarith
     have hy_pos:(0:ℤ)<((F.ray ⟨j.1+1,by omega⟩).2:ℤ):=by
-     have:=F.ray_y_pos_of_lt (k:=⟨j.1+1,by omega⟩) (by dsimp only;omega)
+     have:=F.k6i (k:=⟨j.1+1,by omega⟩) (by dsimp only;omega)
      omega
     exact nonneg_of_mul_nonneg_left hcomb_nn hy_pos
-end HJFan
+end k4W
 section FormalCyclicQuotient
-def IsCyclicInvariant(C:Type*)[Field C](n q:ℕ)
+def k40(C:Type*)[Field C](n q:ℕ)
   (f:PowerSeries (PowerSeries C)):Prop:=
  ∀a b:ℕ,PowerSeries.coeff a (PowerSeries.coeff b f)≠0→n∣a+q*b
-def CyclicQuotientRing(C:Type*)[Field C](n q:ℕ):
+def k4V(C:Type*)[Field C](n q:ℕ):
   Subalgebra C (PowerSeries (PowerSeries C)) where
- carrier:={ f | IsCyclicInvariant C n q f }
+ carrier:={ f | k40 C n q f }
  zero_mem':=fun a b h=>absurd (by simp) h
  one_mem':=fun a b h=>by
   by_cases hb:b=0
@@ -809,30 +809,30 @@ def CyclicQuotientRing(C:Type*)[Field C](n q:ℕ):
     · subst ha;simp
     · exfalso;apply h;simp[PowerSeries.coeff_C,ha]
   · exfalso;apply h;simp[PowerSeries.coeff_C,hb]
-noncomputable def mono2(C:Type*)[Field C](a b:ℕ):PowerSeries (PowerSeries C):=
+noncomputable def k5N(C:Type*)[Field C](a b:ℕ):PowerSeries (PowerSeries C):=
  (PowerSeries.C (PowerSeries.X:PowerSeries C))^a*(PowerSeries.X:PowerSeries (PowerSeries C))^b
-lemma coeff_mono2_eq(C:Type*)[Field C](a b i j:ℕ):
-  PowerSeries.coeff i (PowerSeries.coeff j (mono2 C a b)) =
+lemma k48(C:Type*)[Field C](a b i j:ℕ):
+  PowerSeries.coeff i (PowerSeries.coeff j (k5N C a b)) =
    if i=a∧j=b then (1:C) else 0:=by
- simp only[mono2, ←map_pow,PowerSeries.coeff_C_mul,PowerSeries.coeff_X_pow]
+ simp only[k5N, ←map_pow,PowerSeries.coeff_C_mul,PowerSeries.coeff_X_pow]
  by_cases hj:j=b
  · subst hj
    simp only[↓reduceIte,mul_one,PowerSeries.coeff_X_pow,and_true]
  · simp[hj]
-lemma mono2_mem_cyclicQuotientRing{C:Type*} [Field C]{n q a b:ℕ}
+lemma k5O{C:Type*} [Field C]{n q a b:ℕ}
   (hdvd:n∣a+q*b):
-  mono2 C a b∈CyclicQuotientRing C n q:=by
+  k5N C a b∈k4V C n q:=by
  intro i j hij
- rw[coeff_mono2_eq] at hij
+ rw[k48] at hij
  split_ifs at hij with h
  · rcases h with ⟨rfl,rfl⟩;exact hdvd
  · exact absurd rfl hij
-lemma mono2_ne_zero(C:Type*)[Field C](a b:ℕ):mono2 C a b≠0:=by
+lemma k5P(C:Type*)[Field C](a b:ℕ):k5N C a b≠0:=by
  intro h0
  have h:=congr_arg (fun f=>PowerSeries.coeff a (PowerSeries.coeff b f)) h0
- rw[coeff_mono2_eq] at h
+ rw[k48] at h
  simp at h
-noncomputable def weightedOrd{C:Type*} [Field C](w:ℕ×ℕ)
+noncomputable def k6r{C:Type*} [Field C](w:ℕ×ℕ)
   (f:PowerSeries (PowerSeries C)):ℕ:=
   open Classical in
  if h:∃p:ℕ×ℕ,PowerSeries.coeff p.1 (PowerSeries.coeff p.2 f)≠0 then
@@ -841,7 +841,7 @@ noncomputable def weightedOrd{C:Type*} [Field C](w:ℕ×ℕ)
     ∃d:ℕ, ∃a b:ℕ,a*w.1+b*w.2=d ∧
      PowerSeries.coeff a (PowerSeries.coeff b f)≠0)
  else 0
-lemma exists_coeff_ne_zero_of_ne_zero{C:Type*} [Field C]
+lemma k5k{C:Type*} [Field C]
   {f:PowerSeries (PowerSeries C)}(hf:f≠0):
   ∃p:ℕ×ℕ,PowerSeries.coeff p.1 (PowerSeries.coeff p.2 f)≠0:=by
  by_contra hall
@@ -849,41 +849,41 @@ lemma exists_coeff_ne_zero_of_ne_zero{C:Type*} [Field C]
  apply hf
  ext b a
  exact hall (a,b)
-lemma weightedOrd_le_of_coeff_ne_zero{C:Type*} [Field C](w:ℕ×ℕ)
+lemma k6s{C:Type*} [Field C](w:ℕ×ℕ)
   {f:PowerSeries (PowerSeries C)}{a b:ℕ}
   (h:PowerSeries.coeff a (PowerSeries.coeff b f)≠0):
-  weightedOrd w f≤a*w.1+b*w.2:=by
+  k6r w f≤a*w.1+b*w.2:=by
  classical
  have hex:∃p:ℕ×ℕ,PowerSeries.coeff p.1 (PowerSeries.coeff p.2 f)≠0:=⟨(a,b),h⟩
- simp only[weightedOrd,dite_eq_left hex]
+ simp only[k6r,dite_eq_left hex]
  exact Nat.find_min' _ ⟨a,b,rfl,h⟩
-lemma exists_coeff_weightedOrd{C:Type*} [Field C](w:ℕ×ℕ)
+lemma k5l{C:Type*} [Field C](w:ℕ×ℕ)
   {f:PowerSeries (PowerSeries C)}(hf:f≠0):
-  ∃a b:ℕ,a*w.1+b*w.2=weightedOrd w f ∧
+  ∃a b:ℕ,a*w.1+b*w.2=k6r w f ∧
    PowerSeries.coeff a (PowerSeries.coeff b f)≠0:=by
  classical
- have hex:=exists_coeff_ne_zero_of_ne_zero hf
- simp only[weightedOrd,dite_eq_left hex]
+ have hex:=k5k hf
+ simp only[k6r,dite_eq_left hex]
  exact Nat.find_spec (p:=fun d=> ∃a b:ℕ,a*w.1+b*w.2=d ∧
   PowerSeries.coeff a (PowerSeries.coeff b f)≠0) _
-lemma weightedOrd_mono2{C:Type*} [Field C](w:ℕ×ℕ)(a b:ℕ):
-  weightedOrd w (mono2 C a b)=a*w.1+b*w.2:=by
+lemma k6t{C:Type*} [Field C](w:ℕ×ℕ)(a b:ℕ):
+  k6r w (k5N C a b)=a*w.1+b*w.2:=by
  apply le_antisymm
- · apply weightedOrd_le_of_coeff_ne_zero
-   rw[coeff_mono2_eq];simp
- · obtain⟨i,j,hij,hne⟩:=exists_coeff_weightedOrd w (mono2_ne_zero C a b)
-   rw[coeff_mono2_eq] at hne
+ · apply k6s
+   rw[k48];simp
+ · obtain⟨i,j,hij,hne⟩:=k5l w (k5P C a b)
+   rw[k48] at hne
    split_ifs at hne with h
    · rcases h with ⟨rfl,rfl⟩;omega
    · exact absurd rfl hne
-theorem weightedOrd_mul{C:Type*} [Field C]{w:ℕ×ℕ}(_hw1:1≤w.1)(hw2:1≤w.2)
+theorem k6u{C:Type*} [Field C]{w:ℕ×ℕ}(_hw1:1≤w.1)(hw2:1≤w.2)
   {f g:PowerSeries (PowerSeries C)}(hf:f≠0)(hg:g≠0):
-  weightedOrd w (f*g)=weightedOrd w f+weightedOrd w g:=by
+  k6r w (f*g)=k6r w f+k6r w g:=by
  classical
- let df:=weightedOrd w f
- let dg:=weightedOrd w g
- have hge:df+dg≤weightedOrd w (f*g):=by
-  obtain⟨a,b,hab,hne⟩:=exists_coeff_weightedOrd w (mul_ne_zero hf hg)
+ let df:=k6r w f
+ let dg:=k6r w g
+ have hge:df+dg≤k6r w (f*g):=by
+  obtain⟨a,b,hab,hne⟩:=k5l w (mul_ne_zero hf hg)
   rw[PowerSeries.coeff_mul,map_sum] at hne
   have hex1:∃p∈Finset.antidiagonal b,
     PowerSeries.coeff a (PowerSeries.coeff p.1 f*PowerSeries.coeff p.2 g)≠0:=by
@@ -897,19 +897,19 @@ theorem weightedOrd_mul{C:Type*} [Field C]{w:ℕ×ℕ}(_hw1:1≤w.1)(hw2:1≤w.2
    by_contra hall;push Not at hall;exact hb_ne (Finset.sum_eq_zero hall)
   obtain⟨⟨a₁,a₂⟩,ha_mem,ha_ne⟩:=hex2
   rw[Finset.mem_antidiagonal] at ha_mem
-  have h1:df≤a₁*w.1+b₁*w.2:=weightedOrd_le_of_coeff_ne_zero w (left_ne_zero_of_mul ha_ne)
-  have h2:dg≤a₂*w.1+b₂*w.2:=weightedOrd_le_of_coeff_ne_zero w (right_ne_zero_of_mul ha_ne)
+  have h1:df≤a₁*w.1+b₁*w.2:=k6s w (left_ne_zero_of_mul ha_ne)
+  have h2:dg≤a₂*w.1+b₂*w.2:=k6s w (right_ne_zero_of_mul ha_ne)
   have hsum:a*w.1+b*w.2=(a₁*w.1+b₁*w.2)+(a₂*w.1+b₂*w.2):=by
    rw[←ha_mem, ←hb_mem];ring
   omega
- have hle:weightedOrd w (f*g)≤df+dg:=by
+ have hle:k6r w (f*g)≤df+dg:=by
   have hex_f:∃a₁:ℕ, ∃b₁:ℕ,a₁*w.1+b₁*w.2=df ∧
     PowerSeries.coeff a₁ (PowerSeries.coeff b₁ f)≠0:=by
-   obtain⟨a,b,hab,hne⟩:=exists_coeff_weightedOrd w hf
+   obtain⟨a,b,hab,hne⟩:=k5l w hf
    exact⟨a,b,hab,hne⟩
   have hex_g:∃a₂:ℕ, ∃b₂:ℕ,a₂*w.1+b₂*w.2=dg ∧
     PowerSeries.coeff a₂ (PowerSeries.coeff b₂ g)≠0:=by
-   obtain⟨a,b,hab,hne⟩:=exists_coeff_weightedOrd w hg
+   obtain⟨a,b,hab,hne⟩:=k5l w hg
    exact⟨a,b,hab,hne⟩
   let a₁:=Nat.find hex_f
   obtain⟨b₁,hab₁,hf₁⟩:=Nat.find_spec hex_f
@@ -935,8 +935,8 @@ theorem weightedOrd_mul{C:Type*} [Field C]{w:ℕ×ℕ}(_hw1:1≤w.1)(hw2:1≤w.2
        by_contra hterm
        have hfi:=left_ne_zero_of_mul hterm
        have hgi:=right_ne_zero_of_mul hterm
-       have h1:df≤ i₁*w.1+b₁*w.2:=weightedOrd_le_of_coeff_ne_zero w hfi
-       have h2:dg≤ i₂*w.1+b₂*w.2:=weightedOrd_le_of_coeff_ne_zero w hgi
+       have h1:df≤ i₁*w.1+b₁*w.2:=k6s w hfi
+       have h2:dg≤ i₂*w.1+b₂*w.2:=k6s w hgi
        have hsum:(i₁*w.1+b₁*w.2)+(i₂*w.1+b₂*w.2)=df+dg:=by
         have hmul:(i₁+i₂)*w.1=(a₁+a₂)*w.1:=congr_arg (· * w.1) hi_mem
         linarith
@@ -955,8 +955,8 @@ theorem weightedOrd_mul{C:Type*} [Field C]{w:ℕ×ℕ}(_hw1:1≤w.1)(hw2:1≤w.2
      by_contra hterm
      have hfi:=left_ne_zero_of_mul hterm
      have hgi:=right_ne_zero_of_mul hterm
-     have h1:df≤ i₁*w.1+j₁*w.2:=weightedOrd_le_of_coeff_ne_zero w hfi
-     have h2:dg≤ i₂*w.1+j₂*w.2:=weightedOrd_le_of_coeff_ne_zero w hgi
+     have h1:df≤ i₁*w.1+j₁*w.2:=k6s w hfi
+     have h2:dg≤ i₂*w.1+j₂*w.2:=k6s w hgi
      have hsum:(i₁*w.1+j₁*w.2)+(i₂*w.1+j₂*w.2)=df+dg:=by
       have h1':(i₁+i₂)*w.1=(a₁+a₂)*w.1:=congr_arg (· * w.1) hi_mem
       have h2':(j₁+j₂)*w.2=(b₁+b₂)*w.2:=congr_arg (· * w.2) hj_mem
@@ -971,16 +971,16 @@ theorem weightedOrd_mul{C:Type*} [Field C]{w:ℕ×ℕ}(_hw1:1≤w.1)(hw2:1≤w.2
       exact Nat.eq_of_mul_eq_mul_right (by omega) this
      exact hj_ne (Prod.ext hj1_eq (by omega))
    · intro hnot;exact absurd (Finset.mem_antidiagonal.mpr (rfl:b₁+b₂=b₁+b₂)) hnot
-  have hle':=weightedOrd_le_of_coeff_ne_zero w hcoeff_ne
+  have hle':=k6s w hcoeff_ne
   have hsum:(a₁+a₂)*w.1+(b₁+b₂)*w.2=df+dg:=by linarith
   omega
  exact le_antisymm hle hge
-noncomputable def zmono2(C:Type*)[Field C](m:ℤ×ℤ):
+noncomputable def k6w(C:Type*)[Field C](m:ℤ×ℤ):
   FractionRing (PowerSeries (PowerSeries C)):=
  (algebraMap (PowerSeries (PowerSeries C)) _ (PowerSeries.C (PowerSeries.X:PowerSeries C)))^m.1 *
   (algebraMap (PowerSeries (PowerSeries C)) _ (PowerSeries.X:PowerSeries (PowerSeries C)))^m.2
-lemma zmono2_add(C:Type*)[Field C](m₁ m₂:ℤ×ℤ):
-  zmono2 C (m₁.1+m₂.1,m₁.2+m₂.2)=zmono2 C m₁*zmono2 C m₂:=by
+lemma k6x(C:Type*)[Field C](m₁ m₂:ℤ×ℤ):
+  k6w C (m₁.1+m₂.1,m₁.2+m₂.2)=k6w C m₁*k6w C m₂:=by
  have hu:algebraMap (PowerSeries (PowerSeries C)) (FractionRing (PowerSeries (PowerSeries C)))
    (PowerSeries.C (PowerSeries.X:PowerSeries C))≠0:=by
   refine(map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr ?_
@@ -990,151 +990,151 @@ lemma zmono2_add(C:Type*)[Field C](m₁ m₂:ℤ×ℤ):
  have hv:algebraMap (PowerSeries (PowerSeries C)) (FractionRing (PowerSeries (PowerSeries C)))
    (PowerSeries.X:PowerSeries (PowerSeries C))≠0:=by
   refine(map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr PowerSeries.X_ne_zero
- simp only[zmono2,zpow_add₀ hu,zpow_add₀ hv]
+ simp only[k6w,zpow_add₀ hu,zpow_add₀ hv]
  ring
-lemma zmono2_neg(C:Type*)[Field C](m:ℤ×ℤ):
-  zmono2 C (-m.1, -m.2)=(zmono2 C m)⁻¹:=by
- simp only[zmono2,zpow_neg,mul_inv]
-lemma zmono2_natCast(C:Type*)[Field C](a b:ℕ):
-  zmono2 C (a,b)=algebraMap (PowerSeries (PowerSeries C)) _ (mono2 C a b):=by
- simp[zmono2,mono2,map_mul,map_pow]
-lemma zmono2_smul(C:Type*)[Field C](k:ℤ)(m:ℤ×ℤ):
-  zmono2 C (k*m.1,k*m.2)=(zmono2 C m)^k:=by
- simp only[zmono2,mul_zpow, ←zpow_mul,mul_comm k]
-noncomputable def hjChart(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(j:Fin (F.r+1)):
+lemma k6C(C:Type*)[Field C](m:ℤ×ℤ):
+  k6w C (-m.1, -m.2)=(k6w C m)⁻¹:=by
+ simp only[k6w,zpow_neg,mul_inv]
+lemma k6B(C:Type*)[Field C](a b:ℕ):
+  k6w C (a,b)=algebraMap (PowerSeries (PowerSeries C)) _ (k5N C a b):=by
+ simp[k6w,k5N,map_mul,map_pow]
+lemma k6D(C:Type*)[Field C](k:ℤ)(m:ℤ×ℤ):
+  k6w C (k*m.1,k*m.2)=(k6w C m)^k:=by
+ simp only[k6w,mul_zpow, ←zpow_mul,mul_comm k]
+noncomputable def k5x(C:Type*)[Field C]{n q:ℕ}(F:k4W n q)(j:Fin (F.r+1)):
   Subalgebra C (FractionRing (PowerSeries (PowerSeries C))):=
  Algebra.adjoin C
-  ((algebraMap (PowerSeries (PowerSeries C)) _ '' (CyclicQuotientRing C n q:Set _)) ∪
-   {zmono2 C (F.dualX j),zmono2 C (F.dualY j)})
-def hjBlowupExps{n q:ℕ}(F:HJFan n q):Fin (F.r+1)×Fin 3→ℤ×ℤ
+  ((algebraMap (PowerSeries (PowerSeries C)) _ '' (k4V C n q:Set _)) ∪
+   {k6w C (F.k5e j),k6w C (F.k5g j)})
+def k5t{n q:ℕ}(F:k4W n q):Fin (F.r+1)×Fin 3→ℤ×ℤ
  | (j,⟨0,_⟩)=>F.vertex j
- | (j,⟨1,_⟩)=>((F.vertex j).1+(F.dualX j).1,(F.vertex j).2+(F.dualX j).2)
- | (j,⟨2,_⟩)=>((F.vertex j).1+(F.dualY j).1,(F.vertex j).2+(F.dualY j).2)
-lemma hjBlowupExps_mem{n q:ℕ}(F:HJFan n q)(idx:Fin (F.r+1)×Fin 3):
-  HJFan.InDualLattice n q (hjBlowupExps F idx):=by
+ | (j,⟨1,_⟩)=>((F.vertex j).1+(F.k5e j).1,(F.vertex j).2+(F.k5e j).2)
+ | (j,⟨2,_⟩)=>((F.vertex j).1+(F.k5g j).1,(F.vertex j).2+(F.k5g j).2)
+lemma k5u{n q:ℕ}(F:k4W n q)(idx:Fin (F.r+1)×Fin 3):
+  k4W.k4Z n q (k5t F idx):=by
  rcases idx with ⟨j,⟨k,hk⟩⟩
  match k,hk with
  | 0,_=>exact F.vertex_mem j
  | 1,_=>
-  obtain⟨t1,h1⟩:=F.vertex_mem j;obtain⟨t2,h2⟩:=F.dualX_mem j
-  exact⟨t1+t2,by dsimp[hjBlowupExps];linear_combination h1+h2⟩
+  obtain⟨t1,h1⟩:=F.vertex_mem j;obtain⟨t2,h2⟩:=F.k5f j
+  exact⟨t1+t2,by dsimp[k5t];linear_combination h1+h2⟩
  | 2,_=>
-  obtain⟨t1,h1⟩:=F.vertex_mem j;obtain⟨t2,h2⟩:=F.dualY_mem j
-  exact⟨t1+t2,by dsimp[hjBlowupExps];linear_combination h1+h2⟩
-lemma hjBlowupExps_pair_ge{n q:ℕ}(F:HJFan n q)(hn:0<n)
+  obtain⟨t1,h1⟩:=F.vertex_mem j;obtain⟨t2,h2⟩:=F.k5h j
+  exact⟨t1+t2,by dsimp[k5t];linear_combination h1+h2⟩
+lemma k5w{n q:ℕ}(F:k4W n q)(hn:0<n)
   (idx:Fin (F.r+1)×Fin 3)(k:Fin (F.r+2)):
-  F.weight k≤F.pair (hjBlowupExps F idx) k:=by
+  F.weight k≤F.pair (k5t F idx) k:=by
  rcases idx with ⟨j,⟨t,ht⟩⟩
  match t,ht with
- | 0,_=>exact F.pair_vertex_ge hn j k
- | 1,_=>exact F.pair_vertex_add_dualX_ge hn j k
- | 2,_=>exact F.pair_vertex_add_dualY_ge hn j k
-lemma hjBlowupExps_nonneg{n q:ℕ}(F:HJFan n q)(hn:0<n)
+ | 0,_=>exact F.k51 hn j k
+ | 1,_=>exact F.k5Z hn j k
+ | 2,_=>exact F.k50 hn j k
+lemma k5v{n q:ℕ}(F:k4W n q)(hn:0<n)
   (idx:Fin (F.r+1)×Fin 3):
-  0≤(hjBlowupExps F idx).1∧0≤(hjBlowupExps F idx).2:=by
- have hm:=hjBlowupExps_mem F idx
+  0≤(k5t F idx).1∧0≤(k5t F idx).2:=by
+ have hm:=k5u F idx
  constructor
- · rw[←F.pair_last_eq_fst hn hm]
-   exact le_trans (F.weight_nonneg _) (hjBlowupExps_pair_ge F hn idx _)
- · rw[←F.pair_zero_eq_snd hn hm]
-   exact le_trans (F.weight_nonneg _) (hjBlowupExps_pair_ge F hn idx _)
-theorem blowupChart_vertex_eq_hjChart(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(hn:0<n)
+ · rw[←F.k5W hn hm]
+   exact le_trans (F.weight_nonneg _) (k5w F hn idx _)
+ · rw[←F.k55 hn hm]
+   exact le_trans (F.weight_nonneg _) (k5w F hn idx _)
+theorem k45(C:Type*)[Field C]{n q:ℕ}(F:k4W n q)(hn:0<n)
   (j:Fin (F.r+1)):
   Algebra.adjoin C
-   ((algebraMap (PowerSeries (PowerSeries C)) _ '' (CyclicQuotientRing C n q:Set _)) ∪
+   ((algebraMap (PowerSeries (PowerSeries C)) _ '' (k4V C n q:Set _)) ∪
     Set.range (fun idx:Fin (F.r+1)×Fin 3=>
-     zmono2 C (hjBlowupExps F idx)*(zmono2 C (F.vertex j))⁻¹)) =
-   hjChart C F j:=by
+     k6w C (k5t F idx)*(k6w C (F.vertex j))⁻¹)) =
+   k5x C F j:=by
  apply le_antisymm
  · rw[Algebra.adjoin_le_iff]
    rintro x (hx | ⟨idx,rfl⟩)
    · exact Algebra.subset_adjoin (Or.inl hx)
    ·
-    let m:=hjBlowupExps F idx
+    let m:=k5t F idx
     let diff:ℤ×ℤ:=(m.1-(F.vertex j).1,m.2-(F.vertex j).2)
-    have hdiff_mem:HJFan.InDualLattice n q diff:=by
-     obtain⟨t1,h1⟩:=hjBlowupExps_mem F idx
+    have hdiff_mem:k4W.k4Z n q diff:=by
+     obtain⟨t1,h1⟩:=k5u F idx
      obtain⟨t2,h2⟩:=F.vertex_mem j
      exact⟨t1-t2,by dsimp[diff];linear_combination h1-h2⟩
     have hpair1:0≤F.pair diff j.castSucc:=by
      have hsum:(diff.1+(F.vertex j).1,diff.2+(F.vertex j).2)=m:=by
       ext<;>dsimp[diff]<;>ring
      have hadd:=F.pair_add hn hdiff_mem (F.vertex_mem j) j.castSucc
-     rw[hsum,F.pair_vertex_left hn] at hadd
-     have hge:=hjBlowupExps_pair_ge F hn idx j.castSucc
+     rw[hsum,F.k53 hn] at hadd
+     have hge:=k5w F hn idx j.castSucc
      linarith
     have hpair2:0≤F.pair diff j.succ:=by
      have hsum:(diff.1+(F.vertex j).1,diff.2+(F.vertex j).2)=m:=by
       ext<;>dsimp[diff]<;>ring
      have hadd:=F.pair_add hn hdiff_mem (F.vertex_mem j) j.succ
-     rw[hsum,F.pair_vertex_right hn] at hadd
-     have hge:=hjBlowupExps_pair_ge F hn idx j.succ
+     rw[hsum,F.k54 hn] at hadd
+     have hge:=k5w F hn idx j.succ
      linarith
-    have hexp:=F.expand_in_chart hn hdiff_mem j
+    have hexp:=F.k5n hn hdiff_mem j
     let α:ℕ:=Int.toNat (F.pair diff j.castSucc)
     let β:ℕ:=Int.toNat (F.pair diff j.succ)
     have hα:(α:ℤ)=F.pair diff j.castSucc:=Int.toNat_of_nonneg hpair1
     have hβ:(β:ℤ)=F.pair diff j.succ:=Int.toNat_of_nonneg hpair2
-    have hz_eq:zmono2 C m*(zmono2 C (F.vertex j))⁻¹ =
-      (zmono2 C (F.dualX j))^α*(zmono2 C (F.dualY j))^β:=by
-     rw[←zmono2_neg, ←zmono2_add]
+    have hz_eq:k6w C m*(k6w C (F.vertex j))⁻¹ =
+      (k6w C (F.k5e j))^α*(k6w C (F.k5g j))^β:=by
+     rw[←k6C, ←k6x]
      have heq1:(m.1 + -(F.vertex j).1,m.2 + -(F.vertex j).2)=diff:=by
       ext<;>dsimp[diff]<;>ring
      rw[heq1,hexp, ←hα, ←hβ]
-     have hadd:=zmono2_add C ((α:ℤ)*(F.dualX j).1,(α:ℤ)*(F.dualX j).2)
-      ((β:ℤ)*(F.dualY j).1,(β:ℤ)*(F.dualY j).2)
+     have hadd:=k6x C ((α:ℤ)*(F.k5e j).1,(α:ℤ)*(F.k5e j).2)
+      ((β:ℤ)*(F.k5g j).1,(β:ℤ)*(F.k5g j).2)
      dsimp only at hadd
-     rw[hadd,zmono2_smul,zmono2_smul,zpow_natCast,zpow_natCast]
+     rw[hadd,k6D,k6D,zpow_natCast,zpow_natCast]
     dsimp only
     rw[hz_eq]
     exact mul_mem
      (pow_mem (Algebra.subset_adjoin (Or.inr (Set.mem_insert _ _))) α)
      (pow_mem (Algebra.subset_adjoin (Or.inr (Set.mem_insert_of_mem _ (Set.mem_singleton _)))) β)
- · rw[hjChart,Algebra.adjoin_le_iff]
+ · rw[k5x,Algebra.adjoin_le_iff]
    rintro x (hx | hx | hx)
    · exact Algebra.subset_adjoin (Or.inl hx)
    · rw[hx]
-     have h1:zmono2 C (F.dualX j) =
-       zmono2 C (hjBlowupExps F (j,⟨1,by omega⟩))*(zmono2 C (F.vertex j))⁻¹:=by
-      rw[←zmono2_neg, ←zmono2_add]
-      congr 1;ext<;>dsimp[hjBlowupExps]<;>ring
+     have h1:k6w C (F.k5e j) =
+       k6w C (k5t F (j,⟨1,by omega⟩))*(k6w C (F.vertex j))⁻¹:=by
+      rw[←k6C, ←k6x]
+      congr 1;ext<;>dsimp[k5t]<;>ring
      rw[h1]
      exact Algebra.subset_adjoin (Or.inr ⟨(j,⟨1,by omega⟩),rfl⟩)
    · rw[Set.mem_singleton_iff.mp hx]
-     have h1:zmono2 C (F.dualY j) =
-       zmono2 C (hjBlowupExps F (j,⟨2,by omega⟩))*(zmono2 C (F.vertex j))⁻¹:=by
-      rw[←zmono2_neg, ←zmono2_add]
-      congr 1;ext<;>dsimp[hjBlowupExps]<;>ring
+     have h1:k6w C (F.k5g j) =
+       k6w C (k5t F (j,⟨2,by omega⟩))*(k6w C (F.vertex j))⁻¹:=by
+      rw[←k6C, ←k6x]
+      congr 1;ext<;>dsimp[k5t]<;>ring
      rw[h1]
      exact Algebra.subset_adjoin (Or.inr ⟨(j,⟨2,by omega⟩),rfl⟩)
-theorem blowupChart_eq_adjoin_inv_hjChart(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(hn:0<n)
+theorem k43(C:Type*)[Field C]{n q:ℕ}(F:k4W n q)(hn:0<n)
   (idx:Fin (F.r+1)×Fin 3):
   ∃j:Fin (F.r+1),
    let U_h:=Algebra.adjoin C
-    ((algebraMap (PowerSeries (PowerSeries C)) _ '' (CyclicQuotientRing C n q:Set _)) ∪
+    ((algebraMap (PowerSeries (PowerSeries C)) _ '' (k4V C n q:Set _)) ∪
      Set.range (fun idx':Fin (F.r+1)×Fin 3=>
-      zmono2 C (hjBlowupExps F idx')*(zmono2 C (hjBlowupExps F idx))⁻¹))
+      k6w C (k5t F idx')*(k6w C (k5t F idx))⁻¹))
    U_h=Algebra.adjoin C
-    ((hjChart C F j:Set _) ∪
-     {(zmono2 C (hjBlowupExps F idx)*(zmono2 C (F.vertex j))⁻¹)⁻¹}):=by
+    ((k5x C F j:Set _) ∪
+     {(k6w C (k5t F idx)*(k6w C (F.vertex j))⁻¹)⁻¹}):=by
  obtain⟨j₁,j₂,l₁,l₂,hl₂_pos,hfst,hsnd⟩:=
-  F.exists_vertex_convex_dominance hn (hjBlowupExps_mem F idx) (hjBlowupExps_pair_ge F hn idx)
+  F.k5m hn (k5u F idx) (k5w F hn idx)
  refine⟨j₂, ?_⟩
- let h:=hjBlowupExps F idx
+ let h:=k5t F idx
  let U_h:=Algebra.adjoin C
-  ((algebraMap (PowerSeries (PowerSeries C)) _ '' (CyclicQuotientRing C n q:Set _)) ∪
+  ((algebraMap (PowerSeries (PowerSeries C)) _ '' (k4V C n q:Set _)) ∪
    Set.range (fun idx':Fin (F.r+1)×Fin 3=>
-    zmono2 C (hjBlowupExps F idx')*(zmono2 C h)⁻¹))
- let U_v:=hjChart C F j₂
+    k6w C (k5t F idx')*(k6w C h)⁻¹))
+ let U_v:=k5x C F j₂
  let r₁:ℕ:=Int.toNat (((l₁+l₂:ℕ):ℤ)*h.1-(l₁:ℤ)*(F.vertex j₁).1-(l₂:ℤ)*(F.vertex j₂).1)
  let r₂:ℕ:=Int.toNat (((l₁+l₂:ℕ):ℤ)*h.2-(l₁:ℤ)*(F.vertex j₁).2-(l₂:ℤ)*(F.vertex j₂).2)
  have hr₁:(r₁:ℤ)=((l₁+l₂:ℕ):ℤ)*h.1-(l₁:ℤ)*(F.vertex j₁).1-(l₂:ℤ)*(F.vertex j₂).1:=
   Int.toNat_of_nonneg hfst
  have hr₂:(r₂:ℤ)=((l₁+l₂:ℕ):ℤ)*h.2-(l₁:ℤ)*(F.vertex j₁).2-(l₂:ℤ)*(F.vertex j₂).2:=
   Int.toNat_of_nonneg hsnd
- have hr_mem:mono2 C r₁ r₂∈CyclicQuotientRing C n q:=by
-  apply mono2_mem_cyclicQuotientRing
-  obtain⟨th,hth⟩:=hjBlowupExps_mem F idx
+ have hr_mem:k5N C r₁ r₂∈k4V C n q:=by
+  apply k5O
+  obtain⟨th,hth⟩:=k5u F idx
   obtain⟨t1,ht1⟩:=F.vertex_mem j₁
   obtain⟨t2,ht2⟩:=F.vertex_mem j₂
   have hzdvd:(n:ℤ)∣(r₁:ℤ)+(q:ℤ)*(r₂:ℤ):=by
@@ -1142,18 +1142,18 @@ theorem blowupChart_eq_adjoin_inv_hjChart(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q
    rw[hr₁,hr₂]
    linear_combination ((l₁+l₂:ℕ):ℤ)*hth-(l₁:ℤ)*ht1-(l₂:ℤ)*ht2
   exact Int.ofNat_dvd.mp (by exact_mod_cast hzdvd)
- have hinv_mem_Uh:zmono2 C h*(zmono2 C (F.vertex j₂))⁻¹∈U_h:=by
-  have h1:zmono2 C (F.vertex j₁)*(zmono2 C h)⁻¹∈U_h:=
+ have hinv_mem_Uh:k6w C h*(k6w C (F.vertex j₂))⁻¹∈U_h:=by
+  have h1:k6w C (F.vertex j₁)*(k6w C h)⁻¹∈U_h:=
    Algebra.subset_adjoin (Or.inr ⟨(j₁,⟨0,by omega⟩),rfl⟩)
-  have h2:zmono2 C (F.vertex j₂)*(zmono2 C h)⁻¹∈U_h:=
+  have h2:k6w C (F.vertex j₂)*(k6w C h)⁻¹∈U_h:=
    Algebra.subset_adjoin (Or.inr ⟨(j₂,⟨0,by omega⟩),rfl⟩)
-  have h3:zmono2 C (r₁,r₂)∈U_h:=by
-   rw[zmono2_natCast]
-   exact Algebra.subset_adjoin (Or.inl ⟨mono2 C r₁ r₂,hr_mem,rfl⟩)
-  have hid:zmono2 C h*(zmono2 C (F.vertex j₂))⁻¹ =
-    (zmono2 C (F.vertex j₁)*(zmono2 C h)⁻¹)^l₁ *
-    (zmono2 C (F.vertex j₂)*(zmono2 C h)⁻¹)^(l₂-1) *
-    zmono2 C (r₁,r₂):=by
+  have h3:k6w C (r₁,r₂)∈U_h:=by
+   rw[k6B]
+   exact Algebra.subset_adjoin (Or.inl ⟨k5N C r₁ r₂,hr_mem,rfl⟩)
+  have hid:k6w C h*(k6w C (F.vertex j₂))⁻¹ =
+    (k6w C (F.vertex j₁)*(k6w C h)⁻¹)^l₁ *
+    (k6w C (F.vertex j₂)*(k6w C h)⁻¹)^(l₂-1) *
+    k6w C (r₁,r₂):=by
    have hexp_eq:(h.1 + -(F.vertex j₂).1,h.2 + -(F.vertex j₂).2) =
      (((l₁:ℤ)*(F.vertex j₁).1 + -((l₁:ℤ)*h.1)) +
       (((l₂-1:ℕ):ℤ)*(F.vertex j₂).1 + -(((l₂-1:ℕ):ℤ)*h.1))+(r₁:ℤ),
@@ -1161,35 +1161,35 @@ theorem blowupChart_eq_adjoin_inv_hjChart(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q
       (((l₂-1:ℕ):ℤ)*(F.vertex j₂).2 + -(((l₂-1:ℕ):ℤ)*h.2))+(r₂:ℤ)):=by
     have hl₂':((l₂-1:ℕ):ℤ)=(l₂:ℤ)-1:=by omega
     ext<;>rw[hr₁,hr₂,hl₂',Nat.cast_add]<;>ring
-   rw[←zmono2_neg, ←zmono2_add,hexp_eq]
+   rw[←k6C, ←k6x,hexp_eq]
    let p1:ℤ×ℤ:=((l₁:ℤ)*(F.vertex j₁).1 + -((l₁:ℤ)*h.1),
     (l₁:ℤ)*(F.vertex j₁).2 + -((l₁:ℤ)*h.2))
    let p2:ℤ×ℤ:=(((l₂-1:ℕ):ℤ)*(F.vertex j₂).1 + -(((l₂-1:ℕ):ℤ)*h.1),
     ((l₂-1:ℕ):ℤ)*(F.vertex j₂).2 + -(((l₂-1:ℕ):ℤ)*h.2))
-   have ha1:=zmono2_add C (p1.1+p2.1,p1.2+p2.2) (r₁,r₂)
-   have ha2:=zmono2_add C p1 p2
-   have ha3:=zmono2_add C ((l₁:ℤ)*(F.vertex j₁).1,(l₁:ℤ)*(F.vertex j₁).2)
+   have ha1:=k6x C (p1.1+p2.1,p1.2+p2.2) (r₁,r₂)
+   have ha2:=k6x C p1 p2
+   have ha3:=k6x C ((l₁:ℤ)*(F.vertex j₁).1,(l₁:ℤ)*(F.vertex j₁).2)
     (-((l₁:ℤ)*h.1), -((l₁:ℤ)*h.2))
-   have ha4:=zmono2_add C (((l₂-1:ℕ):ℤ)*(F.vertex j₂).1,((l₂-1:ℕ):ℤ)*(F.vertex j₂).2)
+   have ha4:=k6x C (((l₂-1:ℕ):ℤ)*(F.vertex j₂).1,((l₂-1:ℕ):ℤ)*(F.vertex j₂).2)
     (-(((l₂-1:ℕ):ℤ)*h.1), -(((l₂-1:ℕ):ℤ)*h.2))
    dsimp only[p1,p2] at ha1 ha2 ha3 ha4
    rw[ha1,ha2,ha3,ha4]
-   rw[zmono2_neg C ((l₁:ℤ)*h.1,(l₁:ℤ)*h.2),
-    zmono2_neg C (((l₂-1:ℕ):ℤ)*h.1,((l₂-1:ℕ):ℤ)*h.2),
-    zmono2_smul,zmono2_smul,zmono2_smul,zmono2_smul,
+   rw[k6C C ((l₁:ℤ)*h.1,(l₁:ℤ)*h.2),
+    k6C C (((l₂-1:ℕ):ℤ)*h.1,((l₂-1:ℕ):ℤ)*h.2),
+    k6D,k6D,k6D,k6D,
     zpow_natCast,zpow_natCast,zpow_natCast,zpow_natCast,
     mul_pow,mul_pow,inv_pow,inv_pow]
   rw[hid]
   exact mul_mem (mul_mem (pow_mem h1 l₁) (pow_mem h2 (l₂-1))) h3
  have hUj2_le:U_v≤U_h:=by
   dsimp only[U_v]
-  rw[←blowupChart_vertex_eq_hjChart C F hn j₂,Algebra.adjoin_le_iff]
+  rw[←k45 C F hn j₂,Algebra.adjoin_le_iff]
   rintro x (hx | ⟨idx',rfl⟩)
   · exact Algebra.subset_adjoin (Or.inl hx)
-  · have hmul:zmono2 C (hjBlowupExps F idx')*(zmono2 C (F.vertex j₂))⁻¹ =
-      (zmono2 C (hjBlowupExps F idx')*(zmono2 C h)⁻¹) *
-       (zmono2 C h*(zmono2 C (F.vertex j₂))⁻¹):=by
-     have hz0:zmono2 C h≠0:=by
+  · have hmul:k6w C (k5t F idx')*(k6w C (F.vertex j₂))⁻¹ =
+      (k6w C (k5t F idx')*(k6w C h)⁻¹) *
+       (k6w C h*(k6w C (F.vertex j₂))⁻¹):=by
+     have hz0:k6w C h≠0:=by
       have hu:algebraMap (PowerSeries (PowerSeries C)) (FractionRing (PowerSeries (PowerSeries C)))
         (PowerSeries.C (PowerSeries.X:PowerSeries C))≠0:=by
        refine(map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr ?_
@@ -1206,10 +1206,10 @@ theorem blowupChart_eq_adjoin_inv_hjChart(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q
  · rw[Algebra.adjoin_le_iff]
    rintro x (hx | ⟨idx',rfl⟩)
    · exact Algebra.subset_adjoin (Or.inl (Algebra.subset_adjoin (Or.inl hx)))
-   · have hmul:zmono2 C (hjBlowupExps F idx')*(zmono2 C h)⁻¹ =
-       (zmono2 C (hjBlowupExps F idx')*(zmono2 C (F.vertex j₂))⁻¹) *
-        (zmono2 C h*(zmono2 C (F.vertex j₂))⁻¹)⁻¹:=by
-      have hz0:zmono2 C (F.vertex j₂)≠0:=by
+   · have hmul:k6w C (k5t F idx')*(k6w C h)⁻¹ =
+       (k6w C (k5t F idx')*(k6w C (F.vertex j₂))⁻¹) *
+        (k6w C h*(k6w C (F.vertex j₂))⁻¹)⁻¹:=by
+      have hz0:k6w C (F.vertex j₂)≠0:=by
        have hu:algebraMap (PowerSeries (PowerSeries C)) (FractionRing (PowerSeries (PowerSeries C)))
          (PowerSeries.C (PowerSeries.X:PowerSeries C))≠0:=by
         refine(map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr ?_
@@ -1221,21 +1221,21 @@ theorem blowupChart_eq_adjoin_inv_hjChart(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q
       field_simp [hz0]
      dsimp only
      rw[hmul]
-     have h1:zmono2 C (hjBlowupExps F idx')*(zmono2 C (F.vertex j₂))⁻¹∈U_v:=by
+     have h1:k6w C (k5t F idx')*(k6w C (F.vertex j₂))⁻¹∈U_v:=by
       dsimp only[U_v]
-      rw[←blowupChart_vertex_eq_hjChart C F hn j₂]
+      rw[←k45 C F hn j₂]
       exact Algebra.subset_adjoin (Or.inr ⟨idx',rfl⟩)
      exact mul_mem (Algebra.subset_adjoin (Or.inl h1)) (Algebra.subset_adjoin (Or.inr rfl))
  · rw[Algebra.adjoin_le_iff]
    rintro x (hx | hx)
    · exact hUj2_le hx
    · rw[Set.mem_singleton_iff.mp hx]
-     have hinv_eq:(zmono2 C h*(zmono2 C (F.vertex j₂))⁻¹)⁻¹ =
-       zmono2 C (F.vertex j₂)*(zmono2 C h)⁻¹:=by
+     have hinv_eq:(k6w C h*(k6w C (F.vertex j₂))⁻¹)⁻¹ =
+       k6w C (F.vertex j₂)*(k6w C h)⁻¹:=by
       rw[mul_inv,inv_inv,mul_comm]
      rw[hinv_eq]
      exact Algebra.subset_adjoin (Or.inr ⟨(j₂,⟨0,by omega⟩),rfl⟩)
-noncomputable def powN1(R:Type*)[CommRing R](n:ℕ)(hn:0<n):
+noncomputable def k56(R:Type*)[CommRing R](n:ℕ)(hn:0<n):
   PowerSeries R →+* PowerSeries R where
  toFun f:=PowerSeries.mk fun k=>if n∣k then PowerSeries.coeff (k/n) f else 0
  map_zero':=by ext k;simp
@@ -1304,44 +1304,44 @@ noncomputable def powN1(R:Type*)[CommRing R](n:ℕ)(hn:0<n):
     · have h2:¬ (n∣p.2):=fun h2=>hdiv (hp ▸ dvd_add h1 h2)
       simp[h1,h2]
     · simp[h1]
-lemma coeff_powN1(R:Type*)[CommRing R](n:ℕ)(hn:0<n)(f:PowerSeries R)(k:ℕ):
-  PowerSeries.coeff k (powN1 R n hn f)=if n∣k then PowerSeries.coeff (k/n) f else 0:=by
- simp[powN1]
-noncomputable def powN2(C:Type*)[Field C](n:ℕ)(hn:0<n):
+lemma k5a(R:Type*)[CommRing R](n:ℕ)(hn:0<n)(f:PowerSeries R)(k:ℕ):
+  PowerSeries.coeff k (k56 R n hn f)=if n∣k then PowerSeries.coeff (k/n) f else 0:=by
+ simp[k56]
+noncomputable def k57(C:Type*)[Field C](n:ℕ)(hn:0<n):
   PowerSeries (PowerSeries C) →+* PowerSeries (PowerSeries C):=
- (powN1 (PowerSeries C) n hn).comp (PowerSeries.map (powN1 C n hn))
-lemma coeff_powN2(C:Type*)[Field C](n:ℕ)(hn:0<n)
+ (k56 (PowerSeries C) n hn).comp (PowerSeries.map (k56 C n hn))
+lemma k5b(C:Type*)[Field C](n:ℕ)(hn:0<n)
   (f:PowerSeries (PowerSeries C))(a b:ℕ):
-  PowerSeries.coeff a (PowerSeries.coeff b (powN2 C n hn f)) =
+  PowerSeries.coeff a (PowerSeries.coeff b (k57 C n hn f)) =
    if n∣b then (if n∣a then PowerSeries.coeff (a/n) (PowerSeries.coeff (b/n) f) else 0)
    else 0:=by
- simp only[powN2,RingHom.comp_apply,coeff_powN1]
+ simp only[k57,RingHom.comp_apply,k5a]
  split_ifs with hb ha
- · simp[PowerSeries.coeff_map,coeff_powN1,ha]
- · simp[PowerSeries.coeff_map,coeff_powN1,ha]
+ · simp[PowerSeries.coeff_map,k5a,ha]
+ · simp[PowerSeries.coeff_map,k5a,ha]
  · simp
-lemma powN2_injective(C:Type*)[Field C](n:ℕ)(hn:0<n):
-  Function.Injective (powN2 C n hn):=by
+lemma k58(C:Type*)[Field C](n:ℕ)(hn:0<n):
+  Function.Injective (k57 C n hn):=by
  intro f g hfg
  ext b a
  have h:=congr_arg (fun s=>PowerSeries.coeff (n*a) (PowerSeries.coeff (n*b) s)) hfg
- simp only[coeff_powN2,dvd_mul_right, ↓reduceIte,Nat.mul_div_cancel_left _ hn] at h
+ simp only[k5b,dvd_mul_right, ↓reduceIte,Nat.mul_div_cancel_left _ hn] at h
  exact h
-lemma powN2_mem_cyclicQuotientRing(C:Type*)[Field C](n q:ℕ)(hn:0<n)
+lemma k59(C:Type*)[Field C](n q:ℕ)(hn:0<n)
   (f:PowerSeries (PowerSeries C)):
-  powN2 C n hn f∈CyclicQuotientRing C n q:=by
+  k57 C n hn f∈k4V C n q:=by
  intro a b hne
- rw[coeff_powN2] at hne
+ rw[k5b] at hne
  by_cases hb:n∣b
  · simp only[hb, ↓reduceIte] at hne
    by_cases ha:n∣a
    · exact dvd_add ha (dvd_mul_of_dvd_right hb q)
    · simp only[ha, ↓reduceIte] at hne;exact absurd rfl hne
  · simp only[hb, ↓reduceIte] at hne;exact absurd rfl hne
-lemma powN2_u(C:Type*)[Field C](n:ℕ)(hn:0<n):
-  powN2 C n hn (PowerSeries.C (PowerSeries.X:PowerSeries C))=mono2 C n 0:=by
+lemma k6a(C:Type*)[Field C](n:ℕ)(hn:0<n):
+  k57 C n hn (PowerSeries.C (PowerSeries.X:PowerSeries C))=k5N C n 0:=by
  ext b a
- rw[coeff_powN2,coeff_mono2_eq]
+ rw[k5b,k48]
  by_cases hb:b=0
  · subst hb
    simp only[dvd_zero, ↓reduceIte,Nat.zero_div,PowerSeries.coeff_C,and_true]
@@ -1366,10 +1366,10 @@ lemma powN2_u(C:Type*)[Field C](n:ℕ)(hn:0<n):
      simp[PowerSeries.coeff_C,hne0]
    · rfl
    · rfl
-lemma powN2_v(C:Type*)[Field C](n:ℕ)(hn:0<n):
-  powN2 C n hn (PowerSeries.X:PowerSeries (PowerSeries C))=mono2 C 0 n:=by
+lemma k6b(C:Type*)[Field C](n:ℕ)(hn:0<n):
+  k57 C n hn (PowerSeries.X:PowerSeries (PowerSeries C))=k5N C 0 n:=by
  ext b a
- rw[coeff_powN2,coeff_mono2_eq]
+ rw[k5b,k48]
  by_cases hb:b=n
  · rw[hb]
    simp only[dvd_refl, ↓reduceIte,Nat.div_self hn,PowerSeries.coeff_X,and_true]
@@ -1392,19 +1392,19 @@ lemma powN2_v(C:Type*)[Field C](n:ℕ)(hn:0<n):
      simp[PowerSeries.coeff_X,hne1]
    · rfl
    · rfl
-noncomputable def slice2(C:Type*)[Field C](n:ℕ)
+noncomputable def k6k(C:Type*)[Field C](n:ℕ)
   (f:PowerSeries (PowerSeries C))(i j:ℕ):PowerSeries (PowerSeries C):=
  PowerSeries.mk fun b=>PowerSeries.mk fun a=>
   PowerSeries.coeff (i+n*a) (PowerSeries.coeff (j+n*b) f)
-lemma coeff_slice2(C:Type*)[Field C](n:ℕ)(f:PowerSeries (PowerSeries C))
+lemma k5c(C:Type*)[Field C](n:ℕ)(f:PowerSeries (PowerSeries C))
   (i j a b:ℕ):
-  PowerSeries.coeff a (PowerSeries.coeff b (slice2 C n f i j)) =
+  PowerSeries.coeff a (PowerSeries.coeff b (k6k C n f i j)) =
    PowerSeries.coeff (i+n*a) (PowerSeries.coeff (j+n*b) f):=by
- simp[slice2]
-lemma coeff_mono2_mul(C:Type*)[Field C](i j a b:ℕ)(g:PowerSeries (PowerSeries C)):
-  PowerSeries.coeff a (PowerSeries.coeff b (mono2 C i j*g)) =
+ simp[k6k]
+lemma k49(C:Type*)[Field C](i j a b:ℕ)(g:PowerSeries (PowerSeries C)):
+  PowerSeries.coeff a (PowerSeries.coeff b (k5N C i j*g)) =
    if i≤a∧j≤b then PowerSeries.coeff (a-i) (PowerSeries.coeff (b-j) g) else 0:=by
- rw[mono2,mul_assoc, ←map_pow,PowerSeries.coeff_C_mul]
+ rw[k5N,mul_assoc, ←map_pow,PowerSeries.coeff_C_mul]
  rw[PowerSeries.coeff_X_pow_mul']
  by_cases hi:i≤a
  · simp only[hi, ↓reduceIte,PowerSeries.coeff_X_pow_mul']
@@ -1412,13 +1412,13 @@ lemma coeff_mono2_mul(C:Type*)[Field C](i j a b:ℕ)(g:PowerSeries (PowerSeries 
    · simp[hj]
    · simp[hj]
  · simp[hi]
-lemma eq_sum_slice2(C:Type*)[Field C](n:ℕ)(hn:0<n)
+lemma k5j(C:Type*)[Field C](n:ℕ)(hn:0<n)
   (f:PowerSeries (PowerSeries C)):
   f= ∑i∈Finset.range n, ∑j∈Finset.range n,
-   mono2 C i j*powN2 C n hn (slice2 C n f i j):=by
+   k5N C i j*k57 C n hn (k6k C n f i j):=by
  ext b a
  rw[map_sum,map_sum]
- simp only[map_sum,coeff_mono2_mul,coeff_powN2]
+ simp only[map_sum,k49,k5b]
  have ha_lt:a%n<n:=Nat.mod_lt a hn
  have hb_lt:b%n<n:=Nat.mod_lt b hn
  rw[Finset.sum_eq_single (a%n)]
@@ -1439,7 +1439,7 @@ lemma eq_sum_slice2(C:Type*)[Field C](n:ℕ)(hn:0<n)
       have:=Nat.div_add_mod b n
       have:b-b%n=n*(b/n):=by omega
       rw[this,Nat.mul_div_cancel_left _ hn]
-     simp only[hle_a,hle_b,and_self,hd_b,hd_a, ↓reduceIte,coeff_slice2,hqa,hqb]
+     simp only[hle_a,hle_b,and_self,hd_b,hd_a, ↓reduceIte,k5c,hqa,hqb]
      have h1:a%n+n*(a/n)=a:=by have:=Nat.div_add_mod a n;omega
      have h2:b%n+n*(b/n)=b:=by have:=Nat.div_add_mod b n;omega
      rw[h1,h2]
@@ -1470,19 +1470,19 @@ lemma eq_sum_slice2(C:Type*)[Field C](n:ℕ)(hn:0<n)
    · rfl
    · rfl
  · intro hmem;exact absurd (Finset.mem_range.mpr ha_lt) hmem
-lemma slice2_eq_zero_of_not_dvd(C:Type*)[Field C](n q:ℕ)
-  {f:PowerSeries (PowerSeries C)}(hf:f∈CyclicQuotientRing C n q)
+lemma k6l(C:Type*)[Field C](n q:ℕ)
+  {f:PowerSeries (PowerSeries C)}(hf:f∈k4V C n q)
   {i j:ℕ}(hnd:¬ (n∣i+q*j)):
-  slice2 C n f i j=0:=by
+  k6k C n f i j=0:=by
  ext b a
- rw[coeff_slice2,map_zero,map_zero]
+ rw[k5c,map_zero,map_zero]
  by_contra hne
  have hdvd:=hf (i+n*a) (j+n*b) hne
  have heq:(i+n*a)+q*(j+n*b)=(i+q*j)+n*(a+q*b):=by ring
  rw[heq] at hdvd
  exact hnd ((Nat.dvd_add_left (dvd_mul_right n (a+q*b))).mp hdvd)
-lemma CyclicQuotientRing.isUnit_iff(C:Type*)[Field C](n q:ℕ)
-  (x:CyclicQuotientRing C n q):
+lemma k4V.isUnit_iff(C:Type*)[Field C](n q:ℕ)
+  (x:k4V C n q):
   IsUnit x↔PowerSeries.coeff 0 (PowerSeries.coeff 0 x.1)≠0:=by
  constructor
  · rintro ⟨u,rfl⟩ h0
@@ -1500,7 +1500,7 @@ lemma CyclicQuotientRing.isUnit_iff(C:Type*)[Field C](n q:ℕ)
     exact isUnit_iff_ne_zero.mpr (by simpa[PowerSeries.coeff_zero_eq_constantCoeff] using hne)
    have hunit_ps:IsUnit x.1:=PowerSeries.isUnit_iff_constantCoeff.mpr hconst_unit
    obtain⟨u,hu⟩:=hunit_ps
-   have hinv_mem:(u⁻¹:(PowerSeries (PowerSeries C))ˣ).1∈CyclicQuotientRing C n q:=by
+   have hinv_mem:(u⁻¹:(PowerSeries (PowerSeries C))ˣ).1∈k4V C n q:=by
     let g:PowerSeries (PowerSeries C):=(u⁻¹:(PowerSeries (PowerSeries C))ˣ).1
     have hmul:x.1*g=1:=by rw[←hu];exact u.mul_inv
     suffices h:∀b a:ℕ, ¬ (n∣a+q*b) →
@@ -1579,81 +1579,81 @@ lemma CyclicQuotientRing.isUnit_iff(C:Type*)[Field C](n q:ℕ)
    apply Subtype.ext
    change x.1*(u⁻¹:(PowerSeries (PowerSeries C))ˣ).1=1
    rw[←hu];exact u.mul_inv
-instance CyclicQuotientRing.instIsLocalRing (C:Type*) [Field C] (n q:ℕ):
-  IsLocalRing (CyclicQuotientRing C n q):=by
+instance k4V.instIsLocalRing (C:Type*) [Field C] (n q:ℕ):
+  IsLocalRing (k4V C n q):=by
  apply IsLocalRing.of_nonunits_add
  intro a b ha hb
- rw[mem_nonunits_iff,CyclicQuotientRing.isUnit_iff,not_not] at ha hb ⊢
+ rw[mem_nonunits_iff,k4V.isUnit_iff,not_not] at ha hb ⊢
  change PowerSeries.coeff 0 (PowerSeries.coeff 0 (a.1+b.1))=0
  rw[map_add,map_add,ha,hb,add_zero]
-lemma CyclicQuotientRing.mem_maximalIdeal_iff(C:Type*)[Field C](n q:ℕ)
-  (x:CyclicQuotientRing C n q):
-  x∈IsLocalRing.maximalIdeal (CyclicQuotientRing C n q)↔
+lemma k4V.mem_maximalIdeal_iff(C:Type*)[Field C](n q:ℕ)
+  (x:k4V C n q):
+  x∈IsLocalRing.maximalIdeal (k4V C n q)↔
    PowerSeries.coeff 0 (PowerSeries.coeff 0 x.1)=0:=by
- rw[IsLocalRing.mem_maximalIdeal,mem_nonunits_iff,CyclicQuotientRing.isUnit_iff,not_not]
-lemma CyclicQuotientRing.isNoetherianRing(C:Type*)[Field C](n q:ℕ)(hn:0<n):
-  IsNoetherianRing (CyclicQuotientRing C n q):=by
- let φ:PowerSeries (PowerSeries C) →+* CyclicQuotientRing C n q:=
-  (powN2 C n hn).codRestrict (CyclicQuotientRing C n q).toSubring
-   (fun f=>powN2_mem_cyclicQuotientRing C n q hn f)
- let:Algebra (PowerSeries (PowerSeries C)) (CyclicQuotientRing C n q):=φ.toAlgebra
- have hfin:Module.Finite (PowerSeries (PowerSeries C)) (CyclicQuotientRing C n q):=by
+ rw[IsLocalRing.mem_maximalIdeal,mem_nonunits_iff,k4V.isUnit_iff,not_not]
+lemma k4V.isNoetherianRing(C:Type*)[Field C](n q:ℕ)(hn:0<n):
+  IsNoetherianRing (k4V C n q):=by
+ let φ:PowerSeries (PowerSeries C) →+* k4V C n q:=
+  (k57 C n hn).codRestrict (k4V C n q).toSubring
+   (fun f=>k59 C n q hn f)
+ let:Algebra (PowerSeries (PowerSeries C)) (k4V C n q):=φ.toAlgebra
+ have hfin:Module.Finite (PowerSeries (PowerSeries C)) (k4V C n q):=by
   classical
   rw[Module.finite_def]
   let T:=(Finset.range n ×ˢ Finset.range n).filter (fun p:ℕ×ℕ=>n∣p.1+q*p.2)
   have hTdvd:∀p:{ y // y∈T },n∣p.1.1+q*p.1.2:=
    fun p=>(Finset.mem_filter.mp p.2).2
-  let gens:Finset (CyclicQuotientRing C n q):=
-   T.attach.image fun p=>⟨mono2 C p.1.1 p.1.2,mono2_mem_cyclicQuotientRing (hTdvd p)⟩
+  let gens:Finset (k4V C n q):=
+   T.attach.image fun p=>⟨k5N C p.1.1 p.1.2,k5O (hTdvd p)⟩
   refine⟨gens, ?_⟩
   rw[eq_top_iff]
   intro x _
   have hdecomp:x= ∑p∈T.attach,
-    (slice2 C n x.1 p.1.1 p.1.2) •
-     (⟨mono2 C p.1.1 p.1.2,mono2_mem_cyclicQuotientRing (hTdvd p)⟩:
-      CyclicQuotientRing C n q):=by
+    (k6k C n x.1 p.1.1 p.1.2) •
+     (⟨k5N C p.1.1 p.1.2,k5O (hTdvd p)⟩:
+      k4V C n q):=by
    apply Subtype.ext
-   have heq:=eq_sum_slice2 C n hn x.1
+   have heq:=k5j C n hn x.1
    have hprod: ∑i∈Finset.range n, ∑j∈Finset.range n,
-      mono2 C i j*powN2 C n hn (slice2 C n x.1 i j) =
+      k5N C i j*k57 C n hn (k6k C n x.1 i j) =
      ∑p∈Finset.range n ×ˢ Finset.range n,
-      mono2 C p.1 p.2*powN2 C n hn (slice2 C n x.1 p.1 p.2):=
+      k5N C p.1 p.2*k57 C n hn (k6k C n x.1 p.1 p.2):=
     (Finset.sum_product (Finset.range n) (Finset.range n)
-     (fun p:ℕ×ℕ=>mono2 C p.1 p.2*powN2 C n hn (slice2 C n x.1 p.1 p.2))).symm
+     (fun p:ℕ×ℕ=>k5N C p.1 p.2*k57 C n hn (k6k C n x.1 p.1 p.2))).symm
    rw[hprod] at heq
-   change x.1=(CyclicQuotientRing C n q).val (∑p∈T.attach,
-    (slice2 C n x.1 p.1.1 p.1.2) •
-     (⟨mono2 C p.1.1 p.1.2,mono2_mem_cyclicQuotientRing (hTdvd p)⟩:
-      CyclicQuotientRing C n q))
+   change x.1=(k4V C n q).val (∑p∈T.attach,
+    (k6k C n x.1 p.1.1 p.1.2) •
+     (⟨k5N C p.1.1 p.1.2,k5O (hTdvd p)⟩:
+      k4V C n q))
    rw[map_sum]
    conv_lhs=>rw[heq]
    have hcoe:∀p:{ y // y∈T },
-     ((CyclicQuotientRing C n q).val ((slice2 C n x.1 p.1.1 p.1.2) •
-      (⟨mono2 C p.1.1 p.1.2,mono2_mem_cyclicQuotientRing (hTdvd p)⟩:
-       CyclicQuotientRing C n q))) =
-     mono2 C p.1.1 p.1.2*powN2 C n hn (slice2 C n x.1 p.1.1 p.1.2):=by
+     ((k4V C n q).val ((k6k C n x.1 p.1.1 p.1.2) •
+      (⟨k5N C p.1.1 p.1.2,k5O (hTdvd p)⟩:
+       k4V C n q))) =
+     k5N C p.1.1 p.1.2*k57 C n hn (k6k C n x.1 p.1.1 p.1.2):=by
     intro p
-    change (φ (slice2 C n x.1 p.1.1 p.1.2)).1*mono2 C p.1.1 p.1.2=_
+    change (φ (k6k C n x.1 p.1.1 p.1.2)).1*k5N C p.1.1 p.1.2=_
     rw[mul_comm];rfl
    simp_rw [hcoe]
    rw[Finset.sum_attach (s:=T) (f:=fun p:ℕ×ℕ=>
-    mono2 C p.1 p.2*powN2 C n hn (slice2 C n x.1 p.1 p.2))]
+    k5N C p.1 p.2*k57 C n hn (k6k C n x.1 p.1 p.2))]
    rw[←Finset.sum_filter_add_sum_filter_not (Finset.range n ×ˢ Finset.range n)
     (fun p:ℕ×ℕ=>n∣p.1+q*p.2)]
    have hrest: ∑p∈(Finset.range n ×ˢ Finset.range n).filter
      (fun p:ℕ×ℕ=> ¬ (n∣p.1+q*p.2)),
-     mono2 C p.1 p.2*powN2 C n hn (slice2 C n x.1 p.1 p.2)=0:=by
+     k5N C p.1 p.2*k57 C n hn (k6k C n x.1 p.1 p.2)=0:=by
     refine Finset.sum_eq_zero fun p hp=> ?_
-    rw[slice2_eq_zero_of_not_dvd C n q x.2 (Finset.mem_filter.mp hp).2,map_zero,mul_zero]
+    rw[k6l C n q x.2 (Finset.mem_filter.mp hp).2,map_zero,mul_zero]
    rw[hrest,add_zero]
   rw[hdecomp]
   refine Submodule.sum_mem _ fun p _=>Submodule.smul_mem _ _ (Submodule.subset_span ?_)
   exact Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨p,Finset.mem_attach _ _,rfl⟩)
- have hnoeth_mod:IsNoetherian (PowerSeries (PowerSeries C)) (CyclicQuotientRing C n q):=
-  isNoetherian_of_isNoetherianRing_of_finite (PowerSeries (PowerSeries C)) (CyclicQuotientRing C n q)
+ have hnoeth_mod:IsNoetherian (PowerSeries (PowerSeries C)) (k4V C n q):=
+  isNoetherian_of_isNoetherianRing_of_finite (PowerSeries (PowerSeries C)) (k4V C n q)
  rw[isNoetherianRing_iff_ideal_fg]
  intro I
- let M:Submodule (PowerSeries (PowerSeries C)) (CyclicQuotientRing C n q):=
+ let M:Submodule (PowerSeries (PowerSeries C)) (k4V C n q):=
   I.restrictScalars (PowerSeries (PowerSeries C))
  obtain⟨s,hs⟩:=hnoeth_mod.noetherian M
  refine⟨s,le_antisymm ?_ ?_⟩
@@ -1670,56 +1670,56 @@ lemma CyclicQuotientRing.isNoetherianRing(C:Type*)[Field C](n q:ℕ)(hn:0<n):
     (fun _ _ _ _ ha hb=>add_mem ha hb)
     (fun r _ _ ha=>Ideal.mul_mem_left _ (φ r) ha)
     hyM
-lemma CyclicQuotientRing.maximalIdeal_le_span_monomials(C:Type*)[Field C](n q:ℕ)(hn:0<n):
-  IsLocalRing.maximalIdeal (CyclicQuotientRing C n q) ≤
-   Ideal.span { z:CyclicQuotientRing C n q |
-    ∃a b:ℕ,0<a+b∧n∣a+q*b∧z.1=mono2 C a b }:=by
+lemma k4V.k5M(C:Type*)[Field C](n q:ℕ)(hn:0<n):
+  IsLocalRing.maximalIdeal (k4V C n q) ≤
+   Ideal.span { z:k4V C n q |
+    ∃a b:ℕ,0<a+b∧n∣a+q*b∧z.1=k5N C a b }:=by
  intro x hx
- rw[CyclicQuotientRing.mem_maximalIdeal_iff] at hx
- let I:Ideal (CyclicQuotientRing C n q):=
-  Ideal.span { z:CyclicQuotientRing C n q |
-   ∃a b:ℕ,0<a+b∧n∣a+q*b∧z.1=mono2 C a b }
+ rw[k4V.mem_maximalIdeal_iff] at hx
+ let I:Ideal (k4V C n q):=
+  Ideal.span { z:k4V C n q |
+   ∃a b:ℕ,0<a+b∧n∣a+q*b∧z.1=k5N C a b }
  let T:=(Finset.range n ×ˢ Finset.range n).filter (fun p:ℕ×ℕ=>n∣p.1+q*p.2)
  have hTdvd:∀p:{ y // y∈T },n∣p.1.1+q*p.1.2:=
   fun p=>(Finset.mem_filter.mp p.2).2
  have hdecomp:x= ∑p∈T.attach,
-   (⟨mono2 C p.1.1 p.1.2,mono2_mem_cyclicQuotientRing (hTdvd p)⟩:
-    CyclicQuotientRing C n q) *
-   ⟨powN2 C n hn (slice2 C n x.1 p.1.1 p.1.2),
-    powN2_mem_cyclicQuotientRing C n q hn _⟩:=by
+   (⟨k5N C p.1.1 p.1.2,k5O (hTdvd p)⟩:
+    k4V C n q) *
+   ⟨k57 C n hn (k6k C n x.1 p.1.1 p.1.2),
+    k59 C n q hn _⟩:=by
   apply Subtype.ext
-  have heq:=eq_sum_slice2 C n hn x.1
+  have heq:=k5j C n hn x.1
   have hprod: ∑i∈Finset.range n, ∑j∈Finset.range n,
-     mono2 C i j*powN2 C n hn (slice2 C n x.1 i j) =
+     k5N C i j*k57 C n hn (k6k C n x.1 i j) =
     ∑p∈Finset.range n ×ˢ Finset.range n,
-     mono2 C p.1 p.2*powN2 C n hn (slice2 C n x.1 p.1 p.2):=
+     k5N C p.1 p.2*k57 C n hn (k6k C n x.1 p.1 p.2):=
    (Finset.sum_product (Finset.range n) (Finset.range n)
-    (fun p:ℕ×ℕ=>mono2 C p.1 p.2*powN2 C n hn (slice2 C n x.1 p.1 p.2))).symm
+    (fun p:ℕ×ℕ=>k5N C p.1 p.2*k57 C n hn (k6k C n x.1 p.1 p.2))).symm
   rw[hprod] at heq
-  change x.1=(CyclicQuotientRing C n q).val (∑p∈T.attach,
-   (⟨mono2 C p.1.1 p.1.2,mono2_mem_cyclicQuotientRing (hTdvd p)⟩:
-    CyclicQuotientRing C n q) *
-   ⟨powN2 C n hn (slice2 C n x.1 p.1.1 p.1.2),
-    powN2_mem_cyclicQuotientRing C n q hn _⟩)
+  change x.1=(k4V C n q).val (∑p∈T.attach,
+   (⟨k5N C p.1.1 p.1.2,k5O (hTdvd p)⟩:
+    k4V C n q) *
+   ⟨k57 C n hn (k6k C n x.1 p.1.1 p.1.2),
+    k59 C n q hn _⟩)
   rw[map_sum]
   conv_lhs=>rw[heq]
-  change _= ∑p∈T.attach,mono2 C p.1.1 p.1.2*powN2 C n hn (slice2 C n x.1 p.1.1 p.1.2)
+  change _= ∑p∈T.attach,k5N C p.1.1 p.1.2*k57 C n hn (k6k C n x.1 p.1.1 p.1.2)
   rw[Finset.sum_attach (s:=T) (f:=fun p:ℕ×ℕ=>
-   mono2 C p.1 p.2*powN2 C n hn (slice2 C n x.1 p.1 p.2))]
+   k5N C p.1 p.2*k57 C n hn (k6k C n x.1 p.1 p.2))]
   rw[←Finset.sum_filter_add_sum_filter_not (Finset.range n ×ˢ Finset.range n)
    (fun p:ℕ×ℕ=>n∣p.1+q*p.2)]
   have hrest: ∑p∈(Finset.range n ×ˢ Finset.range n).filter
     (fun p:ℕ×ℕ=> ¬ (n∣p.1+q*p.2)),
-    mono2 C p.1 p.2*powN2 C n hn (slice2 C n x.1 p.1 p.2)=0:=by
+    k5N C p.1 p.2*k57 C n hn (k6k C n x.1 p.1 p.2)=0:=by
    refine Finset.sum_eq_zero fun p hp=> ?_
-   rw[slice2_eq_zero_of_not_dvd C n q x.2 (Finset.mem_filter.mp hp).2,map_zero,mul_zero]
+   rw[k6l C n q x.2 (Finset.mem_filter.mp hp).2,map_zero,mul_zero]
   rw[hrest,add_zero]
  rw[hdecomp]
  refine Ideal.sum_mem I fun p _=> ?_
  by_cases hp0:p.1.1=0∧p.1.2=0
- · let g:=slice2 C n x.1 p.1.1 p.1.2
+ · let g:=k6k C n x.1 p.1.1 p.1.2
    have hg00:PowerSeries.coeff 0 (PowerSeries.coeff 0 g)=0:=by
-    simp only[g,coeff_slice2,hp0.1,hp0.2,mul_zero,add_zero];exact hx
+    simp only[g,k5c,hp0.1,hp0.2,mul_zero,add_zero];exact hx
    let g₁:PowerSeries (PowerSeries C):=
     PowerSeries.C (PowerSeries.mk fun a=>PowerSeries.coeff (a+1) (PowerSeries.coeff 0 g))
    let g₂:PowerSeries (PowerSeries C):=
@@ -1741,44 +1741,44 @@ lemma CyclicQuotientRing.maximalIdeal_le_span_monomials(C:Type*)[Field C](n q:�
     | succ b=>
      simp only[map_add,PowerSeries.coeff_succ_X_mul,g₁,g₂, ←map_mul,
       PowerSeries.coeff_C,Nat.succ_ne_zero, ↓reduceIte,zero_add,PowerSeries.coeff_mk]
-   have hpow_eq:(⟨mono2 C p.1.1 p.1.2,mono2_mem_cyclicQuotientRing (hTdvd p)⟩:
-      CyclicQuotientRing C n q) *
-     ⟨powN2 C n hn (slice2 C n x.1 p.1.1 p.1.2),
-      powN2_mem_cyclicQuotientRing C n q hn _⟩ =
-     ⟨mono2 C n 0,mono2_mem_cyclicQuotientRing (by simp)⟩ *
-      ⟨powN2 C n hn g₁,powN2_mem_cyclicQuotientRing C n q hn g₁⟩ +
-     ⟨mono2 C 0 n,mono2_mem_cyclicQuotientRing (by simp)⟩ *
-      ⟨powN2 C n hn g₂,powN2_mem_cyclicQuotientRing C n q hn g₂⟩:=by
+   have hpow_eq:(⟨k5N C p.1.1 p.1.2,k5O (hTdvd p)⟩:
+      k4V C n q) *
+     ⟨k57 C n hn (k6k C n x.1 p.1.1 p.1.2),
+      k59 C n q hn _⟩ =
+     ⟨k5N C n 0,k5O (by simp)⟩ *
+      ⟨k57 C n hn g₁,k59 C n q hn g₁⟩ +
+     ⟨k5N C 0 n,k5O (by simp)⟩ *
+      ⟨k57 C n hn g₂,k59 C n q hn g₂⟩:=by
     apply Subtype.ext
-    change mono2 C p.1.1 p.1.2*powN2 C n hn g =
-     mono2 C n 0*powN2 C n hn g₁+mono2 C 0 n*powN2 C n hn g₂
-    have hm00:mono2 C p.1.1 p.1.2=1:=by simp[mono2,hp0.1,hp0.2]
-    rw[hm00,one_mul,hg_eq,map_add,map_mul,map_mul,powN2_u C n hn,powN2_v C n hn]
+    change k5N C p.1.1 p.1.2*k57 C n hn g =
+     k5N C n 0*k57 C n hn g₁+k5N C 0 n*k57 C n hn g₂
+    have hm00:k5N C p.1.1 p.1.2=1:=by simp[k5N,hp0.1,hp0.2]
+    rw[hm00,one_mul,hg_eq,map_add,map_mul,map_mul,k6a C n hn,k6b C n hn]
    rw[hpow_eq]
    refine Ideal.add_mem I ?_ ?_
    · exact Ideal.mul_mem_right _ I (Ideal.subset_span ⟨n,0,by omega,by simp,rfl⟩)
    · exact Ideal.mul_mem_right _ I (Ideal.subset_span ⟨0,n,by omega,by simp,rfl⟩)
  · have hpos:0<p.1.1+p.1.2:=by omega
    exact Ideal.mul_mem_right _ I (Ideal.subset_span ⟨p.1.1,p.1.2,hpos,hTdvd p,rfl⟩)
-noncomputable def hjIdeal(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(hn:0<n):
-  Ideal (CyclicQuotientRing C n q):=
+noncomputable def k5C(C:Type*)[Field C]{n q:ℕ}(F:k4W n q)(hn:0<n):
+  Ideal (k4V C n q):=
  Ideal.span (Set.range fun idx:Fin (F.r+1)×Fin 3=>
-  (⟨mono2 C (hjBlowupExps F idx).1.toNat (hjBlowupExps F idx).2.toNat,by
-   apply mono2_mem_cyclicQuotientRing
-   obtain⟨h1,h2⟩:=hjBlowupExps_nonneg F hn idx
-   obtain⟨t,ht⟩:=hjBlowupExps_mem F idx
-   have hz:(n:ℤ)∣((hjBlowupExps F idx).1.toNat:ℤ) +
-     (q:ℤ)*((hjBlowupExps F idx).2.toNat:ℤ):=by
+  (⟨k5N C (k5t F idx).1.toNat (k5t F idx).2.toNat,by
+   apply k5O
+   obtain⟨h1,h2⟩:=k5v F hn idx
+   obtain⟨t,ht⟩:=k5u F idx
+   have hz:(n:ℤ)∣((k5t F idx).1.toNat:ℤ) +
+     (q:ℤ)*((k5t F idx).2.toNat:ℤ):=by
     rw[Int.toNat_of_nonneg h1,Int.toNat_of_nonneg h2];exact⟨t,ht⟩
-   exact Int.ofNat_dvd.mp (by exact_mod_cast hz)⟩:CyclicQuotientRing C n q))
-theorem pow_maximalIdeal_le_hjIdeal(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(hn:0<n):
-  (IsLocalRing.maximalIdeal (CyclicQuotientRing C n q))^(2*n^2*F.r) ≤
-   hjIdeal C F hn:=by
+   exact Int.ofNat_dvd.mp (by exact_mod_cast hz)⟩:k4V C n q))
+theorem k6c(C:Type*)[Field C]{n q:ℕ}(F:k4W n q)(hn:0<n):
+  (IsLocalRing.maximalIdeal (k4V C n q))^(2*n^2*F.r) ≤
+   k5C C F hn:=by
  have hv0:F.vertex ⟨0,by omega⟩=(((n^2*F.r:ℕ):ℤ),0):=by
-  simp only[HJFan.vertex,HJFan.dualX,HJFan.dualY,HJFan.weight]
-  have hray0:=F.hray0
-  have h01:(F.ray ⟨0,by omega⟩).1=0:=by rw[hray0]
-  have h02:(F.ray ⟨0,by omega⟩).2=n:=by rw[hray0]
+  simp only[k4W.vertex,k4W.k5e,k4W.k5g,k4W.weight]
+  have k5E:=F.k5E
+  have h01:(F.ray ⟨0,by omega⟩).1=0:=by rw[k5E]
+  have h02:(F.ray ⟨0,by omega⟩).2=n:=by rw[k5E]
   have hsub1:F.r+1-1=F.r:=by omega
   ext
   · simp only[Fin.castSucc_mk,Fin.succ_mk,zero_add,h02,hsub1]
@@ -1786,8 +1786,8 @@ theorem pow_maximalIdeal_le_hjIdeal(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(hn:0
   · simp only[Fin.castSucc_mk,Fin.succ_mk,zero_add,h01,hsub1]
     push_cast;ring
  have hvr:F.vertex ⟨F.r,by omega⟩=(0,((n^2*F.r:ℕ):ℤ)):=by
-  simp only[HJFan.vertex,HJFan.dualX,HJFan.dualY,HJFan.weight]
-  have hrayr:=F.hray_last
+  simp only[k4W.vertex,k4W.k5e,k4W.k5g,k4W.weight]
+  have hrayr:=F.k5G
   have hr1:(F.ray ⟨F.r+1,by omega⟩).1=n:=by rw[hrayr]
   have hr2:(F.ray ⟨F.r+1,by omega⟩).2=0:=by rw[hrayr]
   have hsub1:F.r+1-F.r=1:=by omega
@@ -1798,21 +1798,21 @@ theorem pow_maximalIdeal_le_hjIdeal(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(hn:0
   · simp only[Fin.castSucc_mk,Fin.succ_mk,hr1,hsub1,hsub0]
     push_cast;ring
  let M:ℕ:=n^2*F.r
- have huM_mem:(⟨mono2 C M 0,mono2_mem_cyclicQuotientRing
-   ⟨n*F.r,by dsimp[M];ring⟩⟩:CyclicQuotientRing C n q)∈hjIdeal C F hn:=by
+ have huM_mem:(⟨k5N C M 0,k5O
+   ⟨n*F.r,by dsimp[M];ring⟩⟩:k4V C n q)∈k5C C F hn:=by
   apply Ideal.subset_span
   refine⟨(⟨0,by omega⟩,⟨0,by omega⟩), ?_⟩
   apply Subtype.ext
-  change mono2 C (F.vertex ⟨0,by omega⟩).1.toNat (F.vertex ⟨0,by omega⟩).2.toNat=mono2 C M 0
+  change k5N C (F.vertex ⟨0,by omega⟩).1.toNat (F.vertex ⟨0,by omega⟩).2.toNat=k5N C M 0
   rw[hv0];simp only[Int.toNat_natCast,Int.toNat_zero];rfl
- have hvM_mem:(⟨mono2 C 0 M,mono2_mem_cyclicQuotientRing
-   ⟨q*n*F.r,by dsimp[M];ring⟩⟩:CyclicQuotientRing C n q)∈hjIdeal C F hn:=by
+ have hvM_mem:(⟨k5N C 0 M,k5O
+   ⟨q*n*F.r,by dsimp[M];ring⟩⟩:k4V C n q)∈k5C C F hn:=by
   apply Ideal.subset_span
   refine⟨(⟨F.r,by omega⟩,⟨0,by omega⟩), ?_⟩
   apply Subtype.ext
-  change mono2 C (F.vertex ⟨F.r,by omega⟩).1.toNat (F.vertex ⟨F.r,by omega⟩).2.toNat=mono2 C 0 M
+  change k5N C (F.vertex ⟨F.r,by omega⟩).1.toNat (F.vertex ⟨F.r,by omega⟩).2.toNat=k5N C 0 M
   rw[hvr];simp only[Int.toNat_natCast,Int.toNat_zero];rfl
- have hdeg:∀k:ℕ, ∀f∈(IsLocalRing.maximalIdeal (CyclicQuotientRing C n q))^k,
+ have hdeg:∀k:ℕ, ∀f∈(IsLocalRing.maximalIdeal (k4V C n q))^k,
    ∀a b:ℕ,PowerSeries.coeff a (PowerSeries.coeff b f.1)≠0→k≤a+b:=by
   intro k
   induction k with
@@ -1822,7 +1822,7 @@ theorem pow_maximalIdeal_le_hjIdeal(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(hn:0
    intro f hf
    refine Submodule.mul_induction_on hf ?_ ?_
    · intro x hx y hy a b hne
-     rw[CyclicQuotientRing.mem_maximalIdeal_iff] at hy
+     rw[k4V.mem_maximalIdeal_iff] at hy
      change PowerSeries.coeff a (PowerSeries.coeff b (x.1*y.1))≠0 at hne
      rw[PowerSeries.coeff_mul,map_sum] at hne
      have hex:∃p∈Finset.antidiagonal b,
@@ -1859,7 +1859,7 @@ theorem pow_maximalIdeal_le_hjIdeal(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(hn:0
  let g₂:PowerSeries (PowerSeries C):=
   PowerSeries.mk fun b=>PowerSeries.mk fun a=>
    if a<M then PowerSeries.coeff a (PowerSeries.coeff (b+M) f.1) else 0
- have hg₁_mem:g₁∈CyclicQuotientRing C n q:=by
+ have hg₁_mem:g₁∈k4V C n q:=by
   intro a b hne
   simp only[g₁,PowerSeries.coeff_mk] at hne
   have hd:=f.2 (a+M) b hne
@@ -1867,7 +1867,7 @@ theorem pow_maximalIdeal_le_hjIdeal(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(hn:0
   have heq:(a+M)+q*b=(a+q*b)+M:=by ring
   rw[heq] at hd
   exact(Nat.dvd_add_left hM_dvd).mp hd
- have hg₂_mem:g₂∈CyclicQuotientRing C n q:=by
+ have hg₂_mem:g₂∈k4V C n q:=by
   intro a b hne
   simp only[g₂,PowerSeries.coeff_mk] at hne
   split_ifs at hne with ha
@@ -1878,14 +1878,14 @@ theorem pow_maximalIdeal_le_hjIdeal(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(hn:0
     exact(Nat.dvd_add_left hM_dvd).mp hd
   · exact absurd rfl hne
  have hf_eq:f =
-   (⟨mono2 C M 0,mono2_mem_cyclicQuotientRing ⟨n*F.r,by dsimp[M];ring⟩⟩:
-    CyclicQuotientRing C n q)*⟨g₁,hg₁_mem⟩ +
-   (⟨mono2 C 0 M,mono2_mem_cyclicQuotientRing ⟨q*n*F.r,by dsimp[M];ring⟩⟩:
-    CyclicQuotientRing C n q)*⟨g₂,hg₂_mem⟩:=by
+   (⟨k5N C M 0,k5O ⟨n*F.r,by dsimp[M];ring⟩⟩:
+    k4V C n q)*⟨g₁,hg₁_mem⟩ +
+   (⟨k5N C 0 M,k5O ⟨q*n*F.r,by dsimp[M];ring⟩⟩:
+    k4V C n q)*⟨g₂,hg₂_mem⟩:=by
   apply Subtype.ext
-  change f.1=mono2 C M 0*g₁+mono2 C 0 M*g₂
+  change f.1=k5N C M 0*g₁+k5N C 0 M*g₂
   ext b a
-  rw[map_add,map_add,coeff_mono2_mul,coeff_mono2_mul]
+  rw[map_add,map_add,k49,k49]
   simp only[Nat.zero_le,and_true,true_and,Nat.sub_zero,g₁,g₂,PowerSeries.coeff_mk]
   by_cases ha:M≤a
   · have hnotlt:¬ (a<M):=by omega
@@ -1902,11 +1902,11 @@ theorem pow_maximalIdeal_le_hjIdeal(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(hn:0
       omega
  rw[hf_eq]
  exact Ideal.add_mem _ (Ideal.mul_mem_right _ _ huM_mem) (Ideal.mul_mem_right _ _ hvM_mem)
-theorem isSmoothLocal2D_atPrime_of_quotient_poly
+theorem k5L
   {C R:Type*} [Field C][CommRing R][IsDomain R][IsNoetherianRing R]
   (u₀:R)(hu₀:u₀≠0)(Q:Ideal R)[Q.IsMaximal](huQ:u₀∈Q)
   (e:(R ⧸ Ideal.span ({u₀}:Set R)) ≃+* Polynomial C):
-  LocalSurface2D7000.IsSmoothLocal2D (Localization.AtPrime Q):=by
+  k4t.k4s (Localization.AtPrime Q):=by
  let _:CommRing (Localization.AtPrime Q):=inferInstance
  have:IsNoetherianRing (Localization.AtPrime Q):=
   IsLocalization.isNoetherianRing Q.primeCompl (Localization.AtPrime Q) inferInstance
@@ -2087,7 +2087,7 @@ theorem isSmoothLocal2D_atPrime_of_quotient_poly
   eQ.toMulEquiv.isDomain RM
  have hdvr:IsDiscreteValuationRing ((Localization.AtPrime Q) ⧸
    Ideal.span ({algebraMap R (Localization.AtPrime Q) u₀}:Set _)):=
-  LocalSurface2D7000.IsSmoothLocal2D.dvr_of_ringEquiv eQ.symm
+  k4t.k4s.k4u eQ.symm
  have hu_ne:algebraMap R (Localization.AtPrime Q) u₀≠0:=
   (map_ne_zero_iff _ (IsLocalization.injective (Localization.AtPrime Q)
    Q.primeCompl_le_nonZeroDivisors)).mpr hu₀
@@ -2098,30 +2098,30 @@ theorem isSmoothLocal2D_atPrime_of_quotient_poly
   rw[←Localization.AtPrime.map_eq_maximalIdeal,hQ_map,Ideal.map_span]
   simp
  exact⟨⟨algebraMap R _ u₀,algebraMap R _ v₀,hu_ne,hmaxQ,hdom,hdvr⟩⟩
-lemma hjChart_isNoetherianRing(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(hn:0<n)
-  (j:Fin (F.r+1)):IsNoetherianRing (hjChart C F j):=by
- have:IsNoetherianRing (CyclicQuotientRing C n q):=
-  CyclicQuotientRing.isNoetherianRing C n q hn
- let ι:CyclicQuotientRing C n q →+* hjChart C F j:=
+lemma k5y(C:Type*)[Field C]{n q:ℕ}(F:k4W n q)(hn:0<n)
+  (j:Fin (F.r+1)):IsNoetherianRing (k5x C F j):=by
+ have:IsNoetherianRing (k4V C n q):=
+  k4V.isNoetherianRing C n q hn
+ let ι:k4V C n q →+* k5x C F j:=
   { toFun:=fun x=>⟨algebraMap (PowerSeries (PowerSeries C)) _ x.1,
      Algebra.subset_adjoin (Or.inl ⟨x.1,x.2,rfl⟩)⟩
     map_one':=by apply Subtype.ext;exact map_one _
     map_mul':=fun x y=>by apply Subtype.ext;exact map_mul _ _ _
     map_zero':=by apply Subtype.ext;exact map_zero _
     map_add':=fun x y=>by apply Subtype.ext;exact map_add _ _ _ }
- let:Algebra (CyclicQuotientRing C n q) (hjChart C F j):=ι.toAlgebra
- have hft:Algebra.FiniteType (CyclicQuotientRing C n q) (hjChart C F j):=by
+ let:Algebra (k4V C n q) (k5x C F j):=ι.toAlgebra
+ have hft:Algebra.FiniteType (k4V C n q) (k5x C F j):=by
   classical
-  refine⟨⟨{⟨zmono2 C (F.dualX j),Algebra.subset_adjoin (Or.inr (by simp))⟩,
-       ⟨zmono2 C (F.dualY j),Algebra.subset_adjoin (Or.inr (by simp))⟩}, ?_⟩⟩
+  refine⟨⟨{⟨k6w C (F.k5e j),Algebra.subset_adjoin (Or.inr (by simp))⟩,
+       ⟨k6w C (F.k5g j),Algebra.subset_adjoin (Or.inr (by simp))⟩}, ?_⟩⟩
   rw[eq_top_iff]
   intro z _
-  let S:Subalgebra (CyclicQuotientRing C n q) (hjChart C F j):=
-   Algebra.adjoin (CyclicQuotientRing C n q)
-    ({⟨zmono2 C (F.dualX j),Algebra.subset_adjoin (Or.inr (by simp))⟩,
-     ⟨zmono2 C (F.dualY j),Algebra.subset_adjoin (Or.inr (by simp))⟩}:Set (hjChart C F j))
+  let S:Subalgebra (k4V C n q) (k5x C F j):=
+   Algebra.adjoin (k4V C n q)
+    ({⟨k6w C (F.k5e j),Algebra.subset_adjoin (Or.inr (by simp))⟩,
+     ⟨k6w C (F.k5g j),Algebra.subset_adjoin (Or.inr (by simp))⟩}:Set (k5x C F j))
   suffices ∀(w:FractionRing (PowerSeries (PowerSeries C)))
-    (hw:w∈hjChart C F j),(⟨w,hw⟩:hjChart C F j)∈S by
+    (hw:w∈k5x C F j),(⟨w,hw⟩:k5x C F j)∈S by
    simpa[S] using this z.1 z.2
   intro w hw
   induction hw using Algebra.adjoin_induction with
@@ -2131,8 +2131,8 @@ lemma hjChart_isNoetherianRing(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(hn:0<n)
    · exact Algebra.subset_adjoin (by simp)
    · exact Algebra.subset_adjoin (by simp)
   | algebraMap c=>
-   have hc:(⟨algebraMap C _ c,Subalgebra.algebraMap_mem _ c⟩:hjChart C F j) =
-     algebraMap (CyclicQuotientRing C n q) (hjChart C F j) (algebraMap C _ c):=by
+   have hc:(⟨algebraMap C _ c,Subalgebra.algebraMap_mem _ c⟩:k5x C F j) =
+     algebraMap (k4V C n q) (k5x C F j) (algebraMap C _ c):=by
     apply Subtype.ext
     change algebraMap C (FractionRing (PowerSeries (PowerSeries C))) c =
      algebraMap (PowerSeries (PowerSeries C)) (FractionRing (PowerSeries (PowerSeries C)))
@@ -2142,13 +2142,13 @@ lemma hjChart_isNoetherianRing(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)(hn:0<n)
    exact S.algebraMap_mem _
   | add x y hx hy ihx ihy=>exact add_mem ihx ihy
   | mul x y hx hy ihx ihy=>exact mul_mem ihx ihy
- exact Algebra.FiniteType.isNoetherianRing (CyclicQuotientRing C n q) (hjChart C F j)
-noncomputable def weightedValSubalgebra(C:Type*)[Field C](w:ℕ×ℕ)
+ exact Algebra.FiniteType.isNoetherianRing (k4V C n q) (k5x C F j)
+noncomputable def k6v(C:Type*)[Field C](w:ℕ×ℕ)
   (hw1:0<w.1)(hw2:0<w.2):
   Subalgebra C (FractionRing (PowerSeries (PowerSeries C))) where
  carrier:={ z | ∃f g:PowerSeries (PowerSeries C),g≠0 ∧
   z=algebraMap (PowerSeries (PowerSeries C)) _ f/algebraMap (PowerSeries (PowerSeries C)) _ g ∧
-  (f=0∨weightedOrd w g≤weightedOrd w f) }
+  (f=0∨k6r w g≤k6r w f) }
  zero_mem':=⟨0,1,one_ne_zero,by simp,Or.inl rfl⟩
  one_mem':=⟨1,1,one_ne_zero,by simp,Or.inr (le_refl _)⟩
  algebraMap_mem' c:=by
@@ -2157,11 +2157,11 @@ noncomputable def weightedValSubalgebra(C:Type*)[Field C](w:ℕ×ℕ)
   · by_cases hc:c=0
     · left;simp[hc]
     · right
-      have h1:weightedOrd w (1:PowerSeries (PowerSeries C))=0:=by
+      have h1:k6r w (1:PowerSeries (PowerSeries C))=0:=by
        apply le_antisymm
        · have h00:PowerSeries.coeff 0 (PowerSeries.coeff 0 (1:PowerSeries (PowerSeries C)))≠0:=by
           simp
-         simpa using weightedOrd_le_of_coeff_ne_zero w h00
+         simpa using k6s w h00
        · exact Nat.zero_le _
       omega
  add_mem':=by
@@ -2178,22 +2178,22 @@ noncomputable def weightedValSubalgebra(C:Type*)[Field C](w:ℕ×ℕ)
   · by_cases hsum0:f₁*g₂+f₂*g₁=0
     · exact Or.inl hsum0
     · right
-      rw[weightedOrd_mul (by omega:1≤w.1) (by omega:1≤w.2) hg₁ hg₂]
-      obtain⟨a,b,hab_eq,hab_ne⟩:=exists_coeff_weightedOrd w hsum0
+      rw[k6u (by omega:1≤w.1) (by omega:1≤w.2) hg₁ hg₂]
+      obtain⟨a,b,hab_eq,hab_ne⟩:=k5l w hsum0
       rw[←hab_eq]
       rw[map_add,map_add] at hab_ne
       by_cases ht1:PowerSeries.coeff a (PowerSeries.coeff b (f₁*g₂))≠0
       · have hf₁_ne:f₁≠0:=fun h0=>ht1 (by simp[h0])
-        have hle1:=weightedOrd_le_of_coeff_ne_zero w ht1
-        rw[weightedOrd_mul (by omega:1≤w.1) (by omega:1≤w.2) hf₁_ne hg₂] at hle1
+        have hle1:=k6s w ht1
+        rw[k6u (by omega:1≤w.1) (by omega:1≤w.2) hf₁_ne hg₂] at hle1
         rcases h1 with rfl | h1
         · exact absurd rfl hf₁_ne
         · omega
       · push Not at ht1
         rw[ht1,zero_add] at hab_ne
         have hf₂_ne:f₂≠0:=fun h0=>hab_ne (by simp[h0])
-        have hle2:=weightedOrd_le_of_coeff_ne_zero w hab_ne
-        rw[weightedOrd_mul (by omega:1≤w.1) (by omega:1≤w.2) hf₂_ne hg₁] at hle2
+        have hle2:=k6s w hab_ne
+        rw[k6u (by omega:1≤w.1) (by omega:1≤w.2) hf₂_ne hg₁] at hle2
         rcases h2 with rfl | h2
         · exact absurd rfl hf₂_ne
         · omega
@@ -2206,22 +2206,22 @@ noncomputable def weightedValSubalgebra(C:Type*)[Field C](w:ℕ×ℕ)
     · by_cases hf₂:f₂=0
       · left;simp[hf₂]
       · right
-        rw[weightedOrd_mul (by omega:1≤w.1) (by omega:1≤w.2) hg₁ hg₂,
-         weightedOrd_mul (by omega:1≤w.1) (by omega:1≤w.2) hf₁ hf₂]
+        rw[k6u (by omega:1≤w.1) (by omega:1≤w.2) hg₁ hg₂,
+         k6u (by omega:1≤w.1) (by omega:1≤w.2) hf₁ hf₂]
         rcases h1 with rfl | h1
         · exact absurd rfl hf₁
         · rcases h2 with rfl | h2
           · exact absurd rfl hf₂
           · omega
-def HasPosWeightedVal(C:Type*)[Field C](w:ℕ×ℕ)
+def k4X(C:Type*)[Field C](w:ℕ×ℕ)
   (z:FractionRing (PowerSeries (PowerSeries C))):Prop:=
  ∃f g:PowerSeries (PowerSeries C),g≠0 ∧
   z=algebraMap (PowerSeries (PowerSeries C)) _ f/algebraMap (PowerSeries (PowerSeries C)) _ g ∧
-  (f=0∨weightedOrd w g<weightedOrd w f)
-lemma hasPosWeightedVal_mul_of_mem(C:Type*)[Field C](w:ℕ×ℕ)
+  (f=0∨k6r w g<k6r w f)
+lemma k5o(C:Type*)[Field C](w:ℕ×ℕ)
   (hw1:0<w.1)(hw2:0<w.2){x y:FractionRing (PowerSeries (PowerSeries C))}
-  (hx:HasPosWeightedVal C w x)(hy:y∈weightedValSubalgebra C w hw1 hw2):
-  HasPosWeightedVal C w (x*y):=by
+  (hx:k4X C w x)(hy:y∈k6v C w hw1 hw2):
+  k4X C w (x*y):=by
  rcases hx with ⟨f₁,g₁,hg₁,rfl,h1⟩
  rcases hy with ⟨f₂,g₂,hg₂,rfl,h2⟩
  refine⟨f₁*f₂,g₁*g₂,mul_ne_zero hg₁ hg₂,by rw[map_mul,map_mul,div_mul_div_comm], ?_⟩
@@ -2230,48 +2230,48 @@ lemma hasPosWeightedVal_mul_of_mem(C:Type*)[Field C](w:ℕ×ℕ)
  · by_cases hf₂:f₂=0
    · left;simp[hf₂]
    · right
-     rw[weightedOrd_mul (by omega:1≤w.1) (by omega:1≤w.2) hg₁ hg₂,
-      weightedOrd_mul (by omega:1≤w.1) (by omega:1≤w.2) hf₁ hf₂]
+     rw[k6u (by omega:1≤w.1) (by omega:1≤w.2) hg₁ hg₂,
+      k6u (by omega:1≤w.1) (by omega:1≤w.2) hf₁ hf₂]
      rcases h1 with rfl | h1
      · exact absurd rfl hf₁
      · rcases h2 with rfl | h2
        · exact absurd rfl hf₂
        · omega
-lemma ne7d(C:Type*)[Field C](m:ℤ×ℤ):
+lemma k6y(C:Type*)[Field C](m:ℤ×ℤ):
   ∃a₁ b₁ a₂ b₂:ℕ,
    (a₁:ℤ)-(a₂:ℤ)=m.1∧(b₁:ℤ)-(b₂:ℤ)=m.2 ∧
-   zmono2 C m =
-    algebraMap (PowerSeries (PowerSeries C)) _ (mono2 C a₁ b₁) /
-    algebraMap (PowerSeries (PowerSeries C)) _ (mono2 C a₂ b₂):=by
+   k6w C m =
+    algebraMap (PowerSeries (PowerSeries C)) _ (k5N C a₁ b₁) /
+    algebraMap (PowerSeries (PowerSeries C)) _ (k5N C a₂ b₂):=by
  refine⟨m.1.toNat,m.2.toNat,(-m.1).toNat,(-m.2).toNat,by omega,by omega, ?_⟩
- rw[←zmono2_natCast, ←zmono2_natCast,div_eq_mul_inv, ←zmono2_neg, ←zmono2_add]
+ rw[←k6B, ←k6B,div_eq_mul_inv, ←k6C, ←k6x]
  congr 1
  ext<;>dsimp<;>omega
-lemma zmono2_mem_weightedValSubalgebra(C:Type*)[Field C](w:ℕ×ℕ)
+lemma k6A(C:Type*)[Field C](w:ℕ×ℕ)
   (hw1:0<w.1)(hw2:0<w.2)(m:ℤ×ℤ)
   (hge:0≤ m.1*(w.1:ℤ)+m.2*(w.2:ℤ)):
-  zmono2 C m∈weightedValSubalgebra C w hw1 hw2:=by
- obtain⟨a₁,b₁,a₂,b₂,ha,hb,heq⟩:=ne7d C m
+  k6w C m∈k6v C w hw1 hw2:=by
+ obtain⟨a₁,b₁,a₂,b₂,ha,hb,heq⟩:=k6y C m
  change ∃f g:PowerSeries (PowerSeries C),g≠0 ∧
-  zmono2 C m=algebraMap (PowerSeries (PowerSeries C)) _ f/algebraMap (PowerSeries (PowerSeries C)) _ g ∧
-  (f=0∨weightedOrd w g≤weightedOrd w f)
- refine⟨mono2 C a₁ b₁,mono2 C a₂ b₂,mono2_ne_zero C a₂ b₂,heq,Or.inr ?_⟩
- rw[weightedOrd_mono2,weightedOrd_mono2]
+  k6w C m=algebraMap (PowerSeries (PowerSeries C)) _ f/algebraMap (PowerSeries (PowerSeries C)) _ g ∧
+  (f=0∨k6r w g≤k6r w f)
+ refine⟨k5N C a₁ b₁,k5N C a₂ b₂,k5P C a₂ b₂,heq,Or.inr ?_⟩
+ rw[k6t,k6t]
  have h:((a₂*w.1+b₂*w.2:ℕ):ℤ)≤((a₁*w.1+b₁*w.2:ℕ):ℤ):=by
   push_cast
   nlinarith
  exact_mod_cast h
-lemma zmono2_hasPosWeightedVal(C:Type*)[Field C](w:ℕ×ℕ)(m:ℤ×ℤ)
+lemma k6z(C:Type*)[Field C](w:ℕ×ℕ)(m:ℤ×ℤ)
   (hpos:0< m.1*(w.1:ℤ)+m.2*(w.2:ℤ)):
-  HasPosWeightedVal C w (zmono2 C m):=by
- obtain⟨a₁,b₁,a₂,b₂,ha,hb,heq⟩:=ne7d C m
- refine⟨mono2 C a₁ b₁,mono2 C a₂ b₂,mono2_ne_zero C a₂ b₂,heq,Or.inr ?_⟩
- rw[weightedOrd_mono2,weightedOrd_mono2]
+  k4X C w (k6w C m):=by
+ obtain⟨a₁,b₁,a₂,b₂,ha,hb,heq⟩:=k6y C m
+ refine⟨k5N C a₁ b₁,k5N C a₂ b₂,k5P C a₂ b₂,heq,Or.inr ?_⟩
+ rw[k6t,k6t]
  have h:((a₂*w.1+b₂*w.2:ℕ):ℤ)<((a₁*w.1+b₁*w.2:ℕ):ℤ):=by
   push_cast
   nlinarith
  exact_mod_cast h
-lemma HJFan.ray_fst_pos_of_pos{n q:ℕ}(F:HJFan n q)(k:Fin (F.r+2))(hk:0<k.1):
+lemma k4W.k6e{n q:ℕ}(F:k4W n q)(k:Fin (F.r+2))(hk:0<k.1):
   0<(F.ray k).1:=by
  suffices ∀m:ℕ,(hm:m<F.r+2)→0< m→0<(F.ray ⟨m,hm⟩).1 from
   this k.1 k.2 hk
@@ -2280,10 +2280,10 @@ lemma HJFan.ray_fst_pos_of_pos{n q:ℕ}(F:HJFan n q)(k:Fin (F.r+2))(hk:0<k.1):
  | zero=>intro _ h;omega
  | succ m ih=>
   intro hm _
-  have hst:=F.hx_strict ⟨m,by omega⟩
+  have hst:=F.k5J ⟨m,by omega⟩
   have hlt:(F.ray ⟨m,by omega⟩).1<(F.ray ⟨m+1,hm⟩).1:=hst
   omega
-lemma HJFan.ray_snd_pos_of_lt{n q:ℕ}(F:HJFan n q)(k:Fin (F.r+2))(hk:k.1<F.r+1):
+lemma k4W.k6f{n q:ℕ}(F:k4W n q)(k:Fin (F.r+2))(hk:k.1<F.r+1):
   0<(F.ray k).2:=by
  suffices ∀d:ℕ,(hd:d≤F.r+1)→0<d→0<(F.ray ⟨F.r+1-d,by omega⟩).2 by
   have heq:k=⟨F.r+1-(F.r+1-k.1),by omega⟩:=by ext;simp;omega
@@ -2294,32 +2294,32 @@ lemma HJFan.ray_snd_pos_of_lt{n q:ℕ}(F:HJFan n q)(k:Fin (F.r+2))(hk:k.1<F.r+1)
  | zero=>intro _ h;omega
  | succ d ih=>
   intro hd _
-  have hst:=F.hy_strict ⟨F.r-d,by omega⟩
+  have hst:=F.k5K ⟨F.r-d,by omega⟩
   have h1:(⟨F.r-d,by omega⟩:Fin (F.r+1)).castSucc=⟨F.r+1-(d+1),by omega⟩:=by
    ext;simp
   have h2:(⟨F.r-d,by omega⟩:Fin (F.r+1)).succ=⟨F.r+1-d,by omega⟩:=by
    ext;simp;omega
   rw[h1,h2] at hst
   omega
-theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
+theorem k5B(C:Type*)[Field C]{n q:ℕ}(F:k4W n q)
   (hn:0<n)(j:Fin (F.r+1))(hjr:j.1<F.r):
-  Nonempty ((hjChart C F j ⧸
-   Ideal.span ({(⟨zmono2 C (F.dualY j),Algebra.subset_adjoin (Or.inr (by simp))⟩:
-    hjChart C F j)}:Set (hjChart C F j))) ≃+* Polynomial C):=by
- let R:=hjChart C F j
- let xj:R:=⟨zmono2 C (F.dualX j),Algebra.subset_adjoin (Or.inr (by simp))⟩
- let yj:R:=⟨zmono2 C (F.dualY j),Algebra.subset_adjoin (Or.inr (by simp))⟩
+  Nonempty ((k5x C F j ⧸
+   Ideal.span ({(⟨k6w C (F.k5g j),Algebra.subset_adjoin (Or.inr (by simp))⟩:
+    k5x C F j)}:Set (k5x C F j))) ≃+* Polynomial C):=by
+ let R:=k5x C F j
+ let xj:R:=⟨k6w C (F.k5e j),Algebra.subset_adjoin (Or.inr (by simp))⟩
+ let yj:R:=⟨k6w C (F.k5g j),Algebra.subset_adjoin (Or.inr (by simp))⟩
  let w:ℕ×ℕ:=F.ray j.succ
- have hw1:0<w.1:=F.ray_fst_pos_of_pos j.succ (by simp)
- have hw2:0<w.2:=F.ray_snd_pos_of_lt j.succ (by simp;omega)
+ have hw1:0<w.1:=F.k6e j.succ (by simp)
+ have hw2:0<w.2:=F.k6f j.succ (by simp;omega)
  let mk:R →+* R ⧸ Ideal.span ({yj}:Set R):=Ideal.Quotient.mk (Ideal.span ({yj}:Set R))
  let φ:Polynomial C →+* R ⧸ Ideal.span ({yj}:Set R):=
   mk.comp (Polynomial.aeval xj).toRingHom
- have hm_in_span:∀f:CyclicQuotientRing C n q,
-   f∈IsLocalRing.maximalIdeal (CyclicQuotientRing C n q) →
+ have hm_in_span:∀f:k4V C n q,
+   f∈IsLocalRing.maximalIdeal (k4V C n q) →
    (⟨algebraMap (PowerSeries (PowerSeries C)) _ f.1,
     Algebra.subset_adjoin (Or.inl ⟨f.1,f.2,rfl⟩)⟩:R)∈Ideal.span ({yj}:Set R):=by
-  let ιR:CyclicQuotientRing C n q →+* R:=
+  let ιR:k4V C n q →+* R:=
    { toFun:=fun x=>⟨algebraMap (PowerSeries (PowerSeries C)) _ x.1,
       Algebra.subset_adjoin (Or.inl ⟨x.1,x.2,rfl⟩)⟩
      map_one':=by apply Subtype.ext;exact map_one _
@@ -2327,28 +2327,28 @@ theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
      map_zero':=by apply Subtype.ext;exact map_zero _
      map_add':=fun x y=>by apply Subtype.ext;exact map_add _ _ _ }
   intro f hf
-  have hmem:=CyclicQuotientRing.maximalIdeal_le_span_monomials C n q hn hf
-  have hle:Ideal.span { z:CyclicQuotientRing C n q |
-     ∃a b:ℕ,0<a+b∧n∣a+q*b∧z.1=mono2 C a b } ≤
+  have hmem:=k4V.k5M C n q hn hf
+  have hle:Ideal.span { z:k4V C n q |
+     ∃a b:ℕ,0<a+b∧n∣a+q*b∧z.1=k5N C a b } ≤
     (Ideal.span ({yj}:Set R)).comap ιR:=by
    rw[Ideal.span_le]
    rintro z ⟨a,b,hab_pos,hab_dvd,hz_eq⟩
    change z∈(Ideal.span ({yj}:Set R)).comap ιR
    rw[Ideal.mem_comap,Ideal.mem_span_singleton]
-   have hm_lat:HJFan.InDualLattice n q ((a:ℤ),(b:ℤ)):=by
+   have hm_lat:k4W.k4Z n q ((a:ℤ),(b:ℤ)):=by
     obtain⟨t,ht⟩:=hab_dvd
     exact⟨(t:ℤ),by dsimp;exact_mod_cast ht⟩
-   have hexp:=F.expand_in_chart hn hm_lat j
+   have hexp:=F.k5n hn hm_lat j
    have hp1_nn:0≤F.pair ((a:ℤ),(b:ℤ)) j.castSucc:=by
     have hmul:=F.mul_pair hm_lat j.castSucc
-    dsimp only[dot2,HJFan.rayZ] at hmul
+    dsimp only[k5d,k4W.k6d] at hmul
     have hnn:(0:ℤ)≤(a:ℤ)*((F.ray j.castSucc).1:ℤ) +
       (b:ℤ)*((F.ray j.castSucc).2:ℤ):=by positivity
     have hn0:(0:ℤ)<(n:ℤ):=by omega
     nlinarith
    have hp2_pos:0<F.pair ((a:ℤ),(b:ℤ)) j.succ:=by
     have hmul:=F.mul_pair hm_lat j.succ
-    dsimp only[dot2,HJFan.rayZ] at hmul
+    dsimp only[k5d,k4W.k6d] at hmul
     have hpos:(0:ℤ)<(a:ℤ)*(w.1:ℤ)+(b:ℤ)*(w.2:ℤ):=by
      have hw1z:(1:ℤ)≤(w.1:ℤ):=by omega
      have hw2z:(1:ℤ)≤(w.2:ℤ):=by omega
@@ -2361,13 +2361,13 @@ theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
    refine⟨xj^k₁*yj^k₂, ?_⟩
    apply Subtype.ext
    change algebraMap (PowerSeries (PowerSeries C)) _ z.1 =
-    zmono2 C (F.dualY j)*(zmono2 C (F.dualX j)^k₁*zmono2 C (F.dualY j)^k₂)
-   rw[hz_eq, ←zmono2_natCast,hexp,
-    zmono2_add C (F.pair ((a:ℤ),(b:ℤ)) j.castSucc*(F.dualX j).1,
-     F.pair ((a:ℤ),(b:ℤ)) j.castSucc*(F.dualX j).2)
-     (F.pair ((a:ℤ),(b:ℤ)) j.succ*(F.dualY j).1,
-     F.pair ((a:ℤ),(b:ℤ)) j.succ*(F.dualY j).2),
-    zmono2_smul,zmono2_smul]
+    k6w C (F.k5g j)*(k6w C (F.k5e j)^k₁*k6w C (F.k5g j)^k₂)
+   rw[hz_eq, ←k6B,hexp,
+    k6x C (F.pair ((a:ℤ),(b:ℤ)) j.castSucc*(F.k5e j).1,
+     F.pair ((a:ℤ),(b:ℤ)) j.castSucc*(F.k5e j).2)
+     (F.pair ((a:ℤ),(b:ℤ)) j.succ*(F.k5g j).1,
+     F.pair ((a:ℤ),(b:ℤ)) j.succ*(F.k5g j).2),
+    k6D,k6D]
    have hk1:F.pair ((a:ℤ),(b:ℤ)) j.castSucc=(k₁:ℤ):=by omega
    have hk2:F.pair ((a:ℤ),(b:ℤ)) j.succ=1+(k₂:ℤ):=by omega
    rw[hk1,hk2,zpow_natCast,zpow_add₀ (by
@@ -2387,17 +2387,17 @@ theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
   intro q
   obtain⟨z,rfl⟩:=Ideal.Quotient.mk_surjective q
   suffices ∀(v:FractionRing (PowerSeries (PowerSeries C)))
-    (hv:v∈hjChart C F j), ∃P:Polynomial C,φ P=mk ⟨v,hv⟩ by
+    (hv:v∈k5x C F j), ∃P:Polynomial C,φ P=mk ⟨v,hv⟩ by
    exact this z.1 z.2
   intro v hv
   induction hv using Algebra.adjoin_induction with
   | mem x hx=>
    rcases hx with ⟨f,hf,rfl⟩ | (rfl | rfl)
    · let c:C:=PowerSeries.coeff 0 (PowerSeries.coeff 0 f)
-     let f₀:CyclicQuotientRing C n q:=
-      ⟨f,hf⟩-algebraMap C (CyclicQuotientRing C n q) c
-     have hf₀_max:f₀∈IsLocalRing.maximalIdeal (CyclicQuotientRing C n q):=by
-      rw[CyclicQuotientRing.mem_maximalIdeal_iff]
+     let f₀:k4V C n q:=
+      ⟨f,hf⟩-algebraMap C (k4V C n q) c
+     have hf₀_max:f₀∈IsLocalRing.maximalIdeal (k4V C n q):=by
+      rw[k4V.mem_maximalIdeal_iff]
       change PowerSeries.coeff 0 (PowerSeries.coeff 0
        (f-algebraMap C (PowerSeries (PowerSeries C)) c))=0
       have hmap:algebraMap C (PowerSeries (PowerSeries C)) c =
@@ -2438,38 +2438,38 @@ theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
    obtain⟨P₁,hP₁⟩:=ihx;obtain⟨P₂,hP₂⟩:=ihy
    refine⟨P₁*P₂, ?_⟩
    rw[map_mul,hP₁,hP₂, ←map_mul];rfl
- have hR_le_val:hjChart C F j≤weightedValSubalgebra C w hw1 hw2:=by
-  rw[hjChart,Algebra.adjoin_le_iff]
+ have hR_le_val:k5x C F j≤k6v C w hw1 hw2:=by
+  rw[k5x,Algebra.adjoin_le_iff]
   rintro z (⟨f,_,rfl⟩ | (rfl | rfl))
   · change ∃f' g':PowerSeries (PowerSeries C),g'≠0 ∧
      algebraMap (PowerSeries (PowerSeries C)) _ f =
       algebraMap (PowerSeries (PowerSeries C)) _ f'/algebraMap (PowerSeries (PowerSeries C)) _ g' ∧
-     (f'=0∨weightedOrd w g'≤weightedOrd w f')
+     (f'=0∨k6r w g'≤k6r w f')
     refine⟨f,1,one_ne_zero,by simp, ?_⟩
     by_cases hf:f=0
     · exact Or.inl hf
     · right
-      have h1:weightedOrd w (1:PowerSeries (PowerSeries C))=0:=by
+      have h1:k6r w (1:PowerSeries (PowerSeries C))=0:=by
        apply le_antisymm
-       · simpa using weightedOrd_le_of_coeff_ne_zero w (by simp:
+       · simpa using k6s w (by simp:
           PowerSeries.coeff 0 (PowerSeries.coeff 0 (1:PowerSeries (PowerSeries C)))≠0)
        · exact Nat.zero_le _
       omega
-  · apply zmono2_mem_weightedValSubalgebra C w hw1 hw2
-    have hmp:=F.mul_pair (F.dualX_mem j) j.succ
-    rw[F.pair_dualX_right hn j,mul_zero] at hmp
-    change 0=(F.dualX j).1*(w.1:ℤ)+(F.dualX j).2*(w.2:ℤ) at hmp
+  · apply k6A C w hw1 hw2
+    have hmp:=F.mul_pair (F.k5f j) j.succ
+    rw[F.k5S hn j,mul_zero] at hmp
+    change 0=(F.k5e j).1*(w.1:ℤ)+(F.k5e j).2*(w.2:ℤ) at hmp
     linarith
-  · apply zmono2_mem_weightedValSubalgebra C w hw1 hw2
-    have hmp:=F.mul_pair (F.dualY_mem j) j.succ
-    rw[F.pair_dualY_right hn j,mul_one] at hmp
-    change (n:ℤ)=(F.dualY j).1*(w.1:ℤ)+(F.dualY j).2*(w.2:ℤ) at hmp
+  · apply k6A C w hw1 hw2
+    have hmp:=F.mul_pair (F.k5h j) j.succ
+    rw[F.k5U hn j,mul_one] at hmp
+    change (n:ℤ)=(F.k5g j).1*(w.1:ℤ)+(F.k5g j).2*(w.2:ℤ) at hmp
     omega
- have hyj_pos:HasPosWeightedVal C w yj.1:=by
-  apply zmono2_hasPosWeightedVal C w
-  have hmp:=F.mul_pair (F.dualY_mem j) j.succ
-  rw[F.pair_dualY_right hn j,mul_one] at hmp
-  change (n:ℤ)=(F.dualY j).1*(w.1:ℤ)+(F.dualY j).2*(w.2:ℤ) at hmp
+ have hyj_pos:k4X C w yj.1:=by
+  apply k6z C w
+  have hmp:=F.mul_pair (F.k5h j) j.succ
+  rw[F.k5U hn j,mul_one] at hmp
+  change (n:ℤ)=(F.k5g j).1*(w.1:ℤ)+(F.k5g j).2*(w.2:ℤ) at hmp
   omega
  have hφ_inj:Function.Injective φ:=by
   rw[injective_iff_map_eq_zero]
@@ -2478,29 +2478,29 @@ theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
   simp only[φ,RingHom.comp_apply,AlgHom.toRingHom_eq_coe,RingHom.coe_coe,
    mk,Ideal.Quotient.eq_zero_iff_mem,Ideal.mem_span_singleton] at hP
   obtain⟨r,hr⟩:=hP
-  have hval_pos:HasPosWeightedVal C w ((Polynomial.aeval xj P:R).1):=by
+  have hval_pos:k4X C w ((Polynomial.aeval xj P:R).1):=by
    have heq:(Polynomial.aeval xj P:R).1=yj.1*r.1:=congr_arg Subtype.val hr
    rw[heq]
-   exact hasPosWeightedVal_mul_of_mem C w hw1 hw2 hyj_pos (hR_le_val r.2)
+   exact k5o C w hw1 hw2 hyj_pos (hR_le_val r.2)
   rcases hval_pos with ⟨f,g,hg0,hfg_eq,hord_lt⟩
   let D:ℕ:=P.natDegree
   let S:PowerSeries (PowerSeries C):=
    ∑d∈Finset.range (D+1),
-    PowerSeries.C (PowerSeries.C (P.coeff d))*mono2 C ((D-d)*w.2) (d*w.1)
-  have hS_eq:algebraMap (PowerSeries (PowerSeries C)) _ (mono2 C (D*w.2) 0) *
+    PowerSeries.C (PowerSeries.C (P.coeff d))*k5N C ((D-d)*w.2) (d*w.1)
+  have hS_eq:algebraMap (PowerSeries (PowerSeries C)) _ (k5N C (D*w.2) 0) *
     (Polynomial.aeval xj P:R).1 =
     algebraMap (PowerSeries (PowerSeries C)) _ S:=by
    have haeval_val:(Polynomial.aeval xj P:R).1 =
      ∑d∈Finset.range (D+1),
       algebraMap C (FractionRing (PowerSeries (PowerSeries C))) (P.coeff d) *
-       (zmono2 C (F.dualX j))^d:=by
+       (k6w C (F.k5e j))^d:=by
     have h1:Polynomial.aeval xj P =
       ∑d∈Finset.range (D+1),
        algebraMap C R (P.coeff d)*xj^d:=by
      rw[Polynomial.aeval_eq_sum_range' (Nat.lt_succ_self D)]
      refine Finset.sum_congr rfl fun d _=>by rw[Algebra.smul_def]
     rw[h1]
-    change (hjChart C F j).val (∑d∈Finset.range (D+1),algebraMap C R (P.coeff d)*xj^d)=_
+    change (k5x C F j).val (∑d∈Finset.range (D+1),algebraMap C R (P.coeff d)*xj^d)=_
     rw[map_sum]
     refine Finset.sum_congr rfl fun d _=>rfl
    rw[haeval_val,Finset.mul_sum,map_sum]
@@ -2515,12 +2515,12 @@ theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
      simp[PowerSeries.algebraMap_apply,PowerSeries.C_eq_algebraMap]
     rw[hc, ←IsScalarTower.algebraMap_apply]
    rw[hC_map]
-   rw[←mul_assoc,mul_comm (algebraMap (PowerSeries (PowerSeries C)) _ (mono2 C (D*w.2) 0)),
+   rw[←mul_assoc,mul_comm (algebraMap (PowerSeries (PowerSeries C)) _ (k5N C (D*w.2) 0)),
     mul_assoc]
    congr 1
-   rw[←zmono2_natCast, ←zmono2_natCast, ←zpow_natCast, ←zmono2_smul, ←zmono2_add]
+   rw[←k6B, ←k6B, ←zpow_natCast, ←k6D, ←k6x]
    congr 1
-   dsimp only[HJFan.dualX]
+   dsimp only[k4W.k5e]
    ext
    · change ((D*w.2:ℕ):ℤ)+(d:ℤ) * -((w.2:ℕ):ℤ)=(((D-d)*w.2:ℕ):ℤ)
      rw[Nat.cast_mul,Nat.cast_mul,Nat.cast_sub hd_le];ring
@@ -2530,11 +2530,11 @@ theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
    simp only[S,map_sum]
    rw[Finset.sum_eq_single D]
    · rw[Nat.sub_self,zero_mul]
-     rw[PowerSeries.coeff_C_mul,PowerSeries.coeff_C_mul,coeff_mono2_eq]
+     rw[PowerSeries.coeff_C_mul,PowerSeries.coeff_C_mul,k48]
      simp only[and_self, ↓reduceIte,mul_one];rfl
    · intro d hd hdne
      have hd_lt:d<D:=by have:=Finset.mem_range.mp hd;omega
-     rw[PowerSeries.coeff_C_mul,PowerSeries.coeff_C_mul,coeff_mono2_eq]
+     rw[PowerSeries.coeff_C_mul,PowerSeries.coeff_C_mul,k48]
      have hne_b:D*w.1≠d*w.1:=by nlinarith
      simp[hne_b]
    · intro hnot;exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self D)) hnot
@@ -2543,11 +2543,11 @@ theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
    have h:=congr_arg (fun s=>PowerSeries.coeff 0 (PowerSeries.coeff (D*w.1) s)) h0
    rw[hS_coeff,map_zero,map_zero] at h
    exact(Polynomial.leadingCoeff_ne_zero.mpr hP0) h
-  have hS_ord:weightedOrd w S≤D*w.1*w.2:=by
-   have hle:=weightedOrd_le_of_coeff_ne_zero w
+  have hS_ord:k6r w S≤D*w.1*w.2:=by
+   have hle:=k6s w
     (by rw[hS_coeff];exact Polynomial.leadingCoeff_ne_zero.mpr hP0)
    simpa[mul_assoc,mul_comm] using hle
-  have hSg_eq:S*g=mono2 C (D*w.2) 0*f:=by
+  have hSg_eq:S*g=k5N C (D*w.2) 0*f:=by
    apply IsFractionRing.injective (PowerSeries (PowerSeries C))
     (FractionRing (PowerSeries (PowerSeries C)))
    rw[map_mul,map_mul, ←hS_eq,hfg_eq]
@@ -2562,33 +2562,33 @@ theorem hjChart_quotient_y_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
      intro hf0
      rw[hf0,mul_zero] at hSg_eq
      exact(mul_ne_zero hS_ne0 hg0) hSg_eq
-    have hord_eq:=congr_arg (weightedOrd w) hSg_eq
-    rw[weightedOrd_mul (by omega:1≤w.1) (by omega:1≤w.2) hS_ne0 hg0,
-     weightedOrd_mul (by omega:1≤w.1) (by omega:1≤w.2) (mono2_ne_zero C (D*w.2) 0) hf0,
-     weightedOrd_mono2] at hord_eq
+    have hord_eq:=congr_arg (k6r w) hSg_eq
+    rw[k6u (by omega:1≤w.1) (by omega:1≤w.2) hS_ne0 hg0,
+     k6u (by omega:1≤w.1) (by omega:1≤w.2) (k5P C (D*w.2) 0) hf0,
+     k6t] at hord_eq
     simp only[zero_mul,add_zero] at hord_eq
     have hmul_eq:D*w.2*w.1=D*w.1*w.2:=by ring
     omega
  exact⟨(RingEquiv.ofBijective φ ⟨hφ_inj,hφ_surj⟩).symm⟩
-theorem hjChart_quotient_x_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
+theorem k5A(C:Type*)[Field C]{n q:ℕ}(F:k4W n q)
   (hn:0<n)(j:Fin (F.r+1))(hj0:0<j.1):
-  Nonempty ((hjChart C F j ⧸
-   Ideal.span ({(⟨zmono2 C (F.dualX j),Algebra.subset_adjoin (Or.inr (by simp))⟩:
-    hjChart C F j)}:Set (hjChart C F j))) ≃+* Polynomial C):=by
- let R:=hjChart C F j
- let xj:R:=⟨zmono2 C (F.dualX j),Algebra.subset_adjoin (Or.inr (by simp))⟩
- let yj:R:=⟨zmono2 C (F.dualY j),Algebra.subset_adjoin (Or.inr (by simp))⟩
+  Nonempty ((k5x C F j ⧸
+   Ideal.span ({(⟨k6w C (F.k5e j),Algebra.subset_adjoin (Or.inr (by simp))⟩:
+    k5x C F j)}:Set (k5x C F j))) ≃+* Polynomial C):=by
+ let R:=k5x C F j
+ let xj:R:=⟨k6w C (F.k5e j),Algebra.subset_adjoin (Or.inr (by simp))⟩
+ let yj:R:=⟨k6w C (F.k5g j),Algebra.subset_adjoin (Or.inr (by simp))⟩
  let w:ℕ×ℕ:=F.ray j.castSucc
- have hw1:0<w.1:=F.ray_fst_pos_of_pos j.castSucc (by simp[hj0])
- have hw2:0<w.2:=F.ray_snd_pos_of_lt j.castSucc (by simp;have:=j.isLt;omega)
+ have hw1:0<w.1:=F.k6e j.castSucc (by simp[hj0])
+ have hw2:0<w.2:=F.k6f j.castSucc (by simp;have:=j.isLt;omega)
  let mk:R →+* R ⧸ Ideal.span ({xj}:Set R):=Ideal.Quotient.mk (Ideal.span ({xj}:Set R))
  let φ:Polynomial C →+* R ⧸ Ideal.span ({xj}:Set R):=
   mk.comp (Polynomial.aeval yj).toRingHom
- have hm_in_span:∀f:CyclicQuotientRing C n q,
-   f∈IsLocalRing.maximalIdeal (CyclicQuotientRing C n q) →
+ have hm_in_span:∀f:k4V C n q,
+   f∈IsLocalRing.maximalIdeal (k4V C n q) →
    (⟨algebraMap (PowerSeries (PowerSeries C)) _ f.1,
     Algebra.subset_adjoin (Or.inl ⟨f.1,f.2,rfl⟩)⟩:R)∈Ideal.span ({xj}:Set R):=by
-  let ιR:CyclicQuotientRing C n q →+* R:=
+  let ιR:k4V C n q →+* R:=
    { toFun:=fun x=>⟨algebraMap (PowerSeries (PowerSeries C)) _ x.1,
       Algebra.subset_adjoin (Or.inl ⟨x.1,x.2,rfl⟩)⟩
      map_one':=by apply Subtype.ext;exact map_one _
@@ -2596,21 +2596,21 @@ theorem hjChart_quotient_x_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
      map_zero':=by apply Subtype.ext;exact map_zero _
      map_add':=fun x y=>by apply Subtype.ext;exact map_add _ _ _ }
   intro f hf
-  have hmem:=CyclicQuotientRing.maximalIdeal_le_span_monomials C n q hn hf
-  have hle:Ideal.span { z:CyclicQuotientRing C n q |
-     ∃a b:ℕ,0<a+b∧n∣a+q*b∧z.1=mono2 C a b } ≤
+  have hmem:=k4V.k5M C n q hn hf
+  have hle:Ideal.span { z:k4V C n q |
+     ∃a b:ℕ,0<a+b∧n∣a+q*b∧z.1=k5N C a b } ≤
     (Ideal.span ({xj}:Set R)).comap ιR:=by
    rw[Ideal.span_le]
    rintro z ⟨a,b,hab_pos,hab_dvd,hz_eq⟩
    change z∈(Ideal.span ({xj}:Set R)).comap ιR
    rw[Ideal.mem_comap,Ideal.mem_span_singleton]
-   have hm_lat:HJFan.InDualLattice n q ((a:ℤ),(b:ℤ)):=by
+   have hm_lat:k4W.k4Z n q ((a:ℤ),(b:ℤ)):=by
     obtain⟨t,ht⟩:=hab_dvd
     exact⟨(t:ℤ),by dsimp;exact_mod_cast ht⟩
-   have hexp:=F.expand_in_chart hn hm_lat j
+   have hexp:=F.k5n hn hm_lat j
    have hp1_pos:0<F.pair ((a:ℤ),(b:ℤ)) j.castSucc:=by
     have hmul:=F.mul_pair hm_lat j.castSucc
-    dsimp only[dot2,HJFan.rayZ] at hmul
+    dsimp only[k5d,k4W.k6d] at hmul
     have hpos:(0:ℤ)<(a:ℤ)*(w.1:ℤ)+(b:ℤ)*(w.2:ℤ):=by
      have hw1z:(1:ℤ)≤(w.1:ℤ):=by omega
      have hw2z:(1:ℤ)≤(w.2:ℤ):=by omega
@@ -2620,7 +2620,7 @@ theorem hjChart_quotient_x_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
     nlinarith
    have hp2_nn:0≤F.pair ((a:ℤ),(b:ℤ)) j.succ:=by
     have hmul:=F.mul_pair hm_lat j.succ
-    dsimp only[dot2,HJFan.rayZ] at hmul
+    dsimp only[k5d,k4W.k6d] at hmul
     have hnn:(0:ℤ)≤(a:ℤ)*((F.ray j.succ).1:ℤ) +
       (b:ℤ)*((F.ray j.succ).2:ℤ):=by positivity
     have hn0:(0:ℤ)<(n:ℤ):=by omega
@@ -2630,13 +2630,13 @@ theorem hjChart_quotient_x_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
    refine⟨xj^k₁*yj^k₂, ?_⟩
    apply Subtype.ext
    change algebraMap (PowerSeries (PowerSeries C)) _ z.1 =
-    zmono2 C (F.dualX j)*(zmono2 C (F.dualX j)^k₁*zmono2 C (F.dualY j)^k₂)
-   rw[hz_eq, ←zmono2_natCast,hexp,
-    zmono2_add C (F.pair ((a:ℤ),(b:ℤ)) j.castSucc*(F.dualX j).1,
-     F.pair ((a:ℤ),(b:ℤ)) j.castSucc*(F.dualX j).2)
-     (F.pair ((a:ℤ),(b:ℤ)) j.succ*(F.dualY j).1,
-     F.pair ((a:ℤ),(b:ℤ)) j.succ*(F.dualY j).2),
-    zmono2_smul,zmono2_smul]
+    k6w C (F.k5e j)*(k6w C (F.k5e j)^k₁*k6w C (F.k5g j)^k₂)
+   rw[hz_eq, ←k6B,hexp,
+    k6x C (F.pair ((a:ℤ),(b:ℤ)) j.castSucc*(F.k5e j).1,
+     F.pair ((a:ℤ),(b:ℤ)) j.castSucc*(F.k5e j).2)
+     (F.pair ((a:ℤ),(b:ℤ)) j.succ*(F.k5g j).1,
+     F.pair ((a:ℤ),(b:ℤ)) j.succ*(F.k5g j).2),
+    k6D,k6D]
    have hk1:F.pair ((a:ℤ),(b:ℤ)) j.castSucc=1+(k₁:ℤ):=by omega
    have hk2:F.pair ((a:ℤ),(b:ℤ)) j.succ=(k₂:ℤ):=by omega
    rw[hk1,hk2,zpow_natCast,zpow_add₀ (by
@@ -2656,17 +2656,17 @@ theorem hjChart_quotient_x_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
   intro q
   obtain⟨z,rfl⟩:=Ideal.Quotient.mk_surjective q
   suffices ∀(v:FractionRing (PowerSeries (PowerSeries C)))
-    (hv:v∈hjChart C F j), ∃P:Polynomial C,φ P=mk ⟨v,hv⟩ by
+    (hv:v∈k5x C F j), ∃P:Polynomial C,φ P=mk ⟨v,hv⟩ by
    exact this z.1 z.2
   intro v hv
   induction hv using Algebra.adjoin_induction with
   | mem x hx=>
    rcases hx with ⟨f,hf,rfl⟩ | (rfl | rfl)
    · let c:C:=PowerSeries.coeff 0 (PowerSeries.coeff 0 f)
-     let f₀:CyclicQuotientRing C n q:=
-      ⟨f,hf⟩-algebraMap C (CyclicQuotientRing C n q) c
-     have hf₀_max:f₀∈IsLocalRing.maximalIdeal (CyclicQuotientRing C n q):=by
-      rw[CyclicQuotientRing.mem_maximalIdeal_iff]
+     let f₀:k4V C n q:=
+      ⟨f,hf⟩-algebraMap C (k4V C n q) c
+     have hf₀_max:f₀∈IsLocalRing.maximalIdeal (k4V C n q):=by
+      rw[k4V.mem_maximalIdeal_iff]
       change PowerSeries.coeff 0 (PowerSeries.coeff 0
        (f-algebraMap C (PowerSeries (PowerSeries C)) c))=0
       have hmap:algebraMap C (PowerSeries (PowerSeries C)) c =
@@ -2707,38 +2707,38 @@ theorem hjChart_quotient_x_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
    obtain⟨P₁,hP₁⟩:=ihx;obtain⟨P₂,hP₂⟩:=ihy
    refine⟨P₁*P₂, ?_⟩
    rw[map_mul,hP₁,hP₂, ←map_mul];rfl
- have hR_le_val:hjChart C F j≤weightedValSubalgebra C w hw1 hw2:=by
-  rw[hjChart,Algebra.adjoin_le_iff]
+ have hR_le_val:k5x C F j≤k6v C w hw1 hw2:=by
+  rw[k5x,Algebra.adjoin_le_iff]
   rintro z (⟨f,_,rfl⟩ | (rfl | rfl))
   · change ∃f' g':PowerSeries (PowerSeries C),g'≠0 ∧
      algebraMap (PowerSeries (PowerSeries C)) _ f =
       algebraMap (PowerSeries (PowerSeries C)) _ f'/algebraMap (PowerSeries (PowerSeries C)) _ g' ∧
-     (f'=0∨weightedOrd w g'≤weightedOrd w f')
+     (f'=0∨k6r w g'≤k6r w f')
     refine⟨f,1,one_ne_zero,by simp, ?_⟩
     by_cases hf:f=0
     · exact Or.inl hf
     · right
-      have h1:weightedOrd w (1:PowerSeries (PowerSeries C))=0:=by
+      have h1:k6r w (1:PowerSeries (PowerSeries C))=0:=by
        apply le_antisymm
-       · simpa using weightedOrd_le_of_coeff_ne_zero w (by simp:
+       · simpa using k6s w (by simp:
           PowerSeries.coeff 0 (PowerSeries.coeff 0 (1:PowerSeries (PowerSeries C)))≠0)
        · exact Nat.zero_le _
       omega
-  · apply zmono2_mem_weightedValSubalgebra C w hw1 hw2
-    have hmp:=F.mul_pair (F.dualX_mem j) j.castSucc
-    rw[F.pair_dualX_left hn j,mul_one] at hmp
-    change (n:ℤ)=(F.dualX j).1*(w.1:ℤ)+(F.dualX j).2*(w.2:ℤ) at hmp
+  · apply k6A C w hw1 hw2
+    have hmp:=F.mul_pair (F.k5f j) j.castSucc
+    rw[F.k5R hn j,mul_one] at hmp
+    change (n:ℤ)=(F.k5e j).1*(w.1:ℤ)+(F.k5e j).2*(w.2:ℤ) at hmp
     omega
-  · apply zmono2_mem_weightedValSubalgebra C w hw1 hw2
-    have hmp:=F.mul_pair (F.dualY_mem j) j.castSucc
-    rw[F.pair_dualY_left hn j,mul_zero] at hmp
-    change 0=(F.dualY j).1*(w.1:ℤ)+(F.dualY j).2*(w.2:ℤ) at hmp
+  · apply k6A C w hw1 hw2
+    have hmp:=F.mul_pair (F.k5h j) j.castSucc
+    rw[F.k5T hn j,mul_zero] at hmp
+    change 0=(F.k5g j).1*(w.1:ℤ)+(F.k5g j).2*(w.2:ℤ) at hmp
     linarith
- have hxj_pos:HasPosWeightedVal C w xj.1:=by
-  apply zmono2_hasPosWeightedVal C w
-  have hmp:=F.mul_pair (F.dualX_mem j) j.castSucc
-  rw[F.pair_dualX_left hn j,mul_one] at hmp
-  change (n:ℤ)=(F.dualX j).1*(w.1:ℤ)+(F.dualX j).2*(w.2:ℤ) at hmp
+ have hxj_pos:k4X C w xj.1:=by
+  apply k6z C w
+  have hmp:=F.mul_pair (F.k5f j) j.castSucc
+  rw[F.k5R hn j,mul_one] at hmp
+  change (n:ℤ)=(F.k5e j).1*(w.1:ℤ)+(F.k5e j).2*(w.2:ℤ) at hmp
   omega
  have hφ_inj:Function.Injective φ:=by
   rw[injective_iff_map_eq_zero]
@@ -2747,29 +2747,29 @@ theorem hjChart_quotient_x_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
   simp only[φ,RingHom.comp_apply,AlgHom.toRingHom_eq_coe,RingHom.coe_coe,
    mk,Ideal.Quotient.eq_zero_iff_mem,Ideal.mem_span_singleton] at hP
   obtain⟨r,hr⟩:=hP
-  have hval_pos:HasPosWeightedVal C w ((Polynomial.aeval yj P:R).1):=by
+  have hval_pos:k4X C w ((Polynomial.aeval yj P:R).1):=by
    have heq:(Polynomial.aeval yj P:R).1=xj.1*r.1:=congr_arg Subtype.val hr
    rw[heq]
-   exact hasPosWeightedVal_mul_of_mem C w hw1 hw2 hxj_pos (hR_le_val r.2)
+   exact k5o C w hw1 hw2 hxj_pos (hR_le_val r.2)
   rcases hval_pos with ⟨f,g,hg0,hfg_eq,hord_lt⟩
   let D:ℕ:=P.natDegree
   let S:PowerSeries (PowerSeries C):=
    ∑d∈Finset.range (D+1),
-    PowerSeries.C (PowerSeries.C (P.coeff d))*mono2 C (d*w.2) ((D-d)*w.1)
-  have hS_eq:algebraMap (PowerSeries (PowerSeries C)) _ (mono2 C 0 (D*w.1)) *
+    PowerSeries.C (PowerSeries.C (P.coeff d))*k5N C (d*w.2) ((D-d)*w.1)
+  have hS_eq:algebraMap (PowerSeries (PowerSeries C)) _ (k5N C 0 (D*w.1)) *
     (Polynomial.aeval yj P:R).1 =
     algebraMap (PowerSeries (PowerSeries C)) _ S:=by
    have haeval_val:(Polynomial.aeval yj P:R).1 =
      ∑d∈Finset.range (D+1),
       algebraMap C (FractionRing (PowerSeries (PowerSeries C))) (P.coeff d) *
-       (zmono2 C (F.dualY j))^d:=by
+       (k6w C (F.k5g j))^d:=by
     have h1:Polynomial.aeval yj P =
       ∑d∈Finset.range (D+1),
        algebraMap C R (P.coeff d)*yj^d:=by
      rw[Polynomial.aeval_eq_sum_range' (Nat.lt_succ_self D)]
      refine Finset.sum_congr rfl fun d _=>by rw[Algebra.smul_def]
     rw[h1]
-    change (hjChart C F j).val (∑d∈Finset.range (D+1),algebraMap C R (P.coeff d)*yj^d)=_
+    change (k5x C F j).val (∑d∈Finset.range (D+1),algebraMap C R (P.coeff d)*yj^d)=_
     rw[map_sum]
     refine Finset.sum_congr rfl fun d _=>rfl
    rw[haeval_val,Finset.mul_sum,map_sum]
@@ -2784,12 +2784,12 @@ theorem hjChart_quotient_x_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
      simp[PowerSeries.algebraMap_apply,PowerSeries.C_eq_algebraMap]
     rw[hc, ←IsScalarTower.algebraMap_apply]
    rw[hC_map]
-   rw[←mul_assoc,mul_comm (algebraMap (PowerSeries (PowerSeries C)) _ (mono2 C 0 (D*w.1))),
+   rw[←mul_assoc,mul_comm (algebraMap (PowerSeries (PowerSeries C)) _ (k5N C 0 (D*w.1))),
     mul_assoc]
    congr 1
-   rw[←zmono2_natCast, ←zmono2_natCast, ←zpow_natCast, ←zmono2_smul, ←zmono2_add]
+   rw[←k6B, ←k6B, ←zpow_natCast, ←k6D, ←k6x]
    congr 1
-   dsimp only[HJFan.dualY]
+   dsimp only[k4W.k5g]
    ext
    · change (0:ℤ)+(d:ℤ)*((w.2:ℕ):ℤ)=((d*w.2:ℕ):ℤ)
      push_cast;ring
@@ -2799,11 +2799,11 @@ theorem hjChart_quotient_x_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
    simp only[S,map_sum]
    rw[Finset.sum_eq_single D]
    · rw[Nat.sub_self,zero_mul]
-     rw[PowerSeries.coeff_C_mul,PowerSeries.coeff_C_mul,coeff_mono2_eq]
+     rw[PowerSeries.coeff_C_mul,PowerSeries.coeff_C_mul,k48]
      simp only[and_self, ↓reduceIte,mul_one];rfl
    · intro d hd hdne
      have hd_lt:d<D:=by have:=Finset.mem_range.mp hd;omega
-     rw[PowerSeries.coeff_C_mul,PowerSeries.coeff_C_mul,coeff_mono2_eq]
+     rw[PowerSeries.coeff_C_mul,PowerSeries.coeff_C_mul,k48]
      have hne_a:D*w.2≠d*w.2:=by nlinarith
      simp[hne_a]
    · intro hnot;exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self D)) hnot
@@ -2812,12 +2812,12 @@ theorem hjChart_quotient_x_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
    have h:=congr_arg (fun s=>PowerSeries.coeff (D*w.2) (PowerSeries.coeff 0 s)) h0
    rw[hS_coeff,map_zero,map_zero] at h
    exact(Polynomial.leadingCoeff_ne_zero.mpr hP0) h
-  have hS_ord:weightedOrd w S≤D*w.1*w.2:=by
-   have hle:=weightedOrd_le_of_coeff_ne_zero w
+  have hS_ord:k6r w S≤D*w.1*w.2:=by
+   have hle:=k6s w
     (by rw[hS_coeff];exact Polynomial.leadingCoeff_ne_zero.mpr hP0)
-   calc weightedOrd w S≤(D*w.2)*w.1+0*w.2:=hle
+   calc k6r w S≤(D*w.2)*w.1+0*w.2:=hle
     _=D*w.1*w.2:=by ring
-  have hSg_eq:S*g=mono2 C 0 (D*w.1)*f:=by
+  have hSg_eq:S*g=k5N C 0 (D*w.1)*f:=by
    apply IsFractionRing.injective (PowerSeries (PowerSeries C))
     (FractionRing (PowerSeries (PowerSeries C)))
    rw[map_mul,map_mul, ←hS_eq,hfg_eq]
@@ -2832,25 +2832,25 @@ theorem hjChart_quotient_x_equiv_poly(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
      intro hf0
      rw[hf0,mul_zero] at hSg_eq
      exact(mul_ne_zero hS_ne0 hg0) hSg_eq
-    have hord_eq:=congr_arg (weightedOrd w) hSg_eq
-    rw[weightedOrd_mul (by omega:1≤w.1) (by omega:1≤w.2) hS_ne0 hg0,
-     weightedOrd_mul (by omega:1≤w.1) (by omega:1≤w.2) (mono2_ne_zero C 0 (D*w.1)) hf0,
-     weightedOrd_mono2] at hord_eq
+    have hord_eq:=congr_arg (k6r w) hSg_eq
+    rw[k6u (by omega:1≤w.1) (by omega:1≤w.2) hS_ne0 hg0,
+     k6u (by omega:1≤w.1) (by omega:1≤w.2) (k5P C 0 (D*w.1)) hf0,
+     k6t] at hord_eq
     simp only[zero_mul,zero_add] at hord_eq
     omega
  exact⟨(RingEquiv.ofBijective φ ⟨hφ_inj,hφ_surj⟩).symm⟩
-theorem hjChart_isSmoothLocal2D_over_maximalIdeal(C:Type*)[Field C]{n q:ℕ}
-  (F:HJFan n q)(hn:0<n)(j:Fin (F.r+1))
-  (Q:Ideal (hjChart C F j))[Q.IsMaximal]
-  (hover:∀f:CyclicQuotientRing C n q,
-   f∈IsLocalRing.maximalIdeal (CyclicQuotientRing C n q) →
+theorem k5z(C:Type*)[Field C]{n q:ℕ}
+  (F:k4W n q)(hn:0<n)(j:Fin (F.r+1))
+  (Q:Ideal (k5x C F j))[Q.IsMaximal]
+  (hover:∀f:k4V C n q,
+   f∈IsLocalRing.maximalIdeal (k4V C n q) →
    (⟨algebraMap (PowerSeries (PowerSeries C)) _ f.1,
-    Algebra.subset_adjoin (Or.inl ⟨f.1,f.2,rfl⟩)⟩:hjChart C F j)∈Q):
-  LocalSurface2D7000.IsSmoothLocal2D (Localization.AtPrime Q):=by
- have:IsNoetherianRing (hjChart C F j):=hjChart_isNoetherianRing C F hn j
- let xj:hjChart C F j:=⟨zmono2 C (F.dualX j),Algebra.subset_adjoin (Or.inr (by simp))⟩
- let yj:hjChart C F j:=⟨zmono2 C (F.dualY j),Algebra.subset_adjoin (Or.inr (by simp))⟩
- have hzmono_ne:∀m:ℤ×ℤ,zmono2 C m≠0:=fun m=>by
+    Algebra.subset_adjoin (Or.inl ⟨f.1,f.2,rfl⟩)⟩:k5x C F j)∈Q):
+  k4t.k4s (Localization.AtPrime Q):=by
+ have:IsNoetherianRing (k5x C F j):=k5y C F hn j
+ let xj:k5x C F j:=⟨k6w C (F.k5e j),Algebra.subset_adjoin (Or.inr (by simp))⟩
+ let yj:k5x C F j:=⟨k6w C (F.k5g j),Algebra.subset_adjoin (Or.inr (by simp))⟩
+ have hzmono_ne:∀m:ℤ×ℤ,k6w C m≠0:=fun m=>by
   have hu:algebraMap (PowerSeries (PowerSeries C))
     (FractionRing (PowerSeries (PowerSeries C)))
     (PowerSeries.C (PowerSeries.X:PowerSeries C))≠0:=by
@@ -2861,68 +2861,68 @@ theorem hjChart_isSmoothLocal2D_over_maximalIdeal(C:Type*)[Field C]{n q:ℕ}
     (PowerSeries.X:PowerSeries (PowerSeries C))≠0:=
    (map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr PowerSeries.X_ne_zero
   exact mul_ne_zero (zpow_ne_zero _ hu) (zpow_ne_zero _ hv)
- have hxj_ne:xj≠0:=fun h=>hzmono_ne (F.dualX j) (congr_arg Subtype.val h)
- have hyj_ne:yj≠0:=fun h=>hzmono_ne (F.dualY j) (congr_arg Subtype.val h)
+ have hxj_ne:xj≠0:=fun h=>hzmono_ne (F.k5e j) (congr_arg Subtype.val h)
+ have hyj_ne:yj≠0:=fun h=>hzmono_ne (F.k5g j) (congr_arg Subtype.val h)
  have hun_Q:xj^(F.ray j.castSucc).1*yj^(F.ray j.succ).1∈Q:=by
-  have hmem:=hover ⟨mono2 C n 0,mono2_mem_cyclicQuotientRing (by simp)⟩
-   ((CyclicQuotientRing.mem_maximalIdeal_iff C n q _).mpr (by
-    change PowerSeries.coeff 0 (PowerSeries.coeff 0 (mono2 C n 0))=0
-    rw[coeff_mono2_eq];simp[show(0:ℕ)≠n by omega]))
+  have hmem:=hover ⟨k5N C n 0,k5O (by simp)⟩
+   ((k4V.mem_maximalIdeal_iff C n q _).mpr (by
+    change PowerSeries.coeff 0 (PowerSeries.coeff 0 (k5N C n 0))=0
+    rw[k48];simp[show(0:ℕ)≠n by omega]))
   convert hmem using 1
   apply Subtype.ext
-  change zmono2 C (F.dualX j)^(F.ray j.castSucc).1 *
-    zmono2 C (F.dualY j)^(F.ray j.succ).1 =
-   algebraMap (PowerSeries (PowerSeries C)) _ (mono2 C n 0)
-  rw[←zmono2_natCast]
+  change k6w C (F.k5e j)^(F.ray j.castSucc).1 *
+    k6w C (F.k5g j)^(F.ray j.succ).1 =
+   algebraMap (PowerSeries (PowerSeries C)) _ (k5N C n 0)
+  rw[←k6B]
   simp only[Nat.cast_zero]
-  have hm:HJFan.InDualLattice n q ((n:ℤ),0):=⟨1,by ring⟩
-  have hexp:=F.expand_in_chart hn hm j
+  have hm:k4W.k4Z n q ((n:ℤ),0):=⟨1,by ring⟩
+  have hexp:=F.k5n hn hm j
   have hp1:F.pair ((n:ℤ),0) j.castSucc=((F.ray j.castSucc).1:ℤ):=by
    apply mul_left_cancel₀ (show(n:ℤ)≠0 by omega)
    rw[F.mul_pair hm j.castSucc]
-   simp[dot2,HJFan.rayZ]
+   simp[k5d,k4W.k6d]
   have hp2:F.pair ((n:ℤ),0) j.succ=((F.ray j.succ).1:ℤ):=by
    apply mul_left_cancel₀ (show(n:ℤ)≠0 by omega)
    rw[F.mul_pair hm j.succ]
-   simp[dot2,HJFan.rayZ]
+   simp[k5d,k4W.k6d]
   rw[hexp,hp1,hp2,
-   zmono2_add C (((F.ray j.castSucc).1:ℤ)*(F.dualX j).1,
-    ((F.ray j.castSucc).1:ℤ)*(F.dualX j).2)
-    (((F.ray j.succ).1:ℤ)*(F.dualY j).1,
-    ((F.ray j.succ).1:ℤ)*(F.dualY j).2),
-   zmono2_smul,zmono2_smul,zpow_natCast,zpow_natCast]
+   k6x C (((F.ray j.castSucc).1:ℤ)*(F.k5e j).1,
+    ((F.ray j.castSucc).1:ℤ)*(F.k5e j).2)
+    (((F.ray j.succ).1:ℤ)*(F.k5g j).1,
+    ((F.ray j.succ).1:ℤ)*(F.k5g j).2),
+   k6D,k6D,zpow_natCast,zpow_natCast]
  have hvn_Q:xj^(F.ray j.castSucc).2*yj^(F.ray j.succ).2∈Q:=by
-  have hmem:=hover ⟨mono2 C 0 n,mono2_mem_cyclicQuotientRing (by simp)⟩
-   ((CyclicQuotientRing.mem_maximalIdeal_iff C n q _).mpr (by
-    change PowerSeries.coeff 0 (PowerSeries.coeff 0 (mono2 C 0 n))=0
-    rw[coeff_mono2_eq];simp[show(0:ℕ)≠n by omega]))
+  have hmem:=hover ⟨k5N C 0 n,k5O (by simp)⟩
+   ((k4V.mem_maximalIdeal_iff C n q _).mpr (by
+    change PowerSeries.coeff 0 (PowerSeries.coeff 0 (k5N C 0 n))=0
+    rw[k48];simp[show(0:ℕ)≠n by omega]))
   convert hmem using 1
   apply Subtype.ext
-  change zmono2 C (F.dualX j)^(F.ray j.castSucc).2 *
-    zmono2 C (F.dualY j)^(F.ray j.succ).2 =
-   algebraMap (PowerSeries (PowerSeries C)) _ (mono2 C 0 n)
-  rw[←zmono2_natCast]
+  change k6w C (F.k5e j)^(F.ray j.castSucc).2 *
+    k6w C (F.k5g j)^(F.ray j.succ).2 =
+   algebraMap (PowerSeries (PowerSeries C)) _ (k5N C 0 n)
+  rw[←k6B]
   simp only[Nat.cast_zero]
-  have hm:HJFan.InDualLattice n q (0,(n:ℤ)):=⟨(q:ℤ),by ring⟩
-  have hexp:=F.expand_in_chart hn hm j
+  have hm:k4W.k4Z n q (0,(n:ℤ)):=⟨(q:ℤ),by ring⟩
+  have hexp:=F.k5n hn hm j
   have hp1:F.pair (0,(n:ℤ)) j.castSucc=((F.ray j.castSucc).2:ℤ):=by
    apply mul_left_cancel₀ (show(n:ℤ)≠0 by omega)
    rw[F.mul_pair hm j.castSucc]
-   simp[dot2,HJFan.rayZ]
+   simp[k5d,k4W.k6d]
   have hp2:F.pair (0,(n:ℤ)) j.succ=((F.ray j.succ).2:ℤ):=by
    apply mul_left_cancel₀ (show(n:ℤ)≠0 by omega)
    rw[F.mul_pair hm j.succ]
-   simp[dot2,HJFan.rayZ]
+   simp[k5d,k4W.k6d]
   rw[hexp,hp1,hp2,
-   zmono2_add C (((F.ray j.castSucc).2:ℤ)*(F.dualX j).1,
-    ((F.ray j.castSucc).2:ℤ)*(F.dualX j).2)
-    (((F.ray j.succ).2:ℤ)*(F.dualY j).1,
-    ((F.ray j.succ).2:ℤ)*(F.dualY j).2),
-   zmono2_smul,zmono2_smul,zpow_natCast,zpow_natCast]
+   k6x C (((F.ray j.castSucc).2:ℤ)*(F.k5e j).1,
+    ((F.ray j.castSucc).2:ℤ)*(F.k5e j).2)
+    (((F.ray j.succ).2:ℤ)*(F.k5g j).1,
+    ((F.ray j.succ).2:ℤ)*(F.k5g j).2),
+   k6D,k6D,zpow_natCast,zpow_natCast]
  by_cases hjr:j.1<F.r
  · by_cases hyQ:yj∈Q
-   · obtain⟨e⟩:=hjChart_quotient_y_equiv_poly C F hn j hjr
-     exact isSmoothLocal2D_atPrime_of_quotient_poly yj hyj_ne Q hyQ e
+   · obtain⟨e⟩:=k5B C F hn j hjr
+     exact k5L yj hyj_ne Q hyQ e
    · have hx_pow:xj^(F.ray j.castSucc).1∈Q:=by
       rcases Ideal.IsPrime.mem_or_mem inferInstance hun_Q with h1 | h2
       · exact h1
@@ -2931,30 +2931,30 @@ theorem hjChart_isSmoothLocal2D_over_maximalIdeal(C:Type*)[Field C]{n q:ℕ}
       by_contra h0
       have h01:(F.ray j.castSucc).1=0:=by
        have hidx:j.castSucc=⟨0,by omega⟩:=Fin.ext (by change j.1=0;omega)
-       rw[hidx,F.hray0]
+       rw[hidx,F.k5E]
       rw[h01,pow_zero] at hx_pow
       exact Ideal.IsPrime.ne_top inferInstance (Ideal.eq_top_of_isUnit_mem Q hx_pow isUnit_one)
      have hxQ:xj∈Q:=Ideal.IsPrime.mem_of_pow_mem inferInstance _ hx_pow
-     obtain⟨e⟩:=hjChart_quotient_x_equiv_poly C F hn j hj0
-     exact isSmoothLocal2D_atPrime_of_quotient_poly xj hxj_ne Q hxQ e
+     obtain⟨e⟩:=k5A C F hn j hj0
+     exact k5L xj hxj_ne Q hxQ e
  · have hj_eq:j.1=F.r:=by omega
-   have hj0:0<j.1:=by have:=F.hr_pos;omega
+   have hj0:0<j.1:=by have:=F.k5D;omega
    have hr2:(F.ray j.succ).2=0:=by
     have:j.succ=⟨F.r+1,by omega⟩:=by ext;simp[hj_eq]
-    rw[this,F.hray_last]
+    rw[this,F.k5G]
    rw[hr2,pow_zero,mul_one] at hvn_Q
    have hxQ:xj∈Q:=Ideal.IsPrime.mem_of_pow_mem inferInstance _ hvn_Q
-   obtain⟨e⟩:=hjChart_quotient_x_equiv_poly C F hn j hj0
-   exact isSmoothLocal2D_atPrime_of_quotient_poly xj hxj_ne Q hxQ e
-noncomputable def hjBlowupChart(C:Type*)[Field C]{n q:ℕ}(F:HJFan n q)
+   obtain⟨e⟩:=k5A C F hn j hj0
+   exact k5L xj hxj_ne Q hxQ e
+noncomputable def k5s(C:Type*)[Field C]{n q:ℕ}(F:k4W n q)
   (idx:Fin (F.r+1)×Fin 3):
   Subalgebra C (FractionRing (PowerSeries (PowerSeries C))):=
  Algebra.adjoin C
   ((algebraMap (PowerSeries (PowerSeries C)) (FractionRing (PowerSeries (PowerSeries C))) ''
-    (CyclicQuotientRing C n q:Set _)) ∪
+    (k4V C n q:Set _)) ∪
    Set.range (fun idx':Fin (F.r+1)×Fin 3=>
-    zmono2 C (hjBlowupExps F idx')*(zmono2 C (hjBlowupExps F idx))⁻¹))
-noncomputable def ringEquiv_localization_of_away
+    k6w C (k5t F idx')*(k6w C (k5t F idx))⁻¹))
+noncomputable def k6j
   {R U:Type*} [CommRing R][CommRing U]
   (ι:R →+* U)(hι_inj:Function.Injective ι)
   (sR:R)(hs_unit:IsUnit (ι sR))
@@ -3053,32 +3053,32 @@ noncomputable def ringEquiv_localization_of_away
     right_inv:=hφψ
     map_mul':=map_mul φ
     map_add':=map_add φ }
-theorem blowupChart_isSmoothLocal2D_over_maximalIdeal(C:Type*)[Field C]{n q:ℕ}
-  (F:HJFan n q)(hn:0<n)(idx:Fin (F.r+1)×Fin 3)
-  (Q:Ideal (hjBlowupChart C F idx))[Q.IsMaximal]
-  (hover:∀f:CyclicQuotientRing C n q,
-   f∈IsLocalRing.maximalIdeal (CyclicQuotientRing C n q) →
+theorem k44(C:Type*)[Field C]{n q:ℕ}
+  (F:k4W n q)(hn:0<n)(idx:Fin (F.r+1)×Fin 3)
+  (Q:Ideal (k5s C F idx))[Q.IsMaximal]
+  (hover:∀f:k4V C n q,
+   f∈IsLocalRing.maximalIdeal (k4V C n q) →
    (⟨algebraMap (PowerSeries (PowerSeries C)) _ f.1,
-    Algebra.subset_adjoin (Or.inl ⟨f.1,f.2,rfl⟩)⟩:hjBlowupChart C F idx)∈Q):
-  LocalSurface2D7000.IsSmoothLocal2D (Localization.AtPrime Q):=by
- obtain⟨j,hUh_eq⟩:=blowupChart_eq_adjoin_inv_hjChart C F hn idx
+    Algebra.subset_adjoin (Or.inl ⟨f.1,f.2,rfl⟩)⟩:k5s C F idx)∈Q):
+  k4t.k4s (Localization.AtPrime Q):=by
+ obtain⟨j,hUh_eq⟩:=k43 C F hn idx
  let s:FractionRing (PowerSeries (PowerSeries C)):=
-  zmono2 C (hjBlowupExps F idx)*(zmono2 C (F.vertex j))⁻¹
- have hUh_eq':hjBlowupChart C F idx=Algebra.adjoin C ((hjChart C F j:Set _) ∪ {s⁻¹}):=hUh_eq
- have hs_mem_R:s∈hjChart C F j:=by
-  rw[←blowupChart_vertex_eq_hjChart C F hn j]
+  k6w C (k5t F idx)*(k6w C (F.vertex j))⁻¹
+ have hUh_eq':k5s C F idx=Algebra.adjoin C ((k5x C F j:Set _) ∪ {s⁻¹}):=hUh_eq
+ have hs_mem_R:s∈k5x C F j:=by
+  rw[←k45 C F hn j]
   exact Algebra.subset_adjoin (Or.inr ⟨idx,rfl⟩)
- let sR:hjChart C F j:=⟨s,hs_mem_R⟩
- have hR_le:hjChart C F j≤hjBlowupChart C F idx:=by
+ let sR:k5x C F j:=⟨s,hs_mem_R⟩
+ have hR_le:k5x C F j≤k5s C F idx:=by
   rw[hUh_eq']
   exact fun x hx=>Algebra.subset_adjoin (Or.inl hx)
- have hsinv_mem:s⁻¹∈hjBlowupChart C F idx:=by
+ have hsinv_mem:s⁻¹∈k5s C F idx:=by
   rw[hUh_eq']
   exact Algebra.subset_adjoin (Or.inr rfl)
- let ι:hjChart C F j →+* hjBlowupChart C F idx:=(Subalgebra.inclusion hR_le).toRingHom
- have hι_inj:Function.Injective ι:=fun _ _ h=>Subtype.ext (congr_arg (hjBlowupChart C F idx).val h)
+ let ι:k5x C F j →+* k5s C F idx:=(Subalgebra.inclusion hR_le).toRingHom
+ have hι_inj:Function.Injective ι:=fun _ _ h=>Subtype.ext (congr_arg (k5s C F idx).val h)
  have hs_ne0:s≠0:=by
-  have hz0:∀m:ℤ×ℤ,zmono2 C m≠0:=fun m=>by
+  have hz0:∀m:ℤ×ℤ,k6w C m≠0:=fun m=>by
    have hu:algebraMap (PowerSeries (PowerSeries C))
      (FractionRing (PowerSeries (PowerSeries C)))
      (PowerSeries.C (PowerSeries.X:PowerSeries C))≠0:=by
@@ -3094,12 +3094,12 @@ theorem blowupChart_isSmoothLocal2D_over_maximalIdeal(C:Type*)[Field C]{n q:ℕ}
   refine isUnit_iff_exists_inv.mpr ⟨⟨s⁻¹,hsinv_mem⟩, ?_⟩
   apply Subtype.ext
   exact mul_inv_cancel₀ hs_ne0
- have hsurj_pow:∀z:hjBlowupChart C F idx, ∃(r:hjChart C F j) (k:ℕ),z*(ι sR)^k=ι r:=by
+ have hsurj_pow:∀z:k5s C F idx, ∃(r:k5x C F j) (k:ℕ),z*(ι sR)^k=ι r:=by
   intro z
-  have hz:z.1∈Algebra.adjoin C ((hjChart C F j:Set _) ∪ {s⁻¹}):=hUh_eq' ▸ z.2
+  have hz:z.1∈Algebra.adjoin C ((k5x C F j:Set _) ∪ {s⁻¹}):=hUh_eq' ▸ z.2
   suffices ∀(w:FractionRing (PowerSeries (PowerSeries C)))
-    (hw:w∈Algebra.adjoin C ((hjChart C F j:Set _) ∪ {s⁻¹})),
-    ∃(r:hjChart C F j) (k:ℕ),w*s^k=r.1 by
+    (hw:w∈Algebra.adjoin C ((k5x C F j:Set _) ∪ {s⁻¹})),
+    ∃(r:k5x C F j) (k:ℕ),w*s^k=r.1 by
    obtain⟨r,k,hrk⟩:=this z.1 hz
    refine⟨r,k, ?_⟩
    apply Subtype.ext
@@ -3111,7 +3111,7 @@ theorem blowupChart_isSmoothLocal2D_over_maximalIdeal(C:Type*)[Field C]{n q:ℕ}
    · exact⟨⟨x,hxR⟩,0,by simp⟩
    · exact⟨1,1,by simp[inv_mul_cancel₀ hs_ne0]⟩
   | algebraMap c=>
-   exact⟨algebraMap C (hjChart C F j) c,0,by simp⟩
+   exact⟨algebraMap C (k5x C F j) c,0,by simp⟩
   | add x y _ _ ihx ihy=>
    obtain⟨r₁,k₁,h₁⟩:=ihx
    obtain⟨r₂,k₂,h₂⟩:=ihy
@@ -3126,74 +3126,74 @@ theorem blowupChart_isSmoothLocal2D_over_maximalIdeal(C:Type*)[Field C]{n q:ℕ}
    rw[pow_add]
    calc x*y*(s^k₁*s^k₂)=(x*s^k₁)*(y*s^k₂):=by ring
     _=r₁.1*r₂.1:=by rw[h₁,h₂]
- let Q':Ideal (hjChart C F j):=Q.comap ι
+ let Q':Ideal (k5x C F j):=Q.comap ι
  have hQ'_prime:Q'.IsPrime:=Ideal.IsPrime.comap ι
  have hsR_not_Q':sR∉Q':=by
   intro hmem
   exact(Ideal.IsMaximal.ne_top inferInstance) (Ideal.eq_top_of_isUnit_mem Q hmem hs_unit_Uh)
- have hover':∀f:CyclicQuotientRing C n q,
-   f∈IsLocalRing.maximalIdeal (CyclicQuotientRing C n q) →
+ have hover':∀f:k4V C n q,
+   f∈IsLocalRing.maximalIdeal (k4V C n q) →
    (⟨algebraMap (PowerSeries (PowerSeries C)) _ f.1,
-    Algebra.subset_adjoin (Or.inl ⟨f.1,f.2,rfl⟩)⟩:hjChart C F j)∈Q':=
+    Algebra.subset_adjoin (Or.inl ⟨f.1,f.2,rfl⟩)⟩:k5x C F j)∈Q':=
   fun f hf=>hover f hf
  have hQ'_max:Q'.IsMaximal:=by
-  let xj:hjChart C F j:=⟨zmono2 C (F.dualX j),Algebra.subset_adjoin (Or.inr (by simp))⟩
-  let yj:hjChart C F j:=⟨zmono2 C (F.dualY j),Algebra.subset_adjoin (Or.inr (by simp))⟩
+  let xj:k5x C F j:=⟨k6w C (F.k5e j),Algebra.subset_adjoin (Or.inr (by simp))⟩
+  let yj:k5x C F j:=⟨k6w C (F.k5g j),Algebra.subset_adjoin (Or.inr (by simp))⟩
   have hun_Q':xj^(F.ray j.castSucc).1*yj^(F.ray j.succ).1∈Q':=by
-   have hmem:=hover' ⟨mono2 C n 0,mono2_mem_cyclicQuotientRing (by simp)⟩
-    ((CyclicQuotientRing.mem_maximalIdeal_iff C n q _).mpr (by
-     change PowerSeries.coeff 0 (PowerSeries.coeff 0 (mono2 C n 0))=0
-     rw[coeff_mono2_eq];simp[show(0:ℕ)≠n by omega]))
+   have hmem:=hover' ⟨k5N C n 0,k5O (by simp)⟩
+    ((k4V.mem_maximalIdeal_iff C n q _).mpr (by
+     change PowerSeries.coeff 0 (PowerSeries.coeff 0 (k5N C n 0))=0
+     rw[k48];simp[show(0:ℕ)≠n by omega]))
    convert hmem using 1
    apply Subtype.ext
-   change zmono2 C (F.dualX j)^(F.ray j.castSucc).1 *
-     zmono2 C (F.dualY j)^(F.ray j.succ).1 =
-    algebraMap (PowerSeries (PowerSeries C)) _ (mono2 C n 0)
-   rw[←zmono2_natCast];simp only[Nat.cast_zero]
-   have hm:HJFan.InDualLattice n q ((n:ℤ),0):=⟨1,by ring⟩
-   have hexp:=F.expand_in_chart hn hm j
+   change k6w C (F.k5e j)^(F.ray j.castSucc).1 *
+     k6w C (F.k5g j)^(F.ray j.succ).1 =
+    algebraMap (PowerSeries (PowerSeries C)) _ (k5N C n 0)
+   rw[←k6B];simp only[Nat.cast_zero]
+   have hm:k4W.k4Z n q ((n:ℤ),0):=⟨1,by ring⟩
+   have hexp:=F.k5n hn hm j
    have hp1:F.pair ((n:ℤ),0) j.castSucc=((F.ray j.castSucc).1:ℤ):=by
     apply mul_left_cancel₀ (show(n:ℤ)≠0 by omega)
-    rw[F.mul_pair hm j.castSucc];simp[dot2,HJFan.rayZ]
+    rw[F.mul_pair hm j.castSucc];simp[k5d,k4W.k6d]
    have hp2:F.pair ((n:ℤ),0) j.succ=((F.ray j.succ).1:ℤ):=by
     apply mul_left_cancel₀ (show(n:ℤ)≠0 by omega)
-    rw[F.mul_pair hm j.succ];simp[dot2,HJFan.rayZ]
+    rw[F.mul_pair hm j.succ];simp[k5d,k4W.k6d]
    rw[hexp,hp1,hp2,
-    zmono2_add C (((F.ray j.castSucc).1:ℤ)*(F.dualX j).1,
-     ((F.ray j.castSucc).1:ℤ)*(F.dualX j).2)
-     (((F.ray j.succ).1:ℤ)*(F.dualY j).1,
-     ((F.ray j.succ).1:ℤ)*(F.dualY j).2),
-    zmono2_smul,zmono2_smul,zpow_natCast,zpow_natCast]
+    k6x C (((F.ray j.castSucc).1:ℤ)*(F.k5e j).1,
+     ((F.ray j.castSucc).1:ℤ)*(F.k5e j).2)
+     (((F.ray j.succ).1:ℤ)*(F.k5g j).1,
+     ((F.ray j.succ).1:ℤ)*(F.k5g j).2),
+    k6D,k6D,zpow_natCast,zpow_natCast]
   have hvn_Q':xj^(F.ray j.castSucc).2*yj^(F.ray j.succ).2∈Q':=by
-   have hmem:=hover' ⟨mono2 C 0 n,mono2_mem_cyclicQuotientRing (by simp)⟩
-    ((CyclicQuotientRing.mem_maximalIdeal_iff C n q _).mpr (by
-     change PowerSeries.coeff 0 (PowerSeries.coeff 0 (mono2 C 0 n))=0
-     rw[coeff_mono2_eq];simp[show(0:ℕ)≠n by omega]))
+   have hmem:=hover' ⟨k5N C 0 n,k5O (by simp)⟩
+    ((k4V.mem_maximalIdeal_iff C n q _).mpr (by
+     change PowerSeries.coeff 0 (PowerSeries.coeff 0 (k5N C 0 n))=0
+     rw[k48];simp[show(0:ℕ)≠n by omega]))
    convert hmem using 1
    apply Subtype.ext
-   change zmono2 C (F.dualX j)^(F.ray j.castSucc).2 *
-     zmono2 C (F.dualY j)^(F.ray j.succ).2 =
-    algebraMap (PowerSeries (PowerSeries C)) _ (mono2 C 0 n)
-   rw[←zmono2_natCast];simp only[Nat.cast_zero]
-   have hm:HJFan.InDualLattice n q (0,(n:ℤ)):=⟨(q:ℤ),by ring⟩
-   have hexp:=F.expand_in_chart hn hm j
+   change k6w C (F.k5e j)^(F.ray j.castSucc).2 *
+     k6w C (F.k5g j)^(F.ray j.succ).2 =
+    algebraMap (PowerSeries (PowerSeries C)) _ (k5N C 0 n)
+   rw[←k6B];simp only[Nat.cast_zero]
+   have hm:k4W.k4Z n q (0,(n:ℤ)):=⟨(q:ℤ),by ring⟩
+   have hexp:=F.k5n hn hm j
    have hp1:F.pair (0,(n:ℤ)) j.castSucc=((F.ray j.castSucc).2:ℤ):=by
     apply mul_left_cancel₀ (show(n:ℤ)≠0 by omega)
-    rw[F.mul_pair hm j.castSucc];simp[dot2,HJFan.rayZ]
+    rw[F.mul_pair hm j.castSucc];simp[k5d,k4W.k6d]
    have hp2:F.pair (0,(n:ℤ)) j.succ=((F.ray j.succ).2:ℤ):=by
     apply mul_left_cancel₀ (show(n:ℤ)≠0 by omega)
-    rw[F.mul_pair hm j.succ];simp[dot2,HJFan.rayZ]
+    rw[F.mul_pair hm j.succ];simp[k5d,k4W.k6d]
    rw[hexp,hp1,hp2,
-    zmono2_add C (((F.ray j.castSucc).2:ℤ)*(F.dualX j).1,
-     ((F.ray j.castSucc).2:ℤ)*(F.dualX j).2)
-     (((F.ray j.succ).2:ℤ)*(F.dualY j).1,
-     ((F.ray j.succ).2:ℤ)*(F.dualY j).2),
-    zmono2_smul,zmono2_smul,zpow_natCast,zpow_natCast]
-  have hex_quot:∃u₀:hjChart C F j,u₀∈Q' ∧
-    Nonempty ((hjChart C F j ⧸ Ideal.span ({u₀}:Set (hjChart C F j))) ≃+* Polynomial C):=by
+    k6x C (((F.ray j.castSucc).2:ℤ)*(F.k5e j).1,
+     ((F.ray j.castSucc).2:ℤ)*(F.k5e j).2)
+     (((F.ray j.succ).2:ℤ)*(F.k5g j).1,
+     ((F.ray j.succ).2:ℤ)*(F.k5g j).2),
+    k6D,k6D,zpow_natCast,zpow_natCast]
+  have hex_quot:∃u₀:k5x C F j,u₀∈Q' ∧
+    Nonempty ((k5x C F j ⧸ Ideal.span ({u₀}:Set (k5x C F j))) ≃+* Polynomial C):=by
    by_cases hjr:j.1<F.r
    · by_cases hyQ:yj∈Q'
-     · exact⟨yj,hyQ,hjChart_quotient_y_equiv_poly C F hn j hjr⟩
+     · exact⟨yj,hyQ,k5B C F hn j hjr⟩
      · have hx_pow:xj^(F.ray j.castSucc).1∈Q':=by
         rcases hQ'_prime.mem_or_mem hun_Q' with h1 | h2
         · exact h1
@@ -3202,22 +3202,22 @@ theorem blowupChart_isSmoothLocal2D_over_maximalIdeal(C:Type*)[Field C]{n q:ℕ}
         by_contra h0
         have h01:(F.ray j.castSucc).1=0:=by
          have hidx:j.castSucc=⟨0,by omega⟩:=Fin.ext (by change j.1=0;omega)
-         rw[hidx,F.hray0]
+         rw[hidx,F.k5E]
         rw[h01,pow_zero] at hx_pow
         exact hQ'_prime.ne_top (Ideal.eq_top_of_isUnit_mem Q' hx_pow isUnit_one)
-       exact⟨xj,hQ'_prime.mem_of_pow_mem _ hx_pow,hjChart_quotient_x_equiv_poly C F hn j hj0⟩
+       exact⟨xj,hQ'_prime.mem_of_pow_mem _ hx_pow,k5A C F hn j hj0⟩
    · have hj_eq:j.1=F.r:=by omega
-     have hj0:0<j.1:=by have:=F.hr_pos;omega
+     have hj0:0<j.1:=by have:=F.k5D;omega
      have hr2:(F.ray j.succ).2=0:=by
       have:j.succ=⟨F.r+1,by omega⟩:=by ext;simp[hj_eq]
-      rw[this,F.hray_last]
+      rw[this,F.k5G]
      rw[hr2,pow_zero,mul_one] at hvn_Q'
-     exact⟨xj,hQ'_prime.mem_of_pow_mem _ hvn_Q',hjChart_quotient_x_equiv_poly C F hn j hj0⟩
+     exact⟨xj,hQ'_prime.mem_of_pow_mem _ hvn_Q',k5A C F hn j hj0⟩
   obtain⟨u₀,hu₀Q',⟨e⟩⟩:=hex_quot
-  let π:hjChart C F j →+* Polynomial C:=
-   e.toRingHom.comp (Ideal.Quotient.mk (Ideal.span ({u₀}:Set (hjChart C F j))))
+  let π:k5x C F j →+* Polynomial C:=
+   e.toRingHom.comp (Ideal.Quotient.mk (Ideal.span ({u₀}:Set (k5x C F j))))
   have hπ_surj:Function.Surjective π:=e.surjective.comp Ideal.Quotient.mk_surjective
-  have hker_π:RingHom.ker π=Ideal.span ({u₀}:Set (hjChart C F j)):=by
+  have hker_π:RingHom.ker π=Ideal.span ({u₀}:Set (k5x C F j)):=by
    ext r
    simp only[RingHom.mem_ker,π,RingHom.comp_apply,RingEquiv.toRingHom_eq_coe,
     RingEquiv.coe_toRingHom,map_eq_zero_iff e e.injective,Ideal.Quotient.eq_zero_iff_mem]
@@ -3227,7 +3227,7 @@ theorem blowupChart_isSmoothLocal2D_over_maximalIdeal(C:Type*)[Field C]{n q:ℕ}
    simp only[Ideal.mem_comap,M]
    constructor
    · intro hr
-     have himg:(Q'.map π:Set (Polynomial C))=π '' (Q':Set (hjChart C F j)):=by
+     have himg:(Q'.map π:Set (Polynomial C))=π '' (Q':Set (k5x C F j)):=by
       ext y
       constructor
       · intro hy
@@ -3244,7 +3244,7 @@ theorem blowupChart_isSmoothLocal2D_over_maximalIdeal(C:Type*)[Field C]{n q:ℕ}
      obtain⟨q,hq,hqr⟩:=this
      have hdiff:r-q∈RingHom.ker π:=by rw[RingHom.mem_ker,map_sub,hqr,sub_self]
      rw[hker_π] at hdiff
-     have hle:Ideal.span ({u₀}:Set (hjChart C F j))≤Q':=
+     have hle:Ideal.span ({u₀}:Set (k5x C F j))≤Q':=
       Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hu₀Q')
      have:r=q+(r-q):=by ring
      rw[this];exact add_mem hq (hle hdiff)
@@ -3253,7 +3253,7 @@ theorem blowupChart_isSmoothLocal2D_over_maximalIdeal(C:Type*)[Field C]{n q:ℕ}
    rw[Ideal.isPrime_iff]
    refine⟨?_,fun {a b} hab=> ?_⟩
    · intro htop
-     have h1:(1:hjChart C F j)∈M.comap π:=by rw[Ideal.mem_comap,map_one,htop];trivial
+     have h1:(1:k5x C F j)∈M.comap π:=by rw[Ideal.mem_comap,map_one,htop];trivial
      rw[hM_comap] at h1
      exact hQ'_prime.ne_top (Ideal.eq_top_of_isUnit_mem Q' h1 isUnit_one)
    · obtain⟨x,rfl⟩:=hπ_surj a
@@ -3305,10 +3305,10 @@ theorem blowupChart_isSmoothLocal2D_over_maximalIdeal(C:Type*)[Field C]{n q:ℕ}
   exact Ideal.comap_isMaximal_of_surjective π hπ_surj
  have:Q'.IsMaximal:=hQ'_max
  let eLoc:Localization.AtPrime Q' ≃+* Localization.AtPrime Q:=
-  ringEquiv_localization_of_away ι hι_inj sR hs_unit_Uh hsurj_pow Q
- have:LocalSurface2D7000.IsSmoothLocal2D (Localization.AtPrime Q'):=
-  hjChart_isSmoothLocal2D_over_maximalIdeal C F hn j Q' hover'
- exact LocalSurface2D7000.IsSmoothLocal2D.of_ringEquiv (R:=Localization.AtPrime Q')
+  k6j ι hι_inj sR hs_unit_Uh hsurj_pow Q
+ have:k4t.k4s (Localization.AtPrime Q'):=
+  k5z C F hn j Q' hover'
+ exact k4t.k4s.of_ringEquiv (R:=Localization.AtPrime Q')
   { toFun:=eLoc
     invFun:=eLoc.symm
     left_inv:=eLoc.left_inv
@@ -3316,4 +3316,4 @@ theorem blowupChart_isSmoothLocal2D_over_maximalIdeal(C:Type*)[Field C]{n q:ℕ}
     map_mul':=map_mul eLoc
     map_add':=map_add eLoc }
 end FormalCyclicQuotient
-end HirzebruchJung7000
+end k4Y

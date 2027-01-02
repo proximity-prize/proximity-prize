@@ -8,11 +8,11 @@ section
 set_option autoImplicit true
 section
 set_option autoImplicit false
-namespace K1_13_7_6_1
+namespace mhq
 noncomputable section
 section
 variable{R:Type*} [CommRing R]
-theorem exists_prime_factor[IsNoetherianRing R]{J:Ideal R}(hJ:J≠ ⊤):
+theorem mht[IsNoetherianRing R]{J:Ideal R}(hJ:J≠ ⊤):
   ∃(a:R) (Q:Ideal R),a∉J∧Q.IsPrime∧ ∀x:R,x*a∈J↔x∈Q:=by
  let _:=Ideal.Quotient.nontrivial_iff.mpr hJ
  obtain⟨Q,hQ, -⟩:=exists_le_isAssociatedPrime_of_isNoetherianRing R
@@ -27,7 +27,7 @@ theorem exists_prime_factor[IsNoetherianRing R]{J:Ideal R}(hJ:J≠ ⊤):
   hp,hann⟩
  simpa only[one_mul] using ha
 variable{k:Type*} [CommRing k][Algebra k R]
-def factorMul{J Q:Ideal R}{a:R}(ha:∀x:R,x*a∈J↔x∈Q):
+def mhu{J Q:Ideal R}{a:R}(ha:∀x:R,x*a∈J↔x∈Q):
   (R ⧸ Q) →ₗ[k] R ⧸ J:=
  (Q.restrictScalars k).liftQ
   ((Ideal.Quotient.mkₐ k J).toLinearMap ∘ₗ LinearMap.mulLeft k a) fun x hx=>by
@@ -35,42 +35,42 @@ def factorMul{J Q:Ideal R}{a:R}(ha:∀x:R,x*a∈J↔x∈Q):
    rw[mul_comm]
    exact Ideal.Quotient.eq_zero_iff_mem.mpr ((ha x).mpr hx)
 @[simp]
-theorem factorMul_mk{J Q:Ideal R}{a:R}(ha:∀x:R,x*a∈J↔x∈Q)(x:R):
-  factorMul (k:=k) ha (Ideal.Quotient.mk Q x)=Ideal.Quotient.mk J (a*x):=rfl
-theorem factorMul_injective{J Q:Ideal R}{a:R}(ha:∀x:R,x*a∈J↔x∈Q):
-  Function.Injective (factorMul (k:=k) ha):=by
+theorem mhx{J Q:Ideal R}{a:R}(ha:∀x:R,x*a∈J↔x∈Q)(x:R):
+  mhu (k:=k) ha (Ideal.Quotient.mk Q x)=Ideal.Quotient.mk J (a*x):=rfl
+theorem mhw{J Q:Ideal R}{a:R}(ha:∀x:R,x*a∈J↔x∈Q):
+  Function.Injective (mhu (k:=k) ha):=by
  refine(LinearMap.ker_eq_bot.mp ?_)
  ext z
  obtain⟨x,rfl⟩:=Ideal.Quotient.mk_surjective z
- rw[LinearMap.mem_ker,factorMul_mk,Submodule.mem_bot,Ideal.Quotient.eq_zero_iff_mem,
+ rw[LinearMap.mem_ker,mhx,Submodule.mem_bot,Ideal.Quotient.eq_zero_iff_mem,
   Ideal.Quotient.eq_zero_iff_mem,mul_comm,ha]
-theorem factorMul_exact{J Q:Ideal R}{a:R}(ha:∀x:R,x*a∈J↔x∈Q):
-  Function.Exact (factorMul (k:=k) ha)
+theorem mhv{J Q:Ideal R}{a:R}(ha:∀x:R,x*a∈J↔x∈Q):
+  Function.Exact (mhu (k:=k) ha)
    (Ideal.Quotient.factorₐ k (le_sup_left:J≤J⊔Ideal.span {a})).toLinearMap:=by
  intro z
  obtain⟨x,rfl⟩:=Ideal.Quotient.mk_surjective z
  change Ideal.Quotient.mk (J⊔Ideal.span {a}) x=0↔
-  Ideal.Quotient.mk J x∈LinearMap.range (factorMul (k:=k) ha)
+  Ideal.Quotient.mk J x∈LinearMap.range (mhu (k:=k) ha)
  rw[Ideal.Quotient.eq_zero_iff_mem,sup_comm J,Ideal.mem_span_singleton_sup]
  constructor
  · rintro ⟨y,b,hb,rfl⟩
    exact⟨Ideal.Quotient.mk Q y,by simp[map_add,Ideal.Quotient.eq_zero_iff_mem.mpr hb,mul_comm]⟩
  · rintro ⟨z,hz⟩
    obtain⟨y,rfl⟩:=Ideal.Quotient.mk_surjective z
-   rw[factorMul_mk,mul_comm] at hz
+   rw[mhx,mul_comm] at hz
    have hb:x-y*a∈J:=Ideal.Quotient.eq_zero_iff_mem.mp
     (by rw[map_sub,hz,sub_self])
    exact⟨y,x-y*a,hb,add_sub_cancel _ _⟩
-theorem length_factor{J Q:Ideal R}{a:R}(ha:∀x:R,x*a∈J↔x∈Q):
+theorem mhF{J Q:Ideal R}{a:R}(ha:∀x:R,x*a∈J↔x∈Q):
   Module.length R (R ⧸ J) =
    Module.length R (R ⧸ Q)+Module.length R (R ⧸ (J⊔Ideal.span {a})):=
- Module.length_eq_add_of_exact _ _ (factorMul_injective (k:=R) ha)
-  (Ideal.Quotient.factor_surjective le_sup_left) (factorMul_exact (k:=R) ha)
+ Module.length_eq_add_of_exact _ _ (mhw (k:=R) ha)
+  (Ideal.Quotient.factor_surjective le_sup_left) (mhv (k:=R) ha)
 end
 section
 open Filter MvPolynomial Polynomial
 variable{k σ:Type*} [Field k][Finite σ]
-theorem hilbertFunction_step{J K Q:Ideal (MvPolynomial σ k)}{a:MvPolynomial σ k}
+theorem mhB{J K Q:Ideal (MvPolynomial σ k)}{a:MvPolynomial σ k}
   (hJK:J≤K)(haK:a∈K)(ha:∀x,x*a∈J↔x∈Q)
   {N:ℕ}(hN:a.totalDegree≤N):
   affineHilbertFunction K N+affineHilbertFunction Q (N-a.totalDegree) ≤
@@ -85,28 +85,28 @@ theorem hilbertFunction_step{J K Q:Ideal (MvPolynomial σ k)}{a:MvPolynomial σ 
   intro y
   obtain⟨p,hp,hpy⟩:=mem_quotientDegreeLE.mp y.2
   exact⟨⟨Ideal.Quotient.mk J p,mk_mem_quotientDegreeLE hp⟩,Subtype.ext hpy⟩
- let μ:=((factorMul (k:=k) ha).domRestrict (quotientDegreeLE Q (N-a.totalDegree))).codRestrict
+ let μ:=((mhu (k:=k) ha).domRestrict (quotientDegreeLE Q (N-a.totalDegree))).codRestrict
   (quotientDegreeLE J N) fun x=>by
    obtain⟨p,hp,hpx⟩:=mem_quotientDegreeLE.mp x.2
-   change factorMul ha x∈quotientDegreeLE J N
-   rw[←hpx,factorMul_mk]
+   change mhu ha x∈quotientDegreeLE J N
+   rw[←hpx,mhx]
    exact mk_mem_quotientDegreeLE ((totalDegree_mul a p).trans (by omega))
  have hμ:∀x,μ x∈LinearMap.ker π:=by
   intro x
   obtain⟨p, -,hpx⟩:=mem_quotientDegreeLE.mp x.2
   rw[LinearMap.mem_ker]
   apply Subtype.ext
-  change Ideal.Quotient.factor hJK (factorMul ha x)=0
-  rw[←hpx,factorMul_mk,Ideal.Quotient.factor_mk]
+  change Ideal.Quotient.factor hJK (mhu ha x)=0
+  rw[←hpx,mhx,Ideal.Quotient.factor_mk]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (K.mul_mem_right _ haK)
  have hinj:Function.Injective (μ.codRestrict (LinearMap.ker π) hμ):=fun x y hxy=>
-  Subtype.ext (factorMul_injective ha (congrArg (fun z=>(z.val.val:MvPolynomial σ k ⧸ J)) hxy))
+  Subtype.ext (mhw ha (congrArg (fun z=>(z.val.val:MvPolynomial σ k ⧸ J)) hxy))
  have hker:=LinearMap.finrank_le_finrank_of_injective hinj
  have hrank:=π.finrank_range_add_finrank_ker
  rw[LinearMap.range_eq_top.mpr hsurj,finrank_top] at hrank
  unfold affineHilbertFunction
  omega
-theorem hilbertCoeff_step{J K Q:Ideal (MvPolynomial σ k)}{a:MvPolynomial σ k}
+theorem mhA{J K Q:Ideal (MvPolynomial σ k)}{a:MvPolynomial σ k}
   (hJK:J≤K)(haK:a∈K)(ha:∀x,x*a∈J↔x∈Q)
   {d:ℕ}(hd:(affineHilbertPolynomial J).natDegree≤d):
   (affineHilbertPolynomial K).coeff d+(affineHilbertPolynomial Q).coeff d ≤
@@ -129,10 +129,10 @@ theorem hilbertCoeff_step{J K Q:Ideal (MvPolynomial σ k)}{a:MvPolynomial σ k}
  have hbN:b≤N:=by omega
  simp only[P,Polynomial.eval_add,taylor_eval]
  rw[hJ,hK, ←sub_eq_add_neg, ←Nat.cast_sub hbN,hT _ (by omega)]
- exact_mod_cast hilbertFunction_step hJK haK ha hbN
+ exact_mod_cast mhB hJK haK ha hbN
 end
 section
-theorem factor_localizes{R S:Type*} [CommRing R][CommRing S][Algebra R S]
+theorem mhz{R S:Type*} [CommRing R][CommRing S][Algebra R S]
   (M:Submonoid R)[IsLocalization M S]{J Q:Ideal R}{a:R}
   (ha:∀x:R,x*a∈J↔x∈Q)(z:S):
   z*algebraMap R S a∈J.map (algebraMap R S)↔z∈Q.map (algebraMap R S):=by
@@ -142,40 +142,40 @@ theorem factor_localizes{R S:Type*} [CommRing R][CommRing S][Algebra R S]
  simp only[←mul_assoc,ha]
 end
 end
-end K1_13_7_6_1
+end mhq
 section
-namespace K1_13_6_2_4_2
+namespace lYZ
 noncomputable section
-open K1_13_6 K1_13_6_2 K1_13_6_2_4 MvPolynomial
+open lEO lYW lYX MvPolynomial
 open scoped BigOperators
 def c1:Prop:=
- ∀{σ:Type} [Finite σ] (J Q:Ideal (MvPolynomial σ GeoField))
-  (a:MvPolynomial σ GeoField),
+ ∀{σ:Type} [Finite σ] (J Q:Ideal (MvPolynomial σ lEJ))
+  (a:MvPolynomial σ lEJ),
   (∀x,x*a∈J↔x∈Q) →
   ∀d:ℕ,(affineHilbertPolynomial J).natDegree≤d →
    (affineHilbertPolynomial J).coeff d ≤
     (affineHilbertPolynomial (J⊔Ideal.span {a})).coeff d +
      (affineHilbertPolynomial Q).coeff d
-theorem dim_mono{J Q:Ideal GeoJets5}{d:ℕ}(hJQ:J≤Q)(hJ:DimLE J d):
-  DimLE Q d:=
+theorem dim_mono{J Q:Ideal lYV}{d:ℕ}(hJQ:J≤Q)(hJ:lYT J d):
+  lYT Q d:=
  (ringKrullDim_le_of_surjective _ (Ideal.Quotient.factor_surjective hJQ)).trans hJ
 end
-end K1_13_6_2_4_2
+end lYZ
 end
 section
-namespace K1_14_3_4_4
+namespace mhr
 noncomputable section
-open K1_13_7_6_1
+open mhq
 open scoped BigOperators
 section Cyclic
 variable{R S:Type*} [CommRing R][CommRing S][Algebra R S]
-private theorem factor_flat[Module.Flat R S]{J D:Ideal R}{a:R}
+private theorem mhy[Module.Flat R S]{J D:Ideal R}{a:R}
   (ha:∀x:R,x*a∈J↔x∈D)(x:S):
   x*algebraMap R S a∈J.map (algebraMap R S)↔
    x∈D.map (algebraMap R S):=by
- let f:=factorMul (k:=R) ha
+ let f:=mhu (k:=R) ha
  have hf:Function.Injective (f.lTensor S):=
-  Module.Flat.lTensor_preserves_injective_linearMap f (factorMul_injective ha)
+  Module.Flat.lTensor_preserves_injective_linearMap f (mhw ha)
  let eJ:=Algebra.TensorProduct.quotIdealMapEquivTensorQuot S J
  let eD:=Algebra.TensorProduct.quotIdealMapEquivTensorQuot S D
  have he:f.lTensor S (eD (Ideal.Quotient.mk (D.map (algebraMap R S)) x)) =
@@ -196,11 +196,11 @@ private theorem factor_flat[Module.Flat R S]{J D:Ideal R}{a:R}
    simp only[←he,hx,map_zero]
 end Cyclic
 variable{R:Type*} [CommRing R]
-def localColength(q:PrimeSpectrum R)(J:Ideal R):ℕ∞ :=
+def mhG(q:PrimeSpectrum R)(J:Ideal R):ℕ∞ :=
  let A:=Localization.AtPrime q.asIdeal
  Module.length A (A ⧸ J.map (algebraMap R A))
-theorem localColength_eq_zero_of_not_le{q:PrimeSpectrum R}{J:Ideal R}
-  (h:¬ J≤q.asIdeal):localColength q J=0:=by
+theorem mhH{q:PrimeSpectrum R}{J:Ideal R}
+  (h:¬ J≤q.asIdeal):mhG q J=0:=by
  let A:=Localization.AtPrime q.asIdeal
  obtain⟨s,hs,hsq⟩:=Set.not_subset.mp h
  have htop:J.map (algebraMap R A)= ⊤ :=
@@ -210,15 +210,15 @@ theorem localColength_eq_zero_of_not_le{q:PrimeSpectrum R}{J:Ideal R}
  change Module.length A (A ⧸ J.map (algebraMap R A))=0
  rw[htop]
  exact Module.length_eq_zero
-private theorem localColength_step{B J D:Ideal R}(hBJ:B≤J)
+private theorem mhI{B J D:Ideal R}(hBJ:B≤J)
   {a:R}(hD:D.IsPrime)(ha:∀x:R,x*a∈J↔x∈D)
   {q:PrimeSpectrum R}(hq:q.asIdeal∈B.minimalPrimes):
-  localColength q J=(if D=q.asIdeal then 1 else 0) +
-   localColength q (J⊔Ideal.span {a}):=by
+  mhG q J=(if D=q.asIdeal then 1 else 0) +
+   mhG q (J⊔Ideal.span {a}):=by
  classical
  let A:=Localization.AtPrime q.asIdeal
  let f:R →+* A:=algebraMap R A
- have hmul:=length_factor (factor_localizes (S:=A) q.asIdeal.primeCompl ha)
+ have hmul:=mhF (mhz (S:=A) q.asIdeal.primeCompl ha)
  change Module.length A (A ⧸ J.map f)=_ +
   Module.length A (A ⧸ (J⊔Ideal.span {a}).map f)
  rw[Ideal.map_sup,Ideal.map_span,Set.image_singleton,hmul]
@@ -233,29 +233,29 @@ private theorem localColength_step{B J D:Ideal R}(hBJ:B≤J)
  · rw[ite_eq_right h]
    have hBD:B≤D:=fun x hx=>(ha x).mp (J.mul_mem_right _ (hBJ hx))
    have hn:¬ D≤q.asIdeal:=fun hle=>h (hle.antisymm (hq.2 ⟨hD,hBD⟩ hle))
-   exact localColength_eq_zero_of_not_le hn
+   exact mhH hn
 section Weighted
 variable{S k:Type*} [CommRing S][Field k][Algebra R S][Algebra k S]
  [Module.Flat R S]
-private def lengthAfter(I:Ideal R):ℕ∞ :=
+private def mhD(I:Ideal R):ℕ∞ :=
  Module.length k (S ⧸ I.map (algebraMap R S))
-private theorem lengthAfter_step{J D:Ideal R}{a:R}
+private theorem mhE{J D:Ideal R}{a:R}
   (ha:∀x:R,x*a∈J↔x∈D):
-  lengthAfter (S:=S) (k:=k) J =
-   lengthAfter (S:=S) (k:=k) D+lengthAfter (S:=S) (k:=k) (J⊔Ideal.span {a}):=by
+  mhD (S:=S) (k:=k) J =
+   mhD (S:=S) (k:=k) D+mhD (S:=S) (k:=k) (J⊔Ideal.span {a}):=by
  let f:R →+* S:=algebraMap R S
  let b:=f a
  let H:=J.map f
  let E:=D.map f
- have hb:∀x:S,x*b∈H↔x∈E:=factor_flat ha
+ have hb:∀x:S,x*b∈H↔x∈E:=mhy ha
  have h:=Module.length_eq_add_of_exact
-  (factorMul (k:=k) hb)
+  (mhu (k:=k) hb)
   (Ideal.Quotient.factorₐ k (le_sup_left:H≤H⊔Ideal.span {b})).toLinearMap
-  (factorMul_injective hb) (Ideal.Quotient.factor_surjective le_sup_left) (factorMul_exact hb)
- unfold lengthAfter
+  (mhw hb) (Ideal.Quotient.factor_surjective le_sup_left) (mhv hb)
+ unfold mhD
  rw[Ideal.map_sup,Ideal.map_span,Set.image_singleton]
  exact h
-private theorem sum_indicator_le(D:Ideal R)(qs:Finset (PrimeSpectrum R))(d:ℕ∞):
+private theorem mhJ(D:Ideal R)(qs:Finset (PrimeSpectrum R))(d:ℕ∞):
   (∑q∈qs,if D=q.asIdeal then d else 0)≤d:=by
  classical
  by_cases he:∃q∈qs,D=(q:PrimeSpectrum R).asIdeal
@@ -265,56 +265,56 @@ private theorem sum_indicator_le(D:Ideal R)(qs:Finset (PrimeSpectrum R))(d:ℕ�
    exact ite_eq_right (fun her=>hr (PrimeSpectrum.ext (her.symm.trans heq)))
  · rw[Finset.sum_eq_zero fun q hq=>ite_eq_right (fun h=>he ⟨q,hq,h⟩)]
    exact zero_le
-theorem weighted_lengths[IsNoetherianRing R](B:Ideal R)
+theorem mhK[IsNoetherianRing R](B:Ideal R)
   (qs:Finset (PrimeSpectrum R))(hmin:∀q∈qs,q.asIdeal∈B.minimalPrimes)
   (J:Ideal R)(hBJ:B≤J):
-  ∑q∈qs,localColength q J*Module.length k (S ⧸ q.asIdeal.map (algebraMap R S)) ≤
+  ∑q∈qs,mhG q J*Module.length k (S ⧸ q.asIdeal.map (algebraMap R S)) ≤
    Module.length k (S ⧸ J.map (algebraMap R S)):=by
  classical
- change ∑q∈qs,localColength q J*lengthAfter (S:=S) (k:=k) q.asIdeal ≤
-  lengthAfter (S:=S) (k:=k) J
+ change ∑q∈qs,mhG q J*mhD (S:=S) (k:=k) q.asIdeal ≤
+  mhD (S:=S) (k:=k) J
  revert hBJ
  induction J using WellFounded.induction (wellFounded_gt (α:=Ideal R)) with
  | h J ih=>
   intro hBJ
   by_cases hJ:J= ⊤
   · subst J
-    have hz (q:PrimeSpectrum R):localColength q ⊤ = 0:=
-     localColength_eq_zero_of_not_le fun h=>q.isPrime.ne_top (top_le_iff.mp h)
+    have hz (q:PrimeSpectrum R):mhG q ⊤ = 0:=
+     mhH fun h=>q.isPrime.ne_top (top_le_iff.mp h)
     simp[hz]
-  obtain⟨a,D,haJ,hD,hann⟩:=exists_prime_factor hJ
+  obtain⟨a,D,haJ,hD,hann⟩:=mht hJ
   let T:=J⊔Ideal.span {a}
   have hJT:J≤T:=le_sup_left
   have haT:a∈T:=Ideal.mem_sup_right (Ideal.mem_span_singleton_self a)
   have hlt:J<T:=lt_of_le_of_ne hJT fun he=>haJ (he ▸ haT)
-  let d:=lengthAfter (S:=S) (k:=k) D
+  let d:=mhD (S:=S) (k:=k) D
   have hterm (q:PrimeSpectrum R) (hq:q∈qs):
-    localColength q J*lengthAfter (S:=S) (k:=k) q.asIdeal =
-     localColength q T*lengthAfter (S:=S) (k:=k) q.asIdeal +
+    mhG q J*mhD (S:=S) (k:=k) q.asIdeal =
+     mhG q T*mhD (S:=S) (k:=k) q.asIdeal +
       (if D=q.asIdeal then d else 0):=by
-   rw[localColength_step hBJ hD hann (hmin q hq),add_mul,add_comm]
+   rw[mhI hBJ hD hann (hmin q hq),add_mul,add_comm]
    by_cases he:D=q.asIdeal
    · simp[he,d,T]
    · simp[he,T]
   calc
-   _=(∑q∈qs,localColength q T*lengthAfter (S:=S) (k:=k) q.asIdeal) +
+   _=(∑q∈qs,mhG q T*mhD (S:=S) (k:=k) q.asIdeal) +
      (∑q∈qs,if D=q.asIdeal then d else 0):=by
     rw[←Finset.sum_add_distrib]
     exact Finset.sum_congr rfl hterm
-   _≤lengthAfter (S:=S) (k:=k) T+d:=
-    add_le_add (ih T hlt (hBJ.trans hJT)) (sum_indicator_le D qs d)
-   _=lengthAfter (S:=S) (k:=k) J:=by
-    rw[lengthAfter_step hann,add_comm]
+   _≤ mhD (S:=S) (k:=k) T+d:=
+    add_le_add (ih T hlt (hBJ.trans hJT)) (mhJ D qs d)
+   _=mhD (S:=S) (k:=k) J:=by
+    rw[mhE hann,add_comm]
 end Weighted
 end
-end K1_14_3_4_4
+end mhr
 end
 section
-namespace K1_13_6_2_4_2_1
+namespace mhp
 noncomputable section
 open Filter MvPolynomial Polynomial
 variable{σ k:Type*} [Field k][Finite σ]
-private theorem bounded_multiplier(J:Ideal (MvPolynomial σ k))(a:MvPolynomial σ k):
+private theorem mhs(J:Ideal (MvPolynomial σ k))(a:MvPolynomial σ k):
   ∃C:ℕ, ∀p∈J⊔Ideal.span {a}, ∃b:MvPolynomial σ k,
    b.totalDegree≤p.totalDegree+C∧Ideal.Quotient.mk J p=Ideal.Quotient.mk J (a*b):=by
  classical
@@ -365,13 +365,13 @@ private theorem bounded_multiplier(J:Ideal (MvPolynomial σ k))(a:MvPolynomial �
    exact(totalDegree_mul _ _).trans (Nat.add_le_add hgd (hC e))
  · rw[heq,Finset.mul_sum,map_sum,map_sum]
    exact Finset.sum_congr rfl (fun e _=>by simp only[map_mul,hu,mul_left_comm])
-private theorem hilbertFunction_upper{J Q:Ideal (MvPolynomial σ k)}{a:MvPolynomial σ k}
+private theorem mhC{J Q:Ideal (MvPolynomial σ k)}{a:MvPolynomial σ k}
   (ha:∀x,x*a∈J↔x∈Q):
   ∃C:ℕ, ∀N:ℕ,affineHilbertFunction J N ≤
    affineHilbertFunction (J⊔Ideal.span {a}) N+affineHilbertFunction Q (N+C):=by
  let K:=J⊔Ideal.span {a}
  have hJK:J≤K:=le_sup_left
- obtain⟨C,hC⟩:=bounded_multiplier J a
+ obtain⟨C,hC⟩:=mhs J a
  refine⟨C,fun N=> ?_⟩
  let π:=((Ideal.Quotient.factorₐ k hJK).toLinearMap.domRestrict (quotientDegreeLE J N)).codRestrict
   (quotientDegreeLE K N) fun x=>by
@@ -383,7 +383,7 @@ private theorem hilbertFunction_upper{J Q:Ideal (MvPolynomial σ k)}{a:MvPolynom
   intro y
   obtain⟨p,hp,hpy⟩:=mem_quotientDegreeLE.mp y.property
   exact⟨⟨Ideal.Quotient.mk J p,mk_mem_quotientDegreeLE hp⟩,Subtype.ext hpy⟩
- let μ:=(K1_13_7_6_1.factorMul (k:=k) ha).domRestrict (quotientDegreeLE Q (N+C))
+ let μ:=(mhq.mhu (k:=k) ha).domRestrict (quotientDegreeLE Q (N+C))
  let ι:=(quotientDegreeLE J N).subtype.comp (LinearMap.ker π).subtype
  have him (z:LinearMap.ker π):ι z∈LinearMap.range μ:=by
   obtain⟨p,hp,hpz⟩:=mem_quotientDegreeLE.mp z.val.property
@@ -394,8 +394,8 @@ private theorem hilbertFunction_upper{J Q:Ideal (MvPolynomial σ k)}{a:MvPolynom
    rwa[←hpz,Ideal.Quotient.factor_mk] at hz')
   obtain⟨b,hb,he⟩:=hC p hpK
   refine⟨⟨Ideal.Quotient.mk Q b,mk_mem_quotientDegreeLE (hb.trans (Nat.add_le_add_right hp C))⟩, ?_⟩
-  change K1_13_7_6_1.factorMul ha (Ideal.Quotient.mk Q b)=(z.val:MvPolynomial σ k ⧸ J)
-  rw[K1_13_7_6_1.factorMul_mk, ←he,hpz]
+  change mhq.mhu ha (Ideal.Quotient.mk Q b)=(z.val:MvPolynomial σ k ⧸ J)
+  rw[mhq.mhx, ←he,hpz]
  have hinj:Function.Injective (ι.codRestrict (LinearMap.range μ) him):=by
   intro x y hxy
   have hxy':(x.val:MvPolynomial σ k ⧸ J)=(y.val:MvPolynomial σ k ⧸ J):=
@@ -405,13 +405,13 @@ private theorem hilbertFunction_upper{J Q:Ideal (MvPolynomial σ k)}{a:MvPolynom
  have hrank:=π.finrank_range_add_finrank_ker
  rw[LinearMap.range_eq_top.mpr hsurj,finrank_top] at hrank
  exact hrank.ge.trans (Nat.add_le_add_left hdim _)
-theorem proof:K1_13_6_2_4_2.c1:=by
+theorem proof:lYZ.c1:=by
  intro σ _ J Q a ha d hd
  let K:=J⊔Ideal.span {a}
  have hJQ:J≤Q:=fun x hx=>(ha x).mp (J.mul_mem_right _ hx)
  have hKd:=(natDegree_affineHilbertPolynomial_le_of_le (show J≤K from le_sup_left)).trans hd
  have hQd:=(natDegree_affineHilbertPolynomial_le_of_le hJQ).trans hd
- obtain⟨C,hC⟩:=hilbertFunction_upper ha
+ obtain⟨C,hC⟩:=mhC ha
  let P:(Polynomial ℚ):=affineHilbertPolynomial K+taylor (C:ℚ) (affineHilbertPolynomial Q)
  have hPd:P.natDegree≤d:=
   (natDegree_add_le_of_le hKd ((natDegree_taylor _ _).trans_le hQd)).trans (max_self d).le
@@ -430,7 +430,7 @@ theorem proof:K1_13_6_2_4_2.c1:=by
  rw[←Nat.cast_add,hJ,hK,hQ]
  exact_mod_cast hC N
 end
-end K1_13_6_2_4_2_1
+end mhp
 end
 end
 end

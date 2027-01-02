@@ -14,7 +14,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Geometry
+namespace abk.Geometry
 open MvPolynomial Finset Filter
 open scoped Classical
 variable{σ k:Type*} [Field k]
@@ -24,10 +24,10 @@ variable{Z:Type*}{c u:Finset Z}{P:Ideal (MvPolynomial σ k)}{j:Z→σ→k}
 structure Weights(c:Finset Z) (j:Z→σ→k) (w:σ→ℕ) (P:Ideal R) (L:ℕ) where
  m:Z→ℚ
  pos:∀z∈c,0≤ m z
- cut:∀{g:R} {n:ℕ},g∉P→ WeightCap w n g →
-  ∀t:Z→ℕ,(∀z∈c,t z≤L)→(∀z∈c,g∈thick (j z) (t z)) →
+ cut:∀{g:R} {n:ℕ},g∉P→abo w n g →
+  ∀t:Z→ℕ,(∀z∈c,t z≤L)→(∀z∈c,g∈afE (j z) (t z)) →
    (∑z∈c,m z*t z)≤(n:ℚ)+1
-end Koala73.Geometry
+end abk.Geometry
 end
 end
 end GroupLegacyPart100
@@ -41,7 +41,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Geometry
+namespace abk.Geometry
 open MvPolynomial Finset Filter
 open scoped Classical
 variable{σ k:Type*} [Field k]
@@ -61,24 +61,24 @@ def trim(hu:u⊆c):Weights u j w P L where
    split
    · exact ht _ (by assumption)
    · exact Nat.zero_le _
-  have h2 (z:Z) (_:z∈c):g∈thick (j z) (r z):=by
+  have h2 (z:Z) (_:z∈c):g∈afE (j z) (r z):=by
    unfold r
    split
    · exact hv _ (by assumption)
-   · exact in_thick.mpr fun _ h=>by omega
+   · exact aku.mpr fun _ h=>by omega
   refine le_trans (le_of_eq ?_) (W.cut hg hc r h1 h2)
   calc
    _= ∑z∈u,W.m z*r z:=sum_congr rfl fun z hz=>by simp[r,hz]
    _=_:=sum_subset hu fun z _ hz=>by simp[r,hz]
-theorem cost(hl:0<L)(hg:g∉P)(hc:WeightCap w n g)(hv:∀z∈c,eval (j z) g=0):
+theorem cost(hl:0<L)(hg:g∉P)(hc:abo w n g)(hv:∀z∈c,eval (j z) g=0):
   (∑z∈c,W.m z)≤n+1:=by
  simpa using W.cut hg hc (fun _=>1) (fun _ _=>hl)
-  (fun z hz=>thick_one.mpr (by rw[aeval_eq_eval];exact hv z hz))
-theorem atom(hl:0<L)(hg:g∉P)(hc:WeightCap w n g){z:Z}(hz:z∈c)
+  (fun z hz=>afF.mpr (by rw[aeval_eq_eval];exact hv z hz))
+theorem atom(hl:0<L)(hg:g∉P)(hc:abo w n g){z:Z}(hz:z∈c)
   (hv:eval (j z) g=0):W.m z≤n+1:=by
  simpa only[sum_singleton,trim] using (W.trim (singleton_subset_iff.mpr hz)).cost
   hl hg hc (fun i hi=>by rwa[mem_singleton.mp hi])
-theorem retain(hu:u⊆c)(hl:0<L)(hg:g∉P)(hc:WeightCap w n g)
+theorem ank(hu:u⊆c)(hl:0<L)(hg:g∉P)(hc:abo w n g)
   (hv:∀z∈c,z∉u→eval (j z) g=0):
   (∑z∈c,W.m z)-(n+1)≤ ∑z∈u,(W.trim hu).m z:=by
  have hh:(∑z∈c \ u,W.m z)≤n+1:=
@@ -88,7 +88,7 @@ theorem retain(hu:u⊆c)(hl:0<L)(hg:g∉P)(hc:WeightCap w n g)
  rw[sum_sdiff_eq_sub hu] at hh
  linarith
 end Weights
-end Koala73.Geometry
+end abk.Geometry
 end
 end
 end GroupLegacyPart101
@@ -102,7 +102,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Geometry
+namespace abk.Geometry
 open MvPolynomial Finset Filter
 open scoped Classical
 variable{σ k:Type*} [Field k]
@@ -113,7 +113,7 @@ namespace Weights
 variable(W:Weights c j w P L)
 def total:= ∑z∈c,W.m z
 end Weights
-end Koala73.Geometry
+end abk.Geometry
 end
 end
 end GroupLegacyPart102
@@ -129,49 +129,49 @@ set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 section
-namespace Koala73.Geometry
+namespace abk.Geometry
 open MvPolynomial Finset Filter
 open scoped Classical
 variable{σ k:Type*} [Field k]
 variable{Z:Type*}{c u:Finset Z}{P:Ideal (MvPolynomial σ k)}{j:Z→σ→k}
   {w:σ→ℕ}{b:ℚ}{L:ℕ}
 variable{τ:Type*}{F:τ→MvPolynomial σ k}{j':Z→τ→k}{w':τ→ℕ}
-theorem mapped_eval{x:σ→k}{y:τ→k}(hx:∀i,eval x (F i)=y i)
+theorem lBw{x:σ→k}{y:τ→k}(hx:∀i,eval x (F i)=y i)
   (p:MvPolynomial τ k):eval x (aeval (R:=k) F p)=eval y p:=by
  induction p using MvPolynomial.induction_on with
  | C r=>simp
  | add p q hp hq=>rw[map_add,map_add,map_add,hp,hq]
  | mul_X p i hp=>rw[map_mul,map_mul,map_mul,hp,aeval_X,eval_X,hx]
-theorem mapped_thick{x:σ→k}{y:τ→k}(hx:∀i,eval x (F i)=y i)
-  {p:MvPolynomial τ k}(hp:p∈thick y L):aeval (R:=k) F p∈thick x L:=by
- have h1:(thick y 1).map (aeval (R:=k) F)≤thick x 1:=by
+theorem am2{x:σ→k}{y:τ→k}(hx:∀i,eval x (F i)=y i)
+  {p:MvPolynomial τ k}(hp:p∈afE y L):aeval (R:=k) F p∈afE x L:=by
+ have h1:(afE y 1).map (aeval (R:=k) F)≤afE x 1:=by
   rw[Ideal.map_le_iff_le_comap]
   intro g hg
-  change aeval (R:=k) F g∈thick x 1
-  rw[thick_one,aeval_eq_eval,mapped_eval hx,←aeval_eq_eval]
-  exact thick_one.mp hg
- have ht:(thick y L).map (aeval (R:=k) F)≤thick x L:=by
-  rw[thick_eq_pow,thick_eq_pow x,Ideal.map_pow]
+  change aeval (R:=k) F g∈afE x 1
+  rw[afF,aeval_eq_eval,lBw hx,←aeval_eq_eval]
+  exact afF.mp hg
+ have ht:(afE y L).map (aeval (R:=k) F)≤afE x L:=by
+  rw[anC,anC x,Ideal.map_pow]
   exact Ideal.pow_right_mono h1 _
  exact ht (Ideal.mem_map_of_mem _ hp)
-theorem mapped_price[Fintype τ](hf:∀i,(F i).totalDegree≤w' i)
-  {p:MvPolynomial τ k}(hp:WeightCap w' L p):(aeval (R:=k) F p).totalDegree≤L:=by
- have hh:WeightCap (fun _=>1) L (aeval (R:=k) F p):=by
+theorem am1[Fintype τ](hf:∀i,(F i).totalDegree≤w' i)
+  {p:MvPolynomial τ k}(hp:abo w' L p):(aeval (R:=k) F p).totalDegree≤L:=by
+ have hh:abo (fun _=>1) L (aeval (R:=k) F p):=by
   refine hp.substitute (aeval (R:=k) F).toRingHom (fun r=> ?_) (fun i=> ?_)
-  · change WeightCap _ _ (aeval (R:=k) F (C r))
+  · change abo _ _ (aeval (R:=k) F (C r))
     rw[aeval_C]
-    exact WeightCap.const _
-  · change WeightCap _ _ (aeval (R:=k) F (X i))
+    exact abo.const _
+  · change abo _ _ (aeval (R:=k) F (X i))
     rw[aeval_X]
-    exact WeightCap.of_total (hf _)
+    exact abo.acJ (hf _)
  apply Finset.sup_le
  intro i hi
  change Finsupp.degree i≤L
  rw[Finsupp.degree_eq_weight_one]
  exact hh i hi
-end Koala73.Geometry
+end abk.Geometry
 end
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 section
@@ -179,64 +179,64 @@ variable{R:Type*} [CommRing R]{a b:R}{h k m n u v d E:ℕ}{P Q:R[X]}
 namespace Size
 variable(s:Size R)
 section
-def within(a:R)(u h:ℕ):=a≠0→ ∃v,s.ok a v∧v+u≤h
-theorem within_zero:s.within 0 u h:=fun hn=>(hn rfl).elim
-theorem within_ok(h₁:s.within a u h)(hh:h≤k+u):s.ok a k:=by
+def adG(a:R)(u h:ℕ):=a≠0→ ∃v,s.ok a v∧v+u≤h
+theorem lBE:s.adG 0 u h:=fun hn=>(hn rfl).elim
+theorem lBC(h₁:s.adG a u h)(hh:h≤k+u):s.ok a k:=by
  by_cases ha:a=0
  · rw[ha];exact s.zero _
  obtain⟨i,hi,hv⟩:=h₁ ha
  exact s.up hi (by omega)
-theorem within_mul(ha:s.within a u h)(hb:s.within b v k):
-  s.within (a*b) (u+v) (h+k):=by
+theorem lBB(ha:s.adG a u h)(hb:s.adG b v k):
+  s.adG (a*b) (u+v) (h+k):=by
  intro hn
  obtain⟨i,hi,hi'⟩:=ha (fun he=>hn (he ▸ zero_mul b))
  obtain⟨j,hj,hj'⟩:=hb (fun he=>hn (he ▸ mul_zero a))
  exact⟨_,s.mul hi hj,by omega⟩
-theorem within_prod{I:Type*}{t:Finset I}{f:I→R}{u h:I→ℕ}
-  (ha:∀i∈t,s.within (f i) (u i) (h i)):
-  s.within (∏i∈t,f i) (∑i∈t,u i) (∑i∈t,h i):=by
+theorem lBD{I:Type*}{t:Finset I}{f:I→R}{u h:I→ℕ}
+  (ha:∀i∈t,s.adG (f i) (u i) (h i)):
+  s.adG (∏i∈t,f i) (∑i∈t,u i) (∑i∈t,h i):=by
  induction t using Finset.induction_on with
  | empty=>
   simp only[prod_empty,sum_empty]
   exact fun _=>⟨0,s.one,le_rfl⟩
  | @insert i t hi ih=>
   simp only[prod_insert hi,sum_insert hi]
-  exact s.within_mul (ha i (mem_insert_self _ _))
+  exact s.lBB (ha i (mem_insert_self _ _))
    (ih (fun j hj=>ha _ (mem_insert_of_mem hj)))
-def graded(P:R[X])(h d:ℕ):= ∀i,s.within (P.coeff i) (i*d) h
-theorem entry(hp:s.graded P h d){i j:ℕ}(hi:j≤ i):
-  s.within (P.coeff (i-j)) (i*d) (h+j*d):=by
+def hFf(P:R[X])(h d:ℕ):= ∀i,s.adG (P.coeff i) (i*d) h
+theorem entry(hp:s.hFf P h d){i j:ℕ}(hi:j≤ i):
+  s.adG (P.coeff (i-j)) (i*d) (h+j*d):=by
  intro ha
  obtain⟨e,he,he'⟩:=hp (i-j) ha
  have:(i-j)*d+j*d=i*d:=by rw[←add_mul,Nat.sub_add_cancel hi]
  exact⟨e,he,by omega⟩
 end
 section
-theorem graded_res(hp:s.graded P h d)(hq:s.graded Q k d)
+theorem lBt(hp:s.hFf P h d)(hq:s.hFf Q k d)
   (hs:m*k+n*h≤E+m*n*d):s.ok (resultant P Q m n) E:=by
  let M:=P.sylvester Q m n
  change s.ok M.det _
  rw[Matrix.det_apply]
- apply s.sum_ok
+ apply s.lAW
  intro π _
  let w:=fun i:Fin (m+n)=>(π i).val*d
- have hl (l:Fin m):s.within (M (π (l.castAdd n)) (l.castAdd n))
+ have hl (l:Fin m):s.adG (M (π (l.castAdd n)) (l.castAdd n))
    (w (l.castAdd n)) (k+l.val*d):=by
   simp only[M,Polynomial.sylvester,Matrix.of_apply,Fin.addCases_left]
   split
   · next he=>exact s.entry hq he.1
-  · exact s.within_zero
- have hr (l:Fin n):s.within (M (π (l.natAdd m)) (l.natAdd m))
+  · exact s.lBE
+ have hr (l:Fin n):s.adG (M (π (l.natAdd m)) (l.natAdd m))
    (w (l.natAdd m)) (h+l.val*d):=by
   simp only[M,Polynomial.sylvester,Matrix.of_apply,Fin.addCases_right]
   split
   · next he=>exact s.entry hp he.1
-  · exact s.within_zero
- have hu:=s.within_mul (s.within_prod (t:=univ) (fun l _=>hl l))
-  (s.within_prod (t:=univ) (fun l _=>hr l))
+  · exact s.lBE
+ have hu:=s.lBB (s.lBD (t:=univ) (fun l _=>hl l))
+  (s.lBD (t:=univ) (fun l _=>hr l))
  have he:s.ok (∏i,M (π i) i) E:=by
   rw[Fin.prod_univ_add]
-  apply s.within_ok hu
+  apply s.lBC hu
   rw[←Fin.sum_univ_add w]
   change _≤E+∑i,(π i).val*d
   rw[Equiv.sum_comp π (fun i=>i.val*d),Fin.sum_univ_add (fun i=>i.val*d)]
@@ -254,9 +254,9 @@ section
 variable{A:Type*} [CommRing A]{m n u v d E e:ℕ}
  {P Q R:Polynomial (Polynomial A)}{l U:A[X]}
 section
-theorem Fit.tall(h:Fit P E d)(he:E≤e):Fit P e d:=
+theorem Fit.aTs(h:Fit P E d)(he:E≤e):Fit P e d:=
  fun i hi=>(h i hi).trans he
-theorem Fit.times_const(h:Fit P E d)(hl:l.natDegree≤n):
+theorem Fit.lBA(h:Fit P E d)(hl:l.natDegree≤n):
   Fit (C l*P) (n+E) d:=by
  intro i hi
  rw[coeff_C_mul] at hi ⊢
@@ -274,7 +274,7 @@ theorem Fit.difference(h:Fit P E d)(hk:Fit Q E d):
  · rw[hq,sub_zero];exact h _ hp
  exact(Nat.add_le_add_right (natDegree_sub_le ..) _).trans (by
   have:=h _ hp;have:=hk _ hq;omega)
-theorem Fit.radial(h:Fit P E d):
+theorem Fit.dW6(h:Fit P E d):
   Fit (Polynomial.X*derivative P) E d:=by
  intro i hi
  cases i with
@@ -285,21 +285,21 @@ theorem Fit.radial(h:Fit P E d):
   rw[hc]
   exact(Nat.add_le_add_right (natDegree_mul_C_le ..) _).trans
    (h _ (left_ne_zero_of_mul hi))
-theorem Fit.base(h:Fit P E d):Fit (byCoeff (speed A) P) E d:=by
+theorem Fit.base(h:Fit P E d):Fit (ly8 (speed A) P) E d:=by
  intro i hi
- rw[byCoeff_at,speed_eq] at hi ⊢
+ rw[ly9,lAQ] at hi ⊢
  have hp:=h i (fun he=>hi (by rw[he,map_zero]))
  exact(Nat.add_le_add_right ((natDegree_derivative_le _).trans (Nat.sub_le _ _)) _).trans hp
-theorem Fit.packed(h:Fit P E d):
-  (Size.deg A).lift.graded (P.map C) E d:=by
+theorem Fit.aAS(h:Fit P E d):
+  (Size.deg A).lift.hFf (P.map C) E d:=by
  intro i
  rw[coeff_map]
- exact fun hn=>⟨_,(Size.deg A).c_ok (v:=P.coeff i) (show(Size.deg A).ok _ (P.coeff i).natDegree from le_rfl),
+ exact fun hn=>⟨_,(Size.deg A).lzc (v:=P.coeff i) (show(Size.deg A).ok _ (P.coeff i).natDegree from le_rfl),
   h _ (fun he=>hn (by rw[he,map_zero]))⟩
 end
 section
-theorem cubic_graded(hP:Fit P E d)(hQ:Fit Q E d)(hR:Fit R E d):
-  (Size.deg A).lift.graded (cubic P Q R 0) E d:=by
+theorem lBr(hP:Fit P E d)(hQ:Fit Q E d)(hR:Fit R E d):
+  (Size.deg A).lift.hFf (cubic P Q R 0) E d:=by
  let δ:=Size.deg A
  intro i
  simp only[cubic,Polynomial.map_zero,zero_mul,add_zero,coeff_add,coeff_mul_C,coeff_map]
@@ -315,20 +315,20 @@ theorem cubic_graded(hP:Fit P E d)(hQ:Fit Q E d)(hR:Fit R E d):
  refine⟨E-i*d,?_,by omega⟩
  apply δ.lift.add
  · apply δ.lift.add
-   · exact δ.c_ok (hP.slice i)
-   · exact δ.lift.mul (δ.c_ok (hQ.slice i)) (δ.x_ok 0)
- · exact δ.lift.mul (δ.c_ok (hR.slice i)) (δ.xp_ok 2)
-theorem seed_graded(hP:Fit P E d)(hl:l.natDegree≤n)(hu:U.natDegree≤n)
+   · exact δ.lzc (hP.slice i)
+   · exact δ.lift.mul (δ.lzc (hQ.slice i)) (δ.lBh 0)
+ · exact δ.lift.mul (δ.lzc (hR.slice i)) (δ.lBi 2)
+theorem lBz(hP:Fit P E d)(hl:l.natDegree≤n)(hu:U.natDegree≤n)
   (hh:m*(n+E)+m*E≤e+m*m*d):
   ∀i,((seed m l U P).coeff i).natDegree≤e:=by
- apply(Size.deg A).lift.graded_res hP.packed _ hh
- have hs:=hP.dy.tall (Nat.sub_le E d)
- apply cubic_graded _ (hP.base.times_const hl) (hs.times_const hl)
+ apply(Size.deg A).lift.lBt hP.aAS _ hh
+ have hs:=hP.dy.aTs (Nat.sub_le E d)
+ apply lBr _ (hP.base.lBA hl) (hs.lBA hl)
  rw[sub_mul]
- exact(hP.radial.tall (Nat.le_add_left _ _)).difference (hs.times_const hu)
+ exact(hP.dW6.aTs (Nat.le_add_left _ _)).difference (hs.lBA hu)
 end
 end
-end Koala73.Polar
+end abk.Polar
 end
 end
 section
@@ -336,19 +336,19 @@ set_option maxHeartbeats 950000
 set_option maxRecDepth 17000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Trim
+namespace abk.Trim
 section
 open Polynomial Finset
 open scoped Polynomial Classical
 variable{m n W B d E a b c j i h k:ℕ}
 variable{F R:Type} [Field F][CommRing R][Algebra F R]
-structure UnitJet(R:Type) [CommRing R] where
+structure lBk(R:Type) [CommRing R] where
  t:R
  u:R
  v:R
  w:R
-namespace UnitJet
-variable(J:UnitJet R)
+namespace lBk
+variable(J:lBk R)
 def raw(h a b c:ℕ):R:=J.t^h*J.u^a*J.v^b*J.w^c
 def one:R:=J.u-J.t*J.v
 def two:R:=J.one+J.t^2*J.w
@@ -356,21 +356,21 @@ def cross:R:=J.u*J.v-J.t*J.v^2+J.t*J.u*J.w
 def block(i j k h a b c:ℕ):R:=
  J.two^i*J.cross^j*J.one^k*J.raw h a b c
 theorem plain:J.block 0 0 0 h a b c=J.raw h a b c:=by simp[block]
-theorem break_one:
+theorem lBn:
   J.block i j (k+1) h a b c =
    J.block i j k h (a+1) b c-J.block i j k (h+1) a (b+1) c:=by
  simp only[block,pow_succ,raw,one];ring
-theorem break_two:
+theorem lBo:
   J.block (i+1) j k h a b c =
    J.block i j k h (a+1) b c-J.block i j k (h+1) a (b+1) c +
     J.block i j k (h+2) a b (c+1):=by
  simp only[block,pow_succ,raw,two,one];ring
-theorem break_cross:
+theorem lBm:
   J.block i (j+1) k h a b c =
    J.block i j k h (a+1) (b+1) c-J.block i j k (h+1) a (b+2) c +
     J.block i j k (h+1) (a+1) b (c+1):=by
  simp only[block,pow_succ,raw,cross];ring
-end UnitJet
+end lBk
 end
 section
 open Polynomial Finset Module
@@ -378,9 +378,9 @@ open scoped Polynomial Classical
 variable{m n W B d E a b c j i h k:ℕ}
 variable{F R:Type} [Field F][CommRing R][Algebra F R]
 section
-namespace UnitJet
-variable(J:UnitJet R)(S:Submodule F R)
-theorem plus_mem{x y:R}(h:x-y∈S)(hy:y∈S):x∈S:=by
+namespace lBk
+variable(J:lBk R)(S:Submodule F R)
+theorem lBy{x y:R}(h:x-y∈S)(hy:y∈S):x∈S:=by
  simpa using S.add_mem h hy
 theorem exchange(L:ℕ)(hn:i+j+k≤n)(hc:b+j+2*c≥L)
   (hb:a+b+c+i+2*j+k≤B)(hw:b+2*c+2*i+2*j+k≤W)
@@ -394,16 +394,16 @@ theorem exchange(L:ℕ)(hn:i+j+k≤n)(hc:b+j+2*c≥L)
   have tail (i j k h a b c:ℕ) (hn:i+j+k≤n) (hc:L<b+j+2*c)
     (hb:a+b+c+i+2*j+k≤B)(hw:b+2*c+2*i+2*j+k≤W):
     J.block i j k h a b c∈S:=by
-   exact plus_mem S (ih hn hc.le hb hw) (hf _ _ _ _ (by omega) (by omega) (by omega))
+   exact lBy S (ih hn hc.le hb hw) (hf _ _ _ _ (by omega) (by omega) (by omega))
   cases k with
   | succ k=>
-   rw[break_one,sub_right_comm,show a+i+j+(k+1)=a+1+i+j+k by omega]
+   rw[lBn,sub_right_comm,show a+i+j+(k+1)=a+1+i+j+k by omega]
    exact S.sub_mem (ih (by omega) (by omega) (by omega) (by omega))
     (tail _ _ _ _ _ _ _ (by omega) (by omega) (by omega) (by omega))
   | zero=>
    cases j with
    | succ j=>
-    rw[break_cross,add_sub_right_comm,sub_right_comm,
+    rw[lBm,add_sub_right_comm,sub_right_comm,
      show a+i+(j+1)+0=a+1+i+j+0 by omega,show b+(j+1)=b+1+j by omega]
     exact S.add_mem (S.sub_mem (ih (by omega) (by omega) (by omega) (by omega))
      (tail _ _ _ _ _ _ _ (by omega) (by omega) (by omega) (by omega)))
@@ -412,12 +412,12 @@ theorem exchange(L:ℕ)(hn:i+j+k≤n)(hc:b+j+2*c≥L)
     cases i with
     | zero=>simp[plain]
     | succ i=>
-     rw[break_two,add_sub_right_comm,sub_right_comm,
+     rw[lBo,add_sub_right_comm,sub_right_comm,
       show a+(i+1)+0+0=a+1+i+0+0 by omega]
      exact S.add_mem (S.sub_mem (ih (by omega) (by omega) (by omega) (by omega))
       (tail _ _ _ _ _ _ _ (by omega) (by omega) (by omega) (by omega)))
       (tail _ _ _ _ _ _ _ (by omega) (by omega) (by omega) (by omega))
-end UnitJet
+end lBk
 end
 section
 def gap(W b c:ℕ):=min (2*(W-(b+2*c))) (W-2*c)
@@ -430,15 +430,15 @@ theorem pack(hw:b+2*c≤W)(hh:count W m a b c≤h):
  let u:=d/2
  let j:=min b u
  exact⟨u-j,j,d%2,a-u-d%2,b-j,by omega⟩
-namespace UnitJet
-variable(J:UnitJet R)(S:Submodule F R)
-structure Hit(J:UnitJet R) (m:ℕ):Prop where
+namespace lBk
+variable(J:lBk R)(S:Submodule F R)
+structure Hit(J:lBk R) (m:ℕ):Prop where
  gone:J.t^m=0
  first:J.t∣J.u
  next:J.t^2∣J.one
  last:J.t^3∣J.two
- cross_ok:J.t^3∣J.cross
-theorem zero_block(hp:J.Hit m)(hh:m≤h+a+3*i+3*j+2*k):
+ lBq:J.t^3∣J.cross
+theorem lBF(hp:J.Hit m)(hh:m≤h+a+3*i+3*j+2*k):
   J.block i j k h a b c=0:=by
  have he:J.t^(h+a+3*i+3*j+2*k)=0:=by
   have:=pow_dvd_pow J.t hh
@@ -447,7 +447,7 @@ theorem zero_block(hp:J.Hit m)(hh:m≤h+a+3*i+3*j+2*k):
   rw[show h+a+3*i+3*j+2*k=3*i+3*j+2*k+(h+a) by omega,block,raw,
    pow_add,pow_add,pow_add,pow_add,pow_mul,pow_mul,pow_mul]
   exact mul_dvd_mul (mul_dvd_mul (mul_dvd_mul (pow_dvd_pow_of_dvd hp.last i)
-   (pow_dvd_pow_of_dvd hp.cross_ok j)) (pow_dvd_pow_of_dvd hp.next k))
+   (pow_dvd_pow_of_dvd hp.lBq j)) (pow_dvd_pow_of_dvd hp.next k))
    (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (mul_dvd_mul dvd_rfl
     (pow_dvd_pow_of_dvd hp.first a)) _) _)
  rwa[he,zero_dvd_iff] at hd
@@ -466,21 +466,21 @@ theorem reduce(hp:J.Hit m)
   obtain⟨i,j,k,r,s,rfl,rfl,h₄,h₅⟩:=pack h₂ (le_of_not_gt hh)
   have he:=J.exchange S (h:=h) (a:=r) (s+j+2*c) (B:=B) (i:=i) (j:=j) (k:=k)
    le_rfl le_rfl (by omega) h₄ (fun _ _ _ _ h₁ h₂ h₃=>ih _ _ _ _ h₁ h₃ (by omega))
-  rwa[J.zero_block hp h₅,zero_sub,Submodule.neg_mem_iff] at he
-end UnitJet
+  rwa[J.lBF hp h₅,zero_sub,Submodule.neg_mem_iff] at he
+end lBk
 end
 section
-abbrev localIdeal(x:F) (m:ℕ):=Ideal.span {(Polynomial.X-C x)^m}
-abbrev Here(x:F) (m:ℕ):=F[X] ⧸ localIdeal x m
-abbrev inc(x:F) (m:ℕ):=Ideal.Quotient.mkₐ F (localIdeal x m)
+abbrev lBv(x:F) (m:ℕ):=Ideal.span {(Polynomial.X-C x)^m}
+abbrev lBj(x:F) (m:ℕ):=F[X] ⧸ lBv x m
+abbrev inc(x:F) (m:ℕ):=Ideal.Quotient.mkₐ F (lBv x m)
 abbrev At(x y:F):={g:F[X] // g.eval x=y}
-abbrev Place(x y:F) (m:ℕ):=At x y→Here x m
-def adjust(x y:F)(m:ℕ):UnitJet (Place x y m) where
+abbrev Place(x y:F) (m:ℕ):=At x y→lBj x m
+def aQI(x y:F)(m:ℕ):lBk (Place x y m) where
  t:=fun _=>inc x m (Polynomial.X-C x)
  u:=fun g=>inc x m (g.val-C y)
  v:=fun g=>inc x m (hasseDeriv 1 g.val)
  w:=fun g=>inc x m (hasseDeriv 2 g.val)
-theorem inc_eq{x:F}{f:F[X]}:
+theorem lBu{x:F}{f:F[X]}:
   inc x m f=0↔(Polynomial.X-C x)^m∣f:=by
  rw[inc,Ideal.Quotient.mkₐ_eq_mk,Ideal.Quotient.eq_zero_iff_mem,Ideal.mem_span_singleton]
 theorem expand{x y:F}(g:At x y):
@@ -498,29 +498,29 @@ theorem expand{x y:F}(g:At x y):
   show 2=1+1 from rfl,Nat.sum_antidiagonal_succ,Nat.sum_antidiagonal_succ]
  simp[hasseDeriv_zero,hasseDeriv_one,hasseDeriv_X _ (by decide:1<2),
   hasseDeriv_C _ _ (by decide:0<2)]
-theorem hit(x y:F)(m:ℕ):(adjust x y m).Hit m:=by
+theorem hit(x y:F)(m:ℕ):(aQI x y m).Hit m:=by
  choose f h₀ h₁ h₂ using fun g:At x y=>expand g
- have hu:(adjust x y m).t∣(adjust x y m).u:=by
+ have hu:(aQI x y m).t∣(aQI x y m).u:=by
   refine⟨fun g=>inc x m (f g),?_⟩
   funext g
-  simp only[Pi.mul_apply,adjust,h₀ g,map_mul]
- have hv:(adjust x y m).t^2∣(adjust x y m).one:=by
+  simp only[Pi.mul_apply,aQI,h₀ g,map_mul]
+ have hv:(aQI x y m).t^2∣(aQI x y m).one:=by
   refine⟨fun g=> -inc x m (derivative (f g)),?_⟩
   funext g
-  simp only[UnitJet.one,adjust,Pi.pow_apply,Pi.sub_apply,Pi.mul_apply,h₀ g,h₁ g,map_mul,map_add]
+  simp only[lBk.one,aQI,Pi.pow_apply,Pi.sub_apply,Pi.mul_apply,h₀ g,h₁ g,map_mul,map_add]
   ring
- have hw:(adjust x y m).t^3∣(adjust x y m).two:=by
+ have hw:(aQI x y m).t^3∣(aQI x y m).two:=by
   refine⟨fun g=>inc x m (hasseDeriv 2 (f g)),?_⟩
   funext g
-  simp only[UnitJet.two,UnitJet.one,adjust,Pi.pow_apply,Pi.sub_apply,Pi.add_apply,Pi.mul_apply,
+  simp only[lBk.two,lBk.one,aQI,Pi.pow_apply,Pi.sub_apply,Pi.add_apply,Pi.mul_apply,
    h₀ g,h₁ g,h₂ g,map_mul,map_add]
   ring
  refine⟨?_,hu,hv,hw,?_⟩
  · funext g
-   simp only[adjust,Pi.pow_apply,Pi.zero_apply,←map_pow]
-   exact inc_eq.mpr dvd_rfl
- · let J:=adjust x y m
-   rw[show J.cross=J.two*J.v+J.t*J.one*J.w by unfold UnitJet.cross UnitJet.two UnitJet.one;ring]
+   simp only[aQI,Pi.pow_apply,Pi.zero_apply,←map_pow]
+   exact lBu.mpr dvd_rfl
+ · let J:=aQI x y m
+   rw[show J.cross=J.two*J.v+J.t*J.one*J.w by unfold lBk.cross lBk.two lBk.one;ring]
    refine dvd_add (dvd_mul_of_dvd_left hw _) (dvd_mul_of_dvd_left ?_ _)
    rw[show 3=2+1 from rfl,pow_succ']
    exact mul_dvd_mul dvd_rfl hv
@@ -551,7 +551,7 @@ theorem pick(hb:a+b+c≤B)(hw:b+2*c≤W)
   (ht:h<N a b c):
   ∃i:Box W B N,i.t=h∧i.x=a∧i.y=b∧i.z=c:=
  ⟨⟨⟨c,by omega⟩,⟨b,by change b<W-2*c+1;omega⟩,⟨a,by change a<B-b-c+1;omega⟩,⟨h,ht⟩⟩,rfl,rfl,rfl,rfl⟩
-theorem together{j:Box W B N}(ht:i.t=j.t)(hx:i.x=j.x)(hy:i.y=j.y)
+theorem hLr{j:Box W B N}(ht:i.t=j.t)(hx:i.x=j.x)(hy:i.y=j.y)
   (hz:i.z=j.z):i=j:=by
  rcases i with ⟨c,b,a,h⟩
  rcases j with ⟨c',b',a',h'⟩
@@ -563,38 +563,38 @@ theorem together{j:Box W B N}(ht:i.t=j.t)(hx:i.x=j.x)(hy:i.y=j.y)
 end Box
 def width(W B:ℕ)(N:ℕ→ℕ→ℕ→ℕ):ℕ:=
  ∑c∈range (W/2+1), ∑b∈range (W-2*c+1), ∑a∈range (B-b-c+1),N a b c
-theorem card_width:Fintype.card (Box W B N)=width W B N:=by
+theorem lBp:Fintype.card (Box W B N)=width W B N:=by
  simp only[Box,Fintype.card_sigma,Fintype.card_fin]
  unfold width
  simp_rw [←Fin.sum_univ_eq_sum_range]
 end
 section
-def expon(i:Box W B N):Fin 3 →₀ ℕ:=
+def lBs(i:Box W B N):Fin 3 →₀ ℕ:=
  Finsupp.equivFunOnFinite.symm ![i.x,i.y,i.z]
 def assemble(p:Box W B N→F):MvPolynomial (Fin 3) F[X]:=
- ∑i,MvPolynomial.monomial (expon i) (C (p i)*Polynomial.X^i.t)
+ ∑i,MvPolynomial.monomial (lBs i) (C (p i)*Polynomial.X^i.t)
 theorem recover(p:Box W B N→F)(i:Box W B N):
-  ((assemble p).coeff (expon i)).coeff i.t=p i:=by
+  ((assemble p).coeff (lBs i)).coeff i.t=p i:=by
  rw[assemble,MvPolynomial.coeff_sum,Polynomial.finsetSum_coeff,sum_eq_single i]
  · rw[MvPolynomial.coeff_monomial,if_pos rfl,coeff_C_mul,coeff_X_pow,if_pos rfl,mul_one]
  · intro j _ hji
    rw[MvPolynomial.coeff_monomial]
    split
    · rename_i h
-     have ht:i.t≠j.t:=fun ht=>hji (j.together ht.symm
+     have ht:i.t≠j.t:=fun ht=>hji (j.hLr ht.symm
       (DFunLike.congr_fun h 0) (DFunLike.congr_fun h 1) (DFunLike.congr_fun h 2))
      rw[coeff_C_mul,coeff_X_pow,if_neg ht,mul_zero]
    · rw[Polynomial.coeff_zero]
  · simp
-theorem assemble_ne{p:Box W B N→F}(hp:∃i,p i≠0):assemble p≠0:=by
+theorem lBl{p:Box W B N→F}(hp:∃i,p i≠0):assemble p≠0:=by
  obtain⟨i,hi⟩:=hp
  intro hz
  apply hi
  rw[←recover p i,hz]
  simp
 def jets(g:F[X])(j:Fin 3):=hasseDeriv j.val g
-theorem mon_eval(g:F[X])(i:Box W B N)(v:F):
-  MvPolynomial.eval (jets g) (MvPolynomial.monomial (expon i) (C v*Polynomial.X^i.t)) =
+theorem lBx(g:F[X])(i:Box W B N)(v:F):
+  MvPolynomial.eval (jets g) (MvPolynomial.monomial (lBs i) (C v*Polynomial.X^i.t)) =
   C v*(Polynomial.X^i.t*g^i.x*(hasseDeriv 1 g)^i.y*(hasseDeriv 2 g)^i.z):=by
  rw[MvPolynomial.eval_monomial,Finsupp.prod_fintype _ _ (fun _=>pow_zero _)]
  rw[Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_succ,Fin.prod_univ_zero]
@@ -604,7 +604,7 @@ theorem mon_eval(g:F[X])(i:Box W B N)(v:F):
 end
 end
 end
-end Koala73.Trim
+end abk.Trim
 end
 end
 end

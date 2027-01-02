@@ -29,34 +29,34 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Window
-open MvPolynomial Finset Module Matrix Koala73.Geometry
+namespace abk.aj0
+open MvPolynomial Finset Module Matrix abk.Geometry
 open scoped Polynomial Classical
 variable{k σ ι:Type*} [Field k]{e d b m n:ℕ}
 section
 local notation "R" => MvPolynomial σ k
 variable{T:Finset ι}{v c:ι→k}
 variable{p:ι→MvPolynomial σ k}{a:σ→k}
-theorem high_product{B:Finset ι}(hh:b≤(B.filter (fun x↦eval a (p x)=0)).card):
-  ∏x∈B,p x∈thick a b:=by
+theorem lzQ{B:Finset ι}(hh:b≤(B.filter (fun x↦eval a (p x)=0)).card):
+  ∏x∈B,p x∈afE a b:=by
  let S:=B.filter fun x↦eval a (p x)=0
  have hs:S⊆B:=filter_subset _ _
- have hi: ∏x∈S,p x∈ ∏_x∈S,thick a 1:=
+ have hi: ∏x∈S,p x∈ ∏_x∈S,afE a 1:=
   Ideal.prod_mem_prod fun x hx↦by
-   rw[thick_one,aeval_eq_eval]
+   rw[afF,aeval_eq_eval]
    exact(mem_filter.mp hx).2
  rw[prod_const] at hi
  rw[←prod_sdiff hs]
- exact Ideal.mul_mem_left _ _ (thick_anti a hh (thick_pow a _ hi))
+ exact Ideal.mul_mem_left _ _ (al0 a hh (aoJ a _ hi))
 theorem order(U W:ι→Fin e→R)(hh:(T.filter (fun x↦eval a (p x)≠0)).card+m≤e):
-  (Matrix.of fun i j↦ ∑x∈T,U x i*(W x j*p x)).det∈thick a m:=by
+  (Matrix.of fun i j↦ ∑x∈T,U x i*(W x j*p x)).det∈afE a m:=by
  rw[decompose T U (fun x j↦W x j*p x)]
  refine Ideal.sum_mem _ fun f hf↦ ?_
  by_cases hi:Function.Injective f
  · rw[prod_mul_distrib]
    apply Ideal.mul_mem_left
    apply Ideal.mul_mem_left
-   apply high_product (p:=fun j↦p (f j))
+   apply lzQ (p:=fun j↦p (f j))
    have hc:(univ.filter (fun j↦ ¬eval a (p (f j))=0)).card ≤
      (T.filter (fun x↦eval a (p x)≠0)).card:=
     card_le_card_of_injOn f (fun j hj↦mem_filter.mpr
@@ -74,7 +74,7 @@ section
 variable{T:Finset ι}{v c:ι→k}
 variable{a:σ→k}{p:ι→MvPolynomial σ k}
 section
-theorem exact_support(q:ι→k)(hv:Function.Injective v)(hn:∀x∈T,v x≠0)
+theorem lzD(q:ι→k)(hv:Function.Injective v)(hn:∀x∈T,v x≠0)
   (he:(T.filter (fun x↦q x≠0)).card=e):
   (Matrix.of fun i j:Fin e↦ ∑x∈T,dual T v x*(v x)⁻¹^(i.val+1)*(v x^j.val*q x)).det≠0:=by
  let S:=T.filter fun x↦q x≠0
@@ -84,7 +84,7 @@ theorem exact_support(q:ι→k)(hv:Function.Injective v)(hn:∀x∈T,v x≠0)
  have hi:Function.Injective u:=hv.comp (Subtype.val_injective.comp h.injective)
  have hd (i:Fin e):D i≠0:=by
   have hx:=mem_filter.mp (h i).property
-  exact mul_ne_zero (mul_ne_zero (dual_ne hv hx.1) (inv_ne_zero (hn _ hx.1))) hx.2
+  exact mul_ne_zero (mul_ne_zero (lyX hv hx.1) (inv_ne_zero (hn _ hx.1))) hx.2
  let L:=Matrix.vandermonde (fun i↦(u i)⁻¹)
  let B:=Matrix.vandermonde u
  have hy:(Matrix.of fun i j:Fin e↦ ∑x∈T,dual T v x*(v x)⁻¹^(i.val+1)*(v x^j.val*q x)) =
@@ -109,10 +109,10 @@ section
 def raw(e:ℕ)(T:Finset ι)(v:ι→k)(p:ι→MvPolynomial σ k):=
  Matrix.of fun i j:Fin e↦ ∑x∈T,
   C (dual T v x*(v x)⁻¹^(i.val+1))*(C (v x^j.val)*p x)
-theorem raw_order(h:(T.filter (fun x↦eval a (p x)≠0)).card+m≤e):
-  (raw e T v p).det∈thick a m:=
+theorem lAn(h:(T.filter (fun x↦eval a (p x)≠0)).card+m≤e):
+  (raw e T v p).det∈afE a m:=
  order _ _ h
-theorem raw_exact(hv:Function.Injective v)(hn:∀x∈T,v x≠0)
+theorem lAm(hv:Function.Injective v)(hn:∀x∈T,v x≠0)
   (he:(T.filter (fun x↦eval a (p x)≠0)).card=e):
   eval a (raw e T v p).det≠0:=by
  rw[RingHom.map_det]
@@ -122,17 +122,17 @@ theorem raw_exact(hv:Function.Injective v)(hn:∀x∈T,v x≠0)
   ext i j
   simp[RingHom.mapMatrix_apply,raw]
  rw[hm]
- exact exact_support _ hv hn he
-def tests(d:ℕ)(v c:ι→k)(B:MvPolynomial σ k)(G:ℕ→MvPolynomial σ k)
+ exact lzD _ hv hn he
+def lAZ(d:ℕ)(v c:ι→k)(B:MvPolynomial σ k)(G:ℕ→MvPolynomial σ k)
   (x:ι):MvPolynomial σ k:=
  (∑l∈range (d+1),C (v x^l)*(B^(d-l)*G l))-C (c x)*B^d
 def target(T:Finset ι)(v c:ι→k)(i j:ℕ):k:=
  ∑x∈T,dual T v x*(v x)⁻¹^(i+1)*(v x^j*c x)
-theorem raw_tests(i j:Fin e):
-  raw e T v (tests d v c B G) i j =
+theorem lAo(i j:Fin e):
+  raw e T v (lAZ d v c B G) i j =
    (∑l∈range (d+1),C (moment T v i.val (j.val+l))*(B^(d-l)*G l)) -
     C (target T v c i.val j.val)*B^d:=by
- simp only[raw,of_apply,tests,mul_sub,sum_sub_distrib,Finset.mul_sum]
+ simp only[raw,of_apply,lAZ,mul_sub,sum_sub_distrib,Finset.mul_sum]
  rw[sum_comm]
  congr 1
  · refine sum_congr rfl fun l _↦ ?_
@@ -148,24 +148,24 @@ def entry(d:ℕ)(T:Finset ι)(v c:ι→k)(B:MvPolynomial σ k)
   (G:ℕ→MvPolynomial σ k)(i j u:ℕ):MvPolynomial σ k:=
  (∑l∈range (d+1),if l≤u then C (moment T v i (j+l))*(B^(u-l)*G l) else 0) -
   C (target T v c i j)*B^u
-theorem entry_cost(hB:WeightCap w n B)
-  (hG:∀l≤d,WeightCap w (m+l*n) (G l))(i j u:ℕ):
-  WeightCap w (m+u*n) (entry d T v c B G i j u):=by
- refine WeightCap.sub (WeightCap.sum ?_) (((hB.pow u).mono (by omega)).scal _)
+theorem lzu(hB:abo w n B)
+  (hG:∀l≤d,abo w (m+l*n) (G l))(i j u:ℕ):
+  abo w (m+u*n) (entry d T v c B G i j u):=by
+ refine abo.sub (abo.sum ?_) (((hB.pow u).mono (by omega)).alo _)
  intro l hl
  have hh:=Nat.le_of_lt_succ (mem_range.mp hl)
  split
  next he=>
-  refine(((hB.pow (u-l)).mul (hG _ hh)).mono ?_).scal _
+  refine(((hB.pow (u-l)).mul (hG _ hh)).mono ?_).alo _
   rw[Nat.sub_mul]
   have:=Nat.mul_le_mul_right n he
   omega
- exact WeightCap.zero
-theorem entry_scale(hv:Function.Injective v)(hn:∀x∈T,v x≠0)
+ exact abo.zero
+theorem lzv(hv:Function.Injective v)(hn:∀x∈T,v x≠0)
   (ht:e+d≤T.card)(i j:Fin e)(u:ℕ)(hu:i.val≤j.val+u):
   B^d*entry d T v c B G i.val j.val u =
-   B^u*raw e T v (tests d v c B G) i j:=by
- rw[entry,raw_tests,mul_sub,mul_sub,Finset.mul_sum,Finset.mul_sum]
+   B^u*raw e T v (lAZ d v c B G) i j:=by
+ rw[entry,lAo,mul_sub,mul_sub,Finset.mul_sum,Finset.mul_sum]
  congr 1
  · refine sum_congr rfl fun l hl↦ ?_
    have hh:=Nat.le_of_lt_succ (mem_range.mp hl)
@@ -183,57 +183,57 @@ def short(d e:ℕ)(T:Finset ι)(v c:ι→k)(B:MvPolynomial σ k)(G:ℕ→MvPolyn
  Matrix.of fun i j:Fin e↦entry d T v c B G i.val j.val (row e i.val+col e j.val)
 end
 section
-def spanCost(e:ℕ):ℕ:=(∑i:Fin e,row e i.val) + ∑j:Fin e,col e j.val
-theorem scale_det(hv:Function.Injective v)(hn:∀x∈T,v x≠0)
+def j4M(e:ℕ):ℕ:=(∑i:Fin e,row e i.val) + ∑j:Fin e,col e j.val
+theorem lAv(hv:Function.Injective v)(hn:∀x∈T,v x≠0)
   (ht:e+d≤T.card):
   (B^d)^e*(short d e T v c B G).det =
-   B^(spanCost e)*(raw e T v (tests d v c B G)).det:=by
- let L:=raw e T v (tests d v c B G)
+   B^(j4M e)*(raw e T v (lAZ d v c B G)).det:=by
+ let L:=raw e T v (lAZ d v c B G)
  let M:Matrix (Fin e) (Fin e) (MvPolynomial σ k):=Matrix.of fun i j↦B^(row e i.val)*L i j
  have he:(B^d)•short d e T v c B G =
    Matrix.of fun i j↦B^(col e j.val)*M i j:=by
   ext i j
   simp only[Matrix.smul_apply,smul_eq_mul,M,L,short,of_apply]
-  rw[entry_scale hv hn ht _ _ _ (by unfold row col;omega),pow_add]
+  rw[lzv hv hn ht _ _ _ (by unfold row col;omega),pow_add]
   rw[mul_assoc,mul_left_comm]
  apply_fun Matrix.det at he
  rw[Matrix.det_smul,Fintype.card_fin,Matrix.det_mul_row,Matrix.det_mul_column] at he
  simp only[L,prod_pow_eq_pow_sum,←mul_assoc,←pow_add] at he
- rw[spanCost,add_comm _ (∑j:Fin e,col e j.val)]
+ rw[j4M,add_comm _ (∑j:Fin e,col e j.val)]
  exact he
-theorem short_exact(hv:Function.Injective v)(hn:∀x∈T,v x≠0)
+theorem lAL(hv:Function.Injective v)(hn:∀x∈T,v x≠0)
   (ht:e+d≤T.card)(hb:eval a B≠0)
-  (he:(T.filter (fun x↦eval a (tests d v c B G x)≠0)).card=e):
+  (he:(T.filter (fun x↦eval a (lAZ d v c B G x)≠0)).card=e):
   eval a (short d e T v c B G).det≠0:=by
- have hs:=congrArg (eval a) (scale_det (c:=c) (B:=B) (G:=G) hv hn ht)
- rw[map_mul,map_mul,map_pow (eval a) B (spanCost e)] at hs
+ have hs:=congrArg (eval a) (lAv (c:=c) (B:=B) (G:=G) hv hn ht)
+ rw[map_mul,map_mul,map_pow (eval a) B (j4M e)] at hs
  intro h
  rw[h,mul_zero] at hs
- exact mul_ne_zero (pow_ne_zero _ hb) (raw_exact hv hn he) hs.symm
+ exact mul_ne_zero (pow_ne_zero _ hb) (lAm hv hn he) hs.symm
 end
 section
-theorem cancel{q:MvPolynomial σ k}(hb:eval a B≠0)(hp:B*q∈thick a m):
-  q∈thick a m:=by
+theorem cancel{q:MvPolynomial σ k}(hb:eval a B≠0)(hp:B*q∈afE a m):
+  q∈afE a m:=by
  induction m with
- | zero=>exact in_thick.mpr fun l h↦False.elim (Nat.not_lt_zero _ h)
+ | zero=>exact aku.mpr fun l h↦False.elim (Nat.not_lt_zero _ h)
  | succ m ih=>
-  have h₀:=ih (thick_anti a (Nat.le_succ _) hp)
-  have hv:C (eval a B)-B∈thick a 1:=by
-   rw[thick_one,aeval_eq_eval,map_sub,eval_C,sub_self]
-  have hy:=(thick a (m+1)).add_mem (thick_mul h₀ hv) hp
+  have h₀:=ih (al0 a (Nat.le_succ _) hp)
+  have hv:C (eval a B)-B∈afE a 1:=by
+   rw[afF,aeval_eq_eval,map_sub,eval_C,sub_self]
+  have hy:=(afE a (m+1)).add_mem (al1 h₀ hv) hp
   rw[mul_comm q,sub_mul,sub_add_cancel] at hy
   have hu:=Ideal.mul_mem_left _ (C ((eval a B)⁻¹)) hy
   rwa[←mul_assoc, ←map_mul,inv_mul_cancel₀ hb,map_one,one_mul] at hu
-theorem short_order(hv:Function.Injective v)(hn:∀x∈T,v x≠0)
+theorem lAM(hv:Function.Injective v)(hn:∀x∈T,v x≠0)
   (ht:e+d≤T.card)(hb:eval a B≠0)
-  (he:(T.filter (fun x↦eval a (tests d v c B G x)≠0)).card+m≤e):
-  (short d e T v c B G).det∈thick a m:=by
+  (he:(T.filter (fun x↦eval a (lAZ d v c B G x)≠0)).card+m≤e):
+  (short d e T v c B G).det∈afE a m:=by
  have hh:eval a ((B^d)^e)≠0:=by
   rw[map_pow,map_pow]
   exact pow_ne_zero _ (pow_ne_zero _ hb)
  apply cancel hh
- rw[scale_det hv hn ht]
- exact Ideal.mul_mem_left _ _ (raw_order he)
+ rw[lAv hv hn ht]
+ exact Ideal.mul_mem_left _ _ (lAn he)
 end
 section
 theorem triangle(h u:ℕ):
@@ -249,8 +249,8 @@ theorem triangle(h u:ℕ):
  rw[ha,hb,sum_add_distrib,sum_const,smul_eq_mul,card_range,add_mul,add_mul,
   sum_range_id_mul_two,sum_range_id_mul_two]
  cases h<;>cases u<;>simp only[Nat.succ_sub_one,Nat.zero_sub]<;>ring
-theorem span_le(e:ℕ):spanCost e*4≤e*e:=by
- rw[spanCost,←sum_add_distrib]
+theorem span_le(e:ℕ):j4M e*4≤e*e:=by
+ rw[j4M,←sum_add_distrib]
  have hx:=triangle (e/2) (e-e/2)
  rw[Nat.add_sub_of_le (by omega:e/2≤e)] at hx
  change (∑i:Fin e,((i.val-e/2)+(e/2-i.val)))*4≤_
@@ -260,21 +260,21 @@ theorem span_le(e:ℕ):spanCost e*4≤e*e:=by
    nlinarith [show e=e/2+e/2 by omega]
  · rw[h] at hx
    nlinarith [show e=e/2+e/2+1 by omega]
-theorem short_price(hB:WeightCap w n B)
-  (hG:∀l≤d,WeightCap w (m+l*n) (G l)):
-  WeightCap w (e*m+spanCost e*n) (short d e T v c B G).det:=by
+theorem lAN(hB:abo w n B)
+  (hG:∀l≤d,abo w (m+l*n) (G l)):
+  abo w (e*m+j4M e*n) (short d e T v c B G).det:=by
  rw[det_apply']
- refine WeightCap.sum fun π _↦ ?_
+ refine abo.sum fun π _↦ ?_
  rw[←map_intCast (MvPolynomial.C (σ:=σ) (R:=k))]
- refine WeightCap.scal ?_ _
+ refine abo.alo ?_ _
  let r:Fin e→ℕ:=fun j↦row e (π j).val
  let u:Fin e→ℕ:=fun j↦col e j.val
- have he: ∑j:Fin e,(m+(r j+u j)*n)=e*m+spanCost e*n:=by
-  unfold spanCost r u
+ have he: ∑j:Fin e,(m+(r j+u j)*n)=e*m+j4M e*n:=by
+  unfold j4M r u
   rw[sum_add_distrib,sum_const,smul_eq_mul,card_univ,Fintype.card_fin,←sum_mul,
    sum_add_distrib,Equiv.sum_comp π (fun j:Fin e↦row e j.val)]
  rw[←he]
- exact WeightCap.prod fun i _↦entry_cost hB hG _ _ _
+ exact abo.prod fun i _↦lzu hB hG _ _ _
 end
 section
 variable{A:ℕ}
@@ -307,27 +307,27 @@ end
 section
 variable{A:ℕ}{H:Finset ι}
 section
-theorem sum_order{α:Type*}{S:Finset α}{q:α→MvPolynomial σ k}{f:α→ℕ}
-  (h:∀i∈S,q i∈thick a (f i)):
-  ∏i∈S,q i∈thick a (∑i∈S,f i):=by
+theorem kCQ{α:Type*}{S:Finset α}{q:α→MvPolynomial σ k}{f:α→ℕ}
+  (h:∀i∈S,q i∈afE a (f i)):
+  ∏i∈S,q i∈afE a (∑i∈S,f i):=by
  induction S using Finset.induction_on with
  | empty=>
   rw[sum_empty,prod_empty]
-  exact in_thick.mpr fun i hi↦False.elim (Nat.not_lt_zero _ hi)
+  exact aku.mpr fun i hi↦False.elim (Nat.not_lt_zero _ hi)
  | @insert i S hi ih=>
   rw[prod_insert hi,sum_insert hi]
-  exact thick_mul (h i (mem_insert_self _ _))
+  exact al1 (h i (mem_insert_self _ _))
    (ih fun j hj↦h _ (mem_insert_of_mem hj))
 def errors(T:Finset ι)(p:ι→MvPolynomial σ k)(x:σ→k):=
  T.filter fun i↦eval x (p i)≠0
-theorem erase_errors(J:Finset ι):
+theorem lzw(J:Finset ι):
   errors (T \ J) p a=errors T p a \ J:=by
  ext i
  simp only[errors,mem_filter,mem_sdiff]
  tauto
-theorem count_block(J:Finset ι)(h:(errors T p a).card≤e):
+theorem lzl(J:Finset ι)(h:(errors T p a).card≤e):
   (errors (T \ J) p a).card+(J ∩ errors T p a).card≤e:=by
- rw[erase_errors,inter_comm]
+ rw[lzw,inter_comm]
  rwa[card_sdiff_add_card_inter]
 theorem smaller{U:Fin A→Finset ι}(h:∀i,U i⊆H∧(U i).card=b)
   (ht:e+d+b≤T.card)(ht':H⊆T)(i:Fin A):
@@ -337,97 +337,97 @@ theorem smaller{U:Fin A→Finset ι}(h:∀i,U i⊆H∧(U i).card=b)
 end
 section
 theorem cycle(hv:Function.Injective v)(hn:∀x∈T,v x≠0)
-  (he:(errors T (tests d v c B G) a).card=e)
+  (he:(errors T (lAZ d v c B G) a).card=e)
   (hB:eval a B≠0)(ha:0<A)(hb:b≤A)
   (ht:e+d+b≤T.card)(hc:H.card=A)
-  (hs:H⊆T)(hh:Disjoint H (errors T (tests d v c B G) a)):
+  (hs:H⊆T)(hh:Disjoint H (errors T (lAZ d v c B G) a)):
   ∃q:MvPolynomial σ k,eval a q≠0 ∧
-   (∀(w:σ→ℕ) m n,WeightCap w n B→(∀l≤d,WeightCap w (m+l*n) (G l)) →
-    WeightCap w (A*(e*m+spanCost e*n)) q) ∧
-   ∀y:σ→k,eval y B≠0→(errors T (tests d v c B G) y).card≤e →
-    b≤(H ∩ errors T (tests d v c B G) y).card→ q∈thick y (b*b):=by
+   (∀(w:σ→ℕ) m n,abo w n B→(∀l≤d,abo w (m+l*n) (G l)) →
+    abo w (A*(e*m+j4M e*n)) q) ∧
+   ∀y:σ→k,eval y B≠0→(errors T (lAZ d v c B G) y).card≤e →
+    b≤(H ∩ errors T (lAZ d v c B G) y).card→ q∈afE y (b*b):=by
  obtain⟨U,hu,hsum⟩:=rotate ha hc hb
  let W:=fun i↦(short d e (T \ U i) v c B G).det
  refine⟨∏i,W i,?_,?_,?_⟩
  · rw[map_prod]
    apply prod_ne_zero_iff.mpr
    intro i _
-   apply short_exact hv (fun x hx↦hn x (mem_sdiff.mp hx).1)
+   apply lAL hv (fun x hx↦hn x (mem_sdiff.mp hx).1)
     (smaller hu ht hs i) hB
    change (errors (T \ U i) _ a).card=_
-   have hd:Disjoint (errors T (tests d v c B G) a) (U i):=hh.symm.mono_right (hu i).1
-   rw[erase_errors,sdiff_eq_self_of_disjoint hd,he]
+   have hd:Disjoint (errors T (lAZ d v c B G) a) (U i):=hh.symm.mono_right (hu i).1
+   rw[lzw,sdiff_eq_self_of_disjoint hd,he]
  · intro w m n hw hg
-   have hq:=WeightCap.prod (f:=W) (g:=fun _↦e*m+spanCost e*n) (S:=univ)
-    (fun i _↦short_price hw hg)
+   have hq:=abo.prod (f:=W) (g:=fun _↦e*m+j4M e*n) (S:=univ)
+    (fun i _↦lAN hw hg)
    rw[sum_const,smul_eq_mul,card_univ,Fintype.card_fin] at hq
    exact hq
  intro y hy hm hn'
- let L:=errors T (tests d v c B G) y
+ let L:=errors T (lAZ d v c B G) y
  have hh':b*b≤ ∑i,(U i ∩ L).card:=by
   rw[hsum]
   exact Nat.mul_le_mul_left b hn'
- apply thick_anti y hh'
- exact sum_order fun i _↦short_order hv (fun x hx↦hn x (mem_sdiff.mp hx).1)
-  (smaller hu ht hs i) hy (count_block (U i) hm)
+ apply al0 y hh'
+ exact kCQ fun i _↦lAM hv (fun x hx↦hn x (mem_sdiff.mp hx).1)
+  (smaller hu ht hs i) hy (lzl (U i) hm)
 end
 end
 end
 end
-end Koala73.Window
-namespace Koala73.Polar
+end abk.aj0
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 variable{A B:Type*} [CommRing A][CommRing B]{c:A}
   {E d m:ℕ}{f g:A[X]}{q r:Polynomial (Polynomial A)}
 section
-def warp(E:ℕ)(c:A)(f:A[X]):=reflect E (taylor c f)
-@[simp] theorem warp_zero (c:A) (E:ℕ):warp E c 0=0:=by
- rw[warp,map_zero,reflect_zero]
-theorem warp_add(E:ℕ)(c:A)(f g:A[X]):
-  warp E c (f+g)=warp E c f+warp E c g:=by
- rw[warp,warp,warp,map_add,reflect_add]
-theorem warp_sum{I:Type*}(s:Finset I)(v:I→ A[X]):
-  warp E c (∑i∈s,v i)= ∑i∈s,warp E c (v i):=by
+def lA3(E:ℕ)(c:A)(f:A[X]):=reflect E (taylor c f)
+@[simp] theorem lBg (c:A) (E:ℕ):lA3 E c 0=0:=by
+ rw[lA3,map_zero,reflect_zero]
+theorem lA4(E:ℕ)(c:A)(f g:A[X]):
+  lA3 E c (f+g)=lA3 E c f+lA3 E c g:=by
+ rw[lA3,lA3,lA3,map_add,reflect_add]
+theorem lBf{I:Type*}(s:Finset I)(v:I→ A[X]):
+  lA3 E c (∑i∈s,v i)= ∑i∈s,lA3 E c (v i):=by
  induction s using Finset.induction_on with
  | empty=>simp
- | insert i s hi ih=>rw[sum_insert hi,sum_insert hi,warp_add,ih]
-theorem warp_mul(hf:f.natDegree≤E)(hg:g.natDegree≤d):
-  warp (E+d) c (f*g)=warp E c f*warp d c g:=by
- rw[warp,warp,warp,taylor_mul]
+ | insert i s hi ih=>rw[sum_insert hi,sum_insert hi,lA4,ih]
+theorem lBb(hf:f.natDegree≤E)(hg:g.natDegree≤d):
+  lA3 (E+d) c (f*g)=lA3 E c f*lA3 d c g:=by
+ rw[lA3,lA3,lA3,taylor_mul]
  apply reflect_mul<;>rw[natDegree_taylor]<;>assumption
-theorem warp_const(f:A[X])(x:A):
-  warp E c (C x*f)=C x*warp E c f:=by
- rw[warp,warp,taylor_mul,taylor_C,reflect_C_mul]
-theorem warp_pow(hf:f.natDegree≤d)(i:ℕ):
-  warp (i*d) c (f^i)=(warp d c f)^i:=by
+theorem lA6(f:A[X])(x:A):
+  lA3 E c (C x*f)=C x*lA3 E c f:=by
+ rw[lA3,lA3,taylor_mul,taylor_C,reflect_C_mul]
+theorem lBe(hf:f.natDegree≤d)(i:ℕ):
+  lA3 (i*d) c (f^i)=(lA3 d c f)^i:=by
  induction i with
- | zero=>simp[warp,taylor_one,reflect_one]
+ | zero=>simp[lA3,taylor_one,reflect_one]
  | succ i ih=>
-  rw[Nat.succ_mul,pow_succ,warp_mul
+  rw[Nat.succ_mul,pow_succ,lBb
    (natDegree_pow_le.trans (Nat.mul_le_mul_left i hf)) hf,ih,pow_succ]
-theorem warp_inj(E:ℕ)(c:A):Function.Injective (warp E c):=by
+theorem lA8(E:ℕ)(c:A):Function.Injective (lA3 E c):=by
  intro f g h
  apply taylor_injective c
  have h':=congrArg (reflect E) h
- rwa[warp,warp,reflect_reflect,reflect_reflect] at h'
-theorem warp_deg(hf:f.natDegree≤E):(warp E c f).natDegree≤E:=by
+ rwa[lA3,lA3,reflect_reflect,reflect_reflect] at h'
+theorem lA7(hf:f.natDegree≤E):(lA3 E c f).natDegree≤E:=by
  exact natDegree_reflect_le.trans (max_le le_rfl ((natDegree_taylor f c).le.trans hf))
-theorem warp_lead(E:ℕ)(c:A)(f:A[X]):
-  (warp E c f).coeff E=f.eval c:=by
- rw[warp,coeff_reflect,revAt_le le_rfl,Nat.sub_self,coeff_zero_eq_eval_zero,taylor_eval,zero_add]
-theorem warp_one(hf:f.natDegree≤E):(warp E c f).eval 1=f.eval (1+c):=by
+theorem lA9(E:ℕ)(c:A)(f:A[X]):
+  (lA3 E c f).coeff E=f.eval c:=by
+ rw[lA3,coeff_reflect,revAt_le le_rfl,Nat.sub_self,coeff_zero_eq_eval_zero,taylor_eval,zero_add]
+theorem lBd(hf:f.natDegree≤E):(lA3 E c f).eval 1=f.eval (1+c):=by
  let i:Invertible (1:A):=⟨1,one_mul _,one_mul _⟩
  have h:=eval₂_reflect_mul_pow (RingHom.id A) 1 E (taylor c f)
   ((natDegree_taylor ..).le.trans hf)
  rw[invOf_one,one_pow,mul_one,eval₂_id,eval₂_id,taylor_eval] at h
  exact h
-theorem warp_map(φ:A →+* B):
-  (warp E c f).map φ=warp E (φ c) (f.map φ):=by
- rw[warp,warp,←reflect_map,map_taylor]
-theorem warp_at{F:Type*} [Field F]{c x:F}{f:F[X]}
+theorem lBa(φ:A →+* B):
+  (lA3 E c f).map φ=lA3 E (φ c) (f.map φ):=by
+ rw[lA3,lA3,←reflect_map,map_taylor]
+theorem lA5{F:Type*} [Field F]{c x:F}{f:F[X]}
   (hf:f.natDegree≤d)(hx:x≠c):
-  (warp d c f).eval (x-c)⁻¹*(x-c)^d=f.eval x:=by
+  (lA3 d c f).eval (x-c)⁻¹*(x-c)^d=f.eval x:=by
  let i:=invertibleOfNonzero (sub_ne_zero.mpr hx)
  have h:=eval₂_reflect_mul_pow (RingHom.id F) (x-c) d (taylor c f)
   ((natDegree_taylor ..).le.trans hf)
@@ -438,9 +438,9 @@ section
 def Fit(q:Polynomial (Polynomial A))(E d:ℕ):=
  ∀i,q.coeff i≠0→(q.coeff i).natDegree+i*d≤E
 def shift(E d:ℕ)(c:A)(q:Polynomial (Polynomial A)):=
- ∑i∈q.support,C (warp (E-i*d) c (q.coeff i))*X^i
-theorem coeff_shift(i:ℕ):
-  (shift E d c q).coeff i=warp (E-i*d) c (q.coeff i):=by
+ ∑i∈q.support,C (lA3 (E-i*d) c (q.coeff i))*X^i
+theorem lzh(i:ℕ):
+  (shift E d c q).coeff i=lA3 (E-i*d) c (q.coeff i):=by
  rw[shift,finsetSum_coeff,sum_eq_single i]
  · simp
  · intro j _ hj
@@ -448,13 +448,13 @@ theorem coeff_shift(i:ℕ):
  intro hi
  have hz:q.coeff i=0:=not_not.mp (mt Polynomial.mem_support_iff.mpr hi)
  simp[hz]
-theorem shift_support:(shift E d c q).support=q.support:=by
+theorem lAJ:(shift E d c q).support=q.support:=by
  ext i
- rw[Polynomial.mem_support_iff,Polynomial.mem_support_iff,coeff_shift]
- exact⟨fun h h0=>h (by rw[h0,warp_zero]),fun h h0=>
-  h ((warp_inj _ c) (h0.trans (warp_zero c _).symm))⟩
-theorem shift_deg:(shift E d c q).natDegree=q.natDegree:=by
- rw[natDegree,degree,shift_support]
+ rw[Polynomial.mem_support_iff,Polynomial.mem_support_iff,lzh]
+ exact⟨fun h h0=>h (by rw[h0,lBg]),fun h h0=>
+  h ((lA8 _ c) (h0.trans (lBg c _).symm))⟩
+theorem lAE:(shift E d c q).natDegree=q.natDegree:=by
+ rw[natDegree,degree,lAJ]
  rfl
 theorem Fit.slice(h:Fit q E d)(i:ℕ):(q.coeff i).natDegree≤E-i*d:=by
  by_cases hn:q.coeff i=0
@@ -463,21 +463,21 @@ theorem Fit.slice(h:Fit q E d)(i:ℕ):(q.coeff i).natDegree≤E-i*d:=by
  omega
 theorem Fit.limit(h:Fit q E d)(i:ℕ):(q.coeff i).natDegree≤E:=
  (h.slice i).trans (Nat.sub_le E _)
-theorem Fit.shifting(h:Fit q E d)(c:A):Fit (shift E d c q) E d:=by
+theorem Fit.lAK(h:Fit q E d)(c:A):Fit (shift E d c q) E d:=by
  intro i hi
- rw[coeff_shift] at hi ⊢
- have ht:=h i (fun hz=>hi (by rw[hz,warp_zero]))
- exact(Nat.add_le_add_right (warp_deg (c:=c) (h.slice i)) _).trans (by omega)
-theorem Fit.mapping(h:Fit q E d)(φ:A →+* B):
+ rw[lzh] at hi ⊢
+ have ht:=h i (fun hz=>hi (by rw[hz,lBg]))
+ exact(Nat.add_le_add_right (lA7 (c:=c) (h.slice i)) _).trans (by omega)
+theorem Fit.lzY(h:Fit q E d)(φ:A →+* B):
   Fit (q.map (mapRingHom φ)) E d:=by
  intro i hi
  rw[coeff_map,coe_mapRingHom] at hi ⊢
  exact(Nat.add_le_add_right natDegree_map_le _).trans
   (h i (fun hz=>hi (by rw[hz,Polynomial.map_zero])))
-theorem shift_map(φ:A →+* B):(shift E d c q).map (mapRingHom φ) =
+theorem alw(φ:A →+* B):(shift E d c q).map (mapRingHom φ) =
   shift E d (φ c) (q.map (mapRingHom φ)):=by
  ext i:2
- rw[coeff_map,coeff_shift,coeff_shift,coeff_map,coe_mapRingHom,warp_map]
+ rw[coeff_map,lzh,lzh,coeff_map,coe_mapRingHom,lBa]
 theorem Fit.dy(h:Fit q E d):Fit (derivative q) (E-d) d:=by
  intro i hi
  rw[coeff_derivative] at hi ⊢
@@ -486,13 +486,13 @@ theorem Fit.dy(h:Fit q E d):Fit (derivative q) (E-d) d:=by
  have hc:(↑i+1:A[X])=C ((i:A)+1):=by simp
  rw[hc]
  exact(Nat.add_le_add_right (natDegree_mul_C_le ..) _).trans (by omega)
-theorem shift_dy:derivative (shift E d c q)=shift (E-d) d c (derivative q):=by
+theorem lAG:derivative (shift E d c q)=shift (E-d) d c (derivative q):=by
  ext i:2
- rw[coeff_derivative,coeff_shift,coeff_shift,coeff_derivative,Nat.succ_mul,
+ rw[coeff_derivative,lzh,lzh,coeff_derivative,Nat.succ_mul,
   Nat.sub_sub,add_comm (i*d),show(↑i+1:A[X])=C ((i:A)+1) by simp,
-  mul_comm _ (C _),mul_comm (q.coeff _) (C _),warp_const]
+  mul_comm _ (C _),mul_comm (q.coeff _) (C _),lA6]
 end
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart072
@@ -506,7 +506,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 section
@@ -514,7 +514,7 @@ open TrivSqZeroExt
 variable{S E:Type*} [CommRing S][CommRing E][Algebra S E]
 local notation "φ" => algebraMap S E
 variable(E) in
-def pairHom(d:Derivation ℤ S S):S →+* TrivSqZeroExt E E where
+def lz7(d:Derivation ℤ S S):S →+* TrivSqZeroExt E E where
  toFun x:=(φ x,φ (d x))
  map_one':=by
   apply TrivSqZeroExt.ext
@@ -538,7 +538,7 @@ def pairHom(d:Derivation ℤ S S):S →+* TrivSqZeroExt E E where
   · exact map_add φ x y
   change φ (d (x+y))=φ (d x)+φ (d y)
   rw[map_add,map_add]
-def takeSnd(f:E →+* TrivSqZeroExt E E)(h:∀x,(f x).fst=x):
+def lAY(f:E →+* TrivSqZeroExt E E)(h:∀x,(f x).fst=x):
   Derivation ℤ E E:=
  Derivation.mk' ((sndHom E E).toAddMonoidHom.comp f.toAddMonoidHom).toIntLinearMap
   (fun x y=>by
@@ -546,9 +546,9 @@ def takeSnd(f:E →+* TrivSqZeroExt E E)(h:∀x,(f x).fst=x):
    rw[map_mul,snd_mul,h,h,MulOpposite.smul_eq_mul_unop,MulOpposite.unop_op,
     smul_eq_mul,smul_eq_mul,mul_comm _ y])
 variable(E) in
-theorem prolong[Algebra.FormallySmooth S E](d:Derivation ℤ S S):
+theorem avC[Algebra.FormallySmooth S E](d:Derivation ℤ S S):
   ∃D:Derivation ℤ E E, ∀x,D (φ x)=φ (d x):=by
- letI:Algebra S (TrivSqZeroExt E E):=(pairHom E d).toAlgebra
+ letI:Algebra S (TrivSqZeroExt E E):=(lz7 E d).toAlgebra
  let g:TrivSqZeroExt E E →ₐ[S] E:={
   toRingHom:=(fstHom E E E).toRingHom
   commutes':=fun _=>rfl
@@ -558,7 +558,7 @@ theorem prolong[Algebra.FormallySmooth S E](d:Derivation ℤ S S):
  let h:=Algebra.FormallySmooth.liftOfSurjective (AlgHom.id S E) g hg hh
  have he (x:E):(h x).fst=x:=
   Algebra.FormallySmooth.liftOfSurjective_apply (AlgHom.id S E) g hg hh x
- refine⟨takeSnd h.toRingHom he,fun x=> ?_⟩
+ refine⟨lAY h.toRingHom he,fun x=> ?_⟩
  change (h (φ x)).snd=_
  rw[h.commutes]
  rfl
@@ -569,15 +569,15 @@ variable{A F L:Type*} [Field F][CommRing A][IsDomain A]
   [IsDiscreteValuationRing A][Algebra F A][Field L][Algebra A L][IsFractionRing A L]
 variable{π₀:A}
 section
-theorem residue_dvd(hπ:Irreducible π₀)(x:A):
+theorem aJ2(hπ:Irreducible π₀)(x:A):
   residue A x=0↔π₀∣x:=by
  rw[residue_eq_zero_iff,(irreducible_iff_uniformizer π₀).mp hπ,
   Ideal.mem_span_singleton]
-def residueSimple(F A:Type*)[Field F][CommRing A][Algebra F A]:=
+def lAq(F A:Type*)[Field F][CommRing A][Algebra F A]:=
  ∀x:A, ∃p:F[X], ¬ IsUnit (aeval x p)∧IsUnit (aeval x (derivative p))
-theorem simple_of_sep[Algebra F (ResidueField A)][IsScalarTower F A (ResidueField A)]
+theorem lAO[Algebra F (ResidueField A)][IsScalarTower F A (ResidueField A)]
   [Algebra.IsSeparable F (ResidueField A)]:
-  residueSimple F A:=by
+  lAq F A:=by
  intro x
  let ρ:=IsScalarTower.toAlgHom F A (ResidueField A)
  have he:(ρ:A→ResidueField A)=residue A:=rfl
@@ -588,7 +588,7 @@ theorem simple_of_sep[Algebra F (ResidueField A)][IsScalarTower F A (ResidueFiel
  rw[aeval_algHom_apply,he] at hz hh
  exact⟨p,fun hu=>((residue_ne_zero_iff_isUnit _).mpr hu) hz,
   (residue_ne_zero_iff_isUnit _).mp hh⟩
-theorem res_poly(d:A→ResidueField A)
+theorem lAp(d:A→ResidueField A)
   (hadd:∀a b,d (a+b)=d a+d b)
   (hmul:∀a b,d (a*b)=residue A a*d b+residue A b*d a)
   (hc:∀c,d (algebraMap F A c)=0)(x:A)(p:F[X]):
@@ -600,30 +600,30 @@ theorem res_poly(d:A→ResidueField A)
   rw[pow_succ,←mul_assoc,derivative_mul,derivative_X,map_mul,hmul,ih]
   simp only[map_add,map_mul,aeval_X,map_one]
   ring
-theorem residue_vanish(hs:residueSimple F A)(hπ:Irreducible π₀)
+theorem lAr(hs:lAq F A)(hπ:Irreducible π₀)
   (d:A→ResidueField A)
   (hadd:∀a b,d (a+b)=d a+d b)
   (hmul:∀a b,d (a*b)=residue A a*d b+residue A b*d a)
   (hc:∀c,d (algebraMap F A c)=0)(ht:d π₀=0)(x:A):d x=0:=by
  obtain⟨p,hp,hu⟩:=hs x
- obtain⟨b,hb⟩:=(residue_dvd hπ _).mp (not_not.mp (mt (residue_ne_zero_iff_isUnit _).mp hp))
- have he:=res_poly d hadd hmul hc x p
- rw[hb,hmul,ht,(residue_dvd hπ _).mpr (dvd_refl _),mul_zero,zero_mul,add_zero] at he
+ obtain⟨b,hb⟩:=(aJ2 hπ _).mp (not_not.mp (mt (residue_ne_zero_iff_isUnit _).mp hp))
+ have he:=lAp d hadd hmul hc x p
+ rw[hb,hmul,ht,(aJ2 hπ _).mpr (dvd_refl _),mul_zero,zero_mul,add_zero] at he
  exact(mul_eq_zero.mp he.symm).resolve_left ((residue_ne_zero_iff_isUnit _).mpr hu)
 end
 section
 local notation "ι" => algebraMap A L
 local notation "ι₀" => algebraMap F A
 variable{D R:Derivation ℤ L L}{a:A}
-def clears(D:Derivation ℤ L L)(a:A):Prop:=
+def aNM(D:Derivation ℤ L L)(a:A):Prop:=
  ∀x:A,ι a*D (ι x)∈(ι).range
-def hasDenom(A:Type*)[CommRing A][Algebra A L](D:Derivation ℤ L L):Prop:=
- ∃a:A,a≠0∧clears D a
+def lzN(A:Type*)[CommRing A][Algebra A L](D:Derivation ℤ L L):Prop:=
+ ∃a:A,a≠0∧aNM D a
 def preserves(A:Type*)[CommRing A][Algebra A L](D:Derivation ℤ L L):Prop:=
  ∀x:A,D (algebraMap A L x)∈(algebraMap A L).range
-theorem factor_out(hπ:Irreducible π₀)(hf:clears D (π₀*a))
+theorem lzF(hπ:Irreducible π₀)(hf:aNM D (π₀*a))
   (hc:∀c:F,D (ι (ι₀ c))∈(ι).range)(ht:D (ι π₀)∈(ι).range)
-  (hs:residueSimple F A):clears D a:=by
+  (hs:lAq F A):aNM D a:=by
  choose d hd using fun x=>RingHom.mem_range.mp (hf x)
  have hadd (x y:A):d (x+y)=d x+d y:=by
   apply IsFractionRing.injective A L
@@ -634,23 +634,23 @@ theorem factor_out(hπ:Irreducible π₀)(hf:clears D (π₀*a))
   ring
  have hv (x:A) (hx:D (ι x)∈(ι).range):residue A (d x)=0:=by
   obtain⟨y,hy⟩:=RingHom.mem_range.mp hx
-  apply(residue_dvd hπ _).mpr
+  apply(aJ2 hπ _).mpr
   refine⟨a*y,IsFractionRing.injective A L ?_⟩
   rw[hd,←hy,map_mul,map_mul,map_mul,mul_assoc]
  have he (x:A):residue A (d x)=0:=
-  residue_vanish hs hπ (fun z=>residue A (d z))
+  lAr hs hπ (fun z=>residue A (d z))
    (fun x y=>by rw[hadd,map_add])
    (fun x y=>by rw[hmul,map_add,map_mul,map_mul])
    (fun c=>hv _ (hc c)) (hv _ ht) x
  intro x
- obtain⟨y,hy⟩:=(residue_dvd hπ _).mp (he x)
+ obtain⟨y,hy⟩:=(aJ2 hπ _).mp (he x)
  refine RingHom.mem_range.mpr ⟨y,?_⟩
  have hh:=hd x
  rw[hy,map_mul,map_mul,mul_assoc] at hh
  exact mul_left_cancel₀ ((map_ne_zero_iff ι (IsFractionRing.injective A L)).mpr hπ.ne_zero) hh
-theorem regular(hπ:Irreducible π₀)(hf:hasDenom A D)
+theorem regular(hπ:Irreducible π₀)(hf:lzN A D)
   (hc:∀c:F,D (ι (ι₀ c))∈(ι).range)(ht:D (ι π₀)∈(ι).range)
-  (hs:residueSimple F A):preserves A D:=by
+  (hs:lAq F A):preserves A D:=by
  obtain⟨a,ha,h⟩:=hf
  obtain⟨n,u,rfl⟩:=eq_unit_mul_pow_irreducible ha hπ
  clear ha
@@ -663,10 +663,10 @@ theorem regular(hπ:Irreducible π₀)(hf:hasDenom A D)
   rw[map_mul,hy,←mul_assoc,←map_mul,Units.inv_mul,map_one,one_mul]
  | succ n ih=>
   rw[pow_succ',mul_left_comm] at h
-  exact ih (factor_out hπ h hc ht hs)
+  exact ih (lzF hπ h hc ht hs)
 end
 end
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart073
@@ -680,7 +680,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 open IsLocalRing IsDiscreteValuationRing
@@ -691,7 +691,7 @@ local notation "ι" => algebraMap A L
 local notation "ι₀" => algebraMap F A
 variable{D R:Derivation ℤ L L}{a:A}
 variable[Algebra.EssFiniteType ℤ A]
-theorem denominator(D:Derivation ℤ L L):hasDenom A D:=by
+theorem denominator(D:Derivation ℤ L L):lzN A D:=by
  let d:=D.compAlgebraMap A
  have hf:=Submodule.fg_range d.liftKaehlerDifferential
  have he:IsFractional (nonZeroDivisors A) d.liftKaehlerDifferential.range:=
@@ -704,7 +704,7 @@ theorem denominator(D:Derivation ℤ L L):hasDenom A D:=by
  rw[Algebra.smul_def] at hr
  exact hr
 theorem pivot(hπ:Irreducible π₀)(hc:∀c:F,D (ι (ι₀ c))=0)
-  (hs:residueSimple F A)(hx:D (ι a)=1):D (ι π₀)≠0:=by
+  (hs:lAq F A)(hx:D (ι a)=1):D (ι π₀)≠0:=by
  intro hz
  let E:=(ι π₀)⁻¹•D
  have ht:E (ι π₀)∈(ι).range:=by
@@ -718,9 +718,9 @@ theorem pivot(hπ:Irreducible π₀)(hc:∀c:F,D (ι (ι₀ c))=0)
  have hv:ι π₀≠0:=(map_ne_zero_iff ι (IsFractionRing.injective A L)).mpr hπ.ne_zero
  have hu:π₀*b=1:=IsFractionRing.injective A L (by rw[map_mul,hb,mul_inv_cancel₀ hv,map_one])
  exact hπ.not_isUnit ⟨⟨π₀,b,hu,(mul_comm ..).trans hu⟩,rfl⟩
-theorem adapt_at(hc:∀c:F,D (ι (ι₀ c))=0)
+theorem ly0(hc:∀c:F,D (ι (ι₀ c))=0)
   (hr:∀c:F,R (ι (ι₀ c))∈(ι).range)
-  (hs:residueSimple F A)(hx:D (ι a)=1):
+  (hs:lAq F A)(hx:D (ι a)=1):
   ∃(c:L) (π₀:A),Irreducible π₀∧(R-c•D) (ι π₀)=0∧preserves A (R-c•D):=by
  obtain⟨π₀,hπ⟩:=exists_irreducible A
  have hn:=pivot hπ hc hs hx
@@ -733,7 +733,7 @@ theorem adapt_at(hc:∀c:F,D (ι (ι₀ c))=0)
    exact hr t
  · rw[ht]
    exact Subring.zero_mem _
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart074
@@ -747,7 +747,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 section
@@ -758,10 +758,10 @@ variable{π₀:A}
 local notation "ι" => algebraMap A L
 local notation "ι₀" => algebraMap F A
 variable{D R:Derivation ℤ L L}{a:A}
-def logarithmic(A:Type*)[CommRing A][Algebra A L](D:Derivation ℤ L L):Prop:=
+def lzX(A:Type*)[CommRing A][Algebra A L](D:Derivation ℤ L L):Prop:=
  ∀x:L, ∃t:A,D x=x*algebraMap A L t
 omit [IsFractionRing A L] in
-theorem log_on_ring(hπ:Irreducible π₀)(hd:D (ι π₀)=0)(hp:preserves A D)
+theorem lzW(hπ:Irreducible π₀)(hd:D (ι π₀)=0)(hp:preserves A D)
   (x:A):∃t:A,D (ι x)=ι x*ι t:=by
  by_cases hx:x=0
  · exact⟨0,by rw[hx,map_zero,map_zero,zero_mul]⟩
@@ -773,15 +773,15 @@ theorem log_on_ring(hπ:Irreducible π₀)(hd:D (ι π₀)=0)(hp:preserves A D)
  rw[map_mul,map_pow,D.leibniz,D.leibniz_pow,hd,smul_zero,smul_zero,
   smul_eq_mul,smul_eq_mul,mul_zero,zero_add,←hc]
  ring
-theorem log_on_field(hπ:Irreducible π₀)(hd:D (ι π₀)=0)(hp:preserves A D):
-  logarithmic A D:=by
+theorem lzV(hπ:Irreducible π₀)(hd:D (ι π₀)=0)(hp:preserves A D):
+  lzX A D:=by
  intro x
  obtain⟨a,b,hb,h⟩:=IsFractionRing.div_surjective A x
  have hn:ι b≠0:=(map_ne_zero_iff ι (IsFractionRing.injective A L)).mpr
   (mem_nonZeroDivisors_iff_ne_zero.mp hb)
  have he:ι a=x*ι b:=(div_eq_iff hn).mp h
- obtain⟨r,hr⟩:=log_on_ring hπ hd hp a
- obtain⟨s,hs⟩:=log_on_ring hπ hd hp b
+ obtain⟨r,hr⟩:=lzW hπ hd hp a
+ obtain⟨s,hs⟩:=lzW hπ hd hp b
  refine⟨r-s,mul_left_cancel₀ hn ?_⟩
  rw[he,D.leibniz,smul_eq_mul,smul_eq_mul,hs] at hr
  rw[map_sub,eq_sub_of_add_eq' hr]
@@ -789,13 +789,13 @@ theorem log_on_field(hπ:Irreducible π₀)(hd:D (ι π₀)=0)(hp:preserves A D)
 variable[Algebra.EssFiniteType ℤ A]
 theorem adapt(hc:∀c:F,D (ι (ι₀ c))=0)
   (hr:∀c:F,R (ι (ι₀ c))∈(ι).range)
-  (hs:residueSimple F A)(hx:D (ι a)=1):
-  ∃c:L,logarithmic A (R-c•D):=by
- obtain⟨c,b,hb,he,hp⟩:=adapt_at hc hr hs hx
- exact⟨c,log_on_field hb he hp⟩
+  (hs:lAq F A)(hx:D (ι a)=1):
+  ∃c:L,lzX A (R-c•D):=by
+ obtain⟨c,b,hb,he,hp⟩:=ly0 hc hr hs hx
+ exact⟨c,lzV hb he hp⟩
 theorem tangent(hc:∀c:F,D (ι (ι₀ c))=0)
   (hr:∀c:F,R (ι (ι₀ c))∈(ι).range)
-  (hs:residueSimple F A)(hx:D (ι a)=1)
+  (hs:lAq F A)(hx:D (ι a)=1)
   (x y:L)(hd:D x=1)(hz:R x=0):
   ∃u v:A,R y=y*ι u+x*D y*ι v:=by
  obtain⟨c,hl⟩:=adapt hc hr hs hx
@@ -810,7 +810,7 @@ end
 section
 variable{F E:Type*} [Field F][Field E][Algebra F E]{p:ℕ}
 variable{x:E}{g:F[X]}{f:Polynomial (F[X])}
-theorem sep_below[CharP F p](hn:g≠0)(hd:g.natDegree<p)
+theorem lAB[CharP F p](hn:g≠0)(hd:g.natDegree<p)
   (hh:aeval x g=0):IsSeparable F x:=by
  have ha:IsAlgebraic F x:=⟨g,hn,hh⟩
  have hi:=minpoly.irreducible (isAlgebraic_iff_isIntegral.mp ha)
@@ -819,7 +819,7 @@ theorem sep_below[CharP F p](hn:g≠0)(hd:g.natDegree<p)
  · exact he
  rw[←he,natDegree_expand] at hlt
  exact False.elim ((not_le_of_gt hlt) (Nat.le_mul_of_pos_left _ hq.natDegree_pos))
-theorem primitive_map(hp:f.IsPrimitive)(x:E):
+theorem lAe(hp:f.IsPrimitive)(x:E):
   f.map (aeval (R:=F) x).toRingHom≠0:=by
  intro h
  apply minpoly.not_isUnit F x
@@ -836,12 +836,12 @@ variable{F K L:Type*} [Field F][Field K][Field L]
   [Algebra F[X] K][IsFractionRing F[X] K]
   [Algebra K L][Algebra F[X] L][IsScalarTower F[X] K L]
   [FiniteDimensional K L]{p:ℕ}
-theorem inj_base(K:Type*)[Field K][Algebra F[X] K][IsFractionRing F[X] K]
+theorem lzS(K:Type*)[Field K][Algebra F[X] K][IsFractionRing F[X] K]
   [Algebra K L][IsScalarTower F[X] K L]:
   Function.Injective (algebraMap F[X] L):=by
  rw[IsScalarTower.algebraMap_eq F[X] K L]
  exact(algebraMap K L).injective.comp (IsFractionRing.injective F[X] K)
-theorem primitive_relation(F:Type*)[Field F]
+theorem lAg(F:Type*)[Field F]
   [Algebra F[X] K][IsFractionRing F[X] K][Algebra F[X] L][IsScalarTower F[X] K L]
   (h:finrank K L<p)(y:L):
   ∃q:Polynomial (F[X]),q.IsPrimitive∧q.natDegree<p∧aeval y q=0:=by
@@ -863,13 +863,13 @@ theorem primitive_relation(F:Type*)[Field F]
    exact hdeg.trans_lt ((minpoly.natDegree_le y).trans_lt h)
  rw[eq_C_content_mul_primPart q,map_mul,aeval_C] at hz
  exact(mul_eq_zero.mp hz).resolve_left (fun he=>
-  hn (content_eq_zero_iff.mp ((map_eq_zero_iff _ (inj_base K)).mp he)))
+  hn (content_eq_zero_iff.mp ((map_eq_zero_iff _ (lzS K)).mp he)))
 variable{A:Type*} [CommRing A][IsDomain A][IsDiscreteValuationRing A]
   [Algebra F[X] A][Algebra A L][IsFractionRing A L][IsScalarTower F[X] A L]
   [Algebra F A][IsScalarTower F F[X] A][Algebra F (IsLocalRing.ResidueField A)]
   [IsScalarTower F A (IsLocalRing.ResidueField A)]
 open IsLocalRing
-theorem read_at(A:Type*)[CommRing A][IsLocalRing A]
+theorem aIP(A:Type*)[CommRing A][IsLocalRing A]
   [Algebra F[X] A][Algebra F A][IsScalarTower F F[X] A]
   [Algebra F (ResidueField A)][IsScalarTower F A (ResidueField A)]:
   (residue A).comp (algebraMap F[X] A) =
@@ -881,7 +881,7 @@ theorem read_at(A:Type*)[CommRing A][IsLocalRing A]
  change ρ (τ q)=aeval (ρ (τ X)) q
  rw[aeval_algHom_apply,aeval_algHom_apply,aeval_X_left_apply]
 end
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart075
@@ -895,7 +895,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 open IsLocalRing
@@ -903,7 +903,7 @@ variable{L A:Type*} [Field L][CommRing A][IsDomain A][IsDiscreteValuationRing A]
   [Algebra A L][IsFractionRing A L]
 local notation "ι" => algebraMap A L
 variable(A) in
-theorem either_inverse(x:L):x∈(ι).range∨x⁻¹∈(ι).range:=by
+theorem lzt(x:L):x∈(ι).range∨x⁻¹∈(ι).range:=by
  obtain⟨a,b,hb,rfl⟩:=IsFractionRing.div_surjective A x
  have hn:ι b≠0:=IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hb
  obtain⟨c,h|h⟩:=ValuationRing.cond a b
@@ -914,7 +914,7 @@ theorem either_inverse(x:L):x∈(ι).range∨x⁻¹∈(ι).range:=by
  · left
    exact RingHom.mem_range.mpr ⟨c,(eq_div_iff hn).mpr (by rw[mul_comm,←map_mul,h])⟩
 variable(A) in
-theorem pick_ratio(v:ℕ→ L)(s:Finset ℕ)(hn:s.Nonempty)(hv:∀i∈s,v i≠0):
+theorem lAb(v:ℕ→ L)(s:Finset ℕ)(hn:s.Nonempty)(hv:∀i∈s,v i≠0):
   ∃j∈s, ∀i∈s,v i/v j∈(ι).range:=by
  induction s using Finset.induction_on with
  | empty=>exact False.elim (not_nonempty_empty hn)
@@ -927,7 +927,7 @@ theorem pick_ratio(v:ℕ→ L)(s:Finset ℕ)(hn:s.Nonempty)(hv:∀i∈s,v i≠0)
     simpa using hx
   obtain⟨j,hj,hm⟩:=ih he fun i hi=>hv _ (mem_insert_of_mem hi)
   have hj':j∈insert a s:=mem_insert_of_mem hj
-  rcases either_inverse A (v a/v j) with ht|ht
+  rcases lzt A (v a/v j) with ht|ht
   · refine⟨j,hj',?_⟩
     intro i hi
     rcases mem_insert.mp hi with rfl|hi
@@ -942,11 +942,11 @@ theorem pick_ratio(v:ℕ→ L)(s:Finset ℕ)(hn:s.Nonempty)(hv:∀i∈s,v i≠0)
   rwa[div_mul_div_cancel₀ (hv j hj')] at hh
 variable{E:Type*} [Field E][Algebra E L]
 variable(A) in
-theorem model_poly{q:E[X]}(hq:q≠0):
+theorem lzZ{q:E[X]}(hq:q≠0):
   ∃(c:E) (b:A[X]) (j:ℕ),b.map ι=(C c*q).map (algebraMap E L) ∧
    b.coeff j=1∧b.natDegree≤q.natDegree:=by
  let v:=fun i=>algebraMap E L (q.coeff i)
- obtain⟨j,hj,ht⟩:=pick_ratio A v q.support (support_nonempty.mpr hq)
+ obtain⟨j,hj,ht⟩:=lAb A v q.support (support_nonempty.mpr hq)
   (fun i hi=>(map_ne_zero_iff _ (algebraMap E L).injective).mpr (Polynomial.mem_support_iff.mp hi))
  let c:=(q.coeff j)⁻¹
  have hw:(C c*q).map (algebraMap E L)∈lifts ι:=by
@@ -965,7 +965,7 @@ theorem model_poly{q:E[X]}(hq:q≠0):
    rw[←coeff_map,hb,coeff_map,coeff_C_mul,show c=(q.coeff j)⁻¹ from rfl,inv_mul_cancel₀ (Polynomial.mem_support_iff.mp hj),map_one,map_one]
  rw[←natDegree_map_eq_of_injective (IsFractionRing.injective A L),hb]
  exact natDegree_map_le.trans (natDegree_C_mul_le ..)
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart076
@@ -979,7 +979,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 open IsLocalRing
@@ -989,12 +989,12 @@ local notation "ι" => algebraMap A L
 variable{E F:Type*} [Field E][Field F][Algebra E L]{p:ℕ}
   [Algebra F (ResidueField A)][CharP F p]
 local notation "S₀" => separableClosure F (ResidueField A)
-def Good(F E A L:Type*)[Field F][Field E][CommRing A][IsLocalRing A][Field L]
+def amg(F E A L:Type*)[Field F][Field E][CommRing A][IsLocalRing A][Field L]
   [Algebra E L][Algebra A L][Algebra F (ResidueField A)]:Prop:=
  ∀b:A,algebraMap A L b∈Set.range (algebraMap E L)→IsSeparable F (residue A b)
-theorem down_step(h:Good F E A L){q:E[X]}(hq:q≠0)(hd:q.natDegree<p)
+theorem lzs(h:amg F E A L){q:E[X]}(hq:q≠0)(hd:q.natDegree<p)
   (b:A)(hb:aeval (ι b) q=0):IsSeparable F (residue A b):=by
- obtain⟨c,f,j,hf,hj,ht⟩:=model_poly (L:=L) A hq
+ obtain⟨c,f,j,hf,hj,ht⟩:=lzZ (L:=L) A hq
  have hv:f.eval b=0:=by
   apply IsFractionRing.injective A L
   rw[map_zero,←eval₂_at_apply,eval₂_eq_eval_map,hf,←eval₂_eq_eval_map,←aeval_def,map_mul,hb,mul_zero]
@@ -1017,9 +1017,9 @@ theorem down_step(h:Good F E A L){q:E[X]}(hq:q≠0)(hd:q.natDegree<p)
   exact natDegree_map_le.trans_lt (ht.trans_lt hd)
  have:CharP S₀ p:=CharP.of_ringHom_of_ne_zero (algebraMap F S₀) p (by omega)
  apply IsSeparable.of_algebra_isSeparable_of_isSeparable F
-  (sep_below hn hh (x:=residue A b) ?_)
+  (lAB hn hh (x:=residue A b) ?_)
  rw[aeval_def,eval₂_eq_eval_map,hg,eval_map,eval₂_at_apply,hv,map_zero]
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart077
@@ -1033,7 +1033,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 open IsLocalRing
@@ -1045,7 +1045,7 @@ variable{E F:Type*} [Field E][Field F][Algebra E L]{p:ℕ}
 local notation "S₀" => separableClosure F (ResidueField A)
 open IntermediateField
 variable{q:E[X]}
-theorem adjoining(h:Good F E A L)(x:L)(hx:x∈q.rootSet L)(hd:q.natDegree<p):
+theorem ly1(h:amg F E A L)(x:L)(hx:x∈q.rootSet L)(hd:q.natDegree<p):
   ∀b:A,ι b∈E⟮x⟯ → IsSeparable F (residue A b):=by
  obtain⟨hn,he⟩:=mem_rootSet.mp hx
  have hi:=isAlgebraic_iff_isIntegral.mp (show IsAlgebraic E x from ⟨q,hn,he⟩)
@@ -1055,11 +1055,11 @@ theorem adjoining(h:Good F E A L)(x:L)(hx:x∈q.rootSet L)(hd:q.natDegree<p):
   exact(natDegree_le_of_dvd (minpoly.dvd E _ he) hn).trans_lt hd
  intro b hb
  let y:E⟮x⟯ := ⟨ι b,hb⟩
- apply down_step h (minpoly.ne_zero (IsIntegral.of_finite E y))
+ apply lzs h (minpoly.ne_zero (IsIntegral.of_finite E y))
   ((minpoly.natDegree_le y).trans_lt hlt)
  change aeval (algebraMap E⟮x⟯ L y) (minpoly E y)=0
  rw[aeval_algebraMap_apply,minpoly.aeval,map_zero]
-theorem successive(h:Good F E A L)(s:Finset L)(hs:(s:Set L)⊆q.rootSet L)
+theorem bbj(h:amg F E A L)(s:Finset L)(hs:(s:Set L)⊆q.rootSet L)
   (hd:q.natDegree<p):
   ∀b:A,ι b∈adjoin E (s:Set L)→IsSeparable F (residue A b):=by
  induction s using Finset.induction_on with
@@ -1070,7 +1070,7 @@ theorem successive(h:Good F E A L)(s:Finset L)(hs:(s:Set L)⊆q.rootSet L)
  | @insert x s _ ih=>
   rw[coe_insert] at hs ⊢
   let J:=adjoin E (s:Set L)
-  have hh:Good F J A L:=by
+  have hh:amg F J A L:=by
    rintro b ⟨y,hy⟩
    apply ih (Set.Subset.trans (Set.subset_insert x _) hs)
    rw[←hy]
@@ -1083,8 +1083,8 @@ theorem successive(h:Good F E A L)(s:Finset L)(hs:(s:Set L)⊆q.rootSet L)
    rw[restrictScalars_adjoin,Set.union_singleton]
    exact adjoin_insert_adjoin E (s:Set L) x
   rw[←he]
-  exact adjoining hh x hx (natDegree_map_le.trans_lt hd)
-end Koala73.Polar
+  exact ly1 hh x hx (natDegree_map_le.trans_lt hd)
+end abk.Polar
 end
 end
 end GroupLegacyPart078
@@ -1098,7 +1098,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 open IsLocalRing
@@ -1110,9 +1110,9 @@ variable{E F:Type*} [Field E][Field F][Algebra E L]{p:ℕ}
 local notation "S₀" => separableClosure F (ResidueField A)
 open IntermediateField
 variable{q:E[X]}
-def SmallSplit(E L:Type*)[Field E][Field L][Algebra E L](p:ℕ):Prop:=
+def lyZ(E L:Type*)[Field E][Field L][Algebra E L](p:ℕ):Prop:=
  ∃q:E[X],q.natDegree<p∧IsSplittingField E L q
-theorem split_safe(h:Good F E A L)(ht:SmallSplit E L p):
+theorem lAS(h:amg F E A L)(ht:lyZ E L p):
   Algebra.IsSeparable F (ResidueField A):=by
  obtain⟨q,hd,hi⟩:=ht
  have hs:adjoin E (q.rootSet L)= ⊤ := by
@@ -1126,37 +1126,37 @@ theorem split_safe(h:Good F E A L)(ht:SmallSplit E L p):
  intro z
  obtain⟨b,rfl⟩:=residue_surjective z
  have hh:=q.rootSet_finite L
- apply successive h hh.toFinset (by rw[Set.Finite.coe_toFinset]) hd b
+ apply bbj h hh.toFinset (by rw[Set.Finite.coe_toFinset]) hd b
  rw[Set.Finite.coe_toFinset,hs]
  exact mem_top
 variable[Algebra F[X] E][IsFractionRing F[X] E][Algebra F[X] L]
  [IsScalarTower F[X] E L][Algebra F[X] A][IsScalarTower F[X] A L]
  [Algebra F A][IsScalarTower F F[X] A][IsScalarTower F A (ResidueField A)]
 variable{G:F[X]}
-theorem ground_safe(E L:Type*)[Field E][Field L]
+theorem lzM(E L:Type*)[Field E][Field L]
   [Algebra F[X] E][IsFractionRing F[X] E][Algebra E L]
   [Algebra F[X] L][IsScalarTower F[X] E L][Algebra A L][IsFractionRing A L]
   [IsScalarTower F[X] A L]
   (hn:G≠0)(hd:G.natDegree<p)
-  (he:residue A (algebraMap F[X] A G)=0):Good F E A L:=by
+  (he:residue A (algebraMap F[X] A G)=0):amg F E A L:=by
  let x:=residue A (algebraMap F[X] A X)
  have hz:aeval x G=0:=by
   change ((aeval (R:=F) (residue A (algebraMap F[X] A X))).toRingHom G)=0
-  rw[←read_at]
+  rw[←aIP]
   exact he
- let t:S₀:=⟨x,mem_separableClosure_iff.mpr (sep_below hn hd hz)⟩
+ let t:S₀:=⟨x,mem_separableClosure_iff.mpr (lAB hn hd hz)⟩
  have hp:1<p:=by
   have ht:p≠1:=fun ht=>one_ne_zero (α:=F) (by simpa[ht] using CharP.cast_eq_zero F p)
   omega
  have:CharP S₀ p:=CharP.of_ringHom_of_ne_zero (algebraMap F S₀) p (by omega)
  rintro b ⟨y,hy⟩
- obtain⟨v,hv,hlt,hev⟩:=primitive_relation F (K:=E) (L:=E)
+ obtain⟨v,hv,hlt,hev⟩:=lAg F (K:=E) (L:=E)
   (by rwa[Module.finrank_self]) y
  have hb:aeval b v=0:=by
   apply IsFractionRing.injective A L
   rw[map_zero,←aeval_algebraMap_apply,←hy,aeval_algebraMap_apply,hev,map_zero]
  apply IsSeparable.of_algebra_isSeparable_of_isSeparable F
-  (sep_below (p:=p) (primitive_map hv t) (natDegree_map_le.trans_lt hlt)
+  (lAB (p:=p) (lAe hv t) (natDegree_map_le.trans_lt hlt)
    (x:=residue A b) ?_)
  rw[aeval_def,eval₂_eq_eval_map,Polynomial.map_map]
  have hc:(algebraMap S₀ (ResidueField A)).comp (aeval (R:=F) t).toRingHom =
@@ -1166,8 +1166,8 @@ theorem ground_safe(E L:Type*)[Field E][Field L]
   exact(aeval_algHom_apply (separableClosure F (ResidueField A)).val t z).symm
  rw[hc]
  change eval _ (v.map (aeval (R:=F) (residue A (algebraMap F[X] A X))).toRingHom)=_
- rw[eval_map,←read_at,←Polynomial.hom_eval₂,←aeval_def,hb,map_zero]
-end Koala73.Polar
+ rw[eval_map,←aIP,←Polynomial.hom_eval₂,←aeval_def,hb,map_zero]
+end abk.Polar
 end
 end
 end GroupLegacyPart079
@@ -1181,7 +1181,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 variable{F K L:Type*} [Field F][Field K][Field L]
@@ -1195,18 +1195,18 @@ variable{A:Type*} [CommRing A][IsDomain A][IsDiscreteValuationRing A]
 open IsLocalRing
 variable{G:F[X]} [CharP F p]
 include K L in
-theorem simple_point(h:SmallSplit K L p)
+theorem aBU(h:lyZ K L p)
   (hn:G≠0)(hd:G.natDegree<p)
-  (he:residue A (algebraMap F[X] A G)=0):residueSimple F A:=by
+  (he:residue A (algebraMap F[X] A G)=0):lAq F A:=by
  have:Algebra.IsSeparable F (ResidueField A):=
-  split_safe (ground_safe K L hn hd he) h
- exact simple_of_sep
+  lAS (lzM K L hn hd he) h
+ exact lAO
 variable[Algebra.EssFiniteType ℤ A]
 variable{D R:Derivation ℤ L L}
 local notation "ι" => algebraMap A L
 local notation "ι₁" => algebraMap F[X] L
 include K in
-theorem local_gradient(h:SmallSplit K L p)
+theorem lzU(h:lyZ K L p)
   (hn:G≠0)(hd:G.natDegree<p)
   (he:residue A (algebraMap F[X] A G)=0)
   (hbase:∀c:F,D (ι₁ (C c))=0)
@@ -1223,8 +1223,8 @@ theorem local_gradient(h:SmallSplit K L p)
   rw[eq,h',←eq]
   exact RingHom.mem_range.mpr ⟨_,rfl⟩
  rw[IsScalarTower.algebraMap_apply F[X] A L] at hx
- exact tangent hc hr (simple_point h hn hd he) hx x y hdx hz
-end Koala73.Polar
+ exact tangent hc hr (aBU h hn hd he) hx x y hdx hz
+end abk.Polar
 end
 end
 end GroupLegacyPart080
@@ -1238,7 +1238,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 variable{A L:Type*} [CommRing A][IsDomain A]
@@ -1247,23 +1247,23 @@ local notation "ι" => algebraMap A L
 variable{P Q U V:L[X]}{c:L}
 def bounded(A:Type*)[CommRing A][Algebra A L](c:L)(P:L[X]):Prop:=
  ∀i:ℕ,c*P.coeff i∈(algebraMap A L).range
-def dominates(A:Type*)[CommRing A][Algebra A L](P Q:L[X]):Prop:=
+def lzr(A:Type*)[CommRing A][Algebra A L](P Q:L[X]):Prop:=
  ∀c:L,bounded A c P→ bounded A c Q
 variable(A) in
-theorem clear_poly(P:L[X]):
+theorem lzg(P:L[X]):
   ∃(a:A) (q:A[X]),ι a≠0∧q.map ι=C (ι a)*P:=by
  obtain⟨a,ha,hq⟩:=IsLocalization.integerNormalization_spec (nonZeroDivisors A) P
  refine⟨a,_,IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors ha,hq.trans ?_⟩
  rw[←algebraMap_smul L,Polynomial.smul_eq_C_mul]
 omit [IsDomain A] in
-theorem product_dvd[NormalizedGCDMonoid A]{a:A}{p q:A[X]}
+theorem lAl[NormalizedGCDMonoid A]{a:A}{p q:A[X]}
   (h:∀i:ℕ,a∣(p*q).coeff i)(i j:ℕ):
   a∣p.coeff i*q.coeff j:=by
  have hd:a∣(p*q).content:=
   dvd_content_iff_C_dvd.mpr ((C_dvd_iff_dvd_coeff ..).mpr h)
  exact(hd.trans (associated_content_mul p q).dvd).trans
   (mul_dvd_mul (content_dvd_coeff i) (content_dvd_coeff j))
-theorem scaled_dvd{a x:A}{y:L}(ha:ι a≠0)(hx:ι x=ι a*y):
+theorem aIZ{a x:A}{y:L}(ha:ι a≠0)(hx:ι x=ι a*y):
   a∣x↔y∈(ι).range:=by
  constructor
  · rintro ⟨t,rfl⟩
@@ -1273,10 +1273,10 @@ theorem scaled_dvd{a x:A}{y:L}(ha:ι a≠0)(hx:ι x=ι a*y):
  obtain⟨b,rfl⟩:=RingHom.mem_range.mp h
  exact⟨b,IsFractionRing.injective A L (hx.trans (map_mul ..).symm)⟩
 variable[NormalizedGCDMonoid A]
-theorem split_product(hp:bounded A c (P*Q))(i j:ℕ):
+theorem lAR(hp:bounded A c (P*Q))(i j:ℕ):
   c*(P.coeff i*Q.coeff j)∈(ι).range:=by
- obtain⟨a,p,ha,he⟩:=clear_poly A (C c*P)
- obtain⟨b,q,hb,hf⟩:=clear_poly A Q
+ obtain⟨a,p,ha,he⟩:=lzg A (C c*P)
+ obtain⟨b,q,hb,hf⟩:=lzg A Q
  have hn:ι (a*b)≠0:=by rw[map_mul];exact mul_ne_zero ha hb
  have hw:(p*q).map ι=C (ι (a*b))*(C c*(P*Q)):=by
   rw[Polynomial.map_mul,he,hf,map_mul,map_mul]
@@ -1284,12 +1284,12 @@ theorem split_product(hp:bounded A c (P*Q))(i j:ℕ):
  have hx (n:ℕ):a*b∣(p*q).coeff n:=by
   have hr:=congrArg (fun v:L[X]=>v.coeff n) hw
   rw[coeff_map,coeff_C_mul,coeff_C_mul] at hr
-  exact(scaled_dvd hn hr).mpr (hp n)
- apply(scaled_dvd (x:=p.coeff i*q.coeff j) hn _).mp (product_dvd hx i j)
+  exact(aIZ hn hr).mpr (hp n)
+ apply(aIZ (x:=p.coeff i*q.coeff j) hn _).mp (lAl hx i j)
  rw[map_mul,←coeff_map,←coeff_map,he,hf,coeff_C_mul,coeff_C_mul,
   coeff_C_mul,map_mul]
  ring
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart081
@@ -1303,7 +1303,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 section
@@ -1312,11 +1312,11 @@ variable{A L:Type*} [CommRing A][IsDomain A]
 local notation "ι" => algebraMap A L
 variable{P Q U V:L[X]}{c:L}
 omit [IsDomain A] [IsFractionRing A L] in
-theorem dominates.refl(A:Type*)[CommRing A][Algebra A L](P:L[X]):
-  dominates A P P:=fun _ h=>h
+theorem lzr.refl(A:Type*)[CommRing A][Algebra A L](P:L[X]):
+  lzr A P P:=fun _ h=>h
 variable[NormalizedGCDMonoid A]
-theorem dominates.mul(hp:dominates A P U)(hq:dominates A Q V):
-  dominates A (P*Q) (U*V):=by
+theorem lzr.mul(hp:lzr A P U)(hq:lzr A Q V):
+  lzr A (P*Q) (U*V):=by
  intro c h n
  rw[coeff_mul,mul_sum]
  apply Subring.sum_mem
@@ -1328,19 +1328,19 @@ theorem dominates.mul(hp:dominates A P U)(hq:dominates A Q V):
  apply hp
  intro l
  rw[mul_right_comm,mul_assoc]
- exact split_product h l k
-theorem dominates.list{ι':Type*}{f g:ι'→ L[X]}(s:Multiset ι')
-  (h:∀i∈s,dominates A (f i) (g i)):
-  dominates A (s.map f).prod (s.map g).prod:=by
+ exact lAR h l k
+theorem lzr.list{ι':Type*}{f g:ι'→ L[X]}(s:Multiset ι')
+  (h:∀i∈s,lzr A (f i) (g i)):
+  lzr A (s.map f).prod (s.map g).prod:=by
  induction s using Multiset.induction_on with
- | empty=>rw[Multiset.map_zero,Multiset.map_zero,Multiset.prod_zero];exact dominates.refl _ _
+ | empty=>rw[Multiset.map_zero,Multiset.map_zero,Multiset.prod_zero];exact lzr.refl _ _
  | cons i s ih=>
   rw[Multiset.map_cons,Multiset.map_cons,Multiset.prod_cons,Multiset.prod_cons]
   exact(h i (Multiset.mem_cons_self ..)).mul
    (ih (fun j hj=>h j (Multiset.mem_cons_of_mem hj)))
 omit [IsDomain A] [IsFractionRing A L] [NormalizedGCDMonoid A] in
 theorem triple{x y z r:L}{a b d:A}(he:r=x*ι a+y*ι b+z*ι d):
-  dominates A (C x+C y*X+C z*X^2)
+  lzr A (C x+C y*X+C z*X^2)
    (C x+C y*X+C z*X^2+C r*X^3):=by
  intro c h n
  rw[coeff_add,mul_add]
@@ -1365,7 +1365,7 @@ universe u
 open IsLocalRing
 variable{S L:Type u} [CommRing S][IsDedekindDomain S]
   [Field L][Algebra S L][IsFractionRing S L][Algebra.EssFiniteType ℤ S]
-theorem everywhere{x:L}{s t:S}(hs:s≠0)
+theorem lzC{x:L}{s t:S}(hs:s≠0)
   (he:algebraMap S L t=algebraMap S L s*x)
   (loc:∀(A:Type u)[CommRing A][IsDomain A][IsDiscreteValuationRing A]
    [Algebra S A][Algebra A L][IsScalarTower S A L][IsFractionRing A L]
@@ -1407,7 +1407,7 @@ variable{F K L:Type u} [Field F][Field K][Field L]
   [Algebra.EssFiniteType ℤ F[X]]{p:ℕ}
 local notation "ρ" => algebraMap F[X] L
 include K in
-theorem return_base{s t:F[X]}(hs:s≠0)
+theorem lAs{s t:F[X]}(hs:s≠0)
   (loc:∀(A:Type u)[CommRing A][IsDomain A][IsDiscreteValuationRing A]
    [Algebra F[X] A][Algebra A L][IsScalarTower F[X] A L][IsFractionRing A L]
    [Algebra.EssFiniteType ℤ A],
@@ -1415,7 +1415,7 @@ theorem return_base{s t:F[X]}(hs:s≠0)
   s∣t:=by
  let S:=integralClosure F[X] L
  let x:=algebraMap F[X] K t/algebraMap F[X] K s
- have hsn:=(map_ne_zero_iff ρ (inj_base K)).mpr hs
+ have hsn:=(map_ne_zero_iff ρ (lzS K)).mpr hs
  have hv:algebraMap K L x=ρ t/ρ s:=by
   rw[IsScalarTower.algebraMap_apply F[X] K L,
    IsScalarTower.algebraMap_apply F[X] K L]
@@ -1433,7 +1433,7 @@ theorem return_base{s t:F[X]}(hs:s≠0)
   rw[←IsScalarTower.algebraMap_apply,←IsScalarTower.algebraMap_apply,hv,
    mul_div_cancel₀ _ hsn]
  have hi:algebraMap K L x∈S:=by
-  obtain⟨y,hy⟩:=RingHom.mem_range.mp (everywhere hse hh (by
+  obtain⟨y,hy⟩:=RingHom.mem_range.mp (lzC hse hh (by
    intro A _ _ _ _ _ _ _ _ h
    letI:Algebra F[X] A:=((algebraMap S A).comp (algebraMap F[X] S)).toAlgebra
    have:IsScalarTower F[X] A L:=by
@@ -1452,7 +1452,7 @@ theorem return_base{s t:F[X]}(hs:s≠0)
  refine⟨b,IsFractionRing.injective F[X] K ?_⟩
  rw[map_mul,hb,mul_div_cancel₀ _ hn]
 end
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart082
@@ -1466,7 +1466,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 open IsLocalRing
@@ -1478,7 +1478,7 @@ local notation "φ" => algebraMap F[X] A
 local notation "ι" => algebraMap A L
 variable{S:Finset F}{U:F[X]}{D R:Derivation ℤ L L}
 def nodes(S:Finset F):= ∏i∈S,(X-C i)
-theorem one_vanish(h:¬IsUnit (φ (nodes S))):
+theorem lz3(h:¬IsUnit (φ (nodes S))):
   ∃i∈S,φ (nodes S)∣φ (X-C i):=by
  let f:=(residue A).comp φ
  have hz:f (nodes S)=0:=
@@ -1500,19 +1500,19 @@ theorem one_vanish(h:¬IsUnit (φ (nodes S))):
  rw[hZ,map_mul]
  obtain⟨t,ht⟩:=(show φ Z∣1 from hu.dvd)
  exact⟨t,by rw[mul_assoc,←ht,mul_one]⟩
-def fixedSites(R:Derivation ℤ L L)(S:Finset F)(U:F[X]):Prop:=
+def lzG(R:Derivation ℤ L L)(S:Finset F)(U:F[X]):Prop:=
  ∀i∈S,R (ρ (C i))=0∧R (ρ (C (U.eval i)))=0
 omit [Algebra A L] [IsScalarTower F[X] A L] in
-theorem pick_center(hs:fixedSites R S U):
+theorem lz8(hs:lzG R S U):
   ∃i r:F,R (ρ (C i))=0∧R (ρ (C r))=0 ∧
    φ (nodes S)∣φ (X-C i)∧φ (nodes S)∣φ (U-C r):=by
  by_cases hh:IsUnit (φ (nodes S))
  · exact⟨0,0,by rw[map_zero,map_zero,map_zero],by rw[map_zero,map_zero,map_zero],
     hh.dvd,hh.dvd⟩
- obtain⟨i,hi,h⟩:=one_vanish hh
+ obtain⟨i,hi,h⟩:=lz3 hh
  exact⟨i,_,(hs i hi).1,(hs i hi).2,h,h.trans
   (map_dvd φ X_sub_C_dvd_sub_C_eval)⟩
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart083
@@ -1526,7 +1526,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 universe u
@@ -1554,17 +1554,17 @@ def low(S:Finset F)(U:F[X])(y a b:L):L[X]:=
 def high(S:Finset F)(U:F[X])(y a b c:L):L[X]:=
  low S U y a b+C c*X^3
 include K in
-theorem branch[CharP F p](h:SmallSplit K L p)
+theorem branch[CharP F p](h:lyZ K L p)
   (hn:G≠0)(hd:G.natDegree<p)(he:residue A (φ G)=0)
-  (fr:Frame F D R)(hs:fixedSites R S U)
+  (fr:Frame F D R)(hs:lzG R S U)
   (y a b c:L)(hb:b+a*D y=0)(hc:c+a*R y=0):
-  dominates A (low S U y a b) (high S U y a b c):=by
+  lzr A (low S U y a b) (high S U y a b c):=by
  letI:Algebra F A:=((φ).comp C).toAlgebra
  have:IsScalarTower F F[X] A:=IsScalarTower.of_algebraMap_eq' rfl
- obtain⟨i,r,hi,hr,⟨s,hsx⟩,⟨t,hst⟩⟩:=pick_center (A:=A) hs
+ obtain⟨i,r,hi,hr,⟨s,hsx⟩,⟨t,hst⟩⟩:=lz8 (A:=A) hs
  have hdx:D (ρ X-ρ (C i))=1:=by rw[map_sub,fr.base,fr.dx,sub_zero]
  have hrx:R (ρ X-ρ (C i))=0:=by rw[map_sub,fr.rx,hi,sub_zero]
- obtain⟨u,v,huv⟩:=local_gradient h hn hd he fr.base fr.reg fr.dx _ (y-ρ (C r)) hdx hrx
+ obtain⟨u,v,huv⟩:=lzU h hn hd he fr.base fr.reg fr.dx _ (y-ρ (C r)) hdx hrx
  rw[map_sub,hr,sub_zero,map_sub,fr.base,sub_zero] at huv
  have h1:ρ X-ρ (C i)=ρ (nodes S)*ι s:=by
   rw[←map_sub,IsScalarTower.algebraMap_apply F[X] A L,hsx,map_mul,
@@ -1577,7 +1577,7 @@ theorem branch[CharP F p](h:SmallSplit K L p)
  rw[eq_neg_of_add_eq_zero_left hc,eq_neg_of_add_eq_zero_left hb,huv,
   map_neg,map_neg,map_mul,map_mul]
  ring
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart084
@@ -1591,7 +1591,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 universe u
@@ -1605,16 +1605,16 @@ local notation "ρ" => algebraMap F[X] L
 variable{D R:Derivation ℤ L L}{S:Finset F}{U G:F[X]}
 variable{P Q:Polynomial (F[X])}
 include K in
-theorem global_factor(hn:G≠0)
+theorem lzL(hn:G≠0)
   (hd:∀i,G∣P.coeff i)
   (hl:∀(A:Type u)[CommRing A][IsDomain A][IsDiscreteValuationRing A]
    [Algebra F[X] A][Algebra A L][IsScalarTower F[X] A L][IsFractionRing A L]
    [Algebra.EssFiniteType ℤ A],
-   residue A (algebraMap F[X] A G)=0→dominates A (P.map ρ) (Q.map ρ))
+   residue A (algebraMap F[X] A G)=0→lzr A (P.map ρ) (Q.map ρ))
   (i:ℕ):G∣Q.coeff i:=by
- apply return_base (K:=K) (L:=L) hn
+ apply lAs (K:=K) (L:=L) hn
  intro A _ _ _ _ _ _ _ _ hm
- have hg:=(map_ne_zero_iff ρ (inj_base K)).mpr hn
+ have hg:=(map_ne_zero_iff ρ (lzS K)).mpr hn
  have hb:bounded A (ρ G)⁻¹ (P.map ρ):=by
   intro j
   obtain⟨r,hr⟩:=hd j
@@ -1625,23 +1625,23 @@ theorem global_factor(hn:G≠0)
  rw[coeff_map,mul_comm,←div_eq_mul_inv] at he
  exact he
 include K in
-theorem polar[CharP F p](h:SmallSplit K L p)
+theorem polar[CharP F p](h:lyZ K L p)
   (hn:G≠0)(hd:G.natDegree<p)
-  (fr:Frame F D R)(hs:fixedSites R S U)
+  (fr:Frame F D R)(hs:lzG R S U)
   (m:Multiset L)(d:L)(a b c:L→ L)
   (hb:∀y∈m,b y+a y*D y=0)(hc:∀y∈m,c y+a y*R y=0)
   (hl:P.map ρ=C d*(m.map (fun y=>low S U y (a y) (b y))).prod)
   (hr:Q.map ρ=C d*(m.map (fun y=>high S U y (a y) (b y) (c y))).prod)
   (hm:∀j,G∣P.coeff j)(i:ℕ):
   G∣Q.coeff i:=by
- apply global_factor (K:=K) (L:=L) hn hm _ i
+ apply lzL (K:=K) (L:=L) hn hm _ i
  intro A _ _ _ _ _ _ _ _ he
  letI:NormalizedGCDMonoid A:=Classical.arbitrary _
  rw[hl,hr]
- apply(dominates.refl A (C d)).mul
- apply dominates.list
+ apply(lzr.refl A (C d)).mul
+ apply lzr.list
  exact fun y hy=>branch h hn hd he fr hs _ _ _ _ (hb y hy) (hc y hy)
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart085
@@ -1655,7 +1655,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 section
@@ -1669,20 +1669,20 @@ variable{F K L:Type u} [Field F][Field K][Field L]
 local notation "ρ" => algebraMap F[X] L
 omit [Algebra.EssFiniteType ℤ F[X]] in
 include K in
-theorem smooth_tower:Algebra.FormallySmooth F[X] L:=by
+theorem lAP:Algebra.FormallySmooth F[X] L:=by
  have:Algebra.FormallySmooth F[X] K:=
   .of_isLocalization (nonZeroDivisors F[X])
  have:=Algebra.FormallyEtale.of_isSeparable K L
  exact Algebra.FormallySmooth.comp F[X] K L
 omit [Algebra.EssFiniteType ℤ F[X]] in
 include K in
-theorem build_frame[Differential F]:
+theorem ly7[Differential F]:
   ∃D R:Derivation ℤ L L,Frame F D R ∧
    (∀b,D (ρ b)=ρ (derivative b)) ∧
    (∀b,R (ρ b)=ρ (Differential.implicitDeriv 0 b)):=by
- have:=smooth_tower (F:=F) (K:=K) (L:=L)
- obtain⟨D,hd⟩:=prolong L ((derivative' (R:=F)).restrictScalars ℤ)
- obtain⟨R,hr⟩:=prolong L (Differential.implicitDeriv (0:F[X]))
+ have:=lAP (F:=F) (K:=K) (L:=L)
+ obtain⟨D,hd⟩:=avC L ((derivative' (R:=F)).restrictScalars ℤ)
+ obtain⟨R,hr⟩:=avC L (Differential.implicitDeriv (0:F[X]))
  have he (b:F[X]):D (ρ b)=ρ (derivative b):=hd b
  refine⟨D,R,⟨fun c=> ?_,fun c=> ?_,?_,?_⟩,he,hr⟩
  · rw[he,derivative_C,map_zero]
@@ -1699,7 +1699,7 @@ def cubic(a b c d:A[X]):Polynomial (A[X]):=
  a.map C+b.map C*C X+c.map C*C (X^2)+d.map C*C (X^3)
 def output(m n:ℕ)(q a b c d:A[X]):A[X]:=
  resultant (q.map C) (cubic a b c d) m n
-theorem cubic_le(ha:a.natDegree≤n)(hb:b.natDegree≤n)
+theorem lzo(ha:a.natDegree≤n)(hb:b.natDegree≤n)
   (hc:c.natDegree≤n)(hd:d.natDegree≤n):
   (cubic a b c d).natDegree≤n:=by
  have h (p:A[X]) (s:A[X]) (hp:p.natDegree≤n):
@@ -1708,95 +1708,95 @@ theorem cubic_le(ha:a.natDegree≤n)(hb:b.natDegree≤n)
  exact natDegree_add_le_of_degree_le
   (natDegree_add_le_of_degree_le (natDegree_add_le_of_degree_le
    (natDegree_map_le.trans ha) (h _ _ hb)) (h _ _ hc)) (h _ _ hd)
-theorem cube_map(ψ:A →+* B)(p:A[X]):
+theorem lzm(ψ:A →+* B)(p:A[X]):
   (p.map C).map (mapRingHom ψ)=(p.map ψ).map C:=by
  rw[Polynomial.map_map,Polynomial.map_map]
  have he:(mapRingHom ψ).comp C=(C (R:=B)).comp ψ:=by
   apply RingHom.ext
   exact fun x=>map_C ψ
  rw[he]
-theorem cubic_map(ψ:A →+* B):
+theorem lzp(ψ:A →+* B):
   (cubic a b c d).map (mapRingHom ψ) =
    cubic (a.map ψ) (b.map ψ) (c.map ψ) (d.map ψ):=by
- simp only[cubic,Polynomial.map_add,Polynomial.map_mul,cube_map,map_C,
+ simp only[cubic,Polynomial.map_add,Polynomial.map_mul,lzm,map_C,
   coe_mapRingHom,Polynomial.map_pow,Polynomial.map_X]
-theorem output_map(ψ:A →+* B):
+theorem lz4(ψ:A →+* B):
   (output m n q a b c d).map ψ =
    output m n (q.map ψ) (a.map ψ) (b.map ψ) (c.map ψ) (d.map ψ):=by
  unfold output
- rw[←coe_mapRingHom,←resultant_map_map,cube_map,cubic_map]
+ rw[←coe_mapRingHom,←resultant_map_map,lzm,lzp]
  rfl
-theorem cubic_eval(x:A):
+theorem lzn(x:A):
   (cubic a b c d).eval (C x) =
    arrow (a.eval x) (b.eval x) (c.eval x) (d.eval x):=by
  unfold cubic arrow form
  simp only[eval_add,eval_mul,eval_C,eval_map,eval₂_hom]
-theorem output_product{q a b c d:L[X]}
+theorem lz5{q a b c d:L[X]}
   (ha:a.natDegree≤n)(hb:b.natDegree≤n)
   (hc:c.natDegree≤n)(hd:d.natDegree≤n)(hs:q.Splits):
   output q.natDegree n q a b c d =
    C (q.leadingCoeff^n) *
    (q.roots.map fun y=>arrow (a.eval y) (b.eval y) (c.eval y) (d.eval y)).prod:=by
- have he:=resultant_eq_prod_eval _ _ _ (cubic_le ha hb hc hd) (hs.map C)
+ have he:=resultant_eq_prod_eval _ _ _ (lzo ha hb hc hd) (hs.map C)
  rw[natDegree_map_eq_of_injective C_injective,
   leadingCoeff_map_of_injective C_injective,hs.roots_map,
   Multiset.map_map] at he
  rw[output,he,map_pow]
  congr 2
- exact Multiset.map_congr rfl (fun y hy=>cubic_eval y)
+ exact Multiset.map_congr rfl (fun y hy=>lzn y)
 end
 section
 variable{A B:Type*} [CommRing A][CommRing B]
 variable{d:Derivation ℤ A A}{e:Derivation ℤ B B}
 variable{ψ:A →+* B}
-def byCoeff(d:Derivation ℤ A A):Derivation ℤ A[X] A[X]:=
+def ly8(d:Derivation ℤ A A):Derivation ℤ A[X] A[X]:=
  letI:Differential A:=⟨d⟩
  Differential.mapCoeffs
 def speed(A:Type*)[CommRing A]:Derivation ℤ A[X] A[X]:=
  derivative'.restrictScalars ℤ
-theorem speed_eq(q:A[X]):speed A q=derivative q:=rfl
-theorem byCoeff_at(d:Derivation ℤ A A)(q:A[X])(i:ℕ):
-  (byCoeff d q).coeff i=d (q.coeff i):=rfl
-theorem byCoeff_le(d:Derivation ℤ A A)(q:A[X]):
-  (byCoeff d q).natDegree≤q.natDegree:=by
+theorem lAQ(q:A[X]):speed A q=derivative q:=rfl
+theorem ly9(d:Derivation ℤ A A)(q:A[X])(i:ℕ):
+  (ly8 d q).coeff i=d (q.coeff i):=rfl
+theorem lzb(d:Derivation ℤ A A)(q:A[X]):
+  (ly8 d q).natDegree≤q.natDegree:=by
  rw[natDegree_le_iff_coeff_eq_zero]
  intro i hi
- rw[byCoeff_at,coeff_eq_zero_of_natDegree_lt hi,map_zero]
-theorem byCoeff_commute(hd:∀a,e (ψ a)=ψ (d a))(q:A[X]):
-  byCoeff e (q.map ψ)=(byCoeff d q).map ψ:=by
+ rw[ly9,coeff_eq_zero_of_natDegree_lt hi,map_zero]
+theorem lza(hd:∀a,e (ψ a)=ψ (d a))(q:A[X]):
+  ly8 e (q.map ψ)=(ly8 d q).map ψ:=by
  ext i
- rw[byCoeff_at,coeff_map,coeff_map,byCoeff_at,hd]
+ rw[ly9,coeff_map,coeff_map,ly9,hd]
 theorem rule[Algebra A B](hd:∀a,e (algebraMap A B a)=algebraMap A B (d a))
   (q:A[X])(x:B):
   e (eval x (q.map (algebraMap A B))) =
-   eval x ((byCoeff d q).map (algebraMap A B)) +
+   eval x ((ly8 d q).map (algebraMap A B)) +
    eval x ((derivative q).map (algebraMap A B))*e x:=by
  letI:Differential A:=⟨d⟩
  letI:Differential B:=⟨e⟩
  have:DifferentialAlgebra A B:=⟨hd⟩
  simp only[eval_map,←aeval_def]
  exact Differential.deriv_aeval_eq x q
-theorem rule_root[Algebra A B](hd:∀a,e (algebraMap A B a)=algebraMap A B (d a))
+theorem lAu[Algebra A B](hd:∀a,e (algebraMap A B a)=algebraMap A B (d a))
   {q:A[X]}{x:B}(hx:eval x (q.map (algebraMap A B))=0):
-  eval x ((byCoeff d q).map (algebraMap A B)) +
+  eval x ((ly8 d q).map (algebraMap A B)) +
    eval x ((derivative q).map (algebraMap A B))*e x=0:=by
  rw[←rule hd,hx,map_zero]
 end
 section
 variable{A B L:Type*} [CommRing A][CommRing B][Field L]
 variable{a b c d q:A[X]}{h:A →+* L}{m n:ℕ}
-def probe(m n:ℕ)(l u:A)(q a b c:A[X]):A[X]:=
+def fAl(m n:ℕ)(l u:A)(q a b c:A[X]):A[X]:=
  output m n q ((X-C u)*a) (C l*b) (C l*a) c
-theorem probe_map(ψ:A →+* B){l u:A}:
-  (probe m n l u q a b c).map ψ =
-   probe m n (ψ l) (ψ u) (q.map ψ) (a.map ψ) (b.map ψ) (c.map ψ):=by
- simp only[probe,output_map,Polynomial.map_mul,Polynomial.map_sub,
+theorem lAh(ψ:A →+* B){l u:A}:
+  (fAl m n l u q a b c).map ψ =
+   fAl m n (ψ l) (ψ u) (q.map ψ) (a.map ψ) (b.map ψ) (c.map ψ):=by
+ simp only[fAl,lz4,Polynomial.map_mul,Polynomial.map_sub,
   Polynomial.map_X,Polynomial.map_C]
-theorem probe_product(l u:A)
+theorem lAi(l u:A)
   (he:q.natDegree=m)(hh:Function.Injective h)
   (ha:a.natDegree<n)(hb:b.natDegree≤n)
   (hc:c.natDegree≤n)(hs:(q.map h).Splits):
-  (probe m n l u q a b c).map h =
+  (fAl m n l u q a b c).map h =
    C ((q.map h).leadingCoeff^n) *
    ((q.map h).roots.map fun y=>arrow
     ((y-h u)*eval y (a.map h)) (h l*eval y (b.map h))
@@ -1809,13 +1809,13 @@ theorem probe_product(l u:A)
   (natDegree_C_mul_le ..).trans (natDegree_map_le.trans hb)
  have hz:(C (h l)*a.map h).natDegree≤n:=
   (natDegree_C_mul_le ..).trans (natDegree_map_le.trans ha.le)
- rw[probe_map,probe,←he,←natDegree_map_eq_of_injective hh q,
-  output_product hx hy hz (natDegree_map_le.trans hc) hs]
+ rw[lAh,fAl,←he,←natDegree_map_eq_of_injective hh q,
+  lz5 hx hy hz (natDegree_map_le.trans hc) hs]
  simp only[eval_mul,eval_sub,eval_X,eval_C]
-theorem arrow_zero(x y z:A):arrow x y z 0=form x y z:=by
+theorem ly3(x y z:A):arrow x y z 0=form x y z:=by
  rw[arrow,map_zero,zero_mul,add_zero]
 end
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart086
@@ -1829,7 +1829,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 section
@@ -1844,49 +1844,49 @@ local notation "ρ" => algebraMap F[X] L
 variable{S:Finset F}{U G:F[X]}{q:Polynomial (F[X])}{m:ℕ}
 variable[CharP F p]{d:Derivation ℤ F F}
 def response(m:ℕ)(l U:F[X])(q:Polynomial (F[X]))(d:Derivation ℤ F F):=
- probe m m l U q (derivative q) (byCoeff (speed F) q) (byCoeff (byCoeff d) q)
-def bare(m:ℕ)(l U:F[X])(q:Polynomial (F[X])):=
- probe m m l U q (derivative q) (byCoeff (speed F) q) 0
-def steady(d:Derivation ℤ F F)(S:Finset F)(U:F[X]):Prop:=
+ fAl m m l U q (derivative q) (ly8 (speed F) q) (ly8 (ly8 d) q)
+def ce3(m:ℕ)(l U:F[X])(q:Polynomial (F[X])):=
+ fAl m m l U q (derivative q) (ly8 (speed F) q) 0
+def aOz(d:Derivation ℤ F F)(S:Finset F)(U:F[X]):Prop:=
  ∀i∈S,d i=0∧d (U.eval i)=0
-theorem constant_d(d:Derivation ℤ F F)(x:F):
-  byCoeff d (C x)=C (d x):=by
+theorem lzj(d:Derivation ℤ F F)(x:F):
+  ly8 d (C x)=C (d x):=by
  letI:Differential F:=⟨d⟩
  exact Differential.mapCoeffs_C x
 include K in
-theorem common_factor(h:SmallSplit K L p)(hs:(q.map ρ).Splits)
-  (he:q.natDegree=m)(hm:0< m)(hst:steady d S U)
+theorem lzi(h:lyZ K L p)(hs:(q.map ρ).Splits)
+  (he:q.natDegree=m)(hm:0< m)(hst:aOz d S U)
   (hn:G≠0)(hd:G.natDegree<p)
-  (hv:∀j,G∣(bare m (nodes S) U q).coeff j)(i:ℕ):
+  (hv:∀j,G∣(ce3 m (nodes S) U q).coeff j)(i:ℕ):
   G∣(response m (nodes S) U q d).coeff i:=by
  letI:Differential F:=⟨d⟩
- obtain⟨D,R,fr,hD,hR⟩:=build_frame (F:=F) (K:=K) (L:=L)
- have hR' (a:F[X]):R (ρ a)=ρ (byCoeff d a):=by
+ obtain⟨D,R,fr,hD,hR⟩:=ly7 (F:=F) (K:=K) (L:=L)
+ have hR' (a:F[X]):R (ρ a)=ρ (ly8 d a):=by
   rw[hR,Differential.implicitDeriv,add_apply,smul_apply,smul_eq_mul,zero_mul,add_zero]
   rfl
- have hst':fixedSites R S U:=by
+ have hst':lzG R S U:=by
   intro t ht
-  rw[hR',hR',constant_d,constant_d,(hst t ht).1,(hst t ht).2,map_zero,map_zero]
+  rw[hR',hR',lzj,lzj,(hst t ht).1,(hst t ht).2,map_zero,map_zero]
   exact⟨rfl,rfl⟩
  let j:=derivative q
- let b:=byCoeff (speed F) q
- let c:=byCoeff (byCoeff d) q
+ let b:=ly8 (speed F) q
+ let c:=ly8 (ly8 d) q
  let read (p:Polynomial (F[X])) (y:L):=eval y (p.map ρ)
  have hj:j.natDegree< m:=(natDegree_derivative_lt
   (show q.natDegree≠0 by omega)).trans_eq he
- have hb:b.natDegree≤ m:=(byCoeff_le _ _).trans_eq he
- have hc:c.natDegree≤ m:=(byCoeff_le _ _).trans_eq he
+ have hb:b.natDegree≤ m:=(lzb _ _).trans_eq he
+ have hc:c.natDegree≤ m:=(lzb _ _).trans_eq he
  refine polar h hn hd fr hst' (q.map ρ).roots ((q.map ρ).leadingCoeff^m)
   (read j) (read b) (read c) ?_ ?_ ?_ ?_ hv i
  · intro y hy
-   exact rule_root (d:=speed F) hD (isRoot_of_mem_roots hy)
+   exact lAu (d:=speed F) hD (isRoot_of_mem_roots hy)
  · intro y hy
-   exact rule_root hR' (isRoot_of_mem_roots hy)
- · have hu:=probe_product (nodes S) U he (inj_base K) hj hb
+   exact lAu hR' (isRoot_of_mem_roots hy)
+ · have hu:=lAi (nodes S) U he (lzS K) hj hb
     (show(0:Polynomial (F[X])).natDegree≤ m by simp) hs
-   simp only[Polynomial.map_zero,eval_zero,arrow_zero] at hu
+   simp only[Polynomial.map_zero,eval_zero,ly3] at hu
    exact hu
- · exact probe_product (nodes S) U he (inj_base K) hj hb hc hs
+ · exact lAi (nodes S) U he (lzS K) hj hb hc hs
 end
 section
 universe u
@@ -1895,10 +1895,10 @@ variable{S:Finset F}{U G:F[X]}{q:Polynomial (F[X])}{m p:ℕ}
 variable[CharP F p]{d:Derivation ℤ F F}
 local notation "κ" => FractionRing (F[X])
 local notation "η" => algebraMap F[X] (FractionRing (F[X]))
-theorem universal(hh:m<p)
-  (hq:(q.map η).Separable)(he:q.natDegree=m)(hm:0< m)(hst:steady d S U)
+theorem lA1(hh:m<p)
+  (hq:(q.map η).Separable)(he:q.natDegree=m)(hm:0< m)(hst:aOz d S U)
   (hn:G≠0)(hd:G.natDegree<p)
-  (hv:∀j,G∣(bare m (nodes S) U q).coeff j)(i:ℕ):
+  (hv:∀j,G∣(ce3 m (nodes S) U q).coeff j)(i:ℕ):
   G∣(response m (nodes S) U q d).coeff i:=by
  let L:=(q.map η).SplittingField
  have:IsScalarTower F[X] κ L:=by infer_instance
@@ -1906,13 +1906,13 @@ theorem universal(hh:m<p)
  have hs:(q.map (algebraMap F[X] L)).Splits:=by
   rw[IsScalarTower.algebraMap_eq F[X] κ L,←Polynomial.map_map]
   exact SplittingField.splits _
- have hl:SmallSplit κ L p:=by
+ have hl:lyZ κ L p:=by
   refine⟨q.map η,?_,inferInstance⟩
   rw[natDegree_map_eq_of_injective (IsFractionRing.injective F[X] κ),he]
   exact hh
- exact common_factor hl hs he hm hst hn hd hv i
+ exact lzi hl hs he hm hst hn hd hv i
 end
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart087
@@ -1926,7 +1926,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 variable{A L:Type*} [CommRing A][IsDomain A]
@@ -1934,9 +1934,9 @@ variable{A L:Type*} [CommRing A][IsDomain A]
 local notation "ι" => algebraMap A L
 variable{P Q U V:L[X]}{c:L}
 omit [IsDomain A] [IsFractionRing A L] in
-theorem back(x y z t:L):dominates A (arrow x y z t) (arrow x y z 0):=by
+theorem back(x y z t:L):lzr A (arrow x y z t) (arrow x y z 0):=by
  intro a ha i
- rw[arrow_zero,form]
+ rw[ly3,form]
  by_cases hi:i=3
  · rw[hi]
    simp[coeff_mul_X]
@@ -1944,7 +1944,7 @@ theorem back(x y z t:L):dominates A (arrow x y z t) (arrow x y z 0):=by
  rw[arrow,form,coeff_add,coeff_C_mul_X_pow,ite_eq_right hi,add_zero] at he
  exact he
 omit [IsDomain A] [IsFractionRing A L] in
-theorem last_w(x y z t:L):dominates A (arrow x y z t) (C t):=by
+theorem lzT(x y z t:L):lzr A (arrow x y z t) (C t):=by
  intro a ha i
  have ht:a*t∈(ι).range:=by
   have he:=ha 3
@@ -1960,7 +1960,7 @@ section Base
 variable{F:Type*} [Field F]
 local notation "η" => algebraMap F[X] (FractionRing F[X])
 variable{a b c r q:Polynomial (F[X])}{x y z t G:F[X]}{n:ℕ}
-theorem swap_tail[Algebra.EssFiniteType ℤ F[X]]
+theorem lAX[Algebra.EssFiniteType ℤ F[X]]
   (hs:(q.map η).Separable)
   (ha:a.natDegree≤n)(hb:b.natDegree≤n)
   (hc:c.natDegree≤n)(hr:r.natDegree≤n)
@@ -1971,35 +1971,35 @@ theorem swap_tail[Algebra.EssFiniteType ℤ F[X]]
  let M:=(q.map η).SplittingField
  have:IsGalois K M:=IsGalois.of_separable_splitting_field hs
  let ψ:=algebraMap F[X] M
- have hi:Function.Injective ψ:=inj_base K
+ have hi:Function.Injective ψ:=lzS K
  have hsp:(q.map ψ).Splits:=by
   unfold ψ
   rw[IsScalarTower.algebraMap_eq F[X] K M,←Polynomial.map_map]
   exact SplittingField.splits _
- apply global_factor (K:=K) (L:=M) hn hd _ j
+ apply lzL (K:=K) (L:=M) hn hd _ j
  intro O _ _ _ _ _ _ _ _ _
  letI:NormalizedGCDMonoid O:=Classical.arbitrary _
  have ee:(arrow x y z t).map ψ=arrow (ψ x) (ψ y) (ψ z) (ψ t):=by
   simp only[arrow,form,Polynomial.map_add,Polynomial.map_mul,map_C,
    Polynomial.map_pow,Polynomial.map_X]
  rw[Polynomial.map_mul,Polynomial.map_mul,ee,map_C]
- apply(last_w (A:=O) (ψ x) (ψ y) (ψ z) (ψ t)).mul
+ apply(lzT (A:=O) (ψ x) (ψ y) (ψ z) (ψ t)).mul
  have hh (p:Polynomial F[X]) (h:p.natDegree≤n):
    (output q.natDegree n q a b c p).map ψ =
     C ((q.map ψ).leadingCoeff^n)*((q.map ψ).roots.map fun u=>
     arrow (eval u (a.map ψ)) (eval u (b.map ψ))
      (eval u (c.map ψ)) (eval u (p.map ψ))).prod:=by
-  rw[output_map,←natDegree_map_eq_of_injective hi q]
-  exact output_product (natDegree_map_le.trans ha) (natDegree_map_le.trans hb)
+  rw[lz4,←natDegree_map_eq_of_injective hi q]
+  exact lz5 (natDegree_map_le.trans ha) (natDegree_map_le.trans hb)
    (natDegree_map_le.trans hc) (natDegree_map_le.trans h) hsp
  rw[hh _ hr,hh _ (by simp)]
- apply(dominates.refl _ _).mul
- apply dominates.list
+ apply(lzr.refl _ _).mul
+ apply lzr.list
  intro u _
  simp only[Polynomial.map_zero,eval_zero]
  exact back _ _ _ _
 end Base
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart088
@@ -2013,7 +2013,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 variable{A B L:Type*} [CommRing A][CommRing B][Field L]
@@ -2030,15 +2030,15 @@ theorem extract(he:q.natDegree=m)(hv:q=(X-C f)*v)
  rw[output,output,hv,Polynomial.map_mul,Polynomial.map_sub,Polynomial.map_X,
   map_C,←he]
  have hh:=resultant_mul_left (X-C (C f)) (v.map C) (cubic a b c d) n
-  (cubic_le ha hb hc hd)
+  (lzo ha hb hc hd)
  rw[natDegree_X_sub_C,natDegree_map_eq_of_injective C_injective,
-  resultant_X_sub_C_left _ _ _ (cubic_le ha hb hc hd),cubic_eval] at hh
+  resultant_X_sub_C_left _ _ _ (lzo ha hb hc hd),lzn] at hh
  exact hh
 section Base
 variable{F:Type*} [Field F][Algebra.EssFiniteType ℤ F[X]]
 local notation "η" => algebraMap F[X] (FractionRing F[X])
 variable{a b c d q:Polynomial (F[X])}{f G:F[X]}
-theorem detect
+theorem ajq
   (he:q.natDegree=m)(hn:q≠0)(hs:(q.map η).Separable)
   (hf:q.eval f=0)
   (ha:a.natDegree≤n)(hb:b.natDegree≤n)
@@ -2050,17 +2050,17 @@ theorem detect
  obtain⟨v,hv⟩:=dvd_iff_isRoot.mpr (show q.IsRoot f from hf)
  refine⟨output v.natDegree n v a b c 0,?_,?_⟩
  · rw[extract he hv hn ha hb hc (show(0:Polynomial F[X]).natDegree≤n by simp),
-    eval_zero,arrow_zero]
+    eval_zero,ly3]
  have hsv:(v.map η).Separable:=by
   rw[hv,Polynomial.map_mul] at hs
   exact hs.of_dvd (dvd_mul_left ..)
  rw[extract he hv hn ha hb hc hd] at hp
- have hx:=swap_tail hsv ha hb hc hd hg hp
+ have hx:=lAX hsv ha hb hc hd hg hp
  have h0:=dvd_content_iff_C_dvd.mpr ((C_dvd_iff_dvd_coeff ..).mpr hx)
  rw[content_C_mul] at h0
  exact h0.trans (mul_dvd_mul (by simp) (dvd_refl _))
 end Base
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart089
@@ -2074,18 +2074,18 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 variable{F:Type*} [Field F]
 local notation "η" => algebraMap F[X] (FractionRing F[X])
 variable{m n d:ℕ}{U G f:F[X]}{q P r:Polynomial F[X]}{S H:Finset F}
-theorem nodes_ne(S:Finset F):nodes S≠0:=(monic_prod_X_sub_C id S).ne_zero
-theorem nodes_deg(S:Finset F):(nodes S).natDegree=S.card:=by
+theorem lz2(S:Finset F):nodes S≠0:=(monic_prod_X_sub_C id S).ne_zero
+theorem lz0(S:Finset F):(nodes S).natDegree=S.card:=by
  unfold nodes
  rw[natDegree_prod_of_monic _ _ (fun i _=>monic_X_sub_C i)]
  simp
-theorem vanishes(hh:∀x∈H,f.eval x=0):nodes H∣f:=by
+theorem afN(hh:∀x∈H,f.eval x=0):nodes H∣f:=by
  induction H using Finset.induction_on generalizing f with
  | empty=>simp[nodes]
  | @insert i H hi ih=>
@@ -2098,31 +2098,31 @@ theorem vanishes(hh:∀x∈H,f.eval x=0):nodes H∣f:=by
   have he:=hh y (mem_insert_of_mem hy)
   rw[eval_mul,eval_sub,eval_X,eval_C] at he
   exact(mul_eq_zero.mp he).resolve_left (sub_ne_zero.mpr (ne_of_mem_of_not_mem hy hi))
-theorem root_chain(hf:q.eval f=0):
-  (byCoeff (speed F) q).eval f+(derivative q).eval f*derivative f=0:=by
+theorem lAt(hf:q.eval f=0):
+  (ly8 (speed F) q).eval f+(derivative q).eval f*derivative f=0:=by
  have he (p:F[X]):speed F ((algebraMap F[X] F[X]) p) =
    (algebraMap F[X] F[X]) (speed F p):=rfl
  have hz:eval f (q.map (algebraMap F[X] F[X]))=0:=by
   simpa only[Algebra.algebraMap_self,Polynomial.map_id] using hf
- simpa only[Algebra.algebraMap_self,Polynomial.map_id,speed_eq] using rule_root he hz
-theorem form_dvd{a b c t:F[X]}(ha:t∣a)(hb:t∣b)(hc:t∣c):
+ simpa only[Algebra.algebraMap_self,Polynomial.map_id,lAQ] using lAu he hz
+theorem lzK{a b c t:F[X]}(ha:t∣a)(hb:t∣b)(hc:t∣c):
   t∣(form a b c).content:=by
  apply dvd_content_iff_C_dvd.mpr
  exact dvd_add (dvd_add (_root_.map_dvd C ha)
   (dvd_mul_of_dvd_left (_root_.map_dvd C hb) X)) (dvd_mul_of_dvd_left (_root_.map_dvd C hc) _)
-theorem hit_divides(hh:H⊆S)
+theorem lzR(hh:H⊆S)
   (hu:∀x∈H,f.eval x=U.eval x)(hf:q.eval f=0):
   nodes H*(derivative q).eval f ∣
   (form (eval f ((X-C U)*derivative q))
-   (eval f (C (nodes S)*byCoeff (speed F) q))
+   (eval f (C (nodes S)*ly8 (speed F) q))
    (eval f (C (nodes S)*derivative q))).content:=by
- have hm:nodes H∣f-U:=vanishes fun x hx=>by rw[eval_sub,hu x hx,sub_self]
+ have hm:nodes H∣f-U:=afN fun x hx=>by rw[eval_sub,hu x hx,sub_self]
  have hp:nodes H∣nodes S:=prod_dvd_prod_of_subset _ _ _ hh
  rw[eval_mul,eval_sub,eval_X,eval_C,eval_mul,eval_C,eval_mul,eval_C,
-  eq_neg_of_add_eq_zero_left (root_chain hf)]
- exact form_dvd (mul_dvd_mul hm (dvd_refl _))
+  eq_neg_of_add_eq_zero_left (lAt hf)]
+ exact lzK (mul_dvd_mul hm (dvd_refl _))
   (mul_dvd_mul hp (dvd_neg.mpr (dvd_mul_right ..))) (mul_dvd_mul hp (dvd_refl _))
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart090
@@ -2136,13 +2136,13 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 variable{F:Type*} [Field F]
 local notation "η" => algebraMap F[X] (FractionRing F[X])
 variable{m n d:ℕ}{U G f:F[X]}{q P r:Polynomial F[X]}{S H:Finset F}
-theorem meter{t h u:F[X]}{B T:Polynomial F[X]}
+theorem ajs{t h u:F[X]}{B T:Polynomial F[X]}
   (hg:G≠0)(hp:P≠0)
   (he:C G*P=B*T)
   (hh:t*h∣B.content)
@@ -2165,7 +2165,7 @@ theorem meter{t h u:F[X]}{B T:Polynomial F[X]}
  rw[content_C_mul,content_mul,natDegree_mul hB hT,
   natDegree_mul (by simpa using hg:normalize G≠0) hP,natDegree_normalize] at h3
  omega
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart091
@@ -2179,7 +2179,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 section
@@ -2192,8 +2192,8 @@ theorem charge_one[Algebra.EssFiniteType ℤ F[X]]
   (hr:r.natDegree≤ m)(hn:r.eval f≠0)
   (hd:(r.eval f).natDegree≤((derivative q).eval f).natDegree+d)
   (hg:G≠0)(hp:P≠0)
-  (h0:bare m (nodes S) U q=C G*P)
-  (h1:∀i,G∣(probe m m (nodes S) U q (derivative q) (byCoeff (speed F) q) r).coeff i):
+  (h0:ce3 m (nodes S) U q=C G*P)
+  (h1:∀i,G∣(fAl m m (nodes S) U q (derivative q) (ly8 (speed F) q) r).coeff i):
   H.card≤P.content.natDegree+d:=by
  have hq:q≠0:=by
   intro h
@@ -2205,13 +2205,13 @@ theorem charge_one[Algebra.EssFiniteType ℤ F[X]]
   refine natDegree_mul_le.trans ?_
   rw[natDegree_X_sub_C]
   omega
- have hb:(C (nodes S)*byCoeff (speed F) q).natDegree≤ m:=
-  (natDegree_C_mul_le ..).trans ((byCoeff_le ..).trans_eq he)
+ have hb:(C (nodes S)*ly8 (speed F) q).natDegree≤ m:=
+  (natDegree_C_mul_le ..).trans ((lzb ..).trans_eq he)
  have hc:(C (nodes S)*derivative q).natDegree≤ m:=
   (natDegree_C_mul_le ..).trans hj.le
- obtain⟨T,hT,ht⟩:=detect he hq hs hf ha hb hc hr hg h1
- rw[←nodes_deg H]
- exact meter hg hp (h0.symm.trans hT) (hit_divides hh hu hf) ht hn hd
+ obtain⟨T,hT,ht⟩:=ajq he hq hs hf ha hb hc hr hg h1
+ rw[←lz0 H]
+ exact ajs hg hp (h0.symm.trans hT) (lzR hh hu hf) ht hn hd
 end
 section
 variable{A:Type*} [CommRing A]{a b:A}{e h m n:ℕ}
@@ -2225,7 +2225,7 @@ structure Size(A:Type*) [CommRing A] where
  mul:∀{a b e h},ok a e→ ok b h→ ok (a*b) (e+h)
 namespace Size
 variable(d:Size A)
-theorem sum_ok{I:Type*}{s:Finset I}{f:I→ A}
+theorem lAW{I:Type*}{s:Finset I}{f:I→ A}
   (h:∀i∈s,d.ok (f i) e):d.ok (∑i∈s,f i) e:=by
  induction s using Finset.induction_on with
  | empty=>rw[sum_empty];exact d.zero e
@@ -2233,7 +2233,7 @@ theorem sum_ok{I:Type*}{s:Finset I}{f:I→ A}
   rw[sum_insert hi]
   exact d.add (h i (mem_insert_self _ _))
    (ih (fun j hj=>h j (mem_insert_of_mem hj)))
-theorem prod_ok{I:Type*}{s:Finset I}{f:I→ A}
+theorem lAj{I:Type*}{s:Finset I}{f:I→ A}
   (h:∀i∈s,d.ok (f i) e):d.ok (∏i∈s,f i) (s.card*e):=by
  induction s using Finset.induction_on with
  | empty=>rw[prod_empty,card_empty,zero_mul];exact d.one
@@ -2250,7 +2250,7 @@ def lift:Size A[X] where
  neg hp i:=by rw[coeff_neg];exact d.neg (hp i)
  mul hp hq i:=by
   rw[coeff_mul]
-  apply d.sum_ok
+  apply d.lAW
   exact fun j _=>d.mul (hp _) (hq _)
 def deg(A:Type*)[CommRing A]:Size A[X] where
  ok q E:=q.natDegree≤E
@@ -2275,16 +2275,16 @@ theorem res{q r:A[X]}(m n:ℕ)(hq:d.lift.ok q e)(hr:d.lift.ok r h):
   · apply d.zero
  change d.ok M.det _
  rw[Matrix.det_apply]
- apply d.sum_ok
+ apply d.lAW
  intro π _
  have hp:d.ok (∏i,M (π i) i) (m*h+n*e):=by
   rw[Fin.prod_univ_add]
   apply d.mul
   · simpa only[card_univ,Fintype.card_fin] using
-     d.prod_ok (s:=univ) (f:=fun l:Fin m=>M (π (l.castAdd n)) (l.castAdd n))
+     d.lAj (s:=univ) (f:=fun l:Fin m=>M (π (l.castAdd n)) (l.castAdd n))
       (fun l _=>hl _ l)
   · simpa only[card_univ,Fintype.card_fin] using
-     d.prod_ok (s:=univ) (f:=fun l:Fin n=>M (π (l.natAdd m)) (l.natAdd m))
+     d.lAj (s:=univ) (f:=fun l:Fin n=>M (π (l.natAdd m)) (l.natAdd m))
       (fun l _=>hu _ l)
  rcases Int.units_eq_one_or (Equiv.Perm.sign π) with hh | hh
  · simpa[hh] using hp
@@ -2295,81 +2295,81 @@ section
 namespace Size
 variable{A:Type*} [CommRing A]{e h m n:ℕ}
   {a b c q:A[X]}{l U:A}(d:Size A)
-theorem c_ok{v:A}(hv:d.ok v h):d.lift.ok (C v) h:=by
+theorem lzc{v:A}(hv:d.ok v h):d.lift.ok (C v) h:=by
  intro j
  rw[coeff_C]
  split
  · exact hv
  exact d.zero _
-theorem x_ok(h:ℕ):d.lift.ok X h:=by
+theorem lBh(h:ℕ):d.lift.ok X h:=by
  intro j
  rw[coeff_X]
  split
  · exact d.up d.one (Nat.zero_le _)
  exact d.zero _
-theorem xp_ok(n:ℕ):d.lift.ok (X^n) 0:=by
+theorem lBi(n:ℕ):d.lift.ok (X^n) 0:=by
  intro j
  rw[coeff_X_pow]
  split
  · exact d.one
  exact d.zero _
-theorem cast_ok(n:ℕ):d.ok n 0:=by
+theorem lzd(n:ℕ):d.ok n 0:=by
  induction n with
  | zero=>rw[Nat.cast_zero];apply d.zero
  | succ n ih=>rw[Nat.cast_succ];exact d.add ih d.one
-theorem der_ok(hq:d.lift.ok q e):d.lift.ok (derivative q) e:=by
+theorem lzq(hq:d.lift.ok q e):d.lift.ok (derivative q) e:=by
  intro j
  rw[coeff_derivative]
- simpa only[Nat.cast_add,Nat.cast_one,Nat.add_zero] using d.mul (hq (j+1)) (d.cast_ok (j+1))
-theorem poly_ok(hq:d.lift.ok q e):d.lift.lift.ok (q.map C) e:=by
+ simpa only[Nat.cast_add,Nat.cast_one,Nat.add_zero] using d.mul (hq (j+1)) (d.lzd (j+1))
+theorem lAd(hq:d.lift.ok q e):d.lift.lift.ok (q.map C) e:=by
  intro j
  rw[coeff_map]
- exact d.c_ok (hq j)
-theorem prod_ok_xp(hq:d.lift.ok q e)(i:ℕ):
+ exact d.lzc (hq j)
+theorem lAk(hq:d.lift.ok q e)(i:ℕ):
   d.lift.lift.ok (q.map C*C (X^i)) e:=
- d.lift.lift.mul (d.poly_ok hq) (d.lift.c_ok (d.xp_ok i))
+ d.lift.lift.mul (d.lAd hq) (d.lift.lzc (d.lBi i))
 theorem box(ha:d.lift.ok a e)(hb:d.lift.ok b e)
   (hc:d.lift.ok c e):
   d.lift.lift.ok (cubic a b c 0) e:=by
  simp only[cubic,Polynomial.map_zero,zero_mul,add_zero]
- apply d.lift.lift.add _ (d.prod_ok_xp hc 2)
- apply d.lift.lift.add (d.poly_ok ha)
- simpa only[pow_one] using d.prod_ok_xp hb 1
-theorem box_probe(m:ℕ)(hl:d.ok l h)(hu:d.ok U h)
+ apply d.lift.lift.add _ (d.lAk hc 2)
+ apply d.lift.lift.add (d.lAd ha)
+ simpa only[pow_one] using d.lAk hb 1
+theorem ly5(m:ℕ)(hl:d.ok l h)(hu:d.ok U h)
   (hq:d.lift.ok q e)(ha:d.lift.ok a e)(hb:d.lift.ok b e):
-  d.lift.ok (probe m m l U q a b 0) (m*(h+e)+m*e):=by
- apply d.lift.res m m (d.poly_ok hq)
+  d.lift.ok (fAl m m l U q a b 0) (m*(h+e)+m*e):=by
+ apply d.lift.res m m (d.lAd hq)
  apply d.box
  · rw[sub_eq_add_neg]
-   exact d.lift.mul (d.lift.add (d.x_ok h) (d.lift.neg (d.c_ok hu))) ha
- · exact d.lift.mul (d.c_ok hl) hb
- · exact d.lift.mul (d.c_ok hl) ha
+   exact d.lift.mul (d.lift.add (d.lBh h) (d.lift.neg (d.lzc hu))) ha
+ · exact d.lift.mul (d.lzc hl) hb
+ · exact d.lift.mul (d.lzc hl) ha
 end Size
 end
 section
 variable{A L:Type*} [CommRing A][CommRing L]{m e H n:ℕ}
   {q:Polynomial (Polynomial A)}{l U:Polynomial A}
 def seed(m:ℕ)(l U:A[X])(q:Polynomial (Polynomial A)):=
- probe m m l U q (derivative q) (byCoeff (speed A) q) 0
+ fAl m m l U q (derivative q) (ly8 (speed A) q) 0
 def extra(m:ℕ)(l U:A[X])(q:Polynomial (Polynomial A))(d:Derivation ℤ A A):=
- probe m m l U q (derivative q) (byCoeff (speed A) q) (byCoeff (byCoeff d) q)
-theorem seed_deg{q:Polynomial (Polynomial A)}
+ fAl m m l U q (derivative q) (ly8 (speed A) q) (ly8 (ly8 d) q)
+theorem lAx{q:Polynomial (Polynomial A)}
   (hl:l.natDegree≤n)(hu:U.natDegree≤n)(hq:∀i,(q.coeff i).natDegree≤e):
   ∀i,((seed m l U q).coeff i).natDegree≤ m*(n+e)+m*e:=by
- apply(Size.deg A).box_probe m hl hu hq ((Size.deg A).der_ok hq)
+ apply(Size.deg A).ly5 m hl hu hq ((Size.deg A).lzq hq)
  intro i
- rw[byCoeff_at,speed_eq]
+ rw[ly9,lAQ]
  exact(natDegree_derivative_le _).trans ((Nat.sub_le _ _).trans (hq i))
-theorem seed_height(d:Size A)(hl:d.lift.ok l 0)(hu:d.lift.ok U 0)
+theorem lAy(d:Size A)(hl:d.lift.ok l 0)(hu:d.lift.ok U 0)
   (hq:d.lift.lift.ok q H):d.lift.lift.ok (seed m l U q) (2*m*H):=by
- have hb:d.lift.lift.ok (byCoeff (speed A) q) H:=by
+ have hb:d.lift.lift.ok (ly8 (speed A) q) H:=by
   intro i
-  rw[byCoeff_at,speed_eq]
-  exact d.der_ok (hq i)
- have h:=d.lift.box_probe m hl hu hq (d.lift.der_ok hq) hb
+  rw[ly9,lAQ]
+  exact d.lzq (hq i)
+ have h:=d.lift.ly5 m hl hu hq (d.lift.lzq hq) hb
  rw[zero_add,←two_mul,←mul_assoc] at h
  exact h
-theorem box_width[Nontrivial A](a b c:A[X]):
+theorem ly6[Nontrivial A](a b c:A[X]):
   (Size.deg A).lift.ok (cubic a b c 0) 2:=by
  simp only[cubic,Polynomial.map_zero,zero_mul,add_zero]
  intro i
@@ -2379,31 +2379,31 @@ theorem box_width[Nontrivial A](a b c:A[X]):
    · simp
    · exact(natDegree_C_mul_le ..).trans (by simp)
  exact(natDegree_C_mul_le ..).trans (by simp)
-theorem seed_width[Nontrivial A]:(seed m l U q).natDegree≤2*m:=by
+theorem lAA[Nontrivial A]:(seed m l U q).natDegree≤2*m:=by
  have hq:(Size.deg A[X]).lift.ok (q.map C) 0:=by
   intro i
   rw[coeff_map]
   exact(natDegree_C _).le
  rw[mul_comm,←Nat.add_zero (m*2),←Nat.mul_zero m]
  apply(Size.deg A[X]).res m m hq
- apply box_width
-theorem seed_map(ψ:A →+* L):(seed m l U q).map (mapRingHom ψ) =
+ apply ly6
+theorem lAz(ψ:A →+* L):(seed m l U q).map (mapRingHom ψ) =
   seed m (l.map ψ) (U.map ψ) (q.map (mapRingHom ψ)):=by
  have hd (p:A[X]):speed L (mapRingHom ψ p)=mapRingHom ψ (speed A p):=by
-  rw[speed_eq,speed_eq,coe_mapRingHom,derivative_map]
- rw[seed,seed,probe_map,byCoeff_commute hd,derivative_map,Polynomial.map_zero]
+  rw[lAQ,lAQ,coe_mapRingHom,derivative_map]
+ rw[seed,seed,lAh,lza hd,derivative_map,Polynomial.map_zero]
  rfl
-theorem extra_map(ψ:A →+* L){d:Derivation ℤ A A}{D:Derivation ℤ L L}
+theorem lzE(ψ:A →+* L){d:Derivation ℤ A A}{D:Derivation ℤ L L}
   (hd:∀a,D (ψ a)=ψ (d a)):(extra m l U q d).map (mapRingHom ψ) =
   extra m (l.map ψ) (U.map ψ) (q.map (mapRingHom ψ)) D:=by
  have hs (p:A[X]):speed L (mapRingHom ψ p)=mapRingHom ψ (speed A p):=by
-  rw[speed_eq,speed_eq,coe_mapRingHom,derivative_map]
- have hv (p:A[X]):byCoeff D (mapRingHom ψ p)=mapRingHom ψ (byCoeff d p):=
-  byCoeff_commute hd p
- rw[extra,extra,probe_map,byCoeff_commute hs,derivative_map,byCoeff_commute hv]
+  rw[lAQ,lAQ,coe_mapRingHom,derivative_map]
+ have hv (p:A[X]):ly8 D (mapRingHom ψ p)=mapRingHom ψ (ly8 d p):=
+  lza hd p
+ rw[extra,extra,lAh,lza hs,derivative_map,lza hv]
  rfl
 end
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart092
@@ -2417,27 +2417,27 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 section
 variable{F:Type*} [Field F]{S H:Finset F}
   {m d:ℕ}{q:Polynomial (Polynomial F)}{l U:F[X]}
 local notation "η" => algebraMap (Polynomial F) (FractionRing (Polynomial F))
-theorem arrow_ne{x y z t:F}(hz:z≠0):arrow x y z t≠0:=by
+theorem ly2{x y z t:F}(hz:z≠0):arrow x y z t≠0:=by
  intro hh
  have he:=congrArg (fun p:F[X]=>p.coeff 2) hh
  simp[arrow,form,coeff_mul_X] at he
  exact hz he
-theorem seed_active{A L:Type*} [CommRing A][Field L]{q:Polynomial (Polynomial A)}
+theorem lAw{A L:Type*} [CommRing A][Field L]{q:Polynomial (Polynomial A)}
   {l U:A[X]}(φ:A[X] →+* L)(hi:Function.Injective φ)
   (hs:(q.map φ).Separable)(ht:(q.map φ).Splits)
   (he:q.natDegree=m)(hm:0< m)(hl:l≠0):
   seed m l U q≠0:=by
  intro hn
  have hj:=(natDegree_derivative_lt (show q.natDegree≠0 by omega)).trans_eq he
- have hk:=(byCoeff_le (speed A) q).trans_eq he
- have h:=probe_product l U he hi hj hk
+ have hk:=(lzb (speed A) q).trans_eq he
+ have h:=lAi l U he hi hj hk
   (show(0:Polynomial (Polynomial A)).natDegree≤ m by simp) ht
  rw[←seed,hn,Polynomial.map_zero] at h
  apply(mul_ne_zero (C_ne_zero.mpr (pow_ne_zero m
@@ -2445,17 +2445,17 @@ theorem seed_active{A L:Type*} [CommRing A][Field L]{q:Polynomial (Polynomial A)
  apply Multiset.prod_ne_zero
  intro hz
  obtain⟨y,hy,hyz⟩:=Multiset.mem_map.mp hz
- apply arrow_ne _ hyz
+ apply ly2 _ hyz
  apply mul_ne_zero (fun h0=>hl (hi (h0.trans (map_zero φ).symm)))
  rw[←derivative_map]
  have hx:eval y (q.map φ)=0:=isRoot_of_mem_roots hy
  exact hs.aeval_derivative_ne_zero (x:=y) hx
-theorem seed_ne(he:q.natDegree=m)(hm:0< m)(hl:l≠0)
+theorem a8M(he:q.natDegree=m)(hm:0< m)(hl:l≠0)
   (hs:(q.map η).Separable):seed m l U q≠0:=by
  let L:=(q.map η).SplittingField
  let ρ:=algebraMap (FractionRing F[X]) L
  have hi:=ρ.injective.comp (IsFractionRing.injective F[X] (FractionRing F[X]))
- apply seed_active (ρ.comp η) hi _ _ he hm hl
+ apply lAw (ρ.comp η) hi _ _ he hm hl
  · rw[←Polynomial.map_map]
    exact hs.map
  rw[←Polynomial.map_map]
@@ -2463,7 +2463,7 @@ theorem seed_ne(he:q.natDegree=m)(hm:0< m)(hl:l≠0)
 end
 section
 variable{A L:Type*} [CommRing A][Field L]{m:ℕ}{q r:A[X]}
-theorem padded_test{q r:L[X]}(he:q.natDegree=m)(hm:0< m)
+theorem lz6{q r:L[X]}(he:q.natDegree=m)(hm:0< m)
   (hr:r.natDegree≤ m):resultant q r m m≠0↔IsCoprime q r:=by
  have hn:q≠0:=by intro h;rw[h,natDegree_zero] at he;omega
  have h:=resultant_add_right_deg q r m r.natDegree (m-r.natDegree) le_rfl
@@ -2471,35 +2471,35 @@ theorem padded_test{q r:L[X]}(he:q.natDegree=m)(hm:0< m)
  rw[h,←he,coeff_natDegree,mul_ne_zero_iff]
  exact⟨fun hx=>of_not_not (fun hh=>hx.2 (resultant_eq_zero_iff.mpr ⟨.inl hn,hh⟩)),
   fun hc=>⟨pow_ne_zero _ (leadingCoeff_ne_zero.mpr hn),resultant_ne_zero q r hc⟩⟩
-theorem via_map(φ:A →+* L)(hi:Function.Injective φ)
+theorem lA2(φ:A →+* L)(hi:Function.Injective φ)
   (he:q.natDegree=m)(hm:0< m)(hr:r.natDegree≤ m):
   resultant q r m m≠0↔IsCoprime (q.map φ) (r.map φ):=by
- rw[←padded_test ((natDegree_map_eq_of_injective hi q).trans he) hm (natDegree_map_le.trans hr),
+ rw[←lz6 ((natDegree_map_eq_of_injective hi q).trans he) hm (natDegree_map_le.trans hr),
   resultant_map_map,ne_eq,ne_eq,map_eq_zero_iff _ hi]
-theorem sep_test(φ:A →+* L)(hi:Function.Injective φ)
+theorem lAC(φ:A →+* L)(hi:Function.Injective φ)
   (he:q.natDegree=m)(hm:0< m):
   resultant q (derivative q) m m≠0↔(q.map φ).Separable:=by
  have hr:(derivative q).natDegree≤ m:=
   (natDegree_derivative_le q).trans ((Nat.sub_le _ _).trans_eq he)
- rw[via_map φ hi he hm hr,←derivative_map]
+ rw[lA2 φ hi he hm hr,←derivative_map]
  rfl
-theorem eval_ne_in{q r:L[X]}{x:L}(hc:IsCoprime q r)(hf:q.eval x=0):
+theorem lzz{q r:L[X]}{x:L}(hc:IsCoprime q r)(hf:q.eval x=0):
   r.eval x≠0:=by
  intro h
  obtain⟨u,v,hu⟩:=hc
  apply zero_ne_one (α:=L)
  have ht:=congrArg (eval x) hu
  rwa[eval_add,eval_mul,eval_mul,hf,h,mul_zero,mul_zero,add_zero,eval_one] at ht
-theorem eval_ne_test(φ:A →+* L)(hi:Function.Injective φ)
+theorem lzA(φ:A →+* L)(hi:Function.Injective φ)
   (he:q.natDegree=m)(hm:0< m)(hr:r.natDegree≤ m)
   (hc:resultant q r m m≠0){x:A}(hx:q.eval x=0):r.eval x≠0:=by
- have hv:=(via_map φ hi he hm hr).mp hc
+ have hv:=(lA2 φ hi he hm hr).mp hc
  have ht:(q.map φ).eval (φ x)=0:=by rw[eval_map,eval₂_at_apply,hx,map_zero]
- have hh:=eval_ne_in hv ht
+ have hh:=lzz hv ht
  rw[eval_map,eval₂_at_apply,ne_eq,map_eq_zero_iff _ hi] at hh
  exact hh
 end
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart093
@@ -2513,47 +2513,47 @@ set_option maxHeartbeats 180000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 variable{F:Type*} [Field F]{S H:Finset F}
   {m d:ℕ}{q:Polynomial (Polynomial F)}{l U:F[X]}
 local notation "η" => algebraMap (Polynomial F) (FractionRing (Polynomial F))
-theorem nodes_map{L:Type*} [Field L](ι:F →+* L):
+theorem lz1{L:Type*} [Field L](ι:F →+* L):
   (nodes S).map ι=nodes (S.image ι):=by
  rw[nodes,nodes,Polynomial.map_prod,prod_image ι.injective.injOn]
  apply Finset.prod_congr rfl
  intro i _
  rw[Polynomial.map_sub,Polynomial.map_X,map_C]
-theorem fixed_lift{L:Type*} [Field L]{D:Derivation ℤ L L}{ι:F →+* L}
+theorem lzI{L:Type*} [Field L]{D:Derivation ℤ L L}{ι:F →+* L}
   (h:∀x,D (ι x)=0):
-  steady D (S.image ι) (U.map ι):=by
+  aOz D (S.image ι) (U.map ι):=by
  intro x hx
  obtain⟨y,_,rfl⟩:=mem_image.mp hx
  rw[eval_map,eval₂_at_apply]
  exact⟨h _,h _⟩
-theorem fixed_desc(f:F[X])(z:F):(f.map C).map (evalRingHom z)=f:=by
+theorem lzH(f:F[X])(z:F):(f.map C).map (evalRingHom z)=f:=by
  rw[Polynomial.map_map]
  have hh:(evalRingHom z).comp C=RingHom.id F:=by
   apply RingHom.ext
   exact fun a=>eval_C
  rw[hh,Polynomial.map_id]
-theorem constant_height(f:F[X]):(Size.deg F).lift.ok (f.map C) 0:=by
+theorem lzk(f:F[X]):(Size.deg F).lift.ok (f.map C) 0:=by
  intro i
  rw[coeff_map]
  exact(natDegree_C _).le
-theorem has_type[Fintype F]:Algebra.EssFiniteType ℤ (Polynomial F):=by
+theorem lzO[Fintype F]:Algebra.EssFiniteType ℤ (Polynomial F):=by
  have:Module.Finite ℤ F:=Module.Finite.of_finite
  exact Algebra.EssFiniteType.comp ℤ F F[X]
-theorem has_type_generic[Fintype F]:
+theorem lzP[Fintype F]:
   Algebra.EssFiniteType ℤ (Polynomial (FractionRing F[X])):=by
- have:=has_type (F:=F)
+ have:=lzO (F:=F)
  have:Algebra.EssFiniteType ℤ (FractionRing F[X]):=by
   have:Algebra.EssFiniteType F[X] (FractionRing F[X]):=
    .of_isLocalization _ (nonZeroDivisors F[X])
   exact Algebra.EssFiniteType.comp ℤ F[X] (FractionRing F[X])
  exact Algebra.EssFiniteType.comp ℤ (FractionRing F[X]) _
-end Koala73.Polar
+end abk.Polar
 end
 end
 end GroupLegacyPart094
@@ -2568,7 +2568,7 @@ set_option maxHeartbeats 70000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 variable{R L:Type*} [CommRing R][IsDomain R][NormalizedGCDMonoid R][Field L][Algebra R L][IsFractionRing R L]
@@ -2576,7 +2576,7 @@ local notation "η" => algebraMap R L
 local notation "Bi" => Polynomial R
 local notation "Aj" => Polynomial (Polynomial R)
 local notation "π₁" => (mapRingHom η)
-theorem clear_factor{p:L[X]}(hp:p≠0):
+theorem lzf{p:L[X]}(hp:p≠0):
   ∃q:Bi,q.IsPrimitive∧Associated (q.map η) p:=by
  let S:=nonZeroDivisors R
  let q:=IsLocalization.integerNormalization S p
@@ -2593,7 +2593,7 @@ theorem clear_factor{p:L[X]}(hp:p≠0):
  apply(associated_mul_unit_right (q.primPart.map η) _ (isUnit_C.mpr hv)).trans
  rw[mul_comm,h',mul_comm]
  exact associated_mul_unit_left p _ (isUnit_C.mpr hu)
-theorem primitive_over{P:Aj}(hp:P.IsPrimitive):(P.map π₁).IsPrimitive:=by
+theorem lAf{P:Aj}(hp:P.IsPrimitive):(P.map π₁).IsPrimitive:=by
  rw[isPrimitive_iff_isUnit_of_C_dvd] at *
  intro p hd
  have hn:(P.map π₁)≠0:=by
@@ -2601,7 +2601,7 @@ theorem primitive_over{P:Aj}(hp:P.IsPrimitive):(P.map π₁).IsPrimitive:=by
   apply(isPrimitive_iff_isUnit_of_C_dvd.mpr hp).ne_zero
   apply Polynomial.map_injective π₁ (Polynomial.map_injective η (IsFractionRing.injective _ _))
   rw[hh,Polynomial.map_zero]
- obtain⟨q,hq,he⟩:=clear_factor (R:=R) (show p≠0 from fun h=>
+ obtain⟨q,hq,he⟩:=lzf (R:=R) (show p≠0 from fun h=>
   hn (by rw[h,map_zero,zero_dvd_iff] at hd;exact hd))
  have hu:IsUnit q:=by
   apply hp
@@ -2613,7 +2613,7 @@ theorem primitive_over{P:Aj}(hp:P.IsPrimitive):(P.map π₁).IsPrimitive:=by
   rw[coeff_map] at hi
   exact hi
  exact he.isUnit_iff.mp (hu.map π₁)
-end Koala73.Polar
+end abk.Polar
 end
 end
 section
@@ -2621,11 +2621,11 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 variable{F K:Type*} [Field F][Fintype F][Field K]
-theorem avoid_roots(ι:F →+* K)(P:Polynomial K[X])(R:K[X])
+theorem ly4(ι:F →+* K)(P:Polynomial K[X])(R:K[X])
   (hp:P.IsPrimitive)(hr:R≠0)
   (h:R.natDegree*P.natDegree<Fintype.card F):
   ∃c:F,IsCoprime R (P.eval (C (ι c))):=by
@@ -2665,7 +2665,7 @@ theorem avoid_roots(ι:F →+* K)(P:Polynomial K[X])(R:K[X])
  change (Q x).eval (algebraMap K L (ι c))=0
  rw[←aeval_C x,show Q x=P.map (aeval (R:=K) x).toRingHom from rfl,eval_map]
  exact(eval₂_at_apply (p:=P) (aeval (R:=K) x).toRingHom (C (ι c))).trans hx
-end Koala73.Polar
+end abk.Polar
 end
 end
 end
@@ -2681,7 +2681,7 @@ set_option maxHeartbeats 140000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 variable{F:Type*} [Field F]
@@ -2692,7 +2692,7 @@ local notation "π₁" => (mapRingHom η)
 variable{r H e g:ℕ}{P:Polynomial (Polynomial (Polynomial F))}{R S:Polynomial (Polynomial F)}
 def specialize(P:Aj)(z:F):Bi:=
  P.map (mapRingHom (evalRingHom z))
-theorem picked_dvd(P:Aj)(z c:F):
+theorem lAc(P:Aj)(z c:F):
   (specialize P z).content∣(P.eval (C (C c))).map (evalRingHom z):=by
  let φ:=mapRingHom (evalRingHom z)
  have ht:C (specialize P z).content∣specialize P z:=
@@ -2701,7 +2701,7 @@ theorem picked_dvd(P:Aj)(z c:F):
  change eval (φ (C (C c))) (C _)∣eval (φ (C (C c))) (P.map φ) at hm
  rw[eval_C,eval_map,eval₂_at_apply] at hm
  exact hm
-theorem pick_max(hp:P≠0):
+theorem lAa(hp:P≠0):
   ∃j,P.coeff j≠0∧ ∀i,(P.coeff i).natDegree≤(P.coeff j).natDegree:=by
  obtain⟨j,hj,h⟩:=exists_max_image P.support (fun i=>(P.coeff i).natDegree)
   (support_nonempty.mpr hp)
@@ -2709,7 +2709,7 @@ theorem pick_max(hp:P≠0):
  by_cases hn:P.coeff i=0
  · rw[hn,natDegree_zero];exact Nat.zero_le _
  exact h i (Polynomial.mem_support_iff.mpr hn)
-theorem pick_good[Fintype F]{j:ℕ}(hp:P.IsPrimitive)(hr:P.coeff j≠0)
+theorem lz9[Fintype F]{j:ℕ}(hp:P.IsPrimitive)(hr:P.coeff j≠0)
   (hc:(P.coeff j).natDegree*P.natDegree<Fintype.card F):
   ∃c:F,IsCoprime ((P.coeff j).map η) ((P.eval (C (C c))).map η):=by
  let L:=FractionRing F[X]
@@ -2719,8 +2719,8 @@ theorem pick_good[Fintype F]{j:ℕ}(hp:P.IsPrimitive)(hr:P.coeff j≠0)
   fun h=>hr (Polynomial.map_injective η hi (h.trans (Polynomial.map_zero η).symm))
  have ht:=Nat.mul_le_mul (natDegree_map_le (p:=P.coeff j) (f:=η))
   (natDegree_map_le (p:=P) (f:=π₁))
- obtain⟨c,hc⟩:=avoid_roots ι (P.map π₁) ((P.coeff j).map η)
-  (primitive_over (L:=L) hp) hn (ht.trans_lt hc)
+ obtain⟨c,hc⟩:=ly4 ι (P.map π₁) ((P.coeff j).map η)
+  (lAf (L:=L) hp) hn (ht.trans_lt hc)
  have he:(P.eval (C (C c))).map η=eval (C (ι c)) (P.map π₁):=by
   rw[eval_map]
   have hι:C (ι c)=π₁ (C (C c)):=by
@@ -2729,7 +2729,7 @@ theorem pick_good[Fintype F]{j:ℕ}(hp:P.IsPrimitive)(hr:P.coeff j≠0)
   rw[hι,eval₂_at_apply]
   rfl
  exact⟨c,by rw[he];exact hc⟩
-end Koala73.Polar
+end abk.Polar
 end
 end
 section
@@ -2737,47 +2737,47 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Polar
+namespace abk.Polar
 open Polynomial Finset Module
 open scoped Polynomial Classical
 section
 variable{A B:Type*} [CommRing A][CommRing B]{c:A}
   {E d m:ℕ}{f g:A[X]}{q r:Polynomial (Polynomial A)}
 section
-theorem Fit.eval_le(h:Fit q E d)(hf:f.natDegree≤d):(q.eval f).natDegree≤E:=by
+theorem Fit.lzy(h:Fit q E d)(hf:f.natDegree≤d):(q.eval f).natDegree≤E:=by
  rw[eval_eq_sum]
  apply natDegree_sum_le_of_forall_le
  intro i hi
  exact natDegree_mul_le.trans
   ((Nat.add_le_add_left (natDegree_pow_le.trans (Nat.mul_le_mul_left i hf)) _).trans
    (h i (Polynomial.mem_support_iff.mp hi)))
-theorem Fit.eval_shift(h:Fit q E d)(hf:f.natDegree≤d):
-  (shift E d c q).eval (warp d c f)=warp E c (q.eval f):=by
- rw[eval_eq_sum,eval_eq_sum,Polynomial.sum,Polynomial.sum,shift_support,warp_sum]
+theorem Fit.lzB(h:Fit q E d)(hf:f.natDegree≤d):
+  (shift E d c q).eval (lA3 d c f)=lA3 E c (q.eval f):=by
+ rw[eval_eq_sum,eval_eq_sum,Polynomial.sum,Polynomial.sum,lAJ,lBf]
  apply Finset.sum_congr rfl
  intro i hi
  have ht:=h i (Polynomial.mem_support_iff.mp hi)
- have hm:=warp_mul (c:=c) (h.slice i)
+ have hm:=lBb (c:=c) (h.slice i)
   (natDegree_pow_le (n:=i) (p:=f) |>.trans (Nat.mul_le_mul_left i hf))
- rw[Nat.sub_add_cancel (show i*d≤E by omega),warp_pow hf] at hm
- rw[coeff_shift]
+ rw[Nat.sub_add_cancel (show i*d≤E by omega),lBe hf] at hm
+ rw[lzh]
  exact hm.symm
 theorem Fit.one(h:Fit q E d):
   (shift E d c q).map (evalRingHom 1)=q.map (evalRingHom (1+c)):=by
  ext i:2
- rw[coeff_map,coeff_map,coeff_shift,coe_evalRingHom,coe_evalRingHom]
- exact warp_one (h.slice i)
-theorem Fit.eval_dy(h:Fit q E d)(hf:f.natDegree≤d):
-  (derivative (shift E d c q)).eval (warp d c f) =
-   warp (E-d) c ((derivative q).eval f):=by
- rw[shift_dy,h.dy.eval_shift hf]
-theorem Fit.top_deg(h:Fit q E d)(hf:f.natDegree≤d)
+ rw[coeff_map,coeff_map,lzh,coe_evalRingHom,coe_evalRingHom]
+ exact lBd (h.slice i)
+theorem Fit.lzx(h:Fit q E d)(hf:f.natDegree≤d):
+  (derivative (shift E d c q)).eval (lA3 d c f) =
+   lA3 (E-d) c ((derivative q).eval f):=by
+ rw[lAG,h.dy.lzB hf]
+theorem Fit.lA0(h:Fit q E d)(hf:f.natDegree≤d)
   (hc:((derivative q).eval f).eval c≠0):
-  E≤((derivative (shift E d c q)).eval (warp d c f)).natDegree+d:=by
- rw[h.eval_dy hf]
+  E≤((derivative (shift E d c q)).eval (lA3 d c f)).natDegree+d:=by
+ rw[h.lzx hf]
  apply Nat.sub_le_iff_le_add.mp
  apply le_natDegree_of_ne_zero
- rwa[warp_lead]
+ rwa[lA9]
 end
 section
 theorem Size.zero_pow(v:Size A){x:A}(hx:v.ok x 0)(n:ℕ):
@@ -2785,38 +2785,38 @@ theorem Size.zero_pow(v:Size A){x:A}(hx:v.ok x 0)(n:ℕ):
  induction n with
  | zero=>rw[pow_zero];exact v.one
  | succ n ih=>rw[pow_succ];exact v.mul ih hx
-theorem Size.warp_ok(v:Size A)(hc:v.ok c 0)(hf:v.lift.ok f m):
-  v.lift.ok (warp E c f) m:=by
+theorem Size.lBc(v:Size A)(hc:v.ok c 0)(hf:v.lift.ok f m):
+  v.lift.ok (lA3 E c f) m:=by
  have h:v.lift.ok (taylor c f) m:=by
   rw[taylor_apply,comp_eq_sum_left,Polynomial.sum]
-  apply v.lift.sum_ok
+  apply v.lift.lAW
   intro i _
-  exact v.lift.mul (v.c_ok (hf i)) (v.lift.zero_pow (v.lift.add (v.x_ok 0) (v.c_ok hc)) i)
+  exact v.lift.mul (v.lzc (hf i)) (v.lift.zero_pow (v.lift.add (v.lBh 0) (v.lzc hc)) i)
  intro i
- rw[warp,coeff_reflect]
+ rw[lA3,coeff_reflect]
  apply h
-theorem Size.shift_ok(v:Size A)(hc:v.ok c 0)(hq:v.lift.lift.ok q m):
+theorem Size.lAH(v:Size A)(hc:v.ok c 0)(hq:v.lift.lift.ok q m):
   v.lift.lift.ok (shift E d c q) m:=by
  intro i
- rw[coeff_shift]
- exact v.warp_ok hc (hq i)
-theorem flat_point{D:Derivation ℤ A A}{x:A}(hx:D x=0)
-  (f:A[X]):D (evalRingHom x f)=evalRingHom x (byCoeff D f):=by
+ rw[lzh]
+ exact v.lBc hc (hq i)
+theorem lzJ{D:Derivation ℤ A A}{x:A}(hx:D x=0)
+  (f:A[X]):D (evalRingHom x f)=evalRingHom x (ly8 D f):=by
  have hv:=rule (e:=D) (d:=D) (fun a=>(rfl:D (algebraMap A A a)=_)) f x
  rw[hx,mul_zero,add_zero,Algebra.algebraMap_self,Polynomial.map_id,Polynomial.map_id] at hv
  exact hv
-theorem shift_diff(h:Fit q E d){D:Derivation ℤ A A}(hc:D c=0):
-  (byCoeff (byCoeff D) (shift E d c q)).map (evalRingHom 1) =
-   (byCoeff (byCoeff D) q).map (evalRingHom (1+c)):=by
+theorem lAF(h:Fit q E d){D:Derivation ℤ A A}(hc:D c=0):
+  (ly8 (ly8 D) (shift E d c q)).map (evalRingHom 1) =
+   (ly8 (ly8 D) q).map (evalRingHom (1+c)):=by
  have hv:D (1+c)=0:=by rw[map_add,D.map_one_eq_zero,hc,add_zero]
- rw[←byCoeff_commute (flat_point D.map_one_eq_zero),h.one,
-  byCoeff_commute (flat_point hv)]
-theorem shift_check(h:Fit q E d){D:Derivation ℤ A A}(hc:D c=0):
-  (resultant (shift E d c q) (byCoeff (byCoeff D) (shift E d c q)) m m).eval 1 =
-   (resultant q (byCoeff (byCoeff D) q) m m).eval (1+c):=by
+ rw[←lza (lzJ D.map_one_eq_zero),h.one,
+  lza (lzJ hv)]
+theorem lAD(h:Fit q E d){D:Derivation ℤ A A}(hc:D c=0):
+  (resultant (shift E d c q) (ly8 (ly8 D) (shift E d c q)) m m).eval 1 =
+   (resultant q (ly8 (ly8 D) q) m m).eval (1+c):=by
  rw[←coe_evalRingHom,←coe_evalRingHom,←resultant_map_map,←resultant_map_map,
-  shift_diff h hc,h.one]
-theorem shift_sep(h:Fit q E d):
+  lAF h hc,h.one]
+theorem lAI(h:Fit q E d):
   (resultant (shift E d c q) (derivative (shift E d c q)) m m).eval 1 =
    (resultant q (derivative q) m m).eval (1+c):=by
  rw[←coe_evalRingHom,←coe_evalRingHom,←resultant_map_map,←resultant_map_map,
@@ -2825,7 +2825,7 @@ end
 end
 section
 variable{F:Type*} [Field F][Fintype F]{S s:Finset F}{E e:ℕ}
-theorem choose_point(T:Polynomial (Polynomial F))(Q:F→F[X])
+theorem lze(T:Polynomial (Polynomial F))(Q:F→F[X])
   (ht:T≠0)(hT:T.natDegree≤e)(hq:∀z∈s,(Q z).natDegree≤E)
   (hcard:S.card+e+s.card*E<Fintype.card F):
   ∃c:F,c∉S∧T.eval (1+C c)≠0∧ ∀z∈s,Q z≠0→(Q z).eval c≠0:=by
@@ -2853,10 +2853,10 @@ theorem choose_point(T:Polynomial (Polynomial F))(Q:F→F[X])
  exact⟨c,hc.1.1,fun he=>hc.1.2 (mem_filter.mpr ⟨mem_univ _,he⟩),fun z hz hn he=>
   hc.2 (mem_biUnion.mpr ⟨z,hz,Multiset.mem_toFinset.mpr ((mem_roots hn).mpr he)⟩)⟩
 end
-end Koala73.Polar
+end abk.Polar
 section
-namespace Koala73.Window
-open MvPolynomial Finset Module Matrix Koala73.Geometry
+namespace abk.aj0
+open MvPolynomial Finset Module Matrix abk.Geometry
 open scoped Polynomial Classical
 variable{k σ ι:Type*} [Field k]{e d b m n:ℕ}
 variable{T:Finset ι}{v c:ι→k}
@@ -2864,7 +2864,7 @@ variable{a:σ→k}{p:ι→MvPolynomial σ k}
 variable{B:MvPolynomial σ k}{G:ℕ→MvPolynomial σ k}{w:σ→ℕ}
 theorem defect{M:Matrix (Fin e) (Fin e) (MvPolynomial σ k)}(U V:Fin d→Fin e→k)
   (h:∀i j,eval a (M i j)= ∑l,U l i*V l j)(he:d+m≤e):
-  M.det∈thick a m:=by
+  M.det∈afE a m:=by
  let Y:Fin d ⊕ Fin e→Fin e→MvPolynomial σ k:=Sum.elim (fun l i↦C (U l i))
   (fun l i↦M i l-C (eval a (M i l)))
  let Z:Fin d ⊕ Fin e→Fin e→MvPolynomial σ k:=Sum.elim (fun l j↦C (V l j))
@@ -2880,7 +2880,7 @@ theorem defect{M:Matrix (Fin e) (Fin e) (MvPolynomial σ k)}(U V:Fin d→Fin e�
  by_cases hf:Function.Injective f
  · rw[det_apply']
    refine Ideal.sum_mem _ fun π _↦Ideal.mul_mem_left _ _ ?_
-   apply high_product
+   apply lzQ
    have ha:(univ.filter (fun j↦ ¬eval a (Y (f j) (π j))=0)).card≤d:=by
     let W:=(univ:Finset (Fin d)).image (Sum.inl:Fin d→Fin d ⊕ Fin e)
     have hc:W.card≤d:=card_image_le.trans (by simp)
@@ -2899,10 +2899,10 @@ theorem defect{M:Matrix (Fin e) (Fin e) (MvPolynomial σ k)}(U V:Fin d→Fin e�
  obtain⟨i,j,hij,hne⟩:=hf
  rw[det_zero_of_column_eq hne (by intro l;simp only[of_apply,hij])]
  exact Ideal.zero_mem _
-end Koala73.Window
+end abk.aj0
 end
 section
-namespace Koala73.Geometry
+namespace abk.Geometry
 open MvPolynomial Finset Filter
 open scoped Classical
 variable{σ k:Type*} [Field k]
@@ -2918,39 +2918,39 @@ theorem Cap.shift{F:ℕ→ℕ}{d:ℕ}{c:ℚ}(h:Cap F d c)(l:ℕ):
  filter_upwards [eventually_ge_atTop n] with m hm
  rw[Polynomial.taylor_eval,←Nat.cast_add]
  exact hn _ (by omega)
-theorem local_mono(P:Ideal R)(x:σ→k){a b:ℕ}(h:a≤b):
-  localSize P x a≤localSize P x b:=by
- have hi:P⊔thick x (b+1)≤P⊔thick x (a+1):=
-  sup_le_sup_left (thick_anti x (by omega)) _
+theorem a4m(P:Ideal R)(x:σ→k){a b:ℕ}(h:a≤b):
+  amX P x a≤amX P x b:=by
+ have hi:P⊔afE x (b+1)≤P⊔afE x (a+1):=
+  sup_le_sup_left (al0 x (by omega)) _
  exact LinearMap.finrank_le_finrank_of_surjective
   (f:=(Ideal.Quotient.factorₐ k hi).toLinearMap) (Ideal.Quotient.factor_surjective hi)
-def spread(P:Ideal R)(S:Finset (σ→k))(t:(σ→k)→ℕ)(n:ℕ):=
- ∑x∈S, ∑j∈range (t x),localSize P x (n+j)
-theorem spread_ge(n:ℕ):(∑x∈S,localSize P x n*t x)≤ spread P S t n:=by
+def aNp(P:Ideal R)(S:Finset (σ→k))(t:(σ→k)→ℕ)(n:ℕ):=
+ ∑x∈S, ∑j∈range (t x),amX P x (n+j)
+theorem lAT(n:ℕ):(∑x∈S,amX P x n*t x)≤aNp P S t n:=by
  apply sum_le_sum
  intro x _
- have he:=sum_le_sum (s:=range (t x)) (f:=fun _=>localSize P x n)
-  (g:=fun j=>localSize P x (n+j)) (fun j _=>local_mono P x (by omega))
+ have he:=sum_le_sum (s:=range (t x)) (f:=fun _=>amX P x n)
+  (g:=fun j=>amX P x (n+j)) (fun j _=>a4m P x (by omega))
  simpa only[sum_const,card_range,smul_eq_mul,mul_comm] using he
-theorem spread_step(hv:∀x∈S,g∈thick x (t x))(ht:∀x∈S,t x≤L)
-  (n:ℕ):spread P S t (n+1)≤volume (P⊔Ideal.span {g}) S (n+1+L)+spread P S t n:=by
- rw[volume,spread,spread,←sum_add_distrib]
+theorem lAU(hv:∀x∈S,g∈afE x (t x))(ht:∀x∈S,t x≤L)
+  (n:ℕ):aNp P S t (n+1)≤volume (P⊔Ideal.span {g}) S (n+1+L)+aNp P S t n:=by
+ rw[volume,aNp,aNp,←sum_add_distrib]
  apply sum_le_sum
  intro x hx
- have he:=sum_range_succ' (fun j=>localSize P x (n+j)) (t x)
+ have he:=sum_range_succ' (fun j=>amX P x (n+j)) (t x)
  rw[sum_range_succ] at he
- have heq:(fun j=>localSize P x (n+(j+1)))=(fun j=>localSize P x (n+1+j)):=by
+ have heq:(fun j=>amX P x (n+(j+1)))=(fun j=>amX P x (n+1+j)):=by
   funext j
   rw[show n+(j+1)=n+1+j by omega]
  rw[heq] at he
  simp only[Nat.add_zero] at he
- have hi:=local_step P P g x n (t x) Ideal.le_colon (hv x hx)
- have hl:=local_mono (P⊔Ideal.span {g}) x
+ have hi:=a4q P P g x n (t x) Ideal.le_colon (hv x hx)
+ have hl:=a4m (P⊔Ideal.span {g}) x
   (show n+t x≤n+1+L by have:=ht x hx;omega)
- refine Nat.add_le_add_iff_right.mp (show _+localSize P x n≤_ from ?_)
+ refine Nat.add_le_add_iff_right.mp (show _+amX P x n≤_ from ?_)
  rw[←he]
  omega
-end Koala73.Geometry
+end abk.Geometry
 end
 end
 end

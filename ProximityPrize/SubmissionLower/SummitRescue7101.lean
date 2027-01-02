@@ -4,21 +4,19 @@ import ProximityPrize.SubmissionLower.SummitRect7101
 import ProximityPrize.SubmissionLower.SummitFactor7101
 set_option Elab.async false
 set_option linter.all false
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 18000
 private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
 private theorem Dp{p:Prop}(h:p:=by decide):p:=h
 noncomputable section
-set_option Elab.async false
-set_option linter.all false
 /- Use a regular label and the complement of its marks. For the simple
 differential equation one clean evaluation together with the constant
 coordinate determines the whole kernel, so two samples suffice. -/
 section
 set_option autoImplicit false
-set_option maxHeartbeats 1200000
-set_option maxRecDepth 12000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala7113.Pivot
+namespace u6R.Pivot
 open Module Polynomial Finset
 open scoped Classical
 variable{K V E:Type} [Field K][AddCommGroup V][Module K V][AddCommGroup E][Module K E]
@@ -99,12 +97,12 @@ def limit(a b D:ℕ):ℕ→ℕ
  | n+1=>max D (1+(b*limit a b D n)/a)
 theorem sample[FiniteDimensional K V]{I:Type}(hd:Degree d op)
   {Γ:Finset K}{a b D:ℕ}(ha:0<a)(hD:finrank K V*d≤D)
-  (v:K→V)(miss:K→Finset I)(H:I→ Submodule K V)
+  (v:K→V)(am5:K→Finset I)(H:I→ Submodule K V)
   (nonzero:∀z∈Γ,v z≠0)
   (solve:∀z∈Γ,op z (v z)=0)
-  (small:∀z∈Γ,(miss z).card≤b)
-  (avoid:∀z∈Γ, ∀i∈miss z,v z∉H i)
-  (overlap:∀z∈Γ, ∀x∈Γ,x≠z→a≤((miss z).filter fun i=>v x∈H i).card)
+  (small:∀z∈Γ,(am5 z).card≤b)
+  (avoid:∀z∈Γ, ∀i∈am5 z,v z∉H i)
+  (lEi:∀z∈Γ, ∀x∈Γ,x≠z→a≤((am5 z).filter fun i=>v x∈H i).card)
   (n:ℕ)(W:Submodule K V)(y:K)
   (hy:finrank K ↥(W⊓(op y).ker)≤n)(s:Finset K)(hs:s⊆Γ)
   (ok:∀z∈s,v z∈W):
@@ -122,7 +120,7 @@ theorem sample[FiniteDimensional K V]{I:Type}(hd:Degree d op)
   by_cases ht:s.card≤D
   · exact ht.trans (le_max_left ..)
   obtain⟨z,hz,he⟩:=regular hd W y (s:=s) (hD.trans_lt (not_le.mp ht))
-  have count (i:I) (hi:i∈miss z):
+  have count (i:I) (hi:i∈am5 z):
     ((s.erase z).filter fun x=>v x∈H i).card≤limit a b D n:=by
    have hl:(W⊓H i)⊓(op z).ker<W⊓(op z).ker:=by
     refine lt_of_le_not_ge (inf_le_inf_right _ inf_le_left) ?_
@@ -138,30 +136,30 @@ theorem sample[FiniteDimensional K V]{I:Type}(hd:Degree d op)
   have total:(s.erase z).card*a≤b*limit a b D n:=by
    calc
     _= ∑_x∈s.erase z,a:=by simp
-    _≤ ∑x∈s.erase z, ∑i∈miss z,if v x∈H i then 1 else 0:=by
+    _≤ ∑x∈s.erase z, ∑i∈am5 z,if v x∈H i then 1 else 0:=by
      apply Finset.sum_le_sum
      intro x hx
      rw[Finset.sum_boole,Nat.cast_id]
-     exact overlap z (hs hz) x (hs (mem_of_mem_erase hx)) (mem_erase.mp hx).1
-    _= ∑i∈miss z,((s.erase z).filter fun x=>v x∈H i).card:=by
+     exact lEi z (hs hz) x (hs (mem_of_mem_erase hx)) (mem_erase.mp hx).1
+    _= ∑i∈am5 z,((s.erase z).filter fun x=>v x∈H i).card:=by
      rw[Finset.sum_comm]
      simp only[Finset.sum_boole,Nat.cast_id]
-    _≤ ∑_i∈miss z,limit a b D n:=sum_le_sum count
+    _≤ ∑_i∈am5 z,limit a b D n:=sum_le_sum count
     _≤_:=by simpa using Nat.mul_le_mul_right (limit a b D n) (small z (hs hz))
   have bound:=(Nat.le_div_iff_mul_le ha).mpr total
   rw[card_erase_of_mem hz] at bound
   exact le_max_of_le_right (by omega)
-end Koala7113.Pivot
+end u6R.Pivot
 end
 noncomputable section
-namespace Lower6960.ShortOde
-open Module Polynomial Finset Koala7113.Pivot
+namespace fAU.lB0
+open Module Polynomial Finset u6R.Pivot
 open scoped Classical
 variable{F E I Γ:Type} [Field F][Field E][Algebra F E]
  (j:F[X] →ₐ[F] E)(A B C₀:E[X])(z₀:F)
  (node word:I→F)(d:ℕ)
-def pivotCap(n a d D:ℕ):=limit (a-d) (n-a) ((d+2)*D) 2
-theorem pivot_count[Fintype I](hj:Function.Injective j)(nodes:Function.Injective node)
+def u7e(n a d D:ℕ):=limit (a-d) (n-a) ((d+2)*D) 2
+theorem u7g[Fintype I](hj:Function.Injective j)(nodes:Function.Injective node)
   {p:ℕ} [CharP F p](small:d<p)(slope:A.eval (algebraMap F E z₀)≠0)
   {a D:ℕ}(da:d<a)(an:a≤Fintype.card I)
   (hA:A.natDegree≤D)(hB:B.natDegree≤D)(hC:C₀.natDegree≤D)
@@ -170,14 +168,14 @@ theorem pivot_count[Fintype I](hj:Function.Injective j)(nodes:Function.Injective
   (size:∀γ∈T,a≤(s γ).card)(val:∀γ∈T, ∀k∈s γ,(P γ).eval (node k)=word k)
   (deg:∀γ∈T,(P γ).natDegree≤d)
   (ode:∀γ∈T,equation j A B C₀ (label γ) (P γ) 1=0):
-  T.card≤pivotCap (Fintype.card I) a d D:=by
+  T.card≤u7e (Fintype.card I) a d D:=by
  classical
  rcases T.eq_empty_or_nonempty with rfl|hT
  · simp
  letI:Nonempty Γ:=⟨hT.choose⟩
  let V:= ↥(degreeLT F (d+1))×F
  let op (z:F):V →ₗ[F] E:=
-  (LinearMap.fst F E (F×F)).comp (system j A B C₀ d 0 0 0 0 z)
+  (LinearMap.fst F E (F×F)).comp (lEl j A B C₀ d 0 0 0 0 z)
  have hd:Degree D op:=by
   intro v l
   let g:F[X]:=v.1
@@ -185,7 +183,7 @@ theorem pivot_count[Fintype I](hj:Function.Injective j)(nodes:Function.Injective
   have bound:Q.natDegree≤D:=natDegree_add_le_of_degree_le
    (natDegree_add_le_of_degree_le ((natDegree_C_mul_le _ _).trans hA)
     ((natDegree_C_mul_le _ _).trans hB)) ((natDegree_C_mul_le _ _).trans hC)
-  obtain⟨R,hR,he⟩:=polynomial_entry l Q D bound
+  obtain⟨R,hR,he⟩:=lDz l Q D bound
   refine⟨R,hR,fun z=> ?_⟩
   rw[he]
   congr 1
@@ -197,13 +195,13 @@ theorem pivot_count[Fintype I](hj:Function.Injective j)(nodes:Function.Injective
   rw[finrank_prod,(degreeLTEquiv F (d+1)).finrank_eq,finrank_self,finrank_pi,Fintype.card_fin]
  have hexc:∃i,clean j A B C₀ z₀ node d i:=by
   by_contra! hn
-  have h:=bad_count j A B C₀ z₀ node d hj nodes small slope univ (fun i _=>hn i)
+  have h:=lEd j A B C₀ z₀ node d hj nodes small slope univ (fun i _=>hn i)
   rw[card_univ] at h
   omega
  obtain⟨i,hi⟩:=hexc
  let test (i:I):V →ₗ[F] F:=
   (LinearMap.fst F F F).comp ((LinearMap.snd F E (F×F)).comp
-   (system j A B C₀ d (node i) (word i) 0 0 z₀))
+   (lEl j A B C₀ d (node i) (word i) 0 0 z₀))
  have hk:finrank F ↥(op z₀).ker≤2:=by
   let tag:V →ₗ[F] F:=LinearMap.snd _ _ _
   let c: ↥(op z₀).ker →ₗ[F] F×F:=((test i).prod tag).comp (op z₀).ker.subtype
@@ -264,7 +262,7 @@ theorem pivot_count[Fintype I](hj:Function.Injective j)(nodes:Function.Injective
     apply hne
     rw[←(hf x hx).2, ←(hf z hz).2,pinj (hf x hx).1 (hf z hz).1 e]
    have hi:(hit x ∩ hit z).card≤d:=by
-    refine(root_count _ nodes.injOn (sub_ne_zero.mpr ne) ?_).trans
+    refine(lEk _ nodes.injOn (sub_ne_zero.mpr ne) ?_).trans
      ((natDegree_sub_le ..).trans (max_le (deg _ (hf x hx).1) (deg _ (hf z hz).1)))
     intro i h
     obtain⟨ha,hb⟩:=mem_inter.mp h
@@ -276,12 +274,12 @@ theorem pivot_count[Fintype I](hj:Function.Injective j)(nodes:Function.Injective
    have hmass:=mass x hx
    have hc:=card_sdiff_add_card_inter (hit x) (hit z)
    omega
-end Lower6960.ShortOde
+end fAU.lB0
 end
 noncomputable section
-namespace Lower6960.ShortOde
-open Polynomial Finset K1 K1_14 K1_14_2_2_2_1
-private theorem pivot_slope_form{G:Jet}(jg:jetDegree G≤1):
+namespace fAU.lB0
+open Polynomial Finset K1 a6C lNM
+private theorem u7j{G:Jet}(jg:jetDegree G≤1):
   G.coeff 1=C ((G.coeff 1).coeff 0):=by
  apply eq_C_of_natDegree_eq_zero
  apply Nat.eq_zero_of_le_zero
@@ -290,69 +288,66 @@ private theorem pivot_slope_form{G:Jet}(jg:jetDegree G≤1):
  by_contra nz
  have h:=(jetDegree_le _ _).mp jg 1 r nz
  omega
-def pivotJetCap(a d u:ℕ):=max (u+p*u) (pivotCap 262144 a d (u+p*u))
-theorem pivot_jet_count{a d u:ℕ}(da:d<a)(an:a≤262144)(up:u<p)
+def u7f(a d u:ℕ):=max (u+p*u) (u7e 262144 a d (u+p*u))
+theorem u7h{a d u:ℕ}(da:d<a)(an:a≤262144)(up:u<p)
   {w:I→K}{s:K→K[X]}{T:Finset K}
-  (fam:RetainedShortening.Word a d w s T)(label:K→K)(inj:Function.Injective label)
-  {G:Jet}(jg:jetDegree G≤1)(ng:G.natDegree=1)(sg:seedDegree G≤u)
-  (zero:∀γ∈T,jetAt G (label γ) (s γ)=0):
-  T.card≤pivotJetCap a d u:=by
+  (fam:mEc.Word a d w s T)(label:K→K)(inj:Function.Injective label)
+  {G:Jet}(jg:jetDegree G≤1)(ng:G.natDegree=1)(sg:a8L G≤u)
+  (zero:∀γ∈T,gbv G (label γ) (s γ)=0):
+  T.card≤u7f a d u:=by
  classical
- let view (r i:ℕ):=frobeniusGraph p ((G.coeff r).coeff i)
+ let view (r i:ℕ):=kXv p ((G.coeff r).coeff i)
  have width (r i:ℕ):(view r i).natDegree≤u+p*u:=
-  frobeniusGraph_degree p u u _ ((MvPolynomial.degreeOf_le_totalDegree _ 0).trans
-   ((seedDegree_le _ _).mp sg r i)) ((MvPolynomial.degreeOf_le_totalDegree _ 1).trans
-    ((seedDegree_le _ _).mp sg r i))
+  kXx p u u _ ((MvPolynomial.degreeOf_le_totalDegree _ 0).trans
+   ((lPv _ _).mp sg r i)) ((MvPolynomial.degreeOf_le_totalDegree _ 1).trans
+    ((lPv _ _).mp sg r i))
  have size:Fintype.card I=262144:=Fintype.card_fin _
  by_cases exists_ref:∃z:K,(view 1 0).eval (algebraMap K FX z)≠0
  · obtain⟨z,hz⟩:=exists_ref
-   choose! S sz hit using fam.hits
+   choose! S sz hit using fam.akt
    have small:d<p:=da.trans_le an |>.trans Dp
-   have main:=pivot_count embed (view 1 0) (view 0 1) (view 0 0) z node w d
+   have main:=u7g embed (view 1 0) (view 0 1) (view 0 0) z node w d
     embed_injective ProximityPrize.Benchmark.IRSProfile.domain.injective small hz da
     (by rw[size];exact an) (width 1 0) (width 0 1) (width 0 0)
     T label inj s fam.distinct S sz hit fam.degree
-    (fun γ h=>jet_equation jg ng (zero γ h))
+    (fun γ h=>mUl jg ng (zero γ h))
    rw[size] at main
    exact main.trans (le_max_right _ _)
  · push Not at exists_ref
    have nz:(G.coeff 1).coeff 0≠0:=by
     intro h
-    have eq:G.coeff 1=0:=(pivot_slope_form jg).trans (by rw[h,map_zero])
-    have lead:G.leadingCoeff=0:=by rw[leadingCoeff,ng,eq]
-    simp[leadingCoeff_eq_zero.mp lead] at ng
-   have good:view 1 0≠0:=frobeniusGraph_ne_zero p Dp _ nz
-    ((MvPolynomial.degreeOf_le_totalDegree _ 0).trans_lt (((seedDegree_le _ _).mp sg 1 0).trans_lt up))
+    have eq:G.coeff 1=0:=(u7j jg).trans (by rw[h,map_zero])
+    have aGe:G.leadingCoeff=0:=by rw[leadingCoeff,ng,eq]
+    simp[leadingCoeff_eq_zero.mp aGe] at ng
+   have good:view 1 0≠0:=kXz p Dp _ nz
+    ((MvPolynomial.degreeOf_le_totalDegree _ 0).trans_lt (((lPv _ _).mp sg 1 0).trans_lt up))
    have distinct:Function.Injective (fun γ=>algebraMap K FX (label γ)):=
     (algebraMap K FX).injective.comp inj
-   exact(root_count T distinct.injOn good (fun _ _=>exists_ref _)).trans
+   exact(lEk T distinct.injOn good (fun _ _=>exists_ref _)).trans
     ((width 1 0).trans (le_max_left _ _))
-theorem pivot_price:pivotJetCap 178286 142428 19≤41000000000000000 :=Kq
-end Lower6960.ShortOde
+theorem u7i:u7f 178276 142443 19≤41000000000000000 :=Kq
+end fAU.lB0
 end
 end
-/- Adapted from eylonyogev’s 71.00 proof for the 178286 agreement threshold. -/
-set_option linter.unusedSectionVars false
+/- Adapted from eylonyogev’s 71.00 proof for the 178276 agreement threshold. -/
 /- RangeRescue71 -/
 section
 /- Adapted from the earlier KoalaBear short-range proof. Use all of E for both pole blocks. -/
 section Z6969Source2533
 set_option autoImplicit true
-namespace Research7000.FarSummitRetained
+namespace uWw.uWq
 open Polynomial Finset
 open K1 (I K p)
-open K1_14 (Equation FX Seeds L atMark atX graphEval liftPoly seedEmbedding)
-open KoalaRect (axisDegree axisDegree_le_iff)
-open Lower6960
-open FarSummitTerminal (witness)
-open RetainedCompression (MarkedFiber integral_project specialize incl)
-open CurvatureSquares (zView Ordinate)
-open RetainedShortening (Word)
-open Research6969.FarSummitFactorPrice (agreement wordDegree rate)
+open a6C (Equation FX Seeds L lFe atX lFz a7X dLt)
+open mnX (moj mok)
+open fAU
+open uWr (witness)
+open fA2 (fDo mLZ specialize incl)
+open fDl (mEQ fDq)
+open mEc (Word)
+open uY8.u1n (lGs u1O rate)
 open scoped Polynomial Classical
 noncomputable section
-set_option maxHeartbeats 1300000
-set_option maxRecDepth 9000
 abbrev cap:ℕ:=154000000000000000
 def axisCap(e:ℕ):ℕ:=(witness e).order 1-1
 private theorem budget(i:Fin 74):
@@ -360,77 +355,77 @@ private theorem budget(i:Fin 74):
    (2*i.val-1)*axisCap i.val<p:=by
  fin_cases i<;>decide+kernel
 private def determinant(f:Equation):Seeds:=f.resultant f.derivative f.natDegree (f.natDegree-1)
-private theorem det_axis(f:Equation)(i:Fin 2):
-  (determinant f).degreeOf i≤(2*f.natDegree-1)*axisDegree f i:=by
- have coeffs:=(axisDegree_le_iff f i _).mp le_rfl
- have der (j:ℕ):(f.derivative.coeff j).degreeOf i≤axisDegree f i:=by
+private theorem u6W(f:Equation)(i:Fin 2):
+  (determinant f).degreeOf i≤(2*f.natDegree-1)*moj f i:=by
+ have coeffs:=(mok f i _).mp le_rfl
+ have der (j:ℕ):(f.derivative.coeff j).degreeOf i≤moj f i:=by
   rw[coeff_derivative]
   have eq:((j:Seeds)+1)=MvPolynomial.C ((j:FX)+1):=by simp
   rw[eq]
   apply(MvPolynomial.degreeOf_mul_le ..).trans
   rw[MvPolynomial.degreeOf_C,Nat.add_zero]
   exact coeffs (j+1)
- exact(ThirdPole.resultant_axis f f.derivative _ _ _ _ i coeffs der).trans
+ exact(lBI.lBT f f.derivative _ _ _ _ i coeffs der).trans
   (by rw[←Nat.add_mul];apply Nat.mul_le_mul_right;omega)
-private theorem singular(f:Equation)(sep:(f.map (algebraMap Seeds K1_14_2.SeedField)).Separable)
+private theorem singular(f:Equation)(sep:(f.map (algebraMap Seeds dHs.SeedField)).Separable)
   (T:Finset K)(label:K→K)(inj:Function.Injective label)
-  (small:(2*f.natDegree-1)*axisDegree f 0<p):
-  (T.filter (fun γ=>graphEval (label γ) (determinant f)=0)).card≤
-   (2*f.natDegree-1)*(axisDegree f 0+p*axisDegree f 1):=by
+  (small:(2*f.natDegree-1)*moj f 0<p):
+  (T.filter (fun γ=>lFz (label γ) (determinant f)=0)).card≤
+   (2*f.natDegree-1)*(moj f 0+p*moj f 1):=by
  classical
- let B:=T.filter (fun γ=>graphEval (label γ) (determinant f)=0)
- let coord (γ:K):=seedEmbedding (label γ)
- have eq:(B.image coord).card=B.card:=card_image_of_injective _ (seedEmbedding.injective.comp inj)
+ let B:=T.filter (fun γ=>lFz (label γ) (determinant f)=0)
+ let coord (γ:K):=dLt (label γ)
+ have eq:(B.image coord).card=B.card:=card_image_of_injective _ (dLt.injective.comp inj)
  have nz:determinant f≠0:=resultant_derivative_ne_zero_of_separable_map_fractionField f sep
- have bound:=K1_10.frobenius_coefficient_exception_count p _ _ Dp _ nz
-  (det_axis f 0) small (det_axis f 1) (B.image coord) (by
+ have bound:=kW3.kXA p _ _ Dp _ nz
+  (u6W f 0) small (u6W f 1) (B.image coord) (by
    intro z hz
    obtain⟨γ,hγ,rfl⟩:=mem_image.mp hz
    exact(mem_filter.mp hγ).2)
  rw[eq] at bound
  exact bound.trans_eq (by ring)
 theorem count{w:I→K}{s:K→K[X]}{T:Finset K}
-  (words:Word agreement wordDegree w s T)(label:K→K)(inj:Function.Injective label)
+  (words:Word lGs u1O w s T)(label:K→K)(inj:Function.Injective label)
   (f:Equation)(pos:0<f.natDegree)(small:f.natDegree<74)
-  (sep:(f.map (algebraMap Seeds K1_14_2.SeedField)).Separable)
-  (axis:∀j:Fin 2,axisDegree f j<(witness f.natDegree).order 1)
-  (roots:∀γ∈T,atMark f (label γ) (s γ)=0):
+  (sep:(f.map (algebraMap Seeds dHs.SeedField)).Separable)
+  (axis:∀j:Fin 2,moj f j<(witness f.natDegree).order 1)
+  (roots:∀γ∈T,lFe f (label γ) (s γ)=0):
   T.card≤cap:=by
  classical
  let e:=f.natDegree
  let n:=max 3 e
- let v:=axisDegree f 0+p*axisDegree f 1
- have axis' (j:Fin 2):axisDegree f j≤axisCap e:=by
+ let v:=moj f 0+p*moj f 1
+ have axis' (j:Fin 2):moj f j≤axisCap e:=by
   have bound:=axis j
-  change axisDegree f j<(witness e).order 1 at bound
-  change axisDegree f j≤(witness e).order 1-1
+  change moj f j<(witness e).order 1 at bound
+  change moj f j≤(witness e).order 1-1
   omega
- obtain⟨price,tame⟩:=budget ⟨e,small⟩
- change (rate n+(2*e-1))*(p+1)*axisCap e+(n-1)*e≤cap at price
+ obtain⟨agx,tame⟩:=budget ⟨e,small⟩
+ change (rate n+(2*e-1))*(p+1)*axisCap e+(n-1)*e≤cap at agx
  change (2*e-1)*axisCap e<p at tame
  have smallAxis:=(Nat.mul_le_mul_left (2*e-1) (axis' 0)).trans_lt tame
  have fn:f≠0:=fun z=>by rw[z,natDegree_zero] at pos;omega
  have ep:1≤2*e-1:=by dsimp only[e];omega
- have fp:axisDegree f 0<p:=by
-  have z:=Nat.mul_le_mul_right (axisDegree f 0) ep
+ have fp:moj f 0<p:=by
+  have z:=Nat.mul_le_mul_right (moj f 0) ep
   rw[Nat.one_mul] at z
   exact z.trans_lt smallAxis
  obtain⟨D,P,dn,pn,degree,seed,calls⟩:=
-  integral_project f fn fp ((axisDegree_le_iff f 0 _).mp le_rfl)
-   ((axisDegree_le_iff f 1 _).mp le_rfl)
- let B:=T.filter (fun γ=>graphEval (label γ) (determinant f)=0)
+  mLZ f fn fp ((mok f 0 _).mp le_rfl)
+   ((mok f 1 _).mp le_rfl)
+ let B:=T.filter (fun γ=>lFz (label γ) (determinant f)=0)
  let S:=T\B
  have bad:B.card≤(2*e-1)*v:=singular f sep T label inj smallAxis
  let z (γ:K):=algebraMap K L (label γ)
  have lift_inj:Function.Injective z:=(algebraMap K L).injective.comp inj
  have dnon:incl D≠0:=(map_ne_zero_iff _ (IsFractionRing.injective (Polynomial L) FX)).mpr dn
- have marks (γ:K) (mem:γ∈S):MarkedFiber P (z γ) (liftPoly (s γ)):=by
+ have marks (γ:K) (mem:γ∈S):fDo P (z γ) (a7X (s γ)):=by
   obtain⟨tg,good⟩:=mem_sdiff.mp mem
-  have safe:graphEval (label γ) (determinant f)≠0:=
+  have safe:lFz (label γ) (determinant f)≠0:=
    fun eq=>good (mem_filter.mpr ⟨tg,eq⟩)
-  have full:=natDegree_map_eq_of_resultant_derivative_padded_ne_zero (graphEval (label γ)) f le_rfl safe
-  have separable:=separable_map_of_resultant_derivative_padded_ne_zero (graphEval (label γ)) f le_rfl pos safe
-  have root:(f.map (graphEval (label γ))).eval (atX (s γ))=0:=by rw[eval_map];exact roots γ tg
+  have full:=natDegree_map_eq_of_resultant_derivative_padded_ne_zero (lFz (label γ)) f le_rfl safe
+  have separable:=separable_map_of_resultant_derivative_padded_ne_zero (lFz (label γ)) f le_rfl pos safe
+  have root:(f.map (lFz (label γ))).eval (atX (s γ))=0:=by rw[eval_map];exact roots γ tg
   have eq:=calls (label γ)
   have smap:((specialize P (z γ)).map incl).natDegree=(specialize P (z γ)).natDegree:=
    natDegree_map_eq_of_injective (IsFractionRing.injective (Polynomial L) FX) _
@@ -441,92 +436,90 @@ theorem count{w:I→K}{s:K→K[X]}{T:Finset K}
     rw[←Polynomial.eval_map_apply,eq,map_zero,eval_mul,eval_C]
     exact mul_eq_zero.mpr (Or.inr root)
  have sub:S⊆T:=sdiff_subset
- have wordS:Word agreement wordDegree w s S:=
-  ⟨words.distinct.mono sub,fun γ hγ=>words.degree γ (sub hγ),fun γ hγ=>words.hits γ (sub hγ)⟩
+ have wordS:Word lGs u1O w s S:=
+  ⟨words.distinct.mono sub,fun γ hγ=>words.degree γ (sub hγ),fun γ hγ=>words.akt γ (sub hγ)⟩
  have ord:P.natDegree≤n:=degree.trans_le (le_max_right _ _)
  have nsmall:n<74:=max_lt Dp small
- have counted:=Research6969.FarSummitFactorPrice.price wordS z lift_inj P pn n v (le_max_left _ _) nsmall ord seed marks
+ have amu:=uY8.u1n.agx wordS z lift_inj P pn n v (le_max_left _ _) nsmall ord seed marks
  have eq:S.card+B.card=T.card:=card_sdiff_add_card_eq_card (filter_subset _ _)
  have axisSum:v≤(p+1)*axisCap e:=by
   unfold v
   exact(Nat.add_le_add (axis' 0) (Nat.mul_le_mul_left p (axis' 1))).trans_eq (by ring)
  rw[←eq]
  calc
-  _≤rate n*v+(n-1)*e+(2*e-1)*v:=Nat.add_le_add (by simpa only[degree] using counted) bad
+  _≤rate n*v+(n-1)*e+(2*e-1)*v:=Nat.add_le_add (by simpa only[degree] using amu) bad
   _=(rate n+(2*e-1))*v+(n-1)*e:=by rw[Nat.add_mul];ring
   _≤_:=(Nat.add_le_add_right (Nat.mul_le_mul_left _ axisSum) _).trans
-   (by simpa only[Nat.mul_assoc] using price)
+   (by simpa only[Nat.mul_assoc] using agx)
 end
-end Research7000.FarSummitRetained
+end uWw.uWq
 end Z6969Source2533
 section Z6969Source2534
 set_option autoImplicit true
 section Merged_R6960RescueGeometryTariffs
 noncomputable section
-set_option maxHeartbeats 1400000
-set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
-namespace Lower6960.FarSummitRescueGeometry
+namespace fAU.uWp
 open Finset Polynomial ProximityPrize.Benchmark
 open P1 (K I node p)
-open K1_14 (Shape FX Seeds)
-open K1_14_2 (ODE fixedAt RootSeedSection SeedField)
-open K1_14_2_2 (ODECaps)
-open K1_14_2_4 (taylorPower ordinateBound)
-open P1_7_3 (persistentNodes hits_persistent section_bounds regular_chart persistent_taylor)
-open P1_7_4 (ODEGuard)
-open P1_7_4_3 (mix mix_eq cast_mixed short_cut)
-open K1_13 (Geom Row extend embed)
-open K1_13_5 (RegularAt)
-open K1_13_5_3
-open K1_14_2_5 (clear_equation factor_cover)
-open K1_14_3_6 (power totalCap topCap)
+open a6C (Shape FX Seeds)
+open dHs (ODE lFu lE4 SeedField)
+open lEQ (lEU)
+open dHt (dLJ mnF)
+open mnm (mnG mnu mnL mnK mnH)
+open mrB (mrA)
+open mrF (mix msQ mrT mtn)
+open dZV (lEy Row extend embed)
+open lXP (lXS)
+open kW5
+open lXQ (mjX lXY)
+open lXR (power lYb hM3)
 open scoped Classical BigOperators
-private abbrev agreement:ℕ:=178286
-private abbrev blockLength:ℕ:=262144
-abbrev endpointDegree:ℕ:=142428
-structure FixedWord(w:I→K) (U:Finset K) (s:K→(Polynomial K)) (d:ℕ):Prop where
+private abbrev lGs:ℕ:=178276
+private abbrev u6S:ℕ:=262144
+abbrev u6Y:ℕ:=142443
+structure u6Q(w:I→K) (U:Finset K) (s:K→(Polynomial K)) (d:ℕ):Prop where
  distinct:Set.InjOn s (U:Set K)
  degree:∀γ∈U,(s γ).natDegree≤d
- hits:∀γ∈U, ∃B:Finset I,agreement≤B.card∧ ∀i∈B,(s γ).eval (node i)=w i
-theorem persistent_card_le{w U s d}(hw:FixedWord w U s d)(hU:1<U.card):
-  (persistentNodes w U s).card≤d:=by
+ akt:∀γ∈U, ∃B:Finset I,lGs≤B.card∧ ∀i∈B,(s γ).eval (node i)=w i
+theorem u7c{w U s d}(hw:u6Q w U s d)(hU:1<U.card):
+  (mnG w U s).card≤d:=by
  obtain⟨a,ha,b,hb,hab⟩:=one_lt_card.mp hU
  let P:=s a-s b
  have hp:P≠0:=sub_ne_zero.mpr fun eq=>hab (hw.distinct ha hb eq)
- refine(FrobeniusLocator.Strata.root_nodes_card_le node IRSProfile.domain.injective P hp _ ?_).trans
+ refine(ieG.lEn.lEw node IRSProfile.domain.injective P hp _ ?_).trans
   ((natDegree_sub_le _ _).trans (max_le (hw.degree a ha) (hw.degree b hb)))
  intro i hi
  change ((s a)-(s b)).eval (node i)=0
- rw[Polynomial.eval_sub,hits_persistent ha hi,hits_persistent hb hi,sub_self]
-theorem section_incidence{w U s d}(hw:FixedWord w U s d)(D:ℕ)
+ rw[Polynomial.eval_sub,mnu ha hi,mnu hb hi,sub_self]
+theorem u7A{w U s d}(hw:u6Q w U s d)(D:ℕ)
   (hsection:∀i:I,(∃γ∈U,(s γ).eval (node i)≠w i) →
    (U.filter fun γ=>(s γ).eval (node i)=w i).card≤D):
-  (agreement-(persistentNodes w U s).card)*U.card ≤
-   (blockLength-(persistentNodes w U s).card)*D:=by
+  (lGs-(mnG w U s).card)*U.card ≤
+   (u6S-(mnG w U s).card)*D:=by
  classical
- let sites:=persistentNodes w U s
- let nodes:Finset I:=univ \ sites
- let hits (γ:K):=nodes.filter fun i=>(s γ).eval (node i)=w i
+ let agI:=mnG w U s
+ let nodes:Finset I:=univ \ agI
+ let akt (γ:K):=nodes.filter fun i=>(s γ).eval (node i)=w i
  let occ (i:I):=U.filter fun γ=>(s γ).eval (node i)=w i
- have hhit (γ:K) (hγ:γ∈U):agreement-sites.card≤(hits γ).card:=by
-  obtain⟨B,hB,hvals⟩:=hw.hits γ hγ
+ have hhit (γ:K) (hγ:γ∈U):lGs-agI.card≤(akt γ).card:=by
+  obtain⟨B,hB,hvals⟩:=hw.akt γ hγ
   let good:Finset I:=univ.filter fun i=>(s γ).eval (node i)=w i
-  have hgood:agreement≤good.card:=
+  have hgood:lGs≤good.card:=
    hB.trans (card_le_card fun i hi=>mem_filter.mpr ⟨mem_univ _,hvals i hi⟩)
-  have hZG:sites⊆good:=fun i hi=>mem_filter.mpr ⟨mem_univ _,hits_persistent hγ hi⟩
-  have heq:hits γ=good \ sites:=by
+  have hZG:agI⊆good:=fun i hi=>mem_filter.mpr ⟨mem_univ _,mnu hγ hi⟩
+  have heq:akt γ=good \ agI:=by
    ext i
-   simp only[hits,nodes,good,mem_filter,mem_sdiff,mem_univ,true_and]
+   simp only[akt,nodes,good,mem_filter,mem_sdiff,mem_univ,true_and]
    exact and_comm
   rw[heq,card_sdiff_of_subset hZG]
   exact Nat.sub_le_sub_right hgood _
- have hnodes:nodes.card=blockLength-sites.card:=by
-  rw[card_sdiff_of_subset (subset_univ sites),card_univ,IRSProfile.card_index]
+ have hnodes:nodes.card=u6S-agI.card:=by
+  rw[card_sdiff_of_subset (subset_univ agI),card_univ,IRSProfile.card_index]
  calc
-  _= ∑γ∈U,(agreement-sites.card):=by rw[sum_const,smul_eq_mul,Nat.mul_comm]
-  _≤ ∑γ∈U,(hits γ).card:=sum_le_sum hhit
-  _= ∑i∈nodes,(occ i).card:=by simp only[hits,occ,card_filter];rw[sum_comm]
+  _= ∑γ∈U,(lGs-agI.card):=by rw[sum_const,smul_eq_mul,Nat.mul_comm]
+  _≤ ∑γ∈U,(akt γ).card:=sum_le_sum hhit
+  _= ∑i∈nodes,(occ i).card:=by simp only[akt,occ,card_filter];rw[sum_comm]
   _≤ ∑_i∈nodes,D:=by
    apply sum_le_sum
    intro i hi
@@ -535,23 +528,23 @@ theorem section_incidence{w U s d}(hw:FixedWord w U s d)(D:ℕ)
    exact(mem_sdiff.mp hi).2 (mem_filter.mpr ⟨mem_univ _,h⟩)
   _=_:=by rw[sum_const,smul_eq_mul,hnodes]
 private def rho(s:ℕ):ℚ:=
- ((blockLength-s:ℕ):ℚ)/((agreement-s:ℕ):ℚ)
-abbrev density:ℚ:=(blockLength:ℚ)/agreement
-private theorem weights{s d:ℕ}(hs:s≤d)(hd:d<agreement)
+ ((u6S-s:ℕ):ℚ)/((lGs-s:ℕ):ℚ)
+abbrev density:ℚ:=(u6S:ℚ)/lGs
+private theorem weights{s d:ℕ}(hs:s≤d)(hd:d<lGs)
   (haux:rho d≤density*d):
   rho s≤rho d∧rho s*(max 1 (d-s):ℕ)≤density*d:=by
- have hAN:agreement≤blockLength:=by decide
+ have hAN:lGs≤u6S:=by decide
  have hsA:=hs.trans_lt hd
  have hdN:=hd.le.trans hAN
  have hsN:=hs.trans hdN
- have hAs:(0:ℚ)<(agreement:ℚ)-s:=sub_pos.mpr (by exact_mod_cast hsA)
- have hAd:(0:ℚ)<(agreement:ℚ)-d:=sub_pos.mpr (by exact_mod_cast hd)
+ have hAs:(0:ℚ)<(lGs:ℚ)-s:=sub_pos.mpr (by exact_mod_cast hsA)
+ have hAd:(0:ℚ)<(lGs:ℚ)-d:=sub_pos.mpr (by exact_mod_cast hd)
  have hmain:rho s≤rho d:=by
   unfold rho
   rw[Nat.cast_sub hsN,Nat.cast_sub hsA.le,Nat.cast_sub hdN,Nat.cast_sub hd.le]
   apply(div_le_div_iff₀ hAs hAd).mpr
   have h:=mul_nonneg (sub_nonneg.mpr (show(s:ℚ)≤d by exact_mod_cast hs))
-   (sub_nonneg.mpr (show(agreement:ℚ)≤blockLength by exact_mod_cast hAN))
+   (sub_nonneg.mpr (show(lGs:ℚ)≤u6S by exact_mod_cast hAN))
   nlinarith only[h]
  refine⟨hmain, ?_⟩
  by_cases heq:s=d
@@ -559,202 +552,202 @@ private theorem weights{s d:ℕ}(hs:s≤d)(hd:d<agreement)
    simpa using haux
  have hpos:1≤d-s:=by omega
  rw[max_eq_right hpos]
- have hden:(0:ℚ)<(agreement:ℚ):=by exact_mod_cast (by decide:0<agreement)
- have hfrac:((d-s:ℕ):ℚ)/((agreement-s:ℕ):ℚ)≤(d:ℚ)/agreement:=by
+ have hden:(0:ℚ)<(lGs:ℚ):=by exact_mod_cast (by decide:0<lGs)
+ have dIw:((d-s:ℕ):ℚ)/((lGs-s:ℕ):ℚ)≤(d:ℚ)/lGs:=by
   rw[Nat.cast_sub hs,Nat.cast_sub hsA.le]
   apply(div_le_div_iff₀ hAs hden).mpr
   have h:=mul_nonneg (Nat.cast_nonneg s:(0:ℚ)≤ s) hAd.le
   nlinarith only[h]
  calc
-  _=((blockLength-s:ℕ):ℚ)*(((d-s:ℕ):ℚ)/((agreement-s:ℕ):ℚ)):=by
+  _=((u6S-s:ℕ):ℚ)*(((d-s:ℕ):ℚ)/((lGs-s:ℕ):ℚ)):=by
    unfold rho
    ring
-  _≤(blockLength:ℚ)*((d:ℚ)/agreement):=
-   mul_le_mul (by exact_mod_cast Nat.sub_le blockLength s) hfrac (by positivity) (by positivity)
+  _≤(u6S:ℚ)*((d:ℚ)/lGs):=
+   mul_le_mul (by exact_mod_cast Nat.sub_le u6S s) dIw (by positivity) (by positivity)
   _=density*d:=by ring
-private theorem rho_at_endpoint{d:ℕ}(hl:131071≤d)(hh:d≤142428):
+private theorem u7y{d:ℕ}(hl:131071≤d)(hh:d≤142443):
   rho d≤density*d:=by
- have hdA:d<agreement:=hh.trans_lt Dp
- have hdN:d≤blockLength:=hh.trans Dp
+ have hdA:d<lGs:=hh.trans_lt Dp
+ have hdN:d≤u6S:=hh.trans Dp
  have hrho:rho d≤17:=by
   unfold rho
-  have hp:(0:ℚ)<((agreement-d:ℕ):ℚ):=by exact_mod_cast Nat.sub_pos_of_lt hdA
+  have hp:(0:ℚ)<((lGs-d:ℕ):ℚ):=by exact_mod_cast Nat.sub_pos_of_lt hdA
   apply(div_le_iff₀ hp).mpr
   rw[Nat.cast_sub hdN,Nat.cast_sub hdA.le]
-  change (262144:ℚ)-d≤17*((178286:ℚ)-d)
-  have hQ:(d:ℚ)≤142428:=by exact_mod_cast hh
+  change (262144:ℚ)-d≤17*((178276:ℚ)-d)
+  have hQ:(d:ℚ)≤142443:=by exact_mod_cast hh
   linarith only[hQ]
  have hDensity:1≤density:=by
-  apply(le_div_iff₀ (show(0:ℚ)<(agreement:ℚ) by positivity)).mpr
+  apply(le_div_iff₀ (show(0:ℚ)<(lGs:ℚ) by positivity)).mpr
   rw[one_mul]
-  exact_mod_cast (by decide:agreement≤blockLength)
+  exact_mod_cast (by decide:lGs≤u6S)
  exact hrho.trans (calc
   (17:ℚ)≤(d:ℚ):=by exact_mod_cast (show 17≤d by omega)
   _=1*(d:ℚ):=(one_mul _).symm
   _≤density*d:=mul_le_mul_of_nonneg_right hDensity (Nat.cast_nonneg _))
-private theorem taylorPower_cast{g:ℕ}(hg:0<g):
-  (taylorPower g:ℚ)=2*(g:ℚ)-1:=by
- unfold taylorPower
+private theorem u7L{g:ℕ}(hg:0<g):
+  (dLJ g:ℚ)=2*(g:ℚ)-1:=by
+ unfold dLJ
  rw[Nat.cast_sub (by omega)]
  push_cast
  rfl
-private theorem regular_count{n g H d:ℕ}{U:Finset K}{s:K→ Polynomial K} {w}
-  (A:K1_14_2_4.RegularChart U s g H n)(hw:FixedWord w U s d)
-  (hg:0<g)(hl:131071≤d)(hh:d≤142428):
-  (U.card:ℚ)≤(2*density*d*(taylorPower g:ℚ)+rho d)*H+1:=by
- have hbound:0≤(2*density*d*(taylorPower g:ℚ)+rho d)*(H:ℚ):=by
+private theorem aBQ{n g H d:ℕ}{U:Finset K}{s:K→ Polynomial K} {w}
+  (A:dHt.mno U s g H n)(hw:u6Q w U s d)
+  (hg:0<g)(hl:131071≤d)(hh:d≤142443):
+  (U.card:ℚ)≤(2*density*d*(dLJ g:ℚ)+rho d)*H+1:=by
+ have hbound:0≤(2*density*d*(dLJ g:ℚ)+rho d)*(H:ℚ):=by
   unfold rho
   positivity
  by_cases hc:U.card≤1
  · have h:(U.card:ℚ)≤1:=by exact_mod_cast hc
    linarith only[h,hbound]
- let sites:=persistentNodes w U s
- let t:=max 1 (d-sites.card)
- have hd:d<agreement:=hh.trans_lt Dp
- have hs:sites.card≤d:=persistent_card_le hw (by omega)
+ let agI:=mnG w U s
+ let t:=max 1 (d-agI.card)
+ have hd:d<lGs:=hh.trans_lt Dp
+ have hs:agI.card≤d:=u7c hw (by omega)
  have ht:0<t:=(by decide:0<1).trans_le (le_max_left _ _)
  have htp:t<p:=(max_le (by omega:1≤d) (Nat.sub_le _ _)).trans_lt
   (hh.trans_lt Dp)
- have hdt:d≤ sites.card+t:=by
-  have h:=le_max_right 1 (d-sites.card)
+ have hdt:d≤agI.card+t:=by
+  have h:=le_max_right 1 (d-agI.card)
   omega
- obtain⟨C,hreconstruct⟩:=persistent_taylor sites w hdt htp hg A.equation A.equation_degree
- let D:=taylorPower t*(g*H)+ordinateBound t g*H
- have hsection:=section_bounds (w:=w) A ht hw.distinct C fun γ hγ=>
-  hreconstruct _ _ (hw.degree γ hγ) (fun _ hi=>hits_persistent hγ hi) (A.root γ hγ) (A.simple γ hγ)
- have hinc:((agreement-sites.card:ℕ):ℚ)*U.card≤((blockLength-sites.card:ℕ):ℚ)*D:=by
-  exact_mod_cast section_incidence hw D hsection
- have hden:(0:ℚ)<((agreement-sites.card:ℕ):ℚ):=by
+ obtain⟨C,hreconstruct⟩:=mnH agI w hdt htp hg A.equation A.mns
+ let D:=dLJ t*(g*H)+mnF t g*H
+ have hsection:=mnL (w:=w) A ht hw.distinct C fun γ hγ=>
+  hreconstruct _ _ (hw.degree γ hγ) (fun _ hi=>mnu hγ hi) (A.root γ hγ) (A.simple γ hγ)
+ have hinc:((lGs-agI.card:ℕ):ℚ)*U.card≤((u6S-agI.card:ℕ):ℚ)*D:=by
+  exact_mod_cast u7A hw D hsection
+ have hden:(0:ℚ)<((lGs-agI.card:ℕ):ℚ):=by
   exact_mod_cast Nat.sub_pos_of_lt (hs.trans_lt hd)
- have hcard:(U.card:ℚ)≤rho sites.card*(D:ℚ):=by
+ have hcard:(U.card:ℚ)≤rho agI.card*(D:ℚ):=by
   rw[rho,div_mul_eq_mul_div]
   apply(le_div_iff₀ hden).mpr
   calc
-   _=((agreement-sites.card:ℕ):ℚ)*U.card:=mul_comm _ _
+   _=((lGs-agI.card:ℕ):ℚ)*U.card:=mul_comm _ _
    _≤_:=hinc
- obtain⟨hρ,hρt⟩:=weights hs hd (rho_at_endpoint hl hh)
- have hρb:rho sites.card*(taylorPower t:ℚ)≤2*density*d:=by
-  have hb:(taylorPower t:ℚ)≤2*(t:ℚ):=by
-   exact_mod_cast (Nat.sub_le (2*t) 1:taylorPower t≤2*t)
-  have hρ0:0≤rho sites.card:=div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+ obtain⟨hρ,hρt⟩:=weights hs hd (u7y hl hh)
+ have hρb:rho agI.card*(dLJ t:ℚ)≤2*density*d:=by
+  have hb:(dLJ t:ℚ)≤2*(t:ℚ):=by
+   exact_mod_cast (Nat.sub_le (2*t) 1:dLJ t≤2*t)
+  have hρ0:0≤rho agI.card:=div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
   have h:=mul_le_mul_of_nonneg_left hb hρ0
   nlinarith only[h,hρt]
- have hsum:g+(g-1)=taylorPower g:=by unfold taylorPower;omega
- have hD:D=(taylorPower t*taylorPower g+1)*H:=by
+ have hsum:g+(g-1)=dLJ g:=by unfold dLJ;omega
+ have hD:D=(dLJ t*dLJ g+1)*H:=by
   rw[←hsum]
-  dsimp[D,ordinateBound]
+  dsimp[D,mnF]
   ring
  refine hcard.trans (le_add_of_le_of_nonneg ?_ zero_le_one)
  calc
-  _=(rho sites.card*(taylorPower t:ℚ)*(taylorPower g:ℚ)+rho sites.card)*H:=by
+  _=(rho agI.card*(dLJ t:ℚ)*(dLJ g:ℚ)+rho agI.card)*H:=by
    rw[hD]
    push_cast
    ring
   _≤_:=mul_le_mul_of_nonneg_right
    (add_le_add (mul_le_mul_of_nonneg_right hρb (Nat.cast_nonneg _)) hρ) (Nat.cast_nonneg _)
-theorem fixed_word{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)
-  (hi:M.E.natDegree≤11357){T:Finset K}(hT:T⊆Γ):
-  FixedWord M.word T F.scalar endpointDegree where
+theorem u60{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)
+  (hi:M.E.natDegree≤11372){T:Finset K}(hT:T⊆Γ):
+  u6Q M.word T F.scalar u6Y where
  distinct:=F.distinct.mono hT
  degree:=by
   intro γ hγ
-  rcases (F.mark γ (hT hγ)).scalar_degree with zero | bound
+  rcases (F.aqL γ (hT hγ)).ggZ with zero | bound
   · simp[zero]
-  · change ((F.scalar γ).natDegree:ℤ)≤131071+M.overhead at bound
-    unfold P1.ModelAt.overhead at bound
-    change (F.scalar γ).natDegree≤142428
+  · change ((F.scalar γ).natDegree:ℤ)≤131071+M.gfZ at bound
+    unfold P1.lGq.gfZ at bound
+    change (F.scalar γ).natDegree≤142443
     omega
- hits:=by
+ akt:=by
   intro γ hγ
-  let A:=F.mark γ (hT hγ)
-  exact⟨A.bad.support,A.bad.agreement,A.scalar_hits⟩
-def curveUnit(g:ℕ):ℚ:=
- (2*(g:ℚ)-1)*(1+2*density*endpointDegree)+rho endpointDegree
-def CurveTariff{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ):Prop:=
+  let A:=F.aqL γ (hT hγ)
+  exact⟨A.bad.support,A.bad.lGs,A.gg0⟩
+def u6U(g:ℕ):ℚ:=
+ (2*(g:ℚ)-1)*(1+2*density*u6Y)+rho u6Y
+def u6P{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ):Prop:=
  ∀T⊆Γ,∀J g H,0<g→ g≤80 →
-  K1_14_2.SmallRootCurve J g H →
-  Module.finrank SeedField (RootSeedSection J)<p →
-  (∀γ∈T,K1_14_2.OnRoot J (M.label γ) (F.scalar γ)) →
-  (T.card:ℚ)≤curveUnit g*H+g
-theorem curve_tariff{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)
-  (hi:M.E.natDegree≤11357):CurveTariff F:=by
+  dHs.lFc J g H →
+  Module.finrank SeedField (lE4 J)<p →
+  (∀γ∈T,dHs.lEW J (M.label γ) (F.scalar γ)) →
+  (T.card:ℚ)≤u6U g*H+g
+theorem uWR{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)
+  (hi:M.E.natDegree≤11372):u6P F:=by
  intro T hT J g H hg hgLimit hcurve _ hmarks
- obtain⟨U,hU,hexc,n,⟨A⟩⟩:=regular_chart T M.label F.scalar J g H hg
-  (hgLimit.trans_lt Dp) hcurve (label_injective M).injOn hmarks
- have hregular:=regular_count A (fixed_word F hi (hU.trans hT)) hg Dp Dp
+ obtain⟨U,hU,hexc,n,⟨A⟩⟩:=mnK T M.label F.scalar J g H hg
+  (hgLimit.trans_lt Dp) hcurve (uhR M).injOn hmarks
+ have hregular:=aBQ A (u60 F hi (hU.trans hT)) hg Dp Dp
  have hgQ:(1:ℚ)≤g:=by exact_mod_cast hg
- have hexcQ:((T \ U).card:ℚ)≤(taylorPower g:ℚ)*H:=by exact_mod_cast hexc
+ have hexcQ:((T \ U).card:ℚ)≤(dLJ g:ℚ)*H:=by exact_mod_cast hexc
  calc
   (T.card:ℚ)=((T \ U).card:ℚ)+(U.card:ℚ):=by
    exact_mod_cast (card_sdiff_add_card_eq_card hU).symm
-  _≤(taylorPower g:ℚ)*H+((2*density*endpointDegree*(taylorPower g:ℚ)+rho endpointDegree)*H+1):=
+  _≤(dLJ g:ℚ)*H+((2*density*u6Y*(dLJ g:ℚ)+rho u6Y)*H+1):=
    add_le_add hexcQ hregular
-  _≤(taylorPower g:ℚ)*H+((2*density*endpointDegree*(taylorPower g:ℚ)+rho endpointDegree)*H+g):=
+  _≤(dLJ g:ℚ)*H+((2*density*u6Y*(dLJ g:ℚ)+rho u6Y)*H+g):=
    add_le_add le_rfl (add_le_add le_rfl hgQ)
-  _=curveUnit g*H+g:=by rw[taylorPower_cast hg];unfold curveUnit;ring
-theorem section_bound{w:I→K}{T:Finset K}{s:K→(Polynomial K)}{d a v:ℕ}
-  (hw:FixedWord w T s d)(f:Row 2)(hf:Irreducible f)(hfpos:0<f.degreeOf 1)
-  (hreg:∀γ∈T,RegularAt 1 f (extend (s γ)))(ha:0<a)(hv:0<v)
+  _=u6U g*H+g:=by rw[u7L hg];unfold u6U;ring
+theorem mnc{w:I→K}{T:Finset K}{s:K→(Polynomial K)}{d a v:ℕ}
+  (hw:u6Q w T s d)(f:Row 2)(hf:Irreducible f)(hfpos:0<f.degreeOf 1)
+  (hreg:∀γ∈T,lXS 1 f (extend (s γ)))(ha:0<a)(hv:0<v)
   (i:I)(hmiss:∃γ∈T,(s γ).eval (node i)≠w i)
-  (cut:MvPolynomial (Fin 2) CenterField)
-  (hcut:cut∈MvPolynomial.restrictCappedDegree (Fin 2) CenterField 1 a v)
-  (heval:∀γ∈T,MvPolynomial.aeval (marked (extend (s γ))) cut=0↔
+  (cut:MvPolynomial (Fin 2) lXN)
+  (hcut:cut∈MvPolynomial.restrictCappedDegree (Fin 2) lXN 1 a v)
+  (heval:∀γ∈T,MvPolynomial.aeval (aAN (extend (s γ))) cut=0↔
    (s γ).eval (node i)=w i):
   (T.filter fun γ=>(s γ).eval (node i)=w i).card ≤
    MvPolynomial.cappedDegreeMixedVolume f.totalDegree (f.degreeOf 1) a v:=by
  classical
- let x (γ:K):=marked (extend (s γ))
+ let x (γ:K):=aAN (extend (s γ))
  have hx:Set.InjOn x (T:Set K):=fun _ ha _ hb heq=>
-  hw.distinct ha hb (Polynomial.map_injective _ embed.injective (marked_injective heq))
+  hw.distinct ha hb (Polynomial.map_injective _ embed.injective (lX5 heq))
  have hroot (γ:K) (hγ:γ∈T):MvPolynomial.aeval (x γ) (plane f)=0:=by
   dsimp only[x]
-  rw[aeval_plane,(hreg γ hγ).1,map_zero]
+  rw[lXT,(hreg γ hγ).1,map_zero]
  have hproper:cut∉Ideal.span {plane f}:=by
   obtain⟨η,hη,hbad⟩:=hmiss
   intro hmem
   obtain⟨q,hq⟩:=Ideal.mem_span_singleton.mp hmem
   exact hbad ((heval η hη).mp (by rw[hq,map_mul,hroot η hη,zero_mul]))
- let hits:=T.filter fun γ=>(s γ).eval (node i)=w i
- have hplane:plane f∈MvPolynomial.restrictCappedDegree (Fin 2) CenterField 1
+ let akt:=T.filter fun γ=>(s γ).eval (node i)=w i
+ have hplane:plane f∈MvPolynomial.restrictCappedDegree (Fin 2) lXN 1
    f.totalDegree (f.degreeOf 1):=by
   intro m hm
   have hm':=MvPolynomial.support_map_subset toCenter f hm
   exact⟨MvPolynomial.le_totalDegree hm',MvPolynomial.monomial_le_degreeOf 1 hm'⟩
- have hc:=capped_cut_card ha hv (plane_ne_zero hf.ne_zero) (plane_prime hf hfpos)
-  hplane hcut hproper (hits.image x) (by
+ have hc:=kXh ha hv (lX6 hf.ne_zero) (lX7 hf hfpos)
+  hplane hcut hproper (akt.image x) (by
    intro z hz
    obtain⟨γ,hγ,rfl⟩:=Finset.mem_image.mp hz
    obtain⟨hγT,hγi⟩:=Finset.mem_filter.mp hγ
    exact⟨hroot γ hγT,(heval γ hγT).mpr hγi⟩)
  rwa[Finset.card_image_of_injOn (hx.mono (Finset.filter_subset _ _))] at hc
-theorem fixed_bound{w T s d B J}(hw:FixedWord w T s d)(guard:ODEGuard B J)
-  (G:ODE)(hG:ODECaps G B J)(hroot:∀γ∈T,fixedAt G (s γ)=0)
+theorem u6Z{w T s d B J}(hw:u6Q w T s d)(guard:mrA B J)
+  (G:ODE)(hG:lEU G B J)(hroot:∀γ∈T,lFu G (s γ)=0)
   (a v:ℚ)(hv:0≤v)(hva:v≤a)
   (count:∀U⊆T, ∀f:Row 2,Irreducible f→0<f.degreeOf 1 →
    f.totalDegree≤B→f.degreeOf 1≤J →
-   (∀γ∈U,RegularAt 1 f (extend (s γ))) →
+   (∀γ∈U,lXS 1 f (extend (s γ))) →
    (U.card:ℚ)≤ mix f.totalDegree (f.degreeOf 1) a v+1):
   (T.card:ℚ)≤ mix B J a v+(B^2:ℕ):=by
  classical
- obtain⟨q,hq,hb,hj,hsolve⟩:=clear_equation G hG.1 hG.2.1 hG.2.2
+ obtain⟨q,hq,hb,hj,hsolve⟩:=mjX G hG.1 hG.2.1 hG.2.2
  obtain⟨A,R,hA,hAb,hAj,hR,hRd,hcover⟩:=
-  factor_cover q hq guard.bmin guard.small hb hj
- let ordinary:=T.filter fun γ=>R.eval (extend (s γ))=0
- let reg (g:Row 2):=T.filter fun γ=>RegularAt 1 g (extend (s γ))
- have hord:ordinary.card≤B*(B-1):=by
+  lXY q hq guard.mrQ guard.small hb hj
+ let agv:=T.filter fun γ=>R.eval (extend (s γ))=0
+ let reg (g:Row 2):=T.filter fun γ=>lXS 1 g (extend (s γ))
+ have hord:agv.card≤B*(B-1):=by
   let v (γ:K):=extend (s γ)
-  have hinj:Set.InjOn v (ordinary:Set K):=fun _ ha _ hb he=>
+  have hinj:Set.InjOn v (agv:Set K):=fun _ ha _ hb he=>
    hw.distinct (Finset.filter_subset _ _ ha) (Finset.filter_subset _ _ hb)
     (Polynomial.map_injective embed embed.injective he)
-  have hcard:(ordinary.image v).card≤R.natDegree:=by
+  have hcard:(agv.image v).card≤R.natDegree:=by
    apply Polynomial.card_le_degree_of_subset_roots
    intro z hz
    obtain⟨γ,hγ,rfl⟩:=Finset.mem_image.mp hz
    exact(Polynomial.mem_roots hR).mpr (Finset.mem_filter.mp hγ).2
   rw[Finset.card_image_of_injOn hinj] at hcard
   exact hcard.trans hRd
- have htotal:T.card≤ordinary.card + ∑g∈A,(reg g).card:=by
-  have hsub:T⊆ordinary ∪ A.biUnion reg:=by
+ have htotal:T.card≤agv.card + ∑g∈A,(reg g).card:=by
+  have hsub:T⊆agv ∪ A.biUnion reg:=by
    intro γ hγ
    rcases hcover _ (hsolve _ (hroot γ hγ)) with hr | ⟨g,ha,hr⟩
    · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hγ,hr⟩)
@@ -762,7 +755,7 @@ theorem fixed_bound{w T s d B J}(hw:FixedWord w T s d)(guard:ODEGuard B J)
       ⟨g,ha,Finset.mem_filter.mpr ⟨hγ,hr⟩⟩)
   exact(Finset.card_le_card hsub).trans ((Finset.card_union_le _ _).trans
    (Nat.add_le_add_left Finset.card_biUnion_le _))
- have hnum:A.card≤B:=by
+ have ad4:A.card≤B:=by
   calc
    A.card= ∑_∈A,1:=by simp
    _≤ ∑g∈A,g.totalDegree:=Finset.sum_le_sum fun g hg=>
@@ -776,135 +769,135 @@ theorem fixed_bound{w T s d B J}(hw:FixedWord w T s d)(guard:ODEGuard B J)
    (fun γ hγ=>(Finset.mem_filter.mp hγ).2)
  have hreg:(∑g∈A,((reg g).card:ℚ))≤ mix B J a v+B:=by
   refine(Finset.sum_le_sum hlocal).trans ?_
-  simp only[mix_eq (MvPolynomial.degreeOf_le_totalDegree _ _),mix_eq guard.jb,
+  simp only[msQ (MvPolynomial.degreeOf_le_totalDegree _ _),msQ guard.jb,
    Finset.sum_add_distrib, ←Finset.sum_mul,Finset.sum_const,nsmul_eq_mul,mul_one]
   have hbt:(∑g∈A,(g.totalDegree:ℚ))≤B:=by exact_mod_cast hAb
   have hjt:(∑g∈A,(g.degreeOf 1:ℚ))≤J:=by exact_mod_cast hAj
-  have hnr:(A.card:ℚ)≤B:=by exact_mod_cast hnum
+  have hnr:(A.card:ℚ)≤B:=by exact_mod_cast ad4
   exact add_le_add (add_le_add (mul_le_mul_of_nonneg_right hbt hv)
    (mul_le_mul_of_nonneg_right hjt (sub_nonneg.mpr hva))) hnr
  have hbox:B*(B-1)+B=B^2:=by
   calc
    _=B*((B-1)+1):=by rw[Nat.mul_add,Nat.mul_one]
-   _=_:=by rw[Nat.sub_add_cancel ((by decide:1≤2).trans guard.bmin),pow_two]
- have hs:(T.card:ℚ)≤ordinary.card + ∑g∈A,((reg g).card:ℚ):=by exact_mod_cast htotal
- have ho:(ordinary.card:ℚ)≤(B*(B-1):ℕ):=by exact_mod_cast hord
+   _=_:=by rw[Nat.sub_add_cancel ((by decide:1≤2).trans guard.mrQ),pow_two]
+ have hs:(T.card:ℚ)≤agv.card + ∑g∈A,((reg g).card:ℚ):=by exact_mod_cast htotal
+ have ho:(agv.card:ℚ)≤(B*(B-1):ℕ):=by exact_mod_cast hord
  have hboxQ:(↑(B*(B-1):ℕ):ℚ)+B=(B^2:ℕ):=by exact_mod_cast hbox
  linarith only[hs,ho,hreg,hboxQ]
-private theorem word_subset{w T s d}(hw:FixedWord w T s d){U:Finset K}
-  (hU:U⊆T):FixedWord w U s d:=
- ⟨hw.distinct.mono hU,fun γ hγ=>hw.degree γ (hU hγ),fun γ hγ=>hw.hits γ (hU hγ)⟩
-def siteRatio(m:ℕ):ℚ:=
- ((blockLength-m:ℕ):ℚ)/((agreement-m:ℕ):ℚ)
-def persistentTotal(d B:ℕ):ℚ:=siteRatio d+2*density*d*(B-1:ℕ)
-def persistentTop(d B J:ℕ):ℚ:=
- min (persistentTotal d B) (density*d*(2*J-1:ℕ))
-private theorem persistentTotal_nonneg(d B:ℕ):0≤persistentTotal d B:=by
- unfold persistentTotal siteRatio
+private theorem u7O{w T s d}(hw:u6Q w T s d){U:Finset K}
+  (hU:U⊆T):u6Q w U s d:=
+ ⟨hw.distinct.mono hU,fun γ hγ=>hw.degree γ (hU hγ),fun γ hγ=>hw.akt γ (hU hγ)⟩
+def u7K(m:ℕ):ℚ:=
+ ((u6S-m:ℕ):ℚ)/((lGs-m:ℕ):ℚ)
+def u7a(d B:ℕ):ℚ:=u7K d+2*density*d*(B-1:ℕ)
+def u69(d B J:ℕ):ℚ:=
+ min (u7a d B) (density*d*(2*J-1:ℕ))
+private theorem u7b(d B:ℕ):0≤u7a d B:=by
+ unfold u7a u7K
  positivity
-private theorem caps_weighted{d m B J:ℕ}(hl:131071≤d)(hh:d≤142428)
+private theorem u6T{d m B J:ℕ}(hl:131071≤d)(hh:d≤142443)
   (hm:m≤d)(hJ:0<J):
   let t:=max 1 (d-m)
-  siteRatio m*totalCap t B≤persistentTotal d B ∧
-   siteRatio m*topCap t B J≤persistentTop d B J:=by
+  u7K m*lYb t B≤u7a d B ∧
+   u7K m*hM3 t B J≤u69 d B J:=by
  let t:=max 1 (d-m)
- have hd:d<agreement:=hh.trans_lt Dp
- obtain⟨hMu,hLambda⟩:=weights hm hd (rho_at_endpoint hl hh)
- change siteRatio m≤ siteRatio d at hMu
- change siteRatio m*t≤density*d at hLambda
- have hRatio:0≤ siteRatio m:=by unfold siteRatio;positivity
+ have hd:d<lGs:=hh.trans_lt Dp
+ obtain⟨hMu,hLambda⟩:=weights hm hd (u7y hl hh)
+ change u7K m≤u7K d at hMu
+ change u7K m*t≤density*d at hLambda
+ have hRatio:0≤u7K m:=by unfold u7K;positivity
  have hp:(power t:ℚ)≤2*(t:ℚ):=by
   exact_mod_cast (Nat.sub_le (2*t) 3)
- have hpow:siteRatio m*power t≤2*(density*d):=by
+ have hpow:u7K m*power t≤2*(density*d):=by
   have h:=mul_le_mul_of_nonneg_left hp hRatio
   linarith only[h,hLambda]
- have htot:siteRatio m*totalCap t B≤persistentTotal d B:=by
-  unfold totalCap persistentTotal
+ have htot:u7K m*lYb t B≤u7a d B:=by
+  unfold lYb u7a
   push_cast
   rw[mul_add,mul_one, ←mul_assoc,show 2*density*(d:ℚ)=2*(density*d) from
    mul_assoc _ _ _]
   exact add_le_add hMu (mul_le_mul_of_nonneg_right hpow (Nat.cast_nonneg _))
  refine⟨htot, ?_⟩
- unfold persistentTop
+ unfold u69
  apply le_min
  · exact(mul_le_mul_of_nonneg_left (by exact_mod_cast
-    (show topCap t B J≤totalCap t B from min_le_left _ _)) hRatio).trans htot
- · have hcap:topCap t B J≤t*(2*J-1):=by
+    (show hM3 t B J≤lYb t B from min_le_left _ _)) hRatio).trans htot
+ · have hcap:hM3 t B J≤t*(2*J-1):=by
     apply(min_le_right _ _).trans
     rw[show 2*J-1=2*(J-1)+1 by omega,Nat.mul_add,Nat.mul_one]
     exact Nat.add_le_add_right ((Nat.mul_le_mul_right _ (Nat.sub_le (2*t) 3)).trans_eq (by ring)) _
    calc
-    _≤ siteRatio m*((t*(2*J-1):ℕ):ℚ):=
+    _≤u7K m*((t*(2*J-1):ℕ):ℚ):=
      mul_le_mul_of_nonneg_left (by exact_mod_cast hcap) hRatio
-    _=(siteRatio m*t)*(2*J-1:ℕ):=by push_cast;ring
+    _=(u7K m*t)*(2*J-1:ℕ):=by push_cast;ring
     _≤_:=mul_le_mul_of_nonneg_right hLambda (Nat.cast_nonneg _)
-private theorem persistent_regular{w T s d B J}(hw:FixedWord w T s d)
-  (hl:131071≤d)(hh:d≤142428)(hJ:0<J)
+private theorem u7d{w T s d B J}(hw:u6Q w T s d)
+  (hl:131071≤d)(hh:d≤142443)(hJ:0<J)
   (f:Row 2)(hf:Irreducible f)(hfpos:0<f.degreeOf 1)
   (hb:f.totalDegree≤B)(hj:f.degreeOf 1≤J)
-  (hreg:∀γ∈T,RegularAt 1 f (extend (s γ))):
+  (hreg:∀γ∈T,lXS 1 f (extend (s γ))):
   (T.card:ℚ) ≤
-   mix f.totalDegree (f.degreeOf 1) (persistentTotal d B) (persistentTop d B J)+1:=by
- have hpos:0≤ mix f.totalDegree (f.degreeOf 1) (persistentTotal d B) (persistentTop d B J):=by
-  have ha:0≤persistentTotal d B:=persistentTotal_nonneg d B
-  have hv:0≤persistentTop d B J:=le_min ha (by positivity)
+   mix f.totalDegree (f.degreeOf 1) (u7a d B) (u69 d B J)+1:=by
+ have hpos:0≤ mix f.totalDegree (f.degreeOf 1) (u7a d B) (u69 d B J):=by
+  have ha:0≤u7a d B:=u7b d B
+  have hv:0≤u69 d B J:=le_min ha (by positivity)
   unfold mix
   positivity
  by_cases hsmall:T.card≤1
  · exact(show(T.card:ℚ)≤1 from by exact_mod_cast hsmall).trans (by linarith only[hpos])
- let sites:=persistentNodes w T s
- let t:=max 1 (d-sites.card)
- have hs:sites.card≤d:=persistent_card_le hw (by omega)
+ let agI:=mnG w T s
+ let t:=max 1 (d-agI.card)
+ have hs:agI.card≤d:=u7c hw (by omega)
  have ht:t≤d:=max_le (by omega) (Nat.sub_le _ _)
  have htpos:0<t:=(Nat.le_max_left _ _)
- have hsum:d≤ sites.card+t:=by
-  have h:=Nat.le_max_right 1 (d-sites.card)
+ have hsum:d≤agI.card+t:=by
+  have h:=Nat.le_max_right 1 (d-agI.card)
   omega
- have hd:d<agreement:=hh.trans_lt Dp
- have hdp:=hd.trans (by decide:agreement<p)
- have ha:0<totalCap t B:=by simp[totalCap]
- have hv:0<topCap t B J:=lt_min ha ((Nat.le_add_left _ _).trans' htpos)
- let D:=MvPolynomial.cappedDegreeMixedVolume f.totalDegree (f.degreeOf 1) (totalCap t B) (topCap t B J)
- have hcount:=section_incidence hw D (fun i hi=>by
-  obtain⟨cut,hc,he⟩:=short_cut f hdp ht hJ hb hj sites hsum w i
-  exact section_bound hw f hf hfpos hreg ha hv i hi cut hc
-   (fun γ hγ=>he _ (hw.degree γ hγ) (hreg γ hγ) (fun _ hj=>hits_persistent hγ hj)))
- have hgap:(0:ℚ)<((agreement-sites.card:ℕ):ℚ):=by
+ have hd:d<lGs:=hh.trans_lt Dp
+ have hdp:=hd.trans (by decide:lGs<p)
+ have ha:0<lYb t B:=by simp[lYb]
+ have hv:0<hM3 t B J:=lt_min ha ((Nat.le_add_left _ _).trans' htpos)
+ let D:=MvPolynomial.cappedDegreeMixedVolume f.totalDegree (f.degreeOf 1) (lYb t B) (hM3 t B J)
+ have hcount:=u7A hw D (fun i hi=>by
+  obtain⟨cut,hc,he⟩:=mtn f hdp ht hJ hb hj agI hsum w i
+  exact mnc hw f hf hfpos hreg ha hv i hi cut hc
+   (fun γ hγ=>he _ (hw.degree γ hγ) (hreg γ hγ) (fun _ hj=>mnu hγ hj)))
+ have hgap:(0:ℚ)<((lGs-agI.card:ℕ):ℚ):=by
   exact_mod_cast Nat.sub_pos_of_lt (hs.trans_lt hd)
- have hratio:(T.card:ℚ)≤ siteRatio sites.card*D:=by
-  unfold siteRatio
+ have hratio:(T.card:ℚ)≤u7K agI.card*D:=by
+  unfold u7K
   rw[div_mul_eq_mul_div]
   apply(le_div_iff₀ hgap).mpr
   rw[mul_comm (T.card:ℚ)]
   exact_mod_cast hcount
- have hvle:topCap t B J≤totalCap t B:=min_le_left _ _
+ have hvle:hM3 t B J≤lYb t B:=min_le_left _ _
  dsimp only[D] at hratio
- rw[cast_mixed (f.degreeOf_le_totalDegree 1) hvle] at hratio
- obtain⟨hcapA,hcapV⟩:=caps_weighted (B:=B) hl hh hs hJ
+ rw[mrT (f.degreeOf_le_totalDegree 1) hvle] at hratio
+ obtain⟨hcapA,hcapV⟩:=u6T (B:=B) hl hh hs hJ
  refine hratio.trans ?_
  unfold mix
  calc
-  _=(↑(f.totalDegree-f.degreeOf 1:ℕ):ℚ)*(siteRatio sites.card*topCap t B J) +
-    f.degreeOf 1*(siteRatio sites.card*totalCap t B):=by ring
-  _≤(↑(f.totalDegree-f.degreeOf 1:ℕ):ℚ)*persistentTop d B J +
-    f.degreeOf 1*persistentTotal d B:=
+  _=(↑(f.totalDegree-f.degreeOf 1:ℕ):ℚ)*(u7K agI.card*hM3 t B J) +
+    f.degreeOf 1*(u7K agI.card*lYb t B):=by ring
+  _≤(↑(f.totalDegree-f.degreeOf 1:ℕ):ℚ)*u69 d B J +
+    f.degreeOf 1*u7a d B:=
    add_le_add (mul_le_mul_of_nonneg_left hcapV (Nat.cast_nonneg _))
     (mul_le_mul_of_nonneg_left hcapA (Nat.cast_nonneg _))
   _≤_:=le_add_of_nonneg_right Dp
-def fixedFee(B J:ℕ):ℕ:=
- (mix B J (persistentTotal endpointDegree B) (persistentTop endpointDegree B J)).ceil.toNat+B^2
-theorem fixed_count{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)
-  (hi:M.E.natDegree≤11357){B J:ℕ}(guard:ODEGuard B J)
-  (G:ODE)(caps:ODECaps G B J){T:Finset K}(hT:T⊆Γ)
-  (roots:∀γ∈T,fixedAt G (F.scalar γ)=0):
-  T.card≤fixedFee B J:=by
- have hw:=fixed_word F hi hT
- let a:=persistentTotal endpointDegree B
- let v:=persistentTop endpointDegree B J
- have ha:0≤a:=persistentTotal_nonneg _ _
+def uW1(B J:ℕ):ℕ:=
+ (mix B J (u7a u6Y B) (u69 u6Y B J)).ceil.toNat+B^2
+theorem uW8{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)
+  (hi:M.E.natDegree≤11372){B J:ℕ}(guard:mrA B J)
+  (G:ODE)(bio:lEU G B J){T:Finset K}(hT:T⊆Γ)
+  (roots:∀γ∈T,lFu G (F.scalar γ)=0):
+  T.card≤uW1 B J:=by
+ have hw:=u60 F hi hT
+ let a:=u7a u6Y B
+ let v:=u69 u6Y B J
+ have ha:0≤a:=u7b _ _
  have hv:0≤v:=le_min ha (by positivity)
- have h:=fixed_bound hw guard G caps roots a v hv (min_le_left _ _)
-  (fun U hU=>persistent_regular (word_subset hw hU) Dp Dp guard.jpos)
+ have h:=u6Z hw guard G bio roots a v hv (min_le_left _ _)
+  (fun U hU=>u7d (u7O hw hU) Dp Dp guard.msH)
  let r:=mix B J a v
  have hceil:r≤(r.ceil.toNat:ℕ):=by
   have hs:(r.ceil:ℚ)≤(r.ceil.toNat:ℚ):=by exact_mod_cast Int.self_le_toNat r.ceil
@@ -913,67 +906,65 @@ theorem fixed_count{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)
  have bound:(T.card:ℚ)≤(r.ceil.toNat:ℚ)+(B^2:ℕ):=
   h.trans (add_le_add hceil le_rfl)
  exact_mod_cast bound
-end Lower6960.FarSummitRescueGeometry
+end fAU.uWp
 end
 end Merged_R6960RescueGeometryTariffs
 section Merged_R6960RescueGeometryRates
 noncomputable section
-set_option maxHeartbeats 1400000
-set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
-namespace Lower6960.FarSummitRescueGeometry
+namespace fAU.uWp
 open Finset Polynomial
 open K1 (K p)
-open K1_14 (Seeds graphEval)
-open K1_14_2 (Ambient OnJet SeedField RootSeedSection)
-open K1_14_2_2 (CutCover CurveGeometry)
-open K1_14_2_3 (SeedSlice seedImage rootImage constantCoefficients DefinedOverConstants seedLength yLength)
-open K1_14_2_3 (on_root on_seed moving_graph_count seed_graph_count equal_image_degree union_card_le)
+open a6C (Seeds lFz)
+open dHs (dJB lEV SeedField lE4)
+open lEQ (lEF lEE)
+open dJO (dJZ dLu dLj dKl dJD dLv dLM)
+open dJO (mcc mcd mcb mdb mbq mdo)
 open scoped Classical BigOperators
-structure RateOK(a h:ℚ):Prop where
+structure uWv(a h:ℚ):Prop where
  degree:((p+1:ℕ):ℚ)/81≤a
  height:0≤h
- interpolation:∀g:ℕ,0<g→ g≤80 →
-  max 0 (1-a*g/((p+1:ℕ):ℚ))*curveUnit g≤h
-def curveMarks{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)(C:CutCover):Finset K:=
- C.curves.biUnion (fun J=>Γ.filter (OnMark F J))
-theorem mem_curveMarks{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
-  {C:CutCover}{J:Ideal Ambient}{γ:K}(mark:γ∈Γ)
-  (curve:J∈C.curves)(on:OnMark F J γ):γ∈curveMarks F C:=
- mem_biUnion.mpr ⟨J,curve,mem_filter.mpr ⟨mark,on⟩⟩
-private theorem projected_curve:K1_14_2_3.c2:=
- K1_14_2_3_2.of_children K1_14_2_3_2_1.proof K1_14_2_3_2_2.proof
-private theorem seed_slice{I:Ideal Ambient}(h:CurveGeometry I):SeedSlice I:=
+ nu7:∀g:ℕ,0<g→ g≤80 →
+  max 0 (1-a*g/((p+1:ℕ):ℚ))*u6U g≤h
+def uWP{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)(C:lEF):Finset K:=
+ C.avr.biUnion (fun J=>Γ.filter (uWt F J))
+theorem uX6{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
+  {C:lEF}{J:Ideal dJB}{γ:K}(aqL:γ∈Γ)
+  (curve:J∈C.avr)(on:uWt F J γ):γ∈uWP F C:=
+ mem_biUnion.mpr ⟨J,curve,mem_filter.mpr ⟨aqL,on⟩⟩
+private theorem u7q:dJO.c2:=
+ l8x.dIQ mk4.proof mk5.proof
+private theorem u7J{I:Ideal dJB}(h:lEE I):dJZ I:=
  ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1⟩
-private theorem mark_graph{u del}{M:Model u del} {Γ}(F:Family M Γ)
-  {I:Ideal Ambient}{C:Seeds}(hC:seedImage I=Ideal.span {C}):
-  ∀z∈(Γ.filter (OnMark F I)).image M.label,graphEval z C=0:=by
+private theorem u68{u del}{M:Model u del} {Γ}(F:Family M Γ)
+  {I:Ideal dJB}{C:Seeds}(hC:dLu I=Ideal.span {C}):
+  ∀z∈(Γ.filter (uWt F I)).image M.label,lFz z C=0:=by
  intro z hz
  obtain⟨γ,hγ,rfl⟩:=Finset.mem_image.mp hz
- apply on_seed (Finset.mem_filter.mp hγ).2
+ apply mcd (Finset.mem_filter.mp hγ).2
  rw[hC]
  exact Ideal.mem_span_singleton_self C
-private theorem translated_card{u del}(M:Model u del)(T:Finset K):
+private theorem u7M{u del}(M:Model u del)(T:Finset K):
   (T.image M.label).card=T.card:=
  Finset.card_image_of_injective _ (fun _ _ hab=>sub_left_inj.mp hab)
-private theorem direct_count{u del}{M:Model u del} {Γ}(F:Family M Γ)
-  {I:Ideal Ambient}{C:Seeds}(hC:C≠0)(hI:seedImage I=Ideal.span {C})
+private theorem u6X{u del}{M:Model u del} {Γ}(F:Family M Γ)
+  {I:Ideal dJB}{C:Seeds}(hC:C≠0)(hI:dLu I=Ideal.span {C})
   (hp:C.totalDegree<p):
-  (Γ.filter (OnMark F I)).card≤(p+1)*C.totalDegree:=by
- have h:=seed_graph_count C hC hp ((Γ.filter (OnMark F I)).image M.label) (mark_graph F hI)
- rwa[translated_card] at h
+  (Γ.filter (uWt F I)).card≤(p+1)*C.totalDegree:=by
+ have h:=mdb C hC hp ((Γ.filter (uWt F I)).image M.label) (u68 F hI)
+ rwa[u7M] at h
 private theorem interpolate(g:ℕ)(a h d H T:ℚ)(hg:0<g)
-  (hH:0≤H)(hd:0≤d)(hu:RateOK a h)
+  (hH:0≤H)(hd:0≤d)(hu:uWv a h)
   (direct:T≤((p+1:ℕ):ℚ)*d)
-  (tariff:g≤80→T≤curveUnit g*H+g):
+  (alZ:g≤80→T≤u6U g*H+g):
   T≤a*(d*g)+h*H+g:=by
  let q:ℚ:=(p+1:ℕ)
  have hq:0<q:=Nat.cast_pos.mpr (Nat.succ_pos p)
  have ha:0≤a:=(show 0≤q/81 by positivity).trans hu.degree
- by_cases large:q≤a*g
+ by_cases aaS:q≤a*g
  · calc
     T≤q*d:=direct
-    _≤(a*g)*d:=mul_le_mul_of_nonneg_right large hd
+    _≤(a*g)*d:=mul_le_mul_of_nonneg_right aaS hd
     _=a*(d*g):=by ring
     _≤_:=by
      have hn:=mul_nonneg hu.height hH
@@ -983,22 +974,22 @@ private theorem interpolate(g:ℕ)(a h d H T:ℚ)(hg:0<g)
     by_contra! h
     have hgQ:(81:ℚ)≤g:=by exact_mod_cast Nat.succ_le_of_lt h
     have he:q/81*81=q:=by ring
-    apply large
+    apply aaS
     rw[←he]
     exact mul_le_mul hu.degree hgQ (by norm_num) ha
    let θ:=a*g/q
    have hθ:0≤θ:=div_nonneg (mul_nonneg ha (Nat.cast_nonneg _)) hq.le
-   have hc:0≤1-θ:=sub_nonneg.mpr ((div_le_iff₀ hq).mpr (by simpa using (le_of_lt (lt_of_not_ge large))))
-   have hh:(1-θ)*curveUnit g≤h:=by
-    have hf:=hu.interpolation g hg hgsmall
+   have hc:0≤1-θ:=sub_nonneg.mpr ((div_le_iff₀ hq).mpr (by simpa using (le_of_lt (lt_of_not_ge aaS))))
+   have hh:(1-θ)*u6U g≤h:=by
+    have hf:=hu.nu7 g hg hgsmall
     rw[max_eq_right hc] at hf
     exact hf
    calc
     T=θ*T+(1-θ)*T:=by ring
-    _≤θ*(q*d)+(1-θ)*(curveUnit g*H+g):=
+    _≤θ*(q*d)+(1-θ)*(u6U g*H+g):=
      add_le_add (mul_le_mul_of_nonneg_left direct hθ)
-      (mul_le_mul_of_nonneg_left (tariff hgsmall) hc)
-    _=a*(d*g)+((1-θ)*curveUnit g)*H+(1-θ)*g:=by
+      (mul_le_mul_of_nonneg_left (alZ hgsmall) hc)
+    _=a*(d*g)+((1-θ)*u6U g)*H+(1-θ)*g:=by
      dsimp only[θ]
      field_simp [hq.ne'];ring
     _≤_:=by
@@ -1006,48 +997,48 @@ private theorem interpolate(g:ℕ)(a h d H T:ℚ)(hg:0<g)
       simpa only[one_mul] using
        mul_le_mul_of_nonneg_right (sub_le_self 1 hθ) (Nat.cast_nonneg (α:=ℚ) g)
      exact add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_right hh hH)) hlast
-private theorem rated_component{u del}{M:Model u del} {Γ}(F:Family M Γ)
-  (tariff:CurveTariff F){a h globalCap localCap:ℚ}(hu:RateOK a h)
-  (hmin:min globalCap localCap≤a){I:Ideal Ambient}(geom:CurveGeometry I)
-  (hglobal:(seedLength I:ℚ)≤globalCap)(hlocal:(seedLength I:ℚ)≤localCap)
-  (hp:seedLength I<p):
-  ((Γ.filter (OnMark F I)).card:ℚ) ≤
-   a*(seedLength I:ℚ)+h*(yLength I:ℚ)+seedLength I:=by
- let T:=Γ.filter (OnMark F I)
- let D:=seedLength I
- let H:=yLength I
+private theorem u7r{u del}{M:Model u del} {Γ}(F:Family M Γ)
+  (alZ:u6P F){a h globalCap jXL:ℚ}(hu:uWv a h)
+  (hmin:min globalCap jXL≤a){I:Ideal dJB}(geom:lEE I)
+  (hglobal:(dLv I:ℚ)≤globalCap)(hlocal:(dLv I:ℚ)≤jXL)
+  (hp:dLv I<p):
+  ((Γ.filter (uWt F I)).card:ℚ) ≤
+   a*(dLv I:ℚ)+h*(dLM I:ℚ)+dLv I:=by
+ let T:=Γ.filter (uWt F I)
+ let D:=dLv I
+ let H:=dLM I
  have hD:(0:ℚ)≤D:=Nat.cast_nonneg _
  have hH:(0:ℚ)≤H:=Nat.cast_nonneg _
  have ha:0≤a:=(show(0:ℚ)≤((p+1:ℕ):ℚ)/81 by positivity).trans hu.degree
- obtain⟨f,hf,he,hpos,hd⟩:=K1_14_2_3_1.proof I (seed_slice geom)
+ obtain⟨f,hf,he,hpos,hd⟩:=ma8.proof I (u7J geom)
  have hdq:(f.totalDegree:ℚ)≤D:=by exact_mod_cast hd
- by_cases hconst:DefinedOverConstants (seedImage I)
+ by_cases hconst:dJD (dLu I)
  · obtain⟨Q,hQ,heQ⟩:=hconst
-   have hdeg:f.totalDegree=Q.totalDegree:=equal_image_degree f hf.ne_zero Q (he.symm.trans heQ)
-   obtain⟨g,hg,hroot,hgD⟩:=projected_curve I Q (seed_slice geom) geom.2.2.2.2 hQ heQ
+   have hdeg:f.totalDegree=Q.totalDegree:=mbq f hf.ne_zero Q (he.symm.trans heQ)
+   obtain⟨g,hg,hroot,hgD⟩:=u7q I Q (u7J geom) geom.2.2.2.2 hQ heQ
    have hgcap:g≤D:=(Nat.le_mul_of_pos_left g (hdeg ▸ hpos)).trans hgD
-   have hp':Module.finrank SeedField (RootSeedSection (rootImage I))<p:=by
+   have hp':Module.finrank SeedField (lE4 (dLj I))<p:=by
     obtain⟨_,Q',hQ',hQ'proj,_,hlen,_,_⟩:=hroot
-    have heQ':seedImage I=Ideal.span {MvPolynomial.map constantCoefficients Q'}:=hQ'proj
-    have hdeg':=equal_image_degree f hf.ne_zero Q' (he.symm.trans heQ')
+    have heQ':dLu I=Ideal.span {MvPolynomial.map dKl Q'}:=hQ'proj
+    have hdeg':=mbq f hf.ne_zero Q' (he.symm.trans heQ')
     rw[hlen, ←hdeg',hdeg]
     exact hgD.trans_lt hp
    have hdir:(T.card:ℚ)≤((p+1:ℕ):ℚ)*(Q.totalDegree:ℚ):=by
-    have hcount:=direct_count F hf.ne_zero he (hd.trans_lt hp)
+    have hcount:=u6X F hf.ne_zero he (hd.trans_lt hp)
     rw[hdeg] at hcount
     exact_mod_cast hcount
-   have htar (hgi:g≤80):(T.card:ℚ)≤curveUnit g*H+g:=
-    tariff T (Finset.filter_subset _ _) (rootImage I) g H hg hgi hroot hp'
-     (fun _ hz=>on_root (Finset.mem_filter.mp hz).2)
+   have htar (hgi:g≤80):(T.card:ℚ)≤u6U g*H+g:=
+    alZ T (Finset.filter_subset _ _) (dLj I) g H hg hgi hroot hp'
+     (fun _ hz=>mcc (Finset.mem_filter.mp hz).2)
    have hfirst:=interpolate g a h Q.totalDegree H T.card hg hH
     (Nat.cast_nonneg _) hu hdir htar
    have hgDq:(Q.totalDegree:ℚ)*g≤D:=by exact_mod_cast hgD
    have hgcapq:(g:ℚ)≤D:=by exact_mod_cast hgcap
    exact hfirst.trans (add_le_add (add_le_add (mul_le_mul_of_nonneg_left hgDq ha) le_rfl)
     hgcapq)
- · have hmov:=moving_graph_count p f hf (he ▸ hconst)
-    (T.image M.label) (mark_graph F he)
-   rw[translated_card] at hmov
+ · have hmov:=mcb p f hf (he ▸ hconst)
+    (T.image M.label) (u68 F he)
+   rw[u7M] at hmov
    have hcard:(T.card:ℚ)≤(f.totalDegree:ℚ)^2:=by exact_mod_cast hmov
    have hd0:(0:ℚ)≤f.totalDegree:=Nat.cast_nonneg _
    have har:(f.totalDegree:ℚ)≤a:=
@@ -1058,69 +1049,67 @@ private theorem rated_component{u del}{M:Model u del} {Γ}(F:Family M Γ)
     _≤_:=by
      have hn:=mul_nonneg hu.height hH
      linarith
-theorem rated_curve_count{u del}{M:Model u del} {Γ}
-  (F:Family M Γ)(tariff:CurveTariff F)
-  {a h globalCap:ℚ}(hu:RateOK a h)(C:CutCover)
+theorem uYA{u del}{M:Model u del} {Γ}
+  (F:Family M Γ)(alZ:u6P F)
+  {a h globalCap:ℚ}(hu:uWv a h)(C:lEF)
   (hglobal:(C.cost 0:ℚ)≤globalCap)
   (hdegree:min globalCap (C.cost 0:ℚ)≤a)(hp:C.cost 0<p):
-  ((curveMarks F C).card:ℚ)≤a*(C.cost 0:ℚ)+h*(C.cost 1:ℚ)+C.cost 0:=by
- have hsum: ∑I∈C.curves,seedLength I=C.cost 0:=rfl
- have hsumH: ∑I∈C.curves,yLength I=C.cost 1:=rfl
- have hcount (I:Ideal Ambient) (hI:I∈C.curves):
-   ((Γ.filter (OnMark F I)).card:ℚ) ≤
-    a*(seedLength I:ℚ)+h*(yLength I:ℚ)+seedLength I:=by
-  have hn:seedLength I≤C.cost 0:=hsum ▸ Finset.single_le_sum (fun _ _=>Nat.zero_le _) hI
-  have hq:(seedLength I:ℚ)≤(C.cost 0:ℚ):=by exact_mod_cast hn
-  exact rated_component F tariff hu hdegree (C.geometric I hI) (hq.trans hglobal) hq (hn.trans_lt hp)
+  ((uWP F C).card:ℚ)≤a*(C.cost 0:ℚ)+h*(C.cost 1:ℚ)+C.cost 0:=by
+ have hsum: ∑I∈C.avr,dLv I=C.cost 0:=rfl
+ have hsumH: ∑I∈C.avr,dLM I=C.cost 1:=rfl
+ have hcount (I:Ideal dJB) (hI:I∈C.avr):
+   ((Γ.filter (uWt F I)).card:ℚ) ≤
+    a*(dLv I:ℚ)+h*(dLM I:ℚ)+dLv I:=by
+  have hn:dLv I≤C.cost 0:=hsum ▸ Finset.single_le_sum (fun _ _=>Nat.zero_le _) hI
+  have hq:(dLv I:ℚ)≤(C.cost 0:ℚ):=by exact_mod_cast hn
+  exact u7r F alZ hu hdegree (C.lFy I hI) (hq.trans hglobal) hq (hn.trans_lt hp)
  calc
-  _≤ ∑I∈C.curves,((Γ.filter (OnMark F I)).card:ℚ):=union_card_le _ _
-  _≤ ∑I∈C.curves,(a*(seedLength I:ℚ)+h*(yLength I:ℚ)+seedLength I):=
+  _≤ ∑I∈C.avr,((Γ.filter (uWt F I)).card:ℚ):=mdo _ _
+  _≤ ∑I∈C.avr,(a*(dLv I:ℚ)+h*(dLM I:ℚ)+dLv I):=
    Finset.sum_le_sum hcount
   _=_:=by simp only[Finset.sum_add_distrib, ←Finset.mul_sum, ←Nat.cast_sum,hsum,hsumH]
-end Lower6960.FarSummitRescueGeometry
+end fAU.uWp
 end
 end Merged_R6960RescueGeometryRates
 end Z6969Source2534
 section Z7000FarGeo0
 set_option autoImplicit true
 noncomputable section
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 18000
-namespace Lower6960.FarSummitRescueGeometry
+namespace fAU.uWp
 open Finset
 open K1 (p)
-open P1_7_4 (Mass dotQ weightedBill)
+open mrB (kBv msc mty)
 open scoped Classical BigOperators
-def degreeRates:List (List ℕ):=
+def uWY:List (List ℕ):=
  [[86967573,85874933,75835430,86604738,93487988,99823668,40261069,39958295,56030396,55337786,105041654,170456376,99016697,115173257,128387595,115173257,152037587],[94698021,96459448,82762883,94698021,93857839,103936848,41953415,37166232,50904493,51504245,93926109,154330624,115173257,135587029,150708626,118956263,170456376],[69138485,68052075,63949645,61759589,58375502,58375502,52610022,42473728,65656972,80403986,89721957,76246004,133679236,116327109,103537126,128423899,162169553],[60028961,59864688,61254222,61345900,58375502,62805786,58375502,58350051,57508443,69859204,70072466,76812623,202924226,170456376,202924226,146945168,192954028]]
-def heightRates:List (List ℕ):=
- [[4914978,4984782,5673769,4938158,4561216,4262818,10873257,10958426,7754205,7849997,4034781,2395777,4299462,3656375,3258943,3656375,2725257],[4495567,4415583,5183601,4495567,4541150,4076045,10425452,11797278,8556899,8455391,4537446,2684238,3656375,3084277,2749030,3542598,2395777],[6243032,6348958,6769526,7011041,7430131,7430131,8268238,10295418,6582482,5334302,4765540,5643261,3129280,3621672,4094195,3257851,2544014],[7225364,7245708,7073626,7062273,7430131,6895668,7430131,7433648,7549951,6172762,6154526,5601158,1974543,2395777,1974543,2816351,2103895]]
-def degreeRate(rect:Fin 4)(i:ℕ):ℕ:=(degreeRates.getD rect.val []).getD i 0
-def heightRate(rect:Fin 4)(i:ℕ):ℕ:=(heightRates.getD rect.val []).getD i 0
-private theorem curveUnit_le_nat(g:ℕ)(hg:0<g):
-  curveUnit g≤(((2*g-1)*418841+8:ℕ):ℚ):=by
- have h1:(1:ℚ)+2*density*endpointDegree≤(418841:ℚ):=by
-  norm_num[density,endpointDegree]
- have h2:rho endpointDegree≤(8:ℚ):=by
-  norm_num[rho,endpointDegree]
+def uXh:List (List ℕ):=
+ [[4915775,4985592,5674690,4938959,4561957,4263510,10875022,10960205,7755464,7851271,4035436,2396166,4300160,3656969,3259472,3656969,2725699],[4496296,4416300,5184442,4496296,4541887,4076706,10427144,11799193,8558288,8456764,4538183,2684674,3656969,3084778,2749476,3543173,2396166],[6244046,6349989,6770625,7012179,7431338,7431338,8269581,10297089,6583551,5335168,4766314,5644177,3129788,3622260,4094860,3258380,2544427],[7226537,7246884,7074775,7063419,7431338,6896788,7431338,7434855,7551177,6173764,6155525,5602068,1974863,2396166,1974863,2816808,2104236]]
+def uWX(fuK:Fin 4)(i:ℕ):ℕ:=(uWY.getD fuK.val []).getD i 0
+def uXg(fuK:Fin 4)(i:ℕ):ℕ:=(uXh.getD fuK.val []).getD i 0
+private theorem u6V(g:ℕ)(hg:0<g):
+  u6U g≤(((2*g-1)*418909+8:ℕ):ℚ):=by
+ have h1:(1:ℚ)+2*density*u6Y≤(418909:ℚ):=by
+  norm_num[density,u6Y]
+ have h2:rho u6Y≤(8:ℚ):=by
+  norm_num[rho,u6Y]
  have hpos:(0:ℚ)≤(2*(g:ℚ)-1):=by
   have:(1:ℚ)≤(g:ℚ):=by exact_mod_cast hg
   linarith
- have hm:(2*(g:ℚ)-1)*(1+2*density*endpointDegree)≤(2*(g:ℚ)-1)*418841:=
+ have hm:(2*(g:ℚ)-1)*(1+2*density*u6Y)≤(2*(g:ℚ)-1)*418909:=
   mul_le_mul_of_nonneg_left h1 hpos
- have hcast:(((2*g-1)*418841+8:ℕ):ℚ)=(2*(g:ℚ)-1)*418841+8:=by
+ have hcast:(((2*g-1)*418909+8:ℕ):ℚ)=(2*(g:ℚ)-1)*418909+8:=by
   have hge:1≤2*g:=by omega
   push_cast [Nat.cast_sub hge]
   ring
  rw[hcast]
- unfold curveUnit
+ unfold u6U
  linarith
-def heightCheckNat(a r:ℕ):Bool:=
+def uXf(a r:ℕ):Bool:=
  (List.range 80).all fun i=>
   let g:=i+1
-  decide ((p+1-a*g)*((2*g-1)*418841+8)≤r*(p+1))
-theorem height_of_checkNat(a r:ℕ)(hc:heightCheckNat a r=true)(g:ℕ)(pos:0<g)(small:g≤80):
-  max 0 (1-(a:ℚ)*g/((p+1:ℕ):ℚ))*curveUnit g≤(r:ℚ):=by
+  decide ((p+1-a*g)*((2*g-1)*418909+8)≤r*(p+1))
+theorem uXi(a r:ℕ)(hc:uXf a r=true)(g:ℕ)(pos:0<g)(small:g≤80):
+  max 0 (1-(a:ℚ)*g/((p+1:ℕ):ℚ))*u6U g≤(r:ℚ):=by
  have hp_pos:(0:ℚ)<((p+1:ℕ):ℚ):=by positivity
  by_cases hle:p+1≤a*g
  · have hsub:1-(a:ℚ)*g/((p+1:ℕ):ℚ)≤0:=by
@@ -1139,41 +1128,41 @@ theorem height_of_checkNat(a r:ℕ)(hc:heightCheckNat a r=true)(g:ℕ)(pos:0<g)(
    have hnonneg:(0:ℚ)≤((p+1-a*g:ℕ):ℚ)/((p+1:ℕ):ℚ):=by positivity
    rw[h1,max_eq_right hnonneg]
    calc
-    ((p+1-a*g:ℕ):ℚ)/((p+1:ℕ):ℚ)*curveUnit g
-     ≤ ((p+1-a*g:ℕ):ℚ)/((p+1:ℕ):ℚ)*(((2*g-1)*418841+8:ℕ):ℚ):=
-      mul_le_mul_of_nonneg_left (curveUnit_le_nat g pos) hnonneg
-    _=(((p+1-a*g)*((2*g-1)*418841+8):ℕ):ℚ)/((p+1:ℕ):ℚ):=by
+    ((p+1-a*g:ℕ):ℚ)/((p+1:ℕ):ℚ)*u6U g
+     ≤ ((p+1-a*g:ℕ):ℚ)/((p+1:ℕ):ℚ)*(((2*g-1)*418909+8:ℕ):ℚ):=
+      mul_le_mul_of_nonneg_left (u6V g pos) hnonneg
+    _=(((p+1-a*g)*((2*g-1)*418909+8):ℕ):ℚ)/((p+1:ℕ):ℚ):=by
       push_cast;ring
     _≤((r*(p+1):ℕ):ℚ)/((p+1:ℕ):ℚ):=
       div_le_div_of_nonneg_right (by exact_mod_cast hnat) hp_pos.le
     _=(r:ℚ):=by rw[Nat.cast_mul,mul_div_cancel_right₀ _ hp_pos.ne']
-private theorem running_eq_table(v:ℕ→Mass)(T:List Mass)
+private theorem u7z(v:ℕ→kBv)(T:List kBv)
   (h0:∀k,T.getD 0 (fun _=>0) k=0)
   (hstep:∀i:ℕ,i+1<T.length→ ∀k,
    max (T.getD i (fun _=>0) k) (v i k)=T.getD (i+1) (fun _=>0) k):
-  ∀i<T.length, ∀k,P1_7_4.running v i k=T.getD i (fun _=>0) k:=by
+  ∀i<T.length, ∀k,mrB.running v i k=T.getD i (fun _=>0) k:=by
  intro i
  induction i with
  | zero=>intro _ k;exact(h0 k).symm
  | succ i ih=>
   intro hi k
-  change max (P1_7_4.running v i k) (v i k)=T.getD (i+1) (fun _=>0) k
+  change max (mrB.running v i k) (v i k)=T.getD (i+1) (fun _=>0) k
   rw[ih (by omega) k]
   exact hstep i hi k
-private theorem weightedBill_eq_of_tables(n:ℕ)(v hist:ℕ→Mass)(R H:List Mass)
-  (hR:∀i≤n, ∀k,P1_7_4.running v i k=R.getD i (fun _=>0) k)
+private theorem u7N(n:ℕ)(v hist:ℕ→kBv)(R H:List kBv)
+  (hR:∀i≤n, ∀k,mrB.running v i k=R.getD i (fun _=>0) k)
   (hH:∀i<n, ∀k,hist i k=H.getD i (fun _=>0) k):
-  weightedBill n v hist =
-   ∑i∈range n,dotQ (fun k=>R.getD (i+1) (fun _=>0) k-R.getD i (fun _=>0) k)
+  mty n v hist =
+   ∑i∈range n,msc (fun k=>R.getD (i+1) (fun _=>0) k-R.getD i (fun _=>0) k)
     (H.getD i (fun _=>0)):=by
- unfold weightedBill
+ unfold mty
  refine sum_congr rfl fun i hi=> ?_
  have hlt:i<n:=mem_range.mp hi
- unfold dotQ
+ unfold msc
  refine sum_congr rfl fun k _=> ?_
  dsimp only
  rw[hR (i+1) (by omega) k,hR i (by omega) k,hH i hlt k]
-private def rescueHistTables:List (List Mass):=[
+private def u7u:List (List kBv):=[
 [![762,20450,42364,79688],
 ![(865:ℚ)/2,(24895:ℚ)/2,25725,48590],
 ![(865:ℚ)/2,(24895:ℚ)/2,25725,48590],
@@ -1242,26 +1231,26 @@ private def rescueHistTables:List (List Mass):=[
 ![(4915:ℚ)/28,(49641:ℚ)/14,(153990:ℚ)/7,177489],
 ![(4915:ℚ)/28,(49641:ℚ)/14,(153990:ℚ)/7,(7207512:ℚ)/41],
 ![(4915:ℚ)/28,(49641:ℚ)/14,(153990:ℚ)/7,(7207512:ℚ)/41]]]
-private def rescueHistTable(rect:Fin 4):List Mass:=rescueHistTables.getD rect.val []
-private theorem rescueHist_zero(rect:Fin 4)(k:Fin 4):
-  history rect 0 k=(rescueHistTable rect).getD 0 (fun _=>0) k:=by
- fin_cases rect<;>fin_cases k<;>decide+kernel
-private theorem rescueHist_step(rect:Fin 4)(i:Fin 16)(k:Fin 4):
+private def u7t(fuK:Fin 4):List kBv:=u7u.getD fuK.val []
+private theorem u7w(fuK:Fin 4)(k:Fin 4):
+  history fuK 0 k=(u7t fuK).getD 0 (fun _=>0) k:=by
+ fin_cases fuK<;>fin_cases k<;>decide+kernel
+private theorem u7v(fuK:Fin 4)(i:Fin 16)(k:Fin 4):
   let j:Fin 17:=⟨i.val+1,by have:=i.isLt;omega⟩
-  min ((rescueHistTable rect).getD i.val (fun _=>0) k)
-    ((K1_14_2_2_4.pairCap (primeShape rect) (FarSummitRescueSource.bank rect j).shape k:ℚ) /
-     (FarSummitRescueSource.reserve j+1)) =
-   (rescueHistTable rect).getD (i.val+1) (fun _=>0) k:=by
- fin_cases rect<;>fin_cases i<;>fin_cases k<;>decide+kernel
-private theorem history_eq_table(rect:Fin 4){i:ℕ}(hi:i<17)(k:Fin 4):
-  history rect i k=(rescueHistTable rect).getD i (fun _=>0) k:=by
+  min ((u7t fuK).getD i.val (fun _=>0) k)
+    ((lNt.lNC (uZ3 fuK) (uYU.dQK fuK j).shape k:ℚ) /
+     (uYU.aK5 j+1)) =
+   (u7t fuK).getD (i.val+1) (fun _=>0) k:=by
+ fin_cases fuK<;>fin_cases i<;>fin_cases k<;>decide+kernel
+private theorem u61(fuK:Fin 4){i:ℕ}(hi:i<17)(k:Fin 4):
+  history fuK i k=(u7t fuK).getD i (fun _=>0) k:=by
  induction i with
- | zero=>exact rescueHist_zero rect k
+ | zero=>exact u7w fuK k
  | succ i ih=>
   simp only[history,dite_eq_left hi]
   rw[ih (by omega)]
-  exact rescueHist_step rect ⟨i,by omega⟩ k
-private def seedRunTables:List (List Mass):=[
+  exact u7v fuK ⟨i,by omega⟩ k
+private def u7F:List (List kBv):=[
 [![0,0,0,0],
 ![24295,565,150,0],
 ![24453,578,154,0],
@@ -1334,146 +1323,146 @@ private def seedRunTables:List (List Mass):=[
 ![92404,3975,1058,0],
 ![92404,3975,1058,0],
 ![550000,3975,1058,0]]]
-private def seedRunTable(rect:Fin 4):List Mass:=seedRunTables.getD rect.val []
-private theorem seedRun_zero(rect:Fin 4)(k:Fin 4):
-  (seedRunTable rect).getD 0 (fun _=>0) k=0:=by
- fin_cases rect<;>fin_cases k<;>decide+kernel
-private theorem seedRun_step(rect:Fin 4)(i:Fin 17)(k:Fin 4):
-  max ((seedRunTable rect).getD i.val (fun _=>0) k) (cutWeight rect 0 i.val k) =
-   (seedRunTable rect).getD (i.val+1) (fun _=>0) k:=by
- fin_cases rect<;>fin_cases i<;>fin_cases k<;>decide+kernel
-private theorem seedRun_len(rect:Fin 4):(seedRunTable rect).length=18:=by
- fin_cases rect<;>decide
-private def seedLimitVals:List ℚ:=[(75994875443:ℚ)/540,(196121624131:ℚ)/1260,(2226870653205959:ℚ)/9849840,(10930090329343:ℚ)/60060]
-private def seedLimitVal(rect:Fin 4):ℚ:=seedLimitVals.getD rect.val 0
-private theorem seedLimit_eq_val(rect:Fin 4):seedLimit rect=seedLimitVal rect:=by
- have hR:∀i≤17, ∀k,P1_7_4.running (cutWeight rect 0) i k=(seedRunTable rect).getD i (fun _=>0) k:=by
+private def u7E(fuK:Fin 4):List kBv:=u7F.getD fuK.val []
+private theorem u7I(fuK:Fin 4)(k:Fin 4):
+  (u7E fuK).getD 0 (fun _=>0) k=0:=by
+ fin_cases fuK<;>fin_cases k<;>decide+kernel
+private theorem u7H(fuK:Fin 4)(i:Fin 17)(k:Fin 4):
+  max ((u7E fuK).getD i.val (fun _=>0) k) (d49 fuK 0 i.val k) =
+   (u7E fuK).getD (i.val+1) (fun _=>0) k:=by
+ fin_cases fuK<;>fin_cases i<;>fin_cases k<;>decide+kernel
+private theorem u7G(fuK:Fin 4):(u7E fuK).length=18:=by
+ fin_cases fuK<;>decide
+private def u7C:List ℚ:=[(75994875443:ℚ)/540,(196121624131:ℚ)/1260,(2226870653205959:ℚ)/9849840,(10930090329343:ℚ)/60060]
+private def u7B(fuK:Fin 4):ℚ:=u7C.getD fuK.val 0
+private theorem u7D(fuK:Fin 4):uYE fuK=u7B fuK:=by
+ have hR:∀i≤17, ∀k,mrB.running (d49 fuK 0) i k=(u7E fuK).getD i (fun _=>0) k:=by
   intro i hi k
-  have hlen:=seedRun_len rect
-  exact running_eq_table (cutWeight rect 0) (seedRunTable rect) (seedRun_zero rect)
-   (fun j hj=>seedRun_step rect ⟨j,by omega⟩) i (by omega) k
- have hbill:=weightedBill_eq_of_tables 17 (cutWeight rect 0) (history rect)
-  (seedRunTable rect) (rescueHistTable rect) hR (fun i hi k=>history_eq_table rect hi k)
- change weightedBill 17 (cutWeight rect 0) (history rect)=seedLimitVal rect
+  have hlen:=u7G fuK
+  exact u7z (d49 fuK 0) (u7E fuK) (u7I fuK)
+   (fun j hj=>u7H fuK ⟨j,by omega⟩) i (by omega) k
+ have hbill:=u7N 17 (d49 fuK 0) (history fuK)
+  (u7E fuK) (u7t fuK) hR (fun i hi k=>u61 fuK hi k)
+ change mty 17 (d49 fuK 0) (history fuK)=u7B fuK
  rw[hbill]
- fin_cases rect<;>decide+kernel
-private theorem checked_rates(rect:Fin 4)(i:Fin 17):
-  p+1≤81*degreeRate rect i.val ∧
-  min (seedLimit rect) (dotQ (cutWeight rect 0 i.val) (history rect i.val))≤(degreeRate rect i.val:ℚ) ∧
-  heightCheckNat (degreeRate rect i.val) (heightRate rect i.val)=true:=by
- have hhist:dotQ (cutWeight rect 0 i.val) (history rect i.val) =
-   dotQ (cutWeight rect 0 i.val) ((rescueHistTable rect).getD i.val (fun _=>0)):=by
-  unfold dotQ
+ fin_cases fuK<;>decide+kernel
+private theorem uWH(fuK:Fin 4)(i:Fin 17):
+  p+1≤81*uWX fuK i.val ∧
+  min (uYE fuK) (msc (d49 fuK 0 i.val) (history fuK i.val))≤(uWX fuK i.val:ℚ) ∧
+  uXf (uWX fuK i.val) (uXg fuK i.val)=true:=by
+ have hhist:msc (d49 fuK 0 i.val) (history fuK i.val) =
+   msc (d49 fuK 0 i.val) ((u7t fuK).getD i.val (fun _=>0)):=by
+  unfold msc
   refine sum_congr rfl fun k _=> ?_
-  rw[history_eq_table rect i.isLt k]
- rw[seedLimit_eq_val rect,hhist]
- fin_cases rect<;>fin_cases i<;>decide+kernel
-theorem rate_spec(rect:Fin 4){i:ℕ}(hi:i<17):
-  RateOK (degreeRate rect i) (heightRate rect i) ∧
-   min (seedLimit rect) (dotQ (cutWeight rect 0 i) (history rect i))≤degreeRate rect i:=by
- obtain⟨base,degree,height⟩:=checked_rates rect ⟨i,hi⟩
- have hbase:((p+1:ℕ):ℚ)/81≤(degreeRate rect i:ℚ):=by
+  rw[u61 fuK i.isLt k]
+ rw[u7D fuK,hhist]
+ fin_cases fuK<;>fin_cases i<;>decide+kernel
+theorem uYz(fuK:Fin 4){i:ℕ}(hi:i<17):
+  uWv (uWX fuK i) (uXg fuK i) ∧
+   min (uYE fuK) (msc (d49 fuK 0 i) (history fuK i))≤uWX fuK i:=by
+ obtain⟨base,degree,height⟩:=uWH fuK ⟨i,hi⟩
+ have hbase:((p+1:ℕ):ℚ)/81≤(uWX fuK i:ℚ):=by
   rw[div_le_iff₀ (by norm_num:(0:ℚ)<81)]
-  have hq:((p+1:ℕ):ℚ)≤((81*degreeRate rect i:ℕ):ℚ):=by exact_mod_cast base
+  have hq:((p+1:ℕ):ℚ)≤((81*uWX fuK i:ℕ):ℚ):=by exact_mod_cast base
   push_cast at hq ⊢;linarith
- exact⟨⟨hbase,Nat.cast_nonneg _,fun g hp hg=>height_of_checkNat _ _ height g hp hg⟩,degree⟩
-def lambda:ℚ:=((262144:ℚ)/178286)*endpointDegree
-def mu:ℚ:=((262144-endpointDegree:ℕ):ℚ)/(178286-endpointDegree:ℕ)
-def rankB(rect:Fin 4):ℕ:=initialCap rect 2+2
-def rankJ(rect:Fin 4):ℕ:=initialCap rect 1+1
+ exact⟨⟨hbase,Nat.cast_nonneg _,fun g hp hg=>uXi _ _ height g hp hg⟩,degree⟩
+def lambda:ℚ:=((262144:ℚ)/178276)*u6Y
+def mu:ℚ:=((262144-u6Y:ℕ):ℚ)/(178276-u6Y:ℕ)
+def uYp(fuK:Fin 4):ℕ:=uXq fuK 2+2
+def uYr(fuK:Fin 4):ℕ:=uXq fuK 1+1
 def tau:ℚ:=49/100
-def pivot(rect:Fin 4):ℚ:=min (47843/5) (tau*rankB rect)
-def rankWeight(rect:Fin 4):Mass:=
- ![0,4*lambda*rankB rect*tau+mu-4*lambda*pivot rect,
-  4*lambda*rankJ rect*(1-tau)+rankB rect,0]
-def rankRound(rect:Fin 4):ℚ:=
- rankWeight rect 1+2*rankWeight rect 2+2*lambda*pivot rect^2+1
-def lossWeight(rect:Fin 4)(i:ℕ):Mass:=
- fun k=>(degreeRate rect i:ℚ)*cutWeight rect 0 i k+(heightRate rect i:ℚ)*cutWeight rect 1 i k
-def lossLimit(rect:Fin 4):ℚ:=
- weightedBill 18 (beforeCuts (rankWeight rect) (lossWeight rect))
-  (beforeCuts (initialMass rect) (history rect))+seedLimit rect+rankRound rect
-def rescueFee(rect:Fin 4):ℕ:=
- (lossLimit rect).ceil.toNat+(pointLimit rect).ceil.toNat+initialSeedLimit rect+initialCap rect 0
-private def lossRunTables:List (List Mass):=[
+def pivot(fuK:Fin 4):ℚ:=min (47843/5) (tau*uYp fuK)
+def uYu(fuK:Fin 4):kBv:=
+ ![0,4*lambda*uYp fuK*tau+mu-4*lambda*pivot fuK,
+  4*lambda*uYr fuK*(1-tau)+uYp fuK,0]
+def uYt(fuK:Fin 4):ℚ:=
+ uYu fuK 1+2*uYu fuK 2+2*lambda*pivot fuK^2+1
+def uXK(fuK:Fin 4)(i:ℕ):kBv:=
+ fun k=>(uWX fuK i:ℚ)*d49 fuK 0 i k+(uXg fuK i:ℚ)*d49 fuK 1 i k
+def uXI(fuK:Fin 4):ℚ:=
+ mty 18 (uWB (uYu fuK) (uXK fuK))
+  (uWB (uXr fuK) (history fuK))+uYE fuK+uYt fuK
+def u7s(fuK:Fin 4):ℕ:=
+ (uXI fuK).ceil.toNat+(uYl fuK).ceil.toNat+uXs fuK+uXq fuK 0
+private def u64:List (List kBv):=[
 [![0,0,0,0],
-![0,(rankWeight 0 1),(rankWeight 0 2),0],
-![2112877186035,168546069255,13045135950,737246700],
-![2112877186035,171528585520,13224739682,767656428],
-![2112877186035,178809857868,13224739682,767656428],
-![2586190686156,198473464878,13683548604,780228964],
-![4211914323364,265983192684,16360397900,798212800],
-![5278975034844,308583719738,22360501632,954871232],
-![5278975034844,1305243967892,22360501632,2620454937],
-![5278975034844,1305243967892,22360501632,2620454937],
-![12621743185336,1798979072602,22360501632,2620454937],
-![12621743185336,1798979072602,22360501632,2620454937],
-![41269395273444,1798979072602,43592286410,2620454937],
-![83617545703176,1798979072602,77728107456,2620454937],
-![83617545703176,1798979072602,77728107456,3375077670],
-![83617545703176,1798979072602,108608381351,3447961625],
-![83617545703176,1798979072602,135834075510,3447961694],
-![83617545703176,1798979072602,135834075510,3447961694],
-![83620672850000,1915018225619,135834075510,3447961694]],
+![0,(uYu 0 1),(uYu 0 2),0],
+![2112877186035,168565432370,13045135950,737366250],
+![2112877186035,171548392450,13224739682,767781168],
+![2112877186035,178832654460,13224739682,767781168],
+![2586190686156,198497384340,13683548604,780355522],
+![4211914323364,266016576957,16360397900,798342475],
+![5278975034844,308620314774,22360501632,955026240],
+![5278975034844,1305449985752,22360501632,2620880302],
+![5278975034844,1305449985752,22360501632,2620880302],
+![12621743185336,1799262682496,22360501632,2620880302],
+![12621743185336,1799262682496,22360501632,2620880302],
+![41269395273444,1799262682496,43592286410,2620880302],
+![83617545703176,1799262682496,77728107456,2620880302],
+![83617545703176,1799262682496,77728107456,3375625600],
+![83617545703176,1799262682496,108608381351,3448521767],
+![83617545703176,1799262682496,135834075510,3448521767],
+![83617545703176,1799262682496,135834075510,3448521767],
+![83620672850000,1915261325619,135834075510,3448521767]],
 [![0,0,0,0],
-![0,(rankWeight 1 1),(rankWeight 1 2),0],
-![1893297533853,143384252896,14204703150,674335050],
-![1939027823696,144515610410,14854754992,679999782],
-![1939027823696,147245076325,14854754992,699786135],
-![2318681044185,165851092364,14962287318,710299586],
-![3456127205497,227944788283,16425121825,794701250],
-![4503583623840,263194424234,23281853952,913034080],
-![4503583623840,1033815176604,23281853952,2512533932],
-![4503583623840,1126347187692,23281853952,2512533932],
-![9380527256561,1624282664499,23281853952,2512533932],
-![9380527256561,1624282664499,23281853952,2595805037],
-![30260362388748,1624282664499,38979335235,2595805037],
-![62321792583680,1624282664499,70374764544,2595805037],
-![62321792583680,1624282664499,90411006745,2870254375],
-![62321792583680,1624282664499,127858568347,2908473211],
-![62321792583680,1624282664499,159449726308,2908473740],
-![62321792583680,1624282664499,159449726308,2908473740],
-![93751006800000,1784216451112,159449726308,2908473740]],
+![0,(uYu 1 1),(uYu 1 2),0],
+![1893297533853,143398827793,14204703150,674444400],
+![1939027823696,144530023544,14854754992,680110200],
+![1939027823696,147262171332,14854754992,699899670],
+![2318681044185,165868941929,14962287318,710414768],
+![3456127205497,227971926834,16425121825,794830225],
+![4503583623840,263223065364,23281853952,913182144],
+![4503583623840,1033976859048,23281853952,2512941704],
+![4503583623840,1126525202262,23281853952,2512941704],
+![9380527256561,1624538625252,23281853952,2512941704],
+![9380527256561,1624538625252,23281853952,2596226548],
+![30260362388748,1624538625252,38979335235,2596226548],
+![62321792583680,1624538625252,70374764544,2596226548],
+![62321792583680,1624538625252,90411006745,2870720665],
+![62321792583680,1624538625252,127858568347,2908945654],
+![62321792583680,1624538625252,159449726308,2908945654],
+![62321792583680,1624538625252,159449726308,2908945654],
+![93751006800000,1784430401112,159449726308,2908945654]],
 [![0,0,0,0],
-![0,(rankWeight 2 1),(rankWeight 2 2),0],
-![951552969055,152710625926,17353759735,1567001032],
-![951552969055,157995564979,18033799875,1682473870],
-![951552969055,165757058665,18033799890,1909006332],
-![1002913965771,183146553657,18033799988,2047223972],
-![1239195156456,237759634110,20840054214,2652556767],
-![1534108192560,290532661944,24809588350,3157805675],
-![1932366108060,417119589172,29566832364,4646749756],
-![2102364588544,574162666724,29566832364,4646749756],
-![5807227859456,696581813160,29742608316,4646749756],
-![5807227859456,696581813160,51860570970,4646749756],
-![6338766540093,697362902600,94028610936,4994285920],
-![11334807200644,1098245483125,94028610936,4994285985],
-![11334807200644,1098245483125,160415083200,4994285985],
-![11929228700841,1098245483125,160415083311,4994285985],
-![35947572461570,1894131013215,160415083311,4994285985],
-![35947572461570,1894131013215,196873837167,4994285985],
-![89193254150000,1894131013215,196873837167,4994285985]],
+![0,(uYu 2 1),(uYu 2 2),0],
+![951552969055,152724581608,17353759735,1567255546],
+![951552969055,158009960832,18033799875,1682747085],
+![951552969055,165772724910,18033799890,1909316250],
+![1002913965771,183165033639,18033799988,2047556268],
+![1239195156456,237785256306,20840054214,2652987666],
+![1534108192560,290564381904,24809588350,3158318650],
+![1932366108060,417168917562,29566832364,4647504522],
+![2102364588544,574245377882,29566832364,4647504522],
+![5807227859456,696676364072,29742608316,4647504522],
+![5807227859456,696676364072,51860570970,4647504522],
+![6338766540093,697417584926,94028610936,4995097072],
+![11334807200644,1098381656601,94028610936,4995097072],
+![11334807200644,1098381656601,160415083200,4995097072],
+![11929228700841,1098381656601,160415083311,4995097072],
+![35947572461570,1894361897890,160415083311,4995097072],
+![35947572461570,1894361897890,196873837167,4995097072],
+![89193254150000,1894361897890,196873837167,4995097072]],
 [![0,0,0,0],
-![0,(rankWeight 3 1),(rankWeight 3 2),0],
-![722988806284,120938646981,9004344150,1083804600],
-![729690682032,122919724476,9219161952,1115839032],
-![729690682032,122919724476,9219161952,1115839032],
-![825286392700,131141493769,9692652200,1115839134],
-![974695756894,161829847101,10215712850,1300272925],
-![1312138481112,196381515594,14068496064,1544629632],
-![1642219622264,261328895084,14068496064,1790661571],
-![1642219622264,261328895084,14068496064,1790661571],
-![1888749793449,301560909569,14434619193,1895037701],
-![2682942729620,316844135578,21446775628,1895037934],
-![3890633529718,450330069398,29080073390,2554128290],
-![4894039461822,489220330241,35026556088,2554128290],
-![13285854924672,726077427962,159295517410,2554128290],
-![13784807127120,796139318774,160740362568,2554128290],
-![18751010179304,989079469722,214693831108,2554128290],
-![18751010179304,989079469722,214693831108,2554128290],
-![106124715400000,1685257424636,214693831108,2554128290]]]
-private def lossRunTable(rect:Fin 4):List Mass:=lossRunTables.getD rect.val []
-private def pointRunTables:List (List Mass):=[
+![0,(uYu 3 1),(uYu 3 2),0],
+![722988806284,120952774593,9004344150,1083980550],
+![729690682032,122934058740,9219161952,1116020136],
+![729690682032,122934058740,9219161952,1116020136],
+![825286392700,131156910907,9692652200,1116020202],
+![974695756894,161850000380,10215712850,1300484150],
+![1312138481112,196404914634,14068496064,1544880512],
+![1642219622264,261362850408,14068496064,1790952458],
+![1642219622264,261362850408,14068496064,1790952458],
+![1888749793449,301601175087,14434619193,1895345427],
+![2682942729620,316882617388,21446775628,1895345548],
+![3890633529718,450385536875,29080073390,2554542875],
+![4894039461822,489278309981,35026556088,2554543008],
+![13285854924672,726098379002,159295517410,2554543008],
+![13784807127120,796170777204,160740362568,2554543008],
+![18751010179304,989109039002,214693831108,2554543008],
+![18751010179304,989109039002,214693831108,2554543008],
+![106124715400000,1685444974636,214693831108,2554543008]]]
+private def u63(fuK:Fin 4):List kBv:=u64.getD fuK.val []
+private def u7m:List (List kBv):=[
 [![0,0,0,0],
 ![0,0,24295,715],
 ![0,0,24453,732],
@@ -1546,267 +1535,265 @@ private def pointRunTables:List (List Mass):=[
 ![0,0,92404,5033],
 ![0,0,92404,5033],
 ![0,0,550000,5033]]]
-private def pointRunTable(rect:Fin 4):List Mass:=pointRunTables.getD rect.val []
-private theorem lossRun_zero(rect:Fin 4)(k:Fin 4):
-  (lossRunTable rect).getD 0 (fun _=>0) k=0:=by
- fin_cases rect<;>fin_cases k<;>decide+kernel
-private theorem lossRun_step(rect:Fin 4)(i:Fin 18)(k:Fin 4):
-  max ((lossRunTable rect).getD i.val (fun _=>0) k)
-   (beforeCuts (rankWeight rect) (lossWeight rect) i.val k) =
-   (lossRunTable rect).getD (i.val+1) (fun _=>0) k:=by
- fin_cases rect<;>fin_cases i<;>fin_cases k<;>decide+kernel
-private theorem lossRun_len(rect:Fin 4):(lossRunTable rect).length=19:=by
- fin_cases rect<;>decide
-private theorem pointRun_zero(rect:Fin 4)(k:Fin 4):
-  (pointRunTable rect).getD 0 (fun _=>0) k=0:=by
- fin_cases rect<;>fin_cases k<;>decide+kernel
-private theorem pointRun_step(rect:Fin 4)(i:Fin 17)(k:Fin 4):
-  max ((pointRunTable rect).getD i.val (fun _=>0) k) (cutWeight rect 2 i.val k) =
-   (pointRunTable rect).getD (i.val+1) (fun _=>0) k:=by
- fin_cases rect<;>fin_cases i<;>fin_cases k<;>decide+kernel
-private theorem pointRun_len(rect:Fin 4):(pointRunTable rect).length=18:=by
- fin_cases rect<;>decide
-private theorem lossLimit_eq_fast(rect:Fin 4):
-  lossLimit rect =
+private def u7l(fuK:Fin 4):List kBv:=u7m.getD fuK.val []
+private theorem u67(fuK:Fin 4)(k:Fin 4):
+  (u63 fuK).getD 0 (fun _=>0) k=0:=by
+ fin_cases fuK<;>fin_cases k<;>decide+kernel
+private theorem u66(fuK:Fin 4)(i:Fin 18)(k:Fin 4):
+  max ((u63 fuK).getD i.val (fun _=>0) k)
+   (uWB (uYu fuK) (uXK fuK) i.val k) =
+   (u63 fuK).getD (i.val+1) (fun _=>0) k:=by
+ fin_cases fuK<;>fin_cases i<;>fin_cases k<;>decide+kernel
+private theorem u65(fuK:Fin 4):(u63 fuK).length=19:=by
+ fin_cases fuK<;>decide
+private theorem u7p(fuK:Fin 4)(k:Fin 4):
+  (u7l fuK).getD 0 (fun _=>0) k=0:=by
+ fin_cases fuK<;>fin_cases k<;>decide+kernel
+private theorem u7o(fuK:Fin 4)(i:Fin 17)(k:Fin 4):
+  max ((u7l fuK).getD i.val (fun _=>0) k) (d49 fuK 2 i.val k) =
+   (u7l fuK).getD (i.val+1) (fun _=>0) k:=by
+ fin_cases fuK<;>fin_cases i<;>fin_cases k<;>decide+kernel
+private theorem u7n(fuK:Fin 4):(u7l fuK).length=18:=by
+ fin_cases fuK<;>decide
+private theorem u62(fuK:Fin 4):
+  uXI fuK =
    (∑i∈range 18,
-    dotQ (fun k=>(lossRunTable rect).getD (i+1) (fun _=>0) k-(lossRunTable rect).getD i (fun _=>0) k)
-     (((initialMass rect) :: rescueHistTable rect).getD i (fun _=>0))) +
-   seedLimitVal rect+rankRound rect:=by
- unfold lossLimit
+    msc (fun k=>(u63 fuK).getD (i+1) (fun _=>0) k-(u63 fuK).getD i (fun _=>0) k)
+     (((uXr fuK) :: u7t fuK).getD i (fun _=>0))) +
+   u7B fuK+uYt fuK:=by
+ unfold uXI
  have hR:∀i≤18, ∀k,
-   P1_7_4.running (beforeCuts (rankWeight rect) (lossWeight rect)) i k =
-    (lossRunTable rect).getD i (fun _=>0) k:=by
+   mrB.running (uWB (uYu fuK) (uXK fuK)) i k =
+    (u63 fuK).getD i (fun _=>0) k:=by
   intro i hi k
-  have hlen:=lossRun_len rect
-  exact running_eq_table _ (lossRunTable rect) (lossRun_zero rect)
-   (fun j hj=>lossRun_step rect ⟨j,by omega⟩) i (by omega) k
+  have hlen:=u65 fuK
+  exact u7z _ (u63 fuK) (u67 fuK)
+   (fun j hj=>u66 fuK ⟨j,by omega⟩) i (by omega) k
  have hH:∀i<18, ∀k,
-   beforeCuts (initialMass rect) (history rect) i k =
-    ((initialMass rect) :: rescueHistTable rect).getD i (fun _=>0) k:=by
+   uWB (uXr fuK) (history fuK) i k =
+    ((uXr fuK) :: u7t fuK).getD i (fun _=>0) k:=by
   intro i hi k
   cases i with
   | zero=>rfl
-  | succ j=>exact history_eq_table rect (by omega) k
- rw[weightedBill_eq_of_tables 18 _ _ (lossRunTable rect) ((initialMass rect) :: rescueHistTable rect) hR hH,
-   seedLimit_eq_val rect]
-private theorem pointLimit_eq_fast(rect:Fin 4):
-  pointLimit rect =
+  | succ j=>exact u61 fuK (by omega) k
+ rw[u7N 18 _ _ (u63 fuK) ((uXr fuK) :: u7t fuK) hR hH,
+   u7D fuK]
+private theorem u7k(fuK:Fin 4):
+  uYl fuK =
    ∑i∈range 17,
-    dotQ (fun k=>(pointRunTable rect).getD (i+1) (fun _=>0) k-(pointRunTable rect).getD i (fun _=>0) k)
-     (initialMass rect):=by
- unfold pointLimit weightedBill
+    msc (fun k=>(u7l fuK).getD (i+1) (fun _=>0) k-(u7l fuK).getD i (fun _=>0) k)
+     (uXr fuK):=by
+ unfold uYl mty
  have hR:∀i≤17, ∀k,
-   P1_7_4.running (cutWeight rect 2) i k=(pointRunTable rect).getD i (fun _=>0) k:=by
+   mrB.running (d49 fuK 2) i k=(u7l fuK).getD i (fun _=>0) k:=by
   intro i hi k
-  have hlen:=pointRun_len rect
-  exact running_eq_table _ (pointRunTable rect) (pointRun_zero rect)
-   (fun j hj=>pointRun_step rect ⟨j,by omega⟩) i (by omega) k
+  have hlen:=u7n fuK
+  exact u7z _ (u7l fuK) (u7p fuK)
+   (fun j hj=>u7o fuK ⟨j,by omega⟩) i (by omega) k
  refine sum_congr rfl fun i hi=> ?_
  have hlt:i<17:=mem_range.mp hi
- unfold dotQ
+ unfold msc
  refine sum_congr rfl fun k _=> ?_
  dsimp only
  rw[hR (i+1) (by omega) k,hR i (by omega) k]
-theorem rescue_fee_bound(rect:Fin 4):rescueFee rect≤41000000000000000:=by
- unfold rescueFee
- rw[lossLimit_eq_fast rect,pointLimit_eq_fast rect]
- fin_cases rect<;>decide+kernel
-theorem rank_guard(rect:Fin 4):
-  rankB rect<p∧0≤rankWeight rect 1∧0≤rankWeight rect 2:=by
- fin_cases rect<;>decide+kernel
-end Lower6960.FarSummitRescueGeometry
+theorem u7x(fuK:Fin 4):u7s fuK≤41000000000000000:=by
+ unfold u7s
+ rw[u62 fuK,u7k fuK]
+ fin_cases fuK<;>decide+kernel
+theorem uYx(fuK:Fin 4):
+  uYp fuK<p∧0≤uYu fuK 1∧0≤uYu fuK 2:=by
+ fin_cases fuK<;>decide+kernel
+end fAU.uWp
 end
 end Z7000FarGeo0
 section Z7000FarGeo1
 set_option autoImplicit true
 section Merged_R6960RescueGeometryFee
 noncomputable section
-set_option maxHeartbeats 2200000
-set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
-namespace Lower6960.FarSummitRescueGeometry
+namespace fAU.uWp
 open Finset Polynomial
 open K1 (K p)
-open K1_14 (Jet jetAt)
-open K1_14_1 (PoleData CRTLift MarkResidues nodeL evaluated)
-open K1_14_2 (Ambient ODE)
-open K1_14_2_2 (mass mass_mono ODECaps)
-open K1_14_3 (Surface Parent)
-open P1_7_4 (ODEGuard Mass massQ dotQ dotQ_mono_mass massQ_mono dotQ_scale_add)
-open P1_7_4_3 (mix)
-open HighCore82268JointRank (fixed_fee_linear)
-open Lower6960.FarSummitRescueGeometry (persistentTotal persistentTop siteRatio density)
+open a6C (Jet gbv)
+open dZW (dZ0 dZR kbG d0b l4p)
+open dHs (dJB ODE)
+open lEQ (mass lFQ lEU)
+open lER (hEX Parent)
+open mrB (mrA kBv msM msc msd msN msh)
+open mrF (mix)
+open mrx (msv)
+open fAU.uWp (u7a u69 u7K density)
 open scoped Classical BigOperators
-def Initial.rankMarks{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
-  {G Q₀:Jet}{rect:Fin 4}(ini:Initial F G Q₀ rect):Finset K:=
- Γ.filter (fun γ=>∃J∈ini.rankExit,OnMark F J γ)
-theorem fixedFee_eq(B J:ℕ):
-  fixedFee B J=(mix B J (mu+2*lambda*(B-1:ℕ))
+def Initial.uYs{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
+  {G Q₀:Jet}{fuK:Fin 4}(ini:Initial F G Q₀ fuK):Finset K:=
+ Γ.filter (fun γ=>∃J∈ini.uYq,uWt F J γ)
+theorem uW2(B J:ℕ):
+  uW1 B J=(mix B J (mu+2*lambda*(B-1:ℕ))
    (min (mu+2*lambda*(B-1:ℕ)) (lambda*(2*J-1:ℕ)))).ceil.toNat+B^2:=by
- have he:2*density*(endpointDegree:ℚ)=2*lambda:=by unfold lambda density;ring
- have hl:density*(endpointDegree:ℚ)=lambda:=rfl
- have hm:siteRatio endpointDegree=mu:=rfl
- unfold fixedFee persistentTop persistentTotal
+ have he:2*density*(u6Y:ℚ)=2*lambda:=by unfold lambda density;ring
+ have hl:density*(u6Y:ℚ)=lambda:=rfl
+ have hm:u7K u6Y=mu:=rfl
+ unfold uW1 u69 u7a
  rw[he,hl,hm]
-theorem Initial.rank_count{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
-  {G Q₀:Jet}{rect:Fin 4}(ini:Initial F G Q₀ rect)(hi:M.E.natDegree≤11357):
-  (ini.rankMarks.card:ℚ)≤dotQ (rankWeight rect) (massQ ini.rankExit)+rankRound rect:=by
- let S:=ini.rankExit
+theorem Initial.uYv{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
+  {G Q₀:Jet}{fuK:Fin 4}(ini:Initial F G Q₀ fuK)(hi:M.E.natDegree≤11372):
+  (ini.uYs.card:ℚ)≤msc (uYu fuK) (msM ini.uYq)+uYt fuK:=by
+ let S:=ini.uYq
  let B:=max 2 (mass S 2)
  let J:=max 1 (min (mass S 1) B)
- obtain⟨E,caps,roots⟩:=ini.rank_ode
- have mass_cap (k:Fin 4):mass S k≤ initialCap rect k:=
-  (mass_mono (subset_union_left:S⊆ini.rankExit∪ini.parents) k).trans (ini.fits k)
+ obtain⟨E,bio,roots⟩:=ini.uYy
+ have mass_cap (k:Fin 4):mass S k≤uXq fuK k:=
+  (lFQ (subset_union_left:S⊆ini.uYq∪ini.parents) k).trans (ini.fits k)
  have hBm:B≤mass S 2+2:=max_le (by omega) (by omega)
  have hJm:J≤mass S 1+1:=max_le (by omega) ((min_le_left _ _).trans (by omega))
- have hB:B≤rankB rect:=hBm.trans (Nat.add_le_add_right (mass_cap 2) 2)
- have hJ:J≤rankJ rect:=hJm.trans (Nat.add_le_add_right (mass_cap 1) 1)
+ have hB:B≤uYp fuK:=hBm.trans (Nat.add_le_add_right (mass_cap 2) 2)
+ have hJ:J≤uYr fuK:=hJm.trans (Nat.add_le_add_right (mass_cap 1) 1)
  have hB2:2≤B:=le_max_left _ _
  have hJ1:1≤J:=le_max_left _ _
  have hJB:J≤B:=max_le (by omega) (min_le_right _ _)
  have degree:E.natDegree≤B:=by
   have top:E.coeff E.natDegree≠0:=by
    rw[Polynomial.coeff_natDegree]
-   exact Polynomial.leadingCoeff_ne_zero.mpr caps.1
+   exact Polynomial.leadingCoeff_ne_zero.mpr bio.1
   have hn:(E.coeff E.natDegree).coeff (E.coeff E.natDegree).natDegree≠0:=by
    rw[Polynomial.coeff_natDegree]
    exact Polynomial.leadingCoeff_ne_zero.mpr top
-  exact(Nat.le_add_left _ _).trans ((caps.2.2 _ _ hn).trans (le_max_right _ _))
- have ocaps:ODECaps E B J:=⟨caps.1,(le_min caps.2.1 degree).trans (le_max_right _ _),
-  fun j i hz=>(caps.2.2 j i hz).trans (le_max_right _ _)⟩
- obtain⟨small,cJ,cB⟩:=rank_guard rect
- have guard:ODEGuard B J:=⟨hB2,hJ1,hJB,hB.trans_lt small⟩
- have count:ini.rankMarks.card≤fixedFee B J:=
-  fixed_count F hi guard E ocaps (filter_subset _ _)
+  exact(Nat.le_add_left _ _).trans ((bio.2.2 _ _ hn).trans (le_max_right _ _))
+ have ocaps:lEU E B J:=⟨bio.1,(le_min bio.2.1 degree).trans (le_max_right _ _),
+  fun j i hz=>(bio.2.2 j i hz).trans (le_max_right _ _)⟩
+ obtain⟨small,cJ,cB⟩:=uYx fuK
+ have guard:mrA B J:=⟨hB2,hJ1,hJB,hB.trans_lt small⟩
+ have count:ini.uYs.card≤uW1 B J:=
+  uW8 F hi guard E ocaps (filter_subset _ _)
    (fun γ mem=>roots γ (mem_filter.mp mem).1 (mem_filter.mp mem).2)
- have lin:=fixed_fee_linear lambda mu tau (pivot rect) Kq Kq
+ have lin:=msv lambda mu tau (pivot fuK) Kq Kq
   Kq Kq hJB hB hJ
- have fee:(fixedFee B J:ℚ) ≤
-   rankWeight rect 1*J+rankWeight rect 2*B+2*lambda*pivot rect^2+1:=by
-  rw[fixedFee_eq]
+ have fee:(uW1 B J:ℚ) ≤
+   uYu fuK 1*J+uYu fuK 2*B+2*lambda*pivot fuK^2+1:=by
+  rw[uW2]
   exact lin
  have hJq:(J:ℚ)≤(mass S 1:ℚ)+1:=by exact_mod_cast hJm
  have hBq:(B:ℚ)≤(mass S 2:ℚ)+2:=by exact_mod_cast hBm
  have hjfee:=mul_le_mul_of_nonneg_left hJq cJ
  have hbfee:=mul_le_mul_of_nonneg_left hBq cB
- have hdot:dotQ (rankWeight rect) (massQ ini.rankExit) =
-   rankWeight rect 1*(mass S 1:ℚ)+rankWeight rect 2*(mass S 2:ℚ):=by
-  simp[dotQ,rankWeight,massQ,Fin.sum_univ_succ,S]
+ have hdot:msc (uYu fuK) (msM ini.uYq) =
+   uYu fuK 1*(mass S 1:ℚ)+uYu fuK 2*(mass S 2:ℚ):=by
+  simp[msc,uYu,msM,Fin.sum_univ_succ,S]
  refine(Nat.cast_le.mpr count).trans (fee.trans ?_)
- rw[hdot,rankRound]
+ rw[hdot,uYt]
  linarith only[hjfee,hbfee]
-private theorem card_round{a:ℕ}{q:ℚ}(bound:(a:ℚ)≤q):a≤q.ceil.toNat:=by
+private theorem uWG{a:ℕ}{q:ℚ}(bound:(a:ℚ)≤q):a≤q.ceil.toNat:=by
  have ceil_cast:(q.ceil:ℚ)≤(q.ceil.toNat:ℚ):=by exact_mod_cast Int.self_le_toNat q.ceil
  exact_mod_cast bound.trans (Rat.le_ceil.trans ceil_cast)
-theorem CutBooks.curve_bin_count{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
-  {D:PoleData M.E.natDegree}{Crt:CRTLift D}{G:Jet}{R:Run F Crt G}
-  (C:CutBooks R)(hiM:M.E.natDegree≤11357){i:ℕ}(hi:i<17):
-  ((curveMarks F (C.cover i)).card:ℚ)≤
-   dotQ (lossWeight R.rect i) (massQ (R.lost i))+((C.cover i).cost 0:ℚ):=by
- have global:((C.cover i).cost 0:ℚ)≤seedLimit R.rect:=
+theorem uWl.uWQ{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
+  {D:dZ0 M.E.natDegree}{Crt:dZR D}{G:Jet}{R:Run F Crt G}
+  (C:uWl R)(hiM:M.E.natDegree≤11372){i:ℕ}(hi:i<17):
+  ((uWP F (C.cover i)).card:ℚ)≤
+   msc (uXK R.fuK i) (msM (R.aJx i))+((C.cover i).cost 0:ℚ):=by
+ have global:((C.cover i).cost 0:ℚ)≤uYE R.fuK:=
   (single_le_sum (fun j _=>Nat.cast_nonneg (α:=ℚ) ((C.cover j).cost 0))
-   (mem_range.mpr hi)).trans C.seed_bill
- have localCap:((C.cover i).cost 0:ℚ)≤ dotQ (cutWeight R.rect 0 i) (history R.rect i):=
-  (C.costQ hi 0).trans (dotQ_mono_mass (fun _=>Nat.cast_nonneg _)
-   (fun k=>(massQ_mono sdiff_subset k).trans (R.live_history hi k)))
- have prime:(C.cover i).cost 0<p:=by exact_mod_cast global.trans_lt (seed_limit_small R.rect)
- obtain⟨ok,degree⟩:=rate_spec R.rect hi
- have count:=rated_curve_count F (curve_tariff F hiM) ok (C.cover i)
-  global ((min_le_min le_rfl localCap).trans degree) prime
+   (mem_range.mpr hi)).trans C.uYG
+ have jXL:((C.cover i).cost 0:ℚ)≤ msc (d49 R.fuK 0 i) (history R.fuK i):=
+  (C.uWO hi 0).trans (msd (fun _=>Nat.cast_nonneg _)
+   (fun k=>(msN sdiff_subset k).trans (R.uZS hi k)))
+ have prime:(C.cover i).cost 0<p:=by exact_mod_cast global.trans_lt (uYI R.fuK)
+ obtain⟨ok,degree⟩:=uYz R.fuK hi
+ have count:=uYA F (uWR F hiM) ok (C.cover i)
+  global ((min_le_min le_rfl jXL).trans degree) prime
  calc
-  _≤(degreeRate R.rect i:ℚ)*((C.cover i).cost 0:ℚ) +
-     (heightRate R.rect i:ℚ)*((C.cover i).cost 1:ℚ)+((C.cover i).cost 0:ℚ):=count
-  _≤(degreeRate R.rect i:ℚ)*dotQ (cutWeight R.rect 0 i) (massQ (R.lost i)) +
-     (heightRate R.rect i:ℚ)*dotQ (cutWeight R.rect 1 i) (massQ (R.lost i)) +
+  _≤(uWX R.fuK i:ℚ)*((C.cover i).cost 0:ℚ) +
+     (uXg R.fuK i:ℚ)*((C.cover i).cost 1:ℚ)+((C.cover i).cost 0:ℚ):=count
+  _≤(uWX R.fuK i:ℚ)*msc (d49 R.fuK 0 i) (msM (R.aJx i)) +
+     (uXg R.fuK i:ℚ)*msc (d49 R.fuK 1 i) (msM (R.aJx i)) +
      ((C.cover i).cost 0:ℚ):=
-   add_le_add (add_le_add (mul_le_mul_of_nonneg_left (C.costQ hi 0) (Nat.cast_nonneg _))
-    (mul_le_mul_of_nonneg_left (C.costQ hi 1) (Nat.cast_nonneg _))) le_rfl
-  _=_:=by rw[dotQ_scale_add];rfl
-def CutBooks.lossMarks{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
-  {D:PoleData M.E.natDegree}{Crt:CRTLift D}{G:Jet}{R:Run F Crt G}(C:CutBooks R):
-  Finset K:=R.initial.rankMarks ∪ (range 17).biUnion (fun i=>curveMarks F (C.cover i))
-theorem CutBooks.loss_count{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
-  {D:PoleData M.E.natDegree}{Crt:CRTLift D}{G:Jet}{R:Run F Crt G}
-  (C:CutBooks R)(hi:M.E.natDegree≤11357):C.lossMarks.card≤(lossLimit R.rect).ceil.toNat:=by
- apply card_round
- have cum:(C.lossMarks.card:ℚ)≤(R.initial.rankMarks.card:ℚ) +
-   ∑i∈range 17,((curveMarks F (C.cover i)).card:ℚ):=by
-  exact_mod_cast (show C.lossMarks.card≤R.initial.rankMarks.card +
-   ∑i∈range 17,(curveMarks F (C.cover i)).card from
+   add_le_add (add_le_add (mul_le_mul_of_nonneg_left (C.uWO hi 0) (Nat.cast_nonneg _))
+    (mul_le_mul_of_nonneg_left (C.uWO hi 1) (Nat.cast_nonneg _))) le_rfl
+  _=_:=by rw[msh];rfl
+def uWl.uXJ{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
+  {D:dZ0 M.E.natDegree}{Crt:dZR D}{G:Jet}{R:Run F Crt G}(C:uWl R):
+  Finset K:=R.initial.uYs ∪ (range 17).biUnion (fun i=>uWP F (C.cover i))
+theorem uWl.uXL{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
+  {D:dZ0 M.E.natDegree}{Crt:dZR D}{G:Jet}{R:Run F Crt G}
+  (C:uWl R)(hi:M.E.natDegree≤11372):C.uXJ.card≤(uXI R.fuK).ceil.toNat:=by
+ apply uWG
+ have cum:(C.uXJ.card:ℚ)≤(R.initial.uYs.card:ℚ) +
+   ∑i∈range 17,((uWP F (C.cover i)).card:ℚ):=by
+  exact_mod_cast (show C.uXJ.card≤R.initial.uYs.card +
+   ∑i∈range 17,(uWP F (C.cover i)).card from
     (card_union_le _ _).trans (Nat.add_le_add_left card_biUnion_le _))
- have sum_cuts:=sum_le_sum (fun _ mem=>C.curve_bin_count hi (mem_range.mp mem))
+ have sum_cuts:=sum_le_sum (fun _ mem=>C.uWQ hi (mem_range.mp mem))
   (s:=range 17)
  rw[sum_add_distrib] at sum_cuts
- have both:=add_le_add (R.initial.rank_count hi) sum_cuts
- have joint:=R.joint_bill (rankWeight R.rect) (lossWeight R.rect)
- have seed:=C.seed_bill
+ have both:=add_le_add (R.initial.uYv hi) sum_cuts
+ have joint:=R.uXB (uYu R.fuK) (uXK R.fuK)
+ have seed:=C.uYG
  have total:=cum.trans both
- unfold lossLimit
+ unfold uXI
  linarith only[total,joint,seed]
-def CutBooks.paid{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
-  {D:PoleData M.E.natDegree}{Crt:CRTLift D}{G:Jet}{R:Run F Crt G}(C:CutBooks R):
-  Finset K:=((C.lossMarks ∪ C.pointMarks) ∪ R.initial.seedMarks) ∪ R.initial.ordinateMarks
-theorem CutBooks.paid_count{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
-  {D:PoleData M.E.natDegree}{Crt:CRTLift D}{G:Jet}{R:Run F Crt G}
-  (C:CutBooks R)(hi:M.E.natDegree≤11357):C.paid.card≤rescueFee R.rect:=by
- have h1:=card_union_le ((C.lossMarks∪C.pointMarks)∪R.initial.seedMarks) R.initial.ordinateMarks
- have h2:=card_union_le (C.lossMarks∪C.pointMarks) R.initial.seedMarks
- have h3:=card_union_le C.lossMarks C.pointMarks
- have rate:=C.loss_count hi
- have points:=card_round C.point_bill
- have seeds:=R.initial.seed_count
- have ordinates:=R.initial.ordinate_count
- unfold rescueFee CutBooks.paid
+def uWl.aKV{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
+  {D:dZ0 M.E.natDegree}{Crt:dZR D}{G:Jet}{R:Run F Crt G}(C:uWl R):
+  Finset K:=((C.uXJ ∪ C.uYm) ∪ R.initial.uYF) ∪ R.initial.uYg
+theorem uWl.uYj{u deleted}{M:Model u deleted} {Γ}{F:Family M Γ}
+  {D:dZ0 M.E.natDegree}{Crt:dZR D}{G:Jet}{R:Run F Crt G}
+  (C:uWl R)(hi:M.E.natDegree≤11372):C.aKV.card≤u7s R.fuK:=by
+ have h1:=card_union_le ((C.uXJ∪C.uYm)∪R.initial.uYF) R.initial.uYg
+ have h2:=card_union_le (C.uXJ∪C.uYm) R.initial.uYF
+ have h3:=card_union_le C.uXJ C.uYm
+ have rate:=C.uXL hi
+ have points:=uWG C.uYn
+ have dGM:=R.initial.lF9
+ have uYi:=R.initial.uZ0
+ unfold u7s uWl.aKV
  omega
-theorem exceptional_prefix{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)
-  {D:PoleData M.E.natDegree}(Crt:CRTLift D)
-  (lo:5567≤M.E.natDegree)(hi:M.E.natDegree≤11357)
-  (noPole:∀j i,(D.block j).eval (nodeL i)≠0)
-  (residues:∀γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
-  {G:Jet}(common:PrefixRows.Common
-   (evaluated Crt (word M) FarSummitHelperSource.helperBank.shape (FarSummitHelperSource.helperCutoff M.E.natDegree)) G):
-  ∃(paid:Finset K) (S:Finset Surface),
-   paid.card≤41000000000000000 ∧
-   (∀q∈S,Parent q∧SurfacePass Crt (word M) q) ∧
-   ∀γ∈Γ,jetAt G (M.label γ) (F.scalar γ)=0→γ∈paid∨ ∃q∈S,OnSurface F q γ:=by
+theorem uWZ{u deleted}{M:Model u deleted} {Γ}(F:Family M Γ)
+  {D:dZ0 M.E.natDegree}(Crt:dZR D)
+  (lo:5589≤M.E.natDegree)(hi:M.E.natDegree≤11372)
+  (noPole:∀j i,(D.block j).eval (d0b i)≠0)
+  (residues:∀γ∈Γ,kbG D (M.label γ) (F.scalar γ))
+  {G:Jet}(common:mI2.Common
+   (l4p Crt (word M) uWn.mJa.shape (uWn.uXj M.E.natDegree)) G):
+  ∃(aKV:Finset K) (S:Finset hEX),
+   aKV.card≤41000000000000000 ∧
+   (∀q∈S,Parent q∧uWy Crt (word M) q) ∧
+   ∀γ∈Γ,gbv G (M.label γ) (F.scalar γ)=0→γ∈aKV∨ ∃q∈S,uWu F q γ:=by
  classical
- by_cases small:K1_14_2_2_2_1.jetDegree G≤1∧K1_14_2_2_2_1.seedDegree G≤19
- · let T:=Γ.filter (fun γ=>jetAt G (M.label γ) (F.scalar γ)=0)
+ by_cases small:lNM.jetDegree G≤1∧lNM.a8L G≤19
+ · let T:=Γ.filter (fun γ=>gbv G (M.label γ) (F.scalar γ)=0)
    have sub:T⊆Γ:=Finset.filter_subset _ _
-   have words:RetainedShortening.Word 178286 142428 M.word F.scalar T:=by
+   have words:mEc.Word 178276 142443 M.word F.scalar T:=by
     refine⟨F.distinct.mono sub,?_,?_⟩
     · intro γ hγ
-      rcases (F.mark γ (sub hγ)).scalar_degree with zero|degree
+      rcases (F.aqL γ (sub hγ)).ggZ with zero|degree
       · simp[zero]
-      · change ((F.scalar γ).natDegree:ℤ)≤131071+M.overhead at degree
-        unfold P1.ModelAt.overhead at degree
+      · change ((F.scalar γ).natDegree:ℤ)≤131071+M.gfZ at degree
+        unfold P1.lGq.gfZ at degree
         omega
     · intro γ hγ
-      let mark:=F.mark γ (sub hγ)
-      exact⟨mark.bad.support,mark.bad.agreement,mark.scalar_hits⟩
-   have ng:=(FarSummitHelperSource.helper_common_caps Crt (word M) lo (by omega)
+      let aqL:=F.aqL γ (sub hγ)
+      exact⟨aqL.bad.support,aqL.bad.lGs,aqL.gg0⟩
+   have ng:=(uWn.uZG Crt (word M) lo (by omega)
     common.1 common.2.2.1 common.2.1 common.2.2.2).1
-   have priced:=Lower6960.ShortOde.pivot_jet_count (a:=178286) (d:=142428) (u:=19)
-    Dp Dp Dp words M.label (label_injective M) small.1 ng small.2
+   have hEN:=fAU.lB0.u7h (a:=178276) (d:=142443) (u:=19)
+    Dp Dp Dp words M.label (uhR M) small.1 ng small.2
     (fun _ hγ=>(Finset.mem_filter.mp hγ).2)
-   refine⟨T,∅,priced.trans Lower6960.ShortOde.pivot_price,?_,?_⟩
+   refine⟨T,∅,hEN.trans fAU.lB0.u7i,?_,?_⟩
    · simp
    · intro γ hγ zero
      exact Or.inl (Finset.mem_filter.mpr ⟨hγ,zero⟩)
- obtain⟨R,C,S,geom,cover⟩:=inventory F Crt lo (by omega) noPole residues common small
- refine⟨C.paid,S,(C.paid_count (by omega)).trans (rescue_fee_bound R.rect),geom,?_⟩
+ obtain⟨R,C,S,geom,cover⟩:=uZQ F Crt lo (by omega) noPole residues common small
+ refine⟨C.aKV,S,(C.uYj (by omega)).trans (u7x R.fuK),geom,?_⟩
  intro γ hγ zero
- rcases cover γ hγ zero with seed | ordinate | rank | point | ⟨i,hi,curve,mem,on⟩ | retained
+ rcases cover γ hγ zero with seed | ordinate | rank | point | ⟨i,hi,curve,mem,on⟩ | alf
  · exact Or.inl (mem_union_left _ (mem_union_right _ seed))
  · exact Or.inl (mem_union_right _ ordinate)
  · exact Or.inl (mem_union_left _ (mem_union_left _ (mem_union_left _
     (mem_union_left _ (mem_filter.mpr ⟨hγ,rank⟩)))))
  · exact Or.inl (mem_union_left _ (mem_union_left _ (mem_union_right _ point)))
- · have cuts:γ∈(range 17).biUnion (fun i=>curveMarks F (C.cover i)):=
-    mem_biUnion.mpr ⟨i,mem_range.mpr hi,mem_curveMarks (F:=F) hγ mem on⟩
+ · have cuts:γ∈(range 17).biUnion (fun i=>uWP F (C.cover i)):=
+    mem_biUnion.mpr ⟨i,mem_range.mpr hi,uX6 (F:=F) hγ mem on⟩
    exact Or.inl (mem_union_left _ (mem_union_left _ (mem_union_left _ (mem_union_right _ cuts))))
- · exact Or.inr retained
-end Lower6960.FarSummitRescueGeometry
+ · exact Or.inr alf
+end fAU.uWp
 end
 end Merged_R6960RescueGeometryFee
 end Z7000FarGeo1

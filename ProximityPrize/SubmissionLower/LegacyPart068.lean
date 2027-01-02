@@ -5,13 +5,13 @@ set_option linter.all false
 set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
-namespace CurveRRConst7000
+namespace ge3
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators Classical Polynomial
-open CurveRR7000 SurfaceInter7000 IsDedekindDomain
-section PlaceResidue
-def residueEquivValSubring{F R K:Type*} [Field F][CommRing R][IsDedekindDomain R]
+open ge2 gfq IsDedekindDomain
+section lx5
+def lyT{F R K:Type*} [Field F][CommRing R][IsDedekindDomain R]
   [Field K][Algebra F R][Algebra F K][Algebra R K][IsScalarTower F R K]
   [IsFractionRing R K](p:HeightOneSpectrum R)
   [Algebra F (p.valuation K).valuationSubring]
@@ -165,7 +165,7 @@ def residueEquivValSubring{F R K:Type*} [Field F][CommRing R][IsDedekindDomain R
    fun y=>by
    obtain⟨r,rfl⟩:=hsurj y
    exact⟨Ideal.Quotient.mk p.asIdeal r,rfl⟩⟩
-private lemma finrank_eq_of_algEquiv_residueField{F V A:Type*} [Field F][CommRing V]
+private lemma lyh{F V A:Type*} [Field F][CommRing V]
   [IsLocalRing V][Algebra F V][CommRing A][Algebra F A]
   (e:A ≃ₐ[F] IsLocalRing.ResidueField V):
   Module.finrank F A=Module.finrank F (IsLocalRing.ResidueField V):=by
@@ -185,7 +185,7 @@ private lemma finrank_eq_of_algEquiv_residueField{F V A:Type*} [Field F][CommRin
       IsLocalRing.residue V (c•v)
      rw[←map_mul,Algebra.smul_def] }
  exact f.finrank_eq
-private lemma finrank_residueField_eq_of_algEquiv{F V₁ V₂:Type*} [Field F]
+private lemma lyi{F V₁ V₂:Type*} [Field F]
   [CommRing V₁][IsLocalRing V₁][Algebra F V₁]
   [CommRing V₂][IsLocalRing V₂][Algebra F V₂]
   (eV:V₁ ≃ₐ[F] V₂):
@@ -229,11 +229,11 @@ private lemma finrank_residueField_eq_of_algEquiv{F V₁ V₂:Type*} [Field F]
      change IsLocalRing.residue V₂ (eV (c•x))=IsLocalRing.residue V₂ (c•eV x)
      rw[map_smul] }
  exact fLin.finrank_eq
-lemma place_deg_eq_finrank_residueField{F K:Type*} [Field F][Field K][Algebra F K]
+lemma lyy{F K:Type*} [Field F][Field K][Algebra F K]
   [Algebra (RatFunc F) K][IsScalarTower F (RatFunc F) K]
   [Algebra F[X] K][IsScalarTower F[X] (RatFunc F) K][IsScalarTower F F[X] K]
-  [Algebra (InftyRing F) K][IsScalarTower (InftyRing F) (RatFunc F) K]
-  [IsScalarTower F (InftyRing F) K]
+  [Algebra (k1y F) K][IsScalarTower (k1y F) (RatFunc F) K]
+  [IsScalarTower F (k1y F) K]
   [FiniteDimensional (RatFunc F) K][Algebra.IsSeparable (RatFunc F) K]
   (P:Place F K)
   [instAlg:Algebra F (Place.val F K P).valuationSubring]
@@ -242,52 +242,52 @@ lemma place_deg_eq_finrank_residueField{F K:Type*} [Field F][Field K][Algebra F 
    Module.finrank F (IsLocalRing.ResidueField (Place.val F K P).valuationSubring):=by
  cases P with
  | inl v=>
-  have e:= @residueEquivValSubring F (O_fin F K) K _ _ _ _ _ _ _ _ _ v instAlg instTower
-  exact finrank_eq_of_algEquiv_residueField e
+  have e:= @lyT F (gfb F K) K _ _ _ _ _ _ _ _ _ v instAlg instTower
+  exact lyh e
  | inr w=>
-  have e:= @residueEquivValSubring F (O_inf F K) K _ _ _ _ _ _ _ _ _ w instAlg instTower
-  exact finrank_eq_of_algEquiv_residueField e
-private lemma placeValSubring_ne_top_aux{F L:Type*} [Field F][Field L][Algebra F L]
+  have e:= @lyT F (k1A F K) K _ _ _ _ _ _ _ _ _ w instAlg instTower
+  exact lyh e
+private lemma lyx{F L:Type*} [Field F][Field L][Algebra F L]
   [Algebra (RatFunc F) L][IsScalarTower F (RatFunc F) L]
   [Algebra F[X] L][IsScalarTower F[X] (RatFunc F) L][IsScalarTower F F[X] L]
-  [Algebra (InftyRing F) L][IsScalarTower (InftyRing F) (RatFunc F) L]
-  [IsScalarTower F (InftyRing F) L]
+  [Algebra (k1y F) L][IsScalarTower (k1y F) (RatFunc F) L]
+  [IsScalarTower F (k1y F) L]
   [FiniteDimensional (RatFunc F) L][Algebra.IsSeparable (RatFunc F) L]
   (P:Place F L):(Place.val F L P).valuationSubring≠ ⊤ := by
  intro htop
- obtain⟨π,_,hπ⟩:=Place.exists_uniformizer F L P
+ obtain⟨π,_,hπ⟩:=Place.k2j F L P
  have hmem:π⁻¹∈(Place.val F L P).valuationSubring:=by rw[htop];trivial
  rw[Valuation.mem_valuationSubring_iff,map_inv₀,hπ, ←WithZero.exp_neg,neg_neg] at hmem
  have h1:(1:ℤ)≤0:=WithZero.exp_le_exp.mp (by rw[WithZero.exp_zero];exact hmem)
  omega
-private lemma placeValSubring_mem_F_aux{F L:Type*} [Field F][Field L][Algebra F L]
+private lemma lyw{F L:Type*} [Field F][Field L][Algebra F L]
   [Algebra (RatFunc F) L][IsScalarTower F (RatFunc F) L]
   [Algebra F[X] L][IsScalarTower F[X] (RatFunc F) L][IsScalarTower F F[X] L]
-  [Algebra (InftyRing F) L][IsScalarTower (InftyRing F) (RatFunc F) L]
-  [IsScalarTower F (InftyRing F) L]
+  [Algebra (k1y F) L][IsScalarTower (k1y F) (RatFunc F) L]
+  [IsScalarTower F (k1y F) L]
   [FiniteDimensional (RatFunc F) L][Algebra.IsSeparable (RatFunc F) L]
   (P:Place F L)(c:F):algebraMap F L c∈(Place.val F L P).valuationSubring:=by
  rw[Valuation.mem_valuationSubring_iff]
  cases P with
  | inl v=>
   change v.valuation L (algebraMap F L c)≤1
-  rw[IsScalarTower.algebraMap_apply F (O_fin F L) L];exact v.valuation_le_one _
+  rw[IsScalarTower.algebraMap_apply F (gfb F L) L];exact v.valuation_le_one _
  | inr w=>
   change w.valuation L (algebraMap F L c)≤1
-  rw[IsScalarTower.algebraMap_apply F (O_inf F L) L];exact w.valuation_le_one _
-end PlaceResidue
+  rw[IsScalarTower.algebraMap_apply F (k1A F L) L];exact w.valuation_le_one _
+end lx5
 section ChangeGenerator
-theorem exists_place_equiv_of_ringEquiv
+theorem lyd
   {F K₁ K₂:Type*} [Field F][Field K₁][Field K₂][Algebra F K₁][Algebra F K₂]
   [Algebra (RatFunc F) K₁][IsScalarTower F (RatFunc F) K₁]
   [Algebra F[X] K₁][IsScalarTower F[X] (RatFunc F) K₁][IsScalarTower F F[X] K₁]
-  [Algebra (InftyRing F) K₁][IsScalarTower (InftyRing F) (RatFunc F) K₁]
-  [IsScalarTower F (InftyRing F) K₁]
+  [Algebra (k1y F) K₁][IsScalarTower (k1y F) (RatFunc F) K₁]
+  [IsScalarTower F (k1y F) K₁]
   [FiniteDimensional (RatFunc F) K₁][Algebra.IsSeparable (RatFunc F) K₁]
   [Algebra (RatFunc F) K₂][IsScalarTower F (RatFunc F) K₂]
   [Algebra F[X] K₂][IsScalarTower F[X] (RatFunc F) K₂][IsScalarTower F F[X] K₂]
-  [Algebra (InftyRing F) K₂][IsScalarTower (InftyRing F) (RatFunc F) K₂]
-  [IsScalarTower F (InftyRing F) K₂]
+  [Algebra (k1y F) K₂][IsScalarTower (k1y F) (RatFunc F) K₂]
+  [IsScalarTower F (k1y F) K₂]
   [FiniteDimensional (RatFunc F) K₂][Algebra.IsSeparable (RatFunc F) K₂]
   (σ:K₁ ≃ₐ[F] K₂):
   ∃e:Place F K₁ ≃ Place F K₂,
@@ -328,16 +328,16 @@ theorem exists_place_equiv_of_ringEquiv
   · intro hx;exact⟨σ x,⟨x,hx,rfl⟩,σ.symm_apply_apply x⟩
  have hfwd:∀P:Place F K₁,
    ∃! Q:Place F K₂,(Place.val F K₂ Q).valuationSubring=mapV (Place.val F K₁ P).valuationSubring:=
-  fun P=>exists_unique_place_of_valuationSubring (C:=F) (L:=K₂)
+  fun P=>lal (C:=F) (L:=K₂)
    (mapV (Place.val F K₁ P).valuationSubring)
-   (fun c=>⟨algebraMap F K₁ c,placeValSubring_mem_F_aux P c,σ.commutes c⟩)
-   (hmap_ne_top _ (placeValSubring_ne_top_aux P))
+   (fun c=>⟨algebraMap F K₁ c,lyw P c,σ.commutes c⟩)
+   (hmap_ne_top _ (lyx P))
  have hbwd:∀Q:Place F K₂,
    ∃! P:Place F K₁,(Place.val F K₁ P).valuationSubring=invV (Place.val F K₂ Q).valuationSubring:=
-  fun Q=>exists_unique_place_of_valuationSubring (C:=F) (L:=K₁)
+  fun Q=>lal (C:=F) (L:=K₁)
    (invV (Place.val F K₂ Q).valuationSubring)
-   (fun c=>⟨algebraMap F K₂ c,placeValSubring_mem_F_aux Q c,σ.symm.commutes c⟩)
-   (hinv_ne_top _ (placeValSubring_ne_top_aux Q))
+   (fun c=>⟨algebraMap F K₂ c,lyw Q c,σ.symm.commutes c⟩)
+   (hinv_ne_top _ (lyx Q))
  let toFun:Place F K₁→ Place F K₂:=fun P=>(hfwd P).choose
  let invFun:Place F K₂→ Place F K₁:=fun Q=>(hbwd Q).choose
  have hto_spec:∀P,(Place.val F K₂ (toFun P)).valuationSubring =
@@ -351,22 +351,22 @@ theorem exists_place_equiv_of_ringEquiv
      have h1:(Place.val F K₁ (invFun (toFun P))).valuationSubring =
        (Place.val F K₁ P).valuationSubring:=by
       rw[hinv_spec,hto_spec,hinv_map]
-     exact(exists_unique_place_of_valuationSubring (C:=F) (L:=K₁)
-      (Place.val F K₁ P).valuationSubring (placeValSubring_mem_F_aux P)
-      (placeValSubring_ne_top_aux P)).unique h1 rfl
+     exact(lal (C:=F) (L:=K₁)
+      (Place.val F K₁ P).valuationSubring (lyw P)
+      (lyx P)).unique h1 rfl
     right_inv:=fun Q=>by
      have h1:(Place.val F K₂ (toFun (invFun Q))).valuationSubring =
        (Place.val F K₂ Q).valuationSubring:=by
       rw[hto_spec,hinv_spec,hmap_inv]
-     exact(exists_unique_place_of_valuationSubring (C:=F) (L:=K₂)
-      (Place.val F K₂ Q).valuationSubring (placeValSubring_mem_F_aux Q)
-      (placeValSubring_ne_top_aux Q)).unique h1 rfl }
+     exact(lal (C:=F) (L:=K₂)
+      (Place.val F K₂ Q).valuationSubring (lyw Q)
+      (lyx Q)).unique h1 rfl }
  have hval_eq:∀P x,Place.val F K₂ (e P) (σ x)=Place.val F K₁ P x:=by
   intro P x
   by_cases hx0:x=0
   · subst hx0;simp
-  obtain⟨π₁,hπ₁0,hπ₁⟩:=Place.exists_uniformizer F K₁ P
-  obtain⟨π₂,hπ₂0,hπ₂⟩:=Place.exists_uniformizer F K₂ (e P)
+  obtain⟨π₁,hπ₁0,hπ₁⟩:=Place.k2j F K₁ P
+  obtain⟨π₂,hπ₂0,hπ₂⟩:=Place.k2j F K₂ (e P)
   have hle_iff:∀y:K₁,Place.val F K₂ (e P) (σ y)≤1↔Place.val F K₁ P y≤1:=by
    intro y
    change σ y∈(Place.val F K₂ (toFun P)).valuationSubring↔y∈(Place.val F K₁ P).valuationSubring
@@ -442,12 +442,12 @@ theorem exists_place_equiv_of_ringEquiv
   let V₁:=(Place.val F K₁ P).valuationSubring
   let V₂:=(Place.val F K₂ (e P)).valuationSubring
   let:Algebra F V₁:=
-   RingHom.toAlgebra ((algebraMap F K₁).codRestrict V₁.toSubring fun c=>placeValSubring_mem_F_aux P c)
+   RingHom.toAlgebra ((algebraMap F K₁).codRestrict V₁.toSubring fun c=>lyw P c)
   let:Algebra F V₂:=
-   RingHom.toAlgebra ((algebraMap F K₂).codRestrict V₂.toSubring fun c=>placeValSubring_mem_F_aux (e P) c)
+   RingHom.toAlgebra ((algebraMap F K₂).codRestrict V₂.toSubring fun c=>lyw (e P) c)
   have:IsScalarTower F V₁ K₁:=IsScalarTower.of_algebraMap_eq fun _=>rfl
   have:IsScalarTower F V₂ K₂:=IsScalarTower.of_algebraMap_eq fun _=>rfl
-  rw[place_deg_eq_finrank_residueField P,place_deg_eq_finrank_residueField (e P)]
+  rw[lyy P,lyy (e P)]
   let eV:V₁ ≃ₐ[F] V₂:=
    { toFun:=fun x=>⟨σ x.1,by
       change σ x.1∈(Place.val F K₂ (toFun P)).valuationSubring
@@ -462,46 +462,46 @@ theorem exists_place_equiv_of_ringEquiv
      map_mul':=fun a b=>Subtype.ext (map_mul σ a.1 b.1)
      map_add':=fun a b=>Subtype.ext (map_add σ a.1 b.1)
      commutes':=fun c=>Subtype.ext (σ.commutes c) }
-  exact(finrank_residueField_eq_of_algEquiv eV).symm
+  exact(lyi eV).symm
  exact⟨e,hval_eq,hord_eq,hdeg_eq⟩
-def poleDivElem(F K:Type*)[Field F][Field K][Algebra F K]
+def lyz(F K:Type*)[Field F][Field K][Algebra F K]
   [Algebra (RatFunc F) K][IsScalarTower F (RatFunc F) K]
   [Algebra F[X] K][IsScalarTower F[X] (RatFunc F) K][IsScalarTower F F[X] K]
-  [Algebra (InftyRing F) K][IsScalarTower (InftyRing F) (RatFunc F) K]
-  [IsScalarTower F (InftyRing F) K]
+  [Algebra (k1y F) K][IsScalarTower (k1y F) (RatFunc F) K]
+  [IsScalarTower F (k1y F) K]
   [FiniteDimensional (RatFunc F) K][Algebra.IsSeparable (RatFunc F) K]
   (u:K):Divisor F K:=
- (principalDiv F K u).mapRange (fun n=>max 0 (-n)) (by simp)
-lemma poleDivElem_apply{F K:Type*} [Field F][Field K][Algebra F K]
+ (k3D F K u).mapRange (fun n=>max 0 (-n)) (by simp)
+lemma lyB{F K:Type*} [Field F][Field K][Algebra F K]
   [Algebra (RatFunc F) K][IsScalarTower F (RatFunc F) K]
   [Algebra F[X] K][IsScalarTower F[X] (RatFunc F) K][IsScalarTower F F[X] K]
-  [Algebra (InftyRing F) K][IsScalarTower (InftyRing F) (RatFunc F) K]
-  [IsScalarTower F (InftyRing F) K]
+  [Algebra (k1y F) K][IsScalarTower (k1y F) (RatFunc F) K]
+  [IsScalarTower F (k1y F) K]
   [FiniteDimensional (RatFunc F) K][Algebra.IsSeparable (RatFunc F) K]
   {u:K}(hu:u≠0)(P:Place F K):
-  poleDivElem F K u P=max 0 (-Place.ord F K P u):=by
- simp only[poleDivElem,Finsupp.mapRange_apply,principalDiv_apply F K hu]
-lemma poleDivElem_X{F K:Type*} [Field F][Field K][Algebra F K]
+  lyz F K u P=max 0 (-Place.ord F K P u):=by
+ simp only[lyz,Finsupp.mapRange_apply,k3E F K hu]
+lemma lyA{F K:Type*} [Field F][Field K][Algebra F K]
   [Algebra (RatFunc F) K][IsScalarTower F (RatFunc F) K]
   [Algebra F[X] K][IsScalarTower F[X] (RatFunc F) K][IsScalarTower F F[X] K]
-  [Algebra (InftyRing F) K][IsScalarTower (InftyRing F) (RatFunc F) K]
-  [IsScalarTower F (InftyRing F) K]
+  [Algebra (k1y F) K][IsScalarTower (k1y F) (RatFunc F) K]
+  [IsScalarTower F (k1y F) K]
   [FiniteDimensional (RatFunc F) K][Algebra.IsSeparable (RatFunc F) K]:
-  poleDivElem F K (algebraMap (RatFunc F) K RatFunc.X)=poleDivX F K:=by
+  lyz F K (algebraMap (RatFunc F) K RatFunc.X)=gf0 F K:=by
  have hX0:algebraMap (RatFunc F) K RatFunc.X≠0:=
   (map_ne_zero_iff _ (algebraMap (RatFunc F) K).injective).mpr RatFunc.X_ne_zero
  ext P
- rw[poleDivElem_apply hX0]
+ rw[lyB hX0]
  cases P with
  | inl v=>
-  rw[poleDivX_inl]
+  rw[k3B]
   have hnn:0≤Place.ord F K (Sum.inl v) (algebraMap (RatFunc F) K RatFunc.X):=by
    have hle:Place.val F K (Sum.inl v) (algebraMap (RatFunc F) K RatFunc.X)≤1:=by
     have hXeq:algebraMap (RatFunc F) K RatFunc.X=algebraMap F[X] K Polynomial.X:=by
      rw[IsScalarTower.algebraMap_apply F[X] (RatFunc F) K,RatFunc.algebraMap_X]
     rw[hXeq]
     change v.valuation K (algebraMap F[X] K Polynomial.X)≤1
-    rw[IsScalarTower.algebraMap_apply F[X] (O_fin F K) K];exact v.valuation_le_one _
+    rw[IsScalarTower.algebraMap_apply F[X] (gfb F K) K];exact v.valuation_le_one _
    unfold Place.ord;rw[ite_eq_right hX0]
    have hne:Place.val F K (Sum.inl v) (algebraMap (RatFunc F) K RatFunc.X)≠0:=
     (Valuation.ne_zero_iff _).mpr hX0
@@ -509,31 +509,31 @@ lemma poleDivElem_X{F K:Type*} [Field F][Field K][Algebra F K]
    omega
   exact max_eq_left (by omega)
  | inr w=>
-  rw[poleDivX_inr]
+  rw[k3C]
   have hord:Place.ord F K (Sum.inr w) (algebraMap (RatFunc F) K RatFunc.X) =
-    -(w.asIdeal.ramificationIdx (InftyRing F):ℤ):=by
-   have hlo:=inftyPlace_liesOver F K w
+    -(w.asIdeal.ramificationIdx (k1y F):ℤ):=by
+   have hlo:=k2M F K w
    have hval_inv:w.valuation K (algebraMap (RatFunc F) K (RatFunc.X)⁻¹) =
-     WithZero.exp (-(w.asIdeal.ramificationIdx (InftyRing F):ℤ)):=by
-    have hmem_inf:(RatFunc.X:RatFunc F)⁻¹∈InftyRing F:=by
-     rw[Valuation.mem_valuationSubring_iff,inftyVal_X_inv]
+     WithZero.exp (-(w.asIdeal.ramificationIdx (k1y F):ℤ)):=by
+    have hmem_inf:(RatFunc.X:RatFunc F)⁻¹∈k1y F:=by
+     rw[Valuation.mem_valuationSubring_iff,k2W]
      exact WithZero.exp_le_exp.mpr (by omega)
     have h1:algebraMap (RatFunc F) K (RatFunc.X)⁻¹ =
-      algebraMap (InftyRing F) K ⟨(RatFunc.X:RatFunc F)⁻¹,hmem_inf⟩:=
-     (IsScalarTower.algebraMap_apply (InftyRing F) (RatFunc F) K ⟨(RatFunc.X:RatFunc F)⁻¹,hmem_inf⟩).symm
-    rw[h1,IsScalarTower.algebraMap_apply (InftyRing F) (RatFunc F) K,
-     ←HeightOneSpectrum.valuation_liesOver (A:=InftyRing F) (K:=RatFunc F) (L:=K)
-      (inftyMaxIdeal F) w,
+      algebraMap (k1y F) K ⟨(RatFunc.X:RatFunc F)⁻¹,hmem_inf⟩:=
+     (IsScalarTower.algebraMap_apply (k1y F) (RatFunc F) K ⟨(RatFunc.X:RatFunc F)⁻¹,hmem_inf⟩).symm
+    rw[h1,IsScalarTower.algebraMap_apply (k1y F) (RatFunc F) K,
+     ←HeightOneSpectrum.valuation_liesOver (A:=k1y F) (K:=RatFunc F) (L:=K)
+      (k2K F) w,
      HeightOneSpectrum.valuation_of_algebraMap]
-    have hXinv_val:(inftyMaxIdeal F).intValuation ⟨(RatFunc.X:RatFunc F)⁻¹,hmem_inf⟩ =
+    have hXinv_val:(k2K F).intValuation ⟨(RatFunc.X:RatFunc F)⁻¹,hmem_inf⟩ =
       WithZero.exp (-1:ℤ):=by
      rw[←HeightOneSpectrum.valuation_of_algebraMap (K:=RatFunc F),
-      inftyMaxIdeal_valuation_eq_inftyVal]
-     exact inftyVal_X_inv
+      k2L]
+     exact k2W
     rw[hXinv_val, ←WithZero.exp_nsmul]
     simp
    have hval_X:Place.val F K (Sum.inr w) (algebraMap (RatFunc F) K RatFunc.X) =
-     WithZero.exp (w.asIdeal.ramificationIdx (InftyRing F):ℤ):=by
+     WithZero.exp (w.asIdeal.ramificationIdx (k1y F):ℤ):=by
     have hinv:algebraMap (RatFunc F) K RatFunc.X =
       (algebraMap (RatFunc F) K (RatFunc.X)⁻¹)⁻¹:=by
      rw[map_inv₀,inv_inv]
@@ -542,34 +542,34 @@ lemma poleDivElem_X{F K:Type*} [Field F][Field K][Algebra F K]
    unfold Place.ord;rw[ite_eq_right hX0,hval_X,WithZero.log_exp]
   rw[hord,neg_neg]
   exact max_eq_right (Nat.cast_nonneg _)
-theorem deg_poleDivElem_eq_finrank
+theorem lya
   {F K₁ K₂:Type*} [Field F][Field K₁][Field K₂][Algebra F K₁][Algebra F K₂]
   [Algebra (RatFunc F) K₁][IsScalarTower F (RatFunc F) K₁]
   [Algebra F[X] K₁][IsScalarTower F[X] (RatFunc F) K₁][IsScalarTower F F[X] K₁]
-  [Algebra (InftyRing F) K₁][IsScalarTower (InftyRing F) (RatFunc F) K₁]
-  [IsScalarTower F (InftyRing F) K₁]
+  [Algebra (k1y F) K₁][IsScalarTower (k1y F) (RatFunc F) K₁]
+  [IsScalarTower F (k1y F) K₁]
   [FiniteDimensional (RatFunc F) K₁][Algebra.IsSeparable (RatFunc F) K₁]
   [Algebra (RatFunc F) K₂][IsScalarTower F (RatFunc F) K₂]
   [Algebra F[X] K₂][IsScalarTower F[X] (RatFunc F) K₂][IsScalarTower F F[X] K₂]
-  [Algebra (InftyRing F) K₂][IsScalarTower (InftyRing F) (RatFunc F) K₂]
-  [IsScalarTower F (InftyRing F) K₂]
+  [Algebra (k1y F) K₂][IsScalarTower (k1y F) (RatFunc F) K₂]
+  [IsScalarTower F (k1y F) K₂]
   [FiniteDimensional (RatFunc F) K₂][Algebra.IsSeparable (RatFunc F) K₂]
   (σ:K₁ ≃ₐ[F] K₂)(u:K₁)(hu:σ u=algebraMap (RatFunc F) K₂ RatFunc.X):
-  Divisor.deg F K₁ (poleDivElem F K₁ u)=(Module.finrank (RatFunc F) K₂:ℤ):=by
- obtain⟨e,_,hord,hdeg⟩:=exists_place_equiv_of_ringEquiv σ
+  Divisor.deg F K₁ (lyz F K₁ u)=(Module.finrank (RatFunc F) K₂:ℤ):=by
+ obtain⟨e,_,hord,hdeg⟩:=lyd σ
  have hX0:algebraMap (RatFunc F) K₂ RatFunc.X≠0:=
   (map_ne_zero_iff _ (algebraMap (RatFunc F) K₂).injective).mpr RatFunc.X_ne_zero
  have hu0:u≠0:=fun h0=>hX0 (by rw[←hu,h0,map_zero])
- have heq:Divisor.deg F K₁ (poleDivElem F K₁ u)=Divisor.deg F K₂ (poleDivX F K₂):=by
-  rw[←poleDivElem_X (F:=F) (K:=K₂)]
+ have heq:Divisor.deg F K₁ (lyz F K₁ u)=Divisor.deg F K₂ (gf0 F K₂):=by
+  rw[←lyA (F:=F) (K:=K₂)]
   have hcoeff:∀P:Place F K₁,
-    poleDivElem F K₂ (algebraMap (RatFunc F) K₂ RatFunc.X) (e P)=poleDivElem F K₁ u P:=by
+    lyz F K₂ (algebraMap (RatFunc F) K₂ RatFunc.X) (e P)=lyz F K₁ u P:=by
    intro P
-   rw[poleDivElem_apply hX0,poleDivElem_apply hu0, ←hu,hord P u]
+   rw[lyB hX0,lyB hu0, ←hu,hord P u]
   unfold Divisor.deg
   rw[Finsupp.sum,Finsupp.sum]
-  have hsupp:(poleDivElem F K₂ (algebraMap (RatFunc F) K₂ RatFunc.X)).support =
-    (poleDivElem F K₁ u).support.map e.toEmbedding:=by
+  have hsupp:(lyz F K₂ (algebraMap (RatFunc F) K₂ RatFunc.X)).support =
+    (lyz F K₁ u).support.map e.toEmbedding:=by
    ext Q
    simp only[Finsupp.mem_support_iff,Finset.mem_map,Equiv.toEmbedding_apply]
    constructor
@@ -581,57 +581,57 @@ theorem deg_poleDivElem_eq_finrank
   rw[hsupp,Finset.sum_map]
   refine Finset.sum_congr rfl fun P _=> ?_
   simp only[Equiv.toEmbedding_apply,hcoeff P,hdeg P]
- rw[heq,deg_poleDivX F K₂]
+ rw[heq,k1W F K₂]
 end ChangeGenerator
 section ConstantFieldDef
 variable(F K:Type*)[Field F][Field K][Algebra F K]
-def constField:IntermediateField F K where
+def lx8:IntermediateField F K where
  toSubalgebra:=integralClosure F K
  inv_mem' x hx:=by
   by_cases hx0:x=0
   · rw[hx0,inv_zero];exact zero_mem (integralClosure F K)
   · have halg:IsAlgebraic F x:=IsIntegral.isAlgebraic hx
     exact(halg.inv).isIntegral
-instance isConstantField_constField:IsConstantField (constField F K) K where
- mem_range_of_isAlgebraic {x} hx:=by
-  have:Algebra.IsIntegral F (constField F K):=⟨fun y=>isIntegral_algebraMap_iff.mp y.2⟩
-  have hxF:IsIntegral F x:=isIntegral_trans (R:=F) (A:=constField F K) x hx.isIntegral
+instance lys:k1z (lx8 F K) K where
+ k3x {x} hx:=by
+  have:Algebra.IsIntegral F (lx8 F K):=⟨fun y=>isIntegral_algebraMap_iff.mp y.2⟩
+  have hxF:IsIntegral F x:=isIntegral_trans (R:=F) (A:=lx8 F K) x hx.isIntegral
   exact⟨⟨x,hxF⟩,rfl⟩
-def ConstFiber(_F K:Type*):Type _:=K
-instance (priority:=high) instSMulInftyRingRatFunc (E:Type*) [Field E]:
-  SMul (InftyRing E) (RatFunc E):=
- (ValuationSubring.instAlgebraSubtypeMem (InftyRing E)).toSMul
-private def ratFuncMapConstPoly:F[X] →+* RatFunc (constField F K):=
- (algebraMap (Polynomial (constField F K)) (RatFunc (constField F K))).comp
-  (Polynomial.mapRingHom (algebraMap F (constField F K)))
-private lemma ratFuncMapConstPoly_injective:Function.Injective (ratFuncMapConstPoly F K):=
- (IsFractionRing.injective (Polynomial (constField F K)) (RatFunc (constField F K))).comp
-  (Polynomial.map_injective _ (algebraMap F (constField F K)).injective)
-def ratFuncMapConst:RatFunc F →+* RatFunc (constField F K):=
- IsFractionRing.lift (ratFuncMapConstPoly_injective F K)
-lemma ratFuncMapConst_algebraMap(g:F[X]):
-  ratFuncMapConst F K (algebraMap F[X] (RatFunc F) g) =
-   algebraMap (Polynomial (constField F K)) (RatFunc (constField F K))
-    (g.map (algebraMap F (constField F K))):=
- IsFractionRing.lift_algebraMap (ratFuncMapConstPoly_injective F K) g
-lemma ratFuncMapConst_C(c:F):
-  ratFuncMapConst F K (RatFunc.C c)=RatFunc.C (algebraMap F (constField F K) c):=by
- change ratFuncMapConst F K (algebraMap F[X] (RatFunc F) (Polynomial.C c))=_
- rw[ratFuncMapConst_algebraMap,Polynomial.map_C]
+def lx4(_F K:Type*):Type _:=K
+instance (priority:=high) lyr (E:Type*) [Field E]:
+  SMul (k1y E) (RatFunc E):=
+ (ValuationSubring.instAlgebraSubtypeMem (k1y E)).toSMul
+private def lyM:F[X] →+* RatFunc (lx8 F K):=
+ (algebraMap (Polynomial (lx8 F K)) (RatFunc (lx8 F K))).comp
+  (Polynomial.mapRingHom (algebraMap F (lx8 F K)))
+private lemma lyN:Function.Injective (lyM F K):=
+ (IsFractionRing.injective (Polynomial (lx8 F K)) (RatFunc (lx8 F K))).comp
+  (Polynomial.map_injective _ (algebraMap F (lx8 F K)).injective)
+def lyL:RatFunc F →+* RatFunc (lx8 F K):=
+ IsFractionRing.lift (lyN F K)
+lemma lyQ(g:F[X]):
+  lyL F K (algebraMap F[X] (RatFunc F) g) =
+   algebraMap (Polynomial (lx8 F K)) (RatFunc (lx8 F K))
+    (g.map (algebraMap F (lx8 F K))):=
+ IsFractionRing.lift_algebraMap (lyN F K) g
+lemma lyO(c:F):
+  lyL F K (RatFunc.C c)=RatFunc.C (algebraMap F (lx8 F K) c):=by
+ change lyL F K (algebraMap F[X] (RatFunc F) (Polynomial.C c))=_
+ rw[lyQ,Polynomial.map_C]
  rfl
-lemma ratFuncMapConst_X:
-  ratFuncMapConst F K RatFunc.X=RatFunc.X:=by
- rw[←RatFunc.algebraMap_X,ratFuncMapConst_algebraMap,Polynomial.map_X,RatFunc.algebraMap_X]
+lemma lyP:
+  lyL F K RatFunc.X=RatFunc.X:=by
+ rw[←RatFunc.algebraMap_X,lyQ,Polynomial.map_X,RatFunc.algebraMap_X]
 end ConstantFieldDef
 section ConstantFieldBase
 variable(F K:Type*)[Field F][Field K][Algebra F K]
 variable[Algebra (RatFunc F) K][IsScalarTower F (RatFunc F) K]
-lemma transcendental_X_over_constField:
-  Transcendental (constField F K) (algebraMap (RatFunc F) K RatFunc.X):=by
+lemma lyU:
+  Transcendental (lx8 F K) (algebraMap (RatFunc F) K RatFunc.X):=by
  intro halg
- have:Algebra.IsIntegral F (constField F K):=⟨fun y=>isIntegral_algebraMap_iff.mp y.2⟩
+ have:Algebra.IsIntegral F (lx8 F K):=⟨fun y=>isIntegral_algebraMap_iff.mp y.2⟩
  have hxF:IsAlgebraic F (algebraMap (RatFunc F) K RatFunc.X):=
-  (isIntegral_trans (R:=F) (A:=constField F K) _ halg.isIntegral).isAlgebraic
+  (isIntegral_trans (R:=F) (A:=lx8 F K) _ halg.isIntegral).isAlgebraic
  obtain⟨p,hp0,hp⟩:=hxF
  have hp_rat:Polynomial.aeval (RatFunc.X:RatFunc F) p=0:=by
   apply(algebraMap (RatFunc F) K).injective
@@ -651,32 +651,32 @@ lemma transcendental_X_over_constField:
    rfl
  rw[hrat_eq p] at hp_rat
  exact hp0 ((map_eq_zero_iff _ (IsFractionRing.injective F[X] (RatFunc F))).mp hp_rat)
-private def ratFuncConstPoly:Polynomial (constField F K) →ₐ[constField F K] K:=
+private def lyF:Polynomial (lx8 F K) →ₐ[lx8 F K] K:=
  Polynomial.aeval (algebraMap (RatFunc F) K RatFunc.X)
-private lemma ratFuncConstPoly_injective:Function.Injective (ratFuncConstPoly F K):=by
+private lemma lyG:Function.Injective (lyF F K):=by
  rw[RingHom.injective_iff_ker_eq_bot]
  ext p
  simp only[RingHom.mem_ker,Ideal.mem_bot]
  refine⟨fun hp=> ?_,fun h0=>by rw[h0,map_zero]⟩
  by_contra hp0
- exact transcendental_X_over_constField F K ⟨p,hp0,hp⟩
-def ratFuncConstToK:RatFunc (constField F K) →ₐ[constField F K] K:=
- IsFractionRing.liftAlgHom (K:=RatFunc (constField F K)) (ratFuncConstPoly_injective F K)
-lemma ratFuncConstToK_algebraMap(g:Polynomial (constField F K)):
-  ratFuncConstToK F K (algebraMap (Polynomial (constField F K)) (RatFunc (constField F K)) g) =
+ exact lyU F K ⟨p,hp0,hp⟩
+def lyH:RatFunc (lx8 F K) →ₐ[lx8 F K] K:=
+ IsFractionRing.liftAlgHom (K:=RatFunc (lx8 F K)) (lyG F K)
+lemma lyJ(g:Polynomial (lx8 F K)):
+  lyH F K (algebraMap (Polynomial (lx8 F K)) (RatFunc (lx8 F K)) g) =
    Polynomial.aeval (algebraMap (RatFunc F) K RatFunc.X) g:=
- IsFractionRing.lift_algebraMap (ratFuncConstPoly_injective F K) g
-lemma ratFuncConstToK_X:
-  ratFuncConstToK F K RatFunc.X=algebraMap (RatFunc F) K RatFunc.X:=by
- rw[←RatFunc.algebraMap_X,ratFuncConstToK_algebraMap,Polynomial.aeval_X]
-lemma ratFuncConstToK_map_ratFunc(r:RatFunc F):
-  ratFuncConstToK F K (ratFuncMapConst F K r)=algebraMap (RatFunc F) K r:=by
+ IsFractionRing.lift_algebraMap (lyG F K) g
+lemma lyI:
+  lyH F K RatFunc.X=algebraMap (RatFunc F) K RatFunc.X:=by
+ rw[←RatFunc.algebraMap_X,lyJ,Polynomial.aeval_X]
+lemma lyK(r:RatFunc F):
+  lyH F K (lyL F K r)=algebraMap (RatFunc F) K r:=by
  obtain⟨p,q,_,rfl⟩:=IsFractionRing.div_surjective (A:=F[X]) r
  have hpoly:∀g:F[X],
-   ratFuncConstToK F K (ratFuncMapConst F K (algebraMap F[X] (RatFunc F) g)) =
+   lyH F K (lyL F K (algebraMap F[X] (RatFunc F) g)) =
     algebraMap (RatFunc F) K (algebraMap F[X] (RatFunc F) g):=by
   intro g
-  rw[ratFuncMapConst_algebraMap,ratFuncConstToK_algebraMap,Polynomial.aeval_map_algebraMap]
+  rw[lyQ,lyJ,Polynomial.aeval_map_algebraMap]
   induction g using Polynomial.induction_on' with
   | add a b ha hb=>rw[map_add,map_add,map_add,ha,hb]
   | monomial n c=>
@@ -686,85 +686,85 @@ lemma ratFuncConstToK_map_ratFunc(r:RatFunc F):
    change algebraMap F K c=algebraMap (RatFunc F) K (RatFunc.C c)
    exact IsScalarTower.algebraMap_apply F (RatFunc F) K c
  rw[map_div₀,map_div₀,map_div₀,hpoly p,hpoly q]
-namespace ConstFiber
-instance instField:Field (ConstFiber F K):=inferInstanceAs (Field K)
-instance instAlgebraConst:Algebra (constField F K) (ConstFiber F K):=
- inferInstanceAs (Algebra (constField F K) K)
-instance instAlgebraRatFuncConst:Algebra (RatFunc (constField F K)) (ConstFiber F K):=
- (ratFuncConstToK F K).toRingHom.toAlgebra
-instance instIsScalarTowerConstRatFunc:
-  IsScalarTower (constField F K) (RatFunc (constField F K)) (ConstFiber F K):=
- IsScalarTower.of_algebraMap_eq fun c=>((ratFuncConstToK F K).commutes c).symm
-instance instAlgebraPolyConst:Algebra (Polynomial (constField F K)) (ConstFiber F K):=
- ((algebraMap (RatFunc (constField F K)) (ConstFiber F K)).comp
-  (algebraMap (Polynomial (constField F K)) (RatFunc (constField F K)))).toAlgebra
-instance instIsScalarTowerPoly:
-  IsScalarTower (Polynomial (constField F K)) (RatFunc (constField F K)) (ConstFiber F K):=
+namespace lx4
+instance instField:Field (lx4 F K):=inferInstanceAs (Field K)
+instance lyj:Algebra (lx8 F K) (lx4 F K):=
+ inferInstanceAs (Algebra (lx8 F K) K)
+instance lym:Algebra (RatFunc (lx8 F K)) (lx4 F K):=
+ (lyH F K).toRingHom.toAlgebra
+instance lyq:
+  IsScalarTower (lx8 F K) (RatFunc (lx8 F K)) (lx4 F K):=
+ IsScalarTower.of_algebraMap_eq fun c=>((lyH F K).commutes c).symm
+instance lyl:Algebra (Polynomial (lx8 F K)) (lx4 F K):=
+ ((algebraMap (RatFunc (lx8 F K)) (lx4 F K)).comp
+  (algebraMap (Polynomial (lx8 F K)) (RatFunc (lx8 F K)))).toAlgebra
+instance lgH:
+  IsScalarTower (Polynomial (lx8 F K)) (RatFunc (lx8 F K)) (lx4 F K):=
  IsScalarTower.of_algebraMap_eq fun _=>rfl
-instance instIsScalarTowerConstPoly:
-  IsScalarTower (constField F K) (Polynomial (constField F K)) (ConstFiber F K):=
+instance lyp:
+  IsScalarTower (lx8 F K) (Polynomial (lx8 F K)) (lx4 F K):=
  IsScalarTower.of_algebraMap_eq fun c=>by
-  change algebraMap (constField F K) (ConstFiber F K) c =
-   algebraMap (RatFunc (constField F K)) (ConstFiber F K)
-    (algebraMap (Polynomial (constField F K)) (RatFunc (constField F K))
-     (algebraMap (constField F K) (Polynomial (constField F K)) c))
-  rw[←IsScalarTower.algebraMap_apply (constField F K) (Polynomial (constField F K)) (RatFunc (constField F K)),
-   ←IsScalarTower.algebraMap_apply (constField F K) (RatFunc (constField F K)) (ConstFiber F K)]
-instance instAlgebraInftyConst:Algebra (InftyRing (constField F K)) (ConstFiber F K):=
- ((algebraMap (RatFunc (constField F K)) (ConstFiber F K)).comp
-  (algebraMap (InftyRing (constField F K)) (RatFunc (constField F K)))).toAlgebra
-instance instIsScalarTowerInfty:
-  IsScalarTower (InftyRing (constField F K)) (RatFunc (constField F K)) (ConstFiber F K):=
+  change algebraMap (lx8 F K) (lx4 F K) c =
+   algebraMap (RatFunc (lx8 F K)) (lx4 F K)
+    (algebraMap (Polynomial (lx8 F K)) (RatFunc (lx8 F K))
+     (algebraMap (lx8 F K) (Polynomial (lx8 F K)) c))
+  rw[←IsScalarTower.algebraMap_apply (lx8 F K) (Polynomial (lx8 F K)) (RatFunc (lx8 F K)),
+   ←IsScalarTower.algebraMap_apply (lx8 F K) (RatFunc (lx8 F K)) (lx4 F K)]
+instance lyk:Algebra (k1y (lx8 F K)) (lx4 F K):=
+ ((algebraMap (RatFunc (lx8 F K)) (lx4 F K)).comp
+  (algebraMap (k1y (lx8 F K)) (RatFunc (lx8 F K)))).toAlgebra
+instance lgG:
+  IsScalarTower (k1y (lx8 F K)) (RatFunc (lx8 F K)) (lx4 F K):=
  IsScalarTower.of_algebraMap_eq fun _=>rfl
-instance instIsScalarTowerConstInfty:
-  IsScalarTower (constField F K) (InftyRing (constField F K)) (ConstFiber F K):=
+instance lyo:
+  IsScalarTower (lx8 F K) (k1y (lx8 F K)) (lx4 F K):=
  IsScalarTower.of_algebraMap_eq fun c=>by
-  change algebraMap (constField F K) (ConstFiber F K) c =
-   algebraMap (RatFunc (constField F K)) (ConstFiber F K)
-    (algebraMap (InftyRing (constField F K)) (RatFunc (constField F K))
-     (algebraMap (constField F K) (InftyRing (constField F K)) c))
-  rw[←IsScalarTower.algebraMap_apply (constField F K) (InftyRing (constField F K)) (RatFunc (constField F K)),
-   ←IsScalarTower.algebraMap_apply (constField F K) (RatFunc (constField F K)) (ConstFiber F K)]
-instance instIsConstantField:IsConstantField (constField F K) (ConstFiber F K):=
- isConstantField_constField F K
+  change algebraMap (lx8 F K) (lx4 F K) c =
+   algebraMap (RatFunc (lx8 F K)) (lx4 F K)
+    (algebraMap (k1y (lx8 F K)) (RatFunc (lx8 F K))
+     (algebraMap (lx8 F K) (k1y (lx8 F K)) c))
+  rw[←IsScalarTower.algebraMap_apply (lx8 F K) (k1y (lx8 F K)) (RatFunc (lx8 F K)),
+   ←IsScalarTower.algebraMap_apply (lx8 F K) (RatFunc (lx8 F K)) (lx4 F K)]
+instance lyn:k1z (lx8 F K) (lx4 F K):=
+ lys F K
 @[instance_reducible]
-def algRatFunc:Algebra (RatFunc F) (RatFunc (constField F K)):=
- (ratFuncMapConst F K).toAlgebra
-lemma isScalarTower_ratFunc:
-  letI:=algRatFunc F K
-  letI:Algebra (RatFunc F) (ConstFiber F K):=inferInstanceAs (Algebra (RatFunc F) K)
-  IsScalarTower (RatFunc F) (RatFunc (constField F K)) (ConstFiber F K):=by
- let:Algebra (RatFunc F) (RatFunc (constField F K)):=algRatFunc F K
- let:Algebra (RatFunc F) (ConstFiber F K):=inferInstanceAs (Algebra (RatFunc F) K)
- exact IsScalarTower.of_algebraMap_eq fun r=>(ratFuncConstToK_map_ratFunc F K r).symm
+def lx6:Algebra (RatFunc F) (RatFunc (lx8 F K)):=
+ (lyL F K).toAlgebra
+lemma lyt:
+  letI:=lx6 F K
+  letI:Algebra (RatFunc F) (lx4 F K):=inferInstanceAs (Algebra (RatFunc F) K)
+  IsScalarTower (RatFunc F) (RatFunc (lx8 F K)) (lx4 F K):=by
+ let:Algebra (RatFunc F) (RatFunc (lx8 F K)):=lx6 F K
+ let:Algebra (RatFunc F) (lx4 F K):=inferInstanceAs (Algebra (RatFunc F) K)
+ exact IsScalarTower.of_algebraMap_eq fun r=>(lyK F K r).symm
 instance instFiniteDimensional [FiniteDimensional (RatFunc F) K]:
-  FiniteDimensional (RatFunc (constField F K)) (ConstFiber F K):=by
- let:Algebra (RatFunc F) (RatFunc (constField F K)):=algRatFunc F K
- let:Algebra (RatFunc F) (ConstFiber F K):=inferInstanceAs (Algebra (RatFunc F) K)
- have:IsScalarTower (RatFunc F) (RatFunc (constField F K)) (ConstFiber F K):=isScalarTower_ratFunc F K
- have:FiniteDimensional (RatFunc F) (ConstFiber F K):=inferInstanceAs (FiniteDimensional (RatFunc F) K)
+  FiniteDimensional (RatFunc (lx8 F K)) (lx4 F K):=by
+ let:Algebra (RatFunc F) (RatFunc (lx8 F K)):=lx6 F K
+ let:Algebra (RatFunc F) (lx4 F K):=inferInstanceAs (Algebra (RatFunc F) K)
+ have:IsScalarTower (RatFunc F) (RatFunc (lx8 F K)) (lx4 F K):=lyt F K
+ have:FiniteDimensional (RatFunc F) (lx4 F K):=inferInstanceAs (FiniteDimensional (RatFunc F) K)
  exact Module.Finite.of_restrictScalars_finite (RatFunc F) _ _
 instance instIsSeparable [Algebra.IsSeparable (RatFunc F) K]:
-  Algebra.IsSeparable (RatFunc (constField F K)) (ConstFiber F K):=by
- let:Algebra (RatFunc F) (RatFunc (constField F K)):=algRatFunc F K
- let:Algebra (RatFunc F) (ConstFiber F K):=inferInstanceAs (Algebra (RatFunc F) K)
- have:IsScalarTower (RatFunc F) (RatFunc (constField F K)) (ConstFiber F K):=isScalarTower_ratFunc F K
- have:Algebra.IsSeparable (RatFunc F) (ConstFiber F K):=inferInstanceAs (Algebra.IsSeparable (RatFunc F) K)
- exact Algebra.isSeparable_tower_top_of_isSeparable (RatFunc F) (RatFunc (constField F K)) (ConstFiber F K)
-end ConstFiber
+  Algebra.IsSeparable (RatFunc (lx8 F K)) (lx4 F K):=by
+ let:Algebra (RatFunc F) (RatFunc (lx8 F K)):=lx6 F K
+ let:Algebra (RatFunc F) (lx4 F K):=inferInstanceAs (Algebra (RatFunc F) K)
+ have:IsScalarTower (RatFunc F) (RatFunc (lx8 F K)) (lx4 F K):=lyt F K
+ have:Algebra.IsSeparable (RatFunc F) (lx4 F K):=inferInstanceAs (Algebra.IsSeparable (RatFunc F) K)
+ exact Algebra.isSeparable_tower_top_of_isSeparable (RatFunc F) (RatFunc (lx8 F K)) (lx4 F K)
+end lx4
 end ConstantFieldBase
 section ConstantFieldReduction
 variable(F K:Type*)[Field F][Field K][Algebra F K]
 variable[Algebra (RatFunc F) K][IsScalarTower F (RatFunc F) K]
 variable[Algebra F[X] K][IsScalarTower F[X] (RatFunc F) K][IsScalarTower F F[X] K]
-variable[Algebra (InftyRing F) K][IsScalarTower (InftyRing F) (RatFunc F) K]
-variable[IsScalarTower F (InftyRing F) K]
+variable[Algebra (k1y F) K][IsScalarTower (k1y F) (RatFunc F) K]
+variable[IsScalarTower F (k1y F) K]
 variable[FiniteDimensional (RatFunc F) K][Algebra.IsSeparable (RatFunc F) K]
-namespace ConstFiber
-omit [Algebra (InftyRing F) K] [IsScalarTower (InftyRing F) (RatFunc F) K]
- [IsScalarTower F (InftyRing F) K][Algebra.IsSeparable (RatFunc F) K] in
-lemma finiteDimensional_constField:FiniteDimensional F (constField F K):=by
- have hli:∀{n:ℕ} (v:Fin n→constField F K),
+namespace lx4
+omit [Algebra (k1y F) K] [IsScalarTower (k1y F) (RatFunc F) K]
+ [IsScalarTower F (k1y F) K][Algebra.IsSeparable (RatFunc F) K] in
+lemma lye:FiniteDimensional F (lx8 F K):=by
+ have hli:∀{n:ℕ} (v:Fin n→lx8 F K),
    LinearIndependent F v→ LinearIndependent (RatFunc F) (fun i=>(v i:K)):=by
   intro n v hv
   rw[Fintype.linearIndependent_iff]
@@ -791,13 +791,13 @@ lemma finiteDimensional_constField:FiniteDimensional F (constField F K):=by
    have h1: ∑i:Fin n,(algebraMap F[X] (RatFunc F) (a i))•(v i:K)=0:=by
     simp_rw [ha_eq,mul_smul, ←Finset.smul_sum,hg,smul_zero]
    simpa only[Algebra.smul_def,IsScalarTower.algebraMap_apply F[X] (RatFunc F) K] using h1
-  let P:Polynomial (constField F K):= ∑i:Fin n,(a i).map (algebraMap F (constField F K))*Polynomial.C (v i)
+  let P:Polynomial (lx8 F K):= ∑i:Fin n,(a i).map (algebraMap F (lx8 F K))*Polynomial.C (v i)
   have hP_eval:Polynomial.aeval (algebraMap (RatFunc F) K RatFunc.X) P=0:=by
    dsimp only[P]
    rw[map_sum]
    have hterm:∀i:Fin n,
      Polynomial.aeval (algebraMap (RatFunc F) K RatFunc.X)
-      ((a i).map (algebraMap F (constField F K))*Polynomial.C (v i)) =
+      ((a i).map (algebraMap F (lx8 F K))*Polynomial.C (v i)) =
      algebraMap F[X] K (a i)*(v i:K):=fun i=>by
     rw[map_mul,Polynomial.aeval_C,Polynomial.aeval_map_algebraMap]
     congr 1
@@ -815,7 +815,7 @@ lemma finiteDimensional_constField:FiniteDimensional F (constField F K):=by
    exact hsum_poly
   have hP0:P=0:=by
    by_contra hne
-   exact transcendental_X_over_constField F K ⟨P,hne,hP_eval⟩
+   exact lyU F K ⟨P,hne,hP_eval⟩
   have ha0:∀i:Fin n,a i=0:=by
    have hcoeff:∀m:ℕ, ∀i:Fin n,(a i).coeff m=0:=by
     intro m
@@ -836,12 +836,12 @@ lemma finiteDimensional_constField:FiniteDimensional F (constField F K):=by
   have hDR:algebraMap F[X] (RatFunc F) D≠0:=
    (map_ne_zero_iff _ (IsFractionRing.injective F[X] (RatFunc F))).mpr hD0
   exact(mul_eq_zero.mp hprod0).resolve_left hDR
- let b:=Module.Basis.ofVectorSpace F (constField F K)
- have hfin:Finite (Module.Basis.ofVectorSpaceIndex F (constField F K)):=by
+ let b:=Module.Basis.ofVectorSpace F (lx8 F K)
+ have hfin:Finite (Module.Basis.ofVectorSpaceIndex F (lx8 F K)):=by
   by_contra hinf
   rw[not_finite_iff_infinite] at hinf
   let d:=Module.finrank (RatFunc F) K
-  let emb:Fin (d+1)→Module.Basis.ofVectorSpaceIndex F (constField F K):=
+  let emb:Fin (d+1)→Module.Basis.ofVectorSpaceIndex F (lx8 F K):=
    fun i=>Infinite.natEmbedding _ i.1
   have hinj:Function.Injective emb:=fun i j hij=>
    Fin.ext ((Infinite.natEmbedding _).injective hij)
@@ -849,32 +849,32 @@ lemma finiteDimensional_constField:FiniteDimensional F (constField F K):=by
   have hle:=hli_d.fintype_card_le_finrank
   simp only[Fintype.card_fin] at hle
   omega
- let:Fintype (Module.Basis.ofVectorSpaceIndex F (constField F K)):=Fintype.ofFinite _
+ let:Fintype (Module.Basis.ofVectorSpaceIndex F (lx8 F K)):=Fintype.ofFinite _
  exact Module.Finite.of_basis b
-omit [Algebra (InftyRing F) K] [IsScalarTower (InftyRing F) (RatFunc F) K]
- [IsScalarTower F (InftyRing F) K][Algebra.IsSeparable (RatFunc F) K] in
-private lemma ratFunc_constField_li:
-  letI:=finiteDimensional_constField F K
-  letI:=algRatFunc F K
+omit [Algebra (k1y F) K] [IsScalarTower (k1y F) (RatFunc F) K]
+ [IsScalarTower F (k1y F) K][Algebra.IsSeparable (RatFunc F) K] in
+private lemma lyR:
+  letI:=lye F K
+  letI:=lx6 F K
   LinearIndependent (RatFunc F)
-   (fun i:Fin (Module.finrank F (constField F K))=>
-    RatFunc.C (Module.finBasis F (constField F K) i)):=by
- let:FiniteDimensional F (constField F K):=finiteDimensional_constField F K
- let:Algebra (RatFunc F) (RatFunc (constField F K)):=algRatFunc F K
- let b:=Module.finBasis F (constField F K)
- let r:ℕ:=Module.finrank F (constField F K)
+   (fun i:Fin (Module.finrank F (lx8 F K))=>
+    RatFunc.C (Module.finBasis F (lx8 F K) i)):=by
+ let:FiniteDimensional F (lx8 F K):=lye F K
+ let:Algebra (RatFunc F) (RatFunc (lx8 F K)):=lx6 F K
+ let b:=Module.finBasis F (lx8 F K)
+ let r:ℕ:=Module.finrank F (lx8 F K)
  rw[Fintype.linearIndependent_iff]
  intro g hg
  have hK: ∑i:Fin r,g i•(b i:K)=0:=by
-  have h1:=congr_arg (ratFuncConstToK F K) hg
+  have h1:=congr_arg (lyH F K) hg
   rw[map_zero,map_sum] at h1
   refine(Finset.sum_congr rfl fun i _=> ?_).trans h1
   rw[Algebra.smul_def,Algebra.smul_def,map_mul]
   congr 1
-  · change algebraMap (RatFunc F) K (g i)=ratFuncConstToK F K (ratFuncMapConst F K (g i))
-    exact(ratFuncConstToK_map_ratFunc F K (g i)).symm
-  · change (b i:K)=ratFuncConstToK F K (algebraMap (constField F K) (RatFunc (constField F K)) (b i))
-    rw[(ratFuncConstToK F K).commutes]
+  · change algebraMap (RatFunc F) K (g i)=lyH F K (lyL F K (g i))
+    exact(lyK F K (g i)).symm
+  · change (b i:K)=lyH F K (algebraMap (lx8 F K) (RatFunc (lx8 F K)) (b i))
+    rw[(lyH F K).commutes]
     rfl
  have hex:∀i:Fin r, ∃p q:F[X],q≠0∧g i=algebraMap F[X] (RatFunc F) p/algebraMap F[X] (RatFunc F) q:=by
   intro i;obtain⟨p,q,hq,heq⟩:=IsFractionRing.div_surjective (A:=F[X]) (g i)
@@ -894,12 +894,12 @@ private lemma ratFunc_constField_li:
   have h1: ∑i:Fin r,(algebraMap F[X] (RatFunc F) (a i))•(b i:K)=0:=by
    simp_rw [ha_eq,mul_smul, ←Finset.smul_sum,hK,smul_zero]
   simpa only[Algebra.smul_def,IsScalarTower.algebraMap_apply F[X] (RatFunc F) K] using h1
- let P:Polynomial (constField F K):= ∑i:Fin r,(a i).map (algebraMap F (constField F K))*Polynomial.C (b i)
+ let P:Polynomial (lx8 F K):= ∑i:Fin r,(a i).map (algebraMap F (lx8 F K))*Polynomial.C (b i)
  have hP_eval:Polynomial.aeval (algebraMap (RatFunc F) K RatFunc.X) P=0:=by
   dsimp only[P];rw[map_sum]
   have hterm:∀i:Fin r,
     Polynomial.aeval (algebraMap (RatFunc F) K RatFunc.X)
-     ((a i).map (algebraMap F (constField F K))*Polynomial.C (b i)) =
+     ((a i).map (algebraMap F (lx8 F K))*Polynomial.C (b i)) =
     algebraMap F[X] K (a i)*(b i:K):=fun i=>by
    rw[map_mul,Polynomial.aeval_C,Polynomial.aeval_map_algebraMap];congr 1
    induction (a i) using Polynomial.induction_on' with
@@ -914,7 +914,7 @@ private lemma ratFunc_constField_li:
     rw[hC,hX]
   simp_rw [hterm];exact hsum_poly
  have hP0:P=0:=by
-  by_contra hne;exact transcendental_X_over_constField F K ⟨P,hne,hP_eval⟩
+  by_contra hne;exact lyU F K ⟨P,hne,hP_eval⟩
  intro i
  have ha0:a i=0:=by
   ext m
@@ -930,37 +930,37 @@ private lemma ratFunc_constField_li:
  have hDR:algebraMap F[X] (RatFunc F) D≠0:=
   (map_ne_zero_iff _ (IsFractionRing.injective F[X] (RatFunc F))).mpr hD0
  exact(mul_eq_zero.mp hprod0).resolve_left hDR
-omit [Algebra (InftyRing F) K] [IsScalarTower (InftyRing F) (RatFunc F) K]
- [IsScalarTower F (InftyRing F) K][Algebra.IsSeparable (RatFunc F) K] in
-private lemma ratFunc_constField_span:
-  letI:=finiteDimensional_constField F K
-  letI:=algRatFunc F K
+omit [Algebra (k1y F) K] [IsScalarTower (k1y F) (RatFunc F) K]
+ [IsScalarTower F (k1y F) K][Algebra.IsSeparable (RatFunc F) K] in
+private lemma lyS:
+  letI:=lye F K
+  letI:=lx6 F K
   Submodule.span (RatFunc F)
-   (Set.range (fun i:Fin (Module.finrank F (constField F K))=>
-    RatFunc.C (Module.finBasis F (constField F K) i)))= ⊤ := by
- let:FiniteDimensional F (constField F K):=finiteDimensional_constField F K
- let:Algebra (RatFunc F) (RatFunc (constField F K)):=algRatFunc F K
- let b:=Module.finBasis F (constField F K)
- let r:ℕ:=Module.finrank F (constField F K)
- let M:Submodule (RatFunc F) (RatFunc (constField F K)):=
+   (Set.range (fun i:Fin (Module.finrank F (lx8 F K))=>
+    RatFunc.C (Module.finBasis F (lx8 F K) i)))= ⊤ := by
+ let:FiniteDimensional F (lx8 F K):=lye F K
+ let:Algebra (RatFunc F) (RatFunc (lx8 F K)):=lx6 F K
+ let b:=Module.finBasis F (lx8 F K)
+ let r:ℕ:=Module.finrank F (lx8 F K)
+ let M:Submodule (RatFunc F) (RatFunc (lx8 F K)):=
   Submodule.span (RatFunc F) (Set.range (fun i:Fin r=>RatFunc.C (b i)))
- have hC_expand:∀c:constField F K,
+ have hC_expand:∀c:lx8 F K,
    RatFunc.C c= ∑i:Fin r,(RatFunc.C (b.repr c i))•RatFunc.C (b i):=by
   intro c
   conv_lhs=>rw[←b.sum_repr c,map_sum]
   refine Finset.sum_congr rfl fun i _=> ?_
   rw[Algebra.smul_def,Algebra.smul_def,map_mul]
   congr 1
-  change RatFunc.C (algebraMap F (constField F K) (b.repr c i)) =
-   ratFuncMapConst F K (RatFunc.C (b.repr c i))
-  exact(ratFuncMapConst_C F K (b.repr c i)).symm
- have h1_mem:(1:RatFunc (constField F K))∈M:=by
-  have hC1:(1:RatFunc (constField F K)) =
+  change RatFunc.C (algebraMap F (lx8 F K) (b.repr c i)) =
+   lyL F K (RatFunc.C (b.repr c i))
+  exact(lyO F K (b.repr c i)).symm
+ have h1_mem:(1:RatFunc (lx8 F K))∈M:=by
+  have hC1:(1:RatFunc (lx8 F K)) =
     ∑i:Fin r,(RatFunc.C (b.repr 1 i))•RatFunc.C (b i):=by
    rw[←map_one RatFunc.C,hC_expand 1]
   rw[hC1]
   exact Submodule.sum_mem M fun i _=>Submodule.smul_mem M _ (Submodule.subset_span ⟨i,rfl⟩)
- let S:Subalgebra (RatFunc F) (RatFunc (constField F K)):=
+ let S:Subalgebra (RatFunc F) (RatFunc (lx8 F K)):=
   { carrier:=M
     add_mem':=M.add_mem
     zero_mem':=M.zero_mem
@@ -1015,69 +1015,69 @@ private lemma ratFunc_constField_span:
      rw[mul_inv_cancel₀ hx0]
      exact(congr_arg Subtype.val hy).symm
     exact hy_eq ▸ y.2
- have hpoly_S:∀p:Polynomial (constField F K),
-   algebraMap (Polynomial (constField F K)) (RatFunc (constField F K)) p∈S:=by
+ have hpoly_S:∀p:Polynomial (lx8 F K),
+   algebraMap (Polynomial (lx8 F K)) (RatFunc (lx8 F K)) p∈S:=by
   intro p
   induction p using Polynomial.induction_on' with
   | add a b ha hb=>rw[map_add];exact S.add_mem ha hb
   | monomial m c=>
    rw[←Polynomial.C_mul_X_pow_eq_monomial,map_mul,map_pow]
-   have hc:algebraMap (Polynomial (constField F K)) (RatFunc (constField F K)) (Polynomial.C c)∈S:=by
+   have hc:algebraMap (Polynomial (lx8 F K)) (RatFunc (lx8 F K)) (Polynomial.C c)∈S:=by
     change RatFunc.C c∈M
     rw[hC_expand c]
     exact Submodule.sum_mem M fun i _=>Submodule.smul_mem M _ (Submodule.subset_span ⟨i,rfl⟩)
-   have hX:algebraMap (Polynomial (constField F K)) (RatFunc (constField F K)) Polynomial.X∈S:=by
+   have hX:algebraMap (Polynomial (lx8 F K)) (RatFunc (lx8 F K)) Polynomial.X∈S:=by
     rw[RatFunc.algebraMap_X]
-    have h1:(RatFunc.X:RatFunc (constField F K)) =
-      algebraMap (RatFunc F) (RatFunc (constField F K)) RatFunc.X:=by
-     change (RatFunc.X:RatFunc (constField F K))=ratFuncMapConst F K RatFunc.X
-     exact(ratFuncMapConst_X F K).symm
+    have h1:(RatFunc.X:RatFunc (lx8 F K)) =
+      algebraMap (RatFunc F) (RatFunc (lx8 F K)) RatFunc.X:=by
+     change (RatFunc.X:RatFunc (lx8 F K))=lyL F K RatFunc.X
+     exact(lyP F K).symm
     exact h1 ▸ S.algebraMap_mem RatFunc.X
    exact S.mul_mem hc (S.pow_mem hX m)
  rw[eq_top_iff]
  intro z _
- obtain⟨p,q,_,rfl⟩:=IsFractionRing.div_surjective (A:=Polynomial (constField F K)) z
+ obtain⟨p,q,_,rfl⟩:=IsFractionRing.div_surjective (A:=Polynomial (lx8 F K)) z
  rw[div_eq_mul_inv]
  exact S.mul_mem (hpoly_S p) (hS_inv _ (hpoly_S q))
-omit [Algebra (InftyRing F) K] [IsScalarTower (InftyRing F) (RatFunc F) K]
- [IsScalarTower F (InftyRing F) K] in
-lemma finrank_constField_mul_constFiber:
-  letI:=finiteDimensional_constField F K
-  Module.finrank F (constField F K) *
-    Module.finrank (RatFunc (constField F K)) (ConstFiber F K) =
+omit [Algebra (k1y F) K] [IsScalarTower (k1y F) (RatFunc F) K]
+ [IsScalarTower F (k1y F) K] in
+lemma lyg:
+  letI:=lye F K
+  Module.finrank F (lx8 F K) *
+    Module.finrank (RatFunc (lx8 F K)) (lx4 F K) =
    Module.finrank (RatFunc F) K:=by
- let:FiniteDimensional F (constField F K):=finiteDimensional_constField F K
- let:Algebra (RatFunc F) (RatFunc (constField F K)):=algRatFunc F K
- let:Algebra (RatFunc F) (ConstFiber F K):=inferInstanceAs (Algebra (RatFunc F) K)
- have:IsScalarTower (RatFunc F) (RatFunc (constField F K)) (ConstFiber F K):=isScalarTower_ratFunc F K
- let b:=Module.finBasis F (constField F K)
- let r:ℕ:=Module.finrank F (constField F K)
- let bRF:Module.Basis (Fin r) (RatFunc F) (RatFunc (constField F K)):=
-  Module.Basis.mk (ratFunc_constField_li F K) (by rw[ratFunc_constField_span F K])
- have hfd_rf:FiniteDimensional (RatFunc F) (RatFunc (constField F K)):=Module.Finite.of_basis bRF
- have hfin_rf:Module.finrank (RatFunc F) (RatFunc (constField F K))=r:=by
+ let:FiniteDimensional F (lx8 F K):=lye F K
+ let:Algebra (RatFunc F) (RatFunc (lx8 F K)):=lx6 F K
+ let:Algebra (RatFunc F) (lx4 F K):=inferInstanceAs (Algebra (RatFunc F) K)
+ have:IsScalarTower (RatFunc F) (RatFunc (lx8 F K)) (lx4 F K):=lyt F K
+ let b:=Module.finBasis F (lx8 F K)
+ let r:ℕ:=Module.finrank F (lx8 F K)
+ let bRF:Module.Basis (Fin r) (RatFunc F) (RatFunc (lx8 F K)):=
+  Module.Basis.mk (lyR F K) (by rw[lyS F K])
+ have hfd_rf:FiniteDimensional (RatFunc F) (RatFunc (lx8 F K)):=Module.Finite.of_basis bRF
+ have hfin_rf:Module.finrank (RatFunc F) (RatFunc (lx8 F K))=r:=by
   rw[Module.finrank_eq_card_basis bRF,Fintype.card_fin]
- have htower:=Module.finrank_mul_finrank (RatFunc F) (RatFunc (constField F K)) (ConstFiber F K)
+ have htower:=Module.finrank_mul_finrank (RatFunc F) (RatFunc (lx8 F K)) (lx4 F K)
  rw[hfin_rf] at htower
  exact htower
-theorem exists_place_equiv_constField:
-  letI:=finiteDimensional_constField F K
-  ∃e:Place F K ≃ Place (constField F K) (ConstFiber F K),
-   (∀P x,Place.val (constField F K) (ConstFiber F K) (e P) x=Place.val F K P x) ∧
-   (∀P x,Place.ord (constField F K) (ConstFiber F K) (e P) x=Place.ord F K P x) ∧
+theorem lyc:
+  letI:=lye F K
+  ∃e:Place F K ≃ Place (lx8 F K) (lx4 F K),
+   (∀P x,Place.val (lx8 F K) (lx4 F K) (e P) x=Place.val F K P x) ∧
+   (∀P x,Place.ord (lx8 F K) (lx4 F K) (e P) x=Place.ord F K P x) ∧
    (∀P,Place.deg F K P =
-    Module.finrank F (constField F K)*Place.deg (constField F K) (ConstFiber F K) (e P)):=by
- let:FiniteDimensional F (constField F K):=finiteDimensional_constField F K
+    Module.finrank F (lx8 F K)*Place.deg (lx8 F K) (lx4 F K) (e P)):=by
+ let:FiniteDimensional F (lx8 F K):=lye F K
  have hval_ne_top_F:∀P:Place F K,(Place.val F K P).valuationSubring≠ ⊤ := fun P htop=>by
-  obtain⟨π,_,hπ⟩:=Place.exists_uniformizer F K P
+  obtain⟨π,_,hπ⟩:=Place.k2j F K P
   have hmem:π⁻¹∈(Place.val F K P).valuationSubring:=by rw[htop];trivial
   rw[Valuation.mem_valuationSubring_iff,map_inv₀,hπ, ←WithZero.exp_neg,neg_neg] at hmem
   have h1:(1:ℤ)≤0:=WithZero.exp_le_exp.mp (by rw[WithZero.exp_zero];exact hmem)
   omega
- have hval_ne_top_C:∀Q:Place (constField F K) (ConstFiber F K),
-   (Place.val (constField F K) (ConstFiber F K) Q).valuationSubring≠ ⊤ := fun Q htop=>by
-  obtain⟨π,_,hπ⟩:=Place.exists_uniformizer (constField F K) (ConstFiber F K) Q
-  have hmem:π⁻¹∈(Place.val (constField F K) (ConstFiber F K) Q).valuationSubring:=by rw[htop];trivial
+ have hval_ne_top_C:∀Q:Place (lx8 F K) (lx4 F K),
+   (Place.val (lx8 F K) (lx4 F K) Q).valuationSubring≠ ⊤ := fun Q htop=>by
+  obtain⟨π,_,hπ⟩:=Place.k2j (lx8 F K) (lx4 F K) Q
+  have hmem:π⁻¹∈(Place.val (lx8 F K) (lx4 F K) Q).valuationSubring:=by rw[htop];trivial
   rw[Valuation.mem_valuationSubring_iff,map_inv₀,hπ, ←WithZero.exp_neg,neg_neg] at hmem
   have h1:(1:ℤ)≤0:=WithZero.exp_le_exp.mp (by rw[WithZero.exp_zero];exact hmem)
   omega
@@ -1086,12 +1086,12 @@ theorem exists_place_equiv_constField:
   cases P with
   | inl v=>
    change v.valuation K (algebraMap F K c)≤1
-   rw[IsScalarTower.algebraMap_apply F (O_fin F K) K];exact v.valuation_le_one _
+   rw[IsScalarTower.algebraMap_apply F (gfb F K) K];exact v.valuation_le_one _
   | inr w=>
    change w.valuation K (algebraMap F K c)≤1
-   rw[IsScalarTower.algebraMap_apply F (O_inf F K) K];exact w.valuation_le_one _
+   rw[IsScalarTower.algebraMap_apply F (k1A F K) K];exact w.valuation_le_one _
  have hval_F'_of_F:∀(V:ValuationSubring K),(∀c:F,algebraMap F K c∈V) →
-   ∀c:constField F K,(c:K)∈V:=by
+   ∀c:lx8 F K,(c:K)∈V:=by
   intro V hFV c
   obtain⟨p,hp_mon,hp_eval⟩:=c.2
   have hV_int:IsIntegral V (c:K):=by
@@ -1101,111 +1101,111 @@ theorem exists_place_equiv_constField:
    have hcomp:(algebraMap V K).comp φ=algebraMap F K:=RingHom.ext fun _=>rfl
    change Polynomial.eval₂ ((algebraMap V K).comp φ) c.1 p=0
    rw[hcomp];exact hp_eval
-  exact mem_valuationSubring_of_isIntegral V hV_int
- have hval_C:∀(Q:Place (constField F K) (ConstFiber F K)) (c:constField F K),
-   algebraMap (constField F K) (ConstFiber F K) c ∈
-    (Place.val (constField F K) (ConstFiber F K) Q).valuationSubring:=by
+  exact laV V hV_int
+ have hval_C:∀(Q:Place (lx8 F K) (lx4 F K)) (c:lx8 F K),
+   algebraMap (lx8 F K) (lx4 F K) c ∈
+    (Place.val (lx8 F K) (lx4 F K) Q).valuationSubring:=by
   intro Q c;rw[Valuation.mem_valuationSubring_iff]
   cases Q with
   | inl v=>
-   change v.valuation (ConstFiber F K) (algebraMap (constField F K) (ConstFiber F K) c)≤1
-   rw[IsScalarTower.algebraMap_apply (constField F K) (O_fin (constField F K) (ConstFiber F K)) (ConstFiber F K)]
+   change v.valuation (lx4 F K) (algebraMap (lx8 F K) (lx4 F K) c)≤1
+   rw[IsScalarTower.algebraMap_apply (lx8 F K) (gfb (lx8 F K) (lx4 F K)) (lx4 F K)]
    exact v.valuation_le_one _
   | inr w=>
-   change w.valuation (ConstFiber F K) (algebraMap (constField F K) (ConstFiber F K) c)≤1
-   rw[IsScalarTower.algebraMap_apply (constField F K) (O_inf (constField F K) (ConstFiber F K)) (ConstFiber F K)]
+   change w.valuation (lx4 F K) (algebraMap (lx8 F K) (lx4 F K) c)≤1
+   rw[IsScalarTower.algebraMap_apply (lx8 F K) (k1A (lx8 F K) (lx4 F K)) (lx4 F K)]
    exact w.valuation_le_one _
- have hfwd:∀P:Place F K, ∃! Q:Place (constField F K) (ConstFiber F K),
-   (Place.val (constField F K) (ConstFiber F K) Q).valuationSubring =
+ have hfwd:∀P:Place F K, ∃! Q:Place (lx8 F K) (lx4 F K),
+   (Place.val (lx8 F K) (lx4 F K) Q).valuationSubring =
     (Place.val F K P).valuationSubring:=fun P=>by
-  let VP:ValuationSubring (ConstFiber F K):=(Place.val F K P).valuationSubring
-  exact exists_unique_place_of_valuationSubring (C:=constField F K) (L:=ConstFiber F K)
+  let VP:ValuationSubring (lx4 F K):=(Place.val F K P).valuationSubring
+  exact lal (C:=lx8 F K) (L:=lx4 F K)
    VP (fun c=>hval_F'_of_F _ (hval_F P) c) (hval_ne_top_F P)
- have hbwd:∀Q:Place (constField F K) (ConstFiber F K), ∃! P:Place F K,
+ have hbwd:∀Q:Place (lx8 F K) (lx4 F K), ∃! P:Place F K,
    (Place.val F K P).valuationSubring =
-    (Place.val (constField F K) (ConstFiber F K) Q).valuationSubring:=fun Q=>by
-  let VQ:ValuationSubring K:=(Place.val (constField F K) (ConstFiber F K) Q).valuationSubring
-  exact exists_unique_place_of_valuationSubring (C:=F) (L:=K)
-   VQ (fun c=>hval_C Q (algebraMap F (constField F K) c)) (hval_ne_top_C Q)
- let toFun:Place F K→ Place (constField F K) (ConstFiber F K):=fun P=>(hfwd P).choose
- let invFun:Place (constField F K) (ConstFiber F K)→ Place F K:=fun Q=>(hbwd Q).choose
- have hto_spec:∀P,(Place.val (constField F K) (ConstFiber F K) (toFun P)).valuationSubring =
+    (Place.val (lx8 F K) (lx4 F K) Q).valuationSubring:=fun Q=>by
+  let VQ:ValuationSubring K:=(Place.val (lx8 F K) (lx4 F K) Q).valuationSubring
+  exact lal (C:=F) (L:=K)
+   VQ (fun c=>hval_C Q (algebraMap F (lx8 F K) c)) (hval_ne_top_C Q)
+ let toFun:Place F K→ Place (lx8 F K) (lx4 F K):=fun P=>(hfwd P).choose
+ let invFun:Place (lx8 F K) (lx4 F K)→ Place F K:=fun Q=>(hbwd Q).choose
+ have hto_spec:∀P,(Place.val (lx8 F K) (lx4 F K) (toFun P)).valuationSubring =
    (Place.val F K P).valuationSubring:=fun P=>(hfwd P).choose_spec.1
  have hinv_spec:∀Q,(Place.val F K (invFun Q)).valuationSubring =
-   (Place.val (constField F K) (ConstFiber F K) Q).valuationSubring:=fun Q=>(hbwd Q).choose_spec.1
- let e:Place F K ≃ Place (constField F K) (ConstFiber F K):=
+   (Place.val (lx8 F K) (lx4 F K) Q).valuationSubring:=fun Q=>(hbwd Q).choose_spec.1
+ let e:Place F K ≃ Place (lx8 F K) (lx4 F K):=
   { toFun:=toFun
     invFun:=invFun
     left_inv:=fun P=>
-     (exists_unique_place_of_valuationSubring (C:=F) (L:=K)
+     (lal (C:=F) (L:=K)
       (Place.val F K P).valuationSubring (hval_F P) (hval_ne_top_F P)).unique
       (by rw[hinv_spec,hto_spec]) rfl
     right_inv:=fun Q=>
-     (exists_unique_place_of_valuationSubring (C:=constField F K) (L:=ConstFiber F K)
-      (Place.val (constField F K) (ConstFiber F K) Q).valuationSubring (hval_C Q) (hval_ne_top_C Q)).unique
+     (lal (C:=lx8 F K) (L:=lx4 F K)
+      (Place.val (lx8 F K) (lx4 F K) Q).valuationSubring (hval_C Q) (hval_ne_top_C Q)).unique
       (by rw[hto_spec,hinv_spec]) rfl }
- have hval_eq:∀P x,Place.val (constField F K) (ConstFiber F K) (e P) x=Place.val F K P x:=by
+ have hval_eq:∀P x,Place.val (lx8 F K) (lx4 F K) (e P) x=Place.val F K P x:=by
   intro P x
   let xK:K:=x
-  change Place.val (constField F K) (ConstFiber F K) (e P) x=Place.val F K P xK
+  change Place.val (lx8 F K) (lx4 F K) (e P) x=Place.val F K P xK
   by_cases hx0:x=0
   · have hxK0:xK=0:=hx0
     rw[hx0,hxK0,map_zero,map_zero]
   have hxK0:xK≠0:=hx0
-  obtain⟨π₁,hπ₁0,hπ₁⟩:=Place.exists_uniformizer F K P
-  obtain⟨π₂,hπ₂0,hπ₂⟩:=Place.exists_uniformizer (constField F K) (ConstFiber F K) (e P)
-  have hle_iff:∀y:ConstFiber F K,
+  obtain⟨π₁,hπ₁0,hπ₁⟩:=Place.k2j F K P
+  obtain⟨π₂,hπ₂0,hπ₂⟩:=Place.k2j (lx8 F K) (lx4 F K) (e P)
+  have hle_iff:∀y:lx4 F K,
     let yK:K:=y
-    Place.val (constField F K) (ConstFiber F K) (e P) y≤1↔Place.val F K P yK≤1:=by
+    Place.val (lx8 F K) (lx4 F K) (e P) y≤1↔Place.val F K P yK≤1:=by
    intro y
-   change y∈(Place.val (constField F K) (ConstFiber F K) (toFun P)).valuationSubring↔
+   change y∈(Place.val (lx8 F K) (lx4 F K) (toFun P)).valuationSubring↔
     (y:K)∈(Place.val F K P).valuationSubring
    rw[hto_spec P]
    exact Iff.rfl
-  have hlt_iff:∀y:ConstFiber F K,y≠0 →
+  have hlt_iff:∀y:lx4 F K,y≠0 →
     let yK:K:=y
-    (Place.val (constField F K) (ConstFiber F K) (e P) y<1↔Place.val F K P yK<1):=by
+    (Place.val (lx8 F K) (lx4 F K) (e P) y<1↔Place.val F K P yK<1):=by
    intro y hy
    let yK:K:=y
    have hyK:yK≠0:=hy
    have h1:Place.val F K P yK<1↔ ¬ Place.val F K P yK⁻¹≤1:=by
     rw[map_inv₀,not_le]
     exact(one_lt_inv₀ (WithZero.pos_iff_ne_zero.mpr ((Valuation.ne_zero_iff _).mpr hyK))).symm
-   have h2:Place.val (constField F K) (ConstFiber F K) (e P) y<1↔
-     ¬ Place.val (constField F K) (ConstFiber F K) (e P) y⁻¹≤1:=by
+   have h2:Place.val (lx8 F K) (lx4 F K) (e P) y<1↔
+     ¬ Place.val (lx8 F K) (lx4 F K) (e P) y⁻¹≤1:=by
     rw[map_inv₀,not_le]
     exact(one_lt_inv₀ (WithZero.pos_iff_ne_zero.mpr ((Valuation.ne_zero_iff _).mpr hy))).symm
-   change Place.val (constField F K) (ConstFiber F K) (e P) y<1↔Place.val F K P yK<1
+   change Place.val (lx8 F K) (lx4 F K) (e P) y<1↔Place.val F K P yK<1
    rw[h1,h2]
    exact not_congr (hle_iff y⁻¹)
-  have heq1_iff:∀y:ConstFiber F K,y≠0 →
+  have heq1_iff:∀y:lx4 F K,y≠0 →
     let yK:K:=y
-    (Place.val (constField F K) (ConstFiber F K) (e P) y=1↔Place.val F K P yK=1):=by
+    (Place.val (lx8 F K) (lx4 F K) (e P) y=1↔Place.val F K P yK=1):=by
    intro y hy;constructor<;>intro h
    · exact le_antisymm ((hle_iff y).mp h.le) (not_lt.mp fun hlt=>(lt_irrefl (1:WithZero (Multiplicative ℤ)))
       (h ▸ (hlt_iff y hy).mpr hlt))
    · exact le_antisymm ((hle_iff y).mpr h.le) (not_lt.mp fun hlt=>(lt_irrefl (1:WithZero (Multiplicative ℤ)))
       (h ▸ (hlt_iff y hy).mp hlt))
-  let π₁':ConstFiber F K:=π₁
+  let π₁':lx4 F K:=π₁
   let π₂K:K:=π₂
   have hπ₁'0:π₁'≠0:=hπ₁0
   have hπ₂K0:π₂K≠0:=hπ₂0
-  have hπ₁_lt:Place.val (constField F K) (ConstFiber F K) (e P) π₁'<1:=
+  have hπ₁_lt:Place.val (lx8 F K) (lx4 F K) (e P) π₁'<1:=
    (hlt_iff π₁' hπ₁'0).mpr (by change Place.val F K P π₁<1;rw[hπ₁, ←WithZero.exp_zero,WithZero.exp_lt_exp];omega)
   have hπ₂_lt:Place.val F K P π₂K<1:=
    (hlt_iff π₂ hπ₂0).mp (by rw[hπ₂, ←WithZero.exp_zero,WithZero.exp_lt_exp];omega)
-  have hπ₁_le:Place.val (constField F K) (ConstFiber F K) (e P) π₁'≤WithZero.exp (-1:ℤ):=by
-   have hne:Place.val (constField F K) (ConstFiber F K) (e P) π₁'≠0:=(Valuation.ne_zero_iff _).mpr hπ₁'0
+  have hπ₁_le:Place.val (lx8 F K) (lx4 F K) (e P) π₁'≤WithZero.exp (-1:ℤ):=by
+   have hne:Place.val (lx8 F K) (lx4 F K) (e P) π₁'≠0:=(Valuation.ne_zero_iff _).mpr hπ₁'0
    rw[←WithZero.exp_log hne, ←WithZero.exp_zero,WithZero.exp_lt_exp] at hπ₁_lt
    rw[←WithZero.exp_log hne,WithZero.exp_le_exp];omega
   have hπ₂_le:Place.val F K P π₂K≤WithZero.exp (-1:ℤ):=by
    have hne:Place.val F K P π₂K≠0:=(Valuation.ne_zero_iff _).mpr hπ₂K0
    rw[←WithZero.exp_log hne, ←WithZero.exp_zero,WithZero.exp_lt_exp] at hπ₂_lt
    rw[←WithZero.exp_log hne,WithZero.exp_le_exp];omega
-  have hπ₁_eq:Place.val (constField F K) (ConstFiber F K) (e P) π₁'=WithZero.exp (-1:ℤ):=by
+  have hπ₁_eq:Place.val (lx8 F K) (lx4 F K) (e P) π₁'=WithZero.exp (-1:ℤ):=by
    apply le_antisymm hπ₁_le
    by_contra hlt;push Not at hlt
-   have hdiv_lt:Place.val (constField F K) (ConstFiber F K) (e P) (π₁'/π₂)<1:=by
+   have hdiv_lt:Place.val (lx8 F K) (lx4 F K) (e P) (π₁'/π₂)<1:=by
     rw[map_div₀,hπ₂]
     exact(div_lt_one₀ (WithZero.zero_lt_coe _)).mpr hlt
    have hdiv_lt1:Place.val F K P (π₁/π₂K)<1:=
@@ -1218,21 +1218,21 @@ theorem exists_place_equiv_constField:
   have hk_val:Place.val F K P xK=WithZero.exp (-k):=by
    change Place.val F K P xK=WithZero.exp (-(if xK=0 then 0 else -WithZero.log (Place.val F K P xK)))
    rw[ite_eq_right hxK0,neg_neg,WithZero.exp_log ((Valuation.ne_zero_iff _).mpr hxK0)]
-  let u:ConstFiber F K:=x/π₁'^k
+  let u:lx4 F K:=x/π₁'^k
   let uK:K:=u
   have hu0:u≠0:=div_ne_zero hx0 (zpow_ne_zero k hπ₁'0)
   have hu1:Place.val F K P uK=1:=by
    change Place.val F K P (xK/π₁^k)=1
    rw[map_div₀,map_zpow₀,hk_val,hπ₁, ←WithZero.exp_zsmul,smul_eq_mul,mul_neg_one,
     div_self WithZero.coe_ne_zero]
-  have hu2:Place.val (constField F K) (ConstFiber F K) (e P) u=1:=(heq1_iff u hu0).mpr hu1
+  have hu2:Place.val (lx8 F K) (lx4 F K) (e P) u=1:=(heq1_iff u hu0).mpr hu1
   have hx_eq:x=u*π₁'^k:=(div_mul_cancel₀ x (zpow_ne_zero k hπ₁'0)).symm
   have hxK_eq:xK=uK*π₁^k:=hx_eq
   rw[hx_eq,hxK_eq,map_mul,map_zpow₀,map_mul,map_zpow₀,hu1,hu2,one_mul,one_mul,hπ₁,hπ₁_eq]
- have hord_eq:∀P x,Place.ord (constField F K) (ConstFiber F K) (e P) x=Place.ord F K P x:=by
+ have hord_eq:∀P x,Place.ord (lx8 F K) (lx4 F K) (e P) x=Place.ord F K P x:=by
   intro P x
   let xK:K:=x
-  change Place.ord (constField F K) (ConstFiber F K) (e P) x=Place.ord F K P xK
+  change Place.ord (lx8 F K) (lx4 F K) (e P) x=Place.ord F K P xK
   by_cases hx0:x=0
   · have hxK:xK=0:=hx0
     unfold Place.ord
@@ -1242,30 +1242,30 @@ theorem exists_place_equiv_constField:
     rw[ite_eq_right hx0,ite_eq_right hxK]
     exact congr_arg (fun v=> -WithZero.log v) (hval_eq P x)
  have hdeg_eq:∀P,Place.deg F K P =
-   Module.finrank F (constField F K)*Place.deg (constField F K) (ConstFiber F K) (e P):=by
+   Module.finrank F (lx8 F K)*Place.deg (lx8 F K) (lx4 F K) (e P):=by
   intro P
   let V:=(Place.val F K P).valuationSubring
-  let V':=(Place.val (constField F K) (ConstFiber F K) (e P)).valuationSubring
+  let V':=(Place.val (lx8 F K) (lx4 F K) (e P)).valuationSubring
   have hV:V'=V:=hto_spec P
   let:Algebra F V:=
    RingHom.toAlgebra ((algebraMap F K).codRestrict V.toSubring fun c=>hval_F P c)
-  let:Algebra (constField F K) V:=
-   RingHom.toAlgebra ((algebraMap (constField F K) K).codRestrict V.toSubring
+  let:Algebra (lx8 F K) V:=
+   RingHom.toAlgebra ((algebraMap (lx8 F K) K).codRestrict V.toSubring
     fun c=>hval_F'_of_F V (hval_F P) c)
-  let:Algebra (constField F K) V':=
-   RingHom.toAlgebra ((algebraMap (constField F K) (ConstFiber F K)).codRestrict V'.toSubring
+  let:Algebra (lx8 F K) V':=
+   RingHom.toAlgebra ((algebraMap (lx8 F K) (lx4 F K)).codRestrict V'.toSubring
     fun c=>hval_C (e P) c)
   have:IsScalarTower F V K:=IsScalarTower.of_algebraMap_eq fun _=>rfl
-  have:IsScalarTower (constField F K) V' (ConstFiber F K):=
+  have:IsScalarTower (lx8 F K) V' (lx4 F K):=
    IsScalarTower.of_algebraMap_eq fun _=>rfl
-  have:IsScalarTower F (constField F K) V:=
+  have:IsScalarTower F (lx8 F K) V:=
    IsScalarTower.of_algebraMap_eq fun _=>Subtype.ext rfl
-  have:IsScalarTower F (constField F K) (IsLocalRing.ResidueField V):=
+  have:IsScalarTower F (lx8 F K) (IsLocalRing.ResidueField V):=
    IsScalarTower.of_algebraMap_eq fun _=>rfl
-  rw[place_deg_eq_finrank_residueField P,place_deg_eq_finrank_residueField (e P)]
-  have hres_eq:Module.finrank (constField F K) (IsLocalRing.ResidueField V') =
-    Module.finrank (constField F K) (IsLocalRing.ResidueField V):=by
-   let eVV:V' ≃ₐ[constField F K] V:=
+  rw[lyy P,lyy (e P)]
+  have hres_eq:Module.finrank (lx8 F K) (IsLocalRing.ResidueField V') =
+    Module.finrank (lx8 F K) (IsLocalRing.ResidueField V):=by
+   let eVV:V' ≃ₐ[lx8 F K] V:=
     { toFun:=fun x=>⟨x.1,hV ▸ x.2⟩
       invFun:=fun y=>⟨y.1,hV.symm ▸ y.2⟩
       left_inv:=fun _=>Subtype.ext rfl
@@ -1273,15 +1273,15 @@ theorem exists_place_equiv_constField:
       map_mul':=fun _ _=>Subtype.ext rfl
       map_add':=fun _ _=>Subtype.ext rfl
       commutes':=fun _=>Subtype.ext rfl }
-   exact finrank_residueField_eq_of_algEquiv eVV
-  have hfd_res:FiniteDimensional (constField F K) (IsLocalRing.ResidueField V):=by
-   have hpos:0<Place.deg (constField F K) (ConstFiber F K) (e P):=Place.deg_pos _ _ (e P)
-   rw[place_deg_eq_finrank_residueField (e P),hres_eq] at hpos
+   exact lyi eVV
+  have hfd_res:FiniteDimensional (lx8 F K) (IsLocalRing.ResidueField V):=by
+   have hpos:0<Place.deg (lx8 F K) (lx4 F K) (e P):=Place.deg_pos _ _ (e P)
+   rw[lyy (e P),hres_eq] at hpos
    exact Module.finite_of_finrank_pos hpos
   rw[hres_eq]
-  exact(Module.finrank_mul_finrank F (constField F K) (IsLocalRing.ResidueField V)).symm
+  exact(Module.finrank_mul_finrank F (lx8 F K) (IsLocalRing.ResidueField V)).symm
  exact⟨e,hval_eq,hord_eq,hdeg_eq⟩
-private lemma not_sq_dvd_map_of_separable{E E':Type*} [Field E][Field E'][Algebra E E']
+private lemma lyv{E E':Type*} [Field E][Field E'][Algebra E E']
   [FiniteDimensional E E'][Algebra.IsSeparable E E']
   {f:E[X]}(hf_irr:Irreducible f){g:E'[X]}(hg_prime:Prime g):
   ¬ g^2∣f.map (algebraMap E E'):=by
@@ -1513,99 +1513,99 @@ private lemma not_sq_dvd_map_of_separable{E E':Type*} [Field E][Field E'][Algebr
  apply hh0
  rw[hh_decomp]
  exact Finset.sum_eq_zero fun i _=>by rw[hu0 i,Polynomial.map_zero,zero_mul]
-lemma ramificationIdx_constField_eq
+lemma lyE
   (htame:ringChar F=0∨Module.finrank (RatFunc F) K<ringChar F)
-  (e:Place F K ≃ Place (constField F K) (ConstFiber F K))
-  (hord:∀P x,Place.ord (constField F K) (ConstFiber F K) (e P) x=Place.ord F K P x)
+  (e:Place F K ≃ Place (lx8 F K) (lx4 F K))
+  (hord:∀P x,Place.ord (lx8 F K) (lx4 F K) (e P) x=Place.ord F K P x)
   (P:Place F K):
   Place.ramificationIdx F K P =
-   Place.ramificationIdx (constField F K) (ConstFiber F K) (e P):=by
- let:FiniteDimensional F (constField F K):=finiteDimensional_constField F K
- have hF'_le:Module.finrank F (constField F K)≤Module.finrank (RatFunc F) K:=by
-  have hmul:=finrank_constField_mul_constFiber F K
-  have hpos:1≤Module.finrank (RatFunc (constField F K)) (ConstFiber F K):=Module.finrank_pos
+   Place.ramificationIdx (lx8 F K) (lx4 F K) (e P):=by
+ let:FiniteDimensional F (lx8 F K):=lye F K
+ have hF'_le:Module.finrank F (lx8 F K)≤Module.finrank (RatFunc F) K:=by
+  have hmul:=lyg F K
+  have hpos:1≤Module.finrank (RatFunc (lx8 F K)) (lx4 F K):=Module.finrank_pos
   nlinarith
- have hF'_sep:Algebra.IsSeparable F (constField F K):=by
-  apply isSeparable_of_finrank_lt_char
+ have hF'_sep:Algebra.IsSeparable F (lx8 F K):=by
+  apply k3o
   rcases htame with h0 | hlt
   · exact Or.inl h0
   · exact Or.inr (lt_of_le_of_lt hF'_le hlt)
  cases hP:P with
  | inr w=>
-  have hQ_inr:∃w':HeightOneSpectrum (O_inf (constField F K) (ConstFiber F K)),e (Sum.inr w)=Sum.inr w':=by
+  have hQ_inr:∃w':HeightOneSpectrum (k1A (lx8 F K) (lx4 F K)),e (Sum.inr w)=Sum.inr w':=by
    cases hQ:e (Sum.inr w) with
    | inr w'=>exact⟨w',rfl⟩
    | inl v'=>
     exfalso
     have hord_X:Place.ord F K (Sum.inr w) (algebraMap (RatFunc F) K RatFunc.X)<0:=by
-     have h1:=poleDivElem_X (F:=F) (K:=K)
+     have h1:=lyA (F:=F) (K:=K)
      have h2:=congr_arg (fun D:Divisor F K=>D (Sum.inr w)) h1
      have hX0:algebraMap (RatFunc F) K RatFunc.X≠0:=
       (map_ne_zero_iff _ (algebraMap (RatFunc F) K).injective).mpr RatFunc.X_ne_zero
-     rw[poleDivElem_apply hX0,poleDivX_inr] at h2
+     rw[lyB hX0,k3C] at h2
      have hpos:=Place.ramificationIdx_pos F K (Sum.inr w)
-     change 1≤w.asIdeal.ramificationIdx (InftyRing F) at hpos
+     change 1≤w.asIdeal.ramificationIdx (k1y F) at hpos
      omega
-    have hord_X':0≤Place.ord (constField F K) (ConstFiber F K) (Sum.inl v')
-      (algebraMap (RatFunc (constField F K)) (ConstFiber F K) RatFunc.X):=by
-     have h1:=poleDivElem_X (F:=constField F K) (K:=ConstFiber F K)
-     have h2:=congr_arg (fun D:Divisor (constField F K) (ConstFiber F K)=>D (Sum.inl v')) h1
-     have hX0':algebraMap (RatFunc (constField F K)) (ConstFiber F K) RatFunc.X≠0:=
-      (map_ne_zero_iff _ (algebraMap (RatFunc (constField F K)) (ConstFiber F K)).injective).mpr RatFunc.X_ne_zero
-     rw[poleDivElem_apply hX0',poleDivX_inl] at h2
+    have hord_X':0≤Place.ord (lx8 F K) (lx4 F K) (Sum.inl v')
+      (algebraMap (RatFunc (lx8 F K)) (lx4 F K) RatFunc.X):=by
+     have h1:=lyA (F:=lx8 F K) (K:=lx4 F K)
+     have h2:=congr_arg (fun D:Divisor (lx8 F K) (lx4 F K)=>D (Sum.inl v')) h1
+     have hX0':algebraMap (RatFunc (lx8 F K)) (lx4 F K) RatFunc.X≠0:=
+      (map_ne_zero_iff _ (algebraMap (RatFunc (lx8 F K)) (lx4 F K)).injective).mpr RatFunc.X_ne_zero
+     rw[lyB hX0',k3B] at h2
      omega
-    have hXeq:(algebraMap (RatFunc (constField F K)) (ConstFiber F K) RatFunc.X:K) =
-      algebraMap (RatFunc F) K RatFunc.X:=ratFuncConstToK_X F K
+    have hXeq:(algebraMap (RatFunc (lx8 F K)) (lx4 F K) RatFunc.X:K) =
+      algebraMap (RatFunc F) K RatFunc.X:=lyI F K
     rw[←hQ,hord (Sum.inr w),hXeq] at hord_X'
     omega
   obtain⟨w',hw'⟩:=hQ_inr
   rw[hw']
-  have h1:=congr_arg (fun D:Divisor F K=>D (Sum.inr w)) (poleDivElem_X (F:=F) (K:=K))
-  have h2:=congr_arg (fun D:Divisor (constField F K) (ConstFiber F K)=>D (Sum.inr w'))
-   (poleDivElem_X (F:=constField F K) (K:=ConstFiber F K))
+  have h1:=congr_arg (fun D:Divisor F K=>D (Sum.inr w)) (lyA (F:=F) (K:=K))
+  have h2:=congr_arg (fun D:Divisor (lx8 F K) (lx4 F K)=>D (Sum.inr w'))
+   (lyA (F:=lx8 F K) (K:=lx4 F K))
   have hX0:algebraMap (RatFunc F) K RatFunc.X≠0:=
    (map_ne_zero_iff _ (algebraMap (RatFunc F) K).injective).mpr RatFunc.X_ne_zero
-  have hX0':algebraMap (RatFunc (constField F K)) (ConstFiber F K) RatFunc.X≠0:=
-   (map_ne_zero_iff _ (algebraMap (RatFunc (constField F K)) (ConstFiber F K)).injective).mpr RatFunc.X_ne_zero
-  rw[poleDivElem_apply hX0,poleDivX_inr] at h1
-  rw[poleDivElem_apply hX0',poleDivX_inr] at h2
-  have hXeq:(algebraMap (RatFunc (constField F K)) (ConstFiber F K) RatFunc.X:K) =
-    algebraMap (RatFunc F) K RatFunc.X:=ratFuncConstToK_X F K
+  have hX0':algebraMap (RatFunc (lx8 F K)) (lx4 F K) RatFunc.X≠0:=
+   (map_ne_zero_iff _ (algebraMap (RatFunc (lx8 F K)) (lx4 F K)).injective).mpr RatFunc.X_ne_zero
+  rw[lyB hX0,k3C] at h1
+  rw[lyB hX0',k3C] at h2
+  have hXeq:(algebraMap (RatFunc (lx8 F K)) (lx4 F K) RatFunc.X:K) =
+    algebraMap (RatFunc F) K RatFunc.X:=lyI F K
   rw[←hw',hord (Sum.inr w),hXeq] at h2
-  have he1:(w.asIdeal.ramificationIdx (InftyRing F):ℤ) =
-    (w'.asIdeal.ramificationIdx (InftyRing (constField F K)):ℤ):=h1.symm.trans h2
+  have he1:(w.asIdeal.ramificationIdx (k1y F):ℤ) =
+    (w'.asIdeal.ramificationIdx (k1y (lx8 F K)):ℤ):=h1.symm.trans h2
   exact Int.ofNat.inj he1
  | inl v=>
-  have hQ_inl:∃v':HeightOneSpectrum (O_fin (constField F K) (ConstFiber F K)),e (Sum.inl v)=Sum.inl v':=by
+  have hQ_inl:∃v':HeightOneSpectrum (gfb (lx8 F K) (lx4 F K)),e (Sum.inl v)=Sum.inl v':=by
    cases hQ:e (Sum.inl v) with
    | inl v'=>exact⟨v',rfl⟩
    | inr w'=>
     exfalso
     have hord_X:0≤Place.ord F K (Sum.inl v) (algebraMap (RatFunc F) K RatFunc.X):=by
-     have h1:=congr_arg (fun D:Divisor F K=>D (Sum.inl v)) (poleDivElem_X (F:=F) (K:=K))
+     have h1:=congr_arg (fun D:Divisor F K=>D (Sum.inl v)) (lyA (F:=F) (K:=K))
      have hX0:algebraMap (RatFunc F) K RatFunc.X≠0:=
       (map_ne_zero_iff _ (algebraMap (RatFunc F) K).injective).mpr RatFunc.X_ne_zero
-     rw[poleDivElem_apply hX0,poleDivX_inl] at h1
+     rw[lyB hX0,k3B] at h1
      omega
-    have hord_X':Place.ord (constField F K) (ConstFiber F K) (Sum.inr w')
-      (algebraMap (RatFunc (constField F K)) (ConstFiber F K) RatFunc.X)<0:=by
-     have h1:=congr_arg (fun D:Divisor (constField F K) (ConstFiber F K)=>D (Sum.inr w'))
-      (poleDivElem_X (F:=constField F K) (K:=ConstFiber F K))
-     have hX0':algebraMap (RatFunc (constField F K)) (ConstFiber F K) RatFunc.X≠0:=
-      (map_ne_zero_iff _ (algebraMap (RatFunc (constField F K)) (ConstFiber F K)).injective).mpr RatFunc.X_ne_zero
-     rw[poleDivElem_apply hX0',poleDivX_inr] at h1
-     have hpos:=Place.ramificationIdx_pos (constField F K) (ConstFiber F K) (Sum.inr w')
-     change 1≤w'.asIdeal.ramificationIdx (InftyRing (constField F K)) at hpos
+    have hord_X':Place.ord (lx8 F K) (lx4 F K) (Sum.inr w')
+      (algebraMap (RatFunc (lx8 F K)) (lx4 F K) RatFunc.X)<0:=by
+     have h1:=congr_arg (fun D:Divisor (lx8 F K) (lx4 F K)=>D (Sum.inr w'))
+      (lyA (F:=lx8 F K) (K:=lx4 F K))
+     have hX0':algebraMap (RatFunc (lx8 F K)) (lx4 F K) RatFunc.X≠0:=
+      (map_ne_zero_iff _ (algebraMap (RatFunc (lx8 F K)) (lx4 F K)).injective).mpr RatFunc.X_ne_zero
+     rw[lyB hX0',k3C] at h1
+     have hpos:=Place.ramificationIdx_pos (lx8 F K) (lx4 F K) (Sum.inr w')
+     change 1≤w'.asIdeal.ramificationIdx (k1y (lx8 F K)) at hpos
      omega
-    have hXeq:(algebraMap (RatFunc (constField F K)) (ConstFiber F K) RatFunc.X:K) =
-      algebraMap (RatFunc F) K RatFunc.X:=ratFuncConstToK_X F K
+    have hXeq:(algebraMap (RatFunc (lx8 F K)) (lx4 F K) RatFunc.X:K) =
+      algebraMap (RatFunc F) K RatFunc.X:=lyI F K
     rw[←hQ,hord (Sum.inl v),hXeq] at hord_X'
     omega
   obtain⟨v',hv'⟩:=hQ_inl
   rw[hv']
   have hp_ne:v.asIdeal.under F[X]≠ ⊥ := by
    intro hbot
-   have:Algebra.IsIntegral F[X] (O_fin F K):=IsIntegralClosure.isIntegral_algebra F[X] K
+   have:Algebra.IsIntegral F[X] (gfb F K):=IsIntegralClosure.isIntegral_algebra F[X] K
    exact v.ne_bot (Ideal.eq_bot_of_under_eq_bot hbot)
   let p:HeightOneSpectrum F[X]:=⟨v.asIdeal.under F[X],inferInstance,hp_ne⟩
   have:v.asIdeal.LiesOver p.asIdeal:=⟨rfl⟩
@@ -1614,23 +1614,23 @@ lemma ramificationIdx_constField_eq
   have hf0:f≠0:=fun h0=>hp_ne (by rw[show v.asIdeal.under F[X]=p.asIdeal from rfl,hf_span,h0,Ideal.span_singleton_zero])
   have hf_prime:Prime f:=(Ideal.span_singleton_prime hf0).mp (hf_span ▸ p.isPrime)
   have hf_irr:Irreducible f:=hf_prime.irreducible
-  have hp'_ne:v'.asIdeal.under (Polynomial (constField F K))≠ ⊥ := by
+  have hp'_ne:v'.asIdeal.under (Polynomial (lx8 F K))≠ ⊥ := by
    intro hbot
-   have:Algebra.IsIntegral (Polynomial (constField F K)) (O_fin (constField F K) (ConstFiber F K)):=
-    IsIntegralClosure.isIntegral_algebra (Polynomial (constField F K)) (ConstFiber F K)
+   have:Algebra.IsIntegral (Polynomial (lx8 F K)) (gfb (lx8 F K) (lx4 F K)):=
+    IsIntegralClosure.isIntegral_algebra (Polynomial (lx8 F K)) (lx4 F K)
    exact v'.ne_bot (Ideal.eq_bot_of_under_eq_bot hbot)
-  let p':HeightOneSpectrum (Polynomial (constField F K)):=⟨v'.asIdeal.under _,inferInstance,hp'_ne⟩
+  let p':HeightOneSpectrum (Polynomial (lx8 F K)):=⟨v'.asIdeal.under _,inferInstance,hp'_ne⟩
   have:v'.asIdeal.LiesOver p'.asIdeal:=⟨rfl⟩
-  obtain⟨g,hg_gen⟩:=IsPrincipalIdealRing.principal p'.asIdeal
-  have hg_span:p'.asIdeal=Ideal.span ({g}:Set (Polynomial (constField F K))):=by
-   simpa[Ideal.submodule_span_eq] using hg_gen
+  obtain⟨g,lez⟩:=IsPrincipalIdealRing.principal p'.asIdeal
+  have hg_span:p'.asIdeal=Ideal.span ({g}:Set (Polynomial (lx8 F K))):=by
+   simpa[Ideal.submodule_span_eq] using lez
   have hg0:g≠0:=fun h0=>hp'_ne (by rw[show v'.asIdeal.under _=p'.asIdeal from rfl,hg_span,h0,Ideal.span_singleton_zero])
   have hg_prime:Prime g:=(Ideal.span_singleton_prime hg0).mp (hg_span ▸ p'.isPrime)
-  let f':Polynomial (constField F K):=f.map (algebraMap F (constField F K))
-  have hf'_eq:algebraMap (Polynomial (constField F K)) (ConstFiber F K) f'=algebraMap F[X] K f:=by
-   have h1:=ratFuncConstToK_map_ratFunc F K (algebraMap F[X] (RatFunc F) f)
-   rw[ratFuncMapConst_algebraMap F K f] at h1
-   change ratFuncConstToK F K (algebraMap (Polynomial (constField F K)) (RatFunc (constField F K)) f') =
+  let f':Polynomial (lx8 F K):=f.map (algebraMap F (lx8 F K))
+  have hf'_eq:algebraMap (Polynomial (lx8 F K)) (lx4 F K) f'=algebraMap F[X] K f:=by
+   have h1:=lyK F K (algebraMap F[X] (RatFunc F) f)
+   rw[lyQ F K f] at h1
+   change lyH F K (algebraMap (Polynomial (lx8 F K)) (RatFunc (lx8 F K)) f') =
     algebraMap F[X] K f
    rw[h1,IsScalarTower.algebraMap_apply F[X] (RatFunc F) K]
   have hord_f:Place.ord F K (Sum.inl v) (algebraMap F[X] K f)=(v.asIdeal.ramificationIdx F[X]:ℤ):=by
@@ -1656,30 +1656,30 @@ lemma ramificationIdx_constField_eq
    rw[hval_f,WithZero.log_exp,neg_neg]
   have hgf':g∣f':=by
    rw[←Ideal.mem_span_singleton, ←hg_span]
-   change algebraMap (Polynomial (constField F K)) (O_fin (constField F K) (ConstFiber F K)) f'∈v'.asIdeal
+   change algebraMap (Polynomial (lx8 F K)) (gfb (lx8 F K) (lx4 F K)) f'∈v'.asIdeal
    rw[←HeightOneSpectrum.intValuation_lt_one_iff_mem,
-    ←HeightOneSpectrum.valuation_of_algebraMap (K:=ConstFiber F K)]
-   change v'.valuation (ConstFiber F K)
-    (algebraMap (O_fin (constField F K) (ConstFiber F K)) (ConstFiber F K)
-     (algebraMap (Polynomial (constField F K)) (O_fin (constField F K) (ConstFiber F K)) f'))<1
-   rw[←IsScalarTower.algebraMap_apply (Polynomial (constField F K))
-    (O_fin (constField F K) (ConstFiber F K)) (ConstFiber F K)]
-   have hord_pos:0<Place.ord (constField F K) (ConstFiber F K) (Sum.inl v')
-     (algebraMap (Polynomial (constField F K)) (ConstFiber F K) f'):=by
+    ←HeightOneSpectrum.valuation_of_algebraMap (K:=lx4 F K)]
+   change v'.valuation (lx4 F K)
+    (algebraMap (gfb (lx8 F K) (lx4 F K)) (lx4 F K)
+     (algebraMap (Polynomial (lx8 F K)) (gfb (lx8 F K) (lx4 F K)) f'))<1
+   rw[←IsScalarTower.algebraMap_apply (Polynomial (lx8 F K))
+    (gfb (lx8 F K) (lx4 F K)) (lx4 F K)]
+   have hord_pos:0<Place.ord (lx8 F K) (lx4 F K) (Sum.inl v')
+     (algebraMap (Polynomial (lx8 F K)) (lx4 F K) f'):=by
     rw[←hv',hord (Sum.inl v),hf'_eq,hord_f]
     exact Nat.cast_pos.mpr (Place.ramificationIdx_pos F K (Sum.inl v))
-   have hfK':algebraMap (Polynomial (constField F K)) (ConstFiber F K) f'≠0:=by
+   have hfK':algebraMap (Polynomial (lx8 F K)) (lx4 F K) f'≠0:=by
     rw[hf'_eq,IsScalarTower.algebraMap_apply F[X] (RatFunc F) K]
     exact(map_ne_zero_iff _ (algebraMap (RatFunc F) K).injective).mpr
      ((map_ne_zero_iff _ (IsFractionRing.injective F[X] (RatFunc F))).mpr hf0)
    unfold Place.ord at hord_pos;rw[ite_eq_right hfK'] at hord_pos
-   change 0 < -WithZero.log (v'.valuation (ConstFiber F K)
-    (algebraMap (Polynomial (constField F K)) (ConstFiber F K) f')) at hord_pos
-   have hne:v'.valuation (ConstFiber F K)
-     (algebraMap (Polynomial (constField F K)) (ConstFiber F K) f')≠0:=
+   change 0 < -WithZero.log (v'.valuation (lx4 F K)
+    (algebraMap (Polynomial (lx8 F K)) (lx4 F K) f')) at hord_pos
+   have hne:v'.valuation (lx4 F K)
+     (algebraMap (Polynomial (lx8 F K)) (lx4 F K) f')≠0:=
     (Valuation.ne_zero_iff _).mpr hfK'
    rw[←WithZero.exp_log hne, ←WithZero.exp_zero,WithZero.exp_lt_exp];omega
-  have hnot_g2:¬ g^2∣f':=not_sq_dvd_map_of_separable hf_irr hg_prime
+  have hnot_g2:¬ g^2∣f':=lyv hf_irr hg_prime
   have hval_p':p'.intValuation f'=WithZero.exp (-1:ℤ):=by
    obtain⟨k,hk⟩:=hgf'
    have hk_not_g:¬ g∣k:=fun hgk=>hnot_g2 (by
@@ -1694,56 +1694,56 @@ lemma ramificationIdx_constField_eq
     simp
    have hk_val:p'.intValuation k=1:=p'.intValuation_eq_one_iff.mpr hk_not_p'
    rw[hk,map_mul,hg_val,hk_val,mul_one]
-  have hord_f':Place.ord (constField F K) (ConstFiber F K) (Sum.inl v')
-    (algebraMap (Polynomial (constField F K)) (ConstFiber F K) f') =
-    (v'.asIdeal.ramificationIdx (Polynomial (constField F K)):ℤ):=by
-   have hval_f':v'.valuation (ConstFiber F K) (algebraMap (Polynomial (constField F K)) (ConstFiber F K) f') =
-     WithZero.exp (-(v'.asIdeal.ramificationIdx (Polynomial (constField F K)):ℤ)):=by
-    rw[IsScalarTower.algebraMap_apply (Polynomial (constField F K)) (RatFunc (constField F K)) (ConstFiber F K),
-     ←HeightOneSpectrum.valuation_liesOver (A:=Polynomial (constField F K))
-      (K:=RatFunc (constField F K)) (L:=ConstFiber F K) p' v',
+  have hord_f':Place.ord (lx8 F K) (lx4 F K) (Sum.inl v')
+    (algebraMap (Polynomial (lx8 F K)) (lx4 F K) f') =
+    (v'.asIdeal.ramificationIdx (Polynomial (lx8 F K)):ℤ):=by
+   have hval_f':v'.valuation (lx4 F K) (algebraMap (Polynomial (lx8 F K)) (lx4 F K) f') =
+     WithZero.exp (-(v'.asIdeal.ramificationIdx (Polynomial (lx8 F K)):ℤ)):=by
+    rw[IsScalarTower.algebraMap_apply (Polynomial (lx8 F K)) (RatFunc (lx8 F K)) (lx4 F K),
+     ←HeightOneSpectrum.valuation_liesOver (A:=Polynomial (lx8 F K))
+      (K:=RatFunc (lx8 F K)) (L:=lx4 F K) p' v',
      HeightOneSpectrum.valuation_of_algebraMap,hval_p', ←WithZero.exp_nsmul]
     simp
-   have hfK:algebraMap (Polynomial (constField F K)) (ConstFiber F K) f'≠0:=by
+   have hfK:algebraMap (Polynomial (lx8 F K)) (lx4 F K) f'≠0:=by
     rw[hf'_eq,IsScalarTower.algebraMap_apply F[X] (RatFunc F) K]
     exact(map_ne_zero_iff _ (algebraMap (RatFunc F) K).injective).mpr
      ((map_ne_zero_iff _ (IsFractionRing.injective F[X] (RatFunc F))).mpr hf0)
    unfold Place.ord;rw[ite_eq_right hfK]
-   change -WithZero.log (v'.valuation (ConstFiber F K) _)=_
+   change -WithZero.log (v'.valuation (lx4 F K) _)=_
    rw[hval_f',WithZero.log_exp,neg_neg]
   rw[←hv',hord (Sum.inl v),hf'_eq,hord_f] at hord_f'
   exact Int.ofNat.inj hord_f'
-lemma deg_diffDiv_constField
+lemma lx9
   (htame:ringChar F=0∨Module.finrank (RatFunc F) K<ringChar F):
-  letI:=finiteDimensional_constField F K
-  Divisor.deg F K (diffDiv F K) =
-   2*(Module.finrank F (constField F K):ℤ)*((genus (constField F K) (ConstFiber F K):ℤ)-1) +
+  letI:=lye F K
+  Divisor.deg F K (gfz F K) =
+   2*(Module.finrank F (lx8 F K):ℤ)*((k2z (lx8 F K) (lx4 F K):ℤ)-1) +
     2*(Module.finrank (RatFunc F) K:ℤ):=by
- let:FiniteDimensional F (constField F K):=finiteDimensional_constField F K
- obtain⟨e,_,hord,hdeg⟩:=exists_place_equiv_constField F K
- have hchar:ringChar (constField F K)=ringChar F:=by
-  have:CharP (constField F K) (ringChar F):=
-   (RingHom.charP_iff_charP (algebraMap F (constField F K)) (ringChar F)).mp (ringChar.charP F)
-  exact ringChar.eq (constField F K) (ringChar F)
- have htame':ringChar (constField F K)=0 ∨
-   Module.finrank (RatFunc (constField F K)) (ConstFiber F K)<ringChar (constField F K):=by
+ let:FiniteDimensional F (lx8 F K):=lye F K
+ obtain⟨e,_,hord,hdeg⟩:=lyc F K
+ have hchar:ringChar (lx8 F K)=ringChar F:=by
+  have:CharP (lx8 F K) (ringChar F):=
+   (RingHom.charP_iff_charP (algebraMap F (lx8 F K)) (ringChar F)).mp (ringChar.charP F)
+  exact ringChar.eq (lx8 F K) (ringChar F)
+ have htame':ringChar (lx8 F K)=0 ∨
+   Module.finrank (RatFunc (lx8 F K)) (lx4 F K)<ringChar (lx8 F K):=by
   rw[hchar]
-  have hmul:=finrank_constField_mul_constFiber F K
-  have hpos:1≤Module.finrank F (constField F K):=Module.finrank_pos
+  have hmul:=lyg F K
+  have hpos:1≤Module.finrank F (lx8 F K):=Module.finrank_pos
   rcases htame with h0 | hlt
   · exact Or.inl h0
   · exact Or.inr (by nlinarith)
- have hdiff_eq:∀P,diffDiv (constField F K) (ConstFiber F K) (e P)=diffDiv F K P:=fun P=>by
-  rw[tame_diffDiv_apply F K htame P,
-   tame_diffDiv_apply (constField F K) (ConstFiber F K) htame' (e P),
-   ramificationIdx_constField_eq F K htame e hord P]
- have hdeg_scale:Divisor.deg F K (diffDiv F K) =
-   (Module.finrank F (constField F K):ℤ) *
-    Divisor.deg (constField F K) (ConstFiber F K) (diffDiv (constField F K) (ConstFiber F K)):=by
+ have hdiff_eq:∀P,gfz (lx8 F K) (lx4 F K) (e P)=gfz F K P:=fun P=>by
+  rw[k4a F K htame P,
+   k4a (lx8 F K) (lx4 F K) htame' (e P),
+   lyE F K htame e hord P]
+ have hdeg_scale:Divisor.deg F K (gfz F K) =
+   (Module.finrank F (lx8 F K):ℤ) *
+    Divisor.deg (lx8 F K) (lx4 F K) (gfz (lx8 F K) (lx4 F K)):=by
   unfold Divisor.deg
   rw[Finsupp.sum,Finsupp.sum,Finset.mul_sum]
-  have hsupp:(diffDiv (constField F K) (ConstFiber F K)).support =
-    (diffDiv F K).support.map e.toEmbedding:=by
+  have hsupp:(gfz (lx8 F K) (lx4 F K)).support =
+    (gfz F K).support.map e.toEmbedding:=by
    ext Q;simp only[Finsupp.mem_support_iff,Finset.mem_map,Equiv.toEmbedding_apply]
    constructor
    · intro hQ;refine⟨e.symm Q, ?_,e.apply_symm_apply Q⟩
@@ -1752,64 +1752,64 @@ lemma deg_diffDiv_constField
   rw[hsupp,Finset.sum_map]
   refine Finset.sum_congr rfl fun P _=> ?_
   simp only[Equiv.toEmbedding_apply,hdiff_eq P,hdeg P,Nat.cast_mul];ring
- rw[hdeg_scale,riemannHurwitz_different (constField F K) (ConstFiber F K)]
- have hmul_z:((Module.finrank F (constField F K):ℤ) *
-   (Module.finrank (RatFunc (constField F K)) (ConstFiber F K):ℤ)) =
+ rw[hdeg_scale,k3S (lx8 F K) (lx4 F K)]
+ have hmul_z:((Module.finrank F (lx8 F K):ℤ) *
+   (Module.finrank (RatFunc (lx8 F K)) (lx4 F K):ℤ)) =
    (Module.finrank (RatFunc F) K:ℤ):=by
-  exact_mod_cast finrank_constField_mul_constFiber F K
+  exact_mod_cast lyg F K
  linear_combination 2*hmul_z
-theorem finrank_constFiber_eq_one_of_deg_diffDiv_eq_zero
+theorem lyf
   (htame:ringChar F=0∨Module.finrank (RatFunc F) K<ringChar F)
-  (h0:Divisor.deg F K (diffDiv F K)=0):
-  Module.finrank (RatFunc (constField F K)) (ConstFiber F K)=1:=by
- let:FiniteDimensional F (constField F K):=finiteDimensional_constField F K
- have hRH:=deg_diffDiv_constField F K htame
+  (h0:Divisor.deg F K (gfz F K)=0):
+  Module.finrank (RatFunc (lx8 F K)) (lx4 F K)=1:=by
+ let:FiniteDimensional F (lx8 F K):=lye F K
+ have hRH:=lx9 F K htame
  rw[h0] at hRH
- have hmul:(Module.finrank F (constField F K):ℤ) *
-   (Module.finrank (RatFunc (constField F K)) (ConstFiber F K):ℤ) =
+ have hmul:(Module.finrank F (lx8 F K):ℤ) *
+   (Module.finrank (RatFunc (lx8 F K)) (lx4 F K):ℤ) =
    (Module.finrank (RatFunc F) K:ℤ):=by
-  exact_mod_cast finrank_constField_mul_constFiber F K
- have hpos_r:(1:ℤ)≤(Module.finrank F (constField F K):ℤ):=
+  exact_mod_cast lyg F K
+ have hpos_r:(1:ℤ)≤(Module.finrank F (lx8 F K):ℤ):=
   Nat.one_le_cast.mpr Module.finrank_pos
- have hpos_d':(1:ℤ)≤(Module.finrank (RatFunc (constField F K)) (ConstFiber F K):ℤ):=
+ have hpos_d':(1:ℤ)≤(Module.finrank (RatFunc (lx8 F K)) (lx4 F K):ℤ):=
   Nat.one_le_cast.mpr Module.finrank_pos
- have hg_nn:(0:ℤ)≤(genus (constField F K) (ConstFiber F K):ℤ):=Nat.cast_nonneg _
- have hfac:(Module.finrank F (constField F K):ℤ) *
-   (2*(genus (constField F K) (ConstFiber F K):ℤ)-2 +
-    2*(Module.finrank (RatFunc (constField F K)) (ConstFiber F K):ℤ))=0:=by
+ have hg_nn:(0:ℤ)≤(k2z (lx8 F K) (lx4 F K):ℤ):=Nat.cast_nonneg _
+ have hfac:(Module.finrank F (lx8 F K):ℤ) *
+   (2*(k2z (lx8 F K) (lx4 F K):ℤ)-2 +
+    2*(Module.finrank (RatFunc (lx8 F K)) (lx4 F K):ℤ))=0:=by
   linear_combination -hRH+2*hmul
- have hzero:2*(genus (constField F K) (ConstFiber F K):ℤ)-2 +
-   2*(Module.finrank (RatFunc (constField F K)) (ConstFiber F K):ℤ)=0:=
+ have hzero:2*(k2z (lx8 F K) (lx4 F K):ℤ)-2 +
+   2*(Module.finrank (RatFunc (lx8 F K)) (lx4 F K):ℤ)=0:=
   (mul_eq_zero.mp hfac).resolve_left (by omega)
  omega
-lemma pushforward_coker_linearIndependent_bound_tame
+lemma lyC
   (htame:ringChar F=0∨Module.finrank (RatFunc F) K<ringChar F)
   {Δ:Divisor F K}{s:Fin (Module.finrank (RatFunc F) K)→K}
   (hs_indep:LinearIndependent (RatFunc F) s)
-  (hs_mem:∀i,s i∈rrSpace F K Δ)
-  {r:ℕ}(q:Fin r→pushforwardCoker F K Δ s)
-  (hq:letI:=isScalarTower_F_poly_K F K;LinearIndependent F q):
-  2*(r:ℤ)+Divisor.deg F K (diffDiv F K)≤2*Divisor.deg F K Δ:=by
- let:IsScalarTower F F[X] K:=isScalarTower_F_poly_K F K
- let:FiniteDimensional F (constField F K):=finiteDimensional_constField F K
+  (hs_mem:∀i,s i∈k3Y F K Δ)
+  {r:ℕ}(q:Fin r→k3F F K Δ s)
+  (hq:letI:=k3m F K;LinearIndependent F q):
+  2*(r:ℤ)+Divisor.deg F K (gfz F K)≤2*Divisor.deg F K Δ:=by
+ let:IsScalarTower F F[X] K:=k3m F K
+ let:FiniteDimensional F (lx8 F K):=lye F K
  let d:ℕ:=Module.finrank (RatFunc F) K
  have hd_pos:1≤d:=Module.finrank_pos
- obtain⟨e,hval_e,hord_e,hdeg_e⟩:=exists_place_equiv_constField F K
- let F':=constField F K
- let K':=ConstFiber F K
+ obtain⟨e,hval_e,hord_e,hdeg_e⟩:=lyc F K
+ let F':=lx8 F K
+ let K':=lx4 F K
  let c_dim:ℕ:=Module.finrank F F'
  have hc_pos:1≤c_dim:=Module.finrank_pos
  let d':ℕ:=Module.finrank (RatFunc F') K'
- have hmul_cd:c_dim*d'=d:=finrank_constField_mul_constFiber F K
- have hlift:∀j:Fin r, ∃y:finiteRRSpace F K Δ,Submodule.Quotient.mk y=q j:=
+ have hmul_cd:c_dim*d'=d:=lyg F K
+ have hlift:∀j:Fin r, ∃y:k2p F K Δ,Submodule.Quotient.mk y=q j:=
   fun j=>Submodule.Quotient.mk_surjective _ (q j)
  choose y hy using hlift
- have hinf_fin:Finite (HeightOneSpectrum (O_inf F K)):=finite_inftyPlaces F K
- let:Fintype (HeightOneSpectrum (O_inf F K)):=Fintype.ofFinite _
+ have hinf_fin:Finite (HeightOneSpectrum (k1A F K)):=k2q F K
+ let:Fintype (HeightOneSpectrum (k1A F K)):=Fintype.ofFinite _
  let m_inf:ℕ:=
-  (Finset.univ.sup fun j:Fin r=>Finset.univ.sup fun w:HeightOneSpectrum (O_inf F K)=>
+  (Finset.univ.sup fun j:Fin r=>Finset.univ.sup fun w:HeightOneSpectrum (k1A F K)=>
    (WithZero.log (w.valuation K (y j).1)-Δ (Sum.inr w)).toNat)
- let g':ℕ:=genus F' K'
+ let g':ℕ:=k2z F' K'
  let Δ':Divisor F' K':=Finsupp.equivMapDomain e Δ
  have hΔ'_apply:∀P:Place F K,Δ' (e P)=Δ P:=fun P=>by
   simp only[Δ',Finsupp.equivMapDomain_apply,e.symm_apply_apply]
@@ -1826,22 +1826,22 @@ lemma pushforward_coker_linearIndependent_bound_tame
   refine Finset.sum_congr rfl fun P _=> ?_
   simp only[Equiv.toEmbedding_apply,hΔ'_apply P,hdeg_e P,Nat.cast_mul];ring
  let n:ℕ:=max m_inf (2*g'+(|Divisor.deg F' K' Δ'|).toNat+1)
- let D_n:Divisor F K:=Δ+(n:ℤ)•poleDivX F K
- let D'_n:Divisor F' K':=Δ'+(n:ℤ)•poleDivX F' K'
+ let D_n:Divisor F K:=Δ+(n:ℤ)•gf0 F K
+ let D'_n:Divisor F' K':=Δ'+(n:ℤ)•gf0 F' K'
  have hD'_apply:∀P:Place F K,D'_n (e P)=D_n P:=by
   intro P
   simp only[D_n,D'_n,Finsupp.add_apply,Finsupp.smul_apply,smul_eq_mul,hΔ'_apply P]
   congr 2
-  rw[←poleDivElem_X (F:=F) (K:=K), ←poleDivElem_X (F:=F') (K:=K')]
+  rw[←lyA (F:=F) (K:=K), ←lyA (F:=F') (K:=K')]
   have hX0:algebraMap (RatFunc F) K RatFunc.X≠0:=
    (map_ne_zero_iff _ (algebraMap (RatFunc F) K).injective).mpr RatFunc.X_ne_zero
   have hX0':algebraMap (RatFunc F') K' RatFunc.X≠0:=
    (map_ne_zero_iff _ (algebraMap (RatFunc F') K').injective).mpr RatFunc.X_ne_zero
-  rw[poleDivElem_apply hX0,poleDivElem_apply hX0',hord_e P]
+  rw[lyB hX0,lyB hX0',hord_e P]
   have hXeq:(algebraMap (RatFunc F') K' RatFunc.X:K)=algebraMap (RatFunc F) K RatFunc.X:=
-   ratFuncConstToK_X F K
+   lyI F K
   rw[hXeq]
- have hrr_mem_iff:∀x:K,x∈rrSpace F K D_n↔(x:K')∈rrSpace F' K' D'_n:=by
+ have hrr_mem_iff:∀x:K,x∈k3Y F K D_n↔(x:K')∈k3Y F' K' D'_n:=by
   intro x;constructor
   · intro hx Q
     have h1:=hx (e.symm Q)
@@ -1852,14 +1852,14 @@ lemma pushforward_coker_linearIndependent_bound_tame
     rw[hval_e P x,hD'_apply P] at h1
     exact h1
  have hmem_sX:∀(i:Fin d) (k:Fin (n+1)),
-   algebraMap F[X] K (Polynomial.X^(k:ℕ))*s i∈rrSpace F K D_n:=by
+   algebraMap F[X] K (Polynomial.X^(k:ℕ))*s i∈k3Y F K D_n:=by
   intro i k P
   cases P with
   | inl v=>
    change v.valuation K (algebraMap F[X] K (Polynomial.X^(k:ℕ))*s i) ≤
     WithZero.exp (D_n (Sum.inl v))
-   rw[map_mul,IsScalarTower.algebraMap_apply F[X] (O_fin F K) K]
-   have hD:D_n (Sum.inl v)=Δ (Sum.inl v):=by simp[D_n,poleDivX_inl]
+   rw[map_mul,IsScalarTower.algebraMap_apply F[X] (gfb F K) K]
+   have hD:D_n (Sum.inl v)=Δ (Sum.inl v):=by simp[D_n,k3B]
    rw[hD]
    exact(mul_le_mul' (v.valuation_le_one _) (hs_mem i (Sum.inl v))).trans (by rw[one_mul])
   | inr w=>
@@ -1867,21 +1867,21 @@ lemma pushforward_coker_linearIndependent_bound_tame
     WithZero.exp (D_n (Sum.inr w))
    rw[map_mul]
    have hX_val:w.valuation K (algebraMap F[X] K (Polynomial.X^(k:ℕ))) =
-     WithZero.exp ((k:ℤ)*(w.asIdeal.ramificationIdx (InftyRing F):ℤ)):=by
+     WithZero.exp ((k:ℤ)*(w.asIdeal.ramificationIdx (k1y F):ℤ)):=by
     rw[map_pow,map_pow]
     have h1:Place.val F K (Sum.inr w) (algebraMap F[X] K Polynomial.X) =
-      WithZero.exp (w.asIdeal.ramificationIdx (InftyRing F):ℤ):=by
+      WithZero.exp (w.asIdeal.ramificationIdx (k1y F):ℤ):=by
      have hX0:algebraMap (RatFunc F) K RatFunc.X≠0:=
       (map_ne_zero_iff _ (algebraMap (RatFunc F) K).injective).mpr RatFunc.X_ne_zero
      have hXeq:algebraMap F[X] K Polynomial.X=algebraMap (RatFunc F) K RatFunc.X:=by
       rw[IsScalarTower.algebraMap_apply F[X] (RatFunc F) K];rfl
-     have hp:=congr_arg (fun D:Divisor F K=>D (Sum.inr w)) (poleDivElem_X (F:=F) (K:=K))
-     rw[poleDivElem_apply hX0,poleDivX_inr] at hp
-     have hpos:0≤(w.asIdeal.ramificationIdx (InftyRing F):ℤ):=Nat.cast_nonneg _
+     have hp:=congr_arg (fun D:Divisor F K=>D (Sum.inr w)) (lyA (F:=F) (K:=K))
+     rw[lyB hX0,k3C] at hp
+     have hpos:0≤(w.asIdeal.ramificationIdx (k1y F):ℤ):=Nat.cast_nonneg _
      have hord:Place.ord F K (Sum.inr w) (algebraMap (RatFunc F) K RatFunc.X) =
-       -(w.asIdeal.ramificationIdx (InftyRing F):ℤ):=by
+       -(w.asIdeal.ramificationIdx (k1y F):ℤ):=by
       have h1:=Place.ramificationIdx_pos F K (Sum.inr w)
-      change 1≤w.asIdeal.ramificationIdx (InftyRing F) at h1
+      change 1≤w.asIdeal.ramificationIdx (k1y F) at h1
       omega
      unfold Place.ord at hord;rw[ite_eq_right hX0] at hord
      have hval_ne:Place.val F K (Sum.inr w) (algebraMap (RatFunc F) K RatFunc.X)≠0:=
@@ -1892,22 +1892,22 @@ lemma pushforward_coker_linearIndependent_bound_tame
     rw[h1, ←WithZero.exp_nsmul,nsmul_eq_mul]
    rw[hX_val]
    have h2:=hs_mem i (Sum.inr w)
-   calc WithZero.exp ((k:ℤ)*(w.asIdeal.ramificationIdx (InftyRing F):ℤ))*w.valuation K (s i)
-     ≤ WithZero.exp ((k:ℤ)*(w.asIdeal.ramificationIdx (InftyRing F):ℤ)) *
+   calc WithZero.exp ((k:ℤ)*(w.asIdeal.ramificationIdx (k1y F):ℤ))*w.valuation K (s i)
+     ≤ WithZero.exp ((k:ℤ)*(w.asIdeal.ramificationIdx (k1y F):ℤ)) *
        WithZero.exp (Δ (Sum.inr w)):=mul_le_mul' le_rfl h2
-    _=WithZero.exp (Δ (Sum.inr w)+(k:ℤ)*(w.asIdeal.ramificationIdx (InftyRing F):ℤ)):=by
+    _=WithZero.exp (Δ (Sum.inr w)+(k:ℤ)*(w.asIdeal.ramificationIdx (k1y F):ℤ)):=by
       rw[←WithZero.exp_add];congr 1;ring
     _≤WithZero.exp (D_n (Sum.inr w)):=by
       rw[WithZero.exp_le_exp]
-      simp only[D_n,Finsupp.add_apply,Finsupp.smul_apply,smul_eq_mul,poleDivX_inr]
+      simp only[D_n,Finsupp.add_apply,Finsupp.smul_apply,smul_eq_mul,k3C]
       have hk_le:(k:ℤ)≤(n:ℤ):=by exact_mod_cast Nat.le_of_lt_succ k.2
-      have he_nn:(0:ℤ)≤(w.asIdeal.ramificationIdx (InftyRing F):ℤ):=Nat.cast_nonneg _
+      have he_nn:(0:ℤ)≤(w.asIdeal.ramificationIdx (k1y F):ℤ):=Nat.cast_nonneg _
       nlinarith
- have hmem_y:∀j:Fin r,(y j).1∈rrSpace F K D_n:=by
+ have hmem_y:∀j:Fin r,(y j).1∈k3Y F K D_n:=by
   intro j P
   cases P with
   | inl v=>
-   have hD:D_n (Sum.inl v)=Δ (Sum.inl v):=by simp[D_n,poleDivX_inl]
+   have hD:D_n (Sum.inl v)=Δ (Sum.inl v):=by simp[D_n,k3B]
    rw[hD];exact(y j).2 v
   | inr w=>
    by_cases hy0:(y j).1=0
@@ -1915,20 +1915,20 @@ lemma pushforward_coker_linearIndependent_bound_tame
    · have hle_m:((WithZero.log (w.valuation K (y j).1)-Δ (Sum.inr w)).toNat:ℤ)≤(n:ℤ):=by
       have h1:(WithZero.log (w.valuation K (y j).1)-Δ (Sum.inr w)).toNat≤ m_inf:=by
        refine le_trans ?_ (Finset.le_sup (f:=fun j':Fin r=>
-        Finset.univ.sup fun w':HeightOneSpectrum (O_inf F K)=>
+        Finset.univ.sup fun w':HeightOneSpectrum (k1A F K)=>
          (WithZero.log (w'.valuation K (y j').1)-Δ (Sum.inr w')).toNat) (Finset.mem_univ j))
-       exact Finset.le_sup (f:=fun w':HeightOneSpectrum (O_inf F K)=>
+       exact Finset.le_sup (f:=fun w':HeightOneSpectrum (k1A F K)=>
         (WithZero.log (w'.valuation K (y j).1)-Δ (Sum.inr w')).toNat) (Finset.mem_univ w)
       exact_mod_cast h1.trans (le_max_left _ _)
      have hne:w.valuation K (y j).1≠0:=(Valuation.ne_zero_iff _).mpr hy0
      change w.valuation K (y j).1≤WithZero.exp (D_n (Sum.inr w))
      rw[←WithZero.exp_log hne,WithZero.exp_le_exp]
-     simp only[D_n,Finsupp.add_apply,Finsupp.smul_apply,smul_eq_mul,poleDivX_inr]
-     have he_pos:(1:ℤ)≤(w.asIdeal.ramificationIdx (InftyRing F):ℤ):=by
+     simp only[D_n,Finsupp.add_apply,Finsupp.smul_apply,smul_eq_mul,k3C]
+     have he_pos:(1:ℤ)≤(w.asIdeal.ramificationIdx (k1y F):ℤ):=by
       exact_mod_cast Place.ramificationIdx_pos F K (Sum.inr w)
      have htoNat:=Int.self_le_toNat (WithZero.log (w.valuation K (y j).1)-Δ (Sum.inr w))
      nlinarith
- let Φ:(Fin d×Fin (n+1)→F)×(Fin r→F) →ₗ[F] rrSpace F K D_n:=
+ let Φ:(Fin d×Fin (n+1)→F)×(Fin r→F) →ₗ[F] k3Y F K D_n:=
   { toFun:=fun ⟨a,b⟩=>
      ⟨(∑p:Fin d×Fin (n+1),a p•(algebraMap F[X] K (Polynomial.X^(p.2:ℕ))*s p.1)) +
      (∑j:Fin r,b j•(y j).1),
@@ -1962,13 +1962,13 @@ lemma pushforward_coker_linearIndependent_bound_tame
    exact IsScalarTower.algebraMap_apply F F[X] K _
   rw[hsum_poly] at hval
   have hq_zero: ∑j:Fin r,b j•q j=0:=by
-   have hmem_push: ∑j:Fin r,b j•(y j).1∈pushforwardSubmod F K s:=by
+   have hmem_push: ∑j:Fin r,b j•(y j).1∈k3G F K s:=by
     have hneg: ∑j:Fin r,b j•(y j).1= -(∑i:Fin d,(poly i)•s i):=
      eq_neg_of_add_eq_zero_right hval
     rw[hneg]
     exact neg_mem (Submodule.sum_mem _ fun i _=>
      Submodule.smul_mem _ (poly i) (Submodule.subset_span ⟨i,rfl⟩))
-   let S_sub:=(pushforwardSubmod F K s).comap (finiteRRSpace F K Δ).subtype
+   let S_sub:=(k3G F K s).comap (k2p F K Δ).subtype
    have hsub_eq: ∑j:Fin r,b j•q j =
      S_sub.mkQ (∑j:Fin r,b j•y j):=by
     rw[map_sum]
@@ -1977,7 +1977,7 @@ lemma pushforward_coker_linearIndependent_bound_tame
     change b j•S_sub.mkQ (y j)=S_sub.mkQ (b j•y j)
     exact(map_smul (S_sub.restrictScalars F).mkQ (b j) (y j)).symm
    rw[hsub_eq,Submodule.mkQ_apply,Submodule.Quotient.mk_eq_zero]
-   change (∑j:Fin r,b j•y j).1∈pushforwardSubmod F K s
+   change (∑j:Fin r,b j•y j).1∈k3G F K s
    simpa only[Submodule.coe_sum,Submodule.coe_smul_of_tower] using hmem_push
   have hb0:b=0:=funext fun j=>Fintype.linearIndependent_iff.mp hq b hq_zero j
   rw[hb0] at hval
@@ -1999,9 +1999,9 @@ lemma pushforward_coker_linearIndependent_bound_tame
      simp[Polynomial.lcoeff_apply,hne']
    · intro hk_not;exact absurd (Finset.mem_univ k) hk_not
   exact Prod.ext ha0 hb0
- let:Module F (rrSpace F' K' D'_n):=Module.compHom (rrSpace F' K' D'_n) (algebraMap F F')
- have:IsScalarTower F F' (rrSpace F' K' D'_n):=IsScalarTower.of_algebraMap_smul fun _ _=>rfl
- let eRR:rrSpace F K D_n ≃ₗ[F] rrSpace F' K' D'_n:=
+ let:Module F (k3Y F' K' D'_n):=Module.compHom (k3Y F' K' D'_n) (algebraMap F F')
+ have:IsScalarTower F F' (k3Y F' K' D'_n):=IsScalarTower.of_algebraMap_smul fun _ _=>rfl
+ let eRR:k3Y F K D_n ≃ₗ[F] k3Y F' K' D'_n:=
   { toFun:=fun x=>⟨x.1,(hrr_mem_iff x.1).mp x.2⟩
     invFun:=fun y=>⟨y.1,(hrr_mem_iff y.1).mpr y.2⟩
     left_inv:=fun _=>Subtype.ext rfl
@@ -2010,22 +2010,22 @@ lemma pushforward_coker_linearIndependent_bound_tame
     map_smul':=fun c x=>Subtype.ext (by
      change c•x.1=(algebraMap F F' c)•(x.1:K')
      rw[Algebra.smul_def,Algebra.smul_def, ←IsScalarTower.algebraMap_apply F F' K]) }
- have hfd_RR':FiniteDimensional F' (rrSpace F' K' D'_n):=finiteDimensional_rrSpace F' K' D'_n
- have hfd_RR'_F:FiniteDimensional F (rrSpace F' K' D'_n):=
-  Module.Finite.trans F' (rrSpace F' K' D'_n)
- have hfd_RR:FiniteDimensional F (rrSpace F K D_n):=
+ have hfd_RR':FiniteDimensional F' (k3Y F' K' D'_n):=k2o F' K' D'_n
+ have hfd_RR'_F:FiniteDimensional F (k3Y F' K' D'_n):=
+  Module.Finite.trans F' (k3Y F' K' D'_n)
+ have hfd_RR:FiniteDimensional F (k3Y F K D_n):=
   Module.Finite.equiv eRR.symm
- have hfin_RR:Module.finrank F (rrSpace F K D_n)=c_dim*rrDim F' K' D'_n:=by
+ have hfin_RR:Module.finrank F (k3Y F K D_n)=c_dim*k3V F' K' D'_n:=by
   rw[eRR.finrank_eq]
-  exact(Module.finrank_mul_finrank F F' (rrSpace F' K' D'_n)).symm
+  exact(Module.finrank_mul_finrank F F' (k3Y F' K' D'_n)).symm
  have hfin_le:=LinearMap.finrank_le_finrank_of_injective hΦ_inj
  rw[Module.finrank_prod,Module.finrank_pi_fintype,Module.finrank_pi_fintype,hfin_RR] at hfin_le
  simp only[Module.finrank_self,Finset.sum_const,Finset.card_univ,Fintype.card_prod,
   Fintype.card_fin,smul_eq_mul,mul_one] at hfin_le
  have hdeg_D'n:Divisor.deg F' K' D'_n=Divisor.deg F' K' Δ'+(n:ℤ)*(d':ℤ):=by
-  rw[Divisor.deg_add,Divisor.deg_smul,deg_poleDivX F' K']
- have hdeg_W_sub:Divisor.deg F' K' (canonicalDiv F' K'-D'_n)<0:=by
-  rw[Divisor.deg_sub,deg_canonicalDiv F' K',hdeg_D'n]
+  rw[Divisor.deg_add,Divisor.deg_smul,k1W F' K']
+ have hdeg_W_sub:Divisor.deg F' K' (k1G F' K'-D'_n)<0:=by
+  rw[Divisor.k1Z,k1S F' K',hdeg_D'n]
   have habs: -(|Divisor.deg F' K' Δ'|)≤Divisor.deg F' K' Δ':=neg_abs_le _
   have hn2:2*g'+(|Divisor.deg F' K' Δ'|).toNat+1≤n:=le_max_right _ _
   have hn2_z:2*(g':ℤ) + |Divisor.deg F' K' Δ'| + 1≤(n:ℤ):=by
@@ -2033,111 +2033,111 @@ lemma pushforward_coker_linearIndependent_bound_tame
    simpa[Int.toNat_of_nonneg (abs_nonneg _)] using hcast
   have hd'_z:(1:ℤ)≤(d':ℤ):=Nat.one_le_cast.mpr Module.finrank_pos
   nlinarith
- have hrr_W:rrDim F' K' (canonicalDiv F' K'-D'_n)=0:=
-  rrDim_eq_zero_of_deg_lt_zero F' K' hdeg_W_sub
- have hRR:=riemannRoch F' K' D'_n
+ have hrr_W:k3V F' K' (k1G F' K'-D'_n)=0:=
+  k3W F' K' hdeg_W_sub
+ have hRR:=k3T F' K' D'_n
  rw[hrr_W,Nat.cast_zero,sub_zero,hdeg_D'n] at hRR
- have hle_z:((d*(n+1)+r:ℕ):ℤ)≤((c_dim*rrDim F' K' D'_n:ℕ):ℤ):=
+ have hle_z:((d*(n+1)+r:ℕ):ℤ)≤((c_dim*k3V F' K' D'_n:ℕ):ℤ):=
   Nat.cast_le.mpr hfin_le
  push_cast at hle_z
  rw[hRR] at hle_z
- have hRH:=deg_diffDiv_constField F K htame
+ have hRH:=lx9 F K htame
  have hmul_z:(c_dim:ℤ)*(d':ℤ)=(d:ℤ):=by exact_mod_cast hmul_cd
  have hmul_c:(c_dim:ℤ)*(Divisor.deg F' K' Δ'+(n:ℤ)*(d':ℤ)+1-(g':ℤ)) =
    Divisor.deg F K Δ+(n:ℤ)*(d:ℤ)+(c_dim:ℤ)*(1-(g':ℤ)):=by
   rw[hdeg_Δ];linear_combination (n:ℤ)*hmul_z
  rw[hmul_c] at hle_z
- change Divisor.deg F K (diffDiv F K)=2*(c_dim:ℤ)*((g':ℤ)-1)+2*(d:ℤ) at hRH
+ change Divisor.deg F K (gfz F K)=2*(c_dim:ℤ)*((g':ℤ)-1)+2*(d:ℤ) at hRH
  linarith
-theorem pushforward_cokernel_bound_tame
+theorem lyD
   (htame:ringChar F=0∨Module.finrank (RatFunc F) K<ringChar F)
   {Δ:Divisor F K}{s:Fin (Module.finrank (RatFunc F) K)→K}
   (hs_indep:LinearIndependent (RatFunc F) s)
-  (hs_mem:∀i,s i∈rrSpace F K Δ):
-  letI:=isScalarTower_F_poly_K F K
-  FiniteDimensional F (pushforwardCoker F K Δ s) ∧
-   2*(Module.finrank F (pushforwardCoker F K Δ s):ℤ)+Divisor.deg F K (diffDiv F K) ≤
+  (hs_mem:∀i,s i∈k3Y F K Δ):
+  letI:=k3m F K
+  FiniteDimensional F (k3F F K Δ s) ∧
+   2*(Module.finrank F (k3F F K Δ s):ℤ)+Divisor.deg F K (gfz F K) ≤
     2*Divisor.deg F K Δ:=by
- let:IsScalarTower F F[X] K:=isScalarTower_F_poly_K F K
- let b:=Module.Basis.ofVectorSpace F (pushforwardCoker F K Δ s)
- have hfin_idx:Finite (Module.Basis.ofVectorSpaceIndex F (pushforwardCoker F K Δ s)):=by
+ let:IsScalarTower F F[X] K:=k3m F K
+ let b:=Module.Basis.ofVectorSpace F (k3F F K Δ s)
+ have hfin_idx:Finite (Module.Basis.ofVectorSpaceIndex F (k3F F K Δ s)):=by
   by_contra hinf
   rw[not_finite_iff_infinite] at hinf
   let B:ℕ:=(2 * |Divisor.deg F K Δ|).toNat+1
-  let emb:Fin B→Module.Basis.ofVectorSpaceIndex F (pushforwardCoker F K Δ s):=
+  let emb:Fin B→Module.Basis.ofVectorSpaceIndex F (k3F F K Δ s):=
    fun i=>Infinite.natEmbedding _ i.1
   have hemb_inj:Function.Injective emb:=fun i j hij=>
    Fin.ext ((Infinite.natEmbedding _).injective hij)
   have hli:LinearIndependent F (b ∘ emb):=b.linearIndependent.comp emb hemb_inj
-  have hbound:=pushforward_coker_linearIndependent_bound_tame F K htame hs_indep hs_mem (b ∘ emb) hli
-  have hdiff_nn:0≤Divisor.deg F K (diffDiv F K):=by
+  have hbound:=lyC F K htame hs_indep hs_mem (b ∘ emb) hli
+  have hdiff_nn:0≤Divisor.deg F K (gfz F K):=by
    unfold Divisor.deg;rw[Finsupp.sum]
-   exact Finset.sum_nonneg fun P _=>mul_nonneg (diffDiv_nonneg F K P) (Nat.cast_nonneg _)
+   exact Finset.sum_nonneg fun P _=>mul_nonneg (gfA F K P) (Nat.cast_nonneg _)
   have hle_abs:Divisor.deg F K Δ≤ |Divisor.deg F K Δ| := le_abs_self _
   have hB_cast:(B:ℤ)=2 * |Divisor.deg F K Δ| + 1:=by
    simp only[B,Nat.cast_add,Nat.cast_one]
    rw[Int.toNat_of_nonneg (by positivity)]
   linarith
- let:Fintype (Module.Basis.ofVectorSpaceIndex F (pushforwardCoker F K Δ s)):=Fintype.ofFinite _
- have hfd:FiniteDimensional F (pushforwardCoker F K Δ s):=Module.Finite.of_basis b
- let e:=Fintype.equivFin (Module.Basis.ofVectorSpaceIndex F (pushforwardCoker F K Δ s))
+ let:Fintype (Module.Basis.ofVectorSpaceIndex F (k3F F K Δ s)):=Fintype.ofFinite _
+ have hfd:FiniteDimensional F (k3F F K Δ s):=Module.Finite.of_basis b
+ let e:=Fintype.equivFin (Module.Basis.ofVectorSpaceIndex F (k3F F K Δ s))
  let b':=b.reindex e
- have hcard:Fintype.card (Module.Basis.ofVectorSpaceIndex F (pushforwardCoker F K Δ s)) =
-   Module.finrank F (pushforwardCoker F K Δ s):=(Module.finrank_eq_card_basis b).symm
- have hbound:=pushforward_coker_linearIndependent_bound_tame F K htame hs_indep hs_mem b' b'.linearIndependent
+ have hcard:Fintype.card (Module.Basis.ofVectorSpaceIndex F (k3F F K Δ s)) =
+   Module.finrank F (k3F F K Δ s):=(Module.finrank_eq_card_basis b).symm
+ have hbound:=lyC F K htame hs_indep hs_mem b' b'.linearIndependent
  rw[hcard] at hbound
  exact⟨hfd,hbound⟩
-theorem different_deg_le_two_mul_deg_of_span_tame
+theorem lyb
   (htame:ringChar F=0∨Module.finrank (RatFunc F) K<ringChar F)
   {Δ:Divisor F K}{S:Set K}
-  (hS_mem:S⊆rrSpace F K Δ)
+  (hS_mem:S⊆k3Y F K Δ)
   (hS_span:Submodule.span (RatFunc F) S= ⊤):
-  Divisor.deg F K (diffDiv F K)≤2*Divisor.deg F K Δ:=by
- obtain⟨b,hb_sub,hb_span,hb_li⟩:=exists_linearIndependent (RatFunc F) S
+  Divisor.deg F K (gfz F K)≤2*Divisor.deg F K Δ:=by
+ obtain⟨b,hb_sub,lar,hb_li⟩:=exists_linearIndependent (RatFunc F) S
  let b_basis:Module.Basis b (RatFunc F) K:=
-  Module.Basis.mk hb_li (by rw[Subtype.range_coe_subtype,Set.ofPred_mem_eq,hb_span,hS_span])
+  Module.Basis.mk hb_li (by rw[Subtype.range_coe_subtype,Set.ofPred_mem_eq,lar,hS_span])
  have:Finite b:=Module.Finite.finite_basis b_basis
  let:Fintype b:=Fintype.ofFinite b
  have hcard:Fintype.card b=Module.finrank (RatFunc F) K:=
   (Module.finrank_eq_card_basis b_basis).symm
  let e:Fin (Module.finrank (RatFunc F) K) ≃ b:=(Fintype.equivFinOfCardEq hcard).symm
  let s:Fin (Module.finrank (RatFunc F) K)→K:=fun i=>(e i:K)
- have h:=(pushforward_cokernel_bound_tame F K htame (hb_li.comp e e.injective)
+ have h:=(lyD F K htame (hb_li.comp e e.injective)
   (fun i=>hS_mem (hb_sub (e i).2))).2
  linarith [Nat.cast_nonneg (α:=ℤ)
-  (letI:=isScalarTower_F_poly_K F K;Module.finrank F (pushforwardCoker F K Δ s))]
-theorem bad_fibers_bound_tame
+  (letI:=k3m F K;Module.finrank F (k3F F K Δ s))]
+theorem lx7
   (htame:ringChar F=0∨Module.finrank (RatFunc F) K<ringChar F)
   {Δ:Divisor F K}{s:Fin (Module.finrank (RatFunc F) K)→K}
   (hs_indep:LinearIndependent (RatFunc F) s)
-  (hs_mem:∀i,s i∈rrSpace F K Δ)
+  (hs_mem:∀i,s i∈k3Y F K Δ)
   (T:Finset (HeightOneSpectrum F[X]))
-  (hT:∀p∈T, ∃y∈finiteRRSpace F K Δ,
-   y∉pushforwardSubmod F K s⊔p.asIdeal•finiteRRSpace F K Δ):
-  2*(∑p∈T,Module.finrank F (F[X] ⧸ p.asIdeal):ℤ)+Divisor.deg F K (diffDiv F K) ≤
+  (hT:∀p∈T, ∃y∈k2p F K Δ,
+   y∉k3G F K s⊔p.asIdeal•k2p F K Δ):
+  2*(∑p∈T,Module.finrank F (F[X] ⧸ p.asIdeal):ℤ)+Divisor.deg F K (gfz F K) ≤
    2*Divisor.deg F K Δ:=by
  classical
- let:IsScalarTower F F[X] K:=isScalarTower_F_poly_K F K
- obtain⟨hfdQ,hboundQ⟩:=pushforward_cokernel_bound_tame F K htame hs_indep hs_mem
- let S_sub:=(pushforwardSubmod F K s).comap (finiteRRSpace F K Δ).subtype
- let pQ:HeightOneSpectrum F[X]→ Submodule F[X] (pushforwardCoker F K Δ s):=
-  fun p=>p.asIdeal•(⊤ : Submodule F[X] (pushforwardCoker F K Δ s))
- have hQp_nontriv:∀p:T, ∃u:pushforwardCoker F K Δ s ⧸ pQ p.1,u≠0:=by
+ let:IsScalarTower F F[X] K:=k3m F K
+ obtain⟨hfdQ,hboundQ⟩:=lyD F K htame hs_indep hs_mem
+ let S_sub:=(k3G F K s).comap (k2p F K Δ).subtype
+ let pQ:HeightOneSpectrum F[X]→ Submodule F[X] (k3F F K Δ s):=
+  fun p=>p.asIdeal•(⊤ : Submodule F[X] (k3F F K Δ s))
+ have hQp_nontriv:∀p:T, ∃u:k3F F K Δ s ⧸ pQ p.1,u≠0:=by
   intro p
   obtain⟨y,hyN,hy_not⟩:=hT p.1 p.2
-  let q:pushforwardCoker F K Δ s:=Submodule.Quotient.mk ⟨y,hyN⟩
+  let q:k3F F K Δ s:=Submodule.Quotient.mk ⟨y,hyN⟩
   refine⟨Submodule.Quotient.mk q, ?_⟩
   rw[ne_eq,Submodule.Quotient.mk_eq_zero]
   intro hmem
   apply hy_not
-  have hsmul_le:∀z:pushforwardCoker F K Δ s,z∈pQ p.1 →
-    ∀w:finiteRRSpace F K Δ,Submodule.Quotient.mk w=z →
-     w.1∈pushforwardSubmod F K s⊔p.1.asIdeal•finiteRRSpace F K Δ:=by
+  have hsmul_le:∀z:k3F F K Δ s,z∈pQ p.1 →
+    ∀w:k2p F K Δ,Submodule.Quotient.mk w=z →
+     w.1∈k3G F K s⊔p.1.asIdeal•k2p F K Δ:=by
    intro z hz
    refine Submodule.smul_induction_on hz ?_ ?_
    · intro a ha z' _ w hw
      obtain⟨u,rfl⟩:=Submodule.Quotient.mk_surjective _ z'
-     have hdiff:(w-a•u).1∈pushforwardSubmod F K s:=by
+     have hdiff:(w-a•u).1∈k3G F K s:=by
       have:Submodule.Quotient.mk (p:=S_sub) (w-a•u)=0:=by
        rw[Submodule.Quotient.mk_sub,hw,Submodule.Quotient.mk_smul,sub_self]
       exact(Submodule.Quotient.mk_eq_zero S_sub).mp this
@@ -2147,7 +2147,7 @@ theorem bad_fibers_bound_tame
    · intro z₁ z₂ ih₁ ih₂ w hw
      obtain⟨u₁,rfl⟩:=Submodule.Quotient.mk_surjective _ z₁
      obtain⟨u₂,rfl⟩:=Submodule.Quotient.mk_surjective _ z₂
-     have hdiff:(w-(u₁+u₂)).1∈pushforwardSubmod F K s:=by
+     have hdiff:(w-(u₁+u₂)).1∈k3G F K s:=by
       have:Submodule.Quotient.mk (p:=S_sub) (w-(u₁+u₂))=0:=by
        rw[Submodule.Quotient.mk_sub,Submodule.Quotient.mk_add,hw,sub_self]
       exact(Submodule.Quotient.mk_eq_zero S_sub).mp this
@@ -2156,13 +2156,13 @@ theorem bad_fibers_bound_tame
      rw[hdecomp]
      exact add_mem (Submodule.mem_sup_left hdiff) (add_mem (ih₁ u₁ rfl) (ih₂ u₂ rfl))
   exact hsmul_le q hmem ⟨y,hyN⟩ rfl
- let:∀p:T,AddCommGroup (pushforwardCoker F K Δ s ⧸ pQ p.1):=
+ let:∀p:T,AddCommGroup (k3F F K Δ s ⧸ pQ p.1):=
   fun p=>Submodule.Quotient.addCommGroup (pQ p.1)
- let:AddCommGroup (∀p:T,pushforwardCoker F K Δ s ⧸ pQ p.1):=Pi.addCommGroup
- let:∀p:T,Module F (pushforwardCoker F K Δ s ⧸ pQ p.1):=
+ let:AddCommGroup (∀p:T,k3F F K Δ s ⧸ pQ p.1):=Pi.addCommGroup
+ let:∀p:T,Module F (k3F F K Δ s ⧸ pQ p.1):=
   fun p=>Submodule.Quotient.module' (pQ p.1)
- let:Module F (∀p:T,pushforwardCoker F K Δ s ⧸ pQ p.1):=Pi.module _ _ _
- let Ψ:pushforwardCoker F K Δ s →ₗ[F] (∀p:T,pushforwardCoker F K Δ s ⧸ pQ p.1):=
+ let:Module F (∀p:T,k3F F K Δ s ⧸ pQ p.1):=Pi.module _ _ _
+ let Ψ:k3F F K Δ s →ₗ[F] (∀p:T,k3F F K Δ s ⧸ pQ p.1):=
   { toFun:=fun q p=>Submodule.Quotient.mk q
     map_add':=fun _ _=>by ext p;rfl
     map_smul':=fun _ _=>by ext p;rfl }
@@ -2202,15 +2202,15 @@ theorem bad_fibers_bound_tame
     rw[Submodule.mkQ_apply,Submodule.Quotient.mk_eq_zero]
     exact Submodule.smul_mem_smul (he_other p q hpq.symm) Submodule.mem_top
   · intro hnot;exact absurd (Finset.mem_univ q) hnot
- have hfd_pi:FiniteDimensional F (∀p:T,pushforwardCoker F K Δ s ⧸ pQ p.1):=
+ have hfd_pi:FiniteDimensional F (∀p:T,k3F F K Δ s ⧸ pQ p.1):=
   Module.Finite.of_surjective Ψ hΨ_surj
- have hfd_Qp:∀p:T,FiniteDimensional F (pushforwardCoker F K Δ s ⧸ pQ p.1):=fun p=>
+ have hfd_Qp:∀p:T,FiniteDimensional F (k3F F K Δ s ⧸ pQ p.1):=fun p=>
   Module.Finite.of_surjective ((pQ p.1).restrictScalars F).mkQ (Submodule.Quotient.mk_surjective _)
  have hdim_Qp:∀p:T,Module.finrank F (F[X] ⧸ p.1.asIdeal) ≤
-   Module.finrank F (pushforwardCoker F K Δ s ⧸ pQ p.1):=by
+   Module.finrank F (k3F F K Δ s ⧸ pQ p.1):=by
   intro p
   obtain⟨u₀,hu₀⟩:=hQp_nontriv p
-  let φ:(F[X] ⧸ p.1.asIdeal) →ₗ[F] (pushforwardCoker F K Δ s ⧸ pQ p.1):=
+  let φ:(F[X] ⧸ p.1.asIdeal) →ₗ[F] (k3F F K Δ s ⧸ pQ p.1):=
    { toFun:=fun c=>Quotient.liftOn' c (fun f=>f•u₀) (fun f₁ f₂ h=>by
       have hsub:f₁-f₂∈p.1.asIdeal:=(Submodule.quotientRel_def p.1.asIdeal).mp h
       change f₁•u₀=f₂•u₀
@@ -2261,37 +2261,37 @@ theorem bad_fibers_bound_tame
      _=a•(f•u₀)+g•u₀:=by rw[add_smul,mul_comm f a,mul_smul]
      _=0:=by rw[hfc,smul_zero,hg0,add_zero]
   exact LinearMap.finrank_le_finrank_of_injective hφ_inj
- have hpi_le_Q:Module.finrank F (∀p:T,pushforwardCoker F K Δ s ⧸ pQ p.1) ≤
-   Module.finrank F (pushforwardCoker F K Δ s):=by
+ have hpi_le_Q:Module.finrank F (∀p:T,k3F F K Δ s ⧸ pQ p.1) ≤
+   Module.finrank F (k3F F K Δ s):=by
   have h:=LinearMap.finrank_range_add_finrank_ker Ψ
   rw[LinearMap.range_eq_top.mpr hΨ_surj,finrank_top] at h
   omega
  have hsum_le: ∑p∈T,Module.finrank F (F[X] ⧸ p.asIdeal) ≤
-   Module.finrank F (pushforwardCoker F K Δ s):=by
+   Module.finrank F (k3F F K Δ s):=by
   have h1: ∑p∈T,Module.finrank F (F[X] ⧸ p.asIdeal) =
     ∑p:T,Module.finrank F (F[X] ⧸ p.1.asIdeal):=(Finset.sum_coe_sort T _).symm
   rw[h1]
   calc ∑p:T,Module.finrank F (F[X] ⧸ p.1.asIdeal)
-    ≤ ∑p:T,Module.finrank F (pushforwardCoker F K Δ s ⧸ pQ p.1):=
+    ≤ ∑p:T,Module.finrank F (k3F F K Δ s ⧸ pQ p.1):=
      Finset.sum_le_sum fun p _=>hdim_Qp p
-   _=Module.finrank F (∀p:T,pushforwardCoker F K Δ s ⧸ pQ p.1):=
+   _=Module.finrank F (∀p:T,k3F F K Δ s ⧸ pQ p.1):=
      (Module.finrank_pi_fintype F).symm
-   _≤Module.finrank F (pushforwardCoker F K Δ s):=hpi_le_Q
+   _≤Module.finrank F (k3F F K Δ s):=hpi_le_Q
  have hsum_z:(∑p∈T,Module.finrank F (F[X] ⧸ p.asIdeal):ℤ) ≤
-   (Module.finrank F (pushforwardCoker F K Δ s):ℤ):=by exact_mod_cast hsum_le
+   (Module.finrank F (k3F F K Δ s):ℤ):=by exact_mod_cast hsum_le
  linarith
-theorem missing_rational_lifts_bound_tame
+theorem lyu
     (htame : ringChar F = 0 ∨ Module.finrank (RatFunc F) K < ringChar F)
     {Δ : Divisor F K} {s : Fin (Module.finrank (RatFunc F) K) → K}
     (hs_indep : LinearIndependent (RatFunc F) s)
-    (hs_mem : ∀ i, s i ∈ rrSpace F K Δ)
+    (hs_mem : ∀ i, s i ∈ k3Y F K Δ)
     (T : Finset F)
-    (hT : ∀ t₀ ∈ T, ∃ v : HeightOneSpectrum (O_fin F K),
+    (hT : ∀ t₀ ∈ T, ∃ v : HeightOneSpectrum (gfb F K),
       v.asIdeal.under F[X] = Ideal.span ({Polynomial.X - Polynomial.C t₀} : Set F[X]) ∧
       ((∀ i, v.valuation K (s i) < WithZero.exp (Δ (Sum.inl v))) ∨
        (Δ (Sum.inl v) = 0 ∧ 2 ≤ Place.deg F K (Sum.inl v) ∧
          ∀ i, ∃ c : F, v.valuation K (s i - algebraMap F K c) < 1))) :
-    2 * (T.card : ℤ) + Divisor.deg F K (diffDiv F K) ≤ 2 * Divisor.deg F K Δ := by
+    2 * (T.card : ℤ) + Divisor.deg F K (gfz F K) ≤ 2 * Divisor.deg F K Δ := by
   classical
   let mkP : F → HeightOneSpectrum F[X] := fun t₀ =>
     let hirr : Irreducible (Polynomial.X - Polynomial.C t₀) := Polynomial.irreducible_X_sub_C t₀
@@ -2309,13 +2309,13 @@ theorem missing_rational_lifts_bound_tame
       sub_self, zero_mul] at heval
     exact (sub_eq_zero.mp heval).symm
   let TP : Finset (HeightOneSpectrum F[X]) := T.image mkP
-  have hTP_bad : ∀ p ∈ TP, ∃ y ∈ finiteRRSpace F K Δ,
-      y ∉ pushforwardSubmod F K s ⊔ p.asIdeal • finiteRRSpace F K Δ := by
+  have hTP_bad : ∀ p ∈ TP, ∃ y ∈ k2p F K Δ,
+      y ∉ k3G F K s ⊔ p.asIdeal • k2p F K Δ := by
     intro p hp
     obtain ⟨t₀, ht₀, rfl⟩ := Finset.mem_image.mp hp
     obtain ⟨v, hv_under, hcase⟩ := hT t₀ ht₀
     have hv_Xsub : v.valuation K (algebraMap F[X] K (Polynomial.X - Polynomial.C t₀)) < 1 := by
-      rw [IsScalarTower.algebraMap_apply F[X] (O_fin F K) K, HeightOneSpectrum.valuation_of_algebraMap,
+      rw [IsScalarTower.algebraMap_apply F[X] (gfb F K) K, HeightOneSpectrum.valuation_of_algebraMap,
         HeightOneSpectrum.intValuation_lt_one_iff_mem]
       have hmem : Polynomial.X - Polynomial.C t₀ ∈ v.asIdeal.under F[X] := by
         rw [hv_under]; exact Ideal.subset_span (Set.mem_singleton _)
@@ -2325,19 +2325,19 @@ theorem missing_rational_lifts_bound_tame
       obtain ⟨q, rfl⟩ := Ideal.mem_span_singleton.mp hg
       rw [map_mul, map_mul]
       have hqv : v.valuation K (algebraMap F[X] K q) ≤ 1 := by
-        rw [IsScalarTower.algebraMap_apply F[X] (O_fin F K) K]; exact v.valuation_le_one _
+        rw [IsScalarTower.algebraMap_apply F[X] (gfb F K) K]; exact v.valuation_le_one _
       exact (mul_le_mul' le_rfl hqv).trans_lt (by rw [mul_one]; exact hv_Xsub)
     rcases hcase with hdrop | ⟨hΔ0, hdeg2, hresF⟩
-    · obtain ⟨π_v, hπv0, hπv_val⟩ := Place.exists_uniformizer F K (Sum.inl v)
+    · obtain ⟨π_v, hπv0, hπv_val⟩ := Place.k2j F K (Sum.inl v)
       let y₀ : K := π_v ^ (-Δ (Sum.inl v))
       have hy₀_val : v.valuation K y₀ = WithZero.exp (Δ (Sum.inl v)) := by
         change Place.val F K (Sum.inl v) (π_v ^ (-Δ (Sum.inl v))) = _
         rw [map_zpow₀, hπv_val, ← WithZero.exp_zsmul]; simp
-      have hbad_fin : { u : HeightOneSpectrum (O_fin F K) |
+      have hbad_fin : { u : HeightOneSpectrum (gfb F K) |
           WithZero.exp (Δ (Sum.inl u)) < u.valuation K y₀ }.Finite := by
-        have h1 : { u : HeightOneSpectrum (O_fin F K) | 1 < u.valuation K y₀ }.Finite :=
-          HeightOneSpectrum.Support.finite (O_fin F K) y₀
-        have h2 : { u : HeightOneSpectrum (O_fin F K) | Δ (Sum.inl u) < 0 }.Finite :=
+        have h1 : { u : HeightOneSpectrum (gfb F K) | 1 < u.valuation K y₀ }.Finite :=
+          HeightOneSpectrum.Support.finite (gfb F K) y₀
+        have h2 : { u : HeightOneSpectrum (gfb F K) | Δ (Sum.inl u) < 0 }.Finite :=
           Set.Finite.of_finite_image (f := Sum.inl)
             (Δ.support.finite_toSet.subset fun _ ⟨u, hu, heq⟩ =>
               heq ▸ Finsupp.mem_support_iff.mpr (ne_of_lt hu))
@@ -2348,24 +2348,24 @@ theorem missing_rational_lifts_bound_tame
         · left; push Not at hΔ
           exact lt_of_le_of_lt (show (1 : WithZero (Multiplicative ℤ)) ≤ WithZero.exp (Δ (Sum.inl u)) by
             rw [← WithZero.exp_zero, WithZero.exp_le_exp]; exact hΔ) hu
-      let S : Finset (HeightOneSpectrum (O_fin F K)) := insert v hbad_fin.toFinset
+      let S : Finset (HeightOneSpectrum (gfb F K)) := insert v hbad_fin.toFinset
       let target : S → K := fun u => if u.1 = v then 1 else 0
       let prec : S → ℕ := fun u =>
         if u.1 = v then 1 else (WithZero.log (u.1.valuation K y₀) - Δ (Sum.inl u.1)).toNat
-      obtain ⟨z, hz⟩ := dedekind_crt_approx (K := K) (R := O_fin F K) S target prec
+      obtain ⟨z, hz⟩ := k1R (K := K) (R := gfb F K) S target prec
         (fun u => by simp only [target]; split_ifs <;> simp)
-      let y : K := algebraMap (O_fin F K) K z * y₀
-      have hzv : v.valuation K (algebraMap (O_fin F K) K z) = 1 := by
+      let y : K := algebraMap (gfb F K) K z * y₀
+      have hzv : v.valuation K (algebraMap (gfb F K) K z) = 1 := by
         have hsub := hz ⟨v, Finset.mem_insert_self v _⟩
         simp only [target, prec, ↓reduceIte] at hsub
-        have hlt1 : v.valuation K (algebraMap (O_fin F K) K z - 1) < 1 :=
+        have hlt1 : v.valuation K (algebraMap (gfb F K) K z - 1) < 1 :=
           hsub.trans_lt (by rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega)
-        have hrew : algebraMap (O_fin F K) K z = 1 + (algebraMap (O_fin F K) K z - 1) := by ring
+        have hrew : algebraMap (gfb F K) K z = 1 + (algebraMap (gfb F K) K z - 1) := by ring
         rw [hrew, Valuation.map_add_of_distinct_val (v.valuation K) (by rw [map_one]; exact ne_of_gt hlt1),
           map_one, max_eq_left (le_of_lt hlt1)]
       have hy_val_v : v.valuation K y = WithZero.exp (Δ (Sum.inl v)) := by
         rw [map_mul, hzv, one_mul, hy₀_val]
-      have hy_mem : y ∈ finiteRRSpace F K Δ := by
+      have hy_mem : y ∈ k2p F K Δ := by
         intro u
         by_cases huv : u = v
         · subst huv; exact le_of_eq hy_val_v
@@ -2374,7 +2374,7 @@ theorem missing_rational_lifts_bound_tame
             simp only [target, prec, huv, ↓reduceIte, sub_zero] at hzu
             have hu_ne : u.valuation K y₀ ≠ 0 := ne_of_gt (lt_of_le_of_lt zero_le hu_bad)
             rw [map_mul]
-            calc u.valuation K (algebraMap (O_fin F K) K z) * u.valuation K y₀
+            calc u.valuation K (algebraMap (gfb F K) K z) * u.valuation K y₀
                 ≤ WithZero.exp (-((WithZero.log (u.valuation K y₀) - Δ (Sum.inl u)).toNat : ℤ)) *
                     WithZero.exp (WithZero.log (u.valuation K y₀)) := by
                   rw [WithZero.exp_log hu_ne]; exact mul_le_mul' hzu le_rfl
@@ -2387,7 +2387,7 @@ theorem missing_rational_lifts_bound_tame
           · push Not at hu_bad
             rw [map_mul]; exact (mul_le_mul' (u.valuation_le_one z) hu_bad).trans (by rw [one_mul])
       refine ⟨y, hy_mem, fun hmem => ?_⟩
-      have hlt_all : ∀ w ∈ pushforwardSubmod F K s ⊔ (mkP t₀).asIdeal • finiteRRSpace F K Δ,
+      have hlt_all : ∀ w ∈ k3G F K s ⊔ (mkP t₀).asIdeal • k2p F K Δ,
           v.valuation K w < WithZero.exp (Δ (Sum.inl v)) := by
         intro w hw
         obtain ⟨w₁, hw₁, w₂, hw₂, rfl⟩ := Submodule.mem_sup.mp hw
@@ -2398,13 +2398,13 @@ theorem missing_rational_lifts_bound_tame
           · simp
           · intro a b _ _ ha hb; exact (Valuation.map_add (v.valuation K) _ _).trans_lt (max_lt ha hb)
           · intro f a _ ha
-            rw [Algebra.smul_def, map_mul, IsScalarTower.algebraMap_apply F[X] (O_fin F K) K]
+            rw [Algebra.smul_def, map_mul, IsScalarTower.algebraMap_apply F[X] (gfb F K) K]
             exact (mul_le_mul' (v.valuation_le_one _) le_rfl).trans_lt (by rw [one_mul]; exact ha)
         · refine Submodule.smul_induction_on hw₂ ?_ ?_
           · intro g hg u hu
             rw [Algebra.smul_def, map_mul]
             have h1 : v.valuation K (algebraMap F[X] K g) ≤ WithZero.exp (-1) :=
-              (withZero_lt_one_iff_le_exp_neg_one _).mp (hv_p_lt g hg)
+              (k4q _).mp (hv_p_lt g hg)
             calc v.valuation K (algebraMap F[X] K g) * v.valuation K u
                 ≤ WithZero.exp (-1 : ℤ) * WithZero.exp (Δ (Sum.inl v)) := mul_le_mul' h1 (hu v)
               _ = WithZero.exp (Δ (Sum.inl v) - 1) := by rw [← WithZero.exp_add]; congr 1; ring
@@ -2412,34 +2412,34 @@ theorem missing_rational_lifts_bound_tame
           · intro a b ha hb; exact (Valuation.map_add (v.valuation K) _ _).trans_lt (max_lt ha hb)
       exact (lt_irrefl _) (hy_val_v ▸ hlt_all y hmem)
     · have : v.asIdeal.IsMaximal := v.isMaximal
-      let : Field (O_fin F K ⧸ v.asIdeal) := Ideal.Quotient.field v.asIdeal
-      have hnot_surj : ¬ Function.Surjective (algebraMap F (O_fin F K ⧸ v.asIdeal)) := fun hsurj => by
-        have h := LinearMap.finrank_range_add_finrank_ker (Algebra.linearMap F (O_fin F K ⧸ v.asIdeal))
+      let : Field (gfb F K ⧸ v.asIdeal) := Ideal.Quotient.field v.asIdeal
+      have hnot_surj : ¬ Function.Surjective (algebraMap F (gfb F K ⧸ v.asIdeal)) := fun hsurj => by
+        have h := LinearMap.finrank_range_add_finrank_ker (Algebra.linearMap F (gfb F K ⧸ v.asIdeal))
         rw [LinearMap.range_eq_top.mpr hsurj, finrank_top, Module.finrank_self] at h
-        change 2 ≤ Module.finrank F (O_fin F K ⧸ v.asIdeal) at hdeg2
+        change 2 ≤ Module.finrank F (gfb F K ⧸ v.asIdeal) at hdeg2
         omega
       rw [Function.Surjective] at hnot_surj; push Not at hnot_surj
       obtain ⟨q₀, hq₀⟩ := hnot_surj
       obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective q₀
-      have hneg_fin : { u : HeightOneSpectrum (O_fin F K) | Δ (Sum.inl u) < 0 }.Finite :=
+      have hneg_fin : { u : HeightOneSpectrum (gfb F K) | Δ (Sum.inl u) < 0 }.Finite :=
         Set.Finite.of_finite_image (f := Sum.inl)
           (Δ.support.finite_toSet.subset fun _ ⟨u, hu, heq⟩ =>
             heq ▸ Finsupp.mem_support_iff.mpr (ne_of_lt hu))
           (fun _ _ _ _ h => Sum.inl.inj h)
-      let S : Finset (HeightOneSpectrum (O_fin F K)) := insert v hneg_fin.toFinset
+      let S : Finset (HeightOneSpectrum (gfb F K)) := insert v hneg_fin.toFinset
       let target : S → K := fun u => if u.1 = v then 1 else 0
       let prec : S → ℕ := fun u => if u.1 = v then 1 else (-Δ (Sum.inl u.1)).toNat
-      obtain ⟨z, hz⟩ := dedekind_crt_approx (K := K) (R := O_fin F K) S target prec
+      obtain ⟨z, hz⟩ := k1R (K := K) (R := gfb F K) S target prec
         (fun u => by simp only [target]; split_ifs <;> simp)
       have hz_sub : z - 1 ∈ v.asIdeal := by
         have h1 := hz ⟨v, Finset.mem_insert_self v _⟩
         simp only [target, prec, ↓reduceIte] at h1
-        rw [← map_one (algebraMap (O_fin F K) K), ← map_sub,
+        rw [← map_one (algebraMap (gfb F K) K), ← map_sub,
           HeightOneSpectrum.valuation_of_algebraMap] at h1
         exact (HeightOneSpectrum.intValuation_lt_one_iff_mem v _).mp
           (h1.trans_lt (by rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega))
-      let y : K := algebraMap (O_fin F K) K (z * b)
-      have hy_mem : y ∈ finiteRRSpace F K Δ := by
+      let y : K := algebraMap (gfb F K) K (z * b)
+      have hy_mem : y ∈ k2p F K Δ := by
         intro u
         by_cases huv : u = v
         · rw [huv, hΔ0, WithZero.exp_zero]; exact v.valuation_le_one (z * b)
@@ -2447,7 +2447,7 @@ theorem missing_rational_lifts_bound_tame
           · have hzu := hz ⟨u, Finset.mem_insert_of_mem (hneg_fin.mem_toFinset.mpr hΔ)⟩
             simp only [target, prec, huv, ↓reduceIte, sub_zero] at hzu
             simp only [y, map_mul]
-            calc u.valuation K (algebraMap (O_fin F K) K z) * u.valuation K (algebraMap (O_fin F K) K b)
+            calc u.valuation K (algebraMap (gfb F K) K z) * u.valuation K (algebraMap (gfb F K) K b)
                 ≤ WithZero.exp (-((-Δ (Sum.inl u)).toNat : ℤ)) * 1 := mul_le_mul' hzu (u.valuation_le_one b)
               _ = WithZero.exp (-((-Δ (Sum.inl u)).toNat : ℤ)) := mul_one _
               _ ≤ WithZero.exp (Δ (Sum.inl u)) := by
@@ -2455,7 +2455,7 @@ theorem missing_rational_lifts_bound_tame
           · push Not at hΔ
             exact (u.valuation_le_one (z * b)).trans (by rw [← WithZero.exp_zero, WithZero.exp_le_exp]; exact hΔ)
       refine ⟨y, hy_mem, fun hmem => ?_⟩
-      have hres_all : ∀ w ∈ pushforwardSubmod F K s ⊔ (mkP t₀).asIdeal • finiteRRSpace F K Δ,
+      have hres_all : ∀ w ∈ k3G F K s ⊔ (mkP t₀).asIdeal • k2p F K Δ,
           ∃ c : F, v.valuation K (w - algebraMap F K c) < 1 := by
         intro w hw
         obtain ⟨w₁, hw₁, w₂, hw₂, rfl⟩ := Submodule.mem_sup.mp hw
@@ -2473,7 +2473,7 @@ theorem missing_rational_lifts_bound_tame
             refine ⟨f.eval t₀ * c, ?_⟩
             obtain ⟨q, hq⟩ := Polynomial.dvd_iff_isRoot.mpr (show (f - Polynomial.C (f.eval t₀)).IsRoot t₀ by simp)
             have ha_le1 : v.valuation K a ≤ 1 := by
-              have := pushforwardSubmod_le_finiteRRSpace F K hs_mem ha_mem v
+              have := k3H F K hs_mem ha_mem v
               simpa [hΔ0] using this
             have hrew : f • a - algebraMap F K (f.eval t₀ * c) =
                 algebraMap F[X] K (f - Polynomial.C (f.eval t₀)) * a +
@@ -2487,11 +2487,11 @@ theorem missing_rational_lifts_bound_tame
             refine (Valuation.map_add (v.valuation K) _ _).trans_lt (max_lt ?_ ?_)
             · rw [hq, map_mul, map_mul, map_mul]
               have hq_le : v.valuation K (algebraMap F[X] K q) ≤ 1 := by
-                rw [IsScalarTower.algebraMap_apply F[X] (O_fin F K) K]; exact v.valuation_le_one _
+                rw [IsScalarTower.algebraMap_apply F[X] (gfb F K) K]; exact v.valuation_le_one _
               exact (mul_le_mul' (mul_le_mul' le_rfl hq_le) ha_le1).trans_lt (by simpa using hv_Xsub)
             · rw [map_mul]
               have hc_le : v.valuation K (algebraMap F K (f.eval t₀)) ≤ 1 := by
-                rw [IsScalarTower.algebraMap_apply F (O_fin F K) K]; exact v.valuation_le_one _
+                rw [IsScalarTower.algebraMap_apply F (gfb F K) K]; exact v.valuation_le_one _
               exact (mul_le_mul' hc_le le_rfl).trans_lt (by rw [one_mul]; exact hc)
         have hw₂_lt : v.valuation K w₂ < 1 := by
           refine Submodule.smul_induction_on hw₂ ?_ ?_
@@ -2505,32 +2505,32 @@ theorem missing_rational_lifts_bound_tame
         have hrew : (w₁ + w₂) - algebraMap F K c = (w₁ - algebraMap F K c) + w₂ := by ring
         rw [hrew]; exact (Valuation.map_add (v.valuation K) _ _).trans_lt (max_lt hc hw₂_lt)
       obtain ⟨c, hc⟩ := hres_all y hmem
-      have hmem_v : z * b - algebraMap F (O_fin F K) c ∈ v.asIdeal := by
+      have hmem_v : z * b - algebraMap F (gfb F K) c ∈ v.asIdeal := by
         rw [← HeightOneSpectrum.intValuation_lt_one_iff_mem,
           ← HeightOneSpectrum.valuation_of_algebraMap (K := K)]
-        change v.valuation K (algebraMap (O_fin F K) K (z * b - algebraMap F (O_fin F K) c)) < 1
-        rw [map_sub, ← IsScalarTower.algebraMap_apply F (O_fin F K) K]; exact hc
+        change v.valuation K (algebraMap (gfb F K) K (z * b - algebraMap F (gfb F K) c)) < 1
+        rw [map_sub, ← IsScalarTower.algebraMap_apply F (gfb F K) K]; exact hc
       apply hq₀ c
-      have h1 : Ideal.Quotient.mk v.asIdeal (z * b) = algebraMap F (O_fin F K ⧸ v.asIdeal) c := by
+      have h1 : Ideal.Quotient.mk v.asIdeal (z * b) = algebraMap F (gfb F K ⧸ v.asIdeal) c := by
         rw [← sub_eq_zero]
-        change Ideal.Quotient.mk v.asIdeal (z * b) - Ideal.Quotient.mk v.asIdeal (algebraMap F (O_fin F K) c) = 0
+        change Ideal.Quotient.mk v.asIdeal (z * b) - Ideal.Quotient.mk v.asIdeal (algebraMap F (gfb F K) c) = 0
         rw [← map_sub, Ideal.Quotient.eq_zero_iff_mem]; exact hmem_v
       have h2 : Ideal.Quotient.mk v.asIdeal (z * b) = Ideal.Quotient.mk v.asIdeal b := by
         rw [← sub_eq_zero, ← map_sub, Ideal.Quotient.eq_zero_iff_mem]
         have : z * b - b = (z - 1) * b := by ring
         rw [this]; exact Ideal.mul_mem_right b _ hz_sub
       exact h1.symm.trans h2
-  have hbound := bad_fibers_bound_tame F K htame hs_indep hs_mem TP hTP_bad
+  have hbound := lx7 F K htame hs_indep hs_mem TP hTP_bad
   have hsum_eq : (∑ p ∈ TP, Module.finrank F (F[X] ⧸ p.asIdeal) : ℤ) = (T.card : ℤ) := by
     rw [Finset.sum_image (fun a _ b _ h => hmkP_inj h)]
     have h1 : ∀ t₀ ∈ T, Module.finrank F (F[X] ⧸ (mkP t₀).asIdeal) = 1 := fun t₀ _ => by
       change Module.finrank F (F[X] ⧸ Ideal.span ({Polynomial.X - Polynomial.C t₀} : Set F[X])) = 1
-      rw [finrank_poly_quotient_eq_natDegree F (Polynomial.irreducible_X_sub_C t₀),
+      rw [k2w F (Polynomial.irreducible_X_sub_C t₀),
         Polynomial.natDegree_X_sub_C]
     rw [← Nat.cast_sum, Finset.sum_congr rfl h1, Finset.sum_const, smul_eq_mul, mul_one]
   rw [hsum_eq] at hbound
   exact hbound
-end ConstFiber
+end lx4
 end ConstantFieldReduction
 end
-end CurveRRConst7000
+end ge3
